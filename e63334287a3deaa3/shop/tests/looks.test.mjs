@@ -64,19 +64,20 @@ let passed = 0; const tests = [], test = (n, f) => tests.push([n, f]);
 
 for (const game of Object.keys(GAMES)) {
   if (only && only !== game) continue;
-  test(game + ': the catalogue is exactly what the game draws; a quarter or so is earned; all in Spanish', async () => {
+  test(game + ': the catalogue is exactly what the game draws; none is earned; all in Spanish', async () => {
     fs = fakeFirestore(); CATALOG.PUBLIC = false; resetPricesCache(); seed(CAP, {});
     const { ctx, page, errors, looks } = await open(game, { uid: CAP }); await looks();
     await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => window.BackRoomCosmetics);
-    const L = await page.evaluate(() => { BackRoomLang.set && 0; return TycoonLooks.looks().map(l => ({ id: l.id, name: l.name, slot: l.slot, earn: l.earn ? l.earn.txt : '', desc: l.desc, odds: TycoonLooks.odds(l.id), c: l.c })); });
-    const px = Object.values(L)[0].id.split('-')[0], mine = L.filter(l => !l.earn), cat = Object.keys(CATALOG.ITEMS).filter(id => id.startsWith(px + '-'));
+    const L = await page.evaluate(() => { BackRoomLang.set && 0; return TycoonLooks.looks().map(l => ({ id: l.id, name: l.name, slot: l.slot, earn: !!l.earn, hid: !!l.hid, desc: l.desc, odds: TycoonLooks.odds(l.id), c: l.c })); });
+    const px = Object.values(L)[0].id.split('-')[0], mine = L.filter(l => !l.hid), cat = Object.keys(CATALOG.ITEMS).filter(id => id.startsWith(px + '-'));
     assert.deepEqual(mine.map(l => l.id).sort(), cat.sort(), 'the same items');
     for (const l of mine) {
       const it = CATALOG.ITEMS[l.id], slug = l.name.toLowerCase().replace(/[^a-z0-9]+/g, '-'); assert.ok(it[5], l.id + ' is not on sale yet');
       assert.equal(l.id, px + '-' + l.slot + '-' + slug, 'the name the catalogue gives it'); assert.equal(l.odds, null, 'in no drop while it is not on sale');
     }
-    const earned = L.length - mine.length; assert.ok(L.length >= 10 && L.length <= 16, 'how many: ' + L.length); assert.ok(earned / L.length >= 0.2 && earned / L.length <= 0.4, 'earned: ' + earned + ' of ' + L.length);
-    const words = L.flatMap(l => [l.name, l.desc, l.earn]).filter(Boolean);
+    assert.ok(L.length >= 10 && L.length <= 16, 'how many: ' + L.length); assert.ok(!L.some(l => l.earn), 'none is earned by playing'); assert.deepEqual(L.filter(l => l.hid).map(l => l.name), game === 'gearhead' ? ['Ridge Finisher Garage'] : []);
+    assert.equal(await page.locator('.tl-it').count(), mine.length, 'the hidden one is shown to nobody who has not kept it, not even a captain');
+    const words = L.flatMap(l => [l.name, l.desc]).filter(Boolean);
     const es = await page.evaluate(w => { localStorage.setItem('lang:v1', 'es'); return w; }, words); await page.reload(); await page.evaluate(id => window.__captains.as(id), CAP); await looks();
     const same = await page.evaluate(w => w.filter(x => BackRoomLang.t(x) === x), es); assert.deepEqual(same, [], 'no Spanish for these');
     assert.deepEqual(errors, []); await ctx.close();
@@ -112,7 +113,7 @@ for (const game of Object.keys(GAMES)) {
   test(game + ': on sale: try on, change your mind, its button opens the drops and never sells it alone, wear what was won, take off, still there after a reload', async () => {
     fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
     const { ctx, page, errors, got, load, looks } = await open(game, { uid: ALICE, pay: true, live: true }); await looks();
-    const [a, b2] = await page.evaluate(() => { const L = TycoonLooks.looks().filter(l => !l.earn); return [L[0].id, L.find(l => l.slot !== L[0].slot).id]; });
+    const [a, b2] = await page.evaluate(() => { const L = TycoonLooks.looks().filter(l => !l.hid); return [L[0].id, L.find(l => l.slot !== L[0].slot).id]; });
     const worn = () => page.evaluate(() => Object.values(TycoonLooks.worn()).filter(Boolean).map(l => l.id).sort());
     await page.evaluate(() => TycoonShop.open('looks')); await page.click('[data-v="try"][data-k="' + a + '"]');
     assert.equal(await page.evaluate(() => TycoonShop.isOpen()), false, 'the shop steps aside'); assert.deepEqual(await worn(), [a]); assert.ok(await page.isVisible('.tl-bar'));
@@ -131,10 +132,23 @@ for (const game of Object.keys(GAMES)) {
     assert.deepEqual(await worn(), [a, b2].sort());
     await load(); await looks(); await page.waitForFunction(() => Object.values(TycoonLooks.worn()).filter(Boolean).length === 2);
     await page.evaluate(() => TycoonShop.open('looks')); await page.click('[data-v="off"][data-k="' + b2 + '"]'); assert.deepEqual(await worn(), [a]);
-    // an earned one is never for sale and can't be put on until it is earned
-    const e = await page.evaluate(() => TycoonLooks.looks().find(l => l.earn).id); assert.equal(await page.locator('[data-v="drop"][data-k="' + e + '"]').count(), 0); assert.equal(await page.evaluate(id => TycoonLooks.wear(id), e), false);
     CATALOG.PUBLIC = false;
     assert.deepEqual(errors, []); await ctx.close();
+  });
+
+  test(game + ': on sale, an old save: a look it had earned is still theirs and worn, in English and Spanish, and playing earns no other', async () => {
+    const KEPT = { heartwood: 'hw-worker-camp-founder', motherlode: 'ml-worker-shift-boss', gearhead: 'gh-theme-ridge-finisher-garage' }[game], MORE = { heartwood: 'hw-pet-little-squirrel', motherlode: 'ml-pet-tiny-bat', gearhead: 'gh-worker-company-founder' }[game], slot = KEPT.split('-')[1];
+    fs = fakeFirestore(); CATALOG.PUBLIC = true; resetPricesCache(); seed(ALICE, { balance: 5000 });
+    const { ctx, page, errors, load, looks } = await open(game, { uid: ALICE, pay: true, live: true }); await looks();
+    for (const lang of ['en', 'es']) {
+      await page.evaluate(([g, id, s, lang]) => { localStorage.setItem('lang:v1', lang); localStorage.setItem('tycoonlooks:v1', JSON.stringify({ worn: { [g]: { [s]: id } }, earned: { [id]: 1 } })); }, [game, KEPT, slot, lang]); await load(); await looks();
+      await page.waitForFunction(id => TycoonLooks.owns(id), KEPT); assert.equal(await page.evaluate(s => (TycoonLooks.worn()[s] || {}).id, slot), KEPT, 'worn');
+      await page.evaluate(g => { const S = window[g].core.S; if (S.stats) { S.stats.prest = S.stats.prestige = 5; } S.prestiges = 5; }, GAMES[game]); await page.waitForTimeout(4500);
+      assert.deepEqual(await page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('tycoonlooks:v1')).earned)), [KEPT], 'nothing more is earned'); assert.equal(await page.evaluate(id => TycoonLooks.wear(id), MORE), false);
+      await page.evaluate(() => TycoonShop.open('looks')); await page.waitForSelector('[data-sec="look:' + KEPT + '"]'); await page.waitForFunction(id => TycoonLooks.odds(id), MORE); const t = await page.evaluate(() => [...document.querySelectorAll('.tl-h,.tl-it')].map(e => e.innerText).join('\n'));
+      assert.doesNotMatch(t, /earn|\bg[aá]na/i); assert.equal(await page.locator('[data-v="off"][data-k="' + KEPT + '"]').count(), 1, 'it says so'); assert.equal(await page.locator('[data-v="drop"][data-k="' + KEPT + '"]').count(), 0, 'and offers no drop for it'); assert.equal(await page.locator('[data-v="drop"][data-k="' + MORE + '"]').count(), 1, 'another of them is in the drops');
+    }
+    CATALOG.PUBLIC = false; assert.deepEqual(errors, []); await ctx.close();
   });
 }
 
@@ -179,8 +193,8 @@ for (const game of Object.keys(GAMES)) {
     for (const lang of ['en', 'es']) {
       await page.evaluate(l => localStorage.setItem('lang:v1', l), lang); await load(); await looks(); await page.evaluate(BEGIN[game]);
       await page.evaluate(() => { document.body.classList.add('touch'); }); await page.waitForTimeout(900);
-      const ids = await page.evaluate(() => { const L = TycoonLooks.looks(), long = a => a.sort((p, q) => BackRoomLang.t(q.name).length - BackRoomLang.t(p.name).length)[0].id; return [long(L.filter(l => !l.earn)), long(L.filter(l => l.earn))]; });
-      await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => TycoonLooks.looks().filter(l => !l.earn).every(l => TycoonLooks.odds(l.id)));
+      const ids = await page.evaluate(() => { const L = TycoonLooks.looks(), long = a => a.sort((p, q) => BackRoomLang.t(q.name).length - BackRoomLang.t(p.name).length)[0].id; return [long(L.filter(l => !l.hid))]; });
+      await page.evaluate(() => TycoonShop.open('looks')); await page.waitForFunction(() => TycoonLooks.looks().filter(l => !l.hid).every(l => TycoonLooks.odds(l.id)));
       for (const [w, h] of PHONES) {
         await page.setViewportSize({ width: w, height: h }); await page.waitForTimeout(600);
         for (const id of ids) {

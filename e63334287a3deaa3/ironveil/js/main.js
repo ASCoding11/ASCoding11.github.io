@@ -119,6 +119,8 @@
   function go(id) { MO.save.last = id; MO.store(); const u = new URL(location.href); u.searchParams.set('m', id); location.href = u.toString(); }
   /* the controls, written out for the chosen key layout: the Controls card in full, the title a short list */
   function keyRows() {
+    if (MO.touch) return [['Left thumb', 'Drag to move. Push far forward to sprint.'], ['Right thumb', 'Drag to look around'], ['Fire', 'Hold to fire'], ['Aim', 'Aim down the sights'], ['Load', 'Reload'], ['Duck', 'Crouch. While sprinting: slide.'], ['Jump', 'Jump'], ['Nade', 'Throw a grenade'],
+      ['Hit', MO.mp || window.IV_MP ? 'Rifle butt: kills at once from behind' : 'Rifle butt, when a man is close: silent, and it kills at once from behind'], ['Ammunition count', 'Tap it to switch weapons'], MO.mp || window.IV_MP ? ['Table', 'The players and their scores'] : ['Hold', 'Hold to plant a charge'], ['Map', 'Map'], ['II', 'Pause']].map((r) => [r[0], r[1], '']);      // (a touch screen: its own buttons, not the keys)
     const mac = MO.settings.keys === 'mac';
     // [key, what it does, short title label or '' to leave it off the title]
     return [['W A S D', 'Move', 'Move'], ['Mouse / trackpad', 'Look (arrow keys also work)', 'Look'], ['Left click', 'Fire', 'Fire'],

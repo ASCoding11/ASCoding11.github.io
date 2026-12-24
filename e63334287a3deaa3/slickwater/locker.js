@@ -5,7 +5,7 @@
  *
  * CARS HAVE ONE PLACE FOR LOOKS, js/garage.js, and one car that wears any: the player's own. It saves what is worn and
  * puts it on the car; a look from here is number 100 + its own (feed()). On screen the two are apart: what is bought with
- * the game's cash is in Odell's garage, what is bought with emeralds or earned is only in the Locker. The car wears one
+ * the game's cash is in Odell's garage, what comes out of the drops is only in the Locker. The car wears one
  * paint and one horn, whichever was picked last in either place; a livery (only here) goes over any paint. The garage's
  * numbers 1 to 99 and its saves are untouched, and nothing sold here may look or sound like one of its cash items.
  *
@@ -25,9 +25,6 @@
  * COST. Outfit: geometry for one figure, made when it changes and freed after. Car: one shader for every paint and livery
  * (kitMaterial), one material and at most one canvas texture, freed when taken off. No extra draw calls anywhere. Per
  * frame: one clock value.
- *
- * Earned looks count what the player does in this browser (kit.count): metres driven, by district and kind of car, the
- * longest drive without a crash, and times the Harbor Patrol was shaken off; and the save's finished jobs.
  */
 (function () {
   'use strict';
@@ -89,7 +86,7 @@
       const Y = (q) => q.map((v) => [v[0], v[1] + 0.94]); S.shape('top', -1, Y([[-0.135, 0.37], [-0.07, 0.455], [0.07, 0.455], [0.135, 0.37], [0, 0.155]]), R); S.shape('top', -1, Y([[-0.106, 0.365], [-0.057, 0.428], [0.057, 0.428], [0.106, 0.365], [0, 0.195]]), ICE);
       S.shape('top', -1, Y([[-0.057, 0.428], [0, 0.365], [-0.106, 0.365]]), PALE); S.shape('top', -1, Y([[0.057, 0.428], [0.106, 0.365], [0, 0.365]]), ['#4fb8e0', 'lamp']); S.shape('top', -1, Y([[-0.037, 0.365], [0.037, 0.365], [0, 0.195]]), PALE);
       for (let s = -1; s <= 1; s += 2) S.add(s < 0 ? 'shR' : 'shL', (g) => g.at(s * 0.2, 1.4, 0, 0, 0, s * -0.14, () => { g.box(0, 0.035, 0, 0.17, 0.17, 0.065, 0.05, GOLD2, 0.13, 0.13); for (let i = 0; i < 9; i++) { const a = (i - 4) * 0.36; g.box(s * Math.cos(a) * 0.075, -0.025, Math.sin(a) * 0.075, 0.02, 0.02, 0.04, 0.004, GOLD); } })); } },
-    // ---- earned
+    // ---- numbered from 61: earned by playing until 24 December 2026, now in the drops like the rest
     61: { top: 'tee', slen: 0.17, tuck: true, c: { top: '#f6f1e4', collar: '#f6f1e4', legs: '#3f6fb0', shoe: '#7a4a2a', glove: '#e2b23e' }, draw(S) {
       const B = '#3f6fb0', D = '#325a92', L = '#7a4a2a'; S.band('top', 0.8, 1.13, B); S.shape('top', 1, [[-0.13, 1.1], [0.13, 1.1], [0.115, 1.35], [-0.115, 1.35]], B); S.shape('top', 1, [[-0.065, 1.2], [0.065, 1.2], [0.065, 1.3], [-0.065, 1.3]], D); S.band('sleeve', 1.23, 1.27, '#ff7a59');
       for (let s = -1; s <= 1; s += 2) { S.shape('top collar', 1, [[s * 0.075, 1.33], [s * 0.115, 1.33], [s * 0.12, 1.6], [s * 0.08, 1.6]], B); S.shape('top collar', -1, [[s * 0.075, 1.6], [s * 0.125, 1.6], [s * -0.045, 1.12], [s * -0.1, 1.12]], B); on(S, 'chest', s * 0.095, 1.335, 1, (g) => g.box(0, -0.018, 0.002, 0.036, 0.012, 0.018, 0.004, BRASS)); }
@@ -161,7 +158,7 @@
         g.box(0, -0.055, 0.137, 0.034, 0.032, 0.04, 0.01, GOLD, 0.026, 0.012);
         for (let s = -1; s <= 1; s += 2) lay(g, S, s * 0.47, 0.02, 0.014, 0.02, () => g.at(0, 0, 0, 0, 0, s * 0.2, () => { g.box(0, -0.018, 0, 0.058, 0.01, 0.018, 0.003, '#2a1a10'); g.box(0, -0.009, 0.005, 0.034, 0.01, 0.009, 0.003, ['#fff2b0', 'lamp']); }));
         lay(g, S, 0, -0.088, 0.014, 0.018, () => g.box(0, -0.007, 0.004, 0.05, 0.014, 0.007, 0.002, '#7a4a08')); })); } },
-    // ---- earned
+    // ---- numbered from 61: earned by playing until 24 December 2026, now in the drops like the rest
     61: { whole: true, draw: piece((g) => {
       const W = '#fbf8f1', n = 10; g.turn(0, -0.01, [[0.13, 0.585], [0.155, 0.62], [0.168, 0.72], [0.158, 0.8], [0.12, 0.87], [0.05, 0.9]], n, W, 1.12); g.box(0, 0.685, 0.1, 0.27, 0.19, 0.79, 0.06, '#2c5f78', 0.25, 0.17).box(0, 0.79, 0.09, 0.262, 0.2, 0.812, 0.06, '#ff7a59', 0.24, 0.18).box(0, 0.6, 0.115, 0.17, 0.13, 0.665, 0.05, '#ff7a59', 0.2, 0.13).box(0, 0.75, 0.192, 0.14, 0.008, 0.765, 0.003, '#8fd0d6');
       for (let s = -1; s <= 1; s += 2) { ribs(g, s * 0.05); g.box(s * 0.166, 0.69, 0, 0.02, 0.07, 0.76, 0.01, '#2a2e33'); } g.box(0, 0.84, -0.14, 0.2, 0.1, 0.865, 0.02, '#ff7a59', 0.22, 0.07, 0, -0.04); g.box(0, 0.67, -0.194, 0.1, 0.02, 0.77, 0.006, '#ffc93c').box(0, 0.69, -0.206, 0.024, 0.01, 0.752, 0.003, '#14202a'); }) },
@@ -410,35 +407,6 @@
 
   const calm = () => !!SW.settings.reduceMotion || !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-  // ---- what the player has done, for the earned looks: buffered, and written every 100 m or when something happens
-  const run = { m: 0, clean: 0, d: '', v: '' };
-  const KINDS = ['hatch', 'sedan', 'coupe', 'pickup', 'van'];
-  function flush() {
-    const k = Lk.kit, m = Math.round(run.m); if (!k || m < 1) return; run.m -= m;
-    k.count('m', m); if (run.d) k.count('d-' + run.d, m); if (KINDS.indexOf(run.v) >= 0) k.count('v-' + run.v, m); k.best('clean', Math.floor(run.clean));
-  }
-  function drove(v, dt) {
-    if (!v.vel || !v.pos) return;
-    const m = Math.sqrt(v.vel.x * v.vel.x + v.vel.z * v.vel.z) * dt; if (!(m > 0) || m > 2) return;
-    const ch = SW.city.chunkAt(v.pos.x, v.pos.z), d = ch ? ch.district : '';
-    if (d !== run.d || v.type !== run.v) { flush(); run.d = d; run.v = v.type; }
-    run.m += m; run.clean += m; if (run.m >= 100) flush();
-  }
-  const count = (k) => (Lk.kit ? Lk.kit.counter(k) : 0), job = (id) => { const m = SW.save.missions[id]; return m && m.done ? 1 : 0; };
-  const reached = (pre, names, need) => { let n = 0; names.forEach((x) => { if (count(pre + x) >= need) n++; }); return n; };
-  const PLACES = Object.keys(SW.DISTRICTS || {});
-  const EARNED = [
-    { slot: 'outfit', no: 61, name: 'Odell’s Overalls', rarity: 'uncommon', desc: 'Blue work dungarees over a white tee, with a tool belt and a wrench at the back.', how: 'Finish the job Borrowed Time.', of: 1, at: () => job('borrowed-time') },
-    { slot: 'outfit', no: 62, name: 'Brine Diner Whites', rarity: 'rare', desc: 'A cook’s white jacket, a teal apron tied in a bow and the diner’s fish on the back.', how: 'Finish the job Lunch Rush.', of: 1, at: () => job('lunch-rush') },
-    { slot: 'mask', no: 61, name: 'Getaway Helmet', rarity: 'rare', desc: 'A white racing helmet with coral stripes, a tinted visor and a small spoiler.', how: 'Drive 50 km in all.', of: 50, at: () => count('m') / 1000 },
-    { slot: 'mask', no: 62, name: 'Gull Lodger', rarity: 'epic', desc: 'A gull has made its nest on your head. It is not leaving.', how: 'Shake off the Harbor Patrol 10 times.', of: 10, at: () => count('lost') },
-    { slot: 'paint', no: 61, name: 'Tide Fade', rarity: 'rare', desc: 'Sand on top, sea at the sills, and a line of foam that moves between them.', how: 'Drive 2 km in each of the five districts.', of: 5, at: () => reached('d-', PLACES, 2000) },
-    { slot: 'paint', no: 62, name: 'Midnight Shift', rarity: 'epic', desc: 'Deep violet with twinkling stars.', how: 'Shake off the Harbor Patrol 5 times from heat level 2.', of: 5, at: () => count('lost2') },
-    { slot: 'livery', no: 61, name: 'Clean Sheet', rarity: 'rare', desc: 'Checks from the tail that break up toward the nose, and a coral edge at the back.', how: 'Drive 5 km in a row without a crash.', of: 5, at: () => count('clean') / 1000 },
-    { slot: 'livery', no: 62, name: 'Signal Flags', rarity: 'epic', desc: 'Harbor signal flags along both sides, over the roof and across the tail.', how: 'Drive 1 km in each of the Pip, Marlow, Skimmer, Drayman and Loadstar.', of: 5, at: () => reached('v-', KINDS, 1000) },
-    { slot: 'horn', no: 61, name: 'Ferry Whistle', rarity: 'epic', desc: 'A steam whistle: one short, one long. Pick it to hear it.', how: 'Shake off the Harbor Patrol 3 times at the wheel of a Loadstar van.', of: 3, at: () => count('lostvan') }
-  ];
-
   // =====================================================================================================
   // the preview: its own copies of everything, so closing the Locker frees it all. Lights as in the game (render.js).
   // =====================================================================================================
@@ -534,16 +502,13 @@
     'Fairground Organ': 'Órgano de feria', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.': 'Una melodía de cinco notas en tubos de órgano, con acordes debajo. Elígela para oírla.',
     'Grand Fanfare': 'Gran fanfarria', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.': 'Trompetas reales en armonía, con tambores y un gran acorde final. Elígela para oírla.',
     'Ferry Whistle': 'Silbato del ferry', 'A steam whistle: one short, one long. Pick it to hear it.': 'Un silbato de vapor: uno corto y uno largo. Elígela para oírla.',
-    'Finish the job Borrowed Time.': 'Termina el trabajo Tiempo Prestado.', 'Finish the job Lunch Rush.': 'Termina el trabajo Hora del Almuerzo.', 'Drive 50 km in all.': 'Conduce 50 km en total.', 'Shake off the Harbor Patrol 10 times.': 'Pierde a la Patrulla del Puerto 10 veces.',
-    'Drive 2 km in each of the five districts.': 'Conduce 2 km en cada uno de los cinco distritos.', 'Shake off the Harbor Patrol 5 times from heat level 2.': 'Pierde a la Patrulla del Puerto 5 veces con nivel de búsqueda 2.', 'Drive 5 km in a row without a crash.': 'Conduce 5 km seguidos sin chocar.',
-    'Drive 1 km in each of the Pip, Marlow, Skimmer, Drayman and Loadstar.': 'Conduce 1 km con cada uno: Pip, Marlow, Skimmer, Drayman y Loadstar.', 'Shake off the Harbor Patrol 3 times at the wheel of a Loadstar van.': 'Pierde a la Patrulla del Puerto 3 veces al volante de una furgoneta Loadstar.'
   };
   const DESC = {
-    outfit: ['A white jersey with teal stripes, a sailor collar and rolled-up trousers.', 'A long yellow raincoat with its hood down, pale bands and teal boots.', 'A teal and white top, shorts, and a big coral delivery bag on your back.', 'A plum dinner jacket with coat tails, black lapels, a bow tie and gold buttons.', 'A violet jacket and trousers with glowing cyan and pink piping, chevrons on the back and lit-up soles.', 'A gold tailcoat with fringed shoulders, a crimson sash and a shining diamond on the back.'],
-    mask: ['A spotted teal bandana over your nose and mouth, knotted at the back.', 'A paper bag with two eye holes and a drawn-on smile. A red cross marks the back.', 'A wide checked cap with a short peak.', 'A whole fox’s head: pointed ears, white cheeks and a long snout.', 'A violet and gold eye mask with a tall fan of five feathers.', 'An old diving helmet in polished brass, with glowing portholes and an air hose.', 'A gold mask with glowing eyes under a winged top hat set with red gems.'],
-    paint: ['A clean, glossy candy pink. No car in town comes in it.', 'Deep ruby red that turns rosy where the light skims it.', 'Metallic lilac with bright flakes that glitter up close.', 'Shifts from green to blue to violet as the car turns.', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.'],
-    livery: ['Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.', 'Two rows of breaking waves along the sides, with more rolling in at each end.', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.', 'Crimson with real gold shine: crowns on the hood, roof and tail, and laurels down the doors. Covers the paint.'],
-    horn: ['A swoop up, then a swoop down. Pick it to hear it.', 'Ring-ring, ring-ring, on a bright little bell. Pick it to hear it.', 'A sunny little run of notes on a steel drum. Pick it to hear it.', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.']
+    outfit: ['A white jersey with teal stripes, a sailor collar and rolled-up trousers.', 'A long yellow raincoat with its hood down, pale bands and teal boots.', 'A teal and white top, shorts, and a big coral delivery bag on your back.', 'A plum dinner jacket with coat tails, black lapels, a bow tie and gold buttons.', 'A violet jacket and trousers with glowing cyan and pink piping, chevrons on the back and lit-up soles.', 'A gold tailcoat with fringed shoulders, a crimson sash and a shining diamond on the back.', 'Blue work dungarees over a white tee, with a tool belt and a wrench at the back.', 'A cook’s white jacket, a teal apron tied in a bow and the diner’s fish on the back.'],
+    mask: ['A spotted teal bandana over your nose and mouth, knotted at the back.', 'A paper bag with two eye holes and a drawn-on smile. A red cross marks the back.', 'A wide checked cap with a short peak.', 'A whole fox’s head: pointed ears, white cheeks and a long snout.', 'A violet and gold eye mask with a tall fan of five feathers.', 'An old diving helmet in polished brass, with glowing portholes and an air hose.', 'A gold mask with glowing eyes under a winged top hat set with red gems.', 'A white racing helmet with coral stripes, a tinted visor and a small spoiler.', 'A gull has made its nest on your head. It is not leaving.'],
+    paint: ['A clean, glossy candy pink. No car in town comes in it.', 'Deep ruby red that turns rosy where the light skims it.', 'Metallic lilac with bright flakes that glitter up close.', 'Shifts from green to blue to violet as the car turns.', 'Flaked gold that sinks into sunset orange, with a gleam that sweeps along the car.', 'Sand on top, sea at the sills, and a line of foam that moves between them.', 'Deep violet with twinkling stars.'],
+    livery: ['Two stripes from nose to tail and a thin one along each side: cream, or coral on a pale car.', 'Two rows of breaking waves along the sides, with more rolling in at each end.', 'Tiger stripes over the whole car, with a pale belly. Covers the paint.', 'A glowing cyan grid with striped pink suns, and a pulse that runs along the car. Covers the paint.', 'Crimson with real gold shine: crowns on the hood, roof and tail, and laurels down the doors. Covers the paint.', 'Checks from the tail that break up toward the nose, and a coral edge at the back.', 'Harbor signal flags along both sides, over the roof and across the tail.'],
+    horn: ['A swoop up, then a swoop down. Pick it to hear it.', 'Ring-ring, ring-ring, on a bright little bell. Pick it to hear it.', 'A sunny little run of notes on a steel drum. Pick it to hear it.', 'A five-note tune on steam organ pipes, with chords underneath. Pick it to hear it.', 'Royal trumpets in harmony, with drums and a big last chord. Pick it to hear it.', 'A steam whistle: one short, one long. Pick it to hear it.']
   };
   const panel = () => { const n = document.getElementById('locker'); return n && !n.hidden ? n : null; };
   Lk.isOpen = () => !!panel();
@@ -578,11 +543,7 @@
     const tab = p.querySelector('.lk-tabs [aria-selected=true]'); if (tab && tab.dataset.slot === 'horn') Lk.hear(+t.dataset.no);
   }, true);
 
-  // whether this player has a look, by lockerkit.js's own rules (the kit does not say so itself): captains have them all
-  function has(it) {
-    const B = window.BackRoomCaptains, C = window.BackRoomCosmetics; if (!Lk.kit.on()) return false; if (B && (B.captain() || B.test('locker', 'slickwater:locker'))) return true;
-    try { return it.earn ? it.at() >= it.of : !!(window.GameShop && GameShop.OPEN && GameShop.can(it.id)) || !!C && C.owned().items.indexOf(it.id) >= 0; } catch (e) { return false; }
-  }
+  const has = (it) => Lk.kit.on() && Lk.kit.owns(it);      // whether this player has a look
   Lk.won = (el) => { if (Lk.kit) Lk.kit.won(el); };
   function make() {
     if (!SW.vehicles || !SW.city || !SW.player) return;
@@ -595,22 +556,15 @@
         { id: 'livery', key: 'l', label: 'Livery', plain: 'No livery', plainDesc: 'Just the paint. A livery goes on your own car, the one Odell gives you when Borrowed Time is done.' },
         { id: 'horn', key: 'h', label: 'Horn', plain: 'The car’s own horn', plainDesc: 'The car’s own note, or a horn from Odell’s garage. A horn goes on your own car, the one Odell gives you when Borrowed Time is done.' }
       ],
-      desc: DESC, earned: EARNED, es: ES, changed: changed, button: button, stage: stage, THREE: () => window.THREE,
+      desc: DESC, es: ES, changed: changed, button: button, stage: stage, THREE: () => window.THREE,
       theme: { bg: 'rgba(20,32,42,.82)', panel: '#14202a', tile: '#22323e', ink: '#f6f1e4', dim: '#c3cbc9', line: 'rgba(246,241,228,.24)', acc: '#ff7a59', 'acc-ink': '#14202a', stage: 'radial-gradient(circle at 50% 36%,#6fa9b8,#2b5563 58%,#1a3240)', title: "'Archivo Black','Arial Black',Impact,sans-serif", font: "'Archivo','Segoe UI',system-ui,Arial,sans-serif", r: '0px' }
     });
     changed(Lk.kit.worn());
   }
-  SW.on('player:enter', flush); SW.on('player:exit', flush);
-  SW.on('state', () => { flush(); hush(); feed(); });
-  SW.on('game:start', () => { run.clean = 0; }); SW.on('respawn', () => { run.clean = 0; });
-  SW.on('veh:crash', (a, b) => { const v = SW.player && SW.player.vehicle; if (v && (a === v || b === v)) { flush(); run.clean = 0; } });
-  SW.on('mission:done', () => { if (Lk.kit) Lk.kit.sync(); });
-  SW.on('heat:lost', () => { const k = Lk.kit; if (!k) return; const v = SW.player && SW.player.vehicle; k.count('lost'); if (SW.heat && SW.heat.level >= 2) k.count('lost2'); if (v && v.type === 'van') k.count('lostvan'); });
-  window.addEventListener('pagehide', flush);
+  SW.on('state', () => { hush(); feed(); });
   SW.system({ name: 'locker', order: 95,
     init() { const r = SW.player && SW.player.rig; if (r && r.mesh) me = dresser(r.mesh); make(); },
-    step(dt) { const P = SW.player; if (P && P.mode === 'car' && P.vehicle && P.vehicle.driver === 'player') drove(P.vehicle, dt); },
     frame() { if (wornNow.paint || wornNow.livery) uTime.value = calm() ? 2.6 : SW.time % 3600; if (SW.state === 'play' && Lk.isOpen()) SW.game.pause(); }
   });
-  if (navigator.webdriver) Lk._t = { figure: figure, OUTFIT: OUTFIT, HAT: HAT, PAINT: PAINT, LIVERY: LIVERY, HORN: HORN, HORNLOOK: HORNLOOK, EARNED: EARNED, ES: ES, DESC: DESC, cars: cars, run: run, flush: flush, worn: () => wornNow };
+  if (navigator.webdriver) Lk._t = { figure: figure, OUTFIT: OUTFIT, HAT: HAT, PAINT: PAINT, LIVERY: LIVERY, HORN: HORN, HORNLOOK: HORNLOOK, ES: ES, DESC: DESC, cars: cars, worn: () => wornNow };
 })();

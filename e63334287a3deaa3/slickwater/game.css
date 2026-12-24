@@ -453,3 +453,8 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 @media (max-width:760px),(max-height:480px){ #mapTop>#mapShow{position:absolute;left:0;right:0;top:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px var(--r) 8px var(--l)} #mapShow button{flex:none;min-height:44px;background:rgba(15,22,29,.92)} #map.finding #mapShow{display:none} }
 /* an upright phone: while a new goal has its explanation out, the street under it waits */
 #here{transition:opacity .3s} @media (max-width:560px) and (orientation:portrait){ body.touch #hud:has(#objective.new) #here{opacity:0} }
+/* the map's card grows upward when the way there comes into it: its button stands at the foot, so it stays under the finger that pressed it */
+@media (min-height:481px){ #mapPick #mapWay{grid-row:8;grid-column:1/-1;width:100%;margin-top:12px} #mapPick{padding-right:20px;padding-bottom:20px} #mpPic{width:calc(100% + 40px)} }
+@media (max-width:760px) and (min-height:481px){ #mapPick{padding:14px 16px 16px} #mpPic{width:calc(100% + 32px);margin:-14px -16px 8px} }
+/* on a phone the station's card belongs to the seat: whoever gets out at once takes nothing of it along */
+body.touch:not(.driving) #radioTag{opacity:0!important}

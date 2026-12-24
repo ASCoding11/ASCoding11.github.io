@@ -46,6 +46,14 @@ Greenacre Park: the falls, the terrace and the heights of the side walls were me
 
 Bethesda Terrace: the hall's tiles, its painted panels and the carving on the stairs are patterns of our own in the spirit of the place, not copies.
 
+Union Square's north plaza (its pale bars, its pavilion and the house beside it), Herald Square, Greeley Square and Madison Square's fountain were compared with photographs on Wikimedia Commons, looked at only
+and not in the game: "UnionSqPlazaNth 20231024 163705138.MP.jpg", "Flagpole 20231024 164130.jpg", "3128-Greeley Square.JPG", "Greeley Square, Manhattan, New York, US.jpg", "Herald Square.JPG", "Herald Square wts.jpg",
+"Madison Square Fountain.JPG". The bars' places were read off the State's public air photographs of 2024. The figures and the bell on Herald Square are simple shapes of our own.
+
+Washington Square's Arch (its coffers, frames, frieze and the two men on its piers) and Bryant Park's restaurant and lanterns were compared with photographs on Wikimedia Commons, looked at only: "Washington Square Arch
+with the statue of Washington as commander-in-chief, New York City, October 2025.jpg", "Washington Square Arch, New York City, October 2025.jpg", "Washington Square Arch (55005704838).jpg", "Washington Square Park Arch
+direct shot.JPG", "Bryant Park Grill 2025.jpg", "Bryant Park NY.JPG". The carving is simpler than the real one and drawn by us.
+
 No picture, map or 3D data of Google was used.
 
 Heights and places of Belvedere Castle's terrace, hall, block, towers and pavilion: measured in NOAA's laser scan of New York of 2017 (data set 9306, public domain). The East River walk at 53rd to 60th Street was compared with open photos by motocultrice on Panoramax (CC BY-SA 4.0), looked at only; none is in the game.

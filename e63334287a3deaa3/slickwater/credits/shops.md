@@ -9,3 +9,4 @@
 The goods in the shop windows (`assets/tex/windows*.webp`) are our own: modelled in code by `tools/shops/windows.py` and rendered with Blender. The lettering on them is Blender's built-in font (Bfont, part of Blender; pictures rendered with Blender belong to whoever makes them) and, for the Chinese characters, Noto Sans CJK (SIL Open Font License 1.1), which comes with Blender.
 
 - Looked at, not copied: "40th Street (Manhattan) from 7th Avenue (May 2023)" on Wikimedia Commons, for the low black corner of West 40th Street and Seventh Avenue (558 Seventh Avenue in js/city/landmarks/chelsea-lofts.js). The sign and the pictures in its windows are our own.
+- Broadway's corners (which kind of shop, how the glass is divided): looked at, not copied, on Wikimedia Commons: categories "750 Broadway", "670 Broadway Brooks Brothers", "1333 Broadway".

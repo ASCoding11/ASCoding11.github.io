@@ -15,6 +15,7 @@
     id: 'evidence', num: 8, title: 'Evidence', kind: 'story', who: 'jonah', giver: 'fenn', at: 'garden', needs: ['keep-it-running'], pay: 1500,
     people: ['marlow', 'patrol', 'patrolf', 'sentry'],
     blurb: "Walter's notebook is in a City Patrol evidence cage. The way in is easy. You just have to be arrested.",
+    wear: function (mm, step) { return step === 'out' || step === 'end' ? { jonah: { hat: 'patrol' } } : null; },   // (Ed's)
     setup: function (mm) { K.be('jonah'); mm.trues = mm.lies = 0; mm.rough = false; mm.hat = false; },
     steps: [
       { id: 'arrest', text: 'Get arrested', sub: 'He would rather not. Nothing too serious.', at: function () { var v = K.now.cars.patrol; return v ? { x: v.pos.x, z: v.pos.z, r: 5 } : 'garden'; },

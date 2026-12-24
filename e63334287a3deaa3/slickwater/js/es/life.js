@@ -11,7 +11,7 @@ BackRoomLang.add({
   'Take it easy, take it easy!': '¡Calma, calma!',
   'Please! I don’t want any trouble!': '¡Por favor! ¡No quiero problemas!',
   'Okay! Okay! I’m not moving!': '¡Está bien! ¡Está bien! ¡No me muevo!',
-  'Whoa, whoa, whoa!': '¡Eh, eh, eh!',
+  'Let’s not do anything crazy!': '¡No hagamos ninguna locura!',
   'Somebody help me!': '¡Que alguien me ayude!',
   'I’m calling the patrol!': '¡Voy a llamar a la patrulla!',
   'This city, I swear…': 'Esta ciudad, te lo juro…',
