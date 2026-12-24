@@ -475,7 +475,7 @@
 
   var DEF = {
     id: 'door', num: 5, title: 'The Blue Door', where: 'Amalfi · that evening',
-    blurb: 'The Bureau\'s accountant has kept Halcyon\'s books for six years, and tomorrow they mean to deal with her. Tonight you knock at the blue door and bring her out. She knows the town and cannot fight. They are looking for her, not for you.',
+    blurb: 'Halcyon has found out the Bureau\'s accountant. Knock at the blue door tonight and bring her out. They are looking for her, not for you.',
     tips: ['Tip: tell Nora to wait round a corner, deal with the man ahead, then call her.', 'Tip: if a man runs at Nora, any blow will stop him. If he has hold of her, it frees her.', 'Tip: a lookout sees only the way he faces. The small map shows which way that is.'],
     atmos: 'dusk', start: { x: -22, z: 15, y: 2.6, yaw: Math.PI / 2 }, alert: true, reinforce: [['sentry', 'sentry']], armour: 100, shooters: 2,
     loadout: { corsa: 60, tern: 210, frag: 2, smoke: 2, _start: 'fists', _throw: 'smoke' },
