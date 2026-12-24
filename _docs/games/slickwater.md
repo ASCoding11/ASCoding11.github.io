@@ -16,7 +16,7 @@ check your work) **and `MANHATTAN.md`** (the plan for the map and how true each 
 **The map:** Manhattan from the Battery to 110th Street in metres, with the East River waterfront across the water
 to look at. `assets/city/` holds 1,100 tiles of 256 m made from the City's records: 58,872 buildings with their true
 place, height, shape and roof and a material and colour from the records, sidewalks, curbs, lane paint, trees and
-street things; `far.bin` draws every building beyond the tiles near you. South of 59th Street about 7,200 buildings
+street things; `far.bin` draws every building beyond the tiles near you. South of 59th Street more than 20,000 buildings
 are made one by one instead (`js/city/landmarks/`: some 1,200 landmarks by hand, the rest old houses, shops and
 lofts as rows in a list), checked against street photos, landmark reports and the City's laser scan; the parks and
 squares are laid out one by one (`js/city/parks/`, `assets/parks/`); shops get goods, names and awnings that suit
