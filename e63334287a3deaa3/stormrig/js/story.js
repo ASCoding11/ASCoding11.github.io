@@ -15,8 +15,10 @@
   };
   SR.hush = function () { if (cur) { if (cur.clip) cur.clip.stop(); cur.done = true; cur = null; } q.forEach(function (h) { h.done = true; }); q = []; SR.talking = false; if (SR.Hud && SR.Hud.sub) SR.Hud.sub(null); };
   function next() {
-    cur = q.shift() || null; SR.talking = !!cur; if (!cur) { if (SR.Hud) SR.Hud.sub(null); SR.emit('line', null, null); return; } var l = SR.LINES[cur.id], w = WHO[l[0]] || ['', '#fff'], s = SR.T(l[1]); cur.t = 0; cur.dur = Math.max(1.3, .55 + s.length * .055); cur.clip = SR.Audio && SR.Audio.voice ? SR.Audio.voice(cur.id, l[0]) : null; if (cur.clip && cur.clip.dur) cur.dur = cur.clip.dur + .22; if (SR.Hud) SR.Hud.sub(SR.T(w[0]), s, w[1]); SR.emit('line', cur.id, l[0]);
+    cur = q.shift() || null; SR.talking = !!cur; if (!cur) { if (SR.Hud) SR.Hud.sub(null); SR.emit('line', null, null, null); return; } var l = SR.LINES[cur.id], w = WHO[l[0]] || ['', '#fff'], s = SR.T(l[1]); cur.t = 0; cur.dur = Math.max(1.3, .55 + s.length * .055); cur.clip = SR.Audio && SR.Audio.voice ? SR.Audio.voice(cur.id, l[0]) : null; if (cur.clip && cur.clip.dur) cur.dur = cur.clip.dur + .22; if (SR.Hud) SR.Hud.sub(SR.T(w[0]), s, w[1]); SR.emit('line', cur.id, l[0], cur.o);
   }
+  // how far the line has got, by the sound itself where there is any (the faces go by this)
+  SR.lineTime = function () { if (!cur) return 99; var c = cur.clip, t = c && c.time ? c.time() : null; return t != null ? t : c && cur.t < .5 ? 0 : cur.t; };
   SR.storyFrame = function (real) { if (!cur || SR.G.paused) return; cur.t += real; if (cur.t >= cur.dur) { cur.done = true; next(); } };
   SR.resetLines = function () { SR.hush(); times = {}; };
 })();

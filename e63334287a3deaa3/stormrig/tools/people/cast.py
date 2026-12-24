@@ -55,6 +55,7 @@ def hue(lo, hi, smin=.25, vmin=.12, r=1.5):
         return soft(ok & (d / (mx + 1e-6) > smin) & (mx > vmin), r)
     return f
 def white(a): mx, mn = a[..., :3].max(2), a[..., :3].min(2); return soft((mx > 105) & (mx - mn < 34), 1.5)
+def dark(a): return soft((a[..., :3].max(2) < 92) & (np.ptp(a[..., :3], axis=2) < 34), 1.5)
 def notskin2(a): r, g, b = a[..., 0], a[..., 1], a[..., 2]; return 1 - soft((r > g + 10) & (g > b) & (r - b > 26) & (r > 60), 3)
 def grime(k=.35, seed=1, rgb=(38, 30, 22), where=None):
     """coal, oil and salt: broad smears darkened toward one dirty colour, with finer spatter in them"""
@@ -87,7 +88,7 @@ CAST = {
     # the Harbourmaster: her own claret tweed and spectacles
     'vane':     {'src': 'Professions/Business_Female_02', 'ops': {'body': [mul((.92, .84, 1.02), hue(330, 30, .3))]}},
     # the Wreckers: tarred oilskins, a docker, a masked stoker, and the foreman who does the rounds
-    'lampman':  {'src': 'Professions/Fire_Male_02', 'skip': ['opacity'], 'ops': {
+    'lampman':  {'src': 'Professions/Fire_Male_02', 'head': 'Professions/Fire_Male_05', 'skip': ['opacity'], 'ops': {
                  'body': [heal(.435, .215, .555, .262), heal(.085, .565, .185, .66), heal(.81, .565, .915, .66), tint((58, 52, 40), 1, hue(28, 70, .4), .85), tint((128, 112, 82), 1, both(white, box(0, .1, 1, .88)), .9), grime(.55, 3)],
                  'helmet': [heal(.40, .86, .49, .985), tint((52, 47, 38), 1, hue(28, 75, .4), .8), grime(.5, 5)]}},
     'stoker':   {'src': 'Professions/Fire_Male_07', 'skip': ['opacity'], 'ops': {
@@ -96,8 +97,9 @@ CAST = {
     'hand':     {'src': 'Professions/Delivery_Male_01', 'ops': {'body': [tint((70, 74, 58), 1, hue(335, 20, .45), 1.05), grime(.55, 11, where=notbox((0, .82, .26, 1), (.74, .82, 1, 1)))], 'head': [grime(.18, 3)]}},
     'foreman':  {'src': 'Adults/Male_Adult_05', 'ops': {'body': [mul((.55, .47, .40), notskin2), grime(.4, 12)]}},
     # the prisoners
-    'denzil':   {'src': 'Professions/Gardener_Male_01', 'ops': {'body': [grime(.45, 13)]}},
-    'jago':     {'src': 'Professions/Construction_Male_03', 'skip': ['tools'], 'ops': {'body': [tint((104, 70, 46), 1, hue(190, 250, .3), .9), grime(.5, 14)], 'helmet': [grime(.5, 15)]}},
+    'denzil':   {'src': 'Adults/Male_Adult_03', 'ops': {'body': [mul((1.02, .90, .74), box(.32, 0, .68, 1, 2)), tint((168, 158, 132), 1, hue(335, 12, .4), .8), grime(.5, 13, where=notskin2)]}},
+    'jago':     {'src': 'Adults/Male_Adult_04', 'ops': {'body': [tint((104, 78, 38), 1, both(either(box(.30, 0, .70, .87, 2), box(0, .43, .30, .83, 2), box(.70, .43, 1, .83, 2)), dark), .85),
+                 tint((46, 62, 68), 1, hue(170, 335, .35), .25), tint((62, 48, 38), 1, either(box(.21, .69, .395, 1, 2), box(.605, .60, .795, 1, 2)), .55), grime(.45, 14, where=notskin2)]}},
     'tamsin':   {'src': 'Adults/Female_Adult_07', 'ops': {'body': [grime(.5, 16, where=notskin2)]}},
     # not a person in the game: the bare athletic body the rigs' plates are measured on and their under-suit is made from
     'under':    {'src': 'Professions/Sports_Male_01', 'bare': True, 'size': {'body': 256, 'head': 128}},

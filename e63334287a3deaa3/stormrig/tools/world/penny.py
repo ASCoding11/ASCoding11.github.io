@@ -115,7 +115,7 @@ def shell(W):
     def side_(x, z0, z1, y0, y1): W.solid(x, (z0 + z1) / 2, F + y0, F + y1, WT / 2, (z1 - z0) / 2, mat='stone', cover=1)
     for x, L in ((X0 - WT / 2, [(z - w / 2, z + w / 2, y, y + hh) for z, y, w, hh in WIN]), (X1 + WT / 2, [(65.72, 67.08, 1.25, 3.0), (69.25, 71.15, 1.05, 2.8), (75.92, 77.28, 1.45, 2.85), (79.85, 80.85, 0, 2.1)])):
         e = Z0 - WT
-        for a, b, y0, y1 in L: side_(x, e, a, -3, h); side_(x, a, b, -3, y0) if y0 else None; side_(x, a, b, y1, h); e = b
+        for a, b, y0, y1 in L: side_(x, e, a, -3, h); side_(x, a, b, -3, y0) if y0 else None; side_(x, a, b, y1, h); W.solid(x, (a + b) / 2, F + y0, F + y1, .05, (b - a) / 2, mat='glass', see=1) if y0 else None; e = b     # (a pane in every window: else the camera backs out through it and films the room through the bars)
         side_(x, e, Z1 + WT, -3, h)
     W.solid(XC, Z1 + WT / 2, F - 3, F + EV + 1.5, gx, WT / 2, mat='stone'); [W.solid(XC + s * (dw / 2 + (gx - dw / 2) / 2), Z0 - WT / 2, F - 3, F + EV + .6, (gx - dw / 2) / 2, WT / 2, mat='stone', cover=1) for s in (-1, 1)]; W.solid(XC, Z0 - WT / 2, F + dh, F + RG, 2.6, WT / 2, mat='wood')
     for s in (-1, 1): W.solid(XC + s * gx / 2, zc, F + EV, F + RG + .25, gx / 2 + .2, L_ / 2 + WT + .3, ramp=[0, 0], mat='slate')

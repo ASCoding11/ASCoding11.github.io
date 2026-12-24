@@ -281,6 +281,14 @@
     x_bko1: ['wr', 'That was Barry!'], x_bko2: ['wr', "It's just thrown Colin!"], x_bko3: ['wr', 'I want to go home!'], x_bko4: ['wr', 'Fall back!'],
     x_bsky1: ['wr', 'Up there! In the sky!'], x_bsky2: ['wr', 'Shoot it down!'], x_bsky3: ['wr', "It's behind us! How is it behind us?"]
   };
+  // How a line is meant: what the speaker's face does while it lasts, and how much of it (js/face.js has the moods)
+  SR.FEEL = {}; [
+    ['smile', .9, 'c1_04 c4_07 c5_31 c5_36 c3_10'], ['smile', .65, 'c1_01 c1_33 c1_45 c2_05 c2_20 c2_21 c3_02 c3_31 c4_22 c5_30 c5_32 c5_27'], ['smile', .4, 'c1_15 c1_42 c1_51 c1_54 c3_12 c3_21 c4_20 c4_25 c4_38 c4_43 c4_46 c4_48 c5_24'], ['smile', .22, 'c1_10 c1_12 c3_13 c4_23'],
+    ['anger', 1, 'c1_61 c1_67 c2_30 c4_09'], ['anger', .7, 'c1_27 c4_24 c4_31 c5_17 c5_18'], ['anger', .45, 'c1_02 c1_25 c1_29 c1_70 c2_03 c2_07 c2_13 c4_33 c5_16 c5_19'], ['focus', .9, 'c1_08 c1_13 c2_11 c2_16 c2_24 c3_16 c3_18 c3_20 c3_48 c4_17 c4_41 c5_03 c5_21'], ['focus', .5, 'c1_31 c1_43 c1_52 c3_04 c3_36 c3_51 c3_53 c3_61'],
+    ['worry', 1, 'c2_31 c2_36 c4_12 c4_28 c4_36'], ['worry', .7, 'c1_65 c1_68 c2_12 c2_15 c2_23 c2_42 c4_02 c4_08 c4_44 c5_02'], ['worry', .45, 'c1_03 c1_26 c1_28 c2_22 c3_11 c3_17 c4_06 c4_18 c5_22'],
+    ['awe', .9, 'c1_69 c2_10 c4_21'], ['awe', .4, 'c4_39 c5_35 c5_05'], ['effort', .7, 'c1_22 c2_44 c4_14'], ['sad', .75, 'c4_37 c5_23']
+  ].forEach(function (f) { f[2].split(' ').forEach(function (id) { SR.FEEL[id] = f; }); });
+
   // the Spanish for the subtitles: js/es.js has it by id
   if (window.SR_ES && window.BackRoomLang) { var es = {}; for (var id in SR.LINES) if (window.SR_ES[id]) es[SR.LINES[id][1]] = window.SR_ES[id]; window.BackRoomLang.add(es); }
 })();
