@@ -215,7 +215,12 @@
       r = die(p) * sum; for (i = 0; i < list.length; i++) if (w[i] && (r -= w[i]) <= 0) return list[i];
       return p.place;
     }
-    function through(w, id) { var r = MAP.room[id].r; return w.pts.some(function (q) { return q[0] > r[0] && q[0] < r[2] && q[1] > r[1] && q[1] < r[3]; }); }      // does that walk go through that room?
+    // does that walk go through that room? Its corners may all lie outside while a straight stretch between two of them cuts across, so it is the stretches that count
+    function through(w, id) {
+      var r = MAP.room[id].r; return w.pts.some(function (q, i) {
+        var p = w.pts[i ? i - 1 : 0], lo = 0, hi = 1, n, d, a, b; for (n = 0; n < 2; n++) { d = q[n] - p[n]; if (!d) { if (p[n] <= r[n] || p[n] >= r[n + 2]) return false; continue; } a = (r[n] - p[n]) / d; b = (r[n + 2] - p[n]) / d; if (a > b) { d = a; a = b; b = d; } if (a > lo) lo = a; if (b < hi) hi = b; } return p === q || lo < hi;
+      });
+    }
     function until(p) { return p.legs[p.legs.length - 1].t2; }
     function soonest() { var b = 0, i; for (i = 1; i < people.length; i++) if (until(people[i]) < until(people[b])) b = i; return people[b]; }
     function next(p) {                                 // their stop is over: free the place, pick another and work out the walk
@@ -230,7 +235,7 @@
     // with the round from wherever they are
     function take(p) { if (p.ctl) return p.ctl; hold(p, p.place, -1); p.legs = [{ t0: time, t1: time, t2: Infinity, path: null, len: 0, place: p.place, k: 0 }]; p.leg = p.legs[0]; p.k = 0; p.ox = p.oz = 0; return p.ctl = { anim: null }; }
     function back(p) {
-      if (!p.ctl) return; var c = floor.on(p.kind, p.x, p.z), to, w; p.ctl = null; p.place = { n: -1, c: c, x: p.x, z: p.z, clash: [], room: '' }; to = choose(p); if (to.n < 0) to = (p.guard ? floor.posts : floor.places)[0];
+      if (!p.ctl) return; var c = floor.on(p.kind, p.x, p.z), to, w, n; p.ctl = null; p.place = { n: -1, c: c, x: p.x, z: p.z, clash: [], room: '' }; for (n = 0; n < 6; n++) { to = choose(p); if (p.guard || !o.shut || to.n < 0 || !(w = floor.way(p.kind, c, to)) || !through(w, o.shut)) break; } if (to.n < 0) to = (p.guard ? floor.posts : floor.places)[0];
       w = floor.way(p.kind, c, to); hold(p, to, 1); p.place = to; if (w && w.pts.length < 2) w = null; var t1 = time + (w ? TURN + w.len / WP.PACE : 0); p.legs = [{ t0: time, t1: t1, t2: t1 + stay(p, to), path: w && w.pts, len: w ? w.len : 0, place: to, k: 0 }];
     }
 
@@ -240,8 +245,8 @@
     function run(p, dt) {
       var e = p.flee, i, q, best = null, bd = -1, d, dx, dz, w; e.t += dt; if (e.t < e.wait) return;
       if (!e.pts) {
-        for (i = 0; i < 14; i++) { q = floor.places[Math.floor(Math.random() * floor.places.length)]; if (q.shut || q.kind === 'sit' || !floor.maps['visitor' + q.n]) continue; dx = q.x - p.x; dz = q.z - p.z; d = dx * dx + dz * dz; if (d < 50 || d > 420) continue; d = (q.x - e.x) * (q.x - e.x) + (q.z - e.z) * (q.z - e.z) - d * 0.4; if (d > bd) { bd = d; best = q; } }
-        w = best && floor.way('visitor', floor.on('visitor', p.x, p.z), best); if (!w || w.pts.length < 2) { p.flee = null; return; } take(p); e.pts = w.pts;
+        for (i = 0; i < 14; i++) { q = floor.places[Math.floor(Math.random() * floor.places.length)]; if (q.shut || q.kind === 'sit' || (o.shut && q.room === o.shut) || !floor.maps['visitor' + q.n]) continue; dx = q.x - p.x; dz = q.z - p.z; d = dx * dx + dz * dz; if (d < 50 || d > 420) continue; d = (q.x - e.x) * (q.x - e.x) + (q.z - e.z) * (q.z - e.z) - d * 0.4; if (d > bd) { bd = d; best = q; } }
+        w = best && floor.way('visitor', floor.on('visitor', p.x, p.z), best); if (!w || w.pts.length < 2 || (o.shut && through(w, o.shut))) { p.flee = null; return; } take(p); e.pts = w.pts;
       }
       q = e.pts[Math.min(e.k, e.pts.length - 1)]; dx = q[0] - p.x; dz = q[1] - p.z; d = Math.sqrt(dx * dx + dz * dz); if (d < 0.35) e.k++;
       if (e.k >= e.pts.length || e.t > 6.5) { p.flee = null; back(p); return; }
@@ -451,6 +456,6 @@
     }
     function drop(p) { var i = people.indexOf(p); if (i < 0) return; shelve(p); people.splice(i, 1); }
     var c = { wild: 0 }; begin(o.time || 0);
-    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, disguise: disguise, take: take, back: back, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone, open: open, add: add, drop: drop, seize: seize, rush: rush, there: function (p, t) { var q = there(p, t); return { x: q.x, z: q.z, a: q.a, walk: q.walk, sit: q.sit }; } }; for (var k in all) c[k] = all[k]; return c;
+    var all = { people: people, looks: types, step: step, draw: draw, ready: ready, dress: dress, disguise: disguise, take: take, back: back, through: through, gawp: function (at) { gawp = at; }, where: where, plan: plan, floor: floor, stats: stats, time: function (t) { if (t !== undefined) { time = t; plan(t); people.forEach(function (p) { p.live = false; }); } return time; }, panic: panic, gone: gone, open: open, add: add, drop: drop, seize: seize, rush: rush, there: function (p, t) { var q = there(p, t); return { x: q.x, z: q.z, a: q.a, walk: q.walk, sit: q.sit }; } }; for (var k in all) c[k] = all[k]; return c;
   };
 })();

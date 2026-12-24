@@ -4,7 +4,7 @@
  *
  * THE LOOP. Trees drop logs (LOG value = species v). The sawmill turns a log into a plank (x3), the workshop a plank into
  * furniture (x3 again). The market buys planks and furniture; the money lands on its counter for you to pick up.
- * PADS are the dashed squares on the ground: stand on one and your cash runs into it; full, it builds what it names.
+ * PADS are the dashed squares on the ground: stand on one and press its button, and your cash runs into it; full, it builds what it names.
  * A pad with max > 1 is an upgrade that comes back with the next level's price (cost = c x g^level).
  * req: pads that must be finished first (any level), or '@sold' (after your first sale).
  */
@@ -122,6 +122,9 @@
     { id: 'jack3',    kind: 'jack',   name: 'Hire a lumberjack',   x: -15,  z: 8,    a: 'hills',    req: ['hills'],    c: 300000, g: 8,    max: 3, grove: 'hills' },
     { id: 'nursery',  kind: 'nursery', name: 'Tree nursery',       x: -20.5, z: 8.6,   a: 'hills',    req: ['hills'],    c: 60000,  g: 1.5,  max: 60 },
     { id: 'makers',   kind: 'hall',   name: "Makers' House",      x: 35,   z: 5.6,  a: 'forest',   req: ['hills'],    c: 2e7,   g: Math.sqrt(5), max: 3 },
+    // over the river (D.FAR): both stay for good, like the Great Lodge. a: 'far' is the bank, there once the bridge is
+    { id: 'bridge',   kind: 'bridge', name: 'Bridge over the river', x: 33.4, z: 10.4, a: 'forest', req: ['cherry'],   c: 6e7 },
+    { id: 'logrun',   kind: 'logrun', name: 'Log run',            x: 37.6, z: 19.6, a: 'far',      req: ['bridge'],   c: 3e8 },
     { id: 'redwoods', kind: 'area',   name: 'Open the Giant Redwoods', x: -1.2, z: -8.7, a: 'meadow', req: ['hills'], c: 1e9, area: 'redwoods' },
     { id: 'cherry',   kind: 'wood',   name: 'Plant cherry trees', x: 23.6, z: 10.4, a: 'forest',   req: ['hills'],    c: 4e6 },
     { id: 'golden',   kind: 'wood',   name: 'Plant golden trees', x: -5.0, z: -14.6, a: 'redwoods', req: ['redwoods'], c: 1.5e11 },
@@ -187,6 +190,25 @@
       ['pole', 'School flag', [-10.8, 0.5]], ['cookies', 'Cookie stall', [18, 0.7]], ['sail', 'Sailing boat', [10.4, 14.6], 3.6], ['sheep', 'Two sheep', [-19.6, -10.6]], ['lights', 'Party lights', [-5.6, 16.6], 5.6], ['sheet', 'Jumping sheet', [-16.2, 4.7]], ['nook', 'Reading corner', [-28, 3.5]], ['chimes', 'Wind chimes', [27, 11.2]],
       ['seesaw', 'Seesaw', [36, 9.4]], ['cake', 'Giant cake', [36.5, -5.8]], ['light', 'Lighthouse', [-19.4, 17.7], 7.4], ['pumpkin', 'Giant pumpkin', [-22.4, -0.7]], ['balloon', 'Hot-air balloon', [15.4, 18.2], 7.4], ['engine', 'Little fire engine', [16.2, -10.7]], ['owl', 'Stone owl', [-13.9, -6.4]], ['band', 'Bandstand', [-25, -10]]] };
 
+  // THE FAR BANK, south of the Oak Forest (river.js the rules, bank.js the looks), between the Makers' House and the Giant
+  // Redwoods: two things to do by hand. rect: the ground there; walk: the bridge. plots, near, r: where the giant trees grow,
+  // how close you stand to plant, how thick they are. hits: swings to fell one. seeds: min minutes to grow, sec seconds of
+  // sales it pays. at: at which seed of its sort each new kind comes up. trees: eight kinds for each seed, in that order.
+  // run: one every `every` seconds, `secs` long, worth up to `sec` seconds of sales; at: where you start it, x and lanes:
+  // where the bridge crosses the logs' way, reach: how close to a lane you must stand, good: the share of a good run.
+  D.FAR = { rect: [18, 41, 16.8, 24], walk: [32.2, 34.6, 11.4, 17.4], plots: [[21.8, 20.6], [27.4, 20.6], [33.4, 21.8]], near: 2.5, r: 0.8, hits: 12, kinds: 8,
+    seeds: [{ id: 'quick', name: 'Quick seed', min: 4, sec: 20, at: [1, 3, 8, 18, 34, 56, 84, 118] }, { id: 'big', name: 'Big seed', min: 12, sec: 45, at: [1, 3, 7, 15, 27, 43, 63, 86] },
+      { id: 'slow', name: 'Sleepy seed', min: 60, sec: 120, at: [1, 3, 6, 11, 18, 28, 41, 56] }],
+    trees: ['Apple tree', 'Lemon tree', 'Pom-pom tree', 'Umbrella tree', 'Beach palm', 'Lollipop tree', 'Cloud tree', 'Rainbow tree',
+      'Lantern fir', 'Weeping willow', 'Mushroom tree', 'Balloon tree', 'Zigzag tree', 'Flower cactus', 'Donut tree', 'Snowflake tree',
+      'Moon tree', 'Lava tree', 'Candy cane tree', 'Coin tree', 'Crystal tree', 'Firework tree', 'Peacock tree', 'Royal tree'],
+    run: { every: 300, secs: 34, sec: 40, at: [30.4, 18.6], x: 33.4, from: 49, lanes: [13.5, 14.6, 15.7], reach: 0.62, good: 0.7, more: 0.05, top: 9.5,
+      // from: after how many good runs this is what comes; the last one is the one you keep playing, a little faster each time
+      levels: [{ from: 0, name: 'Catch the logs', gap: 2.2, speed: 5 }, { from: 2, name: 'New: faster logs', gap: 1.8, speed: 6.2 }, { from: 6, name: 'New: golden logs count as three', gap: 1.8, speed: 6.2, gold: 1 },
+        { from: 12, name: 'New: two at once. Stand between them', gap: 2, speed: 6.2, gold: 1, pair: 1 }, { from: 20, name: 'New: ducks. Let them swim by', gap: 1.7, speed: 6.6, gold: 1, duck: 1 },
+        { from: 32, name: 'New: logs that change lanes', gap: 1.7, speed: 6.6, gold: 1, turn: 1 }, { from: 48, name: 'New: white water, very fast', gap: 1.5, speed: 8.6, gold: 1, pair: 1 },
+        { from: 68, name: 'New: everything at once', gap: 1.4, speed: 7.6, gold: 1, pair: 1, duck: 1, turn: 1 }] } };
+
   D.PLAYER = { speed: 6, cap: 8, capPer: 2, dmg: 1, axeMult: 1.45, swing: 0.42, reach: 1.75, xfer: 0.07, bootsPer: 0.08, start: [0, 5.5] };
   D.HELPER = { speed: 3.8, cap: 5, chop: 2.2, crewSpeed: 0.12, bagsPer: 2, forkCap: 4, forkSpeed: 0.85, bossSpeed: 4.6 };
   // operators (sawyer, carpenter) stand at their machine: while they work it runs faster and what it makes is worth more
@@ -202,7 +224,9 @@
   // per level: machine speed +25%, market prices +50%, trees grow back 5% faster, everything sells for 5% more, furniture
   // for another 8% more. The last three are the long ladders of the later areas, so there is always something near to buy.
   D.UPG = { spd: 0.25, price: 0.5, nursery: 0.05, kiln: 0.05, carve: 0.08 };
-  D.PAY = { still: 1, time: 0.5, min: 4 };               // pads: seconds you stand still first, seconds to fill an affordable pad, min $/s
+  // PADS never take money by themselves: the button (E) puts it in, over `time` seconds (core.putIn). Only small change, a
+  // level that costs less than `share` of your cash, is bought just by standing still: after `still` seconds, then one every `next`.
+  D.PAY = { still: 1, time: 0.5, next: 0.33, share: 0.05 };
   D.OFFLINE = { eff: 0.5, cap: 10800, pro: 21600 };   // away pay: 50% for up to 3 h; Idle Pro 100% for up to 6 h
   D.LEGACY = { unit: 1e6, per: 0.1, pow: 0.3, stone: [-10.4, 10.45], zone: [-7.9, 10.4], stop: 0.6 };  // points = floor(10 (run / unit)^pow); each +10% income. stop: seconds you stand on the star spot before its card opens
   // LEGACY UPGRADES, kept for good. Every Legacy point earned is also a seed to spend here (spending seeds never lowers
@@ -252,7 +276,14 @@
   // BIG ORDERS, once the workshop stands: somebody wants so many pieces, everything sold while you play counts, and the
   // finished order pays a bonus. Each is as many as the last one's pace sells in `secs` seconds of play, so one is always
   // finished within a visit, also late in a camp when the next pad is a day of saving away. pay: seconds of income.
-  D.ORDER = { secs: 240, first: 40, min: 20, max: 5000, pay: 60, who: ['the school', 'the bakery', 'the boat yard', 'the farm', 'the hotel', 'the fire station', 'the library', 'the music shop'] };
+  // WHO IS NEXT. Once the Autumn Hills are open, two shops ask at the end of each order: the first gets what it always got, the
+  // other wants something special (kinds, in turn: k only this kind of thing, x how many times as many pieces, pay seconds of
+  // income, secs: the time it must be done in, or it pays `late`). For `pick` seconds you can change to the other one; if you do nothing,
+  // the first one it is, and what you sold meanwhile counts for either. Every order for a shop makes the next one for it pay
+  // `loyal` more, up to `most` of them, and after signs[0], signs[1], signs[2] orders its sign over the river gets better.
+  D.ORDER = { secs: 240, first: 40, min: 20, max: 5000, pay: 60, who: ['the school', 'the bakery', 'the boat yard', 'the farm', 'the hotel', 'the fire station', 'the library', 'the music shop'],
+    pick: 30, loyal: 0.05, most: 10, signs: [3, 8, 16], ico: ['🏫', '🥐', '⛵', '🐄', '🏨', '🚒', '📚', '🎺'],
+    kinds: [{ k: 'furn', x: 1, pay: 75 }, { k: '', x: 1, pay: 95, secs: 200, late: 40 }, { k: '', x: 2.5, pay: 165 }, { k: 'plank', x: 1, pay: 75 }] };
   D.INC = 300;            // S.inc, the average income: over how many seconds of play
   D.BAL = 2;              // the price list saves are stamped with (core.js oldPrices)
 

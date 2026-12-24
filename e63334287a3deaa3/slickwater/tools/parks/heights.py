@@ -17,17 +17,22 @@ STEP = .025
 # retaining walls the scan shows and the map lacks: x, z, x, z ...
 MORE = {'union': [[877.9, 2322.8, 878.1, 2335.6], [853.2, 2281.6, 854, 2279.2, 863.6, 2279, 866, 2276.2, 870, 2275.2]]}
 
+# ground the scan's makers did not call ground (a field on a roof): there every pulse of its last kind counts, the lower ones; metres a step of the letters
+SOFT = {'hunger': ([-9.5, 5407, 43.5, 5437], .085)}
+
 
 def lines(J, kinds): return [np.array(l[4], float).reshape(-1, 2) / 50 for l in J['l'] if l[0] in kinds] + [np.array(l[4][-2:] + l[4][:2], float).reshape(-1, 2) / 50 for l in J['l'] if l[0] in kinds and l[3]]
 
 
 def heights(k, J):
     b = J['b']; w, h = int((b[2] - b[0]) * 2), int((b[3] - b[1]) * 2); P = scan.points(b[0], b[1], b[2], b[3]); g = P[P[:, 3] == 2]
+    if k in SOFT: q = SOFT[k][0]; g = np.concatenate([g, P[(P[:, 3] == 1) & (P[:, 0] > q[0]) & (P[:, 2] > q[1]) & (P[:, 0] < q[2]) & (P[:, 2] < q[3])]])
     inside = np.zeros((h, w), bool); from PIL import Image, ImageDraw
-    m = Image.new('1', (w, h)); d = ImageDraw.Draw(m)
-    for q in J['g']:
+    for q in J['g']:     # (each piece with its own holes: what lies in one's hole is another's)
+        m = Image.new('1', (w, h)); d = ImageDraw.Draw(m)
         for n, r in enumerate(q[2:]): d.polygon([(r[i] / 50, r[i + 1] / 50) for i in range(0, len(r), 2)], fill=1 if not n else 0)
-    inside = np.array(m); bar = Image.new('1', (w, h)); d = ImageDraw.Draw(bar)
+        inside |= np.array(m)
+    bar = Image.new('1', (w, h)); d = ImageDraw.Draw(bar)
     for l in lines(J, ('wall',)): d.line([tuple(p) for p in l], fill=1, width=1)
     bar = np.array(bar); i = ((g[:, 0] - b[0]) * 2).astype(int).clip(0, w - 1); j = ((g[:, 2] - b[1]) * 2).astype(int).clip(0, h - 1)
     # the streets round it: how the ground runs along the four edges of the box (the middle of every 12 m), and between them a surface that joins all four
@@ -36,7 +41,7 @@ def heights(k, J):
     N, So, Wst, Ea = edge(v * Z < 3, u, X), edge((1 - v) * Z < 3, u, X), edge(u * X < 3, v, Z), edge((1 - u) * X < 3, v, Z)
     c00, c10, c01, c11 = (N(0) + Wst(0)) / 2, (N(1) + Ea(0)) / 2, (So(0) + Wst(1)) / 2, (So(1) + Ea(1)) / 2
     base = (1 - v) * N(u) + v * So(u) + (1 - u) * Wst(v) + u * Ea(v) - ((1 - u) * (1 - v) * c00 + u * (1 - v) * c10 + (1 - u) * v * c01 + u * v * c11); y = g[:, 1] - base; o = np.argsort(j * w + i, kind='stable'); q = (j * w + i)[o]; y = y[o]; T = np.full(h * w, np.nan)
-    for a in np.split(np.arange(len(q)), np.flatnonzero(np.diff(q)) + 1): T[q[a[0]]] = np.median(y[a])
+    for a in np.split(np.arange(len(q)), np.flatnonzero(np.diff(q)) + 1): T[q[a[0]]] = np.percentile(y[a], 30 if k in SOFT else 50)
     T = T.reshape(h, w); T[bar] = np.nan
     # the map's walls may be a metre off: what lies within 1.5 m of one is forgotten and takes the ground further in on its own side
     B = np.pad(bar, 3); band = np.zeros_like(bar)
@@ -62,6 +67,7 @@ if __name__ == '__main__':
     for l in MORE.get(k, []):
         q = ['wall', 150, 0, 0, [round((v - J['b'][i & 1]) * 100) for i, v in enumerate(l)]]
         if q not in J['l']: J['l'].append(q)
+    if k in SOFT: STEP = SOFT[k][1]
     T = heights(k, J); v = np.round(T / STEP).astype(int).clip(0, 91); h, w = T.shape
     print('most %.2f, over 0.5 m: %.0f m2, over 1.2 m: %.0f m2' % (T.max(), (T > .5).sum() / 4, (T > 1.2).sum() / 4))
     if len(sys.argv) > 2 and sys.argv[2].endswith('.png'):

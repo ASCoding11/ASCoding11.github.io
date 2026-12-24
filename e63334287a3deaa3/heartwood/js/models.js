@@ -157,5 +157,5 @@
   var ITEM = { log: { h: 0.32 }, plank: { h: 0.12 }, furn: { h: 0.5 }, coin: { h: 0.06 } };
 
   // trees.js, folk.js and yard.js add everything else: M.tree, M.person, M.sawmill and so on
-  HW.Models = { lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad, ITEM: ITEM, animPerson: animPerson, posePerson: posePerson, animPet: animPet, zone: zone, padMesh: padMesh, iconTex: iconTex };
+  HW.Models = { lin: lin, mat: mat, basic: basic, mesh: mesh, G: G, grad: grad, ITEM: ITEM, animPerson: animPerson, posePerson: posePerson, animPet: animPet, zone: zone, padMesh: padMesh, iconTex: iconTex, pict: pictTex };
 })();

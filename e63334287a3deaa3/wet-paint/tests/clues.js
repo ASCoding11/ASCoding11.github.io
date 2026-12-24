@@ -23,12 +23,12 @@ const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://l
           if (m === 3) { const fit = C.people.filter(q => B.sure(q) && B.fits(q, f) === 3); o.three++; if (fit.some(q => !thief(q))) o.wrong++; }
           if (m === 2 && !seen[k + key]) { seen[k + key] = 1; const fit = C.people.filter(q => B.fits(q, f) === 2 && !thief(q)).length; o.two++; o.most = Math.max(o.most, fit + 1); }
         });
-        C.people.forEach(q => { if (q.guard || q.gone || thief(q)) return; if (q.peek) o.peeks++; if (i % 10 === 0) { if (q.shown && q.__o && q.__o.shown && q.__o.i === i - 10 && !(C.wild > 0) && Math.hypot(q.x - q.__o.x, q.z - q.__o.z) > 1.2 && J.time - moved > 2) { o.runs++; } q.__o = { x: q.x, z: q.z, i, shown: q.shown }; } });
+        C.people.forEach(q => { if (q.guard || q.gone || thief(q)) return; if (q.peek && (!J.book.glancers || J.book.files.some(f => f.t.p.id === q.id && !f.t.caught && f.deed && !f.deed.gone && f.deed.what === 'glance'))) o.peeks++; if (i % 10 === 0) { if (q.shown && q.__o && q.__o.shown && q.__o.i === i - 10 && !(C.wild > 0) && Math.hypot(q.x - q.__o.x, q.z - q.__o.z) > 1.2 && J.time - moved > 2) { o.runs++; } q.__o = { x: q.x, z: q.z, i, shown: q.shown }; } });
         if ((J.tip && J.tip.till > J.time) || J.clues.length || J.spots.length || B.files.some(f => !f.t.caught && f.where && !f.where.gone)) { sign = J.time; quiet = 0; } else o.idle = Math.max(o.idle, quiet += 1 / 20);
         J.wanted.forEach((w, k) => { if (w.step > steps[k] && w.step > 2) { o.thefts++; if (J.time - sign > 15) o.blind.push(l + 1); } steps[k] = w.step; });
       } } }); return o; });
   ok(r.two > 40 && r.most <= 3, r.two + ' times two clues: never more than three visitors who fit them', r); ok(r.three > 200 && !r.wrong, 'three clues: only ever a thief fits', r); ok(r.stood > 200 && !r.falseRoom, 'the room on the screen is the one they are in or going to, or it is crossed out', r);
-  ok(!r.runs && !r.peeks, 'no visitor runs or looks over their shoulder unless the whole room is in a panic', r); ok(r.idle <= 15, 'something to go on at least every 15 seconds, for somebody who goes nowhere in particular (longest gap ' + r.idle.toFixed(1) + ' s)', r); ok(r.thefts > 8 && !r.blind.length, r.thefts + ' thefts, each with a sign in the 15 seconds before', r);
+  ok(!r.runs && !r.peeks, 'no visitor runs unless the whole room is in a panic, and none looks over their shoulder where that means something: on the first level, or while it is a clue about somebody dressed like them', r); ok(r.idle <= 15, 'something to go on at least every 15 seconds, for somebody who goes nowhere in particular (longest gap ' + r.idle.toFixed(1) + ' s)', r); ok(r.thefts > 8 && !r.blind.length, r.thefts + ' thefts, each with a sign in the 15 seconds before', r);
 
   // the right shirt, in the right room, back at the same painting: from now on that is the thief
   const back = await p.evaluate(() => {
