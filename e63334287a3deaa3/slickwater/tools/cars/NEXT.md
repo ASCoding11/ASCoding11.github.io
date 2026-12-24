@@ -81,6 +81,10 @@ Still missing, worst first:
 
 ## 4. Wanted from other parts
 
+- **Buildings stand across the FDR (the city's).** In the real city they are built over it; here their walls go down to the road, so a player cannot drive up the East Side. Traffic goes
+  through them because it runs on rails. `Q=low node tests/play.js tests/cars-lanes.js` lists every one: the UN (z 39 to 221), Sutton Place (-731 to -871), E 63 St (-1437 to -1536),
+  E 66 to 71 St (-1671 to -2074), and small streets (Fletcher, Shinbone, Trinity Pl, E 17, W 79). The ground under them is still `kind` 0 (road), so the tile worker can tell: over road, a wall
+  should start 5.5 m up, with a ceiling and a few columns.
 - HUD: height above the ground in the helicopter; no street turn card on the river or in the air.
 - Map: icons for `RP.Boats.AT` and `RP.Helis.AT`.
 - Police: something to do about a helicopter.
