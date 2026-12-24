@@ -780,7 +780,7 @@
     // the lower terrace (16.5 to 18 m, rising westward), by the stair path: its frame follows the ground, posts
     // between the trees (which stand on a 6 x 5 m grid)
     (function (p) {
-      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) { var mid = a === 1 && b === 1; K.tree('lemon', p[0] - 6 + a * 6 - (mid ? 2.6 : 0), p[1] - 5 + b * 5 - (mid ? 2.6 : 0), p[2]); }   // (the middle one clear of the foot of the steps)
+      for (var a = 0; a < 3; a++) for (var b = 0; b < 3; b++) { var mid = a === 1 && b === 1, by = a === 2 && b === 0; K.tree('lemon', p[0] - 6 + a * 6 - (mid ? 2.6 : by ? -0.9 : 0), p[1] - 5 + b * 5 - (mid ? 2.6 : by ? -1.7 : 0), p[2]); }   // (the middle one clear of the foot of the steps; the one by the start out of the camera's face: it's the first picture of the game)
       K.wall(p[0] - 12, p[1] + 9, p[0] + 12, p[1] + 9, p[2] - 3, 3.1, 0.7, '#b9ac96', { mat: 'rubble', cmat: 'stone', uvs: 2 });
       K.pergola(p[0], p[1] - 0.8, 18, 15, p[2], 0, { h: 3.0, cols: 3, rows: 2, col: '#6d5a45', follow: true, lemons: true, draws: 0 });   // (0.8: no post stands on the steps)
     })([-150, -10, 16.5]);
