@@ -124,7 +124,7 @@ dov: I'd like to withdraw my notice!
 
 == swap story
 jonah: They know the car, they know your suit, and they know there's two of us.
-  > Conocen el carro, conocen tu traje y saben que somos dos.
+  > Conocen el auto, conocen tu traje y saben que somos dos.
 dov: That's everything about us.
   > Eso es todo sobre nosotros.
 jonah: So we stop being it. Pickup's under there. Jacket off.
@@ -157,7 +157,7 @@ jonah: Get in the truck, Dov.
 
 == quietride chat
 dov: This is a very dull car.
-  > Este carro es muy aburrido.
+  > Este auto es muy aburrido.
 jonah: That's the best thing about it.
   > Es lo mejor que tiene.
 dov: I was a very dull man, until about twelve.

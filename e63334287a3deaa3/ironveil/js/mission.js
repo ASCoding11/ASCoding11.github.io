@@ -32,7 +32,7 @@
     const o = D().objective(M), tg = MO.level.targets;
     MO.hud.objective(T('Objective'), T(exitOn ? (D().exitTitle || o.title) : o.title), o.done || 0, o.total || 0, o.count ? T(o.count) : '');
     MO.hud.setMarks(tg.map((t) => ({ get x() { return t.x; }, get z() { return t.z; }, y: t.my, label: T(t.label), opt: t.optional, get hide() { return t.planted || (t.hidden && t.hidden(M)) || (t.later && t.later(M) && Math.hypot(t.x - MO.player.pos.x, t.z - MO.player.pos.z) > LATER); } }))
-      .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8, label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }])
+      .concat([{ x: MO.level.exit.x, z: MO.level.exit.z, y: 1.8 + (MO.level.exit.y || 0), label: T(D().exitLabel || 'Exit'), exit: true, get hide() { return !exitOn; } }])
       .concat(D().marks ? D().marks(M) : []));       // a mission's own markers (a supply point)
   }
   M.objective = setObjective;
@@ -86,7 +86,7 @@
   function blow(t) {
     const P = MO.player, A = MO.audio;
     MO.fx.explosion(t.x, 0.6, t.z, t.big || 1.2); A.play('explosion', { x: t.x, y: 1, z: t.z, vol: 1 });
-    const d = Math.hypot(t.x - P.pos.x, t.z - P.pos.z); if (d < 7.5) P.damage(130 * (1 - d / 7.5), t.x, t.z);
+    const d = Math.hypot(t.x - P.pos.x, t.z - P.pos.z); if (d < 7.5) P.damage(130 * (1 - d / 7.5), t.x, t.z, 'blast');
     for (const s of MO.enemies.list) { const ds = Math.hypot(s.x - t.x, s.z - t.z); if (s.alive && ds < 5) s.hit(200, false, s.x - t.x, s.z - t.z, false, { x: t.x, y: 0.6, z: t.z, f: 5 + 4 * (1 - ds / 5), kind: 'blast' }); }
     finish(t);
   }
@@ -133,10 +133,13 @@
     const next = MO.missions.list.find((d) => d.num === def.num + 1); $('b-next').hidden = !next; if (next) $('b-next').textContent = T('Next: {t}', { t: T(next.title) });
     MO.audio.play('mission_done', { vol: 0.9 }); MO.audio.setIntensity(0); MO.emit('state', 'done');
   };
+  /* what killed you, first on the death screen (23 December 2026; before it said only where you come back in) */
+  const BY = { r: 'A rifleman shot you from {d} m away.', s: 'A man with a submachine gun shot you from {d} m away.', mg: 'The machine gun got you, from {d} m away.', nade: 'A grenade got you.', own: 'Your own grenade got you.', blast: 'You were too close to the blast.' };
+  const killer = () => { const P = MO.player, b = P.by; return b && BY[b.how] ? T(BY[b.how], { d: Math.max(1, Math.round(Math.hypot(b.x - P.pos.x, b.z - P.pos.z))) }) + ' ' : ''; };
   MO.on('dead', () => { if (MO.mp || (M.state !== 'play' && M.state !== 'intro')) return;      // (Versus has its own: you come back in a few seconds, mp.js)
     M.state = 'dead'; MO.audio.play('mission_fail', { vol: 0.8 }); MO.audio.setIntensity(0);
     document.getElementById('d-head').textContent = T(failLine ? 'Mission failed' : 'Killed in action');      // (Marcel shot, or the clock run out: nobody killed you)
-    const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : '';
+    const def = D(); document.getElementById('d-line').textContent = failLine ? T(failLine) + ' ' : killer();
     document.getElementById('d-line').textContent += cp ? T(def.cpLine) : T(def.startLine); setTimeout(() => { if (M.state === 'dead') MO.emit('state', 'dead'); }, 1500); });      // (only if you are still down: never put the death screen over a mission that has started again)
   M.hasCp = () => !!cp;
 })();

@@ -265,9 +265,11 @@
     if (p.vehicle) {
       // chase view: further back and higher, wider with speed; swings in behind the car when the look is left alone
       var vs = Math.abs(p.vehicle.v) / p.vehicle.ty.top;
-      dist = (p.vehicle.ty.water ? 9 : 6.2) + vs * 1.6 - aim * 2.2; h = 1.55 + (p.vehicle.ty.water ? 0.9 : 0.35); sh = aim * 0.5; fov += vs * 9;
+      dist = (p.vehicle.ty.water ? 9 : 6.2) + vs * 1.6 - aim * 2.2; h = 1.55 + (p.vehicle.ty.water ? 0.9 : 0.35); sh = aim * 0.5; fov = M.lerp(fov, 40 + (RP.settings.fov || 0), aim) + vs * M.lerp(9, 5, aim);   // (aiming brings a car behind you closer)
       C._idleLook = Math.abs(I.look.x) + Math.abs(I.look.y) > 1e-4 || p.aiming ? 0 : (C._idleLook || 0) + dt;
-      if (C._idleLook > 1.1 && Math.abs(p.vehicle.v) > 2) { C.yaw = M.dampAngle(C.yaw, p.vehicle.yaw + (p.vehicle.v < -1 ? Math.PI : 0), 2.2, dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
+      // (into a bend it looks a little ahead of the bonnet, not out of the far window)
+      var lead = p.vehicle.v < -1 ? Math.PI : M.clamp(p.vehicle.v / (p.vehicle.ty.wb || p.vehicle.ty.len * 0.5) * Math.tan(p.vehicle.steer || 0) * 0.5, -0.42, 0.42);
+      if (C._idleLook > 0.9 && Math.abs(p.vehicle.v) > 2) { C.yaw = M.dampAngle(C.yaw, p.vehicle.yaw + lead, 2.6, dt); C.pitch = M.damp(C.pitch, -0.16, 1.5, dt); }
     }
     // shoulder side: in cover, the side the player faces; otherwise right
     var side = cover ? (p.cover.side > 0 ? -1 : 1) : 1;

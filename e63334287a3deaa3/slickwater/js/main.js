@@ -40,24 +40,34 @@
   // ------------------------------------------------------------------ the city that is there, and getting to another part of it
   function here(x, z) { return RP.City.nearMissing === 0 && RP.Collide.ready(x, z) && (!RP.Rooms || RP.Rooms.settled(x, z)); }
   function sleep(ms) { return new Promise(function (ok) { setTimeout(ok, ms); }); }
-  function dark(on) { var f = $('fade'); f.classList.toggle('on', on); f.classList.remove('slow'); clearTimeout(dark.t); if (on) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
+  // first: from the title into the city, which takes a while: the picture is there at once. Otherwise only if it lasts
+  function dark(on, first) { var f = $('fade'); f.classList.toggle('on', on); if (on) { f.classList.toggle('slow', !!first); tellHow(0, 0); } clearTimeout(dark.t); if (on && !first) dark.t = setTimeout(function () { f.classList.add('slow'); }, 1400); }
+  // what we are waiting for: the blocks round there (counted), then the famous houses' close pieces, then the people of the job, and once, on the way in from the title, the card gets everything ready it will draw (R.warm)
+  var said = '';
+  function tellHow(what, share, a, b) {
+    var s = what === 4 ? RP.t('Light and color: {a} of {b}', { a: a, b: b }) : what === 1 && b ? RP.t('Streets: {a} of {b} blocks', { a: a, b: b }) : RP.t(what === 2 ? 'Doors, signs and windows' : what === 3 ? 'The people of the job' : 'The streets are on their way'), k = what === 4 ? 0.4 + share * 0.6 : what === 3 ? 0.38 : what === 2 ? 0.34 : share * 0.3;
+    if (s !== said) $('fadeSay').textContent = said = s; $('fadeBar').style.transform = 'scaleX(' + k.toFixed(3) + ')';
+  }
+  function count(t1, n) { if (t1) return tellHow(2); var C = RP.City, s = C.share(), left = C.nearMissing || 0, all = s < 1 ? Math.round(left / (1 - s)) : 0; if (!left && n < 4) return; if (left) count.all = all; tellHow(1, s, all ? all - left : count.all, all || count.all); }
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }
   // waits until the streets round there are in (the loop goes on turning meanwhile; tests turn it themselves)
   function wait(x, z, tell) {
-    var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; return new Promise(function (ok) { (function again() {
-      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
+    var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
+      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
       // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes)
       if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) || t - t0 > 40000) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
-    G.loading = true; dark(true); RP.HUD && RP.In.reset();
+    G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
     return sleep(RP.test ? 0 : 380).then(function () {
       if (o.fresh) begin({ x: x, y: y, z: z, yaw: yaw }, 'retry'); look(x, y, z); return wait(x, z);
-    }).then(function () { return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
+    }).then(function () { if (o.wait) tellHow(3); return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
       p = G.player; y = W.ground(x, z, (at.y == null ? 0 : at.y) + 1.6).y; if (o.car && v && !o.fresh) { v.pos.set(x, y, z); v.yaw = yaw; v.v = 0; if (v.vel && v.vel.set) v.vel.set(0, 0, 0); v.ppos = null; } else if (p && p.vehicle) RP.Vehicles.exit(p);
-      if (p) { p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); } W.navStale = true;
-      G.over = false; if (o.then) o.then(p); G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
+      if (p) { p.pos.set(x, y, z); p.vel.set(0, 0, 0); p.yaw = yaw; p.ppos = null; p.onGround = true; p.fallStart = y; p.graceT = G.time + 3; RP.Cam.reset(p); }
+      W.navStale = true; if (!o.warm) return; warmed = true; return R.warm(function (n, all) { tellHow(4, n / all, n, all); });
+    }).then(function () {
+      p = G.player; G.over = false; if (o.then) o.then(p); G.loading = false; acc = 0; if (RP.test && !RP.live) tick(1 / 60); dark(false); return p;
     });
   };
 
@@ -77,9 +87,11 @@
     if (y.x != null && shut(y.x, y.z)) { var g = RP.PLACES.garage, gd = g.door; y.x = gd ? gd[0] : g.x; y.z = gd ? gd[1] : g.z; y.y = null; y.yaw = gd ? gd[2] : 0; }
     var at = y.x == null ? RP.PLACES[first && RP.missions.list[first].at] || RP.PLACES.garage : { x: y.x, y: y.y, z: y.z, yaw: y.yaw }, cur = (RP.save.story || {}).cur; if (cur && !RP.missions.list[cur.id]) cur = null; go = cur || y.x == null && first && { id: first, step: 0 };
     RP.Clock.set(y.h); showScreen(null); $('hud').hidden = false; G.running = true; G.paused = false; if (!RP.test) lockPointer(); RP.Run.fresh();
-    try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} return Game.go(at, { fresh: true, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); if (!warmed) { warmed = true; R.warm(); } sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
+    try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} return Game.go(at, { fresh: true, first: true, warm: !warmed, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
   };
   var warmed = false;
+  // the people the game will open with (nothing else took as long after New game), fetched while you read the title
+  function early() { var cur = (RP.save.story || {}).cur, first = RP.missions.order[0], id = cur && RP.missions.list[cur.id] ? cur.id : first; if (id && RP.Run && RP.Run.cast) RP.Run.cast(id); }
   Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer();
     // (the dial stays dark until Broadway is in: it showed the street you left, then houses coming in one by one)
     if (!here(VIEW.x, VIEW.z)) { dark(true); clearTimeout(dark.t); wait(VIEW.x, VIEW.z).then(function () { if (!G.running && !G.loading) dark(false); }); }
@@ -235,7 +247,7 @@
     }).then(function () {
       return wait(focus.x, focus.z, function () { L.part(0.9 * RP.City.share()); });   // (the last tenth: the famous houses' fronts, and the first picture)
     }).then(function () {
-      G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
+      setTimeout(early, 200); G.loading = false; RP.buildMs = performance.now() - t0; var seen = false; try { seen = localStorage.getItem('slickwater:note') === '2'; } catch (e) {}
       showScreen(seen || RP.test ? 'title' : 'note'); var up = L.done(); if (!RP.test) { S.rest(); return up; } if ($('ls')) $('ls').style.display = 'none';
     }).then(function () { window.__ready = true; }).catch(function (e) { console.error(e); L.fail('The game stopped while it was starting.'); });
   };

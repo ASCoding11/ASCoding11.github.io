@@ -77,6 +77,7 @@
     for (i = 0; i < 12; i++) for (d = 1; d < 10; d++) { var X = x + Math.sin(i * TAU / 12) * d, Z = z + Math.cos(i * TAU / 12) * d; k = C.kind(X, Z); if (k === 0) break; if (k === 3 || k === 255 || C.height(X, Z) > 2) return true; } return false;
   }
   B.clear = [];   // places a landmark keeps free of street things: [x, z, half the side]
+  B.more = [];    // what a landmark adds of its own: function (tile, set), called while the tile's things are put together
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) { RP.Records.tile(t, free); RP.Paint.free(t); } t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) { if (k > 16 && A[i + 1] > 3 && C.height(A[i], A[i + 2]) < A[i + 1] - 3) continue; if (k > 4 && k < 16 && k !== 7 && k !== 13 && C.kind(A[i], A[i + 2]) === 4 && !taken(A[i], A[i + 2])) continue; if (k > 3 && k < 11 && k !== 7 && RP.Rooms && RP.Rooms.front && RP.Rooms.front(A[i], A[i + 2], 6)) continue; fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); } }   // (17 and up stand on roofs: gone with a building that a landmark took out)
@@ -109,6 +110,7 @@
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
     extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); }); CANAL.forEach(function (q) { if (q[1] >= t.x0 && q[1] < t.x0 + 256 && q[2] >= t.z0 && q[2] < t.z0 + 256) add(q[0], q[1], q[4] ? 0.65 : 0.15, q[2], q[3], q[4]); }); if (RP.Paint && RP.Paint.posts) RP.Paint.posts(t, function (x, z) { add('flex', x, 0, z, 0); }); boxes(t, near, S, add);
+    B.more.forEach(function (f) { f(t, S); });
     P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }
@@ -154,7 +156,12 @@
   function extras(t, near, add, R) {
     near.forEach(function (n) {
       var J = RP.Roads.N[n], K = B.corners(n); if (!J.sig || !K.length || !J.arms) return; var big = J.arms.filter(function (a) { return a.e.w > 14; }), manh = J.x < 1500 && J.z < 6600 && J.z > -3800, q = hh(J.x, J.z, 11);
-      if (manh && big.length && J.z < 2600 + 3600 * (q < 0.5 ? 1 : 0) && q < 0.34) { var c = K[Math.floor(q * 97) % K.length], a = c.i.e.w > c.j.e.w ? c.i : c.j, sgn = a === c.i ? 1 : -1, w = 5.5 + 5 * hh(J.x, J.z, 12), x = c.x + a.ux * w, z = c.z + a.uz * w, cb = RP.Flora.curb(x, z); if (cb && cb.d < 3.5 && free(t, x, z, 2.6)) { var o = 1.25 - cb.d; x -= Math.sin(cb.yaw) * o; z -= Math.cos(cb.yaw) * o; add(q < 0.17 ? 'cart1' : 'cart0', x, 0.15, z, cb.yaw); } }
+      if (manh && big.length && J.z < 2600 + 3600 * (q < 0.5 ? 1 : 0) && q < 0.34) { var f0 = Math.floor(q * 97), w = 5.5 + 5 * hh(J.x, J.z, 12), h;
+        for (h = 0; h < K.length * 2; h++) {   // (the next corner where the first has no room: a cart stands on the sidewalk with room to walk behind it, never on the road)
+          var c = K[(f0 + (h >> 1)) % K.length], a = c.i.e.w > c.j.e.w === !(h & 1) ? c.i : c.j, x = c.x + a.ux * w, z = c.z + a.uz * w, cb = RP.Flora.curb(x, z); if (a.e.L < w + 6 || !cb || cb.d > 3.5) continue; var sn = Math.sin(cb.yaw), cs = Math.cos(cb.yaw), o = 1.25 - cb.d; x -= sn * o; z -= cs * o;
+          if (![[0, 0], [1.7, 0], [-1.7, 0], [0, -2.3], [1.7, -2.3], [-1.7, -2.3]].every(function (p) { return WALKS[RP.City.kind(x + cs * p[0] + sn * p[1], z - sn * p[0] + cs * p[1])]; }) || !free(t, x, z, 2.6)) continue;
+          add(q < 0.17 ? 'cart1' : 'cart0', x, 0.15, z, cb.yaw); break;
+        } }
       if (manh && big.length && hh(J.x, J.z, 13) < 0.09) { a = big[0]; var s = a.s + 14, off = (a.r - a.l) / 2 + (hh(J.x, J.z, 14) - 0.5) * 2; if (a.e.L < s + 20) return; x = J.x + a.ux * s - a.uz * off; z = J.z + a.uz * s + a.ux * off; if (RP.City.kind(x, z) !== 0) return; add('steamstack', x, 0, z, 0); [[1.1, 0.4], [-1.1, 0.3], [0.2, 1.3], [-0.1, -1.4]].forEach(function (e, i) { add('cone', x + e[0], 0, z + e[1], i); }); (t.stSteam = t.stSteam || []).push(x, 2.9, z); }
     });
   }

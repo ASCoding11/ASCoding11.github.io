@@ -159,6 +159,8 @@ The rivers and the harbour, with a low swell and the skyline in them. `RP.Sea.he
 
 No single file over 25 MB. What isn't needed for the first minute loads later.
 
+**The look by day, measured against photographs** (`tools/photos/pairs.py tone`). The sky's light on streets and walls is almost grey (`S.neutral`, sky.js) and the sun takes over the blue it gives up. `R.PUNCH` (render.js) is the day's lift and contrast; `R.punch` fades it out at dusk, under rain clouds and indoors, so those keep their own look. On Low the same number rides along in whole eights of `toneMappingExposure`. The contrast has a soft foot: without it dark bronze and wet stone go solid black. Windows and the river mirror through `paneMirror` (js/city/light.js), which takes most of the blue out by day. Aim: the darkest 10 % at about .35, shade no bluer than b -.008.
+
 ## 6. Checking your work
 
 There is no graphics card in these containers: pictures come from a software renderer at about 10 a second, so use it for how things look and whether they work, and judge speed by draw calls, triangles, overdraw and milliseconds of script (`performance.now()` round your own code), not by frame rate.

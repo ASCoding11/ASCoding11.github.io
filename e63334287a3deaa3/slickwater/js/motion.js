@@ -77,6 +77,7 @@
   var LOOK = { nym07: 'old', nym15: 'old', nym19: 'old', nyf10: 'old', nyf17: 'old', nym14: 'office', nym16: 'office', nym17: 'office', nym18: 'office', nyf13: 'office', nyf14: 'office', nyf15: 'office', nyf16: 'office', nym23: 'office', nyf18: 'office', nym02: 'young', nym04: 'young', nym05: 'young', nym25: 'young', nyf08: 'young', nyf19: 'young' }, ANY = ['own', 'own', 'office', 'tourist', 'young', 'cool'];
   K.roleOf = function (kind, body) { return ROLE[kind] || ROLE[body.split('_')[0]] || (/^patrol/.test(body) ? 'patrol' : /^rob\d/.test(body) ? 'robber' : LOOK[body] || null); };
   // how somebody of the crowd walks (js/crowd.js)
+  K.suited = function (body) { return LOOK[body] === 'office'; };
   K.styleOf = function (body) { return LOOK[body] || ANY[Math.floor(Math.random() * ANY.length)]; };
   function roleClip(a, n) { var r = a.role + '.' + n; return a.sex === 'f' && A.clips[r + 'F'] ? r + 'F' : A.clips[r] ? r : null; }
   K.take = function (a) { var i = roleClip(a, 'idle'); if (i) a._idleN = i; a.gait('own'); };
