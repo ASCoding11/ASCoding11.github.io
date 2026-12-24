@@ -45,7 +45,7 @@ fare: Not a scratch. He'll say it's out of tune. He says that to everyone.
 
 == f-spy chat
 fare: Follow that car.
-  > Siga a ese carro.
+  > Siga a ese auto.
 [wait 1.4]
 fare: No, sorry. I've always wanted to say it. Just take me home, but fast.
   > No, perdón. Siempre quise decirlo. Lléveme a mi casa, pero rápido.

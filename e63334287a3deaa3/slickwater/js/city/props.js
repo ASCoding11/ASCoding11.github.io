@@ -77,6 +77,7 @@
     for (i = 0; i < 12; i++) for (d = 1; d < 10; d++) { var X = x + Math.sin(i * TAU / 12) * d, Z = z + Math.cos(i * TAU / 12) * d; k = C.kind(X, Z); if (k === 0) break; if (k === 3 || k === 255 || C.height(X, Z) > 2) return true; } return false;
   }
   B.clear = [];   // places a landmark keeps free of street things: [x, z, half the side]
+  B.more = [];    // what a landmark adds of its own: function (tile, set), called while the tile's things are put together
   function tile(t) {
     var S = P.set(), T = t.props, R = M.rng((t.tx * 7919 + t.tz * 104729) & 0xffffff), C = RP.City, i, j, a; hh = RP.Flora.hash; RP.Subway.tile(t); if (RP.Records) { RP.Records.tile(t, free); RP.Paint.free(t); } t.stLamps = []; var lamps = [], busy = [];
     function each(k, fn) { var A = T[k]; if (A) for (var i = 0; i < A.length; i += 6) { if (k > 16 && A[i + 1] > 3 && C.height(A[i], A[i + 2]) < A[i + 1] - 3) continue; if (k > 4 && k < 16 && k !== 7 && k !== 13 && C.kind(A[i], A[i + 2]) === 4 && !taken(A[i], A[i + 2])) continue; if (k > 3 && k < 11 && k !== 7 && RP.Rooms && RP.Rooms.front && RP.Rooms.front(A[i], A[i + 2], 6)) continue; fn(A[i], A[i + 1], A[i + 2], A[i + 3], A[i + 4], A[i + 5]); } }   // (17 and up stand on roofs: gone with a building that a landmark took out)
@@ -109,6 +110,7 @@
     each(21, function (x, y, z, yaw) { add('stack', x, y, z, yaw, 0.85 + hh(x, z, 2) * 0.3); });
     each(22, function (x, y, z, yaw) { add('dish', x, y, z, yaw); });
     extras(t, near, add, R); t.gr = []; plazas(t, add); if (RP.Dining) RP.Dining.put(t, add); near.forEach(function (n) { docks(n, t, S, add); }); CANAL.forEach(function (q) { if (q[1] >= t.x0 && q[1] < t.x0 + 256 && q[2] >= t.z0 && q[2] < t.z0 + 256) add(q[0], q[1], q[4] ? 0.65 : 0.15, q[2], q[3], q[4]); }); if (RP.Paint && RP.Paint.posts) RP.Paint.posts(t, function (x, z) { add('flex', x, 0, z, 0); }); boxes(t, near, S, add);
+    B.more.forEach(function (f) { f(t, S); });
     P.put('prop ' + t.k, S); if (t.near) solids(t, S, P.sets['tree ' + t.k]); t.stLamps = new Float32Array(t.stLamps); nameAt = 0;
   }
   function bike(S, x, y, z, yaw, c, lean) { return S.add('bike', x, y, z, yaw, 1, 1, P.tint(c[0], c[1], c[2]), 2000 + lean, yaw); }

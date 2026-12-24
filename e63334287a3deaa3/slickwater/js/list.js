@@ -44,6 +44,7 @@
       city/shapes
       city/trees
       city/notrees
+      city/flat
       city/furniture
       city/subway
       city/records
@@ -98,6 +99,7 @@
       city/landmarks/midwest5
       city/landmarks/midwest6
       city/landmarks/plaza
+      city/landmarks/unsite
       city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
@@ -117,6 +119,7 @@
       city/landmarks/chelsea-more
       city/landmarks/villagekit
       city/landmarks/villagehouse
+      city/landmarks/villagestoops
       city/landmarks/villageparts
       city/landmarks/villagedata
       city/landmarks/villageironfloors
@@ -133,6 +136,7 @@
       city/landmarks/midwest-rows
       city/landmarks/villages
       city/landmarks/villageswest
+      city/landmarks/fdr
       city/landmarks/villageseast
       city/landmarks/chelsearows
       city/landmarks/chelsea-houses
@@ -151,6 +155,8 @@
       city/landmarks/midwest-public
       city/landmarks/midwest11
       city/landmarks/midwest12
+      city/landmarks/arena
+      city/landmarks/mideast-mission
       city/landmarks/sohofronts
       city/landmarks/chelsea-soho
       city/landmarks/chelsea-soho2
@@ -182,17 +188,22 @@
       city/landmarks/civic
       city/landmarks/downtownrows
       city/landmarks/sohorows
+      city/landmarks/downtownside
       city/landmarks/downtownlofts
       city/landmarks/downtownmarks
       city/landmarks/downtownmore
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
       city/landmarks/sixthavenue
+      city/landmarks/sidestreets
+      city/landmarks/garment
       city/landmarks/fultonstreet
       city/landmarks/downtownplaces
       city/landmarks/downtownbway
       city/landmarks/downtowncourts
       city/landmarks/downtownwest
+      city/landmarks/downtownoffice
+      city/landmarks/libertyplaza
       city/landmarks/bridgefoot
       city/beyond
       es/landmarks
@@ -209,16 +220,22 @@
       city/landmarks/lowereast
       city/landmarks/lowereastown
       city/landmarks/lowereastchurch
+      city/landmarks/lowereastnewdata
+      city/landmarks/lowereastnew
+      city/landmarks/lowereastsite
       city/landmarks/eastsidedata
       city/landmarks/eastsidedata2
       city/landmarks/eastsidebays
       city/landmarks/eastside
+      city/landmarks/eastsideshapes
       city/landmarks/eastsidetowers
       city/landmarks/eastsidelofts
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/eastside-own
+      city/landmarks/eastsidedoors
       city/landmarks/mideast-corners
+      city/landmarks/mideast-faith
       city/landmarks/walls`,
 
     sound: `
@@ -226,6 +243,7 @@
       audio
       citysound
       placesound
+      nearsound
       passers
       motor
       music
@@ -251,6 +269,7 @@
       vehicles
       parked
       doors
+      loose
       boats
       helis
       tops
@@ -351,6 +370,7 @@
       city/riverside
       city/edges
       city/play
+      city/wayout
       es/yards`,
 
     story: `

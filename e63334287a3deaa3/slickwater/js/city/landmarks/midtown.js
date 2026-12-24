@@ -258,7 +258,7 @@
       var n = 12, i, E = [], W = [], y = function (t) { return 17.2 + 6 * Math.pow(Math.max(0, 0.72 - t) / 0.72, 1.6) + Math.max(0, t - 0.72) * 3; }, side = function (t) { return Math.pow(Math.min(1, t / 0.72), 0.8); };
       for (i = 0; i <= n; i++) { var t = i / n, z = -28.8 + 116.8 * t; W.push([1705.3 + 9 * side(t), y(t), z]); E.push([1772.3 - 8.6 * side(t), y(t), z]); }
       for (i = 0; i < n; i++) { var a = W[i], c = W[i + 1], d = E[i], e = E[i + 1], f = function (p) { return [p[0], 0, p[2]]; }; k.quad(f(a), f(c), c, a, 'marble', { plain: true }); k.quad(f(e), f(d), d, e, 'marble', { plain: true }); k.poly([a, c, e, d], 'gravel', { n: [0, 1, 0] }); }
-      k.wall(1705.3, -28.8, 1772.3, -28.8, 0, y(0), 'unGrand'); k.wall(1763.7, 88, 1714.3, 88, 0, y(1), 'unGrand'); k.dome(1739.5, 29, 16, y(0.5) - 0.6, 9, 24, 'copper');
+      k.wall(1705.3, -28.8, 1772.3, -28.8, 0, y(0), 'unGrand'); [[1714.3, 1, 1], [1763.7, 0, 1]].forEach(function (q) { var a = [q[0], 0, 88], b = [q[0], 0, 80], c = [q[0], y(1) - 1, 80], d = [q[0], y(1) - 1, 88]; if (q[1]) k.quad(a, b, c, d, 'marble', { plain: true }); else k.quad(b, a, d, c, 'marble', { plain: true }); }); k.quad([1714.3, y(1) - 1, 80], [1763.7, y(1) - 1, 80], [1763.7, y(1) - 1, 88], [1714.3, y(1) - 1, 88], 'marbleP', { plain: true }); k.quad([1714.3, y(1) - 1, 88], [1763.7, y(1) - 1, 88], [1763.7, y(1), 88], [1714.3, y(1), 88], 'marbleP', { plain: true }); k.wall(1714.3, 80, 1763.7, 80, 0, y(1) - 1, 'unGrand'); k.dome(1739.5, 29, 16, y(0.5) - 0.6, 9, 24, 'copper');
       [[1701.5, -18], [1770, -18]].forEach(function (q) { k.box(q[0] + 3.7, q[1] + 34, 7.4, 68, 0, 5, 'marble', { plain: true, top: 'gravel' }); k.solid(q[0] + 3.7, q[1] + 34, 3.7, 34, 0, 5); });
       // the conference building over the riverside drive, its terrace, and the hall that joins the two
       k.prism([1783.7, 41, 1829.5, 41, 1826, 165.2, 1783.7, 164], 0, 18.6, 'unGlass', { top: 'gravel' }); k.prism([1829.5, 41, 1837, 41, 1833, 165.4, 1826, 165.2], 0, 14.2, 'unGlass', { top: 'gravel' }); k.box(1810, 34, 58, 14, 0, 5, 'marble', { plain: true, top: 'gravel' }); k.box(1773.5, 66, 20.4, 23, 0, 14, 'unGlass', { top: 'gravel' });
@@ -266,14 +266,17 @@
     },
     detail: function (k) { k.at(1690, 128, -PI / 2); for (var i = -26; i < 27; i++) { k.flagpole(i * 5.4, 0.15, 4, 12); flag(k, i * 5.4, 10.4, 4, i * 5 + 3); } }
   });
-  // its library at the corner of 42nd Street (1961): white marble ends, glass along both sides, and on top a reading room under a roof that sags like a sail
+  // its library at the corner of 42nd Street (1961), by the laser scan and open photos of 2024: bare marble ends, glass on three floors along both sides, and on top a
+  // reading room behind glass under a thin roof that sags like a sail. (The low block east of it, over the highway, is the City's own model)
+  S('unLib', { bay: 1.36, fh: 4.2, w: 1.26, h: 3.5, sill: 0.62, sp: '#3c5750', mu: '#c4cbc6', gl: '#5f8f82', wall: '#c4cbc6', mw: 0.05 }, 'unGlass');
   L.add('unLibrary', {
-    x: 1796, z: 206, near: 150, local: true, cut: [[1780, 205.1, 3], [1756.5, 221.5, 2]],
+    x: 1707.9, z: 209.2, near: 150, local: true, cut: [[1707.7, 209.2, 3]],
     shell: function (k) {
-      var B = [1741, 191.2, 1830, 191.2, 1830, 221.4, 1741, 221.4], C = [1762, 199, 1810, 199, 1810, 213.6, 1762, 213.6], i, n = 10, y = function (t) { return 17.4 + 1.9 * Math.pow(Math.abs(t - 0.5) * 2, 1.6); };
-      k.prism(B, 1.2, 13.4, 'unGlass', { fl: 3, each: function (i, x0, z0, x1, z1) { return Math.abs(x1 - x0) < 1 ? { s: 'marble', plain: true } : null; } }); k.prism(L.grow(B, 0.25), 0, 1.2, 'granite', { plain: true }); k.prism(L.grow(B, 0.3), 13.4, 14.3, 'marbleP', { plain: true, top: 'gravel' });
-      k.prism(C, 14.3, 17.4, 'unGlass', { fl: 1 }); for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n, X = function (t) { return 1759.5 + 53 * t; }; k.poly([[X(a), y(a), 196.4], [X(b), y(b), 196.4], [X(b), y(b), 216.2], [X(a), y(a), 216.2]], 'marbleP', { n: [0, 1, 0] }); k.poly([[X(a), y(a) - 0.35, 216.2], [X(b), y(b) - 0.35, 216.2], [X(b), y(b) - 0.35, 196.4], [X(a), y(a) - 0.35, 196.4]], 'marbleP', { n: [0, -1, 0] }); [196.4, 216.2].forEach(function (z, s) { k.quad(s ? [X(a), y(a) - 0.35, z] : [X(b), y(b) - 0.35, z], s ? [X(b), y(b) - 0.35, z] : [X(a), y(a) - 0.35, z], s ? [X(b), y(b), z] : [X(a), y(a), z], s ? [X(a), y(a), z] : [X(b), y(b), z], 'marbleP'); }); }
-      k.solid(1785.5, 206.3, 44.5, 15.1, 0, 14.3);
+      var B = [1675.2, 197.1, 1740.8, 197.1, 1740.8, 221.4, 1675.2, 221.4], C = [1689.5, 203.6, 1727.5, 203.6, 1727.5, 214.8, 1689.5, 214.8], i, n = 12, y = function (t) { return 17.7 + 1.3 * Math.pow(Math.abs(t - 0.5) * 2, 1.7); }, X = function (t) { return 1685.8 + 45 * t; };
+      k.prism(B, 0, 13.2, 'unLib', { fl: 3, each: function (i, x0, z0, x1, z1) { return Math.abs(x1 - x0) < 1 ? { s: 'marble', plain: true } : null; } }); [1675.2, 1740.8].forEach(function (x, i) { [197.1, 221.4].forEach(function (z, j) { k.box(x + (i ? -0.5 : 0.5), z, 1, 0.5, 0, 13.2, 'marbleP', { plain: true }); }); }); k.prism(L.grow(B, 0.12), 13.2, 14, 'marbleP', { plain: true, top: 'gravel' });
+      k.prism(C, 14, 17.8, 'unLib', { fl: 1 }); for (i = 0; i < n; i++) { var a = i / n, b = (i + 1) / n; k.poly([[X(a), y(a), 201], [X(b), y(b), 201], [X(b), y(b), 217.4], [X(a), y(a), 217.4]], 'gravel', { n: [0, 1, 0] }); k.poly([[X(a), y(a) - 0.4, 217.4], [X(b), y(b) - 0.4, 217.4], [X(b), y(b) - 0.4, 201], [X(a), y(a) - 0.4, 201]], 'marbleP', { n: [0, -1, 0] }); [201, 217.4].forEach(function (z, s) { k.quad(s ? [X(a), y(a) - 0.4, z] : [X(b), y(b) - 0.4, z], s ? [X(b), y(b) - 0.4, z] : [X(a), y(a) - 0.4, z], s ? [X(b), y(b), z] : [X(a), y(a), z], s ? [X(a), y(a), z] : [X(b), y(b), z], 'marbleP'); }); }
+      [0, 1].forEach(function (t) { var x = X(t), h = y(t), p = [[x, h - 0.4, 217.4], [x, h - 0.4, 201], [x, h, 201], [x, h, 217.4]]; if (t) k.quad(p[0], p[1], p[2], p[3], 'marbleP'); else k.quad(p[1], p[0], p[3], p[2], 'marbleP'); });
+      k.solid(1708, 209.2, 32.8, 12.2, 0, 14); k.solid(1708.5, 209.2, 19, 5.6, 14, 17.8);
     }
   });
   S('unGrand', { kind: 1, bay: 3.2, fh: 20, w: 2.6, h: 18, sill: 0.6, n: 1, dep: 0.5, px: 1, py: 8, fr: 0.08, span: 0, tex: 'stucco', wall: '#dcd7cb', mu: '#8d9690', bl: 0, lit: 2, e: 0.8, gl: '#cfe6dd' });

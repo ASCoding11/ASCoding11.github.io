@@ -34,7 +34,7 @@ officer: Is he all right? Is this for something?
 
 == lean bark any cool=6
 officer: Don't lean on the car, sir. ... He's still leaning.
-  > No se recargue en el carro, señor. ... Sigue recargado.
+  > No se recargue en el auto, señor. ... Sigue recargado.
 
 == hydrant bark once
 officer: Sir! That's city water! ... I'm soaked. I'm not even mad. I'm just wet.
@@ -42,7 +42,7 @@ officer: Sir! That's city water! ... I'm soaked. I'm not even mad. I'm just wet.
 
 == insult bark once
 jonah: Your car's got a silly face!
-  > ¡Su carro tiene cara de tonto!
+  > ¡Su auto tiene cara de tonto!
 officer: ... My wife says that.
   > ... Eso dice mi esposa.
 
@@ -56,7 +56,7 @@ officer: Right. That's it. Hands. That was my dad's hat.
 
 == arrested story
 officer: Fine. FINE. You win. Get in the car. Mind your head.
-  > Está bien. ¡ESTÁ BIEN! Ganó. Súbase al carro. Cuidado con la cabeza.
+  > Está bien. ¡ESTÁ BIEN! Ganó. Súbase al auto. Cuidado con la cabeza.
 jonah: Thank you.
   > Gracias.
 officer: Don't thank me.
@@ -208,7 +208,7 @@ marlow: You looked at the door. Your father used to look at the hinges.
 
 == marlow3 story
 marlow: Six years ago there was a car outside the Harcourt building. Then there wasn't. I never found who drove it.
-  > Hace seis años había un carro afuera del edificio Harcourt. Luego ya no. Nunca supe quién lo manejaba.
+  > Hace seis años había un auto afuera del edificio Harcourt. Luego ya no. Nunca supe quién lo manejaba.
 ? 0
 - True: it was me -> t3
   > Verdad: era yo
@@ -371,5 +371,5 @@ mara: Jonah. It isn't stuck.
 jonah: What isn't?
   > ¿Qué cosa?
 mara: The clock in the car. He soldered it.
-  > El reloj del carro. Lo soldó.
+  > El reloj del auto. Lo soldó.
 `);

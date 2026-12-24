@@ -126,11 +126,11 @@
       var c = 6, B = [-353, -890.3, -292 - c, -890.3, -291.9, -890.3 - c, -291.9, -950.9 + c, -292 - c, -950.9, -353, -950.9]; k.prism(B, 0, 6.4, 'hearstB', { plain: true }); k.prism(B, 6.4, 10.2, 'hearstB', { fl: 1 }); k.prism(B, 10.2, 22.2, 'hearstB', { fl: 3 }); k.prism(B, 22.2, 26.4, 'hearstB', { fl: 1 }); k.cornice(B, 9.8, [[0, 0], [0.5, 0.3], [0.7, 0.8], [0.7, 1.9], [0, 1.9]], 'hearstBP'); k.cornice(B, 6, [[0, 0], [0.5, 0.3], [0.5, 0.8], [0, 1]], 'hearstBP'); k.cornice(B, 21.6, [[0, 0], [0.4, 0.2], [0.9, 0.8], [0.9, 1.3], [0, 1.6]], 'hearstBP'); k.cornice(B, 26.4, [[0, 0], [0, 1.5], [-0.6, 1.5], [-0.6, 0]], 'hearstBP'); k.cap(B, 26.4, 'gravel');
       [[-296.2, -890.9], [-292.5, -894.6], [-296.2, -950.3], [-292.5, -946.6], [-292.2, -911.8], [-292.2, -929.4], [-317, -890.6], [-326, -890.6], [-317, -950.6], [-326, -950.6]].forEach(function (p) { var x = p[0], z = p[1]; k.box(x, z, 2.2, 2.2, 0, 10.6, 'hearstBP', { plain: true }); k.lathe(x, z, [[1.05, 10.6], [0.95, 11.4], [0.8, 30], [1.1, 30.6]], 8, 'hearstBP'); k.lathe(x, z, [[0.5, 30.6], [1.25, 32.4], [1.05, 33.6], [0.4, 34], [0, 35.4]], 6, 'hearstBP'); });
       // the clear storey, then nine rows of triangles: nodes at the corners on every other row, so the corners are bitten off between
-      var X0 = -351.7, X1 = -301.7, Z0 = -939.8, Z1 = -901.8, cx = -326.7, cz = -920.8, y0 = 34.3, H = 147.6 / 9, r = function (j) { var P = [], h = j & 1 ? 0.5 : 0, i; for (i = 0; i < 4; i++) P.push([X0 + (i + h) * 12.5, Z1]); for (i = 0; i < 3; i++) P.push([X1, Z1 - (i + h) * 12.667]); for (i = 0; i < 4; i++) P.push([X1 - (i + h) * 12.5, Z0]); for (i = 0; i < 3; i++) P.push([X0, Z0 + (i + h) * 12.667]); return P; };
+      var X0 = -351.7, X1 = -301.7, Z0 = -939.8, Z1 = -901.8, cx = -326.7, cz = -920.8, y0 = 34.3, H = 142.9 / 9, r = function (j) { var P = [], h = j & 1 ? 0.5 : 0, i; for (i = 0; i < 4; i++) P.push([X0 + (i + h) * 12.5, Z1]); for (i = 0; i < 3; i++) P.push([X1, Z1 - (i + h) * 12.667]); for (i = 0; i < 4; i++) P.push([X1 - (i + h) * 12.5, Z0]); for (i = 0; i < 3; i++) P.push([X0, Z0 + (i + h) * 12.667]); return P; };
       k.prism(rect(X0 + 1.5, Z0 + 1.5, X1 - 1.5, Z1 - 1.5), 26.4, y0, 'mwLobby'); k.cap(rect(X0 + 1, Z0 + 1, X1 - 1, Z1 - 1), y0, 'mwSteel', { down: true });
       for (var j = 0; j < 9; j++) { var A = r(j), Q = r(j + 1), a = y0 + j * H, b = a + H, n = 14; for (var i = 0; i < n; i++) { var i2 = (i + 1) % n, h = j & 1, t1, t2, V = function (p, y) { return [p[0], y, p[1]]; };
         t1 = [V(A[i], a), V(A[i2], a), V(h ? Q[i2] : Q[i], b)]; t2 = [V(h ? A[i] : A[i2], a), V(Q[i2], b), V(Q[i], b)]; k.seed = 3 + (i * 5 + j) % 40; [t1, t2].forEach(function (t, m) { t = pane(k, t, cx, cz, 'hearst'); var N = up(t[0], t[1], t[2]); for (var e = 0; e < 3; e++) { var p = t[e], q = t[(e + 1) % 3]; if (Math.abs(p[1] - q[1]) < 0.1 ? m === 0 : true) bar(k, p, q, N, 1.0, 'mwSteel', 0.1); } }); } }
-      var T = r(9), F = []; T.forEach(function (p) { F.push(p[0], p[1]); }); k.cap(F, 181.9, 'mwDark'); k.cornice(F, 181.9, [[0, 0], [0.1, 0], [0.1, 5], [-0.5, 5], [-0.5, 0]], 'hearst');
+      var T = r(9), F = []; T.forEach(function (p) { F.push(p[0], p[1]); }); k.cap(F, 177.2, 'mwDark'); k.cornice(F, 177.2, [[0, 0], [0.1, 0], [0.1, 4.8], [-0.5, 4.8], [-0.5, 0]], 'hearst');
       ground(k, B, 26);
     },
     detail: function (k) {
@@ -159,7 +159,7 @@
   });
 
   // ------------------------------------------------------------------ 53 West 53rd (2019), over the museum: steel-grey bones on the slant, three slabs shaved to points, 320 m
-  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2f3539', sp: '#3a4349', mu: '#43494d', gl: '#a9bccb', f0: 0.28, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#a3a9ac', rough: 0.45, metal: 0.4, grit: 0.3 }); S('t53C', { kind: 0, tex: 'stucco', wall: '#e4e4df', rough: 0.5, grit: 0.2 });
+  S('t53', { bay: 1.6, fh: 3.8, w: 1.5, h: 3.1, wall: '#2a2e31', sp: '#2f3538', mu: '#3a3f42', gl: '#87939b', f0: 0.24, lit: 0.6 }, 'mwGlass'); S('t53B', { kind: 0, tex: 'stucco', wall: '#b4b8b7', rough: 0.45, metal: 0.4, grit: 0.3 }); S('t53C', { kind: 0, tex: 'stucco', wall: '#e4e4df', rough: 0.5, grit: 0.2 });
   L.add('west53_53', {
     x: 338, z: -684, near: 190, high: 60, cut: [[338.7, -685.7, 3]],
     shell: function (k) {
@@ -170,7 +170,7 @@
         crystal(k, P.map(function (p) { return [p[0], p[1], y]; }), Q, 't53', { top: 't53B', sunk: 6 });
         // its bones: on each of the four faces, zigzags that never quite repeat
         for (var f = 0; f < 4; f++) { var g = (f + 1) % 4, at = function (u, v) { var a = P[f], b = P[g], c = Q[g], d = Q[f], x = (a[0] + (b[0] - a[0]) * u) * (1 - v) + (d[0] + (c[0] - d[0]) * u) * v, z = (a[1] + (b[1] - a[1]) * u) * (1 - v) + (d[1] + (c[1] - d[1]) * u) * v, t = y * (1 - v) + (d[2] + (c[2] - d[2]) * u) * v; return [x, t, z]; }, N = up(at(0, 0), at(1, 0), at(0, 1)), mx = at(0.5, 0.5); if (N[0] * (mx[0] - (s[0] + s[1]) / 2) + N[2] * (mx[2] - (s[2] + s[3]) / 2) < 0) N = [-N[0], -N[1], -N[2]];
-          [[0, 0, 0, 1], [1, 0, 1, 1]].forEach(function (e) { bar(k, at(e[0], e[1]), at(e[2], e[3]), N, 0.9, 't53B'); }); var c = f & 1 ? 6 : 9, w = f & 1 ? [0, 0.62, 0.2, 1, 0.45, 0.9, 0.1, 0.7] : [0, 1, 0.15, 0.85, 0, 1, 0.3, 1, 0, 0.8]; for (var i = 0; i < c; i++) bar(k, at(w[(i + n) % w.length], i / c), at(w[(i + n + 1) % w.length], (i + 1) / c), N, 0.75, 't53B'); if (!(f & 1)) continue; for (i = 0; i < 5; i++) bar(k, at(1 - w[(i + n) % w.length], i / 5), at(1 - w[(i + n + 1) % w.length], (i + 1) / 5), N, 0.75, 't53B'); }
+          [[0, 0, 0, 1], [1, 0, 1, 1]].forEach(function (e) { bar(k, at(e[0], e[1]), at(e[2], e[3]), N, 1.25, 't53B'); }); var c = f & 1 ? 6 : 9, w = f & 1 ? [0, 0.62, 0.2, 1, 0.45, 0.9, 0.1, 0.7] : [0, 1, 0.15, 0.85, 0, 1, 0.3, 1, 0, 0.8]; for (var i = 0; i < c; i++) bar(k, at(w[(i + n) % w.length], i / c), at(w[(i + n + 1) % w.length], (i + 1) / c), N, 1.45, 't53B'); if (!(f & 1)) continue; for (i = 0; i < 5; i++) bar(k, at(1 - w[(i + n) % w.length], i / 5), at(1 - w[(i + n + 1) % w.length], (i + 1) / 5), N, 1.45, 't53B'); }
       });
       ground(k, A, 40);
     },
