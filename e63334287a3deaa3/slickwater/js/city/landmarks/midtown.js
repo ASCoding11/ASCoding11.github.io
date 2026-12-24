@@ -7,8 +7,9 @@
   var L = RP.Landmarks, S = L.style, PI = Math.PI;
 
   // ------------------------------------------------------------------ Grand Central Terminal (1913)
-  S('gct', { kind: 1, bay: 5.2, fh: 5.2, w: 2.2, h: 3.2, sill: 1.1, n: 1, dep: 0.45, px: 2, py: 3, tex: 'stone', wall: '#c9bda6', mu: '#2f3a34', jw: 1.7, jh: 0.8, bl: 0.3, e: 1.6 });
+  S('gct', { kind: 1, bay: 5.2, fh: 5.2, w: 2.2, h: 3.2, sill: 1.1, n: 1, dep: 0.45, px: 2, py: 3, tex: 'stone', wall: '#b5a893', mu: '#2f3a34', jw: 1.7, jh: 0.8, bl: 0.3, e: 1.6 });
   S('gctP', { kind: 0 }, 'gct'); S('gctF', { kind: 6, jw: 0, jh: 0 }, 'gct');
+  var GC = [-33.6, -20, -16.7, -10.1, -6.8, 6.8, 10.1, 16.7, 20, 33.6];   // the columns of the south front
   L.add('grandCentral', {
     x: 895, z: 163, near: 240, cut: [[895.3, 163.6, 3]],
     shell: function (k) {
@@ -16,10 +17,15 @@
       k.flood = ['#ffe2b0', 0.9, 0.35, 6, 34]; k.prism(B, 0, 34, 'gct', { t: 4, b: 7.5, each: function (i, x0, z0, x1, z1) { return z0 > 205 && z1 > 205 ? false : null; } });
       [[848, 126, 939.5, 126, 939.5, 118.5, 848, 118.5], [848, 185.4, 870.5, 185.4, 870.5, 126, 848, 126], [917.5, 185.4, 939.5, 185.4, 939.5, 126, 917.5, 126], [870.5, 185.4, 917.5, 185.4, 917.5, 183.5, 870.5, 183.5], [851, 205.4, 937, 205.4, 937, 185.4, 851, 185.4]].forEach(function (c) { k.cap(c, 34, 'gravel'); }); k.parapet(B, 34, 1.4, 'gctP', 0.6); k.cornice(B, 31.4, [[0, 0], [0.3, 0.3], [0.4, 0.9], [1.3, 1.2], [1.5, 2], [1.4, 2.4], [0, 2.6]], 'gctP');
       // the south front: three great arches between pairs of columns
-      k.at(894, 205.4, 0); var H = [], i; for (i = -1; i < 2; i++) H.push(k.arch(43 + i * 17.4, 9, 9.8, 12.6, 14)); [-34.5, 34.5].forEach(function (u) { H.push([43 + u - 2.4, 9.6, 43 + u + 2.4, 9.6, 43 + u + 2.4, 14.5, 43 + u - 2.4, 14.5], [43 + u - 2.4, 17, 43 + u + 2.4, 17, 43 + u + 2.4, 27, 43 + u - 2.4, 27]); });
+      k.at(894, 205.4, 0); var H = [], i; for (i = -1; i < 2; i++) H.push(k.arch(43 + i * 26.8, 9, 9.4, 13.1, 14)); [-13.4, 13.4].forEach(function (u) { var O = [], a; H.push([43 + u - 1.8, 11.6, 43 + u + 1.8, 11.6, 43 + u + 1.8, 20.6, 43 + u - 1.8, 20.6]); for (a = 0; a < 12; a++) O.push(43 + u + Math.cos(a * PI / 6) * 1.15, 25 + Math.sin(a * PI / 6) * 1.7); H.push(O); });
       k.face(-43, 0, 43, 0, 0, [0, 0, 86, 0, 86, 34, 0, 34], H, 'gctP', { deep: 1.1, fill: 'winBig', rim: false });
-      k.far(true); [-26.1, -8.7, 8.7, 26.1].forEach(function (x) { k.box(x - 1.9, 0.8, 2.1, 1.6, 9, 28.4, 'gctP', { plain: true }); k.box(x + 1.9, 0.8, 2.1, 1.6, 9, 28.4, 'gctP', { plain: true }); }); k.far(false);
-      k.box(0, 1.1, 60, 2.6, 28.4, 31.4, 'gctP', { plain: true, under: true }); k.box(0, 0.6, 64, 2.4, 31.4, 36.2, 'gctP', { plain: true }); k.cornice([-32, -0.6, 32, -0.6, 32, 1.8, -32, 1.8], 35.4, [[0, 0], [0.5, 0.3], [0.6, 0.8], [0, 1]], 'gctP');
+      k.far(true); GC.forEach(function (x) { k.box(x, 0.8, 2, 1.6, 9, 28.4, 'gctP', { plain: true }); }); k.far(false);
+      k.box(0, 1.1, 71, 2.6, 28.4, 31.4, 'gctP', { plain: true, under: true }); k.cornice([-35.5, -0.4, 35.5, -0.4, 35.5, 2.3, -35.5, 2.3], 31.3, [[0, 0], [0.3, 0.3], [0.4, 0.9], [1.2, 1.2], [1.4, 1.9], [0, 2.4]], 'gctP');
+      // the attic, a blind wall with panels and wreaths, the board under the clock, shields under round gables at its ends
+      k.box(0, -0.9, 85, 2.4, 33.6, 40.2, 'gctP', { plain: true }); k.cornice([-42.5, -2.1, 42.5, -2.1, 42.5, 0.3, -42.5, 0.3], 39.6, [[0, 0], [0.3, 0.2], [0.6, 0.6], [0.6, 0.9], [0, 1.1]], 'gctP'); k.box(0, 0.5, 17.4, 0.9, 34, 39.9, 'gctP', { plain: true });
+      [[-29, 15.6], [29, 15.6]].forEach(function (p) { [35, 38.6].forEach(function (y) { k.box(p[0], 0.36, p[1], 0.16, y, y + 0.25, 'gctP', { plain: true, under: true }); }); [-1, 1].forEach(function (d) { k.box(p[0] + d * p[1] / 2, 0.36, 0.25, 0.16, 35, 38.85, 'gctP', { plain: true }); }); });
+      [-13.6, 13.6].forEach(function (x) { var R = []; for (var a = 0; a < 13; a++) R.push([x + Math.cos(a * PI / 6) * 1.9, 37 + Math.sin(a * PI / 6) * 1.7, 0.5]); k.tube(R, 0.62, 6, 'gctP'); k.box(x, 0.4, 5.4, 0.3, 34, 39.6, 'gctP', { plain: true }); });
+      [-39.6, 39.6].forEach(function (x) { k.box(x, 0, 5.6, 2.4, 34, 40.8, 'gctP', { plain: true }); var R = [[x + 2.8, 40.8, 1.25], [x + 2.2, 42.3, 1.25], [x + 1.2, 43.1, 1.25], [x, 43.4, 1.25], [x - 1.2, 43.1, 1.25], [x - 2.2, 42.3, 1.25], [x - 2.8, 40.8, 1.25]]; k.poly(R, 'gctP', { n: [0, 0, 1] }); for (var a = 0; a < 6; a++) k.quad(R[a], [R[a + 1][0], R[a + 1][1], 1.25], [R[a + 1][0], R[a + 1][1], -1.2], [R[a][0], R[a][1], -1.2], 'gctP', { plain: true }); k.tube([[x - 1.5, 40.6, 1.4], [x - 1.7, 38, 1.5], [x, 35.4, 1.5], [x + 1.7, 38, 1.5], [x + 1.5, 40.6, 1.4], [x, 41.6, 1.4], [x - 1.5, 40.6, 1.4]], 0.5, 6, 'gctP'); });
       // the clock, and the three figures over it
       k.box(0, 1.2, 9, 2.6, 36.2, 38.6, 'gctP', { plain: true }); k.lathe(0, 0, [[0, 0], [0, 0]], 3, 'gctP');
       disc(k, 0, 38.6 + 2, 2.75, 2.1, 'gold'); disc(k, 0, 40.6, 2.8, 1.85, 'clockface'); k.box(0, 1.4, 5.4, 2.4, 38.6, 42.9, 'gctP', { plain: true });
@@ -32,19 +38,23 @@
       for (i = 0; i < 12; i++) { var ca = i * PI / 6, cs = Math.sin(ca), cc = Math.cos(ca); k.poly([[cs * 1.75 + cc * 0.08, 40.6 + cc * 1.75 - cs * 0.08, 2.86], [cs * 1.35 + cc * 0.08, 40.6 + cc * 1.35 - cs * 0.08, 2.86], [cs * 1.35 - cc * 0.08, 40.6 + cc * 1.35 + cs * 0.08, 2.86], [cs * 1.75 - cc * 0.08, 40.6 + cc * 1.75 + cs * 0.08, 2.86]], 'sash', { n: [0, 0, 1] }); }
       // (its hands tell the game's time: below)
       // behind the cornice a ring of offices in two steps, inside it two courts, and between them the hall under its long copper roof, lower than the ring (laser scan)
-      k.at(); [[[852.5, 203, 860, 203, 860, 121, 852.5, 121], 34, 40.4], [[928, 203, 935.5, 203, 935.5, 121, 928, 121], 34, 40.4], [[860, 203, 928, 203, 928, 199, 860, 199], 34, 40.4], [[860, 199, 870.5, 199, 870.5, 126, 860, 126], 20, 44.4], [[917.5, 199, 928, 199, 928, 126, 917.5, 126], 20, 44.4], [[870.5, 199, 917.5, 199, 917.5, 183.5, 870.5, 183.5], 20, 44.4], [[860, 126, 928, 126, 928, 118.8, 860, 118.8], 20, 41.2], [[888, 183.5, 900, 183.5, 900, 172, 888, 172], 20, 39.4]].forEach(function (r) { k.prism(r[0], r[1], r[2], 'gctO', { e: 0 }); k.cap(r[0], r[2], 'gravel'); });
+      k.at(); [[852.5, 860], [928, 935.5]].forEach(function (x) { var W = [x[0], 203.6, x[1], 203.6, x[1], 121, x[0], 121]; k.prism(W, 34, 40.2, 'gctP', { plain: true, top: 'gravel' }); k.cornice(W, 39.6, [[0, 0], [0.3, 0.2], [0.6, 0.6], [0.6, 0.9], [0, 1.1]], 'gctP'); });
+      // over it the green copper roof of the ring, steep towards the streets, with a crest
+      k.quad([857.4, 40.3, 203.4], [930.6, 40.3, 203.4], [928, 44.5, 198.9], [860, 44.5, 198.9], 'copper', { plain: true }); k.quad([857.4, 40.3, 121], [857.4, 40.3, 203.4], [860, 44.5, 198.9], [860, 44.5, 121], 'copper', { plain: true }); k.quad([930.6, 40.3, 203.4], [930.6, 40.3, 121], [928, 44.5, 121], [928, 44.5, 198.9], 'copper', { plain: true });
+      k.box(894, 198.9, 68.6, 0.7, 44.3, 45.1, 'copper', { plain: true, under: true }); [859.9, 928.1].forEach(function (x) { k.box(x, 160, 0.7, 78, 44.3, 45.1, 'copper', { plain: true, under: true }); });
+      [[[860, 199, 870.5, 199, 870.5, 126, 860, 126], 20, 44.4], [[917.5, 199, 928, 199, 928, 126, 917.5, 126], 20, 44.4], [[870.5, 199, 917.5, 199, 917.5, 183.5, 870.5, 183.5], 20, 44.4], [[860, 126, 928, 126, 928, 118.8, 860, 118.8], 20, 41.2], [[888, 183.5, 900, 183.5, 900, 172, 888, 172], 20, 39.4]].forEach(function (r) { k.prism(r[0], r[1], r[2], 'gctO', { e: 0 }); k.cap(r[0], r[2], 'gravel'); });
       k.cap([870.5, 183.5, 917.5, 183.5, 917.5, 126, 870.5, 126], 20, 'gravel'); k.prism([870.5, 172, 917.5, 172, 917.5, 130.5, 870.5, 130.5], 20, 33.4, 'gctP'); k.at(894, 151.25, 0); k.gable(-23.5, 23.5, -20.75, 20.75, 33.4, 41, 'copper', 'gctP', 0.4); k.at(); k.flood = null;
       k.solid(859.2, 152, 11.3, 33.4, 0, 34); k.solid(928.5, 152, 11, 33.4, 0, 34); k.solid(894, 194.4, 43, 11, 0, 34); k.solid(894, 122.2, 45.8, 3.8, 0, 34); k.solid(894, 155, 23.5, 28.6, 0, 20); k.solid(894, 151.25, 23.5, 20.75, 20, 34); k.solid(894, 151.25, 23.5, 9, 34, 38);
       k.solid(861.5, 162, 9, 41, 34, 40.4); k.solid(926.5, 162, 9, 41, 34, 40.4); k.solid(894, 191, 23.5, 8, 34, 44.4); k.solid(865.2, 162.5, 5.2, 36.5, 40, 44.4); k.solid(922.8, 162.5, 5.2, 36.5, 40, 44.4); k.solid(894, 122.4, 34, 3.6, 34, 41.2); k.solid(894, 177.8, 6, 5.8, 20, 39.4);
     },
     detail: [function (k) {
-      k.at(894, 205.4, 0); k.flood = ['#ffe2b0', 0.9, 0.35, 6, 34]; [-26.1, -8.7, 8.7, 26.1].forEach(function (x) { k.row([x - 1.95, x + 1.95], 1.0, 0.98, 9, 28.4, 'gctP', { order: 1, fluted: 'gctF', n: 16 }); k.box(x, 0.9, 7, 2.6, 7.4, 9, 'gctP', { plain: true }); });
+      k.at(894, 205.4, 0); k.flood = ['#ffe2b0', 0.9, 0.35, 6, 34]; k.row(GC, 1.0, 0.98, 9, 28.4, 'gctP', { order: 1, fluted: 'gctF', n: 14 }); [-35, -18.35, -8.45, 8.45, 18.35, 35].forEach(function (x, i) { k.box(i % 5 ? x : x * 0.96, 0.9, i % 5 ? 6 : 2.8, 2.6, 7.4, 9, 'gctP', { plain: true }); });
       k.cornice([-43, 0, 43, 0], 7.4, [[0, 0], [0.5, 0.2], [0.5, 0.7], [0, 0.9]], 'gctP', { open: true });
     }, function (k) {
       k.at(894, 205.4, 0); k.flood = null;   // the street floor under the viaduct: doors and shop windows
       for (var i = -7; i < 8; i++) { var x = i * 5.6; k.quad([x - 2, 0.05, 0.08], [x + 2, 0.05, 0.08], [x + 2, 4.6, 0.08], [x - 2, 4.6, 0.08], Math.abs(i) < 2 ? 'door' : 'winBig'); k.box(x + 2.8, 0.25, 1.1, 0.5, 0, 5.6, 'granite', { plain: true }); }
       k.box(0, 0.35, 86, 0.7, 5.2, 5.9, 'bronze', { under: true });
-      for (i = -1; i < 2; i++) { k.box(i * 17.4, 0.3, 11.2, 0.7, 21.2, 21.5, 'gctP', { under: true }); k.quad([i * 17.4 - 2.2, 7.6, 0.12], [i * 17.4 + 2.2, 7.6, 0.12], [i * 17.4 + 2.2, 9, 0.12], [i * 17.4 - 2.2, 9, 0.12], 'gctP'); }
+      for (i = -1; i < 2; i++) { k.box(i * 26.8, 0.4, 1.5, 0.8, 26.3, 28.4, 'gctP', { under: true, plain: true }); } for (i = 2; i < 7; i++) k.quad([i * 5.6 - 2.3, 3, 1.9], [i * 5.6 + 2.3, 3, 1.9], [i * 5.6 + 2.3, 4.7, 0.15], [i * 5.6 - 2.3, 4.7, 0.15], 'mwRed', { plain: true });
     }]
   });
   S('gctO', { kind: 1, bay: 3.4, fh: 3.8, w: 1.3, h: 2.1, sill: 0.9, px: 2, py: 2 }, 'gct');

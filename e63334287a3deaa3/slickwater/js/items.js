@@ -20,6 +20,7 @@
     var m = new T.Mesh(new T.RingGeometry(0.36, 0.42, 28), new T.MeshBasicMaterial({ color: RP.col(col).multiplyScalar(1.6), transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false, forceSinglePass: true }));   // (flat: one pass draws both sides)
     m.rotation.x = -Math.PI / 2; m.position.y = 0.015; m.renderOrder = 4; return m;
   }
+  RP.sys.add('itemring', { order: 52, init: function () { var r = ring('#f2efe6'); r.visible = false; RP.R.scene.add(r); } });   // (one that is never seen, so the graphics card has its shader ready before the first thing falls to the ground)
   // a pickup's parts as one mesh, their colours in its vertices; one material a kind, as rough and as metal as the parts were
   var MATS = {}, FEEL = { health: [0.5, 0], armour: [0.84, 0], ammo: [0.54, 0.32], mod: [0.58, 0.14] };
   function oneMesh(g, kind) {

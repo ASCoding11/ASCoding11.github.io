@@ -259,7 +259,8 @@
     }
     if (f.leg === 'up') {
       if (!up && f.u === 0) { f.leg = 'down'; return true; } if (f.i > 1 && f.W[Math.min(last, f.i + 1)].k === 'walk' && gun && c.sees && dP < 11 && f.halt < 3) { f.halt += dt; aimAt(c, p, dP, dt); return true; }
-      f.halt = Math.max(0, f.halt - dt * 0.4); if (along(c, 1, dt)) { f.leg = 'roof'; c.lad = null; f.stuck = 0; } c.my = c.yaw; return true;
+      f.halt = Math.max(0, f.halt - dt * 0.4); if (along(c, 1, dt)) { f.leg = 'roof'; c.lad = null; f.stuck = 0; f.seen = now; }   // (from the stairs you can't see the roof: up there he gets his eight seconds to look round)
+      c.my = c.yaw; return true;
     }
     if (f.leg === 'down') { if (along(c, -1, dt)) done(c); c.my = c.yaw; return true; }
     c.lad = null;
