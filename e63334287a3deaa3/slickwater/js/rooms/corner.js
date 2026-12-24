@@ -1,6 +1,6 @@
 /*
- * The everyday shops you can walk into, all over the island (RP.CORNERS: where, made by tools/rooms/sites.js): a slice counter, a corner grocery, a laundromat, a coffee place, a barber, second-hand books, a pharmacy, a bar. Each kind is one
- * pack (tools/rooms/rooms/slice.py, grocer.py, laundry.py, cafe.py, barber.py, books.py, pharmacy.py, tavern.py on tools/rooms/corner.py); the sign over the door (parts sign0..3) and who stands behind the counter differ from place to place.
+ * The everyday shops you can walk into, all over the island (RP.CORNERS: where, made by tools/rooms/sites.js): a slice counter, a corner grocery, a laundromat, a coffee place, a barber, second-hand books, a pharmacy, a bar; a bakery in Chinatown, records in the Village, buttons in the Garment District. Each kind is one
+ * pack (tools/rooms/rooms/slice.py, grocer.py, laundry.py, cafe.py, barber.py, books.py, pharmacy.py, tavern.py, bakery.py, vinyl.py, buttons.py on tools/rooms/corner.py); the sign over the door (parts sign0..3) and who stands behind the counter differ from place to place.
  * A few dollars make you better, a haircut makes City Patrol forget your face, the till and the tip jar make you worse.
  */
 (function () {
@@ -13,7 +13,11 @@
     barber: { who: 'Barber', till: [90, 210], hey: 'Behind there is scissors and me!', plea: 'Take it! Mind the mirrors!', staff: function (q) { return q.z > 5.4 && q.x < -0.9 || q.z > 7; } },
     books: { who: 'Bookseller', till: [40, 130], snack: 3, meal: 'Buy a paperback', enjoy: 'Good one. The butler is innocent. Oh. Sorry.', hey: 'The till is not self-service!', plea: 'It’s a bookshop! What did you expect?', staff: function (q) { return q.z > 6.6; } },
     pharmacy: { who: 'Pharmacist', till: [140, 320], snack: 15, heal: 100, meal: 'Buy a first aid kit', enjoy: 'Twice a day, and stop doing whatever that was.', hey: 'That side is for people with a license!', plea: 'Take it! Leave the insulin!', staff: function (q) { return q.z > 6.1 && q.x > -1.15 || q.z > 8.4; } },
-    tavern: { who: 'Bartender', till: [110, 260], snack: 4, meal: 'Have a ginger ale', enjoy: 'On the rocks. Like everybody who comes in here.', hey: 'My side of the wood, friend!', plea: 'Easy! It’s mostly singles!', staff: function (q) { return q.x > 0.95 && q.z > 1.5 && q.z < 6.9 || q.z > 8; } }
+    tavern: { who: 'Bartender', till: [110, 260], snack: 4, meal: 'Have a ginger ale', enjoy: 'On the rocks. Like everybody who comes in here.', hey: 'My side of the wood, friend!', plea: 'Easy! It’s mostly singles!', staff: function (q) { return q.x > 0.95 && q.z > 1.5 && q.z < 6.9 || q.z > 8; } },
+    // one neighbourhood's own: Chinatown, the Village and what lies east of it, the Garment District
+    bakery: { who: 'Baker', till: [90, 210], snack: 2, meal: 'Buy a pineapple bun', enjoy: 'Still warm. No pineapple. Everybody asks.', hey: 'Tray and tongs! Other side!', plea: 'Take the money! Not the egg tarts!', staff: function (q) { return q.z > 6.3; } },
+    vinyl: { who: 'Record man', till: [60, 180], snack: 8, meal: 'Buy a record', enjoy: 'Side B. Trust me. Nobody ever does.', hey: 'Hands off the turntable!', plea: 'Take it! That one’s a first pressing, please!', staff: function (q) { return q.z > 6.6; } },
+    buttons: { who: 'Button seller', till: [50, 160], snack: 1, heal: 10, meal: 'Have a button sewn on', enjoy: 'There. Now you’re holding together again.', hey: 'Eleven thousand drawers, and I know every one. Out!', plea: 'Money? In a button shop?', staff: function (q) { return q.z > 6.4; } }
   };
   // on the map and in its search: what the sign says (in the order of sign0..3 in tools/rooms/rooms/<kind>.py) and what it is, so that 'pharmacy' finds one whatever it calls itself
   var MAP = {
@@ -24,7 +28,10 @@
     barber: ['s', ['Barber Shop', 'Good Side Barbers', 'A Little Off the Top', 'Next! Barbers'], 'barber', 'barbería', 'A haircut, and City Patrol forgets your face.', 'Un corte de pelo, y la Patrulla olvida tu cara.'],
     books: ['s', ['Books', 'Dog-Eared Books', 'Once Read', 'The Last Chapter'], 'books', 'librería', 'Second hand. So are the opinions.', 'De segunda mano. Las opiniones también.'],
     pharmacy: ['s', ['Pharmacy', 'Better by Monday Pharmacy', 'Chemist & Sundries', 'Take Two Drugstore'], 'pharmacy', 'farmacia', 'First aid, and patched up at once.', 'Primeros auxilios, y como nuevo al momento.'],
-    tavern: ['f', ['The Last Ferry', 'Low Tide Tavern', 'The Crooked Stool', 'Good Company'], 'bar', 'bar', 'Ginger ale, darts and three booths.', 'Ginger ale, dardos y tres mesas.']
+    tavern: ['f', ['The Last Ferry', 'Low Tide Tavern', 'The Crooked Stool', 'Good Company'], 'bar', 'bar', 'Ginger ale, darts and three booths.', 'Ginger ale, dardos y tres mesas.'],
+    bakery: ['f', ['Lucky Oven Bakery', 'Bun Intended', 'Golden Crumb', 'Eight Treasures Cakes'], 'bakery', 'panadería', 'Take a tray and tongs. Pineapple buns, still warm.', 'Toma una bandeja y pinzas. Bollos de piña, aún calientes.'],
+    vinyl: ['s', ['Records', 'Needle Drop', 'Side B', 'The Locked Groove'], 'records', 'discos', 'Old records, strong opinions.', 'Discos viejos, opiniones firmes.'],
+    buttons: ['s', ['Buttons', 'Trim & Proper', 'Loose Threads', 'Notions of Grandeur'], 'buttons', 'botones', 'Eleven thousand drawers. One button in each hand.', 'Once mil cajones. Un botón en cada mano.']
   };
   function chart() {
     if (!RP.Atlas || !RP.Atlas.add) return; for (var k in RP.CORNERS) RP.CORNERS[k].forEach(function (q, i) {
