@@ -177,7 +177,13 @@
       var i = s.text.indexOf(': '), who = i > 0 && i < 18 ? s.text.slice(0, i) : '';
       return '<div>' + (who ? '<b>' + esc(again(who)) + '</b>' + esc(again(s.text.slice(i + 2))) : esc(again(s.text))) + '</div>';
     }).join('');
+    Array.prototype.forEach.call(H.el.subs.children, H.hug);
   }
+  // a subtitle's box, made as wide as its longest line: lines broken evenly are all shorter than the box they were broken in
+  H.hug = function (d) {
+    var r = document.createRange(), cs = getComputedStyle(d), w; d.style.width = ''; r.selectNodeContents(d); w = r.getBoundingClientRect().width;
+    if (w > 0) d.style.width = Math.ceil(w + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)) + 1 + 'px';
+  };
   function callout(text) { H.callWas = text; txt(H.el.callout, again(text)); cls(H.el.callout, 'on', true); H.callT = 1.8; }
   function feed(text) {
     if (RP.touch) { if (H.calls.indexOf(text) < 0 && H.calls.length < 4) H.calls.push(text); return; }   // a phone has one place for messages: they take turns there

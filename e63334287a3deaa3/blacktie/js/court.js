@@ -278,6 +278,54 @@
     W.addBox({ x: x, z: z, y0: y, y1: y + 0.53, hx: 1.12, hz: 1.12, yaw: 0.4, mat: 'stone', kind: 'fountain' }); W.addBox({ x: x, z: z, y0: y, y1: y + 1.1, hx: 0.3, hz: 0.3, mat: 'stone', kind: 'fountain', see: true });
   }
 
+  // ------------------------------------------------------------------ below the villa
+  // The wall that holds up the villa's garden over the lower lemon terrace: rubble between leaning buttresses, an arch in each bay
+  // to carry the weight (the gardeners keep their crates in one, a spring runs in the next, the third is the old cistern's), and
+  // on top a strip of earth under the garden wall with what grows there by itself. y: the garden's level
+  K.gardenWall = function (y) {
+    var X = -152.4, Z = 1.85, L = 19.6, F = frame(X, Z, 0, 0, 0, -1), S = frame(X - L / 2, 3.8, 0, 0, -1, 0), hex = '#d3c8b3', top = y - 0.1, st = tone(hex, 1), us = 2.2, i;
+    function g(u) { return W.terrainH(X - u, Z - 0.3); }
+    var BUT = [-5.2, -0.4, 4.4, 9.2], ARCH = [-2.8, 2, 6.8], ends = [-9.8, -5.2, -0.4, 4.4, 9.8];
+    function bay(u0, u1, u) {
+      var y0 = Math.min(g(u0), g(u1)), w = 2.9, r = w / 2, D = 0.95, sp, P, a = tone(hex, 0.55), bk, m, dim = tone(hex, 0.42), i;
+      if (u == null) return face('rubble', F, u0, u1, y0, top, 0, us, hex);
+      sp = Math.max(g(u - r), g(u + r)) + 2.5; P = arc(w, r, STEP); m = fp(F, u, 0, 0);
+      face('rubble', F, u0, u - r, y0, sp, 0, us, hex); face('rubble', F, u + r, u1, y0, sp, 0, us, hex); over('rubble', F, u0, u1, u, sp, w, r, top, 0, us, st);
+      Q.soffit('rubble', F, u, sp, P, -D, 0, tone(hex, 0.46), 'shell', us); Q.jamb('rubble', F, u - r, y0 - 0.4, sp, 1, -D, 0, a, 'shell', us); Q.jamb('rubble', F, u + r, y0 - 0.4, sp, -1, -D, 0, a, 'shell', us);
+      shaded('rubble', F, u - r, u + r, y0 - 0.4, y0 + 1.1, -D, us, tone(hex, 0.3), tone(hex, 0.56)); shaded('rubble', F, u - r, u + r, y0 + 1.1, sp, -D, us, tone(hex, 0.56), dim);
+      for (bk = B.bucket('rubble', m.x, m.z, 'shell'), i = 0; i < P.length - 1; i++) B.quad(bk, fp(F, u + P[i][0], sp, -D), fp(F, u + P[i + 1][0], sp, -D), fp(F, u + P[i + 1][0], sp + P[i + 1][1], -D), fp(F, u + P[i][0], sp + P[i][1], -D), [(u + P[i][0]) / us, sp / us, (u + P[i + 1][0]) / us, sp / us, (u + P[i + 1][0]) / us, (sp + P[i + 1][1]) / us, (u + P[i][0]) / us, (sp + P[i][1]) / us], dim);
+      K.rib('stone', F, u, sp, w, r, 0.42, 0.07, C('#ded4c0'), { n: 15, alt: C('#c4b8a2') }); [-1, 1].forEach(function (e) { fbox('dressed', F, u + e * (r + 0.19), sp - 0.17, 0.5, 0.17, 0.13, C('#e2d9c6'), 'detail', 0, { uvs: 2, ao: 0, bottom: true }); });
+      solid(F, (u0 + u - r) / 2, y0 - 1, top, u - r - u0, 0.95, { out: -0.95 }); solid(F, (u + r + u1) / 2, y0 - 1, top, u1 - u - r, 0.95, { out: -0.95 }); solid(F, u, sp + r * 0.75, top, w, 0.95, { out: -0.95 });
+    }
+    for (i = 0; i < ends.length - 1; i++) bay(ends[i], ends[i + 1], i ? ARCH[i - 1] : null);
+    solid(F, 0, 12, y, L, 3, { out: -3.95 });
+    // the buttresses lean on the wall: deep at the foot, a sloping slab on their heads
+    BUT.forEach(function (u) {
+      var w = 0.56, y0 = Math.min(g(u - w), g(u + w)) - 0.4, y1 = top - 1.35, d0 = 1.05, d1 = 0.42, p = fp(F, u, 0, 0), bk = B.bucket('stone', p.x, p.z, 'shell'), c0 = tone(hex, 0.62), c1 = tone('#ddd3c0', 1), h = y1 - y0, v = 1.5;
+      B.quad(bk, fp(F, u - w, y0, d0), fp(F, u + w, y0, d0), fp(F, u + w, y1, d1), fp(F, u - w, y1, d1), [0, y0 / v, 2 * w / v, y0 / v, 2 * w / v, y1 / v, 0, y1 / v], c0, c0, c1, c1);
+      [-1, 1].forEach(function (e) { var a = fp(F, u + e * w, y0, 0), b = fp(F, u + e * w, y0, d0), c = fp(F, u + e * w, y1, d1), d = fp(F, u + e * w, y1, 0), uv = [0, y0 / v, d0 / v, y0 / v, d1 / v, y1 / v, 0, y1 / v]; if (e > 0) B.quad(bk, b, a, d, c, [d0 / v, y0 / v, 0, y0 / v, 0, y1 / v, d1 / v, y1 / v], c0, c0, c1, c1); else B.quad(bk, a, b, c, d, uv, c0, c0, c1, c1); });
+      var cap = C('#e4dccb'), cb = B.bucket('dressed', p.x, p.z, 'shell'), k = w + 0.07; B.quad(cb, fp(F, u - k, y1, d1 + 0.1), fp(F, u + k, y1, d1 + 0.1), fp(F, u + k, y1 + 0.75, 0), fp(F, u - k, y1 + 0.75, 0), [0, 0, k, 0, k, 0.45, 0, 0.45], cap);
+      B.quad(cb, fp(F, u - k, y1 - 0.12, d1 + 0.1), fp(F, u + k, y1 - 0.12, d1 + 0.1), fp(F, u + k, y1, d1 + 0.1), fp(F, u - k, y1, d1 + 0.1), [0, 0, k, 0, k, 0.06, 0, 0.06], cap);
+      B.quad(cb, fp(F, u - k, y1 - 0.12, 0), fp(F, u - k, y1 - 0.12, d1 + 0.1), fp(F, u - k, y1, d1 + 0.1), fp(F, u - k, y1 + 0.75, 0), [0, 0, 0.3, 0, 0.3, 0.06, 0, 0.45], tone('#e4dccb', 0.85)); B.quad(cb, fp(F, u + k, y1 - 0.12, d1 + 0.1), fp(F, u + k, y1 - 0.12, 0), fp(F, u + k, y1 + 0.75, 0), fp(F, u + k, y1, d1 + 0.1), [0.3, 0, 0, 0, 0, 0.45, 0.3, 0.06], tone('#e4dccb', 0.85));
+      B.quad(cb, fp(F, u - k, y1 - 0.12, 0), fp(F, u + k, y1 - 0.12, 0), fp(F, u + k, y1 - 0.12, d1 + 0.1), fp(F, u - k, y1 - 0.12, d1 + 0.1), [0, 0, k, 0, k, 0.3, 0, 0.3], tone('#e4dccb', 0.5));
+      var q = fp(F, u, 0, d0 / 2 - 0.05); W.addBox({ x: q.x, z: q.z, y0: y0 - 0.5, y1: y1, hx: w, hz: d0 / 2 - 0.05, yaw: 0, mat: 'stone', kind: 'pier', cover: true });
+    });
+    // its west end, towards the service gate
+    var g1 = W.terrainH(X - L / 2 - 0.4, 3.8); face('rubble', S, -1.95, 1.95, g1 - 0.4, top, 0, us, hex, 0.94);
+    // the coping, the earth behind it, what grows there
+    B.box('dressed', X, top - 0.05, Z + 0.17, L + 0.24, 0.15, 0.58, 0, { col: C('#e4dccb'), uvs: 2, ao: 0, cls: 'shell', bottom: true }); B.box('dressed', X - L / 2 + 0.17, top - 0.05, 3.95, 0.58, 0.15, 3.65, 0, { col: C('#e4dccb'), uvs: 2, ao: 0, cls: 'shell', bottom: true });
+    B.box('earth', X + 0.2, y - 0.35, 3.95, L - 0.4, 0.33, 3.65, 0, { uvs: 1.7, ao: 0, cls: 'shell', noSides: true });
+    for (i = 0; i < 5; i++) { var h = fp(F, [-7.4, -3.9, 0.7, 3.2, 8][i], 0, 0.004); B.box('dark', h.x, top - 1.2 - (i % 2) * 0.5, h.z, 0.16, 0.2, 0.02, 0, { ao: 0, cls: 'detail' }); }
+    var r = M.rng(1443), KIND = ['agave', 'rosemary', 'pricklypear', 'rosemary', 'lentisk', 'agave', 'broom', 'rosemary', 'pricklypear', 'lentisk', 'agave', 'rosemary'];
+    KIND.forEach(function (k, n) { var t = 0.9 + r() * 0.2; FL.plant(k, X - L / 2 + 1.1 + n * 1.62 + r() * 0.5, y - 0.06, 3.0 + r() * 2.1, r() * 6.28, k === 'pricklypear' ? 0.62 : k === 'agave' ? 0.8 : 0.6 + r() * 0.2, 1, [t, t, t]); });
+    K.overWall(-146.4, Z, -149.4, Z, y + 0.02, 0, -1, 'ivy'); K.overWall(-153.6, Z, -157.4, Z, y + 0.02, 0, -1, 'boug');
+    [['pine', -128.6, 3.2], ['cypress', -138.4, 3], ['cypress', -136.2, 1.6], ['olive', -133, 3.6], ['cypress', -121.4, 5.4], ['olive', -124.6, 1.4], ['cypress', -118.8, 7]].forEach(function (t) { K.tree(t[0], t[1], t[2], W.terrainH(t[1], t[2]) - 0.1); });   // on the spur beside it
+    // in the arches: lemon crates; a spring; a gate
+    var c = fp(F, ARCH[0], 0, -0.1), gy = g(ARCH[0]); K.crate(c.x + 0.55, c.z + 0.1, 0.12, 0.95, '#8f7253', gy - 0.03); K.box(c.x + 0.5, c.z + 0.08, gy + 0.92, 0.3, '#e9c93a', 1); K.box(c.x - 0.75, c.z + 0.15, gy, 1.4, '#e9c93a', 2);
+    K.wallSpout(fronted(F, -0.95), ARCH[1], g(ARCH[1]) - 0.02);
+    O.add(fronted(F, -0.95), ARCH[2], g(ARCH[2]) - 0.02, 1.2, 2.3, 'gate', { rise: 0.6, edge: 0, sill: false, wall: Q.seen('stone', tone(hex, 0.5)), col: C('#4a5b48'), deep: 0.5 });
+  };
+
   // ------------------------------------------------------------------ all of it; y: the terrace's level
   K.court = function (y) {
     var i, bs = { col: C('#f2eee6'), ao: 0, uvs: 2.4, cls: 'shell', noSides: true };

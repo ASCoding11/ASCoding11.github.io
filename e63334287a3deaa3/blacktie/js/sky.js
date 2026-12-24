@@ -181,4 +181,13 @@
     em.dispose();
     R.scene.environment = S.rt.texture; R.scene.environmentIntensity = a.amb || 1;
   };
+  // evening falls: k 0 is the hour as set, 1 the sun long gone and only a blue rest of light on everything; lit: how many of the
+  // rooms are lit and how brightly the lamps glow, 1 as at dusk. R.setAtmos undoes it (the last shot of mission 5, js/story.js)
+  S.evening = function (k, lit, lamps) {
+    var a = R.atmos, p = S.PIC[a.pic || R.atmosName], d = 1 - 0.56 * k, B = [1 - 0.42 * k, 1 - 0.22 * k, 1], f = S.fogU.value, i;
+    for (i = 0; i < 96; i++) f[i] = p.ring[i] * a.sky * a.haze * d * B[i % 3];
+    R.sun.intensity = a.sunI * Math.pow(1 - k, 2); S.U.uSky.value.y = a.sky * d; R.scene.environmentIntensity = (a.amb || 1) * d;
+    R.hemi.color.setRGB(p.up[0] * a.sky * B[0], p.up[1] * a.sky * B[1], p.up[2] * a.sky); R.hemi.intensity = a.fill * (a.amb || 1) * d;
+    RP.Sea.atmos(); RP.MapTex.glowU.value = a.win * lamps; RP.Open.U.uLit.value = lit;
+  };
 })();

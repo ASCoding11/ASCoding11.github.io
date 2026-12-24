@@ -388,7 +388,7 @@
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; if (a.way && RP.Aboard.moving(a, dt)) return; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
       a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > (RP.R.q.shadow ? 0.9 : 1.6);   // (right in front of the camera they filled the screen; above Low they dissolve before that, chars.js)
-      a.setIdle(c.state === 'cower' || c.state === 'duck' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
+      a.setIdle(c.state === 'cower' || c.state === 'duck' ? 'cower' : c.pose || (c.talk && c.state === 'idle' ? 'chat' : null));   // (pose: a film's, js/cine.js)
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);
     });

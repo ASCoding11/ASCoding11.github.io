@@ -36,6 +36,16 @@ who shoot at you (one on Easy, one more after a second signal) and one for Nora,
 instead of 48 (`SHORT`), with no second chance. Never an instant defeat: whoever stays beside her all the time can still win. A man who has
 given up on her does not call her out again for 20 s, so the lock can't be held up for ever.
 
+**Films.** Every story mission opens with a short film that glides into play and closes with a last shot that runs on
+behind the results. `js/cine.js` plays them (its head comment lists everything a shot can have), `js/story.js` says what
+is shown and said, `es.js` has the Spanish. A film runs in the mission's own world, set up but not begun: the game's
+clock, the guards' heads and the mission's checks stand still, and the stage puts everything back when the film ends, is
+skipped or the mission is left, so the mission after it is exactly the one without it. An opening plays by itself only
+the first time a mission is started from the menu, and again from the small Film button on its card; retries, checkpoints
+and `?test` go without. Skip: the button, or Enter, Space, Esc or the pad's A twice. Which openings have been watched is
+a note of its own in the browser (`blacktie:films`); the saved game is not touched. `tests/film-check.js` (`open`,
+`close`, `skip`, `menu`, `fit`) checks all that, that the camera is never inside anything, and that no words overlap.
+
 **Built** on three.js r187 from `/lib/three/r187/` (the r128 layer; colours are authored in sRGB and run through
 `RP.col()`), then `../autores.js`, as plain scripts in `js/` under one namespace `RP` (every feel number is in
 `RP.TUNING` in `js/core.js`). The world (rebuilt from the ground up in December 2026 from scanned surfaces, rocks
@@ -470,7 +480,8 @@ busiest views draw about 140 calls and 300k triangles, the middle one of each mi
 there: every kind of scenery is one mesh for the whole map, of which only the 32 m pieces in the picture are drawn
 (`B.low` in `build.js`; pieces that don't lie side by side go out as one multi-draw, which counts as one call though
 the graphics driver still handles each), small things are built from plainer shapes (`B.lite`: fewer sides, no backs
-nobody sees), rocks are a step coarser and people change to their simpler bodies sooner, a pickup is one mesh and
+nobody sees), rocks are a step coarser, people change to their simpler bodies sooner and of a crowd only the nearest two
+are drawn in full (`full` in `RP.QUALITY`; five on Medium, all on High), a pickup is one mesh and
 its ring one pass (`items.js`), guns and pickups have one-mesh far versions (`RP.farMesh` in `core.js`, a box per
 part for the farthest guns), cars and boats plain far shapes (`C.far` in `cars.js`), and what is small is hidden
 past the draw range. Low may change only shapes: never how many random numbers a builder uses up, nor where anything

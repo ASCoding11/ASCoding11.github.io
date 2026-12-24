@@ -28,6 +28,75 @@
     shape = shape || kind; m.geometry = SHAPE[shape] || (SHAPE[shape] = m.geometry);
     while (g.children.length) g.remove(g.children[0]); g.add(m);
   }
+  // ------------------------------------------------------------------ account books (missions 1 and 5)
+  // Half bound: cloth boards a little larger than the pages, leather over the spine and the corners, raised bands, gilt lines, a
+  // ribbon. IT.book(kind) lies closed at its middle's foot, front up; from its +z side the title reads the right way up. A kind's
+  // shape and pictures are made once and kept (userData.kept: nobody may dispose of them)
+  var BOOKS = {}, BOUND = {
+    ledger: { w: 0.29, h: 0.4, t: 0.056, cloth: '#6b1519', skin: '#33180f', name: 'HALCYON', title: 'Libro mastro' },
+    accounts: { w: 0.2, h: 0.28, t: 0.046, cloth: '#1c5a42', skin: '#3d2314', name: 'CONTI', title: 'Vol. VI' }
+  };
+  IT.book = function (kind) {
+    var b = BOOKS[kind] || (BOOKS[kind] = bind(BOUND[kind])), m = new T.Mesh(b.g, b.m); m.castShadow = m.receiveShadow = true; m.userData.kept = true; return m;
+  };
+  function bind(d) {
+    var lite = RP.B.lite, w = d.w / 2, h = d.h / 2, t = d.t, b = 0.0036, e = 0.005, c = 0.0014, x0 = -w + 0.006, P = [], N = [], U = [], I = [], i, j, k, s;
+    var A = { cover: [4, 4, 632, 868], spine: [648, 4, 140, 868], pages: [800, 4, 200, 868], plain: [8, 890, 1008, 124] };   // (where its parts are in the picture, in 1024ths, from the top left)
+    function v(x, y, z, nx, ny, nz, r, a, q) { var l = Math.hypot(nx, ny, nz); P.push(x, y, z); N.push(nx / l, ny / l, nz / l); U.push((r[0] + r[2] * a) / 1024, 1 - (r[1] + r[3] * q) / 1024); return P.length / 3 - 1; }
+    // a flat piece: its corners in turn (seen from outside, against the clock), each [x, y, z, u, v]
+    function flat(r, n, a, b2, c2, d2) { var o = [a, b2, c2, d2].map(function (p) { return v(p[0], p[1], p[2], n[0], n[1], n[2], r, p[3], p[4]); }); I.push(o[0], o[1], o[2], o[0], o[2], o[3]); }
+    [[t - b, t, 1], [0, b, -1]].forEach(function (B2) {   // the two boards: cover, a bevel that catches the light, edges
+      var y0 = B2[0], y1 = B2[1], up = B2[2], f = up > 0 ? y1 : y0, m = up > 0 ? y1 - c : y0 + c, r = A.cover, X = [x0, w - c], Z = [-h + c, h - c]; function u(x) { return (x - x0) / (w - x0); } function q(z) { return (z + h) / (2 * h); }
+      var face = [[X[0], f, Z[1], u(X[0]), q(Z[1])], [X[1], f, Z[1], u(X[1]), q(Z[1])], [X[1], f, Z[0], u(X[1]), q(Z[0])], [X[0], f, Z[0], u(X[0]), q(Z[0])]], rim = [[x0, m, h, 0, 1], [w, m, h, 1, 1], [w, m, -h, 1, 0], [x0, m, -h, 0, 0]], o = up > 0 ? y0 : y1;
+      if (up < 0) { face.reverse(); rim.reverse(); } flat.apply(null, [r, [0, up, 0]].concat(face));
+      for (i = 0; i < 4; i++) { var a1 = face[i], a2 = face[(i + 1) % 4], b1 = rim[i], b2 = rim[(i + 1) % 4], nx = (b1[0] + b2[0]) / 2, nz = (b1[2] + b2[2]) / 2, n = Math.abs(nz) > h * 0.9 ? [0, 0, nz > 0 ? 1 : -1] : [nx > 0 ? 1 : -1, 0, 0]; if (n[0] < 0) continue;
+        flat(r, [n[0], up, n[2]], a1, b1, b2, a2); var L1 = [b1[0], o, b1[2], b1[3], b1[4]], L2 = [b2[0], o, b2[2], b2[3], b2[4]]; flat(r, n, b1, L1, L2, b2); }
+    });
+    // the pages, hollowed a little along the open side
+    var px = w - e, pz = h - e, n2 = lite ? 2 : 6, top = t - b; function hx(q) { return px - 0.0042 * (1 - Math.pow(2 * q - 1, 2)); }
+    for (i = 0; i < n2; i++) { var q0 = i / n2, q1 = (i + 1) / n2, y0 = b + (top - b) * q0, y1 = b + (top - b) * q1; flat(A.pages, [1, (q0 + q1 - 1) * 0.3, 0], [hx(q0), y0, pz, 0, q0], [hx(q0), y0, -pz, 1, q0], [hx(q1), y1, -pz, 1, q1], [hx(q1), y1, pz, 0, q1]); }
+    [1, -1].forEach(function (g) { for (i = 0; i < n2; i++) { var q0 = i / n2, q1 = (i + 1) / n2, y0 = b + (top - b) * q0, y1 = b + (top - b) * q1, l0 = [x0, y0, g * pz, 0, q0], l1 = [x0, y1, g * pz, 0, q1], r0 = [hx(q0), y0, g * pz, 0.7, q0], r1 = [hx(q1), y1, g * pz, 0.7, q1]; if (g > 0) flat(A.pages, [0, 0, 1], l0, r0, r1, l1); else flat(A.pages, [0, 0, -1], r0, l0, l1, r1); } });
+    // the spine: round, with five raised bands
+    var rows = [-h], m = lite ? 5 : 9, bands = [0.11, 0.3, 0.5, 0.7, 0.89], R2 = 0.0125, base = P.length / 3; if (!lite) bands.forEach(function (q) { var z = -h + q * 2 * h; rows.push(z - 0.0052, z - 0.0032, z, z + 0.0032, z + 0.0052); }); rows.push(h);
+    rows.forEach(function (z) { var q = (z + h) / (2 * h), lift = 0; bands.forEach(function (g) { lift = Math.max(lift, 1 - Math.pow((z + h - g * 2 * h) / 0.0052, 2)); }); lift = lite ? 0 : Math.max(0, lift) * 0.0026;
+      for (j = 0; j <= m; j++) { k = (j / m - 0.5) * Math.PI; s = lift * Math.min(1, Math.cos(k) * 3); v(x0 - Math.cos(k) * (R2 + s), t / 2 + Math.sin(k) * (t / 2 + s * 0.6), z, -Math.cos(k) / R2, Math.sin(k) / (t / 2), 0, A.spine, j / m, q); } });
+    for (i = 0; i < rows.length - 1; i++) for (j = 0; j < m; j++) { var o = base + i * (m + 1) + j, p = o + m + 1; I.push(o, p, p + 1, o, p + 1, o + 1); }
+    [-1, 1].forEach(function (g) { var o = v(x0, t / 2, g * (h - 0.002), 0, 0, g, A.plain, 0.5, 0.5); for (j = 0; j < m; j++) { var a = base + (g > 0 ? (rows.length - 1) * (m + 1) : 0) + j, f = [a, a + 1].map(function (q) { return v(P[q * 3], P[q * 3 + 1], g * (h - 0.002), 0, 0, g, A.plain, 0.5, 0.5); }); if (g > 0) I.push(o, f[1], f[0]); else I.push(o, f[0], f[1]); } });
+    // the ribbon, out of the pages and down on to the table (both its sides)
+    var rib = [[0.52, pz - 0.004], [0.34, h + 0.012], [0.05, h + 0.03], [0.02, h + 0.055]]; for (i = 0; i < 3; i++) [1, -1].forEach(function (g) { var a = rib[i], c2 = rib[i + 1], dx = 0.004, q = [[0.012 + dx * i, a[0] * t, a[1]], [0.021 + dx * i, a[0] * t, a[1]], [0.021 + dx * (i + 1), c2[0] * t, c2[1]], [0.012 + dx * (i + 1), c2[0] * t, c2[1]]].map(function (r) { return r.concat([0.985, 0.5]); }); if (g > 0) q.reverse(); flat(A.plain, [0, g * 0.8, g * 0.6], q[0], q[1], q[2], q[3]); });
+    var G = new T.BufferGeometry(); G.setAttribute('position', new T.Float32BufferAttribute(P, 3)); G.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); G.setAttribute('uv', new T.Float32BufferAttribute(U, 2)); G.setIndex(I);
+    var map = paint(d, A, 0), feel = paint(d, A, 1); return { g: G, m: new T.MeshStandardMaterial({ map: map, roughnessMap: feel, metalnessMap: feel, bumpMap: feel, bumpScale: 1.4, roughness: 1, metalness: 1 }) };
+  }
+  // its pictures: 0 the colours, 1 how high (red), how rough (green) and how much metal (blue)
+  function paint(d, A, pass) {
+    var S = RP.B.lite ? 512 : 1024, cv = document.createElement('canvas'), x = cv.getContext('2d'), i, j, q; cv.width = cv.height = S; x.scale(S / 1024, S / 1024);
+    var INK = { cloth: [d.cloth, 'rgb(128,205,0)'], skin: [d.skin, 'rgb(150,128,0)'], gold: ['#e0bd6a', 'rgb(104,78,255)'], page: ['#e6dbc0', 'rgb(128,235,0)'], line: ['rgba(92,70,44,.34)', 'rgba(70,235,0,.6)'], silk: ['#8f1f26', 'rgb(128,120,0)'], shut: ['rgba(20,8,5,.55)', 'rgb(70,170,0)'] }, C = A.cover, L = A.spine, G = A.pages;
+    function ink(k) { x.fillStyle = x.strokeStyle = INK[k][pass]; }
+    function box(k, a, b, c, e) { ink(k); x.fillRect(a, b, c, e); }
+    box('skin', 0, 0, 1024, 1024); box('cloth', C[0] - 4, C[1] - 4, C[2] + 8, C[3] + 8);
+    // leather over the corners and along the hinge, a gilt line at its edge
+    var X0 = C[0], X1 = C[0] + C[2], Y0 = C[1], Y1 = C[1] + C[3], hinge = X0 + 104;
+    box('skin', X0 - 4, Y0 - 4, 108, C[3] + 8); [[X1, Y0, -1, 1], [X1, Y1, -1, -1]].forEach(function (c) { ink('skin'); x.beginPath(); x.moveTo(c[0] + 6, c[1] - 6 * c[3]); x.lineTo(c[0] - 168, c[1] - 6 * c[3]); x.lineTo(c[0] + 6, c[1] + 168 * c[3]); x.fill(); ink('gold'); x.lineWidth = 4; x.beginPath(); x.moveTo(c[0] - 176, c[1]); x.lineTo(c[0], c[1] + 176 * c[3]); x.stroke(); });
+    box('gold', hinge + 3, Y0, 4, C[3]); box('shut', X0 + 26, Y0 - 4, 9, C[3] + 8);
+    // the front: a double frame, the name, the title
+    ink('gold'); x.lineWidth = 3; x.strokeRect(hinge + 50, Y0 + 214, X1 - hinge - 100, 400); x.lineWidth = 7; x.strokeRect(hinge + 62, Y0 + 226, X1 - hinge - 124, 376); var mx = (hinge + X1) / 2; x.textAlign = 'center'; x.textBaseline = 'middle';
+    function word(s, y, size, font, gap) { x.font = font.replace('%', size); var w = 0, cs = s.split(''); cs.forEach(function (c) { w += x.measureText(c).width + gap; }); w -= gap; var k = Math.min(1, 336 / w), at = mx - w * k / 2; cs.forEach(function (c) { var n = x.measureText(c).width; x.save(); x.translate(at + n * k / 2, y); x.scale(k, 1); x.fillText(c, 0, 0); x.restore(); at += (n + gap) * k; }); }
+    word(d.name, Y0 + 350, 66, '700 %px "Cormorant Garamond", Georgia, serif', 7); word(d.title, Y0 + 476, 58, 'italic 600 %px "Cormorant Garamond", Georgia, serif', 1); x.lineWidth = 3; x.beginPath(); x.moveTo(mx - 120, Y0 + 412); x.lineTo(mx - 18, Y0 + 412); x.moveTo(mx + 18, Y0 + 412); x.lineTo(mx + 120, Y0 + 412); x.stroke(); x.beginPath(); x.moveTo(mx, Y0 + 402); x.lineTo(mx + 10, Y0 + 412); x.lineTo(mx, Y0 + 422); x.lineTo(mx - 10, Y0 + 412); x.fill();
+    // the spine: gilt lines beside the bands, a red field with the name
+    box(pass ? 'skin' : 'cloth', L[0], L[1] + C[3] * 0.335, L[2], C[3] * 0.13); [0.11, 0.3, 0.5, 0.7, 0.89].forEach(function (q) { [-1, 1].forEach(function (s) { box('gold', L[0], L[1] + L[3] * q + s * 17 - 2, L[2], 4); }); });
+    x.save(); ink('gold'); x.translate(L[0] + L[2] / 2, L[1] + C[3] * 0.4); x.font = '700 27px "Cormorant Garamond", Georgia, serif'; x.fillText(d.name, 0, 0, 122); x.restore();
+    // the pages' edges, a few hundred of them, gathered in sections
+    box('page', G[0], G[1], G[2] + 10, G[3]); ink('line'); var r = M.rng(5); for (i = 0; i < 230; i++) { x.globalAlpha = 0.25 + r() * 0.75; x.fillRect(G[0], G[1] + i * 3.78 + r() * 1.6, G[2] + 10, i % 24 ? 0.9 + r() : 3.2); } x.globalAlpha = 1; box('silk', A.plain[0] + A.plain[2] * 0.97, A.plain[1], 40, A.plain[3]);
+    // grain: pebbled leather, woven cloth; worn paler at the edges
+    var D = x.getImageData(0, 0, S, S), p = D.data, f = 1024 / S;
+    for (j = 0; j < S; j++) for (i = 0; i < S; i++) {
+      var u = i * f, v = j * f, cl = u > hinge + 8 && u < X1 && v < Y1 && Math.min(X1 - u + (v - Y0), X1 - u + (Y1 - v)) > 176, pg = u > G[0] && v < G[1] + G[3]; if (pg) continue; q = (j * S + i) * 4;
+      var a = M.noise2(u * 0.16, v * 0.16), b = M.noise2(u * 0.31 + 9, v * 0.31), big = M.noise2(u * 0.012 + 3, v * 0.012), n = cl ? ((Math.sin(u * 1.35) + Math.sin(v * 1.35)) * 0.25 + (b - 0.5) * 0.5) : (Math.abs(a - 0.5) * 2.4 + b * 0.5 - 0.75), wear = u < X1 && v < Y1 ? Math.max(0, 1 - Math.min(u - X0, X1 - u, v - Y0, Y1 - v) / 16) : 0;
+      if (!pass) { var g = 1 + n * 0.24 + (big - 0.5) * 0.3 + wear * 0.55 * b; p[q] *= g; p[q + 1] *= g; p[q + 2] *= g; } else { p[q] += n * 34; p[q + 1] += (big - 0.5) * 40 - n * 18 - wear * 20; }
+    }
+    x.putImageData(D, 0, 0); var tx = new T.CanvasTexture(cv); if (!pass) tx.colorSpace = T.SRGBColorSpace; tx.anisotropy = RP.R.aniso || 4; return tx;
+  }
+
   function add(it) { RP.R.scene.add(it.g); IT.list.push(it); return it; }
 
   // a weapon on the ground: id, position, launch velocity, rounds {mag, reserve}

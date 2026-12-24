@@ -957,7 +957,7 @@
       if (fist && !a.moveOf('guard')) a.move('guard', { stack: true, w: 1 }); else if (!fist && a.moveOf('guard')) a.endMove('guard');
       if (blind && !a.moveOf('blindFire')) a.move('blindFire', { stack: true }); else if (!blind && a.moveOf('blindFire')) a.endMove('blindFire');
       var faced = (hot && !g.running) || (g.state !== 'idle' && g.state !== 'patrol' && up === 'aimIdle'); aim = !fist && /^aim/.test(up);
-      a.setIdle(low ? 'hide' : null);
+      a.setIdle(low ? 'hide' : g.pose || null);
       a.drive({ speed: g.speed, dir: M.wrap(g.moveYaw - g.yaw), strafe: hot && !g.running ? 1 : 0, ready: faced ? 1 : 0, stealth: g.crouch || 0, sprint: g.running && g.speed > 4.9 ? 1 : 0, turnRate: 0 });
       if (hot && p) {
         a.chest(_fc); if (g.sees) p.actor.chest(_fp); else { _fp.copy(SQ.pos); _fp.y += 1.2; }
