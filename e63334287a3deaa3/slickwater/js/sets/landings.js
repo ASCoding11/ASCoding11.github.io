@@ -52,9 +52,33 @@
       } });
   });
 
+  // ------------------------------------------------------------------ Corlears Hook: a barge as wide as a house under one white roof, 26 m out on a long gangway; both lie level with the quay (the map has them as land)
+  // in its frame z = 0 is the quay's edge, the gangway runs along x = 1.8 to z = 26, the barge from -12.6 to 17.4 and 25.6 to 36.6 (New York State's aerial photograph of 2024)
+  mk.def('hookbarge', [0, 1].map(function (d) { return function (g) {
+    var i, n = d ? 4 : 8; box(g, 0, -1.15, 0, 31, 2.24, 12, sc(ST, 0.45), 'paint'); box(g, 0, -0.0, 0, 30.8, 0.05, 11.8, sc(ST, 0.8), 'steel'); box(g, 0, 0.03, 5.6, 30, 0.02, 0.18, YE, 'paint'); box(g, 0, -0.5, 6.05, 31, 0.3, 0.12, mk.RUBBER, 'dull');
+    [-15.2, 15.2].forEach(function (x) { [-6.6, 6.6].forEach(function (z) { bar(g, [x, -6, z], [x, 5.4, z], 0.42, d ? 7 : 14, sc(ST, 0.62), 'steel'); S.lathe(g, x, z, [[0.44, 5.4], [0, 5.95]], d ? 7 : 14, WH, 'paint'); if (!d) box(g, x * 0.985, 0.3, z * 0.93, 1.2, 0.56, 0.9, YE, 'paint'); }); });
+    for (i = -2; i <= 2; i++) [-4.2, 4.2].forEach(function (z) { bar(g, [i * 6, 0, z], [i * 6, 3.4, z], 0.09, n, WH, 'paint'); }); box(g, 0, 3.52, 0, 26.6, 0.18, 10.6, WH, 'paint'); [-5.32, 5.32].forEach(function (z) { box(g, 0, 3.5, z, 26.7, 0.5, 0.07, BL, 'paint'); }); [-13.32, 13.32].forEach(function (x) { box(g, x, 3.5, 0, 0.07, 0.5, 10.7, BL, 'paint'); }); if (!d) for (i = -2; i <= 2; i++) box(g, i * 6, 3.3, 0, 0.14, 0.24, 9.6, WH, 'paint');
+    for (i = -2; i < 2; i++) [-2.2, 2.2].forEach(function (z) { box(g, i * 6 + 3, 3.4, z, 1.8, 0.06, 0.22, mk.LAMP, 'glow'); });
+    [[-9, -3.4], [-3, 0.4], [9, -3.4], [9, 0.4], [-9, 0.4]].forEach(function (p) { box(g, p[0], 0.47, p[1], 3.6, 0.06, 0.46, mk.WOOD, 'wood'); [-1.5, 1.5].forEach(function (x) { box(g, p[0] + x, 0.23, p[1], 0.08, 0.46, 0.42, mk.DARK, 'dull'); }); }); [-9, 9].forEach(function (x) { box(g, x, 1.35, -4.2, 5.7, 2.0, 0.03, sc(BL, 0.35), 'gloss'); });
+    [0.55, 1.05].forEach(function (y) { [-1, 1].forEach(function (s) { bar(g, [s * 15.3, y, -5.8], [s * 15.3, y, 5.6], 0.028, d ? 3 : 5, mk.GALV, 'galv'); }); bar(g, [-15.3, y, -5.8], [-2.9, y, -5.8], 0.028, d ? 3 : 5, mk.GALV, 'galv'); bar(g, [1.5, y, -5.8], [15.3, y, -5.8], 0.028, d ? 3 : 5, mk.GALV, 'galv'); }); if (!d) { for (i = 0; i < 7; i++) [-15.3, 15.3].forEach(function (x) { bar(g, [x, 0, -5.8 + i * 1.9], [x, 1.05, -5.8 + i * 1.9], 0.03, 5, mk.GALV, 'galv'); }); for (i = 0; i < 16; i++) { var x = -15.3 + i * 2.04; if (x < -2.8 || x > 1.4) bar(g, [x, 0, -5.8], [x, 1.05, -5.8], 0.03, 5, mk.GALV, 'galv'); } }
+    if (!d) for (i = -6; i <= 6; i++) { var A = [], k; for (k = 0; k <= 10; k++) A.push([i * 2.3 + Math.cos(k * PI / 5) * 0.36, -0.75 + Math.sin(k * PI / 5) * 0.36, 6.14]); S.tube(g, A, 0.13, 6, mk.RUBBER, 'dull'); }
+  }; }), [70, 520], { rad: 18, cy: 1.5, cast: 1 });
+  mk.def('hookway', [0, 1].map(function (d) { return function (g) {
+    var L = 24.6, n = d ? 6 : 16, i; box(g, 0, -0.22, L / 2, 4.3, 0.46, L, sc(mk.GALV, 0.72), 'galv'); [-2.1, 2.1].forEach(function (x) { [[0.08, 0.1], [1.35, 0.07]].forEach(function (r) { bar(g, [x, r[0], 0], [x, r[0], L], r[1], d ? 4 : 7, WH, 'paint'); }); for (i = 0; i <= n; i++) { var z = L * i / n, z1 = L * (i + 1) / n; bar(g, [x, 0, z], [x, 1.35, z], 0.045, 4, WH, 'paint'); if (i < n) bar(g, [x, i % 2 ? 1.35 : 0.08, z], [x, i % 2 ? 0.08 : 1.35, z1], 0.035, 4, WH, 'paint'); } });
+    if (!d) for (i = 1; i < 24; i++) box(g, 0, 0.018, i, 4.0, 0.012, 0.06, sc(ST, 0.6), 'steel');
+  }; }), [60, 420], { rad: 13, cy: 0.5, cast: 1 });
+  Y.pic('ferryHook', 420, 52, function (c, w, h) { c.fillStyle = '#1d4d7c'; c.fillRect(0, 0, w, h); text(c, 'HARBOR FERRY', 98, 27, 23, '#f0eee6', 180); c.fillStyle = '#d9a21b'; c.fillRect(200, 9, 3, h - 18); text(c, 'CORLEARS HOOK', 310, 27, 21, '#f0eee6', 200); });
+  var HOOK = [[-2.5, -8], [6.1, -8], [6.1, 0.4], [4.8, 0.4], [4.8, 24], [19.5, 24], [19.5, 39], [-15, 39], [-15, 24], [-1.2, 24], [-1.2, 0.4], [-2.5, 0.4]];
+  RP.Sets.define('ferryHook', { x: 3020.5, z: 4351, yaw: 0.59, y: 0.15, r: 42, area: HOOK, clear: HOOK, spots: { quay: [1.8, -9, 0] }, build: function (L) {
+    L.add('ferrygate', 1.8, -0.3, 0); L.sign('ferryHook', 1.8, 2.9, -0.42, 6.7, 0.83, PI); L.sign('ferryHook', 1.8, 2.9, -0.18, 6.7, 0.83, 0); L.sign('noboats', 1.05, 0.95, -0.37, 1.0, 0.75, PI); [-1.95, 5.55].forEach(function (x) { L.add('jersey', x, -0.3, 0); });
+    L.add('hookway', 1.8, 1.2, 0, { solid: false }); L.add('hookbarge', 2.4, 31.2, 0, { solid: false }); L.add('ferryboat', 5, 41.6, PI / 2, { y: W });
+    L.solid({ x: 2.4, z: 31.2, hx: 15.5, hz: 6, y0: -2.2, y1: 0.03, mat: 'metal', deck: true }); L.solid({ x: 1.8, z: 13.5, hx: 2.15, hz: 12.3, y0: -0.4, y1: 0.03, mat: 'metal', deck: true });
+  } });
+  if (RP.Parks && RP.Parks.add) RP.Parks.add('shore15', { noLine: function () { return true; } });   // (the map's railing round the barge would stand between it and the boat)
+
   // the lamps under a barge's roof light the deck at night: they join their tile's street lamps (night.js reads x, y, z, 2)
   RP.sys.add('landings', { order: 41, init: function () { RP.City.on('tile', function (t) {
-    var l = [], k, o, q; for (k in ALL) { o = RP.Sets.get(k); [-7, 7].forEach(function (u) { var p = RP.Sets.place(o, [u, 16.6]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.0, p.z, 2); }); }
+    var l = [], k, o, q; o = RP.Sets.get('ferryHook'); [-4.6, 9.4].forEach(function (u) { var p = RP.Sets.place(o, [u, 31.2]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.9, p.z, 2); }); for (k in ALL) { o = RP.Sets.get(k); [-7, 7].forEach(function (u) { var p = RP.Sets.place(o, [u, 16.6]); if (Math.floor(p.x / 256) * 256 === t.x0 && Math.floor(p.z / 256) * 256 === t.z0) l.push(p.x, 2.0, p.z, 2); }); }
     if (l.length) { o = t.stLamps || []; q = new Float32Array(o.length + l.length); q.set(o); q.set(l, o.length); t.stLamps = q; }
   }); } });
 

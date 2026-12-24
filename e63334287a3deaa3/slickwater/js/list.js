@@ -462,6 +462,8 @@
       sets/westpads
       sets/pads34
       sets/switchyard
+      sets/pier42data
+      sets/pier42
       sets/sights
       sets/terminal
       sets/slips
