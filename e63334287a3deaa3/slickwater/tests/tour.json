@@ -917,5 +917,8 @@
 {"area": "villages", "name": "The laced tenements, 260-270 Sixth Avenue", "at": [300, 2, 3500, 60, 22]},
 {"area": "villages", "name": "Washington Court, Sixth Avenue", "at": [275, 2, 3065, 85, 14]},
 {"area": "villages", "name": "453-461 Sixth Avenue", "at": [270, 2, 2728, 280, 12]},
+{"area": "villages", "name": "The tavern on Minetta Lane, MacDougal Street", "at": [404, 2, 3318, 220, 14]},
+{"area": "villages", "name": "116-120 MacDougal Street", "at": [396, 2, 3358, 60, 16]},
+{"area": "villages", "name": "The banded corner, Avenue C and 7th Street", "at": [2322, 2, 3012, 300, 14]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

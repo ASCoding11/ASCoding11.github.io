@@ -27,10 +27,10 @@
   };
   Object.keys(B).forEach(function (a) {
     var o = B[a], s = { c: o.c, name: o.name, ink: o.ink, neon: o.neon, aw: o.aw, warm: true, cafe: o.cafe }; V.NAMED[a] = s;
-    if (o.to) V.CORNERS[a] = [[0, o.to, s], [o.to + 0.04, 1, { c: 'green', name: 'SHOE REPAIR', ink: 'vCream' }]];
+    if (o.to) V.CORNERS[a] = [[0, 0.96 - o.to, { c: 'green', name: 'SHOE REPAIR', ink: 'vCream' }], [1 - o.to, 1, s]];
     ['|1', '|2'].forEach(function (n) { V.CORNERS[a + n] = [[0.02, 0.98, Object.assign({}, s, { cafe: false })]]; });
     V.EXTRA[a] = function (k, F) {
-      o.w.forEach(function (w) { var f = F[w[3]]; if (!f) return; var l = V.front(k, f.a, f.b) * (w[3] || !o.to ? 1 : o.to), h = Math.min(0.26, 0.24 * l / V.width(w[0], 1)); V.text(k, w[0], l * w[1], 2.05, h, 0.17, w[2], { neon: 0.02 }); });
+      o.w.forEach(function (w) { var f = F[w[3]]; if (!f) return; var l = V.front(k, f.a, f.b), g = w[3] || !o.to ? 1 : o.to, h; l *= g; h = Math.min(0.26, 0.24 * l / V.width(w[0], 1)); V.text(k, w[0], l / g * (1 - g) + l * w[1], 2.05, h, 0.17, w[2], { neon: 0.02 }); });
       var f = F[0], g = F[1], l = V.front(k, f.a, f.b), end = g && Math.hypot(g.a[0] - f.b[0], g.a[1] - f.b[1]) < 1.5 ? 1 : 0, x = end ? l - 0.7 : 0.7;   // (the end of the front that is the corner)
       if (o.up) { V.slab(k, x - 0.13, x + 0.13, 4.7, 8, 1.1, 'kbInk', { z0: 0.25, under: true }); V.blade2(k, x + 0.14, x - 0.14, 0.68, 4.85, 3, o.up, 'neonRed', true); }
       if (o.flag) ['#c2362f', '#e08a2c', '#e8cc3f', '#3f8a4c', '#2f5fa8', '#6b3f8e'].forEach(function (c, i) { V.slab(k, x - 0.04, x + 0.04, 6.4 - i * 0.17, 6.57 - i * 0.17, 1.7, 'kbF' + i, { z0: 0.5, under: true }); });

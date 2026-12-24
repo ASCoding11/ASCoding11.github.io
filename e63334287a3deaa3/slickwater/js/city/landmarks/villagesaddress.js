@@ -27,6 +27,12 @@
     '234.3,3406.6': ['26-28 Carmine', { c: 'yell', tr: 'sand', stone: 'tstone', esc: true, es: 'hsandP', arch: [1, 4], shop: 1 }], '226.4,3416.7': ['30 Carmine', { c: 'deep', tr: 'grey', stone: 'vBrown', esc: true, es: 'vGreen', shop: 1 }],
     // 260-270 Sixth Avenue: dark red tenements laced with white brick beside every window, white keystones, grey-green frames
     '333.2,3495.4': ['260 Sixth Av', { c: 'deep', tr: 'crim', stone: 'tcream', esc: true, shop: 1 }, each(laced)], '334.7,3482.8': ['264 Sixth Av', { c: 'deep', tr: 'crim', stone: 'tcream', esc: true, shop: 1 }, each(laced)], '334.3,3470.1': ['270 Sixth Av', { c: 'deep', tr: 'crim', stone: 'tcream', esc: true, shop: 1 }, each(laced)],
+    // MacDougal Street at Minetta Lane: the tavern's red brick between bands of grey stone; across from it brown arches up a stoop, white, two painted red, tan, pink-red
+    '380.8,3333.4': ['111 MacDougal', { c: 'red', stone: 'tgrey', tr: 'grey' }, each(function (k, l, H, n) { var y, f; for (y = 4.3; y < 7.2; y += 0.6) gaps(l, n, 0.62, function (a, b) { V.slab(k, a, b, y, y + 0.17, 0.05, 'tgrey', { top: false }); }); V.slab(k, 0, l, 7.3, 7.65, 0.22, 'tgrey', { under: true }); for (y = 8; y < H - 1.6; y += 0.62) [0.22, l - 0.22].forEach(function (x) { V.slab(k, x - 0.22, x + 0.22, y, y + 0.4, 0.06, 'tgrey', { top: false }); }); })],
+    '420.8,3326.9': ['122 MacDougal', { c: 'red', stone: 'hredP', tr: 'brown', esc: true, arch: [0] }], '420.7,3335': ['120 MacDougal', { c: 'white', stone: 'vCream', tr: 'white', esc: true, arch: [1, 2, 3, 4, 5] }], '420.6,3343.3': ['118 MacDougal', { c: 'tomato', stone: 'htomatoP', tr: 'black', esc: true, arch: [1, 3] }],
+    '418.1,3349.8': ['116 MacDougal', { c: 'tomato', t: 'ital', stone: 'htomatoP', tr: 'black', esc: true }], '416.7,3373.3': ['110 MacDougal', { c: 'tomato', stone: 'htomatoP', tr: 'red' }], '377.8,3371.4': ['101 MacDougal', { c: 'brown', stone: 'vBrown', tr: 'black' }], '374.5,3378.8': ['99 MacDougal', { c: 'deep', t: 'ital', stone: 'vBlack', tr: 'black', esc: true }],
+    // Avenue C and 7th Street: a beer hall's corner, dark grey brick with cream bands all round
+    '2295.9,2992.9': ['107 Avenue C', { c: 'smoke', stone: 'tstone', tr: 'black', esc: true, shop: 1 }, each(function (k, l, H, n) { for (var y = 4.1; y < H - 1.3; y += 0.72) gaps(l, n, 0.62, function (a, b) { V.slab(k, a, b, y, y + 0.24, 0.03, 'tstone', { top: false }); }); })],
     // Sixth Avenue below 11th Street: a low row in cream and brown over black shops
     '250.1,2749.6': ['453 Sixth Av', { c: 'cream', tr: 'brown', stone: 'vBrown', shop: 1 }], '246.2,2744.2': ['455 Sixth Av', { c: 'cream', tr: 'brown', stone: 'vBrown', shop: 1 }], '248.5,2735.4': ['457 Sixth Av', { c: 'cream', tr: 'brown', stone: 'vBrown', shop: 1 }], '252.1,2727.4': ['459 Sixth Av', { c: 'cream', tr: 'brown', stone: 'vBrown', shop: 1 }], '255.5,2720.7': ['461 Sixth Av', { c: 'cream', tr: 'brown', stone: 'vBrown', shop: 1 }],
     // 11th Street between Third and Second Avenues: orange brick with black iron hoods, white, bright pink with cream eyebrows, white, crimson
@@ -65,7 +71,7 @@
   // the white painted ground floor of the pink pair on 11th Street
   function foot(k, l, H, n) { gaps(l, n, 0.62, function (a, b) { V.slab(k, a, b, 0.6, 4.0, 0.035, 'vWhite', { top: false }); }); V.slab(k, 0, l, 3.75, 4.3, 0.06, 'vWhite', { under: true }); }
   function strips(k, l, H, n) { gaps(l, n, 0.62, function (a, b, i) { if (i % 4 === 2) V.slab(k, a, b, 4.2, H - 1.3, 0.08, 'vCream', { top: false }); V.slab(k, a, b, 0.3, 3.5, 0.03, 'vCream', { top: false }); }); V.slab(k, 0, l, 3.55, 4.15, 0.14, 'vCream', { under: true }); }
-  V.wallset('rose', 'brick', '#96505a'); V.wallset('rouge', 'stucco', '#7a3336');
+  V.wallset('rose', 'brick', '#96505a'); V.wallset('tomato', 'brick', '#7d3a2e'); V.wallset('smoke', 'brick', '#625e59'); V.wallset('rouge', 'stucco', '#7a3336');
   // built by hand (villagesdoors.js)
   var OWN = { '2129.8,2727.4': 1, '1797.2,3460.8': 1, '833,2645.2': 1, '702.3,2569': 1, '74.5,3269.2': 1, '245.5,3306.5': 1 };
   V.addressed = 0;
