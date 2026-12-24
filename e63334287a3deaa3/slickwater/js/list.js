@@ -101,6 +101,7 @@
       city/landmarks/midwest6
       city/landmarks/plaza
       city/landmarks/unsite
+      city/landmarks/unflags
       city/landmarks/roofs
       city/screens-map
       city/landmarks/timessquare
@@ -164,6 +165,8 @@
       city/landmarks/midwest11
       city/landmarks/midwest12
       city/landmarks/midwest14
+      city/landmarks/terminaldeck
+      city/landmarks/footbridge46
       city/landmarks/arena
       city/landmarks/mideast-mission
       city/landmarks/sohofronts

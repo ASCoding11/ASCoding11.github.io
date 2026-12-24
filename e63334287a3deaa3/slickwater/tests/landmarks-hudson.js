@@ -1,0 +1,11 @@
+// The Hudson's edge at Midtown (node tests/play.js tests/landmarks-hudson.js): you can walk the cruise terminal's upper deck from loop to loop, and the footbridge at West 46th Street from both stairs
+await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); });
+const at = (x, z) => ev(async a => { await __RP__.go(a[0], a[1], 0, { fresh: true }); RP._noDraw = true; for (let i = 0; i < 40; i++) { __RP__.step(4); await new Promise(f => setTimeout(f, 10)); } RP._noDraw = false; }, [x, z]);
+// from point to point, always facing the next one; how far it got
+const walk = (Q, y) => ev(a => { const P = RP.G.player, Q = a[0]; P.pos.set(Q[0][0], a[1] + 0.3, Q[0][1]); if (P.vel && P.vel.set) P.vel.set(0, 0, 0); let i = 1, t = 0, last = 0, top = -9; RP._noDraw = true; __RP__.move(0, 1);
+  for (; t < 2400 && i < Q.length && t - last < 260; t++) { const dx = Q[i][0] - P.pos.x, dz = Q[i][1] - P.pos.z; if (Math.hypot(dx, dz) < 1.2) { i++; last = t; continue; } P.yaw = RP.Cam.yaw = Math.atan2(dx, dz); __RP__.sim(2); top = Math.max(top, P.pos.y); } __RP__.move(0, 0); RP._noDraw = false; return { got: i, of: Q.length, x: +P.pos.x.toFixed(1), y: +P.pos.y.toFixed(1), z: +P.pos.z.toFixed(1), top: +top.toFixed(1) }; }, [Q, y]);
+const said = async (n, Q, y, end) => { const r = await walk(Q, y); log(n, JSON.stringify(r)); ok(n, r.got === r.of && Math.abs(r.y - end) < 0.7); };
+await at(-1337.6, -30); await said('up the stairs by the path and to the museum', [[-1337.6, -37], [-1337.6, -44], [-1337.6, -56], [-1338, -60.2], [-1350, -60.2], [-1374, -60.2]], 0.2, 4.3);
+await said('across the highway and down the far stairs', [[-1330, -60.2], [-1307, -60.2], [-1283, -60.2], [-1278.6, -60.4], [-1278.6, -64], [-1278.6, -74], [-1278.6, -78]], 6.1, 0.2);
+await at(-1348, -560); await said('the north loop up to the upper deck', [[-1354, -620], [-1360, -620], [-1367.5, -617.3], [-1371.5, -611], [-1369.5, -603.6], [-1363, -598], [-1356, -594], [-1350.4, -587], [-1348, -578], [-1348, -555]], 8.3, 13.5);
+await at(-1346, -215); await said('the upper deck down the south loop', [[-1348, -245], [-1346.5, -222], [-1344.6, -200], [-1344, -186], [-1345.2, -175.5], [-1349, -168.7], [-1354.8, -166.8], [-1359.6, -169.3], [-1361.4, -175.5], [-1358.4, -182.3], [-1353.6, -188.8], [-1350.2, -197], [-1349.6, -206], [-1351, -216]], 13.6, 7.2);

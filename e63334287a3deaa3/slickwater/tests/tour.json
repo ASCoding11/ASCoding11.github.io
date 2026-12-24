@@ -671,5 +671,8 @@
 {"area": "eastside", "name": "The three glass pyramids beside the Chrysler Building", "at": [1122, 1.8, 240, 45, 12]},
 {"area": "eastside", "name": "The library with the green roof, Fifth Avenue at 40th", "at": [575, 1.8, 427, 90, 14]},
 {"area": "midtown west", "name": "The farm on the convention centre's north hall, over 40th Street", "at": [-1140, 95, 360, 235, -28]},
+{"area": "midtown west", "name": "The footbridge to the carrier, 46th Street", "at": [-1255, 22, -105, 245, -14]},
+{"area": "midtown west", "name": "The cruise terminal's upper deck from the north", "at": [-1280, 45, -690, 215, -18]},
+{"area": "midtown east", "name": "The flags along First Avenue, 44th Street", "at": [1655, 1.7, 95, 120, 8]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
