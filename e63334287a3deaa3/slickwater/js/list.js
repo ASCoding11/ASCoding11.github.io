@@ -248,6 +248,7 @@
       city/landmarks/eastsidefifth
       city/landmarks/eastsideturtle
       city/landmarks/eastsidepublic
+      city/landmarks/eastsidecut
       city/landmarks/chelseatalldata
       city/landmarks/chelseatall
       city/landmarks/eastside-own

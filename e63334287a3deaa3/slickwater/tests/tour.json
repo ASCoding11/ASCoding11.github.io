@@ -650,6 +650,7 @@
   {"area": "eastside", "name": "Irving Hall's marquee, Irving Place at 15th", "at": [1054, 1.8, 2356, 285, 10]},
   {"area": "eastside", "name": "Gramercy Park Theatre, 23rd Street", "at": [1010, 1.8, 1752, 15, 14]},
   {"area": "eastside", "name": "511 Third Avenue from 34th Street", "at": [1240, 1.8, 885, 0, 25]},
+  {"area": "eastside", "name": "The tunnel's open cuts at Second Avenue", "at": [1450, 25, 720, 340, -20]},
 {"area": "lowereast", "name": "The New Museum and its second building", "at": [1346, 2, 3776, 78, 30]},
 {"area": "lowereast", "name": "Pickles from the barrel, Essex Street", "at": [1951.7, 1.7, 4176.6, -87, 4]},
 {"area": "villages", "name": "Avenue B at 8th Street: St Brigid's", "at": [2070, 3, 2932, 115, 14]},
