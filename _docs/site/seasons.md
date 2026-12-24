@@ -60,7 +60,8 @@ are under 120 px (phones, narrow windows) they aren't drawn there, and a small s
 top of the page's footer instead (`footScene`, a `<canvas class="season-foot">`). The shapes are drawn on one fixed
 canvas, `#season-fx`, inserted first in `<body>` at z-index -1 with `body{isolation:isolate}`, so it sits above the
 page background and under everything else; it takes no space, ignores the pointer, pauses when the tab is hidden or
-a game layer covers the page, runs at 30 fps on phones, and with prefers-reduced-motion shows the tint, the scene
+a game layer covers the page, runs at 30 fps on phones (and, for the rest of the visit, on a computer whose frames
+stay over 22 ms for a second and a half: `easy`), and with prefers-reduced-motion shows the tint, the scene
 and a few still shapes only (the turkey stands still). A small 🍂 / 🌴 / ❄ button in the footer turns it off or on for
 that browser (localStorage `season:off`); during the holidays its label says it turns off the holiday look as well
 as the snow. For testing: `?season=fall|sunset|holiday|winter|none` in the address (`holiday` is winter with the
