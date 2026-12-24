@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Canvas Wrapped fits your phone, both ways up": "Canvas Wrapped cabe en tu teléfono, vertical u horizontal",
+    "Every slide fits on the screen, upright or sideways, and Back and Next no longer sit on top of your numbers.": "Cada diapositiva cabe en la pantalla, vertical u horizontal, y los botones ya no tapan tus números.",
+    "Turn your phone sideways and each slide puts the words on the left and the chart on the right.": "Gira el teléfono y cada diapositiva pone el texto a la izquierda y el gráfico a la derecha.",
+    "Open Canvas Wrapped": "Abrir Canvas Wrapped",
     "The games page holds still while it loads": "La página de juegos ya no se mueve mientras carga",
     "Buttons and games no longer slide down the screen just as you go to tap them.": "Los botones y los juegos ya no se deslizan hacia abajo justo cuando vas a tocarlos.",
     "The winter colors are there from the start instead of popping in a few seconds later.": "Los colores de invierno están desde el principio en vez de aparecer unos segundos después.",
