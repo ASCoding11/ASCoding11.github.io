@@ -384,11 +384,12 @@
     carpets880: 'furniture furniture furniture', cabinet876: 'furniture furniture', warren903: 'boutique toys', wool160: 'clothes clothes fabric', fifth111: 'vintage shoes herbs', ladies91: 'boutique leather', fork935: 'cosmetics boutique clothes',
     masons71: 'juice supply gourmet leather', crest27: 'cosmetics books supply', through149: 'boutique optician', corner79: 'florist fabric', goelet894: 'furniture jewelry boutique', boards156: 'clothes boutique leather', park257: 'boutique bakery supply', park225: 'fabric fabric', park215: 'clothes gourmet',
     collegeHotel: 'supply cafe', steppedHotel: 'books' };
+  var OWNDOOR = { dome1414: [0], steppedHotel1: [3] };   // the house's own entrance (its name and which of its walls: the bay from the left)
   function tiers() {
     var V = RP.Villages, B = V && V.tierFloors, k; if (!B) return; tiers = function () {};
     for (k in TIERS) if (B[k]) (function (o, K) {
       var t = o.T[0], c = (t[1] - t[0]) / 5, g = /G$/.test(t[2]) ? [0.8, 0.57 * c, 3.46 * c] : /[LB]$/.test(t[2]) ? [0.74, 0.42, 3.85] : null; if (!g) return;   // (these shop windows: 4.4 m of glass in a bay of 5.4, 3.5 m high on a sill of 0.55, in a floor of 5; under a great arch the lowest 4 m)
-      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, g[0], g[1], g[2], 0.03, 0, [], K, t[1]]); });
+      o.F.forEach(function (f) { if (!f[1]) return; var s = V.side(o.P, f[0]); OWN.push([s[0][0], s[0][1], s[1][0], s[1][1], f[1], 0.4, g[0], g[1], g[2], 0.03, 0, OWNDOOR[k + f[0]] || [], K, t[1]]); });
     })(B[k], TIERS[k]);
   }
   O.TIERS = TIERS; O.OWN = OWN;   // (the windows stay lit until midnight, whatever hours the shop keeps)

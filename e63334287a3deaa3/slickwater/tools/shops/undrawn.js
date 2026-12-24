@@ -12,6 +12,7 @@ const { chromium } = require('playwright'), fs = require('fs'), file = process.a
   await p.addInitScript(() => { const t = setInterval(() => { if (window.RP && RP.upOnly) { clearInterval(t); RP.upOnly = g => g; } }, 1); });   // (the game lets go of what the graphics card has: here it is still needed)
   await p.goto(`http://127.0.0.1:8971/e63334287a3deaa3/slickwater/tests/fly.html?test=1&q=medium&reach=160&h=12&x=${a0[0]}&y=1.7&z=${a0[1]}&yaw=0&pitch=80`);
   for (const [x, z] of K) {
+    if (cell[x + ',' + z].every(f => 'lm' in f)) continue;   // measured before: a run that was stopped goes on where it was
     await p.evaluate(o => window.__go && window.RP && RP.Roads && RP.Roads.N.length && window.__go(o), { x, y: 1.7, z, yaw: 0, pitch: 80 });
     try { await p.waitForFunction(() => window.__ready, null, { timeout: 60000, polling: 250 }); } catch (e) { console.log('not everything there', x, z); }
     const R = await p.evaluate(([l, x, z]) => {
