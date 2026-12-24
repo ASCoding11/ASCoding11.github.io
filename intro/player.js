@@ -24,7 +24,7 @@
   if (W.ASIntro) return;
   var BASE = ((D.currentScript && D.currentScript.src) || '').replace(/[^/]*$/, '') || '/intro/';
   var SITE = BASE.replace(/intro\/$/, '');
-  var VER = '3';
+  var VER = '4';
   var END = 36.6;   // the picture has faded to black by here; the music rings on for a couple of seconds more
   // when each place's name is up (seconds into the film), and the colour of its rule
   var PLACES = [
