@@ -277,6 +277,17 @@ Blåbärssoppa
 Anijsmelk
 Bajigur
 Jeera water
+# Hot drinks added in the third pass whose names carry none of the filter words.
+Kaffeost
+Mokka
+Kleiner Schwarzer
+Shai
+Shaah
+Kahve
+Kahawa
+Hyeonmi cha
+Nokcha
+Gyulpi cha
 
 [drop]
 # Served cold or iced, or bottled and canned cold drinks that only got in because they have "tea", "coffee",

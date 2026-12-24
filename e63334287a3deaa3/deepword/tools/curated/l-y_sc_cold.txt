@@ -42,3 +42,458 @@ outer space
 Neptune
 dog's nose
 absolute zero
+
+[add]
+# Cold places on Earth.
+South Pole
+Vostok Station
+Oymyakon
+Verkhoyansk
+Norilsk
+Svalbard
+Nunavut
+Yukon
+Northwest Territories
+Utqiagvik|barrow
+Fairbanks
+International Falls
+Fargo
+Duluth
+Winnipeg
+Yellowknife
+Mongolia
+Ulaanbaatar
+Lapland
+Murmansk
+Reykjavik
+Nuuk
+Tierra del Fuego
+Patagonia
+Mount Everest|everest
+Denali
+Mount Washington
+K2
+Chicago
+Moscow
+Manitoba
+Saskatchewan
+Buffalo
+Southern Ocean
+Bering Sea
+Barents Sea
+North Sea
+Hudson Bay
+Lake Superior
+Arctic Circle
+Ice hotel
+Ice cave
+Lambeau Field
+Mountain stream
+Spring water
+Well water
+Creek
+# Out in space.
+Boomerang Nebula
+Triton
+Enceladus
+Ganymede
+Callisto
+Eris
+Sedna
+Kuiper Belt
+Oort Cloud
+Deep space
+Polar ice caps|ice caps
+# Weather and nature.
+Cold front
+Cold snap
+Polar vortex
+Wind chill
+Arctic blast
+Nor'easter|noreaster
+Freezing rain
+Black ice
+Permafrost
+Ice sheet
+Ice shelf
+Sea ice
+Pack ice
+Ice floe
+Snowdrift
+Snowbank
+Slush
+Graupel
+Hoarfrost
+Rime
+Ice storm
+Whiteout
+Ice age
+Snowball Earth
+Nuclear winter
+Ice fog
+Diamond dust
+Ice crystal
+Polar night
+January
+Winter solstice
+Frozen pond
+Frozen pipe
+Icy road
+# Frozen treats.
+Fudgsicle
+Creamsicle
+Klondike bar
+Drumstick
+Choco Taco
+Mochi ice cream
+Bomb Pop
+Push pop
+Otter Pop
+Slurpee
+ICEE
+Frosty
+McFlurry
+Sundae
+Banana split
+Granita
+Kulfi
+Paleta
+Halo-halo|halo halo
+Bingsu|patbingsu
+Kakigori
+Raspado
+Semifreddo
+Spumoni
+Neapolitan ice cream
+Frozen custard
+Soft serve
+Ice cream cone
+Frozen banana
+Frozen lemonade
+Frozen margarita
+Pina colada
+Daiquiri
+TV dinner|frozen dinner
+Frozen waffle
+Frozen fruit
+# Cold drinks.
+Cold brew
+Iced latte
+Frappe
+Ice water
+Beer
+White wine
+Champagne
+Mojito
+Chocolate milk
+Eggnog
+Bubble tea
+Sparkling water
+# Cold dishes.
+Vichyssoise
+Cold borscht
+Okroshka
+Naengmyeon
+Zaru soba
+Cold noodles
+Ceviche
+Shrimp cocktail
+Oysters
+Poke
+Sashimi
+Tuna salad
+Egg salad
+Chicken salad
+Fruit salad
+Macaroni salad
+Deviled eggs
+Cheesecake
+Icebox cake
+Key lime pie
+Panna cotta
+Mousse
+Tiramisu
+Aspic
+Overnight oats
+Smoothie bowl
+Acai bowl
+Tzatziki
+Iceberg lettuce
+Lettuce
+Celery
+# Cool flavors.
+Mint
+Peppermint
+Menthol
+Wintergreen
+Altoids
+Ice Breakers
+# Ice cream shops and brands.
+Ben and Jerry's|ben and jerrys|ben & jerry's
+Haagen-Dazs|haagen dazs
+Baskin-Robbins|baskin robbins
+Dairy Queen
+Cold Stone Creamery|cold stone
+Carvel
+# Things around the house.
+Ice tray|ice cube tray
+Ice maker
+Ice machine
+Ice dispenser
+Ice bucket
+Mini fridge
+Wine fridge
+Chest freezer|deep freeze
+Water cooler
+Water fountain|drinking fountain
+Cold compress
+Cold side of the pillow
+Bed sheets
+Leather seats in winter
+Window in winter
+Windshield
+Metal bench
+Stone
+Granite countertop
+Concrete floor
+Bathroom floor
+Porcelain
+Glass
+Steel
+Iron
+Silverware
+Frosted mug
+Ceiling fan
+Swamp cooler
+Cold water tap
+Freezer aisle
+Meat locker
+Wine cellar
+Root cellar
+Ice house
+Icebox
+Morgue
+Cold storage
+Cryotherapy
+Cryogenic chamber
+Cooler bag
+# Science.
+Liquid hydrogen
+Liquid helium
+Freon
+Refrigerant
+Supercooled water
+Superconductor
+Bose-Einstein condensate
+# Fun in the cold.
+Ice fishing
+Ice climbing
+Snowshoeing
+Curling
+Bobsled
+Luge
+Figure skating
+Speed skating
+Winter Olympics
+Iditarod
+Snow day
+Snow fort
+Snow angel
+Ski resort
+Ski slope
+Snowmobile
+Snow plow|snowplow
+Zamboni
+Ice sculpture
+Ice castle
+Ice road
+Snow machine
+Polar plunge
+Cold plunge
+Ice swimming
+# Animals.
+Arctic fox
+Snowy owl
+Musk ox
+Reindeer|caribou
+Narwhal
+Beluga
+Snow leopard
+Yak
+Arctic hare
+Icefish
+Woolly mammoth
+Ice worm
+Krill
+Greenland shark
+Lizard
+Turtle
+Reptile
+# Characters.
+White Witch
+Iceman
+Frozone
+Sub-Zero|sub zero
+Killer Frost
+Captain Cold
+Snow Queen
+Yeti|abominable snowman
+Wendigo
+Night King
+Ice King
+Old Man Winter
+Snow Miser
+Frieza
+Articuno
+Glaceon
+Regice
+Kyurem
+Snowpiercer
+The Day After Tomorrow
+# Feelings and the body.
+Cold shoulder
+Cold heart
+Cold sweat
+Cold stare
+Ice queen
+Chills
+Frostbite
+Hypothermia
+Nose
+Fingers
+Corpse|dead body
+Vampire
+Ghost
+# More cold things.
+Ice cream bar
+Ice cream scoop
+Magnum bar|magnum
+Cornetto
+Calippo
+Rocket pop
+Mister Softee|mr softee
+Good Humor
+Frozen Coke|frozen coca cola
+Frozen hot chocolate
+Iced chai
+Iced matcha
+Frozen cappuccino
+Arnold Palmer
+Sweet tea
+Slush puppie
+Shirley Temple
+Root beer
+Ginger ale
+Club soda
+Tonic water
+Seltzer
+Coconut water
+Ice wine
+Pickles
+Sauerkraut
+Kimchi
+Cottage cheese
+Cream cheese
+Sour cream
+Whipped cream
+Cool Whip
+Custard
+Flan
+Ambrosia salad
+Watergate salad
+Fruit cup
+Frozen strawberries
+Frozen corn
+Frozen broccoli
+Frozen fish sticks
+Frozen chicken nuggets
+Frozen burrito
+Frozen meatballs
+Ice cream pie
+Baked Alaska
+Bombe
+Ice luge
+Snow cave
+Quinzhee
+Frozen waterfall
+Frozen river
+Frozen ocean
+Fjord
+Andes
+Rocky Mountains
+Matterhorn
+Mont Blanc
+Ben Nevis
+Scotland
+Faroe Islands
+Shetland
+Orkney
+Newfoundland
+Labrador
+Quebec City
+Harbin
+Sapporo
+Hokkaido
+Ushuaia
+South Georgia
+Falkland Islands
+Kerguelen
+Tibet
+Michigan
+Montana
+Wyoming
+South Dakota
+New Hampshire
+Upper Peninsula
+Lake Placid
+Aspen
+Vail
+Whistler
+St. Moritz
+Zermatt
+Chamonix
+Banff
+Jasper
+Lake Baikal
+Lake Michigan
+Great Lakes
+North Atlantic
+Labrador Sea
+Greenland Sea
+Ross Sea
+Weddell Sea
+Drake Passage
+Kamchatka
+Chukotka
+Sakhalin
+Kola Peninsula
+Arctic char
+Emperor penguin
+King penguin
+Adelie penguin
+Harp seal
+Sea otter
+Arctic wolf
+Snow goose
+Ptarmigan
+Lemming
+Arctic tern
+Wood frog
+Antarctic toothfish
+Snow flea
+Winter moth
+Frost giant
+Ice giant
+Ice dragon
+Ice golem
+Snow golem
+Ice Bear
+Queen Elsa's ice palace|ice palace
+Fortress of Solitude
+Narnia
+Winterfell
+The Wall
+Beyond the Wall
+Jotunheim
+Niflheim
+Starkiller Base

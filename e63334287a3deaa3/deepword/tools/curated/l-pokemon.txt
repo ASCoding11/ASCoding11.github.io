@@ -637,6 +637,15 @@ snorlax|gigantamax snorlax
 gengar|gigantamax gengar
 eevee|gigantamax eevee
 lapras|gigantamax lapras
+spritzee|shushup
+duraludon|juraldon
+elekid|eleki
+weedle|beedle
+magmar|boober
+jolteon|thunders
+cleffa|pii
+heracross|heracros
+magmortar|booburn
 
 [drop]
 # A glitch placeholder, not a Pokemon.

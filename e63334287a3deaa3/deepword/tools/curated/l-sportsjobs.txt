@@ -870,6 +870,172 @@ Team scout
 Team statistician
 Team secretary
 Team coordinator
+Surfing coach
+Cross country coach
+Goalkeeping coach
+Strength and conditioning coach
+Speed and agility coach
+Hitting coach
+Defensive coach
+Offensive coach
+Tennis line judge
+Volleyball line judge
+Basketball official
+Football official
+Hockey linesman
+Assistant referee
+Replay official
+Back judge
+Side judge
+Line judge
+Umpire in chief
+Head linesman
+Down judge
+Referee's assistant
+Goal line official
+Ringside judge
+Scorekeeper
+Play-by-play announcer
+Pit reporter
+Sports reporter
+Sports writer
+Sports photographer
+Sports agent
+Sports executive
+Sports administrator
+Sports manager
+Sports director
+Sports physical therapist
+Athletic trainer
+Certified athletic trainer
+Strength coach
+Fitness coach
+Head coach
+Position coach
+Volunteer assistant
+Graduate assistant coach
+Recruiting coordinator
+Director of recruiting
+Compliance officer
+Academic advisor
+Student manager
+Equipment staff
+Kit man
+Kit manager
+Groundsman
+Greenkeeper
+Arena manager
+Event staff
+Hot dog vendor
+Peanut vendor
+Ticket taker
+Stadium medic
+EMT
+First aider
+Mascot costume maker
+Logo designer
+Sports artist
+Trophy engraver
+Sports radio producer
+Scout coordinator
+Pro scout
+Area scout
+International scout
+Player development director
+Farm director
+Minor league coordinator
+Hitting coordinator
+Pitching analyst
+Dietitian
+Team masseuse
+Orthopedist
+Concussion specialist
+Physical therapist
+Rehabilitation specialist
+Tennis ball kid
+Ball girl
+Ballkid
+Ball person
+Bat girl
+Dugout assistant
+Visiting clubhouse manager
+Towel boy
+Water girl
+Stick girl
+Ski instructor
+Lift ticket checker
+Surf judge
+Surf forecaster
+Lifeguard captain
+Swimming judge
+Dive judge
+Greens superintendent
+Grounds crew member
+Field crew
+Tarp crew
+Field manager
+Turf scientist
+Agronomist
+Irrigation technician
+Horse groom
+Stable manager
+Yard manager
+Trainer
+Jump jockey
+Flat jockey
+Steeplechase jockey
+Harness driver
+Sulky driver
+Racing driver
+Co-driver
+Gas man
+Jackman
+Front tire changer
+Rear tire changer
+Team owner
+Majority owner
+Club director
+Vice president of baseball operations
+President of basketball operations
+Director of hockey operations
+Scouting director
+Draft analyst
+Cap manager
+Team lawyer
+Super agent
+Sports marketing agent
+Publicist
+Media relations manager
+Communications director
+Team spokesperson
+Community relations manager
+Team historian
+Team trainer
+Team equipment manager
+Team nutrition coach
+Halftime show producer
+Dance team coach
+In-game host
+Hype man
+Anthem performer
+Safety driver
+Checkered flag waver
+Timing official
+Chief timekeeper
+Electronic timing operator
+Photo finish operator
+Starting pistol official
+False start judge
+Lane judge
+Relay judge
+Takeover judge
+Wind gauge official
+Measurement official
+Jury of appeal
+Technical delegate
+Competition secretary
+Results manager
+Announcer
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

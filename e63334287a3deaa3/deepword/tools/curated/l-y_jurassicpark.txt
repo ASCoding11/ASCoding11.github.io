@@ -45,3 +45,115 @@ Lewis Dodgson
 Therizinosaurus
 Atrociraptor
 Bumpy
+
+[add]
+Robert Burke|dr robert burke
+Mark Degler
+Jimmy Fallon
+Microceratops
+Taylor Nichols
+Ian Malcolm|dr malcolm|dr ian malcolm
+Owen Grady|owen
+Henry Wu
+Lex Murphy
+Tim Murphy
+Rexy
+Big One
+Charlie
+Delta
+Echo
+Beta
+Buck and Doe|buck|doe
+Junior|baby t rex
+Pteranodon
+Edmontosaurus
+Tyrannosaurus|tyrannosaurus rex
+Great white shark|shark
+Horse
+Anchiornis
+Hamada|katashi hamada
+Ben Hildebrand
+Cooper
+Nash
+Carter
+Rainn Delacourt
+Teresa Delgado
+Isabella Delgado
+Xavier Dobbs
+Bobby Atwater
+Nina
+LeClerc
+Dolores
+Sam Neill
+Laura Dern
+Richard Attenborough
+BD Wong
+Samuel L Jackson
+Wayne Knight
+Bob Peck
+Ariana Richards
+Joseph Mazzello
+Martin Ferrero
+Julianne Moore
+Vince Vaughn
+Pete Postlethwaite
+Arliss Howard
+Vanessa Lee Chester
+Richard Schiff
+Peter Stormare
+Thomas F Duffy
+William H Macy
+Tea Leoni
+Alessandro Nivola
+Trevor Morgan
+Michael Jeter
+Bryce Dallas Howard
+Irrfan Khan
+Vincent D'Onofrio|vincent donofrio
+Ty Simpkins
+Nick Robinson
+Judy Greer
+Omar Sy
+Jake Johnson
+Lauren Lapkus
+Rafe Spall
+Justice Smith
+Daniella Pineda
+James Cromwell
+Toby Jones
+Ted Levine
+Isabella Sermon
+Geraldine Chaplin
+DeWanda Wise
+Mamoudou Athie
+Campbell Scott
+Dichen Lachman
+Scott Haze
+Scarlett Johansson
+Mahershala Ali
+Jonathan Bailey
+Rupert Friend
+Manuel Garcia-Rulfo
+Luna Blaise
+David Iacono
+Audrina Miranda
+Ed Skrein
+Bechir Sylvain
+Philippine Velge
+Steven Spielberg
+Colin Trevorrow
+Michael Crichton
+JA Bayona|j a bayona
+Joe Johnston
+Gareth Edwards
+Stan Winston
+Phil Tippett
+John Williams
+Michael Giacchino
+Jack Horner
+Baby triceratops
+Baby velociraptor|baby raptor
+Sick triceratops
+Raptor
+Pterosaur
+Frog

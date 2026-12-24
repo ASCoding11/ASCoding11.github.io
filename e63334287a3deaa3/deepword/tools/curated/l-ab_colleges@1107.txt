@@ -43,3 +43,141 @@ Alcorn State
 
 [add]
 LSU
+Penn State Harrisburg
+Penn State Abington
+Penn State Altoona
+Penn State Berks
+Penn State Brandywine
+Penn State DuBois
+Penn State Fayette
+Penn State Great Valley
+Penn State Greater Allegheny
+Penn State Hazleton
+Penn State Lehigh Valley
+Penn State Mont Alto
+Penn State New Kensington
+Penn State Schuylkill
+Penn State Scranton
+Penn State Shenango
+Penn State Wilkes-Barre
+Penn State York
+Penn State World Campus
+Penn State Dickinson Law
+Penn State College of Medicine
+Ohio State Lima|ohio state university lima
+Ohio State Mansfield|ohio state university mansfield
+Ohio State Marion|ohio state university marion
+Ohio State Newark|ohio state university newark
+Ohio State ATI|ohio state agricultural technical institute
+Kent State Stark
+Kent State Tuscarawas
+Kent State Trumbull
+Kent State Salem
+Kent State Ashtabula
+Kent State East Liverpool
+Kent State Geauga
+Wright State Lake Campus
+Clark State College|clark state
+Edison State Community College|edison state
+Rhodes State College|rhodes state
+Terra State Community College|terra state
+Zane State College|zane state
+North Central State College|north central state
+Southern State Community College|southern state
+Northwest State Community College|northwest state
+Washington State Community College
+Cleveland State Community College
+Columbia State Community College|columbia state
+Dyersburg State Community College|dyersburg state
+Jackson State Community College
+Northeast State Community College|northeast state
+Bevill State Community College|bevill state
+Drake State Community and Technical College|drake state
+Ingram State Technical College|ingram state
+Reid State Technical College|reid state
+Snead State Community College|snead state
+George C Wallace State Community College|wallace state dothan
+South Georgia State College|south georgia state
+Augusta State University|augusta state
+North Georgia College and State University
+Macon State College|macon state
+Gainesville State College|gainesville state
+Darton State College|darton state
+Bainbridge State College|bainbridge state
+South Florida State College|south florida state
+LSU Shreveport
+LSU Alexandria
+Louisiana State University Eunice|lsu eunice
+LSU Health Sciences Center|lsu health
+Lamar State College Port Arthur
+Lamar State College Orange
+Texas State Technical College|tstc
+Sul Ross State University Rio Grande College
+Connors State College|connors state
+Carl Albert State College|carl albert state
+Eastern Oklahoma State College|eastern oklahoma state
+Oklahoma State University Tulsa|osu tulsa
+Oklahoma State University Institute of Technology|osu it|okmulgee
+Oklahoma State University Oklahoma City|osu okc
+Oklahoma State University Center for Health Sciences
+Kansas State Polytechnic|k state polytechnic|k state salina
+Missouri Southern
+Missouri Western
+Harris-Stowe
+Missouri State University West Plains|missouri state west plains
+State Fair Community College|state fair
+Arkansas State University Beebe|asu beebe
+Arkansas State University Mid-South|asu mid south
+Arkansas State University Newport|asu newport
+Arkansas State University Three Rivers|asu three rivers
+Arkansas State University Mountain Home|asu mountain home
+Metropolitan State University|metro state st paul
+Minnesota State Community and Technical College|m state
+Connecticut State Community College|ct state
+Vermont State University|vermont state
+Colorado State University Global|csu global
+Washington State University Tri-Cities|wsu tri cities
+Washington State University Vancouver|wsu vancouver
+Washington State University Spokane|wsu spokane
+Washington State University Everett|wsu everett
+New Mexico State University Alamogordo|nmsu alamogordo
+New Mexico State University Carlsbad|nmsu carlsbad
+New Mexico State University Grants|nmsu grants
+Dona Ana Community College
+North Dakota State College of Science|ndscs
+Utah State University Eastern|usu eastern
+Kearney State College|kearney state
+Florida State University Panama City|fsu panama city
+Arizona State University West|asu west
+Arizona State University Polytechnic|asu polytechnic
+Ohio State University College of Medicine
+Michigan State University College of Law|msu law
+SUNY Albany|university at albany
+SUNY Buffalo|university at buffalo
+SUNY Purchase|purchase college
+SUNY Potsdam|potsdam
+SUNY Old Westbury|old westbury
+SUNY Canton
+SUNY Cobleskill|cobleskill
+SUNY Delhi
+SUNY Morrisville|morrisville state
+SUNY Maritime|maritime college
+SUNY Poly|suny polytechnic institute
+SUNY ESF|esf|suny college of environmental science and forestry
+SUNY Optometry
+SUNY Broome|broome community college
+SUNY Orange
+SUNY Ulster
+SUNY Adirondack
+SUNY Schenectady
+SUNY Sullivan
+SUNY Jefferson
+SUNY Herkimer|herkimer
+SUNY Clinton
+SUNY Fulton Montgomery
+SUNY Columbia Greene
+SUNY Tompkins Cortland|tompkins cortland
+SUNY North Country
+Wayne State University School of Medicine
+Arizona State University Online|asu online
+Mississippi State University Meridian

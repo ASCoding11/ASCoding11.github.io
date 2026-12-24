@@ -42,3 +42,405 @@ jai alai
 fives
 crokinole
 pesapallo
+
+
+[add]
+# Batch 44: more bat, racket, stick, cue and ball games, target sports, striking martial arts, fencing and contact sports
+soccer
+futsal
+beach soccer
+sepak takraw
+footvolley
+footbag|hacky sack
+jianzi|shuttlecock kicking
+chinlone
+kemari
+kickball
+footgolf
+bossaball
+biribol
+headis
+ecuavoley|ecua volley
+kin-ball|kinball
+tchoukball
+roundnet
+racketlon
+squash 57
+speedminton
+blackminton
+hanetsuki
+battledore and shuttlecock
+lawn tennis
+hardbat table tennis
+ping pong
+valencian pilota
+frisian handball|kaatsen
+jeu de balle
+longue paume
+courte paume
+pallone col bracciale
+remonte
+xistera
+beach paddleball
+irish rounders
+over the line
+home run derby
+the hundred
+test cricket
+double wicket
+single wicket
+street cricket
+box cricket
+last man stands
+tipcat
+lippa
+dandi biyo
+nipsy
+ulama
+pok ta pok|mesoamerican ballgame
+chueca
+palin
+knattleikr
+chovgan
+sagol kangjei
+ice hockey
+pond hockey
+inline hockey
+ball hockey
+rossall hockey
+bando
+box lacrosse
+field lacrosse
+womens lacrosse
+intercrosse
+para ice hockey
+pitch and putt
+crazy golf
+putt putt
+snag golf
+golf simulator
+chip and putt
+clock golf
+disc golf
+snooker
+billiards
+carom billiards
+nine ball
+eight ball
+one pocket
+balkline
+pocket billiards
+russian pyramid
+kaisa
+chinese eight ball
+novuss
+pichenotte
+shove halfpenny|shove ha'penny
+table shuffleboard
+shuffleboard
+subbuteo
+tiddlywinks
+petanque
+jeu provencal
+boules
+bocce
+lawn bowls|lawn bowling
+bowls
+ten pin bowling|tenpin bowling|bowling
+duckpin bowling
+five pin bowling
+nine pin bowling
+skittles
+kegel
+curling
+ice stock sport|eisstockschiessen
+kubb
+molkky
+cornhole
+horseshoes
+quoits
+axe throwing
+knife throwing
+tomahawk throwing
+atlatl
+archery
+target archery
+field archery
+3d archery
+mounted archery|horseback archery
+kyudo
+crossbow shooting
+compound archery
+darts
+steel tip darts
+soft tip darts
+shooting
+rifle shooting
+pistol shooting
+air rifle
+air pistol
+trap shooting
+skeet shooting
+sporting clays
+clay pigeon shooting
+biathlon
+practical shooting|ipsc
+benchrest shooting
+modern pentathlon
+laser run
+airsoft
+laser tag
+dodgeball
+bombardment
+fencing
+foil fencing
+epee
+sabre fencing
+olympic fencing
+wheelchair fencing
+kenjutsu
+hema|historical european martial arts
+longsword fencing
+naginata
+tankendo
+sport chanbara
+lightsaber dueling|lightsaber combat
+buhurt|armored combat
+medieval combat
+jousting
+tent pegging
+eskrima|arnis|kali
+silambam
+gatka
+bataireacht
+jogo do pau
+canne de combat
+kalaripayattu
+bokator
+pencak silat
+silat
+vovinam
+krav maga
+jeet kune do
+wing chun
+hapkido
+tang soo do
+kudo
+shorinji kempo
+capoeira
+systema
+combat sambo
+taekkyon
+musti yuddha
+k-1
+glory kickboxing
+dutch kickboxing
+japanese kickboxing
+low kick
+kun khmer|pradal serey
+tomoi
+yaw-yan
+boxe francaise
+olympic boxing
+professional boxing
+womens boxing
+chess boxing
+slap fighting|power slap
+pillow fighting
+sumo
+wado-ryu
+uechi-ryu
+isshin-ryu
+shorin-ryu
+chito-ryu
+itf taekwondo
+olympic taekwondo|wt taekwondo
+hung gar
+choy li fut
+bajiquan
+xingyiquan
+baguazhang
+northern shaolin
+wushu
+rugby
+rugby league
+rugby union
+american football
+gaelic football
+australian rules football|aussie rules
+demolition derby
+banger racing
+shotokai
+shidokan
+seidokaikan
+kajukenbo
+okinawan karate
+sport karate
+kumite
+point fighting|point sparring
+songahm taekwondo
+five animals kung fu
+tiger claw kung fu
+eagle claw kung fu
+monkey kung fu
+drunken boxing|drunken fist
+southern dragon kung fu
+bak mei
+jow ga
+lau gar
+mok gar
+choy gar
+fujian white crane
+tongbeiquan
+chaquan
+long fist|changquan
+nanquan|southern fist
+leitai|lei tai fighting
+muay chaiya
+krabi krabong
+lerdrit
+sikaran
+panantukan
+pankration
+ancient greek boxing|pygmachia
+bartitsu
+zipota
+kuntao
+limalama
+hwa rang do
+kuk sool won
+subak
+kyuki-do
+thaing
+silat melayu
+adimurai
+kuttu varisai
+lathi khela
+thang-ta
+cheibi gad-ga
+sqay
+mardani khel
+laamb
+engolo
+tahtib
+istunka
+donga stick fighting
+juego del palo
+kalinda stick fighting|calinda
+quarterstaff fighting
+kumdo
+haidong gumdo
+yabusame
+bojutsu
+jodo
+artistic pool
+straight rail
+cushion caroms
+four ball billiards|yotsudama
+bottle pool
+kelly pool
+golf billiards
+snooker plus
+seven ball
+six ball
+three ball
+cowboy pool
+candlepin bowling
+raffa
+sport boules|boules lyonnaises
+washer toss|washers
+scenario paintball
+archery tag
+bubble soccer|bubble football
+gellyball
+rugby sevens
+tackle football
+arena football
+canadian football
+roller derby
+robot combat|combat robotics
+battlebots
+robot wars
+massachusetts game
+barn ball
+modified pitch softball
+wheelchair baseball
+short tennis
+padbol
+teqvoly
+outdoor racquetball
+four square
+two square
+slapball
+timbersports|lumberjack sports
+fitness boxing|boxercise
+cardio kickboxing
+field target
+metallic silhouette shooting
+cowboy action shooting
+steel challenge
+running target shooting
+long range shooting|f-class shooting
+rapid fire pistol
+bullseye shooting
+precision rifle
+summer biathlon
+ski archery
+fukiya|sport blowgun
+slingshot shooting
+night golf|glow golf
+nine wicket croquet|backyard croquet
+six wicket croquet
+lawn croquet
+rink hockey|quad hockey
+indoor golf
+wheelchair rugby|murderball
+boccia
+showdown
+wheelchair curling
+para archery
+para shooting
+para fencing
+para karate
+coach pitch baseball|machine pitch baseball
+short mat bowls
+carpet bowls
+indoor bowls
+crown green bowls
+flat green bowls
+shootfighting
+vale tudo
+balintawak
+doce pares
+pekiti-tirsia
+modern arnis
+rapier fencing
+classical fencing
+calcio storico
+royal shrovetide football
+mob football
+cnapan
+la soule
+kirkwall ba game
+harpastum
+cuju
+chuiwan
+jeu de mail
+chole
+canoe polo|kayak polo
+barebow archery
+longbow archery
+traditional archery
+clout archery
+popinjay
+darts cricket
+olympic trap
+double trap
+helice|zz bird shooting
+three gun shooting|3 gun
+yukigassen
+quintain
+ring tilting|ring jousting
+kanga cricket
+underwater target shooting
+ki-o-rahi

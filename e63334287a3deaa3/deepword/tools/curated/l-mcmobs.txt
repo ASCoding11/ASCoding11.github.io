@@ -114,6 +114,46 @@ skeleton horse
 [deep]
 
 [add]
+# Batch 36: real mobs from Minecraft Dungeons; villager types, colour variants and babies folded into their mob.
+Armored zombie
+Armored skeleton
+Armored pillager
+Armored vindicator
+Armored mountaineer
+Armored sunken skeleton
+zombie villager|baby zombie villager
+husk|baby husk
+drowned|baby drowned
+piglin|baby piglin
+hoglin|baby hoglin
+zoglin|baby zoglin
+panda|baby panda|lazy panda|worried panda|playful panda|aggressive panda|weak panda
+fox|baby fox|red fox
+wolf|puppy|pale wolf|ashen wolf|black wolf|chestnut wolf|rusty wolf|snowy wolf|spotted wolf|striped wolf|woods wolf|baby wolf
+horse|foal|baby horse|brown horse|black horse|white horse|chestnut horse|creamy horse|gray horse|dark brown horse
+cow|calf|baby cow|warm cow|cold cow
+sheep|lamb|baby sheep|black sheep|pink sheep
+pig|piglet|baby pig|warm pig|cold pig
+chicken|chick|baby chicken|warm chicken|cold chicken
+rabbit|baby rabbit|toast|toast rabbit
+vindicator|johnny|johnny vindicator
+villager|unemployed villager|desert villager|plains villager|savanna villager|snowy villager|swamp villager|taiga villager|jungle villager
+cat|tabby cat|tuxedo cat|red cat|ginger cat|siamese cat|british shorthair|calico cat|persian cat|ragdoll cat|white cat|jellie|black cat
+frog|temperate frog|warm frog|cold frog|orange frog|white frog|green frog|baby frog
+axolotl|leucistic axolotl|pink axolotl|blue axolotl|gold axolotl|cyan axolotl|wild axolotl|brown axolotl|baby axolotl
+parrot|red parrot|blue parrot|green parrot|cyan parrot|grey parrot|gray parrot
+llama|creamy llama|white llama|brown llama|gray llama|grey llama|baby llama
+tropical fish|butterflyfish
+strider|baby strider
+armadillo|baby armadillo
+camel|baby camel
+bee|baby bee
+polar bear|baby polar bear
+donkey|baby donkey
+mule|baby mule
+mooshroom|baby mooshroom
+ocelot|baby ocelot
+squid|baby squid
 # Batch 56: more real answers.
 Redstone Cube
 Corrupted Beacon

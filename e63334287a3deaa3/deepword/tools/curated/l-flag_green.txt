@@ -178,6 +178,7 @@ syria|syrian arab republic
 morocco|marocco
 senegal|senegale
 ghana|gold coast
+Western Sahara|Sahrawi Republic|Sahrawi Arab Democratic Republic
 
 [drop]
 

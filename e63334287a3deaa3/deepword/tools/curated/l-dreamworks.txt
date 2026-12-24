@@ -127,6 +127,37 @@ joseph king of dreams|joseph
 ruby gillman teenage kraken|teenage kraken
 orion and the dark|orion
 gabbys dollhouse the movie|gabbys dollhouse movie
+# ---- DreamWorks Animation short films and TV specials (third pass, December 2026)
+Shrek the Halls
+Scared Shrekless
+Shrek 4-D|Shrek 4D
+Donkey's Christmas Shrektacular
+Thriller Night
+The Pig Who Cried Werewolf
+Puss in Boots: The Three Diablos|the three diablos
+Merry Madagascar
+Madly Madagascar
+Kung Fu Panda Holiday|Kung Fu Panda Holiday Special
+Kung Fu Panda: Secrets of the Furious Five|secrets of the furious five
+Kung Fu Panda: Secrets of the Masters|secrets of the masters
+Kung Fu Panda: Secrets of the Scroll|secrets of the scroll
+Legend of the Boneknapper Dragon
+Book of Dragons
+Gift of the Night Fury
+Dawn of the Dragon Racers
+How to Train Your Dragon: Homecoming|httyd homecoming
+Monsters vs. Aliens: Mutant Pumpkins from Outer Space|mutant pumpkins from outer space
+Night of the Living Carrots
+B.O.B.'s Big Break|bobs big break
+Megamind: The Button of Doom|the button of doom
+Trolls Holiday
+Trolls Holiday in Harmony
+The Bad Guys: A Very Bad Holiday|a very bad holiday
+The Bad Guys: Haunted Heist|haunted heist
+The Boss Baby: Get That Baby!|get that baby
+Bilby
+Bird Karma
+Marooned
 
 [drop]
 # The bank file glued "the bad guys" onto Wallace and Gromit as two extra spellings (a lost separator).

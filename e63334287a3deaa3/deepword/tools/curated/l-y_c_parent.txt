@@ -42,3 +42,492 @@ June Cleaver
 Mrs. Jumbo
 George Jetson
 Caroline Ingalls
+
+[add]
+Peter Griffin
+Lois Griffin
+Stan Smith
+Francine Smith
+Cleveland Brown
+Donna Tubbs
+Al Bundy
+Peggy Bundy
+Ross Geller
+Rachel Green
+Carol Willick
+Susan Bunch
+Jack Geller
+Judy Geller
+Frank Buffay Jr
+Ted Mosby
+Marshall Eriksen
+Lily Aldrin
+Jim Halpert
+Pam Beesly|pam halpert
+Dwight Schrute
+Leslie Knope
+Ben Wyatt
+Hal Wilkerson
+Lois Wilkerson
+Jerry Smith
+Beth Smith
+Rick Sanchez
+Jack Arnold
+Norma Arnold
+Cliff Huxtable
+Clair Huxtable
+Earl Sinclair
+Fran Sinclair
+Philip Drummond
+Jesse Katsopolis|uncle jesse
+Becky Katsopolis|aunt becky
+DJ Tanner|dj tanner fuller
+Eric Camden
+Annie Camden
+Martin Crane
+Frasier Crane
+Mary Cooper
+George Cooper Sr|george cooper
+Beverly Hofstadter
+Debbie Wolowitz|mrs wolowitz
+Howard Wolowitz
+Bernadette Rostenkowski|bernadette wolowitz
+Michael Bluth
+George Bluth Sr|george bluth
+Lucille Bluth
+Johnny Rose
+Moira Rose
+Walter White
+Skyler White
+Tony Soprano
+Carmela Soprano
+Livia Soprano
+Don Draper
+Betty Draper
+Logan Roy
+John Dutton
+Ned Stark|eddard stark
+Catelyn Stark
+Cersei Lannister
+Tywin Lannister
+Daenerys Targaryen|mother of dragons
+Rick Grimes
+Lori Grimes
+Mom Tiger
+Dad Tiger
+Oscar Proud
+Trudy Proud
+Bob Pataki|big bob pataki
+Miriam Pataki
+Harold SquarePants
+Margaret SquarePants
+Camila Noceda
+Bill Green
+Nancy Green
+Jake Morgendorffer
+Helen Morgendorffer
+Steve Stevens
+Eileen Stevens
+Burt Chance
+Virginia Chance
+Eric Taylor|coach taylor
+Tami Taylor
+Adam Braverman
+Kristina Braverman
+Zeek Braverman
+Bree Van de Kamp
+Lynette Scavo
+Gabrielle Solis
+Susan Mayer
+Sandy Cohen
+Kirsten Cohen
+Lily van der Woodsen
+Rufus Humphrey
+Ellis Grey
+Meredith Grey
+Frank Gallagher
+Monica Gallagher
+Marty Byrde
+Wendy Byrde
+Jean Milburn
+Mary Quinn
+Ted Lasso
+Violet Bridgerton|lady bridgerton
+Robert Crawley
+Cora Crawley
+Abe Simpson|grampa simpson
+Mona Simpson
+Ned Flanders
+Kirk Van Houten
+Luann Van Houten
+Chief Wiggum|clancy wiggum
+Jenny (Dory's mom)|jenny
+Charlie (Dory's dad)|charlie
+Sarafina
+Zira
+Great Prince of the Forest
+Abuela Alma|alma madrigal
+Mother Gothel
+Queen Arianna
+King Frederic
+Lady Tremaine|wicked stepmother
+Evil Queen
+Zeus
+Hera
+Amphitryon
+Alcmene
+Andy's mom|andys mom
+Aunt Cass
+Chief Benja
+Daniela Paguro
+Lorenzo Paguro
+Libba Gardner
+Poppa Henry
+Momma Ida
+Count Dracula|dracula hotel transylvania
+Mavis Dracula|mavis
+Tim Lockwood
+Akio Ogino
+Yuko Ogino
+Tatsuo Kusakabe
+Lisa (Ponyo)
+Fujimoto
+Granmamare
+Other Mother|beldam
+Mel Jones
+Charlie Jones
+Tom Baker
+Kate Baker
+Jack Byrnes
+Dina Byrnes
+Bernie Focker
+Roz Focker
+Mrs George|regina georges mom
+Marion McPherson
+Richard Hoover
+Sheryl Hoover
+Mac MacGuff
+Fletcher Reede
+Peter Banning
+Sonny Koufax
+Charlie Hinton
+Bryan Mills
+Joseph Cooper|cooper interstellar
+Graham Hess
+Ray Ferrier
+Vito Corleone
+Michael Corleone
+Martin Brody
+Steve Freeling
+Diane Freeling
+Jack Torrance
+Wendy Torrance
+Norma Bates
+Margaret White
+Lee Abbott
+Evelyn Abbott
+Aurora Greenway
+Katie Bueller
+Tom Bueller
+Jake Houseman
+Shaw Moore|reverend moore
+Caractacus Potts
+Henry Salt|mr salt
+Mrs Gloop
+Mr Teavee
+Mrs Beauregarde
+Remus Lupin
+Nymphadora Tonks|tonks
+Harry Potter
+Ginny Weasley
+Ron Weasley
+Hermione Granger
+Draco Malfoy
+Merope Gaunt
+Tom Riddle Sr
+Alice Longbottom
+Frank Longbottom
+Augusta Longbottom
+Percival Dumbledore
+Kendra Dumbledore
+Barty Crouch Sr
+Poseidon
+Athena
+Hades
+Bella Swan
+Edward Cullen
+Carlisle Cullen
+Esme Cullen
+Natalie Prior
+Andrew Prior
+Mr March
+Gertrude
+King Hamlet
+Claudius
+Macduff
+Prospero
+Leontes
+Queen Hermione
+Demeter
+Isabel Pullman
+Nate Pullman
+Mr Arable
+Mrs Arable
+Mr Little
+Mrs Little
+Henry Brown|mr brown
+Mary Brown|mrs brown
+Mr Hatcher
+Mrs Hatcher
+Mr Murry
+Mrs Murry
+Clarisse Renaldi
+Gerald O'Hara|gerald ohara
+Adam Trask
+Ma Joad
+Pa Joad
+Sethe
+Ma (Room)
+Raksha|mother wolf
+Father Wolf
+Fly (Babe)
+Jim Anderson
+Ruth Martin
+Herman Munster
+Lily Munster
+Samantha Stephens
+Darrin Stephens
+Endora
+Ben Cartwright
+Tom Bradford
+Frank Lambert
+Carol Foster
+Lisa Landry
+Ray Campbell
+Frank Mitchell
+Reba Hart
+Brock Hart
+Mike Baxter
+Vanessa Baxter
+Maya DiMeo
+Fred Andrews
+Alice Cooper
+Hal Cooper
+Hiram Lodge
+Hermione Lodge
+FP Jones
+John Winchester
+Mary Winchester
+Sarek
+Amanda Grayson
+Elrond
+Denethor
+Theoden
+Drogo Baggins
+Primula Baggins
+Gloin
+Bungo Baggins
+Belladonna Took
+Leto Atreides|duke leto
+Lady Jessica
+Thanos
+Ego
+Yondu
+Meredith Quill
+Howard Stark
+Maria Stark
+Aunt May
+Uncle Ben
+Lara superman|lara lor van
+Wanda Maximoff
+Vision
+Bruce Wayne
+Omni-Man|nolan grayson
+Debbie Grayson
+Magneto
+Mystique
+Jefferson Davis|jeff morales
+Reed Richards
+Sue Storm
+Gohan
+Videl
+Naruto Uzumaki
+Hinata Hyuga
+Sasuke Uchiha
+Sakura Haruno
+Hiashi Hyuga
+Fugaku Uchiha
+Mikoto Uchiha
+Endeavor
+Grisha Yeager
+Carla Yeager
+Van Hohenheim|hohenheim
+Trisha Elric
+Ging Freecss
+Mito Freecss
+Gendo Ikari
+Yui Ikari
+Kie Kamado
+Tanjuro Kamado
+Ikuko Tsukino
+Kenji Tsukino
+Usagi Tsukino|sailor moon
+Izayoi
+Inu no Taisho
+Misae Nohara
+Hiroshi Nohara
+Tamako Nobi
+Hana (Wolf Children)
+Clara Copperfield
+Mr Murdstone
+Agnes Fleming
+Mrs Dashwood
+Mr Woodhouse
+Sir Walter Elliot
+Mr Earnshaw
+Anna Karenina
+Charles Bovary
+Hester Prynne
+Pap Finn
+Aunt Polly
+Alm Uncle|heidis grandfather
+Archibald Craven
+Captain Crewe
+William Robinson
+Lord Asriel
+Marisa Coulter|mrs coulter
+Count Olaf
+Bertrand Baudelaire
+Beatrice Baudelaire
+Mrs Johansen
+Mama Llama
+Big Nutbrown Hare
+Mother Bunny
+Gruffalo
+Owl mother
+Mrs Mallard
+Mr Mallard
+Miss Clavel
+Babar
+Celeste
+Mother Bear
+Man in the Yellow Hat
+Carla Espinosa
+Chris Turk|turk
+JD scrubs|john dorian
+Elliot Reed
+Amy Santiago
+Jake Peralta
+Amy Sosa
+Shirley Bennett
+Jules Cobb
+Mr Kim|appa
+Mrs Kim|umma
+Ignacio Suarez
+Jane Villanueva
+Xiomara Villanueva
+Rogelio de la Vega
+Penelope Alvarez
+Lydia Riera
+Bunny Bravo
+Monty Uno
+Kya
+Ursa
+Iroh
+Tonraq
+Senna
+Tenzin
+Pema
+Toph Beifong
+Aang
+Katara
+Queen Moon
+King River
+Mr Boonchuy
+King Thistle
+Mrs McStuffins
+Queen Miranda
+King Roland
+Oxana Hauntley
+Boris Hauntley
+Lou Pickles
+Jonathan Long
+Susan Long
+Dexter's Mom|dexters mom
+Dexter's Dad|dexters dad
+Lois Foutley
+Carl Tennyson
+Jack and the Beanstalk mother|jacks mother
+Hansel and Gretel stepmother
+Kate Pearson
+Kevin Pearson
+Toby Damon
+Miguel Rivas
+William Hill
+Claudia Henderson
+Angela Martin
+Stanley Hudson
+Ann Perkins
+Jerry Gergich|garry gergich
+Gayle Gergich
+Ron Swanson
+Terry Jeffords
+Charles Boyle
+Schmidt|winston schmidt
+Cece Parekh
+Frank Dunphy
+DeDe Pritchett
+Haley Dunphy
+Dylan Marshall
+Pops Johnson|earl johnson
+Ruby Johnson
+Rachel Crawford
+Estelle Winslow|mother winslow
+Denise Huxtable
+Sondra Huxtable
+Elvin Tibideaux
+Darlene Conner
+Becky Conner
+David Healy
+Jackie Harris
+Bev Harris
+Mark Greene
+Marge Gunderson
+Ma Kettle
+Pa Kettle
+Laura Ingalls Wilder|laura ingalls
+Almanzo Wilder
+Harriet Oleson
+Nels Oleson
+Meg March
+John Brooke
+Jo March
+Professor Bhaer
+Mrs Lynde|rachel lynde
+Gilbert Blythe
+Anne Shirley|anne blythe
+Diana Barry
+Mrs Barry
+Mr Barry
+Mrs Black|walburga black
+Orion Black
+Sirius Black
+Bellatrix Lestrange
+Rowena Ravenclaw
+Mr Granger
+Mrs Granger
+Fleur Delacour
+Bill Weasley
+Percy Weasley
+George Weasley
+Angelina Johnson
+Luna Lovegood
+Astoria Greengrass
+Katie Coates
+Jim Coates
+Aunt Spiker
+Aunt Sponge
+William (Danny the Champion of the World)|danny's father
+Bob Ewell
+Tom Robinson
+Grandmamma (The Witches)|grandmamma

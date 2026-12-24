@@ -45,3 +45,171 @@ Kyle Field
 Tiger Stadium
 Yale Bowl
 Harvard Stadium
+
+[add]
+Jordan-Hare Stadium|jordan hare stadium
+Vaught-Hemingway Stadium|vaught hemingway stadium
+Williams-Brice Stadium|williams brice stadium
+Darrell K Royal-Texas Memorial Stadium|dkr texas memorial stadium|darrell k royal stadium
+Ross-Ade Stadium|ross ade stadium
+Jack Trice Stadium
+Carter-Finley Stadium|carter finley stadium
+Rice-Eccles Stadium|rice eccles stadium
+Maverik Stadium
+Canvas Stadium
+Arizona Stadium|casino del sol stadium
+Navy-Marine Corps Memorial Stadium|navy marine corps memorial stadium
+Clarence T.C. Ching Athletics Complex|ching complex
+Gerald J. Ford Stadium|gerald j ford stadium|ford stadium
+Skelly Field at H.A. Chapman Stadium|chapman stadium|skelly field
+Dowdy-Ficklen Stadium|dowdy ficklen stadium
+Protective Stadium
+Doyt Perry Stadium
+InfoCision Stadium|infocision stadium summa field
+Peden Stadium
+Yager Stadium
+Brooks Stadium
+Paulson Stadium
+Hancock Whitney Stadium
+M.M. Roberts Stadium|mm roberts stadium|roberts stadium
+Malone Stadium
+Johnny Red Floyd Stadium|floyd stadium
+Bowers Stadium|elliott t bowers stadium
+Burgess-Snow Field at JSU Stadium|burgess snow field
+Delaware Stadium
+Houchens Industries-L.T. Smith Stadium|lt smith stadium|houchens smith stadium
+Kibbie Dome
+Roos Field
+Washington-Grizzly Stadium|washington grizzly stadium
+Alerus Center
+Dana J. Dykhouse Stadium|dykhouse stadium
+Wien Stadium|lawrence a wien stadium|robert k kraft field
+Memorial Field
+Zable Stadium
+Armstrong Stadium
+Louis Crews Stadium
+Daytona Stadium
+Truist Stadium
+O'Kelly-Riddick Stadium|okelly riddick stadium
+Oliver C. Dawson Stadium|dawson stadium
+Hale Stadium
+Strawberry Stadium
+Cowboy Stadium
+John L. Guidry Stadium|guidry stadium
+Homer Bryce Stadium
+Provost Umphrey Stadium
+Wildcat Stadium
+Estes Stadium
+Eccles Coliseum
+Stewart Stadium
+UC Davis Health Stadium
+Alex G. Spanos Stadium|spanos stadium
+Holt Arena
+Nottingham Field
+Houck Stadium
+Roy Stewart Stadium
+Hardy M. Graham Stadium|graham stadium
+Tucker Stadium
+O'Brien Field|obrien field
+Hancock Stadium
+Saluki Stadium
+Paladin Stadium
+Gibbs Stadium
+Seibert Stadium
+Five Star Stadium
+William B. Greene Jr. Stadium
+E.J. Whitmire Stadium|whitmire stadium|bob waters field
+Johnson Hagood Stadium
+Fortera Stadium
+Arute Field
+Campus Field
+Kessler Stadium
+Meade Stadium
+Alfond Stadium
+Tom and Mary Casey Stadium|casey stadium
+Kenneth P. LaValle Stadium|lavalle stadium
+Johnny Unitas Stadium|unitas stadium
+E. Claiborne Robins Stadium|robins stadium
+Fisher Field
+Christy Mathewson-Memorial Stadium|mathewson stadium
+Andy Kerr Stadium|crown field
+Coffey Field
+Cooper Field
+Welcome Stadium
+Brown Field
+Richardson Stadium
+Spec Martin Stadium
+Jayne Stadium
+Bailey Memorial Stadium
+Tenney Stadium
+O'Shaughnessy Stadium|oshaughnessy stadium
+Spangler Stadium|ernest w spangler stadium
+Buccaneer Field
+Barker-Lane Stadium|barker lane stadium
+Joe Walton Stadium
+Rooney Field
+DeGol Field
+Hameline Field
+Duane Stadium
+W.B. Mason Stadium
+Bethpage Federal Credit Union Stadium
+Rice-Totten Stadium|rice totten stadium
+Jack Spinks Stadium|jack spinks marino casem stadium
+Simmons Bank Field
+Candlestick Park|3com park|monster park
+Shea Stadium
+Yankee Stadium
+Polo Grounds
+Wrigley Field
+Comiskey Park
+Briggs Stadium
+Oakland Coliseum|oakland alameda county coliseum|ringcentral coliseum
+Anaheim Stadium|angel stadium
+The Dome at America's Center|edward jones dome|trans world dome
+Shibe Park|connie mack stadium
+Forbes Field
+RCA Dome|hoosier dome
+Fenway Park
+Dignity Health Sports Park|stubhub center
+Ratliff Stadium
+Eagle Stadium|allen eagle stadium
+McKinney ISD Stadium
+Legacy Stadium|katy legacy stadium
+The Ford Center at The Star|ford center
+Berry Center
+Woodforest Bank Stadium
+Paul Brown Tiger Stadium
+Bazemore-Hyder Stadium|bazemore hyder stadium
+Children's Mercy Park|childrens mercy park|sporting park
+Red Bull Arena|sports illustrated stadium
+Subaru Park|talen energy stadium
+Providence Park
+America First Field|rio tinto stadium
+Energizer Park|citypark
+PayPal Park|avaya stadium
+WakeMed Soccer Park
+Sahlen's Stadium
+Highmark Stadium Pittsburgh|riverhounds stadium
+Al Lang Stadium
+Heart Health Park
+Cardinale Stadium
+Seattle Memorial Stadium
+Breese Stevens Field
+Bowman Gray Stadium
+Aggie Stadium
+Ladd-Peebles Stadium|ladd peebles stadium
+Rubber Bowl
+Ownby Stadium
+Geodis Park
+Southwest University Park
+Swope Soccer Village
+Championship Soccer Stadium
+ONEOK Field|oneok field
+Cheney Stadium
+Starfire Stadium
+Gilmore Stadium
+Ebbets Field
+Sportsman's Park|sportsmans park
+Crosley Field
+Kansas City Municipal Stadium
+Bears Stadium

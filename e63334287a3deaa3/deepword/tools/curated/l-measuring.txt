@@ -1647,6 +1647,315 @@ Knotted rope
 Cubit rod
 Royal cubit rod
 
+Acidimeter
+Aethalometer
+Alkalimeter
+Butyrometer
+Cardiometer
+Coulometer
+Cryometer
+Cyclometer
+Cymometer
+Declinometer
+Deflectometer
+Diaphanometer
+Ergometer
+Eriometer
+Fadeometer
+Focimeter
+Galactometer
+Hodometer
+Inclinometer
+Katharometer
+Konimeter
+Luxmeter|lux meter
+Manometer
+Mekometer
+Microbarometer
+Microdensitometer
+Nitrometer
+Oleometer
+Olfactometer
+Oncometer
+Optometer
+Oximeter
+Ozonometer
+Permeameter
+Pulsimeter
+Scintillometer
+Seismometer
+Sensitometer
+Sonometer
+Spectrophotometer
+Sphygmomanometer
+Stalagmometer
+Tacheometer
+Telemeter
+Tintometer
+Torquemeter
+Velocimeter
+Viscosimeter
+Zymometer
+Algesimeter
+Aesthesiometer
+Oven thermometer
+Forehead thermometer
+Beckmann thermometer
+Black bulb thermometer
+Kata thermometer
+Gas meter
+Smart meter
+Prepayment meter
+Decibel meter
+Sound level meter
+ORP meter
+Radon meter
+Formaldehyde meter
+Particle meter
+Humidity meter
+Distance meter
+Rev meter
+Paper moisture meter
+Thickness meter
+Coating thickness meter
+Coriolis flow meter
+Vortex flow meter
+Turbine flow meter
+Paddle wheel flow meter
+Positive displacement meter
+BTU meter
+Insulation resistance meter
+Earth resistance meter
+Watt-hour meter
+Q meter
+Grid dip meter
+Digital storage oscilloscope
+Cathode ray oscilloscope
+Sampling oscilloscope
+Vectorscope
+Spectroscope
+Gold leaf electroscope
+Spinthariscope
+Hygroscope
+Galvanoscope
+Anemoscope
+Baroscope
+Chronoscope
+Thermohygrograph
+Pluviograph
+Marigraph|mareograph
+Odograph
+Ergograph
+Pneumograph
+Myograph
+Meteorograph
+Ballistocardiograph
+Phonocardiograph
+Electrooculograph
+Dynamograph
+Amylograph
+Extensograph
+Alveograph
+Mixograph
+Ultrasonic thickness meter
+Lightning meter
+Snow depth meter
+Sunshine meter
+Leaf wetness meter
+Gamma meter
+Neutron meter
+EMF radiation meter
+Microwave leakage meter
+Refrigerant meter
+Oil quality meter
+Water hardness meter
+Chlorine meter
+Nitrate meter
+Fluoride meter
+Ammonia meter
+Fat meter
+Body fat meter
+Skin moisture meter
+Bilirubin meter
+Blood glucose meter
+Coagulation meter
+INR meter
+Uric acid meter
+Ovulation meter
+Breath alcohol meter
+Air velocity meter
+Duct velocity meter
+Static pressure meter
+Differential pressure meter
+Pressure meter
+Leak meter
+Tachymeter bezel
+Pace meter
+Air speed meter
+Laser doppler anemometer
+Ultrasonic anemometer
+Goethe barometer
+Thermistor thermometer
+Thermocouple thermometer
+Dairy thermometer
+Maximum thermometer
+Minimum thermometer
+Antifreeze hydrometer
+Digital micrometer
+Laser micrometer
+Thread micrometer
+Blade micrometer
+Tube micrometer
+Bench micrometer
+Mirror galvanometer
+Ballistic galvanometer
+Tangent galvanometer
+D'Arsonval galvanometer
+Electrodynamometer
+Moving coil meter
+Moving iron ammeter
+Hot-wire ammeter
+Millivoltmeter
+Nanovoltmeter
+Picoammeter
+Milliohmmeter
+Microohmmeter
+Teraohmmeter
+Gamma spectrometer
+X-ray spectrometer
+FTIR spectrometer
+Mossbauer spectrometer
+Alpha spectrometer
+Neutron spectrometer
+Flame photometer
+Bunsen photometer
+Rumford photometer
+Overhauser magnetometer
+SQUID magnetometer
+Cesium magnetometer
+Hall effect magnetometer
+Mach-Zehnder interferometer
+Sagnac interferometer
+White light interferometer
+Capillary viscometer
+Du Nouy ring tensiometer
+Soil tensiometer
+Dew point hygrometer
+Capacitive hygrometer
+Chilled mirror hygrometer
+Assmann psychrometer
+Disappearing filament pyrometer
+Microwave radiometer
+Film badge dosimeter
+Pocket dosimeter
+Thermoluminescent dosimeter
+GPS speedometer
+Eddy current speedometer
+Contact tachometer
+GPS altimeter
+Laser altimeter
+Seismic accelerometer
+Piezoelectric accelerometer
+MEMS accelerometer
+Engine dynamometer
+Hydraulic dynamometer
+Eddy current dynamometer
+Rowing ergometer
+Cycle ergometer
+Applanation tonometer
+Non-contact tonometer|air puff tonometer
+Schiotz tonometer
+Ophthalmometer
+Oscillometer
+Pantometer
+Curvimeter|map measurer
+Stadiometer
+Lactodensimeter
+Crockmeter
+Weatherometer
+Densometer
+Colour temperature meter|color temperature meter
+Coulombmeter
+Noise figure meter
+Modulation meter
+Distortion meter
+Wow and flutter meter
+Phase angle meter
+Maximum demand meter
+Ampere hour meter
+Porometer
+Infiltrometer
+Oedometer|consolidometer
+Pressuremeter
+Crackmeter
+Jointmeter
+Carbon monoxide meter
+Cryoscope
+Spectrohelioscope
+Microbarograph
+Ombrograph
+Electroretinograph
+Electrogastrograph
+Magnetoencephalograph
+Echocardiograph
+Electronystagmograph
+Gyrometer
+Haze meter
+Opacimeter|opacity meter
+Smoke meter
+Dust meter
+PAR meter|quantum meter
+Spectroradiometer
+Goniophotometer
+Digital voltmeter
+Vacuum tube voltmeter
+Analog voltmeter
+Peak voltmeter
+DC ammeter
+Heterodyne wavemeter
+Arthrometer
+Myotonometer
+Cardiotachometer
+Differential scanning calorimeter
+Isothermal titration calorimeter
+Ubbelohde viscometer
+Vapor pressure osmometer
+Freezing point osmometer
+Gas pycnometer
+Contact angle goniometer
+Riometer
+Roughometer
+Geodimeter
+Pulsometer
+Asthmometer
+Viscograph
+Consistograph
+Sonograph
+Vibrograph
+Energy meter
+Water quality meter
+Electromagnetic flowmeter
+Hot film anemometer
+Light intensity meter
+Thermal anemometer
+Laser vibrometer
+Ultrasonic level meter
+Radar level meter
+Tank level meter
+Sap flow meter
+Plant canopy meter
+Lumen meter
+Pachometer
+Concrete maturity meter
+Resistivity meter
+Dissolved CO2 meter
+Ondograph
+Plastometer
+Mooney viscometer
+Capillary rheometer
+Sound intensity meter
+Frost point hygrometer
+Lyman-alpha hygrometer
 [drop]
 # Not an instrument: labels for whole families of equipment, a kind of testing, a record on paper, an experiment,
 # a toy, a circuit board, a telescope camera, a wheel-nut tag, a plating test cell, a buoy network, a transformer,

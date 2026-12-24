@@ -44,3 +44,371 @@ japanese sweet potato
 adirondack blue
 red bliss
 duchess
+
+[add]
+Lady Claire potato|lady claire
+Vales Sovereign potato|vales sovereign
+Vales Emerald potato
+Russet Arcadia potato
+Clearwater Russet potato|clearwater russet
+Alpine Russet potato
+Dakota Pearl potato
+Snowden potato|snowden
+Lamoka potato
+Waneta potato
+Dark Red Norland potato|dark red norland
+Red Ruby potato
+Modoc potato
+Sangre potato
+Viking potato
+Blue Belle potato
+Bleue d'Artois potato
+Franceline potato
+Roseval potato|roseval
+Pompadour potato
+Corne de gatte potato
+Ile de Re potato
+Samba potato
+Grata potato
+Granola potato
+Adretta potato
+Princess potato
+Allians potato
+Queens potato
+Druid potato
+Asterix potato
+Rikea potato
+Siikli potato
+Timo potato
+Gulloye potato
+Pimpernel potato
+Beate potato
+Sava potato
+Papa criolla|criolla potato
+Papa negra
+Tunta|white chuno
+Chuno|chuño
+Papa seca
+Kufri Badshah potato
+Kufri Lalima potato
+Kufri Chipsona potato
+Kufri Jawahar potato
+Kufri Sutlej potato
+Kufri Anand potato
+Kufri Himalini potato
+Kufri Khyati potato
+Kufri Mohan potato
+Kufri Neelkanth potato
+Toya potato
+Northern Ruby potato
+Shadow Queen potato
+Kitamurasaki potato
+Hokkaikogane potato
+Sayaka potato
+Tokachi Kogane potato
+Benimaru potato
+Hayman sweet potato
+Red Garnet sweet potato
+Camote
+Prairie potato|breadroot
+Potato bean|groundnut apios
+Swamp potato
+Irish potato
+Andean potato
+Wild potato
+Solanum tuberosum
+French fries|fries
+Pommes frites
+Belgian fries
+Crinkle cut fries|crinkle fries
+Seasoned fries
+Cajun fries
+Garlic fries
+Truffle fries
+Sweet potato fries
+Loaded fries
+Chili cheese fries
+Animal style fries
+Disco fries
+Poutine
+Patatas bravas
+Papas fritas
+Potato chips
+Kettle chips
+Crisps
+Pringles
+Potato sticks
+Pommes souffles|souffle potatoes
+Straw potatoes|pommes paille
+Pommes pont neuf
+Gaufrette potatoes
+Pommes noisette|noisette potatoes
+Chateau potatoes|pommes chateau
+Pommes cocotte
+Parisienne potatoes
+Potato croquettes|croquettes
+Croquetas de patata
+Hash brown patty
+Rosti|rösti
+Latkes|latke
+Potato pancakes
+Boxty
+Colcannon
+Champ
+Bubble and squeak
+Rumbledethumps
+Stovies
+Tattie scones
+Potato farls
+Potato rolls
+Gnocchi
+Pierogi|pierogies
+Knish
+Samosa
+Aloo gobi
+Aloo paratha
+Aloo tikki
+Batata vada
+Masala dosa potatoes|masala potato
+Dum aloo
+Jeera aloo
+Aloo matar
+Aloo chaat
+Saag aloo
+Potato curry
+Papa a la huancaina|papas a la huancaina
+Causa
+Papa rellena
+Llapingachos
+Spanish tortilla|tortilla espanola
+Patatas a lo pobre
+Tartiflette
+Potato kugel|kugel
+German potato salad
+Potato salad
+Vichyssoise
+Leek and potato soup|potato leek soup
+Shepherd's pie
+Cottage pie
+Hachis parmentier
+Fish and chips
+Stuffed potatoes
+Potato gratin
+Potato galette
+Pommes dauphine
+Potato puffs
+Potato smiles
+Potato waffles
+Potato gems
+Potato scallops
+Potato cakes
+Potato fritters
+Potato dumplings
+Kartoffelknodel
+Kroppkakor
+Cepelinai
+Kluski
+Halusky
+Draniki
+Placki ziemniaczane
+Potato babka
+Kartoffelpuffer
+Reibekuchen
+Hutspot
+Stamppot
+Pyttipanna
+Jansson's temptation|janssons frestelse
+Lefse
+Raspeball
+Gratin savoyard
+Truffade
+Pommes sautees
+Papas chorreadas
+Salchipapas
+Ajiaco
+Locro de papa
+Nikujaga
+Korokke
+Japanese potato salad
+Gamja jorim
+Batata harra
+Maakouda
+Irio
+Mukimo
+Chips mayai
+Gatto di patate
+Patate al forno
+Patatas revolconas
+Batatas a murro
+Potato casserole
+Tater tot hotdish|hotdish
+Jojo potatoes|jojos
+Potato boats
+Chili baked potato
+Corned beef hash
+Red flannel hash
+Potato hash
+Tater
+Potato pie
+Potato bake
+Potato knish
+Potato dauphinoise gratin
+Vegan mashed potatoes
+Garlic parmesan potatoes
+Herb roasted potatoes
+Ranch roasted potatoes
+Cajun potatoes
+Taco potatoes
+Pizza potatoes
+Baked sweet potato
+Mashed sweet potatoes
+Sweet potato casserole
+Sweet potato pie
+Candied yams
+Sweet potato tots
+Sweet potato chips
+Purple sweet potato
+Okinawan potato
+Hasselback sweet potato
+Potato bun
+Potato starch
+Potato flakes
+Potato flour
+Potato candy
+Potato doughnut|spudnut
+Potato pizza
+Potato tacos|tacos de papa
+Papas con chorizo
+Potato burrito
+Potato enchiladas
+Potato quesadilla
+Potato frittata
+Potato omelette
+Breakfast hash
+Hash brown casserole
+Cheesy hash browns
+Shredded hash browns
+Diced hash browns
+Smothered hash browns
+Covered hash browns
+Scattered smothered and covered
+Potato tornado
+Ribbon fries
+Curly potato
+Potato spirals
+Potato chips homemade
+Salt and vinegar chips
+Barbecue chips
+Sour cream and onion chips
+Ruffles
+Lay's|lays
+Kettle cooked chips
+Baked chips
+Wavy chips
+Potato crisps
+Prawn cocktail crisps
+Cheese and onion crisps
+Hula hoops
+Walkers crisps
+Tayto
+Hand cut chips
+Chunky chips
+Chip shop chips
+Oven chips
+Triple cooked chips
+Wedges
+Jojo wedges
+Potato fingers
+Hash brown triangles
+Potato rosti cakes
+Potato nests
+Duchess potato nests
+Potato crowns|crispy crowns
+Tater tot casserole
+Potato puffs frozen
+Golden crinkles
+Ore-Ida
+McCain
+Seasoned curly fries
+Steak cut fries
+Thick cut fries
+Thin fries
+Skinny fries
+Skin on fries
+Double fried fries
+Twice fried potatoes
+Belgian frites
+Frites
+Pommes
+Freedom fries
+Cheese fries
+Gravy fries
+Chips and gravy
+Chips and curry sauce
+Red Thumb potato|red thumb
+Swedish Peanut potato|swedish peanut fingerling
+Blushing Belle potato
+Inca Gold potato
+Dutch yellow potato
+Baby gold potato
+Baby red potato
+Baby purple potato
+Little potatoes|the little potato company
+Yellow flesh potato
+Purple skinned potato
+Pacific Russet potato
+Western Russet potato
+Ivory Russet potato
+Highland Russet potato
+Classic Russet potato
+Defender potato
+Premier Russet potato
+Russet Nugget potato
+Teton Russet potato
+Payette Russet potato
+Blazer Russet potato
+Castle Russet potato
+Owyhee Russet potato
+Dakota Russet potato
+Frontier Russet potato
+Silverton Russet potato
+Ciklamen potato
+Soraya potato
+Gourmandine potato
+Celandine potato
+Exquisa potato
+Smiths Comet potato
+Ratte de Touquet potato
+Primeur potato|new season potato
+Spring potato
+Winter potato
+Storage potato
+Mealy potato
+All-purpose potato|all purpose potato
+Baking potato
+Boiling potato
+Salad potato
+Frying potato
+Chipping potato
+Roasting potato
+Mashing potato
+Bakers potato|baker
+Jumbo potato
+Chat potato
+Mini potato
+Pee wee potato
+Tiny potato
+Marble potato
+Cocktail potato
+Gourmet potato
+Specialty potato
+Colored potato
+Rainbow potato
+Tricolor potatoes
+Medley potatoes
+Fingerling medley
+Bake King potato
+Norchip potato
+Monona potato
+Ontario potato
+Rio Grande Russet potato

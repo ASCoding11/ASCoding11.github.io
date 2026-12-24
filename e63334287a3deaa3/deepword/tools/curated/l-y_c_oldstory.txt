@@ -43,3 +43,580 @@ Don Quixote
 Rip Van Winkle
 Scheherazade
 Bottom
+
+[add]
+Penelope
+Telemachus
+Circe
+Calypso
+Polyphemus
+Cyclops
+Agamemnon
+Menelaus
+Priam
+Hecuba
+Andromache
+Cassandra
+Ajax
+Patroclus
+Aeneas
+Dido
+Ariadne
+Minotaur
+Daedalus
+Pandora
+Prometheus
+Persephone
+Eurydice
+Narcissus
+Echo
+Pygmalion
+Galatea
+Atalanta
+Bellerophon
+Pegasus
+Electra
+Orestes
+Clytemnestra
+Iphigenia
+Creon
+Ismene
+Jocasta
+Tiresias
+Haemon
+Lysistrata
+Phaedra
+Hippolytus
+Alcestis
+Pentheus
+Romulus
+Remus
+Thor
+Loki
+Odin
+Sigurd
+Siegfried
+Brunhilde|brunnhilde|brynhild
+Kriemhild
+Fafnir
+Shahryar
+Morgiana
+Genie
+Rose Red
+Giant
+Baby Bear
+Frog Prince
+Princess and the Pea
+Steadfast Tin Soldier
+Little Match Girl
+Hans Brinker
+Chicken Little
+Henny Penny
+Little Red Hen
+Three Billy Goats Gruff
+Troll
+Ant and the Grasshopper
+Town Mouse
+Country Mouse
+Old Woman Who Lived in a Shoe
+Little Bo Peep
+Little Boy Blue
+Jack and Jill
+Old King Cole
+Little Miss Muffet
+Simple Simon
+Georgie Porgie
+Wee Willie Winkie
+Jack Sprat
+Old Mother Hubbard
+Peter Piper
+Little Jack Horner
+Koschei|koschei the deathless
+Firebird
+Ivan Tsarevich
+Vasilisa
+Snegurochka|snow maiden
+Ilya Muromets
+Br'er Rabbit|brer rabbit
+Br'er Fox|brer fox
+Br'er Bear|brer bear
+Davy Crockett
+Babe the Blue Ox
+Mephistopheles
+Don Juan
+Everyman
+Volpone
+Mosca
+Doctor Faustus
+Tamburlaine
+Lady Teazle
+Mrs. Malaprop|mrs malaprop
+Lydia Languish
+Tony Lumpkin
+Kate Hardcastle
+Orgon
+Harpagon
+Alceste
+Celimene
+Sganarelle
+Scapin
+Nora Helmer
+Torvald Helmer
+Hedda Gabler
+Peer Gynt
+Solveig
+Dr. Stockmann|dr stockmann
+Uncle Vanya
+Lopakhin
+Madame Ranevskaya
+Konstantin Treplev
+Nina Zarechnaya
+Alfred Doolittle
+Colonel Pickering
+Saint Joan
+Major Barbara
+Candida
+Lady Bracknell
+Jack Worthing
+Algernon Moncrieff
+Gwendolen Fairfax
+Cecily Cardew
+Miss Prism
+Dorian Gray
+Basil Hallward
+Lord Henry Wotton
+Blanche DuBois|blanche dubois
+Stanley Kowalski
+Stella Kowalski
+Amanda Wingfield
+Laura Wingfield
+Tom Wingfield
+Maggie the Cat
+Big Daddy
+Biff Loman
+Happy Loman
+Linda Loman
+Eddie Carbone
+Elizabeth Proctor
+Reverend Hale
+Tituba
+Walter Lee Younger
+Beneatha Younger
+Vladimir
+Estragon
+Godot
+Pozzo
+Lucky
+Hamm
+Clov
+Stage Manager
+Elwood P. Dowd|elwood p dowd
+Harvey
+Sweeney Todd
+Mrs. Lovett|mrs lovett
+Carmen
+Don Jose
+Escamillo
+Figaro
+Don Giovanni
+Leporello
+Papageno
+Tamino
+Queen of the Night
+Sarastro
+Madama Butterfly|cio cio san
+Pinkerton
+Mimi
+Rodolfo
+Musetta
+Tosca
+Scarpia
+Violetta
+Rigoletto
+Gilda
+Aida
+Radames
+Turandot
+Calaf
+Wotan
+Tannhauser
+Lohengrin
+Salome
+Orfeo
+Dionysus
+Friday
+Frankenstein's monster|frankensteins monster
+Mr. Toad|mr toad|toad of toad hall
+Ratty
+Mole
+Badger
+Winnie the Pooh
+Eeyore
+Tigger
+Piglet
+Christopher Robin
+Peter Rabbit
+Mr. McGregor|mr mcgregor
+Jemima Puddle-Duck|jemima puddle duck
+Squirrel Nutkin
+Benjamin Bunny
+March Hare
+Dormouse
+Caterpillar
+Duchess
+Mock Turtle
+Gryphon
+Jabberwock
+Red Queen
+White Queen
+White Knight
+Walrus
+Carpenter
+Knave of Hearts
+Dodo
+Bill the Lizard
+Glinda
+Wizard of Oz
+Ozma
+Kaa
+Akela
+Rikki-Tikki-Tavi|rikki tikki tavi
+Hathi
+Captain Flint
+Billy Bones
+Squire Trelawney
+Dr. Livesey|dr livesey
+Blind Pew
+David Balfour
+Alan Breck
+Milady de Winter
+Cardinal Richelieu
+Constance Bonacieux
+Rochefort
+Mercedes
+Fernand Mondego
+Danglars
+Abbe Faria
+Eponine
+Marius
+Thenardier
+Enjolras
+Gavroche
+Ivanhoe
+Rowena
+Brian de Bois-Guilbert|brian de bois guilbert
+Little Nell
+Mr. Micawber|mr micawber
+Betsey Trotwood
+Mr. Pickwick|mr pickwick
+Sam Weller
+Nicholas Nickleby
+Smike
+Wackford Squeers
+Little Dorrit
+Nancy
+Mr. Brownlow|mr brownlow
+Noah Claypole
+Sydney Carton
+Charles Darnay
+Madame Defarge
+Lucie Manette
+Joe Gargery
+Herbert Pocket
+Mr. Jaggers|mr jaggers
+Wemmick
+Barnaby Rudge
+Martin Chuzzlewit
+Mrs. Gamp|mrs gamp
+Pecksniff
+Mrs. Cratchit|mrs cratchit
+Mr. Bingley|mr bingley
+Lydia Bennet
+Mr. Collins|mr collins
+Mr. Wickham|mr wickham
+Lady Catherine de Bourgh
+Mrs. Bennet|mrs bennet
+Mr. Bennet|mr bennet
+Mr. Knightley|mr knightley
+Anne Elliot
+Captain Wentworth
+Elinor Dashwood
+Marianne Dashwood
+Willoughby
+Colonel Brandon
+Fanny Price
+Catherine Morland
+Edgar Linton
+Bertha Mason
+St. John Rivers|st john rivers
+Hindley Earnshaw
+Nelly Dean
+Tess
+Angel Clare
+Alec d'Urberville|alec durberville
+Bathsheba Everdene
+Gabriel Oak
+Jude the Obscure
+Silas Marner
+Dorothea Brooke
+Maggie Tulliver
+Aunt Polly
+Pap Finn
+Tom Canty
+Hank Morgan
+Laurie
+Marmee
+Professor Bhaer
+Hester Prynne
+Arthur Dimmesdale
+Roger Chillingworth
+Queequeg
+Starbuck
+Stubb
+Bartleby
+Billy Budd
+Roderick Usher
+Fortunato
+Montresor
+Annabel Lee
+Natty Bumppo
+Hawkeye
+Uncas
+Chingachgook
+Uncle Tom
+Little Eva
+Simon Legree
+Topsy
+Professor Lidenbrock
+Time Traveller|time traveler
+Invisible Man
+Dr. Moreau|doctor moreau
+Werther
+Gretchen
+Anna Karenina
+Vronsky
+Levin
+Pierre Bezukhov
+Natasha Rostova
+Prince Andrei
+Raskolnikov
+Sonya Marmeladova
+Prince Myshkin
+Alyosha Karamazov
+Ivan Karamazov
+Dmitri Karamazov
+Chichikov
+Eugene Onegin
+Tatiana
+Emma Bovary
+Julien Sorel
+Pere Goriot
+Rastignac
+Gregor Samsa
+Josef K
+Virgil
+Wife of Bath
+Pardoner
+Chanticleer
+Troilus
+Patient Griselda
+Redcrosse Knight
+Duessa
+Britomart
+Gloriana
+Giant Despair
+Moll Flanders
+Tom Jones
+Tristram Shandy
+Pamela
+Clarissa
+Candide
+Pangloss
+Cunegonde
+Gargantua
+Pantagruel
+Reynard the Fox
+Roland
+El Cid
+Grendel's mother|grendels mother
+Yvain
+Fisher King
+Lady of Shalott
+Elaine of Astolat
+Tam Lin
+Thomas the Rhymer
+Cu Chulainn|cuchulainn
+Finn McCool|fionn mac cumhaill
+Oisin
+Deirdre
+Children of Lir
+Taliesin
+Lady Godiva
+Dick Whittington
+Widow Twankey
+Buttons
+Ugly Sisters|ugly stepsisters
+Dandini
+Baron Hardup
+Pantalone
+Columbina|columbine
+Il Dottore
+Scaramouche
+Brighella
+Il Capitano
+Zhu Bajie|pigsy
+Sha Wujing|sandy
+Tang Sanzang|tripitaka
+Guan Yu
+Zhuge Liang
+Cao Cao
+Liu Bei
+Lin Daiyu
+Jia Baoyu
+Nezha
+Chang'e|change goddess
+Hou Yi
+Madame White Snake|white snake
+Judge Bao
+Momotaro
+Urashima Taro
+Kaguya-hime|princess kaguya
+Issun-boshi|issun boshi
+Kintaro
+Rama
+Sita
+Hanuman
+Ravana
+Lakshmana
+Arjuna
+Krishna
+Draupadi
+Bhima
+Karna
+Shakuntala
+Nala
+Damayanti
+Vikram and Betal|betal
+Rostam
+Sohrab
+Layla
+Majnun
+Sundiata
+Mike Fink
+Casey Jones
+Mighty Casey|casey at the bat
+Hiawatha
+Minnehaha
+Evangeline
+Dopey
+Grumpy
+Doc
+Happy
+Sleepy
+Bashful
+Sneezy
+Twelve Dancing Princesses
+Snow White and Rose Red
+Briar Rose
+Bearskin
+Iron Hans
+King Thrushbeard
+Goose Girl
+Donkeyskin
+Jorinde
+Hans in Luck
+Valiant Little Tailor
+Mother Holle
+Little Thumb
+Gerda
+Nightingale
+Wicked stepmother
+Blue Fairy
+Talking Cricket
+Stromboli|mangiafuoco
+Lampwick
+Mr. Punch|mister punch
+Hippolyte
+Pyramus
+Thisbe
+Lady Anne
+Richard II
+King John
+Henry VIII
+Henry IV
+Coriolanus
+Timon of Athens
+Cymbeline
+Troilus and Cressida
+Lady Percy
+Mistress Quickly
+Doll Tearsheet
+Pistol
+Justice Shallow
+Owen Glendower
+Katherine of Aragon
+Cardinal Wolsey
+Margaret of Anjou
+Joan la Pucelle
+Jack Cade
+Duke of Gloucester
+Earl of Kent
+Oswald
+Earl of Gloucester
+Duke Senior
+Duke Frederick
+Silvius
+Phebe
+Corin
+Antonio
+Hymen
+Ceres
+Iris
+Juno
+Leonato
+Conrade
+Borachio
+Verges
+Ursula
+Antipholus
+Dromio
+Adriana
+Luciana
+Egeon
+Proteus
+Valentine
+Julia
+Launce
+Holofernes
+Don Armado
+Moth
+Jaquenetta
+Aaron the Moor
+Tamora
+Lavinia
+Saturninus
+Bassianus
+Cloten
+Posthumus
+Belarius
+Paulina
+Antigonus
+Camillo
+Polixenes
+Mamillius
+Bertram
+Parolles
+Lafew
+Duke Vincentio
+Mistress Overdone
+Pompey
+Elbow
+Froth
+Lucio
+Thersites
+Pandarus
+Nestor
+Ulysses
+Diomedes
+Calchas
+Three Bears

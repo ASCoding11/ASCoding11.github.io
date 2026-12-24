@@ -45,3 +45,327 @@ baby monitor
 air purifier
 bird feeder
 scale
+
+[add]
+Window shades|shades|smart shades
+Curtains|smart curtains
+Garage door opener
+Ceiling fan
+Tower fan
+Bed|smart bed
+Adjustable bed
+Crib|smart crib
+Baby swing
+Bottle warmer
+Formula maker|baby formula maker
+Light bulb|smart bulb
+Floodlight
+Floodlight camera
+Outdoor lights
+Landscape lighting
+String lights
+Pathway lights
+Pool pump
+Pool cleaner|robot pool cleaner
+Robot vacuum|roomba
+Robot lawn mower
+Window opener
+Door opener
+Video doorbell|doorbell camera
+Indoor camera
+Outdoor camera
+Nanny cam
+Glass break sensor
+Flood sensor
+Temperature sensor
+Humidity sensor
+Contact sensor
+Presence sensor
+Smart hub|hub
+Home assistant
+Smartthings
+Amazon echo|echo
+Echo studio
+Homepod
+Homepod mini
+Sonos speaker|sonos
+Google nest mini
+Nest thermostat
+Ecobee
+Ring camera
+Arlo camera|arlo
+Wyze cam|wyze
+Blink camera
+August lock
+Yale lock
+Schlage lock
+Simplisafe
+Adt alarm|adt
+Vivint
+Roborock
+Eufy
+Dyson fan
+Hue lights
+Lifx
+Govee lights
+Nanoleaf
+Kasa plug
+Wemo
+Lutron caseta
+Myq garage
+Rachio
+Ring alarm
+Wine fridge|wine cooler
+Beverage fridge
+Range|smart range
+Cooktop
+Induction cooktop
+Wall oven
+Espresso machine
+Bread maker
+Stand mixer
+Food processor
+Juicer
+Instant pot
+Thermomix
+Water filter
+Water softener
+Water dispenser
+Water cooler
+Garbage disposal
+Trash compactor
+Bidet
+Toilet seat|smart toilet seat
+Bathtub
+Towel warmer
+Heated floor|floor heating
+Radiator valve
+Radiator
+Heat pump
+Boiler
+Central heating
+Bathroom fan
+Attic fan
+Whole house fan
+Window air conditioner|window ac
+Mini split
+Smart vent|vents
+Electric blanket
+Heated mattress pad
+Bed cooler
+Sleep number bed
+Alarm clock
+Sunrise alarm clock
+Bluetooth speaker
+Wireless speaker
+Chromecast
+Xbox
+Playstation
+Home theater
+Surround sound
+Av receiver|receiver
+Amplifier
+Radio
+Digital piano
+Chandelier
+Pendant light
+Floor lamp
+Desk lamp
+Bedside lamp
+Recessed lights
+Under cabinet lights
+Track lighting
+Wall sconce
+Ceiling light
+Closet light
+Stair lights
+Deck lights
+Christmas tree
+Halloween decorations
+Garden fountain|fountain
+Pond pump
+Sprinkler controller
+Hose timer
+Plant sensor
+Indoor garden|aerogarden
+Grow light
+Weather station
+Security system
+Alarm system
+Panic button
+Siren
+Gun safe
+Lockbox
+Package box
+Garage
+Driveway gate
+Front door
+Sliding door
+Patio door
+Shutters
+Roller shutters
+Pergola
+Retractable roof
+Patio heater
+Fire pit
+Pizza oven
+Smoker
+Pellet grill|traeger
+Kegerator
+Cocktail machine
+Soda maker|sodastream
+Water flosser
+Electric toothbrush
+Hair dryer
+Hair straightener
+Curling iron
+Makeup mirror
+Bathroom mirror
+Shower head
+Steam shower
+Sauna
+Iron
+Clothes steamer
+Laundry folding machine
+Closet
+Fridge camera
+Pantry
+Drawer
+Kitchen faucet
+Convection oven
+Toaster oven
+Waffle maker
+Popcorn maker
+Egg cooker
+Yogurt maker
+Ice cream maker
+Cold brew maker
+Milk frother
+Water pitcher
+Desk|standing desk
+Office chair
+Massage chair
+Recliner
+Sofa|couch
+Tv lift
+Projector screen
+Rowing machine
+Peloton
+Tonal
+Punching bag
+Blood pressure monitor
+Thermometer
+Pulse oximeter
+Pill dispenser
+Cpap machine
+Automatic litter box
+Pet water fountain
+Ball launcher
+Fish feeder
+Dog bowl|pet bowl
+Crib mobile
+Snoo
+Solar inverter
+Generator|backup generator
+Energy monitor
+Breaker panel|circuit breaker
+Outlet|wall outlet
+Power strip
+Stairlift
+Wheelchair
+Wardrobe
+Desktop computer
+Smart display
+Video intercom
+Keyless entry
+Blackout curtains
+Smart glass|smart windows
+Sump pump
+Well pump
+Gas meter
+Water meter
+Propane tank monitor
+Radon detector
+Freeze sensor
+Fire extinguisher
+Fire sprinklers
+Garage parking sensor
+Garage light
+Electric bike|e bike
+Home robot
+Amazon astro
+Gutter cleaning robot
+Snow blower
+Bixby
+Cortana
+Google assistant
+Homekit
+Smart ring
+Smart mirror
+Baby scale
+Smart crib mattress
+Bassinet monitor
+Night vision camera
+Doorbell chime
+Door chime
+Smart key
+Ceiling speakers
+Smart lightbulb strip|light strip
+Smart pen
+Smart thermometer
+Smart water bottle
+Smart cup
+Smart fork
+Smart pan
+Smart pot
+Smart plate
+Smart bin
+Smart blinds motor
+Robot arm
+Robot chef
+Robot dog
+Smart garden
+Hydroponics system
+Smart bird bath
+Smart hot water bottle
+Smart shower
+Smart sink
+Smart cabinet
+Smart bed frame
+Smart cradle
+Smart baby rocker
+Smart pacifier
+Smart diaper
+Smart sock|owlet
+Owlet sock
+Nest protect
+Nest cam
+Nest doorbell
+Nest wifi
+Eero
+Mesh wifi
+Modem
+Smart tv remote
+Universal remote
+Logitech harmony
+Tile tracker|tile
+Airtag
+Smart luggage
+Smart collar
+Gps dog collar
+Smart cat flap
+Smart aquarium heater
+Smart wall switch
+Smart button
+Smart dial
+Touch panel
+Wall tablet
+Control panel
+Smart garage hub
+Smart kettle
+Smart toaster
+Smart coffee grinder
+Smart tea maker
+Smart bottle opener
+Smart wine opener
+Smart fridge magnet

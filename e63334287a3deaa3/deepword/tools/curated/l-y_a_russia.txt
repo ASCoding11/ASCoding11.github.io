@@ -43,3 +43,486 @@ Beluga whale
 Wolverine
 Russian desman
 Steller's sea eagle
+
+[add]
+European robin
+chaffinch
+brambling
+siskin
+goldfinch
+greenfinch
+hawfinch
+common crossbill
+two barred crossbill
+pine grosbeak
+common redpoll
+snow bunting
+yellowhammer
+reed bunting
+skylark
+woodlark
+house sparrow
+tree sparrow
+common starling
+magpie
+Eurasian jay
+spotted nutcracker
+jackdaw
+rook
+hooded crow
+carrion crow
+common cuckoo
+oriental cuckoo
+hoopoe
+common kingfisher
+European bee eater
+European roller
+black woodpecker
+great spotted woodpecker
+three toed woodpecker
+wryneck
+nightjar
+common swift
+barn swallow
+sand martin
+white wagtail
+yellow wagtail
+meadow pipit
+fieldfare
+redwing
+song thrush
+mistle thrush
+blackbird
+common nightingale
+thrush nightingale
+bluethroat
+common redstart
+northern wheatear
+whinchat
+goldcrest
+wren
+white throated dipper
+Eurasian nuthatch
+treecreeper
+bearded reedling
+golden oriole
+red backed shrike
+great grey shrike
+northern goshawk
+Eurasian sparrowhawk
+common buzzard
+rough legged buzzard
+white tailed eagle
+osprey
+common kestrel
+Eurasian hobby
+merlin
+saker falcon
+marsh harrier
+hen harrier
+Montagu's harrier
+eastern imperial eagle
+booted eagle
+black kite
+honey buzzard
+Eurasian eagle owl
+great grey owl
+northern hawk owl
+tawny owl
+long eared owl
+short eared owl
+boreal owl
+Eurasian pygmy owl
+Blakiston's fish owl
+mallard
+common teal
+Eurasian wigeon
+northern pintail
+northern shoveler
+gadwall
+tufted duck
+common pochard
+greater scaup
+common goldeneye
+smew
+goosander
+red breasted merganser
+long tailed duck
+common eider
+king eider
+Steller's eider
+spectacled eider
+common scoter
+velvet scoter
+bean goose
+greylag goose
+white fronted goose
+lesser white fronted goose
+barnacle goose
+brant goose
+swan goose
+whooper swan
+Bewick's swan
+mute swan
+mandarin duck
+northern lapwing
+golden plover
+grey plover
+ringed plover
+Eurasian dotterel
+Eurasian curlew
+whimbrel
+bar tailed godwit
+black tailed godwit
+common redshank
+greenshank
+wood sandpiper
+dunlin
+red knot
+sanderling
+ruddy turnstone
+ruff
+common snipe
+Eurasian woodcock
+red necked phalarope
+spoon billed sandpiper
+herring gull
+glaucous gull
+ivory gull
+Ross's gull
+Sabine's gull
+black legged kittiwake
+black headed gull
+common guillemot
+Brunnich's guillemot
+razorbill
+little auk
+black guillemot
+tufted puffin
+horned puffin
+crested auklet
+least auklet
+red throated loon
+Pacific loon
+yellow billed loon
+great northern loon
+great crested grebe
+grey heron
+great egret
+Eurasian bittern
+common crane
+demoiselle crane
+red crowned crane
+hooded crane
+white naped crane
+white stork
+black stork
+oriental stork
+black grouse
+hazel grouse
+willow ptarmigan
+rock ptarmigan
+common quail
+grey partridge
+common pheasant
+great bustard
+little bustard
+Pallas's sandgrouse
+wood pigeon
+stock dove
+turtle dove
+collared dove
+Eurasian red squirrel
+Eurasian beaver
+muskrat
+nutria
+brown rat
+house mouse
+wood mouse
+yellow necked mouse
+harvest mouse
+bank vole
+field vole
+water vole
+water shrew
+common shrew
+pygmy shrew
+European mole
+Siberian mole
+mountain hare
+European hare
+Manchurian hare
+tolai hare
+northern pika
+hazel dormouse
+edible dormouse
+forest dormouse
+European hamster
+Djungarian hamster
+Eurasian lynx
+European wildcat
+leopard cat
+least weasel
+European polecat
+European mink
+American mink
+pine marten
+stone marten
+yellow throated marten
+Eurasian otter
+European badger
+Asian badger
+dhole
+corsac fox
+red fox
+golden jackal
+wapiti
+Altai maral
+wild reindeer
+argali
+chamois
+West Caucasian tur
+East Caucasian tur
+aurochs
+Przewalski's horse
+kulan
+goitered gazelle
+Amur goral
+Pacific walrus
+spotted seal
+ribbon seal
+harbor seal
+grey seal
+hooded seal
+Caspian seal
+northern fur seal
+Steller's sea cow
+minke whale
+fin whale
+blue whale
+sei whale
+sperm whale
+North Pacific right whale
+Baird's beaked whale
+Dall's porpoise
+harbour porpoise
+white beaked dolphin
+noctule bat
+common pipistrelle
+brown long eared bat
+Daubenton's bat
+northern bat
+parti coloured bat
+Brandt's bat
+common European adder
+grass snake
+smooth snake
+slow worm
+sand lizard
+viviparous lizard
+common frog
+moor frog
+common toad
+green toad
+fire bellied toad
+smooth newt
+great crested newt
+Dybowski's frog
+steppe viper
+Halys pit viper
+Amur ratsnake
+Eurasian perch
+zander
+ruffe
+roach
+common bream
+common carp
+crucian carp
+tench
+ide
+chub
+rudd
+burbot
+brown trout
+sea trout
+lenok
+nelma
+whitefish
+vendace
+muksun
+peled
+sterlet
+beluga sturgeon
+kaluga
+Atlantic salmon
+pink salmon
+chum salmon
+sockeye salmon
+coho salmon
+chinook salmon
+masu salmon
+Pacific herring
+capelin
+navaga
+Alaska pollock
+Pacific cod
+Pacific halibut
+golomyanka
+wels catfish
+northern snakehead
+Apollo butterfly
+mourning cloak
+peacock butterfly
+small tortoiseshell
+brimstone butterfly
+swallowtail butterfly
+Siberian silk moth
+stag beetle
+Colorado potato beetle
+bumblebee
+dragonfly
+ladybug
+wood ant
+taiga tick
+caribou
+Canada lynx
+coyote
+American black bear
+grizzly bear
+Canada goose
+common loon
+Canada jay
+snowshoe hare
+porcupine
+fisher
+elk
+mountain goat
+bighorn sheep
+Dall sheep
+Stone sheep
+wood bison
+plains bison
+American pika
+Richardson's ground squirrel
+groundhog
+eastern chipmunk
+American red squirrel
+northern flying squirrel
+North American river otter
+Atlantic puffin
+northern gannet
+bald eagle
+great horned owl
+black capped chickadee
+lake trout
+walleye
+Atlantic cod
+American lobster
+snow crab
+Icelandic sheepdog
+Icelandic chicken
+Norwegian forest cat
+Norwegian elkhound
+Norwegian Lundehund
+Fjord horse
+Finnish Lapphund
+Finnish Spitz
+Karelian bear dog
+Swedish Vallhund
+Swedish Lapphund
+Russian Blue
+West Siberian Laika
+East Siberian Laika
+Russo European Laika
+Caucasian shepherd dog
+Black Russian terrier
+Russian toy
+Russian tsvetnaya bolonka
+Orlov trotter
+Don horse
+Yakutian horse
+Kabardin horse
+Budyonny horse
+Russian heavy draft
+Yakutian cattle
+Orloff chicken
+Romanov sheep
+Donskoy cat
+Peterbald
+Kurilian Bobtail
+Neva Masquerade
+Greenland dog
+Canadian Eskimo dog
+Alaskan Malamute
+Canadian horse
+Newfoundland dog
+Finnhorse
+Gotland pony
+North Swedish horse
+Nordland horse
+Swedish Warmblood
+Finnish Landrace sheep
+Gotland sheep
+Spaelsau sheep
+Faroese sheep
+Nova Scotia duck tolling retriever
+Chinook dog
+Yakutian Laika
+wolf spider
+Baikal oilfish
+Arctic cod
+polar cod
+Atlantic herring
+mackerel
+Atlantic halibut
+lumpfish
+wolffish
+sea scorpion
+snailfish
+moon jellyfish
+lion's mane jellyfish
+krill
+sea star
+sea urchin
+sea anemone
+Greenland sleeper shark
+spiny dogfish
+porbeagle shark
+basking shark
+thornback ray
+Arctic skua
+great skua
+northern fulmar
+slaty backed gull
+Aleutian tern
+Pallas's warbler
+yellow browed warbler
+hoary redpoll
+rosy starling
+Daurian jackdaw
+Japanese waxwing
+Bohemian waxwing
+scarlet rosefinch
+Eurasian bullfinch
+bearded vulture
+cinereous vulture
+griffon vulture
+Himalayan snowcock
+Altai snowcock
+Mongolian marmot
+long tailed ground squirrel
+red cheeked ground squirrel
+speckled ground squirrel
+European ground squirrel
+Daurian pika
+Siberian polecat
+Far Eastern leopard
+Manchurian wapiti
+blue tit
+great tit
+long tailed tit
+penduline tit
+willow tit
+marsh tit
+coal tit
+crested tit

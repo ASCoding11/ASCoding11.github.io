@@ -49,3 +49,235 @@ sepak takraw
 tchoukball
 kin ball
 korfball
+
+[add]
+Carom billiards
+Nine-ball|nine ball|9 ball
+Eight-ball|eight ball|8 ball
+Speed skating
+Roller skating
+Inline skating|rollerblading
+Skateboarding
+BMX
+BMX freestyle
+Ice stock sport
+Flowriding|indoor surfing
+Kayak polo|canoe polo
+Ergometer racing|erg racing
+Latin dance
+Hip hop dance
+Tap dance
+Irish dancing|irish dance
+DanceSport|dance sport
+Line dancing
+Salsa dancing|salsa
+Brazilian jiu-jitsu|bjj|brazilian jiu jitsu
+Wushu
+Sanshou
+Kali
+Arnis
+Bando
+Tae Bo
+HIIT
+Boot camp|bootcamp
+Step aerobics
+Cross training
+Platform tennis
+Soft tennis
+Paddle tennis
+Racketlon
+Arena football
+Arena polo
+Dressage
+Show jumping
+Equestrian vaulting
+Rodeo
+Bull riding
+Barrel racing
+Team roping
+Tie-down roping|tie down roping
+Bronc riding
+Reining
+Cutting
+Supercross
+Freestyle motocross
+Monster truck racing|monster trucks
+Dog agility|agility
+Flyball
+Obedience trials|dog obedience
+Track sprint|sprint cycling
+Team pursuit
+Madison
+Scratch race
+Points race
+Elimination race
+Kilo|kilometre time trial
+Team sprint
+Artistic swimming
+Ten-pin bowling|ten pin bowling|tenpin bowling
+Indoor bowls
+Short mat bowls
+Carpet bowls
+Bocce
+Petanque
+Air rifle
+Air pistol
+10m air rifle|10 metre air rifle
+Laser run
+Axe throwing
+Knife throwing
+Paintball
+Airsoft
+Nerf battles|nerf
+Ninja warrior|ninja
+Obstacle course racing|ocr
+Freerunning
+Indoor ultimate
+Kickball
+Four square
+Crab soccer
+Scooter hockey
+Pillo polo|pillow polo
+Capture the flag
+Bombardment
+Poker
+Inline hockey
+Skater hockey
+Roller speed skating
+Mini golf|minigolf|putt putt
+Indoor golf|golf simulator
+Glow golf
+Cornhole
+Snatch
+Olympic weightlifting
+Backstroke
+Breaststroke
+Butterfly|butterfly stroke
+Individual medley|im
+60 metres|60m sprint|60 meters
+60m hurdles|60 metre hurdles
+High jump
+Long jump
+Triple jump
+Shot put
+Pentathlon
+Heptathlon
+Indoor track|indoor track and field
+Racewalking|race walking
+Mile run|the mile
+Relay race|relay
+Sprinting
+Hurdles
+Weight throw
+Sport karate
+Point fighting
+Kumite
+Kata
+Sparring
+Bubble soccer|bubble football
+Unicycle hockey
+Unicycling
+Sport juggling|juggling
+Yo-yo|yoyo|competitive yo yo
+Kendama
+Footbag|hacky sack
+Freestyle football
+Kyudo
+Shooting sports|target shooting
+Climbing|indoor climbing
+Wall climbing
+Weight training|lifting
+Spin class
+Barre
+Boxing fitness|boxercise
+Cardio kickboxing
+Jazzercise
+Hot yoga
+Power yoga
+Stretching
+Olympic wrestling
+Catchball
+Newcomb ball|newcomb
+Water running|aqua jogging
+Aquabike
+Lifesaving
+Synchronized diving
+Swim relay
+Indoor snowboarding
+Indoor ice climbing
+Ice dancing
+Pairs skating|pair skating
+Singles skating
+Freestyle skating
+Speed roller skating
+Quad skating
+Arena polocrosse|polocrosse
+Indoor rodeo
+Calf roping
+Goat tying
+Breakaway roping
+Steer roping
+Saddle bronc
+Bareback riding
+Mutton busting
+Horse vaulting
+Gymkhana
+Hunter jumper
+Indoor soccer|five a side
+Six-a-side|six a side
+Arena soccer
+Wiffle ball|whiffle ball
+Indoor softball
+Batting practice
+Indoor tennis
+Indoor badminton
+Indoor pickleball
+Indoor beach volleyball
+Indoor basketball
+Indoor swimming
+Indoor diving
+Indoor water polo
+Indoor athletics
+Ice sledge hockey|para ice hockey
+Para ice hockey
+Para fencing
+Para judo
+Para climbing
+Para dance sport|para dancesport
+Deaf volleyball
+Special Olympics bowling
+Seated volleyball
+Wheelchair badminton
+Wheelchair table tennis
+Wheelchair boxing
+Power soccer|powerchair football
+Nine-man volleyball|nine man volleyball
+Speedball
+Wallball|wall ball
+Ringo
+Peteca
+Jianzi|shuttlecock kicking
+Chinlone
+Indiaca
+Fistball|faustball
+Prellball
+Ringtennis|ring tennis
+Throwball
+Cestoball
+Roller soccer
+Bike trials|trials riding
+Kabaddi
+Kho kho
+Sport climbing
+Silat
+Rope skipping
+Cheer dance
+Pom dance
+Kettlebells
+Sport aerobics
+Scuba diving
+Lap swimming
+World Chase Tag|chase tag
+Slot car racing
+Drone soccer
+Tag

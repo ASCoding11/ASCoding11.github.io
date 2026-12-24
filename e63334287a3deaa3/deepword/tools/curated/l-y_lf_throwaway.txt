@@ -52,3 +52,717 @@ Pencil shavings
 Toenail clippings
 Moldy bread
 A chance
+
+[add]
+Garbage
+Rubbish
+Junk
+Litter
+Waste
+Scraps
+Food scraps
+Table scraps
+Kitchen scraps
+Peelings
+Orange peel
+Lemon peel
+Lime wedge
+Avocado pit
+Avocado skin
+Mango pit
+Cherry pits
+Olive pits
+Plum pit
+Apricot pit
+Pineapple top
+Pineapple skin
+Strawberry tops
+Melon rind
+Cantaloupe rind
+Coconut shell
+Pistachio shells
+Sunflower seed shells
+Walnut shells
+Pecan shells
+Nut shells
+Corn husks
+Pea pods
+Bean pods
+Broccoli stems
+Cabbage core
+Lettuce core
+Celery leaves
+Garlic skins
+Ginger peel
+Cucumber peel
+Kiwi skin
+Grape stems
+Tomato stems
+Pepper seeds
+Pumpkin guts
+Pumpkin seeds
+Chicken bones
+Turkey carcass
+Rib bones
+Bacon grease
+Grease
+Cooking oil
+Fat trimmings
+Lobster shells
+Crab shells
+Clam shells
+Oyster shells
+Mussel shells
+Fish heads
+Fish skin
+Chicken skin
+Expired food
+Moldy cheese
+Moldy fruit
+Spoiled meat
+Sour milk
+Freezer burnt food
+Stale bread
+Stale cereal
+Stale crackers
+Soggy cereal
+Cold coffee
+Old coffee
+Flat soda
+Melted ice cream
+Cheese rind
+Crusts
+Burnt popcorn
+Unpopped kernels
+Old spices
+Expired sauces
+Old condiments
+Expired eggs
+Brown bananas
+Wilted lettuce
+Old salad
+Sprouted potatoes
+Dented cans
+Plastic bags
+Grocery bags
+Ziploc bags|zip lock bags
+Sandwich bags
+Produce bags
+Bread ties
+Rubber bands
+Clothespins
+Plastic cutlery|plastic utensils
+Plastic spoons
+Plastic knives
+Plastic cups
+Plastic plates
+Plastic straws
+Plastic lids
+Plastic bottles
+Water bottles
+Soda bottles
+Soda cans
+Beer cans
+Aluminum cans
+Tin cans
+Glass bottles
+Glass jars
+Jam jars
+Baby food jars
+Pickle jar
+Peanut butter jar
+Mayo jar
+Yogurt cups
+Pudding cups
+Fruit cups
+Applesauce pouches
+Juice pouches
+Capri Sun pouch
+Milk jugs
+Orange juice carton
+Ice cream tub
+Butter wrapper
+Cheese wrapper
+Candy wrappers
+Gum wrapper
+Granola bar wrapper
+Chocolate wrapper
+Lollipop sticks
+Corn dog sticks
+Skewers
+Chopsticks
+Paper cups
+Coffee cups
+Coffee lids
+Coffee sleeves
+Coffee pods|K cups
+Tea leaves
+Salt packets
+Soy sauce packets
+Mustard packets
+Hot sauce packets
+Condiment packets
+Fast food bags
+Burger wrappers
+Fry boxes|French fry container
+Clamshell containers
+Foil trays
+Aluminum foil
+Cling film|Saran wrap
+Paper towel roll
+Wet wipes
+Baby wipes
+Facial tissues|Kleenex
+Used tissues
+Toilet paper tube
+Cardboard tubes
+Shipping boxes
+Amazon boxes
+Moving boxes
+Packing tape
+Air pillows
+Packing paper
+Foam packaging
+Polystyrene
+Shrink wrap
+Blister packs
+Clamshell packaging
+Zip ties
+Price tags
+Clothing tags
+Sticker backing
+Label backing
+Plastic tags
+Instruction manuals
+Warranty cards
+Product inserts
+Old receipts
+Shopping lists
+To do lists
+Post it notes
+Scrap paper
+Crumpled paper
+Rough drafts
+Worksheets
+Old tests
+Graded papers
+Permission slips
+School newsletters
+Pamphlets
+Advertisements
+Spam mail
+Credit card offers
+Bills you paid
+Old bills
+Old checks
+Pay stubs
+Old tax papers
+Shredded paper
+Envelopes
+Window envelopes
+Greeting cards
+Christmas cards
+Valentine cards
+Old calendars
+Old planners
+Old diaries
+Old magazines
+Old newspapers
+Old textbooks
+Ruined books
+Takeout menus
+Movie tickets
+Concert tickets
+Ticket stubs
+Boarding passes
+Parking tickets
+Lottery tickets
+Losing lottery tickets
+Scratch cards
+Empty gift cards
+Old maps
+Old posters
+Wrapping paper scraps
+Gift bags
+Gift tags
+Pine needles
+Tinsel
+Fake snow
+Broken Christmas lights
+Burnt out light bulbs
+Dead batteries
+Old batteries
+Fluorescent tubes
+Candle stubs
+Used matches
+Burnt matches
+Empty lighters
+Cigarette packs
+Ashtray contents
+Ashes from the fireplace
+Firewood scraps
+Fallen leaves
+Hedge trimmings
+Tree branches
+Old mulch
+Old potting soil
+Dead houseplants
+Wilted flowers
+Old bouquet
+Corsage
+Weeds you pulled
+Seed pods
+Rotten apples
+Windfall fruit
+Leftover pizza
+Leftover cake
+Half eaten sandwich
+Uneaten lunch
+Plastic sporks
+Ketchup cups
+Paper bowls
+Paper tablecloth
+Plastic tablecloth
+Party plates
+Party cups
+Party favors
+Goody bags
+Birthday candles
+Piñata remains
+Confetti cannons
+Glow sticks
+Used glow sticks
+Spent fireworks
+Firecracker wrappers
+Old toys
+Broken toys
+Happy Meal toys
+Toy packaging
+Puzzle pieces
+Lego pieces
+Missing pieces
+Crayon stubs
+Pen caps
+Dried out pens
+Empty pens
+Old highlighters
+Dried up glue
+Empty tape roll
+Used staples
+Paper clips
+Binder clips
+Old folders
+Old binders
+Spiral notebooks
+Notebook paper
+Torn paper
+Index cards
+Flash cards
+Construction paper scraps
+Paper scraps
+Fabric scraps
+Yarn scraps
+Old sewing patterns
+Broken needles
+Lint roller sheets
+Hair from a brush
+Hair clippings
+Fingernail clippings
+Nail clippings
+Dead skin
+Old makeup
+Expired makeup
+Old perfume
+Old nail polish
+Nail polish remover pads
+Cotton pads
+Makeup wipes
+Face wipes
+Old loofah
+Old washcloths
+Old towels
+Ratty towels
+Old sheets
+Old blankets
+Old curtains
+Old rugs
+Doormat
+Shower curtain liner
+Bath mat
+Old razors
+Disposable razors
+Razor blades
+Shaving cream can
+Deodorant stick
+Empty deodorant
+Empty lotion bottle
+Empty soap bottle
+Soap scraps
+Soap slivers
+Empty conditioner bottle
+Hairspray can
+Bobby pins
+Hair ties
+Broken hair clips
+Old combs
+Old hairbrush
+Toothbrush heads
+Floss picks
+Toothpaste tube
+Mouthwash bottle
+Contact lenses
+Contact lens case
+Old glasses
+Broken sunglasses
+Pill bottles
+Empty pill bottles
+Medicine bottles
+Cough syrup
+Expired vitamins
+Used bandages
+Gauze
+Ice packs
+Hand warmers
+Heating pads
+Thermometer covers
+Disposable masks
+Latex gloves
+Disposable gloves
+Shoe covers
+Hairnets
+Paper gowns
+Diaper wipes
+Formula cans
+Outgrown clothes
+Outgrown shoes
+Old sneakers
+Worn out shoes
+Flip flops
+Broken sandals
+Shoelaces
+Shoe insoles
+Holey socks
+Mismatched socks
+Lost sock
+Stretched out underwear
+Old pajamas
+Old t shirts
+Stained clothes
+Torn clothes
+Old coats
+Old hats
+Old gloves
+Old scarves
+Old belts
+Old purses
+Old wallets
+Old backpacks
+Broken zippers
+Broken jewelry
+Costume jewelry
+Old watches
+Watch straps
+Old keys
+Keychains
+Broken keychains
+Old phone cases
+Screen protectors
+Old earbuds
+Tangled earbuds
+Broken cables
+Old chargers
+USB cables
+Old mouse
+Old keyboard
+Old printer
+Old monitor
+Old laptop
+Old tablet
+Old camera
+Floppy disks
+Cassette tapes
+Video tapes
+Old video games
+Game cartridges
+Broken controllers
+Old remotes
+Old radio
+Old alarm clock
+Broken clock
+Old microwave
+Old toaster
+Old blender
+Old kettle
+Old coffee maker
+Old fridge
+Old stove
+Old washing machine
+Old dishwasher
+Old vacuum
+Old fan
+Old heater
+Old air conditioner
+Old lamp
+Broken mirror
+Picture frames
+Old frames
+Cracked dishes
+Broken bowls
+Broken cups
+Chipped plates
+Old pots
+Scratched pans
+Old Tupperware
+Mismatched lids
+Bent forks
+Old knives
+Old cutting board
+Old spatula
+Melted spatula
+Old dish rag
+Dish sponges
+Steel wool
+Scrub brush
+Old broom
+Old mop
+Swiffer pads
+Dusting cloths
+Paper dust bags
+Air filters
+Water filters
+Furnace filter
+Oil filter
+Old tires
+Windshield wipers
+Parking receipts
+Gas receipts
+Old license plates
+Broken bike
+Bike tubes
+Flat basketball
+Deflated football
+Old tennis balls
+Broken tennis racket
+Broken bat
+Old helmet
+Broken skateboard
+Old skates
+Old fishing line
+Old sleeping bag
+Old tent
+Broken cooler
+Old grill
+Propane tank
+Paint brushes
+Paint rollers
+Dried paint
+Paint thinner
+Old caulk
+Drywall scraps
+Old carpet
+Floor tiles
+Broken tiles
+Rubble
+Plywood scraps
+Old hardware
+Rusty tools
+Broken tools
+Old hoses
+Plant pots
+Seed trays
+Garden gloves
+Pet hair
+Dog hair
+Cat hair
+Bird seed husks
+Hamster bedding
+Wood shavings
+Pet food cans
+Kibble bags
+Old dog toys
+Chewed up toys
+Rawhide
+Old dog bed
+Old collar
+Old leash
+Litter box waste
+Cat litter clumps
+Bird cage liner
+Clutter
+Grudges
+Excuses
+Worries
+Fears
+Doubts
+Bad memories
+Regrets
+Negative thoughts
+Old habits
+The towel|throw in the towel
+Empty boxes
+Empty bottles
+Empty cans
+Empty cartons
+Empty containers
+Empty wrappers
+Empty chip bags
+Empty cereal box
+Empty milk jug
+Empty ketchup bottle
+Empty spray can
+Aerosol cans
+Old paint
+Old mattress
+Old couch cushions
+Broken blinds
+Broken toys from the attic
+Christmas wrapping paper
+Easter grass
+Plastic eggs
+Halloween candy wrappers
+Candy corn
+Fruitcake
+Burnt cookies
+Overcooked pasta
+Leftover rice
+Day old bread
+Old soup
+Moldy leftovers
+Fuzzy food from the fridge
+Old Halloween costume
+Broken umbrella spokes
+Cracked phone
+Broken phone
+Dead phone
+Old SIM card
+Broken calculator
+Old CDs
+Scratched DVDs
+Old floppy disks
+Busted speaker
+Broken toaster
+Broken vacuum
+Broken fan
+Lost and found stuff
+Paper airplanes
+Spitballs
+Used gum
+Chewed gum
+Pencil eraser bits
+Crumpled homework
+Failed tests
+Bad drawings
+Mistakes
+Rough sketches
+Ripped posters
+Faded photos
+Blurry photos
+Duplicate photos
+Expired passport
+Expired library card
+Expired gift card
+Expired license
+Old membership cards
+Loyalty cards
+Old business cards
+Old name tags
+Visitor badges
+Wristbands
+Hospital bracelet
+Old ID badge
+Lanyards
+Rubber wristbands
+Old trophies
+Participation trophies
+Old medals
+Old ribbons
+Old uniforms
+Old jerseys
+Old cleats
+Shin guards
+Mouth guards
+Old swimsuits
+Old goggles
+Broken flip flops
+Worn out slippers
+Old boots
+Old socks
+Laddered tights
+Torn stockings
+Ripped leggings
+Old sweatpants
+Shrunken sweater
+Moth eaten sweater
+Pilled sweater
+Ugly sweater
+Old gym clothes
+Sweaty clothes
+Muddy shoes
+Cardboard
+Corrugated cardboard
+Tissue boxes
+Kleenex box
+Toilet paper wrapper
+Paper towel wrapper
+Napkin wrapper
+Straw wrapper
+Popsicle wrapper
+Ice cream wrapper
+Ice cream cone sleeve
+Ice cream sticks
+Cotton candy stick
+Candy apple stick
+Caramel apple stick
+Toothpick flags
+Cocktail umbrellas
+Drink stirrers
+Bottle labels
+Can tabs
+Beer caps
+Wine corks
+Corks
+Champagne cork
+Wine bottles
+Beer bottles
+Six pack rings
+Plastic rings
+Cup carriers
+Drink trays
+Meat trays
+Styrofoam trays
+Fish wrapping
+Butcher paper
+Freezer paper
+Wax wrappers
+Muffin papers
+Paper doilies
+Dirty diapers
+Swim diapers
+Pull ups
+Old crib mattress
+Car seat
+Old stroller
+Outgrown toys
+Teething rings
+Baby food pouches
+Breast pads
+Old jewelry boxes
+Watch boxes
+Phone boxes
+Gift boxes
+Ring boxes
+Old pens
+Old crayons
+Old stickers
+Old erasers
+Old rulers
+Broken rulers
+Broken protractor
+Bent compass
+Old calculators
+Old lunchbox
+Old water bottle
+Leaky water bottle
+Old thermos
+Broken thermos
+Cracked cooler

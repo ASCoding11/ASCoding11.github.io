@@ -37,3 +37,576 @@ arrabbiata
 amatriciana
 cacio e pepe
 clam sauce
+
+[add]
+bolognese
+pomodoro
+napoletana sauce
+sugo
+ragu bolognese
+ragu napoletano
+genovese sauce
+pesto genovese
+red pesto
+pesto rosso
+sun dried tomato pesto
+arugula pesto
+kale pesto
+spinach pesto
+cilantro pesto
+mint pesto
+pistachio pesto
+almond pesto
+pesto trapanese
+vegan pesto
+salsa verde
+gremolata
+pangrattato
+toasted breadcrumbs
+garlic breadcrumbs
+burst cherry tomatoes
+cherry tomatoes
+crushed tomatoes
+tomato paste
+passata
+san marzano tomatoes
+canned tomatoes
+diced tomatoes
+roasted tomatoes
+heirloom tomatoes
+fresh tomatoes
+tomato cream sauce
+rosa sauce
+pink sauce
+tomato vodka sauce
+spicy vodka sauce
+alla vodka
+cajun alfredo
+cajun cream sauce
+cajun seasoning
+blackened chicken
+cajun shrimp
+creole sauce
+buffalo sauce
+buffalo chicken
+bbq sauce
+teriyaki sauce
+sweet chili sauce
+thai peanut sauce
+satay sauce
+curry sauce
+green curry
+red curry
+tikka masala sauce
+butter chicken sauce
+coconut milk
+coconut cream
+miso butter
+miso
+gochujang
+gochujang butter
+kimchi
+furikake
+nori
+sesame oil
+sesame seeds
+oyster sauce
+hoisin sauce
+fish sauce
+black bean sauce
+xo sauce
+chili oil
+chili garlic sauce
+sambal
+calabrian chili
+calabrian chili paste
+chili flakes
+aleppo pepper
+smoked paprika
+paprika
+cayenne pepper
+black pepper
+white pepper
+lemon pepper
+garlic salt
+onion powder
+dried basil
+dried oregano
+dried parsley
+sage
+brown butter and sage
+butter and sage
+burro e salvia
+tarragon
+dill
+cilantro
+mint
+marjoram
+bay leaf
+fennel seeds
+lemon zest
+lemon juice
+lemon butter sauce
+lemon garlic sauce
+lemon cream sauce
+white wine sauce
+white wine
+red wine
+butter garlic sauce
+garlic oil
+roasted garlic
+black garlic
+caramelized onions
+fried onions
+crispy onions
+fried shallots
+crispy garlic
+garlic confit
+green onions
+spring onions
+ramps
+wild garlic
+leeks
+roasted peppers
+piquillo peppers
+pickled peppers
+cherry peppers
+peperoncini
+pepperoncini
+fresno chili
+habanero
+chipotle
+chipotle cream sauce
+adobo sauce
+mole
+enchilada sauce
+queso
+nacho cheese
+taco meat
+ground beef
+ground turkey
+ground pork
+ground lamb
+ground chicken
+veal
+veal ragu
+osso buco
+braised beef
+beef cheek
+oxtail
+pulled pork
+porchetta
+guanciale
+lardons
+speck
+bresaola
+sopressata
+cured egg yolk
+egg yolk
+fried egg
+poached egg
+soft boiled egg
+hard boiled egg
+meatloaf
+chicken parmesan
+eggplant parmesan
+veal parmesan
+chicken cutlet
+breaded chicken
+grilled chicken
+rotisserie chicken
+chicken sausage
+turkey meatballs
+chicken meatballs
+vegan meatballs
+lentil meatballs
+plant based meat
+beyond meat
+impossible meat
+lentils
+chickpeas
+white beans
+cannellini beans
+borlotti beans
+fava beans
+broad beans
+kidney beans
+black beans
+butter beans
+pea shoots
+snap peas
+snow peas
+sugar snap peas
+frozen peas
+frozen vegetables
+mixed vegetables
+roasted vegetables
+grilled vegetables
+ratatouille
+caponata
+roasted eggplant
+fried eggplant
+roasted zucchini
+zucchini flowers
+squash blossoms
+roasted squash
+roasted pumpkin
+pumpkin sauce
+butternut squash sauce
+cauliflower sauce
+broccoli rabe
+rapini
+cime di rapa
+baby spinach
+wilted spinach
+creamed spinach
+chard
+cavolo nero
+tuscan kale
+lacinato kale
+roasted broccoli
+roasted cauliflower
+roasted brussels sprouts
+roasted garlic sauce
+roasted red peppers
+olive tapenade
+tapenade
+anchovy butter
+anchovy sauce
+colatura
+bottarga
+smoked trout
+lox
+smoked salmon
+salmon roe
+tuna steak
+swordfish
+sea bass
+monkfish
+clams
+littleneck clams
+razor clams
+cockles
+scallops
+bay scallops
+langoustine
+lobster sauce
+crab meat
+king crab
+crayfish
+shrimp scampi
+scampi
+garlic shrimp
+seafood
+frutti di mare
+seafood sauce
+squid
+cuttlefish ink
+sea urchin
+uni
+caviar butter
+salmon cream sauce
+vodka cream
+heavy cream
+half and half
+creme fraiche
+mascarpone sauce
+yogurt sauce
+greek yogurt
+labneh
+cashew cream
+vegan cheese
+nutritional yeast
+vegan alfredo
+cauliflower alfredo
+avocado sauce
+avocado pesto
+pea pesto
+beet sauce
+carrot sauce
+pumpkin seed pesto
+hemp seeds
+pumpkin seeds
+sunflower seeds
+almonds
+pistachios
+hazelnuts
+pecans
+cashews
+crushed red pepper
+mozzarella
+fresh mozzarella
+buffalo mozzarella
+smoked mozzarella
+scamorza
+stracciatella
+grana padano
+parmigiano reggiano
+romano cheese
+pecorino romano
+pecorino sardo
+taleggio
+fontina val d aosta
+gorgonzola dolce
+dolcelatte
+stilton
+roquefort
+camembert
+parmesan crisps
+smoked gouda
+smoked cheddar
+sharp cheddar
+american cheese
+velveeta
+kraft singles
+cheese powder
+string cheese
+queso fresco
+cotija
+paneer
+vegan parmesan
+herbes de provence
+za'atar|zaatar
+sumac
+cumin
+turmeric
+curry powder
+garam masala
+five spice
+everything bagel seasoning
+old bay
+mrs dash
+italian herbs
+fresh herbs
+truffle salt
+truffle butter
+truffle cream
+porcini mushrooms
+porcini
+chanterelles
+morels
+oyster mushrooms
+cremini mushrooms
+wild mushrooms
+mushroom sauce
+mushroom cream sauce
+marsala sauce
+chicken marsala
+piccata sauce
+chicken piccata
+francese sauce
+saltimbocca
+cream of mushroom soup
+condensed tomato soup
+canned soup
+cheese soup
+gravy granules
+steak sauce
+worcestershire sauce
+mustard
+dijon mustard
+mayonnaise
+garlic mayo
+tzatziki
+sour cream and onion
+italian dressing mix
+caesar dressing
+vinaigrette
+balsamic glaze
+honey
+maple syrup
+cinnamon
+sugar
+spaghetti sauce
+jarred sauce
+bertolli
+classico
+newman's own|newmans own
+barilla sauce
+hunt's|hunts
+del monte
+francesco rinaldi
+victoria marinara
+carbone sauce
+lidia's|lidias
+mutti
+cento
+dei fratelli
+stouffer's|stouffers
+buitoni
+kraft parmesan
+green can parmesan
+sauce in a jar
+butter noodles
+buttered noodles
+garlic noodles
+cream and peas
+ham and peas
+bacon and peas
+tuna and peas
+tuna mayo
+pasta salad dressing
+pesto cream sauce
+pesto alfredo
+alfredo with broccoli
+garlic parmesan sauce
+parmesan cream sauce
+lemon parmesan
+four cheese
+three cheese
+mac and cheese sauce
+beer cheese
+smoked salmon cream
+vodka pink sauce
+puttanesca sauce
+amatriciana sauce
+norma sauce
+alla norma
+boscaiola sauce
+primavera sauce
+gricia
+vongole
+fra diavolo
+diavola sauce
+pizzaiola
+cacciatore
+chicken cacciatore
+stroganoff sauce
+beef stroganoff
+goulash
+chili con carne
+cincinnati chili
+sloppy joe sauce
+taco seasoning
+salsa roja
+pico de gallo
+guacamole
+salsa di noci
+walnut sauce
+sugo di pomodoro
+sugo finto
+salsa rosa
+besciamella
+bechamel
+mornay sauce
+veloute
+hollandaise
+beurre blanc
+garlic cream sauce
+roasted tomato sauce
+fresh tomato sauce
+raw tomato sauce
+uncooked tomato sauce
+tomato basil sauce
+spicy marinara
+garlic marinara
+mushroom marinara
+meat marinara
+sausage ragu
+lamb ragu
+duck ragu
+wild boar ragu
+rabbit ragu
+mushroom ragu
+lentil bolognese
+vegan bolognese
+turkey bolognese
+chicken bolognese
+white bolognese
+ragu bianco
+sausage and peppers
+peppers and onions
+broccoli and garlic
+spinach and ricotta
+ricotta and lemon
+ricotta and peas
+zucchini and mint
+lemon and herbs
+anchovies and breadcrumbs
+tuna and capers
+tuna and tomato
+sardines and fennel
+pasta con le sarde sauce
+nduja sauce
+nduja cream
+spicy sausage
+hot italian sausage
+sweet italian sausage
+fennel sausage
+broccoli rabe and sausage
+cherry tomato sauce
+datterini tomatoes
+vine tomatoes
+yellow tomatoes
+green tomatoes
+tomato confit
+sun dried tomato cream
+red pepper cream
+roasted red pepper pesto
+eggplant sauce
+zucchini sauce
+pea sauce
+leek sauce
+onion sauce
+fennel sauce
+artichoke sauce
+marinated artichokes
+capers and lemon
+caper berries
+pickled onions
+pickled red onions
+anchovy breadcrumbs
+fried capers
+fried sage
+basil leaves
+fresh basil
+thai basil
+parsley sauce
+herb butter
+compound butter
+chili butter
+lemon butter
+caper butter
+anchovy garlic butter
+cultured butter
+ghee
+clarified butter
+extra virgin olive oil
+chili oil drizzle
+garlic chili oil
+hot honey
+truffle honey
+pepper cheese
+cracked black pepper
+sea salt
+flaky salt
+roasted garlic butter
+smoked salmon and dill
+salmon and peas
+shrimp and garlic
+garlic shrimp sauce
+crab sauce
+clam juice
+anchovy paste
+garlic paste
+pesto paste
+tomato puree
+sofrito
+soffritto
+mirepoix
+bone broth
+chicken broth
+pasta water
+starchy pasta water
+lobster bisque sauce
+crawfish monica sauce
+chicken alfredo
+broccoli alfredo
+shrimp scampi sauce
+garlic butter shrimp
+spicy rigatoni sauce
+creamy tomato sauce
+creamy pesto
+creamy garlic sauce
+creamy cajun sauce
+creamy mushroom sauce

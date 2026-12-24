@@ -50,3 +50,222 @@ Park ranger
 Bellhop
 Crossing guard
 Jockey
+
+[add]
+Army officer
+Airman
+Navy officer
+Midshipman
+Military police
+Paratrooper
+Army ranger
+Green beret
+Special forces
+Infantryman
+Fighter pilot
+Submariner
+Petty officer
+Chief petty officer
+Warrant officer
+Major
+Brigadier general
+Field marshal
+Commander
+Commodore
+Ensign
+Lance corporal
+Staff sergeant
+Master sergeant
+Sergeant major
+First lieutenant
+Second lieutenant
+Vice admiral
+Rear admiral
+Lieutenant colonel
+Lieutenant general
+Major general
+Police chief
+Police captain
+Police sergeant
+Patrol officer
+Constable
+Gendarme
+Carabiniere|carabinieri
+Traffic cop
+Traffic warden
+Transit police officer
+Campus police officer
+School resource officer
+Corrections officer
+Jailer
+Royal guard
+Kings guard|queens guard
+Grenadier guard
+Palace guard
+Evzone
+Footman
+Porter
+Hotel porter
+Train porter
+Redcap
+Skycap
+Pullman porter
+Elevator operator
+Room service waiter
+Housekeeper
+Cleaner
+Hospital porter
+EMT|emergency medical technician
+First responder
+Respiratory therapist
+CNA|certified nursing assistant
+Home health aide
+Occupational therapist
+Sonographer|ultrasound technician
+Surgical technician
+Orthodontist
+Animal control officer
+Dog catcher
+Forest ranger
+Conservation officer
+Beach patrol
+Harbor master
+Ship's officer
+Purser
+Cruise ship staff
+Steward
+Gate agent
+Check-in agent
+Airline ticket agent
+Ramp agent
+Aircraft mechanic
+Station master
+Railway worker
+Track worker
+Signalman
+Bus conductor
+Tram driver|streetcar operator
+School bus driver
+UPS driver
+FedEx driver
+Amazon delivery driver
+DHL courier
+Postal worker
+Sanitation worker
+Road worker
+Highway worker
+Flagger
+Surveyor
+Telephone repairman
+HVAC technician
+Appliance repairman
+Auto technician
+Tire technician
+Oil change technician
+Flagman
+Umpire
+Linesman
+Official
+Rodeo clown
+NFL player
+NBA player
+MLB player
+NHL player
+Water polo player
+Cricket umpire
+Bat girl
+Dance team member
+Majorette
+Military band member
+Bagpiper
+Choir singer
+Altar server|altar boy
+Deacon
+Friar
+Salvation Army officer
+Event staff
+Stadium staff
+Security officer
+Casino dealer|blackjack dealer
+Cocktail waitress
+Restaurant host
+Line cook
+Cook
+Short order cook
+Prep cook
+Kitchen porter
+Head chef
+Executive chef
+School cook
+Drive-thru worker
+McDonald's worker
+Wendy's worker
+KFC worker
+Dunkin worker
+Pizza Hut worker
+Domino's driver
+In-N-Out worker
+Costco employee
+Home Depot employee
+Lowe's worker
+Trader Joe's crew member
+Apple store employee|apple genius
+GameStop employee
+Car rental agent
+Tow truck driver
+Pest control technician
+Lawn care worker
+Groundskeeper
+Arborist|tree trimmer
+Assembly line worker
+Food processing worker
+Meat packer
+Deli worker|deli clerk
+Fishmonger
+Chocolatier
+Candy maker
+Cleanroom technician
+Chemist
+Pathologist
+Cosmonaut
+Test pilot
+Fire chief
+Fire captain
+Fire marshal
+Fire inspector
+Ski lift operator
+Snowboard instructor
+Surf instructor
+Gym instructor
+Character performer
+Santa's elf
+Circus performer
+Lion tamer
+Parking attendant
+Carhop
+Soda jerk
+Ice cream truck driver
+Gondolier
+Hospital cleaner
+Railroad conductor
+Locomotive engineer
+Crane operator
+Forklift driver
+Flight engineer
+Coast guard officer
+Merchant marine
+Lighthouse keeper
+Royal Marine
+Army nurse
+Navy nurse
+Combat medic
+Military chaplain
+Air force officer
+Space Force guardian
+Firefighter paramedic
+Volunteer firefighter
+Prison officer
+Immigration officer
+Customs agent
+Theme park character
+Disney princess

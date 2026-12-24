@@ -45,3 +45,576 @@ freschetta
 screamin' sicilian
 goya
 libby's
+
+[add]
+Haagen-Dazs|haagen dazs
+Ben & Jerry's|ben and jerrys
+Breyers
+Blue Bell
+Dreyer's|edys|dreyers
+Talenti
+Klondike
+Drumstick
+Halo Top
+Tillamook
+Turkey Hill
+Blue Bunny
+Friendly's
+Hood
+Good Humor
+Popsicle
+Fudgsicle
+Creamsicle
+Bomb Pop
+Outshine
+Dole Whip
+Magnum
+So Delicious
+Skinny Cow
+Arctic Zero
+Enlightened
+Jeni's
+Van Leeuwen
+Graeter's
+My/Mo|my mo mochi|mymo
+Bubbies
+Mikawaya
+Kellogg's|kelloggs
+Post|post consumer brands
+Nabisco
+Keebler
+Kraft Heinz
+Heinz
+Ocean Spray
+Muir Glen
+Cento
+Rao's
+Prego
+Ragu
+Classico
+Bertolli
+Old El Paso
+Ortega
+La Costena
+Herdez
+San Marcos
+Del Fuerte
+Clemente Jacques
+Embasa
+La Morena
+Rosarita
+Casa Fiesta
+Taco Bell Home Originals
+Carnation
+Pet Milk
+Eagle Brand
+Armour Star
+Underwood
+Keystone
+Sweet Sue
+Valley Fresh
+Swanson chicken
+Kroger
+Food Lion
+365 by Whole Foods|365
+Good & Gather|good and gather
+Signature Select
+Mama Cozzi's
+Specially Selected
+Member's Mark|members mark
+Simply Balanced
+Lunchables
+Lean Pockets
+Jeno's
+Feel Good Foods
+Kevin's Natural Foods
+Real Good Foods
+Tattooed Chef
+Luvo
+Sweet Earth
+Life Cuisine
+Pictsweet
+C&W|c and w
+Wyman's
+Simply Nature
+Kahiki
+Ajinomoto
+Kikkoman
+Annie Chun's
+CJ
+Nongshim
+Mama noodles
+Batchelors
+Branston
+Princes
+Napolina
+Ambrosia
+Oxo
+Paxo
+Dolmio
+Loyd Grossman
+Sharwood's
+Patak's
+Mr Kipling
+Weetabix
+Jordans
+Alpen
+Ready Brek
+Young's
+Chicago Town
+Aunt Bessie's
+Richmond
+S&B Golden Curry|golden curry|s and b
+House Foods
+Vermont Curry
+Glico
+Pulmuone
+Wei-Chuan
+Lee Kum Kee
+Amoy
+President's Choice
+No Name
+Compliments
+Kraft Dinner
+Habitant
+Delissio
+Swiss Chalet
+Schneiders
+High Liner
+Catelli
+Primo
+Aylmer
+E.D. Smith|ed smith
+Edgell
+SPC
+Leggo's
+Continental
+Masterfoods
+Four'N Twenty|four n twenty
+Herbert Adams
+Patties
+Streets
+Peters
+Golden Circle
+Uncle Tobys
+Sanitarium
+Iberia
+La Preferida
+El Mexicano
+Cheez-It
+Goldfish
+Ritz
+Triscuit
+Wheat Thins
+Oreo
+Chips Ahoy
+Little Debbie
+Hostess
+Tastykake
+Drake's
+Nature Valley
+Rice Krispies Treats
+Nutri-Grain
+Belvita
+Teddy Grahams
+Ghirardelli
+Funfetti
+King Arthur
+Pearl Milling Company
+Birch Benders
+Simple Mills
+Toll House
+Royal pudding
+My-T-Fine
+Snack Pack
+Kozy Shack
+Schwan's
+Just Bare
+Pilgrim's
+Trident Seafoods
+Aqua Star
+Contessa
+Bob Evans
+Van's
+Gino's East
+Lou Malnati's
+Urbano
+Milton's
+Outer Aisle
+Udi's
+Glutino
+Ian's
+Applegate
+Dr. Praeger's|dr praegers
+Hilary's
+Field Roast
+Tofurky
+Incogmeato
+Awesome Burger
+Alpha Foods
+Don Miguel
+Ruiz Foods
+Frontera
+Pagoda
+Chun King
+La Choy
+Voila
+Simplot
+Lamb Weston
+Grown in Idaho
+Checkers fries
+Arby's fries
+Nathan's
+T. Marzetti|marzetti
+New York Bakery
+Pet-Ritz
+Wholly Guacamole
+Snow's
+Bar Harbor
+Crown Prince
+Season Brand
+King Oscar
+Brunswick
+Beach Cliff
+Ortiz
+Bela
+Safe Catch
+American Tuna
+Genova
+Hereford
+Palm corned beef
+Purefoods
+CDO
+Argentina corned beef
+Ligo
+Mega sardines
+555 sardines
+Century Tuna
+Kraft Mac and Cheese|kraft macaroni and cheese
+Cracker Barrel mac and cheese
+Horizon
+Goodles
+De Cecco
+Rummo
+Garofalo
+Colavita
+San Giorgio
+American Beauty
+Creamette
+Skinner
+Prince pasta
+Dreamfields
+Explore Cuisine
+Tinkyada
+Jovial
+Ancient Harvest
+Lundberg
+Mahatma
+Carolina rice
+Vigo
+Knorr Sides|knorr pasta sides
+Seeds of Change
+Tasty Bite
+Kitchens of India
+MTR
+Haldiram's
+Shan
+Mehran
+Maya Kaimal
+Nature's Path
+Barbara's
+Malt-O-Meal
+Nestle
+Cheerios
+Frosted Flakes
+Lucky Charms
+Cinnamon Toast Crunch
+Froot Loops
+Cap'n Crunch
+Rice Krispies
+Special K
+Raisin Bran
+Corn Flakes
+Honey Bunches of Oats
+Frosted Mini-Wheats
+Life cereal
+Chex
+Kix
+Trix
+Cocoa Puffs
+Golden Grahams
+Apple Jacks
+Fruity Pebbles
+Cocoa Pebbles
+Honey Nut Cheerios
+Reese's Puffs
+Grape-Nuts
+Shredded Wheat
+Wheaties
+Total cereal
+Corn Pops
+Cookie Crisp
+Count Chocula
+Zatarain's rice
+Kraft Easy Mac|easy mac
+Velveeta Shells
+Annie's Homegrown
+Lipton Sides
+Hormel Compleats
+Chef Boyardee Beefaroni|beefaroni
+Hormel Chili
+Skyline Chili
+Gold Star Chili
+Castleberry's
+Bush's Best
+B&M baked beans
+Heinz Beanz
+Van Camp's beans
+Joan of Arc beans
+Kuner's
+Eden Foods
+Westbrae
+Amy's soup
+Health Valley
+Pacific Foods soup
+Campbell's Chunky|chunky soup
+Campbell's Soup at Hand
+Progresso Light
+Lipton Cup-a-Soup
+Wyler's
+Herb-Ox
+Better Than Bouillon
+Swanson broth
+College Inn
+Kitchen Basics
+Hunt's tomatoes
+Red Gold
+Tuttorosso
+Furmano's
+Cento San Marzano
+Muir Glen tomatoes
+Pastene
+Dei Fratelli
+Cirio
+Mutti
+La Valle
+Dole pineapple
+Del Monte fruit cups
+Libby's pumpkin
+Comstock
+Lucky Leaf
+Musselman's
+Mott's
+GoGo SqueeZ
+Seneca
+Glory Foods
+Trappey's
+Bruce's Yams
+Princella
+Sugary Sam
+S&W beans
+Ranch Style Beans
+La Sierra
+Rosarita refried beans
+Old El Paso refried beans
+Amy's refried beans
+Ducal
+Goya beans
+Iberia beans
+Kroger Simple Truth|simple truth
+Great Value frozen
+Sam's Choice
+Hy-Vee
+Wegmans
+Publix
+H-E-B|heb
+Meijer
+Giant Eagle
+Safeway Select
+O Organics
+Open Nature
+Lucerne
+Essential Everyday
+Best Choice
+Food Club
+Clover Valley
+Hill Country Fare
+Kirkland Signature
+Marie Callender's pies
+Bertolli frozen
+Stouffer's French Bread Pizza
+Pillsbury Toaster Strudel
+Banquet Brown 'N Serve
+Jimmy Dean Delights
+Tyson Any'tizers|anytizers
+Tyson Dino Nuggets|dino nuggets
+Perdue Simply Smart
+Nathan's Famous
+Hebrew National
+Ball Park
+Hillshire Snacking
+Sabatasso's
+Motor City Pizza
+Daily Harvest
+Splendid Spoon
+Mosaic Foods
+Cali'flour Foods
+Against the Grain
+Kinnikinnick
+Schar
+Canyon Bakehouse
+Three Bakers
+Ener-G
+McCann's
+Coach's Oats
+Better Oats
+Mom's Best
+Nature's Promise
+Wild Harvest
+Full Circle
+Gerber
+Beech-Nut
+Happy Baby
+Plum Organics
+Sprout Organics
+Once Upon a Farm
+Little Spoon
+Serenity Kids
+Ella's Kitchen
+Franco-American
+Hormel Kid's Kitchen
+Bryan
+Carroll Shelby's chili kit
+Wick Fowler's
+McCormick
+Totole
+Royco
+Jumbo cubes
+Onga
+Supermi
+Mamee
+Myojo
+Acecook
+Sau Tao
+Doll noodles
+Nissin Demae Ramen|demae ramen
+Ichiran instant
+Immi
+Momofuku noodles
+Mike's Mighty Good
+Lotus Foods
+Thai Kitchen
+A Taste of Thai
+Mae Ploy
+Maesri
+Aroy-D
+Chaokoh
+Savoy coconut cream
+Kara
+Adabi
+Brahim's
+Tean's Gourmet
+Yeo's
+Woh Hup
+Wu Mu
+Bai Jia
+Unif
+Tung-I
+Meiji
+Morinaga
+Lotte
+Haitai
+Crown
+Orion
+Chapagetti
+Jin Ramen
+Buldak
+Mandu
+Wang
+Assi
+Daesang
+Jongga
+Chung Jung One
+3 minute curry
+Java curry
+Kokumaro
+Shirakiku
+Wel-Pac
+JFC
+Sushi Chef
+Nishiki rice
+Kokuho Rose
+Botan
+Tamaki
+Royal basmati
+Tilda
+Daawat
+India Gate
+Kohinoor
+Zafarani
+Lal Qilla
+Laxmi
+Deep Foods
+Swad
+Ashoka
+Gits
+Bikano
+Bikaji
+Hungry Jack potatoes
+Betty Crocker Potatoes
+Potato Buds
+French's
+Pepperidge Farm stuffing
+Mrs. Cubbison's
+Arnold stuffing
+Jiffy corn muffin mix|jiffy mix
+Marie Callender's cornbread
+Snoqualmie
+Umpqua
+Mayfield
+Prairie Farms
+Kemps
+Hiland
+Purity
+Sealtest
+Borden
+Pet ice cream
+Bassetts
+Brigham's
+Herrell's
+Steve's
+Tofutti
+Rice Dream
+Nada Moo
+Coolhaus
+McConnell's
+Salt & Straw
+Ample Hills
+Humphry Slocombe
+Choco Taco
+Eskimo Pie
+Push-Up
+Nestle Crunch bar
+Good Humor Strawberry Shortcake
+Chipwich
+Dove Bar
+Snickers ice cream bar
+Hershey's ice cream
+Carvel
+Baskin-Robbins pints
+Mochidoki
+Little Moons
+Wall's Viennetta|viennetta
+Carte d'Or
+Cornetto
+Solero
+Calippo
+Mini Milk
+Twister
+Fab
+Feast
+Nobbly Bobbly
+Rocket lolly
+Kelly's of Cornwall
+Mackie's
+Lunchables Uploaded

@@ -85,6 +85,44 @@ Crystalline solid|crystal|crystalline
 # ---- changes the list was missing
 Vitrification|glass transition|vitrify
 Regelation
+Supercooling|supercooled liquid
+Superheating|superheated
+Photonic matter
+Quantum spin liquid
+Spin glass
+Wigner crystal
+String net liquid
+Superglass
+Excitonium
+Polariton condensate
+Fermi gas
+Superionic water|superionic ice
+Metallic hydrogen
+Mesophase
+Nematic phase
+Smectic phase
+Plastic crystal
+Quasicrystal
+Paracrystal
+Devitrification
+Deliquescence
+Efflorescence
+Cavitation
+Flash boiling|flash evaporation
+Ebullition
+Phase transition|phase change
+Freeze drying|lyophilization
+Molten|molten state
+Nucleation
+Recrystallization
+Bose gas
+Cold plasma
+Dusty plasma
+Electron gas
+Fermi liquid
+Luttinger liquid
+Color glass condensate
+Color superconductor
 
 [drop]
 

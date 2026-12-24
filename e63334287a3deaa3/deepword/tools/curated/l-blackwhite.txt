@@ -183,6 +183,144 @@ ruffed lemur
 nuthatch
 
 [add]
+Pied crow
+Pied kingfisher
+Pied avocet
+White stork
+Black necked stork
+Wood stork
+Saddle billed stork
+Jabiru
+Red crowned crane
+Whooping crane
+Wattled crane
+Black necked swan
+Barnacle goose
+Muscovy duck
+Magpie duck
+Ancona duck
+White winged scoter
+Clarks grebe
+Laysan albatross
+Wandering albatross
+Black browed albatross
+Northern gannet
+Black winged kite
+White tailed kite
+Verreauxs eagle
+Downy woodpecker
+Hairy woodpecker
+Great spotted woodpecker
+Acorn woodpecker
+Ladder backed woodpecker
+Nuttalls woodpecker
+White headed woodpecker
+Black backed woodpecker
+Black billed magpie
+Yellow billed magpie
+Australian magpie
+Pied currawong
+Pied butcherbird
+Peewee
+White wagtail
+Pied wheatear
+Dovekie
+Ancient murrelet
+Great black backed gull
+Lesser black backed gull
+Arctic tern
+Common tern
+Black necked stilt
+Pied stilt
+Oriental pied hornbill
+African pied hornbill
+Trumpeter hornbill
+Black and white casqued hornbill
+Mountain chickadee
+Black capped chickadee
+Carolina chickadee
+White breasted nuthatch
+Pied oystercatcher
+Eurasian oystercatcher
+American oystercatcher
+Hooded plover
+Black headed ibis
+Australian white ibis
+Sacred ibis
+Black faced spoonbill
+American white pelican
+Australian pelican
+Imperial shag
+Collared flycatcher
+Striped skunk
+Hooded skunk
+European badger
+American badger
+Ratel
+Guereza|mantled guereza
+King colobus
+Malayan tapir
+Grevys zebra
+Plains zebra
+Mountain zebra
+Giant panda
+Tuxedo cat
+Cow cat
+Holstein Friesian
+White Park cattle
+Berkshire pig
+British Saddleback|saddleback pig
+Wessex Saddleback
+Essex pig
+Gloucestershire Old Spots
+Spotted pig
+Jacob sheep
+Suffolk sheep
+Scottish Blackface
+Dutch rabbit
+Himalayan rabbit
+Californian rabbit
+Blanc de Hotot
+Dwarf Hotot
+Hooded rat
+Piebald horse
+Paint horse
+Tobiano
+Barred Plymouth Rock|barred rock
+Silver Laced Wyandotte
+Silver Sebright
+Ancona chicken
+Light Sussex
+Light Brahma
+Silver Spangled Hamburg
+Lakenvelder chicken
+Siberian husky
+Harlequin Great Dane
+English springer spaniel
+Bordoodle
+Pomsky
+English pointer
+Black ocellaris clownfish
+Humbug damselfish
+Three stripe damselfish
+Speckled kingsnake
+Argentine black and white tegu
+Yellow lipped sea krait
+Black and white ruffed lemur
+Black and white colobus
+Killer whale
+Zebra nerite snail
+Shiro utsuri
+Kumonryu
+Matsukawabake
+Magpie shrike
+Pied heron
+Pied shag
+Bonapartes gull
+Fairy tern
+Sooty tern
+Asian pied starling
+Black and white bulbul
 Burchell's zebra
 Grant's zebra
 Chapman's zebra

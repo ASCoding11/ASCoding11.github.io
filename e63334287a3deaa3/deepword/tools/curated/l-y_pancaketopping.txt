@@ -37,3 +37,488 @@ lingonberry jam
 birch syrup
 golden syrup
 creme fraiche
+
+[add]
+Aunt Jemima|pearl milling company
+Log Cabin syrup
+Mrs. Butterworth's
+Hungry Jack syrup
+Vermont maple syrup
+Butter pecan syrup
+Blackberry syrup
+Raspberry syrup
+Boysenberry syrup
+Cherry syrup
+Peach syrup
+Banana syrup
+Coconut syrup
+Hazelnut syrup
+Vanilla syrup
+Cinnamon syrup
+Buttermilk syrup
+Brown sugar syrup
+Butterscotch syrup
+Pecan syrup
+Pumpkin spice syrup
+Gingerbread syrup
+Lavender syrup
+Corn syrup|karo syrup
+Maple cream
+Maple butter
+Maple sugar
+Maple flakes
+Monk fruit syrup
+Sugar-free syrup
+Mango syrup
+Guava syrup
+Passion fruit syrup
+Treacle|black treacle
+Manuka honey
+Clover honey
+Orange blossom honey
+Buckwheat honey
+Wildflower honey
+Hot honey
+Honeycomb
+Creamed honey
+Cinnamon honey
+Sunflower seed butter
+Brigadeiro
+Salted butter
+Cinnamon butter
+Strawberry butter
+Brown butter
+Ghee
+Clotted cream
+Double cream
+Heavy cream
+Creme anglaise
+Salted caramel
+Butterscotch sauce
+Rum sauce
+Bourbon sauce
+Lemon sauce
+Orange sauce|suzette sauce
+Raspberry coulis
+Strawberry sauce
+Cherry pie filling
+Blueberry pie filling
+Peach pie filling
+Fried apples
+Caramelized apples
+Caramelized bananas
+Grilled pineapple
+Roasted peaches
+Poached pears
+Fruit salad
+Fruit cocktail
+Canned peaches
+Mixed berries
+Frozen berries
+Cranberry sauce
+Lemon zest
+Orange zest
+Lime
+Vanilla yogurt
+Skyr
+Quark
+Labneh
+Reddi-wip
+Meringue
+Buttercream
+Glaze
+Mousse
+Chocolate ice cream
+Strawberry ice cream
+Frozen yogurt
+Soft serve
+White sugar|granulated sugar
+Turbinado sugar|raw sugar
+Demerara sugar
+Coconut sugar
+Pearl sugar
+Coarse sugar
+Colored sugar
+Stevia
+Butterfinger
+Heath bar
+Rolo
+Milky Way
+Crunch bar
+Hershey's Kisses
+Andes mints
+Peppermint
+Lucky Charms marshmallows
+Froot Loops
+Cocoa Puffs
+Frosted Flakes
+Cookie crumbs
+Nonpareils
+Gold leaf
+Candied ginger
+Candied orange peel
+Candied cherries
+Dried cranberries
+Dried apricots
+Dried mango
+Praline
+Peanut brittle
+Crushed nuts
+Muesli
+Oats
+Wheat germ
+Bee pollen
+Scrambled eggs
+Poached egg
+Hollandaise
+Lox
+Cheddar
+Swiss cheese
+Gruyere
+Brie
+Goat cheese
+Feta
+Blue cheese
+Parmesan
+Mozzarella
+Sausage gravy
+Chicken gravy
+Maple bacon
+Turkey bacon
+Canadian bacon
+Pork belly
+Prosciutto
+Chorizo
+Hash browns
+Spinach
+Mushrooms
+Tomatoes
+Onions
+Scallions
+Jalapenos
+Salsa
+Guacamole
+Beans
+Brisket
+Sriracha
+Chili crisp
+Kimchi
+Soy sauce
+Dipping sauce
+Okonomiyaki sauce
+Japanese mayo
+Bonito flakes
+Aonori
+Pickled ginger
+Appelstroop|apple syrup
+Stroop
+Smetana
+Red caviar
+Herring
+Tvorog
+Hoisin sauce
+Peking duck
+Cucumber
+Chocolate sprinkles|hagelslag
+Boba pearls
+Black sesame paste
+Pandan custard
+Taro paste
+Sweet potato
+Halva
+Tahini
+Pomegranate molasses
+Cardamom
+Nutmeg
+Pumpkin spice
+Ginger
+Coffee syrup
+Smucker's
+Hershey's syrup
+Bonne Maman
+Welch's grape jelly
+Jif
+Skippy
+Apple jelly
+Mint jelly
+Red currant jelly
+Quince jelly
+Guava jelly
+Orange marmalade
+Lemon marmalade
+Lime marmalade
+Grapefruit marmalade
+Fig preserves
+Pear butter
+Peach butter
+Plum butter
+Cranberry butter
+Fruit butter
+Chocolate hazelnut spread
+White chocolate spread
+Pistachio spread
+Caramel spread
+Chocolate fudge sauce
+Hot chocolate sauce
+Mint chocolate chips
+Butterscotch chips
+Dark chocolate chips
+Milk chocolate chips
+Semi-sweet chocolate chips
+Chocolate curls
+Grated chocolate
+Chocolate drizzle
+Mini chocolate chips
+Chocolate pearls
+Cocoa nibs
+Peanut butter sauce
+Banana slices
+Sliced strawberries
+Fresh berries
+Blueberry sauce
+Cherry sauce
+Apple slices
+Pear slices
+Peach slices
+Orange slices
+Lemon wedges
+Pineapple chunks
+Mango slices
+Kiwi slices
+Pomegranate seeds
+Coconut cream
+Coconut whipped cream
+Cashew cream
+Milk
+Condensed milk drizzle
+Cream
+Sour cherries
+Black cherries
+Amarena cherries
+Morello cherries
+Cherries jubilee
+Strawberries Romanoff
+Peaches and cream
+Strawberries and cream
+Bananas and cream
+Berries and cream
+Lemon ricotta
+Whipped ricotta
+Whipped butter
+Whipped honey
+Whipped maple butter
+Whipped mascarpone
+Tiramisu cream
+Cannoli cream
+Cheesecake filling
+Key lime curd
+Raspberry curd
+Mango curd
+Blueberry curd
+Pastry cream
+Boston cream
+Bavarian cream
+Chantilly cream
+Diplomat cream
+Lemon cream
+Vanilla bean
+Vanilla extract
+Almond extract
+Maple extract
+Rose water
+Orange blossom water
+Matcha cream
+Black sesame
+Kinako
+Mitarashi sauce
+Anko
+Shiratama
+Azuki beans
+Sweet corn
+Cheese sauce
+Nacho cheese
+Pimento cheese
+Hummus
+Pesto
+Tzatziki
+Yogurt sauce
+Chicken and gravy
+Chicken tenders
+Chicken nuggets
+Ham steak
+Corned beef hash
+Spam
+Shrimp
+Crab
+Lobster
+Pancetta
+Smoked trout
+Avocado slices
+Tomato slices
+Arugula
+Microgreens
+Sprouts
+Pickles
+Pickled onions
+Capers
+Dill
+Parsley
+Basil
+Mint
+Black pepper
+Chili flakes
+Everything bagel seasoning
+Furikake
+Fried plantains
+Rambutan
+Longan
+Mangosteen
+Soursop
+Feijoa
+Loquat
+Yuzu
+Calamansi
+Lemon
+Pomelo
+Tangelo
+Cloudberries
+Salmonberries
+Thimbleberries
+Dewberries
+Loganberries
+Tayberries
+Wineberries
+Black raspberries
+Golden raspberries
+Saskatoon berries
+Sea buckthorn
+Haskap berries
+Red currants
+White currants
+Blackcurrants
+Aronia berries
+Bilberries
+Wild blueberries
+Lilikoi syrup
+Macadamia nut syrup
+Ube syrup
+Pandan syrup
+Gula melaka
+Kuromitsu
+Jaggery
+Piloncillo syrup
+Hickory syrup
+Walnut syrup
+Strawberry topping
+Pineapple topping
+Marshmallow topping
+Magic shell
+Banana pudding
+Crumble topping
+Cobbler
+Funfetti
+Cake batter frosting
+Cotton candy
+Trix
+Corn flakes
+Cocoa Krispies
+Golden Grahams
+Honey Nut Cheerios
+Granola clusters
+Caramel popcorn
+Whoppers
+Malted milk balls
+Maltesers
+Crunchie
+Toblerone
+Ferrero Rocher
+Kinder Bueno
+Digestive biscuits
+Gingersnaps
+Shortbread crumbs
+Nilla wafers
+Chocolate frosting
+Vanilla frosting
+Strawberry frosting
+Lemon glaze
+Maple glaze
+Cinnamon roll icing
+Chicken fried steak
+Eggs Benedict
+Bacon bits
+Ham and cheese
+Sausage patties
+Sausage links
+Black pudding
+Baked beans
+Grilled tomatoes
+Crushed peanuts and sugar
+Creamed corn
+Ovomaltine
+Milo
+Ovaltine
+Nesquik powder
+Hot cocoa mix
+Horlicks
+Brown sugar boba
+Varenye
+Grand Marnier
+Salted butter caramel
+Plum compote
+Apricot compote
+Cherry compote
+Strawberry compote
+Raspberry compote
+Peach compote
+Pear compote
+Mixed berry compote
+Fig compote
+Tvarog|curd cheese
+Ground walnuts
+Brunost|brown cheese
+Jam and cream
+Peanut butter and syrup
+Maple taffy
+Passionfruit pulp
+Hokey pokey ice cream
+Rabri
+Latik
+Peanut butter and condensed milk
+Bacon and maple syrup
+Butter and syrup
+Butter and sugar
+Strawberries and whipped cream
+Banana and Nutella
+Banana and peanut butter
+Apple and cinnamon
+Blueberries and lemon
+Chocolate and banana
+Lemon curd and blueberries
+Cinnamon apples
+Pumpkin puree
+Pumpkin pie filling
+Sweet potato butter
+Pecan pie filling
+Key lime pie filling
+Lemon pie filling
+Chocolate pudding
+Vanilla pudding
+Banana cream
+Coconut cream pie filling
+Rice pudding
+Tapioca pudding
+Jell-O
+Whipped cream cheese
+Strawberry cream cheese
+Honey walnut cream cheese
+Cinnamon cream cheese
+Cherry cheesecake topping
+Blueberry cheesecake topping
+Strawberry cheesecake topping
+Red velvet crumbs
+Cookie dough bites
+Brownie chunks
+Cake crumbs
+Donut pieces
+Churro bits
+Waffle cone pieces

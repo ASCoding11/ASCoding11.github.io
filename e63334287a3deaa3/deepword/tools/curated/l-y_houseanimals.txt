@@ -45,3 +45,730 @@ Weevil
 Brown recluse
 Clothes moth
 Pseudoscorpion
+
+[add]
+House mouse
+Field mouse
+White footed mouse
+Wood mouse
+Yellow necked mouse
+Harvest mouse
+Norway rat|brown rat
+Roof rat
+Pack rat|woodrat
+Cotton rat
+Rice rat
+Polynesian rat
+Bandicoot rat
+Gerbil
+Guinea pig
+Ferret
+Mink
+Pine marten
+Stone marten
+Fisher
+Groundhog|woodchuck
+Gray squirrel|grey squirrel
+Red squirrel
+Fox squirrel
+Southern flying squirrel
+Northern flying squirrel
+Edible dormouse|fat dormouse
+Hazel dormouse
+Garden dormouse
+Pocket gopher
+Mole
+Armadillo
+Porcupine
+Beaver
+Muskrat
+Coyote
+Black bear
+Raccoon dog
+Badger
+Civet
+Palm civet
+Genet
+Mongoose
+Possum
+Brushtail possum
+Ringtail possum
+Sugar glider
+Quoll
+Bandicoot
+Rhesus macaque
+Macaque
+Langur
+Baboon
+Vervet monkey
+Goat
+Chicken
+Rooster
+Big brown bat
+Little brown bat
+Brazilian free tailed bat|mexican free tailed bat
+Pallid bat
+Evening bat
+Pipistrelle
+Common pipistrelle
+Soprano pipistrelle
+Serotine bat
+Brown long eared bat
+Natterer's bat|natterers bat
+Daubenton's bat|daubentons bat
+Fruit bat
+Flying fox
+Vampire bat
+Horseshoe bat
+Barn owl
+Screech owl
+Eastern screech owl
+Little owl
+Tawny owl
+Kestrel
+Chimney swift
+House martin
+Barn swallow
+House finch
+Wren
+House wren
+Carolina wren
+Robin
+American robin
+European robin
+Blue tit
+Great tit
+Chickadee
+Nuthatch
+Blackbird
+Grackle
+Cowbird
+Jackdaw
+Magpie
+Raven
+Seagull|gull
+Herring gull
+Rock dove
+Mourning dove
+Collared dove
+Feral pigeon
+Parakeet
+Ring necked parakeet
+Monk parakeet
+Myna
+Bulbul
+Sunbird
+Hummingbird
+Blue jay
+Cardinal
+Goldfinch
+Chimney sweep bird
+Bluebird
+Flicker
+Northern flicker
+Downy woodpecker
+Red headed woodpecker
+Pileated woodpecker
+Hawk
+Wild turkey
+Goose
+Gecko
+Tokay gecko
+Leopard gecko
+Brown anole
+Green anole
+Fence lizard
+Western fence lizard
+Alligator lizard
+Wall lizard
+Common wall lizard
+Monitor lizard
+Iguana
+Green iguana
+Blue tongued skink
+Five lined skink
+Glass lizard
+Slow worm
+Chameleon
+Brown snake
+Black rat snake
+Corn snake
+King snake
+Milk snake
+Racer
+Black racer
+Ribbon snake
+Water snake
+Rattlesnake
+Copperhead
+Cottonmouth|water moccasin
+Coral snake
+Python
+Burmese python
+Carpet python
+Brown tree snake
+Eastern brown snake
+Tiger snake
+Red bellied black snake
+Cobra
+Krait
+Rat snake asian
+Wolf snake
+Blind snake|flowerpot snake
+Ringneck snake
+Grass snake
+Smooth snake
+Adder
+Viper
+Bullfrog
+Cane toad
+Spring peeper
+Gray tree frog
+Green tree frog
+Cuban tree frog
+Coqui
+Newt
+Red eft
+Spotted salamander
+Lungless salamander
+Turtle
+Box turtle
+Tortoise
+Alligator
+Hobo spider
+Yellow sac spider
+Sac spider
+Brown widow
+Red widow
+False black widow
+Noble false widow
+Redback spider
+Huntsman spider
+Funnel web spider
+Sydney funnel web
+Mouse spider
+White tailed spider
+Daddy long legs harvestman|harvestman
+Orb weaver
+Garden spider
+Cross spider
+Barn spider
+Spitting spider
+Zebra spider
+Bold jumping spider
+Grass spider
+Funnel weaver
+Domestic house spider|barn funnel weaver spider
+Common house spider|american house spider
+Cobweb spider
+Comb footed spider
+Crab spider
+Woodlouse spider
+Tube web spider
+Lace weaver
+Fishing spider
+Dock spider
+Brazilian wandering spider
+Banana spider
+Vinegaroon|whip scorpion
+Bark scorpion
+Arizona bark scorpion
+Striped scorpion
+House centipede
+Stone centipede
+Giant centipede
+Soil centipede
+Garden millipede
+Greenhouse millipede
+Woodlouse|wood louse
+Sow bug
+Roly poly
+Springtail
+Clover mite
+Spider mite
+Chigger
+Scabies mite
+Rat mite
+Mold mite
+Grain mite
+Cheese mite
+Itch mite
+Deer tick
+Blacklegged tick
+Dog tick
+American dog tick
+Brown dog tick
+Lone star tick
+Soft tick
+Bat bug
+Swallow bug
+Body louse
+Bird louse
+Cat flea
+Dog flea
+Rat flea
+Sand flea
+Chigoe flea
+Bird flea
+Mole cricket
+House cricket
+Field cricket
+Cave cricket
+Spider cricket
+Jerusalem cricket|potato bug
+Bush cricket
+Tree cricket
+Locust
+Cockroach nymph
+Smoky brown roach
+Asian cockroach
+Turkestan cockroach
+Surinam cockroach
+Florida woods cockroach
+Wood cockroach
+Pennsylvania wood cockroach
+Harlequin cockroach
+Madagascar hissing cockroach
+Water bug
+Giant water bug
+Housefly|house fly
+Blow fly|blowfly
+Bluebottle
+Greenbottle
+Flesh fly
+Horse fly
+Deer fly
+Black fly
+Sand fly
+Moth fly
+Phorid fly
+Humpbacked fly
+Vinegar fly
+Fungus gnat
+Sewer fly
+Filter fly
+Bottle fly
+Face fly
+Attic fly
+Midge
+Biting midge|no see um
+Mayfly
+Caddisfly
+Stonefly
+Lanternfly|spotted lanternfly
+Tiger mosquito|asian tiger mosquito
+Aedes mosquito
+Anopheles mosquito
+Culex mosquito
+Yellow fever mosquito
+Mosquito hawk
+Honeybee|honey bee
+Bumblebee
+Mason bee
+Leafcutter bee
+Sweat bee
+Africanized bee|killer bee
+Yellow jacket|yellowjacket
+Paper wasp
+Mud dauber
+Bald faced hornet
+European hornet
+Asian hornet
+Murder hornet|asian giant hornet
+Cicada killer
+Velvet ant
+Ichneumon wasp
+Sawfly
+Black ant
+Red ant
+Argentine ant
+Pavement ant
+Thief ant
+Ghost ant
+Crazy ant
+Rasberry crazy ant|tawny crazy ant
+Little black ant
+Acrobat ant
+Big headed ant
+Army ant
+Flying ant
+Winged ant
+Field ant
+Moisture ant
+Citronella ant
+Pyramid ant
+Rover ant
+White footed ant
+Odorous ant
+Subterranean termite
+Drywood termite
+Dampwood termite
+Flying termite
+Termite swarmer
+Indian meal moth|indianmeal moth
+Grain moth
+Angoumois grain moth
+Webbing clothes moth
+Casemaking clothes moth
+Brown house moth
+Wax moth
+Spongy moth
+Tent caterpillar
+Miller moth
+Army cutworm moth
+Luna moth
+Sphinx moth
+Codling moth
+Tiger moth
+Woolly bear
+Caterpillar
+Silkworm
+Inchworm
+Larder beetle
+Hide beetle
+Drugstore beetle
+Cigarette beetle
+Sawtoothed grain beetle
+Merchant grain beetle
+Granary weevil
+Bean weevil
+Pea weevil
+Cowpea weevil
+Black vine weevil
+Acorn weevil
+Elm leaf beetle
+Western conifer seed bug
+Brown marmorated stink bug
+Squash bug
+Assassin bug
+Wheel bug
+Masked hunter
+Ambush bug
+Plant bug
+Lace bug
+Chinch bug
+Seed bug
+Milkweed bug
+Red bug
+Firebug
+Shield bug
+Kudzu bug
+Lady beetle
+Seven spot ladybird
+Harlequin ladybird
+Ground beetle
+Click beetle
+Rove beetle
+Stag beetle
+Japanese beetle
+Cockchafer|may bug
+Longhorn beetle
+House longhorn beetle
+Asian longhorned beetle
+Bark beetle
+Ambrosia beetle
+Lyctus beetle
+Anobium beetle
+Wood boring beetle
+Emerald ash borer
+Carpenter worm
+Blister beetle
+Soldier beetle
+Leafhopper
+Planthopper
+Aphid
+Whitefly
+Mealybug
+Scale insect
+Thrips
+Psocid
+Bark louse
+Praying mantis
+Walking stick|stick insect
+Green lacewing
+Leech
+Earthworm
+Flatworm
+Hammerhead worm|hammerhead flatworm
+Land planarian
+Garden slug
+Leopard slug
+Banana slug
+Garden snail
+Giant african snail
+Maggot
+Grub
+Wireworm
+Mealy moth
+Cutworm
+Armyworm
+Bagworm
+Hornworm
+Tomato hornworm
+Woolly aphid
+Eastern gray squirrel
+American red squirrel
+Douglas squirrel
+Ground squirrel
+Thirteen lined ground squirrel
+Rock squirrel
+Eastern chipmunk
+Least chipmunk
+Meadow vole
+Bank vole
+Field vole
+Pine vole
+Short tailed shrew
+Northern short tailed shrew
+Common shrew
+Pygmy shrew
+House shrew
+Musk shrew
+Water shrew
+Eastern mole
+Star nosed mole
+Virginia opossum
+Striped skunk
+Spotted skunk
+Red fox
+Gray fox
+Arctic fox
+Urban fox
+Common raccoon
+Ringtail|ringtail cat
+Coati
+Kinkajou
+Eurasian tree sparrow
+European starling
+Common starling
+Common swift
+Eurasian wren
+Phoebe
+Eastern phoebe
+Say's phoebe|says phoebe
+Purple martin
+Cliff swallow
+Great horned owl
+Long eared owl
+Chimney swallow
+Common myna bird
+Indian myna
+House crow
+Jungle crow
+Rose ringed parakeet
+Moorish gecko
+Common house lizard
+Garden lizard
+Oriental garden lizard
+Skink lizard
+Common skink
+Copper skink
+Garden skink
+Water dragon
+Bearded dragon
+Eastern water dragon
+Rough green snake
+Eastern garter snake
+Common garter snake
+Dekay's brown snake|dekays brown snake
+Northern water snake
+Gopher snake
+Bull snake
+Hognose snake
+Indian cobra
+Spectacled cobra
+Common krait
+Russell's viper|russells viper
+Checkered keelback
+Buff striped keelback
+Common wolf snake
+Indian rat snake
+Mozambique spitting cobra
+Puff adder
+Boomslang
+Black mamba
+Common tree snake
+Green tree snake
+Diamond python
+Children's python|childrens python
+Eastern tiger snake
+Red belly black snake
+Golden orb weaver
+Stealthy ground spider
+Parson spider
+Ground spider
+Running crab spider
+Long jawed orb weaver
+Spotted orb weaver
+Black and yellow garden spider
+Furrow spider
+Missing sector orb weaver
+Cave spider
+Tegenaria
+Giant cellar spider
+Six eyed spider
+Brown huntsman
+Banded huntsman
+Tropical huntsman
+Hackled orb weaver
+Ogre faced spider
+Feather legged spider
+Recluse spider
+Mediterranean recluse
+Chilean recluse
+Desert recluse
+Black lace weaver
+Cupboard spider
+Window spider
+Red house spider
+Fern spider
+Garden orb weaver
+European house scorpion
+Yellow scorpion
+Black scorpion
+Asian forest scorpion
+Thai giant centipede
+Bark centipede
+Flat backed millipede
+Yellow spotted millipede
+Black millipede
+Portuguese millipede
+Blaniulus millipede
+Oniscus woodlouse
+Common rough woodlouse
+Pill woodlouse
+Striped woodlouse
+Common striped woodlouse
+Amphipod|lawn shrimp
+Land hopper
+Asian lady bug
+Seven spotted lady beetle
+Two spotted ladybird
+Spotted cucumber beetle
+Rose chafer
+Masked chafer
+Grapevine beetle
+Bess beetle
+Eyed click beetle
+Tiger beetle
+Bombardier beetle
+Carrion beetle
+Burying beetle
+Darkling beetle
+Black beetle
+Water beetle
+Lightning bug
+Bloodsucking conenose
+Bird bug
+Poultry mite
+Northern fowl mite
+Red poultry mite
+Ear mite
+Demodex mite
+Straw itch mite
+Oak leaf gall mite
+Bird tick
+Pigeon tick
+Rat tick
+Castor bean tick
+Sheep tick
+Wood tick
+Rocky mountain wood tick
+Hard tick
+Cat louse
+Dog louse
+Hair louse
+Sticktight flea
+Oriental rat flea
+Northern rat flea
+Common earwig
+European earwig
+Ring legged earwig
+Striped earwig
+Maritime earwig
+Shore earwig
+Gray silverfish
+Ghost silverfish
+Dust louse
+Paper louse
+Flower thrips
+Fungus fly
+Dark winged fungus gnat
+Shore fly
+Soldier fly
+Black soldier fly
+Hover fly
+Bee fly
+Robber fly
+Crane fly larva
+Leatherjacket
+March fly
+Marsh fly
+Little house fly
+Latrine fly
+Bush fly
+Stable fly biting
+Cheese skipper
+Coffin fly
+Scuttle fly
+Small fruit fly
+Large fruit fly
+Pomace fly
+Tiger moth caterpillar
+Winter gnat
+Wood gnat
+Lovebug|love bug
+Box elder beetle
+Hackberry psyllid
+Psyllid
+Leaf cutting bee
+Wool carder bee
+Hairy footed flower bee
+Red mason bee
+Tree bumblebee
+Buff tailed bumblebee
+Western honey bee
+Stingless bee
+Valley carpenter bee
+Bald faced wasp
+German wasp
+Common wasp
+Median wasp
+Tree wasp
+Red wasp
+Guinea wasp
+Potter wasp
+Pipe organ mud dauber
+Blue mud dauber
+Organ pipe wasp
+Spider wasp
+Cuckoo wasp
+Gall wasp
+Parasitic wasp
+Southern fire ant
+Red imported fire ant
+Little fire ant
+Electric ant
+Tropical fire ant
+Black garden ant
+Common black ant
+Yellow meadow ant
+Red wood ant
+Wood ant
+Black carpenter ant
+Florida carpenter ant
+Banded sugar ant
+Coastal brown ant
+Singapore ant
+Longhorn crazy ant
+Cornfield ant
+Larger yellow ant
+Pharaoh's ant
+Trap jaw ant
+Green ant
+Green headed ant
+Meat ant
+Jack jumper ant
+Bull ant
+White ant
+Weaver ant

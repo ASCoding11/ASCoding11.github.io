@@ -36,3 +36,233 @@ manakish
 lefse
 flammkuchen
 piadina
+
+[add]
+Thepla
+Bhakri
+Rotli
+Puran poli
+Holige|obbattu
+Thalipeeth
+Kerala parotta|parotta
+Malabar parotta
+Amritsari kulcha
+Taftan
+Roghni naan
+Obi non|Uzbek non
+Tandyr nan
+Lepyoshka
+Matnakash
+Shotis puri
+Tonis puri
+Khachapuri
+Adjarian khachapuri
+Imeruli khachapuri
+Megruli khachapuri
+Lobiani
+Kubdari
+Lepinja
+Somun
+Sac ekmegi
+Tannour bread
+Taboon bread
+Kmaj
+Shrak
+Ruqaq
+Khameer
+Regag
+Kitcha
+Canjeero|anjero
+Sabaayad
+Feteer meshaltet
+Mlawi
+Batbout
+Khobz
+Rghaif
+Kesra
+Matlouh
+Mahjouba
+Tabouna
+Tigella|crescentina
+Pane guttiau
+Spianata
+Schiacciata
+Sardenaira
+Pissaladiere
+Fougasse
+Torta al testo
+Coca de recapte
+Dinnede
+Fladenbrot
+Langos
+Farl
+Potato farl
+Soda farl
+Lompe
+Flatbrod
+Knackebrod|knackebrot
+Laufabraud
+Torta de aceite
+Talo
+Bolo do caco
+Shaobing
+Laobing
+Baijimo
+Nang
+Shou zhua bing|hand grabbed pancake
+Chun bing|spring pancake
+Mandarin pancakes
+Peking duck pancakes
+Popiah
+Lumpia sariwa
+mutabak|murtabak
+Roti sardin
+Roti pisang
+Roti mariam
+Martabak telur
+Pathiri
+Ari pathiri
+Chilla|besan chilla
+Jolada rotti
+Komaj
+Chatamari
+Wo
+Baleada
+Cachapa
+Casabe|cassava bread
+Buss up shut
+Bake and shark
+Piki
+Tostada
+Taco
+Chimichanga
+Enchilada
+Flauta
+Fajita
+Mission burrito
+Breakfast burrito
+Kati roll|kathi roll
+Frankie
+Doner kebab
+Souvlaki
+Kebab roll
+Rice paper wrap
+Pajeon
+Greek wrap
+Club wrap
+BLT wrap
+Philly cheesesteak wrap
+Snack wrap
+McWrap
+Boxmaster
+Chalupa
+Gordita Crunch
+Quesarito
+Bacon pizza
+Pineapple pizza
+Anchovy pizza
+Spinach pizza
+Spinach and feta pizza
+Chicken alfredo pizza
+Alfredo pizza
+Mac and cheese pizza
+Philly cheesesteak pizza
+Cheeseburger pizza
+Bacon cheeseburger pizza
+Chicken bacon ranch pizza
+Pepperoni and mushroom pizza
+Sausage and peppers pizza
+Meatball pizza
+Prosciutto pizza
+Arugula pizza
+Fig and prosciutto pizza
+Burrata pizza
+Truffle pizza
+Pear and gorgonzola pizza
+Goat cheese pizza
+Mediterranean pizza
+Shrimp pizza
+Smoked salmon pizza
+Tuna pizza
+Chicken tikka pizza
+Tandoori chicken pizza
+Paneer pizza
+Butter chicken pizza
+Hot honey pizza
+Vodka pizza|vodka sauce pizza
+Upside down pizza
+Tomato pie
+Trenton tomato pie
+Utica tomato pie
+Pizza strips|Rhode Island pizza strips
+Old Forge pizza
+Colorado style pizza|mountain pie
+Tavern style pizza|Chicago tavern style pizza
+Cracker crust pizza
+Thick crust pizza
+Hand tossed pizza
+Brooklyn style pizza
+Personal pan pizza
+Square pizza
+Brick oven pizza
+Grilled pizza
+Panzerotti
+English muffin pizza
+Naan pizza
+Pita pizza
+Tortilla pizza
+Bagel bites
+Lunchables pizza
+Party pizza
+School pizza|rectangle pizza
+S'mores pizza
+Nutella pizza
+Apple pie pizza
+Pizza carbonara
+Pizza bismarck
+Pizza frutti di mare
+Pizza pescatora
+Pizza vongole
+Pizza parmigiana
+Pizza salami
+Pizza bolognese
+Pizza gyros
+Doner pizza
+Banana pizza
+Banana curry pizza
+Mayonnaise pizza
+Bulgogi pizza
+Sweet potato pizza
+Corn pizza
+Pizza al padellino
+Pizza al tegamino
+Pizza a ruota di carro
+Scacciata
+Sfincione
+Pizzetta|pizzette
+Mini pizza
+Pizza bites
+Garlic bread pizza
+Pizzadilla|pizza quesadilla
+Fathead pizza
+Vegan pizza
+pane carasau|carta di musica
+Piadina romagnola
+Crescione
+Cassone
+Chicken pizza
+Onion pizza
+Olive pizza
+Jalapeno pizza
+Ham pizza
+Ham and mushroom pizza
+Chorizo pizza
+Steak pizza
+Lamb pizza
+Duck pizza
+Eggplant pizza
+Zucchini pizza
+Artichoke pizza
+Broccoli pizza
+Pesto chicken pizza
+Caprese pizza

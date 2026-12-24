@@ -44,3 +44,599 @@ white hot
 choripan
 glizzy
 michigan
+
+[add]
+Rhode Island hot wiener|hot wiener|NY system wiener
+Fenway frank
+Detroit coney
+Flint coney
+Jackson coney
+Cincinnati cheese coney|cheese coney
+Texas tommy
+Philadelphia combo
+Jersey ripper|ripper
+Newark Italian hot dog|Italian hot dog
+Garbage plate
+Steamie
+Street meat
+Reuben dog
+Pastrami dog
+Dragged through the garden
+Depression dog
+Mother in law
+Pickle dog
+Sauerkraut dog
+Mustard dog
+Relish dog
+Onion dog
+Jalapeno dog
+Avocado dog
+Hawaiian dog|pineapple dog
+Teriyaki dog
+Wasabi dog
+Breakfast dog
+Waffle dog
+Elote dog
+Buffalo chicken dog
+Chili mac dog
+Frito pie dog
+Cheese stuffed hot dog
+Hot dog on a stick
+Hot dog casserole
+Little smokies|lil smokies|cocktail wieners
+Cocktail sausages
+Sausage on a stick
+Sausage skewers
+Sausage pizza
+Biscuits and sausage gravy|sausage gravy
+Sausage egg McMuffin|sausage mcmuffin
+Sausage biscuit
+Sausage and onions
+Klobasnek|klobasnik
+Sausage casserole
+Cassoulet
+Jambalaya
+Gumbo
+Choucroute garnie
+Sausage and lentils
+Sausage pasta
+Filipino spaghetti
+Ristet hotdog
+Fransk hotdog
+Pylsa|pylsur
+Grillkorv
+Korv med brod
+Makkara|grillimakkara
+Lenkki
+Weisswurst
+Knackwurst|knockwurst
+Kasekrainer
+Burenwurst
+Bosna
+Frankfurter wurstchen
+Parowki
+Sosiska v teste
+Mozzarella corn dog
+Half and half corn dog
+American dog
+Pancho|superpancho
+Completo dinamico
+Shuco
+Perro caliente colombiano
+Perro caliente venezolano
+Hot dog prensado|prensado
+Jochos|dogos
+Boerewors roll
+Boerewors
+Russian sausage
+Cheerio sausages
+Lap cheong
+Lap cheong bao
+Hot dog bun
+Chinese sausage fried rice
+Taiwanese sausage
+Big sausage wrap small sausage
+Sai ua
+Sai krok
+Longganisa
+Longsilog
+Hotsilog
+Sotteok sotteok
+Budae jjigae|army stew
+Merguez
+Merguez frites
+Sucuk|sujuk
+Chorizo
+Chorizo taco
+Choriqueso
+Chistorra
+Butifarra
+Morcilla
+Linguica
+Chourico
+Francesinha
+Boudin
+Boudin balls
+Boudin blanc
+Boudin noir
+Cervelat
+Saucisson
+Toulouse sausage
+Cumberland sausage
+Lincolnshire sausage
+Glamorgan sausage
+Black pudding
+Luganega
+Cotechino
+Zampone
+Nduja
+Cevapi
+Kranjska klobasa
+Debrecener
+Kolbasz
+Lukanka
+Mici|mititei
+Loukaniko
+Beer brats
+Wisconsin brat
+Smoked sausage
+Jalapeno cheddar sausage
+Italian beef combo
+Roasted on a stick
+Air fried
+Pan fried
+Broiled
+Smoked
+Baked
+Butterflied
+Griddled
+Roller grill hot dog
+Gas station hot dog
+Dirty water dog|street cart hot dog
+In a tortilla
+Pretzel bun
+In a pita
+Lettuce wrap
+Bunless
+Sausage and eggs
+Sausage hash
+Sausage patties
+Pancakes and sausage on a stick
+Sausage stuffing
+Hofmann
+Zweigles
+Boars Head
+Dietz and Watson
+Bar S
+Armour
+Bryan
+Eckrich
+Johnsonville
+Hillshire Farm
+Applegate
+Sahlens
+Kayem
+Hummel
+Usingers
+Koegels
+Dearborn
+Feltmans
+Pinks
+Papaya King
+Crif Dogs
+Superdawg
+Wiener Circle
+Hot Dougs
+Bens Chili Bowl
+Varsity
+Wienerschnitzel
+IKEA hot dog
+Dog Haus
+Skyline Chili
+Gold Star
+Lafayette Coney Island
+American Coney Island
+Tony Packos
+Olneyville NY System
+Flos
+Farmer John
+Lightlife Smart Dogs
+Field Roast
+Tofurky
+Morningstar
+Impossible bratwurst
+Landjager
+Mettwurst
+Teewurst
+Liverwurst|leberwurst
+Blutwurst
+Bierwurst
+Jagdwurst
+Fleischwurst
+Gelbwurst
+Krakauer
+Klobasa
+Morcela
+Alheira
+Farinheira
+Salpicao
+Botillo
+Sobrasada
+Fuet
+Salchichon
+Txistorra
+Andouillette
+Saucisse de Toulouse
+Saucisse de Morteau
+Saucisse de Montbeliard
+Diots
+Oxford sausage
+Pork and leek sausage
+Pork and apple sausage
+Beef sausage
+Lamb sausage
+Venison sausage
+Wild boar sausage
+Chipolata
+White pudding
+Hogs pudding
+Kishka
+Krakowska
+Mysliwska
+Wiejska
+Podwawelska
+Slaska
+Sosiski
+Kolbasa
+Doktorskaya
+Sardelki
+Kupaty
+Kovbasa
+Sheftalia
+Sudzhuk
+Falukorv
+Isterband
+Prinskorv
+Medisterpolse
+Wienerpolse
+Grillpolse
+Morrpolse
+Farepolse
+Blodpolse
+Vedarai
+Mortadella
+Salame|salami
+Soppressata
+Cacciatore
+Finocchiona
+Salamella
+Mazzafegati
+Lucanica
+Cervellata
+Bondiola
+Droewors
+Naem
+Cha lua
+Nem chua
+Arabiki sausage
+Fish sausage
+Makanek
+Naqaniq
+Mumbar
+Chorizo criollo
+Morcipan
+Salchicha
+Chaurice
+Breakfast sausage
+Country sausage
+Summer sausage
+Jimmy Dean sausage
+Bob Evans sausage
+Cajun sausage
+Alligator sausage
+Braunschweiger
+Bologna
+Fried bologna sandwich
+Pepperoni
+Slim Jim
+Snack sticks
+Sausage in a bun
+Sausage and mash
+Sausage stew
+Sausage risotto
+Zuppa Toscana
+Sausage and kale soup
+Sausage and beans
+Sausage and sauerkraut
+Sausage and potatoes
+Sheet pan sausage
+Sausage kebab
+Sausage fried rice
+Sausage stir fry
+Sausage omelette
+Sausage quiche
+Sausage frittata
+Full English breakfast
+Full Irish breakfast
+Ulster fry
+Full Scottish breakfast
+Sausage egg and cheese
+Chorizo con huevo|huevos con chorizo
+Queso fundido con chorizo
+Sausage balls
+Sausage stuffed mushrooms
+Sausage stuffed peppers
+Sausage lasagna
+Sausage calzone
+Sausage stromboli
+Sausage sub
+Sausage hoagie
+Brat burger
+Sausage gumbo
+Red beans and rice
+Feijoada
+Bigos
+Zurek
+Wurstsalat|sausage salad
+Erbsensuppe
+Linsensuppe
+Pea soup with sausage
+Grunkohl mit Pinkel|pinkel
+Bratwurst with sauerkraut
+Wurst mit Pommes
+Sausage in pastry
+Mini sausage rolls
+Sausage on toast
+Sausage wrap
+Sausage taco
+Sausage quesadilla
+Sausage pie
+Sausage bread
+Sausage braid
+Sausage crescent rolls
+Sausage and grits
+Low country boil|frogmore stew
+Seafood boil
+Kielbasa and cabbage
+Kielbasa and pierogies
+Haluski with kielbasa
+Sausage and polenta
+Sausage and white beans
+Sausage ragu
+Sausage gnocchi
+Orecchiette with sausage
+Sausage and broccoli rabe
+Snap dog
+Quarter pound hot dog
+Hatfield
+Thumanns
+Wellshire
+Teton Waters Ranch
+Niman Ranch
+Yves veggie dogs
+Aidells
+Bilinskis
+Al Fresco
+Premio
+Klements
+Abeles and Heymann
+Old Wisconsin
+Hormel
+Gwaltney
+Sheetz
+Wawa
+QuikTrip
+Circle K
+Dairy Queen
+A and W
+Weenie Beenie
+Teds Hot Dogs
+Spikes Junkyard Dogs
+Walters
+Jimmy Buffs
+Sausage pancake
+Hot dog stew
+Hot dog soup
+Hot dog fried rice
+Hot dog pasta
+Hot dog quesadilla
+Hot dog tacos
+Hot dog pizza
+Hot dog roll ups
+Crescent dogs
+Hot dog sliders
+Grilled cheese hot dog
+Hot dog kabobs
+Regensburger
+Frankfurter Rindswurst
+Bregenwurst
+Pfalzer
+Lyoner
+Stadtwurst
+Bauernwurst
+Schinkenwurst
+Wollwurst
+Sacherwurstel
+Waldviertler
+Klobasse
+Blunzen
+Saucisse aux choux
+Longeole
+Schublig
+Rookworst
+Frikandel
+Braadworst
+Bloedworst
+Gelderse rookworst
+Newmarket sausage
+Wiltshire sausage
+Polony
+Irish sausage
+Debreceni
+Gyulai kolbasz
+Csabai kolbasz
+Hurka
+Szafalade
+Parek v rohliku
+Jitrnice
+Jelito
+Spekacek
+Vurt
+Kabanosy
+Zywiecka
+Serdelki
+Carnati
+Caltabos
+Sangerete
+Babic
+Kulen
+Cesnjovke
+Karnache
+Sucuk ekmek
+Sucuklu yumurta
+Yershig
+Flaskkorv
+Varmlandskorv
+Skilandis
+Kindziukas
+Salamini
+Musetto
+Salsiccia piccante
+Morcilla de Burgos
+Chorizo de Pamplona
+Androlla
+Paio
+Cacholeira
+Saucisse de Strasbourg
+Saucisson a lail
+Cervelas
+Saucisse de Francfort
+Saucisson brioche
+Saucisse puree
+Moose sausage
+Chicken apple sausage
+Chicken sausage
+Turkey sausage
+Pork sausage
+Spicy Italian sausage
+Mexican chorizo
+Spanish chorizo
+Soyrizo
+Portuguese sausage
+Portuguese sausage and eggs
+Salchichas guisadas
+Salami frito
+Calabresa
+Calabresa acebolada
+Salchicha parrillera
+Longaniza chilena
+Chorizo santarrosano
+Morcilla rellena
+Butifarra soledena
+Salchicha huachana
+Vigan longganisa
+Lucban longganisa
+Pampanga longganisa
+Chorizo de Cebu
+Lap xuong
+Soondae
+Goan sausage
+Goan sausage pulao
+Yeun cheung|Chinese liver sausage
+Harbin red sausage
+Cantonese sausage
+Sichuan sausage
+Claypot rice with sausage
+Chinese sausage and egg
+Gala sausage roll
+Snag
+Kransky
+Cheese kransky
+Devon
+Fritz
+Kubasa|kubasa sausage
+Farmer sausage
+Sausage croissant
+Sausage pinwheels
+Sausage wontons
+Sausage cups
+Rotel sausage dip|sausage dip
+Sausage queso
+Baked ziti with sausage
+Sausage mac and cheese
+Sausage pot pie
+Sausage chili
+Sausage meatballs
+Mixed grill
+Charcuterie board
+Sausage platter
+Wurstplatte|German sausage platter
+Oktoberfest sausages
+Smoked sausage and rice
+Smoked sausage skillet
+Sausage and onion gravy
+Sausage and apples
+Sausage and sweet potatoes
+Sausage and peppers pasta
+Sausage soup
+Sausage tortellini soup
+Sausage and egg bake
+Breakfast casserole
+Sausage gravy and toast
+Sausage hand pie
+Sausage empanada
+Chorizo empanada
+Chorizo burrito
+Chorizo pizza
+Chorizo hash
+Chorizo potatoes
+Chorizo and clams
+Chorizo paella
+Chorizo rice
+Chorizo nachos
+Kielbasa skewers
+Kielbasa sandwich
+Kielbasa soup
+Bratwurst soup
+Bratwurst sandwich
+Brat on a pretzel bun
+Andouille gumbo
+Boudin kolache
+Boudin egg rolls
+Hot link sandwich
+Hot sausage sandwich
+Sausage hero
+Sausage parm
+Sausage stuffed shells
+Sausage and spinach pasta
+Sausage and mushroom pizza
+Sausage flatbread
+Sausage biscuit sandwich
+Sausage egg biscuit
+Sausage hashbrown casserole
+Sausage potato soup
+Sausage white bean soup
+Sausage lentil soup
+Sausage and cheese tray
+Sausage cheese balls
+Sausage scramble
+Sausage breakfast pizza
+Sausage and egg tacos
+Sausage kolache
+Sausage pizza rolls
+Sausage puffs
+Sausage in a blanket
+Sausage lettuce wraps
+Sausage stuffed zucchini
+Sausage stuffed squash
+Sausage cornbread
+Sausage dressing
+Sausage and rice casserole
+Bratwurst bites
+Hot dog bites
+Mini hot dogs
+Hot dog skewers
+Corn dog bites|corn dog nuggets
+Corn dog muffins
+Hot dog mummies
+Hot dog octopus

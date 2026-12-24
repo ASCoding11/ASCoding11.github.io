@@ -45,3 +45,278 @@ Salt Lake Screaming Eagles
 Oorang Indians
 Pottsville Maroons
 New Orleans Breakers
+
+
+[add]
+Paris Musketeers
+Madrid Bravos
+Arizona Rattlers
+Tampa Bay Storm
+Orlando Predators
+Chicago Rush
+Colorado Crush
+Dallas Desperados
+Georgia Force
+Grand Rapids Rampage
+Kansas City Brigade
+Los Angeles Avengers
+New Orleans VooDoo
+New York Dragons
+Utah Blaze
+Columbus Destroyers
+Austin Wranglers
+Las Vegas Gladiators
+Detroit Drive
+Iowa Barnstormers
+Cleveland Gladiators
+Spokane Shock
+Jacksonville Sharks
+Pittsburgh Power
+Baltimore Brigade
+Washington Valor
+Billings Outlaws
+Albany Firebirds
+Carolina Cobras
+Charlotte Rage
+Sacramento Attack
+Connecticut Coyotes
+Massachusetts Marauders
+Milwaukee Mustangs
+Memphis Pharaohs
+Minnesota Fighting Pike
+Texas Terror
+Houston Thunderbears
+Portland Forest Dragons
+Oklahoma Wranglers
+Buffalo Destroyers
+Indiana Firebirds
+Toronto Phantoms
+New Jersey Red Dogs
+Florida Bobcats
+Anaheim Piranhas
+St. Louis Stampede
+Bay Area Panthers
+Frisco Fighters
+Northern Arizona Wranglers
+Quad City Steamwheelers
+San Diego Strike Force
+Tucson Sugar Skulls
+Vegas Knight Hawks
+Duke City Gladiators
+Louisville Xtreme
+Fishers Freight
+Salina Liberty
+Sioux Falls Storm
+Cedar Rapids River Kings
+Tulsa Oilers
+Arizona Wranglers
+Arizona Outlaws
+Boston Breakers
+Chicago Blitz
+Denver Gold
+Oakland Invaders
+Pittsburgh Maulers
+Portland Breakers
+Washington Federals
+Baltimore Stars
+Birmingham Americans
+Birmingham Vulcans
+Chicago Fire
+Chicago Winds
+Detroit Wheels
+Florida Blazers
+The Hawaiians|hawaiians
+Houston Texans WFL|wfl houston texans
+Jacksonville Express
+Memphis Southmen
+New York Stars
+Philadelphia Bell
+Portland Storm
+Portland Thunder
+Shreveport Steamer
+San Antonio Wings
+Southern California Sun
+Charlotte Hornets WFL
+Atlanta Legends
+Birmingham Iron
+Memphis Express
+Orlando Apollos
+Salt Lake Stallions
+San Antonio Commanders
+Birmingham Thunderbolts
+Chicago Enforcers
+Los Angeles Xtreme
+NY/NJ Hitmen|new york new jersey hitmen
+San Francisco Demons
+LA Wildcats|los angeles wildcats
+New York Guardians
+Seattle Dragons
+Vegas Vipers
+Amsterdam Admirals
+Scottish Claymores
+London Monarchs
+England Monarchs
+Birmingham Fire
+Montreal Machine
+New York/New Jersey Knights|new york knights
+Orlando Thunder
+Raleigh-Durham Skyhawks|raleigh durham skyhawks
+Sacramento Surge
+San Antonio Riders
+Ohio Glory
+Montreal Concordes
+Miami Seahawks
+Akron Pros
+Rochester Jeffersons
+Rock Island Independents
+Hammond Pros
+Columbus Panhandles
+Dayton Triangles
+Muncie Flyers
+Kenosha Maroons
+Tonawanda Kardex
+Louisville Colonels
+Evansville Crimson Giants
+Milwaukee Badgers
+Racine Legion
+Toledo Maroons
+Kansas City Blues
+Kansas City Cowboys
+Los Angeles Buccaneers
+Hartford Blues
+Brooklyn Lions
+Detroit Panthers
+Detroit Wolverines
+Cleveland Bulldogs
+Staten Island Stapletons
+Orange Tornadoes
+Newark Tornadoes
+Portsmouth Spartans
+Boston Yanks
+New York Bulldogs
+Cincinnati Reds
+St. Louis Gunners
+Dillon Panthers
+West Canaan Coyotes
+Asahi Soft Drinks Challengers
+Kashima Deers
+Berlin Adler
+Berlin Rebels
+Cologne Crocodiles
+Munich Cowboys
+Kiel Hurricanes
+Potsdam Royals
+Saarland Hurricanes
+Bonn Gamecocks
+Hanau Hornets
+Prague Panthers
+Seahawks Gdynia
+Tychy Falcons
+Milano Rhinos
+Coventry Jets
+Seoul Vikings
+Western Sydney Pirates
+Gallos Negros
+Sao Paulo Storm
+Flamengo Imperadores
+Vasco da Gama Patriotas
+Joao Pessoa Espectros
+Galo FA
+Hyderabad Skykings
+Chennai Swarm
+Lahore Lions
+Toronto Rifles
+Calgary Bronks
+Winnipeg Rifles
+Edmonton Huskies
+Ottawa Sooners
+Okanagan Sun
+Langley Rams
+Hamilton Hurricanes
+Sudbury Spartans
+Pittsburgh Passion
+DC Divas
+Minnesota Vixen
+Tampa Bay Inferno
+St. Louis Slam
+Utah Falconz
+Cali War
+Seattle Majestics
+Chicago Force
+New York Sharks
+San Diego Surge
+Regina Riot
+Saskatoon Valkyries
+Winnipeg Wolfpack
+Manitoba Fearless
+Montreal Blitz
+Toronto Balmy Beach
+Hamilton Flying Wildcats
+Sarnia Imperials
+Toronto RCAF Hurricanes
+Ottawa RCAF Flyers
+Winnipeg 'Pegs|winnipeg pegs
+Regina Roughriders
+Southwest Kansas Storm
+Washington Wolfpack
+Wichita Regulators
+Corpus Christi Tritons
+West Texas Desert Hawks
+Rio Grande Valley Dorados
+Omaha Beef
+Sioux City Bandits
+Wichita Force
+Topeka Tropics
+Amarillo Venom
+Bismarck Bucks
+Kansas City Goats
+Rapid City Marshals
+Dallas Rattlers
+Texas Revolution
+Detroit Fury
+Los Angeles KISS
+Tulsa Talons
+Milwaukee Iron
+Albany Conquest
+Arkansas Twisters
+Bossier-Shreveport Battle Wings
+Boise Burn
+Central Valley Coyotes
+Kentucky Horsemen
+Louisville Fire
+Manchester Wolves
+Mahoning Valley Thunder
+Oklahoma City Yard Dawgz
+South Georgia Wildcats
+Stockton Lightning
+Tri-Cities Fever
+Wilkes-Barre/Scranton Pioneers|wilkes barre scranton pioneers
+Lubbock Renegades
+Florida Firecats
+Macon Knights
+Birmingham Steeldogs
+Boston Militia
+Cleveland Fusion
+Stuttgart Scorpions
+Iowa Rampage
+Erie Explosion
+Peoria Pirates
+Bloomington Edge
+Evansville Rage
+Lehigh Valley Steelhawks
+Columbus Lions
+Texas Jets
+Wyoming Cavalry
+Colorado Ice
+Allen Wranglers
+Billings Wolves
+Nebraska Danger
+Wenatchee Valley Venom
+Chicago Slaughter
+Kent Predators
+Cincinnati Commandos
+Richmond Raiders
+Harrisburg Stampede
+Albany Panthers
+Jacksonville Generals
+Mönchengladbach Mavericks|monchengladbach mavericks

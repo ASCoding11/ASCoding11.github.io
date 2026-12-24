@@ -288,6 +288,333 @@ Ash e doogh|aash e doogh|dovga|dovgha|yayla corbasi|spas|tanabour|ash e mast|ayr
 Mansaf|jameed mansaf|shakriyeh|laban immo|kibbeh labanieh|kibbeh bi laban|shish barak
 Chow|mango chow|trini chow|pineapple chow|pommecythere chow
 Souse|pudding and souse|bajan souse|chicken foot souse|pig foot souse|pickled pork
+Sour cherry|morello cherry
+Lingonberry
+Barberry
+Aronia|chokeberry
+Chokecherry
+Cranberry juice
+Lemon juice
+Lime juice
+Yuzu
+Key lime pie
+Lemon meringue pie
+Lemon sorbet
+Lemon drops
+Lemonheads
+Sour Patch Kids
+Sour belts|sour straws
+Sour worms
+Airheads Xtremes
+Mega Warheads
+Brain Licker
+Sour powder candy
+Lemon sherbet sweets
+Acid drops
+Sour apple lollipop
+Jolly Rancher sour
+Sour cherry candy
+Haribo Sour
+Sour candy
+Sour beer
+Gose
+Berliner Weisse
+Lambic
+Gueuze
+Flanders red ale
+Kriek
+Oud bruin
+Wild ale
+Sour ale
+Whiskey sour
+Amaretto sour
+Pisco sour
+Margarita
+Daiquiri
+Caipirinha
+Mojito
+Gimlet
+Sidecar
+Lemon drop martini
+Limoncello
+Kefir
+Kvass
+Ayran
+Doogh
+Laban
+Skyr
+Quark
+Cream cheese
+Crème fraîche
+Labneh
+Greek yogurt
+Sour milk
+Kumis
+Pickled onions
+Pickled herring
+Bread and butter pickles
+Pickled cabbage
+Umeboshi
+Kimchi juice
+Chicharron preparado
+Beet kvass
+Switchel
+Apple cider vinegar
+Rice vinegar
+Malt vinegar
+White vinegar
+Ume vinegar
+Fruit vinegar
+Raspberry vinegar
+Ugli fruit
+Blood orange
+Tangelo
+Unripe papaya
+Green grapes
+Rhubarb crumble
+Gooseberry fool
+Lemon bars
+Salsa verde
+Tomatillo salsa
+Pico de gallo
+Michelada
+Chelada
+Tajín
+Pulparindo
+Hibiscus
+Sorrel drink
+Sour sop|soursop
+Limeade
+Bitter lemon
+Lemon squash
+Lime cordial
+Sour mix|sweet and sour mix
+Sweet and sour sauce
+Hot and sour soup
+Sinigang
+Canh chua
+Nam prik
+Lime rice
+Kokum
+Amla|Indian gooseberry
+Karonda
+Kachri
+Kanji drink
+Shikanjvi
+Visinata
+Sour cherry soup
+Orange juice
+Bloody Mary
+V8
+Jun tea
+Tepache
+Chicha
+Boza
+Tejuino
+Pozol
+Shalgam
+Hardaliye
+Sauerkraut soup
+Zuppa acida
+Sorrel soup
+Avgolemono soup
+Lemon chicken
+Chicken piccata
+Veal piccata
+Lemon pepper
+Ceviche de pescado
+Sour fish soup
+Sour milk cheese
+Feta
+Goat cheese
+Sour cherries
+Sourdough bread
+Dosa
+Idli
+Hoppers
+Ogi pap
+Poi
+Sour poi
+Lemons dipped in salt
+Sour plum candy
+Plum sauce
+Yakult
+Calpis
+Probiotic drink
+Sour lassi
+Lemon curd tart
+Lemon sorbetto
+Granita di limone
+Lemon ice pop
+Sour gummy worms
+Shock tarts
+Zotz
+Candied lemon peel
+Lemon iced tea
+Hibiscus iced tea
+Cranberry cocktail
+Cran-apple
+Ocean Spray cranberry
+Lime cordial drink
+Rose's lime juice
+Sour lemon candy
+Lemon sherbet
+Lime sherbet
+Orange sherbet
+Rainbow sherbet
+Raspberry sorbet
+Passion fruit sorbet
+Mango sorbet
+Grapefruit sorbet
+Italian ice lemon
+Cherry pie
+Cranberry bread
+Lemon poppy seed muffin
+Key lime cheesecake
+Lemon sorbet float
+Yuzu sorbet
+Yuzu kosho
+Sudachi
+Umeboshi onigiri
+Pickled cabbage salad
+Pickled grapes
+Pickled cherries
+Pickled peaches
+Pickled mustard
+Pickled chilies
+Pickled ginger root
+Pickled lotus root
+Pickled sardines
+Pickled octopus
+Pickled tongue
+Kosher dill pickle
+Half-sour pickle
+Fried pickles
+Pickle-flavored chips
+Dill pickle chips
+Fish and chips with vinegar
+Chips with vinegar
+Coleslaw
+Kimchi fried rice
+Mul kimchi
+Oi sobagi|cucumber kimchi
+Pa kimchi
+Raita
+Lemon hummus
+Lemon garlic sauce
+Toum
+Tahini lemon sauce
+Lemon butter sauce
+Chimichurri
+Mojo sauce
+Mojo criollo
+Lemon pepper wings
+Lime chicken
+Cilantro lime rice
+Lime tortilla chips
+Hint of lime chips
+Mango with chili and lime
+Fruit with Tajín
+Cucumber with lime
+Jicama with lime
+Pickled jicama
+Lime juice on fruit
+Green apple slices
+Sour apple
+Unripe mango
+Green tomato relish
+Chow chow relish
+Pickle relish
+Sweet pickle relish
+Mustard pickles
+Wholegrain mustard
+Spicy brown mustard
+Sour gummy rings
+Sour cherry gummies
+Sour blue raspberry
+Sour fizzy bottles
+Sour strips
+Sour bites
+Sour Patch Kids Extreme
+Lemon sour candy
+Sour spray candy
+Sour mango candy
+Sour plum powder
+Sour gum balls
+Lemon Head candy
+Sour Jolly Rancher
+Salty plum candy
+Tamarind balls candy
+Tamarind soda
+Jarritos tamarind
+Jarritos lime
+Jarritos grapefruit
+Squirt soda
+Ting soda
+Schweppes Bitter Lemon
+Dry cider
+Apple cider vinegar drink
+Lemon kombucha
+Ginger kombucha
+Shrub drink
+Lemon water with honey
+Rosehip tea
+Sour cherry tea
+Hawthorn tea
+Sumac tea
+Cranberry tea
+Hibiscus punch
+Sorrel punch
+Lemon punch
+Cherry lime rickey
+Tom Collins
+Lemon spritzer
+Lavender lemonade
+Blueberry lemonade
+Peach lemonade
+Watermelon lemonade
+Mango lemonade
+Indian lemonade
+Moroccan lemonade
+Lemon slushie
+Lime slushie
+Sour apple slushie
+Lemon granita
+Sour candy popsicle
+Kiwi fruit
+Kiwiberry
+Tamarillo juice
+Stewed rhubarb
+Damson plum
+Morello cherry jam
+Lemon jam
+Maesil tea
+Maesil cheong
+Suanmei juice
+Amla candy
+Amla juice
+Raw mango
+Green mango chutney
+Mango chunda
+Rasam soup
+Sambar soup
+Shrikhand
+Raita sauce
+Chaas buttermilk
+Lassi drink
+Ayran yogurt drink
+Tan drink
+Doogh drink
+Kefir milk
+Sour cream sauce
+Crème fraîche sauce
+Rye sourdough bread
+Injera flatbread
+Kisra bread
+Ogi porridge
+Kunu
+Sobia
+Bouza
 
 [drop]
 

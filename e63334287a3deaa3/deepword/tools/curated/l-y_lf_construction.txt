@@ -50,3 +50,235 @@ Scaffolding
 Wrecking ball
 Steamroller
 Cherry picker
+
+[add]
+Mobile crane
+Crawler crane
+Telehandler
+Aerial work platform
+Compactor|plate compactor
+Jumping jack|rammer
+Asphalt paver|paver
+Milling machine
+Mini excavator
+Dozer blade
+Excavator bucket
+Grapple
+Hydraulic breaker
+Auger
+Post hole digger
+Drilling rig
+Boring machine
+Tunnel boring machine
+Cement silo
+Batching plant
+Concrete truck|ready mix truck
+Concrete bucket
+Power trowel
+Screed
+Bull float
+Formwork
+Shuttering
+Rebar ties
+Rebar cage
+Wire mesh
+Anchor bolts
+Concrete forms
+Hoist|construction hoist|material hoist
+Man lift
+Scaffold boards
+Guardrail
+Safety net
+Toe board
+Debris chute|rubbish chute
+Skip|skip bin
+Roll-off container|roll off container
+Water truck
+Fuel truck
+Tipper truck
+Lowboy trailer
+Semi truck
+Cement bags
+Mortar
+Mortar board|hawk
+Brick tongs
+Plumb line
+Laser
+Total station
+GPS rover
+Survey stakes
+Grade stakes
+Marking paint
+Flags
+Hi-vis jacket|high visibility jacket|hi vis
+Respirator
+Knee pads
+Hard hat sticker
+Lanyard
+Fall arrest
+Site office|job trailer|site trailer
+Shipping container|conex box
+Tool shed
+Storage container
+Site fencing|chain link fence|temporary fencing
+Hoarding
+Gate
+Sign in sheet
+Safety board
+Notice board
+Port a john|portable toilet|porta loo
+Hand wash station
+Tarp|tarpaulin
+Sandbags
+Silt fence
+Erosion control
+Straw bales
+Retaining wall
+Excavation
+Backfill
+Topsoil
+Crushed stone
+Pea gravel
+Fill dirt
+Clay
+Two by fours|2x4
+OSB|oriented strand board
+Joists
+Rafters
+Headers
+Sheathing
+House wrap|tyvek
+Siding
+Brick veneer
+Stone
+Marble
+Granite
+Steel columns
+Welding sparks
+Rivets
+Bolts and nuts
+Ductwork
+Conduit
+Junction box
+Breaker panel
+HVAC
+Sewer pipe
+Manhole
+Drain
+Culvert
+Water main
+Fire hydrant
+Utility lines
+Power lines
+Temporary power pole
+Light tower
+Spotlights
+Work lights
+Hammer drill
+Rotary hammer
+Demolition hammer
+Cut-off saw|cut off saw
+Masonry saw
+Concrete grinder
+Core drill
+Pneumatic drill
+Air hose
+Compressor
+Generator cart
+Fuel can|gas can
+Jerry can
+Cooler
+Lunch
+Radio blaring
+Whistle
+Air horn
+Megaphone
+Delineators
+Arrow board
+Traffic light|temporary traffic light
+Flag person|flag man
+Stop sign paddle
+Speed bump
+Construction sign|men at work sign
+Road closed sign
+Sidewalk closed sign
+Bulletin board
+Project sign
+Inspector's tag
+Project manager
+Site manager
+Construction workers|builders|laborers
+Crane operator signals
+Ironworkers
+Concrete finisher
+Mason|stonemason
+Excavator operator
+Truck driver
+Apprentice
+Safety officer
+Hard hat line
+Tool chest
+Gang box|job box
+Tool bag
+Utility belt
+Pouch
+Pencil|carpenter pencil
+Chalk
+Marker
+Square
+T-square|t square
+Spade
+Rake
+Mattock
+Post driver
+Tamper
+Compact track loader
+Dragline
+Crusher|rock crusher
+Conveyor belt
+Hopper
+Sieve|screen
+Cement mixer bucket
+Mortar mixer
+Grout pump
+Shotcrete
+Spray foam
+Fiberglass insulation
+Rock wool
+Plaster
+Stucco
+Joint compound|mud
+Drywall screws
+Drywall lift
+Stilts
+Ceiling tiles
+Floor joists
+Subfloor
+Concrete floor
+Footings
+Piles|piling
+Caissons
+Sheet piles
+Shoring
+Trench box
+Dewatering pump|water pump
+Puddles
+Muddy boots
+Tire wash
+Street sweeper
+Puddle of oil
+Fumes
+Exhaust
+Diesel smell
+Scrap metal
+Broken concrete
+Waste bin
+Recycling bin
+Dust cloud
+Sparks
+Vibrations
+Hard hat hanging
+Graffiti
+Birds
+Pigeons
+Rats

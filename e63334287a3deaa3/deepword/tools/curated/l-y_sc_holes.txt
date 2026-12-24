@@ -42,3 +42,437 @@ Saturn's rings
 washer
 sieve
 cribbage board
+
+[add]
+Needle|sewing needle
+Bead necklace
+Dryer vent
+Air vent
+Exhaust pipe
+Chimney
+Stove burner
+Gas burner
+Kettle spout
+Teapot
+Watering hose nozzle|hose nozzle
+Spray bottle
+Squirt gun|water gun
+Downspout
+Storm drain
+Manhole
+Sewer
+Septic tank
+Mine shaft|mine
+Grave
+Bunker
+Termite mound
+Wasp nest
+Swiss cheese plant|monstera
+Lotus seed pod
+Honeycomb
+Wiffle bat
+Pickleball|pickleball ball
+Badminton racket
+Squash racket
+Hockey net
+Basketball net
+Volleyball net
+Tennis net
+Batting cage
+Fishing rod guide|fishing rod
+Fishing hook
+Crab trap
+Lobster pot|lobster trap
+Bird feeder
+Bird bath
+Hamster ball
+Hamster wheel
+Pet carrier
+Dog crate
+Rabbit hutch
+Chicken wire
+Mesh bag
+Laundry bag
+Onion bag
+Produce bag
+Buckle
+Belt loop
+Eyelet
+Grommet
+Rivet
+Hole saw
+Doughnut hole|donut hole
+Hole puncher|paper punch
+Three ring binder|binder
+Spiral notebook
+Notebook paper|loose leaf paper
+Calendar
+Hanging folder
+Clothes hanger|hanger
+Curtain ring
+Shower curtain
+Shower curtain ring
+Blinds
+Lampshade
+Light bulb socket
+Smoke detector
+Speaker
+Megaphone
+Trumpet
+Trombone
+French horn
+Tuba
+Bugle
+Cornet
+Sousaphone
+Euphonium
+Bassoon
+Piccolo
+Fife
+Didgeridoo
+Kazoo
+Accordion
+Concertina
+Pipe organ
+Mandolin
+Lute
+Sitar
+Balalaika
+Bouzouki
+Harp
+Lyre
+Zither
+Kalimba
+Steel drum
+Djembe
+Cajon
+Bass drum
+Snare drum
+Bongos
+Conga drum
+Hand drum
+Wind chimes
+Soda can
+Bottle
+Sippy cup
+Coffee lid
+Shaker bottle
+Salad spinner
+Potato ricer
+Garlic press
+Egg slicer
+Apple corer
+Melon baller
+Pizza cutter
+Spaghetti measurer
+Pasta maker
+Cookie press
+Piping tip|piping bag
+Spatula
+Skimmer
+Spider strainer
+Mesh strainer
+Flour sifter
+Chinois
+Splatter screen
+Cooling rack
+Bundt pan
+Tube pan
+Doughnut pan
+Muffin tin
+English muffin
+Sourdough bread|bread
+Ciabatta
+Focaccia
+Pita
+Rigatoni
+Ziti
+Bucatini
+Ditalini
+Manicotti
+Cannelloni
+Tortellini
+Anelletti
+Cannoli
+Jalebi
+Vada|medu vada
+Mochi donut
+Chocolate donut
+Glazed donut
+Cronut
+Pizza bagel
+Everything bagel
+Apple Jacks
+Pineapple slice|pineapple slices
+Calamari rings
+Squid rings
+Bell pepper ring|pepper rings
+Apple ring|apple rings
+Peach rings
+Candy necklace
+Mint|mints
+Twizzlers
+Red vines
+Licorice
+Bubble tea straw|boba straw
+Pasta straw
+Crazy straw
+Sippy straw
+Juice box
+Capri Sun
+Coconut
+Olive pit|pitted olive
+Pitted cherry|pitted cherries
+Pumpkin carving|jack o lantern
+Lotus
+Apple with a worm|wormy apple
+Moth eaten sweater|moth holes
+Ripped jeans
+Distressed jeans
+Jersey
+Football jersey
+Basketball jersey
+Polo shirt
+Buttonhole
+Sleeve
+Shirt
+T-shirt|tshirt
+Dress
+Skirt
+Shorts
+Hoodie
+Turtleneck
+Fingerless gloves
+Ski goggles|goggles
+Snorkel
+Scuba mask|diving mask
+Gas mask
+Hockey mask
+Catcher's mask|catchers mask
+Football helmet
+Bike helmet
+Baseball cap
+Hair tie
+Toothbrush holder
+Soap dish
+Shower caddy
+Bath mat
+Loofah
+Sea sponge
+Kitchen sponge
+Coral reef
+Pumice stone
+Lava rock
+Moon
+Wormhole
+Airplane window
+Jet engine
+Hot air balloon
+Submarine
+Kayak
+Bike chain
+Bike lock
+Car tire
+Gas tank
+Engine
+Muffler
+Wheel
+Rim
+Hubcap
+Train tunnel
+Doorway
+Doghouse
+Dog door|pet door
+Cat flap
+Letterbox|mail slot
+Peephole
+Doorknob
+Deadbolt
+Lock
+Combination lock
+Safe
+Vault
+Tissue box
+Plastic bag
+Compost bin
+Planter
+Hanging basket
+Trellis
+Lattice
+Garden fence
+Tower window|arrow loop
+Cave entrance
+Grotto
+Sea cave
+Blowhole
+Natural arch
+Rock arch|stone arch
+Tafoni
+Termite hill
+Spider web
+Cobweb
+Woodpecker hole
+Knothole
+Hollow log
+Hollow tree
+Tree hollow
+Cork
+Corkboard
+Bulletin board
+Dartboard
+Golf ball
+Golf hole
+Putting green
+Mini golf
+Skee ball
+Pinball machine
+Arcade claw machine|claw machine
+Gumball machine
+Coin slot
+Slot machine
+Piggy bank slot
+Ballot box
+Suggestion box
+Drop box
+Library book drop|book drop
+Ticket
+Punch card
+Train ticket
+Bus pass
+Gift tag
+Price tag
+Luggage tag
+ID badge
+Key ring
+Carabiner
+Paper clip
+Binder clip
+Thumb tack
+Pushpin
+Map pin
+Sewing button
+Thimble
+Spool
+Bobbin
+Embroidery hoop
+Cross stitch
+Needlepoint canvas
+Aida cloth
+Crochet
+Macrame
+Latch hook
+Hook and eye
+Shoelace
+Lace up boots|boots
+Sneakers
+Cleats
+Ice skates
+Roller skates
+Rollerblades
+Ski boots
+Flip flops
+Clogs
+Ballet flats
+High heels
+Slippers
+Sock with a hole|holey sock
+Glove with a hole
+Pocket with a hole
+Bucket with a hole|theres a hole in my bucket
+Leaky boat
+Leaky faucet|faucet
+Sprinkler head
+Showerhead
+Bathtub drain
+Overflow drain
+Toilet paper tube
+Paper towel roll|paper towel tube
+Wrapping paper tube
+Duct tape roll|duct tape
+Masking tape
+Washi tape
+Scotch tape
+Ribbon spool
+Yarn ball
+Pom pom maker
+Spirograph
+Stencil
+Lace doily|doily
+Paper snowflake
+Paper chain
+Cut out
+Punch art
+Hole reinforcement
+Ring doughnut
+Wedding band
+Promise ring
+Class ring
+Mood ring
+Toe ring
+Nose ring
+Lip ring
+Septum ring
+Belly ring
+Hoop earring
+Stud earring
+Gauge earring
+Piercing
+Ear piercing
+Pierced ear
+Belly piercing
+Ear plug|earplug
+Stethoscope
+Syringe
+Pill bottle
+Salt grinder|pepper grinder
+Spice jar
+Sugar shaker
+Cinnamon shaker
+Powdered sugar shaker
+Flour shaker
+Cheese shaker
+Dredger
+Dog toy
+Kong toy|kong
+Treat ball
+Puzzle feeder
+Slow feeder bowl|slow feeder
+Cat tree
+Cat tunnel
+Scratching post
+Fish tank filter|aquarium filter
+Air stone
+Aquarium decoration|fish castle
+Sunken ship
+Shipwreck
+Cannonball hole|cannon port
+Porthole
+Hatch
+Trapdoor
+Escape hatch
+Attic hatch
+Crawl space
+Basement window
+Vent
+Grate
+Grill grate
+Barbecue|bbq grill
+Smoker
+Charcoal chimney
+Wood stove
+Potbelly stove
+Dish rack
+Drying rack
+Clothes drying rack
+Washing machine
+Laundry hamper
+Wicker basket
+Basket
+Picnic basket
+Easter basket
+Fruit basket
+Bread basket
+Waste basket|wastebasket
+Wire basket
+Fryer basket
+Bike basket

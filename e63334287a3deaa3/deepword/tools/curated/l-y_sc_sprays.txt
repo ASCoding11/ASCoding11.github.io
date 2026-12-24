@@ -45,3 +45,333 @@ spitting cobra
 car wash
 bombardier beetle
 turkey baster
+
+[add]
+# Third pass: more toys, taps, fountains, sprays, squeeze bottles, animals and juicy foods
+Super Soaker
+Water rocket
+Bidet
+Toilet bidet sprayer|bidet sprayer
+Drinking fountain|bubbler
+Eyewash station
+Emergency shower
+Sprinkler system|fire sprinkler
+Lawn sprinkler
+Oscillating sprinkler
+Impact sprinkler
+Rotating sprinkler
+Soaker hose
+Drip irrigation
+Center pivot irrigation
+Hose nozzle|spray nozzle
+Rain shower head|shower head
+Handheld shower
+Steam shower
+Car windshield washer|windshield washer
+Headlight washer
+Firefighting aircraft|water bomber
+Fire truck
+Water tender
+Sprinkler head
+Rain bird
+Splash fountain
+Musical fountain
+Dancing fountain
+Jet d'Eau|geneva fountain
+King Fahd's Fountain
+Dubai Fountain
+Old Faithful
+Strokkur
+Great Geysir
+Steamboat Geyser
+Fumarole
+Mud pot
+Water spout|waterspout
+Rain cloud
+Sea spray
+Crashing wave
+Spitting spider
+Water spitting fish
+Squirting cucumber
+Mozambique spitting cobra
+Black necked spitting cobra
+Rinkhals
+Vinegaroon|whip scorpion
+Termite soldier|nasute termite
+Stink bug
+Millipede
+Fulmar
+Petrel
+Penguin poop|penguin
+Vulture
+Squid
+Cuttlefish
+Sea hare
+Sea anemone
+Sponge
+Scallop
+Geoduck
+Razor clam
+Pistol shrimp
+Nozzle
+Downspout
+Burst pipe
+Sprinkler valve
+Fire sprinkler head
+Mister|misting system
+Cooling mist fan
+Evaporative cooler
+Mist tent
+Overheating car radiator|overheating car
+Champagne bottle
+Champagne shower
+Beer can
+Beer keg
+Beer tap
+Soda can
+Shaken soda can
+Sparkling wine
+Sodastream
+Whipped cream dispenser
+Spray cheese|easy cheese
+Squeeze bottle
+Squeezy mustard
+Hot sauce bottle
+Sriracha bottle
+Soy sauce bottle
+Salad dressing bottle
+Icing bag|piping bag
+Frosting gun
+Caulking gun|caulk gun
+Grease gun
+Oil can
+Glue gun
+Spray foam
+Expanding foam
+Spray adhesive
+Spray primer
+Spray varnish
+Clear coat spray
+Undercoating spray
+Tire shine spray
+Brake cleaner
+Carb cleaner
+Degreaser
+Silicone spray
+Fire suppression system
+Foam extinguisher
+Air tanker|aerial firefighting plane
+Agricultural drone
+Crop sprayer
+Boom sprayer
+Fogger
+Bug bomb
+Mosquito fogger
+Mosquito truck
+Flea spray
+Wasp spray
+Ant spray
+Roach spray
+Herbicide sprayer
+Fertilizer sprayer
+Hose end sprayer
+Backpack sprayer
+Pump sprayer
+Atomizer
+Perfume atomizer
+Cologne
+Body mist
+Deodorant
+Antiperspirant spray
+Dry shampoo
+Texturizing spray
+Heat protectant spray
+Detangling spray
+Sea salt spray
+Leave in conditioner spray
+Root touch up spray
+Spray on hair|spray on hair color
+Hair glitter spray
+Face mist
+Rose water spray
+Toner mist
+Makeup setting spray
+Self tanner
+Sunscreen spray
+After sun spray
+Aloe spray
+Insect repellent
+Deet spray
+Bear deterrent
+Mace
+Animal repellent
+Cat deterrent spray
+Bitter apple spray
+Pet odor spray
+Air freshener
+Room spray
+Linen spray
+Pillow spray
+Fabric refresher
+Wrinkle release spray
+Ironing spray
+Spray starch
+Glass cleaner
+All purpose cleaner
+Shower cleaner
+Bathroom cleaner
+Oven cleaner
+Disinfectant spray
+Scrubbing bubbles
+Kaboom
+Clorox spray
+Formula 409|409
+Simple Green
+Method spray
+Pledge
+Goo Gone
+Shout
+Spray n Wash
+OxiClean spray
+Tilex
+Mold remover
+Grill cleaner
+Stainless steel spray
+Leather spray
+Shoe spray
+Waterproofing spray
+Scotchgard
+Rain-X
+De-icer spray
+Lock de-icer
+Snow spray
+Fake snow
+Spray chalk
+Spray glitter
+Spray tan booth
+Airbrush tan
+Airbrush makeup
+Nasal decongestant
+Flonase
+Afrin
+Ear syringe
+Bulb syringe
+Syringe
+Saline flush
+Squirt bottle
+Peri bottle
+Wound wash
+Antiseptic spray
+Freeze spray
+Cold spray
+Pain relief spray
+Biofreeze spray
+Muscle rub spray
+Breath spray
+Mouth spray
+Chloraseptic
+Asthma inhaler
+Nebulizer
+Dental syringe
+Dentist air water syringe
+Garden fountain
+Birdbath fountain
+Pond fountain
+Pond pump
+Pet fountain|cat water fountain
+Dog water fountain
+Hose bib|spigot
+Outdoor faucet
+Kitchen faucet
+Pot filler
+Dishwasher spray arm
+Refrigerator water dispenser
+Water dispenser
+Hot water dispenser
+Instant hot water tap
+Espresso machine
+Milk frother
+Steam wand
+Kettle|tea kettle
+Pressure cooker
+Soda gun
+Bar gun
+Beer tower
+Wine tap
+Juice fountain
+Chocolate fountain
+Cheese fountain
+Punch fountain
+Ketchup dispenser
+Condiment pump
+Syrup pump
+Soap dispenser
+Foaming soap dispenser
+Automatic soap dispenser
+Sanitizer dispenser
+Lotion pump
+Water slide
+Water playground
+Spray park
+Fountain in the park
+Water feature
+Interactive fountain
+Water balloon launcher
+Squirt toy duck|rubber duck
+Bathtub squirter
+Water bottle squirt cap
+Sports bottle
+Misting bottle
+Hydro jet
+Jacuzzi
+Whirlpool
+Massage jets
+Pool fountain
+Car wash wand
+Touchless car wash
+Pressure washer wand
+Sewer jetter
+Hydro excavator
+Water jet cutter
+Water jet pack|jetpack
+Flyboard
+Jet boat
+Jet drive
+Fireboat salute|water salute
+Bilge pump
+Sump pump
+Hand pump
+Water truck
+Street flusher
+Dust suppression truck
+Riot water cannon
+Hydro cannon
+Inkjet printer
+Paintball gun
+Paint gun
+Cool mist humidifier
+Vaporizer
+Essential oil diffuser
+Spray tan gun
+Super glue
+Tube of paint
+Mayo packet
+Mustard packet
+Juice pouch|capri sun
+Squeeze pouch|applesauce pouch
+Go-Gurt
+Grape
+Cherry tomato
+Peach
+Plum
+Clementine
+Tangerine
+Passion fruit
+Gyoza
+Xiao long bao
+Juicy lucy
+Cream puff
+Eclair
+Boston cream donut
+Popping boba
+Runny egg
