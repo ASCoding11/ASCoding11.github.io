@@ -137,3 +137,21 @@ About 270 houses in four generated files (`sidehouses.js`, `siderows.js`, `sidec
 By hand, `js/city/landmarks/sideown.js`, 19 houses, among them **214 W 43rd** (the theatre front of 1903), **4 W 43rd** and **227 W 46th** (two clubhouses that the City's model had given church windows), **556 Fifth Avenue**, **1567 Broadway** and the 44th Street side of the old newspaper building. Outlines and steps are the City's. That 556 Fifth is white with three windows a floor was seen in the government's aerial photos (`tools/photos/air.py`). No open street photo was compared for any of them: the order of arches, piers and doors is from general knowledge and the ornament is a guess.
 
 **The electricity yard on 41st Street** (`substation42`): built again after the State's laser scan of 2017 and the aerial photos (`tools/photos/scan.py`, `air.py`, public domain): three high blocks of bays of 15 m, gaps between them, a spine of 12 m behind and a brick house round a court. The first version was an open yard, which was wrong. Louvres, gates and posters are guesses.
+
+## 42nd Street from Seventh to Eighth Avenue, compared with photographs (December 2026)
+
+`js/city/landmarks/fortysecond.js`, both glass towers at the ends (`fiveTimes`, `elevenTimes`) and the hotel in two colours (`splitHotel`) were built again beside photographs on Wikimedia Commons. They were looked at only: none is in the game or the repository, no texture comes from them, and real signs were replaced by our own.
+
+| Photographs (names on Commons) | By, licence | Used for |
+|---|---|---|
+| Times Sq Sep 2021 94, 99, 106, 111; Times Sq Oct 2021 04, 07, 11, 13, 68, 72; W 42 St Dec 2021 05, 17 | Epicgenius, CC BY-SA 4.0 | the theatre of 1900 and its stoop, the narrow musical house, the pylon theatre, the drum and red letters of the corner tower, the subway door |
+| 42nd St 7th 8th Avs Mid td (2018-05-18) 01, 08, 09, 13; 42nd St 8th Av td (2018-05-18) 04, 06; 42nd St 8th Av td 01 | Tdorante10, CC BY-SA 4.0 | the white tower of 1914, the wax museum, the red net, the cinema |
+| At New York City 2023 103, 104, 106, 108, 109 | Mike Peel (www.mikepeel.net), CC BY-SA 4.0 | the round corner at Eighth Avenue, the old playhouse |
+| 5 Times Square I (8156007823), II (8156029768) | Eden, Janine and Jim, CC BY 2.0 | the corner tower's glass |
+| AMC Empire 25 jeh; AMC Empire 25 NYC; Amc Empire 25 Manhattan TK | Jim.henderson, public domain; Andreas Praefcke, GFDL; Tero Koistinen, CC BY-SA 4.0 | the old playhouse |
+| Madame Tussauds New York (51494328416); Madam tussads new york 2013-10-14 22-49 | ajay_suresh, CC BY 2.0; Petemali7, CC BY-SA 3.0 | the wax museum by day and night |
+| Times Square Theatre NYC 3 | Found5dollar, CC BY-SA 4.0 | the front with the six columns |
+| The Westin New York at Times Square (55282653197); … - panoramio; WestinTimesSquare | ajay_suresh, CC BY 4.0; Pablo Costa Tirado, CC BY-SA 3.0; Pixuk, GFDL | the hotel's colours: blue with upright strips to the west, copper with lying strips to the east |
+| 42nd Street New York 201; 42nd Street, Manhattan (5562891623); 42nd Street, New York with Loews and AMC Empire 25 - panoramio; 42ndStreetNightscape; 8th Avenue looking northeast from 42nd Street | Jérôme, GFDL; InSapphoWeTrust, CC BY-SA 2.0; qwesy qwesy, CC BY 3.0; Boston, CC BY-SA 3.0; Franz Golhen, public domain | the street as a whole |
+
+Outlines and roof heights: the City's 3D model. Heights inside a front were read off the photographs and can be half a metre out. Guesses: the shops' floors, which colour each window of the studios takes at night, where each single panel of the hotel's folded wing changes colour. The photographs are from 2004 to 2023; signs have changed since.
