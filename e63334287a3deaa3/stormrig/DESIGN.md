@@ -207,6 +207,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   scenes get a wider lens, and `BW.fromSide` has numbers of its own. On the display `tall()` says so: no compass, and the arrows for what is off the picture keep clear of the texts and the thumbs.
   `text()` never writes smaller than 11 pixels on a touch screen, and `sub()` is how far under a figure its name then has to stand. While Kit's hands are busy at a bench the subtitles stand at
   the top on every screen.
+* **Texts on the display never lie on each other.** While a boss's name and bar are up the compass is away (it lives in the same place). The names and distances at the markers are written
+  in order (places to go before foes, near before far), and one that finds no room is left out; its mark stays.
+* **A rig nobody sees sheds no light.** In some scenes the hero proper stands hidden where a stand-in is seen; bird.js puts the lamps out with `actor.root.visible`.
+* **Our shots are drawn for the eye behind them** (`drawLines` and `strike` in combat.js). Seen from behind, a bolt is a dot that shrinks: so every bolt and charged blast leaves a line of light
+  from the fist that fades from the moment it was there, carries a glow that never gets smaller than a few pixels, and what it does where it hits is drawn larger the farther away that is
+  (and smaller at arm's length, where it would fill the picture).
 * **A menu page fits every screen**: what stands between its heading and its last buttons goes into `div.mid` (`middle` in menu.js), and only that scrolls. While a page is open the display is hidden.
 * **The end card counts the whole chapter**, also what happened before a return to a save point: `SR.Menu.tally({ ko: 0 })` hands a level counters that live as long as the chapter.
 

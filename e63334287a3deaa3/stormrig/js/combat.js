@@ -43,7 +43,7 @@
   // ------------------------------------------------------------------ bolts: fast light that crosses the air
   // o: { p, d, speed, dmg, kind, r (thickness), life, col, w, len, blast, from, mine }
   C.shoot = function (o) {
-    o.p = o.p.clone(); o.d = o.d.clone(); o.t = 0; o.life = o.life || 2.2; o.r = o.r || .16; o.o = o.p.clone(); C.shots.push(o); if (C.shots.length > 120) C.shots.shift(); return o;
+    o.p = o.p.clone(); o.d = o.d.clone(); o.t = 0; o.life = o.life || 2.2; o.r = o.r || .16; o.o = o.p.clone(); C.shots.push(o); if (C.shots.length > 120) C.shots.shift(); if (o.mine !== false && LINE[o.kind]) { if (lines.length > 23) lines.shift(); lines.push({ s: o, k: LINE[o.kind], b: o.p.clone(), end: 0 }); } return o;
   };
   // their rockets can be shot out of the air (a bolt that passes close will do), and a dash shakes them off
   function swat(o, d, len, r) { var best = -1, bm = null; for (var i = 0; i < C.missiles.length; i++) { var m = C.missiles[i]; if (m.mine || m.shot || m.t < .25) continue; _v.subVectors(m.p, o); var b = _v.dot(d); if (b < 0 || b > len + r) continue; if (_v.lengthSq() - b * b < r * r && (best < 0 || b < best)) { best = b; bm = m; } } if (bm) bm.shot = true; return best; }
@@ -55,11 +55,11 @@
       if (s.grav) { s.vy = (s.vy || 0) - s.grav * dt; _v.copy(s.d).multiplyScalar(s.speed); _v.y -= s.grav * dt; s.speed = _v.length(); s.d.copy(_v).divideScalar(s.speed); }
       var h = W.ray(s.p.x, s.p.y, s.p.z, s.d.x, s.d.y, s.d.z, len, NW), t = h ? h.t : len, wet = false, foe = null, n = null; if (h) n = _w.set(h.nx, h.ny, h.nz).clone(); if (SR.Water && SR.Water.on && s.d.y < 0) { var tw = (s.p.y - SR.Water.height(s.p.x, s.p.z)) / -s.d.y; if (tw >= 0 && tw < t) { t = tw; wet = true; n = new V3(0, 1, 0); } }
       if (s.mine === false) { var P = G.player; if (P && !P.dead && P.hittable !== false) { _v.subVectors(P.cpos, s.p); var b = _v.dot(s.d), q = _v.lengthSq() - b * b; if (b > 0 && b < t + P.hitR && q < P.hitR * P.hitR) { t = Math.max(0, b - P.hitR * .6); foe = P; } } }
-      else { var f = rayFoes(s.p, s.d, t, s.r); if (f) { t = f.t; foe = f.foe; s.part = f.part; } if (C.missiles.length && (s.kind === 'bolt' || s.kind === 'heavy')) { var sw = swat(s.p, s.d, t, s.heavy ? 4 : 2.3); if (sw >= 0) { C.shots.splice(i, 1); continue; } } }
+      else { var f = rayFoes(s.p, s.d, t, s.r); if (f) { t = f.t; foe = f.foe; s.part = f.part; } if (C.missiles.length && (s.kind === 'bolt' || s.kind === 'heavy')) { var sw = swat(s.p, s.d, t, s.heavy ? 4 : 2.3); if (sw >= 0) { s.gone = true; C.shots.splice(i, 1); continue; } } }
       s.p.addScaledVector(s.d, t);
       if (foe) { land(s, foe, null, null, wet); dead = true; } else if (h && !wet || wet) { land(s, null, n, h, wet); dead = true; }
       else if (dead && s.fuse) land(s, null, null, null, false);   // a fused shell bursts where it was timed to
-      if (dead) C.shots.splice(i, 1);
+      if (dead) { s.gone = true; C.shots.splice(i, 1); }
     }
   }
   function land(s, foe, n, h, wet) {
@@ -70,8 +70,17 @@
     if (s.kind === 'slag') { F.slag(at, 1.15); if (wet) F.splash(at.x, at.y, at.z, 2.2); if (SR.Audio) SR.Audio.at('boomS', at, { rate: SR.M.rnd(.7, .9), vol: .7 }); return; }
     if (s.kind === 'flare' || s.kind === 'shell') { F.boom(at, (s.blast || 1.5) * .8, { noMark: !n || wet }); return; }
     if (wet) { F.splash(at.x, at.y, at.z, s.heavy ? 1.3 : .5); if (SR.Audio) SR.Audio.at('splashS', at, { vol: .5 }); return; }
-    if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1; F.arcs(at.x + nn.x * .1, at.y + nn.y * .1, at.z + nn.z * .1, k, s.heavy ? 5 : 2); F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, s.heavy ? 22 : 7, { col: [2.4, 4.6, 9], speed: 8 * k }); F.light(at, 14 * k * k, .16, [.5, .75, 1], 9 * k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (SR.Audio) SR.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
+    if (s.kind === 'bolt' || s.kind === 'heavy') { var k = s.heavy ? 1.9 : 1; strike(s, at, nn, k); if (!foe && n) F.mark(at.x, at.y, at.z, n.x, n.y, n.z, .55 * k, .4, 9); if (SR.Audio) SR.Audio.at(s.heavy ? 'heavyHit' : foe ? 'zapFoe' : 'zapWall', at); if (!foe && n && s.heavy) F.chips(at.x, at.y, at.z, n.x, n.y, n.z, 9, [.2, .18, .16]); }
     else { F.sparks(at.x, at.y, at.z, nn.x, nn.y, nn.z, 5, { speed: 6 }); if (!foe && n) { F.puff(at.x, at.y, at.z, 1, { s0: .08, s1: .6, a: .4, life: .6 }); } if (SR.Audio && Math.random() < .6) SR.Audio.at(foe ? 'clank' : 'ricochet', at, { vol: .5 }); }
+  }
+
+  // Light on what it met. Far off it is drawn larger than it is, or a hit on something the size of a house, ninety metres away, is a pixel; within arm's reach smaller, or it is all there is to see
+  function strike(s, at, nn, k) {
+    var z = M.clamp(at.distanceTo(SR.R.camera.position) / 24, .55, 3.2), x = at.x + nn.x * .1, y = at.y + nn.y * .1, w = at.z + nn.z * .1, q = Math.sqrt(z); F.arcs(x, y, w, k * Math.max(1, z * .9), s.heavy ? 5 : 2); F.sparks(x, y, w, nn.x, nn.y, nn.z, s.heavy ? 24 : 7, { col: [2.4, 4.6, 9], speed: 8 * k * q, size: Math.max(1, z) * (s.heavy ? 1.3 : 1) }); F.light(at, 14 * k * k, s.heavy ? .24 : .16, [.5, .75, 1], 9 * k * q);
+    if (!s.heavy) { F.p({ x: x, y: y, z: w, life: .07, s0: .55 * Math.max(.8, z), s1: .9 * Math.max(.8, z), r: 2.2, g: 4.2, b: 9, tile: F.TILE.FLASH }); return; }
+    // a charged one bursts: a star, a front thrown outward, hot chips, and it goes on crackling where it struck
+    var full = s.blast ? 1 : .6; F.p({ x: x, y: y, z: w, life: .12, s0: 1.9 * z * full, s1: 3.3 * z * full, r: 3, g: 5.6, b: 12, tile: F.TILE.FLASH }); F.glow(x, y, w, 2.6 * z * full, [1.6, 3.2, 7.5], .2, 1.7); F.ring(x, y, w, .3, 3.3 * z * full, .36, [.8, 1.6, 3.6], { face: true, a: .9 }); F.sparks(x, y, w, nn.x, nn.y, nn.z, 12, { speed: 13 * q, size: Math.max(1, z) * 1.2, life: 1.3 }); F.puff(x, y, w, 3, { s0: .5 * z, s1: 2.1 * z, a: .42, life: .9 });
+    for (var i = 1; i < 4; i++) SR.after(.07 * i + .02 * i * i, function () { F.arcs(x + M.rnd(-1, 1) * z, y + M.rnd(-1, 1) * z, w + M.rnd(-1, 1) * z, .9 * z, 2); }); if (SR.Cam) SR.Cam.shake(.10 + .12 / z);
   }
 
   // ------------------------------------------------------------------ a blast: everyone in a ball, less with distance
@@ -113,8 +122,19 @@
   C.pierce = function (o, d, len, r, cb) { if (C.missiles.length) for (var z = 0; z < 4 && swat(o, d, len, 3.5 + r) >= 0; z++); var h = W.ray(o.x, o.y, o.z, d.x, d.y, d.z, len, NW), t = h ? h.t : len, wet = false; if (SR.Water && SR.Water.on && d.y < 0) { var tw = (o.y - SR.Water.level) / -d.y; if (tw > 0 && tw < t) { t = tw; wet = true; h = null; } } for (var i = 0; i < G.foes.length; i++) { var f = G.foes[i]; if (!f.alive || f.ghost) continue; var ft = -1, part = null; if (f.trace) { var q = f.trace(o, d, t, r); if (q) { ft = q.t; part = q.part; if (f.stops && q.t + r * 1.3 < t) { t = q.t + r * 1.3; h = null; wet = false; } } } else { _v.subVectors(f.c, o); var b = _v.dot(d); if (b > 0 && b < t + f.r && _v.lengthSq() - b * b < (f.r + r) * (f.r + r)) ft = b; } if (ft >= 0) cb(f, ft, part); } return { t: t, wall: h, wet: wet }; };
 
   C.step = function (dt) { stepShots(dt); stepMissiles(dt); };
+  // From behind, where the player stands, a bolt is a dot that goes away. What shows where it goes is the line of light it leaves in the air, from the fist to where it is; every point
+  // of it fades from the moment the bolt was there, so it is as long at any frame rate, and it is still there when the bolt has struck
+  var LINE = { bolt: { w: .075, life: .12, a: .6, col: [1.2, 2.6, 6.5], s: .34, far: .010 }, heavy: { w: .24, life: .42, a: 1, col: [1.5, 3.2, 8], s: 1.1, far: .026 } }, lines = [], _ln = new Float32Array(24), NEAR = [0, .02, .06, .14, .28, .5, .75, 1], IN = [0, .3, .7, 1, 1, 1, 1, 1];   // (more of its points lie near the fist, where they are far apart on the screen)
+  function drawLines(back) {
+    var now = F.time.value, eye = SR.R.camera.position; for (var i = lines.length - 1; i >= 0; i--) {
+      var l = lines[i], s = l.s, k = l.k, o = s.o; if (!l.end) { l.b.copy(s.p); if (s.gone) l.end = now; else { l.b.addScaledVector(s.d, -Math.min(back * s.speed, s.p.distanceTo(o))); var D = l.b.distanceTo(eye); F.glow(l.b.x, l.b.y, l.b.z, Math.max(k.s, D * k.far), k.col, .035, 1); } }
+      var since = l.end ? now - l.end : 0, b = l.b, L = b.distanceTo(o), L0 = Math.max(0, L - s.speed * (k.life - since)); if (since >= k.life || since < 0) { lines.splice(i, 1); continue; } if (L - L0 < .4) continue;
+      for (var j = 0; j < 8; j++) { var u = (L0 + (L - L0) * NEAR[j]) / L; _ln[j * 3] = o.x + (b.x - o.x) * u; _ln[j * 3 + 1] = o.y + (b.y - o.y) * u; _ln[j * 3 + 2] = o.z + (b.z - o.z) * u; }
+      F.strip(_ln, 8, function (j) { var x = _ln[j * 3] - eye.x, y = _ln[j * 3 + 1] - eye.y, z = _ln[j * 3 + 2] - eye.z; return Math.max(k.w, Math.sqrt(x * x + y * y + z * z) * .0042 * (s.heavy ? 1.7 : 1)) * (j ? 1 : .3); }, k.col, function (j) { var age = since + (L - L0) * (1 - NEAR[j]) / s.speed, q = Math.max(0, 1 - age / k.life); return k.a * q * Math.sqrt(q) * IN[j]; }, 0);
+    }
+  }
   // drawn every frame, as far on as the picture is between two steps: a bolt is a hot dart with a glow riding it
   var tail = new V3(), nose = new V3(), DARTS = { bolt: { w: .16, len: 5, col: [1.5, 3.1, 8] }, heavy: { w: .42, len: 8, col: [1.8, 3.6, 9] }, rivet: { w: .035, len: 2.4, col: [8, 3.4, .9] }, bullet: { w: .03, len: 4.5, col: [7, 4.2, 1.5] }, shell: { w: .10, len: 7, col: [9, 3.6, 1] }, flare: { w: .17, len: 2.4, col: [9, 2.4, .7] }, slag: { w: .8, len: 9, col: [7, 2.4, .45] }, spit: { w: .15, len: 2.6, col: [8, 3.4, .7] } };
-  SR.on('ribbons', function () { var i, back = (1 - G.al) * SR.STEP; for (i = 0; i < C.missiles.length; i++) { var m = C.missiles[i]; m.at.copy(m.p); if (m.t > 0) m.at.addScaledVector(m.v, -back); m.trail.add(m.at.x, m.at.y, m.at.z, 1); } for (i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, b = s.speed * back, L = Math.min(k.len, s.o.distanceTo(s.p) - b); if (L < .2) continue; nose.copy(s.p).addScaledVector(s.d, -b); tail.copy(nose).addScaledVector(s.d, -L); if (s.kind === 'slag') { F.flame(nose, tail, k.w, k.col, 1); F.glow(nose.x, nose.y, nose.z, 1.7, [8, 3.2, .8], .035, 1); continue; } F.tracer(nose, tail, k.w, k.col, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
-  C.clear = function () { C.shots.length = 0; C.missiles.forEach(function (m) { m.trail.end(); F.drop(m.glow); }); C.missiles.length = 0; C.aim.foe = C.aim.lock = null; };
+  SR.on('ribbons', function () { var i, back = (1 - G.al) * SR.STEP; for (i = 0; i < C.missiles.length; i++) { var m = C.missiles[i]; m.at.copy(m.p); if (m.t > 0) m.at.addScaledVector(m.v, -back); m.trail.add(m.at.x, m.at.y, m.at.z, 1); } drawLines(back); for (i = 0; i < C.shots.length; i++) { var s = C.shots[i], k = DARTS[s.kind] || DARTS.bullet, b = s.speed * back, L = Math.min(k.len, s.o.distanceTo(s.p) - b); if (L < .2) continue; nose.copy(s.p).addScaledVector(s.d, -b); tail.copy(nose).addScaledVector(s.d, -L); if (s.kind === 'slag') { F.flame(nose, tail, k.w, k.col, 1); F.glow(nose.x, nose.y, nose.z, 1.7, [8, 3.2, .8], .035, 1); continue; } F.tracer(nose, tail, k.w, k.col, s.kind === 'bolt' || s.kind === 'heavy' ? 3 : 0); } });
+  C.clear = function () { C.shots.length = lines.length = 0; C.missiles.forEach(function (m) { m.trail.end(); F.drop(m.glow); }); C.missiles.length = 0; C.aim.foe = C.aim.lock = null; };
 })();
