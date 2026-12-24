@@ -174,9 +174,12 @@
       '  return s;',
       '}',
       // painted wood; a panel with a bevelled edge: d metres inside it, n toward its nearest side
-      'vec3 oGrain(vec2 q, vec3 c) {',
-      low ? '  return c * (0.92 + 0.16 * oh2(floor(q * vec2(90.0, 3.0))));' : '  vec3 w = textureGrad(uSA, vec3(q.yx * 0.45 + vF.z * 7.0, SCAN_planks), dFdx(vQ.yx) * 0.45, dFdy(vQ.yx) * 0.45).rgb; return c * mix(1.0, dot(w, vec3(7.5)), 0.45);',
+      // (b: which board, x: where across it, -0.5 to 0.5, y: metres up it. The picture has nine boards side by side, upright:
+      // each of ours is the middle of one of them, so none of its joints or knots fall where ours have none)
+      'vec3 oBoard(float b, float x, float y, vec3 c) {',
+      low ? '  return c * (0.92 + 0.16 * oh2(floor(vec2((b + x) * 18.0, y * 3.0))));' : '  float k = oh2(vec2(b + 3.0, floor(vF.z * 97.0))); vec3 w = textureGrad(uSA, vec3(0.1143 + 0.1113 * floor(k * 8.99) + x * 0.086, y * 0.45 + k * 7.0, SCAN_planks), dFdx(vQ) * 0.45, dFdy(vQ) * 0.45).rgb; return c * mix(1.0, dot(w, vec3(7.5)), 0.45);',
       '}',
+      'vec3 oGrain(vec2 q, vec3 c) { float b = floor(q.x / 0.2); return oBoard(b, q.x / 0.2 - b - 0.5, q.y, c); }',
       'void oPanel(inout OS s, vec2 q, vec2 c, vec2 b) {',
       '  vec2 e = b - abs(q - c); float d = min(e.x, e.y); if (d < -0.01) return; vec2 n = e.x < e.y ? vec2(sign(q.x - c.x), 0.0) : vec2(0.0, sign(q.y - c.y));',
       '  float k = cv(d, max(oPx.x, oPx.y)), g = k * (1.0 - cv(d - 0.012, max(oPx.x, oPx.y))), f = k * (1.0 - cv(d - 0.05, max(oPx.x, oPx.y)));',
@@ -321,7 +324,7 @@
       '  } else if (oKd == 4.0) {',   // a loggia: its back wall, a shuttered door in it
       '    s.c = vWc * 0.96; s.o = 0.34 + 0.12 * smoothstep(0.0, 1.0, od); float dd = min(0.5 - ax, 2.15 - q.y); s.c = mix(s.c, vec3(0.62, 0.59, 0.52), cv(dd + 0.1, oPx.x)); if (dd > 0.0) { s.c = vSc * (0.55 + 0.45 * smoothstep(0.1, 0.5, fract(q.y / 0.05))) * (1.0 - 0.7 * ln(ax, 0.006, oPx.x)); s.o *= 0.9; }',
       '  } else if (oKd == 6.0) {',   // a gate of planks on iron straps
-      '    float pk = fract(q.x / 0.145), id = floor(q.x / 0.145); s.c = oGrain(q + vec2(0.0, oh2(vec2(id, 1.0)) * 5.0), vSc) * (0.82 + 0.36 * oh2(vec2(id, 2.0))) * (1.0 - 0.7 * ln(min(pk, 1.0 - pk), 0.045, oPx.x / 0.145)) * (1.0 - 0.75 * ln(ax, 0.006, oPx.x)); s.r = 0.75;',
+      '    float pk = fract(q.x / 0.145), id = floor(q.x / 0.145); s.c = oBoard(id, pk - 0.5, q.y, vSc) * (0.82 + 0.36 * oh2(vec2(id, 2.0))) * (1.0 - 0.7 * ln(min(pk, 1.0 - pk), 0.045, oPx.x / 0.145)) * (1.0 - 0.75 * ln(ax, 0.006, oPx.x)); s.r = 0.75;',
       '    float st = min(0.035 - min(abs(q.y - oH * 0.2), abs(q.y - oH * 0.78)), ax - oHw * 0.3), sc = cv(st, oPx.y); s.c = mix(s.c, vec3(0.045, 0.04, 0.036), sc); s.r = mix(s.r, 0.5, sc);',
       '  } else if (oKd == 7.0) { s.c = vWc * 0.93; s.o = 0.72; s.r = 0.9; }',
       '  else if (oKd == 9.0) { s.c = vWc * 0.4; s.o = 0.05; s.r = 1.0; }',
@@ -432,7 +435,7 @@
         .replace('#include <normal_fragment_maps>', 'normal = normalize(mat3(viewMatrix) * oWorld(oNm));')
         .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += oEm;').replace('#include <lights_fragment_end>', LIT);
     };
-    m.customProgramCacheKey = function () { return 'open5' + (low ? 'L' : ''); };
+    m.customProgramCacheKey = function () { return 'open6' + (low ? 'L' : ''); };
     if (!O.U.uTrim.value) return;
     // (the leaf's and the outline's functions are cut out of the same code)
     var need = ['struct OS', 'float oh(float', 'float oh2(', 'float cv(', 'float ln(', 'float pl(', 'float oOut('].map(function (k) { var i = code.indexOf(k); return code.slice(i, code.indexOf('\n', i)); }).join('\n');
