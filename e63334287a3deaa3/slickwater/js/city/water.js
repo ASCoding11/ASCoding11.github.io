@@ -134,7 +134,7 @@
     var q = R.q.sea, seg = q === 2 ? 200 : q === 1 ? 140 : 12, g = new T.PlaneGeometry(2, 2, seg, seg), INNER = 420, OUTER = 9000, gi; g.rotateX(-Math.PI / 2);   // fine under the camera, out past the horizon
     var gp = g.attributes.position; for (gi = 0; gi < gp.count; gi++) { var ux = gp.getX(gi), uz = gp.getZ(gi); gp.setX(gi, ux * INNER + Math.pow(Math.abs(ux), 4) * ux * (OUTER - INNER)); gp.setZ(gi, uz * INNER + Math.pow(Math.abs(uz), 4) * uz * (OUTER - INNER)); }
     var tex = new T.DataTexture(PLAN || new Uint8Array(2), PLAN ? NX * PN : 1, PLAN ? NZ * PN : 1, T.RGFormat, T.UnsignedByteType); tex.anisotropy = 4; tex.magFilter = T.LinearFilter; tex.minFilter = T.LinearMipmapLinearFilter; tex.generateMipmaps = true; tex.unpackAlignment = 1; tex.needsUpdate = true;
-    var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU, uRain: RP.Facade.U.uRain });
+    var u = Object.assign(T.UniformsUtils.clone(T.UniformsLib.fog), { uTime: { value: 0 }, tLand: { value: tex }, tWave: { value: wavePicture(q ? 512 : 256) }, uSwell: { value: q > 0 ? 1 : 0 }, tWake: { value: null }, uWake: { value: new T.Vector4(0, 0, 1, 0) } }, RP.Sky.U, RP.CityLight.U, { uHazeRing: RP.Sky.fogU, uRain: RP.Facade.U.uRain, uUnder: RP.Sky.underU });
     if (RP.Sky.roomU) u.uRooms = RP.Sky.roomU;
     var wv = WAVES.map(function (w) { return 'vec4(' + w.map(function (n) { return n.toFixed(3); }).join(',') + ')'; });
     S.mat = new T.ShaderMaterial({
@@ -146,7 +146,7 @@
         '  h *= uSwell * (1.0 - smoothstep(150.0, 400.0, length(p.xz - cameraPosition.xz))); w.y += h; vW = w.xyz; vH = h;',   // (the grid is too coarse for it further out)
         '  vec4 mvPosition = viewMatrix * w; gl_Position = projectionMatrix * mvPosition;', '#include <fog_vertex>', '}'].join('\n'),
       fragmentShader: [
-        RP.Sky.GLSL, 'uniform float uRain; uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
+        RP.Sky.GLSL, 'uniform float uRain; uniform float uUnder; uniform float uTime; uniform sampler2D tLand; uniform sampler2D tWave; uniform sampler2D tWake; uniform vec4 uWake; varying vec3 vW; varying float vH;', '#include <fog_pars_fragment>', RP.CityLight.MIRROR,
         'float net(vec2 p){ vec2 i = floor(p), f = p - i; float a = 8.0, b = 8.0; for (int y = -1; y < 2; y++) for (int x = -1; x < 2; x++) { vec2 g = vec2(float(x), float(y)), c = mod(i + g, 289.0), d = g + fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - f; float l = dot(d, d); if (l < a) { b = a; a = l; } else if (l < b) b = l; } return sqrt(b) - sqrt(a); }',
         // rain on it: each drop leaves a ring that widens and dies, one to a square of the grid (xy: slope, z: the bright crown of the first moment)
         'vec4 h4(vec2 c){ return fract(sin(vec4(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)), dot(c, vec2(7.13, 41.9)), dot(c, vec2(19.7, 3.3)))) * 4375.85); }',
@@ -154,7 +154,7 @@
         'void main(){',
         '  vec3 V = cameraPosition - vW; float dist = length(V); V /= dist; vec2 p = vW.xz; vec2 lu = (p - vec2(' + X0 + '.0, ' + Z0 + '.0)) / vec2(' + NX * PX + '.0, ' + NZ * PX + '.0), lo = step(vec2(0.0), lu) * step(lu, vec2(1.0));',
         '  vec2 plan = texture2D(tLand, lu).rg; float land = plan.r * lo.x * lo.y;',
-        '  vec3 light = uSunC * 0.8 + uSkyC * 0.6;',
+        '  vec3 light = uSunC * 0.8 + uSkyC * 0.6 * (1.0 + 2.2 * uUnder * smoothstep(60.0, 240.0, cameraPosition.y));',
         // land that isn't in yet: flat ground in the haze
         '  if (land > 0.75 && dist > 160.0) { float street = smoothstep(0.55, 0.95, plan.g), park = smoothstep(0.40, 0.10, plan.g); vec3 g = mix(mix(vec3(0.115, 0.11, 0.105), vec3(0.092, 0.090, 0.088), street), vec3(0.050, 0.070, 0.024), park); vec3 lt = light;',
         '    if (uNK.x > 0.0) { float w = max(length(dFdx(p)), length(dFdy(p))); vec2 c = floor(p / 27.0), d = p - (c + 0.5) * 27.0 - (fract(sin(vec2(dot(c, vec2(12.71, 31.17)), dot(c, vec2(26.95, 18.33)))) * 4375.85) - 0.5) * 11.0; float k = mix(2.6 * exp(-dot(d, d) / 90.0) + 0.35, 1.0, smoothstep(5.0, 16.0, w)); lt += cityLamps(vec3(p.x, 0.0, p.y), vec3(0.0, 1.0, 0.0)) * mix(0.25, 1.0, street) * (1.0 - 0.85 * park) * k; }',
@@ -167,14 +167,14 @@
         '  float crown = 0.0; if (uRain > 0.02) { spread += 0.0035 * uRain; float px = max(length(dFdx(p)), length(dFdy(p))), k = smoothstep(0.10, 0.03, px); if (k > 0.0) { vec3 a = drops(p * 2.3, px * 2.3), b = drops(p.yx * 3.7 + 11.3, px * 3.7); sl += (a.xy * 1.5 + b.yx * 1.1) * k; crown = (a.z + b.z * 0.7) * k; } }',
         // (a wave's back leans away from a low eye, and the crest before it hides most of that: left alone it shone like foam)
         '  { vec2 hv = V.xz / max(length(V.xz), 1e-3); float aw = min(-dot(sl, hv) - 0.02, 0.0); sl += hv * aw * smoothstep(0.7, 0.2, V.y); }',
-        '  vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
-        '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * mix(1.6, 1.1, high) * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + mix(18.0, 16.0, high) * pow(rough, 1.5));',
+        '  spread = mix(spread, 0.0125, 0.6 * uUnder * high); vec3 N = normalize(vec3(-sl.x, 1.0, -sl.y)); float rough = sqrt(spread);',
+        '  vec3 Nv = normalize(N + vec3(V.x, 0.0, V.z) * rough * mix(1.6, 1.1, high) * (1.0 - V.y)); float cv = max(dot(Nv, V), 0.02), fres = 0.02 + 0.98 * pow(1.0 - cv, 5.0 * exp(-2.0 * rough)) / (1.0 + mix(18.0, 16.0 * (1.0 - uUnder), high) * pow(rough, 1.5));',
         '  vec3 rf = reflect(-V, Nv); rf.y = abs(rf.y) + 0.01; rf = normalize(rf); vec3 refl = paneMirror(cityMirror(vW + vec3(0.0, 0.3, 0.0), rf, 1.5 + rough * 22.0), 1.0);',
         // (in fog there is no sky to mirror, only the fog)
         '  refl = mix(refl, hazeAt(vec3(rf.x, 0.02, rf.z)), 1.0 - exp(-uHazeRing[32].x * 420.0));',
         // the river itself: silt and green, a little lighter where the light comes through a crest
         '  float sun = cityOut(p) ? 1.0 : citySun(vW, vec3(0.0)), open = citySky(vW, vec3(0.0)); { vec2 e = abs((p - uCity.xy) * uCity.z - 0.5); open = mix(open, 1.0, smoothstep(0.30, 0.49, max(e.x, e.y))); } vec3 lit = uSunC * max(uSunDir.y, 0.0) * sun + uSkyC * open; vec3 body = lit * vec3(0.036, 0.047, 0.038) + lit * vec3(0.006, 0.013, 0.010) * smoothstep(0.45, 0.95, crest) * (1.0 - smoothstep(40.0, 260.0, dist));',
-        '  vec3 col = mix(body, refl, fres);',
+        '  body *= 1.0 + vec3(5.6, 4.7, 4.6) * uUnder * high; vec3 col = mix(body, refl, fres);',
         '  vec3 H = normalize(uSunDir + V); vec2 hs = -H.xz / max(H.y, 0.05) - sl; float s2 = spread * 0.5 + 0.0030;',
         '  float gl = exp(-0.5 * dot(hs, hs) / s2) / (6.2832 * s2) * (0.02 + 0.98 * pow(1.0 - max(dot(H, V), 0.0), 5.0)) / (4.0 * pow(max(H.y, 0.2), 4.0) * max(V.y, 0.06)); col += uSunC * min(gl * 0.55, mix(5.0, 0.05, smoothstep(0.2, 0.55, uSunDir.y))) * sun;',
         '  col += lit * 0.13 * crown;',
