@@ -25,7 +25,7 @@
   var T = THREE, M = RP.M, C = RP.Crowd = { list: [], MAX: 300, near: 0, drawn: 0 }, W = 256, NB = 67;
   // (js/peds.js has actors of its own for those on their way: these are for the others, js/idlers.js)
   //        full actors at most, within so many metres; how far the finer of the two far shapes goes; how far anybody is drawn
-  var Q = { low: [2, 11, 13, 90, 24, 48], medium: [6, 17, 12, 150, 33, 65], high: [10, 28, 42, 200, 75, 130] };   // (near ones, how near; the finer far shape up to; seen up to; the simple shape from; the simplest, some 25 pixels tall, from)
+  var Q = { low: [2, 11, 13, 90, 22, 38, 62], medium: [6, 17, 12, 150, 25, 42, 78], high: [10, 28, 42, 200, 75, 130, 170] };   // (near ones, how near; the finer far shape up to; seen up to; the simple shape from; the next, some 40 pixels tall, from; the simplest, some 20, from)
   var ACTS = { walk: 32, run: 24, stand: 40, chat: 48, phone: 40, text: 40, cower: 24, lean: 40, leanText: 40, sit: 40, film: 16, handsUp: 32 }, SEC = { stand: 8, chat: 7, phone: 8, text: 8, cower: 3, lean: 5, leanText: 5, sit: 5, film: 3, handsUp: 5 };
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0, packed = null, coming = {};
 
@@ -139,12 +139,12 @@
     else { atlas = new T.DataArrayTexture(new Uint8Array(W * W * 4 * nb), W, W, nb); atlas.format = T.RGBAFormat; atlas.encoding = T.sRGBEncoding; atlas.minFilter = T.LinearMipmapLinearFilter; atlas.magFilter = T.LinearFilter; atlas.generateMipmaps = true; atlas.anisotropy = low ? 1 : 4; atlas.needsUpdate = true; }
     C.TINTS = [null].concat(RP.Chars.CLOTH || []);
     cv = document.createElement('canvas'); cv.width = cv.height = W; cx = cv.getContext('2d', { willReadFrequently: true });
-    var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 3900, nb * 15000, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
+    var mat = patch(new T.MeshStandardMaterial({ roughness: 0.92, metalness: 0 }), 'gb-crowd', true); mesh = new T.BatchedMesh(C.MAX, nb * 4100, nb * 15500, mat); mesh.name = 'crowd'; mesh.sortObjects = false; mesh.frustumCulled = false; mesh.receiveShadow = true; RP.R.scene.add(mesh);
     brollies = new T.InstancedMesh(RP.Motion.farUmbrella(), new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, side: T.DoubleSide }), C.MAX); brollies.setColorAt(0, new T.Color(1, 1, 1)); brollies.count = 0; brollies.visible = false; brollies.frustumCulled = false; brollies.castShadow = !low; RP.R.scene.add(brollies);
     var many = function (g, n, name) { var o = new T.InstancedMesh(g, new T.MeshStandardMaterial({ vertexColors: !!g.attributes.color, roughness: 0.75, side: name === 'prams' ? T.DoubleSide : T.FrontSide }), n); o.setColorAt(0, new T.Color(1, 1, 1)); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = !low; o.name = name; RP.R.scene.add(o); return o; }; sacks = many(sack(), C.MAX, 'sacks'); sacks.material.side = T.DoubleSide; things = many(RP.Motion.farThing(), C.MAX, 'things'); prams = many(RP.Motion.farStroller(), 24, 'prams');
     if (!low) { mesh.castShadow = true; mesh.customDepthMaterial = patch(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), 'gb-crowd-shade', false);
       // (a shadow does not show how many corners a person has: for its picture everybody is one of the simple shapes)
-      var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : 3; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };
+      var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : h.d < 25 ? 3 : 4; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };
       mesh.onAfterShadow = function () { was.forEach(function (h) { mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[h.lod]); }); was.length = 0; }; }
   }
   // one more body: its shapes, its small picture; the first of each sex also gives the poses
@@ -154,7 +154,7 @@
       REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name; REF[sex].done = {};
     }
     var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
-    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2), simple(g2, 0.135)], id;
+    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2), simple(g2, 0.135), simple(g2, 0.2)], id;
     // (about 3500 points a body. Should the room ever run out it grows: a full buffer throws, and the whole crowd would be switched off)
     var nv = 0, ni = 0; gs.forEach(function (g) { nv += g.attributes.position.count; ni += g.index.count; }); if (nv > mesh.unusedVertexCount || ni > mesh.unusedIndexCount) { var haveV = mesh.geometry.attributes.position ? mesh.geometry.attributes.position.count : 0, haveI = mesh.geometry.index ? mesh.geometry.index.count : 0; if (haveV) { console.warn('crowd: more room for bodies'); mesh.setGeometrySize(haveV + nv * 6, haveI + ni * 6); } }
     id = gs.map(function (g) { return mesh.addGeometry(g); });
@@ -267,7 +267,7 @@
       if (act === 'walk' || act === 'run') h.phase = (h.phase + h.speed * dt / (REF[S.sex][act] * h.size * S.h)) % 1; else h.off = (h.off + dt / SEC[act]) % 1;
       var f = r + Math.min(0.9999, act === 'walk' || act === 'run' ? h.phase : h.off) * N; if (h.was !== act) { if (h.was) { h.f1 = h.f0; h.w = 1; } h.was = act; } h.f0 = f; if (h.w > 0) h.w = Math.max(0, h.w - dt / 0.33);
       var o = h.id * 4; D[o] = f; D[o + 1] = h.f1; D[o + 2] = S.layer; D[o + 3] = h.w; var t4 = C.MAX * 4 + o, hc = hairs(h, S); D[t4] = h.tint; D[t4 + 1] = hc.r; D[t4 + 2] = hc.g; D[t4 + 3] = hc.b; t4 += C.MAX * 4; D[t4] = S.coat[0]; D[t4 + 1] = S.coat[1]; D[t4 + 2] = S.coat[2]; D[t4 + 3] = S.coat[3] || 0; t4 += C.MAX * 4; hc = dyes(h); D[t4] = hc.r; D[t4 + 1] = hc.g; D[t4 + 2] = hc.b;
-      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : h.d > q[5] * (h.lod === 3 ? 0.93 : 1) ? 3 : h.d > q[4] * (h.lod >= 2 ? 0.93 : 1) ? 2 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
+      var l = h.d < q[2] * (h.lod === 0 ? 1.1 : 1) ? 0 : h.d > q[6] * (h.lod === 4 ? 0.93 : 1) ? 4 : h.d > q[5] * (h.lod >= 3 ? 0.93 : 1) ? 3 : h.d > q[4] * (h.lod >= 2 ? 0.93 : 1) ? 2 : 1; if (l !== h.lod) { h.lod = l; mesh.setGeometryIdAt(h.id, S.id[l]); }
       _m.compose(h.pos, _q.setFromAxisAngle(UP, h.yaw), _s.setScalar(S.h * h.size)); mesh.setMatrixAt(h.id, _m);
       var w = h.d < 110 ? holds(h) : null, F = w && h.d < (w === 'coffee' ? 40 : 75) && RP.Motion.FAR[w];
       if (w === 'stroller' && np < 24) { _s.set(0, 0, 0.4 * S.h * h.size).applyQuaternion(_q).add(h.pos); _m.compose(_s, _q, _t.setScalar(S.h * h.size)); prams.setMatrixAt(np, _m); prams.setColorAt(np++, _c.copy(RP.col(hue(h, w)))); }
