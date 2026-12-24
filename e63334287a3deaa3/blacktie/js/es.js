@@ -378,6 +378,7 @@
     'Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.': 'Consejo: si vas agachado, los guardias tardan mucho más en notarte. Si apuntas un arma, mucho menos.',
     'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.': 'Consejo: el primer guardia que te ve tarda un momento en dar el aviso. Detenlo a tiempo y nadie más se enterará.',
     'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.': 'Consejo: los guardias no ven a través de las hojas ni del humo. Tú tampoco, así que mira el mapa pequeño.',
+    'Tip: keep out of the lamplight. In the dark, guards take longer to notice you.': 'Consejo: aléjate de las luces. En la oscuridad, los guardias tardan más en notarte.',
     'Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.': 'Consejo: dispara desde la cobertura y vuelve a esconderte para recargar. El blindaje no lo detiene todo.',
     'Tip: a grenade moves men who will not leave their cover.': 'Consejo: una granada hace salir a los que no dejan su cobertura.',
     'Tip: first aid and armour lie at the edges of the square.': 'Consejo: hay botiquines y blindaje en los bordes de la plaza.',
