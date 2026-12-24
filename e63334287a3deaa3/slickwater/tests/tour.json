@@ -788,5 +788,9 @@
 {"area": "lowereast", "name": "The bank tower at 72 Second Avenue", "at": [1422, 2.5, 3240, 45, 26]},
 {"area": "lowereast", "name": "First Avenue at 9th Street, the sky-blue corner", "at": [1650, 2.5, 2856, 300, 14]},
 {"area": "lowereast", "name": "Avenue A at 13th Street, red with cream bands", "at": [1862, 2.5, 2545, 310, 20]},
+{"area": "lowereast", "name": "Bayard Street under its paper lanterns", "at": [1395, 1.8, 4631, 278, 12]},
+{"area": "lowereast", "name": "Eldridge Street, the arched row at 42 to 48", "at": [1700, 2.5, 4400, 75, 22]},
+{"area": "lowereast", "name": "218 Grand Street, grey-blue and red", "at": [1332.4, 2.2, 4221, 20, 26]},
+{"area": "lowereast", "name": "The stepped glass hotel on Mulberry Street", "at": [1255, 2.2, 4733, 49, 26]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]

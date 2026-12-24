@@ -269,6 +269,7 @@
       city/landmarks/lowereastown
       city/landmarks/lowereastbank
       city/landmarks/lowereastneon
+      city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
       city/landmarks/lowereastwestnew
