@@ -65,7 +65,9 @@ takes pictures. Not good yet:
 - `tests/people-check.js`, "no pose jumps", failed once in some fourteen runs (December 24) and never in 677 rounds of the same moves alone. Cause unknown; the check now says which move and joint.
 
 - Blank test pictures (only the HUD on the page's background) are not a fault of the game: `../autores.js` resizes the canvas when frames are slow, which empties it, and a test that steps by hand takes its picture before the next frame. `AutoRes.off()` at the start of the test stops it.
-- Short hair: the edge is soft from a metre on (Medium and High, `SOFT` in `furOf`), but still a little too even at 1.6 m, like the edge of a wig. Curly hair still shows light specks at its outline.
+- Short hair: the edge is soft from a metre on (Medium and High, `SOFT` in `furOf`), but still a little too even at 1.6 m, like the edge of a wig.
+
+- nyf16's hair from 2 m on: a strip of forehead shows between the fringe and the crown (the strands of the lighter hair are too few there). nyf03: faint straight lines across the chest, in her picture itself.
 
 ## Speed
 
