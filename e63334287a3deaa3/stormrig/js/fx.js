@@ -48,7 +48,7 @@
     ' if (uHL.w > 0.0) { vec3 d = p - uHL.xyz; float r2 = dot(d, d) + 1e-4, c = dot(d, uHD.xyz) / sqrt(r2); l += vec3(1.0, 0.86, 0.62) * uHL.w * smoothstep(uHD.w, uHD.w + 0.06, c) / (1.0 + r2 * 0.25); } return min(l, vec3(1.5)); }'].join('\n');
   F.kit.ROOM = ROOM; F.kit.room = { uPL: PL, uPC: PC, uHL: HL, uHD: HD };   // (and R.vol)
   // eyes used to the dark are blinded by less: how bright fire burns in this air (an atmosphere's fireK)
-  var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); });   // without the glow of the better settings, fire that hot is only white
+  var FK = { value: 1 }; SR.on('atmos', function (a) { FK.value = (a.fireK || 1) * (R.post ? 1 : .4); }); F.kit.fire = FK;   // without the glow of the better settings, fire that hot is only white
   var ME = { value: new T.Vector4() }, _me = V();   // the hero as the eye sees them (w 0: nobody to keep clear)
   // the headlamp in use: a SpotLight, or null
   F.spot = null;

@@ -14,7 +14,7 @@
   var KET = { 9: { c: 0x363b41, p: 4 }, 10: { c: 0x64291f, p: 4 }, 11: { c: 0x46301f, u: 0x23170f }, 12: { c: 0x84492e }, 0: { c: 0x33594f, r: .55, k: .15, u: 0x4a4744, w: 1, p: 4 }, 15: { c: 0xc9bfa4, r: .7, k: 0, w: 1 }, 6: { c: 0x0a0806, r: .08, m: .1 }, 7: { c: 0x3a1a08 } };
   S.material = function (name, opts) {
     opts = opts || {}; var z = name === 'kettle' ? KET : {}, lv = name === 'kittiwake' && S.LIVERY[opts.livery || 0]; if (lv && lv.shell != null) z = { 0: { c: lv.shell }, 2: { c: lv.trim }, 1: { c: lv.under } };
-    var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v' }); m.userData.u.uWet = R.wet; return m;
+    var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v', lens: name === 'kettle' }); m.userData.u.uWet = R.wet; return m;
   };
   R.later.push(function (L, add) { ['kettle', 'kittiwake'].forEach(function (n) { if ((L.rigs || []).indexOf(n) < 0) return; var m = S.material(n), r = Rig.make(Rig.protos[n], m); add(r.group, function () { r.dispose(); m.dispose(); }); }); });
   // whoever is inside the Kettle is a size bigger than they were: shoulders and hips set out, and padded canvas under the plate
@@ -77,8 +77,8 @@
     v = s.visor.x; set(by, 'brow', -1.05 * v); set(by, 'cheek_l', .30 * v); set(by, 'cheek_r', .30 * v); set(by, 'chin', .36 * v); by.cheek_l.slide = by.cheek_r.slide = by.chin.slide = v;
   };
   SP.kettle = function (by, s, dt) {
-    var t = this.t, c = Math.sin(t * (9 + 8 * (this.heat || 0))) * (.012 + .02 * (this.heat || 0)); this.ram = this.ram || { x: 0, v: 0 }; if (dt > 0) M.spring(this.ram, this.ramTo || 0, 38, .55, Math.min(dt, 1 / 30));
-    set(by, 'needle', -2.1 + 4.2 * M.clamp(s.needle.x, 0, 1.1) + Math.sin(t * 41) * .02); if (by.ram_head) by.ram_head.slide = this.ram.x; set(by, 'chimney_l', c); set(by, 'chimney_r', -c * .8); set(by, 'port', 2.1 * s.port.x); if (by.winch) by.winch.turn = this.reel || 0; set(by, 'belly', (this.doorOpen || -1.6) * s.door.x);
+    var t = this.t, c = Math.sin(t * (9 + 8 * (this.heat || 0))) * (.012 + .02 * (this.heat || 0)); this.ram = this.ram || { x: 0, v: 0 }; if (dt > 0) M.spring(this.ram, this.ramTo || 0, 38, .55, Math.min(dt, 1 / 30)); var j = this.jar = this.jar || { x: 0, v: 0 }; if (dt > 0) M.spring(j, 0, 30, .15, Math.min(dt, 1 / 30));   // (jar: every footfall rings in the chimneys)
+    set(by, 'needle', -2.1 + 4.2 * M.clamp(s.needle.x, 0, 1.1) + Math.sin(t * 41) * .02); if (by.ram_head) by.ram_head.slide = this.ram.x; set(by, 'chimney_l', c + j.x); set(by, 'chimney_r', j.x * .85 - c * .8); set(by, 'port', 2.1 * s.port.x); if (by.winch) by.winch.turn = this.reel || 0; set(by, 'belly', (this.doorOpen || -1.6) * s.door.x);
     if (by.boiler) { by.boiler.pos.x = Math.sin(t * 47) * .0018 * (1 + 3 * (this.heat || 0)); by.boiler.pos.y = Math.sin(t * 53) * .0018 * (1 + 3 * (this.heat || 0)); }
   };
   // where light, sparks and jets come out, in the world, from the drawn pose

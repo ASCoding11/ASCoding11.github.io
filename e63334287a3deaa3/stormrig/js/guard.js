@@ -28,7 +28,7 @@
     if (m.see >= 1 && m.gm !== 'chase') { set(m, 'chase'); m.armed = 1; SR.emit('spotted', m); others(m); }
     else if (m.see > .32 && m.gm === 'round') { set(m, 'hm'); m.stop(); m.turnTo(m.sx, m.sz); SR.emit('hm', m); }
     if (m.gm === 'round') { m.strafe = false; m.armed = 0; round(m, dt); }
-    else if (m.gm === 'hm') { m.armed = 0; m.lookA = M.damp(m.lookA || 0, 0, 5, dt); if (m.gt < .9) { m.stop(); m.turnTo(m.sx, m.sz); m.strafe = true; } else { m.strafe = false; if (!m.path && !m.there) { m.there = goto(m, m.sx, m.sz, D.walk * 1.15, 1.0) ? 1 : 2; } if (!m.path && m.there) { m.there = 0; set(m, 'look'); m.lookN = 0; m.stop(); } } }
+    else if (m.gm === 'hm') { m.armed = 0; m.lookA = M.damp(m.lookA || 0, 0, 5, dt); if (m.gt < .9) { m.stop(); m.turnTo(m.sx, m.sz); m.strafe = true; } else { m.strafe = false; if (!m.path && !m.there) { m.there = goto(m, m.sx, m.sz, D.walk * 1.15, 1.0) ? 1 : 2; } if (!m.path && m.there) { m.there = 0; set(m, 'look'); m.lookN = 0; m.lookT = 1.1; m.stop(); } } }
     else if (m.gm === 'look') { look(m, dt, .62); if (!m.path && m.lookT <= 0) { if (m.lookN++ < 2) { var a = Math.random() * 6.28, r = M.rnd(2, 5); if (!goto(m, m.pos.x + Math.sin(a) * r, m.pos.z + Math.cos(a) * r, D.walk)) m.stop(); m.lookT = M.rnd(1.6, 2.6); } else { set(m, 'round'); SR.emit('lost', m, 'bored'); } } else if (!m.path) m.lookT -= dt; }
     else if (m.gm === 'chase') {
       m.strafe = false; m.lookA = 0; var d = Math.hypot(P.pos.x - m.pos.x, P.pos.z - m.pos.z), seen = G.time - (m.lastSee || 0) < .35, lead = M.clamp(d / (D.run + 1.5), 0, .7), lx = P.pos.x + P.v.x * lead, lz = P.pos.z + P.v.z * lead;

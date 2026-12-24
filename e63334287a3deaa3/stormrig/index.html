@@ -57,7 +57,7 @@ if (window.SR_LOCKED) { document.getElementById('app').remove(); document.getEle
 else {
   /* Load order matters: three.js, the shared slow-computer helper, then one file per system (see DESIGN.md), the levels, and boot.js. */
   ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', '../autores.js'].concat(
-    ['core', 'render', 'world', 'mat', 'rooms', 'input', 'anim', 'rag', 'poses', 'chars', 'mouths', 'face', 'rig', 'suit', 'fx', 'water', 'pool', 'wake', 'cam', 'combat', 'props', 'foes', 'hatch', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'way', 'lines', 'story', 'main', 'wait', 'menu', 'touch', 'build', 'suitup', 'hermit', 'pour', 'fresnel', 'breakwater', 'breach', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'levels/opening', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
+    ['core', 'render', 'world', 'mat', 'rooms', 'input', 'anim', 'rag', 'poses', 'chars', 'mouths', 'face', 'rig', 'suit', 'fx', 'flame', 'water', 'pool', 'wake', 'cam', 'combat', 'props', 'foes', 'hatch', 'dig', 'machine', 'use', 'foot', 'kettle', 'guard', 'bird', 'audio', 'hud', 'way', 'lines', 'story', 'main', 'wait', 'menu', 'touch', 'build', 'suitup', 'hermit', 'pour', 'fresnel', 'breakwater', 'breach', 'levels/mine', 'levels/boil', 'levels/coast', 'levels/harbour', 'levels/eye', 'levels/crown', 'levels/patrol', 'levels/opening', 'boot'].map(function (s) { return 'js/' + s + '.js'; })
   ).forEach(function (f) { document.write('<script src="' + f + '"><\/script>'); });
 }
 </script>

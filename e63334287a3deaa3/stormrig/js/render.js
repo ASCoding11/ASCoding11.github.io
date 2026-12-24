@@ -137,6 +137,14 @@
     var v = R.volData; if (!v) return 1; var fx = M.clamp((x - v.x) / v.cell - .5, 0, v.nx - 1.001), fy = M.clamp((y - v.y) / v.cell - .5, 0, v.ny - 1.001), fz = M.clamp((z - v.z) / v.cell - .5, 0, v.nz - 1.001), i = fx | 0, j = fy | 0, k = fz | 0, a = fx - i, b = fy - j, c = fz - k, s = 0;
     for (var n = 0; n < 8; n++) { var w = (n & 1 ? a : 1 - a) * (n & 2 ? b : 1 - b) * (n & 4 ? c : 1 - c); if (w < 1e-4) continue; var o = ((k + (n >> 2)) * v.nx * v.ny + (j + (n >> 1 & 1)) * v.nx + i + (n & 1)) * 4, l = v.a[o] * .3 + v.a[o + 1] * .55 + v.a[o + 2] * .15; s += w * l; } return s / 255;
   };
+  // its colour there (in units of light), and out of the places round about the side most of it comes from: { d: towards it (level), c: its colour, brightest part 1, l: how bright }
+  R.tintAt = function (x, y, z, out) {
+    var v = R.volData; if (!v) return out.setRGB(0, 0, 0); var i = M.clamp(Math.round((x - v.x) / v.cell - .5), 0, v.nx - 1), j = M.clamp(Math.round((y - v.y) / v.cell - .5), 0, v.ny - 1), k = M.clamp(Math.round((z - v.z) / v.cell - .5), 0, v.nz - 1), o = (k * v.nx * v.ny + j * v.nx + i) * 4, a = v.a[o] / 255, b = v.a[o + 1] / 255, c = v.a[o + 2] / 255; return out.setRGB(a * a * 4, b * b * 4, c * c * 4);
+  };
+  var _sc = new T.Color(); R.sideOf = function (x, y, z, out) {
+    var i, n, l, sw = 0; out.d.set(0, 0, 0); out.c.setRGB(0, 0, 0); out.l = 0; for (n = 0; n < 3; n++) for (i = 0; i < 12; i++) { var a = i / 12 * 6.2832 + n * .17, r = 1.6 + n * 1.7; R.tintAt(x + Math.sin(a) * r, y, z + Math.cos(a) * r, _sc); l = _sc.r * .3 + _sc.g * .55 + _sc.b * .15; var w = l * l; sw += w; out.d.x += Math.sin(a) * w; out.d.z += Math.cos(a) * w; out.c.r += _sc.r * w; out.c.g += _sc.g * w; out.c.b += _sc.b * w; if (l > out.l) out.l = l; }
+    if (sw > 0) { var m = Math.max(out.c.r, out.c.g, out.c.b); if (m > 0) out.c.multiplyScalar(1 / m); } if (out.d.lengthSq() > 1e-12) out.d.normalize(); return out;
+  };
   R.setVolume = function (v) {
     R.volData = v || null; var U = R.vol, t = v ? R.volTex(v) : R._vol0; U.tVolA.value = t[0]; U.tVolB.value = t[1]; U.uVolO.value.w = 0;
     if (v) { U.uVolO.value.set(v.x, v.y, v.z, 1); U.uVolS.value.set(1 / (v.nx * v.cell), 1 / (v.ny * v.cell), 1 / (v.nz * v.cell)); }
@@ -175,8 +183,15 @@
       'if ( uWay.w > 0.0 ) { vec3 sp = - vViewPosition; float sl = length( uWay.xyz ), st = dot( sp, uWay.xyz ) / sl, sf = sl - uWay.w - st; if ( sf > 0.0 && dot( sp - uWay.xyz, viewMatrix[ 1 ].xyz ) > - 0.7 ) {',
       ' float sr = length( sp - uWay.xyz * ( st / sl ) ), sw = max( 0.55, st / sl ); if ( ( 1.0 - smoothstep( sw * 0.6, sw, sr ) ) * min( 1.0, sf * 6.0 ) > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; } }'].join('\n'));
   };
+  // And with a wall close behind, the hero's own chimneys and helmet, when they come right up to the lens, and anybody thrown past it: they thin out in the same dots, from a metre or so on (gone at a, whole again from b). Not in scenes, which go close on purpose
+  R.lensU = { value: 0 };
+  R.lens = function (sh, a, b) {
+    sh.uniforms.uLens = R.lensU; sh.fragmentShader = 'uniform float uLens;\n' + sh.fragmentShader.replace('#include <clipping_planes_fragment>', ['#include <clipping_planes_fragment>',
+      'if ( uLens > 0.0 ) { float ld = length( vViewPosition ); if ( ld < ' + b.toFixed(2) + ' && ( 1.0 - smoothstep( ' + a.toFixed(2) + ', ' + b.toFixed(2) + ', ld ) ) * uLens > fract( 52.9829189 * fract( dot( gl_FragCoord.xy, vec2( 0.06711056, 0.00583715 ) ) ) ) ) discard; }'].join('\n'));
+  };
   SR.on('drawn', function () {
-    var P = SR.G.player, c = R.camera, u = R.wayU.value, l; if (!P || !P.cpos || P.kind === 'bird' || SR.G.cine || SR.Cam.cine || P.actor && !P.actor.root.visible) { u.w = 0; return; }
+    var P = SR.G.player, c = R.camera, u = R.wayU.value, l; R.lensU.value = P && !SR.G.cine && !SR.Cam.cine ? P.kind === 'foot' ? .55 : .78 : 0;   // (never quite: who else would one be looking at)
+    if (!P || !P.cpos || P.kind === 'bird' || SR.G.cine || SR.Cam.cine || P.actor && !P.actor.root.visible) { u.w = 0; return; }
     c.updateMatrixWorld(); wayAt.copy(P.cpos).applyMatrix4(c.matrixWorldInverse); l = wayAt.length(); u.set(wayAt.x, wayAt.y, wayAt.z, Math.max(.2, Math.min(.5, l * .3)));
   });
 

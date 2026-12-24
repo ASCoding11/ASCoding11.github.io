@@ -11,7 +11,7 @@
   'use strict';
   var T = THREE, M = SR.M, G = SR.G, W = SR.W, F = SR.FX, C = SR.Combat, Cam = SR.Cam, V3 = T.Vector3, Mc = SR.Machine, MP = Mc.prototype;
   var a0 = new V3(), a1 = new V3(), a2 = new V3(), a3 = new V3(), b0 = new V3(), b1 = new V3(), q0 = new T.Quaternion(), eu = new T.Euler(), UP = new V3(0, 1, 0), snd = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); };
-  var LEG = ['0l', '1r', '2l', '0r', '1l', '2r'], HEART = new V3(0, 2.1, -3.2), LOSE = 1900, EXPO = 9.5, _bx = [];
+  var LEG = ['0l', '1r', '2l', '0r', '1l', '2r'], HEART = new V3(0, 2.1, -3.2), LOSE = 1900, EXPO = 11.5, _bx = [];
 
   function Hermit(x, z, o) {
     o = o || {}; Mc.call(this, 'hermit', { scale: o.scale || 1.5, lod: 60, dirt: .75 }); var me = this, s = this.scale; this.kind = 'hermit'; this.o = o; this.hush = !!o.hush; this.hpMax = this.hp = LOSE * SR.diff().hp; this.r = 2.4 * s; this.bound = 5.2 * s; this.phase = 0; this.phases = 3; this.floorAt = function (px, pz) { return W.ground(px, pz, me.pos.y + 1.5, .5).y; };
@@ -127,10 +127,10 @@
 
   // ------------------------------------------------------------------ being hit
   HP.hurt = function (dmg, h) {
-    if (!this.alive || this.hush) return; var p = h.part, me = this, big = h.kind !== 'rivet';
+    if (!this.alive || this.hush) return; var p = h.part, me = this, big = h.kind !== 'rivet', P0 = G.player;
     if (h.blast) { var got = false; this.live.slice().forEach(function (L) { var d = L.lo.c.distanceTo(h.from); if (d < 5.2) { me.leg1(L, dmg * (1 - .5 * d / 5.2), h); got = true; } }); if (this.expo) { a1.copy(HEART); this.toWorld(a1); if (a1.distanceTo(h.from) < 6) { this.core(dmg, h); got = true; } } if (!got) this.clank(h); return; }
     if (!p) { if (this.expo && Math.abs(this.b) > 1.6) p = this.heart; else { var bd = 3.4; this.live.forEach(function (L) { var d = L.lo.c.distanceTo(h.at || h.from); if (d < bd) { bd = d; p = L.lo; } }); } } if (!p) { this.clank(h); return; }
-    if (p === this.heart) { this.core(dmg * 1.35, h); return; } if (p.leg && p.leg.alive) { this.leg1(p.leg, dmg, h); return; } this.clank(h, big);
+    if (p === this.heart && FISTS[h.kind] && P0 && !this.faced(P0.cpos)) { this.clank(h, big); return; } if (p === this.heart) { this.core(dmg * 1.35, h); return; } if (p.leg && p.leg.alive) { this.leg1(p.leg, dmg, h); return; } this.clank(h, big);
   };
   HP.clank = function (h) { h.blocked = true; var p = h.at || this.c; F.sparks(p.x, p.y, p.z, -h.dir.x, .3, -h.dir.z, h.kind === 'rivet' ? 4 : 14); snd(h.kind === 'rivet' ? 'ricochet' : 'clank', p); SR.emit('armour', this); };
   HP.leg1 = function (L, dmg, h) { L.hp -= dmg; var c = L.lo.c; this.bruise(h.at && h.at.distanceTo(c) < 3 ? h.at : c, Math.min(1, .3 + dmg * .012), .85); if (dmg > 20) { F.sparks(c.x, c.y, c.z, -h.dir.x, .4, -h.dir.z, 12, { speed: 9 }); L.kick = 1; } if (L.hp <= 0) this.snap(L, h); };
@@ -139,7 +139,7 @@
     if (this.mode === 'down' || this.mode === 'rise') { this.nbAt = Math.min(this.nbAt, this.nb); return; } if (this.nb - this.nbAt >= 2 || !this.live.length) this.fall(); else { this.tellHurt = 1; this.go('rise'); this.struck = true; this.mt = .4; this.slide = false; this.free = false; }
   };
   HP.core = function (dmg, h) {
-    var cap = this.hpMax * (2 - this.phase) / 3; this.hp = Math.max(cap, this.hp - dmg); a1.copy(HEART); this.toWorld(a1); a1.y += this.lift; this.bruise(a1, Math.min(1, .3 + dmg * .01), 1.6); F.sparks(a1.x, a1.y, a1.z, -Math.sin(this.yaw), .5, -Math.cos(this.yaw), dmg > 20 ? 22 : 4, { speed: 12 }); if (dmg > 20) { F.glow(a1.x, a1.y, a1.z, 2.6, [4, 1.4, .3], .1); F.light(a1, 9, .12, [1, .5, .2], 12); }
+    var cap = this.hpMax * (2 - this.phase) / 3; this.hp = Math.max(cap, this.hp - dmg); a1.copy(HEART); this.toWorld(a1); a1.y += this.lift; this.bruise(a1, Math.min(.42, .16 + dmg * .004), 1.1); F.sparks(a1.x, a1.y, a1.z, -Math.sin(this.yaw), .5, -Math.cos(this.yaw), dmg > 20 ? 22 : 4, { speed: 12 }); if (dmg > 20) { F.glow(a1.x, a1.y, a1.z, 2.6, [4, 1.4, .3], .1); F.light(a1, 9, .12, [1, .5, .2], 12); }
     if (this.hp <= cap + .5) { this.phase++; if (this.phase >= 3) { this.hp = 0; this.die(h); return; } F.boom(a1, 3.4, { noMark: true }); snd('boom', a1); Cam.shake(.6); SR.hitstop(.12); SR.slow(.3, .5); SR.emit('hermitPhase', this, this.phase); this.rise(); }
   };
   // the winch in its leg. While it winds up to charge or charges, the leg stays on the hook and the rest goes down on its face
@@ -192,7 +192,18 @@
   HP.struckBack = function (p) { if (!this.alive) return; F.boom(p, 3, { noMark: true }); this.bruise(p, 1, 2.6); if (this.live.length && this.mode !== 'down') { var b = null, bd = 1e9; this.live.forEach(function (L) { var d = L.lo.c.distanceTo(p); if (d < bd) { bd = d; b = L; } }); this.leg1(b, 150 * SR.diff().hp, { dir: a3.copy(this.c).sub(p).normalize().clone(), kind: 'debris' }); if (this.mode !== 'down') { this.leans = 0; this.fall(4.2); } } else if (this.mode !== 'down') { this.heat = 0; this.leans = 0; this.fall(6); } };
 
   // ------------------------------------------------------------------ drawn
-  HP.draw = function (al, dt) { if (!this.gone) this.render(al, dt); };
+  // Does somebody at v see the fire, or has he the wall of the box before him? (No fist goes through it)
+  var FISTS = { punch: 1, ram: 1, slam: 1, charge: 1, reel: 1 };
+  HP.faced = function (v) { this.toLocal(v, a2); return a2.z < -3.35 - .3 * Math.max(0, Math.abs(a2.x) - .9); };
+  // It lies there with its doors open, and whoever comes round it gets them before their eyes: the view swings in by itself, first round the corner, then onto the fire. A hand on the view keeps its say
+  HP.lead = function (P, dt) {
+    var l = SR.In.look; this.gaze = Math.abs(l.x) + Math.abs(l.y) > .0008 ? .8 : Math.max(0, (this.gaze || 0) - dt); if (this.mode !== 'down' || !this.expo || !P || P.kind !== 'kettle' || P.dead || P.frozen || G.cine || this.gaze > 0 || SR.In.down('aim')) { this.led = 0; return; }
+    this.toLocal(P.cpos, a2); var x = a2.x, z = a2.z, seen = this.faced(P.cpos) && Math.abs(x) < 1.1 - (z + 3.3) * .9; if (z > -.6 || Math.hypot(x, z + 3.3) > 6) { this.led = 0; return; }
+    if (seen) a1.copy(HEART); else a1.set(x > 0 ? .3 : -.3, 1, -5.3); this.toWorld(a1); var y = Math.atan2(a1.x - P.cpos.x, a1.z - P.cpos.z), off; if (seen) y = this.yaw + M.clamp(M.wrap(y - this.yaw), -.7, .7); off = M.wrap(y - Cam.yaw);   // (from the corner of the box: past the hero and into it, not along its wall)
+    if (Math.abs(off) > 2) { this.led = 0; return; }
+    this.led = Math.min(1, (this.led || 0) + dt * 2.2); Cam.yaw = M.dampAngle(Cam.yaw, y, 2.6 * this.led, dt); Cam.pitch = M.damp(Cam.pitch, -.1, 1.6 * this.led, dt);
+  };
+  HP.draw = function (al, dt) { if (!this.gone) { this.lead(G.player, dt); this.render(al, dt); } };
   HP.pose = function (al, dt) {
     var by = this.by, i, L, U = this.U, P = G.player; this.inv.copy(this.group.matrixWorld).invert();
     for (i = 0; i < 6; i++) {

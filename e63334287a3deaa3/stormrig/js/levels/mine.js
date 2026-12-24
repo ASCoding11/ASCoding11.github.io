@@ -10,23 +10,59 @@
   var say = function (id, o) { return SR.say(id, o); }, snd = function (n, o) { if (SR.Audio) SR.Audio.play(n, o); }, at = function (n, p, o) { if (SR.Audio) SR.Audio.at(n, p, o); }, vec = function (x, y, z) { return new V3(x, y, z); };
 
   // ---------------------------------------------------------------- what both chapters share
+  function ember(x, y, z, out, far) { F.p({ x: x, y: y, z: z, vx: M.rnd(-.5, .5), vy: M.rnd(.4, 2), vz: M.rnd(out, far), life: M.rnd(.5, 1.3), s0: .016, s1: .006, r: 6, g: 1.9, b: .35, a: 1, tile: F.TILE.EMBER, mode: 1, stretch: .035, wind: 0 }); }   // a spark with a short tail
   function mine(o) {
+    // A fire of the mine: the smith's hearth burns in the open, a boiler's shows red behind its two doors. Each has a light that breathes, and spits a spark now and then
+    function fire(p) {
+      var q = p.z < 0, f = { p: q ? vec(p.x + .02, .90, p.z - .04) : vec(p.x, 1.35, p.z - .62), hearth: q, k: 1, s: SR.Audio && SR.Audio.loopAt('fire', p, .8), l: F.hold({ pos: q ? vec(p.x, 1.30, p.z + .30) : vec(p.x, 1.4, p.z + .1), k: 0, col: [1, .40, .09], r: q ? 6.5 : 8 }) };
+      f.h = (q ? [0] : [-.55, .55]).map(function (x) { return F.halo({ pos: vec(f.p.x + x, f.p.y + .04, f.p.z), s: q ? .72 : .40, col: [3.4, 1.0, .16], k: q ? .13 : .26, far: .01, max: 1.6, flick: .35 }); }); L.fires.push(f);
+    }
+    function burn(c, dt) {
+      L.fires.forEach(function (f, i) {
+        if (f.p.distanceTo(c) > 26) { f.l.k = 0; return; } f.l.k = f.k * (f.hearth ? 1.1 : .8) * (.55 + .75 * M.noise2(G.time * 5.5 + i * 9, i)); if (f.hearth) L.flame.set(0, f.k);
+        if (Math.random() < dt * (f.hearth ? 7 * f.k * f.k : 2)) ember(f.p.x + (f.hearth ? M.rnd(-.18, .18) : M.pick([-.55, .55]) + M.rnd(-.1, .1)), f.p.y, f.p.z + M.rnd(-.12, .12), f.hearth ? -.2 : .2, f.hearth ? .3 : .9);
+      });
+    }
+    // A lamp on a cord just inside the workshop's gate, so whoever comes in has it behind them. It swings: when the gate is struck, when the whistle goes, when somebody is thrown past it, when the Kettle brushes by
+    function cord(x, z) {
+      var top = W.ceiling(x, z), len = Math.max(.35, top - 2.40), g = new T.Group(), lit = SR.Build.lit, iron = lit(new T.MeshStandardMaterial({ color: SR.col(0x24372f), roughness: .5, metalness: .3 })), hot = lit(new T.MeshStandardMaterial({ color: SR.col(0xcabfa4), roughness: .7, emissive: new T.Color(1, .60, .26) })), glass = lit(new T.MeshStandardMaterial({ color: SR.col(0xfff0d0), emissive: new T.Color(1, .74, .38) }));
+      var out = [[.018, .13], [.034, .12], [.05, .085], [.135, .02], [.17, -.02]].map(function (q) { return new T.Vector2(q[0], q[1]); }), add = function (geo, m, y) { var e = new T.Mesh(geo, m); e.position.y = y - len; g.add(e); return e; };
+      add(new T.LatheGeometry(out.slice().reverse(), 16), iron, 0); add(new T.LatheGeometry(out.map(function (v) { return new T.Vector2(v.x * .96, v.y - .004); }), 16), hot, 0); add(new T.SphereGeometry(.034, 8, 6), glass, .015); add(new T.CylinderGeometry(.007, .007, len - .1, 5), iron, len / 2 + .07);
+      g.position.set(x, top, z); L.root.add(g); var s = { g: g, len: len, ax: 0, az: 0, vx: 0, vz: 0, k: .45, hot: hot, glass: glass, p: vec(x, 2.4, z) }; s.l = F.hold({ pos: s.p, k: 0, col: [1, .66, .32], r: 7.5 }); s.h = F.halo({ pos: s.p, s: .36, col: [2.5, 1.7, .8], k: .6, far: .01, max: 1.4, flick: .04 });
+      s.kick = function (dx, dz) { s.vx += dx; s.vz += dz; }; return s;
+    }
+    function swing(s, c, dt) {
+      s.g.visible = s.p.distanceTo(c) < 28; if (!s.g.visible) { s.l.k = s.h.k = 0; return; } var w = 9.8 / (s.len + .1), P = G.player, n = Math.min(3, Math.ceil(dt * 60)) || 0, h = n ? dt / n : 0, x, z, d;
+      for (; n > 0; n--) {
+        s.vx += (-w * Math.sin(s.ax) - .34 * s.vx) * h; s.vz += (-w * Math.sin(s.az) - .34 * s.vz) * h; s.ax = M.clamp(s.ax + s.vx * h, -1.1, 1.1); s.az = M.clamp(s.az + s.vz * h, -1.1, 1.1);
+        if (P && P.kind === 'kettle' && !P.dead) { x = s.g.position.x + Math.sin(s.ax) * s.len - P.pos.x; z = s.g.position.z + Math.sin(s.az) * s.len - P.pos.z; d = Math.hypot(x, z) || 1; if (d < .42) { s.vx += x / d * (.42 - d) * 60 * h * 4; s.vz += z / d * (.42 - d) * 60 * h * 4; } }
+      }
+      s.g.rotation.set(-s.az, 0, s.ax); s.p.set(s.g.position.x + Math.sin(s.ax) * s.len, s.g.position.y - s.len * Math.cos(s.ax) * Math.cos(s.az) - .03, s.g.position.z + Math.sin(s.az) * s.len);
+      var k = s.k * SR.R.vol.uVolK.value * (.96 + .08 * M.noise2(G.time * 9, 3)); s.l.k = 1.5 * k; s.h.k = .6 * Math.min(1, k + .15); s.hot.emissiveIntensity = 1.1 * k; s.glass.emissiveIntensity = 9 * k;
+    }
+    // The storm engine's coil has burnt out, but it still holds a charge, and every few seconds a little of it jumps from cap to cap
+    function crack(c, dt) {
+      var s = L.spots.coil; if (!s || !(dt > 0)) return; L.spark = (L.spark == null ? 3 : L.spark) - dt; if (L.spark > 0) return; L.spark = Math.random() < .3 ? .16 : M.rnd(4.5, 9); if (Math.hypot(s[0] - c.x, s[2] - c.z) > 15) return;
+      var i = Math.random() < .5 ? -1 : 0, at = function (j) { return vec(s[0] + Math.sin(s[3]) * j * .42, 2.09, s[2] + Math.cos(s[3]) * j * .42); }, a = at(i), b = at(i + 1); F.bolt(a, b, { w: .016, life: M.rnd(.10, .22), jag: .26, flick: .03, lev: 3, k: .9, bend: .5 });
+      if (SR.settings.flashes) F.light(a.lerp(b, .5), 2.4, .20, [.42, .62, 1], 7); else a.lerp(b, .5); F.sparks(a.x, a.y, a.z, 0, 1, 0, 3, { col: [1.2, 1.9, 3.2], speed: 1.6, size: .02, life: .5 }); if (SR.Audio) SR.Audio.at('zapWall', a, { vol: .16, rate: M.rnd(1.4, 1.8) });
+    }
     var L = Object.assign({ place: 'mine', atmos: 'mine', water: null, storm: false, bounds: { x0: -30, z0: -36, x1: 48, z1: 82 }, solid: {}, fires: [], drips: 0,
       assets: function (p) { return SR.Mat.level('mine', p).then(function (l) { L.lv = l; L.spots = l.data.spots; L.dyn = l.dyn; }); },
       build: function () { SR.Mat.use(L.lv); if (SR.Audio) SR.Audio.space('cave');
         // things that move or break have boxes of their own
         L.solid.gate = W.addBox({ x: 1.75, z: 2, y0: 0, y1: 2.75, hx: .12, hz: 1.8, mat: 'metal', see: true }); L.solid.cell = W.addBox({ x: 27.77, z: -22.5, y0: 0, y1: 2.85, hx: .12, hz: 1.9, mat: 'metal', see: true }); L.solid.iron = W.addBox({ x: 10, z: 37, y0: 0, y1: 3.3, hx: 1.68, hz: .14, mat: 'metal' }); L.solid.boards = W.addBox({ x: -7.9, z: -4, y0: 0, y1: 2, hx: 1.1, hz: .08, mat: 'wood' }); L.solid.boardsN = W.addBox({ x: -14.3, z: 9.7, y0: 0, y1: 2, hx: 1.1, hz: .08, mat: 'wood' }); L.solid.boardsE = W.addBox({ x: -.3, z: -4.1, y0: 0, y1: 2, hx: 1.1, hz: .08, mat: 'wood' });
         L.open = o.open || []; ['gate', 'cell', 'iron'].forEach(function (k) { if (L.open.indexOf(k) >= 0) L.solid[k].off = true; }); var was = ['gate', 'cell', 'iron'].map(function (k) { var b = L.solid[k], w = b.off; b.off = true; return w; }); W.buildNav(.5); dry(L); W.navWarm(1e4); ['gate', 'cell', 'iron'].forEach(function (k, i) { L.solid[k].off = was[i]; });
-        L.lv.data.lamps.forEach(function (l) { var p = vec(l.p[0], l.p[1], l.p[2]); if (l.show) F.halo({ pos: p, s: .5, col: l.col.map(function (c) { return c * 2.4; }), k: .7, far: .01, max: 2, flick: .04 }); if (l.fire) { L.fires.push({ p: p, h: F.halo({ pos: p, s: 1.1, col: [3.4, 1.1, .2], k: .55, far: .01, max: 2.4, flick: .3 }), s: SR.Audio && SR.Audio.loopAt('fire', p, .8) }); } });
-        L.pool(); if (SR.Audio) { L.amb = SR.Audio.loop('mineAir', { bus: 'amb' }); L.amb.set(.75); SR.Audio.loopAt('pump', vec(36, 1, -3), .9); } if (o.make) o.make(L); },
+        L.lv.data.lamps.forEach(function (l) { var p = vec(l.p[0], l.p[1], l.p[2]); if (l.show) F.halo({ pos: p, s: .5, col: l.col.map(function (c) { return c * 2.4; }), k: .7, far: .01, max: 2, flick: .04 }); if (l.fire) fire(p); });
+        var hs = L.fires.filter(function (f) { return f.hearth; }); if (hs.length) { L.flame = SR.Flame(hs.map(function (f) { return { p: f.p, r: .20, h: .36, n: 10 }; })); L.root.add(L.flame.mesh); }
+        L.cord = cord(-.35, 2.1); L.pool(); if (SR.Audio) { L.amb = SR.Audio.loop('mineAir', { bus: 'amb' }); L.amb.set(.75); SR.Audio.loopAt('pump', vec(36, 1, -3), .9); } if (o.make) o.make(L); },
       // the black water under the dive store
       pool: function () {
         var e = L.lv.data.extra, j, ps = []; if (!e || !e.pool) return; for (j = 0; j < 10; j++) ps.push([30.6 + 1.7 * (j >> 1), .4 + (j & 1 ? .89 : -.89)]);
         L.pond = SR.Pool({ pts: e.pool.pts, y: e.pool.y, lamps: [L.lv.data.lamps[21], L.lv.data.lamps[20]], box: [vec(30, -.03, -.45), vec(37.6, .165, 1.25)], posts: ps, top: .5, balls: [new T.Vector4(36.9, .53, -.95, .2), new T.Vector4(36.9, .53, -.05, .2), new T.Vector4(36.88, 1.77, -.5, .2)] }); L.water1 = L.pond.mesh; L.root.add(L.water1); W.deep = function (x, z, y) { return y < L.water1.position.y - .24 && x > 28.6 && Math.abs(z) < 7.6; };
       },
-      begin: function () { L.on('drawn', function () { var sl = F.spot; SR.Mat.see(L.lv, SR.R.camera.position, sl && sl.castShadow && sl.intensity > 0 ? sl.position : null, SR.Cam.cine ? null : SR.Cam.out); }); o.begin(L); }, step: function (dt) { if (o.step) o.step(L, dt); }, end: function () { (L.off || []).forEach(function (f) { f(); }); SR.Guard.calm = false; if (SR.Build.cur) SR.Build.stop(); SR.Hud.over = SR.Hud.extra = null; R1(1); if (o.end) o.end(L); },
+      begin: function () { L.on('ko', function (m) { var s = L.cord, d = m && m.pos ? Math.hypot(m.pos.x - s.p.x, m.pos.z - s.p.z) : 99; if (d < 4) s.kick(M.rnd(-.9, .9), M.rnd(-.9, .9)); }); L.on('landed', function () { var s = L.cord, P = G.player; if (P && P.pos.distanceTo(s.p) < 9) s.kick(M.rnd(-1.6, 1.6), M.rnd(-1.6, 1.6)); }); L.on('drawn', function () { var sl = F.spot; SR.Mat.see(L.lv, SR.R.camera.position, sl && sl.castShadow && sl.intensity > 0 ? sl.position : null, SR.Cam.cine ? null : SR.Cam.out); }); o.begin(L); }, step: function (dt) { if (o.step) o.step(L, dt); }, end: function () { (L.off || []).forEach(function (f) { f(); }); SR.Guard.calm = false; if (SR.Build.cur) SR.Build.stop(); SR.Hud.over = SR.Hud.extra = null; R1(1); if (o.end) o.end(L); },
       draw: function (dt, real) {
-        var c = SR.R.camera.position; L.fires.forEach(function (f) { if (f.p.distanceTo(c) < 24 && Math.random() < dt * 14) F.p({ x: f.p.x + M.rnd(-.3, .3), y: f.p.y, z: f.p.z + M.rnd(-.2, .3), vx: M.rnd(-.2, .2), vy: M.rnd(.6, 1.6), vz: M.rnd(-.1, .5), life: M.rnd(.7, 1.6), s0: .035, s1: .01, r: 5, g: 1.6, b: .3, a: 1, tile: F.TILE.EMBER, add: true, wind: 0 }); });
+        var c = SR.R.camera.position; burn(c, dt); crack(c, dt); swing(L.cord, c, dt);
         // water finds its way down through any mine
         L.drips -= dt; if (L.drips <= 0 && G.player) { L.drips = M.rnd(.15, .6); var x = G.player.pos.x + M.rnd(-7, 7), z = G.player.pos.z + M.rnd(-7, 7); if (W.caveD(x, z) > .3) { var y = W.ceiling(x, z); L.dl = L.dl || []; if (L.dl.length < 8 && y < 12) { var gy = W.ground(x, z, 9, 0).y, w1 = L.pond && L.pond.holds(x, z) && gy < L.water1.position.y; L.dl.push({ x: x, y: y, z: z, v: 0, g: w1 ? L.water1.position.y : gy, w: w1 }); } } }
         (L.dl || []).forEach(function (d) { d.v += 9.8 * dt; d.y -= d.v * dt; F.line(P0.set(d.x, d.y, d.z), P1.set(d.x, d.y + Math.min(.3, d.v * .03), d.z), .006, [.5, .55, .6], .5, 0); if (d.y < d.g) { d.dead = 1; if (d.w) L.pond.drop(d.x, d.z, .8); else F.p({ x: d.x, y: d.g + .02, z: d.z, vx: 0, vy: 0, vz: 0, life: .3, s0: .02, s1: .16, r: .5, g: .55, b: .6, a: .5, tile: F.TILE.RIPPLE, look: 1 }); if (Math.random() < .35) at('drip', P0.set(d.x, d.g, d.z), { vol: .5, rate: M.rnd(.85, 1.2) }); } }); if (L.dl) L.dl = L.dl.filter(function (d) { return !d.dead; }); if (o.draw) o.draw(L, dt, real);
@@ -101,7 +137,7 @@
       var face = new T.Mesh(new T.PlaneGeometry(.90, .506), SR.Build.lit(new T.MeshStandardMaterial({ map: slate.tex, roughness: .82, metalness: 0 }))), wood = SR.Build.lit(new T.MeshStandardMaterial({ color: SR.col(0x6b4d30), roughness: .85 })); slate.root.add(face); [[0, .273, .98, .05], [0, -.273, .98, .05], [-.468, 0, .05, .5], [.468, 0, .05, .5]].forEach(function (f) { var m = new T.Mesh(new T.BoxGeometry(f[2], f[3], .035), wood); m.position.set(f[0], f[1], 0); slate.root.add(m); });
       slate.root.position.set(-12.50, 1.50, 4.30); slate.root.rotation.set(-.07, HPI, 0, 'YXZ'); L.root.add(slate.root); write();
     }
-    function end() { if (slate) slate.tex.dispose(); if (helm) helm.dispose(); if (straps) { straps.children[0].geometry.dispose(); straps.children[0].material.map.dispose(); straps.children[0].material.dispose(); } }
+    function end() { if (digger && digger.dig) digger.dig.free(); if (slate) slate.tex.dispose(); if (helm) helm.dispose(); if (straps) { straps.children[0].geometry.dispose(); straps.children[0].material.map.dispose(); straps.children[0].material.dispose(); } }
     function stand() { var o = L.dyn.helmetA; o.children[0].visible = false; helm.position.set(-.037, .157, .082); helm.rotation.set(0, 0, 0); o.add(helm); }   // on the floor
     // the rope that holds it on Kit's back: from the pipe at its crown over both shoulders, down the chest, under the arms and round it below the windows (in the body's own measure, lying on the jacket)
     function lashing() {
@@ -117,7 +153,7 @@
       // the haulage way: one up and down the line across the way to the winding room, who has eyes for the line only (behind his back there is time to cross); one by the mouth of the drain, who goes down the line and comes back
       guard('lampman', 10.2, 30.4, 0, { route: [[10.2, 30.4, 4.5, 0], [9.6, 13.6, 4, Math.PI]], sway: .4 }); guard('lampman', 9.7, -4.4, 0, { route: [[9.7, -4.4, 5, .5], [10, -16, 2.2, Math.PI]], sway: .5 });
       // The boiler house, the first one Kit steals from: the man at the fires sees badly after all that glare and takes his time to believe it; the other one digs coal, with his back to everything
-      tender = guard('stoker', -20.6, 26.4, Math.PI, { route: [[-20.6, 26.4, 4.5, Math.PI], [-15.2, 26.4, 4.5, Math.PI], [-11.6, 29.4, 5, .9]], sight: .62, sure: 2, sway: .22 }); digger = guard('stoker', -20.7, 29.3, -1.15, { route: [[-20.7, 29.3, 60, -1.15]], sight: .3, sure: 2.5, sway: .1 }); doors = [spot(L, 'fire0'), spot(L, 'fire1')].map(function (p, i) { return { p: p, k: 0, x: [-20.6, -15.2][i], man: tender }; });
+      tender = guard('stoker', -20.6, 26.4, Math.PI, { route: [[-20.6, 26.4, 4.5, Math.PI], [-15.2, 26.4, 4.5, Math.PI], [-11.6, 29.4, 5, .9]], sight: .62, sure: 2, sway: .22 }); digger = guard('stoker', -20.45, 29.2, -1.15, { route: [[-20.45, 29.2, 60, -1.15]], sight: .3, sure: 2.5, sway: .04 }); digger.dig = SR.Dig(digger); doors = [spot(L, 'fire0'), spot(L, 'fire1')].map(function (p, i) { return { p: p, k: 0, x: [-20.6, -15.2][i], man: tender }; });
       // the winding room: along the lit side of the engine and back, never round behind it, where it is dark. At the far end he puts his lamp on the winch: as long as it is there, wait. And one who has eyes for his gauges only
       guard('lampman', 26.6, 23.2, -1.9, { route: [[26.6, 23.2, 3.2, -1.9], [33.0, 24.3, 4.2, .22]], lampLen: 11, sway: .2 }); guard('stoker', 34, 20.6, Math.PI, { route: [[34.4, 20.8, 6, 3.0], [28.6, 20.4, 3, 3.1]], sight: .8, sway: .25 });
       // the dive store: from the shelves, where he also lets his lamp go out over the water, to the bottles, which he counts. His back is to the jetty nearly all the time; the way in crosses his line
@@ -241,7 +277,7 @@
     // The clock runs while the player has something to do, at the bench and at the boiler too, and stands still in the scenes
     var UP = .62; function besiege() {
       var d = SR.settings.difficulty, T = (d === 'easy' ? 68 : d === 'hard' ? 42 : 50) / SR.ease(), four; men.forEach(function (m) { mind(m, SR.Foes.IDLE); m.gm = 'post'; m.see = 0; m.script = null; m.o.route = null; m.stop(); }); L.nap.asleep = false; L.nap.a.setIdle(null);
-      four = [L.nap, digger, men[0], foreman]; men.slice().forEach(function (m) { if (four.indexOf(m) < 0) away(m); }); [[2.32, 1.1], [2.32, 2.9], [3.7, 1.75], [3.2, 3.2]].forEach(function (q, i) { var m = four[i]; put(m, 6.2 + i * .8, 1.5 + (i & 1), -HPI); m.armed = 0; m.a.hold(i === 2 ? m.gun : null); m.go(q[0], q[1], 4.4, .15); }); SR.Foes.cast.fore = foreman;
+      digger.dig.free(); digger.dig = null; four = [L.nap, digger, men[0], foreman]; men.slice().forEach(function (m) { if (four.indexOf(m) < 0) away(m); }); [[2.32, 1.1], [2.32, 2.9], [3.7, 1.75], [3.2, 3.2]].forEach(function (q, i) { var m = four[i]; put(m, 6.2 + i * .8, 1.5 + (i & 1), -HPI); m.armed = 0; m.a.hold(i === 2 ? m.gun : null); m.go(q[0], q[1], 4.4, .15); }); SR.Foes.cast.fore = foreman;
       four[2].watch = function () { return P1.set(-8 + 4 * Math.sin(G.time * .5), .9, 3.4 + 3.6 * Math.sin(G.time * .83)); }; four[3].watch = vec(-10, 1.3, 4); L.siege = { t: T, T: T, u: 0, per: 2.1, from: 0, to: 0, y: 0, n: 0, men: four, on: true }; hang(0, 0);
     }
     function hang(y, k) {
@@ -251,7 +287,7 @@
       });
     }
     function lifts(m) { m.want = -HPI; m.aimP = -.1 - .25 * (m.pull || 0); m.aimYaw = 0; return true; }
-    function heave(to) { var s = L.siege, g = L.dyn.gate.position; s.u = 0; s.per = M.rnd(2.0, 2.8); s.from = s.y; s.to = Math.max(to, s.y); s.n++; at('gateBang', g, { k: 3, vol: .55 }); at('grunt', s.men[s.n & 1].pos, { vol: .7, rate: M.rnd(.8, 1) }); Cam.quake(g, 1.6); for (var i = 0; i < 3; i++) F.puff(1.7, .1, 2 + M.rnd(-1.5, 1.5), 1, { s0: .2, s1: .9, a: .3 }); }
+    function heave(to) { var s = L.siege, g = L.dyn.gate.position; s.u = 0; s.per = M.rnd(2.0, 2.8); s.from = s.y; s.to = Math.max(to, s.y); s.n++; at('gateBang', g, { k: 3, vol: .55 }); at('grunt', s.men[s.n & 1].pos, { vol: .7, rate: M.rnd(.8, 1) }); Cam.quake(g, 1.6); L.cord.kick(s.n & 1 ? 1.1 : -1.1, M.rnd(-.5, .5)); for (var i = 0; i < 3; i++) F.puff(1.7, .1, 2 + M.rnd(-1.5, 1.5), 1, { s0: .2, s1: .9, a: .3 }); }
     function prise(dt) {
       var s = L.siege; if (!s || !s.on) return; s.u += dt; if (!SR.scene) { s.t -= dt; SR.Hud.count = s.t; if (s.t < 11 && Math.floor(s.t) !== Math.floor(s.t + dt)) snd('uiTick', { vol: .7 }); }
       if (s.u > s.per) heave(UP * Math.pow(M.sat(1 - (s.t - 1) / s.T), .85));
@@ -319,16 +355,16 @@
       wet = true; P.frozen = true; F.splash(P.pos.x, w.position.y, P.pos.z, .32); for (var i = 0; i < 3; i++) SR.after(i * .28, function () { L.pond.drop(P.pos.x, P.pos.z, 1.7); }); at('splashL', P.pos, { vol: .55, rate: 1.25 }); P.noiseAt(12); Cam.shake(.3); SR.run(function* () { yield .5; yield SR.fade(1, .35); P.crouch = false; P.place(last.x, null, last.z, P.yaw); yield .15; SR.fade(0, .4); P.frozen = wet = false; }, 'caught');
     }
     function step(L_, dt) {
-      fireDoors(dt); pool(); if (L.alarm) running(dt); if (L.siege) prise(dt); else if (!digger.gone) { var w = digger.gm === 'round' && !digger.path; if (w !== digger.digs) { digger.digs = w; digger.a.setIdle(w ? 'chop' : null, .3); } }
+      fireDoors(dt); pool(); if (L.alarm) running(dt); if (L.siege) prise(dt); else if (digger.dig) digger.dig.on = digger.gm === 'round' && !digger.path && !digger.gone;
       if (hidden) { hidden.t += dt; if (hidden.seen && hidden.t > .9) { var m = hidden.seen; caught(m); return; } if (hidden.t > .35 && SR.In.pressed('use')) unhide(); }
       if (SR.In.pressed('objective') && plan.up) { plan.peek = 4.5; SR.Hud.extra = corner; }
     }
     function draw(L_, dt, real) {
       lamp(dt); doors.forEach(function (d) { if (d.k < .02) return; F.light(P1.set(d.p.x, 1.5, d.p.z + 1.3), 5.5 * d.k * (.85 + .15 * Math.sin(G.time * 19) * Math.sin(G.time * 7.3)), .05, [1, .42, .10], 14); if (Math.random() < dt * 20 * d.k) ember(d.p.x + M.rnd(-.5, .5), d.p.y, d.p.z + .1, .5, 2.4); });
+      L.fires.forEach(function (f) { if (f.hearth) f.k = 1 + 1.1 * roar; });
       if (roar > 0) { roar = Math.max(0, roar - dt / 14); F.light(P1.set(-3.4, 1.5, -2.2), 4.5 * Math.min(1, roar * 1.6) * (.85 + .15 * Math.sin(G.time * 17) * Math.sin(G.time * 6.1)), .05, [1, .42, .10], 11); if (Math.random() < dt * 34 * roar) ember(-3.4 + M.rnd(-.4, .4), 1.0, -2.7 + M.rnd(-.3, .3), .2, .6); }
       if (plan.peek > 0) plan.peek -= real; plan.k = M.approach(plan.k, plan.show ? 1 : 0, 3, real); if (plan.show) plan.t = (plan.t || 0) + real; else if (plan.k <= 0) plan.t = 0; if (plan.k > .01) SR.Hud.over = sketch; else if (SR.Hud.over === sketch) SR.Hud.over = null;
     }
-    function ember(x, y, z, out, far) { F.p({ x: x, y: y, z: z, vx: M.rnd(-.5, .5), vy: M.rnd(.4, 2), vz: M.rnd(out, far), life: M.rnd(.5, 1.3), s0: .035, s1: .01, r: 6, g: 1.9, b: .35, a: 1, tile: F.TILE.EMBER, add: true, wind: 0 }); }
     // the plan, drawn in chalk: what the Kettle is going to be. As it is being drawn (sketch), in the corner with the way (Tab), and on the slate; in gold what is made already
     function chalk(g, cx, cy, s, t) { g.lineCap = 'round'; g.lineJoin = 'round'; SKETCH.forEach(function (c, i) { var k = M.sat((t - c[0]) / c[1]); if (k <= 0) return; g.strokeStyle = c[2] < plan.got ? '#ffc65c' : '#e9e4d8'; g.lineWidth = 3.4 * s; g.beginPath(); var p = c[3], n = Math.max(1, (p.length / 2 - 1) * k), j; for (j = 0; j <= n; j++) { var a = Math.floor(j) * 2, wx = (M.hash2(i, j) - .5) * 2.4, wy = (M.hash2(j, i) - .5) * 2.4; g[j ? 'lineTo' : 'moveTo'](cx + (p[a] + wx) * s, cy + (p[a + 1] + wy) * s); } g.stroke(); }); }
     function names(g, cx, cy, s, t, al) { [[1.4, 'Boiler plate', 178, 30, 62, 20, 0], [2.6, 'A winch', -196, -30, -118, -4, 1], [3.7, 'A diving helmet', 182, -168, 46, -150, 2], [4.9, 'A bottle, for the pressure', -196, -150, -66, -92, 3]].forEach(function (l) { var k = M.sat((t - l[0]) / .5); if (k <= 0) return; g.globalAlpha = al * k; g.fillStyle = g.strokeStyle = l[6] < plan.got ? '#ffc65c' : '#e9e4d8'; g.font = '700 ' + 25 * s + 'px "Barlow Condensed",sans-serif'; g.textAlign = l[2] > 0 ? 'left' : 'right'; g.textBaseline = 'middle'; g.fillText((l[6] < plan.got ? '✓ ' : '') + SR.t(l[1]), cx + l[2] * s, cy + l[3] * s); g.lineWidth = 2 * s; g.beginPath(); g.moveTo(cx + (l[2] + (l[2] > 0 ? -8 : 8)) * s, cy + l[3] * s); g.lineTo(cx + l[4] * s, cy + l[5] * s); g.stroke(); }); g.globalAlpha = 1; g.lineCap = 'butt'; }

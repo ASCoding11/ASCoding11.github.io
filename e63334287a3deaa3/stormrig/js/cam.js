@@ -9,22 +9,25 @@
   var C = SR.Cam = { yaw: 0, pitch: 0, fwd: new V3(0, 0, 1), right: new V3(-1, 0, 0), up: new V3(0, 1, 0), pos: new V3(), piv: new V3(), trauma: 0, cine: null, free: true, dist: 4, look: 1, focus: null };
   // side: over the right shoulder · up · back · fov · h: the height it turns about · lift: how far it climbs when there is no room behind
   var MODE = C.MODE = {
-    foot:   { side: .52, up: .30, back: 2.7, fov: 58, h: 1.42 }, sneak: { side: .56, up: .22, back: 2.35, fov: 56, h: 1.08 }, throw: { side: .60, up: .25, back: 1.7, fov: 50, h: 1.45 },
+    foot:   { side: .52, up: .30, back: 2.7, fov: 58, h: 1.42, lift: .38 }, sneak: { side: .56, up: .22, back: 2.35, fov: 56, h: 1.08, lift: .46 }, throw: { side: .60, up: .25, back: 1.7, fov: 50, h: 1.45 },
     bench:  { side: .5, up: .35, back: 1.9, fov: 52, h: 1.45 },
-    kettle: { side: .85, up: .5, back: 3.75, fov: 62, h: 1.6, lift: .62 }, haul: { side: 2.05, up: .62, back: 3.9, fov: 64, h: 1.5, lift: .62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66, lift: .5 }, charge: { side: .35, up: .55, back: 4.4, fov: 78, h: 1.35, lift: .7 },
+    kettle: { side: .85, up: .4, back: 3.75, fov: 62, h: 1.6, lift: .62 }, haul: { side: 2.05, up: .62, back: 3.9, fov: 64, h: 1.5, lift: .62 }, rivet: { side: .95, up: .42, back: 2.9, fov: 52, h: 1.66, lift: .5 }, charge: { side: .35, up: .55, back: 4.4, fov: 78, h: 1.35, lift: .7 },
     ground: { side: .72, up: .42, back: 4.0, fov: 62, h: 1.5 }, hover: { side: .80, up: .55, back: 4.9, fov: 64, h: 1.35 }, aim: { side: .92, up: .38, back: 3.0, fov: 47, h: 1.42 },
     fly:    { side: 0, up: 1.05, back: 4.5, fov: 70, h: .95 }, boost: { side: 0, up: 1.12, back: 4.7, fov: 86, h: .95 },
     beam:   { side: 2.9, up: 1.45, back: 6.3, fov: 72, h: 1.35 }, storm: { side: -.3, up: -.55, back: 6.4, fov: 72, h: 1.7 }, duel: { side: 2.9, up: -.35, back: 6.2, fov: 64, h: 1.5 }, bigbeam: { side: 3.9, up: 1.25, back: 7.8, fov: 76, h: 1.35 }, slam: { side: .45, up: .75, back: 4.7, fov: 74, h: 1.15 },
-    push:   { side: -1.7, up: 1.0, back: 6.4, fov: 66, h: 1.25 }, lame: { side: .62, up: .28, back: 2.6, fov: 54, h: 1.4 }
+    push:   { side: -1.7, up: 1.0, back: 6.4, fov: 66, h: 1.25 }, lame: { side: .62, up: .28, back: 2.6, fov: 54, h: 1.4, lift: .4 }
   };
   for (var mk in MODE) MODE[mk].lift = MODE[mk].lift || 0;
-  C.mode = 'foot'; var big = 0, rise = 0, still = 0, sh = 1, room = { x: 1, v: 0 }, FEEL = [[.13, 0], [-.13, 0], [.34, 0], [-.34, 0], [0, .12], [0, .3], [0, -.12], [0, -.3]], fd = new V3(), under = {}, wall = 0, cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
+  C.mode = 'foot'; var big = 0, rise = 0, high = 0, still = 0, sh = 1, room = { x: 1, v: 0 }, FEEL = [[.13, 0], [-.13, 0], [.34, 0], [-.34, 0], [0, .12], [0, .3], [0, -.12], [0, -.3]], fd = new V3(), under = {}, wall = 0, cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
   C.kick = function (p, y, z) { var k = SR.settings.shake ? 1 : .35; kp.v += p * k * 14; ky.v += (y || 0) * k * 14; kz.v += (z || 0) * k * 10; };
   C.punch = function (deg) { kf.v += deg * (SR.settings.shake ? 11 : 5); };                          // the lens jumps wider (or narrower), and settles
   C.shake = function (k) { C.trauma = Math.min(1, C.trauma + k); };
   C.quake = function (p, r) { var d = C.pos.distanceTo(p); C.shake(M.sat(1.25 - d / (r * 7)) * M.clamp(r / 7, .25, .9)); };
   C.snap = function (yaw, pitch) { if (yaw != null) C.yaw = yaw; if (pitch != null) C.pitch = pitch; lag.x.x = lag.y.x = lag.z.x = lag.x.v = lag.y.v = lag.z.v = 0; hold = 1; roll = 0; lev = null; };
-  C.dirs = function () { var cp = Math.cos(C.pitch); C.fwd.set(Math.sin(C.yaw) * cp, Math.sin(C.pitch), Math.cos(C.yaw) * cp); C.right.set(-Math.cos(C.yaw), 0, Math.sin(C.yaw)); C.up.crossVectors(C.right, C.fwd); };
+  // nod: with a wall close behind, the eye is near and high up, and whoever it follows would sink out of the picture: then the view tips down after them (and the lens widens). C.dirs(true): the way the player
+  // looks, without it, for finding the eye's place; everybody else (the crosshair, the lamp, the hook) goes by what is in the picture
+  var nod = 0, pan = 0, wide = 0, nodS = { x: 0, v: 0 }, panS = { x: 0, v: 0 }, nF = new V3(), nU = new V3(), nR = new V3(), TILT = { kettle: 1, haul: 1, charge: .8, slam: .8, foot: 1, sneak: 1, lame: 1 };
+  C.dirs = function (plain) { var p = C.pitch - (plain ? 0 : nod), y = C.yaw - (plain ? 0 : pan), cp = Math.cos(p); C.fwd.set(Math.sin(y) * cp, Math.sin(p), Math.cos(y) * cp); C.right.set(-Math.cos(y), 0, Math.sin(y)); C.up.crossVectors(C.right, C.fwd); };
   // after a dive the view comes up by itself, so that the landing is seen and who stands around it. A hand on the view keeps its say: what it turns is added, and more than a little ends this
   var lev = null; C.level = function (to, sec) { lev = C.pitch < to ? { by: to - C.pitch, t: 0, d: sec, hand: 0, done: 0 } : null; };
   C.turn = function (look) { if (!C.free) return; var k = C.look; if (lev && (lev.hand += Math.abs(look.y * k)) > .12) lev = null; C.yaw = M.wrap(C.yaw - look.x * k); C.pitch = M.clamp(C.pitch - look.y * k, -1.45, 1.40); C.dirs(); };
@@ -42,7 +45,7 @@
   }
   function opens(t, d, a, b) {
     var W = SR.W, x = want.x + tmp.x * d, y = want.y + tmp.y * d, z = want.z + tmp.z * d, i, s; for (i = 1; i < 4; i++) { s = t + .1 + (d - t) * i / 3; if (W.caveD(want.x + tmp.x * s, want.z + tmp.z * s) > .05) return false; }   // (out into the next tunnel, or round a nose of rock)
-    var lim = Math.min(7, (.15 - W.caveD(x, z)) / .3); for (i = 0; i < 4; i++) { var u = i & 1 ? a : -a, v = i & 2 ? b : -b, dx = C.fwd.x + C.right.x * u + C.up.x * v, dy = C.fwd.y + C.right.y * u + C.up.y * v, dz = C.fwd.z + C.right.z * u + C.up.z * v, ok = false; for (s = .2; s < lim; s += .2 + s * .15) { var X = x + dx * s, Y = y + dy * s, Z = z + dz * s; if (Y < W.terrainH(X, Z) + .05) break; if (W.caveD(X, Z) > .1 && Y < W.ceiling(X, Z) - .1) { ok = true; break; } } if (!ok) return false; } return true;
+    var lim = Math.min(7, (.15 - W.caveD(x, z)) / .3); for (i = 0; i < 4; i++) { var u = i & 1 ? a : -a, v = i & 2 ? b : -b, dx = nF.x + nR.x * u + nU.x * v, dy = nF.y + nU.y * v, dz = nF.z + nR.z * u + nU.z * v, ok = false; for (s = .2; s < lim; s += .2 + s * .15) { var X = x + dx * s, Y = y + dy * s, Z = z + dz * s; if (Y < W.terrainH(X, Z) + .05) break; if (W.caveD(X, Z) > .1 && Y < W.ceiling(X, Z) - .1) { ok = true; break; } } if (!ok) return false; } return true;
   }
   // where the view comes out of the rock when the eye is in it: in the middle and at the corners (mat.js draws what can be seen from there)
   C.out = []; function peep() {
@@ -75,9 +78,18 @@
       if ((arm > 0) !== (was > 0)) armT = .5; }
     armK = hold ? arm : M.damp(armK, arm, 6, dt); return side * Math.max(armK, -w);
   }
+  // how far the view has to tip down so that the body's middle stands no lower in the picture than it does with room behind, and turn aside (pan) so that it is not cut off at the edge.
+  // Whoever looks up on purpose is left to it
+  function tip(P, back, up, dt) {
+    var w = TILT[C.mode] || 0, to = 0, tp = 0, wd = 0; if (w && back > 0) {
+      wd = w * 10 * M.smooth(M.inv(.12, .5, 1 - C.dist / back)); var p = C.pitch, b0 = Math.atan2(at.y - P.cpos.y + cur.up + Math.sin(p) * -back, back * Math.cos(p)) + p, fx = Math.sin(C.yaw), fz = Math.cos(C.yaw), f = Math.max(.35, (P.cpos.x - C.pos.x) * fx + (P.cpos.z - C.pos.z) * fz);
+      to = w * M.clamp(Math.atan2(C.pos.y - P.cpos.y, f) + p - Math.max(b0, Math.atan(.36 * Math.tan((cur.fov + wd) * Math.PI / 360))), 0, .9) * M.smooth(M.inv(.5, .08, p));
+      var r = Math.atan2((C.pos.x - P.cpos.x) * fz - (C.pos.z - P.cpos.z) * fx, f), lim = Math.atan(.46 * Math.tan((cur.fov + wd) * Math.PI / 360) * Math.max(1, R.camera.aspect)); tp = w * M.clamp(Math.abs(r) - lim, 0, .5) * Math.sign(r); }
+    if (hold) { nodS.x = to; panS.x = tp; nodS.v = panS.v = 0; wide = wd; } else if (dt > 0) { M.spring(nodS, to, to > nodS.x ? 11 : 6, 1, dt); M.spring(panS, tp, 8, 1, dt); wide = M.damp(wide, wd, 5, dt); } nod = nodS.x; pan = panS.x;
+  }
   // P: { cpos: the body's middle drawn this frame, v: its speed (m/s), bank, fast 0..1, mode }
   C.frame = function (dt, P) {
-    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'aim' || C.mode === 'throw' ? 9 : 4.6)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (lev && !C.cine) { lev.t += dt; var lk = M.smooth(lev.t / lev.d); C.pitch = M.clamp(C.pitch + lev.by * (lk - lev.done), -1.45, 1.40); lev.done = lk; if (lk >= 1) lev = null; } C.dirs();
+    var cam = R.camera, mo = MODE[C.mode] || MODE.foot, k = hold ? 1 : 1 - Math.exp(-dt * (C.mode === 'aim' || C.mode === 'throw' ? 9 : 4.6)); for (var n in cur) cur[n] += (mo[n] - cur[n]) * k; if (lev && !C.cine) { lev.t += dt; var lk = M.smooth(lev.t / lev.d); C.pitch = M.clamp(C.pitch + lev.by * (lk - lev.done), -1.45, 1.40); lev.done = lk; if (lk >= 1) lev = null; } if (hold) nod = pan = wide = 0; C.dirs(); nF.copy(C.fwd); nU.copy(C.up); nR.copy(C.right); C.dirs(true);
     // the pivot trails the body by what the body's speed asks: ahead when it surges, close when it stops
     tmp.copy(P.v); if (hold) velS.copy(tmp); pv.subVectors(tmp, velS); velS.lerp(tmp, 1 - Math.exp(-dt * 3.2)); var L = P.lagK == null ? .022 : P.lagK;
     if (dt > 0) { M.spring(lag.x, -pv.x * L * 2.2, 9, .9, dt); M.spring(lag.y, -pv.y * L * 1.7, 9, .9, dt); M.spring(lag.z, -pv.z * L * 2.2, 9, .9, dt); M.spring(kp, 0, 15, .55, dt); M.spring(ky, 0, 15, .55, dt); M.spring(kf, 0, 8, .8, dt); M.spring(kz, 0, 11, .5, dt); }
@@ -90,16 +102,16 @@
     if (asp < 1) { back *= 1 + .16 * M.smooth(M.inv(1, .5, asp)); most = Math.tan(cur.fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp) * asp * .54 * back; side = M.clamp(side, -most, most); }   // an upright phone is narrow: whoever it follows stays in the picture
     if (side > .1) side = M.clamp(shoulder(side, up, back, dt), -most, most); else arm = armK = 1;
     // no room behind: it climbs and slides in behind the head, and looks over whoever it follows instead of at the rivets on their back
-    if (cur.lift > .01 && back > 0) { var r = M.smooth(M.sat((back * .75 - feel(boom(side, up, back), back)) / 1.5)) * (arm < 0 ? .3 : 1); if (hold || r >= rise) { rise = hold ? r : M.damp(rise, r, 7, dt); still = .5; } else if ((still -= dt) <= 0) rise = M.damp(rise, r, 1.8, dt); side *= 1 - .6 * rise; up += cur.lift * rise; } else rise = 0;
+    if (cur.lift > .01 && back > 0) { var fr = feel(boom(side, up, back), back), r = M.smooth(M.sat((back * .75 - fr) / 1.5)) * (arm < 0 ? .3 : 1), h9 = TILT[C.mode] ? M.smooth(M.inv(back * .64, back * .35, fr)) * M.inv(.5, .1, C.pitch) : 0; high = hold ? h9 : M.damp(high, h9, h9 > high ? 7 : 2.5, dt); if (hold || r >= rise) { rise = hold ? r : M.damp(rise, r, 7, dt); still = .5; } else if ((still -= dt) <= 0) rise = M.damp(rise, r, 1.8, dt); side *= 1 - .6 * rise; up += cur.lift * (rise + 1.45 * high); } else rise = high = 0;   // (and hardly any at all: right up, and down upon them from above)
     // it draws in as a corner comes, and goes out again gently; and never through a wall. (Rock and houses are not seen from inside: so it glides out of them, within a tenth of a second, instead of jumping)
     var d = boom(side, up, back, dt), soft = feel(d, back) / (back || 1), quick = hold ? 0 : C.dist - 18 * dt; if (hold) { room.x = soft; room.v = 0; dNow = back; } else { M.spring(room, soft, soft < room.x ? 14 : 4.5, 1, dt); dNow = back < dNow ? M.damp(dNow, back, 28, dt) : M.damp(dNow, back, 5, dt); }
     if (dNow * room.x > d) { room.x = Math.max(M.damp(room.x, d / dNow, 28, dt), Math.min(room.x, quick / dNow)); room.v = Math.min(0, room.v); } if (wall) room.x = Math.min(room.x, Math.max(.1, wall - .22, quick) / dNow); C.dist = dNow * room.x;
-    C.pos.copy(want).addScaledVector(tmp, C.dist); ls.copy(C.pos); round(C.pos); off.subVectors(C.pos, ls); if (hold) aside.copy(off); else aside.lerp(off, 1 - Math.exp(-20 * dt)); C.pos.addVectors(ls, aside); peep();   // (round a post, or out of the rock: quickly, but not in one leap)
+    C.pos.copy(want).addScaledVector(tmp, C.dist); ls.copy(C.pos); round(C.pos); off.subVectors(C.pos, ls); if (hold) aside.copy(off); else aside.lerp(off, 1 - Math.exp(-20 * dt)); C.pos.addVectors(ls, aside); tip(P, back, up, dt); C.dirs(); peep();   // (round a post, or out of the rock: quickly, but not in one leap)
     if (!SR.W.cave) { SR.W.ground(C.pos.x, C.pos.z, C.pos.y, .1, under); var g = under.y; if (SR.Water && SR.Water.on) g = Math.max(g, SR.Water.height(C.pos.x, C.pos.z)); if (C.pos.y < g + .35) C.pos.y = g + .35; }   // (not onto the top of a post it happens to pass)
     // shake: noise on the angles, never the place; the square of trauma, so small knocks stay small
     C.trauma = Math.max(0, C.trauma - dt * 1.15); noiseT += dt * 24; var s = C.trauma * C.trauma * (SR.settings.shake ? 1 : .2), fast = (P.fast || 0) * (SR.settings.shake ? 1 : .2), nx = M.noise2(noiseT, 1) - .5, ny = M.noise2(noiseT, 9) - .5, nz = M.noise2(noiseT, 17) - .5;
-    roll = hold ? 0 : M.damp(roll, (P.bank || 0) * .2, 5, dt); eul.set(-C.pitch - kp.x + (nx * .11 * s + nx * .006 * fast), C.yaw + Math.PI + ky.x + ny * .11 * s + ny * .006 * fast, roll + kz.x + nz * .12 * s); eul.x = C.pitch + kp.x + nx * .11 * s + nx * .006 * fast; camQ.setFromEuler(eul);
-    var fov = cur.fov + kf.x + (C.zoom || 0);
+    roll = hold ? 0 : M.damp(roll, (P.bank || 0) * .2, 5, dt); eul.set(0, C.yaw - pan + Math.PI + ky.x + ny * .11 * s + ny * .006 * fast, roll + kz.x + nz * .12 * s); eul.x = C.pitch - nod + kp.x + nx * .11 * s + nx * .006 * fast; camQ.setFromEuler(eul);
+    var fov = cur.fov + kf.x + (C.zoom || 0) + wide;
     if (C.cine) {
       var c = C.cine, cp = typeof c.pos === 'function' ? c.pos(c) : c.pos, ca = typeof c.at === 'function' ? c.at(c) : c.at; if (SR.Water.on && !SR.W.cave) { var wy = SR.Water.height(cp.x, cp.z) + .42 + SR.Water.over(cp.x, cp.z), wd = cp.y - wy; if (wd < 3) cp = low.copy(cp).setY(wy + (wd + Math.sqrt(wd * wd + .12)) / 2); }   // (on a low shot the eye rides up over a wave, and never goes under it)
       m4.lookAt(cp, ca, UP); q.setFromRotationMatrix(m4); if (c.roll) q.multiply(cinQ.setFromAxisAngle(tmp.set(0, 0, 1), c.roll)); if (s > 0) q.multiply(cinQ.setFromEuler(new T.Euler(nx * .06 * s, ny * .06 * s, nz * .06 * s)));

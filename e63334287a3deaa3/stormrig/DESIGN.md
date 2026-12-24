@@ -211,6 +211,15 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   one of the two**, or the picture stops while its shader is built. A few bodies wait ready (`C.spares` in chars.js), the plates that machines lose are cut out
   at load (machine.js), and three.js may not throw a shader away with the last thing that wore it (`keep`). `tests/hitch.js` lists every shader built and
   every picture sent to the card during play: the first list should be empty.
+* **Fire that burns in the open** is `SR.Flame([{ p, r, h, n }, ...])` (flame.js): tongues that lick, tear off and go out, up to eight fires in one draw, `set(i, k)` for how high. Its light is
+  an `F.hold` that breathes (`burn` in mine.js). The smith's hearth flares for a while after the fires have been stoked.
+* **The lamp on a cord** just inside the workshop's gate (`cord` and `swing` in mine.js) is a real pendulum with a real light: whoever comes in has it behind them, and
+  `L.cord.kick(x, z)` sets it going (the gate being prised up, the whistle, a man thrown past, a slam, the Kettle brushing by). It dims with all the mine's lamps (`R1`).
+* **An edge of light on people.** In the baked light a lamp behind somebody rims them in its own colour (`vll` in chars.js). Kit has an outline of their own
+  (`a.edge`, set by `outline` in foot.js from `R.sideOf`): thin, warm on the side the light is on and cold on the other, strong in the dark and gone in a bright place.
+* **The hero suits' own light** (`uHero` in rig.js) falls softly from behind and above and leaves out sharp edges. As a plain rim it drew dashed white lines round every plate.
+* **Somebody at work** (`SR.Dig(m)`, dig.js): the man at the coal heap has a real shovel, both hands on it (`a.handAt`), his lance on his back meanwhile. He stops when he hears something, leaves
+  the shovel standing in the coal and takes it up again afterwards. Another job for another man wants a file like it: one cycle, a few poses, the tool's path, and the hands follow the tool.
 * **What the rock hides is not drawn.** The mine is cut into pieces (rock 17 m across, things 9 m), and `tools/world/see.js` looks out from every spot of a
   1.25 m grid and writes down which pieces can be seen from there (`see` in mine.json). `Mt.see` (mat.js) shows the pieces on the camera's list and on the
   shadow lamp's, and only what the lamp can see throws a shadow. **After `mine.py` and `pack.mjs`, run `see.js` again**; without its list everything is drawn.
@@ -302,6 +311,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   other ropes. A man can be shot off his rope, and the fall counts. `tests/ropes.js` tries a thousand landings; run it after touching the cavern.
 * **The Hermit can always be finished.** Every second leg brings it down with its doors open, and so does a rock sent back or a wall. With no legs left
   the furnace boils over by itself: the doors rattle for three seconds and burst open for seven, over and over (`boils` in hermit.js).
+* **Its fire is hit from where it can be seen** (`faced` in hermit.js): fists have to be in front of the open doors, or they clank. So that nobody has to know that, the view leads round to it by itself
+  while the machine lies there and nobody touches the view (`lead`), and it lies open for eleven and a half seconds, time enough to walk round.
 * **The winch hook trips it.** The hook flies at the living leg nearest to the middle of the view (`HP.hookAt`), past claws and bow, not at the middle of the machine.
   In a leg while it winds up to charge or charges, it tears that leg off and the machine goes down with its doors open for 5.5 s (`HP.hooked`, event `hermitTrip`); at any
   other time it only hurts the leg. So that this can happen, it charges after the first leg it loses and now and then after getting up: first it backs or runs off about
@@ -366,6 +377,13 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   (`L.way`, the three crawls in mine.js). The way keeps an elbow's room from walls, props and edges where there is any (`wide` in `W.path`). After 38 seconds
   without getting any nearer the game says that Tab is there. At every save point after the first the hero and the view turn to the first stretch of it
   (`Way.face`, when nobody has touched anything yet).
+* **Whoever is played never sinks out of the picture** (`tip` in cam.js). With a wall close behind, the eye comes near and climbs, and then the view tips down after the hero (`nod`), turns after them
+  a little (`pan`) and the lens widens. `C.dirs(true)` is the way the player looks, only for finding the eye's place; everything else, the crosshair too, goes by what is in the picture (`C.dirs()`).
+  Whoever looks up on purpose is left to it, and nothing of it happens while aiming. Measured with `-.1` pitch at 21 to 23 places, eight ways round, standing and walking: the middle of the heavy suit in the
+  lowest fifth of the picture 17% of the time before, .7% now; Kit's 29% before, .3% now. Turning round evenly, the picture never jerks.
+* **What comes right up to the lens thins out** (`R.lens`): the hero's own chimneys and anybody thrown past it, in the same dots, from about a metre on; Kit only by half; nothing of it in scenes.
+* **The heavy suit weighs something** (`gait` and `weigh` in kettle.js): slower steps, longer, hips that sink at each footfall (`a.sink`), a trunk that rolls over the standing leg (`a.sway`) and leans into
+  speeding up and braking, chimneys that ring (`suit.jar`), dust and chips at a run. After a slam loose stones hop, steam goes off at the joints and a star of cracks stays in the floor.
 * **Nobody wades in out of their depth.** `W.deep(x, z, floor)` from the chapter (mine.js: the pool) stops Kit at knee height, as at any other edge.
 * **A tip stays until it has been done.** `Hud.tip(text, seconds, until, foe)`: with an `until` it goes as soon as that is true, and if its seconds run out first it
   comes back every quarter of a minute (with `foe`, only while there is somebody near to try it on). `SR.In.tried('melee')` is the usual one. Weapons are

@@ -1,5 +1,5 @@
 """Things held in a hand, one plate each: the Wreckers' carbine, spanner, steam lance and flare pistol, Kit's hammer, cutting
-torch and the bolts Kit throws, and the ship's door some Wreckers carry as a shield. Barrel or head along +Z, up +Y, the origin where the right hand closes.
+torch and the bolts Kit throws, the ship's door some Wreckers carry as a shield, and a stoker's shovel with what lies on it. Barrel or head along +Z, up +Y, the origin where the right hand closes.
 js/props.js cuts the file into separate meshes.   python props.py <out dir>"""
 import sys
 import hs
@@ -107,7 +107,25 @@ def hatch():
         m.append(tube([(.115, .125, 0), (.115, .118, -.070), (.115, .050, -.105), (.115, -.018, -.070), (.115, -.025, 0)], .007, STRAP, seg=6, n=4, flat=4., up=(1, 0, 0)))                                    # and a strap for the arm
     return m, dict(gripL=[-.075, .050, -.062], strap=[.115, .050, -.05])
 
-ALL = dict(carbine=carbine, lance=lance, flare=flare, wrench=wrench, hammer=hammer, torch=torch, bolt=boltnut, hatch=hatch)
+def shovel():
+    """A stoker's square shovel: the right hand just below the grip, the left half way down, the pan ahead."""
+    P = lambda x, y, z, a=0, r=0: np.column_stack([V(math.cos(r), math.sin(r), 0), V(-math.sin(r), math.cos(r), 0) * math.cos(a) + V(0, 0, math.sin(a)), V(0, -math.sin(a), math.cos(a)), V(x, y, z)]); t = -.10
+    m = [tube([(0, 0, -.115), (0, 0, .25), (0, -.004, .50), (0, -.030, .72)], .0158, SHELL, seg=S_(11, 6), n=S_(7, 4)), lathe([(.0165, 0), (.0205, .01), (.0225, .14), (.026, .17), (0, .172)], frame((0, -.012, .60), (0, -.10, 1), (0, 1, 0)), IRON, S_(12, 7), .002)]
+    m += [tube([(0, 0, -.095), (s * .030, 0, -.118), (s * .052, 0, -.150), (s * .054, 0, -.196)], .0085, IRON, seg=S_(8, 4), n=S_(7, 4)) for s in (-1, 1)] + [cyl(.0135, .116, frame((-.058, 0, -.192), (1, 0, 0), (0, 1, 0)), SHELL, .003, seg=S_(12, 6))]
+    m += [box(.238, .0065, .345, P(0, -.066, .945, t), IRON, r=.004, b=.0015), box(.240, .0072, .030, P(0, -.084, 1.108, t), STEEL, r=.004, b=.0015)] + [box(.050, .0065, .345, P(s * .134, -.053, .945, t, s * .62), IRON, r=.004, b=.0015) for s in (-1, 1)] + [box(.262, .046, .0065, P(0, -.034, .776, t), IRON, r=.010, b=.0015)]
+    m += [cyl(.005, .006, frame((x, -.054, z), (0, 1, 0)), STEEL, .001, seg=S_(8, 5)) for x, z in ((-.016, .800), (.016, .800))] if not hs.DETAIL else []
+    return m, dict(gripL=[0, 0, .47], tip=[0, -.060, .95], butt=.2)
+
+
+def coal():
+    """What lies on that shovel: a dozen lumps in a heap, the origin in the middle of the pan."""
+    q = np.random.default_rng(5); m = []
+    for i in range(S_(15, 7)):
+        a = i * 2.4; u = math.sqrt((i + .3) / S_(15, 7)); r = q.uniform(.030, .046) * S_(1, 1.35); w = q.normal(size=3); m.append(lathe([(0, 0), (r * .70, r * .22), (r, r * .80), (r * .62, r * 1.45), (0, r * 1.62)], frame((math.cos(a) * u * .095, .055 * (1 - u * u) - .008, math.sin(a) * u * .125), (w[0] * .5, 1, w[2] * .5), (w[2], 0, -w[0] + .01)), DARK, 5, 0))
+    return m, dict()
+
+
+ALL = dict(carbine=carbine, lance=lance, flare=flare, wrench=wrench, hammer=hammer, torch=torch, bolt=boltnut, hatch=hatch, shovel=shovel, coal=coal)
 
 
 def build():
