@@ -316,3 +316,6 @@ builders' fence, huts, a digger and earth; what lies behind the fence is made up
 - St James Theatre - Frozen (48296062327).jpg (Ajay Suresh from New York, NY, USA, CC BY 2.0)
 - W 48 St Nov 2021 47.jpg (Epicgenius, CC BY-SA 4.0)
 - W 48 St Nov 2021 52.jpg (Epicgenius, CC BY-SA 4.0)
+
+The steel bollards at both ends of every plaza, the Patrol's steel barriers and the flower bed round the songwriter's statue: from the pictures of the square listed above. The rows follow the City's kerb lines; how far
+apart the posts stand, and where the barriers happen to be left, is our guess.
