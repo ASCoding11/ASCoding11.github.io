@@ -697,7 +697,7 @@
   C.shade = function (type) { var m = new T.Mesh(plain(type), RP.farMat()); m.name = 'shade'; m.castShadow = true; m.layers.set(2); return m; };
 
   // ------------------------------------------------------------------ parked
-  var PARK = [], LOTS = {}, last = new T.Vector3(1e9, 0, 0);
+  var PARK = [], LOTS = {}, last = new T.Vector3(1e9, 0, 0), _fw = new T.Vector3(), _vp = new T.Matrix4(), _fr = new T.Frustum(); last.f = new T.Vector3(); last.fov = 0;   // (where the lists were last made, looking which way, how wide)
   // how near a thing has to be to be drawn in full, and how far off it is still drawn, in metres (n, at the quality's own scale)
   var NEAR = { low: 0.42, medium: 1, high: 1.6 }, REACH = C.REACH = { city: [50, 1], berlina: [50, 1], spider: [50, 1] };
   C.parked = function () { return PARK; };
@@ -757,12 +757,19 @@
     for (var i = 0; i < PARK.length; i++) {
       var b = PARK[i]; if (!b.bob || b.lvl > 1 || (b.x - cam.x) * (b.x - cam.x) + (b.z - cam.z) * (b.z - cam.z) > 44100) continue;
       RP.Sea.ride(b.x, b.z, b.yaw, 2.1 * b.s, 0.7 * b.s, _ride); put(b, _ride.y + Math.sin(t * 0.9 + b.bob * 1.7) * 0.012, _ride.pitch, _ride.roll + Math.sin(t * 1.1 + b.bob) * 0.03);
-      if (b.lvl) { LOTS[b.type].setMatrixAt(b.i, b.m); LOTS[b.type].instanceMatrix.needsUpdate = true; } else { b.g.matrix.copy(b.m); b.g.updateMatrixWorld(true); }
+      if (b.lvl) { if (b.i >= 0) { LOTS[b.type].setMatrixAt(b.i, b.m); LOTS[b.type].instanceMatrix.needsUpdate = true; } } else { b.g.matrix.copy(b.m); b.g.updateMatrixWorld(true); }
     }
-    if (!PARK.length || last.distanceToSquared(cam) < 1) return; last.copy(cam); var q = NEAR[RP.R.qname] || 1, far = (RP.B && RP.B.range && RP.B.range.far) || 480, col = new T.Color();
+    // which are near enough, and of the far ones which are in the picture (a few degrees more: the list stays good while the view turns that far)
+    var view = RP.R.camera, fw = view.getWorldDirection(_fw), rad; if (!PARK.length || (last.distanceToSquared(cam) < 1 && fw.dot(last.f) > 0.9986 && Math.abs(view.fov - last.fov) < 2)) return;
+    last.copy(cam); last.f.copy(fw); last.fov = view.fov; _fr.setFromProjectionMatrix(_vp.multiplyMatrices(view.projectionMatrix, view.matrixWorldInverse)); var q = NEAR[RP.R.qname] || 1, far = (RP.B && RP.B.range && RP.B.range.far) || 480, col = new T.Color();
     Object.keys(LOTS).forEach(function (t) {
-      var im = LOTS[t], L = im.userData.list, r = REACH[t] || [30, 0.5], ch = false, n = 0; L.forEach(function (o) { var d = Math.hypot(o.x - cam.x, o.y - cam.y, o.z - cam.z), l = d < r[0] * q * (o.lvl === 0 ? 1.06 : 1) ? 0 : d < far * r[1] ? 1 : 2; if (l !== o.lvl) { o.lvl = l; o.g.visible = l === 0; ch = true; } });
-      if (!ch) return; L.forEach(function (o) { if (o.lvl !== 1) return; o.i = n; im.setMatrixAt(n, o.m); im.instanceColor.setXYZ(n, col.copy(RP.col(o.hex)).r, col.g, col.b); n++; }); im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
+      var im = LOTS[t], L = im.userData.list, r = REACH[t] || [30, 0.5], ch = false, n = 0; if (!im.geometry.boundingSphere) im.geometry.computeBoundingSphere(); rad = im.geometry.boundingSphere.radius + im.geometry.boundingSphere.center.length();
+      L.forEach(function (o) {
+        var d = Math.hypot(o.x - cam.x, o.y - cam.y, o.z - cam.z), l = d < r[0] * q * (o.lvl === 0 ? 1.06 : 1) ? 0 : d < far * r[1] ? 1 : 2, i, on = l === 1;
+        for (i = 0; on && i < 6; i++) on = _fr.planes[i].distanceToPoint(_p.set(o.x, o.y, o.z)) > -(rad * o.s + d * 0.07 + 1);
+        if (l !== o.lvl) { o.lvl = l; o.g.visible = l === 0; ch = true; } if (on !== o.on) { o.on = on; ch = true; }
+      });
+      if (!ch) return; L.forEach(function (o) { o.i = -1; if (!o.on) return; o.i = n; im.setMatrixAt(n, o.m); im.instanceColor.setXYZ(n, col.copy(RP.col(o.hex)).r, col.g, col.b); n++; }); im.count = n; im.visible = n > 0; im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
     });
   };
   C.U = { lerp: lerp, clamp: clamp, sstep: sstep, sub: sub, add: add, mid: mid, cross: cross, dot: dot, unit: unit, dist: dist, by: by, plate: plate, seat: seat, sideWheel: wheel };
