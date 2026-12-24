@@ -211,6 +211,8 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
   .hint{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .tab,.seq button{transition:none} }
+/* 16px, so an iPhone doesn't zoom the page when you tap a menu */
+@media (pointer:coarse){select{font-size:16px!important}}
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">

@@ -150,7 +150,14 @@
     var all = document.querySelectorAll('[data-theme-switch]');
     for (var i = 0; i < all.length; i++) wire(all[i]);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireAll); else wireAll();
+  if (document.readyState === 'loading') {
+    // a switch that's already in the page's markup is drawn as soon as the page has been read, not after every deferred
+    // script has come in (seconds later on a slow phone); the rest (a top bar with none) waits for them, as before
+    document.addEventListener('readystatechange', function () {
+      if (document.readyState === 'interactive') document.querySelectorAll('[data-theme-switch]').forEach(wire);
+    });
+    document.addEventListener('DOMContentLoaded', wireAll);
+  } else wireAll();
   // every stylesheet has loaded by now: bring the button's label up to date with the page's --theme-auto
   window.addEventListener('load', function () { switches.forEach(function (el) { label(el, read()); }); });
 

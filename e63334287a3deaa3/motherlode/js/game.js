@@ -43,6 +43,10 @@
   var MGR = { x: 162, y: 52, r: 27 };                     // a shaft's manager slot
   var LIFTB = { x: 8, y: -330, w: 124, h: 52 }, LIFTM = { x: 168, y: -306 };
   var YARDB = { x: 274, y: -258, w: 134, h: 52 }, YARDM = { x: 440, y: -232 };
+  // With the phone sideways there is room beside the mine and none above it: the buttons of the lift and the minecart stand left and
+  // right of the rails (place), so the view can start two shafts deep instead of up in the sky. SIDE: how far they reach out.
+  var UPRIGHT = [LIFTB.x, LIFTB.y, LIFTM.x, LIFTM.y, YARDB.x, YARDB.y, YARDM.x, YARDM.y], SIDEWAYS = [-140, -72, -78, -108, 578, -72, 645, -108], SIDE = 146, HUT = -182;
+  function place(land) { var p = land ? SIDEWAYS : UPRIGHT; LIFTB.x = p[0]; LIFTB.y = p[1]; LIFTM.x = p[2]; LIFTM.y = p[3]; YARDB.x = p[4]; YARDB.y = p[5]; YARDM.x = p[6]; YARDM.y = p[7]; }
   var PILE = { x: 124, w: 104 }, TRUCK = 450, RAIL0 = 120, RAIL1 = 466, RAILY = -12, FHOME = 252;
 
   // ---------------------------------------------------------------- save and core
@@ -51,8 +55,9 @@
   var core = MLCore.create(saved);
   var S = function () { return core.S; };
   // Sound is off while an ad plays, while the tab is hidden, and for good once a newer tab has taken over this save.
-  function hush() { AU.suspend(adPlaying || T.stale || document.visibilityState === 'hidden'); }
-  T.oneTab(store, hush);                                  // the tab opened last owns the save (tycoon.js)
+  // It starts with the first tap or key and comes back by itself after a call or another app (tycoon.js).
+  var snd = T.sound({ ctx: AU.ctx, start: AU.start, quiet: function () { return adPlaying; } });
+  T.oneTab(store, snd.check);                                  // the tab opened last owns the save (tycoon.js)
   var set = core.S.set;
   function defSet() {
     set = core.S.set;
@@ -69,7 +74,7 @@
   var view = document.getElementById('view'), fx = document.getElementById('fx'), fxb = document.getElementById('fxb');
   var g = view.getContext('2d'), gf = fx.getContext('2d'), gb = fxb.getContext('2d');
   var jobLn = q('#jobLn');                                // the line of today's jobs, under the goal
-  var VW = 0, VH = 0, DPR = 1, SC = 1, OX = 0, OX0 = 0, camY = -SURF, vy = 0, trauma = 0;
+  var VW = 0, VH = 0, LAND = false, EL = 0, ER = 0, DPR = 1, SC = 1, OX = 0, OX0 = 0, camY = -SURF, vy = 0, trauma = 0;
   // Reduced motion (a setting of the device): no shaking, flashes or confetti here, no pulsing in the page's own styles.
   var calmQ = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
   function calm() { return !!(calmQ && calmQ.matches); }
@@ -78,38 +83,44 @@
   // With a panel open the mine moves left, but not so far that the box of the goal covers the lift's button (goalR: its right edge)
   var goalR = 0;
   function oxTarget() {
-    if (!panel || panel.hidden || VW < 700 && VH >= 500) return OX0;
+    if (!panel || panel.hidden || VW < 700 && !LAND) return OX0;
+    if (LAND) return Math.max(EL + 6 + SIDE * SC, Math.min(OX0, (EL + VW - ER - Math.min(340, VW * 0.46) - 16 - WW * SC) / 2));
     var pw = Math.min(380, VW * 0.46) + 20;
     var room = VW - pw - WW * SC;
-    return Math.max(8, Math.min(OX0, room, Math.max(room / 2, VH < 500 ? 0 : goalR + 10 - LIFTB.x * SC)));
+    return Math.max(8, Math.min(OX0, room, Math.max(room / 2, goalR + 10 - LIFTB.x * SC)));
   }
   var TOPPAD = 130, BOTPAD = 96;
   function q(sel) { return document.querySelector(sel); }
   function gfx() { return set.gfx || 'med'; }
   function partMul() { return gfx() === 'low' ? 0.35 : gfx() === 'med' ? 0.7 : 1; }
   function resize() {
+    var home = Math.abs(camY - homeCam()) < 4;          // looking at the top of the mine: still so once the phone is turned
     VW = innerWidth; VH = innerHeight;
     var dp = window.devicePixelRatio || 1;
     DPR = gfx() === 'low' ? 1 : gfx() === 'med' ? Math.min(1.5, dp) : Math.min(2, dp);
     [view, fx, fxb].forEach(function (c) { c.width = Math.round(VW * DPR); c.height = Math.round(VH * DPR); });
-    var land = VH < 500;
+    var land = LAND = T.low();
     TOPPAD = land ? 52 : VW < 700 ? (second ? 148 + Math.max(0, Math.min(18, VH - 780)) : 118) : 124;   // a tall phone has room for a toast under the box
     BOTPAD = land ? 10 : 92;
     SC = Math.max(0.5, Math.min(VW / WW, (VH - TOPPAD - BOTPAD) / (SURF + 2 * ROW - 60), 1.2));
-    if (land) SC = Math.max(0.45, Math.min((VW - 90) / WW, (VH - TOPPAD) / 520, 1));
     OX0 = (VW - WW * SC) / 2;
-    if (land) OX0 = Math.max(8, Math.min(OX0, (VW - 90 - WW * SC) / 2 + 8));
+    place(land);
+    if (land) {                                          // the mine with its two buttons in the middle of what the notch (EL, ER) and the bar on the right leave
+      var nt = T.notch(); EL = nt.l; ER = nt.r;
+      SC = Math.max(0.4, Math.min((VW - 86 - EL - ER) / (WW + 2 * SIDE + 10), Math.max(0.5, (VH - TOPPAD) / 520), 1));
+      OX0 = Math.max(EL + 6 + SIDE * SC, EL + (VW - 86 - EL - ER - WW * SC) / 2);
+    }
     OX = oxTarget();
-    clampCam();
+    if (home) camY = homeCam(); clampCam();
   }
   function minCam() { return -SURF - TOPPAD / SC + 6; }
   // the rows below the grass: the shafts, then the sign for the next one, or the Golden Headframe's once this mine is full
   function rowsShown(m) { var M = S().mines[m]; return M.shafts.length + (M.shafts.length < D.MINES[m].shafts || core.towerCost() ? 1 : 0); }
   // and under them the way into the dig, once there is one
   function caveRow() { return S().dig ? rowsShown(S().cur) : -1; }
-  function maxCam() { var bottom = (rowsShown(S().cur) + (S().dig ? 1 : 0)) * ROW + 60, pad = BOTPAD; if (panel && !panel.hidden && VW < 700 && VH >= 500) pad = VH * 0.67; return Math.max(minCam(), bottom - (VH - pad) / SC); }
-  // the top of the mine; with the phone sideways high enough to keep the lift's button clear of the goal box, one row or two
-  function homeCam() { return Math.max(minCam(), Math.min(maxCam(), 175 - (VH - BOTPAD) / SC, VH < 500 || boxed() ? LIFTB.y - (boxB + 5) / SC : 1e9)); }
+  function maxCam() { var bottom = (rowsShown(S().cur) + (S().dig ? 1 : 0)) * ROW + 60, pad = BOTPAD; if (panel && !panel.hidden && VW < 700 && !LAND) pad = VH * 0.67; return Math.max(minCam(), bottom - (VH - pad) / SC); }
+  // the top of the mine; with the phone sideways from the hut's roof down, just under the goal box
+  function homeCam() { if (LAND) return Math.max(minCam(), Math.min(maxCam(), HUT - (boxB + 4) / SC)); return Math.max(minCam(), Math.min(maxCam(), 175 - (VH - BOTPAD) / SC, boxed() ? LIFTB.y - (boxB + 5) / SC : 1e9)); }
   function boxed() { return !!panel && !panel.hidden && VW >= 700 && oxTarget() + LIFTB.x * SC < goalR; }   // no room beside it: then the button goes under the box
   function clampCam() { camY = Math.max(minCam(), Math.min(maxCam(), camY)); }
   function toWorld(px, py) { return { x: (px - OX) / SC, y: py / SC + camY }; }
@@ -165,7 +176,7 @@
     q('#cineK').textContent = kicker || ''; q('#cineT').textContent = title || ''; q('#cineS').textContent = sub || '';
     cineEl.hidden = false; cineEl.className = ''; void cineEl.offsetWidth;
     var sec = o.sec || 2.4; cineEl.style.setProperty('--cd', sec + 's');
-    cineTill = Date.now() + sec * 1000 + 60; if (VH < 500 && backToast()) nextToast();   // (a low screen: the banner lies over the messages, so they come after it)
+    cineTill = Date.now() + sec * 1000 + 60; if (LAND && backToast()) nextToast();   // (a low screen: the banner lies over the messages, so they come after it)
     cineEl.className = 'go' + (o.sm ? ' sm' : '') + (o.star ? ' star' : '') + (o.flash ? ' flash' : '');
     clearTimeout(cineT); cineT = setTimeout(function () { cineEl.className = ''; cineEl.hidden = true; }, sec * 1000 + 60);
   }
@@ -809,14 +820,14 @@
 
   // The two overlay canvases, in screen pixels. #fxb (under the panels): the slacker arrows and most confetti.
   // #fx (over everything): the coins flying to the cash counter and the confetti of the biggest moments.
-  // Slackers off the screen: one arrow at the top edge and one at the bottom, each with a count; tapping it scrolls
+  // Slackers off the screen: one arrow (between a shaft's manager and its level button, so it covers neither) at the top edge and one at the bottom, each with a count; tapping it scrolls
   // to the nearest one that way.
   var edgeHits = [];
   function drawEdges() {
     edgeHits = [];
     if (!modalEl.hidden) return;
-    var m = S().cur, list = core.slackers(m), topY = VH < 500 ? Math.max(60, boxB + 10) : TOPPAD + 4;
-    var botY = VH - (VH < 500 ? 36 : panel.hidden ? 110 : VW < 700 ? VH * 0.69 : 110);
+    var m = S().cur, list = core.slackers(m), topY = LAND ? Math.max(60, boxB + 10) : TOPPAD + 4;
+    var botY = VH - (LAND ? 36 : panel.hidden ? 110 : VW < 700 ? VH * 0.69 : 110);
     var up = { n: 0, wy: -1e9 }, dn = { n: 0, wy: 1e9 };
     list.forEach(function (x) {
       var p = slackPos(m, x.kind, x.i); if (!p) return;
@@ -826,7 +837,7 @@
     });
     [[up, -1, topY + 28], [dn, 1, botY - 28]].forEach(function (a) {
       var o = a[0], d = a[1]; if (!o.n) return;
-      var ex = Math.max(44, Math.min(VW - 44, OX + (LX + LW + 70) * SC)), ey = a[2] + Math.sin(tNow * 6) * 4 * d;
+      var ex = Math.max(44, Math.min(VW - 44, OX + 240 * SC)), ey = a[2] + Math.sin(tNow * 6) * 4 * d;
       gb.save(); gb.translate(ex, ey);
       gb.beginPath(); gb.moveTo(-11, d * 20); gb.lineTo(0, d * 34); gb.lineTo(11, d * 20); gb.closePath(); gb.fillStyle = '#ff4f8b'; gb.fill(); gb.lineWidth = 3; gb.strokeStyle = A.INK; gb.stroke();
       gb.beginPath(); gb.arc(0, 0, 23, 0, Math.PI * 2); gb.fillStyle = '#fff'; gb.fill(); gb.stroke();
@@ -838,7 +849,7 @@
     // the crystal of a crystal job, when it is off the screen: which way to scroll
     var c = core.crystal; if (!c || c.m !== m) return;
     var cy = c.i * ROW + 86, sy = toScreen(0, cy).y, d = sy < topY ? -1 : sy > botY + 10 ? 1 : 0; if (!d) return;
-    var cx = Math.max(44, Math.min(VW - 44, OX + (LX + LW + 210) * SC)), y1 = d < 0 ? topY + 28 : botY - 28;
+    var cx = Math.max(44, Math.min(VW - 44, OX + CRYS * SC)), y1 = d < 0 ? topY + 28 : botY - 28;
     gb.save(); gb.translate(cx, y1);
     gb.beginPath(); gb.moveTo(-11, d * 20); gb.lineTo(0, d * 34); gb.lineTo(11, d * 20); gb.closePath(); gb.fillStyle = '#5fe3ff'; gb.fill(); gb.lineWidth = 3; gb.strokeStyle = A.INK; gb.stroke();
     gb.beginPath(); gb.arc(0, 0, 23, 0, Math.PI * 2); gb.fillStyle = '#fff'; gb.fill(); gb.stroke();
@@ -939,51 +950,54 @@
   var camGoal = null;
 
   // ---------------------------------------------------------------- input
-  var down = null, lastMoveY = 0, lastMoveT = 0;
+  // Every finger taps on its own, so two thumbs on two rocks both count, however their taps overlap. The first one down also
+  // scrolls (down); the others only tap.
+  var fingers = {}, down = null, lastMoveY = 0, lastMoveT = 0;
   function adOpen() { return !!(window.TycoonAds && TycoonAds.isOpen && TycoonAds.isOpen()); }
   // a rewarded ad (tycoon-ads.js) pauses the mine and its sound while it plays
   var adPlaying = false;
   document.addEventListener('tycoon:ad', function (e) {
     adPlaying = !!(e.detail && e.detail.playing);
-    down = null; vy = 0;
-    hush();
+    fingers = {}; down = null; vy = 0;
+    snd.check();
     if (!adPlaying) { lastT = performance.now(); save(); }
   });
   view.addEventListener('pointerdown', function (e) {
     if (adOpen()) return;
-    AU.start(); if (e.pointerType === 'touch' && !bodyTouch) { bodyTouch = true; document.body.classList.add('touch'); }
+    if (e.pointerType === 'touch' && !bodyTouch) { bodyTouch = true; document.body.classList.add('touch'); }
     view.setPointerCapture && view.setPointerCapture(e.pointerId);
-    down = { x: e.clientX, y: e.clientY, cam: camY, moved: false, id: e.pointerId, t: performance.now() };
-    vy = 0; camGoal = null; lastMoveY = e.clientY; lastMoveT = performance.now();
+    var f = fingers[e.pointerId] = { x: e.clientX, y: e.clientY, cam: camY, moved: false, id: e.pointerId, far: e.pointerType === 'touch' ? 12 : 9 };
+    if (down) return;
+    down = f; vy = 0; camGoal = null; lastMoveY = e.clientY; lastMoveT = performance.now();
   });
   view.addEventListener('pointermove', function (e) {
-    if (!down || e.pointerId !== down.id) return;
-    var dy = e.clientY - down.y;
-    if (!down.moved && Math.abs(dy) > 9) down.moved = true;
-    if (down.moved) {
+    var f = fingers[e.pointerId]; if (!f) return;
+    var dy = e.clientY - f.y;
+    if (!f.moved && Math.abs(dy) > f.far) { f.moved = true; f.y = e.clientY; dy = 0; }   // (it starts from here, so the mine doesn't jump)
+    if (f.moved && f === down) {
       camY = down.cam - dy / SC; clampCam();
       var now = performance.now(), dtm = Math.max(1, now - lastMoveT);
       vy = -(e.clientY - lastMoveY) / SC / (dtm / 1000) * 0.9; lastMoveY = e.clientY; lastMoveT = now;
     }
   });
   function up(e) {
-    if (!down || e.pointerId !== down.id) return;
-    var d = down; down = null;
-    if (d.moved) { if (performance.now() - lastMoveT > 80) vy = 0; return; }
-    vy = 0;
+    var d = fingers[e.pointerId]; if (!d) return;
+    delete fingers[e.pointerId];
+    if (d === down) { down = null; if (!d.moved || performance.now() - lastMoveT > 80) vy = 0; }
+    if (d.moved) return;
     for (var a = 0; a < edgeHits.length; a++) { var eh = edgeHits[a]; if (Math.abs(e.clientX - eh.x) < 34 && Math.abs(e.clientY - eh.y) < 34) { scrollTo(eh.wy); AU.play('click'); return; } }
     var w = toWorld(e.clientX, e.clientY), best = null;
     for (var i = 0; i < hits.length; i++) { var h = hits[i]; if (w.x >= h.x && w.x <= h.x + h.w && w.y >= h.y && w.y <= h.y + h.h && (!best || h.pri >= best.pri)) best = h; }
     if (best) { ring(w.x, w.y, best.pri >= 2 ? '#ffe14a' : '#fff'); best.fn(); }
   }
   view.addEventListener('pointerup', up);
-  view.addEventListener('pointercancel', function () { down = null; });
+  view.addEventListener('pointercancel', function (e) { if (fingers[e.pointerId] === down) down = null; delete fingers[e.pointerId]; });
+  addEventListener('blur', function () { fingers = {}; down = null; });
   view.addEventListener('wheel', function (e) { e.preventDefault(); camGoal = null; vy = 0; camY += e.deltaY / SC * (e.deltaMode === 1 ? 30 : 1); clampCam(); }, { passive: false });
   window.addEventListener('keydown', function (e) {
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (adOpen()) return;                                                         // so does a rewarded ad
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    AU.start();
     if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (e.key !== 'm' && e.key !== 'M') return; }
     if (e.key === 'Escape') { if (!modalEl.hidden) closeModal(); else if (!panel.hidden) closePanel(); else openMenu(); e.preventDefault(); return; }
     if (!modalEl.hidden) return;
@@ -998,7 +1012,6 @@
     else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
   });
-  ['pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, function () { AU.start(); }, { once: false, passive: true }); });
 
   // ---------------------------------------------------------------- toasts
   // One toast at a time, each for D.TOAST.sec; a few wait their turn and old ones are dropped, so the screen stays calm. While
@@ -1015,7 +1028,7 @@
   function nextToast() {
     if (dv.isOpen() || welcoming) { tBusy = false; return; }   // nor under the welcome-back card
     var now = Date.now();
-    if (VH < 500 && now < cineTill) { tBusy = true; setTimeout(function () { tq.forEach(function (x) { x.at = Date.now(); }); nextToast(); }, cineTill - now); return; }
+    if (LAND && now < cineTill) { tBusy = true; setTimeout(function () { tq.forEach(function (x) { x.at = Date.now(); }); nextToast(); }, cineTill - now); return; }
     while (tq.length && now - tq[0].at > D.TOAST.stale * 1000) tq.shift();
     var t = tq.shift(); if (!t) { tBusy = false; return; }
     tBusy = true; tCur = t;
@@ -1029,7 +1042,7 @@
   // Where a toast goes: in the top bar on a wide screen, under the goal box on a narrow one. It
   // keeps clear of the panel, of the lift's button (sideways) and of a job's crystal, when one is at that height.
   function placeToasts() {
-    var land = VH < 500, wide = VW > 1040 && !land, lo = 8, hi = VW - 8, y, mid = VW / 2, r;
+    var land = LAND, wide = VW > 1040 && !land, lo = 8, hi = VW - 8, y, mid = VW / 2, r;
     y = wide ? 8 : q('#goal').getBoundingClientRect().bottom + 6;
     if (wide) { lo = Math.max(q('#money').getBoundingClientRect().right, q('#goal').getBoundingClientRect().right) + 8; hi = q('#topR').getBoundingClientRect().left - 8; }
     else if (panel && !panel.hidden && !(VW < 700 && !land)) hi = panel.getBoundingClientRect().left - 8;
@@ -1067,7 +1080,7 @@
       else { buy.classList.remove('hit'); void buy.offsetWidth; buy.classList.add('hit'); }
       save(); return n > 0;
     }
-    buy.addEventListener('pointerdown', function (e) { e.preventDefault(); AU.start(); clearTimeout(rep); if (once()) rep = setTimeout(function loop() { if (once()) rep = setTimeout(loop, 110); }, 420); });   // holding stops at the first level the cash can't cover
+    buy.addEventListener('pointerdown', function (e) { e.preventDefault(); clearTimeout(rep); if (once()) rep = setTimeout(function loop() { if (once()) rep = setTimeout(loop, 110); }, 420); });   // holding stops at the first level the cash can't cover
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (ev) { buy.addEventListener(ev, function () { clearTimeout(rep); }); });
     buy.addEventListener('click', function (e) { if (e.detail === 0) once(); });
     q('#pquick').addEventListener('click', function () {
@@ -1096,10 +1109,10 @@
     pcur = { m: m, kind: kind, i: i || 0 };
     panel.hidden = false; document.body.classList.add('panel');
     // a phone held upright: the panel is a bottom sheet, so bring what it is about into the top of the screen
-    if (VW < 700 && VH >= 500) {
+    if (VW < 700 && !LAND) {
       var wy = kind === 'shaft' ? i * ROW + 20 : -330;
       camGoal = Math.max(minCam(), Math.min(maxCam(), wy - (TOPPAD + 20) / SC));
-    } else if (VH >= 500 && kind !== 'shaft' && boxed()) camGoal = homeCam();
+    } else if (!LAND && kind !== 'shaft' && boxed()) camGoal = homeCam();
     var ic = q('#pic'); ic.innerHTML = '';
     var cv = document.createElement('canvas'); cv.width = cv.height = 76; ic.appendChild(cv);
     var c = cv.getContext('2d'); c.scale(2, 2);
@@ -1594,6 +1607,17 @@
 
   // ---------------------------------------------------------------- HUD
   var cashEl = q('#cash'), incEl = q('#inc'), dispCash = core.S.cash, hudT = 0, hold = 0, starTold = false;
+  // Sideways the goal box stands between the cash and the Stars (or the open panel), both as wide as what they say. It takes the room
+  // there is and doesn't give a few pixels back, so it stays still while the numbers beside it change.
+  var topFit = null;
+  function fitTop() {
+    var sub = q('#sub'); if (!LAND) { if (topFit) { topFit = null; sub.style.left = sub.style.maxWidth = ''; } return; }
+    var a = Math.ceil(q('#money').getBoundingClientRect().right) + 7, b = Math.floor((panel && !panel.hidden ? panel : q('#topR')).getBoundingClientRect().left) - 7;
+    if (topFit && a <= topFit[0] && a > topFit[0] - 24) a = topFit[0];
+    if (topFit && b >= topFit[1] && b < topFit[1] + 24) b = topFit[1];
+    if (topFit && a === topFit[0] && b === topFit[1]) return;
+    topFit = [a, b]; sub.style.left = a + 'px'; sub.style.maxWidth = Math.max(0, b - a) + 'px';
+  }
   function updateHud(force) {
     var gl = goalNow(), cnt = gl.next ? 0 : core.goalCount(gl), pr = Math.min(1, cnt / gl.n);
     AU.tune(D.MINES[S().cur].tune);                       // the music of the mine on view
@@ -1607,7 +1631,8 @@
     if (l2 !== gTwoK) { gTwoK = l2; q('#gTwo').hidden = !l2; l2 = l2.split('|'); q('#gTwo').innerHTML = (what === 'star' ? '⭐' : '🦴') + ' <span>' + esc(l2[0]) + '</span><b>' + esc(l2[1] || '') + '</b>'; }
     TycoonJobs.line(jobLn, core.jobs, what !== 'job');
     if (had !== !!second) resize();
-    var gr = q('#goal').getBoundingClientRect(), bb = gr.bottom, top = VH < 500 && camGoal === null && Math.abs(camY - homeCam()) < 4;
+    fitTop();
+    var gr = q('#goal').getBoundingClientRect(), bb = gr.bottom, top = LAND && camGoal === null && Math.abs(camY - homeCam()) < 4;
     goalR = gr.right;
     if (bb !== boxB) { boxB = bb; if (top) camGoal = homeCam(); }
     if (tBusy) placeToasts();
@@ -1616,7 +1641,7 @@
     sb.hidden = !(S().stars > 0 || gainS > 0 || S().stats.prest > 0);
     sb.classList.toggle('ready', ready);
     q('#starBtn .sl').textContent = ready ? L('Cash in') : '';
-    q('#starTx').textContent = ready ? 'x' + multTx(core.starGainMult()) : T.fmt(S().stars) + (gainS >= D.STAR.min ? ' +' + T.fmt(gainS) : '');
+    q('#starTx').innerHTML = ready ? 'x' + multTx(core.starGainMult()) : T.fmt(S().stars) + (gainS >= D.STAR.min ? '<span class="sg"> +' + T.fmt(gainS) + '</span>' : '');
     if (ready && !starTold) { starTold = true; toast('⭐ ' + L('Time to cash in!'), L('Stars would multiply your income by {x}.', { x: multTx(core.starGainMult()) }), 'gold'); }
     if (!ready && gainS < D.STAR.min) starTold = false;
     q('#menuN').hidden = store.ok;
@@ -1711,7 +1736,6 @@
   }
   addEventListener('pagehide', save);
   document.addEventListener('visibilitychange', function () {
-    hush();
     if (document.visibilityState === 'hidden') save();
     else if (T.tabOk()) { var r = core.offline(Date.now()); if (r.cash > 0) welcome(r); save(); lastT = performance.now(); }
   });
@@ -1756,7 +1780,7 @@
   window.Motherlode = { core: core, save: save, store: store, openPanel: openPanel, openMines: openMines, openSettings: openSettings, openStars: openStars, openTrophies: openTrophies,
     openCrew: openCrew, openJobs: openJobs, openMenu: openMenu, welcome: welcome, cine: cine, slackPos: slackPos, trainX: trainX,
     scrollTo: function (y) { camGoal = null; vy = 0; camY = y; clampCam(); }, openDig: openDig, dig: dv, caveRow: caveRow, toScreen: toScreen, world: { ROW: ROW, UPB: UPB, MGR: MGR, LIFTB: LIFTB, YARDB: YARDB, LIFTM: LIFTM, YARDM: YARDM, RAIL0: RAIL0, RAIL1: RAIL1, RAILY: RAILY }, setPerks: function (p) { core.setPerks(p); save(); }, toast: toast };
-  addEventListener('resize', function () { resize(); dv.resize(); if (tBusy) placeToasts(); });
+  T.onSize(function () { resize(); dv.resize(); updateHud(true); if (tBusy) placeToasts(); });
   resize(); camY = homeCam();
   applySound();
   if (window.TycoonShop) try { core.setPerks(TycoonShop.perksNow('motherlode')); } catch (e) {}

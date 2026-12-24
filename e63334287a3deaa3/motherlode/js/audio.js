@@ -1,7 +1,7 @@
 /*
  * Idle Mine Tycoon sound: all made in code with Web Audio, nothing downloaded.
  *   MLAudio.start()            after the first tap or key (browsers block sound before that)
- *   MLAudio.set(sfx, music)    volumes 0..1;  MLAudio.suspend(true/false) mutes everything (while an ad plays)
+ *   MLAudio.set(sfx, music)    volumes 0..1;  MLAudio.ctx() is the AudioContext: tycoon.js (T.sound) stops it and brings it back
  *   MLAudio.play(name, x)      pick, chunk, coin, cash, buy, big, milestone, goal, trophy, hire, build, power, whoosh, wake, whistle, yawn,
  *                              click, error, welcome, and in the dig drill, bang, bit, lamp, roar; x (0..1) nudges the pitch so repeats don't sound the same
  *   MLAudio.tune(t)            the music of the mine on view: data.js tune { key, beat, minor }; it changes with the next bar
@@ -19,12 +19,9 @@
     sfxBus.gain.setTargetAtTime(curve(sfx), ctx.currentTime, 0.05);
     musBus.gain.setTargetAtTime(curve(music) * 0.45, ctx.currentTime, 0.2);
   };
-  // A rewarded ad (tycoon-ads.js) mutes everything while it plays: suspend(true), then suspend(false).
-  var held = false;
-  A.suspend = function (on) { held = !!on; if (!ctx) return; try { if (held) ctx.suspend(); else ctx.resume(); } catch (e) {} };
+  A.ctx = function () { return ctx; };
   A.start = function () {
-    if (held) return;
-    if (started) { if (ctx && ctx.state === 'suspended') ctx.resume(); return; }
+    if (started) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
     started = true;
