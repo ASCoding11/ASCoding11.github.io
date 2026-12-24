@@ -394,7 +394,7 @@
     // ---- put it together
     '  if (uWet > 0.0 && !inner) { float st = h21(vec2(floor(u * 2.3), seed)), run = st * smoothstep(0.0, 12.0, y) * smoothstep(0.5, 0.1, w.x); wall *= 1.0 - uWet * (0.24 + 0.10 * run); fRough = mix(fRough, 0.42, uWet * 0.6 * (1.0 - fMetal)); }',   // rain soaks in, more in some stretches than others
     '  fN = normalize(fN + (Tn * nt.x + vec3(0.0, nt.y, 0.0)) * (inner ? 0.0 : 0.9)); fCol = wall * (1.0 - wGlass);',
-    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = cityMirror(P, r, 0.0); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
+    '  if (wGlass > 0.002) { float c = 1.0 - clamp(dot(V, nG), 0.0, 1.0); c *= c; float Fr = f0 + (1.0 - f0) * c * c; fCol += wGlass * (1.0 - Fr) * cBl * mix(vec3(1.0), gTint, 0.5); vec3 r = reflect(-V, nG); vec3 m = paneMirror(cityMirror(P, r, 0.0), c * c); fEmi += wGlass * (Fr * m * gTint + (1.0 - Fr) * cGlass * mix(vec3(1.0), gTint, 0.5));',
     // the low sun in the glass: every pane hangs a little differently, so a few flash at a time and others as you move; panes smaller than a pixel share one faint gleam
     '    if (uSunDir.y > 0.0 && uSunDir.y < 0.36) { vec3 r2 = reflect(-V, normalize(N + Tn * gLean.x + vec3(0.0, gLean.y, 0.0))); float s1 = smoothstep(5.0e-4, 1.2e-4, 1.0 - dot(r2, uSunDir)), s2 = 0.12 * exp((dot(reflect(-V, N), uSunDir) - 1.0) * 900.0), s = mix(s1, s2, gLean.z) * smoothstep(0.36, 0.20, uSunDir.y);',
     '      if (s > 0.002) fEmi += wGlass * (Fr + 0.08) * uSunC * s * 70.0 * citySun(P, N); } }',
