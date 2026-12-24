@@ -809,5 +809,6 @@
 {"area": "chelsea", "name": "Four old shoe shop fronts, West 34th Street", "at": [150, 2, 864, 190, 14]},
 {"area": "chelsea", "name": "Letters a floor high, West 34th Street", "at": [418, 2, 880, 350, 12]},
 {"area": "chelsea", "name": "A mirror by the big hotel, West 34th Street", "at": [-212, 2, 884, 340, 16]},
+{"area": "downtown", "name": "Liberty Street: the wall of leaves and the trucks' way in under Liberty Park", "at": [440, 1.8, 5733, 115, 6]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
