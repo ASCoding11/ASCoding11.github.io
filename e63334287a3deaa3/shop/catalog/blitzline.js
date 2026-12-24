@@ -1,7 +1,8 @@
-// Blitzline: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Blitzline: every look here is drawn by ../../blitzline/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like Madden NFL (500 Madden Points $4.99); the price rows are in Madden Points (Madden NFL).
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'blitzline', name: 'Blitzline', prefix: 'bl', like: 'Madden NFL', bench: 'madden',
+  game: 'blitzline', name: 'Blitzline', prefix: 'bl', like: 'Madden NFL', bench: 'madden', live: true,
   prices: {
     uniform: [150, 250, 400, 600, 1000],
     helmet: [100, 200, 300, 500, 800],

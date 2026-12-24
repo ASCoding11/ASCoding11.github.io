@@ -309,6 +309,7 @@
   var MODELS = P.models = []; P.id = {};
   P.model = function (name, o) {
     var m = { name: name, lv: o.levels.map(function (l) { return (Array.isArray(l) ? l : [[P.hard, l]]).map(function (e) { return e[0].add(e[1]); }); }), lines: o.lines.slice(), rad: o.rad || 1, cy: o.cy || 0, cast: o.cast == null ? Math.min(1, o.levels.length - 1) : o.cast, wide: o.wide == null ? -1 : o.wide, far: -1, H: o.H, w: o.w, r: o.r };
+    if (P.low && !/^sighead/.test(name)) { var nl = m.lines.length, most = m.rad * 110; if (m.lines[nl - 1] > most) m.lines[nl - 1] = Math.max(most, nl > 1 ? m.lines[nl - 2] * 1.2 : 0); }   // (on Low nothing is drawn that is under some ten pixels high; the lights stay)
     m.max = m.lines[m.lines.length - 1]; m.tris = m.lv.map(function (l) { return l.reduce(function (a, e) { return a + e.tris; }, 0); }); P.id[name] = MODELS.length; MODELS.push(m); return m;
   };
   P.ready = false;
@@ -365,21 +366,21 @@
     var t0 = performance.now(); anew = false; Sx = x; Sy = y; Sz = z; _sf.copy(_fw); sfov = cam.fov; sasp = cam.aspect; _sun.copy(R.sunDir); AX = Math.round(x / 64) * 64; AZ = Math.round(z / 64) * 64;
     // the view, five degrees wider all round: the lists stay good while the camera turns that far
     _pm.copy(cam.projectionMatrix); var e = _pm.elements, w5 = 0.0875; e[0] = 1 / ((1 / e[0] + w5) / Math.max(0.2, 1 - w5 / e[0])); e[5] = 1 / ((1 / e[5] + w5) / Math.max(0.2, 1 - w5 / e[5])); _fr.setFromProjectionMatrix(_pm.multiply(cam.matrixWorldInverse));
-    var F = _fr.planes, k, i, j, c, s, a, q, p, shadow = R.q.shadow > 0, D = R.sunDir, o = R.sun.target.position, half = R.sun.shadow.camera.right, oa = 0, ob = 0, sc = P.scale; P.stats.things = 0;
+    var F = _fr.planes, part, k, i, j, c, s, a, q, p, shadow = R.q.shadow > 0, D = R.sunDir, o = R.sun.target.position, half = R.sun.shadow.camera.right, oa = 0, ob = 0, sc = P.scale; P.stats.things = 0;
     for (i = 0; i < 3; i++) { p = POOLS[i]; if (p.main) p.main.list.n = 0; if (p.sh) p.sh.list.n = 0; }
     if (shadow) { _ax.set(-D.z, 0, D.x).normalize(); _ay.crossVectors(D, _ax).normalize(); oa = o.dot(_ax); ob = o.dot(_ay); }
     for (k in sets) {
       s = sets[k]; a = s.a;
       for (c = 0; c < s.cells.length; c++) {
         q = s.cells[c]; var ex = Math.max(0, Math.abs(x - q.x) - q.hx), ez = Math.max(0, Math.abs(z - q.z) - q.hz), cd = Math.sqrt(ex * ex + ez * ez), see = cd < q.max * sc * 1.08;
-        if (see) for (j = 0; j < 6; j++) if (F[j].normal.x * q.x + F[j].normal.y * q.y + F[j].normal.z * q.z + F[j].constant < -q.r) { see = false; break; }
+        part = false; if (see) for (j = 0; j < 6; j++) { var fd = F[j].normal.x * q.x + F[j].normal.y * q.y + F[j].normal.z * q.z + F[j].constant; if (fd < -q.r) { see = false; break; } if (fd < q.r) part = true; }   // (part: only some of it is in the picture, so each thing is looked at)
         var cast = shadow && cd < half * 1.5 + 30 && Math.abs(q.x * _ax.x + q.z * _ax.z - oa) < half + q.r && Math.abs(q.x * _ay.x + q.y * _ay.y + q.z * _ay.z - ob) < half + q.r; if (!see && !cast) continue;
         for (i = q.b; i < q.e; i++) {
           var w = i * N, m = MODELS[a[w + 7]], sz = a[w + 4]; if (sz <= 0) continue; var px = a[w], py = a[w + 1] + m.cy * a[w + 5], pz = a[w + 2], rad = m.rad * sz;
           if (see) {
             var vx = px - x, vy = a[w + 1] - y, vz = pz - z, d = Math.sqrt(vx * vx + vy * vy + vz * vz), inn = true, ln = m.lines, S = sz * sc, nl = ln.length;
             if (d < ln[nl - 1] * S * 1.08) {
-              if (cd < 160) for (j = 0; j < 4; j++) if (F[j].normal.x * px + F[j].normal.y * py + F[j].normal.z * pz + F[j].constant < -rad) { inn = false; break; }
+              if (part) for (j = 0; j < 4; j++) if (F[j].normal.x * px + F[j].normal.y * py + F[j].normal.z * pz + F[j].constant < -rad) { inn = false; break; }
               if (inn) { P.stats.things++; for (j = 0; j < nl; j++) { var lo = j ? ln[j - 1] * S : 0, hi = ln[j] * S; if (hi <= lo || d < lo * 0.92) continue; if (d > hi * 1.08) continue; var parts = m.lv[j]; for (var b = 0; b < parts.length; b++) emit(parts[b].p.main, parts[b], a, w, lo, hi); } }
             }
           }

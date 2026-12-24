@@ -106,6 +106,9 @@ boyle: Quill. Like the feather. There's a note by that. "Tell Marlow, whatever t
 [do lift]
 
 # --- Mara
+== insidetip story
+fenn radio: They heard your feet. Sneak the whole way. If one looks up, stop. He'll blame the pipes.
+  > Oyeron tus pasos. Ve agachada todo el camino. Si alguien mira, quieta. Le echará la culpa a las tuberías.
 == inside story
 mara: Roof door's open. There's a man asleep on a bench and a man asleep at a desk.
   > La puerta de la azotea está abierta. Hay un hombre dormido en una banca y otro dormido en un escritorio.

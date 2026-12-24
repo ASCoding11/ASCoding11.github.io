@@ -178,7 +178,7 @@ body.touch .touchonly{display:revert!important}
 @media (prefers-reduced-motion:reduce){#pw.low #pwv,#rec{animation:none}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="stringwatch" data-board-in="#title .card" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="stringwatch" data-name="Stringwatch" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="stringwatch" data-name="Stringwatch" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 </head>
 <body>
 <canvas id="gl" aria-label="Stringwatch: the projection booth of the Halloway Marionette Theatre"></canvas>
@@ -393,11 +393,15 @@ SW.hi = HIGH; SW.around(renderer);
 SW.later(function () { return SW.surfaces(renderer, TOUCH); });
 var solid = SW.mat({ env: SW.env, envK: .55 });
 var office = new THREE.Scene(), OF = {}, ready = false;
+// Looks from the shop (locker.js, fetched only for someone who may wear them): it dresses the booth and the camera map's
+// frame, and nothing here reads what is worn. made(): the booth has just been built; tick(dt, now): before each frame.
+var LK = window.StringLooks = { scene: office, OF: OF, mat: solid, renderer: renderer, isMade: function () { return ready; }, calm: function () { return reduce; }, cast: null, made: null, tick: null, warm: null };
 office.background = new THREE.Color(0x050304); office.fog = new THREE.FogExp2(0x0a0606, .05);
 SW.later(function () { return SW.booth(office, OF, solid, HIGH); });
 /* A puppet: g its group, root its hips, j its joints (setPose turns them), eyeMat its eyes, which glow faintly (more when
    the power is out), strings its strings, h how tall it is. */
-var CAST = SW.puppets(solid, SW.env, function* () { ready = true; lights(true); canvas.classList.add('on'); }), VELL = CAST.vell;
+var CAST = SW.puppets(solid, SW.env, function* () { ready = true; lights(true); if (LK.made) LK.made(); canvas.classList.add('on'); }), VELL = CAST.vell;
+LK.cast = CAST;
 var ROOMS = SW.rooms(solid, HIGH);
 var cold = Object.keys(ROOMS);   // rooms not drawn yet: each is drawn once, small and unseen, so switching to it never stutters
 
@@ -682,7 +686,7 @@ function lights(on) {
   if (!ready) return;
   var K = OF.K; OF.key.intensity = on ? K.key : 0; OF.fill.intensity = on ? K.fill : 0; OF.desk.intensity = on ? K.desk : 0; OF.hemi.intensity = on ? K.hemi : .09;
   OF.glow.forEach(function (g) { g[0].emissiveIntensity = on ? g[1] : 0; });
-  OF.fill.position.copy(OF.fillAt); OF.fill.color.setHex(TUNG);
+  OF.fill.position.copy(OF.fillAt); if (LK.warm) OF.fill.color.copy(LK.warm); else OF.fill.color.setHex(TUNG);
 }
 function advance(th) {
   var from = loc(th);
@@ -858,6 +862,7 @@ function warm(key) {
 var YAW = .95, lookKeys = 0, mouseX = .5, mouseIn = false, drag = null;
 var tick = 0;
 function frame(dt, now) {
+  if (LK.still) return;   // the Locker is open and draws the booth itself
   if (S.mode === 'menu' || S.mode === 'intro') {
     if (!SW.work(7) && cold.length) warm(cold.shift());
     if (!ready) return;
@@ -887,6 +892,7 @@ function frame(dt, now) {
   // the wall clock runs from twelve to six, and the dial on the generator is the battery
   var hr = idle ? 0 : Math.min(6, S.t / HOUR); OF.hourHand.rotation.z = -hr / 12 * Math.PI * 2; OF.minHand.rotation.z = -(hr % 1) * Math.PI * 2;
   OF.needle.rotation.z = .85 - 1.7 * (idle ? 1 : Math.max(0, S.power) / 100);
+  if (LK.tick) LK.tick(dt, now);
   // puppets breathe a little on their strings (only the ones being drawn)
   var drawScene = S.cams ? ROOMS[CAMS[S.cam].key].scene : office;
   Object.keys(CAST).forEach(function (k) {

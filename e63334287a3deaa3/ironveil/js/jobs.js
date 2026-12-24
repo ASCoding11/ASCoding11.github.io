@@ -24,7 +24,7 @@
 
   /* a new man: his job, and the kit that goes with it (enemy.js, before and after his figure is made) */
   JB.give = (s, o) => {
-    if (s.kind !== 'r' && s.kind !== 's') return; const X = mix(), free = !s.mg && !o.actor && !o.focus && o.perch === undefined; s.nade = 0;
+    if (s.kind !== 'r' && s.kind !== 's') return; const X = mix(), free = !s.mg && !o.plain && !o.actor && !o.focus && o.perch === undefined; s.nade = 0;
     if (free) { const k = ++n[s.kind], e = s.kind === 'r' ? X.nade : X.officer;
       if (e && k % e === (e >> 1) && alive(s.kind === 'r' ? 'nade' : 'officer') < (s.kind === 'r' ? 2 : 1)) s.job = s.kind === 'r' ? 'nade' : 'officer'; }
     if (s.job === 'nade') s.nade = 2; if (s.job === 'officer') s.whistleT = 3 + Math.random() * 3;

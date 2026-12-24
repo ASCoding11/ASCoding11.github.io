@@ -3,12 +3,14 @@
  * and pose value; this file only makes the shapes, so nothing here can change how the game plays or what the monster hears.
  *
  *   const F = DarkFigures(THREE, { LAMPU, GLSL_LAMPS, low })     the working lamps' uniforms and shader code from index.html
- *   F.swimmer(colour)   { g, cm: { color, emissive }, pose(o, dt), dispose() }
+ *   F.swimmer(colour, mine, look)   { g, cm: { color, emissive }, pose(o, dt), dispose() }; look: what they wear (locker.js), or nothing
  *   F.monster()         the same pivots poseMonster has always turned (hip, knee, neck, jaw ...), as bones in one skin
  *   F.props             geometries for the ladder, valve, lifebuoy, thrown things ... painted; draw them with F.mat
  *
  * The page writes its colours straight to the screen (no outputEncoding), hence MK.linear = false.
  */
+// what the Locker (locker.js) hangs its drawings on; it stays empty for everyone who hasn't got one, and then a swimmer is the plain one
+window.SplashLooks = {};
 window.DarkFigures = function (THREE, D) {
   'use strict';
   const MK = window.MK; MK.linear = false;
@@ -77,17 +79,11 @@ window.DarkFigures = function (THREE, D) {
   const TEAM = '#ff00ff', INK = '#1b2425', WEB = '#0f1415', PALE = '#cfd8cf';
   const SKINS = ['#e3b797', '#b97c56', '#8a5636', '#d59f78', '#f0cdb4', '#6d432b'], EYES = ['#3a2a1c', '#2b1c12', '#3d5a63'];
   const hash = (s) => { let h = 7; s = String(s); for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
-  function suit(colour, det) {
-    const h = hash(colour), skin = SKINS[h % SKINS.length];
-    return MK.human({
-      h: 1.74, detail: det, skin, mat: wet({ skin: true, team: colour, rim: 0x3a3428 }),
-      build: { head: 1.13, shoulder: 1.03, chest: 1.02, arm: 1.06, leg: 1.04, hand: 1.08, foot: 1.05 },
-      hair: { style: 'cap', color: TEAM }, face: { eyes: EYES[h % 3], brow: 0.05, brows: '#2a1d16' },
-      top: { kind: 'long', tuck: true, paint: (x, y, z) => (Math.abs(x) > 0.062 && y < 0.775 && y > 0.6 && Math.abs(z) < 0.05 ? INK : y > 0.835 ? INK : TEAM), sleeve: TEAM, cuff: INK },
-      bottom: { kind: 'tights', c: TEAM }, legs: [INK, INK], gloves: null, shoes: { c: INK, sole: '#394241', high: 1 },
-      extra: (add, J) => {
-        const H = 1.74, k = J.headK * H, y0 = J.head, put = (g, c, r, bone, m) => add(MK.paint(g, c, { r, m: m || 0 }), bone || 'head');
-        // goggles: two dark lenses in rubber cups, a nose bridge and the strap round the cap
+  // the pieces every swimmer has over the wetsuit; an outfit or a head from the Locker keeps the ones it doesn't replace
+  function kitOf(add, J, det) {
+    const H = 1.74, k = J.headK * H, y0 = J.head, put = (g, c, r, bone, m) => add(MK.paint(g, c, { r, m: m || 0 }), bone || 'head'), T0 = (y, w, f, b) => ({ y: y * H, w: w * H, f: f * H, b: b * H, n: 2.6 });
+    return { H, k, y0, put, T0, add,
+      goggles() { // two dark lenses in rubber cups, a nose bridge and the strap round the cap
         for (const s of [-1, 1]) {
           put(MK.at(MK.ball(0.0136 * k, 0.0106 * k, 0.0082 * k, det ? 12 : 7), s * 0.0168 * k, y0 + 0.0045 * k, 0.0432 * k, 0, s * 0.3, 0), WEB, 0.6);
           put(MK.at(MK.ball(0.0108 * k, 0.0080 * k, 0.0052 * k, det ? 12 : 7), s * 0.0176 * k, y0 + 0.0045 * k, 0.0486 * k, 0, s * 0.3, 0), '#24474c', 0.04);
@@ -95,26 +91,38 @@ window.DarkFigures = function (THREE, D) {
         put(MK.tube([[-0.006 * k, y0 + 0.008 * k, 0.0478 * k], [0, y0 + 0.0095 * k, 0.0496 * k], [0.006 * k, y0 + 0.008 * k, 0.0478 * k]], 0.0022 * k, 5, { sub: 1 }), WEB, 0.6);
         const sr = (t) => ({ y: y0 + t * k, w: 0.0418 * k, f: 0.0465 * k, b: 0.0535 * k });
         put(MK.band([sr(0.0005), sr(0.0085)], 0, 1, 0.0016 * k, { seg: det ? 20 : 12 }), WEB, 0.65);
-        // a pale strip across the shoulders and round each arm, so a teammate shows up at the edge of the light
-        const T0 = (y, w, f, b) => ({ y: y * H, w: w * H, f: f * H, b: b * H, n: 2.6 });
+      },
+      strips() { // a pale strip across the shoulders and round each arm, so a teammate shows up at the edge of the light
         put(MK.band([T0(0.742, 0.1105, 0.0765, 0.0675), T0(0.757, 0.1125, 0.0760, 0.0690)], 0, 1, 0.003, { seg: [8, 12, 18][det] }), PALE, 0.45, 'chest');
         for (const s of [-1, 1]) put(MK.band([{ x: s * J.shX, y: J.sh - 0.10 * H, w: 0.0335 * H, f: 0.0365 * H }, { x: s * J.shX, y: J.sh - 0.115 * H, w: 0.0325 * H, f: 0.0355 * H }], 0, 1, 0.003, { seg: 10 }), PALE, 0.45, s > 0 ? 'shL' : 'shR');
-        // belt, a mesh bag for pebbles on the left hip and a clip on the right
+      },
+      belt() { // belt, a mesh bag for pebbles on the left hip and a clip on the right
         put(MK.band([T0(0.556, 0.0975, 0.0625, 0.0680), T0(0.574, 0.0935, 0.0620, 0.0645)], 0, 1, 0.005, { seg: 18 }), WEB, 0.7, 'hips');
         put(MK.at(MK.box(0.05, 0.034, 0.014, 0.005), 0, 0.565 * H, 0.066 * H), '#6a7472', 0.3, 'hips');
         put(MK.at(MK.loft([{ y: 0.075, w: 0.034, f: 0.024 }, { y: 0.05, w: 0.043, f: 0.034 }, { y: 0.0, w: 0.056, f: 0.042 }, { y: -0.045, w: 0.050, f: 0.038 }, { y: -0.07, w: 0.030, f: 0.024 }], { seg: det ? 12 : 8, sub: 1 }), 0.098 * H, 0.525 * H, -0.02, 0, 0.5, 0.12), (x, y) => (y > 0.55 * H ? WEB : Math.sin(y * 210) * Math.sin(x * 160) > 0 ? '#59635c' : '#39423d'), 0.8, 'hips');
         put(MK.at(MK.tube([[0, 0.05, 0], [0, -0.09, 0.004]], [0.016, 0.016], 8), -0.103 * H, 0.525 * H, 0.012, 0.1, 0, -0.1), '#8d2f26', 0.45, 'hips');
         put(MK.at(MK.ball(0.017, 0.012, 0.017, 8), -0.107 * H, 0.525 * H + 0.052, 0.016), '#d8d2bd', 0.5, 'hips');
-      }
-    });
+      } };
+  }
+  function suit(colour, det, look) {
+    const h = hash(colour), skin = SKINS[h % SKINS.length], o = {
+      h: 1.74, detail: det, skin, mat: wet({ skin: true, team: colour, rim: 0x3a3428 }),
+      build: { head: 1.13, shoulder: 1.03, chest: 1.02, arm: 1.06, leg: 1.04, hand: 1.08, foot: 1.05 },
+      hair: { style: 'cap', color: TEAM }, face: { eyes: EYES[h % 3], brow: 0.05, brows: '#2a1d16' },
+      top: { kind: 'long', tuck: true, paint: (x, y, z) => (Math.abs(x) > 0.062 && y < 0.775 && y > 0.6 && Math.abs(z) < 0.05 ? INK : y > 0.835 ? INK : TEAM), sleeve: TEAM, cuff: INK },
+      bottom: { kind: 'tights', c: TEAM }, legs: [INK, INK], gloves: null, shoes: { c: INK, sole: '#394241', high: 1 },
+      extra: (add, J) => { const q = kitOf(add, J, det); q.goggles(); q.strips(); q.belt(); }
+    };
+    if (look && window.SplashLooks.suit) window.SplashLooks.suit(o, look, { det, kitOf, colour, TEAM, INK, WEB, PALE, skin });
+    return MK.human(o);
   }
   // pink -> white, with the mask in surf.y
   function teamMask(G) {
     const C = G.attributes.color.array, S = G.attributes.surf.array;
     for (let i = 0; i < C.length; i += 3) { const r = C[i], g = C[i + 1], b = C[i + 2], v = Math.max(r, b); if (v > 0.02 && g < v * 0.5 && Math.abs(r - b) < v * 0.35) { const k = clamp(1 - g / v * 2, 0, 1); S[i + 1] = k; C[i] = C[i + 2] = v; C[i + 1] = lerp(g, v, k); S[i] = Math.min(S[i], 0.62); } }
   }
-  function swimmer(colour, me) {
-    const det = low ? (me ? 1 : 0) : me ? 2 : 1, rig = suit(colour, det), P = {}, m = rig.mesh.material; teamMask(rig.mesh.geometry);
+  function swimmer(colour, me, look) {
+    const LK = window.SplashLooks, det = low ? (me ? 1 : 0) : me ? 2 : 1, rig = suit(colour, det, look), P = {}, m = rig.mesh.material; teamMask(rig.mesh.geometry);
     const S = { g: rig.g, rig, cm: { color: m.userData.u.uTeam.value, emissive: m.emissive }, ph: 0, t: Math.random() * 9, air: 0, land: 0, lastY: 0, tris: rig.tris };
     // o: { speed, air, inW, down, crouch, held, vy } -> the pose
     S.pose = (o, dt) => {
@@ -137,9 +145,10 @@ window.DarkFigures = function (THREE, D) {
         if (S.land > 0) { const q = Math.sin(Math.min(1, S.land / 0.22) * PI); P.ll += 0.55 * q; P.rl += 0.55 * q; P.lk += 1.0 * q; P.rk += 1.0 * q; P.lf += 0.4 * q; P.rf += 0.4 * q; P.sx += 0.22 * q; P.lo += 0.3 * q; P.ro += 0.3 * q; S.land -= dt; k = 1 - Math.exp(-dt * 26); }
       }
       if (S.air && !o.air && !o.down && !o.held) S.land = o.inW ? 0 : 0.22; S.air = o.air;
-      MK.pose(rig, P, S.set ? k : 1); S.set = 1;
+      MK.pose(rig, P, S.set ? k : 1); S.set = 1; if (S.held) S.held.step(o, dt);
     };
-    S.dispose = () => { rig.dispose(); m.dispose(); };
+    if (look && LK.carry) S.held = LK.carry(S, look, { det, wet, colour });   // the light and the charm on their belt
+    S.dispose = () => { rig.dispose(); m.dispose(); if (S.held) S.held.free(); };
     return S;
   }
 

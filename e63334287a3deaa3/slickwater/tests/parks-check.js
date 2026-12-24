@@ -25,6 +25,8 @@ const WAYS = {
   // pavilion as far as the playground's railing; in from the west by the slope; and the wall, which stops you
   unionsteps: [826, 2444, Math.PI, 420, r => r.d > 20 && r.max > 1.3 && r.max < 1.8], unionpath: [818.5, 2406, -2.9, 400, r => r.d > 15 && r.end > 1.2 && r.max < 2.4],
   unionnorth: [843, 2272, 0, 260, r => r.max > 1 && r.d > 11 && r.d < 14], unionside: [784, 2287.3, 1.57, 520, r => r.max > 1.4 && r.d > 25], unionwall: [776, 2355, 1.57, 420, r => r.max < 0.8 && r.d < 16],
+  // the tilted field in Battery Park City: over its low end and up to the lookout; its base from the river side, which stops you. Liberty Park: up the stairs
+  field: [49, 5426, -1.57, 700, r => r.max > 1.9 && r.d > 15], fieldwall: [-16, 5419, 1.57, 420, r => r.max < 0.6 && r.d < 9], liberty: [574, 5790, -1.57, 700, r => r.max > 7.4 && r.d > 20],
   // the zoo: along under the vines; from the court up the steps to the sea lions' pool, which stops you
   zoo: [496, -1575.4, -1.57, 460, r => r.d > 25 && r.max < 0.5], sealions: [483.5, -1510, Math.PI, 300, r => r.d > 3 && r.d < 9 && r.max < 0.8],
   // the Reservoir's railing stops you before the water

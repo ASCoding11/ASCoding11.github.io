@@ -104,8 +104,12 @@ nell phone: I'm telling you they like the pastrami.
   > Te estoy diciendo que les gusta el pastrami.
 
 == crew story
-crew: Morning. You're in the way of the garbage.
-  > Buenas. Le estorba a la basura.
+crew: Morning. That couch outside the library. Is it yours?
+  > Buenas. Ese sofá afuera de la biblioteca. ¿Es tuyo?
+jonah: No.
+  > No.
+crew: Pity. It's been there two years. We think it's overdue.
+  > Lástima. Lleva dos años ahí. Creemos que lo tenían que devolver.
 ? 0
 - Offer them Nell's lunch for the truck -> lunch
   > Ofrecerles el almuerzo de Nell por el camión

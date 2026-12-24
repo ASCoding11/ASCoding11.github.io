@@ -211,8 +211,19 @@
       if (BODIES[name].own) shadeOwn(m, hair, u); else if (hair) shadeHair(m); else shade(m);
     });
     TEMPLATES[name] = root; if (BODIES[name].ny && KINDS.guest.indexOf(name) < 0) KINDS.guest.push(name);
-    return Promise.all(jobs.map(halve));
+    ready(root); return Promise.all(jobs.map(halve));
   }
+  // The card needs a program for every way of drawing something (skin, strands, curls, a pack, hair under a hat), and building one when it is first seen
+  // is a hitch. So each is built as its body arrives, beside the game, before anybody can be seen in it. C.also (wear.js) names what is put on later.
+  var WAITING = [], open = false, BUILT = {};
+  function ready(root) {
+    if (!open) { WAITING.push(root); return; } var g = new T.Group(), R = RP.R, r = R.renderer, was;
+    function put(o, m) { var k = m.customProgramCacheKey() + (o.geometry.morphAttributes.position ? 'm' : ''); if (BUILT[k]) return; BUILT[k] = 1; var c = new T.SkinnedMesh(o.geometry, m); c.skeleton = o.skeleton; c.receiveShadow = true; g.add(c); }
+    root.traverse(function (o) { if (o.isSkinnedMesh) { put(o, o.material); if (C.also) C.also(o).forEach(function (m) { put(o, m); }); } });
+    if (!g.children.length) return; was = r.getRenderTarget();
+    try { if (R.post) r.setRenderTarget(R.post.hdr); r.compile(g, R.camera, R.scene); } catch (e) { console.warn(e); } r.setRenderTarget(was);
+  }
+  C.readyLooks = function () { open = true; WAITING.splice(0).forEach(ready); };     // (once all lights are there: a program is made for their number)
 
   // How a person is shaded. The mesh carries what each part is made of (`_mat`: skin, gloss, eyeball, cloth that takes a
   // tint). Skin gets a little sheen and a warm edge where the light falls off, so a face does not look like painted
