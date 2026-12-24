@@ -304,7 +304,8 @@
       onStone: function (x, z, s, top) { reef.push(x, z, s, top); }, anew: function (x, z, r) { return inCourt(x, z, r) || (r ? x + r > -164 && x - r < -98 && z + r > -14 && z - r < 32 : lowered(before, x, z) > 0.04); }, ground: function (x, z) { W.hf = hf; var y = W.terrainH(x, z); W.hf = before; return y; } };
     function moved(x, z) { return inCourt(x, z) || lowered(before, x, z) > 0.04; }
     W.hf = before; RP.Flora.keepOff = moved; K.WILD = K.WILD.filter(function (w) { return !moved(w[1], w[2]); });
-    RP.Rocks.clothe(stone); var beside = RP.Rocks.placed.beside;
+    stone.not = function (x, z) { return Math.abs(x + 216.3) < 0.5 && Math.abs(z - 15.1) < 0.5; };   // (it hung off the spur above the villa like a bell)
+    RP.Rocks.clothe(stone); stone.not = null; var beside = RP.Rocks.placed.beside;
     RP.Far.dress(reef);
     buildGreen(4207, BOUNDS);
     // the court behind the cathedral, on its own ground: what is built there, then its rocks and plants
