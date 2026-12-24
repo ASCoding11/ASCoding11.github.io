@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: a darker, sharper sea": "Deepword: un mar más oscuro y nítido",
+    "Into darker water": "Hacia aguas más oscuras",
+    "Deepword": "Deepword",
+    "The sea is darker and drawn in much finer pixels, with a depth ruler down the side.": "El mar es más oscuro y está dibujado con píxeles mucho más finos, con una regla de profundidad al costado.",
+    "Your answer stays on screen until you press Next.": "Tu respuesta se queda en pantalla hasta que pulsas Siguiente.",
+    "No more checkmark while you type: send your answer to find out if it counts.": "Ya no hay marca mientras escribes: envía tu respuesta para saber si cuenta.",
+    "New art for all six creatures, and a new dive log on the results.": "Nuevos dibujos para las seis criaturas y un nuevo registro de buceo en los resultados.",
     "Trailer: the tiger gallops like a real one": "Tráiler: el tigre galopa como uno de verdad",
     "The tiger's run in the trailer is rebuilt from a real gallop: four paws landing one after another, a back that folds and stretches, a level head and a trailing tail.": "La carrera del tigre en el tráiler se rehízo a partir de un galope real: cuatro patas que caen una tras otra, un lomo que se pliega y se estira, la cabeza nivelada y la cola al viento.",
     "Its paws now stay put where they land, and its fast legs blur the way they do on film.": "Ahora sus patas se quedan donde pisan, y sus patas rápidas se ven movidas como en el cine.",

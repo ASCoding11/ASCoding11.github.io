@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.186', title: 'Deepword: a darker, sharper sea', kind: 'feature',
+     cover: 'Into darker water', tags: ['Deepword'], items: [
+      'The sea is darker and drawn in much finer pixels, with a depth ruler down the side.',
+      'Your answer stays on screen until you press Next.',
+      'No more checkmark while you type: send your answer to find out if it counts.',
+      'New art for all six creatures, and a new dive log on the results.']},
     {date: '2026-12-23', version: '2.185.1', title: 'Trailer: the tiger gallops like a real one', kind: 'fix',
      tags: ['Home page'], items: [
       'The tiger\'s run in the trailer is rebuilt from a real gallop: four paws landing one after another, a back that folds and stretches, a level head and a trailing tail.',
