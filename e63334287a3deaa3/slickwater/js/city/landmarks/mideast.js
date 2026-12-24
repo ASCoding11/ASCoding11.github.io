@@ -155,8 +155,8 @@
   });
 
   // ------------------------------------------------------------------ 270 Park Avenue (2025), 423 m: bronze, in five steps, standing on fans of steel
-  S('bz270', { kind: 1, bay: 1.55, fh: 4.4, w: 1.28, h: 3.3, sill: 0.55, n: 1, span: 1, dep: 0.3, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#9a744f', sp: '#4b382a', mu: '#9a744f', metal: 0.65, rough: 0.42, gl: '#d9bd97', f0: 0.2, bl: 0.05, e: 0.5, grit: 0.35, lit: 0.9 });
-  S('bz270P', { kind: 0, wall: '#a37a52' }, 'bz270'); S('bz270L', { kind: 2, fh: 1.1, w: 1, h: 0.6, mw: 0.5, sp: '#3a2b20' }, 'bz270');
+  S('bz270', { kind: 1, bay: 1.55, fh: 4.4, w: 1.28, h: 3.3, sill: 0.55, n: 1, span: 1, dep: 0.3, px: 1, py: 1, fr: 0.04, tex: 'stucco', wall: '#554842', sp: '#2a2726', mu: '#554842', metal: 0.65, rough: 0.38, gl: '#a9b0b6', f0: 0.2, bl: 0.05, e: 0.5, grit: 0.35, lit: 0.9 });
+  S('bz270P', { kind: 0, wall: '#5e4c42' }, 'bz270'); S('bz270L', { kind: 2, fh: 1.1, w: 1, h: 0.6, mw: 0.5, sp: '#3a2b20' }, 'bz270');
   var X27 = 809.8, Z27 = -207.8, T27 = [[24, 104, 56.5, 25.9], [104, 188, 47, 24.4], [188, 268, 37.5, 24.4], [268, 346, 28, 23], [346, 423, 18.5, 23]];
   L.add('park270', {
     x: X27, z: Z27, near: 230, high: 60, cut: [[809.8, -207.8, 3]],
@@ -262,21 +262,49 @@
   S('sbH', { kind: 5, fh: 7.4, h: 5.2, sill: 1, bay: 4.4, w: 2.2 }, 'sb');
 
   // ------------------------------------------------------------------ Racquet and Tennis Club (1918)
-  S('rc', { kind: 1, bay: 4.7, fh: 5.6, w: 1.7, h: 3.0, sill: 1.3, n: 1, dep: 0.35, px: 2, py: 3, tex: 'brickmix', wall: '#98796a', mu: '#3a3733', bl: 0.3, e: 1.8 }); S('rcP', { kind: 0 }, 'rc'); S('rcL', { kind: 0, tex: 'stone', wall: '#b9ae9b', jw: 1.5, jh: 0.75 }); S('rcLP', { jw: 0, jh: 0 }, 'rcL');
+  // buff-grey brick on a rusticated base: eleven arches, an open loggia of three, a row of blind arches under the big cornice and a balustrade (drawn after a photograph)
+  S('rc', { kind: 1, bay: 5.2, fh: 5.2, w: 1.5, h: 2.6, sill: 1.1, n: 1, dep: 0.35, px: 2, py: 2, tex: 'brickbuff', wall: '#9f9789', mu: '#3a3733', bl: 0.3, e: 1.8 }); S('rcP', { kind: 0 }, 'rc'); S('rcB', { bay: 4.5, fh: 4.7, w: 1.7, h: 2.9, sill: 0.4, wall: '#8d8577', dep: 0.12 }, 'rc'); S('rcV', { bay: 1.76, fh: 3.8, w: 1.66, h: 3.6, sill: 0.02, px: 2, py: 4, dep: 0.02, tex: 'stucco', wall: '#3a3733', fr: 0.07 }, 'rc'); S('rcU', { bay: 1.4, fh: 2.5, w: 1.3, h: 2.3, py: 2 }, 'rcV'); S('rcA', { bay: 3.2, fh: 5.3, w: 3.12, h: 5.2, px: 3, py: 3, lit: 1.6, bl: 0 }, 'rcV'); S('rcL', { kind: 0, tex: 'stone', wall: '#b1aca1', jw: 1.5, jh: 0.62 }); S('rcLP', { jw: 0, jh: 0 }, 'rcL');
+  var RCS = [['e', 873, -603.2, 62.2, 11], ['n', 857.6, -634.3, 30.8, 5], ['s', 857.6, -572.1, 30.8, 5]];
   L.add('park370', {
     x: 858, z: -603, near: 180, local: true, cut: [[849, -609.3, 3]],
     shell: function (k) {
-      var P = E.R(842.2, -634.3, 873, -572.1); k.prism(P, 0, 9, 'rcL', { sides: [0, 2, 3] }); k.prism(P, 9, 28.2, 'rc', { fl: 3, t: 2.6, sides: [0, 2, 3] }); k.cap(P, 29, 'gravel'); E.front(k, 'e', 873, -603.2); var H = [], i; for (i = 0; i < 9; i++) if (i !== 4) H.push(k.arch(4.2 + i * 6.7, 0.9, 3.5, 4.2, 10)); H.push(k.arch(31, 0, 4.2, 5, 12));
-      k.face(-31.1, 0, 31.1, 0, 0, [0, 0, 62.2, 0, 62.2, 9, 0, 9], H, 'rcL', { deep: 0.7, fill: 'shop', noFoot: true });
-      H = []; for (i = 0; i < 3; i++) H.push(k.arch(24.4 + i * 6.6, 1.4, 4.4, 4.4, 12)); [4, 11, 18, 44.2, 51.2, 58.2].forEach(function (u) { H.push([u - 1, 2, u + 1, 2, u + 1, 6, u - 1, 6]); }); k.face(-31.1, 0, 31.1, 0, 9, [0, 0, 62.2, 0, 62.2, 9.6, 0, 9.6], H, 'rcP', { deep: 0.9, fill: 'winBig', rim: false });
-      H = []; for (i = 0; i < 9; i++) H.push(k.arch(4.2 + i * 6.7, 5.6, 2, 1.6, 8)); k.face(-31.1, 0, 31.1, 0, 18.6, [0, 0, 62.2, 0, 62.2, 10.4, 0, 10.4], H, 'rcP', { deep: 0.4, fill: 'winBig', rim: false }); k.at();
-      k.cornice(P, 8.4, [[0, 0], [0.3, 0.2], [0.45, 0.7], [0, 0.9]], 'rcLP'); k.cornice(P, 18.2, [[0, 0], [0.2, 0.1], [0.2, 0.5], [0, 0.6]], 'rcLP'); k.cornice(P, 28, [[0, 0], [0.4, 0.3], [0.6, 0.8], [1.7, 1.2], [1.8, 1.8], [0.2, 2.2], [0, 3.4], [-0.5, 3.4]], 'rcLP'); k.solid(857.6, -603.2, 15.4, 31.1, 0, 29);
+      var P = E.R(842.2, -634.3, 873, -572.1); k.prism(P, 0, 8, 'rcL', { sides: [3] }); k.prism(P, 8, 28.4, 'rc', { fl: 4, t: 2.6, sides: [3] }); k.cap(P, 28.6, 'gravel');
+      RCS.forEach(function (f, q) {
+        E.front(k, f[0], f[1], f[2]); var W = f[3], n = f[4], h = W / 2, st = q ? (W - 5) / n : 5.4, u = function (i) { return h + (i - (n - 1) / 2) * st; }, i, A = [], B = [], C = [], D2 = [], F = [], mid = function (i) { return !q && i > 3 && i < 7; };
+        var ring = function (x, v, w, r, t, y) { var a = k.arch(x, v, w + t * 2, r, 12), b = k.arch(x, v, w, r, 12), O = a.slice(2), j; O.push(b[0], b[1]); for (j = b.length - 2; j >= 2; j -= 2) O.push(b[j], b[j + 1]); k.face(-h, 0, h, 0, y, O, null, 'rcL', { off: 0.09, deep: 0.02 }); };
+        var frame = function (x, w, v0, v1, y) { [[-w / 2 - 0.16, 0.32], [w / 2 + 0.16, 0.32]].forEach(function (t) { k.box(x - h + t[0], 0.06, t[1], 0.12, y + v0, y + v1, 'rcLP', { plain: true }); }); k.box(x - h, 0.08, w + 0.9, 0.16, y + v0 - 0.3, y + v0, 'rcLP', { plain: true }); k.box(x - h, 0.06, w + 0.64, 0.12, y + v1, y + v1 + 0.32, 'rcLP', { plain: true }); };
+        for (i = 0; i < n; i++) {
+          if (q && i > 0 && i < n - 1) F.push([u(i) - 0.75, 1, u(i) + 0.75, 1, u(i) + 0.75, 4, u(i) - 0.75, 4]); else (!q && (i === 4 || i === 6) ? D2 : A).push(k.arch(u(i), !q && i === 5 || q ? 0 : 0.5, 3.2, !q && i === 5 || q ? 4 : 3.5, 12));
+          if (mid(i)) B.push(k.arch(u(i), 0.2, 4.4, 5.6, 14)); else { B.push([u(i) - 0.88, 0.3, u(i) + 0.88, 0.3, u(i) + 0.88, 3.9, u(i) - 0.88, 3.9]); B.push([u(i) - 0.7, 6.7, u(i) + 0.7, 6.7, u(i) + 0.7, 9.1, u(i) - 0.7, 9.1]); }
+          C.push(k.arch(u(i), 0.5, 3.3, 4.1, 12));
+        }
+        var base = [0, 0, W, 0, W, 8, 0, 8]; k.face(-h, 0, h, 0, 0, base, A.concat(D2, F), 'rcL', { deep: 0.6, noFoot: true, rim: false });
+        var fill = function (H, y, d, s) { H.forEach(function (p) { k.face(p[0] - h, 0, p[2] - h, 0, y + p[1], p.map(function (v, j) { return v - p[j & 1]; }), null, s, { off: -d, win: s !== 'rcP' && s !== 'rcLP' }); }); };
+        fill(A, 0, 0.6, 'rcA'); fill(D2, 0, 0.6, 'rcLP'); fill(F, 0, 0.6, 'rcV');
+        var lo = B.filter(function (p) { return p.length > 10; }), sm = B.filter(function (p) { return p.length < 10; });
+        // the loggia is a wall of its own, 2.6 m deep
+        (lo.length ? [[0, u(4) - 2.7, sm, 0.35], [u(4) - 2.7, u(6) + 2.7, lo, 2.6], [u(6) + 2.7, W, sm, 0.35]] : [[0, W, sm, 0.35]]).forEach(function (c) { k.face(-h, 0, h, 0, 8, [c[0], 0, c[1], 0, c[1], 10.8, c[0], 10.8], c[2].filter(function (p) { return p[0] > c[0] && p[0] < c[1]; }), 'rcP', { deep: c[3], rim: false }); }); sm.forEach(function (p) { fill([p], 8, 0.35, p[2] - p[0] > 1.6 ? 'rcV' : 'rcU'); }); fill(lo, 8, 2.6, 'rcB');
+        k.face(-h, 0, h, 0, 18.8, [0, 0, W, 0, W, 9.4, 0, 9.4], C, 'rcP', { deep: 0.14, rim: false }); fill(C, 18.8, 0.14, 'rcP');
+        for (i = 0; i < n; i++) {
+          if (!q || i === 0 || i === n - 1) ring(u(i), A[0][1] && 0.5, 3.2, 3.5, 0.75, 0); ring(u(i), 0.5, 3.3, 4.1, 0.75, 18.8);
+          if (mid(i)) ring(u(i), 0.2, 4.4, 5.6, 0.48, 8); else { frame(u(i), 1.76, 0.3, 3.9, 8); k.box(u(i) - h, 0.25, 3.3, 0.5, 12.6, 12.85, 'rcLP', { plain: true, under: true }); frame(u(i), 1.4, 6.7, 9.1, 8); }
+        }
+        [-h + 0.55, h - 0.55].forEach(function (x) { k.box(x, 0.04, 1.1, 0.1, 8, 28, 'rcL'); });
+        // the balustrade: posts and rails here, the balusters near by
+        for (i = 0; i <= n; i++) k.box(-h - 0.9 + (W + 1.8) * i / n, 0.9, 0.6, 0.5, 30.2, 31.6, 'rcLP', { plain: true }); k.box(0, 0.9, W + 2.2, 0.44, 31.45, 31.7, 'rcLP', { plain: true, under: true }); k.box(0, 0.9, W + 2.2, 0.44, 30.1, 30.4, 'rcLP', { plain: true });
+      }); k.at();
+      k.cornice(P, 7.7, [[0, 0], [0.12, 0.05], [0.28, 0.35], [0.28, 0.6], [0, 0.75]], 'rcLP'); k.cornice(P, 18.55, [[0, 0], [0.18, 0.08], [0.18, 0.34], [0, 0.42]], 'rcLP'); k.cornice(P, 27.2, [[0, 0], [0.12, 0], [0.12, 1], [0.3, 1.2], [0.45, 1.7], [1.35, 2.2], [1.45, 2.8], [0.2, 3], [-0.5, 3]], 'rcLP'); k.solid(857.6, -603.2, 15.4, 31.1, 0, 29);
     },
-    detail: function (k) { E.front(k, 'e', 873, -603.2); for (var i = 0; i < 3; i++) { var x = -6.7 + i * 6.6; k.balustrade(x - 2.2, x + 2.2, 0.5, 10.4, 1, 'rcLP'); k.box(x, 0.3, 4.8, 0.9, 10, 10.4, 'rcLP', { plain: true, under: true }); } E.canopy(k, 0, 4.4, 6, 3.4, 'clothG', { posts: 'brass', t: 0.7 }); E.doors(k, 0, 3, 3.2, 'door', -0.6); E.flag(k, 0, 19.4, 0.4, 6, 'us'); [-28.5, -21.8, 21.8, 28.5].forEach(function (u) { k.box(u + 3.4, 0.35, 0.5, 0.5, 4.2, 5.4, 'glow', { plain: true }); }); }
+    detail: function (k) {
+      RCS.forEach(function (f, q) { E.front(k, f[0], f[1], f[2]); var W = f[3] + 1.8, n = f[4]; for (var i = 0; i < n; i++) for (var j = 0, m = Math.round(W / n / 0.42) - 1, x0 = -W / 2 + W * i / n; j < m; j++) k.box(x0 + 0.3 + (W / n - 0.6) * (j + 0.5) / m, 0.9, 0.2, 0.2, 30.4, 31.45, 'rcLP', { plain: true }); });
+      E.front(k, 'e', 873, -603.2); for (var i = -1; i < 2; i++) { k.balustrade(i * 5.4 - 2.2, i * 5.4 + 2.2, 0.25, 8.2, 0.95, 'rcLP'); k.box(i * 5.4, 0.35, 4, 0.5, 8.9, 9.4, 'hedge', { plain: true }); }
+      [-2.7, 2.7, -7.9, 7.9].forEach(function (x) { k.lathe(x, -0.3, [[0.34, 8.2], [0.36, 8.5], [0.27, 8.7], [0.25, 13.1], [0.4, 13.6], [0.42, 13.8]], 10, 'rcLP'); });
+      k.lathe(0, 0.12, [[0.05, 17], [0.7, 17.6], [0.95, 18.6], [0.8, 19.4], [0.3, 19.9], [0, 20]], 10, 'rcLP'); E.canopy(k, 0, 3, 6, 3.3, 'clothG', { posts: 'brass', t: 0.7 }); E.doors(k, 0, 2.6, 3.1, 'door', -0.55); E.flag(k, 0, 19.8, 0.4, 5, 'us');
+    }
   });
 
   // ------------------------------------------------------------------ Seagram Building (1958)
-  S('sea', { kind: 1, bay: 1.41, fh: 3.62, w: 1.29, h: 2.75, sill: 0.8, n: 1, span: 1, dep: 0.16, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#5c4632', sp: '#33281f', mu: '#5c4632', metal: 0.55, rough: 0.5, gl: '#c99a62', f0: 0.12, bl: 0.12, e: 0, grit: 0.5, lit: 0.8 }); S('seaP', { kind: 0, wall: '#4c3a2a' }, 'sea'); S('seaL', { kind: 2, bay: 1.41, fh: 0.9, h: 0.5, mw: 0.14, sp: '#1d1713' }, 'sea');
+  S('sea', { kind: 1, bay: 1.41, fh: 3.62, w: 1.29, h: 2.75, sill: 0.8, n: 1, span: 1, dep: 0.16, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#393330', sp: '#2b2725', mu: '#393330', metal: 0.5, rough: 0.5, gl: '#b79468', f0: 0.12, bl: 0.12, e: 0, grit: 0.5, lit: 0.8 }); S('seaP', { kind: 0, wall: '#332d2a' }, 'sea'); S('seaL', { kind: 2, bay: 1.41, fh: 0.9, h: 0.5, mw: 0.14, sp: '#1d1713' }, 'sea');
   S('greenMarble', { kind: 0, tex: 'stucco', wall: '#3f5a4a', rough: 0.3, grit: 0.7 }); S('travert', { kind: 0, tex: 'stone', wall: '#c2b290', rough: 0.6, jw: 1.4, jh: 2.6 });
   if (RP.Park) [-629, -577.4].forEach(function (z, j) { [950, 957.5, 965].forEach(function (x, i) { RP.Park.PLANT.push(['ginkgo', x, z, 8.5 + (i * 3 + j * 2) % 4 * 0.7, 0.7]); }); });
   L.add('seagram', {
@@ -301,7 +329,7 @@
   S('spray', { kind: 0, tex: 'stucco', wall: '#dfe9ec', rough: 0.3, grit: 0 });
 
   // ------------------------------------------------------------------ Lever House (1952)
-  S('lev', { kind: 1, bay: 1.42, fh: 3.62, w: 1.36, h: 1.75, sill: 1.05, n: 1, span: 1, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#aeb9b7', sp: '#2f6660', mu: '#c3cccb', metal: 0.3, rough: 0.25, gl: '#a5dccf', f0: 0.2, bl: 0.35, e: 0, grit: 0.12, lit: 1 }); S('levP', { kind: 0, wall: '#c2c9c7', metal: 0.8, rough: 0.3 }, 'lev'); S('levL', { kind: 2, bay: 1.42, fh: 0.8, h: 0.4, mw: 0.08, wall: '#5e827c', sp: '#24433f' }, 'lev');
+  S('lev', { kind: 1, bay: 1.42, fh: 3.62, w: 1.36, h: 1.75, sill: 1.05, n: 1, span: 1, dep: 0.04, px: 1, py: 1, fr: 0.03, tex: 'stucco', wall: '#aeb9b7', sp: '#3f6761', mu: '#c3cccb', metal: 0.3, rough: 0.25, gl: '#b4d6cc', f0: 0.2, bl: 0.35, e: 0, grit: 0.12, lit: 1 }); S('levP', { kind: 0, wall: '#c2c9c7', metal: 0.8, rough: 0.3 }, 'lev'); S('levL', { kind: 2, bay: 1.42, fh: 0.8, h: 0.4, mw: 0.08, wall: '#5e827c', sp: '#24433f' }, 'lev');
   L.add('lever', {
     x: 843, z: -686, near: 200, local: true, cut: [[840.8, -690.9, 3]],
     shell: function (k) {
@@ -315,13 +343,13 @@
   });
 
   // ------------------------------------------------------------------ 345 Park (1969)
-  S('p345', { kind: 1, bay: 1.62, fh: 3.8, w: 0.92, h: 2.6, sill: 0.7, n: 1, span: 1, dep: 0.45, px: 1, py: 1, fr: 0.04, tex: 'concrete', wall: '#c4baa8', sp: '#58514a', mu: '#4b4743', gl: '#cdbb9f', bl: 0.4, e: 0.6, grit: 0.5 }); S('p345P', { kind: 0 }, 'p345'); S('brickPlz', { kind: 0, tex: 'herring', wall: '#9a6350', rough: 0.85 });
+  S('p345', { kind: 1, bay: 1.62, fh: 3.8, w: 1.1, h: 2.2, sill: 0.8, n: 1, span: 0, dep: 0.4, px: 1, py: 1, fr: 0.04, tex: 'concrete', wall: '#c4baa8', sp: '#58514a', mu: '#4b4743', gl: '#cdbb9f', bl: 0.4, e: 0.6, grit: 0.5 }); S('p345P', { kind: 0 }, 'p345'); S('p345D', { kind: 0, tex: 'stucco', wall: '#3b3632', rough: 0.7 }); S('p345B', { bay: 5.6, fh: 4.75, w: 4.1, h: 3, sill: 0.9, n: 4, span: 0, dep: 0.7, mu: '#3d3732' }, 'p345'); S('brickPlz', { kind: 0, tex: 'herring', wall: '#9a6350', rough: 0.85 });
   L.add('park345', {
     x: 987, z: -529, near: 190, high: 60, cut: [[982.4, -522.7, 3]],
     shell: function (k) {
-      var A = D.park345[1][2]; k.prism(A, 9, 183.5, 'p345', { t: 7 }); k.cap(L.wound(A), 183.5, 'gravel'); k.cap(L.wound(A), 9, 'p345P', { down: true }); k.parapet(L.wound(A), 183.5, 8, 'p345P'); k.prism(L.grow(A, -5), 0, 9, 'lobbyBz', { fl: 1 }); k.box(1010, -527, 38, 40, 0, 9, 'p345P', { plain: true });
+      var A = D.park345[1][2]; k.prism(A, 9, 183.5, 'p345', { t: 7 }); [[50.5, 54], [167, 170.5]].forEach(function (y) { k.prism(L.grow(L.wound(A), 0.06), y[0], y[1], 'p345D'); }); k.cap(L.wound(A), 183.5, 'gravel'); k.cap(L.wound(A), 9, 'p345P', { down: true }); k.parapet(L.wound(A), 183.5, 8, 'p345P'); k.prism(L.grow(A, -5), 0, 9, 'lobbyBz', { fl: 1 }); k.box(1010, -527, 38, 40, 0, 9, 'p345P', { plain: true });
       for (var x = 943.6; x < 1028; x += 12.1) k.box(x, -540.4, 1.6, 1.6, 0, 9, 'p345P', { plain: true }); [-540.4, -531].forEach(function (z) { k.box(943.6, z, 1.6, 1.6, 0, 9, 'p345P', { plain: true }); }); for (x = 957; x < 1006; x += 12.1) k.box(x, -510.6, 1.6, 1.6, 0, 9, 'p345P', { plain: true });
-      var low = [924.8, -554.3, 1034.2, -554.3, 1034.2, -494.4, 1003.6, -494.4, 1003.6, -506.8, 1030, -506.8, 1030, -541.8, 942.5, -541.8, 942.5, -531.2, 924.8, -531.2]; k.prism(low, 0, 24, 'p345', { b: 5 }); k.cap(L.wound(low), 24, 'gravel'); k.parapet(L.wound(low), 24, 1, 'p345P'); E.solid(k, [[0, 24, low]]);   // the low part behind and beside it, round to 51st Street k.solid(987, -525.5, 38, 11, 0, 9); k.solid(1010, -527, 19, 20, 0, 9); k.solid(985.9, -525.5, 43.2, 16, 9, 183.5);
+      var low = [924.8, -554.3, 1034.2, -554.3, 1034.2, -494.4, 1003.6, -494.4, 1003.6, -506.8, 1030, -506.8, 1030, -541.8, 942.5, -541.8, 942.5, -531.2, 924.8, -531.2]; k.prism(low, 0, 24, 'p345B', { b: 5 }); k.cap(L.wound(low), 24, 'gravel'); k.parapet(L.wound(low), 24, 1, 'p345P'); E.solid(k, [[0, 24, low]]);   // the low part behind and beside it, round to 51st Street k.solid(987, -525.5, 38, 11, 0, 9); k.solid(1010, -527, 19, 20, 0, 9); k.solid(985.9, -525.5, 43.2, 16, 9, 183.5);
       for (x = 943.6; x < 1028; x += 12.1) k.solid(x, -540.4, 0.8, 0.8, 0, 9); for (x = 957; x < 1006; x += 12.1) k.solid(x, -510.6, 0.8, 0.8, 0, 9); k.solid(943.6, -531, 0.8, 0.8, 0, 9);
       k.box(933, -513, 19, 36, 0, 0.4, 'brickPlz', { plain: true }); k.solid(933, -513, 9.5, 18, 0, 0.4);
     },
