@@ -14,7 +14,20 @@ deliveries, car orders, Walter's boxes and postcards, calls and news after missi
   that is cut off, off the screen, on top of other text or without Spanish (names of people and places are reported too: harmless). It prints when it ends.
 - The test player drives carefully but badly: it bumps cars, queues in traffic and doesn't run from City Patrol. A lost try is not yet a fault in the mission.
 
-(Results of the last runs: see below when they are in.)
+Work stopped on 24 December 2026, about 17:55 UTC, because the owner was nearly out of usage. Nothing is half written; what is half done is this replay.
+The branch holds the lead's 1f719d48b, and is 43 commits behind the lead branch: merge that in first, then play everything again.
+
+Played from the start by the test player, on 1f719d48b (FDR Drive on the ground with walls):
+
+- Finished: Borrowed Time, Slow Tail (after two arrests on the drive to Pier 36), Keep It Running, Evidence (with the fifth guard), Dust to Dust, Last Stop,
+  Three Stories.
+- Shopping List: ran out of time in `hide-truck`, with City Patrol round the truck on the goal. Since then the game says why nothing happens (`K.calm` in
+  `js/story/kit.js`) and the test player drives off first (`home` in `tests/story-bot.js`). **Neither has been seen working**: the second run was stopped
+  before it said anything. Start here: `MAX=1300 REAL=2200 TOUCH=1 LOOK=1 V=1 node tests/story-play.js shopping-list hide-truck`.
+- Stopped in the middle, no result: Golden Gull (had reached `away`), Closing Time (had reached `out`).
+- Not started on this version: Safe Deposit, The Quiet Room (both finished one version earlier, on fa6fdfea4), The Viewing, Lunch Rush, Forty-Seven, Wedding Cake.
+- Side jobs: 19 of 20 finished, on an earlier version. Lost Property finishes from its start in English, and from `desk` on in Spanish on a phone. Its last
+  change (everybody at the end 1.3 m to the side, away from a tree) has only been through `story-check.js`.
 
 ## Known and open
 
