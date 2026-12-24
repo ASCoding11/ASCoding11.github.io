@@ -56,7 +56,7 @@ fenn phone: I've played it nine times. Your dad's tape.
 {?j} jonah: Anything?
   > ¿Hay algo?
 fenn phone: At the end he says goodnight to someone called Duchess. Then a car door. Then he comes back for his hat.
-  > Al final le da las buenas noches a una tal Duquesa. Luego una puerta de carro. Luego regresa por su sombrero.
+  > Al final le da las buenas noches a una tal Duquesa. Luego una puerta de auto. Luego regresa por su sombrero.
 {?quiet} fenn phone: And Tony called. The guard. He's worried he's not Tony.
   > Y llamó Tony. El guardia. Le preocupa no ser Tony.
 
@@ -119,7 +119,7 @@ fenn phone: It's me. I'm above ground. I don't like it.
 fenn phone: That meter. Hale's room only wakes up for one minute a day.
   > Ese medidor. El cuarto de Hale solo despierta un minuto al día.
 fenn phone: The clock in your car's been telling you which.
-  > El reloj de su carro lleva todo este tiempo diciéndoles cuál.
+  > El reloj de su auto lleva todo este tiempo diciéndoles cuál.
 
 == after-safe-deposit story
 dov phone: I've been thinking about who knew.

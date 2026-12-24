@@ -82,8 +82,14 @@
   RP.on('street', function () { if (!P.hot || RP.Police && RP.Police.level) return; P.hot = 0; if (Math.random() < 0.6) P.news('Chase ends, badly for a fruit stand', 'City Patrol lost a car {s} yesterday and would like it back, or at least the driver.', { p: { s: RP.Gps && RP.Gps.district ? t('near {s}', { s: t(RP.Gps.district) }) : '' }, quiet: true }); });
   RP.on('cash', function (n, why) { part(); S.bank.unshift({ n: n, y: why || '', d: RP.Clock.day, h: RP.Clock.h }); if (S.bank.length > 30) S.bank.length = 30; dirty = true; });
   var WHY = { cab: 'Cab', tip: 'A tip', milk: 'Milk', hospital: 'Hospital', job: 'A job', paint: 'Paint' };
+  // what was on it already the morning of the funeral: read, a day or more old. The bank's lines come to nothing, which is what is left
+  function before() {
+    var d = RP.Clock.day; [['odell', 'Thursday, two o’clock. Wear a tie. A real one.', 3, 'jonah'], ['odell', 'Your dad’s car is in the pound. He’d left it on a hydrant. He’d want you to know it was a good hydrant.', 2, 'jonah'], ['nell', 'I’m making sandwiches. Say you’re coming, or I’ll make too few on purpose.', 1, 'jonah'],
+      ['odell', 'Your brother says he’s coming. I’m not saying anything else. I’m telling you who’ll be in the room.', 2, 'mara'], ['nell', 'You’ll eat something. That wasn’t a question.', 1, 'mara']].forEach(function (m) { S.msgs.push({ f: m[0], t: m[1], d: d - m[2], h: 12, n: 0, w: m[3] }); });
+    if (!RP.Cash.n) S.bank = [['A black tie', -25, 1], ['Coffee, five times', -20, 2], ['Sold: one watch', 45, 3]].map(function (b) { return { y: b[0], n: b[1], d: d - b[2], h: 12 }; });
+  }
   // a new game has a new phone
-  RP.on('mission', function (id, st) { dirty = true; if (st === 'start' && id === RP.missions.order[0] && RP.Run.cur && !RP.Run.cur.from && !Object.keys((RP.save.story || {}).done || {}).length) { RP.save.phone = null; part(); } });
+  RP.on('mission', function (id, st) { dirty = true; if (st === 'start' && id === RP.missions.order[0] && RP.Run.cur && !RP.Run.cur.from && !Object.keys((RP.save.story || {}).done || {}).length) { RP.save.phone = null; part(); before(); } });
 
   // ------------------------------------------------------------------ pictures, kept in this browser
   var DB = null, pics = [], urls = {};

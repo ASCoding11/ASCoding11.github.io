@@ -121,7 +121,7 @@
     for (i = 0; i < m; i++) { var s = t0 + L * i / (m - 1), to = L * i / (m - 1), bend = (j0 ? j0 * M.smooth(1 - to / l0) : 0) + (j1 ? j1 * M.smooth(1 - (L - to) / l1) : 0); if (dir < 0) s = e.L - s; R().at(e, s, off + bend * dir + aside(sh, e, s), _p); P.push(_p.x, _p.z); Y.push(_p.y); }
     if (e.S.length > 2) for (j = 0; j < 4; j++) { var x = P[0], z = P[1]; for (i = 1; i < m - 1; i++) { var nx = (x + P[i * 2] * 2 + P[i * 2 + 2]) / 4, nz = (z + P[i * 2 + 1] * 2 + P[i * 2 + 3]) / 4; x = P[i * 2]; z = P[i * 2 + 1]; P[i * 2] = nx; P[i * 2 + 1] = nz; } }
     o = make(P, 0, 0, e.Y ? function (t) { t *= m - 1; var a = Math.min(m - 2, Math.floor(t)); return Y[a] + (Y[a + 1] - Y[a]) * (t - a); } : null); speeds(o, e.v);
-    o.kind = 0; o.e = e; o.dir = dir; o.n = n; o.off = off * dir; o.rank = order(l, dir).indexOf(n); o.of = l.length; o.node = R().N[dir > 0 ? e.b : e.a]; o.ctl = R().ends(e, dir); o.go = null;
+    o.kind = 0; o.e = e; o.dir = dir; o.n = n; o.off = off * dir; o.rank = order(l, dir).indexOf(n); o.of = l.length; o.node = R().N[dir > 0 ? e.b : e.a]; o.ctl = R().ends(e, dir); o.go = null; o.circ = !!(R().N[e.a].circ || R().N[e.b].circ);
     o.plain = o.node.e.filter(function (i) { return R().E[i].ok; }).length < 3 && o.ctl !== 'lights' && o.ctl !== 'stop';
     if (o.plain && o.of > 1) { var on = R().next(e, dir).filter(function (q) { return q.e.ok && !q.back; }); if (on.length === 1 && (on[0].dir > 0 ? on[0].e.f : on[0].e.r).length < o.of) { o.plain = false; o.merge = true; } }      // (fewer lanes go on: they take turns)
     var cross = dir > 0 ? e.sb : e.sa, d1 = dir > 0 ? e.db : e.da;
@@ -173,9 +173,9 @@
   function ways(p) {
     if (p.go) return p.go; var L = R().next(p.e, p.dir), out = [], any = L.filter(function (q) { return q.e.ok && !q.back; }); if (!any.length) any = L.filter(function (q) { return q.e.ok; }); if (!any.length) any = L;
     for (var pass = 0; pass < 2 && !out.length; pass++) any.forEach(function (q) {
-      var l = q.dir > 0 ? q.e.f : q.e.r, side = q.turn > 0.45 ? 1 : q.turn < -0.45 ? -1 : 0, ord = order(l, q.dir), n, main = !side && ahead(p.e, p.dir);
-      if (!pass && side > 0 && p.rank !== p.of - 1 || !pass && side < 0 && p.rank !== 0) return;
-      if (side) n = ord[side > 0 ? ord.length - 1 : 0]; else if (main && main.e === q.e && main.dir === q.dir) n = onto(p.e, p.dir, p.n, q.e, q.dir); else {
+      var l = q.dir > 0 ? q.e.f : q.e.r, side = q.turn > 0.45 ? 1 : q.turn < -0.45 ? -1 : 0, ord = order(l, q.dir), n, only, main = !side && ahead(p.e, p.dir);
+      only = p.node.by && any.length === 1 && !q.back; if (!only && (!pass && side > 0 && p.rank !== p.of - 1 || !pass && side < 0 && p.rank !== 0)) return;
+      if (side) n = ord[side > 0 ? Math.max(0, ord.length - 1 - (only ? p.of - 1 - p.rank : 0)) : only ? Math.min(p.rank, ord.length - 1) : 0];   /* (nowhere else to go: all its lanes turn, side by side) */ else if (main && main.e === q.e && main.dir === q.dir) n = onto(p.e, p.dir, p.n, q.e, q.dir); else {
         // straight on: the lane that lies ahead
         var h = p.H[p.m - 1], x = p.X[p.m - 1], z = p.Z[p.m - 1], b = 1e9; n = ord[0];
         if (l.length === p.of || any.length === 1 && l.length > p.of) { n = ord[p.rank + (l.length > p.of && p.rank * 2 >= p.of ? l.length - p.of : 0)]; } else l.forEach(function (o, i) { var t = lane(q.e, q.dir, i), s = Math.abs((t.X[0] - x) * Math.cos(h) - (t.Z[0] - z) * Math.sin(h)); if (s < b) { b = s; n = i; } });
@@ -266,6 +266,8 @@
   // is there room behind the junction, beyond everybody who is already on the way there?
   function room(c, k) {
     var t = k.to, want = c.hl * 2 + 2.5, l = inside.get(k.node.i), i, tail = 1e9, slow = true, o, who = null; for (i = 0; i < t.cars.length; i++) { o = t.cars[i]; if (o === c) continue; var e = o.s - o.hl; if (e < tail) { tail = e; slow = o.sp < 3.5; who = o; } } if (l) for (i = 0; i < l.length; i++) if (l[i].c !== c && l[i].k.to === t && l[i].c.p !== t) { want += l[i].c.hl * 2 + 2; slow = true; who = who || l[i].c; }
+    // (at Columbus Circle, a short street that ends at a light: only with a place for certain, however the queue in it moves just now, or a tail is left standing across the other street)
+    if (t.circ && t.ctl === 'lights' && t.stop > 9 && t.stop < 75) { var need = c.hl * 2 + 1; for (i = 0; i < t.cars.length; i++) if (t.cars[i] !== c) need += t.cars[i].hl * 2 + 2.2; if (l) for (i = 0; i < l.length; i++) if (l[i].c !== c && l[i].k.to === t && l[i].c.p !== t) need += l[i].c.hl * 2 + 2.2; if (need > t.stop) { c.vs = who || t.cars[0]; return false; } }
     if (tail < want && slow) { c.vs = who; return false; }
     // (anything else that stands there: the player's car, a wreck)
     var x = t.X[Math.min(t.m - 1, 3)], z = t.Z[Math.min(t.m - 1, 3)]; for (i = 0; i < obN; i++) { o = OB[i]; if (o.car || o.man || Math.abs(o.vx) + Math.abs(o.vz) > 2) continue; if (Math.hypot(o.x - x, o.z - z) < 5 && Math.abs(o.y - (t.Y ? t.Y[0] : 0)) < 3) return false; } return true;
@@ -295,7 +297,7 @@
     var give = 0; if (sirens.length && !c.v.siren) give = siren(c); else c.shoo = 0; if (give) { c.give = 2.4; } else c.give -= dt;
     // how fast here, and for the bends that come
     c.top = p.C[Math.min(p.m - 1, (c.s / p.h) | 0)] * limit; d = p.L - c.s; for (i = 1; i < q.length && d < 45; i++) { var w = Math.sqrt(Math.pow(q[i].C[0] * (c.fear > 0 ? 1.3 : c.pace), 2) + 2 * 1.9 * Math.max(0, d)); if (w < c.top) c.top = w; d += q[i].L; }
-    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
+    if (c.give > 0 && c.fear <= 0 && !(c.shoo > 0)) c.top *= 0.35; if (c.haste > G.time) c.top *= 1.25; a = A.acc * (c.fear > 0 ? 1.8 : 1) * (1 - Math.pow(v / Math.max(0.5, c.top), 4));
     // the junctions ahead
     d = -c.s; for (i = 0; i < q.length && d < 55; i++) {
       var o = q[i]; if (o.kind === 1 || o.plain || !q[i + 1]) { d += o.L; continue; } var g = d + o.stop - c.hl; if (holds(c, q[i + 1])) {
@@ -601,6 +603,17 @@
   // cars left standing (stolen, wrecked) are cleared away once you are gone
   function litter() { var L = RP.Vehicles.list, f = G.focus; for (var i = L.length - 1; i >= 0; i--) { var v = L[i]; if (v.traffic || v.keep || v.mission || v.driver || v.ai || !(v.left || v.stolen || v.was)) continue; var d = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (d > 260 || d > 90 && !X.sees(v.pos.x, v.pos.y + 1, v.pos.z)) { RP.Vehicles.remove(v); return; } } }
   RP.sys.add('traffic', { order: 40, start: function () { X.start(); }, clear: function () { X.clear(); }, step: function (dt) { X.run(dt, false); } });
+  // your horn: whoever is right in front of you changes lanes, goes over to the side or gets a move on; one in four hoots back and stays where they are.
+  // Nobody runs a red light for it, and who has already been asked thinks about it for a while
+  X.hoot = function (v) {
+    var s = Math.sin(v.yaw), k = Math.cos(v.yaw), sp = Math.hypot(v.vx, v.vz), n = 0, L = cars.map(function (c) { var dx = c.x - v.pos.x, dz = c.z - v.pos.z; return { c: c, f: dx * s + dz * k - v.ty.len / 2 - c.hl, l: Math.abs(dx * k - dz * s) }; }).filter(function (q) { return q.f > -1 && q.f < 9 + sp * 1.4 && q.l < 2.4 && q.c.fx * s + q.c.fz * k > 0.6; }).sort(function (a, b) { return a.f - b.f; });
+    L.slice(0, 2).forEach(function (q) {
+      var c = q.c; if (c.st || c.v.siren || c.hootT > G.time) return; c.hootT = G.time + 6; if (c.id % 4 === 0) { honk(c, 0.7); return; } n++;
+      if (c.task) { c.task.t = Math.min(c.task.t, 1.2); return; } if (c.p.kind === 1) { c.haste = G.time + 4; return; }
+      if (c.why !== 'light' && !(c.kind === 'bus') && (shift(c, 1, c.sp < 3) || shift(c, -1, c.sp < 3))) { c.haste = G.time + 4; return; } if (edge(c, 1) > 0.7 && c.why !== 'light') c.give = 3; else c.haste = G.time + 5;
+    }); return n;
+  };
+  RP.on('horn', function (v) { if (v && v.pos && v.ty) X.hoot(v); });
   RP.on('crime', function (o) { if (o && o.kind === 'shot' && o.pos) X.fright(o.pos.x, o.pos.z, 45); }); RP.on('crash', function (o) { if (o && o.dv > 9 && o.pos) X.fright(o.pos.x, o.pos.z, 18); });
   X._ = { lane: lane, link: link, ways: ways, at: at, inside: inside, scan: scan, OB: OB, hit: hit, meet: meet };
 })();

@@ -90,7 +90,7 @@ mara: One person outside. Who?
 - Fenn: more time before the alarm -> withfenn
   > Fenn: más tiempo antes de la alarma
 - Odell: a better car, close by -> withodell
-  > Odell: un mejor carro, cerca
+  > Odell: un mejor auto, cerca
 - Nell: she'll keep the guards busy -> withnell
   > Nell: ella entretiene a los guardias
 
@@ -209,7 +209,7 @@ jonah: And a photo.
   > Y una foto.
 [wait 1.4]
 jonah: It's us. In the back of the car.
-  > Somos nosotros. En el asiento de atrás del carro.
+  > Somos nosotros. En el asiento de atrás del auto.
 mara: You've got ice cream on your ear.
   > Tienes helado en la oreja.
 jonah: You put it there.
@@ -265,11 +265,11 @@ mara: Jonah! Catch!
 jonah: What? What is— got it! I've got it!
   > ¿Qué? ¿Qué es...? ¡La tengo! ¡La tengo!
 mara: The car's behind you! Drive!
-  > ¡El carro está detrás de ti! ¡Maneja!
+  > ¡El auto está detrás de ti! ¡Maneja!
 jonah: Get in, then!
   > ¡Pues súbete!
 mara: There's nine men between me and in!
-  > ¡Hay nueve hombres entre el carro y yo!
+  > ¡Hay nueve hombres entre el auto y yo!
 
 == go story
 mara radio: You've got the key. Go. Go, Jonah. That's—
