@@ -38,8 +38,8 @@
   <h1>ASCoding</h1>
   <p id="note">A phoenix over Hyde Park, a tiger through Princeton, and the mark they make together. Narrated, with music: press Watch the film to hear it.</p>
   <div class="row">
-    <button class="btn" id="again" type="button">Watch the film</button>
-    <a class="btn go" href="../">Go to the site</a>
+    <button class="btn go" id="again" type="button">Watch the film</button>
+    <a class="btn" href="../">Go to the site</a>
   </div>
   <small>Harper Memorial Library · Rockefeller Chapel · Nassau Hall · Blair Arch</small>
   <!-- what the film borrows (the full list is CREDITS.md in this folder) -->
@@ -65,10 +65,9 @@
   again.addEventListener('click', function () { play(true); });
   s.src = live ? 'film.js?v=2' : 'player.js?v=3';
   s.onload = function () {
-    // opening this page is asking for the film, so it starts by itself, silent until Sound is pressed
-    // (unless the visitor has asked for less motion)
-    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (!calm || live) play(false);
+    // the film waits for Watch the film to be pressed (owner request, December 2026: it never plays by itself);
+    // only the camera, which visitors never open, starts straight away
+    if (live) play(false);
   };
   document.body.appendChild(s);
 })();

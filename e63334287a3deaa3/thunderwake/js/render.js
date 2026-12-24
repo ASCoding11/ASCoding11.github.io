@@ -13,11 +13,11 @@
   'use strict';
   var T = THREE, M = TW.M;
   var Q = TW.QUALITY = {
-    // pr: pixel-ratio cap · shadow: map size · post: the HDR path · msaa · sea: wave detail · far: draw distance · lod: people's mid and far
+    // pr: pixel-ratio cap · shadow: map size · post: the HDR path · msaa · sea: wave detail · far: draw distance · lod: people's mid and far · half: shadows every other frame · faces: how many of them at full detail at once
     // distances · fx: how many particles · small: half-size textures · rain: drops · lights: moving point lights · coat: clear coat on the suits
-    low:    { pr: 0.85, shadow: 0,    post: false, msaa: 0, sea: 0, far: 2600, lod: [5.5, 14],  fx: 0.45, small: true,  rain: 700,  lights: 2, aniso: 2, coat: false, detail: 0 },
-    medium: { pr: 1.25, shadow: 1024, post: true,  msaa: 2, sea: 1, far: 3600, lod: [7.5, 17], fx: 0.75, small: false, rain: 1800, lights: 3, aniso: 6, coat: true,  detail: 1 },
-    high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
+    low:    { pr: 0.85, shadow: 0,    post: false, msaa: 0, sea: 0, far: 2600, lod: [5.5, 14],  fx: 0.45, faces: 2, small: true,  rain: 700,  lights: 2, aniso: 2, coat: false, detail: 0 },
+    medium: { pr: 1.25, shadow: 1024, post: true,  msaa: 2, sea: 1, far: 3600, lod: [7.5, 17], fx: 0.75, half: true, faces: 3, small: false, rain: 1800, lights: 3, aniso: 6, coat: true,  detail: 1 },
+    high:   { pr: 1.5,  shadow: 2048, post: true,  msaa: 4, sea: 2, far: 4600, lod: [15, 42], fx: 1,    faces: 6, small: false, rain: 3200, lights: 4, aniso: 12, coat: true, detail: 2 }
   };
   var R = TW.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, time: 0, stats: { calls: 0, tris: 0 },
     flash: new T.Vector3(), hurt: 0, low: 0, speed: 0, charge: 0, wet: { value: 0 }, bolts: [], lodSwap: [] };
@@ -32,7 +32,7 @@
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping;
-    r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false; var smr = r.shadowMap.render; r.shadowMap.render = function (a, b, c) { if (TW.Chars) TW.Chars.shadowSwap(true); try { smr.call(r.shadowMap, a, b, c); } finally { if (TW.Chars) TW.Chars.shadowSwap(false); } };
+    r.shadowMap.enabled = R.q.shadow > 0; r.shadowMap.type = T.PCFSoftShadowMap; r.info.autoReset = false; var smr = r.shadowMap.render; r.shadowMap.render = function (a, b, c) { if (R.q.half && (R.frame & 1)) return; var n0 = r.info.render.triangles; /* Medium draws the shadows every other frame */ if (TW.Chars) TW.Chars.shadowSwap(true); try { smr.call(r.shadowMap, a, b, c); } finally { if (TW.Chars) TW.Chars.shadowSwap(false); } R.stats.shade = r.info.render.triangles - n0; };
     R.scene = new T.Scene(); R.camera = new T.PerspectiveCamera(TW.TUNING.camFov, 1, 0.12, R.q.far); R.scene.add(R.camera);
     var sun = R.sun = new T.DirectionalLight(0xffffff, 2.4); sun.castShadow = R.q.shadow > 0;
     if (sun.castShadow) { sun.shadow.mapSize.set(R.q.shadow, R.q.shadow); R.shadowSpan(26); sun.shadow.camera.near = 1; sun.shadow.camera.far = 420; sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; }
@@ -145,7 +145,7 @@
   R.SKY_GLSL = ['uniform vec3 uSunDir; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSunCol; uniform vec3 uGround; uniform float uHaze; uniform vec4 uBolt;',
     'vec3 skyBase(vec3 d){', '  float h = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);', '  vec3 c = mix(uZenith, uHorizon, h);', '  float sd = max(dot(d, uSunDir), 0.0);',
     '  c += uSunCol * (pow(sd, 6.0) * 0.28 * uHaze + pow(sd, 64.0) * 0.6);', '  c += vec3(0.55, 0.62, 0.8) * uBolt.w * (0.12 + 0.5 * pow(max(dot(d, uBolt.xyz), 0.0), 8.0));', '  return c;', '}',
-    'vec3 skyDisc(vec3 d){ return uSunCol * smoothstep(0.9993, 0.99965, max(dot(d, uSunDir), 0.0)) * 14.0; }',
+    'vec3 skyDisc(vec3 d){ return uSunCol * smoothstep(0.9993, 0.99965, max(dot(d, uSunDir), 0.0)) * 4.0; }',
     'vec3 skyCol(vec3 d){ return mix(skyBase(d) + skyDisc(d), uGround, smoothstep(-0.02, -0.3, d.y)); }'].join('\n');
   // the ceiling hangs at a real height (uCeil.x), so it slides past overhead when you fly under it, and swirls round the Eye
   var CLOUD_GLSL = ['uniform sampler2D tNoise; uniform float uCloudT; uniform vec4 uCloud; uniform vec3 uCloudLit; uniform vec3 uCloudDark; uniform float uDisc; uniform vec4 uCeil; uniform vec4 uEye;',

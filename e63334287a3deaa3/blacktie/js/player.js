@@ -35,6 +35,7 @@
     p.suppress = function (k) { p.suppressT = Math.max(p.suppressT || 0, k); };
     a.root.position.copy(p.pos); a.root.rotation.y = p.yaw;
     RP.G.player = p; RP.G.ents.push(p);
+    if (loadout && loadout._throw) p.throwId = loadout._throw;
     equip(p, loadout && loadout._start ? loadout._start : bestWeapon(p), true);
     return p;
   };
@@ -48,6 +49,12 @@
   }
   P.give = giveWeapon;
   function bestWeapon(p) { var pref = ['tern', 'vespa', 'corsa', 'knife', 'fists']; for (var i = 0; i < pref.length; i++) if (p.inv[pref[i]]) return pref[i]; return 'fists'; }
+  // nothing left in it and nothing to put in it
+  function spent(p, id) { var d = WP.DEFS[id], e = p.inv[id]; return !!(e && d.mag && d.cat !== 'throw' && e.mag <= 0 && e.reserve <= 0); }
+  // the gun to go to when the one in hand is spent: the last one held if it has rounds, or the first of these that has
+  // (never one that throws grenades or rockets: those are only ever picked by hand); fists if there is none
+  var NEXT = ['tern', 'gale', 'vespa', 'corsa', 'breaker', 'bastion', 'twinbore', 'mauler', 'longreach'];
+  function loaded(p) { return [p.prevW].concat(NEXT).filter(function (id) { return id !== p.cur && NEXT.indexOf(id) >= 0 && p.inv[id] && !spent(p, id); })[0] || 'fists'; }
   function def(p) { var e = p.inv[p.cur]; return e && e.mods ? WP.eff(p.cur, e.mods) : WP.DEFS[p.cur]; }
   P.def = def;
 
@@ -137,7 +144,7 @@
     if (d.melee && RP.AI.squad.brawl) p.guardT = Math.max(p.guardT, 0.4);   // somebody means to fight: he puts his hands up
     // ---- toggles
     if (I.pressed('stealth') && (p.state === 'move' || p.state === 'cover')) { p.stealth = !p.stealth; RP.emit('stealth', p.stealth); }
-    if (I.pressed('prev') && !busy) equip(p, p.inv[p.prevW] ? p.prevW : 'fists');
+    if (I.pressed('prev') && !busy) equip(p, !p.inv[p.prevW] ? 'fists' : spent(p, p.prevW) ? loaded(p) : p.prevW);   // (never back to an empty gun)
     // ---- aim (hold); assisted lock-on handled in camera/aim
     var wantAim = I.down('aim') && !p.wheelOpen && p.state !== 'roll' && p.state !== 'vault' && p.state !== 'climb' && p.state !== 'ragdoll' && p.state !== 'getup' && p.state !== 'takedown' && !p.swap;
     if (d.melee) wantAim = wantAim && p.state === 'move';
@@ -658,6 +665,7 @@
   function stepWeapon(p, dt) {
     var I = RP.In, d = def(p), inv = p.inv[p.cur];
     p.fireHeld = I.down('fire');
+    if (p.dryT && !I.down('fire')) p.dryT = false;   // (the gun that came up for an empty one waits for a new pull of the trigger)
     if (p.swap) return;
     // takedown takes over the attack button when one is available
     var td = P.takedownTarget(p);
@@ -682,11 +690,12 @@
     if (p.sprinting && I.down('fire')) { p.sprinting = false; }
     var c = p.cover;
     var canFire = !p.sprinting && (p.state === 'move' || p.state === 'air' || p.state === 'drive' || (p.state === 'cover' && !c.entering && (p.aiming || !c.low ? c.peek > (c.low ? 0.5 : 0.7) : c.blind)));
-    var trig = d.auto ? I.down('fire') : I.pressed('fire');
+    var trig = d.auto ? I.down('fire') && !p.dryT : I.pressed('fire');
     if (trig && canFire && p.fireCd <= 0) {
       if (inv.mag <= 0) {
         RP.Audio.dry(p.pos); p.fireCd = 0.3;
         if (inv.reserve > 0) startReload(p);
+        else { var to = loaded(p); p.dryT = true; equip(p, to); if (to === 'fists') RP.emit('callout', 'Out of ammo'); }
         return;
       }
       shoot(p, d, inv);

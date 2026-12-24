@@ -77,6 +77,9 @@ def ham(): return join([lathe([(0, 0), (.06, .02), (.11, .10), (.10, .20), (.05,
 def fish(l=.34, tint=paint(0x8b949a)):
     x = np.linspace(-.5, .42, 8) * l; h = np.array([.07, .13, .16, .16, .13, .09, .05, .03]) * l; o = [loft([np.column_stack([np.full(8, a), oval(b * .42, b, 8)[:, ::-1]])[:, [0, 1, 2]] for a, b in zip(x, h)], PAINT, tint, sharp=180)]
     t = quad((.40 * l, .02 * l, 0), (.56 * l, .11 * l, 0), (.52 * l, 0, 0), (.56 * l, -.11 * l, 0), PAINT, tint, two=True); return join(o + [t])
+def stack(r=.95, h=2.1):
+    """Hay round a pole."""
+    m = lathe([(0, 0), (r * .92, 0), (r * 1.04, h * .18), (r * 1.0, h * .42), (r * .8, h * .66), (r * .42, h * .86), (r * .10, h * .96), (0, h * .97)], 18, THATCH, tone(1.0, 1.05, 1., .8), sharp=60); n = fbm3(m.v * 2.6, 3)[:, None]; m = m.copy(v=m.v + np.asarray(m.n) * n * .16 * (m.v[:, 1:2] > .02)); return join([m, cyl(.04, .7, .03, 6, BARK, OAK).at(.02, h * .82, 0)])
 def pot(r=.2, h=.24, tint=IRONT): return join([lathe([(0, 0), (r * .6, .01), (r, h * .4), (r * .95, h * .8), (r * .8, h * .95), (r * .9, h), (r * .8, h), (r * .72, h * .9), (r * .85, h * .5), (0, h * .15)], 14, IRON, tint), tube([(math.cos(a) * r * .9, h * .95 + math.sin(a) * r * .9, 0) for a in np.linspace(0, math.pi, 10)], .008, 5, IRON, tint)])
 def basket(r=.24, h=.3, fill=None):
     o = [lathe([(0, 0), (r * .8, 0), (r, h), (r * .93, h), (r * .75, .03), (0, .03)], 14, WOOL, paint(0x9c7a44), uvs=.5)] + [tube([(math.cos(a) * r * q, y, math.sin(a) * r * q) for a in np.linspace(0, 2 * math.pi, 15)], .013, 5, WOOL, paint(0x7d5f33), caps=False) for y, q in ((.02, .82), (h * .5, .92), (h, .99))]

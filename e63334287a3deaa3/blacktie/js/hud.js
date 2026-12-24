@@ -89,7 +89,7 @@
   // ------------------------------------------------------------------ set-up
   H.init = function () {
     var e = H.el = {};
-    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'heads', 'nades', 'tl', 'objective', 'objMark', 'alert', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
+    ['hud', 'cross', 'hitmark', 'dmgDir', 'aware', 'heads', 'nades', 'tl', 'objective', 'objMark', 'alert', 'tail', 'card', 'bl', 'minimap', 'stealthTag', 'feed', 'br', 'wName', 'wIcon', 'wAmmo', 'wMag', 'wRes', 'wThrow', 'wThrowI', 'wThrowN', 'wLoad', 'speed', 'prompt', 'subs', 'callout', 'wheel', 'hurt', 'tUse'].forEach(function (id) { e[id] = $(id); });
     H.mm = e.minimap.getContext('2d');
     window.addEventListener('resize', measure); measure();
     // the hit marker pops (scales in, then fades): white for a hit, gold for a head shot, red for the last one
@@ -98,8 +98,8 @@
       clearTimeout(H._hm); H._hm = setTimeout(function () { hm.className = ''; }, k === 'kill' ? 340 : 240);
       RP.Audio.ui(k === 'kill' || k === 'head' ? k : 'hit'); RP.haptic(k === 'kill' || k === 'head' ? k : 'hit'); H.lastAction = RP.G.time;
     });
-    RP.on('sub', function (text, dur) {
-      if (RP.settings.subtitles === false) return;
+    RP.on('sub', function (text, dur, must) {
+      if (RP.settings.subtitles === false && !must) return;   // (must: words the mission can't be played without, which nobody says out loud)
       // two guards saying the same line at once show it once
       for (var i = 0; i < H.subs.length; i++) if (H.subs[i].text === text) { H.subs[i].t = Math.max(H.subs[i].t, dur || 2.5); return; }
       // two lines at a time; a phone has room for one, and there the radio isn't cut off by a shout
@@ -406,7 +406,7 @@
     var ch = false;
     for (i = H.subs.length - 1; i >= 0; i--) { H.subs[i].t -= dt; if (H.subs[i].t <= 0) { H.subs.splice(i, 1); ch = true; } }
     if (ch) renderSubs();
-    alertRow(A, dt); marker(p); awareness(p); heads(p); grenades(p);
+    alertRow(A, dt); tailRow(); marker(p); awareness(p); heads(p); grenades(p);
     // ---- what is under the crosshair (for the red one)
     H._xt = (H._xt || 0) + dt;
     if (showX && H._xt > 0.1) {
@@ -429,12 +429,18 @@
     var pips = a.children[1].children; for (var i = 0; i < 5; i++) cls(pips[i], 'on', i < l);
     css(a.children[2].firstChild, 'transform', 'scaleX(' + (hunt ? M.clamp(1 - A.coolT / (TU.alertCool[l] || 20), 0, 1) : l > 0 ? 1 : 0).toFixed(3) + ')');
   }
+  // following somebody (tail.js): how sure they are, and why
+  function tailRow() {
+    var e = H.el.tail, m = RP.G.mission, s = m && m.tl, on = !!(s && s.line && m.step > 0 && s.bye == null && !RP.Cam.scoped); cls(e, 'on', on); if (!on) return;
+    css(e.children[1].firstChild, 'transform', 'scaleX(' + s.meter.toFixed(3) + ')'); txt(e.children[2], again(s.line));
+    cls(e, 'hot', s.meter > 0.66); cls(e, 'good', s.good); cls(e, 'up', !!s.rise); cls(e, 'half', s.eye === 1); cls(e, 'open', s.eye === 2);
+  }
   // Where the objective is: a gold diamond over it with the distance; off screen it waits at the edge with a pointer the
   // way to go, stepping round whatever is in the corners. Hidden once you are there and through a scope, faint while aiming.
   function room(r) { var ui = RP.uiScale || 1; return [r.left - 22 * ui, r.top - 30 * ui, r.right + 22 * ui, r.bottom + 16 * ui]; }   // the diamond has its distance under it
   function marker(p) {
     var ob = RP.G.objPos, om = H.el.objMark, on = false;
-    if (ob && p.alive && !RP.G.over && !RP.Cam.scoped) {
+    if (ob && p.alive && !RP.G.over && !RP.Cam.scoped && !(H.cardT > 0)) {   // (not through the title while that is up)
       var cam = RP.R.camera, ui = RP.uiScale || 1, sw = window.innerWidth, sh = window.innerHeight, mg = 40 * ui;
       var dist = Math.hypot(ob.x - p.pos.x, ob.y - p.pos.y, ob.z - p.pos.z);
       if (dist > 3) {

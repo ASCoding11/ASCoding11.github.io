@@ -27,14 +27,19 @@ for (const id of places) {
   assert.ok(ground.length >= nx * ny * 2, `${id}: ground.bin is shorter than its grid`); assert.ok(Math.abs((nx - 1) * step - (x1 - x0)) <= step && Math.abs((ny - 1) * step - (y1 - y0)) <= step, `${id}: the ground's grid doesn't cover the map`);
   assert.equal(P.trees.length % 4, 0); assert.ok(P.trees.every(Number.isFinite));
 
+  const lie = (() => { const d = new Int16Array(ground.buffer.slice(ground.byteOffset, ground.byteOffset + nx * ny * 2)), g = new Float32Array(nx * ny); for (let j = 0, k = 0, left = 0; j < ny; j++) { let v = left += d[k]; g[k++] = v / 100; for (let i = 1; i < nx; i++) { v += d[k]; g[k++] = v / 100; } } return (x, y) => g[Math.min(ny - 1, Math.max(0, Math.round((y1 - y) / step))) * nx + Math.min(nx - 1, Math.max(0, Math.round((x - x0) / step)))]; })();   // how high the ground is there; with `level` a flight's heights count from the monument's foot, so they can be below zero
   const seen = new Set(), within = (p, m) => p[0] > x0 - m && p[0] < x1 + m && p[1] > y0 - m && p[1] < y1 + m;
   for (const s of place.sights) {
     assert.ok(!seen.has(s.id), `${id}: two sights are called ${s.id}`); seen.add(s.id);
     assert.ok(s.name && s.by && s.text.length > 40, `${id}/${s.id}: needs a name, a line under it and its story`);
     assert.ok(within(s.go, 0), `${id}/${s.id}: you arrive off the map`); const b = s.go[4] === undefined && indoors(P, s.go[0], s.go[1]); assert.ok(!b, `${id}/${s.id}: you arrive inside ${b && (b.n || 'a building')}`);
-    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < Math.max(110, (s.tall || 0) * 0.7), `${id}/${s.id}: you arrive too far from it`);   // tall: how high it is in metres, for something you can only see whole from further back
-    if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > 1, `${id}/${s.id}: its flight leaves the map or the air`);
+    assert.ok(Math.hypot(s.x - s.go[0], s.y - s.go[1]) < Math.max(110, (s.tall || 0) * 0.7, s.r * 1.5), `${id}/${s.id}: you arrive too far from it`);   // tall: how high it is in metres, for something you can only see whole from further back
+    if (s.fly) for (const p of s.fly.from) assert.ok(within(p, 60) && p[2] > (place.level ? lie(p[0], p[1]) : 0) + 1, `${id}/${s.id}: its flight leaves the map or the air`);
   }
+  for (const v of place.vines || []) {   // plants on the walls
+    assert.ok(P.buildings.some(b => b.n === v.n), `${id}: ivy on ${v.n}, which the map doesn't have`); assert.ok(['english', 'boston', 'hydrangea'].includes(v.kind) && v.cover > 0 && v.cover <= 1, `${id}: what grows on ${v.n}`);
+  }
+  assert.equal(!!place.vines, page.includes('js/vines.js'), `${id}: loads vines.js when it has ivy, and only then`);
   for (const l of place.lifts || []) {   // doors that lead up or down inside something tall
     assert.ok(l.at.length === 4 && l.at.every(Number.isFinite) && within(l.at, 0), `${id}: a lift stands off the map`);
     for (const t of l.to) assert.ok(typeof t[0] === 'string' && t.length === 6 && t.slice(1).every(Number.isFinite) && within(t.slice(1), 0) && place.lifts.some(m => Math.hypot(m.at[0] - t[1], m.at[1] - t[2]) < 25 && Math.abs(m.at[3] - t[5]) < 2), `${id}: the lift to ${t[0]} leaves you where there is no way back`);

@@ -55,6 +55,7 @@
     p.graceT = back ? G.time + 5 : fromStep ? G.time + 2.5 : 5;   // (nobody spots you from afar while the title is still up)
     RP.Cam.reset(p);
     RP.Alert.reset(m.alert);
+    if (was && was.own) mm.own = JSON.parse(JSON.stringify(was.own));
     m.setup(mm);
     G.guards.forEach(function (g, i) { g.no = i; });   // (the men the mission posts: a checkpoint remembers which of them are down)
     if (RP.Goals) RP.Goals.start(mm, was);
@@ -97,7 +98,7 @@
   // what this run has done so far, and what is carried: for a checkpoint, and for getting up again in free roam
   function mark(mm) {
     var lost = losses();
-    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, eased: RP.Locker ? RP.Locker.eased() : true, goals: RP.Goals ? RP.Goals.keep() : null };
+    Run.cpS = { time: G.time, takedowns: Run.stats.takedowns, kills: G.player.kills, shots: G.player.shots, hits: G.player.hits, unseen: mm.unseen, down: lost.down, groups: lost.groups, eased: RP.Locker ? RP.Locker.eased() : true, goals: RP.Goals ? RP.Goals.keep() : null, own: mm.own ? JSON.parse(JSON.stringify(mm.own)) : null };
     Run.cpKit = { armour: G.player.armour, mods: {} };
     for (var w in G.player.inv) if (G.player.inv[w].mods) Run.cpKit.mods[w] = Object.assign({}, G.player.inv[w].mods);
   }
@@ -187,9 +188,10 @@
     if (G.over) return;
     G.over = true; if (won) { forget(); Run.falls = { at: '', n: 0 }; }
     var mm = G.mission, d = mm.def;
+    if (!won && d.job && Run.cp && Run.cpS) { Run.cpS.time = G.time; keep(); }   // (a job is against the clock: trying again from a checkpoint does not give the time back)
     if (won) {
       var rec = record(d, d.job ? d.score(mm) : Math.round(G.time));
-      if (d.id === 'villa' && mm.unseen) rec.ghost = true;
+      if ((d.id === 'villa' || d.ghost) && mm.unseen) rec.ghost = true;
       RP.writeSave();
     }
     var rows = (won || d.more) && d.rate ? d.rate(mm) : [];
@@ -197,7 +199,7 @@
     $('resName').textContent = d.title;
     $('resRows').innerHTML = rows.map(function (r) { return '<div><span>' + r[0] + '</span><b>' + (r[1] === true ? 'Yes' : r[1] === false ? 'No' : r[1]) + '</b></div>'; }).join('');
     if (why) $('resRows').innerHTML = '<p class="tip">' + RP.t(why) + '</p>';
-    else if (!won && !d.job && d.tips) { var tp = d.tips[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % d.tips.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
+    else if (!won && !d.job && d.tips) { var tl = d.footTips && !G.player.vehicle ? d.footTips : d.tips, tp = tl[Run.tip = ((Run.tip == null ? -1 : Run.tip) + 1) % tl.length]; $('resRows').innerHTML = '<p class="tip">' + RP.t(tp) + '</p>'; }
     if (RP.Goals) RP.Goals.finished(won);
     if (RP.Locker) RP.Locker.finished(won, d, mm, !mm.from, $('resRows').parentNode);
     $('resRetry').textContent = won ? 'Play again' : (Run.cp ? 'Retry from checkpoint' : 'Retry');

@@ -26,6 +26,7 @@
       { text: 'Bring both wingmen home', ok: s => s.wingLost === 0 },
       { text: 'Finish in under 9 minutes', ok: s => s.time < 540 }
     ],
+    again: () => ({ pos: at(0).add(new V3(-600, 700, -5200)), dir: new V3(0.1, 0, 1).normalize(), t: 30 }),
     build(M, data) {
       const t = data.time || 0, c = at(t);
       G = M.carrierGroup({ pos: new V3(0, 0, 4800 + 4 * t), heading: 0, speed: 4 });

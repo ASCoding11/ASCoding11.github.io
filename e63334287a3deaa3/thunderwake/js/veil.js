@@ -15,13 +15,13 @@
     var ix = [], uv = [], col = [], c0 = TW.col(o.col), c1 = TW.col(o.hem); for (r = 0; r < NR - 1; r++) for (i = 0; i < NA; i++) { var A2 = Math.min(i, NA - i) / NA * 6.283; if (o.open && r > 0 && (i < NA * .17 || i >= NA * .83)) continue; var q = r * NA + i, n = r * NA + (i + 1) % NA; ix.push(q, q + NA, n, n, q + NA, n + NA); } this.top = P.length; for (i = 0; i < NA; i++) ix.push(this.top, i, (i + 1) % NA);
     for (r = 0; r < NR; r++) for (i = 0; i < NA; i++) { uv.push(i / NA * 5, r * .3); var c = r === NR - 1 ? c1 : c0, k2 = r === 0 ? .9 : 1; col.push(c.r * k2, c.g * k2, c.b * k2); } uv.push(0, 0); col.push(c0.r, c0.g, c0.b);
     var g = this.g = new T.BufferGeometry(); this.b = new Float32Array((P.length + 1) * 3); g.setAttribute('position', new T.BufferAttribute(this.b, 3)); g.setAttribute('color', new T.BufferAttribute(new Float32Array(col), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(uv), 2)); g.setIndex(ix);
-    this.mat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .92, metalness: 0, transparent: o.a < 1, opacity: o.a }); this.mat.onBeforeCompile = function (sh) { TW.R.light(sh); }; this.mat.customProgramCacheKey = function () { return 'veil'; }; this.mesh = new T.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.castShadow = true; this.mesh.renderOrder = 2; TW.R.scene.add(this.mesh); list.push(this); this.reset();
+    this.mat = new T.MeshStandardMaterial({ vertexColors: true, side: T.DoubleSide, roughness: .92, metalness: 0, transparent: o.a < 1, opacity: o.a }); this.mat.onBeforeCompile = function (sh) { TW.R.light(sh); }; this.mat.customProgramCacheKey = function () { return 'veil'; }; this.mesh = new T.Mesh(g, this.mat); this.mesh.frustumCulled = false; this.mesh.castShadow = true; this.mesh.renderOrder = 2; TW.R.scene.add(this.mesh); list.push(this); this.reset(); if (a.braid) a.braid.hide = true;
   }
   var VP = Veil.prototype;
   VP.reset = function () { this.fresh = 40; };
   VP.show = function (on) { this.on = on; this.mesh.visible = on; if (on) this.reset(); };
-  VP.off = function (dir) { if (this.gone) return; this.gone = .001; for (var i = 0; i < this.p.length; i++) { var p = this.p[i], k = .06 + .05 * Math.random(); p.o.copy(p.x).addScaledVector(dir || v0.set(0, 0, 0), -k); p.o.y -= .05; } };
-  VP.dispose = function () { var i = list.indexOf(this); if (i >= 0) list.splice(i, 1); if (this.mesh.parent) this.mesh.parent.remove(this.mesh); this.g.dispose(); this.mat.dispose(); };
+  VP.off = function (dir) { if (this.gone) return; this.gone = .001; if (this.a.braid) { this.a.braid.hide = false; this.a.braid.fresh = 1; } for (var i = 0; i < this.p.length; i++) { var p = this.p[i], k = .06 + .05 * Math.random(); p.o.copy(p.x).addScaledVector(dir || v0.set(0, 0, 0), -k); p.o.y -= .05; } };
+  VP.dispose = function () { var i = list.indexOf(this); if (i >= 0) list.splice(i, 1); if (this.a.braid) this.a.braid.hide = false; if (this.mesh.parent) this.mesh.parent.remove(this.mesh); this.g.dispose(); this.mat.dispose(); };
   function out(p, c, r) { v1.subVectors(p, c); var d = v1.lengthSq(); if (d < r * r && d > 1e-9) p.addScaledVector(v1, (r / Math.sqrt(d) - 1)); }
   var H = new V3(), J = new V3(), sl = new V3(), sr = new V3(), ch = new V3(), nk = new V3();
   VP.sim = function (h) {

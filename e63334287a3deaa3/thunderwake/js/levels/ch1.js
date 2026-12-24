@@ -10,7 +10,7 @@
   TW.Levels[1] = function () {
     var L = { id: 1, people: ['modi', 'jotun', 'jotunb', 'drengr', 'weaver', 'fisher'], atmos: 'feast', water: { level: 0, swell: .55, chop: .8 }, storm: true, bounds: { x0: -66, x1: 78, z0: -56, z1: 160 }, assets: function (p) { return K.load('ch1', p).then(function (l) { L.lv = l; }); } };
     var P, modi, lv, shut = null, guests = [], stats = { thrown: 0, floored: 0 }, off = [], offs = function (e, f) { off.push(TW.on(e, f)); };
-    L.build = function () { lv = K.use(L, L.lv); K.nav(); if (TW.Clay && TW.Clay.load) return TW.Clay.load(); };
+    L.build = function () { lv = K.use(L, L.lv); var N = TW.Finds.put; N('c1a', 'stone', -18, -32, 1.4); N('c1b', 'stone', 29, -21, -2.2); N('c1c', 'stone', -23, 64, 1.7); N('h1', 'chest', 31, 13, -1.6); N('h2', 'chest', -27, 30, 1.4); N('h3', 'chest', -23, 118, 2.2); K.nav(); if (TW.Clay && TW.Clay.load) return TW.Clay.load(); };
     L.end = function () { off.forEach(function (f) { if (typeof f === 'function') f(); }); };
 
     // ---------------------------------------------------------------- the hall doors: held open by a hammer, and shut without it
@@ -74,7 +74,10 @@
       // pin
       TW.Hud.tip('Hold {aim} until it glows, then let go: it nails a big one to the spot', 12); var pin = false; off.push(TW.on('pinned', function () { if (!pin) { pin = true; S('c1_25'); } })); K.wave([['jotun', 21, 19, { hp: 380 }]], 'y2'); yield K.clear('y2'); o1(); yield .6;
       // the slam
-      P.can.slam = true; K.wave([['jotun', -10, 6, sh], ['jotunb', -11, 14, sh], ['jotun', 14, 3, { hp: 200 }]], 'y3'); yield 1.4; yield function () { return G.foes.filter(function (f) { return f.alive && f.c.distanceTo(P.cpos) < 7; }).length >= 2; }; TW.slow(.3, .8); K.learn('{slam} brings the ground up. Shields drop. From a jump it is bigger', 'slam', 25); S('c1_26', { soft: 1 }); yield K.left('y3', 1); K.wave([['jotunb', 13, 16, sh], ['jotun', 2, 27, { hp: 200 }], ['jotunb', 5, 30, sh]], 'y3'); yield K.clear('y3'); yield 1;
+      P.can.slam = true; K.wave([['jotun', -10, 6, sh], ['jotunb', -11, 14, sh], ['jotun', 14, 3, { hp: 200 }]], 'y3'); yield 1.4; yield function () { return G.foes.filter(function (f) { return f.alive && f.c.distanceTo(P.cpos) < 7; }).length >= 2; }; TW.slow(.3, .8); K.learn('{slam} brings the ground up. Shields drop. From a jump it is bigger', 'slam', 25); S('c1_26', { soft: 1 }); yield K.left('y3', 1); K.wave([['jotunb', 13, 16, sh], ['jotun', 2, 27, { hp: 200 }], ['jotunb', 5, 30, sh]], 'y3'); yield 2.5; TW.Hud.tip('Keep the strike held: an upswing that throws them into the air', 11); yield K.clear('y3'); yield 1.4;
+      // one that runs, and one that stands at the back
+      K.wave([['bull', 4, 32, { hush: true }]], 'y4').forEach(function (m) { m.chT = 1.6; TW.after(1.2, function () { m.o.hush = false; }); }); S('c1_27', { now: 1 }); S('c1_28'); K.learn('It can only run straight. {dodge} at the last moment, or let it meet a wall', 'crashed', 16); yield K.clear('y4'); yield 1.2;
+      K.wave([['caller', 13, 32], ['jotun', 4, 27, { hp: 210 }], ['jotunb', 11, 25, { hp: 210 }]], 'y5'); S('c1_29'); TW.Hud.tip('The one with the antlers brings up the ice, and looks after the others. Go for it first', 11); yield K.clear('y5'); yield 1;
       TW.Hud.goal('Down to the slipway'); TW.Hud.mark('slip', K.spot('slip').v.clone().setY(5), { kind: 'go' }); K.keep({ z0: -20, z1: 78, x0: -30, x1: 44, say: 'Finish here first' }); yield K.at('slip', 9); TW.Hud.unmark('slip');
     }
     function clearHall() { guests.forEach(function (m) { if (!m.gone) m.dispose(); }); guests = []; }
@@ -87,7 +90,7 @@
       var row = rope(K.wave([['jotun', 33, 54, { hp: 240 }], ['jotunb', 34.5, 57.5, { hp: 240 }], ['jotun', 35, 61, { hp: 240 }], ['jotunb', 34.5, 64.5, { hp: 240 }], ['jotun', 33, 68, { hp: 240 }]], 's1')); row.forEach(function (m) { m.o.hush = true; m.D = Object.assign({}, m.D, { run: 2.4, hurl: null }); });
       if (!TW.save.done[1] || !L.opts.cp) { K.scene(true); K.shot([14, 5.0, 55], [34, .8, 61], 44, { to: [19, 3.2, 56], t: 9 }); yield S('c1_30'); K.shot([17.5, 3.6, 58], [15.8, 3.2, 50.4], 42); P.place(14.5, null, 52, 1.2); TW.Cam.snap(1.35, -.1); yield S('c1_31'); yield S('c1_32'); K.scene(false); }
       P.can.bolt = true; P.hammer.n = 3; row.forEach(function (m) { m.o.hush = false; }); S('c1_33'); var lb = K.learn('Look at one of them. {bolt} brings the lightning down: it runs along iron and through water', 'bolt', 40); yield function () { return lb() || TW.Foes.alive('s1') < 2; }; yield 2.5; S('c1_34', { soft: 1 }); yield K.left('s1', 1); links.forEach(K.unchain); links = [];
-      K.wave([['jotun', 30, 49, { hp: 220 }], ['jotunb', 31, 71, { hp: 220 }]], 's1'); yield K.left('s1', 1);
+      K.wave([['jotun', 30, 49, { hp: 220 }], ['jotunb', 31, 71, { hp: 220 }], ['bull', 29, 60]], 's1'); yield K.left('s1', 1);
       // archers on the ship
       P.can.whirl = true; P.hammer.n = 3; var bow = []; for (var i = 0; i < 5; i++) { var m = TW.Foes.man('jotunb', 48.6 + (i % 2) * .7, .1, 56.4 + i * 2.8, { yaw: -Math.PI / 2, weapon: 'bow', hp: 95, tag: 's2', brain: archer }); m.D = Object.assign({}, m.D, { turn: 6 }); m.shootT = 1.6 + i * .5; m.noPin = true; bow.push(m); } S('c1_35', { now: 1 }); TW.Hud.goal('Send their arrows back'); K.learn('Hold {whirl}: arrows go back to whoever sent them. It eats lightning, and hitting things feeds it', 'whirl', 25); var back = 0, o2 = TW.on('deflect', function () { if (++back === 3) S('c1_36', { soft: 1 }); }); off.push(o2); yield K.clear('s2'); yield K.clear('s1'); o2(); yield 1;
       TW.Hud.goal('See what they are building'); TW.Hud.mark('clay', K.spot('clayIn').v.clone().setY(6), { kind: 'go' }); K.keep({ z0: 34, z1: 122, x0: -34, x1: 40, say: 'Finish here first' }); yield K.at('clayIn', 6); TW.Hud.unmark('clay');

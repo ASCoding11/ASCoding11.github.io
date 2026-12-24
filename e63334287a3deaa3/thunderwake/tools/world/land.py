@@ -63,10 +63,7 @@ class Land(World):
         else: vol = None
         ao = openness(RAY, gm.v, gm.n, 16 if quick else 40, 2.6, .06); say('ground open'); s.paintmap = (mud, sh, sn); C = np.column_stack([mud.ravel(), sh.ravel(), sn.ravel()]); gm = gm.copy(c=C); tc = gm.v[T].mean(1); key = (np.floor((tc[:, 0] - s.box[0]) / s.chunk) * 1000 + np.floor((tc[:, 2] - s.box[1]) / s.chunk)).astype(int)
         for k in np.unique(key): u, inv = np.unique(T[key == k], return_inverse=True); s.rec('land%d' % k, gm.copy(v=gm.v[u], n=gm.n[u], uv=gm.uv[u], l=gm.l[u], c=gm.c[u], w=gm.w[u], g=gm.g[u], t=inv.reshape(-1, 3)), ao[u], 'land', simp=dict(k=.4, e=.03, n=.3))
-        if s.far: # the same country, coarser, out to the haze
-            f, x0, z0, x1, z1 = s.farcell, *s.box; mx, mz = (x0 + x1) / 2, (z0 + z1) / 2; q = np.arange(-s.far, s.far + 1, f); X, Z = np.meshgrid(mx + q, mz + q); Y = np.asarray(s.fn(X, Z), float) + 0. * X; ins = (X > x0 + f * .3) & (X < x1 - f * .3) & (Z > z0 + f * .3) & (Z < z1 - f * .3); Y = np.where(ins, Y - getattr(s, 'farsink', 2.5), Y); g1, g2 = np.gradient(Y, f, axis=1), np.gradient(Y, f, axis=0); NN = unit(np.stack([-g1, np.ones_like(g1), -g2], -1)); n = len(q); ix = np.arange(n * n).reshape(n, n)
-            wipe = ins[:-1, :-1] & ins[1:, 1:] & ins[:-1, 1:] & ins[1:, :-1]; low = np.maximum(np.maximum(Y[:-1, :-1], Y[1:, 1:]), np.maximum(Y[:-1, 1:], Y[1:, :-1])) < -9; k = ~(wipe | low).ravel(); a, b, d, e = (i.ravel()[k] for i in (ix[:-1, :-1], ix[:-1, 1:], ix[1:, :-1], ix[1:, 1:])); T2 = np.concatenate([np.stack([a, d, b], 1), np.stack([b, d, e], 1)])
-            if len(T2): p = s.pfn(X, Z, Y, NN[..., 1]); C = np.column_stack([np.clip(np.asarray(i, float) + 0. * X, 0, 1).ravel() for i in p]); u, inv = np.unique(T2, return_inverse=True); s.rec('far', Mesh(np.stack([X, Y, Z], -1).reshape(-1, 3)[u], NN.reshape(-1, 3)[u], np.zeros((len(u), 2)), inv.reshape(-1, 3), 0, None).copy(c=C[u]), np.ones(len(u)), 'land', shadow=False, simp=dict(k=.6, e=.5, n=.2))
+        if s.far: s.country(OUT)
         ch = s.chunk * .8
         for fine in (False, True):
             cells = {}
@@ -80,6 +77,30 @@ class Land(World):
         say('things'); World.write(s, RAW); q = np.clip(np.round((s.hgt + 100) / .005), 0, 65535).astype(int); st = np.where(N[..., 1] < .7, 4, 0); st = np.where(mud > .5, 1, st); st = np.where(sh > .5, 2, st); st = np.where(sn > .5, 3, st)
         Image.fromarray(np.dstack([q >> 8, q & 255, st]).astype('uint8')).save(OUT + '/%s.map.webp' % s.name, lossless=True, exact=True); x0, z0, x1, z1 = s.box
         json.dump(dict(land=dict(x0=x0, z0=z0, cell=c, nx=s.nx, nz=s.nz), grass=list(s.grass), vol=vol, boxes=s.boxes, protos={k: v[1] for k, v in s.protos.items() if s.insts[k]}, insts={k: v for k, v in s.insts.items() if v}, fires=s.fires, spots=s.spots, extra=s.extra), open(OUT + '/%s.json' % s.name, 'w'), separators=(',', ':'), default=float); say('done', len(s.boxes), 'boxes')
+    # the same country, out to the haze: cut by running water, with its own picture of slopes and hollows (the corners are too far apart to show them)
+    def lie(s, X, Z):
+        """How high the far country is. s.wash: how deep the water has cut (0 none)."""
+        x0, z0, x1, z1 = s.box; d = rect(X, Z, x0, z0, x1, z1); k = sstep(6, 90, d); w = 46 * k * sstep(60, 300, d); wx, wz = ns(X, Z, 210, 41, 4), ns(X, Z, 210, 42, 4); Y = np.asarray(s.fn(X + w * wx, Z + w * wz), float) + 0. * X
+        # further off, big shapes: long ridges with shoulders, in place of the lumps that do for close by
+        f = X[0, 1] - X[0, 0]; b = nd.gaussian_filter(Y, 44 / f); m = sstep(8, 60, b); r = 1 - np.abs(ns(X, Z, 520, 44, 3)); big = b * .72 + m * (170 * r ** 2.4 - 34 + 26 * ns(X, Z, 120, 45, 3) + 13 * ns(X, Z, 48, 46, 3)); e = sstep(70, 260, d) * getattr(s, 'big', 1.); Y = np.where(b > 2, Y * (1 - e) + big * e, Y)
+        top = 175 + 40 * ns(X, Z, 260, 43, 3); Y = np.where(Y > top, top + (Y - top) * .5, Y); wash = getattr(s, 'wash', 1.) * k * sstep(6, 40, Y)
+        if np.max(wash) <= 0: return Y
+        gz, gx = np.gradient(nd.gaussian_filter(Y, 14 / f), f); sl = np.hypot(gx, gz) + 1e-6; dx, dz = -gz / sl, gx / sl; steep = sstep(.12, .7, sl); out = Y.copy(); ax, az = np.zeros_like(Y), np.zeros_like(Y)
+        for n, (L_, A) in enumerate(((130, 11.), (62, 6.), (30, 3.1), (15, 1.5), (7.6, .7))):
+            if L_ < f * 2.6: break
+            # waves whose crests run downhill, one patch blending into the next: gullies and the ribs between them
+            ux, uz = X / L_, Z / L_; ix, iz = np.floor(ux), np.floor(uz); va, wt = 0., 0.; gx_, gz_ = 0., 0.; qx, qz = dx + ax * .9, dz + az * .9; ql = np.hypot(qx, qz) + 1e-6; qx, qz = qx / ql, qz / ql
+            for i in range(-1, 3):
+                for j in range(-1, 3):
+                    cx, cz = ix + i, iz + j; h1 = np.modf(np.abs(np.sin(cx * 127.1 + cz * 311.7 + n * 17.) * 43758.5453))[0]; h2 = np.modf(np.abs(np.sin(cx * 269.5 + cz * 183.3 + n * 29.) * 24634.6345))[0]; px, pz = ux - cx - h1 * .8, uz - cz - h2 * .8; g = np.exp(-(px * px + pz * pz) * 2.2); m = (px * qx + pz * qz) * 6.2831853; va = va + np.cos(m) * g; sn = -np.sin(m) * g; gx_ = gx_ + sn * qx; gz_ = gz_ + sn * qz; wt = wt + g
+            va, gx_, gz_ = va / wt, gx_ / wt, gz_ / wt; ax, az = ax + gx_ * .7, az + gz_ * .7; out += (va - .35) * A * steep * wash
+        return out
+    def country(s, OUT, N=1024):
+        x0, z0, x1, z1 = s.box; mx, mz = (x0 + x1) / 2, (z0 + z1) / 2; F = s.far; q = -F + (np.arange(N) + .5) * 2 * F / N; X, Z = np.meshgrid(mx + q, mz + q); Y = s.lie(X, Z); f = 2 * F / N; gz, gx = np.gradient(Y, f); NN = unit(np.stack([-gx, np.ones_like(gx), -gz], -1)); hol = .5 + (nd.gaussian_filter(Y, 9 / f) - Y) * -.035 + (nd.gaussian_filter(Y, 34 / f) - Y) * -.008
+        Image.fromarray((np.clip(np.dstack([NN[..., 0] * .5 + .5, NN[..., 2] * .5 + .5, hol]), 0, 1) * 255 + .5).astype('uint8')).save(OUT + '/%s.far.webp' % s.name, quality=86, method=6); s.extra['far'] = [mx, mz, F]; say('country')
+        st = max(1, round(getattr(s, 'fargrid', 8.) / f)); X, Z, Y = X[::st, ::st], Z[::st, ::st], Y[::st, ::st]; f = f * st; n, m_ = Y.shape; g2, g1 = np.gradient(Y, f); NN = unit(np.stack([-g1, np.ones_like(g1), -g2], -1)); ins = (X > x0 + f * .3) & (X < x1 - f * .3) & (Z > z0 + f * .3) & (Z < z1 - f * .3); Y = np.where(ins, Y - getattr(s, 'farsink', 2.5), Y); ix = np.arange(n * m_).reshape(n, m_)
+        wipe = ins[:-1, :-1] & ins[1:, 1:] & ins[:-1, 1:] & ins[1:, :-1]; low = np.maximum(np.maximum(Y[:-1, :-1], Y[1:, 1:]), np.maximum(Y[:-1, 1:], Y[1:, :-1])) < -3; k = ~(wipe | low).ravel(); a, b, d, e = (i.ravel()[k] for i in (ix[:-1, :-1], ix[:-1, 1:], ix[1:, :-1], ix[1:, 1:])); T2 = np.concatenate([np.stack([a, d, b], 1), np.stack([b, d, e], 1)])
+        if len(T2): p = s.pfn(X, Z, Y, NN[..., 1]); C = np.column_stack([np.clip(np.asarray(i, float) + 0. * X, 0, 1).ravel() for i in p]); u, inv = np.unique(T2, return_inverse=True); s.rec('far', Mesh(np.stack([X, Y, Z], -1).reshape(-1, 3)[u], NN.reshape(-1, 3)[u], np.zeros((len(u), 2)), inv.reshape(-1, 3), 0, None).copy(c=C[u]), np.ones(len(u)), 'land', shadow=False, simp=dict(k=min(1, getattr(s, 'fartris', 15000) / len(T2)), e=9., n=.02))
     def light(s, RAY, OUT, VC, top, quick, inside):
         """What the fires give, as two boxes of numbers: how much and what colour, and from where. inside: (x0, z0, x1, z1) also gets the light that bounces."""
         P = np.array([l['p'] for l in s.lamps]); R = np.array([l['r'] for l in s.lamps]); lo = np.maximum((P - R[:, None]).min(0) - 1, [s.box[0], -50, s.box[1]]); hi = np.minimum((P + R[:, None]).max(0) + 1, [s.box[2], 500, s.box[3]]); lo[1] = max(lo[1], s.hgt.min() - 1, P[:, 1].min() - 5); hi[1] = min(hi[1], P[:, 1].max() + top); nx, ny, nz = (int(math.ceil(v)) for v in (hi - lo) / VC)

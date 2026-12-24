@@ -1,7 +1,9 @@
-# paris_far.py OUTDIR : step 6 for the Eiffel Tower, in place of far.py: Paris out to the horizon, as you see it from the top. The
-# buildings come from the map, half a million of them: near by each is kept, further off those that touch are drawn as one block
-# with its courtyards, and what fills most of the view comes first. No laser survey, so the ground is the Copernicus 30 m height
-# model with the town taken off it. Writes far.json and far.webp for vista.js and build.js (beyond).
+# city_far.py PLACE OUTDIR : step 6 for a place with no laser survey, in place of far.py: a whole city out to the horizon (Paris from
+# the Eiffel Tower, Cairo from the pyramids). The buildings come from the map, hundreds of thousands of them: near by each is kept,
+# further off those that touch are drawn as one block with its courtyards, and what fills most of the view comes first. The ground is
+# the Copernicus 30 m height model with the town taken off it. Writes far.json and far.webp for vista.js and build.js (beyond).
+# FAR in the place's table: box, every, px, near, city, trees, town, skip; dem (the height model: file, its north and west edge, what to
+# take off); and, where the map knows no heights or the open land is desert, height, look and open.
 import sys,json,math,random,gzip,os,numpy as np
 from scipy import ndimage as nd
 from PIL import Image,ImageDraw
@@ -10,35 +12,37 @@ from shapely.ops import unary_union
 from shapely import STRtree
 import shapely
 from common import *
-import table_ei as T
-out=sys.argv[1]; q0=PLACE['ei']; PLACE['eifar']=dict(q0,name='eiffelfar'); F=T.FAR; FX0,FX1,FY0,FY1=F['box']; WX0,WX1,WY0,WY1=T.WORLD; WL=T.WL; Lc=Loc(q0['lon'],q0['lat'],q0['up'])
+pl,out=sys.argv[1:3]; T=__import__('table_'+pl); q0=PLACE[pl]; FP=pl+'far'; PLACE[FP]=dict(q0,name=q0['name']+'far'); F=T.FAR; FX0,FX1,FY0,FY1=F['box']; WX0,WX1,WY0,WY1=T.WORLD; WL=T.WL; Lc=Loc(q0['lon'],q0['lat'],q0.get('up',0))
 Wb=box(WX0,WY0,WX1,WY1); Fb=box(FX0,FY0,FX1,FY1); polys=lambda g:[p for p in getattr(g,'geoms',[g]) if p.geom_type=='Polygon' and not p.is_empty]
 # ---- ground: the low points of the height model round each spot, smoothed
 gsx=F['every']; nx,ny=int((FX1-FX0)/gsx)+1,int((FY1-FY0)/gsx)+1; cs=25.0; W,H=int((FX1-FX0)/cs),int((FY1-FY0)/cs); X,Y=np.meshgrid(FX0+(np.arange(W)+.5)*cs,FY1-(np.arange(H)+.5)*cs)
-cop=np.load('cop.npy'); lon,lat=Lc.back(X,Y); dsm=nd.map_coordinates(cop,[(49-lat)*3600,(lon-2)*3600],order=1,mode='nearest')-33.5
+df,dn,dw_,dz=F['dem']; cop=np.load(df); lon,lat=Lc.back(X,Y); dsm=nd.map_coordinates(cop,[(dn-lat)*3600,(lon-dw_)*3600],order=1,mode='nearest')-dz
 low=nd.percentile_filter(dsm,12,size=11); dem=nd.gaussian_filter(low,3.0)
-water=unary_union([p.buffer(0) for x in load('eifar','water') if x['class'] in('river','canal') for p in polys(x['g']) if p.area>9000]).intersection(Fb); outw=[p.simplify(5) for p in polys(water.difference(Wb)) if p.area>9000]
+water=unary_union([p.buffer(0) for x in load(FP,'water') if x['class'] in('river','canal') for p in polys(x['g']) if p.area>9000]).intersection(Fb); outw=[p.simplify(5) for p in polys(water.difference(Wb)) if p.area>9000]
 im=Image.new('L',(W,H)); dr=ImageDraw.Draw(im); [dr.polygon([((x-FX0)/cs,(FY1-y)/cs) for x,y in p.exterior.coords],fill=1) for p in polys(water)]; wet=np.array(im)>0; dw=nd.distance_transform_edt(~wet)*cs
 dem=np.where(wet,WL+0.6,np.maximum(dem,WL+0.9)); dem=np.where(dw<60,np.minimum(dem,WL+0.6+dw*0.12),dem); dem=nd.gaussian_filter(dem,0.8)
 def gz(x,y): return float(dem[min(H-1,max(0,int((FY1-y)/cs))),min(W-1,max(0,int((x-FX0)/cs)))])
 # ---- buildings
 hi=lambda x:x['height'] or ((x['num_floors'] or 0)*3.35+2.6 if x['num_floors'] else 0); MAT=dict(glass=2,metal=2,steel=2,concrete=4,brick=3); G=[]; HH=[]; X_=[]; parts={}
-for x in load('eifar','building_part'):
+for x in load(FP,'building_part'):
     if x['building_id'] and not x.get('is_underground'): parts.setdefault(x['building_id'],[]).append(x)
-for x in load('eifar','building'):
+for x in load(FP,'building'):
     if x.get('is_underground'): continue
     for p in polys(x['g']):
         a=p.area; c=p.centroid
         if a<45 or not Fb.contains(c) or Wb.intersects(c): continue
         d=math.hypot(c.x,c.y)
         if d>5500 and a<110 and hi(x)<12: continue
-        if any(math.hypot(c.x-e[0],c.y-e[1])<e[2] for e in F['skip']): continue
+        if any(e.contains(c) if hasattr(e,'contains') else math.hypot(c.x-e[0],c.y-e[1])<e[2] for e in F['skip']): continue
         G.append(p.buffer(0)); HH.append(hi(x)); X_.append(x)
 C=np.array([g.centroid.coords[0] for g in G]); D=np.hypot(C[:,0],C[:,1]); A=np.array([g.area for g in G]); HH=np.array(HH); ci=((FY1-C[:,1])/cs).astype(int).clip(0,H-1); cj=((C[:,0]-FX0)/cs).astype(int).clip(0,W-1)
 # the ones the map gives no height: the middle of those round about, or what the height model sees
 known=HH>3; s=np.bincount(ci[known]//6*2000+cj[known]//6,HH[known].clip(0,40),minlength=2000*(H//6+2)); n=np.bincount(ci[known]//6*2000+cj[known]//6,minlength=2000*(H//6+2)); near=np.where(n>4,s/np.maximum(n,1),0)[ci//6*2000+cj//6]; seen=(dsm-dem)[ci,cj]*1.35; inn=F['town'](C[:,0],C[:,1])
-HH=np.where(known,HH,np.where(A<90,np.minimum(6,np.maximum(near*0.5,4)),np.where(near>0,np.minimum(near,np.maximum(seen*1.4,6)),np.clip(seen,5,30)))); print('buildings',len(G),'with a height of their own',int(known.sum()),'heights',np.percentile(HH,[10,50,90]).round(1))
+HH=np.where(known,HH,np.where(A<90,np.minimum(6,np.maximum(near*0.5,4)),np.where(near>0,np.minimum(near,np.maximum(seen*1.4,6)),np.clip(seen,5,30))))
+if 'height' in F: HH=np.where(known,HH,F['height'](A,C[:,0],C[:,1],seen))
+print('buildings',len(G),'with a height of their own',int(known.sum()),'heights',np.percentile(HH,[10,50,90]).round(1))
 def style(x,h,k,town,a):
+    if 'look' in F: return F['look'](x,h,k,a)
     m=MAT.get((x or {}).get('facade_material')); r=(k*7919)%100
     if h>46: return m or (2 if r<55 else 4)
     if a>2600 and h>18 and r<60: return m or (4 if r<35 else 1)
@@ -77,7 +81,7 @@ for w,d,E in L:
 print('far blocks',len(B),'of',len(L),'how far',np.percentile([d for d,_ in B],[5,25,50,75,95,100]).round(),'numbers',sum(len(e) for _,e in B))
 # ---- trees: those the town has listed along its streets, thinned with distance, and the woods and parks filled in
 rn=random.Random(5); Tr=[]; cell=set(); away=lambda x,y:max(WX0-x,x-WX1,WY0-y,y-WY1)
-for x in load('eifar','land'):
+for x in load(FP,'land'):
     if x['class']!='tree' or x['g'].geom_type!='Point': continue
     u,v=x['g'].x,x['g'].y; d=away(u,v)
     if d<0 or d>2600: continue
@@ -87,12 +91,12 @@ for x in load('eifar','land'):
     try: h=float(t.get('height') or 0)
     except ValueError: h=0
     Tr.append((d,round(u),round(v),round(h if 5<h<30 else rn.uniform(9,16))))
-listed=STRtree([Point(t[1],t[2]) for t in Tr]); woods=[p.buffer(0) for k in('land_use','land') for x in load('eifar',k) if x['class'] in('forest','wood','park','cemetery','garden','scrub','golf_course') for p in polys(x['g']) if p.area>1500]; dense={id(p) for p in []}
+listed=STRtree([Point(t[1],t[2]) for t in Tr]); woods=[p.buffer(0) for k in('land_use','land') for x in load(FP,k) if x['class'] in('forest','wood','park','cemetery','garden','scrub','golf_course') for p in polys(x['g']) if p.area>1500]; thin=[p.buffer(0) for k in('land_use','land') for x in load(FP,k) if x['class'] in F.get('sparse',()) for p in polys(x['g'])]; thin=unary_union(thin) if thin else None
 bt=STRtree(G)
 for p in woods:
     c=p.centroid; d0=max(0,away(c.x,c.y))
     if d0>8500 or p.area<(1500 if d0<1500 else 9000): continue
-    gp=11 if d0<900 else 16 if d0<2200 else 30 if d0<4500 else 60; x0,y0,x1,y1=p.intersection(Fb).bounds if p.intersects(Fb) else (0,0,0,0); shapely.prepare(p)
+    gp=11 if d0<900 else 16 if d0<2200 else 30 if d0<4500 else 60; gp=max(gp,38) if thin is not None and thin.contains(p.representative_point()) else gp; x0,y0,x1,y1=p.intersection(Fb).bounds if p.intersects(Fb) else (0,0,0,0); shapely.prepare(p)
     for u in np.arange(x0,x1,gp):
         for v in np.arange(y0,y1,gp):
             a,b=u+rn.uniform(-.5,.5)*gp,v+rn.uniform(-.5,.5)*gp; q=Point(a,b); d=away(a,b)
@@ -105,14 +109,16 @@ Tr.sort(key=lambda t:t[0]); print('far trees',len(Tr),np.histogram([t[0] for t i
 # ---- a picture of what lies on the ground: red asphalt, green paving, blue water, a little blue the woods
 pm=F['px']; IW,IH=int((FX1-FX0)/pm),int((FY1-FY0)/pm); SS=2; ch=[Image.new('L',(IW*SS,IH*SS)) for _ in range(3)]; Dw=[ImageDraw.Draw(c) for c in ch]; pt=lambda r:[((x-FX0)/pm*SS,(FY1-y)/pm*SS) for x,y,*_ in r]
 WD=dict(motorway=26,motorway_link=9,trunk=22,trunk_link=9,primary=17,secondary=14,tertiary=11,residential=9,unclassified=8,service=5,living_street=6)
-Dw[1].rectangle([0,0,IW*SS,IH*SS],fill=185)
-for x in load('eifar','land_use')+load('eifar','land'):
+Dw[1].rectangle([0,0,IW*SS,IH*SS],fill=0 if F.get('open') else 185)
+if F.get('open'):      # desert: paved only where people live, thick where they live close together; fields and gardens count as woods
+    bd=Image.new('L',(IW,IH)); db=ImageDraw.Draw(bd); [db.polygon([(a/SS,b/SS) for a,b in pt(g.exterior.coords)],fill=255) for g in G]; ch[1]=Image.fromarray((nd.gaussian_filter(np.asarray(bd).astype(np.float32),5)*2.4).clip(0,190).astype(np.uint8)).resize((IW*SS,IH*SS),Image.BILINEAR); Dw[1]=ImageDraw.Draw(ch[1])
+for x in load(FP,'land_use')+load(FP,'land'):
     if x['class'] in('park','cemetery','golf_course','grass','garden','recreation_ground','pitch','forest','wood','meadow','farmland','village_green','flowerbed','scrub','grassland','allotments') or x['subtype'] in('park','golf','forest','agriculture'):
         for p in polys(x['g']): Dw[1].polygon(pt(p.exterior.coords),fill=70 if x['class'] in('park','garden','cemetery') and p.area<90000 else 0)
 # woods: a quarter of the way up the blue (surfaces.js paints treetops there), with the clearings in them left out
-gr=sorted(((p,x['class']) for k in('land_use','land') for x in load('eifar',k) if x['class'] in('forest','wood','grass','meadow','pitch','recreation_ground','golf_course','grassland','track','parking','residential','sports_centre') for p in polys(x['g'])),key=lambda t:-t[0].area)
-for p,c in gr: Dw[2].polygon(pt(p.exterior.coords),fill=68 if c in('forest','wood') else 0)
-seg=[x for x in load('eifar','segment') if x['g'].geom_type=='LineString' and not any((f or {}).get('values') and 'is_tunnel' in f['values'] for f in (x['road_flags'] or []))]
+GREEN=('forest','wood')+tuple(F.get('open') or ()); gr=sorted(((p,x['class']) for k in('land_use','land') for x in load(FP,k) if x['class'] in GREEN+('grass','meadow','pitch','recreation_ground','golf_course','grassland','track','parking','residential','sports_centre') for p in polys(x['g'])),key=lambda t:-t[0].area)
+for p,c in gr: Dw[2].polygon(pt(p.exterior.coords),fill=68 if c in GREEN else 0)
+seg=[x for x in load(FP,'segment') if x['g'].geom_type=='LineString' and not any((f or {}).get('values') and 'is_tunnel' in f['values'] for f in (x['road_flags'] or []))]
 for x in seg:
     if x['subtype']=='rail': Dw[1].line(pt(x['g'].coords),fill=170,width=max(1,int(5/pm*SS))); continue
     w=WD.get(x['class'])

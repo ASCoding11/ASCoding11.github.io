@@ -79,13 +79,15 @@
       if (Math.abs(gy - y) < 0.45 && !W.blocked(nx, gy + 0.1, nz, TU.radius, 1.5)) { spot.x = nx; spot.z = nz; spot.y = gy; return; }
     }
   }
+  // the height to stand at: street level, or the deck of a pier with only the sea bed under it (a guard posted there used to start under water)
+  function street(x, z) { var h = W.terrainH(x, z); return W.ground(x, z, h < W.water ? W.water + 2.5 : h + 1.4).y; }
   AI.spawnGuard = function (type, spot, opts) {
     opts = opts || {};
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
     var ty = TYPES[type] || TYPES.sentry, df = RP.diff();
     var a = RP.Chars.spawn(ty.kind);
     RP.R.scene.add(a.root);
-    var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
+    var y = spot.y != null ? spot.y : street(spot.x, spot.z)   /* street level, not a roof above it */;
     clearSpot(spot, y); if (spot.y != null) y = spot.y;
     var g = {
       actor: a, team: 'guard', type: type, ty: ty, alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw || 0, headMult: 4.6,
@@ -108,7 +110,7 @@
     var a = opts.actor || RP.Chars.spawn(opts.kind || 'guest', opts);   // (a traffic driver getting out keeps their own actor)
     if (!a.root.parent) RP.R.scene.add(a.root);
     spot = { x: spot.x, z: spot.z, y: spot.y, yaw: spot.yaw };
-    var y = spot.y != null ? spot.y : W.ground(spot.x, spot.z, W.terrainH(spot.x, spot.z) + 1.4).y   /* street level, not a roof above it */;
+    var y = spot.y != null ? spot.y : street(spot.x, spot.z)   /* street level, not a roof above it */;
     clearSpot(spot, y); if (spot.y != null) y = spot.y;
     var c = { actor: a, team: 'civ', alive: true, radius: TU.radius, pos: new T.Vector3(spot.x, y, spot.z), yaw: spot.yaw == null ? Math.random() * 6.28 : spot.yaw, state: 'idle',
       home: { x: spot.x, z: spot.z }, wander: opts.wander == null ? 6 : opts.wander, wait: Math.random() * 6, path: null, pathI: 0, speed: 0, fear: 0, think: Math.random(), talk: opts.talk };
@@ -202,6 +204,8 @@
     if (side) { var sk = M.clamp(side, -1, 1) * e.speed * 0.9; mx += dz * sk; mz -= dx * sk; }
     var px = e.pos.x, pz = e.pos.z;
     W.move(e.pos, mx * dt, mz * dt, e.radius, 1.7);
+    // nobody walks off a quay into the sea, whatever the way they were given (one already in it can walk out)
+    if (W.ground(e.pos.x, e.pos.z, e.pos.y + 0.5, 0.5).y < W.water - 0.3 && W.ground(px, pz, e.pos.y + 0.5, 0.5).y >= W.water - 0.3) { e.pos.x = px; e.pos.z = pz; }
     // stuck: walking but hardly getting anywhere the way they mean to go (a waypoint they cannot reach, a parked car
     // or a tree in the way). Callers drop the walk after a few seconds rather than walk on the spot for good
     // Also counted over half-second windows: barely moved at all, which the step-by-step measure misses when someone
@@ -224,7 +228,8 @@
   // ------------------------------------------------------------------ civilians
   AI.stepCivs = function (dt) {
     var p = RP.G.player;
-    RP.G.civilians.forEach(function (c) {
+    RP.G.civilians.slice().forEach(function (c) {
+      if (c.brain) return c.brain(c, dt);   // (somebody in the story, tail.js)
       c.think -= dt;
       if (c.think <= 0) {
         c.think = 0.3;
@@ -284,7 +289,7 @@
     AI.frameGuards(dt);
     RP.G.civilians.forEach(function (c) {
       var a = c.actor; a.root.position.copy(c.rpos || c.pos); a.root.rotation.y = c.ryaw != null ? c.ryaw : c.yaw;
-      a.root.visible = RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
+      a.root.visible = !c.away && RP.R.camera.position.distanceTo(_cc.set(a.root.position.x, a.root.position.y + 1.5, a.root.position.z)) > 1.1;   // (a head right in front of the camera filled the screen)
       a.setIdle(c.state === 'cower' ? 'cower' : c.talk && c.state === 'idle' ? 'chat' : null);
       a.drive({ speed: c.speed, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: c.speed > 4 ? 1 : 0 });
       a.update(dt);
@@ -351,7 +356,7 @@
   };
   // n walkable spots round a place that neither you nor the camera can see, a way from each to the place itself
   function corner(s, n) {
-    var N = W.nav, p = RP.G.player.pos, cam = RP.R.camera.position, out = [], y0 = s.y != null ? s.y : W.ground(s.x, s.z, W.terrainH(s.x, s.z) + 1.4).y;
+    var N = W.nav, p = RP.G.player.pos, cam = RP.R.camera.position, out = [], y0 = s.y != null ? s.y : street(s.x, s.z);
     function seen(x, y, z) { return [1.7, 0.8].some(function (h) { return W.los(p.x, p.y + 1.6, p.z, x, y + h, z) || W.los(cam.x, cam.y, cam.z, x, y + h, z); }); }
     for (var r = 0; r <= 10.5 && out.length < n; r += 1.5) for (var k = 0; k < (r ? 9 : 1) && out.length < n; k++) {
       var a = k * 0.698 + r, x = s.x + Math.cos(a) * r, z = s.z + Math.sin(a) * r, c = W.navCell(x, z); if (c < 0 || !N.ok[c] || Math.abs(N.h[c] - y0) > 2.5) continue;

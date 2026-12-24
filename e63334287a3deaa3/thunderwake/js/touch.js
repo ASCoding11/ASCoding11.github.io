@@ -14,10 +14,10 @@
   } };
   function set(a, on, cls, word) { var b = B[a]; b.classList.toggle('hide', !on); b.classList.toggle('lit', cls === 1); b.classList.toggle('dim', cls === -1); if (word && b._w !== word) { b._w = word; b.textContent = TW.t(word); } }
   function frame() {
-    var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || G.cine || !G.running); if (!P) return; buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
+    var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || G.cine || !G.running || !!TW.Kit.choice); if (!P) return; buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
   }
   function buttons(P) {
     if (P.touch) { for (var k in B) set(k, !!P.touch[k], 0, P.touch[k] === true ? null : P.touch[k]); return; } // (a boat, a table and a chariot have their own few)
-    var c = P.can, h = P.hammer, home = P.home(), ham = P.armName === 'hammer', fl = P.flyer(), n = h ? h.n : 0; set('fire', c.strike, 0, 'Strike'); set('aim', c.throw && fl, !home ? 1 : 0, home ? 'Throw' : fl && fl.o.keep ? 'Call' : 'Throw'); set('jump', c.jump || P.ride && P.rideArms, 0, 'Jump'); set('dodge', c.dodge, 0, 'Dodge'); set('slam', c.slam && ham, home ? 0 : -1); set('bolt', c.bolt && ham, n >= 1 ? 1 : -1); set('whirl', c.whirl && ham || P.net && !ham, P.net && !ham ? 0 : n > .1 && home ? 0 : -1); set('belt', c.belt && P.belt >= 1 && P.beltT <= 0, 1); set('use', !!(TW.Use && TW.Use.near), 1, 'Use');
+    var c = P.can, h = P.hammer, home = P.home(), ham = P.armName === 'hammer', fl = P.flyer(), n = h ? h.n : 0; set('fire', c.strike, 0, 'Strike'); set('aim', c.throw && fl, !home ? 1 : 0, home ? 'Throw' : fl && fl.o.keep ? 'Call' : 'Throw'); set('jump', c.jump || P.ride && P.rideArms, 0, 'Jump'); set('dodge', c.dodge, 0, 'Dodge'); set('slam', c.slam && ham, home ? 0 : -1); set('bolt', c.bolt && ham, n >= 1 ? 1 : -1); set('whirl', c.whirl && ham || P.net && !ham, P.net && !ham ? 0 : n > .1 && home ? 0 : -1); set('belt', c.belt && P.belt >= 1 && P.beltT <= 0, 1); var fk = P.finF && !(TW.Use && TW.Use.near); set('use', !!(TW.Use && TW.Use.near || fk), 1, fk ? 'Finish' : 'Use');
   }
 })();

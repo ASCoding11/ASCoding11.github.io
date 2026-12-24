@@ -86,7 +86,7 @@ run({
         t.start('job-cases'); v = board(true); v.pos.set(40, v.pos.y, 150); kill(v); RP.G.mission.def.steps[RP.G.mission.step] && t.step(300); q.sea = [shown(), $('resTitle').innerText];
         // finished before you ever get in, or while it waits for you at the pier
         const dead = (id, water, step) => { t.start(id); t.step(30); if (step) { RP.G.mission.t0 = RP.G.time; RP.G.mission.step = step; const s = RP.G.mission.def.steps[step]; RP.G.player.pos.set(s.at.x, s.at.y + 0.5, s.at.z - 6); t.step(5); } RP.G.player.graceT = 1e9; const live = shown() === null && !RP.G.mission.losing; RP.Vehicles.list.filter(v => !!v.ty.water === water && !v.traffic).forEach(kill); t.step(200); return [live, shown(), $('resTitle').innerText.toLowerCase()].join(); };
-        q.before = [dead('job-sprint', false), dead('job-high', false), dead('job-launch', true), dead('job-cases', true, 1), dead('chase', true, 4)];
+        q.before = [dead('job-sprint', false), dead('job-high', false), dead('job-launch', true), dead('job-cases', true, 3), dead('chase', true, 4)];
         q.es = ['Car wrecked', 'Launch wrecked', 'Retry'].map(s => RP.t(s));
         RP._noDraw = false; return q;
       });
@@ -129,7 +129,7 @@ run({
       t.start('job-hold'); q.zero = RP.save.done['job-hold'].best; t.start('free'); t.step(120); RP.G.guards.forEach(g => g.takeDamage(999, {})); for (let i = 0; i < 20 && !RP.G.over; i++) t.step(30); q.free = [J.end(), RP.save.done.free]; q.villa = RP.save.done.villa; return q;
     });
     console.log('job-hold', JSON.stringify(r)); ok(/^0 waves heldNext wave in [12]$/.test(r.rest), 'hold: starts with a rest', r.rest); ok(r.early === 0 && r.waves.every(w => w[1]) && r.waves[3][0] > r.waves[0][0], 'hold: waves grow and never appear on top of you', r.waves); ok(r.held === 4 && r.saved['job-hold'].best === 4, 'hold: each wave held is saved at once', r.saved); ok(r.items === 3 && r.plates > 0 && r.plates <= 6, 'hold: supplies come, and do not pile up', [r.items, r.plates]);
-    ok(r.dead && r.end.title === 'Overrun' && /Waves held 4 Medal Bronze Best 4 waves/.test(r.end.rows) && r.end.next === 'Jobs', 'hold: ends when you fall, with what you held', r.end); ok(r.list[0] === 'missions' && /job/.test(r.list[1]) && !r.list[2] && /Best 4 waves · Bronze.*Silver 6 waves/i.test(r.list[3]) && /Bronze 1:35/i.test(r.list[4]) && r.names === 9, 'Jobs opens the list at the jobs, with medals', r.list);
+    ok(r.dead && r.end.title === 'Overrun' && /Waves held 4 Medal Bronze Best 4 waves/.test(r.end.rows) && r.end.next === 'Jobs', 'hold: ends when you fall, with what you held', r.end); ok(r.list[0] === 'missions' && /job/.test(r.list[1]) && !r.list[2] && /Best 4 waves · Bronze.*Silver 6 waves/i.test(r.list[3]) && /Bronze 1:35/i.test(r.list[4]) && r.names === 10, 'Jobs opens the list at the jobs, with medals', r.list);
     ok(r.zero === 4 && r.villa.best === 300 && r.villa.ghost, 'old results are kept', [r.zero, r.villa]); ok(r.free[0].title === 'Mission complete' && r.free[0].next === 'Jobs' && r.free[1].best > 0 && r.free[1].best < 1e9, 'clearing free roam is saved and leads to the jobs', r.free);
   },
   async look(b) {
@@ -148,6 +148,16 @@ run({
       [1, 2, 0].forEach((i, k) => { const c = m.cases[i]; q.legs.push([J.walk(c.x, c.z, c.y, () => c.got, 60 * 120, i ? null : [[-14, 18], [14, 18], [20, 26], [28, 30], [34, 32], [34, 42]]), !!c.got, [P.pos.x, P.pos.y, P.pos.z].map(Math.round)]); }); t.step(2); q.step = m.step;
       const v = RP.Vehicles.list.filter(v => v.ty.water).sort((a, b) => a.pos.distanceTo(P.pos) - b.pos.distanceTo(P.pos))[0]; J.walk(31, 52, 1.6, () => RP.Vehicles.near(P) === v, 60 * 30, [[34, 52]]); J.enter(); t.step(3); RP._noDraw = false; q.end = J.end(); q.rec = RP.save.done['job-cases']; return q;
     });
-    console.log('job-cases', JSON.stringify(r)); ok(r.legs.every(l => l[1]) && r.step === 1, 'cases: all three can be walked to', r); ok(r.end.screen === 'results' && r.end.title === 'Job done' && r.rec && r.rec.best > 30, 'cases: leaving on the launch ends it', r);
+    console.log('job-cases', JSON.stringify(r)); ok(r.legs.every(l => l[1]) && r.step === 3, 'cases: all three can be walked to', r); ok(r.end.screen === 'results' && r.end.title === 'Job done' && r.rec && r.rec.best > 30, 'cases: leaving on the launch ends it', r);
+    // each case is a checkpoint: a fall keeps the ones you have and the guards you beat, and the clock runs on
+    const k = await p.evaluate(() => {
+      const t = window.__RP__, G = RP.G, o = [], at = c => { G.player.pos.set(c.x, c.y, c.z); G.player.fallStart = c.y; }, fall = () => { G.player.godT = 0; G.player.graceT = 0; G.player.armour = 0; G.player.takeDamage(9999, {}); t.step(240); };
+      const say = () => { const m = G.mission; return { got: m.cases.map(c => c.got ? 1 : 0).join(''), seen: m.cases.map(c => c.o.visible ? 1 : 0).join(''), step: m.step, t: Math.round(G.time - m.t0), up: G.guards.filter(g => g.no != null && g.alive).length, sub: RP.HUD.obj.sub, alive: G.player.alive }; };
+      RP._noDraw = true; t.start('job-cases'); G.guards.slice(0, 2).forEach(g => g.takeDamage(9999, { from: G.player, dir: new THREE.Vector3(0, 0, 1), point: g.pos.clone(), bullet: true, weapon: RP.Weapons.DEFS.corsa })); t.step(60 * 20); at(G.mission.cases[0]); t.step(4); o.push(say());
+      t.step(60 * 5); fall(); const lost = G.time - G.mission.t0; o.btn = document.getElementById('resRetry').textContent; document.getElementById('resRetry').click(); t.step(4); o.push(Object.assign(say(), { lost: Math.round(lost) }));
+      at(G.mission.cases[2]); t.step(4); at(G.mission.cases[1]); t.step(4); o.push(say()); fall(); document.getElementById('resRetry').click(); t.step(4); o.push(say());
+      t.start('job-cases'); t.step(4); o.push(say()); return { o, btn: o.btn }; }), [a, a2, c, c2, f] = k.o;
+    console.log('cases again', JSON.stringify(k)); ok(a.got === '100' && a.step === 1 && a2.got === '100' && a2.seen === '011' && a2.step === 1 && a2.up === 4 && a2.alive && /^1 /.test(a2.sub) && /checkpoint/.test(k.btn), 'cases: a fall keeps the case you had', k);
+    ok(a2.t >= a2.lost && a2.lost >= a.t + 5, 'cases: and the clock runs on', [a, a2]); ok(c.step === 3 && c2.got === '111' && c2.seen === '000' && c2.step === 3 && c2.alive, 'cases: all three kept on the way out', [c, c2]); ok(f.got === '000' && f.seen === '111' && f.step === 0 && f.t < 2, 'cases: a fresh start is fresh', f);
   }
 });

@@ -71,7 +71,7 @@
   // ---------------------------------------------------------------- controls
   const I = IW.input;
   const HANDS = ['thrUp', 'thrDown', 'fire', 'rocket', 'bomb'], handAim = new V3();
-  let mouseStick = { x: 0, y: 0 }, landHold = 0, waiting = false;      // (waiting: Land is being held until the enemies are gone)
+  let mouseStick = { x: 0, y: 0 }, landHold = 0, waiting = false, easing = false;      // (waiting: Land is being held until the enemies are gone)
   function controls(dt) {
     const S = IW.S, k = (a) => I.held(a) ? 1 : 0;
     /* P.hold (a direction, with P.holdY the height to keep): an opening film is playing, and the aircraft flies itself
@@ -88,7 +88,7 @@
     if (I.pressed('gear')) {
       // a weight-on-wheels interlock: the gear will not come up on (or just above) a deck or the ground
       if (P.gearWant > 0.5 && P.low()) IW.hud.toast('Climb first: the gear stays down near the ground');
-      else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; if (P.gearWant) { P.tookOff = false; if (P.flapsWant < 0.5) P.flapsWant = 0.5; } else { P.launched = false; P.flapsIn = P.flapsWant > 0; } IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : 'Gear up'); }
+      else { P.gearWant = P.gearWant > 0.5 ? 0 : 1; if (P.gearWant) { P.tookOff = false; if (P.flapsWant < 0.5) P.flapsWant = 0.5; } else { P.launched = false; P.flapsIn = P.flapsWant > 0; } IW.audio.clunk(); IW.hud.toast(P.gearWant ? 'Gear down' : P.flapsIn ? 'Gear up: the flaps follow' : 'Gear up'); }
     }
     if (I.pressed('flaps')) { const first = P.tookOff && !P.grounded; if (first) P.tookOff = false; P.flapsIn = false; P.flapsWant = P.flapsWant > (first ? 0.2 : 0.6) ? 0 : P.flapsWant > 0.2 ? 1 : 0.5; IW.hud.toast(P.flapsWant ? IW.t('Flaps {n}%', { n: Math.round(P.flapsWant * 100) }) : 'Flaps up'); }
     let roll = (k('rollR') - k('rollL')) + (k('rollR2') - k('rollL2')), pitch = k('pitchUp') - k('pitchDown'), yaw = k('yawR') - k('yawL');
@@ -106,8 +106,8 @@
     const out = { pitch: 0, roll: 0, yaw: IW.clamp(yaw, -1, 1) };
     if (mode === 'stick') {
       out.pitch = IW.clamp(st.y + pitch, -1, 1); out.roll = IW.clamp(st.x + roll, -1, 1);
-      // let go of the stick and the wings level themselves
-      if (!st.active && !manual) { out.roll = IW.clamp(-bankAngle() * 1.6, -0.6, 0.6); }
+      // let go of the stick, or hold the thumb still at its middle, and the wings level themselves; with nobody pulling she comes out of a dive by herself too
+      if (!manual && !st.x && !st.y) { out.roll = IW.clamp(-bankAngle() * 1.6, -0.6, 0.6); if (!P.grounded && !P.finalDeck() && (easing = mustPull(easing ? 60 : 30)) && Math.abs(bankAngle()) < 1.2) out.pitch = 1; } else easing = false;
       out.pitch = aoaLimit(out.pitch);
     } else if (mode === 'aim' && steer(manual, roll, pitch, dt)) {
       Object.assign(out, instructor(IW.camera.aim, out.yaw));
@@ -570,5 +570,6 @@
     if (IW.touch && innerHeight > innerWidth) cam.rotateX(-7 * deg);      // a phone held upright: look a little lower, so the aircraft flies above the panels and the controls
     const wantFov = T.cam.fov + T.cam.fovBoost * IW.clamp((P.speed - 100) / 100, 0, 1);
     if (Math.abs(cam.fov - wantFov) > 0.05) { cam.fov = IW.damp(cam.fov, wantFov, 2, dt); cam.updateProjectionMatrix(); }
+    cam.updateMatrixWorld();      // the marks of the HUD are worked out from this before the picture is drawn: without it they were those of the picture before
   };
 })();

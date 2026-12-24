@@ -279,10 +279,16 @@ def beard(B, o):
         wd = np.interp(t, [0, .4, 1, 1.3], [.050, .043, .014, .004]) * k * o.get('wide', 1); dp = np.interp(t, [0, .5, 1, 1.3], [.032, .026, .009, .003]) * k; e = (np.sqrt((q.x / wd) ** 2 + ((q.z - czz + .010 * k - .012 * k * t) / dp) ** 2) - 1) * dp * .8 - .0050 * st; e = np.maximum(np.maximum(e, cyy - L * 1.05 - q.y + .010 * strands(q.p, 9, 60 / k)), q.y - cyy - .012 * k); d = smin(d, e, .014 * k)
     c = hexc(DYE[o['col']]); return Garment(B, G, d, o.get('tris', 1300), 'beard', lambda B, v: norig(np.eye(67)[np.full(len(v), B.ix['Head'])], B, ('Head',)), hairpaint(c, lambda p: strands(p, 7, 210 / k), 7), (0, .22, 0, 0), None, 1.)
 def hair(B, o):
-    """style: knot (tied up on the crown, shaved low), tail (tied at the neck), loose (to the collar), weed (wet, hanging)"""
+    """style: knot (tied up on the crown, shaved low), swept (combed back in heavy locks to a tie at the nape: the braid from there on is js/braid.js, and swings), tail (tied at the neck), loose (to the collar), weed (wet, hanging)"""
     F = face(B); k = B.k; hd = F['hd']; st = o['style']; c0 = np.array([0, F['ey'] + .030 * k, hd[2] - .006 * k]); lo = -.30 if st in ('loose', 'weed') else -.13; G = Grid(B, (-.15 * k, F['ey'] + lo * k, hd[2] - .19 * k), (.15 * k, F['ey'] + .24 * k, F['nz'] + .02 * k), .0046 * k); q = G.q; r = q.p - c0; el = np.arctan2(r[:, 1], np.hypot(r[:, 0], r[:, 2])); az = np.abs(np.arctan2(r[:, 0], r[:, 2])); line = np.interp(az, [0, .35, .7, 1.0, 1.25, 1.5, 1.75, 2.1, 3.15], o.get('line', [.70, .68, .58, .34, .16, .05, -.12, -.42, -.70])) + .03 * noise3(q.p * 34, 2); m = S01(-.02, .30, el - line)
-    kn = np.array([0, F['ey'] + .118 * k, hd[2] - .092 * k]) if st == 'knot' else np.array([0, F['ey'] - .03 * k, hd[2] - .096 * k]); tied = st in ('knot', 'tail'); ax = kn - c0 if tied else None
+    kn = np.array([0, F['ey'] + .118 * k, hd[2] - .092 * k]) if st == 'knot' else np.array([0, F['ey'] - .03 * k, hd[2] - .096 * k]); tied = st in ('knot', 'tail', 'swept'); ax = kn - c0 if tied else None
+    if st == 'swept': kn = np.array([0, F['ey'] - .074 * k, hd[2] - .083 * k]); ax = kn - c0
     ss = strands(q.p, 11, 150 / k, kn if tied else None, ax); th = o.get('thick', .012) * k * m + .0034 * ss * m; d = np.where(m > .02, G.soft(q.d, .004) - th + .004 * (1 - m), .02); d = np.where(q.grp('skull') < .4, .03, d)
+    if st == 'swept':        # locks: broad ridges that all run to the tie, higher over the crown, thin at the temples; a few have come loose over the ears
+        lk = strands(q.p, 31, 34 / k, kn, ax); l2 = strands(q.p, 37, 80 / k, kn, ax); top = S01(-.05, .10, r[:, 1] / k) * S01(-.35, .5, el); near = np.linalg.norm(q.p - kn, axis=1) / k; dome = S01(.02, .10, near)
+        d = np.where(m > .02, G.soft(q.d, .004) - (o.get('thick', .012) * (.55 + .65 * top) * dome * k + .0075 * lk * dome * k + .0040 * l2 * k + .0026 * ss) * m + .004 * (1 - m), .02); d = np.where(q.grp('skull') < .4, .03, d); e = np.sqrt((q.x / (.024 * k)) ** 2 + ((q.y - kn[1]) / (.021 * k)) ** 2 + ((q.z - kn[2] + .004 * k) / (.024 * k)) ** 2) - 1; d = smin(d, e * .022 * k - .002 * ss, .012 * k)
+        for sx, y0_, dl, ph in ((1, .006, .098, 0.), (-1, .010, .074, 1.4), (1, -.012, .070, 2.3)):
+            t = np.clip((F['ey'] + (y0_ + .035) * k - q.y) / (dl * k), 0, 1); cx = sx * (.0755 + .010 * np.sin(t * 2.6)) * k; cz = hd[2] + (.030 + .010 * np.sin(t * 5 + ph) - .006 * ph) * k; e = np.hypot((q.x - cx) * 1.25, q.z - cz) - (.0075 * (1 - t) ** .6 + .0012) * k - .0012 * ss; e = np.maximum(e, np.abs(q.y - (F['ey'] + (y0_ + .035 - dl * .5) * k)) - dl * .5 * k); d = smin(d, e, .007 * k)
     if st == 'knot': e = np.sqrt((q.x / 1.0) ** 2 + ((q.y - kn[1]) * 1.05) ** 2 + (q.z - kn[2]) ** 2); tw = np.arctan2(q.y - kn[1], q.x); d = smin(d, e - .029 * k - .0035 * np.sin(tw * 2 + e * 200) * k - .002 * ss, .008 * k); tie = np.maximum(np.abs(((q.p - kn) @ unit(kn - c0)) + .030 * k) - .006 * k, e - .044 * k); d = np.minimum(d, np.maximum(tie, e - .05 * k))
     if st == 'tail':
         t = np.clip((kn[1] - q.y) / (.20 * k), -.2, 1.2); e = np.hypot(q.x, q.z - kn[2] + .02 * k * np.sin(t * 2)) - (.021 - .010 * np.clip(t, 0, 1)) * k - .003 * np.abs(np.sin(q.y * 95 / k)); G2 = e; d = smin(d, np.maximum(np.maximum(e, q.y - kn[1] - .01), kn[1] - .10 * k - q.y), .012 * k)
@@ -290,7 +296,11 @@ def hair(B, o):
         y0 = F['ey'] - .01 * k; ln = o.get('len', .17) * k; t = (y0 - q.y) / ln; R = np.hypot(q.x / 1.02, (q.z - hd[2] + .020 * k) / 1.12); lk = .006 * np.sin(np.arctan2(q.x, q.z) * (13 if st == 'weed' else 9) + 3 * noise3(q.p * 9, 4)); sh = np.abs(R - (.081 + .020 * np.clip(t, 0, 1)) * k + lk * (1 + t)) - (.013 - .006 * np.clip(t, 0, 1)) * k - .003 * ss; e = np.maximum(np.maximum(sh, t * ln - ln * (.82 + .25 * noise3(np.column_stack([q.x * 38, q.z * 38, q.z * 0]), 6)) ), -t * ln - .05 * k); e = np.maximum(e, (1.36 - az) * .06 * k); d = smin(d, e, .016 * k)
     c = hexc(DYE[o['col']]); sp = lambda p: strands(p, 11, 200 / k, kn if tied else None, ax)
     hw = lambda B, v: (lambda a: np.eye(67)[B.ix['Head']] * (1 - a) + norig(skinw(B, v, 60), B, ('spine_03', 'neck', 'Head')) * a)(S01(F['cy'] + .02 * k, F['cy'] - .05 * k, v[:, 1])[:, None])
-    return Garment(B, G, d, o.get('tris', 1500), 'hair', hw, hairpaint(c, sp, 11), (0, .22, 0, 0))
+    pt = hairpaint(c, sp, 11)
+    if st == 'swept':
+        p0 = pt
+        def pt(p, n): C, h, g = p0(p, n); a = strands(p, 31, 34 / k, kn, ax); b = strands(p, 37, 80 / k, kn, ax); u = S01(.12, .02, np.linalg.norm(p - kn, axis=1) / k); return C * np.clip(1 + .38 * a + .26 * b - .25 * u, .38, 1.6)[:, None] + np.clip(a + b, 0, 1)[:, None] * np.array([.05, .028, .008]), h * 1.2 + b * .8, g
+    return Garment(B, G, d, o.get('tris', 1500), 'hair', hw, pt, (0, .22, 0, 0))
 
 # ================================================================== put together
 def raster(uv, t, W, H, cb, pad=1.2):

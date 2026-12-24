@@ -11,7 +11,7 @@ def height(x, z):
     # mountains behind and across the water, ice in front
     r = 1 - np.abs(ns(x, z, 170, 9, 5)); m = np.maximum(sstep(-70, -330, z), sstep(150, 420, np.abs(x)) * sstep(420, 120, z)); h = np.maximum(h, -9 + m * (190 * r ** 3 + 40 * ns(x, z, 70, 10) + 16)); fl = ns(x, z, 26, 12, 3) + .5 * ns(x, z, 9, 13, 2); ice = sstep(186, 214, z) * sstep(260, 170, np.abs(x)); return np.where((ice > .2) & (fl > -.34 + .5 * (1 - ice)) & (h < .2), .32 + .1 * fl, h)
 def cover(x, z, h, ny):
-    d, _ = seg(x, z, [(7, -20), (13, -12), (8, 4), (6, 24), (4, 44), (0, 62), (-4, 84), (-7, 102), (-5, 122), (0, 146)]); y = np.hypot((x - 9) / 1.7, z - 8); mud = np.maximum.reduce([sstep(4.5, 1.6, d + 2.5 * ns(x, z, 6, 4)), sstep(17, 7, y + 5 * ns(x, z, 8, 6)), sstep(27, 20, np.hypot(x + 7, z - 102) + 4 * ns(x, z, 7, 7))]); hb = sstep(38, 46, z) * (1 - sstep(74, 84, z)) * sstep(10, 15, x)
+    d, _ = seg(x, z, [(7, -20), (13, -12), (8, 4), (6, 24), (4, 44), (0, 62), (-4, 84), (-7, 102), (-5, 122), (0, 146)]); y = np.hypot((x - 9) / 1.7, z - 8); mud = np.maximum.reduce([sstep(3.6, 1.2, d + 2.8 * ns(x, z, 6, 4)), sstep(9, 4, np.hypot(x - 8, z - 5) + 5 * ns(x, z, 6, 6)), sstep(5.5, 2.5, rect(x, z, 13, 4, 17, 32) + 3 * ns(x, z, 5, 9)), sstep(3.5, 1.5, rect(x, z, -13, 8, 8, 11) + 2.5 * ns(x, z, 4, 10)), sstep(27, 20, np.hypot(x + 7, z - 102) + 4 * ns(x, z, 7, 7))]); hb = sstep(38, 46, z) * (1 - sstep(74, 84, z)) * sstep(10, 15, x)
     return mud * .85, np.maximum(sstep(2.6, 1.2, h + .8 * ns(x, z, 6, 5)) * (z < 180), hb * sstep(3.4, 2.2, h)), ((z > 180) & (h > .1)) * 1.
 L = Land('ch1', (-66, -56, 78, 160), height, cover, far=1100, farcell=22., grass=(.72, .80, .74))
 
@@ -62,6 +62,16 @@ for z in (-4, -3.7): L.inst('cask', 12.4, z, z, .95, L.H(12.4, z) + .74) if z ==
 L.stand(cart(), -4, 8, 1.1, .7, 1.1, 1, mat='wood'); L.stand(woodpile(2.4), 14.6, -14, 0, 1.25, .3, .95, mat='wood'); L.stand(rack(4.5, 2.2), -11, 38, .4, 2.3, .7, 2, mat='wood', nocol=1); L.stand(rack(4.5, 2.2, seed=4), 9, 38, -.3, 2.3, .7, 2, mat='wood', nocol=1)
 L.stand(post(5, .24), 8, -9, 0, .26, .26, 5, mat='wood'); L.stand(post(5, .24), 2.2, -9, 0, .26, .26, 5, mat='wood'); L.stand(runestone(2.8), -9, 1, .6, .7, .25, 2.7)
 for x, z in ((3.6, -10.5), (-5.6, -10.5), (10.5, 1.5), (-1, 14), (2, 20.2), (5, 30), (-4, 47), (6.5, 47)): L.torch(x, z)
+# the feast came out of doors: long tables on the grass, some already over; hay for the guests' horses; what a farm keeps against its walls
+FT = join([table(3.4, .74, .84)] + [platter().at(x, .75, z) for x, z in ((-1.3, .1), (.2, -.12), (1.2, .1))] + [ham().at(-1.3, .82, .1, 1, 1.5), loaf().at(.2, .80, -.12), cheese().at(1.2, .77, .1)] + [cup().at(x, .75, z) for x, z in ((-.8, -.28), (-.4, .3), (.7, .26), (1.5, -.24))])
+L.proto('ftable', FT, 1.7, .42, .84, frail='wood'); L.proto('stack', stack(), .95, .95, 1.8, mat='wood'); L.proto('tub', tub(), .4, .4, .4, frail='wood'); L.proto('basket', basket(.26, .32), .25, .25, .32, frail='wood')
+for x, z, a in ((-4.6, 1.2, .25), (-5.6, 5.0, -.1), (17.4, -7.5, 1.3)): L.inst('ftable', x, z, a); c_, s_ = math.cos(a), math.sin(a); [L.inst('bench', x + s_ * q * .85, z + c_ * q * .85, a, 1.15) for q in (-1, 1)]
+L.stand(table(3.0, .74, .84).rot(rotX(1.45)).at(0, .42, 0), -1.4, 17.2, .7, 1.5, .5, .8, mat='wood', kind='table')
+for x, z, k in ((-22.5, 3.5, 1.1), (-23.5, 6.2, .9), (-20.6, 21.5, 1.05), (-19.5, 38, 1.), (29.5, -9, 1.1)): L.inst('stack', x, z, x, k)
+for i, (x, z) in enumerate(((-12.6, 7.6), (-12.4, 12.6), (-11.0, 28.2), (17.8, 7.2), (-9.4, 5.6))): L.inst('tub', x, z, i, 1)
+for i, (x, z) in enumerate(((-12.2, 13.5), (-3.2, 3.6), (-6.4, 38.6), (10.6, 40.2), (17.6, 20.8))): L.inst('basket', x, z, i, 1)
+L.put(wheel(.55).rot(rotX(-.28)), -13.1, 6.0, 1.35, L.H(-13.1, 6.0) + .53); L.stand(cart(), 10.5, 25.5, 2.5, .7, 1.1, 1, mat='wood'); L.stand(woodpile(2.4), -12.7, 9.2, 1.35, .3, 1.25, .9, mat='wood'); L.put(netdrape(3.2, 1.4), -13, 41.5, .9); L.put(netdrape(3., 1.4, seed=5), 13.2, 41, -.6)
+L.fencing([(-10.5, -4), (-14, -5.5), (-20, -5), (-21, -.5)], seed=6); L.fencing([(-21, 15.4), (-20.5, 24)], seed=7); L.fencing([(-9.6, 25.5), (-9.4, 34.5)], seed=8)
 L.fencing([(-26, -8), (-27, 6), (-25, 20)]); L.fencing([(31, -8), (33, 4)], seed=3)
 
 # ---------------------------------------------------------------- the harbour: a jetty, a chain on iron posts, two of our ships, and one that is not

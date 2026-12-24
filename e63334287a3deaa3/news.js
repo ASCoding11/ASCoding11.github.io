@@ -117,6 +117,36 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-23', version: '2.185', title: 'Explore: ivy on Princeton\'s walls', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to Princeton', href: '/explore/princeton/'}, items: [
+      'Nassau Hall, East Pyne and four more Princeton buildings now wear the ivy they have in real life.',
+      'Visit East Pyne in autumn: its ivy turns bright red. Switch the season and the leaves change with it.',
+      'East Pyne\'s west archway is open now, so you can walk through to the courtyard.']},
+    {date: '2026-12-23', version: '2.184', title: 'Explore: walk into the Colosseum', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the Colosseum', href: '/explore/colosseum/'}, items: [
+      'Come in through one of the 80 gates and stand on the arena floor, where the gladiators stood.',
+      'Take the steel stair down into the tunnels where lions and scenery waited for their turn.',
+      'Ride the lift to the top terrace, 113 feet up, and look down on all of it.',
+      'Outside, walk under the arches of Constantine and Titus and down the old road to the Forum.',
+      'Stay until dark, when every arch lights up. 24 sights, each with its story, and a tour that flies you to all of them.']},
+    {date: '2026-12-23', version: '2.183', title: 'Explore: step inside the Taj Mahal', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the Taj Mahal', href: '/explore/taj-mahal/'}, items: [
+      'See the Taj Mahal the way it was meant to be seen: framed in the dark doorway of the Great Gate.',
+      'Climb to the marble platform and go inside, past the screen of carved marble to the two stone chests in the middle.',
+      'Find the 569 prayer mats set into the floor of the mosque, and its twin on the other side.',
+      'Cross the river to the Moonlight Garden and watch the tomb change color from dawn to dusk.',
+      '20 sights, each with its story, and a tour that flies you to all of them.']},
+    {date: '2026-12-23', version: '2.182.1', title: 'Home page: the trailer waits for you', kind: 'fix',
+     tags: ['Home page'], items: [
+      'The trailer no longer plays by itself when you open the home page.',
+      'Find it near the bottom, under Games, and press it to watch with sound.']},
+    {date: '2026-12-23', version: '2.182', title: 'Explore: walk into the Great Pyramid', kind: 'feature',
+     tags: ['Explore'], link: {text: 'Go to the pyramids', href: '/explore/giza/'}, items: [
+      'Walk the plateau of Giza, with nine pyramids laid block by block and more than 600 tombs in their rows.',
+      'Go inside the Great Pyramid: squeeze up the low passage, climb the Grand Gallery and stand in the King’s Chamber.',
+      'Stand between the paws of the Sphinx and read what a prince’s dream had carved there.',
+      'Come back after dark, when floodlights come on over the stones and Cairo lights up on the horizon.',
+      'Trees in every place look better too: leaves no longer tear as you walk past.']},
     {date: '2026-12-23', version: '2.181', title: 'Explore: climb the Eiffel Tower, girder by girder', kind: 'feature',
      tags: ['Explore'], link: {text: 'Climb the tower', href: '/explore/eiffel-tower/'}, items: [
       'Take the stairs up the south leg on foot, or ride the lift to all three floors and look down through the glass one.',
