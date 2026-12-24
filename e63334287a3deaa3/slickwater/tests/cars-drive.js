@@ -4,7 +4,7 @@
 //   corners: the way the car is going against the middle of the view, in degrees (how much of the corner is out of sight) · near: how close the camera was pushed in behind the car
 //   held: seconds stood still behind somebody · hits: harder than 1.6 m/s · kerbs: wheels up or down a kerb, how hard it is felt (roll and shake) and what it costs in speed
 const E = process.env, kind = E.KIND || 'saloon', pad = !!E.PAD, leg = E.LEG || 'blocks', min = +(E.MIN || 3);
-const LEGS = { down: [[-560, -870], [-560, 5380]], up: [[-560, 5380], [1830, 900], [-560, -870]], fdr: [[1891, -560, 0.1], [2088, -2167]], blocks: [[-560, -870], [-300, -560], [-620, -200], [-200, 60], [-600, 420], [-300, 900], [-700, 1300], [-200, 1700]], village: [[-560, 2300], [-700, 2700], [-300, 3000], [-800, 3500], [-200, 3900], [-500, 4500], [-300, 5200]] };
+const LEGS = { down: [[-560, -870], [-560, 5380]], up: [[-560, 5380], [1830, 900], [-560, -870]], fdr: [[1862, -240, 0.1], [1904, -690]], blocks: [[-560, -870], [-300, -560], [-620, -200], [-200, 60], [-600, 420], [-300, 900], [-700, 1300], [-200, 1700]], village: [[-560, 2300], [-700, 2700], [-300, 3000], [-800, 3500], [-200, 3900], [-500, 4500], [-300, 5200]] };
 await ev(async ([kind, pad, legs]) => {
   const G = RP.G, R = __RP__, M = RP.M; let gp = null;
   if (pad) { gp = { id: 'test', index: 0, connected: true, mapping: 'standard', axes: [0, 0, 0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; navigator.getGamepads = () => [gp]; }

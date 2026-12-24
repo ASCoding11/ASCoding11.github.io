@@ -85,6 +85,8 @@ Still missing, worst first:
   through them because it runs on rails. `Q=low node tests/play.js tests/cars-lanes.js` lists every one: the UN (z 39 to 221), Sutton Place (-731 to -871), E 63 St (-1437 to -1536),
   E 66 to 71 St (-1671 to -2074), and small streets (Fletcher, Shinbone, Trinity Pl, E 17, W 79). The ground under them is still `kind` 0 (road), so the tile worker can tell: over road, a wall
   should start 5.5 m up, with a ceiling and a few columns.
+- **A riverside walk lies on the FDR's northbound lanes** between z -50 and -155 (x 1849 to 1853): paving, benches, planters and two 50 m fences, on top of a road the map and the traffic use. The
+  list above leaves it out, because it counts buildings only.
 - HUD: height above the ground in the helicopter; no street turn card on the river or in the air.
 - Map: icons for `RP.Boats.AT` and `RP.Helis.AT`.
 - Police: something to do about a helicopter.
