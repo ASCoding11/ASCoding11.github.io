@@ -82,3 +82,18 @@ there are other people's and are not copied. The name on the hotel is invented.
 No open street photo of these houses was found, so nothing here was compared with a picture. Outlines and heights are the City's; what the fronts are like was read in descriptions (no text or picture copied): Wikipedia (Millennium Times Square, 125 West 55th Street, Calvary Baptist Church, Thompson Central Park), the City's list of privately owned public spaces at apops.mas.org (114 W 47th, 119 W 56th, 135 W 52nd, 1700 Broadway, 1325 Sixth, 1752 Broadway), Commercial Observer (Tower 45, 135 W 50th), Daytonian in Manhattan (Buckingham Hotel), architects' and owners' own pages (FXCollaborative, CetraRuddy, Perkins Eastman, Kamber), and search summaries of New York YIMBY, CityRealty and The City Review.
 
 Guessed, because no description said: the walls of 119 and 145 W 57th, 119 W 56th, 133 W 44th, 116 Central Park South and 1700 Broadway; colours of 135 W 45th and 145 W 47th; heights of the steps of 125 W 57th and 106 W 56th; where in the front of 120 W 45th the open hall is, and its gate (it may have gone since 2016). Left out: the passage under 135 W 52nd.
+
+## The Garment District and the south side of Bryant Park (`garment.js`), Hearst Tower, Carnegie Hall
+
+Outlines, heights and lots: the City of New York's building footprints and lot records, and its 2017 laser scan. No photo: Panoramax has none here, so nothing below was compared with one.
+
+| House | What the description says | What is a guess |
+|---|---|---|
+| 7 Bryant Park | Two cones cut out of the corner, steel along the floors, round steel canopy of 46 feet ([Vitro](https://projects.vitroglazings.com/7-bryant-park?lang=en), [AISC](https://www.aisc.org/globalassets/modern-steel/archives/2015/10/park.pdf)); shape of the cones and the canopy's place: the laser scan | width of the panes on the curve |
+| World's Tower, 110 W 40th | White Gothic terracotta and windows on all four sides, gold bronze windows, sea creatures under the canopy ([Daytonian in Manhattan](https://daytoninmanhattan.blogspot.com/2012/09/the-1913-worlds-tower-building-no-110-w.html)) | the rhythm of the windows, the arches and the pinnacles at the top |
+| 452 Fifth Avenue, the tower | Green glass to 40th Street, bronze to Fifth, no bars outside ([Wikipedia](https://en.wikipedia.org/wiki/452_Fifth_Avenue)) | green on the south and west sides; the strip beside the Knox Building stands further back than the outline says; the granite staircase shape of the old shop at its foot is left out |
+| 16 W 40th | Posts and beams of polished concrete with marble chips ([Wikipedia](https://en.wikipedia.org/wiki/The_Bryant)) | width of the bays |
+| 1375 Broadway | Four floors of stone, upright piers, patterned brick under the windows, even steps ([Skyscraper Museum](https://old.skyscraper.org/EXHIBITIONS/URBAN_FABRIC/wall02.php); that its page means this house is our reading) | colours |
+| 1400 and 1410 Broadway, 1411 and 1430 Broadway, 25 W 39th, 1 W 37th | only year, use and height | the walls and their colours |
+
+Hearst Tower (8 m too high before) and Carnegie Hall's roofs were set to the laser scan.
