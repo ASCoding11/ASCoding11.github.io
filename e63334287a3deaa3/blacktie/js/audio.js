@@ -358,7 +358,8 @@
   }
 
   // ------------------------------------------------------------------ once a frame while playing
-  A.frame = function (dt, p, cam) {
+  // (me: the player seen in a film, js/cine.js, whose feet are heard; p is then only where the ear is)
+  A.frame = function (dt, p, cam, me) {
     if (!A.ok || held) return;
     frameNo++;
     var Q = ctx.listener, t = ctx.currentTime, k, f, hurt;
@@ -368,7 +369,7 @@
     if (Q.positionX) { put(Q, L.x, L.y, L.z); Q.forwardX.value = F.x; Q.forwardY.value = F.y; Q.forwardZ.value = F.z; Q.upX.value = _u.x; Q.upY.value = _u.y; Q.upZ.value = _u.z; }
     else { Q.setPosition(L.x, L.y, L.z); Q.setOrientation(F.x, F.y, F.z, _u.x, _u.y, _u.z); }
     if ((scan -= dt) < 0) { scan = 0.4; feel(p); look(p); }
-    people(dt, p); traffic(dt, p); around(dt, p);
+    people(dt, p); if (me) feet(me, 0.8); traffic(dt, p); around(dt, p);
     // deafened by a blast it comes back slowly; badly hurt, the world goes dull
     k = t < earsAt ? 0 : ears; if (k) ears = Math.max(0, ears - dt / earsT); hurt = p.alive ? M.clamp((28 - p.hp) / 28, 0, 1) : 0.8;
     f = Math.min(20000 * Math.pow(0.035, Math.pow(k, 0.7)), 20000 * Math.pow(0.16, hurt)); if (Math.abs(f - A.earsF) > 40 || A.earsF == null) { A.earsF = f; bus.ears.frequency.setTargetAtTime(f, t, 0.08); }

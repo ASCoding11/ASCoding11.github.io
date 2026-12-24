@@ -23,10 +23,10 @@
   var Q = RP.QUALITY = {
     // pr: pixel-ratio cap · shadow: the size of the sun's sharp shadow map close to the player · sun: the two sheets of
     // the town's own shadows (sunmap.js; dots a side, metres to a dot) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
-    // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
-    low:    { pr: 0.85, shadow: 0,    sun: [2048, 0.125, 1024, 1],   post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
-    medium: { pr: 1.25, shadow: 1024, sun: [2048, 0.125, 2048, 0.5], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
-    high:   { pr: 1.5,  shadow: 2048, sun: [3072, 0.125, 2048, 0.5], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
+    // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · full: how many of them at once in full (0: all) · fol: foliage density · decals · particles · aniso: texture sharpness
+    low:    { pr: 0.85, shadow: 0,    sun: [2048, 0.125, 1024, 1],   post: false, msaa: 0, ao: 0, sea: 0, far: 420, lod: [5, 13], full: 2,  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
+    medium: { pr: 1.25, shadow: 1024, sun: [2048, 0.125, 2048, 0.5], post: true,  msaa: 2, ao: 9, sea: 1, far: 650, lod: [10, 28], full: 5, fol: 1,    decals: 90,  particles: 0.8, aniso: 8 },
+    high:   { pr: 1.5,  shadow: 2048, sun: [3072, 0.125, 2048, 0.5], post: true,  msaa: 4, ao: 15, sea: 2, far: 900, lod: [14, 40], full: 0, fol: 1.0,  decals: 160, particles: 1, aniso: 16 }
   };
 
   var R = RP.R = { q: null, qname: null, sunDir: new T.Vector3(0.4, 0.6, 0.6).normalize(), atmos: null, frame: 0, stats: { calls: 0, tris: 0 },
@@ -225,7 +225,8 @@
 
   // the sun's shadow camera follows a point, snapped to shadow texels in light space so edges don't swim
   var _ax = new T.Vector3(), _ay = new T.Vector3();
-  R.followSun = function (p) {
+  // (mid: the kept map stays round that instead, while a film cuts from place to place)
+  R.followSun = function (p, mid) {
     var s = R.sun, D = R.sunDir;
     if (s.castShadow) {
       var size = (s.shadow.camera.right - s.shadow.camera.left) / R.q.shadow;
@@ -235,7 +236,7 @@
     } else s.target.position.copy(p);
     s.position.copy(s.target.position).addScaledVector(D, 120);
     s.target.updateMatrixWorld();
-    RP.SunMap.follow(p);
+    RP.SunMap.follow(mid || p);
     RP.Sky.dome.position.copy(R.camera.position);
   };
 
@@ -266,12 +267,14 @@
       // the surface's own direction, from whichever neighbours lie on it
       '  vec3 l = p - pos(c - vec2(uPx.x, 0.0)), r = pos(c + vec2(uPx.x, 0.0)) - p, d = p - pos(c - vec2(0.0, uPx.y)), u = pos(c + vec2(0.0, uPx.y)) - p;',
       '  vec3 n = normalize(cross(abs(d.z) < abs(u.z) ? d : u, abs(l.z) < abs(r.z) ? l : r));',
-      '  float R = uR.x + uR.y * p.z, rp = min(R / (p.z * 2.0 * uV.y * uHp.y), 90.0), bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
+      // (R: how far round it looks, in metres. Close to the camera that would be half the picture, so there it looks less far, and
+      // must count with what it looked at: with the full R every corner within 8 m came out up to three times too dark)
+      '  float px = p.z * 2.0 * uV.y * uHp.y, R = min(uR.x + uR.y * p.z, min(0.32 / uHp.y, 140.0) * px), rp = R / px, bias = 0.008 + 0.0016 * p.z, sum = 0.0, R2 = R * R;',
       '  float a0 = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715))));',
       '  for (int i = 0; i < AO_N; i++) {',
       '    float t = (float(i) + 0.6) / float(AO_N), a = a0 + float(i) * 2.39996; vec2 q = c + vec2(cos(a), sin(a)) * (rp * t * sqrt(t) + 1.0) * uHp;',
       '    vec3 v = pos(q) - p; float vv = dot(v, v), f = max(R2 - vv, 0.0) / R2;',
-      '    sum += f * f * max((dot(v, n) - bias) / (0.02 + vv), 0.0);',
+      '    sum += f * f * max((dot(v, n) - bias) / (0.0055 * R2 + vv), 0.0);',
       '  }',
       '  float ao = 1.0 - uK * R * sum / float(AO_N); ao = ao > 0.5 ? ao : 0.5 * exp((ao - 0.5) * 2.0);',   // (never quite black)
       '  gl_FragColor = vec4(mix(ao, 1.0, smoothstep(180.0, 420.0, p.z)), p.z, 0.0, 1.0);',
@@ -284,6 +287,28 @@
       '  for (int i = 1; i <= 3; i++) { float g = i == 1 ? 0.22 : i == 2 ? 0.14 : 0.07; for (int j = -1; j <= 1; j += 2) { vec2 q = texture2D(tA, vUv + uDir * float(i * j)).rg; float e = g * max(0.0, 1.0 - abs(q.g - c.g) * k); s += q.r * e; w += e; } }',
       '  gl_FragColor = vec4(s / w, c.g, 0.0, 1.0); }'
     ].join('\n'), { tA: { value: null }, uDir: { value: new T.Vector2() } });
+  }
+
+  // ------------------------------------------------------------------ a lens (films only, js/cine.js)
+  // R.focus: x how far off the sharp plane is, y how open the lens (1: like a 50 mm at f/2; 0: everything sharp, nothing is
+  // drawn for it). Half size, gathering outward in a spiral: a spot counts where its own blur reaches this far, so what is
+  // sharp in front doesn't smear over what is soft behind. The final pass takes it in wherever the picture is out of focus
+  R.focus = new T.Vector2(0, 0);
+  var COC = 'uniform vec3 uFoc; float coc(float z){ return min(uFoc.z, uFoc.y * abs(z - uFoc.x) / (z * uFoc.x)); }\n';   // (in pixels of the full picture; uFoc.y: k * 0.026 * its height)
+  function lens(P, w, h) {
+    if (!P.lens) {
+      P.lens = pass(DEPTH + COC + [
+        'uniform sampler2D tA; uniform vec2 uPx;',
+        'void main(){ float z = dist(vUv), c = coc(z), r = 1.6, t = 1.0, a = 6.2832 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))); vec3 s = min(texture2D(tA, vUv).rgb, vec3(24.0));',
+        '  for (int i = 0; i < 44; i++) { if (r > uFoc.z) break; a += 2.39996; vec2 q = vUv + vec2(cos(a), sin(a)) * r * uPx; float y = dist(q), d = coc(y); if (y > z) d = min(d, c * 2.0);',
+        '    s += mix(s / t, min(texture2D(tA, q).rgb, vec3(24.0)), smoothstep(r - 1.2, r + 1.2, d)); t += 1.0; r += 3.2 / r; }',
+        '  gl_FragColor = vec4(s / t, 1.0); }'
+      ].join('\n'), { tD: P.aoU.tD, uV: P.aoU.uV, uNF: P.aoU.uNF, tA: { value: null }, uPx: { value: new T.Vector2() }, uFoc: { value: new T.Vector3() } });
+      P.soft = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false });
+    }
+    var sw = Math.max(2, w >> 1), sh = Math.max(2, h >> 1), u = P.lens.uniforms; if (P.soft.width !== sw || P.soft.height !== sh) P.soft.setSize(sw, sh);
+    P.aoU.uNF.value.set(R.camera.near, R.camera.far); u.tA.value = P.hdr.texture; u.uPx.value.set(1 / w, 1 / h); u.uFoc.value.set(Math.max(0.3, R.focus.x), R.focus.y * 0.026 * h, h * 0.0145);
+    P.blit(P.lens, P.soft); P.fin.uniforms.uFoc.value.copy(u.uFoc.value); P.fin.uniforms.tSoft.value = P.soft.texture;
   }
 
   var LEVELS = 5;
@@ -327,7 +352,7 @@
       'uniform sampler2D tA; uniform sampler2D tB; uniform vec2 uPx; uniform float uAA; uniform float uSharp;',
       'uniform float uExp; uniform float uLift; uniform float uSat; uniform vec3 uCool; uniform vec3 uWarm; uniform float uCon; uniform float uVig; uniform float uBloom; uniform float uHue;',
       'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime;',
-      DEPTH, 'uniform sampler2D tAO; uniform vec2 uHp; uniform float uAO;',
+      DEPTH, COC, 'uniform sampler2D tSoft; uniform sampler2D tAO; uniform vec2 uHp; uniform float uAO;',
       // the half-size shading spread along the edges of the full-size picture: of the four nearest, those at this depth
       'float contact(){ float z = dist(vUv), s = 0.0, w = 0.0, k = 10.0 / (0.25 + z); vec2 p = vUv / uHp - 0.5, i = floor(p), f = p - i;',
       '  for (int y = 0; y < 2; y++) for (int x = 0; x < 2; x++) { vec2 o = vec2(float(x), float(y)), q = texture2D(tAO, (i + o + 0.5) * uHp).rg, b = mix(1.0 - f, f, o); float e = b.x * b.y * max(0.002, 1.0 - abs(q.g - z) * k) + 1e-5; s += q.r * e; w += e; }',
@@ -357,7 +382,9 @@
       '  vec3 c = scene(vUv);',
       '  { vec3 bl = (texture2D(tA, vUv + vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv - vec2(uPx.x, 0.0)).rgb + texture2D(tA, vUv + vec2(0.0, uPx.y)).rgb + texture2D(tA, vUv - vec2(0.0, uPx.y)).rgb) * 0.25;',
       '    vec3 dd = c - bl; c = max(c + dd * uSharp * (1.0 - smoothstep(0.05, 0.3, length(dd))), 0.0); }',   // sharpen the flat parts only
-      '  if (uAO > 0.0) { float ao = mix(1.0, contact(), uAO); c *= mix(ao, 1.0, 0.65 * smoothstep(0.25, 1.1, luma(c))); }',
+      '  float soft = uFoc.y > 0.0 ? smoothstep(0.7, 2.6, coc(dist(vUv))) : 0.0;',
+      '  if (uAO > 0.0) { float ao = mix(1.0, contact(), uAO * (1.0 - 0.7 * soft)); c *= mix(ao, 1.0, 0.65 * smoothstep(0.25, 1.1, luma(c))); }',
+      '  if (soft > 0.0) c = mix(c, texture2D(tSoft, vUv).rgb, soft);',
       '  c += texture2D(tB, vUv).rgb * uBloom + uFlash;',
       '  c *= uExp * mix(uLift, 1.0, smoothstep(0.012, 0.09, luma(c)));',   // the dark part of the picture gets more light
       '  c = mix(vec3(luma(c)), c, uSat);',
@@ -375,6 +402,7 @@
       '  gl_FragColor = vec4(t, 1.0);',
       '}'
     ].join('\n'), {
+      uFoc: { value: new T.Vector3() }, tSoft: { value: null },
       tD: P.aoU.tD, uV: P.aoU.uV, uNF: P.aoU.uNF, tAO: { value: P.aoA.texture }, uHp: { value: new T.Vector2() }, uAO: { value: R.q.ao ? 1 : 0 },
       tA: { value: null }, tB: { value: null }, uPx: { value: new T.Vector2() }, uAA: { value: 1 }, uSharp: { value: 0.25 },
       uExp: { value: 1 }, uLift: { value: 1.3 }, uSat: { value: 1.1 }, uCool: { value: new T.Vector3() }, uWarm: { value: new T.Vector3(1, 1, 1) }, uCon: { value: 1.05 }, uVig: { value: 0.3 }, uBloom: { value: 0.12 }, uHue: { value: 0.35 },
@@ -422,6 +450,7 @@
         P.aoBlur.uniforms.tA.value = P.aoA.texture; P.aoBlur.uniforms.uDir.value.set(1 / P.aoA.width, 0); P.blit(P.aoBlur, P.aoB);
         P.aoBlur.uniforms.tA.value = P.aoB.texture; P.aoBlur.uniforms.uDir.value.set(0, 1 / P.aoA.height); P.blit(P.aoBlur, P.aoA);
       }
+      if (R.focus.y > 0.001) lens(P, w, h); else P.fin.uniforms.uFoc.value.y = 0;
       P.pre.uniforms.tA.value = P.hdr.texture; P.pre.uniforms.uPx.value.set(1 / w, 1 / h); P.blit(P.pre, P.bl[0]);
       for (var i = 1; i < LEVELS; i++) { P.down.uniforms.tA.value = P.bl[i - 1].texture; P.down.uniforms.uPx.value.set(1 / P.bl[i - 1].width, 1 / P.bl[i - 1].height); P.blit(P.down, P.bl[i]); }
       r.autoClear = false;
