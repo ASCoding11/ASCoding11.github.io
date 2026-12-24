@@ -22,11 +22,23 @@
   function pickup(kind, x, z, y) { RP.Run.pickup(kind, x, z, y); }
 
   // ------------------------------------------------------------------ 1. Lemon Light: the villa party
+  // something the radio says once in a run
+  function tell(m, key, wait, text, dur) { if (!m.said || m.said[key]) return; m.said[key] = 1; RP.after(wait, function () { if (RP.G.mission === m && !RP.G.over && RP.Alert.level === 0) RP.emit('sub', text, dur); }); }
+  // the man at the service gate. He does not turn round while somebody is sneaking up behind him (for so long, not for ever), and what
+  // helps is said when it does: the suppressor by the suppressor, the takedown once you are close behind him
+  function gateman(m, dt) {
+    var g = m.gateman, p = RP.G.player, e = p.inv.corsa; if (!m.said || !g) return;
+    if (Math.hypot(p.pos.x + 144.5, p.pos.z + 11.5) < 5 && RP.G.time > 7 && !(e && e.mods && e.mods.suppressor)) tell(m, 'supp', 0, 'Radio: There is a suppressor on the ground near you. With it on the pistol, only the closest guards hear a shot.', 5);
+    if (!g.alive || g.state !== 'patrol') return; var dx = p.pos.x - g.pos.x, dz = p.pos.z - g.pos.z, d = Math.hypot(dx, dz), back = Math.abs(M.wrap(Math.atan2(dx, dz) - g.yaw)) > 1.5; g.gazeTo = 0;
+    if (!back || !p.stealth || d > 22) return; if (d < 13) tell(m, 'behind', 0, 'Radio: Now, right up behind him. When the word Takedown comes up, press it.', 4);
+    if (g.wait > 0 && g.wait < 1 && RP.settings.difficulty !== 'hard' && (m.kind = (m.kind || 0) + dt) < 14) g.wait = 1;
+  }
+  RP.on('guardSaw', function (g) { var m = RP.G.mission; if (m && m.id === 'villa' && g === m.gateman && !m.step && m.said && !m.said.why) { m.said.why = 1; m.why = g; RP.after(0.9, function () { if (RP.G.mission === m && !RP.G.over) RP.emit('sub', RP.G.player.stealth ? 'Radio: He was looking your way. Next time, wait until he turns his back.' : 'Radio: He saw you come up the steps. Next time stay low, and wait until he turns his back.', 5, true); }); } });
   RP.on('guardSaw', function (g) { var m = RP.G.mission; if (m && m.id === 'villa') m.unseen = false; RP.emit('callout', 'Seen! Stop the guard before the alarm goes out'); });
   RP.on('alert', function (l) { var m = RP.G.mission; if (l > 0 && m && m.id === 'villa') m.unseen = false; });
   RP.missions.register({
     id: 'villa', num: 1, title: 'Lemon Light', where: 'Villa Calcara, Amalfi · dusk',
-    blurb: 'Halcyon Group\'s fixer is hosting a party on the terrace of Villa Calcara. His ledger of payments sits in the study. Slip in from the lemon terraces, take it, and leave by the cliff steps. Going unseen earns the Ghost rating.',
+    blurb: 'Halcyon\'s fixer is giving a party at Villa Calcara. Slip in past the lemon trees, take the ledger from the study and leave by the cliff steps.',
     tips: ['Tip: guards are much slower to notice you when you sneak, and quicker when you aim a gun.', 'Tip: the first guard to see you needs a moment to call it in. Stop him in time and nobody else will know.', 'Tip: guards can\'t see through leaves or smoke. Neither can you, so check the small map.', 'Tip: keep out of the lamplight. In the dark, guards take longer to notice you.'],
     atmos: 'dusk', night: true, start: { x: -146, z: -14, y: 16.5, yaw: -0.65 }, out: { x: -178, z: 84 }, alert: true, armour: 75, shooters: 2,
     reinforce: [['sentry', 'sentry'], ['sentry', 'enforcer']],
@@ -39,8 +51,9 @@
       // garden patrols
       guard('sentry', -186, 10, 0, { patrol: [V(-186, 10), V(-160, 10), V(-155.5, 22), V(-186, 14)] });
       guard('sentry', -192, 30, 0, { patrol: [V(-189, 30), V(-188.5, 20), V(-178, 15.5)] });   // the garden's north-west corner is steep hillside (33 m at x -192, z 12), so this walk stays on the lawn
-      // service gate on the north wall
-      guard('sentry', -165, 3.5, Math.PI);
+      // service gate on the north wall, up the steps from where you start: he looks down them for a while, then walks a little way along
+      // the wall and stands with his back to them. The first guard anybody meets: see gateman()
+      m.gateman = guard('sentry', -165, 3.5, Math.PI, { patrol: [{ x: -165, z: 3.5, yaw: -1.75, wait: 6 }, { x: -174, z: 3.4, yaw: Math.PI, wait: 17 }] }); m.gateman.pi = 1; m.gateman.wait = 7;
       // terrace: enforcers among the guests, one walking the balustrade. They stay with the party when there is trouble elsewhere
       guard('enforcer', -152, 46, -Math.PI / 2, { holds: true });
       guard('enforcer', -184, 58, 0, { holds: true, patrol: [V(-184, 58), V(-154, 60), V(-150, 48), V(-184, 46)] });
@@ -57,12 +70,11 @@
     },
     clear: function () { var b = RP.G.mission && RP.G.mission.book; if (b && b.parent) b.parent.remove(b); },
     steps: [
-      { text: 'Get into Villa Calcara', sub: { keys: 'Climb the low garden wall above the lemon grove, or use the service gate in it. C to sneak.', pad: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Click the right stick to sneak.', touch: 'Climb the low garden wall above the lemon grove, or use the service gate in it. Sneak keeps you quiet.' }, at: V(-171, 8, 20.4),
-        // the two tools for staying unseen, said once each on the way in
-        enter: function (m) { if (m.step) return; RP.after(7, function () { var e = RP.G.player.inv.corsa; if (e && e.mods && e.mods.suppressor) return; RP.emit('sub', 'Radio: There is a suppressor on the ground near you. With it on the pistol, only the closest guards hear a shot.', 5); }); RP.after(14, function () { RP.emit('sub', 'Radio: They can\'t see through smoke. Throw it, then cross.', 4.5); }); },
-        check: function (m) { var p = RP.G.player; return p.pos.y > 19.5 && p.pos.x < -138 && p.pos.x > -196 && p.pos.z > 6.4 && p.pos.z < 64; } },
+      { text: 'Get into Villa Calcara', sub: { keys: 'One man at the gate, up the steps. C to sneak; go when he turns his back.', pad: 'One man at the gate, up the steps. Click the right stick to sneak; go when he turns his back.', touch: 'One man at the gate, up the steps. Tap Sneak; go when he turns his back.' }, at: V(-171, 8, 20.4),
+        enter: function (m) { if (m.step) return; m.said = {}; tell(m, 'gate', 1.2, 'Radio: One man at the service gate, at the top of the steps. Wait until he turns his back, then go up low and quiet.', 5.5); },
+        check: function (m, dt) { gateman(m, dt); var p = RP.G.player; return p.pos.y > 19.5 && p.pos.x < -138 && p.pos.x > -196 && p.pos.z > 6.4 && p.pos.z < 64; } },
       { text: 'Find the ledger in the study', sub: 'The study is in the north-west corner of the house.', at: V(-178, 20.2, 24), checkpoint: true,
-        enter: function (m) { ledger(m); RP.Run.interactable('Take the ledger', RP.map.spots.ledger, 1.8, function () { m.hasLedger = true; m.book.visible = false; RP.Audio.ui('objective'); }); },
+        enter: function (m) { if (m.step === 1 && m.said) tell(m, 'smoke', 2.5, 'Radio: More of them in the garden. They can\'t see through smoke: throw it, then cross.', 4.5); ledger(m); RP.Run.interactable('Take the ledger', RP.map.spots.ledger, 1.8, function () { m.hasLedger = true; m.book.visible = false; RP.Audio.ui('objective'); }); },
         check: function (m) { return m.hasLedger; } },
       { text: 'Get out by the cliff steps', sub: 'The steps go down from the west end of the terrace to the landing.', at: V(-178, 84, 3), checkpoint: true, enter: function (m) { RP.Run.interact = null; ledger(m); m.book.visible = false; },
         check: function (m) { var p = RP.G.player; return p.pos.z > 74 && Math.abs(p.pos.x + 178) < 5; } }
@@ -73,7 +85,7 @@
   // ------------------------------------------------------------------ 2. Piazza Duomo: the firefight
   RP.missions.register({
     id: 'piazza', num: 2, title: 'Saint\'s Square', where: 'Piazza Duomo, Amalfi · late afternoon',
-    blurb: 'Your contact is pinned down in the cathedral porch at the top of the steps, and Halcyon\'s men hold the square. Come in through the Porta della Marina, clear the piazza, and get to the porch. Use the fountain, the stall and the van for cover.',
+    blurb: 'Your contact is trapped in the cathedral porch. Clear the square of Halcyon\'s men, from cover to cover, and get to them.',
     tips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: a grenade moves men who will not leave their cover.', 'Tip: first aid and armour lie at the edges of the square.'],
     atmos: 'late', start: { x: 0.5, z: 11, y: 2.6, yaw: Math.PI }, alert: true, reinforce: false, armour: 100,
     loadout: { corsa: 60, tern: 150, breaker: 30, frag: 3, smoke: 1, _start: 'tern' },
@@ -86,14 +98,17 @@
         [['enforcer', -6, -52], ['shotgunner', -2, -50], ['enforcer', 4, -54], ['sentry', -9, -58], ['marksman', 27.5, -36, 13, 29.6, -15.6]],   // (the marksman: behind the north terrace's balustrade or between two of the porch's columns, whichever you are not beside)
         [['elite', 28, -14, 13], ['elite', 28, -26, 13], ['gunner', 31.2, -20, 13], ['elite', 20, -12, 9.5]]
       ];
-      m.waves[0].late = 3; m.waves[1].late = m.waves[2].late = 2; m.waves[1].gap = 14; m.waves[2].gap = 22;   // (the fights build up: the second half of them comes `gap` s after the first, or once the first are nearly all down)
+      if (RP.settings.difficulty !== 'hard') { m.waves[1].splice(0, 1, ['sentry', -6, -52]); m.waves[2].splice(3, 1, ['enforcer', 20, -12, 9.5]); }   // (a little less in the second and third fights, where nearly all falls were)
+      m.waves[0].late = 3; m.waves[1].late = m.waves[2].late = 2; m.waves[1].gap = RP.settings.difficulty === 'hard' ? 14 : 24; m.waves[2].gap = 22;   // (the fights build up: the second half of them comes `gap` s after the first, or once the first are nearly all down)
       // with you up at the porch already, they come for it across the square instead
       m.waves[2].alt = [['elite', 8, -12, 5], ['elite', 8, -30, 5], ['gunner', 1, -21, 5], ['elite', -4, -28, 5]]; m.waves[2].alt.late = 2; m.waves[2].alt.gap = 22;
       pickup('armour', -14, 12, 2.6); pickup('mod:grip', 3.2, 12.5, 2.6); pickup('mod:extmag', -2.4, 12.5, 2.6); pickup('ammo', -16, -10, 5); pickup('health', 9, -40, 5); pickup('ammo', 12, -6, 5);
     },
     steps: [
-      { text: 'Go through the Porta della Marina', sub: 'Halcyon\'s men are waiting in the piazza.', at: V(0.5, -2, 5),
-        check: function (m) { return RP.G.player.pos.z < 1; } },
+      // cover, done once by hand before anybody shoots; whoever walks on without it isn't held up, and somebody who has won here knows
+      { text: 'Take cover beside the archway', sub: { keys: 'Go up to the wall and press Q. Hold the right mouse button to lean out and aim.', pad: 'Go up to the wall and press RB. Hold LT to lean out and aim.', touch: 'Go up to the wall and tap Cover. Hold Aim to lean out.' }, at: V(5, 8, 2.6),
+        enter: function (m) { if (m.step) return; if (RP.save.done && RP.save.done.piazza && RP.save.done.piazza.done) return inside(m); RP.after(1.5, function () { if (RP.G.mission === m && !m.taught && !m.step) RP.emit('sub', 'Radio: They are waiting for you in there. Try the wall by the archway first: back to it, out to shoot, and in again.', 5.5); }); },
+        check: function (m) { var p = RP.G.player; if (!m.taught && p.state === 'cover' && p.st > 0.4) { inside(m); RP.Audio.ui('objective'); RP.emit('sub', 'Radio: Like that. There are low walls on both sides as you come out. Get behind one before you shoot.', 5); } return p.pos.z < 1; } },
       { text: 'Clear the piazza', sub: 'Wave 1 of 3', at: null, checkpoint: true,
         enter: function (m) { spawnWave(m, 0); },
         check: function (m, dt) { return waveDone(m, 0, dt); } },
@@ -112,10 +127,12 @@
     ],
     rate: function (m) { var p = RP.G.player; return [['Accuracy', p.shots ? Math.round(p.hits / p.shots * 100) + '%' : '—'], ['Defeated', p.kills], ['Time', RP.Run.time()]]; }
   });
+  function inside(m) { m.taught = true; RP.HUD.objective('Go through the Porta della Marina', 'Halcyon\'s men are waiting in the piazza.'); RP.G.objPos = (RP.G.objPos || new T.Vector3()).set(0.5, 5, -2); }
   function spawnWave(m, i) {
     var P = RP.G.player.pos, L = m.waves[i]; m.waveGuards = m.waveGuards || [];
     if (L.alt && L.some(function (w) { return Math.hypot(w[1] - P.x, w[2] - P.z) < 16 && Math.abs((w[3] || P.y) - P.y) < 5; })) L = L.alt;
     var n = L.length - (L.late || 0); m.waveGuards[i] = L.slice(0, n).map(comes); m.late = L.late ? { t: L.gap || 11, men: L.slice(n) } : null;
+    m.def.shooters = i ? 2 : 0;   // (guards.js; not on Hard)
     RP.Alert.set(Math.max(RP.Alert.level, 2 + i));
   }
   // a breath between two fights: time to reload, heal and find a place before the next men come
@@ -123,7 +140,10 @@
   // they run in from somewhere you can't see, the marksman to a post of his own (one of two: never the one beside you)
   function comes(w) {
     var P = RP.G.player.pos, far = w[4] == null ? 1 : Math.hypot(w[1] - P.x, w[2] - P.z) - Math.hypot(w[4] - P.x, w[5] - P.z), other = w[4] != null && (Math.abs(far) > 12 ? far < 0 : Math.random() < 0.5);
-    return RP.AI.arrive(w[0], { x: other ? w[4] : w[1], z: other ? w[5] : w[2], y: w[3] }, { post: w[0] === 'marksman' });
+    var g = RP.AI.arrive(w[0], { x: other ? w[4] : w[1], z: other ? w[5] : w[2], y: w[3] }, { post: w[0] === 'marksman' });
+    // off Hard they aim less well in the second and third fights, the marksman least: he shoots over every wall in the square
+    if (RP.settings.difficulty !== 'hard' && RP.G.mission.step > 1) g.ty = Object.assign({}, g.ty, w[0] === 'marksman' ? { acc: 0.35, react: 1.6 } : { acc: g.ty.acc * 0.65 });
+    return g;
   }
   // done when they are all down; how many are left stands under the objective, and the marker leads to the last two
   function waveDone(m, i, dt) {
@@ -163,7 +183,7 @@
   function ensureCar(yaw) { var p = RP.G.player; if (!p.vehicle && !RP.Vehicles.near(p)) RP.Vehicles.spawn('spider', p.pos.x + 3, p.pos.z + 1, yaw || Math.PI / 2, '#8f1d22', p.pos.y); if (RP.Locker) RP.Locker.cars(); }
   RP.missions.register({
     id: 'chase', num: 3, title: 'Coast Road', where: 'Amalfi to the far town · early evening',
-    blurb: 'You have the ledger and Halcyon knows it. A Brezza Spider is waiting on the waterfront: take the coast road east, through the tunnels and over the viaduct, down into the next town, and out to sea on the launch at its pier. Their saloons will be on your tail and they have a helicopter.',
+    blurb: 'Take the fast car along the coast road, with their saloons and a helicopter behind you, and escape by launch.',
     tips: ['Tip: ease off before the bends. A scrape along the wall costs less than a crash.', 'Tip: you can shoot from the car. Aim for the driver.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
     footTips: ['Tip: shoot from cover, then duck back to reload. Your armour does not stop everything.', 'Tip: if the car is finished, keep moving. Another one will be left on the road.'],
     atmos: 'golden', start: { x: 23, z: 18.4, y: 2.6, yaw: 1.7 }, out: { x: 1361.9, z: 40 }, alert: true, reinforce: false, armour: 100, traffic: true, quiet: 90,
@@ -213,7 +233,7 @@
   // ------------------------------------------------------------------ free roam
   RP.missions.register({
     id: 'free', num: 0, title: 'Free Roam', where: 'Amalfi · afternoon', free: true,
-    blurb: 'The whole town and every weapon. Halcyon\'s guards hold the villa, the harbour, the piazza and the coast road: take them all down, any way you like (a marker leads to the nearest). Start trouble and the alert level climbs; break line of sight and stay out of the search circle to shake them off.',
+    blurb: 'The whole town and every weapon. Take down all of Halcyon\'s guards, any way you like; a marker leads to the nearest.',
     atmos: 'afternoon', start: { x: -4, z: 16, y: 2.6, yaw: Math.PI }, alert: true, armour: 100, traffic: true,
     loadout: { knife: 0, bat: 0, crowbar: 0, hammer: 0, club: 0, machete: 0, corsa: 90, bastion: 36, vespa: 192, tern: 180, gale: 150, breaker: 42, twinbore: 30, longreach: 30, mauler: 200, thumper: 8, hornet: 4, frag: 4, sticky: 3, smoke: 3, _start: 'corsa' },
     safe: ['marina', 'mainStreet', { x: -150, z: -22, y: 16.5 }, { x: -62, z: 26, y: 4.8 }, { x: 26, z: -78, y: 14.1 }, { x: 58, z: -46, y: 13 }, { x: 210, z: 26, y: 21.4 }, 'belvedere', 'coveBridge', 'busStop', 'piazzetta', 'bowlBeach'],
@@ -222,7 +242,7 @@
       guard('sentry', 28.5, 27.2, Math.PI); guard('enforcer', 18, 30, 2.8, { patrol: [V(18, 30), V(34, 30), V(35, 70), V(18, 30)] });
       guard('sentry', -134, 11, Math.PI / 2); guard('sentry', -134, 15.5, Math.PI / 2); guard('enforcer', -168, 50, 0, { patrol: [V(-180, 50), V(-155, 52)] }); guard('elite', -170, 30, Math.PI);
       guard('enforcer', 96, 27, -1.6); guard('sentry', 92, 25, -1.6);
-      guard('marksman', 138.4, 52.4, -2.2, { y: W.terrainH(140, 54) + 13 });   // on the Saracen tower's top (he used to hang in the air beside it)
+      m.high = guard('marksman', 138.4, 52.4, -2.2, { y: W.terrainH(140, 54) + 13 });   // on the Saracen tower's top (he used to hang in the air beside it)
       guard('sentry', -9, -84, 0, { patrol: [V(-9, -84), V(-12, -118), V(-9, -84)] });
       for (var i = 0; i < 8; i++) RP.AI.spawnCiv({ x: -13 + (i % 2) * 2.5, z: -32 + i * 3 }, { talk: i % 3 !== 0, wander: 4 });
       for (i = 0; i < 8; i++) RP.AI.spawnCiv({ x: -30 + i * 7, z: 18 + (i % 2) * 4 }, { wander: 10 });
@@ -234,7 +254,10 @@
       enter: function (m) { m.bounty = RP.G.guards.filter(function (g) { return g.no != null; }); m.bLeft = -1; m.bT = 0; },
       check: function (m, dt) {
         m.bT -= dt; if (m.bT > 0) return false; m.bT = 0.4;
-        var p = RP.G.player, left = 0, nearest = null, nd = 1e9;
+        var p = RP.G.player; if (!m.off) { m.home = m.home || p.pos.clone(); if (p.pos.distanceTo(m.home) > 6 || p.shots || RP.Alert.level) m.off = true; else p.graceT = RP.G.time + 1; }   // (until you set off nobody sees you from afar)
+        // from the foot of the tower its own edge hides the marksman: say so, once, after a few seconds there
+        var hi = m.high; if (hi && hi.alive && !m.highT0) { var hd = Math.hypot(hi.pos.x - p.pos.x, hi.pos.z - p.pos.z); if (hd < 26 && hi.pos.y - p.pos.y > 6 && (m.highT = (m.highT || 0) + 0.4) > 4) { m.highT0 = 1; RP.emit('sub', 'Radio: He is right on top of the tower. Step back a good way and you will have a shot at him.', 5, true); } }
+        var left = 0, nearest = null, nd = 1e9;
         m.bounty.forEach(function (g) { if (!g.alive) return; left++; var d = g.pos.distanceTo(p.pos); if (d < nd) { nd = d; nearest = g; } });
         if (left !== m.bLeft) { m.bLeft = left; RP.HUD.objective('Clear Halcyon out of Amalfi', RP.t('{n} of {m} guards down', { n: m.bounty.length - left, m: m.bounty.length })); }
         RP.G.objPos = nearest ? (RP.G.objPos || new T.Vector3()).set(nearest.pos.x, nearest.pos.y + 2.1, nearest.pos.z) : null;

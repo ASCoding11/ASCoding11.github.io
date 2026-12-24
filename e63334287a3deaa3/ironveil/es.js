@@ -27,6 +27,7 @@
     'Time': 'Tiempo', 'Accuracy': 'Puntería', 'Enemies down': 'Enemigos abatidos', 'Retries': 'Reintentos',
     'Grade {n} of 6': 'Nota {n} de 6', 'For the top grade: under {t}, {a}% accuracy or better, and no retries.': 'Para la nota más alta: menos de {t}, una puntería de {a}% o más y ningún reintento.',
     'The game could not start on this device. Reload the page to try again; closing other tabs can help.': 'El juego no pudo iniciarse en este dispositivo. Recarga la página para intentarlo de nuevo; cerrar otras pestañas puede ayudar.',
+    'This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.': 'Este navegador dibuja sin tu tarjeta gráfica, así que el juego irá lento. Activa la aceleración de gráficos en los ajustes del navegador y recarga la página.',
     'The picture was lost': 'Se perdió la imagen', 'Your device took back the graphics memory the game was using. Reload the page to carry on; your last checkpoint is kept.': 'Tu dispositivo recuperó la memoria gráfica que usaba el juego. Recarga la página para seguir; tu último punto de control está guardado.', 'Your device took back the graphics memory the game was using. Reload the page to carry on.': 'Tu dispositivo recuperó la memoria gráfica que usaba el juego. Recarga la página para seguir.', 'Reload the page': 'Recargar la página',
     'Ragged': 'A duras penas', 'Loud': 'Ruidoso', 'Steady': 'Firme', 'Clean': 'Limpio', 'Sharp': 'Afilado', 'Textbook': 'De manual',
     // ---- settings

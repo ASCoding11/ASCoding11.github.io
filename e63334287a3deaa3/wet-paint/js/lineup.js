@@ -100,10 +100,10 @@
   }
   function fillTags() { figs.forEach(function (f) { var w = words(f.def); f.tagName.textContent = w.name || f.def.name; f.tagSub.textContent = w.sub || w.tag; }); fitTags(); }
   function fitTags() {                       // roles are shown only where none of them would run into the next
-    var on = document.body.classList; on.remove('tight', 'slim'); if (focus >= 0 || !goal.z) return;
+    var on = document.body.classList; on.remove('tight', 'slim', 'steps'); if (focus >= 0 || !goal.z) return;
     var per = view.w / (2 * goal.z * Math.tan(hfov() / 2));
     function touch() { return figs.some(function (f, i) { return i && (f.tagEl.offsetWidth + figs[i - 1].tagEl.offsetWidth) / 2 + 6 > (f.x - figs[i - 1].x) * per; }); }
-    if (touch()) on.add('tight'); if (touch()) on.add('slim');                       // still too long: smaller names
+    if (touch()) on.add('tight'); if (touch()) on.add('slim'); if (touch()) on.add('steps');                       // still too long: smaller names, and if that is not enough every other one a line lower
   }
   Fig.ANIMS.forEach(function (a) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = ANIM_NAMES[a]; b.dataset.a = a; b.setAttribute('aria-pressed', a === anim ? 'true' : 'false');
@@ -199,9 +199,10 @@
       if (f.root.visible) f.update(dt);
     });
     renderer.render(scene, camera);
-    figs.forEach(function (f) {
+    figs.forEach(function (f, i) {
       V.set(f.x, -0.06, 0.1).project(camera);
-      f.tagEl.style.transform = 'translate(' + ((V.x + 1) / 2 * view.w).toFixed(1) + 'px,' + ((1 - V.y) / 2 * view.h).toFixed(1) + 'px) translate(-50%,0)';
+      f.tagEl.classList.toggle('low', i % 2 > 0); var x = (V.x + 1) / 2 * view.w, half = f.tagEl.offsetWidth / 2 + 4; if (x > 0 && x < view.w) x = clamp(x, half, view.w - half);      // whoever is in sight has their whole name in sight
+      f.tagEl.style.transform = 'translate(' + x.toFixed(1) + 'px,' + ((1 - V.y) / 2 * view.h).toFixed(1) + 'px) translate(-50%,0)';
     });
     requestAnimationFrame(tick);
   }

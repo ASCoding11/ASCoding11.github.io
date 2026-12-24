@@ -6,13 +6,6 @@
 /games    /projects/  301!
 /games/*  /projects/  301!
 
-# Archived games no longer have their own addresses. (Rumble Karts and Trivium are typed game addresses now:
-# /rumble-karts and /trivium open the game; see 404.html and README.)
-/starhop    /  301!
-/starhop/*  /  301!
-/abyssal    /  301!
-/abyssal/*  /  301!
-
 # The showcase page (the ascoding11.com landing page until December 2026) is gone: the home page is the landing page
 /showcase    /  301
 /showcase/*  /  301
