@@ -401,7 +401,7 @@
     // minute). With friends nobody is in the way, since everybody has to have the same visitors: whoever is near is a witness instead (js/online.js)
     var MANNERS = 4, crowded = 0;
     function move(w, dt) { if (!w || w.step !== 2 || w.prog || !watched(w)) { crowded = 0; return; } if ((crowded += dt) < MANNERS) return; crowded = 0; crowd.people.forEach(function (p) { if (!looks(p, w)) return; crowd.floor.places.forEach(function (q) { if (q.work === w.id && p.lately.indexOf(q.n) < 0) p.lately.push(q.n); }); crowd.take(p); crowd.back(p); }); }       // and not straight back to the same painting
-    var task = null, out = 0;
+    var task = null, out = 0; function atExit(q) { return (pos.x - q.x) * (pos.x - q.x) + (pos.z - q.z) * (pos.z - q.z) <= 1.7; }
     function facing(p) { return Math.atan2(-p.nx, -p.nz); }
     // how many originals are in your own tube
     function mine() { return net ? net.mine() : count(3); }
@@ -434,13 +434,13 @@
       } else if (w && w.step === 2) {
         if (!net) move(w, dt); task = { icon: 'swap', label: 'Hold to swap in your fake', k: w.prog }; if (!net && !w.prog && watched(w)) { task.label = 'Somebody is looking at it'; task.no = true; }
         else if (down) { if (!w.fake) hang(w); act = 'swap'; w.prog += dt / SWAP / (twist ? twist.hang : 1); scratch(dt, 'brush', 0.42); job.pose = { anim: 'reach', yaw: facing(w.p) }; }
-      } else if (todo.length) { task = { icon: 'brush', label: todo.length > 1 ? 'Paint your copies' : 'Paint your copy', k: 0 }; if (watching(rules.sight || SIGHT)) { task.label = 'Not here: a guard can see you'; task.no = true; } else if (tap) { o.keys.act = false; easel(todo); return; } }
+      } else if (todo.length && !(!net && count(4) && OUT.some(atExit))) { task = { icon: 'brush', label: todo.length > 1 ? 'Paint your copies' : 'Paint your copy', k: 0 }; if (watching(rules.sight || SIGHT)) { task.label = 'Not here: a guard can see you'; task.no = true; } else if (tap) { o.keys.act = false; easel(todo); return; } }
       settle(w, dt);
       if (w && w.prog >= 1 && w.step === 2) {
         w.step = 3; w.fake.done = true; if (net) net.did('sw', w); act = ''; job.pose = task = null; o.keys.act = false; fly(w); w.halo.visible = false; WP.sound.play('swap'); toast((net ? mine() : got()) === 3 ? 'That\u2019s all three. Get out!' : 'Got it. The fake is wet: don\u2019t hang about.'); hud();
       }
-      for (i = 0; i < OUT.length; i++) {               // enough for today? The way out takes you with fewer, too
-        q = OUT[i]; ring[i].visible = (net ? mine() : got()) > 0 && !!world.shown[q.room]; if (net || !count(4) || task || (pos.x - q.x) * (pos.x - q.x) + (pos.z - q.z) * (pos.z - q.z) > 1.7) continue;
+      for (i = 0; i < OUT.length; i++) {               // enough for today? The way out takes you with fewer, too, and there it comes before the painting
+        q = OUT[i]; ring[i].visible = (net ? mine() : got()) > 0 && !!world.shown[q.room]; if (net || !count(4) || task || !atExit(q)) continue;
         out = down ? out + dt : 0; task = { icon: 'out', label: 'Hold to leave with {n} of 3', n: count(4), k: out / 0.9 }; if (out > 0.9) { away(); return; }
       }
     }
@@ -470,12 +470,13 @@
         if ((easy ? d > 0.8 && look < 0.35 : look < FACED) || (spots.length && !hot) || !line(pos.x, pos.z, p.x, p.z)) return; d -= (hold && hold.p === p ? 1 : 0) + (hot ? 4 : !net && telltale(p) === 'running' && !odd(p) ? 2 : 0) - (book && odd(p) ? 1.5 : 0); if (d < bd) { bd = d; best = p; }
       }); return best;
     }
+    function dealt() { if (!nabbed) return; var h = nabbed; nabbed = null; if (h.thief) rogues.lock(h.thief); else crowd.back(h.p); }          // whoever is being held: a thief to the cell, a visitor back to the visit
     function collar(dt) {
-      job.pose = null; task = null; if (nabbed) { nabbed.t -= dt; if (nabbed.t <= 0) { if (nabbed.thief) rogues.lock(nabbed.thief); else crowd.back(nabbed.p); nabbed = null; } }
+      job.pose = null; task = null; if (nabbed) { nabbed.t -= dt; if (nabbed.t <= 0) dealt(); }
       if (busy > 0) { busy -= dt; job.pose = { anim: 'reach', yaw: grip ? Math.atan2(grip.x - pos.x, grip.z - pos.z) : nabbed ? Math.atan2(nabbed.p.x - pos.x, nabbed.p.z - pos.z) : null }; return; }
       var p = suspect(); if (!o.keys.act) letGo = null; else if (hold && hold.k > 0 && hold.p !== p) letGo = hold.p; if (!p) { hold = null; return; } if (!hold || hold.p !== p) hold = { p: p, k: 0 }; hold.k = o.keys.act && (!letGo || letGo === p || marked(p)) ? hold.k + dt / GRAB : 0; task = { icon: 'hand', label: LOOKS[p.id] ? 'Hold to arrest: {n}' : 'Hold to arrest', n: LOOKS[p.id] && L.t(LOOKS[p.id]), k: hold.k }; if (hold.k < 1) return;
       if (net) { hold = null; task = null; o.keys.act = false; busy = 1.1; grip = p; net.arrest(p); return; }
-      var r = rogues.of(p), left; hold = null; task = null; o.keys.act = false; busy = 1.1; job.arrests--; crowd.take(p); p.flee = null; p.go = 0; p.pad = p.easel = false; p.yaw = Math.atan2(pos.x - p.x, pos.z - p.z); p.ctl.anim = 'caught'; nabbed = { p: p, t: 2.4, thief: r };
+      var r = rogues.of(p), left; hold = null; task = null; o.keys.act = false; busy = 1.1; job.arrests--; crowd.take(p); p.flee = null; p.go = 0; p.pad = p.easel = false; p.yaw = Math.atan2(pos.x - p.x, pos.z - p.z); p.ctl.anim = 'caught'; dealt(); nabbed = { p: p, t: 2.4, thief: r };
       if (r) { left = rogues.catch(r); WP.sound.play('got'); if (job.tip && job.tip.who === p) job.tip = null; if (!left) { end('won', 2, { anim: 'reach', yaw: Math.atan2(p.x - pos.x, p.z - pos.z) }); hud(); return; } forget(); toast('Got one. The other is still in here.'); }
       else { toast(job.known.indexOf(p.id) >= 0 ? 'That was a visitor! Many wear the same. See them do it first.' : p.tube ? 'That was a visitor! Plenty of them carry a tube.' : 'That was a visitor!', true); WP.sound.play('oops'); crowd.panic(p.x, p.z, 15, p); rogues.scare(p.x, p.z, 15); }
       hud(); if (job.arrests < 1) end('lost', 2.2);
