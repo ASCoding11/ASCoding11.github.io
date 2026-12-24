@@ -102,5 +102,97 @@ pacha
 gurgi
 
 [add]
+nigel gearsley
+mabel pines
+emily quackfaster
+peter pig
+casey coot
+eider mcduck
+angus pothole mcduck
+molly mallard
+percy pigg
+james possible
+katie mallard
+buddy pine
+jenny brown
+roger doofenshmirtz
+steve barkin
+lucky piquel
+belle duck
+angus fangus
+jerry jumbeaux jr
+peter moosebridge
+bucky oryx antlerson
+karen tehama
+moses puloki
+bobby proud
+trudy parker proud
+tyler cutebiker
+clyde flynn
+tiana webber
+wendy corduroy
+kitty lynxley
+molly hopps
+chloe simon
+karen graves
+scott squibbles
+alice doe
+sarah sanderson
+billy butcherson
+kevin flynn
+riley matthews
+louis stevens
+david xanatos
+lance slashblade
+darby steel
+jerry russo
+woody fink
+ethan craft
+eddie thomas
+nancy green
+miles tuck
+maxim horvath
+peter pevensie
+susan pevensie
+james henry trotter
+jenny wren
+april duck
+tanya vanderflock
+oscar fishtooth
+albus duckweed
+megan cruz
+maddy mcgear
+derek maza
+angie diaz
+oskar greason
+maria media
+molly mcgee
+libby stein torres
+celia facilier
+larry tudgeman
+amber addison
+kevin lucas
+rocky blue
+flynn jones
+angus chestnut
+hazel swearengen
+olive rozalski
+miles callisto
+nubia gross
+felix boulevardez
+riley daring
+chase davenport
+mitch wilkinson
+manny noceda
+matai vasa
+lucky jack
+peter pan
+roger rabbit
+pecos bill
+terra snapdragon
+brick boulder
+butch the bulldog
+duffy the disney bear
+chloe the chihuahua
 
 [drop]

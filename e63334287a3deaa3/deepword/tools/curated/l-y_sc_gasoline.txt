@@ -41,3 +41,349 @@ pressure washer
 power auger
 Goodyear Blimp
 space shuttle
+
+[add]
+# Yard and building tools.
+String trimmer|line trimmer
+Brush cutter
+Pole saw
+Post hole digger
+Cultivator
+Lawn aerator
+Dethatcher
+Sod cutter
+Plate compactor
+Jumping jack compactor|rammer
+Power trowel
+Gas nail gun
+Trash pump
+Fire pump
+Engine-driven welder|welder generator
+Light tower
+Zero-turn mower|zero turn mower
+Lawn tractor
+Hydroseeder
+Sewer jetter
+Tree spade
+Mosquito fogger
+Flame weeder
+Go-Ped|goped
+Propane floor buffer
+Truck-mounted carpet cleaner
+# Heat, light and cooking.
+Kerosene heater
+Torpedo heater
+Patio heater
+Pizza oven
+Smoker
+Backpacking stove
+Jetboil
+Tiki torch
+Zippo
+Candle
+Kerosene lamp
+Hurricane lamp
+Gas lamp|gas streetlight
+Wood stove
+Pellet stove
+Pellet grill|traeger
+Charcoal grill
+Big Green Egg|kamado grill
+Hibachi
+Tandoor
+Turkey fryer
+Wok burner
+Crawfish boiler
+Blackstone griddle|flat top grill
+Fondue pot
+Chafing dish
+Sterno
+Creme brulee torch
+Alcohol burner|spirit lamp
+Pot-belly stove|potbelly stove
+Aga cooker
+Samovar
+Tea light
+Propane fridge|gas refrigerator
+Catalytic hand warmer
+Crematorium
+Kiln
+Forge
+Blast furnace
+Boiler
+Oxy-acetylene torch|welding torch
+Flamethrower
+Road flare
+# Engines.
+Steam engine
+Internal combustion engine
+Diesel engine
+Jet engine
+Gas turbine
+Rocket engine
+Outboard motor
+Two-stroke engine|two stroke engine
+Stirling engine
+Traction engine|steam tractor
+Steam shovel
+# Small vehicles around the world.
+Moped
+Motorized bicycle
+Pit bike
+Pocket bike
+Trike
+Side-by-side|utv
+Sand rail
+Rock crawler
+Tuk-tuk|tuk tuk|auto rickshaw
+Jeepney
+Matatu
+Dolmus
+Marshrutka
+Songthaew
+Tro tro
+Colectivo
+Boda boda
+Okada
+Sidecar
+Chopper
+Harley-Davidson|harley davidson|harley
+Superbike
+Speedway bike
+# Aircraft and spacecraft.
+Cessna
+Ultralight
+Gyrocopter|autogyro
+Paramotor
+Airship|zeppelin
+Air Force One
+Concorde
+Boeing 747
+Airbus A380
+Spitfire
+B-52|b52
+Stealth bomber
+Harrier jet
+V-22 Osprey|osprey
+Black Hawk
+Apache helicopter
+Chinook
+Medevac helicopter|air ambulance
+Water bomber|air tanker
+SR-71 Blackbird|sr71
+Predator drone
+Saturn V
+Falcon 9
+Starship
+Space Launch System|sls
+Soyuz
+V-2 rocket
+Missile
+Cruise missile
+Torpedo
+Jetpack
+Model rocket
+Nitro RC car
+Ekranoplan
+# Boats and ships.
+Pontoon boat
+Houseboat
+Water taxi
+Riverboat
+Paddle steamer
+Steamboat
+Steamship
+Ocean liner
+Titanic
+Queen Mary
+Aircraft carrier
+Destroyer
+Battleship
+PT boat
+Coast Guard cutter
+Towboat
+Narrowboat|canal boat
+Longtail boat
+Zodiac
+Sea-Doo|sea doo|waverunner
+Cigarette boat|go-fast boat
+Hydroplane
+Wakeboard boat
+Landing craft
+# Trains.
+Thomas the Tank Engine
+Hogwarts Express
+Polar Express
+Orient Express
+Flying Scotsman
+Big Boy
+# Cars people name.
+Ford F-150|f150
+Volkswagen Beetle|vw beetle
+Mini Cooper
+Toyota Camry
+Honda Civic
+Toyota Prius|prius
+Ford Bronco|bronco
+Chevy Camaro|camaro
+Dodge Charger
+Chevrolet Suburban
+Land Rover
+Range Rover
+Jeep Wrangler
+Cadillac
+Rolls-Royce|rolls royce
+Bentley
+Aston Martin
+Ferrari
+Lamborghini
+Porsche 911|porsche
+Bugatti
+McLaren
+DeLorean
+General Lee
+Herbie
+Ecto-1|ecto 1
+Mystery Machine
+# Racing.
+IndyCar|indy car
+Funny car
+Sprint car
+Rally car
+Le Mans prototype
+Demolition derby car
+Thrust SSC
+Jet car
+# Farm, forest and heavy machines.
+Skid steer|bobcat
+Telehandler
+Motor grader|grader
+Asphalt paver
+Trencher
+Pile driver
+Oil rig|drilling rig
+Wheel loader|front loader
+Cherry picker
+Scissor lift
+Boom lift
+Feller buncher
+Skidder
+Timber harvester
+Cotton picker
+Hay baler
+Swather|windrower
+Crop sprayer
+Irrigation pump
+Grain dryer
+Sugarcane harvester
+Potato harvester
+Pumpjack
+Snowcat
+Armored personnel carrier
+Bradley Fighting Vehicle
+Abrams tank|m1 abrams
+# More cars, bikes, aircraft and machines.
+Toyota Corolla
+Toyota Tacoma
+Toyota 4Runner
+Toyota Land Cruiser|land cruiser
+Honda Accord
+Honda CR-V
+Nissan Altima
+Subaru Outback
+Ford Focus
+Ford Explorer
+Chevrolet Silverado|chevy silverado
+Chevrolet Impala|impala
+Chevrolet Tahoe
+Chevy Bel Air|bel air
+Dodge Challenger
+Dodge Viper
+Ram 1500
+GMC Sierra
+Pontiac GTO
+Pontiac Firebird
+Plymouth Barracuda
+Shelby Cobra
+Ford GT40
+Jaguar E-Type
+Maserati
+Alfa Romeo
+Fiat 500
+Citroen 2CV
+Volkswagen Bus|vw bus
+Volkswagen Golf
+Lotus Elise
+Mazda Miata|miata
+Nissan GT-R
+Toyota Supra|supra
+Subaru WRX
+Mitsubishi Lancer Evolution|lancer evo
+Hummer H2
+Lincoln Town Car
+Checker cab
+Black cab|london taxi
+Trabant
+Lada
+Mercedes-Benz|mercedes
+BMW
+Audi
+Volvo
+Ducati
+Kawasaki Ninja
+Honda Gold Wing|gold wing
+Yamaha YZF
+Triumph Bonneville
+Indian Scout
+Royal Enfield
+Piaggio Ape
+Lambretta
+Ford Trimotor
+Piper Cub
+Beechcraft Bonanza
+Learjet
+Gulfstream
+Boeing 737
+Douglas DC-3
+P-51 Mustang
+F-16
+F-35
+F-22 Raptor
+F-14 Tomcat
+A-10 Warthog
+C-130 Hercules
+AC-130
+Lockheed U-2
+Sopwith Camel
+Red Baron's triplane|fokker dr1
+Hindenburg
+Bell 47
+Huey helicopter
+Robinson R44
+Lunar module
+Atlas V
+Ariane 5
+Blue Origin New Shepard|new shepard
+Long March rocket
+Mercury-Redstone
+Gemini Titan
+Airport baggage tractor
+Jet bridge
+Pushback tug
+Fuel truck
+Snow groomer
+Ice auger
+Railroad speeder|motor car
+Handcar
+Diesel locomotive
+Steam crane
+Dragline excavator
+Big Muskie
+Bagger 288
+Mining dump truck
+Caterpillar D9
+John Deere tractor
+Farmall
+Massey Ferguson
+New Holland combine
+Fordson tractor

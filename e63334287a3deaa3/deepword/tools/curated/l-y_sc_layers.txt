@@ -45,3 +45,484 @@ Photoshop file
 Grand Canyon
 tooth
 rainforest
+
+[add]
+Shallot
+Fennel bulb
+Tulip bulb
+Lily bulb
+Daffodil bulb
+Bok choy
+Pinecone
+Coral reef
+Stalactite
+Stalagmite
+Agate
+Onyx
+Malachite
+Banded iron
+Sandstone
+Shale
+Slate
+Limestone
+Sedimentary rock
+Mica
+Gneiss
+Schist
+Coal seam
+Rock strata
+White Cliffs of Dover
+Painted Desert
+Badlands
+Mesa
+Butte
+Antelope Canyon
+Zhangye rainbow mountains
+Vermilion Cliffs
+Soil profile
+Peat bog
+Compost heap
+Lasagna garden
+Snowpack
+Ice core
+Permafrost
+Ocean zones
+Saturn
+Saturn's rings
+Gas giant
+Neptune
+Uranus
+Sunset sky
+Rainbow cake
+Seven-layer bar|magic bar
+Seven-layer salad
+Seven-layer dip
+Layered salad
+Taco dip
+Nacho dip
+Layer cake
+Sheet cake with filling
+Wedding cake
+Tiered cake
+Torte
+Sachertorte
+Esterhazy torte
+Prinzregententorte
+Kyiv cake
+Medovik|honey cake
+Smetannik
+Spartak cake
+Krempita
+Kremšnita|kremsnita
+Kremówka|kremowka
+Napoleon pastry
+Cream horn
+Kouign-amann
+Danish pastry
+Pain au chocolat
+Pain aux raisins
+Palmier
+Sfogliatella
+Strudel
+Apple strudel
+Spanakopita
+Tiropita
+Bougatsa
+Burek
+Börek|borek
+Gibanica
+Banitsa
+Bastilla|pastilla
+Samsa
+Paratha
+Lachha paratha
+Roti canai
+Malabar parotta|parotta
+Scallion pancake
+Flaky biscuit
+Laminated dough
+Rough puff pastry
+Choux tower|croquembouche
+Pancake stack
+Crepe stack
+Mille crepe
+Kue lapis
+Lapis legit|spekkoek
+Thousand-layer cake
+Bánh da lợn|banh da lon
+Layered jelly
+Rainbow jello
+Jello parfait
+Fruit parfait
+Yogurt parfait cup
+Granola parfait
+Banana split
+Knickerbocker glory
+Trifle cup
+Layered pudding
+Banana pudding
+Dirt cake
+Lemon lush
+Chocolate lasagna
+Strawberry lasagna
+Pastitsio
+Lasagna roll
+Vegetable lasagna
+Spinach lasagna
+Ratatouille tian
+Potato gratin
+Dauphinoise potatoes
+Hotpot
+Lancashire hotpot
+Cottage pie
+Cumberland pie
+Fish pie
+Eggplant parmesan
+Chicken parmesan
+Tamale pie
+Mexican lasagna
+King Ranch chicken
+Tortilla casserole
+Biryani
+Lasagna soup
+Pot pie
+Chicken pot pie
+Beef Wellington
+Salmon en croûte|salmon en croute
+Pork pie
+Game pie
+Terrine
+Pâté en croûte|pate en croute
+Bento box
+Tiffin box
+Viennetta
+Neapolitan cake
+Rainbow sherbet
+Layered smoothie
+Layered cocktail
+Tequila sunrise mocktail|layered sunrise drink
+Pousse-café|pousse cafe
+Irish coffee
+Cappuccino
+Macchiato
+Latte macchiato
+Dalgona coffee
+Thai iced tea
+Iced coffee with cream
+Black and tan
+Hot fudge sundae
+Double-decker sandwich
+Dagwood sandwich
+Triple-decker burger
+Whopper
+Quarter Pounder
+Stacker
+French toast stack
+Waffle stack
+Breakfast sandwich
+Egg McMuffin
+Bagel sandwich
+Croissant sandwich
+Hero sandwich
+Grinder
+Tostada
+Burrito Supreme
+Seven-layer burrito
+Enchilada casserole
+Tlayuda
+Sushi cake
+Oshizushi
+Phyllo cups
+Stromboli
+Deep-dish pizza
+Stuffed crust pizza
+Sicilian pizza
+Detroit-style pizza
+Muffuletta
+Cuban sandwich
+Bánh mì|banh mi
+Torta
+Pambazo
+Kunafa|kunefe
+Kataifi
+Galaktoboureko
+Custard slice
+Vanilla slice
+Cream slice
+Matrimonial cake
+Nanaimo bar
+Millionaire's shortbread
+Caramel slice
+Lemon bars
+Seven-layer cookie|rainbow cookie
+Neapolitan cookies
+Sandwich cookie
+Wafer
+Pirouline
+Kinder Bueno
+Toffee crisp
+Crunchie
+Aero
+Sky bar
+100 Grand
+Rolo
+Ferrero Rocher
+Mozartkugel
+Reese's cup
+Jawbreaker candy
+Gobstopper
+Tootsie Pop
+Layered fudge
+Peppermint bark
+Double Stuf Oreo
+Mega Stuf Oreo
+Custard cream
+Bourbon biscuit
+Jammie Dodger
+Jaffa Cake
+Tim Tam
+Penguin biscuit
+Wagon Wheel
+Moon pie
+Whoopie pie
+Ding Dong
+Zebra cake
+Yule log
+Bûche de Noël|buche de noel
+Jelly roll
+Roulade
+Cinnamon swirl
+Babka
+Chocolate babka
+Rugelach
+Pinwheel cookies
+Pinwheel sandwiches
+Cake roll
+Mattress topper
+Box spring
+Memory foam mattress
+Pillow top mattress
+Futon
+Sleeping bag
+Duvet
+Down comforter
+Bedspread
+Throw blanket
+Laminate flooring
+Plaster wall
+Lath and plaster
+Brick and mortar
+Cavity wall
+Stucco
+Roof tiles
+Tarmac
+Pavement
+Railway track bed
+Dam
+Sandbag wall
+Castle walls
+Pagoda
+Ziggurat
+Step pyramid
+Tiered fountain
+Bookshelf
+Dim sum steamer
+Rubik's Cube
+Ream of paper
+Particle board
+MDF
+OSB board
+Cardboard box
+Laminated wood
+Glulam beam
+Cross-laminated timber
+Veneer
+Laminate countertop
+Laminated glass
+Safety glass
+Windshield
+Double glazing
+Triple glazing
+Bulletproof glass
+Bulletproof vest
+Body armor
+Plate armor
+Samurai armor
+Helmet
+Football helmet
+Hockey pads
+Goalie pads
+Diving suit
+Dry suit
+Fireproof suit
+Firefighter gear
+Hazmat suit
+Puffer jacket
+Down jacket
+Parka
+Base layer
+Snow pants
+Snowsuit
+Ski jacket
+Kimono
+Layered necklace
+Layered haircut
+Shag haircut
+Wolf cut
+Mullet
+Gel nails
+Acrylic nails
+Car paint
+Varnish
+Lacquer
+Papier-mâché mask
+Decoupage
+Pop-up book
+Animation cels
+Diorama
+Shadow box
+Layered paper art
+Layered candle
+Layered soap
+Abalone shell
+Oyster shell
+Nautilus shell
+Turtle shell
+Scotch egg
+Corn husk
+Grapefruit
+Pomegranate
+Red cabbage
+Savoy cabbage
+Napa cabbage
+Iceberg lettuce
+Romaine lettuce
+Endive
+Radicchio
+Spring onion
+Red onion
+Pearl onion
+Sweet onion
+Vidalia onion
+Bloomin' onion
+Birch bark
+Wood grain
+Tree trunk
+Log
+Food pyramid
+Maslow's hierarchy
+Corporate hierarchy
+Internet
+OSI model
+TCP/IP model
+Network stack
+Software stack
+Tech stack
+Operating system
+Neural network
+Deep learning model
+Transformer model
+GIMP file
+Procreate drawing
+Video timeline
+Orchestra
+Symphony
+Fugue
+Round song
+Canon music
+Barbershop harmony
+Onion routing
+Tor network
+Castle defenses
+Inception
+Dream within a dream
+Iceberg meme
+Iceberg theory
+Frame story
+Story within a story
+Atom
+Electron shells
+Cell wall
+Leaf
+Stem
+Root
+Seed coat
+Hair shaft
+Fingernail
+Dermis
+Hypodermis
+Artery
+Intestine
+Esophagus
+Uterus
+Retina
+Cornea
+Eardrum
+Skull
+Spine
+Spinal cord
+Meninges
+Cerebral cortex
+Tooth enamel
+Gums
+Bone marrow
+Cartilage
+Muscle fibers
+Tendon
+Bandage
+Plaster cast
+Sling
+Splint
+Diaper
+Face mask
+N95 mask
+Surgical gown
+Lab coat
+Apron
+Oven mitt
+Pot holder
+Quilted jacket
+Quilted fabric
+Batting
+Tent
+Tent fly
+Yurt
+Igloo
+Snow fort
+Sandcastle
+Thatched roof
+Straw bale house
+Triple bunk bed
+Loft bed
+Shelf unit
+Shipping container stack
+Cruise ship decks
+Double-decker bus
+Double-decker train
+Submarine hull
+Spacecraft heat shield
+Rocket stages
+Space station modules
+Satellite insulation
+Thermos
+Vacuum flask
+Cooler
+Insulated cup
+Present
+Pass the parcel
+Wrapped gift
+Kinder Surprise
+Golf ball core
+Baseball core
+Softball
+Strawberry shortcake
+Shortcake
+Sundae cup
+Milkshake with whipped cream
+Frappuccino
+Spumoni
+Cassata
+Bombe
+Ice cream log
+Arctic roll
+Swiss roll cake

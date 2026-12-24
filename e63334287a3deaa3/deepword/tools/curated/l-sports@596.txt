@@ -254,5 +254,43 @@ Sagol kangjei
 Tbourida
 Gugs
 Course camarguaise
+Pike fishing
+Salmon fishing
+Shark fishing
+Feeder fishing
+Float fishing
+Lure fishing
+Rock fishing
+Pier fishing
+Bonefishing
+Tarpon fishing
+Muskie fishing
+Walleye fishing
+Kite fishing
+Boat fishing
+Freshwater fishing
+Saltwater fishing
+Predator fishing
+Specimen fishing
+Halibut fishing
+Tuna fishing
+Marlin fishing
+Fox hunting
+Duck hunting
+Deer hunting
+Turkey hunting
+Elk hunting
+Boar hunting
+Stag hunting
+Beagling
+Hare coursing
+Ferreting
+Pheasant shooting
+Grouse shooting
+Game shooting
+Urban mushing
+Equitation
+Side saddle riding
+Hunter pace
 
 [drop]

@@ -54,3 +54,594 @@ Castrol
 Pilot
 Midas
 Meineke
+
+[add]
+Love's Travel Stops
+Pilot Flying J
+TA Petro
+Kwik Fill
+QuikChek
+Fastrac
+Stinker Stores
+Jacksons
+Chevron Extramile|extramile
+Mapco
+Weigel's|weigels
+Huck's|hucks
+Clark
+Bucky's|buckys
+Minit Mart
+Mobil Mart
+Shell Select
+Tiger Mart
+Tom Thumb
+Corner Store
+Yesway
+Refuel
+Fikes
+Flash Foods
+Sprint Mart
+Jiffy Mart
+GetGo Cafe
+Duchess
+Dash In
+High's
+Sheetz MTO
+Fuel City
+Toot n Totum
+Nouria
+Alltown
+Mirabito
+Byrne Dairy
+Nice N Easy
+Sunoco APlus|aplus
+Krauszer's
+Global Partners
+ARCO am pm
+United Pacific
+Rebel
+Fina
+Total
+Imperial
+Pioneer
+Mac's
+Olco
+Fas Gas
+Co-op Gas
+Domo
+Mohawk
+Super Save
+Canadian Tire Gas Bar|canadian tire
+Murphy Express
+Sainsbury's|sainsburys
+Morrisons
+Murco
+Maxol
+Topaz
+Certas
+Intermarche
+Carrefour
+Leclerc
+Auchan
+Avia
+IP
+Westfalen
+HEM
+Raiffeisen
+Turmol
+Migrol
+Socar
+Avanti
+Liberty
+Metro Petroleum
+Gull
+Waitomo
+Oxxo Gas
+G500
+Hidrosina
+Petro-7|petro 7
+Ancap
+Axion
+Primax
+Copec
+Ipiranga
+BR Distribuidora
+Engen
+Sasol
+Astron
+Oando
+Vivo Energy
+Kenol Kobil
+Rubis
+Nayara Energy|nayara
+Reliance Petroleum|jio bp
+Petron
+Seaoil
+Phoenix Petroleum
+Cleanfuel
+Bangchak
+PTT Station
+BHP Petrol
+SPC
+Petrolimex
+CNPC
+Cosmo Oil
+Showa Shell
+SK Energy
+GS Caltex
+S-Oil|s oil
+Hyundai Oilbank
+Emarat
+Petromin
+Aldrees
+Sasco
+Naft
+Paz
+Delek
+Dor Alon
+Opet
+Rosneft
+Gazprom Neft
+Tatneft
+Bashneft
+Okko
+Lotos
+Slovnaft
+Benzina
+Petrom
+Rompetrol
+EKO
+Hellenic Petroleum
+INA
+Petrol Slovenia
+NIS
+Prio
+Ballenoil
+Plenoil
+ABC Finland
+Uno-X|uno x
+Ingo
+F24
+Tinq
+Tango
+Firezone
+Gabriel
+Ironman Tires
+Sailun
+Westlake
+Goodride
+Linglong
+Triangle
+Aeolus
+Roadstone
+Laufenn
+GT Radial
+Firemax
+Fullrun
+Lexani
+Nankang
+Achilles
+Atturo
+Arroyo
+Cosmo Tires
+Delinte
+Duro
+Fuzion
+Gladiator
+Hifly
+Landsail
+Lionhart
+Milestar
+Mileking
+Ohtsu
+Otani
+Radar Tires
+Road Hugger
+Sumic
+Thunderer
+Tri Ace
+Vercelli
+Vogue Tyre
+Zeta
+Goodyear Wrangler|wrangler tires
+Michelin Defender|defender tires
+Michelin Pilot Sport|pilot sport
+Bridgestone Blizzak|blizzak
+Bridgestone Potenza|potenza
+BFGoodrich KO2|ko2
+Cooper Discoverer
+General Grabber
+Firestone Destination
+Falken Wildpeak|wildpeak
+Toyo Open Country|open country
+Nitto Ridge Grappler
+Yokohama Geolandar
+Hankook Dynapro
+Continental ExtremeContact
+Pirelli P Zero|p zero
+Dunlop Grandtrek
+Uniroyal Tiger Paw|tiger paw
+Kelly Edge
+Goodyear Eagle
+Goodyear Assurance
+Michelin CrossClimate|crossclimate
+Michelin Primacy
+Continental TrueContact
+Nokian Hakkapeliitta|hakkapeliitta
+Gislaved
+Semperit
+Barum
+Sava
+Kormoran
+Debica
+Riken
+Taurus
+Tigar
+Kleber
+Vredestein
+Apollo
+MRF
+JK Tyre
+TVS Eurogrip
+Exide
+Amaron
+Varta
+Bosch Battery
+Odyssey Battery
+Duralast Gold
+Interstate Batteries|interstate battery
+DieHard Platinum
+Deka
+Motorcraft Tested Tough
+AC Delco Professional
+Super Start
+Napa Legend
+Kirkland Signature
+NOCO
+Schumacher
+Clore
+Cobra
+Battery Tender
+CTEK
+DEWALT
+Milwaukee
+Makita
+Ryobi
+Kobalt
+Gearwrench
+Tekton
+Icon Tools
+Pittsburgh
+Proto
+Blue Point
+Cornwell
+SK Tools
+Wright Tools
+Williams
+Capri Tools
+Sunex
+Astro Pneumatic
+Ingersoll Rand
+Chicago Pneumatic
+Hein-Werner
+Arcan
+Daytona jack|daytona
+Pittsburgh Jack
+Hunter Engineering
+Rotary Lift
+BendPak
+Mohawk Lifts
+Challenger Lifts
+Coats
+Hennessy
+Bosch Automotive Service
+Launch
+Autel
+Innova
+BlueDriver
+FIXD
+Actron
+OBDLink
+Matco Tools Maximus
+Snap-on Zeus
+Mitchell 1
+AllData
+Chilton
+Haynes
+Coca-Cola|coke
+Pepsi
+Monster Energy
+Rockstar
+Gatorade
+Powerade
+Mountain Dew
+Dr Pepper
+Sprite
+Fanta
+Arizona
+Snapple
+Lipton
+Pure Leaf
+Red Bull Energy
+Bang
+Celsius
+Prime
+5-hour Energy|5 hour energy
+Starbucks Doubleshot
+Monster Java
+Frappuccino
+Nestle
+Hershey's|hersheys
+Mars
+Snickers
+M&M's|m and ms
+Kit Kat
+Twix
+Skittles
+Starburst
+Sour Patch Kids
+Haribo
+Doritos
+Lay's|lays
+Cheetos
+Fritos
+Ruffles
+Pringles
+Funyuns
+Takis
+Slim Jim
+Jack Link's|jack links
+Combos
+Hostess
+Little Debbie
+Krispy Kreme Donuts
+Planters
+Big League Chew
+Trident
+Orbit
+Extra
+Altoids
+Icee
+Slush Puppie
+Hot Pockets
+Nathan's|nathans
+Hunt Brothers Pizza
+Godfather's Pizza
+Champs Chicken
+Krispy Krunchy Chicken
+Chester's Chicken
+Smoothie King
+Cinnabon
+Auntie Anne's|auntie annes
+Powerball
+Mega Millions
+Western Union
+MoneyGram
+Redbox
+Coinstar
+AmeriGas
+Ferrellgas
+Kingsford
+Duraflame
+Bic lighters
+Zippo
+Energizer
+Duracell
+Rayovac
+Duck Tape
+Gorilla Tape
+Rain-X wipers|rain x wipers
+Bosch Icon
+Trico
+Michelin Stealth
+Anco
+Valeo
+Hella
+Sylvania
+Philips
+GE Lighting
+Osram
+Lumileds
+Wagner Lighting
+PIAA
+Rigid Industries
+Baja Designs
+KC HiLites
+Diode Dynamics
+Morimoto
+Spyder
+Anzo
+Depo
+TYC
+Dorman OE
+Standard Motor Products|standard
+Four Seasons
+Spectra Premium
+Airtex
+Carter
+Delphi
+Bosch Spark Plugs
+Champion Spark Plugs
+E3 Spark Plugs
+Denso Iridium
+NGK Iridium IX
+Motorcraft Spark Plugs
+Gates
+Dayco
+Goodyear Belts
+Continental Belts
+ACDelco Belts
+Timken
+SKF
+National Bearings
+Moog Problem Solver
+Mevotech
+Delphi Steering
+TRW
+Lemforder
+ZF
+Sachs
+Aisin
+Exedy
+LuK
+Valeo Clutch
+Centerforce
+McLeod Racing
+Fidanza
+Hays
+Ram Clutches
+Tremec
+Hurst Shifters
+B&M|b and m
+TCI
+Lokar
+Painless Performance
+MSD
+Accel
+Taylor
+Granatelli
+Edelbrock Performer
+Holley Sniper
+FiTech
+Weber
+Quick Fuel
+Demon Carburetion
+Comp Cams
+Crane Cams
+Lunati
+Isky
+Howards
+Melling
+Sealed Power
+Fel-Pro|felpro
+Mr Gasket
+Victor Reinz
+Elring
+Cometic
+ARP
+Clevite
+King Bearings
+Mahle
+Hastings
+Total Seal
+JE Pistons
+Wiseco
+CP Pistons
+Eagle Specialty
+Scat
+Callies
+Dart
+World Products
+Brodix
+AFR|air flow research
+Trick Flow
+Summit Racing
+Jegs
+Speedway Motors
+Year One
+Classic Industries
+Eckler's|ecklers
+LMC Truck
+CarID
+Partsgeek
+1A Auto
+FCP Euro
+ECS Tuning
+Pelican Parts
+Turner Motorsport
+Bimmerworld
+Ford Performance
+Chevrolet Performance
+Toyota Racing Development|trd
+Roush
+Vortech
+ProCharger
+Whipple
+Magnuson
+Garrett
+BorgWarner
+Precision Turbo
+Turbonetics
+Banks Power
+Bully Dog
+SCT
+Hypertech
+Edge Products
+Diablosport
+Cobb Tuning
+APR
+Unitronic
+Vermont Sports Car
+Eibach
+H&R|h and r
+Tein
+KW
+Bilstein 5100
+Fox Shocks|fox
+King Shocks
+Icon Vehicle Dynamics
+Rancho
+Rough Country
+Skyjacker
+Zone Offroad
+BDS Suspension
+Pro Comp Suspension
+Superlift
+Readylift
+Teraflex
+Old Man Emu
+ARB
+Warn
+Smittybilt
+Bestop
+Rugged Ridge
+Bushwacker
+Lund
+AVS
+WeatherTech FloorLiner
+Husky Weatherbeater
+Covercraft
+Coverking
+Wet Okole
+Bedrug
+Bedslide
+Truxedo
+Bak Industries|bakflip
+Extang
+Tonno Pro
+Undercover
+Retrax
+Rollnlock
+Leer
+ARE
+Snugtop
+Curt
+Draw-Tite|draw tite
+Reese
+B&W Hitches
+Gooseneck
+Andersen
+Equal-i-zer|equalizer hitch
+Blue Ox
+Roadmaster
+Tekonsha
+Hopkins
+Bargman
+Optronics
+Kuat
+Saris
+Allen Sports
+Rhino Rack
+Front Runner
+Yakima SkyBox
+Thule Motion
+Sportrack
+Inno
+Malone
+Meijer
+HEB|h e b
+Walmart
+BJs|bj s wholesale
+Tesco
+Asda
+David Seeds|davids sunflower seeds

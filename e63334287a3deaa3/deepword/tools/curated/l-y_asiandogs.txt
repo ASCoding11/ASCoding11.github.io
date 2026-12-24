@@ -38,3 +38,38 @@ Canaan dog
 Mudhol hound
 Rajapalayam
 Taiwan dog
+
+[add]
+Sanshu dog
+Nureongi
+Laizhou Hong
+Tangkhul Hui
+Banjara greyhound
+Santal hound
+Alangu mastiff
+Vikhan sheepdog
+Sarail hound
+Bhote Kukur
+Pshdar dog
+Kamchatka sled dog
+Pashmi hound
+Sleeve Pekingese
+Satsuma dog
+Koshino Inu
+taiwan dog|Formosan mountain dog|Formosan dog
+bully kutta|Pakistani mastiff|Indian mastiff
+mudhol hound|Caravan hound
+kintamani|Bali dog|Kintamani Bali dog
+tosa|Tosa Inu|Japanese mastiff
+hokkaido|Hokkaido Inu|Ainu dog
+husky|Siberian husky
+jindo|Korean Jindo|Jindo dog
+akita|Japanese Akita
+tibetan mastiff|Do-khyi
+chinese crested|Chinese crested dog
+turkmen alabai|Alabai
+kangal|Kangal dog
+shar pei|Chinese Shar-Pei
+xiasi dog|Guangxi Xiasi
+kunming wolfdog|Kunming dog
+chongqing dog|Chinese Chongqing dog

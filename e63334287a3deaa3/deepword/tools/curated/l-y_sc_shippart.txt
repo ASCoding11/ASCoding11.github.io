@@ -45,3 +45,699 @@ payload
 robotic arm
 cryosleep chamber
 force field
+
+[add]
+Rocket engine|rocket engines
+Main engine|main engines
+Vernier thrusters|vernier engine|verniers
+RCS thrusters|reaction control system|rcs
+Attitude thrusters
+Maneuvering thrusters
+OMS engine|orbital maneuvering system
+Nozzle|rocket nozzle|exhaust nozzle
+Throat
+Injector|injector plate
+Igniter
+Preburner
+Gas generator
+Turbine
+Impeller
+Gimbal|gimbal mount
+Thrust vector control|tvc
+Actuators|actuator
+Hydraulics|hydraulic system
+Thrust structure
+Interstage
+Intertank
+Skirt
+Aft skirt
+Forward skirt
+Payload adapter
+Payload bay|cargo bay
+Payload bay doors|cargo bay doors
+Cargo hold
+Fuel lines|fuel line
+Propellant|propellant tank
+Oxidizer|oxidizer tank
+Lox tank
+Methane tank
+Hydrazine
+Helium tank|helium tanks
+Pressurant tank
+Copv
+Nitrogen tank
+Fuel pump
+Bulkhead|bulkheads
+Common bulkhead
+Baffles
+Stringers
+Ribs
+Skin
+Fuselage
+Body tube
+Airframe
+Truss
+Spine
+Keel
+Nose
+Tip
+Tail fins
+Stabilizers|stabilizer
+Canards
+Elevons|elevon
+Body flap
+Flaps
+Ailerons
+Delta wing
+Vertical stabilizer
+Speed brake
+Drogue chute|drogue parachute
+Main parachutes
+Pilot chute
+Recovery system
+Retro rockets
+Landing burn
+Landing pads|landing pad
+Landing struts
+Footpads
+Shock absorbers
+Wheels
+Nose gear
+Skids
+Launch escape system|launch abort system|escape tower
+Abort motor
+Separation bolts|explosive bolts
+Pyrotechnics|pyro charges
+Decoupler|separator
+Range safety system|flight termination system
+Self destruct button|self destruct
+Hatch|hatches
+Side hatch
+Docking hatch
+Docking ring
+Docking adapter
+Docking probe
+Grapple fixture
+Berthing port
+Umbilical|umbilicals
+Umbilical cord
+Tether
+Handrails|handholds
+Foot restraints
+Portholes|porthole
+Viewport|viewing port
+Cupola
+Windshield
+Window shutters
+Heat shield tiles|thermal tiles
+Ablative shield
+Thermal protection system
+Reinforced carbon carbon
+Nose cap
+Backshell
+Mli|multi layer insulation
+Gold foil
+Kapton
+Whipple shield
+Micrometeoroid shield
+Radiation shield|radiation shielding
+Armor plating
+Deflector shield|shields
+Deflector dish
+Phasers|phaser banks
+Photon torpedoes|torpedoes
+Torpedo tubes
+Laser cannons|laser cannon
+Turbolasers
+Ion cannon
+Turrets|gun turret
+Missiles
+Railgun
+Plasma cannon
+Proton torpedoes
+Targeting computer
+Shield generator
+Hyperdrive motivator
+Navicomputer
+Sublight engines|sublight drive
+Impulse engines|impulse drive
+Warp nacelles|warp nacelle
+Bussard collectors
+Deflector array
+Transporter|transporter room
+Replicator
+Sickbay|medbay|med bay
+Brig
+Shuttle bay|hangar bay|hangar
+Shuttlecraft
+Lifeboats|lifeboat
+Life pods
+Escape capsule
+Stasis pods|hypersleep pods|cryo pods
+Artificial gravity
+Gravity generator
+Centrifuge
+Mess hall|galley
+Crew quarters|quarters|bunks|bunk
+Sleeping quarters
+Sleeping pods
+Lounge
+Observation deck
+Corridors|corridor|hallway
+Deck|decks
+Ventilation shafts|air ducts|vents
+Jefferies tubes
+Maintenance shaft
+Cargo containers
+Storage lockers|lockers
+Pantry
+Freezer
+Oven
+Microwave
+Food warmer
+Drink pouches
+Space food
+Toilet|space toilet|waste collection system
+Shower
+Sink
+Exercise bike
+Treadmill
+Resistance machine
+Medical kit
+Defibrillator
+Oxygen masks|oxygen mask
+Oxygen generator
+Co2 scrubbers|carbon dioxide scrubbers|scrubbers
+Life support|life support system
+Environmental control system
+Air recycler
+Humidity control
+Heat exchanger
+Coolant loop|coolant
+Ammonia tank
+Thermal radiators
+Louvers
+Heaters
+Fans
+Air lock door
+Pressure hull
+Pressure vessel
+Pressure suit
+Eva suit
+Jetpack|manned maneuvering unit|mmu
+Gloves
+Boots
+Visor
+Life support backpack
+Tools
+Wrench
+Drill
+Tether hooks
+Cameras
+Star tracker|star trackers
+Sun sensor
+Horizon sensor
+Accelerometer
+Inertial measurement unit|imu
+Inertial navigation
+Guidance system|guidance computer
+Apollo guidance computer|agc
+Avionics
+Flight software
+Computer screens|displays
+Touchscreens|touchscreen
+Control panel|control panels
+Instrument panel
+Joystick|control stick|hand controller
+Throttle
+Rotational hand controller
+Translational hand controller
+Pedals
+Toggle switches
+Circuit breakers
+Fuses
+Knobs
+Dials
+Warning lights
+Master alarm
+Caution and warning panel
+Mission clock|mission timer
+Altimeter
+Speedometer
+Fuel gauge
+Comms|communications system
+Transmitter
+Receiver
+Transponder
+High gain antenna
+Low gain antenna
+Dish antenna
+Relay
+Laser communication
+Data recorder
+Flight recorder
+Telemetry
+Beacon
+Locator beacon
+Running lights
+Floodlights
+Strobe lights
+Headlights
+Interior lights
+Emergency lights
+Power system
+Batteries
+Solar arrays|solar array
+Solar wings
+Rtg|radioisotope thermoelectric generator
+Nuclear reactor
+Fusion reactor
+Antimatter reactor
+Power core
+Power cells
+Capacitors
+Electrical wiring
+Cables
+Wiring harness
+Connectors
+Plugs
+Data bus
+Processor
+Memory
+Hard drive
+Motherboard
+Mainframe
+Ai|onboard computer|ship computer
+Hal 9000
+Canadarm
+Manipulator arm
+Claw
+Grabber
+Winch
+Crane
+Sample container
+Sample return capsule
+Drill arm
+Scoop
+Lander
+Ascent stage
+Descent stage
+Descent engine
+Ascent engine
+Lunar rover
+Moon buggy
+Mars rover
+Helicopter drone
+Orbiter
+Side boosters
+Strap on boosters
+Core stage
+Kick stage
+Upper stage engine
+Booster engine
+Sustainer engine
+Aerospike
+Ramjet
+Scramjet
+Afterburner
+Ion thruster
+Hall thruster
+Plasma engine
+Solar sail
+Light sail
+Antimatter engine
+Nuclear thermal engine
+Fusion drive
+Jump drive
+Fold drive
+Faster than light drive|ftl drive
+Flux capacitor
+Stabilizer fins
+Raptor
+Merlin
+Rs 25|space shuttle main engine
+J 2 engine
+Rl 10
+Rutherford engine
+Be 4|be 4 engine
+Vulcain
+Rd 180
+Nk 33
+Super draco|superdraco
+Draco thrusters
+Chopsticks|mechazilla
+Launch tower|launch tower arm
+Gantry
+Fuel arm
+Crew access arm
+Strongback
+Flame trench
+Flame deflector
+Water deluge
+Sound suppression system
+Mobile launcher
+Fairing halves
+Payload fairing|nose fairing
+Satellite deployer
+Cubesats
+Space probe
+Space station module
+Habitat module
+Hab module
+Inflatable module
+Airlock module
+Node
+Docking module
+Laboratory module
+Robot dog
+Android
+Computer voice
+Ship's log
+Viewscreen|main viewscreen
+Holographic display|hologram
+Hologram projector
+Star map|star charts
+Navigation console
+Helm
+Tactical station
+Science station
+Engineering station
+Ops station
+Communications station
+Captains quarters
+Ready room
+Conference room
+Ten forward
+Cargo ramp
+Landing ramp
+Boarding ramp
+Gangway
+Hull plating
+Rivets
+Welds
+Screws
+Nuts
+Washers
+Gaskets|o rings|o ring
+Seals
+Valves
+Check valves
+Pressure valves
+Pressure gauges
+Regulators
+Manifold
+Tubing
+Hoses
+Ducts
+Struts|strut
+Beams
+Brackets
+Hinges
+Latches
+Locks
+Handles
+Blast doors
+Pressure doors
+Bulkhead doors
+Shutters
+Insulation blankets
+Foam insulation
+Paint job
+Decals
+Stripes
+Flag decal
+Registration number
+Name plate
+Serial number
+Mascot
+Zero g indicator
+Zarya
+Zvezda
+Unity module|unity node
+Destiny module|destiny lab
+Kibo
+Columbus module
+Harmony module
+Tranquility module
+Leonardo module
+Quest airlock
+Pirs
+Poisk
+Rassvet
+Nauka
+Prichal
+Beam module|bigelow expandable activity module
+Truss segments|integrated truss
+S ic|s ic stage
+S ii|s ii stage
+S ivb|s ivb stage|s4b
+Instrument unit
+Lunar module adapter|spacecraft lunar module adapter|sla
+Super heavy|super heavy booster
+Starship upper stage|ship stage
+Hot staging ring
+Header tank|header tanks
+Downcomer
+Feed lines
+Tank dome|domes
+Barrel sections|rings
+Chines
+Aero covers
+Raceway|cable raceway
+Cold gas thrusters
+Nitrogen thrusters
+Octaweb
+Engine section
+Boattail
+Fin can
+Nozzle extension
+Regenerative cooling
+Cooling channels
+Thrust chamber
+Pintle injector
+Ullage motors|ullage rockets
+Pogo suppressor
+Spin rockets
+Despin mechanism
+Magnetorquers
+Control moment gyroscopes|cmg
+Momentum wheels
+Spacecraft bus|satellite bus
+Instrument deck
+Science instruments
+Spectrometer
+Magnetometer
+Deployable boom|boom
+Mast
+Pin pullers
+Frangibolts
+Launch locks
+Power distribution unit
+Inverters
+Cryogenic tank
+Vent valve
+Relief valve
+Fill and drain valve
+Quick disconnect
+Tail service mast
+Hold down clamps|hold down arms|launch clamps
+Base heat shield
+Engine skirt
+Marman clamp|clamp band
+Separation springs
+Adapter ring
+Ballast
+Payload dispenser
+Docking tunnel
+Probe and drogue
+Rendezvous radar
+Landing radar
+Contact probes
+Abort guidance system
+Dsky
+Sextant
+Crew couches|couches
+Harness|safety harness
+Biomedical sensors
+Cooling garment
+Orbital module
+Descent module
+Instrument compartment
+Soft landing engines
+Periscope
+Seat liners
+Trunk
+Crew module
+European service module
+Oms pods
+Aft fuselage
+Mid fuselage
+Forward fuselage
+Flight deck
+Middeck
+Wing leading edge
+Main landing gear
+Drag chute
+Remote manipulator system
+Ku band antenna
+Auxiliary power unit|apu
+Tail cone
+Launch lug
+Rail buttons|rail button
+Shock cord
+Recovery wadding
+Motor mount
+Centering rings
+Engine hook
+Engine block
+Rocket motor|rocket motors
+Ebay|avionics bay|electronics bay
+Coupler
+Eye bolt
+Streamer
+Shoulder
+Ion drive
+Turbolift
+Dejarik table|holochess table
+Smuggling compartments|hidden compartments
+Quad laser cannons|quad laser
+Sensor dish|sensor array
+Transwarp coil
+Matter antimatter chamber
+Plasma conduits|eps conduits
+Isolinear chips
+Computer core
+Engineering hull|secondary hull
+Primary hull
+Shuttlepod
+Battle bridge
+Navigational deflector
+Antimatter pods
+Plasma injectors
+Ejection system
+Bomb bay
+Cloak
+Shield emitters
+Rear thrusters
+Landing lights
+Searchlight
+Spotlights
+Brakes|air brakes
+Steering column
+Gas pedal|accelerator pedal
+Horn
+Cup holder
+Glove box
+Armrest|armrests
+Headrest|headrests
+Footrest
+Seat cushion
+Seats
+Floor
+Ceiling
+Roof
+Stairs
+Exit sign
+Safety bars
+Straps
+Buckles
+Fuel cap|gas cap
+Fuel door
+Exhaust|exhaust port
+Flames|rocket flame
+Exhaust plume
+Bunk beds
+Pillows
+Blankets
+Snacks
+Astronaut ice cream
+Water bottles|drink bags
+Drinking straw
+Plants
+Fridge
+Trash compactor
+Trash bags
+Mirror
+Clock
+Calendar
+Map
+Wifi
+Laptops
+Tablets
+Ipads
+Printer
+Checklists|flight manual
+Pens
+Cameras for photos
+Video cameras
+Gopro
+Spacecam
+Microgravity experiments
+Experiment racks|racks
+Incubator
+Freezer racks
+Plant growth chamber
+Ant farm
+Spider habitat
+Mouse habitat
+Telescope mirror
+Lens
+Antenna dish
+Weather sensors
+Thermometer
+Barometer
+Pressure sensor
+Smoke detector
+Fire alarm
+Gas mask
+Emergency oxygen
+Emergency beacon
+Emergency kit
+Survival kit
+Life raft
+Flotation collar
+Recovery beacon
+Dye marker
+Parachute riser
+Parachute bag
+Reefing lines
+Ballute
+Inflatable heat shield
+Aerobraking shield
+Aeroshell
+Skycrane
+Rocket backpack
+Cruise stage
+Entry vehicle
+Sample tubes
+Mast camera
+Wheels for rovers
+Rocker bogie
+Robotic hand
+Gripper
+Laboratory equipment
+Space toilet seat
+Suction hose
+Urine funnel
+Waste tank
+Urine processor
+Water processor
+Oxygen candles
+Lithium hydroxide canisters
+Carbon dioxide removal system
+Sabatier reactor
+Electrolysis unit
+Nitrogen supply
+Pressure regulators
+Purge valves
+Breather valves
+Thrust frame
+Engine mounts
+Heat sink
+Cold plates
+Instrument panel lights
+Annunciator panel
+Hud|head up display
+Pressure suit hookups
+Comm cap|snoopy cap
+Headphones

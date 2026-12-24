@@ -41,3 +41,495 @@ Lemmings
 Myst
 Chrono Trigger
 Pokémon Snap
+
+[add]
+Doom
+Doom II|Doom 2
+Final Doom
+Quake
+Quake II|Quake 2
+Quake III Arena|Quake 3
+Wolfenstein 3D
+Duke Nukem 3D
+Heretic
+Hexen
+Half-Life
+Counter-Strike
+Team Fortress Classic
+Unreal
+Unreal Tournament
+Thief: The Dark Project|Thief
+System Shock 2
+Blood
+Shadow Warrior
+Rise of the Robots
+Marathon
+Marathon 2: Durandal
+Dark Forces
+Jedi Knight
+Star Wars: TIE Fighter|TIE Fighter
+X-Wing vs. TIE Fighter
+Rainbow Six
+Tom Clancy's Rainbow Six
+Rogue Spear
+SiN
+Shogo: Mobile Armor Division
+Turok: Dinosaur Hunter|Turok
+Turok 2: Seeds of Evil
+Quake 64
+Doom 64
+Hexen 64
+Duke Nukem: Time to Kill
+Duke Nukem 64
+Medal of Honor
+Syphon Filter
+Metal Gear Solid
+Silent Hill
+Resident Evil
+Resident Evil 2
+Resident Evil 3: Nemesis|Resident Evil 3
+Resident Evil Code: Veronica
+Dino Crisis
+Parasite Eve
+Parasite Eve II
+Clock Tower
+Alone in the Dark
+Fear Effect
+Castlevania: Symphony of the Night|Symphony of the Night
+Super Castlevania IV
+Castlevania: Rondo of Blood
+Castlevania 64
+Diablo
+Diablo II
+Fallout
+Fallout 2
+Might and Magic
+Heroes of Might and Magic
+Heroes of Might and Magic II
+Heroes of Might and Magic III
+Lands of Lore
+Daggerfall|The Elder Scrolls II: Daggerfall
+Ultima Underworld
+Ultima VII
+Wizardry VII
+Final Fantasy Tactics
+Lufia II
+Wild Arms 2
+Legend of Legaia
+Legend of Dragoon|The Legend of Dragoon
+Lunar: Silver Star Story
+Lunar: Eternal Blue
+Persona 2
+Valkyrie Profile
+Front Mission 3
+Ogre Battle
+Ogre Battle 64
+Fire Emblem: Thracia 776
+Fire Emblem: Genealogy of the Holy War
+Mother 2
+Dragon Warrior Monsters
+Pokemon Green
+Super Mario Bros. 3
+Super Mario Land
+Mario Artist
+Wario Blast
+Donkey Kong Country 3|Donkey Kong Country 3: Dixie Kong's Double Trouble
+Donkey Kong 94
+Star Fox
+Star Fox 2
+Stunt Race FX
+Uniracers
+Link's Awakening DX
+Metroid II
+Pokemon Yellow Version
+Game & Watch Gallery
+Tetris DX
+Tetris Plus
+Tetris 64
+The New Tetris
+Blast Corps
+Killer Instinct
+Killer Instinct Gold
+Killer Instinct 2
+Battletoads in Battlemaniacs
+Mortal Kombat
+Mortal Kombat II|Mortal Kombat 2
+Mortal Kombat 3
+Ultimate Mortal Kombat 3
+Mortal Kombat Trilogy
+Mortal Kombat 4
+Mortal Kombat Mythologies: Sub-Zero
+Mortal Kombat Gold
+Street Fighter II: Champion Edition
+Super Street Fighter II Turbo
+Street Fighter III: 3rd Strike
+Darkstalkers
+Night Warriors
+Vampire Savior
+Rival Schools
+Bloody Roar
+Bloody Roar 2
+Primal Rage
+Clay Fighter
+ClayFighter 63⅓
+Fighters Megamix
+Dead or Alive
+Dead or Alive 2
+Power Stone
+Last Blade
+Mace: The Dark Age
+War Gods
+Tobal No. 1
+Bushido Blade
+Bushido Blade 2
+Psychic Force
+Fighting Vipers
+Virtua Fighter Kids
+Sonic Pocket Adventure
+Sonic Jam
+Sonic Spinball
+Sonic Triple Trouble
+Samba de Amigo
+Seaman
+Ready 2 Rumble Boxing
+NFL 2K
+Virtua Tennis
+Soul Reaver|Legacy of Kain: Soul Reaver
+Blood Omen: Legacy of Kain
+Jersey Devil
+Gex: Enter the Gecko
+Gex 3: Deep Cover Gecko
+Pandemonium!
+Klonoa
+Tombi!|Tomba!
+Tomba! 2
+Mega Man 64
+Mega Man 2
+Bomberman Hero
+Bomberman World
+Space Station Silicon Valley
+Rocket: Robot on Wheels
+Chameleon Twist
+Buck Bumble
+Body Harvest
+Shadowman
+Rayman 2
+Earthworm Jim 3D
+Thrasher: Skate and Destroy
+Coolboarders
+Cool Boarders 2
+Cool Boarders 3
+Twisted Edge Extreme Snowboarding
+Snowboard Kids
+Snowboard Kids 2
+Ridge Racer Type 4
+Need for Speed III: Hot Pursuit
+Road Rash
+Road Rash II
+Road Rash 3
+Road Rash 64
+Destruction Derby 2
+Carmageddon
+Carmageddon II
+Interstate '76
+Grand Theft Auto|GTA
+Grand Theft Auto 2|GTA 2
+Grand Theft Auto: London 1969
+Motocross Madness
+Hydro Thunder
+Cruis'n World
+Cruis'n Exotica
+Top Gear Rally
+Top Gear Overdrive
+Micro Machines
+Micro Machines V3
+Rock & Roll Racing
+Super Off Road
+F1 World Grand Prix
+Colin McRae Rally
+Daytona USA 2
+Scud Race
+Ridge Racer 64
+Wave Race
+Jet Moto 2
+Vigilante 8: 2nd Offense
+Rogue Squadron
+Star Wars: Rebel Assault
+Star Wars: Rebel Assault II
+Star Wars: X-Wing Alliance
+Star Wars: The Phantom Menace
+Star Wars Episode I: The Phantom Menace
+Super Empire Strikes Back
+Super Return of the Jedi
+Wing Commander
+Wing Commander III
+Wing Commander IV
+Privateer
+FreeSpace 2
+Descent II
+Descent: FreeSpace
+MechWarrior 2
+MechWarrior 3
+Earthsiege
+Starsiege: Tribes|Tribes
+Battlezone
+Comanche
+Gunship
+Microsoft Flight Simulator
+Flight Unlimited
+Jane's Combat Flight Simulator
+Ace Combat
+Ace Combat 3: Electrosphere
+Colony Wars
+G-Police
+Command & Conquer: Tiberian Dawn
+Red Alert
+Total Annihilation: Kingdoms
+StarCraft: Brood War|Brood War
+Age of Empires: Rise of Rome
+Age of Kings
+Myth: The Fallen Lords
+Myth II
+Dark Reign
+Battle Isle
+Warhammer: Shadow of the Horned Rat
+Dungeon Keeper
+Dungeon Keeper 2
+Populous
+Populous II
+Theme Hospital
+Sim City|SimCity
+SimCity 3000
+SimCopter
+SimAnt
+SimIsle
+Transport Tycoon
+Transport Tycoon Deluxe
+Capitalism
+Master of Orion II
+Caesar II
+Caesar III
+Lords of the Realm II
+Imperialism
+Europa Universalis
+X-COM: UFO Defense|UFO: Enemy Unknown
+X-COM: Apocalypse
+Jagged Alliance
+Jagged Alliance 2
+Commandos
+Syndicate Wars
+Cannon Fodder 2
+Worms 2
+Lemmings 2
+Lemmings 3D
+The Incredible Machine
+The Lost Mind of Dr. Brain
+Castle of Dr. Brain
+Island of Dr. Brain
+The Humans
+Sam & Max
+Monkey Island 2
+Loom
+King's Quest VI
+Space Quest IV
+Space Quest V
+Space Quest 6
+Police Quest
+Quest for Glory
+Gabriel Knight
+The 7th Guest|7th Guest
+The 11th Hour
+Under a Killing Moon
+The Pandora Directive
+Discworld
+Simon the Sorcerer
+Broken Sword II
+The Longest Journey
+Toonstruck
+Zork Nemesis
+Return to Zork
+Zork: Grand Inquisitor
+Torin's Passage
+Normality
+Pitfall: The Mayan Adventure
+Disney's The Lion King
+The Jungle Book
+Toy Story 2
+A Bug's Life
+Tarzan
+Mulan
+Hercules
+Pocahontas
+Spider-Man and Venom: Maximum Carnage|Maximum Carnage
+X-Men
+X-Men: Mutant Apocalypse
+Batman Returns
+TMNT: Tournament Fighters
+Teenage Mutant Ninja Turtles: The Hyperstone Heist
+Teenage Mutant Ninja Turtles III: The Manhattan Project
+Turtles in Time
+The Simpsons Arcade Game|The Simpsons
+Bart's Nightmare
+Itchy & Scratchy
+Krusty's Super Fun House
+The Simpsons: Bart vs. the World
+Virtual Bart
+Ren & Stimpy
+Rugrats: Search for Reptar
+Animaniacs
+Tiny Toon Adventures: Buster Busts Loose
+Taz-Mania
+Daffy Duck: The Marvin Missions
+Looney Tunes B-Ball
+Space Jam
+Goof Troop
+DuckTales
+TaleSpin
+Mickey's Magical Quest|The Magical Quest
+World of Illusion
+Maui Mallard
+Bonkers
+Pinocchio
+Rugrats
+Frogger
+Q*bert
+Pac-Man 2: The New Adventures
+Centipede
+Asteroids
+Missile Command
+Pong: The Next Level
+Breakout
+Arkanoid
+Bubble Bobble
+Rainbow Islands
+Puzzle Bobble 2
+Bust-a-Move 2
+Puyo Pop
+Columns III
+Panel de Pon
+Klax
+Pipe Mania
+Minesweeper
+Solitaire
+FreeCell
+Hearts
+3D Pinball: Space Cadet|Space Cadet Pinball
+Pinball Fantasies
+Epic Pinball
+Chip's Challenge
+Rodent's Revenge
+JezzBall
+Tetris
+Hover!
+Mavis Beacon Teaches Typing
+Number Munchers
+Word Munchers
+Treasure Mountain!
+Super Solvers: Outnumbered!
+Spellbound
+The Oregon Trail
+Amazon Trail
+Yukon Trail
+The Magic School Bus
+Carmen Sandiego
+Where in the World Is Carmen Sandiego?
+Putt-Putt Joins the Parade
+Putt-Putt Goes to the Moon
+Fatty Bear's Birthday Surprise
+Spy Fox
+Pajama Sam: No Need to Hide When It's Dark Outside
+Freddi Fish and the Case of the Missing Kelp Seeds
+Backyard Soccer
+Backyard Football
+Arthur's Teacher Trouble
+Just Grandma and Me
+Kid Pix
+JumpStart Kindergarten
+Treasure Cove
+Thinkin' Things
+Millie's Math House
+Trudy's Time and Place House
+Bailey's Book House
+I Spy
+The Logical Journey of the Zoombinis
+Gizmos & Gadgets
+Operation Neptune
+Mario Teaches Typing
+Mario's Early Years
+Barbie: Magic Genie Adventure
+Nancy Drew: Secrets Can Kill
+Creatures
+Petz
+Dogz
+Catz
+Babyz
+Meridian 59
+Asheron's Call
+The Realm Online
+Kingdom of the Winds
+Furcadia
+Starsiege
+Delta Force
+Delta Force 2
+SWAT 3
+Spec Ops
+Hidden & Dangerous
+Quake III
+Aliens vs. Predator
+Requiem: Avenging Angel
+Strife
+Corridor 7
+Terminator: Future Shock
+Witchaven
+Catacomb 3-D
+Spear of Destiny
+Blake Stone
+Bio Menace
+Duke Nukem
+Duke Nukem II
+Commander Keen in Goodbye, Galaxy!
+Cosmo's Cosmic Adventure
+Monster Bash
+Secret Agent
+Crystal Caves
+Halloween Harry
+Hocus Pocus
+Jill of the Jungle
+One Must Fall: 2097
+Raptor
+Xargon
+Zone 66
+Overkill
+Major Stryker
+Wacky Wheels
+Skunny Kart
+Prince of Persia
+Prince of Persia 2
+Out of This World
+Abe's Oddysee
+Abe's Exoddus
+Little Big Adventure 2
+Ecstatica
+Alone in the Dark 2
+Alone in the Dark 3
+Bioforge
+Crusader: No Remorse
+Crusader: No Regret
+Magic Carpet
+Magic Carpet 2
+Dungeon Master
+Eye of the Beholder II
+Lands of Lore: Guardians of Destiny
+Stonekeep
+Anvil of Dawn
+Realms of Arkania
+Darklands
+Quest for Glory IV
+Battlespire
+Redguard
+Darkstone
+Revenant
+Septerra Core
+Nocturne
+Omikron: The Nomad Soul
+Heavy Gear

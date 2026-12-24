@@ -856,6 +856,32 @@ Mango tango
 Atomic tangerine
 Klein blue|international klein blue
 Kingfisher
+Buttercream
+Chianti
+Morganite
+Gentian
+Hickory
+Wenge
+Myrtle
+Havana
+Aegean
+Blaze
+Sunrise
+Fire engine
+Pigeon
+Mole
+Greenery
+Mocha mousse
+Sand dollar
+Tiger lily|tigerlily
+Pacific
+Caribbean
+Rosewater
+Dun
+Ermine
+Tangelo
+Gunpowder
+Blonde|blond
 
 [drop]
 # Spellings written under the wrong answer in prompts.js; each is added back above as an answer of its own.

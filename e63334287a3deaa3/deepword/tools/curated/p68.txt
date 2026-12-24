@@ -132,6 +132,53 @@ Cretoxyrhina|ginsu shark
 Otodus
 Ptychodus
 Hybodus
+Whitefin hammerhead
+Atlantic sixgill shark
+Blacktail reef shark
+Small-spotted catshark|lesser spotted dogfish|smallspotted catshark
+Indonesian bamboo shark
+Cenderawasih epaulette shark
+Milne Bay epaulette shark
+Shorttail lanternshark
+American pocket shark
+African dwarf sawshark
+Lanternshark
+Roughshark
+Ground shark
+Ribbontail catshark
+Finback catshark
+Topeshark
+Helicoprion
+Cladoselache
+Stethacanthus
+Edestus
+Xenacanthus
+Orthacanthus
+Scapanorhynchus
+Parotodus
+Otodus angustidens|Carcharocles angustidens
+Otodus chubutensis|Carcharocles chubutensis
+Isurus hastalis|broad-toothed mako|Cosmopolitodus
+Falcatus
+Megalolamna
+Ctenacanthus
+Akmonistion
+Paleocarcharodon
+Ornithoprion
+Sarcoprion
+Otodus obliquus
+Otodus auriculatus|Carcharocles auriculatus
+Cretolamna
+Hemipristis serra
+Carcharodon hubbelli|Hubbell's white shark
+Notidanodon
+Sphenodus
+Bandringa
+Tristychius
+Symmorium
+Thrinacodus
+Doliodus
+Lissodus
 
 [drop]
 

@@ -54,3 +54,519 @@ Gorilla Glue
 Swingline
 Composition Book
 Pink Pearl
+
+[add]
+Pentel GraphGear|graph gear
+Pilot G2|pilot g 2
+Pilot Precise
+Uni Jetstream|jetstream
+Zebra Sarasa|sarasa
+Pentel Sign Pen
+Bic Atlantis
+Bic Round Stic
+Bic Xtra Smooth
+Sharpie S Gel
+Crayola Twistables|twistables
+Crayola Supertips|supertips
+Crayola Colored Pencils
+Crayola Washable Markers
+Crayola Crayons
+Prismacolor Premier
+Prismacolor Scholar
+Faber Castell Polychromos|polychromos
+Faber Castell Pitt|pitt pens
+Derwent Inktense|inktense
+Staedtler Noris|noris
+Staedtler Mars
+Staedtler Lumocolor|lumocolor
+Tombow Dual Brush|dual brush pens
+Tombow Mono|mono eraser
+Sakura Koi|koi watercolors
+Copic Sketch
+Posca|uni posca
+Molotow
+Montana Colors
+Winsor and Newton Cotman|cotman
+Reeves
+Daler Rowney|daler-rowney
+Sennelier
+Holbein
+Schmincke
+Daniel Smith
+M Graham
+Kuretake
+Kuretake Zig|zig markers
+Sakura Cray Pas|cray pas
+Caran d'Ache Neocolor|neocolor
+Lyra
+Stabilo Boss
+Stabilo Point 88
+Schwan Stabilo
+Tombow Fudenosuke|fudenosuke
+Pentel Fude
+Le Pen
+Marvy Uchida|uchida|marvy
+Elmer's Glue Sticks|elmers glue stick
+Elmer's Glitter Glue|glitter glue elmers
+Elmer's School Glue
+Pritt|pritt stick
+Scotch Magic Tape|magic tape
+MT masking tape|mt tape
+Top Flight
+Ucreate
+Sparco
+Universal Office Products
+Smead
+Esselte
+Wilson Jones
+Cardinal binders|cardinal
+Samsill
+JAM Paper
+Amazon Basics|amazonbasics
+Cat and Jack
+Walmart
+Michaels
+Joann|jo ann fabrics
+Hobby Lobby
+Jerry's Artarama|jerrys artarama
+Utrecht
+Cheap Joe's|cheap joes
+Paper Source
+Barnes and Noble
+Office Max|officemax
+Smiggle
+Typo
+Kikki K
+Paperchase
+WHSmith|wh smith
+Ryman
+Pentel Clic Eraser|clic eraser
+Pentel Hi-Polymer|hi polymer eraser
+Tombow Mono Zero|mono zero
+Factis
+Paper Mate Arrowhead
+TI-84|ti 84 plus|ti84
+TI-83|ti 83
+TI-Nspire|ti nspire
+Casio fx|casio fx 991
+Dell
+Lenovo
+Acer
+Asus
+Microsoft Surface
+Microsoft
+iPad
+Apple Pencil
+Logitech
+SanDisk
+Skullcandy
+JLab
+Happy Planner
+Passion Planner
+Panda Planner
+Clever Fox
+Day-Timer|day timer
+Franklin Covey
+Bankers Box
+Sterilite
+Iris USA
+Dymo
+Brother P-touch|p touch
+Brother
+U Brands
+Bostitch
+Classroom Friendly Supplies
+Pilot Spotliter
+Zebra Zazzle
+Sharpie Liquid Highlighter
+Pentel Twist-Erase|twist erase
+Bic Xtra Strong
+Bic Matic
+The North Face
+Gregory
+Deuter
+Mountainsmith
+Arc'teryx|arcteryx
+Baggu
+Bellroy
+Peak Design
+Tumi
+Targus
+Tommy Hilfiger
+Calvin Klein
+Ralph Lauren
+Polo
+Lacoste
+Fila
+New Balance
+Converse
+Jordan|air jordan
+Asics
+Mizuno
+Wilson
+Spalding
+Easton
+Rawlings
+DeMarini
+Rip Curl
+Hurley
+O'Neill|oneill
+Element
+Santa Cruz
+Thrasher
+Bape
+Off-White|off white
+Gucci
+Louis Vuitton
+Prada
+Michael Kors
+Fossil
+Betsey Johnson
+Juicy Couture
+Steve Madden
+Aeropostale
+American Eagle
+Abercrombie|abercrombie and fitch
+Hollister
+Gap
+Old Navy
+Children's Place|the childrens place
+Gymboree
+Carter's|carters
+OshKosh|oshkosh bgosh
+Crckt
+Wildkin
+Pottery Barn Teen|pbteen
+Iron Flask
+Simple Modern
+Zojirushi
+Rubbermaid
+Ziploc
+Tupperware
+OXO
+PlanetBox
+Yumbox
+EasyLunchboxes
+Fit and Fresh
+Built NY
+Traveler's Company|travelers company
+Life Stationery
+Tsubame
+Apica
+Mnemosyne
+Delfonics
+Lihit Lab
+Plus Corporation
+Carl
+Max
+Nakabayashi
+King Jim
+Wingsung
+Jinhao
+Baoke
+Comix
+Snowhite
+Chenguang
+Linc
+Flair
+Rorito
+Hauser
+Add Gel
+Navneet
+Sundaram
+Online Pens
+Geha
+Brunnen
+Exacompta
+Lefranc Bourgeois
+Fabriano
+Hahnemuhle
+Paperblanks
+Filofax
+Smythson
+Victorinox
+Cretacolor
+Jovi
+Alpino
+Plastidecor
+Palomino
+Write Dudes
+Bazic
+Mr Pen
+Geddes
+Fun Express
+Oriental Trading
+Creatology
+Darice
+Craft Smart
+Plaid
+Cricut
+Silhouette
+Sizzix
+Xyron
+Tim Holtz
+Ranger Ink
+Distress Ink
+VersaFine
+Tsukineko
+Hero Arts
+Stampin' Up|stampin up
+Spellbinders
+We R Memory Keepers
+Recollections
+Martha Stewart Crafts
+American Crafts
+Sharpie Creative
+Elmer's Slime
+Glue Dots
+Zots
+Surebonder
+Ad Tech|adtech
+Createx
+Jacquard
+Dylusions
+Tulip
+Rit
+Amaco
+Das clay
+Premo
+Polyform
+Plasticine
+Van Aken
+Victor
+Citizen
+Catiga
+Lemome
+Global Printed Products
+Moleskine planner
+Five Star Zipper Binder
+Mead Five Star Trapper
+Mead Spiral
+Mead Organizer
+Crayola Air Dry Clay
+Crayola Window Markers
+Crayola Fine Line Markers
+Crayola Ultra Clean
+Crayola Color Wonder|color wonder
+Crayola Silly Scents
+Crayola Pip-Squeaks
+Crayola Inspiration Art Case
+Crayola Watercolors
+Crayola Tempera
+Crayola Construction Paper
+Crayola Sidewalk Chalk
+Crayola Glitter Glue
+Crayola Scissors
+Crayola Sharpener
+Crayola Gel FX
+Crayola Metallic
+Crayola Neon
+Crayola Take Note
+Rose Art Crayons
+Expo Neon
+Expo Ultra Fine
+Sharpie Ultra Fine
+Sharpie Retractable
+Sharpie Paint Pen
+Sharpie Brush Tip
+Sharpie Pen
+Sharpie Clear View
+Paper Mate Mirado Black Warrior|mirado black warrior
+Paper Mate Write Bros
+Paper Mate Profile
+Paper Mate Gel
+Paper Mate Liquid Paper|liquid paper
+Bic Wite Out
+Tipp-Ex|tipp ex
+Pentel Correction Tape
+Tombow Mono Correction Tape
+Uni Kuru Toga
+Pilot Dr Grip|dr grip
+Pilot V5
+Pilot Varsity
+Pilot Juice
+Pilot Acroball
+Pilot Metropolitan
+Pilot Kakuno
+Pilot Parallel
+Pilot Iroshizuku|iroshizuku
+Uni Ball Vision
+Uni Ball Signo|signo
+Uni Ball One
+Uni Ball Air
+Uni Pin
+Pentel Sharp
+Pentel Orenz|orenz
+Pentel Brush Pen
+Zebra F 301
+Zebra Sarasa Clip
+Zebra Mildliner
+Zebra Delguard|delguard
+Muji gel pens
+Rotring Tikky|tikky
+Staedtler Triplus|triplus
+Staedtler Pigment Liner
+Staedtler Mars Lumograph|lumograph
+Faber Castell Grip
+Faber Castell 9000
+Faber Castell Albrecht Durer|albrecht durer
+Derwent Coloursoft
+Derwent Graphic
+Derwent Procolour
+Caran d'Ache Luminance|luminance
+Caran d'Ache Supracolor|supracolor
+Prismacolor Verithin|verithin
+Prismacolor Ebony|ebony pencil
+Ohuhu Honolulu
+Arrtx
+Touchnew
+Winsor and Newton Promarker|promarker
+Faber Castell Goldfaber
+Koh i Noor Progresso
+Conte a Paris
+Strathmore 400
+Strathmore Bristol
+Canson XL
+Canson Mi-Teintes
+Arches Watercolor Paper
+Legion Stonehenge|stonehenge paper
+Bee Paper
+Pacon Tru Ray|tru ray
+Pacon SunWorks|sunworks
+Riverside construction paper
+Prang Tempera
+Prang Watercolors
+Blick Studio
+Royal and Langnickel|royal langnickel
+Princeton brushes
+Silver Brush
+Loew Cornell
+Utrecht Artists
+Gamblin
+Rembrandt
+Talens
+Van Gogh paints
+Cobra
+Amsterdam
+Maimeri
+Lukas
+Old Holland
+Michael Harding
+Charvin
+Pebeo
+Ecoline
+Dr Ph Martin's|dr ph martins
+Higgins ink
+Speedball ink
+Sumi ink
+Yasutomo
+Kuretake Gansai Tambi|gansai tambi
+Sakura Pentouch
+Liquitex Basics
+DecoArt Americana|americana paint
+Mont Marte
+Shuttle Art
+Brustro
+Bianyo
+Tooli-Art|tooli art
+US Art Supply
+Paul Rubens
+Himi gouache|himi
+Meeden
+Masterpiece
+Fredrix
+Winsor and Newton Galeria|galeria
+Sargent Art
+Handy Art
+Vallejo|acrylicos vallejo
+Citadel
+Testors
+Tamiya
+Krylon
+Beacon
+Fabri-Tac|fabri tac
+E6000
+Tacky glue
+Elmer's X-treme|elmers xtreme
+Fellowes
+GBC
+Scotch Laminator
+Rexel
+Klutz
+Creativity for Kids
+Kid Made Modern
+Hapinest
+Djeco
+Janod
+Ooly
+Pipsticks
+Mrs Grossman's|mrs grossmans
+Sandylion
+Eureka
+Creative Teaching Press
+Ashley Productions
+Edupress
+Learning Wrap-Ups|learning wrap ups
+Ticonderoga My First
+Five Star Advance
+Oxford Stay-Put|stay put
+Avery Big Tab
+Post-it Flags
+Scotch Expressions
+Gorilla Tape
+Ogio
+Incase
+Thule
+Wenger
+Mancro
+Lekesky
+Abshoo
+Bange
+Kroser
+Lovevook
+Bagsmart
+Mark Ryden
+Taygeer
+Dagne Dover
+Lo and Sons
+Tom Bihn
+Aer
+Nomatic
+Rains
+Topo Designs
+Cotopaxi
+Mystery Ranch
+Bixbee
+Heys
+Mackenzie backpack|pottery barn kids mackenzie
+Fjallraven Re-Kanken
+JanSport SuperBreak|superbreak
+JanSport Right Pack|right pack
+JanSport Big Student|big student
+Nike Elemental
+Nike Brasilia
+Adidas Originals
+Under Armour Hustle
+Herschel Little America
+North Face Jester|jester backpack
+North Face Borealis|borealis
+North Face Recon
+Osprey Daylite
+Patagonia Refugio
+L.L.Bean Deluxe|llbean deluxe
+Lands End ClassMate|lands end classmate
+Vera Bradley Campus
+Kipling Seoul
+Sprayground Shark
+Loungefly Mini
+Yeti Rambler
+Stanley Quencher
+Owala FreeSip|freesip
+Hydro Flask Kids
+Contigo Kids
+CamelBak Eddy|camelbak eddy
+Thermos Funtainer|funtainer
+Bentgo Kids
+PackIt Freezable
+Skip Hop Zoo|skip hop zoo backpack
+Pottery Barn Kids lunchbox

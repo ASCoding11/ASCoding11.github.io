@@ -50,3 +50,606 @@ Rat catcher
 Knocker-upper
 Wheelwright
 Log driver
+
+
+[add]
+Switchboard operator
+Lift attendant
+Bellhop
+Paperboy
+Newsboy
+Paper girl
+Iceman
+Ice cutter
+Ice harvester
+Ice delivery man
+Coalman
+Coal heaver
+Gas lamp lighter
+Link boy
+Crossing sweeper
+Street sweeper
+Mudlark
+Tosher
+Sewer hunter
+Pure finder
+Bone collector
+Rag and bone man
+Tinker
+Knife grinder
+Scissors grinder
+Chair mender
+Umbrella mender
+Clock winder
+Pot mender
+Hurdy-gurdy man
+Ballad seller
+Broadside seller
+Bill poster
+Sandwich board man
+Town clerk
+Notary scribe
+Comptometer operator
+Human computer
+Card punch operator
+Telex operator
+Teletype operator
+Morse code operator
+Wireless operator
+Radio operator
+Pager salesman
+Film projectionist
+Photo developer
+Darkroom worker
+Tintype photographer
+Daguerreotypist
+Sign painter
+Silhouette cutter
+Cartographer
+Compositor
+Linotype operator
+Hot metal typesetter
+Printer's devil
+Encyclopedia salesman
+Vacuum cleaner salesman
+Fuller Brush man
+Avon lady
+Tupperware lady
+Milk delivery driver
+Bread delivery man
+Egg man
+Knife sharpener
+Fish peddler
+Hawker
+Huckster
+Muffin man
+Pie man
+Hot chestnut seller
+Lavender seller
+Flower girl
+Watercress seller
+Orange seller
+Match seller
+Chamber maid
+Laundress
+Washerwoman
+Ironing lady
+Wet nurse
+Nursemaid
+Housemaid
+Parlourmaid
+Kitchen maid
+Cook maid
+Lady's maid
+Hall boy
+Boot boy
+Under-butler
+Coachman
+Postilion
+Hackney driver
+Horse and buggy driver
+Teamster
+Muleteer
+Mule skinner
+Drover
+Cattle drover
+Cowpuncher
+Wrangler
+Trail boss
+Chuckwagon cook
+Stagecoach guard
+Shotgun messenger
+Express rider
+Mail coach driver
+Postrider
+Courier on horseback
+Lighthouse attendant
+Lightship crew
+Signalman
+Semaphore operator
+Railroad telegrapher
+Stoker
+Coal trimmer
+Pullman porter
+Railway porter
+Station master
+Ticket puncher
+Lift boy
+Elevator boy
+Bowling alley pinboy|pinboy
+Caddie
+Ball boy
+Usherette
+Cigarette girl
+Hatcheck girl
+Telephone girl
+Switchboard girl
+Typing pool typist
+Carbon copy clerk
+Mimeograph operator
+Shorthand writer
+Scrivener
+Copy boy
+Office boy
+Errand boy
+Messenger boy
+Telegram boy
+Bicycle messenger
+Rickshaw puller
+Sedan chair carrier
+Palanquin bearer
+Water bearer
+Water seller
+Aguador
+Night soil collector
+Gong farmer
+Privy cleaner
+Dustman
+Ash collector
+Chimney boy
+Climbing boy
+Sweep
+Ratcatcher
+Mole catcher
+Vermin catcher
+Leech gatherer
+Lamp trimmer
+Candle snuffer
+Chandler
+Tallow chandler
+Wax chandler
+Saltpeter man
+Powder monkey
+Gunner's mate
+Ship's boy
+Galley slave
+Bargeman
+Bargee
+Lighterman
+Waterman
+Lock keeper
+Toll keeper
+Tollbooth operator
+Turnpike keeper
+Gaoler|jailer
+Turnkey
+Hangman
+Executioner
+Headsman
+Torturer
+Beadle
+Bellman
+Pursuivant
+Page boy
+Yeoman
+Man-at-arms
+Longbowman
+Crossbowman
+Pikeman
+Musketeer
+Halberdier
+Cavalry trooper
+Dragoon
+Hussar
+Lancer
+Grenadier
+Sapper
+Siege engineer
+Catapult operator
+Trebuchet operator
+Castle guard
+Moat keeper
+Jouster
+Tournament knight
+Court jester
+Fool
+Court musician
+Lutenist
+Mummer
+Minstrel singer
+Troubadour poet
+Griot
+Skald
+Scop
+Monk scribe
+Rubricator
+Parchmenter
+Vellum maker
+Ink maker
+Quill cutter
+Lamp maker
+Lantern maker
+Cask maker
+Barrel maker
+Coachbuilder
+Carriage maker
+Harness maker
+Bridle maker
+Lorimer
+Spurrier
+Horseshoer
+Whitesmith
+Bladesmith
+Chainmail maker
+Helmet maker
+Shield maker
+Bowyer
+Arrowsmith
+Pin maker
+Needle maker
+Thimble maker
+Comb maker
+Horn worker
+Bone carver
+Ivory carver
+Turner
+Bodger
+Chair bodger
+Clog maker
+Patten maker
+Cobbler
+Leather tanner
+Currier
+Furrier
+Capper
+Bonnet maker
+Corsetiere
+Stay maker
+Mantua maker
+Draper
+Mercer
+Handloom weaver
+Carder
+Comber
+Tenter
+Shearman
+Cloth finisher
+Lacemaker
+Tapestry weaver
+Rug maker
+Feather dresser
+Plumassier
+Wigmaker|peruke maker
+Bloodletter
+Leech doctor
+Tooth puller
+Bonesetter
+Soda fountain clerk
+Malt shop worker
+Drive-in carhop|carhop
+Roller skating waitress
+Gas jockey
+Service station attendant
+Milk bottle washer
+Bottle washer
+Maltster
+Moonshiner
+Bootlegger
+Rum runner
+Saloon keeper
+Barkeep
+Innkeeper
+Tavern keeper
+Alewife
+Hostler
+Coach guard
+Mail guard
+Highwayman
+Pirate captain
+Privateer captain
+Whaling captain
+Clipper ship sailor
+Topman
+Bosun
+Quartermaster
+Ship's surgeon
+Conquistador
+Prospector
+Forty-niner
+Panhandler
+Canary keeper
+Pit pony driver
+Hurrier
+Trapper
+Door trapper
+Chain maker
+Lens grinder
+Spectacle maker
+Clockmaker
+Organ builder
+Harpsichord maker
+Bell founder
+Bell ringer
+Campanologist
+Verger
+Gravedigger
+Professional mourner
+Funeral mute
+Body snatcher
+Resurrectionist
+Coffin maker
+Pargeter
+Lime burner
+Charcoal maker
+Collier
+Log roller
+River driver
+Raftsman
+Timber rafter
+Sawyer
+Pit sawyer
+Top sawyer
+Hewer
+Shingle maker
+Guild master
+Windmiller
+Water miller
+Millwright
+Knacker
+Poulterer
+Cowherd
+Shepherdess
+Gooseherd
+Oxherd
+Ploughman
+Reaper
+Gleaner
+Winnower
+Hedger
+Ditcher
+Dry stone waller
+Haymaker
+Hired man
+Sharecropper
+Tenant farmer
+Villein
+Cottar
+Chamberlain
+Seneschal
+Majordomo
+Cupbearer
+Pantler
+Spit turner
+Turnspit
+Scullion
+Kitchen boy
+Austringer
+Huntsman
+Gamekeeper
+Verderer
+Warrener
+Beekeeper with skep
+Honey gatherer
+Herb gatherer
+Wise woman
+Cunning man
+Soothsayer
+Court astronomer
+Court painter
+Court magician
+Sideshow performer
+Freak show barker
+Carnival barker
+Medicine show man
+Patent medicine seller
+Tooth drawer
+Dancing bear trainer
+Punch and Judy man
+Vaudeville comedian
+Silent film actor
+Silent movie pianist
+Radio drama actor
+Sound effects artist for radio
+Cinema organist
+Newsreel cameraman
+Telegraph messenger
+Pneumatic tube operator
+Typewriter repairer
+Video rental clerk
+Blockbuster employee
+Film photo lab worker
+Fotomat clerk
+Payphone repairman
+Phone booth repairer
+TV repairman
+Radio repairman
+VCR technician
+Phone book compiler
+Floppy disk maker
+Pager technician
+Answering service operator
+Toll operator
+Elevator starter
+Abacus operator
+Slide rule maker
+Pea picker
+Hop picker
+Cotton picker
+Hansom cab driver
+Trolley car driver
+Streetcar conductor
+Tram conductor
+Cable car gripman
+Motorman
+Lift operator
+Cigar roller
+Cigar maker
+Tobacco twister
+Pipe maker
+Snuff maker
+Matchmaker
+Marriage broker
+Town matchmaker
+Letter writer
+Public letter writer
+Dictaphone typist
+Telephone exchange operator
+Jukebox repairman
+Record presser
+Cassette duplicator
+Telegraph boy
+Film splicer
+Theater organist
+Phonograph salesman
+Gramophone repairman
+Radio tube tester
+Toll bridge collector
+Rag man
+Horse trader
+Horse breaker
+Bronc buster
+Livery stable keeper
+Spoke maker
+Hooper
+Candle dipper
+Whale oil merchant
+Collar maker
+Starcher
+Mangler
+Potash maker
+Flintknapper
+Gunflint maker
+Cannon founder
+Cannoneer
+Arquebusier
+Castellan
+Heraldic painter
+Copy clerk
+Postboy
+Post rider
+Shotgun rider
+Wagon master
+Bullwhacker
+Hoggee
+Lock tender
+Navvy
+Tie hack
+Track walker
+Section hand
+Call boy
+Car knocker
+Engine wiper
+Telegraph lineman
+Floorwalker
+Cash girl
+Cash boy
+Shopwalker
+Feather curler
+Bootblack
+Shoeblack
+Pew opener
+Organ pumper
+Organ blower
+Bellows boy
+Indulgence seller
+Pardoner
+Summoner
+Anchorite
+Anchoress
+Relic seller
+Ale conner
+Ale taster
+Tallyman
+Mintmaster
+Moneyer
+Gold panner
+Ironmaster
+Puddler
+Anchor smith
+Shipsmith
+Oakum picker
+Ropewalk worker
+Net mender
+Herring girl
+Kipperer
+Salter
+Blubber boiler
+Scrimshander
+Figurehead carver
+Ship chandler
+Block maker
+Fog bell ringer
+Foghorn operator
+Wrecker
+Surfman
+Life-saving station keeper
+Customs riding officer
+Exciseman
+Tax farmer
+Tithe collector
+Insurance man
+Bible salesman
+Pack peddler
+Tin peddler
+Yankee peddler
+Chair caner
+Hurdle maker
+Lath maker
+Peat cutter
+Reed cutter
+Fowler
+Bird catcher
+Dog whipper
+Honey dipper
+Cinder sifter
+Bone grubber
+Rag sorter
+Totter
+Chair bottomer
+Phrenologist
+Mesmerist
+Drummer salesman
+Commercial traveler
+Telegraphist
+Marconi operator
+Typewriter salesman
+Adding machine operator
+Billing machine operator
+Tabulating machine operator
+Tape librarian
+Microfilm technician
+Card catalog clerk
+Directory assistance operator
+Long-distance operator
+Singing telegram performer
+Candy striper
+Automat attendant
+Hokey pokey man
+Dancing master
+Coach painter
+Harness polisher
+Ice wagon driver
+Coal delivery man
+Milk float driver
+Telephone switchboard operator
+Lift girl
+Cinema projectionist
+Telex clerk
+Video store manager
+Film processor
+Photo booth attendant
+Clock tower keeper
+Weather vane maker
+Saltpetre collector
+Sedan chair porter
+Hurdy-gurdy player

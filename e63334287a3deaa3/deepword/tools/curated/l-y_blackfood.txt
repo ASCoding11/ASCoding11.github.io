@@ -42,3 +42,281 @@ huitlacoche
 black pudding
 black truffles
 salmiakki
+
+[add]
+Kombu
+Hijiki
+Arame
+Laver
+Laverbread
+Black trumpet mushrooms
+Black morels
+Black tahini
+Black sesame latte
+Chunjang
+Black cardamom
+Black cumin
+Black mustard seeds
+Black lime|dried lime
+Black peppercorns
+Kala namak
+Black lava salt
+Black sapote
+Black Krim tomato
+Black Beauty eggplant
+Black zucchini
+Black Aztec corn
+Black popcorn
+Black barley
+Wild rice
+Black soybeans
+Urad dal|black gram
+Black turtle beans
+Black mulberries
+Black elderberry
+Aronia|black chokeberry
+Black raisins
+Blackcurrant jam
+Blackberry jam
+Black cherry jam
+Jaboticaba
+Black seedless grapes
+Concord grapes
+Boudin noir
+Ayam cemani
+Blackened catfish
+Blackened redfish
+Blackened salmon
+Blackened shrimp
+Black Forest ham
+Cuttlefish ink
+Nero di seppia|pasta al nero
+Squid ink bread
+Black garlic ramen
+Mayu|black garlic oil
+Kuro tamago|black eggs
+Black chicken soup
+Frijoles negros
+Black bean chili
+Salsa negra
+Black bean garlic sauce
+Oyster sauce
+Black garlic paste
+Blackstrap molasses
+Black treacle|treacle
+Black Jacks
+Blackjack gum
+Mason Black Crows|black crows
+Pontefract cakes
+Nibs
+Panda licorice
+Kookaburra licorice
+Dutch drop|drop
+Black gumdrops
+Black cotton candy
+Devils food cake
+Black Forest cake
+Black magic cake
+Black bottom pie
+Black bun
+Black cake|Caribbean black cake
+Black sesame cake
+Black sesame macarons
+Charcoal bread
+Charcoal waffles
+Charcoal macarons
+Black cheese|charcoal cheddar
+Black vanilla soft serve
+Goth latte|charcoal latte
+Black latte
+Turkish coffee
+Greek coffee
+Ristretto
+Lungo
+Kopi O
+Kopi tubruk
+Drip coffee
+Pour over coffee
+French press coffee
+Percolator coffee
+Cowboy coffee
+Red eye
+Black eye coffee
+Assam tea
+Darjeeling tea
+Earl Grey
+English Breakfast tea
+Irish Breakfast tea
+Lapsang souchong
+Keemun
+Pu erh
+Russian Caravan
+Kokuto|Okinawan black sugar
+Black sugar
+Kuromitsu
+Xian cao
+Bubur pulut hitam|black glutinous rice pudding
+Black rice pudding
+Black sesame tangyuan
+Black goji berries
+Blackcurrant juice
+Ribena
+Black cherry juice
+Blackberry juice
+Elderberry syrup
+Aronia juice
+Kvass
+Malta|Malta Goya
+Sarsaparilla
+Birch beer
+Root beer float
+Burnt cheesecake|Basque burnt cheesecake
+Socarrat|scorched rice
+Charred corn
+Charred peppers
+Nicoise olives
+Gaeta olives
+Oil cured olives
+Perigord truffle
+Black truffle oil
+Kuromame
+Kurozu
+Yokan
+Heukimja juk|black sesame porridge
+Kongjaban
+Black fungus salad
+Black glutinous rice
+Kala chana
+Dal makhani
+Kala jamun
+Jamun|java plum
+Black bean brownies
+Black cocoa
+Extra dark chocolate
+Black frosting|black icing
+Black food coloring
+Black fondant
+Black sprinkles
+Black candy melts
+Black buttercream
+Black macarons
+Black bread
+Borodinsky bread
+Pumpernickel
+Black rye bread
+Rugbrod
+Schwarzbrot
+Squid ink baguette
+Kuro burger|black burger
+Black pasta
+Squid ink noodles
+Black water|Blk water
+Squid ink aioli
+Black olive bread
+Kaszanka
+Moronga
+Mustamakkara
+Drisheen
+Black Dots
+Black Swedish fish
+Black taffy
+Densuke watermelon|black watermelon
+Black salsify|scorzonera
+Cavolo nero|black kale
+Black chia seeds
+Black poppy seeds
+Black huckleberries
+Crowberries
+Black garlic chips
+Black garlic honey
+Black sesame cookies
+Black sesame bread
+Black sesame milk
+Black sesame tea
+Black soybean milk
+Black soybean tea
+Black bean tofu
+Black tofu
+Black ramen
+Black bean dumplings
+Black truffle pasta
+Squid ink paella
+Black paella
+Black bao|charcoal bao
+Black mochi
+Black sesame daifuku
+Black sesame roll
+Black sesame swiss roll
+Black sesame cheesecake
+Black cocoa cookies
+Black velvet cake
+Black licorice ice cream
+Licorice ice cream
+Espresso shot
+Charred eggplant
+Black bean enchiladas
+Black bean tacos
+Black bean quesadilla
+Black bean chicken
+Black bean beef
+Blackened steak
+Blackened tilapia
+Blackened mahi mahi
+Blackened pork chops
+Black sesame brittle
+Black sesame candy
+Black sesame halva
+Black sesame crackers
+Black garlic butter
+Black garlic salt
+Black garlic sauce
+Black truffle butter
+Black truffle salt
+Blackcurrant tea
+Black cherry tea
+Blackberry pie
+Blackberry cobbler
+Blackberry crumble
+Blackcurrant pastilles
+Licorice laces
+Tyrkisk Peber|Turkish pepper candy
+Lakritsi|Finnish licorice
+Squid ink crackers
+Squid ink chips
+Black bean chips
+Black rice crackers
+Nori chips
+Gimbap
+Temaki|hand roll
+Hijiki salad
+Black pudding scotch egg
+Tinto
+Short black
+Cafe noir
+Dark roast coffee
+French roast
+Italian roast
+Black ivory coffee
+Black barley tea
+Black cherry pie
+Blackcurrant pie
+Oreo cake
+Oreo cheesecake
+Famous Chocolate Wafers
+Pumpernickel bagel
+Squid ink bagel
+Charcoal bagel
+Charcoal pancakes
+Charcoal donut
+Black tortillas
+Black rice sushi
+Black rice noodles
+Black bean pasta
+Black soybean pasta
+Black garlic hummus
+Black lentil soup
+Black quinoa salad
+Black chickpea curry
+Black sesame smoothie
+Black goji tea
+Charcoal smoothie

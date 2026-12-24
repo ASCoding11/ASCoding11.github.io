@@ -45,3 +45,693 @@ spring equinox
 crocus
 tadpoles
 geese flying north
+
+[add]
+Buds|budding trees|tree buds
+Blossoms|blossom
+Catkins
+Swallows returning|swallows|barn swallow
+Cuckoo|cuckoo calling
+Migrating birds|bird migration|birds returning
+Sap rising|sap flowing
+Thaw|spring thaw
+Snowmelt
+Melting icicles|dripping icicles
+Ice breakup|ice out|river ice breaking
+Frogs croaking|frog chorus
+Frogspawn|frog eggs
+Toadspawn|toad eggs
+Wood anemone
+Celandine|lesser celandine
+Cowslip
+Coltsfoot
+Wild garlic|ramps|ramsons
+Fiddleheads
+Blackthorn blossom
+Hawthorn blossom|may blossom
+Cherry blossom festival
+Plum blossoms
+Peach blossoms
+Pear blossoms
+Redbud
+Wisteria
+Rhododendron
+Camellia
+Daphne
+Winter aconite
+Scilla|squill
+Glory of the snow
+Bloodroot
+Hepatica
+Dutchman's breeches
+Mayapple
+Marsh marigold
+Spring beauty
+Jack in the pulpit
+Bleeding heart
+Poppies
+California poppies
+Bluebonnets
+Lupines
+Fruit trees flowering
+Willow leaves
+Birch leaves
+Oak catkins
+Hazel catkins
+Pollen count rising|high pollen
+Hay fever|allergies
+Bird nesting|nest building
+Bird eggs|robin eggs
+Dawn chorus
+Birdsong in the morning
+Woodpecker drumming
+Geese returning|canada geese
+Sandhill cranes migrating
+Storks returning
+Red-winged blackbird|red winged blackbirds
+Bluebirds
+Orioles
+Warblers
+Killdeer
+Ospreys returning
+Turkey vultures returning
+Hummingbirds returning
+Mating dance|courtship displays
+Grouse drumming
+Woodcock sky dance|woodcock
+Boxing hares|mad march hare
+Leverets
+Kits
+Kids|baby goats
+Piglets
+Cubs
+Ducks pairing up
+Mallard ducklings
+Cygnets
+Baby squirrels
+Newborn fawns
+Hedgehogs waking up
+Hibernation ending|animals waking from hibernation
+Bats emerging
+Bumblebee queens
+Honeybees swarming|swarming bees
+Butterfly emergence|first butterfly
+Mourning cloak butterfly
+Brimstone butterfly
+Cabbage white butterfly
+Moths
+Mayflies
+Cicadas
+Fireflies
+Earthworms on the sidewalk
+Ticks
+Gnats
+Aphids
+Bees buzzing
+Ant hills
+Salmon running|smelt run
+Spawning frogs
+Turtles basking
+Snakes sunning
+Lizards
+Newts
+Garter snakes
+Spring rain|april showers
+Spring showers
+Drizzle
+Hail
+Sleet
+Spring storms
+Muddy ground|mud season
+Rising streams|spring runoff
+Thawing ground|frost leaving the ground
+Last frost
+Late frost
+Warm sunshine|sunshine
+Lengthening days|days getting longer
+Vernal equinox|march equinox
+Green shoots|shoots
+Sprouts
+Bulbs coming up
+Grass growing|grass turning green
+New leaves|leaf out
+Fresh green leaves
+Unfurling leaves
+Clover blooming
+Daisies
+Forget me nots
+Tulip fields
+Daffodil fields
+Crocuses in the lawn
+Fruit blossoms
+Orchard blossoms
+Apple blossom time
+Spring flowers
+Flowering trees
+Flowering shrubs
+Lambing season|lambing
+Calving season|calving
+Nesting season
+Spring migration
+Whale calves
+Gray whale migration
+Seal pups
+Butterfly migration
+Monarchs returning
+Cherry trees blooming
+Blooming dogwood
+Lilac blooming
+Bees on flowers
+Birds singing
+Chirping birds|chirping
+Woodpeckers pecking
+Frogs singing
+Peepers
+Mosquito larvae
+Tadpoles in ponds
+Pond life
+Algae blooms|algae
+Lilypads
+Cattails sprouting
+Morel mushrooms
+Ramps foraging
+Dandelion clocks|dandelion seeds
+Fluffy seeds
+Willow fluff
+Cottonwood fluff
+Maple seeds|helicopters|whirlybirds
+Elm seeds
+Tree sap
+Maple sugaring
+Birch sap
+Rainbows after rain
+Warmer nights
+Spring breeze
+Smell of flowers|flower scent
+Smell of fresh cut grass
+Fresh earth smell|petrichor
+Thunder
+Lightning
+Fog
+Mild weather
+Snow crocus
+Lenten rose
+Iris blooming
+Peonies sprouting
+Hosta shoots
+Rhubarb sprouting
+Spinach
+Radishes
+Spring onions
+Artichokes
+Fava beans
+Fresh herbs
+Mint
+Chives
+Baby lettuce
+Wild strawberries
+Blossoming fruit trees
+Gooseberries flowering
+Swifts arriving|swifts
+House martins
+Chiffchaff
+Nightingale|nightingales singing
+Skylark|skylarks
+Lapwing
+Curlew
+Puffins returning
+Terns returning
+Pelicans
+Herons nesting|heron
+Egrets
+Eagle nests|eagles nesting
+Owlets
+Baby foxes|fox kits
+Baby raccoons
+Baby skunks
+Bunnies in the yard
+Ground squirrels
+Marmots waking|marmot
+Prairie dogs
+Badger cubs
+Otters
+Beavers
+Elk calves
+Moose calves
+Bison calves
+Wildebeest calving
+Alligators nesting
+Sea turtles nesting
+Horseshoe crabs spawning
+Grunion run
+Herring spawning
+Shad run
+Trout rising
+Insects buzzing
+Wasps
+Hornets
+Crane flies
+Lacewings
+Damselflies
+Grasshoppers
+Beetles
+June bugs
+Pill bugs
+Slugs
+Spider webs
+Cobwebs with dew
+Fresh dew
+Morning frost melting
+Wildflower meadows
+Green hills
+Green fields
+Blooming desert
+Cactus flowers
+Ocotillo blooming
+Joshua tree blooming
+Yucca blooms
+Palo verde blooms
+Jacaranda
+Tulip tree
+Flowering crabapple|crabapple blossoms
+Bradford pear|callery pear blossoms
+Serviceberry|shadbush|juneberry
+Witch hazel
+Mimosa
+Acacia blossom|wattle
+Almond blossoms
+Orange blossoms
+Lemon blossoms
+Lily
+Hellebores
+Freesia
+Ranunculus
+Sweet peas
+Foxgloves
+Ragged robin
+Red campion
+Cuckooflower
+Speedwell
+Buttercups in fields
+Wood sorrel
+Wild violets
+Trout lily
+Shooting star
+Pasque flower
+Prairie smoke
+Phlox
+Creeping phlox
+Candytuft
+Alyssum
+Sea thrift
+Saxifrage
+Lady's smock
+Wildflowers blooming
+Plant growth
+Easter lilies
+Chickens laying more eggs
+Hens laying
+Shedding|animals shedding winter coats
+Moulting|molting
+Antlers growing
+Stags shedding antlers
+Bucks in velvet
+Fledglings
+Hatchlings
+Eggs hatching
+Chicks hatching
+Bird pairs
+Mating season
+Spawning season
+Butterfly chrysalis
+Metamorphosis
+Caterpillars hatching
+Tent caterpillars
+Bees collecting pollen
+Pollination
+Clouds of pollen
+Pollen on cars
+Yellow pollen
+Melting snowbanks
+Patches of grass
+Snow disappearing
+Icicles melting
+Frozen lake melting
+Streams flowing
+Babbling brooks
+Waterfalls
+Flood season
+Woodland bluebells
+Wood violets
+Dog violets
+Primula
+Oxlip
+Daffodils nodding
+Wild daffodils
+Lent lily
+Snakeshead fritillary|fritillary
+Crown imperial
+Tulip tree blossom
+Grape vines budding
+Buds swelling
+Bud break
+Sticky buds|horse chestnut buds
+Horse chestnut candles
+Lime trees leafing
+Beech leaves
+Oak leaves
+Maple buds
+Red maple flowers
+Elm flowers
+Cherry plum
+Damson blossom
+Sloe blossom
+Cow parsley
+Queen Anne's lace
+Garlic mustard
+Stinging nettles sprouting|nettles
+Cleavers
+Chickweed
+Dead nettle
+Ground ivy
+Bugle
+Wood spurge
+Dog's mercury
+Bluebell woods
+Primroses on banks
+Daisies in the lawn
+Clover leaves
+Grass seed heads
+Sedges flowering
+Rushes sprouting
+Reeds growing
+Water crowfoot
+Kingcups
+Flag iris
+Water forget me not
+Frog chorus at night
+Toads migrating|toad crossing
+Newts in ponds
+Salamander migration|salamander crossing
+Spotted salamanders
+Wood frogs
+Spring salamanders
+Vernal pools|vernal pool
+Ephemeral ponds
+Snowmelt ponds
+Spring creeks
+Swollen rivers
+Rushing rivers
+Muddy rivers
+Ice jams
+Breaking ice
+Thin ice
+Avalanches
+Snow avalanches
+Slush
+Wet snow
+Spring snow
+Graupel
+Rain showers
+Soft rain
+Warm rain
+Thundershowers
+Squall lines
+Gusty winds
+March winds|march winds
+Windy days
+Changeable weather
+Warm spells
+Cold snaps
+Late snowfall
+Morning mist
+Dewy grass
+Long twilight
+Brighter mornings
+Sun higher in the sky
+Stronger sunshine
+Warmer soil
+Soil warming
+Earthworms surfacing
+Robin pulling worms
+Robins singing
+Blackbirds singing
+Song thrush
+Mistle thrush
+Wrens singing
+Chaffinch song
+Starlings nesting
+Sparrows nesting
+House sparrows chirping
+Rooks nesting|rookery building
+Crows building nests
+Magpies nesting
+Wood pigeons cooing
+Collared doves
+Mourning doves cooing
+Turtle doves
+Phoebe
+Eastern phoebe
+Tree swallows
+Purple martins
+Chimney swifts
+Barn owls
+Tawny owls calling
+Great horned owlets
+Bald eagle chicks|eaglets
+Osprey nests
+Red kites
+Buzzards soaring
+Kestrels hovering
+Peregrine chicks
+Goslings on the pond
+Cygnets on the river
+Mallards pairing
+Wood ducks
+Loons returning
+Grebes dancing
+Great crested grebes
+Coots nesting
+Moorhens
+Oystercatchers
+Avocets
+Sandpipers
+Plovers
+Snipe drumming
+Lapwings tumbling
+Skylarks singing
+Meadowlarks
+Bobolinks
+Indigo bunting
+Goldfinches turning yellow
+American goldfinch
+Rose breasted grosbeak
+Scarlet tanager
+Baltimore oriole
+Ruby throated hummingbird
+Yellow warbler
+Common yellowthroat
+Catbirds
+Brown thrasher
+Mockingbirds singing
+Whip poor will
+Nighthawks
+Chuck will's widow
+Cranes dancing
+Whooping cranes
+Snow geese migrating
+Tundra swans
+Arctic terns
+Swallows nesting
+Sand martins
+Cuckoo song
+Golden oriole
+Wagtails
+Pied flycatcher
+Redstarts
+Willow warbler
+Blackcap
+Whitethroat
+Chiffchaffs calling
+Wheatears
+Ring ouzel
+Kingfishers nesting
+Frog eggs in ponds
+Toad tadpoles
+Stickleback nesting
+Minnows
+Carp spawning
+Pike spawning
+Walleye run
+Sucker run
+Steelhead run
+Alewife run
+Eels migrating|elvers
+Glass eels
+Crabs moulting
+Jellyfish blooms
+Plankton bloom
+Spring bloom
+Seaweed growing
+Kelp growing
+Sea lions pupping
+Elephant seals
+Harbor seal pups
+Puffins nesting
+Gannets returning
+Humpback whales migrating
+Dolphin calves
+Butterflies on flowers
+Orange tip butterfly
+Peacock butterfly
+Small tortoiseshell
+Comma butterfly
+Red admiral
+Painted lady migration
+Holly blue
+Swallowtail butterfly
+Tiger swallowtail
+Spring azure
+Cabbage moths
+Luna moth
+Cecropia moth
+Emperor moth
+Bee flies
+Hoverflies
+Mason bees
+Mining bees
+Carpenter bees
+Bumblebees buzzing
+Queen wasps
+Paper wasps
+Ladybirds waking up
+Seven spot ladybird
+Click beetles
+Ground beetles
+Water beetles
+Pond skaters|water striders
+Whirligig beetles
+Water boatmen
+Dragonfly nymphs
+Caddisflies
+Stoneflies
+Midges
+Blackflies
+No see ums
+Wolf spiders
+Garden spiders
+Orb weavers
+Jumping spiders
+Ticks waking
+Snails emerging
+Slugs after rain
+Frogs croaking at dusk
+Bullfrogs
+Tree frogs
+Chorus frogs
+Leopard frogs
+American toads trilling
+Box turtles
+Painted turtles
+Snapping turtles
+Tortoises waking
+Rattlesnakes emerging
+Adders basking
+Bats foraging
+Hedgehogs foraging
+Badgers foraging
+Foxes with cubs
+Wolves with pups|wolf pups
+Coyote pups
+Bear with cubs
+Grizzly bears waking
+Black bears emerging
+Polar bear cubs
+Caribou migrating
+Pronghorn fawns
+Bighorn lambs
+Mountain goat kids
+Rabbits mating
+Hares boxing
+Squirrels chasing
+Chipmunks emerging
+Woodchucks emerging
+Prairie dog pups
+Moles digging|molehills
+Opossum babies
+Raccoon kits
+Skunk kits
+Beaver kits
+Otter pups
+Stoats changing coat|stoats
+Snowshoe hares turning brown
+Deer losing winter coat
+Deer grazing
+Ducklings swimming
+Chicks peeping
+Bunnies hopping
+Lambs frolicking|lambs skipping
+Goats kidding
+Piglets in the mud
+Farm babies
+Calves in the field
+Foals in the field
+Grass growing fast
+Lawns greening
+Green meadows
+Winter wheat growing
+Crops sprouting
+Corn sprouting
+Rapeseed fields|canola fields
+Mustard fields
+Fruit set
+Cherries forming
+Baby apples
+Strawberry flowers
+Blueberry blossoms
+Raspberry canes
+Grapevine buds
+Mango blossoms
+Citrus blossoms
+Bean sprouts
+Pea shoots
+Dandelion greens
+Fiddlehead ferns
+Elderflower
+Sweet woodruff
+Lily of the valley scent
+Lilac scent
+Hyacinth scent
+Honeysuckle
+Clematis
+Rose buds
+Tulip buds
+Peony buds
+Magnolia buds
+Bulbs flowering
+Alliums
+Muscari
+Chionodoxa
+Puschkinia
+Erythronium
+Wild ginger
+Wild geranium
+Columbines blooming
+Lady slipper orchids
+Orchids blooming
+Wild orchids
+Early purple orchid
+Cowslips in meadows
+Ragged robin flowers
+Lupines blooming
+Indian paintbrush
+Texas bluebonnets
+Wildflower season
+Poppy fields
+Desert wildflowers
+Desert lilies
+Brittlebush
+Cactus blooms
+Prickly pear flowers
+Agave blooming
+Saguaro flowers

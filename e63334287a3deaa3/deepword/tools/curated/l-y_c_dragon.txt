@@ -41,3 +41,495 @@ Figment
 Cassie
 Kazul
 Tiamat
+
+[add]
+Singetail
+Snafflefang
+Shellfire
+Flame Whipper
+Sweet Death
+Thunderpede
+Hobgobbler
+Groncicle
+Night Terror
+Tide Glider
+Mudraker
+Ultra Necrozma
+Black Kyurem
+White Kyurem
+Mega Rayquaza
+Mega Salamence
+Mega Garchomp
+Blue Eyes Chaos MAX Dragon
+Clear Wing Synchro Dragon
+Dark Rebellion Xyz Dragon
+Starving Venom Fusion Dragon
+Firewall Dragon
+Borreload Dragon
+Harpie's Pet Dragon
+Cyber End Dragon
+Cyber Twin Dragon
+Thousand Dragon
+Twin Headed Thunder Dragon
+Tri Horned Dragon
+Black Skull Dragon
+Meteor Black Dragon
+Red Eyes Darkness Metal Dragon
+Gaping Dragon
+Hellkite Dragon
+King of the Storm
+Ancient Dragon
+Sinh the Slumbering Dragon
+Divine Dragon
+Glintstone Dragon Smarag
+Glintstone Dragon Adula
+Grigori
+Ur Dragon
+Landia
+Bahamut ZERO
+Kirin
+Zorah Magdaros
+Xeno'jiiva|xenojiiva
+Kulve Taroth
+Namielle
+Amatsu
+Narwa
+Ibushi
+Gaismagorm
+Dire Miralis
+Ebyssian
+Tarecgosa
+Sarkareth
+Merithra
+Ansur
+Saesenthessis
+Myrgtabrakke
+Ocvist
+Eustace|Eustace Scrubb
+Nazboo
+Beau
+Albion
+Tannin
+Ophis
+Great Red
+Omega Shenron
+Momonosuke
+Dragoon
+L Drago
+Siveth
+Gorbash
+Eborsisk
+Narissa
+Madam Mim
+Apep
+Mizuchi
+Kiyohime
+Colchian dragon
+Ismenian dragon|dragon of Ares
+Linton Worm
+Sockburn Worm
+Dragon of Mordiford
+Graoully
+Kulshedra
+Bai Long Ma|White Dragon Horse
+Imugi
+Fireworm
+Typhoomerang
+Timberjack
+Boneknapper
+Speed Stinger
+Smothering Smokebreath
+Hotburple
+Flightmare
+Scuttleclaw
+Rumblehorn
+Shovelhelm
+Sand Wraith
+Raincutter
+Death Song
+Eruptodon
+Snaptrapper
+Triple Stryke
+Dramillion
+Shockjaw
+Woolly Howl
+Night Light
+Dart
+Pouncer
+Ruffrunner
+Sleuther
+Torch
+Thornado
+Seashocker
+Hobblegrunt
+Grim Gnasher
+Buffalord
+Catastrophic Quaken
+Crimson Goregutter
+Armorwing
+Razorwhip
+Submaripper
+Shivertooth
+Slitherwing
+Moldruffle
+Silver Phantom
+Stormcutter
+Sentinel
+Grapple Grounder
+Green Death
+Seadragonus Giganticus Maximus
+Wodensfang
+Winger
+Summer
+Burple
+Cutter
+Aggro
+Thunder
+Plowhorn
+Feathers
+Wu and Wei
+Sunfyre
+Meleys
+Seasmoke
+Vermax
+Arrax
+Tyraxes
+Moondancer
+Tessarion
+Dreamfyre
+Silverwing
+Vermithor
+Sheepstealer
+Grey Ghost
+Cannibal
+Stormcloud
+Morning
+Quicksilver
+Shrykos
+Morghul
+Antipodean Opaleye
+Hebridean Black
+Romanian Longhorn
+Norberta
+Gringotts dragon
+Umaroth
+Belgabad
+Canth
+Prideth
+Iskierka
+Maximus
+Lily
+Lien
+Perscitia
+Zym|Azymondias
+Avizandum
+Sol Regem
+Rex Igneous
+Pranee
+Jagan
+Amba
+Pengu
+Long
+Jake Long
+Lao Shi
+Fang
+Crackle
+Malchior
+Grisu
+Tabaluga
+Boris
+Zog
+Dragonzord
+Ultra Dragon
+Firstbourne
+Rocky
+Wisp
+Shard
+Flame
+Grandeeney
+Metalicana
+Weisslogia
+Skiadrum
+Atlas Flame
+Motherglare
+Belserion
+Five Headed Dragon
+Blue Eyes Ultimate Dragon
+Black Rose Dragon
+Red Dragon Archfiend
+Ancient Fairy Dragon
+Black Winged Dragon
+Life Stream Dragon
+Galaxy Eyes Photon Dragon
+Odd Eyes Pendulum Dragon
+Tyrant Dragon
+Cyber Dragon
+Curse of Dragon
+Dark Armed Dragon
+Rainbow Dragon
+Shooting Star Dragon
+Majestic Star Dragon
+Gible
+Gabite
+Bagon
+Shelgon
+Axew
+Fraxure
+Deino
+Zweilous
+Goomy
+Sliggoo
+Jangmo-o|jangmoo
+Hakamo-o|hakamoo
+Kommo-o|kommoo
+Dreepy
+Drakloak
+Altaria
+Swablu
+Flygon
+Vibrava
+Kingdra
+Tyrantrum
+Tyrunt
+Noibat
+Zygarde
+Guzzlord
+Naganadel
+Arctozolt
+Dracovish
+Duraludon
+Archaludon
+Regidrago
+Eternatus
+Dragalge
+Turtonator
+Drampa
+Applin
+Flapple
+Appletun
+Dipplin
+Hydrapple
+Cyclizar
+Tatsugiri
+Frigibax
+Arctibax
+Roaring Moon
+Koraidon
+Miraidon
+Walking Wake
+Gouging Fire
+Raging Bolt
+Alolan Exeggutor
+Mega Charizard X
+Mirmulnir
+Durnehviir
+Sahloknir
+Akatosh
+Kalameet
+Seath the Scaleless
+Midir
+Placidusax
+Lansseax
+Agheel
+Ekzykes
+Greyll
+Bayle the Dread
+Fortissax
+Gransax
+Borealis
+Kushala Daora
+Teostra
+Fatalis
+Alatreon
+Nergigante
+Velkhana
+Lunastra
+Chameleos
+Safi'jiiva|safijiiva
+Shagaru Magala
+Gore Magala
+Malzeno
+Valstrax
+Rathalos
+Rathian
+Shinryu
+Midgardsormr
+Hraesvelgr
+Kaiser Dragon
+Dark Bahamut
+Neo Bahamut
+Aquamentus
+Hooktail
+Gloomtail
+Bonetail
+Tiki
+Nowi
+Naga
+Medeus
+Idunn
+Duma
+Anankos
+Sindragosa
+Kalecgos
+Wrathion
+Sabellian
+Galakrond
+Sartharion
+Vaelastrasz
+Chromaggus
+Ebonroc
+Flamegor
+Firemaw
+Ysondre
+Emeriss
+Lethon
+Taerar
+Fyrakk
+Iridikron
+Raszageth
+Vyranoth
+Zhaitan
+Kralkatorrik
+Mordremoth
+Jormag
+Primordus
+Aurene
+Glint
+Archdemon
+Urthemiel
+Razikale
+Whirlwind
+Sunburn
+Camo
+Drobot
+Dvalin
+Azhdaha
+Imbibitor Lunae
+Imperialdramon
+Examon
+Slayerdramon
+Dorumon
+Shivan Dragon
+Nicol Bolas
+Ugin
+Niv-Mizzet|niv mizzet
+Klauth
+Iymrith
+Venomfang
+Ashardalon
+Dragotha
+Themberchaud
+Pyros
+Matafleur
+Sleet
+Cyan Bloodbane
+Kalessin
+Orm Embar
+Yevaud
+Chrysophylax
+Worm
+Shu
+Kepri
+Vulcan
+Petra
+Tairn
+Andarna
+Sgaeyl
+Orma
+Comonot
+Danny Dragonbreath
+Villentretenmerth
+Drago
+Manda
+Red
+Baby Dragon
+Electro Dragon
+Inferno Dragon
+Frost Dragon
+Shadow Dragon
+Jakiro
+Winter Wyvern
+Shyvana
+Elder Dragon
+Winter
+Turtle
+Anemone
+Blue
+Cricket
+Luna
+Swordtail
+Bumblebee
+Morrowseer
+Burn
+Blister
+Blaze
+Queen Scarlet
+Queen Coral
+Queen Glacier
+Queen Ruby
+Queen Wasp
+Queen Thorn
+Queen Oasis
+Webs
+Dune
+Kestrel
+Riptide
+Fierceteeth
+Mightyclaws
+Hailstorm
+Icicle
+Prince Arctic
+Foeslayer
+Clearsight
+Fathom
+Indigo
+Deathbringer
+Six Claws
+Tamarin
+Umber
+Sora
+Auklet
+Whiteout
+Jambu
+Mangrove
+Willow
+Belladonna
+Fatespeaker
+Carnelian
+Onyx
+Pineapple
+Bigtail
+Coconut
+Tarasque
+Zmey Gorynych
+Tugarin Zmeyevich
+Zilant
+Bakunawa
+Ouroboros
+Typhon
+Illuyanka
+Vritra
+Yinglong
+Zhulong
+Kur
+Tatzelwurm
+Knucker
+Cuelebre
+Coca
+Peluda
+Gargouille
+Mushussu
+Ao Guang
+Ao Bing
+Ao Run
+Ao Qin
+Ao Shun
+Azi Dahaka|Azhi Dahaka
+Kukulkan
+Fucanglong
+Tianlong
+Laidly Worm
+Dragon of Wantley
+Amaru
+Ryu
+Puck

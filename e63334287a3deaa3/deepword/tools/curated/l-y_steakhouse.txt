@@ -42,3 +42,239 @@ creamed spinach
 wedge salad
 oysters rockefeller
 hanger steak
+
+[add]
+picanha
+coulotte|sirloin cap
+denver steak
+bavette
+ribeye cap|spinalis
+cowboy steak
+bone in ribeye
+bone in filet
+Kansas City strip
+petite filet
+tenderloin tips
+sirloin tips
+chuck eye steak
+outside skirt steak
+tournedos
+steak Oscar|oscar style
+Pittsburgh style steak
+dry aged steak|dry aged ribeye
+Australian wagyu
+American wagyu
+Angus steak|black angus steak
+prime steak|usda prime
+grass fed steak
+bison steak
+venison
+elk chop
+rack of lamb
+lamb shank
+osso buco
+pork belly
+roasted half chicken|half chicken
+Cornish hen
+duck breast
+quail
+Chilean sea bass
+halibut
+Alaskan king crab|king crab legs
+snow crab
+stone crab
+seafood tower|shellfish platter
+raw bar
+oysters on the half shell|raw oysters
+clams casino
+mussels
+tuna tartare
+seared ahi tuna|ahi tuna
+stuffed mushrooms|crab stuffed mushrooms
+bacon wrapped scallops
+shrimp scampi
+coconut shrimp
+fried calamari|calamari
+lobster roll
+crab cocktail
+ceviche
+crudo
+caviar
+smoked salmon
+thick cut bacon|sizzling bacon
+onion strings|onion straws
+potato skins
+beef sliders
+meatballs
+steak bites
+burrata
+charcuterie board
+cheese board
+roasted bone marrow|bone marrow
+sweetbreads
+foie gras
+pretzel bread
+popovers
+dinner rolls
+honey butter rolls|texas roadhouse rolls
+sourdough bread
+focaccia
+Cobb salad
+chopped salad
+house salad
+garden salad
+beet salad
+tomato and onion salad
+Greek salad
+spinach salad
+Waldorf salad
+arugula salad
+burrata salad
+kale salad
+creamed corn
+lobster mashed potatoes
+truffle fries
+truffle mac and cheese
+lyonnaise potatoes
+duck fat fries
+fingerling potatoes
+smashed potatoes
+potato puree
+garlic mashed potatoes
+German potatoes|german fried potatoes
+cottage fries
+home fries
+jumbo baked potato
+sauteed mushrooms
+sauteed onions|grilled onions
+roasted garlic
+broccolini
+glazed carrots
+sauteed spinach
+roasted beets
+haricots verts
+mushrooms and onions
+loaded sweet potato
+sweet potato casserole
+Yorkshire pudding
+au jus
+horseradish cream
+chimichurri
+steak sauce
+Heinz 57
+Worcestershire sauce
+bordelaise
+red wine reduction
+demi glace
+blue cheese crust
+compound butter
+truffle butter
+mushroom sauce
+gorgonzola crust
+Peter Luger sauce|luger sauce
+ketchup
+ranch dressing|ranch
+honey mustard
+BBQ sauce|barbecue sauce
+red wine
+Cabernet Sauvignon|cabernet
+Malbec
+Merlot
+Pinot Noir
+Zinfandel
+Syrah|shiraz
+Chianti
+white wine
+Chardonnay
+champagne
+beer
+draft beer
+martini
+dirty martini
+Manhattan
+Old Fashioned
+bourbon
+Scotch
+whiskey
+margarita
+mojito
+Bloody Mary
+gin and tonic
+iced tea
+sweet tea
+lemonade
+Arnold Palmer
+coffee
+espresso
+cappuccino
+hot tea
+sparkling water
+mineral water
+San Pellegrino
+Coke|coca cola
+Diet Coke
+Sprite
+root beer
+Shirley Temple
+Roy Rogers
+milk
+chocolate milk
+orange juice
+apple juice
+New York cheesecake
+bananas Foster
+cherries jubilee
+sticky toffee pudding
+chocolate souffle
+butter cake
+Mississippi mud pie
+skillet cookie|chocolate chip skillet cookie
+coconut cream pie
+Boston cream pie
+German chocolate cake
+hot fudge sundae
+banana cream pie
+chocolate cream pie
+coconut cake
+lemon cake
+Alice Springs Chicken
+Kookaburra Wings
+Aussie Cheese Fries
+Victorias Filet Mignon
+Outback Special
+Toowoomba Steak
+Chocolate Thunder from Down Under
+rattlesnake bites
+Road Kill|chopped steak
+Flos Filet
+Outlaw Ribeye
+Wild West Shrimp
+Texas Tonion
+Chocolate Stampede
+Malibu Chicken
+cheese toast
+Brazilian cheese bread|pao de queijo
+fried bananas
+salad bar
+fraldinha
+alcatra
+cheeseburger
+bacon cheeseburger
+wagyu burger
+French dip
+steak and eggs
+chicken fried steak|country fried steak
+Salisbury steak
+steak kabobs|beef kabobs
+beef Wellington
+fried chicken
+meatloaf
+grilled chicken
+chicken Marsala
+grilled shrimp
+shrimp skewers
+grilled salmon
+cedar plank salmon
+blackened salmon
+fish of the day|catch of the day
+whole lobster

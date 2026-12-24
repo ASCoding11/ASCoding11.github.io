@@ -45,3 +45,784 @@ Sonic
 cheese wheel
 steamroller
 office chair
+
+[add]
+Inline skates
+Skates
+Longboard
+Penny board
+Ripstik|waveboard
+Hoverboard
+Segway
+Electric scooter
+Kick scooter
+Razor scooter
+Heelys
+Bicycle
+BMX bike
+Mountain bike
+Tandem bike
+Balance bike
+E-bike|electric bike
+Moped
+Dirt bike
+ATV|quad bike
+Dune buggy
+Monster truck
+Pickup truck
+Semi truck|18 wheeler
+Dump truck
+Fire truck
+Garbage truck
+Ice cream truck
+Food truck
+Tow truck
+Cement mixer
+Bulldozer
+Excavator
+Forklift
+Golf buggy
+Limo|limousine
+Taxi
+Minivan
+Van
+SUV
+Jeep
+Convertible
+Sports car
+Police car
+Hearse
+RV|camper|motorhome
+Trailer
+Caravan
+Tram|streetcar|trolley
+Cable car
+Subway train
+Freight train
+Bullet train
+Steam train
+Locomotive
+Rail car
+Mine cart
+Handcar
+Chariot
+Carriage
+Stagecoach
+Covered wagon
+Rickshaw
+Pedicab
+Wheeled walker
+Rollator
+Knee scooter
+Mobility scooter
+Gurney|stretcher
+Crib on wheels
+Pram
+Pushchair|buggy
+Car seat stroller
+Jogging stroller
+Toy wagon
+Pull toy
+Push toy
+Toy truck
+Hot Wheels car|hot wheels
+Matchbox car
+Remote control car|rc car
+Toy tractor
+Toy tank
+Pinewood derby car
+Soapbox car
+Go-cart
+Pedal car
+Big wheel
+Roller coaster car
+Bumper car
+Ferris wheel
+Hamster
+Guinea pig in a ball
+Rolling hamster
+Pangolin
+Hedgehog ball
+Wheel bug
+Roly poly|rolly polly|potato bug
+Woodlouse
+Millipede
+Golden wheel spider
+Mother of pearl caterpillar
+Tumbling pigeon
+Otter
+Sea otter
+Dolphin
+Puppy rolling over
+Dog rolling in mud
+Pig in mud
+Horse rolling
+Donkey
+Bear cub
+Baby
+Toddler
+Ninja
+Stuntman
+Paratrooper
+Soldier
+Football player
+Wrestler
+Judo player
+Martial artist
+Skydiver
+Snowboarder
+Barrel racer
+Tumbler
+Acrobat
+Clown
+Somersault
+Forward roll
+Backward roll
+Log roll
+Barrel roll
+Shoulder roll
+Drum roll
+Eskimo roll|kayak roll
+Plane doing a barrel roll
+Airplane
+Plane on a runway
+Landing gear
+Ship
+Boat in waves
+Ocean
+Tide
+Surf
+Swell
+Clouds
+Storm clouds
+Thunderclouds
+Fog bank
+Mist
+Smoke
+Lava
+Avalanche
+Landslide
+Mudslide
+Rockslide
+Falling rock
+Pebble
+Gravel
+Boulder
+Round stone
+Bowling bowl
+Earth|the earth
+Planet
+Moon
+Sun
+Ball of yarn|yarn ball
+Ball of string
+Ball of wool
+Spool
+Bobbin
+Thread
+Cable reel
+Cable drum
+Hose reel
+Garden hose reel
+Fishing reel
+Reel
+Film reel
+Tape measure
+Measuring wheel
+Pizza wheel
+Pastry wheel
+Ravioli cutter
+Dough roller
+Pasta roller
+Rolling pin for pastry
+Sushi mat
+Sushi roll
+California roll
+Spring roll
+Bread roll
+Dinner roll
+Kaiser roll
+Sausage roll
+Swiss roll
+Jelly roll
+Crepe
+Burrito
+Wrap
+Taquito
+Enchilada
+Cabbage roll
+Lumpia
+Lobster roll
+Hot dog
+Hot dog on a roller grill
+Sausage
+Corn dog
+Kebab
+Pea on a plate
+Bean
+Cranberry
+Olive
+Cherry tomato
+Grapefruit
+Melon
+Honeydew
+Apple off a table
+Mango
+Kiwi
+Avocado
+Pomegranate
+Clementine|mandarin
+Tangerine
+Nectarine
+Apricot
+Lychee
+Plum tomato
+Brussels sprout
+Radish
+Turnip
+Beet
+Squash
+Zucchini
+Cucumber
+Carrot
+Eggplant
+Corn on the cob
+Rutabaga
+Garlic bulb
+Coconut down a hill
+Nut
+Hazelnut
+Peanut
+Chestnut
+Pecan
+Macadamia
+Gooseberry
+Ball of dough
+Cookie dough ball
+Truffle
+Cake pop
+Rice ball
+Popcorn kernel
+Cheerio
+Cereal ball
+Gobstopper
+Jelly bean
+Malteser
+Ferrero Rocher
+Lindor truffle
+Bonbon
+Chocolate ball
+Mint
+Pill
+Vitamin
+Capsule
+Tablet
+Pearl
+Bubble
+Soap bubble
+Water droplet
+Raindrop
+Dewdrop
+Tear
+Teardrop
+Drop of mercury
+Snowman
+Snow boulder
+Hail
+Hailstone
+Ice ball
+Cannon
+Bullet
+Ball bearing in a maze
+Ball in a labyrinth
+Marble run marble
+Shooter marble
+Steelie
+Jumbo marble
+Glass ball
+Crystal sphere
+Orb
+Globe
+Snow globe
+Disco ball
+Christmas ornament
+Bauble
+Jingle bell
+Sleigh bell
+Wind chime ball
+Cat toy ball
+Treat ball
+Laser ball
+Rattle
+Teething ball
+Ball pit
+Squishy ball
+Bowling ball down a lane
+Candlepin ball
+Duckpin ball
+Bocce
+Lawn bowl|lawn bowls
+Boule
+Curling stone
+Puck
+Hockey puck
+Air hockey puck
+Shuffleboard puck
+Frisbee on its edge
+Dice in craps
+Craps dice
+D20|twenty sided die
+Die
+Lottery ball
+Bingo ball
+Roulette ball
+Roulette wheel
+Spinning wheel
+Prize wheel
+Pinwheel
+Pin roller
+Rolling ladder
+Rolling cart
+Rolling rack
+Rolling tool chest
+Rolling cabinet
+Rolling desk
+Rolling table
+Rolling bed
+Rolling door
+Roll up door|garage door
+Sliding door
+Shutter
+Roller shade|roller blind
+Window blind
+Projector screen
+Pull down map
+Scroll
+Paper scroll
+Poster
+Rolled up poster
+Rolled up newspaper
+Diploma
+Blueprint
+Map
+Rug
+Rolled up rug
+Mat
+Bath towel
+Towel
+Beach towel
+Blanket
+Burrito blanket
+Futon
+Mattress
+Foam roller
+Massage roller
+Ab roller|ab wheel
+Lint roller
+Paint roller tray
+Wallpaper roller
+Garden roller
+Road roller
+Asphalt roller
+Wringer
+Printing press roller
+Printer
+Conveyor belt roller
+Treadmill
+Exercise bike wheel
+Spin bike
+Rowing machine seat
+Hamster on a wheel
+Mouse wheel
+Trackball
+Scroll wheel
+Ball mouse
+Joystick ball
+Roll on deodorant
+Roller ball perfume
+Rollerball
+Ball point pen
+Highlighter
+Paintbrush
+Pencil off a desk
+Mechanical pencil
+Fountain pen
+Lip balm
+Tube of toothpaste
+Tube of paint
+Sunscreen tube
+Bottle of water
+Soda can
+Beer barrel
+Keg
+Wine barrel
+Oil drum
+Drum barrel
+Steel drum
+Water jug
+Gas cylinder
+Propane tank
+Scuba tank
+Fire extinguisher
+Cylinder
+Rolling log
+Tree trunk
+Firewood
+Lumber
+Ball of fire
+Tumbleweed in the desert
+Dust bunny
+Hairball
+Cat hair ball
+Fur ball
+Lint
+Paper ball
+Crumpled paper
+Snowflake
+Dandelion fluff
+Seed pod
+Sweet gum ball
+Buckeye
+Horse chestnut|conker
+Pine nut
+Hedge apple
+Gumball from a tree
+Football on its side
+Rugby ball tumbling
+American football
+Baseball on the ground
+Cricket ball on the pitch
+Golf ball into the hole
+Gutter ball
+Credits at the end of a movie
+End credits
+Opening credits
+Camera
+Cameras rolling
+Movie camera
+Film camera
+Tape recorder
+Cassette tape
+VHS tape
+Reel to reel
+Teleprompter
+Scrolling text
+News ticker
+Slot machine reels
+Slot machine
+Pachinko ball
+Pinball machine
+Skeeball
+Bagatelle
+Pool cue ball|cue ball
+Eight ball
+Snooker
+Billiard ball
+Croquet
+Petanque
+Polo
+Lacrosse
+Shot put
+Hammer throw ball
+Medicine ball on the floor
+Kettlebell
+Barbell
+Weight plate
+Dumbbell
+Gym ball
+Bosu ball
+Peanut ball
+Zorb|zorbing ball|zorb ball
+Human hamster ball
+Water walking ball
+Hamster wheel for people
+Giant wheel
+Cyr wheel
+German wheel|rhonrad
+Unicyclist
+Wheelie
+Wheel of cheese
+Brie
+Gouda
+Parmesan wheel
+Cheese ball
+Edam
+Cheese rolling
+Cooper's Hill cheese
+Easter egg roll
+Egg roll race
+Pancake
+Tortilla
+Pizza
+Cookie
+Biscuit
+Rice cake
+Wagon wheel cookie
+Lifesaver
+Polo mint
+Cheerio cereal
+Fruit loop
+Bagel bite
+Donut hole
+Munchkin
+Timbit
+Tater tot
+Hash brown
+Falafel
+Arancini
+Hush puppy
+Matzo ball
+Dumpling
+Gnocchi
+Mochi
+Takoyaki
+Mozzarella ball
+Bocconcini
+Grape tomato
+Blackberry
+Raspberry
+Strawberry
+Kumquat
+Persimmon
+Fig
+Date
+Prune
+Bowling ball return
+Wheel rim
+Hubcap
+Spare wheel
+Steering wheel
+Ship's wheel
+Waterwheel
+Mill wheel
+Millstone
+Grindstone
+Potter's wheel
+Cog
+Gear
+Pulley
+Caster
+Roller
+Roller bearing
+Axle
+Track ball
+Tank tread
+Caterpillar track
+Bulldozer track
+Escalator step
+Moving walkway
+Luggage carousel
+Baggage cart
+Airport trolley
+Dolly
+Furniture dolly
+Pallet jack
+Book cart
+Library cart
+Tea trolley
+Bar cart
+Food cart
+Hot dog cart
+Popcorn cart
+Coffee cart
+Vending cart
+Room service cart
+Housekeeping cart
+Janitor cart
+Mop bucket
+Laundry cart
+Rolling hamper
+Rolling garbage bin
+Wheelie bin
+Recycling bin
+Rolling cooler
+Rolling chair
+Gaming chair
+Bar stool on wheels
+Roller derby
+Roller rink skater
+Figure skater
+Speed skater
+Ice skater
+Roller hockey player
+BMX rider
+Cyclist
+Racing cyclist
+Mountain biker
+Motorcyclist
+Biker
+Truck driver
+Trucker
+Bowler
+Dice game
+Yahtzee
+Craps
+Backgammon dice
+Monopoly dice
+Dungeons and Dragons dice
+Lucky dice
+Fuzzy dice
+Wheel of Fortune
+The Price is Right wheel
+Plinko chip
+Kirby
+Katamari
+Samus in morph ball
+Morph ball
+Sonic the Hedgehog spin dash
+Spin dash
+Donkey Kong's roll
+Link's roll
+Dodge roll
+Mario's shell
+Koopa shell
+Green shell
+Red shell
+Bowling ball in Mario Kart
+Bob-omb
+Monkey Ball|super monkey ball
+Pac-Man
+Jigglypuff
+Voltorb
+Electrode
+Geodude
+Golem
+Graveler
+Donphan
+Phanpy
+Spheal
+Sealeo
+Master ball
+Great ball
+Ultra ball
+BB-8 droid
+Droideka
+Wall-E
+EVE
+Baymax
+Roomba vacuum
+Robot vacuum
+Mars rover
+Curiosity rover
+Moon buggy
+Lunar rover
+Tank toy
+Cannon wheel
+Egg on a counter
+Hard boiled egg
+Easter egg
+Chocolate egg
+Kinder egg
+Plastic egg
+Golden egg
+Ostrich egg
+Dinosaur egg
+Wooden egg
+Wooden ball
+Croquet mallet ball
+Yo-yo|yoyo
+Spinning top
+Beyblade
+Coin on its edge
+Penny
+Quarter
+Nickel
+Dime
+Silver dollar
+Poker chip
+Casino chip
+Checker piece|checker
+Checkers piece
+Button battery
+AA battery
+Washer
+Nut and bolt
+Ring on a table
+Wedding ring
+Bracelet
+Bangle
+Hoop earring
+Hula hoop
+Embroidery hoop
+Tire swing
+Inner tube
+Pool float
+Pool noodle
+Beach ball on sand
+Buoy
+Life ring
+Lifebuoy
+Float
+Cork
+Bottle cap
+Jar lid
+Can lid
+Paint can
+Soup can
+Tin can
+Coffee can
+Pringles can
+Oatmeal container
+Paper towel roll
+Toilet roll
+Roll of tape
+Masking tape
+Scotch tape
+Roll of film
+Roll of stamps
+Roll of coins
+Roll of tickets
+Roll of fabric
+Roll of wallpaper
+Roll of carpet
+Roll of turf
+Sod
+Hay roll
+Round bale
+Silage bale
+Straw bale
+Cotton bale
+Cotton ball
+Q-tip
+Cotton swab
+Curler
+Hair roller
+Bun
+Croissant
+Cinnamon bun
+Sticky bun
+Hot cross bun
+Pretzel roll
+Crescent roll
+Egg roll wrapper
+Nori roll
+Kimbap
+Maki roll
+Hand roll
+Temaki
+Fruit leather
+Licorice wheel
+Licorice
+Pinwheel cookie
+Pinwheel sandwich
+Roll cake
+Yule log
+Ice cream roll
+Rolled ice cream
+Sleeping bag roll
+Bedroll
+Yoga mat roll
+Exercise mat
+Rolled up sock
+Ball of socks
+Rubber band ball on the floor
+Tin foil ball
+Foil ball
+Aluminum foil
+Plastic wrap
+Cling film
+Parchment paper
+Wax paper
+Cash register roll
+Receipt paper
+Toilet paper down the stairs

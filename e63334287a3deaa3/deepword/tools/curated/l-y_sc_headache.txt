@@ -45,3 +45,1050 @@ hanging upside down
 not wearing your glasses
 strobe light
 daylight saving time
+
+[add]
+Migraine
+Dehydration
+Caffeine withdrawal
+Hangover
+Alcohol
+Red wine
+Loud noise
+Screaming baby
+Crying baby
+Lack of sleep|not enough sleep
+Too much sleep
+Too much screen time|screen time
+Staring at a screen
+Squinting
+Tight headband
+Tight hat
+Tight goggles
+Ponytail
+Bun|hair bun
+Heavy earrings
+Headphones
+Earbuds
+Hair clips
+Headgear
+Tight glasses
+Wrong prescription
+Bright sun
+Sunlight
+Flashing lights
+Neon lights
+Camera flash
+Glare
+Fumes
+Perfume
+Cologne
+Body spray
+Strong smell
+Air freshener
+Scented candles
+Incense
+Cigarette smoke
+Secondhand smoke
+Car exhaust
+Carbon monoxide
+Gas leak
+Glue
+Paint
+Paint thinner
+Cleaning products
+Ammonia
+Chlorine
+Pool chlorine
+Nitrous oxide
+Nitrates
+Cured meat
+Bacon
+Salami
+Pepperoni
+Aged cheese
+Blue cheese
+Chocolate cake
+Sugar
+Sugar crash
+Artificial sweetener|aspartame
+Ice cream headache
+Slushie
+Frozen yogurt
+Milkshake
+Cold drink
+Iced coffee
+Coffee
+Too much coffee
+Caffeine
+Tea
+Wine
+Beer
+Champagne
+Cocktails
+Salty food
+Processed food
+Food additives
+Nitrites
+Citrus fruit
+Pickles
+Smoked fish
+Missing a meal|skipped meals
+Fasting
+Low blood sugar
+Not eating
+Eating too fast
+Overeating
+Food poisoning
+Flu
+Common cold
+Sinusitis
+Sinus pressure
+Congestion
+Hay fever
+Ear infection
+Tooth infection
+Wisdom teeth
+Jaw clenching
+Teeth grinding
+TMJ
+Neck pain
+Back pain
+Whiplash
+Muscle tension
+Tense shoulders
+Slouching
+Hunching over a laptop
+Sleeping funny
+Bad mattress
+Snoring
+Sleep apnea
+Insomnia
+All-nighter|all nighter|pulling an all nighter
+Waking up early
+Alarm clock
+Time zone change
+Long flight
+Plane cabin pressure
+Airplane landing
+Diving
+Scuba diving
+High altitude|mountain climbing
+Altitude sickness
+Air pressure change
+Barometric pressure
+Storm
+Thunderstorm
+Heat wave
+Hot weather
+Sunburn
+Sunstroke
+Heatstroke
+Dry air
+Cold wind
+Freezing weather
+Snow glare
+Pollution
+Smog
+Wildfire smoke
+Hormones
+Period|menstruation
+Pregnancy
+Puberty
+Growth spurt
+Anemia
+Low iron
+Low blood pressure
+Fever dream
+Meningitis
+Mono
+Malaria
+Measles
+Chickenpox
+Lyme disease
+Dengue
+Ear wax
+Eye infection
+Pink eye
+Dry eyes
+Reading in the dark
+Reading in the car
+Carsickness|car sickness
+Motion sickness
+Seasickness
+VR headset|virtual reality
+Spinning ride
+Merry-go-round|merry go round
+Tilt-a-Whirl|tilt a whirl
+Teacups ride
+Bumper cars
+Rollercoaster loops
+Bungee jumping
+Trampoline
+Head injury
+Bumping your head
+Banging your head
+Low doorway
+Kitchen cabinet
+Car door
+Bunk bed
+Ceiling fan
+Soccer ball to the face
+Dodgeball
+Baseball
+Hockey puck
+Wrestling
+Rugby
+Karate
+Pillow fight
+Snowball
+Cheerleading stunt
+Headstand
+Cartwheels
+Somersault
+Handstand
+Coughing fit
+Sneezing fit
+Straining
+Lifting weights|weightlifting
+Heavy lifting
+Running
+Marathon
+Overexercising
+Shouting
+Singing too loud
+Blowing up balloons
+Playing trumpet
+Playing the tuba
+Bagpipes
+Kazoo
+Vuvuzela
+Air horn
+Megaphone
+Microphone feedback
+Static
+Feedback screech
+Dial-up noise
+Jackhammer
+Drilling
+Hammering
+Leaf blower
+Chainsaw
+Motorcycle
+Trains
+Subway
+Airport
+Helicopter
+Fire truck
+Ambulance
+Police siren
+Fire alarm
+Smoke alarm beeping
+Alarm
+Ringing phone
+Notifications
+Group chat
+Emails
+Spam calls
+Robocalls
+Customer service
+Hold music
+Elevator music
+Christmas music
+Heavy metal
+Dubstep
+Bagpipe music
+Off-key singing
+Karaoke
+Nightclub
+Rave
+Music festival
+Marching band
+Drum line
+Band practice
+Orchestra tuning
+Middle school band
+Piano practice
+Little brother
+Little sister
+Toddler
+Teenagers
+Classmates
+Roommate
+In-laws
+Mother-in-law
+Relatives
+Family reunion
+Holidays
+Thanksgiving dinner
+Christmas shopping
+Black Friday
+Wedding planning
+Wedding
+Divorce
+Breakup
+Drama
+Politics
+Election
+Debate
+Conspiracy theories
+Lawyers
+Paperwork
+Tax return
+Budget
+Spreadsheets
+Accounting
+Statistics
+Calculus
+Geometry
+Long division
+Physics
+Chemistry
+Homework
+Studying
+Finals
+SATs|sat
+Standardized tests
+Pop quiz
+Spelling bee
+Book report
+Research paper
+Lecture
+Long meeting
+Zoom call
+Conference call
+Presentation
+Job interview
+Overtime
+Commute
+Rush hour
+Gridlock
+Road trip
+Backseat drivers
+Parking
+Parallel parking
+GPS
+Getting lost
+Map reading
+Directions
+Assembly instructions
+IKEA furniture|flat pack furniture
+Tax forms
+Puzzle
+Sudoku
+Crossword
+Riddles
+Brain teaser
+Chess
+Magic Eye
+Philosophy
+Time travel movie
+Inception
+Tenet
+Plot twist
+Fine print
+Small print
+Blurry text
+Bad handwriting
+Comic Sans
+Flickering light
+Flickering screen
+Low battery
+Wi-Fi problems|wifi
+Buffering
+Lag
+Pop-up ads
+Software update
+Blue screen
+Error message
+Password reset
+Forgetting a password
+Tech support
+Bugs in code|debugging
+Coding
+Homework app
+Online class
+Social media
+Doomscrolling
+Instagram
+Twitter
+Video calls
+Gaming all night
+Fortnite
+Minecraft
+Roblox
+Screaming fans
+Crowds
+Mall
+Theme park
+Amusement park
+Carnival
+Arcade
+Casino
+Bowling alley
+Trampoline park
+Waterpark
+Zoo
+Daycare
+Recess
+Cafeteria noise
+School bus
+Field trip
+Assembly
+Pep rally
+Gym class
+Sleepover
+Slumber party
+Baby shower
+Kid's party
+Birthday clown
+Piñata|pinata
+Balloon popping
+Party horn
+Confetti cannon
+Firecrackers
+Gunfire
+Thunder
+Hail
+Wind chimes
+Ticking clock
+Dripping faucet
+Buzzing fly
+Mosquito
+Bees
+Crickets
+Frogs croaking
+Seagulls
+Crows
+Parrot
+Barking dog
+Howling
+Cat in heat
+Alarm clock snooze
+Loud chewing
+Slurping
+Whistling
+Humming
+Tapping
+Clicking pen
+Knuckle cracking
+Gum popping
+Snapping
+Beeping
+Truck backing up
+Car alarm going off
+Doorbell
+Knocking
+Vacuum cleaner
+Blender
+Washing machine
+Dishwasher
+Hair dryer
+Electric toothbrush
+Dentist drill
+Dentist
+Orthodontist
+Eye doctor
+Doctor's visit
+Shots|vaccine
+Blood test
+MRI
+Anesthesia
+Surgery
+Allergy pills
+Birth control pills
+Antibiotics
+Painkillers
+Rebound headache
+Medicine overuse
+Withdrawal
+Nicotine
+Smoking
+Vaping
+Hookah
+Cold medicine
+Decongestant
+Steroids
+MSG headache
+Chinese food
+Hot sauce
+Chili peppers
+Wasabi
+Horseradish
+Garlic
+Onion breath
+Durian
+Fish market
+Garbage
+Skunk
+Sewer smell
+Rotten eggs
+Farm smell
+Manure
+Burnt toast
+Burnt popcorn
+Microwave popcorn
+Smoke from a campfire
+Barbecue smoke
+Fireplace
+Wood stove
+Gas stove
+Space heater
+Air conditioner
+Heater
+Stuffy room
+Stale air
+Crowded bus
+Elevator
+Small spaces
+Hot car
+Hot tub
+Steam room
+Hot bath
+Swimming pool
+Goggles
+Swimming underwater
+Snorkel mask
+Ski goggles
+Ski helmet
+Hard hat
+Bike helmet
+Motorcycle helmet
+Crown
+Tiara
+Wig
+Hair extensions
+Braids
+Cornrows
+Tight braids
+Dreadlocks
+Top knot
+Hair tie
+Bobby pins
+Hairband
+Hair straightener
+Perm
+Hair dye
+Bleaching hair
+Nail salon
+Tattoo parlor
+Eyelash glue
+Contact lenses
+Reading glasses
+Sunglasses
+Blue light
+Phone brightness
+Reading small print
+Subtitles
+Fast-moving movie
+Shaky camera
+Found footage movie
+3D movie
+IMAX
+Horror movie
+Fireworks show
+Laser show
+Light show
+Disco ball
+Christmas lights
+Blinking lights
+Traffic lights
+Headlights
+High beams
+Oncoming traffic
+Night driving
+Driving in snow
+Driving in rain
+Driving lessons
+Learning to drive
+Driving test
+Car trouble
+Flat tire
+Speeding ticket
+Mechanic bill
+Rent
+Mortgage
+Debt
+Student loans
+Money problems
+Unpaid bills
+Credit card bill
+Job hunting
+Unemployment
+Moving house
+Packing
+Unpacking
+Renovation
+Home repairs
+Plumbing problems
+Leaky roof
+Noisy neighbors
+Upstairs neighbors
+Barking neighbor's dog
+Construction next door
+Landlord
+HOA
+Bureaucracy
+DMV
+Waiting in line
+Long lines
+Airport security
+Customs
+Lost luggage
+Delayed flight
+Missed flight
+Overbooked flight
+Crying on a plane
+Kicking seat
+Babysitting toddlers
+Diaper changes
+Potty training
+Teething baby
+Colicky baby
+Newborn
+Twins
+Triplets
+Teen drama
+Sibling fight
+Sibling rivalry
+Fighting
+Bickering
+Nagging
+Complaining
+Lecturing
+Gossiping
+Know-it-all
+Small talk
+Telemarketers
+Salespeople
+Door-to-door salesman
+Annoying coworker
+Micromanager
+Bad boss
+Clients
+Customers
+Rude people
+Loud talkers
+Loud laughers
+Chatterbox
+Too many questions
+Questions from kids
+"Are we there yet"|are we there yet
+Grief
+Sadness
+Depression
+Anxiety
+Panic attack
+Fear
+Worry
+Guilt
+Frustration
+Rage
+Overthinking
+Overwork
+Burnout
+Pressure
+Expectations
+Decision making
+Choosing a restaurant
+Too many choices
+Multitasking
+Distractions
+Noise pollution
+Light pollution
+Brain fog
+Concentrating
+Focusing
+Staring contest
+Crossing your eyes
+Rolling your eyes
+Hidden pictures
+Spot the difference
+Escape room
+Rubik's cube speed solving
+Tongue twisters
+Foreign language
+Learning Spanish
+Grammar
+Spelling
+Times tables
+Word problems
+Fractions homework
+Algebra homework
+Taxes due
+Due dates
+Last minute cramming
+Cramming
+Late night studying
+Group chat drama
+Hitting a wall
+Running into a door
+Walking into a pole
+Stepping on a rake
+Getting hit by a door
+Head-butting
+Headbutt
+Hair pulling
+Being slapped
+Getting punched
+Fainting
+Dizziness
+Vertigo
+Head rush
+Standing up quickly
+Hanging off the bed
+Yoga headstand
+Inversion table
+Holding your breath underwater
+Wearing a mask
+Gas mask
+Scuba mask
+Cave diving
+Deep sea diving
+Mountain hiking
+Skiing
+Snowboarding
+Ice skating spins
+Figure skating spins
+Ballet pirouettes
+Twirling
+Dancing all night
+Moshing
+Mosh pit
+Crowd surfing
+Air guitar
+Loud concert
+Rock concert
+Front row at a concert
+Speakers
+Subwoofer
+Bass
+Car stereo
+Boombox
+Portable speaker
+Earbuds too loud
+Turning the volume up
+Sound check
+Fire drill alarm
+Tornado siren
+Emergency alert
+Amber alert
+Phone alarm
+Loud TV
+Commercials
+Infomercials
+Reality TV
+Cartoons on repeat
+Kids' shows
+Peppa Pig
+Paw Patrol
+Cocomelon
+Barney
+Teletubbies
+Annoying songs
+Earworm
+Jingle
+Ringtone
+Crazy Frog
+Gangnam Style
+Macarena
+Chicken Dance
+Hokey Pokey
+Let It Go
+It's a Small World|its a small world
+Ninety-nine bottles of beer
+The Song That Never Ends
+Wheels on the Bus
+Baby Shark song
+Recorder concert
+Clarinet squeak
+Violin screech
+Chalkboard
+Styrofoam squeak
+Squeaky shoes
+Squeaky wheel
+Squeaky toy
+Dog toy
+Rattle
+Toy drum
+Toy trumpet
+Xylophone
+Tambourine
+Cymbals
+Cowbell
+Gong
+Bells
+Church bells
+School bell
+Bell ringing
+Bicycle bell
+Car horns honking
+Honking
+Traffic jam
+Road rage
+Speed bumps
+Bumpy road
+Potholes
+Off-roading
+Long car ride
+Long bus ride
+Long train ride
+Ferry ride
+Cruise
+Rocking boat
+Hammock
+Rocking chair
+Swing
+Seesaw
+Slide
+Dizzy bat
+Spinning in a chair
+Spinning top
+Hula hoop
+Jumping jacks
+Bouncing on a ball
+Pogo stick
+Skipping rope
+Heading the ball
+Header
+Tackling
+Concussion from football
+Boxing match
+MMA
+Kickboxing
+Fencing
+Lacrosse
+Water polo
+Gymnastics
+Diving board
+Belly flop
+Cliff diving
+Skydiving
+Parachuting
+Hang gliding
+Bungee
+Zip line
+Rock climbing
+Caving
+Spelunking
+Hot air balloon
+Rocket launch
+G-force|g forces
+Centrifuge
+Fighter jet
+Space travel
+Zero gravity
+Hypothermia
+Frostbite
+Dehydrated
+Sweating
+Not enough water
+Too much salt
+Too much sugar
+Too much candy
+Halloween candy
+Easter candy
+Gummy bears
+Sour candy
+Cotton candy
+Lollipops
+Root beer
+Cola
+Mountain Dew
+Red Bull
+Monster Energy
+Coffee withdrawal
+Matcha
+Espresso
+Cold brew
+Frappuccino
+Hot chocolate
+Brain freeze from a slushie
+Ice pop
+Snow cone
+Sorbet
+Gelato
+Frozen drinks
+Margaritas
+Daiquiri
+Piña colada|pina colada
+Tequila
+Vodka
+Whiskey
+Rum
+Sake
+Gin
+Hard cider
+Mead
+Bourbon
+Cheap wine
+Sulfites
+Tannins
+Histamines
+Tyramine
+Gluten
+Dairy
+Lactose
+Food allergy
+Peanut allergy
+Pollen allergy
+Dust mites
+Pet dander
+Cat hair
+Dog hair
+Feathers
+Ragweed
+Grass pollen
+Tree pollen
+Mold spores
+Damp basement
+Attic
+New car smell
+New carpet
+Fresh paint
+Varnish
+Wood stain
+Lacquer
+Solvents
+Gasoline fumes
+Diesel fumes
+Propane
+Kerosene
+Mothballs
+Bug spray
+Pesticides
+Fertilizer
+Pool chemicals
+Hot tub chemicals
+Laundry detergent
+Fabric softener
+Dryer sheets
+Scented lotion
+Hand sanitizer
+Nail polish remover
+Acetone
+Hair dye fumes
+Hairspray fumes
+Deodorant spray
+Aerosol spray
+Permanent markers
+Dry erase markers
+Rubber cement
+Super glue
+Epoxy
+Plastic smell
+Burning plastic
+Burning rubber
+Electrical fire
+Candle smoke
+Smoke machine
+Fog machine
+Dry ice
+Vape smoke
+Cigar
+Pipe smoke
+Campfire
+Bonfire
+Forest fire
+Volcano gas
+Sulfur
+Hot springs
+Stinky feet
+Locker room
+Gym bag
+Wet dog
+Litter box
+Diaper
+Spoiled milk
+Old fridge
+Rotten food
+Trash can
+Dumpster
+Landfill
+Paper mill
+Oil refinery
+Chemical plant
+Factory
+Coffee roaster
+Perfume store
+Candle shop
+Soap shop
+Department store
+Fluorescent lighting
+Office lighting
+Cubicle
+Open plan office
+Call center
+Air vent
+Draft
+Fan noise
+Humming fridge
+Buzzing light
+Electric hum
+Tinnitus
+Ringing in ears
+Pressure in ears
+Swimmer's ear
+Blocked ears
+Wax buildup
+Cold sore
+Fever blister
+Pimple
+Acne
+Ingrown hair
+Shingles
+Tooth decay
+Cavity
+Root canal
+Dental work
+Tooth extraction
+Retainer
+Headgear for braces
+Mouthguard
+Night guard
+Jaw pain
+Chewing ice
+Chewing tough meat
+Jerky
+Taffy
+Bubble gum
+Hard candy
+Jawbreaker
+Nuts
+Brain tumor
+Stroke
+Aneurysm
+Glaucoma
+Cataracts
+Astigmatism
+Nearsightedness
+Farsightedness
+Lazy eye
+Vision problems
+Eye test
+Dilated pupils
+High fever
+Fever chills
+Strep
+Tonsillitis
+Bronchitis
+Pneumonia
+Sinus cold
+Head cold
+Stomach bug
+Norovirus
+Food intolerance
+Diabetes
+Kidney problems
+Thyroid
+Lupus
+Concussions in sports
+Brain injury
+Skull fracture
+Tension headache
+Cluster headache
+Sinus headache
+Hormonal headache
+Exercise headache
+Hypnic headache
+Hunger headache
+Thunderclap headache

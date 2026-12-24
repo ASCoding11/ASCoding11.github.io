@@ -85,3 +85,13 @@ chamrousse
 autrans
 villard-de-lans
 alpe d'huez
+# More venue towns of past Winter Games.
+Kearns
+Midway
+Huntsville
+Øyer|oyer
+Ringebu
+Norefjell
+Igls
+Adler
+Saint-Nizier-du-Moucherotte|saint nizier

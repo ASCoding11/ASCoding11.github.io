@@ -45,3 +45,549 @@ flip burgers
 pick strawberries
 clean windows
 feed a cat
+
+
+[add]
+Sweep
+Mop the floor
+Scrub the toilet
+Clean the bathroom
+Clean the kitchen
+Dust
+Wipe tables
+Make the bed
+Change sheets
+Tidy up
+Pick up toys
+Put away dishes
+Load the dishwasher
+Unload the dishwasher
+Hang laundry
+Sort laundry
+Polish shoes
+Clean shoes
+Wash windows
+Clean solar panels
+Clean ship hulls
+Clean aquariums
+Clean grills
+Shovel snow
+Clear snow
+Rake leaves
+Trim hedges
+Prune trees
+Pick apples
+Pick fruit
+Pick tomatoes
+Pick lettuce
+Plow a field
+Drive a tractor
+Herd sheep
+Feed animals
+Feed chickens
+Collect eggs
+Clean a barn
+Pollinate flowers
+Monitor crops
+Plant trees
+Fish
+Sort recycling
+Sort mail
+Deliver mail
+Scan barcodes
+Count inventory
+Pick orders
+Pack orders
+Load trucks
+Unload trucks
+Stack pallets
+Drive a forklift
+Carry boxes
+Lift a car
+Carry heavy loads
+Assemble cars
+Assemble furniture
+Assemble computers
+Solder circuits
+Make chips
+Make microchips
+Glue parts
+Cut wood
+Saw wood
+Sand wood
+Polish metal
+Grind metal
+Bend metal
+Stamp metal
+Paint walls
+Spray paint
+Tile a floor
+Pour concrete
+Build bridges
+Build roads
+Tie rebar
+Demolish buildings
+Lay pipes
+Dig tunnels
+Drill for oil
+Inspect wind turbines
+Inspect power lines
+Inspect sewers
+Inspect tanks
+Inspect planes
+Inspect ships
+Test products
+Check quality
+Measure things
+Weigh things
+Count things
+Carry trays
+Deliver room service
+Deliver medicine
+Deliver groceries
+Deliver pizza
+Deliver letters
+Fetch things
+Bring a drink
+Pour drinks
+Pour beer
+Make cocktails
+Make smoothies
+Make ice cream
+Serve ice cream
+Make tea
+Brew beer
+Make sushi
+Make burgers
+Make noodles
+Make salads
+Make pancakes
+Flip pancakes
+Fry chicken
+Chop vegetables
+Peel potatoes
+Stir soup
+Decorate cakes
+Knead dough
+Make bread
+Slice bread
+Grill steak
+Toast bread
+Serve customers
+Take payments
+Work a cash register
+Check out groceries
+Welcome customers
+Show people around
+Give tours
+Guide museum visitors
+Answer the phone
+Take messages
+Set reminders
+Set an alarm
+Wake you up
+Read the news
+Read stories
+Tell stories
+Play games
+Play cards
+Play checkers
+Play poker
+Play tic-tac-toe
+Play Jenga
+Play pool
+Play golf
+Play tennis
+Play baseball
+Play hockey
+Play football
+Play volleyball
+Play badminton
+Play air hockey
+Play the guitar
+Play the violin
+Play the trumpet
+Play the flute
+Play the xylophone
+Conduct an orchestra
+Compose music
+DJ
+Rap
+Beatbox
+Write poems
+Write stories
+Write code
+Program computers
+Write letters
+Do calligraphy
+Draw portraits
+Sculpt
+Take pictures
+Make videos
+Edit videos
+Do magic tricks
+Juggle
+Skate
+Ski
+Surf
+Box
+Do karate
+Do kung fu
+Do a cartwheel
+Do a handstand
+Do push-ups
+Do yoga
+Do somersaults
+Kick a ball
+Throw a ball
+Catch a ball
+Shoot hoops
+Score a goal
+Race
+Roll
+Crawl
+Hop
+Slither
+Fly a plane
+Fly a drone
+Land a plane
+Drive a car
+Drive a truck
+Drive a bus
+Drive a train
+Steer a boat
+Pilot a ship
+Launch rockets
+Land on Mars
+Land on the moon
+Walk on the moon
+Explore space
+Explore caves
+Explore pyramids
+Explore the deep sea
+Dive underwater
+Map the ocean floor
+Lay undersea cables
+Repair the space station
+Repair cars
+Fix things
+Fix machines
+Change a tire
+Charge electric cars
+Refuel planes
+Fuel rockets
+Carry astronauts' tools
+Collect samples
+Dig for fossils
+Analyze soil
+Search for life on Mars
+Take a selfie on Mars
+Study volcanoes
+Measure earthquakes
+Track storms
+Chase tornadoes
+Study ice
+Monitor pollution
+Clean the ocean
+Pick up litter
+Collect plastic
+Clean beaches
+Clean oil spills
+Fight forest fires
+Spray water
+Rescue people
+Carry injured people
+Find people in rubble
+Search collapsed buildings
+Detect gas leaks
+Sniff out bombs
+Detect mines
+Clear minefields
+Guard a border
+Watch security cameras
+Stop intruders
+Sound an alarm
+Catch criminals
+Direct traffic
+Hand out tickets
+Hand out flyers
+Check tickets
+Scan luggage
+Check passports
+Carry bags
+Push a wheelchair
+Lift patients
+Help someone walk
+Help disabled people
+Feed people
+Remind people to take medicine
+Take temperature
+Check your heart rate
+Check blood pressure
+Do an X-ray
+Do eye surgery
+Do heart surgery
+Do brain surgery
+Stitch wounds
+Give injections
+Give vaccines
+Do physical therapy
+Sterilize tools
+Make medicine
+Mix chemicals
+Run experiments
+Test samples
+Pipette liquids
+Count cells
+Sequence DNA
+Keep someone company
+Chat
+Listen
+Comfort people
+Cheer people up
+Play with kids
+Babysit
+Tutor kids
+Teach coding
+Teach languages
+Grade tests
+Take attendance
+Give a speech
+Host a show
+Read the weather
+Sing a song
+Act in a movie
+Act in a play
+Model clothes
+Make faces
+Smile
+Laugh
+Nod
+Wink
+Point
+Clap
+Bow
+Salute
+High five
+Fist bump
+Fetch a ball
+Play fetch with a dog
+Feed a dog
+Walk a cat
+Groom a dog
+Pet a cat
+Milk goats
+Brush teeth
+Shave
+Paint nails
+Give a haircut
+Wash hair
+Dress someone
+Tie shoes
+Button a shirt
+Open jars
+Open a bottle
+Open a can
+Pour water
+Carry water
+Water the garden
+Turn on lights
+Turn off lights
+Lock the doors
+Open the curtains
+Adjust the thermostat
+Control the TV
+Play your music
+Order things online
+Shop for you
+Write a shopping list
+Do your taxes
+Do the dishes
+Count money
+Sort coins
+Trade stocks
+Predict the weather
+See in the dark
+Hear sounds
+Smell things
+Feel touch
+Sense heat
+Detect motion
+Scan barcodes in a store
+Read barcodes
+Read license plates
+Recognize voices
+Understand speech
+Speak many languages
+Mimic voices
+Copy movements
+Follow you around
+Follow commands
+Carry your golf clubs
+Carry your shopping
+Map a room
+Plan a route
+Find its way
+Navigate
+Dodge things
+Climb ladders
+Climb trees
+Climb mountains
+Walk on two legs
+Walk on four legs
+Run on wheels
+Roll on tracks
+Hover
+Glide
+Float
+Swim like a fish
+Fly like a bird
+Crawl like a snake
+Climb like a spider
+Jump like a frog
+Change shape
+Split apart
+Join with other robots
+Work in a team
+Build other robots
+Repair itself
+Fix other robots
+Update itself
+Shut down
+Power down
+Turn itself on
+Recharge
+Plug itself in
+Run on batteries
+Run on solar power
+Self-destruct
+Malfunction
+Short-circuit
+Glow
+Light up
+Flash lights
+Show emotions
+Make sounds
+Whistle
+Buzz
+Roar
+Bark
+Meow
+Speak
+Shout
+Whisper
+Think
+Solve problems
+Solve puzzles
+Make decisions
+Calculate
+Store data
+Process data
+Send messages
+Send emails
+Make phone calls
+Video chat
+Browse the internet
+Search the web
+Answer emails
+Write essays
+Summarize books
+Play hide and seek
+Play tag
+Play catch
+Win a race
+Lose a race
+Play in a band
+Wrestle
+Fight other robots
+Battle in an arena
+Shoot lasers
+Fire missiles
+Carry weapons
+Protect soldiers
+Carry supplies
+Scout
+Spy on enemies
+Hack computers
+Guard a house
+Guard a bank
+Work 24 hours a day
+Never get tired
+Work in space
+Work underwater
+Work in the dark
+Work in extreme heat
+Work in freezing cold
+Handle radioactive material
+Handle explosives
+Paint a house
+Wash a plane
+Clean trains
+Clean the streets
+Sweep the streets
+Empty bins
+Collect garbage
+Drive a garbage truck
+Clean a hospital
+Kill germs with UV light
+Make deliveries by drone
+Drop off packages
+Carry mail
+Pull a cart
+Tow a car
+Push a cart
+Push a lawnmower
+Trim grass
+Cut the grass
+Edge the lawn
+Blow leaves
+Clean a chimney
+Inspect a roof
+Fix a roof
+Install solar panels
+Build a car
+Build a rocket
+Weave cloth
+Spin yarn
+Embroider
+Make clothes
+Make shoes
+Make toys
+Make cookies
+Wrap presents
+Write cards
+Mark exams
+Translate signs
+Interpret sign language
+Read braille
+Guide a blind person
+Open a door for you
+Remind you of appointments
+Make your schedule
+Track your fitness
+Coach you
+Spar with you
+Referee a game
+Keep score
+Throw a pitch
+Hit a baseball
+Kick a field goal
+Ride a horse
+Ride a skateboard
+Ride an elevator
+Use stairs
+Use tools
+Use a hammer
+Use a screwdriver
+Use a wrench
+Pick a lock
+Tie a knot
+Thread a needle
+Fold paper
+Fold origami
+Stack blocks
+Build with Lego
+Solve a sudoku
+Sort socks
+Match socks
+Find lost things

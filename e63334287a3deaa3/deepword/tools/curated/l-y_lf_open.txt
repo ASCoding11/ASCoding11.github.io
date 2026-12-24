@@ -50,3 +50,690 @@ Pomegranate
 Oyster
 Pandora's box
 Time capsule
+
+[add]
+Can of soup|can of beans
+Can of paint
+Can of soda
+Bag of chips
+Bag of candy
+Bag of chips at a party
+Box of cereal
+Bottle of wine|wine bottle
+Champagne bottle
+Beer bottle
+Beer can
+Soda bottle
+Milk jug
+Juice carton
+Coffee can
+Coffee bag
+Coffee pod
+Tea tin
+Spice jar
+Honey jar
+Jar of salsa
+Jar of olives
+Jar of mayonnaise|mayo jar
+Mustard jar
+Nutella jar
+Baby food jar
+Candle jar
+Bag of flour
+Bag of sugar
+Bag of rice
+Bag of frozen peas
+Frozen pizza box
+TV dinner
+Microwave dinner
+Cup of noodles
+Instant noodles
+Ramen packet
+Mac and cheese box
+Cake mix
+Brownie mix
+Jello box
+Cracker box
+Box of crackers
+Bag of pretzels
+Candy bar
+Chocolate bar
+Chocolate box
+Box of chocolates
+Kinder egg|kinder surprise
+Easter egg
+Plastic easter egg
+Surprise egg
+Mystery box
+Blind box
+Loot box
+Booster pack
+Card pack
+Trading cards
+Baseball cards
+Sticker pack
+Lego set
+Toy package
+Happy meal
+Cracker jacks
+Fortune
+Envelope with a check
+Paycheck
+Tax return
+Mail
+Junk mail
+Parcel
+Amazon package|amazon box
+Shipping box
+Bubble mailer
+Padded envelope
+Christmas card
+Birthday card
+Valentine
+Wedding invitation
+Invitation
+Greeting card
+Pop up book
+Magazine
+Comic book
+Encyclopedia
+Dictionary
+Diary
+Journal
+Photo album
+Scrapbook
+Yearbook
+Bible
+Hymnal
+Textbook
+Workbook
+Atlas
+Menu
+Brochure
+Pamphlet
+Locket
+Pocket watch
+Compact mirror
+Makeup case
+Eyeshadow palette
+Nail polish
+Lip gloss
+Lotion bottle
+Sunscreen bottle
+Pill box
+Pill organizer
+Vitamin bottle
+Prescription bottle
+Eye drops
+Nasal spray
+Inhaler
+Medicine
+Cough syrup
+Childproof cap|child proof bottle
+Bottle cap
+Twist cap
+Lid
+Pot lid
+Pan lid
+Trash can lid
+Toilet seat
+Piano lid
+Grand piano
+Laptop screen
+Flip phone
+Phone case
+Clamshell packaging
+Blister pack
+Plastic packaging
+Shrink wrap
+Bubble wrap
+Wrapping paper
+Gift wrap
+Stocking
+Christmas stocking
+Goodie bag
+Party favor
+Party popper
+Confetti cannon
+Balloon
+Pod
+Pea pod
+Peanut shell
+Pistachio
+Walnut shell
+Coconut shell
+Oyster shell
+Mussel
+Lobster claw
+Crab
+Shrimp
+Pomelo
+Orange
+Grapefruit
+Mango
+Avocado
+Watermelon
+Melon
+Pumpkin
+Squash
+Pepper
+Pita
+Bun
+Sandwich
+Burrito
+Taco
+Dumpling
+Bao
+Croissant
+Bagel
+Hot dog bun
+Egg shell|eggshell
+Geode
+Clam
+Scallop
+Seashell
+Cocoon
+Chrysalis
+Bud
+Blossom
+Pine cone
+Seed pod
+Milkweed pod
+Venus flytrap
+Tulip
+Rose
+Morning glory
+Eyelids
+Jaw
+Palm
+Fingers
+Chest
+Shoulders
+Hips
+Pores
+Sinuses
+Blood vessels
+Arteries
+Valve in the heart
+Mind to new ideas
+Arms for a hug
+Heart to someone
+Door for someone
+Car trunk
+Trunk of a car
+Tailgate
+Hatchback
+Car window with a button
+Convertible top|convertible roof
+Car door with a key fob
+Fuel door
+Charging port
+Gas tank
+Engine
+Hood
+Bonnet
+Boot
+Truck bed
+Camper
+RV door
+Garage
+Shed
+Barn
+Stable door
+Coop
+Doghouse
+Doggy door|pet door
+Cat flap
+Fridge door
+Freezer door
+Pantry
+Larder
+Kitchen cabinet
+Spice cabinet
+Wine cellar
+Wardrobe
+Armoire
+Chest of drawers
+Nightstand
+Desk drawer
+Sock drawer
+Junk drawer
+Hope chest
+Footlocker
+Toy chest
+Sea chest
+Pirate chest
+Treasure
+Strongbox
+Lockbox
+Cash box
+Gun safe
+Bank vault
+Safety deposit box
+Mailbox at the post office
+P.O. box|po box
+Post box
+Letterbox
+Drop box
+Ballot box
+Suggestion box
+Lost and found
+Donation box
+Tip jar
+Swear jar
+Piggy bank with a hammer
+Gumball machine
+Vending machine
+Claw machine
+Jukebox
+Photo booth
+Bathroom door
+Bathroom stall
+Stall door
+Shower
+Bathtub drain
+Sink drain
+Window shades
+Shutters
+Skylight
+Storm door
+Storm shelter
+Bunker
+Basement door
+Attic
+Attic door
+Hatch on a submarine
+Airlock
+Air vent
+Vent
+Ceiling fan
+Fireplace damper
+Flue
+Chimney
+Grill lid
+Smoker
+Oven window
+Toaster oven
+Air fryer
+Rice cooker
+Pressure cooker
+Slow cooker
+Blender
+Food processor
+Lunch pail
+Thermos lid
+Water jug
+Gallon of milk
+Bottle of ketchup
+Squeeze bottle
+Pump bottle
+Spray bottle
+Aerosol can
+Hairspray
+Deodorant
+Toothpaste tube
+Mouthwash
+Floss
+Razor
+Shaving cream
+Bar of soap
+Soap dispenser
+Hand sanitizer
+Wipes
+Baby wipes
+Tissue packet
+Toilet paper package
+Paper towel roll
+Laundry detergent
+Bleach
+Cleaner
+Dishwasher pod
+Fabric softener
+Dog food bag
+Cat food can
+Bag of treats
+Bird seed
+Fish food
+Bale of hay
+Feed bag
+Fertilizer bag
+Seed bag
+Bag of soil
+Bag of mulch
+Bag of ice
+Ice chest
+Cooler lid
+Picnic basket
+Lunch box lid
+Bento
+Pencil box
+Crayon box
+Marker
+Glue stick
+Paint tube
+Paint jar
+Play-Doh|playdough
+Slime
+Kinetic sand
+Puzzle box
+Board game
+Card game
+Deck of cards
+Jigsaw puzzle
+Rubik's cube
+Pop it
+Matryoshka doll|russian doll|nesting doll
+Jack in the box
+Snow globe
+Kaleidoscope
+Treasure map
+Scroll
+Fan
+Folding fan
+Paper fan
+Tent door
+Sleeping bag zipper
+Backpack zipper
+Jacket zipper
+Coat button
+Buttons
+Snap
+Velcro
+Buckle
+Belt buckle
+Seatbelt
+Clasp
+Necklace clasp
+Bracelet
+Safety pin
+Carabiner
+Padlock
+Combination lock
+Bike lock
+Lock box
+Deadbolt
+Latch
+Hook and eye
+Bolt
+Knot
+Tied bag
+Drawstring bag
+Sports bag
+Gym bag
+School bag
+Messenger bag
+Fanny pack
+Handbag
+Clutch
+Satchel
+Knapsack
+Rucksack
+Luggage
+Carry-on
+Garment bag
+Golf bag
+Ski bag
+Violin case
+Instrument case
+Trumpet case
+Laptop bag
+Camera case
+Sunglasses case
+Pencil pouch
+Cosmetic bag
+Toiletry bag
+Dopp kit
+Mesh bag
+Net
+Sack of potatoes
+Burlap sack
+Santa's sack
+Mail bag
+Tomb door
+Crypt
+Mausoleum
+Pyramid
+Ark
+Chest of gold
+Vault door
+Bank
+Store
+Shop
+Café|cafe
+Diner
+Factory
+Office
+Clinic
+Hospital
+Museum
+Library
+Theater
+Zoo
+Park
+Pool
+Beach
+Gym
+Salon
+Spa
+Hotel
+Mall
+Gallery
+Exhibition
+Exhibit
+Event
+Festival
+Fair
+Concert
+Olympics
+Tournament
+Parliament
+Congress
+Court
+Trial
+Case
+Inquiry
+Probe
+Window on a computer
+File folder
+Spreadsheet
+PDF
+Zip file
+Link
+New tab
+Message
+Chat
+Inbox
+Mailbox in email
+Voicemail
+Notification
+Account at a bank
+Savings account
+Checking account
+Credit card account
+Line of credit
+Tab at a bar
+Bar tab
+Window of opportunity
+Door of opportunity
+Floodgates
+Flood gate
+Dam gate
+Sluice
+Canal lock
+Lock on a canal
+Drawbridge
+Bascule bridge
+Portcullis
+Castle gate
+City gates
+Border crossing
+Airspace
+Market
+Shipping lane
+Trade route
+Route
+Highway
+Tunnel
+Trail
+Path
+Lane of traffic
+Checkout lane
+Register
+Cash drawer
+Till
+Ledger
+Book of accounts
+Fire
+Fire door
+Emergency exit
+Exit door
+Turnstile
+Gate at a fence
+Stile
+Wicket gate
+Jail cell
+Prison door
+Cell door
+Kennel
+Crate for a dog
+Hutch
+Aquarium lid
+Beehive
+Hive
+Nest box
+Bird house
+Feeder
+Wings
+Beak
+Claws
+Petals
+Leaves
+Parachute pack
+Life raft
+Airbag
+Umbrella stroller
+Stroller
+Folding table
+Futon
+Sofa bed
+Pull-out couch
+Murphy bed
+Recliner
+Ironing board
+Ladder
+Step stool
+Lawn chair
+Beach chair
+Beach umbrella
+Awning
+Patio umbrella
+Sunroof on a car
+Moonroof
+T-top
+Canopy
+Tent fly
+Camper roof
+Pop-up camper
+Ice cream sandwich
+Popsicle
+Push pop
+Freeze pop
+Juice pouch
+Capri Sun
+Squeeze pouch
+Soy sauce packet
+Mustard packet
+Mayo packet
+Butter packet
+Jelly packet
+Creamer cup
+Sauce cup
+Dip
+Salsa
+Hummus
+Guacamole
+Cheese packet
+Cereal bag
+Cracker sleeve
+Cookie package
+Sleeve of crackers
+Pack of cookies
+Box of donuts
+Donut box
+Bakery box
+Pie box
+Cupcake box
+Egg box
+Box of tissues
+Kleenex
+Box of matches
+Book of matches
+Lighter
+Zippo
+Pack of cards
+Mints
+Tic Tac
+Altoids tin
+Gum packet
+Candy wrapper
+Lollipop
+Starburst
+Skittles
+M&M's|m&ms|m and ms
+Reese's
+Hershey's kiss
+Candy cane
+Chocolate egg
+Advent calendar door
+Calendar
+Window in an advent calendar
+Bank statement
+Bill in the mail
+Letter from school
+Report
+Results
+Test results
+Exam paper
+Exam
+Will
+Testament
+Contract
+Treaty
+Briefing
+Session
+Meeting minutes
+Gift
+Hamper basket
+Fruit basket
+Gift basket
+Wine box
+Cigar box
+Humidor
+Snuff box
+Tobacco tin
+Lunch tin
+Biscuit tin
+Cookie tin
+Cake tin
+Bread tin
+Paint tin
+Tin of beans
+Sardine can
+Spam can
+Can of tuna
+Corned beef
+Pull tab
+Ring pull
+Can opener
+Bottle opener
+Corkscrew
+Cork
+Wine cork
+Champagne cork
+Jar lid
+Stuck jar
+Vacuum seal
+Sealed bag
+Sealed envelope
+Wax seal
+Seal

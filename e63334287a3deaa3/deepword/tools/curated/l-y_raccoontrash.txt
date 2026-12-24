@@ -45,3 +45,699 @@ Avocado skin
 Cereal box
 Yogurt cup
 Moldy bread
+
+[add]
+Apple core
+Banana skin
+Orange rind
+Lemon rind
+Lime
+Grapefruit peel
+Mango pit
+Mango skin
+Avocado pit
+Plum pit
+Cherry pits
+Apricot pit
+Kiwi skin
+Papaya seeds
+Pomegranate
+Coconut shell
+Melon seeds
+Watermelon seeds
+Pumpkin seeds
+Pumpkin guts
+Squash
+Zucchini
+Eggplant
+Bell pepper
+Jalapeno
+Mushrooms
+Garlic
+Ginger
+Radish
+Beet
+Turnip
+Kale
+Spinach
+Wilted lettuce
+Brown lettuce
+Moldy cheese
+Cheese rind
+Cheese wrapper
+String cheese wrapper
+Cottage cheese
+Cream cheese
+Sour cream
+Butter wrapper
+Butter
+Margarine tub
+Yogurt container
+Pudding cup
+Jello cup
+Applesauce cup
+Fruit cup
+Spoiled milk
+Sour milk
+Eggnog carton
+Orange juice carton
+Juice carton
+Juice bottle
+Soda bottle
+Beer can
+Wine bottle
+Plastic bottle
+Glass bottle
+Bottle
+Can
+Energy drink can
+Sports drink bottle
+Coffee pods
+K cups
+Coffee lid
+Cup lid
+Drink carrier
+Paper napkins
+Wet wipes
+Moist towelette
+Ketchup bottle
+Mustard bottle
+Mayo jar
+Salad dressing
+Ranch dressing
+Bbq sauce
+Hot sauce packet
+Soy sauce packet
+Sauce packets
+Duck sauce
+Gravy
+Grease
+Bacon grease
+Cooking oil
+Fat trimmings
+Meat scraps
+Table scraps
+Food scraps
+Scraps
+Leftover pasta
+Spaghetti
+Macaroni and cheese|mac and cheese
+Lasagna
+Ravioli
+Meatballs
+Meatloaf
+Pot roast
+Roast chicken
+Rotisserie chicken
+Chicken carcass
+Turkey carcass
+Turkey bones
+Ham bone
+T bone
+Steak bone
+Beef bones
+Pork rinds
+Fried chicken
+Chicken skin
+Chicken wings bones
+Fish bones
+Fish guts
+Fish scales
+Sardine can
+Anchovies
+Canned salmon
+Clam shells
+Mussel shells
+Crawfish shells
+Spam can
+Vienna sausages
+Corned beef can
+Pet food can
+Dog food can
+Cat food bag
+Dog food bag
+Pizza crust
+Bread crust
+Stale bread
+Hamburger bun
+Hot dog bun
+Dinner rolls
+Croissant
+Biscuits
+Cornbread
+Pita
+Bread bag
+Bread tie
+Twist tie
+Rubber band
+Cereal bag
+Cereal bowl
+Granola
+Oatmeal packet
+Instant noodles
+Ramen cup
+Cup noodles
+Ramen packet
+Rice cake
+Fortune cookie
+Egg roll
+Spring roll
+Dumplings
+Fried rice
+Lo mein
+Orange chicken
+Chow mein
+Pad thai
+Curry
+Samosa
+Gyro
+Falafel
+Hummus
+Pita chips
+Kebab
+Shawarma
+Quesadilla
+Enchilada
+Tamale
+Chips bag
+Potato chips
+Cheetos bag
+Doritos bag
+Candy wrapper
+Wrapper
+Candy bar wrapper
+Chocolate wrapper
+Gum wrapper
+Chewed gum
+Jelly beans
+Gummy bears
+Candy corn
+Lollipop
+Cotton candy
+Caramel
+Licorice
+Peanut shells
+Pistachio shells
+Sunflower seed shells
+Nut shells
+Walnuts
+Almonds
+Cashews
+Trail mix
+Raisins
+Dried fruit
+Fruit snacks
+Fruit roll up
+Cookie crumbs
+Crumbs
+Cake crumbs
+Birthday cake
+Frosting
+Whipped cream
+Ice cream cone
+Ice cream sandwich
+Popsicle
+Snow cone
+Pie crust
+Pie tin
+Aluminum pan
+Foil pan
+Tray
+Styrofoam cup
+Styrofoam tray
+Meat tray
+Clamshell container
+Plastic container
+Tupperware
+Deli container
+Takeout bag
+Paper bag
+Brown paper bag
+Lunch box
+Sandwich bag
+Plastic wrapper
+Shrink wrap
+Six pack rings
+Plastic rings
+Plastic spoon
+Plastic knife
+Utensils
+Toothpick
+Skewer
+Kebab skewer
+Corn holder
+Cupcake liner
+Muffin wrapper
+Birthday candles
+Kleenex
+Pull ups
+Bandaid
+Cotton swabs
+Razor
+Floss
+Toothpaste
+Deodorant
+Lotion bottle
+Soap
+Soap bar
+Bar of soap
+Dish rag
+Dish towel
+Rag
+Old towel
+Old clothes
+Shirt
+Pants
+Jeans
+Mitten
+Scarf
+Shoelace
+Flip flop
+Old shoe
+Sneaker
+Slipper
+Stuffed animal
+Teddy bear
+Doll
+Action figure
+Lego
+Ball
+Tennis ball
+Toy car
+Plastic toy
+Rubber duck
+Frisbee
+Squeaky toy
+Dog bone
+Chew toy
+Dog treats
+Cat treats
+Fish food
+Bird feeder
+Suet cake
+Suet
+Sunflower seeds
+Peanuts
+Corn
+Corn husk
+Cob
+Cereal crumbs
+Cardboard
+Cardboard box
+Egg crate
+Shoe box
+Tissue box
+Cereal liner
+Paper
+Paper scraps
+Shredded paper
+Wrapping
+Gift bag
+Tissue paper
+Ribbon
+Bows
+Christmas wrapping
+Old mail
+Bills
+Letters
+Flyer
+Coupon
+Catalog
+Phone book
+Old book
+Comic book
+Notebook
+Sticky notes
+Paper clip
+Staples
+Glue stick
+Old toothbrush
+Comb
+Hairbrush
+Hair tie
+Bobby pin
+Wig
+Sunglasses
+Keys
+Coins
+Spare change
+Bottle opener
+Lighter
+Matches
+Candle
+Cigarette butts
+Old phone
+Remote
+Charger
+Cords
+Cable
+Wires
+Earbuds
+Broken toy
+Broken plate
+Broken mug
+Mug
+Plate
+Bowl
+Fork
+Knife
+Pot
+Pan
+Can lid
+Jar lid
+Pickle jar
+Jam jar
+Honey jar
+Honey bottle
+Syrup bottle
+Peanut butter
+Jelly
+Nutella jar
+Spice jar
+Salt shaker
+Sugar packet
+Sugar
+Flour
+Flour bag
+Rice bag
+Pasta box
+Cracker box
+Mac and cheese box
+Cake mix box
+Pizza slice
+Pepperoni
+Sausage link
+Chicken leg
+Turkey leg
+Rib bones
+Burger wrapper
+Taco wrapper
+Burrito wrapper
+Foil wrapper
+Sub sandwich
+Hoagie
+Wrap
+Salad container
+Coleslaw
+Potato salad
+Pasta salad
+Baked beans
+Mashed potatoes
+Stuffing
+Cranberry sauce
+Pumpkin pie
+Apple pie
+Pecan pie
+Cheesecake
+Pudding
+Custard
+Jello
+Tofu
+Tempeh
+Sprouts
+Expired food
+Spoiled food
+Rotten eggs
+Rotten fruit
+Rotten vegetables
+Moldy fruit
+Old pizza
+Old sandwich
+Food wrapper
+Paper wrapper
+Fast food wrapper
+French fry box
+Burger box
+Nugget box
+Chicken bucket
+Chicken box
+Soda cup
+Milkshake cup
+Coffee sleeve
+Ice cream tub
+Ice cream bucket
+Cool whip tub
+Sour cream container
+Tin foil
+Foil ball
+Plastic film
+Freezer bag
+Garbage bag
+Bag of trash
+Grocery receipt
+Lottery ticket
+Scratch off ticket
+Movie ticket
+Bus ticket
+Ticket stub
+Stickers
+Sticker sheet
+Craft supplies
+Glitter
+Confetti
+Party favors
+Streamers
+Paper hat
+Paper crown
+Pinata
+Pinata candy
+Plastic eggs
+Easter grass
+Halloween costume
+Mask
+Fake spider web
+Pumpkin carving guts
+Christmas tree tinsel
+Tinsel
+Ornament
+Pine cones
+Wreath
+Garland
+Flowers
+Rose petals
+Bouquet
+Plant
+Potting soil
+Dirt
+Sticks
+Twigs
+Acorns
+Pine needles
+Moss
+Rocks
+Pebbles
+Sand
+Mud
+Slugs
+Snails
+Grubs
+Beetles
+Flies
+Maggots
+Cockroach
+Cricket
+Spider
+Dead mouse
+Dead bird
+Dead fish
+Feathers
+Fur
+Hairball
+Dog hair
+Cat hair
+Litter
+Cat litter
+Kitty litter bag
+Bird droppings
+Roadkill
+Bones from dinner
+Meat wrapper
+Butcher paper
+Wax paper
+Parchment paper
+Coffee can
+Soup can
+Vegetable can
+Corn can
+Tomato can
+Pineapple can
+Peach can
+Fruit can
+Tuna pouch
+Salmon skin
+Shrimp tails
+Lobster tail
+Crab legs
+Oyster
+Clams
+Mussels
+Squid
+Calamari
+Fish sticks
+Fish fillet
+Smoked fish
+Jerky
+Beef jerky
+Slim jim wrapper
+Protein bar wrapper
+Energy bar
+Cliff bar
+Nature valley wrapper
+Chip crumbs
+Popcorn bag
+Microwave popcorn bag
+Popcorn kernels
+Movie candy box
+Snack bag
+Snack wrapper
+Pringles can
+Goldfish crackers
+Cheez its
+Animal crackers
+Graham crackers
+Marshmallow bag
+Smores
+Hot dog wrapper
+Bun bag
+Tortilla chips
+Salsa jar
+Guacamole
+Queso
+Cheese dip
+Bean dip
+Dip container
+Veggie tray
+Fruit tray
+Party tray
+Cupcake container
+Cake box
+Donut box
+Bakery box
+Pizza crust ends
+Chicken nugget box
+Kids meal box
+Pizza box lid
+Sub wrapper
+Sandwich wrapper
+Muffin top
+Bagel half
+Half eaten sandwich
+Half eaten burger
+Half eaten apple
+Half eaten donut
+Leftover cake
+Leftover rice
+Leftover noodles
+Leftover chicken
+Leftover turkey
+Leftover ham
+Leftover steak
+Leftover fries
+Leftover pizza
+Cold pizza
+Cold fries
+Soggy fries
+Burnt toast
+Burnt cookies
+Burnt popcorn
+Stale chips
+Stale cereal
+Stale crackers
+Stale cookies
+Old bagel
+Moldy cheese bread
+Moldy oranges
+Moldy strawberries
+Moldy berries
+Mushy bananas
+Brown bananas
+Overripe banana
+Rotten apple
+Rotten tomato
+Rotten potato
+Sprouted potato
+Potato skins
+Sweet potato skins
+Carrot peels
+Cucumber peels
+Apple peels
+Pear
+Peach
+Nectarine
+Plum
+Apricot
+Fig
+Dates
+Prunes
+Blueberries
+Raspberries
+Blackberries
+Strawberries
+Cranberries
+Grape stems
+Cherry stems
+Banana bunch
+Plantain peel
+Corn tortilla
+Flour tortilla
+Taco shell
+Tostada
+Chalupa
+Nacho cheese cup
+Cheese sauce
+Sour cream cup
+Butter packets
+Jelly packets
+Creamer cups
+Coffee creamer
+Milk cap
+Sippy cup
+Baby bottle
+Baby food jar
+Baby food pouch
+Teething biscuit
+Formula can
+Cheerios
+Puffs
+Goldfish bag
+Lunch tray
+Milk box
+Chocolate milk carton
+Juice pouch
+Capri sun pouch
+Yogurt tube
+Gogurt
+Lunchable
+Lunchables tray
+Cracker crumbs
+Pretzel bag
+Kettle corn bag
+Hot fries
+Pork rind bag
+Fried pickles
+Onion rings
+Mozzarella sticks
+Jalapeno poppers
+Tater tots
+Hash browns
+Chicken fingers
+Chicken strips
+Buffalo wings
+Wing bones
+Drumstick bones
+Fish and chips
+Clam strips
+Crab cakes
+Sushi tray
+Sushi roll
+Rice ball
+Bento box
+Kimchi
+Pickled ginger
+Wasabi packet
+Soy sauce fish
+Chopstick wrapper
+Fortune cookie wrapper
+Takeout menu
+Pizza flyer
+Menu

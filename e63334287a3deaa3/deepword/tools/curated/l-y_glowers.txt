@@ -35,3 +35,98 @@ Flashlight fish
 Sea pickle
 Click beetle
 Gulper eel
+
+[add]
+Common eastern firefly|photinus pyralis
+Big dipper firefly
+Femme fatale firefly|photuris
+Mangrove firefly|pteroptyx
+Common glowworm|lampyris noctiluca
+New Zealand glowworm|waitomo glowworm
+Australian glowworm
+Headlight beetle|cucubano|cucujo
+Fire beetle|pyrophorus
+Glowworm beetle|phengodes
+Dismalite|orfelia fultoni
+Helmet jellyfish|periphylla
+Venus girdle
+Beroe
+Bolinopsis
+Salp
+Sea firefly|vargula|umihotaru
+Spitting shrimp|vomiting shrimp|acanthephyra
+Sergestid shrimp
+Oplophorus
+Firefly squid|watasenia
+Strawberry squid|histioteuthis
+Dana octopus squid|taningia
+Sparkling enope squid
+Rams horn squid|spirula
+Heteroteuthis
+Chiroteuthis
+Bolitaena
+Stauroteuthis
+Tubeshoulder
+Grenadier|rattail
+Siphamia cardinalfish
+Bearded seadevil|linophryne
+Whipnose angler
+Wolftrap angler
+Barbeled dragonfish
+Hawksbill turtle
+Wombat
+Tasmanian devil
+Bandicoot
+Echidna
+Springhare
+Puffin
+Salamander
+Pumpkin toadlet
+Gecko|namib gecko
+Mantis shrimp
+Sea anemone
+Scale worm
+Parchment tube worm|chaetopterus
+Acorn worm
+Polychaete worm
+Latia|glowing limpet
+Phylliroe
+False moray eel
+Tarantula
+Obelia
+Hydrozoan
+Bamboo coral
+Gorgonian
+Amphipod
+Mysid shrimp
+Larvacean
+Tomopterid worm
+Firefly larva
+Pennsylvania firefly|photuris pensylvanica
+Lesser glowworm|phosphaenus
+Pyractomena
+Heike firefly|aquatica lateralis
+Genji firefly|luciola cruciata
+Octopus squid|octopoteuthis
+Abralia
+Bathyteuthis
+Whiplash squid|mastigoteuthis
+Enoploteuthis
+Pearlside|maurolicus
+Headlight fish|diaphus
+Lanternbelly
+Black dogfish
+Colobonema
+Solmissus
+Euplokamis
+Bathocyroe
+Giant siphonophore|praya
+Apolemia
+Erenna
+Polycirrus
+Plocamopherus
+Kaloplocamus
+Gnathophausia
+Cypridina
+Metridia
+Keroplatus

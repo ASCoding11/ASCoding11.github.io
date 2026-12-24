@@ -36,3 +36,168 @@ cataplana
 pasteis de belem
 serra da estrela cheese
 bolo de caco
+
+[add]
+Caldo verde|caldo verde soup
+Canja de galinha|canja
+Sopa de tomate alentejana|alentejo tomato soup
+Sopa de cacao|dogfish soup
+Sopa de feijao
+Sopa de grao
+Creme de marisco
+Sopa de peixe
+Sopa de beldroegas
+Bacalhau com todos
+Bacalhau espiritual
+Bacalhau a lagareiro
+Bacalhau assado
+Bacalhau com broa
+Grao com bacalhau|salada de grao com bacalhau
+Arroz de polvo
+Arroz de cabidela
+Arroz de tomate
+Arroz de grelos
+Arroz de feijao
+Arroz de sarrabulho
+Arroz de lingueirao
+Arroz de lampreia
+Lampreia a bordalesa|lamprey
+Savel frito
+Enguias fritas|fried eels
+Ensopado de enguias
+Carapaus alimados
+Carapaus fritos|fried horse mackerel
+Petingas
+Sardinhas assadas
+Choco frito
+Lulas recheadas|stuffed squid
+Salada de polvo
+Berbigao|cockles
+Gambas ao alho|garlic prawns
+Santola recheada
+Sapateira recheada|stuffed crab
+Lagosta suada
+Massada de peixe
+Feijoada de marisco
+Feijoada a transmontana
+Tripas a moda do Porto|tripas|tripe porto style
+Cozido das Furnas
+Alcatra
+Carne de vinha d'alhos|carne de vinha dalhos|vinha dalhos
+Prego|prego no pao|prego no bolo do caco
+Bife a portuguesa
+Frango assado
+Frango de churrasco
+Cabrito assado|roast kid goat
+Borrego assado|roast lamb
+Ensopado de borrego
+Leitao da Bairrada
+Secretos de porco preto
+Plumas de porco preto
+Presa de porco preto
+Porco preto|black pork
+Febras
+Entrecosto
+Iscas|iscas com elas
+Moelas
+Caracois|snails
+Ovos verdes
+Pasteis de massa tenra
+Chamucas
+Sandes de leitao
+Bolo levedo
+Pao de centeio
+Broa de milho|corn bread
+Regueifa
+Pao com chourico
+Pao de lo de Ovar
+Bolo de laranja
+Bolo de amendoa
+Pastel de Chaves
+Filhos|filhoses
+Sonhos
+Coscoroes
+Fartura|farturas
+Leite creme
+Mousse de chocolate
+Serradura|sawdust pudding
+Doce da casa
+Lampreia de ovos
+Morgado
+Queijo de Evora
+Queijo fresco|fresh cheese
+Queijo do Pico
+Queijo Rabacal
+Terrincho cheese
+Amarelo da Beira Baixa
+Salpicao
+Chourica de sangue
+Butelo com casulas
+Cacholeira
+Bucho recheado
+Maranhos
+Pera Rocha
+Ameixas d'Elvas|elvas plums|ameixas de elvas
+Cereja do Fundao
+Laranja do Algarve
+Banana da Madeira
+Maracuja dos Acores
+Ananas dos Acores
+Medronho
+Alfarroba|carob
+Ginjinha|ginja
+Vinho verde
+Port wine|porto wine|port
+Licor Beirao
+Aguardente
+Moscatel de Setubal
+Poncha
+Meia de leite
+Abatanado
+Garoto
+Pevides
+Massa de pimentao
+Doce de ginja
+Doce de abobora
+Doce de tomate
+Doce de chila|chila jam
+Flor de sal
+Especies
+Queijadas da Graciosa
+Morcela com ananas
+Picado
+Estupeta de atum
+Muxama
+Papas de milho
+Lebre com feijao
+Bola de carne|bola de lamego
+Cavacas
+Pasteis de Vouzela
+Bolinhos de chuva
+Queque
+Palmier
+Bom bocado
+Pastel de coco
+Pastel de laranja
+Duchesse
+Bolo de chila
+Pastel de batata doce
+Castanhas assadas
+Couve galega
+Grelos|turnip greens
+Salada de feijao frade
+Pescada cozida
+Peixe espada preto|black scabbardfish
+Linguado|sole
+Salmonete|red mullet
+Sargo
+Pargo
+Cherne
+Choco com tinta
+Lingueirao|razor clams
+Navalheiras
+Ostras|oysters
+Carabineiro
+Lagostins|langoustines
+Sopa de tomate e cebola
+Sandes mista

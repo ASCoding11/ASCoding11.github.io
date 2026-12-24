@@ -2993,6 +2993,299 @@ Patrol jeep
 Patrol plane
 Patrol helicopter
 Patrol hydrofoil
+Station wagon
+Streetcar
+Sleigh
+Slingshot|polaris slingshot
+Soapbox car|soap box car|soapbox derby car
+Squad car
+Space shuttle
+Stacker crane
+Sky cycle
+Self driving truck
+Speed skiff
+Sea plane tender
+Silverado|chevy silverado|chevrolet silverado
+Sierra|gmc sierra
+Suburban|chevy suburban|chevrolet suburban
+Sonata|hyundai sonata
+Santa Fe|hyundai santa fe
+Sorento|kia sorento
+Soul|kia soul
+Sportage|kia sportage
+Seltos|kia seltos
+Stinger|kia stinger
+Stonic|kia stonic
+Sentra|nissan sentra
+Skyline|nissan skyline
+Silvia|nissan silvia
+Stanza|nissan stanza
+Sunny|nissan sunny
+Serena|nissan serena
+Supra|toyota supra
+Sienna|toyota sienna
+Sequoia|toyota sequoia
+Starlet|toyota starlet
+Soarer|toyota soarer
+Sonic|chevy sonic|chevrolet sonic
+S10|chevy s10|chevrolet s 10
+Skylark|buick skylark
+Sunfire|pontiac sunfire
+Solstice|pontiac solstice
+Saturn Sky
+Sebring|chrysler sebring
+Stratus|dodge stratus
+Stealth|dodge stealth
+Sprinter|mercedes sprinter|sprinter van
+S Class|mercedes s class|s-class
+SLK|mercedes slk
+SLS AMG|mercedes sls
+Scirocco|vw scirocco|volkswagen scirocco
+Sharan|vw sharan
+Superb|skoda superb
+Swift|suzuki swift
+Samurai|suzuki samurai
+Sidekick|suzuki sidekick
+SX4|suzuki sx4
+Stelvio|alfa romeo stelvio
+Stratos|lancia stratos
+Shelby Cobra|ac cobra
+Shelby Mustang|shelby gt500|shelby gt350
+Sierra Cosworth|ford sierra
+Scorpio|ford scorpio
+Super Duty|ford super duty
+Sunbeam Alpine
+Sunbeam Tiger
+Saab 900
+Scout|international scout
+Studebaker|studebaker avanti|studebaker champion
+Stutz Bearcat
+Stanley Steamer
+Spyker
+SSC Tuatara
+Saleen S7
+Sandero|dacia sandero
+Scenic|renault scenic
+Safrane|renault safrane
+Saxo|citroen saxo
+Citroen SM|sm
+Stilo|fiat stilo
+Seicento|fiat seicento
+Santro|hyundai santro
+Safari|tata safari
+Scorpio N|mahindra scorpio
+Sumo|tata sumo
+Seat Ibiza
+Seat Leon
+Skoda Octavia
+Smart Roadster
+Spider|alfa spider|fiat spider
+Sambar|subaru sambar
+Subaru Outback
+Subaru Impreza
+Subaru WRX
+Subaru Forester
+Subaru BRZ
+Ssangyong Rexton
+Softail|harley softail
+Sportster|harley sportster
+Street Glide
+Street Bob
+Super Glide
+Indian Scout
+Speed Triple|triumph speed triple
+Street Triple|triumph street triple
+Speed Twin|triumph speed twin
+Scrambler Ducati|ducati scrambler
+Superleggera
+SV650|suzuki sv650
+Suzuki Hayabusa|hayabusa
+Super Cub|honda super cub
+Shadow|honda shadow
+Scania truck|scania
+Sterling truck
+Scammell
+Sherman tank|sherman|m4 sherman
+Stryker
+Scorpion tank|cvr(t) scorpion
+Scimitar
+Saxon
+Saladin
+Saracen
+Spartan
+Samaritan
+Sultan
+Sturmgeschutz|stug|stug iii
+Stuart tank|m3 stuart
+Somua S35
+S tank|strv 103
+Shilka|zsu 23 4
+Sprut
+Scud launcher
+Supacat
+Spitfire|supermarine spitfire
+Sopwith Camel
+Sopwith Pup
+SPAD XIII|spad
+Stuka|ju 87
+Starfighter|f 104 starfighter
+Super Hornet|f a 18 super hornet
+Super Etendard
+Sea Harrier
+Sea King
+Sea Knight
+Seahawk|sh 60 seahawk
+Sea Stallion
+Super Stallion
+Skyhawk|a 4 skyhawk
+Skyraider
+Skymaster
+Stratofortress|b 52
+Stratojet|b 47
+Stratocruiser
+Stratotanker
+Starlifter
+Superfortress|b 29
+Sabre jet|f 86 sabre
+Super Sabre|f 100
+Spirit bomber|b 2 spirit|stealth bomber
+Spirit of St. Louis|spirit of st louis
+Spruce Goose|h 4 hercules
+SR 71 Blackbird|sr71|blackbird
+Stratolaunch
+SpaceShipOne|spaceship one
+SpaceShipTwo|spaceship two
+Super Constellation
+Short Sunderland|sunderland
+Short Stirling|stirling bomber
+Seafire
+Sea Fury
+Sea Vixen
+Sukhoi Su 27|su 27|flanker
+Sukhoi Su 57|su 57
+Super Puma
+Super Frelon
+Starliner|boeing starliner
+Shenzhou
+Soyuz
+Saturn V|saturn 5
+Saturn IB
+Sputnik
+Skylab
+Space Launch System|sls
+Scout rocket
+Shavit
+Spirit rover
+Sojourner rover|sojourner
+Surveyor lander
+Stardust probe
+SpaceX Dragon|dragon capsule
+Salyut
+Schiaparelli lander
+Super Heavy|super heavy booster
+Super Chief
+Sunset Limited
+Southwest Chief
+Silver Meteor
+Sapsan
+Stephenson's Rocket
+Stirling Single
+Santa Maria
+Sovereign of the Seas
+Symphony of the Seas
+Seawise Giant
+SS United States
+SS Great Britain
+Sea Cloud
+Schwinn Sting Ray|schwinn stingray
+Soap box racer
+Skycar
+Sky bike
+Space elevator car
+Sidewinder
+Sport compact
+Street bike
+Super bike|superbike
+Sport utility vehicle
+Sports utility truck
+Shuttle craft
+Speedster car
+Sand dune buggy
+Stake bed truck
+Sixteen wheeler
+Stagecoach wagon
+Steam wagon road locomotive
+Steam roller engine
+Stern trawler vessel
+Sedona|kia sedona
+Spectra|kia spectra
+Sephia|kia sephia
+Sonet|kia sonet
+Sunbird|pontiac sunbird
+Savana|gmc savana|chevy express
+Seville|cadillac seville
+Silver Ghost|rolls royce silver ghost
+Silver Shadow|rolls royce silver shadow
+Silver Cloud|rolls royce silver cloud
+Silver Spirit
+Spectre|rolls royce spectre
+Stag|triumph stag
+Triumph Spitfire
+Sprite|austin healey sprite
+Starion|mitsubishi starion
+Space Star|mitsubishi space star
+Shogun|mitsubishi shogun
+S2000|honda s2000
+Sirion|daihatsu sirion
+Solterra|subaru solterra
+SVX|subaru svx
+Senna|mclaren senna
+Speedtail|mclaren speedtail
+Sian|lamborghini sian
+Sesto Elemento|lamborghini sesto elemento
+SF90|ferrari sf90
+Shelby Daytona|shelby daytona coupe
+Spyder|porsche 550 spyder|918 spyder
+Superbird|plymouth superbird
+Satellite|plymouth satellite
+Starfire|oldsmobile starfire
+Silhouette|oldsmobile silhouette
+Studebaker Lark
+Stingray|corvette stingray|sting ray
+Super Duke|ktm super duke
+Super Tenere|yamaha super tenere
+Scout Bobber
+Stumpjumper|specialized stumpjumper
+Super Tucano
+Su 25|sukhoi su 25|frogfoot
+Su 35|sukhoi su 35
+Sea Hawk|hawker sea hawk
+Seasprite
+Sentry|e 3 sentry
+Shooting Star|p 80 shooting star
+Skywarrior
+Shrike Commander
+Stearman
+Staggerwing|beechcraft staggerwing
+Super King Air
+Saab Gripen|gripen
+Sea Gladiator
+Sea Venom
+Swordfish biplane|fairey swordfish
+Sioux|bell 47
+Sukhoi Superjet|superjet
+Sopwith Snipe
+Sopwith Triplane
+SE5a|se5
+Seawolf submarine|seawolf class
+Spray|slocum's spray
+Sabra tank
+SU 100
+SU 152
+Sexton
+Semovente
+Sport hatch
+Snow tank
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -3091,3 +3384,5 @@ telescopic handler|Telehandler
 phaeton body|Phaeton
 gravity racer|Soapbox car
 bumper cars|Bumper car
+
+

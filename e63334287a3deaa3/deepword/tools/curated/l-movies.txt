@@ -622,9 +622,9 @@ Babe Pig in the City
 Baby Driver
 Baby Boom
 Babylon
-Back to the Future Part III
+Back to the Future Part III|Back to the Future 3
 Backdraft
-Bad Boys II
+Bad Boys II|Bad Boys 2
 Bad Boys Ride or Die
 Bad Moms
 Bad News Bears
@@ -655,7 +655,7 @@ Benji
 Best in Show
 Better Off Dead
 Beverly Hills Cop
-Beverly Hills Cop II
+Beverly Hills Cop II|Beverly Hills Cop 2
 Beverly Hills Chihuahua
 Bicentennial Man
 The Big Short
@@ -794,7 +794,7 @@ Rocky III
 Creed II
 Rambo First Blood Part II
 Die Hard 2
-Die Hard with a Vengeance
+Die Hard with a Vengeance|Die Hard 3
 Lethal Weapon 2
 Lethal Weapon 3
 Lethal Weapon 4
@@ -862,7 +862,7 @@ Black Bag
 The Accountant 2
 Jaws 3
 Blue Thunder
-Bambi II
+Bambi II|Bambi 2
 Brother Bear 2
 Barbie and the Twelve Dancing Princesses
 Big Mommas Like Father Like Son
@@ -1013,7 +1013,7 @@ Seven Psychopaths
 2046
 Apollo 18
 Apollo 10 and a Half
-Blade II
+Blade II|Blade 2
 Blade Trinity
 Bill and Ted's Bogus Journey
 Bill and Ted Face the Music
@@ -2903,3 +2903,223 @@ Swing High Swing Low
 Switching Channels
 Sword of Doom|The Sword of Doom
 Smokey and the Bandit II
+Babylon A.D.
+Bad Grandpa
+Bad Lieutenant
+Barbie as Rapunzel
+Barbie in the Nutcracker
+Barbie and the Diamond Castle
+Barbie Fairytopia
+Basic Instinct
+Bats
+Batman vs Superman Dawn of Justice
+The Batman
+The Batman Lego Movie
+A Beautiful Day in the Neighborhood
+Bel Ami
+Beyond the Spider-Verse
+The Big Bang
+Bio-Dome
+The Birds
+Blue Is the Warmest Color
+Boogie Nights
+The Bourne Ultimatum
+The Bourne Legacy
+Brahms The Boy II
+The Breakfast Club
+A Bronx Tale
+Babes in Toyland
+Back to the Outback
+Baahubali 2
+Baahubali The Conclusion
+Band Baaja Baaraat
+Barfi
+Bareilly Ki Barfi
+Badhaai Ho
+Bhool Bhulaiyaa
+Bhaag Milkha Bhaag
+Border
+Boyz
+Barbie Princess and the Pauper
+Barbie Mermaidia
+Barbie A Fashion Fairytale
+Barbie Princess Charm School
+Barbie Dreamhouse Adventures
+Barbie Mariposa
+Barbie The Princess and the Popstar
+Barbie in a Mermaid Tale
+Barbie and the Magic of Pegasus
+Barbie of Swan Lake
+Barbie in the 12 Dancing Princesses
+Barbie and the Three Musketeers
+Barbie A Christmas Carol
+Barbie Island Princess
+Beauty and the Beast The Enchanted Christmas
+Belle's Magical World
+Boo! A Madea Halloween
+Boo 2 A Madea Halloween
+Book of Shadows
+Blair Witch
+Blair Witch 2
+Ben 10 Secret of the Omnitrix
+Ben 10 Race Against Time
+Ben 10 Alien Swarm
+Ben 10 Destroy All Aliens
+Benji the Hunted
+Billionaire Boys Club
+Birdemic
+Bitter Moon
+Blankman
+Bleach
+Blood and Wine
+Blue Jay
+Body Heat
+Borrowed Time
+Bound
+Bounce
+Bowling for Columbine
+The Boy Next Door
+The Boy in the Striped Pajamas
+Boy Kills World
+Brain Freeze
+Bride and Prejudice
+The Bridge
+Bushwhacked
+Bye Bye Man
+Baby Doll
+The Bachelor
+Ballet Shoes
+Bank of Dave
+The Bellboy
+The Best of Me
+Betrayed
+Beyond Borders
+Big Wednesday
+The Big Easy
+The Bigamist
+The Black Hole
+Blood In Blood Out
+Body Double
+Boogeyman 2
+Born Again
+The Bostonians
+The Boys from Company C
+Bringing Up Father
+The Browning Version
+Buck Privates
+Bulldog Drummond
+Bunny Lake Is Missing
+Butterfield 8
+23
+Another 48 Hrs
+3 Men and a Little Lady
+18 to Party
+61*
+The 7th Voyage of Sinbad
+The 39 Steps
+The 400 Blows
+The 4th Kind
+The 300 Spartans
+The 1000 Eyes of Dr. Mabuse
+The 3 Stooges|The Three Stooges
+The 33
+The 51st State
+The 2nd
+Three to Tango
+Three Godfathers
+Two for the Money
+One Piece Stampede
+One Piece Film Gold
+One Piece Film Z
+One Love
+One More Shot
+One Spy Too Many
+One of Our Aircraft Is Missing
+One Two Three
+Five Fingers
+Six Triple Eight|The Six Triple Eight
+The Seventh Seal
+The Magnificent Seven
+Eleven Minutes
+Twelve Chairs|The Twelve Chairs
+The Hundred Year Old Man Who Climbed Out of the Window
+A Thousand Words
+A Thousand Acres
+First Kill
+First Contact
+The Fifth Element
+The Sixth Sense
+The Secret Life of Pets 2
+The Fate of the Furious 8|Fast 8
+John Wick 3|John Wick Chapter 3
+RoboCop 2
+RoboCop 3
+Saw 3|Saw III
+Saw 4
+Saw 5
+Friday the 13th Part 3
+A Nightmare on Elm Street 3 Dream Warriors
+A Nightmare on Elm Street 4
+Texas Chainsaw 3D
+Step Up 4
+High School Musical 3
+Cheetah Girls 2
+Halloweentown 2
+Twitches Too
+Scooby-Doo 2
+Open Season 2
+Open Season 3
+Pokemon 4Ever
+Star Trek II|Star Trek 2
+Star Trek III
+Star Trek IV
+Star Trek V
+Star Trek VI
+The Hunger Games Mockingjay Part 2
+The Hunger Games Mockingjay Part 1
+The Expendables 3
+Expend4bles
+Kill Bill Vol. 2|Kill Bill Volume 2
+Kill Bill Vol. 1|Kill Bill Volume 1
+22 vs Earth
+2 States
+7 Khoon Maaf
+96
+777 Charlie
+KGF Chapter 2
+Pushpa 2
+Bhool Bhulaiyaa 2
+Bhool Bhulaiyaa 3
+Stree 2
+Golmaal 3
+Housefull 2
+Housefull 3
+Housefull 4
+Dhoom 2
+Dhoom 3
+Race 2
+Race 3
+Krrish 3
+Dabangg 2
+Dabangg 3
+Tiger 3
+Ek Tha Tiger
+Gadar 2
+Jolly LLB 2
+Fukrey 3
+Drishyam 2
+ABCD 2
+Ponniyin Selvan 2
+Kantara Chapter 1
+Salaar Part 1
+Devara Part 1
+Kalki 2898 AD
+2.0
+1987 When the Day Comes
+5 to 7
+7 Prisoners
+7500
+9 Bullets
+1000 Miles from Home
+1992
+2073

@@ -455,6 +455,21 @@ Casa Italiana Zerilli Marimo|casa italiana
 Kings County Distillery Boozeum|boozeum
 Hip Hop Hall of Fame Museum|hip hop hall of fame
 Inwood Hill Nature Center|inwood hill park nature center
+Center for Italian Modern Art|cima
+Federal Reserve Bank of New York Museum|new york fed gold vault
+Alley Pond Environmental Center
+Bronx River Art Center
+Staten Island Greenbelt Nature Center|greenbelt nature center
+Korea Society
+Fordham Museum of Greek Etruscan and Roman Art
+James Gallery
+Kingsborough Art Museum
+Lilac Museum Steamship|lilac steamship
+Fireboat John J Harvey
+Lightship Frying Pan|frying pan lightship
+The Friends Experience|friends experience
+New York Public Library|nypl|schwarzman building
+New York Public Library for the Performing Arts
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -475,7 +490,6 @@ Master Apartments
 Studiolo from the Ducal Palace in Gubbio
 2 Columbus Circle
 Prelinger Archives
-Anthology Film Archives
 Microscope Gallery
 Société Anonyme
 Asian American Arts Centre

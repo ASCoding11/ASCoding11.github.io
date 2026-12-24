@@ -39,3 +39,531 @@ Indigo bunting
 Pine siskin
 Collared dove
 Tufted titmouse
+
+[add]
+Inca dove
+White-winged dove
+Common ground dove
+Spotted dove
+Laughing dove
+Zebra dove
+Diamond dove
+Band-tailed pigeon
+Stock dove
+Turtle dove
+Crested pigeon
+Bar-shouldered dove
+Peaceful dove
+Emerald dove
+Red-eyed dove
+Ring-necked dove
+Namaqua dove
+Cape turtle dove
+Eared dove
+Picui ground dove
+Ruddy ground dove
+House crow
+Carrion crow
+Hooded crow
+American crow
+Fish crow
+Northwestern crow
+Common raven
+Chihuahuan raven
+Pied crow
+Little raven
+Torresian crow
+Jungle crow
+Large-billed crow
+Red-billed chough
+Alpine chough
+Florida scrub jay
+California scrub jay
+Woodhouse's scrub jay
+Pinyon jay
+Gray jay|canada jay|whiskey jack
+Green jay
+Brown jay
+Clark's nutcracker
+Spotted nutcracker
+Orange-crowned warbler
+Wilson's warbler
+Townsend's warbler
+Black-throated gray warbler
+Black-throated green warbler
+Black-throated blue warbler
+Blackburnian warbler
+Chestnut-sided warbler
+Magnolia warbler
+Cape May warbler
+Palm warbler
+Pine warbler
+Prairie warbler
+Blackpoll warbler
+Bay-breasted warbler
+Black-and-white warbler
+American redstart
+Common yellowthroat
+Ovenbird
+Northern parula
+Nashville warbler
+Tennessee warbler
+Hooded warbler
+Prothonotary warbler
+Blue-winged warbler
+Golden-winged warbler
+Canada warbler
+Mourning warbler
+Yellow-throated warbler
+Lucy's warbler
+Virginia's warbler
+Grace's warbler
+Hermit warbler
+MacGillivray's warbler
+Painted redstart
+Red-eyed vireo
+Warbling vireo
+White-eyed vireo
+Blue-headed vireo
+Yellow-throated vireo
+Philadelphia vireo
+Cassin's vireo
+Hutton's vireo
+Bell's vireo
+Plumbeous vireo
+Black phoebe
+Say's phoebe
+Eastern wood-pewee
+Western wood-pewee
+Least flycatcher
+Great crested flycatcher
+Ash-throated flycatcher
+Vermilion flycatcher
+Scissor-tailed flycatcher
+Western kingbird
+Cassin's kingbird
+Tropical kingbird
+Pacific-slope flycatcher
+Spotted flycatcher
+Pied flycatcher
+Hermit thrush
+Swainson's thrush
+Wood thrush
+Veery
+Varied thrush
+Townsend's solitaire
+Clay-colored thrush
+Rufous-bellied thrush
+Austral thrush
+Olive thrush
+Kurrichane thrush
+Ring ouzel
+Redstart|common redstart
+Black redstart
+European robin
+Nightingale
+Wheatear
+Stonechat
+Whinchat
+Blackcap
+Garden warbler
+Chiffchaff
+Willow warbler
+Wood warbler
+Goldcrest
+Firecrest
+Whitethroat
+Lesser whitethroat
+Blue rock thrush
+Oriental magpie-robin
+White-rumped shama
+Red-whiskered bulbul
+Red-vented bulbul
+Common bulbul
+Himalayan bulbul
+Light-vented bulbul
+Brown-eared bulbul
+Yellow-vented bulbul
+Sooty-headed bulbul
+Garden bulbul
+Cape bulbul
+Common myna
+Jungle myna
+Bank myna
+Crested myna
+Hill myna
+Pied myna
+Rose-ringed parakeet
+Monk parakeet
+Alexandrine parakeet
+Plum-headed parakeet
+Budgerigar|budgie
+Cockatiel
+Sulphur-crested cockatoo
+Little corella
+Long-billed corella
+Major Mitchell's cockatoo
+Gang-gang cockatoo
+Yellow-tailed black cockatoo
+Red-tailed black cockatoo
+Crimson rosella
+Eastern rosella
+Pale-headed rosella
+Australian king parrot
+Red-rumped parrot
+Superb parrot
+Mallee ringneck
+Port Lincoln parrot|australian ringneck
+Red-winged parrot
+Tui
+Bellbird
+Fantail
+Pukeko
+Kereru
+Grey warbler
+Waxeye
+Morepork
+Australian raven
+Pied currawong
+Grey butcherbird
+Pied butcherbird
+Magpie-lark|peewee
+Red wattlebird
+Little wattlebird
+New Holland honeyeater
+White-plumed honeyeater
+Blue-faced honeyeater
+Eastern spinebill
+Yellow-faced honeyeater
+Lewin's honeyeater
+Noisy friarbird
+Spotted pardalote
+Striated pardalote
+Superb fairywren
+Variegated fairywren
+Splendid fairywren
+Red-backed fairywren
+Grey fantail
+Rufous fantail
+Australian brushturkey
+Bush stone-curlew
+Masked lapwing
+Spur-winged plover
+Spotted turtle dove
+Common koel
+Channel-billed cuckoo
+Tawny frogmouth
+Southern boobook
+Eastern yellow robin
+Scarlet robin
+Jacky winter
+Mistletoebird
+Red-browed finch
+Zebra finch
+Double-barred finch
+Diamond firetail
+Golden whistler
+Rufous whistler
+Grey shrike-thrush
+Satin bowerbird
+Regent bowerbird
+Spotted bowerbird
+Great bowerbird
+Apostlebird
+White-winged chough
+Indian myna
+Java sparrow
+Scaly-breasted munia
+Nutmeg mannikin
+Tricolored munia
+White-rumped munia
+Red avadavat
+Orange-cheeked waxbill
+Common waxbill
+Red-billed firefinch
+Blue waxbill
+Village weaver
+Southern masked weaver
+Cape weaver
+Baya weaver
+Red bishop
+Pin-tailed whydah
+Cape sparrow
+House bunting
+Cape white-eye
+Japanese white-eye|warbling white-eye
+Oriental white-eye
+Cape robin-chat
+Cape wagtail
+African pied wagtail
+Fiscal shrike|common fiscal
+Fork-tailed drongo
+Black drongo
+Cape glossy starling
+African hoopoe
+Speckled mousebird
+Red-faced mousebird
+Hadeda ibis
+Crowned lapwing
+Blacksmith lapwing
+African palm swift
+Little swift
+Common swift
+White-rumped swift
+Pacific swift
+Vaux's swift
+Purple sunbird
+Olive-backed sunbird
+Malachite sunbird
+Amethyst sunbird
+Collared sunbird
+Scarlet-chested sunbird
+Southern double-collared sunbird
+Greater double-collared sunbird
+Palestine sunbird
+Loten's sunbird
+Coppersmith barbet
+Brown-headed barbet
+Blue-throated barbet
+Crested barbet
+Black-collared barbet
+Red-fronted tinkerbird
+Greater coucal
+Asian koel
+Common tailorbird
+Ashy prinia
+Plain prinia
+Purple-rumped sunbird
+Indian robin
+Pied bushchat
+Indian roller
+White-throated kingfisher
+Common kingfisher
+Belted kingfisher
+Kingfisher
+Spotted owlet
+Indian grey hornbill
+Rufous treepie
+Jungle babbler
+Large grey babbler
+Yellow-billed babbler
+Indian peafowl
+Red junglefowl
+Grey francolin
+Black kite
+Shikra
+Brahminy kite
+Black-shouldered kite
+Black-winged kite
+Common buzzard
+Red kite
+Merlin
+American kestrel
+Red-shouldered hawk
+Broad-winged hawk
+Swainson's hawk
+Harris's hawk
+Mississippi kite
+Black vulture
+Little owl
+Tawny owl
+Eastern screech owl
+Western screech owl
+Northern saw-whet owl
+Burrowing owl
+Elf owl
+Northern pygmy owl
+Great egret
+Snowy egret
+Cattle egret
+Little egret
+Great blue heron
+Green heron
+Grey heron
+Black-crowned night heron
+Yellow-crowned night heron
+White ibis
+Sacred ibis
+Australian white ibis
+Egyptian goose
+Greylag goose
+Wood duck
+Muscovy duck
+Mandarin duck
+Pekin duck
+American black duck
+Pacific black duck
+Ring-necked pheasant
+Northern bobwhite
+Gambel's quail
+Scaled quail
+Ruffed grouse
+Guineafowl|helmeted guineafowl
+Peahen
+Bantam
+Laughing gull
+Ring-billed gull
+Herring gull
+Black-headed gull
+Silver gull
+Western gull
+American woodcock
+Common nighthawk
+Eastern whip-poor-will
+Chuck-will's-widow
+Common poorwill
+Nightjar
+Anna's hummingbird
+Allen's hummingbird
+Costa's hummingbird
+Calliope hummingbird
+Broad-billed hummingbird
+Buff-bellied hummingbird
+Blue-throated mountaingem
+Rivoli's hummingbird
+Magnificent hummingbird
+Violet-crowned hummingbird
+Lucifer hummingbird
+Rufous-tailed hummingbird
+Sparkling violetear
+Green violetear
+White-necked jacobin
+Glittering-bellied emerald
+Swallow-tailed hummingbird
+Red-headed woodpecker
+Ladder-backed woodpecker
+Nuttall's woodpecker
+Acorn woodpecker
+Lewis's woodpecker
+Gila woodpecker
+Golden-fronted woodpecker
+White-headed woodpecker
+Great spotted woodpecker
+Lesser spotted woodpecker
+Middle spotted woodpecker
+Green woodpecker|european green woodpecker
+Grey-headed woodpecker
+Eurasian wryneck|wryneck
+Syrian woodpecker
+Japanese pygmy woodpecker
+Fulvous-breasted woodpecker
+Black-rumped flameback
+Rufous woodpecker
+Red-shafted flicker
+Treecreeper|eurasian treecreeper
+Short-toed treecreeper
+Brown creeper
+Winter wren
+Pacific wren
+Bewick's wren
+Cactus wren
+Rock wren
+Canyon wren
+Blue-gray gnatcatcher
+Black-tailed gnatcatcher
+Verdin
+Phainopepla
+Northern shrike
+Loggerhead shrike
+Red-backed shrike
+Great grey shrike
+Brown shrike
+Long-tailed shrike
+Eastern meadowlark
+Western meadowlark
+Lincoln's sparrow
+Harris's sparrow
+Golden-crowned sparrow
+Clay-colored sparrow
+Brewer's sparrow
+Black-throated sparrow
+Rufous-crowned sparrow
+Spanish sparrow
+Italian sparrow
+Russet sparrow
+Rufous-collared sparrow
+Saffron finch
+Blue-black grassquit
+Bananaquit
+Black-faced grassquit
+Yellow-faced grassquit
+Cassin's finch
+Purple finch
+Common rosefinch
+Hawfinch
+Brambling
+Serin|european serin
+Citril finch
+Twite
+Crossbill|red crossbill
+Lesser redpoll
+Common redpoll
+Black-headed bunting
+Yellowhammer
+Cirl bunting
+Reed bunting
+Corn bunting
+Lazuli bunting
+Varied bunting
+Summer tanager
+Western tanager
+Hepatic tanager
+Blue-gray tanager
+Palm tanager
+Silver-beaked tanager
+Crimson-backed tanager
+Bay-headed tanager
+Golden tanager
+Great kiskadee
+Social flycatcher
+Rufous hornero
+Toco toucan
+Keel-billed toucan
+Collared aracari
+Plain chachalaca
+Blue-crowned motmot
+Turquoise-browed motmot
+Rufous-capped warbler
+Myrtle warbler
+Audubon's warbler
+Eurasian hoopoe
+Bee-eater|european bee-eater
+Little bee-eater
+Green bee-eater
+Rainbow bee-eater
+Blue-tailed bee-eater
+Lilac-breasted roller
+European roller
+Red-billed leiothrix
+Pekin robin
+Hwamei
+Chinese hwamei
+Vinous-throated parrotbill
+Daurian redstart
+Grey starling
+Common hill myna
+Asian pied starling
+White-vented myna
+Javan myna
+Great myna
+Oriental turtle dove
+Japanese bush warbler
+Japanese wagtail
+White wagtail
+Grey wagtail
+Yellow wagtail
+Tree pipit
+Crested lark
+Bull-headed shrike
+Meadow bunting
+Black-faced bunting
+Japanese quail
+Collared scops owl
+Oriental scops owl
+Brown hawk-owl
+Asian barred owlet
+Jungle owlet
+Red-rumped swallow
+Asian house martin
+Common house martin
+Crag martin

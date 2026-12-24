@@ -88,6 +88,24 @@ the cyclops
 [deep]
 
 [add]
+Mama Krabs|betsy krabs
+Robo Sandy
+Robo Patrick
+Robo Plankton
+Madame Kassandra
+Sardines
+David Hasselhoff
+Bubble Poppin Boys
+Chocolate guy
+Fodder
+Ham Mer
+Tar Tar
+Chomp Bot
+Monsoon
+Sleepytime
+Slick
+Arf
+Bzzt
 # ---- spellings and nicknames for the main cast
 spongebob squarepants|sponge bob square pants|spongebob square pants|spongbob|spongebob squarepant|bob|spongeboy|sponge bob squarepants|sponge|cheesehead brownpants
 patrick star|patrick the star|patrick starfish|pat|patric|patrik

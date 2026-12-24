@@ -40,3 +40,82 @@ Snow leopard
 Vicuna
 Carabao
 Dodo
+
+[add]
+tiger|bengal tiger|royal bengal tiger
+wolf|gray wolf|grey wolf
+kangaroo|red kangaroo
+bison|american bison
+dromedary|arabian camel
+Double headed eagle
+Formosan black bear
+Korean tiger
+Arabian leopard
+Mouflon
+Arabian horse
+Karabakh horse
+Przewalski's horse|przewalskis horse|takhi
+Canadian horse
+Fjord horse|norwegian fjord horse
+Irish hare
+Italian wolf
+Ugandan kob
+Pharaoh hound
+Xoloitzcuintle|xolo|mexican hairless dog
+Jindo|korean jindo
+Bulldog|british bulldog
+Chollima
+Garuda
+Huma bird
+Canada jay|gray jay|grey jay|whiskey jack
+Bare throated bellbird
+Grenada dove
+Cayman parrot
+Hispaniolan trogon
+Palau fruit dove
+Collared lory
+Crimson sunbird
+Rhinoceros hornbill
+Javan hawk eagle
+Siamese fireback
+Grey peacock pheasant
+White wagtail
+Goldcrest
+White tailed eagle
+Steppe eagle
+Peregrine falcon
+Chukar partridge|chukar
+Sinai rosefinch
+Taiwan blue magpie|formosan blue magpie
+Black crowned crane
+Grey headed kingfisher
+White breasted waterhen
+Rufous vented chachalaca|cocrico
+Spanish imperial eagle
+Bald ibis
+Hilsa
+Galjoen
+Blue marlin
+Yellowfin tuna
+Two spotted ladybird
+turquoise browed motmot|guardabarranco
+Seychelles black parrot
+Montserrat oriole
+Zenaida dove
+Puerto Rican spindalis
+Manumea|tooth billed pigeon
+Northern goshawk
+Armenian gampr
+Purple crested turaco|lourie
+Irish wolfhound
+Great Dane
+Keeshond
+Finnish Spitz
+Havanese
+Poodle
+Saint Bernard|st bernard
+Kangal
+Dogo Argentino
+Norwegian elkhound
+Dalmatian
+Peruvian hairless dog

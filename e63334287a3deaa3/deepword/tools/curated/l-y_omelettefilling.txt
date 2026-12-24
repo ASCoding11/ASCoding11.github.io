@@ -36,3 +36,560 @@ gruyere
 asparagus
 goat cheese
 chervil
+
+[add]
+Cheddar
+Sharp cheddar
+Mild cheddar
+Swiss cheese|swiss
+Emmental
+Comte
+Jarlsberg
+Raclette
+Taleggio
+Camembert
+Boursin
+Stilton
+Roquefort
+Cambozola
+Gjetost
+Smoked gouda
+Smoked cheddar
+Smoked mozzarella
+Fresh mozzarella
+Pecorino romano
+Grana padano
+Parmigiano reggiano
+Cheshire cheese
+Red Leicester
+Double Gloucester
+Wensleydale
+Lancashire cheese
+Caerphilly
+Colby
+Cheese curds
+Labneh
+Quark
+Fromage frais
+Mexican cheese blend
+Italian cheese blend
+Queso blanco
+Queso chihuahua
+Panela
+Mizithra
+Kefalotyri
+Kasseri
+Graviera
+Beaufort
+Morbier
+Reblochon
+Fontal
+Scamorza
+Stracchino
+Robiola
+Chevre
+Herbed goat cheese
+Vegan feta
+Dairy free cheese
+Cheese sauce
+Nacho cheese
+Cheez Whiz
+Kraft singles
+Laughing Cow
+Egg whites
+Egg yolks
+Liquid eggs|egg beaters
+Duck eggs
+Quail eggs
+Half and half
+Heavy cream
+Whole milk
+Almond milk
+Oat milk
+Soy milk
+Coconut milk
+Buttermilk
+Creme fraiche
+Greek yogurt
+Yogurt
+Mayonnaise|mayo
+Olive oil
+Avocado oil
+Coconut oil
+Ghee
+Bacon grease
+Lard
+Duck fat
+Sesame oil
+Truffle oil
+Chili oil
+Chili crisp
+Soy sauce
+Tamari
+Oyster sauce
+Worcestershire sauce
+Tabasco
+Cholula
+Valentina
+Frank's RedHot|franks red hot
+Tapatio
+Sambal oelek
+Gochujang
+Harissa
+Chimichurri
+Salsa verde
+Pico de gallo
+Enchilada sauce
+Hollandaise
+Bechamel
+Marinara
+Tomato sauce
+Barbecue sauce|bbq sauce
+Buffalo sauce
+Ranch dressing
+Tzatziki
+Hummus
+Tahini
+Pesto genovese
+Sun dried tomato pesto
+Tapenade
+Bruschetta
+Relish
+Mustard
+Dijon mustard
+Horseradish
+Wasabi
+Mirin
+Dashi
+Sake
+Sugar
+Honey
+Maple syrup
+Jam
+Strawberry jam
+Apricot jam
+Nutella
+Chocolate
+Bananas
+Apples
+Berries
+Strawberries
+Blueberries
+Raspberries
+Cinnamon
+Vanilla
+Powdered sugar
+Rum
+Brandy
+Lemon zest
+Lemon juice
+Lime juice
+Orange zest
+Cherry tomatoes
+Heirloom tomatoes
+Sun dried tomatoes
+Canned tomatoes
+Diced tomatoes
+Tomato paste
+Green peppers|green bell pepper
+Bell pepper
+Anaheim pepper
+Hatch chiles
+Habanero
+Scotch bonnet
+Thai chili
+Chipotle peppers
+Pepperoncini
+Piquillo peppers
+Padron peppers
+Shishito peppers
+Cubanelle
+Fresno chili
+Pickled jalapenos
+Cherry peppers
+Sweet peppers
+Mini peppers
+Yellow onion
+White onion
+Sweet onion|vidalia onion
+Pearl onions
+Green onions|spring onions
+Onion rings
+Fried onions
+Ramps
+Wild garlic
+Garlic scapes
+Roasted garlic
+Black garlic
+Garlic chives
+White mushrooms|button mushrooms
+Cremini mushrooms|baby bella
+Oyster mushrooms
+Chanterelles
+Morels
+Porcini
+Enoki
+Maitake|hen of the woods
+King oyster mushroom
+Lion's mane
+Chestnut mushrooms
+Wild mushrooms
+Black truffle
+White truffle
+Baby spinach
+Frozen spinach
+Creamed spinach
+Sorrel
+Purslane
+Pea shoots
+Snow peas
+Sugar snap peas
+Frozen peas
+Sweetcorn
+Corn kernels
+Hash browns
+Tater tots
+Home fries
+Mashed potatoes
+Roasted potatoes
+Fingerling potatoes
+Red potatoes
+Leftover potatoes
+Potato chips
+Tortilla chips
+Croutons
+Bread crumbs|breadcrumbs
+Stuffing
+Leftover rice
+Fried rice
+Noodles
+Pasta
+Spaghetti
+Ramen
+Quinoa
+Couscous
+Black beans
+Pinto beans
+Kidney beans
+Chickpeas
+Lentils
+Baked beans
+Butter beans
+Fava beans
+Pumpkin
+Acorn squash
+Spaghetti squash
+Yellow squash
+Courgette flowers|zucchini blossoms|squash blossoms
+Roasted vegetables
+Ratatouille
+Mixed vegetables
+Frozen vegetables
+Stir fry vegetables
+Leftover vegetables
+Parsnip
+Turnip
+Rutabaga
+Celeriac
+Sweet corn
+Plantains
+Green tomatoes
+Tomatillos
+Nopales|cactus
+Hominy
+Mango
+Pineapple
+Peaches
+Figs
+Dates
+Raisins
+Cranberries
+Walnuts
+Pecans
+Pine nuts
+Almonds
+Cashews
+Pistachios
+Sunflower seeds
+Pumpkin seeds
+Hemp seeds
+Chia seeds
+Flax seeds
+Black sesame
+Nori
+Wakame
+Kombu
+Fish roe
+Ikura|salmon roe
+Tobiko
+Lumpfish caviar
+Smoked trout
+Smoked mackerel
+Mackerel
+Kipper|kippers
+Herring
+Smoked haddock
+Haddock
+Lox
+Gravlax
+Crab meat|crabmeat
+Dungeness crab
+King crab
+Lump crab
+Lobster meat
+Langoustine
+Bay shrimp
+Rock shrimp
+Dried shrimp
+Squid
+Eel
+Unagi
+Swordfish
+Tuna steak
+Ahi tuna
+Snapper
+Sea bass
+Monkfish
+Pollock
+Crayfish
+Surimi|crab sticks
+Fish balls
+Chicken breast
+Rotisserie chicken
+Chicken sausage
+Grilled chicken
+Buffalo chicken
+Chicken nuggets
+Chicken fajitas
+Turkey sausage
+Ground turkey
+Smoked turkey
+Deli turkey
+Deli ham
+Honey ham
+Black forest ham
+Smoked ham
+Country ham
+Serrano ham|jamon serrano
+Jamon iberico
+Parma ham
+Speck
+Bresaola
+Guanciale
+Lardons
+Thick cut bacon
+Peameal bacon
+Back bacon
+Streaky bacon
+Maple bacon
+Breakfast sausage
+Sausage links
+Chicken apple sausage
+Merguez
+Bockwurst
+Weisswurst
+Frankfurter
+Vienna sausage
+Liverwurst
+Blood sausage|black pudding
+White pudding
+Haggis
+Roast beef
+Ground lamb
+Lamb sausage
+Gyro meat
+Shawarma
+Pork sausage
+Ground pork
+Char siu
+Lap cheong|chinese sausage
+Bulgogi
+Spam musubi
+Luncheon meat
+Taylor ham|pork roll
+Scrapple
+Meatloaf
+Taco meat
+Chili con carne
+Philly cheesesteak
+Pot roast
+Beef jerky
+Liver
+Chicken liver
+Foie gras
+Sweetbreads
+Kidney
+Duck confit
+Pheasant
+Rabbit
+Goat
+Elk
+Wild boar
+Alligator
+Veggie sausage
+Plant based sausage|impossible sausage
+Beyond Meat
+Vegan bacon
+Tempeh bacon
+Soy chorizo
+Textured vegetable protein|tvp
+Silken tofu
+Firm tofu
+Smoked tofu
+Basil leaves|fresh basil
+Thai basil
+Cilantro leaves
+Flat leaf parsley|italian parsley
+Curly parsley
+Fresh herbs
+Dried herbs
+Fines herbes
+Italian seasoning
+Lovage
+Summer savory
+Savory
+Epazote
+Curry leaves
+Fenugreek
+Kasuri methi
+Coriander seeds
+Ground coriander
+Smoked paprika
+Hot paprika
+Sweet paprika
+Red pepper flakes
+Aleppo pepper
+Gochugaru
+Sichuan pepper
+Pink peppercorns
+Green peppercorns
+Cracked pepper
+Sea salt
+Flaky salt|maldon salt
+Himalayan salt|pink salt
+Black salt|kala namak
+Garlic salt
+Smoked salt
+MSG
+Hondashi
+Chicken bouillon
+Knorr
+Maggi
+Adobo seasoning
+Sazon Goya
+Lawry's seasoned salt|lawrys
+Mrs Dash
+Montreal steak seasoning
+Tony Chachere's
+Berbere
+Ras el hanout
+Baharat
+Dukkah
+Shichimi
+Chaat masala
+Turmeric powder
+Mustard powder
+Dried dill
+Dried oregano
+Dried basil
+Dried parsley
+Dried chives
+Celery seed
+Caraway seeds
+Poppy seeds
+Nigella seeds
+Black onion seeds
+Ajwain
+Asafoetida|hing
+Green chillies
+Red chillies
+Dried chillies
+Fried shallots
+Crispy onions
+Bacon crumbles
+Pork rinds
+Spring roll filling
+Bean curd
+Pickled onions
+Pickled red onions
+Pickled peppers
+Sauerkraut
+Giardiniera
+Olive tapenade
+Castelvetrano olives
+Marinated artichokes
+Roasted peppers
+Roasted tomatoes
+Caramelized shallots
+Sauteed mushrooms
+Sauteed spinach
+Grilled vegetables
+Roasted zucchini
+Roasted eggplant
+Fried eggplant
+Steak bites
+Leftover turkey
+Leftover ham
+Leftover chicken
+Thanksgiving leftovers
+Mixed greens
+Spring mix
+Herb salad
+Watercress leaves
+Mache
+Frisee
+Chicory
+Escarole
+Beet greens
+Turnip greens
+Chard
+Rainbow chard
+Tatsoi
+Mizuna
+Choy sum
+Gai lan|chinese broccoli
+Bitter melon
+Chayote
+Taro
+Yam
+Cassava
+Lotus root
+Bean thread noodles
+Rice noodles
+Mung bean sprouts
+Soybean sprouts
+Garlic butter
+Herb butter
+Brown butter
+Clarified butter
+Salted butter
+Unsalted butter
+Vegan butter
+Plant butter
+Pickled ginger
+Fresh ginger
+Ginger garlic paste
+Curry paste
+Red curry paste
+Green curry paste
+Miso
+Natto
+Katsuobushi|bonito flakes
+Tenkasu
+Kewpie mayo
+Japanese mayo
+Okonomiyaki sauce
+Tonkatsu sauce
+Teriyaki sauce
+Hoisin sauce
+Ponzu
+XO sauce
+Nuoc cham
+Sweet chili sauce
+Demi-glace
+Gravy
+Sausage gravy
+Mushroom sauce
+Cheese crisps
+Parmesan crisps
+Ketchup rice

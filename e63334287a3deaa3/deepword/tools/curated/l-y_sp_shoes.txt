@@ -42,3 +42,235 @@ fencing
 triathlon
 long jump
 sepak takraw
+
+[add]
+Ice hockey
+Figure skating
+Mountain biking
+Bouldering
+Sport climbing
+Indoor climbing|gym climbing
+Wakeboarding
+Water skiing
+Kitesurfing|kiteboarding
+Windsurfing
+Scuba diving
+Sailing
+Fishing
+Fly fishing
+Hunting
+Equestrian
+Irish dance|irish dancing
+Clogging
+Flamenco
+Line dancing
+Jazz dance
+Contemporary dance
+Hip hop dance
+Salsa dancing|salsa
+Tango
+Swing dancing
+Square dancing
+Zumba
+Aerobics
+Step aerobics
+CrossFit
+Olympic weightlifting
+Strongman
+Gymnastics
+Rhythmic gymnastics
+Artistic gymnastics
+Trampolining
+Steeplechase
+Discus|discus throw
+Modern pentathlon|pentathlon
+Rifle shooting
+Disc golf
+Ultimate frisbee|ultimate
+Futsal
+Indoor soccer
+Tee ball|t ball
+Table tennis|ping pong
+Lawn bowls|lawn bowling
+Jai alai
+Basque pelota
+Motorcycle racing
+Supercross
+Enduro
+Motorcycle trials
+Speedway
+Drag racing
+IndyCar
+Stock car racing
+Drifting
+Gravel cycling
+Backpacking
+Trekking
+Hillwalking
+Nordic walking
+Caving|spelunking
+Via ferrata
+Freerunning
+Obstacle course racing|ocr
+Spartan race
+Tough Mudder
+Ninja warrior
+Cross training
+Kung fu
+Wushu
+Tai chi
+Sambo
+Barrel racing
+Team roping
+Tie down roping|calf roping
+Reining
+Cutting
+Hunter jumper
+Harness racing
+Fox hunting
+Inline hockey
+Quadball|quidditch
+Shinty
+Korfball
+Floorball
+Mountain running
+Dance team
+Baton twirling
+Color guard
+Paragliding
+Alpinism
+Backcountry skiing
+Downhill skiing|alpine skiing
+Nordic skiing
+Speed walking|power walking
+Jogging
+Sprint triathlon
+Adventure racing
+Pump track
+Dirt jumping
+Downhill mountain biking
+Cross country mountain biking
+Enduro mountain biking
+Gravel racing
+Criterium
+Velodrome racing|track racing
+Keirin
+Spinning|spin class
+Sidecar racing
+Superbike racing
+Le Mans racing|endurance racing
+Autocross
+Hillclimb racing
+Bobsleigh
+Telemark
+Ice dancing
+Cheerleading stunts
+Tumbling
+Acrobatic gymnastics
+Saddleseat
+Carriage driving
+Combined driving
+Track and field|track|athletics
+Fat biking
+Freeride mountain biking
+Dirt biking
+Quad racing|atv racing
+Whitewater rafting|rafting
+Kayaking
+Bodyboarding|boogie boarding
+Surfing
+Freediving
+Spearfishing
+Underwater hockey
+Underwater rugby
+Finswimming
+Snorkeling
+Lifesaving
+Modern dance
+Lyrical dance
+Morris dancing
+Step dancing
+Stepping
+Sean-nos dancing|sean nos
+DanceSport|dance sport
+Latin dance
+Lindy hop
+Waltz
+Foxtrot
+Quickstep
+Cha cha
+Rumba
+Samba
+Paso doble
+Jive
+Viennese waltz
+West Coast swing
+Country western dancing|two step
+Collegiate wrestling|college wrestling
+High school wrestling
+Olympic boxing
+100 meters|100m|100 meter dash
+200 meters|200m
+400 meters|400m
+800 meters|800m
+1500 meters|1500m
+Mile run|the mile
+5000 meters|5000m
+10000 meters|10000m
+Relay race|4x100 relay|relays
+Sprint hurdles
+Touch rugby
+Unihockey
+Streetball
+Paddleball
+Eton fives
+Rackets
+Western pleasure
+Pony racing
+Point to point
+Hunter pace
+Speed skating marathon
+Mountain marathon
+Vertical kilometer|vertical km
+Ultra trail
+Desert running|marathon des sables
+Beach running
+Barefoot running
+Fell racing
+Hill running
+Cross country racing
+Road racing
+Trail racing
+Track cycling sprint
+Six day racing
+Gravel grinding
+Bikepacking
+Rail trail riding
+Recumbent racing
+Motorcycle touring
+Adventure motorcycling
+Hard enduro
+Extreme enduro
+Supermoto
+Moto trials
+Flat track
+Hill climb motorcycle
+Motoball
+Arenacross
+Endurocross
+Grass track
+Sand racing
+Beach racing
+Rally raid motorcycle
+football|american football|gridiron
+soccer|association football
+australian rules football|aussie rules
+Polocrosse
+Gymkhana
+Mounted games
+Cowboy mounted shooting
+Aquathlon
+Swimrun
+Ice stock
+Tent pegging
+Buzkashi

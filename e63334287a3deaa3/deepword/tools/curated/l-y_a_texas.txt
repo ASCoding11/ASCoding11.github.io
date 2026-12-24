@@ -45,3 +45,853 @@ Whooping crane
 Ringtail
 Nilgai
 Scissor-tailed flycatcher
+
+[add]
+asian clam
+white tailed deer
+elk
+feral hog|wild boar|feral pig
+collared peccary
+gray fox
+red fox
+swift fox
+kit fox
+cougar|puma
+long tailed weasel
+striped skunk
+spotted skunk
+hooded skunk
+hog nosed skunk
+hispid cotton rat
+eastern cottontail
+desert cottontail
+swamp rabbit
+black tailed jackrabbit|jackrabbit
+eastern gray squirrel|gray squirrel
+flying squirrel|southern flying squirrel
+rock squirrel
+thirteen lined ground squirrel
+mexican ground squirrel
+spotted ground squirrel
+chipmunk
+gray footed chipmunk
+black tailed prairie dog
+woodchuck
+muskrat
+north american beaver
+river otter
+mink
+ringtail cat
+white nosed coati
+nine banded armadillo
+virginia opossum
+mexican free tailed bat|free tailed bat
+cave myotis
+big brown bat
+red bat
+hoary bat
+evening bat
+pallid bat
+yellow bat
+tri colored bat
+townsend's big eared bat
+ghost faced bat
+least shrew
+desert shrew
+eastern mole
+hispid pocket mouse
+deer mouse
+white footed mouse
+harvest mouse
+cotton mouse
+grasshopper mouse
+pack rat|woodrat
+eastern woodrat
+white throated woodrat
+house mouse
+norway rat
+roof rat|black rat
+bottlenose dolphin
+sperm whale
+bryde's whale
+west indian manatee
+desert bighorn sheep|bighorn sheep
+barbary sheep
+fallow deer
+sika deer
+red deer
+oryx|gemsbok
+scimitar horned oryx
+addax
+sable antelope
+kudu
+eland
+zebra
+giraffe
+ostrich
+wildebeest
+water buffalo
+feral donkey|burro
+wild horse
+feral cat
+coyote dog|coydog
+cattle
+hereford
+angus
+brahman
+texas longhorn
+santa gertrudis
+beefalo
+quarter horse
+mule
+llama
+alpaca
+rooster
+turkey
+guinea fowl
+peacock|peafowl
+northern bobwhite|bobwhite quail
+scaled quail
+gambel's quail
+montezuma quail
+ring necked pheasant
+greater prairie chicken
+attwater's prairie chicken
+plain chachalaca
+mourning dove
+white winged dove
+inca dove
+eurasian collared dove
+common ground dove
+rock pigeon|pigeon
+band tailed pigeon
+greater roadrunner
+yellow billed cuckoo
+groove billed ani
+great horned owl
+barn owl
+barred owl
+eastern screech owl
+western screech owl
+elf owl
+ferruginous pygmy owl
+short eared owl
+long eared owl
+spotted owl
+flammulated owl
+common nighthawk
+lesser nighthawk
+chuck will's widow
+whip poor will
+common poorwill
+pauraque
+chimney swift
+ruby throated hummingbird
+black chinned hummingbird
+buff bellied hummingbird
+rufous hummingbird
+broad tailed hummingbird
+lucifer hummingbird
+belted kingfisher
+green kingfisher
+ringed kingfisher
+red headed woodpecker
+red bellied woodpecker
+golden fronted woodpecker
+ladder backed woodpecker
+downy woodpecker
+hairy woodpecker
+pileated woodpecker
+northern flicker
+yellow bellied sapsucker
+red cockaded woodpecker
+crested caracara
+american kestrel
+merlin
+peregrine falcon
+prairie falcon
+aplomado falcon
+mississippi kite
+white tailed kite
+swallow tailed kite
+osprey
+golden eagle
+cooper's hawk
+sharp shinned hawk
+harris's hawk
+red shouldered hawk
+broad winged hawk
+swainson's hawk
+white tailed hawk
+zone tailed hawk
+ferruginous hawk
+rough legged hawk
+gray hawk
+common black hawk
+northern harrier
+turkey vulture
+great blue heron
+great egret
+snowy egret
+little blue heron
+tricolored heron
+reddish egret
+cattle egret
+green heron
+black crowned night heron
+yellow crowned night heron
+white ibis
+white faced ibis
+glossy ibis
+wood stork
+brown pelican
+american white pelican|white pelican
+double crested cormorant
+neotropic cormorant
+anhinga
+magnificent frigatebird
+northern gannet
+laughing gull
+ring billed gull
+herring gull
+franklin's gull
+black skimmer
+royal tern
+sandwich tern
+least tern
+caspian tern
+forster's tern
+black tern
+american avocet
+black necked stilt
+long billed curlew
+whimbrel
+marbled godwit
+willet
+greater yellowlegs
+lesser yellowlegs
+sanderling
+dunlin
+western sandpiper
+least sandpiper
+spotted sandpiper
+upland sandpiper
+wilson's snipe
+american woodcock
+piping plover
+snowy plover
+wilson's plover
+semipalmated plover
+mountain plover
+american oystercatcher
+clapper rail
+king rail
+sora
+common gallinule
+purple gallinule
+american coot
+mallard
+mottled duck
+black bellied whistling duck
+fulvous whistling duck
+wood duck
+northern pintail
+blue winged teal
+green winged teal
+cinnamon teal
+northern shoveler
+gadwall
+american wigeon
+canvasback
+redhead
+lesser scaup
+ring necked duck
+bufflehead
+ruddy duck
+hooded merganser
+red breasted merganser
+muscovy duck
+snow goose
+ross's goose
+greater white fronted goose
+canada goose
+cackling goose
+tundra swan
+pied billed grebe
+eared grebe
+common loon
+eastern phoebe
+black phoebe
+say's phoebe
+vermilion flycatcher
+great kiskadee
+couch's kingbird
+western kingbird
+eastern kingbird
+tropical kingbird
+great crested flycatcher
+ash throated flycatcher
+brown crested flycatcher
+loggerhead shrike
+white eyed vireo
+black capped vireo
+red eyed vireo
+bell's vireo
+american crow
+fish crow
+common raven
+scrub jay|woodhouse's scrub jay
+brown jay
+horned lark
+purple martin
+barn swallow
+cliff swallow
+cave swallow
+tree swallow
+bank swallow
+carolina chickadee
+black crested titmouse
+tufted titmouse
+verdin
+bushtit
+white breasted nuthatch
+brown headed nuthatch
+carolina wren
+bewick's wren
+house wren
+cactus wren
+rock wren
+canyon wren
+marsh wren
+sedge wren
+blue gray gnatcatcher
+ruby crowned kinglet
+eastern bluebird
+western bluebird
+mountain bluebird
+american robin
+hermit thrush
+clay colored thrush
+gray catbird
+brown thrasher
+long billed thrasher
+curve billed thrasher
+northern mockingbird
+european starling
+cedar waxwing
+house sparrow
+house finch
+american goldfinch
+lesser goldfinch
+pine siskin
+golden cheeked warbler
+yellow rumped warbler
+orange crowned warbler
+black and white warbler
+yellow warbler
+common yellowthroat
+prothonotary warbler
+hooded warbler
+kentucky warbler
+tropical parula
+northern parula
+yellow breasted chat
+summer tanager
+scarlet tanager
+western tanager
+northern cardinal
+pyrrhuloxia
+rose breasted grosbeak
+blue grosbeak
+indigo bunting
+varied bunting
+dickcissel
+lark bunting
+lark sparrow
+chipping sparrow
+field sparrow
+vesper sparrow
+savannah sparrow
+grasshopper sparrow
+song sparrow
+lincoln's sparrow
+white crowned sparrow
+white throated sparrow
+harris's sparrow
+olive sparrow
+black throated sparrow
+cassin's sparrow
+eastern towhee
+spotted towhee
+canyon towhee
+dark eyed junco
+red winged blackbird
+eastern meadowlark
+western meadowlark
+yellow headed blackbird
+brewer's blackbird
+rusty blackbird
+common grackle
+great tailed grackle
+boat tailed grackle
+bronzed cowbird
+brown headed cowbird
+altamira oriole
+audubon's oriole
+hooded oriole
+bullock's oriole
+baltimore oriole
+orchard oriole
+scott's oriole
+red crowned parrot
+green parakeet
+monk parakeet
+cattle tyrant
+american alligator
+western diamondback
+timber rattlesnake|canebrake rattlesnake
+prairie rattlesnake
+mojave rattlesnake
+rock rattlesnake
+black tailed rattlesnake
+massasauga
+pygmy rattlesnake
+western cottonmouth|water moccasin
+broad banded copperhead
+trans pecos copperhead
+texas rat snake
+great plains rat snake
+corn snake
+bullsnake|gopher snake
+coachwhip
+western coachwhip
+eastern racer|racer
+speckled kingsnake
+desert kingsnake
+gray banded kingsnake
+milk snake
+scarlet snake
+western ribbon snake
+checkered garter snake
+diamondback water snake
+plain bellied water snake
+broad banded water snake
+brazos water snake
+concho water snake
+rough green snake
+rough earth snake
+ring necked snake
+flathead snake
+texas indigo snake
+indigo snake
+texas patch nosed snake
+night snake
+lyre snake
+long nosed snake
+glossy snake
+mud snake
+western hognose snake
+eastern hognose snake
+lined snake
+brown snake|dekay's brown snake
+red bellied snake
+texas horned lizard
+roundtail horned lizard
+mountain short horned lizard
+green anole
+brown anole
+mediterranean house gecko
+reticulated gecko
+six lined racerunner
+checkered whiptail
+collared lizard
+eastern collared lizard
+reticulated collared lizard
+leopard lizard
+greater earless lizard
+keeled earless lizard
+crevice spiny lizard
+rose bellied lizard
+prairie lizard
+tree lizard
+side blotched lizard
+glass lizard
+slender glass lizard
+great plains skink
+five lined skink
+broad headed skink
+little brown skink|ground skink
+eastern box turtle
+ornate box turtle
+three toed box turtle
+alligator snapping turtle
+common snapping turtle
+spiny softshell
+smooth softshell
+cagle's map turtle
+river cooter
+painted turtle
+chicken turtle
+yellow mud turtle
+mississippi mud turtle
+razorback musk turtle
+stinkpot|common musk turtle
+diamondback terrapin
+green sea turtle
+loggerhead sea turtle
+hawksbill sea turtle
+leatherback sea turtle
+kemp's ridley
+american bullfrog
+southern leopard frog
+plains leopard frog
+green frog
+bronze frog
+pig frog
+gray treefrog|gray tree frog
+green treefrog
+squirrel treefrog
+cope's gray treefrog
+spring peeper
+cricket frog
+blanchard's cricket frog
+upland chorus frog
+spotted chorus frog
+strecker's chorus frog
+cliff chirping frog
+mexican white lipped frog
+sheep frog
+great plains narrowmouth toad
+eastern narrowmouth toad
+couch's spadefoot
+plains spadefoot
+hurter's spadefoot
+cane toad|giant toad|marine toad
+woodhouse's toad
+great plains toad
+green toad
+red spotted toad
+texas blind salamander
+san marcos salamander
+georgetown salamander
+jollyville plateau salamander
+austin blind salamander
+tiger salamander
+barred tiger salamander
+small mouthed salamander
+spotted salamander
+marbled salamander
+eastern newt
+three toed amphiuma
+lesser siren
+western lesser siren
+rio grande siren
+gulf coast waterdog
+largemouth bass
+smallmouth bass
+guadalupe bass
+spotted bass
+striped bass
+white bass
+hybrid striped bass
+bluegill
+redear sunfish
+green sunfish
+longear sunfish
+warmouth
+white crappie
+black crappie
+rock bass
+channel catfish
+blue catfish
+flathead catfish
+yellow bullhead
+black bullhead
+alligator gar
+longnose gar
+spotted gar
+shortnose gar
+bowfin
+common carp|carp
+grass carp
+smallmouth buffalo
+bigmouth buffalo
+river carpsucker
+gizzard shad
+threadfin shad
+freshwater drum
+paddlefish
+american eel
+rainbow trout
+walleye
+red drum
+black drum
+spotted seatrout|speckled trout
+sand seatrout
+southern flounder
+sheepshead
+atlantic croaker
+spot
+pinfish
+red snapper
+vermilion snapper
+gray triggerfish
+king mackerel
+spanish mackerel
+cobia|ling
+tarpon
+snook
+ladyfish
+jack crevalle
+pompano
+florida pompano
+blacktip shark
+bull shark
+hammerhead shark
+tiger shark
+whale shark
+sand tiger shark
+bonnethead
+atlantic sharpnose shark
+stingray
+atlantic stingray
+southern stingray
+cownose ray
+manta ray
+spotted eagle ray
+sailfish
+blue marlin
+yellowfin tuna
+wahoo
+mahi mahi|dorado|dolphinfish
+amberjack
+grouper
+goliath grouper
+barracuda
+lionfish
+mullet
+menhaden
+hardhead catfish
+gafftopsail catfish
+comal springs riffle beetle
+fountain darter
+devils river minnow
+comanche springs pupfish
+pecos pupfish
+leon springs pupfish
+mosquitofish
+texas blind cave shrimp
+blue crab
+stone crab
+fiddler crab
+ghost crab
+hermit crab
+brown shrimp
+white shrimp
+pink shrimp
+grass shrimp
+red swamp crayfish
+eastern oyster
+quahog
+bay scallop
+whelk
+lightning whelk
+moon snail
+sand dollar
+sea urchin
+sea star|starfish
+portuguese man o war
+cabbage head jellyfish
+moon jellyfish
+sea nettle
+comb jelly
+octopus
+squid
+sea hare
+tarantula
+giant desert centipede
+texas redheaded centipede
+millipede
+vinegaroon|whip scorpion
+striped bark scorpion
+sun spider|solifugid
+black and yellow garden spider|garden spider
+orb weaver
+golden silk orb weaver
+spiny orb weaver
+crab spider
+jumping spider
+green lynx spider
+fishing spider
+funnel web spider
+trapdoor spider
+cellar spider|daddy long legs
+harvestman
+tick
+lone star tick
+chigger
+red imported fire ant
+harvester ant
+red harvester ant
+carpenter ant
+crazy ant|tawny crazy ant
+velvet ant|cow killer
+honeybee|honey bee
+bumblebee
+carpenter bee
+sweat bee
+mason bee
+leafcutter bee
+squash bee
+cicada killer
+tarantula hawk
+mud dauber
+paper wasp
+red wasp
+yellowjacket
+bald faced hornet
+asian lady beetle
+ladybug
+june beetle
+green june beetle
+rhinoceros beetle
+hercules beetle
+ox beetle
+dung beetle
+tiger beetle
+stag beetle
+click beetle
+eyed click beetle
+blister beetle
+bess beetle
+longhorn beetle
+pecan weevil
+boll weevil
+cotton bollworm
+armyworm
+fall webworm
+bagworm
+tent caterpillar
+puss caterpillar|asp
+io moth
+luna moth
+cecropia moth
+polyphemus moth
+imperial moth
+sphinx moth|hawk moth
+white lined sphinx
+black witch moth
+miller moth
+queen butterfly
+viceroy
+gulf fritillary
+zebra longwing
+julia butterfly
+painted lady
+american lady
+red admiral
+question mark butterfly
+mourning cloak
+common buckeye
+pipevine swallowtail
+black swallowtail
+giant swallowtail
+eastern tiger swallowtail
+two tailed swallowtail
+spicebush swallowtail
+cloudless sulphur
+orange sulphur
+sleepy orange
+dainty sulphur
+cabbage white
+checkered white
+hackberry emperor
+tawny emperor
+american snout|snout butterfly
+goatweed leafwing
+red spotted purple
+texan crescent
+phaon crescent
+pearl crescent
+bordered patch
+variegated fritillary
+fiery skipper
+silver spotted skipper
+gray hairstreak
+mexican bluewing
+malachite butterfly
+green darner
+common whitetail
+eastern pondhawk
+halloween pennant
+roseate skimmer
+wandering glider
+blue dasher
+damselfly
+praying mantis|mantis
+carolina mantis
+chinese mantis
+walking stick
+texas walking stick
+katydid
+field cricket
+mole cricket
+camel cricket
+lubber grasshopper|eastern lubber
+differential grasshopper
+bird grasshopper
+horse lubber
+dog day cicada
+scale insect
+cochineal
+aphid
+whitefly
+leafhopper
+spittlebug
+assassin bug
+wheel bug
+kissing bug
+leaf footed bug
+squash bug
+harlequin bug
+box elder bug
+water strider
+giant water bug
+backswimmer
+water boatman
+dobsonfly
+hellgrammite
+antlion
+lacewing
+mayfly
+caddisfly
+crane fly
+horse fly
+deer fly
+house fly
+blow fly
+fruit fly
+robber fly
+bee fly
+hover fly
+mosquito hawk
+asian tiger mosquito
+yellow fever mosquito
+flea
+bed bug
+termite
+subterranean termite
+silverfish
+earwig
+american cockroach
+german cockroach
+pill bug|roly poly
+sow bug
+earthworm
+leech
+slug
+snail
+apple snail
+freshwater mussel
+texas fatmucket
+zebra mussel

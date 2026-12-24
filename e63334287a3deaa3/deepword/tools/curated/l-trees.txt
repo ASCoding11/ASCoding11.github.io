@@ -588,6 +588,677 @@ Pawpaw|paw paw|american pawpaw|pawpaw tree
 Yellowwood|podocarpus|podocarp|yellowwood tree
 double coconut|double coconut tree
 Kauri|kauri pine|agathis|kauri tree
+shore pine
+sand pine
+Ocala sand pine
+Choctawhatchee sand pine
+Mexican weeping pine
+patula pine
+radiata pine
+Swiss mountain pine
+dwarf mugo pine
+Japanese stone pine
+Swiss stone pine
+Austrian black pine
+Pyrenean pine
+Calabrian pine
+Eldarica pine|Afghan pine
+Mondell pine
+Brutia pine
+Dalmatian black pine
+Thunberg pine
+Tanyosho pine
+Weymouth pine
+ocote pine
+Kesiya pine
+Khasi pine
+Merkus pine
+Mindoro pine
+Hainan pine
+Taiwan red pine
+Okinawa pine
+Chinese pine
+Chinese white pine
+Himalayan blue pine
+Himalayan white pine
+smooth bark Mexican pine
+Cook pine|Cook's pine|Cook Island pine
+hoop pine
+celery top pine|celery pine
+fern pine
+African fern pine
+yew pine
+Buddhist pine
+plum pine
+Queensland kauri
+Fijian kauri
+New Zealand kauri
+Dundathu pine
+Moreton Bay pine
+star pine
+pocosin pine
+marsh pine
+yellow pine
+southern yellow pine
+western yellow pine
+blackjack pine
+bull pine
+ghost pine
+beach pine
+tamarack pine
+cedar pine
+Rocky Mountain lodgepole pine
+Norway pine
+scrub pine
+Jersey pine
+oldfield pine
+Bahamas pine
+Caribbean pitch pine
+two needle pinyon
+four needle pinyon
+Arizona pinyon
+Texas pinyon
+remote pinyon
+Mexican stone pine
+Japanese five needle pine
+Korean nut pine
+Siberian stone pine
+Swiss pine
+Siberian cedar pine
+Heldreich pine
+Rumelian pine
+Salzmann pine
+Laricio pine
+Turkish red pine
+East Mediterranean pine
+Jerusalem pine
+cluster pine
+Bordeaux pine
+pinaster pine
+Canary pine
+Chinese hard pine
+Kwangtung pine
+Indian blue pine
+long leaved Indian pine
+Himalayan longleaf pine
+Gerard's pine
+Colorado blue spruce
+Colorado spruce
+dwarf Alberta spruce
+Alberta spruce
+Black Hills spruce
+bird's nest spruce
+weeping Norway spruce
+Fat Albert spruce
+Hoopsii spruce
+Montgomery spruce
+Baby Blue spruce
+globe blue spruce
+Oriental spruce
+Lutz spruce
+Mexican spruce
+Maximowicz spruce
+Schrenk spruce
+West Himalayan spruce
+Himalayan spruce
+Brewer spruce
+weeping spruce
+skunk spruce
+cat spruce
+bog spruce
+swamp spruce
+eastern spruce
+Canadian spruce
+western white spruce
+Porsild spruce
+silver spruce
+Balfour spruce
+Glehn spruce
+Japanese spruce
+Yeddo spruce
+Wilson spruce
+Sargent spruce
+European spruce
+Nordmann fir
+Turkish fir
+Trojan fir
+Bornmueller fir
+King Boris fir
+Moroccan fir
+pinsapo fir
+concolor fir
+Canaan fir
+noble fir
+California red fir
+European silver fir
+Rocky Mountain fir
+lowland fir
+Bigcone Douglas fir
+Rocky Mountain Douglas fir
+coast Douglas fir
+interior Douglas fir
+blue Douglas fir
+Cephalonian fir
+Grecian fir
+Fraser balsam fir
+Arizona fir
+Arizona corkbark fir
+Santa Lucia fir
+bracted fir
+Japanese fir
+West Himalayan fir
+East Himalayan fir
+Webb fir
+Mexican fir
+sacred fir
+Hickel fir
+Yunnan fir
+lovely fir
+Oregon fir
+blue Atlas cedar
+weeping blue Atlas cedar
+Himalayan cedar
+Japanese cedar
+Port Orford cedar
+Atlantic white cedar
+Clanwilliam cedar
+Chilean cedar
+Oregon cedar
+southern red cedar
+Virginian red cedar
+western cedar
+giant cedar
+Pacific red cedar
+shinglewood cedar
+canoe cedar
+northern white cedar
+eastern white cedar
+swamp cedar
+Japanese red cedar
+Lebanon cedar|Lebanese cedar
+golden deodar cedar
+weeping deodar cedar
+Willowmore cedar
+Lawson cypress
+Port Orford cypress
+Alaska cypress
+yellow cypress
+MacNab cypress
+Modoc cypress
+Kashmir cypress
+funeral cypress
+false cypress
+golden Lawson cypress
+Murray cypress
+Carolina Sapphire cypress
+Blue Ice cypress
+Goldcrest cypress
+lemon cypress
+dwarf Hinoki cypress
+golden Hinoki cypress
+thread leaf cypress
+Boulevard cypress
+Japanese cypress
+Siskiyou cypress
+Portuguese cypress
+Tibetan cypress
+Leighton Green cypress
+Castlewellan Gold cypress
+southern cypress
+Montezuma cypress
+Utah juniper
+Sierra juniper
+Grecian juniper
+Greek juniper
+Spanish juniper
+prickly juniper
+Himalayan juniper
+Irish juniper
+Skyrocket juniper
+Spartan juniper
+Blue Point juniper
+Wichita Blue juniper
+Moonglow juniper
+Keteleeri juniper
+East African juniper
+red juniper
+Virginia juniper
+cherrystone juniper
+Pinchot juniper
+Kaizuka juniper
+Turkestan juniper
+Zeravshan juniper
+Persian juniper
+Turkmen juniper
+Madeira juniper
+Canadian hemlock
+weeping hemlock
+Japanese hemlock
+black hemlock
+English yew
+Anglojap yew
+Hicks yew
+Japanese plum yew
+Chinese plum yew
+Fortune plum yew
+plum yew
+golden yew
+weeping yew
+western yew
+American yew
+Taiwan yew
+Sumatran yew
+Florida torreya
+California torreya
+Japanese torreya
+Chinese torreya
+weeping larch
+Kurile larch
+Olga Bay larch
+Himalayan larch
+Polish larch
+hybrid larch
+eastern larch
+alpine larch
+Gmelin larch
+California redwood
+Chinese redwood
+Sierra redwood
+giant redwood
+Brazilian pine
+Chile pine
+Bunya pine
+New Caledonia pine
+King William pine
+Tasmanian cedar
+mountain totara
+Gambel oak
+Shumard oak
+Nuttall oak
+northern pin oak
+jack oak
+bluff oak
+Durand oak
+Bartram oak
+cow oak
+sand post oak
+Delta post oak
+Graves oak
+Lacey oak
+Mexican white oak
+Monterrey oak
+Vasey oak
+Havard oak
+shinnery oak
+shin oak
+plateau live oak
+escarpment live oak
+Canby oak
+Brewer oak
+Sadler oak
+Shreve oak
+island oak
+Garry oak
+Oregon oak
+Nuttall's scrub oak
+San Diego scrub oak
+Sonoran scrub oak
+shrub live oak
+Dunn oak
+mossycup oak
+yellow oak
+rock chestnut oak
+upland willow oak
+barren oak
+iron oak
+French oak
+common oak
+American white oak
+Irish oak
+durmast oak
+bog oak
+brown oak
+kharsu oak
+banj oak
+moru oak
+rianj oak
+Himalayan oak
+evergreen oak
+Palestine oak
+Mount Tabor oak|Tabor oak
+Cyprus golden oak|golden oak of Cyprus
+Pyrenean oak
+Portuguese oak
+Lusitanian oak
+Algerian oak
+Mirbeck's oak
+Persian oak
+Caspian oak
+Strandzha oak
+Pontine oak
+Armenian oak
+Georgian oak
+Kasnak oak
+Sardinian oak
+Italian oak
+Japanese evergreen oak
+ubame oak
+Japanese blue oak
+konara oak
+mizunara oak
+Korean oak
+oriental white oak
+Chinese evergreen oak
+Chinese white oak
+Japanese emperor oak
+Japanese chestnut oak
+shirakashi oak
+arakashi oak
+ichiigashi oak
+Mexican red oak
+drooping sheoak
+black sheoak
+desert oak
+river oak
+forest oak
+bull oak
+silk oak
+red silky oak
+Australian silky oak
+tulip oak
+Japanese stone oak
+cypress oak
+fastigiate oak
+weeping oak
+purple oak
+Turner's oak
+Lucombe oak
+Fulham oak
+Regal Prince oak
+Crimson Spire oak
+Kindred Spirit oak
+Green Pillar oak
+Heritage oak
+Skyrocket oak
+Concordia oak
+swamp red oak
+Texas oak
+Bebb oak
+Virginia live oak
+southern live oak
+California scrub oak
+California white oak
+mesa oak
+Utah white oak
+Turkish oak
+dyer's oak
+gall oak
+Zagros oak
+Manchurian oak
+Liaodong oak
+Oriental cork oak
+trident maple
+three flowered maple
+Shantung maple
+purpleblow maple
+painted maple
+striped maple
+mountain maple
+Florida maple
+Oregon maple
+Hers's maple
+red snakebark maple
+Korean maple
+Heldreich's maple|Greek maple
+Trautvetter's maple|redbud maple
+Van Volxem's maple
+ginnala maple
+Himalayan maple
+oblong maple
+Forrest's maple
+Japanese snakebark maple
+Shirasawa maple|golden full moon maple
+redvein maple|Honshu maple
+small flowered maple
+Tschonoski maple
+ivy leaved maple
+Henry's maple
+laceleaf maple
+cutleaf Japanese maple
+threadleaf maple
+Japanese red maple
+weeping Japanese maple
+dwarf Japanese maple
+hedge maple
+Caddo maple
+Red Sunset maple
+Brandywine maple
+Armstrong maple
+Bowhall maple
+Sun Valley maple
+Redpointe maple
+Karpick maple
+Scarlet Sentinel maple
+Northwood maple
+columnar maple
+Crimson King maple
+Schwedler maple
+Emerald Queen maple
+Deborah maple
+Royal Red maple
+Crimson Sentry maple
+Princeton Gold maple
+Harlequin maple
+Green Mountain maple
+Legacy maple
+Fall Fiesta maple
+Commemoration maple
+Bonfire maple
+Apollo maple
+Silver Queen maple
+Bloodgood maple
+Crimson Queen maple
+Emperor One maple
+Sango Kaku maple
+Osakazuki maple
+Butterfly maple
+Tamukeyama maple
+Viridis maple
+Waterfall maple
+Inaba Shidare maple
+Orangeola maple
+Seiryu maple
+Katsura maple
+Shishigashira maple
+Oshio Beni maple
+Red Dragon maple
+Garnet maple
+Moonfire maple
+Fireglow maple
+Beni Kawa maple
+Bihou maple
+Ukigumo maple
+Kotohime maple
+Mikawa Yatsubusa maple
+Shaina maple
+Skeeter's Broom maple
+Twombly's Red Sentinel maple
+fernleaf maple|Aconitifolium maple
+Autumn Moon maple
+Orange Dream maple
+Purple Ghost maple
+Ryusen maple
+Gingerbread maple
+Queen Elizabeth maple
+Flame maple
+Pacific Sunset maple
+Norwegian Sunset maple
+State Street maple
+Hot Wings maple
+Queensland maple
+rose maple
+Emerald Lustre maple
+Cleveland maple
+Summershade maple
+Superform maple
+Globe maple|globe Norway maple
+Fassen's Black maple
+Brilliantissimum maple
+Purple sycamore maple
+Flamingo maple
+Kelly's Gold maple
+Flash Fire maple
+Morgan maple
+Burgundy Belle maple
+Matador maple
+Firedance maple
+Somerset maple
+Armstrong Gold maple
+Majesty maple
+Endowment maple
+Crescendo maple
+Arrowhead maple
+Sweet Shadow maple
+Wright Brothers maple
+Silver Cardinal maple
+Uvalde bigtooth maple
+Sierra maple
+dwarf maple
+Pennsylvania maple
+Tatarian maple
+Chinese snakebark maple
+Caucasian maple
+Trompenburg maple
+Burgundy Lace maple
+Ever Red maple
+Kamagata maple
+Coonara Pygmy maple
+Wilson's Pink Dwarf maple
+Shindeshojo maple
+Deshojo maple
+Beni Maiko maple
+Beni Schichihenge maple
+Hogyoku maple
+Ichigyoji maple
+Kiyohime maple
+Koto no Ito maple
+Lion's Head maple
+Oregon Sunset maple
+Red Pygmy maple
+Rhode Island Red maple
+Sharp's Pygmy maple
+Villa Taranto maple
+Aoyagi maple
+Peaches and Cream maple
+Hana Matoi maple
+Pung Kil maple
+Red Filigree Lace maple
+Crimson Prince maple
+Ruby Lace maple
+Sumi Nagashi maple
+Sherwood Flame maple
+Tsukushigata maple
+Japanese Princess maple
+Little Princess maple
+First Ghost maple
+Geisha Gone Wild maple
+Emerald Lace maple
+Omurayama maple
+Nishiki Gawa maple
+Arakawa maple
+Okushimo maple
+Seigai maple
+Higasayama maple
+Asahi Zuru maple
+Kagiri Nishiki maple
+Winter Flame maple
+Japanese Sunrise maple
+Jordan maple
+Moonrise maple
+Ogurayama maple
+Vitifolium maple
+Green Cascade maple
+Schlesinger maple
+Autumn Flame maple
+Gerling maple
+Autumn Radiance maple
+Embers maple
+Summer Red maple
+Red Rocket maple
+Frontline maple
+Skinner maple
+Wieri maple
+Parkway maple
+Jade Glen maple
+Fairview maple
+Schwedleri maple
+Drummondii maple
+Easy Street maple
+Temple's Upright maple
+Monumentale maple
+Steeple maple
+Unity maple
+Flax Mill Majesty maple
+Red Rhapsody maple
+Ruby Slippers maple
+Cinnamon Flake maple
+Crimson Sunset maple
+Warrenred maple
+Leopoldii maple
+Prinz Handjery maple
+Spaethii maple
+Esk Sunset maple
+Phoenix maple
+Serpentine maple
+Ernest Wilson maple
+Burgundy Jewel maple
+Monroe maple
+Autumn Glory maple
+Red Wing maple
+Scarlet Jewell maple
+Glowing Embers maple
+Baby Lace maple
+Red Spider maple
+Velvet Viking maple
+Wolff maple
+Emperor I maple
+Mapi no Machihime maple
+Orido Nishiki maple
+Shigitatsu Sawa maple
+Ukon maple
+Tobiosho maple
+Kinran maple
+Red Baron maple
+Seiun Kaku maple
+Amber Ghost maple
+Taylor maple
+Uncle Ted maple
+Tiny Tim maple
+Fjellheim maple
+Highrise oak
+Cathedral oak
+Hightower oak
+Wynstar oak
+Urban Pinnacle oak
+Sovereign oak
+Crown Right oak
+American Dream oak
+Atropurpurea oak
+coast sheoak
+rose sheoak
+dwarf sheoak
+forest sheoak
+swamp sheoak
+slaty sheoak
+scaly sheoak
+horsetail sheoak
+pyramidal English oak
+columnar English oak
+purple English oak
+golden English oak
+weeping English oak
+Westminster Globe oak
+Fastigiata oak
 
 [drop]
 # The same tree twice (the plain name now has the "tree" spelling), a keyboard smash, and two entries whose first

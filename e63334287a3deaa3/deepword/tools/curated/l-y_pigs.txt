@@ -37,3 +37,120 @@ Gloucestershire Old Spot
 Ossabaw Island hog
 Bushpig
 Meishan
+
+[add]
+Boar
+Barrow
+Porker
+Baconer
+Runt
+Weaner
+Feeder pig
+Feral pig|feral hog
+Mangalitsa
+Blonde Mangalica
+Swallow-bellied Mangalica
+Red Mangalica
+Bisaro
+Alentejano
+Nero Casertano
+Calabrese pig
+Leicoma
+Kele pig
+Min pig
+Ningxiang pig
+Wuzhishan pig
+Bama miniature pig|bama pig
+Tongcheng pig
+Rongchang pig
+Neijiang pig
+Laiwu pig
+Hezuo pig
+Diannan small-ear pig
+Bamei pig
+Huai pig
+Shengxian spotted pig
+Dahe pig
+Wannan spotted pig
+Luchuan pig
+Lantang pig
+Tunchang pig
+Guanling pig
+Xiang pig
+I pig
+Lang Hong pig
+Philippine native pig
+Kolbroek
+Windsnyer
+Nigerian native pig
+American Landrace
+Zlotnicka Spotted
+Zlotnicka White
+Pulawska
+Polish Large White
+Polish Landrace
+Black Slavonian|fajferica
+Moravka
+Resavka
+Siska pig
+East Balkan pig
+Greek black pig
+Manchado de Jabugo
+Torbiscal
+Retinto
+Lampino
+Entrepelado
+Pie Noir du Pays Basque
+German Large White|deutsches edelschwein
+Linderod pig
+Norwegian Landrace
+Finnish Landrace
+Swiss Landrace
+British Saddleback
+Micro pig
+Mini pig
+Sinclair miniature pig
+Hanford miniature pig
+Ohmini pig
+Clawn miniature pig
+Eurasian wild boar
+Ryukyu boar
+Formosan wild boar
+Sardinian wild boar
+Middle Eastern boar
+Ussuri boar|manchurian boar
+Common warthog
+Sulawesi babirusa
+Malay wild boar
+Hybrid pig
+Iron Age pig
+Berkjala pig
+Kunekune pig|kune kune
+Wild hog
+Lop-eared pig
+Belted pig
+Hairless pig
+Black Hawaiian pig|hawaiian pig
+Pineywoods pig
+Mukota pig
+Sus scrofa
+Pygmy pig
+Red Wattle hog
+Black Berkshire
+Kurobuta
+Iberico pig|iberico
+Pata negra
+Kintoa
+Nero dei Nebrodi
+Suino Nero Lucano
+Cinta pig
+Siena pig
+Duroc Jersey
+Jersey Red
+Ossabaw pig
+Arapawa Island pig
+Guinea Hog|american guinea hog
+
+[drop]
+chinook salmon
+philippine porcupine

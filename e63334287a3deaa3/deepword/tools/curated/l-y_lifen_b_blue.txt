@@ -53,3 +53,388 @@ Blue Bell
 Nivea
 Blockbuster
 GE
+
+
+[add]
+# Batch 44: more brands, teams, airlines, apps and companies whose logo has blue in it
+Bluetooth
+Blu-ray
+Qualcomm
+Discord
+Sega
+Flickr
+eBay
+Sherwin-Williams
+Makita
+Kobalt
+Peugeot
+Saab
+Scania
+Iveco
+DAF
+Daewoo
+Datsun
+Falken
+Esso
+Citgo
+TotalEnergies|Total
+Amoco
+Murphy USA
+Gazprom
+Aramco|Saudi Aramco
+Valvoline
+General Mills
+Quaker|Quaker Oats
+Diet Pepsi
+Bud Light
+Busch Light
+Busch
+Natural Light|Natty Light
+Keystone Light
+Miller Lite
+Coors Light
+Michelob Ultra
+Labatt Blue
+Pabst Blue Ribbon|PBR
+Blue Moon
+Fosters
+Corona
+Skyy Vodka
+Bombay Sapphire
+Absolut
+Grey Goose
+Hpnotiq
+York Peppermint Pattie
+Trident
+Nilla Wafers
+Daisy sour cream
+Gortons
+Van de Kamps
+De Cecco
+Progresso
+Chiquita
+Best Foods
+Crisco
+Bisquick
+Pillsbury
+Kona Ice
+Rubios
+Five Below
+Primark
+Tesco
+Co-op
+Boots
+Wickes
+Greggs
+Carrefour
+E.Leclerc|Leclerc
+Metro
+Edeka
+Decathlon
+Budget rent a car|Budget
+Alamo rent a car|Alamo
+Breeze Airways
+Porter Airlines
+SAS
+Finnair
+Icelandair
+Singapore Airlines
+China Southern
+Vietnam Airlines
+Philippine Airlines
+Garuda Indonesia
+Malaysia Airlines
+Aerolineas Argentinas
+Azul
+ITA Airways
+Aegean Airlines
+LOT Polish Airlines
+EgyptAir
+Wyndham
+Novotel
+Radisson
+Travelocity
+Vrbo
+BBVA
+Halifax
+Credit Suisse
+Allianz
+AXA
+Zurich Insurance
+Prudential
+MassMutual
+Liberty Mutual
+Anthem
+Kaiser Permanente
+Mutual of Omaha
+Charles Schwab|Schwab
+Merrill|Merrill Lynch
+Intuit
+TransUnion
+Navy Federal
+BMO
+ANZ
+Standard Chartered
+Roche
+AbbVie
+Abbott
+Medtronic
+Boston Scientific
+Baxter
+Novo Nordisk
+Amgen
+Mayo Clinic
+Johns Hopkins
+Quilted Northern
+Scrubbing Bubbles
+Q-tips
+Aleve
+Claritin
+NEC
+Ericsson
+ZTE
+Vivo
+Micron
+Olympus
+Garmin
+O2
+Telefonica
+Movistar
+Bell Canada|Bell
+Jio
+Indeed
+Bluehost
+HostGator
+DigitalOcean
+Bitbucket
+Docker
+Kubernetes
+MySQL
+PostgreSQL
+Confluence
+Microsoft Azure|Azure
+Visual Studio Code|VS Code
+Google Maps
+Google Photos
+Google Play
+Google Pay
+Google Translate
+Google Earth
+Waze
+Apple Mail
+Keynote
+Xcode
+Adobe Photoshop|Photoshop
+Adobe Lightroom|Lightroom
+Blender
+Godot
+Coursera
+Casio
+NCAA
+PGA Tour
+ATP Tour
+US Open
+Big Ten
+Pac-12
+Dallas Cowboys
+Indianapolis Colts
+Tennessee Titans
+Detroit Lions
+Carolina Panthers
+Los Angeles Chargers
+New York Giants
+Buffalo Bills
+New England Patriots
+Houston Texans
+Seattle Seahawks
+Los Angeles Rams
+Chicago Bears
+Denver Broncos
+Dallas Mavericks
+Golden State Warriors
+Orlando Magic
+Oklahoma City Thunder
+Memphis Grizzlies
+Minnesota Timberwolves
+New York Knicks
+Philadelphia 76ers
+LA Clippers
+Denver Nuggets
+New York Mets
+Los Angeles Dodgers
+Toronto Blue Jays
+Chicago Cubs
+Kansas City Royals
+Texas Rangers
+Seattle Mariners
+Milwaukee Brewers
+Tampa Bay Rays
+Minnesota Twins
+Atlanta Braves
+New York Yankees
+Detroit Tigers
+Cleveland Guardians
+Toronto Maple Leafs
+Vancouver Canucks
+Tampa Bay Lightning
+St. Louis Blues
+New York Rangers
+New York Islanders
+Winnipeg Jets
+Columbus Blue Jackets
+Edmonton Oilers
+Buffalo Sabres
+Montreal Canadiens
+Colorado Avalanche
+Chelsea FC
+Manchester City
+Everton
+Inter Milan
+Napoli
+FC Barcelona|Barca
+Paris Saint-Germain|PSG
+Rangers FC
+Leicester City
+FC Porto
+Schalke
+Lazio
+Bayern Munich
+Tottenham Hotspur|Tottenham|Spurs
+Brighton and Hove Albion
+Cardiff City
+Ipswich Town
+Al Hilal
+Boca Juniors
+Cruz Azul
+Gremio
+Cruzeiro
+Millonarios
+Olympique de Marseille
+Zenit
+Dynamo Kyiv
+Club Brugge
+Hertha Berlin
+Sampdoria
+Atalanta
+Leeds United
+Duke Blue Devils
+North Carolina Tar Heels
+Kentucky Wildcats
+Kansas Jayhawks
+Michigan Wolverines
+Penn State
+BYU
+Villanova
+Notre Dame
+UCLA
+Florida Gators
+Auburn
+Boise State
+Creighton
+Gonzaga
+Sony Pictures
+Disney Plus|Disney+
+Paramount Plus|Paramount+
+NPR
+SiriusXM|Sirius XM
+Sega Genesis
+Paw Patrol
+Bluey
+Blues Clues
+Smurfs
+Thomas the Tank Engine
+Columbia Sportswear
+Patagonia
+Polo Ralph Lauren
+Brooks Brothers
+Le Coq Sportif
+Birkenstock
+The Childrens Place
+Zappos
+Reynolds Wrap
+Brita
+Carrier
+Kohler
+CMA CGM
+COSCO
+Megabus
+Eurostar
+MTA
+London Underground|Transport for London|TfL
+New Holland
+Embraer
+Blue Origin
+ESA|European Space Agency
+Blue Bunny
+Blue Nile
+Blue Bottle Coffee
+Blue Plate
+Blue Bonnet
+Blue Rhino
+Blue Dragon
+Blue Lizard
+Blue Bird
+Blue Yeti|Blue Microphones
+Unilever
+Procter and Gamble|P&G
+Kimberly-Clark
+PepsiCo
+Mars Inc|Mars Incorporated
+Piaggio
+Air Europa
+Air Serbia
+Uzbekistan Airways
+RwandAir
+flydubai
+Air Busan
+JetSMART
+Great Value
+Equate
+Aviva
+Evri
+P&O Ferries
+Stena Line
+Arriva
+ScotRail
+La Poste
+Bouygues
+EDF
+Engie
+Lavazza
+Peroni
+Tempo tissues
+Zeiss
+Staedtler
+Ravensburger
+Fazer
+Kone
+Telenor
+ASML
+Albert Heijn
+Doosan
+Shinhan Bank
+Woori Bank
+Brother
+Epson
+Calpis
+Pocari Sweat
+Suntory
+Lawson
+FamilyMart
+Tencent
+Baidu
+Haier
+Midea
+Geely
+China Construction Bank
+China Mobile
+Alipay
+Infosys
+HCL
+HDFC Bank
+State Bank of India|SBI
+Paytm
+Flipkart
+Bajaj
+TVS Motor
+Indian Oil

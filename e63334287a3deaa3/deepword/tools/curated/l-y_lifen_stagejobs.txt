@@ -52,3 +52,461 @@ Roadie
 Prop master
 Accompanist
 Concertmaster
+
+[add]
+Vocalist
+Lead vocalist
+Frontman|front man
+Frontwoman
+Lead guitarist
+Rhythm guitarist
+Bass guitarist
+Session drummer
+Session guitarist
+Studio musician
+Touring musician
+Pit musician
+Orchestra musician
+Symphony musician
+Principal violinist
+First violin
+Second violin
+Principal cellist
+Principal oboe
+Timpanist
+Marimba player
+Vibraphonist
+Steel drummer|steel pan player
+Tabla player
+Sitar player
+Didgeridoo player
+Koto player
+Erhu player
+Oud player
+Bouzouki player
+Balalaika player
+Theremin player
+Synth player|synthesizer player
+Keytarist
+Harpsichordist
+Recorder player
+Piccolo player
+Cornet player
+Euphonium player
+Sousaphone player
+Bass clarinetist
+Contrabassist|double bassist
+Upright bass player
+Hurdy-gurdy player
+Lute player|lutenist
+Lyre player
+Zither player
+Dulcimer player
+Pan flute player
+Kazoo player
+Washboard player
+Spoons player
+Jug band player
+Busker
+One-man band
+Mariachi
+Mariachi musician
+Folk singer
+Blues singer
+Blues guitarist
+Soul singer
+R&B singer
+Rock singer
+Punk rocker
+Metal singer|metal vocalist
+Rapper's hype man|hype man
+MC
+Freestyle rapper
+Drill rapper
+K-pop idol
+J-pop singer
+Boy band member
+Girl group member
+Indie musician
+Folk musician
+Bluegrass musician
+Country musician
+Cabaret singer
+Torch singer
+Crooner
+Yodeler
+Cantor
+Chazzan
+Gospel choir member
+Church choir member
+Choirmaster
+Choirboy
+Chorister
+Precentor
+Worship leader
+Praise band member
+Music director
+Minister of music
+Kapellmeister
+Maestro
+Assistant conductor
+Chorus master
+Repetiteur
+Vocal coach
+Singing teacher
+Voice coach
+Dialect coach
+Movement coach
+Intimacy coordinator
+Fight director
+Stage combat instructor
+Rehearsal pianist
+Rehearsal director
+Assistant director
+Associate director
+Resident director
+Production manager
+Company manager
+General manager
+Technical director
+Assistant stage manager
+Deputy stage manager
+Production stage manager
+Stage crew
+Deck crew
+Run crew
+Flyman|fly man
+Rigger
+Master electrician
+Board operator
+Light board operator
+Sound board operator
+Follow spot operator
+Projection designer
+Video designer
+Media designer
+Scenic designer
+Scenic artist
+Scenic carpenter
+Scene shifter
+Props person|prop person
+Props designer
+Props artisan
+Puppet designer
+Puppet maker
+Mask maker
+Milliner
+Costume shop manager
+Costume technician
+Cutter|draper
+Wardrobe mistress|wardrobe master
+Wig master|wig mistress
+Hair and makeup artist
+Special effects makeup artist
+Pyrotechnician
+Special effects technician
+Automation technician
+Stage technician
+Backstage crew|backstage worker
+Box office manager
+Box office clerk
+Front of house manager
+Theater manager
+Theatre producer|theater producer
+Broadway producer
+Executive producer
+Impresario
+Theater owner
+Literary manager
+Dramaturgist
+Librettist
+Book writer
+Theater composer
+Film composer
+Video game composer
+Ballet composer
+Opera composer
+Songsmith
+Topliner
+Ghostwriter
+Music publisher
+A&R rep|A&R
+Music agent
+Music lawyer
+Publicist
+Music journalist
+Concert photographer
+Tour photographer
+Lighting tech
+Monitor engineer
+Front of house engineer|FOH engineer
+Live sound engineer
+Audio engineer
+Mixing engineer
+Mastering engineer
+Studio engineer
+Boom operator
+Foley artist
+Backline tech
+Drum tech
+Keyboard tech
+Bass tech
+Stage tech
+Tour bus driver
+Tour accountant
+Merch manager
+Road manager
+Production assistant
+Stage door keeper
+Usherette
+Program seller
+Concessionaire
+Coat check attendant
+Stage hand
+Opera director
+Mezzo-soprano
+Contralto
+Countertenor
+Bass-baritone
+Coloratura soprano
+Castrato
+Diva
+Prima donna
+Leading lady
+Leading man
+Lead actor
+Supporting actor
+Ensemble member
+Swing
+Standby
+Cover|alternate
+Walk-on
+Chorus girl
+Chorus boy
+Showgirl
+Cabaret dancer
+Burlesque dancer
+Can-can dancer
+Go-go dancer
+Dance team member
+Majorette
+Drum major
+Color guard
+Marching band member
+Pep band member
+Drumline member
+Ballet dancer
+Ballerino
+Corps de ballet dancer
+Soloist dancer
+First soloist
+Character dancer
+Contemporary dancer
+Modern dancer
+Lyrical dancer
+Flamenco dancer
+Belly dancer
+Bollywood dancer
+Bharatanatyam dancer
+Kathak dancer
+Hula dancer
+Polynesian dancer
+Folk dancer
+Morris dancer
+Clog dancer|clogger
+Step dancer
+Line dancer
+Swing dancer
+Lindy hopper
+Tango dancer
+Samba dancer
+Capoeirista
+Krumper
+Popper
+Locker
+B-boy
+B-girl
+Voguer
+Street dancer
+Pole dancer
+Aerialist
+Trapeze artist
+Tightrope walker
+Fire dancer
+Stilt walker
+Contortionist
+Ringmaster
+Circus clown
+Illusionist
+Stand-up comedian
+Sketch comedian
+Improviser
+Monologist
+Spoken word poet
+Slam poet
+Rhapsode
+Bard
+Minstrel
+Troubadour
+Jester
+Court musician
+Choreographer assistant|assistant choreographer
+Dance notator
+Dance historian
+Dance photographer
+Dance physiotherapist
+Ballet teacher
+Ballet accompanist
+Tap teacher
+Zumba instructor
+Dance fitness instructor
+Pointe shoe fitter
+Set decorator
+Lighting programmer
+Sound operator
+Radio mic technician|RF technician
+Sign language interpreter
+Audio describer
+Child wrangler
+Casting assistant
+Casting agent
+Theatrical agent
+Acting teacher
+Drama coach
+Elocution teacher
+Theater teacher
+Drama therapist
+Theater historian
+Music reviewer
+DJ producer
+Radio DJ
+Mobile DJ
+Wedding DJ
+Hip hop producer
+EDM producer
+Beatmaker
+Remixer
+Electronic musician
+Mashup artist
+Music programmer
+Music supervisor
+Music coordinator
+Music arranger
+Music engraver
+Music archivist
+Piano technician
+Organ builder
+Bow maker
+Drum maker
+Brass instrument repair technician|brass repairer
+Woodwind repairer
+Bagpipe maker
+Harp maker
+Flute maker
+Reed maker
+String maker
+Amp technician
+Pedal builder
+Synth builder
+Recording artist
+Solo artist
+Headliner
+Opening act
+Supporting act
+Tribute band member
+Cover band member
+Wedding band member
+Lounge pianist
+Bar pianist
+Piano player
+Cocktail pianist
+Hotel pianist
+Cruise ship performer
+Cruise ship musician
+Theme park performer
+Character performer
+Mascot performer
+Street performer
+Living statue
+Puppet master
+Marionettist
+Shadow puppeteer
+Opera house manager
+Concert hall manager
+Venue manager
+Stage door manager
+Festival director
+Festival organizer
+Event promoter
+Gig promoter
+Talent buyer
+Artist manager
+Costume stylist
+Image consultant
+Choral conductor
+Band conductor
+Brass band conductor
+Military band musician
+Military bandsman|bandsman
+Pipe major
+Drum corps member
+Bugle player
+Trumpet player
+Guitar player
+Bass player
+Violin player
+Cello player
+Flute player
+Sax player
+Clarinet player
+Trombone player
+Oboe player
+Bassoon player
+Harp player
+Keyboard player
+Organ player
+Violin teacher
+Cello teacher
+Flute teacher
+Trumpet teacher
+Saxophone teacher
+Band teacher
+Orchestra teacher
+Choir teacher
+Music professor
+Music tutor
+Dance professor
+Opera coach
+Diction coach
+Language coach
+Musical theatre performer|musical theater performer
+Triple threat
+Pantomime dame|panto dame
+Pantomime actor
+Commedia dell'arte actor
+Kabuki actor
+Noh actor
+Peking opera performer
+Bunraku puppeteer
+Shakespeare actor
+Repertory actor
+Touring actor
+Summer stock actor
+Community theater actor
+Child performer
+Drag performer|drag queen
+Drag king
+Female impersonator
+Song and dance man
+Vaudevillian
+Music hall performer
+Variety performer
+Hoofer
+Showman
+Entertainer
+Performer
+Artiste
+Thespian
+Tragedian
+Comedienne
+Ingenue
