@@ -141,7 +141,9 @@
     if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.cityRoofs = T; }
     if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); }
     for (i = 0; i < T.length; i += 8) { d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
-    return best == null ? null : [T[best + 5], T[best + 6], T[best + 7], T[best + 4]];
+    if (best == null) return null; var cr = T[best + 5], cg = T[best + 6], cb = T[best + 7];
+    // (one roof in five was photographed in the shade of a tower, where only the blue sky lights it: a little blue is that, not paint, and goes back to grey; what is really blue is far bluer)
+    if (cb > cr + 4 && cb < cr * 1.6) { d = (cr + cg + cb) / 3; cr = Math.round(d * 1.02); cg = Math.round(d); cb = Math.round(d * 0.95); } return [cr, cg, cb, T[best + 4]];
   }
   K.cap = function (P, y, s, o) {
     var w = null, m = this.m, t, x = 0, z = 0, j; if (this.lm && this.style(s).top && !(o && o.down)) {
@@ -404,9 +406,9 @@
     '      f = mix(f, min(0.5, 2.0 * fr / ow + 2.0 * fr / wh), far); float gl = (1.0 - f) * win * inP;',
     // (an office floor is often one firm's: its lamps go on and off together, or three bays at a time; windows too small to tell apart share the average)
     '      bool home = A4.y >= 0.4 && ow * wh < 6.5; vec2 ro = vec2(floor(id.x / 3.0), fl); float lit = uLitWin * A4.z, wee = smoothstep(0.55, 1.4, max(w.x / cw, w.y / fh)), few = smoothstep(0.30, 0.90, max(w.x / cw, w.y / fh));',   // (few: 1 when a window is smaller than a dot of the picture: then all of them get the average, or a glass tower a mile away looks like salt and pepper)
-    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = home ? step(pk, lit) : step(h21(vec2(fl * 1.9, seed + 11.0)) < 0.55 ? h21(vec2(fl, seed + 19.0)) : h21(ro * 1.7 + seed + 31.0), lit) * step(pk, 0.95); ',
+    '      vec3 ins = vec3(0.012, 0.013, 0.014) * uSkyC * 2.0; float occ = home ? step(pk, lit) : step(h21(vec2(fl * 1.9, seed + 11.0)) < 0.55 ? h21(vec2(fl, seed + 19.0)) : h21(ro * 1.7 + seed + 31.0), lit) * step(pk, 0.95); occ = mix(occ, min(lit, 1.0), wee);',
     // (from far off groups of windows two dots wide go on and off instead, an office's groups along its floors: a skyline glitters, where the average of all is only a grey; each size of group goes over into the next)
-    '      if (wee > 0.0 && lit > 0.0) { float z = log2(max(max(w.x / cw, w.y / fh) * 2.0, 1.0)), z0 = floor(z), g0 = exp2(z0); vec2 wd = vec2(home ? 1.0 : 4.0, 1.0); float a = step(h21(floor(id / (wd * g0)) + seed * 0.37 + z0 * 3.0), lit), b = step(h21(floor(id / (wd * g0 * 2.0)) + seed * 0.37 + z0 * 3.0 + 3.0), lit); occ = mix(occ, mix(min(lit, 1.0), mix(a, b, z - z0), 0.8) * 1.4, wee); }',
+    '      if (wee > 0.0 && lit > 0.0 && uNight > 0.0) { float z = log2(max(max(w.x / cw, w.y / fh) * 2.0, 1.0)), z0 = floor(z), g0 = exp2(z0); vec2 wd = vec2(home ? 1.0 : 4.0, 1.0); float a = step(h21(floor(id / (wd * g0)) + seed * 0.37 + z0 * 3.0), lit), b = step(h21(floor(id / (wd * g0 * 2.0)) + seed * 0.37 + z0 * 3.0 + 3.0), lit); occ = mix(occ, mix(min(lit, 1.0), mix(a, b, z - z0), 0.8) * 1.4, wee * uNight); }',
     '#ifdef ROOMS',
     '      if (w.x < 0.14 && far < 0.5) { float rw = max(bay, 3.0); ins = room(vec2(clamp(q.x + rw * 0.5, 0.01, rw - 0.01), clamp(oy, 0.01, fh - 0.01)), vec3(-v.x, -v.y, v.z), vec3(rw, fh, 4.5), bi * 3.1 + fl * 17.0 + seed, home ? step(h21(vec2(bi, fl) * 1.3 + seed + 4.0), lit) : occ); } else',
     '#endif',
@@ -488,7 +490,7 @@
     // one mesh for each part of town and each bridge, so what is behind you costs nothing (o.group, o.seen: metres from which it is left out)
     var G = {}, C = RP.City; L.shells = []; L.tris = 0; L.squares = {};
     L.list.forEach(function (o, j) {
-      o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2); if (o.local) C.cuts[id].local = true; });
+      o.j = j; if (only && only.indexOf(o.id) < 0) { o.off = true; return; } (o.cut || []).forEach(function (c, n) { var id = 'lm-' + o.id + n; C.cut(id, c[0], c[1], c[2] || 2, c[3]); if (o.local) C.cuts[id].local = true; });
       if (o.local) { var q = C.key(o.x, o.z); (L.squares[q] = L.squares[q] || { k: q, x: o.x, z: o.z, list: [], state: 0, mesh: null, cells: [] }).list.push(o); return; }
       var key = o.group || Math.floor(o.x / 2600 + 0.5) + '_' + Math.floor(o.z / 2000), g = G[key] || (G[key] = { seen: 0, list: [] }); g.seen = Math.max(g.seen, o.seen || 1e9); g.list.push(o);
     });

@@ -36,7 +36,11 @@ each spot; none of the works that stand there is copied. Liberty Park's stairs t
 
 The open-air theater by Turtle Pond: the fan of its seats, how high it rises, its booth and tall lights stand as measured in the same laser scan; the cladding, the set on its stage and the sheds are ours.
 
-The Arsenal (1851) and the houses on the zoo's south side: plans and heights measured in the same laser scan; their windows, doors, railings and the glass lantern are our own drawing of them.
+The Arsenal (1851) and the zoo's houses: plans and heights measured in the same laser scan; their windows, doors, railings and the glass lantern are our own drawing of them.
+
+City Hall Park's lattice lamps, two-armed lamp, barriers and shrubs: drawn after an open street photo of 25 October 2025 (Panoramax, by jg13, etalab-2.0; number 24 in tools/photos/pairs.json); their places were worked out from it.
+
+The memorial's pools: the dark stone, the thin veil of water and the trough behind the parapet follow an open photo of 25 October 2025 (Panoramax, by jg13, etalab-2.0; number 19 in tools/photos/pairs.json). No names are shown.
 
 No picture, map or 3D data of Google was used.
 

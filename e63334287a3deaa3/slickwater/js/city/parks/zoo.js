@@ -1,6 +1,6 @@
 /*
  * The court of the Central Park Zoo: the eight-sided pool of the sea lions, and the colonnade of brick, timber and vines round three of its sides.
- * Both on their true outlines (the City had them as plain houses: 1_-6, numbers 0 and 1). The houses on the north side stay the City's.
+ * Both on their true outlines (the City had them as plain houses: 1_-6, numbers 0 and 1). The houses are at the end of this file.
  * And the Arsenal on Fifth Avenue (1851): a little castle of red brick with eight towers; its plan and heights are the laser scan's (tools/photos/scan.py).
  */
 (function () {
@@ -119,4 +119,23 @@
     }, function (k) {
       walls(k, 430.6, -1463.4, 446.4, -1441, 3.4, 4); gable(k, 430.6, -1463.4, 446.4, -1441, 3.4, 5.6, 'pkSlate'); walls(k, 450.4, -1449.2, 495, -1440, 3.4, 3.9); gable(k, 450.4, -1449.2, 495, -1440, 3.4, 5.4, 'pkSlate'); [[446.2, 450.6], [495, 500.4]].forEach(function (x) { walls(k, x[0], -1461.5, x[1], -1438.4, 4.1, 5); gable(k, x[0], -1461.5, x[1], -1438.4, 4.1, 6.1, 'pkSlate'); });
     }] });
+
+  // ------------------------------------------------------------------ the houses on its north side: one with a low hipped roof behind the colonnade, its wing toward the clock,
+  // and the curved wall round the bears' rocks. Plans and heights: the laser scan
+  RP.City.cuts['pk-zoo1n'] = { k: '1_-7', b: 1 }; RP.City.cuts['pk-zoo5n'] = { k: '1_-7', b: 5 };
+  K.add('zoonorth', { box: [426, -1606, 522, -1562], J: { b: [426, -1606, 522, -1562], g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }, near: 300,
+    build: [function (k) {
+      walls(k, 471.4, -1596.4, 499.8, -1580.2, 5.2, 4.1); hipped(k, [470.9, -1596.9, 500.3, -1579.7], 5.15, [475, -1592.8, 496.6, -1583.4], 6.9, 'pkCopper'); hipped(k, [475, -1592.8, 496.6, -1583.4], 6.9, [478, -1588.6, 493.6, -1587.6], 8, 'pkCopper'); K.face(k, [[478, 8, -1588.6], [493.6, 8, -1588.6], [493.6, 8, -1587.6], [478, 8, -1587.6]], 'pkCopper', [0, 1, 0]);
+      k.at(483.2, -1580.15, 0, 0); k.box(0, 0.1, 4.2, 0.5, 0, 4.3, 'limeP', { plain: true, under: true }); k.box(0, 0.24, 2.6, 0.3, Y, 3.1, 'pkTeak', { plain: true }); k.box(0, 0.26, 0.06, 0.3, Y, 3.1, 'pkIron', { plain: true }); [-0.65, 0.65].forEach(function (e) { k.box(e, 0.26, 0.8, 0.3, 1.3, 2.7, 'pkPane', { plain: true }); }); k.at();
+    }, function (k) {
+      walls(k, 499.8, -1586.4, 505, -1580.2, 4.6, 3.6); gable(k, 499.8, -1586.4, 505, -1580.2, 4.6, 6, 'pkSlate'); walls(k, 466.6, -1603, 480, -1596.4, 4.4, 4); k.box(473.3, -1599.7, 13.2, 6.4, 4.3, 4.42, 'pkSlate', { plain: true });
+    }, function (k) {   // the bears' wall: brick on granite, a coping, dark glass between piers to look in
+      var W = [[429, -1575.6], [436.6, -1575.6], [440, -1573.2], [441.6, -1569.4], [445.6, -1569.4], [448, -1573], [451, -1575.4], [453.6, -1575.4]], i, t = 0.5; for (i = 0; i + 1 < W.length; i++) { var a = W[i], b = W[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), yaw = Math.atan2(-(b[1] - a[1]), b[0] - a[0]), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2, o = { yaw: yaw, plain: true }, u = { yaw: yaw, plain: true, under: true };
+        k.box(x, z, l + 0.1, t + 0.16, 0, 0.9, GR, o); k.box(x, z, l - 0.7, 0.12, 0.9, 3.1, 'pkPane', o); k.box(x, z, l + 0.1, t, 3.1, 4.2, BR, u); k.box(x, z, l + 0.2, t + 0.3, 4.2, 4.45, 'limeP', u); k.solid(x, z, l / 2, t / 2, 0, 4.4, yaw); }
+      W.forEach(function (p) { k.box(p[0], p[1], 0.8, 0.8, 0, 4.5, BR, { plain: true }); k.box(p[0], p[1], 1, 1, 4.5, 4.7, 'limeP', { plain: true, under: true }); k.solid(p[0], p[1], 0.4, 0.4, 0, 4.6); });
+    }] });
+  // the house east of the clock (the City had a shop with flats over it here, in the middle of the park)
+  RP.City.cuts['pk-zoo56'] = { k: '2_-7', b: 56 };
+  K.add('zoogate', { box: [519, -1590, 551, -1573], J: { b: [519, -1590, 551, -1573], g: [], l: [], t: [], e: [], p: {}, s: [], n: [], r: [] }, near: 260,
+    build: [function (k) { walls(k, 522.4, -1586.6, 547.4, -1576.6, 5.2, 3.6); gable(k, 522.4, -1586.6, 547.4, -1576.6, 5.2, 7.9, 'pkSlate'); k.at(535, -1576.55, 0, 0); k.box(0, 0.1, 3.2, 0.5, 0, 3.6, 'limeP', { plain: true, under: true }); k.box(0, 0.24, 1.9, 0.3, Y, 2.7, 'pkTeak', { plain: true }); k.box(0, 0.26, 0.06, 0.3, Y, 2.7, 'pkIron', { plain: true }); k.at(); }] });
 })();

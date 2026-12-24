@@ -59,6 +59,7 @@ for i, q in enumerate(B):
     form = AS.get((round(x, 1), round(z, 1)), form)
     o = HOUSE.get((round(x, 1), round(z, 1)), {})
     if math.hypot(x - 1672.8, z - 983.8) < 1: continue   # (the yard of the tunnels' shaft, eastsidehospital.js)
+    if math.hypot(x - 1455.9, z - 683.6) < 1 or math.hypot(x - 1477.4, z - 677.8) < 1: continue   # (gone since about 2018: a striped lot by the tunnel's cut, eastsidecut.js)
     if o.get('addr', '') == '128 MADISON AVENUE': why['gone'] += 1; continue   # (the tower of 15 East 30th stands there, chelsea-herald.js)
     if o.get('H', 0) >= 27 or q[6][0] >= 27: why['for the other list'] += 1; continue
     cl, yr = o.get('cls', ''), o.get('yr', 0)
