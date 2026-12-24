@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.9', title: 'Easier taps on the main pages', kind: 'fix',
+     items: [
+      'The logo, the home page\'s See all links and the close button on tips are now easy to hit with a thumb.',
+      'The small grey words on the home page are darker in Light, so they\'re easier to read.']},
     {date: '2026-12-24', version: '2.188.8', title: 'Straight to the games on your phone', kind: 'fix',
      items: [
       'Tap the new Games button at the top of the phone page to jump right to the search and the game covers.']},

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Easier taps on the main pages": "Toques más fáciles en las páginas principales",
+    "The logo, the home page's See all links and the close button on tips are now easy to hit with a thumb.": "El logo, los enlaces para ver todo de la página de inicio y el botón para cerrar los consejos ahora son fáciles de tocar con el pulgar.",
+    "The small grey words on the home page are darker in Light, so they're easier to read.": "Las palabras grises pequeñas de la página de inicio son más oscuras en el modo claro, así se leen mejor.",
     "Straight to the games on your phone": "Directo a los juegos en tu teléfono",
     "Tap the new Games button at the top of the phone page to jump right to the search and the game covers.": "Toca el nuevo botón Juegos arriba de la página del teléfono para saltar directo al buscador y a las portadas de los juegos.",
     "Daily Puzzles tell you the whole story": "Los puzles diarios ahora se explican enteros",
