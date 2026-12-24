@@ -51,6 +51,7 @@
       city/paint
       city/props
       city/dining
+      city/curbside
       city/fronts
       city/park
       city/medians
