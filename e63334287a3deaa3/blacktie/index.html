@@ -118,7 +118,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 @media (max-height:480px) and (orientation:landscape){   /* a phone on its side: the goals go beside the text, not under it */
   .mcard:not(.job){grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;column-gap:26px;align-content:start} .mcard:not(.job)>*{grid-column:1} .mcard:not(.job)>.goals{grid-column:2;grid-row:1/9;margin:2px 0 0}
   #pause .card:has(#pGoals:not([hidden])){max-width:760px!important;display:grid;grid-template-columns:1fr 1.1fr;column-gap:24px;align-items:start} #pause .card>:not(.menu,#pGoals){grid-column:1/-1} #pause .card .menu{grid-column:1;grid-row:4} #pause .card:has(#pGoals:not([hidden])) .menu .btn{padding:7px 8px} #pGoals{grid-column:2;grid-row:4;margin:0}
-  #results .card:has(#resGoals:not([hidden])){max-width:620px!important;display:grid;grid-template-columns:1fr 1.15fr;column-gap:26px} #results .card>:not(#resRows,#resGoals){grid-column:1/-1}
+  #results .card:has(#resGoals:not([hidden])){max-width:620px!important;display:grid;grid-template-columns:1fr 1.15fr;column-gap:26px} #results .card>:not(#resRows,#resGoals,#resDay){grid-column:1/-1} #resRows,#resDay{grid-column:1} #resGoals{grid-column:2;grid-row:3/span 2}
 }
 @media (max-height:480px){
   .screen{padding-top:12px;padding-bottom:12px} .card{padding:16px 22px} h2{font-size:26px;margin-bottom:8px} .shead{margin-bottom:10px}
