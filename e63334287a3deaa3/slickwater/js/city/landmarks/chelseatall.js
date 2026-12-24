@@ -63,7 +63,7 @@
     cw27w527: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cw27w145: 'k tan DSD | Rust 4.6 | crown=.8 belt=1', cwAv7n301: 'l #8a745c W | Lime 5.4 | beaux flats',
     cw27w518: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats', cw27w154: 'k red DSD | Rust 4.6 | crown=.8 belt=1', cw27w122: 'l salmon S | Show 5.4 | round',
     cw27w236: 'l lime W | Lime 5.4 | beaux', cw27w220: 'k white WSW | Gran 4.6 |', cw27w230: 'k tan WSW | Gran 4.6 |',
-    cw26w441: 'k rust WSW | Black 4.6 |', cw27w520: 'd #6f7577 #3d4245 | Glass 5 | flats', cw27w132: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats',
+    cw26w441: 'k deep WSW | Black 4.6 |', cw27w520: 'd #6f7577 #3d4245 | Glass 5 | flats', cw27w132: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats',
     cw27w210: 'k tan WSW | Black 4.6 |', cw26w121: 'k tan WNW | Glass 5 | fresh', cw26w233: 'k buff SDS | Rust 4.6 | crown=.8 belt=1',
     cw26w151: 'l buff V | Show 5.4 | beaux', cwAv8n322: 'l #8a745c V | Lime 5.4 | round', cwAv7n283: 'k rust SDS | Lime 5 | crown=.8 belt=1',
     cw26w132: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats', cw26w236: 'k buff S | Lime 5.6 | crown=.8 belt=2,-2', cw26w122: 'l buff W | Show 5.4 | beaux',
