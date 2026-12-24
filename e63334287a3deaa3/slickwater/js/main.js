@@ -80,7 +80,10 @@
     try { sessionStorage.removeItem('slickwater:why'); } catch (e) {} return Game.go(at, { fresh: true, wait: go && RP.Run.cast(go.id), then: function (p) { if (how === 'load') p.hp = M.clamp(+y.hp || 100, 40, TU.maxHealth); if (!warmed) { warmed = true; R.warm(); } sound(); if (go) RP.Run.start(go.id, go.step || 0); else RP.emit('alert', RP.Alert.level); } });
   };
   var warmed = false;
-  Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer(); };
+  Game.title = function () { G.running = false; G.paused = true; G.loading = false; dark(false); clearWorld(); sound(); titlePlace(); RP.Menu.offer(); showScreen('title'); unlockPointer();
+    // (the dial stays dark until Broadway is in: it showed the street you left, then houses coming in one by one)
+    if (!here(VIEW.x, VIEW.z)) { dark(true); clearTimeout(dark.t); wait(VIEW.x, VIEW.z).then(function () { if (!G.running && !G.loading) dark(false); }); }
+  };
 
   // ------------------------------------------------------------------ knocked out
   // in a mission: try again from its last checkpoint. Otherwise you wake up outside the nearest hospital, a little poorer
