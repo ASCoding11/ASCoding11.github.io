@@ -1,6 +1,6 @@
 /*
- * The everyday shops you can walk into, all over the island (RP.CORNERS: where, made by tools/rooms/sites.js): a slice counter, a corner grocery, a laundromat, a coffee place, a barber, second-hand books. Each kind is one
- * pack (tools/rooms/rooms/slice.py, grocer.py, laundry.py, cafe.py, barber.py, books.py on tools/rooms/corner.py); the sign over the door (parts sign0..3) and who stands behind the counter differ from place to place.
+ * The everyday shops you can walk into, all over the island (RP.CORNERS: where, made by tools/rooms/sites.js): a slice counter, a corner grocery, a laundromat, a coffee place, a barber, second-hand books, a pharmacy, a bar. Each kind is one
+ * pack (tools/rooms/rooms/slice.py, grocer.py, laundry.py, cafe.py, barber.py, books.py, pharmacy.py, tavern.py on tools/rooms/corner.py); the sign over the door (parts sign0..3) and who stands behind the counter differ from place to place.
  * A few dollars make you better, a haircut makes City Patrol forget your face, the till and the tip jar make you worse.
  */
 (function () {
@@ -11,7 +11,9 @@
     laundry: { till: [60, 160], hey: 'Back here is drop-off only!', plea: 'It’s mostly quarters!', staff: function (q) { return q.z > 7 && q.x > -0.3 || q.z > 8.2; } },
     cafe: { till: [80, 190], snack: 5, meal: 'Have a coffee', enjoy: 'It’s hot. It’s coffee. Go be somebody.', hey: 'The bar is for baristas!', plea: 'Take it! Take the oat milk!', staff: function (q) { return q.x > 0.25 && q.z > 1.7 && q.z < 6.2 || q.z > 7.4; } },
     barber: { till: [90, 210], hey: 'Behind there is scissors and me!', plea: 'Take it! Mind the mirrors!', staff: function (q) { return q.z > 5.4 && q.x < -0.9 || q.z > 7; } },
-    books: { till: [40, 130], snack: 3, meal: 'Buy a paperback', enjoy: 'Good one. The butler is innocent. Oh. Sorry.', hey: 'The till is not self-service!', plea: 'It’s a bookshop! What did you expect?', staff: function (q) { return q.z > 6.6; } }
+    books: { till: [40, 130], snack: 3, meal: 'Buy a paperback', enjoy: 'Good one. The butler is innocent. Oh. Sorry.', hey: 'The till is not self-service!', plea: 'It’s a bookshop! What did you expect?', staff: function (q) { return q.z > 6.6; } },
+    pharmacy: { till: [140, 320], snack: 15, heal: 100, meal: 'Buy a first aid kit', enjoy: 'Twice a day, and stop doing whatever that was.', hey: 'That side is for people with a license!', plea: 'Take it! Leave the insulin!', staff: function (q) { return q.z > 6.1 && q.x > -1.15 || q.z > 8.4; } },
+    tavern: { till: [110, 260], snack: 4, meal: 'Have a ginger ale', enjoy: 'On the rocks. Like everybody who comes in here.', hey: 'My side of the wood, friend!', plea: 'Easy! It’s mostly singles!', staff: function (q) { return q.x > 0.95 && q.z > 1.5 && q.z < 6.9 || q.z > 8; } }
   };
   function dice(x, z) { var v = Math.imul(Math.round(x * 100), 0x9E3779B1) ^ Math.imul(Math.round(z * 100), 0x85EBCA6B); v = Math.imul(v ^ v >>> 15, 0x2C1B3C6D); return (v ^ v >>> 13) >>> 0; }
   function sign(r) { var n = dice(r.x, r.z) % 4; for (var i = 0; i < 4; i++) if (r.parts['sign' + i]) r.parts['sign' + i].show(i === n); }
@@ -26,8 +28,8 @@
   }
   for (var k in RP.CORNERS) RP.CORNERS[k].forEach(function (q, i) {
     var o = KIND[k], n = dice(q[0], q[1]);
-    RP.Rooms.add({ id: k + i, pack: k, at: { x: q[0], z: q[1], yaw: q[2] }, corner: true, w: k === 'grocer' ? 5.6 : 5,   // (w: its front, known before its pack is)
-      rob: { clerk: { kind: 'guest', name: 'Counter', body: BODY[(n >>> 4) % BODY.length] }, till: { cash: o.till }, snack: o.snack, meal: o.meal, enjoy: o.enjoy, hey: o.hey, plea: o.plea, bell: 7, staff: o.staff,
+    RP.Rooms.add({ id: k + i, pack: k, at: { x: q[0], z: q[1], yaw: q[2] }, corner: true, w: k === 'grocer' || k === 'pharmacy' ? 5.6 : 5,   // (w: its front, known before its pack is)
+      rob: { clerk: { kind: 'guest', name: 'Counter', body: BODY[(n >>> 4) % BODY.length] }, till: { cash: o.till }, snack: o.snack, heal: o.heal, meal: o.meal, enjoy: o.enjoy, hey: o.hey, plea: o.plea, bell: 7, staff: o.staff,
         things: { tips: { cash: [6, 24], sec: 0.7, label: 'Take the tip jar' }, box: { cash: [140, 360], sec: 1.6, label: 'Take the cash box' } } },
       use: function (r) { sign(r); chair(r); }, leave: function (r) { RP.Use.del(r.id + '.chair'); } });
   });
