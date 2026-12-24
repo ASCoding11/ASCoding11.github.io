@@ -444,6 +444,7 @@
       rooms/cellar
       rooms/monarch
       rooms/concourse
+      rooms/museum
       es/rooms`,
 
     yards: `
