@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Daily Puzzles tell you the whole story",
+  "items": [
+    "Every puzzle's description on the Daily Puzzles page now shows in full instead of trailing off.",
+    "The links at the bottom of the main pages are easier to tap on a phone."
+  ],
+  "es": {
+    "Daily Puzzles tell you the whole story": "Los puzles diarios ahora se explican enteros",
+    "Every puzzle's description on the Daily Puzzles page now shows in full instead of trailing off.": "La descripción de cada puzle en la página de puzles diarios ahora se ve completa en vez de quedar cortada.",
+    "The links at the bottom of the main pages are easier to tap on a phone.": "Los enlaces al final de las páginas principales son más fáciles de tocar en un teléfono."
+  }
+}

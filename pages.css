@@ -138,5 +138,7 @@ h2{font:600 clamp(26px,3vw,36px)/1.1 var(--head);letter-spacing:-.03em;text-tran
 .related b{font:600 19px/1.25 var(--head);letter-spacing:-.02em;text-transform:none;margin-bottom:4px}
 
 footer{margin-top:64px;padding-top:22px}
+/* on a touch screen the footer links are tall enough to tap */
+@media (pointer:coarse){footer a{display:inline-block;padding:13px 2px}}
 
 @media (prefers-reduced-motion: reduce){.shot img,.nav a,.btn,.related a{transition:none}.shot:hover img{transform:none}}
