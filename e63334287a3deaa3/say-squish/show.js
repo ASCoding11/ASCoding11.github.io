@@ -1,0 +1,108 @@
+/*
+ * Say Squish!: a show (window.SQShow). A few rounds in a row, who sits in which seat, the scores between them and the album at the end.
+ * No page and no clock in here, so the tests play whole shows in node. Online, one phone runs the show and the others get it as text (packShow,
+ * SQ.pack for the round itself, packPic for each photo).
+ *
+ *   make(o)      o: { id, seed, seats: [{ uid, name, look, bot }], rounds, skill, plan }
+ *   step(M, inputs, go)   one 60th of a second. inputs: by seat. go: true when everybody has read the card (or tapped Ready).
+ *                What happened is in M.ev (cards) and M.S.ev (the round).
+ * M.ph: intro (the card that says what's next) > play > marks (the scores so far) > intro > ... > end (the album).
+ */
+(function (G) {
+  'use strict';
+  var SQ = G.SQ || (typeof require === 'function' ? require('./core.js') : null), DT = SQ.DT, INTRO = 9, MARKS = 5.5, PHASES = ['intro', 'play', 'marks', 'end'];
+
+  // The kinds as players read them. Short: this is all the explaining there is.
+  var ABOUT = {
+    class: { n: 'Class Photo', go: 'Get your face in the frame. Hold still to smile.', tip: 'The star counts double.' },
+    hide: { n: 'Not Me!', go: 'Hide your face behind anybody or anything.', tip: 'Hop into the cutouts to knock them over.' },
+    orders: { n: 'Do As I Say', go: 'Do what the photographer shouts. Quickly.', tip: 'Be seen doing it for extra points.' },
+    selfie: { n: 'Selfie Stick', go: 'Grab the phone. The photo follows whoever has it.', tip: 'Hop into them to steal it.' }
+  };
+  var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' } };
+  function title(p) { return ABOUT[p.kind].n + (p.tw ? ' ' + TW[p.tw].n : ''); }
+
+  // What a show is made of: a class photo first, because it teaches the thumb, the button and the smile. Then the others, shuffled. The last one counts double.
+  function plan(seed, rounds) {
+    var rand = SQ.rng((seed >>> 0) + 11), l = ['hide', 'orders', 'selfie'], i, k, a, out = []; for (i = 2; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; }
+    if (rounds <= 1) return [{ kind: ['class', 'hide', 'orders', 'selfie'][Math.floor(rand() * 4)], tw: '', dbl: false }];
+    out.push({ kind: 'class', tw: '', dbl: false }); for (i = 0; i < Math.min(3, rounds - 1); i++) out.push({ kind: l[i], tw: '', dbl: false });
+    while (out.length < rounds) out.push({ kind: 'class', tw: rand() < 0.5 ? 'ice' : 'moon', dbl: false }); out[out.length - 1].dbl = true; return out;
+  }
+  function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
+  function make(o) {
+    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
+    M.sums = M.seats.map(function () { return 0; }); M.st = M.seats.map(tally); return M;
+  }
+  function skills(M) { return M.seats.map(function (q, i) { return q.bot ? Math.max(0, Math.min(1, M.skill + (i % 3 - 1) * 0.12)) : null; }); }
+  function deal(M) { var p = M.plan[M.at]; M.S = SQ.newRound({ kind: p.kind, tw: p.tw, dbl: p.dbl, shots: p.shots, n: M.seats.length, seed: (M.seed + M.at * 7919) >>> 0, bots: skills(M), sums: M.sums }); M.ph = 'play'; M.t = 0; M.ev.push({ k: 'play' }); }
+  function step(M, inputs, go) {
+    M.ev.length = 0; M.t -= DT;
+    if (M.ph === 'intro') { if (go || M.t <= 0) deal(M); }
+    else if (M.ph === 'play') {
+      var S = M.S; if (S.ph !== 'show') S.bots = skills(M); SQ.step(S, inputs); if (S.ev.some(function (e) { return e.k === 'snap'; })) keep(M, S.pics[S.pics.length - 1]);
+      if (S.ph === 'over') { M.sums = S.ps.map(function (p) { return p.sum; }); S.ps.forEach(function (p, i) { for (var k in p.st) M.st[i][k] = k === 'best' ? Math.max(M.st[i][k], p.st[k]) : M.st[i][k] + p.st[k]; }); if (M.at + 1 >= M.plan.length) { M.ph = 'end'; M.t = 0; M.aw = awards(M); } else { M.ph = 'marks'; M.t = MARKS; } M.ev.push({ k: M.ph }); }
+    } else if (M.ph === 'marks') { if (M.t <= 0) { M.at++; M.ph = 'intro'; M.t = INTRO; M.ev.push({ k: 'intro' }); } }
+  }
+  function keep(M, pic) { pic.r = M.at; pic.s = M.S.shot; pic.half = M.S.half; pic.tw = M.S.tw; pic.shots = M.S.shots; if (!M.pics.some(function (p) { return p.r === pic.r && p.s === pic.s; })) M.pics.push(pic); return pic; }
+  function add(M, q) { M.seats.push({ uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }); M.sums.push(0); M.st.push(tally()); }         // only on a card, never in the middle of a round
+  function ranks(M) { var s = M.S && M.ph === 'play' ? M.S.ps.map(function (p) { return p.sum; }) : M.sums; return s.map(function (v, i) { return { i: i, sum: v, rank: 1 + s.filter(function (o) { return o > v; }).length }; }).sort(function (a, b) { return a.rank - b.rank || a.i - b.i; }); }
+
+  // ------------------------------------------------------------------ prizes. Everybody gets at most one, and as many people as possible get something
+  var AW = { photo: 'Most Photogenic', mat: 'Human Doormat', menace: 'Total Menace', shy: 'Camera Shy', flyer: 'Frequent Flyer', star: 'Star Hog', wall: 'Best Wall', hopper: 'Never Stood Still', calm: 'Perfectly Behaved' };
+  function awards(M) {
+    var n = M.seats.length, v = {}, k; for (k in AW) v[k] = M.seats.map(function () { return 0; });
+    M.pics.forEach(function (p) { p.rows.forEach(function (r, i) { if (i >= n) return; if (p.kind !== 'hide') { v.photo[i] += r.see * r.smile; if (r.see < 0.1) v.shy[i]++; } if (r.star && p.kind === 'class') v.star[i]++; if (r.by >= 0 && r.by < n && r.see < 0.5) v.wall[r.by]++; }); });
+    M.st.forEach(function (s, i) { v.mat[i] = s.flats * 1.6 + s.falls; v.menace[i] = s.got; v.flyer[i] = s.off * 1.5; v.hopper[i] = s.hops * 0.35; v.calm[i] = Math.max(0, 6 - s.hops - s.falls); });
+    var all = []; for (k in v) { var top = Math.max.apply(null, v[k]), mean = v[k].reduce(function (a, b) { return a + b; }, 0) / n; if (top < (k === 'photo' ? 0.5 : 2)) continue; v[k].forEach(function (x, i) { if (x === top) all.push({ k: k, i: i, v: (top - mean) / (mean + 1) + (k === 'photo' ? 0.4 : 0) }); }); }
+    all.sort(function (a, b) { return b.v - a.v; }); var who = {}, what = {}, out = []; all.forEach(function (q) { if (!who[q.i] && !what[q.k]) { who[q.i] = what[q.k] = 1; out.push([q.k, q.i]); } }); return out;
+  }
+
+  // ------------------------------------------------------------------ as text
+  function packShow(M) { return JSON.stringify({ i: M.id, s: M.seed, a: M.at, p: PHASES.indexOf(M.ph), t: Math.round(M.t * 10), l: M.plan.map(function (p) { return [SQ.NAMES.indexOf(p.kind), SQ.TWISTS.indexOf(p.tw), p.dbl ? 1 : 0, p.shots || 0]; }), q: M.seats.map(function (s) { return [s.uid, s.name, s.look, s.bot ? 1 : 0]; }), m: M.sums, k: Math.round(M.skill * 100), w: M.aw || 0, y: M.st.map(function (s) { return [s.hops, s.flats, s.got, s.falls, s.off].join('.'); }) }); }
+  function unpackShow(txt, name) {
+    var o; try { o = JSON.parse(txt); } catch (e) { return null; } if (!o || !Array.isArray(o.l) || !Array.isArray(o.q) || !Array.isArray(o.m) || o.q.length < 2 || o.q.length > 8 || !o.l.length || o.l.length > 9 || !PHASES[o.p]) return null;
+    var M = { id: +o.i || 0, seed: o.s >>> 0, at: Math.max(0, Math.min(o.l.length - 1, o.a | 0)), ph: PHASES[o.p], t: (+o.t || 0) / 10, skill: Math.max(0, Math.min(1, (+o.k || 0) / 100)), S: null, pics: [], ev: [], aw: null };
+    M.plan = o.l.map(function (l) { return { kind: SQ.NAMES[l && l[0]] || 'class', tw: SQ.TWISTS[l && l[1]] || '', dbl: !!(l && l[2]), shots: Math.max(0, Math.min(12, l && l[3] | 0)) || undefined }; });
+    M.seats = o.q.map(function (s) { s = Array.isArray(s) ? s : []; return { uid: String(s[0] || '').slice(0, 40), name: (name ? name(s[1]) : String(s[1] || '')).slice(0, 14) || 'Guest', look: Math.abs(s[2] | 0) % 8, bot: !!s[3] }; });
+    M.sums = M.seats.map(function (s, i) { return o.m[i] | 0; }); M.st = M.seats.map(function (s, i) { var v = String((o.y || [])[i] || '').split('.').map(Number), t = tally(); t.hops = v[0] | 0; t.flats = v[1] | 0; t.got = v[2] | 0; t.falls = v[3] | 0; t.off = v[4] | 0; return t; });
+    if (Array.isArray(o.w)) M.aw = o.w.filter(function (a) { return Array.isArray(a) && AW[a[0]] && a[1] >= 0 && a[1] < M.seats.length; }).map(function (a) { return [a[0], a[1] | 0]; }); return M;
+  }
+  function n36(v) { return Math.round(v).toString(36); }
+  function f36(s) { var v = parseInt(s, 36); return isFinite(v) ? v : 0; }
+  function packPic(p) {
+    var f = p.frame, s = p.star || { x: 0, z: -1 };
+    return [[SQ.NAMES.indexOf(p.kind), p.r, p.s, p.shots, SQ.ORDERS.indexOf(p.order), p.hold, f.x * 100, f.y * 100, f.w * 100, f.h * 100, s.x * 100, s.z * 100, SQ.TWISTS.indexOf(p.tw), p.half * 100].map(n36).join(','),
+      p.at.map(function (q, i) { var r = p.rows[i]; return [q.x * 100, q.y * 100, q.z * 100, q.flat * 100, q.down * 100, q.side, q.off ? 1 : 0, q.smile * 50, q.held * 20, q.ouch * 50, q.air ? 1 : 0, q.vx * 10, r.see * 100, r.out * 100, r.by, r.star ? 1 : 0, r.pts].map(n36).join(','); }).join(';'),
+      p.props.map(function (b) { return [b.x * 100, b.z * 100, b.k, b.down].map(n36).join(','); }).join(';')].join('|');
+  }
+  function unpackPic(txt) {
+    var a = String(txt || '').split('|'); if (a.length !== 3) return null; var h = a[0].split(',').map(f36), l = a[1].split(';'); if (h.length !== 14 || l.length < 2 || l.length > 8 || !SQ.NAMES[h[0]]) return null;
+    function lim(v) { return SQ.clamp(v, -900, 900) / 100; }
+    var p = { kind: SQ.NAMES[h[0]], r: h[1], s: h[2], shots: h[3], order: SQ.ORDERS[h[4]] || '', hold: h[5], frame: { x: lim(h[6]), y: lim(h[7]), w: SQ.clamp(h[8] / 100, 0.5, 9), h: SQ.clamp(h[9] / 100, 0.5, 9) }, star: h[11] < 0 ? null : { x: lim(h[10]), z: lim(h[11]) }, tw: SQ.TWISTS[h[12]] || '', half: SQ.clamp(h[13] / 100, 1, 4), at: [], rows: [], props: [] };
+    l.forEach(function (q) { var v = q.split(',').map(f36); p.at.push({ x: lim(v[0]), y: lim(v[1]), z: lim(v[2]), flat: v[3] / 100, down: v[4] / 100, side: v[5] < 0 ? -1 : 1, off: v[6] ? 1 : 0, smile: SQ.clamp(v[7] / 50, 0, 1), held: v[8] / 20, ouch: v[9] / 50, air: !!v[10], vx: v[11] / 10, face: 1 }); p.rows.push({ see: SQ.clamp(v[12] / 100, 0, 1), out: v[13] / 100, by: v[14] | 0, smile: SQ.clamp(v[7] / 50, 0, 1), star: !!v[15], pts: v[16] | 0 }); });
+    if (a[2]) a[2].split(';').slice(0, 6).forEach(function (q) { var v = q.split(',').map(f36); p.props.push({ x: lim(v[0]), z: lim(v[1]), k: SQ.clamp(v[2], 0, 2), down: v[3] }); }); return p;
+  }
+
+  // ------------------------------------------------------------------ on your own: twelve jobs, three ticks each. need: half (finish in the top half), win, and one of its own
+  // want(M): how far you are, of `of`
+  function pics(M, f) { return M.pics.filter(function (p) { return f(p.rows[0], p.at[0], p); }).length; }
+  var JOBS = [
+    { n: 'School photo', by: 'Year 4, back row', kind: 'class', seats: 4, skill: 0.1, own: 'Be seen in 5 of 6 photos', of: 5, want: function (M) { return pics(M, function (r) { return r.see > 0.5; }); } },
+    { n: 'The usual suspects', by: 'Somebody ate the cake', kind: 'hide', seats: 5, skill: 0.15, own: 'Vanish completely once', of: 1, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'Obedience class', by: 'It is meant to be for dogs', kind: 'orders', seats: 5, skill: 0.2, own: 'Obey 6 of 7 orders', of: 6, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'Holiday snaps', by: 'One phone, no manners', kind: 'selfie', seats: 4, skill: 0.25, own: 'Hold the phone for 3 photos', of: 3, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'The big family do', by: 'Eight of you, one sofa', kind: 'class', seats: 8, skill: 0.35, own: 'Get 2 star shots', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'Ice rink opening', by: 'The mayor has already fallen over', kind: 'class', tw: 'ice', seats: 5, skill: 0.4, own: 'Never fall off the stage', of: 1, want: function (M) { return M.ph === 'end' && !M.st[0].off ? 1 : 0; } },
+    { n: 'Witness line-up', by: 'It was definitely one of you', kind: 'hide', seats: 7, skill: 0.5, own: 'Knock over 4 cutouts', of: 4, want: function (M) { return M.boards | 0; } },
+    { n: 'First school on the Moon', by: 'No gravity, no parking', kind: 'class', tw: 'moon', seats: 6, skill: 0.5, own: 'Squash 2 people', of: 2, want: function (M) { return M.stomps | 0; } },
+    { n: 'Drill practice', by: 'The sergeant takes his own photos', kind: 'orders', seats: 8, skill: 0.6, own: 'Obey every single order', of: 7, want: function (M) { return pics(M, function (r) { return r.star; }); } },
+    { n: 'The influencer convention', by: 'Everyone wants the phone', kind: 'selfie', seats: 8, skill: 0.65, own: 'Knock into 8 people', of: 8, want: function (M) { return M.bonks | 0; } },
+    { n: 'Skating suspects', by: 'They slid that way', kind: 'hide', tw: 'ice', seats: 6, skill: 0.75, own: 'Stay mostly hidden in 3 photos', of: 3, want: function (M) { return pics(M, function (r, p) { return !p.off && r.see < 0.5; }); } },
+    { n: 'The cover shoot', by: 'Only one face fits', kind: 'class', seats: 8, skill: 0.95, own: 'Score 90 or more in one photo', of: 1, want: function (M) { return pics(M, function (r) { return r.pts >= 90; }) ? 1 : 0; } }
+  ];
+  function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
+
+  G.SQShow = { ABOUT: ABOUT, TW: TW, AW: AW, JOBS: JOBS, INTRO: INTRO, title: title, plan: plan, make: make, step: step, keep: keep, add: add, ranks: ranks, awards: awards, ticks: ticks, packShow: packShow, unpackShow: unpackShow, packPic: packPic, unpackPic: unpackPic };
+  if (typeof module === 'object' && module.exports) module.exports = G.SQShow;
+})(typeof window === 'object' ? window : globalThis);

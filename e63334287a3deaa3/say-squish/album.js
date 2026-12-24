@@ -1,0 +1,38 @@
+/*
+ * Say Squish!: the album (window.SQAlbum). show(M, me) fills the last page: the podium, the prizes and every photo with its words. poster(M) paints it all on
+ * one tall picture to save or send.
+ */
+(function (G) {
+  'use strict';
+  var D = G.SQDraw, Sh = G.SQShow, C = D.C, $ = function (id) { return document.getElementById(id); }, live = null;
+  function el(t, cls, txt) { var e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function head(look, mood) { var c = document.createElement('canvas'); c.width = 132; c.height = 114; D.portrait(c.getContext('2d'), look, 66, 158, 104, mood || { smile: 0.8 }); return c; }
+  function board(M, me, now) { return Sh.ranks(M).map(function (r, n) { var s = M.seats[r.i], li = el('li', r.i === me ? 'me' : ''); li.append(el('b', '', r.rank), head(s.look, r.rank === 1 ? { smile: 1 } : r.rank === M.seats.length ? { smile: 0, ouch: 0.4 } : { smile: 0.4 }), el('span', '', s.name), el('b', '', r.sum)); if (now) li.style.animationDelay = (M.seats.length - n) * 0.12 + 's'; return li; }); }
+  function winners(M) { return Sh.ranks(M).map(function (r) { return { i: r.i, look: M.seats[r.i].look }; }); }
+  function looks(M) { return M.seats.map(function (s) { return s.look; }); }
+  function show(M, me) {
+    $('endL').replaceChildren.apply($('endL'), board(M, me)); $('prizes').replaceChildren.apply($('prizes'), (M.aw || []).map(function (a) { var e = el('div'); e.append(el('b', '', Sh.AW[a[0]]), document.createTextNode(M.seats[a[1]].name)); return e; }));
+    // the photos are painted one by one, so the page is there at once
+    var box = $('album'), l = M.pics.slice(), id = {}; box.textContent = ''; live = id; (function next() { if (live !== id || !l.length) return; var p = l.shift(), f = el('figure'); f.append(p.canvas || (p.canvas = D.photo(p, looks(M), 640)), el('figcaption', '', p.text || '')); box.append(f); setTimeout(next, 30); })();
+  }
+  function draw(M, t, still) { var c = $('podium'), w = Math.round((c.clientWidth || 360) * Math.min(2, devicePixelRatio || 1)), h = Math.round(w / 1.24); if (c.width !== w) { c.width = w; c.height = h; } D.podium(c.getContext('2d'), w, h, winners(M), t, still); }
+  function wrap(c, t, w) { var o = [''], i; t.split(' ').forEach(function (s) { i = o.length - 1; if (o[i] && c.measureText(o[i] + ' ' + s).width > w) o.push(s); else o[i] = o[i] ? o[i] + ' ' + s : s; }); return o; }
+  // the four photos with the most going on, in the order they were taken
+  function best(M) { return M.pics.slice().sort(function (a, b) { return (b.fun || 0) - (a.fun || 0); }).slice(0, 4).sort(function (a, b) { return a.r - b.r || a.s - b.s; }); }
+  function poster(M) {
+    var c = document.createElement('canvas'), g = c.getContext('2d'), W = 1080, H = 1920, r = Sh.ranks(M), y; c.width = W; c.height = H; g.fillStyle = C.star; g.fillRect(0, 0, W, H); g.fillStyle = 'rgba(255,255,255,.22)'; for (y = -H; y < W; y += 96) { g.beginPath(); g.moveTo(y, 0); g.lineTo(y + 40, 0); g.lineTo(y + 40 + H * 0.5, H); g.lineTo(y + H * 0.5, H); g.fill(); }
+    g.textAlign = 'center'; g.lineJoin = 'round'; g.font = '400 118px "Titan One",sans-serif'; g.strokeStyle = C.ink; g.lineWidth = 26; g.strokeText('Say Squish!', W / 2, 138); g.fillStyle = C.paper; g.fillText('Say Squish!', W / 2, 138);
+    function card(x, y, w, h, a, f) { g.save(); g.translate(x + w / 2, y + h / 2); g.rotate(a); g.shadowColor = 'rgba(43,33,64,.4)'; g.shadowBlur = 22; g.shadowOffsetY = 9; g.fillStyle = '#fffdf7'; g.fillRect(-w / 2, -h / 2, w, h); g.shadowColor = 'transparent'; f(w, h); g.restore(); }
+    var pod = document.createElement('canvas'); pod.width = 940; pod.height = 700; D.podium(pod.getContext('2d'), 940, 700, winners(M), 0.4, true);
+    card(50, 186, 980, 850, -0.012, function (w, h) { g.drawImage(pod, -w / 2 + 20, -h / 2 + 20); g.fillStyle = C.ink; g.font = '400 58px "Titan One",sans-serif'; g.fillText((M.seats[r[0].i].name + (r[1] && r[1].rank === 1 ? ' and ' + M.seats[r[1].i].name + ' win!' : ' wins!')).slice(0, 34), 0, h / 2 - 68, w - 60); g.font = '400 34px "Patrick Hand",sans-serif'; g.fillText(r.slice(0, 4).map(function (q) { return M.seats[q.i].name + ' ' + q.sum; }).join('     '), 0, h / 2 - 22, w - 50); });
+    best(M).forEach(function (p, i) { var w = 488, h = 410, x = 40 + (i % 2) * 512, yy = 1066 + Math.floor(i / 2) * 428; card(x, yy, w, h, (i % 2 ? 1 : -1) * 0.018, function () { var q = D.photo(p, looks(M), 460), th = 282, k = Math.max(460 / q.width, th / q.height), sw = 460 / k, sh = th / k; g.drawImage(q, (q.width - sw) / 2, Math.min((q.height - sh) * 0.35, q.height - sh), sw, sh, -230, -h / 2 + 14, 460, th); g.fillStyle = C.ink; g.font = '400 33px "Patrick Hand",sans-serif'; wrap(g, p.text || '', 440).slice(0, 3).forEach(function (l, n, a) { g.fillText(l, 0, -h / 2 + th + 14 + (a.length === 1 ? 62 : a.length === 2 ? 42 : 34) + n * 34); }); }); });
+    return c;
+  }
+  function save(M, done) {
+    poster(M).toBlob(function (b) {
+      if (!b) return done('That did not work.'); var f = null; try { f = new File([b], 'say-squish.jpg', { type: 'image/jpeg' }); } catch (e) {} if (f && navigator.canShare && navigator.canShare({ files: [f] }) && matchMedia('(pointer:coarse)').matches) navigator.share({ files: [f] }).then(function () { done(''); }, function () { done(''); });
+      else { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'say-squish.jpg'; document.body.append(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 9000); done('Saved'); }
+    }, 'image/jpeg', 0.9);
+  }
+  G.SQAlbum = { show: show, draw: draw, board: board, poster: poster, save: save, head: head, stop: function () { live = null; } };
+})(window);

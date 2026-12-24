@@ -40,16 +40,40 @@ window.SQ_PREVIEW = true;
 </div>
 <div id="flash"></div>
 <div id="card" hidden><div class="snap"><div class="pic" id="pic"></div><p id="cap"></p></div></div>
-<main id="menu" class="page">
+<button id="menuBtn" class="round" type="button" aria-label="Menu" hidden><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+
+<main id="menu" class="page low" hidden>
+  <div class="logo"><h1><span>Say</span> <em>Squish!</em></h1></div>
   <div class="sheet">
-    <h1><span>Say</span> <em>Squish!</em></h1>
-    <p class="lead">It's photo day. Shove your way into the picture, then hold still and smile.</p>
-    <button class="go" id="solo" type="button">Play</button>
+    <div class="who"><button class="arrow" id="lookL" type="button" aria-label="Previous look"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><canvas id="face" width="200" height="200" aria-hidden="true"></canvas><button class="arrow" id="lookR" type="button" aria-label="Next look"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><label class="nm"><span>Your name</span><input id="name" maxlength="12" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label></div>
+    <button class="go" id="goFriends" type="button">Play with friends</button>
+    <div class="two"><button class="alt" id="goSolo" type="button">On your own</button><button class="alt" id="goCode" type="button">I have a code</button></div>
+    <form id="codeRow" class="row" hidden><input id="code" placeholder="mop-123" maxlength="80" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-label="Room code"><button class="alt" type="submit">Join</button></form>
+    <p class="msg" id="msg" role="status"></p>
   </div>
 </main>
-<main id="end" class="page" hidden><div class="sheet"><h2 id="endT"></h2><div id="endL"></div><button class="go" id="again" type="button">Again</button></div></main>
+
+<main id="lobby" class="page low" hidden><div class="sheet">
+  <div class="inv"><canvas id="qr" aria-label="QR code for this room"></canvas><div><small>Friends scan this, or type</small><strong id="lobCode"></strong><button class="alt" id="share" type="button">Send the link</button></div></div>
+  <div id="set"><div class="opt"><span>Rounds</span><div class="seg" id="optR"></div></div><div class="opt"><span>Fill up with bots to</span><div class="seg" id="optF"></div></div></div>
+  <button class="go" id="start" type="button">Start</button><p class="msg" id="lobMsg" role="status"></p>
+</div></main>
+
+<main id="solo" class="page" hidden><div class="sheet"><div class="head"><button class="arrow" id="soloBack" type="button" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>On your own</h2><span id="tot"></span></div>
+  <button class="go" id="quick" type="button">Quick show, 3 rounds</button><p class="lead small">Or take the photographer's jobs. Each has three ticks to win.</p><ol id="jobs"></ol></div></main>
+
+<main id="intro" class="page" hidden><div class="sheet"><p class="kick" id="inK"></p><h2 id="inT"></h2><p class="lead" id="inGo"></p><div class="ex"><figure><div id="exY"></div><figcaption class="yes">Yes</figcaption></figure><figure><div id="exN"></div><figcaption class="no">No</figcaption></figure></div><p class="tip" id="inTip"></p><ul class="aims" id="inAims" hidden></ul><button class="go" id="ready" type="button">Ready</button></div></main>
+
+<main id="marks" class="page" hidden><div class="sheet"><h2 id="mkT">So far</h2><ol id="mkL"></ol></div></main>
+
+<main id="end" class="page" hidden><div class="sheet wide"><h2 id="endT"></h2><canvas id="podium"></canvas><ul class="aims" id="endAims" hidden></ul><ol id="endL"></ol><div id="prizes"></div>
+  <button class="go" id="again" type="button">Again</button><div class="two"><button class="alt" id="save" type="button">Save the album</button><button class="alt" id="endMenu" type="button">Menu</button></div>
+  <h3>The album</h3><div id="album"></div></div></main>
+
+<main id="pause" class="page" hidden><div class="sheet"><h2 id="pzT">Paused</h2><button class="go" id="resume" type="button">Carry on</button><button class="alt" id="mute" type="button"></button><p class="lead small" id="keys">Drag anywhere to move. HOP jumps: from close you knock people over, from further away you land on their head. Hold still and you smile.</p><button class="alt" id="leave" type="button">Leave</button></div></main>
+<main id="bye" class="page" hidden><div class="sheet"><h2>Thanks for coming!</h2><p class="lead" id="byeT">You've left the room.</p><button class="go" id="rejoin" type="button">Go back in</button></div></main>
 <script>
-if (!window.SQ_LOCKED) ['core.js', 'words.js', 'draw.js', 'game.js'].forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
+if (!window.SQ_LOCKED) ['../netsmooth.js', 'core.js', 'show.js', 'words.js', 'draw.js', 'sound.js', 'qr.js', 'album.js', 'net.js', 'game.js'].forEach(function (s) { document.write('<script src="' + s + '"><\/script>'); });
 </script>
 </body>
 </html>
