@@ -5,8 +5,8 @@
  */
 (function () {
   'use strict';
-  // the City's list has two houses as 23 Canal Street: the red one is 29 (its sign says so); a curtain of mirror glass hangs before 59 East Broadway (lowereastnew.js)
-  RP.LowerEast.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '23 Canal' && r[1] < 1960) r[0] = '29 Canal'; }); }); RP.LowerEast.OUT['59 East Broadway'] = 1;
+  // the City's list has two houses as 23 Canal Street: the red one is 29 (its sign says so), and 51 Division Street as a second 64 East Broadway; a curtain of mirror glass hangs before 59 East Broadway (lowereastnew.js)
+  RP.LowerEast.ROWS.forEach(function (G) { G.forEach(function (r) { if (r[0] === '23 Canal' && r[1] < 1960) r[0] = '29 Canal'; if (r[0] === '64 East Broadway' && r[1] < 1660) r[0] = '51 Division'; }); }); RP.LowerEast.OUT['59 East Broadway'] = 1;
   var E = RP.LowerEast, F = E.FIX;
   [
     // Bayard Street, north side from the Bowery, and south
@@ -25,7 +25,7 @@
     // Canal Street beside the old cinema
     ['33 Canal', 'phil', 'cap', 'ped', 'e', 'brown', { tin: 'green', es: 'green' }], ['35 Canal', 'red', 'flat', 'gone', '', 'brown'], ['37 Canal', 'brown', 'flat', 'gone', 'e', 'brown', { es: 'red' }], ['29 Canal', 'phil', 'cap', 'ped', 'e', 'brown', { tin: 'black', es: 'black', st: 5 }], ['23 Canal', 'tan', 'cap', 'gone', '', 'brown'],
     // East Broadway: the south side by Straus Square, the south side before the bridge, the north side from Catherine Street
-    ['165 East Broadway', 'buff', 'flat', 'peak', '', 'stone'], ['167 East Broadway', 'phil', 'flat', 'ped', 'e', 'red', { tin: 'red', es: 'black' }], ['169 East Broadway', 'barn', 'cap', 'brac', 'e', 'brown', { tin: 'black', es: 'black' }], ['171 East Broadway', 'grey', 'seg', 'gone', '', 'stone'],
+    ['165 East Broadway', 'buff', 'flat', 'peak', '', 'stone'], ['167 East Broadway', 'phil', 'flat', 'ped', 'e', 'red', { tin: 'red', es: 'black' }], ['169 East Broadway', 'barn', 'cap', 'brac', 'e', 'brown', { tin: 'black', es: 'black' }], ['171 East Broadway', 'cream', 'seg', 'gone', '', 'stone'],
     ['57 East Broadway', 'barn', 'flat', 'simp', '', 'red', { tin: 'red', n: 3, t: 'pre' }], ['53 East Broadway', 'greybrick', 'flat', 'arch', 'e', 'stone', { es: 'green', n: 3, t: 'pre' }], ['51 East Broadway', 'barn', 'flat', 'brac', 'e', 'green', { tin: 'green' }], ['49 East Broadway', 'white', 'flat', 'ped', '', 'stone', { tin: 'white' }],
     ['47 East Broadway', 'brown', 'cap', 'brac', '', 'green', { tin: 'green', n: 3, t: 'pre' }], ['45 East Broadway', 'grey', 'flat', 'brac', '', 'stone', { tin: 'grey', side: 'le_philP' }], ['43 East Broadway', 'grey', 'cap', 'brac', 'e', 'green', { tin: 'green' }],
     ['22 East Broadway', 'barn', 'cap', 'simp', 'e', 'brown', { tin: 'brown', es: 'red', n: 3, t: 'pre' }], ['24 East Broadway', 'red', 'cap', 'brac', 'e', 'green', { tin: 'green', es: 'green' }], ['26 East Broadway', 'greybrick', 'seg', 'brac', 'b', 'stone', { tin: 'grey' }], ['30 East Broadway', 'white', 'flat', 'ped', 'e', 'stone', { tin: 'white', es: 'cream', n: 3 }],
@@ -35,6 +35,11 @@
     ['86 Rivington', 'phil', 'round', 'brac', 'qe', 'brown', { tin: 'black', es: 'black' }], ['78 Rivington', 'buff', 'hood', 'dent', 'e', 'cream', { tin: 'cream', es: 'black' }], ['52 Rivington', 'phil', 'seg', 'gone', '', 'red'], ['46 Rivington', 'pink', 'flat', 'gone', 'e', 'none', { es: 'black' }],
     ['56 Ludlow', 'orange', 'ped', 'brac', 'be', 'cream', { tin: 'red', es: 'black' }], ['106 Ridge', 'red', 'jack', 'gone', 'qe', 'cream', { es: 'black' }],
     ['148 Orchard', 'orange', 'cap', 'brac', 'e', 'black', { tin: 'black', es: 'black' }], ['150 Orchard', 'orange', 'cap', 'arch', 'e', 'black', { tin: 'black', es: 'black' }],
+    // Division Street, south side, from the bridge and from its east end; Rutgers and Madison Street; Delancey Street east of Clinton
+    ['57 Division', 'brown', 'none', 'gone', '', 'brown'], ['53 Division', 'red', 'none', 'gone', '', 'red'], ['51 Division', 'barn', 'cap', 'simp', '', 'red', { tin: 'red' }], ['49 Division', 'white', 'round', 'dent', '', 'stone', { tin: 'white' }], ['47 Division', 'white', 'flat', 'simp', '', 'stone', { tin: 'white' }],
+    ['45 Division', 'dark', 'flat', 'simp', 'e', 'brown', { tin: 'black', es: 'black' }], ['41 Division', 'grey', 'flat', 'brac', 'e', 'stone', { tin: 'grey', es: 'black' }], ['39 Division', 'pink', 'flat', 'simp', 'e', 'brown', { tin: 'cream', es: 'sky' }], ['31 Division', 'phil', 'round', 'gone', '', 'cream', { side: 'le_tanP' }], ['25 Division', 'tan', 'flat', 'ped', '', 'cream', { tin: 'red' }],
+    ['20 East Broadway', 'barn', 'none', 'gone', '', 'red'], ['29 Rutgers', 'phil', 'hood', 'brac', 'qe', 'cream', { tin: 'grey', es: 'black' }], ['27 Rutgers', 'orange', 'flat', 'ped', 'e', 'brown', { tin: 'green', es: 'black' }], ['27 Madison', 'white', 'flat', 'brac', 'e', 'stone', { tin: 'grey', es: 'cream' }],
+    ['166 Delancey', 'dark', 'flat', 'gone', '', 'stone'], ['170 Delancey', 'orange', 'cap', 'ped', 'e', 'cream', { tin: 'red', es: 'black' }], ['172 Delancey', 'phil', 'cap', 'ped', 'e', 'cream', { tin: 'red', es: 'black' }],
     // Tenth Avenue at 18th Street
     ['136 10 Av', 'phil', 'flat', 'simp', 'e', 'stone', { tin: 'black', es: 'black' }],
     // Grand Street

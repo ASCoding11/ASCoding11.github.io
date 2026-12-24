@@ -288,6 +288,10 @@
       city/landmarks/lowereasteighteenth
       city/landmarks/lowereastseward
       city/landmarks/lowereastorchard
+      city/landmarks/lowereastdivision
+      city/landmarks/lowereasthenry
+      city/landmarks/lowereastshul
+      city/landmarks/lowereasttowers
       city/landmarks/lowereastneon
       city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
