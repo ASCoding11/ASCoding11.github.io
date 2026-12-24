@@ -578,7 +578,8 @@ for each job's medal). It is only read from the save, nothing new is kept.
 to do it (an extra goal, or silver or better in a job), the same for everybody that day by the player's own clock.
 Nothing is fetched and nothing is chance: the ten places take turns, each time round with another of their ways. It is
 done when a run of that mission begun that day is finished with the thing done in that same run, however long ago the
-goal itself was earned (`RP.Goals.did`; a checkpoint remembers it as `goals.did`). The card and the results show it with
+goal itself was earned (`RP.Goals.did`; a checkpoint remembers it as `goals.did`, and the day as `day`, so a run that goes
+past midnight still counts for the day it began on). The card and the results show it with
 the days in a row. It gives no look and does not count in the total. `tests/day-check.js`.
 
 The first minutes teach (`tests/first-check.js` plays them as somebody new). In Lemon Light the man at the service
