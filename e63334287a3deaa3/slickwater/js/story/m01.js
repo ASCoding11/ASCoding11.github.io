@@ -4,6 +4,7 @@
   var K = RP.Story, T = RP.Talk, DUST = '#77756f', GREEN = '#1f3d2e';
   var CAR = { x: 2693.7, z: 4605.7, yaw: -2.509 }, GATE = { x: 2664.2, z: 4565.4, yaw: -2.509, r: 8 }, PETE = { x: 2688.5, z: 4604, yaw: 1.23 }, WASH = 'carWash';
   function lady(mm) { var v = K.car(mm, 'duchess', 'duchess', CAR, mm.washed ? GREEN : DUST); v.tough = 0.9; return v; }   // (the first drive of the game: nobody should lose it to a taxi)
+  function bare(on) { var b = typeof document !== 'undefined' && document.body; if (b && b.classList) b.classList.toggle('shot', on); }   // (black, and two voices: no map or speedometer over it)
   function wreck(mm) { var d = mm.cars.duchess; return d && d.dead ? "You wrecked your father's hearse" : mm.left > 40 ? 'You left the Duchess behind' : null; }
   // away from her for long: she's not a bicycle
   function mind(mm, dt) { var d = mm.cars.duchess; if (!d || K.in(d) || K.off(d) < 45) { mm.left = 0; return; } mm.left = (mm.left || 0) + dt; if (mm.left > 6) K.bark('away'); }
@@ -68,13 +69,13 @@
     id: 'borrowed-time', num: 1, title: 'Borrowed Time', kind: 'story', who: 'jonah', giver: 'odell', at: 'pier36', needs: [], pay: 400, reward: function () { return T.flag('blamed') ? 300 : 400; },
     people: ['nell', 'nym22', 'odell'],
     blurb: "It is Walter's funeral, and he wanted one last ride in his own car. His car is in the tow pound.",
-    clear: function (mm) { if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
+    clear: function (mm) { bare(false); if (mm.tin) { RP.R.scene.remove(mm.tin); mm.tin = null; } },
     setup: function (mm) { mm.dirt = 0; mm.touched = false; lady(mm); K.person(mm, 'pete', PETE, 'guard', { calm: false }); },
     steps: [
       { id: 'out', text: 'Get the Duchess out of the pound', sub: { keys: 'Go! The gate is closing: go through it, or through the fence.', pad: 'Right trigger to go. The gate is closing: go through it, or through the fence.', touch: 'Hold Go. The gate is closing: go through it, or through the fence.' }, at: GATE,
         enter: function (mm) {
-          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; K.lock(false); K.bark('gate'); }; mm.go = go;
-          K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
+          K.sit(lady(mm)); K.lock(true); mm.free = false; var go = function () { if (mm.free) return; mm.free = true; mm.t0 = mm.t; bare(false); K.lock(false); K.bark('gate'); }; mm.go = go; bare(true);
+          K.say(mm, 'open', { do: { go: go, show: function () { mm.shown = true; bare(false); RP.emit('scene', 'show'); }, catch: function () { RP.emit('scene', 'engine'); } }, then: go });
         },
         check: function (mm) { if (!mm.free && mm.shown && RP.In && RP.In.move && RP.In.move.y > 0.5) { T.hush(); mm.go(); } return mm.free && (K.to(CAR) > 60 || K.near(GATE, 8)); } },
 
