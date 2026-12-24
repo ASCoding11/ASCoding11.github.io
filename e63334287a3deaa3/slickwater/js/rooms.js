@@ -170,7 +170,7 @@
     return best;
   }
   // what the floor lies within: [nx, nz, d], nx * x + nz * z < d. A room that isn't square to its street has more of them in its def (`plan`)
-  function sides(r) { var lo = r.bbox.min, hi = r.bbox.max, sd = r.side; return [[-1, 0, -lo.x], [1, 0, hi.x], [0, -1, -0.25], [0, 1, hi.z]].concat(sd && sd[2] < 1e5 ? [[sd[0], sd[1], sd[2] - 0.25]] : [], r.def.plan || []); }
+  function sides(r) { var lo = r.bbox.min, hi = r.bbox.max, sd = r.side; return [[-1, 0, -lo.x], [1, 0, hi.x], [0, -1, r.def.mid ? -lo.z : -0.25], [0, 1, hi.z]].concat(sd && sd[2] < 1e5 ? [[sd[0], sd[1], sd[2] - 0.25]] : [], r.def.plan || []); }
   X.inside = function (r, x, z, g) { return sides(r).every(function (q) { return x * q[0] + z * q[1] < q[2] - (g || 0); }); };
   // what else of the city's walls stands inside the room (an air shaft, the back of a neighbour): it starts over the ceiling instead. The same cut as a front's
   function inner(r) {

@@ -142,6 +142,10 @@ class Bake:
     def smooth(B, L, times):   # each chart on its own: a light blur that keeps to samples of like brightness
         for f in B.LF:
             w, h = f.lm
+            if (w < 5) != (h < 5) and getattr(B.R, 'sleek', 0):   # (a long narrow face, such as a rib: blurred along its length, or each sample's luck with the windows shows; R.sleek: how often)
+                s = B.start[id(f)]; A = L[s:s + w * h].reshape(h, w, -1); ax = 0 if w < 5 else 1
+                for _ in range(B.R.sleek): p = np.pad(A, ((1, 1), (0, 0), (0, 0)) if ax == 0 else ((0, 0), (1, 1), (0, 0)), 'edge'); A = (p[:-2] + 2 * p[1:-1] + p[2:]) / 4 if ax == 0 else (p[:, :-2] + 2 * p[:, 1:-1] + p[:, 2:]) / 4
+                L[s:s + w * h] = A.reshape(w * h, -1); continue
             if w < 5 or h < 5: continue
             s = B.start[id(f)]; A = L[s:s + w * h].reshape(h, w, -1); 
             for st in ([1] * times + ([2, 1] if times > 1 and min(w, h) > 12 else [])):

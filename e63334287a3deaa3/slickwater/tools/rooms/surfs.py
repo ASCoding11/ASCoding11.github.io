@@ -50,6 +50,8 @@ def made():   # name: (metres, colour 0..1 sRGB, height -> normal, roughness, me
     rib = np.abs(np.sin(y * np.pi * 14)); M['rollerdoor'] = (1.05, st(.74 + .05 * g - .22 * (rib < .12) - .06 * noise(12, 4, 3, .6, 3, .5)), nrm(rib ** .7 * 14, 1.1), .42 + .2 * g, 0)
     i, e, d = tiles(16, 16, .004, 0, .006); M['pennytile'] = (.6, st(np.where(d < .004, .42 - .1 * g, .84 + .06 * rnd(i, 1) - .05 * g)), nrm(e * 3, 1), np.where(d < .004, .85, .14 + .12 * g), 0)
     M['paper'] = (.5, st(.84 + .03 * f), nrm(f, .3), .85, 0); M['plastic'] = (.6, st(.80 + .02 * g), nrm(f, .2), .34 + .12 * g + .12 * sc, 0); M['laminate2'] = (.8, st(.78 + .05 * noise(13, 3, 150) + .03 * g), nrm(f, .1), .22 + .14 * g + .15 * scratches(14, 200), 0)
+    i, e, d = tiles(6, 6, .007, 0, .005); w = noise(17, 5, 4); v = rnd(i, 6); k = (.80 + .20 * v + .10 * (w - .5) + .06 * (f - .5))[..., None]   # quarry tiles, 20 cm: fired red clay, no two the same, polished by a hundred years of shoes
+    M['quarry'] = (1.2, np.where((d < .0035)[..., None], st(.46 + .08 * f) * [1, .9, .78], np.array([.66, .33, .22]) * k + np.array([.05, .02, 0]) * (rnd(i, 7) - .5)[..., None]), nrm(e * 2.2 + blur(noise(18, 4, 10), 4) * 2, .5) + np.stack([(v - .5) * .035, (rnd(i, 8) - .5) * .035, 0 * g], -1), np.where(d < .0035, .85, .20 + .22 * w + .10 * v), 0)
     M['rug'] = (1.0, st(.55 + .3 * noise(15, 3, 100) + .1 * g), nrm(noise(15, 3, 100), 3), .98, 0); M['corkboard'] = (.6, st(.50 + .35 * noise(16, 4, 40)) * [1, .76, .52], nrm(noise(16, 4, 40), 3), .95, 0)
     return M
 def save(n, col, nr, sz, tab):

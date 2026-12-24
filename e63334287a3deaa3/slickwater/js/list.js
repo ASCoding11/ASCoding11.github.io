@@ -470,6 +470,9 @@
       rooms/monarch
       rooms/concourse
       rooms/museum
+      rooms/library
+      rooms/cathedral
+      rooms/oculus
       es/rooms`,
 
     yards: `

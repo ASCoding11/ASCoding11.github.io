@@ -127,10 +127,12 @@
     o.cams.forEach(function (k) { if (k.dead || !o.power) return; k.k += dt * 0.35; var s = Math.sin(k.k) * 0.75; if (Math.abs(s - k.a) > 0.004) { k.a = s; k.p.turn(s); } });
   }
 
+  X.know = {};   // rooms whose plans the player has read (js/rooms/library.js)
   // ------------------------------------------------------------------ the dial: turn it (left, right), stop where it clicks, three times
   var el = null, g = null, W0 = 300;
   function dial(o) {
     var h = hash(o.r.id + RP.Clock.day), p = RP.G.player; X.on = { o: o, v: 0, s: 0, n: 0, T: [8 + h % 34, 5 + (h >>> 8) % 40, 6 + (h >>> 16) % 38], hold: 0, t: 0, glow: 0, last: 0, was: p.locked, done: 0 }; for (var i = 1; i < 3; i++) if (Math.abs(X.on.T[i] - X.on.T[i - 1]) < 7) X.on.T[i] = (X.on.T[i] + 17) % 50;
+    if (X.know && X.know[o.r.id]) { X.on.n = 1; X.on.v = X.on.T[0]; }   // (you have seen the plans at the library: the first number is done)
     p.locked = true; p.vel && p.vel.set && p.vel.set(0, 0, 0);
     if (!el) { el = document.createElement('div'); el.id = 'robDial'; el.style.cssText = 'position:fixed;left:50%;bottom:max(27vh,112px);transform:translateX(-50%);z-index:20;pointer-events:none;text-align:center;white-space:nowrap;font:600 15px/1.35 system-ui,sans-serif;color:#f6f1e7;text-shadow:0 1px 3px #000'; el.innerHTML = '<canvas width="600" height="600" style="width:min(280px,44vh);height:min(280px,44vh);display:block;margin:0 auto 6px"></canvas><div></div>'; document.body.appendChild(el); g = el.firstChild.getContext('2d'); }
     el.style.display = ''; el.lastChild.textContent = RP.t(RP.touch ? 'Turn it with the stick. Stop where it clicks. Jump: leave' : 'Turn it with A and D. Stop where it clicks. E: leave'); draw();
