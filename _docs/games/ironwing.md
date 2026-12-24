@@ -152,8 +152,10 @@ climbs and up dives (up to 45 and 60 degrees), and let go she is level on the he
 fine in the middle (`TC.curve` in `js/touch.js`: a quarter of the way is a tenth; further out as it was, or a
 turning dive would hardly turn), a small push counts for half with an enemy aircraft close in front (`P.thumb()`),
 and while the thumb is on it the nose is drawn a little to where the guns must point for the enemy aircraft nearest
-to it (`drawn()`, `touch.draw`, by Aim assist and the difficulty). A thumb a little off the straight line still
-turns level. A dive goes the way the thumb points (`bankAsk`): nearly straight up, straight down with the wings
+to it (`drawn()`, `touch.draw`, by Aim assist and the difficulty; 0 turns it off), but not when the thumb pushes away
+from him (`away`): on Recruit a scripted thumb then brings down 24 of 32 fighters in a minute each (none with the
+help off), and goes over from one enemy to the one beside him in 2 s, where the pull used to hold it for 4.6. A thumb
+a little off the straight line still turns level. A dive goes the way the thumb points (`bankAsk`): nearly straight up, straight down with the wings
 level; further to the side she comes round while the nose goes down (`slant`, 3 to 12 degrees a second), banked as
 far as that takes, which in the steepest is a little past upright on her side, and never on her back as the
 instructor's own way down would be. She flattens a dive out by herself over the sea and pulls up before a hillside,
