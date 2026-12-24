@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.7', title: 'Daily Puzzles tell you the whole story', kind: 'fix',
+     items: [
+      'Every puzzle\'s description on the Daily Puzzles page now shows in full instead of trailing off.',
+      'The links at the bottom of the main pages are easier to tap on a phone.']},
     {date: '2026-12-24', version: '2.188.6', title: 'Docket makes sense on a phone now', kind: 'fix',
      link: {text: 'Open Docket', href: '/docket/'}, items: [
       'On a phone or tablet, Docket starts with the Canvas calendar link, the way that works without a bookmarks bar.',

@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Daily Puzzles tell you the whole story": "Los puzles diarios ahora se explican enteros",
+    "Every puzzle's description on the Daily Puzzles page now shows in full instead of trailing off.": "La descripción de cada puzle en la página de puzles diarios ahora se ve completa en vez de quedar cortada.",
+    "The links at the bottom of the main pages are easier to tap on a phone.": "Los enlaces al final de las páginas principales son más fáciles de tocar en un teléfono.",
     "Docket makes sense on a phone now": "Docket ahora se entiende en el teléfono",
     "On a phone or tablet, Docket starts with the Canvas calendar link, the way that works without a bookmarks bar.": "En un teléfono o tableta, Docket empieza con el enlace del calendario de Canvas, la forma que funciona sin barra de marcadores.",
     "All four ways to add work fit on the screen, and the seven weekday buttons stay on one line with your phone sideways.": "Las cuatro formas de agregar tareas caben en la pantalla, y los siete botones de los días quedan en una sola línea con el teléfono en horizontal.",
