@@ -140,6 +140,7 @@
     const S = MO.settings, on = (id, fn) => $(id).addEventListener('click', fn);
     on('b-accept', () => { try { localStorage.setItem('ironveil:terms', '1'); } catch (e) {} show('title'); });
     on('b-deploy', () => deploy(false)); on('b-again', () => deploy(false)); on('b-retry', () => deploy(true));
+    on('b-easy', () => { if (deployT) return; S.diff = $('s-diff').value = 'recruit'; MO.applyDiff(); MO.store(); deploy(true); });
     on('b-cont', () => { if (!deployT) deploy(M.resume()); });
     // a button that would throw play away asks first: one press changes its words, a second within 4 s does it (`when`: only if there is something to lose)
     const sure = (id, ask, when, fn) => { const b = $(id); let t = 0, t0 = 0, was = ''; const off = () => { if (t) { clearTimeout(t); t = 0; b.classList.remove('arm'); b.textContent = was; } };
