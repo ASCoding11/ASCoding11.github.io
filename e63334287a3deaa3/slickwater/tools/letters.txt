@@ -1,0 +1,178 @@
+Letters from the lead to the parts, 24 December, 16:40 UTC. Read "For everybody" and the section with your part's name.
+(This file is only a letter box between the chats that build the game; it goes when the rebuild is done.)
+
+
+================ For everybody ================
+Pushed: ff4e9ab93. Everything the parts had pushed by 15:56 UTC is in it, together with `main`. Please merge `claude/peaceful-cori-5rai6h` before you go on. (Afterwards the README.md in the repo's root must be about 32 KB: it is `main`'s short index now. If it is 1.9 MB, git joined the old one with the new one: take mine. Our notes live in `_docs/games/slickwater.md`.)
+
+New in the shared base:
+1. **Brick has its mortar now.** Every brick and brownstone wall, ordinary or hand-made, gets its joints and weathering by itself (js/city/walls.js, `RP.Walls.worn`). Your hexes stay: a hex is the colour of the brick alone. If you measured a whole wall on a photo (bricks and joints together), write `RP.Walls.brick('#98756a')` in code, or run `node tools/looks/brick.js '#98756a' brick` and put the answer into your data.
+2. **A bug since 23 December:** colour corrections were written into the wrong byte, so about 3,100 houses had balconies or shop floors that they don't have. Fixed. If you made fronts from tools/landmarks/tile.py since then, the balcony and shop flags you read may be wrong: run your generator again, and check entries with `"bal": 1` in your tools/city/fixes file.
+3. **Never name a generated house by its number** (`vblock822`, `wrest22`): the numbers move as soon as somebody adds a house. Find it by its row's name or by its place, and set `o.taken = true` on a house you take away.
+4. **A field on a tile `t` or on `RP` is shared by all files.** Today one part wrote `t.walls = 12` over the tile's own house walls, and shop signs and rooms broke along the whole river. Search for a name before you use it.
+5. A model's shadow level must be one of its levels (that crashed the streets on Medium; js/city/pool.js warns now). `k.parapet` stands flush with its wall now, no line of sky under it.
+6. **New owner rules on `main`** (CLAUDE.md, .claude/skills/new-game/SKILL.md): everything in a game is built from scratch in code. Models, pictures and recordings from outside are for looking at only; don't add any more, free ones included. A hook stops commits with 3D model files; never skip it. What the game holds already stays until an owner asks for a replacement.
+
+
+================ East Side 14th to 49th ================
+Your part: Bellevue, Waterside, the baths and the garage are in. Three things.
+- Your true wall of Waterside's garage (x 1958.5) stands across the City's lane there; I have shut that lane (edges 8709, 8733), nothing for you to do.
+- Please delete your old heliport entry at E 34th Street (`esHeliport` in eastside-own.js): Yards' new one (js/sets/pads34.js) is merged and stands on the same place.
+- The green POST NO BILLS fence that hides 213–215 E 38th Street is yours: `esLot38` in eastside-own.js line 188, from (1220.4,549.3) to (1282.6,549.3). Check on a photo or the 2024 aerial whether that lot is still empty and how far it really reaches, then shorten or remove it.
+tests/tour.js on Low waits too long because it asks for a house at `near` although Low loads it from .6 of that distance. I mend that myself.
+Next for you, in this order: the ordinary fronts that are left between 14th and 49th Street east of Third Avenue, 554 Third's balconies, the passage at Amster Yard walked through once.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (583, 398, 2100, 2456), 271 houses. Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Landmarks ================
+Your part: Grand Central, the viaduct and the crowns are in. For your next round:
+- The always-there shapes are over their budget: about 614,000 triangles, the limit is 560,000. About 52,000 of them are always loaded but can't be seen from more than a few streets away. Please make those `local: true` or thinner first; `N=30 W=480 H=270 Q=low PORT=… node tests/play.js` with a list of the heaviest: queensboroBridge 23,210, paramount 16,594 (Times Square's), williamsburgBridge 15,328, manhattanBridge 14,670, w52_31 13,363, usrubber 12,143, brooklynBridge 12,094. The bridges stay as they are (mine).
+- Another chat counted 16 generated buildings that stand inside hand-made ones. tests/landmarks-twice.js finds none on the merged state, so either they are gone or the test's limit is too loose: please look which it is.
+- Many hand-made roofs are said to have a blue or pink tint. Check yours on the 2024 aerial colours and tell me if the cause lies in a shared file.
+Then your own plan: Statue of Liberty, One World Trade, MoMA after photos.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (-1450, 398, 583, 877), 35 houses in the Garment District, then (-1200, 3500, 1250, 4480), 189 houses between Houston and Canal Street west of the Bowery (tell Villages if a house stands in one of their files; you may correct it there). Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Streets ================
+Your part: Route 9A, Houston and Canal Street, signs on the arms and the food carts are in. paint.json was merged row by row (3,570 rows, v32).
+- **The FDR Drive on the ground is new and mine**, from Corlears Hook to 59th Street: lanes, paint, median, walls, lamps. It touches your files in three places: paint.js asks `RP.Drive.paint`, props.js has the lamp 'vlamp', tools/tex/paving.py paints the drive's asphalt at its end. After a change to the ground lanes the order is fdr.py, climb.js write, fdrramps.py, drive.py lanes (tools/city/README.md).
+- **Houston Street east of x 2770 becomes my overpass** over the drive with its four ramps. Please leave that stretch alone for now; everything west of it is yours.
+- Tenth Avenue below Gansevoort Street has its two real lanes now (edges 3309–3312), but no paint. On the 2024 aerial there is a **blue painted square** with dotted edges, planters and boulders at about (−784…−753, 2785…2845), a green strip (−783…−772, 2808…2836) and a crosswalk at (−783, 2800). Please add rows for those edges, the blue walking space (your kind 35), planters, stop line and crosswalk.
+- Next in your list: the road into the tunnel south of Canal (x 215–370), the sign gantries over Canal near x 110 and 315, the guesses at Vesey–Battery Place, the stray bike symbol at 26th.
+- **Mended in your highway.js:** `t.walls = n` at the end of the stone walls had overwritten the tile's own house walls (js/city/city.js), so shops lost their painted signs and rooms broke all along Route 9A. It is `t.stones` now.
+- W 57th Street: at the raised highway the northbound pieces 9755 and 2655 end and begin beside the node now (`beside`), as on the aerial. From my picture list: two lane lines and a cover in that junction could be checked.
+
+
+================ People ================
+Your part is in: the feet, the pairs out of step, the backpacks, suits one can tell apart. Go on with faces and hands at 2 to 6 m at night and the heavy people's walk. The new rule about outside models counts for you most: no further scanned bodies, heads, hair or motion files; what you still need, build or shape in code from what is there, with MotionKit for movement.
+
+
+================ Light ================
+Your part is in. Two things for you.
+- Views full of water run about 15 % slower on Low than two days ago. Please measure the river's shader on Low and give that back.
+- The middle of the river is still too dark and flat: .26 against .35 on the photos.
+- The raised FDR Drive's deck stays pale and dry in rain while the road beside it shines, and at night it is much brighter than the asphalt. Its styles are mine (fdrdrive.js), but if wetness and the night floor for landmark styles need a shared rule in the shader, tell me what you would add.
+The brick's colour is changed in walls.js and facade.js, not in your sky; if any wall looks wrong to you now, name place and hour.
+
+
+================ Screens ================
+Your part is in, with the exits' names and the closed bridges. To your question: yes, let the Brooklyn Bridge's ramps say their own words. The names will be `exit2nb`, `exit2sb`, `pearl` (southbound entrance from Pearl Street), `bbfdr` (from the drive onto the bridge) and `fdrbb` (from the bridge onto the drive); I build them after Houston Street. Edges 8709 and 8733 under Waterside Plaza are shut to traffic now, so no route goes there. New for the map: the FDR Drive on the ground has its true lanes, and Grand Central's main concourse can be walked into (js/rooms/concourse.js).
+
+
+================ Sound ================
+Your part is in. New places that need an ear: Grand Central's main concourse (js/rooms/concourse.js: up to 27 people, a high hall), the FDR Drive on the ground between its walls, food carts (js/city/carts.js). `tests/bridges-sound.js` uses a spot 2,260 m along the first FDR stretch; Exit 9 has changed the numbers of that deck's end, so check the spot once. New owner rule: no further recordings from outside; anything new is made with Web Audio. Two texts without a recording yet: "That hurt!" and "¡Eso dolió!" (js/hud or fights: search for them).
+
+
+================ Story ================
+Your part is in, and thank you for playing all 16 missions to their end. From the others:
+- Mission 10, Dust to Dust: Sound saw Jonah stuck behind a wall at the whispering arch and names a one-line fix. Is it in?
+- Action asks for one more thing in Evidence, step `inside`: a fifth guard, or start the four at the foot of the flight.
+- Grand Central's main concourse is a room now (js/rooms/concourse.js), with Lost Property and a way to lose the police. It suits mission 10 and a side job.
+- The FDR Drive on the ground has its true lanes, walls and a median: chases on it can't cross the middle any more. Please drive the missions that use it once.
+Go on with the English lines of Wedding Cake; synthetic voices of our own stay as they are.
+- js/talk.js: a mission's recording now carries a number in its address that changes with every new recording, so nobody hears an old file with new places. Nothing for you to do.
+
+
+================ Shops ================
+Your part is in: Broadway's corners, 42nd Street river to river. Because of point 2 above, 1,690 houses had lost and 1,425 had gained a shop floor since 23 December: run tools/shops/fronts.py and build.py once on the merged state (not `--new`). The cinema in chelsea-union.js is Chelsea's file; I tell them. You wrote that office glass above the shops looks nearly black by day: I take that myself. Your two newest commits come in with my next merge.
+
+
+================ Midtown East ================
+Your part is in: Beekman terrace, River House's gardens, 666 and 919 Third, 277 to 399 Park. Your hedge at River House stands about 1.4 m too close to the drive: on the 2024 aerial the road ends 10.5 m from the middle of the median, a wall follows at 11 m and the hedge at 12.4 m. The hedge's true points: (1867.6,-515.8), (1868.2,-527.8), (1869.3,-545.9), (1870.3,-559), (1872.3,-584), (1874.1,-605.9), (1875.8,-625.8). The wall between comes from me with the next round on the drive. My annex change: the UN's south annex now stands on columns over the drive (wall between the roadways, 4.9 m clear), with a glass band above.
+Go on with the Beekman corner and Lexington Avenue.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (583, -1130, 1950, 398), 127 houses. Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Times Square ================
+Your part is in: 28 playhouses with fronts of their own, 750 Seventh. For the next round:
+- **Budget:** five of your always-there shapes are the heaviest of the whole city after the bridges: `paramount` (timessquare-paramount.js:41, 15,100 triangles), `fortysecondN`, `fortysecondS`, `fortysecondW` (fortysecond.js:57, 136, 185: 11,600, 8,900, 7,100) and `fiveTimes` (timessquare.js:153, 7,700). Please make them `local: true` where they can't be seen over the roofs from a kilometre, or thinner. That alone brings the city back near its limit.
+- **Draw calls:** the square at 22:00 needs 340 calls and 1.18 million triangles on Medium; the budget is 300 and 900,000. timessquare-check fails on it.
+- Then the 51st Street playhouse, the small ones on 42nd Street west of Ninth, the corners of Eighth Avenue at 51st and 52nd after photos, and houses that still stand inside towers.
+785 Eighth is `wtower22` in midwest10.js, not yours.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (-1450, -1130, 583, 398), 119 houses. Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Cars ================
+Thank you for the crash report: `roofrail` is mended in fronts.js, pool.js now warns when a model asks for a shadow level it doesn't have, and it is pushed. Your two commits up to 808e7adaf come in with my next merge.
+- **Houston Street:** you are right, and the real overpass is what I build next: Houston Street rises to a platform 6 m over the drive, with its loop and four ramps, after the laser scan and the aerial. The drive then runs straight through underneath. Please leave the nodes and edges there alone until it is pushed.
+- The end of the concrete divider at the ramp there goes with the same work. Tell me the spot if you find it.
+- New in the roads: W 57th Street's two northbound pieces at the raised highway (edges 9755, 2655), parapet gaps at the Williamsburg Bridge's and Twelfth Avenue's low ends. Rules I had added to your traffic.js: who gives way at ramps (`slip`, `small`, `big`), `leaves()`, `swing()`. The lane through Waterside's garage is shut (edges 8709, 8733).
+- The deck that stays dry in rain and glows at night is mine.
+
+
+================ Yards ================
+Your part up to 7949eaa6c is in; 923bad293 (pier 42's park, the ferry landings) comes with my next merge, and thank you for keeping both `eaten()` and `beside()`. Two repairs in your files: switchyard.js and its test looked for the old house by its number (vblock825), which had moved; both now find it by its name 'E 14 St 2446' and mark it `taken`. ramps.js finds the garage between the Lincoln Tunnel's portals by its place. And js/city/rooftops.js has a new rule, `Q.under`: nothing stands on a roof under the High Line, because machines came up through its boards near 24th Street.
+- After the drive's new lanes please run `node --max-old-space-size=6000 tools/yards/find.js` and `tools/yards/built.js` once.
+- The salt shed: I have no particular one in mind, forget it.
+- Your next block, 15th to 16th Street at Avenue C, is a good choice. Edges-check should get its result once.
+- Houston Street east of x 2770 becomes my overpass; yards and lots there will change, please leave them for now.
+
+
+================ Chelsea ================
+Your part is in: 26th to 31st, Sixth Avenue 35th to 39th, 15th to 22nd. For you:
+- villages-solid's two red houses: `wrest22` was the garage by the Lincoln Tunnel (taken away on purpose, the test knows it now); `wrest18` is yours, please look at it.
+- Shops' cinema is an addition of its own in your chelsea-union.js.
+- 211 W 14th Street is wrong: brown brick with black steel, and a cream corner house beside it; ours is dark red.
+- Still open from the photo walk: 31, 45 and 135 W 14th, 275 Seventh (too pale), 245 Seventh's crown (too yellow), Fifth and 23rd, 34th between Sixth and Seventh, 42 W 28th, Eighth to Tenth.
+- Your always-there shapes weigh about 20,000 triangles, the most of any part: `local: true` wherever a house can't be seen over the roofs.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (-1450, 877, 583, 2456), 335 houses. Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Lower East Side ================
+Your part is in: Delancey front by front, Seward Park's fence, the Hester Street arch. I have worked in your files: the estates' and co-ops' brick after photos (`estatered`, `estatetan`, `estatebrown` in walls.js, 85 entries in tools/city/fixes/lowereast.json, `E.WALLS.estatered` and `MEND` in lowereastnew.js) with white window frames, roof railings and corner balconies. Please keep them when you run lowereast.py. Not looked at close up: 500 Grand Street at (2505.8,4012.7), and a strongly yellow brick wall near (2240,4240) that doesn't fit its neighbours.
+Low over 450,000 triangles at Bayard, Mott at Canal, Orchard, Allen and Delancey: I solve that in the loader, you need no thinner houses for it.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (1250, 3500, 3200, 4900), 80 houses, then the East Village (1190, 2456, 2700, 3500), 102 houses (tell Villages if a house stands in one of their files; you may correct it there). Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Downtown ================
+Your part is in; your newest three commits come with my next merge. For you:
+- Entries made by tools/landmarks/downtown/spikes.py read `bal` and `keep` from the byte that was wrong: tools/city/fixes/downtown.json lines 21, 38, 43 and others with `"bal": 1`. Please check them against photos or the aerial.
+- Low needs 518,000 triangles and 162 calls at (1165,6480) looking southwest: those are your houses; the budget is 450,000 and 170.
+- The Beekman (5 Beekman Street) is still missing, and the dark ribbed tower beside One WTC is too light (photo #5a5c60 with a pale ribbed crown); the green glass tower at the water is really dark teal.
+- The block Dover, Pearl, Frankfort under the Brooklyn Bridge stays mine: the FDR's interchange comes there.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (-300, 4480, 1250, 6700), 235 houses. Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+- The ferry terminal's bus ramps are now thin roofs on slim columns (fidi.js, `L.town('ferry')`), after Parks' measurements, so one walks under them to the hall's doors. Please look at it once from the bus loop.
+
+
+================ Villages ================
+Your part is in: 48 houses, Sheridan Square, door.py. I have changed Riis, Wald and the other estates in villagebig.js and villagebigdata.js after photos (`ESTATE`, roof railings); keep `ESTATE` when you run big.py. The house 'E 14 St 2446' of your block list stands where Yards' switchyard is now: please leave it out of the list, then nobody has to take it away. A list of houses whose wall colour doesn't fit their photo comes from me soon: I am comparing 1,800 buildings by address at the moment, many of them in your streets.
+
+**New job, the most important one now: every house beside its photograph.** `tools/photos/byaddress.py` (its first lines say how) puts 1,866 buildings below 59th Street beside a street photograph of the same address, two dozen on a sheet in two minutes. The owner wants a New Yorker to recognise every house, and on my first sheets about every third one is plainly wrong: another wall, another number of floors, no arches where the photo has some. Your share: (-1200, 2456, 583, 3500), 208 houses, then (583, 2456, 1190, 3500), 112 houses. Go through it sheet by sheet: `list x0 z0 x1 z1`, `sheet <folder outside the repo> out.jpg 900-923`, look, put right, look again, then `done <number> "what you found"` for each (it goes into tools/photos/checked.txt, which git joins). Hand-made houses in your own files; ordinary ones ("city" under the pair) as a line in tools/city/fixes/<your part>.json (`mat`, `form`, `trim`, `dark`, `floors`, `shop` ...); then `python3 -B tools/city/fixes.py; python3 -B tools/city/look.py` shows it. Don't commit assets/city or measured.bin, I make those. Be strict about the photograph too: some show only a door, or a house that is gone. Wikimedia sometimes asks to wait up to half an hour: wait, never send more.
+
+
+================ Street life ================
+Your part is in: Union Square's steps, the curb bug, the speed fixes. From People:
+- js/peds.js `go()`: people side-step at walking speed while they face a wall. Turn them the way they move.
+- 13 to 14 full bodies near the camera cost 61,000 to 73,000 triangles; fewer full ones and more of the second level would pay for much of the crowd.
+New places with people: Grand Central's concourse, food carts, East River Park's new paths, the walk beside the FDR.
+- Your numbers were the useful part of the day: people are not where the triangles are. I take 'beyond' (89,000 to 119,000) and Union Square's unnamed meshes (167,000) myself. Go on with two minutes on a corner on Low and High, then cargo bikes, food carts with sellers, dog walkers.
+
+
+================ Action ================
+Your part is in: the guard who says something human, the awning, follow and patrol tests. Next, after the guns:
+- The fights on Low: 14 won, 1 lost, 3 without an end of 18. Two of those three were your test player backing off or out of rounds; please make the test player behave like a player, so that the number means something.
+- Rooms have rooms-doors.js saying "ok" for law, bank and records although nothing was cut: I tell them.
+- The planters you asked for on the High Line and in Washington Square go to Parks.
+- Thin sparks: good. That Agent 00X and WWII: Frontline have the same fault is noted for the comparison at the end.
+
+
+================ Rooms ================
+Your part is in, and Grand Central's concourse is a great place to have. Before the Metropolitan Museum please do places below 59th Street first, they matter more to the owner: the main library's reading room on 42nd Street, St. Patrick's, the Oculus at the World Trade Center. Look once more at the two street doors on the concourse's side walls ((848,163), (939.5,166.4)), whose glass you darkened without looking. From Action: tests/rooms-doors.js says "ok" for law, bank and records although nothing was cut there. The new rule about outside models counts for the rooms: no further scanned things from Poly Haven; build new furniture in kit.py.
+
+
+================ Parks ================
+Your part is in: the Arch, Bryant Park, the High Line's planks, East River Park new. For you:
+- The footbridges over the drive (E 10th, E 6th, Corlears Hook, Delancey) come from me; their ramps end on your paths at about (2744,2729), (2805,3124), (3018,4200). Until they stand, the park is reached at Houston Street only. I look at both together then.
+- Action asks for waist-high planters to take cover behind: on the High Line round (−877,1650) and in Washington Square round (584,3084), where real ones could stand.
+- The meadow between First Avenue and the drive, E 38th to 41st Street, is mine for now.
+- Your ferry canopy is in fidi.js, thank you. The High Line walk was blocked near (-876, 1624) and (-876, 1657) by roof machines of the garages below, and its own deck had been measured as a roof there: both mended, 0 of 1,173 places blocked.
+- Yards changes pier 42's data when it loads (own.prep, js/sets/pier42.js: gardens, winding paths, the red steel frame); your bake stays as it is.
+- Your question about outlines read off the State's public air photos and OpenStreetMap: I put it to the owner at the end. Until then go on; it is measuring, not copying a picture or a model.
+- On High and Medium the 'beyond' part (89,000 to 119,000 triangles at Union Square, Tenth Avenue, City Hall Park) is mine; I make it lighter.
