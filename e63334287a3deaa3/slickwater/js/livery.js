@@ -1,6 +1,6 @@
 /*
  * Whose van is that: the names of firms on the sides of the box trucks and vans, driving and parked. Every firm is made up, the numbers are 555 ones.
- * One picture with all of them (drawn here, once), one draw call: a panel for each side of each truck and a smaller one on its back near enough to see. Which firm it is follows from
+ * One picture with all of them (drawn here, once), one draw call: a panel for each side of each truck and van and a smaller one on its back. Which firm it is follows from
  * the number plate (h.num), so it is the same one when you come back. Some keep the plain sides they have: a third of the vans are just white vans,
  * and one truck in five is a Holloway mover (tools/cars/kinds/heavy.mjs). A van that somebody owns or a mission uses stays plain.
  *   RP.Livery.of(h)   the firm of a car's handle (RP.Cars.add), or -1
@@ -55,6 +55,8 @@
   const AT = { boxtruck: panel(1.2365, 2.15, -1.42, 5.10, 2.16, 0), van: panel(0.984, 1.80, -1.92, 1.96, 0.643, 0.054) };
   // the roll-up door of a truck: the firm's name again, cut out of the side's picture
   const BACK = new T.Matrix4().set(-2.08, 0, 0, 0, 0, 0.72, 0, 2.52, 0, 0, -1, -4.108, 0, 0, 0, 1), NAME = [352 / SIZE, 46 / SIZE, 640 / SIZE, 222 / SIZE];
+  // the back doors of a van, between the handles and the number plate: the name and the trade across both
+  const DOORS = new T.Matrix4().set(-1.04, 0, 0, 0, 0, 0.25, 0, 0.965, 0, 0, -1, -3.112, 0, 0, 0, 1), TITLE = 128 / VH;
   let ink = new Map(); function inkOf(h) { const key = h.hex + h.num; let c = ink.get(key); if (!c) { if (ink.size > 400) ink.clear(); const b = RP.col(h.hex || '#888888'), L = b.r * 0.3 + b.g * 0.6 + b.b * 0.1 > 0.18 ? LIGHT : DARK; ink.set(key, c = RP.col(L[h.num % L.length])); } return c; }
   RP.sys.add('livery', { order: 41.2, clear: function () { if (mesh) mesh.count = 0; }, frame: function () {
     const L = C.haul; if (!L.length) { if (mesh) mesh.count = 0; return; } const cam = RP.R.camera.position; let n = 0; if (X.n++ % 30 === 0) for (const v of RP.Vehicles.list) if (v.h && (v.keep || v.mission || v.mine)) v.h.plain = true;
@@ -63,6 +65,7 @@
       const box = h.kind === 'boxtruck', u = (box ? f % 2 * BW : f % 4 * VW) / SIZE, v = (box ? (f >> 1) * BH : BH * 4 + (f >> 2) * VH) / SIZE, w = (box ? BW : VW) / SIZE, t = (box ? BH : VH) / SIZE;
       for (let s = 0; s < 2; s++) { m4.multiplyMatrices(h.m, AT[h.kind][s]); mesh.setMatrixAt(n, m4); rect.setXYZW(n, u + 0.001, 1 - v - t + 0.001, w - 0.002, t - 0.002); mesh.setColorAt(n, box ? WHITE : inkOf(h)); n++; }
       if (box && n < MOST) { m4.multiplyMatrices(h.m, BACK); mesh.setMatrixAt(n, m4); rect.setXYZW(n, u + NAME[0], 1 - v - NAME[1] - NAME[3], NAME[2], NAME[3]); mesh.setColorAt(n, WHITE); n++; }
+      if (!box) { m4.multiplyMatrices(h.m, DOORS); mesh.setMatrixAt(n, m4); rect.setXYZW(n, u + 0.001, 1 - v - t * TITLE + 0.001, w - 0.002, t * TITLE - 0.002); mesh.setColorAt(n, inkOf(h)); n++; }
     }
     if (mesh) { mesh.count = n; mesh.visible = n > 0; if (n) { mesh.instanceMatrix.needsUpdate = rect.needsUpdate = mesh.instanceColor.needsUpdate = true; } }
   } });
