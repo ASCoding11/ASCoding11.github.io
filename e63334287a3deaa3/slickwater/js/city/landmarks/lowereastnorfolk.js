@@ -90,6 +90,6 @@
 
   // ---- on the roof of 165 Broome Street: solar panels on a frame along its edge, like a pergola
   S('lusP', { kind: 2, bay: 1.05, fh: 50, h: 0, w: 0, mw: 0.07, tex: 'stucco', wall: '#161c24', sp: '#161c24', mu: '#6d7276', rough: 0.7, e: 0 }); S('lusF', { kind: 0, tex: 'stucco', wall: '#8a8f92', rough: 0.5, metal: 0.4 });
-  L.add('leSolar', { local: true, x: 2205, z: 4040, near: 260, high: 50, cut: [], shell: function (k) {
+  L.add('leSolar', { local: true, x: 2205, z: 4040, near: 260, high: 50, cut: [], shell: function (k) { k.at(2184, 4042, 0.12); [-1, 1].forEach(function (a) { k.box(a * 4.1, 0, 0.25, 0.25, 46.3, 49.2, 'lusF', { plain: true }); }); k.at(); }, detail: function (k) {
     [[2184, 4042, 9, 34, 0], [2221, 4024.5, 26, 12, 0]].forEach(function (q) { k.at(q[0], q[1], 0.12); k.box(0, 0, q[2], q[3], 49.2, 49.35, 'lusP', { under: true, top: 'lusP', plain: true }); [-1, 1].forEach(function (a) { [-1, 0, 1].forEach(function (b) { k.box(a * (q[2] / 2 - 0.4), b * (q[3] / 2 - 0.4), 0.25, 0.25, 46.3, 49.2, 'lusF', { plain: true }); }); }); }); k.at(); } });
 })();
