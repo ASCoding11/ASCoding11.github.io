@@ -42,7 +42,7 @@ run({
     // (three goes: the patrols wander, and a person would have a second try as well)
     for (let n = 0; n < 3; n++) { r = await p.evaluate(() => {
       const t = window.__RP__; RP.save.goals = undefined; t.start('villa'); const m = RP.G.mission, G = RP.G.guards, P = RP.G.player, gate = G[4], one = G[2], two = G[3], walk = G[6], snap = (g, n) => { if (Q.until(() => Q.sees(g) || !m.unseen, n) && m.unseen) Q.fire(Q.head(g), () => !g.alive, 4); };
-      Q.go(-144.5, -11.5); Q.go(-146, -13, true); Q.until(() => one.speed > 0.5 && Math.sin(one.moveYaw) < -0.8 && one.pos.x < -158 && one.pos.x > -168, 6000); Q.go(-154, -9, true); snap(gate, 60);   // the service gate's man, while the garden's looks away
+      Q.go(-144.5, -11.5); Q.go(-146, -13, true); Q.until(() => one.speed > 0.5 && Math.sin(one.moveYaw) < -0.8 && one.pos.x < -158 && one.pos.x > -168, 6000); Q.go(-154, -9, true); Q.until(() => !m.unseen || Q.sees(gate) && [one, two].every(g => g.pos.distanceTo(gate.pos) > 17), 6000); snap(gate, 60);   // the service gate's man, in view from here and with nobody near enough to see him go down
       Q.go(-166, -3, true); snap(one, 1500); Q.go(-171, 3, true); Q.go(-172, 9, true); snap(two, 1500); const early = Q.has('villa', 'guests');
       Q.go(-180, 14, true); Q.go(-187, 20, true); Q.until(() => Math.sin(walk.moveYaw) > 0.8 && walk.pos.z > 54 && walk.pos.x < -166 && walk.speed > 0.5, 6000); Q.go(-187, 34, true); Q.go(-187, 46, true); Q.go(-183.6, 56.9, true); t.step(140);   // round the house behind the terrace's patrol
       return { early, got: Q.has('villa', 'guests'), unseen: m.unseen, step: m.step, time: Math.round(RP.G.time), said: Q.said('Goal earned: Stand'), saved: /guests/.test(localStorage.getItem('blacktie:save')) };
