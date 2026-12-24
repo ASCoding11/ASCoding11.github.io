@@ -43,3 +43,280 @@ Real Steel
 Battleship
 Speed Racer
 Last Action Hero
+
+[add]
+Thor
+Thor The Dark World
+Thor Ragnarok
+Captain America The Winter Soldier
+Captain America Civil War
+Avengers Age of Ultron
+Avengers Infinity War
+Guardians of the Galaxy
+Guardians of the Galaxy Vol 2
+Doctor Strange
+Doctor Strange in the Multiverse of Madness
+Spider Man Homecoming
+Spider Man Far From Home
+Spider Man No Way Home
+Spider Man Into the Spider Verse
+Spider Man Across the Spider Verse
+Shang Chi and the Legend of the Ten Rings
+Eternals
+Captain Marvel
+Ant Man
+The Incredible Hulk
+Batman Begins
+The Dark Knight
+The Dark Knight Rises
+Batman v Superman Dawn of Justice
+Justice League
+Wonder Woman 1984
+Shazam
+Black Adam
+Suicide Squad
+Batman Returns
+Batman Forever
+Batman and Robin
+The Batman
+Superman II
+X Men
+X2
+X Men The Last Stand
+X Men First Class
+X Men Days of Future Past
+X Men Apocalypse
+Dark Phoenix
+X Men Origins Wolverine
+The Wolverine
+Star Wars A New Hope
+The Empire Strikes Back
+Return of the Jedi
+The Phantom Menace
+Attack of the Clones
+Revenge of the Sith
+The Force Awakens
+The Last Jedi
+The Rise of Skywalker
+Rogue One
+Solo A Star Wars Story
+Indiana Jones and the Last Crusade
+Indiana Jones and the Kingdom of the Crystal Skull
+Indiana Jones and the Dial of Destiny
+Jurassic Park
+Jurassic Park III
+Jurassic World Fallen Kingdom
+Jurassic World Dominion
+Jurassic World Rebirth
+Mission Impossible Ghost Protocol
+Mission Impossible Rogue Nation
+Mission Impossible Fallout
+Mission Impossible Dead Reckoning
+Mission Impossible The Final Reckoning
+GoldenEye
+Tomorrow Never Dies
+The World Is Not Enough
+Die Another Day
+Casino Royale
+Goldfinger
+Moonraker
+The Spy Who Loved Me
+For Your Eyes Only
+A View to a Kill
+The Living Daylights
+The Man with the Golden Gun
+The Bourne Ultimatum
+The Bourne Legacy
+Jason Bourne
+Transformers Age of Extinction
+Transformers The Last Knight
+Pirates of the Caribbean Dead Man's Chest
+Pirates of the Caribbean At World's End
+Pirates of the Caribbean On Stranger Tides
+Pirates of the Caribbean Dead Men Tell No Tales
+The Hunger Games Catching Fire
+The Hunger Games Mockingjay Part 1
+The Hunger Games Mockingjay Part 2
+The Ballad of Songbirds and Snakes
+Jumanji The Next Level
+Dune Part Two
+Avatar
+Avatar The Way of Water
+Terminator Salvation
+Terminator Genisys
+Live Free or Die Hard
+Rush Hour 3
+Shanghai Knights
+The Mummy Returns
+The Mummy Tomb of the Dragon Emperor
+Men in Black II
+Men in Black 3
+Men in Black International
+Wild Wild West
+Hancock
+Lara Croft Tomb Raider
+Lara Croft Tomb Raider The Cradle of Life
+Mortal Kombat Annihilation
+Kung Fu Panda
+Kung Fu Panda 2
+Kung Fu Panda 3
+Kung Fu Panda 4
+The Incredibles
+Big Hero 6
+How to Train Your Dragon 2
+How to Train Your Dragon The Hidden World
+Teenage Mutant Ninja Turtles II The Secret of the Ooze
+TMNT
+Karate Kid Part II
+Karate Kid Part III
+The Next Karate Kid
+Spy Kids
+Spy Kids 3D Game Over
+Agent Cody Banks
+Sky High
+Zoom
+Fant4stic
+Elektra
+Catwoman
+Spawn
+Mystery Men
+Waterworld
+2012
+Deep Impact
+The Core
+Pacific Rim Uprising
+Cloverfield
+Super 8
+Oblivion
+After Earth
+Minority Report
+Jack Reacher Never Go Back
+National Treasure Book of Secrets
+Romancing the Stone
+The Goonies
+Willow
+Hook
+The Three Musketeers
+The Man in the Iron Mask
+Robin Hood Prince of Thieves
+Ladyhawke
+Krull
+Pompeii
+Percy Jackson and the Olympians The Lightning Thief
+Percy Jackson Sea of Monsters
+Eragon
+The Golden Compass
+The Chronicles of Narnia The Lion the Witch and the Wardrobe
+The Voyage of the Dawn Treader
+The Lord of the Rings The Fellowship of the Ring
+The Two Towers
+The Return of the King
+The Hobbit An Unexpected Journey
+The Hobbit The Desolation of Smaug
+The Hobbit The Battle of the Five Armies
+The Lord of the Rings The War of the Rohirrim
+Police Story
+The Forbidden Kingdom
+Mr and Mrs Smith
+Salt
+The Tourist
+Killers
+Ocean's Eleven
+Ocean's Twelve
+Ocean's Thirteen
+The Italian Job
+Now You See Me
+Now You See Me 2
+Now You See Me Now You Don't
+Johnny English
+Johnny English Reborn
+Johnny English Strikes Again
+Morbius
+Venom
+Venom Let There Be Carnage
+Rebel Moon Part One
+Atlas
+Lift
+The Union
+Back in Action
+F1
+Tron
+Tron Ares
+Condorman
+Jujutsu Kaisen 0
+My Hero Academia Two Heroes
+My Hero Academia Heroes Rising
+My Hero Academia World Heroes Mission
+The Day the Earth Stood Still
+Eagle Eye
+Push
+Jumper
+Next
+Paycheck
+Deja Vu
+The Island
+Thunderbirds
+Stealth
+Behind Enemy Lines
+Flyboys
+Red Tails
+Pearl Harbor
+U-571
+Showtime
+The Medallion
+The Tuxedo
+Around the World in 80 Days
+The Spy Next Door
+Skiptrace
+Snitch
+The Rundown
+Walking Tall
+Journey to the Center of the Earth
+Journey 2 The Mysterious Island
+The Scorpion King 2
+Lightyear
+Raya and the Last Dragon
+Treasure Planet
+Penguins of Madagascar
+Megamind
+Monsters vs Aliens
+Bolt
+Puss in Boots
+Puss in Boots The Last Wish
+The Lego Batman Movie
+The Super Mario Bros Movie
+Ender's Game
+Sahara
+Fool's Gold
+Into the Blue
+Speed 2 Cruise Control
+Cutthroat Island
+Bulletproof Monk
+The Transporter Refueled
+Valkyrie
+Master and Commander The Far Side of the World
+Kingdom of the Planet of the Apes
+Dawn of the Planet of the Apes
+War for the Planet of the Apes
+Alien vs Predator
+Daylight
+The Hunt for Red October
+Firewall
+Unstoppable
+Non Stop
+White House Down
+Surrogates
+Battle Los Angeles
+Skyline
+Seventh Son
+I Frankenstein
+Priest
+Hanna
+Colombiana
+The Losers
+Sucker Punch
+The Last Airbender
+Mortal Engines
+Ghost in the Shell 2017
+Charlie's Angels Full Throttle
+Tomorrowland

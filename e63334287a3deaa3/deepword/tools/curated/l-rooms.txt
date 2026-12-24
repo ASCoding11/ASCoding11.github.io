@@ -754,6 +754,296 @@ Tree house|treehouse
 Wendy house
 Cubby house
 Den under the stairs
+Home office
+Study
+Fourth bedroom
+Toddler room
+Shared bedroom
+Grandma's room
+Basement suite
+Basement bedroom
+Basement bathroom
+Daylight basement
+Downstairs hallway
+Back hall corridor|rear hallway
+Hall
+Photo studio
+Home gym
+Indoor hot tub
+Craft closet
+Laundry nook
+Washhouse
+Ironing closet
+Cellar
+Beer room
+Lounge bar
+Sitting room upstairs|upstairs sitting room
+Upstairs lounge
+Upper landing
+Penthouse
+Guest cottage
+Pool cabana room
+Mother's room
+Father's study
+Gentleman's study
+Ladies' sitting room
+Banqueting room
+Long room
+Salon room
+Bed closet
+Stove room
+Cook's pantry
+Bake room
+Bread room
+Flour room
+Wash kitchen
+Barbecue area
+Grill room
+Family dining room
+Chef's kitchen
+Gourmet kitchen
+Main kitchen
+Bedroom suite
+Primary bedroom|primary suite
+Primary closet
+His and hers closets
+Her closet
+Vanity area
+Hair salon room
+Office closet
+Nook office
+Computer nook
+Gaming nook
+Writing nook
+Bay window nook
+Lookout
+Attic loft
+Attic playroom
+Attic office
+Attic bathroom
+Eaves cupboard
+Crawlspace
+Under stairs closet
+Under stairs toilet
+Under stairs office
+Servants' dining room
+Housekeeper's parlor
+Kids' den
+Organ room
+Harp room
+Jam room
+Soundproof room
+Broadcast room
+Photo room
+Film room
+Family theater
+Room over the garage|frog|bonus room over the garage
+Garage loft
+Garage attic
+Tandem garage
+Garage bay
+Mud hall
+Boot hall room
+Hat room
+Gift closet
+Pantry cupboard
+Under sink cupboard
+Wardrobe closet
+Dressing closet
+Jewelry room
+Watch room
+Handbag room
+Gun closet
+Ammunition room
+Cellar door room
+Root room
+Tornado shelter room
+Fallout shelter room
+Air raid shelter room
+Basement shelter
+Underground room
+Hidey hole
+Secret closet
+Hidden library
+Chill out room
+Calm room
+Sensory corner
+Snoezelen room
+Wheelchair accessible bathroom
+Breezeway room
+Entryway
+Landing area
+Hallway closet
+Russian bath
+Turkish bath
+Bath hall
+Ofuro
+Kotatsu room
+Ima
+Butsudan room
+Hanok room
+Sarangchae
+Anchae
+Ablution room
+Wudu room
+Sukkah
+Mikveh
+Home synagogue
+Library tower
+Riad courtyard
+Atrium courtyard
+Cenaculum
+Vestibulum
+Cellar room
+Basement storage
+Mechanical closet
+Data closet
+Network room
+Heat pump room
+Plant room mechanical
+Boiler closet
+Tank room
+Gear closet
+Sports closet
+Kayak room
+Trophy case room
+Fan cave
+Sports bar room
+She cave
+Craft shed
+Studio shed
+Writing shed
+Reading shed
+Hobby shed
+Garden house
+Summer cottage
+Belvedere room
+Stargazing room
+Telescope room
+Chemistry lab
+Darkroom photography|photo darkroom
+Spare bathroom
+Upstairs bathroom suite|upstairs bath
+Little bedroom
+Corner bedroom
+Nap nook
+Cry room
+Changing room
+Nursing room
+Diaper station room
+Baby nursery suite
+Toy library
+Kids' craft room
+Kids' library
+Kids' theater
+Teen lounge
+Teen suite
+Gamer cave
+Lan room
+Esports room
+Racing simulator room
+Flight simulator room
+Virtual reality room
+Tea pantry
+Coffee nook
+Coffee corner
+Breakfast bar room
+Baking room
+Baking center
+Cookie room
+Chocolate room
+Candy room
+Ice cream room
+Juice room
+Water filter room
+Bottle room
+Sake room
+Incense room
+Herb room
+Spice room
+Drying shed
+Smoke room
+Curing room
+Charcuterie room
+Butcher room
+Game larder
+Ice room
+Walk in fridge
+Cold cellar
+Dry pantry
+Can room
+Bulk storage room
+Prepper pantry
+Storm room
+Tornado closet
+Hurricane room
+Shelter room
+Dog wash room|dog washing station
+Pet wash room
+Grooming room
+Feed store
+Laundry and mudroom
+Sorting room
+Folding room
+Sewing loft
+Quilting loft
+Hunting lodge room
+Trophy hall
+Billiards hall
+Ballroom upstairs|dance hall
+Music hall
+Concert room
+Recital room
+Organ loft
+Choir loft
+Minstrel gallery
+Library gallery
+Library loft
+Mezzanine library
+Map room library
+Globe room
+Clock room
+Bell tower
+Lantern room
+Widow's room
+Captain's room
+Sea chest room
+Ship room
+Nautical room
+Boat room
+Surf room
+Beach room
+Rinse room
+Outdoor bathroom
+Pool bathroom
+Cabana bathroom
+Cabana room
+Changing hut
+Bathing room
+Soaking room
+Soaking tub room
+Steam shower room
+Infrared sauna room
+Ice bath room
+Nail room
+Barber room
+Lash room
+Cosmetic room
+Costume room
+Costume closet
+Prop room
+Green room
+Puppet theater
+Magic room
+Lego library
+Comic room
+Book loft
+Manuscript room
+Writing room tower
+Poetry room
+Journal room
+Napping room
+Siesta room
 
 [drop]
 # Rooms, but not rooms in a house: school, hospital, hotel, office, court, ship and theatre rooms from the data.

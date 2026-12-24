@@ -34,3 +34,283 @@ Suchomimus
 Majungasaurus
 Daspletosaurus
 Herrerasaurus
+
+
+[add]
+Juratyrant
+Labocania
+Santanaraptor
+Tyrannotitan|Tyrannotitan chubutensis
+Saurophaganax|Saurophaganax maximus
+Asfaltovenator|Asfaltovenator vialidadi
+Metriacanthosaurus|Metriacanthosaurus parkeri
+Erectopus
+Becklespinax
+Siats|Siats meekerorum
+Bahariasaurus|Bahariasaurus ingens
+Deltadromeus|Deltadromeus agilis
+Piatnitzkysaurus|Piatnitzkysaurus floresi
+Condorraptor
+Marshosaurus|Marshosaurus bicentesimus
+Magnosaurus
+Chuandongocoelurus
+Cruxicheiros
+Piveteausaurus
+Lourinhanosaurus|Lourinhanosaurus antunesi
+Tanycolagreus|Tanycolagreus topwilsoni
+Coelurus|Coelurus fragilis
+Ornitholestes|Ornitholestes hermanni
+Zuolong|Zuolong salleei
+Nedcolbertia|Nedcolbertia justinhofmanni
+Sciurumimus|Sciurumimus albersdoerferi
+Aristosuchus|Aristosuchus pusillus
+Mirischia|Mirischia asymmetrica
+Calamosaurus
+Bicentenaria|Bicentenaria argentina
+Aniksosaurus|Aniksosaurus darwini
+Camarillasaurus|Camarillasaurus cirugedae
+Sigilmassasaurus|Sigilmassasaurus brevicollis
+Spinostropheus
+Niebla
+Afromimus
+Zupaysaurus|Zupaysaurus rougieri
+Tachiraptor|Tachiraptor admirabilis
+Dracovenator|Dracovenator regenti
+Notatesseraeraptor
+Lophostropheus
+Shuangbaisaurus
+Sinosaurus|Sinosaurus triassicus
+Eodromaeus|Eodromaeus murphi
+Tawa|Tawa hallae
+Chindesaurus|Chindesaurus bryansmalli
+Daemonosaurus|Daemonosaurus chauliodus
+Tianyuraptor|Tianyuraptor ostromi
+Neuquenraptor
+Rahonavis|Rahonavis ostromi
+Balaur|Balaur bondoc
+Yurgovuchia
+Pamparaptor
+Daurlong
+Overoraptor
+Eosinopteryx|Eosinopteryx brevipenna
+Aurornis|Aurornis xui
+Serikornis|Serikornis sungei
+Caihong|Caihong juji
+Ostromia|Ostromia crassipes
+Tyrannosaurus mcraeensis
+Daspletosaurus horneri
+Daspletosaurus|Daspletosaurus torosus
+Daspletosaurus wilsoni
+Albertosaurus|Albertosaurus sarcophagus
+Gorgosaurus|Gorgosaurus libratus
+Allosaurus|Allosaurus fragilis
+Allosaurus jimmadseni
+Allosaurus europaeus
+Giganotosaurus|Giganotosaurus carolinii
+Carcharodontosaurus|Carcharodontosaurus saharicus
+Carcharodontosaurus iguidensis
+Spinosaurus|Spinosaurus aegyptiacus
+Spinosaurus mirabilis
+Ceratosaurus|Ceratosaurus nasicornis
+Dilophosaurus|Dilophosaurus wetherilli
+Megalosaurus|Megalosaurus bucklandii
+Velociraptor|Velociraptor mongoliensis
+Velociraptor osmolskae
+Deinonychus|Deinonychus antirrhopus
+Utahraptor|Utahraptor ostrommaysi
+Baryonyx|Baryonyx walkeri
+Suchomimus|Suchomimus tenerensis
+Carnotaurus|Carnotaurus sastrei
+Majungasaurus|Majungasaurus crenatissimus
+Acrocanthosaurus|Acrocanthosaurus atokensis
+Tarbosaurus|Tarbosaurus bataar
+Coelophysis|Coelophysis bauri
+Compsognathus|Compsognathus longipes
+Microraptor|Microraptor gui
+Troodon|Troodon formosus
+Herrerasaurus|Herrerasaurus ischigualastensis
+Cryolophosaurus|Cryolophosaurus ellioti
+Yutyrannus|Yutyrannus huali
+Torvosaurus|Torvosaurus tanneri
+Torvosaurus gurneyi
+Mapusaurus|Mapusaurus roseae
+Concavenator|Concavenator corcovatus
+Irritator|Irritator challengeri
+Masiakasaurus|Masiakasaurus knopfleri
+Rajasaurus|Rajasaurus narmadensis
+Sinraptor|Sinraptor dongi
+Yangchuanosaurus|Yangchuanosaurus shangyouensis
+Monolophosaurus|Monolophosaurus jiangi
+Guanlong|Guanlong wucaii
+Dilong|Dilong paradoxus
+Austroraptor|Austroraptor cabazai
+Dromaeosaurus|Dromaeosaurus albertensis
+Saurornitholestes|Saurornitholestes langstoni
+Bambiraptor|Bambiraptor feinbergi
+Atrociraptor|Atrociraptor marshalli
+Achillobator|Achillobator giganticus
+Dakotaraptor|Dakotaraptor steini
+Sinornithosaurus|Sinornithosaurus millenii
+Buitreraptor|Buitreraptor gonzalezorum
+Unenlagia|Unenlagia comahuensis
+Halszkaraptor|Halszkaraptor escuilliei
+Zhenyuanlong|Zhenyuanlong suni
+Linheraptor|Linheraptor exquisitus
+Tsaagan|Tsaagan mangas
+Pyroraptor|Pyroraptor olympius
+Raptorex|Raptorex kriegsteini
+Alioramus|Alioramus remotus
+Qianzhousaurus|Qianzhousaurus sinensis
+Lythronax|Lythronax argestes
+Teratophoneus|Teratophoneus curriei
+Nanuqsaurus|Nanuqsaurus hoglundi
+Appalachiosaurus|Appalachiosaurus montgomeriensis
+Dryptosaurus|Dryptosaurus aquilunguis
+Eotyrannus|Eotyrannus lengi
+Proceratosaurus|Proceratosaurus bradleyi
+Ekrixinatosaurus|Ekrixinatosaurus novasi
+Skorpiovenator|Skorpiovenator bustingorryi
+Aucasaurus|Aucasaurus garridoi
+Abelisaurus|Abelisaurus comahuensis
+Rugops|Rugops primus
+Neovenator|Neovenator salerii
+Australovenator|Australovenator wintonensis
+Megaraptor|Megaraptor namunhuaiquii
+Aerosteon|Aerosteon riocoloradensis
+Fukuiraptor|Fukuiraptor kitadaniensis
+Shaochilong|Shaochilong maortuensis
+Eocarcharia|Eocarcharia dinops
+Meraxes|Meraxes gigas
+Oxalaia|Oxalaia quilombensis
+Ichthyovenator|Ichthyovenator laosensis
+Elaphrosaurus|Elaphrosaurus bambergi
+Liliensternus|Liliensternus liliensterni
+Megapnosaurus|Megapnosaurus rhodesiensis
+Segisaurus|Segisaurus halli
+Procompsognathus|Procompsognathus triassicus
+Staurikosaurus|Staurikosaurus pricei
+Gnathovorax|Gnathovorax cabreirai
+Sinosauropteryx|Sinosauropteryx prima
+Sinocalliopteryx|Sinocalliopteryx gigas
+Juravenator|Juravenator starki
+Scipionyx|Scipionyx samniticus
+Huaxiagnathus|Huaxiagnathus orientalis
+Afrovenator|Afrovenator abakensis
+Eustreptospondylus|Eustreptospondylus oxoniensis
+Dubreuillosaurus|Dubreuillosaurus valesdunensis
+Duriavenator|Duriavenator hesperis
+Gualicho|Gualicho shinyae
+Chilantaisaurus|Chilantaisaurus tashuikouensis
+Siamotyrannus|Siamotyrannus isanensis
+Siamraptor|Siamraptor suwati
+Kelmayisaurus|Kelmayisaurus petrolicus
+Acheroraptor|Acheroraptor temertyorum
+Dineobellator|Dineobellator notohesperus
+Hesperonychus|Hesperonychus elizabethae
+Mahakala|Mahakala omnogovae
+Shri|Shri devi
+Kuru|Kuru kulla
+Adasaurus|Adasaurus mongoliensis
+Changyuraptor|Changyuraptor yangi
+Microraptor|Microraptor zhaoianus
+Anchiornis|Anchiornis huxleyi
+Mei|Mei long
+Sinovenator|Sinovenator changii
+Byronosaurus|Byronosaurus jaffei
+Saurornithoides|Saurornithoides mongoliensis
+Talos|Talos sampsoni
+Gobivenator|Gobivenator mongoliensis
+Latenivenatrix|Latenivenatrix mcmasterae
+Stenonychosaurus|Stenonychosaurus inequalis
+Geminiraptor|Geminiraptor suarezarum
+Urbacodon|Urbacodon itemirensis
+Linhevenator|Linhevenator tani
+Philovenator|Philovenator curriei
+Jinfengopteryx|Jinfengopteryx elegans
+Jianianhualong|Jianianhualong tengi
+Liaoningvenator|Liaoningvenator curriei
+Daliansaurus|Daliansaurus liaoningensis
+Xiaotingia|Xiaotingia zhengi
+Hesperornithoides|Hesperornithoides miessleri
+Sanjuansaurus|Sanjuansaurus gordilloi
+Lucianovenator|Lucianovenator bonoi
+Powellvenator|Powellvenator podocitus
+Camposaurus|Camposaurus arizonensis
+Gojirasaurus|Gojirasaurus quayi
+Panguraptor|Panguraptor lufengensis
+Dracoraptor|Dracoraptor hanigani
+Pendraig|Pendraig milnerae
+Kryptops|Kryptops palaios
+Indosuchus|Indosuchus raptorius
+Rahiolisaurus|Rahiolisaurus gujaratensis
+Arcovenator|Arcovenator escotae
+Chenanisaurus|Chenanisaurus barbaricus
+Viavenator|Viavenator exxoni
+Llukalkan|Llukalkan aliocranianus
+Guemesia|Guemesia ochoai
+Kurupi|Kurupi itaata
+Tralkasaurus|Tralkasaurus cuyi
+Spectrovenator|Spectrovenator ragei
+Eoabelisaurus|Eoabelisaurus mefi
+Xenotarsosaurus|Xenotarsosaurus bonapartei
+Quilmesaurus|Quilmesaurus curriei
+Pycnonemosaurus|Pycnonemosaurus nevesi
+Ilokelesia|Ilokelesia aguadagrandensis
+Noasaurus|Noasaurus leali
+Laevisuchus|Laevisuchus indicus
+Velocisaurus|Velocisaurus unicus
+Vespersaurus|Vespersaurus paranaensis
+Genusaurus|Genusaurus sisteronis
+Dahalokely|Dahalokely tokana
+Berberosaurus|Berberosaurus liassicus
+Thanos|Thanos simonattoi
+Ceratosuchops|Ceratosuchops inferodios
+Riparovenator|Riparovenator milnerae
+Iberospinus|Iberospinus natarioi
+Vallibonavenatrix|Vallibonavenatrix cani
+Siamosaurus|Siamosaurus suteethorni
+Cristatusaurus|Cristatusaurus lapparenti
+Angaturama|Angaturama limai
+Murusraptor|Murusraptor barrosaensis
+Orkoraptor|Orkoraptor burkei
+Maip|Maip macrothorax
+Tratayenia|Tratayenia rosalesi
+Phuwiangvenator|Phuwiangvenator yaemniyomi
+Vayuraptor|Vayuraptor nongbualamphuensis
+Aoniraptor|Aoniraptor libertatem
+Rapator|Rapator ornitholestoides
+Timurlengia|Timurlengia euotica
+Xiongguanlong|Xiongguanlong baimoensis
+Moros|Moros intrepidus
+Suskityrannus|Suskityrannus hazelae
+Bistahieversor|Bistahieversor sealeyi
+Thanatotheristes|Thanatotheristes degrootorum
+Zhuchengtyrannus|Zhuchengtyrannus magnus
+Dynamoterror|Dynamoterror dynastes
+Leshansaurus|Leshansaurus qianweiensis
+Xuanhanosaurus|Xuanhanosaurus qilixiaensis
+Gasosaurus|Gasosaurus constructus
+Szechuanosaurus|Szechuanosaurus campi
+Ulughbegsaurus|Ulughbegsaurus uzbekistanensis
+Tameryraptor|Tameryraptor markgrafi
+Alpkarakush|Alpkarakush kyrgyzicus
+Imperobator
+Fujianvenator
+Nemegtonykus
+Dzharaonyx
+Szechuanoraptor
+Kaijiangosaurus
+Valdoraptor
+Iliosuchus
+Calamospondylus
+Thecocoelurus
+Dandakosaurus
+Ozraptor
+Kakuru
+Walgettosuchus
+Ngexisaurus
+Haplocheirus
+Yixianosaurus
+Erythrovenator
+Lepidus
+Kayentavenator

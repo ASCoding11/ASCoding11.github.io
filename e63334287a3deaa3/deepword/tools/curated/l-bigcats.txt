@@ -553,6 +553,147 @@ flat headed cat|flathead cat
 rusty spotted cat|rusty cat
 geoffroys cat|geoffroy cat
 
+mountain lion
+catamount
+deer tiger
+puma
+black panther
+red lynx
+bay lynx
+desert lynx
+Persian lynx
+African golden cat
+Asian golden cat
+Temminck's cat
+Borneo bay cat
+Chinese desert cat
+Scottish wildcat
+African wildcat
+Asiatic steppe wildcat
+Gobi wildcat
+manul
+steppe lynx
+Andean cat
+mountain cat
+Geoffroy's cat
+guiña
+colocolo
+southern tigrina
+northern tigrina
+little spotted cat
+tiger cat
+Brazilian ocelot
+dwarf leopard
+tree ocelot
+long-tailed cat
+cat-a-mountain
+swamp cat
+reed cat
+Indian jungle cat
+Sundaland leopard cat
+Mainland clouded leopard
+Diard's cat
+Manchurian tiger
+Korean tiger
+Amur tiger
+Jackson's tiger
+Hyrcanian tiger
+Turan tiger
+Mazandaran tiger
+Chinese tiger
+Amoy tiger
+Sunda tiger
+Masai lion
+Transvaal lion
+Katanga lion
+Kruger lion
+Indian lion
+Persian lion
+Senegalese lion
+Kenyan lion
+Ngorongoro lion
+Serengeti lion
+Tsavo maneless lion
+Sri Lankan lion
+Panthera leo fossilis
+Panthera leo spelaea
+Panthera leo atrox
+American cave lion
+Eurasian cave lion
+Natodomeri
+Chinese leopard
+European cave leopard
+yaguar
+yaguareté
+onza
+Panthera onca palustris
+Pleistocene jaguar
+Iranian cheetah
+Indian cheetah
+Saharan cheetah
+Sudan cheetah
+Kenyan cheetah
+Tanzanian cheetah
+Namibian cheetah
+South African cheetah
+woolly cheetah
+Miracinonyx trumani
+Miracinonyx studeri
+scimitar-toothed cat
+Homotherium serum
+Homotherium latidens
+Smilodon
+saber-toothed cat|saber-toothed tiger
+sabre-toothed tiger
+sabertooth tiger
+dirk-toothed cat
+Martelli's wildcat
+Lynx pardinus spelaeus
+Owen's panther
+Machairodus giganteus
+tiglon
+white Bengal tiger
+servaline cat
+Asian leopard cat
+catamountain
+Florida cougar
+Mexican puma
+Andean puma
+Puma concolor cabrerae
+Puma yagouaroundi
+eyra cat
+Lynx canadensis subsolanus
+Pardel lynx
+Bornean bay cat
+Sri Lankan rusty-spotted cat
+Indian rusty-spotted cat
+Bornean marbled cat
+Amur wildcat
+Gobi cat
+Pallas's cat
+sand dune cat
+Arabian sand cat
+Pakistani sand cat
+small-spotted cat
+anthill tiger
+miershooptier
+Egyptian jungle cat
+Felis lybica
+Kellas cat
+guigna
+red tiger cat
+little tiger cat
+Peruvian ocelot
+Mitis ocelot
+Temminck's golden cat
+fire cat
+Borneo red cat
+mint leopard
+tree tiger
+Javan fishing cat
+Philippine leopard cat
+Chinese leopard cat
+
 [drop]
 # A legend, not an animal: the "spotted lion" of Kenya has never been shown to exist.
 Marozi

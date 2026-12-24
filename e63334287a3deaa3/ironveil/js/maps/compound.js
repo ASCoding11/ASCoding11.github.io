@@ -201,7 +201,7 @@
       if (M.exitOpen()) { st.shT = (st.shT === undefined ? 3 : st.shT) - dt; if (st.shT <= 0) { st.shT = 4 + Math.random() * 3; const a = Math.random() * 6.28, r = 2 + Math.random() * 5;
         shells.push({ x: P.pos.x + Math.cos(a) * r, z: P.pos.z + Math.sin(a) * r, t: 2.5 }); A.play('flak', { x: 60, y: 3, z: 60, vol: 0.5, pitch: 0.7 }); } }
       for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t > 0) continue; shells.splice(i, 1);
-        MO.fx.explosion(q.x, 0.3, q.z, 0.9); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 1 }); const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 6.5) P.damage(45 * (1 - d / 6.5), q.x, q.z); }
+        MO.fx.explosion(q.x, 0.3, q.z, 0.9); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 1 }); const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 6.5) P.damage(45 * (1 - d / 6.5), q.x, q.z, 'shell'); }
       // --- the searchlight: sweeps the yard and the south approach; holds on you once the fight is on
       if (!st.dark) {
         const lx = TOWER.x, ly = sl.H + 1.05, lz = TOWER.z, dx = P.pos.x - lx, dy = P.pos.y + 1.2 - ly, dz = P.pos.z - lz, d = Math.hypot(dx, dy, dz);
@@ -222,7 +222,7 @@
         if (st.clock <= 0) { st.clockOn = false; st.barrage = 6.5; MO.hud.clock(MO.T('Incoming!')); } }
       if (st.barrage > 0) { st.barrage -= dt; st.bar = (st.bar || 0) - dt;
         if (st.bar <= 0) { st.bar = 1.1; const k = MO.sat(st.barrage / 6.5), a = Math.random() * 6.28, r = 3 + 14 * k, x = P.pos.x + Math.cos(a) * r, z = P.pos.z + Math.sin(a) * r;
-          MO.fx.explosion(x, 0.3, z, 1); A.play('explosion', { x: x, y: 1, z: z, vol: 1 }); const dd = Math.hypot(x - P.pos.x, z - P.pos.z); if (dd < 8) P.damage(60 * (1 - dd / 8), x, z); }
+          MO.fx.explosion(x, 0.3, z, 1); A.play('explosion', { x: x, y: 1, z: z, vol: 1 }); const dd = Math.hypot(x - P.pos.x, z - P.pos.z); if (dd < 8) P.damage(60 * (1 - dd / 8), x, z, 'shell'); }
         if (st.barrage <= 0) M.fail('The guns found you.'); }
     },
     cpLine: 'You go back in from your last charge.', startLine: 'You go back in from the woods.',

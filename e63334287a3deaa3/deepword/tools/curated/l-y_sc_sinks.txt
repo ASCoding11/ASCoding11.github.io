@@ -42,3 +42,263 @@ lead fishing weight
 Atlantis
 anvil
 hippo
+
+[add]
+Granite
+Basalt
+Obsidian
+Limestone
+Sandstone
+Slate
+Shale
+Flint
+Chert
+Marble slab
+Gneiss
+Schist
+Quartzite
+Jade
+Garnet
+Sapphire
+Topaz
+Amethyst
+Agate
+Jasper
+Onyx
+Opal
+Turquoise
+Malachite
+Pyrite|fool's gold
+Hematite
+Magnetite
+Galena
+Lodestone
+Meteorite
+Iron ore
+Gold nugget
+Gold dust
+Platinum
+Tungsten
+Titanium
+Zinc
+Tin
+Brass
+Bronze
+Pewter
+Chrome
+Cast iron
+Wrought iron
+Uranium
+Osmium
+Iridium
+Lignum vitae
+Snakewood
+African blackwood
+Quebracho
+Bulletwood
+Desert ironwood
+Waterlogged wood|waterlogged log
+Sunken log
+Petrified wood
+Bone
+Skull
+Teeth
+Shark tooth
+Fossil
+Ammonite
+Whale skeleton
+Sea snail
+Clam shell
+Conch shell
+Sea urchin
+Sand dollar
+Barnacle
+Snail
+River rock
+Skipping stone
+Gemstone
+Glass bead
+Bead
+Rhinestone
+Charm bracelet
+Pendant
+Engagement ring
+Pocket watch
+Smartwatch
+Smartphone
+Tablet
+iPad
+Phone charger
+Earbuds
+Car keys
+House keys
+Compact mirror
+Perfume bottle
+Jar of pickles
+Can of beans
+Can of tuna
+Canned food
+Can of regular soda|full soda can|can of Coke
+Peach pit
+Cherry pit
+Olive
+Plum
+Pea
+Kidney bean
+Chickpea
+Black-eyed pea
+Macaroni
+Chocolate bar
+Hard candy
+Gummy bear
+Jawbreaker
+Raw egg
+Meat
+Ham
+Sausage
+Pork chop
+Fish fillet
+Tuna
+Scallop
+Flatfish
+Flounder
+Wet sand
+Clay ball
+Play-Doh
+Silly Putty
+Plasticine
+Paving slab
+Roof slate
+Ceramic tile
+Porcelain
+China plate
+Stoneware
+Glass jar
+Glass vase
+Vase
+Ceramic mug
+Coffee mug
+Ashtray
+Candlestick
+Iron skillet
+Dutch oven
+Pressure cooker
+Stock pot
+Pot lid
+Roasting pan
+Pie tin
+Metal spatula
+Meat tenderizer
+Marble rolling pin
+Knife sharpener
+Whetstone
+Sharpening stone
+Grindstone
+Steak knife
+Metal chopsticks
+Metal straw
+Bottle opener
+Bottle cap
+Pull tab
+Euro coin
+Pound coin
+Yen coin
+Peso coin
+Token
+Arcade token
+Casino chip
+Poker chip
+Lug nut
+Hex nut
+Wing nut
+Rivet
+Staple gun
+Nail gun
+Hammer drill
+Chainsaw
+Power drill
+Circular saw
+Jigsaw
+Angle grinder
+Toolbox
+Socket set
+Tape measure
+C-clamp
+Lead pipe
+Iron pipe
+Steel pipe
+Rebar
+Steel rod
+Iron bar
+Railroad spike
+Spike
+Horseshoe nail
+Cleat
+Boat anchor
+Mushroom anchor
+Grappling hook
+Lead sinker
+Fishing lure
+Jig head
+Dive weight
+Ballast
+Slag
+Cast iron radiator
+Engine block
+Car battery
+Car engine
+Transmission
+Brake rotor
+Hubcap
+Wheel rim
+Shopping cart
+Scooter
+Skateboard trucks
+Treadmill
+Weight plate
+Medicine ball
+Shot put
+Hammer throw
+Discus
+Javelin
+Sword hilt
+Dagger
+Spear head
+Arrowhead
+Bullet
+Musket ball
+Cannon shell
+Torpedo
+Depth charge
+Naval mine
+Gold coin
+Silver coin
+Lusitania
+Mary Rose
+Vasa
+Edmund Fitzgerald
+Bismarck
+Yamato
+USS Arizona
+Andrea Doria
+Britannic
+Kursk
+Bronze statue
+Concrete reef ball
+Snow chains
+Ice axe
+Crampons
+Climbing nut
+Carabiner
+Belay device
+Scuba weight
+Diving helmet
+Diving bell
+Bathysphere
+Bathyscaphe
+Trieste
+Submersible
+Alvin
+Deepsea Challenger
+U-boat
+Nautilus

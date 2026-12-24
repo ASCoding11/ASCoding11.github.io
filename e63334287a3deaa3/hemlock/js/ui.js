@@ -146,10 +146,10 @@
   const LOOK = { sunberry: 'yellow-orange berries, by bushes', duskberry: 'dark violet berries, by bushes', redcap: 'red cap with white spots, under trees', browncap: 'plain brown cap, under trees', marshbulb: 'white bulb with green shoots, at the water', thornfruit: 'green and spiky, among rocks' };
   // the kinds of contender (match.js: KINDS): their name, and what the logbook says of one once you have met it
   const KIND = UI.KIND = {
-    lurker: ['Lurker', 'waits in a thick bush for someone to walk by. Go round big bushes, or strike first.'],
-    hunter: ['Hunter', 'goes after people by day and rests by night. Keep out of sight until dark.'],
-    keeper: ['Crate keeper', 'heads for every supply crate and stays beside it. Get there first, or come well armed.'],
-    wader: ['Wader', 'keeps to the edge of the water. Run away from the pond and they let you go.']
+    lurker: ['Lurker', 'leaves on the shoulders. Waits in a thick bush for someone to walk by. Go round big bushes, or strike first.'],
+    hunter: ['Hunter', 'red paint on the face and arms. Goes after people by day and rests by night. Keep out of sight until dark.'],
+    keeper: ['Crate keeper', 'a broad pale strap across the chest. Heads for every supply crate and stays beside it. Get there first, or come well armed.'],
+    wader: ['Wader', 'pale mud up the legs. Keeps to the edge of the water. Run away from the pond and they let you go.']
   };
   const whoHtml = M => '<h3>' + L('Contenders') + '</h3>' + M.KINDS.map(k => '<p>' + (M.met[k] ? '<b>' + L(KIND[k][0]) + '</b>: ' + L(KIND[k][1]) : '<b>?</b> ' + L('A kind you have not met yet.')) + '</p>').join('');
   let logAt = -1;
@@ -173,7 +173,7 @@
       h += '<h3>' + L('Beasts') + '</h3>' + ['<b>Wolves</b> keep their distance by day and hunt at night, in packs. They are faster than you. They cannot climb: get up a tree and wait them out, or stand and fight.',
         '<b>Boars</b> charge anyone who comes close. They cannot turn quickly, so step aside, then strike while they catch their breath.', '<b>Deer</b> run. Their meat is worth the arrow.'].map(t => '<p>' + L(t) + '</p>').join('');
     } else if (p === 4) {
-      h = '<h3>' + L('Dangers of the forest') + '</h3>' + (M.wild != null ? '<p class="new">' + L('This match the wild side is the {dir}: most dangers strike there, and supply crates land there. The other side is quieter, with less to find.', { dir: L(HK.Arena.dirName(M.wild)) }) + '</p>' : '') + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
+      h = '<h3>' + L('Dangers of the forest') + '</h3>' + (M.wild != null ? '<p class="new">' + L('This match the wild side is the {dir}: most dangers strike there, and supply crates land there. The other side is quieter, with less to find.', { dir: L(HK.Arena.dirName(M.wild)) }) + (M.crows ? ' ' + L('The first crate is different: it can land on either side.') : '') + '</p>' : '') + ['<b>Keep moving.</b> Trouble breaks out where people are, more often near fights and near anyone who stays in one place too long, hiding or not.', '<b>Stormfront.</b> Lightning walks across the ground, and picks out anyone who stands still: a ring of light marks the spot a moment before it lands. It goes for trees and runs through water. Keep moving in the open, or duck.',
         '<b>Scalding vents.</b> Each one hisses, then blows, and new ones open under anyone who lingers. Cross between blasts.', '<b>Wildfire.</b> A line of flame, slower than a run. Get ahead of it or into water. Burnt ground is safe.',
         '<b>Carrion flock.</b> Crows mob anyone in the open. Stand under a tree.', '<b>Hunting pack.</b> Hounds run down whoever is nearest. They cannot climb.',
         '<b>Gale.</b> Trees rock, then fall with the wind where a band of light shows. Open ground is safe.',

@@ -7,9 +7,12 @@
   try { SR.R.init(cv); } catch (e) { fail(e); return; }
   document.body.classList.toggle('touch', SR.touch); SR.Touch.init($('touch')); SR.In.init(cv); SR.Hud.init($('hud')); SR.Menu.init($('screens'));
   function sound() { SR.Audio.init(); } ['pointerdown', 'keydown', 'touchend'].forEach(function (e) { window.addEventListener(e, sound, { passive: true }); });
-  document.addEventListener('visibilitychange', function () { if (SR.Audio.ok) SR.Audio.hold(document.hidden || SR.G.paused && SR.Menu.at === 'pause'); });
+  document.addEventListener('visibilitychange', function () { if (SR.Audio.ok) SR.Audio.hold(document.hidden || SR.G.paused && /^(pause|ready|set|ctl|jam)$/.test(SR.Menu.at)); });
   window.addEventListener('error', function (e) { __sr.err = (e.error && e.error.stack) || e.message; });
-  new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/atlas.webp?v=' + SR.ASSET_V, ok, undefined, no); }).then(function (t) {
-    SR.FX.init(t); var ch = q.get('ch'); __sr.ready = true; if (ch && (SR.Levels[ch] || SR.Levels[+ch])) return SR.Menu.play(+ch || ch, +q.get('cp') || 0); SR.Menu.title();
+  function pic(name) { return new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/' + name + '.webp?v=' + SR.ASSET_V, ok, undefined, no); }); }
+  function maybe(name) { return pic(name).catch(function () { return null; }); }
+  Promise.all([pic('atlas'), maybe('foam'), maybe('cloud'), maybe('blow')]).then(function (t) {
+    if (t[1]) SR.Water.pic = t[1].image; if (t[2]) SR.R.cloudPic(t[2].image); SR.FX.init(t[0], t[3]); var ch = q.get('ch'); __sr.ready = true; SR.Main.go();   // (the title needs the loop too: Esc, and a pad)
+    if (ch && (SR.Levels[ch] || SR.Levels[+ch])) return SR.Menu.play(+ch || ch, +q.get('cp') || 0); SR.Menu.title();
   }).catch(fail);
 })();

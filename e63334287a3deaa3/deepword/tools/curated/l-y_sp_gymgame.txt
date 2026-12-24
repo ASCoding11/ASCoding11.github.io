@@ -42,3 +42,639 @@ omnikin ball
 tchoukball
 pin guard
 bombardment
+
+[add]
+nuclear dodgeball
+doctor ball
+medic ball
+jail dodgeball
+prison dodgeball
+team dodgeball
+partner dodgeball
+dodgeball war
+war ball
+army dodgeball
+spud
+German dodgeball
+Russian dodgeball
+Canadian dodgeball
+hit the pin
+bowling pin dodgeball
+pin dodgeball
+pinball
+cone ball
+castle dodgeball
+king's court|king's court dodgeball
+king pin
+kings and queens
+protect the president
+president ball
+secret service
+bodyguard
+bodyguard dodgeball
+VIP dodgeball
+Avengers dodgeball
+Harry Potter dodgeball
+Hunger Games dodgeball
+Hunger Games
+Pokémon dodgeball|Pokemon dodgeball
+Angry Birds
+Angry Birds dodgeball
+Fortnite
+Fortnite dodgeball
+Fortnite tag
+Among Us tag
+Among Us
+Minecraft tag
+Mario Kart
+Mario Kart scooters
+Pac-Man
+Frogger
+Frogger relay
+hungry hungry hippos scooters
+Pirates of the Caribbean
+sharks and minnows tag
+fishy fishy cross my ocean
+fishy fishy
+octopus tag
+crows and cranes
+rats and rabbits
+ships and sailors
+ship to shore
+captain's coming
+dance freeze|freeze dance
+musical chairs
+musical mats
+musical hoops game
+hoop scramble
+hula hoop pass
+hula hoop
+hula hoop relay
+hula hoop tag
+hula hoop hustle
+hoop hustle
+pass the hoop
+human knot
+cops and robbers
+cops and robbers tag
+zombie dodgeball
+vampire tag
+ghost tag
+monster tag
+dragon tag
+dragon's tail
+flag tag
+flag belts tag
+sock tag
+clothespin tag
+tail tag
+blob
+amoeba tag
+chain tag game
+germ tag
+virus tag
+infection tag
+TV tag
+sit-down tag
+stoop tag
+bridge tag
+everybody's it
+Marco Polo
+Ships Ahoy
+treasure hunt
+scavenger hunt
+shuttle relay
+egg and spoon race
+sack race
+potato sack race
+three-legged race
+wheelbarrow race
+crab walk race
+bear crawl race
+leapfrog
+leapfrog race
+balloon race
+balloon pop
+balloon tap
+balloon keep-up
+balloon stomp
+parachute popcorn
+parachute mushroom
+parachute merry-go-round
+cat and mouse
+shark attack parachute
+parachute volleyball
+parachute ball
+hippity hop races|space hopper races
+scooter relays
+scooter polo
+scooter kickball
+scooter tug of war
+scooter pull
+scooter train
+rope climb
+rope climbing
+climbing wall|rock wall
+bouldering
+traverse wall
+gymnastics
+trampoline
+mat games
+wrestling
+sumo wrestling
+dance
+square dancing
+line dancing
+folk dancing
+Just Dance
+jump rope games
+jump rope relay
+long rope
+skipping|skipping rope
+Chinese jump rope
+jump band
+French skipping
+double dutch jump rope
+hopscotch
+four square variations
+two square
+three square
+nine square
+9 Square in the Air
+paddle ball
+table tennis tournament
+tennis baseball
+wall handball
+American handball
+wallyball
+newcomb volleyball
+cooperative volleyball
+volley tennis
+four-way volleyball
+beach volleyball
+21
+around the world basketball
+H-O-R-S-E
+P-I-G
+lightning
+lightning basketball
+bump basketball
+2 on 2|two on two
+3 on 3|three on three
+5 on 5|five on five
+scrimmage
+free throw contest
+three-point contest
+shooting contest
+dribble tag
+dribble knockout
+dribble relay
+mini basketball
+mini hoops
+Nerf hoops
+dribble ball
+crossfire
+gym hockey
+hockey
+field hockey
+street hockey
+ball hockey game
+floorball
+unihockey
+lacrosse
+box lacrosse
+soft lacrosse
+European handball
+goalie wars
+penalty kicks
+penalty shootout
+shootout
+indoor soccer
+five-a-side
+futsal game
+small-sided soccer
+soccer golf
+footgolf|foot golf
+mini golf
+disc golf|frisbee golf
+frisbee
+Frisbee throw
+Frisbee tag
+touch football
+football
+punt pass and kick
+wiffleball
+T-ball
+kickball game
+kick baseball
+crazy ball
+cricket
+sock ball
+gator skin
+nerf war
+indoor snowball fight
+paper snowball fight
+dodgebee
+Frisbee dodgeball
+knockout volleyball
+King of the Hill
+King of the Mountain
+capture the treasure
+capture the pins
+capture the balls
+steal the treasure
+steal the flag
+pirate treasure
+treasure grab
+grab the bacon
+snatch the bacon
+garbage ball
+clean up your room
+messy backyard
+over the fence
+backyard ball
+throw it over
+pickle
+pickle in the middle|monkey in the middle
+keep away
+piggy in the middle
+pass ball
+hot potato
+bean bag game
+bean bags
+beanbag tag
+beanbag balance
+bean bag basketball
+bucket toss
+ladder golf
+bocce ball
+skittles
+nine-pin bowling
+candlepin bowling
+pin knockdown
+horseshoes
+ring toss
+quoits
+darts
+floor curling
+target games
+archery
+Nerf archery
+bow and arrow
+juggling
+juggling scarves
+scarf juggling
+diabolo
+yo-yo
+devil sticks
+poi
+plate spinning
+circus skills
+unicycling
+stilts
+pogo sticks
+roller skating
+skating
+rollerblading
+inline skating
+skateboarding
+bike rodeo
+bicycle safety course
+tricycle races
+cup stacking game
+speed stacking
+sport stacking
+beach ball keep up
+hit the deck
+fitness dice
+UNO fitness|fitness UNO
+fitness Jenga
+Connect Four relay|Connect 4 relay
+rock paper scissors
+rock paper scissors evolution
+evolution tag
+chicken egg dinosaur
+Silent Ball|Silent ball
+heads up seven up|heads up 7 up
+four corners classroom
+Mother May I
+What time is it Mr. Fox|What's the time Mr Wolf
+Duck duck goose
+Drip drip drop
+Grey duck
+London Bridge
+Ring around the rosie
+Farmer in the dell
+Hokey pokey
+Bluebird
+Bull rush|bullrush
+Crossing the river
+Cross the river
+crocodile river
+river crossing
+lava monster
+the floor is lava
+hot lava
+islands
+base tag
+ghost in the graveyard
+hide and seek
+sardines
+mafia
+werewolf
+wink murder
+assassin
+ninja
+samurai
+dragon dodgeball
+octoball
+Kan Jam|KanJam
+tennis volley
+footbag
+hacky sack
+keepy uppy
+keepie uppie
+soccer juggling
+headers and volleys
+crossbar challenge
+Mini Olympics
+field day
+track and field
+high jump
+long jump
+standing long jump
+hurdles
+foam javelin
+obstacle course race
+ninja course
+ninja obstacle course
+American Ninja Warrior
+joust
+pugil sticks
+broom hockey
+alligator dodgeball
+ninja dodgeball
+cone dodgeball
+pillow polo|pillo polo
+noodle fencing
+noodle jousting
+pool noodle hockey
+swamp ball
+popcorn ball
+mosquito tag
+wolf tag
+sharks and lifeguards
+fishy tag
+jellyfish tag
+whale tag
+mushroom tag
+frozen tag
+unfreeze tag
+stoplight
+traffic light game
+Simon says freeze
+body part tag
+spider tag
+web tag
+dinosaur tag
+dragon chase
+head and tail
+snake tag
+caterpillar race
+centipede race
+human wheelbarrow
+piggyback race
+leap frog relay
+frog jump race
+kangaroo hop race
+bunny hop race
+spoon relay
+ping pong ball relay
+balloon relay
+dress-up relay|clothes relay
+water bottle flip|bottle flip challenge
+stacking cups relay
+cone flip
+cone knockdown
+cone collect
+pins down
+knock down the pins
+bowling pins dodgeball
+hoops and cones
+cone tag
+hoop scotch
+hoop jump
+hoop roll
+hoop race
+hoop basketball
+hula hoop basketball
+crazy hoops
+hoop bowling
+ring toss relay
+frisbee relay
+frisbee tennis
+frisbee bowling
+disc dodgeball
+beanbag freeze tag
+beanbag balance tag
+bean bag shuffle
+bucket brigade
+sponge bucket relay
+dizzy bat
+dizzy relay
+blindfolded obstacle course
+trust walk
+minefield
+partner minefield
+group juggle
+mirror game
+follow the leader
+stop and go
+snowball tag
+penguin race
+turkey tag
+Thanksgiving tag
+Halloween tag
+witches and wizards
+wizard tag
+Harry Potter tag
+Star Wars tag
+lightsaber tag
+Jedi tag
+Avengers tag
+superhero tag
+ninja turtle tag
+lava tag
+volcanoes and craters
+cones and domes
+flip it
+bowling relay
+team bowling
+human bowling
+human foosball
+human Hungry Hippos
+human tic-tac-toe
+obstacle relay race
+agility course
+ninja warrior
+Wipeout
+Minute to Win It|Minute to Win It games
+exercise bingo
+workout dice
+fitness tag
+cardio tag
+push-up tag
+plank tag
+plank wars
+plank battles
+tug of war plank
+rock paper scissors push-ups
+partner rock paper scissors
+cone races
+shuttle races
+sprint relay races
+baton relay
+egg toss
+balloon toss
+towel volleyball
+blanket volleyball
+1v1 basketball|one on one
+team 21
+dunk contest
+lightning shooting
+mini hoop shooting
+around the key
+beat the pro
+dribble freeze
+red light green light dribble
+cone dribble
+soccer dribble tag
+soccer bowling
+soccer pinball
+soccer tag
+sharks and minnows soccer
+knockout soccer
+corner soccer
+wall soccer
+one touch
+keep it up soccer
+volley soccer
+goalkeeper wars
+shooting game
+target soccer
+penalty shot
+hockey shootout
+floor hockey shootout
+goalie hockey
+scooter floor hockey
+broom ball
+puck hockey
+bucket hockey
+wall ball tennis
+wall tennis
+tennis rally
+badminton rally
+Swedish longball
+longball
+kickball longball
+soccer kickball
+base race
+home run derby
+whiffle home run derby
+rundown|pickle baseball|hotbox
+500|five hundred
+flies and grounders
+trench ball|trench dodgeball
+gaga dodgeball
+nuke em
+parachute tag
+parachute run
+parachute igloo
+parachute wave
+parachute shark
+parachute ball roll
+parachute color tag
+fruit basket|fruit basket upset
+musical statues game
+sleeping lions
+dead fish
+four corners dance
+Grandma's footsteps
+Mr Shark
+cat and rat
+fox and geese
+bulldog
+cross over
+pom-pom pull-away|pom pom pullaway
+Capture the cones
+capture the jerseys
+capture the pinnies
+treasure capture
+jailbreak
+prisoner
+prison break
+mafia tag
+assassin tag
+spy tag
+secret agent
+laser maze
+spiderweb crawl
+limbo contest
+Twister
+seven up|7 up
+dodgeball tournament
+bounce dodgeball
+one-bounce dodgeball
+crazy dodgeball
+elimination dodgeball
+kings dodgeball
+queen dodgeball
+switch dodgeball
+rainbow dodgeball
+team handball dodgeball
+Mario dodgeball
+pin knockout
+pin bowling
+bowling pin tag
+pin soccer
+pin pull
+cone wars
+cone capture
+clothespin capture
+clothespin chase
+tag the tail
+flag grab
+flag snatch
+flag pull
+flag rugby
+touch rugby
+tag rugby
+mini rugby
+ultimate handball
+ultimate soccer
+ultimate kickball
+ultimate dodgeball
+crossball
+team ball
+nine-pin
+flickerball
+pass and shoot
+shooting stars
+ball pass relay
+under the bridge
+bridge relay
+through the tunnel
+tunnel relay
+caterpillar relay
+inchworm race
+seal walk race
+crab race
+bear race
+animal walks relay
+zoo relay
+jungle relay
+space race
+rocket tag
+astronaut tag
+alien tag
+UFO tag

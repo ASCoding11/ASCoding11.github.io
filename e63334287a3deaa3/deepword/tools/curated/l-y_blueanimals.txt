@@ -40,3 +40,473 @@ Mandarinfish
 Blue tit
 Cobalt blue tarantula
 Blue heron
+
+[add]
+Blue whale
+Blue tang|regal tang|dory
+Blue morpho|blue morpho butterfly
+Blue-ringed octopus|blue ringed octopus
+Blue poison dart frog|blue dart frog|azureus
+Blue crab|blue claw crab
+Blue lobster
+Blue iguana|grand cayman blue iguana
+Blue-tongued skink|blue tongued skink|blue tongue lizard
+Blue-throated macaw|blue throated macaw
+Blue-and-gold macaw|blue and gold macaw|blue and yellow macaw
+Glaucous macaw
+Blue parakeet|blue budgie|blue budgerigar
+Budgie|budgerigar
+Indigo bunting
+Painted bunting
+Varied bunting
+Eastern bluebird
+Western bluebird
+Bluebird
+Blue-winged teal|blue winged teal
+Blue-winged warbler
+Black-throated blue warbler|black throated blue warbler
+Blue-gray gnatcatcher|blue gray gnatcatcher
+Blue-headed vireo
+Great blue heron
+Little blue heron
+Blue grouse
+Blue goose
+Blue-eyed cormorant|imperial shag
+Blue-crowned motmot
+Blue-crowned pigeon
+Blue-naped mousebird
+Blue-throated hummingbird
+Blue-capped cordonbleu|cordon bleu|red cheeked cordon bleu
+Blue-crowned hanging parrot
+Blue-fronted amazon|blue fronted amazon
+Blue-headed parrot
+Blue-winged parrot
+Blue-eared starling
+Blue-cheeked bee-eater
+Blue-bearded bee-eater
+Blue-breasted kingfisher
+Blue-winged kookaburra
+Common kingfisher
+Sacred kingfisher
+Belted kingfisher
+Splendid fairywren
+Lovely fairywren
+Variegated fairywren
+Blue-and-white swallow
+Blue whistling thrush
+Asian fairy-bluebird|fairy bluebird
+Verditer flycatcher
+Blue-and-white flycatcher
+Large niltava|niltava
+Blue magpie
+Taiwan blue magpie
+Azure-winged magpie
+Florida scrub jay
+Blue-throated barbet
+Blue-crowned trogon
+Blue honeycreeper|red legged honeycreeper
+Green honeycreeper
+Blue-gray tanager|blue grey tanager
+Paradise tanager
+Purple martin
+Congo peafowl
+Blue-eared pheasant
+Himalayan monal|monal
+Blue chicken|blue andalusian|andalusian chicken
+Blue orpington
+Blue silkie
+Nicobar pigeon
+Blue-headed quail-dove
+Blue rock pigeon
+Turquoise-browed motmot
+Great blue turaco
+Purple-crested turaco
+Blue-naped chlorophonia
+Blue rockfish
+Blue tilapia
+Blue gourami
+Blue acara
+Blue ram|german blue ram
+Electric blue ram
+Electric blue acara
+Blue dolphin cichlid
+Frontosa
+Blue peacock cichlid
+Demasoni
+Cobalt zebra cichlid|cobalt blue zebra
+Blue tetra
+Cardinal tetra
+Blue emperor tetra
+Blue neon goby
+Blue-eye rainbowfish|blue eye
+Pseudomugil|forktail blue eye
+Celestial pearl danio
+Blue platy
+Blue molly
+Blue swordtail
+Blue guppy
+Blue betta fish|blue betta splendens
+Halfmoon betta
+Blue killifish
+Blue gularis killifish
+Hippo tang|palette surgeonfish
+Powder blue tang
+Achilles tang
+Blue damselfish
+Yellowtail damselfish
+Blue devil damselfish|blue devil
+Sapphire devil
+Royal gramma
+Blue-spotted stingray|blue spotted stingray
+Bluespotted ribbontail ray
+Blue-spotted grouper
+Coral trout
+Blue streak wrasse
+Cleaner wrasse
+Bluehead wrasse
+Blue tilefish
+Blue mandarin
+Mandarin dragonet
+Blue angelfish
+Queen angelfish
+Emperor angelfish
+Blue ribbon eel|ribbon eel
+Blue triggerfish
+Niger triggerfish
+Picasso triggerfish
+Blue spotted puffer
+Blue chub
+Blue catfish
+Blue sucker
+Blue pike
+Blue walleye
+Blue jack
+Bluefin trevally
+Swordfish
+Sailfish
+Atlantic mackerel
+Mahi mahi|dolphinfish|dorado
+Wahoo
+Flying fish
+Blue cod
+Blue hake
+Blue whiting
+Blue grenadier|hoki
+Blue warehou
+Blue eye trevalla
+Blue-throated wrasse
+Great blue shark
+Blue-gray carpet shark|blue grey carpetshark
+Porbeagle
+Shortfin mako|shortfin mako shark
+Blue skate
+Blue ray
+Blue sea dragon|blue glaucus|glaucus atlanticus|sea swallow
+Portuguese man o' war|portuguese man of war
+By-the-wind sailor|velella
+Blue button jelly|porpita
+Blue blubber jellyfish
+Cannonball jellyfish
+Comb jelly
+Blue starfish|blue linckia
+Blue sea star
+Blue sponge
+Blue sea slug
+Blue dragon nudibranch
+Blue mussel
+Blue clam|maxima clam
+Blue abalone
+Blue periwinkle
+Blue-legged hermit crab
+Electric blue crayfish
+Blue yabby|yabby
+Blue marron|marron
+Blue swimmer crab|blue manna crab|flower crab
+Blue fiddler crab
+Mantis shrimp|peacock mantis shrimp
+Blue velvet shrimp|blue dream shrimp
+Blue tiger shrimp
+Blue krait
+Banded krait
+Blue racer snake
+Blue Malaysian coral snake|blue malaysian coral snake
+Blue pit viper|white lipped island pit viper
+Blue viper
+Blue tree monitor|blue monitor
+Blue-tailed lizard
+Blue-tailed skink lizard|blue tailed skink lizard
+Five-lined skink
+Blue-bellied lizard|western fence lizard
+Blue agama|blue headed agama
+Mwanza flat-headed rock agama|spider man agama
+Electric blue day gecko
+William's dwarf gecko
+Blue-tailed day gecko
+Blue water dragon
+Blue-crested lizard
+Blue chameleon|panther chameleon
+Blue frog
+Blue tree frog
+Blue-sided tree frog
+Blue-legged mantella|blue mantella
+Blue salamander
+Blue-spotted salamander
+Blue axolotl
+Blue tarantula
+Greenbottle blue tarantula
+Cobalt blue tarantula spider
+Gooty sapphire ornamental|peacock parachute spider|gooty sapphire
+Blue jumping spider
+Blue peacock spider
+Blue orchard bee|mason bee
+Blue carpenter bee
+Blue banded bee
+Blue mud dauber
+Blue-winged grasshopper
+Blue-winged wasp
+Blue darner
+Common blue damselfly
+Banded demoiselle
+Beautiful demoiselle
+Blue emperor
+Black-tailed skimmer
+Broad-bodied chaser
+Blue skimmer
+Blue butterfly
+Adonis blue
+Chalkhill blue
+Holly blue
+Silver-studded blue
+Large blue
+Small blue
+Mazarine blue
+Eastern tailed-blue
+Spring azure
+Summer azure
+Mission blue
+El Segundo blue
+Palos Verdes blue
+Fender's blue
+Silvery blue
+Pipevine swallowtail
+Spicebush swallowtail
+Blue triangle|common bluebottle
+Common blue morpho
+Menelaus blue morpho
+Blue mountain swallowtail
+Blue tiger butterfly
+Blue pansy butterfly
+Blue admiral butterfly
+Red-spotted purple
+Purple emperor
+Blue-banded king crow
+Blue beetle
+Blue weevil
+Blue fruit chafer
+Blue tiger beetle
+Six-spotted tiger beetle
+Blue leaf beetle
+Blue jewel beetle
+Blue dung beetle
+Bluebottle fly
+Blue cuckoo wasp|cuckoo wasp
+Blue ant wasp
+Blue-eyed darner
+Blue lacewing
+Blue planthopper
+Blue shield bug
+Bluethroat
+Red-flanked bluetail|bluetail
+Blue robin|white-browed shortwing
+Indian blue robin
+Blue-capped rock thrush
+Blue-fronted redstart
+Blue chaffinch|teide blue chaffinch
+Blue-winged pitta
+Hooded pitta
+Eastern indigo
+British shorthair blue|british blue
+Korat
+Chartreux
+Nebelung
+Blue merle
+Australian cattle dog
+Blue lacy
+Bluetick coonhound|bluetick
+Kerry blue terrier
+Blue pit bull|blue nose pitbull
+Blue weimaraner
+Blue Great Dane
+Blue French bulldog|blue frenchie
+Blue staffy
+Blue Doberman
+Blue chow chow
+Blue roan
+Blue rabbit
+Blue Beveren rabbit
+Blue rex rabbit
+Blue hamster
+Blue gerbil
+Blue rat
+Blue mouse
+Blue chinchilla
+Whio
+Blue-billed duck
+Blue-winged goose
+Blue monkey
+Golden snub-nosed monkey
+Blue-faced honeyeater
+Blue-eyed black lemur
+Blue wildebeest
+Blue duiker
+Blue sheep|bharal
+Nilgai|blue bull
+Blue fox
+Blue bear|tibetan blue bear
+Violet-crowned woodnymph
+Sparkling violetear
+Blue-chinned sapphire
+Blue-tailed emerald
+Blue-headed hummingbird
+Blue-tailed hummingbird
+Blue-faced parrotfinch
+Gouldian finch
+Blue-winged leafbird
+Blue-winged minla
+Blue-throated flycatcher
+Pale blue flycatcher
+Blue-crowned manakin
+Lance-tailed manakin
+Spangled cotinga
+Lovely cotinga
+Plum-throated cotinga
+Blue-backed manakin
+Blue-necked tanager
+Golden-naped tanager
+Swallow tanager
+Blue-winged mountain tanager
+Purple honeycreeper
+Shining honeycreeper
+Hyacinth visorbearer
+Blue-gray noddy
+Blue penguin|fairy penguin|little blue penguin
+Blue-eyed shag
+Blue bustard
+Blue-naped parrot
+Blue-crowned lorikeet
+Rainbow lorikeet
+Eclectus parrot
+Blue lory
+Ultramarine lory
+Blue-streaked lory
+Black-capped lory
+Blue rosella
+Eastern rosella
+Crimson rosella
+Blue bonnet
+Blue-winged grass parakeet|blue winged parrot
+Blue lovebird
+Blue quaker parrot|blue monk parakeet
+Blue Indian ringneck|indian ringneck
+Blue parrotlet|pacific parrotlet
+Blue-headed pionus
+Blue-cheeked amazon
+Cuban amazon
+Blue-throated conure
+Blue-crowned conure
+Blue conure
+Sun conure
+Blue mountain lory
+Blue peacock butterfly
+Blue swimming crab
+Blue coral
+Blue sponge coral
+Blue zoanthid
+Blue anemone
+Blue-spotted jawfish
+Blue pigfish
+Blue tang surgeonfish
+Blue-barred parrotfish
+Queen parrotfish
+Stoplight parrotfish
+Blue chromide
+Blue-lined snapper
+Bluestripe snapper
+Blue-banded goby
+Blue-spotted goby
+Blue-spotted wrasse
+Blue-lined triggerfish
+Blue-dot jawfish
+Blue-faced angelfish
+Regal angelfish
+Majestic angelfish
+Blue-ringed angelfish
+Koran angelfish
+Blue-girdled angelfish
+Blueline tilefish
+Blueback herring
+Blueback salmon
+Blue-gill sunfish
+Longear sunfish
+Redear sunfish
+Blue whitefish
+Blue grouper
+Blue-headed wrasse
+Blue-spotted ray
+Blue-striped grunt
+Bluestriped grunt
+French angelfish
+Blue reef chromis
+Blue-green damsel
+Blue king crab
+Blue-tailed bee-eater
+Blue-throated bee-eater
+European roller
+Abyssinian roller
+Racket-tailed roller
+Blue-bellied roller
+Purple roller
+Blue-throated roller
+Dollarbird
+Blue-winged laughingthrush
+Blue-fronted flycatcher
+Blue-headed bee-eater
+King quail
+Blue-naped pitta
+Azure-winged swallow
+Blue-throated motmot
+Blue-diademed motmot
+Amazonian motmot
+Blue-crowned chlorophonia
+Blue-and-black tanager
+Beryl-spangled tanager
+Masked flowerpiercer
+Blue-backed tanager
+Hooded mountain tanager
+Common bluetail damselfly
+Cyprus blue
+Blue wren
+Splendid wren
+Moon jelly
+Blue antelope
+Blue-throated anole
+Blue slug
+Blue-crowned laughingthrush
+Blue-throated piping guan
+Purple gallinule
+Purple swamphen|pukeko|western swamphen
+Takahe
+Black-naped monarch
+Collared kingfisher
+Forest kingfisher
+Little kingfisher
+Sapphire-vented puffleg
+Western pygmy blue|pygmy blue
+Acmon blue
+Melissa blue
+Cassius blue
+Ceraunus blue
+Marine blue
+Reakirt's blue
+Long-tailed blue|pea blue
+Plains cupid

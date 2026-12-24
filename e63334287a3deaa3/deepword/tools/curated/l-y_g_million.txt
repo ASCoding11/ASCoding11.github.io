@@ -45,3 +45,283 @@ Belo Horizonte
 Chittagong
 Omsk
 Antananarivo
+
+[add]
+mumbai|bombay
+kolkata|calcutta
+chennai|madras
+bengaluru|bangalore
+beijing|peking
+ho chi minh city|saigon
+guangzhou|canton
+yangon|rangoon
+koln|cologne
+kyiv|kiev
+new york city|nyc|new york
+saint petersburg|st petersburg
+gqeberha|port elizabeth
+prayagraj|allahabad
+varanasi|benares
+austin
+san jose
+atlanta
+boston
+miami
+seattle
+detroit
+minneapolis
+denver
+washington dc|washington d c|washington
+san francisco
+baltimore
+st louis|saint louis
+tampa
+orlando
+charlotte
+portland
+sacramento
+pittsburgh
+las vegas
+cincinnati
+kansas city
+columbus
+indianapolis
+cleveland
+nashville
+virginia beach
+providence
+milwaukee
+raleigh
+memphis
+oklahoma city
+louisville
+richmond
+new orleans
+salt lake city
+hartford
+buffalo
+tucson
+honolulu
+tulsa
+fresno
+vancouver
+lisbon
+athens
+naples
+turin
+manchester
+glasgow
+leeds
+liverpool
+lyon
+marseille
+lille
+toulouse
+bordeaux
+frankfurt
+stuttgart
+dusseldorf
+amsterdam
+rotterdam
+zurich
+helsinki
+porto
+seville
+krakow
+katowice
+perm
+krasnodar
+odesa|odessa
+thessaloniki
+yongin
+qiqihar
+mudanjiang
+dandong
+yingkou
+chifeng
+beihai
+zhoukou
+zhumadian
+pingdingshan
+jiaozuo
+xingtai
+cangzhou
+langfang
+qinhuangdao
+zhangjiakou
+chengde
+hengshui
+linfen
+yuncheng
+jincheng
+yangquan
+yan'an|yanan
+ankang
+deyang
+leshan
+yibin
+luzhou
+suining
+guang'an|guangan
+panzhihua
+yuxi
+dali
+yueyang
+xiangtan
+shaoyang
+huaihua
+chenzhou
+yiyang
+loudi
+huangshi
+xiaogan
+huanggang
+jingmen
+ji'an|jian
+zhangzhou
+sanming
+nanping
+ningde
+lishui
+quzhou
+bengbu
+anqing
+chuzhou
+ma'anshan|maanshan
+dezhou
+binzhou
+dongying
+rizhao
+weihai
+zhenjiang
+siping
+mysuru|mysore
+kochi|cochin
+thiruvananthapuram|trivandrum
+kozhikode|calicut
+thrissur
+malappuram
+kollam
+kannur
+chandigarh
+guwahati
+bhubaneswar
+tiruppur
+navi mumbai
+solapur
+asansol
+islamabad
+malang
+yogyakarta
+cebu city|cebu
+johor bahru
+george town|penang
+naypyidaw
+qom
+ahvaz
+najaf
+tel aviv
+kuwait city
+doha
+muscat
+bishkek
+dushanbe
+ulaanbaatar|ulan bator
+colombo
+tunis
+oran
+marrakesh|marrakech
+enugu
+zaria
+uyo
+freetown
+cotonou
+bukavu
+goma
+ekurhuleni
+toluca
+aguascalientes
+san luis potosi
+chihuahua
+hermosillo
+culiacan
+torreon
+morelia
+saltillo
+veracruz
+guatemala city
+san salvador
+tegucigalpa
+san pedro sula
+managua
+san jose costa rica
+panama city
+san juan
+kingston
+cartagena
+bucaramanga
+cucuta
+maracay
+el alto
+cochabamba
+valparaiso
+rosario
+mendoza
+brasilia
+sao luis
+natal
+joao pessoa
+florianopolis
+vitoria
+santos
+sao jose dos campos
+jerusalem
+durg bhilai|bhilai
+taoyuan
+mersin
+zhaotong
+tongren
+anshun
+ziyang
+ya'an|yaan
+guangyuan
+pingliang
+dingxi
+longnan
+zhangye
+baiyin
+hulunbuir
+tongliao
+ulanqab
+jixi
+suihua
+shuangyashan
+jiamusi
+tieling
+fuxin
+chaoyang
+liaoyang
+benxi
+songyuan
+baicheng
+huludao
+pingxiang
+sanmenxia
+xinzhou
+lvliang
+shuozhou
+shangluo
+wuzhou
+baise
+hechi
+laibin
+chongzuo
+heyuan
+meizhou
+xianning
+suizhou
+lincang
+pu'er|puer
+honghe
+wenshan
+chuxiong

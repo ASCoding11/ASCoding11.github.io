@@ -57,9 +57,9 @@
   // on the quay with him: each like him but for one thing you can see the shape of, and what the radio says about it
   var ALIKE = [
     { x: 25.5, z: 30.6, yaw: 2.6, body: 'civm2', tint: RED, hat: true, no: 'Radio: Hat and trousers, but empty hands. Ours never puts his case down.' },
-    { x: 33.4, z: 29.6, yaw: -2, body: 'civm3', tint: '#c9d6e8', hat: true, bag: true, no: 'Radio: Short trousers. Our man is at work.' },
+    { x: 33.4, z: 29.6, yaw: -2, body: 'civm1', tint: '#c9d6e8', hat: true, bag: true, no: 'Radio: Short trousers. Our man is at work.' },
     { x: 20.6, z: 26.8, yaw: 0.4, body: 'civm2', tint: '#b9c6d2', bag: true, no: 'Radio: A case, but no hat. Ours burns easily.' },
-    { x: 27.6, z: 26.4, yaw: 1.2, body: 'civm1', tint: '#a9b79a', hat: true, no: 'Radio: A hat and nothing to carry. That is a holiday.' }];
+    { x: 27.6, z: 26.4, yaw: 1.2, body: 'civm3', tint: '#a9b79a', hat: true, no: 'Radio: A hat and nothing to carry. That is a holiday.' }];
   var TALK = ['Courier: One page from the ledger. One from the accounts office. The same green ink.', 'Auditor: So our leak is not a thief in a dinner suit. It is somebody with a pen.', 'Courier: There are four people in that office.',
     'Auditor: Three of them cannot add. That leaves the accountant.', 'Courier: Shall I see to it?', 'Auditor: Not today. She is doing the wages. Tomorrow.', 'Auditor: Wait here five minutes. We were never seen together.'];
 
@@ -319,7 +319,7 @@
     var tl = m.tl, a = tl.him, b = tl.aud; if (tl.ending) return; tl.ending = true; tl.talk = true; tl.meter = Math.min(tl.meter, 0.3);
     start(b, HERS, 0, 1.4); b.glance = 12; b.done = function () { tl.enter = 0; b.brain = function () {}; };
     a.mode = 'wait'; a.way = null; a.turn = Math.PI / 2; tl.left = 75; tl.back = 7.5;
-    // he puts it down behind him and looks out over the roofs; every so often he looks round, the way you came. She went the other way
+    // he puts it down behind him and stands before the sailors' shrine (court.js); every so often he looks round, the way you came. She went the other way
     tl.bag.parent.remove(tl.bag); RP.R.scene.add(tl.bag); tl.bag.position.set(a.pos.x - 1.05, a.pos.y + 0.16, a.pos.z - 0.2); tl.bag.rotation.set(0, 1.2, 0);
     a.think2 = function (dt) {
       tl.back -= dt; tl.left -= dt; a.warn = tl.back < 1.1 && tl.back > 0; a.looking = false;
@@ -377,14 +377,14 @@
   }
   var DEF = {
     id: 'tail', num: 4, title: 'Forty Paces', where: 'Amalfi · market day', ghost: true,
-    blurb: 'The ledger pays the same courier every market day. Pick him out on the quay, follow him through the town without being noticed, and hear who he meets and why. It is a stroll in the sun, as long as nobody turns round.',
+    blurb: 'Pick out Halcyon\'s courier on the quay, follow him through the town unnoticed, and hear who he meets.',
     tips: ['Tip: when he stops, he is about to look back. Stand between two people and look away.', 'Tip: about twenty metres is right in a square. In an alley, wait at the corner.', 'Tip: a lookout sees only the way he faces. The small map shows which way that is.'],
-    atmos: 'afternoon', start: { x: 33.6, z: 47, y: 2.2, yaw: Math.PI }, alert: false, reinforce: false,
+    atmos: 'market', start: { x: 33.6, z: 47, y: 2.2, yaw: Math.PI }, alert: false, reinforce: false,
     loadout: { corsa: 30, _start: 'fists' },
     setup: setup, clearView: function (m) { return m.step > 0 && !G.over; },   // (camera.js: an upright phone sees past your shoulder)
     clear: function () { if (JOG) { TU.jog = JOG[0]; TU.sprint = JOG[1]; TU.stealthJog = JOG[2]; JOG = null; } var m = G.mission, tl = m && m.tl; if (!tl) return; BT.clear(tl); tl.stalls.forEach(function (o) { RP.R.scene.remove(o); }); if (tl.bag.parent) tl.bag.parent.remove(tl.bag); if (BLOCKS) BLOCKS.forEach(function (b) { b.off = true; }); RP.HUD.tail = null; },
     steps: [
-      { text: 'Pick out the courier', sub: { keys: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and press E when you are sure.', pad: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and press Y when you are sure.', touch: 'Straw hat, long trousers, square case in his hand: all three. Look at a man and tap the button when you are sure.' }, at: null,
+      { text: 'Pick out the courier', sub: { keys: 'Straw hat, long trousers and a square case: all three. Look at a man and press E.', pad: 'Straw hat, long trousers and a square case: all three. Look at a man and press Y.', touch: 'Straw hat, long trousers and a square case: all three. Look at a man and tap the button.' }, at: null,
         enter: function (m) { if (m.step) return; radio(m, 1.2, 'Radio: Welcome back to dry land. Our courier is on the quay: straw hat, long trousers, square case in his hand.', 6); radio(m, 7.5, 'Radio: Plenty of men have two of those. Only one has all three. The shirt is dark red, if that helps.', 4.5); },
         check: function (m, dt) {
           var tl = m.tl; if (tl.found) return true; thin(tl); pick(m); tl.t0 = (tl.t0 || 0) + dt;
@@ -402,7 +402,7 @@
         check: function (m, dt) { return on(m, dt, 'meet'); } },
       { text: 'Get close enough to hear them', sub: 'Listen from the corner of the cathedral, out of their sight.', at: CORNER, checkpoint: true,
         check: function (m, dt) { feel(m, dt); return !m.losing && talk(m, dt); } },
-      { text: 'Take the case, or follow the woman', sub: { keys: 'The case is at his heels: sneak up (C) while he looks at the roofs. Or sneak past him, and follow the woman in the wide hat.', pad: 'The case is at his heels: sneak up (click the right stick) while he looks at the roofs. Or sneak past him, and follow the woman in the wide hat.', touch: 'The case is at his heels: tap Sneak and take it while he looks at the roofs. Or sneak past him, and follow the woman in the wide hat.' }, at: null, checkpoint: true,
+      { text: 'Take the case, or follow the woman', sub: { keys: 'The case is at his heels: sneak up (C) while he looks at the shrine. Or sneak past him, and follow the woman in the wide hat.', pad: 'The case is at his heels: sneak up (click the right stick) while he looks at the shrine. Or sneak past him, and follow the woman in the wide hat.', touch: 'The case is at his heels: tap Sneak and take it while he looks at the shrine. Or sneak past him, and follow the woman in the wide hat.' }, at: null, checkpoint: true,
         enter: function (m) { if (m.step !== 5) return; part2(m); radio(m, 0.6, 'Radio: That accountant is ours. The case is their proof. The woman is going to the office, and we have never found it.', 5); radio(m, 5.8, 'Radio: One or the other. You have only two feet.', 3.5); },
         check: function (m, dt) { if (m.tl.bye == null) feel(m, dt); return !m.losing && ending(m, dt); } }
     ],
@@ -421,5 +421,5 @@
     m.downs = m.looks.filter(function (o) { return !o.alive; }).length; RP.emit('callout', 'Nobody saw that');
     if (m.downs >= 3 && m.unseen && m.step < 5 && RP.Goals) RP.Goals.earn('sweep');
   });
-  RP.Tail = { ROUTE: ROUTE, HERS: HERS, CROWD: CROWD, AT: AT, CORNER: CORNER, feel: feel, chill: function (m) { chill(m, m.tl.mark); } };
+  RP.Tail = { ROUTE: ROUTE, HERS: HERS, CROWD: CROWD, AT: AT, CORNER: CORNER, hat: hat, carry: carry, caseMesh: caseMesh, feel: feel, chill: function (m) { chill(m, m.tl.mark); } };
 })();

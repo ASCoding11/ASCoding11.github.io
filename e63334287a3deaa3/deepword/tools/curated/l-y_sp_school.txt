@@ -47,3 +47,139 @@ marching band
 pickleball
 archery
 rodeo
+
+[add]
+Track and field|track & field
+Field hockey
+Ice hockey
+Outdoor track
+Distance running
+Sprinting|sprints
+Discus
+Triple jump
+Mile run|the mile
+800 meters
+400 meters
+100 meter dash
+4x100 relay
+4x400 relay
+Cross-country skiing
+Biathlon
+Ski jumping
+Freestyle skiing
+Ski racing
+Curling
+Figure skating
+Speed skating
+Roller hockey|inline hockey
+Boxing
+Kickboxing
+Muay Thai
+Brazilian jiu-jitsu|jiu-jitsu
+Sumo
+Kendo
+Aikido
+Kung fu
+Wushu
+Freestyle wrestling
+Greco-Roman wrestling
+Folkstyle wrestling
+Olympic weightlifting
+Climbing|sport climbing
+Bouldering
+Trail running
+Duathlon
+Modern pentathlon
+Pentathlon
+Heptathlon
+Artistic swimming
+Springboard diving
+Canoeing
+Canoe slalom
+Outrigger canoeing
+Crew
+Sculling
+Fishing
+Shooting|sport shooting
+Skeet shooting
+Sporting clays
+Smallbore rifle
+Croquet
+Fives
+Racquetball
+Sepak takraw
+Goalball
+Wheelchair basketball
+Unified soccer
+Unified bowling
+Unified track
+Unified flag football
+Sled hockey|para ice hockey
+Kabaddi
+Kho kho
+Shinty
+Ladies gaelic football
+Rugby union
+Touch rugby
+Tag rugby
+Touch football
+Indoor soccer
+Seven on seven football
+Nine man football
+Pesapallo
+Korfball
+Tchoukball
+Floorball
+Bandy
+Ringette
+BMX
+Track cycling
+Road cycling
+Cyclocross
+Show jumping
+Dressage
+Eventing
+Barrel racing
+Bull riding
+Team roping
+Goat tying
+Pole bending
+Breakaway roping
+Tie-down roping|calf roping
+Steer wrestling
+Saddle bronc riding
+Bareback riding
+Trampoline
+Tumbling
+Acrobatic gymnastics
+Rhythmic gymnastics
+Artistic gymnastics
+Kick line
+Color guard
+Drumline
+Majorettes
+Baton twirling
+JROTC drill|military drill
+JROTC raiders|raider challenge
+Marksmanship
+Team handball
+Ping pong
+Sand volleyball
+Jump rope|competitive jump rope
+Obstacle course racing
+Racewalking
+Sabre|saber
+Epee
+Foil
+Swim and dive
+Girls wrestling
+Girls flag football
+Dragon boating
+Ice skating
+Speed climbing
+Water skiing
+Mountain bike racing
+Snowboard cross
+Nordic combined
+Rugby fives
+Eton fives

@@ -36,3 +36,522 @@ zurcher geschnetzeltes
 tafelspitz
 germknodel
 basler lackerli
+
+[add]
+Schnitzel Wiener Art
+Rahmstrudel
+Milchrahmstrudel
+Topfenpalatschinken
+Topfenknodel
+Zwetschgenknodel
+Mohnstrudel
+Nusstrudel
+Kirschstrudel
+Topfentorte
+Malakofftorte
+Semmel
+Salzstangerl
+Kipferl
+Nussbeugel
+Mohnbeugel
+Burenwurst
+Sacherwurst
+Blutwurst
+Leberwurst
+Selchfleisch
+Geselchtes
+Krautfleckerl
+Schinkenfleckerl
+Grammelknodel
+Speckknodel
+Kaspressknodel
+Spinatknodel
+Serviettenknodel
+Fleischknodel
+Leberknodelsuppe
+Griessnockerlsuppe
+Kaspressknodelsuppe
+Rindsuppe
+Gulaschsuppe
+Erdapfelsuppe
+Klachelsuppe
+Steirisches Wurzelfleisch
+Steirischer Backhendlsalat
+Brettljause
+Jause
+Pinzgauer Kasnocken
+Kärntner Reindling
+Reindling
+Kletzenbrot
+Lebkuchen hearts
+Spitzbuben
+Ischler Torte
+Ischler cookies
+Husarenkrapfen
+Kokosbusserl
+Zimtsterne
+Kekse
+Rumkugeln
+Manner Schnitten
+Napoli wafers
+Zotter chocolate
+Heindl chocolate
+Bensdorp
+Austrian chocolate
+Sissi Taler
+Pischinger torte
+Esterhazy schnitte
+Golatsche|Kolatsche
+Einspanner
+Verlangerter
+Kleiner Brauner
+Grosser Brauner
+Viennese coffee
+Kaiser Melange
+Franziskaner coffee
+Fiaker coffee
+Pharisaer
+Almdudler lemonade
+Skiwasser
+Holunder syrup
+Elderflower syrup
+Hollerkoch
+Apfelsaft gespritzt
+Schwedenbombe
+Krautsalat
+Röstkartoffeln
+Petersilerdapfel
+Schupfnudeln
+Pressknodel
+Tiroler Speckknodel
+Schlipfkrapfen
+Vorarlberger Kasspatzle
+Wiener Saftgulasch
+Fiakergulasch
+Erdäpfelgulasch
+Szegediner Gulasch
+Paprikahendl
+Backfisch
+Steckerlfisch
+Wiener Rostbraten
+Rindsroulade
+Gekochtes Rindfleisch
+Beinfleisch
+Kalbsbeuschel
+Kalbsrahmgulasch
+Kalbsvögerl
+Stelze
+Schweinsstelze
+Surschnitzel
+Hendlbrust
+Martinigansl
+Gansl
+Krenfleisch
+Kren
+Estragonsenf
+Kremser Senf
+Apfelkren
+Schnittlauchsauce
+Gurkensalat
+Krautsalat mit Speck
+Linsen mit Knodel
+Bohnensalat
+Käferbohnen
+Eierschwammerl
+Schwammerlsauce
+Wachauer Marille
+Marillenmarmelade
+Ribiselmarmelade
+Powidl plum jam
+Zwetschgenroster
+Topfenschmarrn
+Griessschmarrn
+Scheiterhaufen
+Ofenschlupfer
+Rohrnudeln
+Wuchteln
+Reisauflauf
+Kaiser Franz Josef cake
+Marmorkuchen
+Biskuitroulade
+Punschtorte
+Demel
+Aida torte
+Wiener Wäschermädel
+Bauernkrapfen
+Strauben
+Kiachl
+Prügeltorte
+Spritzkrapfen
+Liebesknochen
+Mozart torte
+Schwarzbrot
+Bauernbrot
+Mischbrot
+Vinschgauer
+Laugenstange
+Kornspitz
+Schneeballen
+Grammelschmalz
+Vorarlberger Bergkäse
+Tiroler Graukäse
+Montafoner Sauerkäse
+Gailtaler Almkäse
+Bachensteiner
+Moosbacher
+Butterkäse
+Rahmkäse
+Almkäse
+Glundner Käse
+Steirerkäse
+Schlierbacher
+Formaggio d'alpe ticinese
+Bloderkäse
+Sauerkäse
+Tomme fleurette
+Vacherin fondue
+Fondue moitié-moitié
+Fondue neuchâteloise
+Fondue fribourgeoise
+Berner Rösti|Rösti Bernoise
+Pastetli
+Luzerner Chügelipastete
+Fleischvögel
+Hackbraten
+Geschnetzeltes
+Kalbsbratwurst
+Klöpfer
+Saucisse aux choux
+Saucisson vaudois
+Boutefas
+Atriaux
+Mostbröckli
+Rauchwurst
+Chäsbrätel
+Brunsli
+Basler Brunsli
+Mailänderli
+Chräbeli
+Anisbrötli
+Willisauer Ringli
+Luxemburgerli
+Engadiner Nusstorte
+Gâteau du Vully
+Salée au sucre
+Gâteau à la crème
+Bricelets
+Merveilles
+Cuchaule
+Bénichon
+Moutarde de Bénichon
+Cardon genevois
+Longeole de Genève
+Filets de perche
+Croûte au fromage
+Birnweggen
+Fasnachtschüechli
+Basler Mehlsuppe
+Bündner Gerstensuppe
+Minestrone ticinese
+Busecca
+Polenta ticinese
+Risotto con luganighe
+Luganighe
+Luganighetta
+Brasato
+Marroni
+Roasted chestnuts
+Vermicelles
+Chestnut puree
+Meringues de Gruyère
+Crème de la Gruyère
+Swiss meringue
+Ovomaltine crunchy
+Caotina
+Café crème
+Schale
+Milk chocolate
+Lindt Lindor
+Lindt Excellence
+Lindt gold bunny
+Sprüngli
+Läderach
+Frey chocolate
+Cailler
+Villars chocolate
+Camille Bloch
+Ragusa
+Torino chocolate
+Kägi
+Halba
+Teuscher
+Max Felchlin
+Nestlé milk chocolate
+Milka
+Suchard
+Sugus
+Ricola candy
+Ricola lemon mint
+Swiss cough drops
+Ragusa bar
+Kambly biscuits
+Wernli
+Hug biscuits
+Zweifel chips
+Aromat
+Maggi
+Thomy mayonnaise
+Thomy mustard
+Cenovis
+Butterzopf
+Ruchbrot
+Halbweissbrot
+Bürli
+St. Galler Bürli
+Tessinerbrot
+Weggli
+Nussgipfel
+Schoggigipfeli
+Schoggistängeli
+Prussiens
+Carac tartlet
+Schnitzelsemmel
+Blunzengröstl
+Schlutzkrapfen Tyrolean
+Tiroler Speck
+Krautspätzle
+Spinatspätzle
+Käsknöpfle
+Knöpfle
+Grießknödel
+Erdbeerknödel
+Nougatknödel
+Mohnknödel
+Krautstrudel
+Fleischstrudel
+Gemüsestrudel
+Blunzenstrudel
+Lungenstrudel
+Bauernschmaus
+Forelle Müllerin
+Rindsgulasch
+Kalbsgulasch
+Gefüllte Paprika
+Butterschnitzel
+Pariser Schnitzel
+Naturschnitzel
+Rahmschnitzel
+Jägerschnitzel
+Holzfällersteak
+Zwiebelfleisch
+Kümmelbraten
+Hirschgulasch
+Wildgulasch
+Rehbraten
+Rehrücken
+Schulterscherzel
+Semmelkren
+Dillfisolen
+Rahmfisolen
+Kürbisgemüse
+Kohlgemüse
+Rahmspinat
+Leberreissuppe
+Backerbsensuppe
+Knoblauchcremesuppe
+Kürbiscremesuppe
+Schwammerlsuppe
+Saure Suppe
+Sterz
+Türkensterz
+Schmalzbrot
+Topfenaufstrich
+Belegte Brötchen
+Kümmelweckerl
+Mohnweckerl
+Handsemmel
+Polsterzipf
+Nusskipferl
+Wachauer Laberl
+Waldviertler Knödel
+Topfen-Obers-Torte
+Linzerschnitten
+Nussbusserl
+Lebzelten
+Mariazeller Lebkuchen
+Weihnachtskekse
+Bratapfel
+Marillenkuchen
+Zwetschgenfleck
+Apfelschlangel
+Apfelradln
+Schneenockerl
+Kanarimilch
+Semmelschmarrn
+Kirschenmichl
+Kirschenplotzer
+Liwanzen
+Schlagobers
+Kaffee mit Schlag
+Wiener Eiskaffee
+Maria Theresia coffee
+Großer Schwarzer
+Kleiner Schwarzer
+Süßmost
+Chocolat Stella
+Favarger
+Alprose
+Munz
+Maestrani
+Ovomaltine Crunchy Cream
+Ovomaltine chocolate
+Ovomaltine Crisp Müesli
+Wernli Choco Petit Beurre
+Zweifel Graneo
+Chirat
+Formaggini
+Büscion
+Zincarlin
+Piora cheese
+Alpkäse
+Hobelkäse
+Bündner Bergkäse
+Gschwellti
+Käsewähe
+Apfelwähe
+Zwetschgenwähe
+Rhabarberwähe
+Aprikosenwähe
+Kirschenwähe
+Spinatwähe
+Zwiebelwähe
+Fotzelschnitten
+Ofenküchlein
+Schoggiküchlein
+Schoggicrème
+Schoggikuchen
+Chriesitorte
+Zuger Chriesi
+Badener Chräbeli
+Zigerkrapfen
+Plain in pigna
+Puschlaver Torte
+Berner Haselnusslebkuchen
+Luzerner Lebkuchen
+Solothurner Torte
+Appenzeller Biber
+Appenzeller Mostbröckli
+Toggenburger Bauernschüblig
+Thurgauer Apfeltorte
+Thurgauer Apfelsaft
+Zürcher Pfarrhaustorte
+Guetzli
+Fastenwähe
+Nidletäfeli
+Rahmtäfeli
+Caramelköpfli
+Griessköpfli
+Fondue vaudoise
+Fondue aux tomates
+Assiette valaisanne
+Viande séchée du Valais
+Jambon cru du Valais
+Lard sec du Valais
+Tarte aux abricots
+Tarte aux pruneaux
+Tarte au vin cuit
+Vin cuit
+Raisinée
+Gâteau aux noix
+Gâteau de Bénichon
+Soupe de chalet
+Soupe à la courge
+Soupe aux pois
+Taillaule
+Ramequin au fromage
+Polenta e brasato
+Polenta e coniglio
+Risotto ai funghi
+Amaretti ticinesi
+Sacherwürfel|Sacher-Würfel
+Schaffhauserzungen|Schaffhauser Zungen
+Zigerbrüüt|Glarner Zigerbrüüt
+Bölletünne|Schaffhauser Bölletünne
+Zuger Röteli|Röteli
+Zürcher Ratsherrentopf|Ratsherrentopf
+Zibelewaie|Basler Zibelewaie
+Klostertorte|St. Galler Klostertorte
+Appenzeller Siedwurst|Siedwurst
+Dreikönigskuchen|Three Kings cake
+Osterfladen|Ostertorte
+Nidelwähe|Nidelchueche
+Tresse|Pain tressé
+Torta di pane|Torta di pane ticinese
+Gazosa|Ticino gazosa
+Gerber fondue|Fondue Gerber
+Zürcher Rösti|Rösti Zurich style
+Kartoffelstock|Härdöpfelstock|Stocki
+Chäschüechli|Käseküchlein
+Bretzeli|Kambly Bretzeli
+Frey Branches|Branche
+Frigor|Cailler Frigor
+FrischSchoggi|Läderach FrischSchoggi
+Prügeli|Munz Prügeli|Choco Prügeli
+Holundersirup|Hollersaft|Holundersaft
+Böhmische Dalken|Dalken
+Waldviertler Mohntorte|Mohntorte
+Pinzgauer Bladl|Bladl
+Pogatscherl|Grammelpogatscherl
+Einbrennsuppe|Brennsuppe
+Schöberlsuppe|Schöberl
+Fleischlaberl|Faschierte Laibchen|Fleischlaibchen
+Brathendl|Grillhendl
+Erdäpfelnudeln|Kartoffelnudeln
+Vorarlberger Riebel|Riebel|Ribel
+Langos|Lángos
+Gulaschsemmel
+Cailler Femina
+Ragusa Blond
+Torino Blond
+Pago
+Rauch Happy Day
+Pfanner tea
+Schoggiweggli
+Chriesibrägel
+Glarner Pastete
+Badener Steine
+Grießnockerl
+Eierschwammerlgulasch
+Schwammerlgulasch
+Erdäpfelkas
+Kärntner Laxn
+Lavanttaler Mostbirne
+Ennstaler Steirerkas
+Stanitzel
+Schaumrollen
+Trüffeltorte
+Rigó Jancsi
+Somlauer Nockerl
+Topfenkolatschen
+Nussschnecke
+Mohnschnecke
+Bärentatzen
+Punschkrapferl
+Saucisson neuchâtelois
+Boudin vaudois
+Jambon de la borne
+Pain d'anis
+Biscômes
+Cuchaule AOP
+Pain paillasse
+Paillasse
+Pain mi-blanc
+Croûtes aux morilles
+Morilles à la crème
+Rösti mit Speck
+Speckrösti
+Gemüserösti
+Polenta Taragna
+Brasato al Merlot
+Mazzafegati
+Cicitt

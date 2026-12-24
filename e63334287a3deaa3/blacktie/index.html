@@ -49,7 +49,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* moving through a menu with a gamepad: the focused control always shows its ring */
 .padnav button:focus,.padnav select:focus,.padnav input:focus,.padnav a.btn:focus{outline:2px solid var(--gold);outline-offset:3px}
-.mcard:focus-visible,.padnav .mcard:focus{border-color:var(--gold)}
+.mcard:focus-visible,.padnav .mcard:focus,.mfilm:focus-visible,.padnav .mfilm:focus{border-color:var(--gold)}
 /* ---------- screens */
 .screen{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
   padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
@@ -72,7 +72,7 @@ button:focus-visible,select:focus-visible,input:focus-visible,a.btn:focus-visibl
 .btn.primary{background:var(--gold);color:#1d1a10;border-color:var(--gold)}
 .btn.primary:hover{background:#f2d27f}
 h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 14px}
-.shead{display:flex;align-items:center;gap:18px;margin-bottom:16px} .shead h2{margin:0}
+.shead{display:flex;align-items:center;gap:18px;margin-bottom:16px} .shead h2{margin:0} .tally{font:600 15px/1.25 var(--f-ui);color:var(--gold)} .shead .tally{margin-left:auto;text-align:right} @media (max-width:640px) and (orientation:portrait){ .shead{gap:12px} .shead .tally{font-size:13px} } #titleTally:not([hidden]){display:block;margin:0 0 14px}
 #missions .wrap{width:min(1240px,100%);max-height:100%;display:flex;flex-direction:column}
 #missionList{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;grid-auto-rows:max-content;overflow:auto;min-height:0;padding:3px;margin:-3px;scrollbar-width:thin;scrollbar-color:rgba(246,241,231,.3) transparent}
 .mcard{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:4px;min-height:44px}
@@ -118,7 +118,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 @media (max-height:480px) and (orientation:landscape){   /* a phone on its side: the goals go beside the text, not under it */
   .mcard:not(.job){grid-column:1/-1;display:grid;grid-template-columns:1.2fr 1fr;column-gap:26px;align-content:start} .mcard:not(.job)>*{grid-column:1} .mcard:not(.job)>.goals{grid-column:2;grid-row:1/9;margin:2px 0 0}
   #pause .card:has(#pGoals:not([hidden])){max-width:760px!important;display:grid;grid-template-columns:1fr 1.1fr;column-gap:24px;align-items:start} #pause .card>:not(.menu,#pGoals){grid-column:1/-1} #pause .card .menu{grid-column:1;grid-row:4} #pause .card:has(#pGoals:not([hidden])) .menu .btn{padding:7px 8px} #pGoals{grid-column:2;grid-row:4;margin:0}
-  #results .card:has(#resGoals:not([hidden])){max-width:620px!important;display:grid;grid-template-columns:1fr 1.15fr;column-gap:26px} #results .card>:not(#resRows,#resGoals){grid-column:1/-1}
+  #results .card:has(#resGoals:not([hidden])){max-width:620px!important;display:grid;grid-template-columns:1fr 1.15fr;column-gap:26px} #results .card>:not(#resRows,#resGoals,#resDay){grid-column:1/-1} #resRows,#resDay{grid-column:1} #resGoals{grid-column:2;grid-row:3/span 2}
 }
 @media (max-height:480px){
   .screen{padding-top:12px;padding-bottom:12px} .card{padding:16px 22px} h2{font-size:26px;margin-bottom:8px} .shead{margin-bottom:10px}
@@ -134,7 +134,7 @@ h2{font:700 32px/1.1 var(--f-title);font-variant-numeric:lining-nums;margin:0 0 
 #mapTop{position:absolute;left:max(14px,env(safe-area-inset-left));right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none} #mapTop button{pointer-events:auto}
 #mapTop>div{background:rgba(10,15,28,.82);border-radius:12px;padding:9px 16px 10px;min-width:0} #mapTop h2{font-size:24px;margin:0} #mapTop p{margin:2px 0 0;font-size:14px;line-height:1.35;color:rgba(246,241,231,.9)}
 #mapZoom{position:absolute;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px} #mapZoom .btn{width:46px;height:46px;padding:0;font-size:24px;line-height:1;background:rgba(10,15,28,.82)} #mapZoom svg{width:20px;height:20px;fill:currentColor}
-#mapKey{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:5px 18px;width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;background:rgba(10,15,28,.82);border-radius:12px;padding:9px 16px;font-size:13.5px;pointer-events:none} #mapKey span{display:flex;align-items:center;gap:8px;white-space:nowrap} #mapKey span[hidden]{display:none}
+#mapKey{position:absolute;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:5px 18px;width:max-content;max-width:calc(100% - 28px);box-sizing:border-box;background:rgba(10,15,28,.97);border-radius:12px;padding:9px 16px;font-size:13.5px;pointer-events:none} #mapKey span{display:flex;align-items:center;gap:8px;white-space:nowrap} #mapKey span[hidden]{display:none}
 #mapKey i{width:11px;height:11px;box-sizing:border-box;flex:none} #mapKey .you{background:#fff;clip-path:polygon(50% 0,100% 100%,50% 76%,0 100%);height:13px} #mapKey .goal{background:#f2c14e;transform:rotate(45deg) scale(.85)} #mapKey .out{border:2.4px solid #8fd6a0;border-bottom:0;border-radius:6px 6px 0 0} #mapKey .now{background:#ea5546;border-radius:50%} #mapKey .was{border:2.2px solid #ff8577;border-radius:50%}
 /* ---------- HUD (js/hud.js). Quiet by default: words sit on a soft shadow, never in a box, and the middle is for aiming.
    --m is the margin to the screen's edge; zoom makes the whole of it larger on tall windows. What can grow (hints,
@@ -331,10 +331,32 @@ body.touch #speed{right:auto;left:calc(var(--l) + 6px);bottom:auto;top:calc(var(
   #tWheel{right:calc(14px + env(safe-area-inset-right));top:auto;bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} #tUse{right:14px;bottom:calc(250px*var(--k) + 54px + env(safe-area-inset-bottom));max-width:calc(50vw - 34px);padding:8px 14px}
 }
 @media (orientation:portrait) and (max-height:620px){ body{--k:.84} }
+@media (max-height:345px) and (orientation:landscape){ body.touch #hud:has(#card.on,#subs div) #objective span{display:none} body.touch #card:not(.on),body.touch #card:not(.on)>*{transition:none} }   /* the smallest phones: the hint waits for the mission's name and the radio */
 @media (max-height:345px){ body.touch #hud{gap:5px} body.touch #subs{font-size:13px} body.touch #callout{font-size:14.5px} }
 @media (max-width:340px){ #tMap{width:76px;height:76px} body{--k:.78} body.touch #hud{grid-template-columns:76px minmax(0,1fr) 40px} body.touch #minimap{width:76px;height:76px} body.touch #card b{font-size:28px} body.touch #objective span{font-size:11.5px} }
 @media (min-width:760px) and (min-height:700px){ body{--k:1.2} body.touch #hud{--m:20px} #tMap{left:max(20px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top))} }
 @media (max-height:335px){ body{--k:.9} }
+/* ---------- films: two bars, the mission's name, what is said, Skip. The HUD comes in as the bars open */
+#hud{transition:opacity .7s} body.film #hud{opacity:0;transition:none} body.film #touch{visibility:hidden} body.film #wheel{display:none}
+#film{position:fixed;inset:0;z-index:20;pointer-events:none;overflow:hidden;font-family:var(--f-ui);--bar:11vh;--l:max(5vw,env(safe-area-inset-left));--r:max(5vw,env(safe-area-inset-right))}
+#film .bar{position:absolute;left:0;right:0;height:var(--bar);background:#05070c;transition:transform 1.1s cubic-bezier(.45,0,.2,1)} #film .bar.t{top:0;transform:translateY(-101%)} #film .bar.b{bottom:0;transform:translateY(101%)} #film.on .bar{transform:none}
+#fDark{position:absolute;inset:0;background:#05070c;opacity:0} #fDark.go{transition:opacity .45s}
+#fTitle{position:absolute;left:var(--l);bottom:calc(var(--bar) + 7vh);max-width:min(860px,84vw);text-shadow:0 1px 3px rgba(6,9,18,.8),0 0 26px rgba(6,9,18,.7);opacity:0;transition:opacity .7s;isolation:isolate} #fTitle.on{opacity:1}
+#fTitle::before{content:"";position:absolute;z-index:-1;inset:-16vh -26vw -18vh -14vw;background:radial-gradient(closest-side,rgba(6,9,18,.66),rgba(6,9,18,.34) 55%,rgba(6,9,18,0))}   /* (over a bright sea) */
+#fTitle>*{display:block;opacity:0;transform:translateY(12px);transition:opacity .8s,transform .9s cubic-bezier(.2,.6,.2,1)} #fTitle.on>*{opacity:1;transform:none} #fTitle.on b{transition-delay:.18s} #fTitle.on span{transition-delay:.4s}
+#fTitle small{font:600 15px/1 var(--f-cond);letter-spacing:.26em;text-transform:uppercase;color:var(--gold)} #fTitle b{font:700 clamp(44px,10.5vh,104px)/.98 var(--f-title);margin:12px 0 10px -3px;font-variant-numeric:lining-nums} #fTitle span{font-size:clamp(14px,2.1vh,20px);font-weight:500;letter-spacing:.01em}
+#fSay{position:absolute;left:0;right:0;bottom:calc(var(--bar) + 2.4vh);display:flex;justify-content:center;opacity:0;transition:opacity .25s} #fSay.on{opacity:1}
+#fSay div{max-width:min(760px,82vw);padding:3px 14px 4px;border-radius:4px;background:rgba(8,12,22,.5);text-align:center;text-wrap:balance;font:500 clamp(16px,2.35vh,23px)/1.42 var(--f-ui);text-shadow:0 1px 2px rgba(6,9,18,.9)} #fSay b{font-weight:600;color:var(--gold);margin-right:8px}
+#fSkip{position:absolute;right:var(--r);bottom:calc((var(--bar) - 40px)/2);height:40px;padding:0 4px;border:0;background:none;color:rgba(246,241,231,.62);font:600 14px/40px var(--f-ui);display:flex;align-items:center;gap:9px;opacity:0;visibility:hidden;transition:opacity .4s,color .2s} #film.on #fSkip{opacity:1;visibility:visible;pointer-events:auto}
+#fSkip kbd{font:600 12px/1 var(--f-ui);padding:5px 8px;border-radius:5px;border:1px solid rgba(246,241,231,.34);color:inherit} #fSkip.arm,#fSkip:hover{color:var(--gold)} #fSkip.arm kbd{border-color:var(--gold)}
+@media (max-height:520px){#film{--bar:12vh} #fTitle{bottom:calc(var(--bar) + 5vh)} #fTitle small{font-size:12px} #fTitle b{font-size:44px;margin:6px 0 4px -2px} #fSay div{font-size:14.5px;padding:2px 10px 3px}}
+@media (orientation:portrait){#film{--bar:19vh;--l:22px;--r:22px} #fTitle{bottom:calc(var(--bar) + 4vh)} #fTitle b{font-size:clamp(40px,13vw,72px)} #fSay{bottom:auto;top:calc(100% - var(--bar) + 12px)} #fSay div{max-width:92vw;background:none;font-size:clamp(15px,4.1vw,20px)} #fSkip{bottom:auto;top:max(calc((var(--bar) - 46px)/2),env(safe-area-inset-top))}}   /* (held upright: the words have the lower bar to themselves, Skip is in the upper one) */
+body.touch #fSkip{height:46px;line-height:46px;padding:0 14px;font-size:15px;color:rgba(246,241,231,.8)} @media (orientation:landscape){body.touch #fSkip{bottom:max(2px,calc((var(--bar) - 46px)/2))}}
+/* a mission's film once more: a small button in the corner of its card */
+.mwrap{position:relative;display:grid}
+.mfilm{position:absolute;top:8px;right:8px;height:26px;padding:0 11px 0 10px;border-radius:13px;background:rgba(246,241,231,.07);border:1px solid var(--line);color:var(--ink);font:600 12.5px/24px var(--f-cond);letter-spacing:.05em;white-space:nowrap} .mfilm:hover{border-color:var(--gold);color:var(--gold)}
+.mfilm::before{content:"";display:inline-block;border:4.5px solid transparent;border-left:7px solid var(--gold);border-right:0;margin-right:7px} .mfilm::after{content:"";position:absolute;inset:-9px}
+@media (max-height:480px) and (orientation:landscape){ .mwrap{grid-column:1/-1} .mfilm{right:calc((100% - 62px)/2.2 + 44px)} }
 </style>
 </head>
 <body>
@@ -396,6 +418,11 @@ if (!window.BT_LOCKED) LoadScreen.open({
   <button class="tb" id="tPause" data-tap data-ic="pause" data-bare aria-label="Pause" data-no-ad-refresh></button>
 </div>
 <div id="fps" hidden></div>
+<!-- films (js/cine.js) -->
+<div id="film" data-noi18n hidden><i class="bar t"></i><i class="bar b"></i>
+  <div id="fTitle"><small></small><b></b><span></span></div><div id="fSay"></div>
+  <button id="fSkip" data-no-ad-refresh><span></span><kbd></kbd></button><i id="fDark"></i>
+</div>
 
 <div id="btLocked" style="display:none;position:fixed;inset:0;z-index:99;place-items:center;background:#0d1220;color:#f6f1e7;font:600 18px system-ui,sans-serif;text-align:center;padding:24px"><div>Not available yet.<br><a href="/" style="color:#e8c46a;font-weight:500;font-size:15px">Back to the site</a></div></div>
 
@@ -407,7 +434,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
 </div></div>
 
 <div class="screen" id="title" hidden><div class="title">
-  <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1>
+  <div><h1><em>A Lantern Bureau file</em><span>Agent</span><b>00X</b></h1><span class="tally" id="titleTally" data-noi18n hidden></span>
   <p>Amalfi, late summer. A fixer for the Halcyon Group is laundering money through a villa above the sea. Get in, get the ledger, get out.</p></div>
   <div class="menu">
     <p id="swapNote" hidden>The graphics are now on Low, because the game was slow on this computer. You can change that in Settings.</p>
@@ -420,7 +447,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
   </div>
 </div></div>
 
-<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Missions</h2></div><div id="missionList"></div></div></div>
+<div class="screen" id="missions" hidden><div class="wrap"><div class="shead"><button class="btn" id="missionsBack">Back</button><h2>Missions</h2><span class="tally" id="tally" data-noi18n></span></div><div id="missionList"></div></div></div>
 
 <div class="screen" id="map" hidden><canvas id="mapView"></canvas>
   <div id="mapTop"><div><h2>Map</h2><p id="mapGoal" data-noi18n></p></div><button class="btn primary" id="mapBack">Close</button></div>
@@ -439,7 +466,7 @@ if (!window.BT_LOCKED) LoadScreen.open({
 </div></div>
 
 <div class="screen" id="results" hidden><div class="card" style="max-width:420px">
-  <div id="resTitle"></div><div id="resName"></div><div id="resRows"></div><div id="resGoals" class="gbox" hidden></div>
+  <div id="resTitle"></div><div id="resName"></div><div id="resRows"></div><div id="resGoals" class="gbox" hidden></div><div id="resDay" class="gbox" hidden></div>
   <div class="row"><button class="btn primary" id="resNext">Next mission</button><button class="btn" id="resRetry">Retry</button><button class="btn" id="resMenu">Title</button></div>
 </div></div>
 
@@ -530,8 +557,8 @@ if (!window.BT_LOCKED) LoadScreen.open({
 (function () {
   if (window.BT_LOCKED) { document.getElementById('btLocked').style.display = 'grid'; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/searchlight.js', 'js/lamplight.js', 'js/sunmap.js', 'js/shades.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/grass.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/sea.js',
-    'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/aboard.js', 'js/marks.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/guards.js', 'js/pursuit.js', 'js/roadblock.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/tailbeats.js', 'js/tail.js', 'js/door.js', 'js/jobs.js', 'js/goals.js', 'js/main.js',
+  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/core.js', 'js/audio.js', 'js/music.js', 'js/input.js', 'js/render.js', 'js/searchlight.js', 'js/lamplight.js', 'js/sunmap.js', 'js/shades.js', 'js/sky.js', 'js/tex.js', 'js/world.js', 'js/build.js', 'js/scans.js', 'js/maptex.js', 'js/landmat.js', 'js/openings.js', 'js/flora.js', 'js/grass.js', 'js/rocks.js', 'js/cars.js', 'js/craft.js', 'js/mapkit.js', 'js/houses.js', 'js/landmarks.js', 'js/rooms.js', 'js/roads.js', 'js/court.js', 'js/sea.js',
+    'js/far.js', 'js/maps/amalfi.js', 'js/anim.js', 'js/chars.js', 'js/ragdoll.js', 'js/gunmodels.js', 'js/weapons.js', 'js/items.js', 'js/vehicles.js', 'js/aboard.js', 'js/marks.js', 'js/traffic.js', 'js/heli.js', 'js/fx.js', 'js/combat.js', 'js/player.js', 'js/camera.js', 'js/ai.js', 'js/guards.js', 'js/pursuit.js', 'js/roadblock.js', 'js/hud.js', 'js/map.js', 'js/missions.js', 'js/tailbeats.js', 'js/tail.js', 'js/door.js', 'js/jobs.js', 'js/goals.js', 'js/day.js', 'js/cine.js', 'js/story.js', 'js/main.js',
     '../shop/catalog/blacktie.js', '../lockerkit.js', 'locker.js'];   // the looks (README, Agent 00X's Locker)
   if (!/[?&]test\b/.test(location.search)) L.unshift('/e63334287a3deaa3/stats.js');
   L.forEach(function (src) { var s = document.createElement('script'); s.src = src; s.async = false; if (/stats\.js$/.test(src)) { s.setAttribute('data-game', 'blacktie'); s.setAttribute('data-board', 'off'); }   // (play time only: no boards here, so no Ranked switch)

@@ -60,7 +60,7 @@
   // stitching are worked out from where it is in the bind pose (CLOTH_GLSL)
   const G_TORSO = 1, G_SKIRT = 2, G_ARM = 3, G_LEG = 4, G_FOOT = 5, G_BELT = 6, G_SCARF = 7, G_COLLAR = 8, G_STRAP = 9, G_TAIL = 10, G_HOOD = 11, G_PACK = 12, G_GUARD = 13, G_POUCH = 14;
   // colour regions
-  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17, MARK = 18, WEAR = 19;
+  const SKIN = 0, TUNIC = 1, TRIM = 2, PANTS = 3, BOOTS = 4, BELT = 5, HAIR = 6, EYEW = 7, IRIS = 8, DARK = 9, LIPS = 10, METAL = 11, BROW = 12, SHIRT = 13, VEST = 14, SCARF = 15, CUFF = 16, STUB = 17, MARK = 18, WEAR = 19, SIGN = 20;
 
   // ------------------------------------------------------------------ a small mesh builder with bone weights
   function Builder() { this.pos = []; this.idx = []; this.reg = []; this.bi = []; this.bw = []; this.tint = []; this.warm = []; this.gar = []; this.gm = 0; this.ct = 1; this.cw = 0; }
@@ -296,6 +296,18 @@
   // and inside it, none by DLS, where the deltoid ends a third of the way down to the elbow) and the upper arm the rest
   const DLS = 0.12;
   function dlW(sg, s) { const k = 1 - smooth(-0.01, DLS, s), D = sg < 0 ? DLR : DLL, U = sg < 0 ? UPR : UPL; return k > 0.999 ? [[D, 1]] : [[D, k], [U, 1 - k]]; }
+  // leaves on both shoulders, sticking up and out of the cloth (a lurker's)
+  function leaves(b, L, q) {
+    const r = HK.rng(Math.floor(L.seed * 1e6) + 5), n = q ? 15 : 9, W = [[CHEST, 1]];
+    for (let sg = -1; sg <= 1; sg += 2) for (let k = 0; k < n; k++) {
+      const x = sg * (0.08 + 0.14 * (k + r()) / n), z = (r() - 0.5) * 0.13, y = 1.452 - 0.1 * Math.max(0, Math.abs(x) - 0.13), a = r() * 6.283, lean = 0.5 + 0.5 * r(), l = (q ? 0.14 : 0.16) * (0.8 + 0.5 * r()), w = l * 0.3;
+      const dx = Math.cos(a) * lean * 0.5 + sg * 0.6, dz = Math.sin(a) * lean, dy = 0.75, dl = Math.hypot(dx, dy, dz), ux = dx / dl, uy = dy / dl, uz = dz / dl, sl = Math.hypot(uz, ux) || 1, sx = uz / sl, sz = -ux / sl, t = 0.65 + 0.7 * r();
+      for (const face of [0, 1]) {      // (both sides of it)
+        const s = b.pos.length / 3; b.vert(x, y - 0.012, z, SIGN, W, t * 0.6); b.vert(x + ux * l * 0.45 + sx * w, y + uy * l * 0.45, z + uz * l * 0.45 + sz * w, SIGN, W, t); b.vert(x + ux * l * 0.45 - sx * w, y + uy * l * 0.45, z + uz * l * 0.45 - sz * w, SIGN, W, t * 0.85); b.vert(x + ux * l, y + uy * l, z + uz * l, SIGN, W, t * 1.15);
+        if (face) b.idx.push(s, s + 1, s + 2, s + 2, s + 1, s + 3); else b.idx.push(s, s + 2, s + 1, s + 2, s + 3, s + 1);
+      }
+    }
+  }
   function buildBody(b, L, q) {
     const N = q ? 20 : 12, NL = q ? 12 : 8, g = L.girth, A = L.arm, G = L.leg, SL = L.body === 1, TK = SL ? 1.07 : 1;     // (TK: fuller hips at the tops of the thighs)
     // the slight build's shoulder: the top of the arm (its up in the bind pose, out to the side when the arm hangs) less
@@ -371,8 +383,19 @@
       b.cap(pr[pr.length - 1], n, BELT, wHem, [px, 0.95, pz], 0.004, 0.7); b.cap(pr[0], n, BELT, wHem, [px, 0.95, pz], 0.003, 1.12);
       b.gm = 0;
     }
-    // ---- a strap from the right shoulder to the left hip
-    if (L.strap) {
+    if (L.sign === 'lurker') leaves(b, L, q);
+    // ---- a strap from the right shoulder to the left hip (a crate keeper's: broad pale webbing with a dark edge, off a crate)
+    if (L.sign === 'keeper') {
+      const n = q ? 28 : 16;
+      for (const [half, o, tint] of [[0.047, 0.011, 0.2], [0.034, 0.0145, 1]]) {
+        const first = b.pos.length / 3;
+        for (let k = 0; k < n; k++) for (const s of [half, -half]) {
+          const ph = k / n * Math.PI * 2, x0 = Math.sin(ph), y = clamp(1.238 - 0.222 * x0 + s, 0.99, 1.462), t = torsoAt(y, g), x = sq(x0, TE) * (t[0] + o), cz = sq(Math.cos(ph), TE);
+          b.vert(x, y, t[2] + cz * (t[1] + o) + (cz > 0 ? bustZ(x, y) : cz < 0 ? -Math.max(0, hoodAt(L, x, y) - 0.004) : 0), SIGN, wTorso(y), tint);
+        }
+        for (let k = 0; k < n; k++) { const a = first + k * 2, c = first + ((k + 1) % n) * 2; b.idx.push(a, a + 1, c, c, a + 1, c + 1); }
+      }
+    } else if (L.strap) {
       const n = q ? 28 : 14, half = 0.021, first = b.pos.length / 3;
       b.gm = G_STRAP;
       const at = (ph, off) => {
@@ -460,6 +483,11 @@
       const sr = ar(0.146) + 0.004;
       b.tube([[[0.185 + 0.134, 1.44, 0], [0, sr - 0.002, 0], [0, 0, sr], BELT, W, false, 0.6], [[0.185 + 0.137, 1.44, 0], [0, sr + 0.002, 0], [0, 0, sr + 0.004], BELT, W, false, 0.85],
         [[0.185 + 0.155, 1.44, 0], [0, sr + 0.002, 0], [0, 0, sr + 0.004], BELT, W, false, 0.85], [[0.185 + 0.158, 1.44, 0], [0, sr - 0.002, 0], [0, 0, sr], BELT, W, false, 0.6]], q ? 12 : 8, 2);
+    }
+    // a hunter's paint again, a broad band round each upper arm (over a sleeve or on the skin), to be known from the side and behind
+    if (L.sign === 'hunter') for (let sg = -1; sg <= 1; sg += 2) {
+      const W = [[sg < 0 ? UPR : UPL, 1]], n = q ? 14 : 8, at = (s, o) => [[sg * (0.185 + s), 1.44, 0], [0, 0.063 * A + o, 0], [0, 0, 0.063 * A + o], SIGN, W];
+      b.tube([at(0.125, 0.001), at(0.13, 0.006), at(0.222, 0.006), at(0.227, 0.001)], n, 2);
     }
     // ---- arms (built straight out to each side): a round shoulder, sleeve, forearm with a bracer or wraps, fist
     for (let sg = -1; sg <= 1; sg += 2) {
@@ -724,6 +752,12 @@
       if (p[2] > 0) { t -= 0.1 * gs(ax - EX * F.gap, p[1] - EY - 0.004, 0.021); h.cw = 0.7 * gs(ax - 0.052, p[1] + 0.03, 0.024); }
       h.ct = t;
     });
+    // a hunter's paint: one broad red stripe from cheek to cheek under the eyes
+    if (L.sign === 'hunter') {
+      const s0 = h.pos.length / 3, n = q ? 24 : 8, o = q ? 0.0014 : 0.009;
+      for (let k = 0; k <= n; k++) { const x = (k / n * 2 - 1) * 0.068, e = Math.abs(k / n * 2 - 1); for (const y of [EY - (q ? 0.0135 : 0.008) + 0.002 * e, EY - 0.026, EY - (q ? 0.041 : 0.048) + 0.006 * e]) h.vert(x, y, faceZ(x, y, F) + o, SIGN, W, 1); }
+      for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) { const a = s0 + k * 3 + j, d = a + 3; h.idx.push(a, a + 1, d, d, a + 1, d + 1); }
+    }
     if (q) {
       // ears: a shell standing out from the side of the head, its back edge further out than its front and leaning back a
       // little, following the head's side down to the lobe; a rim round the top and back, the bowl inside it in shade
@@ -1226,10 +1260,12 @@
     }
     b.gm = 0;
   }
+  // what tells a kind of contender by sight (B.sign): leaves, a stripe of paint, a strap off a crate
+  const SIGNC = { lurker: 0x9bd640, hunter: 0xe8281a, keeper: 0xf0e6cc };
   function colours(L) {
     const k = c => [c.r, c.g, c.b], mix = (c, d, t) => c.clone().lerp(d, t), dark = col(0x14110f), S = HAIRS[L.hairStyle % HAIRS.length];
     return [k(L.skin), k(L.tunic), k(mix(L.tunic, dark, 0.5)), k(L.pants), k(L.boots), k(L.belt), k(S && S.buzz ? mix(L.hair, L.skin, 0.3) : L.hair), k(col(0xf4f1ea)), k(L.iris), k(col(0x0d0b0a)),
-      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4)), k(markColour(L, mix)), k(L.wearC || L.scarfC)];
+      k(mix(L.skin, col(0x9a3f3c), L.body === 1 ? 0.55 : 0.42)), k(col(0xc2a45e)), k(mix(L.hair, dark, 0.4)), k(L.shirt), k(L.vest), k(L.scarfC), k(mix(L.boots, col(0xa08462), 0.3)), k(mix(L.skin, L.hair, 0.4)), k(markColour(L, mix)), k(L.wearC || L.scarfC), k(col(SIGNC[L.sign] || 0x808080))];
   }
   // the face marks' colour (L.marks): freckles a darker, browner skin; a scar a paler, pinker one; paint charcoal, or a
   // pale clay on the two darkest skins (by how light the skin's swatch is), where charcoal wouldn't show
@@ -1252,6 +1288,8 @@
       const c = pal[b.reg[i]], t = b.tint[i], w = b.warm[i] * 0.26;
       colr[i * 3] = Math.min(1, (c[0] + (fl.r - c[0]) * w) * t); colr[i * 3 + 1] = Math.min(1, (c[1] + (fl.g - c[1]) * w) * t); colr[i * 3 + 2] = Math.min(1, (c[2] + (fl.b - c[2]) * w) * t);
     }
+    // (a wader: pale mud off the bottom of a pond, dried on the boots and up the legs, its edge uneven)
+    if (L.sign === 'wader' && part !== 'pack') { const mud = col(0x9c9a6e); for (let i = 0; i < n; i++) { const x = b.pos[i * 3], y = b.pos[i * 3 + 1], z = b.pos[i * 3 + 2]; if (y > 0.86 || Math.abs(x) > 0.3) continue; const k = 0.94 * smooth(0.8, 0.66, y + 0.05 * Math.sin(x * 60 + L.seed) * Math.cos(z * 50)), t = (0.72 + 0.2 * b.tint[i]) * (1 + 0.22 * Math.sin(y * 31 + x * 40 + L.seed) * Math.cos(z * 37 + y * 13)); colr[i * 3] = lerp(colr[i * 3], mud.r * t, k); colr[i * 3 + 1] = lerp(colr[i * 3 + 1], mud.g * t, k); colr[i * 3 + 2] = lerp(colr[i * 3 + 2], mud.b * t, k); } }
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(b.pos), 3));
     g.setAttribute('color', new THREE.BufferAttribute(colr, 3));
@@ -1305,17 +1343,17 @@
   // irises, pupils, lips, metal, brows, shirt, vest, scarf, boot cuffs, stubble, face marks). The eyes stay matt: their parts are
   // nearly flat, so a highlight would grey the whole iris at once instead of making a small glint.
   const SHINE = [[0.06, 16], [0, 1], [0, 1], [0, 1], [0.18, 24], [0.2, 28], [0.05, 20], [0, 1], [0, 1], [0, 1],
-    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1], [0.04, 14], [0, 1]];
+    [0.1, 30], [0.9, 40], [0, 1], [0, 1], [0.15, 22], [0, 1], [0.1, 16], [0, 1], [0.04, 14], [0, 1], [0, 1]];
   // how much each region shows a soaking (same order): cloth darkens most and takes a sheen, hair nearly as much, leather
   // and skin a little; eyes and metal not at all. How wet the whole contender is (c.wetK) comes in as the uniform uWet.
-  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4, 0.3, 1];
+  const WETR = [0.3, 1, 1, 1, 0.55, 0.45, 0.85, 0, 0, 0, 0.2, 0, 0.6, 1, 0.75, 1, 0.6, 0.4, 0.3, 1, 0];
   // how readily each region takes dirt (same order): boots, cuffs and trousers most, the other cloth nearly as much,
   // leather a little less, skin about half, hair a little; the eyes, lips, brows, stubble and metal hardly or not at all
   // (so a face stays a face)
-  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0, 0.8];
+  const DIRTR = [0.45, 0.9, 0.9, 1, 1, 0.7, 0.25, 0, 0, 0, 0, 0.15, 0, 0.9, 0.85, 0.8, 1, 0, 0, 0.8, 0];
   // how a blow's mark shows on each region (same order; WOUND_GLSL): 1 cloth, scuffed grey round the tear, leather
   // less; 2 skin and 0 the rest (hair, the eyes, lips, brows, stubble and metal), where nothing shows
-  const WNDR = [2, 1, 1, 1, 0.45, 0.35, 0, 0, 0, 0, 0, 0, 0, 1, 0.75, 1, 0.9, 0, 2, 1];
+  const WNDR = [2, 1, 1, 1, 0.45, 0.35, 0, 0, 0, 0, 0, 0, 0, 1, 0.75, 1, 0.9, 0, 2, 1, 0];
   // The dirt's splotches come from HK.noise3 (core.js), laid through the body in its bind pose, so they stay put on the
   // body as it moves: its r says where dirt lands first, its g lighter and darker dirt.
   // the finer of the dirt's two layers of splotches (a second look into the noise): not on Fast (main.js)
@@ -1399,7 +1437,7 @@
   // What each region is made of, for the cloth's detail (same order as SHINE): 1 woven (the tunic, its border, the
   // trousers, the shirt), 2 leather (the boots, the belt and bracers, the jerkin, the boots' cuffs), 3 knitted (the
   // scarf), 0 not cloth.
-  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0, 0, 1];
+  const STUFF = [0, 1, 1, 1, 2, 2, 0, 0, 0, 0, 0, 0, 0, 1, 2, 3, 2, 0, 0, 1, 0];
   // Cloth that looks like cloth, close up (the near body and the far one alike, on Balanced and Pretty: B.clothDetail).
   // Drawn by the shader where each corner lies in the bind pose (standing, arms straight out to the sides, palms down),
   // so it moves with the body and costs no triangles. The cloth attribute says what a corner is made of (x woven, y
@@ -2393,5 +2431,9 @@
     return L;
   };
   // what the menu shows for each choice: the colours as they are, the rest by name
+  // a bot of one of the four kinds (match.js: KINDS) wears a sign of it, never a person: leaves on a lurker's shoulders, red
+  // paint across a hunter's face and round the arms, a pale crate strap across a keeper, pale mud up a wader's legs. Part of the same mesh as the
+  // body, near and far, so it costs nothing to draw. (Paint of another colour under a hunter's stripe would blur it.)
+  B.sign = function (L, kind) { L.sign = kind; if (kind === 'hunter') { L.marks = 0; if (L.idx) L.idx.m = 0; } if (kind === 'lurker') L.guard = false; };
   B.swatch = (k, i) => k === 'c' ? HAIRC[i] : k === 'k' ? SKINS[i] : k === 'e' ? EYES[i] : null;
 })();

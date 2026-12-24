@@ -41,3 +41,690 @@ cookie tin
 bottle cap
 compass needle
 sewing needle
+
+[add]
+Iron
+Cast iron
+Wrought iron
+Pig iron
+Iron ore
+Magnetite|lodestone
+Pyrrhotite
+Iron nail
+Steel nail
+Roofing nails
+Finishing nails
+Framing nails
+Horseshoe nails
+Railroad spikes|railroad spike
+Rebar
+Steel rod
+Steel pipe
+Iron pipe
+Steel plate
+Sheet metal
+Steel sheet
+Tin plate|tinplate
+Steel can|steel cans
+Soup can|soup cans
+Tin can|tin cans
+Food cans
+Bean can
+Tuna can
+Cat food can
+Dog food can
+Paint tin
+Biscuit tin
+Candy tin
+Mint tin
+Tea tin
+Steel lid
+Mason jar lid
+Baby food jar lid
+Crown cap|beer bottle cap
+Steel wool pad|brillo pad
+Sos pad
+Iron skillet
+Dutch oven
+Cast iron dutch oven
+Griddle
+Cast iron griddle
+Carbon steel pan
+Carbon steel knife
+Chef's knife|chefs knife
+Butter knife
+Steak knife
+Pocket knife
+Swiss army knife
+Machete
+Dagger
+Kitchen shears
+Can lid
+Cheese slicer
+Vegetable peeler
+Egg slicer
+Mandoline
+Meat tenderizer
+Knife sharpener
+Honing steel
+Knife block magnet strip|magnetic knife strip
+Baking pan
+Loaf pan
+Roasting pan
+Broiler pan
+Pizza pan
+Wire rack|cooling rack
+Oven rack
+Stove top
+Stove
+Range hood
+Gas range
+Burner grates
+Stove grates
+Refrigerator door|fridge door
+Freezer door
+Chest freezer
+Mini fridge
+Dryer door
+Washer lid
+Water heater
+Furnace
+Air conditioner unit
+Dehumidifier
+Metal cabinet
+Steel cabinet
+File drawer
+Tool chest
+Tool cabinet
+Toolbox lid
+Metal locker
+Gym locker
+School locker door
+Mailbox door
+Metal door
+Steel door
+Fire door
+Security door
+Door frame
+Steel door frame
+Metal stud
+Steel columns
+Steel frame
+Steel building
+Steel truss
+Steel bridge
+Iron bridge
+Eiffel tower
+Steel fence
+Iron fence
+Iron railing
+Metal railing
+Handrail
+Guardrail
+Highway guardrail
+Street light pole
+Light pole
+Stop sign pole
+Sign post
+Parking meter
+Bike rack
+Steel bench
+Park bench frame
+Metal trash can
+Dumpster
+Shipping container
+Steel drum
+Oil barrel
+Propane tank
+Gas cylinder
+Oxygen tank
+Fire extinguisher tank
+Scuba tank
+Steel tank
+Water tank
+Car door
+Car hood
+Car roof
+Car trunk
+Car body
+Car fender
+Truck door
+Truck bed
+Tailgate
+Trailer hitch
+Tow hitch
+Hitch ball
+Tow chain
+Tow hook
+Jack
+Car jack
+Lug nuts
+Wheel rim|steel wheel|steel rims
+Brake rotor|brake disc
+Brake drum
+Exhaust pipe
+Muffler
+Engine block
+Crankshaft
+Camshaft
+Piston rings
+Valve springs
+Spark plug
+Oil filter
+Oil pan
+Leaf spring
+Shock absorber
+Axle
+Drive shaft
+Gear
+Sprocket
+Bike chain
+Steel bike
+Bicycle spokes|bike spokes
+Kickstand
+Motorcycle
+Train car
+Freight car
+Boxcar
+Locomotive
+Railway rail|rails
+Rail spikes
+Fishplate
+Ship hull
+Steel ship
+Anchor chain
+Shackle
+Carabiner
+Steel carabiner
+D ring
+O ring metal|metal ring
+Key ring
+Skeleton key
+Padlock shackle
+Combination lock
+Bike lock
+Chain lock
+Deadbolt
+Door hinges
+Hasp
+Latch
+Door knocker
+Door handle
+Mail slot
+Steel toe boots|steel toe
+Belt buckle
+Hook and eye
+Straight pins
+Pin cushion
+Needles
+Knitting needles
+Crochet hook
+Embroidery needle
+Sewing machine
+Sewing scissors
+Pinking shears
+Seam ripper
+Upholstery tacks
+Staples
+Stapler
+Staple remover
+Paper fasteners
+Bulldog clip
+Clipboard clip
+Binder rings
+Ring binder
+Spiral notebook
+Pencil sharpener blade
+Push pins
+Map pins
+Metal ruler|steel ruler
+Compass point
+Hole punch
+Metal desk drawer
+Whiteboard eraser holder
+Magnetic whiteboard
+Chalkboard
+Magnetic board
+Bulletin board strip
+Fridge magnets|refrigerator magnet|fridge magnet
+Magnet
+Bar magnet
+Horseshoe magnet
+Neodymium magnet
+Electromagnet
+Speaker magnet
+Headphones
+Microphone
+Electric motor
+Motor
+Transformer
+Generator
+Iron core
+Steel core
+Ferrite
+Ferrite bead
+Steel screws
+Wood screws
+Drywall screws
+Deck screws
+Sheet metal screws
+Hex bolts
+Wing nuts
+Lock washers
+Rivets
+Pop rivets
+Cotter pin
+Hitch pin
+Clevis pin
+Dowel pin
+Roll pin
+Eye bolt
+U bolt
+J hook
+S hook
+Cup hook
+Picture hook
+Wire nails
+Picture wire
+Chicken wire
+Barbed wire fence
+Fence wire
+Welded wire
+Wire mesh
+Hardware cloth
+Steel mesh
+Steel cable
+Wire rope
+Baling wire
+Tie wire
+Rebar ties
+Steel strapping
+Metal shelving
+Wire shelf
+Steel shelf
+Metal rack
+Shoe rack
+Coat rack
+Hat rack
+Metal hanger|wire hanger
+Shower rod
+Curtain rod
+Metal bed frame
+Bed springs
+Box spring
+Mattress springs
+Futon frame
+Folding chair
+Metal stool
+Bar stool
+Steel table
+Metal table legs
+Card table legs
+Ironing board
+Clothes iron
+Washboard
+Wash tub
+Galvanized bucket
+Galvanized pail
+Watering can
+Steel garbage can
+Mop bucket wringer
+Dustpan
+Snow shovel
+Ice scraper
+Ice chopper
+Post hole digger
+Garden fork
+Hand trowel
+Hedge clippers
+Pruning shears|pruners
+Loppers
+Garden shears
+Lawn mower blade
+Mower deck
+Wheelbarrow tray
+Tiller
+Plow
+Plow blade
+Sickle
+Scythe
+Machete blade
+Axe head
+Hammer head
+Mallet
+Sledge
+Splitting maul
+Wedge
+Splitting wedge
+Pry bar
+Nail puller
+Cat's paw
+Flat bar
+Wrecking bar
+Hand saw
+Coping saw
+Bow saw
+Saw blade
+Circular saw blade
+Jigsaw blade
+Band saw blade
+Chainsaw chain
+Drill chuck
+Screwdriver bits
+Socket set
+Ratchet
+Torque wrench
+Spanner
+Vise grips
+Channel locks
+Wire cutters
+Bolt cutters
+Tin snips
+Metal file
+Rasp
+Punch
+Center punch
+Nail set
+Awl
+Scribe
+Utility knife
+Box cutter
+Razor knife
+Exacto blade|x acto knife
+Putty knife
+Scraper
+Paint scraper
+Trowel blade
+Level
+Steel square
+Framing square
+Speed square
+Tape measure|measuring tape
+Tape measure tip
+C clamp
+Bar clamp
+Spring clamp
+Pipe clamp
+Hose clamp
+Anvil horn
+Tongs
+Blacksmith tongs
+Fire poker
+Fireplace grate
+Andirons
+Wood stove top
+Coal scuttle
+Iron kettle
+Cast iron teapot
+Tea kettle
+Cast iron pot
+Cauldron
+Wok ring
+Can crusher
+Nutcracker
+Wine opener
+Bottle cap opener
+Church key
+Pizza stone rack
+Grill grates
+Bbq grill
+Grill tools
+Smoker
+Charcoal grill
+Fire pit
+Camp stove
+Trailer
+Steel horse trailer
+Horse bit
+Harness buckles
+Dog chain
+Dog tags
+Choke chain
+Collar buckle
+Leash clip
+Cage
+Bird cage bars
+Crate
+Dog crate
+Wire crate
+Chicken coop wire
+Rabbit hutch wire
+Treble hooks
+Spear
+Harpoon
+Arrowhead
+Archery broadhead
+Bayonet
+Cannon
+Cannonball
+Musket
+Rifle
+Shotgun
+Pistol
+Bb pellets|bbs
+Chain mail
+Suit of armor
+Knight's helmet
+Gauntlet
+Sword blade
+Katana
+Axe
+Battle axe
+Mace
+Throwing star
+Iron cross
+Medieval gate
+Portcullis
+Iron bars
+Jail bars
+Prison bars
+Jail cell door
+Vault door
+Safe
+Safe door
+Lockbox
+Cash box
+Money clip
+Canadian coins
+Steel pennies|1943 penny
+Euro coins
+British pennies
+Marbles made of steel|steel marbles
+Pinball
+Pinball machine
+Jacks game
+Toy trains
+Erector set
+Meccano
+Tin toys
+Wind up toys
+Magnetic toys
+Magnetic letters
+Magnetic tiles
+Magformers
+Fridge poetry
+Metal lunchbox
+Metal pencil case
+Tin pencil box
+Steel water fountain
+Radiator cover
+Vent cover
+Heat register
+Air vent grate
+Storm drain grate
+Grates
+Manhole
+Sewer grate
+Steel plates on the road
+Bridge girders
+Construction crane
+Crane hook
+Wrecking ball
+Bulldozer blade
+Excavator bucket
+Forklift forks
+Steel scaffolding
+Scaffolding
+Steel ladder
+Fire escape
+Fire hydrant cap
+Water main
+Mailbox post
+Parking sign
+Speed bump plates
+Shopping cart
+Grocery cart
+Wheelchair
+Hospital bed
+Steel braces
+Gurney
+Surgical tools
+Scalpel
+Forceps
+Hemostat
+Dental pick
+Dentist mirror
+Hair pins
+Barrettes
+Curling iron
+Hair straightener
+Eyelash curler
+Nail scissors
+Cuticle pusher
+Razor
+Safety razor
+Straight razor
+Shaving blade
+Hair clippers blade
+Scissor blades
+Garden gate
+Swing chains
+Swing set frame
+Jungle gym
+Basketball hoop
+Basketball pole
+Backboard frame
+Soccer goal frame
+Hockey goal
+Tetherball pole
+Batting cage frame
+Weight plates
+Weight rack
+Squat rack
+Bench press bar
+Exercise machine
+Treadmill frame
+Exercise bike frame
+Pull up bar
+Chin up bar
+Medicine ball rack
+Barbell plates
+Iron weights
+Shot put
+Hammer throw
+Horseshoes game
+Golf club head
+Ice skates
+Ski edges
+Snowboard edges
+Sled runners
+Bobsled
+Ice axe
+Crampons
+Pitons
+Ice screws
+Steel tubes
+Car frame
+Chassis
+Bumper
+Steel bumper
+Trailer frame
+Tractor frame
+Farm equipment
+Combine
+Harrow
+Hay rake
+Cattle gate
+Livestock trailer
+Feed trough
+Water trough
+Milk can
+Silo
+Grain bin
+Barn door track
+Barn hinges
+Windmill
+Old car
+Junk car
+Scrap iron
+Scrap steel
+Junkyard
+Iron meteorite
+Iron sand|black sand
+Iron filings in sand
+Magnetic sand
+Fortified cereal
+Steel guitar strings
+Tuning fork
+Triangle
+Cowbell
+Clock springs
+Mousetrap
+Rat trap
+Bear trap
+Steel trap
+Animal trap
+Fish hook
+Iron candlestick
+Iron chandelier
+Wrought iron gate
+Wrought iron furniture
+Patio furniture
+Iron patio chair
+Garden bench
+Sump pump
+Water pump
+Pump handle
+Hand pump
+Well pump
+Pipe wrench jaws
+Gas pipe
+Steel conduit
+Electrical box
+Junction box
+Breaker box
+Electrical panel
+Light switch plate
+Outlet cover
+Steel outlet box
+Computer case
+Desktop tower
+Server rack
+Hard drive case
+Pc case
+Dvd player case
+Printer frame
+Stereo case
+Amplifier case
+Microwave door
+Oven door
+Toaster oven
+Dishwasher door
+Range
+Vending machine
+Soda machine
+Ice machine
+Atm
+Arcade machine
+Washing machine drum
+Dryer drum
+Steel water heater
+Boiler
+Canning pot
+Egg beater
+Hand mixer beaters
+Meat grinder
+Pasta machine
+Waffle iron
+Sandwich press
+Panini press

@@ -43,3 +43,614 @@ liberty
 round-off
 scorpion
 ready okay
+
+[add]
+Awesome stunt|awesome
+Torch
+Teddy bear
+Chair
+Pancake
+Sponge
+Load in
+Ball up
+Pop off
+Inversion
+Platform
+Double down
+Kick single
+Kick double
+Full around
+Double around
+Switch lib
+Wolf wall
+Russian lift
+Hang
+Full twisting basket
+Kick full basket
+Double basket
+X-out
+Leg pop
+Bump
+Walk up
+Step up
+Main base
+Side base
+Star jump
+Straddle jump
+Abstract jump
+Double toe touch
+Front tuck
+Punch front
+Standing full
+Toe back
+Side aerial
+Valdez
+Kip up
+Headspring
+Front flip
+Back flip
+Round off back tuck
+Whip through
+Arabian
+Double back
+Tumbling pass
+One handed cartwheel
+Back extension roll
+Bridge kickover
+Back roll
+Split leap
+Leap
+Pirouette
+Turns
+Fan kick
+Middle split
+Tabletop
+Muscle man
+Diagonal
+Fists
+Hair bow|cheer bow
+Crop top
+Body liner
+Pleated skirt
+Sneakers|cheer sneakers|tennis shoes
+Knee pads
+Wrist guards
+Kinesio tape
+Tumble track
+Trampoline
+Air track
+Crash mat
+Panel mats
+Spotting belt
+Rebounder
+Spirit signs|placards
+Run-through banner|breakaway banner
+Cheer box
+Cheer bag
+Rhinestones
+Bling
+Fake eyelashes|eyelashes
+Eyeliner
+Bronzer
+Blush
+Hair extensions
+Curling iron
+Scrunchie
+Bobby pins
+Hair gel
+Leggings
+Shorts
+Track suit
+Team shirt
+Hoodie
+Duffel bag
+Garment bag
+Cheer mom
+Cheer dad
+Judges
+Score sheet
+Deductions
+Speaker
+Boombox
+Bluetooth speaker
+Stopwatch
+Whistle
+Clipboard
+Choreographer
+Choreography
+Tumbling coach
+Cheer gym|gym
+Team photo
+Medals
+Rings
+Paid bid
+UCA
+NCA
+Varsity
+Clinic
+Showcase
+Exhibition
+Pep band
+Timeout routine
+Spirit week
+Spirit chain
+Locker decorations
+Goodie bags
+Game day
+Offense
+Hit it
+Five six seven eight
+Count it
+Down set
+Fire it up
+Get loud
+Make some noise
+Louder
+Everybody yell
+Go go go
+Take it to the house
+Hit em high hit em low
+Shake it
+Get fired up
+Get up get up
+We want a touchdown
+Two bits four bits six bits a dollar
+Rah
+Boom
+We're number one
+Hey you
+Rock steady
+Ooh ah
+Shout it out
+Who's got spirit
+Spirit check
+Roll call
+Block that kick
+Sack him
+Fight fight fight
+Pump it up
+Turn it up
+Hands up
+We're all fired up
+Get on your feet
+Here we go
+Our house
+Cheer on the team
+Root for the team
+Pump up the crowd
+Lead cheers
+Encourage
+Perform
+Compete
+Cool down
+Hit motions
+Count music
+Marking
+Full out
+Wink
+Sparkle
+Bounce
+Shake
+Sway
+Shimmy
+March
+Strut
+Scream
+Sing
+Lip sync
+Throw
+Catch
+Hold
+Balance
+Fly
+Point toes
+Lock arms
+Lock out
+Tighten
+Choreograph
+Travel to competitions
+Paint faces
+Decorate lockers
+Make signs
+T-shirt cannon|throw t shirts
+Toss candy
+Bake sale
+Raffle tickets
+Volunteer
+Lift weights
+Ice bath
+Sprained ankle
+Concussion
+Sideline cheer
+College cheer
+Pro cheer
+Dance team
+Pom team
+Stunt team
+Co-ed team
+Junior varsity|jv
+Mini cheer
+Peewee cheer
+Pop Warner
+Cheer squad|squad
+Teammates
+Cheer captain
+Co-captain
+Flexibility
+Stretching strap
+Foam roller
+Cheer stretcher
+Splits stretch
+Heel stretch strap
+Smile big
+Showmanship
+Energy
+Confidence
+Enthusiasm
+Teamwork
+Trust
+Sportsmanship
+Pride
+Dedication
+Cheerleading competition
+Regionals
+State championship
+Cheer showcase
+Banquet
+Awards night
+Letter jacket
+Varsity letter
+Senior night
+Parade
+Float
+Pep talk
+Huddle
+Team prayer
+Team cheer
+Hands in
+Alma mater
+National anthem
+Bleachers
+Crowd
+Fans
+Student section
+Gymnasium
+Football field
+Track
+Basketball court
+Sidelines tunnel
+Tunnel
+Hoop
+Spirit hoop
+Streamers
+Confetti
+Balloons
+Noisemakers
+Cowbell
+Clappers
+Thundersticks
+Foam finger
+Rally towels
+School colors
+Team logo
+Monogram
+Name on back
+Glitter bow
+Cheer makeup
+Lip gloss
+Sunscreen
+Sunglasses
+Umbrella
+Blanket
+Hand warmers
+Water jug
+Gatorade|sports drink
+Snacks
+Granola bars
+Orange slices
+Protein bars
+Cheer playlist
+Remix
+Voiceover
+Sound effects
+Mat taping
+Formation chart
+Counts sheet
+Spacing
+Dots on the mat
+Levels
+Opening pose
+Ending pose
+Final pose
+Pyramid sequence
+Toss sequence
+Stunt sequence
+Dance section
+Cheer section
+Crowd involvement
+Sign cheer
+Poster cheer
+Megaphone cheer
+Stunt cheer
+Floor cheer
+Spirit raising
+Cheer off
+Rally
+Assembly
+Wrestling match
+Volleyball game
+Soccer game
+Hockey game
+Baseball game
+Tailgate
+Bus ride
+Team dinner
+Matching outfits
+Bow maker
+Cheer shop
+Cheer apparel
+Tryout number
+Tryout routine
+Evaluations
+Callbacks
+Uniform fitting
+Spirit pack
+Go big or go home
+Hey hey what do you say
+We got the power
+Hustle
+Get that ball
+Shoot that ball
+Two points
+Three points
+Free throw
+Swish
+Rebound
+Steal that ball
+First down
+Go for two
+Kick it through
+Field goal
+Run it in
+Fumble
+Interception
+Dribble
+Slam dunk
+Pin him
+Take him down
+Ace
+Spike it
+Score a goal
+Home run
+Kick switch|switch kick
+Toe touch toss
+Ball up toss
+Pop cradle
+Spin cradle
+Retake
+Rebuild
+Two-high pyramid
+Braced flip
+Paper dolls
+Swedish fall
+Back handspring step out
+Standing layout
+Running full
+Punch front step out
+Front tuck through
+Barani
+Series back handsprings
+Side flip
+Hip hop
+Body roll
+Hair whip
+Head roll
+Grapevine
+Kick line
+Jazz hands
+Box step
+Chasse
+Jazz square
+Ball change
+Slide
+Floss
+Dab
+Running man
+Robot
+Shuffle
+Hip roll
+Twirl
+Spin
+Wrist tape
+Heating pad
+First aid kit
+Pre-wrap
+Hair donut
+Bun
+High ponytail
+Curly ponytail
+Clip-in ponytail
+Teased hair
+Cheer liners
+Nfinity
+Varsity Spirit
+Rebel Athletic
+Kaepa
+Plastic poms
+Metallic poms
+Shakers
+Rooter poms
+Baton
+Kickoff
+Pregame
+Postgame
+Overtime
+Victory lap
+Spirit day
+Locker room
+Practice field
+Arena
+Stadium
+Convention center
+Instagram
+TikTok
+Group chat
+Selfie
+Bow swap
+Cheer sisters
+Big sis little sis
+Secret sister
+Spirit gifts
+Sleepover
+Nerves
+Butterflies
+Adrenaline
+Tears
+Celebration
+Jump for joy
+Cry
+Pray
+Stick the landing
+Land
+Save
+Catch the flyer
+Toss the flyer
+Tighten your core
+Squeeze
+Sell it
+Eye contact
+Crowd interaction
+Point
+Salute
+Thumbs up
+Fist pump
+Air punch
+Raise the roof
+Hands up high
+Arms tight
+Sharp motions
+Tight motions
+Straight arms
+Pointed toes
+Locked legs
+Chin up
+Shoulders back
+Ankle tap
+Hip pop
+Hair flip
+Head nod
+Clap pattern
+Stomp clap
+Rhythm
+Tempo
+Volume
+Projection
+Voice
+Loud voice
+Cheer voice
+Hoarse voice
+Throat lozenges
+Warm-up jacket
+Windbreaker
+Cheer blanket
+Stadium seat
+Cheer mat squares
+Sideline mat
+Sideline cheer box
+Tumbling mat
+Spring floor tape
+Mat burn
+Bruised shins
+Blisters
+Sore muscles
+Stretching routine
+Yoga
+Pilates
+Cardio
+Sprints
+Push-ups
+Sit-ups
+Planks
+Squats
+Lunges
+Burpees
+Jumping jacks
+Wall sits
+Core workout
+Leg lifts
+Calf raises
+Box jumps
+Jump rope
+Tuck jumps drill
+Jump drills
+Tumbling drills
+Stunt drills
+Flexibility drills
+Conditioning drills
+Running laps
+Mile run
+Bleacher runs
+Half outs
+Run-throughs
+Sectionals
+Practice video
+Watching film
+Feedback
+Corrections
+Critique
+Coaching
+Leadership
+Commitment
+Go Eagles
+Go Tigers
+Go Bulldogs
+Go Panthers
+Go Wildcats
+Go Lions
+Go Bears
+Go Warriors
+Go Knights
+Go Falcons
+Go Hawks
+Go Mustangs
+Go Cougars
+Go Rams
+Go Trojans
+Go Spartans
+Go Vikings
+Go Pirates
+Go Raiders
+Go Patriots
+Go Blue
+Go Red
+Woo
+Yay
+Yeah
+Whoo hoo
+Hooray
+Ole
+Let's go defense
+Big D
+One two three four
+Whoop
+Yell like you mean it
+Show me what you got
+Hey ho
+Microphone
+Air horn
+Drum
+Tambourine
+Spirit towel
+Rally flag
+School banner
+Pennant
+Spirit button
+Cheer pin
+Name bow
+Senior bow
+Captain bow
+Practice bow
+Competition bow
+Game day bow
+Bow holder
+Bow board

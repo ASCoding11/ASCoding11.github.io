@@ -34,3 +34,239 @@ Wilmington Blue Rocks
 Cincinnati Red Stockings
 Henderson Silver Knights
 Delaware Blue Coats
+
+[add]
+Red Sox
+Blue Jays
+Golden Knights
+Red Wings
+Blackhawks
+Blue Jackets
+Blues
+Reds
+Browns
+White Sox
+Golden State
+Liverpool Reds
+Manchester United Red Devils|Red Devils
+Belgium Red Devils
+Blackburn Rovers
+Blackpool
+Forest Green
+Red Bull Salzburg|RB Salzburg
+RB Leipzig|Red Bull Leipzig
+Red Bull Bragantino
+New York Red Bulls II
+Salzburg Red Bulls
+EHC Red Bull Munchen|Red Bull Munich
+Ferencvaros Green Eagles
+Red Star Paris|Red Star FC
+Yellow Submarine Villarreal
+Brown University Bears|Brown Bears
+Duke Blue Devils
+Grand Rapids Gold
+Maine Red Claws
+Blue Wahoos
+Green Bay Blizzard
+Green Bay Rockers
+Green Bay Booyah
+Louisville Red Birds
+Memphis Redbirds
+Springfield Redbirds
+Illinois State Redbirds
+Bowling Green Falcons
+Boston Red Stockings
+Cincinnati Redlegs|Redlegs
+Chicago White Stockings
+Black Knights
+Army Black Knights
+Golden Gophers|Minnesota Golden Gophers
+Golden Bears|California Golden Bears
+Golden Eagles|Marquette Golden Eagles
+Southern Miss Golden Eagles
+Oral Roberts Golden Eagles
+Tennessee Tech Golden Eagles
+Charleston Golden Eagles
+Kent State Golden Flashes|Golden Flashes
+Tulsa Golden Hurricane|Golden Hurricane
+Golden Griffins|Canisius Golden Griffins
+Golden Lions|Arkansas Pine Bluff Golden Lions
+Golden Panthers|FIU Golden Panthers
+Golden Grizzlies|Oakland Golden Grizzlies
+Golden Rams|West Chester Golden Rams
+Golden Tornadoes|Georgia Tech Golden Tornado
+Golden Seals
+Golden Bulls|Johnson C Smith Golden Bulls
+Golden Tigers|Tuskegee Golden Tigers
+Green Wave
+Big Green|Dartmouth Big Green
+Big Red|Cornell Big Red
+Big Blue|Big Blue Nation
+Mean Green|North Texas Mean Green
+Orange|Syracuse Orange
+Syracuse Orangemen|Orangemen
+Blue Raiders|Middle Tennessee Blue Raiders
+Blue Hose|Presbyterian Blue Hose
+Blue Hens|Delaware Blue Hens
+Blue Demons|DePaul Blue Demons
+Blue Devils
+Blue Jays Creighton|Creighton Bluejays
+Blue Bombers
+Blue Knights
+Blue Streaks
+Red Raiders|Texas Tech Red Raiders
+Red Storm|St. John's Red Storm
+Red Foxes|Marist Red Foxes
+Red Flash|Saint Francis Red Flash
+Red Hawks|Miami RedHawks|RedHawks
+Southeast Missouri Redhawks
+Seattle Redhawks
+Red Wolves|Arkansas State Red Wolves
+Red Dragons
+Red Rocks
+Crimson Tide|Alabama Crimson Tide
+Harvard Crimson|Crimson
+Crimson Hawks
+Scarlet Knights|Rutgers Scarlet Knights
+Cardinal|Stanford Cardinal
+Maroons
+Maroon Tigers|Morehouse Maroon Tigers
+Purple Aces|Evansville Purple Aces
+Purple Eagles|Niagara Purple Eagles
+Purple Knights
+Purple Raiders|Mount Union Purple Raiders
+Green Terror|McDaniel Green Terror
+Green Knights
+Greenjackets
+Yellow Jackets|Georgia Tech Yellow Jackets
+Black Bears|Maine Black Bears
+Black Hills State Yellow Jackets
+Blackbirds|LIU Blackbirds
+Silver Knights
+Golden Hawks
+Gold Coast Suns
+Gold Coast Titans
+Gold Coast United
+Orange County SC|Orange County Blues
+Orange County Breakers
+Red Arrows
+Redbacks|South Australian Redbacks
+Black Caps|Blackcaps
+Black Ferns
+All Blacks
+Black Sticks
+Black Ferns Sevens
+Tall Blacks
+Silver Ferns
+Golden Lions Rugby
+Blue Bulls|Vodacom Blue Bulls
+Red Hurricanes
+Blues Rugby|Auckland Blues
+Reds Rugby|Queensland Reds
+Scarlets|Llanelli Scarlets
+Cardiff Blues
+Blue Samurai|Samurai Blue
+Les Bleus
+Azzurri
+La Roja
+Oranje
+Green Eagles|Super Green Eagles
+Black Stars|Ghana Black Stars
+Black Queens
+Black Antelopes
+Black Leopards
+Red Lions
+Red Panthers
+Blue Sharks|Tubarões Azuis
+Green Falcons
+Blue Tigers
+La Celeste|Celeste
+La Albiceleste|Albiceleste
+La Verde Amarela|Verde-Amarela|Seleção Canarinho
+Los Blancos
+Los Rojiblancos|Rojiblancos
+Los Verdiblancos
+Blaugrana
+Rossoneri
+Nerazzurri
+Bianconeri
+Giallorossi
+Biancocelesti
+Viola
+Granata
+Rossoblu
+Gialloblu
+Die Roten
+Blauw-Wit
+Blue Stars FC|Blue Stars
+Club Brugge Blauw-Zwart
+Les Verts
+Los Azules
+Los Albos
+Red Bulls
+Red Stars
+Blue Ox
+Black Hawks Waterloo|Waterloo Black Hawks
+Green Bay Gamblers
+Red Deer Rebels
+Silvertips|Everett Silvertips
+White Caps|Vancouver Whitecaps|Whitecaps
+Silverbacks|Atlanta Silverbacks
+Blackpool Tangerines|Tangerines
+Bluebirds|Cardiff City Bluebirds
+Blues Chelsea|Chelsea Blues
+Birmingham City Blues
+Sky Blues|Coventry City Sky Blues
+Sydney Sky Blues
+Manchester City Sky Blues
+Black Cats|Sunderland Black Cats
+Whites|Leeds United Whites
+Red Army
+Lilywhites|Spurs Lilywhites
+Saffrons|Eastbourne Town Saffrons
+Red Imps
+Golden Eaglets
+Sky Blue FC
+Silver Bullets|Colorado Silver Bullets
+Atlanta Black Crackers
+Baltimore Black Sox
+Birmingham Black Barons
+Homestead Greys
+Jacksonville Red Caps
+Columbus Blue Birds
+Washington Black Senators
+White Star
+Ottawa Black Bears
+Red Barons|Scranton Red Barons
+Black Eagles|Besiktas Black Eagles|Kara Kartallar
+Yellow Canaries|Fenerbahce Yellow Canaries|Sarı Kanaryalar
+Yellow-Reds|Sarı-Kırmızılılar
+Green-Whites
+Purple-Whites|Austria Wien Violets
+Albany Red Wings
+Medicine Hat Blue Jays
+St. Catharines Blue Jays
+Lafayette Red Sox
+Elmira Red Wings
+Lakeland Red Wings
+Glens Falls Red Wings
+Jamestown Red Wings
+Gulf Coast Red Sox
+Gulf Coast Blue Jays
+Gulf Coast White Sox
+Arizona League White Sox
+Dominican Summer League Red Sox
+Florida Complex League Blue Jays|FCL Blue Jays
+FCL Red Sox
+West Michigan Whitecaps
+Blue Jays Johns Hopkins|Johns Hopkins Blue Jays
+Elmhurst Bluejays
+Colby White Mules|White Mules
+Whitman Blues
+Denison Big Red
+Nashua Silver Knights
+Brewster Whitecaps
+Yarmouth-Dennis Red Sox|Y-D Red Sox
+Orleans Red Sox
+Valley Blue Sox
+Holyoke Blue Sox

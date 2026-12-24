@@ -45,3 +45,329 @@ Cheagle
 Zuchon
 Mastador
 Frenchton
+
+[add]
+Husky mix|husky cross
+Pit bull mix|pit bull cross
+German shepherd mix|german shepherd cross
+Shepherd mix|shepherd cross
+Beagle mix|beagle cross
+Boxer mix|boxer cross
+Chihuahua mix|chihuahua cross
+Dachshund mix|dachshund cross
+Golden retriever mix|golden retriever cross
+Labrador mix|labrador cross
+Border collie mix|border collie cross
+Australian shepherd mix|australian shepherd cross
+Corgi mix|corgi cross
+Pug mix|pug cross
+Shih tzu mix|shih tzu cross
+Yorkie mix|yorkie cross
+Maltese mix|maltese cross
+Pomeranian mix|pomeranian cross
+Rottweiler mix|rottweiler cross
+Doberman mix|doberman cross
+Great Dane mix|great dane cross
+Mastiff mix|mastiff cross
+Bulldog mix|bulldog cross
+French bulldog mix|french bulldog cross
+Boston terrier mix|boston terrier cross
+Cocker spaniel mix|cocker spaniel cross
+Springer spaniel mix|springer spaniel cross
+Cavalier mix|cavalier cross
+Poodle mix|poodle cross
+Schnauzer mix|schnauzer cross
+Terrier mix|terrier cross
+Jack Russell mix|jack russell cross
+Rat terrier mix|rat terrier cross
+Heeler mix|heeler cross
+Cattle dog mix|cattle dog cross
+Blue heeler mix|blue heeler cross
+Red heeler mix|red heeler cross
+Collie mix|collie cross
+Sheltie mix|sheltie cross
+Akita mix|akita cross
+Shiba Inu mix|shiba inu cross
+Chow chow mix|chow chow cross
+Shar pei mix|shar pei cross
+Basset hound mix|basset hound cross
+Bloodhound mix|bloodhound cross
+Coonhound mix|coonhound cross
+Hound mix|hound cross
+Greyhound mix|greyhound cross
+Whippet mix|whippet cross
+Italian greyhound mix|italian greyhound cross
+Saluki mix|saluki cross
+Vizsla mix|vizsla cross
+Weimaraner mix|weimaraner cross
+Pointer mix|pointer cross
+German shorthaired pointer mix|german shorthaired pointer cross
+Setter mix|setter cross
+Irish setter mix|irish setter cross
+Newfoundland mix|newfoundland cross
+Saint Bernard mix|saint bernard cross
+Bernese mountain dog mix|bernese mountain dog cross
+Great Pyrenees mix|great pyrenees cross
+Anatolian shepherd mix|anatolian shepherd cross
+Malinois mix|malinois cross
+Belgian Malinois mix|belgian malinois cross
+Catahoula mix|catahoula cross
+Cane corso mix|cane corso cross
+Bull terrier mix|bull terrier cross
+Staffordshire terrier mix|staffordshire terrier cross
+Staffy mix|staffy cross
+American bully mix|american bully cross
+Amstaff mix|amstaff cross
+Bullmastiff mix|bullmastiff cross
+Dalmatian mix|dalmatian cross
+Samoyed mix|samoyed cross
+Malamute mix|malamute cross
+Alaskan malamute mix|alaskan malamute cross
+Papillon mix|papillon cross
+Pekingese mix|pekingese cross
+Lhasa apso mix|lhasa apso cross
+Bichon frise mix|bichon frise cross
+Havanese mix|havanese cross
+Westie mix|westie cross
+Scottie mix|scottie cross
+Cairn terrier mix|cairn terrier cross
+Airedale mix|airedale cross
+Wheaten terrier mix|wheaten terrier cross
+Fox terrier mix|fox terrier cross
+Border terrier mix|border terrier cross
+Miniature pinscher mix|miniature pinscher cross
+Min pin mix|min pin cross
+Chinese crested mix|chinese crested cross
+Brussels griffon mix|brussels griffon cross
+Japanese chin mix|japanese chin cross
+Rhodesian ridgeback mix|rhodesian ridgeback cross
+Plott hound mix|plott hound cross
+Treeing walker coonhound mix|treeing walker coonhound cross
+Black mouth cur mix|black mouth cur cross
+Mountain cur mix|mountain cur cross
+Feist mix|feist cross
+Kelpie mix|kelpie cross
+Koolie mix|koolie cross
+Australian kelpie mix|australian kelpie cross
+Mudi mix|mudi cross
+Pumi mix|pumi cross
+Puli mix|puli cross
+Komondor mix|komondor cross
+Bouvier mix|bouvier cross
+Briard mix|briard cross
+Old English sheepdog mix|old english sheepdog cross
+Bearded collie mix|bearded collie cross
+Corso mix|corso cross
+Presa canario mix|presa canario cross
+Dogo argentino mix|dogo argentino cross
+Boerboel mix|boerboel cross
+Leonberger mix|leonberger cross
+Tibetan mastiff mix|tibetan mastiff cross
+Keeshond mix|keeshond cross
+Spitz mix|spitz cross
+Eskimo dog mix|eskimo dog cross
+American Eskimo mix|american eskimo cross
+Norwegian elkhound mix|norwegian elkhound cross
+Basenji mix|basenji cross
+Pharaoh hound mix|pharaoh hound cross
+Ibizan hound mix|ibizan hound cross
+Wolfhound mix|wolfhound cross
+Deerhound mix|deerhound cross
+Borzoi mix|borzoi cross
+Afghan hound mix|afghan hound cross
+Labrador retriever mix|labrador retriever cross
+Chesapeake Bay retriever mix|chesapeake bay retriever cross
+Flat coated retriever mix|flat coated retriever cross
+Nova Scotia duck tolling retriever mix|nova scotia duck tolling retriever cross|toller mix
+Brittany mix|brittany cross
+English setter mix|english setter cross
+Gordon setter mix|gordon setter cross
+Springer mix|springer cross
+Spaniel mix|spaniel cross
+Field spaniel mix|field spaniel cross
+Boykin spaniel mix|boykin spaniel cross
+Water spaniel mix|water spaniel cross
+Portuguese water dog mix|portuguese water dog cross
+Lagotto mix|lagotto cross
+Bedlington mix|bedlington cross
+Dandie Dinmont mix|dandie dinmont cross
+Norfolk terrier mix|norfolk terrier cross
+Norwich terrier mix|norwich terrier cross
+Patterdale terrier mix|patterdale terrier cross
+Lakeland terrier mix|lakeland terrier cross
+Welsh terrier mix|welsh terrier cross
+Kerry blue terrier mix|kerry blue terrier cross
+Manchester terrier mix|manchester terrier cross
+Toy fox terrier mix|toy fox terrier cross
+Parson Russell mix|parson russell cross
+Silky terrier mix|silky terrier cross
+Australian terrier mix|australian terrier cross
+Skye terrier mix|skye terrier cross
+Sealyham mix|sealyham cross
+Tibetan terrier mix|tibetan terrier cross
+Tibetan spaniel mix|tibetan spaniel cross
+Coton de Tulear mix|coton de tulear cross
+Bolognese mix|bolognese cross
+Lowchen mix|lowchen cross
+Affenpinscher mix|affenpinscher cross
+Pinscher mix|pinscher cross
+Schipperke mix|schipperke cross
+Pembroke corgi mix|pembroke corgi cross
+Cardigan corgi mix|cardigan corgi cross
+Swedish vallhund mix|swedish vallhund cross
+Lancashire heeler mix|lancashire heeler cross
+Mountain dog mix|mountain dog cross
+Swiss mountain dog mix|swiss mountain dog cross
+Entlebucher mix|entlebucher cross
+Appenzeller mix|appenzeller cross
+Kangal mix|kangal cross
+Akbash mix|akbash cross
+Maremma mix|maremma cross
+Caucasian shepherd mix|caucasian shepherd cross
+Central Asian shepherd mix|central asian shepherd cross
+Dutch shepherd mix|dutch shepherd cross
+King shepherd mix|king shepherd cross
+White shepherd mix|white shepherd cross
+Shiloh shepherd mix|shiloh shepherd cross
+Wolf mix|wolf cross
+Coyote mix|coyote cross
+Dingo mix|dingo cross
+Jindo mix|jindo cross
+Korean jindo mix|korean jindo cross
+Kai ken mix|kai ken cross
+Shikoku mix|shikoku cross
+Hokkaido mix|hokkaido cross
+Thai ridgeback mix|thai ridgeback cross
+Xolo mix|xolo cross
+Xoloitzcuintli mix|xoloitzcuintli cross
+Pit mix|pit cross
+Bully mix|bully cross
+Lab mix|lab cross
+Retriever mix|retriever cross
+Golden mix|golden cross
+Aussie mix|aussie cross
+Doodle mix|doodle cross
+Frenchie mix|frenchie cross
+Doxie mix|doxie cross
+Wiener dog mix|wiener dog cross
+Chi mix|chi cross
+Pom mix|pom cross
+Peke mix|peke cross
+Bichon mix|bichon cross
+Heinz 57
+Mongrel
+Crossbreed|cross breed
+Hybrid dog|designer dog
+Pavement special
+Street dog
+Village dog
+Indie dog|indian pariah dog
+Desi dog
+Potcake
+Sato
+Aspin
+Rez dog
+Bitsa
+All-American dog|all american
+Soi dog
+Kampong dog
+Pariah dog
+Shelter mutt
+Mixed breed
+Mixie
+Mini hippo
+Valley bulldog
+Victorian bulldog
+Shorty bull
+Cockalier
+Teddy bear dog
+Australian cobberdog
+Mini sheepadoodle
+Mini aussiedoodle
+Toy goldendoodle
+Toy labradoodle
+Tiny bernedoodle
+Toy bernedoodle
+Petite goldendoodle
+Micro goldendoodle
+F1 goldendoodle
+F1b goldendoodle
+F1 labradoodle
+Teacup maltipoo
+Teacup yorkipoo
+Mini bordoodle
+Mini schnoodle
+Toy cavapoo
+Mini pomsky
+Corman shepherd
+Labraheeler
+Cavapom
+Bernese poodle
+Golden poodle
+Cocker poodle
+Husky poodle
+Corgi poodle
+Collie poodle
+Shepherd poodle
+Shih tzu poodle
+Maltese poodle
+Bichon poodle
+Yorkie poodle
+Havanese poodle
+Cavalier poodle
+Great Dane poodle
+Bulldog poodle
+Beagle poodle
+Pug poodle
+Bluetick coonhound mix|bluetick coonhound cross
+Redbone coonhound mix|redbone coonhound cross
+English bulldog mix|english bulldog cross
+American bulldog mix|american bulldog cross
+Olde English bulldogge mix|olde english bulldogge cross
+Boston mix|boston cross
+Labradoodle mix|labradoodle cross
+Goldendoodle mix|goldendoodle cross
+Bernedoodle mix|bernedoodle cross
+Cockapoo mix|cockapoo cross
+Maltipoo mix|maltipoo cross
+Cavapoo mix|cavapoo cross
+Pomsky mix|pomsky cross
+Puggle mix|puggle cross
+Chiweenie mix|chiweenie cross
+Leopard dog mix|leopard dog cross
+Carolina dog mix|carolina dog cross
+Canaan dog mix|canaan dog cross
+Peruvian Inca orchid mix|peruvian inca orchid cross
+Pyrenees mix|pyrenees cross
+Kuvasz mix|kuvasz cross
+Rough collie mix|rough collie cross
+Smooth collie mix|smooth collie cross
+Toy poodle mix|toy poodle cross
+Miniature poodle mix|miniature poodle cross
+Standard poodle mix|standard poodle cross
+Miniature schnauzer mix|miniature schnauzer cross
+Giant schnauzer mix|giant schnauzer cross
+English mastiff mix|english mastiff cross
+Neapolitan mastiff mix|neapolitan mastiff cross
+Dogue de Bordeaux mix|dogue de bordeaux cross
+Sharpei mix|sharpei cross
+Black lab mix|black lab cross
+Yellow lab mix|yellow lab cross
+Chocolate lab mix|chocolate lab cross
+Red fox lab mix|red fox lab cross
+English springer mix|english springer cross
+Cocker mix|cocker cross
+Finnish spitz mix|finnish spitz cross
+Japanese spitz mix|japanese spitz cross
+German spitz mix|german spitz cross
+Toy terrier mix|toy terrier cross
+Yorkshire terrier mix|yorkshire terrier cross
+Pitbull terrier mix|pitbull terrier cross
+Staffordshire bull terrier mix|staffordshire bull terrier cross
+English pointer mix|english pointer cross
+Large munsterlander mix|large munsterlander cross
+Wirehaired pointer mix|wirehaired pointer cross
+Griffon mix|griffon cross
+Coydog
+Wolf hybrid
+Dogote

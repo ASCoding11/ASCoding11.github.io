@@ -40,3 +40,740 @@ Spitalfields
 Ben Thanh Market
 Jemaa el-Fnaa
 Viktualienmarkt
+
+[add]
+# UK and Ireland
+Camden Lock Market|camden lock
+Stables Market
+Old Spitalfields Market
+Southbank Centre Food Market
+Berwick Street Market
+Leather Lane Market
+Whitecross Street Market
+Exmouth Market
+Chapel Market
+Walthamstow Market
+Roman Road Market
+Bermondsey Market|new caledonian market
+Alfies Antique Market
+Camden Passage
+Netil Market
+Spa Terminus
+Mercato Metropolitano
+Pop Brixton
+Seven Dials Market
+Kerb Camden
+Hackney Flea Market
+Deptford Market
+Shepherds Bush Market
+Wembley Market
+Romford Market
+Kingston Market
+Bury Market
+Altrincham Market
+Manchester Arndale Market|arndale market
+Afflecks
+Leeds Kirkgate Market|kirkgate market
+Sheffield Moor Market|moor market
+Birmingham Bull Ring Market|bull ring market
+Rag Market
+Great Northern Market
+Grainger Market
+Liverpool St Johns Market
+Preston Market
+Oxford Covered Market|covered market
+Cambridge Market
+Norwich Market
+Bath Christmas Market
+Bristol St Nicholas Market|st nicholas market
+Cardiff Market
+Swansea Market
+Edinburgh Farmers Market
+Stockbridge Market
+Barras Market|the barras
+Inverness Victorian Market
+Belfast St Georges Market|st georges market
+Cork English Market
+Galway Market
+Temple Bar Food Market
+Moore Street Market
+George's Street Arcade
+Milk Market Limerick
+# Europe
+Les Halles
+Marche des Enfants Rouges
+Marche d'Aligre|marche daligre
+Marche Saint-Germain|marche saint germain
+Marche Raspail
+Marche Mouffetard|rue mouffetard
+Marche aux Fleurs
+Marche aux Puces de Saint-Ouen|saint ouen flea market|les puces
+Marche de Vanves|vanves flea market
+Marche Forville
+Cours Saleya
+Marche des Capucins
+Halles Paul Bocuse
+Marche de Noel
+Marche Victor Hugo
+Marche du Vieux Port
+Marche de Noailles
+Uzes market
+Aix en Provence market
+L'Isle-sur-la-Sorgue market|isle sur la sorgue
+Lille Braderie|braderie de lille
+Marche de la Croix-Rousse
+Marche Central Lyon
+Mercat de Sant Antoni
+Mercat de Santa Caterina
+Mercat de la Llibertat
+Mercat del Ninot
+Els Encants|encants vells
+El Rastro
+Mercado de San Anton
+Mercado de la Paz
+Mercado de San Ildefonso
+Mercado de Triana
+Mercado de Atarazanas
+Mercado Central de Valencia
+Mercado de Colon
+Mercado del Olivar
+Mercado de la Ribera
+Mercado de Abastos
+Mercado do Bolhao
+Feira da Ladra
+Mercado de Campo de Ourique
+LX Factory market
+Mercato di Rialto
+Mercato di San Lorenzo
+Mercato Sant Ambrogio
+Mercato Testaccio|testaccio market
+Mercato Trionfale
+Mercato di Ballaro|ballaro
+Mercato del Capo
+Mercato di Porta Palazzo|porta palazzo
+Mercato Orientale
+Mercato Albinelli
+Mercato di Rivoalto
+Mercato delle Erbe
+Pescheria di Catania|la pescheria
+Mercato di Pignasecca|pignasecca
+Mercato di Porta Nolana
+Fiera di Senigallia
+Mercato di Viale Papiniano
+Viktualienmarkt Munich
+Markthalle Neun
+Mauerpark Flea Market|mauerpark
+Turkish Market Maybachufer|turkish market berlin
+Winterfeldtplatz Market
+Hamburg Fischmarkt|hamburg fish market
+Dresden Striezelmarkt|striezelmarkt
+Nuremberg Christkindlesmarkt|christkindlesmarkt
+Cologne Christmas Market
+Frankfurt Kleinmarkthalle|kleinmarkthalle
+Stuttgart Markthalle
+Leipzig Christmas Market
+Vienna Christmas Market|wiener christkindlmarkt
+Brunnenmarkt Vienna
+Salzburg Christkindlmarkt
+Innsbruck Christmas Market
+Zurich Christmas Market
+Basel Christmas Market
+Markthal Rotterdam|markthal
+Noordermarkt
+Waterlooplein Market|waterlooplein
+Ten Katemarkt
+Lindengracht Market
+IJ Hallen|ij hallen flea market
+Haarlem Grote Markt
+Maastricht Market
+Alkmaar Cheese Market|alkmaar cheese market
+Gouda Cheese Market
+Edam Cheese Market
+Marolles Flea Market|jeu de balle
+Brussels Christmas Market
+Bruges Market Square
+Ghent Vrijdagmarkt
+Antwerp Vogeltjesmarkt|vogeltjesmarkt
+Torvehallerne
+Copenhagen Street Food|reffen
+Tivoli Christmas Market
+Hotorget
+Ostermalms Saluhall|ostermalm market hall
+Hakaniemi Market Hall|hakaniemi
+Helsinki Market Square|kauppatori
+Old Market Hall Helsinki|vanha kauppahalli
+Mathallen Oslo|mathallen
+Bergen Fish Market|fisketorget
+Tallinn Christmas Market
+Riga Central Market
+Vilnius Hales Market|hales turgus
+Krakow Cloth Hall|sukiennice
+Hala Mirowska
+Warsaw Christmas Market
+Prague Christmas Market
+Havelske Market|havelsky trh
+Budapest Great Market Hall|great market hall|central market hall budapest
+Ecseri Flea Market
+Bratislava Christmas Market
+Ljubljana Central Market
+Dolac Market
+Zagreb Christmas Market|advent in zagreb
+Split Green Market|pazar split
+Kotor Market
+Belgrade Zeleni Venac|zeleni venac
+Kalenic Market
+Sarajevo Bascarsija|bascarsija
+Markale
+Skopje Old Bazaar|old bazaar skopje
+Sofia Women's Market|zhenski pazar
+Bucharest Obor Market|obor market
+Sibiu Christmas Market
+Varvakios Agora|athens central market
+Monastiraki Flea Market|monastiraki
+Kapani Market Thessaloniki
+Modiano Thessaloniki
+Rhodes Old Town market
+Nicosia Municipal Market
+Kyiv Bessarabsky Market|bessarabsky market
+Odesa Privoz|privoz
+Lviv Rynok Square|rynok square
+Moscow Izmailovsky Market|izmailovsky market
+Danilovsky Market
+Dorogomilovsky Market
+St Petersburg Kuznechny Market|kuznechny market
+Sennoy Market
+Tbilisi Dry Bridge Market|dry bridge market
+Dezerter Bazaar
+Yerevan Vernissage|vernissage market
+Istanbul Grand Bazaar
+Egyptian Bazaar
+Kadikoy Market
+Arasta Bazaar
+Besiktas Saturday Market
+Kemeralti Bazaar
+Bursa Covered Bazaar|bursa grand bazaar
+Kapali Carsi
+# Middle East and Africa
+Souk Madinat Jumeirah
+Dubai Spice Souk|spice souk
+Deira Fish Market
+Al Fahidi Souk
+Mutrah Souk
+Nizwa Souk
+Souq Al Mubarakiya|mubarakiya
+Manama Souk|bab al bahrain souk
+Souq Okaz
+Al Balad Jeddah|souk al alawi
+Tehran Grand Bazaar|grand bazaar of tehran
+Isfahan Grand Bazaar|qeysarie bazaar
+Tabriz Bazaar
+Shiraz Vakil Bazaar|vakil bazaar
+Kashan Bazaar
+Aleppo Souk|al madina souq
+Souq al Hamidiyah|al hamidiyah souq
+Beirut Souks|souk el tayeb
+Tripoli Souks
+Amman Souk|souk jara
+Jerusalem Old City souk|souq al qattanin
+Machane Yehuda
+Levinsky Market
+Jaffa Flea Market|shuk hapishpeshim
+Sarona Market
+Akko Old Market
+Nazareth Market
+Hebron Old City Market
+Khan al-Khalili Cairo
+Wekalet al Ghouri|ghouri market
+Attaba Market
+Souq al Gomaa|friday market cairo
+Aswan Souk
+Luxor Souk
+Jemaa el-Fna Marrakech
+Souk Semmarine
+Fes Medina souks|fes el bali souk
+Souk El Had|agadir souk
+Chefchaouen Market
+Tangier Grand Socco|grand socco
+Tunis Medina Souk|souk el attarine
+Souk el Berka
+Merkato|addis mercato
+Shola Market
+Kariakoo Market
+Darajani Market
+Maasai Market
+City Market Nairobi
+Gikomba Market
+Toi Market
+Owino Market|st balikuddembe market
+Nakasero Market
+Kigali Kimironko Market|kimironko market
+Kejetia Market
+Makola
+Balogun Market
+Lekki Arts and Crafts Market|lekki market
+Computer Village
+Onitsha Main Market|onitsha market
+Ariaria Market
+Kurmi Market Kano
+Dantokpa Market
+Marche Sandaga|sandaga
+Marche Kermel|kermel
+HLM Market
+Marche de Treichville
+Adjame Market
+Grand Marche Bamako
+Djenne Market|monday market djenne
+Grand Marche Lome|lome grand market
+Marche Central Yaounde
+Marche Mboppi
+Grand Marche Kinshasa|marche central kinshasa
+Marche Zando
+Analakely Market
+Zoma Market
+Port Louis Central Market|port louis market
+Victoria Market Seychelles|sir selwyn clarke market
+Rose Street Market
+Neighbourgoods Market|neighbourgoods
+Greenmarket Square|greenmarket square cape town
+Oranjezicht City Farm Market
+Old Biscuit Mill
+Victoria Street Market Durban
+Rosebank Sunday Market
+Maboneng Market
+Warwick Junction
+Mbare Musika Harare
+Avondale Flea Market
+Lusaka City Market|soweto market lusaka
+Mercado Municipal Maputo|maputo central market
+Mercado do Peixe Maputo
+Luanda Roque Santeiro|roque santeiro
+Mercado de Sucupira
+# Asia
+Chatuchak Weekend Market
+Pratunam Market
+Khlong Toei Market|klong toey market
+Pak Khlong Talat|bangkok flower market
+Talad Rot Fai|train night market
+Jodd Fairs
+Asiatique
+Sampeng Lane Market|sampeng
+Chiang Mai Night Bazaar
+Sunday Walking Street|wualai walking street
+Warorot Market Chiang Mai
+Amphawa Floating Market|amphawa
+Taling Chan Floating Market
+Bang Nam Phueng Floating Market
+Patpong Night Market
+Khao San Road
+Chinatown Bangkok|yaowarat
+Luang Prabang Night Market
+Talat Sao|morning market vientiane
+Phsar Thmei|central market phnom penh
+Russian Market Phnom Penh
+Siem Reap Old Market|psar chaa
+Angkor Night Market
+Bogyoke Aung San Market|scott market
+Ben Thanh Night Market
+Hoi An Central Market|hoi an market
+Hanoi Old Quarter Night Market|hanoi night market
+Cai Rang Floating Market|cai rang
+Dam Market Nha Trang|cho dam
+Han Market Da Nang|cho han
+Bac Ha Market
+Sapa Market
+Pasar Baru
+Tanah Abang Market|tanah abang
+Pasar Seni
+Petaling Street
+Central Market Kuala Lumpur|pasar seni kuala lumpur
+Jonker Street Night Market|jonker walk
+Chow Kit Market
+Gurney Drive Hawker
+Kota Kinabalu Filipino Market
+Batu Ferringhi Night Market
+Chinatown Singapore
+Tekka Centre
+Bugis Street
+Lau Pa Sat
+Maxwell Food Centre
+Chinatown Complex
+Golden Mile Food Centre
+Divisoria
+Baclaran Market
+Quiapo Market
+Salcedo Saturday Market
+Legazpi Sunday Market
+Carbon Market Cebu
+Taboan Market
+Ubud Art Market|ubud market
+Pasar Badung
+Kumbasari Market
+Sukawati Art Market|sukawati
+Pasar Beringharjo Yogyakarta
+Malioboro Street|malioboro
+Pasar Klewer
+Pasar Santa
+Kuta Art Market
+Gadai Market
+Yau Ma Tei Market
+Stanley Market
+Cat Street Market|upper lascar row
+Apliu Street
+Goldfish Market|tung choi street
+Flower Market Road
+Jade Market
+Graham Street Market
+Mong Kok Ladies Market
+Fa Yuen Street|sneakers street
+Ximending
+Shilin Night Market Taipei
+Ningxia Night Market
+Liaoning Night Market
+Huaxi Street Night Market|snake alley
+Fengjia Night Market
+Liuhe Night Market
+Ruifeng Night Market
+Jiufen Old Street
+Tainan Garden Night Market
+Luodong Night Market
+Wangfujing Snack Street|wangfujing
+Donghuamen Night Market
+Silk Market Beijing|xiushui market
+Hongqiao Pearl Market|pearl market
+Nanluoguxiang
+Qianmen Street
+Yuyuan Bazaar|yu garden bazaar
+Nanjing Road
+Tianzifang
+Qibao Old Street
+Chengdu Jinli Street|jinli
+Kuanzhai Alley
+Xi'an Muslim Quarter|muslim street xian|huimin street
+Kashgar Sunday Market|kashgar bazaar
+Urumqi Grand Bazaar
+Lhasa Barkhor|barkhor
+Yiwu International Trade City|yiwu market
+Huaqiangbei
+Dongmen Market
+Shangxiajiu
+Beijing Road Guangzhou
+Qingping Market
+Guangzhou Jade Market
+Lijiang Old Town market
+Dali Market
+Gwangjang Market Seoul
+Namdaemun
+Dongdaemun Market|dongdaemun
+Myeongdong
+Insadong
+Tongin Market
+Noryangjin Fish Market|noryangjin
+Mangwon Market
+Gyeongdong Market
+Bupyeong Kkangtong Market|kkangtong market
+Gukje Market
+Seomyeon Market
+Dongmun Market
+Busan Jagalchi
+Nakamise Street|nakamise
+Ameya-Yokocho
+Tsukiji Outer Market|tsukiji outer market
+Kuromon Market|kuromon ichiba
+Omicho Market
+Nishiki Market Kyoto
+Hakodate Morning Market
+Nijo Market
+Yanaka Ginza
+Togoshi Ginza
+Sunamachi Ginza
+Sugamo Jizo Dori
+Tenjinbashisuji
+Shinsekai
+Makishi Public Market|makishi
+Kokusai Dori
+Hida Takayama Morning Market|takayama morning market
+Wajima Morning Market
+Katsuura Morning Market
+Kyoto Toji Flea Market|toji market
+Kitano Tenmangu Flea Market|tenjin san market
+Oedo Antique Market
+Boroichi|setagaya boro ichi
+Chandni Chowk Delhi
+Dilli Haat
+Sarojini Nagar Market|sarojini market
+Lajpat Nagar Market
+Janpath Market|janpath
+Karol Bagh
+Paharganj
+Khari Baoli|khari baoli spice market
+Meena Bazaar
+Palika Bazaar
+Colaba Causeway|colaba market
+Crawford Market Mumbai|mahatma jyotiba phule mandai
+Linking Road
+Fashion Street Mumbai
+Zaveri Bazaar
+Mangaldas Market
+Bhuleshwar Market
+Dadar Flower Market
+Commercial Street Bangalore
+Chickpet
+Russell Market Bangalore
+KR Market|krishna rajendra market
+Laad Bazaar Hyderabad
+Begum Bazaar
+Sultan Bazaar
+T Nagar|ranganathan street
+Pondy Bazaar
+George Town Chennai
+Mattancherry Jew Town|jew town
+Johari Bazaar
+Bapu Bazaar
+Tripolia Bazaar
+Sadar Bazaar Jodhpur|sardar market
+Clock Tower Market Jodhpur
+Hazratganj
+Aminabad
+Chowk Lucknow
+Dashashwamedh market|vishwanath gali
+New Market Kolkata|hogg market
+Burrabazar
+Gariahat Market
+College Street|boi para
+Ima Keithel|ima market
+Anjuna Flea Market|anjuna market
+Mapusa Market|mapusa friday market
+Arpora Saturday Night Market
+Mall Road Shimla
+Mall Road Manali
+Tibetan Market
+Laxmi Road Pune
+Tulsi Baug
+Pettah Market|pettah
+Asan Tole|asan bazaar
+Indra Chowk
+Thamel
+Bhaktapur Durbar Square market
+New Market Dhaka|dhaka new market
+Shankhari Bazar
+Kawran Bazar|karwan bazar
+Anarkali Bazaar
+Liberty Market
+Shah Alam Market
+Ichra Bazaar
+Saddar Bazaar Karachi|empress market
+Zainab Market
+Bolton Market
+Raja Bazaar
+Qissa Khwani Bazaar
+Chor Bazaar Mumbai
+Kabul Chicken Street|chicken street
+Mandawi market
+Siyob Bazaar|siab bazaar
+Chorsu Bazaar|chorsu
+Osh Bazaar
+Dordoi Bazaar
+Green Bazaar Almaty|zelyony bazaar
+Tolkuchka Bazaar
+Dushanbe Mehrgon Market
+Narantuul Market|black market ulaanbaatar
+# Oceania
+Queen Victoria Market Melbourne
+Prahran Market
+South Melbourne Market Melbourne
+Preston Market Melbourne
+Camberwell Sunday Market
+Rose Street Artists Market
+The Rocks Markets|rocks market
+Glebe Markets
+Paddington Markets
+Bondi Markets
+Carriageworks Farmers Market
+Salamanca Market Hobart
+Eat Street Northshore
+Eumundi Markets|eumundi market
+Fremantle Markets
+Adelaide Central Market
+Mindil Beach Sunset Market|mindil beach market
+Parap Village Markets
+Rusty's Markets|rustys markets
+Otara Markets|otara market
+La Cigale
+Matakana Village Farmers Market
+Wellington Harbourside Market
+Riccarton Market
+Suva Municipal Market
+Port Vila Mama's Market
+Honiara Central Market
+Nuku'alofa Talamahu Market|talamahu market
+Apia Fugalei Market|fugalei market
+# Americas
+Pike Place
+Union Square Holiday Market
+Bryant Park Winter Village
+Columbus Circle Holiday Market
+Brooklyn Flea
+Hell's Kitchen Flea Market
+Chelsea Flea Market
+Union Market DC
+Dupont Circle FreshFarm Market
+Italian Market Philadelphia|9th street italian market
+Haymarket Boston|boston haymarket
+SoWa Open Market|sowa market
+Faneuil Hall Marketplace|faneuil hall
+Soulard Farmers Market|soulard market
+North Market Columbus
+Cleveland West Side Market
+Detroit Eastern Market
+Broad Ripple Farmers Market
+Dane County Farmers Market
+Minneapolis Midtown Global Market|midtown global market
+Mill City Farmers Market
+Chicago Maxwell Street Market|maxwell street market
+Chicago French Market
+Green City Market
+Christkindlmarket Chicago
+Kansas City River Market|city market kansas city
+Pearl Farmers Market
+Austin Farmers Market
+Canton First Monday Trade Days|first monday trade days
+Traders Village
+Round Top Antiques Fair|round top
+Houston Farmers Market
+New Orleans French Market
+Crescent City Farmers Market
+Atlanta Sweet Auburn Curb Market|sweet auburn curb market
+Charleston City Market|charleston market
+Raleigh State Farmers Market
+Richmond 17th Street Market
+Baltimore Lexington Market
+Broadway Market Baltimore
+Findlay Market Cincinnati
+Pittsburgh Strip District|strip district
+Buffalo Broadway Market
+Rochester Public Market
+Ithaca Farmers Market
+Portland Saturday Market|saturday market portland
+Portland Farmers Market
+Seattle Fremont Sunday Market|fremont market
+Ballard Farmers Market
+Santa Fe Farmers Market
+Santa Fe Indian Market|indian market
+Tucson Mercado
+Phoenix Public Market
+Los Angeles Farmers Market|the original farmers market
+Smorgasburg LA
+Rose Bowl Flea Market
+Melrose Trading Post
+Santa Monica Farmers Market
+Olvera Street
+Fishermans Wharf
+San Francisco Ferry Building|ferry building marketplace
+Alemany Flea Market
+Oakland Swap Meet
+Kobey's Swap Meet
+Santa Barbara Farmers Market
+Anchorage Market|anchorage market and festival
+Honolulu Chinatown market|oahu market
+Aloha Stadium Swap Meet
+KCC Farmers Market
+Maui Swap Meet
+Hilo Farmers Market
+Vancouver Granville Island
+Lonsdale Quay Market
+Richmond Night Market
+Calgary Farmers Market
+Old Strathcona Farmers Market
+Winnipeg Forks Market|the forks
+Toronto St Lawrence Market
+Kensington Market Toronto
+Toronto Christmas Market|distillery winter village
+Ottawa ByWard Market
+Montreal Jean-Talon Market
+Atwater Market|marche atwater
+Marche Bonsecours|bonsecours market
+Quebec City German Christmas Market
+Halifax Seaport Farmers Market|halifax seaport market
+Saint John City Market
+La Merced Mexico City
+Mercado de Sonora Mexico City
+Mercado de Jamaica
+Mercado de Coyoacan|coyoacan market
+Mercado Roma
+Mercado San Juan Mexico City
+La Lagunilla|lagunilla market
+Tepito|tepito market
+Mercado de la Ciudadela
+Mercado de San Angel|bazar sabado
+Xochimilco market
+Mercado Benito Juarez|oaxaca market
+Mercado 20 de Noviembre
+Tlacolula Market|tlacolula sunday market
+Mercado San Juan de Dios Guadalajara|libertad market
+Mercado Lucas de Galvez
+Mercado Hidalgo
+Mercado de Artesanias
+Mercado 23 Cancun
+Mercado Juarez
+Chichicastenango Market Guatemala
+Mercado Central Guatemala
+Antigua Mercado|antigua market
+Mercado Central San Jose
+Mercado Municipal Masaya|masaya market
+Mercado Oriental|managua mercado oriental
+Mercado Central Tegucigalpa
+Panama Mercado de Mariscos|mercado de mariscos
+Havana Feria de San Jose|almacenes san jose
+Mercado Modelo Santo Domingo
+Coronation Market
+Port of Spain Central Market
+Castries Central Market
+Bridgetown Cheapside Market
+St Georges Market Grenada
+Kingston Craft Market
+Nassau Straw Market|straw market
+Mercado Central Lima
+Mercado de Surquillo
+Mercado San Pedro Cusco|san pedro market
+Pisac Sunday Market
+Mercado Polvos Azules|polvos azules
+Gamarra
+Mercado de las Brujas|witches market la paz
+Mercado Rodriguez
+El Alto Market|feria 16 de julio
+Mercado Central Sucre
+Otavalo Plaza de los Ponchos|plaza de los ponchos
+Mercado Iñaquito|mercado inaquito
+Mercado Central Quito
+Paloquemao|plaza de paloquemao
+Mercado de Pulgas San Alejo|usaquen flea market
+Bazurto Market
+Mercado Municipal de Caracas
+Quinta Crespo market
+La Vega Central|vega central
+Mercado Central Santiago|santiago fish market
+Mercado Angelmo|angelmo
+Feria de San Telmo
+Feria de Mataderos
+Feria de Tristan Narvaja|tristan narvaja
+Mercado del Puerto
+Mercado Municipal Sao Paulo|mercadao
+Rua 25 de Marco|25 de marco street
+Feira da Liberdade
+Feira Hippie de Ipanema|hippie fair ipanema
+Feira de Sao Cristovao
+Mercado Central Belo Horizonte
+Mercado Modelo Salvador
+Ver-o-Peso
+Mercado Adolpho Lisboa
+Mercado Publico de Porto Alegre
+Feira de Caruaru
+Mercado de Sao Jose Recife
+Mercado 4 Asuncion|mercado cuatro
+
+[drop]
+african carbon market
+carbon market in india
+arizona
+blue
+international film and multimedia market

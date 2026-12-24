@@ -741,13 +741,24 @@
   AP.setVisible = function (v) { this.root.visible = v; this.visibleFlag = v; };
 
   // ------------------------------------------------------------------ per frame
+  // Only so many people at once are drawn in full (q.full; 0: any number): those nearest to the camera, in front of it. The rest
+  // of a crowd close by gets the next level. _cut: how far off the last of them stood in the picture before
+  var _near = [], _nearF = -1, _cut = 1e9;
+  function nearer(a, b) { return a - b; }
+  function inFull(a, d, front) {
+    var n = RP.R.q ? RP.R.q.full : 0; if (!n || a.hero) return true;
+    if (RP.R.frame !== _nearF) { _nearF = RP.R.frame; _near.sort(nearer); _cut = _near.length > n ? (_near[n - 1] + _near[n]) / 2 : 1e9; _near.length = 0; }
+    if (front && _near.length < 64) _near.push(d);
+    return d < _cut + (a.lodLevel ? -0.2 : 0.2);   // (two people equally far off don't take turns)
+  }
   AP.update = function (dt) {
     if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
     if (cam) {
       var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod;
-      var lvl = d < L[0] || this.isPlayer ? 0 : d < L[1] ? 1 : 2;
+      var e = cam.matrixWorld.elements, rp = this.root.position, behind = (rp.x - e[12]) * e[8] + (rp.y - e[13]) * e[9] + (rp.z - e[14]) * e[10];
+      var lvl = this.isPlayer || (d < L[0] && inFull(this, d, behind < 0.5 && this.root.visible)) ? 0 : d < L[1] ? 1 : 2;
       if (lvl !== this.lodLevel) {
         this.lodLevel = lvl;
         this.meshes.forEach(function (m) { m.visible = !!m.userData.lods[lvl]; });
@@ -757,7 +768,7 @@
       // a body that has come to rest keeps its last pose
       if (this.dead && this.dead.rest) return;
       // people further off are posed every other frame, those behind the camera every fourth
-      var e = cam.matrixWorld.elements, rp = this.root.position, back = d > 10 && (rp.x - e[12]) * e[8] + (rp.y - e[13]) * e[9] + (rp.z - e[14]) * e[10] > 0.3 * d;
+      var back = d > 10 && behind > 0.3 * d;
       this._turn = (this._turn || 0) + 1;
       if (!this.isPlayer && !(this._fresh > 0) && this._turn % (back ? 4 : d > 45 ? 2 : 1)) { this._acc = (this._acc || 0) + dt; return; }
       dt += this._acc || 0; this._acc = 0;

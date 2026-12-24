@@ -20,6 +20,7 @@
   var saved = store.load();
   var core = GH.makeCore(saved);
   var S = core.S;
+  PAD.cup.name = cupName(S.cups + 1);
   var touchDev = matchMedia('(pointer:coarse)').matches;
   var SET = Object.assign({ q: touchDev ? 'low' : 'medium', sfx: 0.8, music: 0.45, sci: false, walk: true, mute: false }, S.set || {});
   S.set = SET; T.sci = !!SET.sci;
@@ -80,7 +81,21 @@
     if (pet) { M.drop(pet); pet = null; }
     if (w.pet) { pet = M.pet(w.pet); petP.x = P.x - 1.1; petP.z = P.z + 0.7; petP.yaw = P.yaw; scene.add(pet); }
     if (world.setTheme(w.theme || null)) world.sync(core);
+    founderLook(!!w.car);
   }
+  // The Founder's Car as a look: put on or tried out it comes and stands beside you; put away, the car from before is back. At the
+  // start of a visit (the first call) it only comes if it was the car you left in.
+  var lookN = 0, carOn = false;   // (SET.carWas: the last car of your own you had out, kept in the save)
+  function founderLook(on) {
+    var first = !lookN++; if (on === carOn) return;   // (another look was changed)
+    carOn = on; core.lookCar(on); dirtyPanel = true;
+    if (on && (!first || lastUid === 9)) {
+      if (P.mode === 'drive') exitCar();
+      var st = carStats(9), at = first ? CARX.s : world.carSpot(P.x, P.z, st.len, st.wid, life.carCircles()) || L.HOMECAR; spawnCar(9, at.x, at.z, at.yaw);
+    } else noFounder();
+  }
+  function ownCar() { return core.findCar(SET.carWas) ? SET.carWas : S.cars[0].uid; }
+  function noFounder() { if (!core.findCar(CARX.uid)) { if (P.mode === 'drive') exitCar(); var s = CARX.s; spawnCar(ownCar(), s.x, s.z, s.yaw); } }
   // it trots after you, a step behind and to one side, sits when you stop, and waits out of sight while you drive
   function stepPet(dt, t) {
     if (!pet) return;
@@ -105,10 +120,10 @@
     if (CARX) scene.remove(CARX.g);
     var g = M.car(c.id, c.c); scene.add(g);
     CARX = { uid: c.uid, id: c.id, g: g, s: GH.Cars.newState(x, z, yaw), st: carStats(c.uid), key: JSON.stringify(c.c) };
-    SET.car = c.uid; place();
+    SET.car = c.uid; if (c.uid !== 9) SET.carWas = c.uid; place();
   }
   function place() { var s = CARX.s; CARX.g.position.set(s.x, 0, s.z); CARX.g.rotation.y = s.yaw; }
-  spawnCar(core.findCar(lastUid) ? lastUid : S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+  spawnCar(core.findCar(lastUid) ? lastUid : ownCar(), L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
   function carCircles() { if (!CARX || P.mode === 'drive') return []; var s = CARX.s, fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), h = CARX.st.len / 2 - 0.9; return [{ x: s.x + fx * h, z: s.z + fz * h, r: 1 }, { x: s.x, z: s.z, r: 1 }, { x: s.x - fx * h, z: s.z - fz * h, r: 1 }]; }
 
   // ---------- quality
@@ -134,7 +149,7 @@
   };
   function applyPerks() {
     vip.visible = plate.visible = !!core.perks.vip;
-    if (CARX && !core.findCar(CARX.uid)) spawnCar(S.cars[0].uid, L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
+    if (CARX) noFounder();
     dirtyPanel = true;
   }
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'gearhead', core: core } }));
@@ -302,6 +317,7 @@
   }
   function enterCar() {
     if (!CARX) return;
+    if (CARX.uid === 9) CARX.st = carStats(9);   // the best of your cars may be a better one by now
     P.mode = 'drive'; pg.visible = false; document.body.classList.add('drive'); Au.sfx('door'); Au.drive(true);
     cam.yaw = CARX.s.yaw + Math.PI; cam.pitch = 0.3; cam.dist = Math.max(cam.dist, 8 + CARX.st.len * 0.4);
     S.stats.drove++;
@@ -420,7 +436,6 @@
       var b = L.BAYS[i];
       if (Math.abs(P.x - b.x) < 3.2 && P.z > b.z - 3.4 && P.z < b.z + 7.2) {
         if (!bl[i].cust || !life.arrived(i)) return { kind: 'info', text: tr('Bay {n}: waiting for a car', { n: i + 1 }) };
-        if (bl[i].staffed && !core.jobs.wants('fix')) return { kind: 'info', text: tr('A mechanic is on this one') };   // (for a job of today they step back)
         return { kind: 'work', bay: i, cust: bl[i].cust };
       }
     }
@@ -510,19 +525,21 @@
     var p = PAD[id], cost = core.padCost(id);
     if (S.cash < cost) { Au.sfx('deny'); if (!offerFor('pad', id)) toast(tr('You need {m} more: {p}', { m: money(cost - S.cash), p: tr(p.name) })); return; }   // with Buy now under the prompt, no toast
     if (p.big) {
-      confirmDlg(tr('{p}?', { p: tr(p.name) }), esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr('Build it'), function () { buyNow(id); });
+      confirmDlg(id === D.CUP.id ? tr('Win the {c}?', { c: p.name }) : (window.BackRoomLang && BackRoomLang.get() === 'es' ? '¿' : '') + tr(p.name) + '?', esc(padDesc(p)) + '<br><br><b>' + money(cost) + '</b>', tr(id === D.CUP.id ? 'Win it' : 'Build it'), function () { buyNow(id); });
       return;
     }
     buyNow(id);
   }
+  // the name of the n-th Grand Cup, in the player's language already: twelve of them, then again as II, III and so on
+  function cupName(n) { var k = D.CUPS.length, r = Math.floor((n - 1) / k); return tr(D.CUPS[(n - 1) % k].name) + (r ? ' ' + (['II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'][r - 1] || r + 1) : ''); }
   function buyNow(id) {
     var r = core.buy(id), big = !!PAD[id].big, dv = id === D.CUP.id ? 0 : core.divisionRate(id);
     if (!r.ok) { Au.sfx('deny'); toast(tr(r.why)); return; }
     if (id === D.CUP.id) {   // a Grand Cup: fireworks over the arena, and one more gold cup on its steps
-      world.sync(core, 0.2); var aa = world.A.arena; Au.sfx('fanfare'); buzz([20, 40, 60]); save(); dirtyPanel = true;
+      var won = cupName(S.cups); PAD.cup.name = cupName(S.cups + 1); world.sync(core, 0.2); var aa = world.A.arena; Au.sfx('fanfare'); buzz([20, 40, 60]); save(); dirtyPanel = true;
       for (var q = 0; q < 5; q++) setTimeout(function () { world.confetti(aa[0] + (Math.random() - 0.5) * 16, 12 + Math.random() * 6, aa[1] + (Math.random() - 0.5) * 16, 50, 7); Au.sfx('pop'); }, 200 + q * 260);
       if (P.mode === 'walk' && !anyOverlay()) swoop = { t: 0, dur: 2.4, x: aa[0], z: aa[1], h: 9, d: 34 };
-      banner(tr('Grand Cup {n}', { n: S.cups }), tr('All income x{n}, for good', { n: fmtX(1 + D.CUP.per * S.cups) }), 'gold'); return;
+      banner(won, tr('All income x{n}, for good', { n: fmtX(1 + D.CUP.per * S.cups) }), 'gold'); return;
     }
     // the party: the building springs up after a beat while the camera swoops round to watch, confetti, fanfare
     world.lastBuilt = null; world.sync(core, 0.45);
@@ -657,15 +674,17 @@
     var d = S.cash - shownCash; shownCash = Math.abs(d) < 1 || d < 0 ? S.cash : shownCash + d * Math.min(1, dt * 7) + Math.sign(d) * 0.5;
     var tx = T.fmt(Math.floor(shownCash)); if (tx !== cashTxt) { cashTxt = tx; $('cashN').textContent = tx; }
   }
-  var hudT = 0, lastObj = '', guideTarget = null, foundTold = -1, founding = false, objTouch = false;
+  var hudT = 0, lastObj = '', guideTarget = null, foundTold = -1, foundHeld = 0, foundAt = 0, foundUp = false, founding = false, objTouch = false;
   function fmtX(n) { return n >= 100 ? T.fmt(Math.round(n)) : n >= 10 ? n.toFixed(0) : n.toFixed(1); }
   function hud(dt) {
     hudT -= dt; if (hudT > 0) return; hudT = 0.12;
     $('rate').textContent = '+' + money(core.income()) + '/s';
     // the Founder chip: shows once founding a new company is worth it, and says what it would give
-    var fi = core.foundInfo(), fo = $('found');
-    if (fo.hidden !== !fi.worth) { fo.hidden = !fi.worth; if (fi.worth && foundTold !== S.cycleN) { foundTold = S.cycleN; Au.sfx('level'); banner(tr('New company ready'), tr('It would earn {n} times as much', { n: fmtX(fi.gain) }), 'gold'); } }
-    if (fi.worth) { var ft = tr('New company: x{n} income', { n: fmtX(fi.gain) }); if ($('foundN').textContent !== ft) $('foundN').textContent = ft; fo.classList.toggle('hot', fi.great); }
+    // "New company ready" lets a big building you can pay for go first, for ten minutes at most: somebody who does not want it is not kept waiting
+    var fi = core.foundInfo(), fo = $('found'), show = fi.worth;
+    if (show && foundTold !== S.cycleN && foundHeld < 600 && core.foundFirst()) { show = false; foundHeld += (performance.now() - foundAt) / 1000 < 2 ? (performance.now() - foundAt) / 1000 : 0; } foundAt = performance.now(); foundUp = show;
+    if (fo.hidden !== !show) { fo.hidden = !show; if (show && foundTold !== S.cycleN) { foundTold = S.cycleN; Au.sfx('level'); banner(tr('New company ready'), tr('It would earn {n} times as much', { n: fmtX(fi.gain) }), 'gold'); } }
+    if (show) { var ft = tr('New company: x{n} income', { n: fmtX(fi.gain) }); if ($('foundN').textContent !== ft) $('foundN').textContent = ft; fo.classList.toggle('hot', fi.great); }
     var lv = core.repLevel(), a = D.REP_LEVELS[lv - 1], b = D.REP_LEVELS[lv];
     var rn = tr(D.REP_NAMES[lv - 1]); if ($('repName').textContent !== rn) { $('repName').textContent = rn; $('cash').title = tr('Reputation level {n}: {name}', { n: lv, name: rn }); } $('repLvl').textContent = tr('Lv {n}', { n: lv });
     $('repBar').style.width = (b ? Math.min(100, (S.rep - a) / (b - a) * 100) : 100) + '%';
@@ -679,7 +698,7 @@
       if (wide < 300) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
       var mw = Math.round(Math.max(150, Math.min(460, wide))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; if (ho.style.left !== at) ho.style.left = at;
     } else if (ho.style.maxWidth) { ho.style.maxWidth = ''; ho.style.left = ''; }
-    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && fi.worth ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
+    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     document.body.classList.toggle('racing', !!race.run); world.turn(race.run && race.run.id === 'sprint' && race.run.next === 0);
@@ -702,11 +721,11 @@
   var objBusy = false;
   function goalText(o) {
     var c = o.cars ? core.stepCar() : null, fi = o.ready ? core.foundInfo() : null;
-    return tr(fi && fi.worth ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
+    return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
   }
-  function carsOf(o) { var n = o.cars || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, core.distinctOwned()) + '/' + n : ''; }
+  function carsOf(o) { var n = o.cars || o.n || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, o.k ? core.objCount(o) : core.distinctOwned()) + '/' + n : ''; }
   function drawObjectives() {
-    var o = core.objective(), bit = !o ? '' : o.cash ? '+' + money(core.objCash(o)) : carsOf(o);
+    var o = core.objective(), bit = !o ? '' : o.cash && !o.k ? '+' + money(core.objCash(o)) : carsOf(o);
     $('objList').innerHTML = o ? '<div class="o cur"><i></i><span>' + esc(goalText(o)) + '</span>' + (bit ? '<b>' + bit + '</b>' : '') + '</div>' : '';
     $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
   }
@@ -722,7 +741,7 @@
     if (barnNew()) return 'barn';   // the barn has just opened and you have not been in: that first, for a minute and a half
     if (core.barn.crates() > 0 && !(a && S.cash + core.income() * 60 >= a) && !(job && barnMute > 90)) return 'barn';   // crates wait: say so, for a minute and a half of a visit if one of today's jobs waits too
     if (aim && (!job || (a && S.cash + core.income() * 60 >= a))) return 'pad';
-    return job ? 'job' : S.obj >= D.OBJECTIVES.length - 1 ? 'pad' : '';
+    return job ? 'job' : S.obj >= core.objLate ? 'pad' : '';
   }
   function barnNew() { var b = core.barn.now(); return core.barn.crates() > 0 && !!b && !b.m && !b.job && !b.nth && barnMute <= 90; }
   // how long, in words short enough for the box; '' when it is too long to be of any use
@@ -738,7 +757,6 @@
     var pp = !can && a.pad && padPlace(); if (pp && pp.what === 'fix') return { tx: tr('{p}, {m}: fix cars, {l} to go', v), pct: w };
     if (a.why === 'goal') return { tx: can ? tr('Costs {m}: step on its pad', v) : t ? tr('Costs {m}, ready in {t}', v) : tr('Costs {m}, {l} to go', v), pct: w, can: can };
     if (a.why === 'first') return { tx: can ? tr('First: {p}, {m}', v) : t ? tr('First: {p}, {m}, ready in {t}', v) : tr('First: {p}, {m}, {l} to go', v), pct: w, can: can };
-    if (a.n) return { tx: can ? tr('Next: Grand Cup {n}, {m}', v) : t ? tr('Next: Grand Cup {n}, {m}, ready in {t}', v) : tr('Next: Grand Cup {n}, {m}, {l} to go', v), pct: w, can: can };
     if (!a.pad) return { tx: tr('Next: {p}, {m}, at reputation level {n}', v), pct: Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]) };
     return { tx: can ? tr('Next: {p}, {m}', v) : t ? tr('Next: {p}, {m}, ready in {t}', v) : tr('Next: {p}, {m}, {l} to go', v), pct: w, can: can };
   }
@@ -755,7 +773,7 @@
       $('goal').classList.toggle('full', !!nw.can);
     }
     // the second line is about something else (or there is none): the next building stays in sight, small
-    var nx = !race.run && !objBusy && aim && (bn || !pad) ? nextWords().tx : ''; $('gNext').hidden = !nx; if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
+    var nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null, nx = nw2 ? nw2.tx : ''; $('gNext').hidden = !nx; $('gNext').classList.toggle('can', !!(nw2 && nw2.can)); if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
     // the arrow goes to the line it is about: the pad's, the job's, or else the goal's (a gift box brings its own sign)
     var gEl = $('guide'), home = race.run ? $('objRow') : (guideFor === 'pad' || guideFor === 'barn') && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
     if (gEl.parentNode !== home) home.appendChild(gEl);
@@ -911,6 +929,7 @@
       if (e.t === 'gift' && !e.id) { world.showGift(e.spot); toast(tr('A gift box dropped on the lot!'), 'pink'); Au.sfx('pop'); }
       if (e.t === 'giftgone') world.showGift(null);
       if (e.t === 'sold') { var sp = life.dispSpot(e.uid) || L.DESK; floatText('+' + money(e.amt), sp.x, 2.8, sp.z, true); if (e.me) toast(tr('Sold a {c} for {m}', { c: CAR[e.id].name, m: money(e.amt) }), 'green'); Au.sfx('cash'); dirtyPanel = true; }
+      if (e.t === 'restored' && e.amt) { toast(tr(e.prize ? 'Restored all by yourself: +{m}' : 'For your work on this car: +{m}', { m: money(e.amt) }), 'gold'); Au.sfx(e.prize ? 'win' : 'level'); coinsFrom3D(L.RESTO.x, 1.6, L.RESTO.z, 12); }
       if (e.t === 'contract') { toast(tr('Contract done: +{m}', { m: money(e.cash) }), 'gold'); Au.sfx('win'); coinsFromEl($('toasts'), 10); dirtyPanel = true; }
       if (e.t === 'obj') objDone(e);
       if (e.t === 'ach') { var a = D.ACHIEVEMENTS.filter(function (x) { return x.id === e.id; })[0]; toast(tr('Achievement: {a}', { a: tr(a.name) }) + (S.cycleN > 0 ? ' · ' + tr('+{n} FP', { n: D.ACH_FP }) : ''), 'gold'); }
@@ -958,7 +977,7 @@
   var TABS = { biz: renderBiz, staff: renderStaff, cars: renderCars, deal: renderDeal, resto: renderResto, cust: renderCust, con: renderCon, jobs: function () { return '<h2>' + esc(tr("Today's jobs")) + '</h2>' + core.jobs.card(); }, found: renderFound, ach: renderAch, set: renderSet };
   // switching language redraws the words drawn on canvases and in code
   document.addEventListener('backroom:lang', function () {
-    lastObj = ''; for (var id in world.pads) { world.pads[id].txt = null; } world.sync(core);
+    lastObj = ''; PAD.cup.name = cupName(S.cups + 1); for (var id in world.pads) { world.pads[id].txt = null; } world.sync(core);
     if (!$('panel').hidden) renderPanel();
   });
   function openPanel(t) { if (!$('title').hidden) return; tab = t || tab; $('panel').hidden = false; renderPanel(); var tb = document.querySelector('#tabs [data-tab="' + tab + '"]'); if (tb) { var ts = $('tabs'), a = tb.getBoundingClientRect(), b = ts.getBoundingClientRect(); ts.scrollLeft += a.left - b.left - (b.width - a.width) / 2; }   // only the strip: scrollIntoView moved the whole page on phones
@@ -1126,7 +1145,7 @@
   }
   function renderCars() {
     var owned = {}; core.allCars().forEach(function (c) { (owned[c.id] = owned[c.id] || []).push(c); });
-    var list = D.CARS.filter(function (c) { return !c.perk || core.perks.car; });
+    var list = D.CARS.filter(function (c) { return !c.perk || core.hasFounder(); });
     var h = '<div class="sec"><h3>' + tr('Collection book') + ' <small>' + tr('{n} of {m} owned', { n: core.distinctOwned(), m: D.CARS.filter(function (c) { return !c.perk; }).length }) + '</small></h3>';
     h += '<p class="note">' + tr('Your cars are yours to drive and keep; they are not shop stock. Pick one to drive and it comes to you.') + '</p>';
     // what the collection is for, and the next car for it
@@ -1140,7 +1159,7 @@
       var seen = S.seen[c.id] || mine.length || (sale && !lock), R = D.RARITY[c.rar];
       h += '<div class="cc' + (seen ? '' : ' unk') + '">' + (mine.length ? '<span class="own">x' + mine.length + '</span>' : '');
       h += '<div class="rar" style="color:' + R.col + '">' + tr(R.name) + '</div><div class="nm">' + (seen ? esc(c.name) : '???') + '</div><div class="ds">' + tr(c.cat) + '</div>';
-      h += '<div class="sw" style="background:linear-gradient(180deg,#f3f5f9,#e3e8ef)">' + silhouette(c.id, seen ? c.col : '#9aa3ad') + '</div>' + statBars(c.id);
+      h += '<div class="sw" style="background:linear-gradient(180deg,#f3f5f9,#e3e8ef)">' + silhouette(c.id, seen ? c.col : '#9aa3ad') + '</div>' + (c.perk ? '' : statBars(c.id));
       h += '<div class="ds">' + [price && (!sale || lock && !wait) && !one ? money(price) : '', c.get ? tr(c.get) : '', sale && !mine.length ? tr('+{p}% on everything', { p: per }) : ''].filter(Boolean).join(' · ') + '</div>';   // (the Buy button has the price on it)
       mine.forEach(function (m) {
         h += '<div class="acts" style="justify-content:flex-start">' + btn(CARX && CARX.uid === m.uid ? tr('Driving') : tr('Drive'), 'drive', m.uid, null, 'green', CARX && CARX.uid === m.uid);
@@ -1178,6 +1197,7 @@
         h += '<div class="row"><div class="grow"><div class="nm">' + (done ? '✓ ' : cur ? '▶ ' : '') + tr(s.name) + '</div><div class="ds">' + (s.parts ? tr('Parts {m}', { m: money(core.restoBase() * s.parts) }) : tr('No parts')) + (cur ? ' · ' + Math.round(r.work / (core.restoreNeed() * s.work) * 100) + '%' : '') + '</div></div></div>';
       });
       if (!r.help && !(r.own && !core.owns(r.id))) h += '<p class="note">' + tr('All your own work so far: it sells for {v}, not {a}. Do every step yourself to keep it that way.', { v: money(core.handPrice(r.id, true)), a: money(core.handPrice(r.id, false)) }) + '</p>';
+      if (!r.help) h += '<p class="note"><b>' + tr('Prize for doing it all yourself: {m} now.', { m: money(core.wholePrize()) }) + '</b> ' + tr('It pays once a visit and grows back in about {n} hours.', { n: Math.round(D.HAND.wholeIn / core.offlineEff() / 3600) }) + '</p>';
       if (core.restoreReady() && r.own && !core.owns(r.id)) h += '<div class="acts stick">' + btn(tr('Keep it'), 'rkeep', null, null, 'gold') + '</div>';
       else if (core.restoreReady()) h += '<div class="acts stick">' + btn(tr('Keep it'), 'rkeep', null, null, 'ghost') + btn(core.has('show') ? tr('Send to the showroom') : tr('Build the showroom to sell'), 'rsell', null, null, 'gold', !core.has('show')) + '</div>';
       else h += '<p class="note">' + tr(touchUI() ? 'Hold USE at the restoration bay to work on it, or hire restorers in the Staff panel. Each stage buys its parts when it starts.' : 'Hold E at the restoration bay to work on it, or hire restorers in the Staff panel. Each stage buys its parts when it starts.') + '</p>';
@@ -1217,20 +1237,34 @@
     return h + '</div>';
   }
   function conText(c, a) { return tr(c.text, { n: c.kind === 'raceTime' ? c.goal : T.fmt(core.contractGoal(c, a)) }); }
+  // what your own part of a contract adds (core.contractHand)
+  function conHand(c, a) {
+    var all = core.contractHand(c.id), k = c.kind, n = Math.min(D.HAND.conOwn, core.contractGoal(c, a)), have = a ? Math.min(n, a.m || 0) : 0; if (!(all >= 1)) return '';
+    var o = { m: money(all), n: n, k: have };
+    if (a && /^(serve|sell|restore)$/.test(k)) return '<br>' + tr('+{m} more for your own work: {k} of {n} by you', o);
+    return '<br>' + (k === 'serve' ? tr('+{m} more if you fix {n} of them yourself', o) : k === 'sell' ? tr('+{m} more if you sell {n} of them yourself', o) : k === 'restore' ? tr('+{m} more if you restore {n} of them all by yourself', o) : tr('+{m} more, it is your own work', o));
+  }
   function renderCon() {
     var h = '<div class="sec"><h3>' + tr('Active') + ' <small>' + tr('up to 3 at a time') + '</small></h3>';
     if (!S.contracts.active.length) h += '<p class="note">' + tr('Pick a contract below. Progress counts from when you accept it.') + '</p>';
     S.contracts.active.forEach(function (a) {
       var c = D.CONTRACTS.filter(function (x) { return x.id === a.id; })[0], g = core.contractGoal(c, a);
-      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c, a)) + '</div><div class="ds">' + T.fmt(a.n) + '/' + T.fmt(g) + ' · ' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(a.id)), r: c.rep }) + '</div><div class="bar" style="margin-top:4px"><i style="width:' + Math.min(100, a.n / g * 100) + '%"></i></div></div>' + btn(tr('Drop'), 'cdrop', a.id, null, 'ghost') + '</div>';
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c, a)) + '</div><div class="ds">' + T.fmt(a.n) + '/' + T.fmt(g) + ' · ' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(a.id)), r: c.rep }) + conHand(c, a) + '</div><div class="bar" style="margin-top:4px"><i style="width:' + Math.min(100, a.n / g * 100) + '%"></i></div></div>' + btn(tr('Drop'), 'cdrop', a.id, null, 'ghost') + '</div>';
     });
     h += '</div><div class="sec"><h3>' + tr('Offers') + '</h3>';
     S.contracts.offer.forEach(function (id) {
       var c = D.CONTRACTS.filter(function (x) { return x.id === id; })[0];
-      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(id)), r: c.rep }) + '</div></div>' + btn(tr('Accept'), 'cacc', id, null, 'green', S.contracts.active.length >= 3) + '</div>';
+      h += '<div class="row"><div class="grow"><div class="nm">' + esc(conText(c)) + '</div><div class="ds">' + tr('Reward {m} and {r} rep', { m: money(core.contractReward(id)), r: c.rep }) + conHand(c) + '</div></div>' + btn(tr('Accept'), 'cacc', id, null, 'green', S.contracts.active.length >= 3) + '</div>';
     });
     if (S.contracts.rest > 0 && S.contracts.offer.length + S.contracts.active.length < 3) h += '<p class="note">' + tr('New offers come in after {t}', { t: T.time(S.contracts.rest) }) + '</p>';
     return h + '</div><p class="note">' + tr('Contracts done: {n}', { n: S.stats.contracts }) + '</p>';
+  }
+  // what to do before a new company, on the Founder card and in its question: the building you can (nearly) pay for
+  function firstLine() {
+    var f = core.foundFirst(); if (!f) return '';
+    var v = { p: '<b>' + esc(tr(PAD[f.id].name)) + '</b>' }; v.c = v.p;
+    return '<div class="fd first">' + (f.id === D.CUP.id ? tr(f.ready ? 'You can pay for the {c} now. Win it first: you keep it in every company.' : 'The {c} is only minutes away. Win it first: you keep it in every company.', v)
+      : tr(f.ready ? 'You can pay for this now: {p}. Do that first: in the next company it costs half.' : 'Only minutes away: {p}. Do that first: in the next company it costs half.', v)) + '</div>';
   }
   function renderFound() {
     var fi = core.foundInfo(), g = fi.fp;
@@ -1240,7 +1274,7 @@
     else {
       h += '<div class="fbig"><span>' + tr('All income x{n}', { n: fmtX(fi.now) }) + '</span><i>→</i><b>x' + fmtX(fi.after) + '</b><span class="fpc">+' + tr('{n} FP', { n: T.fmt(g) }) + '</span></div>';
       h += '<div class="fd">' + tr(fi.great ? 'A big jump, and worth it now.' : fi.worth ? 'Worth it now.' : 'You can, but the bonus is still small. Earn more first: it is worth it from x{w}.', { w: fmtX(fi.now * D.WORTH) }) + ' ' + tr('You start at $0 again: it takes about {t} minutes of play until you earn as much as now. Then you go further than before.', { t: fi.mins }) + '</div>';
-      h += btn(tr('Start it (+{n} FP)', { n: T.fmt(g) }), 'prest', null, null, 'gold');
+      h += firstLine() + btn(tr('Start it (+{n} FP)', { n: T.fmt(g) }), 'prest', null, null, 'gold');
     }
     h += '<div class="fd sm">' + tr('Every Founder Point you ever earn adds {p}% to all income, for good. Spending points on upgrades does not lower it.', { p: Math.round(D.LEGACY * 100) }) + ' ' + tr('Points come from all you have ever earned ({m} so far), so each company has to go further than the last.', { m: money(S.life) }) + ' ' + tr('Awards give one point each, for upgrades only.') + '</div></div>';
     h += '<div class="keep"><div><b>' + tr('You keep') + '</b><ul><li>' + tr('Every car in your collection') + '</li><li>' + tr('Founder Points and their upgrades') + '</li><li>' + tr('Achievements, best race times and ghosts') + '</li><li>' + tr('The plans: buildings you had cost half next time') + '</li><li>' + tr('The collection book and lifetime stats') + '</li>' + (S.cups ? '<li>' + tr('Your Grand Cups') + '</li>' : '') + '</ul></div><div><b>' + tr('You start over') + '</b><ul><li>' + tr('Cash and the register') + '</li><li>' + tr('Every building and pad') + '</li><li>' + tr('Staff, upgrades and stock') + '</li><li>' + tr('Reputation and contracts') + '</li></ul></div></div></div>';
@@ -1299,7 +1333,7 @@
     if (a === 'wreck') { r = core.buyWreck(x, true); if (r.ok) { Au.sfx('build'); toast(tr('The wreck is in the restoration bay')); } }
     if (a === 'rkeep' || a === 'rsell') { r = core.finishRestore(a === 'rkeep'); if (r.ok) Au.sfx('win'); }
     if (a === 'cpick') custUid = +x;
-    if (a === 'cset') { r = core.customize(custUid, x, +y); if (r.ok) { Au.sfx('spray'); if (CARX && CARX.uid === custUid) refreshCar(); } }
+    if (a === 'cset') { r = core.customize(custUid, x, +y); if (r.ok) { Au.sfx('spray'); if (CARX && (CARX.uid === custUid || CARX.uid === 9)) refreshCar(); } }
     if (a === 'cacc') r = core.acceptContract(x);
     if (a === 'cdrop') core.dropContract(x);
     if (a === 'fbuy') { r = core.founderBuy(x); if (r.ok) Au.sfx('level'); }
@@ -1318,7 +1352,7 @@
   function refreshCar() { var s = CARX.s; var g = M.car(CARX.id, core.findCar(CARX.uid).c); scene.remove(CARX.g); CARX.g = g; scene.add(g); CARX.st = carStats(CARX.uid); place(); }
   function prestigeDlg() {
     var fi = core.foundInfo(), n = S.cycleN + 2;
-    confirmDlg(tr('Start a new company?'), tr('You get {n} Founder Points and all income goes from x{a} to x{b}. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.', { n: T.fmt(fi.fp), a: fmtX(fi.now), b: fmtX(fi.after) }) + '<br><br>' + tr('You start at $0 again: it takes about {t} minutes of play until you earn as much as now. Then you go further than before.', { t: fi.mins }), tr('Start it'), function () {
+    confirmDlg(tr('Start a new company?'), firstLine() + tr('You get {n} Founder Points and all income goes from x{a} to x{b}. You keep your car collection, Founder upgrades, achievements and race records. Cash, buildings, staff, upgrades, stock and reputation start again.', { n: T.fmt(fi.fp), a: fmtX(fi.now), b: fmtX(fi.after) }) + '<br><br>' + tr('You start at $0 again: it takes about {t} minutes of play until you earn as much as now. Then you go further than before.', { t: fi.mins }), tr('Start it'), function () {
       var r = core.prestige(); if (!r.ok) { toast(tr(r.why)); return; }
       if (P.mode === 'drive') exitCar();
       race.stop(); $('raceHud').hidden = true; $('count').hidden = true; closePanel(); save(); founding = true;
@@ -1339,7 +1373,7 @@
   function closeDlg() { $('dlg').hidden = true; dlgShut = null; }
   function leaveDlg() { var f = dlgShut; closeDlg(); if (f) f(); }
   function confirmDlg(title, body, yes, fn, cls) {
-    showDlg('<h2 data-noi18n>' + esc(title) + '</h2>' + (/^<p/.test(body) ? body : '<p>' + body + '</p>') + '<div class="acts"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
+    showDlg('<h2 data-noi18n>' + esc(title) + '</h2>' + (/^<p/.test(body) ? body : '<p>' + body + '</p>') + '<div class="acts stick"><button class="btn ghost" type="button" id="dNo">' + tr('Cancel') + '</button><button class="btn ' + (cls || 'gold') + '" type="button" id="dYes">' + esc(yes) + '</button></div>');
     var at = performance.now();
     $('dNo').onclick = closeDlg; $('dYes').onclick = function (e) { if (e.timeStamp - at < 500) return; closeDlg(); fn(); };   // (the second half of a double tap does not answer)
   }
@@ -1551,5 +1585,6 @@
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }
+  T.labels();
   requestAnimationFrame(frame);
 })();

@@ -2,7 +2,7 @@
  * Idle Garage Tycoon's looks: outfits, pets and colours for the garage, tried on, bought and put on in the shop panel. See
  * ../../tycoon-looks.js, which fetches this file only for a player who may see them. Looks only: nothing here changes what the
  * garage earns. They are the items of ../../shop/catalog/gearhead.js (same id and
- * name), but for one marked `hid`. `draw` is what game.js setLooks hands on: M.person (worker), M.pet (pet), world.setTheme (theme).
+ * name), but for one marked `hid`. `draw` is what game.js setLooks hands on: M.person (worker), M.pet (pet), world.setTheme (theme), core.lookCar (car).
  */
 (function () {
   'use strict';
@@ -25,6 +25,8 @@
     { id: 'gh-pet-turbo-fox', slot: 'pet', name: 'Turbo Fox', desc: 'Red, quick, with a big white-tipped tail.', c: ['#ff4a2f', '#ffffff'], draw: { c: 0xff4a2f, belly: 0xfff3e0, tip: 0xffffff, ear: 'point', tail: 'bushy', long: 0.3, size: 1.4 } },
     { id: 'gh-pet-chrome-robot-pup', slot: 'pet', name: 'Chrome Robot Pup', desc: 'Built from spare parts, with bright blue eyes.', c: ['#c8d6ea', '#20d0ff'], draw: { c: 0xc8d6ea, belly: 0x2f5bff, tip: 0x20d0ff, robot: true, tail: 'thin', long: 0.26, size: 1.45 } },
     { id: 'gh-pet-gear-hamster', slot: 'pet', name: 'Gear Hamster', desc: 'Small, round and happiest inside a wheel.', c: ['#e0a860', '#ffffff'], draw: { c: 0xe0a860, belly: 0xffffff, tip: 0xffffff, ear: 'round', tail: 'stub', long: 0.12, size: 1.35 } },
+    // ---- a car: it only looks different. It drives like the best car you own (core.driveStats) and counts for nothing
+    { id: 'gh-car-founder-car', slot: 'car', name: 'Founder Car', desc: 'Gold and black, with light strips and tail fins. It drives like the best car you own.', c: ['#14161d', '#ffc828'], draw: true },
     // ---- the garage's colours
     { id: 'gh-theme-checker-flag-garage', slot: 'theme', name: 'Checker Flag Garage', desc: 'White walls, a black roof and a checkered strip along the front.', c: ['#ffffff', '#15161f'],
       draw: { wall: 0xffffff, roof: 0x22242f, trim: 0xff3d4e, sign: '#15161f', ink: '#ffffff', band: 'check' } },
@@ -36,11 +38,14 @@
       draw: { wall: 0xb8283f, roof: 0x5a1226, trim: 0xffc21f, sign: '#5a1226', ink: '#ffd21f', band: 'gold' } }
   ];
   TycoonLooks.register({
-    game: 'gearhead', slots: [['worker', 'Outfits', 'shirt'], ['pet', 'Pets', 'paw'], ['theme', 'Garage colours', 'house']], looks: LOOKS,
+    game: 'gearhead', slots: [['worker', 'Outfits', 'shirt'], ['pet', 'Pets', 'paw'], ['theme', 'Garage colours', 'house'],
+      ['car', 'Cars', 'car', { 'Wear': 'Bring it here', 'Take off': 'Put it away', 'Try on': 'Try it out', 'Trying on': 'Trying out', 'Wearing': 'Your car', 'Keep it on': 'Keep it' }]], looks: LOOKS,
     clear: ['#tStick,.tb,#hTL>*,#hTR>*,#pCash,#pAdW', '#obj,#goal,#guide,#pTxt,#speedo,#raceHud>*'],   // what the "Trying on" bar keeps off (tycoon-looks.js place)
-    apply: function (w) { GH.setLooks({ worker: w.worker && w.worker.draw, pet: w.pet && w.pet.draw, theme: w.theme && w.theme.draw }); }
+    apply: function (w) { GH.setLooks({ worker: w.worker && w.worker.draw, pet: w.pet && w.pet.draw, theme: w.theme && w.theme.draw, car: !!w.car }); }
   });
   if (window.BackRoomLang) BackRoomLang.add({
+    'Cars': 'Autos', 'Bring it here': 'Traerlo', 'Put it away': 'Guardarlo', 'Try it out': 'Probarlo', 'Trying out': 'Probando', 'Your car': 'Tu auto', 'Keep it': 'Quedármelo',
+    'Founder Car': 'Auto del fundador', 'Gold and black, with light strips and tail fins. It drives like the best car you own.': 'Dorado y negro, con tiras de luz y aletas. Corre como el mejor auto que tienes.',
     'Outfits': 'Ropa', 'Pets': 'Mascotas', 'Garage colours': 'Colores del taller',
     'Racing Jacket Set': 'Chaqueta de carreras', 'A blue race jacket with a white stripe, and a cap to match.': 'Una chaqueta de carreras azul con franja blanca y una gorra a juego.',
     'Candy Pit Crew Suit': 'Mono de boxes caramelo', 'A pink and mint race suit with a helmet, visor up.': 'Un mono de carreras rosa y menta con casco y la visera levantada.',

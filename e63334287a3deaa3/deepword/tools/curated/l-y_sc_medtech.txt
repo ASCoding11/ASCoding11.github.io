@@ -41,3 +41,768 @@ PET scan
 appendectomy
 barium swallow
 pill camera
+
+[add]
+Colonoscopy|colonoscope
+Sigmoidoscopy|sigmoidoscope
+Cystoscopy|cystoscope
+Hysteroscopy|hysteroscope
+Colposcopy|colposcope
+Thoracoscopy|thoracoscope
+Mediastinoscopy
+Ureteroscopy|ureteroscope
+Nephroscope
+Proctoscope
+Anoscope
+Duodenoscope
+Enteroscopy
+Capsule endoscopy
+Cholangioscopy
+ERCP
+Endoscopic ultrasound
+Transesophageal echocardiogram|TEE
+Doppler ultrasound|Doppler
+Carotid ultrasound
+Abdominal ultrasound
+Pelvic ultrasound
+Transvaginal ultrasound
+Intravascular ultrasound
+Elastography|FibroScan
+3D ultrasound
+Functional MRI|fMRI
+MRA|magnetic resonance angiography
+Cardiac MRI
+Diffusion MRI
+MR spectroscopy
+CT angiography|CTA
+Coronary calcium scan
+Virtual colonoscopy
+Low-dose CT
+Cone beam CT
+Spiral CT
+PET-CT
+PET-MRI
+SPECT scan|SPECT
+Thallium scan
+MUGA scan
+Thyroid scan
+HIDA scan
+Gallium scan
+V/Q scan|lung scan
+Myelogram
+Arthrogram
+Venogram
+Lymphangiogram
+Hysterosalpingogram
+Upper GI series
+Barium enema
+Intravenous pyelogram|IVP
+Fluoroscopy
+Chest X-ray
+Panoramic X-ray
+Cephalometric X-ray
+Digital radiography
+Tomosynthesis|3D mammogram
+Thermography
+Optical coherence tomography|OCT
+Fundus camera
+Slit lamp
+Retinoscope
+Tonometer
+Dermatoscope
+Holter monitor
+Event monitor
+Loop recorder
+EMG|electromyography
+Nerve conduction study
+Evoked potentials
+Sleep study|polysomnography
+Pulse oximeter
+Capnography
+Thermometer
+Electrocardiograph
+Blood glucose meter
+Continuous glucose monitor
+Urinalysis
+Stool test
+Genetic test
+Lumbar puncture|spinal tap
+Bone marrow biopsy
+Needle biopsy
+Liver biopsy
+Amniocentesis
+Chorionic villus sampling
+Pap smear
+Cardiac catheter
+Swan-Ganz catheter
+Catheter
+Urinary catheter|Foley catheter
+Central line
+PICC line
+Feeding tube
+Nasogastric tube
+Chest tube
+Tracheostomy tube
+Shunt
+Deep brain stimulator
+Spinal cord stimulator
+Vagus nerve stimulator
+Implantable defibrillator|ICD
+Ventricular assist device|LVAD
+Heart valve
+TAVR
+Mitral clip|MitraClip
+Coronary bypass|CABG
+Balloon pump
+ECMO
+Heart-lung bypass
+Bone screws
+Intramedullary rod
+External fixator
+Bone cement
+Artificial disc
+Artificial lens|intraocular lens
+Breast implant
+Dental implant
+Crown
+Bridge
+Retainer
+Mesh
+Hernia mesh
+Gastric band|lap band
+Gastric bypass
+Gastric balloon
+Lithotripsy|lithotripter
+Kidney stone removal
+Cryotherapy
+Cryosurgery
+Radiofrequency ablation
+Cardiac ablation
+Electrocautery|Bovie
+Harmonic scalpel
+Gamma Knife
+CyberKnife
+Proton therapy
+Brachytherapy
+Linear accelerator
+Radiation therapy
+Immunotherapy
+Gene therapy
+CAR-T therapy
+Stem cell transplant
+Antibiotics
+Insulin
+Vaccine
+Painkillers
+Anesthetic
+Epidural
+Nerve block
+Sedation
+Surgical robot
+Keyhole surgery|minimally invasive surgery
+Microsurgery
+Laser surgery
+Mohs surgery
+Appendix removal
+Hysterectomy
+C-section|Cesarean section
+Mastectomy
+Lumpectomy
+Prostatectomy
+Colectomy
+Splenectomy
+Thyroidectomy
+Nephrectomy
+Cholecystectomy
+Discectomy
+Laminectomy
+Vertebroplasty
+Kyphoplasty
+Rotator cuff repair
+Carpal tunnel surgery
+Tommy John surgery
+Meniscus repair
+Bunion surgery
+Septoplasty
+Sinus surgery
+Adenoidectomy
+Cleft palate repair
+Corneal cross-linking
+Retina surgery|vitrectomy
+Glaucoma surgery
+Bariatric surgery
+Liposuction
+Pancreas transplant
+Face transplant
+Hand transplant
+Uterus transplant
+Intestine transplant
+Organ donation
+Suture needle
+Needle holder
+Hemostat
+Trocar
+Speculum
+Curette
+Osteotome
+Rongeur
+Bone chisel
+Mallet
+Periosteal elevator
+Surgical saw
+Dermatome
+Bone marrow needle
+Syringe
+Needle
+IV drip
+IV pump
+Bandage
+Gauze
+Tourniquet
+Surgical drape
+Scrubs
+Face shield
+Hospital bed
+Gurney|stretcher
+Wheelchair
+Anesthesia machine
+Crash cart
+Defib paddles
+Nebulizer
+CPAP machine
+Inhaler
+Oxygen tank
+Hyperbaric chamber
+Iron lung
+Dialysis machine
+Plasmapheresis
+Leech
+Maggot therapy
+Bone setter
+Acupuncture needles
+Ultrasound probe
+C-arm
+Lead apron
+Contrast agent
+Iodine contrast
+Gadolinium
+Fiber optic camera|fiber optics
+Videoscope
+Capsule camera
+Rhinoscope
+Nasopharyngoscope
+Sinuscope
+Esophagoscope
+Choledochoscope
+Fetoscope
+Fetal monitor
+Amnioscope
+Angioscope
+Culdoscope
+Ventriculoscope|neuroendoscope
+Electron microscope
+Operating microscope
+Exploratory surgery
+Diagnostic laparoscopy
+Hip arthroscopy
+Knee arthroscopy
+Joint injection
+Cortisone shot
+Steroid injection
+PRP injection
+Botox
+Spinal injection
+Joint aspiration
+Thoracentesis
+Paracentesis
+Pericardiocentesis
+Cardioversion
+Pacing wires
+Transcatheter valve
+Watchman device
+Septal occluder
+Embolization
+Coil embolization
+Clot retriever|thrombectomy
+Clot buster|tPA
+Atherectomy
+Endarterectomy
+Aneurysm repair
+Vein stripping
+Varicose vein laser
+Sclerotherapy
+Hemorrhoid banding
+Polypectomy
+Esophageal dilation
+Bile duct stent
+Ureteral stent
+Kidney stent
+Nephrostomy
+Colostomy
+Ileostomy
+Tracheal stent
+Airway stent
+Lung biopsy
+Bronchial thermoplasty
+Lung reduction surgery
+Lobectomy
+Pneumonectomy
+Esophagectomy
+Whipple procedure
+Gastrectomy
+Hepatectomy
+Craniectomy
+Brain shunt|VP shunt
+Awake brain surgery
+Stereotactic surgery
+Neuronavigation
+Brain mapping
+Brain stimulator
+Intracranial pressure monitor
+EEG cap
+Brain scan
+MEG|magnetoencephalography
+Near-infrared spectroscopy
+Electrode
+Bone conduction implant
+Hearing aid
+Tympanostomy|myringotomy
+Ear tube surgery
+Stapedectomy
+Tonsil surgery
+Uvulopalatoplasty
+Jaw surgery
+Orthognathic surgery
+Root planing
+Tooth extraction
+Dental drill
+Dental mirror
+Dental probe|explorer
+Scaler
+Dental crown
+Veneer
+Bone marrow aspiration
+Prostate biopsy
+Breast biopsy
+Skin biopsy
+Endometrial biopsy
+Cone biopsy
+Tissue sample
+Blood draw
+Blood culture
+Biopsy needle
+Lancet
+Blood bag
+Plasma
+Platelets
+Red blood cells
+IV fluids
+Electrolytes
+Nutrition through IV|TPN
+Antibody infusion
+Infusion pump
+Morphine pump
+Suppository
+Pills
+Injection|shot
+Eye drops
+Cast saw
+Bone stimulator
+Traction
+Back brace
+Knee brace
+Neck brace|cervical collar
+Sling
+Boot cast|walking boot
+Plaster
+Fiberglass cast
+Bone pins
+Kirschner wire|K-wire
+Bone anchor
+Cadaver tendon
+Tendon graft
+Ligament graft
+Cartilage transplant
+Fat grafting
+Cornea
+Artificial pancreas
+Artificial kidney
+Artificial lung
+Artificial skin
+Artificial blood vessel
+Bionic arm
+Bionic eye|retinal implant
+Brain implant|Neuralink
+Prosthetic leg
+Prosthetic arm
+Hip resurfacing
+Ankle replacement
+Shoulder replacement
+Elbow replacement
+Wrist fusion
+Ankle fusion
+Tibial rod
+Titanium rod
+Plate and screws
+Surgical mesh
+Surgical tape
+Steri-strips
+Skin glue
+Absorbable sutures
+Wound vac
+Hydrogel
+Tissue expander
+Cell therapy
+Monoclonal antibodies
+Radioactive iodine
+Radioactive seeds
+Contrast MRI
+Ultrasound-guided needle
+Image-guided surgery
+3D printed implant
+3D printed model
+Virtual reality surgery
+Augmented reality surgery
+Telesurgery
+Microbots
+Nanoparticles
+Magnetic resonance
+Echocardiography
+Electrophysiology study
+Tilt table test
+Treadmill test
+Exercise stress test
+Nuclear stress test
+Ankle brachial index
+Bladder scan
+Urodynamics
+Bone density scan
+Body scan
+Full body MRI
+Whole body CT
+Dye injection
+Tracer injection
+Glucose tracer
+Radioisotope
+Electrosurgery
+Argon plasma coagulation
+Photodynamic therapy
+HIFU|high-intensity focused ultrasound
+Focused ultrasound
+Microwave ablation
+Laser lithotripsy
+Shock wave therapy
+TURP
+Prostate laser surgery
+Kidney dialysis
+Peritoneal dialysis
+Hemodialysis
+Apheresis
+Bone marrow harvest
+Liposuction cannula
+Cannula
+Port-a-cath|port
+Hickman line
+Arterial line
+Epidural catheter
+Spinal needle
+Biopsy gun
+Core needle biopsy
+Fine needle aspiration
+Punch biopsy
+Excisional biopsy
+Liquid biopsy
+Frozen section
+Pathology slide
+Microscope slide stain
+Blood smear
+Complete blood count|CBC
+Metabolic panel
+Cholesterol test
+Liver function test
+Kidney function test
+Thyroid test
+DNA test
+PCR test
+Strep test
+Throat swab
+Nasal swab
+Urine culture
+Sputum test
+Sweat test
+Hydrogen breath test
+Colon cancer screening
+Cologuard
+Mammogram machine
+Bone densitometer
+Ultrasound machine
+Echo machine
+EKG machine
+EEG machine
+Ventilator mask
+Bag valve mask|Ambu bag
+Laryngeal mask airway
+Intubation
+Endotracheal intubation
+Tracheal tube
+Oxygen concentrator
+High-flow oxygen
+BiPAP
+Iron lung machine
+Incentive spirometer
+Peak flow meter
+Chest physiotherapy
+Bronchodilator
+Steroids
+Anticoagulant|blood thinner
+Heparin
+Aspirin
+Statins
+Beta blockers
+Nitroglycerin
+Epinephrine|adrenaline
+EpiPen
+Antiviral
+Antifungal
+Chemo drugs
+Radiation seeds
+Hormone therapy
+Targeted therapy
+Antibody therapy
+Plasma transfusion
+Platelet transfusion
+IVIG
+Saline drip
+Glucose drip
+Morphine
+Propofol
+Lidocaine
+Novocaine
+Laughing gas|nitrous oxide
+General anesthesia
+Local anesthesia
+Spinal anesthesia
+Twilight sedation
+Endoscopic surgery
+Robotic arm
+Surgical navigation system
+Intraoperative MRI
+Fluorescent dye
+Indocyanine green
+Methylene blue
+Radioactive dye
+Sentinel node biopsy
+Lymph node removal
+Tumor removal
+Cyst removal
+Polyp removal
+Gallstone removal
+Bladder stone removal
+Foreign body removal
+Fishbone removal
+Stomach pumping|gastric lavage
+Heimlich maneuver
+CPR
+Chest compressions
+AED
+Defibrillation
+Cardiac massage
+Pericardial window
+Heart stent
+Bare-metal stent
+Coronary angioplasty
+Balloon catheter
+Guide wire
+Introducer sheath
+Embolic protection device
+Vena cava filter|IVC filter
+Dialysis fistula|AV fistula
+Vascular graft
+Synthetic graft
+Pig heart valve
+Cow heart valve
+Mechanical heart valve
+Total artificial heart
+Heart pump
+Impella
+Intra-aortic balloon pump
+Cardiopulmonary bypass
+Hypothermia therapy
+Cooling cap
+Brain surgery drill
+Burr hole
+Craniotomy saw
+Skull plate
+Titanium mesh
+Bone flap
+Shunt valve
+Spinal rod
+Pedicle screw
+Interbody cage
+Bone graft substitute
+Bone morphogenetic protein
+Cartilage graft
+Meniscus transplant
+Knee scope
+Joint replacement
+Hip implant
+Knee implant
+Shoulder implant
+Finger joint replacement
+Toe joint replacement
+Jaw implant
+Chin implant
+Cheek implant
+Tooth implant
+Bone-anchored hearing aid
+Auditory brainstem implant
+Middle ear implant
+Retinal prosthesis
+Artificial cornea
+Corneal implant
+Lens implant
+Glaucoma stent
+Eye laser
+YAG laser
+Photocoagulation
+Eye injection
+Retina scan
+Visual field test
+Eye exam
+Dilating drops
+Hearing test|audiogram
+Tympanometry
+Patch test
+Tilt test
+Biofeedback
+TENS unit
+Ultrasound therapy
+Laser therapy
+Light therapy
+Heat therapy
+Cold therapy
+Hydrotherapy
+Occupational therapy
+Speech therapy
+Manual therapy
+Bloodletting
+Trepanation
+Lancing
+Cauterization
+Ligature
+Clamping
+Stapling
+Suturing
+Wound closure
+Wound dressing
+Skin substitute
+Cultured skin
+Spray-on skin
+Collagen implant
+Fat injection
+Filler injection
+Vein ablation
+Endovenous laser
+Hemorrhoidectomy
+Fistulotomy
+Fundoplication
+Heller myotomy
+POEM procedure
+Stretta
+Esophageal stent
+Feeding pump
+G-tube
+J-tube
+PEG tube
+Ostomy bag
+Stoma
+Pouch surgery|J-pouch
+Bowel resection
+Small bowel transplant
+Liver resection
+Liver shunt|TIPS
+Portal vein embolization
+Splenic embolization
+Uterine fibroid embolization
+Prostate artery embolization
+Myomectomy
+Endometrial ablation
+Cervical cerclage
+Fetal surgery
+In utero surgery
+Kidney stone stent
+Bladder catheter
+Suprapubic catheter
+Bladder sling
+Pelvic mesh
+Prostate biopsy needle
+Robotic prostatectomy
+Nerve repair
+Nerve graft
+Tendon repair
+Tendon transfer
+Muscle flap
+Free flap
+Skin flap
+Reattachment surgery|replantation
+Limb lengthening
+Bone transport
+Ilizarov apparatus
+Halo brace
+Spinal traction
+Bone traction
+Hip spica cast
+Plaster of Paris
+Splinting
+Sling and swathe
+Reduction
+Closed reduction
+Open reduction
+Bone setting
+Joint relocation
+Spinal tap needle
+Bone biopsy
+Muscle biopsy
+Nerve biopsy
+Kidney biopsy
+Heart biopsy
+Brain biopsy
+Thyroid biopsy
+Lymph node biopsy
+Bone scan tracer
+Radiotracer
+Sestamibi scan
+DaTscan
+Amyloid PET
+FDG PET
+Octreotide scan
+MIBG scan
+Lymphoscintigraphy
+Contrast swallow
+Defecography
+Small bowel follow-through
+Video swallow study
+Esophageal manometry
+pH probe
+Bravo capsule
+Anorectal manometry
+Cardiac CT
+Cardiac PET
+Stress echo
+Bubble study
+Tilt table
+Cardiac monitor
+Telemetry
+Implantable loop recorder
+Pacemaker leads
+Leadless pacemaker
+Biventricular pacemaker
+CardioMEMS
+Patent foramen ovale closure
+Left atrial appendage closure
+Valve repair
+Ross procedure
+Maze procedure
+Septal myectomy
+Alcohol septal ablation
+Heart bypass machine

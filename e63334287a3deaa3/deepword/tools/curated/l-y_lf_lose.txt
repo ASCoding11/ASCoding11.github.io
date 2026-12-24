@@ -52,3 +52,487 @@ Their balance
 Voice
 Luggage
 Way
+
+[add]
+Car keys
+House keys
+Spare key
+Keychain
+Key card
+Hotel key card
+Garage door opener
+Remote control
+Phone charger
+Earbuds
+Headphones
+AirPod case
+Bluetooth speaker
+Smartwatch
+Fitbit
+Apple Watch
+Tablet
+iPad
+Stylus
+Pen lid
+Mechanical pencil
+Calculator cover
+Glasses case
+Contact lens case
+Prescription glasses
+Ring
+Wedding ring
+Earring back
+Stud earring
+Bracelet
+Anklet
+Headband
+Hair band
+Barrette
+Hairbrush
+Brush
+Lip balm
+Lip gloss
+Mascara
+Makeup brush
+Compact mirror
+Nail file
+Nail polish
+Razor
+Toothbrush
+Retainer case
+Mouthguard case
+Hearing aid battery
+Pill bottle
+Vitamins
+EpiPen
+Glucose meter
+Insulin pen
+Cane
+Crutch
+Sneaker
+Left shoe
+Sandal
+Boot
+Rain boots
+Cleats
+Shin guards
+Scarf
+Earmuffs
+Coat
+Hoodie
+Sweatshirt
+Rain jacket
+Raincoat
+Swim goggles
+Swim cap
+Towel
+Beach towel
+Pool towel
+Sun hat
+Baseball cap
+Visor
+Bandana
+Tie
+Cufflinks
+Tie clip
+Pocket knife
+Multitool
+Flashlight
+Lighter
+Screwdriver
+Hammer
+Wrench
+Socket
+Drill bit
+Measuring tape
+Level
+Allen key
+Fuse
+Light bulb
+Spare change
+Loose change
+Cash
+Twenty dollar bill
+Dollar bill
+Quarter
+Debit card
+Loyalty card
+Membership card
+Gym card
+Student ID
+Driver's license
+ID card
+Insurance card
+Health card
+Vaccination card
+Passport card
+Boarding pass
+Plane ticket
+Train ticket
+Concert ticket
+Movie ticket
+Lottery ticket
+Raffle ticket
+Coat check ticket
+Claim ticket
+Valet ticket
+Parking stub
+Transit card
+Metro card
+Oyster card
+Toll pass
+Car registration
+Deed
+Will
+Tax documents
+Bank statement
+Checkbook
+Check
+Stamps
+Envelope
+Postcard
+Invitation
+Wedding invitation
+Recipe
+Recipe card
+Instruction manual
+Manual
+Remote batteries
+Battery cover
+Lid
+Jar lid
+Pot lid
+Bottle cap
+Water bottle lid
+Thermos lid
+Travel mug
+Coffee mug
+Reusable bag
+Shopping bag
+Tote bag
+Gym bag
+Duffel bag
+Suitcase
+Carry-on
+Laptop bag
+Briefcase
+Handbag
+Clutch
+Fanny pack
+Coin purse
+Pouch
+Makeup bag
+Pencil case
+Lunch box
+Lunch bag
+Ice pack
+Food container
+Leftovers
+Fork
+Knife
+Butter knife
+Spatula
+Whisk
+Measuring cup
+Measuring spoon
+Corkscrew
+Peeler
+Pizza cutter
+Cookie cutter
+Rolling pin
+Oven mitt
+Dish towel
+Tea towel
+Sponge
+Clothespin
+Hanger
+Iron
+Lint roller
+Safety pin
+Thimble
+Thread
+Crochet hook
+Knitting needle
+Yarn
+Paintbrush
+Glue stick
+Stapler
+Staples
+Paper clip
+Rubber band
+Hair elastic
+Notepad
+Notes
+Planner
+Diary
+Journal
+Address book
+Calendar
+Photo
+Photo album
+Memory card
+Flash drive
+Thumb drive
+Hard drive
+External drive
+Camera lens cap
+Lens cap
+Tripod
+Remote
+Game cartridge
+Game disc
+DVD
+CD
+Video tape
+Cassette
+Record
+Bookmark ribbon
+Magazine
+Newspaper
+Map
+Directions
+GPS
+Compass needle
+Binoculars
+Fishing rod
+Fishing hook
+Tackle box
+Golf ball
+Tennis ball
+Baseball
+Softball
+Soccer ball
+Football
+Basketball
+Volleyball
+Bouncy ball
+Shuttlecock
+Hockey puck
+Puck
+Racket
+Bat
+Mitt
+Jersey
+Uniform
+Sports bag
+Locker key
+Locker combination
+Combination
+Padlock key
+Bike lock key
+Bike light
+Bike pump
+Scooter
+Roller skates
+Skates
+Sled
+Snowboard
+Ski pole
+Ski gloves
+Doll
+Doll shoes
+Action figure
+Lego minifigure
+Toy car
+Hot Wheels
+Teddy bear
+Lovey
+Binky
+Bottle
+Baby bottle
+Baby sock
+Baby shoe
+Bib
+Dummy
+Rattle
+Marker lid
+Chalk
+Pencil sharpener
+Eraser cap
+Gel pen
+Highlighter
+Homework sheet
+Worksheet
+Assignment
+Report card
+Field trip form
+Lunch money
+Milk money
+Lunch ticket
+Hall pass
+Pencil pouch
+Water bottle sticker
+Phone case
+Pop socket|PopSocket
+Screen protector
+Charging cable
+Charging block
+Adapter
+Power adapter
+Plug adapter
+Travel adapter
+Earphone tips
+Earplug
+Sleep mask
+Pillow
+Neck pillow
+Hair dryer attachment
+Curling iron
+Straightener
+Brush head
+Toothbrush head
+Shaver
+Manicure set
+Perfume
+Cologne
+Sunscreen
+Bug spray
+Hand sanitizer
+Tissue
+Pack of gum
+Gum
+Mints
+Snack
+Granola bar
+Candy
+Chocolate bar
+Halloween candy
+Easter eggs
+Christmas decorations
+Ornament
+Gift receipt
+Gift
+Present
+Wrapping paper
+Scotch tape
+Parking space
+Seat
+Spot in line
+Turn
+Game of cards
+Coin toss
+Tournament
+Championship
+Lead
+Momentum
+Contest
+Bid
+Auction
+Lawsuit
+Case
+Customer
+Client
+Deal
+Sale
+Account
+Username
+Login
+Email
+Contacts
+Text messages
+Save file
+Game save
+Progress
+Health points
+Hit points
+Followers
+Subscribers
+Friends online
+Boyfriend
+Girlfriend
+Partner
+Spouse
+Pet cat
+Pet dog
+Dog
+Cat
+Puppy
+Kitten
+Parakeet
+Goldfish
+Snake
+Lizard
+Rabbit
+Guinea pig
+Ferret
+Words
+Sense of direction
+Sense of time
+Sense of humor
+Balance
+Footing
+Grip strength
+Strength
+Energy
+Stamina
+Breath
+Pounds
+Inches
+Tooth
+Filling
+Crown
+Voice box
+Ability
+Talent
+Skills
+Edge
+Spark
+Passion
+Enthusiasm
+Mojo
+Composure
+Cool head
+Self-control
+Dignity
+Pride
+Reputation
+Credibility
+Status
+Sponsorship
+Scholarship
+Funding
+Savings
+Investment
+Retirement savings
+Deposit
+Security deposit
+Paycheck
+Income
+Business
+Home
+Apartment
+Lease
+Property
+Land
+Inheritance
+Fortune
+Youth
+Childhood
+Track of time
+Count
+Chapter
+Episode
+Wi-Fi password
+Pass
+Lanyard
+Badge
+Name tag
+Brooch
+Medal
+Trophy
+Certificate
+Diploma
+Yearbook
+Class ring
+Locket
+Charm
+Pendant
+Chain
+Watch battery
+Watch band
+Alarm clock
+Protractor
+Graph paper
+Sharpie
+Candle
+Matchbox

@@ -45,3 +45,611 @@ Cartway
 Roundabout
 Byway
 Autobahn
+
+[add]
+Annex
+Arcade
+Bottom
+Land
+Light
+Loaf
+Radial
+Rest
+Trace
+Trailer
+Wall
+Throughway|Throughway
+Approach
+Bank
+Barton
+Brow
+Chase
+Cross
+Dene
+Edge
+End
+Fold
+Garth
+Leys
+Line
+Link
+Mead
+Nook
+Paddock
+Quadrant
+Quad
+Quadrangle
+Reach
+Retreat
+Side
+Spinney
+Steps
+Stairs
+Vale
+Wood
+Circuit
+Concourse
+Corso
+Glade
+Grange
+Hamlet
+Highlands
+Lea
+Outlook
+Pocket
+Precinct
+Round
+Shire
+Sound
+Strip
+Thicket
+Top
+Tor
+Towers
+Upper
+Lower
+Wade
+Waters
+Brace
+Break
+Chine
+Courtyard
+Cutting
+Dip
+Easement
+Elbow
+Entrance
+Fairway
+Fire trail|Firetrail
+Follow
+Formation
+Gap
+Ground
+Gully
+Lookout
+Little
+Meander
+Plateau
+Ramble
+Range
+Reserve
+Ride
+Ridgeway
+Right of way
+Ring
+Riverway
+Riviera
+Roadside
+Ronde
+Service way
+Siding
+Slope
+Subway
+Tarn
+Triangle
+Trunkway
+Villas
+Brae
+Vennel
+Chare
+Loke
+Jitty
+Jetty
+Gunnel
+Entry
+Tenfoot
+Cut
+Lonnen
+Lonning
+Holloway|Hollow way
+Drift
+Droveway
+Green lane
+Bridleway
+Restricted byway
+Byway open to all traffic
+Saltway
+Packhorse road
+Roman road
+Corduroy road
+Plank road
+Arterial road
+Arterial
+Artery
+Collector road
+Collector street
+Local road
+Residential street
+Cross street
+Dead end street
+Blind alley
+Back alley
+Alleyway
+Laneway
+Back lane
+Service lane
+Frontage
+Parallel road
+Feeder road
+Link road
+Relief road
+Distributor road
+Orbital road
+Orbital motorway
+Orbital
+Radial road
+Trunk road
+C road
+Unclassified road
+Single track road
+Single carriageway
+Hard shoulder
+Slip lane
+Turning lane
+Left turn lane
+Right turn lane
+Carpool lane
+Toll lane
+HOT lane
+Emergency lane
+Shoulder
+Interstate highway
+National highway
+Federal highway
+Provincial highway
+State route
+County route
+Farm to market road
+Ranch to market road
+Park road
+Spur route
+Business route
+Business loop
+Loop road
+Belt road
+Beltline
+Circumferential road
+Dirt track
+Jeep trail
+Fire lane
+Haul road
+Mine road
+Ice road
+Winter road
+Cart track
+Cart path
+Wagon road
+Wagon trail
+Stagecoach road
+Stage road
+Coach road
+Post road
+Military road
+Pack trail
+Mule trail
+Game trail
+Deer trail
+Nature trail
+Hiking trail
+Rail trail
+Greenway
+Multi-use path
+Shared path
+Shared use path
+Cycle path
+Cycleway
+Cycle track
+Cycle lane
+Bike route
+Bike boulevard|Bicycle boulevard
+Protected bike lane
+Bike trail
+Footway
+Pedestrian street
+Pedestrian mall
+Pedestrian zone
+Pedestrian walkway
+Woonerf
+Living street
+Home zone
+Shared space
+School street
+Play street
+Car free street
+High road
+Low road
+Open road
+Farm lane
+Farm track
+Sunken lane
+Corniche
+Seafront
+Sea road
+Shore road
+Coast road
+Coastal highway
+Coastal road
+River road
+Levee road
+Dike road
+Canal path
+Quayside
+Waterfront
+Riverside
+Riverwalk
+Lakeshore
+Lakefront
+Hairpin
+Hairpin bend
+Serpentine
+Ghat road
+Mountain road
+Hill road
+Mountain pass
+Scenic route
+Scenic drive
+Rural route
+Highway ramp
+Cloverleaf
+Diamond interchange
+Spaghetti junction
+Stack interchange
+Gyratory
+Mini roundabout
+Turning circle
+Turnaround
+Close end
+No through road
+Dead end road
+Private drive
+Private lane
+Shared driveway
+Long driveway
+Gravel drive
+Carriage drive
+Carriageway drive
+Approach road
+Entrance road
+Exit road
+Slip way
+Collector lane
+Express route
+Expressway ramp
+Elevated highway
+Elevated road
+Elevated expressway
+Sunken highway
+Road tunnel
+Bridge road
+Causeway road
+Ferry road
+Ford crossing
+Duckboard path
+Stone path
+Garden path
+Flagstone path
+Brick path
+Cobblestone street|Cobbled street
+Cobbled lane
+Brick street
+Paved road
+Unpaved road
+Sealed road
+Unsealed road
+Tarmac road
+Asphalt road
+Blacktop
+Concrete road
+Macadam road
+Chip seal road
+Washboard road
+Mud road
+Sand road
+Sand track
+Two-track
+Double track
+Singletrack
+Bridle trail
+Horse trail
+Equestrian trail
+Snowmobile trail
+ATV trail
+Off-road trail
+Four wheel drive track|4WD track
+Outback track
+Stock route
+Drover's road|Drovers road
+Turnpike road
+Toll highway
+Toll motorway
+Toll expressway
+Express toll lane
+Managed lane
+Reversible lane
+Contraflow lane
+Bus only lane
+Busway
+Bus rapid transit lane
+Transitway
+Guided busway
+Tramway
+Main artery
+Main thoroughfare
+Major road
+Minor road
+Primary road
+Secondary road
+Tertiary road
+Feeder street
+Access lane
+Fire access road
+Emergency access road
+Utility road
+Maintenance road
+Patrol road
+Border road
+Military highway
+Pilgrim route
+Royal road
+King's highway|Kings highway
+Queen's highway
+Old post road
+Wilderness road
+Trace road
+Military crest road
+Stagecoach trail
+Pony express trail
+Wagon route
+Emigrant trail
+Pioneer trail
+Chemin
+Impasse
+Quai
+Cours
+Faubourg
+Ruelle
+Route nationale
+Route départementale|Route departementale
+Autoroute
+Voie
+Sentier
+Rond-point|Rond point
+Boulevard périphérique|Peripherique
+Venelle
+Traverse
+Passage couvert
+Galerie
+Montée
+Gasse
+Weg
+Damm
+Ufer
+Steig
+Pfad
+Zeile
+Landstraße|Landstrasse
+Bundesstraße|Bundesstrasse
+Gässchen|Gaesschen
+Laan
+Straat
+Gracht
+Kade
+Steeg
+Singel
+Dreef
+Plein
+Dijk
+Gata
+Gatan
+Gade
+Vej
+Vei
+Veien
+Stræde|Straede
+Gränd|Grand
+Katu
+Tie
+Kuja
+Polku
+Ulica
+Aleja
+Rynek
+Ulitsa
+Prospekt
+Pereulok
+Shosse
+Naberezhnaya
+Utca
+Út
+Körút|Korut
+Sokak
+Cadde|Caddesi
+Bulvar
+Yol
+Shari
+Darb
+Tariq
+Zuqaq
+Marg
+Sarani
+Rasta
+Gali|Galli
+Chowk
+Salai
+Veedhi
+Jalan
+Lorong
+Lebuh
+Lebuhraya
+Persiaran
+Lu
+Jie
+Hutong
+Lilong
+Xiang
+Dori|Dōri
+Michi
+Kaido|Kaidō
+Suji
+Koji|Kōji
+Ro
+Gil
+Daero
+Duong|Đường
+Pho|Phố
+Thanon
+Soi
+Kalye
+Daan
+Calzada
+Callejón|Callejon
+Carrera
+Carretera
+Autopista
+Autovía|Autovia
+Ronda
+Rambla
+Travesía|Travesia
+Glorieta
+Pasaje
+Sendero
+Cuesta
+Vereda
+Callejuela
+Diagonal
+Periférico|Periferico
+Circuito
+Cerrada
+Privada
+Andador
+Prolongación|Prolongacion
+Malecón|Malecon
+Costanera
+Rua
+Travessa
+Beco
+Largo
+Estrada
+Rodovia
+Alameda
+Ladeira
+Calçada|Calcada
+Viela
+Viale
+Vicolo
+Strada
+Lungomare
+Lungotevere
+Salita
+Autostrada
+Superstrada
+Fondamenta
+Rio terà|Rio tera
+Ruga
+Sottoportego
+Salizada
+Heol
+Ffordd
+Stryd
+Lôn|Lon
+Bóthar|Bothar
+Sráid|Sraid
+Lána|Lana
+Gait
+Odos
+Leoforos
+Plateia
+Ulice
+Trieda
+Bulevar
+Cesta
+Put
+Drum
+Strada nationala
+Iela
+Gatvė|Gatve
+Tänav|Tanav
+Rehov
+Derech
+Sderot
+Kikar
+Simta
+Barabara
+Mtaa
+Njia
+Bypass road
+Rat run
+Shortcut
+Back way
+Cut through
+Side road
+Side lane
+Byway lane
+Detour
+Diversion
+Alternate route
+Truck route
+Truck lane
+Climbing lane
+Crawler lane
+Runaway truck ramp|Escape lane
+Rest area road
+Lay-by road
+Pull-off
+Pullout
+Turnout
+Passing bay
+Tree-lined avenue
+Grand avenue
+Ceremonial avenue
+Parade route
+Processional way
+Sacred way
+Levee
+Embankment road
+Raised road
+Drove road
+Drovers' track
+Coffin road
+Corpse road
+Church path
+Church way
+Mass path
+Packway
+Bridle road
+Horse road
+Carriage road
+Coachway
+Tram road
+Wagonway
+Plateway
+Gated road
+Gated community road
+Estate road
+Housing estate road
+Airport access road
+Market street
+Market place|Marketplace
+Shopping street
+Commercial street
+Bowery

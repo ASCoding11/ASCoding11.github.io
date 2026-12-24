@@ -43,3 +43,598 @@ Stellarium
 BrainPOP
 GeoGuessr
 MIT App Inventor
+
+[add]
+Adobe Firefly
+Adobe Animate
+Adobe Audition
+Adobe XD
+Adobe Dreamweaver
+Adobe Fresco
+Adobe Photoshop Express
+Adobe Premiere Rush
+Adobe Character Animator
+Affinity Photo
+Affinity Designer
+Affinity Publisher
+Corel Painter
+CorelDRAW
+Clip Studio Paint
+Paint Tool SAI|sai
+MediBang Paint|medibang
+Paint.NET|paint net
+Aseprite
+Piskel
+Pixel Studio
+Dotpict
+Pixilart
+Rebelle
+ArtRage
+Tayasui Sketches
+Concepts
+Infinite Painter
+Sketchbook Pro
+Vectornator|linearity curve
+Gravit Designer
+Vectr
+Boxy SVG
+Penpot
+Framer
+Webflow
+Bubble
+Glide
+Adalo
+Thunkable
+AppSheet
+Carrd
+Google Web Designer
+Dreamweaver
+Brackets
+Visual Studio Code|vs code|vscode
+Visual Studio
+Xcode
+Android Studio
+IntelliJ IDEA|intellij
+PyCharm
+Eclipse
+Sublime Text
+Atom
+Notepad++|notepad plus plus
+Vim
+Jupyter Notebook|jupyter
+Google Colab|colab
+Kaggle
+Glitch
+CodeSandbox
+JSFiddle
+StackBlitz
+Trinket
+Edublocks
+Snap!|snap berkeley
+Alice
+Blockly
+Lightbot
+CodeMonkey
+CodeSpark|codespark academy
+Kodu Game Lab|kodu
+CS First|google cs first
+Grasshopper
+SoloLearn
+Mimo
+Enki
+Codewars
+LeetCode
+HackerRank
+Exercism
+Project Euler
+The Odin Project
+Khan Academy Kids
+Treehouse
+Pluralsight
+DataCamp
+Udacity
+Outschool
+Varsity Tutors
+Wyzant
+Preply
+italki
+Cambly
+Tandem
+Speaky
+Pimsleur
+Lingodeer
+Mondly
+Rocket Languages
+Clozemaster
+Beelinguapp
+FluentU
+Lingvist
+Michel Thomas
+HelloChinese
+Pleco
+Skritter
+Write It Japanese|write it
+WaniKani
+Bunpro
+Tofugu
+Renshuu
+Satori Reader
+Todaii
+Lingokids
+Gus on the Go
+Dinolingo
+Little Pim
+Kiddopia
+Homer
+Hooked on Phonics
+Teach Your Monster to Read
+Endless Alphabet
+Endless Reader
+Montessori Preschool
+Sago Mini
+Pok Pok
+Lego Duplo World
+Toca Life World|toca life
+Osmo
+Prodigy English
+Night Zookeeper
+Boom Cards|boom learning
+Wordwall
+Baamboozle
+Mentimeter
+Slido
+Poll Everywhere
+Formative
+Classkick
+Kami
+Wakelet
+Flipgrid
+Screencastify
+Loom
+Vidyard
+WeVideo
+Adobe Spark
+Biteable
+Animoto
+Magisto
+Kapwing
+VEED
+Descript
+Riverside
+Anchor
+Spotify for Podcasters
+Podbean
+Buzzsprout
+Soundcloud
+Bandcamp
+Splice Sounds
+LANDR
+Reason
+Cubase
+Studio One
+Bitwig
+Reaper
+Cakewalk
+LMMS
+Ardour
+Serato
+Rekordbox
+Virtual DJ
+Traktor
+djay
+Koala Sampler
+Groovepad
+Beat Maker Go
+Incredibox
+Song Maker|chrome song maker
+Hookpad
+Hooktheory
+Ear Master|earmaster
+Tenuto
+Musictheory.net|music theory net
+Teoria
+Perfect Ear
+Piano Marvel
+Playground Sessions
+Skoove
+Pianote
+Drumeo
+Melodics
+Justin Guitar|justinguitar
+Guitar Tricks
+Songsterr
+Chordify
+Smule
+StarMaker
+Sing Sharp
+Vocal Pitch Monitor
+Sibelius
+Finale
+Dorico
+Flat.io|flat
+Soundation
+Audiotool
+Ujam
+Boomy
+Udio
+Mubert
+AIVA
+Stable Diffusion
+Leonardo AI
+Ideogram
+Runway
+Pika
+Sora
+Kling
+Luma Dream Machine|luma
+HeyGen
+Synthesia
+ElevenLabs
+Perplexity
+Character AI
+Poe
+Microsoft Designer
+Bing Image Creator
+Craiyon
+NightCafe
+Artbreeder
+Deep Dream Generator
+Lensa
+Remini
+Facetune
+Prisma
+PicCollage
+Fotor
+BeFunky
+Visme
+Piktochart
+Venngage
+Infogram
+Genially
+Sway|microsoft sway
+Gamma
+Beautiful.ai|beautiful ai
+Pitch
+Tome
+Emaze
+Haiku Deck
+Google Jamboard|jam board
+Whimsical
+Excalidraw
+Draw.io|diagrams net
+Coggle
+MindNode
+XMind
+Milanote
+Scrivener
+Ulysses
+Final Draft
+Celtx
+WriterDuet
+Reedsy
+NaNoWriMo
+Hemingway Editor|hemingway app
+ProWritingAid
+QuillBot
+Wordtune
+Jasper
+Sudowrite
+Novelai
+AI Dungeon
+Inklewriter
+Storyboard That
+Pixton
+Comic Life
+Make Beliefs Comix
+Adobe Creative Cloud|creative cloud
+Microsoft 365|office 365
+Microsoft Forms
+Microsoft Whiteboard
+Microsoft Loop
+Snipping Tool
+Google Photos
+Google Lens
+Google Earth Studio
+Google Expeditions
+Google Tour Creator
+Google Read Along
+Google Socratic|socratic
+Apple Clips|clips
+Apple Freeform|freeform
+Apple Notes
+Reality Composer
+Everyone Can Code
+Tinkercad Circuits
+Wokwi
+Fritzing
+EasyEDA
+KiCad
+LTspice
+Thonny
+Mu Editor
+Pygame Zero
+Processing
+p5.js|p5js
+OpenProcessing
+Three.js|threejs
+A-Frame|aframe
+CoSpaces Edu|cospaces
+Merge Cube
+Minecraft
+Fortnite Creative|uefn
+Core
+Dreams
+LittleBigPlanet
+Game Builder Garage
+Bloxels
+Flowlab
+Struckd
+PixelPAD
+Tynker Junior
+Hopscotch Studio
+Pocket Code
+Catrobat
+Pictoblox
+mBlock
+VEXcode
+LEGO Education SPIKE|lego spike
+LEGO Mindstorms
+LEGO Boost
+LEGO WeDo
+Sphero Edu
+Ozobot
+Dash and Dot|wonder workshop
+Bee-Bot|bee bot
+Cubetto
+micro:bit|microbit
+Makey Makey
+Circuit Playground
+Adafruit Learn
+SparkFun
+Hackster
+Hackaday
+Make Magazine|make
+Domestika
+CreativeLive
+Proko
+Ctrl+Paint|ctrl paint
+Schoolism
+Art Prof
+Drawabox
+Line of Action
+Quickposes
+ArtStation
+DeviantArt
+Behance
+Dribbble
+Sketchfab
+Polycam
+Luma AI
+Spline
+Vectary
+Womp
+SculptGL
+Nomad Sculpt
+ZBrush
+Mudbox
+3ds Max
+Cinema 4D
+Houdini
+Substance Painter
+Marvelous Designer
+MagicaVoxel
+Goxel
+VRoid Studio
+Daz 3D
+MakeHuman
+Mixamo
+Cascadeur
+Moho
+Toon Boom Harmony
+OpenToonz
+Pencil2D
+Synfig
+Tupi
+Animation Desk
+Rough Animator
+Callipeg
+Looom
+Dragonframe
+iMotion
+Life Lapse
+Hyperlapse
+VN Video Editor|vn
+CapCut Pro
+KineMaster
+PowerDirector
+Videoleap
+LumaFusion
+Shotcut
+OpenShot
+Kdenlive
+Lightworks
+HitFilm
+Avid Media Composer|avid
+Vegas Pro
+OBS Studio|obs
+Streamlabs
+Twitch
+TikTok
+Instagram
+Snapchat
+Ghost
+Jekyll
+Hugo
+GitHub Pages
+Netlify
+Vercel
+Neocities
+Duolingo Math
+Duolingo Music
+Duolingo ABC
+Chessable
+Origami Way
+LoveCrafts
+Stitch Fiddle
+Pattern Keeper
+Cricut
+Silhouette Studio
+Glowforge
+Lightburn
+Prusa Slicer|prusaslicer
+Cura
+Bambu Studio
+Printables
+MyMiniFactory
+Cults3D|cults
+Shapeways
+Ponoko
+Spoonflower
+Printful
+Redbubble
+Teespring|spring
+Zazzle
+CafePress
+Society6
+Teachers Pay Teachers
+Studocu
+Quizlet Live
+Kahoot Academy
+Gauth
+Question.AI|question ai
+Microsoft Math Solver
+Cymath
+Mathpapa
+TI-84 emulator|ti 84
+Delta Math|deltamath
+Big Ideas Math
+Mathspace
+Math Antics
+Freckle
+Boddle
+Legends of Learning
+Kiddle
+Ducksters
+DK Find Out
+Wonderopolis
+Fact Monster
+Easy Peasy|easy peasy all in one homeschool
+Time4Learning
+Education.com|education com
+Teach Starter
+Twinkl
+BBC Bitesize|bitesize
+Oak National Academy
+Seneca
+Sparx Maths|sparx
+Hegarty Maths
+Dr Frost Maths|drfrost
+Corbettmaths
+Save My Exams
+Physics and Maths Tutor
+Mathswatch
+Atom Learning
+Doodle Maths
+Kerboodle
+Educake
+Tassomai
+Quizalize
+Carousel Learning
+Satchel One|show my homework
+Firefly Learning
+Century Tech|century
+Third Space Learning
+Albert
+UWorld
+Magoosh
+Princeton Review
+Kaplan
+Barron's|barrons
+College Board
+Bluebook
+PrepScholar
+Fiveable
+AP Classroom
+Marco Learning
+LitCharts
+GradeSaver
+Bartleby
+Numerade
+Studypool
+MATLAB
+Mathematica
+R Studio|rstudio
+Tableau
+Power BI
+Looker Studio
+Airtable
+Coda
+Notion AI
+Roam Research
+Logseq
+RemNote
+Craft
+Bear
+Simplenote
+Zoho Writer
+LibreOffice
+OpenOffice
+WPS Office
+Overleaf
+LaTeX|latex
+Mendeley
+EndNote
+RefWorks
+Cite This For Me
+MyBib
+Scribbr
+JSTOR
+Google Books
+Semantic Scholar
+ResearchGate
+PubMed
+arXiv
+Osmosis
+Amboss
+Complete Anatomy
+Visible Body
+BioDigital
+Labster
+ChemCollective
+Molview
+Avogadro
+Foldit
+Eyewire
+SciStarter
+Globe Observer
+SkySafari
+Sky Guide
+NASA App|nasa
+Celestia
+Universe Sandbox
+Kerbal Space Program
+Algodoo
+CK-12|ck12
+OpenStax
+Saylor Academy
+MIT OpenCourseWare|ocw
+Stanford Online
+Harvard Online|harvardx
+FutureLearn
+OpenLearn
+Alison
+Wondrium
+CuriosityStream
+Nebula
+YouTube Kids
+YouTube Shorts
+YouTube Studio
+CrunchLabs
+StudyStream
+Focusmate
+The Great Courses
+Knit Companion
+csTimer
+Official SAT Practice
+Ozaria
+Kahoot Kids

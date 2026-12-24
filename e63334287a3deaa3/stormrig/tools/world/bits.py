@@ -18,6 +18,11 @@ def barrel(r=.29, h=.88, lay=PLANKS, tint=W1, hoop=RUST, htint=tone(.6), wet=0):
     k = [(0, 0), (r * .86, 0), (r * .90, .02), (r * 1.0, h * .28), (r * 1.05, h * .5), (r * 1.0, h * .72), (r * .90, h - .02), (r * .86, h), (r * .82, h - .03), (0, h - .035)]; o = [lathe(k, 14, lay, tint, uvs=1.)]
     for y, q in ((.07, .925), (h * .3, 1.02), (h * .7, 1.02), (h - .07, .925)): o.append(lathe([(r * q - .004, y - .025), (r * q + .012, y - .025), (r * (q + .01) + .012, y + .025), (r * q - .004, y + .025)], 14, hoop, htint))
     return join(o)
+def pail(r=.25, h=.46, lay=PLANKS, tint=W1, full=.74):
+    """Half a cask, open, with water in it: what stands beside a forge."""
+    y = h * full; o = [lathe([(0, .012), (r * .80, .012), (r * .82, 0), (r * .86, .004), (r * .955, h * .55), (r, h - .008), (r - .006, h), (r - .024, h), (r - .030, h - .008), (r * .93 - .030, y - .01)], 14, lay, tint, uvs=1.), lathe([(r * .97 - .030, y), (0, y)], 14, PAINT, paint(0x0d1417)).damp(1.)]
+    for v, q in ((.085, .885), (h * .72, .985)): o.append(lathe([(r * q - .006, v - .020), (r * q + .009, v - .020), (r * (q + .012) + .009, v + .020), (r * q - .006, v + .020)], 14, RUST, tone(.55)))
+    e = [(-(r + .004) * math.cos(t), h - .035 + math.sin(t) * .045, (r + .012) * math.sin(t)) for t in np.linspace(0, math.pi, 11)]; return join(o + [tube(e, .006, 5, RUST, tone(.7))])
 def drum(r=.3, h=.9, tint=NAVY): return join([lathe([(0, .02), (r - .03, .02), (r - .02, 0), (r, .01), (r, .03), (r - .008, .05), (r - .008, h * .33), (r + .008, h * .335), (r + .008, h * .35), (r - .008, h * .355), (r - .008, h * .66), (r + .008, h * .665), (r + .008, h * .68), (r - .008, h * .685), (r - .008, h - .05), (r, h - .03), (r, h), (r - .025, h), (r - .03, h - .025), (0, h - .02)], 18, PAINT, tint), cyl(.035, .03, seg=8, lay=PLATE).at(r * .55, h - .02, 0)])
 def sack(k=1, tint=tone(1.1, 1.05, .95, .75)):
     s = rock(.34 * k, seed=int(r_.integers(99)), lay=PLASTER, tint=paint(0x7d6a4a), squash=.55, n=2); return s.copy(v=s.v * [1.25, 1, .8] + [0, .17 * k, 0])
@@ -62,11 +67,76 @@ def rack(w=1.8, h=1.9, d=.42, n=4, tint=DK, stuff=1, seed=0):
             elif k == 5: o.append(lathe([(0, 0), (.09, 0), (.10, .02), (.10, .045), (.045, .05), (.045, .075), (0, .075)], 12, RUST, tone(1)).at(x, y + .018, 0)); sp = .23
             x += sp * s + .02
     return join(o)
-def bottle(h=1.35, r=.115, tint=GREEN):   # a pressure bottle
-    return join([lathe([(0, 0), (r * .8, 0), (r, .03), (r, h * .78), (r * .93, h * .85), (r * .6, h * .92), (r * .32, h * .95), (r * .30, h)], 14, PAINT, tint, sharp=50), cyl(.034, .09, seg=8, lay=PAINT, tint=BRASS, bev=.006).at(0, h, 0), cyl(.05, .02, seg=10, lay=PAINT, tint=RED).at(0, h + .09, 0), lathe([(r + .001, h * .62), (r + .004, h * .62), (r + .004, h * .67), (r + .001, h * .67)], 14, PAINT, CREAM)])
+# ---- things people take in their hands or look at from close by. Each has dice of its own (own): the common ones only move on by what the shape threw before
+# it was made anew, so that nothing built after it changes
+def own(n):
+    def deco(f):
+        def h(*a, **k): st = rng.bit_generator.state; rng.bit_generator.state = np.random.default_rng(7).bit_generator.state; m = f(*a, **k); rng.bit_generator.state = st; rng.random(n(*a, **k) if callable(n) else n); return m
+        return h
+    return deco
+USED = tone(.52, 1, .98, .95); OLDB = paint(0x6e5120); GROUND = tone(1.05); ASH = tone(.62, 1.12, .93, .70); GRIP = paint(0x561d14); VERD = paint(0x55705f)
+LIE = rotZ(-math.pi / 2); OUT_ = rotX(math.pi / 2)                       # what stands along Y laid along X, or turned to look out of the wall
+def sil(pts, th, lay=PLATE, tint=USED): return prism([(x, -y) for x, y in pts], 0, th, lay, tint, caps=2).rot(OUT_)       # an outline (x, y) as flat iron, its back on the wall
+def grimed(M, y0, y1, k=.4): return M.copy(c=M.c * np.sqrt(k + (1 - k) * np.clip((M.v[:, 1] - y0) / (y1 - y0), 0, 1) ** .7)[:, None])       # darker toward the floor
+def shaft(L_, r=.011, r1=.0085, tint=ASH): return lathe([(0, -L_), (r * .8, -L_), (r * 1.08, -L_ + .012), (r, -L_ * .72), (r1, -L_ * .3), (r1, 0)], 7, TIMBER, tint).scale([1, 1, .75])
+def t_hammer(): return .062, .34, [shaft(.32).at(0, -.015, 0), lathe([(0, -.056), (.016, -.056), (.0185, -.051), (.0185, -.034), (.0115, -.026), (.0125, .010), (.0135, .020), (.011, .036), (.006, .050), (0, .054)], 9, PLATE, USED).rot(LIE).at(0, -.024, 0), cyl(.0165, .002, seg=9, lay=PLATE, tint=tone(1.5)).rot(LIE).at(-.0575, -.024, 0)]
+def t_mallet(): return .062, .30, [shaft(.29, .012, .010, tone(.6, 1.1, .93, .72)).at(0, -.02, 0), box(.115, .070, .062, TIMBER, tone(.34, 1.1, .93, .72), bev=.010, grain=0).at(0, -.036, .005)]
+def t_spanner(L_=.29, k=1.):
+    from shapely.geometry import Point, LineString, Polygon; a = .26; c, s = math.cos(a), math.sin(a); u = LineString([(0, -.03 * k), (0, -L_)]).buffer(.0072 * k, cap_style=2).union(Point(0, -.022 * k).buffer(.0245 * k, 4)).union(Point(0, -L_).buffer(.0185 * k, 4)); u = u.difference(Polygon([(x * c - y * s, -.022 * k + x * s + y * c) for x, y in ((-.0115 * k, -.006 * k), (.0115 * k, -.006 * k), (.0115 * k, .04), (-.0115 * k, .04))]))
+    return .026 * k, L_ + .02 * k, [sil(list(u.exterior.coords)[:-1], .007), cyl(.0098 * k, .0082, seg=6, lay=PAINT, tint=BLACK).rot(OUT_).at(0, -L_, 0)]
+def t_saw(): # the blade as it comes out of the shed: dull, with a bright line where the teeth are filed
+    return .082, .60, [sil([(-.074, -.10), (.074, -.10), (.040, -.58), (-.052, -.58)], .0022, PLATE, tone(.62, 1.04, .98, .92)), sil([(.060, -.105)] + [(.060 + .014 - .034 * u + (.006 if k % 2 else 0), -.105 - .47 * u) for k, u in enumerate(np.linspace(0, 1, 24))] + [(.026, -.575)], .0030, PLATE, tone(1.7)), tube(smooth([(-.046, -.125, .006), (-.062, -.080, .006), (-.054, -.028, .006), (-.020, -.004, .006), (.028, -.008, .006), (.058, -.046, .006), (.056, -.108, .006), (.0, -.128, .006), (-.046, -.125, .006)], 3), .0125, 6, TIMBER, ASH, caps=False)] + [cyl(.007, .004, seg=8, lay=PAINT, tint=BRASS).rot(OUT_).at(x, -.118, .017) for x in (-.03, .035)]
+def t_hacksaw(): return .175, .13, [tube([(-.150, -.104, .008), (-.150, -.006, .008), (.140, 0, .008), (.146, -.104, .008)], .0055, 5, PLATE, USED), box(.296, .011, .0018, PLATE, GROUND, bev=0).at(0, -.104, .008), tube([(-.150, -.112, .008), (-.176, -.090, .008), (-.182, -.045, .008), (-.158, -.018, .008)], .0105, 6, PAINT, GRIP)]
+def t_pliers(): return .030, .20, [tube([(-s * .009, 0, .006), (-s * .011, -.026, .006), (s * .002, -.050, .006 + .002 * s), (s * .019, -.090, .006)], [.0045, .0075, .0075, .0050], 6, PLATE, USED) for s in (-1, 1)] + [tube([(s * .018, -.086, .006), (s * .025, -.140, .006), (s * .017, -.200, .006)], [.0070, .0082, .0066], 6, PAINT, GRIP) for s in (-1, 1)]
+def t_tongs(): return .034, .54, [tube([(-s * .020, 0, .008), (-s * .016, -.050, .008), (s * .002, -.095, .008 + .003 * s), (s * .017, -.24, .008), (s * .024, -.53, .008)], [.0060, .0075, .0085, .0055, .0050], 5, PLATE, tone(.36)) for s in (-1, 1)]
+def t_driver(L_=.24, c=GRIP): return .017, L_, [lathe([(0, -.098), (.008, -.098), (.0095, -.088), (.0145, -.070), (.0150, -.020), (.0115, -.004), (0, 0)], 8, PAINT, c), cyl(.0040, L_ - .095, seg=6, lay=PLATE, tint=GROUND, caps=1).at(0, -L_, 0)]
+def t_chisel(w=.020): return .017, .25, [lathe([(0, -.112), (.0085, -.112), (.0135, -.090), (.0120, -.040), (.0145, -.014), (.010, 0), (0, 0)], 8, TIMBER, ASH), box(w, .135, .0055, PLATE, tone(.9), bev=.001).at(0, -.180, 0)]
+def t_file(): return .017, .34, [lathe([(0, -.100), (.007, -.100), (.0130, -.070), (.0115, -.020), (0, 0)], 8, TIMBER, tone(.6, 1.1, .93, .72)), box(.024, .235, .0055, PLATE, tone(.45), bev=.001).at(0, -.217, 0)]
+def t_brace(): return .085, .36, [lathe([(0, 0), (.026, -.004), (.030, -.018), (.018, -.032), (.007, -.038), (.007, -.060)][::-1], 10, TIMBER, tone(.5, 1.1, .93, .72)), tube([(0, -.055, .010), (0, -.100, .010), (.066, -.128, .010), (.070, -.150, .010), (.070, -.200, .010), (.066, -.222, .010), (0, -.250, .010), (0, -.300, .010)], .0062, 6, PLATE, USED), cyl(.0135, .055, seg=8, lay=TIMBER, tint=ASH, bev=.004).at(.070, -.2025, .010), cyl(.0125, .050, .009, seg=8, lay=PLATE, tint=GROUND).at(0, -.335, .010), cyl(.004, .03, seg=5).at(0, -.36, .010)]
+def t_clamp(): return .070, .27, [tube([(.052, -.012, .010), (-.030, -.006, .010), (-.052, -.030, .010), (-.052, -.150, .010), (-.030, -.176, .010), (.052, -.172, .010)], .0105, 6, PAINT, paint(0x3f4c46)), cyl(.0062, .150, seg=6, lay=PLATE, tint=USED).at(.052, -.235, .010), cyl(.014, .009, seg=8, lay=PLATE, tint=USED).at(.052, -.088, .010), cyl(.0035, .070, seg=5, lay=PLATE, tint=USED).rot(LIE).at(.017, -.232, .010)]
+def t_grips(): return .046, .44, [sil([(-.012, -.10), (.010, -.095), (.014, -.40), (.010, -.43), (-.010, -.43), (-.015, -.40)], .013, PAINT, GRIP), sil([(-.016, -.030), (-.012, -.110), (.012, -.105), (.020, -.040), (.030, -.036), (.030, -.026), (.004, -.024)], .012), sil([(-.026, -.070), (-.030, -.006), (.030, 0), (.036, -.012), (.030, -.018), (-.014, -.016), (-.012, -.070)], .009).at(0, 0, .003)]
+def t_square(): return .072, .19, [box(.020, .150, .014, TIMBER, tone(.4, 1.1, .9, .72), bev=.002).at(-.056, -.090, .007), box(.118, .030, .002, PLATE, GROUND, bev=0).at(.012, -.030, .007), box(.004, .150, .015, PAINT, BRASS, bev=0).at(-.045, -.090, .007)]
+def t_wire(): return .078, .15, [tube([(math.cos(a) * (.060 + .005 * j), -.066 + math.sin(a) * (.060 + .005 * j), .006 + .006 * j) for a in np.linspace(0, 2 * math.pi, 15)], .0045, 4, PAINT, (paint(0x5e3420), paint(0x6a4c1e), paint(0x4c2b1b))[j], caps=False) for j in range(3)]
+def t_oiler(): return .052, .19, [lathe([(0, -.180), (.046, -.180), (.049, -.172), (.049, -.112), (.030, -.092), (.012, -.080), (.009, -.060), (0, -.060)], 12, PAINT, OLDB).at(0, 0, .04), tube([(0, -.065, .04), (.004, -.040, .04), (.030, -.004, .04)], [.006, .0045, .0028], 5, PAINT, OLDB), tube([(-.046, -.115, .04), (-.074, -.125, .04), (-.074, -.160, .04), (-.046, -.170, .04)], .0035, 4, PAINT, OLDB)]
+def t_gone(): return .062, .34, [sil([(-.009, -.34), (.009, -.34), (.009, -.046), (.052, -.040), (.052, -.010), (-.056, -.004), (-.056, -.046), (-.009, -.046)], .0006, PAINT, paint(0xbdb294)).at(0, 0, -.006)]       # the outline somebody painted for the hammer, and no hammer
+def _tools(w=1.6, seed=1):
+    g = np.random.default_rng(seed); x = -w / 2 + .12; n = 2
+    while x < w / 2 - .1: n += (4, 2, 4, 0)[g.integers(4)]; x += .16 + .05 * g.random()
+    return n
+@own(_tools)
+def tools(w=1.6, seed=1):   # a board of hand tools for the wall, back at z = 0: each on its nail, the long ones alone, the short ones two high; the board dark, so that iron and ash stand out on it
+    q = np.random.default_rng(seed + 50); o = [box(w, .95, .03, PLANKS, tone(.17, 1.02, .97, .92), grain=0).at(0, .5, .015)]; nail = cyl(.0042, .026, seg=5, lay=PLATE, tint=USED).rot(OUT_)
+    tall = [t_saw, t_hammer, t_tongs, t_grips, t_hammer, t_brace, lambda: t_spanner(.33, 1.2), t_gone, t_saw, t_clamp, t_file, t_mallet, lambda: t_spanner(.29, 1.05), t_grips]; low = [t_pliers, lambda: t_driver(.26), t_chisel, t_wire, lambda: t_spanner(.20, .9), t_square, lambda: t_driver(.22, paint(0x2b2d30)), t_oiler, lambda: t_chisel(.012), t_hacksaw, lambda: t_driver(.24, paint(0x8a5a1c)), lambda: t_spanner(.17, .8), t_pliers]
+    k = int(q.integers(len(tall))); tall = tall[k:] + tall[:k]; k = int(q.integers(len(low))); low = low[k:] + low[:k]; x = -w / 2 + .05; i = j = 0
+    def hang(f, x, y): hw, h, ms = f; o.extend(m.rot(rotZ(a)).at(x, y, .036) for a in (q.normal() * .025,) for m in ms); o.append(nail.at(x, y - .004, .03))
+    while x < w / 2 - .10:
+        big = q.random() < .6; a = tall[i % len(tall)]() if big else low[j % len(low)](); i += big; j += not big
+        if a[0] * 2 > w / 2 - x - .03: a = t_driver(.25)
+        room = .86 - a[1] - .07; b_ = [f for f in low[j % len(low):] + low[:j % len(low)] if f()[1] < room and f()[0] < max(a[0], .05) * 1.5 and f()[0] * 2 < w / 2 - x - .03]; m = a[0]
+        if b_ and q.random() < .85: c = b_[0](); m = max(m, c[0]); hang(c, x + m, .90 - a[1] - .07); j += 1
+        hang(a, x + m, .90 - .015 * q.random()); x += 2 * m + .030 + .02 * q.random()
+    return join(o)
+@own(0)
+def bottle(h=1.35, r=.115, tint=GREEN, fine=1):   # a pressure bottle: a foot ring, round shoulders, a neck ring, a brass valve with its wheel; rust and dirt toward the foot
+    sg = 18 if fine else 12; b = grimed(lathe([(0, .03), (r * .82, .03), (r * .90, .014), (r * .97, .02), (r, .05), (r, .34), (r, h * .74)] + [(r * (.30 + .70 * math.cos(a)), h * (.74 + .20 * math.sin(a))) for a in ((.35, .70, 1.02, 1.30, 1.54) if fine else (.5, 1.0, 1.5))] + [(r * .30, h * .955), (0, h * .955)], sg, PAINT, tint, sharp=50), .02, .55, .30); y = h * .955
+    o = [b, lathe([(r * .99, 0), (r * 1.04, 0), (r * 1.04, .052), (r * .99, .058)], sg, RUST, tone(.62)), lathe([(r + .0008, h * .655), (r + .0014, h * .655), (r + .0014, h * .725), (r + .0008, h * .725)], sg, PAINT, CREAM), lathe([(r + .0008, h * .635), (r + .0014, h * .635), (r + .0014, h * .643), (r + .0008, h * .643)], sg, PAINT, BLACK), cyl(r * .37, .030, seg=14, lay=RUST, tint=tone(.7), bev=.005).at(0, h * .930, 0)]
+    o += [cyl(.0185, .030, seg=6, lay=PAINT, tint=BRASS).at(0, y, 0), cyl(.0135, .055, seg=9, lay=PAINT, tint=BRASS).at(0, y + .03, 0), cyl(.0095, .046, seg=8, lay=PAINT, tint=BRASS).rot(OUT_).at(0, y + .050, .010), cyl(.0135, .016, seg=6, lay=PAINT, tint=BRASS).rot(OUT_).at(0, y + .050, .044), cyl(.0055, .024, seg=6).at(0, y + .083, 0)]
+    return join(o + [tube([(math.cos(a) * .034, y + .104, math.sin(a) * .034) for a in np.linspace(0, 2 * math.pi, 13 if fine else 9)], .0058, 6 if fine else 4, PAINT, GRIP, caps=False)] + [cyl(.0036, .034, seg=5, lay=PAINT, tint=GRIP, caps=0).rot(LIE).rot(rotY(a)).at(0, y + .104, 0) for a in np.arange(5 if fine else 3) / (5 if fine else 3) * 2 * math.pi] + [cyl(.0095, .012, seg=8, lay=PLATE, tint=USED).at(0, y + .098, 0)])
+@own(18)
+def helmetball(k=1.):   # a diving helmet that has been in the sea for thirty years, scaled 1 = worn size: copper gone brown and green, brass windows with guards, studs round the collar
+    cu, br = paint(0x7c4a2c), paint(0x94703a); dome = lathe([(.158, .055), (.172, .095), (.182, .150), (.184, .205), (.179, .255), (.165, .305), (.139, .347), (.100, .378), (.052, .396), (0, .401)], 24, PAINT, cu, sharp=60); n_ = np.clip(.5 + .8 * fbm3(dome.v * 9 + 3, 5, 3) + .35 * np.clip(.16 - dome.v[:, 1], 0, .1) * 10, 0, 1)[:, None] ** 2; dome = dome.copy(c=dome.c * (1 - .75 * n_) + np.array(VERD) * .75 * n_)
+    o = [dome, lathe([(.150, -.030), (.205, -.034), (.210, -.026), (.206, -.012), (.176, -.004), (.170, .018), (.180, .024), (.180, .048), (.168, .055), (.158, .058)], 24, PAINT, br, sharp=40)] + [cyl(.0085, .016, seg=6, lay=PAINT, tint=br).at(math.cos(a) * .192, -.018, math.sin(a) * .192) for a in np.arange(10) / 10 * 2 * math.pi + .3]
+    for a, q, y in ((0, .066, .205), (1.42, .047, .215), (-1.42, .047, .215)):
+        w = [lathe([(q * .94, -.022), (q * 1.22, -.022), (q * 1.24, .004), (q * 1.16, .015), (q * 1.02, .018), (q * .94, .010)], 16, PAINT, br, sharp=50).rot(OUT_), Mesh(*disc(q * .96, .002, 16), lay=PAINT, tint=paint(0x141d22))] + [tube([(x * q, -math.sqrt(1 - x * x) * q * 1.04, .012), (x * q, 0, .026), (x * q, math.sqrt(1 - x * x) * q * 1.04, .012)], .0036, 5, PAINT, br, caps=False) for x in ((-.60, -.20, .20, .60) if not a else (-.42, .0, .42))]
+        w += [cyl(.0065, .018, seg=6, lay=PAINT, tint=br).rot(OUT_).at(math.cos(t) * q * 1.13, math.sin(t) * q * 1.13, .006) for t in (np.arange(6) + .5) / 6 * 2 * math.pi] if not a else [box(.016, .036, .014, PAINT, br, bev=.003).at(q * 1.26, 0, .0)]
+        o.append(join(w).at(0, 0, .173 if not a else .176).rot(rotY(a)).at(0, y, 0))
+    o += [tube([(-.030, .394, 0), (-.026, .424, 0), (0, .436, 0), (.026, .424, 0), (.030, .394, 0)], .0068, 6, PAINT, br), tube([(.055, .300, -.140), (.062, .322, -.185), (.062, .290, -.215), (.062, .235, -.220)], .0165, 8, PAINT, br), cyl(.021, .018, seg=6, lay=PAINT, tint=br).at(.062, .222, -.220), cyl(.024, .026, seg=10, lay=PAINT, tint=br, bev=.005).rot(OUT_).at(0, 0, .165).rot(rotY(2.25)).at(0, .145, 0), cyl(.016, .040, seg=8, lay=PAINT, tint=br).rot(OUT_).at(0, 0, .160).rot(rotY(-2.6)).at(0, .280, 0)]
+    return join(o).scale(k)
+def lump(r, seed=0, lay=GRAVEL, tint=tone(.17), squash=.72, wet=.0):   # something broken, not worn round: coal, a clinker
+    import trimesh; s = trimesh.creation.icosphere(subdivisions=0); q = np.random.default_rng(seed + 900); v = np.array(s.vertices) * (1 + .20 * q.normal(size=(len(s.vertices), 1))) * [q.uniform(.75, 1.25), squash, q.uniform(.75, 1.25)] @ euler(q.uniform(0, 6), q.normal() * .3, q.normal() * .3).T * r; p = v[s.faces].reshape(-1, 3); n = np.repeat(unit(np.cross(p[1::3] - p[0::3], p[2::3] - p[0::3])), 3, 0); n = np.where((n * p).sum(1).reshape(-1, 3).sum(1).repeat(3)[:, None] < 0, -n, n); an = np.abs(n).argmax(1); uv = np.where((an == 1)[:, None], p[:, [0, 2]], np.where((an == 0)[:, None], p[:, [2, 1]], p[:, [0, 1]])); return Mesh(p, n, uv / TILE[lay] + q.random(2) * 3, np.arange(len(p)).reshape(-1, 3), lay, tint, wet)
 def bottlerack(n=4, tints=(GREEN, NAVY, RED), gap=-1):
     o = [box(n * .30 + .2, .07, .42, TIMBER, DK).at(0, .035, 0), box(n * .30 + .2, .06, .06, RUST, tone(.8)).at(0, .95, .17), box(n * .30 + .2, .06, .06, RUST, tone(.8)).at(0, .95, -.17)] + [box(.06, 1.0, .06, RUST, tone(.8)).at(x * (n * .15 + .08), .5, z * .17) for x in (-1, 1) for z in (-1, 1)]
-    return join(o + [bottle(r_.uniform(1.25, 1.42), .115, tints[i % len(tints)]).at((i - (n - 1) / 2) * .30, .07, 0) for i in range(n) if i != gap])
+    return join(o + [bottle(r_.uniform(1.25, 1.42), .115, tints[i % len(tints)], 0).at((i - (n - 1) / 2) * .30, .07, 0) for i in range(n) if i != gap])
 def tub(tint=RUST, load=None):   # an ore tub on four wheels, long way along Z, rails .62 apart
     L_, w, h = 1.35, .78, .62; y = .34; o = []; P = [(-w / 2 + .1, y), (w / 2 - .1, y), (w / 2, y + h), (-w / 2, y + h)]
     for a, b in zip(P, P[1:] + P[:1]):
@@ -77,6 +147,8 @@ def tub(tint=RUST, load=None):   # an ore tub on four wheels, long way along Z, 
     for z in (-.38, .38):
         o.append(cyl(.025, .74, seg=6).rot(rotZ(math.pi / 2)).at(.37, .17, z))
         for s in (-1, 1): o.append(lathe([(0, -.03), (.13, -.03), (.13, .015), (.165, .02), (.165, .035), (.05, .03), (0, .05)], 14, RUST, tone(.7)).rot(rotZ(-s * math.pi / 2)).at(s * .31, .17, z))
+    if load == 'coal':
+        q = np.random.default_rng(12); r_.random(64); o += [poly([(-.36, -.64), (.36, -.64), (.36, .64), (-.36, .64)], y + h * .78, GRAVEL, tone(.15))] + [lump(q.uniform(.045, .10), i).at(u * .33, y + h * .80 + .20 * (1 - u * u) * (1 - v * v), v * .60) for i, (u, v) in enumerate(q.uniform(-1, 1, (90, 2)))]
     if load == 'ore': o += [rock(r_.uniform(.12, .2), seed=i, tint=tone(1.1)).at(r_.uniform(-.24, .24), y + h * r_.uniform(.7, 1.02), r_.uniform(-.5, .5)) for i in range(16)] + [poly([(-.33, -.62), (.33, -.62), (.33, .62), (-.33, .62)], y + h * .74, GRAVEL)]
     return join(o)
 def rails(path, gauge=.62, sleepers=True):
@@ -97,22 +169,8 @@ def bars(w, h, gap=.13, r=.014, tint=tone(.6), rail=(.06, 1.05, None), frame=Tru
     o = [cyl(r, h, seg=6, lay=RUST, tint=tint, caps=0).at(x, 0, 0) for x in np.arange(-w / 2 + gap / 2, w / 2, gap)]; o += [box(w, .05, .035, RUST, tint, bev=.006).at(0, y if y is not None else h - .05, 0) for y in rail]; o += [box(.07, h, .07, RUST, tint).at(s * w / 2, h / 2, 0) for s in (-1, 1)] if frame else []; return join(o)
 def bunk(): return join([box(1.95, .05, .75, PLANKS, tone(.7), grain=0).at(0, .42, 0), box(1.85, .09, .68, PLASTER, paint(0x5a5346), bev=.03).at(0, .48, 0), box(.36, .10, .5, PLASTER, paint(0x7d776a), bev=.04).at(-.72, .56, 0)] + [box(.08, .44, .08, TIMBER, DK).at(x * .9, .22, z * .32) for x in (-1, 1) for z in (-1, 1)])
 def stool(): return join([cyl(.17, .04, seg=12, lay=PLANKS, bev=.008).at(0, .44, 0)] + [beam((math.cos(a) * .10, .44, math.sin(a) * .10), (math.cos(a) * .17, 0, math.sin(a) * .17), .035, lay=TIMBER, bev=.006) for a in (0, 2.1, 4.2)])
-def tools(w=1.6, seed=1):   # a board of hand tools for the wall, back at z = 0
-    g = np.random.default_rng(seed); o = [box(w, .95, .03, PLANKS, DK, grain=0).at(0, .5, .015)]; x = -w / 2 + .12
-    while x < w / 2 - .1:
-        k = g.integers(4); y = .82
-        if k == 0: o += [box(.03, .30, .018, TIMBER, PALE).at(x, y - .18, .045), box(.12, .04, .035, PLATE, tone(1.3)).at(x, y - .02, .05)]
-        elif k == 1: o += [box(.028, .30, .010, PLATE, tone(1.5), bev=.004).at(x, y - .17, .04), lathe([(.012, -.005), (.034, -.005), (.034, .005), (.012, .005), (.012, -.005)], 8, PLATE, tone(1.5)).rot(rotX(math.pi / 2)).at(x, y - .33, .04)]
-        elif k == 2: o += [box(.11, .34, .004, PLATE, tone(1.7), bev=0).at(x, y - .24, .04), box(.05, .12, .03, TIMBER, PALE).at(x, y - .02, .045)]
-        else: o += [cyl(.012, .26, .008, seg=6, lay=PLATE, tint=tone(1.4)).at(x, y - .34, .045), cyl(.02, .11, .016, seg=8, lay=PAINT, tint=RED).at(x, y - .09, .045)]
-        x += .16 + .05 * g.random()
-    return join(o)
 def horn():   # the end of a speaking pipe, mouth toward +Z, pipe going up and back into the wall
     return join([lathe([(.030, 0), (.034, .06), (.05, .12), (.085, .17), (.13, .20), (.135, .205), (.125, .206), (.08, .175), (.045, .125), (.028, .06), (.0, .05)], 16, PAINT, BRASS, sharp=60).rot(rotX(math.pi / 2 - .25)), pipe([(0, -.0, .01), (0, .0, -.10), (0, 1.9, -.12), (0, 1.9, -.9)], .032, 8, PAINT, BRASS, flange=.8)])
-def helmetball(k=1.):   # a diving helmet, scaled 1 = worn size
-    r = .19; o = [lathe([(.155, -.02), (.165, 0), (.17, .03), (r, .12), (r * 1.02, .20), (r * .93, .30), (r * .66, .375), (r * .3, .405), (0, .41)], 22, PAINT, COPPER, sharp=60), lathe([(.17, -.03), (.215, -.03), (.215, .0), (.17, .01)], 22, PAINT, BRASS)]
-    for a, q in ((0, .085), (1.57, .06), (-1.57, .06)): o.append(join([lathe([(q * .1, -.0), (q, 0), (q * 1.2, .0), (q * 1.2, .035), (q, .04), (q * .9, .015), (0, .012)], 18, PAINT, BRASS).rot(rotX(math.pi / 2)), Mesh(*disc(q * .9, .016), lay=PAINT, tint=paint(0x203038))] + [box(.008, q * 1.9, .008, PAINT, BRASS, bev=0).at(x * q, 0, .04) for x in (-.45, 0, .45)]).at(0, .19, r * .93).rot(rotY(a)))
-    return join(o).scale(k)
 def scatter(f, n, x0, x1, z0, z1, seed=0, yaw=True):
     g = np.random.default_rng(seed); return join([f(g).at(g.uniform(x0, x1), 0, g.uniform(z0, z1), g.uniform(0, 6.28) if yaw else 0) for _ in range(n)])
 def folded(P, c, lay=TIMBER, uv=None, dark=None):

@@ -42,3 +42,173 @@ calcio storico
 jousting
 ice cross downhill
 shinty
+
+[add]
+Ice hockey
+College football
+High school football
+Tackle football
+Pop Warner football
+Nine man football
+Pond hockey
+Inline hockey
+Ball hockey
+Floorball
+Rinkball
+Spongee
+Shinny
+Para ice hockey
+Indoor soccer
+Arena soccer
+Street football
+Street soccer
+3x3 basketball
+Streetball
+Wheelchair basketball
+Water basketball
+Team handball
+Murderball
+Touch rugby
+Mixed ability rugby
+Rugby league nines
+AFLW|womens australian rules
+AFLX
+Auskick
+Metro footy
+Compromise rules
+Eton wall game
+Eton field game
+Ashbourne Shrovetide football
+Alnwick Shrovetide football
+Sedgefield ball game
+Jedburgh Ba
+Cnapan|knappan
+Caid
+Yubi lakpi
+Inbuan wrestling
+Circle kabaddi
+Beach kabaddi
+Musti yuddha
+Vajra musti
+Pehlwani
+Mardani khel
+Bokh
+Yagli gures
+Laamb
+Kazakh kures
+Turkmen goresh
+Kok boru|kokpar
+Fingerhakeln|finger wrestling
+Push hands
+Lei tai
+Wushu
+Sanshou
+Japanese jujutsu|jujutsu
+Brazilian jiu jitsu|bjj
+Kosen judo
+Combat ju jutsu
+Shooto
+Shoot wrestling
+Pancrase
+Shootfighting
+Seido karate
+Shidokan
+Daido juku
+Combatives
+Bando
+Banshay
+Silat
+Kuttu varisai
+Adimurai
+Pradal serey
+Muay Chaiya
+Dutch kickboxing
+Olympic boxing
+Professional boxing
+Womens boxing
+Slap fighting|power slap
+Bull riding
+Bulldogging
+Rodeo bullfighting|freestyle bullfighting
+Bullfighting
+Running of the bulls|encierro
+Course landaise
+Course camarguaise
+Recortes
+Mutton busting
+Motocross
+Supercross
+Speedway
+BMX racing|bmx
+Keirin
+Cyclocross
+Bike polo|hardcourt bike polo
+Elephant polo
+Yak polo
+Camel polo
+Segway polo
+Cowboy polo
+Mass start speed skating
+Marathon skating
+Tug of war
+British bulldog
+Red rover
+Capture the flag
+King of the hill
+Kickball
+Baseball
+Softball
+Gladiators|american gladiators
+HEMA|historical european martial arts
+Armored combat
+Sumo suit wrestling
+Mud wrestling
+Collegiate wrestling
+High school wrestling
+Womens wrestling
+Junior roller derby
+Mens roller derby
+Banked track roller derby
+Yukigassen
+Snow polo
+Ice racing
+Ice speedway
+Quad hockey
+Sledge hockey
+Inline skater hockey
+Taekwondo sparring
+Karate kumite|kumite
+Judo randori|randori
+Thai boxing
+Burmese boxing
+Khmer boxing
+Lao boxing
+French boxing
+Full contact kickboxing
+Low kick kickboxing
+Sport karate
+Kyokushin knockdown karate|knockdown karate
+Sambo wrestling
+Freestyle sambo
+Beach sambo
+Grappling sambo
+Steer roping
+Team roping
+Ranch rodeo
+Wild horse race
+Wild cow milking
+Bareback riding
+Bull fighting rodeo clown|rodeo clown
+Rugby football
+Rugger
+Footy
+Association football
+Cage fighting
+Netball
+Supermoto
+Madison cycling
+Points race
+Elimination race
+BMX supercross
+Mountain bike four cross|4x
+Dual slalom

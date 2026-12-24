@@ -574,6 +574,324 @@ Corniculate cartilages|corniculate cartilage
 Lung roots|lung root
 Crura of the diaphragm|diaphragmatic crura
 Lacrimal caruncles|caruncles
+Malar bones
+Innominate bones
+Eustachian tube openings
+Vestibules of the ear
+Nasal cavities
+Ethmoid sinuses
+Upper wisdom teeth
+Lower wisdom teeth
+Upper first molars
+Lower first molars
+Upper second molars
+Lower second molars
+Upper first premolars
+Lower first premolars
+Upper second premolars
+Lower second premolars
+Pleural membranes
+Renal capsules
+Renal cortices
+Renal medullas
+Adrenal veins
+Hypothenar muscles
+Medial menisci
+Lateral menisci
+Deltoid ligaments
+Anterior talofibular ligaments
+Ulnar collateral ligaments
+Radial collateral ligaments
+Hip labra
+Shoulder labra
+Olecranon bursae
+Prepatellar bursae
+Subacromial bursae
+Trochanteric bursae
+Fat pads of the heel
+Knuckles of the thumb
+Popliteal fossae
+Cubital fossae
+Axillae
+Shoulder tops
+Hip dips
+Hip dimples|dimples of Venus|back dimples
+Left brain and right brain
+Jaw hinges
+Temple areas
+Eyebrow ridges
+Supraorbital ridges
+Eye whites
+Inner corners of the eyes
+Outer corners of the eyes
+Cheek apples
+Apples of the cheeks
+Antihelix
+Antitragus
+Conchas
+Ear bowls
+Nasal ala
+Nose flares
+Extensor carpi radialis longus muscles
+Extensor carpi radialis brevis muscles
+Extensor digitorum muscles
+Flexor digitorum superficialis muscles
+Flexor digitorum profundus muscles
+Flexor pollicis longus muscles
+Extensor pollicis longus muscles
+Extensor pollicis brevis muscles
+Abductor pollicis longus muscles
+Abductor pollicis brevis muscles
+Adductor pollicis muscles
+Opponens pollicis muscles
+Flexor pollicis brevis muscles
+Abductor digiti minimi muscles
+Palmaris longus muscles
+Pronator quadratus muscles
+Anconeus muscles
+Extensor indicis muscles
+Extensor digiti minimi muscles
+Abductor hallucis muscles
+Flexor hallucis longus muscles
+Flexor hallucis brevis muscles
+Extensor digitorum longus muscles
+Extensor digitorum brevis muscles
+Flexor digitorum longus muscles
+Quadratus plantae muscles
+Gemellus superior muscles
+Gemellus inferior muscles
+Obturator internus muscles
+Obturator externus muscles
+Quadratus femoris muscles
+Transversus abdominis muscles
+Pyramidalis muscles
+Latissimus dorsi muscles
+Serratus posterior superior muscles
+Serratus posterior inferior muscles
+Splenius cervicis muscles
+Semispinalis capitis muscles
+Anterior scalenes
+Middle scalenes
+Posterior scalenes
+Longus colli muscles
+Platysma muscles
+Sternohyoid muscles
+Sternothyroid muscles
+Thyrohyoid muscles
+Omohyoid muscles
+Mylohyoid muscles
+Geniohyoid muscles
+Stylohyoid muscles
+Buccinator muscles
+Risorius muscles
+Levator labii superioris muscles
+Depressor anguli oris muscles
+Depressor labii inferioris muscles
+Mentalis muscles
+Corrugator supercilii muscles
+Nasalis muscles
+Levator palpebrae superioris muscles
+Superior rectus muscles
+Inferior rectus muscles
+Medial rectus muscles
+Lateral rectus muscles
+Superior oblique muscles
+Inferior oblique muscles
+Tensor tympani muscles
+Stapedius muscles
+Frontalis muscles
+Occipitalis muscles
+Cricothyroid muscles
+Posterior cricoarytenoid muscles
+Thyroarytenoid muscles
+Palatoglossus muscles
+Styloglossus muscles
+Hyoglossus muscles
+Genioglossus muscles
+Tensor veli palatini muscles
+Levator veli palatini muscles
+Pectoral girdles
+Acetabula
+Obturator foramina
+Sacroiliac ligaments
+Iliofemoral ligaments
+Pubofemoral ligaments
+Ischiofemoral ligaments
+Coracoclavicular ligaments
+Coracoacromial ligaments
+Glenohumeral ligaments
+Annular ligaments
+Transverse carpal ligaments
+Calcaneofibular ligaments
+Posterior talofibular ligaments
+Spring ligaments
+Patellar retinacula
+Infrapatellar fat pads
+Iliotibial tracts
+Clavicular notches
+Mandibular rami
+Coronoid processes
+Mental foramina
+Infraorbital foramina
+Supraorbital notches
+Styloid processes
+Pterygoid plates
+Jugular foramina
+Carotid canals
+Internal acoustic meatuses
+External acoustic meatuses
+Organs of Corti
+Spiral ganglia
+Vestibular ganglia
+Geniculate ganglia
+Otic ganglia
+Ciliary ganglia
+Pterygopalatine ganglia
+Submandibular ganglia
+Superior cervical ganglia
+Hypoglossal canals
+Optic canals
+Superior orbital fissures
+Inferior orbital fissures
+Foramina ovale
+Foramina rotunda
+Foramina spinosa
+Nasolacrimal ducts
+Tarsal plates
+Optic radiations
+Lateral geniculate bodies
+Medial geniculate bodies
+Claustra
+Entorhinal cortices
+Fusiform gyri
+Angular gyri
+Supramarginal gyri
+Precentral gyri
+Postcentral gyri
+Superior temporal gyri
+Parahippocampal gyri
+Prefrontal cortices
+Orbitofrontal cortices
+Somatosensory cortices
+Premotor cortices
+Septal nuclei
+Vertebral veins
+Inferior epigastric arteries
+Superior epigastric arteries
+Deep femoral arteries
+Circumflex femoral arteries
+Superior pulmonary veins
+Inferior pulmonary veins
+Piriform recesses
+Aryepiglottic folds
+Laryngeal ventricles
+Spinal accessory nerves
+Greater splanchnic nerves
+Lesser splanchnic nerves
+Lateral femoral cutaneous nerves
+Posterior femoral cutaneous nerves
+Medial antebrachial cutaneous nerves
+Lateral antebrachial cutaneous nerves
+Superficial radial nerves
+Anterior interosseous nerves
+Posterior interosseous nerves
+Infraorbital nerves
+Supraorbital nerves
+Mental nerves
+Inferior alveolar nerves
+Auriculotemporal nerves
+Buccal nerves
+Chorda tympani nerves
+Mandibular nerves
+Maxillary nerves
+Ophthalmic nerves
+Lesser occipital nerves
+Transverse cervical nerves
+Supraclavicular nerves
+Thumb metacarpophalangeal joints
+Big toe metatarsophalangeal joints
+Subtalar joints
+Talocrural joints
+Radiocarpal joints
+Proximal radioulnar joints
+Distal radioulnar joints
+Proximal tibiofibular joints
+Distal tibiofibular joints
+Patellofemoral joints
+Glenohumeral joints
+Humeroulnar joints
+Humeroradial joints
+Costoclavicular ligaments
+Medial epicondyles
+Lateral epicondyles
+Ischial spines
+Anterior superior iliac spines
+Posterior superior iliac spines
+Iliac fossae
+Greater sciatic notches
+Sciatic foramina
+Obturator membranes
+Pubic tubercles
+Scapular spines
+Inferior angles of the scapula
+Supraspinous fossae
+Infraspinous fossae
+Clavicle shafts
+Humeral heads
+Deltoid tuberosities
+Radial tuberosities
+Ulnar styloids
+Radial styloids
+Tibial shafts
+Fibular heads
+Calcaneal tuberosities
+Navicular tuberosities
+Zygomatic processes
+Superior nasal conchae
+Middle nasal conchae
+Iris sphincters
+Iris dilators
+Ciliary muscles
+Suspensory ligaments of the lens
+Vitreous bodies
+Central retinal veins
+Cochlear ducts
+Basilar membranes
+Endolymphatic sacs
+Scaphoid fossae
+Triangular fossae
+Intertragic notches
+Cymbae
+Buccal fat pads
+Temporal fossae
+Infratemporal fossae
+Pterygopalatine fossae
+Parotid ducts
+Submandibular ducts
+Eustachian cushions
+Tubal tonsils
+Vocal processes
+Thyroid cartilage laminae
+Cricoid facets
+Costodiaphragmatic recesses
+Renal hila
+Renal sinuses
+Ureteric orifices
+Adrenal arteries
+Superior gluteal nerves
+Inferior gluteal nerves
+Superior gluteal arteries
+Inferior gluteal arteries
+Profunda brachii arteries
+Thyrocervical trunks
+Costocervical trunks
+Lacrimal arteries
+Supratrochlear nerves
+Zygomatic nerves
+Nasociliary nerves
+Frontal nerves
+Medial pectoral nerves
+Lateral pectoral nerves
 
 [drop]
 

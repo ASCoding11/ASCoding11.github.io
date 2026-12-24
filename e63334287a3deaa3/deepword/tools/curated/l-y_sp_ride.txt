@@ -45,3 +45,292 @@ mountainboard
 tandem bike
 kick sled
 sandboard
+
+[add]
+Bodyboard
+Surfskate
+Carver skateboard
+Drop-through longboard
+Pintail longboard
+Downhill longboard
+Dancing longboard
+Mini cruiser
+Slalom skateboard
+Vert skateboard
+Electric longboard
+Boosted board
+Caster board|casterboard
+Waveboard
+Streetboard
+Flowboard
+Dirtboard
+Landboard
+Kite landboard
+Kite buggy
+Skike
+Inline skates
+Aggressive inline skates
+Roller derby skates
+Artistic roller skates
+Bandy skates
+Nordic skates
+Dutch skates
+Ice dancing skates
+Goalie skates
+Toboggan
+Flexible Flyer
+Snow racer
+Ski-Doo
+Airboard
+Bobsleigh
+Skibob
+Snowblades|skiblades
+Skiboard
+Alpine skis
+Twin-tip skis
+Powder skis
+Telemark skis
+Mogul skis
+Ski jumping skis
+Backcountry skis
+Splitboard
+Freestyle snowboard
+Powder snowboard
+Alpine snowboard
+Snowkite board
+Kitesurf board
+Sailboard
+Prone paddleboard
+River board
+Surf mat
+Belly board
+Alaia
+Paipo board
+Fish surfboard
+Gun surfboard
+Egg surfboard
+Soft top surfboard|foamie
+Hybrid surfboard
+Mini mal
+Tow-in surfboard
+Hydrofoil board
+Wing foil board
+Surf foil
+Kite foil
+Flyboard
+Jetboard
+Jetovator
+Sea-Doo
+WaveRunner
+Aquabike
+Tall bike
+Chopper bike
+Lowrider bike
+BMX race bike
+Freestyle BMX
+Dirt jumper
+Cyclocross bike
+Time trial bike
+Triathlon bike
+Touring bike
+Hybrid bike
+City bike
+Dutch bike
+Beach cruiser
+Kids bike
+Boneshaker
+Velocipede
+Dandy horse|hobby horse|draisine
+Trailer bike|tagalong bike
+Quadricycle|quadracycle|surrey bike
+Pedicab
+Rickshaw
+Velomobile
+Kick bike
+Rail bike
+Handcar
+Pedal car
+Power Wheels
+Ride-on toy car
+Pedal tractor
+Ride-on lawn mower|riding lawn mower
+Green Machine
+Bumper cars
+Ferris wheel
+Kiddie ride
+Miniature railway
+Steam train
+Quad bike
+Side-by-side|UTV
+Sand rail
+Baja bug
+Rock crawler
+Trophy truck
+Jeep
+Sports car
+Convertible
+Muscle car
+Hot rod
+Drift car
+Lowrider
+Sprint car
+IndyCar
+NASCAR stock car
+Touring car
+Le Mans prototype
+Rallycross car
+Demolition derby car
+Tractor pulling tractor
+Gravity racer
+Bobkart
+Mountain cart
+Luge cart
+Downhill scooter
+Trottinette
+Dirt scooter
+Mobility scooter
+Sport bike
+Cruiser motorcycle
+Chopper
+Bobber
+Cafe racer
+Scrambler
+Enduro bike
+Supermoto
+Adventure motorcycle
+Touring motorcycle
+Motorcycle trike
+Can-Am Spyder
+Speedway bike
+Flat track bike
+Pit bike
+Minimoto
+Electric motorcycle
+Harley-Davidson|harley
+Ducati
+Vespa
+Honda Gold Wing|gold wing
+Kawasaki Ninja
+Triumph motorcycle
+Indian motorcycle
+Royal Enfield
+KTM dirt bike
+Schwinn
+Huffy
+Trek bike
+Specialized bike
+Mongoose bike
+Raleigh Chopper
+Razor scooter
+Micro scooter
+Brompton
+Peloton
+Stationary bike|exercise bike
+Spin bike
+Kicksled
+Ice bike
+Sleigh
+Horse-drawn sleigh
+Horse carriage
+Stagecoach
+Covered wagon
+Hay wagon|hayride
+Pony cart
+Roman chariot
+Segway PTV
+Solowheel
+Hoverboard kart
+Hovershoes
+Electric skates
+Roller shoes
+Mountain coaster
+Toboggan run
+Alpine coaster
+Inner tube
+Snow saucer
+Crazy carpet
+Plastic sled
+Wooden sled
+Runner sled
+Snow skates
+Monowheel
+Scooter board
+Shopping cart
+Rollerskis
+Giant bike
+Cannondale
+Santa Cruz bike
+Bianchi
+Pinarello
+Cervelo
+Colnago
+GT bike
+Diamondback bike
+Kona bike
+Haro bike
+Redline BMX
+Surly bike
+Rad Power Bike
+VanMoof
+Schwinn Sting-Ray
+Yamaha motorcycle
+Honda motorcycle
+Suzuki motorcycle
+Kawasaki
+BMW motorcycle
+Aprilia
+MV Agusta
+Moto Guzzi
+Husqvarna motorcycle
+Zero motorcycle
+Buell
+Norton motorcycle
+BSA motorcycle
+Lambretta
+Piaggio
+Arctic Cat
+Polaris snowmobile
+Lynx snowmobile
+Polaris RZR
+Can-Am Maverick
+Honda TRX
+Corvette
+Ford Mustang
+Ferrari
+Lamborghini
+Porsche 911
+Mazda Miata
+Moxi roller skates
+Impala roller skates
+Bauer hockey skates
+Burton snowboard
+Element skateboard
+Santa Cruz skateboard
+Powell Peralta skateboard
+Globe skateboard
+Arbor longboard
+Landyachtz
+Sector 9
+Firefly surfboard
+Wavestorm
+Morey boogie board
+Lime scooter
+Bird scooter
+Citi Bike
+Bike share bike
+Rental bike
+Fat tire bike
+Electric dirt bike
+Sur-Ron
+Electric go-kart
+Electric ATV
+Kids ATV
+Youth dirt bike
+Strider bike
+Push bike
+Training bike
+Big wheel trike
+Adult tricycle
+Recumbent trike
+Hand pedal bike
+Penny skateboard|penny board skateboard

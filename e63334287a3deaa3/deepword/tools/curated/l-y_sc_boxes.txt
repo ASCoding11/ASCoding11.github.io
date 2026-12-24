@@ -42,3 +42,302 @@ tofu
 pirate's treasure chest
 Kaaba
 croutons
+
+[add]
+Packing box
+Cigar box
+Tea chest
+Wooden crate
+Milk crate
+Apple crate
+Fruit crate
+Pallet
+Bale of cotton
+Straw bale
+Brick of cheese
+Block of tofu
+Cube steak
+Ice cube tray
+Cube of sugar
+Stock cube
+Jello cube|jelly cube
+Gummy cube
+Caramel cube
+Marshmallow cube
+Mochi cube
+Sheet cake
+Square pizza|Detroit pizza
+Sicilian pizza
+Club sandwich
+Bento
+Rubik's Revenge
+Speed cube
+Mirror cube
+Magic cube
+Puzzle box
+Fidget cube
+Dice block
+D6
+Number cube
+Hypercube|tesseract
+Sugar packet
+Matchbox car box
+Cassette tape case
+CD case
+DVD case
+Jewel case
+Video tape
+VHS tape
+Floppy disk
+Game cartridge
+Nintendo Switch dock
+Mac Mini
+Mac Pro
+Server rack
+Monitor
+CRT television
+Boombox
+Cube speaker
+Bluetooth speaker
+Subwoofer
+Guitar amp
+Wi Fi router
+Apple TV
+Roku box
+Set top box
+Satellite box
+Fax machine
+Scanner
+Paper shredder
+Air purifier
+Humidifier
+Space heater
+Window air conditioner
+Water heater
+Electric panel|breaker box
+Junction box
+Outlet box
+Meter box
+Transformer box
+Utility box
+Postal box
+Drop box
+Library book drop
+Mail truck
+Box truck
+Moving truck
+Delivery truck
+Ice cream truck
+Food truck
+RV
+Camper
+Shipping crate
+Cargo container
+Freight car
+Caboose
+Train locomotive
+Tram
+Double decker bus
+Minivan
+Hummer
+Jeep Wrangler
+Scion xB
+Kia Soul
+Nissan Cube
+Honda Element
+Mercedes G Wagon|G Class
+Land Rover Defender
+Volvo 240
+Tank
+Armored truck
+Ambulance
+Fire truck
+Garbage truck
+Forklift
+Elevator car
+Phone box
+Police box|TARDIS
+Telephone booth
+Photo booth
+Voting booth
+Confession booth
+Kiosk
+Newsstand
+Hot dog stand
+Lemonade stand
+Shack
+Cabin
+Log cabin
+Tiny house
+Shipping container home
+Bunker
+Pillbox
+Blockhouse
+Fort
+Castle keep
+Tower block
+Office building
+Apartment building
+High rise
+Parking garage
+Big box store
+Walmart
+Costco
+Factory
+Data center
+Prison cell
+Jail
+Cell block
+Cubicle
+Office cubicle
+Classroom
+Gym
+Box room
+Bathroom
+Shower
+Sauna
+Hot tub
+Swimming pool
+Kiddie pool
+Planter box
+Raised garden bed
+Compost bin
+Window box
+Flower box
+Seed tray
+Bird feeder
+Bat house
+Nesting box
+Kennel
+Hamster cage
+Vivarium
+Incubator
+Chest freezer
+Cooler box
+Lunch pail
+Tool chest
+Ammo box|ammo can
+Footlocker
+Hope chest
+Cedar chest
+Blanket chest
+Steamer trunk
+Treasure box
+Coffin
+Casket
+Urn box
+Ark of the Covenant
+Tissue cube
+Cereal
+Cracker box
+Cheez It box
+Juice carton
+Wine box|boxed wine
+Chinese takeout container
+Clamshell container
+Ice cream carton
+Butter box
+Sugar box
+Baking soda box
+Detergent box
+Laundry basket
+Hamper
+Storage cube
+Cube organizer|cubby
+Cubby hole
+Kallax shelf
+Bookcase
+Chest of drawers
+Armoire
+Hutch
+Credenza
+Sideboard
+Buffet
+Filing box
+Banker's box
+Archive box
+Pencil case
+Jewelry case
+Watch box
+Glasses case
+Makeup case
+Train case
+Carry on suitcase
+Hard case
+Instrument case
+Amp case
+Road case|flight case
+Pelican case
+Lockbox
+Strongbox
+Money box
+Coin bank
+Donation box
+Suggestion box
+Lost and found box
+Ballot drop box
+Time capsule
+Black box
+Flight recorder
+Battery pack
+Car battery
+Power supply
+Transformer
+Generator box
+Air handler
+HVAC unit
+Rooftop unit
+Ice maker
+Chest
+Box kite
+Cube satellite|CubeSat
+Borg ship
+Tetris piece
+Minecraft dirt block
+Minecraft chest
+Crafting table
+Furnace in Minecraft
+Grass block
+Sand block
+Mystery box
+Loot box
+Lucky block
+Item box
+Brick block
+Pow block
+Crash Bandicoot crate
+Wumpa crate
+Weighted storage cube
+Companion cube plush
+Cardboard robot costume
+Box costume
+Box fort
+Cardboard castle
+Wombat poop
+Cubic zirconia
+Salt cube
+Halite crystal
+Fluorite cube
+Pyrite crystal
+Sugar crystal
+Snow block
+Ice house
+Ice castle
+Alfalfa cube
+Feed block
+Salt lick
+Mineral block
+Building block
+Foam block
+Soft play block
+Baby block
+Stacking blocks
+Cube clock
+Alarm clock
+Digital clock
+Cube lamp
+Light box
+Lightbox sign
+Cuboid
+Rectangular prism
+Cube

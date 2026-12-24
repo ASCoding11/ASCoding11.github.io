@@ -5,8 +5,8 @@
 rebindable controls shared by the keyboard Back Room games (2048, Backrooms 1v1–4v4, Boostball, Slither Snake,
 Escapade, Gridpop, Hail Mary, Kartwheel, Melon Merge, Props vs Hunters, Quarry, Rumble Karts, Shell Crackers,
 Slipstream, Spire, Stackfall, Starhop, Tumble Trials, Turbo Trail, Updraft, Battle Royale, Asteroid Run, Rampline,
-Tidewick, Flickerwood, Geometry Run, Halfsky, Smash Dudes). Plain JavaScript, no dependencies. Each game loads it
-with `<script src="../keybinds.js"></script>`, lists its actions in
+Tidewick, Flickerwood, Geometry Run, Halfsky, Smash Dudes, and the Stormrig preview). Plain JavaScript, no
+dependencies. Each game loads it with `<script src="../keybinds.js"></script>`, lists its actions in
 `Keybinds.create({game, actions: [{id, label, keys: ['KeyW', 'ArrowUp']}]})` (keys are `e.code` names, so they're
 physical keys on any layout; mouse buttons are `Mouse0`/`Mouse1`/`Mouse2` in games that pass `mouse: true`), checks
 input with `KB.is(action, e.code)` and `KB.held(action, keys)` instead of comparing key codes, and opens the panel

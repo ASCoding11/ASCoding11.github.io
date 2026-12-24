@@ -45,3 +45,406 @@ Big3
 EuroLeague
 NAIA
 All-American Girls Professional Baseball League
+
+
+[add]
+IPC|international paralympic committee
+World Rugby
+ICC|international cricket council
+FIVB
+FIH|international hockey federation
+ITF|international tennis federation
+BWF|badminton world federation
+ITTF
+FIG|international gymnastics federation
+UCI
+FIA
+FIM
+IBU|international biathlon union
+FIS
+ISU|international skating union
+IIHF
+World Archery
+ISSF
+FEI
+United World Wrestling
+IJF|international judo federation
+World Taekwondo
+World Boxing
+WBC|world boxing council
+WBA|world boxing association
+IBF|international boxing federation
+WBO|world boxing organization
+World Sailing
+World Rowing
+ICF|international canoe federation
+World Triathlon
+World Skate
+IFSC
+WADA
+Court of Arbitration for Sport
+NJCAA
+NFHS
+USOPC|united states olympic and paralympic committee
+USA Basketball
+USA Hockey
+USA Track and Field|usatf
+US Soccer|us soccer federation
+USA Football
+USA Rugby
+USA Volleyball
+USA Wrestling
+USA Fencing
+USA Lacrosse
+Hockey Canada
+Canada Soccer
+The FA|football association
+Rugby Football Union
+England and Wales Cricket Board|ecb
+BCCI
+Cricket Australia
+Pakistan Cricket Board
+New Zealand Cricket
+Cricket South Africa
+Tennis Australia
+USGA
+The R&A|r and a
+PGA of America
+Korn Ferry Tour
+PGA Tour Champions
+Epson Tour
+Asian Tour
+Japan Golf Tour
+Sunshine Tour
+Ladies European Tour
+Big West
+Horizon League
+Summit League
+America East
+ASUN|atlantic sun
+Southland Conference
+Southern Conference|socon
+CAA|coastal athletic association|colonial athletic association
+MAAC
+Northeast Conference
+Big South
+WAC|western athletic conference
+Pioneer Football League
+Missouri Valley Football Conference
+United Athletic Conference
+CCHA
+NCHC
+Hockey East
+ECAC Hockey
+Atlantic Hockey
+GLIAC
+GLVC
+Lone Star Conference
+MIAA
+Northeast-10|ne10
+PSAC
+Gulf South Conference
+CIAA
+SIAC
+Peach Belt Conference
+NESCAC
+University Athletic Association
+Centennial Conference
+Liberty League
+CCIW
+MIAC
+WIAC
+Ohio Athletic Conference
+Mid-South Conference
+Heart of America Conference
+Frontier Conference
+KCAC
+GPAC
+Sooner Athletic Conference
+Southwest Conference
+Big Eight
+Metro Conference
+Skyline Conference
+Border Conference
+Pacific Coast Conference
+Big Six
+Big Seven
+AL East
+AL Central
+AL West
+NL East
+NL Central
+NL West
+WNBL
+NBL1
+Basketball Africa League|bal
+B.League|b league
+KBL
+Lega Basket Serie A
+Turkish Basketball Super League
+EuroCup
+FIBA Europe Cup
+Overtime Elite
+The Basketball Tournament|tbt
+SPHL
+FPHL
+NAHL
+BCHL
+AJHL
+SJHL
+MJHL
+OJHL
+CCHL
+Premier Hockey Federation|phf
+NWHL
+CWHL
+Minor League Baseball|milb
+Triple-A
+Double-A
+High-A
+Single-A
+Arizona Complex League
+Florida Complex League
+Dominican Summer League
+Appalachian League
+MLB Draft League
+Pioneer League
+Atlantic League
+American Association
+Frontier League
+Northern League
+Northwoods League
+Prospect League
+Coastal Plain League
+Alaska Baseball League
+Banana Ball Championship League
+Eastern Colored League
+Federal League
+Players' League|players league
+Union Association
+Mexican League|liga mexicana de beisbol
+Mexican Pacific League
+Venezuelan Professional Baseball League
+LIDOM|dominican professional baseball league
+Puerto Rico Baseball League
+Cuban National Series
+Caribbean Series
+CPBL
+Australian Baseball League
+Athletes Unlimited Softball League|ausl
+Women's Professional Fastpitch|womens professional fastpitch
+National Pro Fastpitch
+USL League One
+USL League Two
+USL W League
+USL Super League
+NISA
+NPSL
+UPSL
+MLS Next Pro
+MLS Next
+ECNL
+Girls Academy
+Major Arena Soccer League
+MISL|major indoor soccer league
+OFC|oceania football confederation
+Asian Football Confederation
+Rugby Football League
+Championship rugby league|rfl championship
+Pro D2
+Japan Rugby League One
+Currie Cup
+Bunnings NPC|mitre 10 cup
+SVNS|world rugby sevens series
+The Rugby Championship
+Caribbean Premier League
+SA20
+ILT20
+Major League Cricket
+Lanka Premier League
+T20 Blast
+Sheffield Shield
+Ranji Trophy
+AFLW
+SANFL
+WAFL
+GAA|gaelic athletic association
+Camogie Association
+Ladies Gaelic Football Association
+Camanachd Association
+Suncorp Super Netball|super netball
+Netball Super League
+ANZ Premiership
+World Netball
+EHF
+IHF
+Volleyball Nations League
+SuperLega
+Major League Volleyball
+Major League Lacrosse
+World Lacrosse
+NASCAR Cup Series
+Xfinity Series
+NASCAR Truck Series
+ARCA
+IMSA
+WEC|world endurance championship
+DTM
+Super GT
+Supercars
+BTCC
+Formula 2
+Formula 3
+F1 Academy
+Indy NXT
+SRX
+Extreme E
+World Superbike
+MotoAmerica
+Pro Motocross
+World of Outlaws
+USAC
+High Limit Racing
+Formula Drift
+Bellator
+ONE Championship
+Cage Warriors
+Invicta FC
+LFA|legacy fighting alliance
+BKFC|bare knuckle fighting championship
+Strikeforce
+Pride FC
+World Extreme Cagefighting
+Glory kickboxing|glory
+K-1|k1
+Premier Boxing Champions
+Top Rank
+Golden Boy Promotions
+Matchroom Boxing
+CMLL
+WCW
+ECW
+WWF
+Stardom
+NXT
+MLW|major league wrestling
+GCW|game changer wrestling
+Dragon Gate
+Pro Wrestling NOAH
+All Japan Pro Wrestling
+DDT Pro-Wrestling
+PWG|pro wrestling guerrilla
+Progress Wrestling
+Revolution Pro Wrestling
+wXw
+CHIKARA
+LCK
+League of Legends Pro League
+Valorant Champions Tour|vct
+ESL Pro League
+BLAST Premier
+PGL
+Rocket League Championship Series|rlcs
+Overwatch Champions Series
+Halo Championship Series
+Fortnite Champion Series
+Esports World Cup
+PPA Tour
+APP Tour
+Premier Padel
+World Padel Tour
+World Table Tennis
+Major League Table Tennis
+PWBA
+World Snooker Tour
+PDC|professional darts corporation
+BDO|british darts organisation
+WDF|world darts federation
+PRCA|professional rodeo cowboys association
+WPRA
+NHSRA
+UCI WorldTour
+Diamond League
+Grand Slam Track
+World Marathon Majors
+International Swimming League
+World TeamTennis
+UTS|ultimate tennis showdown
+Bassmaster
+Major League Fishing
+FLW
+World Curling
+Grand Slam of Curling
+Japan Sumo Association
+FIDE
+Commonwealth Games Federation
+Panam Sports
+Olympic Council of Asia
+European Olympic Committees
+Deaflympics
+Invictus Games
+USCAA
+NCCAA
+U Sports
+CCAA
+BUCS
+USSSA
+Dixie Youth Baseball
+Cal Ripken Baseball
+Perfect Game
+University Interscholastic League|uil
+California Interscholastic Federation|cif
+Florida High School Athletic Association|fhsaa
+Georgia High School Association|ghsa
+American Basketball League
+All-America Football Conference|aafc
+World Football League|wfl
+Alliance of American Football|aaf
+World League of American Football
+NFL Europe
+Continental Football League
+Indoor Football League|ifl
+Champions Indoor Football
+Women's Football Alliance|womens football alliance
+Pacific Coast Hockey Association
+International Hockey League
+Central Hockey League
+United Hockey League
+Colonial Hockey League
+American Soccer League
+WUSA|womens united soccer association
+Women's Basketball League|womens basketball league
+Continental Basketball Association
+Global Champions Tour
+Breeders' Cup|breeders cup
+Jockey Club
+NYRA
+Hambletonian Society
+US Figure Skating|usfs
+Skate Canada
+US Ski and Snowboard
+USA Cycling
+USA Triathlon
+USA Boxing
+USA Weightlifting
+USA Judo
+USA Climbing
+USA Rowing
+USA Softball
+USA Baseball
+USA Pickleball
+USA Ultimate
+USA Water Polo
+USA Archery
+US Sailing
+US Equestrian
+USA Curling
+USA Badminton
+USA Table Tennis
+USA Team Handball
+USA Field Hockey
+USA Diving
+US Squash
+USA Racquetball
+Women's Sports Foundation
+Southwest Division

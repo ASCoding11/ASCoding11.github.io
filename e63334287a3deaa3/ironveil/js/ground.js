@@ -144,25 +144,34 @@
       m.onBeforeCompile = (sh, r) => { ob(sh, r); const f = sh.fragmentShader;
         if (f.indexOf(a) > 0 && f.indexOf(e) > f.indexOf(a)) sh.fragmentShader = f.replace(a, 'vec3 gS0 = reflectedLight.directSpecular;\n' + a).replace(e, 'reflectedLight.directSpecular = gS0 + (reflectedLight.directSpecular - gS0) * gSpec;\n' + e); }; }
     const geo = new THREE.PlaneGeometry(700, 700, 1, 1); geo.rotateX(-Math.PI / 2);
-    const mesh = G.mesh = new THREE.Mesh(geo, m); mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; R.scene.add(mesh);
+    const mesh = G.mesh = new THREE.Mesh(geo, m); mesh.receiveShadow = true; mesh.matrixAutoUpdate = false; mesh.renderOrder = 0.5; R.scene.add(mesh);      // (after the walls and before the sky: what stands on it hides much of it)
     if (planar) {
       const vcam = G.vcam = new THREE.PerspectiveCamera(); G.rt = null;
       const bias = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1);
       const pos = new THREE.Vector3(), look = new THREE.Vector3(), up = new THREE.Vector3(), q = new THREE.Quaternion();
+      const pos0 = new THREE.Vector3(1e6, 0, 0), q0 = new THREE.Quaternion();
+      /* The mirror is a second drawing of the whole scene, so (December 2026) it is drawn every second frame, on the one that
+         doesn't redraw the shadows, unless the view has jumped; the ground looks it up with the matrix it was drawn with, so
+         it stays in place between. It is a little wider than the screen, so a turn doesn't run off its edge; and it leaves
+         out what can't be told there: the grass, the fine figures and the walls' small wear (uLite, tex.js). */
+      G.mirrored = 0;
       R.hooks.push((r) => {
+        if (!R.Q.planar) return;      // (turned off for a computer that can't keep up: render.js, R.watch)
+        R.camera.updateMatrixWorld(); R.camera.getWorldPosition(pos); R.camera.getWorldQuaternion(q);
+        if (G.rt && R.frame % 2 === 0 && pos.distanceToSquared(pos0) < 1 && Math.abs(q.dot(q0)) > 0.985) return;      // (1 m, or 20 degrees)
+        pos0.copy(pos); q0.copy(q); G.mirrored++;
         const w = Math.max(2, Math.floor(R.w * R.Q.planar)), h = Math.max(2, Math.floor(R.h * R.Q.planar));
         if (!G.rt || G.rt.width !== w || G.rt.height !== h) { if (G.rt) G.rt.dispose();
           G.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter }); U.tRefl.value = G.rt.texture; }
-        const cam = R.camera; cam.updateMatrixWorld();
-        cam.getWorldPosition(pos); cam.getWorldQuaternion(q);
+        const cam = R.camera, lite = MO.shared.uLite, was = lite.value;
         look.set(0, 0, -1).applyQuaternion(q); up.set(0, 1, 0).applyQuaternion(q);
         look.add(pos); look.y = -look.y; pos.y = -pos.y; up.y = -up.y;
         vcam.position.copy(pos); vcam.up.set(up.x, up.y, up.z); vcam.lookAt(look);
-        vcam.fov = cam.fov; vcam.aspect = cam.aspect; vcam.near = cam.near; vcam.far = 260; vcam.updateProjectionMatrix(); vcam.updateMatrixWorld();
+        vcam.fov = Math.atan(Math.tan(cam.fov * Math.PI / 360) * 1.08) * 360 / Math.PI; vcam.aspect = cam.aspect; vcam.near = cam.near; vcam.far = 260; vcam.updateProjectionMatrix(); vcam.updateMatrixWorld();
         U.uReflM.value.copy(bias).multiply(vcam.projectionMatrix).multiply(vcam.matrixWorldInverse);
-        mesh.visible = false; MO.emit('reflect', true);
+        mesh.visible = false; lite.value = 1; MO.emit('reflect', true);
         r.setRenderTarget(G.rt); r.clear(true, true, false); r.render(R.scene, vcam);
-        mesh.visible = true; MO.emit('reflect', false);
+        mesh.visible = true; lite.value = was; MO.emit('reflect', false);
       });
     }
   };

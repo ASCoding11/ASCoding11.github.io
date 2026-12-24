@@ -44,3 +44,688 @@ Montserrat
 Altamira
 Capela dos Ossos
 Livraria Lello
+
+[add]
+Alfama
+Bairro Alto
+Chiado
+Baixa
+Belem
+Mouraria
+LX Factory
+Elevador de Santa Justa|santa justa lift
+Elevador da Bica
+Elevador da Gloria
+Miradouro da Senhora do Monte
+Miradouro de Santa Luzia
+Miradouro de Sao Pedro de Alcantara
+Lisbon Cathedral|se de lisboa
+Carmo Convent|convento do carmo
+Gulbenkian Museum|calouste gulbenkian museum
+MAAT
+National Tile Museum|museu nacional do azulejo
+Museu Nacional de Arte Antiga
+National Coach Museum|museu dos coches
+Padrao dos Descobrimentos|monument to the discoveries
+Pasteis de Belem
+Time Out Market
+Feira da Ladra
+Avenida da Liberdade
+Parque das Nacoes
+Vasco da Gama Tower
+Campo Pequeno
+Estadio Jose Alvalade
+Estadio do Dragao
+Estadio Nacional
+Panteao Nacional|national pantheon
+Sao Vicente de Fora
+Ajuda Palace|palacio da ajuda
+Estrela Basilica|basilica da estrela
+Jardim da Estrela
+Aguas Livres Aqueduct
+Eduardo VII Park
+Monsanto Forest Park
+Arco da Rua Augusta|rua augusta arch
+Rua Augusta
+Rua Cor de Rosa|pink street
+Cais do Sodre
+Ribeira das Naus
+Fado Museum
+Sintra National Palace|palacio nacional de sintra
+Moorish Castle|castelo dos mouros
+Monserrate Palace
+Convento dos Capuchos
+Queluz National Palace|palacio de queluz
+Mafra National Palace|mafra palace
+Ericeira
+Estoril
+Casino Estoril
+Boca do Inferno
+Guincho Beach
+Costa da Caparica
+Arrabida
+Sesimbra
+Setubal
+Troia
+Comporta
+Obidos
+Peniche
+Berlengas
+Alcobaca Monastery
+Tomar
+Leiria Castle
+Aveiro
+Costa Nova
+Coimbra
+Biblioteca Joanina
+Conimbriga
+Bussaco Palace|bussaco forest
+Serra da Estrela
+Torre Serra da Estrela
+Piodao
+Monsanto Portugal
+Marvao
+Castelo de Vide
+Elvas
+Evora Roman Temple|templo romano de evora
+Evora Cathedral
+Monsaraz
+Almendres Cromlech
+Alqueva
+Mertola
+Beja
+Vila Vicosa
+Ribeira Porto|ribeira
+Porto Cathedral|se do porto
+Sao Bento Station
+Palacio da Bolsa
+Casa da Musica
+Serralves
+Torre dos Clerigos
+Majestic Cafe
+Mercado do Bolhao
+Igreja do Carmo
+Capela das Almas
+Foz do Douro
+Vila Nova de Gaia
+Port wine cellars|port cellars
+Taylor's port cellar
+Sandeman
+Matosinhos
+Braga
+Bom Jesus
+Guimaraes
+Guimaraes Castle
+Palace of the Dukes of Braganza
+Viana do Castelo
+Santa Luzia Sanctuary
+Ponte de Lima
+Peneda-Geres National Park|geres
+Braganca
+Chaves
+Amarante
+Pinhao
+Regua
+Mateus Palace
+Lamego
+Nossa Senhora dos Remedios
+Douro river
+Tagus river|tejo
+Lagos
+Ponta da Piedade
+Sagres
+Cabo de Sao Vicente
+Albufeira
+Vilamoura
+Portimao
+Praia da Rocha
+Praia da Marinha
+Carvoeiro
+Faro
+Faro Old Town
+Tavira
+Olhao
+Ria Formosa
+Silves
+Silves Castle
+Monchique
+Aljezur
+Arrifana
+Alvor
+Odeceixe
+Benagil
+Funchal
+Monte Palace
+Cabo Girao
+Pico do Arieiro
+Pico Ruivo
+Porto Moniz
+Levadas of Madeira|levada walks
+Madeira Botanical Garden
+Porto Santo
+Sao Miguel
+Sete Cidades
+Furnas
+Lagoa do Fogo
+Ponta Delgada
+Pico Island
+Mount Pico
+Faial
+Terceira
+Angra do Heroismo
+Flores
+Sao Jorge
+Santa Maria Azores
+Corvo
+Graciosa Azores
+Almourol Castle
+Batalha
+Fatima Sanctuary
+Nazare waves|praia do norte
+Sao Martinho do Porto
+Buddha Eden
+Cristo Rei
+Belem Palace
+Jeronimos
+Torre de Belem
+Oceanario
+Sao Jorge Castle
+Alhambra Palace|alhambra granada
+Albaicin
+Sacromonte
+Mirador de San Nicolas
+Granada Cathedral
+Sierra Nevada ski resort
+Alpujarras
+Nerja
+Nerja Caves
+Frigiliana
+Caminito del Rey
+Torcal de Antequera
+Setenil de las Bodegas
+Arcos de la Frontera
+Zahara de la Sierra
+Grazalema
+Pueblos blancos|white villages
+Jerez
+Tarifa
+Bolonia
+Vejer de la Frontera
+Conil
+Zahara de los Atunes
+Sanlucar de Barrameda
+Cordoba
+Mezquita of Cordoba|cordoba mosque
+Calleja de las Flores
+Medina Azahara
+Ubeda
+Baeza
+Cazorla
+Jaen
+Almeria
+Cabo de Gata
+Mojacar
+Alcazaba of Almeria
+Huelva
+Rio Tinto
+Palos de la Frontera
+Muelle de las Carabelas
+Doñana
+Triana
+Barrio Santa Cruz
+Torre del Oro
+Plaza de Toros de la Maestranza|maestranza
+Archivo de Indias
+Casa de Pilatos Seville
+Hospital de la Caridad
+Real Maestranza
+Feria de Abril|seville april fair
+Semana Santa
+La Tomatina
+Running of the bulls|san fermin
+Las Fallas
+Pamplona
+Bunol
+Malaga Cathedral
+Picasso Museum Malaga
+Centre Pompidou Malaga
+Malagueta beach
+Puerto Banus
+Estepona
+Mijas
+Fuengirola
+Torremolinos
+Benalmadena
+Ceuta
+Melilla
+Murcia
+Cartagena
+Mar Menor
+Alicante
+Benidorm
+Altea
+Calpe
+Penon de Ifach
+Javea
+Denia
+Guadalest
+Elche
+Palmeral of Elche
+Orihuela
+Valencia Cathedral
+La Lonja de la Seda|silk exchange
+Mercado Central Valencia|central market valencia
+Torres de Serranos
+Turia Gardens
+Albufera
+El Palmar
+Malvarrosa beach
+Castellon
+Peniscola
+Morella
+Tarragona
+Salou
+Cambrils
+Reus
+Sitges
+Girona
+Girona Cathedral
+Figueres
+Cadaques
+Tossa de Mar
+Lloret de Mar
+Begur
+Calella de Palafrugell
+Besalu
+Empuries
+Costa Dorada
+Vall de Nuria
+Montserrat Monastery
+Poblet Monastery
+Sant Pau Recinte Modernista|hospital de sant pau
+Palau de la Musica Catalana
+Barceloneta
+Born
+El Raval
+Gracia
+Eixample
+Passeig de Gracia
+Placa Reial
+Arc de Triomf Barcelona
+Parc de la Ciutadella
+Magic Fountain of Montjuic
+Poble Espanyol
+MNAC
+Joan Miro Foundation|fundacio joan miro
+Barcelona Cathedral
+Santa Maria del Mar
+Casa Amatller
+Casa de les Punxes
+Bunkers del Carmel
+Laberint d'Horta
+Sagrada Familia Nativity Facade
+Port Vell
+Barcelona Aquarium
+Camp Nou Experience
+Spotify Camp Nou
+Estadi Olimpic Lluis Companys
+Palau Sant Jordi
+Tibidabo Amusement Park
+Collserola
+Colonia Guell
+Val d'Aran
+Baqueira-Beret
+Formigal
+Jaca
+Huesca
+Zaragoza
+Basilica del Pilar|el pilar
+Aljaferia Palace
+Teruel
+Albarracin
+Calatayud
+Monasterio de Piedra
+Tudela
+Olite
+Bardenas Reales
+Irati Forest
+Logrono
+La Rioja
+Haro
+Rioja wine region
+Vitoria-Gasteiz
+Bilbao Guggenheim
+Casco Viejo Bilbao
+Vizcaya Bridge|puente de vizcaya
+San Juan de Gaztelugatxe
+La Concha
+La Concha beach
+Monte Igueldo
+Zarautz
+Getaria
+Hondarribia
+Mundaka
+Bermeo
+Elantxobe
+Gernika|guernica
+Santander
+Palacio de la Magdalena
+Santillana del Mar
+Altamira Cave
+Comillas
+El Capricho de Gaudi
+Potes
+Fuente De
+Cabarceno
+Covadonga
+Lakes of Covadonga
+Cangas de Onis
+Oviedo
+Gijon
+Llanes
+Cudillero
+Ribadesella
+Bufones de Pria
+Playa de Torimbia
+Lugo
+Lugo walls
+Santiago de Compostela Cathedral
+Obradoiro Square
+A Coruna
+Ferrol
+Cape Finisterre|finisterre
+Costa da Morte
+Rias Baixas
+Vigo
+Pontevedra
+Combarro
+Ribeira Sacra
+O Cebreiro
+Leon
+Astorga
+Ponferrada
+Las Medulas Roman mines
+Burgos
+Atapuerca
+Covarrubias
+Valladolid
+Salamanca
+Plaza Mayor Salamanca
+University of Salamanca
+Casa de las Conchas Salamanca
+Zamora
+Avila
+Walls of Avila
+Segovia
+Segovia Aqueduct
+Pedraza
+Sepulveda
+Soria
+Medinaceli
+Cuenca
+Hanging Houses|casas colgadas
+Ciudad Encantada
+Toledo Cathedral
+Alcazar of Toledo
+Synagogue of El Transito
+Santa Maria la Blanca
+Consuegra windmills|windmills of la mancha
+Campo de Criptana
+Almagro
+Ciudad Real
+Albacete
+Guadalajara
+Siguenza
+Alcala de Henares
+Aranjuez
+Chinchon
+El Escorial Monastery
+Valley of the Fallen|valle de cuelgamuros
+Manzanares el Real
+Gran Via
+Puerta de Alcala
+Cibeles Fountain
+Palacio de Cristal
+Retiro Lake
+Almudena Cathedral
+Mercado de San Miguel
+El Rastro
+Lavapies
+Malasana
+Chueca
+La Latina
+Salamanca district
+Paseo del Prado
+Paseo de la Castellana
+Plaza de Oriente
+Royal Theatre|teatro real madrid
+Sabatini Gardens
+Casa de Campo
+Madrid Rio
+Templo de Debod
+Cuatro Torres|four towers
+Wanda Metropolitano|metropolitano stadium|civitas metropolitano
+Las Ventas
+Bernabeu Tour
+Atocha Station
+Chamberi ghost station
+Caixaforum Madrid
+Museo Sorolla
+Thyssen Museum
+Naval Museum
+Museo del Romanticismo
+Faunia
+Warner Bros Park Madrid|parque warner
+Merida
+Roman Theatre of Merida
+Caceres
+Caceres old town
+Trujillo
+Plasencia
+Guadalupe Monastery
+Jerte Valley
+Monfrague
+Badajoz
+Zafra
+Palma de Mallorca|palma
+Palma Cathedral|la seu
+Valldemossa
+Deia
+Soller
+Soller train
+Cap de Formentor
+Sa Calobra
+Torrent de Pareis
+Cala Mondrago
+Caves of Drach
+Caves of Arta
+Pollensa
+Alcudia
+Magaluf
+Ciutadella
+Mahon
+Cala Macarella
+Cala Turqueta
+Formentera
+Ses Illetes
+Dalt Vila
+Ibiza Town
+San Antonio Ibiza|sant antoni
+Cala Comte
+Es Vedra Ibiza
+La Palma
+La Gomera
+El Hierro
+Lanzarote Timanfaya
+Jameos del Agua
+Cueva de los Verdes
+Mirador del Rio
+Cesar Manrique Foundation
+Los Gigantes
+Masca
+Siam Park
+Teide National Park
+Puerto de la Cruz
+La Laguna
+Santa Cruz de Tenerife
+Las Palmas
+Playa de las Canteras
+Maspalomas
+Roque Bentayga
+Corralejo
+Corralejo dunes
+Lobos Island
+Cofete beach
+Sotavento beach
+Benagil Sea Cave
+Algar Seco
+Cabo Espichel
+Serra da Arrabida
+Madeira Island
+Sao Lourenco Point|ponta de sao lourenco
+Santana houses
+Paul da Serra
+Fanal Forest
+Seixal Madeira
+Lagoa das Sete Cidades
+Gorreana Tea Plantation
+Terra Nostra Park
+Capelinhos Volcano
+Algar do Carvao
+Douro wine region
+Vinho Verde region
+Alentejo
+Minho
+Tras-os-Montes
+Beira
+Ribatejo
+Estremadura
+Costa Vicentina
+Rota Vicentina
+Fisherman's Trail
+Seven Hanging Valleys Trail
+Passadicos do Paiva|paiva walkways
+516 Arouca bridge|arouca bridge
+Schist villages
+Sortelha
+Belmonte
+Castelo Rodrigo
+Almeida
+Linhares da Beira
+Idanha-a-Velha
+Penedono
+Trancoso
+Viseu
+Ourem
+Torres Vedras
+Ponte de Lima bridge
+Ponte 25 de Abril
+Barcelos
+Valenca
+Caminha
+Monchique Mountains
+Foia
+Lagos Old Town
+Meia Praia
+Praia do Camilo
+Praia Dona Ana
+Praia da Falesia
+Praia do Amado
+Praia da Ursa
+Ilha Deserta
+Ilha de Tavira
+Cacela Velha
+Castro Marim
+Alcoutim
+Vila Real de Santo Antonio
+Andalusia
+Catalonia
+Basque Country
+Galicia
+Asturias
+Cantabria
+Navarre
+Aragon
+Castile and Leon
+Castilla-La Mancha
+Extremadura
+Costa Blanca
+Costa Calida
+Costa de la Luz
+Costa Verde
+Costa Tropical
+Costa Daurada
+Costa del Azahar
+Rias Altas
+Sierra de Grazalema
+Sierra de Cazorla
+Las Hurdes
+Monegros
+Ebro Delta
+Ebro
+Guadalquivir
+Tagus
+Duero
+Minho river
+Guadiana
+Lake Sanabria
+Somiedo
+Aiguestortes National Park
+Cabaneros
+Ordesa
+Picos de Europa National Park
+Teide cable car
+Mulhacen peak
+Aneto peak
+Pico Veleta
+Sierra de Guadarrama National Park
+Tablas de Daimiel
+Lagunas de Ruidera
+Montanejos
+Xativa
+Xativa Castle
+Sagunto
+Sagunto Castle
+Requena
+Bocairent
+Cuevas del Almanzora
+Guadix
+Guadix cave houses
+Granada Albaicin
+Alcala la Real
+Priego de Cordoba
+Montilla
+Osuna
+Carmona
+Ecija
+Italica ruins
+Mina de Rio Tinto
+Aracena
+Gruta de las Maravillas
+Matalascanas
+El Rocio
+Mazagon
+Cadiz Cathedral
+La Caleta
+Bolonia beach
+Baelo Claudia ruins
+Trafalgar
+Cape Trafalgar
+Algeciras
+Castellar de la Frontera
+Ronda bridge|puente nuevo
+Ronda bullring
+Acinipo
+Antequera
+El Chorro
+Archidona
+Montefrio
+Loja
+Almunecar
+Salobrena
+Motril
+La Herradura
+Lanjaron
+Pampaneira
+Capileira
+Trevelez

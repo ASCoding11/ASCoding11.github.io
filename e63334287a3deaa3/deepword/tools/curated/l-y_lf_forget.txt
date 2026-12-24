@@ -51,3 +51,996 @@ Password
 Change the clocks
 Permission slip
 Thank-you note
+
+[add]
+ID|identification|id card|drivers license|driver's license
+Boarding pass
+Plane tickets
+Concert tickets
+Movie tickets
+Library card
+Library book
+Library books due
+Gym bag
+Gym membership card
+Membership card
+Loyalty card
+Debit card
+Cash
+Change
+Coins
+Quarters for parking
+Parking ticket
+Parking meter
+Feed the meter
+Pay for parking
+Parking pass
+Car keys
+House keys
+Spare key
+Office key
+Key card
+Badge
+Work badge
+Lanyard
+Lunch money
+Lunchbox|lunch bag
+Thermos
+Water
+Reusable water bottle
+Coffee mug
+Travel mug
+Sunglasses
+Reading glasses
+Glasses case
+Contact lens case
+Hearing aids
+Dentures
+Medication
+Pills
+Inhaler
+EpiPen|epi pen
+Insulin
+Allergy medicine
+Pain reliever
+Ibuprofen
+Aspirin
+Vitamins
+Birth control
+Band-aids|band aid|bandages
+First aid kit
+Hand sanitizer
+Face mask
+Tissues
+Lip balm|chapstick|chap stick
+Lotion
+Hand cream
+Comb
+Hair tie
+Bobby pins
+Makeup
+Makeup bag
+Mascara
+Toothbrush
+Floss
+Mouthwash
+Shaving cream
+Conditioner
+Body wash
+Face wash
+Moisturizer
+Pajama pants
+Slippers
+Bathrobe
+Sweater
+Hoodie
+Coat
+Raincoat
+Gloves
+Scarf
+Mittens
+Boots
+Rain boots
+Belt
+Tie
+Watch
+Jewelry
+Earrings
+Wedding ring
+Ring
+Phone charger
+Charging cable
+Power bank
+Laptop charger
+Adapter
+Travel adapter
+Plug adapter
+Earbuds
+AirPods
+Headphone case
+Tablet
+iPad
+Kindle
+E-reader
+Homework folder
+Lunch card
+Pencil case
+Highlighter
+Markers
+Crayons
+Glue stick
+Scissors
+Ruler
+Protractor
+Graph paper
+Paper
+Loose leaf paper
+Index cards
+Flash cards
+Planner
+Agenda
+Textbook
+Workbook
+Library book due date
+Reading log
+Field trip form
+Report card
+Signed report card
+Lunch order
+Spelling words
+Study guide
+Essay
+Book report
+Science project
+Assignment
+Due date
+Deadline
+Quiz
+Exam
+Final exam
+Class
+Class schedule
+Locker combination
+Combination
+Pin number|pin|PIN code
+Passcode
+Wi-Fi password|wifi password
+Username
+Login
+Email password
+Security question
+Account number
+Social security number
+Address
+Zip code
+People's names|peoples names
+Faces
+Wedding anniversary
+Mother's Day card|mothers day card
+Father's Day|fathers day
+Father's Day card
+Birthday card
+Christmas card
+Holiday cards
+Thank-you card|thank you card
+Valentine
+Valentine's Day card
+Gift receipt
+Receipt
+Wrapping paper
+Tape
+Bag
+Shopping bags
+Shopping list
+List
+To-do list|todo list
+Recipe
+Ingredients
+Butter
+Bread
+Sugar
+Salt
+Flour
+Baking powder
+Baking soda
+Vanilla
+Yeast
+Cheese
+Lettuce
+Tomatoes
+Onions
+Garlic
+Lemons
+Bananas
+Toilet paper
+Paper towels
+Dish soap
+Laundry detergent
+Dryer sheets
+Trash bags
+Light bulbs
+Cat food
+Dog food
+Pet food
+Treats
+Dog treats
+Water bowl
+Dog leash
+Collar
+Litter
+Kitty litter
+Bird seed
+Fish food
+Feed the cat
+Feed the pets
+Feed the bird
+Feed the baby
+Burp the baby
+Change the diaper
+Baby formula|formula
+Pacifier|binky|dummy
+Stroller
+Car seat
+Diaper bag
+Sippy cup
+Bib
+Burp cloth
+Teddy bear
+Stuffed animal
+Favorite toy
+Blankie
+Nightlight
+Bedtime story
+Kiss goodnight
+Hug
+Say thank you
+Say hello
+Say goodnight
+Say excuse me
+Introduce someone
+Smile
+Wave back
+Thank the host
+Thank someone
+Send a thank-you note
+Write back
+Reply to email
+Return a call
+Call back their friend
+Call grandma
+Call grandparents
+Call their dad
+Visit grandma
+Check on a friend
+Text when they get home
+Let someone know
+Tell someone
+Message back
+Check email
+Check voicemail
+Check the weather
+Check the calendar
+Check the oil
+Check tire pressure
+Check the smoke detector
+Change smoke detector batteries
+Change the furnace filter
+Change the air filter
+Change the water filter
+Change the sheets
+Change the toothbrush
+Change the battery
+Charge the car
+Plug in the car
+Lock the car
+Close the car windows
+Roll up the windows
+Turn off the headlights
+Headlights on
+Turn off the stove
+Turn off the burner
+Turn off the grill
+Turn off the hair straightener|turn off the straightener
+Turn off the curling iron
+Unplug the curling iron
+Unplug the straightener
+Blow out the candles
+Blow out a candle
+Turn off the heater
+Turn off the space heater
+Turn off the air conditioning|turn off the ac
+Turn off the fan
+Turn off the computer
+Shut down the computer
+Log out
+Sign out
+Mute
+Silence their phone
+Turn off their phone
+Turn on their phone
+Turn off the alarm
+Turn on the alarm
+Set the house alarm
+Arm the alarm
+Lock the back door
+Lock the window
+Close the windows
+Close the gate
+Shut the gate
+Lock the gate
+Close the curtains
+Close the blinds
+Turn off the hose
+Turn off the sprinklers
+Turn off the bath
+Bath running
+Pull the plug
+Empty the trash
+Recycle
+Take out the recycling
+Bring the bins in
+Bring in the mail
+Get the mail
+Get the newspaper
+Pay the electric bill
+Pay the phone bill
+Pay the credit card
+Pay back a friend
+Pay someone back
+Return money
+Return a library book
+Return a rental
+Return the movie
+Return the shopping cart|return the cart
+Return Tupperware
+Return a dish
+Return something they borrowed
+Give back a pen
+Return the remote
+Put the remote back
+Put the cap back on
+Put the lid back on
+Close the toothpaste
+Screw the cap on
+Put things back
+Put the scissors back
+Put away groceries
+Put away the dishes
+Put away toys
+Put shoes away
+Clean up
+Clean up after themselves
+Wipe the counter
+Wipe the table
+Wipe their feet
+Take off their shoes
+Hang up their coat
+Hang up the towel
+Hang up clothes
+Fold laundry
+Put clothes in the dryer
+Move laundry to the dryer
+Start the dishwasher
+Run the dishwasher
+Load the dishwasher
+Soak the pan
+Wash the pan
+Defrost the meat
+Take meat out of the freezer
+Take out the chicken
+Soak the beans
+Marinate
+Set a timer
+Turn on the timer
+Stir the pot
+Food on the stove
+Pizza in the oven
+Bread in the toaster
+Popcorn in the microwave
+Leftovers
+Leftovers in the fridge
+Lunch in the fridge
+Lunch on the counter
+Bag on the bus
+Backpack on the bus
+Umbrella on the train
+Jacket at school
+Coat at a party
+Phone in a taxi
+Phone in the car
+Keys in the car
+Lock themselves out
+Keys in the ignition
+Kid at school
+Child in the car
+Pick up dry cleaning
+Pick up a prescription
+Pick up groceries
+Pick up the dog
+Pick up the mail
+Pick up their friend
+Drop off a package
+Mail a package
+Stamp
+Envelope
+Sign the card
+Sign a check
+Sign their name
+Date the check
+Fill out the form
+Turn in a form
+Turn in the permission slip
+Submit an assignment
+Hand in work
+Show their work
+Check their answers
+Proofread
+Spell check
+Cite sources
+Name on homework
+Bring lunch
+Bring a jacket
+Bring an umbrella
+Bring a gift
+Bring a dish
+Bring a side dish
+Bring dessert
+Bring wine
+Bring drinks
+Bring chairs
+Bring a towel
+Bring sunscreen
+Bring a flashlight
+Bring snacks
+Bring cash
+Bring ID
+Bring a pencil
+Bring their book
+Bring their glasses
+Flashlight
+Lantern
+Lighter
+Firewood
+Marshmallows
+Graham crackers
+Hot dog buns
+Buns
+Charcoal
+Lighter fluid
+Bottle opener
+Corkscrew
+Cups
+Plates
+Paper plates
+Spoons
+Knives
+Utensils
+Serving spoon
+Cooler
+Sleeping bag
+Air mattress
+Air pump
+Tent poles
+Rain fly
+Tarp
+Rope
+Map
+Compass
+GPS
+Trail mix
+Water filter
+Hiking boots
+Bear spray
+Toilet paper for camping
+Beach towel
+Beach umbrella
+Beach chair
+Sand toys
+Bucket and spade
+Flip-flops
+Swim goggles
+Swim cap
+Life jacket
+Fishing license
+Fishing rod
+Bait
+Tackle box
+Golf clubs
+Golf balls
+Tennis racket
+Bat
+Baseball glove
+Helmet
+Shin guards
+Knee pads
+Elbow pads
+Water for practice
+Jersey
+Gym uniform
+Dance shoes
+Ballet shoes
+Leotard
+Tights
+Karate belt
+Swim bag
+Ski pass
+Lift ticket
+Season pass
+Tickets to the game
+Reservation
+Dinner reservation
+Confirmation number
+Booking number
+Itinerary
+Visa
+Travel insurance
+Vaccination card
+Boarding time
+Gate number
+Flight time
+Check in
+Check in online
+Check out
+Hotel key
+Room key
+Room number
+Luggage
+Suitcase
+Carry-on|carry on
+Neck pillow
+Travel pillow
+Toiletries
+Toiletry bag
+Travel-size shampoo
+Pajamas for a sleepover
+Sleepover bag
+Overnight bag
+Change of clothes
+Spare clothes
+Extra socks
+Extra underwear
+Extra batteries
+Extra diapers
+Memory card
+SD card
+Camera battery
+Tripod
+Film
+USB stick|usb drive|flash drive|thumb drive
+Hard drive
+Mouse
+Keyboard
+Laptop bag
+Presentation
+Slides
+Notes
+Speech
+Lines
+Cue cards
+Script
+Music
+Lyrics
+Steps
+Dance moves
+Choreography
+Instrument case
+Reeds
+Rosin
+Guitar picks|guitar pick|pick
+Drumsticks
+Mouthpiece
+Music stand
+Tuner
+Capo
+Metronome
+Practice
+Practice piano
+Practice their instrument
+Do their reading
+Read the chapter
+Finish the book
+Study for a test
+Sleep early
+Eat lunch
+Eat dinner
+Drink enough water
+Take a break
+Blink
+Smile for photos
+Sit up straight
+Apply sunscreen
+Reapply sunscreen
+Wear a helmet
+Wear a seatbelt
+Look both ways
+Signal
+Turn on the headlights
+Turn off the blinker
+Turn off their blinker
+Pay a toll
+Toll
+Renew registration
+Car registration
+Insurance card
+Proof of insurance
+Registration sticker
+Inspection
+Car inspection
+Emissions test
+Renew passport
+Renew a prescription
+Refill a prescription
+Refill
+Dentist appointment
+Doctor's appointment|doctors appointment
+Haircut appointment
+Vet appointment
+Parent-teacher conference|parent teacher conference
+Practice time
+Game time
+Rehearsal
+Recital
+Playdate
+Party
+Birthday party
+Wedding
+Baby shower
+Funeral
+Meeting time
+Zoom meeting
+Conference call
+Deadline at work
+Timesheet
+Clock in
+Clock out
+Lunch break
+Turn in a report
+Expense report
+File taxes
+Tax return
+Bills
+Electric bill
+Water bill
+Rent
+Mortgage
+Car payment
+Loan payment
+Student loans
+Credit card bill
+Insurance payment
+Subscription
+Free trial cancellation
+Gym membership
+Unsubscribe
+Library fines
+Late fees
+Write a will
+Back up photos
+Back up their phone
+Update software
+Update apps
+Restart the computer
+Clear the cache
+Delete old files
+Empty the recycle bin
+Save the document
+Hit save
+Hit send
+Send the email
+Attach a photo
+CC someone
+Spell their name right
+Capitalize
+Punctuation
+Period at the end
+Signature
+Close the tab
+End the call
+Hang up
+Hang up the phone
+Turn off the camera
+Leave a voicemail
+Leave a note
+Write it down
+Take notes
+Make a list
+Pack a bag
+Pack lunch
+Pack snacks
+Pack a toothbrush
+Pack underwear
+Pack socks
+Pack a charger
+Pack a jacket
+Pack medicine
+Pack a swimsuit
+Unpack
+Do laundry
+Iron clothes
+Iron a shirt
+Polish shoes
+Shave
+Comb hair
+Wash behind the ears
+Use deodorant
+Put on deodorant
+Put on sunscreen
+Put on shoes
+Put on socks
+Put on a coat
+Put on pants
+Wear a belt
+Wear underwear
+Button their shirt
+Tuck in their shirt
+Check their teeth
+Spinach in their teeth
+Take tags off
+Price tag
+Take off the price tag
+Remove the sticker
+Take off their name tag
+Take the cookies out
+Turn the oven off
+Close the oven
+Taste the food
+Season the food
+Salt the water
+Grease the pan
+Put water in the kettle
+Fill the kettle
+Plug in the kettle
+Plug in the phone
+Charge the remote
+Charge their watch
+Charge the camera
+Charge the vacuum
+Buy milk
+Buy bread
+Buy eggs
+Buy toilet paper
+Buy a gift
+Buy a card
+Wrap the present
+Hide the presents
+Hide the gift
+Eat the leftovers
+Use a coupon
+Use a gift card
+Gift card
+Store card
+Rewards card
+Punch card
+Voucher
+Coupon code
+Promo code
+Discount code
+Change their password
+Write down the password
+Remember the password
+Phone number of a friend
+Emergency contact
+Contacts list
+Their own phone number
+Their own address
+Kids' schedules|kids schedule
+Soccer practice
+Ballet class
+Piano lesson
+Swim lesson
+Tutor
+Homework due
+Sign the planner
+Sign the reading log
+Lunch account
+Snack day
+Library day
+PE day|gym day
+Pajama day
+Crazy hair day
+Hat day
+Dress-up day|dress up day
+Costume day
+Field trip
+Field day
+Early dismissal
+Late start
+Teacher's name|teachers name
+Classroom number
+Bus number
+Bus stop
+Ride home
+Carpool
+After-school pickup|after school pickup
+Bring in the cans
+Recycle bin
+Compost
+Turn the compost
+Water the garden
+Shovel the snow
+Salt the driveway
+Clean the gutters
+Fix the leak
+Replace the filter
+Bring in the plants
+Cover the plants
+Wind the clock
+Change the calendar
+Flip the calendar
+Turn the page
+Bookmark
+Mark their place
+Where they put their keys
+Where they put their glasses
+Where they put their phone
+What they were saying
+Their train of thought
+What they were going to say
+The punchline
+The joke
+The name of a song
+The name of a movie
+An actor's name|actors name
+Spelling
+Math facts
+Times tables
+Multiplication tables
+Vocabulary
+Dates in history
+Capitals
+State capitals
+Their lines
+The words to the national anthem|national anthem words
+The Pledge of Allegiance|pledge of allegiance
+The rules
+Directions
+The way home
+The route
+Their exit
+Where they are going
+The plan
+Promise
+Secret
+Dream
+Their dreams
+Manners
+Table manners
+Elbows off the table
+Chew with mouth closed
+Cover their mouth
+Cover a sneeze
+Cover their cough
+Wash hands before eating
+Wash fruit
+Brush their tongue
+Floss their teeth
+Take out contacts
+Take off jewelry
+Take off their watch
+Take the key out
+Remove the SD card
+Eject the USB|eject the flash drive
+Shut the laptop
+Close the lid
+Close the cupboard
+Close the drawer
+Close the cabinet
+Shut the closet
+Close the shower door
+Close the toilet lid
+Put the seat down
+Lift the seat
+Flush the toilet
+Turn off the bathroom fan
+Turn off the bathroom light
+Turn off the porch light
+Turn on the porch light
+Leave a light on
+Turn off the Christmas lights
+Take down the Christmas tree
+Take down decorations
+Take down Halloween decorations
+Clean out the fridge
+Clean the oven
+Clean the microwave
+Defrost the freezer
+Clean the car
+Wash the car
+Vacuum
+Dust
+Mop
+Sweep
+Wipe down
+Scoop the poop|pick up dog poop|pick up after the dog
+Clean the hamster cage
+Clean the fish tank
+Change the water
+Change the cat litter
+Brush the dog
+Trim the dog's nails|trim the dogs nails
+Flea medicine
+Heartworm pill
+Give the dog medicine
+Vaccines
+Shots
+Flu shot
+Booster shot
+Annual checkup
+Eye exam
+Teeth cleaning
+Dentist
+Doctor
+Vet
+Mom's birthday|moms birthday
+Dad's birthday|dads birthday
+Best friend's birthday|best friends birthday
+Grandma's birthday|grandmas birthday
+Partner's birthday|partners birthday
+Date night
+First date
+Valentine's gift
+Anniversary gift
+Flowers
+Chocolates
+Card for mom
+Gift for the teacher
+Teacher gift
+Host gift
+Hostess gift
+Housewarming gift
+Wedding gift
+Wedding RSVP
+Save the date
+Thank-you notes after a wedding
+Tip the waiter
+Tip the driver
+Tip the barber
+Tip the delivery driver
+Tip
+Change from the cashier
+Receipt from the store
+Bag at the store
+Groceries at the store
+Item in the cart
+Bag at checkout
+Credit card at a restaurant
+Card at the bar
+Tab
+Close their tab
+Pay the tab
+Leftovers at the restaurant
+Doggy bag
+To-go box
+Coat check ticket
+Valet ticket
+Claim ticket
+Dry cleaning ticket
+Order number
+Shoe size
+Ring size
+Measurements
+Recipe card
+Grandma's recipe
+Step in a recipe
+Egg in the cake
+Sugar in the cake
+Baking soda in cookies
+Rice on the stove
+Pasta water
+Timer
+Kettle on
+Iron on
+Stove on
+Oven on
+Lights on
+Tap running
+Water running
+Faucet running
+Hose running
+Car running
+Engine running
+Radio on
+TV on
+Fan on
+Heater on
+Unmute|unmute themselves

@@ -85,6 +85,8 @@ gazelec ajaccio
 # None: every hand-written answer of weight 3 to 5 is on the said list.
 
 [add]
+FC Nancy|fc nancy 1935
+montpellier|so montpellier|stade olympique montpellier
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 #

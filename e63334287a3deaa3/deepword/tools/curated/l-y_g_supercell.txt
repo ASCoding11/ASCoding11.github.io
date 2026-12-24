@@ -43,3 +43,59 @@ Electro Wizard
 Jessie
 Royal Ghost
 Rosa
+
+[add]
+8 bit|eight bit|8-bit
+r t|rt|r-t
+larry and lawrie|larry|lawrie|larry & lawrie
+mr p|mister p
+ruffs|colonel ruffs
+pekka|p.e.k.k.a
+el primo|elprimo
+colette
+shade
+pierce
+gigi
+glowbert
+barbarian king|barb king
+master builder
+goblin builder
+the chief|chief
+baby dragon
+super pekka
+power pekka
+super archer
+super giant
+super wall breaker
+super wizard
+super dragon
+super minion
+super valkyrie
+super witch
+ice hound
+super bowler
+super miner
+super hog rider
+super yeti
+electro owl
+siege barracks
+battle drill
+troop launcher
+mountain golem
+raid cart
+mega sparky
+hog raiders
+flying fortress
+party wizard
+tower princess
+cannoneer
+dagger duchess
+royal chef
+laughing king
+suspicious bush
+robo boss|boss robot
+starr robot
+ike|siege bot
+bruce
+scrappy
+clyde

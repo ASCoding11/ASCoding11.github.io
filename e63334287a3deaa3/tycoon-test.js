@@ -263,8 +263,10 @@ async function shopTests() {
     const away = (e, c) => ({ offlineEff: () => e, offlineCap: () => c * 3600 });
     ok(/100% instead of 50%, for up to 6 hours instead of 3\./.test(await html('heartwood', away(0.5, 3))), 'Idle Pro: 50% and 3 h without upgrades');
     ok(/100% instead of 80%, for up to 6 hours instead of 3\./.test(await html('gearhead', away(0.8, 3))), 'Idle Pro: the player\u2019s own rate');
+    ok(/100% instead of 50%, for up to 10 hours instead of 3\. Every sale pays 25% more too\./.test(await html('motherlode', away(0.5, 3))), 'Idle Pro in the Mine: a whole night, and 25% on every sale');
+    ['heartwood', 'motherlode', 'gearhead'].forEach(g => { const O = require('./' + g + '/js/data.js').OFFLINE, h = ((O.perkCap || O.pro) - O.cap) / 3600, m = new RegExp(g + ': \\{ h: (\\d+)').exec(src); ok(h === (m ? +m[1] : 3), g + ': Idle Pro says the hours the game gives'); });
     ok(/the full 100%, for up to 6 hours instead of 3\./.test(await html('gearhead', away(1, 3))), 'Idle Pro: only the hours when the rate is full already');
-    ok(/for up to 8 hours instead of 5\./.test(await html('motherlode', away(0.5, 5))), 'Idle Pro: the hours Star Powers add');
+    ok(/for up to 12 hours instead of 5\./.test(await html('motherlode', away(0.5, 5))), 'Idle Pro: the hours Star Powers add');
     const g = await html('gearhead'), m = await html('motherlode');
     ok(/Every job and every sale pays double for 2 hours\. Stacks with 2x Profits\. It keeps counting down while you are away\./.test(g) && !/All income|very employee/.test(g), 'boosts and Turbo Crew say what they do in the Garage');
     // a step up is sold only on top of the one below it: on its own it is the same thing for more money
@@ -301,12 +303,15 @@ async function shopTests() {
     const w = ctx.window = Object.create(ctx, { localStorage: { get() { throw new Error('denied'); } } });   // what a browser with site data blocked does
     vm.runInContext(src, vm.createContext(ctx)); ok(typeof w.TycoonShop.perksNow === 'function' && w.TycoonShop.perksNow('heartwood').x2 === false, 'blocked storage: the shop still loads');
     const none = page(wallet().answer, { v: 1 }, null); ok(typeof none.win.TycoonShop.attach === 'function' && none.win.TycoonShop.perksNow('motherlode').auto === false, 'so does a browser with no storage at all');
+    ok(!C.PASSES.gearhead.some(p => p.id === 'car'), 'the Founder\u2019s Car is not sold: a look comes only out of the drops');
+    ok(page(wallet().answer, 0, { getItem: () => JSON.stringify({ owned: ['ty:gearhead:car'] }), setItem() {}, removeItem() {} }, 'gearhead').win.TycoonShop.perksNow('gearhead').car === true && w.TycoonShop.perksNow('gearhead').car === false, 'who has the old pass keeps the car');
+    ok(!/exclusive|Never sold/i.test(src) && /l: Founder Car /.test(require('fs').readFileSync(require('path').join(__dirname, 'shop/catalog/gearhead.js'), 'utf8')), 'a Legendary in the catalogue, and nothing calls itself exclusive');
     ok(!C.PASSES.motherlode.some(p => /hauler|warehouse|surface store|shaft bin/.test(p.desc)) && /coffee/.test(C.PASSES.motherlode.find(p => p.id === 'auto').desc), 'the Mine\u2019s passes use its own words, and Auto-Run says nobody stops for coffee');
   }
   {   // the part each pass adds to every sale: its text says the same number as the game uses, in both languages
     const es = {}, win = { document: { createElement: () => ({}), addEventListener() {}, querySelectorAll: () => [] }, navigator: {}, location: { hostname: 'localhost' }, addEventListener() {}, setInterval: () => 0, setTimeout: () => 0, clearTimeout() {}, BackRoomLang: { add: o => Object.assign(es, o) } };
     win.window = win; vm.runInContext(src, vm.createContext(win)); const C = win.TycoonShop.CATALOG;
-    const FLAT = { heartwood: { auto: 'tip', storage: 'yards' }, motherlode: { auto: 'auto', lift: 'lift', storage: 'bins' }, gearhead: { auto: 'auto', speed: 'speed', vip: 'vip' } };
+    const FLAT = { heartwood: { auto: 'tip', storage: 'yards' }, motherlode: { auto: 'auto', lift: 'lift', storage: 'bins', offline: 'pro' }, gearhead: { auto: 'auto', speed: 'speed', vip: 'vip' } };
     Object.keys(FLAT).forEach(g => {
       const PK = require('./' + g + '/js/data.js').PERK, f = Object.assign({ crew1: 'hands', crew2: 'hands', crew3: 'hands' }, FLAT[g]), x2 = C.PASSES[g].find(p => p.id === 'x2');
       Object.keys(f).forEach(id => { const p = C.PASSES[g].find(x => x.id === id), pct = Math.round(PK[f[id]] * 100 - 100) + '%', sp = es[p.desc] || '';

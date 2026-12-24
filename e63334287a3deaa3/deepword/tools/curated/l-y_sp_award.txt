@@ -40,3 +40,750 @@ wooden spoon
 heisman trophy
 ballon d'or
 letterman jacket
+
+[add]
+Olympic gold|Olympic gold medal
+Paralympic medal
+World Series trophy
+Championship ring|championship rings
+Super Bowl ring
+World Series ring
+NBA championship ring
+Stanley Cup ring
+Grey Cup
+Calder Cup
+Memorial Cup
+Allan Cup
+Calder Trophy
+Norris Trophy|James Norris Memorial Trophy
+Art Ross Trophy
+Lady Byng Trophy
+Selke Trophy|Frank J. Selke Trophy
+Ted Lindsay Award
+Jack Adams Award
+Maurice Richard Trophy|Rocket Richard Trophy
+William M. Jennings Trophy|Jennings Trophy
+Bill Masterton Trophy|Masterton Trophy
+King Clancy Trophy
+Mark Messier Leadership Award
+Prince of Wales Trophy
+Clarence S. Campbell Bowl|Campbell Bowl
+Hobey Baker Award
+Lamar Hunt Trophy
+George Halas Trophy
+NFL MVP
+Walter Payton Man of the Year
+Offensive Player of the Year
+Offensive Rookie of the Year
+Defensive Rookie of the Year
+Pro Bowl
+Super Bowl MVP|Pete Rozelle Trophy
+Bill Russell Trophy|Finals MVP
+Maurice Podoloff Trophy
+Kia MVP
+Eastern Conference trophy
+Western Conference trophy
+Larry Bird Trophy
+Magic Johnson Trophy
+Most Improved Player Award
+Clutch Player of the Year
+NBA Cup
+Hank Aaron Award
+Gold Glove|Gold Glove Award
+Rawlings Gold Glove
+Platinum Glove
+Silver Slugger Award
+Roberto Clemente Award
+Edgar Martinez Award
+Reliever of the Year
+Manager of the Year
+Rolaids Relief Man Award
+Babe Ruth Award
+Lou Gehrig Memorial Award
+William Harridge Trophy
+Warren Giles Trophy
+Triple Crown
+Batting title
+Home run crown
+Golden Spikes
+Johnny Bench Award
+Wooden Award|John R. Wooden Award
+Naismith Trophy
+Oscar Robertson Trophy
+Bob Cousy Award
+Jerry West Award
+Karl Malone Award
+Kareem Abdul-Jabbar Award
+Julius Erving Award
+Wade Trophy
+Nancy Lieberman Award
+Maxwell Award
+Walter Camp Award
+Davey O'Brien Award
+Doak Walker Award
+Biletnikoff Award|Fred Biletnikoff Award
+John Mackey Award
+Outland Trophy
+Lombardi Award
+Bronko Nagurski Trophy
+Chuck Bednarik Award
+Jim Thorpe Award
+Butkus Award
+Lou Groza Award
+Ray Guy Award
+Rimington Trophy
+Johnny Unitas Golden Arm Award
+Manning Award
+Paul Hornung Award
+Lott Trophy|Lott IMPACT Trophy
+Campbell Trophy|William V. Campbell Trophy
+Eddie Robinson Coach of the Year
+Bear Bryant Award
+College Football Playoff trophy|CFP national championship trophy
+National championship
+Conference championship
+Division title
+League title
+Bowl trophy
+Rose Bowl trophy|Leishman Trophy
+Paul Bunyan Trophy
+Little Brown Jug
+Old Oaken Bucket
+Axe trophy|Stanford Axe
+Floyd of Rosedale
+Golden Egg|Egg Bowl trophy
+Commander in Chief's Trophy
+Jeweled Shillelagh
+Victory Bell
+Keg of Nails
+Megaphone Trophy
+Bedlam Bell
+Golden Hat
+Governor's Cup
+Fiesta Bowl trophy
+Sugar Bowl trophy
+Orange Bowl trophy
+Cotton Bowl trophy
+Senior Bowl
+FIFA World Cup Trophy|Jules Rimet Trophy
+Women's World Cup
+Golden Glove award
+Best Young Player Award
+FIFA Fair Play Trophy
+The Best FIFA Men's Player|FIFA World Player of the Year
+FIFA Puskas Award|Puskas Award
+Kopa Trophy
+Yashin Trophy
+Gerd Muller Trophy
+Ballon d'Or Feminin
+Golden Boy|Golden Boy Award
+European Golden Shoe|Golden Shoe
+Premier League trophy
+Premier League Golden Boot
+Premier League Golden Glove
+Premier League Player of the Month
+PFA Player of the Year
+PFA Young Player of the Year
+FWA Footballer of the Year
+FA Cup
+League Cup|Carabao Cup|EFL Cup
+Community Shield|FA Community Shield
+Champions League trophy|UEFA Champions League|Big Ears
+Europa League
+Conference League
+UEFA Super Cup
+Club World Cup|FIFA Club World Cup
+Copa America
+Euros trophy|Henri Delaunay Trophy|European Championship
+Africa Cup of Nations
+Asian Cup
+Gold Cup|CONCACAF Gold Cup
+Copa Libertadores
+Copa Sudamericana
+Copa del Rey
+La Liga trophy
+Serie A trophy|Scudetto
+Coppa Italia
+Bundesliga trophy|Meisterschale
+DFB-Pokal
+Ligue 1 trophy
+Coupe de France
+Scottish Cup
+Eredivisie trophy
+MLS Cup
+Supporters' Shield
+U.S. Open Cup|Lamar Hunt U.S. Open Cup
+NWSL Championship
+Hermann Trophy|MAC Hermann Trophy
+Treble
+Double
+Golden Boot award
+Wimbledon trophy|Gentlemen's Singles Trophy
+Venus Rosewater Dish
+Norman Brookes Challenge Cup
+Daphne Akhurst Memorial Cup
+Coupe des Mousquetaires
+Suzanne Lenglen Cup
+US Open trophy
+Grand Slam
+Career Grand Slam
+Billie Jean King Cup|Fed Cup
+Laver Cup
+ATP Finals trophy
+Hopman Cup
+United Cup
+Olympic tennis medal
+The Masters|Masters green jacket
+Wanamaker Trophy
+Solheim Cup
+Presidents Cup
+Walker Cup
+Curtis Cup
+FedEx Cup
+Ryder Cup trophy
+U.S. Open golf trophy
+Jack Nicklaus Award
+Vardon Trophy
+Byron Nelson Award
+Order of Merit
+Race to Dubai
+Silver Medal (golf)|low amateur medal
+Hole in one prize
+Tour de France|Tour de France trophy
+Polka dot jersey|King of the Mountains jersey
+Green jersey|points jersey
+White jersey|best young rider jersey
+Maglia rosa
+Red jersey|La Vuelta red jersey
+Lanterne rouge
+Monument win
+Indy 500 milk|bottle of milk
+Baby Borg
+Formula One world championship|F1 World Drivers' Championship
+Constructors' Championship
+Podium finish|podium
+Champagne
+Laurel crown
+Pole position award
+Fastest lap trophy
+Daytona 500 trophy|Harley J. Earl Trophy
+Bill France Cup|NASCAR Cup Series trophy
+Checkered flag
+Grandfather clock|Martinsville grandfather clock
+Guitar trophy
+Rolex watch|Daytona Rolex
+Le Mans trophy
+Monaco Grand Prix trophy
+Triple Crown of Motorsport
+Kentucky Derby trophy
+Garland of roses|blanket of roses
+Woodlawn Vase
+Belmont Stakes trophy|August Belmont Trophy
+Breeders' Cup trophy
+Eclipse Award
+Horse of the Year
+Melbourne Cup
+Gold Cup (racing)|Cheltenham Gold Cup
+Grand National trophy
+Prix de l'Arc de Triomphe
+Purse
+Prize money
+Winner's check|winners cheque
+Bonus
+Endorsement deal
+Sponsorship
+Championship belt|title belt
+Heavyweight title
+World title|world championship
+Lineal title
+WBC belt|WBC green belt
+WBA belt
+IBF belt
+WBO belt
+Ring Magazine belt
+Undisputed title
+UFC belt|UFC championship belt
+Performance of the Night
+Fight of the Night
+Knockout of the Night
+Submission of the Night
+Fighter of the Year
+Knockout of the Year
+Olympic boxing medal
+WWE Championship
+Intercontinental Championship
+Royal Rumble win
+Money in the Bank briefcase
+King of the Ring crown
+Slammy Award
+Black belt rank|dan rank
+Red belt
+Brown belt
+Purple belt
+Blue belt
+Yellow belt
+Green belt
+Orange belt
+Stripe
+Kyu grade
+Grand Champion
+Yokozuna
+Emperor's Cup
+Kensho banner
+Sumo prize money
+Kanto-sho|fighting spirit prize
+Shukun-sho|outstanding performance prize
+Gino-sho|technique prize
+Webb Ellis Trophy
+Six Nations trophy
+Triple Crown (rugby)
+Calcutta Cup
+Grand Slam (rugby)
+Wooden spoon award
+Bledisloe Cup
+Rugby Championship trophy
+Heineken Cup|Champions Cup
+Challenge Cup
+Super Rugby trophy
+Lance Todd Trophy
+Man of Steel
+Clive Churchill Medal
+Dally M Medal
+State of Origin shield
+Premiership trophy|AFL premiership cup
+Brownlow Medal
+Norm Smith Medal
+Coleman Medal
+Rising Star award
+Premiership medal
+Sam Kerr Medal
+Mark of the Year
+Goal of the Year
+Leigh Matthews Trophy
+All-Australian team
+Sam Maguire Cup
+Liam MacCarthy Cup
+Brendan Martin Cup
+All Star award (GAA)
+Ashes|the Ashes
+Cricket World Cup trophy
+T20 World Cup trophy
+Champions Trophy
+World Test Championship mace
+IPL trophy
+Orange Cap
+Purple Cap
+Man of the Series|Player of the Series
+Man of the Match
+Wisden Cricketer of the Year
+ICC Cricketer of the Year
+Sir Garfield Sobers Trophy
+Allan Border Medal
+Sheffield Shield
+County Championship
+Test cap
+Baggy green|baggy green cap
+International cap|cap
+Five-wicket haul|fifer
+Century
+Honours board
+Hat-trick ball
+Laureus World Sportsman of the Year|Laureus Award
+Laureus Sportswoman of the Year
+Laureus Team of the Year
+BBC Sports Personality of the Year
+Sports Illustrated Sportsperson of the Year
+AP Athlete of the Year
+AP Male Athlete of the Year
+AP Female Athlete of the Year
+Sullivan Award|James E. Sullivan Award
+Honda Cup
+Hickok Belt
+Lou Marsh Trophy|Northern Star Award
+Velma Springstead Trophy
+Arthur Ashe Courage Award
+Jimmy V Award for Perseverance
+ESPY Best Athlete
+Best Breakthrough Athlete
+Best Moment
+Kids' Choice Award
+Olympic Order
+Pierre de Coubertin Medal
+World Athletics Athlete of the Year
+Diamond League trophy|Diamond Trophy
+World record bonus
+Gold medal at the Commonwealth Games|Commonwealth Games medal
+Pan American Games medal
+Asian Games medal
+World Championship medal
+X Games medal
+Winter X Games gold
+Crystal Globe|World Cup crystal globe
+Small crystal globe
+Kandahar trophy
+Hahnenkamm cow bell|Kitzbuhel gondola
+Hahnenkamm trophy
+Ironman finisher medal
+Finisher medal
+Marathon medal
+Six Star medal|Abbott World Marathon Majors Six Star Medal
+Boston Marathon olive wreath
+Age group award
+Varsity letter
+Letter
+Chenille letter
+Letter jacket pin
+State championship
+State title
+Regional championship
+Sectional title
+Conference title
+District title
+Team trophy
+Individual trophy
+Scholar-athlete award
+Academic All-American
+Student-Athlete of the Year
+Gatorade Player of the Year
+McDonald's All-American
+Mr. Basketball
+Miss Basketball
+Mr. Football
+All-State
+All-Conference
+All-League
+All-Region
+All-City
+All-County
+All-Tournament team
+First team
+Honorable mention
+Team captain|captaincy
+Captain's C
+Hustle award
+Coach's award
+Spirit award
+Leadership award
+Unsung hero award
+Iron man award
+Perfect attendance award
+Golden helmet
+Buckeye leaf|Buckeye sticker
+Turnover chain
+Turnover belt
+Championship T-shirt
+Championship hoodie
+Championship jacket
+Championship pendant
+Championship watch
+Championship belt buckle
+Belt buckle (rodeo)|rodeo buckle
+Saddle
+Gold buckle|world champion buckle
+All-Around Cowboy
+Rookie card
+Varsity jacket
+Medal ribbon
+Blue ribbon
+Red ribbon
+White ribbon
+Yellow ribbon
+Purple ribbon|champion ribbon
+Grand champion ribbon
+Reserve champion ribbon
+Best in Show
+Rosette ribbon
+Prize ribbon
+Cup|loving cup
+Silver cup
+Silver plate|salver
+Silver bowl
+Tankard
+Quaich
+Goblet
+Chalice
+Silver salver
+Crystal vase
+Crystal trophy
+Crystal bowl
+Glass trophy
+Acrylic award
+Wooden plaque
+Medallion
+Commemorative medal
+Pin badge
+Lapel pin
+Patch award
+Embroidered patch
+Certificate of achievement
+Diploma
+Honorary degree
+Keys to the city
+Parade|victory parade
+Ticker-tape parade
+White House visit
+Hall of Fame|Hall of Fame induction
+Hall of Fame jacket|gold jacket
+Hall of Fame ring
+Ring of Honor
+Retired number
+Banner in the rafters
+Gold record
+Postage stamp
+Cereal box cover|Wheaties box
+Magazine cover
+Knighthood
+Damehood
+OBE
+MBE
+CBE
+Presidential Medal of Freedom
+Congressional Gold Medal
+Order of Canada
+Order of Australia
+Padma Shri
+Arjuna Award
+Major Dhyan Chand Khel Ratna|Khel Ratna
+Dronacharya Award
+Silver Ball
+Bronze Ball
+Silver Boot
+Bronze Boot
+Golden Ball award
+Top scorer award
+Assist leader
+Scoring title
+Rushing title
+Passing title
+Rebounding title
+Assists title
+Batting crown
+Stolen base crown
+Strikeout title
+ERA title
+Save leader
+Points leader
+Leading scorer
+Player of the Game
+Star of the Game
+Three stars
+First star
+Player of the Month
+Rookie of the Month
+Manager of the Month
+Goal of the Month
+Goal of the Season
+Save of the Year
+Play of the Year
+Team MVP
+Offensive MVP
+Defensive MVP
+All-Star MVP|All-Star Game MVP
+Slam Dunk Contest trophy
+Three-Point Contest trophy
+Skills Challenge trophy
+Home Run Derby trophy|Home Run Derby chain
+Fastest Skater award
+Hardest Shot award
+Free throw trophy
+Bowl MVP
+Tournament MVP
+Most Outstanding Player
+NCAA championship trophy
+Final Four trophy
+Bracket win
+Net (cut down)|piece of the net
+Championship banner
+Pennant flag
+World Cup medal
+Winner's medal
+Runner-up medal
+Losers' medal
+Fourth place
+Second place
+Third place
+First place
+Gold trophy
+Silver trophy
+Bronze trophy
+Cash prize
+Prize car
+Free trip
+Boat
+Motorcycle
+Tractor
+Cheese wheel
+Bottle of wine
+Jeroboam of champagne|magnum of champagne
+Beer stein
+Pint glass
+Cowbell
+Bell trophy
+Spittoon
+Trophy cup
+Signed bat
+Signed puck
+Signed jersey
+Signed helmet
+Signed photo
+Game-worn jersey
+Season tickets
+Lifetime pass
+Gold card
+Seed|top seed
+Automatic qualification
+Olympic berth|Olympic spot
+Golden ticket
+Endorsement
+Shoe deal
+Video game cover|Madden cover
+Trading card
+Golden football
+Golden goggles|Golden Goggles Award
+Swimmer of the Year
+World Swimmer of the Year
+Skater of the Year
+Gymnast of the Year
+Perfect 10 plaque
+Honda Sport Award
+Bowerman|The Bowerman award
+O'Brien Trophy|Larry O'Brien Championship Trophy
+Club trophy
+Consolation prize
+Participation ribbon
+Participation medal
+Finisher's T-shirt
+Goodie bag
+Swag bag
+Gift basket
+Gift certificate
+Voucher
+Bouquet
+Lei|flower lei
+Laurel
+Olive wreath|kotinos
+Oak leaf crown
+Garland
+Tiara
+Sword
+Ceremonial saddle
+Gold bar
+Coin
+Diamond ring
+Diamond-studded ring
+Gold chain
+Necklace
+Bracelet
+Earrings
+Cufflinks
+Pocket watch
+Tag Heuer watch
+Omega watch
+Statuette
+Bust
+Gold plaque
+Hall of fame plaque
+Engraved bat
+Engraved paddle
+Engraved bowl
+Engraved plate
+Name on the trophy
+Day with the Stanley Cup
+Maillot jaune
+Maglia nera
+World champion stripes|rainbow stripes
+National champion jersey
+Polka dot shirt
+Combativity award|most aggressive rider award
+Super-combativity award
+Stage win
+Points classification
+Mountains classification
+Team classification
+Youth classification
+Overall title
+General classification
+Season title
+Tour title
+Major title|major championship
+Slam title
+Grand Slam title
+Masters title
+Premier title
+Ironman World Championship
+Rivalry trophy
+Wimbledon plate
+Calcutta Cup trophy
+Thomas Cup
+Uber Cup
+Sudirman Cup
+Swaythling Cup
+Corbillon Cup
+Iroquois Cup
+Tewaaraton Award
+Mann Cup
+Minto Cup
+Clarkson Cup
+Isobel Cup
+Patty Kazmaier Award
+Walter Brown Trophy
+Spengler Cup
+Gagarin Cup
+Olympic hockey gold
+IIHF World Championship
+Canada Cup
+World Cup of Hockey
+4 Nations Face-Off trophy
+Jim Thorpe Trophy
+Bert Bell Award
+NFL Coach of the Year
+Executive of the Year
+Red Auerbach Trophy
+Twyman-Stokes Teammate of the Year
+J. Walter Kennedy Citizenship Award
+Sportsmanship Trophy
+WNBA championship trophy
+WNBA MVP
+Commissioner's Cup
+Naismith Hall of Fame ring
+Mr. Olympia
+Arnold Classic
+World's Strongest Man trophy
+America's Cup trophy|Auld Mug
+Volvo Ocean Race trophy
+Admiral's Cup
+Fastnet trophy
+Head of the River trophy
+Grand Challenge Cup
+Boat Race trophy
+Diamond Sculls
+Henley medal
+Gold jersey (Vuelta)
+Paris-Roubaix cobblestone|cobblestone trophy
+Lombardia trophy
+Milan-San Remo trophy
+Velo d'Or
+World Cup of Golf
+Claret Jug replica
+Silver Claret
+Ladies' Green Jacket
+Annika Award
+Rolex Player of the Year
+Arnold Palmer Award
+Payne Stewart Award
+Bob Jones Award
+Dewar Trophy
+Senna trophy
+Lorenzo Bandini Trophy
+Hawthorn Memorial Trophy
+Rookie of the Year trophy
+NASCAR Most Popular Driver
+PBR World Champion buckle
+World Series of Poker bracelet
+Chess Olympiad gold
+World Chess Championship
+Esports trophy|League of Legends Summoner's Cup|Summoner's Cup
+The International Aegis|Aegis of Champions
+Dota 2 Aegis
+CS major trophy
+Rolex Grand Slam

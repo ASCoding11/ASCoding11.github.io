@@ -46,3 +46,133 @@ kubb
 shinty
 australian rules football
 grass skiing
+
+[add]
+Eton field game
+Eton wall game
+Rugby school football
+AFL 9s
+Metro footy
+Rec footy
+touch rugby
+grass court tennis|lawn tennis
+pitch and putt
+Frisbee golf
+cyclo-cross|cyclocross
+grass track cycling
+grass sledding
+grasskarting
+lawn mower racing
+polocrosse
+horseball
+pato
+hunter pace
+cross country eventing
+show hunter
+team chasing
+hunter trials
+gymkhana
+TREC
+endurance riding
+combined driving|carriage driving
+drag hunting
+lure coursing
+treibball
+field trials
+lawn darts|jarts
+bocce ball
+nine wicket croquet
+backyard croquet
+gateball
+park golf
+Danish longball|longball
+Test cricket
+The Hundred
+last man stands
+Little League baseball
+Pony baseball
+coach pitch baseball
+modified pitch softball
+eleven a side football
+nine a side football
+Sunday league football
+youth soccer
+small sided football
+frame football
+walking rugby
+touch rugby league
+mixed ability rugby
+tackle football
+seven on seven football
+Pop Warner football
+high school football
+college football
+Hockey5s
+intercrosse
+lelo burti
+Marn Grook
+cnapan
+bando
+la soule
+knattleikr
+palin|chueca
+guts
+roundnet|Spikeball
+KanJam
+freeze tag
+red rover
+British bulldog
+sharks and minnows
+duck duck goose
+kick the can
+manhunt
+leapfrog
+egg toss
+water balloon toss
+caber toss
+stone put
+sheaf toss
+weight over bar
+Scottish hammer throw
+scramble golf
+match play golf
+stroke play golf
+foursomes golf
+links golf
+swingolf
+night golf
+pall mall
+jeu de mail
+fell running
+parkrun
+cross country running
+bubble football|bubble soccer
+quadball
+bicycle polo
+camel polo
+Segway polo
+paintball
+speedball
+speed-away
+sheepdog herding
+gun dog trials
+greyhound racing
+point to point racing
+picnic races
+sports day
+field day
+bat and trap
+Aunt Sally
+wiffle golf
+garden cricket
+tip and run
+tippity run
+ladies football
+mixed football
+tag football
+nine man football
+twelve man football
+Gaelic games
+Australian football
+Aussie rules
+footy

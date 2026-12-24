@@ -44,3 +44,555 @@ malt
 falooda
 yerba mate
 melonade
+
+[add]
+Juice box
+Pouch drink
+Kids juice pouch
+Yogurt drink
+Drinkable yogurt
+Danimals
+Kefir
+Ayran
+Lassi
+Sweet lassi
+Salted lassi
+Chaas|buttermilk
+Doogh
+Laban
+Rooh Afza
+Jallab
+Tamarind drink
+Sikhye
+Banana milk
+Melon milk
+Coffee milk
+Chocolate milk
+Strawberry milkshake
+Chocolate milkshake
+Banana milkshake
+Malted milkshake
+Black and white milkshake
+Butterscotch milkshake
+Pistachio milkshake
+Birthday cake milkshake
+Nutella milkshake
+Peach milkshake
+Blueberry milkshake
+Raspberry milkshake
+Mango milkshake
+Date shake
+Avocado smoothie
+Acai smoothie
+Berry smoothie
+Blueberry smoothie
+Raspberry smoothie
+Kiwi smoothie
+Pineapple smoothie
+Peach smoothie
+Green smoothie
+Kale smoothie
+Spinach smoothie
+Oatmeal smoothie
+Tropical smoothie
+Jamba Juice
+Smoothie King
+Orange Julius
+Dole Whip float
+Root beer float
+Orange float
+Grape float
+Vanilla Coke float
+Brown cow
+Purple cow
+Boston cooler
+Ice cream soda
+Phosphate
+Lime rickey
+Cherry phosphate
+Chocolate phosphate
+Frozen Coke
+Frozen Fanta
+Slurpee
+Coke Icee
+Blue raspberry slushie
+Cherry slushie
+Sonic slush
+Ocean water slush
+Dutch Bros rebel
+Rebel energy drink
+Starbucks refresher
+Pink drink
+Dragon drink
+Paradise drink
+Mango dragonfruit refresher
+Strawberry acai refresher
+Charged lemonade
+Panera charged lemonade
+Chick fil A lemonade
+Frosted lemonade
+Sunjoy
+Half and half tea
+Sweet tea
+Southern sweet tea
+Raspberry tea
+Peach tea
+Mango tea
+Passion tea
+Passion tango tea
+Hibiscus tea
+Lemon tea
+Arizona green tea
+Arizona arnold palmer
+Snapple apple
+Snapple peach tea
+Honest tea
+Teavana
+Ito En
+Oi Ocha
+Pocari Sweat
+Aquarius
+CC Lemon
+Mitsuya Cider
+Calpis
+Bikkle
+Milkis
+Bacchus
+Vita 500
+Chilsung Cider
+Vitasoy
+Soy milk
+Rice milk
+Hemp milk
+Cashew milk
+Pea milk
+Macadamia milk
+Flax milk
+Banana oat milk
+Horlicks
+Milo
+Ovaltine
+Bournvita
+Complan
+Boost
+Glucerna
+PediaSure
+Carnation instant breakfast
+Slimfast
+Huel
+Soylent
+Muscle Milk
+Premier protein shake
+Core Power
+Orgain
+Fairlife protein shake
+Meal replacement shake
+Weight gainer shake
+Pre workout
+BCAA drink
+Creatine drink
+Electrolyte drink
+Gatorlyte
+Powerade zero
+BodyArmor lyte
+Biolyte
+Hydrant
+Nuun
+Drip drop
+Liquid IV sugar free
+Smartwater
+Essentia
+Fiji water
+Evian
+Dasani
+Aquafina
+Poland Spring
+Deer Park
+Ozarka
+Zephyrhills
+Crystal Geyser
+Voss
+Icelandic Glacial
+Mountain Valley spring water
+Flat water
+Spring water
+Mineral water
+Alkaline water
+Distilled water
+Tap water
+Ice water
+Cold water
+Lemon honey water
+Detox water
+Infused water
+Strawberry water
+Watermelon water
+Mint water
+Orange water
+Rose water drink
+Barley water
+Barley tea
+Turmeric latte|golden milk
+Dirty chai
+Chai latte
+Pumpkin spice latte
+Vanilla latte
+Caramel latte
+Hazelnut latte
+Mocha
+White mocha
+Espresso tonic
+Nitro cold brew
+Iced espresso
+Shaken espresso
+Iced brown sugar oatmilk shaken espresso
+Iced lavender latte
+Iced honey latte
+Iced oat latte
+Iced chai latte
+Iced dirty chai
+Iced pumpkin spice latte
+Iced vanilla latte
+Iced hazelnut latte
+Iced caramel latte
+Iced coconut latte
+Iced ube latte
+Iced matcha
+Strawberry matcha
+Iced strawberry matcha latte
+Coconut matcha
+Iced hojicha latte
+Iced taro latte
+Taro slush
+Mango slush
+Strawberry slush
+Passion fruit slush
+Lychee slush
+Watermelon slush
+Peach slush
+Lime slush
+Lemon slush
+Pina colada slush
+Mango tango
+Mango lassi smoothie
+Mangonada
+Chamoyada
+Raspado
+Tejuino
+Champurrado
+Atole
+Agua de horchata
+Agua de tamarindo
+Agua de pepino
+Agua de sandia
+Agua de melon
+Agua de pina
+Agua de fresa
+Agua de limon
+Agua de chia
+Agua de mango
+Licuado
+Licuado de platano
+Licuado de fresa
+Batido
+Batido de mamey
+Morir sonando
+Refresco
+Chicha morada
+Inca Kola
+Guarana Antarctica
+Kuat
+Colombiana
+Postobon
+Manzana Postobon
+Coca Cola
+Pepsi Max
+Pepsi Wild Cherry
+Diet Dr Pepper
+Dr Pepper Zero
+Sprite Zero
+Fanta orange
+Fanta grape
+Fanta strawberry
+Fanta pineapple
+Mug root beer
+A&W root beer|a and w root beer
+IBC root beer
+Dad's root beer
+Hires root beer
+Sarsaparilla
+Birch beer
+Ginger beer
+Canada Dry
+Vernors
+Seagram's ginger ale
+Schweppes
+Bitter lemon
+Fresca
+Squirt grapefruit
+Ting
+Kola Champagne
+Red Kola
+Irn Bru
+Vimto
+Tango
+Lucozade
+Ribena
+Robinsons
+Fruit shoot
+Oasis
+Um Bongo
+Dandelion and burdock
+Barr
+Lilt
+Orangina
+Almdudler
+Spezi
+Fritz Kola
+Club Mate
+Bionade
+Apfelschorle
+Kvass
+Tarkhun
+Baikal
+Buratino
+Sinalco
+Fanta Exotic
+Mirinda
+7 Up Free
+Teem
+Bubble Up
+Diet Rite
+Shasta
+Faygo
+Moxie
+Ale 8 One
+Surge
+Pibb Xtra|mr pibb
+Dr Thunder
+Dr Skipper
+Mr Fizz
+Kickapoo
+Sunkist orange
+Hawaiian Punch
+Tampico
+Sunny Delight
+Kool Aid Burst
+Little Hug
+Hug juice barrels
+Juicy Juice box
+Mott's apple juice
+Apple and Eve juice box
+Honest Kids juice pouch
+Capri Sun Strawberry Kiwi
+Capri Sun Mountain Cooler
+Capri Sun Big Pouch
+Tang
+Crystal Light
+Mio water
+Gatorade Frost
+Gatorade Fierce
+Gatorade Zero
+Prime Hydration
+Celsius energy drink
+Red Bull
+Monster Ultra
+Reign
+C4 energy
+NOS energy drink
+Full Throttle
+Amp energy
+Rockstar Recovery
+Venom energy
+5 hour energy
+Starbucks doubleshot
+Starbucks triple shot
+Java Monster
+Bang Energy
+Zoa energy
+Ghost energy drink
+Lit energy drink
+Lucky energy drink
+Monster Juice
+Monster Rehab
+Accelerator energy drink
+Yerba mate soda
+Guayaki
+Matcha energy
+Kombucha soda
+Water kefir
+Switchel
+Shrub drink
+Tepache
+Sugarcane juice with lime
+Coconut juice
+Fresh coconut
+Young coconut
+Coconut in the shell
+Bubble tea
+Pearl milk tea
+Fruit tea
+Passion fruit green tea
+Lychee green tea
+Mango green tea
+Peach oolong
+Wintermelon tea
+Yakult green tea
+Cheese foam tea
+Sea salt cream tea
+Brown sugar deerioca
+Tiger sugar
+Taro bubble tea
+Honeydew bubble tea
+Strawberry bubble tea
+Mango bubble tea
+Coconut bubble tea
+Popping boba drink
+Jelly drink
+Coconut jelly drink
+Aloe vera drink
+Basil seed drink
+Grass jelly drink
+Bird's nest drink
+Soy bean drink
+Lemon barley
+Milo dinosaur
+Teh tarik
+Teh ais
+Kopi ais
+Cendol drink
+Air bandung
+Sago drink
+Che
+Che ba mau
+Sinh to
+Ca phe sua da
+Ca phe trung|egg coffee
+Nuoc mia
+Thai pink milk
+Cha yen
+Nom yen
+Oliang
+Halo halo
+Buko juice
+Mais con yelo
+Sago at gulaman
+Dalandan juice
+Faluda
+Sharbat
+Nimbu pani
+Aam panna
+Jaljeera
+Thandai
+Badam milk
+Rose milk
+Kulukki sarbath
+Sol kadhi
+Piyush
+Mattha
+Kokum sharbat
+Bel sharbat
+Sattu drink
+Shikanji
+Masala chaas
+Iced tea lemonade
+Lemonade slushie
+Strawberry lemonade
+Raspberry lemonade
+Blueberry lemonade
+Blackberry lemonade
+Mango lemonade
+Watermelon lemonade
+Pink lemonade
+Lavender lemonade
+Mint limeade
+Cucumber lemonade
+Ginger lemonade
+Honey lemonade
+Frozen strawberry lemonade
+Lemonade float
+Sherbet punch
+Hawaiian punch float
+Party punch
+Rainbow sherbet punch
+Fruit smoothie
+Protein smoothie
+Peanut butter banana smoothie
+Virgin pina colada
+Virgin mojito
+Virgin daiquiri
+Mocktail
+Roy Rogers
+Kiddie cocktail
+Chocolate shake
+Vanilla milkshake
+Strawberry shake
+Frosty shake
+Arctic Swirl
+Dairy Queen Blizzard
+Wendys Frosty
+Steak n Shake milkshake
+In N Out shake
+Shake Shack shake
+Freakshake
+Thickshake
+Frappe
+Freddo espresso
+Freddo cappuccino
+Cafe frappe Greek
+Iced Milo
+Iced Ovaltine
+Iced hot chocolate
+Frozen hot cocoa
+Cold chocolate
+Chocolate cold foam
+Cookie crumble frappuccino
+Java chip frappuccino
+Caramel frappuccino
+Mocha frappuccino
+Green tea frappuccino
+Strawberry creme frappuccino
+Vanilla bean creme frappuccino
+Cinnamon dolce frappuccino
+Coolatta
+Dunkin Coolatta
+Frozen Dunkin coffee
+Apple cider vinegar drink
+Coconut kefir
+Milk carton
+School milk
+Chocolate milk carton
+Strawberry milk carton
+TruMoo
+Horizon milk box
+Lactaid
+A2 milk
+Goat milk
+Camel milk
+Skim milk
+Whole milk
+2 percent milk
+Eggnog shake
+Frozen eggnog
+Peppermint milkshake
+Pumpkin milkshake
+Pumpkin pie shake
+Apple pie milkshake
+Banana split shake
+Cherry Coke Icee
+Fanta Icee
+Mountain Dew Icee
+Pina colada Icee
+Cotton candy Icee
+Blue raspberry Icee
+Cherry Icee
+Coca Cola slushie
+Dr Pepper slushie
+Mountain Dew slushie
+Blue Gatorade
+Fruit punch Gatorade
+Glacier cherry Gatorade
+Lemon lime Gatorade
+Orange Gatorade
+Cool Blue Gatorade
+Grape Gatorade

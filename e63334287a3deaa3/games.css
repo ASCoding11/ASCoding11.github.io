@@ -82,8 +82,16 @@
 .gc-chips li{display:inline-flex;align-items:center;gap:6px;font:500 10.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:5px 8px;border-radius:999px;background:transparent;color:var(--ink-2);border:1px solid var(--line)}
 .br-games .gc-chips li[style]{color:var(--gs-t)!important;background:transparent!important;border-color:color-mix(in srgb,var(--gs-t) 40%,transparent)!important}   /* a "New · …" chip: in the type's colour */
 .gc-chips li.on,.gc-chips:not(:has(.on)) li:first-child{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 26%,transparent)}
-.gc-chips li.on::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gs-t);box-shadow:0 0 0 3px color-mix(in srgb,var(--gs-t) 24%,transparent);animation:gc-live 2.4s ease-in-out infinite}
-@keyframes gc-live{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--gs-t) 0%,transparent)}}
+/* The Online dot, and the ring that breathes round it. The ring only changes opacity and size, which the graphics card
+   does by itself: animating its shadow made the browser restyle and repaint every Online card 60 times a second. */
+.gc-chips li.on{position:relative}
+.gc-chips li.on::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--gs-t)}
+.gc-chips li.on::after{content:"";position:absolute;left:5px;top:50%;width:12px;height:12px;margin-top:-5.5px;border-radius:50%;background:var(--gs-t);opacity:.24;animation:gc-live 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes gc-live{50%{opacity:0;transform:scale(1.33)}}
+/* While a game is open over the page (openGame on the home page, ownOverlay in party.js), nothing under it moves: the
+   game shares this page's thread, so every animation left running here would take time from the game. */
+html.game-open :is(header,section,main,footer),html.game-open :is(header,section,main,footer) *,
+html.game-open :is(header,section,main,footer) *::before,html.game-open :is(header,section,main,footer) *::after{animation-play-state:paused!important}
 .br-games .gc .actions{margin-top:auto;padding-top:10px}
 .br-games .gc .btn.primary{width:100%;justify-content:center;min-height:42px;padding:9px 16px;border-radius:999px;font:600 15px/1 var(--body);background:var(--ink);border-color:var(--ink);color:var(--ground);box-shadow:none;transition:background-color .16s,transform .16s}
 .br-games .gc .btn.primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground));border-color:transparent;filter:none}
@@ -197,6 +205,7 @@
   .br-games .gc .gc-blurb{font-size:12.5px;line-height:1.35;-webkit-line-clamp:3;min-height:2.7em}
   .gc-chips{gap:4px;margin-top:2px}
   .gc-chips li{font-size:9px;padding:4px 6px;gap:5px;letter-spacing:.03em}
+  .gc-chips li.on::after{left:3px}
   .gc-grid:not([data-ev]) > .gc:not(.pw):not(.gc-daily) .gc-chips li:nth-child(n+2),
   .gc-grid[data-ev] > .gc:not([data-ev-w]):not(.gc-daily) .gc-chips li:nth-child(n+2){display:none}
   /* phones: a wide card (.pw before layout.js runs, data-ev-w after) is a whole row, picture on top; the others pair up */
@@ -214,7 +223,7 @@
 @media (prefers-reduced-motion: reduce){
   .br-games .gc,.br-games .gc .shot img,.gc-more summary,.gs-ask-btn{transition:none}
   .br-games .gc:hover{transform:none}
-  .gc-chips li.on::before,.br-games .gs:not(.is-off){animation:none}
+  .gc-chips li.on::after,.br-games .gs:not(.is-off){animation:none}
 }
 
 /* ---------- today's puzzles as covers (the first thing in Puzzles) ----------

@@ -183,11 +183,30 @@ real ones in the public domain (`CREDITS.md`).
     best times, 0 for not won], guard: [4], thiefAt, guardAt, guardRounds, favours }`); whoever had a best time from
     before starts with two levels open.
 
-    **After the thief's last level** each round of it comes with a collector's wish (`WISHES` in `js/heist.js`:
-    every copy 90% or better, no fake noticed, never run, nobody chases you, out in 4 minutes); there is nothing to
-    win but the count (`favours`, optional). It stores in localStorage `wetpaint:best` (seconds, all three pictures
-    as the thief), `wetpaint:best-guard` (seconds, quickest case), `wetpaint:side` (`thief` or `guard`) and
-    `wetpaint:levels`, and nothing else.
+    **After the last level** of either side each round of it comes with a wish: a collector's for the thief (`WISHES`
+    in `js/heist.js`: every copy 90% or better, no fake noticed, never run, nobody chases you, out in 4 minutes), the
+    director's for the guard (`ORDERS`: nobody arrested by mistake, both caught within 3 minutes, no picture gets
+    out). There is nothing to win but the count. A guard's level also counts as won, without a time (`kept`), when the
+    museum shuts with nothing stolen and one of the two thieves in the cell; the director's wish is judged then too.
+
+    **The round of the day** (`js/daily.js`, `WP.daily`, the button beside the levels, open once level 1 of
+    that side is won) is one of levels 2 to 4, one twist, three paintings and a wish, the same for everybody on that day
+    and for both sides, by the player's own clock. It never touches the levels' best times. Changing `LEVELS`,
+    `WISHES`, `ORDERS`, the twists or the paintings changes what each day holds. `tests/daily.js` checks it.
+
+    **The count under the name** (“12 of 28”) is the levels and the twists won with on both sides, and the wishes
+    granted.
+
+    **Running on the thief's first level** is not minded in the first two rounds (`CALM`, `thiefRounds`); after that a
+    guard in the same room comes to look.
+
+    It stores in localStorage `wetpaint:best` (seconds, all three pictures as the thief), `wetpaint:best-guard`
+    (seconds, quickest case), `wetpaint:side` (`thief` or `guard`), `wetpaint:levels` (also optional there: `favours`,
+    wishes granted; `kept`; `thiefRounds`; `did`, `{ t, g, w }`: ids of the twists won with as thief and as guard, and
+    of the wishes granted) and `wetpaint:daily` (`{ 'yyyy-mm-dd': { thief: seconds, guard: seconds } }`, the last 400
+    days, 0 for a win without a time), and nothing else. An older save without the optional fields loads as it was,
+    with those at nothing. `keep()` adds to what is stored and never takes away (best time of each level, every id and
+    count), so a round begun in one tab can't wipe what was won in another.
   - `js/twists.js` (`WP.twist`) **is the twist of the round:** one of six, picked at random and never the same twice
     running, told to both sides in one line on the start card and again as the round starts. A tour group fills a
     room that holds one of the three paintings (never the Jewel Room or the Reading Room, which have too few places
@@ -218,7 +237,11 @@ real ones in the public domain (`CREDITS.md`).
     painting, Undo is only named while it can still help, and any click of the mouse ends touch mode on a laptop
     with a touch screen; whoever stands where the player wants to walk steps aside (`aside()` in `js/crowd.js`), and
     just out of the cell a guard in the way walks on while the top line says “They let you go”, and the camera
-    beside a doorway stays under the wall over it (`low()` in `js/museum.js`). `tests/taps.js` opens and shuts
+    beside a doorway stays under the wall over it (`low()` in `js/museum.js`).
+    At closing time with nothing stolen the guard's card says that the three are safe (and that the thief got away,
+    or that one of the two is in the cell). An older call to a room ends as soon as a clue names another
+    (`heard()`); at an arrest the two stand apart and the camera goes round to the side (`apart()`). Held sideways,
+    a phone shows the whole plan on the map page (`drawMap()`). `tests/taps.js` opens and shuts
     everything on a phone (friends, locker, map, paintings page, Change character) with real taps only. It also taps
     through every button of those pages (the Locker's own buttons excepted) and insists that each can be reached.
 

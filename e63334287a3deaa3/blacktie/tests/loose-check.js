@@ -18,7 +18,8 @@ const now = p => p.evaluate(() => { __RP__.step(2); const s = document.querySele
 run({
   async getout(b) {
     const p = await page(b), r = await p.evaluate(() => {
-      const t = __RP__, G = RP.G, V = RP.Vehicles, W = RP.W; t.start('chase'); RP._noDraw = true; t.step(5); V.clear(); RP.Traffic.clear(); RP.AI.step = RP.AI.stepCivs = () => {}; const P = G.player, L = RP.map.driveLine, v = V.spawn('spider', 30, 17, 0, '#ffffff', 3), bad = []; let n = 0, acc = 0;
+      const t = __RP__, G = RP.G, V = RP.Vehicles, W = RP.W; t.start('chase'); RP._noDraw = true; t.step(5); V.clear(); RP.Traffic.clear(); RP.Traffic.update = () => {}; RP.AI.step = RP.AI.stepCivs = () => {};   // (no traffic: the car is put down 40 m further on each time, now and then right where somebody drove by)
+      const P = G.player, L = RP.map.driveLine, v = V.spawn('spider', 30, 17, 0, '#ffffff', 3), bad = []; let n = 0, acc = 0;
       P.hp = 1e9;
       for (let i = 1; i < L.length; i++) { const a = L[i - 1], c = L[i], len = Math.hypot(c[0] - a[0], c[1] - a[1]), yaw = Math.atan2(c[0] - a[0], c[1] - a[1]);
         for (; acc < len; acc += 40) { const f = acc / len; for (const side of [1, -1]) {

@@ -7,17 +7,19 @@
 (function () {
   'use strict';
   var SR = window.SR = window.SR || {};
-  SR.GAME_NAME = 'Stormrig'; SR.SLUG = 'stormrig'; SR.ASSET_V = '1';
+  SR.GAME_NAME = 'Stormrig'; SR.SLUG = 'stormrig'; SR.ASSET_V = '3';
   SR.STEP = 1 / 60;
 
   // ------------------------------------------------------------------ tuning: every number that decides how it feels
   SR.TUNING = {
     gravity: 22, stepUp: 0.45, radius: 0.32, sens: 0.0023,
     camFov: 62,
-    foot: { sneak: 1.7, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
+    foot: { sneak: 2.1, walk: 2.6, run: 4.9, accel: 11, decel: 14, turn: 10, jump: 5.4 },
     // the Kettle: a tonne and a half of boiler. Slow to start, slower to stop, and nothing on two legs stops it
     kettle: { walk: 2.4, run: 4.4, charge: 11.5, accel: 5.5, decel: 8, turn: 5.2, hp: 300, radius: 0.62, jump: 7.5,
-      punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, steamRegen: 7, boil: 45, boilR: 8, chargeCost: 14, hookLen: 26 },
+      punch: 60, slam: 80, slamR: 6.5, rivet: 14, rivetRate: 9, hookLen: 26,
+      // steam, in per cent: a little comes back by itself, most of it from blows that land (perHit). A slam, a charge and Boil Over live on it
+      steamRegen: 3.5, perHit: 7, slamCost: 15, chargeCost: 14, boil: 45, boilDmg: 130, boilR: 9, boilMend: 60 },
     // Kittiwake: flies
     fly: { run: 6.6, sprint: 9.5, accel: 26, hover: 15, hoverAim: 9, rise: 11, sink: 13, hoverK: 3.4,
       cruise: 46, boost: 88, dive: 118, ramp: 1.7,       // m/s, and the seconds from cruise to full boost
@@ -46,8 +48,11 @@
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in SR.save) if (g[k] != null && typeof g[k] === typeof SR.save[k]) SR.save[k] = g[k]; } } catch (e) {}
   SR.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(SR.save)); } catch (e) {} };
 
-  SR.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72 } };
+  SR.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45, ease: 0.12 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1, ease: 0.12 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72, ease: 0.09 } };
   SR.diff = function () { return SR.DIFF[SR.settings.difficulty] || SR.DIFF.normal; };
+  // each time the player goes down or is caught between the same two save points, everything there goes a little easier on them: nobody is left standing in front of a wall
+  var tries = { at: '', n: 0 }; function here() { var N = SR.Menu; return N ? N.id + '/' + (N.cp || 0) : ''; }
+  SR.again = function () { var a = here(); if (tries.at !== a) { tries.at = a; tries.n = 0; } tries.n++; }; SR.ease = function () { return tries.n && tries.at === here() ? 1 - Math.min(.5, SR.diff().ease * tries.n) : 1; };
 
   // ------------------------------------------------------------------ haptics: phones buzz (Android), pads rumble
   var HAP = { tick: [7, 0, 0.25], hit: [14, 0.15, 0.4], fire: [8, 0.05, 0.25], hurt: [45, 0.75, 0.5], boom: [[70, 30, 55], 1, 0.8], land: [40, 0.9, 0.3], beam: [60, 0.7, 0.7], weld: [30, 0.1, 0.5], hammer: [24, 0.8, 0.3] }, hapT = 0;

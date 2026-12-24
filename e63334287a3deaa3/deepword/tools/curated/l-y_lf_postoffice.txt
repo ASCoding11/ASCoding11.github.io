@@ -50,3 +50,640 @@ Mail slot
 Change-of-address form
 Wanted posters
 Customs form
+
+[add]
+Letter carrier
+Postwoman
+Mail sorter
+Line of people
+Velvet rope
+Stanchions
+Retractable belt barrier
+Floor markings
+Social distancing stickers
+Plexiglass shield|sneeze guard
+Service window
+Teller window
+Window number
+Now serving sign
+Ticket dispenser
+Take a number machine
+Counter bell
+Service bell
+Debit card reader|card reader
+Credit card machine
+Cash drawer
+Coins
+Dollar bills
+Checkbook
+Pen holder
+Ballpoint pen
+Chained pen
+Notepad
+Sticky notes
+Stapler
+Staples
+Hole punch
+Envelope moistener
+Sponge
+Stamp sponge
+Glue
+Glue stick
+Clear tape
+Duct tape
+Masking tape
+Strapping tape
+Box cutter
+Cardboard
+Cardboard box
+Shipping box
+Moving box
+Small box
+Large box
+Medium flat rate box
+Regional rate box
+Priority Mail envelope
+Priority Mail Express envelope
+First-class mail
+Media mail
+Bulk mail
+Registered mail
+Insured mail
+Express mail
+Overnight envelope
+Tyvek envelope
+Poly mailer
+Manila envelope
+Business envelope
+Window envelope
+Greeting card envelope
+Self-addressed stamped envelope
+Return envelope
+Picture postcard
+Stamped postcard
+Prepaid postage
+Postage meter
+Postage label
+Return label
+Prepaid label
+Barcode label
+QR code
+Customs declaration
+International mail form
+Hold mail form
+Mail forwarding form
+Passport application
+Passport photo booth
+Passport camera
+Passport photos backdrop
+Passport office
+Passport agent
+Birth certificates
+Driver's license
+ID
+Photo ID
+Selective service form
+Voter registration form
+Job application
+Hiring poster
+Now hiring sign
+Recruitment poster
+FBI wanted poster
+Most wanted list
+Missing persons poster
+Missing child poster
+Amber alert poster
+Scam warning poster
+Mail fraud poster
+Postal inspector poster
+Postal rates chart
+Price list
+Rate chart
+Zip code book
+Phone book
+Directory
+Wall clock
+Calendar
+Hours of operation sign
+Holiday hours sign
+Flag pole
+Flagpole
+State flag
+POW flag
+Eagle emblem
+Postal eagle
+Post office sign
+Building sign
+Brick building
+Columns
+Front steps
+Glass doors
+Double doors
+Door handle
+Push bar
+Accessible parking
+Handicap sign
+Bike rack
+Sidewalk
+Mailbox outside
+Blue mailbox
+Drive-up mailbox
+Drive-thru mailbox
+Collection box
+Drop box
+Letter drop
+Package drop
+Package drop box
+Slot for letters
+Out of town slot
+Local mail slot
+Stamps only slot
+Post office boxes|postal boxes
+Mailboxes wall
+Brass mailboxes
+Combination lock
+Key lock
+Smart lockers
+Package pickup window
+Pickup notice
+Missed delivery slip|delivery notice
+Yellow slip
+Green card
+Certified mail receipt
+Return receipt
+Domestic return receipt
+Signature confirmation
+Proof of mailing
+Certificate of mailing
+Tracking receipt
+Self-checkout kiosk|automated postal center
+Stamp vending machine
+Coin machine
+ATM
+Change machine
+Kiosk screen
+Touchscreen
+Computer screen
+TV screen
+Digital sign
+Price tag
+Display rack
+Display case
+Shelves of boxes
+Supply aisle
+Retail display
+Greeting cards rack
+Gift cards display
+Collectible stamps
+Stamp album
+First day covers
+Stamp sheets
+Stamp booklets
+Stamp coils
+Rolls of stamps
+Flag stamps
+Love stamps
+Holiday stamps
+Wedding stamps
+Celebrity stamps
+Elvis stamp
+Animal stamps
+Bird stamps
+Flower stamps
+Space stamps
+Superhero stamps
+Postage stamps
+Stamped envelopes
+Pre-stamped envelopes
+Aerogramme
+Air mail envelope
+Airmail sticker
+Air mail
+Priority sticker
+Do not bend sticker
+Handle with care sticker
+This side up sticker
+Perishable sticker
+Live animals sticker
+Hazmat label
+Battery warning sign
+Prohibited items sign
+No firearms sign
+Hazardous materials poster
+Lithium battery poster
+Packing guide poster
+Shipping options poster
+Mailing tips poster
+Postal history poster
+Stamp poster
+Holiday shipping deadlines poster
+Christmas tree
+Holiday decorations
+Toys for Tots box
+Operation Santa letters
+Santa letters
+Canvas bag
+Mail hamper
+Mail cart
+Hand truck
+Dolly
+Pallet
+Pallet jack
+Forklift
+Conveyor
+Sorting table
+Pigeonholes
+Sorting case
+Letter sorting machine
+Mail tubs
+Flats
+Trays of mail
+Bundles of letters
+Stacks of mail
+Piles of packages
+Parcels
+Boxes stacked high
+Big boxes
+Heavy box
+Damaged package
+Crushed box
+Wet box
+Torn envelope
+Lost package
+Unclaimed packages
+Undeliverable mail
+Dead letter
+Postage due
+Insufficient postage stamp
+Return to sender stamp
+Received stamp
+Fragile label
+Package scale
+Letter scale
+Digital scale
+Weighing scale
+Ruler
+Measuring tape
+Tape measure
+Calipers
+Mail truck parked
+LLV|long life vehicle
+Next generation delivery vehicle
+Postal van
+Mail van
+Delivery van
+Delivery truck
+Semi truck
+Tractor trailer
+Postal jeep
+Mail jeep
+Postal bicycle
+Mail cart pushcart
+Mail satchel
+Shoulder bag
+Postal uniform
+Postal hat
+Pith helmet
+Mail carrier shorts
+ID badge
+Lanyard
+Walkie talkie
+Scanner gun
+Handheld scanner
+Mobile delivery device
+Delivery confirmation
+Dog spray
+Dog warning card
+Customers' kids
+Babies
+Toddlers
+Elderly people
+Grandparents
+Business people
+Small business owners
+eBay sellers
+Etsy sellers
+Students
+Tourists
+Postmistress
+Window clerk
+Retail associate
+Mail handler
+Rural carrier
+City carrier
+Police officer
+Postal police
+Postal inspector
+Mailroom
+Back room
+Break room
+Office
+Manager's office
+Time clock
+Punch card
+Employee notices
+Union posters
+Safety posters
+Labor law poster
+OSHA poster
+Fire extinguisher
+Fire exit sign
+Smoke detector
+Sprinkler
+Ceiling fan
+Air conditioner
+Fluorescent lights
+Light fixtures
+Windows
+Blinds
+Tile floor
+Carpet
+Floor mat
+Doormat
+Rug
+Plants
+Potted plant
+Fake plant
+Mural
+Painting
+Old mural
+WPA mural
+Plaque
+Dedication plaque
+Cornerstone
+Portrait of the president
+Postmaster general portrait
+Photo of the president
+Water cooler
+Coffee pot
+Lost and found
+Pen cup
+Pencil
+Crayons
+Coloring sheet
+Lollipops
+Candy jar
+Dog treats
+Bowl of dog treats
+Service dog
+Guide dog
+Cat
+Post office cat
+Bees
+Chickens
+Ducklings
+Crickets
+Worms
+Live bait
+Queen bees
+Box of bees
+Honeybees
+Turkey poults
+Baby ducks
+Peeping box
+Air holes
+Ventilated box
+Plants in boxes
+Seeds
+Bulbs
+Medicine
+Prescriptions
+Pills
+Vitamins
+Contact lenses
+Glasses
+Checks in the mail
+Social Security checks
+Tax returns
+Tax refund
+IRS forms
+W-2 forms
+Bills to pay
+Credit card bills
+Utility bill
+Electric bill
+Phone bill
+Statements
+Bank statements
+Coupons
+Coupon books
+Flyers
+Advertisements
+Circulars
+Ads
+Pizza menus
+Mailers
+Postcard ads
+Jury summons
+Court papers
+Legal documents
+Contracts
+Deeds
+Documents
+Diplomas
+Report cards
+College acceptance letter
+Acceptance letters
+Rejection letters
+Fan mail
+Thank you cards
+Get well cards
+Sympathy cards
+Graduation cards
+Valentine cards
+Valentines
+Easter cards
+Mother's Day cards
+Father's Day cards
+Anniversary cards
+Baby shower invitations
+Party invitations
+Invitations
+RSVP cards
+Save the dates
+Announcements
+Holiday letters
+Christmas letters
+Pen pal letters
+Letters from camp
+Letters to soldiers
+Care packages
+Military mail
+APO address
+Mail for overseas troops
+Gift boxes
+Presents
+Gifts
+Wrapped gifts
+Birthday presents
+Christmas presents
+Christmas packages
+Crowds
+Last-minute shoppers
+Boxes of cookies
+Fruitcake
+Cookies
+Books
+Magazine subscriptions
+Comic books
+Seed catalog
+Sears catalog
+Toy catalog
+Shoe boxes
+Clothes
+Shoes
+Electronics
+Laptops
+Video games
+DVDs
+CDs
+Records
+Vinyl records
+Photographs
+Photos
+Film rolls
+Artwork
+Framed pictures
+Tires
+Car parts
+Auto parts
+Tools
+Guitars
+Musical instruments
+Coolers
+Ice packs
+Dry ice
+Frozen food
+Cheese
+Coffee
+Tea
+Candy
+Chocolate
+Postal money order
+Gift certificate
+Cash
+Change
+Credit card
+Debit card
+Cell phones
+Smartphone
+Tablet
+Headphones
+Earbuds
+Sunglasses
+Hats
+Coats
+Raincoat
+Snow boots
+Leaves
+Pigeons
+Birds
+Sparrows
+Squirrels
+Dogs on leashes
+Dog leash
+Shopping carts
+Wagons
+Keychains
+Parked cars
+Cars
+Trucks parked
+Bikes parked
+Scooters
+Motorcycles
+Bus stop
+Traffic cone
+Streetlight
+Street sign
+Stop sign
+Crosswalk
+Fire hydrant
+Trees
+Bushes
+Flowers
+Grass
+Benches outside
+Picnic table
+Trash cans outside
+Recycling bin
+Paper recycling
+Junk mail bin
+Waste basket
+Garbage
+Cardboard pile
+Broken boxes
+Packing materials
+Foam peanuts
+Styrofoam
+Bubble wrap roll
+Air bags packing
+Crinkle paper
+Tissue paper
+Kraft paper
+Brown paper
+Butcher paper
+Wrapping paper
+Ribbon
+Zip ties
+Straps
+Labels and tags
+Hang tags
+Luggage tags
+Address book
+Pen and paper
+Notebook
+Envelope sealer
+Envelope opener
+Letter opener
+Stamp pad
+Stamp ink
+Cancellation stamp
+Cancellation machine
+Hand stamp
+Postmark ink
+Postal cancellation
+Pictorial postmark
+Special postmark
+Commemorative envelope
+Stamp collectors
+Philatelists
+Stamp club
+Coin collectors
+Collectors
+Tour group
+School field trip
+Kids on a field trip
+Children
+Teenagers
+Moms
+Dads
+Families
+Neighbors
+Impatient customer
+Angry customer
+Complaint card
+Customer survey
+Comment card
+Suggestion box
+Survey sign
+Customer service number
+Phone number poster
+Website address
+USPS website
+Informed Delivery poster
+Click-N-Ship poster
+Hold for pickup
+General delivery
+Will call
+Pick up window
+Parcel pickup
+Notice slips
+Forms rack
+Forms table
+Writing table
+Writing desk
+Standing desk
+Customer counter
+Lobby counter
+Side counter
+Table

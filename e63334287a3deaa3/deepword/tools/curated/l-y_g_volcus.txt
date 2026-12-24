@@ -36,3 +36,249 @@ Valles Caldera
 Augustine
 Pavlof
 Punchbowl Crater
+
+
+[add]
+Mount Mazama|mazama
+North Sister
+Middle Sister
+Diamond Peak
+Mount Bailey
+Maiden Peak
+Mount Scott
+Hayrick Butte
+Hoodoo Butte
+Sand Mountain
+Nash Crater
+Little Belknap
+Collier Cone
+Black Crater
+Four-in-One Cone
+Yapoah Crater
+Olallie Butte
+Sisi Butte
+Tumalo Mountain
+Ball Butte
+Cayuse Crater
+Le Conte Crater
+Wuksi Butte
+Davis Lake volcanic field
+Pelican Butte
+Brown Mountain
+Aspen Butte
+Union Peak
+Howlock Mountain
+Cowhorn Mountain
+Tipsoo Peak
+Red Cone
+Timber Crater
+Bald Crater
+West Crater
+Lemei Rock
+Big Lava Bed
+Tumac Mountain
+Sherman Crater
+Boring Lava Field|boring volcanic field
+Larch Mountain
+Mount Sylvania
+Powell Butte
+Rocky Butte
+Mount Talbert
+Brokeoff Mountain|mount tehama brokeoff
+Prospect Peak
+Mount Harkness
+Raker Peak
+Reading Peak
+Shastina
+Glass Mountain
+Little Glass Mountain
+Mammoth Crater
+Schonchin Butte
+Lava Beds
+Panum Crater
+Black Point
+Paoha Island
+Negit Island
+Inyo Craters
+Coso Volcanic Field
+Big Pine Volcanic Field
+Lavic Lake Volcano
+Cima Volcanic Field
+Salton Buttes
+Obsidian Butte
+Red Hill
+Mullet Island
+Rock Hill
+Mount Saint Helena|mount st helena
+Morro Rock
+Bishop Peak
+Nine Sisters
+Pinnacles
+Lunar Crater
+Lunar Crater Volcanic Field
+Easy Chair Crater
+Fortification Hill
+Lathrop Wells
+Crater Flat
+Ice Springs
+Tabernacle Hill
+Veyo Volcano|veyo
+Snow Canyon
+Humphreys Peak
+Merriam Crater
+Colton Crater
+O'Leary Peak
+Kendrick Peak
+Sitgreaves Mountain
+Bill Williams Mountain
+Elden Mountain|mount elden
+Red Mountain
+Strawberry Crater
+Uinkaret Volcanic Field
+Vulcan's Throne|vulcans throne
+Mount Trumbull
+San Carlos Volcanic Field
+Springerville Volcanic Field
+Hopi Buttes
+San Francisco Volcanic Field
+Shiprock
+Zuni-Bandera Volcanic Field
+Bandera Crater
+El Malpais
+Carrizozo Malpais
+Little Black Peak
+Kilbourne Hole
+Hunts Hole
+Aden Crater
+Potrillo Volcanic Field
+Raton-Clayton Volcanic Field
+Sierra Grande
+Rabbit Ear Mountain
+Albuquerque Volcanoes
+Cabezon Peak
+Jemez Mountains
+Big Southern Butte
+Hell's Half Acre
+Wapi Lava Field
+Kings Bowl
+Island Park Caldera
+Henry's Fork Caldera
+Cedar Butte
+East Butte
+Middle Butte
+China Hat
+Kilauea Iki
+Puu Waawaa|pu'u wa'awa'a
+Hanauma Bay
+Molokini
+Puu Ohia|tantalus
+Round Top
+Salt Lake Crater|aliamanu crater
+Mauna Iki
+Lanai
+West Molokai
+Penguin Bank
+Nihoa
+Mokuaweoweo Caldera
+Waialeale|mount waialeale
+Puu Kukui
+Tutuila
+Vailulu'u Seamount|vailuluu
+Anatahan
+Pagan
+Agrihan
+Asuncion
+Maug
+Farallon de Pajaros|uracas
+Guguan
+Alamagan
+Sarigan
+Mount Torbert
+Mount Gerdine
+Crater Peak
+Black Peak
+Kupreanof
+Fisher Caldera
+Atka
+Mount Cerberus
+Segula
+Mount Drum
+Mount Sanford
+Capital Mountain
+Ingakslugwat Hills
+Nunivak Island
+Saint Paul Island
+Imuruk Lake Volcanic Field
+Espenberg Maars|devil mountain lakes
+Kookooligit Mountains
+Togiak Volcanic Field
+Ukinrek Maars
+Gas Rocks
+Behm Canal
+Duncan Canal
+Mount Kejulik
+Axial Seamount
+Pilot Knob
+Uvalde Volcanic Field
+Mount Saint Augustine
+Mount Veniaminof
+Mount Aniakchak|aniakchak caldera
+Wrangell Volcanic Field
+Pu'u Puai|puu puai
+Kapoho Crater
+Rabbit Island|manana island
+Ulupau Crater
+Little Hebe
+Wizard Island
+Crater Rock
+Ulupau Head
+The Husband
+The Wife
+Paulina Peak
+Big Obsidian Flow
+Jordan Craters
+Four Craters Lava Field
+Crooked River Caldera
+Burney Mountain
+Hat Creek
+Sugarloaf Peak
+Obsidian Dome
+Golden Trout Creek Volcanic Field
+Dish Hill
+Pauahi Crater
+Keanakakoi Crater
+Heiheiahulu
+Napau Crater
+Makaopuhi Crater
+Alae Crater
+Hiiaka Crater
+Puhimau Crater
+Puu Poliahu
+Makalapa Crater
+Puu Olai
+Kauhako Crater
+Palawai Basin
+Kilohana Crater
+Lehua Island
+Kaula
+Chuginadak
+Akun
+Kruzof Island
+Ruby Mountain
+Agassiz Peak
+Redondo Peak
+Ute Mountain
+San Antonio Mountain
+Lucero Volcanic Field
+McCartys Flow
+Inferno Cone
+Big Cinder Butte
+Huckleberry Ridge Caldera
+Esmeralda Bank
+Zealandia Bank
+Ruby Seamount
+Mole Hill
+Trimble Knob
+Mount Rainier|tahoma
+Mount Adams|pahto
+Mount St. Helens|loowit

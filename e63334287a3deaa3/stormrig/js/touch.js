@@ -25,26 +25,31 @@
     bird: [
       ['fire', 'bolt', 'Blast', 70, 74, 92, { show: can('fire') }], ['aim', 'heavy', 'Heavy', 158, 48, 64, { show: can('fire') }], ['sprat', 'fish', 'Sprats', 154, 122, 62, { show: can('sprat'), k: function (P) { return 1 - Math.max(0, P.spratT) / SR.TUNING.fly.spratCool; } }],
       ['beam', 'light', 'Light', 98, 172, 62, { show: can('beam'), k: function (P) { return P.charge; } }], ['melee', 'fist', 'Punch', 36, 158, 56, { show: can('melee'), label: function (P) { return P.height > 6 && P.mode !== 'ground' ? 'Dive' : 'Punch'; } }],
-      ['crouch', 'down', 'Down', 36, 222, 54, { show: can('fly') }], ['jump', 'up', 'Up', 36, 284, 54, {}],
+      ['crouch', 'down', 'Down', 36, 222, 54, { show: function (P) { return P.can.fly !== false && !P.lame; } }], ['jump', 'up', 'Up', 36, 284, 54, { show: function (P) { return (P.can.fly !== false || P.can.jump !== false) && !P.lame; } }],
       ['storm', 'storm', 'Catch', 166, 192, 58, { show: function (P) { return P.can.storm !== false && G.level && G.level.storm && !near(); }, k: function (P) { return 1 - Math.max(0, P.stormT) / SR.TUNING.fly.stormT; }, hot: function (P) { return P.stormT <= 0 && P.charge < 1 || P.pull; } }], USE ],
     kettle: [
       ['fire', 'fist', 'Ram', 70, 74, 94, { show: can('punch') }], ['aim', 'rivet', 'Rivets', 160, 48, 66, { show: can('rivet'), k: function (P) { return P.S.jam > 0 ? 0 : 1 - P.heat; } }], ['sprat', 'hook', 'Hook', 156, 124, 62, { show: can('hook'), k: function (P) { return 1 - Math.max(0, P.S.hookCool) / 1.4; } }],
-      ['beam', 'steam', 'Boil', 98, 174, 64, { show: can('boil'), k: function (P) { return P.steam / .45; }, hot: function (P) { return P.steam > .97; } }], ['melee', 'slam', 'Slam', 36, 160, 56, { show: can('slam') }], ['jump', 'hop', 'Hop', 36, 224, 54, { show: can('hop') }], USE ],
+      ['beam', 'steam', 'Boil', 98, 174, 64, { show: can('boil'), k: function (P) { return P.steam / .45; }, hot: function (P) { return P.steam > .97; } }], ['melee', 'slam', 'Slam', 36, 160, 56, { show: can('slam'), k: function (P) { return P.steam / .15; } }], ['jump', 'hop', 'Hop', 36, 224, 54, { show: can('hop') }], USE ],
     foot: [
       ['crouch', 'duck', 'Duck', 62, 66, 76, { label: function (P) { return P.crouch ? 'Stand' : 'Duck'; } }], ['fire', 'toss', 'Throw', 146, 48, 62, { show: function (P) { return P.canThrow && !P.carrying; } }], ['jump', 'roll', 'Roll', 60, 146, 56, { show: function (P) { return !P.carrying; } }], ['use', 'use', 'Use', 134, 124, 74, { show: near, hot: near }] ],
     job: [ ['fire', 'press', 'Press', 84, 88, 112, { show: function () { var k = SR.Build.cur.kind; return k !== 'wind' && k !== 'lens'; } }] ],
     cine: [ ['jump', 'skip', 'Skip', 54, 46, 64, { k: function () { return SR.In.held('jump') / .7; } }] ]
   };
-  var TOP = [ ['pause', 'pause', '', 34, 34, 46, {}], ['objective', 'flag', '', 90, 34, 46, { show: function (P) { return P.kind === 'foot'; } }] ];
+  var TOP = [ ['pause', 'pause', '', 34, 34, 46, {}], ['objective', 'flag', '', 90, 34, 46, { show: function () { return !!SR.Hud.marks.goal; } }] ];
   function button(d, top) {
     var b = document.createElement('button'), o = d[6]; b.type = 'button'; b.className = 'tb hide'; b.setAttribute('data-act', d[0]); b.setAttribute('data-no-ad-refresh', ''); b.tabIndex = -1; b.setAttribute('aria-label', SR.t(d[2] || (d[0] === 'pause' ? 'Pause' : 'Show the way')));
     b.innerHTML = (o.k ? '<svg class="rg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="47.5" pathLength="100"/></svg>' : '') + '<svg class="ic" viewBox="0 0 24 24">' + ICON[d[1]] + '</svg>' + (d[2] ? '<span>' + SR.t(d[2]) + '</span>' : '');
     return { el: b, d: d, o: o, top: top, on: false, ring: b.querySelector('.rg circle'), text: b.querySelector('span'), k: -1, lab: d[2], hot: false };
   }
   function place() {
-    var w = innerWidth, h = innerHeight, k = M.clamp(Math.min(w, h) / 390, .84, 1.28); if (h < 340) k = Math.min(k, h / 360); N.k = k;
+    var w = innerWidth, h = innerHeight, k = M.clamp(Math.min(w, h) / 390, .84, 1.28); if (w < 2 || h < 2) return; if (h < 340) k = Math.min(k, h / 360); N.k = k;
     for (var s in sets) sets[s].forEach(function (b) { var d = b.d, z = Math.round(d[5] * k), e = b.el.style, edge = b.top ? 'top' : 'bottom'; e.width = e.height = z + 'px'; e.right = 'calc(env(safe-area-inset-right,0px) + ' + Math.round(d[3] * k - z / 2) + 'px)'; e[edge] = 'calc(env(safe-area-inset-' + edge + ',0px) + ' + Math.round(d[4] * k - z / 2) + 'px)'; e.fontSize = Math.max(11, 12.5 * k * (d[5] > 80 ? 1.1 : 1)).toFixed(1) + 'px'; });
+    for (s in sets) sets[s].forEach(function (b) { var c = getComputedStyle(b.el), z = parseFloat(b.el.style.width) || 0; b.r = z / 2; b.x = w - (parseFloat(c.right) || 0) - b.r; b.y = b.top ? (parseFloat(c.top) || 0) + b.r : h - (parseFloat(c.bottom) || 0) - b.r; });   // (for over)
+    // where the flier's buttons begin, for the gauges: from the left, and from the bottom (the browser knows how much a notch takes)
+    N.left = w; N.high = 0; sets.bird.forEach(function (b) { if (b.d === SETS.bird[SETS.bird.length - 1]) return; var c = getComputedStyle(b.el), z = Math.round(b.d[5] * k); N.left = Math.min(N.left, w - (parseFloat(c.right) || 0) - z); N.high = Math.max(N.high, (parseFloat(c.bottom) || 0) + z); });
   }
+  // is there a button on screen at this place, or nearer to it than m?
+  N.over = function (x, y, m) { for (var s in sets) for (var i = 0, l = sets[s]; i < l.length; i++) if (l[i].on && Math.hypot(x - l[i].x, y - l[i].y) < l[i].r + m) return true; return false; };
   N.init = function (el) {
     host = el; if (!host || !SR.touch) return; host.innerHTML = '<div id="tStick"><div id="tKnob"></div></div>';
     for (var s in SETS) sets[s] = SETS[s].map(function (d) { return button(d); }); sets.top = TOP.map(function (d) { return button(d, true); }); for (s in sets) sets[s].forEach(function (b) { host.appendChild(b.el); });
@@ -52,7 +57,7 @@
   };
   function want(P) { if (!P) return ''; if (SR.Build && SR.Build.cur) return 'job'; if (G.cine) return N.skip === false ? '' : 'cine'; if (P.dead) return ''; return SETS[P.kind] ? P.kind : ''; }
   N.frame = function () {
-    if (!host || !sets.top) return; var P = G.player, s = G.paused ? '' : want(P); N.set = s; host.classList.toggle('ghost', SR.In.dev === 'pad'); host.classList.toggle('still', s === 'cine' || s === 'job' || !s);
+    if (!host || !sets.top) return; var P = G.player, s = G.paused || SR.Hud.gone ? '' : want(P); N.set = s; host.classList.toggle('ghost', SR.In.dev === 'pad'); host.classList.toggle('still', s === 'cine' || s === 'job' || !s);
     for (var n in sets) for (var i = 0, l = sets[n]; i < l.length; i++) {
       var b = l[i], o = b.o, on = !!P && (n === s || n === 'top' && s !== '' && s !== 'cine') && (!o.show || !!o.show(P)); if (on !== b.on) { b.on = on; b.el.classList.toggle('hide', !on); } if (!on) continue;
       if (o.k) { var k = Math.round(M.sat(o.k(P)) * 50) / 50; if (k !== b.k) { b.k = k; b.ring.style.strokeDasharray = k * 100 + ' 100'; b.el.classList.toggle('low', k < 1); } }

@@ -42,3 +42,359 @@ Excalibur
 jump rope
 pencil sharpener with a crank
 Big Dipper
+
+[add]
+Frying pan
+Dutch oven
+Roasting pan
+Pressure cooker
+Stockpot
+Double boiler
+Griddle
+Saucier
+Braiser
+Tamagoyaki pan
+Omelette pan
+Aebleskiver pan
+Pizza peel
+Panini press
+Pie iron|sandwich iron
+Chestnut roaster
+Warming pan|bed warmer
+Colander
+Baking dish
+Coffee mug
+Tankard
+Travel mug
+Camp mug
+Enamel mug
+Espresso cup
+Demitasse
+Creamer|cream jug
+Water pitcher
+Ewer
+Urn
+Loving cup
+Stanley Quencher|stanley tumbler
+French press
+Moka pot
+Percolator
+Coffee carafe
+Cezve|ibrik
+Samovar
+Butter churn
+Ice pick
+Ice bucket
+Grill brush
+Basting brush
+Pastry brush
+Melon baller
+Apple corer
+Mandoline
+Salad spinner
+Egg beater
+Hand mixer
+Immersion blender|hand blender
+Food mill
+Potato ricer|ricer
+Rice paddle
+Fish spatula
+Cake server
+Mezzaluna
+Ulu
+Honing steel
+Knife sharpener
+Air fryer basket|air fryer
+Fry basket
+Fondue pot
+Serving tray
+Cake carrier
+Pie carrier
+Lunch pail
+Barbecue grill|grill
+Smoker
+Fireplace poker|poker
+Fireplace tongs
+Bellows
+Coal scuttle
+Ash bucket
+Trash can
+Recycling bin
+Sewing machine
+Typewriter case
+Boombox
+Radio
+Box fan
+Space heater
+Dehumidifier
+Shop vac
+Carpet cleaner
+Steam mop
+Swiffer
+Carpet sweeper
+Rug beater
+Toilet brush
+Scrub brush
+Dish brush
+Bottle brush
+Lint roller
+Clothes steamer|garment steamer
+Laundry hamper
+Litter scoop
+Pooper scooper
+Pet brush
+Aquarium net|fish net
+Butterfly net
+Fishing net
+Landing net
+Crab net
+Pool skimmer
+Pool brush
+Putty knife
+Paint scraper
+Utility knife|box cutter
+Wire strippers
+Bolt cutters
+Tin snips
+Grass shears
+Edger
+String trimmer
+Rototiller|tiller
+Snowblower
+Pressure washer
+Paint sprayer
+Heat gun
+Sander
+Belt sander
+Orbital sander
+Angle grinder
+Router
+Jigsaw
+Circular saw
+Nail gun
+Staple gun
+Rivet gun
+Grease gun
+Impact driver
+Rotary tool|dremel
+Hand plane|plane
+Spokeshave
+Awl
+Gimlet
+Brace and bit
+Hand drill
+Auger
+Post driver
+Pickaroon
+Peavey
+Splitting maul|maul
+Adze
+Mattock
+Pulaski
+Tamper
+Concrete float|float
+Mortar hawk|hawk
+Pipe wrench
+Monkey wrench
+Torque wrench
+Adjustable wrench
+Ratchet
+Breaker bar
+Vise grips|locking pliers
+Needle-nose pliers|needle nose pliers
+Channellock pliers|channel locks
+Wire brush
+Hand truck|dolly
+Pallet jack
+Garden cart
+Rickshaw
+Push mower
+Reel mower
+Seed spreader|fertilizer spreader
+Cultivator
+Dandelion weeder|weeder
+Bulb planter
+Dibber
+Hand rake
+Leaf rake
+Garden fork
+Broadfork
+Hose reel
+Hose nozzle|spray nozzle
+Ab roller|ab wheel
+Resistance bands
+Push-up handles|push up bars
+Hand grip strengthener|hand grips
+Rowing machine
+Pickleball paddle
+Squash racket
+Racquetball racket
+Cricket bat
+Polo mallet
+Croquet mallet
+Hurley
+Field hockey stick
+Putter
+Shuffleboard cue
+Snow tube
+Kite spool
+Scooter
+Space hopper|hopper ball
+Rocking horse
+Spring rider
+Seesaw
+Merry-go-round
+Jet ski
+Snowmobile
+ATV
+Dirt bike
+Moped
+Dagger
+Saber|sabre
+Rapier
+Katana
+Cutlass
+Scimitar
+Broadsword
+Longsword
+Claymore
+Mace
+Flail
+Morning star
+War hammer
+Battle axe
+Tomahawk
+Bowie knife
+Kukri
+Tonfa
+Shield
+Mjolnir|thors hammer
+Master Sword
+Keyblade
+Buster Sword
+Pail
+Milk pail
+Feed bucket
+Fire bucket
+Bait bucket
+Oil lamp
+Chamberstick|candle holder
+Jerry can
+Tool chest
+Sewing box
+Ice chest
+Sports bottle
+Growler
+Milk crate
+Purse
+Handbag
+Satchel
+Carpet bag
+Cosmetic bag|makeup bag
+Toiletry bag
+Camera bag
+Instrument case
+Violin case
+Trumpet case
+Saxophone case
+Attaché case|attache case
+Hatbox
+Footlocker
+Carry-on|carry on bag
+Garment bag
+Weekender bag
+Boston bag
+Bucket bag
+Kelly bag
+Birkin bag
+Speedy bag
+Neverfull
+Lady Dior
+Shopping basket
+Hand basket
+Wicker basket
+Bushel basket
+Flower girl basket
+Moses basket
+Infant car seat|car seat
+Pram|baby carriage
+Jogging stroller
+Luggage cart
+Utility cart
+Bar cart
+Tea trolley
+Rollator
+Cane
+Gear shift|gear stick
+Handbrake|parking brake
+Throttle
+Boat tiller
+Ship's wheel|ships wheel
+Winch
+Windlass
+Capstan
+Claw machine
+Camcorder|video camera
+Bullhorn
+Spotlight
+Fire hose
+Tire inflator
+Hand pump
+Spray gun
+Super Soaker
+Bubble wand
+Bubble gun
+Paint pole
+Ice scraper
+Snow brush
+Back scratcher
+Shoehorn
+Lint brush
+Clothes brush
+Shoe brush
+Nail brush
+Grabber|reacher grabber
+Litter picker|trash grabber
+Truck tailgate|tailgate
+Locker
+Kitchen drawer
+Cupboard
+China cabinet
+Armoire
+Nightstand
+Hutch
+Sideboard
+Toy chest
+Hope chest
+Steamer trunk
+Vault
+Trapdoor
+Hurdy-gurdy|hurdy gurdy
+Music box
+Barrel organ
+Handbell
+Baby rattle|rattle
+Push walker|baby walker
+Bubble mower
+Corn popper
+Toy lawn mower
+Toy vacuum
+Doll stroller
+Cozy Coupe
+Sit 'n Spin|sit n spin
+Beyblade launcher
+Paddle ball
+Kendama|cup and ball
+Toy sword
+Teether
+Hair straightener|flat iron
+Curling wand
+Hot air brush
+Handheld vacuum|dustbuster
+Stick vacuum
+Steam iron
+Massage gun
+Barcode scanner
+Price gun
+Radar gun
+Thermometer gun
