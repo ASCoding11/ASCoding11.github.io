@@ -749,5 +749,9 @@
 {"area": "villages", "name": "Brisas del Caribe, the white fence and the casita, E 3rd St", "at": [2221, 1.7, 3296, 5, 2]},
 {"area": "villages", "name": "Orchard Alley, E 4th St", "at": [2492, 1.7, 3240, 185, 3]},
 {"area": "villages", "name": "Judson Memorial Church and its tower", "at": [512, 1.7, 3170, 165, 22]},
+{"area": "downtown", "name": "Battery Park City from the river: 200 Rector Place, 99 and 70 Battery Place", "at": [98, 3, 6248, 69, 14]},
+{"area": "downtown", "name": "200 Rector Place's red crown and the curved glass of 70 Battery Place", "at": [145, 3, 6342, 56, 16]},
+{"area": "downtown", "name": "10 Little West Street, its glass sail, from Pier A", "at": [520, 2, 6590, 338, 20]},
+{"area": "downtown", "name": "49 Chambers Street and its blind red wall", "at": [850, 30, 5150, 45, 5]},
 {"end": "add your views above this line, one a line, each with a comma"}
 ]
