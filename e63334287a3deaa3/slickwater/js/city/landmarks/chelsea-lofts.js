@@ -9,9 +9,15 @@
  */
 (function () {
   'use strict';
-  var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, P0 = { plain: true }, LOOK = {};
-  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#624037'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'] };
-  var TRIM = { lime: 'lime', marble: 'marble', terra: 'terra', buff: 'terra', tan: 'lime', red: 'lime', deep: 'brown', brown: 'brown', grey: 'grey' };
+  var L = RP.Landmarks, S = L.style, V = RP.Villages, D = L.D, PI = Math.PI, P0 = { plain: true };
+  // open: a shop in every bay, no roll gate · boards: painted panels in some of the sashes above · blade: a tall sign that stands out, [metres from the left end of side `side`, words]
+  var LOOK = { '558 7 Av': { c: 'dark', open: true, boards: true, side: 3, blade: [29.6, 'BIFF & POW'] } };   // (the low black corner of West 40th, after an open photo of 2023; the comics upstairs)
+  // which lofts have windows and no shops on the street: r[11] is 1 (a school, a parish house), or r[11] is a list (the low wings at the back, from the newer tools) and no shop is known along its
+  // wall: those by name. (A list alone does not say it: for a while it took the shops from 213 lofts.) After new lofts with a list: look for a front of shops.bin along each wall
+  var NOSHOP = {}; '10 Jones|10-16 Bleecker|107-109 West 13th|115 East 54th|119 East 54th|120 East 55th|123-127 Bank|125 East 56th|140 Sullivan|155-161 Waverly Place|16 East 55th|171-173 MacDougal|209 West 40|215 West 40|221 East 30th|23 Jane|238 East 26th|242 West 38|245 West 55|25 Jane|253 West 35|27-31 Bleecker|32-36 Bleecker|320 East 57th|326 West 48|33-37 Bethune|357-359 West 12th|383-389 Lafayette|39 West 8th|4-6 Washington Place|402-408 Lafayette|408 West 58|415 East 57th|429 West 53|43 Great Jones|430 East 57th|430 West 55|432 West 45|438 West 51|442 West 49|444 East 57th|451 West 54|455 East 57th|46 Great Jones|5 Av 2498|5 Av 2596|50 Bond|500 Madison Av|53 Downing|55 Great Jones|59 Bank|59-61 Barrow|605 West 47|615 West 50|620 West 52|633 West 44|634 West 52|68 Jane|7-9 Bond|715-727 Broadway|759 Greenwich|777-781 Washington|88-90 Jane|Av C 2646|Av D 2580|E 10 St 829|E 10 St 843|E 11 St 822|E 11 St 857|E 11 St 873|E 12 St 822|E 12 St 843|E 13 St 810|Mercer St 846|Morton St -174|Perry St -496|Vandam St -14|W 13 St 381|Washington Pl 817'.split('|').forEach(function (n) { NOSHOP[n] = 1; });
+  function plain(r) { return Array.isArray(r[11]) ? NOSHOP[r[0]] : r[11]; }
+  var WALL = { lime: ['stone', '#b3a994'], marble: ['stone', '#c4c0b4'], terra: ['stucco', '#bfb49c'], buff: ['brickbuff', '#a59473'], tan: ['brickbuff', '#8a785f'], red: ['brick', '#7d5548'], deep: ['brick', '#624037'], brown: ['stone', '#6b5546'], grey: ['concrete', '#99978f'], dark: ['stucco', '#403f42'] };
+  var TRIM = { lime: 'lime', marble: 'marble', terra: 'terra', buff: 'terra', tan: 'lime', red: 'lime', deep: 'brown', brown: 'brown', grey: 'grey', dark: 'dark' };
   Object.keys(WALL).forEach(function (c) {
     var n = 'lf' + c, w = WALL[c], f = /red|deep|brown/.test(c) ? '#26302b' : '#34352f';
     S(n, { kind: 1, bay: 5.4, fh: 4, w: 4.3, h: 2.55, sill: 0.8, n: 3, mw: 0.2, dep: 0.36, px: 1, py: 2, fr: 0.07, tex: w[0], wall: w[1], mu: f, bl: 0.4, lit: 0.9, e: 0.7, rough: 0.85 });
@@ -20,6 +26,7 @@
     S(n + 'B', { bay: 5.4, fh: 4.4, w: 4.3, h: 3.4, sill: 0.5, n: 3, py: 2, dep: 0.45, bl: 0.2 }, n); S(n + 'G', { bay: 5.4, fh: 5, w: 4.4, h: 3.5, sill: 0.55, n: 1, px: 3, py: 1, dep: 0.5, bl: 0, lit: 3 }, n);
     S(n + 'P', { kind: 0 }, n); S(n + 'R', { kind: 0, jh: 0.62, jw: 1.2 }, n); S(n + 'K', { bay: 4.2, w: 1.5, h: 1.9, sill: 1, n: 1, mw: 0, px: 3, py: 4, fr: 0.045, dep: 0.16, tex: 'brick', wall: c === 'buff' || c === 'terra' || c === 'lime' ? '#8a7a68' : '#6d544a', e: 1.6 }, n);
   });
+  S('lfBoard', { kind: 0, tex: 'stucco', wall: '#6a2468', rough: 0.6 }); S('lfBurst', { kind: 0, tex: 'stucco', wall: '#d9a92c', rough: 0.6 });
   var PT = ['black', 'green', 'red', 'navy', 'wood', 'cream', 'teal', 'grey'];
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; }
   // the parts of a building: heights of base, shaft and top, and what each is made of
@@ -73,6 +80,11 @@
         if (q.t === 'gothic') V.slab(k, x - 0.3, x + 0.3, q.y1, q.H + 1.3, 0.3, w + 'P'); else if (q.t === 'plain' || q.t === 'round') V.slab(k, x - 0.34, x + 0.34, q.y1, q.H - q.hc - (q.t === 'round' ? q.nt * q.f : 0), 0.18, w + 'P');
       }
       if (q.t === 'beaux' || q.t === 'round') { var c = Math.max(2, Math.round(len / 1.35)), ch = q.H - q.hc + 0.15; for (a = 0; a < c; a++) { x = (a + 0.5) * len / c; V.slab(k, x - 0.13, x + 0.13, ch, ch + 0.75, q.t === 'beaux' ? 0.7 : 0.4, (q.t === 'beaux' ? tr : w) + 'P', { under: true, top: false }); } }
+      var o = LOOK[r[0]] || {}, fl; if (o.boards) for (a = 0; a < m; a++) for (fl = 0; fl < q.st - 1; fl++) if ((a + fl) % 3 !== 2) [-1, 1].forEach(function (d) {   // panels with a burst on them, two to a window
+        var cx = X(a + 0.5) + d * 1.02, y0 = q.g + fl * q.f + 0.62, y1 = y0 + 2.75, cy = (y0 + y1) / 2, j; k.quad([cx - 0.88, y0, 0.05], [cx + 0.88, y0, 0.05], [cx + 0.88, y1, 0.05], [cx - 0.88, y1, 0.05], 'lfBoard', P0);
+        for (j = 0; j < 4; j++) { var t = j * PI / 4 + d * 0.2, s1 = Math.sin(t), c1 = Math.cos(t), R = j % 2 ? 0.55 : 0.75; k.quad([cx - c1 * R, cy - s1 * R, 0.07 + j * 0.004], [cx + s1 * 0.14, cy - c1 * 0.14, 0.07 + j * 0.004], [cx + c1 * R, cy + s1 * R, 0.07 + j * 0.004], [cx - s1 * 0.14, cy + c1 * 0.14, 0.07 + j * 0.004], 'lfBurst', P0); }
+      });
+      if (o.blade && i === o.side) [-1, 1].forEach(function (d) { V.blade(k, o.blade[0], q.g + 0.3, 0.3, o.blade[1], 0.58, d, 'lfBoard', 'neonY'); });
       // the street floor: a door to the lofts in one bay, shops in the others: here only their joinery, as the glass, the goods and the names are the city's own (shopfront.js, shops.js)
       bays(r, q, i, m).forEach(function (v, a) {
         var x0 = X(a) + 0.5, x1 = X(a + 1) - 0.5, mid = (x0 + x1) / 2, h = q.h + a * 7 + i * 3;
@@ -86,14 +98,14 @@
       });
     }); k.at();
   }
-  // what stands in each bay of side i: { k: 'door' to the lofts, 'gate', 'shop' or 'none' (windows: r[11]), c: its paint, d: which of its panes is the door }
+  // what stands in each bay of side i: { k: 'door' to the lofts, 'gate', 'shop' or 'none' (windows: plain(r)), c: its paint, d: which of its panes is the door }
   function bays(r, q, i, m) {
-    var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : r[11] ? 'none' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
+    var door = m > 1 ? (q.h + i) % m : -1, out = [], a, h; for (a = 0; a < m; a++) { h = q.h + a * 7 + i * 3; out.push({ k: a === door ? 'door' : plain(r) ? 'none' : (q.meat ? h % 7 === 3 : q.west ? h % 3 === 0 : h % 5 === 4) && !(LOOK[r[0]] || {}).open ? 'gate' : 'shop', c: q.west ? ['grey', 'black', 'white'][h % 3] : PT[h % PT.length], d: h % 2 }); } return out;
   }
   function shopTop(q) { return Math.max(q.meat ? Math.min(q.g - 0.45, 3.6) : q.g - 0.45, Math.min(q.H - 0.3, 3.3)); }   // (under the meatpackers' awning, or nobody could read the name; and never lower than a door)
   // the same for the shops: one front a side, m bays wide, 0.7 m of pier at each end (loft: true)
   function lofts(r) {
-    var q = parts(r), out = []; if (q.t !== 'iron' && !r[11]) r[8].forEach(function (i) { var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]), m = Math.max(1, Math.round((l - 1.4) / 5.4)); if (l >= 4) out.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: m, e: 0.7, c: 'black', d: 0, loft: bays(r, q, i, m), top: shopTop(q), meat: q.meat }); }); return out;
+    var q = parts(r), out = []; if (q.t !== 'iron' && !plain(r)) r[8].forEach(function (i) { var s = V.side(r[3], i), l = Math.hypot(s[1][0] - s[0][0], s[1][1] - s[0][1]), m = Math.max(1, Math.round((l - 1.4) / 5.4)); if (l >= 4) out.push({ a: s[0], b: s[1], H: q.H, g: q.g, n: m, e: 0.7, c: 'black', d: 0, loft: bays(r, q, i, m), top: shopTop(q), meat: q.meat }); }); return out;
   }
   S('lfGate', { kind: 2, bay: 0, fh: 0.12, h: 0.03, mw: 0, wall: '#6d706e', sp: '#4b4e4d', tex: 'stucco', grit: 0.8, e: 0 });
   V.loft = { shell: shell, detail: detail, fronts: lofts };   // (SoHo's tall lofts too: chelsea-soho.js)

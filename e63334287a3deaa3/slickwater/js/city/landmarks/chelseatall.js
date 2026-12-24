@@ -7,9 +7,9 @@
   // water tanks where the scan of 2017 has them: x, z, how high the top is, radius
   Object.assign(RP.EastTanks, {
     cwBn1271: '302.3,1060.1,38.6,1.8', cw31w39: '404.9,1086.4,74.7,2.5', cw31w119: '184.4,1077.6,80.2,2.7 184.6,1092.6,75.3,2.5', cwAv7n370: '-38.3,1171.7,74.2,2.7', cw30w208: '-64.2,1220.5,55.3,2.4 -64.3,1225.8,55.1,2.3', cw30w120: '201.7,1227.5,34.8,2.5',
-    cw29w401: '-657.9,1246.8,42.2,1.7', cw29w135: '135,1248.4,58.8,2.4 124.2,1253.8,55.2,2.2', cwAv7n319: '30.9,1315.5,88.7,2.4', cw28w131: '121.8,1319.4,37.1,2.6 121.6,1331.3,30.6,2', cw28w141: '94.8,1338.5,50,2.3', cw27w145: '90.9,1418.2,22.9,2',
+    cw29w135: '135,1248.4,58.8,2.4 124.2,1253.8,55.2,2.2', cwAv7n319: '30.9,1315.5,88.7,2.4', cw28w131: '121.8,1319.4,37.1,2.6 121.6,1331.3,30.6,2', cw28w141: '94.8,1338.5,50,2.3', cw27w145: '90.9,1418.2,22.9,2',
     cw26w134: '116.9,1539.5,56,2.1', cw26w30: '369.2,1538.9,57,2.5', cw25w107: '204.3,1574.9,27.2,1.5', cw25w217: '-84.4,1566,55,1.6', cw25w130: '147.4,1619.4,57,2.5', cw25w24: '427.6,1607.6,56.1,2.5',
-    cw24w27: '396.7,1639.9,53.9,2.4', cw24w49: '337.9,1635.2,51.9,2.4 342.4,1644.8,47.8,2.7', cw23w465: '-790.8,1685.7,69.9,2.7', cw21w132: '129.6,1943.6,56.2,2 136.1,1948.6,57,2.5', cw21w136: '123.5,1946.6,56.1,2', cw15w147: '87,2346,48,2.6',
+    cw24w27: '396.7,1639.9,53.9,2.4', cw24w49: '337.9,1635.2,51.9,2.4 342.4,1644.8,47.8,2.7', cw21w132: '129.6,1943.6,56.2,2 136.1,1948.6,57,2.5', cw21w136: '123.5,1946.6,56.1,2', cw15w147: '87,2346,48,2.6',
     cw15w58: '328.4,2403.7,49.3,2.1', cwAv5n84: '542.9,2414.4,52.8,2 560.1,2422.5,56.5,2.5'
   });
   RP.East.towers({
@@ -40,7 +40,7 @@
     cw30w606: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cw30w236: 'l cream V | Show 5.4 | beaux', cw30w500: 'k salmon NW | Glass 5 | fresh',
     cw30w214: 'k rust SDS | Lime 5.6 | crown=1 belt=2,-2', cw30w120: 'l red V | Lime 5.4 | round', cwAv7n352: 'l lime N | Lime 5.4 | gothic',
     cw30w324: 'k buff SDDS | Lime 5.6 | crown=1 belt=2,-2', cwBn1227: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 5 | flats', cwAv6n842: 'k tan WNW | Glass 5 | fresh',
-    cwAv7n345: 'l cream N | Lime 5.4 | gothic', cwAv11n311: 'd #73787b #3c4347 | Glass 6 | flats', cw29w401: 'l buff W | Show 6 | plain f=10',
+    cwAv7n345: 'l cream N | Lime 5.4 | gothic', cwAv11n311: 'd #73787b #3c4347 | Glass 6 | flats',
     cw29w515: 'k tan SDS | Lime 5.6 | crown=1 belt=2,-2', cw29w135: 'l lime V | Show 5.4 | beaux', cwAv7n350: 'l buff N | Lime 5.4 | gothic',
     cw29w529: 'g #868d91 #5d666a #c4cfd3 | Glass 5 | flats', cw29w39: 'l #8a745c V | Show 5.4 | round f=18', cw29w227: 'l ash N | Lime 5.4 | gothic',
     cw29w257: 'g #86a09b #5c7a74 #c4ded7 | Glass 5 | flats', cw29w221: 'k grey WNW | Glass 5 | fresh', cw29w231: 'l ash N | Lime 5.4 | gothic',
@@ -63,7 +63,7 @@
     cw27w527: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cw27w145: 'k tan DSD | Rust 4.6 | crown=.8 belt=1', cwAv7n301: 'l #8a745c W | Lime 5.4 | beaux flats',
     cw27w518: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats', cw27w154: 'k red DSD | Rust 4.6 | crown=.8 belt=1', cw27w122: 'l salmon S | Show 5.4 | round',
     cw27w236: 'l lime W | Lime 5.4 | beaux', cw27w220: 'k white WSW | Gran 4.6 |', cw27w230: 'k tan WSW | Gran 4.6 |',
-    cw26w441: 'k rust WSW | Black 4.6 |', cw27w520: 'd #6f7577 #3d4245 | Glass 5 | flats', cw27w132: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats',
+    cw26w441: 'k deep WSW | Black 4.6 |', cw27w520: 'd #6f7577 #3d4245 | Glass 5 | flats', cw27w132: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats',
     cw27w210: 'k tan WSW | Black 4.6 |', cw26w121: 'k tan WNW | Glass 5 | fresh', cw26w233: 'k buff SDS | Rust 4.6 | crown=.8 belt=1',
     cw26w151: 'l buff V | Show 5.4 | beaux', cwAv8n322: 'l #8a745c V | Lime 5.4 | round', cwAv7n283: 'k rust SDS | Lime 5 | crown=.8 belt=1',
     cw26w132: 'g #9aa3a5 #6f797c #d3dfe2 | Glass 5 | flats', cw26w236: 'k buff S | Lime 5.6 | crown=.8 belt=2,-2', cw26w122: 'l buff W | Show 5.4 | beaux',
@@ -82,10 +82,10 @@
     cw24w131: 'k grey SDS | Lime 5 | crown=.8 belt=1', cw24w533: 'l cream V | Lime 5.4 | beaux', cw24w149: 'k cream SDS | Rust 4.6 | crown=.8 belt=1',
     cwAv9n229: 'k #8a745c SDS | Lime 5 | crown=.8 belt=1', cw24w49: 'l #8a745c S | Show 5.4 | round', cw24w133: 'k deep SDS | Lime 5 | crown=.8 belt=1',
     cwAv10n235: 'o conc | Grey 4 | f=2', cw24w200: 'k red NW | Glass 5 | fresh', cw24w508: 'd #6f7577 #3d4245 | Glass 5 | flats',
-    cw24w202: 'k cream WNW | Gran 4.8 |', cwAv10n231: 'k grey WNW | Glass 5 | fresh', cw24w514: 'g #868d91 #5d666a #c4cfd3 | Glass 5 | flats',
+    cw24w202: 'k cream WNW | Gran 4.8 |', cw24w514: 'g #868d91 #5d666a #c4cfd3 | Glass 5 | flats',
     cw24w140: 'g #8c9ba4 #a9bac4 #bfd3de | Glass 5 | flats', cw24w124: 'k red DSD | Rust 4.6 | crown=.8 belt=1 f=6', cw24w560: 'g #868d91 #5d666a #c4cfd3 | Glass 5 | flats',
     cw24w108: 'g #aeb8bb #c6d0d2 #d8e4e8 | Glass 5 | flats', cwAv7n229: 'k grey NWN | Gran 4.8 |', cwAv11n200: 'd #6f7577 #3d4245 | Glass 5 | flats',
-    cwAv7n232: 'k grey N | Glass 5 | fresh', cwAv8n278: 'k #8a745c WNW | Glass 5 | fresh', cw23w465: 'k rust DS | Lime 5.6 | crown=.8 belt=2,-2',
+    cwAv7n232: 'k grey N | Glass 5 | fresh', cwAv8n278: 'k #8a745c WNW | Glass 5 | fresh',
     cw23w555: 'k conc WNW | Glass 5 | fresh', cw23w527: 'k buff WNW | Gran 4.8 |', cw23w559: 'k grey WNW | Glass 5 | fresh',
     cw23w315: 'k buff DS | Lime 5.6 | crown=.8 belt=2,-2', cw23w519: 'd #6f7577 #3d4245 | Glass 5 | flats', cw23w137: 'k lime WNW | Gran 4.8 |',
     cw23w241: 'k buff DSD | Lime 5 | crown=.8 belt=1', cw23w142: 'k #b5afa4 NWN | Gran 4.8 |', cw23w118: 'k deep WNW | Gran 4.8 |',

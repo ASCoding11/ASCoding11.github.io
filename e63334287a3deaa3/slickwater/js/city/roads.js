@@ -29,19 +29,19 @@
 (function () {
   'use strict';
   var M = RP.M, R = RP.Roads = { E: [], N: [], decks: [] }, CELL = 64, cells = new Map(), deckCells = new Set();
-  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 27;   // the straight bits: piece, start, direction, metres along, length
+  var sE, sX, sZ, sU, sV, sS, sL, KIND = ['street', 'highway', 'ramp', 'deck', 'park'], VERSION = 30;   // the straight bits: piece, start, direction, metres along, length
   R.load = function () { return fetch('assets/city/roads.json?v=' + VERSION).then(function (r) { return r.json(); }).then(read); };
   function read(D) {
     var i, j, k, n = D.N.length / 4, seg = 0; R.names = D.names; R.decks = D.decks;
     for (i = 0; i < n; i++) R.N.push({ i: i, x: D.N[i * 4] / 10, z: D.N[i * 4 + 1] / 10, y: D.N[i * 4 + 2] / 10, e: [], sig: D.N[i * 4 + 3] > 0, off: (D.N[i * 4 + 3] - 1) / 10 });
     for (i = 0; i < D.E.length; i++) {
-      var q = D.E[i], a = R.N[q[0]], b = R.N[q[1]], dk = q[3] === 3, st = dk ? 3 : 2, inner = q[18], m = inner.length / st + 2, P = new Float32Array(m * 2), Y = dk ? new Float32Array(m) : null, S = new Float32Array(m), x = Math.round(a.x * 10), z = Math.round(a.z * 10), y = Math.round(a.y * 10);
+      var q = D.E[i], a = R.N[q[0]], b = R.N[q[1]], dk = q[3] === 3, st = dk ? 3 : 2, inner = q[18], m = inner.length / st + 2, P = new Float32Array(m * 2), Y = dk ? new Float32Array(m) : null, S = new Float32Array(m), x = D.N[q[0] * 4], z = D.N[q[0] * 4 + 1], y = D.N[q[0] * 4 + 2];
       P[0] = a.x; P[1] = a.z; if (dk) Y[0] = a.y;
       for (j = 1; j < m - 1; j++) { k = (j - 1) * st; x += inner[k]; z += inner[k + 1]; P[j * 2] = x / 10; P[j * 2 + 1] = z / 10; if (dk) { y += inner[k + 2]; Y[j] = y / 10; } }
       P[m * 2 - 2] = b.x; P[m * 2 - 1] = b.z; if (dk) Y[m - 1] = b.y;
       for (j = 1; j < m; j++) S[j] = S[j - 1] + Math.hypot(P[j * 2] - P[j * 2 - 2], P[j * 2 + 1] - P[j * 2 - 1]);
       var e = { i: i, a: q[0], b: q[1], name: D.names[q[2]], kind: KIND[q[3]], ok: q[4] === 1, cut: q[4] < 0, wl: q[5] / 100, wr: q[6] / 100, w: (q[5] + q[6]) / 100, park: q[7], v: q[8] * 0.447, ca: q[9], cb: q[10], da: q[11] / 100, db: q[12] / 100, sa: q[13] / 100, sb: q[14] / 100, f: q[16].map(function (v) { return v / 100; }), r: q[17].map(function (v) { return v / 100; }), P: P, Y: Y, S: S, L: S[m - 1] };
-      if (dk) { e.deck = D.decks[q[15]]; e.deck.e = i; }
+      if (dk) { var d = e.deck = D.decks[q[15]]; if (!d.es) { d.es = []; d.e = i; d.L = 0; } d.es.push(i); e.ds = d.L; d.L += e.L; }   // (a deck may be cut into pieces where ramps leave it: d.es, in their order; e.ds: metres along the deck where this one begins)
       R.E.push(e); a.e.push(i); if (b !== a) b.e.push(i); seg += m - 1;
     }
     sE = new Int32Array(seg); sX = new Float32Array(seg); sZ = new Float32Array(seg); sU = new Float32Array(seg); sV = new Float32Array(seg); sS = new Float32Array(seg); sL = new Float32Array(seg); seg = 0;
@@ -75,6 +75,17 @@
       if (a <= 0 && b > 0 && e.deck) { var s = 0, p = { x: 0, y: 0, z: 0, yaw: 0 }; while (s < e.L && R.over(R.at(e, s, 0, p).x, p.z) < 0) s += 2; e.shut = s; e.ok = false; R.cuts.push({ name: e.name, e: e, s: s, x: p.x, y: p.y, z: p.z, yaw: p.yaw, hw: e.deck.hw }); }
     }); RAMPS.forEach(function (i) { R.E[i].ok = false; });
   }
+
+  // all the pieces of a deck as one line, with a piece's own fields (P, Y, S, L and the first one's lanes)
+  R.line = function (d) {
+    if (d.line) return d.line; var A = d.es.map(function (i) { return R.E[i]; }), P = [], Y = [], S = [], o = {}, k; if (A.length < 2) return d.line = A[0];
+    A.forEach(function (e, n) { for (var i = n ? 1 : 0; i < e.S.length; i++) { P.push(e.P[i * 2], e.P[i * 2 + 1]); Y.push(e.Y[i]); S.push(e.ds + e.S[i]); } }); for (k in A[0]) o[k] = A[0][k]; o.b = A[A.length - 1].b; o.P = P; o.Y = Y; o.S = S; o.L = d.L; o.all = A; return d.line = o;
+  };
+  // the edges of a deck s metres along it: [left, right] of its line. A ramp's change on the way (d.w, tools/city/fdrramps.py)
+  R.span = function (d, s) {
+    var w = d.w, a = 0, b; if (!w) return [-d.hw, d.hw]; b = w.length - 2; while (a < b) { var m = (a + b + 1) >> 1; if (w[m][0] <= s) a = m; else b = m - 1; }
+    var p = w[a], q = w[a + 1], t = M.clamp((s - p[0]) / (q[0] - p[0] || 1e-6), 0, 1); return [p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+  };
 
   // the nearest point of each piece within r: _hit collects them, one for each piece
   var _best = new Map();
@@ -226,7 +237,7 @@
     var key = Math.floor(x / CELL) * 65536 + Math.floor(z / CELL); if (!deckCells.has(key)) return null;
     var L = cells.get(key), b = null; y += 0.6;
     for (var i = 0; i < L.length; i++) {
-      var k = L[i], e = R.E[sE[k]]; if (!e.deck) continue; var dx = x - sX[k], dz = z - sZ[k], t = dx * sU[k] + dz * sV[k]; t = t < 0 ? 0 : t > sL[k] ? sL[k] : t; var ex = dx - sU[k] * t, ez = dz - sV[k] * t; if (ex * ex + ez * ez > e.deck.hw * e.deck.hw) continue;
+      var k = L[i], e = R.E[sE[k]]; if (!e.deck) continue; var dx = x - sX[k], dz = z - sZ[k], t = dx * sU[k] + dz * sV[k]; t = t < 0 ? 0 : t > sL[k] ? sL[k] : t; var ex = dx - sU[k] * t, ez = dz - sV[k] * t, d2 = ex * ex + ez * ez; if (d2 > e.deck.hw * e.deck.hw) continue; if (e.deck.w) { var o = Math.sqrt(d2) * (dz * sU[k] < dx * sV[k] ? -1 : 1), q = R.span(e.deck, e.ds + sS[k] + t); if (o < q[0] || o > q[1]) continue; }
       var h = R.at(e, sS[k] + t, 0, _d).y; if (h <= y && (b == null || h > b)) { b = h; R.deckE = e; }
     }
     return b;

@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var K = RP.Story, T = RP.Talk, P = 'precinct', BLUE = '#2d3f63', CREEP = 2.2, POLITE = 15.5, CLEAR = 700;   // m/s the floor doesn't mind; m/s that looks bored; m away
+  var K = RP.Story, T = RP.Talk, P = 'precinct', BLUE = '#2d3f63', CREEP = 2.2, POLITE = 15.5, HK = { x: -690, z: -88 };   // m/s the floor doesn't mind; m/s that looks bored; where Mara left the Duchess: West 46th Street, Hell's Kitchen
   var ANNOY = { honk: ['Honk his horn', 0.3], lean: ['Lean on his car', 0.2], dance: ['Dance for him', 0.25], insult: ['Say something about his car', 0.3], hydrant: ['Open the hydrant', 0.45], hat: ['Take his hat', 1] };
   function sp(n, f, r) { return K.spot('precinct.' + n, P, f, r); }
   function cruiser(mm, at) { return K.car(mm, 'patrol', 'patrol', at, BLUE); }
@@ -15,6 +15,7 @@
     id: 'evidence', num: 8, title: 'Evidence', kind: 'story', who: 'jonah', giver: 'fenn', at: 'garden', needs: ['keep-it-running'], pay: 1500,
     people: ['marlow', 'patrol', 'patrolf', 'sentry'],
     blurb: "Walter's notebook is in a City Patrol evidence cage. The way in is easy. You just have to be arrested.",
+    wear: function (mm, step) { return step === 'out' || step === 'end' ? { jonah: { hat: 'patrol' } } : null; },   // (Ed's)
     setup: function (mm) { K.be('jonah'); mm.trues = mm.lies = 0; mm.rough = false; mm.hat = false; },
     steps: [
       { id: 'arrest', text: 'Get arrested', sub: 'He would rather not. Nothing too serious.', at: function () { var v = K.now.cars.patrol; return v ? { x: v.pos.x, z: v.pos.z, r: 5 } : 'garden'; },
@@ -64,7 +65,7 @@
         enter: function (mm) { K.fade(function () { out(mm); K.be('jonah', sp('cell', 9, 7)); K.lock(true); K.face(K.person(mm, 'mara', sp('bars', 10.4, 7))); K.say(mm, 'cell', { do: { unlock: function () { RP.emit('door', 'precinct.cell', true); } }, then: function () { mm.free = true; } }); }); },
         check: function (mm) { if (!mm.free) return false; K.lock(false); return true; } },
 
-      { id: 'out', sights: false, text: 'Drive out. Politely', sub: 'You are Ed. You are bored.', at: null, checkpoint: true,
+      { id: 'out', sights: false, text: 'Drive out. Politely', sub: 'You are Ed. You are bored. The Duchess is on West 46th Street.', at: function () { var c = K.curb(HK); return { x: c.x, z: c.z, r: 9 }; }, checkpoint: true,
         enter: function (mm) {
           out(mm); K.lock(false); mm.blown = false; mm.t0 = 0; var c = K.curb(P), v = cruiser(mm, c); K.put(v, c); if (mm.retry || K.off(v) > 60) K.be('jonah', sp('ramp', -4, 5)); T.as.mara = v; v.car = v; K.say(mm, 'garage');
           for (var i = 0; i < 3; i++) K.face(K.person(mm, i ? 'officer' + i : 'officer', sp('gate' + i, 12 + i * 14, 4.8), 'officer'));
@@ -74,14 +75,18 @@
           if (!mm.blown && far < 60) for (var k in mm.men) if (/^officer/.test(k) && !mm.men[k].waved && Math.hypot(mm.men[k].pos.x - v.pos.x, mm.men[k].pos.z - v.pos.z) < 9) { mm.men[k].waved = true; RP.emit('wave', mm.men[k]); K.bark('wave'); }
           if (!mm.blown && far < 450 && K.speed() > POLITE) { mm.fast = (mm.fast || 0) + dt; if (mm.fast > 1.5) blow(mm); } else mm.fast = 0;
           if (far > 90) K.once(mm, 'radio', { do: { blown: function () { blow(mm); } } }); if (mm.said.radio && K.heat() === 0 && K.speed() > 3) K.fill(mm, dt, 10, mm.said.out1 ? 'out2' : 'out1');
-          return far > CLEAR && K.heat() === 0 && !!mm.said.radio && !T.busy(1);
+          return K.near(K.curb(HK), 13) && K.speed() < 3 && K.heat() === 0 && !!mm.said.radio && !T.busy(1);
         },
         fail: function (mm) { return mm.cars.patrol.dead ? "Ed's going to be asked about that" : null; } },
 
       { id: 'end', text: '',
         enter: function (mm) {
-          K.room('garage', function () { if (mm.cars.patrol) K.halt(mm.cars.patrol); K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); var c = K.curb('garage'); K.car(mm, 'duchess', 'coupe', c, '#2f5a45'); K.face(K.person(mm, 'mara', K.spot('garage.duchess', 'garage', 1.8, 5))); });
-          K.say(mm, 'end', { do: { torch: function () { RP.emit('torch', 'duchess.clock'); } }, then: function () { mm.over = true; T.save('notebook'); if (!mm.lies) T.save('marlowtrue'); if (mm.hat) T.save('hat'); } });
+          K.lock(true); K.fade(function () {
+            if (K.now !== mm) return; out(mm); delete T.as.mara; var c = K.curb(HK), v = mm.cars.patrol, y = c.y || 0; if (RP.Parked && RP.Parked.clearAt) [-9, -3, 3, 8].forEach(function (f) { var o = K.spot('', HK, f, 0); RP.Parked.clearAt(o.x, o.z, 4); });
+            if (v) { K.halt(v); if (K.in(v)) RP.Vehicles.exit(RP.G.player); K.put(v, Object.assign(K.spot('', HK, -9, 0), { yaw: c.yaw })); } mm.duch = K.car(mm, 'duchess', 'coupe', c, '#2f5a45'); K.put(mm.duch, c);
+            var j = K.spot('', HK, 1.7, 1.75), m = K.spot('', HK, 0.1, 1.9); K.be('jonah', { x: j.x, y: j.y, z: j.z, yaw: c.yaw - 2.5 }); K.person(mm, 'mara', { x: m.x, y: m.y, z: m.z, yaw: c.yaw + 0.5 }); view(7.2, 3.6, 1.7, 0.3, 1.0, 1.15, 40);
+            K.say(mm, 'end', { do: { ticket: function () { view(3.6, 3.4, 1.65, 1.3, 1.2, 1.35, 38); }, book: function () { K.look(mm.men.mara, 2.3); }, both: function () { view(4.4, 3.2, 1.6, 0.7, 1.7, 1.4, 34); }, torch: function () { view(-0.5, 1.5, 1.42, 1.0, -0.1, 0.92, 40); }, face: function () { K.look(mm.men.mara, 1.9); } }, then: function () { mm.over = true; T.save('notebook'); if (!mm.lies) T.save('marlowtrue'); if (mm.hat) T.save('hat'); K.shot(null); K.lock(false); } });
+          });
         },
         check: function (mm) { return mm.over; } }
     ],
@@ -91,6 +96,8 @@
       { id: 'straight', text: 'Straight answers: told Marlow nothing false', test: function (mm) { return !mm.lies; } }
     ]
   });
+  // a camera on West 46th Street: metres along the curb and in from it, and how high; from, then at
+  function view(f, r, h, f2, r2, h2, fov) { var a = K.spot('', HK, f, r), b = K.spot('', HK, f2, r2), y = K.curb(HK).y || 0; K.shot({ x: a.x, y: y + h, z: a.z }, { x: b.x, y: y + h2, z: b.z }, fov, 0.06); }
   function blow(mm) { if (mm.blown) return; mm.blown = true; K.wanted({ level: 1, car: { kind: 'patrol', color: BLUE } }); }
   // something to do again in a few seconds of the game's own time (so pausing pauses it)
   function soon(mm, s, fn) { (mm.soon = mm.soon || []).push([mm.t + s, fn]); }

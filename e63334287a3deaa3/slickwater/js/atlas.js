@@ -109,14 +109,14 @@
   ];
   // what the map can be asked to show alone (the buttons over it, js/map.js): name, sign, which places
   A.SHOW = [
-    ['Food', 'food', /^(shop\.(slice|grocer|cafe|bakery|tavern)\d+|diner|noodle|room\.deli)$/], ['Clothes', 'clothes', /^room\.tailor$/], ['Barber', 'barber', /^(shop\.barber\d+|room\.tailor)$/],
-    ['Pharmacy', 'care', /^shop\.pharmacy\d+$/], ['Shops', 'shop', /^(shop\.(books|vinyl|buttons|laundry)\d+|room\.(hardware|bodyshop))$/], ['Gardens', 'tree', /^(green\d+|elizabethGarden|conservatoryGarden|littleGarden)$/]
+    ['Food', 'food', /^(shop\.(slice|grocer|cafe|bakery|tavern)\d+|diner|empireDiner|noodle|room\.deli)$/], ['Clothes', 'clothes', /^(room\.tailor|bigStore)$/], ['Barber', 'barber', /^(shop\.barber\d+|room\.tailor)$/],
+    ['Pharmacy', 'care', /^shop\.pharmacy\d+$/], ['Shops', 'shop', /^(shop\.(books|vinyl|buttons|laundry)\d+|room\.(hardware|bodyshop)|bigStore|strand)$/], ['Gardens', 'tree', /^(green\d+|elizabethGarden|conservatoryGarden|littleGarden)$/]
   ];
   A.only = null;   // the one of them that is on
   A.shown = function (x, z) { var o = A.only; return o ? A.places.filter(function (q) { return o[2].test(q.key) && A.reach(q.x, q.z); }).sort(function (a, b) { return Math.hypot(a.x - x, a.z - z) - Math.hypot(b.x - x, b.z - z); }) : []; };
   var job = null, hc = null;
   A.load = function () {
-    return job || (job = Promise.all([fetch('assets/map/map.json?v=4').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=10').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
+    return job || (job = Promise.all([fetch('assets/map/map.json?v=5').then(function (r) { return r.json(); }), fetch('assets/map/more.json?v=10').then(function (r) { return r.json(); }).catch(function () { return null; })]).then(function (both) {
       var d = both[0], e = both[1], who = function (y, a, s) { return [y, e.arch[a], e.style[s]]; };
       D = d; var pr = document.createElement('canvas').getContext('2d'), own; hc = pr; D.man = shape([[d.man]]); own = d.land.filter(function (q) { return pr.isPointInPath(shape([q]), 0, 0); });
       D.across = shape(d.land); D.land = shape(own); D.lake = shape(d.lake); D.pier = shape(d.pier); D.green = shape(d.green); D.sport = shape(d.sport); D.parks.forEach(function (p) { p.p = shape(p.r); p.r = null; });
@@ -124,18 +124,18 @@
       var have = {}; d.places.forEach(function (q) { have[q[0]] = 1; A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: e && e.facts[q[0]] ? who.apply(null, e.facts[q[0]]) : null }); });
       if (e) e.places.forEach(function (q) { if (!have[q[0]]) A.places.push({ key: q[0], sort: q[1], en: [q[2], q[7]], es: [q[3] || q[2], q[8]], x: q[4], z: q[5], tier: q[6], by: who(q[9], q[10], q[11]), at: q[12] }); });
       if (e && e.at) A.places.forEach(function (q) { if (e.at[q.key]) q.at = e.at[q.key]; });   // (addresses.txt: the number everybody knows)
-      OURS.forEach(function (q) { if (!A.places.some(function (o) { return Math.hypot(o.x - q[2], o.z - q[3]) < 14 && o.sort === q[1]; })) A.places.push({ key: q[0], sort: q[1], x: q[2], z: q[3], tier: q[4], en: [q[5], q[6]], es: [q[7], q[8]] }); });
+      OURS.forEach(function (q) { if (!A.places.some(function (o) { var d = Math.hypot(o.x - q[2], o.z - q[3]); return o.key === q[0] || d < 14 && o.sort === q[1] || d < 150 && o.en[0] === q[5]; })) A.places.push({ key: q[0], sort: q[1], x: q[2], z: q[3], tier: q[4], en: [q[5], q[6]], es: [q[7], q[8]] }); });
       // the community gardens (js/city/landmarks/villagesgreensdata.js), and the rooms with a trade of their own
       ((RP.Villages || {}).GREENS || []).forEach(function (g, n) { var nm = g[0].replace(/^Toyota Childrens/, 'Children\u2019s').replace(/'/g, '\u2019'), x = g[3] - Math.sin(g[5]) * 4, z = g[4] - Math.cos(g[5]) * 4; D.parks.forEach(function (q) { if (q.n && /garden|jard|green|plaza|sol |slope|outside|community|sembrar|kenkeleba|parque|people|caribe|alley|versailles|amigos|flores/i.test(q.n) && Math.hypot(q.x - g[3], q.z - g[4]) < 40) q.n = ''; }); A.places.push({ key: 'green' + n, sort: 'p', x: Math.round(x), z: Math.round(z), tier: 3, en: [nm, 'Planted by the neighbors on an empty lot. The gate is open.'], es: [nm, 'Lo plantaron los vecinos en un lote vacío. La reja está abierta.'] }); });
       ROOMS.forEach(function (q) { var r = RP.Rooms && RP.Rooms.all[q[0]]; if (r && r.x != null) A.places.push({ key: 'room.' + q[0], sort: q[1], x: Math.round(r.x), z: Math.round(r.z), tier: 2, en: [q[2], q[3]], es: [q[4], q[5]] }); });
-      for (var id in RP.PLACES) if (!have[id]) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
+      for (var id in RP.PLACES) if (!have[id] && !A.places.some(function (o) { return o.en[0] === RP.PLACES[id].name && Math.hypot(o.x - RP.PLACES[id].x, o.z - RP.PLACES[id].z) < 150; })) A.add({ key: id, sort: 'x', name: RP.PLACES[id].name, x: RP.PLACES[id].x, z: RP.PLACES[id].z, tier: 1 });
       if (RP.Boats) (RP.Boats.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'boat' + i, sort: 'z', name: 'Speedboat', line: 'Tied up with a knot anybody could undo.', x: b[0], z: b[1], tier: 1 }); });
       if (RP.Helis) (RP.Helis.AT || []).forEach(function (b, i) { if (A.beyond(b[0], b[1])) return; A.add({ key: 'heli' + i, sort: 'v', name: 'Helicopter', line: 'On its pad, with the doors unlocked. They trust the fence.', x: b[0], z: b[1], tier: 1 }); });
       A.places.sort(function (a, b) { return a.tier - b.tier; }); chains(); A.ready = true; if (RP.Map && RP.Map.redraw) RP.Map.redraw(); return A;
     }).catch(function (e) { job = null; throw e; }));
   };
   A.add = function (o) { if (o.name && !o.en) { o.en = [o.name, o.line || '']; delete o.name; delete o.line; } if (o.tier == null) o.tier = 1; if (A.places.some(function (q) { return q.key === o.key; })) return; A.places.push(o); index = null; };
-  A.words = function (q) { var a = es() && q.es || q.en; return a ? [q.es ? a[0] : t(a[0]), a[1] && !q.es ? t(a[1]) : a[1] || ''] : [q.name, q.line || '']; };
+  A.words = function (q) { var a = es() && q.es || q.en; return a ? [q.es ? a[0] : t(a[0]), a[1] && !q.es ? t(a[1]) : a[1] || ''] : [q.name, q.line || (q.sort === 'u' && A.stairs(q) ? t('Down the stairs, three dollars, and off to any stop on its lines.') : '')]; };
   // past the line where the bridges are shut
   A.beyond = function (x, z) { return !!RP.Roads.over && RP.Roads.over(x, z) > 0; };
   // can you go there tonight? The island, and what lies tied up or parked along its shore
@@ -429,8 +429,16 @@
   // a street has no middle worth going to: the point of it nearest you
   function place(o, x, z) { var b = 1e9; o.runs.forEach(function (r) { for (var i = 0; i < r.P.length; i += 2) { var d = Math.hypot(r.P[i] - x, r.P[i + 1] - z); if (d < b && A.island(r.P[i], r.P[i + 1])) { b = d; o.x = r.P[i]; o.z = r.P[i + 1]; } } }); }
   // where you can stand to be there: its door, else the curb of the nearest street
+  // a subway stop: its way down that is nearest you (js/rooms/subway.js), or null
+  A.stairs = function (o) {
+    var p = RP.G.player && RP.G.player.pos, b = null, bd = 1e9; if (o.sort !== 'u' || !RP.Subway || !RP.Subway.stops) return null;
+    RP.Subway.stops().forEach(function (s) { if (Math.hypot(s.x - o.x, s.z - o.z) > 320 || !s.lines.some(function (l) { return (o.lines || '').indexOf(l) >= 0; })) return; s.ways.forEach(function (w) { var d = Math.hypot(w[0] - o.x, w[1] - o.z); if (d > 260) return; d += p ? Math.hypot(w[0] - p.x, w[1] - p.z) * 0.5 : 0; if (d < bd) { bd = d; b = w; } }); }); return b;
+  };
+  // doors that aren't on the side of the nearest street (as in js/rooms/daisys.js, longshelf.js and chromediner.js)
+  var DOORS = { market: [-675, 2362.5], littleIsland: [-903, 2587], bigStore: [172, 866], strand: [924.5, 2611], empireDiner: [-812.5, 1804.7] };
   A.foot = function (o) {
-    var g = o.key === 'littleIsland' ? { door: [-903, 2587] } : RP.PLACES[o.key]; if (g && g.door) return [g.door[0], g.door[1]]; var L = R.near(o.x, o.z, 170).filter(function (h) { return h.e.kind !== 'ramp' && h.e.kind !== 'highway' && h.e.kind !== 'deck'; }), h = L[0]; if (!h) return [o.x, o.z]; var p = R.at(h.e, h.s, 0, {}), d = h.d || 1, k = Math.min(d, h.e.w / 2 + 1.5); return [p.x + (o.x - p.x) / d * k, p.z + (o.z - p.z) / d * k];
+    var w = A.stairs(o); if (w) return [w[0], w[1]];
+    var g = DOORS[o.key] ? { door: DOORS[o.key] } : RP.PLACES[o.key]; if (g && g.door) return [g.door[0], g.door[1]]; var L = R.near(o.x, o.z, 170).filter(function (h) { return h.e.kind !== 'ramp' && h.e.kind !== 'highway' && h.e.kind !== 'deck'; }), h = L[0]; if (!h) return [o.x, o.z]; var p = R.at(h.e, h.s, 0, {}), d = h.d || 1, k = Math.min(d, h.e.w / 2 + 1.5); return [p.x + (o.x - p.x) / d * k, p.z + (o.z - p.z) / d * k];
   };
   RP.on('start', function () { setTimeout(function () { A.load().catch(function () {}); }, 9000); });
 })();

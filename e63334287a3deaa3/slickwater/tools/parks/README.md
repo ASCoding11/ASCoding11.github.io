@@ -21,6 +21,9 @@ writes them into `blocks.json`, and `blocks='name'` in `parks.py` keeps lawns an
 or `assets/yards/lots.json` changes. `nobench` and `norail` in `parks.py` keep benches and the railing at the water out of a box; `lift` in `js/city/parks/*.js` puts a whole park on a roof (the Elevated
 Acre); `forms` are shapes of our own one can walk on (skate bowls, boulders).
 
+After `bake.py`: `python3 -B tools/parks/stairs.py` takes fences and low walls out of the subway's stairs (`look` only tells what it would do); running it twice changes nothing. A park house (`h` in a park's file) can also be in the
+lists of plain houses in `js/city/landmarks/`, then two stand in one place: `js/city/parks/heraldfree.js` takes those out of the lists and keeps shop fronts off them.
+
 After `bake.py`: `python3 tools/parks/shore.py` lays a railing along every stretch of quay on the East River that no park has railed (`shore<n>.json`, lines only; ferry slips, the heliport and the marina
 stay open). `rings.py` finds the strips of grass the City has round small squares and `bake.py` paves them (`rings.json`). Pier 15 and the Seaport's piers are in `js/city/parks/eastriver.js`: Pier 15's
 upper decks are slabs (solids) one can walk on and under, its stairs and ramp slopes in the ground (`steps` in `parks.py`, a hidden form).

@@ -373,6 +373,14 @@
         b.off = true; L.push({ b: b, n: N }); W.navStale = true; if (r.nav) RP.Inside.stale(r);
       }
     });
+    // a house cut into strips (js/city/landmarks) has solids with no kind: every strip that stands in the room from the ground up starts over the room instead, or it pushes you out of the wall
+    var ux, uz, k; W.near(r.at(0, 0, (r.vlo[2] + r.vhi[2]) / 2).x, r.at(0, 0, (r.vlo[2] + r.vhi[2]) / 2).z, Math.hypot(r.vhi[0], r.vhi[2] / 2), _hn);
+    for (k = W.nearN - 1; k >= 0; k--) {
+      var o = _hn[k], hit = false; if (o.kind || o.live || o.room || o.off || o.nocol || Math.min(o.hx, o.hz) < 0.8 || o.y0 > r.fl + 1 || o.y1 < r.fl + 2.5) continue;
+      for (ux = 0; ux < 7 && !hit; ux++) for (uz = 0; uz < 9 && !hit; uz++) { var e = r.at(r.vlo[0] + 0.3 + (r.vhi[0] - r.vlo[0] - 0.6) * ux / 6, 0, r.vlo[2] + 0.3 + (r.vhi[2] - r.vlo[2] - 0.6) * uz / 8), ex = e.x - o.x, ez = e.z - o.z; hit = Math.abs(ex * o.c - ez * o.s) < o.hx && Math.abs(ex * o.s + ez * o.c) < o.hz; }
+      if (!hit) continue; var top = Math.max(r.bbox.max.y, r.vhi[1]) + FLOOR, up = o.y1 - top > 0.1 ? [W.addBox({ x: o.x, z: o.z, hx: o.hx, hz: o.hz, y0: top, y1: o.y1, yaw: o.yaw, mat: o.mat, kind: 'building', room: r.id })] : [];
+      o.off = true; L.push({ b: o, n: up }); W.navStale = true; if (r.nav) RP.Inside.stale(r);
+    }
     // and its ledges, solid across the whole house, do not run through the floors upstairs (35th Street's threw people out into the street)
     var m = r.at((r.vlo[0] + r.vhi[0]) / 2, 0, (r.vlo[2] + r.vhi[2]) / 2); W.near(m.x, m.z, 0.5, _hn); for (var j = W.nearN - 1; j >= 0; j--) { var q = _hn[j]; if (q.kind === 'building' && !q.live && !q.room && !q.off && Math.min(q.hx, q.hz) > 1 && q.y0 > r.fl + 1 && q.y1 < r.fl + r.vhi[1] - 0.3) { q.off = true; L.push({ b: q, n: [] }); W.navStale = true; if (r.nav) RP.Inside.stale(r); } }
   }
@@ -464,7 +472,7 @@
     stairs: function (down) { var r = this, L = (this.def.stairs || []).map(function (q) { return r.at(q[0], 0, q[1]); }); return down ? L.reverse() : L; },
     loc: function (x, z) { var dx = x - this.x, dz = z - this.z; return { x: dx * this.c - dz * this.s, z: dx * this.s + dz * this.c }; },
     light: function (a, b, sec) { this.ta = a; this.tb = b; this.lv = sec ? 1 / sec : 1e9; },
-    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.25 + this.fl && (!this.def.lift || y > this.fl - 1)); }
+    has: function (x, z, y) { if (this.st !== 'in') return false; var q = this.loc(x, z); return q.x > this.vlo[0] - 0.1 && q.x < this.vhi[0] + 0.1 && q.z > this.vlo[2] - 0.25 && q.z < this.vhi[2] + 0.1 && q.x * this.side[0] + q.z * this.side[1] < this.side[2] + 0.1 && (y == null || y < this.vhi[1] + 0.25 + this.fl && (!this.def.lift || y > this.fl + Math.min(0, this.vlo[1]) - 1)); }
   };
   var AS = {};
   X.add = function (o) { var r = X.all[o.id] = new Room(o); X.list.push(r); for (var k in o.as || {}) AS[k] = o.id + '.' + o.as[k]; return r; };
@@ -494,7 +502,7 @@
   X.busy = function () { return X.list.some(function (r) { return r.st === 'coming'; }) || jobs.length > 0; };
 
   // in a room with no window or door on the street (noWall, and not view: true, a flat high up that looks out over the roofs) the whole city is put away while the eye is in it: nobody can see it, and it is most of what is drawn
-  var OUT = /^(city|landmarks|beyond|screens|transit|crowd|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;
+  var OUT = /^(city|landmarks|beyond|screens|transit|cars|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|river|streets-.*)$/, away = null;   // (the crowd stays: a band, an audience, people on a platform are part of it)
   // from a flat with a view the backs of the city's walls aren't drawn, or its own house front would stand before the windows (only what the card leaves out changes: nothing is compiled again)
   // (view: 'city': behind a landmark's own face; the landmarks are put away, the streets stay)
   var open_ = false, OWN = /^landmarks/, SMALL = /^(crowd|cars glass|cars shade|under shade|shop signs|iron glass|grass|yard-.*|streets-.*)$/;   // (SMALL: what nobody makes out from nine floors up)

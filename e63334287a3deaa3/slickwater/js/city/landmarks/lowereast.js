@@ -17,9 +17,9 @@
 
   // ------------------------------------------------------------------ looks
   var WALLS = { red: ['brick', '#7a5145'], phil: ['brick', '#86493c'], deep: ['brick', '#5f423b'], orange: ['brick', '#946a55'], barn: ['brick', '#74382f'], buff: ['brickbuff', '#a5967c'], tan: ['brickbuff', '#8d7a63'], ochre: ['brickbuff', '#a08457'], brown: ['brick', '#5a4539'], greybrick: ['brickbuff', '#86847d'],
-    white: ['brick', '#c2bfb5'], cream: ['brick', '#b8ab8c'], grey: ['brick', '#8b8d8a'], dark: ['brick', '#47494b'], pink: ['brick', '#b08d80'], blue: ['brick', '#6f7f8a'], green: ['brick', '#58695b'], yellow: ['brickbuff', '#b0a178'], lime: ['stone', '#b9ae98'], brownstone: ['stone', '#695045'], mint: ['brick', '#8fae9e'], iron: ['stucco', '#50647a'], slate: ['brick', '#8c95a0'] };
+    white: ['brick', '#c2bfb5'], cream: ['brick', '#b8ab8c'], grey: ['brick', '#8b8d8a'], dark: ['brick', '#47494b'], pink: ['brick', '#b08d80'], blue: ['brick', '#6f7f8a'], green: ['brick', '#58695b'], yellow: ['brickbuff', '#b0a178'], lime: ['stone', '#b9ae98'], brownstone: ['stone', '#695045'], mint: ['brick', '#8fae9e'], iron: ['stucco', '#50647a'], slate: ['brick', '#8c95a0'], sky: ['brick', '#6fa3bd'] };
   Object.keys(WALLS).forEach(function (c) {
-    var w = WALLS[c], n = 'le_' + c, pale = /buff|tan|ochre|white|cream|lime|yellow|pink|mint|slate/.test(c);
+    var w = WALLS[c], n = 'le_' + c, pale = /buff|tan|ochre|white|cream|lime|yellow|pink|mint|slate|sky/.test(c);
     S(n + 'W', { kind: 1, bay: 1.8, fh: 3.1, w: 0.95, h: 1.72, sill: 0.72, dep: 0.16, px: 1, py: 2, fr: 0.055, tex: w[0], wall: w[1], mu: pale ? '#4b4a46' : '#cfccc2', bl: 0.6, lit: 0.95, e: 0.28, rough: 0.9 });
     S(n + 'V', { mu: pale ? '#cfccc2' : '#3c3a37' }, n + 'W'); S(n + 'A', { kind: 5, h: 1.86 }, n + 'W'); S(n + 'L', { bay: 2.9, w: 1.55, h: 1.95, sill: 0.7, px: 2, py: 2, fr: 0.045, mu: '#3b403d' }, n + 'W'); S(n + 'R', { bay: 3.2, w: 1.0, dep: 0.12, bl: 0.7 }, n + 'W'); S(n + 'P', { kind: 0 }, n + 'W');
   });
@@ -30,7 +30,7 @@
   flat('leJade', '#2b5f4d', { rough: 0.4 }); flat('leCinna', '#94301f', { rough: 0.45 }); flat('leGilt', '#c39a3c', { rough: 0.4, metal: 0.4 }); S('leTile', { kind: 2, bay: 0, fh: 0.24, h: 0.05, mw: 0, wall: '#356b53', sp: '#1b3a2d', tex: 'stucco', grit: 0.5, e: 0, rough: 0.45 }); S('leTileG', { wall: '#b98a34', sp: '#6d4d18' }, 'leTile');
   S('leBase', { kind: 1, bay: 2, fh: 3.5, w: 0.95, h: 1.6, sill: 1.1, px: 1, py: 2, fr: 0.05, dep: 0.16, tex: 'stone', wall: '#8b8172', mu: '#2f3130', bl: 0.8, lit: 0.8, e: 0.3 }); S('leBaseP', { kind: 0 }, 'leBase'); S('leBaseB', { wall: '#5f4a41' }, 'leBase'); S('leBaseBP', { kind: 0 }, 'leBaseB'); S('leScar', { kind: 0, tex: 'stucco', wall: '#8a8276', rough: 0.95, grit: 1 });
   S('leAC', { kind: 0, tex: 'stucco', wall: '#b7b6ae', rough: 0.6, grit: 0.7 });
-  var TRIM = { stone: 'leStone', cream: 'leCreamT', brown: 'leBrownT', terra: 'leTerra', lime: 'leLime', red: 'leTinred', green: 'leTingreen', black: 'leTinblack', sky: 'leTinsky', teal: 'leTinteal', white: 'leTinwhite' };
+  var TRIM = { stone: 'leStone', cream: 'leCreamT', brown: 'leBrownT', terra: 'leTerra', lime: 'leLime', red: 'leTinred', green: 'leTingreen', black: 'leTinblack', sky: 'leTinsky', teal: 'leTinteal', white: 'leTinwhite', gold: 'leTingold' };
 
   // ------------------------------------------------------------------ what is known better than the list: r[5..] by name
   E.FIX = {   // from the nomination's own words: which floors have the balconies (bal, from the first over the shops), what the roof line does (roof: a tiled one; tow: small towers at its ends; can: tiles over the shops)
@@ -41,7 +41,7 @@
   };
   E.low = function () { return !!RP.R && RP.R.qname === 'low'; };      // (on Low this quarter's shells go without what one hardly sees from the street: a third of a cornice, a rail, the far roof boxes)
   E.crown = function (h, d) { return E.low() ? [[0.05, 0], [0.05, h * 0.5], [d, h * 0.75], [d, h], [0, h]] : [[0.05, 0], [0.05, h * 0.42], [d * 0.8, h * 0.66], [d, h * 0.94], [d, h], [0, h]]; };   // V.crown with the few steps one sees: there are 1,769 of them
-  E.OUT = { '55 Mulberry': 1, '60 Mott': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js)
+  E.OUT = { '55 Mulberry': 1, '60 Mott': 1, '232 Broome': 1 };   // (the pavilion in Columbus Park: the parks have it; the association's hall at 62 Mott stands in lowereastown.js; the dispensary at 75 Essex Street in lowereastdispensary.js)
   var K5 = { H: 4, sides: 12, c: 5, t: 6, n: 7, st: 8, hd: 13, cn: 14, fx: 15, tr: 16, y: 17 };
 
   function hash(s) { var h = 7, i; for (i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 99991; return h; }
@@ -97,7 +97,7 @@
     if (!X.shops && !X.temple && !R[r[12][0]] && E.fill) X.shops = E.fill(r);
     var hc = { gone: 0.55, simp: 0.7, dent: 0.75, brac: 1.05, trip: 1.5, deep: 1.25, corb: 0.95, step: 0.5, peak: 0.5, arch: 1.15, ped: 1.15, sun: 1.3 }[cn] || 0.8; if (H < 9.5) hc = Math.min(hc, 0.8);
     var tin = X.tin || pick(t === 'law' ? ['green', 'cream', 'verdi', 'grey', 'brown', 'white'] : ['brown', 'green', 'black', 'cream', 'red', 'grey', 'green', 'white', 'brown', 'blue'], h >> 2), c = 'le_' + r[5];
-    var o = { X: X, h: h, t: t, c: c, P: c + 'P', H: H, hc: hc, top: H - hc, cn: cn, hd: r[13], fx: fx, has: function (q) { return fx.indexOf(q) >= 0; }, tr: TRIM[r[16]] || (/white|cream|grey|pink|blue|green|yellow|barn|dark|mint|iron|slate/.test(r[5]) ? c + 'P' : 'leStone'), tin: 'leTin' + tin, st: st, y: r[17],
+    var o = { X: X, h: h, t: t, c: c, P: c + 'P', H: H, hc: hc, top: H - hc, cn: cn, hd: r[13], fx: fx, has: function (q) { return fx.indexOf(q) >= 0; }, tr: TRIM[r[16]] || (/white|cream|grey|pink|blue|green|yellow|barn|dark|mint|iron|slate|sky/.test(r[5]) ? c + 'P' : 'leStone'), tin: 'leTin' + tin, st: st, y: r[17],
       es: 'leEsc' + (X.es || pick(['black', 'black', 'green', 'black', 'red', 'black', 'cream', 'black', 'grey', 'black'], h >> 5)), F: [] };
     if (!X.tin && (/corb|step|peak|gone/.test(cn) || t === 'mod')) o.tin = c + 'P';
     r[12].forEach(function (v, i) { if (i && !(i % 2)) return; var e = V.side(r[3], v), len = Math.hypot(e[1][0] - e[0][0], e[1][1] - e[0][1]), n = i ? r[12][i + 1] : r[7], shop = !!R[v]; if (len < 1) return; o.F.push({ a: e[0], b: e[1], len: len, n: n, main: !i, shop: shop, g: shop || o.F.length && o.F[0].shop ? V.G : Math.min(3.9, Math.max(3.1, H / st * 1.05)), e: Math.min(0.45, len * 0.05) }); });

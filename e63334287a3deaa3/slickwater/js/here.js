@@ -43,7 +43,7 @@
       if (told[k] && a.y < 6 && Math.hypot(l[0], l[1]) > 350) told[k] = 0;
     }
     // on the water: the middle of the river, under the bridges and between them
-    if (a.y < 4 && RP.Roads.over && (p.state === 'swim' || v && v.ty.water)) { var ov = RP.Roads.over(a.x, a.z); if (ov < -180) told.river = 0; else if (ov > -45 - sp * 2.5 && !told.river) { told.river = 1; say('x:river', t('The middle of the river'), t('The current turns everybody back here. Manhattan is behind you.')); } }
+    var ov = RP.Roads.over ? RP.Roads.over(a.x, a.z) : -999; if (ov < -180) told.river = 0; else if (a.y < 4 && (p.state === 'swim' || v && v.ty.water)) { if (ov > -45 - sp * 2.5 && !told.river) { told.river = 1; say('x:river', t('The middle of the river'), t('The current turns everybody back here. Manhattan is behind you.')); } }
     for (k in MOUTH) { if (!(o = S.get(k))) continue; l = S.local(o, a.x, a.z); var d = Math.hypot(l[0], l[1]); if (d > 200) told[k] = 0; else if (!told[k] && l[1] < 4 && l[1] > -30 - sp * 1.5 && Math.abs(l[0]) < 9 && a.y < 4) { told[k] = 1; say('x:' + k, t(MOUTH[k]), t('Shut for now. Nobody drives off the island.')); } }
   }
   // the place you look at: near enough for its kind and in the middle of the view. Five times a second is plenty

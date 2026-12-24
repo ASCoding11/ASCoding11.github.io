@@ -15,6 +15,13 @@
 (function () {
   'use strict';
   var A = RP.Paint = { data: null, n: 0 }, sec = [], lots = new Map(), cross = new Map(), mat = null, tex = { value: null }, _a = {}, _b = {}, TILE = 256;
+  // the white lattice that keeps a junction clear, where some of it was still to be seen in the State of New Jersey's aerial pictures of 2023: a middle, then lines from x z to x z in tenths of a metre from there
+  var LATTICE = [
+    [-3, 636, 5, -45, 56, -1, 48, -45, 96, -4, -33, 0, 0, 28, -51, 22, -7, 58, 3, -15, 27, 12, 64, 6, 94, 31, -2, -20, 22, -46, 17, -1, 65, -46, 58, -1, 99, -38, -45, 56, 17, 1, -51, 24, -29, 2, 39, 19, 60, -1, 81, 49, 92, 40],
+    [-3, 557, -47, -46, 6, 5, -10, -46, 10, -33, 8, -33, -49, 20],
+    [271, -405, 40, -66, 98, -20, 40, -38, 103, 5, 42, -13, 92, -49, 74, 1, 98, -16, -90, -49, -40, 19, -54, -52, -15, -20, -90, 9, -19, -45, -86, -16, -51, -45],
+    [271, -967, 19, -13, 64, 26, 68, -8, 98, 21, 26, 23, 44, 41, -70, 44, -27, 84, -11, 60, 9, 84, 39, 7, 59, -13, 62, 26, 85, 1, 44, 41, 62, 26, -68, 80, -31, 42, -24, 78, 9, 44, 7, 80, 18, 69],
+    [894, -1054, -131, -39, -86, 0, -140, -14, -126, 2, 55, -2, 98, 43, 80, -12, 110, 16, 55, 36, 74, 54, -44, 43, -22, 62, -15, 32, 3, 48, -140, -25, -126, -39, -126, -5, -86, -39, -97, 9, -86, -4, 55, 36, 110, -25, 74, 54, 110, 16, -44, 61, -15, 32, -15, 64, 5, 48, 17, 66, 35, 50]];
   A.load = function () {
     var pic = fetch('assets/streets/paint.png?v=1').then(function (q) { return q.blob(); }).then(function (b) { return createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none', imageOrientation: 'flipY' }); }).then(function (m) {
       var t = new THREE.Texture(m); t.flipY = false; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = Math.min(8, RP.R && RP.R.aniso || 4); t.needsUpdate = true; tex.value = t; });
@@ -165,10 +172,13 @@
     }
     // a strip along e from s0 to s1, off to the right of its middle, read by those going `way`: pieces of 60 m at most, each in the tile its middle lies in
     function strip(to, kind, e, s0, s1, off, w, way) {
+      if (t.lowEnd && e.kind !== 'deck') { for (var h = s0, from = hid(e, s0, off) ? null : s0; h < s1; h += 0.5) { var g = hid(e, h, off); if (g && from != null) { if (h - from > 1) cut(from, h); from = null; } else if (!g && from == null) from = h; } if (from == null) return; if (from > s0) return cut(from, s1); }   // (nothing under a low end of the FDR Drive: its deck has its own paint)
+      cut(s0, s1); function cut(s0, s1) {
       var c = [s0], j, s; for (j = 1; j < e.S.length - 1; j++) if (e.S[j] > s0 + 0.5 && e.S[j] < s1 - 0.5) c.push(e.S[j]); c.push(s1);
-      for (j = 0; j < c.length - 1; j++) { var m = Math.ceil((c[j + 1] - c[j]) / 60), d = (c[j + 1] - c[j]) / m; for (s = 0; s < m; s++) quad(to, kind, e, c[j] + s * d, c[j] + (s + 1) * d, off, w, way, c[j] + s * d - s0); }
+      for (j = 0; j < c.length - 1; j++) { var m = Math.ceil((c[j + 1] - c[j]) / 60), d = (c[j + 1] - c[j]) / m; for (s = 0; s < m; s++) quad(to, kind, e, c[j] + s * d, c[j] + (s + 1) * d, off, w, way, c[j] + s * d - s0); } }
     }
-    function quad(to, kind, e, s0, s1, off, w, way, ph) { var p = R.at(e, s0, off, _a), q = R.at(e, s1, off, _b), x = (p.x + q.x) / 2, z = (p.z + q.z) / 2; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE) return; if (way < 0) to.push(kind, q.x, q.z, p.x, p.z, w, 0, e.i); else to.push(kind, p.x, p.z, q.x, q.z, w, ph || 0, e.i); }
+    function hid(e, s, off) { var p = R.at(e, s, off, _b); return t.lowEnd.some(function (q) { for (var i = 0; i < 4; i++) { var P = q[i], Q = q[(i + 1) % 4]; if ((Q[0] - P[0]) * (p.z - P[1]) - (Q[1] - P[1]) * (p.x - P[0]) < 0) return false; } return true; }); }
+    function quad(to, kind, e, s0, s1, off, w, way, ph) { if (t.lowEnd && e.kind !== 'deck' && hid(e, (s0 + s1) / 2, off)) return; var p = R.at(e, s0, off, _a), q = R.at(e, s1, off, _b), x = (p.x + q.x) / 2, z = (p.z + q.z) / 2; if (x < t.x0 || z < t.z0 || x >= t.x0 + TILE || z >= t.z0 + TILE) return; if (way < 0) to.push(kind, q.x, q.z, p.x, p.z, w, 0, e.i); else to.push(kind, p.x, p.z, q.x, q.z, w, ph || 0, e.i); }
     // something `len` long, `s` metres before (s > 0) the stop line of those going `way`, or -s metres after they came in
     function sign(kind, e, way, s, off, w, len) { var end = way > 0 ? e.L - (e.sb || e.db) - 1.8 : (e.sa || e.da) + 1.8, start = way > 0 ? (e.sa || e.da) + 1.8 : e.L - (e.sb || e.db) - 1.8, m = s > 0 ? end - way * s : start - way * s; var a = way > 0 ? m : m - len; for (var j = 0; j < 3; j++) { var p = R.at(e, a + len * j / 2, off, _a); if (p.x >= t.x0 && p.z >= t.z0 && p.x < t.x0 + TILE && p.z < t.z0 + TILE && RP.City.kind(p.x, p.z) !== 0) return; if (more && more.some(function (c) { var hx = c[2] - c[0], hz = c[3] - c[1], hl = Math.hypot(hx, hz) || 1, u = ((p.x * 10 - c[0]) * hx + (p.z * 10 - c[1]) * hz) / hl; return u > -10 && u < hl + 10 && Math.abs((p.z * 10 - c[1]) * hx - (p.x * 10 - c[0]) * hz) / hl < 38; })) return; } quad(top, kind, e, a, a + len, off, w, way); }   // (none on an island, none on a crossing)
     L.forEach(function (e) {
@@ -218,6 +228,7 @@
       var W = (q[5] || 34) / 10, hx = (q[2] - q[0]) / 10, hz = (q[3] - q[1]) / 10, hl = Math.hypot(hx, hz) || 1, wx = -hz / hl, wz = hx / hl, a = q[0] / 10, b = q[1] / 10, v = W / 2, m = [a + wx * v, b + wz * v, a + hx + wx * v, b + hz + wz * v, a + hx - wx * v, b + hz - wz * v, a - wx * v, b - wz * v]; if (laid.some(function (o) { return over(m, o.p) > 0.12 || over(o.p, m) > 0.12; })) return;
       var o = { p: m }, d = q[5] ? null : deeper([a, b, a + hx, b + hz, W], o), c = d || [a, b, a + hx, b + hz, W]; laid.push(o); top.push(4, c[0], c[1], c[2], c[3], c[4], 0, i);
       if (q[4]) { var u = v + 1.5, y = d ? outward(a + hx / 2, b + hz / 2, hx / hl, hz / hl, -1.65, 1.6) : null; a += y ? y[0] * OUT : 0; b += y ? y[1] * OUT : 0; if (q[5]) { wx = Math.abs(wx); } var hf = q.half ? q.half / hl : 1; top.push(5, a - wx * u, b - wz * u, a + hx * hf - wx * u, b + hz * hf - wz * u, 0.5, 0, i); } });
+    LATTICE.forEach(function (q) { if (q[0] < t.x0 || q[1] < t.z0 || q[0] >= t.x0 + TILE || q[1] >= t.z0 + TILE) return; for (i = 2; i < q.length; i += 4) top.push(0, q[0] + q[i] / 10, q[1] + q[i + 1] / 10, q[0] + q[i + 2] / 10, q[1] + q[i + 3] / 10, 0.3, 0, 180 + i); });
     // the outlines and stripes of the islands that are only paint (flat.js, worker.js)
     var F = t.painted; if (F) { for (i = 0; i < F.length; i += 6) top.push(F[i + 5], F[i], F[i + 1], F[i + 2], F[i + 3], F[i + 4], 0, -1 - i / 6); t.painted = null; }
     top = top.concat(open, bay); var N = low.length / 8 + keep.length + top.length / 8, buf = new ArrayBuffer(N * 64), V = new Int16Array(buf), B = new Uint8Array(buf), X = new Uint16Array(N * 6), at = 0;

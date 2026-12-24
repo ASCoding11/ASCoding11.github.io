@@ -99,12 +99,12 @@ A joke may return at most once a mission, and never in the same words.
 |---|---|---|---|---|---|---|---|
 | 1 | `borrowed-time` | Borrowed Time | Jonah | getaway | driving, clues, the garage | $400 | Pier 36, City Hall, the Woolworth Building, the Seaport, South Street, the garage |
 | 2 | `lunch-rush` | Lunch Rush | Mara | get in as nobody | on foot, disguise, locks, climbing | $600 | Lower East Side, Chinatown, City Hall |
-| 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices | $900 | Diner to Washington Square |
-| 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, first guns, cover | $1,200 | Chinatown, Pier 36 |
+| 3 | `wedding-cake` | Wedding Cake | both | carry, then talk | switching, loot, choices, a first short gunfight | $900 | Diner to Washington Square, Great Jones Street |
+| 4 | `slow-tail` | Slow Tail | Jonah | be followed | radio, guns, cover | $1,200 | Chinatown, Pier 36 |
 | 5 | `golden-gull` | The Golden Gull | both | **heist 1** | planning, loud/clever/quiet | $9,000 | York Avenue |
 | 6 | `shopping-list` | Shopping List | either | steal three odd things, any order | taking cars, the boot, the fence | $2,500 | East 14th Street, SoHo, Lower East Side |
 | 7 | `keep-it-running` | Keep It Running | Jonah | drive for somebody | breaking a chase, changing cars and clothes | $3,000 | Stock Exchange, Seaport |
-| 8 | `evidence` | Evidence | both | get arrested on purpose | City Patrol from inside, takedowns | $4,000 | 35th Street |
+| 8 | `evidence` | Evidence | both | get arrested on purpose | City Patrol from inside, takedowns | $4,000 | 35th Street, Hell's Kitchen |
 | 9 | `forty-seven` | Forty-Seven | both | **heist 2** | grab or go, crew choice | up to $60,000 | 47th Street |
 | 10 | `dust-to-dust` | Dust to Dust | both | jump on a moving truck | leaping between vehicles | nothing. (It's Walter) | Diner to Gansevoort |
 | 11 | `last-stop` | Last Stop | both | work the lights for each other | the partner, dark rooms | $6,000 | the closed station under City Hall |
@@ -179,6 +179,7 @@ Last line, to Nell, on the phone: "What does a wedding cake cost?"
    - **Jonah** has been taken for the best man. There's a microphone. **He has to keep everyone looking at him until she's done.** Choices come up as he speaks: kind, risky, or about a fish. A room meter shows who's watching. Kind lines are safe and dull, and eyes drift to Mara. Risky ones hold the room but you need a way out of them. The fish story works twice.
 4. **"I'm the best man,"** says the best man, from the door. Run.
 5. **Just Married.** The nearest car is the wedding car. It has eleven cans tied to it. They can be heard for two streets, so Patrol follows the noise: shake them off on a curb, or have Mara climb back and cut them. *(The player can work out either.)*
+6. **The groom rings.** Prentiss Cole wants his case, and has sent three ushers to Great Jones Street with pistols they borrowed. His own is in the glovebox. Give them the box on the back seat (it's cake: Gerald sits down on the curb and eats, so you fight two), send one of them back to look under the top table (he walks off, thinks, and comes back in the middle of it), or ask whose side they're on (all three). The story's first gunfight, short and against people who'd rather be at a wedding. Driving away ends it too.
 
 In the case: the loan book, forty buildings, Hale's name, and an auction catalogue with one lot ringed: *Lot 47, a gilded gull.* Odell, on the phone, is quiet for the first time. "That's my gull. Walter's been in my gull."
 
@@ -285,7 +286,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
    She counts to five, aloud. Then opens it.
 6. **Out**, through the garage under the station, in a Patrol car, politely, with everyone waving. Until somebody asks Jonah something on the radio.
 
-**In the notebook:** a drawing of a door. Two locks, nine metres apart. And, on the last page, no words: a clock face at ten past four. In the car park, Mara goes and looks at the Duchess's clock with a torch. It isn't stuck. It's soldered.
+**In the notebook:** a drawing of a door. Two locks, nine metres apart. And, on the last page, no words: a clock face at ten past four. It ends on West 46th Street in Hell's Kitchen, where Mara left the Duchess. She has a parking ticket on her, signed by Ed. Then Mara looks at the clock on the dashboard. It isn't stuck. It's soldered.
 
 **Medals:** *Hat* · *Not a hand laid* (nobody hurt) · *Straight answers* (told Marlow nothing false).
 **Changes:** a Patrol car and uniforms in the garage. Marlow rings you, now and then, from here on.
@@ -310,7 +311,7 @@ No clock. The taxi and the truck go to Odell's lock-up under the viaduct, the va
 
 **The rule of the job: grab, or go.** Every case is worth more and takes longer the deeper you go. The noise outside builds. Nobody tells you when to stop.
 
-**What breaks:** Pike locks himself in the vault with the real stones. He then gets stuck, and asks you, through the door, to let him out. (Let him out: +$15,000 and he won't talk. Leave him: the fire service gets him out, and he does.)
+**What breaks:** Pike locks himself in the vault with the real stones. He then gets stuck, and asks you, through the door, to let him out. (Let him out: the vault opens, with the best case of all in it, +$15,000, and he won't talk. Leave him: the fire service gets him out, and he does.)
 
 **Out:** 47th to the river, or down into the crowds of Times Square on foot, out of clothes that everybody's looking for.
 

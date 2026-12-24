@@ -51,6 +51,8 @@
       city/paint
       city/props
       city/dining
+      city/busstops
+      city/posts
       city/curbside
       city/fronts
       city/park
@@ -83,7 +85,8 @@
       city/parks/eastriver
       city/parks/eastwalk
       city/parks/hills
-      city/parks/upper`,
+      city/parks/upper
+      city/greenway`,
 
     landmarks: `
       city/landmarks
@@ -96,6 +99,8 @@
       city/lace
       city/bridges
       city/eastriver
+      city/fdrdrive
+      city/fdrramps
       city/landmarks/midwest
       city/landmarks/midwest2
       city/landmarks/midwest3
@@ -148,6 +153,7 @@
       city/landmarks/chelseaplain
       city/landmarks/mideast-plain
       city/landmarks/garmentplain
+      city/parks/heraldfree
       city/landmarks/mideast-rows
       city/landmarks/midwest-rows
       city/landmarks/eastsidephoto
@@ -205,6 +211,7 @@
       city/landmarks/villagesown
       city/landmarks/villagesphoto
       city/landmarks/villagesbway
+      city/landmarks/villagesspot
       city/landmarks/villagesleftdata
       city/landmarks/villagesleft
       city/landmarks/villagebig
@@ -212,6 +219,7 @@
       city/landmarks/chelsea-own
       city/landmarks/chelsea-gallery
       city/landmarks/chelsea-four
+      city/landmarks/chelsea-photo
       city/landmarks/chelsea-tall
       city/landmarks/chelsea-found
       city/landmarks/chelsea-churches
@@ -235,6 +243,8 @@
       city/landmarks/downtowntowers
       city/landmarks/timessquare-avenues
       city/landmarks/motorrow
+      city/landmarks/eighthavenue
+      city/landmarks/playhouses
       city/landmarks/sixthavenue
       city/landmarks/sixthavenue2
       city/landmarks/sidestreets
@@ -263,9 +273,14 @@
       city/landmarks/mideast-lex2
       city/landmarks/lowereastdata
       city/landmarks/lowereastwest
+      city/landmarks/lowereastvillage
       city/landmarks/lowereast
       city/landmarks/lowereastphotos
       city/landmarks/lowereastown
+      city/landmarks/lowereastbank
+      city/landmarks/lowereastdispensary
+      city/landmarks/lowereastneon
+      city/landmarks/lowereastlanterns
       city/landmarks/lowereastchurch
       city/landmarks/lowereastnewdata
       city/landmarks/lowereastwestnew
@@ -302,9 +317,12 @@
       city/landmarks/eastside-own
       city/landmarks/eastsidephoto2
       city/landmarks/eastsidephoto3
+      city/landmarks/eastsidephoto4
+      city/landmarks/eastsidephoto5
       city/landmarks/eastsidedoors
       city/landmarks/eastsidehospital
       city/landmarks/mideast-corners
+      city/landmarks/mideast-corners2
       city/landmarks/mideast-faith
       city/landmarks/walls`,
 
@@ -348,6 +366,8 @@
       tops
       garage
       cans
+      cones
+      livery
       transit
       stops
       couriers
@@ -417,6 +437,8 @@
       rooms/clockhotel
       rooms/daisys
       rooms/subway
+      rooms/cellar
+      rooms/monarch
       es/rooms`,
 
     yards: `
@@ -431,7 +453,6 @@
       sets/auction
       sets/roofs
       sets/bridges
-      sets/tunnels
       sets/ships
       sets/marina
       sets/landings

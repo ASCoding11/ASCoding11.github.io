@@ -137,6 +137,7 @@
   V.BIG.forEach(function (r) { var m = MORE[r[0]]; if (m) { r.cut = m[0]; r[10] = r[10].concat(m.slice(1)); r[9] = 94; r[6] = 24; } });
   V.BIG.forEach(look);   // (now: the shader's table of looks is made when all the files are in)
   V.BIG.forEach(function (r, i) {
+    if (r[0] === 'Washington Sq E 3146' || r[0] === 'E 11 St 909' || r[0] === 'W Houston St -65') return;   // (villagesspot.js)
     var big = r[10].reduce(function (m, y) { return Math.max(m, Math.abs(L.area(y[2]))); }, 0); L.add('vbig' + i, { local: r[9] < 60, x: r[1], z: r[2], near: Math.min(110, 52 + Math.sqrt(big) * 0.6), high: Math.min(r[9], 14), cut: [[r[1], r[2], 0.8]].concat(r.cut ? [r.cut] : []), shell: function (k) { shell(k, r); }, detail: function (k) { detail(k, r); } });
   });
 })();
