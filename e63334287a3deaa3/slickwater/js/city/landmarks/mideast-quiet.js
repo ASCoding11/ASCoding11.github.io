@@ -46,7 +46,7 @@
       k.tube([[X0 + 0.6, 2.9, 723.9], [X0 + 1.6, 3.7, 723.9], [(X0 + X1) / 2, 4, 723.9], [X1 - 1.6, 3.7, 723.9], [X1 - 0.6, 2.9, 723.9]], 0.05, 5, 'vIron'); V.lantern(k, (X0 + X1) / 2, 3.35, 723.9, 0.6, 'vIron');
       V.fence(k, X0 + 0.55, 724.3, X0 + 0.55, 726.3, 0.15, 1.9, { gap: 0.16 }); V.fence(k, X1 - 0.55, 724.3, X1 - 0.55, 726.3, 0.15, 1.9, { gap: 0.16 });
       // tubs of box and bay beside the doors, ivy on two of the walls
-      [730.1, 736, 742, 747.9].forEach(function (z, i) { [X0 + 0.45, X1 - 0.45].forEach(function (x, j) { if ((i + j) % 3 === 2) return; k.box(x, z, 0.5, 0.5, 0.16, 0.62, j ? 'qzWood' : 'tstone', P0); k.lathe(x, z, [[0.1, 0.6], [0.34, 0.85], [0.3, 1.25], [0, 1.5]], 7, 'hedge'); }); });
+      [730.1, 736, 742, 747.9].forEach(function (z, i) { [X0 + 0.45, X1 - 0.45].forEach(function (x, j) { if ((i + j) % 3 === 2) return; k.box(x, z, 0.5, 0.5, 0.16, 0.62, j ? 'qzWood' : 'tstone', P0); k.shrub(x, z, 0.6, 0.35, 0.9); }); });
       V.front(k, [X0, 741.6], [X0, 735.5]); V.ivy(k, 0.1, 2.0, 0.2, 7, 3); V.front(k, [X1, 729.6], [X1, 735.4]); V.ivy(k, 4, 5.7, 0.2, 6.5, 8);
     }]
   });

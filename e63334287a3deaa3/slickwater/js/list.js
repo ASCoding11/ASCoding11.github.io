@@ -67,6 +67,7 @@
       city/parks/corners
       city/parks/downtown
       city/parks/village
+      city/parks/pieces
       city/parks/pocket
       city/parks/little
       city/parks/highline
@@ -145,6 +146,7 @@
       city/landmarks/villageblocksdata
       city/landmarks/villagecolours
       city/landmarks/midwest-blocks
+      city/landmarks/midwest13
       city/landmarks/midwest7
       city/landmarks/chelsea-lofts
       city/landmarks/midwest-cakes

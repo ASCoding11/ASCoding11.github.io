@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600&family=Barlow:wght@500;600;700;800&display=swap">
 <script src="/e63334287a3deaa3/stats.js" data-game="pitchside" data-board-in="#title .tw" defer></script>
-<script src="/e63334287a3deaa3/gameshop.js" data-game="pitchside" data-name="Pitchside" defer></script> <!-- the shop in this game (gameshop.js) -->
+<script src="/e63334287a3deaa3/gameshop.js" data-game="pitchside" data-name="Pitchside" data-looks="../lookfx.js ../sportlooks.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <style>
 /* Pitchside style brief
    1. Mood: bright, broadcast, matchday.
@@ -389,6 +389,8 @@ const DIFFS = {
 const MINE = { tackle: 1.1, skill: 0.75, pass: 0.9, gk: 0.5, react: 0.3, mark: 0.5, read: 0.8 }; // your AI teammates and keeper
 
 // ---------- renderer ----------
+// Looks to win (locker.js, fetched only for someone who may see the Locker) fill these in. Drawing and sound only: the match never reads them.
+const LKF = window.PitchLooks = {};
 const canvas = $('view');
 const HIGH = !TOUCH;
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: (window.devicePixelRatio || 1) < 2, powerPreference: 'high-performance' });
@@ -403,7 +405,7 @@ const scene = new THREE.Scene();
 const SKY = 0xcfe3f0;
 scene.background = new THREE.Color(SKY);
 const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 400);
-scene.add(new THREE.HemisphereLight(0xd6e8ff, 0x2a4a22, 0.5));
+scene.add(LKF.hemi = new THREE.HemisphereLight(0xd6e8ff, 0x2a4a22, 0.5));
 const rim = new THREE.DirectionalLight(0xcfe0ff, 0.55); rim.position.set(10, 18, -40); scene.add(rim);
 const sun = new THREE.DirectionalLight(0xffefd6, 1.35);
 sun.position.set(-20, 60, 25); sun.castShadow = HIGH; sun.shadow.mapSize.set(2048, 2048);
@@ -439,7 +441,8 @@ sky.renderOrder = -1; scene.add(sky);
 
 // ---------- the pitch ----------
 const PM = 4; // grass margin past the lines, in metres
-function drawPitch(home) {
+// L: a stadium look's own way of mowing (locker.js). The lines are in the same places, in the same white, on every pitch.
+function drawPitch(home, L) {
   // a computer gets 3072 x 2048 (about 28 px a metre), a phone 2048 x 1376
   const PW = HIGH ? 3072 : 2048, PH = HIGH ? 2048 : 1376;
   return ctex(PW, PH, (g, W, H) => {
@@ -447,9 +450,11 @@ function drawPitch(home) {
     const X = (x) => (x + AW) * sx, Z = (z) => (z + AH) * sz;
     // mowed stripes across the pitch, a fainter cross-cut, soft patches and grain
     const n = 18, sw = (L2 * 2) / n;
+    if (L) L.turf(g, W, H, X, Z, sx, sz); else {
     g.fillStyle = '#2f7a2e'; g.fillRect(0, 0, W, H);
     for (let i = -1; i <= n; i++) { g.fillStyle = i % 2 ? '#368633' : '#2b6f2b'; g.fillRect(X(-L2 + i * sw), 0, sw * sx + 1, H); }
     for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.022)' : 'rgba(0,0,0,.03)'; g.fillRect(0, Z(-W2 + i * W2 / 6), W, (W2 / 6) * sz + 1); }
+    }
     for (let i = 0; i < 60; i++) { const x = Math.random() * W, y = Math.random() * H, r = rnd(40, 160) * sx / 19; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, Math.random() < 0.5 ? 'rgba(0,0,0,.07)' : 'rgba(190,220,120,.05)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); }
     // worn grass in the goalmouths and the centre
     const wear = (x, z, rx, rz, a) => { g.save(); g.translate(X(x), Z(z)); g.scale(rx * sx, rz * sz); const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1); rg.addColorStop(0, 'rgba(150,140,80,' + a + ')'); rg.addColorStop(1, 'rgba(150,140,80,0)'); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
@@ -483,7 +488,7 @@ function drawPitch(home) {
     g.restore();
   });
 }
-function setPitch() { if (pitch.material.map) pitch.material.map.dispose(); pitch.material.map = drawPitch(TEAMS[G.teams[0]]); pitch.material.needsUpdate = true; }
+function setPitch() { if (pitch.material.map) pitch.material.map.dispose(); pitch.material.map = drawPitch(TEAMS[G.teams[0]], LKF.paint && LKF.paint()); pitch.material.needsUpdate = true; }
 const pitch = new THREE.Mesh(new THREE.PlaneGeometry((L2 + PM) * 2, (W2 + PM) * 2), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0 }));
 pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; scene.add(pitch);
 const outer = new THREE.Mesh(new THREE.PlaneGeometry(220, 170), new THREE.MeshLambertMaterial({ color: 0x072407 })); outer.rotation.x = -Math.PI / 2; outer.position.y = -0.02; scene.add(outer);
@@ -537,7 +542,7 @@ const uvBy = (g, u, v) => { const a = g.attributes.uv.array; for (let i = 0; i <
     steel.push(put(MK.at(new THREE.CylinderGeometry(0.45, 0.9, H, 8), 0, H / 2, 0)), put(MK.at(new THREE.BoxGeometry(9, 4.5, 0.8), 0, H + 1.5, 0.4, 0.35)));
     lamps.push(put(MK.at(MK.at(new THREE.PlaneGeometry(9, 4.5), 0, 0, 0.41), 0, H + 1.5, 0.4, 0.35)));
   }
-  scene.add(new THREE.Mesh(MK.join(steel), steelMat), new THREE.Mesh(MK.join(lamps), new THREE.MeshBasicMaterial({ map: lampTex })));
+  scene.add(LKF.masts = new THREE.Mesh(MK.join(steel), steelMat), LKF.lamps = new THREE.Mesh(MK.join(lamps), new THREE.MeshBasicMaterial({ map: lampTex })));
 }
 // advertising boards along the far touchline and behind both goals (our own made-up words)
 function drawAds(g, W, H) {
@@ -577,11 +582,11 @@ buildGoal(1); buildGoal(-1);
 const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#f0c8a4', '#6e452c'];
 const HAIRS = ['fade', 'short', 'side', 'buzz', 'afro', 'short', 'locs', 'flat', 'bun', 'fade', 'side', 'long', 'bald'], HAIRC = ['#17110d', '#2e1d12', '#17110d', '#5a3a20', '#b98d4f', '#17110d', '#7a4b26'];
 const kits = {};
-function kitTex(t, num, gk, name) {
-  const k = t.ab + num + (gk || ''); if (kits[k]) return kits[k];
+function kitTex(t, num, gk, name, D) { // D: what the team wears instead (locker.js)
+  const k = t.ab + num + (gk || '') + (D ? D.key : ''); if (kits[k]) return kits[k];
   const ti = TEAMS.indexOf(t), c = gk || t.c, c2 = gk ? '#1b1d24' : t.c2, sh = gk ? '#1b1d24' : t.sh;
   return (kits[k] = MK.kit(HIGH ? 1024 : 512, (g, W, H, A) => {
-    const S = A.shirt, L = A.legs, u = W / 1024;
+    const S = A.shirt, L = A.legs, u = W / 1024; if (D && D.kit) return D.kit(g, W, S.h, u, L, num, name || t.ab, t);
     g.fillStyle = c; g.fillRect(0, 0, W, S.h); g.fillStyle = sh; g.fillRect(0, L.y - 60 * u, W, L.h + 90 * u);
     // each club's own cloth: hoops, stripes, a sash, thin hoops, halves or chevrons
     g.save(); g.beginPath(); g.rect(0, 0, W, S.h); g.clip(); g.fillStyle = 'rgba(0,0,0,.20)';
@@ -628,16 +633,17 @@ function slim(rig) {
   rig.small = false; rig.mesh.onBeforeShadow = () => geo.setDrawRange(ix.length, out.length); rig.mesh.onBeforeRender = () => rig.small ? geo.setDrawRange(ix.length, out.length) : geo.setDrawRange(0, ix.length);
   return rig;
 }
-function buildMesh(t, team, k, gk) {
-  const ti = TEAMS.indexOf(t), name = squadOf(ti)[k].n, R = MK.rand(ti * 97 + k * 31 + 7), pickR = (a) => a[Math.floor(R() * a.length)], col = gk ? GK_KIT[team] : t.c, c2 = gk ? '#1b1d24' : t.c2, num = String(NUMS[k]);
+function buildMesh(t, team, k, gk, fine) { // fine: one man close up, for the Locker
+  const D = LKF.dress ? LKF.dress(t, team, gk) : null, ti = TEAMS.indexOf(t), name = squadOf(ti)[k].n, R = MK.rand(ti * 97 + k * 31 + 7), pickR = (a) => a[Math.floor(R() * a.length)], col = gk ? D && D.gk || GK_KIT[team] : t.c, c2 = gk ? '#1b1d24' : t.c2, num = String(NUMS[k]);
   const h = gk ? 1.88 + R() * 0.06 : 1.72 + R() * 0.17, big = 0.96 + R() * 0.1, boot = pickR(['#15171b', '#15171b', '#f2f2ee', '#1f5fd6', '#d8ff3a', '#ff4fa0']);
-  const rig = MK.human({
-    h, detail: HIGH ? 1 : 0, build: { chest: big, waist: big, arm: big, leg: 1.02 + R() * 0.07 }, skin: pickR(SKIN), hair: { style: HAIRS[(ti * 5 + k) % HAIRS.length], color: pickR(HAIRC) }, face: { beard: R() < 0.35 ? 0.4 + R() * 0.5 : 0 },
-    top: { kind: gk ? 'long' : 'tee', c: col, sleeve: ti === 1 && !gk ? t.c2 : col, trim: c2, cuff: ti === 1 && !gk ? t.c : c2, slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: gk ? '#1b1d24' : t.sh, len: 0.17, flare: 1.04 }, map: kitTex(t, num, gk ? col : '', name),
+  const o = {
+    h, detail: fine ? 2 : HIGH ? 1 : 0, build: { chest: big, waist: big, arm: big, leg: 1.02 + R() * 0.07 }, skin: pickR(SKIN), hair: { style: HAIRS[(ti * 5 + k) % HAIRS.length], color: pickR(HAIRC) }, face: { beard: R() < 0.35 ? 0.4 + R() * 0.5 : 0 },
+    top: { kind: gk ? 'long' : 'tee', c: col, sleeve: ti === 1 && !gk ? t.c2 : col, trim: c2, cuff: ti === 1 && !gk ? t.c : c2, slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: gk ? '#1b1d24' : t.sh, len: 0.17, flare: 1.04 }, map: kitTex(t, num, gk ? col : '', name, D),
     socks: { c: gk ? col : t.so, h: 0.86, trim: gk ? '#1b1d24' : t.so === t.c2 ? t.c : t.c2 }, shoes: { c: boot, sole: '#e6e8ea', trim: boot === '#15171b' ? '#ffffff' : '#15171b', high: 0.35 }, gloves: gk ? '#f4f4f0' : null, bands: [!gk && R() < 0.2 ? '#ffffff' : null, k === 4 ? '#ffd24a' : null],
-    low: !HIGH, rim: 0.42, rimColor: '#e6f0ff', extra: gk ? (add, J) => { for (const s of [1, -1]) add(MK.paint(MK.at(MK.ball(0.019 * h, 0.036 * h, 0.034 * h, 8), s * J.shX, J.wrist - 0.046 * h, 0.003 * h), '#f4f4f0', { r: 0.8 }), s > 0 ? 'haL' : 'haR'); } : null
-  });
-  rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name]; rig.cyc = R() * 6;
+    low: !HIGH && !fine, rim: 0.42, rimColor: '#e6f0ff', extra: gk ? (add, J) => { for (const s of [1, -1]) add(MK.paint(MK.at(MK.ball(0.019 * h, 0.036 * h, 0.034 * h, 8), s * J.shX, J.wrist - 0.046 * h, 0.003 * h), '#f4f4f0', { r: 0.8 }), s > 0 ? 'haL' : 'haR'); } : null
+  };
+  if (D) D.wear(o); const rig = MK.human(o); if (D) D.done(rig); if (fine) return rig;
+  rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name, D]; rig.cyc = R() * 6;
   scene.add(rig.g);
   return slim(rig);
 }
@@ -721,6 +727,8 @@ function tune(p) {
   p.spd = (1 + (r.pac - 75) * 0.0032) * (p.team === 1 ? D().spd : 1);
   p.sho = (r.sho - 70) * 0.006; p.pas = (r.pas - 72) * 0.0025; p.tk = (r.def - 70) * 0.004; p.dr = (r.dri - 70) * 0.003;
 }
+// a team's colours on the scoreboard and the little map: its club's own, unless a look says otherwise
+const colours = (team) => LKF.side && LKF.side(team) || TEAMS[G.teams[team]];
 function newPlayers() {
   for (const p of G.pl) { scene.remove(p.m.g); p.m.dispose(); }
   G.pl = [];
@@ -787,12 +795,12 @@ function startGame() {
   G.tac = [{ form: FORMS[SAVE.form] ? SAVE.form : '442', ment: SAVE.ment || 0 }, { form: TEAMS[SAVE.opp].form, ment: 0 }];
   resetMatch(); G.stats = newStats();
   setPitch();
-  for (const [a, i] of [['abA', 0], ['abB', 1]]) { const t = TEAMS[G.teams[i]]; $(a).style.background = t.c; $(a).style.color = t.c2; $(a).innerHTML = t.ab + '<em></em>'; }
+  for (const [a, i] of [['abA', 0], ['abB', 1]]) { const t = colours(i); $(a).style.background = t.c; $(a).style.color = t.c2; $(a).innerHTML = t.ab + '<em></em>'; }
   newPlayers();
   showScreen(null); $('hud').hidden = false; $('pens').hidden = true; audio();
   kickoff(0);
-  banner('KICK OFF', TEAMS[G.teams[0]].n + ' v ' + TEAMS[G.teams[1]].n + (G.cup ? ' · Cup tie' : ''), '');
-  SFX.whistle(1);
+  const go = () => { banner('KICK OFF', TEAMS[G.teams[0]].n + ' v ' + TEAMS[G.teams[1]].n + (G.cup ? ' · Cup tie' : ''), ''); SFX.whistle(1); };
+  if (!LKF.intro || !LKF.intro(go)) go(); // a look can have the teams line up first; any key skips it
 }
 function resetMatch() { G.score = [0, 0]; G.half = 1; G.t = 0; G.add = null; G.stop = 0; G.subs = [5, 5]; G.wins = [3, 3]; G.goals = []; G.adv = null; G.booked = []; G.sp = null; G.so = null; G.flag = null; G.queue = null; G.next = null; G.restart = null; G.ball.off = null; G.dq = null; REC.n = 0; G.rep = null; }
 // everyone back to their own half; the kicking team's striker on the ball
@@ -915,7 +923,7 @@ function goal(team) {
   G.score[team]++; G.stop += 0.7;
   const net = nets.find((n) => n.s === sgn(team)); if (net) net.t = 0.6;
   SFX.net(); roar(0.7, 3); G.shake = 0.6;
-  burst(goalX(team), 1.2, b.z, team === 0 ? ['#ffffff', TEAMS[G.teams[0]].c, '#c6ff3d'] : ['#ffffff', TEAMS[G.teams[1]].c], 60, 4, 6);
+  burst(goalX(team), 1.2, b.z, team === 0 ? ['#ffffff', colours(0).c, '#c6ff3d'] : ['#ffffff', colours(1).c], 60, 4, 6);
   // a shot that takes a touch off a defender on its way in still belongs to whoever hit it
   const sc = b.shP >= 0 && G.pl[b.shP].team === team ? G.pl[b.shP] : G.pl[b.lastP];
   const own = sc && sc.team !== team, m = minute();
@@ -970,8 +978,10 @@ function endGame() {
   const k = so >= 0 ? G.so.r.map((a) => a.reduce((x, y) => x + y, 0)) : null;
   $('oSub').textContent = G.dq != null ? TEAMS[G.teams[G.dq]].n + ' have fewer than seven players left' : k ? TEAMS[G.teams[so]].n + ' win ' + Math.max(...k) + '–' + Math.min(...k) + ' on penalties' : G.half > 2 ? 'After extra time' : '';
   $('fStats').innerHTML = statsHTML();
-  $('hud').hidden = true; showScreen('over');
+  $('hud').hidden = true;
   if (r === 0) roar(0.6, 3);
+  const card = () => { if (G.mode === 'over') showScreen('over'); };
+  if (r !== 0 || !LKF.win || !LKF.win(card)) card(); // or put on a short show after a win, and the card comes up after it
 }
 function statsHTML() {
   const s = G.stats, pt = s.poss[0] + s.poss[1] || 1, ps0 = Math.round(s.poss[0] / pt * 100), pc = (t) => s.pass[t] ? Math.round(s.ok[t] / s.pass[t] * 100) + '%' : '–';
@@ -2029,7 +2039,7 @@ function autoSwitch(dt) {
 let bannerT = 0, noteT = 0;
 function banner(t, s, cls) { $('bnT').textContent = t; $('bnS').textContent = s || ''; $('banner').className = 'on' + (cls ? ' ' + cls : ''); bannerT = t === 'GOAL!' ? 2.8 : cls === 'yel' || cls === 'red' ? 2.6 : 1.6; }
 // a small line under the scoreboard for things that don't stop you playing: advantage, changes, a new approach
-function note(html, team) { if (G.title) return; const n = $('note'); n.innerHTML = '<u style="background:' + TEAMS[G.teams[team]].c + '"></u>' + html; n.className = 'on'; noteT = 3.2; }
+function note(html, team) { if (G.title) return; const n = $('note'); n.innerHTML = '<u style="background:' + colours(team).c + '"></u>' + html; n.className = 'on'; noteT = 3.2; }
 function setHint(t) { $('hint').textContent = t; $('hint').hidden = !t; G.hintT = 6; }
 // the button for a job, by its name on whatever you're holding
 let padOn = false;
@@ -2258,6 +2268,7 @@ const camPos = new THREE.Vector3(0, 22, 40), camLook = new THREE.Vector3(0, 0, 0
 // ballOff is how far from its real place the ball is drawn: only during a throw-in, when the taker holds it over his head.
 const hv = new THREE.Vector3(), hv2 = new THREE.Vector3(), ballOff = new THREE.Vector3();
 function animatePlayers(dt, now) {
+  if (LKF.show && LKF.show(dt)) return;
   let bi = 0;
   const h = holder(), tsec = now / 1000, b = G.ball; let thrower = null;
   for (const p of G.all) {
@@ -2317,7 +2328,7 @@ function animatePlayers(dt, now) {
       else if (v === 1) { P.la = P.ra = 2.8; P.lo = P.ro = 0.25; P.le = P.re = 0.3; P.nx = -0.3; P.cx = -0.12; if (sp < 1) { lift = q * 0.32; P.lk = P.rk = 0.3 + (1 - q) * 0.4; P.ll = P.rl = 0.2; } }
       else if (v === 2) { P.ra = 2.5; P.re = 1.1 + Math.sin(tsec * 12) * 0.5; P.ro = 0.25; P.la = 0.4; P.le = 1.2; P.nx = -0.2; } // the fist pump
       else { P.la = P.ra = 1.1; P.lo = P.ro = 0.55; P.le = P.re = 0.5 + q * 0.5; P.nx = -0.15; }
-      rate = 14;
+      rate = 14; if (LKF.pose && LKF.pose(p, m, P)) { lift = 0; l = r = 0; rate = 20; }
     }
     P.ny += look; if (lift > 0) { P.float = 1; P.up = 0; }
     m.lift = lerp(m.lift || 0, lift, 1 - Math.exp(-dt * 30)); m.root.position.y = m.lift;
@@ -2382,10 +2393,10 @@ function lighten() {
   camera.updateMatrixWorld(); view.setFromProjectionMatrix(vm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
   const k = camera.projectionMatrix.elements[5] * canvas.height / 2, c = ballS.center;
   for (const p of G.all) {
-    const m = p.m, px = m.H * k / camera.position.distanceTo(c.set(p.x, 1, p.z)); m.small = px < (m.small ? SMALL * 1.06 : SMALL);
+    const m = p.m, px = m.H * k / camera.position.distanceTo(c.set(m.g.position.x, 1, m.g.position.z)); m.small = px < (m.small ? SMALL * 1.06 : SMALL);
     ballS.radius = 2.8; if (HIGH) m.mesh.castShadow = !(p.role === 'REF' && p.k) && view.intersectsSphere(ballS);
   }
-  for (const s of stands) s.all.visible = view.intersectsBox(s.box);
+  for (const s of stands) s.all.visible = !s.off && view.intersectsBox(s.box);
   if (HIGH) for (const n of nets) { c.set(n.s * L2, 1.2, 0); ballS.radius = 5.5; n.posts.castShadow = view.intersectsSphere(ballS); }
 }
 function domAt(el, x, y, z, ox, oy) { pv.set(x, y, z).project(camera); el.style.transform = 'translate(' + Math.round((pv.x + 1) / 2 * innerWidth + ox) + 'px,' + Math.round((1 - pv.y) / 2 * innerHeight + oy) + 'px)'; }
@@ -2439,8 +2450,8 @@ function drawRadar() {
   rc.beginPath(); rc.arc(X(0), Z(0), 9.15 * sx, 0, 7); rc.stroke();
   rc.strokeRect(X(-L2), Z(-PBW), PB * sx, PBW * 2 * sz); rc.strokeRect(X(L2 - PB), Z(-PBW), PB * sx, PBW * 2 * sz);
   for (const p of G.pl) {
-    if (p.out) continue; const t = TEAMS[G.teams[p.team]];
-    rc.fillStyle = p.role === 'GK' ? GK_KIT[p.team] : t.c; rc.strokeStyle = p.i === G.user ? '#c6ff3d' : 'rgba(0,0,0,.7)'; rc.lineWidth = p.i === G.user ? 4 : 2;
+    if (p.out) continue; const t = colours(p.team);
+    rc.fillStyle = p.role === 'GK' ? t.gk || GK_KIT[p.team] : t.c; rc.strokeStyle = p.i === G.user ? '#c6ff3d' : 'rgba(0,0,0,.7)'; rc.lineWidth = p.i === G.user ? 4 : 2;
     rc.beginPath(); rc.arc(X(p.x), Z(p.z), p.i === G.user ? 9 : 7, 0, 7); rc.fill(); rc.stroke();
   }
   rc.fillStyle = '#fff'; rc.strokeStyle = '#000'; rc.lineWidth = 2; rc.beginPath(); rc.arc(X(G.ball.x), Z(G.ball.z), 5, 0, 7); rc.fill(); rc.stroke();
@@ -2489,11 +2500,11 @@ function frame(now) {
   requestAnimationFrame(frame);
   let dt = (now - last) / 1000; last = now; if (dt > 0.1) dt = 0.1;
   frameMs = frameMs * 0.95 + dt * 50;
-  readPad(dt);
+  if (!LKF.hold) readPad(dt); // hold: the teams are lining up, or celebrating after a win
   if (G.rep && !G.paused) stepReplay(dt);
-  if (!G.paused && !G.freeze && !G.rep) { acc += dt; while (acc >= STEP) { acc -= STEP; sim(STEP); if (input.shoot && G.charge != null) { G.charge = Math.min(1.08, G.charge + STEP * 0.95); if (G.charge >= 1.08) shootUp(); } } }
+  if (!G.paused && !G.freeze && !G.rep && !LKF.hold) { acc += dt; while (acc >= STEP) { acc -= STEP; sim(STEP); if (input.shoot && G.charge != null) { G.charge = Math.min(1.08, G.charge + STEP * 0.95); if (G.charge >= 1.08) shootUp(); } } }
   if (!G.paused) { stepParticles(dt); if (bannerT > 0) { bannerT -= dt; if (bannerT <= 0) $('banner').className = ''; } if (noteT > 0 && (noteT -= dt) <= 0) $('note').className = ''; }
-  if (!G.paused && !G.rep) {
+  if (!G.paused && !G.rep && !LKF.hold) {
     if (!G.title && G.mode !== 'break' && G.mode !== 'over' && (REC.t += dt) >= 1 / 30) { REC.t = Math.min(REC.t - 1 / 30, 1 / 30); save1(REC.a, (REC.n % RN2) * RW); REC.n++; }
     if (G.mode === 'dead' && G.next && G.next.goal && G.deadT > 2.6 && !G.next.seen && !G.auto && !G.title && SAVE.replay !== false) { G.next.seen = true; startReplay(); }
     moveOfficials(dt);
@@ -2505,7 +2516,7 @@ function frame(now) {
   fans.tick(G.paused ? 0 : dt);
   for (const n of nets) { if (n.t > 0) { n.t -= dt; n.back.position.x = n.s * (L2 + 2 + Math.sin(n.t * 30) * n.t * 0.5); } }
   const u = G.pl[G.user];
-  const S = G.sp, show = !!u && !u.out && !G.title && !G.auto && !G.rep && !S && (G.mode === 'live' || G.mode === 'dead') && !(G.cele && G.cele.t > 0);
+  const S = G.sp, show = !!u && !u.out && !G.title && !G.auto && !G.rep && !S && !LKF.hold && (G.mode === 'live' || G.mode === 'dead') && !(G.cele && G.cele.t > 0);
   ring.visible = show;
   if (show) { ring.position.set(u.x, 0.03, u.z); ring.rotation.y = u.face; }
   markMe(show ? u : null);
@@ -2525,7 +2536,7 @@ function frame(now) {
   }
   if (!G.paused) autoSwitch(dt);
   if (G.hintT > 0 && !G.paused && G.mode !== 'dead') { G.hintT -= dt; if (G.hintT <= 0) $('hint').hidden = true; }
-  updateCam(G.paused ? 0 : dt); lighten();
+  updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt); lighten();
   renderer.render(scene, camera);
 }
 

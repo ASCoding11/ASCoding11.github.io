@@ -1,7 +1,8 @@
-// Halfsky: new items for later, not on sale yet. Nothing on the site loads this file (see README.md here).
+// Halfsky: every look here is drawn by ../../halfsky/locker.js, so they are on sale (once payments open): never rename,
+// move or remove one, and add new ones only at the end of a rarity's list with their drawing (see README.md here).
 // Priced like mobile auto-runners ($0.49-$3.99 a look); the price rows are in dollars.
 (window.BACKROOM_CATALOG = window.BACKROOM_CATALOG || []).push({
-  game: 'halfsky', name: 'Halfsky', prefix: 'hs', like: 'mobile auto-runners', bench: 'usd',
+  game: 'halfsky', name: 'Halfsky', prefix: 'hs', like: 'mobile auto-runners', bench: 'usd', live: true,
   prices: {
     runner: [0.49, 0.99, 1.49, 1.99, 2.99],
     trail: [0.49, 0.99, 1.49, 1.99, 2.99],

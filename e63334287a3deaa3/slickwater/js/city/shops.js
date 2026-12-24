@@ -214,7 +214,7 @@
       f.shops.forEach(function (s, m) { if (!s.k || !EAT.test(s.K.name)) return; var d = Math.max(0, s.at * f.cw - u, u - (s.at + s.c) * f.cw); if (d < best) { best = d; k = m; } }); if (k >= 0) o[k] = 1;
     }); return o;
   }
-  var CORN = null;
+  var CORN = null, FLOWERS = [[59.5, 135.1, 0], [151.1, 166.2, 0], [177.3, 207.6, 0], [45.3, 89, 1], [112.9, 127.6, 1], [143.5, 182.6, 1], [184.8, 190.5, 1]];   // W 28th Street's florists have boards of their own (chelsea-street.js): [from x, to x, south side]; tools/shops/build.py has the same list
   function work(t, f, out) {   // one front: its signs into out.s, its things into out.th
     var n = f.shops.length, r = function (i) { return S.rnd(f.id * 53 + 977, i); }, X0 = t.x0 + 128 + f.x, Z0 = t.z0 + 128 + f.z, yaw = Math.atan2(f.nx, f.nz), area = f.areas[0], B = new Uint8Array(t.wallBuf), wf = f.wall * 32, iron = f.iron, sd = iron ? 0 : B[wf + 18], fh = iron ? 4 : B[wf + 20] * 0.02 + 2, C = RP.City, shed = !iron && f.H > 16 && f.L > 7 && !(B[wf + 19] & 128) && RP.Fronts.shed(t, f.b, sd), i, esc = false;
     for (i = f.wall; i < f.wall + f.n; i++) if (B[i * 32 + 23] & 32) esc = true;
@@ -228,6 +228,7 @@
     if (!CORN && RP.CORNERS) { CORN = []; for (var ck in RP.CORNERS) CORN = CORN.concat(RP.CORNERS[ck]); }
     var doors = (CORN || []).filter(function (c) { return Math.abs(c[0] - X0) + Math.abs(c[1] - Z0) < f.L + 60; }).map(function (c) { var x = c[0] - X0, z = c[1] - Z0; return Math.abs(x * f.nx + z * f.nz) < 1.5 ? x * f.dx + z * f.dz : 1e9; });
     function inside(u, w) { return doors.some(function (a) { return Math.abs(a - u) < w / 2 + 2; }); }
+    var flower = Math.abs(Z0 - 1354) < 16 && Math.abs(f.nz) > 0.9 && FLOWERS.some(function (o) { var x = X0 + f.dx * f.L / 2; return x > o[0] && x < o[1] && Z0 > 1354 === !!o[2]; });
     function line(s, h) { return [(s.s % 4) * 0.25, (Math.floor(s.s / 4) % 32) / 32, Math.floor(s.s / 128), s.style + (s.small ? 32 : 0), h * 8, h]; }   // a shop's own name, h metres to a line
     function upright(id, sty, h, sheet, small) { return [(id % 4) * 0.25, (Math.floor(id / 4) % 32) / 32, sheet, sty + 8, h * 8, h]; }
     if (iron && iron.loft) board(f, sign, line);
@@ -237,6 +238,7 @@
       var lost = gaps.reduce(function (m, g) { return Math.max(m, Math.min(u0 + sw, g[1]) - Math.max(u0, g[0])); }, 0); if (lost > sw * 0.5) return;
       if (inside(u0 + sw / 2, sw)) return;   // a shop you can walk into (js/rooms/corners.js) has a front, an awning and a sign of its own
       var pier = Math.min(F0[0], sw * 0.16), sy1 = f.gh - 0.18, sH = S.signH(f, s), sy0 = sy1 - sH, mid = u0 + sw / 2, sg = s.s >= 0 ? S.head().signs[s.s] : null, wide = sg ? sg[3] / 512 : 0;
+      if (flower) { sg = null; w = [0, 0, (w || [0, 0, []])[2]]; }
       if (shed) {   // the name again on the scaffold's front
         if (sg && sw > 3 && q(1) < 0.8) { var hh = Math.min(0.72, sw * 0.8 / (8 * wide + 0.6)); sign(mid, 2.75, 3.27, hh * 8 * wide + 0.35, hh * 1.05, 0.03, 0, line(s, hh * 0.92), cols, s.hours); } return;
       }

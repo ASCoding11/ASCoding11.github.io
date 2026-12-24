@@ -369,7 +369,9 @@ test('reroll: unused months never add up, and the next month brings exactly one'
   // Two sent at once: one is done.
   seed(BOB, { balance: 0, owned: own, rolls, rr: 0 }); W.fs.gate = 2;
   const two = await Promise.all([redo(BOB, rolls[0].i), redo(BOB, rolls[1].i)]);
-  assert.deepEqual(two.map(r => r.status).sort(), [200, 409]); assert.equal(Object.keys(doc('wallets/' + BOB).owned).length, 3);
+  assert.deepEqual(two.map(r => r.status).sort(), [200, 409]);
+  const got = two.find(r => r.status === 200).data.got.draws[0];   // (one of the other two he has may come: a duplicate)
+  assert.equal(Object.keys(doc('wallets/' + BOB).owned).length, got.dup ? 2 : 3); assert.ok(doc('wallets/' + BOB).owned[got.item]);
   // At the first moment of the next month (UTC) there is one again.
   const real = Date.now, t = Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() + 1, 1);
   try {
@@ -684,8 +686,8 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['e63334287a3deaa3/wallet.js', 'enabled: false,', 'enabled: true,'], ['e63334287a3deaa3/miles.js', "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1',", "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1', 'someoneElse12345',"],
     ['functions/_catalog.js', '"CHEST_PRICE": 71', '"CHEST_PRICE": 1'], ['namefilter.js', "'shx'].map(rot)", "'shx', 'tbbsl'].map(rot)"],
     ['functions/_namefilter.js', '"shpx",', ''], ['e63334287a3deaa3/tycoon-shop.js', "name: 'Auto-Run', rbx: 299", "name: 'Auto-Run', rbx: 199"],
-    ['e63334287a3deaa3/shop/catalog/trivium.js', "game: 'trivium', name: 'Trivium'", "game: 'trivium', live: true, name: 'Trivium'"],
-    ['e63334287a3deaa3/shop/catalog/trivium.js', 'avatar: [0.99, 1.49, 1.99, 2.99, 4.99]', 'avatar: [0.99, 1.49, 1.99, 2.99, 5.99]'],
+    ['e63334287a3deaa3/shop/catalog/quizstream.js', "game: 'quizstream', name: 'Quizstream'", "game: 'quizstream', live: true, name: 'Quizstream'"],
+    ['e63334287a3deaa3/shop/catalog/quizstream.js', 'livery: [0.49, 0.99, 1.49, 1.99, 2.99]', 'livery: [0.49, 0.99, 1.49, 1.99, 3.99]'],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '1,000 XP', price: 750", "name: '1,000 XP', price: 950"],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '3,000 XP', price: 1900 }", "name: '3,000 XP', price: 1900, live: true }"],
     ['e63334287a3deaa3/fairwild/index.html', 'const XP_PACKS = { enabled: false,', 'const XP_PACKS = { enabled: true,'],

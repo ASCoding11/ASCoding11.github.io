@@ -177,7 +177,7 @@ function gearMaterial() {
   return gfx.lit(m);
 }
 const dye = (c, k) => { const q = MK.rgb(c == null ? '#ffffff' : c); k = (k == null ? 1 : k) / 0.617; return new T.Vector3(q[0] * k, q[1] * k, q[2] * k); };   // (the cloth in the pictures is bleached to 0.617)
-people.dye = dye;
+people.dye = dye; people.gear = gearMaterial;       // (the horse's tack is lit the same way: tack.js)
 
 // ---------- shapes fitted to a person ----------
 // a sheet of points from fn(u, v) -> [x, y, z] (u, v: 0..1). wrap: the first and last columns are one edge. flip: it faces the other way

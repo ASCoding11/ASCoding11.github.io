@@ -92,6 +92,9 @@
     c.customProgramCacheKey = function () { return m.customProgramCacheKey() + '-hat'; }; return (HAIRS[k] = c);
   }
 
+  // looks nobody is born with (C.readyLooks in chars.js has them built before they are seen)
+  C.also = function (o) { return /^Hair/.test(o.name) ? [hairOf(o.material, { at: { y: 9 }, line: 0 }, 'hat')] : o.name === 'LOD1' ? [cloth('#223344')] : []; };
+
   // ------------------------------------------------------------------ glasses you can see through
   function glasses(a) {
     var f = fit(a.body), k = a.body + 'glasses'; if (!GEO[k]) {

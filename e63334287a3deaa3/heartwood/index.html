@@ -103,7 +103,26 @@ h1,h2{font-family:var(--f-d);margin:0;font-weight:700}
 .float.big{font-size:34px;color:var(--sun)}
 @keyframes fl{0%{transform:translate(-50%,-60%) scale(.5)}20%{transform:translate(-50%,-110%) scale(1.15)}100%{transform:translate(-50%,-230%) scale(1);opacity:0}}
 .flyc{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0 0 18%,var(--sun) 40%,#e8a400 100%);border:2px solid var(--ink);transition:transform .55s cubic-bezier(.5,-0.3,.7,1),opacity .2s .5s}
-#getCash,#buyNow{position:absolute;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%)}
+/* what you can do where you stand (the pad's button, and the shop's under it), always in one place */
+#act{position:absolute;left:50%;bottom:calc(26px + var(--sb));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 20px)}
+#padBtn{min-height:52px;padding:7px 20px 8px 16px;gap:12px;touch-action:none}
+#padBtn.short{background:linear-gradient(160deg,#ffe066,#ff9f1c);color:var(--ink)}
+#padBtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+#padBtn small{font:800 13px/1.2 var(--f-b)}
+#padBtn kbd,#goal kbd{font:800 15px/1 var(--f-b);color:var(--ink);background:#fff;border:2px solid var(--ink);border-bottom-width:4px;border-radius:7px;padding:3px 8px}
+body.touch #padBtn kbd,body.touch .pk kbd{display:none}
+/* two or three things to choose from: a seed for a giant tree, the next big order */
+#picks{background:rgba(255,255,255,.94);border:3px solid var(--ink);border-radius:16px;box-shadow:0 4px 0 var(--ink);padding:5px 7px 9px;max-width:100%;position:relative}
+#pkT{margin:0 0 4px;font:800 13px/1.25 var(--f-b);color:var(--ink);text-align:center}
+#pkB{display:flex;gap:6px}
+.pk{position:relative;flex:1 1 0;min-width:134px;max-width:210px;min-height:58px;padding:5px 8px 6px;border-radius:12px;border:3px solid var(--ink);background:linear-gradient(160deg,#5ff0a2,#18b866);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center;touch-action:none}
+.pk:nth-child(2){background:linear-gradient(160deg,#7fc0ff,#2f77ea)}.pk:nth-child(3){background:linear-gradient(160deg,#c9b1ff,#8a63f0)}
+.pk b{font:700 16px/1.1 var(--f-d)}.pk span,.pk small{font:800 13px/1.2 var(--f-b);white-space:nowrap}.pk small{color:#fff6b8}.pk small:empty{display:none}
+.pk kbd{position:absolute;left:-6px;top:-8px;font:800 12px/1 var(--f-b);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px;padding:1px 5px}
+.pk:active{transform:translateY(2px)}
+#pkI{position:absolute;left:12px;right:12px;bottom:2px;height:4px;border-radius:2px;background:var(--sun-2);transform-origin:0 50%}
+#runBox{background:var(--ink);color:#fff;border-radius:14px;padding:6px 18px 7px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#runBox b{display:block;font:700 21px/1.1 var(--f-d);color:var(--sun)}#runBox small{font:800 14px/1.2 var(--f-b)}
 #keys.off{display:none}
 .bigb.buy{font-size:18px;padding:7px 10px 7px 16px;gap:10px}
 .chip{display:inline-flex;align-items:center;background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:999px;padding:1px 9px;font:800 15px var(--f-b);-webkit-text-stroke:0;white-space:nowrap}
@@ -283,7 +302,10 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 #hlIntro{margin-top:0}
 .stay{position:sticky;bottom:calc(-1 * max(14px,var(--sb)));background:#fff;padding:9px 0 3px}   /* its buttons stay in view while the card scrolls */
 #hlGo:disabled{opacity:.45;cursor:default}
+.wacts{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px}
 #wAd{font-size:14px;padding:5px 12px}
+@media (max-height:360px){.wacts{flex-direction:row;justify-content:center}}   /* a small phone sideways: side by side, so both fit */
+#wAd[hidden]{display:inline-flex!important;visibility:hidden}   /* its room stays: an ad that comes late must not move Collect */
 #wOk{font-size:25px;padding:11px 40px;min-width:210px;justify-content:center}
 #boardHost{min-height:44px}
 #brlb-pin{display:none!important}
@@ -295,10 +317,10 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
   #gTop{font-size:17px}
   #toasts{top:calc(70px + var(--st))}
   #keys{bottom:calc(92px + var(--sb))}
-  #getCash,#buyNow{bottom:calc(84px + var(--sb))}
+  #act{bottom:calc(84px + var(--sb))}
+  .pk{min-width:0;padding:4px 4px 5px}.pk b{font-size:15px}.pk span,.pk small{font-size:12.5px;letter-spacing:-.25px}#picks{padding:4px 5px 8px}#pkB{gap:5px}
   .adb{height:34px;font-size:14px;padding:0 8px}
   #title h1{font-size:42px}
-  #bMute{display:none}   /* no room up there on a phone: Settings has it */
   .card{padding:14px 16px}
   #banner{top:calc(30% + var(--st));padding:8px 16px 10px}
   #banner b{font-size:23px;-webkit-text-stroke:4px var(--ink)}
@@ -307,12 +329,12 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 }
 @media (max-width:720px) and (min-height:521px){#toasts{top:calc(144px + var(--st))}}
 @media (max-height:520px){
-  #goal{left:auto;right:calc(10px + var(--sr));transform:none;max-width:330px}
+  #goal{left:auto;right:calc(10px + var(--sr));transform:none;max-width:min(330px,calc(50% - 98px))}
   #gTop{font-size:15px}
   #banner{left:calc(50% - 52px);max-width:min(400px,72vw)}   /* between the cash and the ad buttons */
   #goal.done{animation:none}
   #toasts{top:calc(112px + var(--st));left:calc(50% - 52px);width:min(400px,72vw)}
-  #getCash,#buyNow{bottom:calc(14px + var(--sb));left:calc(50% - 60px)}
+  #act{bottom:calc(14px + var(--sb));left:calc(50% - 98px)}#picks{max-width:356px}
   .rb{width:40px;height:40px}
   /* sideways the cards use the width, so nothing you have to press is below the edge */
   .card.wide,#legacy .card:has(#lgAsk:not([hidden])){width:min(800px,100%)}
@@ -338,7 +360,9 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
   #cashBox{gap:5px;padding:5px 6px 5px 5px;min-width:0}
   #cashBox .coinI{width:24px;height:24px;font-size:12px}
   #cash{font-size:22px}
-  #hAds{top:calc(60px + var(--st))}
+  #hAds{top:calc(60px + var(--st));right:calc(56px + var(--sr))}
+  /* no room for the speaker beside the others: it sits under the last of them, with the ad button to its left */
+  #bMute{position:absolute;right:0;top:50px;width:40px;height:36px}#bMute::after{content:'';position:absolute;inset:-4px -2px -8px}
   .adb{font-size:13px;gap:4px;padding:0 6px}
   .adb .tv{display:none}
   .adb .adt{font-size:9px}
@@ -380,8 +404,13 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div id="toasts" data-noi18n></div>
     <div id="banner" hidden data-noi18n><b id="bnT"></b><span id="bnS"></span></div>
     <div id="keys" hidden><span class="kbonly kc"><span>W</span><span>A</span><span>S</span><span>D</span></span><span class="kbonly">or the arrow keys to walk</span><span class="tonly">Drag anywhere to walk</span></div>
+    <div id="act">
+    <div id="runBox" hidden data-noi18n><b id="rbT"></b><small id="rbS"></small></div>
+    <div id="picks" hidden data-noi18n><p id="pkT"></p><div id="pkB"><button class="pk" id="pk0" type="button" data-no-ad-refresh><kbd aria-hidden="true">1</kbd><b></b><span></span><small></small></button><button class="pk" id="pk1" type="button" data-no-ad-refresh><kbd aria-hidden="true">2</kbd><b></b><span></span><small></small></button><button class="pk" id="pk2" type="button" data-no-ad-refresh><kbd aria-hidden="true">3</kbd><b></b><span></span><small></small></button></div><i id="pkI"></i></div>
+    <button class="bigb" id="padBtn" type="button" hidden data-no-ad-refresh data-noi18n><kbd aria-hidden="true">E</kbd><span><b id="pbT"></b><small id="pbS" hidden></small></span></button>
     <button class="bigb sun" id="getCash" type="button" hidden data-no-ad-refresh><span class="coinI">$</span><span>Get cash</span></button>
     <button class="bigb buy" id="buyNow" type="button" hidden data-no-ad-refresh><span>Buy now</span><span class="chip" id="buyNowP" data-noi18n></span></button>
+    </div>
     <div id="joy" hidden><div id="joyK"></div></div>
     <div id="dev" hidden data-noi18n></div>
   </div>
@@ -396,7 +425,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
         <div><b style="background:#ffd23f">🛒</b>Serve customers</div>
         <div><b style="background:#ffb3c9">⭐</b>Build your camp</div>
       </div>
-      <p>Your axe swings by itself. Stand on the yellow pads to build things and hire helpers who keep the camp going, even while you're away.</p>
+      <p>Your axe swings by itself. Build things and hire helpers on the yellow pads. They keep the camp going, even while you're away.</p>
       <button class="bigb" id="play" type="button">Play</button>
       <div class="row" style="justify-content:center;margin-top:12px"><div data-lang-toggle></div></div>
     </div>
@@ -406,7 +435,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div class="card">
       <div class="head"><h2>Welcome back!</h2></div>
       <div id="wBody" data-noi18n></div>
-      <div style="display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:12px"><button class="bigb" id="wOk" type="button">Collect</button><button class="btn" id="wAd" type="button" hidden data-no-ad-refresh><span aria-hidden="true">📺</span><span>Watch ad: +25%</span></button></div>
+      <div class="wacts"><button class="bigb" id="wOk" type="button">Collect</button><button class="btn" id="wAd" type="button" hidden data-no-ad-refresh><span aria-hidden="true">📺</span><span>Watch ad: +25%</span></button></div>
     </div>
   </div>
 
@@ -478,6 +507,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
 <script src="js/data.js"></script>
 <script src="js/house.js"></script>
 <script src="js/boat.js"></script>
+<script src="js/river.js"></script>
 <script src="../tycoon-jobs.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/core.js"></script>
@@ -488,6 +518,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
 <script src="js/yard.js"></script>
 <script src="js/treehouse.js"></script>
 <script src="js/gifts.js"></script>
+<script src="js/bank.js"></script>
 <script src="js/world.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/game.js"></script>
