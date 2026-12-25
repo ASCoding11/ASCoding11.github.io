@@ -189,6 +189,7 @@
    * They hold the same wheel and pedals as the player, in the same cars. `skill` 0..1 is how close to the limit they
    * drive; nothing is ever changed because of where the player is. */
   const LEVELS = [{ n: 'Relaxed', lo: -0.55, hi: -0.08 }, { n: 'Club', lo: -0.10, hi: 0.30 }, { n: 'Fast', lo: 0.35, hi: 0.70 }, { n: 'Expert', lo: 0.78, hi: 1.0 }];
+  const JAM = { near: 16, slow: 6, still: 1, crawl: 3, nose: 0.9, back: 2.4 }; // getting round a parked car: metres, m/s, seconds, m/s, radians, seconds
   class Driver {
     constructor(car, t, skill, seed, grip) { this.car = car; this.t = t; this.skill = skill; this.rnd = rand(seed); this.prof = profile(car.s, t, grip || 1); this.pace = lerp(0.80, 0.985, skill); this.bias = (this.rnd() - 0.5) * 0.7; this.off = 0; this.want = 0; this.slip = 0; this.err = 0; this.errT = 4 + this.rnd() * 20; this.brave = 0.4 + this.rnd() * 0.6; this.react = 0.12 + this.rnd() * 0.25; this.wait = 0; this.think = this.rnd() * 0.2; this.back = 0; this.passT = 0; car.help = { steer: 1, abs: 1, tc: 1, esc: 1, auto: 1 }; }
     drive(others, go) {
@@ -220,8 +221,26 @@
         run = c.lat + (c.vx * t.tz[c.idx] - c.vz * t.tx[c.idx]) * 0.7 + (c.ay - t.k[c.idx] * v * v) * 0.24, out = c.off ? 0 : clamp(Math.abs(run) - t.hw[c.idx] + (Math.min(t.wl[c.idx], t.wr[c.idx]) - t.hw[c.idx] < 3 ? 0.7 : 0.1), 0, 3), cut = 1 - Math.max(wide * 0.05, out * 0.05); let tar = Math.min(P.v[k0], P.v[k1]) * p * cut, tb = Math.min(P.brake[k0], P.brake[k1]) * p * cut; if (this.cap < tar) { tar = this.cap; tb = Math.min(tb, this.cap); }
       if (c.off > 1) { tar = Math.min(tar, Math.max(14, v * 0.98)); }
       const e2 = tb - v; ctl.gas = clamp((tar - v) * 0.55 + (tb > v + 1.5 ? 0.9 : 0.35), 0, 1) * (Math.abs(c.v) > 3 ? 0.6 : 1); ctl.brake = e2 < -0.35 ? clamp(-e2 * 0.42, 0.05, lerp(1, this.cap < 1e8 ? 0.7 : 0.25, smooth(0.5, 1, Math.abs(need)))) : 0; if (ctl.brake > 0) ctl.gas = 0; ctl.hb = 0;
+      if (go && c.u < JAM.slow && !(this.back > 0)) this.around(others); else if (c.u > JAM.slow) this.jam = null;
       // ---- stuck against something: back out, then have over two seconds to drive on before backing out again ----
       if (c.u < 1.5 && go) c.stuck += DT; else if (c.u > 4) c.stuck = 0; if (c.stuck > 2.2) { this.back = 1.5; c.stuck = -1.5; } if (this.back > 0) { this.back -= DT; ctl.gas = 0; ctl.brake = 1; ctl.steer = -Math.sign(ang || 1); }
+    }
+    gap(o) { const L = this.t.L; let d = (o.dist - this.car.dist) % L; if (d < 0) d += L; return d > L / 2 ? d - L : d; } // metres ahead (or behind, below 0) along the road
+    /* A car standing still close ahead. Bending the line is no use from a few metres behind it, and a queue of rivals used to wait there for good.
+     * So: pick a side and keep it, turn the nose out and crawl round by the cars' real widths; hold straight while somebody is alongside there;
+     * and when it is too close to turn, back up, but only with nobody behind. */
+    around(others) {
+      const c = this.car, t = this.t, ctl = c.ctl, half = (o) => (c.s.tk + o.s.tk) / 2; let q = null, d = JAM.near;
+      for (const o of others) { if (o === c || o.gone || !(o.still > JAM.still) || Math.abs(o.lat - c.lat) > half(o) + 1) continue; const e = this.gap(o); if (e > 0 && e < d) { q = o; d = e; } }
+      if (!q) { this.jam = null; return; }
+      const clear = half(q) + 0.34; // side by side and just not touching
+      if (this.jam !== q) { const hw = t.hw[c.idx], g = c.lat - q.lat, sg = Math.sign(g) || 1; this.jam = q; this.jamSide = Math.abs(g) > 0.4 && hw - sg * q.lat > clear + 1 ? sg : q.lat > 0 ? -1 : 1; } // the side it is on already if there is road there, else the wider one
+      const sd = this.jamSide, g = (c.lat - q.lat) * sd; this.side = sd; this.passT = 1; this.want = this.off = q.lat + sd * Math.max(clear + 0.5, Math.min(g, 3)) - t.ln[c.idx];
+      if (g >= clear) return; // past its corner: the usual steering takes it from here
+      let beside = false, behind = false; for (const o of others) { if (o === c || o === q || o.gone) continue; const e = this.gap(o), l = (o.lat - c.lat) * sd; if (Math.abs(e) < 5.5 && l > 0 && l < 2.6) beside = true; if (e < 0 && e > -5.6 && Math.abs(l) < 2.2) behind = true; }
+      const nose = wrap(c.h - Math.atan2(t.tx[c.idx], t.tz[c.idx])), v = clamp((d - 4.9) * 1.1, 0, JAM.crawl);
+      ctl.steer = clamp(((beside ? 0 : sd * JAM.nose) - nose) * 2.2, -1, 1); ctl.gas = clamp((v - c.u) * 0.5, 0, 0.7); ctl.brake = c.u > v + 0.4 ? clamp((c.u - v) * 0.5, 0, 1) : 0;
+      if (v < 0.5 && c.u < 0.8 && !beside && !behind) { this.back = JAM.back; c.stuck = -1.5; }
     }
     slow(o, j) { return o.u < this.car.u - 3 && o.u < 0.6 * this.prof.v[j]; } // nearly stopped, or crawling: far slower than the road there allows
     next(i) { const t = this.t; let k = 0; for (let j = 0; j < 90; j += 3) { const q = t.lk[(i + j) % t.n]; if (Math.abs(q) > Math.abs(k)) k = q; } return Math.abs(k) > 0.004 ? k : 0; }
@@ -262,6 +281,7 @@
     }
     step() {
       const t = this.t, L = t.L; if (!this.go) { this.count -= DT; if (this.count <= 0) { this.go = true; this.events.push({ k: 'go' }); } } else this.time += DT;
+      if (this.go) for (const c of this.cars) c.still = Math.hypot(c.vx, c.vz) < 0.4 ? (c.still || 0) + DT : 0; // how long it has stood still
       for (let i = 0; i < this.cars.length; i++) { const c = this.cars[i], a = this.ai[i]; if (c.remote) continue; if (a) a.drive(this.cars, this.go); if (!this.go) { const st = c.ctl; const y = t.y(c.idx, c.uu, c.lat); c.y = y + 0.03; if (c.me) { const r = lerp(c.s.idle, c.s.red * 0.92, st.gas); c.rpm += (r - c.rpm) * 0.03; c.thr = st.gas; } continue; } if (c.done && c.me && !a) { c.ctl.gas = 0; } c.step(t); }
       if (this.go) for (let i = 0; i < this.cars.length; i++) for (let j = i + 1; j < this.cars.length; j++) { const a = this.cars[i], b = this.cars[j]; if (a.gone || b.gone || (a.ghost && b.ghost) || (a.remote && b.remote)) continue; let d = b.dist - a.dist; d = ((d % L) + L) % L; if (d > L / 2) d -= L; if (Math.abs(d) > 45) continue; if (Math.abs(d) < 8) { const v = bump(a, b); if (v > 1) { if (a.me) a.hits++; if (b.me) b.hits++; } } const lead = d > 0 ? b : a, tail = d > 0 ? a : b, g = Math.abs(d); if (g > 4 && Math.abs(a.lat - b.lat) < 1.9 && tail.u > 20) tail.tow = Math.max(tail.tow, smooth(42, 7, g) * smooth(1.9, 0.6, Math.abs(a.lat - b.lat))); }
       if (this.go) for (const c of this.cars) { if (c.remote) continue; if (c.off >= 4 && c.lap > 0) c.ok = false; c.top = Math.max(c.top, c.u); const lap = Math.floor(c.dist / L) + 1; if (lap > c.lap) { if (c.lap === 0) { c.lap = 1; c.lapT = this.time; c.ok = true; } else { const cross = this.time - (c.dist - (lap - 1) * L) / Math.max(5, c.u); c.last = cross - c.lapT; const good = c.ok; if (good && (!c.best || c.last < c.best)) c.best = c.last; c.lapT = cross; c.lap = lap; c.ok = true; if (!c.done) this.events.push({ k: 'lap', c, n: lap - 1, t: c.last, ok: good }); if (lap > this.laps && !c.done && !this.o.free) { c.done = cross; c.place = this.cars.filter((q) => q.done).length; this.events.push({ k: 'done', c }); } } } }

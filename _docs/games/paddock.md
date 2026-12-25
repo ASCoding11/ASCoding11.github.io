@@ -74,5 +74,11 @@ money.
   1.65 m to the wall. They move across at 1.3 m/s at most and ease off when about to run off the edge. For a car stopped
   or crawling they brake from up to 120 m, also when only their line ahead goes through it. `race-check.js` fails a race
   with more than 12 hard hits; the most is now 6.
+- **A parked car in the way** (`around` in `Driver`). A rival under 6 m/s with a car within 16 m that has stood still for
+  a second picks one side of it and keeps it, turns its nose out and crawls round, and backs up first when it is too
+  close to turn and has 5.6 m free behind it. It aims at the car that is standing still, never at the next one in the
+  queue: aiming at each other is what used to jam the small cars there for good. `race-check.js` parks a car on every
+  circuit and fails if seven rivals aren't all past it in 60 s; the slowest is now 50. It changes nothing in a race where
+  nobody stops.
 - **Far rivals** (over 42 m from the camera) have simple wheels in one piece at Low and Medium (`plain` in `js/view.js`),
   and at Medium only the player's wheels throw a shadow.
