@@ -547,10 +547,15 @@ function defaults(){
 }
 let S = load();
 function load(){
-  try { const s = tidy(JSON.parse(localStorage.getItem(KEY))); if (s) return s; } catch (e) {}
+  let raw = null;
+  try { raw = localStorage.getItem(KEY); const s = tidy(JSON.parse(raw)); if (s) return s; } catch (e) {}
+  // there is a save, but it can't be read (damaged, or from a newer page): put it aside before anything writes over it
+  if (raw) { try { localStorage.setItem(KEY + ':unread', raw); } catch (e) {} setTimeout(() => toast('Your saved work couldn\u2019t be read. A copy is kept: download it before you go on.', 'Download', () => download('docket-unread.json', raw, 'application/json')), 0); }
   return defaults();
 }
 /* a saved plan or a backup, with anything missing filled in; null if it isn't one */
+function badKey(k){ return Object.getOwnPropertyNames(Object.prototype).includes(k); }   // names every {} already has: never a class
+function txt(v){ return typeof v === 'string' ? v : typeof v === 'number' ? String(v) : ''; }   // functions, not consts: load() runs before the lines below it
 function tidy(s){
   if (!s || s.v !== 1) return null;
   const d = defaults(), out = Object.assign(d, s, {settings:Object.assign(d.settings, s.settings || {})});
@@ -559,7 +564,7 @@ function tidy(s){
   if (!Array.isArray(out.settings.days) || out.settings.days.length !== 7) out.settings.days = defaults().settings.days;
   const day = d.settings.days.map((x, i) => Object.assign(defaults().settings.days[i], x || {})); out.settings.days = day;
   out.tasks = out.tasks.filter(t => t && t.id && t.title && t.due && isFinite(t.due));
-  out.tasks.forEach(t => { t.id = String(t.id); t.title = String(t.title); t.course = String(t.course || ''); if (!Array.isArray(t.types)) t.types = []; if (t.url && !/^https?:/i.test(t.url)) t.url = ''; });
+  out.tasks.forEach(t => { t.id = String(t.id); t.title = txt(t.title) || 'Untitled'; t.course = badKey(txt(t.course)) ? '' : txt(t.course); t.desc = txt(t.desc); if (!Array.isArray(t.types)) t.types = []; if (t.url && !/^https?:/i.test(t.url)) t.url = ''; });
   out.activities = out.activities.filter(a => a && a.id && a.name && a.start && a.end && (a.date || Array.isArray(a.days)));
   out.events = out.events.filter(e => e && e.id && isFinite(e.s) && isFinite(e.e));
   out.calendars = out.calendars.filter(c => c && c.id && c.name);
@@ -854,6 +859,10 @@ function findSame(x){
     (x.src !== 'canvas' ? S.tasks.find(k => !k.manual && k.title === x.title && Math.abs((k.srcDue || k.due) - due) < 2 * MIN) : undefined);
 }
 function upsertTask(x){
+  x.title = txt(x.title); if (!x.title) return 'skip';
+  x.course = badKey(txt(x.course)) ? '' : txt(x.course);
+  if (x.desc != null) x.desc = txt(x.desc);
+  if (x.url && !/^https?:\/\//i.test(x.url)) x.url = '';
   const id = x.ext;
   const due = typeof x.due === 'number' ? x.due : Date.parse(x.due);
   if (!due || isNaN(due)) return 'skip';

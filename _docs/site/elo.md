@@ -23,7 +23,8 @@ opponent isn't rated, so practice and bot-only rooms never move a rating. Everyo
 browser's `elo:<folder>` (`{ r, g, wn, pk, uid }`) and the Realtime Database at `rooms/elo-<folder>/players/<uid>`
 (`n, c, x, z, h, ts` as the shared rules need, plus `u`, the player's Ranked | Unranked choice for the game, and
 `r, g, wn, pk` once a match has been rated), written by the player's own browser; on load the account's saved rating
-wins, and opponents' ratings are read from their nodes when a match is reported. So, like every Back Room stat, it
+wins, unless this browser holds more matches of the same player's (one that never reached the account, or a guest's who has now
+signed in with Google, `an`), and nothing is written until the account's rating has been read (`synced`), and opponents' ratings are read from their nodes when a match is reported. So, like every Back Room stat, it
 is self-reported and not cheat-proof. It never signs in or makes a Firebase app itself (it uses the game's), and
 every call swallows its own errors, so it can't stop a game. After a rated match a small pill at the top shows the
 new rating and the change. stats.js reads `elo:<folder>` into the game's `elo` stat (the list of folders is next to

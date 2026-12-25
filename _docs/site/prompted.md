@@ -10,7 +10,10 @@ groups similar prompts across schools by kind (Why us, academic interest, commun
 JSON; all drafts download as one .txt. Once there's a school the page drops its intro and leads with the overview
 (`body.in-use`); a school's prompts can be folded away (`shut`, and submitted schools start folded); example schools
 carry `sample` so "Clear the example" removes only them. `tidy` checks saved data and backups before they're shown,
-an open essay is merged into what another tab saved (the `storage` listener), and notes to the student go inside
+two tabs are put together field by field (`takeIn` and `weave`, on the `storage` event and again before each save) against
+the last save both had seen; if both rewrote one draft the other text is kept as a version. Each save carries `rev` and
+`from` (the save it was built on), which is how two saves in the same instant are told apart. Work that can't be read is
+copied to `<key>:unread` first, and notes to the student go inside
 whichever dialog is open, because a dialog covers everything else on the page. `prompted/schools.js` is the school
 library: the U.S. News 2027 top 50 national universities with their 2026–27 supplement prompts (as short summaries
 in our own words, with real limits), choose-N sets, college- or program-specific prompts keyed to the student's
