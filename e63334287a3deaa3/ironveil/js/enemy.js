@@ -329,7 +329,7 @@
       if (this.hp <= 0) { this.alive = false; this.state = 'dead'; this.deadT = 0; if (this.tok) { this.tok = false; EN.tokens--; }
         this.kill = { x: w.x === undefined ? this.x : w.x, y: w.y === undefined ? this.y + 1.2 : w.y, z: w.z === undefined ? this.z : w.z, dx: dx, dy: w.dy || 0, dz: dz, f: w.f || T.fall.push, kind: w.kind || 'shot', head: head, vx: this.vx, vz: this.vz, zone: zone, gun: w.gun || '', burst: this.hitN };
         EN.kills++; if (MO.jobs) MO.jobs.fell(this); MO.audio && MO.audio.play('enemy_down', { x: this.x, y: 1, z: this.z, vol: 0.9 }); MO.emit('kill', this, head);
-        if (Math.random() < 0.55) EN.drop(this.x, this.z); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
+        if (Math.random() < 0.55) EN.drop(this.x, this.z, this.perch !== undefined && Math.abs(this.y - P.pos.y) > 1.6 ? 0 : this.y); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
       this.react(zone, dx, dz, dmg, w);
       if (zone === 'legL' || zone === 'legR') this.legHit(zone === 'legL' ? 0 : 1, dmg);
       this.alert(P.pos.x, P.pos.z, true); this.fireT = Math.max(this.fireT, T.stagger); EN.shout(this.x, this.z, 26, P.pos.x, P.pos.z); return false;
@@ -730,18 +730,22 @@
       const cx = hx - ox, cy = hy - oy, cz = hz - oz, tc = cx * dx + cy * dy + cz * dz; if (tc > 0 && tc < best + 0.3) { const px = cx - dx * tc, py = cy - dy * tc, pz = cz - dz * tc, d2 = px * px + py * py + pz * pz; if (d2 < 0.0256) { const th = tc - Math.sqrt(0.0256 - d2); if (th < best + 0.25) { best = Math.min(best, th); be = s; head = true; } } } }
     if (!be) return null; res.e = be; res.t = best; res.head = head; return res;
   };
-  // ammunition pouches left by the fallen
+  /* ammunition pouches left by the fallen, on the floor he stood on (y; Warzone gives none: the ground, and so
+     does a man up at a window or in a loft you are not in yourself, whose pouch would be out of your reach). Eight at most: the ninth
+     takes the place of the one furthest from you (until 25 December 2026 there was no ninth, so past eight you had left lying
+     nobody dropped anything, and one from a man on a raised floor lay on the ground under it) */
   const drops = [];
-  EN.drop = (x, z) => { let d = drops.find((q) => !q.on);
-    if (!d) { if (drops.length >= 8) return; const b = new MO.Builder(); b.box('canvas', 0.2, 0.12, 0.13, 0, 0.07, 0, { ch: 0.03 }); b.box('leather_dark', 0.21, 0.03, 0.14, 0, 0.1, 0, { ch: 0.006 }); b.box('brass', 0.03, 0.03, 0.02, 0, 0.1, 0.07, { ch: 0.005 });
+  EN.drop = (x, z, y) => { let d = drops.find((q) => !q.on), P = MO.player.pos;
+    if (!d && drops.length >= 8) { if (MO.mp) return; for (const q of drops) if (!d || Math.hypot(q.x - P.x, q.z - P.z) > Math.hypot(d.x - P.x, d.z - P.z)) d = q; }
+    if (!d) { const b = new MO.Builder(); b.box('canvas', 0.2, 0.12, 0.13, 0, 0.07, 0, { ch: 0.03 }); b.box('leather_dark', 0.21, 0.03, 0.14, 0, 0.1, 0, { ch: 0.006 }); b.box('brass', 0.03, 0.03, 0.02, 0, 0.1, 0.07, { ch: 0.005 });
       const g = new THREE.Group(); b.build(g, { ao: false, dynamic: true }); MO.R.scene.add(g); d = { mesh: g, on: false, x: 0, z: 0 }; drops.push(d); }
-    d.on = true; d.x = x + (Math.random() - 0.5); d.z = z + (Math.random() - 0.5); d.mesh.position.set(d.x, 0, d.z); d.mesh.rotation.y = Math.random() * 6; d.mesh.visible = true; };
+    d.on = true; d.x = x + (Math.random() - 0.5); d.z = z + (Math.random() - 0.5); if (y > 0.05 && !(MO.phys.floor(d.x, y, d.z, 0.1) > y - 0.3)) { d.x = x; d.z = z; } d.y = y ? MO.phys.floor(d.x, y, d.z, 0.1) : 0; d.mesh.position.set(d.x, d.y, d.z); d.mesh.rotation.y = Math.random() * 6; d.mesh.visible = true; };
   EN.update = (dt) => {
     for (const s of EN.list) s.update(dt);
     if (MO.wounds) MO.wounds.update(dt);
     feed(dt); if (MO.jobs) MO.jobs.update(dt);
     let dead = 0; for (let i = EN.list.length - 1; i >= 0; i--) { const s = EN.list[i]; if (!s.alive && s.deadT > 2) { dead++; if (dead > 7 || s.deadT > 60) { s.remove(); EN.list.splice(i, 1); } } }
-    const P = MO.player; for (const d of drops) if (d.on && Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 1.1 && MO.weapon.needsAmmo()) { d.on = false; d.mesh.visible = false; MO.weapon.addAmmo(); MO.audio && MO.audio.play('mag_in', { vol: 0.5, pitch: 1.3 }); if (MO.weapon.nades < 3 && Math.random() < 0.35) { MO.weapon.nades++; MO.emit('msg', MO.T('Ammunition, +1 grenade')); } else MO.emit('msg', MO.T('Ammunition')); }
+    const P = MO.player; for (const d of drops) if (d.on && Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 1.1 && (MO.mp || Math.abs(d.y - P.pos.y) < 1.6) && MO.weapon.needsAmmo()) { d.on = false; d.mesh.visible = false; MO.weapon.addAmmo(); MO.audio && MO.audio.play('mag_in', { vol: 0.5, pitch: 1.3 }); if (MO.weapon.nades < 3 && Math.random() < 0.35) { MO.weapon.nades++; MO.emit('msg', MO.T('Ammunition, +1 grenade')); } else MO.emit('msg', MO.T('Ammunition')); }
     let c = 0, y = 0; for (const s of EN.list) if (s.alive) { if (s.state === 'combat') y++; else if (s.hunting) c++; } EN.inCombat = c + y; EN.onYou = y;      // (inCombat: a man hunting someone else is in the fight too; onYou: only the men fighting you, for the HUD)
   };
 })();

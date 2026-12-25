@@ -4,6 +4,8 @@
  *   <script src="/offline.js" defer></script>      on the home, projects/, productivity/ and engineering/ pages,
  *                                                    the Back Room page and the phone page (any one of them turns it on
  *                                                    for the whole site, installed app included)
+ *   <script src="/offline.js" data-note="Offline · …" defer></script>   on a study tool: its own words for the note,
+ *                                                    which fades after 6 seconds there
  *
  * - Registers /sw.js for the whole site. From then on, every page and game opened on this device is kept, and opens
  *   again with no internet (see sw.js for what is and isn't kept).
@@ -18,9 +20,14 @@
   if (window.SiteOffline || !('serviceWorker' in navigator) || !window.isSecureContext) return;
   window.SiteOffline = true;
   var BR = '/e63334287a3deaa3/';
+  // A study tool's own words. There the note goes after a few seconds: it would cover the tool's buttons and messages.
+  var OWN = document.currentScript && document.currentScript.getAttribute('data-note');
 
   // One worker for the whole site; registering again from another page just finds the same one.
-  navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(function () {
+  // Once the page has finished loading, so the files the worker saves for itself never hold up a first visit.
+  new Promise(function (go) { if (document.readyState === 'complete') go(); else window.addEventListener('load', go, { once: true }); }).then(function () {
+    return navigator.serviceWorker.register('/sw.js', { scope: '/' });
+  }).then(function () {
     return navigator.serviceWorker.ready;
   }).then(function (reg) {
     // Sent on every visit (the worker skips files it already has), so nothing is missed if the page loaded while
@@ -32,7 +39,7 @@
   }).catch(function () {});
 
   var css = '.off-note{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);' +
-    'z-index:2147483000;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;' +
+    'z-index:2147483000;display:flex;align-items:center;gap:8px;box-sizing:border-box;width:max-content;max-width:calc(100vw - 24px);padding:8px 14px;border-radius:999px;' +
     'background:#1d1b26;color:#f2f0ea;border:1px solid rgba(255,255,255,.14);box-shadow:0 6px 24px rgba(0,0,0,.35);' +
     'font:500 13px/1.3 "IBM Plex Sans",system-ui,sans-serif;pointer-events:none}' +
     '.off-note i{width:8px;height:8px;border-radius:50%;background:#f0a23b;flex:none}' +
@@ -96,8 +103,9 @@
     if (window.top === window && !note) {
       note = document.createElement('div'); note.className = 'off-note'; note.setAttribute('role', 'status');
       var dot = document.createElement('i'), txt = document.createElement('span');
-      txt.textContent = 'Offline \u00b7 games you\u2019ve played here still work';
+      txt.textContent = OWN || 'Offline \u00b7 games you\u2019ve played here still work';
       note.append(dot, txt); document.body.appendChild(note);
+      if (OWN) setTimeout(function (n) { n.style.transition = 'opacity .4s'; n.style.opacity = 0; }, 6000, note);
     }
     mark();
     // The home page swaps the Back Room in later, and the phone page draws its tiles from script: mark new cards too.
