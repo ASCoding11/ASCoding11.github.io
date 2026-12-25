@@ -100,12 +100,12 @@ Nothing is for sale.
 - **Goals.** Ten a level, 40 in all, and the total opens levels (0, 3, 8, 15), crew, boards and outfits. Score goals
   only count in a run; the rest also count in free skate; none count in battles. They are saved by their place in
   the level's `goals` list, so add new ones at the end and never reorder them.
-- **Dressing**: `art.js` adds pictures only, drawn in code, and nothing in it can be touched: ground murals (`PAINT`
-  is the drawings, `GROUND` where they go; pieces with no flat floor under them are left out), stands of people who
-  cheer at big combos (`STANDS`; each is drawn as flat pictures far off, models nearer and people with faces close
-  to, and skipped when off screen), Block Party's shops, balconies, fire escapes and signs (`WALLS`, `SIGNS`),
-  leaves, dust and birds (`AIR`), the board's trail and the speed streaks (off for people who ask for reduced
-  motion). `CG.level` calls `CG.dress`.
+- **Dressing**: `art.js` adds pictures only, drawn in code, and nothing in it can be touched. `PICS` holds the drawings and
+  `DECOR` says what goes where on each level; each level has one picture sheet. Ground paint is cut from the level's own
+  triangles, so it follows the ground. Wheel marks, wax and chips are placed from the ramps, rails, gaps and bot routes, so
+  they move if a level changes. Shops have rooms drawn behind the glass. People come from `CG.bystander`, simpler the
+  further they stand from where you ride, and some cheer at big combos (High only). Budget for this file: 30 draws and
+  150,000 triangles on High, 12 and 40,000 on Low. `CG.level` calls `CG.dress` before the sun's shadow is baked.
 - **Weight** (December 2026). Steering is a lean: `tw` is the turn the board is really making, and it goes after the keys
   at `PH.lean` and back at `PH.unlean`, slower the faster you roll. Carving scrubs a little speed (`PH.carve`), braking
   builds up (`brk`), a push swells and tails off over the stroke, hard landings cost a little speed, and rough ground
