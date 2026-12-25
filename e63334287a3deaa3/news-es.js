@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Thereabouts: How to play, all in Spanish": "Thereabouts: Cómo se juega, todo en español",
+    "Thereabouts": "Thereabouts",
+    "One paragraph of How to play was still in English when the game was in Spanish.": "Un párrafo de Cómo se juega seguía en inglés con el juego en español.",
     "Slipstream: the menu is up much sooner on phones": "Slipstream: el menú aparece mucho antes en el móvil",
     "Slipstream": "Slipstream",
     "The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.": "El menú aparece en cerca de la mitad del tiempo en un móvil lento, y el circuito se prepara detrás mientras eliges tu carrera.",

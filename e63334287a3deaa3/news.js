@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.38', title: 'Thereabouts: How to play, all in Spanish', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'One paragraph of How to play was still in English when the game was in Spanish.']},
     {date: '2026-12-25', version: '2.230.37', title: 'Slipstream: the menu is up much sooner on phones', kind: 'fix',
      tags: ['Slipstream'], items: [
       'The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.',
