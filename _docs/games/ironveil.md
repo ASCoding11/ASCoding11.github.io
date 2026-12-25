@@ -120,7 +120,7 @@ old ones. Numbers are in `MO.fx.B`: `sky` is above 1 because the ground also get
 (numbers in `FL.C`), asked by `enemy.js` and `squad.js` where a man walks his route. A man at a run used to change course in one picture: some 11
 jumps of over 1.2 m/s sideways in every 100 m, and in the squad about 100, some of 9 m/s; and he stopped dead. Now he slows to half before a sharp
 corner and looks into it, his course swings round (8 radians a second, 16 near the corner), he runs only once he faces about the way he is
-going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 7, small ones) at the same pace over a route (3.8 m/s), and the lean `pose()` gives
+going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 12, small ones) at the same pace over a route (3.8 m/s), and the lean `pose()` gives
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
