@@ -35,6 +35,10 @@ radar
 drizzle
 tomorrow
 --- 30
+mist
+shower
+sleet
+Forecast
 
 [gem]
 dew point
@@ -48,3 +52,14 @@ isolated showers
 
 [drop]
 rain of animals
+
+[add]
+Pressure
+Outlook
+Forecast
+Isobar|isobars
+Knots
+sunny|sun|sunny spells
+warning|yellow warning|amber warning|red warning
+UV index|uv
+scattered showers|scattered

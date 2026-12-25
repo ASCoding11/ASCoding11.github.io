@@ -48,3 +48,11 @@ Greenland shark
 
 [drop]
 red panda
+
+[add]
+Earthworm|earthworms
+Slug|slugs
+Wild dog|feral dog
+Jackdaw
+Rook
+Fox|urban fox

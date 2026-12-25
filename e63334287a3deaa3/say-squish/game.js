@@ -41,7 +41,7 @@
     var w = innerWidth, h = innerHeight, d = Math.min(2, devicePixelRatio || 1), k = V ? V.kind : 'crowd', n = V ? V.n : 5, half = V ? V.half : 2, flat = h < 520 && w > h, wide = k === 'crowd' ? half * 2 + 0.6 : k === 'class' ? 1.1 + 0.16 * n + 1.5 : k === 'selfie' ? 1.65 + 0.07 * n + 1.5 : half * 2 + 1.2;
     if (view.W !== w || view.H !== h || view.dpr !== d || cv.width !== Math.round(w * d)) { view.W = w; view.H = h; view.dpr = d; cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
     if (k === 'crowd') { var low = page === 'lobby' || page === 'menu', sh = low && !flat ? $(page).querySelector('.sheet').offsetHeight + 26 : h * 0.3, top = page === 'menu' ? Math.min(210, h * 0.27) : 60; view.U = Math.max(24, Math.min(w * (low && flat ? 0.5 : 1) / wide, (h - sh - top) / 2.5)); view.y = h - sh - view.U * 0.25; view.cx = low && flat ? w * 0.27 : w / 2; return; }
-    var hi = k === 'cake' ? 4.6 : 3.9; view.cx = w / 2; if (flat) { view.U = Math.min((w - 230) / wide, (h - 66) / (hi - 0.15)); view.U0 = view.U; view.y = h - 24; $('me').style.top = 'auto'; $('me').style.bottom = '6px'; $('count').style.top = '34%'; $('count').style.right = '70%'; return; }
+    var hi = k === 'seesaw' ? 6.4 : k === 'cake' ? 4.6 : 3.9; view.cx = w / 2; if (flat) { view.U = Math.min((w - 230) / wide, (h - 66) / (hi - 0.15)); view.U0 = view.U; view.y = h - 24; $('me').style.top = 'auto'; $('me').style.bottom = '6px'; $('count').style.top = '34%'; $('count').style.right = '70%'; return; }
     view.U = view.U0 = Math.min(w / wide, (h - 290) / hi); view.y = Math.round(h - Math.max(170, (h - 120 - view.U * hi) * 0.62 + 60)); $('me').style.bottom = 'auto'; $('me').style.top = view.y + (h < 720 ? 14 : 26) + 'px'; $('count').style.right = '0'; $('count').style.top = Math.max(150, view.y - view.U * 4.3) + 'px';
   }
   addEventListener('resize', function () { size(); });
@@ -161,10 +161,11 @@
     // whoever only follows the round hears of a fall. Both of them up in the air: that was a dodge. Somebody who is knocked off a stool isn't
     if (e.k === 'bonk' && M.S.kind === 'stools' && mode === 'net' && !Net.host && e.v > 0.85 && M.S.ps[e.by] && M.S.ps[e.by].air && M.S.ps[e.p].air) e = { k: 'dodge', p: e.by, by: e.p };
     if (e.k === 'bonk' && M.S.kind === 'scarf' && mode === 'net' && !Net.host && e.v > 0.85) { var pair = SQ.catcher(M.S, e.p); M.S.ps[e.p].by = pair; if (pair >= 0) e = { k: 'trip', p: e.p, by: pair }; }
-    if (e.k === 'phone' && M.S.kind !== 'selfie') return; if (e.k === 'board' && M.S.kind === 'ducks') return; var S = M.S, p = S.ps[e.p], mine = e.p === me || e.by === me, v = mine ? 1 : 0.32; if (e.k === 'snap') return snapped(e.pic); if (e.k === 'go') { $('card').hidden = true; asked = false; return; } if (!p && e.k !== 'board') return;
+    if (e.k === 'phone' && M.S.kind !== 'selfie') return; if (e.k === 'board' && M.S.kind === 'ducks') return; var S = M.S, p = S.ps[e.p], mine = e.p === me || e.by === me, v = mine ? 1 : 0.32; if (e.k === 'snap') return snapped(e.pic); if (e.k === 'go') { $('card').hidden = true; asked = false; if (M.S.tw === 'dark') Snd.play('thunk', 0.8); return; } if (e.k === 'bang') return bump(S, e); if (!p && e.k !== 'board') return;
     if (S.kind === 'pie' && pies(S, e, p, mine)) return;
     if (e.k === 'thud') return; // every screen sees it land for itself, in frame()
     if (e.k === 'trip') { var ours = me >= 0 && S.kind === 'scarf' && e.p !== me && e.by === Math.min(me, SQ.mate(S, me)); Snd.play('trip', ours || e.p === me ? 1 : 0.35); puff(p, 4, '#f3e3c0'); if (e.p === me) word('TANGLED!', p, '#ffb469'); else if (ours) word('GOT ONE!', p, '#ffe08a'); return; }
+    if (e.k === 'fling') { p.vj -= 7; puff(p, 7, '#fff2cf'); Snd.play('fling', mine ? 1 : 0.6); word('WHEEE!', p, C.star); return; }
     if (e.k === 'boot') { V.air.kick = 1; Snd.play('boot', mine ? 1 : 0.5); puff(p, 5, '#fff2cf'); if (mine) word('BOOT!', p, SQ.team(S, e.p) ? '#ffb469' : '#8fc1ff'); return; }
     if (e.k === 'hop') { if (e.p === me && p.duck) V.dodged = performance.now() + 1400; p.vj -= 5; puff(p, 3); Snd.play('hop', v); } else if (e.k === 'land') { p.vj += 9; puff(p, 5); Snd.play('land', v); }
     else if (e.k === 'flat') { word('SQUISH', p, C.star); puff(p, 8); Snd.play('flat', mine ? 1 : 0.6); if (mine) { shake = 1; Snd.shake(e.p === me ? [30, 30, 60] : 25); } if (e.by === 0) M.stomps = (M.stomps | 0) + 1; }
@@ -175,6 +176,8 @@
     else if (e.k === 'dodge') { var who = S.ps[e.by]; p.vj -= 4; Snd.play('dodge', mine ? 1 : 0.55); if (who) { puff(who, 7); word('MISSED!', who, e.p === me ? C.star : C.paper); } if (mine) { shake = Math.max(shake, 0.4); Snd.shake(e.p === me ? 20 : 45); } }
     else if (e.k === 'up') { p.vj += 8; if (S.ps[e.by]) S.ps[e.by].vj += 8; var lv = Math.max(1, Math.round(p.y / SQ.HEAD)); Snd.play('up', mine ? 1 : 0.45, 1 + 0.16 * (lv - 1)); if (mine) Snd.shake(15); if (lv > 1 || mine) word(lv > 1 ? lv + ' UP!' : 'HUP!', p, C.star); }
     else if (e.k === 'duck') { Snd.play('quack', mine ? 1 : 0.4, 1 + 0.07 * Math.min(e.v - 1, 7)); if (mine) { Snd.shake(12); word(e.v > 1 ? e.v + ' DUCKS!' : 'QUACK!', p, C.star); } }
+    else if (e.k === 'choo') { Snd.play('choo', 1); if (!(V.choo || []).some(function (q) { return performance.now() - q.at < 400; })) word('AH-CHOO!', { x: p.x, y: p.y + 0.75, z: p.z }, '#e4f7a8'); shake = Math.max(shake, 0.6); if (mine) Snd.shake(60); (V.choo = V.choo || []).push({ p: e.p, at: performance.now() }); }
+    else if (e.k === 'stifle') { Snd.play('stifle', mine || e.by === me ? 1 : 0.5); word('BLESS YOU!', p, C.paper); if (mine || e.by === me) Snd.shake(30); }
     else if (e.k === 'caught') { Snd.play('gasp', mine || e.q === me ? 1 : 0.35); word('CAUGHT!', p, mine ? '#ff9a8a' : C.paper, p.x < V.S.ps[e.q].x ? -0.6 : 0.6); if (mine) Snd.shake(30); glare(e.q, p); }
     else if (e.k === 'spill') { Snd.play('spill', mine ? 1 : 0.6); puff(p, 6); if (mine || e.v > 2) word(e.v > 1 ? e.v + ' LOOSE!' : 'LOOSE!', p, C.star); }
     else if (e.k === 'board') { Snd.play('board', mine ? 1 : 0.5); var b = S.props[e.b]; if (b) { b.fall = 0; puff(b, 7, '#e8d2a4'); } if (e.p === 0) M.boards = (M.boards | 0) + 1; } else if (e.k === 'phone') { Snd.play('phone', mine ? 1 : 0.5); if (mine) word('MINE!', p, C.star); }
@@ -237,6 +240,27 @@
   // the same for a fan who hung about too long
   // whoever has just spotted their fan glares at them for a moment. Only drawn here, never sent
   function glare(i, fan) { if (!V.cross) V.cross = {}; var p = V.S.ps[i]; V.cross[i] = { t: performance.now() + 1100, side: fan.x < p.x ? -1 : 1 }; if (!calm) p.vj += 7; }
+  // Ah-Choo!: whose nose is going, for the drawing. A friend's screen works out for itself when one goes off or gets squashed
+  // the low end of the see-saw has hit the ground: a thump, some dust and a small jolt
+  function bump(S, e) { var v = clamp(e.v / 6, 0.3, 1); Snd.play('plank', v); shake = Math.max(shake, 0.5 * v); puff({ x: -e.s * S.half, y: 0, z: 2.6 }, 4 + Math.round(5 * v), '#fff2cf'); }
+  // the cat says something when it gets up, and a friend's phone works out for itself that the plank has hit the ground and who it threw
+  function tip(S) {
+    var was = V.tip, cat = S.props[1], a = S.props[0].x, end = a > 0.97 ? 1 : a < -0.97 ? -1 : 0, t = performance.now(), now = { end: end, a: a, t: t, cat: cat ? cat.down : 0, air: S.ps.map(function (p) { return p.air; }), hit: was ? was.hit : 0 };
+    V.tip = now; if (!was || S.ph !== 'go') return;
+    if (now.cat && !was.cat) Snd.play('meow', 0.6);
+    if (mode !== 'net' || Net.host) return;
+    if (end && !was.end) { now.hit = t; event({ k: 'bang', s: end, v: Math.min(6, Math.abs(a - was.a) * 1000 / Math.max(8, t - was.t)) }); }
+    if (t - now.hit < 200) S.ps.forEach(function (p, i) { if (p.air && !was.air[i] && p.x * a > 0.6 * S.half) event({ k: 'fling', p: i }); });
+  }
+  function itch(S) {
+    var was = V.nose, now = S.ps.map(function (p, i) { return SQ.slot(S, i); }), A = SQ.AH; V.nose = now;
+    S.ps.forEach(function (p, i) {
+      var v = now[i], old = p.tick || 0; p.tick = S.ph !== 'go' || !(v & 1) || p.down > 0 || p.flat > 0 || p.off ? 0 : v & 4 ? 3 : v & 2 ? 2 : SQ.ahh(S, i) ? clamp(1 - (S.t - A.bang) / (A.warn - A.bang), 0.05, 1) : 0;
+      if (p.tick > 0 && p.tick <= 1 && !old) Snd.play('ahh', i === me ? 1 : 0.8);
+    });
+    if (!was || mode !== 'net' || Net.host || S.ph !== 'go') return;
+    now.forEach(function (v, i) { if (!(v & 1) || was[i] & 6) return; if (v & 2) event({ k: 'choo', p: i }); else if (v & 4) event({ k: 'stifle', p: i, by: now.findIndex(function (w, j) { return !(w & 1) && w & 4 && !(was[j] & 4); }) }); });
+  }
   function mob(S) {
     S.ps.forEach(function (p, i) { var c = V.cross && V.cross[i]; p.cross = c && S.ph === 'go' && c.t > performance.now() ? c.side : 0; });
     // a friend's own player runs ahead of the host here, but only the host counts how long they hung about
@@ -252,7 +276,7 @@
   }
   var counted = 0, liveT = 0, lineAt = -1;
   function tick(dt) {
-    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } if (S.kind === 'ducks') herd(S); if (S.kind === 'fans') mob(S); V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
+    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.kind === 'selfie' ? S.hold : -1; if (SQ.BITS[S.kind]) { changed(S); extras(S, dt); } if (S.kind === 'ducks') herd(S); if (S.kind === 'fans') mob(S); if (S.kind === 'sneeze') itch(S); if (S.kind === 'seesaw') tip(S); V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = V.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; D.poses(V); Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
     var g = SQ.gust(S), q = g > 0 ? 1 : g < 0 ? -1 : 0; if (q !== (V.gq || 0)) { V.gq = q; if (q) Snd.play(q > 0 ? 'whoosh' : 'fan'); }
     if (S.ph === 'go' || S.ph === 'ready') {
       $('say').hidden = false; var cake = S.kind === 'cake', n = S.ph === 'go' && !cake ? Math.ceil(S.t) : 9, told = SQ.told(S); if (n <= 3 && n > 0 && n !== counted) { counted = n; put($('count'), String(n)); again($('count'), 'hit'); Snd.play(n === 1 ? 'one' : 'three'); } if (n > 3) { counted = 0; put($('count'), ''); }
@@ -268,6 +292,20 @@
     else if (k === 'cake') { var v = SQ.slot(S, me), safe = v >> 1; sc = safe / 3; if (V.woke) { t = SQ.froze(p) ? 'Not a muscle…' : 'FREEZE!'; cls = SQ.froze(p) ? 'ok' : 'bad'; } else t = v & 1 ? 'Now to a basket!' : safe > 2 ? 'Basket full. Stand very still' : !SQ.cakeLeft(S) ? 'All gone. Hop into a thief!' : safe ? safe + (safe > 1 ? ' slices' : ' slice') + ' safe. More!' : 'Grab a slice!'; }
     else if (k === 'stools') { var free = S.props.some(function (b, j) { return !SQ.above(S, j) && !S.ps.some(function (q) { return q.sat && Math.hypot(q.x - b.x, q.z - b.z) < 0.5; }); }); sc = p.sat ? 1 : 0; cls = p.sat || p.duck ? 'ok' : 'bad'; t = p.duck ? 'Up you go!' : p.sat ? p.cd > 0.25 ? 'Seated! Get your breath back' : 'Seated! Hop to dodge them' : free ? 'Quick, sit down!' : S.props.every(function (b, j) { return !SQ.above(S, j); }) ? 'All taken. Hop in and steal one!' : 'Watch for the shadows'; }
     else if (k === 'ball') { h = SQ.team(S, me); var there = SQ.home(S, p), dirty = SQ.spoilt(S) === h; sc = there && !dirty ? 1 : there ? 0.3 : 0.1; cls = !there ? 'gone' : dirty ? 'bad' : 'ok'; t = S.ph === 'ready' ? 'You are ' + (h ? 'Stripes. The right towel is yours' : 'Dots. The left towel is yours') : !there ? 'Get back to the ' + (h ? 'right' : 'left') + ' towel!' : dirty ? 'Ball on your towel! Boot it!' : 'Clean towel. Stay on it!'; }
+    else if (k === 'seesaw') {
+      sc = r.see; if (r.out > 0.6) { t = p.x * S.props[0].x < 0 ? 'You\'re down low! Run to the high end' : 'Not high enough yet'; cls = 'gone'; }
+      else if (r.see > 0.5) { t = 'Up high. Stay up there!'; cls = 'ok'; } else { t = r.see > 0.2 ? 'Only a bit of you is in' : 'Up high, but hidden. Budge along'; cls = 'bad'; }
+    }
+    else if (k === 'sneeze') {
+      var slot = SQ.slot(S, me), R = SQ.reach(S), near = function (i) { var q = S.ps[i]; return i !== me && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < R; }, go = S.ps.map(function (q, i) { return i; }).filter(function (i) { return SQ.ahh(S, i); });
+      if (slot & 1) {
+        var crowd = S.ps.filter(function (q, i) { return near(i); }).length; sc = slot & 4 ? 0.05 : slot & 2 ? 1 : clamp(0.15 + crowd * 0.85 / Math.min(3, S.n - 1), 0, 1); cls = slot & 4 ? 'bad' : 'ok';
+        t = S.ph === 'ready' ? 'It’s you! Your nose is tickling. Tell nobody' : slot & 4 ? 'Squashed! It never came out' : slot & 2 ? 'AH-CHOO!' : go.indexOf(me) >= 0 ? 'Ahh… ahh… ' + (crowd ? crowd + ' close enough' : 'get closer!') : crowd ? crowd + ' close enough. Act normal' : 'Get close to people. Act normal';
+      } else {
+        var by1 = go.filter(near)[0], src = by1 != null ? by1 : go[0]; sc = slot & 2 ? 0.05 : slot & 4 ? 1 : by1 != null ? 0.15 : go.length ? 1 : 0.6; cls = slot & 2 || by1 != null ? 'bad' : 'ok';
+        t = S.ph === 'ready' ? 'Somebody here is about to sneeze' : p.off ? 'You’re out of the photo!' : slot & 2 ? 'Blown over!' : slot & 4 ? 'You squashed the sneeze!' : by1 != null ? 'It’s ' + V.names[src] + '! Run, or jump on them' : go.length ? 'It’s ' + V.names[src] + '! You’re far enough away' : r.out > 0.6 && S.ph === 'go' ? 'Get in the frame!' : 'Watch their noses. Stay in the photo'; if (S.ph === 'go' && !go.length && r.out > 0.6 && !(slot & 6)) cls = 'gone';
+      }
+    }
     else if (k === 'fans') {
         var idol = SQ.idol(S, me), who = V.names[idol], shot = S.ph === 'show' && M.pics[M.pics.length - 1], by = shot && shot.rows ? shot.rows[me].pts >= SQ.FANS.got : SQ.got(S, me), hot = SQ.caught(S, me); sc = hot ? 0.05 : by ? 1 : clamp(0.75 - Math.hypot(p.x - S.ps[idol].x, p.z - S.ps[idol].z) * 0.14, 0.12, 0.7); cls = hot ? 'bad' : by ? 'ok' : 'gone';
         t = S.ph === 'ready' ? 'You’re a big fan of ' + who : S.ph === 'show' ? by ? 'You got your photo with ' + who + '!' : hot ? who + ' spotted you!' : 'No photo with ' + who : hot ? who + ' spotted you! No photo now' : by ? S.t < 1.6 ? 'Stay right there!' : 'Too early! ' + who + ' will spot you' : SQ.keen(S, me) ? 'Your own fan is beside you!' : S.t > 2.4 ? 'Keep your distance from ' + who : 'Now! Get beside ' + who;
@@ -283,11 +321,21 @@
   function draw(dt) {
     var U = view.U, i, play = V.kind !== 'crowd', S = play ? M && M.S : null, f = S ? S.frame : null, want = f && (V.kind === 'class' || V.kind === 'selfie') ? f.x : 0; view.x += (want - view.x) * Math.min(1, dt * 7); shake = Math.max(0, shake - dt * 4); if (S && S.kind === 'pile') { view.zoom += (Math.min(1, 3.9 / (f.h + 0.4)) - view.zoom) * Math.min(1, dt * 5); U = view.U = view.U0 * view.zoom; } else if (view.zoom !== 1) { view.zoom = 1; if (play) U = view.U = view.U0; } var sx = calm ? 0 : Math.sin(now * 61) * shake * shake * 5;
     c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); c.fillStyle = C.wall; c.fillRect(0, 0, view.W, view.y - U * 1.4); c.fillStyle = V.set === 'ice' ? '#eaf8fd' : V.set === 'moon' ? '#d8d5e2' : C.floorL; c.fillRect(0, view.y - U * 1.4, view.W, view.H);
-    var o = { x: view.x + sx / U, y: view.y, U: U, W: view.cx * 2, all: view.W, H: view.H, t: now, soft: view.zoom < 0.999 }, vv = Object.assign({}, V, play ? {} : { kind: V.set, tw: '' }), m = D.scene(c, vv, o);
-    fx = fx.filter(function (q) { q.a += dt; if (q.a > q.life) return false; if (q.k === 'p') { q.x += q.vx * dt; q.z += q.vz * dt; q.y = Math.max(0.03, q.y + q.vy * dt); q.vy -= 5 * dt; } else q.y += dt * 1.1; var s = SQ.project(q.x, q.y, q.z), k = 1 - q.a / q.life; c.save(); c.translate(m.X(s.x), m.Y(s.y)); if (q.k === 'p') { c.globalAlpha = k * 0.8; c.fillStyle = q.c; D.ell(c, 0, 0, q.r * U * (1.4 - k * 0.4), q.r * U * (1.4 - k * 0.4)); c.fill(); } else { c.rotate(q.r); var g = Math.min(1, q.a * 9) * (0.9 + 0.1 * k); c.scale(g, g); c.globalAlpha = Math.min(1, k * 3); c.font = '400 ' + Math.round(U * 0.36) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = U * 0.12; c.strokeStyle = C.ink; c.strokeText(q.t, 0, 0); c.fillStyle = q.c; c.fillText(q.t, 0, 0); } c.restore(); return true; });
+    var o = { x: view.x + sx / U, y: view.y, U: U, W: view.cx * 2, all: view.W, H: view.H, t: now, soft: view.zoom < 0.999, me: me }, vv = Object.assign({}, V, play ? {} : { kind: V.set, tw: '' }), m = D.scene(c, vv, o);
+    fx = fx.filter(function (q) { q.a += dt; if (q.a > q.life) return false; if (q.k === 'p') { q.x += q.vx * dt; q.z += q.vz * dt; q.y = Math.max(0.03, q.y + q.vy * dt); q.vy -= 5 * dt; } else q.y += dt * 1.1; var s = SQ.project(q.x, q.y + (V.kind === 'seesaw' && V.props && V.props[0] ? SQ.height(V, q.x) : 0), q.z), k = 1 - q.a / q.life; c.save(); c.translate(m.X(s.x), m.Y(s.y)); if (q.k === 'p') { c.globalAlpha = k * 0.8; c.fillStyle = q.c; D.ell(c, 0, 0, q.r * U * (1.4 - k * 0.4), q.r * U * (1.4 - k * 0.4)); c.fill(); } else { c.rotate(q.r); var g = Math.min(1, q.a * 9) * (0.9 + 0.1 * k); c.scale(g, g); c.globalAlpha = Math.min(1, k * 3); c.font = '400 ' + Math.round(U * 0.36) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.lineJoin = 'round'; c.lineWidth = U * 0.12; c.strokeStyle = C.ink; c.strokeText(q.t, 0, 0); c.fillStyle = q.c; c.fillText(q.t, 0, 0); } c.restore(); return true; });
     if (!play) { if (page === 'lobby') V.ps.forEach(function (p, i) { var q = SQ.project(p.x, p.y + (p.flat > 0 ? 0.75 : 1.62), p.z); tag(m.X(q.x), m.Y(q.y), V.names[i], i === V.names.length ? C.star : C.paper); }); return; }
     if (S && S.ph !== 'show' && S.ph !== 'over') {
       if (S.star && S.kind === 'class') { var q = SQ.project(S.star.x, 0, S.star.z), x = m.X(q.x), y = m.Y(q.y + 2.05 * q.s) + Math.sin(now * 3) * U * 0.05; c.strokeStyle = C.star; c.lineWidth = 3; c.setLineDash([3, 7]); c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y + U * 0.2); c.lineTo(x, m.Y(q.y)); c.globalAlpha = 0.75; c.stroke(); c.setLineDash([]); c.globalAlpha = 1; D.star(c, x, y, U * (0.3 + 0.03 * Math.sin(now * 6)), Math.sin(now * 2) * 0.2); c.fillStyle = C.star; c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = C.ink; c.fill(); c.stroke(); c.fillStyle = C.ink; c.font = '400 ' + Math.round(U * 0.2) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('x2', x, y + 1); c.textBaseline = 'alphabetic'; }
+      if (S.kind === 'sneeze') { // pollen round your own nose if it's you, and how far a sneeze will reach once it's on its way
+        S.ps.forEach(function (p, i) {
+          if (p.off || !SQ.itchy(S, i) || SQ.slot(S, i) & 6) return; var h = SQ.project(p.x, p.y + 1.05, p.z), k = p.tick > 0 && p.tick <= 1 ? p.tick : 0, n, a;
+          if (i === me && !k) for (n = 0; n < 6; n++) { a = n * 1.047 + (calm ? 0 : now * 2.4); c.fillStyle = n % 2 ? C.star : '#fff3b0'; c.strokeStyle = C.ink; c.lineWidth = 1.5; c.beginPath(); c.arc(m.X(h.x) + Math.cos(a) * U * 0.62 * h.s, m.Y(h.y) + Math.sin(a) * U * 0.2 * h.s, U * 0.055 * h.s, 0, 7); c.fill(); c.stroke(); }
+          if (!k) return; var R = SQ.reach(S), q; c.save(); c.beginPath(); for (n = 0; n <= 40; n++) { q = SQ.project(p.x + Math.cos(n * 0.15708) * R, 0, p.z + Math.sin(n * 0.15708) * R); c[n ? 'lineTo' : 'moveTo'](m.X(q.x), m.Y(q.y)); }
+          c.globalAlpha = 0.16 + k * 0.2; c.fillStyle = '#ff6b57'; c.fill(); c.globalAlpha = 1; c.setLineDash([12, 9]); if (!calm) c.lineDashOffset = -now * 40; [[C.ink, 6], ['#ff6b57', 3]].forEach(function (z) { c.strokeStyle = z[0]; c.lineWidth = z[1]; c.stroke(); }); c.restore();
+          tag(m.X(h.x) + U * 0.75 * h.s, m.Y(h.y) - U * (0.25 + k * 0.15) * h.s, k < 0.5 ? 'ahh…' : 'AHH…', C.paper);
+        });
+        (V.choo || []).forEach(function (q) { var k = (performance.now() - q.at) / 420, p = S.ps[q.p]; if (k >= 1 || !p) return; var h = SQ.project(p.x, p.y + 0.95, p.z); D.spray(c, m.X(h.x), m.Y(h.y), U * SQ.reach(S) * h.s, calm ? 0.6 : k); });
+      }
       if (S.kind === 'fans') { // a big heart over your idol, only on your own screen: it runs out while you hang about. Little ones over anybody whose fan is close
         S.ps.forEach(function (p, i) { if (p.off || !SQ.keen(S, i)) return; var h = SQ.project(p.x, p.y + (p.flat > 0 ? 0.5 : 1.25), p.z); for (var n = 0; n < 3; n++) { var a = calm ? 0.35 + n * 0.2 : (now * 0.9 + n / 3 + i * 0.17) % 1; c.globalAlpha = Math.min(1, (1 - a) * 2.2); D.heart(c, m.X(h.x) + (n - 1) * U * 0.34 * h.s + Math.sin(a * 5 + n) * U * 0.05, m.Y(h.y) - a * U * 0.55, U * 0.075); } c.globalAlpha = 1; });
         if (me >= 0) { var idol = S.ps[SQ.idol(S, me)], up = SQ.project(idol.x, idol.y + (idol.flat > 0 ? 1.05 : 1.95), idol.z), hot = SQ.caught(S, me), by = SQ.got(S, me), hx = clamp(m.X(up.x), 24, view.W - 24), hy = m.Y(up.y) + (calm ? 0 : Math.sin(now * 5) * U * 0.04); if (!idol.off) D.heart(c, hx, hy, U * (0.24 + (by && !calm ? 0.05 * Math.abs(Math.sin(now * 9)) : 0)), 1 - S.ps[me].held / SQ.FANS.nosy, hot); }
@@ -295,7 +343,7 @@
       if (S.kind === 'pie' && me >= 0 && SQ.slot(S, me) & 1 && !(S.ps[me].arm > 0) && !S.ps[me].off) { // who your pie would go for
         var aim = SQ.target(S, S.ps[me]).q; if (aim) { var ta = SQ.project(aim.x, aim.y + (aim.flat > 0 ? 0.35 : 0.8), aim.z), R = U * 0.52 * ta.s; c.save(); c.translate(m.X(ta.x), m.Y(ta.y)); if (!calm) c.rotate(now * 1.6); c.lineCap = 'round'; [[C.ink, 7], [C.star, 3.5]].forEach(function (z) { c.strokeStyle = z[0]; c.lineWidth = z[1]; for (var w = 0; w < 4; w++) { c.beginPath(); c.arc(0, 0, R, w * Math.PI / 2 + 0.3, w * Math.PI / 2 + 1.27); c.stroke(); } }); c.restore(); }
       }
-      if (mode === 'net') S.ps.forEach(function (p, i) { if (i === me || p.off || M.seats[i].bot) return; var a = SQ.project(p.x, p.y + (p.flat > 0 ? 0.78 : 1.62), p.z); tag(m.X(a.x), m.Y(a.y), V.names[i]); });
+      if (mode === 'net' && !(S.tw === 'dark' && S.ph === 'go')) S.ps.forEach(function (p, i) { if (i === me || p.off || M.seats[i].bot) return; var a = SQ.project(p.x, p.y + (p.flat > 0 ? 0.78 : 1.62), p.z); tag(m.X(a.x), m.Y(a.y), V.names[i]); });
       if (me >= 0) { var p = S.ps[me], a = SQ.project(p.x, p.y + (p.flat > 0 ? 0.8 : 1.62), p.z), ax = m.X(a.x), ay = m.Y(a.y) + Math.sin(now * 7) * 3, L = 26, off = ax < L || ax > view.W - L; if (!p.off) { ax = clamp(ax, L, view.W - L); c.save(); c.translate(ax, ay); if (off) c.rotate(ax < view.W / 2 ? Math.PI / 2 : -Math.PI / 2); c.beginPath(); c.moveTo(-11, -13); c.lineTo(11, -13); c.lineTo(0, 5); c.closePath(); c.fillStyle = '#fff'; c.strokeStyle = C.ink; c.lineWidth = 3; c.lineJoin = 'round'; c.stroke(); c.fill(); c.restore(); } }
     }
     // the viewfinder
@@ -304,12 +352,20 @@
       c.lineCap = c.lineJoin = 'round'; for (i = 0; i < 2; i++) { c.lineWidth = i ? 5 : 10; c.strokeStyle = i ? '#fff' : C.ink; c.beginPath(); [[x0, y0, 1, 1], [x1, y0, -1, 1], [x1, y1, -1, -1], [x0, y1, 1, -1]].forEach(function (k) { c.moveTo(k[0] + k[2] * b, k[1]); c.lineTo(k[0], k[1]); c.lineTo(k[0], k[1] + k[3] * b); }); c.stroke(); }
     }
   }
+  /* On the see-saw a person's own y counts from the plank. For drawing, everybody is lifted onto it; what comes back puts them down again. */
+  function lift(S) {
+    var ys = S.ps.map(function (p) { var y = p.y; if (!p.off) p.y += SQ.height(S, p.x); return y; });
+    return function () { S.ps.forEach(function (p, i) { p.y = ys[i]; }); };
+  }
   function frame(t) {
     requestAnimationFrame(frame); var dt = Math.min(0.05, (t - last) / 1000 || 0); last = t; now += dt; hopT = Math.max(0, hopT - dt);
     if (mode === 'solo' && M && page !== 'pause') { if (M.ph === 'intro' && !tapped) acc = 0; else acc = Math.min(0.1, acc + dt); while (acc >= SQ.DT) { acc -= SQ.DT; Sh.step(M, [input()], tapped); if (M.ph === 'play' && M.S.ev.length) { if (V.S !== M.S) turnTo(); M.S.ev.slice().forEach(event); } if (M.ph !== 'play') { acc = 0; break; } } }
     if (mode === 'net') Net.frame(dt, input);
-    if (M && !over && page !== 'pause') turnTo(); if (!V) return; if (V.kind === 'crowd') fidget(dt); else if (M && M.S && V.S === M.S) tick(dt);
+    if (M && !over && page !== 'pause') turnTo(); if (!V) return; var up = V.kind === 'seesaw' && M && M.S && V.S === M.S ? lift(M.S) : null;
+    try {
+    if (V.kind === 'crowd') fidget(dt); else if (M && M.S && V.S === M.S) tick(dt);
     if (page === 'end') Al.draw(M, now, calm); if (page === 'intro' && mode === 'net') put($('ready'), tapped ? 'Waiting… ' + Math.ceil(M.t) : 'Ready ' + Math.ceil(M.t)); draw(dt);
+    } finally { if (up) up(); }
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden) { letGo(); if (mode === 'solo' && playing()) pause(); } });
 

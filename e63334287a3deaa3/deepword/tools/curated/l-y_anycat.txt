@@ -45,3 +45,16 @@ Ocicat
 Kodkod
 Turkish Van
 Devon Rex
+
+[add]
+Bagpuss
+Mog
+Mufasa
+Scar
+Shere Khan
+Bagheera
+Pink Panther
+Hobbes
+Snagglepuss
+Jess|postman pats cat
+Nala Cat|nala

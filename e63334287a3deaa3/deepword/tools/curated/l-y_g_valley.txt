@@ -29,6 +29,7 @@ Coachella Valley
 Rhine Valley
 San Joaquin Valley
 Salinas Valley
+Grand Canyon
 
 [gem]
 Hunza Valley
@@ -37,3 +38,16 @@ Lauterbrunnen Valley
 Lamar Valley
 Kathmandu Valley
 Barossa Valley
+
+[add]
+Glen Nevis
+Lee Valley
+Tees Valley
+Eden Valley
+Ennerdale
+Grand Canyon
+Douro Valley
+Ribble Valley
+Great Langdale|langdale|langdale valley
+Lauterbrunnen Valley|lauterbrunnen
+Ferghana Valley|fergana

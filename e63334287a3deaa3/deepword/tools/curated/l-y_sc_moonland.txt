@@ -45,3 +45,12 @@ Katherine Johnson
 Goodnight Moon
 Jim Lovell
 Tang
+
+[add]
+Waxing
+Waning
+A Grand Day Out
+Cow jumped over the moon
+Buzz Aldrin|Aldrin
+giant leap for mankind|giant leap
+conspiracy theory|conspiracy

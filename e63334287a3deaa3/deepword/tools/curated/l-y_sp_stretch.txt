@@ -35,6 +35,7 @@ wrist circles
 hurdler stretch
 running laps
 --- 30
+star jumps
 
 [gem]
 pigeon pose
@@ -725,3 +726,7 @@ Chair stretch
 Car seat stretch
 Airplane stretch
 Office stretch
+Twists|torso twists
+butt kicks|bum kicks
+jogging|jogging on the spot
+push-ups|press ups

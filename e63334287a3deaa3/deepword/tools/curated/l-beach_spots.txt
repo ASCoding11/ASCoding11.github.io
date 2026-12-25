@@ -169,10 +169,6 @@ palawan
 biarritz
 langkawi
 
-[deep]
-# Nothing needed: the hand-written answers of weight 3 and up are all on the said list or lures, and those of
-# weight 1 and 2 that no line names (Koh Samui, Sanibel, Roatan, Capri and the like) are deep already.
-
 [add]
 # More spellings for answers the list has: longer and shorter names, local names, well-known beaches inside a
 # resort, and common slips.
@@ -1874,6 +1870,8 @@ Darlowo
 Mielno
 Jastrzebia Gora
 Wladyslawowo
+Wales
+Butlins|butlin's
 
 [drop]
 # Data spellings that are not a name anyone uses for the resort today: ancient names, a transliteration of a
@@ -1885,6 +1883,3 @@ ahtopol|agatopolis
 sarande|santi quaranta|porto edda
 sunny beach|kurorten kompleks slanchev bryag
 neustadt in holstein|niestadt in holsteen
-
-[show]
-# Nothing to rename.

@@ -26,3 +26,7 @@ takes from its address); a Payment Link payment, a session without our metadata,
 mode grants nothing and is recorded in `orders` as `unclaimed`. Refunds take emerald packs back (see "Server wallet"
 above) but don't take item-shop items back. `GET /api/owned?uids=…` (no sign-in) is the public list of what players
 own, for games (see `owned.js` under `cosmetics.js` above); `GET /api/owned` with a sign-in is unchanged.
+
+**Passes** (`functions/_passes.js`): things bought once, straight with money, each with its own switch apart from
+the shop's and its price in that file instead of in Stripe; so far only Deepword Unlimited (see
+`../games/deepword.md`). They are entitlements like any item, and a full refund or a chargeback takes them back.

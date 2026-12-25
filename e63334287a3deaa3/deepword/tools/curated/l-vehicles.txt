@@ -307,7 +307,7 @@ Milk float|milk truck|milk van
 Flatbed truck|flatbed|flatbed lorry
 Logging truck|log truck
 Car carrier|car transporter|car hauler|auto transporter
-Street sweeper|road sweeper|street cleaner|sweeper truck
+Street sweeper|road sweeper|street cleaner|sweeper truck|sweeper
 Cherry picker|bucket truck|boom lift
 Gritter|salt truck|gritting lorry|salt spreader
 Caravan|travel trailer|camper trailer|touring caravan
@@ -1196,7 +1196,7 @@ Sightseeing helicopter
 Sightseeing train
 Silage wagon
 Silage trailer
-Single decker bus
+Single decker bus|single decker|single deck bus
 Single engine plane
 Single handed dinghy
 Sit on top kayak

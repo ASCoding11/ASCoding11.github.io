@@ -728,7 +728,7 @@ Rolling platform
 Scaffolding
 Truss
 Lighting truss
-Light rig
+Light rig|lighting rig
 Lighting grid
 Spotlights
 Spot
@@ -1391,3 +1391,6 @@ Fairy dust
 Pixie dust
 Bubble wand
 Bubbles machine
+Lighting gantry|gantry
+Drums|drum kit
+Backdrop|painted background

@@ -72,7 +72,7 @@ h2{font-size:24px;line-height:1.15;margin:0 0 10px}p{margin:0 0 12px;max-width:6
 #tools summary{display:none}
 #tools .in{display:grid;gap:12px}label{display:block}
 .inks{display:flex;gap:6px;flex-wrap:wrap}.inks button{width:32px;min-height:32px;height:32px;border-radius:50%;padding:0;border:3px solid var(--field)}
-.inks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.inks button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}.inks button[aria-pressed=true]:focus-visible{box-shadow:0 0 0 7px var(--go)}
 .save{display:grid;gap:8px}
 .pages{position:relative;display:grid;gap:22px;cursor:text}
 .page{position:relative;box-shadow:0 10px 0 -4px #0003,0 2px 14px #0003;border-radius:3px;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -173,8 +173,8 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
 </main>
 <footer>© 2026 ASCoding · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
 <noscript><p style="padding:16px">Handwriting Typewriter needs JavaScript turned on.</p></noscript>
-<dialog id="dlg"><h2 id="dt"></h2><div class="vars" id="vars"></div><p class="small">Draw one with your finger or mouse. The letter sits on the solid line.</p><canvas id="pad" width="400" height="260"></canvas><div class="row"><button class="go" id="padok">Add this one</button><button id="padno">Clear</button><button id="dx">Done</button></div></dialog>
-<dialog id="sure"><h2>Delete all your letters?</h2><p>You would need to photograph your handwriting again.</p><div class="row"><button id="yes" class="go">Delete all</button><button id="no">Keep them</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt"></h2><div class="vars" id="vars"></div><p class="small">Draw one with your finger or mouse. The letter sits on the solid line.</p><canvas id="pad" width="400" height="260"></canvas><div class="row"><button class="go" id="padok">Add this one</button><button id="padno">Clear</button><button id="dx">Done</button></div></dialog>
+<dialog id="sure" aria-labelledby="st"><h2 id="st">Delete all your letters?</h2><p>You would need to photograph your handwriting again.</p><div class="row"><button id="yes" class="go">Delete all</button><button id="no">Keep them</button></div></dialog>
 <div id="toast" role="status" hidden></div>
 <script src="vision.js"></script>
 <script src="sample.js"></script>

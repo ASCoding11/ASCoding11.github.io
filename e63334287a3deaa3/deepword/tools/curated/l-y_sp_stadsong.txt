@@ -35,10 +35,12 @@ Space Jam
 Welcome to the Jungle
 USA chant
 --- 30
+Three Lions
+You'll Never Walk Alone
+Two Four Six Eight
 
 [gem]
 Zombie Nation
-You'll Never Walk Alone
 Mr. Brightside
 Song 2
 Jump
@@ -673,3 +675,9 @@ Ride Like the Wind
 Dancing in the Street
 Gonna Make You Sweat
 Sound of da Police
+Who Are Ya
+Eng-er-land|engerland
+Oggy Oggy Oggy
+Two Four Six Eight|two four six eight who do we appreciate
+Three Lions|football's coming home
+Defense chant|defence

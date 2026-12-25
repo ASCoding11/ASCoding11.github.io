@@ -43,3 +43,9 @@ Coati
 Bilby
 Bandicoot
 Elephantnose fish
+
+[add]
+Dolphin
+Elephantfish|elephant fish
+Pig|piglet
+Wild boar|boar

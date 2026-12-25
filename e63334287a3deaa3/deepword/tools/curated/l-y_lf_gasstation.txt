@@ -35,6 +35,7 @@ Donuts
 Sign
 Squeegee
 --- 30
+newspapers
 
 [lure]
 Diesel
@@ -447,7 +448,7 @@ Salt and pepper
 Plastic forks|plastic utensils
 Plastic bags
 Paper bags
-Shopping baskets
+Shopping baskets|basket|shopping basket
 Scale
 Price tags
 Lottery display
@@ -576,3 +577,32 @@ Yo-yo|yoyo
 Kites
 Glow sticks
 Slime
+Meal deal
+Pasty|pasties
+Pie|pies
+Hot food
+De-icer|de icer
+Queue
+Electric car charger|electric charger|charging point
+Gas|petrol|fuel
+Gas pump|petrol pump
+Air pump|tyre pump
+ATM|cash machine
+Coffee|costa
+Chips|crisps
+Candy|sweets
+Lottery tickets|lottery|lotto
+Firewood|logs
+Oil|engine oil
+Windshield wiper fluid|screenwash
+Trucks|lorry|lorries
+Motorcycles|motorbike|motorbikes
+Trash can|bin|bins
+Security camera|cctv
+Car wash|jet wash
+Propane tanks|gas bottles|calor gas
+Cashier|till
+Convenience store|shop|kiosk
+Parking spaces|parking
+Gloves|plastic gloves|disposable gloves
+Vacuum|hoover

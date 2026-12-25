@@ -166,8 +166,6 @@ pao de queijo
 kulfi
 teething ring
 
-[deep]
-
 [add]
 # ---- answers split out of a hand-written answer that lumped them together (the old spelling is dropped below)
 Chicken|chicken|chicken breast|chicken thighs|frozen chicken|chicken legs
@@ -236,7 +234,7 @@ Samosas|samosas|samosa
 Pierogi|pierogi|pierogies|perogies|pierogis|varenyky|vareniki
 Ravioli|ravioli|tortellini|tortelloni
 Turkey dinosaurs|turkey dinosaurs|dino nuggets|dinosaur nuggets|dinosaur shaped nuggets
-Chicken kiev|chicken kiev|chicken kievs
+Chicken kiev|chicken kiev|chicken kievs|kievs
 Pasties|pasties|cornish pasty|cornish pasties
 Ice cream cake|ice cream cake|carvel cake|ice cream log
 Sorbet|sorbet|sherbet|sorbetto
@@ -502,7 +500,7 @@ Fish food|fish food|frozen fish food|brine shrimp|mysis shrimp|krill
 Bloodworms|bloodworms|blood worms|frozen bloodworms
 Crickets|crickets|frozen crickets|mealworms|feeder insects
 Raw dog food|raw dog food|dog food|dog treats|frozen dog treats|frozen kong|pupsicles
-Fishing bait|bait|fishing bait|frozen bait|bait fish|frozen squid bait
+Fishing bait|bait|fishing bait|frozen bait|bait fish|frozen squid bait|fish bait
 # ---- things that are not food
 Batteries|battery
 Jeans|jeans|denim|frozen jeans
@@ -906,7 +904,7 @@ Empanada dough
 Buns for burgers
 Hoagie rolls
 Sub rolls
-Stuffing
+Stuffing|stuffing balls
 Cornbread
 Biscuits and gravy
 Overnight oats

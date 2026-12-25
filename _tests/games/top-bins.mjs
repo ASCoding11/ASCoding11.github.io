@@ -1,11 +1,15 @@
 // Top Bins: name as much of a list as you can in three minutes
 import { football, name, mode, overOnPhone, KIT, DAY, NIGHT, midnight, nightBreak } from './_football.mjs';
-import { fourInARow, WON, LOST, counted, notCounted } from './_daily.mjs';
+import { fourInARow, seen, EVE, WON, LOST, counted, notCounted } from './_daily.mjs';
 const list = t => t.eval(() => __game.L[__game.S.i].e.map(e => e[1])), half = l => Math.ceil(l.length / 2);
 const outside = t => t.eval(() => { const l = __game.L[__game.S.i], on = l.e.map(e => e[1]); return { player: ['Wayne Hennessey', 'Gianluigi Buffon', 'Manuel Neuer'], club: ['Wrexham', 'Hull City', 'Fulham'], nation: ['Peru', 'Wales', 'Japan'] }[l.type].concat(__game.ITEMS[l.type].map(i => i.label)).find(n => __game.ITEMS[l.type].some(i => i.label === n) && !on.includes(n)); });
 const left = async t => { const [m, s] = (await t.text('#clock')).split(':'); return m * 60 + +s; }, near = (a, b) => Math.abs(a - b) <= 1;
 const share = async (t, button) => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => window.__copied); };
 const AWAY = 'the clock runs on while you are away, and it can be over when you come back', END = 'the end shows the places you found, the time it took and the names you missed', NAMES = 'a name counts without its accents, as a nickname or as another name of the club or country', PLACE = 'a name fills its own place, on every list';
+const ROUND = 'every list comes round once before any comes again, and a day always has the same one', BOX = 'the arrow keys and a click choose from the names under the box', STATS = 'the stats show the wins, the streak, the bar of today and the time to the next list', MISSED = 'a missed day ends the streak, and the best streak stays';
+// a player with six days behind him, five won and the last four in a row, who last played on this day
+const played = last => ({ flags: { ...seen('top-bins'), 'daily:top-bins': JSON.stringify({ v: 1, days: { [last]: { done: true, win: true, score: 7, tries: null, time: 60, dist: '7' } }, played: 6, wins: 5, streak: 4, maxStreak: 4, last, dist: { 2: 1, 7: 3, 8: 2 } }) } });
+const stats = async t => { const o = {}; for (const [k, id] of [['played', '#fbP'], ['percent', '#fbW'], ['streak', '#fbS'], ['best', '#fbM']]) o[k] = +await t.text(id); return o; }, win = async t => { await t.press('#start'); const l = await list(t); for (const x of l.slice(0, half(l))) await name(t, x); await t.press('#giveUp'); return half(l); };
 
 export default {
   ...football('top-bins'),
@@ -60,6 +64,27 @@ export default {
           l.e.forEach((e, j) => { const S = __game.S, it = __game.ITEMS[l.type].find(x => x.label === e[1]), got = () => S.f.map(k => l.e[k][1]).join(' and '); S.t0 = Date.now(); S.done = false; S.f = []; __game.guess(it); const once = got(); __game.guess(it); if (once !== e[1]) out.push(`${e[1]} fills the place of ${once || 'nobody'}`); else if (got() !== e[1]) out.push(`${e[1]} twice fills ${got()}`); }); }); return out;
       }); wrong.forEach(w => t.bad('named: ' + w));
     },
+    [ROUND]: async t => {
+      const [n, got] = await t.eval(() => [__game.L.length, [...Array(__game.L.length * 2).keys()].map(d => { __fb.setToday(FBK.addDays('20261220', d)); __game.setMode('daily'); return document.querySelector('#title').textContent; })]), first = got.slice(0, n);
+      t.same(new Set(first).size, n, `different lists in ${n} days`); t.same(got.slice(n), first, 'the lists of the next round'); await t.load(true); t.same(await t.text('#title'), first[0], 'the list of the day after opening the game again');
+    },
+    [BOX]: async t => {
+      // two letters of a name on the list, not found yet, that is not the first under the box; how far down it is
+      const offer = async () => { const found = await t.eval(() => __game.S.f.map(i => __game.L[__game.S.i].e[i][1])); for (const n of await list(t)) { if (found.includes(n)) continue; await t.page.fill('#pick input', n.slice(0, 2)); await t.run(50); const at = await t.eval(n => [...document.querySelectorAll('#pick .sugg li')].findIndex(e => e.firstChild.textContent === n), n); if (at > 0) return [n, at]; } t.need(false, 'no name on this list comes second under the box'); };
+      const places = () => t.eval(() => [...document.querySelectorAll('.slots .ok .nm')].map(e => e.textContent).sort()); await t.press('#start'); await t.run(300);
+      const [a, i] = await offer(); for (let k = 0; k < i; k++) await t.key('ArrowDown'); await t.key('Enter'); await t.run(200); t.same(await places(), [a], `the names found after ${i} times down and Enter`); t.same(await t.eval(() => document.querySelector('#pick input').value), '', 'what is left in the box');
+      const [b, j] = await offer(); await t.press(`#pick .sugg li:nth-child(${j + 1})`); await t.run(200); t.same(await places(), [a, b].sort(), `the names found after a click on the name in place ${j + 1}`);
+    },
+    [STATS]: { spec: played(EVE), test: async t => {
+      await t.press('#fbStats'); t.same(await stats(t), { played: 6, percent: 83, streak: 4, best: 4 }, 'the stats before'); await t.press('#fbSt .x'); const n = await win(t), bar = Math.min(10, n); await t.needs(() => !document.querySelector('#fbSt').hidden, 3000, 'the stats did not open at the end');
+      const look = async when => {
+        t.same(await stats(t), { played: 7, percent: 86, streak: 5, best: 5 }, 'the stats ' + when); t.same(await t.eval(() => [...document.querySelectorAll('#fbD .me')].map(e => [parseInt(e.parentNode.previousSibling.textContent), +e.textContent])), [[bar, ({ 2: 1, 7: 3, 8: 2 }[bar] || 0) + 1]], 'the bar of today ' + when);
+        const [says, left] = await t.eval(() => { const d = new Date(), m = new Date(d); m.setHours(24, 0, 0, 0); return [document.querySelector('#fbCd').textContent, (m - d) / 1000]; }), [h, m, s] = says.split(':'); t.check(Math.abs(h * 3600 + m * 60 + +s - left) < 3, `the next list comes in ${says}, and midnight is ${left.toFixed(0)} seconds away`);
+      }; await look('after a win'); await t.load(true); await t.press('#fbStats'); await look('after opening the game again');
+    } },
+    [MISSED]: { spec: played('20261218'), test: async t => {
+      await t.press('#fbStats'); t.same(await stats(t), { played: 6, percent: 83, streak: 0, best: 4 }, 'the stats two days after the last list'); await t.press('#fbSt .x'); await win(t); await t.needs(() => !document.querySelector('#fbSt').hidden, 3000, 'the stats did not open at the end'); t.same(await stats(t), { played: 7, percent: 86, streak: 1, best: 4 }, 'the stats after a win');
+    } },
     'everything can be reached on a phone when it is over': overOnPhone(async t => { await t.press('#start'); await t.press('#giveUp'); }),
   },
   breaks: [
@@ -78,6 +103,15 @@ export default {
     { name: 'half is not enough', find: 'n>=Math.ceil(l.e.length/2)', put: 'n>Math.ceil(l.e.length/2)', test: 'half of the list is a win, and only names on it count' },
     { name: 'the clock never ends it', find: 'function onTick(){if(remaining()<=0){finishNow();return}', put: 'function onTick(){', test: 'after three minutes it is over, and less than half is a loss' },
     { name: 'any score is a win', find: 'pass=n>=Math.ceil(l.e.length/2)', put: 'pass=true', test: 'after three minutes it is over, and less than half is a loss' },
+    { name: 'every other list never comes', file: KIT, find: 'permCache[ck][((d % n) + n) % n]', put: 'permCache[ck][((d * 2 % n) + n) % n]', test: ROUND },
+    { name: 'the lists come at random', find: 'const i=K.dailyIndex(L.length,SLUG)', put: 'const i=Math.floor(Math.random()*L.length)', test: ROUND },
+    { name: 'Enter takes the first name, wherever the arrows are', file: KIT, find: 'hi = (hi + 1) % list.length; moved = true; mark();', put: 'mark();', test: BOX },
+    { name: 'a click takes the first name', file: KIT, find: "choose(list[+li.getAttribute('data-i')])", put: 'choose(list[0])', test: BOX },
+    { name: 'the win % is the number of wins', file: KIT, find: 'Math.round(100 * o.wins / o.played)', put: 'o.wins', test: STATS },
+    { name: 'the bar of today is not marked', file: KIT, find: "(k === mine ? ' class=\"me\"' : '')", put: "''", test: STATS },
+    { name: 'the stats do not open at the end', find: 'setTimeout(K.openStats,1400)', put: '', test: STATS },
+    { name: 'a missed day keeps the streak', file: KIT, find: 'if (o.streak && o.last !== t && o.last !== y)', put: 'if (false)', test: MISSED },
+    { name: 'the best streak is the last one', file: KIT, find: 'o.maxStreak = Math.max(o.maxStreak, o.streak);', put: 'o.maxStreak = o.streak;', test: MISSED },
     { name: 'the names found are not kept', find: "if(mode==='daily')K.store.set(dayKeyS(),S)", put: '' },
     { name: 'unlimited counts for the day', find: "if(mode==='daily'){K.finish", put: 'if(true){K.finish' },
   ],

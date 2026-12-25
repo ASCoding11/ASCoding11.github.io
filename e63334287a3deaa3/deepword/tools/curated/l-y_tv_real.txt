@@ -32,6 +32,9 @@ So You Think You Can Dance
 Britain's Got Talent
 Lego Masters
 Storage Wars
+Strictly Come Dancing
+Love Island
+--- 30
 
 [gem]
 World of Dance
@@ -55,7 +58,7 @@ Married at First Sight
 Jersey Shore
 Jersey Shore Family Vacation
 Geordie Shore
-The Only Way Is Essex
+The Only Way Is Essex|TOWIE
 Made in Chelsea
 Laguna Beach
 Vanderpump Rules
@@ -122,7 +125,7 @@ America's Next Top Model
 Britain's Next Top Model
 Germany's Next Topmodel
 Holland's Next Top Model
-RuPaul's Drag Race
+RuPaul's Drag Race|Drag Race
 RuPaul's Drag Race UK
 RuPaul's Drag Race All Stars
 Drag Race Thailand
@@ -285,7 +288,7 @@ Clash of the Choirs
 Glee Project
 Star Academy
 Operación Triunfo
-Eurovision Song Contest
+Eurovision Song Contest|Eurovision
 Junior Eurovision
 Melodifestivalen
 Indian Idol
@@ -675,3 +678,11 @@ Drag Race Holland
 Drag Race Italia
 RuPaul's Secret Celebrity Drag Race
 Camp Wannakiki
+Stars in Their Eyes
+Opportunity Knocks
+New Faces
+Four in a Bed
+Britain's Got Talent|BGT
+Strictly Come Dancing|Strictly
+I'm a Celebrity...Get Me Out of Here!|I'm a Celeb|I'm a Celebrity
+The Great British Bake Off|Bake Off

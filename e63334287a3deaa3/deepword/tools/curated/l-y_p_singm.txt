@@ -33,9 +33,13 @@ Stevie Wonder
 Lewis Capaldi
 Prince
 Pitbull
+David Bowie
+--- 30
+Paul McCartney
+John Lennon
+George Michael
 
 [gem]
-George Michael
 Michael Bublé
 Lionel Richie
 Josh Groban

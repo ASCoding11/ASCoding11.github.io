@@ -55,3 +55,15 @@ Cookie tin
 Stitch counter
 Tailor's chalk
 A cat
+
+[add]
+Zippers|zip|zips
+Snaps|poppers
+Seam ripper|unpicker|stitch unpicker
+Thread|reel
+Cross-stitch kit|cross stitch
+Fabric glue|glue
+Buttons|spare buttons
+Labels|name tapes
+Crochet hook|crochet needle
+Darning egg|darning mushroom

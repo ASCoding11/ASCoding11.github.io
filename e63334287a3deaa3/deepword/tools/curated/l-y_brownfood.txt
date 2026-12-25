@@ -35,6 +35,9 @@ waffles
 sausage
 chocolate chip cookies
 --- 30
+biscuits
+nutella
+Yorkshire pudding
 
 [gem]
 molasses
@@ -43,3 +46,30 @@ dates
 chestnuts
 miso
 branston pickle
+
+[drop]
+branston pickle|marmite
+
+[add]
+Marmite
+Digestive biscuit|digestive|digestives
+Bourbon biscuit|bourbon|bourbons
+Hobnob|hobnobs
+Bovril
+Bran flakes
+Weetabix
+Coco Pops|cocoa pops|cocoa krispies
+Brown sauce|hp sauce
+Crisps|potato chips
+Pie|meat pie
+Pasty|cornish pasty|cornish pasties
+Chocolate mousse
+Chutney
+Malt loaf
+Yorkshire pudding|yorkshire puddings
+potatoes|jacket potato|baked potato|roast potatoes|roast potato
+ginger cookie|ginger biscuit|ginger nut|gingernut
+branston pickle|pickle|branston
+french fries|chips
+nutella|chocolate spread
+onions|fried onions

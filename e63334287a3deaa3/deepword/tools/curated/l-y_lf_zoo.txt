@@ -860,3 +860,15 @@ Sea lion|sealion
 Fox
 Shark
 Dolphin
+Insects|insect
+Farm animals
+Ice cream van|ice cream stand
+Playground
+Picnic area
+Binoculars
+Zookeeper|keeper
+Stroller|pram|buggy
+Bathroom|toilets
+Tickets|ticket office
+Trash cans|bins
+Animal poop|poo

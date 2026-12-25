@@ -188,3 +188,20 @@ beard grooming
 mustache growing
 glacier hiking
 glacier walking
+
+[add]
+Play games|playing games
+Brownies
+Cadets
+Youth club
+Music lessons
+Paper round
+Go to the childminder|childminder
+Tidy your room|tidy room
+Have dinner|have tea|eat tea
+Running club
+Girl Scouts|girl guides|guides
+Scouting|cubs
+Clubs|after school club
+Art|art club
+Play on the iPad|ipad|go on the ipad|tablet

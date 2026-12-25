@@ -76,7 +76,7 @@ Team transporter|hauler|transporter
 Team bus
 Starting gate
 Horse trailer|horsebox|horse box
-Bookmaker|bookie
+Bookmaker|bookie|bookies|betting
 Betting window
 Tote board|odds board
 Betting slip|betting ticket
@@ -774,3 +774,6 @@ Hot air balloon
 Paragliders
 Rainbow
 Sunset
+starting lights|start lights|traffic lights
+straightaway|straight
+food|food stalls

@@ -35,6 +35,7 @@ R2-D2
 Goofy
 Little John
 --- 30
+Pikachu
 
 [gem]
 Sancho Panza
@@ -823,3 +824,8 @@ Mime Jr.|mime jr
 Happiny
 Croagunk
 Nebby
+Scrappy Doo|scrappy
+Morty Smith|morty
+Milhouse
+Samwise Gamgee|samwise|sam gamgee
+Jake the Dog|jake

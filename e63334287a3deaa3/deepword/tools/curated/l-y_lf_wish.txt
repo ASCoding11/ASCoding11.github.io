@@ -103,7 +103,7 @@ A microphone
 Headphones
 A speaker
 A record player
-A new car
+A new car|car
 A sports car
 A Ferrari
 A Porsche
@@ -263,7 +263,7 @@ Glory
 Respect
 Recognition
 Success in life
-A dream job
+A dream job|a good job
 A new job
 A better job
 A job they love
@@ -346,7 +346,7 @@ To be tiny
 To shrink
 To grow taller
 To be shorter
-To be thinner
+To be thinner|to be thin
 To be stronger
 To be faster
 To be fit
@@ -451,7 +451,7 @@ Straight As
 A good report card
 A perfect score
 To pass
-To pass the exam
+To pass the exam|to pass exams
 To pass the driving test
 Graduation
 A diploma
@@ -464,7 +464,7 @@ To skip a grade
 Summer break
 Winter break
 Spring break
-A holiday
+A holiday|holiday
 Weekends
 A long weekend
 A day at the beach
@@ -626,8 +626,8 @@ Stability
 A safe home
 Safety for their family
 An end to poverty
-No more poverty
-An end to hunger
+No more poverty|end poverty
+An end to hunger|no hunger
 No more homelessness
 No more racism
 No more bullying
@@ -677,3 +677,18 @@ A signed jersey
 An autograph
 A shoutout
 A selfie with a celebrity
+To bring someone back|bring someone back|bring back a loved one
+A million dollars|a million pounds
+To win the lottery|lottery win
+Love|to fall in love
+A bike|bike
+A cure for cancer|cure for cancer
+No war|end of war
+A white Christmas|white christmas
+To lose weight|lose weight
+To be smart|to be clever
+A unicorn|unicorn
+Money|lots of money
+A PlayStation|playstation
+Friends|new friends
+To see a lost loved one|see a loved one|to see a loved one

@@ -44,3 +44,9 @@ paraspheroolithus
 megaloolithus
 cairanoolithus
 dendroolithus
+
+[add]
+Diplodocus|diplo
+Stegosaurus|stego
+Triceratops|trike
+Brontosaurus|bronto

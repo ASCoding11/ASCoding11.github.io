@@ -36,6 +36,7 @@ Eel
 Snapper
 Mackerel
 --- 30
+plaice
 
 [gem]
 Barnacle
@@ -1724,3 +1725,4 @@ Prawn kebabs
 Lobster curry
 Crab masala
 Octopus curry
+Pangasius|river cobbler

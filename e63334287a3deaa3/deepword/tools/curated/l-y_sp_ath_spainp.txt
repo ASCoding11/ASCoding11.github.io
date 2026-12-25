@@ -86,3 +86,6 @@ predrag savovic
 marcus vinicius urban toledo dos reis
 paulao prestes
 josh asselin
+
+[add]
+Juancho Hernangómez|juan hernangomez

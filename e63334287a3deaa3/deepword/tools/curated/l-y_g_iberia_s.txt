@@ -353,7 +353,7 @@ Passeig de Gracia
 Placa Reial
 Arc de Triomf Barcelona
 Parc de la Ciutadella
-Magic Fountain of Montjuic
+Magic Fountain of Montjuic|magic fountain
 Poble Espanyol
 MNAC
 Joan Miro Foundation|fundacio joan miro
@@ -394,7 +394,7 @@ La Rioja
 Haro
 Rioja wine region
 Vitoria-Gasteiz
-Bilbao Guggenheim
+Bilbao Guggenheim|guggenheim
 Casco Viejo Bilbao
 Vizcaya Bridge|puente de vizcaya
 San Juan de Gaztelugatxe
@@ -729,3 +729,5 @@ Lanjaron
 Pampaneira
 Capileira
 Trevelez
+Alcazar of Seville|alcazar
+Tram 28|lisbon trams|lisbon tram|trams
