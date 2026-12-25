@@ -147,6 +147,7 @@ button.chip{cursor:pointer;min-height:32px}
 .hours td:first-child{font-weight:600;white-space:nowrap}
 .hours input[type=time]{min-width:0;padding:6px}
 .hours input[type=number]{width:70px}
+.hours .nextday:not([hidden]){display:block;font-size:12px;color:var(--ink-2);padding-left:6px}
 .hours tr.off td:not(:first-child):not(:nth-child(2)){opacity:.35}
 @media (max-width:520px){.hours input[type=time],.hours input[type=number]{padding:4px}.hours td{padding:4px 3px}.hours th{padding:0 3px 6px;font-size:11px;letter-spacing:0}.hours input[type=number]{width:46px;-moz-appearance:textfield;appearance:textfield}.hours input[type=time]{width:84px;text-align:center}.hours input[type=time]::-webkit-calendar-picker-indicator{display:none}}
 
@@ -1397,7 +1398,7 @@ function renderLists(){
   const st = S.settings;
   $('#hoursTbl').innerHTML = `<tr><th>Day</th><th>On</th><th>From</th><th>Until</th><th>Max h</th></tr>` + [1, 2, 3, 4, 5, 6, 0].map(i => {
     const d = st.days[i];
-    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end"></td><td><input type="number" min="0.5" max="12" step="0.5" inputmode="decimal" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
+    return `<tr class="${d.on ? '' : 'off'}"><td>${DOW[i]}</td><td><input type="checkbox" ${d.on ? 'checked' : ''} data-act="dayOn" data-i="${i}" aria-label="Study on ${DOW[i]}" style="width:20px;height:20px"></td><td><input type="time" value="${esc(d.start)}" data-act="dayStart" data-i="${i}" aria-label="${DOW[i]} start"></td><td><input type="time" value="${esc(d.end)}" data-act="dayEnd" data-i="${i}" aria-label="${DOW[i]} end" aria-describedby="nx${i}"><small class="nextday" id="nx${i}"${d.end <= d.start ? '' : ' hidden'}>the next day</small></td><td><input type="number" min="0.5" max="12" step="0.5" inputmode="decimal" value="${+d.max || 0}" data-act="dayMax" data-i="${i}" aria-label="${DOW[i]} max hours"></td></tr>`;
   }).join('');
   $('#setSession').value = st.session; $('#setBreak').value = st.brk; $('#setBuffer').value = st.buffer; $('#setHorizon').value = st.horizon;
 }
@@ -1514,6 +1515,7 @@ let typing = null;
 function soon(){ clearTimeout(redrawT); redrawT = setTimeout(render, 250); }
 document.addEventListener('focusout', ev => { if (typing && ev.target === typing) { typing = null; soon(); } });
 document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && typing && ev.target === typing) typing.blur(); });
+function nextDay(i){ const d = S.settings.days[i]; $('#nx' + i).hidden = d.end > d.start; }   // straight away: the table itself isn't redrawn while the cursor is in it
 function commitFrom(el){
   save();
   setTimeout(() => {   // while the cursor hops from hours to minutes nothing has focus for a moment, so look once it has settled
@@ -1537,8 +1539,8 @@ document.addEventListener('change', ev => {
     case 'alias': S.courses[b.dataset.c].alias = b.value.trim(); commit(); break;
     case 'calOn': { const c = S.calendars.find(x => x.id === b.dataset.id); if (c) { c.on = b.checked; commit(); } break; }
     case 'dayOn': st.days[i].on = b.checked; commit(); break;
-    case 'dayStart': if (b.value) { st.days[i].start = b.value; commitFrom(b); } break;
-    case 'dayEnd': if (b.value) { st.days[i].end = b.value; commitFrom(b); } break;
+    case 'dayStart': if (b.value) { st.days[i].start = b.value; nextDay(i); commitFrom(b); } break;
+    case 'dayEnd': if (b.value) { st.days[i].end = b.value; nextDay(i); commitFrom(b); } break;
     case 'dayMax': st.days[i].max = clamp(+b.value || 1, 0.5, 12); commitFrom(b); break;
   }
 });
@@ -1587,7 +1589,8 @@ $('#actForm').addEventListener('submit', e => {
   if (!date && !actDays.length) { toast('Pick the days it repeats, or a single date.'); return; }
   const v = {name, days:date ? [] : actDays.slice().sort(), date:date || '', start:s, end:en}, old = editAct && S.activities.find(x => x.id === editAct);
   if (old) Object.assign(old, v); else S.activities.push(Object.assign({id:'a' + uid()}, v));
-  actReset(); commit(); toast(old ? `Saved ${name}.` : `Added ${name}. Docket won't plan study time over it.`);
+  actReset(); commit(); const nd = en <= s ? ` It ends before it starts, so it runs until ${fmtTime(atTime(Date.now(), en))} the next day. If that's wrong, press Edit.` : '';
+  toast(old ? `Saved ${name}.${nd}` : `Added ${name}.${nd || " Docket won't plan study time over it."}`);
 });
 
 // manual task
@@ -1603,7 +1606,7 @@ $('#manForm').addEventListener('submit', e => {
   $('#manTitle').value = '';
   commit();
   const tk = P.tasks.find(x => x.t.title === title && x.chunks.length);
-  toast(`Added "${title}".` + (tk ? ` First session: ${fmtDay(tk.chunks[0].s)} at ${fmtTime(tk.chunks[0].s)}.` : ''));
+  toast(`Added "${title}".` + (due <= Date.now() ? ` It was due ${fmtDay(due)}, so it counts as overdue. If that's wrong, change the date on the task.` : '') + (tk ? ` First session: ${fmtDay(tk.chunks[0].s)} at ${fmtTime(tk.chunks[0].s)}.` : ''));
 });
 
 // paste

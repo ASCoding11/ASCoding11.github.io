@@ -1,0 +1,19 @@
+{
+  "kind": "fix",
+  "title": "The Docket spots mixed-up times",
+  "tags": [
+    "Docket"
+  ],
+  "items": [
+    "Mix up the start and end of an activity and the Docket tells you it runs into the next day, instead of quietly blocking your whole evening.",
+    "Study hours that go past midnight say “the next day” right under the end time.",
+    "Add homework with a due date that has gone by and it says so."
+  ],
+  "es": {
+    "The Docket spots mixed-up times": "El Docket detecta horas mezcladas",
+    "Docket": "Docket",
+    "Mix up the start and end of an activity and the Docket tells you it runs into the next day, instead of quietly blocking your whole evening.": "Si cambias de lugar el inicio y el final de una actividad, el Docket te avisa que sigue hasta el día siguiente, en vez de bloquear toda tu tarde sin decir nada.",
+    "Study hours that go past midnight say “the next day” right under the end time.": "Las horas de estudio que pasan de la medianoche dicen “the next day” justo debajo de la hora final.",
+    "Add homework with a due date that has gone by and it says so.": "Si agregas una tarea con una fecha que ya pasó, te lo dice."
+  }
+}
