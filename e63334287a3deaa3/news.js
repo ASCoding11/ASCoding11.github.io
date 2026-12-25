@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.30', title: 'Leaderboards open faster', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'The leaderboards now open right away when you\'ve looked at them in the last few minutes, in every game and in the Back Room, with your own scores always up to date.']},
+    {date: '2026-12-25', version: '2.230.29', title: 'Offline mode takes less space', kind: 'fix',
+     tags: ['Offline'], items: [
+      'Games you play are still saved to work without internet, but the site now keeps to 300 MB on your device and clears out the ones you haven\'t opened for the longest.']},
     {date: '2026-12-25', version: '2.230.28', title: 'Poopdle: pick Ranked or Unranked', kind: 'fix',
      tags: ['Poopdle'], items: [
       'Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.']},
