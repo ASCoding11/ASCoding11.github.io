@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: winners celebrate": "Battle Royale: los ganadores celebran",
+    "Battle Royale": "Battle Royale",
+    "Win a match and the camera swings round to your face while you leap, dance and get showered in confetti.": "Gana una partida y la cámara gira hasta tu cara mientras saltas, bailas y te cae una lluvia de confeti.",
+    "Lost the last fight? You get to watch the winner's dance too.": "¿Perdiste el último duelo? También ves el baile del ganador.",
+    "When you're knocked out, the view turns to whoever got you and tells you their weapon and how far away they were. In Classic, Duos and Trios the end screen also says how much health they had left.": "Cuando te sacan, la cámara gira hacia quien lo hizo y te dice su arma y a qué distancia estaba. En Clásico, Dúos y Tríos, la pantalla final también dice cuánta vida le quedaba.",
     "Backrooms Escape plays the difficulty you pick": "Backrooms Escape usa la dificultad que eliges",
     "Pick Easy or Nightmare on the menu and your first run is on it.": "Elige Fácil o Pesadilla en el menú y tu primera partida será con esa dificultad.",
     "Before, the first run kept the difficulty from before, and a time could land under the wrong one.": "Antes, la primera partida seguía con la dificultad anterior y un tiempo podía quedar en la equivocada.",
