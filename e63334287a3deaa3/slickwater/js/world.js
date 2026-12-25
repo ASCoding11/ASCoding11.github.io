@@ -396,20 +396,20 @@
   }
   function stand(N, c, b, top) { if (top > N.h[c] && ((b.deck || b.ramp) ? top <= N.y + 2.6 : top <= N.h[c] + 0.45)) { N.h[c] = top; N.ramp[c] = b.ramp ? b.uid : 0; N.ok[c] = 1; } N.boxy[c] = 1; }
   function stop(N, c, b, top) { N.boxy[c] = 1; if (top > N.h[c] + 0.45 && b.y0 < N.h[c] + 1.7) N.ok[c] = 0; }
-  function navBoxes(N) {
-    var l = W.near(N.x0 + NN / 2, N.z0 + NN / 2, NN / 2, _nl), f = [], i, b;
+  function* navBoxes(N) {      // (stops every millisecond and a half; what is put up meanwhile comes with the next one, W.navStale)
+    var l = W.near(N.x0 + NN / 2, N.z0 + NN / 2, NN / 2, _nl).slice(0, W.nearN), f = [], i, b, end = performance.now() + 1.5;
     for (i = 0; i < l.length; i++) { b = l[i]; if (b.nocol || b.live) continue; if (b.deck || b.ramp || b.y1 - b.y0 < 0.6 || b.y1 < 1) f.push(b); }
-    f.sort(function (p, q) { return p.y1 - q.y1; }); for (i = 0; i < f.length; i++) cellsUnder(N, f[i], 0, stand);
-    for (i = 0; i < l.length; i++) { b = l[i]; if (!b.nocol && !b.live) cellsUnder(N, b, 0.5, stop); }
+    f.sort(function (p, q) { return p.y1 - q.y1; }); for (i = 0; i < f.length; i++) { cellsUnder(N, f[i], 0, stand); if (!(i & 7) && performance.now() > end) { yield 0; end = performance.now() + 1.5; } }
+    for (i = 0; i < l.length; i++) { b = l[i]; if (!b.nocol && !b.live) cellsUnder(N, b, 0.5, stop); if (!(i & 7) && performance.now() > end) { yield 0; end = performance.now() + 1.5; } }
     N.edge.fill(0); N.warmI = 0; N.v = ++NAVV;
   }
   // all at once (loading, a jump to another place); `y`: the level to stand on
-  W.buildNav = function (x, z, y) { var N = making || spare || navNew(); making = null; N.x0 = Math.floor(x) - NN / 2; N.z0 = Math.floor(z) - NN / 2; N.y = y || 0; navBase(N, 0, NN); navBoxes(N); spare = W.nav; W.nav = N; };
+  W.buildNav = function (x, z, y) { var N = making || spare || navNew(); making = null; N.x0 = Math.floor(x) - NN / 2; N.z0 = Math.floor(z) - NN / 2; N.y = y || 0; navBase(N, 0, NN); for (var g = navBoxes(N); !g.next().done; ); spare = W.nav; W.nav = N; };
   // every frame: a bit at a time
   W.navStale = false;   // set it when something that stands still has changed (a door, a barrier)
   W.navFocus = function (x, z, y) {
     var N = W.nav; if (!N) { W.buildNav(x, z, y); return; }
-    if (making) { N = making; var r = N.row; if (r < NN) { navBase(N, r, Math.min(NN, r + 42)); N.row = r + 42; } else { navBoxes(N); making = null; spare = W.nav; W.nav = N; } return; }
+    if (making) { N = making; if (N.row < NN) { for (var end = performance.now() + 1.5; N.row < NN && performance.now() < end; N.row += 4) navBase(N, N.row, Math.min(NN, N.row + 4)); N.go = null; } else { if (!N.go) N.go = navBoxes(N); if (N.go.next().done) { N.go = making = null; spare = W.nav; W.nav = N; } } return; }
     if (!W.navStale && Math.abs(x - N.x0 - NN / 2) < 30 && Math.abs(z - N.z0 - NN / 2) < 30 && Math.abs(y - N.y) < 1.4) return;
     W.navStale = false; making = spare || navNew(); spare = null; making.x0 = Math.floor(x) - NN / 2; making.z0 = Math.floor(z) - NN / 2; making.y = y; making.row = 0;
   };

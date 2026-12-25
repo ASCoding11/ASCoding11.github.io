@@ -55,7 +55,7 @@ New York today, summer. **Mara Quill** and **Jonah Vale** are half-siblings who 
 |---|---|
 | `RP.City.at(x, z)` | the tile there, or null if it isn't in yet |
 | `RP.City.on('tile', fn)`, `on('drop', fn)` | told when a tile comes in or goes, far off one listener a frame (`t.told` when all have had it; give back a function to go on in the next frame): `t` has `x0, z0` (its corner), `props`, `txt`, `h`, buildings `bI` (8 bytes each), `bH`, `nb` |
-| `RP.City.on('near', fn)`, `on('far', fn)` | a tile is within 230 m and its walls are in, or no longer: the moment to add and drop the boxes of your own solid things |
+| `RP.City.on('near', fn)`, `on('far', fn)` | a tile is within 230 m and its walls are in, or no longer: the moment to add and drop the boxes of your own solid things (one listener after the other, so with hundreds of boxes give back a function with the rest: `C.steps`; `t.near`: the walls are in, `t.here`: everything) |
 | `RP.City.height(x, z)` | the roof's height there (0 on open ground) · `RP.City.building(x, z)` the one that stands there: `{ k, t, b, style, top }` |
 | `RP.City.floor(x, z)` | the height of the ground people walk on |
 | `RP.City.kind(x, z)` | what the ground is: 0 road, 1 sidewalk, 2 curb, 3 lot, 4 grass, 5 path, 6 plaza, 7 parking, 8 median, 9 pier, 10 court, 11 dirt, 12 turf, 13 playground, 14 pool, 15 lake, 16 track, 17 boardwalk, 254 under a building, 255 water |

@@ -276,7 +276,7 @@
   RP.sys.add('scars', { order: 59,
     init: build, step: function () { budget = 3; },
     frame: function (dt, sdt, on) {
-      if (todo && !RP.G.loading) todo(on ? 1 : 4); if (strips.length) strike(); if (!mesh || !on) return; if (shops > 12 && tellAt.distanceToSquared(R.camera.position) > 9) tell(); if (sdt) fall(sdt);
+      if (todo && !RP.G.loading) RP.sys.bit('marks', function () { todo(on ? 1 : 4); }); if (strips.length) strike(); if (!mesh || !on) return; if (shops > 12 && tellAt.distanceToSquared(R.camera.position) > 9) tell(); if (sdt) fall(sdt);
       for (var i = 0; i < L.length; i++) {
         var o = L[i], h = o.h; if (o.rm && o.rm.meshes !== o.rs) { mesh.setMatrixAt(i, OFF); o.on = false; o.rm = o.rs = null; dirty = true; } if (!h) continue; if (h.i !== o.hi) { o.h = null; mesh.setMatrixAt(i, OFF); dirty = true; continue; } if (o.was.equals(h.m)) continue; o.was.copy(h.m); _m.multiplyMatrices(h.m, o.at); mesh.setMatrixAt(i, _m); dirty = true;
       }

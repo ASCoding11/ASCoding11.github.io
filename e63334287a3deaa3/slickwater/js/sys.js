@@ -27,10 +27,19 @@
   }
   // (S.cost(): how many milliseconds of script each system takes in a frame, a slow average, and its worst: 'city 0.2/3.1 …')
   S.run = function (fn, a, b, c) {
-    for (var i = 0; i < L.length; i++) {
-      var o = L[i]; if (!o[fn] || o.off) continue; var t = performance.now(); try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); }
-      t = performance.now() - t; if (fn === 'init') o.initMs = t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
+    for (var i = 0, t0 = performance.now(), t1, t; i < L.length; i++) {
+      var o = L[i]; if (!o[fn] || o.off) continue; try { o[fn](a, b, c); } catch (e) { fail(o, fn, e); }
+      t1 = performance.now(); t = t1 - t0; t0 = t1; if (fn === 'init') o.initMs = t; if (fn === 'step' || fn === 'frame') o.t = (o.t || 0) + t; if (fn === 'frame') { o.ms = (o.ms || 0) * 0.97 + o.t * 0.03; if (o.t > (o.max || 0)) o.max = o.t; o.t = 0; }
     }
+    if (fn === 'frame') { used = 0; room = Math.max(3, Math.min(8, (a || 0) * 180)); }
+  };
+  // What is built bit by bit as you go (houses, yards, shop windows, walls, street things, people's bodies) takes turns, so that not all of it falls into one picture:
+  // S.bit('yards', fn) calls fn, which does a little of yours, unless the others have had their share of this picture already (3 ms at 60 a second, 6 at 30). Nobody waits
+  // for more than `most` pictures in a row (5; fewer for what you would miss from afar), and while loading or with everything asked for at once (tests, pictures) nobody waits at all. True when it was called.
+  var used = 0, room = 3, waits = {};
+  S.bit = function (name, fn, most) {
+    var G = RP.G, t; if (used >= room && G.running && !G.loading && !(RP.Landmarks && RP.Landmarks.now) && !(RP.Yards && RP.Yards.fast) && (waits[name] = (waits[name] || 0) + 1) <= (most || 5)) return false;
+    waits[name] = 0; t = performance.now(); fn(); used += performance.now() - t; return true;
   };
   S.cost = function (reset) { var s = L.filter(function (o) { return o.ms > 0.02 || o.max > 1; }).map(function (o) { return o.name + ' ' + (o.ms || 0).toFixed(1) + '/' + (o.max || 0).toFixed(1); }).join('  '); if (reset) L.forEach(function (o) { o.max = 0; }); return s; };
   // (S.boot(): what took long before the title: 'city load 900, streets init 120 …', ms)

@@ -81,7 +81,7 @@
 
   // ------------------------------------------------------------------ every frame
   R.step = function (dt, car, pos) {                     // car: the one you sit in, or null; pos: where you are
-    T += dt; if (box && shown && T > shown) { shown = 0; box.classList.remove('on'); } if (!A.ok || !A.ready) return;
+    T += dt; if (box && shown && (T > shown || !car)) { shown = 0; box.classList.remove('on'); } if (!A.ok || !A.ready) return;
     if (car) { if (mineCar !== car) { mineCar = car; if (!keep) { keep = RP.part ? RP.part('radio', { station: 'night' }) : { station: 'night' }; R.station = S[keep.station] ? keep.station : keep.station === 'off' ? 'off' : 'night'; } if (R.station !== 'off' && !(car.ty && (car.ty.water || car.ty.two))) { fetchTalk(R.station); label(); show(4); } } }
     var water = car && car.ty && (car.ty.water || car.ty.two || car.ty.engine === 'bike');      // (a boat or a bike has no radio)
     if (R.btn) R.btn.classList.toggle('on', !!car && !water); var near = 0, d; if (!car && mineCar && pos && !mineCar.dead) { d = Math.hypot(mineCar.pos.x - pos.x, mineCar.pos.z - pos.z); near = d < 16 ? Math.pow(1 - d / 16, 1.6) * 0.5 : 0; if (d > 60) mineCar = null; }

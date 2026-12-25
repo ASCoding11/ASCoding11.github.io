@@ -339,15 +339,17 @@
       q.forEach(function (i) { var w = o * N; for (j = 0; j < N; j++) A[w + j] = l[i * N + j]; var m = MODELS[A[w + 7]], r = m.rad * A[w + 4]; x0 = Math.min(x0, A[w] - r); x1 = Math.max(x1, A[w] + r); z0 = Math.min(z0, A[w + 2] - r); z1 = Math.max(z1, A[w + 2] + r); c.y0 = Math.min(c.y0, A[w + 1] - 0.5); c.y1 = Math.max(c.y1, A[w + 1] + (m.cy + m.rad) * A[w + 5]); c.max = Math.max(c.max, m.max * A[w + 4]); o++; });
       c.e = o; c.x = (x0 + x1) / 2; c.z = (z0 + z1) / 2; c.y = (c.y0 + c.y1) / 2; c.hx = (x1 - x0) / 2; c.hz = (z1 - z0) / 2; c.r = Math.sqrt(c.hx * c.hx + c.hz * c.hz + (c.y1 - c.y0) * (c.y1 - c.y0) / 4); s.cells.push(c);
     });
-    s.a = A; s.l = null; s.key = key; sets[key] = s; anew = true; wideStale = true; return s;
+    s.a = A; s.l = null; s.key = key; sets[key] = s; anew = every = true; wideStale = true; return s;
   };
-  P.drop = function (key) { if (sets[key]) { delete sets[key]; anew = true; } };
+  P.drop = function (key) { if (sets[key]) { delete sets[key]; anew = every = true; } };
   // (every car that moves asks every step: a whole tile out of reach is passed over at once)
   function reach(s) {
     var q, i, C = s.cells, o = s.all = { C: C, n: C.length, x0: 1e9, x1: -1e9, z0: 1e9, z1: -1e9 }; for (i = 0; i < C.length; i++) { q = C[i]; o.x0 = Math.min(o.x0, q.x - q.hx - 0.01); o.x1 = Math.max(o.x1, q.x + q.hx + 0.01); o.z0 = Math.min(o.z0, q.z - q.hz - 0.01); o.z1 = Math.max(o.z1, q.z + q.hz + 0.01); } return o;
   }
+  var every = true, list = [];   // (all sets in a row: going through an object by its names some hundred times a frame took longer than looking)
   P.near = function (x, z, r, fn) {
-    for (var k in sets) { var s = sets[k], b = s.all; if (!b || b.C !== s.cells || b.n !== s.cells.length) b = reach(s); if (x + r < b.x0 || x - r > b.x1 || z + r < b.z0 || z - r > b.z1) continue; for (var c = 0; c < s.cells.length; c++) { var q = s.cells[c]; if (Math.abs(x - q.x) > q.hx + r || Math.abs(z - q.z) > q.hz + r) continue; for (var i = q.b; i < q.e; i++) { var dx = s.a[i * N] - x, dz = s.a[i * N + 2] - z; if (dx * dx + dz * dz <= r * r && fn(s, i, Math.sqrt(dx * dx + dz * dz)) === true) return; } } }
+    if (every) { every = false; list = []; for (var k in sets) list.push(sets[k]); }
+    for (var e = 0, all = list; e < all.length; e++) { var s = all[e], b = s.all; if (!b || b.C !== s.cells || b.n !== s.cells.length) b = reach(s); if (x + r < b.x0 || x - r > b.x1 || z + r < b.z0 || z - r > b.z1) continue; for (var c = 0; c < s.cells.length; c++) { var q = s.cells[c]; if (Math.abs(x - q.x) > q.hx + r || Math.abs(z - q.z) > q.hz + r) continue; for (var i = q.b; i < q.e; i++) { var dx = s.a[i * N] - x, dz = s.a[i * N + 2] - z; if (dx * dx + dz * dz <= r * r && fn(s, i, Math.sqrt(dx * dx + dz * dz)) === true) return; } } }
   };
 
   // ------------------------------------------------------------------ what is drawn

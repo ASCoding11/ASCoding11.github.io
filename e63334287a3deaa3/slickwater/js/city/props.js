@@ -250,14 +250,15 @@
 
   // ------------------------------------------------------------------ walls to bump into
   // Boxes in RP.W for what is solid, trees' trunks too: while the tile's walls are in as well (collide.js: 'near', 'far')
-  function solids(t, S, trees) {
-    if (t.stBoxes || !S) return; var L = t.stBoxes = [], a, i, w;
+  function solids(t, S, trees) { for (var g = solidsIn(t, S, trees); !g.next().done; ); }
+  function* solidsIn(t, S, trees) {      // (stops now and then: a tile has some hundred of them. Left where it is if the list has been thrown away meanwhile)
+    if (t.stBoxes || !S) return; var L = t.stBoxes = [], a, i, w, b0 = 0;
     function box(s, i, x, y, z, hx, hz, h, yaw, mat, o) { var b = RP.W.addBox(Object.assign({ x: x, z: z, y0: y, y1: y + h, hx: hx, hz: hz, yaw: yaw, mat: mat, kind: 'street' }, o || {})); b.st = s; b.sti = i; b.shot = shot; L.push(b); return b; }
-    [S, P.sets['mid ' + t.k]].forEach(function (S) { if (!S) return; a = S.a; for (i = 0; i < S.n; i++) { w = i * N; var m = P.models[a[w + 7]].name, q = SOLID[m], s = a[w + 4]; if (a[w + 4] <= 0) continue; if (q) box(S, i, a[w], a[w + 1], a[w + 2], q[0] * s, q[1] * s, q[2] * a[w + 5], a[w + 3], q[3], { cover: q[2] > 1 && q[0] > 0.3, see: q[2] < 1 });
+    for (var both = [S, P.sets['mid ' + t.k]], e = 0; e < 2; e++) { if (!(S = both[e])) continue; a = S.a; for (i = 0; i < S.n; i++) { if (L.length > b0 + 40) { yield 0; if (t.stBoxes !== L) return; b0 = L.length; } w = i * N; var m = P.models[a[w + 7]].name, q = SOLID[m], s = a[w + 4]; if (a[w + 4] <= 0) continue; if (q) box(S, i, a[w], a[w + 1], a[w + 2], q[0] * s, q[1] * s, q[2] * a[w + 5], a[w + 3], q[3], { cover: q[2] > 1 && q[0] > 0.3, see: q[2] < 1 });
       else if (/^deck\d/.test(m)) { c = Math.cos(a[w + 3]); n = Math.sin(a[w + 3]); box(S, i, a[w] + n * 1.15, 0, a[w + 2] + c * 1.15, 1.5, 1.15, 0.15, a[w + 3], 'wood', { see: true }); [-0.75, 0.75].forEach(function (o) { box(S, i, a[w] + n * 0.95 + c * o, 0.15, a[w + 2] + c * 0.95 - n * o, 0.31, 0.35, 0.75, a[w + 3], 'wood', { see: true }); }); }
       else if (m === 'shelter') { var c = Math.cos(a[w + 3]), n = Math.sin(a[w + 3]); box(S, i, a[w] - n * 0.7, a[w + 1], a[w + 2] - c * 0.7, 2.15, 0.05, 2.5, a[w + 3], 'glass', { see: true }); box(S, i, a[w] + c * 2.15 - n * 0.15, a[w + 1], a[w + 2] - n * 2.15 - c * 0.15, 0.07, 0.6, 2.4, a[w + 3], 'metal'); }
-      else if ((q = RP.Subway.solid(m))) box(S, i, a[w] + Math.sin(a[w + 3]) * q[3], a[w + 1], a[w + 2] + Math.cos(a[w + 3]) * q[3], q[0], q[1], q[2], a[w + 3], 'metal', { see: q[2] < 2 }); } }); var m;
-    if (trees) for (i = 0; i < trees.n; i++) { w = i * N; m = P.models[trees.a[w + 7]]; if (m.far < 0) continue; var r = Math.max(0.09, m.r * trees.a[w + 4]); box(trees, i, trees.a[w], trees.a[w + 1], trees.a[w + 2], r, r, 5, 0, 'wood'); }
+      else if ((q = RP.Subway.solid(m))) box(S, i, a[w] + Math.sin(a[w + 3]) * q[3], a[w + 1], a[w + 2] + Math.cos(a[w + 3]) * q[3], q[0], q[1], q[2], a[w + 3], 'metal', { see: q[2] < 2 }); } }
+    if (trees) for (i = 0; i < trees.n; i++) { if (L.length > b0 + 40) { yield 0; if (t.stBoxes !== L) return; b0 = L.length; } w = i * N; m = P.models[trees.a[w + 7]]; if (m.far < 0) continue; var r = Math.max(0.09, m.r * trees.a[w + 4]); box(trees, i, trees.a[w], trees.a[w + 1], trees.a[w + 2], r, r, 5, 0, 'wood'); }
   }
   B.again = function (t) { if (!t.stBoxes) return; far(t); solids(t, P.sets['prop ' + t.k], P.sets['tree ' + t.k]); };   // (what stands in it has changed)
   function far(t) { if (t.stBoxes) RP.W.drop(t.stBoxes); t.stBoxes = null; }
@@ -355,5 +356,5 @@
     if (!fMesh) return; fMesh.visible = (fx.until || 0) > now; fx.mat.uniforms.uT.value = now; if (fA.dirt) { fA.dirt = false; fA.needsUpdate = fB.needsUpdate = fC.needsUpdate = true; }
     var s = R.sun, h = R.hemi || R.amb, n = RP.night || 0; _l.set(1, 1, 1).multiplyScalar(0.12 + 0.5 * (1 - n)); if (s && s.color) _l.multiply(new THREE.Vector3(0.6 + s.color.r * 0.4, 0.6 + s.color.g * 0.4, 0.6 + s.color.b * 0.4)); fx.mat.uniforms.uL.value.copy(_l);
   };
-  B.init = function () { hh = RP.Flora.hash; RP.City.on('tile', tile); RP.City.on('drop', drop); RP.City.on('near', function (t) { solids(t, P.sets['prop ' + t.k], P.sets['tree ' + t.k]); }); RP.City.on('far', far); };
+  B.init = function () { hh = RP.Flora.hash; RP.City.on('tile', tile); RP.City.on('drop', drop); RP.City.on('near', function (t) { return RP.City.steps(solidsIn(t, P.sets['prop ' + t.k], P.sets['tree ' + t.k])); }); RP.City.on('far', far); };
 })();

@@ -25,8 +25,14 @@
   var REACH = { low: [420, 90], medium: [900, 200], high: [1400, 320] };
   C.TILE = TILE;
   C.on = function (n, f) { subs[n].push(f); };
-  function call(n, i, t) { try { return subs[n][i](t); } catch (e) { if (RP.sys.errors.length < 60) RP.sys.errors.push('city.' + n + ': ' + (e && e.stack || e)); console.error('[city.' + n + ']', e); } }
+  function oops(n, e) { if (RP.sys.errors.length < 60) RP.sys.errors.push('city.' + n + ': ' + (e && e.stack || e)); console.error('[city.' + n + ']', e); return null; }
+  function call(n, i, t) { try { return subs[n][i](t); } catch (e) { return oops(n, e); } }
   C.tell = function (n, t) { for (var i = 0; i < subs[n].length; i++) call(n, i, t); };
+  // the same a bit at a time ('tile' and 'near'): a function that tells one listener, and says true once all know. A listener with much to do may give back a function with the rest
+  // of it: called until it gives nothing back. C.parts([fn, fn ...]) makes one of a list, C.steps(iterator) one of a function*
+  C.teller = function (n, t) { var i = 0, more = null; return function () { if (more) { try { more = more(); } catch (e) { more = oops(n, e); } } else if (i < subs[n].length) more = call(n, i++, t); if (typeof more !== 'function') more = null; return !more && i >= subs[n].length; }; };
+  C.parts = function (l) { var i = 0; return function go() { l[i++](); return i < l.length ? go : null; }; };
+  C.steps = function (g) { return function go() { return g.next().done ? null : go; }; };
   C.listed = function (x, z) { return !!list[C.key(x, z)]; };   // (a tile that isn't is open water)
   C.key = function (x, z) { return Math.floor(x / TILE) + '_' + Math.floor(z / TILE); };
   // (asked thousands of times a frame, so the tiles are also kept in a flat list, 64 by 64 round the middle of the map)
@@ -114,14 +120,11 @@
     C.root.add(g); g.updateMatrixWorld(true); C.tiles[k] = t; FLAT[slot(t.tx, t.tz)] = t; C.count++;
     // trees, street furniture, yards, paint and the rest of them take 30 to 100 ms for a tile: far off one or two of them a frame, so driving doesn't stutter; near you, behind a dark
     // picture and while loading all at once. What is told counts as missing until then, and nothing of it is 'near' before (collide.js waits for t.told)
-    var f = RP.G.focus; t.d = f ? dist(k, f.x, f.z) : 0; news.push({ t: t, i: 0 }); if (!f || !RP.G.running || RP.G.loading || RP.Landmarks && RP.Landmarks.now || C.count < 9 || t.d < 150) while (news.length) one();
+    var f = RP.G.focus; t.d = f ? dist(k, f.x, f.z) : 0; news.push({ t: t, tell: C.teller('tile', t) }); if (!f || !RP.G.running || RP.G.loading || RP.Landmarks && RP.Landmarks.now || C.count < 9 || t.d < 150) while (news.length) one();
   }
   var news = [];
-  // (a 'tile' listener with much to do may give back a function with the rest of it: called until it gives nothing back. C.parts([fn, fn ...]) makes one of a list)
-  C.parts = function (l) { var i = 0; return function go() { l[i++](); return i < l.length ? go : null; }; };
   function one() {
-    var q = news[0]; if (q.more) { try { q.more = q.more(); } catch (e) { q.more = null; if (RP.sys.errors.length < 60) RP.sys.errors.push('city.tile: ' + (e && e.stack || e)); console.error('[city.tile]', e); } } else if (q.i < subs.tile.length) { q.more = call('tile', q.i++, q.t); if (typeof q.more !== 'function') q.more = null; }
-    if (!q.more && q.i >= subs.tile.length) { q.t.told = true; news.splice(news.indexOf(q), 1); if (RP.Night && RP.Night.stale) RP.Night.stale(); }
+    var q = news[0]; if (q.tell()) { q.t.told = true; news.splice(news.indexOf(q), 1); if (RP.Night && RP.Night.stale) RP.Night.stale(); }
   }
   function tellOn(ms) { for (var end = performance.now() + ms; news.length; ) { one(); if (performance.now() > end) return; } }
   function drop(t) {
@@ -154,6 +157,6 @@
   var _v = { x: 0, z: 0 };
   RP.sys.add('city', {
     order: 10, load: C.init,
-    frame: function (dt) { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; if (news.length) tellOn(RP.G.loading ? 40 : 2); C.focus(f, _v); RP.CityLight.update(f, C.heights, dt); }
+    frame: function (dt) { var f = RP.G.focus; if (!f) return; _v.x = f.vx || 0; _v.z = f.vz || 0; if (news.length) RP.sys.bit('tiles', function () { tellOn(RP.G.loading ? 40 : 2); }); C.focus(f, _v); RP.CityLight.update(f, C.heights, dt); }
   });
 })();

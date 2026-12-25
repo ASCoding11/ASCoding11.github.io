@@ -30,29 +30,32 @@
   var mesh = null, shade = null, bones = null, info = null, atlas = null, REF = {}, SHAPE = {}, ROW = {}, rows = 0, pool = {}, slots = [], count = {}, cv, cx, made = 0, packed = null, coming = {};
 
   // ------------------------------------------------------------------ poses: 67 bones by 3 numbers of 4 a row, one row a moment
+  // (a step takes some hundred moments of an actor, 30 ms and more: so it goes a little a frame. Gives a function that does a bit more, `ms` at most, and says true when it is through)
   function record(sex, name, act, from) {
-    var a = new RP.Chars.Actor(name, { body: name }), n = ACTS[act], gait = act === 'walk' || act === 'run', v = act === 'run' ? 4.6 : 1.35, D = bones.image.data, inv = new T.Matrix4(), m = new T.Matrix4(), i, b, R = REF[sex];
-    a.lodLevel = 2; a.root.position.set(0, 0, 0); a.noFootIK = true; var was = RP.Faces; var cam = RP.R.camera; RP.R.camera = null; RP.Faces = null;
-    try {
-      if (!gait) a.act(act, { fade: 0, start: 0 });
-      a.drive({ speed: gait ? v : 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: act === 'run' ? 1 : 0, turnRate: 0 });
-      for (i = 0; i < 90; i++) a.update(1 / 60);
-      var take = function (row, k) {      // k: how much of it (the end of a long clip runs over into its beginning)
-        inv.copy(a.root.matrixWorld).invert();
-        for (b = 0; b < NB; b++) { var bn = a.bones[R.names[b]]; m.multiplyMatrices(inv, bn.matrixWorld).multiply(R.inv[b]); var e = m.elements, o = (row * NB * 3 + b * 3) * 4; for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) D[o + r * 4 + c] = D[o + r * 4 + c] * (1 - k) + e[c * 4 + r] * k; }
-      };
-      if (gait) {
-        var p0 = a.phase, steps = 0, laps = 0, next = 0; var dt = 1 / 240, at0 = null, t0 = 0, last = a.phase;
-        for (i = 0; i < 1600 && next <= n; i++) {
-          a.update(dt); steps++; var p = a.phase; if (p < last - 0.5) { laps++; if (at0 == null) { at0 = laps; t0 = steps; } } last = p;
-          if (at0 != null) { var u = (laps - at0) + p; if (u * n >= next) { take(from + next, 1); next++; } if (u >= 1 && !R[act]) R[act] = v * (steps - t0) * dt / u; }
-        }
-        if (!R[act]) R[act] = act === 'run' ? 2.6 : 1.45;
-      } else {
-        var h = SEC[act] / n; for (i = 0; i <= n + 6; i++) { take(from + (i <= n ? i : i - n), i <= n ? 1 : 1 - (i - n) / 7); a.update(h); }      // (six moments past the end blend back into the start)
-        D.copyWithin((from + n) * NB * 12, from * NB * 12, (from + 1) * NB * 12);
-      }
-    } finally { RP.Faces = was; RP.R.camera = cam; a.root.removeFromParent(); if (a.dispose) a.dispose(); }
+    var a = new RP.Chars.Actor(name, { body: name }), n = ACTS[act], gait = act === 'walk' || act === 'run', v = act === 'run' ? 4.6 : 1.35, D = bones.image.data, inv = new T.Matrix4(), m = new T.Matrix4(), i = 0, b, R = REF[sex];
+    a.lodLevel = 2; a.root.position.set(0, 0, 0); a.noFootIK = true;
+    var take = function (row, k) {      // k: how much of it (the end of a long clip runs over into its beginning)
+      inv.copy(a.root.matrixWorld).invert();
+      for (b = 0; b < NB; b++) { var bn = a.bones[R.names[b]]; m.multiplyMatrices(inv, bn.matrixWorld).multiply(R.inv[b]); var e = m.elements, o = (row * NB * 3 + b * 3) * 4; for (var r = 0; r < 3; r++) for (var c = 0; c < 4; c++) D[o + r * 4 + c] = D[o + r * 4 + c] * (1 - k) + e[c * 4 + r] * k; }
+    };
+    var next = 0, laps = 0, steps = 0, at0 = null, t0 = 0, last = 0, dt = 1 / 240, h = gait ? 0 : SEC[act] / n;
+    // one moment more; true at the end
+    function one() {
+      var k = i++ - 90; if (k < 0) { a.update(1 / 60); last = a.phase; return false; }      // (first into the pose)
+      if (!gait) { if (k > n + 6) { D.copyWithin((from + n) * NB * 12, from * NB * 12, (from + 1) * NB * 12); return true; } take(from + (k <= n ? k : k - n), k <= n ? 1 : 1 - (k - n) / 7); a.update(h); return false; }      // (six moments past the end blend back into the start)
+      if (k >= 1600 || next > n) { if (!R[act]) R[act] = act === 'run' ? 2.6 : 1.45; return true; }
+      a.update(dt); steps++; var p = a.phase; if (p < last - 0.5) { laps++; if (at0 == null) { at0 = laps; t0 = steps; } } last = p;
+      if (at0 != null) { var u = (laps - at0) + p; if (u * n >= next) { take(from + next, 1); next++; } if (u >= 1 && !R[act]) R[act] = v * (steps - t0) * dt / u; } return false;
+    }
+    var end = false, begun = false;
+    return function (ms) {
+      var was = RP.Faces, cam = RP.R.camera, t = performance.now(); RP.R.camera = null; RP.Faces = null;
+      try {
+        if (!begun) { begun = true; if (!gait) a.act(act, { fade: 0, start: 0 }); a.drive({ speed: gait ? v : 0, dir: 0, strafe: 0, ready: 0, stealth: 0, sprint: act === 'run' ? 1 : 0, turnRate: 0 }); }
+        while (!(end = one()) && performance.now() - t < ms);
+      } finally { RP.Faces = was; RP.R.camera = cam; }
+      if (end) { a.root.removeFromParent(); if (a.dispose) a.dispose(); R.done[act] = true; bones.needsUpdate = true; } return end;
+    };
   }
   function skeleton(tpl) {
     var s = null; tpl.traverse(function (o) { if (o.isSkinnedMesh && !s) s = o; }); tpl.updateMatrixWorld(true);
@@ -62,12 +65,13 @@
   // ------------------------------------------------------------------ shapes
   // A body's two far shapes, stood in the reference skeleton of its sex, so that all share one table of poses; and round the head,
   // where the hair is, a plain shell in the hair's colour, or a woman with an afro would lose it at 25 metres.
-  function shape(name, lod, tpl, R) {
+  // (this one and shell stop now and then, yield, so that take can go on with them in the next frame)
+  function* shape(name, lod, tpl, R) {
     var src = null, hair = [], S = skeleton(tpl), fix = [], i, k, j; tpl.traverse(function (o) { if (o.name === 'LOD' + lod) src = o; if (/^HairT?$/.test(o.name)) hair.push(o); });      // (Hair: the fur; HairT: long hair, a tail or a bun, which are cards)
     for (i = 0; i < NB; i++) { j = S.names.indexOf(R.names[i]); fix[i] = R.inv[i].clone().invert().multiply(S.inv[j]); }
     var toR = S.names.map(function (n) { return R.names.indexOf(n); }), g = src.geometry, I = g.index, at = g.attributes, map = new Map(), out = { p: [], n: [], u: [], b: [], i: [] }, v = new T.Vector3(), n = new T.Vector3(), a = new T.Vector3(), q = new T.Vector3(), mats = at._mat;
     for (i = 0; i < I.count; i++) {
-      var x = I.getX(i), y = map.get(x);
+      if (!(i & 127)) yield 0; var x = I.getX(i), y = map.get(x);
       if (y == null) {
         y = map.size; map.set(x, y); v.fromBufferAttribute(at.position, x); n.fromBufferAttribute(at.normal, x);
         var w = [], tot = 0; for (k = 0; k < 4; k++) w.push([toR[at.skinIndex.getComponent(x, k)], at.skinWeight.getComponent(x, k)]); w.sort(function (c, d) { return d[1] - c[1]; }); tot = w[0][1] + w[1][1] || 1;
@@ -76,8 +80,8 @@
       }
       out.i.push(y);
     }
-    var hat = RP.Chars.hatOf ? RP.Chars.hatOf(name) : null, hd = R.names.indexOf('Head'); if (hat) shell(out, hat, fix[hd].clone().multiply(new T.Matrix4().makeTranslation(hat.at.x, hat.at.y, hat.at.z)), hd, lod);
-    else if (hair.length) shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
+    var hat = RP.Chars.hatOf ? RP.Chars.hatOf(name) : null, hd = R.names.indexOf('Head'); if (hat) yield* shell(out, hat, fix[hd].clone().multiply(new T.Matrix4().makeTranslation(hat.at.x, hat.at.y, hat.at.z)), hd, lod);
+    else if (hair.length) yield* shell(out, hair, fix[R.names.indexOf('Head')], R.names.indexOf('Head'), lod);
     var o = new T.BufferGeometry(); o.setAttribute('position', new T.BufferAttribute(new Float32Array(out.p), 3)); o.setAttribute('normal', new T.BufferAttribute(new Float32Array(out.n), 3)); o.setAttribute('uv', new T.BufferAttribute(new Float32Array(out.u), 2));
     o.setAttribute('aB', new T.BufferAttribute(new Uint8Array(out.b), 4)); o.setIndex(new T.BufferAttribute(new Uint32Array(out.i), 1)); o.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.3); return o;
   }
@@ -94,15 +98,15 @@
   }
   // A dome over the crown, and below it rows going straight down for as long as there is hair; each corner as far out as most of the hair in that direction.
   // Where there is none the corner lies inside the head, so the edge closes against the skin and leaves the face free.
-  function shell(out, hair, fx, head, lod) {
+  function* shell(out, hair, fx, head, lod) {
     var P = null, L = [].concat(hair), nu = lod === 1 ? 18 : 12, nd = lod === 1 ? 5 : 3, step = lod === 1 ? 0.045 : 0.075, v = new T.Vector3(), c = new T.Vector3(), i, j, B = new T.Box3(), D = [], nv;
-    L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i += 2) B.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(fx)); }); B.getCenter(c); c.y = Math.max(c.y, B.max.y - 0.13); nv = nd + Math.max(1, Math.min(lod === 1 ? 7 : 4, Math.round((c.y - B.min.y) / step)));
+    L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i += 2) B.expandByPoint(v.fromBufferAttribute(P, i).applyMatrix4(fx)); }); B.getCenter(c); c.y = Math.max(c.y, B.max.y - 0.13); yield 0; nv = nd + Math.max(1, Math.min(lod === 1 ? 7 : 4, Math.round((c.y - B.min.y) / step)));
     for (i = 0; i < nu * (nv + 1); i++) D.push([]);
     L.forEach(function (o) { P = o.geometry.attributes.position; for (i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).applyMatrix4(fx).sub(c); var r = v.y > 0 ? v.length() : Math.hypot(v.x, v.z), k = v.y > 0 ? Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * 2 * nd) : Math.min(nv, nd + Math.floor(-v.y / step + 0.3)); D[k * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu].push(r); } });
     // how far out the head itself comes in each of those directions: the hair stays outside it, or the painted scalp shows through in patches (white hair was the worst)
     var bone = D.map(function () { return 0; }), bin = function (v) { var r = v.y > 0 ? v.length() : Math.hypot(v.x, v.z), k = v.y > 0 ? Math.round(Math.acos(M.clamp(v.y / r, -1, 1)) / Math.PI * 2 * nd) : Math.min(nv, nd + Math.floor(-v.y / step + 0.3)); k = k * nu + (Math.round(Math.atan2(v.x, v.z) / 6.2832 * nu) + nu) % nu; if (r > bone[k]) bone[k] = r; };
-    for (i = 0; i < out.i.length; i += 3) { var t = [out.i[i], out.i[i + 1], out.i[i + 2]]; if (t.some(function (x) { return out.b[x * 4] !== head; })) continue; for (j = 0; j < 28; j++) { var e0 = (j % 7) / 6, e1 = (j / 7 | 0) / 3 * (1 - e0), e2 = 1 - e0 - e1; v.set(0, 0, 0); [e0, e1, e2].forEach(function (e, q) { v.x += out.p[t[q] * 3] * e; v.y += out.p[t[q] * 3 + 1] * e; v.z += out.p[t[q] * 3 + 2] * e; }); bin(v.sub(c)); } }
-    var base = out.p.length / 3, rad = D.map(function (L, k) { var row = Math.floor(k / nu), front = Math.cos(k % nu / nu * 6.2832); if (L.length < (row > nd ? 14 : 5) || row >= nd - (lod === 1 ? 1 : 0) && front > 0.6) return 0.04; L.sort(function (a, b) { return a - b; }); return Math.max(L[Math.floor(L.length * 0.72)], row <= nd + 1 ? Math.min(bone[k], 0.14) + (lod === 1 ? 0.006 : 0.009) : 0); }), m = 0;      // (never over the face: a lock on the forehead would become a lid over the eye)
+    yield 0; for (i = 0; i < out.i.length; i += 3) { if (i % 60 === 0) yield 0; var t = [out.i[i], out.i[i + 1], out.i[i + 2]]; if (t.some(function (x) { return out.b[x * 4] !== head; })) continue; for (j = 0; j < 28; j++) { var e0 = (j % 7) / 6, e1 = (j / 7 | 0) / 3 * (1 - e0), e2 = 1 - e0 - e1; v.set(0, 0, 0); [e0, e1, e2].forEach(function (e, q) { v.x += out.p[t[q] * 3] * e; v.y += out.p[t[q] * 3 + 1] * e; v.z += out.p[t[q] * 3 + 2] * e; }); bin(v.sub(c)); } }
+    yield 0; var base = out.p.length / 3, rad = D.map(function (L, k) { var row = Math.floor(k / nu), front = Math.cos(k % nu / nu * 6.2832); if (L.length < (row > nd ? 14 : 5) || row >= nd - (lod === 1 ? 1 : 0) && front > 0.6) return 0.04; L.sort(function (a, b) { return a - b; }); return Math.max(L[Math.floor(L.length * 0.72)], row <= nd + 1 ? Math.min(bone[k], 0.14) + (lod === 1 ? 0.006 : 0.009) : 0); }), m = 0;      // (never over the face: a lock on the forehead would become a lid over the eye)
     for (i = 0; i < nu; i++) m = Math.max(m, rad[i]); for (i = 0; i < nu; i++) rad[i] = m;
     for (j = 0; j <= nv; j++) for (i = 0; i < nu; i++) {
       var th = Math.min(j / nd, 1) * Math.PI / 2, ph = i / nu * 6.2832, q = rad[j * nu + i]; v.set(Math.sin(th) * Math.sin(ph), Math.cos(th), Math.sin(th) * Math.cos(ph));
@@ -147,23 +151,34 @@
       var was = [], draw = mesh.onBeforeShadow; mesh.onBeforeShadow = function () { was.length = 0; C.list.forEach(function (h) { var l = h.d < 12 ? 2 : h.d < 25 ? 3 : 4; if (h.seen && h.lod < l) { was.push(h); mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[l]); } }); draw.apply(this, arguments); };
       mesh.onAfterShadow = function () { was.forEach(function (h) { mesh.setGeometryIdAt(h.id, SHAPE[h.body].id[h.lod]); }); was.length = 0; }; }
   }
-  // one more body: its shapes, its small picture; the first of each sex also gives the poses
+  // one more body: its shapes, its small picture; the first of each sex also gives the poses. A list of what is to be done, one of them a frame (each a few milliseconds; one that isn't through says false)
   function take(name) {
-    var tpl = RP.Chars.template(name), B = RP.Chars.BODIES[name], sex = B.fem ? 'f' : 'm', col = null; if (!tpl || made >= C.layers) return false;
+    var tpl = RP.Chars.template(name), B = RP.Chars.BODIES[name], sex = B.fem ? 'f' : 'm', col = null; if (!tpl || made >= C.layers) return null;
     if (!REF[sex]) {
       REF[sex] = skeleton(tpl); REF[sex].todo = Object.keys(ACTS); REF[sex].body = name; REF[sex].done = {};
     }
-    var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { record(sex, R.body, ac, ROW[sex + ac]); R.todo.splice(R.todo.indexOf(ac), 1); R.done[ac] = true; bones.needsUpdate = true; return true; }
-    var g1 = shape(name, 1, tpl, R), g2 = shape(name, 2, tpl, R), gs = [g1, g2, simple(g2), simple(g2, 0.135), simple(g2, 0.2)], id;
-    // (about 3500 points a body. Should the room ever run out it grows: a full buffer throws, and the whole crowd would be switched off)
-    var nv = 0, ni = 0; gs.forEach(function (g) { nv += g.attributes.position.count; ni += g.index.count; }); if (nv > mesh.unusedVertexCount || ni > mesh.unusedIndexCount) { var haveV = mesh.geometry.attributes.position ? mesh.geometry.attributes.position.count : 0, haveI = mesh.geometry.index ? mesh.geometry.index.count : 0; if (haveV) { console.warn('crowd: more room for bodies'); mesh.setGeometrySize(haveV + nv * 6, haveI + ni * 6); } }
-    id = gs.map(function (g) { return mesh.addGeometry(g); });
-    tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else if (col.isCompressedTexture) { console.warn('crowd: no small picture of ' + name + ' (chars.js, small)'); cx.fillStyle = '#777'; cx.fillRect(0, 0, W, W); } else cx.drawImage(col.image, 0, 0, W, W);
-    var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); var ht = RP.Chars.hatOf && RP.Chars.hatOf(name); if (ht) hx = ht.color; var coat = tpl.userData.coat || [0.5, 0.5, 0.5, 0];
-    var px = cx.getImageData(0, 0, W, W).data, S = { id: id, tris: gs.map(function (g) { return g.index.count / 3; }), layer: made++, sex: sex, coat: coat, hair: RP.col(hx || '#241a14'), hat: !!ht, h: tpl.userData.h / R.h }; coming[name] = 1;
-    if (packed) packed.lay(S.layer, { px: new Uint8Array(px.buffer), w: W, h: W }).then(function () { SHAPE[name] = S; }, function (e) { console.warn('crowd', e); });
-    else { atlas.image.data.set(px, S.layer * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(S.layer); atlas.needsUpdate = true; SHAPE[name] = S; }
-    return true;
+    var R = REF[sex], ac = null; R.todo.some(function (t) { return t === 'walk' || t === 'run' || t === 'stand' || RP.Motion.has(sex, t) ? (ac = t) : false; }); if (ac) { R.todo.splice(R.todo.indexOf(ac), 1); return [record(sex, R.body, ac, ROW[sex + ac])]; }
+    var gs = [], id = []; coming[name] = 1; return [
+      slowly(shape(name, 1, tpl, R), gs, 0), slowly(shape(name, 2, tpl, R), gs, 1), function () { gs[2] = simple(gs[1]); }, function () { gs[3] = simple(gs[1], 0.135); }, function () { gs[4] = simple(gs[1], 0.2); },
+      // (about 3500 points a body. Should the room ever run out it grows: a full buffer throws, and the whole crowd would be switched off)
+      function () {
+        var nv = 0, ni = 0; gs.forEach(function (g) { nv += g.attributes.position.count; ni += g.index.count; }); if (nv > mesh.unusedVertexCount || ni > mesh.unusedIndexCount) { var haveV = mesh.geometry.attributes.position ? mesh.geometry.attributes.position.count : 0, haveI = mesh.geometry.index ? mesh.geometry.index.count : 0; if (haveV) { console.warn('crowd: more room for bodies'); mesh.setGeometrySize(haveV + nv * 6, haveI + ni * 6); } }
+        id = gs.map(function (g) { return mesh.addGeometry(g); });
+      },
+      function () {
+        tpl.traverse(function (o) { if (o.name === 'LOD1') col = o.material.map; }); cx.clearRect(0, 0, W, W); if (col.userData.small) { cx.putImageData(new ImageData(new Uint8ClampedArray(col.userData.small.buffer), W, W), 0, 0); col.userData.small = null; } else if (col.isCompressedTexture) { console.warn('crowd: no small picture of ' + name + ' (chars.js, small)'); cx.fillStyle = '#777'; cx.fillRect(0, 0, W, W); } else cx.drawImage(col.image, 0, 0, W, W);
+        var hx = null; tpl.traverse(function (o) { if (o.userData && typeof o.userData.hair === 'string') hx = o.userData.hair; }); var ht = RP.Chars.hatOf && RP.Chars.hatOf(name); if (ht) hx = ht.color; var coat = tpl.userData.coat || [0.5, 0.5, 0.5, 0];
+        var px = cx.getImageData(0, 0, W, W).data, S = { id: id, tris: gs.map(function (g) { return g.index.count / 3; }), layer: made++, sex: sex, coat: coat, hair: RP.col(hx || '#241a14'), hat: !!ht, h: tpl.userData.h / R.h };
+        if (packed) packed.lay(S.layer, { px: new Uint8Array(px.buffer), w: W, h: W }).then(function () { SHAPE[name] = S; }, function (e) { console.warn('crowd', e); });
+        else { atlas.image.data.set(px, S.layer * W * W * 4); if (atlas.addLayerUpdate) atlas.addLayerUpdate(S.layer); atlas.needsUpdate = true; SHAPE[name] = S; }
+      }];
+  }
+  function slowly(g, to, i) { return function (ms) { var t = performance.now(), r; do r = g.next(); while (!r.done && performance.now() - t < ms); if (!r.done) return false; to[i] = r.value; }; }
+  var todo = null;
+  // the next bit of it; `all` (behind the title and the dark picture): one body from end to end
+  function bit(all) {
+    if (!todo) { if (wait > 0) return; wait = all ? 0.12 : 0.05; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']), i; for (i = 0; i < L.length && !todo; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) todo = take(L[i]); }
+    while (todo) { var f = todo.shift(), l = todo; if (!l.length) todo = null; if (f(all ? 1e9 : 2) === false) { l.unshift(f); todo = l; } if (!all) return; }
   }
 
   // ------------------------------------------------------------------ people
@@ -260,8 +275,7 @@
   function hairs(h, S) { if (!h.tint || S.hat) return S.hair; var k = h.body + h.tint; if (HAIRS[k]) return HAIRS[k]; var x = RP.Chars.hairOf(h.body, C.TINTS[h.tint]); return (HAIRS[k] = x ? RP.col(x) : S.hair); }
   C.update = function (dt) {
     if (!mesh) return; var cam = RP.R.camera.position, q = Q[RP.R.qname] || Q.medium, D = info.image.data, i, h, n = 0, fresh = 0, drawn = 0, nb = 0, nt = 0, np = 0, ns = 0;
-    // one new body at a time: it takes a few milliseconds
-    if ((wait -= dt) < 0) { wait = 0.12; var L = RP.Chars.KINDS.guest.concat(['patrol1', 'patrol2', 'patrolf', 'door1', 'door2']); for (i = 0; i < L.length; i++) if (!SHAPE[L[i]] && !coming[L[i]] && RP.Chars.template(L[i])) { take(L[i]); break; } }
+    wait -= dt; if (RP.G.loading || !RP.G.running) bit(true); else if (todo || wait <= 0) RP.sys.bit('people', bit);      // (one new body at a time, a little of it a frame)
     for (i = 0; i < C.list.length; i++) { h = C.list[i]; h.d = Math.hypot(h.pos.x - cam.x, h.pos.y + 1 - cam.y, h.pos.z - cam.z); }
     C.list.sort(function (a, b) { return a.d - b.d; });
     for (i = 0; i < C.list.length; i++) {

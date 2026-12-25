@@ -309,7 +309,7 @@
     });
   };
   // (ground that is a park's, or that somebody asked to be kept clear: no fence of ours there)
-  function spoken(x, z) { var P = RP.Parks; return !!(P && P.at && P.at(x, z)) || !!(P && P.claims && P.claims.some(function (f) { return f(x, z, 0.5); })) || KEEP.some(function (v, i) { return !(i & 1) && Math.abs(v - x) < 3 && Math.abs(KEEP[i + 1] - z) < 3; }); }
+  function kept(x, z) { var P = RP.Parks; return !!(P && P.at && P.at(x, z)) || !!(P && P.claims && P.claims.some(function (f) { return f(x, z, 0.5); })) || KEEP.some(function (v, i) { return !(i & 1) && Math.abs(v - x) < 3 && Math.abs(KEEP[i + 1] - z) < 3; }); }
   // (a lot that reaches over a ramp to a tunnel, js/city/ramps.js: no yard on it)
   function gone(f) { var K = RP.Cuts, n = Math.ceil(f.w / 3), m = Math.ceil(f.d / 3), i, j, c; if (!K) return false; for (i = 0; i <= n; i++) for (j = 0; j <= m; j++) { var u = (i / n - 0.5) * f.w, v = (j / m - 0.5) * f.d; if ((c = K.at(f.wx(u, v), f.wz(u, v))) && c.R) return true; } return false; }
   // (what is left of it beside the ramp: the largest piece with one side cut back)
@@ -321,7 +321,7 @@
   function school(t, p) {
     var f = new Plan(t, [10, t.x0 + 128, t.z0 + 128, 0, 1, 1, 0]), i, j, gap = 0; f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolfence'; if (p[0] !== 7) return null;
     for (i = 1; i < p.length; i += 2) { var q = (i + 2 - 1) % (p.length - 1) + 1, ax = p[i] / 4, az = p[i + 1] / 4, dx = p[q] / 4 - ax, dz = p[q + 1] / 4 - az, l = Math.hypot(dx, dz), n = Math.floor(l / 1.5), run = -1; if (l < 5 || ax < 0.5 && dx === 0) continue; dx /= l; dz /= l;
-      for (j = 0; j <= n + 1; j++) { var u = Math.min(l, j * l / n), wx = t.x0 + ax + dx * u, wz = t.z0 + az + dz * u, ok = j <= n && [1, -1].some(function (s) { return [0.7, 1.6].some(function (o) { var k = kindAt(t, wx + dz * o * s, wz - dx * o * s); return k === 1 || k === 2; }); }) && !spoken(wx, wz) && wx > t.x0 && wz > t.z0 && wx < t.x0 + 256 && wz < t.z0 + 256;
+      for (j = 0; j <= n + 1; j++) { var u = Math.min(l, j * l / n), wx = t.x0 + ax + dx * u, wz = t.z0 + az + dz * u, ok = j <= n && [1, -1].some(function (s) { return [0.7, 1.6].some(function (o) { var k = kindAt(t, wx + dz * o * s, wz - dx * o * s); return k === 1 || k === 2; }); }) && !kept(wx, wz) && wx > t.x0 && wz > t.z0 && wx < t.x0 + 256 && wz < t.z0 + 256;
         if (ok && run < 0) run = u; if (!ok && run >= 0) { var e = Math.min(l, (j - 1) * l / n); if (e - run > 4) { var g = !gap && e - run > 9 ? [[(e - run) * 0.4, (e - run) * 0.4 + 3.2]] : []; if (g.length) { gap = 1; f.way = [t.x0 + ax + dx * (run + g[0][0]), t.z0 + az + dz * (run + g[0][0]), dx, dz, 3.2]; } f.K.push(['fence', [[ax + dx * run - 128, az + dz * run - 128], [ax + dx * e - 128, az + dz * e - 128]], { h: 3.05, tint: '#7b837f', gaps: g }]); } run = -1; } } }
     return f.K.length && gap ? f : null;
   }
@@ -440,14 +440,15 @@
     } else for (i = 0; i < 2; i++) { z = (i - 0.5) * d; x = (f.rnd() - 0.5) * 3; if (f.rnd() < 0.6) { if (ok(x, z, 1.5)) f.put(f.pick(['picnic', 'picnic', 'chess']), x, z, f.pick([0, HP]), 1.6); } else if (ok(x, z, 1)) f.bench(x, z, f.pick([HP, -HP])); if (ok(w - 1, z, 0.9)) f.put('planter', w - 1, z, HP, 0.9); }
   };
 
-  // ------------------------------------------------------------------ a tile: plan it at once
+  // ------------------------------------------------------------------ a tile: plan it, some lots a frame (city.js asks for the rest)
   function spoken(x, z, r, but, open) {   // open: a closed-in court or a big lot. Ordinary houses that Landmarks has built one by one (local) leave those to us, only the great ones keep their grounds
       // somebody else's ground: a mission's set, a landmark, a place with a name
     if (Math.hypot(x - 458, z - 5628) < 120) return true;   // the World Trade Center memorial: the map's data calls its two pools playgrounds. Nothing of ours stands there
     if (Math.hypot(x - 586.6, z - 5562.8) < 80) return true;   // nor on the open plaza round the Oculus: a lawn with a fence round it stood across its door to Church Street
     if (RP.Sets && RP.Sets.has(x, z, r)) return true; var L = RP.Landmarks ? RP.Landmarks.housesBy(x, z, 260 + r) : [], i; for (i = 0; i < L.length; i++) if (Math.hypot(L[i].x - x, L[i].z - z) < (L[i].r || 34) + r * 0.6 && !/Bridge|highLine/.test(L[i].id) && !(open && L[i].local) && !(but && but.test(L[i].id))) return true; return false;
   }
-  function tileIn(t) {
+  function tileIn(t) { return C.steps(plan(t)); }
+  function* plan(t) {
     var A = DATA && (DATA[t.k] || []), t0 = performance.now(); if (!A || U.tiles[t.k]) return; var o = U.tiles[t.k] = { t: t, plans: [], at: 0, cmd: 0, L: Y.lot('open ' + t.k, { x: 0, z: 0, passing: true }) }, i, j, k, f; t.more = {};
     for (k in SCHOOLS) { var sc = SCHOOLS[k]; if (sc[0] < t.x0 || sc[1] < t.z0 || sc[0] >= t.x0 + 256 || sc[1] >= t.z0 + 256 || RP.Parks && RP.Parks.claims && RP.Parks.claims.some(function (q) { return q(sc[0], sc[1], 0); })) continue; f = new Plan(t, [10, sc[0], sc[1], 0, 14, 14, 0]); f.yaw = 0; f.c = 1; f.s = 0; f.kind = 'schoolyard'; f.items = sc[2]; USE.schoolyard(f); o.plans.push(f); }
     if (t.k === '-5_1' || t.k === '-4_1') { f = new Plan(t, [7, -1040, 425, 0, 43, 5, 0]); f.yaw = 0; f.c = 1; f.s = 0; f.w = 86; f.d = 10; f.kind = 'coaches'; USE.coaches(f); o.plans.push(f); }
@@ -456,7 +457,8 @@
       for (var j = 0, ok = 0; j < 9; j++) if (FLAT[kindAt(t, f.wx((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4), f.wz((j % 3 - 1) * f.w * 0.4, ((j / 3 | 0) - 1) * f.d * 0.4))]) ok++; if (ok < 7) { (U.nocourt = U.nocourt || []).push([c[0], Math.round(c[1]), Math.round(c[2]), ok]); return; } f.O = []; USE.ballcourt(f); o.plans.push(f);
     });
     (ASPH[t.k] || []).forEach(function (p) { if (p.length > 8) { var q = school(t, p); if (q) o.plans.push(q); } });
-    for (i = 0; i < A.length; i += 7) {
+    var end = performance.now() + 2; for (i = 0; i < A.length; i += 7) {
+      if (performance.now() > end) { yield 0; end = performance.now() + 2; }
       f = new Plan(t, [A[i], t.x0 + A[i + 1] / 4, t.z0 + A[i + 2] / 4, A[i + 3] / 500, A[i + 4] / 4, A[i + 5] / 4, A[i + 6]]); f.green = GREEN[t.k] ? GREEN[t.k][i / 7] : -1; f.full = FULL[t.k] && FULL[t.k][i / 7]; var over = BUILT[t.k] && BUILT[t.k][i / 7]; if (over === 1) continue; if (over) f.O = over.slice();   // (a house of Landmarks' stands on it)
       if (gone(f) && !(f = beside(f)) || eaten(f)) continue;
       if (Math.abs(f.x + 1042) < 45 && Math.abs(f.z - 440) < 19) continue;   // (the coaches' own lot)
@@ -469,7 +471,7 @@
       if (f.real) f.real.forEach(function (c) { var n = Math.max(1, Math.round(c[4] / c[5] * 2)), i; for (i = 0; i < n; i++) { var u = ((i + 0.5) / n - 0.5) * c[4]; f.O.push(c[1] + sin(c[3]) * u, c[2] + Math.cos(c[3]) * u, c[5] / 2 - 0.4); } });   // (the real courts in it stay clear)
       try { USE[k](f); } catch (e2) { console.error('yard ' + k, e2); continue; } o.plans.push(f);
     }
-    try { stilts(t, o); } catch (e3) { console.error('yard under', e3); }
+    yield 0; try { stilts(t, o); } catch (e3) { console.error('yard under', e3); }
     for (k in t.more) { B = t.props[k]; var M = t.more[k], G = new Float32Array((B ? B.length : 0) + M.length); if (B) G.set(B); G.set(M, B ? B.length : 0); t.props[k] = G; } t.more = null; o.ms = performance.now() - t0; o.bms = o.dms = 0; if (!o.plans.length && !t.wallBuf) delete U.tiles[t.k];
   }
   // where a wall stands in front of (x, z), looking along (dx, dz): its distance and how high it goes
@@ -541,7 +543,7 @@
   }
   U.busy = 0;
   function frame() {
-    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (!U.fast && waits(o, t0, d)) { if (d > 420) n--; continue; } if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
+    var k, o, best = null, bd = 1e9, f = RP.G.focus || RP.R.camera.position, t0 = performance.now(), n = 0; for (k in U.tiles) { o = U.tiles[k]; if (o.done || o.t.told === false) continue; n++; var d = Math.hypot(o.t.x0 + 128 - f.x, o.t.z0 + 128 - f.z); if (!U.fast && waits(o, t0, d)) { if (d > 420) n--; continue; } if (d < bd) { bd = d; best = o; } } U.busy = n; if (!best) return;
     var ok = build(best, t0 + (U.fast ? 60 : 2)); best.bms += performance.now() - t0; if (!ok) return; if (performance.now() - t0 > 1 && !U.fast) return; best.done = true; var t1 = performance.now(); best.L.done(); best.dms = performance.now() - t1; if (best.t.near) best.L.near(true);
   }
   function drop(t) { var o = U.tiles[t.k]; if (!o) return; if (o.done) o.L.drop(); delete U.tiles[t.k]; }
@@ -552,6 +554,6 @@
     order: 5,   // (its list has to be there before the first tile is)
     load: function () { var g = fetch('assets/yards/green.json').then(function (r) { return r.json(); }).then(function (d) { GREEN = d; }).catch(function () { }); var h = fetch('assets/yards/courts.json').then(function (r) { return r.json(); }).then(function (d) { REAL = U.real = d; parks(); }).catch(function () { }), m = Promise.all(['paved', 'schools', 'full', 'built'].map(function (n) { return fetch('assets/yards/' + n + '.json').then(function (r) { return r.json(); }).catch(function () { return {}; }); })).then(function (d) { ASPH = d[0]; SCHOOLS = d[1]; FULL = d[2]; BUILT = d[3]; }); return fetch('assets/yards/lots.json?v=3').then(function (r) { return r.json(); }).then(function (d) { return g.then(function () { return h; }).then(function () { return m; }).then(function () { return d; }); }).then(function (d) { DATA = d; KEEP = U.keep = d.keep || []; delete d.keep; }); },
     start: function () { for (var k in U.tiles) if (U.tiles[k].done) U.tiles[k].L.reset(); },
-    frame: frame
+    frame: function () { RP.sys.bit('yards', frame, 2); }
   });
 })();

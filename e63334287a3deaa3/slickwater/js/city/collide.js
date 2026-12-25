@@ -8,7 +8,7 @@
  */
 (function () {
   'use strict';
-  var C = RP.City, W = RP.W, K = RP.Collide = { n: 0 }, NEAR = 230, FAR = 330, jobs = [], free = [];
+  var C = RP.City, W = RP.W, K = RP.Collide = { n: 0 }, NEAR = 230, FAR = 330, jobs = [], free = [], gone = [];
 
   function base(x, z) { return C.floor(x, z); }
   function roof(x, z) { var h = C.height(x, z); return h > 0.3 ? h : -99; }   // (0 is no roof at all: over the river it was a floor to walk on)
@@ -33,16 +33,20 @@
     }
     return true;
   }
-  function add(t) { t.near = 0; t.boxes = []; jobs.push({ t: t, i: 0, b: t.boxes }); }
+  function add(t) { t.near = t.here = 0; t.boxes = []; jobs.push({ t: t, i: 0, b: t.boxes }); }
   function del(t) {
     if (!t.boxes) return; for (var i = 0; i < jobs.length; i++) if (jobs[i].t === t) { jobs.splice(i, 1); break; }
     if (t.near) C.tell('far', t);
-    for (i = 0; i < t.boxes.length; i++) { W.drop(t.boxes[i]); if (free.length < 6000) free.push(t.boxes[i]); } K.n -= t.near ? t.boxes.length : 0; t.boxes = null; t.near = 0;
+    for (i = 0; i < t.boxes.length; i++) gone.push(t.boxes[i]); K.n -= t.near ? t.boxes.length : 0; t.boxes = null; t.near = t.here = 0;
   }
+  // the walls of tiles left behind go a few at a time too
+  function clear(ms) { for (var end = performance.now() + ms, b; gone.length; ) { W.drop(b = gone.pop()); if (free.length < 6000) free.push(b); if (!(gone.length & 31) && performance.now() > end) return; } }
   function work(ms) {
     var end = performance.now() + ms;
     while (jobs.length && performance.now() < end) {
-      var j = jobs[0]; if (!walls(j.t, j, end)) return; jobs.shift(); K.n += j.b.length; j.t.near = 1; C.tell('near', j.t); if (W.nav && Math.abs(j.t.x0 + 128 - W.nav.x0 - 84) < 214 && Math.abs(j.t.z0 + 128 - W.nav.z0 - 84) < 214) W.navStale = true;
+      var j = jobs[0]; if (!j.tell) { if (!walls(j.t, j, end)) return; K.n += j.b.length; j.t.near = 1; j.tell = C.teller('near', j.t); continue; }
+      // (then what stands in it, one list after the other: street furniture, shop fronts, yards. t.here: all of it is in)
+      if (!j.tell()) continue; jobs.shift(); j.t.here = 1; if (W.nav && Math.abs(j.t.x0 + 128 - W.nav.x0 - 84) < 214 && Math.abs(j.t.z0 + 128 - W.nav.z0 - 84) < 214) W.navStale = true;
     }
   }
 
@@ -79,15 +83,16 @@
   }
 
   K.init = function () {
-    W.reset({ x0: -2300, z0: -5376, x1: 4864, z1: 7168 }); W.base = base; W.roofAt = roof; W.fine = fine; W.surfaceMat = mat; W.water = C.SEA; jobs = []; free = [];
+    W.reset({ x0: -2300, z0: -5376, x1: 4864, z1: 7168 }); W.base = base; W.roofAt = roof; W.fine = fine; W.surfaceMat = mat; W.water = C.SEA; jobs = []; free = []; gone = [];
     (RP.Facade.STYLES || []).forEach(function (s, i) { if (s.metal > 0.5 || s.type === 5) GLASS[i] = 1; });
     decks(); C.on('drop', del);
   };
-  K.ready = function (x, z) { for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var X = x + i * 60, Z = z + j * 60, t = C.at(X, Z); if (C.listed(X, Z) && !(t && t.near)) return false; } return true; };
+  K.ready = function (x, z) { for (var i = -1; i <= 1; i++) for (var j = -1; j <= 1; j++) { var X = x + i * 60, Z = z + j * 60, t = C.at(X, Z); if (C.listed(X, Z) && !(t && t.here)) return false; } return true; };
+  function build(ms) { if (gone.length) clear(ms || 0.7); if (jobs.length > 1) jobs.sort(function (a, b) { return (b.i > 0) - (a.i > 0) || a.t.d - b.t.d; }); if (jobs.length) work(ms || 1.5); }
   K.frame = function (ms) {
     for (var k in C.tiles) { var t = C.tiles[k]; if (!t.boxes) { if (t.d < NEAR && t.told !== false) add(t); } else if (t.d > FAR) del(t); }
-    if (jobs.length) { if (jobs.length > 1) jobs.sort(function (a, b) { return (b.i > 0) - (a.i > 0) || a.t.d - b.t.d; }); work(ms || 1.5); }
+    if (ms) build(ms); else if (gone.length || jobs.length) RP.sys.bit('walls', build);
     var f = RP.G.focus; if (f && C.at(f.x, f.z) && Math.abs(f.vx || 0) + Math.abs(f.vz || 0) < 16) W.navFocus(f.x, f.z, f.y || 0);
   };
-  RP.sys.add('collide', { order: 11, init: K.init, frame: function () { K.frame(RP.G.loading ? 40 : 1.5); } });
+  RP.sys.add('collide', { order: 11, init: K.init, frame: function () { K.frame(RP.G.loading ? 40 : 0); } });
 })();

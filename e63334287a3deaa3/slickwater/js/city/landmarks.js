@@ -464,7 +464,7 @@
   function number(o, k) { if (o.detail && o.i === MAXN - 1) { if (free.length) o.i = k.i = free.pop(); else if (!L.full) { L.full = true; console.error('landmarks: no numbers left, ' + o.id); } } }
   function shell(k, o, j) {
     var n = k.X.length; o.i = k.i = MAXN - 1; k.take = function () { number(o, k); }; k.lm = o; k.own = scope(o.file); k.solids = o.boxes = []; k.flood = null; k.at(); k.far(false); k.seed = 7 + j * 13; k.ones = []; k.inOne = 0;
-    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = k.take = null; o.tris = (k.X.length - n) / 3; o.on = true;
+    try { o.shell(k); } catch (e) { console.error('landmark ' + o.id, e); } order(k, o, n); k.ones = k.take = null; o.tris = (k.X.length - n) / 3; o.on = true; if (!(o.hot >= 0)) { o.hot = 2; ring[2].push(o); }
   }
   // what is solid, by squares of 128 m
   function cells(list) {
@@ -541,28 +541,32 @@
     for (i = Math.floor((x - r) / 128); i <= Math.floor((x + r) / 128); i++) for (j = Math.floor((z - r) / 128); j <= Math.floor((z + r) / 128); j++) if (q = grid[i + '_' + j]) for (k = 0; k < q.length; k++) if (Math.hypot(q[k].x - x, q[k].z - z) < r) A.push(q[k]);
     return A;
   };
-  var turn = 0, hot = [], seen = -1;
+  var turn = 0, seen = -1;
+  // how near a house that stands is (o.hot): 2 next to you, 1 near enough to matter, 0 all others. Each kind has its list, so nobody goes through the thousands that aren't there
+  var ring = [[], [], []]; function rate(o) { var c = !o.on ? -1 : o.d < 200 ? 2 : o.d < Math.max(560, o.near + 170) ? 1 : 0, l = ring[o.hot], i; if (c === o.hot) return; if (l && (i = l.indexOf(o)) >= 0) { l[i] = l[l.length - 1]; l.pop(); } o.hot = c; if (c >= 0) ring[c].push(o); }
+  function build() { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); }
   L.frame = function () {
     var f = RP.G.focus; if (!f) return; uFar.value = R.camera.far; var i, o, d, best = null, sq = null, sd = 1e9; var twice = L.twice = R.qname === 'low' ? 90 : 230;   // (metres within which a landmark is drawn twice, light.js: on Low the few pixels it saves farther off don't pay for its triangles)
     function look(o) {
-      var d = o.d = Math.hypot(o.x - f.x, o.z - f.z, Math.max(0, (f.y || 0) - (o.high || 60))), e, lv, cl;
+      var dx = o.x - f.x, dy = Math.max(0, (f.y || 0) - (o.high || 60)), dz = o.z - f.z, d = o.d = Math.sqrt(dx * dx + dy * dy + dz * dz), e, lv, cl;
       if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < STEP.length && e * dot > STEP[lv]) lv++; while (lv && e * dot < STEP[lv - 1] * 0.8) lv--; cl = e < (o.close ? twice + 50 : twice); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
       e = close(o); if (o.mesh && d > e + 70) { away(o); near(o.i, false); }
       if (d < e && !o.mesh && o.detail && (!best || d < best.d)) best = o;
     }
-    for (i = 0; i < L.shells.length; i++) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
+    turn = turn + 1 & 15; var c = R.camera, dot = 1.3 * 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(300, R.renderer.domElement.height), e, far = Math.hypot(f.x - at.x, f.z - at.z) > 60; at.x = f.x; at.z = f.z;   // (dot: how big a piece must be at one metre to be more than a dot of the screen)
+    var skip = far || L.now ? 1 : 8, from = skip > 1 ? turn & 7 : 0;   // (what can wait goes one in eight a frame, all of it after a jump)
+    for (i = from; i < L.shells.length; i += skip) { o = L.shells[i]; if (o.userData.seen < 1e8) { d = o.geometry.boundingSphere; o.visible = Math.hypot(d.center.x - f.x, d.center.z - f.z) - d.radius < o.userData.seen; } }
     // solid things: in within 170 m, out beyond 260
-    if (RP.W && RP.W.boxes) for (i = 0; i < L.cells.length; i++) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
-    for (i in L.squares) { o = L.squares[i]; if (o.state === 1) { d = Math.hypot(o.x - f.x, o.z - f.z); if (d < sd) { sd = d; sq = o; } } }
-    var c = R.camera, dot = 1.3 * 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(300, R.renderer.domElement.height), e, far = Math.hypot(f.x - at.x, f.z - at.z) > 60; at.x = f.x; at.z = f.z;   // (dot: how big a piece must be at one metre to be more than a dot of the screen)
-    // thousands of houses: those near enough to matter are looked at every frame, all the others one frame in sixteen (all at once after a jump)
-    turn = turn + 1 & 15; var all = far || L.now || L.list.length !== seen; if (all) { hot = []; seen = L.list.length; for (i = 0; i < seen; i++) L.list[i].hot = false; }
-    for (i = all ? 0 : turn; i < seen; i += all ? 1 : 16) { o = L.list[i]; if (!o.on) continue; if (!o.hot) look(o); if (o.hot !== (e = o.d < Math.max(560, o.near + 170))) { o.hot = e; if (e) hot.push(o); else hot.splice(hot.indexOf(o), 1); } }
-    if (!all) for (i = 0; i < hot.length; i++) if (hot[i].on) look(hot[i]);
+    if (RP.W && RP.W.boxes) for (i = from; i < L.cells.length; i += skip) { o = L.cells[i]; d = Math.hypot(Math.max(0, Math.abs(o.x - f.x) - 64), Math.max(0, Math.abs(o.z - f.z) - 64)); if (d < 170 && !o.in) o.in = o.b.map(function (b) { return RP.W.addBox(Object.assign({}, b)); }); else if (d > 260 && o.in) { RP.W.drop(o.in); o.in = null; } }
+    if (!job || L.now) for (i in L.squares) { o = L.squares[i]; if (o.state === 1) { d = Math.hypot(o.x - f.x, o.z - f.z); if (d < sd) { sd = d; sq = o; } } }
+    // thousands of houses: those next to you are looked at every frame, those near enough to matter one frame in four, all the others one in sixteen (all at once after a jump)
+    var all = far || L.now || L.list.length !== seen; if (all) { ring = [[], [], []]; seen = L.list.length; for (i = 0; i < seen; i++) { o = L.list[i]; o.hot = -1; if (o.on) { look(o); rate(o); } } }
+    // (from the end: one that leaves a list has its place taken by one looked at already)
+    if (!all) for (var c2 = 2; c2 >= 0; c2--) for (var each = [16, 4, 1][c2], l = ring[c2], i = l.length - 1 - (turn & each - 1); i >= 0; i -= each) if (o = l[i]) { if (o.on) look(o); rate(o); }
     for (i = 0, e = far || L.now ? 99 : 2; i < thins.length && e; i++) if (thins[i].dirty) { compose(thins[i]); e--; }
     if (!job && sq && (!best || sd < 400)) job = { q: sq, k: new Kit(null, 0), n: 0 };   // (what you stand before comes before whole squares far away)
     if (!job && best) { job = { o: best, k: new Kit(best, best.i), n: 0, F: [].concat(best.detail) }; job.k.seed = 7 + best.j * 13; }
-    if (job) { var t0 = performance.now(); do work(); while (job && (L.now || performance.now() - t0 < 1.5)); if (!job && L.now && ++now < 40) L.frame(); else now = 0; } else now = 0;   // (L.now: all of them at once, for pictures and behind the dark picture)
+    if (job) { RP.sys.bit('houses', build, 1); if (!job && L.now && ++now < 40) L.frame(); else now = 0; } else now = 0;   // (L.now: all of them at once, for pictures and behind the dark picture)
   };
   // builds one by itself and throws it away: { shell, detail: triangles, top: metres, box: [x0, z0, x1, z1] of the shell, ms: the slowest piece, error }; tests/landmarks-each.js asks it of all
   L.weigh = function (o) {

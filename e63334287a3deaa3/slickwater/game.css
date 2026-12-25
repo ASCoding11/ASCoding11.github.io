@@ -159,7 +159,7 @@ kbd{font:600 15px/1.2 var(--f);background:rgba(238,240,236,.13);border-radius:3p
 #here{width:max-content;max-width:min(420px,40vw)} #here b{display:block;font:600 24px/1.1 var(--f-head)} #here span{font-size:16px;font-weight:500;color:rgba(238,240,236,.9)} #way.on~#here{order:-1}
 #stealthTag{font:600 16px/1 var(--f)}
 /* weapon and rounds, speed */
-#br{position:absolute;right:var(--r);bottom:var(--b);text-align:right;display:flex;flex-direction:column;align-items:flex-end} body.driving #br{bottom:calc(var(--b) + 138px)} body.driving #feed{bottom:calc(var(--b) + 278px)} body.driving:not(.touch) #hint{bottom:calc(296px*var(--ui,1))}   /* (over the speed: beside it, it lay on what people say) */
+#br{position:absolute;right:var(--r);bottom:var(--b);text-align:right;display:flex;flex-direction:column;align-items:flex-end} body.driving #br{bottom:calc(var(--b) + 138px)} body.driving #feed{bottom:calc(var(--b) + 278px)} body.driving:not(.touch) #hint{bottom:calc(296px*var(--ui,1))}   /* (over the speed: beside it, it lay on what people say) */ body.driving:not(.touch):has(#hint.on) #feed{bottom:calc(364px*var(--ui,1))}   /* (the car's name goes up over a hint) */
 #wName{font:600 16px/1 var(--f);opacity:0;transition:opacity .4s;margin-bottom:6px} #wName.on{opacity:1} #wIcon{width:184px;height:69px;filter:drop-shadow(0 1px 2px rgba(8,11,15,.85))} .wrow{display:flex;align-items:flex-end;gap:20px;margin-top:4px}
 #wThrow{display:flex;align-items:center;font:600 22px/1 var(--f-head)} #wThrow img{width:60px;height:23px;margin-right:-8px;filter:drop-shadow(0 1px 2px rgba(8,11,15,.8))} #wThrow.none{opacity:0}
 #wAmmo{white-space:nowrap;font:500 24px/1 var(--f-head);color:rgba(238,240,236,.86);font-variant-numeric:tabular-nums} #wAmmo b{font-size:50px;line-height:.86;font-weight:600;color:var(--chalk);margin-right:9px} #wAmmo.low b{color:var(--lamp)} #wAmmo.out b{color:var(--red)} #wAmmo.none{visibility:hidden}
@@ -456,7 +456,7 @@ body.touch #touch :is(#tAim,#tFire,#tUse){transition:opacity .35s} body.touch.cr
 #mapList .pl.own i{background:#18222c;color:#ffd9ae;box-shadow:inset 0 0 0 1.5px rgba(255,217,174,.45)}
 @media (max-width:760px),(max-height:480px){ #mapTop>#mapShow{position:absolute;left:0;right:0;top:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:8px var(--r) 8px var(--l)} #mapShow button{flex:none;min-height:44px;background:rgba(15,22,29,.92)} #map.finding #mapShow{display:none} }
 /* an upright phone: while a new goal has its explanation out, the street under it waits */
-#here{transition:opacity .3s} @media (max-width:560px) and (orientation:portrait){ body.touch #hud:has(#objective.new) #here{opacity:0} }
+#here{transition:opacity .3s .5s} #hud:has(:is(#card,#place,#choice,#hint).on) #here{transition-delay:0s} @media (max-width:560px) and (orientation:portrait){ body.touch #hud:has(#objective.new) #here{opacity:0} }   /* (it comes back once the mission's title or the big street name has faded: both stand in the same corner) */
 /* the map's card grows upward when the way there comes into it: its button stands at the foot, so it stays under the finger that pressed it */
 @media (min-height:481px){ #mapPick #mapWay{grid-row:8;grid-column:1/-1;width:100%;margin-top:12px} #mapPick{padding-right:20px;padding-bottom:20px} #mpPic{width:calc(100% + 40px)} }
 @media (max-width:760px) and (min-height:481px){ #mapPick{padding:14px 16px 16px} #mpPic{width:calc(100% + 32px);margin:-14px -16px 8px} }
