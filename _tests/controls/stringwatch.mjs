@@ -4,7 +4,7 @@ const home = () => {
   if (S.cams) document.querySelector('#bCams').click(); if (S.doorL) document.querySelector('#bDL').click(); if (S.vent) document.querySelector('#bV').click();
 };
 export default {
-  ready: () => window.__sw && !document.querySelector('#title').hidden,
+  ready: () => window.__sw && __sw.ready && !document.querySelector('#title').hidden,
   begin: async t => { await t.eval(() => document.querySelector('#bStart').click()); await t.run(100); await t.eval(() => document.querySelector('#bClockIn').click()); await t.run(200); await t.eval(() => { if ('__lit' in window) return; window.__lit = 0; (function f() { if (__sw.S.lightR) __lit += 0.05; requestAnimationFrame(f); })(); }); await t.eval(home); await t.run(100); },
   home, edge: true,
   playing: () => __sw.S.mode === 'play',

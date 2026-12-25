@@ -5,7 +5,7 @@ const lost = () => __sw.S.mode === 'lost' && !document.querySelector('#res').hid
 const atDoor = (t, id, wait = 1) => t.eval(([id, wait]) => { const h = __sw.TH[id]; h.i = h.route.length - 1; h.wait = wait; h.bell = 1; __sw.place(id); }, [id, wait]);
 
 export default {
-  ready: () => window.__sw && !document.querySelector('#title').hidden,
+  ready: () => window.__sw && __sw.ready && !document.querySelector('#title').hidden,
   start: async t => { await t.press('#bStart'); await t.press('#bClockIn'); },
   playing: () => __sw.S.mode === 'play' && document.querySelector('#pause').hidden,
   now: () => [__sw.S.t.toFixed(1), __sw.S.power.toFixed(2), __sw.S.doorL, __sw.S.cams],
@@ -41,7 +41,7 @@ export default {
     'the pause stops the night': async t => { await begin(t); await t.key('Escape'); await t.needs(() => !document.querySelector('#pause').hidden, 500, 'no pause menu'); const a = await t.eval(() => [__sw.S.t, __sw.S.power]); await t.run(5000); t.same(await t.eval(() => [__sw.S.t, __sw.S.power]), a, 'the clock and the battery after five seconds of pause'); await t.press('#bResume'); await t.run(2000); t.check(await t.eval(a => __sw.S.t > a + 1.8, a[0]), 'the night did not go on after the pause'); },
   },
   breaks: [
-    { name: 'one more game loop at every return', find: 'cancelAnimationFrame(raf); raf =', put: 'raf =' },
+    { name: 'one more game loop at every return', find: 'cancelAnimationFrame(raf); clearTimeout(soon);', put: '' },
     { name: 'the next night stays shut', find: "store.set('stringwatch-night', String(unlocked));", put: '', test: 'six o’clock ends the night and opens the next one' },
     { name: 'shutters stop nobody', find: 'if (th.side < 0 ? S.doorL : S.doorR) retreat(th, th.side); else {', put: '{', test: 'a shut shutter sends them back, an open one ends the night' },
     { name: 'nobody ever comes in', find: 'S.outCause = 0; caught(k);', put: 'retreat(th, th.side);', test: 'a shut shutter sends them back, an open one ends the night' },

@@ -1,0 +1,21 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch: the night starts much sooner",
+  "tags": [
+    "Stringwatch"
+  ],
+  "items": [
+    "On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.",
+    "Tap Clock in early and the night starts by itself as soon as the booth is ready.",
+    "A camera that is still being wired up shows NO SIGNAL for a moment.",
+    "Pausing rests your phone instead of drawing the theatre behind the card."
+  ],
+  "es": {
+    "Stringwatch: the night starts much sooner": "Stringwatch: la noche empieza mucho antes",
+    "Stringwatch": "Stringwatch",
+    "On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.": "En un móvil lento, la noche empieza en unos dos tercios del tiempo de antes, sin quedarse congelada al cargar.",
+    "Tap Clock in early and the night starts by itself as soon as the booth is ready.": "Toca Fichar antes de tiempo y la noche empieza sola en cuanto la cabina esté lista.",
+    "A camera that is still being wired up shows NO SIGNAL for a moment.": "Una cámara que aún se está conectando muestra SIN SEÑAL un momento.",
+    "Pausing rests your phone instead of drawing the theatre behind the card.": "Al poner pausa, tu móvil descansa en vez de seguir dibujando el teatro detrás del menú."
+  }
+}
