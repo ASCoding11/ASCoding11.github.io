@@ -202,8 +202,8 @@ left between rounds or in the middle of one.
 nothing, and shows carry, total, height, spin and how far offline each ball went; N or the arrow button moves to
 another spot.
 
-**Controller:** `padRead` reads a standard gamepad once a frame (A swing, left stick aim, LT fine aim, LB/RB club,
-right stick spin, X caddie, Y target view, B drop, RT faster, View card, Menu pause) and moves the focus in menus.
+**Controller:** [controls.js](../site/controls.md) (`PAD`), asked once a frame in `padRead` (A swing, left stick aim, LT fine aim, LB/RB club,
+right stick spin, X caddie, Y target view, B drop, RT faster, View card, Menu pause); the menus are the shared script's.
 
 **Storage (localStorage only):** `fairwild:settings` (units, graphics, sound, difficulty, last course and length,
 camera, and `caddie`, `read`, `gimme`, `drops`, `speed`, `fly`, `fmt`, `opp`, `rounds`, `field`, all optional),

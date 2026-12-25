@@ -1,5 +1,8 @@
 # Turbo Trail
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/turbo-trail/` · [All notes](../../README.md)
 
 Turbo Trail (Back Room), a speedrun obby: 25 short levels (about 6 to 12 seconds each at gold pace) in five worlds
@@ -100,3 +103,6 @@ outfits (each dressed ghost has its own see-through material, as the plain ones 
 vertex-coloured meshes on the runner's own pivots (one draw call fewer than the plain runner), keeping the runner's
 own glow, so the hit box, speed and jump are unchanged. Everyone else's page only adds `captains.js`, as every
 hidden wardrobe does.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.

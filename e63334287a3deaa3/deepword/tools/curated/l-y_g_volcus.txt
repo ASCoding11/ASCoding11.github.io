@@ -28,9 +28,13 @@ Glacier Peak
 Long Valley Caldera
 Mount Jefferson
 Newberry
+Mammoth Mountain
+Kohala
+Mount Katmai
+Craters of the Moon
+Novarupta
 
 [gem]
-Novarupta
 Capulin
 Valles Caldera
 Augustine
@@ -100,7 +104,7 @@ Black Point
 Paoha Island
 Negit Island
 Inyo Craters
-Coso Volcanic Field
+Coso Volcanic Field|coso
 Big Pine Volcanic Field
 Lavic Lake Volcano
 Cima Volcanic Field
@@ -134,7 +138,7 @@ Bill Williams Mountain
 Elden Mountain|mount elden
 Red Mountain
 Strawberry Crater
-Uinkaret Volcanic Field
+Uinkaret Volcanic Field|uinkaret
 Vulcan's Throne|vulcans throne
 Mount Trumbull
 San Carlos Volcanic Field
@@ -179,14 +183,13 @@ Lanai
 West Molokai
 Penguin Bank
 Nihoa
-Mokuaweoweo Caldera
 Waialeale|mount waialeale
 Puu Kukui
 Tutuila
 Vailulu'u Seamount|vailuluu
 Anatahan
 Pagan
-Agrihan
+Agrihan|agrigan island|agrigan
 Asuncion
 Maug
 Farallon de Pajaros|uracas
@@ -220,7 +223,6 @@ Mount Kejulik
 Axial Seamount
 Pilot Knob
 Uvalde Volcanic Field
-Mount Saint Augustine
 Mount Veniaminof
 Mount Aniakchak|aniakchak caldera
 Wrangell Volcanic Field
@@ -282,3 +284,47 @@ Trimble Knob
 Mount Rainier|tahoma
 Mount Adams|pahto
 Mount St. Helens|loowit
+Augustine|augustine volcano|mount saint augustine|mount augustine|mt augustine
+Makushin|makushin volcano
+Great Sitkin|great sitkin volcano
+Loihi|kamaehuakanaloa seamount
+Newberry|newberry volcano
+East Molokai|east molokai volcano
+Koolau|koolau range
+Yellowstone|yellowstone plateau volcanic field|yellow stone
+Mokuaweoweo|mokuaweoweo caldera
+Mauna Loa|mona loa|manua loa|mauna lao|mount mauna loa
+Mauna Kea|mona kea|manua kea
+Mount St. Helens|mt helens|mount helens|helens|mount saint helen|mt st helen
+Medicine Lake Volcano|medicine lake
+Clear Lake Volcanic Field|clear lake
+Kilauea|kilawea|kilauea volcano|kiluea|kilaueah
+Mount Rainier|ranier|mount ranier|mt ranier|mount ranear
+Loihi|loihi seamount
+Augustine|mt st augustine
+Little Sitkin
+Double Glacier|double glacier volcano
+Kagamil|kagamil island
+Pogromni
+Mount Recheschnoi|recheschnoi
+McDermitt Caldera|mcdermitt
+Jornada del Muerto Volcano
+Capulin|capulin volcano|capulin volcano national monument
+Newberry|newberry caldera|newberry crater
+Ahyi|ahyi seamount
+West Maui|west maui volcano
+Waianae|waianae range
+Cold Bay Volcano|frosty peak volcano
+
+[drop]
+augustine volcano
+makushin volcano
+great sitkin volcano
+kamaehuakanaloa seamount
+newberry volcano
+east molokai volcano
+koolau range
+yellowstone plateau volcanic field
+agrigan island
+niland geyser
+volcan evermakk

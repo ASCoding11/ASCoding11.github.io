@@ -59,6 +59,8 @@
     'Player 1': 'Jugador 1', 'Player 2': 'Jugador 2', 'Both': 'Ambos', 'Controller': 'Mando',
     'Move (double-tap: dash)': 'Moverse (dos toques: sprint)', 'Shoot (hold, let go at the top) · jump to block': 'Tirar (mantén y suelta arriba) · saltar para tapar',
     'Shoot · jump to block': 'Tirar · saltar para tapar', 'Steal · pump fake': 'Robar · finta', 'Dash · Heat move': 'Sprint · jugada de Fuego',
+    'Shoot, jump': 'Tirar, saltar', 'Steal, pump fake': 'Robar, finta', 'Pick a card, then Play.': 'Elige una carta y luego Jugar.',
+    'Each of you: left stick to pick, {a} when ready, {b} to go back': 'Cada uno: palanca izquierda para elegir, {a} cuando esté listo, {b} para volver',
     'Pause · sound': 'Pausa · sonido', 'Stick or d-pad, A shoot, X steal, B or RB dash, Y Heat': 'Palanca o cruceta, A tirar, X robar, B o RB sprint, Y Fuego',
     "Against a bot or in practice, either player's keys work.": 'Contra un bot o en práctica, sirven las teclas de cualquiera de los dos jugadores.',
     'move (double-tap to dash).': 'moverse (dos toques: sprint).', ': hold and let go at the top.': ': mantén y suelta arriba de todo.',

@@ -107,7 +107,7 @@ const FIREBASE_CONFIG = {
 }
 *{box-sizing:border-box}
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:0 56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:0 56px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 ::selection{background:rgba(245,128,37,.32)}
 [hidden]{display:none!important}
 .wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
@@ -526,6 +526,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   .toast{animation:toastOut .3s ease-in 3.6s forwards}
   button,button:active:not(:disabled){transition:none;transform:none}
 }
+@media (pointer:coarse){#joinCode,#joinName,#durSel,#qty{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1712937102765568"
      crossorigin="anonymous"></script>
@@ -869,7 +870,7 @@ body.notax .taxbit,body:not(.notax) .notaxbit,body.noshort .shortbit,body:not(.n
   const num = v => typeof v === "number" && isFinite(v) ? v : 0;
   const nums = o => Object.fromEntries(Object.entries(o || {}).filter(([, v]) => num(v)));
   function readPlayer(d){
-    const v = d.data(), p = {...v, id: d.id, name: String(v.name || "Player").slice(0, 28), cash: num(v.cash), pos: nums(v.pos), lossBank: num(v.lossBank), taxPaid: num(v.taxPaid), trades: num(v.trades), joinedAt: num(v.joinedAt)};
+    const v = d.data(), p = {...v, id: d.id, name: (typeof v.name === "string" && v.name || "Player").slice(0, 28), cash: num(v.cash), pos: nums(v.pos), lossBank: num(v.lossBank), taxPaid: num(v.taxPaid), trades: num(v.trades), joinedAt: num(v.joinedAt)};
     if (v.lots) p.lots = Object.fromEntries(Object.entries(v.lots).filter(([, l]) => Array.isArray(l)).map(([t, l]) => [t, l.filter(x => x && num(x.q)).map(x => ({q: x.q, px: num(x.px), r: num(x.r)}))]));
     return p;
   }

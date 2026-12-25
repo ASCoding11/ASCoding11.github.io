@@ -85,7 +85,7 @@ with the ball J passes, L plays a through ball, I a lob or cross, hold K or Spac
 own goal), E changes the next pass or shot to driven or curled, Q to a one-two or a chip, F is a skill move (ahead a
 step-over, sideways a ball roll, back a drag-back); pressed before the ball arrives, J and K play it first time.
 Without it J tackles and, held, closes down, K slides, Q switches, hold E to call a second man, hold F to jockey. 1,
-2 and 3 set the approach. A controller (`readPad()`, standard layout) has A pass, B shoot, X lob, Y through ball, LB
+2 and 3 set the approach. A controller ([controls.js](../site/controls.md): `PAD`, asked in `readPad()`) has A pass, B shoot, X lob, Y through ball, LB
 and RB as Q and E, LT jockey, RT sprint, the right stick for skill moves, and works the menus; prompts name its
 buttons once one is touched. Control follows your passes to the receiver, moves to whoever wins the ball for your
 team, and jumps to the teammate nearest the ball when play runs 18 m away (`autoSwitch()`). Your standing tackle

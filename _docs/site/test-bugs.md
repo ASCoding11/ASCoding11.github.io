@@ -10,6 +10,5 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
 | Melon Merge | The best score can go down: leave the app at 500, come back, start over, lose with 20, and the best is 20. | `melon-merge/index.html`, `newGame` and the two listeners that save `G.sim.score` without setting `G.best` |
 | Stat Duel | A miss in Unlimited, then Daily run within 1.3 seconds: the daily run is over with 0 right and the streak is gone. | `stat-duel/index.html`, the timeout in `call` |
 | The eight football puzzles | A daily puzzle begun before midnight and finished after it counts for the new day, whose own puzzle then doesn't count. | `football-data/kit.js`, `finish`, and `dayKeyS` in each game |
-| Shell Crackers, Sky Duel, Bed Battles | The match clock runs on while a match against bots is paused, so it can be over, or every bed broken, when you come back. | `matchEnds` in `shell-crackers/index.html`, `netNow` in `sky-duel/index.html`, `nowMs` in `bunkfall/index.html` |
-| Sudoku | Tapping a cell right on a note of the lit-up number doesn't pick it. | `ninefold/index.html`, the listener for taps outside the board |
 | Hail Mary (archived) | On a phone there is no way to pause or leave a match. | `hail-mary/index.html`, `pauseGame` |
+| Trivium | No pause when you play alone: the seconds for a question run on. It waits after every answer, so a break costs one question at most. | `trivium/index.html` |

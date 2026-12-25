@@ -35,6 +35,56 @@ Cargo shorts
 Mom jeans
 Chinos
 --- 30
+Bermuda shorts
+Bootcut jeans
+Straight jeans
+Low-rise jeans
+High-waisted jeans
+Boyfriend jeans
+Blue jeans
+Black jeans
+Carpenter pants
+Work pants
+Ski pants
+Running shorts
+Gym shorts
+Athletic shorts
+Board shorts
+Tights
+Long johns
+Plaid pants
+Suit pants
+Linen pants
+Camo pants
+Hammer pants
+Booty shorts
+Daisy Dukes
+Short shorts
+Boxer shorts
+Scrubs
+Stretch pants
+Baggy pants
+dungarees
+Levi's
+Hot pants
+Tuxedo pants
+pants
+Camo shorts
+Riding pants
+Football pants
+Baseball pants
+Sweat shorts
+Lounge pants
+Khaki shorts
+Compression shorts
+Spandex pants
+Cropped pants
+Athletic pants
+Golf shorts
+Soccer shorts
+Tennis shorts
+Boxing shorts
+Skinny pants
 
 [lure]
 Skort
@@ -62,7 +112,7 @@ Medium wash jeans
 Gray jeans|grey jeans
 Colored jeans
 Embroidered jeans
-Patched jeans
+Patched jeans|patchwork jeans
 Painted jeans
 Bleached jeans
 Cuffed jeans
@@ -76,7 +126,7 @@ Cargo jeans
 Tapered jeans
 Loose fit jeans
 Athletic fit jeans
-Regular fit jeans
+Regular fit jeans|regular fit|regular jeans
 Curvy jeans
 Girlfriend jeans
 Kick flare jeans
@@ -99,7 +149,7 @@ PVC pants
 Glitter pants
 Metallic pants
 Holographic leggings
-Levi's|levis
+Levi's|levis|levis jeans|levi jeans|levi strauss
 Levi's 501|501s
 Levi's 505
 Wrangler jeans|wranglers
@@ -108,10 +158,10 @@ Dickies
 Carhartt pants
 Dockers
 Gap jeans
-True Religion jeans
+True Religion jeans|true religion|true religions
 7 For All Mankind jeans
 Diesel jeans
-Calvin Klein jeans
+Calvin Klein jeans|calvin klein|calvins
 Guess jeans
 Abercrombie jeans
 Hollister jeans
@@ -136,14 +186,14 @@ Bongo jeans
 Z. Cavaricci pants|cavariccis
 JNCO jeans|jncos
 Girbaud jeans
-Lululemon leggings
+Lululemon leggings|lululemon|lululemons|lulu lemon|lulus
 Lululemon Align
 Alo leggings
 Gymshark leggings
-Spanx leggings
+Spanx leggings|spanx
 Vuori joggers
 Nike Tech Fleece pants|tech fleece
-Adidas track pants
+Adidas track pants|adidas pants|adidas|adidas joggers
 Champion sweatpants
 Patagonia Baggies|baggies
 Chubbies
@@ -170,11 +220,11 @@ Zoot suit pants
 Pegged pants
 Peg-leg trousers
 Hipsters
-Hot pants
+Hot pants|hot shorts
 Daisy Dukes
 Booty shorts
 Dolphin shorts
-Boxer shorts
+Boxer shorts|boxers|boxer briefs|boxer
 Hockey breezers|breezers
 Cricket trousers|cricket whites
 Karate pants|gi pants
@@ -187,7 +237,7 @@ Triathlon shorts|tri shorts
 Lacrosse shorts
 Sweat shorts|sweatshorts
 Fleece shorts
-Cutoffs|cut-offs
+Cutoffs|cut-offs|cut off shorts|cutoff shorts|cut off jean shorts
 Cut-off jeans
 Walking shorts
 Hiking shorts
@@ -207,16 +257,16 @@ Safari pants
 Fatigues
 Combat pants|bdu pants
 Cargo trousers
-Combat trousers
+Combat trousers|combats
 Utility pants
 Painter shorts
 Carpenter shorts
 Work shorts
-Bib pants
-Bunker pants|turnout pants
+Bib pants|bibs
+Bunker pants|turnout pants|fire pants|firefighter pants|fireman pants
 Police uniform pants
-Ski bibs
-Snow bibs
+Ski bibs|ski overalls
+Snow bibs|snow overalls
 Hunting pants
 Brush pants
 Chest waders
@@ -246,12 +296,11 @@ Ribbed leggings
 Moto leggings
 Moto jeans
 Corduroy shorts
-Corduroy trousers|cord trousers
-Tweed trousers
-Wool trousers
+Tweed trousers|tweed pants
+Wool trousers|wool pants
 Flannel trousers
 Gabardine trousers
-Moleskin trousers
+Moleskin trousers|moleskin|moleskins|moleskin pants
 Cavalry twill trousers
 Seersucker pants
 Madras shorts
@@ -263,7 +312,7 @@ Patchwork pants
 Elephant pants
 Aladdin pants
 Afghani pants
-Balloon pants
+Balloon pants|bubble pants
 Jogger shorts
 Tracksuit bottoms|trackies|trackie bottoms
 Loungewear pants
@@ -280,7 +329,7 @@ Flat-front chinos
 Cuffed trousers
 Trouser jeans
 Work trousers
-Dungaree shorts
+Dungaree shorts|overall shorts|short dungarees
 Lounge shorts
 Rugby pants
 Cricket shorts
@@ -306,7 +355,7 @@ Low-rise shorts
 Motocross pants
 Kevlar jeans
 Riding jeans
-Cowboy jeans
+Cowboy jeans|cowboy pants|western pants|rodeo pants
 Western jeans
 Rodeo chaps
 Shotgun chaps
@@ -323,7 +372,7 @@ Fencing pants
 Judo pants
 Taekwondo pants
 Knee pants
-Short pants
+Short pants|short trousers|half pants
 Toreador pants
 Matador pants
 Cigarette jeans
@@ -335,3 +384,168 @@ Maternity jeans
 Maternity leggings
 Maternity shorts
 Snowboard bibs
+Briefs|y fronts|tighty whities|tighty whiteys
+Underpants|underwear|undies
+Baggy pants|loose pants|saggy pants|big pants|baggy trousers|loose fitting pants
+Camo shorts|camouflage shorts|army shorts
+Romper|playsuit|rompers
+Jumpsuit|jump suit
+Under Armour leggings|under armour
+Latex pants
+Nike shorts|nike pros|nike pro shorts
+Nike sweatpants|nike joggers|nike pants|nike sweats
+Umbro shorts|umbros
+Tommy Hilfiger jeans|tommy hilfiger
+Drainpipe jeans|drainpipes|drainpipe trousers
+High waters|highwaters|flood pants|floods|high water pants
+Goth pants|tripp pants|emo pants|raver pants
+Tapered pants|tapered trousers|tapered
+Bedazzled jeans|rhinestone jeans|sparkly jeans
+Designer jeans
+Beach pants
+Speedos|speedo
+Pencil pants
+Jams|jam shorts
+Straight jeans|straight leg jeans|straight cut jeans|straight fit jeans
+Sweatpants|sweatsuit|sweat trousers|sweats pants
+Swim leggings|swimming leggings
+Swim tights|swimming tights
+Swim trunks|swimming trunks|trunks|swimming shorts|swimming pants
+Slim-fit trousers|slim trousers|slim fit
+Slouch pants|slouch trousers|slouchy pants
+Slouch jeans|slouchy jeans
+Stovepipe pants|stovepipe trousers
+Striped pants|striped trousers
+Suede pants|suede trousers
+Silk pants|silk trousers
+Sailor pants|sailor trousers
+Splash pants|splash trousers
+Shell pants|shell trousers|soft shell trousers
+Sports pants|sports trousers
+Stretch pants|stretch trousers|stretchy pants
+Storm pants|storm trousers
+Surf shorts|surfer shorts
+Swing pants|swing trousers
+Skate pants|skating pants
+Pleated pants|pleated trousers
+Corduroys|corduroy trousers|cord trousers|cords|corderoy pants|corduroy
+Overalls|short overalls
+Bootcut jeans|boot cut|bootcut|bootleg jeans|boot leg|bootlegs|boot cuts
+Jeans|denim|denim jeans|denims
+Joggers|jogging bottoms|jogging pants|joggies|jogger pants
+Track pants|tracksuit pants|tracksuit|track suit|tracksuit trousers|track suit pants
+Pajama pants|pj pants|pajama bottoms|pyjama bottoms|pajamas|pjs|pyjamas|pyjama pants|pj bottoms|pjs pants
+Tights|stockings|hosiery|hose|footed tights|nylons
+Spandex pants|spandex
+Leather pants|leather trousers
+Wide-leg pants|wide leg|wide leg trousers
+Breeches|britches
+Riding pants|equestrian pants|horse riding pants|horseback riding pants
+Scrubs|hospital pants|nurse pants|doctor pants|medical pants|medical scrubs
+Dress pants|formal pants|formal trousers|business pants|office pants|fancy pants|smart pants
+Painter pants|painters pants|painter jeans
+Army pants|military pants|military trousers|army trousers|soldier pants
+Soccer shorts|football shorts
+Tearaway pants|breakaway pants|popper pants
+Linen pants|linen|linen trousers
+Stonewashed jeans|stone wash jeans|stone washed jeans
+pants|white pants|tan pants|red pants|green pants|long pants|blue pants|colored pants|grey pants|gray pants|brown pants|long trousers
+Cropped pants|crop pants|cropped trousers|crop trousers
+Three-quarter pants|3/4 pants|3/4 length trousers|three quarter lengths
+Hammer pants|mc hammer pants|mc hammer
+Chef pants|chefs trousers|chefs pants
+Lounge pants|loungewear|lounge wear|comfy pants
+Low-rise jeans|low rise|low rise pants|low waisted jeans|low cut jeans
+High-waisted jeans|high rise|high waisted|high waisted pants|high waist jeans
+Skinny jeans|tight jeans|skinnies
+Skinny pants|tight pants
+School uniform pants|uniform pants|school uniform
+Board shorts|beach shorts|boardies
+Sleep shorts|sleeping shorts
+Basketball shorts|mesh shorts
+Chino shorts|chinos shorts
+Chinos|chinos pants|chino trousers|chino
+Golf pants|golf trousers
+Plaid pants|plaid|plaid trousers
+Tuxedo pants|tux pants
+Thermal pants|thermals|thermal underwear
+Athletic pants|workout pants|exercise pants|gym pants|sport pants|gym trousers|work out pants
+Football pants|football trousers
+Flared pants|flared trousers|flare trousers|flair pants|flairs
+Suit pants|pantsuit|pant suit|suit bottoms
+Sweater pants|knit pants|knitted pants
+Bell bottoms|bell bottom jeans|bell bottom pants
+Parachute pants|parachutes|parachute trousers
+Yoga pants|yoga leggings
+Leggings|legings|leggins|flared leggings
+Khakis|kakis|kaki pants|khaki trousers
+Capris|capri|capri trousers|capree pants
+Snow pants|winter pants
+Compression pants|compression leggings|compression tights
+Biker shorts|bicycling shorts|biking shorts|cycle shorts
+Jean shorts|jean short|denim short
+Ripped jeans|torn jeans|ripped up jeans
+Waders|fishing waders
+Jodhpurs|jodpers|jodhpur
+Culottes|coolots|culotts|cullottes
+Palazzo pants|palazzo|palazzos
+Harem pants|harem
+Yoga pants|yoga
+Camo pants|camo
+
+[drop]
+suspender jeans
+suspender leggings
+suspender trousers
+suspender overalls
+suspender shorts
+suspender pants
+sweat leggings
+sweat trousers
+swim boardshorts
+swimming leggings
+swimming tights
+swimming pants
+swim skort
+short overalls
+short tights
+skirt leggings
+skirted leggings
+culottes breeches
+straight cut jeans
+straight leg jeans
+slim trousers
+slouch trousers
+slouchy pants
+slouchy jeans
+stovepipe trousers
+striped trousers
+suede trousers
+silk trousers
+sailor trousers
+splash trousers
+shell trousers
+soft shell trousers
+sports trousers
+short trousers
+stretch trousers
+storm trousers
+surfer shorts
+swing trousers
+skating pants
+pleated trousers
+snow overalls
+ski overalls
+snowboard shorts
+ski shorts
+snow shorts
+snow leggings
+sleep leggings
+sun pants
+sun shorts
+summer overalls
+straight leg overalls
+skinny overalls
+skinny dungarees
+sandalfoot tights
+sock tights

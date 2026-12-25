@@ -58,8 +58,9 @@ others):
   opened. Somebody who let the last two problems go by doesn't hold up closing the answers.
 - **Lost signal:** `sent()` and the metadata of the game's own document drive the site's "Connection lost. Reconnecting…"
   notice (`netkeep.js`). A right answer that came after time says so, instead of being called wrong.
-- **What others write is never trusted as it is:** `readGame`, `readPlayer` and `picked` turn it into numbers, text and
+- **What others write is never trusted as it is:** `cleanState`, `readPlayer` and `picked` turn it into numbers, text and
   answers (A to E, or 0 to 999) before anything uses it. Two people with the same name show as "Ben" and "Ben 2" (`named`).
 - **Reads:** Firestore bills for every document every phone reads. Only the host's screen (and everybody in the lobby)
   listens to the whole list of players; the others listen to the game and their own document.
 - Games are never deleted. The tests are in `.claude/scripts/online/tests/other.mjs`.
+- A new field of the game document that is drawn goes in `cleanState` too, and an answer counts only with a time the server set.

@@ -32,10 +32,46 @@ play button
 shark tooth
 bowling pins
 pool rack
+kite
+arrow
+--- 30
+flag
+tooth
+strawberry
+volcano
+Eiffel Tower
+Bermuda Triangle
+cheese wedge
+cake slice
+quesadilla
+pine tree
+paper airplane
+wizard hat
+Adidas logo
+Google Drive logo
+PlayStation button
+Superman logo
+letter A
+Corn chip
+caution sign
+road sign
+Mount Everest
+Great Pyramid
+percussion triangle
+tepee
+right triangle
+house roof
+ladder
+Hershey's Kiss
+candy corn
+pita chip
+thorn
+Bow tie
+tripod
+bandana
 
 [gem]
 guitar pick
-Bermuda Triangle
 Toblerone
 samosa
 cat ears
@@ -53,7 +89,7 @@ Toast triangle
 Grilled cheese half
 Cheesecake slice
 Pumpkin pie slice
-Brie wedge
+Brie wedge|brie
 Parmesan wedge
 Wedge salad
 Lemon wedge
@@ -114,7 +150,7 @@ Mount Saint Helens|mount st helens
 Cotopaxi
 Kirkjufell
 Grand Teton
-Pyramids of Giza|giza pyramids
+Pyramids of Giza|giza pyramids|egyptian pyramid|egyptian pyramids|pyramids
 Pyramid of Khafre
 Pyramid of Menkaure
 Step pyramid|pyramid of djoser
@@ -142,7 +178,7 @@ Pyramidion
 Capstone
 Spire
 Steeple
-Church steeple
+Church steeple|church
 Church spire
 Bell tower roof
 Turret
@@ -154,7 +190,7 @@ Pitched roof
 Peaked roof
 Roof truss
 Truss
-Barn roof
+Barn roof|barn
 Dormer
 Pediment
 Greek temple pediment
@@ -248,12 +284,11 @@ Claw
 Talon
 Shoulder blade|scapula
 Kneecap
-Heart shape bottom
 Triangle muscle|deltoid
 Sacrum
 Coccyx
 V shape torso|v taper
-Triangle bikini
+Triangle bikini|bikini|bikini bottoms
 Bandanna
 Kerchief
 Neckerchief
@@ -378,7 +413,7 @@ Triangle tattoo
 Valknut
 Triquetra
 Eye of providence|all seeing eye
-Pyramid on the dollar bill|dollar bill pyramid
+Pyramid on the dollar bill|dollar bill pyramid|dollar bill
 Masonic symbol|masonic compass
 Pink triangle
 Hindu yantra|sri yantra
@@ -456,4 +491,38 @@ Sushi hand roll|temaki
 Inari
 Tofu triangle
 Polenta wedge
-Corn chip
+Corn chip|chip|chips
+Bow tie|bowtie
+Envelope flap|envelope
+Star Destroyer|imperial star destroyer
+Google Play logo|google play
+Assassin's Creed logo
+Elevator button|lift button
+heart bottom|heart shape bottom
+sandwich half|cut sandwich
+pine tree|tree
+percussion triangle|triangle instrument
+sailboat|boat
+watermelon slice|slice of watermelon|watermelon
+pie slice|slice of pie|pie
+cheese wedge|cheese|cheese slice|slice of cheese
+tooth|teeth
+Adidas logo|adidas
+Google Drive logo|google drive
+Triforce|zelda
+Dark Side of the Moon|pink floyd
+bridge truss|bridge
+collar|shirt collar
+Laughing Cow cheese|dairylea
+pool rack|rack
+arrow|up arrow
+birdhouse roof|birdhouse
+ax head|axe
+saw tooth|saw
+ramp|skateboard ramp|slide
+bandana|handkerchief
+mouse cursor|mouse pointer
+
+[drop]
+math problem
+ladybug

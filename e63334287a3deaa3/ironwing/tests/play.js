@@ -54,6 +54,8 @@
    contact   somebody is in range within about 45 s of leaving the deck in every mission, and Flight School's way home is at most 1.5 km.
    daily     the same sortie for the same date, a job never twice running; its score and medal are kept by day in one optional field that an old save does
              not have; a missed day can still be flown; it opens with Flight School and never becomes the mission you are on.
+   away      a phone call or another app on a phone: paused, no finger left on the throttle, silent and back at the next touch; without graphics Resume waits, and if
+             they don't come back there is a Reload button; and today's flight cannot run out of time once it is won.
    frames    a second of flight at 60, 30 and 20 frames a second: the same turn, the same rounds and recoil, the same shake, and the hit marks fade in the same time.
    thumb     on a touch screen the stick asks for a turn: a third of the way banks her and she comes round and holds her height, further is tighter, up and
              down dive and climb, let go and she is level on the heading she reached; whatever the thumb holds she stays out of the sea and the hills,
@@ -927,6 +929,15 @@ const PARTS = {
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
   },
   /* the stick of a touch screen, through its own pointer events: hold(x, y) puts a thumb that far from the middle (1: the edge; y down), let() takes it off */
+  async away(b) {
+    const p = await open(b, { vp: { width: 844, height: 390 }, touch: true }); await start(p, 'fleetshield', 0); await p.evaluate(() => { __IW__.god(true); __IW__.step(30); });
+    const g = await p.evaluate(() => { const th = document.getElementById('tThr'), q = th.getBoundingClientRect(), ev = (t, y) => th.dispatchEvent(new PointerEvent(t, { pointerId: 5, pointerType: 'touch', clientX: q.left + q.width / 2, clientY: q.top + q.height * y, bubbles: true, cancelable: true })); th.setPointerCapture = () => {};
+      ev('pointerdown', 0.2); ev('pointermove', 0.3); const a = IW.input.throttle; ev('pointercancel', 0.3); ev('pointermove', 0.9); return [a, IW.input.throttle]; }); ok(g[0] > 0.4 && g[0] === g[1], 'a finger the phone took away no longer moves the throttle', g);
+    const l = await p.evaluate(async () => { const x = window.__x = IW.world.renderer.getContext().getExtension('WEBGL_lose_context'), w = ms => new Promise(r => setTimeout(r, ms)), R = document.getElementById('pResume'), o = {}; x.loseContext(); await w(300); o.s = IW.state(); o.off = R.disabled; IW.app.resume(); o.still = IW.state(); x.restoreContext(); await w(1200); o.on = !R.disabled; IW.app.resume(); o.back = IW.state(); return o; });
+    ok(l.s === 'paused' && l.off && l.still === 'paused' && l.on && l.back === 'play', 'without graphics it is paused and Resume waits; with them back it goes on', l);
+    const e = await p.evaluate(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), E = document.getElementById('err'); __x.loseContext(); await w(2000); const soon = !E.hidden; await w(6500); const b = E.querySelector('.again'), q = b && b.getBoundingClientRect(); return { soon, late: !E.hidden, h: q && Math.round(q.height), in: !!q && q.bottom <= innerHeight && q.top >= 0 }; }); ok(!e.soon && e.late && e.h >= 44 && e.in, 'and if they stay away there is a Reload button', e); await p.context().close();
+    const src = require('fs').readFileSync(require('path').join(__dirname, '../js/missions/daily.js'), 'utf8'); ok(/won = \(\) => \{ over = true;/.test(src) && /M\.time >= 240 && !over/.test(src), "today's flight, once won, is not lost to the clock");
+  },
   async thumb(b) {
     let p = await open(b, { vp: { width: 844, height: 390 }, touch: true }), r;
     const set = async (o = {}) => { await start(p, 'fleetshield', 0); await p.evaluate(o => { const P = IW.player, el = document.getElementById('tStick'), D = Math.PI / 180; IW.S.fullStick = !!o.full; __IW__.god(true); IW.mission.objs.length = 0; for (const e of IW.units.planes) if (!e.isPlayer) e.gone = true; for (const s of IW.units.ships) s.pos.z += 40000; __IW__.step(2);

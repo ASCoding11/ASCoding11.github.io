@@ -84,6 +84,7 @@
     // in play
     'VS': 'VS', 'First to {n}, win by 2': 'A {n} puntos, ganando por 2',
     'TO {n}': 'A {n}', 'MATCH POINT': 'PUNTO DE PARTIDO', 'WIN BY 2': 'GANAR POR 2', 'GAME!': '¡PARTIDO!',
+    'Pick a card, then Play.': 'Elige una carta y luego Jugar.', 'Each of you: left stick to pick, {a} when ready, {b} to go back': 'Cada uno: palanca izquierda para elegir, {a} cuando esté listo, {b} para volver',
     'Hold {k} to serve': 'Mantén {k} para sacar',
     'DIG!': '¡DEFENSA!', '4 TOUCHES': '4 TOQUES', 'OUT!': '¡AFUERA!', 'ACE!': '¡ACE!', 'KILL!': '¡PUNTO!', 'NICE TIP!': '¡QUÉ TOQUE!', 'NET!': '¡RED!',
     // doubles, full matches and the coach: page and menu

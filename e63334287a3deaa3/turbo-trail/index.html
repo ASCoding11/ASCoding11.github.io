@@ -110,6 +110,12 @@ h1 span{color:var(--hot);display:block}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
 .swatches button{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);padding:0;box-shadow:0 2px 0 var(--ink)}
 .swatches button[aria-pressed="true"]{outline:3px solid var(--violet);outline-offset:2px}
+@media (pointer:coarse){   /* one row, however narrow the phone; a tap just above or below a dot still counts */
+  .swatches{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,30px);gap:4px;justify-content:space-between;max-width:350px}
+  .swatches button{position:relative;width:auto;height:auto;min-height:0;aspect-ratio:1}
+  .swatches button::after{content:'';position:absolute;inset:-12px -5px}
+  .swatches button[aria-pressed="true"]{outline-offset:0}
+}
 .roomrow{display:flex;gap:10px;margin-top:10px}
 .roomrow .field{flex:1}
 .solo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -295,6 +301,7 @@ body.touch #banner span{font-size:13px}
 @media (orientation:landscape) and (max-height:420px){
   body.touch #feed{top:calc(58px + env(safe-area-inset-top,0px));left:calc(64px + env(safe-area-inset-left,0px))}
 }
+@media (max-width:400px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="turbo-trail" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="turbo-trail" defer></script>
@@ -2487,6 +2494,8 @@ function updateTags(){
 function requestLock(){if(touchUI||PAD.on||!hasLock||!playing()||G.pauseOpen||G.overlay||KB.busy()||locked())return;try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){G.lockFails=(G.lockFails||0)+1}}
 function releaseLock(){if(!document.pointerLockElement)return;G.quietUnlock=true;try{document.exitPointerLock()}catch(e){}}
 let pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode!=='online'&&!G.pauseOpen)showPause()});
 function showPause(){
   if(!playing())return;
   G.paused=G.mode!=='online';G.pauseOpen=true;pauseShownAt=performance.now();

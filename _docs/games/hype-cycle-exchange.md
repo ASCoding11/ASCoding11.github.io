@@ -53,3 +53,5 @@ others):
   instead of opening.
 - Games are never deleted. The tests are in
   `.claude/scripts/online/tests/other.mjs`, with a made-up rounds file.
+
+**The notch:** the page's side padding is at least the phone's own side margins (`safe-area-inset-left/right`).

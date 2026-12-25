@@ -32,6 +32,55 @@ safe
 locker
 juice box
 butter
+Cube
+Package
+--- 30
+washing machine
+clothes dryer
+dishwasher
+freezer
+stove
+mailbox
+suitcase
+dresser
+lunch box
+pizza box
+toolbox
+bus
+van
+SpongeBob
+tissue box
+milk carton
+fish tank
+computer
+speaker
+radio
+jewelry box
+litter box
+jack-in-the-box
+Chest
+drawer
+cabinet
+elevator
+Jenga block
+eraser
+sponge
+school
+garage
+dog house
+Brick of cheese
+loaf of bread
+marshmallow
+brownie
+fudge
+bookshelf
+printer
+desk
+bed
+mattress
+briefcase
+cooler
+Box truck
 
 [gem]
 Borg cube
@@ -54,7 +103,7 @@ Fruit crate
 Pallet
 Bale of cotton
 Straw bale
-Brick of cheese
+Brick of cheese|cheese
 Block of tofu
 Cube steak
 Ice cube tray
@@ -66,9 +115,7 @@ Caramel cube
 Marshmallow cube
 Mochi cube
 Sheet cake
-Square pizza|Detroit pizza
 Sicilian pizza
-Club sandwich
 Bento
 Rubik's Revenge
 Speed cube
@@ -80,7 +127,6 @@ Dice block
 D6
 Number cube
 Hypercube|tesseract
-Sugar packet
 Matchbox car box
 Cassette tape case
 CD case
@@ -88,19 +134,18 @@ DVD case
 Jewel case
 Video tape
 VHS tape
-Floppy disk
 Game cartridge
 Nintendo Switch dock
 Mac Mini
 Mac Pro
 Server rack
 Monitor
-CRT television
+CRT television|old tv|box tv
 Boombox
 Cube speaker
 Bluetooth speaker
 Subwoofer
-Guitar amp
+Guitar amp|amp
 Wi Fi router
 Apple TV
 Roku box
@@ -111,7 +156,7 @@ Scanner
 Paper shredder
 Air purifier
 Humidifier
-Space heater
+Space heater|heater
 Window air conditioner
 Water heater
 Electric panel|breaker box
@@ -124,13 +169,13 @@ Postal box
 Drop box
 Library book drop
 Mail truck
-Box truck
+Box truck|truck|lorry
 Moving truck
 Delivery truck
 Ice cream truck
 Food truck
 RV
-Camper
+Camper|caravan
 Shipping crate
 Cargo container
 Freight car
@@ -153,7 +198,6 @@ Armored truck
 Ambulance
 Fire truck
 Garbage truck
-Forklift
 Elevator car
 Phone box
 Police box|TARDIS
@@ -177,7 +221,7 @@ Fort
 Castle keep
 Tower block
 Office building
-Apartment building
+Apartment building|apartment|apartments
 High rise
 Parking garage
 Big box store
@@ -185,7 +229,7 @@ Walmart
 Costco
 Factory
 Data center
-Prison cell
+Prison cell|jail cell|cell
 Jail
 Cell block
 Cubicle
@@ -197,9 +241,7 @@ Bathroom
 Shower
 Sauna
 Hot tub
-Swimming pool
-Kiddie pool
-Planter box
+Planter box|planter
 Raised garden bed
 Compost bin
 Window box
@@ -307,19 +349,15 @@ Brick block
 Pow block
 Crash Bandicoot crate
 Wumpa crate
-Weighted storage cube
-Companion cube plush
 Cardboard robot costume
 Box costume
 Box fort
 Cardboard castle
 Wombat poop
-Cubic zirconia
 Salt cube
 Halite crystal
 Fluorite cube
 Pyrite crystal
-Sugar crystal
 Snow block
 Ice house
 Ice castle
@@ -341,3 +379,38 @@ Lightbox sign
 Cuboid
 Rectangular prism
 Cube
+Package|parcel
+Box of chocolates|chocolate box
+First-aid kit|first aid box
+Popcorn box
+Boxing ring
+Cajon|cajon drum
+Mobile home
+Camera
+Companion Cube|weighted companion cube|weighted storage cube|companion cube plush
+present|present box
+mailbox|post box|postbox|letterbox
+room|bedroom
+elevator|lift
+storage bin|container|storage container
+truck trailer|trailer
+cooler|ice box|icebox
+loaf of bread|bread
+bouillon cube|oxo cube|oxo
+hay bale|bale of hay
+deck of cards|pack of cards
+dog crate|cage
+recycling bin|bin
+dumpster|skip
+birdhouse|bird box
+question block|mario block
+Tetris block|tetris
+eraser|rubber
+milk carton|carton
+tissue box|kleenex|box of tissues
+
+[drop]
+stock pot
+sink
+bench
+weighted companion cube

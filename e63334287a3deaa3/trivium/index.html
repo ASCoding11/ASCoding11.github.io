@@ -972,13 +972,13 @@ const num = v => typeof v === "number" && isFinite(v) ? v : 0;
 function readGame(d){
   const map = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, f(v || {})])), r = d.reveal, c = d.current;
   return {...d, round: num(d.round), total: num(d.total), limit: num(d.limit), endsAt: num(d.endsAt),
-    scores: map(d.scores, s => ({name: String(s.name || ""), pts: num(s.pts), right: num(s.right), streak: num(s.streak), best: num(s.best)})),
+    scores: map(d.scores, s => ({name: typeof s.name === "string" ? s.name : "", pts: num(s.pts), right: num(s.right), streak: num(s.streak), best: num(s.best)})),
     current: c && {...c, d: num(c.d), opts: Array.isArray(c.opts) ? c.opts : []},
     reveal: r && {...r, right: num(r.right), counts: [0, 1, 2, 3].map(i => num((r.counts || [])[i])), gains: map(r.gains, num), answered: num(r.answered), of: num(r.of), at: num(r.at), fastest: r.fastest ? {...r.fastest, ms: num(r.fastest.ms)} : null}};
 }
 function readPlayer(d){
   const v = d.data({serverTimestamps: "estimate"});
-  return {id: d.id, name: String(v.name || "Player").slice(0, 24), joinedAt: num(v.joinedAt), lk: typeof v.lk === "string" ? v.lk.slice(0, 400) : "", ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
+  return {id: d.id, name: (typeof v.name === "string" && v.name || "Player").slice(0, 24), joinedAt: num(v.joinedAt), lk: typeof v.lk === "string" ? v.lk.slice(0, 400) : "", ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
 }
 /* This player's answer to question k: {v: 0 to 3, t}, or null. */
 function picked(p, k){ const a = p.ans && p.ans[k]; return a && Number.isInteger(a.v) && a.v >= 0 && a.v < 4 ? a : null; }
@@ -1149,7 +1149,7 @@ async function grade(){
     let ok = false, g = 0;
     missed[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
     if (a){
-      const ta = ms(a.t);
+      const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
         answered++; counts[a.v] = (counts[a.v] || 0) + 1;
         if (a.v === right){
@@ -1221,7 +1221,7 @@ function shareLooks(){
 /* ---- rendering ---- */
 function board(){
   const sc = state.scores || {}, late = Object.keys(sc).filter(id => !players.some(p => p.id === id)).map(id => ({id, name: sc[id].name || "Player", lk: ""})); // joined after our list was made
-  return players.concat(late).map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: s.pts || 0, right: s.right || 0, streak: s.streak || 0}; })
+  return players.concat(late).map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: +s.pts || 0, right: +s.right || 0, streak: +s.streak || 0}; })
     .sort((a, b) => b.pts - a.pts || b.right - a.right || a.name.localeCompare(b.name));
 }
 function renderBoard(){
@@ -1291,8 +1291,8 @@ function renderStage(){
     return;
   }
   if (ph === "reveal" && cur && state.reveal && state.reveal.k === cur.k){
-    const r = state.reveal, max = Math.max(1, ...(r.counts || [0]));
-    let tiles = cur.opts.map((t, i) => '<div class="ans a' + i + (i === r.right ? " right" : "") + (i === myV ? " picked" + (i !== r.right ? " wrong" : "") : "") + '"><span class="key">' + KEYS[i] + '</span><span class="txt" data-noi18n>' + esc(t) + '</span>' + (i === r.right ? '<span class="mark">✓</span>' : '') + '<span class="cnt">' + ((r.counts || [])[i] || 0) + '</span><span class="bar" style="width:' + (100 * ((r.counts || [])[i] || 0) / max) + '%"></span></div>').join("");
+    const r = state.reveal, counts = cur.opts.map((_, i) => +(r.counts || [])[i] || 0), max = Math.max(1, ...counts);
+    let tiles = cur.opts.map((t, i) => '<div class="ans a' + i + (i === r.right ? " right" : "") + (i === myV ? " picked" + (i !== r.right ? " wrong" : "") : "") + '"><span class="key">' + KEYS[i] + '</span><span class="txt" data-noi18n>' + esc(t) + '</span>' + (i === r.right ? '<span class="mark">✓</span>' : '') + '<span class="cnt">' + counts[i] + '</span><span class="bar" style="width:' + (100 * counts[i] / max) + '%"></span></div>').join("");
     let you = "";
     if (playing){
       const g = (r.gains || {})[uid], rows = board(), rank = rows.findIndex(x => x.id === uid) + 1, s = (state.scores || {})[uid] || {};
@@ -1301,7 +1301,7 @@ function renderStage(){
     const nRight = Object.keys(r.gains || {}).length;
     st.innerHTML = '<section class="pop">' + qHeader(cur) + '<h2 class="qtext" data-noi18n>' + esc(cur.q) + '</h2><div class="answers done">' + tiles + '</div>' + you +
       '<div class="factbox pop" style="margin-top:16px"><b>' + TR("The fact") + '</b><span data-noi18n>' + esc(r.f || "") + '</span></div>' +
-      '<p class="answered">' + TR("{a} of {b} got it right", {a: nRight, b: r.of || 0}) + (r.fastest ? ' · ' + TR("fastest: {n} in {t} s", {n: '<b style="color:var(--ink)" data-noi18n>' + esc(r.fastest.name) + '</b>', t: (r.fastest.ms / 1000).toFixed(1)}) : '') + '<span id="autoNote"></span></p></section>';
+      '<p class="answered">' + TR("{a} of {b} got it right", {a: nRight, b: +r.of || 0}) + (r.fastest ? ' · ' + TR("fastest: {n} in {t} s", {n: '<b style="color:var(--ink)" data-noi18n>' + esc(r.fastest.name) + '</b>', t: (r.fastest.ms / 1000).toFixed(1)}) : '') + '<span id="autoNote"></span></p></section>';
     return;
   }
   if (ph === "done"){

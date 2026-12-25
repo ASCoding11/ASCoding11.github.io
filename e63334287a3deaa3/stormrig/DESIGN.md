@@ -218,6 +218,12 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **A thrown body gives** (`loosen` and `give` in rag.js). Knees, elbows and back bend by soft springs to measures that differ each time, the feet part, the blow hits a little off the
   middle so that the body turns, and whoever lands lies with a knee out to the side. Without it people flew and lay as straight as planks. A body that lands fast skids and keeps most of
   its speed; only a slow one is held by the floor.
+* **Who stays on his feet shows where the blow came from** (`a.struck`, chars.js; `MP.hurt` in foes.js). `a.flinch(x, z, k)` takes the way he is **pushed**, not
+  the way it came from: chest and hips swing with it on two springs, the head a moment later. On top of that a captured jolt, laid over whatever he is doing
+  (`A.over`), so his guard stays up; a heavy one on a big man sends him back on his heels, or stumbling on if it came from behind. None of it moves him or changes how long he is out of it.
+* **Everybody walks his own way** (`WAY` and `STANDS`, chars.js): stokers roll, foremen stroll, deckhands take turns, Vane is sure of herself. The lampmen stand
+  plainly on purpose: their lamp goes where the head goes. Getting up, no foot and no hand goes into the floor (`_above`, `_palms`).
+* **A new way begins with the second point** (`MP.go`): the first is the middle of the square he is standing on, and men in a chase turned back to it each time you moved.
 * **A camera close to the sea rides over what passes**: `SR.Water.over(x, z)` is how much higher than the sea it has to be there.
 * **Water through a wall** is `SR.breach(at, dir)` (breach.js): a jet and the heap where it lands, one mesh moved by hand, with its own surface of racing strands. White water scatters light
   in every direction, so its folds are painted (four sizes of foam, two more close up), not lit: with strong normals it turned into carved rock.

@@ -534,7 +534,7 @@ Louisville|university of louisville|uofl|u of l|u of louisville
 UCF|university of central florida|central florida|u c f
 West Virginia|west virginia university|wvu|university of west virginia|w v u
 Oregon State|oregon state university|oregon st|osu corvallis|osu oregon
-Washington State|washington state university|wsu|wazzu|washington st|wsu pullman
+Washington State|washington state university|wsu|wazzu|washington st|wsu pullman|wash state
 Colorado State|colorado state university|colorado st|csu fort collins
 San Diego State|san diego state university|sdsu|san diego st|sd state california
 Fresno State|fresno state university|california state university fresno|cal state fresno|csu fresno|fresno
@@ -547,7 +547,7 @@ Charlotte|unc charlotte|university of north carolina at charlotte|uncc|universit
 East Carolina|east carolina university|ecu|e c u
 North Texas|university of north texas|unt|u of north texas
 UAB|university of alabama at birmingham|alabama birmingham|university of alabama birmingham
-Appalachian State|appalachian state university|app state|appstate|appalachian|asu boone
+Appalachian State|appalachian state university|app state|appstate|appalachian|asu boone|appalachain state|appalacian state
 Coastal Carolina|coastal carolina university|ccu|coastal
 Georgia Southern|georgia southern university|ga southern
 Georgia State|georgia state university|gsu|georgia st|ga state
@@ -570,8 +570,8 @@ Ohio University|ohio u|ohio university athens|ohio athens|ohio bobcats universit
 Toledo|university of toledo|u of toledo|utoledo
 Western Michigan|western michigan university|wmu|wmich
 FIU|florida international university|florida international|f i u
-Jacksonville State|jacksonville state university|jax state|jsu alabama
-Kennesaw State|kennesaw state university|kennesaw|ksu georgia
+Jacksonville State|jacksonville state university|jax state|jsu alabama|jacksonville st
+Kennesaw State|kennesaw state university|kennesaw|ksu georgia|kennesaw st|kenesaw state
 Liberty|liberty university|liberty u|lu
 Middle Tennessee|middle tennessee state university|mtsu|middle tennessee state|mt
 New Mexico State|new mexico state university|nmsu|new mexico st
@@ -614,7 +614,7 @@ Eastern Illinois|eastern illinois university|eiu
 Morehead State|morehead state university|morehead
 SIU Edwardsville|southern illinois university edwardsville|siue|southern illinois edwardsville
 Southeast Missouri State|southeast missouri state university|semo|southeast missouri
-Tennessee State|tennessee state university|tsu nashville|tenn state
+Tennessee State|tennessee state university|tsu nashville|tenn state|tennesse state|tenessee state|tennesee state
 Tennessee Tech|tennessee technological university|tennessee tech university|tntech|ttu tennessee
 UT Martin|university of tennessee at martin|tennessee martin|utm
 Lindenwood|lindenwood university
@@ -732,14 +732,14 @@ Oakland|oakland university|oakland u|ou michigan
 Purdue Fort Wayne|ipfw|purdue university fort wayne|fort wayne
 Robert Morris|robert morris university|rmu
 Wright State|wright state university|wright st
-Youngstown State|youngstown state university|ysu|youngstown
+Youngstown State|youngstown state university|ysu|youngstown|youngtown state
 # ---- the rest of California
 UC San Francisco|ucsf|university of california san francisco
 UC Law San Francisco|uc hastings|hastings|uc law sf|hastings college of the law
 Chico State|california state university chico|cal state chico|csu chico|chico
 Sonoma State|sonoma state university|ssu sonoma
 Cal State San Marcos|csusm|california state university san marcos|csu san marcos|san marcos
-Cal State East Bay|csueb|california state university east bay|cal state hayward|csu east bay
+Cal State East Bay|csueb|california state university east bay|cal state hayward|csu east bay|hayward state
 Cal State Dominguez Hills|csudh|california state university dominguez hills|dominguez hills
 Stanislaus State|cal state stanislaus|csu stanislaus|california state university stanislaus
 Cal State Monterey Bay|csumb|california state university monterey bay|monterey bay
@@ -778,16 +778,16 @@ Moorpark College|moorpark
 San Diego Mesa College|mesa college
 Laney College|laney
 # ---- New York: the State University, the City University and the private colleges
-SUNY New Paltz|new paltz|state university of new york at new paltz
-SUNY Geneseo|geneseo|state university of new york at geneseo
+SUNY New Paltz|new paltz|state university of new york at new paltz|new paltz state
+SUNY Geneseo|geneseo|state university of new york at geneseo|geneseo state
 SUNY Oswego|oswego|oswego state
 SUNY Oneonta|oneonta|oneonta state
 SUNY Cortland|cortland|cortland state
-SUNY Purchase|purchase|purchase college
+SUNY Purchase|purchase|purchase college|purchase state
 SUNY Plattsburgh|plattsburgh|plattsburgh state
 SUNY Fredonia|fredonia|fredonia state
 SUNY Brockport|brockport|brockport state
-SUNY Potsdam|potsdam|crane school of music
+SUNY Potsdam|potsdam|crane school of music|potsdam state
 Farmingdale State|farmingdale|suny farmingdale|farmingdale state college
 SUNY Old Westbury|old westbury
 SUNY Maritime|suny maritime college|maritime college|fort schuyler
@@ -865,7 +865,7 @@ College of Saint Rose|saint rose|st rose
 Five Towns College|five towns
 # ---- New Jersey
 TCNJ|the college of new jersey|college of new jersey|trenton state|trenton state college
-Montclair State|montclair state university|montclair|msu nj
+Montclair State|montclair state university|montclair|msu nj|montclaire state
 Rowan|rowan university|glassboro state|rowan u
 Kean|kean university|kean u
 William Paterson|william paterson university|wpu|willy p|william patterson
@@ -924,7 +924,7 @@ Bunker Hill Community College|bunker hill|bhcc
 Holyoke Community College|hcc holyoke
 Southern Connecticut|southern connecticut state university|scsu connecticut|southern connecticut state
 Eastern Connecticut|eastern connecticut state university|ecsu|eastern connecticut state
-Western Connecticut|western connecticut state university|wcsu|westconn
+Western Connecticut|western connecticut state university|wcsu|westconn|western connecticut state
 Post University|post
 Albertus Magnus|albertus magnus college
 University of Bridgeport|bridgeport|ub bridgeport
@@ -1048,7 +1048,7 @@ West Virginia Wesleyan|west virginia wesleyan college
 Bethany College|bethany
 Wheeling University|wheeling jesuit|wheeling
 # ---- the South
-Winston-Salem State|winston salem state university|wssu|winston salem state
+Winston-Salem State|winston salem state university|wssu|winston salem state|winston state
 Fayetteville State|fayetteville state university|fsu fayetteville
 UNC Pembroke|uncp|university of north carolina at pembroke|pembroke
 Guilford|guilford college
@@ -1076,7 +1076,7 @@ Agnes Scott|agnes scott college
 Berry|berry college
 Valdosta State|valdosta state university|valdosta
 Augusta University|augusta|medical college of georgia
-Savannah State|savannah state university
+Savannah State|savannah state university|savanah state
 Fort Valley State|fort valley state university|fvsu
 Albany State|albany state university|asu georgia
 Georgia College|georgia college and state university|gcsu
@@ -1594,7 +1594,7 @@ Georgia Southwestern|georgia southwestern state
 Glenville State
 Golden Gate University
 Goodwin University
-Gordon State College
+Gordon State College|gordon state
 Gordon-Conwell Theological Seminary|gordon conwell
 Grace College
 Graceland University
@@ -1607,7 +1607,7 @@ Greenville University
 Guam Community College
 Gwynedd Mercy
 Hannibal-LaGrange
-Harris-Stowe
+Harris-Stowe|harris stowe state|harris stowe state university
 Harrisburg University
 Hartford Seminary
 Hastings College
@@ -1738,12 +1738,12 @@ Midwestern University
 Milligan|milligan university
 Milwaukee Institute of Art and Design|miad
 Minneapolis College of Art and Design|mcad
-Minnesota State Moorhead|msu moorhead
+Minnesota State Moorhead|msu moorhead|moorhead state
 Mississippi University for Women|muw
 Missouri Baptist
-Missouri Southern
+Missouri Southern|missouri southern state
 Missouri Valley College
-Missouri Western
+Missouri Western|missouri western state
 Mitchell Hamline School of Law
 University of Mobile
 Montana State Billings|msu billings
@@ -1831,7 +1831,7 @@ Patrick Henry College
 Peirce College
 Pembroke College
 Penn Foster
-Penn State Behrend
+Penn State Behrend|penn state erie
 Pennsylvania College of Art and Design
 Pensacola Christian College
 Peru State
@@ -1911,7 +1911,7 @@ Southern Vermont College
 Southern Virginia University
 Southern Wesleyan
 Southwest Baptist
-Southwest Minnesota State
+Southwest Minnesota State|southwest state
 University of the Southwest
 Southwestern Adventist
 Southwestern Assemblies of God University|sagu
@@ -2325,7 +2325,7 @@ Volunteer State Community College
 Motlow State
 Walters State
 Roane State
-Jefferson State Community College
+Jefferson State Community College|jefferson state
 Calhoun Community College
 Bishop State Community College
 Wallace State Community College
@@ -2417,6 +2417,40 @@ Pacific College of Health and Science
 Southwest College of Naturopathic Medicine
 National University of Natural Medicine
 Thomas More College of Liberal Arts
+North Texas State
+Slippery Rock State
+Bloomsburg State
+West Chester State
+Shippensburg State
+Millersville State
+Clarion State
+Edinboro State
+Kutztown State
+Lock Haven State
+Mansfield State
+East Stroudsburg State
+Stockton State
+Boston State
+Lowell State
+Southern Colorado State
+Western Washington State
+Eastern Washington State
+Central Washington State
+Western Kentucky State
+Eastern Kentucky State
+West Liberty State
+Southern Utah State
+Northeast Missouri State
+Central Missouri State
+Owens State Community College|owens state
+Enterprise State Community College|enterprise state
+Southern Union State Community College|southern union state
+Faulkner State Community College|faulkner state
+Western Oklahoma State College|western oklahoma state
+San Francisco State University|san fran state
+SUNY|new york state university|new york state
+Mississippi State|missisippi state|mississipi state
+Grambling|grambeling state
 
 [drop]
 # The data lists these beside the hand-written answer for the same school, so one scored 90 and the other 30.

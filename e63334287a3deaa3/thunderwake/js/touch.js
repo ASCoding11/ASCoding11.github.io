@@ -4,17 +4,19 @@
  */
 (function () {
   'use strict';
-  var B = {}, host, t = 0, last = '', L = [ // act, word, right, bottom, size
+  var SKIP = 'Hold to skip', B = {}, host, t = 0, last = '', L = [ // act, word, right, bottom, size
     ['fire', 'Strike', 24, 30, 'big'], ['aim', 'Throw', 112, 24, 'big'], ['jump', 'Jump', 26, 118, ''], ['dodge', 'Dodge', 96, 112, ''], ['slam', 'Slam', 162, 104, ''], ['bolt', 'Bolt', 26, 186, ''], ['whirl', 'Whirl', 94, 178, ''], ['belt', 'Belt', 160, 170, 'sm'], ['use', 'Use', 200, 30, '']];
   TW.Touch = { init: function (h) {
     host = h; if (!TW.touch) return;
     L.forEach(function (l) { var b = document.createElement('button'); b.type = 'button'; b.className = 'tb hide ' + l[4]; b.setAttribute('data-act', l[0]); b.setAttribute('data-no-ad-refresh', ''); b.style.setProperty('--x', l[2]); b.style.setProperty('--y', l[3]); b.textContent = TW.t(l[1]); B[l[0]] = b; h.appendChild(b); });
-    var p = document.createElement('button'); p.type = 'button'; p.className = 'tb sm top'; p.style.setProperty('--x', 12); p.setAttribute('data-act', 'pause'); p.setAttribute('data-no-ad-refresh', ''); p.setAttribute('aria-label', 'Pause'); p.textContent = 'II'; h.appendChild(p); TW.on('lang', function () { L.forEach(function (l) { B[l[0]].textContent = TW.t(l[1]); }); last = ''; });
+    var p = document.createElement('button'); p.type = 'button'; p.className = 'tb sm top'; p.style.setProperty('--x', 12); p.setAttribute('data-act', 'pause'); p.setAttribute('data-no-ad-refresh', ''); p.setAttribute('aria-label', 'Pause'); p.textContent = 'II'; h.appendChild(p); TW.on('lang', function () { L.forEach(function (l) { B[l[0]].textContent = TW.t(l[1]); B[l[0]]._w = l[1]; }); last = ''; });
     TW.on('drawn', function (dt) { t += dt; if (t < .1) return; t = 0; frame(); });
   } };
   function set(a, on, cls, word) { var b = B[a]; b.classList.toggle('hide', !on); b.classList.toggle('lit', cls === 1); b.classList.toggle('dim', cls === -1); if (word && b._w !== word) { b._w = word; b.textContent = TW.t(word); } }
   function frame() {
-    var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || G.cine || !G.running || !!TW.Kit.choice); if (!P) return; buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
+    var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || !G.running || !!TW.Kit.choice); host.classList.toggle('cine', !!G.cine); if (!P) return;
+    if (G.cine) { for (var k in B) set(k, false); if (!G.noSkip && !G.skipping) set('jump', true, 0, SKIP); return; }   // a scene: only the pause, and a button to run through it (scene.js wants jump held)
+    if (B.jump._w === SKIP) set('jump', false, 0, 'Jump'); buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
   }
   function buttons(P) {
     if (P.touch) { for (var k in B) set(k, !!P.touch[k], 0, P.touch[k] === true ? null : P.touch[k]); return; } // (a boat, a table and a chariot have their own few)

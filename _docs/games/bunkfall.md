@@ -121,7 +121,7 @@ and axe, Shears, Ember (thrown; bursts, blasts people back and breaks felt and p
 lays up to 22 felt along its path), Honey bun (+8 HP), Bow + 8 arrows, Arrows ×8 and the Feather pillow (bow and
 pillow are lost when knocked out; `owned` in `SHOP` stops buying a second), and three team upgrades (Faster forge,
 Sharp blades +1, Healing glade). Respawn 5 s after a knockout while your bed stands; afterwards a knockout is final.
-At 9:00 (`BELL_S`) the morning bell breaks every bed. Last team with anyone left wins; if more than one is still in
+Alone, the match clock (`nowMs`) stands still while paused. At 9:00 (`BELL_S`) the morning bell breaks every bed. Last team with anyone left wins; if more than one is still in
 at sunrise, 12:00 (`SUN_S`, with a warning a minute before), the host ends the match with `sunriseWinner()`: most
 sleepers not out, then knockouts + finals × 2 + beds × 3, and a draw if that's tied too (the round record gets
 `why: 'sun'`). Bridging works the block-game way (sneak to the edge, look down at the side of the block you stand
@@ -210,3 +210,5 @@ island is worn.
 
 **Touch controls** need `touch-action:none` (`#touch *`): without it the browser takes a moving thumb as a scroll, sends
 `pointercancel`, and the stick lets go after a fifth of a block.
+
+What the host says about a round (teams, bots, scores) is checked first: `onRound` and `cleanScores`.

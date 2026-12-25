@@ -202,6 +202,14 @@ finger to look round, two to pan and pinch, and the select tool's bar (Move, Cop
 Words that name a key ("Retry (R)", "raise it (E)") go through `noKeys()`, which leaves the key out on a touch screen;
 those shorter lines have their own Spanish in `es.js`. The builder's messages sit under the top buttons on phones.
 
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): RT or A go, LT or X brake, stick or D-pad steer, RB
+air brake, B checkpoint, Y restart, LB camera. A run is stored as key presses and its ghost is driven again to check it,
+so a half-turned stick can't be stored as such: `padSteer` presses the left and right inputs just often enough that the
+car's wheel stays where the stick is (it chooses every second step, and after `PAD_MAX` changes in one run it only
+presses fully, so a recording stays well under what the boards accept). The physics and the recording are the same as
+with keys. The track builder still needs a mouse or a finger. On phones one thumb slides between the two arrows
+(`Controls.pair`). The test is `_tests/controls/rampline.mjs`.
+
 **Captain's garage (hidden, not public yet):** 42 more cars (normal cars, work vehicles, toy cars and silly cars,
 from a muscle car to a rubber duck, and from the second wave in November 2026 sports cars, a team bus, ice
 resurfacer, golf cart racer, football helmet and soccer ball, and pirates, suits and robots, a pirate ship, black

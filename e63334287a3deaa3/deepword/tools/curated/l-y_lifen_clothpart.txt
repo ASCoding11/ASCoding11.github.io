@@ -35,6 +35,66 @@ Pleat
 Bow
 Velcro
 --- 30
+Back pocket
+Front pocket
+Shoulder
+Shoulder strap
+Arm
+Back
+Front
+Waist
+Elastic
+Fly
+Stitching
+Ruffle
+Fringe
+Ribbon
+Sash
+Sequin
+Patch
+Knee
+Fabric
+Cotton
+Armpit
+Crotch
+Hook
+Clasp
+Ankle
+Foot
+Wrist
+Suspender
+Skirt
+Train
+V neck
+Trim
+Shoulder pad
+Cufflink
+Graphic
+Size tag
+Spaghetti strap
+Long sleeve
+Belt buckle
+Leather
+Padding
+Pom-pom
+Dart
+Breast pocket
+Bead
+Slit
+Pattern
+Embroidery
+Loop
+Thumb hole
+Short sleeve
+Side
+Tassel
+Material
+Cloth
+Insole
+Chest
+Seat
+Sleeve hole
+Brand name
 
 [lure]
 Tongue
@@ -61,7 +121,7 @@ Scoop neck
 Boat neck
 Sweetheart neckline
 Halter neck
-Off the shoulder neckline
+Off the shoulder neckline|off the shoulder
 Mock neck
 Cowl neck
 Square neckline
@@ -82,7 +142,7 @@ Collar point
 Collar tips
 Sleeve cap
 Armhole|armscye
-Raglan sleeve
+Raglan sleeve|raglan
 Dolman sleeve
 Batwing sleeve
 Kimono sleeve
@@ -91,7 +151,6 @@ Bishop sleeve
 Lantern sleeve
 Leg of mutton sleeve
 Three quarter sleeve
-Sleeveless
 Sleeve placket
 Sleeve tab
 Roll up tab
@@ -105,7 +164,7 @@ High waist
 Low rise
 Rise
 Crotch
-Seat
+Seat|butt|rear|bum|buttocks
 Back yoke
 Front yoke
 Coin pocket rivet
@@ -132,7 +191,7 @@ Shirttail hem
 Curved hem
 Side vent
 Back vent
-Kick pleat
+Kick pleat|kick pleat back
 Box pleat
 Knife pleat
 Inverted pleat
@@ -150,7 +209,7 @@ Buttonhole stitch
 Shank button
 Toggle button
 Toggle
-Frog closure
+Frog closure|frog
 Magnetic closure
 Snap tape
 Zipper tape
@@ -201,7 +260,6 @@ Pocket lining
 Pocket bag
 Pocket rivet
 Pocketing
-Shoulder epaulette
 Gun flap
 Back belt
 Half belt
@@ -215,7 +273,7 @@ Quilting
 Baffles
 Fill
 Batting
-Shell fabric
+Shell fabric|shell|outer shell
 Membrane
 Waterproof zipper
 Taped seams
@@ -237,8 +295,7 @@ Scalloped edge
 Picot edge
 Lace insert
 Mesh panel
-Side panel
-Gusset panel
+Side panel|panel
 Crotch gusset
 Underarm gusset
 Bust dart
@@ -247,7 +304,6 @@ Shoulder dart
 Back dart
 Bodice lining
 Skirt lining
-Slip
 Crinoline
 Hoop skirt|hoops
 Tulle
@@ -259,10 +315,8 @@ Waist tie
 Tie front
 Wrap tie
 Bow belt
-Obi
 Sash belt
 Cummerbund
-Bustier
 Corset bone
 Lacing
 Grommet
@@ -271,7 +325,7 @@ D ring
 O ring
 Slider
 Strap adjuster
-Cross back straps
+Cross back straps|back strap
 Racerback
 Shoulder seam tape
 Cap toe
@@ -290,14 +344,14 @@ Welt
 Shank
 Footbed
 Sock liner
-Heel cup
+Heel cup|heel pad
 Toe spring
 Lug sole
 Spike plate
 Air bubble|air unit
 Gel insert
 Wedge
-Stiletto heel
+Stiletto heel|stiletto
 Block heel
 Kitten heel
 Platform
@@ -321,7 +375,6 @@ Cap button|squatchee
 Air holes|cap eyelets
 Snap closure
 Strapback
-Fitted cap
 Ear warmer
 Pompom
 Earflap
@@ -341,8 +394,7 @@ Reinforced heel
 Sock gusset
 Leg opening
 Leg cuff
-Waist band of underwear|underwear band
-Tie strings
+Tie strings|tie
 Bikini tie
 Swim lining
 Tank strap
@@ -382,7 +434,6 @@ Neck button
 Back button
 Shoulder button
 Hidden button placket
-Fly placket
 Concealed placket
 Half placket
 Button stand
@@ -392,7 +443,7 @@ Armhole facing
 Hem facing
 Bias binding|bias tape
 Seam allowance
-Selvedge
+Selvedge|selvage
 Pile
 Lycra panel
 Stretch panel
@@ -400,14 +451,12 @@ Elbow pad
 Knee pad
 Shoulder reinforcement
 Seat patch
-Reinforcement patch
 Name patch
 Flag patch
 Velcro patch
 Id badge loop
 Reflective piping
 Hi vis stripe
-Hood toggle cord
 Ankle zip
 Leg zip
 Cargo flap
@@ -417,7 +466,6 @@ Elastic casing
 Hem channel
 Kilt pin
 Kilt pleats
-Sporran
 Apron string
 Apron pocket
 Apron bib
@@ -429,14 +477,13 @@ Brace buttons
 Tie clip
 Tie bar
 Tie loop
-Keeper loop
+Keeper loop|belt keeper|belt keeper loop
 Tie blade
 Tie knot
 Collar pin
 Pocket square
-Boutonniere
-Lapel pin
-Buttonhole on a lapel
+Boutonniere|flower
+Lapel pin|pin|brooch
 Flower loop
 Dress train
 Veil
@@ -445,9 +492,7 @@ Sweep train
 Bow sash
 Waist seam
 Skirt panel
-Godet panel
-Tiers
-Tiered skirt
+Tiers|tiered skirt
 Ruched panel
 Shirring
 Ruching
@@ -461,16 +506,69 @@ Side slit
 Front slit
 Back slit
 Vent flap
-Kick pleat back
 Cape sleeve
 Cape back
 Train loop|bustle loop
 Bustle hook
 Wrist loop
 Finger loop
-Belt keeper
-Belt tip
-Belt end
+Belt tip|belt end
 Belt prong|buckle tongue
 Belt strap
-Belt keeper loop
+Chest|bust
+Hole
+Garter|garter belt
+Fastener|closure|fastening
+Hips|hip
+Gusset|gusset panel
+Epaulet|shoulder epaulette|epaullette
+Godet|godet panel
+Hood toggle|hood toggle cord
+Waistband|waist band of underwear|underwear band|band|waste band
+Buttonhole|buttonhole on a lapel|button whole
+Zipper|zip|ziper|dress zipper|pants zipper|jacket zipper
+Snap|popper|press stud|snap fastener
+Lining|liner|inner lining|inside lining|linning
+Leg|trouser leg
+Hem|bottom|edge|bottom hem|bottom edge
+Waist|waistline|waist line|waste
+Elbow patch|elbow
+Pom-pom|bobble
+Pocket flap|flap
+Drawcord|cord
+Kangaroo pocket|pouch|front pouch|hoodie pocket
+Fur trim|fur|fur collar|fur hood
+Trim|border|edging|decorative trim
+Pattern|design|polka dots
+Graphic|picture|image
+Patch|badge
+Care label|washing label|care tag|wash label|laundry tag|washing tag|care instructions
+Suspender|braces
+Zipper pull|zip pull|zipper tab|zipper handle
+Zipper teeth|teeth|zip teeth
+Shoulder pad|pad
+Fabric|denim|silk|polyester|linen|textile
+Velcro|velcro strap
+Button|shirt button
+Fly|trouser fly|pants fly|pant fly
+Spare button|extra button
+Boning|stays|whalebone
+Brand name|brand|brand tag
+Foot|feet
+Neck|neck hole|head hole|hole for your head|hole for head
+Sleeve hole|hole for arms
+Shoelace|shoe string|shoe laces
+Drawstring|draw string|sweatshirt string
+Collar|coller|shirt collar
+Cuff|sleeve cuff|shirt cuff
+Tag|clothes tag|clothing tag|shirt tag
+Sleeve|sleave|arm sleeve
+Seam|seem
+Ribbing|ribs
+Sequin|sequence
+Turtleneck|turtle neck
+Hook and eye|hook and eyes|hooks and eyes
+Size tag|size
+
+[drop]
+selvage

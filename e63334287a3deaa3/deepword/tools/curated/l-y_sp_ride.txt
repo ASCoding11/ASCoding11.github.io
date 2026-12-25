@@ -35,6 +35,11 @@ snowmobile
 electric scooter
 wheelchair
 --- 30
+Car
+moped
+e-bike
+golf cart
+roller coaster
 
 [gem]
 penny-farthing
@@ -82,7 +87,6 @@ Flexible Flyer
 Snow racer
 Ski-Doo
 Airboard
-Bobsleigh
 Skibob
 Snowblades|skiblades
 Skiboard
@@ -114,7 +118,7 @@ Hybrid surfboard
 Mini mal
 Tow-in surfboard
 Hydrofoil board
-Wing foil board
+Wing foil board|wing foil
 Surf foil
 Kite foil
 Flyboard
@@ -142,26 +146,26 @@ Boneshaker
 Velocipede
 Dandy horse|hobby horse|draisine
 Trailer bike|tagalong bike
-Quadricycle|quadracycle|surrey bike
+Quadricycle|quadracycle|surrey bike|surrey
 Pedicab
-Rickshaw
+Rickshaw|cycle rickshaw
 Velomobile
 Kick bike
 Rail bike
 Handcar
 Pedal car
 Power Wheels
-Ride-on toy car
+Ride-on toy car|kids car|toy car|push car|ride on car
 Pedal tractor
-Ride-on lawn mower|riding lawn mower
+Ride-on lawn mower|riding lawn mower|lawnmower|lawn mower|ride on mower
 Green Machine
-Bumper cars
+Bumper cars|dodgem|dodgems|bumper car
 Ferris wheel
 Kiddie ride
 Miniature railway
 Steam train
 Quad bike
-Side-by-side|UTV
+Side-by-side|UTV|side by side atv
 Sand rail
 Baja bug
 Rock crawler
@@ -175,7 +179,7 @@ Drift car
 Lowrider
 Sprint car
 IndyCar
-NASCAR stock car
+NASCAR stock car|nascar|nascar car
 Touring car
 Le Mans prototype
 Rallycross car
@@ -189,7 +193,7 @@ Downhill scooter
 Trottinette
 Dirt scooter
 Mobility scooter
-Sport bike
+Sport bike|sports bike|crotch rocket
 Cruiser motorcycle
 Chopper
 Bobber
@@ -225,13 +229,13 @@ Razor scooter
 Micro scooter
 Brompton
 Peloton
-Stationary bike|exercise bike
+Stationary bike|exercise bike|gym bike
 Spin bike
 Kicksled
 Ice bike
-Sleigh
+Sleigh|horse sleigh
 Horse-drawn sleigh
-Horse carriage
+Horse carriage|horse and carriage|carriage|horse drawn carriage|horse drawn cart|horse and buggy
 Stagecoach
 Covered wagon
 Hay wagon|hayride
@@ -255,7 +259,7 @@ Runner sled
 Snow skates
 Monowheel
 Scooter board
-Shopping cart
+Shopping cart|shopping trolley|trolley
 Rollerskis
 Giant bike
 Cannondale
@@ -327,10 +331,88 @@ Electric ATV
 Kids ATV
 Youth dirt bike
 Strider bike
-Push bike
 Training bike
 Big wheel trike
 Adult tricycle
 Recumbent trike
 Hand pedal bike
-Penny skateboard|penny board skateboard
+Car|cars|automobile
+Pickup truck|truck|pick up truck
+Office chair|swivel chair|rolling chair|desk chair|wheely chair
+Three wheeler|3 wheeler|three wheeled atv
+Freeline skates|freeskates|drift skates
+Roller racer|flying turtle
+Flicker scooter|flicker|ezyroller|ezy roller
+Conference bike
+Pedal pub|party bike|beer bike|cycle pub|pedal bar
+Swamp buggy
+Tuk tuk|tuktuk|auto rickshaw
+Tractor|farm tractor
+Golfboard|golf board
+Electric wheelchair|power wheelchair
+atv|quad|quads|quad bikes
+heelys|heelies|shoes with wheels|wheelie shoes
+roller skates|skates
+tricycle|trike|trikes|three wheel bike
+cruiser bike|cruiser
+pedal go-kart|pedal cart|pedal kart|pedal karts
+soapbox car|soapbox|soap box|soapbox derby car|soap box car|soap box racer|billy cart|billycart
+foil board|hydrofoil|hydrofoil surfboard
+land yacht|blokart|land sailer
+electric unicycle|airwheel|euc
+hoverboard|self balancing scooter|self balancing board|hover board
+paddleboard|stand up paddle board|sup|sup board|paddle board
+snow scooter|ski scooter
+plasma car|wiggle car|wigglecar|swing car|swivel car|twist car
+elliptigo|elliptical bike
+golf cart|golf buggy
+ice skates|ice blades|iceskates|ice skate
+rollerblades|blades|inline skate|roller blades|roller blade
+tandem bike|tandem|two person bike
+kick scooter|push scooter|razor
+ripstik|ripstick|rip stick|rip stik|wave board
+bobsled|bobsleigh|bob sled
+penny board|penny skateboard|penny
+moped|motor scooter|motorized scooter|motorised scooter|motorscooter
+bike|bikes|pedal bike|push bike|bycicle
+scooter|scooters|skooter
+skateboard|skate board|skateboards
+motorcycle|motor cycle|motorcycles|motor bike
+dirt bike|dirtbike|trail bike|motorcross bike
+sled|sleds|snow sled
+skis|ski|skies|snow skis
+snowboard|snow board|snowboards
+surfboard|surf board|surfboards
+go-kart|gokart|go cart|gocart|kart|go karts
+mountain bike|mtb|mountain bicycle
+electric scooter|electric scooters|escooter
+snowmobile|snow mobile|skidoo|snow machine
+jet ski|jetski|jet skis
+unicycle|one wheel bike
+longboard|long board|longboards
+race car|racing car|racecar
+monster truck|monster trucks
+wheelchair|wheel chair
+bmx|bmx bicycle
+dune buggy|beach buggy|sand buggy
+kneeboard|knee board
+e-bike|ebike|e bikes|electric bicycle
+wagon|red wagon|wagons
+skimboard|skim board
+wakeboard|wake board
+roller coaster|rollercoaster
+boogie board|boogyboard|body board
+water skis|waterskis
+formula 1 car|f1|formula one car
+dog sled|dogsled|husky sled
+chariot|chariots
+luge|luge sled
+skeleton sled|skeleton board
+segway|segways
+snow tube|tube|snow tubes
+balance bike|toddler bike
+big wheel|big wheels|big wheel bike
+kiteboard|kite board
+
+[drop]
+ripstick

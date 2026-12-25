@@ -27,7 +27,12 @@ Decorator crab
 Porcelain crab
 Vampire crab
 Christmas Island red crab
-Mr. Krabs
+Jonah crab
+Brown crab
+Soldier crab
+Blue swimmer crab
+Imitation crab
+Mangrove crab
 
 [gem]
 Boxer crab
@@ -62,8 +67,7 @@ Mangrove horseshoe crab
 Tri-spine horseshoe crab
 Atlantic horseshoe crab
 Samurai crab
-Purple pincher hermit crab
-Ruggie hermit crab
+Ruggie hermit crab|ruggie
 Indonesian hermit crab
 Red reef hermit crab
 Blue knuckle hermit crab
@@ -127,26 +131,12 @@ Kiwa crab
 Hydrothermal vent crab
 Deep-sea king crab
 Freshwater pom pom crab
-Jimmy crab
-Sook
-Peeler crab
+Jimmy crab|jimmy
+Sook|she crab|female crab
+Peeler crab|peeler
 Buster crab
 River crab
 Beach crab
-Sebastian
-Tamatoa
-Krabby
-Kingler
-Crabrawler
-Crabominable
-Klawf
-Dwebble
-Crustle
-Crabmeat
-Sidestepper
-Huckit Crab
-Ferris the crab
-Karkinos
 Cancer the crab
 Sesarma crab
 Red mangrove tree crab
@@ -187,7 +177,6 @@ Epialtid crab
 Pisa crab
 Macropodia crab
 Sea urchin crab
-Boxing crab
 Panopeus crab
 Xantho crab
 Atergatis crab
@@ -223,7 +212,7 @@ Big-handed crab
 Marbled rock crab
 Mediterranean shore crab
 Mouthless crab
-Imitation crab|crab stick|kanikama
+Imitation crab|crab stick|kanikama|fake crab
 Pacific ghost crab
 Red swimming crab
 Pelagic swimming crab
@@ -236,3 +225,21 @@ Purple rock crab
 Smooth shore crab
 Thai devil crab
 Red mangrove crab
+Christmas Island red crab|christmas island crab
+King crab|alaskan crab
+Snow crab|alaskan snow crab|opilio crab
+Blue crab|chesapeake crab|blue claw crab|blueclaw crab|blue claw|louisiana blue crab
+Swimming crab|swimmer crab
+Dungeness crab|dungeonous crab|dungeon crab|dungeoness crab|dungeonness
+Tasmanian giant crab|giant crab
+Mud crab|sri lankan crab
+Heikegani|samurai
+Hermit crab|hermet crab|hermant crab
+Horseshoe crab|horse shoe crab|horseshoe
+Boxer crab|boxing crab
+Caribbean hermit crab|purple pincher hermit crab
+
+[drop]
+opilio crab
+crab
+mr krabs

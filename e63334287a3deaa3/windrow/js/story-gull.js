@@ -801,7 +801,7 @@
     name: 'Gull Point',
     premise: 'A lighthouse keeper\'s garden on a windy headland, where the gusts move the leaves too.',
     intro: 'The garden at Gull Point opens to visitors next week. The wind has other plans.',
-    introDo: function (touch) { return touch ? 'Hold Rake to drag the leaves. Now and then the wind lends a hand.' : 'Hold the left mouse button to rake. Now and then the wind lends a hand.'; },
+    introDo: function (touch, pad) { return pad ? 'Hold {k} to drag the leaves. Now and then the wind lends a hand.' : touch ? 'Hold Rake to drag the leaves. Now and then the wind lends a hand.' : 'Hold the left mouse button to rake. Now and then the wind lends a hand.'; },
     card: { color: '#2f6f8f' },
     grid: { x0: -16, z0: -44, w: 128, h: 236 },
     grounds: [
@@ -888,7 +888,7 @@
     start: { up: { rake: 1, rakePush: 1 }, tool: 1, seen: { grab: 1, bin: 1, chute: 1, shop: 1 } },
     upgrades: [
       { id: 'hurdles', name: 'Hurdles', text: 'Woven panels to set down against the wind: more with each level', costs: [80, 180, 360], show: function (st, isOpen) { return isOpen(SIGNAL); },
-        bought: function (ctx, lv) { if (lv === 1) ctx.say(ctx.T(ctx.touch ? 'Tap Set to put a hurdle down where you look; Lift picks it up. Leaves pile up against them.' : 'Click to set a hurdle down where you look; right-click lifts it. Leaves pile up against them.'), 12); else ctx.toast(ctx.T('You can set {n} hurdles now', { n: HMAX[lv] })); } },
+        bought: function (ctx, lv) { if (lv === 1) ctx.say(ctx.T(ctx.pad ? '{rt} sets a hurdle down where you look; {lt} picks it up. Leaves pile up against them.' : ctx.touch ? 'Tap Set to put a hurdle down where you look; Lift picks it up. Leaves pile up against them.' : 'Click to set a hurdle down where you look; right-click lifts it. Leaves pile up against them.', ctx.pad), 12); else ctx.toast(ctx.T('You can set {n} hurdles now', { n: HMAX[lv] })); } },
       { id: 'glass', name: 'Barometer', text: 'Shows on your HUD when the next gust is due', costs: [45], show: function (st, isOpen) { return isOpen(KITCHEN); },
         bought: function (ctx) { ctx.toast(ctx.T('The barometer shows when the next gust is due')); } }
     ],
@@ -913,7 +913,7 @@
           return { hits: 1 };
         }
         if (!how.press) return null;
-        if (HS.length >= max) { ctx.say(ctx.T(ctx.touch ? 'All your hurdles are out: tap Lift to pick one up' : 'All your hurdles are out: right-click one to lift it'), 3); ctx.Audio.no(); return null; }
+        if (HS.length >= max) { ctx.say(ctx.T(ctx.pad ? 'All your hurdles are out: {lt} picks one up' : ctx.touch ? 'All your hurdles are out: tap Lift to pick one up' : 'All your hurdles are out: right-click one to lift it', ctx.pad), 3); ctx.Audio.no(); return null; }
         if (why) { ctx.say(ctx.T(why === 2 ? 'Too close: step back a little' : 'Set it down on open ground'), 2.5); ctx.Audio.no(); return null; }
         if (WR.strands(cells).length) { ctx.say(ctx.T('That would shut some leaves in'), 3); ctx.Audio.no(); return null; }
         putHurdle(aim.x, aim.z, aim.a, cells, ctx, false); saveHurdles(ctx); s.said = s.said || {}; s.said.hset = 1;
@@ -1061,7 +1061,7 @@
     hint: function (ctx) {
       var st = ctx.state, s = st.story;
       if (st.done[LOOKOUT] && !s.lit) return ctx.T('Light the lamp at the lighthouse door');
-      if (st.up.hurdles && !(s.said && s.said.hset) && !st.done[ctx.area] && (ctx.area === SIGNAL || ctx.area === LOOKOUT)) return ctx.T(ctx.touch ? 'Tap the hurdles, then Set to put one down where you look' : 'Pick the hurdles from the tool bar, then click to set one where you look');
+      if (st.up.hurdles && !(s.said && s.said.hset) && !st.done[ctx.area] && (ctx.area === SIGNAL || ctx.area === LOOKOUT)) return ctx.T(ctx.pad ? 'Pick the hurdles from the tool bar, then {rt} sets one down where you look' : ctx.touch ? 'Tap the hurdles, then Set to put one down where you look' : 'Pick the hurdles from the tool bar, then click to set one where you look', ctx.pad);
       return null;
     },
     onClear: function (ai, ctx) {
@@ -1115,6 +1115,10 @@
   if (window.BackRoomLang) BackRoomLang.add({
     'A lighthouse keeper\'s garden on a windy headland, where the gusts move the leaves too.': 'El jardín del farero en un cabo ventoso, donde las ráfagas también mueven las hojas.',
     'The garden at Gull Point opens to visitors next week. The wind has other plans.': 'El jardín de Gull Point abre a los visitantes la semana que viene. El viento tiene otros planes.',
+    'Hold {k} to drag the leaves. Now and then the wind lends a hand.': 'Mantén {k} para arrastrar las hojas. De vez en cuando el viento te echa una mano.',
+    '{rt} sets a hurdle down where you look; {lt} picks it up. Leaves pile up against them.': '{rt} pone una valla donde miras; {lt} la quita. Las hojas se amontonan contra ellas.',
+    'All your hurdles are out: {lt} picks one up': 'Todas tus vallas están puestas: {lt} quita una',
+    'Pick the hurdles from the tool bar, then {rt} sets one down where you look': 'Elige las vallas en la barra de herramientas y {rt} pone una donde miras',
     'Hold Rake to drag the leaves. Now and then the wind lends a hand.': 'Mantén Rastrillo para arrastrar las hojas. De vez en cuando el viento te echa una mano.',
     'Hold the left mouse button to rake. Now and then the wind lends a hand.': 'Mantén el botón izquierdo del mouse para rastrillar. De vez en cuando el viento te echa una mano.',
     'Keeper\'s Yard': 'Patio del farero', 'Kitchen Garden': 'Huerta', 'Signal Lawn': 'Prado de señales', 'The Lookout': 'El Mirador',

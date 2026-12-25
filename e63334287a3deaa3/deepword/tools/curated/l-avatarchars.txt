@@ -116,8 +116,6 @@ professor zei
 tom-tom
 huu
 
-[deep]
-
 [add]
 Yasuko
 Kanto
@@ -212,12 +210,12 @@ tonraq|tonrak
 arnook|chief arnook
 kuzon|kuzon the friend
 # ---- Avatar: The Last Airbender
-Foaming Mouth Guy|the foaming mouth guy|foamy mouth guy|foaming at the mouth guy|foam guy
+Foaming Mouth Guy|the foaming mouth guy|foamy mouth guy|foaming at the mouth guy|foam guy|foaming mouth man
 Hawky|hawky the messenger hawk
 The Hippo|hippo|the big bad hippo|big bad hippo
 Aunt Wu|auntie wu
 Lo and Li|li and lo|lo|li
-Chong|chong the nomad|secret tunnel guy|the secret tunnel guy
+Chong|chong the nomad|secret tunnel guy|the secret tunnel guy|chong secret tunnel
 Professor Zei|zei
 Tom-Tom|tom tom|tomtom
 Huu
@@ -225,7 +223,7 @@ Bato|bato of the water tribe
 Hahn
 Master Yu
 Xin Fu
-Lao Beifong|tophs dad|tophs father
+Lao Beifong|tophs dad|tophs father|tophs parents
 Poppy Beifong|tophs mom|tophs mother
 Tyro
 Lieutenant Jee|jee
@@ -255,7 +253,7 @@ Tho
 Due
 Slim|slim the catgator
 Fang|fang the dragon|rokus dragon
-Ran and Shaw|the dragon masters|ran|shaw|the masters
+Ran and Shaw|the dragon masters|ran|shaw|the masters|firebending masters|the firebending masters
 Sun Warrior Chief|the sun warrior chief
 Ham Ghao
 Tui and La|tui|la|the moon and ocean spirits|the koi fish|ocean spirit|the ocean spirit
@@ -490,7 +488,7 @@ Admiral Chan
 Admiral Liang
 Ms. Kwan
 Headmaster
-Pirate captain
+Pirate captain|the pirates|pirates|pirate
 Pirate barker|oh
 Cabbage Corp
 Koizilla
@@ -545,9 +543,33 @@ Terra Team
 New Team Avatar
 Pengpeng
 New Ozai Society|ozai society
+toph|toff
+sokka|saka|sacka
+katara|catara|cotara|qatara
+zuko|zuku|zuka
+iroh|irow|zukos uncle|crown prince iroh
+azula|azoola|azoolah
+korra|cora
+bolin|boleen
+ty lee|tie lee
+suki|sookie|sooki
+fire lord ozai|ozi|ozay
+admiral zhao|zao
+avatar roku|roko|rocu
+princess yue|yu|yui
+amon|amond|amman
+cabbage merchant|cabbages|my cabbages man|my cabbages guy|cabbage dude|cabbage seller
+combustion man|sparky boom man|sparky
+naga|polar bear dog
+momo|winged lemur|momo the winged lemur
+appa|flying bison|the flying bison
+ursa|azulas mom|azulas mother
+pema|tenzins wife
+koh|the faceless one
+tenzin|tensen
+aang|aang the avatar|ahng|aung
+Mechanist|the inventor
 
 [drop]
 # The same person twice: "opal" is hand-written, so the data's second copy goes and its name becomes a spelling.
 opal beifong
-
-[show]

@@ -47,22 +47,22 @@ Everton de Viña del Mar
 O'Higgins
 
 [add]
-Sarmiento de Junin
+Sarmiento de Junin|sarmiento
 Platense
-Central Cordoba de Santiago del Estero
+Central Cordoba de Santiago del Estero|central cordoba
 Barracas Central
 Patronato
 Chacarita Juniors
 Temperley
 All Boys
 Estudiantes de Buenos Aires
-Atletico Rafaela
+Atletico Rafaela|rafaela
 San Telmo
 Defensores de Belgrano
 Comunicaciones
 Acassuso
-Club Atletico Guemes
-Deportivo Maipu
+Club Atletico Guemes|guemes
+Deportivo Maipu|maipu
 Estudiantes de Rio Cuarto
 Alvarado
 Ferro Carril Oeste de General Pico
@@ -74,13 +74,13 @@ Central Cordoba de Rosario
 Sarmiento de Resistencia
 Gimnasia y Tiro
 Central Norte
-Gutierrez Sport Club
+Gutierrez Sport Club|gutierrez sport
 General Paz Juniors
 Kimberley
 San Martin de Tucuman
 Leandro N. Alem
 JJ Urquiza
-Deportivo Muniz
+Deportivo Muniz|muniz
 Sportivo Barracas
 Real Pilar
 Germinal de Rawson
@@ -96,45 +96,45 @@ Barracas Athletic
 Lomas Academy
 River Plate Montevideo
 Colon FC
-Canadian Soccer Club
+Canadian Soccer Club|canadian soccer
 Mar de Fondo
 Salus
 Potencia
-Curico Unido
-Deportes Rengo
+Curico Unido|curico
+Deportes Rengo|rengo
 Independiente de Cauquenes
-Deportes Vallenar
+Deportes Vallenar|vallenar
 General Velasquez
 Real San Joaquin
 Malleco Unido
 Lautaro de Buin
 Union Temuco
 Regional Atacama
-Deportes Arica
+Deportes Arica|arica
 Ferrobadminton
 Alianza Petrolera
-Aguilas Doradas
+Aguilas Doradas|gold eagles
 Tigres FC
 Internacional de Palmira
 Itagui Ditaires
 Expreso Rojo
-Depor FC
+Depor FC|depor
 Alianza Atletico
 Comerciantes Unidos
 UTC Cajamarca
-Deportivo Coopsol
+Deportivo Coopsol|coopsol
 Los Caimanes
 Juan Pablo II College
 Carlos Stein
-Pirata FC
+Pirata FC|pirata
 Sport Rosario
 Alianza Universidad
 Defensor La Bocana
-Deportivo Llacuabamba
+Deportivo Llacuabamba|llacuabamba
 Cultural Santa Rosa
-Gualaceo SC
-Cumbaya FC
-Deportivo Azogues
+Gualaceo SC|gualaceo
+Cumbaya FC|cumbaya
+Deportivo Azogues|azogues
 Chacaritas
 Royal Pari
 Universitario de Sucre
@@ -148,17 +148,135 @@ Sportivo Iteno
 Fulgencio Yegros
 Hermanos Colmenarez
 Estudiantes de Caracas
-Angostura FC
+Angostura FC|angostura
 Deportivo Italia
 Atletico Mitre
 Huracan de San Rafael
 Juventud Unida de San Luis
 Sportivo Atenas
-Deportivo Camioneros
+Deportivo Camioneros|camioneros
 Racing de Olavarria
 Sansinena
 Independiente de Neuquen
-Deportivo Rincon
-Club Atletico Sol de Mayo
+Deportivo Rincon|rincon
+Club Atletico Sol de Mayo|sol de mayo
 Racing de Trelew
 Jorge Newbery de Comodoro Rivadavia
+Estudiantes|estudiantes de la plata|club estudiantes de la plata|estudiantes lp
+Talleres|talleres de cordoba|club atletico talleres
+Godoy Cruz|godoy cruz antonio tomba|godoy cruz de mendoza
+LDU Quito|liga deportiva universitaria de quito|liga de quito|ldu
+Junior|junior de barranquilla|atletico junior|junior barranquilla
+Universitario|universitario de deportes|club universitario de deportes|universitario de peru
+Emelec|sport emelec|club sport emelec|cs emelec
+Caracas FC|caracas|caracas futbol club
+Naval de Talcahuano|deportivo y social naval de talcahuano|club deportivo y social naval de talcahuano
+Club de Gimnasia y Esgrima La Plata|gimnasia la plata|gimnasia|gelp|gimnasia y esgrima
+Unión de Santa Fe|union|union santa fe
+Liverpool|liverpool montevideo
+Montevideo Wanderers|wanderers
+Universidad de Chile|u de chile|la u
+Universidad Católica|catolica|u catolica
+Everton de Viña del Mar|everton|everton chile
+América de Cali|america
+Deportivo Independiente Medellín|medellin|dim
+Deportes Tolima|tolima
+Barcelona SC|barcelona|barcelona guayaquil|barcelona de guayaquil
+Alianza Lima|alianza
+FBC Melgar|melgar
+Deportivo Táchira|tachira
+Instituto Atlético Central Córdoba|instituto|instituto cordoba
+Atlético Tucumán|tucuman
+Ferro Carril Oeste|ferro
+Deportivo Riestra|riestra
+San Martín de San Juan|san martin
+Montevideo City Torque|montevideo city|torque
+C.A. Progreso|progreso
+C.A. Rentistas|rentistas
+Coquimbo Unido|coquimbo
+Atlético Bucaramanga|bucaramanga
+Deportivo Pasto|pasto
+Deportivo Pereira|pereira
+Jaguares de Córdoba|jaguares
+Club Sol de América|sol de america
+Sportivo Luqueño|luqueno
+Sociedad Deportiva Aucas|aucas
+C.D. Jorge Wilstermann|wilstermann|jorge wilstermann
+CD Universidad César Vallejo|cesar vallejo|universidad cesar vallejo|ucv
+Deportivo La Guaira|la guaira
+Escuela Municipal Deportivo Binacional|binacional|deportivo binacional
+Social y de Deportes Concepción|concepcion
+C.D. Universidad de Concepción|u de concepcion
+Asociación Civil Deportivo Lara|deportivo lara|lara
+Centro Deportivo Olmedo|olmedo
+Centro Atlético Fénix|fenix montevideo
+Boca Juniors|boca jrs
+Racing Club|racing avellaneda
+San Lorenzo|san lorenzo de almagro
+Argentinos Juniors|argentinos
+Rosario Central|rosario|central
+Atlético Nacional|nacional medellin
+Millonarios|millos
+Defensa y Justicia|defensa
+Colo-Colo|colo
+CD San José|san jose
+Lima Cricket and|lima cricket
+C.A. Bella Vista|bella vista
+C.D. Cuenca|cuenca
+Social de Deportes Rangers|rangers|rangers de talca
+Boyacá Patriotas|patriotas
+Deportivo Cali|cali
+Alumni Athletic Club|alumni athletic
+Deportivo Armenio|armenio
+Deportivo Español|espanol
+Crucero del Norte Mutual Club|crucero del norte mutual
+Atlético Los Andes|los andes
+Deportivo Merlo|merlo
+Club El Porvenir|el porvenir
+Deportivo Paraguayo|paraguayo
+Deportivo Madryn|madryn
+Deportivo Laferrere|laferrere
+Deportivo UAI Urquiza|uai urquiza
+Atlético Huila|huila
+Deportes Quindío|quindio
+Deportes Iquique|iquique
+Deportivo Maldonado|maldonado
+Deportivo Petare|petare
+Cúcuta Deportivo|cucuta
+Deportes Antofagasta|antofagasta
+Club 12 de Octubre|12 de octubre
+Deportivo Anzoátegui|anzoategui
+Deportes Temuco|temuco
+Club 9 de Octubre|9 de octubre
+Deportes Melipilla|melipilla
+Atlético 3 de Febrero|3 de febrero
+Deportes Puerto Montt|puerto montt
+Deportes Copiapó|copiapo
+Deportivo Galicia|galicia
+Atlético Grau|grau
+Atlético Chalaco|chalaco
+Deportivo Rayo Zuliano|rayo zuliano
+Deportivo Colonia|colonia
+Deportes Ovalle|ovalle
+Atlético San Cristóbal|san cristobal
+Deportivo Recoleta|recoleta
+Deportivo Municipal de La Paz|municipal de la paz
+Atlético El Vigía|el vigia
+Deportivo Santaní|santani
+Deportivo Portugués|portugues
+Uruguay Athletic Club|uruguay athletic
+Deportes Aviación|aviacion
+Deportivo Los Chankas|los chankas
+
+[drop]
+estudiantes de la plata
+talleres de cordoba
+godoy cruz antonio tomba
+liga deportiva universitaria de quito
+junior de barranquilla
+universitario de deportes
+sport emelec
+caracas
+deportivo y social naval de talcahuano
+gold eagles
+real madrid

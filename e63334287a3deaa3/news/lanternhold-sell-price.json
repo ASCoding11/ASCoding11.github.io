@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Lanternhold: selling a tower pays the full 70%",
+  "tags": ["Lanternhold"],
+  "items": [
+    "Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower."
+  ],
+  "es": {
+    "Lanternhold: selling a tower pays the full 70%": "Lanternhold: vender una torre devuelve el 70% completo",
+    "Lanternhold": "Lanternhold",
+    "Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.": "Lanternhold: vender una torre devuelve el 70% completo de lo que costó. Algunas torres pagaban una moneda de menos, 118 en vez de 119 por una torre de 170."
+  }
+}

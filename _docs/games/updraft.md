@@ -11,7 +11,7 @@ The Orrery), with one checkpoint (the gate on the Crown, for anyone who has reac
 means falling until something catches you, or, beyond the gate, until the black river at the bottom carries you back
 to the gate (Three.js, Firebase Realtime Database rooms under `rooms/up-…`, same project and rules as Rumble Karts;
 Quick match uses `rooms/up-pub-1` to `up-pub-4`; invite links go through the home page as `#up-<code>`). The page
-has two scripts of its own and loads `pieces.js` and `climber.js` (how everything looks; see Models below). The
+has two scripts of its own and loads `pieces.js`, `climber.js` and `moves.js` (how everything looks and moves; see Models below). The
 first, `UpCore` (between `/*CORE-START*/` and `/*CORE-END*/`), has no DOM or Three.js in it: the movement constants
 `C` (a fixed 1/120 s step; keep them as they are, the whole course is measured against them), the collision (upright
 boxes, optionally turned or sloped, and cylinders, in an 8 m grid; the vertical move is swept, so even at full fall
@@ -231,18 +231,70 @@ of their slot).
 
 **Models (December 2026):** nothing here touches `UpCore`, so the course, the jumps and every collider are exactly
 as before. `updraft/pieces.js` (`UpPieces`) draws the world: `collider(c, …)` has a case for each platform `kind`,
-`deco` and `far` the scenery, and its pictures are painted on canvases at load; each top is flat at the collider's
+`deco` and `far` the scenery, and its pictures are painted on canvases when they are first needed; each top is flat at the collider's
 top, and shapes that stick out stay below it. `updraft/climber.js` (`UpClimber`) makes the climber, one coloured
 mesh per joint, and a look in `gear.js` is still a list of parts written for the old figure of boxes and tubes,
 which `fit` moves onto the real body (so a new skin is written the same way as before; `mask: true` marks a face
 part the Space Helmet replaces). To keep the busy first 700 m light, each stretch of the course has a simpler copy
-(`farCopy`, made by `pieces.js`'s `coarse` in idle time) that's drawn once the stretch is more than `FAR_OFF` metres
+(`farCopy`, made by `pieces.js`'s `coarse` a bit each frame) that's drawn once the stretch is more than `FAR_OFF` metres
 above or below the camera (80 on High, 55 otherwise). Triangles in view: about 160,000 on High and 110,000 on a
 phone, up from 64,000. The heat vents' columns of fire are a small shader (`ventFx`).
 
-**Big messages on an upright phone** (`#toast`) sit at 28% of the screen, so a second line ends above the climber's head
-and below the room's list of climbers.
+**The camera on a touch screen** (`followCam`, December 2026): one thumb has to jump and look, and the route turns at
+nearly every platform, so there the camera helps. While you run it comes round behind you (at most 1.5 rad/s, nothing
+within 10° of straight ahead, nothing when you run towards it); it never turns in the air, where the stick is read
+through the camera and a jump would bend, and it waits 0.7 s after your own drag. In a fall faster than 11 m/s it looks
+down, and goes back to the angle you had once you've landed. A drag that starts on Jump or Slow looks round too, past
+14 px, without letting go of the button. "Camera follows you" in Settings turns the helping off (`updraft:follow`, on
+by default; only shown on touch screens). It does nothing on computers, with a controller, in first person, in rides or
+while watching. Measured with a player who only uses the stick and Jump, upright: the next platform was on the screen
+37–78% of the time before and 88–100% now.
+
+**How the climber moves** (picture only; `UpCore` never sees it): `updraft/moves.js` (`UpMoves`) turns the 11 joints that
+`makeAvatar` builds; `poseAvatar` only calls it. Standing, walking, running, sprinting, the running leap, the windmilling
+arms of a long fall and the hard landing are real people's moves from `motionkit/`. The game doesn't load MotionKit (1.9 MB
+with its clips): `node e63334287a3deaa3/updraft/tools/bake-moves.js` puts the moves on this figure and writes them as a
+13 KB table at the end of `moves.js`. Run it again after changing which moves are used, and keep the names in `moves.js`
+and in Settings, which the licences ask for. The standing jump, the slide and the pull up onto a ledge are posed by hand,
+because the captured ones looked worse (a stiff jump, a slide flat on the back).
+- Clips play straight, with no smoothing, and only a change of move fades (0.13 s, less for a landing). The old way eased
+  every joint all the time, which let the shoes slide. The stride is as long as the ground covered (`pace`), the lower shoe
+  sets the height of the hips, and a jump goes off the foot that is down and lands on the other. Measured: the shoe on the
+  ground slides under 1 cm a frame at every speed. Before December 2026 it slid 14.6 cm at a run: that run played backwards.
+- A step is heard when a foot lands (`go` returns the count), no longer once every so many metres.
+- Other climbers' height in a jump is worked out from their path on your screen, so nothing new is sent.
+- To compare moves, film them side by side before choosing; the test plays every speed and every change of move.
+
+`st.lean` and `st.bank` tip the whole body as you speed up,
+stop and turn; other climbers bank from how fast they turn, worked out here, so nothing new is sent. In the air your
+shadow has a pale ring (`myRim`): it is how you judge a landing, and a dark spot couldn't be seen on the far side's dark
+stone. The view widens a little as a fall gets fast (not with reduced motion), and a phone buzzes on a hard landing, a
+knock and a cannon. The gold ↑ number by the zone's name is how far its end is.
+
+**What sits where on a phone** (`#toast`, `#board`, `#feed`, `#runStats`): upright, big messages are at 28% of the
+screen, under the room's list and above the climber's head; on short phones the list shows four climbers and small
+messages keep to a column on the left. Sideways, big messages are at the top between the chips (a column) and the list.
+`_tests/games/updraft.mjs` checks nine sizes with a full room and the longest zone message.
+
+**The far hills** fade into the haze at their feet (`hm.onBeforeCompile`); they used to end in a hard straight line.
+
+**Tests:** `node _tests/run.mjs updraft` (add `--prove`) and `node _tests/controls.mjs updraft`.
+
+**Starting quickly (December 2026):** the course is worked out in full at once (it's only numbers), but what you see is
+built in stretches of 48 m, the nearest first and the rest over the next frames: `buildChunk` and `makeFar` are
+generators that stop after a few milliseconds and carry on in the next frame (`buildAhead`, with more time per frame
+while you're in the menu), and the fog comes closer while a stretch in view is still missing (`keepAhead`). In
+`pieces.js` a picture is painted when something first needs it (`later`; the two big ones, `cloudsea` and `world`, a
+bit per frame before you're high enough to see them). Taking away scenery that blocks a jump means checking
+every jump, seconds of work on a phone, so the answer is written down in `CLEARED` with a tally of the course it's
+for. If you change the course, the tally no longer fits and the game works it out again on every visit (right, but
+slow): run it in an automated browser and copy `__up.U.cleared` into `CLEARED`. While paused the picture is drawn once and kept.
+A frame takes as many physics steps as its time needs (up to 0.1 s), so the game no longer slows down on a phone that
+draws under 20 pictures a second.
 
 **Spanish:** it loads `../lang.js` and its own words (and Gear's) in `updraft/es.js`; zone names, signs and Gear are
 translated. Text drawn on canvases or built in code uses `TX()` (`T` is the textures here); signs in the world are
 drawn when the course is built, so they change language on the next load. The EN | ES switch is in Settings.
+
+**Two controls lists (December 2026):** How to play has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and one for
+keys (`dl.keys.kbOnly`). When a control changes, change both.

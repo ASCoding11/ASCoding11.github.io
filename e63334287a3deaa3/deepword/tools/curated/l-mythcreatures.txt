@@ -2,7 +2,7 @@ list: mythcreatures
 # Curated answers for the list "mythcreatures" (bank file l-mythcreatures.js), in our own words. How this file works is
 # at the top of tools/curate.js. Prompts that use the list:
 #   245 | Name a mythical creature
-#   701 | Name a mythical creature with exactly six letters or fewer
+#   701 | Name a mythical creature with six letters or fewer
 # The list has about a thousand data answers, so this file ranks what people say, adds the well-known creatures the
 # data missed (ghoul, rusalka, pooka, the North American and Latin American ones), and drops data answers that
 # are not creatures: plain animals from the Chinese zodiac, gods, titans and heroes, named angels and the figures

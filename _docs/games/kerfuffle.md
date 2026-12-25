@@ -85,6 +85,9 @@ drawn once into their own canvases and slid with the camera (`strip`, `drawStrip
 use their Super and get back to the stage are in `DIFFS`), two players on one keyboard with 0 to 2 computer players
 (hidden on touch screens), and online. The menu shows a fight between four Hard computer players behind it.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Online** (Firebase Realtime Database, same project as Rumble Karts, rooms `rooms/kf-<code>`, public rooms
 `kf-pub-1…4` for Quick match, invite links `#kf-<code>` through the home page; four people to a room; the page
 already asks for `NetRelay` if it is loaded, but it does not load the relay files and `kf` is not in
@@ -139,7 +142,9 @@ sets of keys: A D W S, Space jump, J attack, I smash, K special, L shield, U gra
 and for player 2 the arrow keys with , . / ; [ and ' (or Numpad 1 to 6); with one player on the device both sets
 work. A key tapped for less than a frame still counts (`latch`). Gamepads use the standard layout (A jump, X attack,
 Y or the right stick smash, B special, shoulders shield, left trigger grab, right trigger Super, Start pause); with
-two local players the first two gamepads are players 1 and 2. On touch screens `#touch` has a stick that appears
+two local players the first two gamepads are players 1 and 2. They go through [controls.js](../site/controls.md) (`PAD`): `padInto` reads each
+player's own from `PAD.seat`, `padLatch` is what `latch` is for keys, `howHint` names keys or buttons, the shared script does the menus, and
+pulling a controller out opens the pause menu (either one with two players; online the fight carries on behind it). On touch screens `#touch` has a stick that appears
 under the left thumb and seven buttons (Grab on its own above Shield; Super, Shield, Special in the middle row;
 Smash, Jump, Attack below; Super glows when the bar is full); sideways they sit over the bottom corners and the
 camera keeps the fight between them (`PADL` and `PADR` in `resize` are what the stick and the Super and Smash
@@ -173,3 +178,5 @@ sets. `window.SmashLooks` lends the game's drawing to the Locker (`on(ctx, fn)` 
 moment). `window.KERFUFFLE` (also `window.SMASHDUDES`) exposes the state for tests, including `sim(cfg, frames)`,
 which plays a match between computer players as fast as it can and returns who was knocked out at what damage
 (useful when changing a move's numbers), and `tin`, the touch input, which tests can set.
+
+**The notch:** the menu's `.inner` keeps at least the phone's own left margin (`safe-area-inset-left`), as the touch buttons do.

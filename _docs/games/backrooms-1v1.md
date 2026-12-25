@@ -35,6 +35,9 @@ been answered again for a moment before judging anyone. The page doesn't leave t
 browser shows the page again (Back and Forward), which then counts as out of touch. Players who join mid-match wait in the lobby or watch until the next one, and dead players watch a living
 teammate (click, or tap Next on a touch screen, for the next one).
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Find tags:** once a round's fight has run for 1 minute 30 seconds (`FIND_AT`), every 15 seconds (`FIND_EVERY`) a
 name tag shows over every living player for 2 seconds (`FIND_SHOW`), through walls, with how far away they are, so
 players who can't find each other can; it pops in white, holds in the team colour and blinks out (a plain fade with
@@ -227,3 +230,9 @@ over the network, never words.
 **Phones held sideways (December 2026):** under 520 px tall the start screen is two columns, the title and name
 (`.m-head`, which is `display:contents` everywhere else) on the left and the ways into a match on the right, and the
 result is packed so Rematch and Menu fit. The pause and result screens sit above the gun slots.
+
+**Sideways phones, the top row (December 2026):** up to 900 px wide the health bars are 118 px (they end at 178 px, the score box
+starts at 184) and the slot names have no letter spacing, so SHOTGUN fits its 44 px box. Keep both if the row changes.
+
+**Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
+one for keys (`dl.keys.kbOnly`). When a control changes, change both.

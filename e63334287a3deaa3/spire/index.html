@@ -140,6 +140,12 @@ h1 span{color:var(--coral)}
 .swatches{display:flex;gap:6px;flex-wrap:wrap}
 .swatches button{width:28px;height:28px;border-radius:50%;border:3px solid var(--ink);padding:0;box-shadow:0 2px 0 var(--ink)}
 .swatches button[aria-pressed="true"]{outline:3px solid var(--violet);outline-offset:2px}
+@media (pointer:coarse){   /* one row, however narrow the phone; a tap just above or below a dot still counts */
+  .swatches{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,30px);gap:4px;justify-content:space-between;max-width:350px}
+  .swatches button{position:relative;width:auto;height:auto;min-height:0;aspect-ratio:1}
+  .swatches button::after{content:'';position:absolute;inset:-12px -5px}
+  .swatches button[aria-pressed="true"]{outline-offset:0}
+}
 .roomrow{display:flex;gap:10px;margin-top:10px}
 .roomrow .field{flex:1}
 .solo{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2361,7 +2367,7 @@ function onFinish(){
     showResults('Obby complete!','All '+OBBY_STAGES+' stages · '+fmtTime(tm)+' this run',[],coins,xp,false);
     if(G.obbyStart===0&&window.BackRoomStats)BackRoomStats.min('obby',tm);
   }else if(G.mode==='online'&&G.rs&&G.rs.ph==='climb'&&G.t>=0){
-    const ms=Math.round(Net.now()-G.rs.t0);G.myFinMs=ms;G.finRound=G.rs.id;Net.upd({f:G.rs.id+':'+ms});
+    const ms=Math.round(Net.now()-G.rs.t0);G.myFinMs=ms;G.finRound=G.rs.id;store.set('fin',Net.room+':'+G.rs.seed+':'+G.rs.id+':'+ms);Net.upd({f:G.rs.id+':'+ms});
     banner('You made it!',fmtTime(ms/1000)+' · the clock now runs twice as fast',3);
     setTimeout(()=>{if(G.mode==='online'&&G.finished&&!G.spec)startSpectate()},2600);
   }
@@ -2732,9 +2738,11 @@ function applyRS(rs){
   // (remembered in the browser too, so reloading and rejoining the same round doesn't pay out twice)
   const ak=Net.room+':'+rs.seed+':'+rs.id;
   if(i>=0&&G.awarded!==rs.id&&store.get('awarded','')===ak)G.awarded=rs.id;
-  if(i>=0&&G.awarded!==rs.id){
+  // only a climb this browser finished itself pays, at the time it measured (kept in the browser, so a reload still gets paid)
+  const fk=String(store.get('fin','')),ms=fk.startsWith(ak+':')?+fk.slice(ak.length+1):0;
+  if(i>=0&&G.awarded!==rs.id&&ms>0){
     G.awarded=rs.id;store.set('awarded',ak);const coins=25+Math.max(0,15-5*i),xp=80+10*rs.n;addCoins(coins,(i+1)+ordinal(i+1)+' to the top');addXp(xp);profile.towers++;
-    const ms=rs.fin[i][1]/1000;if(!profile.best.tower||ms<profile.best.tower)profile.best.tower=r2(ms);saveProfile();
+    if(!profile.best.tower||ms/1000<profile.best.tower)profile.best.tower=r2(ms/1000);saveProfile();
   }
   if(G.host)renderHostBox();
 }
@@ -2886,6 +2894,8 @@ let pauseShownAt=0;
 function pauseSubText(){return G.mode==='online'?(Net.isPublic?'Public tower':'Room '+(Net.room||'').replace(/^tw-/,''))+' · the clock keeps running':G.mode==='obby'?'Obby · stage '+(G.cp+1)+' · the clock is stopped':G.mode==='practice'?'Practice · '+T(G.W.name):T(G.W.name)+' · the clock is stopped'}
 // The pause line holds the tower's name: rebuilt when the language changes (lang.js).
 document.addEventListener('backroom:lang',()=>{if(G.pauseOpen)$('pauseSub').textContent=pauseSubText()});
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode!=='online'&&!G.pauseOpen)showPause()});
 function showPause(){
   if(!playing())return;
   G.paused=G.mode!=='online';G.pauseOpen=true;pauseShownAt=performance.now();

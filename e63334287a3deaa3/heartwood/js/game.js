@@ -93,7 +93,8 @@
     A.init();
   });
   addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
-  addEventListener('blur', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
+  function letGo() { keys = {}; stick = null; mouse = null; $('joy').hidden = true; }
+  addEventListener('blur', letGo);
   document.addEventListener('tycoon:shop', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
   // a rewarded ad (tycoon-ads.js) pauses the camp and its sound while it plays
   document.addEventListener('tycoon:ad', function (e) {
@@ -777,6 +778,8 @@
   // what comes down the river this time; 'New:' only the first time
   function runName(lv) { var L = core.river.twist(lv), s = t(L.name); return lv > L.from ? cap1(s.replace(/^(New|Nuevo): /, '')) : s; }
   // on a phone held upright the goal sits at the bottom too, and wraps to two lines on long goals: keep the buttons above it
+  // (measured four times a second, and at once when a button or the goal changes: on every frame it made the phone lay the whole page out again)
+  var ACT = ['padBtn', 'smallBtn', 'buyNow', 'getCash', 'picks', 'runBox'], boxT = 0, boxK = '';
   function placeBuy() {
     var b = $('padBtn').hidden && $('smallBtn').hidden && $('buyNow').hidden && $('getCash').hidden && $('picks').hidden && $('runBox').hidden ? null : $('act');
     if (!b) return;
@@ -964,7 +967,7 @@
     W.goal = core.goal();
     W.update(real, clock);
     W.render();
-    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); updateAct(); updateSmall(); placeBuy(); placeHint(); placeBox();
+    updateCash(real); updateGoal(); updateLabels(); updateShopBits(); updateAct(); updateSmall(); if (--boxT <= 0 || boxK !== (boxK = ACT.map(function (id) { return $(id).hidden ? 0 : 1; }).join('') + goalKey)) { boxT = 15; placeBuy(); placeHint(); placeBox(); }
     if (started && !overlayOpen() && $('banner').hidden) {
       if (news.length) news.shift()();
       else if (core.tellServe()) banner(t('Customers are waiting!'), t('Stand at the counter to serve them. Later on a cashier can do it'), '', 5);
@@ -1146,7 +1149,7 @@
     if (!o) { $('sImpMsg').textContent = t('That save text could not be read.'); return; }
     save(); store.shelve(S().life); takeSave(o); toast(esc(t('Save loaded')));
   });
-  function takeSave(o) { core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; W.resetPeople(); W.snap(); applyQuality(); setMute(S().set.mute); closeSettings(); }
+  function takeSave(o) { core.load(o); core.touch(Date.now()); T.sci = !!S().set.sci; cashShown = S().cash; campT = 0; campHush = false; W.resetPeople(); W.snap(); applyQuality(); setMute(S().set.mute); closeSettings(); }
   // the camps from before a fresh start (tycoon.js, OLD GAMES)
   $('sOld').addEventListener('click', function (e) {
     var b = e.target.closest('[data-old]'); if (!b) return;
@@ -1164,15 +1167,16 @@
   $('wpNo').addEventListener('click', function () { askWipe(false); });
   $('wpYes').addEventListener('click', function (e) {
     if (e.timeStamp - wipeAt < 500) return;   // the second half of a double tap does not answer (timeStamp: when it was tapped, however late a slow laptop gets to it)
-    var set = S().set; save(); store.shelve(S().life); store.wipe(); core.reset(false); S().set = set; cashShown = 0; W.resetPeople(); W.snap(); save(); askWipe(false); closeSettings(); toast(esc(t('A fresh start')));
+    var set = S().set; save(); store.shelve(S().life); store.wipe(); core.reset(false); S().set = set; cashShown = 0; campT = 0; campHush = false; W.resetPeople(); W.snap(); save(); askWipe(false); closeSettings(); toast(esc(t('A fresh start')));
   });
+  if (!document.documentElement.requestFullscreen) $('sFull').hidden = true;   // (an iPhone can't)
   $('sFull').addEventListener('click', function () { var el = document.documentElement; if (document.fullscreenElement) document.exitFullscreen(); else if (el.requestFullscreen) el.requestFullscreen().catch(function () {}); });
   document.addEventListener('backroom:lang', function () { goalKey = ''; labelKeys = {}; shopKey = ''; boostKey = ''; crewKey = ''; lgKey = ''; chipKey = ''; if (!$('jobs').hidden) drawJobs(); if (!$('hall').hidden) drawHall(); if (!$('lgAsk').hidden) askCamp(true); if (!$('wipe').hidden) askWipe(true); syncSettings(); });
 
   // ---------------------------------------------------------------- saving and coming back
   document.addEventListener('visibilitychange', function () {
     if (T.stale) return;
-    if (document.hidden) { save(); return; }
+    if (document.hidden) { letGo(); save(); return; }
     last = performance.now();
     var r = core.offline(Date.now());
     core.ev.length = 0;
@@ -1180,6 +1184,7 @@
     else save();
   });
   addEventListener('pagehide', save);
+  T.watchGL(canvas, save);
 
   // ---------------------------------------------------------------- dev tools (local or a test browser only)
   var devEl = $('dev'), zoomK = 1;

@@ -145,7 +145,7 @@ for (const game of ['odd-one-out', 'sketchy']) test(`${game}: a page put aside a
   await begin(ps); const b = ps[1]; await aside(b); ok(await until(() => b.eval(c => document.getElementById('room').value === c && document.getElementById('room').offsetWidth > 0, code).catch(() => false), 12000), 'the page is not back at its menu with the room filled in'); ok(await join(b, code), 'could not join again'); ok(await until(() => agree(ps), 15000), 'not in the same round again: ' + await both(ps));
 });
 test('kerfuffle: nothing is left behind when everyone has gone', { game: 'kerfuffle', players: 2 }, async ({ lab, ps: [a, b], room, ok }) => {
-  await fight([a, b]); await b.eval(v => KERFUFFLE.Net.send({ type: 'pr', v }), a.uid); await b.page.goto('about:blank'); await a.page.goto('about:blank');
+  await fight([a, b]); await b.eval(v => KERFUFFLE.Net.send({ type: 'pr', v }), a.uid); await sleep(400); await b.page.goto('about:blank'); await a.page.goto('about:blank');
   const all = async () => (await lab.db('GET', 'rooms/' + room)).v; ok(await until(async () => !await all(), 12000), 'still in the database: ' + JSON.stringify(await all()).slice(0, 300));
 });
 test('kerfuffle: what a fight costs', { game: 'kerfuffle', players: 2 }, async ({ ps: [a, b], ok }) => {

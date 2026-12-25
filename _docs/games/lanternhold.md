@@ -19,7 +19,7 @@ seconds between waves), `EN` (Gloomling; Skitter, fast; Shellback, armour 7 take
 always goes through; Duskmoth, flies straight at the lantern; Splitblob, splits into three Bloblets; Mender, heals
 the Gloom near it 5% a second; Gloomwarden, the boss on every 10th wave, armoured, slow, and calls two Skitters
 every 5 s), `TW` (Bolt Spire, quick single shots, two at once at level 3; Thumper, lobbed blasts that hurt groups,
-ground only; Frost Bell, rings out to slow and chip everything near it, bosses half as much; Spark Slither Snake,
+ground only; Frost Bell, rings out to slow and chip everything near it, bosses half as much; Spark Coil,
 lightning that jumps between enemies; Sky Lance, flyers only, splash on nearby flyers; Sun Lens, a long beam that
 ignores armour), each with three levels (`lv`: range, damage, seconds between shots and the upgrade's cost) and a
 target mode (First, Last, Strong, Close). Selling gives back 70% of what went into the tower (`SELL`).
@@ -60,10 +60,32 @@ shadows, or Fast; Fast is the default on touch screens), `sound`, `room` (the la
 `best:<map id>:<difficulty>`, the best wave held. **stats.js:** `max('wave', waves held)` and `add('bosses', n)`;
 the Leaderboards show Most waves held and Gloomwardens beaten.
 
-**Touch:** shown only on touch screens (`body.touch`): tap a tower button, tap a tile to see the tower there, tap it
-again to build; drag to move the board, pinch to zoom. The camera fits the board into the space the HUD leaves
-(`fitCam`, `measureHud`), and on an upright phone the wave box becomes a row under the top bar and the dock gets
-compact.
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
+**Touch:** `body.touch`, on touch screens: tap a tower button, tap a tile to see the tower there, tap it again to build; or drag
+the tower from its button onto the board (`dragTower`): it shows 46 px above the fingertip and is built where the finger lifts,
+and back over the buttons nothing is built. Drag to move the board, pinch to zoom, and the finger that stays after a pinch goes on
+moving it. The HUD's buttons don't wait for the browser's click, which only comes for the first finger on the glass: `hudF` keeps
+every finger, a tower, the speed and the aim count at once (`NOWB`), the rest when the finger lifts on the button. A mouse that
+moves or clicks turns the touch layout off again (a laptop with a touch screen), a finger on the board turns it on. The camera fits
+the board into the space the HUD leaves (`fitCam`, `measureHud`), and on an upright phone the wave box becomes a row under the top
+bar and the dock gets compact.
+
+**Controls.** Controllers go through [controls.js](../site/controls.md) (`PAD`, read at the top of every frame; `padStep`,
+`padPress`). The left stick glides a pointer over the board and rests it on a tile when let go, the D-pad steps one tile and
+repeats; both go along the screen, whichever way the board is turned (`G.yaw`). It is `G.hover`, the same as the mouse, so
+teammates see it too. A builds, picks a tower, or on open grass takes the tower you had last; B lets go; LB and RB choose the
+tower, X upgrades, Y changes the aim, View sells, RT sends the wave, LT is the speed, the right stick zooms. The pause menu gets a
+Give 50 gold button for each teammate (`#pGive`, only with a controller). Keys: 1 to 6 and F and U go by what is printed on the
+key, or by its place where the browser gives no such character; with Ctrl, Cmd or Alt held the game does nothing. The team list
+(`renderTeam`) only makes its rows again when somebody comes, goes or changes name, because a +50 button that is replaced between
+the press and the release never gets its click. Test: `node _tests/controls.mjs lanternhold`.
+
+**Sideways phones (December 2026):** the note about the tower you picked (`#hint`) sits on the water at the left, not over the
+tiles you are told to tap. Under 700 px wide the wave box is a narrow column at the right, and `measureHud()` leaves it out of the
+fit there, so the island is about twice as big. Wider ones have it in the gap between the gold and the speed button, counted from the
+notch, so it never lies on the gold.
 
 **Drawing** (looks only: nothing in the rules, saves or messages reads a shape): `pieces.js` (`LanternPieces`, `K`
 in the page) makes the six towers at three levels each, the eight Gloom, and the bolts, lances and cannonballs; its
@@ -103,3 +125,6 @@ item names are in `lanternhold/es.js`.
 
 **Phones:** the tower buttons have no room for names, so tapping one puts the tower's name and what it does above the how-to
 line (`startPlacing()`), before you pay for it.
+
+**Loudness on a phone (December 2026):** the master gain is .95 on a touch screen and .32 on a computer. At .32 the game was about 9 dB
+quieter on a phone speaker than the other games, and it has a sound switch but no volume slider.

@@ -11,7 +11,8 @@ nothing copies the look of another volleyball game.
 **Modes**: Vs Bots (Doubles, the default, or One-on-one; four levels, Easy, Normal, Hard and Expert, with your
 win–loss record against each, kept apart for doubles) and 2 Players (Partners against two bots, Rivals each with a
 bot partner, or 1v1; P1 on A/D to move, W or Q to jump, Space or E to hit; P2 on the arrows (or J, L, I, K), Up, I
-or U to jump, `/`, `.` or O to hit; or two controllers, the first one P1; every key can be changed under Change
+or U to jump, `/`, `.` or O to hit; or two controllers through [controls.js](../site/controls.md), the first one
+P1, each picking their own player; every key can be changed under Change
 keys; the menu and the pause screen show both players' keys). Against the bot either player's keys work. Matches are
 Quick (first to 7), Standard (first to 15) or a Full match (best of three sets to 21, 21 and 15, not online), always
 win by 2, on one of three beaches (Noon, Sunset, Night under floodlights; a look only, the rules are the same).

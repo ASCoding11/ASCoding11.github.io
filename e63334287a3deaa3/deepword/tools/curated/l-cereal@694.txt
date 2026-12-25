@@ -1,4 +1,4 @@
-prompt: 694 | Name a breakfast cereal with an animal, a colour or a shape in its name
+prompt: 694 | Name a breakfast cereal with an animal, a colour or a shape in its name (flakes, hoops and stars count)
 # The filter is a loose net of words: it catches mascots that are not in the name (Trix, Lucky Charms, Cap'n
 # Crunch, Count Chocula), every "honey", "coco", "krispies" and "bran", and the "red" hidden inside "shredded".
 # This file holds the prompt to its own question. [drop] takes out the boxes with no animal, colour or shape in

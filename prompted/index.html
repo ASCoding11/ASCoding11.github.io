@@ -250,6 +250,12 @@ details.box>div{padding:0 12px 12px}
 .toast{position:fixed;left:16px;right:16px;bottom:max(20px,env(safe-area-inset-bottom));width:fit-content;margin:0 auto;z-index:60;background:var(--ink);color:var(--ground);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:14px;max-width:calc(100vw - 32px);font-size:15px;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 dialog[open] .toast{bottom:84px}
 .toast button{background:none;border:1px solid currentColor;border-radius:8px;padding:6px 10px;color:inherit;cursor:pointer;font-weight:600;white-space:nowrap}
+/* windows and messages come in with a quick fade and rise, and leave at once */
+@media (prefers-reduced-motion:no-preference){
+  dialog,.toast{transition:opacity .15s ease-out,transform .22s cubic-bezier(.16,1,.3,1)}
+  dialog::backdrop{transition:background-color .18s}
+  @starting-style{dialog[open]{opacity:0;transform:translateY(12px)}dialog[open]::backdrop{background-color:transparent}.toast{opacity:0;transform:translateY(12px)}}
+}
 .how{margin-top:0}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
@@ -452,8 +458,16 @@ const MAX_VERSIONS = 30;
 /* ---------- state ---------- */
 const KEY = 'prompted:v1';
 function defaults(){ return {v: 1, schools: [], essays: []}; }
+let fixed = [];   // schools whose saved deadline was just corrected, to say so once
+let seen = null;   // the saved text this tab last read or wrote (above `let S = load()`, which uses it)
+let rev = '', from = '', was = null;   // that save's id, the id of the one it was built on, and (if this tab wrote it) that one's text
+function read(raw){ const f = fixed; fixed = []; try { return tidy(JSON.parse(raw)); } catch (e) { return null; } finally { fixed = f; } }
+// a save that can't be read (damaged, or from a newer page) is put aside before anything writes over it
+function aside(raw){ try { localStorage.setItem(KEY + ':unread', raw); } catch (e) {} }
 function load(){
-  try { const s = tidy(JSON.parse(localStorage.getItem(KEY))); if (s) return s; } catch (e) {}
+  let raw = null;
+  try { raw = seen = localStorage.getItem(KEY); const s = tidy(JSON.parse(raw)); if (s) { rev = s.rev || ''; from = s.from || ''; return s; } } catch (e) {}
+  if (raw) { aside(raw); setTimeout(() => toast('Your saved work couldn\u2019t be read. A copy is kept: download it before you go on.', 'Download', () => download('prompted-unread.json', raw, 'application/json')), 0); }
   return defaults();
 }
 /* saved work or a backup, with anything missing or damaged filled in so it can always be shown; null if it isn't one */
@@ -481,11 +495,14 @@ function tidy(s){
   });
   return s;
 }
-let fixed = [];   // schools whose saved deadline was just corrected, to say so once
 let S = load();
 let saveWarned = false;
 function save(){
-  try { localStorage.setItem(KEY, JSON.stringify(S)); }
+  try {
+    const now = localStorage.getItem(KEY);
+    if (now && now !== seen) takeIn(now);   // another tab saved since this one last looked: put its work with ours before writing
+    const id = uid(), out = JSON.stringify({...S, rev: id, from: rev}); localStorage.setItem(KEY, out); was = seen; seen = out; from = rev; rev = id; return true;
+  }
   catch (e) { if (!saveWarned) { saveWarned = true; toast('Your browser blocked saving. Download a backup before you close this tab.'); } }
 }
 
@@ -935,10 +952,10 @@ function snapshot(label){
 function touch(){
   cur.updated = Date.now();
   $('#edSaved').textContent = 'Saving…';
-  clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; save(); $('#edSaved').textContent = 'Saved'; }, 350);
+  clearTimeout(saveT); saveT = setTimeout(() => { saveT = null; $('#edSaved').textContent = save() ? 'Saved' : 'Not saved'; }, 350);
 }
 /* closing the tab, or switching apps on a phone, right after typing: save the last words now */
-function flush(){ if (saveT && cur) { clearTimeout(saveT); saveT = null; save(); $('#edSaved').textContent = 'Saved'; } }
+function flush(){ if (saveT && cur) { clearTimeout(saveT); saveT = null; $('#edSaved').textContent = save() ? 'Saved' : 'Not saved'; } }
 addEventListener('pagehide', flush);
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); });
 $('#edText').addEventListener('input', () => {
@@ -1035,7 +1052,7 @@ document.addEventListener('click', ev => {
     case 'import-json': $('#importFile').click(); break;
     case 'erase':
       if (!confirm('Erase every school, prompt and draft from this browser? Download a backup first if you might want them back.')) return;
-      S = defaults(); save(); render(); dataMsg(''); toast('Everything erased.'); window.scrollTo({top: 0, behavior: 'smooth'}); break;
+      S = defaults(); save(); try { localStorage.removeItem(KEY + ':unread'); } catch (e) {} render(); dataMsg(''); toast('Everything erased.'); window.scrollTo({top: 0, behavior: 'smooth'}); break;
   }
 });
 function dataMsg(t){ $('#dataMsg').textContent = t; }
@@ -1236,14 +1253,49 @@ function sayFixed(){
 /* Open in two tabs: take what the other one saved, keeping the essay that's open here as it is on this screen. */
 window.addEventListener('storage', ev => {
   if (ev.key !== KEY && ev.key !== null) return;
-  const mine = cur, school = mine && schoolOf(mine.schoolId);
-  S = load();
-  if (mine) {
-    const i = S.essays.findIndex(e => e.id === mine.id); if (i >= 0) S.essays[i] = mine; else S.essays.push(mine);
-    if (!schoolOf(mine.schoolId)) S.schools.push(school);
-  }
+  let now = null; try { now = localStorage.getItem(KEY); } catch (e) {}
+  if (now && now !== seen && takeIn(now)) save();
   render(); if ($('#dlgLib').open) renderLib();
 });
+/* Put what another tab saved together with this tab's work, judged against the last save both had seen. True if both saved in
+   the same instant (theirs was built on the same save as ours, and landed on it): then ours has to be saved again. */
+function takeIn(now){
+  const theirs = read(now), met = !!theirs && was !== null && theirs.from === from, last = met ? was : seen, base = (last && read(last)) || defaults();
+  seen = now; was = null;
+  if (!theirs) { aside(now); return false; }   // unreadable: this tab still has everything
+  rev = theirs.rev || ''; from = theirs.from || '';
+  weave(base, S, theirs);
+  if (cur) {
+    const put = (id, v) => { const el = $(id); if (el.value !== String(v)) el.value = v; };
+    put('#edText', cur.text); put('#edPrompt', cur.prompt); put('#edNotes', cur.notes || ''); put('#edLimit', cur.limit || ''); put('#edUnit', cur.unit);
+    put('#edType', cur.type); put('#edReq', cur.required ? '1' : '0'); put('#edStatus', cur.status); updateCount(); renderVersions();
+  }
+  return met;
+}
+/* What changed here stays, what changed there comes in, and if both rewrote one draft the other text is kept as a version. */
+function weave(base, mine, theirs){
+  const J = x => JSON.stringify(x), by = l => new Map(l.map(x => [x.id, x]));
+  const fields = (b, m, t) => new Set([...Object.keys(m), ...Object.keys(t)]).forEach(k => {
+    if (['text', 'versions', 'schools', 'essays', 'rev', 'from'].includes(k) || J(m[k]) !== J(b[k])) return;
+    if (k in t) m[k] = t[k]; else delete m[k];
+  });
+  const essay = (b, m, t) => {
+    fields(b, m, t);
+    const has = new Set((m.versions || []).map(v => v.text)), all = (m.versions || []).concat((t.versions || []).filter(v => !has.has(v.text))).sort((x, y) => x.t - y.t);
+    if (m.text === b.text) m.text = t.text;
+    else if (t.text !== b.text && (t.text || '').trim() && !m.text.startsWith(t.text) && !all.some(v => v.text === t.text)) all.push({t: Date.now(), text: t.text, label: 'From your other tab'});
+    m.versions = all.slice(-MAX_VERSIONS);
+  };
+  const list = (bl, ml, tl, one) => {
+    const B = by(bl), M = by(ml), T = by(tl);
+    return ml.filter(m => { const b = B.get(m.id), t = T.get(m.id); if (t) one(b || {}, m, t); return t || !b || m === cur || J(m) !== J(b); })   // gone there: goes here too, unless it's open or changed here
+      .concat(tl.filter(t => !M.has(t.id) && (!B.has(t.id) || J(t) !== J(B.get(t.id)))));
+  };
+  const had = by([...theirs.schools, ...mine.schools]);
+  fields(base, mine, theirs);
+  mine.schools = list(base.schools, mine.schools, theirs.schools, fields); mine.essays = list(base.essays, mine.essays, theirs.essays, essay);
+  mine.essays.forEach(e => { const s = had.get(e.schoolId); if (s && !mine.schools.some(x => x.id === s.id)) mine.schools.push(s); });   // a kept essay keeps its school
+}
 render();
 sayFixed();
 // A shared …/prompted/#sample link opens the example, but only for someone with no schools of their own yet.

@@ -91,8 +91,6 @@ eyas
 elver
 spiderling
 
-[deep]
-
 [add]
 # More spellings for the words already here.
 puppy|puppie|pupper|puppy dog
@@ -141,7 +139,7 @@ baby|babies|babe
 # Plain words for any young animal.
 Newborn|new born|neonate
 Juvenile|juvie
-Offspring|young|progeny|young one
+Offspring|young|progeny|young one|little one
 Youngling|youngster
 Yearling
 Weanling|weaner
@@ -190,7 +188,7 @@ Ammocoete|ammocete
 # Young frogs, toads and snakes.
 Froglet
 Toadlet
-Snakelet
+Snakelet|baby snake
 
 # Insect young that have a name of their own.
 Pupa|pupae
@@ -511,7 +509,24 @@ Grubworm
 Seed oyster
 Seed mussel
 Post-smolt|post smolt|postsmolt
-[drop]
-
+Wolfling
+kitten|baby cat|baby kitten
+chick|baby bird|birdie|chickie|baby penguin|baby chicken
+cub|baby bear|baby lion|baby panda|baby tiger
+lamb|baby sheep
+fry|baby fish
+tadpole|baby frog
+pup|baby seal|baby bat|baby wolf|baby otter|baby shark|baby rat
+calf|baby elephant|baby whale|baby dolphin|baby giraffe|baby hippo
+hatchling|baby turtle|turtle hatchling|crocodile hatchling|baby crocodile|baby alligator
+kit|baby fox|baby squirrel
+infant|baby monkey|monkey baby|ape infant|baby gorilla
+pinkie|baby mouse
+joey|baby koala
+puppy|doggy|doggie|pupy|baby puppy|baby dog
+duckling|ducky
+cygnet|swanling
+foal|foul|foal horse
+fawn|phawn
 [show]
 efts|Eft

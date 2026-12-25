@@ -56,11 +56,6 @@ lesotho
 eswatini
 tuvalu
 
-[deep]
-# Nothing to list: the six small realms that share Britain's king and that no line above names (Grenada, Saint
-# Lucia, Saint Vincent and the Grenadines, Antigua and Barbuda, Saint Kitts and Nevis, Solomon Islands) are deep
-# already. With the three gems that is 9 of the 43, about a fifth of the set.
-
 [add]
 kuwait|state of kuwait
 qatar|state of qatar
@@ -99,8 +94,24 @@ tuvalu|tuvula|tuvalo
 vatican city|vatican city state
 australia|aus|oz
 new zealand|aotearoa
-
-[drop]
-# Nothing here came from data.
-
-[show]
+monaco|monoco
+lesotho|basutoland|lesutu|losotho|lesothu|leshoto|lesuto
+belize|british honduras|beleez
+tuvalu|ellice islands|tavalu|tuvulu|tovalu
+eswatini|eswatine|esuatini
+grenada|granada|grenda|greneda|granda
+saint kitts and nevis|saint kits and nevis|st kits and nevis|st kits|saint kits|kitts and nevis|st kitts nevis|nevis|saint christopher and nevis|st christopher and nevis
+saint vincent and the grenadines|st vincent and grenadines|saint vincent and grenadines|grenadines|st vincent and the granadines|saint vincent and the granadines|saint vincent grenadines|st vincent grenadines
+saint lucia|st lusia|saint lusia|st luscia|santa lucia
+antigua and barbuda|antiqua|antigua barbuda|antiqua and barbuda|antiga
+papua new guinea|new guinea
+solomon islands|soloman islands
+bhutan|bootan
+bahrain|bahrane
+kuwait|kuwate|koweit
+vatican city|vatican state
+australia|down under
+new zealand|n zealand
+united kingdom|n ireland
+bahamas|bahama islands
+liechtenstein|lichtenstien|leichtenstien|liechtenstien|lichenstein

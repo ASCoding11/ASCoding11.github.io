@@ -1,5 +1,8 @@
 # Spire
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/spire/` · [All notes](../../README.md)
 
 Spire (Back Room), an obby-style parkour race up a tower stacked from random sections (Three.js, Firebase Realtime
@@ -133,3 +136,6 @@ Everyone else's page only adds `captains.js`, as every hidden wardrobe does.
 **The hat shop is closed for now** (`HAT_SHOP_OPEN = false` above `hatMsg`, the owner's call): the four coin hats
 show "Soon" and can't be bought, hats already in `profile.hats` stay wearable, level hats still unlock by level, and
 coins still add up; set it to `true` to open buying again.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.

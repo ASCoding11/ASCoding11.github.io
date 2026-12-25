@@ -85,6 +85,9 @@ Every pattern is drawn on a canvas by the `P` painters (damask and striped wallp
 tatami, shoji and fusuma, rugs, portraits, landscapes and modern paintings, and so on), from a fixed seed so all
 players get the same map. Every room must keep a ceiling.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **What you see is not the boxes** (December 2026): `shapes.js` (`window.CFShapes(THREE)`, whose top comment lists
 everything in it) makes the furniture, mouldings and one-off pieces that are drawn, while the plain boxes stay
 exactly as they were for collisions, bot paths, line of sight, the eyedropper and the bots' paint. So a piece of
@@ -140,6 +143,19 @@ card rises into place; all of these are skipped when the device asks for reduced
 colours and patterns, the paint palette and how paint is sampled were deliberately left alone, because in this game
 any change to how a surface is lit changes how well a paint job matches it.
 
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, RT tags (held, it
+keeps firing), A jumps or lets go of a wall, B crouches, X lies, LB flattens, RB sticks to a wall, d-pad left and right
+turn the body (or change who you watch), up squeaks, down moves into the lobby card (`padX.card`; B leaves it), View is
+Ready and Y opens the paint studio. In the studio the left stick moves a dot (`#padDot`, `DOT`) over the whole screen,
+slower over your body, and RT or A presses what is under it: your body to paint, or anything in the panel
+(`dotDown`, `dotDrag`, `dotUp`). LT takes the colour under the dot, the right stick goes round your body, LB and RB set
+the brush size, d-pad up and down zoom, X undoes, Y or B closes.
+
+**Every stroke must end in `endStroke`**: while `G.stroking` is on, paint is not sent to the others. It also runs when a
+second finger lands (to zoom) and when the studio shuts with a finger still down, and `closeStudio` clears `SC.ptrs`; a
+finger left in there made every later touch count as a pinch, so the brush was dead until the page was loaded again.
+The thumb that holds Tag can slide to aim (`lookBy`).
+
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): seekers wear a pilgrim hat as part of their gear; hiders
 never do, because a hat would give them away: one shared hat geometry and material from `events.js` (`tkHat`), one
 extra draw call each. The game reads the one Turkey Week switch on the Back Room page (see `events.js` below) once,
@@ -171,3 +187,6 @@ geometry per item, one shared material); a tool takes the place of the blaster's
 the page's own blaster stays) and a hat replaces the Turkey Week hat, so dressing up adds one draw call at most. It
 has Spanish: its words are in `chromaflage/es.js` (lang.js; map names and the signs inside the maps stay in
 English), with a Language switch in Settings and the pause menu.
+
+**Choice buttons on a touch screen (December 2026):** bots, hide time, rounds and the other rows are 38 px high (`pointer:coarse`); a mouse
+keeps 29.

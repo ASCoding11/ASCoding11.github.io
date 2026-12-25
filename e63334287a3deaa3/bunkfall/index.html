@@ -1038,7 +1038,14 @@ const G = {
 };
 const ents = new Map();
 let me = null;
-const nowMs = () => G.solo ? Date.now() : Net.now();
+// The match clock. Alone it stands still while the game is paused (`stopped`), and the time spent paused is left out afterwards (`idle`).
+let stopped = 0, idle = 0;
+const nowMs = () => {
+  if (!G.solo) return Net.now();
+  const t = Date.now();
+  if (G.paused) stopped = stopped || t; else if (stopped) { idle += t - stopped; stopped = 0; }
+  return (stopped || t) - idle;
+};
 const matchSec = () => G.R ? (nowMs() - G.R.st) / 1000 : 0;
 const gms = () => matchSec() * 1000;   // match clock in ms (respawns, shields, last hits)
 const simLocal = e => e && (e.kind === 'me' || e.kind === 'bot');
@@ -1978,7 +1985,7 @@ function startRound(R) {
   lockPointer();
 }
 function startSolo() {
-  G.solo = true; G.host = true;
+  G.solo = true; G.host = true; G.paused = false;
   const size = S.size, as = { me: 0 }, bots = [];
   let n = 0;
   for (let t = 0; t < 4; t++) for (let k = 0; k < size; k++) {
@@ -1988,7 +1995,7 @@ function startSolo() {
   }
   // unique names
   const used = {}; bots.forEach(b => { while (used[b.n]) b.n = pick(BOT_NAMES); used[b.n] = 1; });
-  startRound({ id: 'solo', ph: 'play', st: Date.now() + 3500, size, diff: S.diff, as, bots, act: [0, 1, 2, 3] });
+  startRound({ id: 'solo', ph: 'play', st: nowMs() + 3500, size, diff: S.diff, as, bots, act: [0, 1, 2, 3] });
 }
 function teamAlive(t) {
   if (!G.R.act.includes(t)) return false;
@@ -2045,7 +2052,7 @@ function endRound(w, sc, why) {
     : won ? 'Last bed standing. Sweet dreams.' : w === -2 || (w >= 0 && me) ? 'Your team was knocked out. Next time, cover that bed.' : w >= 0 ? '' : 'No team was left standing.';
   if (sun && w < 0) $('oTitle').textContent = 'Draw at sunrise';
   const rows = (sc || scoreList()).slice().sort((a, b) => (b[1] === w) - (a[1] === w) || b[2] + b[3] * 2 + b[4] * 3 - (a[2] + a[3] * 2 + a[4] * 3));
-  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2]} KO · ${r[3]} final · ${r[4]} bed${r[4] === 1 ? '' : 's'}</em></div>`).join('');
+  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2] | 0} KO · ${r[3] | 0} final · ${r[4] | 0} bed${(r[4] | 0) === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
   // the results, after a moment; a victory dance goes first, and any press skips the rest of it
@@ -2214,6 +2221,8 @@ function onNodeGone(uid) {
   if (e) { feed(`${nameTag(e)} left`); e.dispose(); ents.delete(uid); }
   if (G.mode === 'lobby') renderLobby();
 }
+// The result list from the host's page: at most 16 rows of a name, a team and three numbers.
+const cleanScores = sc => Array.isArray(sc) ? sc.slice(0, 16).filter(Array.isArray).map(r => [cleanName(r[0]) || 'Sleeper', clamp(r[1] | 0, 0, 3), r[2] | 0, r[3] | 0, r[4] | 0]) : null;
 let lastRound = null;
 function onRound(v) {
   lastRound = v;
@@ -2225,10 +2234,12 @@ function onRound(v) {
   } else if (v.ph === 'play') {
     if (!G.R || G.R.id !== v.id) {
       if (!v.as || !Array.isArray(v.act)) return;
-      startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as: v.as, bots: Array.isArray(v.bots) ? v.bots : [], act: v.act.map(Number) });
+      const team = t => clamp(t | 0, 0, 3), as = Object.fromEntries(Object.entries(v.as).slice(0, 40).map(([u, t]) => [u, team(t)]));
+      const bots = (Array.isArray(v.bots) ? v.bots : []).filter(b => b && typeof b.id === 'string').slice(0, 8).map(b => ({ ...b, t: team(b.t) }));
+      startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as, bots, act: v.act.map(Number).filter(t => t >= 0 && t < 4) });
     }
   } else if (v.ph === 'over') {
-    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null, v.why);
+    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(Number.isInteger(v.w) && v.w >= -2 && v.w < 4 ? v.w : -1, cleanScores(v.sc), v.why);
   }
 }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
@@ -2753,7 +2764,7 @@ function showScreen(id, keepHud) {
 let backTo = 'sMenu';
 function pause(on) {
   if (G.mode !== 'play') return;
-  G.paused = on;
+  G.paused = on; nowMs();
   if (on) { releasePointer(); $('pauseSub').textContent = G.solo ? 'The game is paused.' : 'The match keeps going while you\'re here.'; showScreen('sPause', true); hitHeld = placeHeld = false; }
   else { showScreen(null); $('hud').hidden = false; lockPointer(); }
 }
@@ -2983,7 +2994,7 @@ function frame(t) {
     const ms = matchSec();
     if (ms < 0) { const n = Math.ceil(-ms); if (n !== lastCount && n <= 3) { lastCount = n; banner(String(n), n === 3 ? 'Guard your bed. Break theirs.' : ''); sfx('tick'); } }
     else if (!G.startShown) { G.startShown = true; lastCount = 4; banner('Go!', 'Grab copper at your forge, then shop at the stall.'); sfx('go'); }
-    if ((hostT += dt) > 0.5 && (G.solo || G.host)) { hostT = 0; hostTick(); }
+    if ((hostT += dt) > 0.5 && (G.solo ? !G.paused : G.host)) { hostT = 0; hostTick(); }
     if (!G.solo) netTick(dt);
     if ((hudT += dt) > 0.25) { hudT = 0; updBeds(); }
     updHud();

@@ -27,3 +27,6 @@ Allosaurus
 Mimic octopus
 Diplodocus
 Smallmouth bass
+
+[drop]
+king crab

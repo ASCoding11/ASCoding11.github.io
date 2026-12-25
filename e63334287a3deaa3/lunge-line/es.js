@@ -71,7 +71,7 @@
     // keys and practice list
     'Tap for a step, hold to run': 'Toca para un paso, mantén para correr', 'Sword up and down. Hold ▼ to crouch, or tap it while running to roll': 'Espada arriba y abajo. Mantén ▼ para agacharte, o tócalo corriendo para rodar',
     'Attack. While running, a lunge': 'Atacar. Corriendo, una embestida', 'touch buttons': 'botones táctiles',
-    'Player 1': 'Jugador 1', 'Player 2': 'Jugador 2', 'Move': 'Moverse', 'Sword up / down': 'Espada arriba / abajo',
+    'Player 1': 'Jugador 1', 'Player 2': 'Jugador 2', 'Move': 'Moverse', 'Sword up / down': 'Espada arriba / abajo', 'Move, sword up and down': 'Moverse, espada arriba y abajo',
     'Playing alone, both sets work at once: move with either hand and jump or attack with the other. Gamepads: stick or d-pad, A jumps, X or B attacks, Start pauses.': 'Jugando solo, los dos juegos de teclas sirven: muévete con una mano y salta o ataca con la otra. Mandos: palanca o cruceta, A salta, X o B atacan, Start pausa.',
     'Stab': 'Estocada', 'Lunge': 'Embestida', 'Crouch': 'Agacharse', 'Kick': 'Patada', 'Roll': 'Rodar', 'Dive kick': 'Patada aérea', 'Throw': 'Lanzar', 'Hang and climb': 'Colgarse y trepar',
     'run + blade': 'correr + espada', 'hold ▼': 'mantén ▼', 'hold ▼ + blade': 'mantén ▼ + espada', 'run + ▼': 'correr + ▼', 'jump + blade': 'saltar + espada', '▲▲ + blade': '▲▲ + espada',

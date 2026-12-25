@@ -1,0 +1,537 @@
+list: z_sp_hiker
+# Name something a hiker or mountain climber would carry or wear
+
+[said]
+Backpack
+Hiking boots
+Water bottle
+--- 3
+Water
+Rope
+Hat
+Food
+Jacket
+Snacks
+Map
+--- 10
+Tent
+Compass
+Walking stick
+Gloves
+Sunscreen
+Helmet
+Sunglasses
+Flashlight
+First aid kit
+Shoes
+Socks
+Phone
+Harness
+Pickaxe
+Ice axe
+Bug spray
+Granola bar
+Trail mix
+Knife
+Coat
+--- 30
+Sleeping bag
+Camera
+Matches
+Whistle
+Binoculars
+Headlamp
+Pants
+Shorts
+Shirt
+Clothes
+Crampons
+Carabiner
+Climbing gear
+Oxygen tank
+Goggles
+Lighter
+Blanket
+Bandana
+Watch
+Lunch
+Sandwich
+Scarf
+Beanie
+Baseball cap
+Raincoat
+Poncho
+Radio
+Walkie-talkie
+GPS
+Swiss Army knife
+Bear spray
+Toilet paper
+Lantern
+Sweater
+Hoodie
+Fruit
+Apple
+Banana
+Nuts
+Peanuts
+Beef jerky
+Protein bar
+Chocolate
+Candy
+Grappling hook
+Bandages
+Medicine
+Lip balm
+Wallet
+Money
+Keys
+Batteries
+Portable charger
+Headphones
+Pillow
+Leggings
+Vest
+Snowshoes
+Climbing shoes
+Chalk
+Fanny pack
+Gatorade
+Firewood
+Umbrella
+Thermos
+Canteen
+Flag
+Hammer
+Axe
+Shovel
+Belt
+Mittens
+Ski mask
+Hammock
+Stove
+Underwear
+Eyeglasses
+Headband
+Orange
+Chips
+Towel
+Toothbrush
+Cup
+Jeans
+Skis
+Snow pants
+Rain boots
+Fishing rod
+Thermal underwear
+Canned food
+Cookies
+Cooler
+Book
+Trash bag
+Gum
+Bread
+Speaker
+Sandals
+Coffee
+Long-sleeve shirt
+
+[lure]
+Flare
+Duct tape
+Journal
+Selfie stick
+Hand warmers
+CamelBak
+Multi-tool
+Water filter
+
+[gem]
+Bear bell
+Moleskin
+Signal mirror
+
+[add]
+Socks|hiking socks|wool socks|sock|thick socks|soks|sox
+Phone|cell phone|cellphone|mobile phone|iphone|smartphone|mobile|fone
+Harness|climbing harness|safety harness|harnis
+Pickaxe|pick axe|pick|climbing pick|mountain pick|pickax
+Ice axe|ice pick|ice ax
+Bug spray|insect repellent|mosquito repellent|bug repellent|mosquito spray|insect spray
+Granola bar|cereal bar|granola bars|granola|muesli bar
+Trail mix|gorp
+Knife|pocket knife|pocketknife|hunting knife|camping knife|penknife|nife|knif
+Coat|winter coat|warm coat|parka|caot|cote
+Sleeping bag
+Camera|digital camera
+Matches|waterproof matches|match|box of matches|machs
+Whistle|safety whistle|emergency whistle
+Binoculars|field glasses
+Headlamp|head torch|headlight|head lamp|head light|headtorch
+Pants|hiking pants|trousers|walking trousers
+Shorts|hiking shorts|cargo shorts
+Shirt|t-shirt|tee shirt|shirts|hiking shirt|tee
+Clothes|extra clothes|warm clothes|change of clothes|spare clothes|clothing
+Crampons|crampon|spiked shoes|spikes|cleats|ice cleats|climbing spikes|shoe spikes
+Carabiner|carabiners|karabiner|clip|biner|climbing clip|caribeaner|carribeaner
+Climbing gear|climbing equipment|gear|equipment|hiking gear|climbing kit|safety gear|safety equipment|camping gear
+Oxygen tank|oxygen|oxygen bottle|air tank|supplemental oxygen
+Goggles|snow goggles|ski goggles
+Lighter|liter
+Blanket|emergency blanket|space blanket|foil blanket
+Bandana|neckerchief|bandanna
+Watch|wristwatch|smart watch|smartwatch|gps watch|apple watch|wach
+Lunch|packed lunch|picnic|luch
+Sandwich|sandwiches|ham sandwich|peanut butter and jelly sandwich|pbj|pb&j|samwich
+Scarf|scarves
+Beanie|winter hat|wool hat|woolly hat|toque|knit hat|bobble hat|beany
+Baseball cap|cap|ball cap
+Raincoat|rain jacket|rain coat|waterproof jacket|cagoule|rain gear|anorak|waterproofs|rane coat
+Poncho|rain poncho
+Radio|two-way radio
+Walkie-talkie|walkie talkies|walky talky
+GPS|gps device|garmin|sat nav|navigation system|gsp
+Swiss Army knife
+Bear spray|pepper spray
+Toilet paper|tp|loo roll|toilet roll
+Lantern|camping lantern
+Sweater|jumper|pullover|wool sweater
+Hoodie|sweatshirt|hoody
+Fruit
+Apple|apples|aple
+Banana|bananas
+Nuts|mixed nuts|nut
+Peanuts|peanut
+Beef jerky|jerky|turkey jerky
+Protein bar|energy bar|clif bar|protein bars|power bar|energy bars
+Chocolate|chocolate bar|candy bar|chocolet
+Candy|sweets|candie
+Grappling hook|hook|hooks|climbing hook
+Bandages|band-aid|band-aids|plasters|bandage|bandaid
+Medicine|pills|medication|meds|medisin
+Lip balm|chapstick
+Wallet|billfold
+Money|cash|mony
+Keys|car keys|key|house keys|kesy
+Batteries|extra batteries|battery
+Portable charger|charger|power bank|phone charger|battery pack
+Headphones|earbuds|airpods|earphones
+Pillow|camping pillow|travel pillow
+Leggings|yoga pants|tights
+Vest|puffer vest|hiking vest|gilet
+Snowshoes|snow shoes
+Climbing shoes|rock climbing shoes|rock shoes
+Chalk|climbing chalk|chalk bag|chalk powder
+Fanny pack|bum bag|waist pack|hip pack|belt bag
+Gatorade|sports drink|powerade|electrolytes|electrolyte drink
+Firewood|wood|kindling|logs
+Umbrella
+Thermos|flask|thermos flask|vacuum flask|thermas
+Canteen|water canteen|cantine
+Flag|summit flag|country's flag|american flag
+Hammer|climbing hammer|piton hammer|rock hammer
+Axe|hatchet|ax|acks
+Shovel|snow shovel|spade
+Belt|betl
+Mittens|mitts
+Ski mask|balaclava
+Hammock
+Stove|camping stove|camp stove|portable stove|gas stove|jetboil
+Underwear|underpants|boxers|briefs
+Eyeglasses|glasses|prescription glasses|spectacles
+Headband|sweatband
+Orange|oranges|clementine|tangerine|mandarin
+Chips|crisps|potato chips|bag of chips
+Towel|quick-dry towel|microfiber towel
+Toothbrush|tooth brush
+Cup|tin cup|metal cup|folding cup|plastic cup
+Jeans|denim
+Skis|ski
+Snow pants|ski pants|waterproof trousers|rain pants|waterproof pants
+Rain boots|wellies|rubber boots|wellington boots|rubber shoes
+Fishing rod|fishing pole|fishing line|fish hooks
+Thermal underwear|long johns|thermals|base layer|long underwear|thermal shirt|thermal leggings
+Canned food|cans|canned goods|tinned food|can of food
+Cookies|biscuits|cookie|oreos
+Cooler|cool box|ice chest
+Book|books|novel
+Trash bag|garbage bag|trash bags|bin bag|bin liner|litter bag
+Gum|chewing gum
+Bread|baguette|bread roll
+Speaker|bluetooth speaker|music player|mp3 player|ipod
+Sandals|hiking sandals|tevas|chacos
+Coffee|instant coffee|coffee pot
+Long-sleeve shirt|long sleeves|sun shirt|sun hoodie
+Flare|flare gun|signal flare|flares|flair gun|flair
+Duct tape|tape|gaffer tape
+Journal|notebook|diary|sketchbook
+Selfie stick
+Hand warmers|toe warmers|hot hands|hand warmer
+CamelBak|camel backpack|camel pack|hydration pack|water backpack|hydration bladder|water bladder|camelback
+Multi-tool|multitool|leatherman
+Water filter|lifestraw|water purifier|water filter straw|filter straw
+Bear bell|bear bells|bell|jingle bell
+Moleskin|blister pads|blister plasters|blister bandage
+Signal mirror|mirror|signalling mirror
+Oxygen mask|breathing mask
+Face mask
+Visor|sun visor
+Almonds|almond|cashews
+Contact lenses|contacts
+Bracelet|paracord bracelet|survival bracelet
+Necklace|lucky necklace
+Wedding ring|ring
+Dog tags|medical bracelet|medical ID|id bracelet
+Hair tie|hair ties|scrunchie|hairband|hair band
+Earmuffs|ear muffs|ear warmers|ear mufs
+Earplugs|ear plugs
+Neck warmer|neck gaiter|snood|buff|neck buff
+Fleece|fleece jacket|fleece pullover|microfleece
+Down jacket|puffer jacket|puffy jacket|puffer coat|insulated jacket|puffer
+Windbreaker|wind jacket|windcheater|softshell jacket|wind braker
+Down suit|summit suit|snowsuit|mountain suit|snow suit
+Cargo pants|zip-off pants|convertible pants|khakis
+Sweatpants|joggers
+Tank top|vest top
+Flannel shirt|flannel|plaid shirt|checkered shirt
+Suspenders|braces
+Compression socks
+Sock liners|liner socks
+Camp shoes|crocs|flip flops
+Water shoes
+Cowboy hat
+Gaiters|leg gaiters|snow gaiters|gators
+Insoles|shoe inserts
+Shoelaces|boot laces|spare laces|laces|bootlaces
+Microspikes|micro spikes|yaktrax|ice grips|shoe grips|traction spikes
+Ski poles|ski pole
+Snowboard
+Sled|pulk|sledge
+Knee brace|knee support|knee sleeve
+Knee pads|elbow pads
+Ankle brace|ankle support
+Ace bandage|elastic bandage|compression bandage
+Gauze|sterile pads
+Medical tape|athletic tape|climbing tape|finger tape|leukotape
+Antiseptic|antiseptic wipes|alcohol wipes|antibiotic ointment|neosporin
+Painkillers|ibuprofen|aspirin|advil|tylenol|paracetamol|pain reliever
+Allergy medicine|antihistamine|benadryl
+Epipen|epi-pen|epinephrine
+Inhaler|asthma inhaler
+Altitude sickness pills|altitude pills|diamox
+Anti-itch cream|calamine lotion|hydrocortisone
+Aloe vera|after sun|aftersun
+Foot powder|foot cream
+Anti-chafing balm|vaseline|petroleum jelly|body glide
+Tweezers|tick remover|tick key
+Snake bite kit|snakebite kit
+Splint
+Arm sling
+Tourniquet
+Hand sanitizer|hand gel
+Soap|biodegradable soap|camp soap
+Toothpaste
+Deodorant
+Hairbrush|brush
+Comb
+Tissues|kleenex|tissue
+Wet wipes|baby wipes|wipes
+Trowel|poop trowel|cathole trowel|hand trowel
+Baby|baby carrier|baby backpack|child carrier|baby sling
+Dog leash|leash|dog lead
+Dog bowl|collapsible bowl
+Dog treats|dog biscuits
+Poop bags|dog poop bags
+Plastic bag|ziploc bag|sandwich bag|freezer bag|ziplock bag|ziploc bags
+Dry bag|dry sack|waterproof bag|stuff sack|compression sack
+Backpack rain cover|pack cover|rain cover|backpack cover
+Bear canister|bear can|bear bag|bear box
+Lunch box|lunchbox
+Duffel bag|duffle bag
+Tarp|tarpaulin|groundsheet|ground sheet|tent footprint|rainfly
+Tent poles|tent pole
+Tent stakes|tent pegs|stakes|tent peg|pegs
+Mallet|rubber mallet
+Bivy sack|bivvy bag|bivouac sack|bivy bag|survival bag
+Sleeping bag liner|sleeping liner
+Sleeping pad|sleeping mat|foam pad|roll mat|inflatable mat|camping mat
+Air mattress|air bed|inflatable mattress
+Camping chair|folding chair|chair|camp chair|portable chair|stool
+Sit pad|seat cushion|cushion
+Portaledge|hanging tent|wall tent
+Mosquito net|bug net
+Head net|bug hat|mosquito head net|mosquito hat
+Fuel canister|gas canister|propane|camping gas|propane tank|fuel|butane
+Fire starter|firestarter|tinder|cotton balls|fire starters
+Flint|flint and steel|ferro rod|fire steel|fire striker
+Candle|candles
+Pot|cooking pot|billy can
+Kettle
+Frying pan|pan|pans|skillet
+Mess kit|cooking set|cookware|camp cookware
+Spork
+Spoon|spoons
+Fork|forks
+Utensils|silverware|cutlery
+Chopsticks
+Plate|plates|paper plates
+Bowl|bowls
+Tumbler|stanley cup|yeti cup|yeti|insulated cup|stanley
+Mug|coffee mug|camping mug|travel mug
+Can opener|tin opener
+Aluminum foil|tin foil|foil
+Water purification tablets|water tablets|iodine tablets|purification tablets|iodine
+Water jug|jug|jerry can|gallon of water
+Straw|drinking straw
+Ice|ice pack|ice cubes
+Tea|tea bags|tea bag
+Hot chocolate|cocoa|hot cocoa
+Juice|juice box|orange juice
+Soda|coke
+Lemonade
+Energy drink|red bull
+Energy gel|gu gel|energy gels|energy chews|energy gummies
+Soup|cup of soup|hot soup
+Ramen|instant noodles|noodles|cup noodles|ramen noodles
+Oatmeal|oats|porridge|instant oatmeal
+Rice
+Beans|baked beans|can of beans
+Pasta|mac and cheese|spaghetti
+Freeze-dried food|dehydrated meals|freeze dried meal|freeze-dried meal|dried food|mountain house
+MRE|mres|ration pack|rations|army rations|meal ready to eat
+Tuna|canned tuna|can of tuna|tuna packet
+Salami|summer sausage|pepperoni|meat stick|slim jim|sausage|meat
+Hot dogs|hot dog
+Boiled eggs|eggs|egg|hard boiled eggs
+Cheese|string cheese|babybel
+Tortillas|wrap|tortilla|burrito
+Bagel|bagels
+Muffin|muffins
+Crackers|cracker|cheez-its|goldfish crackers
+Pretzels|pretzel
+Popcorn
+Graham crackers
+Marshmallows|marshmallow
+S'mores|smores
+Cereal|dry cereal
+Pop-tarts|pop tart
+Peanut butter|nut butter|almond butter
+Jelly|jam
+Honey
+Hot sauce
+Salt|salt and pepper|spices|seasoning
+Sugar|sugar cubes
+Cooking oil|olive oil
+Grapes|grape
+Berries|blueberries|strawberries
+Raisins|raisin
+Dried fruit|dried mango|dried apricots|dried apples|fruit leather
+Carrots|carrot sticks|carrot|vegetables|veggies
+Sunflower seeds|pumpkin seeds|seeds
+Fruit snacks|gummies|fruit gummies
+Gummy bears|gummy worms
+M&M's|m&ms|m and ms
+Skittles
+Mints|mint|kendal mint cake|breath mints
+Cough drops
+Vitamins|vitamin
+Protein shake|protein powder
+Salt tablets|electrolyte tablets
+Action camera|gopro|go pro|video camera|body camera
+Tripod
+Drone
+Memory card|sd card
+Tablet|ipad|kindle|e-reader
+Charging cable|charging cord|phone cable
+Solar charger|solar panel|solar panels
+Emergency radio|weather radio
+Satellite phone|sat phone|satellite messenger|garmin inreach
+Locator beacon|personal locator beacon|plb|emergency beacon|gps tracker
+Avalanche beacon|avalanche transceiver
+Avalanche probe|probe
+Avalanche airbag|airbag backpack
+Altimeter|barometer
+Thermometer
+Fitness tracker|step counter|pedometer|fitbit
+Heart rate monitor
+Pulse oximeter|oximeter
+Magnifying glass
+Monocular|telescope|spotting scope
+Glow sticks|glow stick
+Reflective vest|hi vis vest|safety vest|orange vest|reflective tape
+Air horn|horn
+Guidebook|guide book|hiking guide|trail guide|climbing guide
+Field guide|bird book|plant guide|nature guide
+Map case|map holder|map pocket
+Bible
+Pen|pens
+Pencil|pencils
+Paper
+Playing cards|deck of cards|cards|uno
+Guitar
+Ukulele
+Harmonica
+Stuffed animal|teddy bear|plushie|toy
+Lucky charm|good luck charm|rabbit's foot|cross
+Photo of family|family photo|picture of family|photo
+Rocks|stones|rock|cool rock|pebble|stone
+Pine cone|pinecone
+Feather
+Wildflowers|flowers
+Geologist's hammer|geology hammer
+Prayer flags|tibetan prayer flags|khata scarf
+Camping permit|hiking permit|permit|climbing permit
+Park pass|national park pass|annual pass
+Passport
+ID|id card|identification
+Driver's license|driving licence
+Credit card|debit card
+Emergency contacts|emergency contact list
+Geocache|geocaching log
+Trail marking tape|flagging tape|ribbon|trail tape
+Machete
+Saw|folding saw|camping saw
+Scissors
+Tools|tool|tool kit
+Screwdriver
+Pliers
+Sewing kit|needle and thread|needle|thread
+Safety pins|safety pin
+Repair kit|tent repair kit|patch kit|patches
+Super glue|glue
+Zip ties|cable ties|zip tie
+Bungee cord|bungee cords
+Paracord|cord|string|parachute cord|twine|accessory cord
+Clothesline|clothespins
+Rubber bands|rubber band
+Lock|padlock
+Hand pump|pump
+Belay device|atc|grigri|gri gri|belay|figure 8 descender|rappel device|descender
+Belay gloves
+Belay glasses
+Climbing cams|cam|cams|camming device
+Climbing nuts|chocks|stoppers|hexes|hex
+Nut tool|nut key
+Pitons|piton|climbing pegs
+Bolts|bolt|climbing bolts|anchor|anchors|climbing anchor|bolt hanger
+Ice screw|ice screws
+Snow picket|snow anchor|snow stake
+Ice tools|ice climbing tools
+Ascender|jumar|ascenders
+Quickdraws|quickdraw|quick draws
+Climbing sling|slings|runner|runners|nylon sling
+Webbing|nylon webbing
+Cordelette|prusik|prusik cord|prusik loop
+Daisy chain|personal anchor
+Lanyard|safety line|tether
+Pulley
+Etrier|aid ladder|rope ladder|aiders
+Ladder
+Rope bag|rope protector|rope pad
+Haul bag
+Crash pad|bouldering pad|bouldering mat
+Climbing brush|hold brush
+Power drill|hand drill|drill
+Badge|scout badge|merit badge
+Scout uniform|uniform
+Zinc|zinc oxide|zinc sunscreen

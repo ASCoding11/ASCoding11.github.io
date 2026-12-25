@@ -231,6 +231,7 @@
       const bb = new MO.Builder(); PR.truck(bb, 0.7, -70, 0, 'paint_olive'); PR.truck(bb, -0.6, -79, 0.03, 'paint_olive');
       L.relief = new THREE.Group(); bb.build(L.relief, { dynamic: true }); L.relief.visible = false; S.add(L.relief);
     },
+    bombs: () => bombs,
     objective: (M) => { const i = phase(M.state_());
       if (i === 0) return { title: 'Get to the barricade on the south road' };
       if (i <= 2) return { title: 'Hold the crossroads' };

@@ -2421,7 +2421,7 @@ function guestFrame(dt) {
   S.mines = (Array.isArray(s.mn) ? s.mn : []).map(function (q) { return { id: q[0], o: q[1] ? 1 : 0, x: num(q[2]), y: num(q[3]), armed: !!q[4] }; });
   S.shells = (Array.isArray(s.sh) ? s.sh : []).map(function (q) {
     var x = clamp(num(q[2]), 0.01, W - 0.01), y = clamp(num(q[3]), 0.01, H - 0.01), vx = clamp(num(q[4]), -50, 50), vy = clamp(num(q[5]), -50, 50), v = Math.hypot(vx, vy) || 1;
-    var pts = R.shellPath(S, x, y, Math.atan2(vy, vx), Math.max(0, R.MAXB - (q[6] | 0)), v * el, PTS);
+    var pts = R.shellPath(S, x, y, Math.atan2(vy, vx), clamp(R.MAXB - (q[6] | 0), 0, R.MAXB), v * el, PTS);
     return { id: q[0], o: q[1] ? 1 : 0, x: pts[pts.length - 3], y: pts[pts.length - 2], rush: !!q[7] };
   });
   if (s.ov && !S.over) { S.over = true; S.winner = s.wn ? 1 : 0; }

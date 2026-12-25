@@ -1,0 +1,50 @@
+// Starhop: one tap flings the ship from planet to planet. Its own script has no hook, but G (the game), W (the planets), P (the ship) and run can be read
+const tap = async t => { if (t.touch) await t.page.touchscreen.tap(195, 400); else await t.page.keyboard.press('Space'); await t.run(17); };
+// waits for the moment to launch: 'perfect' straight at the next planet, 'plain' past its middle, 'away' into space
+const hop = async (t, how = 'perfect') => {
+  await t.needs(how => { const n = W.nodes[W.cur + 1]; if (P.state !== 'orbit' || Math.abs(P.R - W.nodes[W.cur].orbitR) > 3) return false; const tx = -Math.sin(P.a) * P.dir, ty = Math.cos(P.a) * P.dir, dx = n.x - P.x, dy = n.y - P.y, f = (tx * dx + ty * dy) / Math.hypot(dx, dy), b = Math.abs(tx * dy - ty * dx); return how === 'away' ? ty > 0.9 : f > 0 && (how === 'perfect' ? b < n.r * 0.6 : b > n.r + 5 && b < n.capR - 6); }, 9000, `no moment came to launch (${how})`, how);
+  const n = await t.eval(() => W.cur); await tap(t); await t.needs(([n, how]) => (how === 'away' ? G.state === 'over' : W.cur > n || G.state !== 'play'), 4000, how === 'away' ? 'drifting off into space did not end the run' : 'the ship never landed', [n, how]);
+};
+const saved = o => ({ flags: { 'starhop.save.v1': JSON.stringify({ hintRuns: 2, ...o }) } }), away = t => hop(t, 'away');
+
+export default {
+  ready: () => typeof G === 'object' && !document.querySelector('#menu').hidden,
+  start: t => t.press('#btnPlay'), playing: () => G.state === 'play', now: () => [run && run.score, P.x.toFixed(1), P.y.toFixed(1)],
+  play: async t => { await hop(t); await hop(t); t.check(+await t.text('#score') === 5, 'two perfect landings should be 2 and 3 points, it says ' + await t.text('#score')); },
+  pause: t => (t.touch ? t.press('#btnPause') : t.key('Escape')), paused: () => G.state === 'paused' && !document.querySelector('#paused').hidden, resume: t => t.press('#btnResume'),
+  more: async t => { await hop(t); await hop(t); },
+  restart: async t => { await away(t); await t.fits('the end'); await t.run(500); if (t.touch) await t.press('#btnRetry'); else await t.key(' '); }, fresh: () => G.state === 'play' && run.score === 0 && document.querySelector('#score').textContent === '0',
+  toSave: async t => { await hop(t); await t.press('#btnPause'); await t.press('#btnQuit'); },
+  saves: ['starhop.save.v1'], saved: () => ['#mBest', '#mDaily', '#mShards', '#mMissions'].map(s => document.querySelector(s).textContent),
+
+  rules: {
+    'a landing is a point, and perfect ones in a row are worth more and more': async t => {
+      await t.press('#btnPlay'); const seen = []; for (const how of ['plain', 'perfect', 'perfect', 'plain']) { await hop(t, how); seen.push([await t.text('#score'), await t.text('#combo')]); } t.same(seen, [['1', ''], ['3', ''], ['6', 'Perfect streak ×2'], ['7', '']], 'points and streak after a plain landing, two perfect ones and a plain one');
+    },
+    'drifting off ends the run, and once 30 shards buy it back': { spec: saved({ shards: 40, best: 2, missions: [{ id: 'runs', tier: 5, target: 60, reward: 70, from: 0 }, { id: 'perf', tier: 5, target: 450, reward: 70, from: 0 }, { id: 'zone', tier: 5, target: 6, reward: 70, from: 0 }] }), test: async t => {
+      await t.eval(() => { genNode = (g => i => { const n = g(i); W.shards.length = 0; return n; })(genNode); }); await t.press('#btnPlay'); for (let i = 0; i < 3; i++) await hop(t); await away(t); t.same(['Lost in space', '9', 'New best'], [await t.text('#oCause'), await t.text('#oScore'), await t.text('#oBest')], 'the end after three perfect landings');
+      await t.press('#btnRevive'); t.same([await t.eval(() => G.state), await t.text('#score'), await t.text('#hudShards')], ['play', '9', '10'], 'going on for 30 of 40 shards'); await t.run(300); await hop(t, 'plain'); await away(t); t.same([await t.text('#oScore'), await t.seen('#btnRevive')], ['10', false], 'the second end: points, and no second time'); await t.press('#btnMenu'); await t.load(true); t.same([await t.text('#mBest'), await t.text('#mShards')], ['10', '10'], 'best and shards after opening the game again');
+    } },
+    'flying into a mine ends the run': async t => {
+      await t.press('#btnPlay'); await hop(t); await t.eval(() => { const n = W.nodes[2]; n.mineR = n.capR + 14; n.mineSpeed = 0.5; n.mines = Array.from({ length: 30 }, (_, i) => ({ a: i * Math.PI / 15 })); }); await hop(t); await t.needs(() => G.state === 'over', 3000, 'it goes on after a mine'); t.same([await t.text('#oCause'), await t.text('#oScore')], ['Hit a mine', '2'], 'the end');
+    },
+    'the daily run is the same planets every time, with its own best': async t => {
+      const map = () => t.eval(() => W.nodes.slice(0, 8).map(n => [Math.round(n.bx), Math.round(n.y), n.type])); await t.press('#btnDaily'); const a = await map(); for (let i = 0; i < 3; i++) await hop(t); await away(t); t.same([await t.text('#oBest'), await t.seen('#btnRevive')], ['New best', false], 'the end of a daily run');
+      await t.press('#btnMenu'); t.same([await t.text('#mDaily'), await t.text('#mBest')], ['9', '0'], 'the daily best and the best of normal runs'); await t.load(true); await t.press('#btnPlay'); t.check(JSON.stringify(await map()) !== JSON.stringify(a), 'a normal run has the planets of the daily run'); await t.press('#btnPause'); await t.press('#btnQuit'); await t.press('#btnDaily'); t.same(await map(), a, 'the planets of the second daily run');
+    },
+    'a mission pays once, and a harder one takes its place': { spec: saved({ shards: 5, missions: [{ id: 'streak', tier: 0, target: 2, reward: 20, from: 0 }, { id: 'runs', tier: 5, target: 60, reward: 70, from: 0 }, { id: 'zone', tier: 5, target: 6, reward: 70, from: 0 }] }), test: async t => {
+      await t.eval(() => { genNode = (g => i => { const n = g(i); W.shards.length = 0; return n; })(genNode); }); await t.press('#btnPlay'); for (let i = 0; i < 3; i++) await hop(t); t.same(await t.text('#hudShards'), '25', 'shards after a streak of three with “Land 2 perfects in a row” on'); await t.press('#btnPause'); await t.press('#btnQuit');
+      const m = await t.eval(() => save.missions.find(m => m.id === 'streak')); t.check(!m || (m.target === 3 && m.reward === 30), 'the next one of its kind should be 3 in a row for 30: ' + JSON.stringify(m)); t.same([await t.eval(() => document.querySelectorAll('#mMissions li:not(.done)').length), await t.eval(() => save.tiers.streak)], [3, 1], 'missions still to do, and how far this kind has come');
+    } },
+  },
+  breaks: [
+    { name: 'every landing is a plain one', find: 'const perfect = b <= n.r + 1.5;', put: 'const perfect = false;', test: 'a landing is a point, and perfect ones in a row are worth more and more' },
+    { name: 'it can be bought back again and again', find: 'run.revived = true;', put: '', test: 'drifting off ends the run, and once 30 shards buy it back' },
+    { name: 'the best is not saved', find: "save.best = Math.max(save.best, run.score); save.bestNode", put: 'save.bestNode', test: 'drifting off ends the run, and once 30 shards buy it back' },
+    { name: 'mines do nothing', find: "die('mine'); return;", put: '', test: 'flying into a mine ends the run' },
+    { name: 'the daily run is different every time', find: "mode === 'daily' ? hashStr('starhop:' + save.daily.date) :", put: '', test: 'the daily run is the same planets every time, with its own best' },
+    { name: 'missions pay nothing', find: 'm.done = true; save.shards += m.reward;', put: 'm.done = true;', test: 'a mission pays once, and a harder one takes its place' },
+    { name: 'taps on the screen do nothing', find: "cv.addEventListener('pointerdown', e => { e.preventDefault(); onTap(); });", put: '', size: 'phone' },
+    { name: 'the pause does not stop it', find: "if (G.state !== 'paused' && G.state !== 'hangar') update(dt);", put: "if (G.state === 'paused') { G.state = 'play'; update(dt); G.state = 'paused'; } else update(dt);" },
+  ],
+};

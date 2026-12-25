@@ -85,6 +85,13 @@ places as one row, so Start stays on the screen.
 (`js/core.js`), the exact step for one value chasing another that fades; two `MO.damp`s one after the other went
 further the longer the frame was. Tuned to feel as it did at 60 frames a second. Test: `tests/kick.js`.
 
+**The crosshair is the cone (25 December 2026; test: `play.js --numbers`).** The gap in the crosshair is exactly as
+wide as the cone the next round can go in, in this view on this screen: one sum, `cone()` in `js/weapon.js`, places
+the round and sizes the gap (`W.spread`; `hud.js` turns it into pixels by the height of the picture and the field of
+view). Until then the crosshair had a sum of its own, the same number of pixels on every screen: over twice too wide
+on a phone, the same standing or crouched, and too small in the air, where on a laptop two rounds in three landed
+outside it. Where rounds go did not change. An objective's marker is fainter near the crosshair (the compass has it).
+
 **Falling in Warzone (December 2026).** Beyond 35 m a computer soldier's aim falls off fast and he comes closer
 instead (`TB.far`, `js/bots.js`); players' guns are as they were. You are back after 2.5 s (`TV.respawn`, it was 5;
 the computer soldiers too), and the view goes down but stays level (`js/player.js`; the campaign's still tips over).
@@ -229,7 +236,8 @@ the east end is clear there is a checkpoint behind its sentry box, out of sight 
 machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
 rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
 checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
-20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before). When the third attack is
+20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before; see "Mortar bombs" below).
+When the third attack is
 beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
 
 **Mission 3, Rail Yard** (`js/maps/railyard.js`; December 2026): the next night, in the rain, a rail yard on the
@@ -603,7 +611,14 @@ searchlight, into a magenta and green checkerboard); `R.warm()` builds every sha
 every shape and texture on the graphics card, behind the loading screen and behind the fade at each deploy, so the
 first shot, blast or soldier, or the first look round, does not stall a frame (it draws one frame with everything
 shown, in view or not: until December 2026 only what was in view went up then, and the rest the first time it turned
-into view); each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+into view). Since 25 December 2026 the loading screen first asks for all of them at once (`R.ask()`) and waits until
+the graphics driver has them (`R.built()`, 12 s at most), so a driver that can builds several side by side while the
+screen goes on moving; and each camera asks only for what it draws. Before, the whole world was also built as the
+gun's camera would see it, 33 shaders of 73 that nothing ever used, and loading took about 2 s longer in the cloud
+workspace. **Anything first made in a fight must be made once behind the loading screen too**, or the picture stops
+while its shader is built: `MO.jobs.show` (the grenade a grenadier holds up, which used to stop it just when you had a
+second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `main.js`. Test: `tests/warm.js`
+(`Q=high` or `medium` for the other presets), which names whatever was built late. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1318,6 +1333,12 @@ checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The 
 lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
 the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 
+**The notch (25 December 2026; test: `phone.js notch`).** What is drawn in play keeps `--gl`, `--gr`, `--gt` and `--gb` from the
+edges, which are at least what the phone keeps for itself (`safe-area-inset-*`); every card (`.card-wrap`: Settings, Controls,
+Missions, Story, the pause menu, the results, Warzone's room and last screen) has it as padding. Until then the cards had
+20 px, or 8 above and below sideways, so on an iPhone held sideways the words in Settings were under the notch and its last
+rows under the bar at the bottom.
+
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
 look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
@@ -1359,6 +1380,14 @@ a new line comes up or the screen changes size), and it drew the compass again e
 0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
 still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
 the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
+**Mortar bombs (25 December 2026; test: `tests/bombs.js`).** One rule in all four missions that drop them near you (Bridge
+at Dawn, The Radio Mast, The Crossroads, The Clocktower): a bomb whistles on its way down (`incoming`), hurts only with a clear
+line from the burst to you, and, from a second and a half before it lands, within 9 m and on your level, has the grenade's
+arrow and the words "Incoming! Get away" (`hud.js` reads the mission's `bombs()`, those in the air). Until then the first two
+only had a thump far off, the bomb came down where you had just been with nothing to say so, and it hurt you through a
+wall. Those that are part of the story (the two on the belfry, the ships' shells at The Battery, which never fall near
+you) have no arrow. A new mission with bombs needs `bombs: () => list` of `{x, z, t}` (`y` if not on the ground).
 
 **Shots from somebody you cannot see (25 December 2026; test: `play.js --numbers`).** A soldier outside your view used to hit
 as often as one in front of you. Now (`fromUnseen`, `js/enemy.js`; numbers in `T.unseen`) his first shot, or his whole first
@@ -2034,3 +2063,9 @@ are clamped to the map and pushed out of solid boxes too (not ramps: each player
 those), so a corner cut between two updates, or a late update carried on, never draws (or lets you shoot) someone
 inside a wall. Shots are rays tested against every solid, ramp surface, the floor and the ceiling before players, so
 they can't pass through walls or builds.
+
+**Small phones (24 December 2026).** The low-screen HUD rules need `orientation:landscape`: the smallest phones held upright are as low. Upright, Hold
+sits under Aim: it lay under Nade, so planting a charge could throw a grenade. The map's words are scaled with the map and
+skipped where two would lie over each other.
+Switching language changes the words on the screen at once, in a versus game too (`MP.relang`). `tests/phone.js buttons`
+looks at the buttons on ten phone shapes in both languages, and at the size of the map's words.

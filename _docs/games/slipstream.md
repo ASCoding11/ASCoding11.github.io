@@ -87,7 +87,10 @@ ghost or a rating (`counts()`, `ghostStep`); play time and Garage challenges cou
 qualifying. Not modelled: safety car, fuel, weather, a point for the fastest lap. In automated browsers
 `__ss.GP.test` has the parts.
 
-**Driving help** (`aid`, saved as `ss:aid`, all off to begin with; switches in the menu and on the pause screen, no
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
+**Driving help** (`aid`, saved as `ss:aid`, all off to begin with, except the racing line on a first visit on a phone; switches in the menu and on the pause screen, no
 effect in Quizstream): *Racing line*, a coloured line ahead of the car, green, yellow where to lift, red where to
 brake (`aidLine`, one mesh); *Brake help* slows the car to the speed the next corners allow and *Steering help*
 pulls it toward the line (`aidInput`). The last two are for single player only and mark the car `aided`: its laps
@@ -243,3 +246,17 @@ touch buttons sit close above the home bar. The road has `touch-action: none`, s
 speed panel is small and sits above the steering pad (it used to cover your own car) and the lights are beside the map.
 Sideways, the tower shows the first four and you, the ghost's time is under it, the map ends above BRAKE and the first hint is at the bottom edge. The controls lists have a
 touch copy (`.keys.tk`), and Start race (`#readyRow`) stays at the bottom of the practice lobby.
+
+**Upright phones and the brake light (December 2026):** an upright phone used to lose the road at every corner, and your own
+car took more than half the width. On touch screens taller than they are wide (`tallView`, 0 to 1) the driving cameras are
+wider and a little further back, and look round toward where the road goes (`bendAhead`). BRAKE on a touch screen has a yellow
+ring as a corner comes near and turns red when it is time (`cueBrake`, the same speeds as the racing line); a player who sees
+everything a quarter of a second late and only brakes on red gets round clean. Somebody's very first visit on a phone starts with
+the racing line switched on (no `ss:` key saved yet); everybody else keeps what they had. Notes sit in the sky (upright) or above the
+steering pad (sideways), never on your car, and the sideways speed panel is smaller. All of that CSS hangs on `body.own`, which
+Quizstream doesn't get, and the code on `!QUIZ_ON`, so Quizstream is as it was. Computers keep their camera and layout.
+
+**On every screen:** the car's body leans on its wheels (`carLean`, `mesh.sprung`: worked out from how speed and heading change, for
+every car, only the picture), an arrow by your position shows a place won or lost (`posNews`), and the results open at your own row.
+
+**Tests:** `node _tests/run.mjs slipstream` (`_tests/games/slipstream.mjs`), which also puts two players in a room.

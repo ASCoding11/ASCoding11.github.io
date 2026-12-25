@@ -1094,7 +1094,7 @@ function showDailyResults(){
     catch(e){ $("shareMsg").textContent = share; }
   };
   $("toPractice").onclick = startPractice;
-  $("toMenu").onclick = () => show("landing");
+  $("toMenu").onclick = () => { practiceChips(); show("landing"); };
 }
 $("dailyGo").onclick = () => { const rec = dailyRec(todayStr()); if (rec && rec.results && rec.results.length >= 5){ solo = null; showDailyResults(); } else startDaily(); };
 $("practiceGo").onclick = startPractice;
@@ -1105,9 +1105,13 @@ $("soloNext").onclick = () => {
   else { solo.i++; nextPractice(); renderSolo(); }
   toProblem();
 };
-$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); show("landing"); };
-tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
-topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+$("soloQuit").onclick = () => { if (soloPad) soloPad.destroy(); practiceChips(); show("landing"); };
+// the menu's buttons for Practice; drawn again on the way back, because the same lists can be changed during Practice
+function practiceChips(){
+  tierChips($("practiceTiers"), practiceSel, sel => store.set("boxed.practiceTiers", JSON.stringify(sel)));
+  topicChips($("practiceTopics"), practiceTop, sel => store.set("boxed.practiceTopics", JSON.stringify(sel)));
+}
+practiceChips();
 
 /* =====================================================================
    LIVE GAME (Firebase). Uses the same Firestore rules as Hype Cycle
@@ -1145,17 +1149,9 @@ function sent(p){
   p.then(() => end(), end); return p;
 }
 /* What comes from the room was written by somebody else: numbers are made numbers and text is made text before anything uses it. */
-const num = v => typeof v === "number" && isFinite(v) ? v : 0;
-function readGame(d){
-  const map = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [k, f(v || {})])), r = d.reveal, c = d.current;
-  return {...d, round: num(d.round), total: num(d.total), limit: num(d.limit), endsAt: num(d.endsAt),
-    scores: map(d.scores, s => ({pts: num(s.pts), right: num(s.right), firsts: num(s.firsts), name: String(s.name || ""), streak: num(s.streak)})),
-    current: c && CBYID[c.c] && TBYID[c.tier] && Number.isInteger(c.n) ? c : null,
-    reveal: r && {...r, counts: map(r.counts, num), gains: map(r.gains, num), firstBonus: num(r.firstBonus), answered: num(r.answered), of: num(r.of), fastest: r.fastest ? {...r.fastest, ms: num(r.fastest.ms)} : null}};
-}
 function readPlayer(d){
   const v = d.data({serverTimestamps: "estimate"});
-  return {id: d.id, name: String(v.name || "Player").slice(0, 24), joinedAt: num(v.joinedAt), ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
+  return {id: d.id, name: (typeof v.name === "string" && v.name || "Player").slice(0, 24), joinedAt: num0(v.joinedAt), ans: v.ans && typeof v.ans === "object" ? v.ans : {}};
 }
 /* This player's answer to problem k: {v: A to E or 0 to 999, t}, or null. */
 function picked(p, k){ const a = p && p.ans[k]; return a && ((typeof a.v === "string" && /^[A-E]$/.test(a.v)) || (Number.isInteger(a.v) && a.v >= 0 && a.v <= 999)) ? a : null; }
@@ -1221,6 +1217,20 @@ $("hostForm").addEventListener("submit", async e => {
   busy = false;
 });
 
+/* The game document is written by the host's browser: every number in it has to be a number before it's drawn. */
+const num0 = v => typeof v === "number" && isFinite(v) ? v : 0;
+const nums = o => Object.fromEntries(Object.entries(o && typeof o === "object" ? o : {}).map(([k, v]) => [k, num0(v)]));
+const own = (o, k) => Object.prototype.hasOwnProperty.call(o, String(k));
+function cleanState(s){
+  for (const k of ["round", "total", "limit", "endsAt"]) if (k in s) s[k] = num0(s[k]);
+  const c = s.current;
+  if (c && !(own(CBYID, c.c) && own(TBYID, c.tier) && Number.isInteger(c.n) && typeof c.k === "string")) s.current = null;
+  const sc = s.scores && typeof s.scores === "object" ? s.scores : {}; s.scores = {};
+  for (const id in sc){ const x = sc[id] || {}; s.scores[id] = {pts: num0(x.pts), right: num0(x.right), firsts: num0(x.firsts), streak: num0(x.streak), name: typeof x.name === "string" ? x.name : ""}; }
+  const r = s.reveal;
+  if (r && typeof r === "object"){ r.gains = nums(r.gains); r.counts = nums(r.counts); r.of = num0(r.of); r.firstBonus = num0(r.firstBonus); if ("answered" in r) r.answered = num0(r.answered); if (r.fastest) r.fastest.ms = num0(r.fastest.ms); } else s.reveal = null;
+  return s;
+}
 function enterGame(c){
   unsubs.forEach(u => u()); unsubs = []; if (stopList) stopList(); stopList = null;
   code = c; state = null; players = []; padKey = null; sheetKey = null; listAll = null; gaps = []; gapOf = ""; steady = false; missed = {};
@@ -1230,7 +1240,7 @@ function enterGame(c){
     online(!s.metadata.fromCache);
     if (!s.exists){ if (!s.metadata.fromCache) leave("This game was deleted."); return; }
     const was = state;
-    state = readGame(s.data({serverTimestamps: "estimate"}));
+    state = cleanState(s.data({serverTimestamps: "estimate"}));
     isHost = state.hostUid === uid; changedAt = Date.now();
     setClock(was); steady = !s.metadata.fromCache; watchPlayers(); render();
   }, () => leave("Lost access to this game.")));
@@ -1316,7 +1326,7 @@ async function grade(){
     let ok = false;
     missed[p.id] = a ? 0 : (missed[p.id] || 0) + 1;
     if (a){
-      const ta = ms(a.t);
+      const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
         answered++;
         counts[a.v] = (counts[a.v] || 0) + 1;

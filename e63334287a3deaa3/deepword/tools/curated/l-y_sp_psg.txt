@@ -35,59 +35,312 @@ Julian Draxler
 Leandro Paredes
 Lee Kang-in
 --- 30
+Achraf Hakimi
+Presnel Kimpembe
+Warren Zaïre-Emery
+Dani Alves
+Fabián Ruiz
+Milan Škriniar
+Marco Asensio
+Willian Pacho
+Adrien Rabiot
+George Weah
+Nicolas Anelka
+Jay-Jay Okocha
+Lucas Hernandez
 
 [gem]
-George Weah
-Jay-Jay Okocha
 Raí
 David Ginola
 Pauleta
-Nicolas Anelka
 Kevin Trapp
 Safet Sušić
 
 [add]
-Achraf Hakimi|hakimi
+Achraf Hakimi|hakimi|achraf
 Serge Aurier|aurier
 Dani Alves|daniel alves
-Junior Dina Ebimbe|dina ebimbe
-Ilyes Housni
-Kenny Nagera
-Thierry Morin
-Jimmy Algerino
+Junior Dina Ebimbe|dina ebimbe|ebimbe
+Ilyes Housni|housni
+Kenny Nagera|nagera
+Thierry Morin|morin
+Jimmy Algerino|algerino
 Ceara|ceará
 Marie-Antoinette Katoto|katoto
 Kadidiatou Diani|diani
 Grace Geyoro|geyoro
 Sakina Karchaoui|karchaoui
-Ashley Lawrence
+Ashley Lawrence|lawrence
 Formiga
 Jordyn Huitema|huitema
 Christiane Endler|endler
 Irene Paredes
-Paulina Dudek
-Laure Boulleau
+Paulina Dudek|dudek
+Laure Boulleau|boulleau
 Shirley Cruz
-Kheira Hamraoui
-Sandy Baltimore
-Ramona Bachmann
-Perle Morroni
-Hawa Cissoko
-Elisa De Almeida|élisa de almeida
-Amanda Ilestedt
-Lieke Martens
-Tabitha Chawinga
-Sara Dabritz|sara däbritz
-Kenza Dali
-Eve Perisset|ève perisset
-Laurina Fazer
-Luana Bertolucci|luana
-Nadia Nadim
-Marie-Laure Delie|marie laure delie
-Sabrina Delannoy
-Jade Le Guilly
-Thiniba Samoura
-Romee Leuchter|romée leuchter
-Korbin Albert
-Oriane Jean-Francois|oriane jean francois
-Laura Georges
+Kheira Hamraoui|hamraoui
+Sandy Baltimore|baltimore
+Ramona Bachmann|bachmann
+Perle Morroni|morroni
+Hawa Cissoko|cissoko
+Elisa De Almeida|élisa de almeida|de almeida
+Amanda Ilestedt|ilestedt
+Lieke Martens|martens
+Tabitha Chawinga|chawinga
+Sara Dabritz|sara däbritz|dabritz
+Kenza Dali|dali
+Eve Perisset|ève perisset|perisset
+Laurina Fazer|fazer
+Luana Bertolucci|luana|bertolucci
+Nadia Nadim|nadim
+Marie-Laure Delie|marie laure delie|delie
+Sabrina Delannoy|delannoy
+Jade Le Guilly|guilly
+Thiniba Samoura|samoura
+Romee Leuchter|romée leuchter|leuchter
+Korbin Albert|albert
+Oriane Jean-Francois|oriane jean francois|jean francois
+Laura Georges|georges
+Éric Renaut|renaut
+Franck Tanasi|tanasi
+Jacques Laposte|laposte
+Jean-François Charbonnier|charbonnier
+Dominique Lokoli|lokoli
+Pierre Reynaud|reynaud
+Philippe Col|col
+Boubacar Sarr|sarr
+Denis Bauda|bauda
+Bernard Béréau|bereau
+Thierry Bacconnier|bacconnier
+Laurent Leroy
+Jean-Louis Brost|brost
+Camille Choquier|choquier
+Michel N'Gom|ngom
+Jean-Louis Leonetti|leonetti
+Thierry Rabat|rabat
+Yannick Guillochon|guillochon
+Christian André|andre
+Pascal Zaremba|zaremba
+Michel Prost|prost
+Jacky Bade|bade
+Jean-Pierre Bosser|bosser
+Michel Marella|marella
+Stéphane Pichot|pichot
+Lionel Justier|justier
+Jean Deloffre|deloffre
+Alain Polaniok|polaniok
+Othniel Dossevi|dossevi
+Gérard Lanthier|lanthier
+Bernard Bureau|bureau
+Armando Bianchi
+Guy Nosibor|nosibor
+Jacques Rémond|remond
+Jean-Michel Moutier|moutier
+Antoine Garceran|garceran
+François Calderaro|calderaro
+Albert Poli|poli
+Bernard Dumot|dumot
+Alioune Touré|toure
+Didier Toffolo|toffolo
+Gérard Hallet|hallet
+Jean-Philippe Séchet|sechet
+Claude Arribas|arribas
+Daniel Bernard|bernard
+Michel Béhier|behier
+Guy Delhumeau|delhumeau
+Nicolas Laspalles|laspalles
+Claude Lowitz|lowitz
+Robert Jacques|jacques
+Robin Leclerc|leclerc
+Gérard Cenzato|cenzato
+Bruno Roux
+Daniel Solas|solas
+Jocelyn Rico
+Daniel Guicci|guicci
+Jean-Claude Fitte-Duval|fitte duval
+Patrice Marquet|marquet
+Jacky Planchard|planchard
+Bernard Moraly|moraly
+Pascal Schmitt|schmitt
+William N'Jo Léa|lea
+Didier Ledunois|ledunois
+Stéphane Pédron|pedron
+Éric Martin|martin
+Gilles Cardinet|cardinet
+Pierre Bajoc|bajoc
+Patrice Zbinden|zbinden
+Sylvain Léandri|leandri
+Dominique Berthaud|berthaud
+Philippe Jean|jean
+Dro Fernández|dro
+Jean-Hugues Ateba|ateba
+Christian Zajaczkowski|zajaczkowski
+Manuel Abreu|abreu
+David Rinçon|rincon
+Jean-François Douis|douis
+Pascal Havet|havet
+Hervé Porquet|porquet
+Armando Monteiro|monteiro
+André Travetto|travetto
+Christian Quéré|quere
+Patrice Py|py
+Bernard Héréson|hereson
+Gilles Brisson
+Gaël Hiroux|hiroux
+Pierre Bianconi|bianconi
+Bernard Caron|caron
+Mohamed Ali Messaoud|messaoud
+Thierry Carré|carre
+Alboury Lah|lah
+Claude Barrabé|barrabe
+Patrice Turpin|turpin
+Bernard Lambert|lambert
+Didier Martel|martel
+Roméo Calenda|calenda
+Alain Préfaci|prefaci
+Thierry Coutard|coutard
+Claude Rivet|rivet
+Kévin Rimane|rimane
+Philippe Dehouck|dehouck
+Patrice Ségura|segura
+Marcel Defalco|defalco
+Dominique Barberat|barberat
+Pierre Phelipon|phelipon
+Florian Makhedjouf|makhedjouf
+Maxime Partouche|partouche
+Chiguy Lucau|lucau
+Fabrice Kelban|kelban
+Olivier Martinez|martinez
+Michel Llodra|llodra
+Jantzen Derrick|derrick
+Stéphane Persol|persol
+Laurent Pimond|pimond
+Pierre-Antoine Dossevi
+Dominique Delplanque|delplanque
+Dimitri Lucea|lucea
+Noah Nsoki
+Mathis Jangéal|jangeal
+Samuel Piètre|pietre
+Cédric Pardeilhan|pardeilhan
+Axel Koukaba|koukaba
+Younes Idder|idder
+Pierre Mounguengue|mounguengue
+David Boly|boly
+Sekou Yansané|yansane
+Nathan Bitumazala|bitumazala
+Metehan Güçlü|guclu
+Kalifa Traoré
+Jérémi Kimmakon|kimmakon
+Yakou Méïté|meite
+Timothée Taufflieb|taufflieb
+Yacine Qasmi|qasmi
+Jean-Claude Fernandes|fernandes
+Joël Cloarec|cloarec
+Thomas Kokkinis|kokkinis
+Sylvain Bied|bied
+Franck Mérelle|merelle
+Jean-Luc Girard|girard
+Franck Vandecasteele|vandecasteele
+Patrick Grappin|grappin
+Mario Mongelli|mongelli
+Kamel Ben Mustapha|mustapha
+Richard Vanquelles|vanquelles
+Alain Garillière|garilliere
+Živko Lukić|lukic
+Khvicha Kvaratskhelia|kvara|kvaradona|khvicha
+Randal Kolo Muani|kolo muani
+Leonardo Araújo|leonardo
+Gregory van der Wiel|van der wiel
+Alex Rodrigo Dias da Costa|alex
+Danilo Pereira|danilo
+Hatem Ben Arfa|ben arfa
+Giovani Lo Celso|lo celso
+Lionel Messi|leo messi|leo|the goat
+Zlatan Ibrahimović|ibra
+Gianluigi Donnarumma|gigio
+Keylor Navas|keylor
+Nicolas Anelka|nico anelka
+Georginio Wijnaldum|gini
+Ricardo Gomes|ricardo
+Christian Corrêa Dionisio|christian
+Paulo César Arruda Parente|paulo cesar
+Adaílton Martins Bolzan|adailton
+André Luiz Moreira|andre luiz
+Edmilson Gonçalves Pimenta|edmilson
+Arnau Francisco Tenas Bazan|arnau tenas|tenas
+Enrique de Lucas|quique de lucas
+Liazid Sandjak|lyazid sandjak
+Igor Yanovskiy|igor yanovsky
+João Resende Alves|joao alves
+Kylian Mbappé|kylian|donatello
+Gonçalo Ramos|goncalo
+Neymar|ney|njr
+Ousmane Dembélé|dembouz|ousmane
+Javier Pastore|el flaco
+Ángel Di María|fideo
+Edinson Cavani|el matador|edinson
+Warren Zaïre-Emery|warren|wze
+Désiré Doué|desire
+Mauro Icardi|mauro
+Presnel Kimpembe|kimpe|presnel
+Marco Verratti|petit hibou
+Pauleta|pedro pauleta
+Bradley Barcola|bradley
+Alex Rodrigo Dias da Costa|da costa
+Talal El Karkouri|el karkouri
+Loïc Mbe Soh|soh
+Enrique de Lucas|de lucas
+Omar da Fonseca|da fonseca
+Lucas Moura|lucas
+
+[drop]
+bixente lizarazu
+hakan yak n
+youssouf sabaly
+abdelaziz barrada
+steve gohouri
+marcelo lipatin
+houssine kharja
+mory diaw
+rodrigo batata
+mounir obbadi
+ahmed kantari
+gabriel moscardo
+chris mavinga
+nicolas alnoudji
+axel ngando
+wilfried kanga
+leonardo pisculichi
+khalil ayari
+denilson martins nascimento
+christopher oualembo
+sessi dalmeida
+moussa sissako
+juan carlos carcedo
+jean deza
+romain habran
+stephane nguema
+mohammed diarra
+zacharie noah
+thomas gamiette
+naoufel el hannach
+gregory arnolin
+mamadou doucoure
+eric pecout
+yoann arquin
+carlos peppe
+youssef haraoui
+alessandro longoni
+cedrick fiston
+iyenemi furo
+youness bengelloun
+mohamed benhamou
+gaetan robail
+mathyas randriamamy
+alassane tambe
+roger quenolle
+moises matias de andrade
+everson pereira da silva
+michael nicoise
+pierre bourdin
+Enrique de Lucas|lucas

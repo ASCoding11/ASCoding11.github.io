@@ -10,7 +10,8 @@ hoop, a jump shot timed by letting go at the top of the jump, dunks, blocks and 
 
 **Modes**: Vs Bot (four levels, Easy, Normal, Hard and Expert, with your win–loss record against each), 2 Players
 (P1 on A/D, W or Space to shoot, S to steal, Q to dash, E for Heat; P2 on the arrows (or J, L, I, K), U or / to
-dash, O or . for Heat; or two controllers, the first one P1; every key can be changed under Change keys) and
+dash, O or . for Heat; or two controllers through [controls.js](../site/controls.md), the first one P1, each picking their own
+baller; every key can be changed under Change keys) and
 Practice (no clock and no defender, the ball comes back after every shot, and a count of jump shots made in a row;
 layups and dunks don't count toward it), with a Free / Shootout switch on its card: **Shootout** (December 2026) is
 60 seconds of practice in which jump shots score 2 inside the arc and 3 behind it, layups and dunks score nothing,

@@ -213,6 +213,7 @@ body.tall .lob .grid{grid-template-columns:1fr 1fr}
 #rate{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:2}
 #rate button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px}
 #rate button.on{background:var(--yel)}
+body.land.kb #stage.tiny #rate{display:none}   /* sideways with the keyboard open the picture is small: the thumbs come back when it closes */
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#111633;color:#fff;font-weight:800;padding:9px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 
@@ -1403,7 +1404,8 @@ function layout(){
     const drw=!$('tools').hidden,bar=$('bar').offsetHeight,tools=drw?$('pal').parentNode.offsetHeight+6:0,tcol=drw?$('tUndo').parentNode.offsetWidth+6:0;
     const m=$('main'),cs=getComputedStyle(m),inner=(m.clientWidth||w)-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     const ah=h-bar-tools-14,aw=inner-128-12-200-tcol;
-    const sw=Math.max(drw?Math.max(200,$('pal').parentNode.offsetWidth):200,Math.min(ah*4/3,aw));   // never narrower than the colours under it
+    const sw=Math.max(drw?Math.max(200,$('pal').parentNode.offsetWidth):100,Math.min(ah*4/3,aw));   // never narrower than the colours under it; when guessing it shrinks until all of it shows above the keyboard
+    st.classList.toggle('tiny',sw<190);
     document.body.style.setProperty('--sw',(Math.floor(sw)+tcol)+'px');
     st.style.width=Math.floor(sw)+'px';st.style.height=Math.floor(sw*.75)+'px';
   }else if(mode==='tall'){

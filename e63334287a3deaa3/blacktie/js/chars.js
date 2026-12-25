@@ -1262,7 +1262,16 @@
         b.pelvis.getWorldPosition(_v).addScaledVector(AXF, 0.15 * hs * dn * k1).addScaledVector(UP, -0.12 * hs * dn * k1);
         b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
         ikPole(b.thigh_l, b.calf_l, b.foot_l, _st, _se, 1); setWorldQ(b.foot_l, _sq);
-        rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, (0.12 + 0.22 * dn) * k1));
+        // (the rest of him: back off it with the arms lifted for balance as the knee comes up, then chest and arms thrown down with
+        // the heel, the hands ending by the hips, a touch behind it. Only ever bare-handed, so both are free)
+        rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, (-0.05 + 0.27 * dn) * k1)); rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, (-0.07 + 0.25 * dn) * k1)); if (b.neck_01) rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.1 * (1 - dn) * k1));
+        var fl = M.smooth((u - 0.2) / 0.16), ak = k1 * (this.held ? 0 : 1);
+        for (var q = 0; q < 2 && ak > 0.01; q++) {
+          var g = q ? -1 : 1, sd = q ? 'r' : 'l';
+          _sh.set(g * (0.45 - 0.07 * fl), 1.2 - 0.42 * fl, (q ? 0.12 : 0.36) - (q ? 0.2 : 0.28) * fl).multiplyScalar(hs).applyQuaternion(rq).add(this.root.position);
+          _se.set(g * 0.75, 1.05 + 0.1 * fl, -0.45).multiplyScalar(hs).applyQuaternion(rq).add(this.root.position);
+          ikPole(b['upperarm_' + sd], b['lowerarm_' + sd], b['hand_' + sd], _sh, _se, ak);
+        }
         b.thigh_r.getWorldPosition(_se).addScaledVector(AXF, 1).addScaledVector(UP, 0.4);
         ikPole(b.thigh_r, b.calf_r, b.foot_r, _sp, _se, k1);
         continue;

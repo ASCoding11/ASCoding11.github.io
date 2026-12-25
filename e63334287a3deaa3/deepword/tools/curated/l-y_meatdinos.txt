@@ -1,5 +1,5 @@
 list: y_meatdinos
-# Name a dinosaur that ate meat
+# Name a real dinosaur that ate meat
 
 [said]
 T. rex
@@ -45,7 +45,6 @@ Saurophaganax|Saurophaganax maximus
 Asfaltovenator|Asfaltovenator vialidadi
 Metriacanthosaurus|Metriacanthosaurus parkeri
 Erectopus
-Becklespinax
 Siats|Siats meekerorum
 Bahariasaurus|Bahariasaurus ingens
 Deltadromeus|Deltadromeus agilis
@@ -97,25 +96,17 @@ Aurornis|Aurornis xui
 Serikornis|Serikornis sungei
 Caihong|Caihong juji
 Ostromia|Ostromia crassipes
-Tyrannosaurus mcraeensis
-Daspletosaurus horneri
 Daspletosaurus|Daspletosaurus torosus
-Daspletosaurus wilsoni
 Albertosaurus|Albertosaurus sarcophagus
 Gorgosaurus|Gorgosaurus libratus
 Allosaurus|Allosaurus fragilis
-Allosaurus jimmadseni
-Allosaurus europaeus
 Giganotosaurus|Giganotosaurus carolinii
 Carcharodontosaurus|Carcharodontosaurus saharicus
-Carcharodontosaurus iguidensis
 Spinosaurus|Spinosaurus aegyptiacus
-Spinosaurus mirabilis
 Ceratosaurus|Ceratosaurus nasicornis
 Dilophosaurus|Dilophosaurus wetherilli
 Megalosaurus|Megalosaurus bucklandii
 Velociraptor|Velociraptor mongoliensis
-Velociraptor osmolskae
 Deinonychus|Deinonychus antirrhopus
 Utahraptor|Utahraptor ostrommaysi
 Baryonyx|Baryonyx walkeri
@@ -132,7 +123,6 @@ Herrerasaurus|Herrerasaurus ischigualastensis
 Cryolophosaurus|Cryolophosaurus ellioti
 Yutyrannus|Yutyrannus huali
 Torvosaurus|Torvosaurus tanneri
-Torvosaurus gurneyi
 Mapusaurus|Mapusaurus roseae
 Concavenator|Concavenator corcovatus
 Irritator|Irritator challengeri
@@ -183,7 +173,6 @@ Eocarcharia|Eocarcharia dinops
 Meraxes|Meraxes gigas
 Oxalaia|Oxalaia quilombensis
 Ichthyovenator|Ichthyovenator laosensis
-Elaphrosaurus|Elaphrosaurus bambergi
 Liliensternus|Liliensternus liliensterni
 Megapnosaurus|Megapnosaurus rhodesiensis
 Segisaurus|Segisaurus halli
@@ -314,3 +303,24 @@ Yixianosaurus
 Erythrovenator
 Lepidus
 Kayentavenator
+Eoraptor
+Giganotosaurus|giga|gigantosaurus|gigantasaurus
+Carnotaurus|carno|carnotarus
+Spinosaurus|spino|spinosaur|spinosaurus mirabilis
+Allosaurus|allo|alosaurus|allosaurus jimmadseni|allosaurus europaeus
+T. rex|trex|tyranosaurus rex|tyrannosaurus mcraeensis
+Velociraptor|velosaraptor|velocaraptor|raptors|velociraptor osmolskae
+Dilophosaurus|dilo
+Compsognathus|compies|compys
+Ceratosaurus|cerato
+Daspletosaurus|daspletosaurus horneri|daspletosaurus wilsoni
+Carcharodontosaurus|carcharodontosaurus iguidensis
+Torvosaurus|torvosaurus gurneyi
+Altispinax|becklespinax
+
+[drop]
+limusaurus
+berthasaura
+elaphrosaurus
+gordosaurus
+Concavenator|lovingly called pepito

@@ -45,6 +45,7 @@ input,select{user-select:text;-webkit-user-select:text}
 .pill{background:var(--panel);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line),3px 3px 0 var(--edge);padding:6px 11px;font:400 12px var(--f-d);color:var(--ink-2);white-space:nowrap;cursor:pointer;text-decoration:none;text-transform:uppercase}
 .pill:hover{color:var(--ink)}
 .pill b{color:var(--ink)}
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}   /* layout() reads these */
 .ico{width:34px;height:34px;padding:0;display:inline-flex;align-items:center;justify-content:center;font:600 15px var(--f-u);flex:none}
 #mute.off{color:var(--ink-3);text-decoration:line-through}
 #roomPill{overflow:hidden;text-overflow:ellipsis;min-width:0;cursor:default}
@@ -134,7 +135,9 @@ details.how[open] summary::before{content:'- '}
 .rlist span{color:var(--ink-2)}
 
 /* the duel */
-#game{position:absolute;inset:0;z-index:2}
+#game{position:absolute;inset:0;z-index:2;touch-action:none}
+body.pad #pauseKeys{display:none}
+body.touch .ico{width:40px;height:40px}
 #cv{position:absolute;display:block;background:#000;touch-action:none;image-rendering:pixelated;image-rendering:crisp-edges}
 #wait{position:absolute;left:50%;transform:translateX(-50%);font:400 16px var(--f-d);text-transform:uppercase;color:var(--ink);background:var(--night);border:2px solid var(--edge);box-shadow:inset 0 0 0 2px var(--line);padding:5px 14px;pointer-events:none;z-index:3;white-space:nowrap}
 #toast{position:absolute;left:50%;top:calc(52px + env(safe-area-inset-top,0px));transform:translateX(-50%);font:400 16px var(--f-d);text-transform:uppercase;color:var(--ink);text-shadow:2px 2px 0 var(--edge);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .35s steps(3);z-index:25}
@@ -205,6 +208,7 @@ details.how[open] summary::before{content:'- '}
   .mode b{font-size:15px}
   .card{padding:14px 14px 16px}
   .pill{padding:5px 9px;font-size:11px}
+  body.touch .ico{padding:0}
 }
 @media (max-height:500px){
   .screen{padding-top:calc(46px + env(safe-area-inset-top,0px))}
@@ -376,6 +380,7 @@ details.how[open] summary::before{content:'- '}
     <div class="card">
       <h2 class="big">Paused</h2>
       <div id="pauseKeys"></div>
+      <div data-pad-list hidden></div>
       <div class="row" style="margin-top:12px"><button id="resume" class="cta" type="button">Resume</button><button id="pKeys" class="ghost" type="button">Change keys</button><button id="pQuit" class="ghost" type="button">Quit match</button></div>
       <p class="msg" id="pauseMsg"></p>
       <div style="margin-top:12px" data-lang-toggle></div>
@@ -393,6 +398,7 @@ details.how[open] summary::before{content:'- '}
   <div id="toast" aria-live="polite" data-noi18n></div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script id="core">
 /* =====================================================================
    Lokop core: the fixed-step duel simulation, the arenas and the bot.
@@ -2781,28 +2787,39 @@ addEventListener('keydown', e => {
   Snd.init();
 });
 addEventListener('keyup', e => { keysDown.delete(e.code); });
-addEventListener('blur', () => { keysDown.clear(); });
+Controls.letGo(() => { keysDown.clear(); keysHit.clear(); });
 const ACT = [['left', K.L], ['right', K.R], ['up', K.U], ['down', K.D], ['jump', K.J], ['atk', K.A]];
 function keyBits(pre) {
   let b = 0;
   for (const [a, bit] of ACT) if (KB.held(pre + a, keysDown) || KB.held(pre + a, keysHit)) b |= bit;
   return b;
 }
+// Controllers (../controls.js): the first is player 1, the second player 2; playing alone either one works. The shared script does the menus.
+const PAD = Controls.pad({
+  playing: () => G.running && G.scene === 'game' && $('pause').hidden && $('help').hidden && !G.resultShown && !KB.busy(),
+  players: () => (G.ctrl[0] === 'p1' && G.ctrl[1] === 'p2' ? 2 : 1),
+  move: () => {},
+  buttons: {a: 'jump', x: 'atk', b: 'atk', rb: 'atk', rt: 'atk'},
+  labels: {move: 'Move, sword up and down', jump: 'Jump', atk: 'Attack'},
+  press: (a, down) => { if (down) Snd.init(); },
+  pause: () => { if (G.scene === 'game' && $('pause').hidden && !G.ended) pauseGame(); },
+  resume: () => { if (!$('pause').hidden) resume(); },
+  back: () => { if (!$('pause').hidden) resume(); else if (!$('tour').hidden) $('tourBack').click(); else return false; },
+  first: '#resume,#helpClose,#again,#ready,#tourGo,#brkPlay,#mBot',
+  change: () => { if (G.prac) renderPrac(); }
+});
 const padBits = [0, 0], padHit = [0, 0], padPrev = [0, 0];
 function pollPads() {
-  let pads = []; try { pads = navigator.getGamepads ? Array.from(navigator.getGamepads()).filter(Boolean) : []; } catch (e) {}
+  PAD.poll();
   for (let i = 0; i < 2; i++) {
-    const p = pads[i]; let b = 0;
-    if (p) {
-      const ax = p.axes[0] || 0, ay = p.axes[1] || 0, bt = k => p.buttons[k] && p.buttons[k].pressed;
-      if (ax < -0.45 || bt(14)) b |= K.L; if (ax > 0.45 || bt(15)) b |= K.R;
-      if (ay < -0.6 || bt(12)) b |= K.U; if (ay > 0.6 || bt(13)) b |= K.D;
-      if (bt(0)) b |= K.J; if (bt(2) || bt(1) || bt(5) || bt(7)) b |= K.A;
-      if (bt(9) && !(padPrev[i] & 64)) onPauseKey();
-      if (bt(9)) b |= 64;
-      if (b & 63) Snd.init();
+    const q = PAD.seat[i]; let b = 0;
+    if (q) {
+      if (q.x < -0.36 || q.is.left) b |= K.L; if (q.x > 0.36 || q.is.right) b |= K.R;
+      if (q.y < -0.56 || q.is.up) b |= K.U; if (q.y > 0.56 || q.is.down) b |= K.D;
+      if (q.is.a) b |= K.J; if (q.is.x || q.is.b || q.is.rb || q.is.rt) b |= K.A;
+      if (!$('pause').hidden || G.resultShown) b = 0;
     }
-    padHit[i] |= b & ~padPrev[i] & 63; padPrev[i] = b; padBits[i] = b & 63;
+    padHit[i] |= b & ~padPrev[i]; padPrev[i] = b; padBits[i] = b;
   }
 }
 const touchHeld = {L: 0, R: 0, U: 0, D: 0, J: 0, A: 0}, touchHit = {L: 0, R: 0, U: 0, D: 0, J: 0, A: 0};
@@ -3504,12 +3521,13 @@ function tourResult(w) { const T = G.tour, m = T && T.cur; if (!m || m.w) return
 // ---------------------------------------------------------------------
 // [id, name, keys (from the player's own bindings), touch hint]
 function pracMoves() {
-  const L = id => KB.label(id, ' / ', ' ', id === 'p1jump' ? 2 : 1), both = (a, b) => L(a) + ' or ' + L(b);
+  const on = PAD.on, ST_ = LT('Left stick'), PN = {jump: PAD.name('a'), atk: PAD.name('x'), up: ST_ + ' ↑', down: ST_ + ' ↓'};
+  const L = id => KB.label(id, ' / ', ' ', id === 'p1jump' ? 2 : 1), both = (a, b) => (on ? PN[a.slice(2)] : L(a) + ' or ' + L(b));
   const atk = both('p1atk', 'p2atk'), down = both('p1down', 'p2down'), up = both('p1up', 'p2up');
   return [
-    ['move', 'Move', L('p1left') + ' ' + L('p1right') + ' or ' + L('p2left') + ' ' + L('p2right'), '◀ ▶'],
+    ['move', 'Move', on ? ST_ + ' ← →' : L('p1left') + ' ' + L('p1right') + ' or ' + L('p2left') + ' ' + L('p2right'), '◀ ▶'],
     ['jump', 'Jump', both('p1jump', 'p2jump'), 'jump'],
-    ['sword', 'Sword up / down', L('p1up') + ' ' + L('p1down') + ' or ' + L('p2up') + ' ' + L('p2down'), '▲ ▼'],
+    ['sword', 'Sword up / down', on ? ST_ + ' ↑ ↓' : L('p1up') + ' ' + L('p1down') + ' or ' + L('p2up') + ' ' + L('p2down'), '▲ ▼'],
     ['stab', 'Stab', atk, 'blade'],
     ['lunge', 'Lunge', 'run, then ' + atk, 'run + blade'],
     ['crouch', 'Crouch', 'hold ' + down, 'hold ▼'],
@@ -3568,7 +3586,7 @@ function pracTick(S, h0) {
 }
 function renderPrac(just) {
   const P = G.prac, ul = $('pracList'); if (!P || !ul) return;
-  const touch = document.body.classList.contains('touch');
+  const touch = document.body.classList.contains('touch') && !PAD.on;
   const moves = pracMoves();
   let n = 0;
   ul.innerHTML = moves.map(([id, name, keys, tap]) => { const d = !!P.done[id]; if (d) n++; return `<li class="${d ? 'done' : ''}${id === just ? ' just' : ''}" data-m="${id}"><i aria-hidden="true">${d ? '✓' : ''}</i><b>${name}</b><span>${(touch ? tap : keys).replace(/</g, '&lt;')}</span></li>`; }).join('');
@@ -3600,7 +3618,7 @@ function layout() {
   const pl = $('prac'), pd = $('pracDum');
   pl.hidden = pd.hidden = !prac;
   pl.className = pd.className = '';
-  const topH = 46 + (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0);
+  const cs = getComputedStyle(document.documentElement), safe = k => parseFloat(cs.getPropertyValue(k)) || 0, topH = (document.body.classList.contains('touch') ? 52 : 46) + safe('--sat'), sab = safe('--sab');
   let x, y, w, h;
   const inGameTop = ['keysBtn', 'helpBtn'];
   for (const id of inGameTop) $(id).hidden = touch && G.scene === 'game';
@@ -3629,11 +3647,11 @@ function layout() {
       place(pd, {left: 8, right: 8, top: topH + pl.offsetHeight + 4});
       ph = pl.offsetHeight + pd.offsetHeight + 10;
     }
-    const ctrlH = Math.min(250, Math.max(180, H * 0.3));
+    const ctrlH = Math.min(250, Math.max(180, H * 0.3)) + Math.max(0, sab - 8);
     w = W; h = Math.min(H - topH - ph - ctrlH - 10, W * 0.95); x = 0; y = topH + ph;
     const bs = Math.min(82, (W - 40) / 4 - 6);
     const tL = $('tL'), tR = $('tR');
-    const by = y + h + Math.max(10, (H - y - h - bs * 2 - 10) / 2);
+    const by = y + h + Math.max(10, (H - sab - y - h - bs * 2 - 10) / 2);
     Object.assign(tL.style, {left: '14px', right: '', top: (by + bs * 0.55) + 'px', bottom: '', gridTemplateColumns: `${bs * 1.05}px ${bs * 1.05}px`, gridAutoRows: bs * 1.05 + 'px'});
     Object.assign(tR.style, {right: '14px', left: '', top: by + 'px', bottom: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs + 'px'});
   } else {
@@ -3641,11 +3659,12 @@ function layout() {
     const gut = clamp(W * 0.17, 118, 200);
     w = W - gut * 2; h = H; x = gut; y = 0;
     const bs = Math.min(70, (gut - 26) / 2);
-    Object.assign($('tL').style, {left: 'max(10px, env(safe-area-inset-left))', right: '', bottom: '18px', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs * 1.3 + 'px'});
-    Object.assign($('tR').style, {right: 'max(10px, env(safe-area-inset-right))', left: '', bottom: '18px', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs + 'px'});
+    Object.assign($('tL').style, {left: 'max(10px, env(safe-area-inset-left))', right: '', bottom: 'max(18px, var(--sab))', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs * 1.3 + 'px'});
+    Object.assign($('tR').style, {right: 'max(10px, env(safe-area-inset-right))', left: '', bottom: 'max(18px, var(--sab))', top: '', gridTemplateColumns: `${bs}px ${bs}px`, gridAutoRows: bs + 'px'});
     if (prac) {
       pl.className = 'strip wide'; pd.className = 'gutter';
-      place(pl, {left: gut + 4, width: W - gut * 2 - 8, top: 4});
+      const pw = gut - 16, x0 = Math.max(gut + 4, Math.max(8, safe('--sal')) + pw + 6);   // clear of the dummy switch, which the notch moves in
+      place(pl, {left: x0, width: W - gut - 14 - x0, top: 4});
       place(pd, {left: 'max(8px, env(safe-area-inset-left))', width: gut - 16, top: topH + 4});
       y = pl.offsetHeight + 8; h = H - y;
     }
@@ -3710,7 +3729,7 @@ function showResults() {
     li.append(a, b); ul.appendChild(li);
   }
   $('again').textContent = G.mode === 'tour' ? 'Next match' : 'Next game';
-  $('oMsg').textContent = (document.body.classList.contains('touch') ? 'Tap' : 'Press any key') + ' for the ' + (G.mode === 'tour' ? 'bracket' : G.mode === 'online' || G.mode === 'spec' ? 'next game (winner stays on)' : 'next game') + '.';
+  $('oMsg').textContent = PAD.on ? '' : (document.body.classList.contains('touch') ? 'Tap' : 'Press any key') + ' for the ' + (G.mode === 'tour' ? 'bracket' : G.mode === 'online' || G.mode === 'spec' ? 'next game (winner stays on)' : 'next game') + '.';
   G.overAt = performance.now();
   show('over'); layout();
 }

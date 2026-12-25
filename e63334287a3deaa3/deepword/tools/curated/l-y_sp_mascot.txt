@@ -35,6 +35,23 @@ Sparty
 Sourdough Sam
 Iceburgh
 --- 30
+The Raptor
+Hooper
+Clutch
+Grizz
+Moondog
+Blitz
+Toro
+Sir Purr
+Who Dey
+Chomps
+Poe
+Staley Da Bear
+Franklin the Dog
+Crunch the Wolf
+Lucky the Leprechaun
+The Coyote
+Champ
 
 [gem]
 Youppi!
@@ -42,13 +59,11 @@ Bernie the St. Bernard
 Stanley C. Panther
 Al the Octopus
 Slugger
-Poe
-Sir Purr
 Steely McBeam
 
 
 [add]
-Lucky the Leprechaun
+Lucky the Leprechaun|lucky|celtics leprechaun
 BrooklyKnight
 G-Man
 Bowser
@@ -115,10 +130,10 @@ Torakky
 Frep the Fox
 Mar-kun
 Buffalo Bull
-Ellie the Elephant
+Ellie the Elephant|ellie
 Sky Guy
 Scorch
-Sammy the Slug
+Sammy the Slug|banana slug|the banana slug
 Whatizit
 Shuey Rhon Rhon
 Someity
@@ -127,3 +142,80 @@ Mandeville
 Big Blue
 The Wildcat
 Bearcat
+Tusky
+The Billiken|billiken
+Mavs Man
+Tuffy the Titan|tuffy
+Freddy Fever
+Pop-Tarts Bowl mascot|pop tart|pop tarts|strawberry pop tart|edible mascot|edible pop tart
+Barrelman|barrel man
+Crazy Crab
+Ribbie and Roobarb
+Bonnie Brewer
+Big Shot
+Cozmo
+Timber Joey|timber jim
+Cyril the Swan|cyril
+Chaddy the Owl
+H'Angus the Monkey|hangus the monkey|hangus
+Sammy the Shrimp
+Elvis J. Eel|elvis the eel
+Goleo|goleo vi|goleo and pille|pille
+Blue Devil|duke blue devil
+Leprechaun|notre dame leprechaun|fighting irish leprechaun
+Miraitowa|miraitowa and someity
+Bing Dwen Dwen|bing dwen dwen and shuey rhon rhon
+Soohorang|soohorang and bandabi
+Wenlock|wenlock and mandeville
+Vinicius|vinicius and tom
+Albert Gator|albert and alberta|albert and alberta gator|alberta gator|albert the gator
+Stormy|stormy the ice hog
+Chance the Golden Gila Monster|chance|chance the gila monster
+Hunter the Lynx|hunter|hunter the canadian lynx
+Slamson|slamson the lion
+Ralphie|ralphie the buffalo|ralphie buffalo
+Racing Sausages|sausage race|sausages
+Benny the Bull|benny|bennie the bull
+Phillie Phanatic|phanatic|the phanatic|philly fanatic|phillies phanatic
+Clutch|clutch the bear
+Miles|miles the bronco
+TD|td the dolphin|t d
+Racing Presidents|teddy|teddy roosevelt|presidents race
+Baxter the Bobcat|baxter|d baxter the bobcat
+Al the Octopus|al
+S.J. Sharkie|sharkie|sharky
+The Stanford Tree|the tree|tree
+Otto the Orange|otto
+Big Jay|jayhawk|the jayhawk
+Butch T. Cougar|butch|butch cougar
+The Oregon Duck|the duck|duck|puddles the duck
+Big Red|big red wku|wku big red|western kentucky big red
+Go the Gorilla|phoenix suns gorilla
+San Diego Chicken|padres chicken
+Iceburgh|iceberg|iceburg
+Youppi!|youpi
+Mr. Met|mister met
+
+[drop]
+goleo vi
+goleo and pille
+pille
+duke blue devil
+notre dame leprechaun
+miraitowa and someity
+bing dwen dwen and shuey rhon rhon
+soohorang and bandabi
+wenlock and mandeville
+vinicius and tom
+albert and alberta gator
+stormy the ice hog
+chance the gila monster
+hunter the canadian lynx
+slamson the lion
+ralphie the buffalo
+sausage race
+chief wahoo
+2014 winter olympics and paralympics mascots
+panthers of pittsburgh
+boilermaker special
+sooner schooner
