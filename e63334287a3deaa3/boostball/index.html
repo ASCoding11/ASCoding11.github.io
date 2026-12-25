@@ -2725,7 +2725,7 @@ function setScheme(i){
   if(state==='playing'&&mode==='free')$('tnames').textContent='Free play';
 }
 let warp=0; // only moved by the test hook
-function nowMs(){return online?Net.now():Date.now()+warp}
+function nowMs(){return online?Net.now():paused&&pauseAt?pauseAt:Date.now()+warp}   // paused against bots: time stands still, on the scoreboard too
 function carById(id){for(const c of cars)if(c.id===id)return c;return null}
 function localCars(){return cars.filter(c=>!c.remote&&c.active!==false)}
 function cleanName(n){return String(n||'').replace(/[^\w \-.'!?]/g,'').trim().slice(0,14)}
@@ -4331,6 +4331,8 @@ function toMenu(){
   return was;
 }
 let pauseAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&state==='playing'&&mode!=='online'&&!paused)showPause()});
 function showPause(){
   if(state!=='playing')return;
   if(!paused)pauseAt=nowMs();
@@ -4347,7 +4349,7 @@ function showPause(){
 function resumeGame(){
   initAudio();$('pause').hidden=true;
   // practice and free play stop the clock while paused
-  if(paused&&mode!=='online'&&R&&pauseAt){const d=nowMs()-pauseAt;R.ko+=d;for(const p of PADS)if(p.t>pauseAt)p.t+=d}
+  if(paused&&mode!=='online'&&R&&pauseAt){const d=Date.now()+warp-pauseAt;R.ko+=d;for(const p of PADS)if(p.t>pauseAt)p.t+=d}
   paused=false;pauseAt=0;
 }
 function switchTeam(){

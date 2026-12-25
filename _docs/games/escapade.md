@@ -92,6 +92,9 @@ escapes of 48 and stars of 144. Death (touching anything red and glowing, or fal
 checkpoint after 0.6 s; what you found and opened stays, crates not on their plate go home, crumbled tiles come back
 and timed gates shut (`softReset`). On your own the clock stops while paused or while the keypad is open.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Online**: each player writes only their own node `rooms/er-<code>/players/<uid>`: `n, c, x, z, h, ts` as the
 shared rules require, plus `y`, `a` (animation), `j` (join time), `rr` (the round you're playing), `f` (your finish,
 `round:ms:server time`) and, from the room's leader only, `lr`/`ll`/`lt` (round number, level, start time). The

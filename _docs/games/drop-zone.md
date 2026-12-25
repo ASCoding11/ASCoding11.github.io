@@ -16,6 +16,9 @@ Jump on a phone; anyone still aboard drops automatically as it leaves the island
 (Space again, or automatically about 44 m up) and lands anywhere, on roofs and hillsides too. Then it's loot, build
 and fight until one is left.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Island:** 240 × 240 m, with real terrain since map version 5 (hills, a ridge, cliffs, a reservoir and a shore: see
 Land) (it was 320 m until map version 2: the seven places were moved closer together as whole blocks on the 4 m
 grid, the buildings themselves are unchanged), about 40 s' run across and 57 s corner to corner at 6 m/s, built by

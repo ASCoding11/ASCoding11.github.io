@@ -1594,6 +1594,8 @@ function statsTick(){
   if(G.statBk==null)G.statBk=S.bk||0;
   if((S.bk||0)>G.statBk){stat('add','bosses',S.bk-G.statBk);G.statBk=S.bk}
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='solo'&&!G.paused)showPause()});
 function showPause(){
   if(G.mode==='menu')return;
   const solo=G.mode==='solo';if(solo)G.paused=true;

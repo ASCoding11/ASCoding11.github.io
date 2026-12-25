@@ -87,6 +87,9 @@ ghost or a rating (`counts()`, `ghostStep`); play time and Garage challenges cou
 qualifying. Not modelled: safety car, fuel, weather, a point for the fastest lap. In automated browsers
 `__ss.GP.test` has the parts.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Driving help** (`aid`, saved as `ss:aid`, all off to begin with, except the racing line on a first visit on a phone; switches in the menu and on the pause screen, no
 effect in Quizstream): *Racing line*, a coloured line ahead of the car, green, yellow where to lift, red where to
 brake (`aidLine`, one mesh); *Brake help* slows the car to the speed the next corners allow and *Steering help*

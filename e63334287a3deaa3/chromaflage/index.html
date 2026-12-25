@@ -3454,7 +3454,7 @@ const G={
   ink:10,shootCd:0,trig:false,trigT:false,dryToast:0,shotSeq:0,tgSeq:0,taSeq:0,tm:0,nextTaunt:0,tauntCd:0,specId:null,host:false,
   nm:new Map(),seenTg:new Map(),hostT:0,endShown:-1,seenFd:{},savedPaint:null,intentUnlock:false,paintDirty:false,paintSentT:0,stroking:false,
 };
-function now(){return G.mode==='online'?Net.now():Date.now()}
+function now(){return G.mode==='online'?Net.now():G.paused&&pausedAt?pausedAt:Date.now()}   // paused in practice: the clock on screen stands still too
 const DIFFS={1:{k:1.1,motion:.75,speed:2.6,range:18,hear:12,name:'Easy'},2:{k:1.5,motion:1.15,speed:3.1,range:25,hear:18,name:'Normal'},3:{k:2.6,motion:1.7,speed:3.6,range:34,hear:26,name:'Hard'}};
 // the blaster: one shot every FIRE_GAP seconds, hit or miss; a miss costs one ink, a hit costs nothing; ink trickles
 // back at one shot every INK_REGEN seconds all the time (no reload pause), so a seeker can keep shooting at a hider
@@ -4811,9 +4811,11 @@ function toMenu(){
   setupAttract();showAd('adMenu');
 }
 let pausedAt=0,pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='practice')showPause()});
 function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
-  G.paused=true;pausedAt=now();pauseShownAt=performance.now();
+  pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
   $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hide'?'Hide practice':'Seek practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;

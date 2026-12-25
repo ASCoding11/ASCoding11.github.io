@@ -85,6 +85,9 @@ drawn once into their own canvases and slid with the camera (`strip`, `drawStrip
 use their Super and get back to the stage are in `DIFFS`), two players on one keyboard with 0 to 2 computer players
 (hidden on touch screens), and online. The menu shows a fight between four Hard computer players behind it.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Online** (Firebase Realtime Database, same project as Rumble Karts, rooms `rooms/kf-<code>`, public rooms
 `kf-pub-1…4` for Quick match, invite links `#kf-<code>` through the home page; four people to a room; the page
 already asks for `NetRelay` if it is loaded, but it does not load the relay files and `kf` is not in

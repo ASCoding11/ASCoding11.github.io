@@ -4121,6 +4121,8 @@ $('kpBack').onclick=()=>closeKeypad();
 function requestLock(){if(touchUI||PAD.on||!hasLock||!playing()||G.pauseOpen||G.overlay||G.kp||KB.busy()||locked())return;try{const r=canvas.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){G.lockFails=(G.lockFails||0)+1}}
 function releaseLock(){if(!document.pointerLockElement)return;G.quietUnlock=true;try{document.exitPointerLock()}catch(e){}}
 let pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode!=='online'&&!G.pauseOpen)showPause()});
 function showPause(){
   if(!playing())return;
   closeKeypad(true);

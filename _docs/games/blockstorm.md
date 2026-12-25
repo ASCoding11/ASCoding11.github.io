@@ -58,6 +58,9 @@ buttons, and the gun slots at the top are tap targets; the health, gun and clock
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **The look** (rebuilt December 2026 with `../modelkit.js`; looks only: `buildWorld()` still makes every collider,
 spawn point and bot path, in the same order from the same seed, so they are exactly where they were): `fighters.js`
 (`BSFighters`) builds the fighters and the guns, `skyline.js` (`BSSkyline`) everything you stand on, hide behind or

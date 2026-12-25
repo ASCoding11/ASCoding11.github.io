@@ -1,5 +1,8 @@
 # Spire
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 `e63334287a3deaa3/spire/` · [All notes](../../README.md)
 
 Spire (Back Room), an obby-style parkour race up a tower stacked from random sections (Three.js, Firebase Realtime

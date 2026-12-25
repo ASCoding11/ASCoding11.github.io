@@ -704,7 +704,8 @@ const G={mode:'menu',phase:'menu',online:false,paused:false,noRender:false,time:
 const T1=new V3(),T2=new V3(),T3=new V3(),T4=new V3();
 const ROLL_T=.8,LIVE_MS=7000,NETV=1,SEND_MS=(window.NetRelay&&NetRelay.enabled)?50:100; // 20 updates a second on the game relay, 10 on Firebase
 function dirOf(h,p,o){const c=Math.cos(p);return o.set(Math.sin(h)*c,Math.sin(p),Math.cos(h)*c)}
-const netNow=()=>G.online?Net.now():Date.now();
+let soloOff=0,wallT=0;   // solo time leaves out every moment the game was paused (frame() adds it up), so the match clock really stops
+const netNow=()=>G.online?Net.now():Date.now()-soloOff;
 const simLive=()=>G.phase==='play'||G.mode==='menu';
 
 // =====================================================================
@@ -2346,6 +2347,8 @@ function renderLobby(){
   segs.forEach(f=>f());
 }
 function lobbyCfg(){return isHost()||!G.rs?onlineCfg:G.rs}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!G.online&&G.mode!=='menu')openPause()});
 function openPause(){
   if(G.phase!=='play'||G.paused)return;G.paused=true;showHint();keys.clear();touch.fire=touch.boost=false;
   if(document.pointerLockElement)try{document.exitPointerLock()}catch(e){}
@@ -2459,6 +2462,7 @@ function frame(t){
   requestAnimationFrame(frame);
   PAD.poll();   // before the step, so a press counts in this very frame
   const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  const w=Date.now();if(G.paused&&!G.online&&wallT)soloOff+=w-wallT;wallT=w;
   G.noRender=document.hidden;if(document.hidden)return;
   const sim=!(G.paused&&!G.online);
   if(sim)simStep(dt,t);
