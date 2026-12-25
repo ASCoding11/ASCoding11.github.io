@@ -46,14 +46,9 @@ test('Schools: a name that is not text is left out, the rest still count', () =>
   assert.deepEqual(out, { playerA: { s: 'ror-1', sn: 'Uni', sp: 'NY', ts: 5 }, playerB: { s: 'ror-2', sn: '', sp: '', ts: 0 } });
 });
 
-test('Shell Crackers, Quizstream and Rampline: one odd row, the others still show', () => {
+test('Shell Crackers and Rampline: one odd row, the others still show', () => {
   const shell = new Function('s', 'cleanName', 'clamp', line('shell-crackers/index.html', 'const rows=[];s.forEach(') + ';return rows');
   assert.deepEqual(shell(snap({ a: { n: 'A', r: 1200, g: 3 }, z: { r: ODD, g: 1 }, b: { n: 'B', r: 1100, g: 2 } }), String, clamp).map(r => [r.n, r.r, r.g]), [['A', 1200, 3], ['B', 1100, 2]]);
-  const el = { value: 'day' }, n = Date.now();
-  new Function('boardVal', '$', 'now', 'uid', 'window', 'tidy', 'esc', 'CARS', fn('quizstream/index.html', 'function drawBoard(') + ';drawBoard()')(
-    { me: { n: 'Ann', ok: 3, no: 1, ts: n, lv: 0, rc: 2, bp: 1 }, z: { n: ODD, ok: ODD, ts: n }, b: { n: 'Bo', ok: 2, ts: n } }, () => el, Date.now, 'me', {}, (x, k) => String(x || '').slice(0, k), x => x, ['Kart']);
-  assert.equal((el.innerHTML.match(/<tr/g) || []).length, 2);
-  assert.match(el.innerHTML, /<tr class="me"><td>1<\/td><td>Ann \(you\)<\/td><td class="ok">3<\/td><td>1<\/td><td>75%<\/td><td>Kart<\/td><td>2<\/td><td>P1<\/td>/);
   const s = src('rampline/index.html'), i = s.indexOf('    snap.forEach(c=>{const v=c.val();'), j = s.indexOf('});', s.indexOf('list.push({uid:c.key', i)) + 3;
   const ramp = new Function('snap', 'nf', 'clamp', 'lkOf', 'const list=[];' + s.slice(i, j) + ';return list');
   assert.deepEqual(ramp.call({ uid: 'a' }, snap({ a: { n: 'A', t: 30000, k: 1, p: 2 }, z: { t: ODD }, b: { n: 'B', t: 31000 } }), x => String(x || ''), clamp, () => null).map(r => [r.n, r.t, r.k, r.p, r.me]), [['A', 30000, 1, 2, true], ['B', 31000, 0, 0, false]]);

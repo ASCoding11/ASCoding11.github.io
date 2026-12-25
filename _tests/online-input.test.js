@@ -99,10 +99,6 @@ test('one bad row can not empty a shared list', () => {
   const snap = o => ({ forEach(f) { for (const k in o) f({ key: k, val: () => o[k] }); } });
   const shell = new Function('s', 'cleanName', 'clamp', line('shell-crackers/index.html', 'const rows=[];s.forEach(') + ';return rows');
   assert.equal(shell(snap({ a: { n: 'A', r: 1200, g: 3 }, z: { r: POISON, g: 1 }, b: { n: 'B', r: 1100, g: 2 } }), String, clamp).length, 2);
-  const el = { value: 'day' }, n = Date.now();
-  new Function('boardVal', '$', 'now', 'uid', 'window', 'tidy', 'esc', 'CARS', fn('quizstream/index.html', 'function drawBoard(') + ';drawBoard()')(
-    { a: { n: 'A', ok: 3, ts: n, u: 'me' }, z: { n: POISON, ok: POISON, ts: n }, b: { n: 'B', ok: 2, ts: n } }, () => el, Date.now, 'me', {}, (x, k) => String(x || '').slice(0, k), x => x, ['c']);
-  assert.equal((el.innerHTML.match(/<tr/g) || []).length, 2); assert.ok(!el.innerHTML.includes('(you)'));
   const s = src('rampline/index.html'), i = s.indexOf('    snap.forEach(c=>{const v=c.val();'), j = s.indexOf('});', s.indexOf('list.push({uid:c.key', i)) + 3;
   const ramp = new Function('snap', 'nf', 'clamp', 'lkOf', 'const list=[];' + s.slice(i, j) + ';return list');
   assert.equal(ramp.call({ uid: 'me' }, snap({ a: { n: 'A', t: 30000 }, z: { t: POISON }, b: { n: 'B', t: 31000 } }), x => String(x || ''), clamp, () => null).length, 2);

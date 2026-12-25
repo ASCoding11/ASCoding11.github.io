@@ -52,7 +52,6 @@ Every game on the lists, public, Back Room and daily puzzles.
 - [Mainstream](_docs/games/mainstream.md) `e63334287a3deaa3/mainstream/`: a daily puzzle: Deepword turned upside down, the most common answer wins
 - [Lokop](_docs/games/lunge-line.md) `e63334287a3deaa3/lunge-line/`: an 8-bit side-on sword tug-of-war for two
 - [Slipstream](_docs/games/slipstream.md) `e63334287a3deaa3/slipstream/`: a 3D open-wheel racer with a 22-car grid
-- [Quizstream](_docs/games/quizstream.md) `e63334287a3deaa3/quizstream/`: the class quiz version of Slipstream
 - [Updraft](_docs/games/updraft.md) `e63334287a3deaa3/updraft/`: a third-person climbing game
 - [Asteroid Run](_docs/games/asteroid-run.md) `e63334287a3deaa3/asteroid-run/`: a fast single-player runner through tunnels of tiles floating in space
 - [Sloped](_docs/games/rollaway.md) `e63334287a3deaa3/rollaway/`: an endless single-player downhill runner

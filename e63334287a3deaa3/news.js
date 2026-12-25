@@ -117,6 +117,37 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232.7', title: 'Quizstream has left the Back Room', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.',
+      'Slipstream itself is just as it was.']},
+    {date: '2026-12-25', version: '2.232.6', title: 'Marketplace: listings no longer show street addresses', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A listing\'s area can be a town, a neighbourhood or a school, but not a street address.',
+      'A listing that already had an address now shows "Area hidden" to everyone but its seller.']},
+    {date: '2026-12-25', version: '2.232.5', title: 'Clearer text in 2048, Hotspot, Tower Defense and Quizstream', kind: 'fix',
+     tags: ['2048', 'Hotspot', 'Tower Defense', 'Quizstream'], items: [
+      '2048: the score labels, the mode names and the New game button are easier to read.',
+      'Hotspot, Tower Defense and Quizstream: faint words and buttons stand out more, on phones and computers.']},
+    {date: '2026-12-25', version: '2.232.4', title: '3D games tell you when a browser can\'t draw 3D', kind: 'fix',
+     items: [
+      'If your browser can\'t draw 3D, a 3D game now says so and points you to games that work, where it used to show a menu with buttons that did nothing']},
+    {date: '2026-12-25', version: '2.232.3', title: 'A shorter menu and a fuller About page', kind: 'fix',
+     items: [
+      'The top menu is shorter: Web Development Projects is now Web Apps, and the Marketplace moved to the home page\'s footer',
+      'The About page now covers the games, Explore and Canvas Wrapped',
+      'Hype Cycle Exchange: the daily round summary and the ticker now show the same change for each stock',
+      'A note by your name in Online reminds you that everyone can see it']},
+    {date: '2026-12-25', version: '2.232.2', title: 'Putt Putt: on the green sooner', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'The menu is ready about twice as fast, and the garden is set out behind it while you pick a course.',
+      'The next hole is made while your score is up, so it appears without a hitch.',
+      'The garden is lighter to draw and looks the same.',
+      'On a slow computer the ball rolls at its normal speed instead of in slow motion.']},
+    {date: '2026-12-25', version: '2.232.1', title: 'The sign-in reminder waits until you\'ve played', kind: 'fix',
+     items: [
+      'The sign-in reminder no longer pops up when you arrive. It waits until you\'ve played something.',
+      'A new Jump to the games button at the top of the games page skips straight down to the games.']},
     {date: '2026-12-25', version: '2.232', title: 'Canvas Wrapped: a longer story, and results you can share', kind: 'feature',
      items: [
       'Canvas Wrapped now runs 16 slides: your homework bedtime, your day of the week, the course awards, the phases of your year, your top word and the genre your year would be.',
@@ -2636,12 +2667,11 @@
       'Every quiz race is on the new Quizstream Speedway: two long straights and two turns.',
       'A ready-made question set, Historical Lens, is the first thing on the Quizstream page (class code LENS12).']},
     {date: '2026-12-01', version: '2.21', title: 'New game: Quizstream', kind: 'game',
-     games: ['Quizstream'], img: 'm/thumbs/quizstream.jpg', tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
+     games: ['Quizstream'], tags: ['Quizstream', 'Slipstream', 'Class quiz'], items: [
       'Quizstream is Slipstream with your own questions: every right answer makes your boost stronger.',
       'Type in the questions, share one class code, and everyone races with the same set.',
       'A bot drives your car while a question is on screen, so you have time to read.',
-      'A live class board shows who has answered what.',
-      'Open it by typing ascoding11.com/quizstream.']},
+      'A live class board shows who has answered what.']},
     {date: '2026-11-30', version: '2.20', title: 'New game: Halfsky', kind: 'game',
      games: ['Halfsky:halfsky'], img: 'm/thumbs/halfsky.jpg', tags: ['Halfsky', 'Runner', 'Solo'], items: [
       'Halfsky is a new auto-runner where you steer two runners at once: a sun along the floor of the day and a moon upside down along the roof of the night.',
@@ -3485,7 +3515,7 @@
   // lists. Add a folder here when a game is archived.
   var GONE = ' starhop quarry kartwheel abyssal hail-mary top-bins crosslet outline sleight scout-report teamsheet deadline-day' +
     ' crossbar journeyman stat-duel quartets unfurl overland back-four patchwork-tower fourcast flickerwood warmer tidewick' +
-    ' ';
+    ' quizstream ';
   function gamesOf(e) { return Array.isArray(e.games) ? e.games.map(gameOf).filter(function (g) { return g && GONE.indexOf(' ' + g.d + ' ') < 0; }) : []; }
   // Snapshots: plain relative paths inside the Back Room folder only (no scheme, no //, no ..), at most 3.
   var IMG_RE = /^(?:[a-z0-9][a-z0-9_-]*\/)*[a-z0-9][a-z0-9_.-]*\.(?:jpe?g|png|webp)$/i;

@@ -40,6 +40,11 @@ body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:trans
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden}
 #view{display:block;width:100%;height:100%;touch-action:none}
+#view.making{opacity:0}
+#view.up{animation:wait .3s}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#9fd6f0;font-weight:700;color:#24485a}
+#loading span{animation:wait .3s .4s both}
+@keyframes wait{from{opacity:0}}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
 
@@ -205,6 +210,7 @@ body.touch #hint{font-size:13px}
 <body>
 <div id="app">
   <canvas id="view" aria-label="Putt Putt game view"></canvas>
+  <div id="loading" hidden><span>Setting out the garden…</span></div>
   <div id="tags"></div>
   <div id="hud" hidden>
     <div class="pill" id="holeBox"><b id="hName">Hole 1</b><span id="hInfo">Par 2 · Shot <em>1</em></span></div>
@@ -327,7 +333,7 @@ body.touch #hint{font-size:13px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../chromaflage/shapes.js"></script> <!-- the shape tools garden.js builds with -->
-<script src="garden.js?v=3"></script>
+<script src="garden.js?v=4"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -733,8 +739,9 @@ function safeSpot(H,b){
 // =====================================================================
 //  Drawing (three.js r128). The course, everything on it and the toy town
 //  round it are made in garden.js (GARDEN), which only draws: the sizes and
-//  heights it uses are the ones the physics above works with. Each hole is
-//  rebuilt when it starts. Shadows come from one sun light whose shadow box
+//  heights it uses are the ones the physics above works with. It is made a
+//  little at a time behind the menu, and each hole a little ahead of when it
+//  is played (see getReady and buildHole). Shadows come from one sun light whose shadow box
 //  is fitted to the hole. Colours are worked out in linear light, so a colour
 //  set on a material here needs convertSRGBToLinear().
 // =====================================================================
@@ -743,6 +750,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'h
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,touchUI?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.LinearToneMapping;renderer.toneMappingExposure=0.72;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.debug.checkShaderErrors=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // asking after errors makes the page wait for every shader
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(50,1,0.05,900);
 const hemi=new THREE.HemisphereLight(new THREE.Color('#cfe6ff').convertSRGBToLinear(),new THREE.Color('#a89f7c').convertSRGBToLinear(),0.52);scene.add(hemi);
@@ -753,16 +761,41 @@ scene.fog=new THREE.Fog(new THREE.Color(GARDEN.HORIZON).convertSRGBToLinear(),40
 // What the Locker's looks draw (locker.js, fetched only for someone who may see them), each a function while one is worn: hole(H,
 // number) a hole was built, putt(p) a putt was struck, cheer(x,y,z,ace) the ball went in, frame(dt), wire() for the room.
 const LOOK={hole:null,putt:null,cheer:null,frame:null,wire:null};
-let holeGroup=null,movers=[],bumpMeshes=[];
+let movers=[],bumpMeshes=[];
+// The hole being made, or made and kept for when it is played: {k: which hole, job}. GARDEN makes it a few milliseconds at a time (run)
+let coming=null,ready=false,prep=null,first=null;
+function order(H){
+  const k=(H.daily||'')+H.n;if(coming&&coming.k===k)return;
+  if(coming)GARDEN.stop(coming.job);coming={k,job:GARDEN.hole(H,H.daily?0:COURSE.findIndex(c=>c.n===H.n)+1)};
+}
 function buildHole(H){
-  if(!touchUI&&window.AutoRes&&AutoRes.scale<=0.6){store.set('light',1);GARDEN.light()}   // a computer that can't keep up gets plainer shapes, from here on
-  if(holeGroup){scene.remove(holeGroup);GARDEN.drop(holeGroup)}
-  const n=COURSE.findIndex(c=>c.n===H.n)+1,b=GARDEN.build(H,H.daily?0:n);
-  holeGroup=b.group;movers=b.movers;bumpMeshes=b.bumps;scene.add(holeGroup);if(LOOK.hole)LOOK.hole(H);
-  // fit the sun's shadow box around the hole
+  if(!touchUI&&window.AutoRes&&AutoRes.scale<=0.6&&!GARDEN.low){store.set('light',1);GARDEN.light();if(coming){GARDEN.stop(coming.job);coming=null}}   // a computer that can't keep up gets plainer shapes, from here on
+  order(H);if(ready)putUp();
+}
+function putUp(){   // hole H goes up, finished now if it wasn't yet
+  const H=hole,job=coming.job;GARDEN.run(job,Infinity);coming=null;const b=job.out;GARDEN.show(b,H);
+  movers=b.movers;bumpMeshes=b.bumps;if(LOOK.hole)LOOK.hole(H);fitSun(H);
+}
+function fitSun(H){   // the sun's shadow box, round the hole
   const span=Math.max(H.bx1-H.bx0,H.bz1-H.bz0)/2+3.6;
   sun.position.set(H.cx+9,14,H.cz-7);sun.target.position.set(H.cx,0,H.cz);
   const sc=sun.shadow.camera;sc.left=-span;sc.right=span;sc.top=span;sc.bottom=-span;sc.near=1;sc.far=50;sc.updateProjectionMatrix();
+}
+// The start: everything round the holes, then the hole that is wanted by then, then each thing in it to the graphics card. Until it is done the
+// page shows its plain sky blue; the menu works from the start. ms: how long it may take now (Infinity: finish it)
+function getReady(ms){
+  const end=performance.now()+ms;if(window.AutoRes)AutoRes.hold(true);
+  if(!GARDEN.run(prep,ms)||!GARDEN.run(coming.job,end-performance.now()))return;
+  if(!first||first.of!==coming.job){if(first)GARDEN.stop(first);fitSun(hole);first=GARDEN.first(coming.job.out);first.of=coming.job}
+  if(!GARDEN.run(first,end-performance.now()))return;
+  first=null;ready=true;putUp();$('loading').hidden=true;canvas.classList.replace('making','up');if(window.AutoRes)AutoRes.hold(false);
+}
+// Later holes are made ahead: on the menu the first one of the course picked there, in a round the next one while the score is up, and the
+// first one again once the round is over
+function ahead(){
+  const up=G.state==='done'||G.state==='over',next=G.mode==='daily'||!up?-1:G.holeIdx<G.len-1?G.holeIdx+1:G.state==='over'?0:-1,c=G.mode==='menu'?COURSE[COURSES[pickedCourse()].from]:next>=0?courseHole(next):null;
+  if(c&&(!coming||coming.k!==c.n))order(prepHole(c));
+  if(coming)GARDEN.run(coming.job,5);
 }
 // balls (mine and the others'), each with a soft shadow, turning as they roll
 function makeBallMesh(color){const m=GARDEN.ball(color);scene.add(m,m.userData.blob);return m}
@@ -1047,7 +1080,7 @@ function faceWay(){
   return Math.atan2(q[0]-ball.x,q[1]-ball.z);
 }
 const ptrs=new Map();let drag=null;   // drag: {aim} pulling back from the ball, {aim,key} holding Space or A, {cam} turning the camera, {pinch}
-function canAim(){return(offline()||(G.mode==='online'&&G.rs&&G.rs.ph==='play'))&&G.state==='aim'&&ball.rest&&!G.cardOpen}
+function canAim(){return ready&&(offline()||(G.mode==='online'&&G.rs&&G.rs.ph==='play'))&&G.state==='aim'&&ball.rest&&!G.cardOpen}
 canvas.addEventListener('pointerdown',e=>{
   canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(drag&&drag.key)return;
@@ -1403,11 +1436,14 @@ async function joinRoom(code,isPublic){
 let last=performance.now(),acc=0;
 function frame(t){
   requestAnimationFrame(frame);
-  const dt=Math.min(0.05,(t-last)/1000);last=t;
+  if(ready&&carded()&&t-last<26)return;   // behind the menu or a card, half as many pictures will do
+  const dt=Math.min(0.15,(t-last)/1000);last=t;   // (a slower computer than 7 pictures a second plays in slow motion)
   if(document.hidden)return;
   update(dt);
+  if(!ready){$('loading').hidden=G.mode==='menu';getReady(G.mode==='menu'?20:45);if(!ready)return}else ahead();
   if(!G.noRender)renderer.render(scene,camera);
 }
+const carded=()=>G.cardOpen||!$('menu').hidden||!$('lobby').hidden||!$('localScreen').hidden||!$('turnScreen').hidden;
 function update(dt){
   const ct=clockT();
   if(G.mode!=='menu'&&!(G.mode==='online'&&(!G.rs||G.rs.ph==='lobby'))){
@@ -1425,7 +1461,7 @@ function update(dt){
   GARDEN.tick(dt,ball,ballMesh.visible);
   ballMesh.visible=G.mode!=='menu'&&!(G.mode==='online'&&(!G.rs||G.rs.ph==='lobby'));
   placeBallMesh(ballMesh,ball.x,ball.y,ball.z,hole);
-  updateCamera(dt);updateAimMesh();updateOthers();if(LOOK.frame)LOOK.frame(dt);
+  updateCamera(dt);updateAimMesh();updateOthers();if(LOOK.frame)LOOK.frame(Math.min(0.05,dt));
 }
 function stepBall(ct){
   ball.event='';ball.hit=0;ball.bump=0;ball.rattle=0;
@@ -1497,14 +1533,17 @@ G.attract=Math.floor(Math.random()*COURSE.length);loadHole(prepHole(COURSE[G.att
 const inv=/^#qg-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv){$('room').value=inv[1];setMsg('You were invited to room '+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.replace('ghost','cta');$('solo').classList.replace('cta','ghost')}
 show('menu');
+canvas.classList.add('making');prep=GARDEN.prepare(camera,[arrowMat,dots[0].material,[lineMat,true],ballMesh.material,ballMesh.userData.blob.material]);
 requestAnimationFrame(t=>{last=t;frame(t)});
 
 window.PuttLooks={LOOK,G,GARDEN,scene,cam,camera,ents,R,CUP_R,GROUND_Y,surfAt,COLORS,mesh:ballMesh,canAim,Net,get ball(){return ball},get hole(){return hole},get drag(){return drag},get color(){return myColor},number(){return COURSE.findIndex(c=>c.n===hole.n)+1},ui(){SFX.bump()}};   // for locker.js
 // Test hook (automated browsers only): step the physics without waiting for frames, aim and putt, inspect state.
-if(navigator.webdriver)window.__qg={G,Net,ents,COURSE,COURSES,cam,camera,renderer,scene,GARDEN,ballScreen,prepHole,dailyHole,simStep,floorAt,newBall,surfAt,startSolo,startDaily,startRound,joinRoom,toMenu,showCard,hideCard,shoot,loadHole,startLocal,takeTurn,faceWay,tracePutt,cupPace,setCourse,openLocal,safeSpot,
-  get ball(){return ball},get hole(){return hole},
+if(navigator.webdriver)window.__qg={G,Net,ents,COURSE,COURSES,cam,camera,renderer,scene,GARDEN,ballScreen,prepHole,dailyHole,simStep,floorAt,newBall,surfAt,startDaily,startRound,joinRoom,toMenu,showCard,hideCard,shoot,loadHole,startLocal,takeTurn,faceWay,tracePutt,cupPace,setCourse,openLocal,safeSpot,
+  get ball(){return ball},get hole(){return hole},get ready(){return ready},get clock(){return GARDEN.clock},
+  settle(){if(!ready)getReady(Infinity)},   // the garden and the hole at once
+  startSolo(k){this.settle();startSolo(k)},
   advance(s){G.noRender=true;try{const n=Math.round(s/DT);for(let i=0;i<n;i++){stepBall(clockT());if(G.state==='done'&&G.mode==='solo'&&i===n-1){}}}finally{G.noRender=false}},
-  frame(n){for(let i=0;i<(n||1);i++)update(1/60);renderer.render(scene,camera)},
+  frame(n){this.settle();for(let i=0;i<(n||1);i++)update(1/60);renderer.render(scene,camera)},
   // a ghost putt on a copy of the ball: where would it end up? (for checking holes can be played)
   trial(H,from,dir,p,secs){const t0=clockT(),b=newBall(H);Object.assign(b,from||{});const f=floorAt(H,b);if(f){b.piece=f.p;b.y=f.top+R}b.vx=Math.sin(dir)*VMAX*p;b.vz=Math.cos(dir)*VMAX*p;b.rest=false;b.restT=0;let ev='';
     for(let i=0;i<(secs||25)/DT;i++){b.event='';simStep(H,b,DT,t0+i*DT);if(b.event){ev=b.event;break}if(b.rest&&i>10)break}return{x:b.x,y:b.y,z:b.z,ev,mode:b.mode,rest:b.rest}},

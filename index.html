@@ -482,7 +482,7 @@ body:not(:has(.hero)) .hm-film{display:none}
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="./">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Development Projects</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a><a href="marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Apps</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a></nav>
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
@@ -673,7 +673,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   </div>
   </main>
 
-  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
+  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="marketplace/">Marketplace</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
 </div>
 <script>
 // ---------- Home page: small things ----------
@@ -1486,7 +1486,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   var f=document.querySelector('footer'),c=f&&f.querySelector('span');if(!c)return;
   var t=[],box=null,miss=0,shown=false,ov=null,base='',room='';
   // An invite link (home page + #room) opens its game straight away (openInvite below), and the address is tidied right away.
-  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, Quizstream class codes with qz-, Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
+  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, the deleted Quizstream's class codes with qz- (they open nothing), Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
   // Party invites start with pt-: they don't open a game, they join the party in the Back Room's Party panel (party.js).
   // A typed game address (ascoding11.com/slipstream, or /backroom) arrives from 404.html as #play=<word>; see below.
   var play=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);

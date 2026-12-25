@@ -21,7 +21,9 @@ ids, not against the page, because aisles.js and lang.js add to the drawn copy);
 is down in the panel or drawer nothing there is redrawn until it comes up (`pressing`), so a click is never lost to
 a rebuild. The drawer's list is full height so the drawer itself scrolls and keeps its place; the people view opens
 at the top. The name starts as the signed-in account's first name, else the saved party or game name, and can be
-changed in the panel (saved as `ol:name`).
+changed in the panel (saved as `ol:name`). Under the name box in the You popover a line (`.onl-hint`, 25 Dec 2026)
+says that everyone can see the name and a nickname is safer than a full name: some players had typed their whole
+name, and it shows on the public boards.
 
 **One name everywhere:** `ol:name` is the player's name for the Online panel, the Party panel and the Leaderboards,
 in one order (`ol:name`, then the Google account's first name, then `party:name`, then a game's saved name) in
