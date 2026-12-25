@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.45', title: 'Lokop: tournaments you can always play on a phone', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'A tournament on a phone is now you against the bots, so you never get stuck in a match nobody can control',
+      'Pause shows what each button on your screen does',
+      'Turn your phone sideways and every way to play is right there on the menu']},
     {date: '2026-12-24', version: '2.188.44', title: 'Golf Tour: your phone now talks you through the swing', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'Every swing and putt tells you when to tap: start, power at the gold mark, strike on the white line',

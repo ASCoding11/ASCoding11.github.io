@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Lokop: tournaments you can always play on a phone": "Lokop: torneos que siempre puedes jugar en el teléfono",
+    "Lokop": "Lokop",
+    "A tournament on a phone is now you against the bots, so you never get stuck in a match nobody can control": "En el teléfono, el torneo ahora es tú contra los bots, así que nunca te quedas en una partida que nadie puede controlar",
+    "Pause shows what each button on your screen does": "La pausa te muestra qué hace cada botón de tu pantalla",
+    "Turn your phone sideways and every way to play is right there on the menu": "Pon el teléfono de lado y todos los modos aparecen de entrada en el menú",
     "Golf Tour: your phone now talks you through the swing": "Golf Tour: tu teléfono ahora te guía en cada golpe",
     "Golf Tour": "Golf Tour",
     "Every swing and putt tells you when to tap: start, power at the gold mark, strike on the white line": "En cada golpe y cada putt te dice cuándo tocar: empezar, potencia en la marca dorada, golpear en la línea blanca",
