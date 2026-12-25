@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Productivity and Web Apps: every project is now listed at the top": "Productividad y Apps web: ahora todos los proyectos aparecen arriba",
+    "Click Docket, Prompted, Canvas Wrapped or any other name and the page jumps straight to it, so you no longer have to scroll to find out what is there.": "Haz clic en Docket, Prompted, Canvas Wrapped o cualquier otro nombre y la página salta directo a él, así que ya no tienes que bajar para ver lo que hay.",
     "Tap Play early and it still counts": "Toca Jugar antes de tiempo y cuenta",
     "Phones": "Teléfonos",
     "On a slow connection, tap a menu button the moment you see it: 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo Duel and Sandspike now remember the tap and start by themselves.": "Con una conexión lenta, toca un botón del menú en cuanto lo veas: 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo Duel y Sandspike ahora recuerdan el toque y empiezan solos.",
