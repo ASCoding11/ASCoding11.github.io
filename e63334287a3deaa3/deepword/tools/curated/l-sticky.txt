@@ -1295,9 +1295,8 @@ Spider Tack
 Gorilla Snot
 Firm Grip
 Tacky towel
-
-[drop]
-# (no data answers: every answer was written by hand)
+nail polish|nail varnish
+tape|cellotape
 
 [show]
 # The American name where the list's first spelling is the British one, and the common name where it is a trade one.

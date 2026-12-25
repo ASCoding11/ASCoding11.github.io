@@ -27,6 +27,9 @@ The Byrds
 2Pac
 One Direction
 The White Stripes
+The Beatles
+Gorillaz
+The Monkees
 
 [gem]
 The Turtles
@@ -160,3 +163,10 @@ Thirteen Senses
 Hundred Reasons
 Hundred Waters
 Thousand Below
+The Beatles|Beatles
+The Monkees|Monkees
+Gorillaz
+The Animals
+Atomic Kitten
+The Yardbirds|Yardbirds
+Haircut 100|Haircut One Hundred

@@ -35,6 +35,7 @@ Fubo
 Discovery+
 SiriusXM
 --- 30
+All 4
 
 [gem]
 Kanopy
@@ -205,8 +206,8 @@ Ziggo GO
 Pathe Thuis
 UKTV Play|u
 STV Player app
-S4C Clic
-Freeview Play
+S4C Clic|S4C
+Freeview Play|Freeview
 TV2 Play
 WOW
 Zattoo
@@ -388,3 +389,9 @@ Bauer Radio
 Radioplayer
 Smooth Radio
 Heart app
+All 4|Channel 4|Channel Four
+Amazon Prime Video|Prime
+Sky Go|Sky
+Acorn TV|Acorn
+Virgin TV Go|Virgin
+Pluto TV|Pluto

@@ -632,7 +632,7 @@ bagel hole
 kossar's bialys
 barney greengrass sturgeon
 sable and eggs
-apples|big apple
+apples
 
 [drop]
 bacon egg and cheese biscuit

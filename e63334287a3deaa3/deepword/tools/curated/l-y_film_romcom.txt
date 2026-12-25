@@ -33,6 +33,10 @@ How to Lose a Guy in 10 Days
 Mamma Mia!
 Dirty Dancing
 Hitch
+Bridget Jones's Diary
+--- 30
+Ghost
+Gone with the Wind
 
 [gem]
 Roman Holiday
@@ -41,3 +45,18 @@ Sabrina
 Moonstruck
 Bringing Up Baby
 It Happened One Night
+
+[add]
+Bridget Jones's Diary|Bridget Jones
+Ghost
+Gone with the Wind
+Brief Encounter
+A Star Is Born
+Anyone But You
+An Officer and a Gentleman
+One Day
+Dear John
+Shirley Valentine
+Moulin Rouge!
+Love Story
+Amélie

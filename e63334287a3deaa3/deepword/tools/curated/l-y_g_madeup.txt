@@ -35,6 +35,7 @@ Hawkins
 Riverdale
 Jurassic Park
 --- 30
+Coronation Street
 
 [gem]
 Terabithia
@@ -424,6 +425,13 @@ Howl's castle
 Kingsbury
 Valley of the Wind
 Ingary
+Coronation Street
+Royston Vasey
+Toytown
+Trumpton
+Camberwick Green
+Balamory
+Pontypandy
 
 [drop]
 galaxy

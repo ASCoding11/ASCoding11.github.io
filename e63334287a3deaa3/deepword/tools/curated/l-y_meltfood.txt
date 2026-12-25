@@ -43,3 +43,16 @@ lard
 velveeta
 coconut oil
 gruyere
+
+[add]
+Dripping
+Solero
+Calippo
+Mini Milk
+Suet
+Gelatine|gelatin
+cotton candy|candy floss
+ice cream|mr whippy
+Twister ice cream|twister
+parmesan cheese|parmesan
+frosting|icing

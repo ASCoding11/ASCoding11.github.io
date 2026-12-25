@@ -123,9 +123,6 @@ rodeo clown
 stringer
 goal judge
 
-[deep]
-# None: every hand-written answer of weight 3 to 5 is on the said list.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -238,7 +235,7 @@ Head of scouting|chief scout
 Caretaker manager|interim manager
 Player liaison officer
 Team administrator
-Club secretary
+Club secretary|secretary
 Chief executive|ceo
 Board member
 Club ambassador
@@ -994,7 +991,7 @@ Front tire changer
 Rear tire changer
 Team owner
 Majority owner
-Club director
+Club director|director
 Vice president of baseball operations
 President of basketball operations
 Director of hockey operations
@@ -1036,10 +1033,8 @@ Technical delegate
 Competition secretary
 Results manager
 Announcer
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# (none: the list has no data answers)
+pit crew|engineer
+ticket seller|ticket collector
 
 [show]
 # A better name to show for an answer: answer|Shown Name

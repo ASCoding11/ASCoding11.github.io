@@ -116,7 +116,7 @@ Yuzu kosho
 Shichimi|shichimi togarashi
 Ichimi
 Gochugaru
-Fresh chili peppers|chili peppers
+Fresh chili peppers|chili peppers|chilli|chillies
 Thai chilies|bird's eye chili
 Pickled jalapenos
 Pickled vegetables
@@ -321,7 +321,7 @@ Seasoned seaweed|gim
 Furikake rice seasoning
 Hondashi
 Chicken bouillon cube|bouillon cube|stock cube
-Chicken stock
+Chicken stock|stock
 Beef broth
 Pork broth
 Vegetable broth

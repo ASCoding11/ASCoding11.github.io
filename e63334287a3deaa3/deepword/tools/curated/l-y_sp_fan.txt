@@ -79,7 +79,7 @@ Skirt
 Overalls
 Team jacket
 Windbreaker
-Rain jacket
+Rain jacket|rain mac
 Parka
 Winter coat
 Puffer jacket
@@ -406,7 +406,7 @@ Team tie
 Kilt
 Sombrero hat
 Cowboy boots
-Rain boots
+Rain boots|wellies|wellington boots
 Hiking boots
 Sneakers with team colors
 Team laces
@@ -484,7 +484,7 @@ Cigars
 Lighter
 Pocket hand warmer
 Thermos of soup
-Flask of cocoa
+Flask of cocoa|flask
 Cup holder
 Koozie|coozie
 Team cup
@@ -761,3 +761,12 @@ Candy bar
 Lollipop
 Sour candy
 Tums
+rosette
+pie
+team shirt|shirt|football shirt
+beanie|bobble hat
+program|programme
+seat cushion|cushion
+sunscreen|suncream|sun cream
+costume|fancy dress
+pin|badge|badges|pin badge

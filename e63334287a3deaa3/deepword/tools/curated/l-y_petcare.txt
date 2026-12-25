@@ -110,7 +110,7 @@ Self cleaning litter box
 Litter genie
 Pee pads
 Doggie bags
-Poop scooper|pooper scooper
+Poop scooper|pooper scooper|poop scoop
 Pet waste bin
 Enzyme cleaner
 Stain remover
@@ -364,7 +364,7 @@ Farrier
 Horseshoes
 Shoe it
 Muck out the stall
-Muck the stall
+Muck the stall|muck out
 Stall
 Pitchfork
 Wheelbarrow
@@ -613,7 +613,7 @@ Tractor supply
 Petco
 Petsmart
 Buy a cage
-Buy a tank
+Buy a tank|tank
 Buy a leash
 Buy a collar
 Buy a bed
@@ -740,10 +740,30 @@ Flea pills
 Tick collar
 Tick spray
 Heartworm pills
-Worm pills
+Worm pills|worming tablets
 Ear drops
 Eye wash
 Pet vitamins
 Pet supplements
 Hip and joint chews
 Bandage wrap
+Sawdust
+Feed it|feed
+Walk it|walk
+Pick up poop|poo
+Poop bags|poo bags
+Litter|litter tray
+Clean its cage|clean cage
+Pet insurance|insurance
+Leash|Lead
+Bed|basket
+Groom it|groom
+Train it|train
+Cuddle it|cuddle
+Pee|Clean up wee|wee
+Vomit|Clean up sick|sick
+Vacuum|Hoovering|hoover
+Carrier|cat carrier
+Collar|lead and collar
+Cut its nails|clip claws|cut nails
+Brush its teeth|brush teeth

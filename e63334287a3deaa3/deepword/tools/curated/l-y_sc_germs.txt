@@ -51,3 +51,4 @@ HIV
 mold|mould
 dust mites|mite|mites
 cold|cold virus
+stomach bug|tummy bug|stomach flu

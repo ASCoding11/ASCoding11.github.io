@@ -44,7 +44,7 @@ space shuttle
 
 [add]
 # Yard and building tools.
-String trimmer|line trimmer
+String trimmer|line trimmer|strimmer
 Brush cutter
 Pole saw
 Post hole digger
@@ -387,3 +387,10 @@ Farmall
 Massey Ferguson
 New Holland combine
 Fordson tractor
+lawn mower|mower
+camp stove|camping stove
+stove|cooker|gas cooker
+space heater|heater
+Formula 1 car|formula one car
+boat|ship
+grill|barbecue|bbq
