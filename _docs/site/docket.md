@@ -49,3 +49,6 @@ ones (`ext: 'paste-…'`), so pasting a list twice doesn't add it twice.
 midnight, as before, but the message after adding says so ("it runs until 5pm the next day") and the hours table shows
 "the next day" under the end time as soon as it's changed (`nextDay`; the table isn't redrawn while the cursor is in
 it). A task added with a due date that has gone by says it counts as overdue.
+
+**Printing** leaves out the add box, the time steppers and the other controls, and prints tasks, totals and the week in dark ink
+on white without splitting a task across two sheets. The dark theme's colours sit inside `@media screen`.

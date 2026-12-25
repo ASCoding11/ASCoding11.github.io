@@ -40,8 +40,8 @@ button,select,input{font:inherit;color:inherit}
 .brand span{display:block;font-family:var(--mono);color:var(--holo);font-size:11px;letter-spacing:.32em}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-2);margin-top:2px}
 .crumb{justify-self:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink-2);text-align:center}
-.crumb a{color:var(--holo);text-decoration:none;margin-right:14px}
-@media (hover:hover) and (pointer:fine){.crumb a:hover{text-decoration:underline}}
+.crumb a{color:var(--holo);text-decoration:underline;text-underline-offset:3px;margin-right:14px}
+@media (hover:hover) and (pointer:fine){.crumb a:hover{text-decoration-thickness:2px}}
 .crumb b{color:var(--ink);font-weight:500}
 .rev{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--holo);white-space:nowrap}
 .rev span{color:var(--ink-2);margin-left:18px}
@@ -223,6 +223,20 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
 }
 /* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
 @supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
+/* On paper: the tab that is open, in full and in dark ink. Drawings made of pale lines keep their dark backing. */
+@media print{
+  :root:root{--bg:#FFFFFF; --bg-2:#F3F6F7; --panel:#FFFFFF; --line:#C9D3D6; --line-2:#A9B8BD; --holo:#0B5F73; --holo-2:#0B5F73; --ink:#10181B; --ink-2:#445258; --amber:#8A5A00; --good:#0B6B3B; --bad:#B42318; color-scheme:light}
+  html,body{height:auto; overflow:visible; background:#FFFFFF !important}
+  body,main{display:block}
+  .tabs,.modes,.hint,#hint,.status,.bar,input[type=range],.toc,.dots,button.play{display:none !important}
+  #side,#stage{width:auto; height:auto; overflow:visible; border:0}
+  .doc{position:static !important; height:auto !important; max-height:none !important; overflow:visible !important; padding-left:0; padding-right:0}
+  .doc svg,#stage canvas{background:#06141a; -webkit-print-color-adjust:exact; print-color-adjust:exact; break-inside:avoid; max-width:100%}
+  .doc pre{max-height:none; overflow:visible; white-space:pre-wrap; overflow-wrap:anywhere; background:#FFFFFF !important; color:#10181B !important; border:1px solid #C9D3D6}
+  .doc pre *{color:inherit !important}
+  h1,h2,h3,h4{break-after:avoid}
+  tr,li,.chartbox{break-inside:avoid}
+}
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">

@@ -2,3 +2,6 @@ prompt: 305 | Name a tool
 
 [drop]
 spackle
+
+[add]
+Pincers

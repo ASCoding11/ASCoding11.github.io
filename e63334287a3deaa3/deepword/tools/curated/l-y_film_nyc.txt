@@ -33,6 +33,8 @@ Doctor Strange
 Newsies
 Cloverfield
 The Smurfs
+The Wolf of Wall Street
+--- 30
 
 [gem]
 Splash
@@ -41,3 +43,30 @@ On the Town
 Oliver & Company
 Hello, Dolly!
 Mr. Popper's Penguins
+
+[add]
+Friends with Benefits
+Taxi Driver
+Gangs of New York
+The Godfather|Godfather
+Goodfellas
+Do the Right Thing
+Annie Hall
+Crocodile Dundee II|Crocodile Dundee 2
+Die Hard with a Vengeance
+The Wolf of Wall Street|Wolf of Wall Street
+Wall Street
+American Psycho
+Midnight Cowboy
+The French Connection|French Connection
+Serpico
+Once Upon a Time in America
+Rosemary's Baby
+Ghost
+Black Swan
+Birdman
+John Wick
+Leon|Leon The Professional
+The Warriors|Warriors
+Escape from New York
+Fantastic Beasts and Where to Find Them|Fantastic Beasts

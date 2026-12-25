@@ -112,3 +112,12 @@ australian weasel shark
 sicklefin weasel shark
 straight tooth weasel shark
 bennu heron
+
+[add]
+Kittiwake
+Spoonbill
+Ibis
+Dipper
+Sperm whale
+Human|people
+Beluga whale|beluga

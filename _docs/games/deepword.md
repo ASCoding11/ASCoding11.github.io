@@ -349,5 +349,28 @@ wear, checked by `kit.parse`) and `em` (the time of their last emote); neither i
 someone with the Locker sees them. The code between the `answers and scoring` markers doesn't know about any of
 this. `kitlooks.test.mjs` checks that a dive scores the same whatever is worn.
 
+**Deepword Unlimited (December 2026, owner request; built, NOT ON YET).** When it is on, everyone gets the Daily
+Dive free, once a day, and Practice and Past dives need Deepword Unlimited: $3.99, paid once, kept on the player's
+Google account. Puffer Party, the mode for playing with friends, stays free, and so does Blowfish Brawl
+(`BRAWL_FREE` in `index.html`). `deepword/pass.js` knows who has it and holds the page's switch (`OPEN`, false
+today: nobody is limited and nothing is asked of the server); its top comment says how it works. `startDive` is the
+one gate, and `#unlock` (`Unlock` in `index.html`) is the screen: sign in with Google, then Stripe's own page, then
+back here, where it waits for the webhook. The server side is `functions/_passes.js` (price and the server's
+switch), sold by `/api/checkout` and given by the webhook as an ordinary item
+(`entitlements/{uid}.items.deepword_unlimited`, a full refund or chargeback takes it back). The price goes to Stripe
+with each Checkout, so nothing is made in the Stripe dashboard.
+
+**To try it before it is on:** a captain opens `/e63334287a3deaa3/deepword/?unlimited=preview`, which shows the
+limit in that tab and can buy (with a Stripe test key in Cloudflare: a test card); `?unlimited=off` ends the
+preview. For anyone else the preview only locks their own tab and buying is refused.
+
+**To turn it on,** after a real payment has worked with the live key: in one commit set `OPEN = true` in
+`deepword/pass.js` and `open: true` in `functions/_passes.js`, raise the `?v=` on pass.js's tag, add a What's new
+entry, and name unlimited play in the "Buying items" part of `terms/`. Tests: `node --test
+e63334287a3deaa3/shop/tests/pass.test.mjs` (it fails while the two switches or prices disagree), and
+`shop/tests/unlock.test.mjs` for the unlock screen bought start to finish in a browser. Browser storage:
+`deepword:pass` (the last yes and whose it is), `deepword:pass-paid` (when a payment was just made, so the pass
+isn't offered again while the webhook is on its way) and, for the tab, `deepword:pass-preview`.
+
 **The notch and messages on phones:** `#top`, `.screen` and the sideways `.hud` keep at least the phone's own side margins
 (`safe-area-inset-left/right`). `#toast` wraps on phones and, during a dive, sits at the bottom instead of over the question.

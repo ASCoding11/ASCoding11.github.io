@@ -41,10 +41,10 @@
   --warn:#9A5B00; --warn-bg:#FFF4DE; --track:#E3E8E1;
 }
 /* dark unless Light is picked in the theme switch, like the rest of the page (pages.css) */
-:root:not([data-theme="light"]){
+@media screen{:root:not([data-theme="light"]){
   --c0:#6FA8E8;--c1:#F0995E;--c2:#C094E0;--c3:#4CC7B5;--c4:#EE7FA3;--c5:#B8C95A;--c6:#E2B048;--c7:#8E9BEA;
   --warn:#F2B35B; --warn-bg:#2E2618; --track:#353940;
-}
+}}
 button{font:inherit;color:inherit}
 button.btn{cursor:pointer;color:var(--ink)}
 button.btn.primary{color:var(--accent-ink)}
@@ -58,6 +58,7 @@ button.btn.primary{color:var(--accent-ink)}
 .hide{display:none!important}
 
 #heroActs{margin-top:20px}
+.hero-restore{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:14px;font-size:14px;color:var(--ink-2)}
 /* once there are schools the page is a tool, not an introduction: the header shrinks and the overview comes up */
 body.in-use header .kicker,body.in-use header .intro{display:none}
 body.in-use header{padding-top:20px;padding-bottom:20px}
@@ -262,6 +263,18 @@ dialog[open] .toast{bottom:84px}
 .how{margin-top:0}
 /* 16px, so an iPhone doesn't zoom the page when you tap in to type (last, to win over the sizes above) */
 @media (pointer:coarse){#edPrompt,#edFrom{font-size:16px}}
+/* On paper: the schools, prompts and deadlines, without the buttons. With an essay open, that essay alone and in full. */
+@media print{
+  #secData,.acts,.how,.x,.fold,.toast,.lib-top,footer{display:none !important}
+  .erow,.stat{break-inside:avoid}
+  .erow .p{display:block; -webkit-line-clamp:none; overflow:visible}
+  .stat .s{white-space:normal; overflow:visible}
+  body:has(dialog[open]) > :not(dialog[open]):not(:has(dialog[open])){display:none !important}
+  dialog[open]{position:static; width:auto; max-width:none; height:auto; max-height:none; margin:0; padding:0; border:0; box-shadow:none; overflow:visible}
+  dialog[open] *{max-height:none}
+  dialog[open] .tools{display:none !important}
+  dialog[open] textarea{field-sizing:content; height:auto !important; min-height:0; border:0; padding:0; resize:none; overflow:visible}
+}
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -279,6 +292,8 @@ dialog[open] .toast{bottom:84px}
     <h1>Prompted</h1>
     <p class="intro">Every college's supplement prompts, word limits, drafts and deadlines in one place. Prompted also shows you which prompts ask the same thing, so you can write your best answer once and adapt it.</p>
     <div class="actions" id="heroActs"><button class="btn primary" type="button" data-act="library">Add schools from the top 50</button><button class="btn" type="button" data-act="add-school">Add any other school</button><button class="btn ghost" type="button" data-act="sample">Try it with an example</button></div>
+    <p class="hero-restore" id="heroRestore">Used Prompted on another computer? <button class="btn sm ghost" type="button" data-act="import-json">Restore from backup</button></p>
+    <p class="msg warn" id="heroMsg" role="status"></p>
   </header>
 
   <noscript><p class="msg warn">Prompted needs JavaScript turned on.</p></noscript>
@@ -298,9 +313,9 @@ dialog[open] .toast{bottom:84px}
       <h2 id="hSchools">Schools <span class="sub" id="schoolsSub">Add each college, then its supplement prompts.</span><span class="end"><button class="btn sm primary" type="button" data-act="library">Add from top 50</button><button class="btn sm" type="button" data-act="add-school">Add any school</button></span></h2>
       <div class="schools" id="schools"></div>
       <div class="how hide" id="howTo" aria-label="How Prompted works">
-        <div class="step"><span class="n">01</span><h4>Add your schools</h4><p>Enter each college with its application plan and deadline.</p></div>
-        <div class="step"><span class="n">02</span><h4>Get the prompts</h4><p>Pick from the top 50 and your intended major, and the 2026–27 prompts are filled in. For other schools, paste the supplement page.</p></div>
-        <div class="step"><span class="n">03</span><h4>Write and reuse</h4><p>Draft right here with a live word count, save versions, and start new essays from ones you've already written.</p></div>
+        <div class="step"><span class="n">01</span><h3>Add your schools</h3><p>Enter each college with its application plan and deadline.</p></div>
+        <div class="step"><span class="n">02</span><h3>Get the prompts</h3><p>Pick from the top 50 and your intended major, and the 2026–27 prompts are filled in. For other schools, paste the supplement page.</p></div>
+        <div class="step"><span class="n">03</span><h3>Write and reuse</h3><p>Draft right here with a live word count, save versions, and start new essays from ones you've already written.</p></div>
       </div>
     </section>
 
@@ -320,7 +335,7 @@ dialog[open] .toast{bottom:84px}
           <button class="btn sm ghost danger" type="button" data-act="erase">Erase everything</button>
           <input type="file" id="importFile" accept=".json,application/json" class="hide">
         </div>
-        <p class="msg" id="dataMsg"></p>
+        <p class="msg" id="dataMsg" role="status"></p>
       </div>
     </section>
   </div>
@@ -722,6 +737,8 @@ function render(){
   document.body.classList.toggle('in-use', has);
   $('#exBanner').classList.toggle('hide', !S.schools.some(s => s.sample));
   $('#heroActs').classList.toggle('hide', has);
+  $('#heroRestore').classList.toggle('hide', has);
+  if (has) $('#heroMsg').textContent = '';
   $('#secOverview').classList.toggle('hide', !has);
   $('#secReuse').classList.toggle('hide', S.essays.length < 2);
   $('#howTo').classList.toggle('hide', has);
@@ -1137,13 +1154,18 @@ document.addEventListener('click', ev => {
   }
 });
 function dataMsg(t){ $('#dataMsg').textContent = t; }
+// "Your data" is hidden until there's a school, so on the start screen a problem shows under its own Restore button
+function restoreMsg(t){ if (S.schools.length) dataMsg(t); else $('#heroMsg').textContent = t; }
+const countOf = d => `${d.schools.length} ${d.schools.length === 1 ? 'school' : 'schools'} and ${d.essays.length} ${d.essays.length === 1 ? 'prompt' : 'prompts'}`;
 $('#importFile').addEventListener('change', async ev => {
   const f = ev.target.files[0]; ev.target.value = ''; if (!f) return;
   try {
     const d = tidy(JSON.parse(await f.text())); if (!d) throw new Error('shape');
-    if (S.schools.length && !confirm(`Replace what's here with the backup (${d.schools.length} schools, ${d.essays.length} prompts)?`)) return;
-    S = d; save(); render(); dataMsg(`Restored ${d.schools.length} schools and ${d.essays.length} prompts.`); sayFixed();
-  } catch (e) { dataMsg("That file isn't a Prompted backup."); }
+    const start = !S.schools.length;   // looked at after the file is read: another tab may have added a school meanwhile
+    if (start && !d.schools.length) { restoreMsg('That backup has no schools in it, so there is nothing to restore.'); return; }
+    if (!start && !confirm(`Replace what's here with the backup (${countOf(d)})?`)) return;
+    S = d; const saved = save(); render(); dataMsg(`Restored ${countOf(d)}.`); if (start && saved) toast(`Restored ${countOf(d)}.`); sayFixed();   // a toast would cover save()'s own warning
+  } catch (e) { restoreMsg("That file isn't a Prompted backup. Pick the one named prompted-backup, with a date after it."); }
 });
 function download(name, content, type){
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'})); a.download = name;

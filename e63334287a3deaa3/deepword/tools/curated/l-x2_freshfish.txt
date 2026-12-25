@@ -567,14 +567,14 @@ Butterfly koi
 Ghost koi
 Goldfish comet|comet goldfish
 Comet
-Fantail goldfish
+Fantail goldfish|fantail
 Oranda
 Ryukin
 Ranchu
-Lionhead goldfish
+Lionhead goldfish|lionhead
 Black moor
 Telescope eye goldfish
-Bubble eye goldfish
+Bubble eye goldfish|bubble eye
 Celestial eye goldfish
 Pearlscale goldfish
 Shubunkin
@@ -2127,3 +2127,5 @@ Tullibee
 Blackfin cisco
 Deepwater cisco
 Herring cisco
+Pleco|plec|sucker fish|suckerfish
+Betta|fighting fish

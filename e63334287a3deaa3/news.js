@@ -117,6 +117,76 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.100', title: 'Explore\'s list opens faster on sharp screens', kind: 'fix',
+     tags: ['Explore'], items: [
+      'On a MacBook or other Retina screen, the pictures on the Explore page are now about a quarter of the download, and look the same.']},
+    {date: '2026-12-25', version: '2.233.99', title: 'Chromaflage: the practice seeker stops walking past you', kind: 'fix',
+     tags: ['Chromaflage', 'Practice'], items: [
+      'In practice, the seeker bot now comes to check when it catches one clear look at a hider with little or no paint. Before, it could glance at you and wander off.',
+      'Good paint still hides you just as well.']},
+    {date: '2026-12-25', version: '2.233.98', title: '3D games get their sharp picture back', kind: 'fix',
+     tags: ['3D games'], items: [
+      'A 3D game that turned blurry after one slow moment now sharpens again while you play. Before, it stayed blurry, on later visits too.',
+      'Golf Tour runs smoother on slow computers: it now draws a lighter picture when it has to, like the other 3D games.']},
+    {date: '2026-12-25', version: '2.233.97', title: 'Battle Royale: weapon swaps you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Swapping guns now puts the old one away over your shoulder and pulls the new one out. Pistols go to your hip. It takes no longer than before.']},
+    {date: '2026-12-25', version: '2.233.96', title: 'Study tools print properly', kind: 'fix',
+     items: [
+      'Print an essay from Prompted, your Docket list, handwriting pages or Harvest Steps and get dark text on white paper, even in the dark theme.',
+      'Menus and buttons stay off the paper, and long essays and code print in full instead of being cut off.']},
+    {date: '2026-12-25', version: '2.233.95', title: 'Battle Royale: practice bots play fair on fast screens', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen.']},
+    {date: '2026-12-25', version: '2.233.94', title: 'Seven games now mend a damaged save', kind: 'fix',
+     tags: ['Fixes'], items: [
+      'Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.',
+      'Only the damaged part starts again. Your other records, coins and gear stay.']},
+    {date: '2026-12-25', version: '2.233.93', title: 'Battle Royale: reloads you can see', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Reload and your left hand takes the magazine out, grabs a new one from your belt and clicks it in.',
+      'The Pump Shotgun loads one shell at a time, by hand.']},
+    {date: '2026-12-25', version: '2.233.92', title: 'Geometry Run: holes catch you now', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Narrow holes used to let you roll right over them. Now you have to jump, starting with the eight in First Fold.',
+      'Every level can still be finished, and your best percents stay.']},
+    {date: '2026-12-25', version: '2.233.91', title: 'Battle Royale: crawling, picking up and healing look right', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Knocked down in Duos or Trios, you now drop to your knees and crawl on your hands and knees.',
+      'Picking up a team-mate, you kneel down beside them.',
+      'Shield drinks go to your mouth, and with a Bandage or Medkit you patch yourself up.']},
+    {date: '2026-12-25', version: '2.233.90', title: 'Battle Royale: online bots find the stairs too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Bots in online Duos and Trios now use stairs, doors and balconies, the way practice bots already do.',
+      'Your bot team-mate no longer gets stuck upstairs, and rival bots turn up better armed.']},
+    {date: '2026-12-25', version: '2.233.89', title: 'Daedalus: whiteboard lists are readable in Light mode', kind: 'fix',
+     items: [
+      'The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.']},
+    {date: '2026-12-25', version: '2.233.88', title: 'Daily puzzles: midnight no longer takes your puzzle', kind: 'fix',
+     tags: ['Daily Puzzles'], items: [
+      'Still solving at midnight? Your puzzle stays until you finish it, and it counts for the day you started.',
+      'Win it after midnight and your streak goes up by one instead of dropping back to 1.',
+      'A puzzle left open in another tab can no longer end your streak or replace the new day\'s puzzle.']},
+    {date: '2026-12-25', version: '2.233.87', title: 'Deepword: 1,300 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 25,000 normal guesses, then added the fair ones they refused.',
+      'New ones include David Beckham for the sports Hall of Fame, Goodfellas for a movie set in New York and Twilight for a book series.',
+      'A few wrong answers are out, like ketchup as something you sprinkle on food.']},
+    {date: '2026-12-25', version: '2.233.86', title: 'Productivity and Web Apps: every project is now listed at the top', kind: 'fix',
+     items: [
+      'Click Docket, Prompted, Canvas Wrapped or any other name and the page jumps straight to it, so you no longer have to scroll to find out what is there.']},
+    {date: '2026-12-25', version: '2.233.85', title: 'Tap Play early and it still counts', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a slow connection, tap a menu button the moment you see it: 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo Duel and Sandspike now remember the tap and start by themselves.',
+      'Geometry Run, Glidepuck, Tank Duel, Melon Merge, Hunch, Stackfall and the phone page do the same.',
+      'A small note tells you the game is still loading, so you know your tap was heard.']},
+    {date: '2026-12-25', version: '2.233.84', title: 'Mistyped addresses: the Page not found screen now suggests the right page', kind: 'fix',
+     items: [
+      'Type /dockett by mistake and it offers you Docket. It works for the study tools, the Explore places and the public games.']},
+    {date: '2026-12-25', version: '2.233.83', title: 'Prompted: bring your essays to a new computer', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'The start screen now has a Restore from backup button, so you can load your saved schools and drafts before adding anything.',
+      'Pick the wrong file and it tells you which one to look for.']},
     {date: '2026-12-25', version: '2.233.82', title: 'Blockstorm loadouts speak Spanish', kind: 'fix',
      tags: ['Blockstorm', 'Español'], items: [
       'Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.']},

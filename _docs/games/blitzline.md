@@ -140,7 +140,8 @@ has to call `stir()` (clicks, keys, a resize and new looks do). `G.simT` counts 
 check only.
 
 **Saved in this browser only**: `blitzline:save`
-(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). **Stats** (stats.js):
+(`{ v: 1, mine, opp, diff, len, rec: { rookie, pro, allstar: [wins, losses] }, mute }`). A part that can't be read goes
+back to how a new player has it as the game opens, and the rest stays. **Stats** (stats.js):
 `add('wins')` and `max('beat', 1 to 3)` for a win, `add('tds')` for each of your touchdowns.
 
 **On touch screens** (`body.touch`): a stick at the bottom left and buttons at the bottom right that change with the

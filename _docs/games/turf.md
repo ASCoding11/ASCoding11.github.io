@@ -99,6 +99,7 @@ is in danger, and tumble away when snipped.
 - **Saved in this browser:** `turf:name`, `turf:look` (creature, ribbon, colour), `turf:stats` (rounds, snips, wins,
   best and biggest loop, total cells; the unlocks in `NEED` are worked out from these, so there is no separate list
   of what is owned), `turf:mode`, `turf:shape`, `turf:level`, `turf:muted`, `turf:shake`, `turf:tips`, `turf:room`.
+  A number in `turf:stats` that can't be read counts as 0 as the game opens, and the rest stays.
   Leaderboards: `best` (most land at once in Endless, %), `kos` (snips), `wins`. Nothing is sold in it. While
   `TURF_PREVIEW` is true, Change look has an Unlock everything switch for testers (`turf:testall`; it never touches
   `turf:stats`, and it goes when the game opens).

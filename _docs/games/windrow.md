@@ -197,7 +197,9 @@ at Medium and 420 KB at High once every garden has been disturbed; a leaf saved 
 of it on loading. An untouched garden saves an empty string and is scattered again from its seed; a garden with no
 leaves left saves an empty string too (its `done` and `gone` say it is clear). Every other story saves under
 `windrow:v1:<id>` in the same shape, plus `story` (what its own code remembers) and `nets` (what is in each net);
-its first save starts from its plan's `start` and takes the settings from `windrow:v1`. It saves 8 s after a change,
+its first save starts from its plan's `start` and takes the settings from `windrow:v1`. A part of a damaged save that isn't what
+it should be (a word for a number, a list for a group) starts again as in a new save of that story, and the rest is
+kept (`kind`, `take`, `numbers` and `level` in `game.js`; the wind in `story-gull.js`). It saves 8 s after a change,
 on pause, and when the tab is hidden or closed. Keys are rebindable (`keybinds:windrow`, shared by every story; keys
 4 and 5 for a story's own tools); `autores.js` keeps its own scale; play time counts for every story under
 `windrow`. It is not in `account-nudge.js`'s KEYS, so it does not follow a Google account to another device, and it

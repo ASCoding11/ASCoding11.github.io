@@ -35,6 +35,13 @@ why) before changing it.
   `S.end()` stop a skip. Fire goes on to the next line. A front page can be put away with the same press.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
   `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
+- **The place in the story** (December 2026; `placed`, `begun`, `ended` in `menu.js`, `tests/saves.js`): `cpc` and `cp` are
+  where Continue goes, and only the story's own run moves them: Continue, Begin, Start again, the chapter it is in, and the
+  furthest one while it is unfinished (once the story is done, whatever was played last). Begin that chapter again and it has two places, the story's (`cp`) and the furthest (`at`): "Carry on" in the Chapters list opens the story's, and "From your furthest save point" the other. Every other chapter keeps its own place in `at`, so playing an older one again takes
+  nothing away, and the Chapters list, Next chapter and Continue ask whether to carry on or start over when a chapter has one. Nothing is written before a run's first save
+  point, so a wrong tap loses nothing. `ct` and `tm` are the seconds up to those places: a best time counts the whole run, also
+  over a reload. `at`, `ct` and `tm` were added to the old format; a save without them opens where it did, and gives no best
+  time for the run it was in the middle of.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
@@ -59,12 +66,16 @@ why) before changing it.
   `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
   is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
 - **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
-  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
-  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: one knee driven
+  up while the other leg trails, one arm forward and the other out, legs reaching for the street. Keep the two sides different:
+  with both sides the same he looked like a puppet (`tests/moves.js` checks the feet). At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
-- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
-  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+- **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
+  between (`cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Hanging still has three:
+  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
+  so he really reaches both ends. A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
+  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans

@@ -152,13 +152,14 @@ truffle sausage
 truffle tremor
 truffle vinaigrette
 truffle xiao long bao
+Milky Way|mars
 
 [add]
 Penguin biscuit|penguin
 Coco Pops
 Revels
 Cornetto
-Mars bar|mars bars
+Mars bar|mars bars|mars
 Celebrations
 chocolate chip cookies|cookie|cookies
 Chocolate biscuit|biscuit|biscuits

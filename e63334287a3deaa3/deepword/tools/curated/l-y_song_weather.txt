@@ -33,6 +33,8 @@ Frosty the Snowman
 Wake Me Up When September Ends
 Island in the Sun
 Twinkle, Twinkle, Little Star
+Raining Men
+--- 30
 
 [gem]
 Raindrops Keep Fallin' on My Head
@@ -327,6 +329,10 @@ A Long December
 Under African Skies
 Cold Cold Ground
 Rainy Day, Dream Away|rainy day dream away
+Sunshine on a Rainy Day
+Blame It on the Weatherman
+Raindrops Keep Fallin' on My Head|Raindrops Keep Falling on My Head
+Raining Men|It's Raining Men
 
 [drop]
 spring nicht

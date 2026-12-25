@@ -269,7 +269,7 @@
   /* once a second, by a timer: drawing stops in a hidden tab, and a player must not fall out of the room for looking at another one */
   let actT = performance.now(), overAt = 0, autoT = 0; ['keydown', 'pointerdown', 'pointermove', 'mousemove', 'touchstart', 'touchmove', 'wheel'].forEach((k) => addEventListener(k, () => { actT = performance.now(); }, { capture: true, passive: true }));
   function beat() {
-    if (!Net.refs) return; const now = performance.now(), idle = (now - actT) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
+    if (!Net.refs) return; const now = performance.now(), idle = (now - Math.max(actT, MO.input.padAt)) / 1000; if (now - Net.sentAt >= TV.idle - 100) Net.upd({});
     if (MP.state === 'match') { endCheck(); if (idle > TV.afk && foes()) { note('You were away, so you left the match.'); UI.toTitle(); } return; }
     if (!Net.pub) return;
     if (idle > TV.afkRoom) { leaveRoom(); err(T('You were away, so you left the room.')); return; }

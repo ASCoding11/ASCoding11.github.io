@@ -33,6 +33,9 @@ Centipede
 Uncharted
 Deltarune
 Factorio
+Halo
+--- 30
+Doom
 
 [gem]
 Lemmings
@@ -41,3 +44,30 @@ Breakout
 Joust
 Unpacking
 Peggle
+
+[add]
+Valorant
+Doom
+Halo
+Destiny
+Warframe
+Rust
+Inside
+Limbo
+Control
+Prey
+Quake
+Hades
+Bayonetta
+Bloodborne
+Borderlands
+BioShock
+Dishonored
+Hitman
+Pac-Man|Pacman
+Q*bert|Qbert
+Elite
+Repton
+Omori
+Balatro
+Unturned

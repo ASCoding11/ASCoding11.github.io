@@ -190,7 +190,7 @@
     <div id="summary" hidden></div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/yardstick/objects.js"></script>
 <script src="/e63334287a3deaa3/yardstick/pairs.js"></script>
 <script>
@@ -291,7 +291,7 @@ function freePairs() {
 }
 function save() {
   if (st.mode !== 'daily') return;
-  K.store.set(SLUG + ':day', { day: st.day, sv: SCORE_V, pairs: st.pairs, rounds: st.rounds, t0: st.t0, t1: st.t1, done: st.phase === 'done' });
+  K.Daily.put(SLUG, { day: st.day, sv: SCORE_V, pairs: st.pairs, rounds: st.rounds, t0: st.t0, t1: st.t1, done: st.phase === 'done' });
 }
 function start(m) {
   stopHold();
@@ -684,7 +684,7 @@ addEventListener('resize', () => { if (st && st.phase !== 'done') resize(true); 
 if (window.ResizeObserver) new ResizeObserver(() => { if (st && st.phase !== 'done') resize(false); }).observe($('stageBox'));
 setInterval(() => {
   const e = $('nextIn'); if (e) e.textContent = 'Next five in ' + K.countdown();
-  if (st && st.mode === 'daily' && st.day !== K.today() && !drag && !S.isOpen()) start('daily');
+  if (st && st.mode === 'daily' && K.Daily.due(st.day, st.phase === 'done', st.t0) && !drag && !S.isOpen()) start('daily');
 }, 1000);
 start('daily');
 // a language switch redraws the labels, the result card and the day's summary (object names follow the language)

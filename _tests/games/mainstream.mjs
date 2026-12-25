@@ -1,5 +1,5 @@
 // Mainstream: ten prompts, 30 seconds each, and the most common answer is worth the most
-import { seen, fourInARow, WON, LOST, counted, untouched, notCounted, help, mode } from './_daily.mjs';
+import { seen, fourInARow, WON, LOST, counted, untouched, notCounted, help, mode, night, ownBreaks, late, midnight, TODAY, NEXT } from './_daily.mjs';
 const asking = () => __ms.st.phase === 'ask', board = t => t.eval(() => __ms.st.picks[__ms.st.k].board);
 const say = async (t, s) => { await t.page.keyboard.press('Control+A'); await t.page.keyboard.type(s); if (t.touch) await t.press('#f .cta'); else await t.key('Enter'); await t.run(100); };
 const next = async t => { await t.run(400); await t.press('#next'); };
@@ -18,6 +18,19 @@ export default {
   saves: ['mainstream:day'], saved: () => [__ms.st.picks.map(p => p.q), __ms.st.res.map(r => r.r), __ms.total()],
 
   rules: {
+    // (every prompt has half a minute, so it is midnight with the first answer on the screen)
+    ...night('mainstream', {
+      at: () => [__ms.st.day, __ms.st.phase === 'done'], did: () => [__ms.st.res.length, __ms.total()],
+      part: async t => { await t.press('#go'); await say(t, (await board(t))[0]); }, win: async t => { await next(t); await run(t, 9, 0); },
+    }),
+    'a run left half-way stays after midnight, on its Carry on card': { spec: late('mainstream'), test: async t => {
+      await t.press('#go'); await say(t, (await board(t))[0]); await next(t); await t.run(2000); await t.load(true); t.same(await t.text('#go'), 'Carry on', 'the button'); await midnight(t);
+      t.same(await t.eval(() => [__ms.st.day, __ms.total()]), [TODAY, 100], 'the run after midnight'); await t.press('#go'); await run(t, 9, 0); t.same((await end(t))[1], '2,000', 'the result');
+    } },
+    'the final score stays for a minute after it shows': { spec: late('mainstream'), test: async t => {
+      await t.press('#go'); await run(t, 9, 0); await say(t, (await board(t))[0]); await midnight(t); await t.run(90000); await next(t); await t.run(20000); t.same(await t.eval(() => [__ms.st.day, __ms.st.phase]), [TODAY, 'done'], 'twenty seconds after the final score');
+      await t.page.keyboard.press('Escape'); await t.run(62000); t.same(await t.eval(() => __ms.st.day), NEXT, 'the run after that');
+    } },
     'the labels stand clear of the river, and the board and Next fit on the screen': async t => {
       await t.press('#go'); const at = await t.eval(() => { const b = q => document.querySelector(q).getBoundingClientRect(); return [b('#reach').top - b('#river').bottom, parseFloat(getComputedStyle(document.querySelector('#reach b')).fontSize)]; });
       t.check(at[0] >= 0, `the ×1 ×2 ×3 labels start ${-at[0]} px up inside the river`); t.check(at[1] >= (t.touch ? 12 : 15), `the ×1 ×2 ×3 labels are ${at[1]} px`);
@@ -38,6 +51,9 @@ export default {
     },
   },
   breaks: [
+    ...ownBreaks("K.Daily.due(st.day, st.phase === 'done', ", "st.phase !== 'intro' || st.res.length > 0 || st.left != null", 'K.Daily.put(SLUG, '),
+    { name: 'the Carry on card goes at midnight', find: " || st.res.length > 0 || st.left != null))", put: '))', test: 'a run left half-way stays after midnight, on its Carry on card' },
+    { name: 'the minute starts at the last answer', file: '../wordplay/kit.js', find: 'if (!done) endedAt = Date.now();', put: '', test: 'the final score stays for a minute after it shows' },
     { name: 'the labels sit on the river again', find: '#reach{display:flex;gap:3px;margin-top:2px;', put: '#reach{display:flex;gap:3px;margin-top:-4px;', test: 'the labels stand clear of the river, and the board and Next fit on the screen' },
     { name: 'the board needs a scroll on a computer', find: ',(min-width:900px) and (min-height:640px) and (max-height:859px){', put: '{', test: 'the labels stand clear of the river, and the board and Next fit on the screen' },
     { name: 'the last prompts count double, not triple', find: 'const MULT = [1, 1, 1, 2, 2, 2, 2, 3, 3, 3];', put: 'const MULT = [1, 1, 1, 2, 2, 2, 2, 2, 2, 2];', test: 'the more common the answer the more it scores, and later prompts count double and triple' },
@@ -47,6 +63,6 @@ export default {
     { name: 'the answer in the box is forgotten', find: 'if (hit) lock(hit.r, hit.r >= 1 ? st.picks[st.k].board', put: 'if (false) lock(hit.r, hit.r >= 1 ? st.picks[st.k].board', test: 'the clock runs out, and an answer left in the box still counts' },
     { name: 'the time left is not kept', find: "left: st.phase === 'ask' ? Math.max(0, Math.round(T.left)) : null", put: 'left: null', test: 'opening the game again gives no extra time' },
     { name: 'the clock goes on under How to play', find: 'return document.hidden || S.isOpen();', put: 'return document.hidden;' },
-    { name: 'the run is not kept', find: "K.store.set(SLUG + ':day', {", put: '(() => {})({' },
+    { name: 'the run is not kept', find: 'K.Daily.put(SLUG, {', put: '(() => {})({' },
   ],
 };

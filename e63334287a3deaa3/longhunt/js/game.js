@@ -19,7 +19,14 @@ const stat = (fn, k, v) => { if (!TEST && window.BackRoomStats) try { BackRoomSt
 
 // ---------- the save ----------
 const FRESH = () => ({ v: 1, cash: 0, stars: {}, kit: { barrel: 0, scope: 0, stock: 0, action: 0, mag: 0, muffler: 0 }, took: {}, far: {}, open: {}, told: {}, set: { sens: 1, zsens: 1, inv: 0, hold: 0, gfx: 'auto', vol: .8, cam: 1, marks: 1 } });
-let S = FRESH(); try { const o = JSON.parse(localStorage.getItem('longhunt:v1') || 'null'); if (o && o.v === 1) { const f = FRESH(); S = Object.assign(f, o); S.kit = Object.assign(FRESH().kit, o.kit); S.set = Object.assign(FRESH().set, o.set); } } catch (e) {}
+// A part of a damaged save that isn't what it should be goes back to a new player's; the rest is kept
+function mend(o) {
+  const f = FRESH(), S = Object.assign(FRESH(), o), num = Number.isFinite, map = (p) => (p && typeof p === 'object' && !Array.isArray(p) ? Object.entries(p) : []); if (!num(S.cash)) S.cash = 0;
+  S.stars = {}; for (const [id, s] of map(o.stars)) if (Array.isArray(s)) S.stars[id] = [0, 1, 2].map((i) => (s[i] ? 1 : 0));
+  for (const k of ['kit', 'took', 'far', 'open', 'told', 'set']) { S[k] = f[k]; for (const [j, v] of map(o[k])) if (k === 'kit' ? [0, 1, 2, 3].includes(v) : k === 'set' && j === 'gfx' ? typeof v === 'string' : num(v)) S[k][j] = v; }
+  return S;
+}
+let S = FRESH(); try { const o = JSON.parse(localStorage.getItem('longhunt:v1') || 'null'); if (o && o.v === 1) S = mend(o); } catch (e) {}
 const save = () => { try { localStorage.setItem('longhunt:v1', JSON.stringify(S)); } catch (e) {} };
 const starsOf = (id) => (S.stars[id] || []).reduce((a, b) => a + b, 0), allStars = () => LH.HUNTS.reduce((a, h) => a + starsOf(h.id), 0), openPlace = (p) => allStars() >= LH.NEED[p], money = (n) => '$' + (L ? L.num(n) : n);
 
