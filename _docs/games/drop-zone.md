@@ -385,7 +385,9 @@ crowbar has its own swing, `SWING`, see Body and animation), the pump of the Pum
 Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the case hopping out, `gunAct`; other
 players' too, from their shot events), a reload motion for each kind (`RELOAD_ST`: magazine out, magazine in, rack;
 the Pump Shotgun a shell at a time; the Heavy Pistol's cylinder; the Bolt Sniper's bolt) with a sound at each stage,
-and a swing up from below when an item is taken out (`userData.sw`). Reloads show for you and for bots only, since a
+and a swap when another item is taken out (`userData.sw`, 1 to 0 in 0.22 s, over before `switchT` lets you fire): for its
+first part (`SW_IN`) the old gun still shows (`gq`; `gd` is the one drawn) and goes over the right shoulder, a one-handed gun to the hip (`GSTOW`),
+the new one comes from its own place, and the left hand lets go and lands last. Healing items and the crowbar swing up from below. Reloads show for you and for bots only, since a
 reload is not sent. The left hand does the work (`rlHands`, timed per gun in `RLH`): down to the belt and back with the
 magazine or a shell, then to the rack. While it is out the gun is drawn without its magazine (`userData.rlE`, cut out
 with the corner ranges in `GUN_MAG`) and the loose one is drawn in the hand (`rlK`, `rlM`; at most `RL_N` at once; a
