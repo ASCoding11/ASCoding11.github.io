@@ -30,7 +30,7 @@
       P.pp.copy(P.pos); S.cool -= dt; P.noise = Math.max(0, P.noise - dt * 9); S.litS -= dt; if (S.litS <= 0) { S.litS = .1; P.litTo = P.light(); } P.lit = M.damp(P.lit, P.litTo || 0, 7, dt); if (SR.Use && ctl) SR.Use.step(dt, P);
       if (hit('crouch')) { if (!P.crouch) P.crouch = true; else if (!W.blocked(P.pos.x, P.pos.y + .3, P.pos.z, .2, 1.3)) P.crouch = false; } var run = on('sprint') && (Math.abs(mx) + Math.abs(my) > .1); if (run && P.crouch && !P.carrying) P.crouch = false;
       var cy = Cam.yaw, sn = Math.sin(cy), cs = Math.cos(cy); v0.set(sn * my - cs * mx, 0, cs * my + sn * mx); var wl = Math.min(1, v0.length()); if (P.auto && P.auto.to) { v0.set(P.auto.to.x - P.pos.x, 0, P.auto.to.z - P.pos.z); wl = v0.length() < .25 ? 0 : 1; v0.normalize(); }
-      if (S.throwT > 0 || S.bench > .5) wl = 0; if (S.reel > 0) { S.reel -= dt; wl *= S.reel > .2 ? 0 : .5; }
+      if (S.throwT > 0 || S.bench > .5) wl = 0;
       // a roll: across a patch of light, or out of somebody's way
       if (hit('jump') && S.rollT <= 0 && !P.carrying && S.bench < .1 && wl > .1) { S.rollT = .58; S.rollD.copy(v0).normalize(); actor.move('roll', { speed: 1.05 }); P.noiseAt(4); snd('whooshS', { vol: .35 }); }
       if (S.rollT > 0) { S.rollT -= dt; var rk = 5.6 * M.smooth(S.rollT / .58 * 2.2); P.vel.x = S.rollD.x * rk; P.vel.z = S.rollD.z * rk; bodyYaw = P.yaw = M.dampAngle(P.yaw, Math.atan2(S.rollD.x, S.rollD.z), 16, dt); }
@@ -43,7 +43,7 @@
       }
       var g = W.ground(P.pos.x, P.pos.z, P.pos.y, .5); S.gy = g.y; if (P.pos.y > g.y + .5 || S.fall) { S.fall -= 22 * dt; P.pos.y += S.fall * dt; if (P.pos.y <= g.y) { P.pos.y = g.y; if (S.fall < -5) { actor.move(S.fall < -9 ? 'hardLand' : 'land'); P.noiseAt(8); snd('landS'); } S.fall = 0; } } else P.pos.y = P.pos.y < g.y ? M.damp(P.pos.y, g.y, 18, dt) : Math.max(g.y, P.pos.y - 5 * dt);
       P.v.copy(P.pos).sub(P.pp).divideScalar(dt); P.spd = Math.hypot(P.v.x, P.v.z);
-      var sp = Math.hypot(P.vel.x, P.vel.z); if (S.rollT <= 0) { if (S.aim > .2 || P.face != null) P.yaw = M.dampAngle(P.yaw, P.face != null ? P.face : Cam.yaw, 11, dt); else if (sp > .25 && !(S.reel > 0)) P.yaw = M.approachAngle(P.yaw, M.dampAngle(P.yaw, Math.atan2(P.vel.x, P.vel.z), TF.turn, dt), 9, dt); }
+      var sp = Math.hypot(P.vel.x, P.vel.z); if (S.rollT <= 0) { if (S.aim > .2 || P.face != null) P.yaw = M.dampAngle(P.yaw, P.face != null ? P.face : Cam.yaw, 11, dt); else if (sp > .25) P.yaw = M.approachAngle(P.yaw, M.dampAngle(P.yaw, Math.atan2(P.vel.x, P.vel.z), TF.turn, dt), 9, dt); }
       // a bolt out of the pocket: hold to see where it will land, let go to throw
       if (P.canThrow && !P.carrying && S.bench < .1 && S.cool <= 0) { if (on('fire')) { S.aim = Math.min(1, S.aim + dt * 5); } else if (S.aim > .25) { toss(); S.aim = 0; } else S.aim = Math.max(0, S.aim - dt * 6); } else if (!on('fire')) S.aim = Math.max(0, S.aim - dt * 6); if (S.throwT > 0) S.throwT -= dt;
     };
@@ -56,13 +56,7 @@
         actor.bones.hand_l.getWorldPosition(v0); if (v0.distanceTo(c0) > 2) v0.copy(P.cpos).setY(P.cpos.y + .6); var m = SR.Props.make('bolt'); m.position.copy(v0); SR.R.scene.add(m); var hitN = 0; SR.Foes.toss(m, lob(new V3(), v0, goal), 12, { r: .03, ws: 14, bounce: true, land: function (d, im) { SR.Foes.at('boltDrop', d.m.position, { vol: Math.min(1, im * .14), rate: M.rnd(.9, 1.15) }); if (!hitN++) P.noiseAt(13, d.m.position.clone()); F.sparks(d.m.position.x, d.m.position.y, d.m.position.z, 0, 1, 0, 3, { speed: 3 }); } });
       });
     }
-    // a blow takes Kit off balance: back on the heels, or stumbling on ahead when it came from behind, and half a second of short steps. With the arms full,
-    // low, rolling or at the bench it only shakes
-    function reel(d, dmg) {
-      if (P.carrying || P.crouch || S.rollT > 0 || S.bench > .1 || S.fall || P.pose || dmg < 6) { actor.flinch(d.x, d.z, .8); return; }
-      actor.struck(d.x, d.z, .8, dmg > 9); S.reel = .45; S.aim = 0; P.vel.x = d.x * 2.4; P.vel.z = d.z * 2.4;
-    }
-    P.hurt = function (dmg, h) { if (P.dead || P.god) return; P.hp -= dmg; SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 40); Cam.shake(.3); reel(h.dir, dmg); snd('hurt', { vol: .6 }); SR.emit('hurt', dmg, h); if (P.hp <= 0) { P.dead = true; SR.emit('playerDown'); } };
+    P.hurt = function (dmg, h) { if (P.dead || P.god) return; P.hp -= dmg; SR.R.hurt = Math.min(1, SR.R.hurt + dmg / 40); Cam.shake(.3); actor.flinch(h.dir.x, h.dir.z, .8); snd('hurt', { vol: .6 }); SR.emit('hurt', dmg, h); if (P.hp <= 0) { P.dead = true; SR.emit('playerDown'); } };
     P.revive = function () { P.dead = false; P.hp = P.hpMax; };
     // leaning over the work (build.js moves the hands), or sat against the wall
     P.bench = function (on) { S.benchTo = on ? 1 : 0; }; P.slump = function (on) { slumpL.to = on ? 1 : 0; if (on === 'now') { slumpL.w = 1; } };
@@ -100,7 +94,7 @@
     }
     P.draw = function (al, dt) {
       var pos = actor.root.position; pos.lerpVectors(P.pp, P.pos, al); S.crK = M.damp(S.crK, P.crouch ? 1 : 0, 9, dt); P.cpos.set(pos.x, pos.y + .95 - .3 * S.crK, pos.z); P.mid = .95 - .3 * S.crK; var before = bodyYaw; bodyYaw = M.dampAngle(bodyYaw, P.yaw, 22, dt); actor.root.rotation.y = bodyYaw; var tr = dt > 0 ? M.wrap(bodyYaw - before) / dt : 0;
-      var sp = P.spd, mv = sp > .2 ? Math.atan2(P.v.x, P.v.z) : bodyYaw, aiming = S.aim > .2; actor.drive({ speed: sp, dir: M.wrap(mv - bodyYaw), strafe: aiming || S.reel > 0 ? 1 : 0, ready: 0, stealth: S.crK, sprint: sp > 4.2 ? 1 : 0, turnRate: tr, accel: 0 }); actor.noHabits = S.bench > .05 || slumpL.w > .05 || !!P.carrying || G.cine || P.still;
+      var sp = P.spd, mv = sp > .2 ? Math.atan2(P.v.x, P.v.z) : bodyYaw, aiming = S.aim > .2; actor.drive({ speed: sp, dir: M.wrap(mv - bodyYaw), strafe: aiming ? 1 : 0, ready: 0, stealth: S.crK, sprint: sp > 4.2 ? 1 : 0, turnRate: tr, accel: 0 }); actor.noHabits = S.bench > .05 || slumpL.w > .05 || !!P.carrying || G.cine || P.still;
       S.bench = M.approach(S.bench, S.benchTo || 0, 2.4, dt); benchL.to = S.bench > .5 ? 1 : 0; var rel = M.wrap(Cam.yaw - bodyYaw); actor.attend = M.damp(actor.attend || 0, P.watch || P.look ? .8 : 0, 5, dt); if (P.watch || P.look) { var lk = P.watch ? actor.toward(P.watch) : P.look; actor.setAim(lk[0], lk[1]); } else actor.setAim(S.bench > .3 ? 0 : M.clamp(Cam.pitch * .5, -.6, .5), S.bench > .3 ? 0 : M.clamp(rel, -1.2, 1.2) * (Math.abs(rel) > 2.2 ? 0 : .7));
       actor.update(dt); carryPose(dt); outline(dt); var ht = S.fall ? Math.max(0, P.pos.y - S.gy) : 0; F.blob(pos.x, P.pos.y - ht, pos.z, 1 + ht * .12, 1.72 * (1 - .32 * S.crK) * Math.max(0, 1 - ht / .9), 1, actor); dim.k = M.damp(dim.k, G.cine || S.bench > .3 ? 0 : .32 * (1 - M.smooth(M.inv(.02, .42, P.lit || 0))), 4, dt); var cs = Math.sin(Cam.yaw), cc = Math.cos(Cam.yaw); dim.pos.set(pos.x - cs * .95 - cc, pos.y + 2.15 - .5 * S.crK, pos.z - cc * .95 + cs);
       // the throw's way through the air
