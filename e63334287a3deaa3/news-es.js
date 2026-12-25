@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Colours that are easier to tap": "Colores más fáciles de tocar",
+    "Phones": "Móviles",
+    "In Escapade, Turbo Trail and Spire the ten colours fit on one row on a phone, and a tap just above or below a dot counts.": "En Escapade, Turbo Trail y Spire los diez colores caben en una fila en el móvil, y un toque justo encima o debajo de un punto cuenta.",
+    "Showdown's colour dots are bigger and further apart.": "Los puntos de color de Showdown son más grandes y están más separados.",
     "Dark Splash: find the start at once": "Dark Splash: encuentra la salida enseguida",
     "Phones": "Móviles",
     "On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.": "En el móvil, una señal muestra dónde empezar la partida y a qué distancia está. El anillo brillante quedaba al otro lado de la piscina, perdido en la oscuridad.",

@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.210.4', title: 'Colours that are easier to tap', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In Escapade, Turbo Trail and Spire the ten colours fit on one row on a phone, and a tap just above or below a dot counts.',
+      'Showdown\'s colour dots are bigger and further apart.']},
     {date: '2026-12-24', version: '2.210.3', title: 'Dark Splash: find the start at once', kind: 'fix',
      tags: ['Phones'], items: [
       'On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.',
