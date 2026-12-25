@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.30', title: 'Slither Snake gets a pause button on phones', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Pause, leave or copy the invite link while you play, without crashing first',
+      'A quick hint shows how to steer and boost by touch',
+      'If Quick match can\'t connect, the message now shows on screen']},
+    {date: '2026-12-24', version: '2.188.29', title: 'Daedalus is easier to use on phones', kind: 'fix',
+     items: [
+      'The workbench\'s part buttons, sliders and lists are bigger, so you hit the one you meant, and an iPhone no longer zooms in when you open a list.']},
     {date: '2026-12-24', version: '2.188.28', title: 'Nearword: every key fits on a sideways phone', kind: 'fix',
      tags: ['Nearword'], items: [
       'Played sideways, all three rows of letters are on the screen again.',

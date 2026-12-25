@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Slither Snake gets a pause button on phones": "Slither Snake tiene botón de pausa en móviles",
+    "Slither Snake": "Slither Snake",
+    "Pause, leave or copy the invite link while you play, without crashing first": "Pausa, sal o copia la invitación mientras juegas, sin tener que chocar antes",
+    "A quick hint shows how to steer and boost by touch": "Una pista corta enseña a dirigir y usar el turbo con los dedos",
+    "If Quick match can't connect, the message now shows on screen": "Si Partida rápida no puede conectar, el mensaje ahora se ve en pantalla",
+    "Daedalus is easier to use on phones": "Daedalus es más fácil de usar en el móvil",
+    "The workbench's part buttons, sliders and lists are bigger, so you hit the one you meant, and an iPhone no longer zooms in when you open a list.": "Los botones de piezas, los deslizadores y las listas del banco de trabajo son más grandes, así que aciertas a la primera, y el iPhone ya no hace zoom al abrir una lista.",
     "Nearword: every key fits on a sideways phone": "Nearword: todas las teclas caben con el móvil en horizontal",
     "Nearword": "Nearword",
     "Played sideways, all three rows of letters are on the screen again.": "En horizontal, las tres filas de letras vuelven a verse en la pantalla.",
