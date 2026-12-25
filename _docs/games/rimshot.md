@@ -366,6 +366,9 @@ practice streak (10 or more).
 and HEAT (POWER for a hero); upright they sit in a band under the court, sideways in a column past the baseline.
 They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone); online they
 work for either seat.
+The results (`#over`) put the score and the buttons left of the box score from 700 px wide, and from 560 px on a
+screen under 420 px tall, where the table is also tighter, so a small phone on its side shows Rematch and Menu with no
+scrolling (12 rows at 640 × 300, with free throws and fouls).
 
 **Looks** (`rimshot/locker.js`, the shared Locker, fetched only for someone who may see it): 60 pairs of shoes,
 jerseys, balls, courts, celebrations and accessories, drawn with `look2d.js` through the `LKS` hooks in `index.html`

@@ -39,7 +39,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Run': 'Partida', 'Best': 'Récord', 'Time': 'Tiempo', 'Room': 'Sala', 'Room {r}': 'Sala {r}', 'Public room': 'Sala pública',
   'Click to look around': 'Haz clic para mirar', 'Hold to restart from the bottom': 'Mantén para empezar desde abajo',
   'Sprint': 'Correr', 'Jump': 'Saltar', 'Slow': 'Lento', 'First person': 'Primera persona', 'Third person': 'Tercera persona', 'Pause': 'Pausa',
-  'or click: next climber': 'o clic: siguiente escalador', 'stop watching': 'dejar de mirar', 'move': 'moverse', 'jump': 'saltar', 'sprint': 'correr',
+  'or click: next climber': 'o clic: siguiente escalador', 'next climber': 'siguiente escalador', 'stop watching': 'dejar de mirar', 'move': 'moverse', 'jump': 'saltar', 'sprint': 'correr',
   'slow-mo in the air': 'cámara lenta en el aire', 'first person': 'primera persona', 'third person': 'tercera persona', 'Wheel': 'Rueda', 'zoom': 'zoom',
   'hold to restart': 'mantén para reiniciar', 'pause': 'pausa', 'Hold': 'Mantén',
   'Watching {n} · {h} m · tap for the next one': 'Mirando a {n} · {h} m · toca para el siguiente', 'Watching {n} · {h} m': 'Mirando a {n} · {h} m',
@@ -97,7 +97,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'That room is full ({n} climbers). Try another code.': 'Esa sala está llena ({n} escaladores). Prueba otro código.',
   // controls panel
   'Move forward': 'Avanzar', 'Move back': 'Retroceder', 'Move left': 'Ir a la izquierda', 'Move right': 'Ir a la derecha', 'Hold for a full jump': 'Mantén para un salto completo',
-  'Walk slowly': 'Caminar despacio', 'Hold, for narrow beams': 'Mantén, para vigas angostas', 'Slow motion': 'Cámara lenta', 'Hold to use': 'Mantén para usar', 'Hold for a second': 'Mantén un segundo',
+  'Walk slowly': 'Caminar despacio', 'Hold, for narrow beams': 'Mantén, para vigas angostas', 'Slow motion': 'Cámara lenta', 'Sprint (on or off)': 'Correr (sí o no)', 'Hold to use': 'Mantén para usar', 'Hold for a second': 'Mantén un segundo',
   'Zooming all the way in switches too': 'Acercar del todo también cambia', 'Camera': 'Cámara', 'Camera closer': 'Cámara más cerca', 'Camera farther': 'Cámara más lejos',
   'Watch the next climber': 'Mirar al siguiente escalador', 'After you reach the top': 'Después de llegar arriba', 'Restart': 'Reiniciar',
   // Gear (gear.js)

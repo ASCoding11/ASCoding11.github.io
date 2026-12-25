@@ -53,7 +53,8 @@ six-sided, eight-sided, narrow square, wide eight-sided, a thin six-sided pipe, 
 grouped into ten zones on the main path, each teaching one idea (holes, walls, crumbling tiles, a mixed Junction,
 narrow tunnels, conveyors, speed strips, ramps, the dark, and the Core finale), with a fork in most zones (either
 level opens what's next) and three harder side tunnels (Frostbelt: ice, Comet Tail, Deep Hush), each of which frees
-a runner. The map is a big scrolling picture (drawn top to bottom on a tall phone); levels are named by zone and
+a runner. The map is a big scrolling picture (drawn top to bottom on a tall phone, where each
+zone's name is centred on the path just before its first level, so names never sit on each other or on a level); levels are named by zone and
 place (`2-3`) or side tunnel letter (`F2`). The first time a zone is played, Dispatch (the radio voice of the little
 story: the quake put the asteroid's lights out and you carry the last spark home) says a line or two (`say`), and
 the map can show it again. Falling 2.2 m below the wall (`DEATH_H`) is a fall into space: the camera coasts on over

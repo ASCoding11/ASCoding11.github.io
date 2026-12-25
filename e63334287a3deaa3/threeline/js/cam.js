@@ -14,11 +14,14 @@
   C.quake = function (p, r) { C.shake(M.sat(1.2 - C.pos.distanceTo(p) / (r * 7)) * .8); };
   C.snap = function (yaw, pitch) { if (yaw != null) C.yaw = yaw; if (pitch != null) C.pitch = pitch; hold = 1; roll = 0; C.dirs(); };
   C.dirs = function () { var c = Math.cos(C.pitch); C.fwd.set(Math.sin(C.yaw) * c, Math.sin(C.pitch), Math.cos(C.yaw) * c); C.right.set(-Math.cos(C.yaw), 0, Math.sin(C.yaw)); C.up.crossVectors(C.right, C.fwd); };
-  C.turn = function (l) { if (!C.free) return; if (Math.abs(l.x) + Math.abs(l.y) > .0006) C.idle = 0; C.yaw = M.wrap(C.yaw - l.x * C.look); C.pitch = M.clamp(C.pitch - l.y * C.look, -1.4, 1.3); C.dirs(); };
+  // face(p): the view swings round to a place by itself (TL.Hud.where), unless the player looks somewhere
+  var to = null, toT = 0; C.face = function (p) { to = p; toT = .9; };
+  C.turn = function (l) { if (!C.free) return; if (Math.abs(l.x) + Math.abs(l.y) > .0006) C.idle = 0; if (Math.abs(l.x) + Math.abs(l.y) > .004) to = null; C.yaw = M.wrap(C.yaw - l.x * C.look); C.pitch = M.clamp(C.pitch - l.y * C.look, -1.4, 1.3); C.dirs(); };
   // from one person to another: the picture glides instead of jumping
   var gT = 0, gP = new V3(), gQ = new T.Quaternion(); C.glide = function () { gT = .45; gP.copy(R.camera.position); gQ.copy(R.camera.quaternion); };
   C.frame = function (dt, P) {
     var cam = R.camera, mo = MODE[C.mode] || MODE.ground, k = hold ? 1 : 1 - Math.exp(-dt * 3.4), n; for (n in cur) cur[n] += (mo[n] - cur[n]) * k; C.idle += dt; vel.lerp(P.v, hold ? 1 : 1 - Math.exp(-dt * 5)); var sp = vel.length(), hs = Math.hypot(vel.x, vel.z), fast = M.sat((sp - 9) / 34), inAir = C.mode === 'swing' || C.mode === 'air' || C.mode === 'dive' || C.mode === 'zip' || C.mode === 'wall';
+    if (to && dt > 0) { toT -= dt; tmp.subVectors(to, P.cpos); var tl = Math.hypot(tmp.x, tmp.z); if (toT <= 0 || C.cine || !C.free) to = null; else { C.idle = -1.4; if (tl > .5) C.yaw = M.dampAngle(C.yaw, Math.atan2(tmp.x, tmp.z), 9, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(tmp.y, tl), -1, .9), 9, dt); C.dirs(); } }
     // left alone it comes round behind the flight and tips with it: down the hill of a dive, up toward the top of an arc
     if (C.free && !C.cine && dt > 0) { var d, ease = M.smooth((C.idle - .55) / .9); if (C.focus && C.idle > .8) { tmp.subVectors(C.focus, P.cpos); C.yaw = M.dampAngle(C.yaw, Math.atan2(tmp.x, tmp.z), 1.6 * ease, dt); C.pitch = M.damp(C.pitch, M.clamp(Math.atan2(tmp.y, Math.hypot(tmp.x, tmp.z)) * .6 - .1, -.6, .5), 1.4 * ease, dt); }
       else if (C.mode === 'fight' && P.lookAt) { d = M.wrap(Math.atan2(P.lookAt.x - P.cpos.x, P.lookAt.z - P.cpos.z) - C.yaw); if (Math.abs(d) > .55) C.yaw = M.wrap(C.yaw + d * (1 - Math.exp(-1.5 * ease * dt))); C.pitch = M.damp(C.pitch, -.21, 1.1 * ease, dt); }

@@ -99,6 +99,13 @@ the default on computers) adds soft sun shadows that follow you, a second cloud 
 `{ k: 'tw', n: 'Spire', d: 'spire', max: 12, nk: 'spire:name' }`), the Online panel offers room invites to it, and
 it's in the feedback box's game list. It was archived for a while (October 2026) and brought back with checkpoints,
 the new sections, coins and hats.
+On an upright phone the first-time coach (`#coach`) sits under the clock, over the sky, so it never covers the climber or
+the next platform; at the top of a tower the label over its name is just "Finished", which fits beside the coins.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT jumps (hold to keep jumping), Y first or third
+person, View goes back to the start or checkpoint, a click on the right stick is Shift lock, LB and RB zoom. While you watch
+others the stick moves over the buttons on the screen. The first-time tips say it in controller words (`.padonly`), and the
+mouse is not caught while a controller is in use.
 
 **Spanish:** it loads `../lang.js` and its own words in `spire/es.js` (sections, worlds, hats and the made-up tower
 names, which es.js builds from the two word lists, so keep it in step if those lists change); canvas signs use

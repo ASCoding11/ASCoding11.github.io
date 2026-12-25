@@ -72,7 +72,8 @@ HEAD = '''<!doctype html>
   </div>
 '''
 
-FOOT = '''  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
+FOOT = '''  </main>
+  <footer>© 2026 ASCoding · <a href="/about/">About</a> · <a href="/outreach/">Outreach</a> · <a href="/contact/">Contact</a> · <a href="/privacy.html">Privacy policy</a> · <a href="/terms/">Terms</a></footer>
 </div>
 <script src="/analytics/tracker.js" data-site="play" defer></script>
 <script src="/account/account.js" defer></script>
@@ -146,12 +147,13 @@ def main():
         shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
 
     # The hub
-    desc = (f'{len(games)} free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and '
-            'horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.')
+    desc = (f'{len(games)} free browser games by ASCoding: shooters, racing, obbies, sports, puzzles and more. Play solo or '
+            'online with friends, on a phone or computer.')
     out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=GH + '/play/',
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
     out = out.replace('</style>', FIND_CSS + '</style>', 1)
-    out += '''  <header>
+    out += '''  <main>
+  <header>
     <p class="kicker">Free to play</p>
     <h1>Games</h1>
     <p class="intro">Every game here is made by the ASCoding team and runs right in the browser, with nothing to install.
@@ -182,7 +184,8 @@ def main():
         title = f'{g["name"]}: play free online | ASCoding Games'
         d = f'{g["name"]} is a free {g["cat"].lower()} game you can play in your browser. {g["tag"]}'
         out = HEAD.format(title=e(title), desc=e(d), url=f'{GH}/play/{g["slug"]}/', img=f'{GH}/play/img/{g["slug"]}.jpg', cur='')
-        out += f'''  <header>
+        out += f'''  <main>
+  <header>
     <p class="kicker"><a href="/play/#{g["cat"].lower()}" style="color:inherit">{e(g["cat"])} game</a></p>
     <h1>{e(g["name"])}</h1>
     <p class="intro">{e(g["tag"])}</p>

@@ -4,6 +4,8 @@ Serve the repo's root (`python3 -m http.server 8000`), then from this folder's p
 
 - `node tests/sim.js dez 6`: six minutes of swinging with no picture; prints speed, height, how long an arc lasts, how often a line finds nothing.
 - `node tests/play.js "q=low&ch=2" /tmp/a 960 540 tests/story.js`: plays chapter `CH` from save point `CP` to the end. `FLY=1` really swings between places (it is lifted there after 40 s without getting there, and prints how often); without it, it jumps to each place. `SHOTS=1` saves pictures, `ES=1` plays in Spanish. It ends with the lines that have no Spanish and the sounds that were asked for and don't exist.
+- `node tests/page.js [picture folder or -] [parts]`: the real page with its own clock, by real touches, about a minute. What a phone does to a game that is being played: leaving the app, a call, losing the graphics, the notch, missing buttons, a fault. Prints BAD for each thing that is wrong.
+- `node tests/stuck.js [how many]`: people thrown about on a roof, at its edge most of all: each gets up on it or is out, so that a fight can always end.
 - `node tests/screens.js /tmp/ui [es]`: every menu and the touch controls at five sizes; prints what overlaps or leaves the screen.
 - `tests/fighter.js`, `tests/bot.js`: the players the others use. `python3 tests/sheet.py /tmp/a 3 640 s00 s01`: pictures on one sheet.
 

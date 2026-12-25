@@ -17,7 +17,8 @@ dist }`, 60 days kept; the Daily Puzzles page reads it), the day in progress `hu
 `hunch:mode`. stats.js (`data-game="hunch"`): `add('wins')`, `max('streak')`, `min('fewest')`. The page is generated
 from the same engine as Fourcast (`CFG` at the top of the script: boards, rows, offset); keep the two in step when
 fixing the engine. Tile size is worked out in `fit()` (bigger of the layouts that fit); on a sideways phone the
-keyboard sits right of the board. Test hooks: `window.__wg` under webdriver (`setToday('YYYYMMDD')`, `type(word)`,
+keyboard sits right of the board (up to 800 px wide its Enter key has smaller letters, so the whole word fits; Fourcast's
+keyboard is underneath and doesn't need it). Test hooks: `window.__wg` under webdriver (`setToday('YYYYMMDD')`, `type(word)`,
 `score`, …). Thanksgiving Day 2026 (`TG_DAY`) has its own answer, FEAST, set in `answersFor` for Hunch only; every
 other day and Fourcast are unchanged.
 

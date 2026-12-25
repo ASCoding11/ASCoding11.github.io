@@ -157,6 +157,10 @@ over-turned until the 2-second heartbeat). On touch screens: a stick, Jump (hold
 toggle), Slow (hold), an eye button for first person (hidden while watching), drag to look and pinch to zoom; the
 `body.touch` rules at the end of the stylesheet place the HUD for phones held upright or sideways.
 
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks move and look, A jumps (hold for a full jump, and wherever a touch screen
+says to hold Jump), RT sprints while held, a click on the left stick turns sprinting on or off, LT slow motion, Y first or third person, LB and RB
+the camera. Watching someone, A goes to the next climber and B stops. The mouse is not caught while a controller is in use.
+
 **Secrets** (nothing in the game points to them or hints at them; this is the only place they're written down).
 There are three, and each is a ride: a short scripted path (`ride`, `ridePlan`) with the physics switched off, so
 there's nothing to fall off and no input, slow motion never starts (and lets go at once if it was on), it carries on
