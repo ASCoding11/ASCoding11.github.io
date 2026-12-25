@@ -63,6 +63,12 @@ export default {
       await t.press('#tPlay'); await t.press('#sSize button:nth-child(2)'); await t.press('#sDiff button:nth-child(3)'); await t.press('#sLen button:nth-child(3)'); await t.press('#sGo'); await t.needs(() => __fb.G.mode === 'live' && !__fb.G.title, 6000, 'nobody won the tip-off'); t.same(await game(), want, 'us, them, the level and the minutes');
       await ball(t, 8, 0, { score: [0, 0] }); await shoot(t, 0); await t.needs(() => __fb.G.score[0] === 2, 3000, 'the shot never went in'); await luck(t); await t.load(true); await t.press('#tPlay'); t.same(await chosen(), [1, 2, 2], 'what the setup shows once the game is opened again'); await t.press('#sGo'); await t.run(300); t.same(await game(), want, 'us, them, the level and the minutes in the next game');
     },
+    'in Spanish every word you meet in a game is Spanish, and EN brings the English back': async t => {
+      const words = (...q) => t.eval(q => q.map(s => document.querySelector(s).textContent.trim()), q);
+      await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); t.same(await words('#tPlay', '#tHelp'), ['Jugar', 'Cómo jugar'], 'the title');
+      await start(t); t.same(await t.eval(() => document.querySelector('#pauseB').getAttribute('aria-label')), 'Pausa (Esc)', 'the pause button'); await time(t, 29, 21); await over(t); await t.run(50); t.same(await words('#oT', '#oAgain', '#oMenu'), ['GANASTE', 'Jugar otra vez', 'Menú'], 'the results');
+      await t.eval(() => BackRoomLang.set('en')); await t.run(50); t.same(await words('#oT', '#oAgain', '#oMenu'), ['YOU WIN', 'Play again', 'Menu'], 'the results after choosing EN');
+    },
   },
   breaks: [
     { name: 'every basket is two', find: "launchShot(p, make, three ? 3 : 2, kind);", put: 'launchShot(p, make, 2, kind);', test: 'inside the arc is 2, behind it 3, and they get the ball' },
@@ -79,5 +85,6 @@ export default {
     { name: 'three on three has five', find: 'G.n = SAVE.size === 3 ? 3 : 5;', put: 'G.n = 5;', test: 'three on three has three a side, and the setup you chose is there next time' },
     { name: 'the setup is not kept', find: "store.set('save', SAVE);", put: '', test: 'three on three has three a side, and the setup you chose is there next time' },
     { name: 'the pause does not stop the game', find: 'if (!G.paused && !G.freeze) { holdKey(now);', put: 'if (!G.freeze) { holdKey(now);' },
+    { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a game is Spanish, and EN brings the English back' },
   ],
 };
