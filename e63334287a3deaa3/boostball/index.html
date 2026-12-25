@@ -3957,6 +3957,20 @@ function keepCar(look,p,b){
   _kx.crossVectors(_kb,_kc);if(_kx.lengthSq()<1e-8)return;
   _kq.setFromAxisAngle(_kx.normalize(),a-to);look.copy(camPos).addScaledVector(_kl.applyQuaternion(_kq),far);
 }
+// In or beside a goal the arena is a room with a narrow door: the camera can be inside the arena and still have the post
+// or the bar between it and the car. seeCar slides it toward the line straight out of the goal, only as far as it takes
+// to see the car, so it follows the car round the post instead of jumping past it.
+const CAM_GLIDE=84,_camWas=new V3(),_carWas=new V3();   // metres a second, measured from the car
+const _seeTo=new V3(),_seeC=new V3(),_seeN=new V3(),_seeP=new V3();
+function byGoal(v){return Math.abs(v.z)>AL-12&&Math.abs(v.x)<GW+12}
+function carSeen(c,p){for(let i=1;i<16;i++){_seeP.lerpVectors(p,c,i/16);if(sdf(_seeP,_seeN)<.05)return false}return true}
+function seeCar(cam,p){
+  if(Math.max(Math.abs(p.z),Math.abs(cam.z))<AL-RAMP||Math.abs(p.x)>GW+20)return;
+  if(carSeen(cam,p))return;
+  _seeTo.set(p.x,Math.min(cam.y,Math.max(p.y,GH-1)),p.z-(Math.sign(p.z)||1)*Math.hypot(cam.x-p.x,cam.z-p.z));   // one line for both sides of the post, or it would jump as the car crosses it
+  let lo=0,hi=1;for(let i=0;i<8;i++){const m=(lo+hi)/2;_seeC.lerpVectors(cam,_seeTo,m);if(carSeen(_seeC,p))hi=m;else lo=m}
+  cam.lerp(_seeTo,hi);
+}
 function updateCamera(dt){
   const bvis=_t1.copy(ball.pos).add(ballVisOff);
   const kp=1-Math.exp(-dt*9),kl=1-Math.exp(-dt*12);
@@ -4022,6 +4036,19 @@ function updateCamera(dt){
     if(camSnap)camPos.copy(des);else camPos.lerp(des,1-Math.exp(-dt*16));
     camV.set(0,0,0);collideArena(camPos,camV,.5,0,0);
     if(camPos.y<.55)camPos.y=.55;
+    seeCar(camPos,p);
+    // crawling right along a post the way round it changes at once: glide there in a few frames instead
+    if(!camSnap){const go=_seeTo.copy(camPos).sub(_camWas).sub(p).add(_carWas),l=go.length(),most=CAM_GLIDE*dt;
+      if(l>most&&byGoal(p)&&byGoal(_camWas)&&p.distanceTo(_carWas)<2){
+        _seeC.copy(_camWas).add(p).sub(_carWas);let least=1e9;
+        for(let k=1;k>.1;k*=.5){   // a step that ends inside the post can be pushed out on its far side: then a shorter one, or the one that moves least
+          camPos.copy(_seeC).addScaledVector(go,most/l*k);camV.set(0,0,0);collideArena(camPos,camV,.5,0,0);
+          const d=camPos.distanceTo(_seeC);if(d<least){least=d;_seeP.copy(camPos)}
+          if(d<=most*1.05)break;
+        }
+        camPos.copy(_seeP);
+      }}
+    _camWas.copy(camPos);_carWas.copy(p);
     let look;
     if(ballCam&&!ballHidden){look=_t3.copy(p).addScaledVector(camUp,1.1);const d=look.distanceTo(bvis);look.lerp(bvis,clamp(9/Math.max(d,9),0,1)*.5);keepCar(look,p,bvis)}
     else look=_t3.copy(p).addScaledVector(hb,6).addScaledVector(camUp,1.25);

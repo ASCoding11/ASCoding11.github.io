@@ -571,7 +571,11 @@ car is on the screen at the bottom and the ball at the top, clear of the score, 
 camera also moves back (`camFar`): before, a phone held sideways lost your own car under a high ball. While you are
 out after a demolition it stays by the spot, a little higher, and watches the ball (it used to fly out through the
 back wall); waiting for a place, it looks from above your own goal. A new start (kickoff, respawn) is a cut
-(`camSnap`), not a flight across the pitch.
+(`camSnap`), not a flight across the pitch. In or beside a goal the camera can be inside the
+arena and still have the post between it and your car, so `seeCar` slides it toward the line straight out of the goal, just
+far enough to see the car, and never faster than `CAM_GLIDE` when both are by a goal, or it would jump round the post.
+`tests/camera.js` drives a car round all four posts for that: a random match gets there too
+seldom, and one lucky match passed while about one in seven had the fault.
 
 **Controls:** jump presses are kept with their time (`jumpEdge`) and played back tick by tick (`jumpTick`), so two quick
 taps make a flip even when both fall between two frames; everything else is read once a frame (`readInput`). On touch,
