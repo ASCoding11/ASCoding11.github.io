@@ -154,10 +154,17 @@ fight stays as hard, he waits less between shots while he has rounds (`pace`): w
 on Regular; with it in 20 of 60, against 15 of 50 before there were reloads.
 
 **No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
-walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
+walked to by filling the map, 9000 cells at a time and again through a list of crossings each mission named: 5 to 28 ms. A squad man without a route asked again in every picture, so with
 you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
 each grid is divided once into areas that hang together (`areas()`), and two places in different ones have no way between them, said at once. The
 routes are the same ones as before (40,000 pairs over all eight maps, none different), and a squad man asks again after 0.7 s (`noWay`).
+
+**A way there is always found (25 December 2026; test: `tests/routes.js`).** The search also gave up after those 9000 cells when there *was* a way, only a
+long one, and the crossings a mission named (`via`) did not always help: on the battery, with its trenches, 7 in 100 pairs of places up to 100 m apart
+came back as "no way" after 8 to 20 ms, and the soldier or squad man who asked stood still for a second or two and asked again. On the nightdrop map, and Warzone's
+night map, it was under 1 in 100. Now a search goes on until it is there, and `via` is gone from the maps. The heap never held more than 905 cells of the 73,728 it
+has room for. How far a cell still is comes out of a table (`far`), so it is quicker too: the slowest 1 in 100 on the battery went from 15.8 to 3.4 ms. A
+route the old search found at the first try is the same one now (25,000 pairs over all ten maps, none different).
 
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
@@ -338,12 +345,13 @@ quality, since trunks are cover (until December 2026 a cap on the number of tree
 north, so the woods you start in were bare on every quality, and on Low bare up to the fence). Inside the fence it
 is a dug-in position since December 2026: a second machine gun by the north fence covers the yard and the mast, and
 a head-high trench runs from behind the huts to the bunker's door, out of that gun's sight and onto its blind side.
-The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out. The
-mission names its three ways through the fence in `via`, so a long path that fails is tried again through the
-nearest of them. Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
+The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out.
+Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
 the enemy shells his own compound: the shells fall round you until you are through the fence, then behind you, and a
 patrol of four (`WOODS`) comes in from the trees to cut you off, once (`st.cut`; 25 December 2026, test:
-`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). The generator is optional: blowing it
+`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). Every spot they start at must be
+open ground with a way to you, 1.5 m to each side as well: the two in the west wood stood inside the map's edge hedge (x below -61
+is hedge, below -65 nobody can get out), so two of the four men never moved. `tests/routes.js` now checks this on every map, with `L.woods` and `L.gates`. The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
 runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
@@ -1485,7 +1493,7 @@ list in `index.html` (after `missions.js`), remove it from `COMING`, and add its
 gives `paint(x, z)` (ground: how low, how muddy, how grassy), `build(b, L, rnd)` (adds the static world to a Builder
 and sets `L.targets`, `L.spawn`, `L.posts`, `L.gates`, `L.exit`), optional `after(L, S)` (moving things),
 `objective(M)`, `intro`, `onBegin`, `onBlow`, `update`, the debrief and death lines and `par` times. Optional
-extras: `mood`, `flow` and a fourth `paint` value (running water), `reeds`, `via`, `mapNotes` ([x, z, name] labels
+extras: `mood`, `flow` and a fourth `paint` value (running water), `reeds`, `mapNotes` ([x, z, name] labels
 on the map), `marks`, `exitHold`; a target may be `instant` (done when the hold completes, with its own `verb` and
 `doneMsg`), `locked(M)` and `hidden(M)`; `MO.enemies.wave(rifles, smgs, gates)` sends an attack from gates of your
 choosing. Keep the centre line of any corridor soldiers must walk (a trench, a doorway) on a half metre and at least
