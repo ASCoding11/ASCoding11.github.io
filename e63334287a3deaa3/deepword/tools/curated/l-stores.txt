@@ -1131,8 +1131,7 @@ Antiquarian bookseller
 Paper store
 Horse tack shop
 Equestrian store
-Bookmaker|bookies|bookmakers
-Betting shop
+Bookmaker|bookies|bookmakers|betting shop|betting shops
 Mail center
 Boucherie
 Epicerie

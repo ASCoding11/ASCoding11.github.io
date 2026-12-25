@@ -35,6 +35,8 @@ Bandon Dunes
 Muirfield
 Turnberry
 --- 30
+Wentworth Club
+Gleneagles
 
 [gem]
 Royal Portrush
@@ -45,3 +47,29 @@ Harding Park
 Erin Hills
 Le Golf National
 Spyglass Hill
+
+[add]
+Royal St George's|Sandwich
+St George's Hill
+Royal Dornoch|Dornoch
+Adare Manor
+Gullane
+St Andrews|Old Course|The Old Course
+Wentworth Club|Wentworth
+Royal Birkdale|Birkdale
+The Belfry Hotel & Resort|The Belfry|Belfry
+Sunningdale Golf Club|Sunningdale
+Celtic Manor Resort|Celtic Manor
+Royal Lytham & St Annes Golf Club|Royal Lytham|Lytham St Annes|Lytham
+Shinnecock Hills|Shinnecock
+Lahinch Golf Club|Lahinch
+Quail Hollow Club|Quail Hollow
+Woburn Golf and Country Club|Woburn
+Walton Heath Golf Club|Walton Heath
+Kingsbarns Golf Links|Kingsbarns
+Loch Lomond Golf Club|Loch Lomond
+Marco Simone Golf and Country Club|Marco Simone
+Harbour Town Golf Links|Harbour Town
+Nairn Golf Club|Nairn
+Royal Troon|Troon
+Hazeltine National Golf Club|Hazeltine

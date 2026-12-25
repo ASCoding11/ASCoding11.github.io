@@ -72,7 +72,7 @@ Neck massager
 Eye massager
 Scalp massager
 Handheld massager
-Vibration plate|vibration platform|power plate
+Vibration plate|vibration platform|power plate|vibrating plate
 Massage bed
 Massage mat
 Vibrating belt|belt massager
@@ -106,7 +106,7 @@ Band saw
 Router
 Nail gun
 Air compressor
-Pneumatic drill
+Pneumatic drill|road drill
 Plate compactor
 Road roller
 Steamroller
@@ -202,7 +202,7 @@ Aquarium pump|fish tank pump|air pump
 Fish tank filter
 Pipes|water pipes
 Radiator
-Old fridge
+Old fridge|fridge
 Fluorescent tube
 Light bulb
 Electric meter
@@ -239,7 +239,7 @@ Rumble seat
 Rumble pack for N64
 Pager at a restaurant|buzzer at a restaurant
 Coaster pager
-Doorbell buzzer
+Doorbell buzzer|door buzzer
 Intercom
 Fire alarm
 Smoke alarm
@@ -247,7 +247,7 @@ Carbon monoxide alarm
 Burglar alarm
 Car alarm
 Alarm watch
-Kitchen timer
+Kitchen timer|timer
 Egg timer
 Stopwatch
 Buzzer on a game show
@@ -698,3 +698,11 @@ Herd of buffalo|buffalo stampede
 Horses galloping
 Running elephants
 Dinosaur footsteps|t rex
+Strimmer
+phone|mobile
+razor|shaver
+hair clippers|clippers
+smartwatch|watch
+vacuum cleaner|hoover
+mixer|food mixer
+motorcycle|motorbike

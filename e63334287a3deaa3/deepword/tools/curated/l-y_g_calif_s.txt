@@ -35,6 +35,7 @@ Griffith Observatory
 Monterey Bay Aquarium
 Knott's Berry Farm
 --- 30
+Beverly Hills
 
 [gem]
 Glass Beach
@@ -44,3 +45,15 @@ Bodie
 Hearst Castle
 McWay Falls
 Mono Lake
+
+[add]
+Beverly Hills
+Fisherman's Wharf
+Pier 39
+Long Beach
+Anaheim
+Chinatown
+Pacific Coast Highway|Highway 1
+Los Angeles|LA
+Monterey Bay Aquarium|Monterey Aquarium
+Warner Bros. Museum|Warner Bros Studio|Warner Bros

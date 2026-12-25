@@ -43,3 +43,21 @@ taquitos
 pocky
 hearts of palm
 vanilla bean
+
+[add]
+Tagliatelle
+Runner beans|runner bean
+Strawberry laces|laces|bootlace
+Pencil sweets
+Twiglets|twiglet
+Matchmakers
+Mikado
+Chocolate fingers
+Flake
+Twirl
+Wafer|cigar wafer
+Peperami|pepperami
+Vermicelli
+Samphire
+sub|subway sandwich
+hot dog|hot dog roll

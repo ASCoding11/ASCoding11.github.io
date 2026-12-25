@@ -35,6 +35,8 @@ salt
 bananas
 noodles
 --- 30
+Flour
+Cream
 
 [gem]
 jicama
@@ -165,4 +167,17 @@ yomogi mochi
 zunda mochi
 
 [add]
-Cream
+Cream|squirty cream
+Milky Bar
+Haddock
+Lard
+Mint imperials
+Prawn crackers
+Pavlova
+Sago
+White cabbage
+Royal icing
+Icing|white icing
+Polo mints|polo|polo mint
+semolina flour|semolina
+tortilla|wraps

@@ -306,7 +306,7 @@ Dijon mustard
 Yellow mustard
 Mustard
 Whole grain mustard
-Worcestershire sauce
+Worcestershire sauce|lea and perrins
 Soy sauce
 Fish sauce
 Gochujang
@@ -398,7 +398,7 @@ Waffle
 Biscuit
 Cornbread
 Croutons
-Crushed potato chips|potato chips
+Crushed potato chips|potato chips|crisps
 Kettle chips
 Tortilla chips
 Fritos
@@ -647,3 +647,8 @@ Crushed pork rinds|pork rinds
 Panko bread crumbs
 Italian bread crumbs
 Seasoned breadcrumbs
+Marmite
+Chutney|onion chutney
+chili|chilli
+pickles|branston|branston pickle
+macaroni|pasta

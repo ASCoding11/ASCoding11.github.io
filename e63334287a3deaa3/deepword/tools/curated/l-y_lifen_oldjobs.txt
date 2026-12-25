@@ -65,7 +65,7 @@ Ice harvester
 Ice delivery man
 Coalman
 Coal heaver
-Gas lamp lighter
+Gas lamp lighter|gas lighter
 Link boy
 Crossing sweeper
 Street sweeper
@@ -171,7 +171,7 @@ Railroad telegrapher
 Stoker
 Coal trimmer
 Pullman porter
-Railway porter
+Railway porter|station porter|porter
 Station master
 Ticket puncher
 Lift boy
@@ -201,7 +201,7 @@ Palanquin bearer
 Water bearer
 Water seller
 Aguador
-Night soil collector
+Night soil collector|night soil man
 Gong farmer
 Privy cleaner
 Dustman
@@ -305,7 +305,7 @@ Ivory carver
 Turner
 Bodger
 Chair bodger
-Clog maker
+Clog maker|clogger
 Patten maker
 Cobbler
 Leather tanner
@@ -465,7 +465,7 @@ Newsreel cameraman
 Telegraph messenger
 Pneumatic tube operator
 Typewriter repairer
-Video rental clerk
+Video rental clerk|video shop worker
 Blockbuster employee
 Film photo lab worker
 Fotomat clerk
@@ -653,3 +653,11 @@ Weather vane maker
 Saltpetre collector
 Sedan chair porter
 Hurdy-gurdy player
+Candlestick maker
+Servant
+Sin eater
+Whipping boy
+Coal miner|miner
+Knocker-upper|knocker up
+Fireman|fireman on a train
+Lamplighter|lamp man
