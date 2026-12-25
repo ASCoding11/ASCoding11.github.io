@@ -342,3 +342,6 @@ names stay as they are.
 `setTouchUI()` also swaps "Mouse speed" for "Look speed". Held sideways, the feed sits left of Reload and Bomb and the
 result's buttons stick to the bottom of the card. `#board` is above the touch buttons while TAB is held. `setMsg()`
 scrolls its message into view on touch.
+
+**The scoreboard button on a touch screen (December 2026)** is a small bar chart drawn as SVG, on the button and in the touch controls list.
+It said TAB, a key a phone doesn't have.

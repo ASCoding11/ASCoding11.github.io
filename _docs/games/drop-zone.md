@@ -671,3 +671,6 @@ Locker are translated by lang.js, while the HUD, banner and kill feed are `data-
 are never translated, nothing translated is sent, and a weapon's rarity is written out per weapon in es.js because
 Spanish adjectives agree with the noun (`'Rare Pump Shotgun'`), with an extra shorter word (`'Shotgun (tight)'`) for
 the narrowest phone slots.
+
+**Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
+one for keys (`dl.keys.kbOnly`). When a control changes, change both.

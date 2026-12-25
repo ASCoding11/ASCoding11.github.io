@@ -612,6 +612,7 @@ const SHOT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? QS.get('shot
 const TEST = !!navigator.webdriver || !!SHOT;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (TOUCH) document.body.classList.add('touch');
+if (TOUCH) document.getElementById('flyE').textContent = 'Tap to skip';
 const $ = (id) => document.getElementById(id);
 
 // ---------- helpers ----------

@@ -177,6 +177,7 @@ button:disabled{opacity:.5;cursor:default}
 .msg{margin:0;min-height:1.3em;font-size:15px;font-weight:600;color:var(--ink-dim)}
 .msg.err{color:#ff8a7a}
 .note{margin:0;color:#ff8a7a;font-size:15px;font-weight:600}
+body:not(.touch) .tOnly,body.touch .kbOnly{display:none!important}   /* the controls list: buttons on a touch screen, keys on a computer */
 .keys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px;margin:0;font-size:15px}
 .keys div{display:flex;gap:10px;align-items:baseline;min-width:0}
 .keys dt{font-family:var(--f-osd);font-size:19px;color:var(--mustard);min-width:62px}
@@ -393,7 +394,17 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
         <div class="row" style="align-items:center;gap:10px"><span class="label" style="margin:0">Language</span><div data-lang-toggle></div></div>
         <details class="ctrl">
           <summary>Controls</summary>
-          <dl class="keys">
+          <dl class="keys tOnly">
+            <div><dt>STICK</dt><dd>Move</dd></div>
+            <div><dt>DRAG</dt><dd>Right side of the screen: look around</dd></div>
+            <div><dt>FIRE</dt><dd>Shoot / place build</dd></div>
+            <div><dt>AIM</dt><dd>Tap to aim, tap again to stop</dd></div>
+            <div><dt>JUMP</dt><dd>Jump</dd></div>
+            <div><dt>RELOAD</dt><dd>Reload</dd></div>
+            <div><dt>NEXT ▸</dt><dd>When out: watch the next teammate</dd></div>
+            <div><dt>❚❚</dt><dd>Menu and invite link</dd></div>
+          </dl>
+          <dl class="keys kbOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
             <div><dt data-kb="jump" data-kb-short data-kb-case="upper">SPACE</dt><dd>Jump</dd></div>
             <div><dt data-kb="fire" data-kb-short data-kb-case="upper">L-CLICK</dt><dd>Shoot / place build</dd></div>
