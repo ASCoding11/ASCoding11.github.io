@@ -710,7 +710,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // ================= Stats =================
   // From the Leaderboards' nodes (rooms/lb-all/players, written by stats.js inside each game): read once, checked the way
   // leaderboard.js checks them (BackRoomBoards, so what's shown here is what the boards would accept), plus the fields the
-  // boards don't show: ga/gn (a Google sign-in and its display name) and d (seconds per day per game for the last 30 days).
+  // boards don't show: ga (a Google sign-in; who it is comes from ge, see openIds) and d (seconds per day per game for the last 30 days).
   var LB=window.BackRoomBoards||null,DAYS=30,DAY_GAMES=12;
   if(LB&&LB.showHidden)LB.showHidden(true);   // list accounts removed from the boards too (marked), so they can be put back
   var S={nodes:null,now:0,people:[],skipped:0,sort:'hours',dir:'desc',open:{},show:PAGE,seq:0,sel:{},keep:'',dupShow:20,dupBack:false};
@@ -721,11 +721,24 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   // One account's node. Null for anything the boards would skip (stale, from the future, too big, over the caps, wrong shape).
   // A node's av is the player's edited avatar as a code; avatar.js checks it and keeps their own avatar if it's anything else.
   function learnAv(uid,v){var A=window.BackRoomAvatar;if(A&&A.learn&&v&&typeof v==='object'&&typeof v.av==='string'){try{A.learn(uid,v.av)}catch(e){}}}
+  // Google players' emails and names: each node's ge, sealed to the admin key by stats.js, opened with the key unwrapped at
+  // the door and kept here (uid -> {b: the box, e: email, g: name, ok: it names this account}) so a refresh opens only new ones.
+  var ID={};
+  function openIds(nodes){
+    return Promise.all(Object.keys(nodes).slice(0,LB.MAX_NODES).map(function(u){
+      var v=nodes[u],b=v&&typeof v==='object'&&typeof v.ge==='string'&&v.ge.length<=900?v.ge:'';
+      if(!b){delete ID[u];return}
+      if(ID[u]&&ID[u].b===b)return;
+      return tryOpen(b).then(function(o){if(o&&o.k==='ge'&&typeof o.e==='string')ID[u]={b:b,e:cleanName(o.e,200),g:cleanName(o.g,40),ok:o.u===u};else delete ID[u]});
+    }));
+  }
+  // An account's Google name ('' if it has none). Nodes from before the name was sealed still have it in the clear, as gn.
+  function gName(uid,v){return v&&typeof v==='object'&&(v.ga===1||v.ga===true)?LB.mask(ID[uid]&&ID[uid].ok&&ID[uid].g||cleanName(v.gn,40)):''}
   function person(uid,v,now){
     var p=LB.parse(uid,v,now);if(!p)return null;
     learnAv(uid,v);
     p.ts=new Date(v.ts);p.ga=v.ga===1||v.ga===true;
-    p.gn=p.ga?LB.mask(cleanName(v.gn,40)):'';
+    p.gn=gName(uid,v);
     p.name=p.gn||p.n;
     p.av=typeof v.av==='string'&&v.av.length<=400?v.av:'';   // an edited avatar's code (empty when they kept their own)
     // Seconds per day: the last 30 days (and tomorrow, for another time zone), real dates, games the boards know, whole
@@ -752,7 +765,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
   async function loadStats(){
     var seq=++S.seq;say('sStatus','Loading…');$('sRefresh').disabled=true;
     if(!LB){say('sStatus','Couldn\'t load leaderboard.js, which holds the checks for this data. Reload the page.',true);$('sRefresh').disabled=false;return}
-    try{var r=(await Promise.all([api.lb(),api.readResets()]))[0];if(seq!==S.seq)return;S.nodes=r.val&&typeof r.val==='object'?r.val:{};S.now=r.now;S.loadedAt=Date.now();tellTops(S.nodes,S.now);say('sStatus','')}
+    try{var r=(await Promise.all([api.lb(),api.readResets()]))[0];if(seq!==S.seq)return;var ns=r.val&&typeof r.val==='object'?r.val:{};await openIds(ns);if(seq!==S.seq)return;S.nodes=ns;S.now=r.now;S.loadedAt=Date.now();tellTops(S.nodes,S.now);say('sStatus','')}
     catch(e){if(seq!==S.seq)return;S.nodes={};S.now=Date.now();S.loadedAt=Date.now();say('sStatus','Couldn\'t load the play-time data: '+((e&&e.message)||'error'),true)}
     var keys=Object.keys(S.nodes),out=[],skip=0;
     for(var i=0;i<keys.length;i++){if(i>=LB.MAX_NODES){skip++;continue}var p=person(keys[i],S.nodes[keys[i]],S.now);if(p)out.push(p);else skip++}
@@ -1259,7 +1272,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     Object.keys(S.nodes||{}).forEach(function(u){
       var v=S.nodes[u];if(!v||typeof v.ac!=='string'||!(+v.act>0))return;
       var r=LB.resets[u]||{},act=+v.act;
-      out.push({uid:u,ac:v.ac,act:act,done:+(r.mt||0)>=act,ok:r.mr===1,granted:r.m||0,ge:typeof v.ge==='string'?v.ge:'',name:cleanName(v.gn||v.n,40)||'Player'});
+      out.push({uid:u,ac:v.ac,act:act,done:+(r.mt||0)>=act,ok:r.mr===1,granted:r.m||0,em:ID[u]&&ID[u].ok?ID[u].e:'',name:gName(u,v)||cleanName(v.n,40)||'Player'});
     });
     return out.sort(function(a,b){return b.act-a.act});
   }
@@ -1293,10 +1306,7 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       li.append(m,acts);ul.appendChild(li);
       if(!(key in AV.open)){
         AV.open[key]=undefined;                       // opening (shown as "Opening…" until it's done)
-        Promise.all([tryOpen(r.ac),r.ge?tryOpen(r.ge):Promise.resolve(null)]).then(function(x){
-          var c=x[0];if(c&&x[1]&&x[1].k==='ge'&&x[1].u===r.uid&&typeof x[1].e==='string')c.em=cleanName(x[1].e,200);
-          AV.open[key]=c||null;renderAvis();
-        });
+        tryOpen(r.ac).then(function(c){if(c&&r.em)c.em=r.em;AV.open[key]=c||null;renderAvis()});
       }
     });
     $('sAvisDone').hidden=!done;$('sAvisDone').textContent=AV.showDone?'Hide decided claims':'Show decided claims ('+fmtN(done)+')';
@@ -1392,18 +1402,18 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     var p=null;try{p=LB.parse(uid,v,now)}catch(e){p=null}
     if(p)learnAv(uid,v);
     var ga=!!(v&&typeof v==='object'&&(v.ga===1||v.ga===true));
-    var gn=ga?LB.mask(cleanName(v.gn,40)):'';
+    var gn=gName(uid,v);
     var ts=v&&okNum(v.ts)&&v.ts>0&&v.ts<now+864e5?new Date(v.ts):null;
     var n=p?p.n:(LB.mask(LB.cleanName(v&&v.n))||'Player');
     var mi=null;if(p&&window.BackRoomMiles){try{mi=BackRoomMiles.of(p,uid,now)}catch(e){mi=null}}
-    return {uid:uid,p:p,ok:!!p,n:n,gn:gn,name:gn||n,ga:ga,seat:LB.seatOf(uid),ts:ts,total:p?p.total:0,week:p?(p.week||0):0,ge:ga&&v&&typeof v.ge==='string'&&v.ge.length<=900?v.ge:'',email:'',emailOk:true,
+    return {uid:uid,p:p,ok:!!p,n:n,gn:gn,name:gn||n,ga:ga,seat:LB.seatOf(uid),ts:ts,total:p?p.total:0,week:p?(p.week||0):0,email:ga&&ID[uid]?ID[uid].e:'',emailOk:!ID[uid]||ID[uid].ok,
       mi:mi,miles:mi?mi.miles:-1,tierK:mi?mi.tier.k:'',to:p&&p.to?p.to:'',hidden:p?p.hidden:0,reset:p?p.reset:0};
   }
   async function loadPlayers(){
     var seq=++P.seq;say('pStatus','Loading…');$('pRefresh').disabled=true;
     if(!LB){say('pStatus','Couldn\'t load leaderboard.js, which holds the checks for this data. Reload the page.',true);$('pRefresh').disabled=false;return}
     var nodes={};
-    try{var r=(await Promise.all([api.lb(),api.readResets()]))[0];if(seq!==P.seq)return;nodes=r.val&&typeof r.val==='object'?r.val:{};P.now=r.now;P.loadedAt=Date.now();tellTops(nodes,P.now);say('pStatus','')}
+    try{var r=(await Promise.all([api.lb(),api.readResets()]))[0];if(seq!==P.seq)return;nodes=r.val&&typeof r.val==='object'?r.val:{};await openIds(nodes);if(seq!==P.seq)return;P.now=r.now;P.loadedAt=Date.now();tellTops(nodes,P.now);say('pStatus','')}
     catch(e){if(seq!==P.seq)return;P.now=Date.now();P.loadedAt=Date.now();say('pStatus','Couldn\'t load the play-time data: '+((e&&e.message)||'error'),true)}
     P.nodes=nodes;
     P.rows=Object.keys(nodes).slice(0,LB.MAX_NODES).filter(function(u){return /^[A-Za-z0-9_-]{6,128}$/.test(u)}).map(function(u){return playerRow(u,nodes[u],P.now)});
@@ -1411,7 +1421,6 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
     P.extra={};P.open='';P.show=PAGE;$('pRefresh').disabled=false;
     gCheckOnce();renderG();
     renderPlayers();
-    openEmails(seq);
   }
   // Merged accounts, as the boards show them (leaderboard.js collapse): each account merged into another (by the admin, a
   // signed a; or by its owner at a Google sign-in, to + al) is marked into, and the account kept gets its play time, this
@@ -1469,7 +1478,6 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       if(!r.emailOk)d.appendChild(el('span','err','This sealed email names a different account, so it may have been copied from someone else\'s stats.'));
       return sec;
     }
-    if(r.ge){d.appendChild(el('span',null,'Opening…'));return sec}
     if(!G.who){
       d.appendChild(el('span',null,'Their email isn\'t in their game stats yet: it\'s saved (sealed) the next time they play a Back Room game signed in with Google.'));
       var lb=el('button','sm',G.busy?'Signing in…':'Look it up in the sign-in records');lb.type='button';lb.dataset.g='in';lb.disabled=G.busy;lb.title='Needs a Google sign-in with the account the analytics dashboard uses';d.appendChild(lb);
@@ -1488,15 +1496,6 @@ tr.prow.sel td{background:rgba(125,211,252,.08)}
       d.appendChild(el('span',null,'(from the sign-in records)'));
     }
     return sec;
-  }
-  // Google players' emails: the node's ge, sealed to the admin key by stats.js, opened here with the key unwrapped at the door.
-  // A box that names another account (copied from someone else's node) is shown with a warning.
-  function openEmails(seq){
-    var rows=P.rows.filter(function(r){return r.ge});if(!rows.length)return;
-    Promise.all(rows.map(function(r){return tryOpen(r.ge).then(function(o){
-      if(!o||o.k!=='ge'||typeof o.e!=='string')return;
-      r.email=cleanName(o.e,200);r.emailOk=o.u===r.uid;
-    })})).then(function(){if(seq===P.seq)renderPlayers()});
   }
   function typeText(r){return r.ga?'Google':'Anonymous'}
   function renderPlayers(){

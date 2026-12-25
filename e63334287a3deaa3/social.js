@@ -79,8 +79,6 @@
  * (adminkey.js: an ephemeral ECDH key + AES-GCM), so only someone with both admin codes can read it. Private messages
  * are never logged. The Report button in a conversation saves that conversation as the reporter's browser shows it,
  * after asking: { kind: 'report', uid, ts, box: { name, seat, about, aboutName, aboutSeat, text } }.
- * Each browser also keeps one plain `who/<uid>` document { uid, vid, name, seat, ts } (vid is the analytics visitor ID
- * from localStorage an_vid, if any), so the admin page's stats can put a name to a visitor. Not while hidden.
  * Writes go through the Firestore REST API with the signed-in account's ID token, like feedback.js; a failed write
  * (rules not added yet, offline) is silent and never holds up the chat. Rules: see README.md.
  *
@@ -1325,7 +1323,6 @@
     } catch (e) { published = false; say('The database didn’t accept your Online status (' + (e.code || e.message) + ').', true); return; }
     clearInterval(beat);
     beat = setInterval(heartbeat, BEAT);
-    saveWho();
     syncBoardName();
     syncAvatar();
     schedule();
@@ -1480,7 +1477,7 @@
     }
     return keyP;
   }
-  function fsWrite(path, fields, mustBeNew) {
+  function fsCreate(path, fields) {
     return (async function () {
       var u = auth && auth.currentUser;
       if (!u || !window.fetch) throw new Error('Not signed in.');
@@ -1488,8 +1485,7 @@
       var docs = 'projects/' + project + '/databases/(default)/documents', f = {};
       Object.keys(fields).forEach(function (k) { f[k] = { stringValue: String(fields[k]) }; });
       f.uid = { stringValue: u.uid };
-      var w = { update: { name: docs + '/' + path.replace('{uid}', u.uid), fields: f }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }] };
-      if (mustBeNew) w.currentDocument = { exists: false };
+      var w = { update: { name: docs + '/' + path, fields: f }, updateTransforms: [{ fieldPath: 'ts', setToServerValue: 'REQUEST_TIME' }], currentDocument: { exists: false } };
       var r = await fetch('https://firestore.googleapis.com/v1/' + docs + ':commit', {
         method: 'POST', keepalive: true,
         headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
@@ -1508,9 +1504,8 @@
     var seal = await sealer();
     var box = await seal(payload);
     if (box.length > 12000) throw new Error('Too long.');
-    return fsWrite('chatlog/' + docId(), { kind: kind, box: box }, true);
+    return fsCreate('chatlog/' + docId(), { kind: kind, box: box });
   }
-  var whoSaved = '';
   // ---------------- One name everywhere ----------------
   function nameEvent(u, n, isMine) { try { document.dispatchEvent(new CustomEvent('backroom:name', { detail: { uid: u, n: n, mine: !!isMine } })); } catch (e) {} }
   // The leaderboard entry's name (stats.js writes the whole entry from inside the games, about once a minute while one is
@@ -1535,22 +1530,13 @@
   // Our name changed (typed here, in the Party panel, or in another tab): show it and send it everywhere at once.
   function nameChanged() {
     if (document.activeElement !== $name) $name.value = myName();
-    if (published) { write({ n: myName() }).catch(function () {}); saveWho(); }
+    if (published) { write({ n: myName() }).catch(function () {}); }
     if (uid) nameEvent(uid, myName(), true);
     syncBoardName();
     schedule();
   }
   document.addEventListener('backroom:name', function (e) { if (e.detail && e.detail.from === 'party') nameChanged(); });
   addEventListener('storage', function (e) { if (e.key === 'ol:name' || e.key === 'party:name') nameChanged(); });
-  function saveWho() {
-    if (!uid || hidden) return;
-    var vid = String(store('an_vid') || '');
-    if (!/^[a-z0-9]{1,40}$/.test(vid)) vid = '';
-    var key = uid + '|' + myName() + '|' + vid;
-    if (whoSaved === key) return;
-    whoSaved = key;
-    fsWrite('who/{uid}', { vid: vid, name: myName(), seat: seatOf(uid) }, false).catch(function () {});
-  }
   // The conversation with u as this browser has it (the last REPORT_MSGS messages and invites), as plain text.
   function transcript(u) {
     var t = threads[u], p = people[u], msgs = t && Array.isArray(t.m) ? t.m.slice(-REPORT_MSGS) : [];

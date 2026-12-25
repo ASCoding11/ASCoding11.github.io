@@ -63,14 +63,15 @@
  *   al { <uid>: ms } anonymous accounts merged into this one (at most 8)    to <uid> this account was merged into that one
  *   av the player's edited avatar as a short code (avatar.js: 'a2:' and fifteen numbers, the older 'a1:3.5.2.7.1', or 'a0' after a reset; absent if never edited).
  *      Taken from this browser's saved edit (localStorage avatar:v1) when it is for this account, else kept as the node has it
- *   ga 1 and gn the Google display name (40 characters, no email or photo) when the account is a Google sign-in, else neither
+ *   ga 1 when the account is a Google sign-in, else absent. (Nodes written before December 26, 2026 also have gn, the Google
+ *      display name in the clear; it goes with their next publish, now that the name is sealed in ge.)
  *   sx miles kept from reset record seasons: { slipstream: { l: { <track>: best lap }, r: race records } }, the retired
  *      names summarised before they are dropped (keepRetired), so a records reset never takes away miles; only added to.
  *   ac, act an Avis miles claim (avismiles.js): the booking sealed to the admin key, and when it was sent; kept as they are.
- *   ge the Google account's email, sealed to the admin key (adminkey.js's BackRoomSeal of { k: 'ge', e: email, u: uid }), so
- *      only the admin page (both admin codes) can open it; anyone else sees ciphertext. Sealed once per account in each
- *      browser (localStorage 'lbs:ge' holds the last uid it was sealed for) and kept as the node has it otherwise. Only
- *      on Google accounts.
+ *   ge the Google account's email and display name, sealed to the admin key (adminkey.js's BackRoomSeal of { k: 'ge',
+ *      e: email, g: name (40 characters), u: uid }), so only the admin page (both admin codes) can open it; anyone else sees
+ *      ciphertext. Sealed once per account and name in each browser (localStorage 'lbs:ge2' says for which, see geFor) and
+ *      kept as the node has it otherwise. Only on Google accounts.
  * Nodes written by the older version (v 1: n, c, x, z, h, ts, v, st, g, d, ga, gn) read the same way; that version overwrote
  * the whole node, so while one is still open it can briefly wipe q, lg and al (the totals come back on this browser's next
  * publish, from hw).
@@ -105,7 +106,7 @@
   if (!LIB && !GAME) return;
   if (!LIB && !window.BackRoomKeep) { var ks = document.createElement('script'); ks.src = '/e63334287a3deaa3/keepsave.js'; document.head.appendChild(ks); }   // an old tab of a game never saves over a newer one
 
-  var KEY = 'lbs:v2', OLD_KEY = 'lbs:v1', DEV_KEY = 'lbs:dev', TAB_KEY = 'lbs:tab', PATH = 'rooms/lb-all/players', GE_KEY = 'lbs:ge';
+  var KEY = 'lbs:v2', OLD_KEY = 'lbs:v1', DEV_KEY = 'lbs:dev', TAB_KEY = 'lbs:tab', PATH = 'rooms/lb-all/players', GE_KEY = 'lbs:ge2';
   var BASE = (me0 && me0.src ? new URL(me0.src, location.href).pathname : '/e63334287a3deaa3/stats.js').replace(/[^/]*$/, '');
   // The admin public key and BackRoomSeal (adminkey.js), loaded the first time a Google account's email is sealed (ge).
   var keyP = null;
@@ -716,10 +717,10 @@
     // Which of their badges the player picked to show (miles.js: localStorage badges:v1), kept the same way; any account.
     var bp = okBp(x.bp) ? x.bp : okBp(cur.bp) ? cur.bp : '';
     if (bp && !(bp === 'p0' && !okBp(cur.bp))) nd.bp = bp;
-    // A Google account: say so, with its display name (never the email or photo), so the admin page can tell accounts apart.
+    // A Google account: say so. Who it is goes in ge, for the admin page only: anyone signed in can read the rest of the node.
     if (x.u) {
-      nd.ga = 1; var gn = cleanName(x.u.displayName, 40); if (gn) nd.gn = gn;
-      // Its email, sealed so only the admin page can open it (ge): sealed just now, else as the node already has it.
+      nd.ga = 1;
+      // Its email and name, sealed so only the admin page can open them (ge): sealed just now, else as the node already has it.
       var ge = okGe(x.ge) ? x.ge : okGe(cur.ge) ? cur.ge : '';
       if (ge) nd.ge = ge;
     }
@@ -761,10 +762,11 @@
     return okBp(b) ? b : '';
   }
   function okGe(v) { return typeof v === 'string' && /^1\.[A-Za-z0-9+/=]{20,120}\.[A-Za-z0-9+/=]{8,40}\.[A-Za-z0-9+/=]{20,600}$/.test(v); }
-  // A Google account's email, sealed to the admin key, when this browser hasn't sealed it for this account yet ('' otherwise).
+  // A Google account's email and name, sealed to the admin key, when this browser hasn't sealed them yet ('' otherwise).
+  function geFor(u, uid) { return uid + ' ' + cleanName(u.displayName, 40); }
   function sealGe(u, uid) {
-    if (!u || !u.email || ls(GE_KEY) === uid || !window.crypto || !crypto.subtle) return Promise.resolve('');
-    return sealer().then(function (seal) { return seal({ k: 'ge', e: String(u.email).slice(0, 200), u: uid }); })
+    if (!u || !u.email || ls(GE_KEY) === geFor(u, uid) || !window.crypto || !crypto.subtle) return Promise.resolve('');
+    return sealer().then(function (seal) { return seal({ k: 'ge', e: String(u.email).slice(0, 200), g: cleanName(u.displayName, 40), u: uid }); })
       .then(function (b) { return okGe(b) ? b : ''; }, function () { return ''; });
   }
   function totals(nd) { var out = {}; Object.keys((nd && nd.g) || {}).forEach(function (gk) { if (nd.g[gk].s > 0) out[gk] = nd.g[gk].s; }); return out; }
@@ -814,7 +816,7 @@
           y.hw = [[uid, totals(nd)]].concat(y.hw.filter(function (e) { return e[0] !== uid; })).slice(0, MAX_HW);
         });
         ls('lbs:uid', uid);
-        if (u && nd && okGe(nd.ge)) ls(GE_KEY, uid);              // sealed and saved: no need to seal it again in this browser
+        if (u && nd && okGe(ge) && nd.ge === ge) ls(GE_KEY, geFor(u, uid));   // sealed and saved: no need to seal it again in this browser
         lastSent = sig; merged = true;
         return true;
       });
