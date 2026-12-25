@@ -1326,6 +1326,12 @@ checked by itself (`CAMPAIGN=1` leaves Warzone out, which halves the time). The 
 lines to the left of the buttons, Hit among them (until 25 December 2026 one long line that ran over Nade, Load, Aim and Jump,
 the buttons you need just then), and sideways under 760 px wide the gun's name is left out: the radio's words ran over it.
 
+**The notch (25 December 2026; test: `phone.js notch`).** What is drawn in play keeps `--gl`, `--gr`, `--gt` and `--gb` from the
+edges, which are at least what the phone keeps for itself (`safe-area-inset-*`); every card (`.card-wrap`: Settings, Controls,
+Missions, Story, the pause menu, the results, Warzone's room and last screen) has it as padding. Until then the cards had
+20 px, or 8 above and below sideways, so on an iPhone held sideways the words in Settings were under the notch and its last
+rows under the bar at the bottom.
+
 **A long goal on a phone (24 December 2026; test: `phone.js words`).** The goal at the top left takes three or four
 lines there. `hud.js` measures where it ends (`--ob`) and the radar, the health bar, the clock, the bar of whoever you
 look after and, upright, the compass and the radio hang from `--ru` (`index.html`), which is never above that; they used
