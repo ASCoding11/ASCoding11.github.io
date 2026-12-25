@@ -1,0 +1,23 @@
+{
+  "kind": "fix",
+  "title": "Boostball online: matches that survive a bad signal",
+  "tags": ["Boostball"],
+  "items": [
+    "Everyone's clock now matches, so nobody gets away early at kickoff.",
+    "Lost your signal for a moment? You come back to the right score, ball and car.",
+    "Friends who join at the same moment are split onto two teams.",
+    "If the player running the match leaves, the bots and the ball carry on.",
+    "Bots in online rooms play as smart as Pro bots in practice.",
+    "Head-on clashes keep the ball in play online too."
+  ],
+  "es": {
+    "Boostball online: matches that survive a bad signal": "Boostball en línea: partidos que aguantan la mala señal",
+    "Boostball": "Boostball",
+    "Everyone's clock now matches, so nobody gets away early at kickoff.": "Todos los relojes van a la par: nadie sale antes en el saque.",
+    "Lost your signal for a moment? You come back to the right score, ball and car.": "¿Perdiste la señal un momento? Vuelves con el marcador, el balón y el coche correctos.",
+    "Friends who join at the same moment are split onto two teams.": "Los amigos que entran a la vez se reparten en dos equipos.",
+    "If the player running the match leaves, the bots and the ball carry on.": "Si se va quien lleva la partida, los bots y el balón siguen.",
+    "Bots in online rooms play as smart as Pro bots in practice.": "Los bots de las salas en línea juegan tan bien como los Pro de la práctica.",
+    "Head-on clashes keep the ball in play online too.": "Los choques de frente dejan el balón en juego también en línea."
+  }
+}
