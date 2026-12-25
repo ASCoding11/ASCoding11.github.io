@@ -615,3 +615,9 @@ the browser can. Pressing Play ends it early. `AutoRes.hold` keeps those busy fr
 - **Draw calls**: the 34 pads are three meshes and six orbs (`padTops`: a used small pad darkens its own stretch of
   the vertex colours), and an ordinary wheel is one mesh (`wheelOne`); kit wheels keep their three parts, each with
   its own material.
+
+**Touch layout of the match screen:** `#feed` (goals, saves, quick chat) goes down the left under the pause button on
+touch, three rows at most (two on a very short screen), because on the right it lay over the score, the clock and the
+boost dial; computers keep it top right. On a sideways phone (`max-height:420px`) the boost dial sits in the top right
+corner and shrinks with the height (`calc(100% - 242px)`), so the Boost button never covers the number. Upright, the
+"Waiting for players" line wraps below the hint, and in the results table the MVP tag may drop to a second line.
