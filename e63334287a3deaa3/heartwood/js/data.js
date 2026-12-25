@@ -172,7 +172,9 @@
   // however long you stay away (`first` on the day the hills open for the first time); each is +`per` on every sale for
   // good, in every new camp too. body: the trunk. With the zip line up, `ride` is where you step on: up to the lookout and
   // down the wire to `land`, near the sawmill. A piece is only ever added at the end of `parts`.
-  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: [[13, 3], [19, 2], [22, 1]], first: 1, sec: 65, min: 10, max: 240, per: 0.01,
+  // Then the whole house once more, a piece a day (`over`): each is made anew by the job of the piece `shift` further on, is worth another
+  // `per` and `sec` seconds of income at once, and hangs a lantern in the tree (treehouse.js); after the last one the maple blooms.
+  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: [[13, 3], [19, 2], [44, 1]], first: 1, over: { shift: 2, per: 0.02, sec: 600 }, sec: 65, min: 10, max: 240, per: 0.01,
     planks: 60, chairs: [4, 10], nails: 12, dabs: 8, blows: 3, dip: 0.5, spots: [[-32.1, 9.3], [-37.7, 8.4], [-31.4, 4.6], [-35.4, 9.6], [-38.2, 5.4]],
     ride: [-31.6, 6.3], top: [-33.0, 5.0, 5.0], land: [-2.6, 3.3, 4.5],
     pots: [[-29.9, 6.2], [-28.2, 7.4], [-28.2, 9.4], [-30.1, 10.5]], paints: [['cherry', 'Pink'], ['golden', 'Yellow'], ['frost', 'Sky blue'], ['star', 'Purple'], ['redwood', 'Red'], ['ember', 'Orange']],
