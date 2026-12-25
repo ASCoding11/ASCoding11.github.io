@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Rimshot: Rematch is right there on a sideways phone",
+  "tags": [
+    "Rimshot"
+  ],
+  "items": [
+    "On small phones held sideways, the results now show the score, the stats and every button without scrolling."
+  ],
+  "es": {
+    "Rimshot: Rematch is right there on a sideways phone": "Rimshot: Revancha está a mano con el móvil en horizontal",
+    "Rimshot": "Rimshot",
+    "On small phones held sideways, the results now show the score, the stats and every button without scrolling.": "En móviles pequeños en horizontal, los resultados muestran el marcador, las estadísticas y todos los botones sin deslizar."
+  }
+}
