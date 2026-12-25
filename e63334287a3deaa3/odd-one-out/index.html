@@ -4695,6 +4695,7 @@ function onNode(uid,v){
   const o={n:cleanName(v.n)||'Player',c:/^#[0-9a-f]{6}$/i.test(v.c)?v.c:'#ff7a1a',j:+v.j||+v.ts||0,ts:Math.min(+v.ts||0,Net.now()+5000),rs:typeof v.rs==='string'?v.rs:'',he:Math.min(Math.max(+v.he||0,0),1e9),hd:typeof v.hd==='string'?v.hd:'',rd:finN(v.rd)?v.rd:0};
   const prev=Net.others.get(uid);
   Net.others.set(uid,o);G.nm.set(uid,o.n);
+  if(!prev&&o.hd&&G.hdAt&&!G.hdAt.has(uid))G.hdAt.set(uid,o.hd);   // back after a lost connection: the host has had these hits
   if(o.rs&&o.he>G.maxHe)G.maxHe=o.he;
   let e=ents.get(uid);
   if(!e){
@@ -4773,17 +4774,17 @@ function onlineTick(){
   if(h!==G.hostUid){G.hostUid=h;if(h===Net.uid)becomeHost();else if(G.host)stopHost();renderLobby()}
   if(G.host)hostTick();
 }
-// what every hunter has reported so far, by player
-function hitsSaid(){
-  const m=new Map();for(const [k,o] of Net.others)if(o.hd)m.set(k,o.hd);
+// what every hunter has reported so far, by player; somebody who is away for a moment keeps what `was` has of them
+function hitsSaid(was){
+  const m=new Map(was||[]);for(const [k,o] of Net.others)if(o.hd)m.set(k,o.hd);
   if(G.hdStr)m.set(Net.uid,G.hdStr);
   return m;
 }
 // Remembers what had been reported when a round state came from the host. Once more right after: on arriving, or back
 // after a lost connection, the round state can be read just before the reports it already counts.
 function noteHits(){
-  G.hdAt=hitsSaid();
-  setTimeout(()=>{if(G.mode==='online'&&!G.host&&G.hdAt)G.hdAt=hitsSaid()},0);
+  G.hdAt=hitsSaid(G.hdAt);
+  setTimeout(()=>{if(G.mode==='online'&&!G.host&&G.hdAt)G.hdAt=hitsSaid(G.hdAt)},0);
 }
 function becomeHost(){
   G.host=true;G.he=G.maxHe+1;G.maxHe=G.he;G.away.clear();
@@ -4798,7 +4799,7 @@ function becomeHost(){
   setRS(base);G.rsDirty=true;
   for(const [k,hd] of said)hostHits(k,hd);
 }
-function stopHost(){G.host=false;G.he=0;G.hdAt=hitsSaid();Net.rsStr='';Net.rsKey='';Net.upd({rs:'',he:0})}
+function stopHost(){G.host=false;G.he=0;G.hdAt=hitsSaid(G.hdAt);Net.rsStr='';Net.rsKey='';Net.upd({rs:'',he:0})}
 
 // =====================================================================
 //  HUD
