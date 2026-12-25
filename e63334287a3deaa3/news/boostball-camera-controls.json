@@ -1,0 +1,21 @@
+{
+  "kind": "fix",
+  "title": "Boostball: a camera that keeps up, buttons that always answer",
+  "tags": ["Boostball"],
+  "items": [
+    "Your car and the ball both stay on screen under a high ball.",
+    "On phones, Cam and Pause now work while your other thumb drives.",
+    "Slide your thumb from Boost to Jump without lifting it.",
+    "Quick double taps always flip, even on a slow phone.",
+    "The camera stays inside the arena when you're demolished."
+  ],
+  "es": {
+    "Boostball: a camera that keeps up, buttons that always answer": "Boostball: una cámara que te sigue y botones que siempre responden",
+    "Boostball": "Boostball",
+    "Your car and the ball both stay on screen under a high ball.": "Tu coche y el balón se ven a la vez cuando el balón va alto.",
+    "On phones, Cam and Pause now work while your other thumb drives.": "En el móvil, CÁM y Pausa ya funcionan mientras conduces con el otro pulgar.",
+    "Slide your thumb from Boost to Jump without lifting it.": "Desliza el pulgar de TURBO a SALTO sin levantarlo.",
+    "Quick double taps always flip, even on a slow phone.": "El doble toque rápido siempre hace la voltereta, incluso en un móvil lento.",
+    "The camera stays inside the arena when you're demolished.": "La cámara se queda dentro del estadio cuando te destruyen."
+  }
+}

@@ -198,6 +198,9 @@ details[open] summary::before{content:"– "}
 #knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.28)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(8,12,30,.55);font-family:var(--f-d);font-size:13px;letter-spacing:.06em;color:#fff}
 .tb.on{background:rgba(47,140,255,.6)}
+/* a thumb that lands just beside a button or the stick still counts */
+.tb::before,#stick::before,#pauseBtn::before{content:'';position:absolute;inset:-7px;border-radius:50%}
+#stick::before{inset:-26px}
 #tJump{right:max(150px,env(safe-area-inset-right));bottom:max(40px,env(safe-area-inset-bottom));width:84px;height:84px}
 #tBoost{right:max(46px,env(safe-area-inset-right));bottom:max(150px,env(safe-area-inset-bottom));width:84px;height:84px;background:rgba(255,138,31,.45)}
 #tDrift{right:max(250px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));width:62px;height:62px;font-size:11px}
@@ -227,6 +230,7 @@ body.touch #feed div:nth-child(n+4){display:none}
   #tCam{right:max(121px,env(safe-area-inset-right));bottom:max(112px,env(safe-area-inset-bottom))}
   body.touch #feed{max-width:calc(100vw - 136px)}   /* up to the dial */
 }
+@media (max-width:350px){#tDrift{right:108px}}   /* clear of the stick on the narrowest */
 body.free #scorebar .sc{display:none}
 @media (max-width:640px){#scorebar .sc{font-size:26px;min-width:48px}#clock{font-size:22px;min-width:82px;padding-top:4px}#tnames{top:calc(max(10px,env(safe-area-inset-top)) + 36px)}}
 
@@ -2322,7 +2326,14 @@ function updateCarMesh(c,dt,time){
     if(Math.abs(c.sq)<1e-4&&Math.abs(c.sqV)<1e-3)c.sq=c.sqV=0;
     const d=c.sq*m.give;m.inner.position.y=d;for(const w of m.wheels)w.g.position.y=w.y0-d; // the wheels stay on the ground
   }
-  if(c.landT>0){c.landT-=dt;if(c.landT>0)m.g.quaternion.copy(c.landQ).slerp(c.q,1-c.landT/(c.landDur||.14))}
+  if(c.landT>0){c.landT-=dt;if(c.landT>0){
+    m.g.quaternion.copy(c.landQ).slerp(c.q,1-c.landT/(c.landDur||.14));
+    // landing tilted, the car's middle drops to its ride height at once while the body still turns: draw it as high as
+    // the turning body needs, or a wheel goes under the ground and comes back up
+    const N=c.gN,q=m.g.quaternion,un=_v1.set(0,1,0).applyQuaternion(q).dot(N);
+    const over=c.ti?_v2.subVectors(c.pos,c.tp).dot(N):0;   // (drawn between two ticks, it may still be on the way down)
+    m.g.position.addScaledVector(N,Math.max(0,CAR_HX*Math.abs(_v1.set(1,0,0).applyQuaternion(q).dot(N))+CAR_HZ*Math.abs(_v1.set(0,0,1).applyQuaternion(q).dot(N))+CAR_HY*Math.abs(un)+(un>0?(CAR_Y-CAR_HY)*un:0)-CAR_Y-over));
+  }}
   const fwdSp=_v1.set(0,0,1).applyQuaternion(c.q).dot(c.vel);
   c.wheelSpin+=fwdSp*dt/.36;
   // the front wheels point where the car is being steered. For another player's car that is worked out from how fast it is
@@ -2830,7 +2841,7 @@ function setupKickoff(){
   touches=[];lastTouchBt=R?R.ko:0;owner=online?Net.hostUid():'local';goalPending=false;
   for(const p of PADS)p.t=0;
   for(const c of localCars()){
-    const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z));c.boost=KICK_BOOST;
+    const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z));c.boost=KICK_BOOST;if(c===me)camSnap=true;
   }
 }
 function respawnCar(c){
@@ -2841,7 +2852,7 @@ function respawnCar(c){
     for(const o of cars)if(o!==c&&o.demo<=0&&o.active!==false)d=Math.min(d,Math.hypot(o.pos.x-px,o.pos.z-pz));
     if(d>bd+.01){bd=d;best=[px,pz]}
   }
-  placeCar(c,best[0],best[1],c.team===0?0:Math.PI);c.boost=KICK_BOOST;
+  placeCar(c,best[0],best[1],c.team===0?0:Math.PI);c.boost=KICK_BOOST;if(c===me)camSnap=true;
 }
 function updateMatch(now){
   const ph=phaseOf(now);
@@ -3981,30 +3992,45 @@ addEventListener('keydown',e=>{
   if(state!=='playing')return;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c)||KB.actionsFor(c).length)e.preventDefault();
   if(e.repeat){keys[c]=true;return}
-  keys[c]=true;
+  keys[c]=true;jumpEdge();
   initAudio();
   if(c==='Escape'){paused?resumeGame():showPause();return}
   pressAction(c);
 });
-addEventListener('keyup',e=>{keys[e.code]=false;if(KB.is('board',e.code))boardKey=false});
+addEventListener('keyup',e=>{keys[e.code]=false;jumpEdge();if(KB.is('board',e.code))boardKey=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;boardKey=false});
-canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();if(!touchIn.active)usedInput('keys');const c='Mouse'+e.button;if(e.button===1)e.preventDefault();keys[c]=true;if(KB.is('board',c))boardKey=true;pressAction(c)});
-addEventListener('mouseup',e=>{const c='Mouse'+e.button;keys[c]=false;if(KB.is('board',c))boardKey=false});
+canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();if(!touchIn.active)usedInput('keys');const c='Mouse'+e.button;if(e.button===1)e.preventDefault();keys[c]=true;jumpEdge();if(KB.is('board',c))boardKey=true;pressAction(c)});
+addEventListener('mouseup',e=>{const c='Mouse'+e.button;keys[c]=false;jumpEdge();if(KB.is('board',c))boardKey=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
+// Jump presses are kept with the time they were made and played back tick by tick (jumpTick, in simulate). Reading the
+// button once a frame lost a quick double tap whenever both taps, or the gap between them, fell between two frames: no
+// flip on a slow phone. Every press and every let-go now counts for at least one tick, in order.
+const jumpQ=[];let jumpWas=false,jumpNow=false;
+function jumpEdge(){
+  const d=!!(touchIn.jump||KB.held('jump',keys));if(d===jumpWas)return;
+  jumpWas=d;if(state==='playing'&&!paused&&jumpQ.length<8)jumpQ.push({t:nowMs(),d});
+}
+// t: the time of this tick; last: the last tick of this frame (a press made since then is not kept waiting)
+function jumpTick(inp,t,last){
+  if(jumpQ.length&&(jumpQ[0].t<=t||last))jumpNow=jumpQ.shift().d;
+  else if(!jumpQ.length)jumpNow=jumpWas;
+  inp.jump=jumpNow||jumpPad;
+}
+let jumpPad=false;
 function readInput(inp){
   const k=keys,h=id=>KB.held(id,k);
   let thr=(h('forward')?1:0)-(h('back')?1:0);
   let steer=(h('right')?1:0)-(h('left')?1:0);
   let pitch=thr,roll=(h('rollRight')?1:0)-(h('rollLeft')?1:0);
-  let jump=h('jump'),boost=h('boost'),slide=h('slide');
+  let boost=h('boost'),slide=h('slide');jumpPad=false;
   const gp=pad.gp;
   if(gp){
     const dz=v=>Math.abs(v)<.15?0:v,on=i=>pad.down[i]&&!pad.mute[i],trig=i=>gp.buttons[i]&&!pad.mute[i]?gp.buttons[i].value||0:0;
     steer+=dz(gp.axes[0]||0);pitch+=-dz(gp.axes[1]||0);
     thr+=trig(7)-trig(6);
-    if(on(0))jump=true;if(on(1))boost=true;if(on(2))slide=true;
+    jumpPad=on(0);if(on(1))boost=true;if(on(2))slide=true;
     if(on(4))roll-=1;if(on(5))roll+=1;
     if(pad.hit[3])toggleBallCam();
     if(pad.hit[9])showPause();
@@ -4012,23 +4038,38 @@ function readInput(inp){
     if(mode==='free'){if(pad.hit[12])freeReset();if(pad.hit[15]&&SOLO)SOLO.skip()}
     else[12,14,15,13].forEach((b,i)=>{if(pad.hit[b])quickChat(i)});
   }
-  if(touchIn.active){steer+=touchIn.x;pitch+=touchIn.y;thr+=clamp(touchIn.y*1.6,-1,1);if(touchIn.jump)jump=true;if(touchIn.boost)boost=true;if(touchIn.slide)slide=true}
+  if(touchIn.active){steer+=touchIn.x;pitch+=touchIn.y;thr+=clamp(touchIn.y*1.6,-1,1);if(touchIn.boost)boost=true;if(touchIn.slide)slide=true}
   inp.thr=clamp(thr,-1,1);inp.steer=clamp(steer,-1,1);inp.pitch=clamp(pitch,-1,1);inp.roll=clamp(roll,-1,1);
-  inp.jump=jump;inp.boost=boost;inp.slide=slide;
+  jumpEdge();inp.boost=boost;inp.slide=slide;   // inp.jump: jumpTick
 }
 // touch controls
 (function(){
-  const stick=$('stick'),knob=$('knob');let sid=null,cx=0,cy=0;
-  const setK=()=>{knob.style.transform='translate('+(touchIn.x*44)+'px,'+(-touchIn.y*44)+'px)'};
+  const stick=$('stick'),knob=$('knob');let sid=null,cx=0,cy=0,kx=0,ky=0;
+  // a thumb is never quite straight: the first 7 px off the middle count as none, or a car told to go forward drifts to a side
+  const dead=v=>Math.abs(v)<.12?0:(v-Math.sign(v)*.12)/.88;
+  const setK=()=>{knob.style.transform='translate('+(kx*44)+'px,'+(-ky*44)+'px)'};
   stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPointerCapture(sid);const r=stick.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;move(e);initAudio()});
-  const move=e=>{if(e.pointerId!==sid)return;let x=(e.clientX-cx)/60,y=-(e.clientY-cy)/60;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}touchIn.x=x;touchIn.y=y;setK()};
+  const move=e=>{if(e.pointerId!==sid)return;let x=(e.clientX-cx)/60,y=-(e.clientY-cy)/60;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}kx=x;ky=y;touchIn.x=dead(x);touchIn.y=dead(y);setK()};
   stick.addEventListener('pointermove',move);
-  const up=e=>{if(e.pointerId!==sid)return;sid=null;touchIn.x=touchIn.y=0;setK()};
+  const up=e=>{if(e.pointerId!==sid)return;sid=null;touchIn.x=touchIn.y=kx=ky=0;setK()};
   stick.addEventListener('pointerup',up);stick.addEventListener('pointercancel',up);
-  const hold=(id,key)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);touchIn[key]=true;el.classList.add('on');initAudio()});
-    const off=()=>{touchIn[key]=false;el.classList.remove('on')};el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off)};
-  hold('tJump','jump');hold('tBoost','boost');hold('tDrift','slide');
-  $('tCam').addEventListener('click',()=>toggleBallCam());
+  // Hold buttons. The thumb can also slide from one to the next without lifting (Boost to Jump): the one under it is pressed.
+  const HOLD=[['tJump','jump'],['tBoost','boost'],['tDrift','slide']].map(([id,key])=>({el:$(id),key,by:new Set()}));
+  const set=(h,e,on)=>{if(on)h.by.add(e.pointerId);else h.by.delete(e.pointerId);touchIn[h.key]=h.by.size>0;h.el.classList.toggle('on',h.by.size>0);if(h.key==='jump')jumpEdge()};
+  for(const h of HOLD){
+    let cur=null;
+    h.el.addEventListener('pointerdown',e=>{e.preventDefault();try{h.el.setPointerCapture(e.pointerId)}catch(_){}cur=h;set(h,e,true);initAudio()});
+    h.el.addEventListener('pointermove',e=>{
+      if(!cur)return;
+      for(const o of HOLD)if(o!==cur){const r=o.el.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2){set(cur,e,false);cur=o;set(o,e,true);break}}
+    });
+    const off=e=>{if(cur){set(cur,e,false);cur=null}};h.el.addEventListener('pointerup',off);h.el.addEventListener('pointercancel',off);
+  }
+  // Cam and Pause on the touch itself: a phone sends no click for a second finger while the first holds the stick, so they did
+  // nothing while you drove. (A click still works, for a mouse, a gamepad or the keyboard.)
+  const tap=(id,ev,f)=>{let at=-1e9;$(id).addEventListener(ev,e=>{if(e.pointerType!=='touch')return;at=performance.now();f()});$(id).addEventListener('click',()=>{if(performance.now()-at>700)f()})};
+  tap('tCam','pointerdown',()=>toggleBallCam());
+  tap('pauseBtn','pointerup',()=>{initAudio();if(state==='playing'&&!paused)showPause()});
   if(matchMedia('(pointer:coarse)').matches){touchIn.active=true;document.body.classList.add('touch');$('touch').hidden=false}
   addEventListener('pointerdown',e=>{if(e.pointerType==='touch')usedInput('touch')},true);
   addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchIn.active){touchIn.active=true;document.body.classList.add('touch');$('touch').hidden=false}},true);
@@ -4055,10 +4096,23 @@ const camPos=new V3(0,30,-70),camLook=new V3(),camV=new V3();
 // the system asks for reduced motion.
 const REDUCED_MOTION=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),_cdl=new V3();
 let camDip=0,camDipV=0;
-let shakeT=0,shakeA=0,orbitA=0,camElev=0,camSnap=false;const camUp=new V3(0,1,0),camFwd=new V3(0,0,1),_cu0=new V3();
+let shakeT=0,shakeA=0,orbitA=0,camElev=0,camFar=0,camSnap=false;const camUp=new V3(0,1,0),camFwd=new V3(0,0,1),_cu0=new V3();
 const CAM_DIST=270*UU,CAM_HGT=100*UU;
 function baseFov(){const a=camera.aspect||1.6;return Math.min(100,2*Math.atan(Math.tan(55*Math.PI/180)/a)*180/Math.PI)}
 function shake(a){shakeA=Math.max(shakeA,a*shakeAmt);shakeT=.5}
+// Ball cam under a high ball looked up so far that your own car dropped off the bottom of the screen (a phone held sideways
+// most of all). keepCar turns the look up or down so the car is in at the bottom and the ball in at the top, clear of the
+// score; when they are too far apart for that, both give a little.
+const _kc=new V3(),_kb=new V3(),_kl=new V3(),_kq=new QT(),_kx=new V3();
+function keepCar(look,p,b){
+  _kc.copy(p).sub(camPos);_kl.copy(look).sub(camPos);_kb.copy(b).sub(camPos);
+  const far=_kl.length();if(far<.1||_kc.lengthSq()<.1||_kb.lengthSq()<.1)return;
+  _kc.normalize();_kl.normalize();_kb.normalize();
+  const half=camera.fov*Math.PI/360,a=Math.acos(clamp(_kc.dot(_kl),-1,1)),sep=Math.acos(clamp(_kc.dot(_kb),-1,1)),car=half*.8,top=sep-half*.66,to=top>car?(top+car)/2:clamp(a,top,car);
+  if(Math.abs(a-to)<1e-3||sep<1e-3)return;
+  _kx.crossVectors(_kb,_kc);if(_kx.lengthSq()<1e-8)return;
+  _kq.setFromAxisAngle(_kx.normalize(),a-to);look.copy(camPos).addScaledVector(_kl.applyQuaternion(_kq),far);
+}
 function updateCamera(dt){
   const bvis=_t1.copy(ball.pos).add(ballVisOff);
   const kp=1-Math.exp(-dt*9),kl=1-Math.exp(-dt*12);
@@ -4067,8 +4121,13 @@ function updateCamera(dt){
     const des=_t2.set(Math.sin(orbitA)*110,46,Math.cos(orbitA)*135);
     camPos.lerp(des,1-Math.exp(-dt*1.5));camLook.lerp(_t3.set(bvis.x*.5,3,bvis.z*.5),1-Math.exp(-dt*2));
   }else if(!me||me.demo>0||!me.placed||mode==='online'&&me.active===false){
-    const s=me?TEAM[me.team].dir:1;
-    camPos.lerp(_t2.set(bvis.x*.4,30,-s*(AL+GD-2)),kp*.4);camLook.lerp(bvis,kl);
+    // demolished: it stays by where it happened, a little higher, and watches the ball. Waiting for a place: from above our
+    // own goal. Always inside the arena, and never right over the ball, where the view would spin round.
+    const s=me?TEAM[me.team].dir:1,out=me&&me.demo>0&&me.placed;
+    if(out)_t2.set(camPos.x,clamp(camPos.y,9,AH-8),Math.abs(camPos.z)>AL-6&&Math.abs(camPos.x)<GW?Math.sign(camPos.z)*(AL-6):camPos.z);
+    else _t2.set(bvis.x*.4,26,-s*(AL-8));
+    const ox=_t2.x-bvis.x,oz=_t2.z-bvis.z,od=Math.hypot(ox,oz);if(od<16){const k=od>.1?16/od:0;_t2.x=bvis.x+(k?ox*k:0);_t2.z=bvis.z+(k?oz*k:-16*s)}
+    camPos.lerp(_t2,kp*.4);camV.set(0,0,0);collideArena(camPos,camV,.8,0,0);camLook.lerp(bvis,kl);
   }else{
     // Rocket League's default camera: 270 uu behind, 100 uu up, 110° horizontal field of view.
     const p=me.pos,DIST=CAM_DIST,HGT=CAM_HGT;
@@ -4080,13 +4139,14 @@ function updateCamera(dt){
     // Which way the camera faces, as a direction along the plane it rides (camUp), turned toward smoothly. It used
     // to be a compass heading from the car's level forward direction, which vanishes when the car points up or down
     // a wall: the heading then jumped to a fallback and the view swung sideways at the top of every wall drive.
-    let elev=0;const want=_v2;
+    let elev=0,farther=0;const want=_v2;
     if(ballCam&&!ballHidden){
       want.subVectors(bvis,p);const above=want.dot(camUp);want.addScaledVector(camUp,-above);
       const l=want.length();
       if(l<.5)want.copy(_f).addScaledVector(camUp,-_f.dot(camUp));
       // swing down behind the car when the ball is above it, like the real ball cam
-      elev=clamp(Math.atan2(above-1,Math.max(l,1))*.55,-.15,.75);
+      const high=Math.atan2(above-1,Math.max(l,1)),half=camera.fov*Math.PI/360;elev=clamp(high*.55,-.15,.75);
+      farther=clamp((high-half*1.1)/.6,0,1);   // nearly overhead: further back too, so the car and the ball both fit
     }else{
       if(!me.onGround&&Math.hypot(me.vel.x,me.vel.z)>6)want.set(me.vel.x,0,me.vel.z);else want.copy(_f);
       const raw=want.length();
@@ -4111,14 +4171,15 @@ function updateCamera(dt){
       }
     }
     camElev+=(elev-camElev)*(camSnap?1:1-Math.exp(-dt*8));
-    const back=DIST*Math.cos(camElev),up=HGT-DIST*Math.sin(camElev)*.9;
+    camFar+=(farther-camFar)*(camSnap?1:1-Math.exp(-dt*3.5));
+    const back=DIST*Math.cos(camElev)*(1+camFar*1.3),up=HGT-DIST*Math.sin(camElev)*.9;
     const hb=_v1.copy(camFwd);
     const des=_t2.copy(p).addScaledVector(hb,-back).addScaledVector(camUp,Math.max(up,.5));
     if(camSnap)camPos.copy(des);else camPos.lerp(des,1-Math.exp(-dt*16));
     camV.set(0,0,0);collideArena(camPos,camV,.5,0,0);
     if(camPos.y<.55)camPos.y=.55;
     let look;
-    if(ballCam&&!ballHidden){look=_t3.copy(p).addScaledVector(camUp,1.1);const d=look.distanceTo(bvis);look.lerp(bvis,clamp(9/Math.max(d,9),0,1)*.5)}
+    if(ballCam&&!ballHidden){look=_t3.copy(p).addScaledVector(camUp,1.1);const d=look.distanceTo(bvis);look.lerp(bvis,clamp(9/Math.max(d,9),0,1)*.5);keepCar(look,p,bvis)}
     else look=_t3.copy(p).addScaledVector(hb,6).addScaledVector(camUp,1.25);
     if(camSnap){camLook.copy(look);camSnap=false}else camLook.lerp(look,1-Math.exp(-dt*20));
   }
@@ -4133,6 +4194,7 @@ function updateCamera(dt){
     if(Math.abs(camDip)<1e-4&&Math.abs(camDipV)<1e-3)camDip=camDipV=0;
     camera.position.addScaledVector(camUp,camDip);
   }
+  if(me&&state==='playing'&&mode!=='attract'){camV.set(0,0,0);collideArena(camera.position,camV,.35,0,0)}   // shake and dip stay inside too
   camera.lookAt(camDip?_cdl.copy(camLook).addScaledVector(camUp,camDip*.6):camLook);
   const sup=me&&state==='playing'&&me.vel.length()>SUPER?6:0;
   const base=baseFov();
@@ -4820,7 +4882,7 @@ $('training').onclick=()=>{if(SOLO)SOLO.openTraining()};$('season').onclick=()=>
 $('newNo').onclick=()=>{SOLO.noOffer();paintOffer();sfx('click')};
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate()});
 $('name').addEventListener('change',saveProfile);
-$('resume').onclick=resumeGame;$('switchTeam').onclick=switchTeam;$('pauseBtn').onclick=()=>{initAudio();showPause()};
+$('resume').onclick=resumeGame;$('switchTeam').onclick=switchTeam;
 $('leave').onclick=()=>{$('pause').hidden=true;const w=toMenu();if(w)SOLO.reopen(w)};
 $('toMenu').onclick=toMenu;
 $('again').onclick=()=>{
@@ -4992,15 +5054,15 @@ function simulate(dt,freeze){
   const now=nowMs();
   if(!freeze){
     if(R)updateMatch(now);
-    const ph=R?phaseOf(now):'play';
+    const ph=R?phaseOf(now):'play';let mine=null;
     if(me&&!me.isBot){if(testInput)testInput(me.inp,now,me);   // (tests hand your car to a bot)
-      else if(state==='playing'&&!paused)readInput(me.inp);else Object.assign(me.inp,newInput())}
+      else if(state==='playing'&&!paused){readInput(me.inp);mine=me.inp}else{Object.assign(me.inp,newInput());jumpQ.length=0}}
     if(online)for(const c of localCars())if(c.isBot)botThinkOnline(c,dt,now,ph);
     if(SOLO&&mode==='free'&&state==='playing')SOLO.tick(dt);
     // other players' cars move first, so the ball is checked against where they are drawn this frame
     if(online)updateRemotes(dt);
     acc+=dt;let n=0;
-    while(acc>=H_STEP&&n<13){acc-=H_STEP;n++;if(!online)botsTick(now-acc*1000,ph);tweenMark(true);physStep(H_STEP,nowMs(),ph);tweenMark(false)}
+    while(acc>=H_STEP&&n<13){acc-=H_STEP;n++;if(mine)jumpTick(mine,now-acc*1000,acc<H_STEP||n===13);if(!online)botsTick(now-acc*1000,ph);tweenMark(true);physStep(H_STEP,nowMs(),ph);tweenMark(false)}
     if(n>=13)acc=0;
     for(const c of localCars()){
       if(c.demo>0){c.demo-=dt;if(c.demo<=0){c.demo=0;if(ph!=='countdown')respawnCar(c);else{const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z))}}}
