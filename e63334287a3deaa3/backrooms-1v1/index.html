@@ -2235,7 +2235,7 @@ function updateBot(dt){
 //                  "uid;uid", rw round winner, mw match winner, fm 1 if won by forfeit, rz the host's team shuffle "n|uid:t;…"}
 //   events/<push>  shots (with the enemies they hit), builds and deaths; each is deleted after 5 s.
 function cleanName(n){return String(n||'').replace(/[<>]/g,'').trim().slice(0,16)||'Wanderer'}
-function parseRo(s){const m=new Map();if(typeof s==='string'&&s)for(const p of s.split(';')){const i=p.lastIndexOf(':');if(i<1)continue;const t=p.slice(i+1);if(t==='r'||t==='b')m.set(p.slice(0,i),t)}return m}
+function parseRo(s){const m=new Map();if(typeof s==='string'&&s)for(const p of s.split(';').slice(0,40)){const i=p.lastIndexOf(':');if(i<1)continue;const t=p.slice(i+1);if(t==='r'||t==='b')m.set(p.slice(0,i),t)}return m}
 const fmtRo=m=>[...m].map(([u,t])=>u+':'+t).join(';');
 function parseDd(s){return new Set(typeof s==='string'&&s?s.split(';').filter(Boolean):[])}
 function nameOf(uid){if(uid===Net.uid)return myName;const o=Net.others.get(uid);return o?cleanName(o.v.n):names.get(uid)||'Someone'}

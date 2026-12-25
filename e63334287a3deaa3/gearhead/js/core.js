@@ -130,7 +130,8 @@
     if (o.gifts) for (k in o.gifts) if (o.gifts[k]) S.gifts[k] = 1;
     if (o.boosts) for (k in o.boosts) { var b = o.boosts[k]; if (b && num(b.mult) > 0 && num(b.until) > 0) S.boosts[String(k).slice(0, 40)] = { mult: Math.min(100, b.mult), until: b.until }; }
     if (Array.isArray(o.redeemed)) S.redeemed = o.redeemed.filter(function (x) { return typeof x === 'string'; }).slice(-200);
-    if (o.set && typeof o.set === 'object') S.set = o.set;
+    if (o.set && typeof o.set === 'object') S.set = JSON.parse(JSON.stringify(o.set));
+    ['sfx', 'music'].forEach(function (k) { if (S.set && S.set[k] != null) S.set[k] = Math.max(0, Math.min(1, +S.set[k] || 0)); });
     if (o.handW != null) S.handW = Math.min(D.HAND.wholeMax, num(o.handW));
     S.jobs = Daily.clean(o.jobs); S.barn = Barn.clean(o.barn);
     return S;
