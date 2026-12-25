@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The games page uses less data on phones": "La página de juegos gasta menos datos en el móvil",
+    "Opening it now loads less than half as much in pictures. The rest load as you get near the games, so switching tabs is still instant.": "Al abrirla ahora se carga menos de la mitad en imágenes. El resto carga cuando te acercas a los juegos, así que cambiar de pestaña sigue siendo inmediato.",
+    "Flood Crew is clearer on phones": "Flood Crew se entiende mejor en móviles",
+    "Flood Crew": "Flood Crew",
+    "Instructions no longer cover what the buttons do": "Las instrucciones ya no tapan lo que hace cada botón",
+    "Use now works at the depot, and tells you where to go": "Usar ya funciona en el depósito y te dice adónde ir",
+    "Go, Done and Leave the job stay on screen with your phone sideways": "Ir, Listo y Dejar el trabajo se ven siempre con el móvil en horizontal",
     "Puffer Party: see the category while you type": "Puffer Party: ve la categoría mientras escribes",
     "Puffer Party": "Puffer Party",
     "Hold your phone sideways and the category, your air and the answer box all stay above the keyboard.": "Con el móvil en horizontal, la categoría, el aire y tu respuesta quedan siempre encima del teclado.",

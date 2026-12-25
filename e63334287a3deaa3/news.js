@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.43', title: 'The games page uses less data on phones', kind: 'fix',
+     items: [
+      'Opening it now loads less than half as much in pictures. The rest load as you get near the games, so switching tabs is still instant.']},
+    {date: '2026-12-24', version: '2.188.42', title: 'Flood Crew is clearer on phones', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Instructions no longer cover what the buttons do',
+      'Use now works at the depot, and tells you where to go',
+      'Go, Done and Leave the job stay on screen with your phone sideways']},
     {date: '2026-12-24', version: '2.188.41', title: 'Puffer Party: see the category while you type', kind: 'fix',
      tags: ['Puffer Party'], items: [
       'Hold your phone sideways and the category, your air and the answer box all stay above the keyboard.',
