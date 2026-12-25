@@ -202,6 +202,8 @@ label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
 }
 /* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
 @supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
+/* On paper the coloured cards keep their colours, so the pale words on them can still be read. */
+@media print{*{-webkit-print-color-adjust:exact; print-color-adjust:exact} html,body{background:#FFFFFF !important}}
 </style></head><body ontouchstart="">
 <div id="home">
 <nav class="site" aria-label="Site"><b><a href="../">ASCoding</a></b><a href="../productivity/">Productivity</a><a href="../docket/">Docket</a></nav>

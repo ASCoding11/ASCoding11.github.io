@@ -64,3 +64,7 @@ The Marketplace doesn't have `<main>` yet.
 
 **Very narrow phones** (340 px and under, such as a folding phone's outer screen): a long web or email address inside
 `.guide` text wraps, so the page never slides sideways.
+
+**Printing.** The `@media print` block at the end of `pages.css` prints every page that loads it in dark ink on white, in both
+themes, and leaves out the top bar, buttons and pop-up messages. It is print only. Boxed, Hype Cycle Exchange and the
+`play/` pages load this file too, so they print the same way. A page with its own colours needs its own print block.

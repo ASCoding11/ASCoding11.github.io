@@ -64,6 +64,18 @@ export default {
       await at(() => !!SR.G.player.S.wl && SR.G.player.S.wl.t >= 0); t.check((await wall())[0], 'the boots do not catch the wall'); await t.run(1200); t.same((await wall()).slice(0, 2), [false, 0], 'some time after the wall: still on it, the pose');
       await at(() => !!SR.G.player.S.wl && SR.G.player.S.wl.t >= 0, true); await t.eval(() => { SR.Cam.yaw = Math.PI; }); await t.run(450); const v = await t.eval(() => [SR.G.player.mode, SR.G.player.vel.z]); await k.up('w'); await k.up('Shift'); t.check(v[0] === 'fly' && v[1] < -35, 'fly held and the view turned round, and it does not shoot off the wall: ' + v);
     },
+    'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch': async t => {
+      await from(t, 3, 4); await skip(t, free, 15000, 'the scene cannot be skipped'); const k = t.page.keyboard;
+      const hover = async () => { await t.eval(() => { const P = SR.G.player; P.god = true; P.vel.set(0, 0, 0); P.place(600, 30, 380, 0); SR.Cam.snap(0, 0); P.mode = 'air'; P.spd = 0; }); await t.run(1300); };
+      // how long the legs are from hip to ankle, and how steeply the toes point down (1: straight down, and the jets under the soles would blow backwards)
+      const legs = () => t.eval(() => { const B = SR.G.player.actor.bones, at = n => B[n].getWorldPosition(new THREE.Vector3()), l = s => { const f = at('foot_' + s), b = at('ball_' + s); return [at('thigh_' + s).distanceTo(f), (f.y - b.y) / f.distanceTo(b)]; }, a = l('l'), b = l('r'); return [(a[0] + b[0]) / 2, Math.max(a[1], b[1]), SR.G.player.pos.y]; });
+      await hover(); const rest = await legs(); let drawn = 9, y1 = 0; await k.down('Space'); for (let i = 0; i < 12; i++) { await t.run(17); const l = await legs(); drawn = Math.min(drawn, l[0]); if (i === 5) y1 = l[2]; }
+      await t.run(600); const up = await legs(); await k.up('Space');
+      t.check(y1 > rest[2] + .05, 'the climb waits for the pose: ' + (y1 - rest[2]).toFixed(2) + ' m after a tenth of a second'); t.check(drawn < rest[0] - .06, 'no drawing in before the push: ' + [rest[0], drawn].map(v => v.toFixed(2)));
+      t.check(up[0] > drawn + .06, 'it does not stretch out again: ' + [drawn, up[0]].map(v => v.toFixed(2))); t.check(up[1] < .8, 'the toes hang and the jets blow backwards: ' + up[1].toFixed(2));
+      await hover(); let n = 0, low = false; for (let i = 0; i < 10; i++) for (let j = 0; j < 12; j++) { if (!j) await k.down('Space'); if (j === 3) await k.up('Space'); await t.run(17); const l = (await legs())[0]; if (l < rest[0] - .06 && !low) { n++; low = true; } else if (l > rest[0] - .04) low = false; }
+      t.check(n && n <= 5, 'tapped ten times in two seconds, and it draws in ' + n + ' times');
+    },
     'three punches in a row: the last one hits harder and throws': async t => {
       await from(t, 4, 0); await skip(t, free, 15000, 'the scene cannot be skipped');
       await t.eval(() => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; const P = SR.G.player; P.auto = P.push = null; P.frozen = false; P.god = true; P.vel.set(0, 0, 0); P.place(436, null, 720, Math.PI / 2); SR.Cam.snap(Math.PI / 2, 0); }); await t.run(400);
@@ -171,6 +183,8 @@ export default {
     { name: 'half a chapter counts as a time', file: 'js/menu.js', find: 'if (N.whole) d.t =', put: 'd.t =', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'a guard who catches you does nothing', file: 'js/guard.js', find: "SR.emit('caught', m); m.stop();", put: 'm.stop();', test: 'caught by a guard: back to the bench, and nothing built is lost' },
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
+    { name: 'the suit goes up like a lift', file: 'js/bird.js', find: 'CL.t = 0; CL.rest = .5;', put: 'CL.rest = .5;', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
+    { name: 'every tap of up draws the suit in', file: 'js/bird.js', find: 'CL.rest <= 0 && ', put: '', test: 'straight up in the suit: it draws in, pushes, and stands on its jets; tapping does not make it twitch' },
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
     { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit, from the side it came from and on Easy too, and makes it step without skating' },
