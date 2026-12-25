@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside: a much faster start": "Pitchside: empieza mucho antes",
+    "Pitchside": "Pitchside",
+    "The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.": "El menú aparece en bastante menos de un segundo en el ordenador, en vez de un segundo y medio o más, y el estadio se construye detrás.",
+    "Once the stadium is up, Kick off starts at once if you keep the two clubs from the menu, and so does Play again.": "Cuando el estadio está listo, el partido empieza al instante si mantienes los dos clubes del menú, y también al jugar otra vez.",
+    "Each picture takes less work to draw, so matches run smoother on slower computers.": "Dibujar cada imagen cuesta menos trabajo, así que los partidos van más fluidos en ordenadores lentos.",
+    "The game needs less memory, and a paused match rests.": "El juego necesita menos memoria, y un partido en pausa descansa.",
     "Leaf Sweep: scoop up leaves with both hands": "Leaf Sweep: recoge hojas con las dos manos",
     "Leaf Sweep": "Leaf Sweep",
     "Both gloves now sweep the leaves into a heap, lift it and pour it into your sack.": "Ahora los dos guantes juntan las hojas en un montón, lo levantan y lo vuelcan en tu saco.",

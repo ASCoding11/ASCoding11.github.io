@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.231.2', title: 'Pitchside: a much faster start', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.',
+      'Once the stadium is up, Kick off starts at once if you keep the two clubs from the menu, and so does Play again.',
+      'Each picture takes less work to draw, so matches run smoother on slower computers.',
+      'The game needs less memory, and a paused match rests.']},
     {date: '2026-12-25', version: '2.231.1', title: 'Leaf Sweep: scoop up leaves with both hands', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Both gloves now sweep the leaves into a heap, lift it and pour it into your sack.',
