@@ -1513,6 +1513,12 @@ The next one counts after 300 ms without a wheel event, or when the wheel turns 
 which is a second swipe; never sooner than 600 ms after the last change, about as long as the change takes. A glide that began in the
 menu does nothing in the fight. With Shift held (aim, on a Mac's keys) some computers send the wheel sideways, and that counts too.
 
+**Resume right after Esc (25 December 2026; test: `tests/mouse.js`).** After the player's own Esc, Chrome refuses to give the mouse back
+for more than a second (about 1.3 s, measured with a real key in a real window). The game asked once, so Resume pressed sooner than that
+left you in the fight with a loose mouse until you clicked, and that click was not a shot. Now `I.lock` in `js/input.js` asks again every
+150 ms after a refusal, for 2.5 s, while the game still wants the mouse. Warzone's menu has it too. A made-up Esc from a test never starts
+the browser's pause, so the test acts the refusal itself.
+
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
 and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
