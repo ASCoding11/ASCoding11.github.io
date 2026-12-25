@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Blitzline: the menus by controller too",
+  "tags": [
+    "Blitzline"
+  ],
+  "items": [
+    "The buttons over your receivers, the tips and How to play show what is printed on your own Xbox, PlayStation or Nintendo controller",
+    "The menus work with a controller too, and unplugging it pauses",
+    "On phones, a thumb that lands just beside the stick still moves you"
+  ],
+  "es": {
+    "Blitzline: the menus by controller too": "Blitzline: también los menús con el control",
+    "Blitzline": "Blitzline",
+    "The buttons over your receivers, the tips and How to play show what is printed on your own Xbox, PlayStation or Nintendo controller": "Los botones sobre tus receptores, las pistas y Cómo se juega muestran lo que pone en tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve"
+  }
+}
