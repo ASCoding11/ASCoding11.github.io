@@ -1,0 +1,10 @@
+{
+  "kind": "fix",
+  "title": "Chromaflage: the map menu is fully in Spanish",
+  "tags": ["Chromaflage"],
+  "items": ["With the game in Spanish, the first choice in the map menu now reads \"Rotación diaria\" instead of \"Daily rotation\"."],
+  "es": {
+    "Chromaflage: the map menu is fully in Spanish": "Chromaflage: el menú de mapas está todo en español",
+    "With the game in Spanish, the first choice in the map menu now reads \"Rotación diaria\" instead of \"Daily rotation\".": "Con el juego en español, la primera opción del menú de mapas ahora dice \"Rotación diaria\" en vez de \"Daily rotation\"."
+  }
+}
