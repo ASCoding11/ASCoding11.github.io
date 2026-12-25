@@ -13,7 +13,7 @@
   const STEP = 1 / 60;
   let renderer, scene, camera, canvas, acc = 0, last = 0, simMs = 0, frames = 0, lastSim = 0;
   let camYaw = 0, camPitch = -0.12, camDist = 3.1, trauma = 0, shakeT = 0, lookFree = false, pivotY = 1.5, endTimer = 0, stepPh = 0, heroK = 0, heroT = 0, viewYaw = 0, seeC = null, seeK = 0;
-  const keys = {}, edge = {};
+  const keys = {}, edge = {}, $id = id => document.getElementById(id);
   let mouseL = false, mouseR = false;
   // sprinting: W tapped twice (the second press within WW_GAP ms of the first) and kept held; letting go of W stops it
   const WW_GAP = 320;
@@ -78,7 +78,15 @@
     G.applyQuality();
     resize();
     window.addEventListener('resize', resize);
-    document.addEventListener('visibilitychange', G.hush);
+    // whoever comes back to the page (a call, another app) finds a solo match paused, not in the middle of a fight; online it goes on without you
+    const away = () => { UI.dropTouch(); if (M.mode !== 'online' && M.phase !== 'menu' && !UI.screen && !G.paused) G.pause(true); };
+    document.addEventListener('visibilitychange', () => { if (document.hidden) away(); G.hush(); });
+    // a phone may take the graphics from a page in the background, and mostly gives them back: everything here keeps its own copy and is sent up again.
+    // Not back some seconds after somebody looks at the page: only a reload helps, and it says so
+    let gone = 0;
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); away(); let t = 0; clearInterval(gone); gone = setInterval(() => { if (document.hidden || (t += 0.5) < 6) return; clearInterval(gone); $id('glost').hidden = false; }, 500); });
+    canvas.addEventListener('webglcontextrestored', () => { clearInterval(gone); $id('glost').hidden = true; G.applyQuality(); });
+    $id('glostGo').addEventListener('click', () => location.reload());
     input();
     UI.init();
     UI.show('menu');
@@ -178,7 +186,7 @@
   G.pause = function (on) {
     G.paused = on; G.hush();
     if (on) { document.getElementById('pauseNote').hidden = M.mode !== 'online'; UI.show('pause'); }
-    else { UI.show(''); G.relock(); }
+    else { for (const k in edge) edge[k] = false; UI.show(''); G.relock(); }      // (a key pressed on the pause screen is not a move to make afterwards)
   };
   // the match is over for you while the pause screen is up (net.js): nothing to go back to
   G.closePause = function () { G.paused = false; G.hush(); endTimer = 0; G.endInfo = null; };

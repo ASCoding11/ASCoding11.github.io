@@ -9,8 +9,9 @@
      look: (x, y, dt) => {},                              // right stick, -1 to 1 with a soft start, every frame it is held
      buttons: {a: 'jump', rt: 'fire', lt: 'aim'},         // button -> the game's own action
      press: (action, down) => {},                         // that action begins (true) or ends (false)
-     labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish)
+     labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish); also move, look and pause
      words: {rt: 'Sprint'},                               // the list of buttons for a game without `buttons` (see PAD.me)
+     table: '#help td:nth-child(3)',                      // cells written with Xbox names (A, LB, RT, Back, Start, or just View or Menu): they get the names on the player's own
      pause: () => {},                                     // Menu button while playing, and when the controller is unplugged
      resume: () => {},                                    // Menu button while paused (left out: nothing)
      back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent; return false to send it too)
@@ -26,10 +27,13 @@
      PAD.seat        with `players`: the first two controllers, each {x, y, rx, ry, is: {a: true}, hit: {a: true}, name(btn)}: its sticks, what is held
                      and what was pressed since the last frame. The game asks these itself while playing() is true
    Any element with data-pad-list is filled with the buttons and what they do, and only shown while a controller is in use.
-   An element with data-pad-key="lb" shows that button's name, also only then (for a hint in the game itself).
+   An element with data-pad-key="lb" shows that button's name, also only then (for a hint in the game itself). One with
+   data-pad-name="lb" shows a key the rest of the time, and only changes to the button's name ("stick" is the left stick).
 
    Controls.letGo(fn)   fn has to let go of every held key: runs when the page loses the keyboard (another tab or window), and when
                         Cmd is let go, because a Mac never says that a key held together with Cmd came up.
+   Controls.pair(left, right, fn)   two touch buttons side by side under one thumb, which may slide from one to the other: fn(-1), fn(1), fn(0).
+                        Gives back a function that lets go of both.
    The word WASD anywhere on the page is shown with the letters of the player's own keyboard, in browsers that tell them.
 
    Buttons are named by where they are (a: bottom, b: right, x: left, y: top), and shown by what is printed on the player's own
@@ -72,6 +76,20 @@
     addEventListener('keyup', e => { if (e.key === 'Meta' || /^(Meta|OS)/.test(e.code)) go(); }, true);
   }
 
+  // ---------- two touch buttons side by side (left and right) under one thumb: it can slide from one to the other ----------
+  function pair(a, b, fn) {
+    const at = new Map(); let now = 0;
+    const side = x => { const p = a.getBoundingClientRect(), q = b.getBoundingClientRect(); return x < (p.right + q.left) / 2 ? -1 : 1; };
+    const tell = () => { let l = 0, r = 0; at.forEach(s => { if (s < 0) l = 1; else r = 1; }); a.classList.toggle('on', !!l); b.classList.toggle('on', !!r); if (r - l !== now) { now = r - l; fn(now); } };
+    const end = e => { if (at.delete(e.pointerId)) tell(); };
+    for (const el of [a, b]) {
+      el.addEventListener('pointerdown', e => { e.preventDefault(); try { el.setPointerCapture(e.pointerId); } catch (_) {} at.set(e.pointerId, side(e.clientX)); tell(); });
+      el.addEventListener('pointermove', e => { if (!at.has(e.pointerId)) return; const s = side(e.clientX); if (s !== at.get(e.pointerId)) { at.set(e.pointerId, s); tell(); } });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => el.addEventListener(n, end)); el.addEventListener('contextmenu', e => e.preventDefault());
+    }
+    return () => { at.clear(); tell(); };   // lets go of both
+  }
+
   // ---------- "WASD" the way the player's own keyboard prints it (ZQSD on a French one); the keys themselves go by place ----------
   try {
     if (navigator.keyboard && navigator.keyboard.getLayoutMap) navigator.keyboard.getLayoutMap().then(m => {
@@ -86,12 +104,14 @@
   const CAN = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[role=button],[role=tab],[role=radio],[tabindex]:not([tabindex="-1"])';
   const seen = e => { const b = e.getBoundingClientRect(); return b.width > 5 && b.height > 5 && (!e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true })); };
   const scroller = e => { for (let p = e.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight + 4 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p; return null; };
+  const hits = (e, h) => !!h && (e.contains(h) || h.contains(e) && getComputedStyle(h).pointerEvents !== 'none' && !!h.closest('label'));
+  const under = e => { const b = e.getBoundingClientRect(); return !hits(e, document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2)) && !choices().includes(e); };   // something opened on top of it
   function choices() {
     const top = [], off = [];
     for (const e of document.querySelectorAll(CAN)) {
       if (e.disabled || e.closest('[inert],[aria-hidden=true],[data-pad-skip]') || !seen(e) || getComputedStyle(e).pointerEvents === 'none') continue;
       const b = e.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2, h = x >= 0 && y >= 0 && x < innerWidth && y < innerHeight ? document.elementFromPoint(x, y) : null;
-      if (h && (e.contains(h) || h.contains(e) && getComputedStyle(h).pointerEvents !== 'none' && h.closest('label'))) top.push(e); else off.push(e);
+      if (hits(e, h)) top.push(e); else off.push(e);
     }
     const boxes = new Map(top.map(e => [scroller(e), true])), onTop = s => {   // further down in a list that is on top: it can be scrolled to
       const b = s.getBoundingClientRect(), h = document.elementFromPoint((Math.max(0, b.left) + Math.min(innerWidth, b.right)) / 2, (Math.max(0, b.top) + Math.min(innerHeight, b.bottom)) / 2); return !!h && s.contains(h);
@@ -100,13 +120,13 @@
     return top;
   }
   function nearest(from, list, dx, dy) {
-    const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2; let best = null, bd = Infinity;
+    const a = from.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2, off = (v, lo, hi) => Math.max(0, lo - v, v - hi) * 0.3 + Math.abs(v - (lo + hi) / 2) * 0.02; let best = null, bd = Infinity;
     for (const e of list) {
       if (e === from || from.contains(e)) continue;
       const b = e.getBoundingClientRect();
       const gap = dx > 0 ? b.left - a.right : dx < 0 ? a.left - b.right : dy > 0 ? b.top - a.bottom : a.top - b.bottom;
       const on = dx ? (b.left + b.width / 2 - ax) * dx : (b.top + b.height / 2 - ay) * dy; if (on <= 2 || gap < -Math.min(dx ? a.width : a.height, dx ? b.width : b.height) * 0.6) continue;
-      const side = dx ? Math.max(0, b.top - a.bottom, a.top - b.bottom) + Math.abs(b.top + b.height / 2 - ay) * 0.3 : Math.max(0, b.left - a.right, a.left - b.right) + Math.abs(b.left + b.width / 2 - ax) * 0.3;
+      const side = dx ? Math.max(0, b.top - a.bottom, a.top - b.bottom) + off(ay, b.top, b.bottom) : Math.max(0, b.left - a.right, a.left - b.right) + off(ax, b.left, b.right);
       const d = Math.max(0, gap) + side * 2.2; if (d < bd) { bd = d; best = e; }
     }
     return best;
@@ -128,7 +148,7 @@
 
   function pad(cfg) {
     const P = { on: false, type: 'xbox', seat: [], me: null, name: b => NAMES[P.type][b] || ARROWS[b] || b };
-    let idx = -1, was = {}, held = {}, moved = false, mode = null, last = 0, polled = false, looping = false, dir = null, dirT = 0, at = null, tip = null, say = null, sayT = 0, seenAt = {}, now = null, place = null;
+    let idx = -1, was = {}, held = {}, moved = false, mode = null, last = 0, polled = false, looping = false, dir = null, dirT = 0, at = null, looked = 0, tip = null, say = null, sayT = 0, seenAt = {}, now = null, place = null, opened = 0;
     const buttons = cfg.buttons || {}, call = (f, ...a) => { if (f) try { return f(...a); } catch (e) { console.error(e); } };
 
     const real = g => g && g.connected !== false && (g.mapping === 'standard' || g.buttons.length >= 12 && g.axes.length >= 4);
@@ -151,7 +171,12 @@
       if (P.on === on) return; P.on = on; style(); document.body.classList.toggle('pad', on); if (!on) { release(); mark(null); if (tip) tip.hidden = true; }
       list(); call(cfg.change, on);
     }
-    function mark(e, quiet) { if (at && at !== e) at.classList.remove('pad-at', 'pad-in'); at = e; if (e) { e.classList.add('pad-at'); e.classList.toggle('pad-in', getComputedStyle(e).clipPath !== 'none'); try { e.focus({ preventScroll: true }); } catch (x) {} if (!quiet) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+    function cut(e) {   // would a ring round it be cut off? (its own shape, or a box round it that hides what sticks out)
+      if (getComputedStyle(e).clipPath !== 'none') return true; const b = e.getBoundingClientRect();
+      for (let p = e.parentElement, i = 0; p && p !== document.body && i < 3; p = p.parentElement, i++) if (/hidden|clip/.test(getComputedStyle(p).overflow)) { const q = p.getBoundingClientRect(); if (Math.min(b.left - q.left, q.right - b.right, b.top - q.top, q.bottom - b.bottom) < 5) return true; }
+      return false;
+    }
+    function mark(e, quiet) { if (at && at !== e) at.classList.remove('pad-at', 'pad-in'); at = e; if (e) { e.classList.add('pad-at'); e.classList.toggle('pad-in', cut(e)); try { e.focus({ preventScroll: true }); } catch (x) {} if (!quiet) e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
     function start(l) {
       for (const s of (cfg.first || '').split(',')) if (s.trim()) for (const e of document.querySelectorAll(s)) if (l.includes(e)) return e;
       const a = document.activeElement; if (a && l.includes(a)) return a;
@@ -164,9 +189,11 @@
       e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
     }
     function menus(g, hit, dt) {
+      if (document.querySelector('[data-pad-list][hidden]')) list();   // a menu the game has just written
       const s = stick(g.axes[0], g.axes[1]), d = down(g, 12) || s[1] < -0.55 ? 'u' : down(g, 13) || s[1] > 0.55 ? 'd' : down(g, 14) || s[0] < -0.55 ? 'l' : down(g, 15) || s[0] > 0.55 ? 'r' : '';
       let go = false; if (dir === null) { dir = d; dirT = 0.38; } else if (d !== dir) { dir = d; dirT = 0.38; go = !!d; } else if (d && (dirT -= dt) <= 0) { dirT = 0.12; go = true; }
       let lost = null; if (at && (!at.isConnected || !seen(at) || at.disabled)) { if (!at.isConnected) lost = place; at.classList.remove('pad-at', 'pad-in'); at = null; }
+      if (at && !go && (hit.a || performance.now() - looked > 150)) { looked = performance.now(); if (under(at)) { mark(null); hit.a = false; } }
       if (!at || go) {
         const l = choices(); if (at && !l.includes(at)) mark(null);
         if (!at) { const e = lost && l.find(q => { const b = q.getBoundingClientRect(); return Math.abs(b.left + b.width / 2 - lost[0]) + Math.abs(b.top + b.height / 2 - lost[1]) < 24; }) || start(l), s = e && scroller(e); if (e) mark(e, s && !l.some(q => q !== e && s.contains(q))); go = false; }   // (a menu that drew itself again: the same place)
@@ -180,7 +207,8 @@
         tip.classList.remove('pad-over'); const a = at.getBoundingClientRect(), t = tip.getBoundingClientRect(); tip.classList.toggle('pad-over', a.left < t.right + 8 && a.right > t.left - 8 && a.bottom > t.top - 8 && a.top < t.bottom + 8);
       }
       const r = stick(g.axes[2], g.axes[3]); if (r[1]) { const b = at && scroller(at) || document.scrollingElement; if (b) b.scrollTop += r[1] * 900 * dt; }
-      if (hit.a && at) { const e = at; e.click(); }
+      if (hit.a && performance.now() - opened < 250) return;   // the game ended while you were pressing: that press was not for the menu
+      if (hit.a && at) { const e = at; if (e.click) e.click(); else e.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); }   // (a drawing has no click() of its own)
       else if (hit.b) { if (cfg.back) { if (call(cfg.back) === false) esc(); } else { call(cfg.resume); if (!call(cfg.playing)) esc(); } }
       else if (hit.menu) call(cfg.resume);
     }
@@ -197,7 +225,7 @@
       }
       const n = performance.now(), dt = Math.min(0.05, Math.max(0, (n - last) / 1000)); last = n;
       const hit = {}, up = {}; IDS.forEach((k, i) => { const v = down(g, i, was[k]); if (v && !was[k]) hit[k] = true; if (!v && was[k]) up[k] = true; was[k] = v; });
-      const play = !!call(cfg.playing); if (play !== mode) { mode = play; release(); dir = null; if (play) mark(null); if (tip) tip.hidden = true; }
+      const play = !!call(cfg.playing); if (play !== mode) { if (mode) opened = n; mode = play; release(); dir = null; if (play) mark(null); if (tip) tip.hidden = true; }
       if (!play) { if (!tip) tip = note('pad-tip'); if (tip.hidden || tip.dataset.k !== P.type) { tip.dataset.k = P.type; tip.innerHTML = '<span>' + tr('{k} Select', { k: key(P.name('a')) }) + '</span><span>' + tr('{k} Back', { k: key(P.name('b')) }) + '</span>'; tip.hidden = false; } menus(g, hit, dt); return; }
       now = g; const e = stick(g.axes[2], g.axes[3]), m = stick(g.axes[0], g.axes[1]); P.me = { x: m[0], y: m[1], rx: e[0], ry: e[1], is: Object.assign({}, was), hit, up, name: P.name };
       for (const k in buttons) {
@@ -215,12 +243,18 @@
 
     function list() {
       document.querySelectorAll('[data-pad-key]').forEach(e => { e.hidden = !P.on; const n = P.name(e.dataset.padKey); if (e.textContent !== n) e.textContent = n; });
+      document.querySelectorAll('[data-pad-name]').forEach(e => {
+        const d = e.dataset; if (P.on) { const n = d.padName === 'stick' ? tr('Left stick') : P.name(d.padName); if (d.key == null) d.key = e.textContent; if (e.textContent !== n) e.textContent = n; } else if (d.key != null) { e.textContent = d.key; delete d.key; }
+      });
+      if (cfg.table && P.on) document.querySelectorAll(cfg.table).forEach(e => {
+        if (e.textContent !== e.dataset.n) e.dataset.w = e.textContent; const n = e.dataset.n = e.dataset.w.replace(/\b(A|B|X|Y|LB|RB|LT|RT|Back|Start)\b|^(View|Menu)$/g, m => P.name(m === 'Back' ? 'view' : m === 'Start' ? 'menu' : m.toLowerCase())); if (e.textContent !== n) e.textContent = n;
+      });
       const l = document.querySelectorAll('[data-pad-list]'); if (!l.length) return; style();
       const w = cfg.labels || {}, out = [];
-      if (cfg.move || cfg.words) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);
+      if (cfg.move || cfg.words) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look || w.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);
       for (const k in buttons) { const a = buttons[k], i = Object.keys(w).indexOf(a); if (i < 0) continue; const o = out.find(q => q[2] === a); if (o) o[0] += '</b><b>' + P.name(k); else out.push([P.name(k), tr(w[a]), a]); }
       for (const k in cfg.words || {}) out.push([P.name(k), tr(cfg.words[k])]);
-      if (cfg.pause) out.push([P.name('menu'), tr('Pause')]);
+      if (cfg.pause) out.push([P.name('menu'), tr(w.pause || 'Pause')]);
       const h = out.map(([k, t]) => '<span>' + key(k) + t + '</span>').join('');
       l.forEach(e => { e.classList.add('pad-list'); e.hidden = !P.on; if (e.innerHTML !== h) e.innerHTML = h; });
     }
@@ -243,5 +277,5 @@
     return P;
   }
 
-  window.Controls = { pad, letGo, stick, nameOf, kind };
+  window.Controls = { pad, letGo, pair, stick, nameOf, kind };
 })();

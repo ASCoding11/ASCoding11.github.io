@@ -54,6 +54,10 @@
  *           anybody, and says nothing when there is no bot to come
  *   crows   whoever stays in one place is warned, then looked for; not if they move from place to place
  *   early   a crate comes down in the first minute near a person, changing no other danger; a boar left alone goes after two charges
+ *   away    a call or another app with thumbs on the glass: a solo match waits, he stands still afterwards, and it goes on; the graphics
+ *           taken and given back: the same picture again; never given back: a Reload button
+ *   short   a phone upright with hardly any height, with arrows to shoot, in both languages: buttons, belt, bars and arrows lie on nothing
+ *           and on the screen; tapping Pack picks nothing up; the map's words can be read
  *   won     nothing to pick up and no fog to flee once the match is over
  * SHOTS=<folder> keeps pictures of the screen.
  * CHROME=<path> runs it in that browser. `book` needs the full one: Playwright's small headless one (1243) dies when a list over
@@ -88,6 +92,30 @@ const pair = (b, first) => {
   return open;
 };
 const PARTS = {
+  async away(b) {
+    const p = await page(b, 750, 340, true), c = await p.context().newCDPSession(p), touch = (type, L) => c.send('Input.dispatchTouchEvent', { type, touchPoints: L.map((q, i) => ({ x: q[0], y: q[1], id: i })) }); await playing(p);
+    const hide = on => p.evaluate(on => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => on }); document.dispatchEvent(new Event('visibilitychange')); }, on), st = () => p.evaluate(() => { const m = HK.Match.me.pos; return { paused: !!__HK__.G.paused, screen: HK.UI.screen, x: m.x, z: m.z }; });
+    const at = await p.evaluate(() => { const r = document.getElementById('stick').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); await touch('touchStart', [at]); await touch('touchMove', [[at[0], at[1] - 45]]); await wait(p, 900); const go = await st(); await wait(p, 900); const on = await st(); ok(Math.hypot(on.x - go.x, on.z - go.z) > 0.3, 'the thumb walks him', [go, on]);
+    await hide(true); await wait(p, 400); const a = await st(); await wait(p, 1200); const a2 = await st(); ok(a.paused && a.screen, 'the page goes away: the match waits', a); ok(Math.hypot(a2.x - a.x, a2.z - a.z) < 0.01, 'and he with it', [a, a2]);
+    await hide(false); await wait(p, 300); ok((await st()).paused, 'back again: still waiting for you'); await p.evaluate(() => __HK__.G.pause(false)); await wait(p, 900); const r = await st(); await wait(p, 900); const r2 = await st(); ok(!r2.paused && Math.hypot(r2.x - r.x, r2.z - r.z) < 0.05, 'on again: he stands still, whatever became of the thumb', [r, r2]); await touch('touchEnd', []);
+    // the graphics: taken and given back
+    const px = () => p.evaluate(() => new Promise(done => requestAnimationFrame(() => { const v = document.getElementById('gl'), q = document.createElement('canvas'); q.width = 40; q.height = 20; __HK__.draw(); const g = q.getContext('2d'); g.drawImage(v, 0, 0, 40, 20); const d = g.getImageData(0, 0, 40, 20).data; let s = 0, n = 0; for (let i = 0; i < d.length; i += 4) { s += d[i] + d[i + 1] + d[i + 2]; n++; } done(Math.round(s / n / 3)); })));
+    const lit = await px(); await p.evaluate(() => { const g = document.getElementById('gl').getContext('webgl2'); window.__x = g.getExtension('WEBGL_lose_context'); __x.loseContext(); }); await wait(p, 600); ok((await st()).paused, 'the graphics go: it waits');
+    await p.evaluate(() => __x.restoreContext()); await wait(p, 1500); await p.evaluate(() => __HK__.G.pause(false)); await wait(p, 1500); { const now = await px(); ok(lit > 15 && Math.abs(now - lit) < lit * 0.25, 'and come back: the same picture', [lit, now]); } ok(await p.evaluate(() => document.getElementById('glost').hidden), 'with nothing to press');
+    await shot(p, 'away-back'); await p.evaluate(() => { __x.loseContext(); }); await p.waitForFunction(() => !document.getElementById('glost').hidden, null, { timeout: 15000 }).then(() => ok(true), () => ok(false, 'they stay away: a Reload button')); await shot(p, 'away-gone'); await p.context().close();
+  },
+  async short(b) {
+    for (const [w, h] of [[320, 460], [375, 553], [390, 620]]) { const p = await page(b, w, h, true); await playing(p); await p.evaluate(() => { const m = HK.Match.me; m.pack = m.pack || [null, null, null, null, null, null]; m.belt[0] = { type: 'bow', n: 1 }; m.arrowsN = 12; m.sel = 0; document.getElementById('msgs').textContent = ''; });
+      for (const lang of ['en', 'es']) { await p.evaluate(l => BackRoomLang.set(l), lang); await wait(p, 1200); const say = w + 'x' + h + ' ' + lang;
+        const r = await p.evaluate(() => { const L = [...document.querySelectorAll('#touch .tb, #stick, #belt, #ammo, #vitals')].map(e => { const q = e.getBoundingClientRect(); return { id: e.id, l: q.left, t: q.top, r: q.right, b: q.bottom, round: getComputedStyle(e).borderRadius === '50%' }; }).filter(q => q.r - q.l > 1), out = [];
+          for (const a of L) if (a.l < -0.5 || a.t < -0.5 || a.r > innerWidth + 0.5 || a.b > innerHeight + 0.5) out.push(a.id + ' off the screen');
+          for (let i = 0; i < L.length; i++) for (let j = 0; j < i; j++) { const a = L[i], b = L[j]; if (a.id === 'ammo' && b.id === 'belt' || b.id === 'ammo' && a.id === 'belt') continue; const c = q => [(q.l + q.r) / 2, (q.t + q.b) / 2, (q.r - q.l) / 2]; let d;
+            if (a.round && b.round) { const x = c(a), y = c(b); d = x[2] + y[2] - Math.hypot(x[0] - y[0], x[1] - y[1]); } else if (a.round !== b.round) { const o = c(a.round ? a : b), q = a.round ? b : a; d = o[2] - Math.hypot(o[0] - Math.max(q.l, Math.min(o[0], q.r)), o[1] - Math.max(q.t, Math.min(o[1], q.b))); } else d = Math.min(Math.min(a.r, b.r) - Math.max(a.l, b.l), Math.min(a.b, b.b) - Math.max(a.t, b.t)); if (d > 1) out.push(a.id + ' on ' + b.id + ' by ' + d.toFixed(0)); }
+          return { out, arrows: document.getElementById('ammo').textContent }; }); ok(!r.out.length && /12/.test(r.arrows), say + ': everything has its own place', r); await shot(p, 'short-' + w + '-' + lang); }
+      const q = await p.evaluate(() => { const r = document.getElementById('tPack').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; }); await p.touchscreen.tap(q[0], q[1]); await wait(p, 500); ok(await p.evaluate(() => HK.UI.packOpen && !document.querySelector('#pack .pick, #pack .slot.pick, #pack .on')), w + 'x' + h + ': Pack opens, and holds nothing yet'); await shot(p, 'short-pack-' + w); await p.evaluate(() => HK.UI.togglePack(false));
+      const m = await p.evaluate(async () => { const P = CanvasRenderingContext2D.prototype, F = P.fillText, cv = document.getElementById('mapCv'); let least = 99; P.fillText = function () { if (this.canvas === cv) least = Math.min(least, parseFloat(/([\d.]+)px/.exec(this.font)[1])); return F.apply(this, arguments); }; HK.UI.toggleMap(true); await new Promise(r => setTimeout(r, 900)); P.fillText = F; return [least * cv.clientWidth / cv.width, cv.clientWidth, cv.width]; });
+      ok(m[0] > 9.5 && m[0] < 20, w + 'x' + h + ': the map can be read', m); await shot(p, 'short-map-' + w); await p.context().close(); }
+  },
   async food(b) {      // the Eat key: safe food first, and wild food only on a second press
     const p = await page(b, 960, 540, false); await playing(p);
     const r = await p.evaluate(async () => { const K = __HK__, me = HK.Match.me, out = {}, n = t => [...me.belt, ...(me.pack || [])].filter(s => s && s.type === t).reduce((a, s) => a + s.n, 0), go = k => { for (let i = 0; i < k; i++) { me.hp = 100; K.step(1); } }, clear = () => { me.belt.forEach((s, i) => { me.belt[i] = null; }); me.poison = null; };

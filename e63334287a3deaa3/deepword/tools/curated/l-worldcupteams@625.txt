@@ -47,3 +47,6 @@ soviet union
 saudi
 rsa
 usa
+espana
+swiss
+chilli

@@ -38,6 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-of
 .sticker{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
 .chip{background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;letter-spacing:.02em;box-shadow:0 3px 0 var(--ink)}
 .chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.chip.ask{background:#ff4d6d;color:#fff}
 
 /* ---------- menu ---------- */
 #menu{position:absolute;inset:0;display:flex;align-items:flex-start;overflow-y:auto;padding:calc(20px + var(--sat)) 16px calc(20px + var(--sab));pointer-events:none;background:linear-gradient(90deg,rgba(27,23,51,.28),rgba(27,23,51,0) 60%)}
@@ -277,7 +278,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
   body.touch .kf svg{width:14px;height:14px}
   body.touch #obj{left:50%;top:calc(76px + var(--sat));transform:translateX(-50%);align-items:center}
   body.touch #dock{left:50%;right:auto;transform:translateX(-50%)}
-  body.touch #banner{top:40%}
+  body.touch #banner{top:40%;max-width:calc(100vw - 370px)}   /* between the stick and Leave */
   body.touch #results{padding:10px 16px calc(50px + var(--sab))}
   body.touch .res-card{width:min(600px,100%);padding:10px 16px;transform:none}
   body.touch .res-card h2{font-size:26px;margin-bottom:8px}
@@ -2694,7 +2695,8 @@ let evSeq = 0;
 const MAX_ROOM = 12;
 const Net = {
   online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0,
-  now() { return Date.now() + (this.online ? this.offset : 0); },
+  away: 0, left: 0,   // practice: time spent out of the app, which the round's clock leaves out (it stands still from `left`)
+  now() { return this.online ? Date.now() + this.offset : (this.left || Date.now()) - this.away; },
   send(e) {
     if (!this.online) { e.id = 'L' + (++evSeq); e.t = this.now(); handleEvent(e); return; }
     const ref = this.refs.events.push();
@@ -2765,12 +2767,19 @@ const Net = {
       const e = s.val(); if (!e || typeof e.t !== 'number' || e.t < this.joinT - 1500) return;
       e.id = s.key; handleEvent(e);
     });
-    r.round.on('value', s => { S.round = s.val(); });
+    r.round.on('value', s => { S.round = this.cleanRound(s.val()); });
+  },
+  // The round record is shared by the whole room: only a whole round number and real times are used, and it never ends later than a full round from now.
+  cleanRound(v) {
+    if (!v || !Number.isSafeInteger(v.id) || v.id < 1 || !Number.isFinite(v.ends)) return null;
+    const ends = Math.min(v.ends, this.now() + ROUND_MS + 5000), st = Number.isFinite(v.st) ? Math.min(Math.max(v.st, ends - ROUND_MS - 5000), ends) : ends - ROUND_MS;
+    return { id: v.id, ends, st, m: typeof v.m === 'string' && Object.prototype.hasOwnProperty.call(MODES, v.m) ? v.m : 'classic', w: typeof v.w === 'string' ? v.w.slice(0, 16) : undefined };
   },
   bumpRound() {
     const now = this.now(), alone = ![...karts.values()].some(k => !k.local);
     this.refs.round.transaction(cur => {
-      if (cur && now <= cur.ends + INTER_MS) return;       // someone already started it — abort
+      const far = !!cur && cur.ends > now + ROUND_MS + 5000; cur = this.cleanRound(cur);   // far: no round ends that late, so it's no reason to wait
+      if (cur && !far && now <= cur.ends + INTER_MS) return;       // someone already started it — abort
       // a room keeps its mode while people are in it; an empty room takes the mode of whoever starts it
       const m = cur && MODES[cur.m] && !alone ? cur.m : S.selMode;
       return { id: ((cur && cur.id) || 0) + 1, ends: now + ROUND_MS, st: now, m };
@@ -2846,14 +2855,16 @@ function handleEvent(e) {
     case 'box': hideBox(e.i); break;
     case 'hn': if (GARAGE) GARAGE.heard(e); break;      // a horn from the Garage (older pages ignore it)
     case 'hit': {
+      const hn = (v, a, b) => clamp(Number.isFinite(v) ? v : 0, a, b);   // the numbers come from another player's page
       if (e.p) { const p = projectiles.find(q => q.id === e.p); if (p) projectileImpact(p, p.x, p.z, null, true); }
       const k = karts.get(e.v); if (k && k.local) {
-        k.damage(e.d, e.o, e.on, e.w, e.kx || 0, e.kz || 0);
+        k.damage(hn(e.d, 0, 100), e.o, e.on, e.w, hn(e.kx, -60, 60), hn(e.kz, -60, 60));
         if (!k.dead && k.shield <= 0 && k.ghost <= 0) {
-          if (e.fz) { k.frozen = Math.max(k.frozen, e.fz); if (k.isMe) showNote('Frozen!', 'You can move again in 2 seconds'); }
-          if (e.up) k.vy = e.up;
+          if (e.fz) { k.frozen = Math.max(k.frozen, hn(e.fz, 0, FREEZE_S)); if (k.isMe) showNote('Frozen!', 'You can move again in 2 seconds'); }
+          if (e.up) k.vy = hn(e.up, 0, 20);
         }
       }
+      if (e.cr) e.cr = hn(e.cr, 0, CREAM_S);
       if (k && e.cr && !k.dead && k.shield <= 0 && k.ghost <= 0) creamKart(k, e);   // the goo shows on every screen, the slow-down only on the victim's
       break;
     }
@@ -3250,6 +3261,7 @@ $('#bKeys').addEventListener('click', () => KB.open());
 $('#bKeysMenu').addEventListener('click', () => KB.open());
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
+document.addEventListener('visibilitychange', () => { if (document.hidden) Net.left = Net.left || Date.now(); else if (Net.left) { Net.away += Date.now() - Net.left; Net.left = 0; } });
 
 let isTouch = matchMedia('(pointer: coarse)').matches;
 if (isTouch) document.body.classList.add('touch');
@@ -3407,7 +3419,7 @@ function updateHud(dt) {
   hudT -= dt; if (hudT > 0) return; hudT = .2;
   if (S.round) {
     const now = Net.now(), rem = Math.max(0, S.round.ends - now), s = Math.ceil(rem / 1000);
-    $('#tRound').innerHTML = `<span class="rn">Round ${S.round.id} · </span>` + (S.gm === 'classic' ? esc(MAPS[world.map].name) : `${esc(MODES[S.gm].name)}<span class="mp"> · ${esc(MAPS[world.map].name)}</span>`);
+    $('#tRound').innerHTML = `<span class="rn">Round ${+S.round.id || 1} · </span>` + (S.gm === 'classic' ? esc(MAPS[world.map].name) : `${esc(MODES[S.gm].name)}<span class="mp"> · ${esc(MAPS[world.map].name)}</span>`);
     $('#tClock').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     $('#tClock').classList.toggle('low', s <= 30);
     if (S.phase === 'results') { $('#rNext').textContent = Math.max(0, Math.ceil((S.round.ends + INTER_MS - now) / 1000)); renderResults(); }
@@ -3501,6 +3513,7 @@ addEventListener('resize', resize); resize(); Q.ready = true;
 // =====================================================================
 let lastT = performance.now();
 function frame(now) {
+  requestAnimationFrame(frame);   // asked for first, so an error in one frame can't stop the game for good
   const raw = now - lastT; lastT = now;
   tuneQuality(raw);
   // Run the game in steps of at most 1/30 s, catching up after a slow frame (up to 0.15 s),
@@ -3516,7 +3529,6 @@ function frame(now) {
   if (world.sky) world.sky.position.set(camera.position.x, 0, camera.position.z);
   updateBoxBlobs();
   renderer.render(scene, camera);
-  requestAnimationFrame(frame);
 }
 function simulate(dt, t) {
   updateRound();
@@ -3582,7 +3594,12 @@ $('#itemLegend').innerHTML = Object.keys(ITEMS).filter(k => !ITEMS[k].tier).map(
   + Object.keys(ITEMS).filter(k => ITEMS[k].tier).map(k => `<div class="t${ITEMS[k].tier}" title="${esc(ITEMS[k].full)}">${ICON[k]}${ITEMS[k].name}</div>`).join('');
 $('#bBots').addEventListener('click', () => { Snd.init(); setMsg(''); startOffline(); });
 $('#bOnline').addEventListener('click', startOnline);
-$('#bLeave').addEventListener('click', leaveToMenu);
+let leaveAsk = 0;   // a thumb can brush Leave in the middle of a match, so on a touch screen it takes a second tap within 3 seconds
+$('#bLeave').addEventListener('click', () => {
+  const b = $('#bLeave'), calm = () => { clearTimeout(leaveAsk); leaveAsk = 0; b.textContent = 'Leave'; b.classList.remove('ask'); };
+  if (leaveAsk || !document.body.classList.contains('touch') || !$('#results').hidden) { calm(); return leaveToMenu(); }
+  b.textContent = 'Tap again'; b.classList.add('ask'); leaveAsk = setTimeout(calm, 3000);
+});
 $('#bInvite').addEventListener('click', () => {
   const url = location.origin + '/#' + Net.room, btn = $('#bInvite');
   const done = ok => { btn.textContent = ok ? 'Link copied' : url; setTimeout(() => { btn.textContent = 'Copy invite link'; }, 2500); };

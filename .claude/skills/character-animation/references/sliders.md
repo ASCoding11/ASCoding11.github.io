@@ -158,7 +158,9 @@ One joint at a time: `head.amp=70`, `foreArmR.lag=30`. Fields: `amp` how far it 
 
 ## Bodies
 
-Drawn, with any proportion you like: `hero` clean, athletic, a little stylised; `runner` slim and quick, with a ponytail; `cartoon` big head, big hands, skinny limbs; `chibi` two heads tall, tiny limbs; `brute` huge arms and chest, short legs; `kid` six years old, in a hoodie; `bean` one round body, stubby arms and legs; `clay` thumb-printed modelling clay, best at 12 frames a second; `ink` flat colour and an ink line, like a comic; `dummy` separate parts and ball joints, so every angle reads; `robot` hard panels, a screen for a face, an aerial; `blocks` square bricks, for blocky games; `stick` nothing but the motion.
+The standard body is `dummy`: a grey test dummy with yellow joints, drawn in code like the ones below, with a grown man's average measurements and every proportion slider. It is what you get when no body is named, and the one to judge motion on. Its colours are `skin` (the shell), `pants` (the joints) and `accent` (the markers), as `body: dummy skin=#47505f pants=#e0482f`.
+
+Drawn, with any proportion you like: `hero` clean, athletic, a little stylised; `runner` slim and quick, with a ponytail; `cartoon` big head, big hands, skinny limbs; `chibi` two heads tall, tiny limbs; `brute` huge arms and chest, short legs; `kid` six years old, in a hoodie; `bean` one round body, stubby arms and legs; `clay` thumb-printed modelling clay, best at 12 frames a second; `ink` flat colour and an ink line, like a comic; `robot` hard panels, a screen for a face, an aerial; `blocks` square bricks, for blocky games; `stick` nothing but the motion.
 
 Realistic people (0.15-0.3 MB each): `olu` blue coveralls; `dot` orange hoodie; `civf2` vest and jeans; `civm2` blue shirt; `civm1` polo and shorts; `civm3` older.
 

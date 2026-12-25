@@ -12,7 +12,7 @@
     'Look sensitivity': 'Sensibilidad de la vista', 'Edit on release': 'Editar al soltar',
     'Hold Edit, sweep over the tiles, let go to confirm. Off: tap Edit, pick tiles, Edit again to confirm.': 'Mantén Editar, pasa por las casillas y suelta para confirmar. Apagado: toca Editar, elige casillas y Editar de nuevo para confirmar.',
     'Hold Edit, sweep, let go to confirm. Off: Edit again confirms.': 'Mantén Editar, pasa y suelta para confirmar. Apagado: Editar de nuevo confirma.',
-    'Move': 'Moverse', 'Jump': 'Saltar', 'Shoot / place build': 'Disparar / colocar', 'Hold to aim / scope': 'Mantén para apuntar / mira', 'Also aims': 'También apunta',
+    'Move': 'Moverse', 'Jump': 'Saltar', 'Shoot / place build': 'Disparar / colocar', 'Hold to aim / scope': 'Mantén para apuntar / mira', 'STICK': 'PALANCA', 'DRAG': 'ARRASTRA', 'Right side of the screen: look around': 'Lado derecho de la pantalla: mirar alrededor', 'Tap to aim, tap again to stop': 'Toca para apuntar, toca otra vez para dejar de hacerlo', 'Also aims': 'También apunta',
     'Rifle, shotgun, sniper': 'Rifle, escopeta, francotirador', 'Wall, floor, ramp': 'Pared, piso, rampa',
     'Edit a build of yours (aim at it): hold, look across the tiles, let go to confirm; R while editing resets it': 'Editar una construcción tuya (apúntale): mantén, mira las casillas y suelta para confirmar; R mientras editas la restablece',
     'Reload': 'Recargar', 'Menu and invite link': 'Menú e invitación', 'When out: watch the next teammate': 'Si quedas afuera: mira al siguiente compañero',

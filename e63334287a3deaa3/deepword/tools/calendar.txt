@@ -16,7 +16,7 @@
   691 food | Name a candy or chocolate bar with a number or a name in it
   851 pop | Name a Beatles song
   443 science | Name a planet, dwarf planet or moon in our solar system
-  374 geo | Name a country that uses only one vowel (like Chad or Kosovo)
+  374 geo | Name a country that uses only one vowel, like Chad or Kosovo (Y does not count as a vowel)
 
 2026-11-03 Tue
   295 sports | Name a track and field event
@@ -86,7 +86,7 @@
   621 sports | Name a club that has played in France's Ligue 1
   233 pop | Name a video game character
   486 animals | Name a rodent
-  456 science | Name a man-made (synthetic) chemical element
+  456 science | Name something you'd see at a science museum
 
 2026-11-10 Tue
   757 words | Name a word that ends in -ary
@@ -119,7 +119,7 @@
   665 life | Name something you'd find in a castle
 
 2026-11-13 Fri
-  699 science | Name a chemical element named after a person or a place
+  699 science | Name something made of leather
   521 food | Name a kind of salad
   486 animals | Name a rodent
   292 sports | Name a baseball word
@@ -174,7 +174,7 @@
   356 geo | Name a country where people pay in euros
   137 food | Name a kind of cake
   822 words | Name a word with a double P
-  536 pop | Name an animated movie that starts with S
+  536 pop | Name an animated movie that starts with S, not counting "The"
   600 sports | Name a sport played on a court
   484 science | Name a maths symbol or sign
 
@@ -681,7 +681,7 @@
 2027-01-08 Fri | Elvis's birthday
   1254 animals | Name a pose, an exercise, a dance or a sports move named after an animal
   2026* pop | Name a singer or band that was already famous before 1980
-  856 sports | Name a chess opening
+  856 sports | Name something you'd see on a basketball court or at a basketball game
   2914 life | Name something that smells bad
   1119 geo | Name a Chicago neighborhood or suburb
   1665 food | Name something you bake in the oven
@@ -692,7 +692,7 @@
   2414 science | Name a part of a car
   1519 food | Name a food or drink with peach, pear or plum in it
   1437 animals | Name an animal that sleeps standing up, upside down or in some other odd way
-  701 pop | Name a mythical creature with exactly six letters or fewer
+  701 pop | Name a mythical creature with six letters or fewer
   311 life | Name a musical instrument
   1878 words | Name a word that describes how something feels when you touch it (like SOFT)
   1068 geo | Name a state, province or region that is not in the United States
@@ -926,7 +926,7 @@
   2412 science | Name something artificial intelligence (AI) can do
   1077 geo | Name a famous sight or place to visit in India
   2000 pop | Name a song with a color in its title
-  1216 animals | Name a squirrel, a chipmunk or one of their relatives
+  1216 animals | Name a kind of squirrel, chipmunk, marmot or prairie dog
 
 2027-02-02 Tue | Groundhog Day
   2387 science | Name a germ or other living thing too small to see
@@ -1040,7 +1040,7 @@
 
 2027-02-13 Sat
   529 food | Name a sour food or drink
-  2605 sports | Name a stadium in the United States where football is played
+  2605 sports | Name a stadium in the United States where football or soccer is played
   2176 science | Name something cold
   1030 geo | Name a place with gold, silver, iron, diamond or another metal or gem in its name
   1950 pop | Name an author who writes books for kids or teenagers
@@ -1125,7 +1125,7 @@
   1353 animals | Name a loud animal
   2637 sports | Name a sport that lots of high schools have a team for
   1553 food | Name a dish made with beef
-  1959 pop | Name a movie with a king, queen, prince or princess in its title
+  1959 pop | Name a movie with a royal or noble title in its name, like king, princess, knight or lady
   2298 science | Name a bush or a shrub
 
 2027-02-22 Mon
@@ -1196,7 +1196,7 @@
   407 geo | Name an island with two or more words in its name
   2759 life | Name a rule parents make
   69 animals | Name a kind of whale
-  2634 sports | Name a circus or street-performing skill, or a stunt that takes balance
+  2634 sports | Name a circus act or street-performing skill
 
 2027-03-01 Mon
   518 food | Name a biscuit or cookie
@@ -1710,7 +1710,7 @@
 
 2027-04-21 Wed
   588 pop | Name a game you could finish in ten minutes
-  853 science | Name a theorem in maths
+  853 science | Name something made of cloth that isn't clothing (like a flag)
   930 words | Name a grammar word (like "noun")
   894 animals | Name a kind of frog, toad, newt or salamander
   874 geo | Name a wonder of the world (ancient, modern or natural)
@@ -1790,7 +1790,7 @@
 
 2027-04-29 Thu
   53 geo | Name a country with five letters in its name
-  854 science | Name a mathematical constant (like pi)
+  854 science | Name something with a string, a rope or a chain on it (like a kite)
   62 animals | Name a big cat (or any wild cat)
   990 life | Name something you sit on
   1813 words | Name a word that starts with UP (like UPSTAIRS)
@@ -1872,7 +1872,7 @@
   89 animals | Name an animal that starts with C
   1937 pop | Name a book for teenagers
   206 words | Name a word that rhymes with SKY
-  2742 sports | Name a sport that can be played by a team of just two people
+  2742 sports | Name a sport or game played in pairs (teams of two)
   1145 geo | Name a country whose flag has a picture on it (an animal, plant, person, sun, moon, sword…)
   1656 food | Name a juicy food
   2987 life | Name an airline (like Delta)
@@ -1885,7 +1885,7 @@
   903 food | Name an Indian dish or food
   2357 science | Name something with stripes that isn't an animal
   1210 animals | Name a sea creature that has no bones
-  2539 sports | Name a famous volleyball player
+  2539 sports | Name something you'd find in a school gym
   243 pop | Name a Disney animated movie
 
 2027-05-09 Sun | Mother's Day
@@ -1980,7 +1980,7 @@
 
 2027-05-18 Tue
   448 science | Name a symptom that tells you you're ill
-  2602 sports | Name a pro sports team that has moved cities, changed its name or no longer exists
+  2602 sports | Name a pro sports team that used to have another name or city, or is gone now
   1627 food | Name something you would serve at a tea party
   1074 geo | Name a famous sight or place to visit in Italy
   2864 life | Name something you'd find at a fire station
@@ -2143,10 +2143,10 @@
   2411 science | Name an AI chatbot, a voice assistant or another AI tool
   1948 pop | Name a book that is about school, friends or growing up
   737 words | Name a word with AIM hiding inside it (like clAIM)
-  1057 geo | Name a dam
+  1057 geo | Name something you'd see in a desert
   2939 life | Name a shade of white or cream (like ivory)
   1729 food | Name a word or thing you would see on a menu
-  1264 animals | Name a dinosaur that ate meat
+  1264 animals | Name a real dinosaur that ate meat
 
 2027-06-04 Fri | Donut Day
   1379 animals | Name a pink or purple animal
@@ -2289,7 +2289,7 @@
   595 sports | Name a sport done on wheels
 
 2027-06-18 Fri
-  2545 sports | Name a famous fencer, archer, darts or snooker player
+  2545 sports | Name something you'd see at a baseball game
   1247 animals | Name an animal that a school, college or pro team uses as its name or mascot
   1803 words | Name a word that ends in -tch (like CATCH)
   122 food | Name an Italian dish
@@ -2445,7 +2445,7 @@
   2193 science | Name something with a handle
   1520 food | Name a food that leaves crumbs
   245 pop | Name a mythical creature
-  2561 sports | Name a soccer star known by just one name
+  2561 sports | Name a soccer star who goes by a nickname or first name only, like Pelé
   360 geo | Name a country with a coast on the Mediterranean Sea
 
 2027-07-04 Sun | Independence Day
@@ -2514,7 +2514,7 @@
   2811 life | Name something you might hear at night when you're lying in bed
   1976 pop | Name a reality show or talent show
   2559 sports | Name someone who is in a sports Hall of Fame (players, coaches and others all count)
-  353 geo | Name a country crossed by the Equator or one of the Tropics
+  353 geo | Name a country that the Equator, the Tropic of Cancer or the Tropic of Capricorn runs through
   907 food | Name a Greek, Turkish or Middle Eastern food
   1451 animals | Name a famous fox, wolf, raccoon or other wild woods animal, real or made up
 
@@ -2533,7 +2533,7 @@
   575 pop | Name a Pokémon with exactly seven letters
   1102 geo | Name a famous market or shopping street where people sell from stalls
   215 words | Name a word that means BIG
-  456 science | Name a man-made (synthetic) chemical element
+  456 science | Name something you'd see at a science museum
   2490 sports | Name a soccer player who is, or was, a defender
   533 food | Name something you find in a fridge
   680 life | Name a hobby that ends in -ing
@@ -2545,7 +2545,7 @@
   169 words | Name a word that starts with TH
   2121 pop | Name a famous person called Robert, Rob, Bob or Bobby
   887 animals | Name a fish that lives in fresh water or in a home aquarium
-  1501 food | Name a brand of milk, yogurt, cheese or butter
+  1501 food | Name a brand of milk, yogurt, cheese, butter or cream
   484 science | Name a maths symbol or sign
 
 2027-07-14 Wed | Bastille Day
@@ -2644,7 +2644,7 @@
   1232 animals | Name a dog breed from Britain or Ireland
   405 geo | Name a US state with an O in its name
   1628 food | Name something you would put on a cheese, meat and cracker board
-  2546 sports | Name a famous sumo wrestler, Olympic wrestler or judo fighter
+  2546 sports | Name something you would use or wear to play American football
   2949 life | Name an old-time job that hardly anyone does today (like milkman)
   1775 words | Name a word that ends in -ly (like SLOWLY)
 
@@ -2684,7 +2684,7 @@
   778 words | Name a word that starts with SUB
   1567 food | Name a dish or food made with turkey, duck or other birds (not chicken)
   504 animals | Name an animal with exactly five letters
-  631 sports | Name a pro team in the US or Canada whose nickname doesn't end in S
+  631 sports | Name a pro sports team in the US or Canada whose nickname does not end in S, like the Miami Heat
   3017 life | Name an Irish, Scottish or Welsh first name (like Sean)
   1971 pop | Name a show from the Disney Channel or Disney Junior
 
@@ -2723,8 +2723,8 @@
   1255 animals | Name an animal that has been to space, or one you can find in the stars (like a constellation)
   2792 life | Name something you'd find in a sewing or knitting basket
   342 geo | Name a city or town in Switzerland or Austria
-  2540 sports | Name a famous table tennis, badminton or squash player
-  1565 food | Name a food with marshmallows or whipped cream
+  2540 sports | Name something an athlete might eat or drink before, during or after a game
+  1565 food | Name a food or drink with marshmallows or whipped cream in it or on it
   447 science | Name a muscle in the human body
   1823 words | Name a word that rhymes with STORE
 
@@ -2792,7 +2792,7 @@
   678 life | Name a boy's name that ends in N
   2160 pop | Name a movie with The Rock or Jack Black in it
   103 animals | Name an animal with four letters in its name
-  2544 sports | Name a famous horse rider, jockey or rower
+  2544 sports | Name something you'd see at a soccer game
   771 words | Name a word that starts with PRE
   2246 science | Name something with a blade, a fan or a propeller
   1140 geo | Name a time zone (like Eastern Time)
@@ -3031,7 +3031,7 @@
 2027-08-31 Tue
   2063 pop | Name a girl or woman superhero, or a female comic book character
   1507 food | Name a vanilla food, drink or treat
-  699 science | Name a chemical element named after a person or a place
+  699 science | Name something made of leather
   501 animals | Name an animal that starts with N
   324 life | Name something you see or bring at the beach
   34 geo | Name a language
@@ -3159,7 +3159,7 @@
   29 geo | Name a sea (not an ocean)
 
 2027-09-13 Mon | Roald Dahl Day and Programmers' Day
-  944* pop | Name a Roald Dahl book or character
+  944* pop | Name a Roald Dahl book, or a character, food or thing from one
   964* science | Name a word from computer programming (like "loop")
   1412 animals | Name an animal whose name starts and ends with the same letter
   1571 food | Name a food or drink made with oranges, or orange flavored
@@ -3202,7 +3202,7 @@
   1300 animals | Name an animal that lives in Europe
   2954 life | Name a job where you fix or repair things (like mechanic)
   692 food | Name a drink that is usually served hot
-  2353 science | Name something that falls from the sky
+  2353 science | Name something that falls from the sky or from above
   1751 words | Name a word with BEE hiding inside it (like BEEtle)
   57 geo | Name a capital city that starts with B
   600 sports | Name a sport played on a court
@@ -3512,7 +3512,7 @@
   1935 pop | Name a fantasy book or series, with magic, dragons or other worlds
   2213 science | Name a science word that starts with B
   2993 life | Name a brand of school supply, art supply or backpack (like Crayola)
-  2751 sports | Name a sport that was invented in Britain or Ireland
+  2751 sports | Name a sport that began in Britain or Ireland
   1470 food | Name a Jewish or Israeli food
   1262 animals | Name a famous person who works (or worked) with animals, or who loved them
   997 geo | Name a city or town in North Carolina
@@ -3520,7 +3520,7 @@
 
 2027-10-19 Tue
   2456 sports | Name a famous baseball player
-  536 pop | Name an animated movie that starts with S
+  536 pop | Name an animated movie that starts with S, not counting "The"
   510 animals | Name an animal with a double O in its name
   0 geo | Name a country in Africa
   1511 food | Name a food with a color in its name
@@ -3585,7 +3585,7 @@
   2500 sports | Name a soccer player from Portugal
   512 animals | Name an animal with "sea" in its name
   2941 life | Name a job someone can have on a farm or ranch
-  357 geo | Name a country whose money is called the dollar
+  357 geo | Name a country or territory whose money is called the dollar
   1535 food | Name a food that is rolled up
 
 2027-10-26 Tue
@@ -3610,7 +3610,7 @@
 
 2027-10-28 Thu
   1295 animals | Name an animal that lives in Mexico
-  354 geo | Name a country in the Commonwealth of Nations
+  354 geo | Name a country in the Commonwealth (mostly countries that used to be British)
   3004 life | Name a model of sports car or supercar (like the Corvette)
   1965 pop | Name a movie that starts with the letter M (not counting The)
   1618 food | Name something on the menu at a diner
@@ -3702,7 +3702,7 @@
   837 geo | Name a New York City landmark or building
   2346 science | Name a word to do with movement and forces, the kind you learn in science class
   2877 life | Name something you fold
-  565 pop | Name a wizarding-world word with a double letter
+  565 pop | Name something a superhero wears, carries or uses
   921 words | Name an English word that came from Japanese (like "karaoke")
   1402 animals | Name an animal whose name ends in S
   1564 food | Name a dish or food with mushrooms in it
@@ -3765,7 +3765,7 @@
   2488 sports | Name a soccer player who is, or was, a forward or striker
   258 science | Name something you could find in space
   686 food | Name a dessert with two or more words in its name
-  2977 life | Name a last name that is also a color or an animal (like Brown or Fox)
+  2977 life | Name a last name that is also a color or a kind of animal (like Brown, Fox or Finch)
   1123 geo | Name a city on a lake
 
 2027-11-13 Sat
@@ -3862,7 +3862,7 @@
   1593 food | Name something you would put in a smoothie
   11 geo | Name a big city anywhere in the world
   2201 science | Name a physicist
-  537 pop | Name an animated movie that starts with T
+  537 pop | Name an animated movie that starts with T, not counting "The"
   671 life | Name a job that ends in -or or -ist
   2569 sports | Name an athlete from the United Kingdom who is not a soccer player
   194 words | Name a word that rhymes with LIGHT
@@ -3974,7 +3974,7 @@
   797 words | Name a word that starts with FR
   1467 food | Name a food you would eat in New Orleans
   1331 animals | Name an animal that lives in a big group
-  374 geo | Name a country that uses only one vowel (like Chad or Kosovo)
+  374 geo | Name a country that uses only one vowel, like Chad or Kosovo (Y does not count as a vowel)
   2061 pop | Name a Marvel character
   2574 sports | Name an athlete from Norway, Sweden, Denmark, Finland or Iceland who is not a soccer player
 
@@ -4115,7 +4115,7 @@
   982* life | Name something you see at an airport
   1594 food | Name something you would put in soup
   2016 pop | Name an Ed Sheeran song
-  2542 sports | Name a famous rock climber or mountaineer
+  2542 sports | Name something a hiker or mountain climber would carry or wear
   1013 geo | Name a city or town in Wisconsin or Minnesota
 
 2027-12-18 Sat
@@ -4240,7 +4240,7 @@
 
 2027-12-30 Thu
   1427 animals | Name an animal that carries its babies around
-  694 food | Name a breakfast cereal with an animal, a colour or a shape in its name
+  694 food | Name a breakfast cereal with an animal, a colour or a shape in its name (flakes, hoops and stars count)
   983 life | Name something you see at a wedding
   710 words | Name a word with an animal hiding inside it (like eduCATion)
   2614 sports | Name a Formula 1 Grand Prix, or a track, city or country that has held one

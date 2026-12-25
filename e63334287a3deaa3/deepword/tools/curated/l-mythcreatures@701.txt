@@ -1,4 +1,4 @@
-prompt: 701 | Name a mythical creature with exactly six letters or fewer
+prompt: 701 | Name a mythical creature with six letters or fewer
 # List "mythcreatures", filter: a name of three to six letters. This prompt's own lines come before the list's.
 
 [said]

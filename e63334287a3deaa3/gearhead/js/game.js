@@ -186,7 +186,7 @@
   $('pCash').addEventListener('touchend', function (e) { e.preventDefault(); e.stopPropagation(); pCashGo(); });
 
   // ---------- input
-  var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: innerWidth < innerHeight ? 0.5 : 0.42, dist: innerWidth < innerHeight ? 14.5 : 10, idle: 0, up: 0, at: 10 }, ePressed = false, eHeld = false;
+  var keys = {}, mouse = { down: false, x: 0, y: 0, moved: 0 }, cam = { yaw: P.yaw + Math.PI, pitch: innerWidth < innerHeight ? 0.5 : 0.42, dist: innerWidth < innerHeight ? 14.5 : 10, idle: 0, up: 0, at: 10, lift: 0 }, ePressed = false, eHeld = false;
   var stick = { x: 0, y: 0, id: null }, look = { id: null, x: 0, y: 0 }, tbtn = {};
   var started = false;
   function anyOverlay() { return !$('panel').hidden || !$('dlg').hidden || !$('title').hidden || barnV.isOpen(); }
@@ -327,7 +327,7 @@
     if (!CARX) return;
     if (CARX.uid === 9) CARX.st = carStats(9);   // the best of your cars may be a better one by now
     P.mode = 'drive'; pg.visible = false; document.body.classList.add('drive'); Au.sfx('door'); Au.drive(true);
-    cam.yaw = CARX.s.yaw + Math.PI; cam.pitch = 0.3; cam.dist = Math.max(cam.dist, 8 + CARX.st.len * 0.4);
+    cam.yaw = CARX.s.yaw + Math.PI; cam.pitch = 0.3; cam.walk = cam.dist; cam.dist = Math.max(cam.dist, 8 + CARX.st.len * 0.4);
     S.stats.drove++;
   }
   function exitCar() {
@@ -337,7 +337,7 @@
     P.x = s.x - rx * (CARX.st.wid / 2 + 0.9); P.z = s.z - rz * (CARX.st.wid / 2 + 0.9);
     var c = world.collide(P.x, P.z, L.BODY); P.x = c.x; P.z = c.z; P.y = 0; P.yaw = s.yaw;
     P.mode = 'walk'; pg.visible = true; document.body.classList.remove('drive'); Au.drive(false); Au.engine(false); Au.skid(0); Au.sfx('door');
-    s.vx = s.vz = 0; cam.dist = 9;
+    s.vx = s.vz = 0; cam.dist = document.body.classList.contains('touch') && cam.walk || 9;   // (upright on a phone you start further back, and there is no wheel to get there again)
   }
   function resetCar() {
     if (P.mode !== 'drive') return;
@@ -421,7 +421,10 @@
     }
     var stu = inStudio(); if (stu !== !!document.body.classList.contains('studio')) document.body.classList.toggle('studio', stu);
     pg.visible = !stu && P.mode === 'walk';
-    if (stu) studioCam(); else { if (camera.view) camera.clearViewOffset(); camera.position.copy(camPos); camera.lookAt(camLook); }
+    // a phone upright: the goal box sits over the thumbs, and on all but the tallest it lay right over you, or the car. The picture moves up until what you steer stands clear of it
+    var low = boxTop ? innerHeight / 2 * (1 + (P.mode === 'drive' ? (ty * Math.cos(pt) + CARX.st.len / 2 * Math.sin(pt)) / (d - CARX.st.len / 2) : 1.8 * Math.cos(pt) / d) / Math.tan(camera.fov * Math.PI / 360)) + 10 - boxTop : 0;
+    cam.lift += (Math.max(0, Math.min(innerHeight * 0.24, low)) - cam.lift) * Math.min(1, dt * 5);
+    if (stu) studioCam(); else { if (cam.lift > 0.5) camera.setViewOffset(innerWidth, innerHeight, 0, cam.lift, innerWidth, innerHeight); else if (camera.view) camera.clearViewOffset(); camera.position.copy(camPos); camera.lookAt(camLook); }
     sun.position.set(tx + 60, 90, tz + 40); sun.target.position.set(tx, 0, tz);
     GH.dome.position.set(camPos.x, 0, camPos.z);
   }
@@ -793,9 +796,11 @@
     placeBox();
   }
   // where the box is, for what sits under it (toasts, the race clock) or over it (the prompt on an upright phone), and for money pops
-  var boxY = '';
+  // boxTop: its top edge when it lies in the lower half (a phone upright), or 0
+  var boxY = '', boxTop = 0;
   function placeBox() {
     var r = $('obj').getBoundingClientRect(), st = document.documentElement.style, k = Math.round(r.bottom) + '|' + Math.round(innerHeight - r.top);
+    boxTop = r.width && innerHeight > innerWidth && r.top > innerHeight * 0.25 ? r.top : 0;
     if (r.width && k !== boxY) { boxY = k; st.setProperty('--boxb', Math.round(r.bottom) + 'px'); st.setProperty('--boxt', Math.round(innerHeight - r.top) + 'px'); }
     offLimits = [$('obj'), document.querySelector('.tl-bar')].filter(function (e) { return e && e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); }).sort(function (p, q) { return p.top - q.top; });
   }
@@ -1331,8 +1336,9 @@
     return h;
   }
   function wireSettings() {
-    $('sSfx').oninput = function () { SET.sfx = +this.value; applyVol(); };
-    $('sMus').oninput = function () { SET.music = +this.value; applyVol(); };
+    var heard = function () { SET.mute = false; };   // (muted with M on a computer, a phone has no M: moving a slider is asking to hear it)
+    $('sSfx').oninput = function () { heard(); SET.sfx = +this.value; applyVol(); };
+    $('sMus').oninput = function () { heard(); SET.music = +this.value; applyVol(); };
     [].forEach.call($('pBody').querySelectorAll('[data-old]'), function (b) { b.onclick = function () { if (saver.back(b.getAttribute('data-old'))) location.reload(); else toast(T.say('Your old game could not be loaded')); }; });
     if (window.BackRoomLang && BackRoomLang.apply) BackRoomLang.apply($('pBody'));
   }
@@ -1457,6 +1463,7 @@
   // ---------- autosave
   var saveT = 0;
   addEventListener('pagehide', save);
+  T.watchGL(canvas, save, true);
   document.addEventListener('visibilitychange', function () { if (T.stale) return; if (document.hidden) save(); else { var r = core.welcomeBack(); if (r && r.total > 0) toast(r.spent > r.total * 0.01 ? tr('While you were away: +{m}, after {s} your staff spent', { m: money(Math.max(0, r.total - r.spent)), s: money(r.spent) }) : tr('While you were away: +{m}', { m: money(r.total) }), 'green'); save(); } });
 
   // ---------- dev tools (localhost or automation only, with ?dev=1)
@@ -1487,7 +1494,7 @@
       car: function () { return CARX && CARX.s; },
       startRace: function (id) { startRace(id); },   // (dev.race is the race object itself, below)
       press: function (k, on) { keys[k] = on; },
-      P: P, world: world, life: life, race: race
+      P: P, world: world, life: life, race: race, camera: camera
     };
   }
   window.Gearhead.P = P; window.Gearhead.barnV = barnV;
@@ -1593,7 +1600,8 @@
     // movement in small steps, so a slow frame never lets anything pass through a wall
     var n = Math.max(1, Math.ceil(dt / (1 / 60))), h = dt / n;
     if (P.mode === 'walk') { for (var i = 0; i < n; i++) walk(paused ? 0 : h); if (!paused) doActions(dt); }
-    else { for (i = 0; i < n; i++) { drive(h); raceTick(h); } if (!paused) doActions(dt); }
+    else { if (!(paused && race.run)) for (i = 0; i < n; i++) { drive(h); raceTick(h); }   // (a race waits while the menu is open)
+      if (!paused) doActions(dt); }
     if (CARX && P.mode !== 'drive' && CARX.key !== JSON.stringify((core.findCar(CARX.uid) || {}).c)) { CARX.key = JSON.stringify((core.findCar(CARX.uid) || {}).c); refreshCar(); }
     life.block = CARX && (P.mode !== 'drive' || Math.abs(CARX.s.speed) < 2) ? { x: CARX.s.x, z: CARX.s.z } : null;
     life.update(dt, t, first); first = false;

@@ -1,0 +1,72 @@
+// Bed Battles (bunkfall)
+const start = async t => { await t.press('#bSolo'); await t.needs(() => __bunk.G.mode === 'play' && __bunk.matchSec() > 0.5, 8000, 'the match did not start'); };
+// everybody else stands still, far from you
+const still = t => t.eval(() => { for (const e of __bunk.ents.values()) if (e.kind === 'bot') e.kind = 'dummy'; });
+const me = t => t.eval(() => { const m = __bunk.me; return { alive: m.alive, out: m.out, hp: m.hp, cu: m.cur.cu, felt: m.inv.felt }; });
+// a browser lets go of the mouse when Esc is pressed, and that is what pauses it
+const esc = async t => { await t.eval(() => document.exitPointerLock()); await t.run(50); };
+const over = t => t.needs(() => !document.querySelector('#sOver').hidden, 4000, 'no results after the last team went out');
+const stats = t => t.eval(() => { const s = JSON.stringify(localStorage['lbs:v2'] || ''); return ['wins', 'beds', 'finals'].map(k => +(new RegExp(k + '\\\\?":(\\d+)').exec(s) || [])[1] || 0); });
+// in front of something, looking at it
+const lookAt = (t, x, y, z, from) => t.eval(([x, y, z, from]) => { const m = __bunk.me; __bunk.tp(...from); const dx = x - from[0], dz = z - from[2], dy = y - (from[1] + 1.55); __bunk.look(Math.atan2(-dx, -dz), Math.atan2(dy, Math.hypot(dx, dz))); m.shield = 0; }, [x, y, z, from]);
+
+export default {
+  ready: () => window.__bunk,
+  start,
+  playing: () => __bunk.G.mode === 'play' && !__bunk.G.paused && __bunk.me.alive,
+  now: () => { const p = __bunk.me.pos; return [p.x.toFixed(2), p.y.toFixed(2), p.z.toFixed(2), ...[...__bunk.ents.values()].map(e => e.pos.x.toFixed(1))]; },
+  play: async t => {
+    if (t.touch) { const [x, y] = await t.mid('#stick'); await t.drag(x, y, x, y - 40, 900); await t.press('#tJump'); await t.press('#tHit'); await t.drag(200, 250, 260, 240, 200); } else { await t.key('w', 700); await t.key(' '); await t.page.mouse.move(700, 380); await t.page.mouse.down(); await t.run(200); await t.page.mouse.up(); await t.key('a', 300); }
+    await t.run(500);
+  },
+  pause: t => (t.touch ? t.press('#bPause') : esc(t)), paused: () => __bunk.G.paused && !document.querySelector('#sPause').hidden, resume: t => t.press('#bResume'),
+  more: async t => { if (t.touch) { const [x, y] = await t.mid('#stick'); await t.drag(x, y, x + 30, y, 500); } else await t.key('d', 500); },
+  restart: async t => { await t.eval(() => { __bunk.G.beds[0] = 0; __bunk.tp(56, -30, 30); }); await over(t); await t.fits('the results'); await t.press('#bAgain'); await t.run(300); },
+  fresh: () => __bunk.matchSec() < 1 && __bunk.G.beds.every(b => b === 1) && __bunk.me.kills === 0,
+  saves: ['bunkfall:name'], saved: () => document.querySelector('#iName').value,
+
+  rules: {
+    'you wake up again only while your bed stands': async t => {
+      await start(t); await still(t); await t.eval(() => __bunk.tp(56, -30, 30)); await t.needs(() => !__bunk.me.alive, 1000, 'falling into the clouds did nothing'); t.same((await me(t)).out, false, 'out for good, with the bed still there');
+      await t.run(3500); t.same((await me(t)).alive, false, 'back already after 3.5 seconds'); await t.run(2200); const m = await me(t); t.same([m.alive, m.hp], [true, 20], 'awake, and health, 5.7 seconds after the fall');
+      await t.eval(() => { __bunk.G.beds[0] = 0; __bunk.tp(56, -30, 30); }); await over(t); t.same(await t.text('#oTitle'), 'Knocked out', 'the results after a fall without a bed');
+    },
+    'break a bed, knock out the last one, and you win': async t => {
+      await start(t); await still(t); const [bx, bz] = await t.eval(() => __BF.TEAMS[1].bed); await lookAt(t, bx + 0.5, 18.3, bz + 0.5, [bx - 1.2, 18.01, bz + 0.5]);
+      await t.page.mouse.move(683, 384); await t.page.mouse.down(); await t.run(1000); t.same(await t.eval(() => __bunk.G.beds[1]), 1, 'the bed after a second of hitting it'); await t.run(900); await t.page.mouse.up(); t.same(await t.eval(() => [__bunk.G.beds.join(), __bunk.me.bedsBroken]), ['1,0,1,1', 1], 'beds standing and beds broken');
+      await t.eval(() => { let one = null; for (const e of __bunk.ents.values()) if (e.team === 1 && !one) one = e; else if (e.kind !== 'me') { e.alive = false; e.out = true; } one.kind = 'bot'; one.ai = null; one.hp = 2; one.shield = 0; window.__one = one; __bunk.G.beds[2] = __bunk.G.beds[3] = 0; });
+      await t.eval(() => { __one.pos.set(56.5, 18.01, 50); __one.vel.set(0, 0, 0); }); await lookAt(t, 56.5, 19, 50, [56.5, 18.01, 52]); await t.page.mouse.down(); await t.run(120); await t.page.mouse.up(); await over(t);
+      t.same(await t.text('#oTitle'), 'Your team wins!', 'the results'); await t.run(500); await t.load(true); t.same(await stats(t), [1, 1, 1], 'wins, beds and final knockouts kept after opening the game again');
+    },
+    'the stall sells for copper, and only if you have it': async t => {
+      await start(t); await still(t); await t.eval(() => { const s = __BF.TEAMS[0].stall; __bunk.tp(s[0] - 2, 18.01, s[1]); __bunk.me.cur.cu = 0; __bunk.give('cu', 5); }); const f = (await me(t)).felt; await t.key('e'); await t.press('#sgrid [data-id=felt]');
+      const a = await me(t); t.same([a.cu, a.felt], [1, f + 16], 'copper and felt after buying 16 felt for 4 copper with 5'); await t.press('#sgrid [data-id=felt]'); const b = await me(t); t.same([b.cu, b.felt], [1, f + 16], 'copper and felt after trying again with 1');
+    },
+    'the morning bell at 9:00 breaks every bed': async t => { await start(t); await still(t); await t.eval(() => __bunk.skip(530)); await t.run(1000); t.same(await t.eval(() => __bunk.G.beds.join()), '1,1,1,1', 'beds just before 9:00'); await t.eval(() => __bunk.skip(9)); await t.run(1500); t.same(await t.eval(() => __bunk.G.beds.join()), '0,0,0,0', 'beds after 9:00'); },
+    'a pause stops the match clock and the bots': async t => {
+      const bots = () => t.eval(() => [...__bunk.ents.values()].map(e => [e.pos.x.toFixed(1), e.pos.z.toFixed(1)].join()).join(' '));
+      await start(t); const b0 = await bots(); await t.run(8000); t.check(await bots() !== b0, 'the bots never moved in the first 8 s'); const s = await t.eval(() => __bunk.matchSec()); await esc(t); await t.needs(() => __bunk.G.paused, 1000, 'it did not pause'); await t.run(300); const b1 = await bots(); await t.run(4000); t.same(await bots(), b1, 'where the bots are after 4 s behind the pause screen'); await t.press('#bResume'); t.check(await t.eval(() => __bunk.matchSec()) < s + 1, 'the match clock went on while the game was paused');
+    },
+  },
+  online: {
+    join: async (t, room) => { await t.page.fill('#iName', t.uid.slice(0, 8)); await t.press('#bOnline'); await t.page.fill('#iRoom', room); await t.press('#bJoin'); await t.needs(() => !document.querySelector('#sLobby').hidden, 15000, 'could not get into the room: ' + await t.text('#onMsg')); },
+    players: () => 1 + [...__bunk.Net.others.keys()].filter(k => __bunk.Net.live(k)).length,
+    then: async (a, b, both) => {
+      await a.press('#bStart'); const on = () => __bunk.G.mode === 'play' && __bunk.me && __bunk.matchSec() > 0.3; a.need(await both(15000, async () => await a.eval(on) && await b.eval(on)), 'the match did not start in both windows');
+      await both(500); const at = (t, id) => t.eval(id => { const e = [...__bunk.ents.values()].find(e => (id ? e.kind === 'remote' : e.kind === 'me')); return [e.pos.x, e.pos.z]; }, id); await a.page.keyboard.down('w'); await both(700); await a.page.keyboard.up('w'); await both(1000);
+      const [p, q] = [await at(a, 0), await at(b, 1)]; a.check(Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.5, `the other window sees you ${Math.hypot(p[0] - q[0], p[1] - q[1]).toFixed(1)} blocks from where you are`);
+      await a.eval(() => { __bunk.setBlock(56, 18, 40, 5); }); await both(800); a.same(await b.eval(() => __bunk.get(56, 18, 40)), 5, 'a block placed in one window, in the other');
+    },
+  },
+  breaks: [
+    { name: 'the pause does not stop the clock', find: 'if (G.paused) stopped = stopped || t; else', put: '', test: 'a pause stops the match clock and the bots' },
+    { name: 'nobody wakes up', find: 'if (fin) e.out = true; else', put: 'e.out = true;', test: 'you wake up again only while your bed stands' },
+    { name: 'a lost bed does not matter', find: 'const fin = !G.beds[e.team];', put: 'const fin = false;', test: 'you wake up again only while your bed stands' },
+    { name: 'beds take forever', find: 'if (mine.p >= need) {', put: 'if (mine.p >= need * 9) {', test: 'break a bed, knock out the last one, and you win' },
+    { name: 'wins are not counted', find: "if (won) { stat('add', 'wins');", put: 'if (won) {', test: 'break a bed, knock out the last one, and you win' },
+    { name: 'the stall gives credit', find: "if (e.cur[p[0]] < p[1]) return 'poor';", put: '', test: 'the stall sells for copper, and only if you have it' },
+    { name: 'the bell breaks nothing', find: "if (G.beds[t]) breakBed(t, 'bell');", put: '', test: 'the morning bell at 9:00 breaks every bed' },
+    { name: 'the pause does not stop the match', find: 'if (!(G.solo && G.paused)) {', put: 'if (true) {', test: 'a pause stops the match clock and the bots' },
+    { name: 'blocks are not sent', find: 'if (!fromNet) Net.writeBlock(x, y, z, t);', put: '', test: 'online' },
+  ],
+};

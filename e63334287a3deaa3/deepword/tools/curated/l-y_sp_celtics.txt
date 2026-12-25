@@ -35,64 +35,135 @@ Dennis Johnson
 Malcolm Brogdon
 Blake Griffin
 --- 30
+Bill Walton
+Sam Jones
+Antoine Walker
+Dave Cowens
+Tom Heinsohn
+KC Jones
 
 [gem]
 Pete Maravich
-Dave Cowens
-Bill Walton
-KC Jones
 Dino Radja
 Tommy Heinsohn
 
 [add]
-Dominique Wilkins
+Dominique Wilkins|dominique|nique|wilkins
 Marvin Barnes
-Gary Payton
-Tony Allen
-Sebastian Telfair
-Shane Larkin
-Abdel Nader
-Greg Monroe
+Gary Payton|the glove|payton
+Tony Allen|the grindfather
+Sebastian Telfair|telfair
+Shane Larkin|larkin
+Abdel Nader|nader
+Greg Monroe|monroe
 Jonathan Gibson
 Xavier Silas
-Enes Kanter|Enes Freedom|Enes Kanter Freedom
+Enes Kanter|Enes Freedom|Enes Kanter Freedom|kanter
 Tristan Thompson
-Jeff Teague
-Evan Fournier
-Moses Brown
-Luke Kornet
-Aaron Nesmith
-Josh Richardson
-Dennis Schroder|Dennis Schröder
-Juancho Hernangomez
-Bruno Fernando
-Sam Hauser
+Jeff Teague|teague
+Evan Fournier|fournier
+Luke Kornet|kornet|the kornet
+Aaron Nesmith|nesmith
+Josh Richardson|richardson
+Dennis Schroder|Dennis Schröder|schroder
+Juancho Hernangomez|hernangomez
+Bruno Fernando|fernando
+Sam Hauser|hauser
 Brodric Thomas
-Nik Stauskas
-Malik Fitts
-Noah Vonleh
-Mike Muscala
+Nik Stauskas|stauskas
+Malik Fitts|fitts
+Noah Vonleh|vonleh
+Mike Muscala|muscala
 Justin Jackson
-Mfiondu Kabengele
-JD Davison|J.D. Davison
-Oshae Brissett
-Svi Mykhailiuk
-Dalano Banton
-Lamar Stevens
-Jaden Springer
-Xavier Tillman
-Neemias Queta
-Jordan Walsh
-Drew Peterson
-Baylor Scheierman
-Torrey Craig
-Anton Watson
-Anfernee Simons
-Georges Niang
-Chris Boucher
-Luka Garza
-Josh Minott
-Matt Ryan
-C.J. Miles|CJ Miles
+Mfiondu Kabengele|kabengele
+JD Davison|J.D. Davison|davison
+Oshae Brissett|brissett
+Svi Mykhailiuk|mykhailiuk
+Dalano Banton|banton
+Lamar Stevens|stevens
+Jaden Springer|springer
+Xavier Tillman|tillman
+Neemias Queta|queta|neemy
+Jordan Walsh|walsh
+Drew Peterson|peterson
+Baylor Scheierman|scheierman
+Torrey Craig|craig
+Anfernee Simons|simons
+Chris Boucher|boucher
+Luka Garza|garza
+Josh Minott|minott
+Matt Ryan|ryan
+C.J. Miles|CJ Miles|miles
 Rob Williams|Robert Williams
-Kevin Kunnert
+Charles Bassey|bassey
+Al Butler|butler
+Jarell Eddie|eddie
+Warren Fenley|fenley
+Ron Harper Jr.|harper
+Michael Hawkins|hawkins
+Kelan Martin|martin
+Juwan Morgan
+Todd Mundt|mundt
+Stan Noszka|noszka
+Gary Phillips
+Bill Roberts
+Max Shulga|shulga
+John Simmons
+Charles Smith
+Larry Sykes|sykes
+John Tonje|tonje
+Moritz Wagner|wagner
+Amari Williams
+Richard Dickey|dickey
+Richard Mehen|mehen
+Richard Murphy
+Devin Carter|carter
+Mike Conley
+Mitchell Robinson
+Dennis Johnson|dj
+Isaiah Thomas|it|it4
+Kemba Walker|kemba
+Jrue Holiday|jrue
+Tacko Fall|tacko
+Brian Scalabrine|scal|white mamba|the white mamba
+Rasheed Wallace|sheed|rasheed
+Pete Maravich|pistol pete
+Larry Bird|larry legend|the hick from french lick
+Paul Pierce|the truth
+Kevin Garnett|the big ticket|big ticket
+Bob Cousy|cooz|houdini of the hardwood
+Robert Parish|the chief|chief
+Nate Archibald|tiny
+Ray Allen|jesus shuttlesworth|ray ray
+Shaquille O'Neal|shaquille
+Jayson Tatum|jt|the anomaly
+Jaylen Brown|jaylen|jb
+Al Horford|big al
+Kristaps Porzingis|kp|zinger|the unicorn
+Derrick White|d white
+Glen Davis|big baby davis
+Antoine Walker|employee number 8|toine
+Cedric Maxwell|cornbread
+Nate Robinson|kryptonate
+Reggie Lewis|reggie
+Paul George|pg|playoff p
+David Lee|lee
+Rick Fox|fox
+Marcus Morris Sr.|morris
+Jim Ard|ard
+Dan Dickau|dickau
+Chris Cenac Jr.|cenac
+Todd Day|day
+Allan Ray|ray
+
+[drop]
+brad stevens
+frank vogel
+darius miles
+max strus
+qyntel woods
+yam madar
+marcus georges hunt
+walter lemon jr
+roshown mcleod
+brandon wallace

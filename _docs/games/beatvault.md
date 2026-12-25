@@ -105,7 +105,11 @@ clears, k: key bits, a: attempts, t: best clear seconds}}}`), `beatvault:set` (`
 hash of the level as it was verified, so any edit unverifies it) and keys under `keybinds:beatvault`. Stats hooks
 (built-in levels only, real clears only): `max('levels', levels cleared)`, `max('keys', vault keys held)` and
 `add('clears', 1)`, shown on its Leaderboards entry. Controls: Space, Up or W (or a click, or a tap anywhere) to
-act, P or Esc to pause, R to restart, Z and X for checkpoints, M for sound, all rebindable under Controls.
+act, P or Esc to pause, R to restart, Z and X for checkpoints, M for sound, all rebindable under Controls. Controllers go
+through [controls.js](../site/controls.md) (`PAD`): A, B, X or a trigger acts, Y restarts, LB and RB place and remove a
+checkpoint, A taps along in Find my delay. The browser gives a controller's press no time stamp, so it counts from
+halfway through the last frame (`padT`). The level editor still needs a mouse or a finger. The test is
+`_tests/controls/beatvault.mjs`.
 
 **Touch** (`body.touch`): tap anywhere, a big pause button top right, and in practice two checkpoint buttons bottom
 left; the stage is sized to show at least 13 units across (16 in landscape), so a phone held upright sees the same

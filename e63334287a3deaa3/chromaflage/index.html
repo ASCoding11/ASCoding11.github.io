@@ -181,6 +181,7 @@ h1 span{display:inline-block}
 .hset{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;margin-top:8px;font-weight:800;font-size:13px}
 .hset .seg button{padding:5px 8px;font-size:12px}
 .hset .seg{justify-self:start}
+@media (pointer:coarse){.seg button{min-height:38px}}   /* a finger needs more than a mouse */
 #lobby.guest .hset .seg,#lobby.guest .hset .sel{pointer-events:none;opacity:.75}
 .sel{border:2.5px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-weight:900;font-size:13px;padding:6px 8px;max-width:100%;min-width:0}
 .hset .sel{justify-self:start;font-size:12px;padding:4px 6px}
@@ -225,6 +226,12 @@ h1 span{display:inline-block}
 .blendline{margin-top:10px;padding:8px 10px;border:2.5px solid var(--ink);border-radius:12px;background:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;gap:8px}
 .blendline b{font-family:var(--f-d);font-size:20px}
 #brushRing{position:absolute;border:2px solid #fff;border-radius:50%;box-shadow:0 0 0 1.5px rgba(31,27,51,.75);pointer-events:none;transform:translate(-50%,-50%)}
+/* a controller in the paint studio: the left stick moves this dot, over your body and over the panel */
+#padDot{position:absolute;z-index:40;left:0;top:0;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:var(--pink);border:2.5px solid #fff;box-shadow:0 0 0 2px var(--ink);pointer-events:none}
+#padDot.paint{width:8px;height:8px;margin:-4px 0 0 -4px;border-width:1.5px;box-shadow:0 0 0 1px var(--ink)}
+#padDot.down{background:var(--sun)}
+body.pad .keys,body.pad #touch{display:none}
+body.pad #studioTip{left:14px;right:328px;transform:none;width:max-content;max-width:calc(100% - 342px);margin:0 auto;white-space:normal;text-align:center}#studioTip span{white-space:nowrap}#studioTip b{color:var(--sun);font-weight:900}
 #studioTip{position:absolute;color:#fff;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(calc(-50% - 160px));font-family:var(--f-b);font-weight:800;font-size:13px;background:rgba(31,27,51,.76);padding:6px 12px;border-radius:10px;white-space:nowrap}
 .studio-close{margin-top:12px}
 
@@ -250,13 +257,14 @@ h1 span{display:inline-block}
 
 /* ---------- touch ---------- */
 #touch{position:absolute;inset:0;pointer-events:none}
-#stick{position:absolute;left:22px;bottom:calc(26px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.16);border:2.5px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
+#stick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.16);border:2.5px solid rgba(255,255,255,.55);pointer-events:auto;touch-action:none}
+#stick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands just beside it still moves you */
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.75);border:2.5px solid var(--ink)}
-#tbtns{position:absolute;right:16px;bottom:calc(22px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,58px);gap:10px;pointer-events:auto}
+#tbtns{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,58px);gap:10px;pointer-events:auto}
 #tbtns button{width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:rgba(255,250,241,.88);font-family:var(--f-b);font-weight:900;font-size:11.5px;box-shadow:0 3px 0 var(--ink);touch-action:none;padding:0}
 #tbtns button.main{background:var(--pink);color:#fff}
 #tTop{position:absolute;right:12px;top:calc(64px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:8px;pointer-events:auto}
-#tTop button{font-family:var(--f-b);font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,250,241,.9);padding:6px 10px;box-shadow:0 2px 0 var(--ink)}
+#tTop button{font-family:var(--f-b);font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,250,241,.9);padding:6px 10px;min-width:44px;min-height:42px;box-shadow:0 2px 0 var(--ink)}
 
 @media (max-width:760px){
   #studio{left:0;right:0;top:auto;bottom:0;width:auto;max-height:52%;border-radius:20px 20px 0 0;border-bottom:0;box-shadow:0 -3px 0 var(--ink)}
@@ -326,6 +334,8 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
   body.touch #blind b{font-size:min(14vw,20vh)}
   body.touch #blind p{font-size:15px}
 }
+@media (pointer:coarse){#setMap,#hex,#pracMap{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:380px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="chromaflage" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="chromaflage" defer></script>
@@ -336,6 +346,7 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
 <div id="app">
   <canvas id="view" aria-label="Chromaflage game view"></canvas>
   <div id="brushRing" hidden></div>
+  <div id="padDot" hidden></div>
 
   <div id="hud" hidden>
     <div id="vig"></div>
@@ -393,7 +404,7 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
         <button class="btn alt sm" id="lobbyInvite" type="button">Copy invite</button>
       </div>
       <p class="msg" id="lobbyMsg"></p>
-      <p class="note" style="margin:6px 0 0">While you wait, walk around and press <b>P</b> to try the paint studio.</p>
+      <p class="note" style="margin:6px 0 0">While you wait, walk around and press <b data-pad-name="y">P</b> to try the paint studio.</p>
     </div>
   </section>
 
@@ -498,6 +509,7 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
         </details>
         <details>
           <summary>Controls</summary>
+          <div data-pad-list hidden></div>
           <dl class="keys">
             <div><dt>WASD</dt><dd>Move</dd></div>
             <div><dt>MOUSE</dt><dd>Look</dd></div>
@@ -542,7 +554,8 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
       <label class="setting"><span>Mouse speed</span><input type="range" id="sens2" min="0.2" max="3" step="0.05"></label>
       <label class="setting"><span>Volume</span><input type="range" id="vol2" min="0" max="1" step="0.05"></label>
       <div class="setting"><span>Language</span><div data-lang-toggle></div></div>
-      <details>
+      <div data-pad-list hidden style="margin-top:12px"></div>
+      <details id="pauseKeys">
         <summary>Controls</summary>
         <dl class="keys">
           <div><dt>WASD</dt><dd>Move</dd></div><div><dt>SPACE</dt><dd>Jump</dd></div>
@@ -573,6 +586,7 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="shapes.js"></script> <!-- the furniture and fittings the maps are drawn with -->
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
@@ -3452,7 +3466,7 @@ const G={
   ink:10,shootCd:0,trig:false,trigT:false,dryToast:0,shotSeq:0,tgSeq:0,taSeq:0,tm:0,nextTaunt:0,tauntCd:0,specId:null,host:false,
   nm:new Map(),seenTg:new Map(),hostT:0,endShown:-1,seenFd:{},savedPaint:null,intentUnlock:false,paintDirty:false,paintSentT:0,stroking:false,
 };
-function now(){return G.mode==='online'?Net.now():Date.now()}
+function now(){return G.mode==='online'?Net.now():G.paused&&pausedAt?pausedAt:Date.now()}   // paused in practice: the clock on screen stands still too
 const DIFFS={1:{k:1.1,motion:.75,speed:2.6,range:18,hear:12,name:'Easy'},2:{k:1.5,motion:1.15,speed:3.1,range:25,hear:18,name:'Normal'},3:{k:2.6,motion:1.7,speed:3.6,range:34,hear:26,name:'Hard'}};
 // the blaster: one shot every FIRE_GAP seconds, hit or miss; a miss costs one ink, a hit costs nothing; ink trickles
 // back at one shot every INK_REGEN seconds all the time (no reload pause), so a seeker can keep shooting at a hider
@@ -3908,7 +3922,7 @@ function onPhase(rs,newId){
     }
     const r=roleOf(myId(),rs);
     if(r==='seeker')banner('YOU\'RE SEEKING','Eyes shut while they hide',2.4);
-    else if(r==='hider')banner('HIDE!',(isTouch?'Tap Paint':'Press P')+' to paint yourself to match the room',3);
+    else if(r==='hider')banner('HIDE!',PAD.on?T('Press {k} to paint yourself to match the room',{k:PAD.name('y')}):(isTouch?'Tap Paint':'Press P')+' to paint yourself to match the room',3);
     else banner('ROUND '+rs.id,'You\'ll join the next round',2.4);
     sfx('go');
   }else if(rs.ph==='seek'){
@@ -3958,7 +3972,7 @@ function controlMe(dt){
   const e=me;if(!e)return;
   const role=G.role,canMove=!G.paused&&!G.studio&&!G.blind&&(role==='free'||role==='hider'||role==='seeker')&&!(G.rs&&G.rs.ph==='end');
   let f=0,r=0;
-  if(canMove){f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);if(touch.active){f-=touch.y;r+=touch.x}}
+  if(canMove){f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);if(touch.active){f-=touch.y;r+=touch.x}f-=padX.y;r+=padX.x}
   const fx_=-Math.sin(camYaw),fz=-Math.cos(camYaw),rx=Math.cos(camYaw),rz=-Math.sin(camYaw);
   if(e.wall){
     // stuck to a wall: forward and back slide up and down, left and right slide along it as the camera sees it
@@ -3971,7 +3985,7 @@ function controlMe(dt){
   const k=1-Math.exp(-dt*12);e.vel.x=lerp(e.vel.x,wx*sp,k);e.vel.z=lerp(e.vel.z,wz*sp,k);
   if(role==='seeker'){e.yaw=camYaw;e.aimPitch=camPitch}
   else{e.aimPitch=null;if(l>.1){const ty=Math.atan2(-wx,-wz),d=angDiff(ty,e.yaw),mx=(e.pose===2?3:10)*dt;e.yaw+=clamp(d,-mx,mx)}}
-  if(canMove&&role!=='seeker'){const q=(keys.KeyE?1:0)-(keys.KeyQ?1:0);if(q)turnBy(e,-q*2.2*dt)}
+  if(canMove&&role!=='seeker'){const q=(keys.KeyE?1:0)-(keys.KeyQ?1:0)+padX.turn;if(q)turnBy(e,-q*2.2*dt)}
   if(Math.hypot(e.vel.x,e.vel.z)>.25)e.moveT=clock;
   const before=e.pos.clone();moveEnt(e,dt);
   e.spd=Math.hypot(e.pos.x-before.x,e.pos.z-before.z)/Math.max(dt,1e-3);
@@ -3987,7 +4001,7 @@ function toggleStick(){
   if(!me||!canPose()||G.paused)return;
   if(me.wall){unstick(me,false);sfx('ui');syncStudio();return}
   const r=stickWall(me);
-  if(r==='none')toast('Get right up against a wall to stick to it');else if(r==='room')toast('No room to stick here');else{sfx('pick');toast((isTouch?'Stuck! Use the stick to slide up, down and along':'Stuck! W S slide up and down, A D along')+(isTouch?', Jump to let go.':' · Space lets go'))}
+  if(r==='none')toast('Get right up against a wall to stick to it');else if(r==='room')toast('No room to stick here');else{sfx('pick');toast(isTouch||PAD.on?'Stuck! Use the stick to slide up, down and along, Jump to let go.':'Stuck! W S slide up and down, A D along · Space lets go')}
   syncStudio();
 }
 function canPose(){return G.role==='free'||G.role==='hider'}
@@ -4041,10 +4055,10 @@ function openStudio(){
   if(!canPaint()||G.studio)return;
   G.studio=true;SC.yaw=me.yaw+Math.PI;SC.pitch=-.12;SC.dist=(2.4+(me.pose===2?.6:0))*SIZES[me.size].s[1]*((isTouch?innerHeight>innerWidth:innerWidth<=760)?2.1:1); // zoomed out when the studio is a bottom sheet
   G.intentUnlock=true;if(document.pointerLockElement)document.exitPointerLock();setTimeout(()=>G.intentUnlock=false,300);
-  me.vel.set(0,0,0);$('studio').hidden=false;$('app').classList.add('studio-open');$('studioTip').hidden=isTouch;syncStudio();drawSV();sfx('ui');
+  me.vel.set(0,0,0);$('studio').hidden=false;$('app').classList.add('studio-open');$('studioTip').hidden=isTouch&&!PAD.on;studioTip();DOT.x=-1;syncStudio();drawSV();sfx('ui');
 }
 function closeStudio(){
-  if(!G.studio)return;G.studio=false;$('studio').hidden=true;$('app').classList.remove('studio-open');$('studioTip').hidden=true;$('brushRing').hidden=true;SC.drag=null;
+  if(!G.studio)return;endStroke();SC.ptrs.clear();G.studio=false;$('studio').hidden=true;$('app').classList.remove('studio-open');$('studioTip').hidden=true;$('brushRing').hidden=true;SC.drag=null;
   if(me){G.savedPaint={kind:me.shape,d:new Uint8ClampedArray(me.av.paint.d)};camYaw=me.yaw;}
   flushPaint(true);
   if(me){try{store.set('paint',{k:me.shape,u:me.av.paint.encode()})}catch(e){}}
@@ -4100,11 +4114,12 @@ function eyedrop(cx,cy){
 }
 function studioPointerDown(ev){
   SC.ptrs.set(ev.pointerId,{x:ev.clientX,y:ev.clientY});
-  if(SC.ptrs.size===2){SC.drag={mode:'pinch'};const a=[...SC.ptrs.values()];SC.pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);return}
+  if(SC.ptrs.size===2){const dab=G.stroking&&performance.now()-SC.t0<250;endStroke();if(dab)me.av.paint.undoOne();   // two fingers to zoom: the first one's dab is taken back
+    SC.drag={mode:'pinch'};const a=[...SC.ptrs.values()];SC.pinch=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);return}
   if(ev.button===2||ev.button===1){SC.drag={mode:'orbit',x:ev.clientX,y:ev.clientY};return}
   if(SC.tool==='pick'){eyedrop(ev.clientX,ev.clientY);SC.tool='brush';syncStudio();return}
   const h=hitMe(ev.clientX,ev.clientY);
-  if(h){me.av.paint.snapshot();SC.lastP=null;SC.drag={mode:'paint'};G.stroking=true;strokeTo(h);addRecent();sfx('paint')}
+  if(h){me.av.paint.snapshot();SC.lastP=null;SC.drag={mode:'paint'};SC.t0=performance.now();G.stroking=true;strokeTo(h);addRecent();sfx('paint')}
   else SC.drag={mode:'orbit',x:ev.clientX,y:ev.clientY};
 }
 function studioPointerMove(ev){
@@ -4115,12 +4130,13 @@ function studioPointerMove(ev){
   const h=SC.tool==='brush'&&(!d||d.mode==='paint')?hitMe(ev.clientX,ev.clientY):null;
   if(d&&d.mode==='paint'&&h){strokeTo(h);if(Math.random()<.15)sfx('paint')}
   const ring=$('brushRing');
-  if(h&&!isTouch){const px=SC.size/100/(h.distance*Math.tan(camera.fov*Math.PI/360))*(canvas.clientHeight/2);ring.style.width=ring.style.height=Math.max(4,px*2)+'px';ring.style.left=ev.clientX+'px';ring.style.top=ev.clientY+'px';ring.style.borderColor=rgbToHex(...PC.rgb);ring.hidden=false}else ring.hidden=true;
+  if(h&&(!isTouch||PAD.on)){const px=SC.size/100/(h.distance*Math.tan(camera.fov*Math.PI/360))*(canvas.clientHeight/2);ring.style.width=ring.style.height=Math.max(4,px*2)+'px';ring.style.left=ev.clientX+'px';ring.style.top=ev.clientY+'px';ring.style.borderColor=rgbToHex(...PC.rgb);ring.hidden=false}else ring.hidden=true;
   canvas.style.cursor=SC.tool==='pick'?'copy':h?'none':'grab';
 }
+// every way a stroke can end comes through here, or the paint would never be sent to the others
+function endStroke(){if(!G.stroking)return;G.stroking=false;if(me){me.av.paint.commit();G.paintDirty=true}}
 function studioPointerUp(ev){
-  SC.ptrs.delete(ev.pointerId);
-  if(SC.drag&&SC.drag.mode==='paint'){me.av.paint.commit();G.paintDirty=true;G.stroking=false}
+  SC.ptrs.delete(ev.pointerId);endStroke();
   SC.drag=null;SC.lastP=null;
 }
 function flushPaint(force){
@@ -4588,19 +4604,19 @@ function updateHud(){
   setHidden('ink',!seekNow);setHidden('xh',!(seekNow&&!G.studio));
   if(seekNow){const pk=Math.round(G.ink/INK_MAX*200);if(hudCache.ink!==pk){hudCache.ink=pk;$('inkFill').style.width=(pk/2)+'%'}
     const dry=G.ink<1;if(hudCache.dry!==dry){hudCache.dry=dry;$('ink').classList.toggle('dry',dry);$('xh').classList.toggle('cool',dry)}
-    setText('inkSub',dry?'Out of ink · refilling':G.ink<INK_MAX?Math.floor(G.ink)+' shots · refilling':(isTouch?'Hold Tag to keep firing':'Hold to keep firing')+' · misses cost ink')}
+    setText('inkSub',dry?'Out of ink · refilling':G.ink<INK_MAX?Math.floor(G.ink)+' shots · refilling':(isTouch&&!PAD.on?'Hold Tag to keep firing':'Hold to keep firing')+' · misses cost ink')}
   // hints
-  let hint='';
+  let hint='';const K=(b,k)=>'<kbd>'+(PAD.on?b==='stick'?T('Left stick'):b==='turn'?PAD.name('left')+' '+PAD.name('right'):PAD.name(b):k)+'</kbd>';
   if(G.studio)hint='';
-  else if(role==='seeker')hint=ph==='seek'?'<span><kbd>Click</kbd> tag (hold to keep firing)</span><span><kbd>Space</kbd> jump</span><span><kbd>Esc</kbd> menu</span>':'';
+  else if(role==='seeker')hint=ph==='seek'?'<span>'+K('rt','Click')+' tag (hold to keep firing)</span><span>'+K('a','Space')+' jump</span><span>'+K('menu','Esc')+' menu</span>':'';
   else if(role==='hider'||role==='free'){const p=me?me.pose:0,fl=me&&me.flat,wl=me&&me.wall;
-    hint='<span><kbd>P</kbd> paint</span>'+(wl?'<span class="on"><kbd>G</kbd> stuck to the wall</span><span><kbd>W A S D</kbd> slide</span><span class="'+(p===2?'on':'')+'"><kbd>Z</kbd> sideways</span><span class="'+(fl&&p===0?'on':'')+'"><kbd>F</kbd> flatten</span><span><kbd>Space</kbd> let go</span>'
-      :'<span class="'+(p===1?'on':'')+'"><kbd>C</kbd> crouch</span><span class="'+(p===2?'on':'')+'"><kbd>Z</kbd> lie</span><span class="'+(fl?'on':'')+'"><kbd>F</kbd> flatten</span><span><kbd>G</kbd> stick to wall</span><span><kbd>Q E</kbd> turn</span>')+(ph==='seek'?'<span><kbd>T</kbd> squeak +1</span>':'')+(G.mode==='practice'&&ph==='hide'?'<span><kbd>Enter</kbd> I\'m ready</span>':'')+(G.mode==='online'&&ph==='lobby'&&rs&&rs.lr?'<span><kbd>Enter</kbd> '+(isReady(Net.uid,rs)?'not ready':'ready')+'</span>':'')}
-  else hint='<span><kbd>← →</kbd> or click: watch someone else</span>';
+    hint='<span>'+K('y','P')+' paint</span>'+(wl?'<span class="on">'+K('rb','G')+' stuck to the wall</span><span>'+K('stick','W A S D')+' slide</span><span class="'+(p===2?'on':'')+'">'+K('x','Z')+' sideways</span><span class="'+(fl&&p===0?'on':'')+'">'+K('lb','F')+' flatten</span><span>'+K('a','Space')+' let go</span>'
+      :'<span class="'+(p===1?'on':'')+'">'+K('b','C')+' crouch</span><span class="'+(p===2?'on':'')+'">'+K('x','Z')+' lie</span><span class="'+(fl?'on':'')+'">'+K('lb','F')+' flatten</span><span>'+K('rb','G')+' stick to wall</span><span>'+K('turn','Q E')+' turn</span>')+(ph==='seek'?'<span>'+K('up','T')+' squeak +1</span>':'')+(G.mode==='practice'&&ph==='hide'?'<span>'+K('view','Enter')+' I\'m ready</span>':'')+(G.mode==='online'&&ph==='lobby'&&rs&&rs.lr?'<span>'+K('view','Enter')+' '+(isReady(Net.uid,rs)?'not ready':'ready')+'</span>':'')+(PAD.on&&!$('lobby').hidden?'<span>'+K('down','')+' lobby card</span>':'')}
+  else hint=PAD.on?'<span>'+K('turn','')+' watch someone else</span>':'<span><kbd>← →</kbd> or click: watch someone else</span>';
   if(hudCache.hint!==hint){hudCache.hint=hint;$('hint').innerHTML=hint}
   // spectating
   const watching=(role==='out'||role==='spec')&&ph!=='end';
-  setHidden('spec',!watching);if(watching){const t=specTarget();setText('spec',t?T('Watching {n} ('+(roleOf(t.id)==='seeker'?'seeker':'hider')+') · '+(isTouch?'tap to switch':'← → to switch'),{n:t.name}):T('Watching'))}
+  setHidden('spec',!watching);if(watching){const t=specTarget();setText('spec',t?T('Watching {n} ('+(roleOf(t.id)==='seeker'?'seeker':'hider')+') · '+(isTouch&&!PAD.on?'tap to switch':'← → to switch'),{n:t.name}):T('Watching'))}
   // squeak timer
   const tn=rs&&rs.set?rs.set.tn|0:0,tOn=role==='hider'&&ph==='seek'&&tn>0&&G.nextTaunt>0;
   setHidden('tauntRing',!tOn);if(tOn){const s=Math.max(0,(G.nextTaunt-now())/1000);setText('tauntTxt','Squeak in '+Math.ceil(s));$('tauntArc').setAttribute('stroke-dashoffset',String(88*(1-s/tn)))}
@@ -4609,7 +4625,7 @@ function updateHud(){
   setHidden('eyeMeter',!eyeOn);
   if(eyeOn){const s=clamp(ai.bot.sus,0,1);$('eyeFill').style.width=(s*100)+'%';const seen=clock-(ai.bot.seenT||-9)<.6;setText('eyeTxt',s>.7?'It\'s onto you!':s>.35?'Suspicious…':seen?'Looking your way':'Not seen');$('eyePupil').setAttribute('r',seen?'5.5':'3.5')}
   // lock hint
-  const needLock=!isTouch&&!G.studio&&!G.paused&&!document.pointerLockElement&&(role==='free'||role==='hider'||(role==='seeker'&&ph!=='hide'))&&ph!=='end';
+  const needLock=!isTouch&&!PAD.on&&!G.studio&&!G.paused&&!document.pointerLockElement&&(role==='free'||role==='hider'||(role==='seeker'&&ph!=='hide'))&&ph!=='end';
   setHidden('lockHint',!needLock);
   // practice "ready" button
   setHidden('readyBtn',!(G.mode==='practice'&&ph==='hide'&&role==='hider'&&!G.studio));
@@ -4809,9 +4825,11 @@ function toMenu(){
   setupAttract();showAd('adMenu');
 }
 let pausedAt=0,pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='practice')showPause()});
 function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
-  G.paused=true;pausedAt=now();pauseShownAt=performance.now();
+  pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
   $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hide'?'Hide practice':'Seek practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;
@@ -4822,7 +4840,7 @@ function resume(){
   if(G.mode==='practice'&&G.rs){const d=now()-pausedAt;G.rs.t0+=d;G.nextTaunt+=G.nextTaunt?d:0}
   requestLock();
 }
-function requestLock(){if(isTouch||G.studio||document.pointerLockElement)return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+function requestLock(){if(isTouch||PAD.on||G.studio||document.pointerLockElement)return;try{const p=canvas.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
 function saveProfile(){myName=cleanName($('name').value);store.set('name',myName)}
 
 // =====================================================================
@@ -4846,7 +4864,7 @@ function showAd(id){
 //  Main loop
 // =====================================================================
 let last=performance.now();
-function frame(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;try{step(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
+function frame(t){const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;PAD.poll();try{step(dt)}catch(err){console.error(err)}requestAnimationFrame(frame)}
 function roundTimers(dt){
   G.shootCd=Math.max(0,G.shootCd-dt);G.tauntCd=Math.max(0,G.tauntCd-dt);
   if(G.ink<INK_MAX){const was=G.ink;G.ink=Math.min(INK_MAX,G.ink+dt/INK_REGEN);if(G.role==='seeker'&&(was<1&&G.ink>=1||G.ink>=INK_MAX))sfx('reload')}
@@ -4862,6 +4880,7 @@ function step(dt){
     else{updateRemotes(dt);G.hostT=(G.hostT||0)-dt;if(G.hostT<=0){G.hostT=.2;onlineTick()}G.netT=(G.netT||0)-dt;if(G.netT<=0){G.netT=NET_DT;Net.pubPos();flushPaint(false)}}
     roundTimers(dt);
   }
+  padStudio(dt);
   if(G.mode==='menu'){const w=ents.get('aw');if(w){w.spd=0}}
   for(const e of ents.values())e.av.update(dt);
   if(me&&me.av.paint.dirty)me.av.paint.commit();
@@ -4885,7 +4904,7 @@ addEventListener('keydown',ev=>{
   if(G.paused)return;
   if(c==='KeyP'||c==='Tab'){ev.preventDefault();if(G.studio){closeStudio();requestLock()}else openStudio();return}
   if(c==='Space'){ev.preventDefault();jump();return}
-  if(c==='KeyZ'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();undoPaint();return}
+  if((ev.ctrlKey||ev.metaKey)&&(/^[a-z]$/i.test(ev.key)?/z/i.test(ev.key):c==='KeyZ')){ev.preventDefault();undoPaint();return}
   if(c==='KeyC')setPose(1);else if(c==='KeyZ')setPose(2);else if(c==='KeyF')toggleFlat();else if(c==='KeyG')toggleStick();else if(c==='KeyT')taunt(true);
   else if(c==='KeyB'&&G.studio){SC.tool='brush';syncStudio()}else if(c==='KeyI'&&G.studio){SC.tool='pick';syncStudio()}
   else if(c==='BracketLeft'&&G.studio){SC.size=Math.max(2,SC.size-2);syncStudio()}else if(c==='BracketRight'&&G.studio){SC.size=Math.min(40,SC.size+2);syncStudio()}
@@ -4893,19 +4912,21 @@ addEventListener('keydown',ev=>{
   else if(c==='Enter'){if(G.mode==='online'){if(!(ev.target&&ev.target.tagName==='BUTTON'))toggleReady()}else practiceReady()}
 });
 addEventListener('keyup',ev=>{keys[ev.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;G.trig=G.trigT=false});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;G.trig=G.trigT=false});
+addEventListener('blur',()=>{if(!isTouch&&(G.mode==='practice'||!G.studio))showPause()});
 // holding the mouse button keeps the blaster firing; let go anywhere to stop
 addEventListener('pointerup',ev=>{if(ev.pointerType==='mouse'&&!(ev.buttons&1))G.trig=false});
 document.addEventListener('pointerlockchange',()=>{
   if(!document.pointerLockElement)G.trig=false;
   // a lock that arrives after the paint studio opened (or after the menu came back) is let go again
   if(document.pointerLockElement&&(G.studio||G.mode==='menu')){G.intentUnlock=true;document.exitPointerLock();setTimeout(()=>G.intentUnlock=false,300);return}
-  if(!document.pointerLockElement&&!G.intentUnlock&&(G.mode==='online'||G.mode==='practice')&&!G.studio&&!G.paused&&$('end').hidden)showPause();
+  if(!document.pointerLockElement&&!G.intentUnlock&&(G.mode==='online'||G.mode==='practice')&&!G.studio&&!G.paused&&!PAD.on&&$('end').hidden)showPause();
 });
 document.addEventListener('mousemove',ev=>{
   if(document.pointerLockElement!==canvas)return;
   camYaw-=ev.movementX*.0022*sens;camPitch=clamp(camPitch-ev.movementY*.0022*sens,-1.25,.85);
 });
+const lookBy=(dx,dy)=>{camYaw-=dx*.006*sens;camPitch=clamp(camPitch-dy*.005*sens,-1.25,.85)};
 canvas.addEventListener('contextmenu',ev=>ev.preventDefault());
 canvas.addEventListener('pointerdown',ev=>{
   initAudio();
@@ -4918,7 +4939,7 @@ canvas.addEventListener('pointerdown',ev=>{
 });
 canvas.addEventListener('pointermove',ev=>{
   if(G.studio){studioPointerMove(ev);return}
-  const L=touch.look;if(L&&L.id===ev.pointerId){camYaw-=(ev.clientX-L.x)*.006*sens;camPitch=clamp(camPitch-(ev.clientY-L.y)*.005*sens,-1.25,.85);L.x=ev.clientX;L.y=ev.clientY}
+  const L=touch.look;if(L&&L.id===ev.pointerId){lookBy(ev.clientX-L.x,ev.clientY-L.y);L.x=ev.clientX;L.y=ev.clientY}
 });
 const endPtr=ev=>{if(G.studio){studioPointerUp(ev);return}const L=touch.look;if(L&&L.id===ev.pointerId){if(performance.now()-L.t<220&&(G.role==='out'||G.role==='spec'))cycleSpec(1);touch.look=null}};
 canvas.addEventListener('pointerup',endPtr);canvas.addEventListener('pointercancel',endPtr);
@@ -4927,17 +4948,94 @@ canvas.addEventListener('wheel',ev=>{if(G.studio){ev.preventDefault();SC.dist=cl
 // touch joystick and buttons
 (function(){
   const st=$('stick'),knob=st.querySelector('i');let id=null,cx=0,cy=0;
-  st.addEventListener('pointerdown',ev=>{id=ev.pointerId;const r=st.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;st.setPointerCapture(ev.pointerId);mv(ev);initAudio()});
+  st.addEventListener('pointerdown',ev=>{if(id!==null&&st.hasPointerCapture(id))return;id=ev.pointerId;const r=st.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;st.setPointerCapture(ev.pointerId);mv(ev);initAudio()});
   const mv=ev=>{if(ev.pointerId!==id)return;let dx=(ev.clientX-cx)/50,dy=(ev.clientY-cy)/50;const l=Math.hypot(dx,dy);if(l>1){dx/=l;dy/=l}touch.x=dx;touch.y=dy;touch.active=true;knob.style.transform='translate('+dx*36+'px,'+dy*36+'px)'};
   st.addEventListener('pointermove',mv);
-  const up=ev=>{if(ev.pointerId!==id)return;id=null;touch.x=touch.y=0;touch.active=false;knob.style.transform=''};st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
+  const up=ev=>{if(ev.pointerId!==id)return;id=null;touch.x=touch.y=0;touch.active=false;knob.style.transform=''};for(const k of ['pointerup','pointercancel','lostpointercapture'])st.addEventListener(k,up);
   const tap=(bid,fn)=>$(bid).addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();fn()});
   // the Tag button keeps firing while it's held down
-  const ts=$('tShoot');ts.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();try{ts.setPointerCapture(ev.pointerId)}catch(e){}G.trigT=true;shoot()});
+  let tx=0,ty=0;const ts=$('tShoot');ts.addEventListener('pointerdown',ev=>{ev.preventDefault();initAudio();try{ts.setPointerCapture(ev.pointerId)}catch(e){}G.trigT=true;tx=ev.clientX;ty=ev.clientY;shoot()});
+  // and the thumb that holds it can slide to aim
+  ts.addEventListener('pointermove',ev=>{if(!G.trigT)return;lookBy(ev.clientX-tx,ev.clientY-ty);tx=ev.clientX;ty=ev.clientY});
   for(const k of ['pointerup','pointercancel','lostpointercapture'])ts.addEventListener(k,()=>{G.trigT=false});
   tap('tJump',jump);tap('tStick',toggleStick);tap('tPose1',()=>setPose(1));tap('tPose2',()=>setPose(2));tap('tFlat',toggleFlat);tap('tTaunt',()=>taunt(true));
   tap('tPaint',()=>{if(G.studio)closeStudio();else openStudio()});tap('tMenu',()=>{if(G.studio)closeStudio();showPause()});
 })();
+
+// ---------- controllers (../controls.js) ----------
+// Read at the top of every frame. In the paint studio the left stick moves a dot over the whole screen and RT (or A) presses what
+// is under it: your body to paint, or anything in the panel. The dot goes slower over your body, so small strokes are easy.
+const padX={x:0,y:0,turn:0,zoom:0,size:0,sizeT:0,card:false},DOT={x:-1,y:0,on:null};
+const dotEv=()=>({pointerId:-7,clientX:DOT.x,clientY:DOT.y,button:0});
+const overPanel=()=>{const e=document.elementFromPoint(DOT.x,DOT.y);return e&&e!==canvas?e:null};
+function dotDown(){
+  if(DOT.on)return;const e=overPanel();
+  if(!e){DOT.on=canvas;studioPointerDown(dotEv());return}
+  // a near miss counts: the closest control a few pixels away
+  const CT='#sv,#hue,#studio input[type=range],#studio button',at=[[0,0],[0,-9],[0,9],[-9,0],[9,0]].map(([x,y])=>{const q=document.elementFromPoint(DOT.x+x,DOT.y+y);return q&&q.closest(CT)}).find(q=>q);
+  if(!at)return;const s=at.matches('button')?null:at;
+  if(s){DOT.on=s;s._d=true;dotDrag();return}
+  at.click();
+}
+function dotDrag(){
+  const s=DOT.on;if(s===canvas)return;
+  if(s.type!=='range'){s.dispatchEvent(new PointerEvent('pointermove',{clientX:DOT.x,clientY:DOT.y}));return}
+  const r=s.getBoundingClientRect(),lo=+s.min,hi=+s.max,st=+s.step||1,v=clamp(lo+Math.round((DOT.x-r.left-8)/(r.width-16)*(hi-lo)/st)*st,lo,hi);
+  if(+s.value!==v){s.value=v;s.dispatchEvent(new Event('input',{bubbles:true}))}
+}
+function dotUp(){
+  const s=DOT.on;DOT.on=null;if(!s)return;
+  if(s===canvas)studioPointerUp(dotEv());else if(s.type==='range')s.dispatchEvent(new Event('change',{bubbles:true}));else{s._d=false;addRecent()}
+}
+function padStudio(dt){
+  if(padX.card&&$('lobby').hidden)padX.card=false;   // the round began
+  const on=PAD.on&&G.studio&&!G.paused&&!!me,dot=$('padDot');if(dot.hidden===on){dot.hidden=!on;if(!on){dotUp();$('brushRing').hidden=true}}
+  if(!on)return;
+  const r=$('studio').getBoundingClientRect(),low=r.width>=innerWidth-2;
+  if(DOT.x<0){DOT.x=low?innerWidth/2:r.left/2;DOT.y=low?r.top/2:innerHeight/2}
+  const over=overPanel(),body=!over&&hitMe(DOT.x,DOT.y),v=Math.min(innerWidth,1100)*(body?.42:.75)*dt;
+  DOT.x=clamp(DOT.x+padX.x*v,2,low?innerWidth-2:r.right-8);DOT.y=clamp(DOT.y+padX.y*v,2,innerHeight-2);
+  if(padX.turn){turnBy(me,-padX.turn*2.2*dt);syncStudio()}
+  if(padX.zoom)SC.dist=clamp(SC.dist*Math.exp(-padX.zoom*dt*1.3),.6,6);
+  if(padX.size&&(padX.sizeT-=dt)<0){padX.sizeT+=.07;dotSize(padX.size)}
+  dot.style.transform='translate('+DOT.x.toFixed(1)+'px,'+DOT.y.toFixed(1)+'px)';dot.classList.toggle('down',!!DOT.on);dot.classList.toggle('paint',!!body&&SC.tool==='brush');
+  if(DOT.on&&DOT.on!==canvas)dotDrag();
+  else if(over&&!DOT.on)$('brushRing').hidden=true;
+  else if(DOT.x!==DOT.lx||DOT.y!==DOT.ly||SC.yaw!==DOT.yaw||SC.pitch!==DOT.pitch||SC.dist!==DOT.dist||SC.size!==DOT.size||padX.turn||DOT.was!==PC.rgb){studioPointerMove(dotEv());Object.assign(DOT,{lx:DOT.x,ly:DOT.y,yaw:SC.yaw,pitch:SC.pitch,dist:SC.dist,size:SC.size,was:PC.rgb})}
+}
+function dotSize(d){SC.size=clamp(SC.size+d,2,40);store.set('bsize',SC.size);syncStudio()}
+function studioTip(){
+  const s=$('studioTip'),k=(b,t)=>'<span><b>'+b+'</b> '+T(t)+'</span>';if(s.dataset.t==null)s.dataset.t=s.textContent;
+  if(!PAD.on){s.textContent=s.dataset.t;return}
+  s.innerHTML=[k(T('Left stick'),'move the dot'),k(PAD.name('rt'),'paint or press'),k(PAD.name('lt'),'take the colour under the dot'),k(T('Right stick'),'go round your body'),k(PAD.name('lb')+' '+PAD.name('rb'),'brush size'),k(PAD.name('up')+' '+PAD.name('down'),'zoom'),k(PAD.name('x'),'undo'),k(PAD.name('y'),'done')].join(' · ');
+}
+const watching=()=>G.role==='out'||G.role==='spec';
+const PAD=Controls.pad({
+  playing:()=>(G.mode==='online'||G.mode==='practice')&&!G.paused&&$('end').hidden&&!(padX.card&&!$('lobby').hidden),
+  move:(x,y)=>{padX.x=x;padX.y=y},
+  look:(x,y,dt)=>{
+    if(!G.studio){camYaw-=x*3.4*sens*dt;camPitch=clamp(camPitch-y*2.3*sens*dt,-1.25,.85);return}
+    if(!DOT.on&&overPanel()){$('studio').querySelector('.st-body').scrollTop+=y*900*dt;return}
+    SC.yaw-=x*2.8*dt;SC.pitch=clamp(SC.pitch-y*2*dt,-1.35,1.1);
+  },
+  buttons:{rt:'fire',lt:'pick',a:'jump',b:'crouch',x:'lie',y:'paint',lb:'flat',rb:'stick',left:'left',right:'right',up:'taunt',down:'card',view:'ready'},
+  press:(k,on)=>{
+    const st=G.studio;
+    if(k==='fire'||k==='jump'){if(!on){if(k==='fire')G.trig=false;dotUp()}else if(st)dotDown();else if(k==='jump'){if(watching())cycleSpec(1);else jump()}else{G.trig=true;shoot()}}
+    else if(k==='left'||k==='right'){const d=k==='left'?-1:1;padX.turn=on?d:0;if(on&&watching())cycleSpec(d)}
+    else if(st&&(k==='taunt'||k==='card'))padX.zoom=on?(k==='taunt'?1:-1):0;
+    else if(st&&(k==='flat'||k==='stick')){const d=k==='flat'?-1:1;padX.size=on?d:0;padX.sizeT=.3;if(on)dotSize(d)}
+    else if(!on){padX.zoom=padX.size=0}
+    else if(st){if(k==='pick'){if(!overPanel())eyedrop(DOT.x,DOT.y)}else if(k==='lie')undoPaint();else if(k==='paint'||k==='crouch')closeStudio()}
+    else if(k==='paint')openStudio();else if(k==='crouch')setPose(1);else if(k==='lie')setPose(2);else if(k==='flat')toggleFlat();else if(k==='stick')toggleStick();else if(k==='taunt')taunt(true);
+    else if(k==='card')padX.card=!$('lobby').hidden;else if(k==='ready'){if(G.mode==='online')toggleReady();else practiceReady()}
+  },
+  labels:{fire:'Tag (seekers; hold to keep firing)',jump:'Jump, or let go of a wall',crouch:'Crouch',lie:'Lie flat',paint:'Paint studio',flat:'Flatten',stick:'Stick to a wall',left:'Turn your body',taunt:'Squeak (bonus point)',ready:'Ready',card:'Lobby card'},
+  pause:()=>{if(G.studio)closeStudio();showPause()},resume:()=>{if(padX.card)padX.card=false;else resume()},
+  back:()=>{if(padX.card&&!$('lobby').hidden)padX.card=false;else if(!$('pause').hidden)resume();else if(!$('end').hidden)toMenu();else return false},
+  first:'#resume, #again, #lobbyReady, #quick',
+  change:on=>{padX.card=false;if(!on){padX.x=padX.y=padX.turn=padX.zoom=padX.size=0}else{initAudio();if(document.pointerLockElement){G.intentUnlock=true;document.exitPointerLock();setTimeout(()=>G.intentUnlock=false,300)}}if(G.studio){$('studioTip').hidden=isTouch&&!on;studioTip()}}
+});
 
 // ---------- studio controls ----------
 (function(){

@@ -21,6 +21,8 @@ Emily Deschanel
 Emma Bunton
 Emily Post
 Emma Lazarus
+Emily Ratajkowski
+Emily Osment
 
 [gem]
 Emily Davison
@@ -72,7 +74,7 @@ Emma Jackson
 Emma Wiggs
 emma darwin|Emma Wedgwood
 emma willard|Emma Hart Willard
-Emily Ratajkowski|Emrata
+Emily Ratajkowski|Emrata|emily ratajowski|emily ratakowski
 Emily Skinner
 Emily Meade
 Emily Weiss
@@ -128,7 +130,7 @@ Emily Geiger
 Emily Levesque
 Emily Riehl
 Emily Balskus
-Emily Calandrelli
+Emily Calandrelli|the space gal
 Emily Graslie
 Emily Shuckburgh
 Emily Grossman
@@ -136,7 +138,7 @@ Emily Nash
 Emily Dean
 Emilia Attias
 Emilia Plater
-Emilia Rydberg|Emilia
+Emilia Rydberg
 Emilia Wickstead
 Emilia Hart
 Emilia Ferreiro
@@ -151,3 +153,46 @@ Emilie Loit
 Emilie Ullerup
 Emilie Floge
 Emilie Fer
+Emma Langevin
+Emma Heesters
+Emma Ruth Rundle
+Emma Dabiri
+Emma Cannon
+Emma Sears
+Emma Alberici
+Emma Freedman
+Emma Walton Hamilton
+Emma Rosenblum
+Emma Mills
+Queen Emma of Hawaii|emma of hawaii
+Emily Engstler
+Emily Bessoir
+Emily Simpson
+Emily Maynard|emily maynard johnson
+Emily D. Baker|emily baker
+Emma Heming Willis|emma heming
+Emily Davison|emily wilding davison|emily wilding
+Emilia Bassano|emilia lanier
+Emma Watkins|yellow wiggle|the yellow wiggle|emma wiggle|emma memma|emma the wiggle
+Emma of Waldeck and Pyrmont|emma of waldeck
+Emilia Clarke|amelia clarke
+Emma Hamilton|lady hamilton|lady emma hamilton
+
+[drop]
+emmanuel jal
+emmanuel lubezki
+emmanuel carrere
+emiliano martinez
+emmanuel adebayor
+emmanuel petit
+emiliano sala
+emmanuel eboue
+emmanuel mudiay
+emmanuel wanyonyi
+emilien jacquelin
+emmanuel korir
+emiliano rodriguez
+emmanuel sanders
+emmanuel yarbrough
+emma lady hamilton
+Emma of Normandy|emma

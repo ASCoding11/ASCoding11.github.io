@@ -35,6 +35,13 @@ synchronized skating
 aerials
 bull riding
 --- 30
+Equestrian
+high diving
+Marching band
+Hip hop dance
+Slam dunk contest
+Balance beam
+Floor exercise
 
 [gem]
 baton twirling
@@ -44,7 +51,7 @@ artistic cycling
 equestrian vaulting
 
 [add]
-Solo artistic swimming
+Solo artistic swimming|solo synchronized swimming
 Duet artistic swimming
 Team artistic swimming
 Mixed synchronized diving
@@ -52,10 +59,9 @@ Synchronized platform diving
 Synchronized springboard diving
 Red Bull Cliff Diving
 Death diving|dodsing
-Belly flop contest
+Belly flop contest|belly flop|belly flopping
 Cannonball contest
 Horizontal bar|high bar
-Vaulting horse
 Club swinging
 Rhythmic ribbon
 Rhythmic hoop
@@ -67,14 +73,13 @@ Calisthenics|street workout
 Gymnastics for all
 NCAA gymnastics|college gymnastics
 Xcel gymnastics
-Free skating
+Free skating|free skate|free program
 Short program
-Artistic roller skating
+Artistic roller skating|roller skating
 Roller freestyle
 Inline freestyle slalom
-Aggressive inline skating
-Precision skating
-Freestyle snowboarding
+Aggressive inline skating|inline skating|rollerblading
+Freestyle snowboarding|snowboard freestyle|freestyle snowboard
 Rail jam
 Ski flying
 Nordic combined
@@ -84,7 +89,6 @@ Freeride World Tour
 Freestyle windsurfing
 Wave sailing
 Mega ramp
-Freestyle BMX
 Dirt jumping
 Red Bull Rampage
 Crankworx
@@ -136,7 +140,7 @@ Equitation
 Hunt seat equitation
 Saddle seat
 Western horsemanship
-Hunters|hunter class
+Hunters|hunter class|hunter jumper
 Sidesaddle
 Driving dressage
 Combined driving
@@ -146,22 +150,21 @@ Freestyle dressage
 Freestyle reining
 Para equestrian
 Eventing
-Ballet competition
 Jazz dance
-Hip hop dance
-Tap dance
+Hip hop dance|hip hop|hip hop dancing
+Tap dance|tap dancing
 Contemporary dance
 Lyrical dance
 Irish dance|Irish dancing
-Salsa dancing
-Latin dance
-Swing dance
+Salsa dancing|salsa
+Latin dance|latin dancing
+Swing dance|swing dancing
 Lindy hop
 West Coast swing
 Country line dancing
 Clogging
 Step dancing
-Stepping
+Stepping|step|step team|step dance|stomp
 Show dance
 Krumping
 Popping
@@ -180,21 +183,20 @@ Samba
 Paso doble
 Jive
 Viennese waltz
-Marching band
+Marching band|band competition
 Drum corps
 Drumline
 Indoor percussion
 All star cheerleading|all star cheer
-Competitive cheerleading
 Dance team
 Pom
 Hip hop team
-Jump rope|rope skipping
+Jump rope|rope skipping|competitive jump rope|jump roping
 Double dutch
 Freestyle jump rope
 Kendama
 Freestyle basketball
-Slam dunk contest
+Slam dunk contest|dunk contest|dunk competition|slam dunk|dunking
 Bikini competition
 Figure competition
 Women's physique
@@ -202,13 +204,13 @@ Wellness division
 Natural bodybuilding
 Mr Olympia
 Physique competition
-Obedience trials|dog obedience
+Obedience trials|dog obedience|obedience|dog obedience trials
 Rally obedience
 Schutzhund|IGP
 Herding trials
 Sheepdog trials
 Field trials
-Disc dog
+Disc dog|frisbee dog
 Canine freestyle
 Junior showmanship
 Westminster Dog Show
@@ -222,29 +224,20 @@ Acro paragliding|paragliding acro
 Wingsuit acrobatics
 FMX|Moto X
 Best trick
-Monster truck freestyle
+Monster truck freestyle|monster jam|freestyle monster truck|monster trucks
 Snowmobile freestyle
 Motorcycle stunt riding|stunt riding
 Aerial silks
 Aerial hoop|lyra
 Circus arts
 Hand balancing
-Synchronized ice skating
-Figure skating pairs
 Ice skating
-Cheerleading stunts
-Acro gymnastics
-Surf contest
-Pro surfing
-Snowboard freestyle
-Moguls skiing
-Aerial skiing
 Ski acrobatics
 Karate kumite|kumite
 Cheer dance
 Majorette dance
 Flag twirling
-Ballet
+Ballet|ballet competition|ballet dancing
 Flamenco
 Bachata
 Bhangra
@@ -308,3 +301,75 @@ Jaripeo
 Arnold Classic
 Ms Olympia
 Teeterboard
+Equestrian|horse riding|horseback riding|horse sports
+Ploughing|plowing|ploughing match|ploughing competition
+Sheep shearing|shearing
+Martial arts
+Freestyle skating
+bmx|Freestyle BMX
+surfing|Surf contest|Pro surfing|surf competition
+dog show|Dog showing
+cheerleading|cheer|Competitive cheerleading|competitive cheer
+Bronc riding|saddle bronc riding
+drifting|Drift Racing
+Competitive dance|dance competition|dance comp|dance competitions
+Freestyle motocross|motocross freestyle|motocross
+Trick skiing|water skiing|waterskiing
+aerobatics|aerobatic flying|stunt flying|air shows|air show
+Freestyle scootering|scootering|scooter
+Aerobic gymnastics|aerobics|sport aerobics
+Vault|vaulting|vaulting horse
+Floor exercise|floor|floor routine|gymnastics floor
+Balance beam|beam|the beam
+Uneven bars|bars|asymmetric bars
+Still rings|gymnastics rings
+ski ballet|acroski
+Pole dancing|pole dance
+Competitive yoga|yoga|yoga competition
+martial arts forms|forms
+Highland dancing|highland dance
+ballroom dancing|ballroom|dancing with the stars|strictly come dancing|ballroom dance
+Freestyle football|freestyle soccer|football freestyle
+Freestyle footbag|footbag freestyle|footbag
+Competitive Yo-Yo|yo yo|yoyo|yoyoing
+figure skating|skating|figure skate
+Pairs Skating|pairs figure skating|figure skating pairs|pairs|pair skating
+Sport kiting|kite flying|sport kite|kiting
+dressage|dressage horse|horse dancing
+Freestyle Kayaking|kayak freestyle
+moguls|moguls skiing|mogul skiing
+synchronized skating|synchronized ice skating|precision skating
+acrobatic gymnastics|acro gymnastics
+trampoline|trampoline gymnastics|trampolining competition
+Theatre on ice|ice theatre
+aerials|aerial skiing
+cheerleading|cheerleading stunts|cheer competition|cheerleader
+gymnastics|gymnast|gymnastics competition
+diving|diving competition|olympic diving
+snowboarding|snowboard|snow boarding
+surfing|surfing competition
+boxing|boxing match
+synchronized swimming|synchronized swim|synchronised swim
+bodybuilding|bodybuilders|body builder
+ski jumping|ski jump
+halfpipe|half pipe|half pipe snowboarding|snowboard half pipe
+freestyle skiing|freestyle ski
+mma|ultimate fighting
+breakdancing|breakdance|break dance
+skateboarding|skateboard
+rhythmic gymnastics|rhythm gymnastics|ribbon gymnastics
+competitive eating|eating contest|hot dog eating
+baton twirling|baton
+skimboarding|skimboard
+wakeboarding|wakeboard
+high diving|high dive
+Big air|big air snowboarding
+
+[drop]
+dog showing
+cheer
+saddle bronc riding
+drift racing
+mogul skiing
+trampoline gymnastics
+ice theatre

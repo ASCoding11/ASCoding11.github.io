@@ -31,6 +31,26 @@ Appalachian State
 Montana State
 Jackson State
 Morgan State
+Illinois State University
+Indiana State
+--- 30
+Murray State
+Sacramento State
+Cal State Fullerton
+California State University, Los Angeles
+Kennesaw State
+Youngstown State
+Cleveland State
+Wright State
+Missouri State
+Tennessee State
+Alabama State
+Norfolk State
+California State University
+Arkansas State
+New Mexico State
+South Dakota State
+North Dakota State
 
 [gem]
 Coppin State
@@ -86,7 +106,7 @@ North Central State College|north central state
 Southern State Community College|southern state
 Northwest State Community College|northwest state
 Washington State Community College
-Cleveland State Community College
+Cleveland State Community College|cleveland state cc
 Columbia State Community College|columbia state
 Dyersburg State Community College|dyersburg state
 Jackson State Community College
@@ -109,7 +129,7 @@ LSU Shreveport
 LSU Alexandria
 Louisiana State University Eunice|lsu eunice
 LSU Health Sciences Center|lsu health
-Lamar State College Port Arthur
+Lamar State College Port Arthur|lamar state
 Lamar State College Orange
 Texas State Technical College|tstc
 Sul Ross State University Rio Grande College
@@ -131,9 +151,9 @@ Arkansas State University Mid-South|asu mid south
 Arkansas State University Newport|asu newport
 Arkansas State University Three Rivers|asu three rivers
 Arkansas State University Mountain Home|asu mountain home
-Metropolitan State University|metro state st paul
+Metropolitan State University|metro state st paul|metropolitan state|metro state minnesota
 Minnesota State Community and Technical College|m state
-Connecticut State Community College|ct state
+Connecticut State Community College|ct state|connecticut state
 Vermont State University|vermont state
 Colorado State University Global|csu global
 Washington State University Tri-Cities|wsu tri cities
@@ -148,7 +168,7 @@ North Dakota State College of Science|ndscs
 Utah State University Eastern|usu eastern
 Kearney State College|kearney state
 Florida State University Panama City|fsu panama city
-Arizona State University West|asu west
+Arizona State University West|asu west|arizona state west
 Arizona State University Polytechnic|asu polytechnic
 Ohio State University College of Medicine
 Michigan State University College of Law|msu law
@@ -181,3 +201,5 @@ SUNY North Country
 Wayne State University School of Medicine
 Arizona State University Online|asu online
 Mississippi State University Meridian
+suny
+grambling

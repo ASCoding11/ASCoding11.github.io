@@ -1,5 +1,5 @@
 list: y_squirrels
-# Name a squirrel, a chipmunk or one of their relatives
+# Name a kind of squirrel, chipmunk, marmot or prairie dog
 
 [said]
 Gray squirrel
@@ -26,6 +26,10 @@ Giant squirrel
 Western gray squirrel
 Northern flying squirrel
 Southern flying squirrel
+squirrel
+Gopher
+Dormouse
+Alpine marmot
 
 [gem]
 Malabar giant squirrel
@@ -72,11 +76,31 @@ Long nosed squirrel
 Souslik|suslik
 Spermophile
 Rockchuck|rock chuck
-Flickertail
 Picket pin
 Cat squirrel
-Siksik|parka squirrel
 Eurasian red squirrel|european red squirrel
 Sciurus
 Marmota
 Tamias
+Gopher|gofer
+Groundhog|land beaver|wood chuck|whistlepig|whistle pig
+Tufted ground squirrel|vampire squirrel
+Malabar giant squirrel|purple squirrel
+Gray squirrel|tree rat|park squirrel|garden squirrel
+Prairie dog|barking squirrel|prarie dogs
+Red squirrel|fairy diddle
+squirrel|sqirrel|squrrel|squrriel|squirrl|baby squirrel
+Chipmunk|chipmunck|chip monk|chipmonks
+Flying squirrel|flying squirel
+Marmot|marmut
+Hoary marmot|whistler
+Richardson's ground squirrel|flickertail
+Arctic ground squirrel|siksik|parka squirrel
+Tian Shan ground squirrel|relict ground squirrel|tien shan ground squirrel
+Cape ground squirrel|south african ground squirrel
+
+[drop]
+whistle pig
+whistler
+relict ground squirrel
+south african ground squirrel

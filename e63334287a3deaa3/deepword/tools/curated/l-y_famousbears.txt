@@ -32,6 +32,22 @@ Ice Bear
 Coca-Cola polar bear
 Build-A-Bear
 Bear in the Big Blue House
+Teddy
+Knut
+--- 30
+Koda
+Grizz
+Bungle
+Pudsey
+Sooty
+SuperTed
+Sugar Bear
+Tenderheart Bear
+Grumpy Bear
+Brother Bear
+Panda Bear
+Snuggle
+We Bare Bears
 
 [gem]
 Rupert Bear
@@ -61,7 +77,7 @@ Uncle Pastuzo
 Mother Bear
 Father Bear
 Ojo
-Brown Bear Brown Bear
+Brown Bear Brown Bear|brown bear brown bear what do you see|brown bear
 Ernest
 Gruffi Gummi|gruffi
 Zummi Gummi|zummi
@@ -83,7 +99,7 @@ Teddi Barra
 Wendell
 Gomer
 Beary Barrington
-Queen Elinor
+Queen Elinor|elinor|meridas mom|brave bear|bear from brave
 Youk
 Kaar
 Teddy from AI|supertoy teddy
@@ -127,7 +143,7 @@ Staley Da Bear
 Clark the Cub
 Monty
 Bruno
-Bruiser the Bear
+Bruiser the Bear|baylor bear
 Koslov
 Sonya
 Vincent
@@ -136,7 +152,7 @@ Radar
 Billy Bob
 Dropout Bear
 Brown from Line Friends|line brown
-Haribo Goldbear|goldbear
+Haribo Goldbear|goldbear|haribo bear
 Bundy Bear|bundaberg bear
 Peppy the Polar Bear
 George the Hofmeister Bear|hofmeister bear
@@ -184,7 +200,7 @@ Barold
 Bluebear
 Cheri
 Chester
-Kody
+Kody|kody bear
 Pekoe
 Poncho
 Pudge
@@ -208,7 +224,7 @@ Britannia Bear
 Boyds Bears
 Vermont Teddy Bear
 Snuffles
-Forever Friends bear
+Forever Friends bear|forever friends
 # Real bears
 Grizzly 610|bear 610
 Chunk|bear 32
@@ -220,7 +236,7 @@ JJ4|gaia
 Old Ephraim
 Old Mose
 Old Two Toes
-Monarch
+Monarch|california bear|california flag bear
 Brutus
 Victor the wrestling bear
 Goldie Bear
@@ -289,7 +305,7 @@ Ganuk
 Coldilocks
 Anana
 # More from games, cartoons and books
-Teddy
+Teddy|teddy bear
 Fredbear
 Nightmare Fredbear
 Lefty
@@ -313,3 +329,53 @@ Exit pursued by a bear
 Bear 71
 The Boss|bear 122
 Scarface|grizzly 211
+We Bare Bears|the bare bears
+Country Bears|the country bears|country bear jamboree bears
+Bear from The Revenant|revenant bear|the revenant bear|the bear from the revenant
+Panda Express panda|panda express
+WWF panda|world wildlife fund panda|wwf bear
+Lindt bear|lindt teddy
+Yogi Bear|yogi|yogi the bear
+Smokey Bear|smokey|smoky|smoky bear|smokie the bear
+Three Bears|goldilocks bears|goldilocks and the three bears|goldilocks
+Banjo|banjo kazooie
+Lotso|lots o huggin bear|lotso bear|toy story bear
+Coca-Cola polar bear|coke bear|coke polar bear
+Duffy|duffy bear
+Ursa Major|big dipper
+Snuggle|fabric softener bear
+Sugar Bear|sugar crisp bear|golden crisp bear
+Bernard the Bear|bernard|bernard bear
+Mr. Bean's Teddy|mr bean teddy|teddy from mr bean
+Iorek Byrnison|golden compass bear
+Blades the Bruin|blades|boston bruins bear|bruin
+Masha and the Bear|bear from masha and the bear|masha bear
+Po|master po|panda from kung fu panda|kung fu panda bear|kung foo panda
+Klondike bear|klondike|klondike polar bear
+Tatty Teddy|me to you bear
+Aloysius|aloysius brideshead
+Baloo|ballou|balu|baloo the bear|bear from jungle book|jungle book bear
+Kenai|bear from brother bear
+Ted|ted 2|ted the bear
+Bi Polar Bear|bi polar
+Bear in the Big Blue House|bear from bear in the big blue house|big blue house bear
+Paddington|paddinton|padington
+Corduroy|corduroy bear|cordoroy
+Berenstain Bears|berenstein bears|bernstein bears|barenstein bears|berenstain
+Winnie the Pooh|whinny the pooh|winny the pooh|winnie pooh|winnie the poo|pooh|pooh bear
+Freddy Fazbear|five nights at freddys|fnaf bear
+Gummy bear|gummie bear
+Bear from We're Going on a Bear Hunt|were going on a bear hunt|bear hunt|going on a bear hunt
+Mishka|misha|olympic misha|misha the bear|olympic bear|moscow olympics bear
+Winnie the Pooh|winnie
+Winnipeg|winnipeg the bear|winnipeg bear
+
+[drop]
+pooh
+pooh bear
+pete
+bauk
+Masha and the Bear|misha
+Masha and the Bear|olympic misha
+Bear in the Big Blue House|were going on a bear hunt
+winnipeg the bear

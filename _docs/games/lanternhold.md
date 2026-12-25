@@ -53,10 +53,17 @@ shadows, or Fast; Fast is the default on touch screens), `sound`, `room` (the la
 `best:<map id>:<difficulty>`, the best wave held. **stats.js:** `max('wave', waves held)` and `add('bosses', n)`;
 the Leaderboards show Most waves held and Gloomwardens beaten.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Touch:** shown only on touch screens (`body.touch`): tap a tower button, tap a tile to see the tower there, tap it
 again to build; drag to move the board, pinch to zoom. The camera fits the board into the space the HUD leaves
 (`fitCam`, `measureHud`), and on an upright phone the wave box becomes a row under the top bar and the dock gets
 compact.
+
+**Sideways phones (December 2026):** the note about the tower you picked (`#hint`) sits on the water at the left, not over the
+tiles you are told to tap. Under 700 px wide the wave box is a narrow column at the right, and `measureHud()` leaves it out of the
+fit there, so the island is about twice as big.
 
 **Drawing** (looks only: nothing in the rules, saves or messages reads a shape): `pieces.js` (`LanternPieces`, `K`
 in the page) makes the six towers at three levels each, the eight Gloom, and the bolts, lances and cannonballs; its
@@ -96,3 +103,6 @@ item names are in `lanternhold/es.js`.
 
 **Phones:** the tower buttons have no room for names, so tapping one puts the tower's name and what it does above the how-to
 line (`startPlacing()`), before you pay for it.
+
+**Loudness on a phone (December 2026):** the master gain is .95 on a touch screen and .32 on a computer. At .32 the game was about 9 dB
+quieter on a phone speaker than the other games, and it has a sound switch but no volume slider.

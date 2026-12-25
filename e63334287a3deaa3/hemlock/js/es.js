@@ -104,7 +104,9 @@
 
     // ---------------- backpack ----------------
     'Backpack': 'Mochila', 'Use': 'Usar', 'Drop': 'Soltar', 'Close': 'Cerrar', 'Eat': 'Comer', 'Hold': 'Empuñar',
-    'Click a thing, then another place to move it there.': 'Haz clic en una cosa y luego en otro lugar para moverla allí.',
+    'Click a thing, then another place to move it there.': 'Haz clic en una cosa y luego en otro lugar para moverla allí.', 'Tap a thing, then another place to move it there.': 'Toca una cosa y luego otro lugar para moverla allí.',
+    'Bandage or charcoal root: hold it, then click': 'Venda o raíz de carbón: empúñala y haz clic', 'Bandage or charcoal root: tap its slot, then Hit': 'Venda o raíz de carbón: toca su casilla y luego Golpe',
+    'Signing in to the game server timed out. Check your connection, or play solo.': 'La conexión con el servidor del juego tardó demasiado. Revisa tu conexión o juega en solitario.', 'The picture is gone': 'Se perdió la imagen', 'Your device took back the graphics while the game was in the background. Reload to play again.': 'Tu dispositivo recuperó los gráficos mientras el juego estaba en segundo plano. Recarga para volver a jugar.', 'Reload': 'Recargar',
     'No backpack yet: you carry four things on your belt. A backpack holds six more.': 'Todavía no tienes mochila: llevas cuatro cosas en el cinturón. Una mochila guarda seis más.',
     'food. Check the logbook before you eat it.': 'comida. Revisa el diario antes de comerla.', 'food, always safe to eat.': 'comida, siempre segura.',
     'heals a good part of your health.': 'cura buena parte de tu salud.', 'cures poison.': 'cura el veneno.',

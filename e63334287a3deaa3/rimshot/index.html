@@ -47,9 +47,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 #bar{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:flex-start;gap:8px;
   padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 0 max(10px,env(safe-area-inset-left));pointer-events:none}
 #bar>*{pointer-events:auto}
-#back{display:inline-flex;align-items:center;gap:4px;height:38px;padding:0 13px 0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(12,14,28,.6);color:var(--ink);text-decoration:none;font:800 15px var(--f-u);flex:none}
+#back{display:inline-flex;align-items:center;gap:4px;height:40px;padding:0 13px 0 10px;border-radius:12px;border:1px solid var(--line);background:rgba(12,14,28,.6);color:var(--ink);text-decoration:none;font:800 15px var(--f-u);flex:none}
 #back:hover{background:rgba(255,255,255,.12)}
-.ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:rgba(12,14,28,.6);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.ib{width:40px;height:40px;border-radius:12px;border:1px solid var(--line);background:rgba(12,14,28,.6);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .ib:hover{background:rgba(255,255,255,.12)}
 .ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .ib .off{display:none}
@@ -346,7 +346,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   background:rgba(10,12,28,.86);border:1px solid rgba(255,210,74,.5);font:800 16px/1.25 var(--f-u);color:var(--ink);text-align:center;pointer-events:none}
 #tip kbd{display:inline-block;min-width:1.7em;padding:1px 7px 2px;margin:0 2px;border-radius:7px;border:1px solid rgba(255,255,255,.5);border-bottom-width:3px;background:rgba(255,255,255,.14);font:400 15px/1.2 var(--f-d);letter-spacing:.03em;text-align:center;white-space:nowrap}
 #tip:not([hidden])~#toast{bottom:calc(68px + env(safe-area-inset-bottom))}
-body.touch #tip{font-size:14px;line-height:1.5;padding:5px 12px;max-width:calc(100vw - 300px)}
+body.touch #tip{font-size:14px;line-height:1.5;padding:5px 12px;max-width:calc(100vw - 356px - 2*env(safe-area-inset-left,0px))}   /* clear of the arrows, which make way for the notch */
 body.touch #tip kbd{font-size:13px}
 @media (orientation:portrait){
   body.touch #tip{bottom:calc(206px + env(safe-area-inset-bottom));max-width:calc(100vw - 16px)}
@@ -371,7 +371,8 @@ body.touch.playing #touch{display:block}
 .tb.on{background:rgba(255,255,255,.32);transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 .tb svg{width:34px;height:34px;fill:#fff}
 #tMove{position:absolute;left:calc(12px + env(safe-area-inset-left));bottom:calc(12px + env(safe-area-inset-bottom));width:158px;height:62px;display:flex;gap:8px;pointer-events:auto;touch-action:none}
-#tMove span{flex:1;display:flex;align-items:center;justify-content:center;border-radius:18px;border:2px solid rgba(255,255,255,.75);background:rgba(14,16,32,.42);box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#tMove::before{content:'';position:absolute;inset:-20px -24px -30px}   /* a thumb that lands beside them still counts */
+#tMove span{position:relative;flex:1;display:flex;align-items:center;justify-content:center;border-radius:18px;border:2px solid rgba(255,255,255,.75);background:rgba(14,16,32,.42);box-shadow:0 3px 0 rgba(0,0,0,.35)}
 #tMove span.on{background:rgba(255,255,255,.32);transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
 #tMove svg{width:34px;height:34px;fill:#fff}
 /* sideways: the right-hand buttons stand in a column behind the baseline, so they never hide a player */
@@ -693,7 +694,7 @@ body.touch.playing #touch{display:block}
         <dt><span data-kb="p2dash" data-kb-sep=" / "></span> · <span data-kb="p2heat" data-kb-sep=" / "></span></dt><dd>Dash · Heat move</dd>
         <dt class="hd">Both</dt>
         <dt>Esc · <span data-kb="mute" data-kb-short></span></dt><dd>Pause · sound</dd>
-        <dt>Controller</dt><dd>Stick or d-pad, A shoot, X steal, B or RB dash, Y Heat</dd>
+        <dt>Controller</dt><dd id="padHelp">Stick or d-pad, A shoot, X steal, B or RB dash, Y Heat</dd>
       </dl>
       <p class="kbonly">Against a bot or in practice, either player's keys work.</p>
       <ul class="touchonly"><li><b>◀ ▶</b> move (double-tap to dash). <b>SHOOT</b>: hold and let go at the top. <b>STEAL</b> swipes, or fakes when you have the ball. <b>HEAT</b> lights up when your meter is full.</li></ul>
@@ -704,6 +705,7 @@ body.touch.playing #touch{display:block}
   <div class="ov" id="pauseOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
       <h2 id="pauseT">Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="btns">
         <button class="cta" id="resumeBtn" type="button">Resume</button>
         <div class="row2"><button class="ghost" id="pRestart" type="button">Restart</button><button class="ghost" id="pMenu" type="button">Menu</button></div>
@@ -728,6 +730,7 @@ body.touch.playing #touch{display:block}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script id="core">
 /* Rimshot core: the whole match (court, ball physics, rules and the bots) as plain functions on plain objects, with no
@@ -4098,8 +4101,8 @@ function tipOpen(k) { return (save.tl[k] | 0) < TIPN[k]; }
 function tipDid(k) { if (tipOpen(k)) { save.tl[k] = (save.tl[k] | 0) + 1; store(); } }
 function tipMe() { return G.cfg.mode === 'online' ? G.me : 0; }
 function keyCap(a) {
+  if (PAD.on) return a === 'left' ? '◀' : PAD.name({ shoot: 'a', steal: 'x', heat: 'y' }[a]);
   if (isTouch()) return TX({ shoot: G.S && G.S.ball.mode === 'hold' && G.S.ball.hold === tipMe() ? 'SHOOT' : 'JUMP', steal: G.S && G.S.ball.mode === 'hold' && G.S.ball.hold === tipMe() ? 'FAKE' : 'STEAL', heat: G.S && G.S.P[tipMe()].pw ? 'POWER' : 'HEAT' }[a] || '◀');
-  if (PADS[0]) return { shoot: 'A', steal: 'X', heat: 'Y', left: '◀' }[a];
   return KB.short('p1' + a);
 }
 function tipNow() {
@@ -4147,7 +4150,7 @@ function tipEv(e) {
     case 'stepback': tipDid('step'); break;
     case 'hesi': tipDid('hesi'); break;
     case 'jump': if (b.mode === 'hold' && b.hold !== me && S.P[1 - me].st !== 'stand') tipDid('block'); break;
-    case 'foul': toast(TX(isTouch() ? 'That was a foul: no STEAL once he has gone up to shoot' : 'That was a foul: no {k} once he has gone up to shoot', { k: keyCap('steal') }), 3200); break;
+    case 'foul': toast(TX(isTouch() && !PAD.on ? 'That was a foul: no STEAL once he has gone up to shoot' : 'That was a foul: no {k} once he has gone up to shoot', { k: keyCap('steal') }), 3200); break;
   } else if (e.k === 'made' || e.k === 'reb') tipDid('guard');
 }
 
@@ -4183,11 +4186,11 @@ addEventListener('keydown', function (e) {
   if ((code === 'Enter' || code === 'NumpadEnter') && !(e.target && e.target.closest && e.target.closest('button,a,input'))) onEnter();
 });
 addEventListener('keyup', function (e) { delete keys[e.code]; });
-addEventListener('blur', function () { keys = {}; TCH.l = TCH.r = TCH.sh = 0; touchOff(); });
+Controls.letGo(function () { keys = {}; TCH.l = TCH.r = TCH.sh = 0; touchOff(); });
 function seatIn(s) {
-  var pre = 'p' + (s + 1), E = EDGE[s], pd = PADS[s];
+  var pre = 'p' + (s + 1), E = EDGE[s], pd = padSeat(s);
   var I = { l: KB.held(pre + 'left', keys) ? 1 : 0, r: KB.held(pre + 'right', keys) ? 1 : 0, sh: KB.held(pre + 'shoot', keys) ? 1 : 0, shP: E.sh, stP: E.st, spP: E.sp, dash: E.dash };
-  if (pd) { if (pd.l) I.l = 1; if (pd.r) I.r = 1; if (pd.sh) I.sh = 1; }
+  if (pd) { if (pd.is.left || PADX[s] < 0) I.l = 1; if (pd.is.right || PADX[s] > 0) I.r = 1; if (pd.is.a) I.sh = 1; }
   if (E.sh) I.sh = 1;
   return I;
 }
@@ -4208,35 +4211,32 @@ function inputFor(pi) {
 }
 function clearEdges() { EDGE[0] = edge0(); EDGE[1] = edge0(); }
 
-var PADS = [null, null], PADP = [{}, {}];
+// Controllers (../controls.js): with two players the first is player 1 and the second player 2; with one, whichever is in use. The
+// shared script moves through the menus, except where two controllers each pick their own baller.
+function padTwo() { return PAD.seat.length > 1 && (G.mode === 'sel' ? SEL.mode === '2p' : !!G.cfg && G.cfg.mode === '2p'); }
+var PADW = { a: 'Shoot, jump', x: 'Steal, pump fake', b: 'Dash', y: 'Heat move' };
+var PAD = Controls.pad({
+  playing: function () { return G.mode === 'play' || G.mode === 'sel' && padTwo(); },
+  players: function () { return padTwo() ? 2 : 1; },
+  words: PADW, table: '#padHelp',
+  pause: pause,
+  resume: function () { if (G.mode === 'pause') resume(); else if (G.mode === 'sel') onEnter(); },
+  back: function () { return false; },        // as Escape does it
+  get first() { return '#resumeBtn,#againBtn,#helpGo,#selGo,#tourStart,#readyBtn,#joinRoom,#mkSave,' + ({ '2p': '#twoPlay', prac: '#prPlay' }[save.lastMode] || '#botPlay'); },
+  change: function (on) { if (on) audio(); if (G.mode === 'sel') selDraw(); }
+});
+var PADK = { left: 'left', right: 'right', a: 'shoot', x: 'steal', b: 'dash', lb: 'dash', rb: 'dash', y: 'heat' }, PADX = [0, 0];
+function padSeat(s) { return G.cfg && G.cfg.mode === '2p' || G.mode === 'sel' ? PAD.seat[s] : s ? null : PAD.me; }
 function pollPads() {
-  if (!navigator.getGamepads) return;
-  var list; try { list = navigator.getGamepads() || []; } catch (e) { return; }
-  var n = 0;
-  for (var i = 0; i < list.length && n < 2; i++) {
-    var gp = list[i]; if (!gp || !gp.connected) continue;
-    var bt = gp.buttons, ax = gp.axes[0] || 0;
-    var pr = function (k) { return !!(bt[k] && (bt[k].pressed || bt[k].value > 0.5)); };
-    var st = { l: ax < -0.45 || pr(14), r: ax > 0.45 || pr(15), sh: pr(0), st: pr(2), dash: pr(1) || pr(4) || pr(5), sp: pr(3), start: pr(9) };
-    var pv = PADP[n];
-    PADS[n] = st;
-    if (st.l && !pv.l) press(n, 'left');
-    if (st.r && !pv.r) press(n, 'right');
-    if (st.sh && !pv.sh) { press(n, 'shoot'); if (G.mode !== 'play' && G.mode !== 'sel') padA(); }
-    if (st.st && !pv.st) press(n, 'steal');
-    if (st.dash && !pv.dash) press(n, 'dash');
-    if (st.sp && !pv.sp) press(n, 'heat');
-    if (st.start && !pv.start) { if (G.mode === 'play' || G.mode === 'pause') togglePause(); else onEnter(); }
-    PADP[n] = st; n++;
+  PAD.poll();
+  for (var n = 0; n < 2; n++) {
+    var q = PAD.on && (G.mode === 'play' || G.mode === 'sel' && padTwo()) ? padSeat(n) : null, d = q ? (q.x < -0.36 ? -1 : q.x > 0.36 ? 1 : 0) : 0;
+    if (d && d !== PADX[n]) press(n, d < 0 ? 'left' : 'right');
+    PADX[n] = d;
+    if (!q) continue;
+    if (G.mode === 'sel' && q.hit.b) { onEsc(); return; }
+    for (var k in PADK) if (q.hit[k]) press(n, PADK[k]);
   }
-  for (; n < 2; n++) { PADS[n] = null; PADP[n] = {}; }
-}
-function padA() {
-  if (G.mode === 'menu') openSel(save.lastMode || 'bot');
-  else if (G.mode === 'over') overAgain();
-  else if (G.mode === 'tour') tourPlay();
-  else if (G.mode === 'pause') resume();
-  else if (G.mode === 'help') closeHelp();
 }
 
 function setTouch(on) {
@@ -4313,7 +4313,10 @@ function startMatch(cfg) {
   if (cfg.mode !== 'prac') {
     var c1c = cfg.mode === 'bot' ? LVC[cfg.lvl] : SEAT[1];
     var sub = ruleLine(cfg) + (cfg.mode === 'bot' ? ' · ' + TX('Bot: {l}', { l: TX(LVN[cfg.lvl]) }) : '');
-    if (cfg.mode === '2p') toast('P1: ' + KB.label(['p1left', 'p1right'], ' / ', ' ', 1) + ', ' + TX('{s} shoot, {t} steal', { s: KB.short('p1shoot'), t: KB.short('p1steal') }) + '   ·   P2: ' + KB.label(['p2left', 'p2right'], ' / ', ' ', 1) + ', ' + TX('{s} shoot, {t} steal', { s: KB.short('p2shoot'), t: KB.short('p2steal') }), 5000);
+    if (cfg.mode === '2p') toast([0, 1].map(function (i) {
+      var p = 'p' + (i + 1), q = PAD.seat[i];
+      return 'P' + (i + 1) + ': ' + (q ? TX('Left stick') : KB.label([p + 'left', p + 'right'], ' / ', ' ', 1)) + ', ' + TX('{s} shoot, {t} steal', { s: q ? q.name('a') : KB.short(p + 'shoot'), t: q ? q.name('x') : KB.short(p + 'steal') });
+    }).join('   ·   '), 5000);
     banner('<div class="vs"><span class="t" style="color:' + SEAT[0] + '">' + esc(c0.n.toUpperCase()) + '</span><span class="t x">' + esc(TX('VS')) + '</span><span class="t" style="color:' + c1c + '">' + esc(c1.n.toUpperCase()) + '</span></div><div class="s">' + esc(sub) + '</div>');
     sfx('pass');
   } else if (cfg.shoot) {
@@ -4321,8 +4324,8 @@ function startMatch(cfg) {
     banner('<div class="t" style="color:var(--good)">' + esc(TX('SHOOTOUT')) + '</div><div class="s">' + esc(TX('{s} seconds · jump shots only · every 5th ball is a money ball', { s: SO_LEN })) + '</div>');
     sfx('pass');
   } else if (tipOn() && tipOpen('shoot')) { /* the tip line says it */ }
-  else if (isTouch()) toast(TX('Hold SHOOT, let go at the top of the jump'), 2600);
-  else toast(TX('Hold {k}, let go at the top of the jump', { k: KB.short('p1shoot') }), 2600);
+  else if (isTouch() && !PAD.on) toast(TX('Hold SHOOT, let go at the top of the jump'), 2600);
+  else toast(TX('Hold {k}, let go at the top of the jump', { k: PAD.on ? PAD.name('a') : KB.short('p1shoot') }), 2600);
 }
 function togglePause() { if (G.mode === 'play') pause(); else if (G.mode === 'pause') resume(); }
 function pause() { if (G.mode !== 'play') return; G.mode = 'pause'; showOnly('pauseOv'); keys = {}; TCH.l = TCH.r = TCH.sh = 0; touchOff(); }   // online, the match runs on
@@ -4611,7 +4614,8 @@ function selDraw() {
   }
   $('selEdit').textContent = TX(custom.made ? 'Edit player' : 'Create player');
   cards.forEach(function (cd) { var i = cd.i; cd.bt.classList.toggle('k1', SEL.pick[0] === i); cd.bt.classList.toggle('k2', SEL.mode !== 'prac' && SEL.pick[1] === i); cd.bt.querySelector('.b2').textContent = bot ? TX('BOT') : 'P2'; });
-  $('selKeys').textContent = two
+  $('selKeys').classList.toggle('kbonly', !PAD.on);
+  $('selKeys').textContent = padTwo() ? TX('Each of you: left stick to pick, {a} when ready, {b} to go back', { a: PAD.name('a'), b: PAD.name('b') }) : PAD.on ? TX('Pick a card, then Play.') + (bot && !trS ? ' ' + TX('Click the BOT slot to choose who you play.') : '') : two
     ? TX('P1: {a} to pick, {s} when ready. P2: {b} to pick, {t} when ready. Or click a card for each.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1shoot'), b: KB.label(['p2left', 'p2right'], ' / ', ' ', 1), t: KB.short('p2shoot') })
     : TX('{a} to pick, {s} to play. Or click a card.', { a: KB.label(['p1left', 'p1right'], ' / ', ' ', 1), s: KB.short('p1shoot') }) + (bot && !trS ? ' ' + TX('Click the BOT slot to choose who you play.') : '');
 }

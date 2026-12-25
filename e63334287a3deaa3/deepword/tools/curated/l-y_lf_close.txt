@@ -35,6 +35,78 @@ Oven
 Purse
 School
 --- 30
+Front door
+Screen door
+Shutters
+Can
+Case
+Briefcase
+Wallet
+Envelope
+Safe
+Vault
+Chest
+Folder
+Binder
+Letter
+Pen
+Marker
+Scissors
+Jacket
+Hands
+Legs
+Ears
+Fist
+Magazine
+Map
+Menu
+Dishwasher
+Washing machine
+Dryer
+Freezer
+Trash can
+Mailbox
+Elevator
+Tent
+Business
+Mall
+Restaurant
+Bank
+Library
+Pool
+Road
+Bridge
+Office
+Meeting
+Program
+Browser
+Website
+Game
+Shower curtain
+Shower door
+Faucet
+Valve
+Water bottle
+Milk
+Cooler
+Makeup bag
+Pencil case
+Lock
+Hood
+Glove box
+Car window
+Hatch
+Shed
+Barn
+Gap
+Wound
+Flower
+Clam
+Camera
+Heart
+Bedroom door
+Flip phone
+eyelids
 
 [lure]
 Lunchbox
@@ -52,34 +124,28 @@ Piano lid
 Mind
 
 [add]
-Pot lid
-Car trunk
-Tailgate
+Pot lid|pot
+Tailgate|truck bed
 Hatchback
 Car hood|bonnet
 Glovebox
 Center console
 Sun visor
 Moonroof
-Convertible top
+Convertible top|convertible|roof|convertible roof
 Fuel door
 Storm door
 Patio door
 French doors
 Pocket door
-Revolving door
 Bifold door
 Dutch door
-Cellar door
+Cellar door|cellar
 Storm cellar
 Screen
-Venetian blinds
-Roller blind
-Drapes
 Shades
 Storm shutters
 Roller shutter
-Shop shutter
 Skylight
 Porthole
 Hatch on a boat
@@ -89,18 +155,14 @@ Bulkhead door
 Overhead bin
 Tray table
 Cockpit door
-Car boot
 Mailbox flap
-Letterbox
-Cat flap
+Letterbox|mail slot|letter box
+Cat flap|pet door|doggie door
 Dog door
-Pet door
 Baby gate
-Fence gate
 Garden gate
 Iron gate
-Turnstile
-Lock
+Lock|car lock|locks
 Padlock
 Deadbolt
 Latch
@@ -109,26 +171,18 @@ Velcro
 Snap
 Hook and eye
 Drawstring
-Bag clip
+Bag clip|clip
 Chip clip
 Twist tie
-Ziplock
 Lunch box lid
 Thermos lid
 Travel mug lid
-Water jug
 Gallon jug
-Hip flask
 Wine bottle
 Cork
 Champagne bottle
-Beer bottle
-Bottle cap
-Screw cap
-Jar lid
+Beer bottle|beer
 Spice jar
-Salt shaker
-Pepper grinder
 Sugar jar
 Honey jar
 Jam jar
@@ -136,11 +190,7 @@ Pickle jar
 Canister
 Flour canister
 Bread bin
-Biscuit tin
-Paint tin
-Tin can
 Oil can
-Ketchup lid
 Mustard bottle
 Squeeze bottle
 Lotion bottle
@@ -149,39 +199,32 @@ Body wash
 Deodorant
 Perfume bottle
 Nail polish
-Makeup compact
+Makeup compact|makeup
 Eyeshadow palette
 Mascara
 Lip balm
 Chapstick
 Hair gel
 Glue bottle
-Paint pot
-Marker lid
 Crayon box
 Sharpie
 Fountain pen
 Ballpoint pen
 Click pen
 Pencil pouch
-Lunch pail
-Cooler lid
-Freezer chest
-Deep freezer
 Toaster oven
 Air fryer
-Slow cooker
+Slow cooker|crock pot
 Pressure cooker
 Rice cooker
 Instant Pot
-Waffle iron
-Panini press
-Grill lid
+Waffle iron|waffle maker
+Panini press|sandwich maker
+Grill lid|grill|bbq|barbecue|george foreman grill
 Barbecue lid
 Smoker
 Dishwasher door
-Trash lid
-Garbage can lid
+Trash lid|garbage can lid|trash can lid
 Dumpster
 Compost bin
 Laundry hamper
@@ -189,24 +232,21 @@ Washer lid
 Dryer door
 Wardrobe
 Armoire
-Kitchen cabinet
+Kitchen cabinet|kitchen drawer|kitchen cupboard
 Bathroom cabinet
 Linen closet
 Walk in closet
 Chest of drawers
-Nightstand drawer
-Desk drawer
+Nightstand drawer|nightstand
+Desk drawer|desk
 Junk drawer
 Sock drawer
-Cash drawer
 Filing drawer
 Bureau
 Roll top desk
-Secretary desk
 Hope chest
 Blanket chest
 Footlocker
-Trunk chest
 Steamer trunk
 Luggage
 Carry on
@@ -218,24 +258,17 @@ Clutch
 Fanny pack|bum bag
 Sling bag
 Shopping bag
-Drawstring bag
-Freezer bag
 Grocery bag
-Mail sack
 Laptop bag
 Camera bag
 Camera case
 Phone case
-Flip phone
+Flip phone|phone|cell phone
 Folding phone
-Laptop lid
 Tablet cover
 Book cover
-Hardcover book
 Textbook
 Comic book
-Picture book
-Storybook
 Scrapbook
 Sketchbook
 Planner
@@ -243,26 +276,19 @@ Calendar
 Atlas
 Dictionary
 Bible
-Hymnal
+Hymnal|hymn book
 Album
 Brochure
 Pamphlet
-Card
-Greeting card
-Birthday card
+Card|birthday card|greeting card
 Pop up book
-Laptop screen
-Browser tab
-Window tab
 Software
-Pop up
+Pop up|ad|popup ad|ads|pop up ad|popup
 Dialog box
-Spreadsheet
+Spreadsheet|excel
 Session
 Connection
-Port
 Ticket
-Support ticket
 Credit card account
 Social media account
 Email account
@@ -270,7 +296,6 @@ Business
 Factory gates
 Mine
 Coal mine
-Plant
 Power plant
 Nuclear plant
 School gates
@@ -284,7 +309,6 @@ Tunnel
 Ski lift
 Ski slope
 Trail
-Park trail
 National park
 Zoo
 Theme park
@@ -293,7 +317,7 @@ Amusement park ride
 Mall
 Pub
 Bar
-Nightclub
+Nightclub|club
 Café
 Diner
 Kitchen
@@ -308,11 +332,8 @@ Church
 Chapel
 Courthouse
 Court case
-Case file
 Trial
-Prison cell
-Jail cell
-Cell door
+Jail cell|prison cell|cell door|prison cell door
 Prison gate
 Castle gate
 Portcullis
@@ -321,7 +342,7 @@ Floodgate
 Lock gate
 Sluice
 Canal lock
-Dam gates
+Dam gates|dam
 Spillway
 Spigot
 Water valve
@@ -333,11 +354,9 @@ Water main
 Pipeline
 Damper
 Air vent
-Register
 Fireplace screen
-Stove door
 Wood stove
-Furnace door
+Furnace door|furnace
 Kiln
 Safe deposit box
 Lockbox
@@ -349,27 +368,21 @@ Collection box
 Ballot box
 Drop box
 Parcel locker
-Gym locker
-School locker
 Storage locker
 Storage unit
-Shed
-Shed door
+Shed|shed door
 Barn
-Stable door
+Stable door|stable
 Stall door
 Chicken coop
 Rabbit hutch
 Kennel
 Aquarium lid
 Hamster cage
-Net
 Tent flap
-Tent zipper
-Sleeping bag zipper
 Raincoat
 Cardigan
-Hoodie
+Hoodie|sweatshirt
 Vest
 Blazer
 Purse clasp
@@ -378,8 +391,8 @@ Belt
 Belt buckle
 Shoe buckle
 Snap button
-Bracelet clasp
-Watch clasp
+Bracelet clasp|bracelet
+Watch clasp|watch
 Locket
 Compact mirror
 Clamshell
@@ -406,30 +419,23 @@ Escrow
 Loan
 Fund
 Auction
-Bidding
+Bidding|bids
 Polls
-Voting
+Voting|vote
 Registration
 Enrollment
 Applications
 Comments
 Thread
 Discussion
-Topic
 Issue
 Bug report
 Pull request
-Branch
-Tag
-Brace
-Quote
 Circuit
 Switch
 Breaker
-Contact
 Tire valve
 Gas tank
-Fuel cap
 Radiator cap
 Oil cap
 Throttle
@@ -442,35 +448,135 @@ Spyglass
 Folding fan
 Stroller
 Crib gate
-Sofa bed
-Futon
-Murphy bed
 Ironing board
 Folding door
 Accordion door
 Stage door
 Elevator gate
-Garage gate
 Power window
 Rear window
-Back window
-Side window
-Kitchen window
-Bedroom window
 Attic window
-Attic hatch
+Attic hatch|attic|loft hatch
 Crawl space
-Basement door
+Basement door|basement
 Bulkhead
 Hidden door
 Secret passage
 Gate latch
 Window latch
 Door lock
-Car lock
-Smart lock
-Bike lock
-Chain lock
 Combination lock
-Suitcase lock
-Diary lock
+Trunk|car trunk|car boot|boot
+Marker cap|marker lid
+Canteen|hip flask
+Laptop|laptop screen|laptop lid|computer lid|macbook|notebook computer
+App|window tab|browser tab|netflix|facebook|youtube|tiktok|instagram|twitter|tabs on computer
+Tin|biscuit tin|tin can
+Paint can|paint tin|paint pot|paint
+Jar|jar lid|top|lids|jar of pickles
+Ketchup bottle|ketchup lid
+Jug|water jug
+Book|hardcover book|storybook|picture book|a book|cookbook
+Window|kitchen window|bedroom window|a window
+Car window|side window|back window
+Locker|school locker|gym locker
+Investigation|case file
+Gate|fence gate|fence|corral
+Curtains|venetian blinds|roller blind|drapes|drape
+Freezer|freezer chest|deep freezer
+Gas cap|fuel cap
+Oven|stove door|stove
+Lunchbox|lunch pail
+Cooler|cooler lid|esky|cool box
+Tent|tent zipper
+Ziploc bag|ziplock|zip lock bag|ziplock bag|freezer bag|zip loc bag
+Cash register|cash drawer|till
+Fridge|fridge door|frige|refridgerator
+Washing machine|washer
+Dryer|tumble dryer
+Glove box|glove compartment
+Cereal box|cereal
+Case|a case
+Coffin|casket
+Tomb|crypt
+Elevator|lift
+Necklace clasp|necklace
+Pocketknife|knife
+Hair clip|barrette
+Umbrella|parasol|umbrellas
+Folding table|table
+Folding chair|chair
+Piano lid|piano
+Toothpaste|toothpaste tube
+Shampoo bottle|shampoo
+Folder|portfolio
+Ring box|ring
+Browser|google|chrome|internet explorer|internet|safari
+Chimney damper|chimney
+Fireplace flue|fireplace
+Gap|distance
+Stage curtain|curtain at the theater
+Show|play|concert
+Chapter|book chapter
+Meeting|zoom|zoom call
+Email|gmail
+Document|word|word document
+Can|tuna can|cans
+Filing cabinet|file cabinet
+Pantry|pantry door|larder
+Mailbox|post box|postbox
+Coin purse|change purse
+Garbage bag|bin bag
+Dresser|dresser drawer
+Jar of peanut butter|peanut butter jar
+Garage|garage doors
+Door|a door|house door|room door|dor
+Eyes|eye|my eyes
+Mouth|my mouth|your trap|pie hole|cakehole
+Drawer|draw|draws
+Cabinet|cabinet door|cupboard door|cupboards
+Closet|closets|wardrobe door
+Suitcase|suitcases
+Backpack|zippers|bookbag|book bag|rucksack|back pack
+Store|shop door|supermarket
+Toilet lid|toilet cover
+Car door|car|car doors|vehicle door
+School|schools
+Laptop|computers
+Bag|a bag
+Box|a box|cardboard box
+Purse|purses
+Road|roads|streets
+Deal|a sale
+Hands|my hand
+Legs|your legs
+Game|games
+Container|containers|food containers
+Package|parcel
+Heart|your heart
+Bedroom door|bedroom
+Bathroom door|bathroom
+Ladder|stepladder
+DVD player|cd player|vcr
+Printer|copier|scanner
+Gym
+Hot tub|hot tub cover
+Manhole|manhole cover
+Saloon doors
+Double doors
+Class
+Passport
+Coffee maker|keurig
+Blender
+Bag|loaf of bread
+Pocket|pockets
+Dress
+Shirt
+Robe
+Hospital
+Quotation marks|quotes|quote
+Parentheses|parenthesis
+Sleeping bag|sleeping bag zipper
+
+[drop]
+nose

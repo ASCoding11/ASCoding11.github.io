@@ -35,6 +35,7 @@ rodeo
 kickball
 airsoft
 --- 30
+Tough Mudder
 
 [gem]
 swamp football
@@ -50,7 +51,7 @@ Mud wrestling
 Mud football
 Mud soccer
 Hog wrestling|pig wrestling
-Greased pig chase|greased pig contest
+Greased pig chase|greased pig contest|greased pig
 Kabaddi
 Kho kho
 Kushti|pehlwani
@@ -69,9 +70,6 @@ Mud Rush
 Mud Masters
 Dirty Dash
 Rat Race
-Muddy Race
-Potholing
-Spelunking
 Dryland mushing
 Equestrian
 Cross country eventing
@@ -106,7 +104,6 @@ Speedway
 Long track racing
 Flat track racing
 Kart cross
-Dirt bike riding
 Trail bike riding
 Freeride mountain biking
 Cross country mountain biking
@@ -118,7 +115,6 @@ Sheepdog trials
 Ploughing match
 Sunday league football
 Grassroots football
-Ladies gaelic football
 Goaltimate
 Stoolball
 Gaelic rounders
@@ -137,22 +133,21 @@ Ashbourne football
 Caber toss
 Highland games
 Sheep racing
-Pacu jawi
+Pacu jawi|bull racing
 Karapan sapi
-Gatalympics|mudflat olympics
+Gatalympics|mudflat olympics|mud olympics
 Boryeong Mud Festival
 Hog hunting
 Gator hunting
 Turkey hunting
 Bowhunting
 Trapping
-Frog gigging
+Frog gigging|frog catching|catching frogs
 Crawfishing
 Airboat racing
 Mud bike racing
 Rice paddy football
-Cyclo cross racing
-Mud pit belly flop
+Mud pit belly flop|belly flop
 Commando challenge
 Army assault course|assault course
 Hill running
@@ -163,7 +158,6 @@ Rugby nines
 Rugby tens
 Mini rugby
 Tag football
-Gaelic handball
 Freestyle motocross
 Arenacross
 Endurocross
@@ -184,6 +178,48 @@ Saddle bronc
 Bareback riding
 Goat tying
 Breakaway roping
-Orienteering race
-Fell race
 Mountain marathon
+Rugged Maniac
+Tough Guy|tough guy race
+Wolf Run|the wolf run
+Mudflat hiking|wadlopen|mudflat walking|mud walking
+Mudlarking
+Hare coursing
+Lawn mower racing|mower racing|lawnmower racing
+Slip and slide|slip n slide|mud sliding|mudslide
+motocross|Dirt bike riding
+off-roading|mudding|four wheeling|4 wheeling|4x4|4x4 racing|jeeping
+motocross|dirt bike racing|dirt bike|dirt bikes|motorcross|motorcycle racing
+quad biking|atv|atvs|quads|quad bikes|four wheelers
+tough mudder|mudder
+hiking|backpacking|walking|dog walking|trekking
+rally|rally racing|rally car racing|car racing
+swamp buggy racing|swamp buggy
+trials riding|trials
+mountain biking|cycling|bike riding
+bmx|bmx racing
+wrestling|mud wrestle|mud fight|mud fighting
+obstacle course racing|ocr
+military obstacle course|army training|military training|boot camp
+downhill mountain biking|downhill
+gorge walking|ghyll scrambling
+cross country riding|cross country horse riding
+tractor pulling|tractor racing|truck and tractor pulling
+baja racing|baja|baja 1000
+cyclocross|cyclo cross racing
+fell running|fell race
+orienteering|orienteering race
+caving|spelunking|potholing|cave exploring
+gaelic football|ladies gaelic football|gaelic
+soccer|footy|football soccer
+football|nfl|tackle football|gridiron
+running|jogging
+monster trucks|monster jam
+rugby|rugger
+
+[drop]
+javelin
+hammer throw
+log rolling
+laser tag
+pole climbing

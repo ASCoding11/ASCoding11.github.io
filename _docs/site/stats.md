@@ -99,7 +99,7 @@ being the account's total over every device), `d` (play seconds per day per game
 the time in any further games that day goes into one `_` entry for all of them (`DAY_REST`; before it, a ninth
 game's time was simply left out of `d`), so a day's total is complete for the Leaderboards' This week board even
 when it isn't split by game past the first eight; at most 24 hours a day, `_` included; the oldest days are dropped
-until the whole node fits in 7,000 characters, under leaderboard.js's 8,000 limit), `q`
+until the whole node fits in 14,000 characters, under leaderboard.js's 16,000 limit), `q`
 (`{<device id>: last batch id}`, the 12 most recent devices), `lg` (`{<folder>: seconds}`, the totals as they stood
 when this version first wrote the node: "legacy" time, which may overlap between accounts used in one browser, so a
 merge keeps the larger of it instead of adding), `al` (`{<uid>: ms}`, anonymous accounts merged into this one, at

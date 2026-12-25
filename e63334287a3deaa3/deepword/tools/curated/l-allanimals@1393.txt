@@ -39,3 +39,6 @@ american crocodile
 dwarf sperm whale
 white tailed eagle
 ridley turtle
+
+[drop]
+king cobra

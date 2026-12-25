@@ -25,6 +25,16 @@ Viperfish
 Dragonfish
 Starfish
 Vampire squid
+Rudolph
+Chameleon
+Hatchetfish
+Moon jellyfish
+Snail
+Salamander
+Firefly squid
+Lantern shark
+GloFish
+--- 30
 
 [gem]
 Railroad worm
@@ -57,10 +67,9 @@ Sea firefly|vargula|umihotaru
 Spitting shrimp|vomiting shrimp|acanthephyra
 Sergestid shrimp
 Oplophorus
-Firefly squid|watasenia
+Firefly squid|japanese firefly squid|watasenia|sparkling enope squid
 Strawberry squid|histioteuthis
 Dana octopus squid|taningia
-Sparkling enope squid
 Rams horn squid|spirula
 Heteroteuthis
 Chiroteuthis
@@ -86,7 +95,7 @@ Gecko|namib gecko
 Mantis shrimp
 Sea anemone
 Scale worm
-Parchment tube worm|chaetopterus
+Parchment tube worm|chaetopterus|tube worm|tubeworm
 Acorn worm
 Polychaete worm
 Latia|glowing limpet
@@ -113,7 +122,6 @@ Bathyteuthis
 Whiplash squid|mastigoteuthis
 Enoploteuthis
 Pearlside|maurolicus
-Headlight fish|diaphus
 Lanternbelly
 Black dogfish
 Colobonema
@@ -130,3 +138,85 @@ Gnathophausia
 Cypridina
 Metridia
 Keroplatus
+Beetle|glowing beetle
+Snail|sea snail
+Disco clam|electric clam
+Clam
+Turtle|sea turtle
+Frog|tree frog|glowing frog
+Eel|deep sea eel
+Parrot|parakeet
+Rudolph|rudolph the red nosed reindeer|red nosed reindeer
+Axolotl|glow in the dark axolotl|glowing axolotl
+Firefly|glow bug|glowbug|light bug|lampyridae|lightning beetle|lightingbug|litening bug|fireflies
+Jellyfish|deep sea jellyfish|bioluminescent jellyfish|glowing jellyfish|jelly
+Anglerfish|anglar fish|deep sea angler
+Starfish|sea star
+Nudibranch|sea slug|glowing slug
+Glowing sucker octopus|glowing octopus
+Midshipman fish|midshipman
+Portuguese man o' war|man o war|man of war|portuguese man of war|bluebottle
+Fish|deep sea fish
+Dinoflagellate|noctiluca|bioluminescent algae
+Glowworm|glo worm
+Plankton|phytoplankton|bioluminescent plankton
+Flashlight fish|flashlightfish
+Squid|glowing squid
+Shark|glowing shark
+Budgie|budgerigar
+Krill|krill shrimp
+Deepsea Angler|deepsea anglerfish
+fungus gnat|fungus gnat larva|arachnocampa
+Lanternfish|headlight fish|diaphus
+Lantern shark|lanternshark|dwarf lanternshark|lantern sharks
+GloFish|glo fish|glow fish|glowing fish
+Brauer's bristlemouth|garrick|bent tooth lightfish|brauers eye nosed fish
+
+[drop]
+krill shrimp
+deepsea anglerfish
+fungus gnat larva
+Anglerfish|blackfin goosefish
+Squid|firefly squid
+Squid|japanese firefly squid
+Shark|lanternshark
+Shark|lantern shark
+Shark|dwarf lanternshark
+Fish|glofish
+glaucus
+mawsons dragonfish
+banded dragonfish
+dumbo octopus
+Dragonfish|seamoths
+Dragonfish|sculptured dragonfish
+Dragonfish|sculptured seamoth
+frogfish
+striated frogfish
+spotfin frogfish
+glauerts anglerfish
+prickly anglerfish
+cryptic anglerfish
+monk
+black bellied angler
+little dragonfish
+longtail seamoth
+megamouth shark
+giant squid
+blackfin waryfish
+common bobtail
+carol bobtail squid
+pacific bobtail squid
+elegant bobtail squid
+big bottom bobtail squid
+big eyed bobtail squid
+tortuga bobtail squid
+antilles bobtail squid
+savignys brittle star
+sponge brittle star
+elegant brittle star
+angular brittle star
+spiny brittle star
+coralline brittle star
+serpent brittle star
+harlequin brittle star
+ruby brittle star

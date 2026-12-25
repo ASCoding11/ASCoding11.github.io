@@ -115,18 +115,12 @@ koeln
 vilna
 reval
 
-[lure]
-
-[deep]
-
 [gem]
 kotor
 lhasa
 sucre
 beppu
 nukus
-
-[add]
 
 [drop]
 barcelona
@@ -140,3 +134,4 @@ parramatta
 shepparton
 ayers rock
 gaza city
+oslo

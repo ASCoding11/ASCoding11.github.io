@@ -1,5 +1,5 @@
 list: y_withmarshmallow
-# Name a food with marshmallows or whipped cream
+# Name a food or drink with marshmallows or whipped cream in it or on it
 
 [said]
 s'mores
@@ -28,7 +28,67 @@ brownies
 cupcakes
 strawberries and cream
 fudge
-puppy chow
+apple pie
+cheesecake
+whipped cream
+marshmallows
+ice cream
+marshmallow fluff
+--- 30
+root beer float
+eggnog
+chocolate mousse
+mousse
+parfait
+trifle
+cream puff
+eclairs
+chocolate pudding
+banana pudding
+cool whip
+coffee with whipped cream
+cafe mocha
+crepes
+french toast
+belgian waffle
+funnel cake
+angel food cake
+black forest cake
+tres leches cake
+pecan pie
+chocolate cream pie
+banana cream pie
+coconut cream pie
+key lime pie
+french silk pie
+hot fudge sundae
+brownie sundae
+pumpkin spice latte
+peppermint mocha
+whoopie pie
+hostess sno balls
+count chocula
+toasted marshmallows
+dirt cake
+peach cobbler
+marshmallow peeps
+smores pop tarts
+tiramisu
+ice cream cake
+chocolate pie
+strawberry pie
+jello salad
+watergate salad
+s'mores bars
+smores cookie
+chocolate milkshake
+strawberry milkshake
+vanilla milkshake
+shamrock shake
+irish coffee
+cherry pie
+marshmallow popcorn
+yule log
 
 [gem]
 ambrosia salad
@@ -44,7 +104,7 @@ Cherry delight
 Possum pie
 Mud pie|mississippi mud pie
 Fantasy fudge
-Marshmallow popcorn|popcorn balls
+Marshmallow popcorn|popcorn balls|popcorn ball|popcorn balls with marshmallow
 Cocoa Krispies treats
 Fruity Pebbles treats
 Cereal bars|cereal treats
@@ -62,8 +122,6 @@ Schokokuss|schaumkuss
 Zefir
 Iced VoVo
 Scooter Pie
-Marshmallow chicks
-Marshmallow bunnies
 Marshmallow pumpkins
 Idaho Spud bar|idaho spud
 Marshmallow Alpha Bits
@@ -75,7 +133,7 @@ Mallow Oats
 Fruity Yummy Mummy
 Fruit Brute
 Irish coffee
-Cafe mocha
+Cafe mocha|mocha|caffe mocha|mocha latte
 White hot chocolate
 Frozen hot chocolate
 Hot cocoa bomb|hot chocolate bomb
@@ -94,14 +152,13 @@ Java chip frappuccino
 Mocha frappuccino
 Caramel frappuccino
 Smores frappuccino
-McCafe frappe
 Candied yams with marshmallows|yams with marshmallows
 Dutch baby
 Smores pancakes
 Smores waffles
 Smores French toast
 Chiffon cake
-Roll cake|japanese roll cake
+Roll cake|japanese roll cake|swiss roll|cake roll|roulade
 Charlotte russe|charlotte
 Princess cake|prinsesstarta
 Semla|semlor
@@ -125,9 +182,9 @@ Punch bowl cake
 Lemon icebox pie
 Chocolate icebox pie
 Eclair cake
-No bake cheesecake
+No bake cheesecake|no bake cheese cake
 Oreo delight|oreo dessert
-Dirt pudding
+Dirt pudding|dirt cups|worms and dirt|dirt dessert
 Ice cream pie
 Chocolate pie
 Strawberry pie
@@ -140,7 +197,7 @@ Smores milkshake
 Lucky Charms milkshake
 Smores hot chocolate
 Fruity Pebbles milkshake
-Yule log|buche de noel
+Yule log|buche de noel|log cake|chocolate log
 Rocky road bark
 Smores bark
 Corn flake wreaths|christmas wreath cookies
@@ -161,9 +218,8 @@ Fresh fruit with whipped cream
 Whipped cream frosting
 Cool Whip frosting
 Marshmallow frosting
-Chocolate mousse cake
+Chocolate mousse cake|mousse cake
 Strawberry mousse
-Pudding parfait
 Hot fudge brownie
 Smores pie
 Rocky road pie
@@ -183,7 +239,7 @@ Mango float
 Cookie dough sundae
 Strawberry waffles
 Chocolate milkshake
-Strawberry milkshake
+Strawberry milkshake|strawberry shake
 Vanilla milkshake
 Malted milkshake
 Mint chocolate chip milkshake
@@ -193,3 +249,249 @@ Peanut butter milkshake
 Banana milkshake
 Coffee milkshake
 Pumpkin milkshake
+Apple pie|apple pie with whipped cream
+Cheesecake|cheese cake|strawberry cheesecake|cheesecake with whipped cream
+Chocolate mousse|chocolate moose
+Cherry pie
+Blueberry pie
+Peach cobbler|cobbler|apple cobbler|berry cobbler
+Peach pie
+Oreo pie|oreo cream pie|cookies and cream pie
+Butterfinger pie
+Berries and cream|berries and whipped cream|berries with cream
+Fried ice cream
+Marshmallow cake
+Marshmallow cupcakes
+Marshmallow candy|marshmallow candies|marshmallow sweets
+Marshmallow popsicle
+Marshmallow twists|marshmallow ropes|marshmallow cables
+Flumps|flump
+Marshmallow snowman|marshmallow snowmen
+Marshmallow eggs|easter marshmallow eggs
+Caramel frappe
+Crepe cake|mille crepe cake|mille crepe
+Chocolate lasagna|chocolate delight
+Hot caramel apple cider|caramel apple spice|caramel apple cider
+Toasted marshmallow shake|marshmallow milkshake|toasted marshmallow milkshake
+Sundae cone|drumstick
+Marshmallow cereal|cereal marshmallows|marshmallow cereals
+Pumpkin roll
+ice cream sundae|caramel sundae|coconut sundae|cinnamon sundae|coffee sundae|cranberry sundae|chocolate chip sundae|cookies and cream sundae|chocolate peanut butter sundae|chocolate mint sundae|cookie butter sundae|chai sundae|salted caramel sundae|waffle cone sundae|fudge sundae|sundaes|ice cream sunday|sunday
+parfait|caramel parfait|cherry parfait|coconut parfait|cinnamon parfait|coffee parfait|cranberry parfait|chocolate chip parfait|cookies and cream parfait|chocolate peanut butter parfait|chocolate mint parfait|cookie butter parfait|chai parfait|salted caramel parfait|chocolate parfait|pudding parfait
+trifle|caramel trifle|cherry trifle|coconut trifle|cinnamon trifle|coffee trifle|cranberry trifle|chocolate chip trifle|cookies and cream trifle|chocolate peanut butter trifle|chocolate mint trifle|cookie butter trifle|chai trifle|salted caramel trifle|trifle cake|trifle salad|trifle bowl salad
+icebox cake|caramel icebox cake|cherry icebox cake|coconut icebox cake|cinnamon icebox cake|coffee icebox cake|cranberry icebox cake|chocolate chip icebox cake|cookies and cream icebox cake|chocolate peanut butter icebox cake|chocolate mint icebox cake|cookie butter icebox cake|chai icebox cake|salted caramel icebox cake|lime icebox cake|mango icebox cake
+hot fudge sundae|chocolate sundae
+S'mores cake|smores bundt cake|smores pound cake|smores sheet cake|smores layer cake|smores loaf cake
+Rocky road cake|rocky road sheet cake|rocky road layer cake
+frappuccino|coffee frappuccino|bottled frappuccino|tea frappuccino|espresso frappuccino|frappuccino light|mccafe frappe
+cream puff|cream puff japanese|czech cream puff|persian cream puff|bavarian cream puff|cream puff swan|chocolate cream puff
+Marshmallows|marshmallow on a stick|mini marshmallows|pascall marshmallows|marshmellos|marsh mellow|marshmello
+jet-puffed|jet puffed marshmallows
+hostess sno balls|sno balls|snowballs|hostess snowballs|snoballs|snowball
+s'mores|campfire smores|s mores on a stick|smores kit|a smore|s mores|smoar
+fried s'mores|deep fried s mores
+smores bars|hersheys smores
+mallomars|mallowmars
+mallo cup|boyer mallo cup|mallow cup|mallow cups|mallo cups
+pinwheels|marshmallow pinwheel
+Berry chantilly cake|berry chantilly
+rice krispies treats|rice krispie treat on a stick|marshmallow treats|rice krispies|rice krispie|rice crispies|rice crispy|rice crispie treats|krispie treats|krispy treats|rice krispie bars
+krembo|chocolate coated marshmallow treats|israeli krembo
+tunnock's teacake|teacake biscuit|teacake|toasted teacake|teacake bread|teacakes|tea cake
+chocolate covered marshmallows|chocolate dipped marshmallow|chocolate dipped marshmallows
+marshmallow fluff|peanut butter fluff
+fluffernutter|peanut butter and fluff|peanut butter and marshmallow|peanut butter marshmallow|marshmallow sandwich|fluff sandwich|peanut butter and marshmallow sandwich
+strawberry shortcake|strawberry shortcake cup|strawberry shortcake on a stick
+Marshmallow donut|toasted marshmallow donut|marshmallow filled donut|marshmallow glazed donut|marshmallow frosted donut|marshmallow cake donut|marshmallow sprinkle donut
+rocky road fudge|rocky road slice|rocky road fridge cake
+marshmallow brownies|smores brownie
+strawberries and cream|fraises a la chantilly|fresas con crema chantilly
+marshmallow peeps|marshmallow chicks|marshmallow bunnies|easter peeps
+whipped cream|chantilly cream|creme chantilly
+root beer float|float|coke float
+tres leches cake|tres leches|pastel de tres leches
+marshmallow santa|chocolate marshmallow santa
+hot chocolate|cocoa|coco|hot coco|hot choclate|hot cocoa with marshmallows|hot chocolate with whipped cream|cup of cocoa
+sweet potato casserole|yams|sweet potatoes|sweet potato|yam casserole|sweet potato souffle|mashed sweet potatoes|sweet potatoes with marshmallows|sweet potato pie with marshmallows|sweet potatoe casserole
+puppy chow|muddy buddies|muddy buddy
+marshmallow fruit dip|fruit dip
+dirt cake|oreo dirt cake
+Coffee with whipped cream|iced coffee with whipped cream
+smores pop tarts|smore pop tart
+moon pie|moon pies chocolate
+Smores cookie|smore cookies
+brownie sundae|brownie a la mode
+milkshake|shake|milk shake|shakes
+ice cream|ice cream with whipped cream|ice cream cone
+chocolate cream pie|cream pie|chocolate cream pies
+key lime pie|keylime pie
+Bubble waffle sundae|bubble waffle|egg waffle
+charleston chew|charlston chew
+
+[drop]
+teacake|toasted teacake
+teacake|teacake bread
+s'mores|campfire
+stanford marshmallow experiment
+mallorca cheese
+malloreddus
+malloreddus alla campidanese
+mallorcan soup
+mallorca
+mallorca bread
+ensaimada de mallorca
+coca mallorquina
+mallorca bun
+oeuf parfait
+uf parfait
+parfait glace
+sundae sausage
+abai sundae
+sobrasada de mallorca
+empanada mallorquina
+jute mallow stew
+stuffed mallow
+marshmallow root tea
+whipped tahini
+whipped matcha
+whipped milk tea
+dalgona coffee
+egg cream
+hot beef sundae
+bacon sundae
+cadbury snack shortcake
+shortcake pastry
+caramel shortcake
+yorkshire teacake
+ambrosia cheese
+brazilian ambrosia
+big cherry
+kuchen
+strawberries and cream cheese
+fried lucky charms
+fried banana split
+dippin dots sundae
+baklava sundae
+lindt lindor strawberries and cream
+strawberry shortcake cookie
+lucky charms cookie
+chantilly cookies
+banana split donut
+strawberry shortcake donut
+caramel sundae
+coconut sundae
+cinnamon sundae
+coffee sundae
+cranberry sundae
+chocolate chip sundae
+cookies and cream sundae
+chocolate peanut butter sundae
+chocolate mint sundae
+cookie butter sundae
+chai sundae
+salted caramel sundae
+waffle cone sundae
+fudge sundae
+caramel parfait
+cherry parfait
+coconut parfait
+cinnamon parfait
+coffee parfait
+cranberry parfait
+chocolate chip parfait
+cookies and cream parfait
+chocolate peanut butter parfait
+chocolate mint parfait
+cookie butter parfait
+chai parfait
+salted caramel parfait
+chocolate parfait
+caramel trifle
+cherry trifle
+coconut trifle
+cinnamon trifle
+coffee trifle
+cranberry trifle
+chocolate chip trifle
+cookies and cream trifle
+chocolate peanut butter trifle
+chocolate mint trifle
+cookie butter trifle
+chai trifle
+salted caramel trifle
+trifle cake
+trifle salad
+caramel icebox cake
+cherry icebox cake
+coconut icebox cake
+cinnamon icebox cake
+coffee icebox cake
+cranberry icebox cake
+chocolate chip icebox cake
+cookies and cream icebox cake
+chocolate peanut butter icebox cake
+chocolate mint icebox cake
+cookie butter icebox cake
+chai icebox cake
+salted caramel icebox cake
+lime icebox cake
+mango icebox cake
+chocolate sundae
+smores bundt cake
+smores pound cake
+smores sheet cake
+smores layer cake
+smores loaf cake
+rocky road sheet cake
+rocky road layer cake
+coffee frappuccino
+bottled frappuccino
+tea frappuccino
+espresso frappuccino
+frappuccino light
+cream puff japanese
+czech cream puff
+persian cream puff
+bavarian cream puff
+cream puff swan
+chocolate cream puff
+marshmallow on a stick
+mini marshmallows
+pascall marshmallows
+jet puffed marshmallows
+sno balls
+campfire smores
+s mores on a stick
+smores kit
+deep fried s mores
+hersheys smores
+mallowmars
+boyer mallo cup
+marshmallow pinwheel
+berry chantilly
+rice krispie treat on a stick
+marshmallow treats
+chocolate coated marshmallow treats
+teacake biscuit
+teacake
+chocolate dipped marshmallow
+peanut butter fluff
+peanut butter and fluff
+peanut butter and marshmallow
+peanut butter marshmallow
+strawberry shortcake cup
+strawberry shortcake on a stick
+toasted marshmallow donut
+marshmallow filled donut
+marshmallow glazed donut
+marshmallow frosted donut
+marshmallow cake donut
+marshmallow sprinkle donut
+rocky road slice
+rocky road fridge cake
+smores brownie
+fraises a la chantilly
+fresas con crema chantilly
+chantilly cream
+creme chantilly
+puppy chow

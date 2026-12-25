@@ -35,6 +35,28 @@ Amsterdam
 Prague
 Stockholm
 --- 30
+Miami
+Munich
+Baltimore
+Cleveland
+Hamburg
+Frankfurt
+Budapest
+Lisbon
+Istanbul
+Brussels
+Vancouver
+Copenhagen
+Warsaw
+Naples
+Seattle
+Sydney
+Dubai
+Mumbai
+Delhi
+Bangkok
+Buenos Aires
+Osaka
 
 [gem]
 Pyongyang
@@ -230,3 +252,35 @@ Bello
 Itagüí|itagui
 Envigado
 San Miguelito
+Meerut
+Astana|nur sultan
+Philadelphia|philly
+Istanbul|instanbul|istambul
+Budapest|budapast|budapesht
+Bengaluru|bangalor|banglore
+New York City|big apple|new york subway
+San Francisco|san fran|sf|bart
+Los Angeles|los angelos|los angeles metro
+Kolkata|calcuta
+Mumbai|bombay
+Medellin|medillin|medelin
+Copenhagen|copenhagan|copenhaggen
+Bucharest|bucarest|bucherest
+Warsaw|warszawa
+Sao Paulo|san paulo|sao paolo
+Rio de Janeiro|rio de janiero
+Buenos Aires|bueno aires|buenos aries
+Kuala Lumpur|kl|kuala lampur|kuala lumper
+Saint Petersburg|st petersberg
+Kyiv|kyev
+Thessaloniki|thessalonika|salonica
+Guangzhou|canton|guangzou
+Tehran|teheran|tehren
+Marseille|marseilles|marsaille
+Lisbon|lisboa
+Munich|munchen|munic
+Pyongyang|pyonyang|pyong yang
+Riyadh|riyad|riyadth
+Algiers|algeirs
+Santo Domingo|santa domingo
+Honolulu|honalulu

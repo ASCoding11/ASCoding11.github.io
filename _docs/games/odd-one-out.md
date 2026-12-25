@@ -40,6 +40,9 @@ type, add a `defProp` line (and `{elig: false}` for things players shouldn't tur
 `hunterRoom` for the waiting room outside the map) and add it to `MAPS`; keep every placed object where a player can
 walk up to it.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **Maps** (`MAPS`, in the order the Map switches show them): Starlight Galleria (a shopping mall; short name Mall),
 Willow Lane (a house with a garage and a yard; House), Brightside Office (Office) and, since December 2026, Kapok
 Creek (an expedition camp in a rainforest clearing; Jungle) and Comet Clipper (a starship; Ship). The practice
@@ -322,3 +325,11 @@ game's own renderer into a small render target (no second WebGL context). A test
 item lists and `figShot`/`toolShot` for contact sheets) and `__ph.wdSync`. It has Spanish: its words, prop names and
 Wardrobe items are in `odd-one-out/es.js` (lang.js; map names and the signs inside the maps stay in English), with a
 Language switch in Settings and the pause menu; prop names are translated on each page when shown, never sent.
+
+**Phone screen, hunter waiting (December 2026):** upright, the "You're a hunter" box starts at 208 px, below the three buttons
+on the right (Menu, Scores, Skip wait); at 180 px it covered Skip wait. If a button is added there, move the box too. Fire,
+Lock/Turn and Skip wait have dark text (white on teal or orange was 2.5:1), and the menu's map, bot and rule buttons are
+38 px high on a touch screen.
+
+**Two controls lists (December 2026):** Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and one for keys
+(`dl.keys.kbOnly`), and the first line of How to play has both versions too. When a control changes, change both.

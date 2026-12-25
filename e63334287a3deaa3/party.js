@@ -400,13 +400,14 @@
     return booting;
   }
 
+  function n0(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
   function live(val) {
     var out = [], t = now();
     Object.keys(val || {}).forEach(function (k) {
       var v = val[k];
-      if (!v || typeof v !== 'object' || t - (+v.ts || 0) > STALE) return;
+      if (!v || typeof v !== 'object' || t - n0(v.ts) > STALE) return;
       if (k !== uid) { learnAv(k, v.av); learnNt(k, v.nt); }
-      out.push({ uid: k, n: cleanName(v.n) || 'Player', c: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#4A5751', j: +v.j || +v.ts || 0, pk: typeof v.pk === 'string' ? v.pk : '', go: v.go && typeof v.go === 'object' ? v.go : null, kick: kickList(v.kick, t), pub: v.pub === 1 });
+      out.push({ uid: k, n: cleanName(v.n) || 'Player', c: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#4A5751', j: n0(v.j) || n0(v.ts), pk: typeof v.pk === 'string' ? v.pk : '', go: v.go && typeof v.go === 'object' ? v.go : null, kick: kickList(v.kick, t), pub: v.pub === 1 });
       voteRead(out[out.length - 1], v, t);
     });
     out.sort(function (a, b) { return a.j - b.j || (a.uid < b.uid ? -1 : 1); });
@@ -417,7 +418,7 @@
     var a = Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.keys(v).map(function (k) { return v[k]; }) : []), out = [];
     for (var i = 0; i < a.length && i < 16 && out.length < MAX; i++) {
       var e = a[i]; if (!e || typeof e !== 'object' || typeof e.u !== 'string' || !/^[A-Za-z0-9_-]{6,64}$/.test(e.u)) continue;
-      var kt = +e.t || 0; if (kt > t - KICK_TTL && kt < t + 30000) out.push({ u: e.u, t: kt });
+      var kt = n0(e.t); if (kt > t - KICK_TTL && kt < t + 30000) out.push({ u: e.u, t: kt });
     }
     return out;
   }
@@ -585,7 +586,7 @@
     // A new launch from the leader that happened while we were in the party: go there too.
     if (L && L.uid !== uid && L.go && okRoom(L.go.r)) {
       var key = L.uid + ':' + L.go.id + ':' + L.go.t;
-      if (!handled[key] && (+L.go.t || 0) >= myJ - 2000 && now() - (+L.go.t || 0) < 120000) {
+      if (!handled[key] && n0(L.go.t) >= myJ - 2000 && now() - n0(L.go.t) < 120000) {
         handled[key] = 1;
         var g = byKey(L.go.g);
         if (g) { say(g.solo ? T('{n} opened {g} for the party.', { n: L.n, g: g.n }) : L.n + ' started ' + g.n + '. Joining room ' + L.go.r + '…'); launch(g, L.go.r); }
@@ -764,12 +765,12 @@
   function voteRead(m, v, t) {
     var a = v.vt, b = v.vv, w = v.vw;
     if (a && typeof a === 'object' && Array.isArray(a.o)) {
-      var st = +a.t || 0, en = +a.e || 0;
+      var st = n0(a.t), en = n0(a.e);
       var o = a.o.filter(function (k, i) { return typeof k === 'string' && (k === 'rnd' || byKey(k)) && a.o.indexOf(k) === i; });
       if (o.length >= 3 && o.length <= 5 && o.length === a.o.length && en - st >= 5000 && en - st <= 30000 && st < t + 30000 && en > t - 60000) m.vt = { t: st, e: en, o: o };
     }
     if (b && typeof b === 'object' && typeof b.v === 'string' && b.v.length <= 80 && typeof b.c === 'string' && b.c.length <= 4) m.vv = { v: b.v, c: b.c };
-    if (w && typeof w === 'object' && typeof w.v === 'string' && w.v.length <= 80 && byKey(w.w)) m.vw = { v: w.v, w: w.w, n: Math.max(0, Math.min(MAX, +w.n || 0)), tie: w.tie === 1, r: w.r === 1 };
+    if (w && typeof w === 'object' && typeof w.v === 'string' && w.v.length <= 80 && byKey(w.w)) m.vw = { v: w.v, w: w.w, n: Math.max(0, Math.min(MAX, n0(w.n))), tie: w.tie === 1, r: w.r === 1 };
   }
   function voteState(s) { if (vote.mine) s.vt = vote.mine; if (vote.ballot) s.vv = vote.ballot; if (vote.won) s.vw = vote.won; }
   function voteReset() { vote.mine = vote.ballot = vote.won = vote.setup = null; vote.sig = ''; voteTimer(false); }

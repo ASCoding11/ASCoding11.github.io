@@ -70,13 +70,16 @@ people" until it opens, except its notes file and README line.
 - [ ] 3D games using three.js load `../autores.js` straight after `three.min.js`, so they drop resolution automatically on slow laptops (see `_docs/site/autores.md`).
 - [ ] The shared model maker, `../modelkit.js`, makes people, crowds and props for 3D games, and `../carkit.js` on top of it makes cars (see `.claude/skills/game-models/SKILL.md`); look there before building a character out of boxes and capsules. Not for blocky games: those get plain box people (section 1).
 - [ ] In a new 3D game, anyone who walks, runs, jumps, fights or dances moves with `../motionkit/` (see `.claude/skills/character-animation/SKILL.md`). Give each game its own character text, tuned in Motion Lab (ascoding11.com/motion-lab), so no two games jump or punch the same way.
+- [ ] Leaving the app: in solo play the pause menu opens when a phone hides the page (`visibilitychange`), and every clock leaves out the time away. Test it with a 10-minute absence. Online play never pauses.
 - [ ] Make it playable on a phone: on-screen touch controls shown only on touch screens (see how Shell Crackers or Kartwheel do it), with nothing overlapping in portrait or with the phone sideways. Then add it to the phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and a 560 × 350 thumbnail in `e63334287a3deaa3/m/thumbs/`.
+- [ ] Two iPhone things the test browser won't show: a text box or picker under 16 px makes Safari zoom in when it is tapped and stay zoomed, so give it 16 px inside `@media (pointer:coarse)`; and sideways, nothing sits under the notch, so use `env(safe-area-inset-left)` and `env(safe-area-inset-right)` for anything near the sides.
 
 ### Hooking it into the site
 
 - [ ] When it opens to everyone: a card in `e63334287a3deaa3/index.html`, `<meta name="robots" content="index,follow">`, a canonical link to its ascoding11.com address and an entry in `sitemap.xml` (secret, preview and archived games stay `noindex` and out of the sitemap; see Games in `CLAUDE.md`).
 - [ ] Add its name (lower case, dashes) and its folder to the `GO` list at the top of `404.html`, so its own address, ascoding11.com/<name>, opens it: the address bar shows it while the game is open (see `_docs/site/typed-game-addresses.md`). Check with `node .claude/scripts/address_check.mjs`.
 - [ ] Load the shop inside the game: `<script src="/e63334287a3deaa3/gameshop.js" data-game="<folder>" defer></script>` (see `_docs/site/gameshop.md` for where its button goes). Looks are only ever won by chance, in drops, never picked and bought; a game that draws its own looks asks `GameShop` which ones the player has. `shop/tests/gameshop.test.mjs` fails for a game with a card and no tag.
+- [ ] Add its folder to `OWN` in `e63334287a3deaa3/keepsave.js`, with how its storage keys start, so an old tab never saves over a newer one (see `_docs/site/keepsave.md`).
 - [ ] If the game shows ads, follow the existing `AD_SLOT` pattern and leave `AD_SLOT` empty; Arjun fills it in, and load `/adrefresh.js` in the `<head>`. Mark in-game touch buttons that aren't inside `#touch` with `data-no-ad-refresh`, so tapping them during play never reloads an ad.
 
 ### Telling people

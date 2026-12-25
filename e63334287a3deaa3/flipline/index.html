@@ -51,7 +51,7 @@ body.touch #pauseBtn svg{width:24px;height:24px}
 #hint{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(9,12,32,.88);border:2px solid var(--cyan);border-radius:12px;padding:8px 16px;font-weight:800;font-size:15px;text-align:center;box-shadow:var(--sh);max-width:min(92vw,560px)}
 #hint kbd,.keys kbd{font-family:var(--f-b);font-weight:900;background:var(--glass-2);border:2px solid var(--edge);border-bottom-width:3px;border-radius:7px;padding:0 6px;font-size:13px;color:var(--txt)}
 body.touch .kbonly{display:none!important}
-body:not(.touch) .touchonly{display:none!important}
+body:not(.touch) .touchonly,body:not(.pad) .padonly,body.pad .formerly .kbonly,body.pad .formerly .touchonly{display:none!important}
 #levelBar{position:absolute;left:50%;bottom:max(10px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(60vw,520px);height:8px;border:2px solid var(--edge);border-radius:999px;background:rgba(9,12,32,.8);overflow:hidden}
 #levelBar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan-d),var(--cyan));box-shadow:0 0 8px var(--cyan)}
 #levelBar:not([hidden])~#hint{bottom:max(34px,calc(env(safe-area-inset-bottom) + 26px))}
@@ -177,6 +177,7 @@ details.help b{color:var(--txt)}
   #results .btn{min-height:40px}
 }
 @media (prefers-reduced-motion:reduce){.btn{transition:none}#logo .run{display:none}}
+@media (pointer:coarse){#edCode,#edShare,#edLoad{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>
@@ -220,7 +221,7 @@ details.help b{color:var(--txt)}
         <circle cx="356" cy="113" r="13" fill="#36e7ff" opacity=".28"/><circle cx="356" cy="113" r="6" fill="#f4fdff"/>
       </svg>
       <p class="tagline">Hold to ride. Hold in the air to flip. Land it clean.</p>
-      <p class="formerly"><span class="kbonly">Press Space to ride now</span><span class="touchonly">Press and hold the city to ride now</span> · formerly Chromeline</p>
+      <p class="formerly"><span class="kbonly">Press Space to ride now</span><span class="touchonly">Press and hold the city to ride now</span><span class="padonly">Controller connected</span> · formerly Chromeline</p>
       <div class="grid2">
         <button class="btn clay mode" id="mEndless" type="button"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 16c3-8 6-8 8 0s5 8 8 0" fill="none" stroke="#2b2230" stroke-width="2.6" stroke-linecap="round"/></svg></span><span><b>Endless</b><span id="mEndlessS" data-noi18n>best 0 m</span></span></button>
         <button class="btn teal mode" id="mDaily" type="button"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3" fill="none" stroke="#2b2230" stroke-width="2.4"/><path d="M4 10h16M9 3v4M15 3v4" stroke="#2b2230" stroke-width="2.4" stroke-linecap="round"/></svg></span><span><b>Daily run</b><span id="mDailyS" data-noi18n>same course for everyone</span></span></button>
@@ -240,7 +241,7 @@ details.help b{color:var(--txt)}
           <li><b>Gems</b> sit inside loops, over big jumps and under ceilings: some can only be reached by riding the loop.</li>
           <li><b>Loops</b> need speed: keep the gas on all the way round. Glowing chevrons are <b>boost strips</b>; cracked amber platforms drop away, so don’t stop on them.</li>
           <li>Moving traps and laser gates are timed for a bike at a good pace: keep your speed up and they open for you.</li>
-          <li><span class="kbonly"><kbd>R</kbd> restarts, <kbd>Esc</kbd> pauses.</span><span class="touchonly">After a crash, tap to go again.</span></li>
+          <li><span class="kbonly"><kbd data-pad-name="y">R</kbd> restarts, <kbd data-pad-name="menu">Esc</kbd> pauses.</span><span class="touchonly">After a crash, tap to go again.</span></li>
         </ul>
       </details>
       <p class="credit">Inspired by Lucas Goldberg</p>
@@ -321,6 +322,7 @@ details.help b{color:var(--txt)}
   <section id="pause" class="overlay dim center" hidden>
     <div class="card" style="width:min(380px,100%)">
       <h2>Paused</h2>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn clay" id="pResume" type="button">Resume</button>
         <button class="btn" id="pRestart" type="button">Restart</button>
@@ -345,6 +347,7 @@ details.help b{color:var(--txt)}
   <div id="toast" hidden data-noi18n></div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // ==CORE==
 // Everything that decides what happens: the bike, the track, the modules and levels, scoring, the checker and the bot.
@@ -1836,7 +1839,7 @@ function restart(){
   AU.song(THEMES.indexOf(place()));
   if(G.held&&G.mode!=='demo')beginRun(performance.now());
 }
-function readyHint(){return touchUI?TX('Touch and hold to ride. Hold in the air to flip'):TX('Hold {k} to ride. Hold it in the air to flip',{k:keyName('go')})}
+function readyHint(){return touchUI&&!PAD.on?TX('Touch and hold to ride. Hold in the air to flip'):TX('Hold {k} to ride. Hold it in the air to flip',{k:keyName('go')})}
 function beginRun(t){if(G.phase!=='ready')return;G.phase='run';G.rt=t;G.startT=t;G.inQ.push({t,c:G.inC});setHint('');AU.S.go()}
 function camLead(){return Math.min(W/PPM*0.2,7)} // hard update: the bike sits further left, so more of the track ahead is in view (was 0.17 of the width, at most 5 m)
 function snap(s,o){o.x=s.x;o.y=s.y;o.a=s.a;o.dR=s.dR;o.dF=s.dF;o.t=s.t;return o}
@@ -1897,7 +1900,7 @@ function handleEvents(s){
       case'gem':{AU.S.coin();const c=G.tr.gems[e.i];G.minis.push({x:c.x,y:c.y+0.3,t:0,text:'+'+e.pts,col:GEM_C});for(let i=0;i<6;i++){const a=i/6*TAU;emit(c.x,c.y,Math.cos(a)*2.5,Math.sin(a)*2.5,0.35,0.08,GEM_C,2)}break}
       case'crown':{AU.S.loop(4);const c=G.tr.gems[e.i];pop(TX('Crown!')+'  ×'+e.rm,'#ffc83a',true);confetti(c.x,c.y,14);break}
       case'coin':G.runCoins++;AU.S.coin();{const c=G.tr.coins[e.i];for(let i=0;i<6;i++){const a=i/6*TAU;emit(c.x,c.y,Math.cos(a)*2.5,Math.sin(a)*2.5,0.35,0.08,'#ffc83a',2)}}break;
-      case'crash':AU.S.crash();if(fx())G.shake=0.8;G.flash=0;dust(s.x,s.y-0.4,fx()?18:6,4,'#ff6b85');dust(s.x,s.y-0.4,fx()?10:3,3,'#f4fdff');save.tot.crashes++;G.endAt=performance.now()+1100;setHint(touchUI?TX('Tap to go again'):TX('{k} to go again',{k:keyName('go')}));break;
+      case'crash':AU.S.crash();if(fx())G.shake=0.8;G.flash=0;dust(s.x,s.y-0.4,fx()?18:6,4,'#ff6b85');dust(s.x,s.y-0.4,fx()?10:3,3,'#f4fdff');save.tot.crashes++;G.endAt=performance.now()+1100;setHint(touchUI&&!PAD.on?TX('Tap to go again'):TX('{k} to go again',{k:keyName('go')}));break;
       case'finish':AU.S.finish();confetti(s.x,s.y+1,40);G.endAt=performance.now()+900;break;
     }
   }
@@ -1982,7 +1985,7 @@ function showResults(sum,earned,newBest,medals,medalsNew,chMsgs,feats){
   if(s.crash)add(TX('Watch the crash'),'sm',()=>startReplay());
   if(G.mode==='custom')add(TX('Edit'),'sm',()=>openEditor());
   add(TX('Menu'),'sm',()=>toMenu());
-  $('resKey').textContent=touchUI?TX('Tap anywhere else to go again'):TX('{k} or {r} to go again',{k:keyName('go'),r:keyName('restart')});
+  $('resKey').textContent=PAD.on?'':touchUI?TX('Tap anywhere else to go again'):TX('{k} or {r} to go again',{k:keyName('go'),r:keyName('restart')});
   $('results').hidden=false;$('hud').hidden=false;setHint('');
 }
 function restartSame(){if(G.mode==='endless')newRun('endless');else restart()}
@@ -2125,9 +2128,22 @@ const KB=Keybinds.create({game:'flipline',actions:[
   {id:'go',label:'Gas / flip',note:'On the ground: hold to ride, let go to coast. In the air: hold to flip backwards',group:'Ride',keys:['Space','ArrowUp','KeyW']},
   {id:'restart',label:'Restart',group:'Ride',keys:['KeyR']},
   {id:'pause',label:'Pause',group:'Ride',keys:['Escape','KeyP']}],classes:{button:'btn sm',primary:'btn clay sm'}});
-function keyName(a){try{return KB.short(a)}catch(e){return a}}
+function keyName(a){if(PAD.on)return PAD.name(a==='go'?'a':'y');try{return KB.short(a)}catch(e){return a}}
 const keys=new Set();let ptrs=new Set(); // one button (1.54): the gas on the ground, a backflip in the air
-function computeHeld(){return KB.held('go',keys)||ptrs.size>0}
+// controllers (../controls.js), read at the top of every frame: a press happened somewhere since the last
+// one, so it counts from halfway (padT)
+let padGo=0,padT=0;
+const PAD=Controls.pad({
+  playing:()=>G.mode!=='demo'&&G.mode!=='menu'&&!G.paused&&(G.replay||!G.shown)&&overlaysClosed()&&$('results').hidden,
+  buttons:{a:'go',b:'go',x:'go',rt:'go',rb:'go',up:'go',y:'restart'},
+  press:(k,on)=>{if(k==='go'){padGo=Math.max(0,padGo+(on?1:-1));inputChanged(padT||performance.now())}else if(on)again()},
+  labels:{go:'Gas / flip',restart:'Restart'},
+  pause:()=>{if(G.replay){padGo++;inputChanged(performance.now());padGo=0;inputChanged(performance.now())}else pause()},resume,
+  back:()=>{if(!$('results').hidden){toMenu();return}return false},
+  first:'#pResume,#resBtns button,#mEndless,#lvList .lv:not([disabled]),#garage [data-tab][aria-selected=true],#sMusic,#edRide',
+  change:on=>{if(on)AU.resume();if(G.phase==='ready'&&!G.paused&&G.mode!=='demo'&&G.mode!=='menu')setHint(readyHint())}
+});
+function computeHeld(){return KB.held('go',keys)||ptrs.size>0||padGo>0}
 function computeLean(){return 0}
 function inputChanged(t){const h=computeHeld(),l=computeLean(),c=FL.inCode(h,l);if(c===G.inC)return;const pressed=h&&!G.held;G.held=h;G.inC=c;AU.resume();
   if(G.replay){if(pressed){G.replay=null;setHint('');$('results').hidden=false}return}
@@ -2144,17 +2160,19 @@ function onlyMenu(){return['levels','garage','chal','settings','editor','pause',
 function quickStart(){AU.resume();hideAll();newRun('endless')}
 $('menu').addEventListener('pointerdown',e=>{if(e.target!==$('menu'))return;e.preventDefault();quickStart();ptrs.add(e.pointerId);try{cv.setPointerCapture(e.pointerId)}catch(_){}inputChanged(e.timeStamp||performance.now())});
 function overlaysClosed(){return['menu','levels','garage','chal','settings','editor','pause'].every(id=>$(id).hidden)}
+function again(){if(G.replay){G.replay=null}if(G.s&&(G.s.crash||G.s.done)&&!G.shown)endRun(true);restartSame()}
 addEventListener('keydown',e=>{
   if(KB.busy())return;if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
   const acts=KB.actionsFor(e.code);
   if(acts.includes('go')&&!$('menu').hidden&&onlyMenu()&&!e.repeat){e.preventDefault();quickStart();keys.add(e.code);inputChanged(e.timeStamp||performance.now());return}
   if(acts.includes('go')){if(!overlaysClosed())return;e.preventDefault();if(e.repeat)return;keys.add(e.code);inputChanged(e.timeStamp||performance.now());return}
-  if(acts.includes('restart')&&G.mode!=='menu'&&G.mode!=='demo'&&overlaysClosed()){e.preventDefault();AU.resume();if(G.replay){G.replay=null}if(G.s&&(G.s.crash||G.s.done)&&!G.shown)endRun(true);restartSame();return}
+  if(acts.includes('restart')&&G.mode!=='menu'&&G.mode!=='demo'&&overlaysClosed()){e.preventDefault();AU.resume();again();return}
   if(acts.includes('pause')||e.code==='Escape'){e.preventDefault();if(!$('pause').hidden)resume();else if(G.mode!=='demo'&&G.mode!=='menu'&&overlaysClosed()&&!G.shown)pause();else if(e.code==='Escape')backFromOverlay();return}
   if(e.code==='Backquote'&&TEST)G.dbg=!G.dbg;
 });
 addEventListener('keyup',e=>{keys.delete(e.code);if(KB.is('go',e.code))inputChanged(e.timeStamp||performance.now())});
-addEventListener('blur',()=>{keys.clear();ptrs.clear();inputChanged(performance.now());if(G.phase==='run'&&!G.shown&&G.mode!=='demo')pause()});
+Controls.letGo(()=>{keys.clear();ptrs.clear();padGo=0;inputChanged(performance.now())});
+addEventListener('blur',()=>{if(G.phase==='run'&&!G.shown&&G.mode!=='demo')pause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){AU.suspend(true);if(G.phase==='run'&&!G.shown&&G.mode!=='demo')pause()}else if(!G.paused)AU.suspend(false)});
 cv.addEventListener('pointerdown',e=>{e.preventDefault();ptrs.add(e.pointerId);try{cv.setPointerCapture(e.pointerId)}catch(_){}inputChanged(e.timeStamp||performance.now())});
 const up=e=>{if(ptrs.delete(e.pointerId))inputChanged(e.timeStamp||performance.now())};
@@ -2270,6 +2288,7 @@ $('edLoadBtn').onclick=()=>{const v=$('edLoad').value.trim();try{if(!v.startsWit
 // ======================= LOOP =======================
 function frame(now){
   requestAnimationFrame(frame);
+  padT=(now+Math.max(lastFrame,now-34))/2;PAD.poll();padT=0;
   let dt=(now-lastFrame)/1000;lastFrame=now;if(dt>0.1)dt=0.1;if(dt<0)dt=0;
   fpsN++;fpsT+=dt;if(fpsT>=1){fps=fpsN;fpsN=0;fpsT=0}
   if(!G.paused&&G.s&&!G.manual){

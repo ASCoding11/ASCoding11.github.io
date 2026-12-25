@@ -24,6 +24,18 @@ New Zealand All Blacks
 Golden State Valkyries
 Winnipeg Blue Bombers
 Salford Red Devils
+Crimson Tide
+Blue Devils
+Scarlet Knights
+Orange
+Red Raiders
+Golden Gophers
+Golden Bears
+Yellow Jackets
+Big Red
+Green Wave
+--- 30
+Golden Eagles
 
 [gem]
 Pensacola Blue Wahoos
@@ -42,11 +54,9 @@ Golden Knights
 Red Wings
 Blackhawks
 Blue Jackets
-Blues
 Reds
 Browns
 White Sox
-Golden State
 Liverpool Reds
 Manchester United Red Devils|Red Devils
 Belgium Red Devils
@@ -63,34 +73,32 @@ Ferencvaros Green Eagles
 Red Star Paris|Red Star FC
 Yellow Submarine Villarreal
 Brown University Bears|Brown Bears
-Duke Blue Devils
+Duke Blue Devils|duke|duke blue devils football
 Grand Rapids Gold
 Maine Red Claws
-Blue Wahoos
 Green Bay Blizzard
 Green Bay Rockers
 Green Bay Booyah
 Louisville Red Birds
-Memphis Redbirds
+Memphis Redbirds|redbirds
 Springfield Redbirds
 Illinois State Redbirds
 Bowling Green Falcons
 Boston Red Stockings
 Cincinnati Redlegs|Redlegs
-Chicago White Stockings
-Black Knights
-Army Black Knights
-Golden Gophers|Minnesota Golden Gophers
-Golden Bears|California Golden Bears
+Chicago White Stockings|white stockings
+Army Black Knights|black knights|army|army black knights football
+Golden Gophers|Minnesota Golden Gophers|minnesota gophers|gophers|minnesota golden gophers football
+Golden Bears|California Golden Bears|cal golden bears|cal bears|california golden bears football
 Golden Eagles|Marquette Golden Eagles
-Southern Miss Golden Eagles
+Southern Miss Golden Eagles|southern miss golden eagles football
 Oral Roberts Golden Eagles
 Tennessee Tech Golden Eagles
 Charleston Golden Eagles
-Kent State Golden Flashes|Golden Flashes
-Tulsa Golden Hurricane|Golden Hurricane
+Kent State Golden Flashes|Golden Flashes|kent state|kent state golden flashes football
+Tulsa Golden Hurricane|Golden Hurricane|tulsa|tulsa golden hurricanes|tulsa golden hurricane football
 Golden Griffins|Canisius Golden Griffins
-Golden Lions|Arkansas Pine Bluff Golden Lions
+Golden Lions|Arkansas Pine Bluff Golden Lions|arkansas pine bluff
 Golden Panthers|FIU Golden Panthers
 Golden Grizzlies|Oakland Golden Grizzlies
 Golden Rams|West Chester Golden Rams
@@ -98,47 +106,47 @@ Golden Tornadoes|Georgia Tech Golden Tornado
 Golden Seals
 Golden Bulls|Johnson C Smith Golden Bulls
 Golden Tigers|Tuskegee Golden Tigers
-Green Wave
-Big Green|Dartmouth Big Green
-Big Red|Cornell Big Red
+Green Wave|tulane|tulane green wave|tulane green wave football
+Big Green|Dartmouth Big Green|dartmouth|dartmouth big green football
+Big Red|Cornell Big Red|cornell|cornell big red football
 Big Blue|Big Blue Nation
-Mean Green|North Texas Mean Green
-Orange|Syracuse Orange
+Mean Green|North Texas Mean Green|north texas|unt mean green|north texas mean green football
+Orange|Syracuse Orange|syracuse|syracuse orange football
 Syracuse Orangemen|Orangemen
-Blue Raiders|Middle Tennessee Blue Raiders
-Blue Hose|Presbyterian Blue Hose
-Blue Hens|Delaware Blue Hens
-Blue Demons|DePaul Blue Demons
+Blue Raiders|Middle Tennessee Blue Raiders|middle tennessee|mtsu blue raiders|middle tennessee blue raiders football
+Blue Hose|Presbyterian Blue Hose|presbyterian|presbyterian blue hose football
+Blue Hens|Delaware Blue Hens|delaware|fightin blue hens|fighting blue hens|delaware fighting blue hens
+Blue Demons|DePaul Blue Demons|depaul
 Blue Devils
-Blue Jays Creighton|Creighton Bluejays
+Blue Jays Creighton|Creighton Bluejays|creighton|creighton blue jays
 Blue Bombers
 Blue Knights
 Blue Streaks
-Red Raiders|Texas Tech Red Raiders
-Red Storm|St. John's Red Storm
-Red Foxes|Marist Red Foxes
+Red Raiders|Texas Tech Red Raiders|texas tech|texas tech red raiders football
+Red Storm|St. John's Red Storm|st johns
+Red Foxes|Marist Red Foxes|marist
 Red Flash|Saint Francis Red Flash
-Red Hawks|Miami RedHawks|RedHawks
+Red Hawks|Miami RedHawks|RedHawks|miami ohio redhawks
 Southeast Missouri Redhawks
 Seattle Redhawks
-Red Wolves|Arkansas State Red Wolves
+Red Wolves|Arkansas State Red Wolves|arkansas state
 Red Dragons
 Red Rocks
-Crimson Tide|Alabama Crimson Tide
-Harvard Crimson|Crimson
+Crimson Tide|Alabama Crimson Tide|alabama|bama|roll tide
+Harvard Crimson|Crimson|harvard
 Crimson Hawks
-Scarlet Knights|Rutgers Scarlet Knights
-Cardinal|Stanford Cardinal
+Scarlet Knights|Rutgers Scarlet Knights|rutgers
+Cardinal|Stanford Cardinal|stanford|stanford cardinals
 Maroons
 Maroon Tigers|Morehouse Maroon Tigers
-Purple Aces|Evansville Purple Aces
-Purple Eagles|Niagara Purple Eagles
+Purple Aces|Evansville Purple Aces|evansville
+Purple Eagles|Niagara Purple Eagles|niagara
 Purple Knights
 Purple Raiders|Mount Union Purple Raiders
 Green Terror|McDaniel Green Terror
 Green Knights
 Greenjackets
-Yellow Jackets|Georgia Tech Yellow Jackets
+Yellow Jackets|Georgia Tech Yellow Jackets|georgia tech|georgia tech yellow jackets football|yellowjackets
 Black Bears|Maine Black Bears
 Black Hills State Yellow Jackets
 Blackbirds|LIU Blackbirds
@@ -270,3 +278,44 @@ Yarmouth-Dennis Red Sox|Y-D Red Sox
 Orleans Red Sox
 Valley Blue Sox
 Holyoke Blue Sox
+South Bend Silver Hawks|silver hawks|silverhawks
+NYU Violets|violets
+Orix BlueWave|orix blue wave|blue wave
+UCF Golden Knights|central florida golden knights
+Clarkson Golden Knights
+Pensacola Blue Wahoos|blue wahoos|blue wahoo
+Golden State Warriors|golden state
+Green Bay Packers|green bay
+St. Louis Blues|blues|st louis blue
+Chicago Maroons|chicago maroons football
+Chicago White Sox|white socks|whitesox
+Boston Red Sox|red socks|redsox|boston red socks
+Ottawa Redblacks|redblacks|red blacks
+Toronto Blue Jays|bluejays|jays
+Cincinnati Reds|cincinatti reds|cincinnati
+Vegas Golden Knights|las vegas golden knights|vegas
+Columbus Blue Jackets|bluejackets
+Red Bull Racing|red bull f1|red bull formula 1
+New York Red Bulls|ny red bulls
+Augusta GreenJackets|green jackets
+Denver Gold
+
+[drop]
+green bay
+duke blue devils football
+georgia tech yellow jackets football
+north texas mean green football
+southern miss golden eagles football
+syracuse orange football
+texas tech red raiders football
+tulane green wave football
+army black knights football
+california golden bears football
+dartmouth big green football
+kent state golden flashes football
+chicago maroons football
+cornell big red football
+middle tennessee blue raiders football
+minnesota golden gophers football
+presbyterian blue hose football
+tulsa golden hurricane football

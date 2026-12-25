@@ -8,6 +8,9 @@ Terms, the page-not-found page (`/pages.css`), Docket, Prompted, Project Daedalu
 and Hype Cycle Exchange guides. It matches the home page: the same top bar with the logo (see `logo/`), Inter Tight
 headings in sentence case, mono labels with an orange dot, rounded cards, white main buttons and orange accents.
 
+**The notch (December 2026):** `site.css` gives `body` side padding of 16 px or the phone's own side margins
+(`safe-area-inset-left/right`), whichever is more, so no page's words are under it sideways. My replays has the same.
+
 **Two shades:** the pages the top bar opens and the footer pages (About, Outreach, Contact, Terms, page not found)
 use the home page's own colours exactly (`--ground` #08090B, flat, no glow, and #08090B as the browser bar colour);
 if the home page's colours (`:root:has(.hero)` in `index.html`) change, change them here too. Pages inside a project

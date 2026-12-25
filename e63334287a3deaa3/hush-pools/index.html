@@ -32,7 +32,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#070b0a;color:#f2fbfa;font-family:var(--f-d);-webkit-font-smoothing:antialiased}
-body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -46,6 +46,7 @@ input,select{font:inherit}
 #tags .tg.dn{background:rgba(224,72,62,.85)}
 #tags .tg b{display:block;font:500 12px/1.3 var(--f-d);max-width:220px;white-space:normal;color:#e9fffc}
 #tags .pg{position:absolute;left:0;top:0;font:900 13px var(--f-d);letter-spacing:.06em;color:#0f2426;background:var(--amber);padding:3px 8px;border-radius:999px;box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+#tags .tg.go{font:900 13px/1.25 var(--f-d);letter-spacing:.05em;color:#06211d;background:#46f0d8;padding:4px 10px;border-radius:999px;box-shadow:0 0 0 3px rgba(70,240,216,.3)}
 #tags .pg.danger{background:var(--warn);color:#fff;box-shadow:0 0 0 3px rgba(224,72,62,.35)}
 /* what made a noise, at the spot it happened: bigger and hotter the louder it was; quiet things are small and calm */
 #tags .nz{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;white-space:nowrap;font:800 13px/1 var(--f-d);letter-spacing:.02em;padding:5px 9px 5px 6px;border-radius:999px;transform-origin:50% 100%;will-change:transform,opacity}
@@ -66,6 +67,7 @@ input,select{font:inherit}
 #clock{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));padding:8px 12px;font:600 14px/1.2 var(--f-m);text-align:right;display:flex;gap:14px;align-items:center}
 #clock .cn{color:var(--amber)}
 #clock button{pointer-events:auto;font:600 12px var(--f-m);padding:5px 9px;border-radius:6px;background:rgba(255,255,255,.1)}
+@media (pointer:coarse){#clock button{position:relative}#clock button::after{content:'';position:absolute;inset:-12px -10px}}   /* a thumb needs 48 px; the button keeps its look */
 #team{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(92px + env(safe-area-inset-top));display:grid;gap:6px}
 #team .tm{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;font:700 13px var(--f-d);min-width:150px}
 #team .tm i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
@@ -131,7 +133,7 @@ input,select{font:inherit}
 #spec .rv{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
 #spec .rv i{display:block;height:100%;width:0;background:var(--teal)}
 /* Panels */
-.scrim{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(4,8,7,.6);overflow:auto}
+.scrim{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(4,8,7,.6);overflow:auto;touch-action:pan-y}
 .panel{width:min(520px,100%);background:rgba(10,16,14,.95);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
 .panel h2{margin:0 0 4px;font:900 24px/1.1 var(--f-d);letter-spacing:.03em}
 .panel .sub{margin:0 0 16px;color:#b9c7c1;font:500 14px/1.45 var(--f-d)}
@@ -166,6 +168,7 @@ input,select{font:inherit}
 .rules{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0 16px;font:500 13px/1.4 var(--f-d);color:#cfe3e0}
 .rules b{font:600 11px/1.6 var(--f-m);color:var(--teal);letter-spacing:.06em}
 .rules-touch,body.touch .rules-keys{display:none}
+body.pad .rules-keys,body.pad .rules-touch,body.pad #touch{display:none!important}   /* a controller is in use: its own list of buttons, and no touch buttons */
 body.touch .rules-touch{display:grid}
 .rules span b{font:inherit;font-family:var(--f-m);font-size:11px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -224,6 +227,7 @@ body.touch .rules-touch{display:grid}
 /* Touch controls (only on touch screens) */
 #touch{position:fixed;inset:0;pointer-events:none}
 #touch .tb{position:absolute;pointer-events:auto;width:64px;height:64px;border-radius:50%;background:rgba(10,36,38,.55);border:1px solid rgba(255,255,255,.3);font:900 13px var(--f-d);letter-spacing:.04em;color:#fff;display:grid;place-items:center;touch-action:none}
+#touch .tb::before{content:'';position:absolute;inset:-5px;border-radius:50%}
 #touch .tb.on{background:rgba(43,179,168,.75);color:#062022}
 #tJump{right:calc(22px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:78px!important;height:78px!important}
 #tUse{right:calc(110px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -231,7 +235,7 @@ body.touch .rules-touch{display:grid}
 #tRun{right:calc(110px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));width:54px!important;height:54px!important;font-size:11px!important}
 #tSneak{right:calc(176px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:54px!important;height:54px!important;font-size:11px!important}
 #tPing{right:calc(104px + env(safe-area-inset-right));bottom:calc(170px + env(safe-area-inset-bottom));width:48px!important;height:48px!important;font-size:11px!important}
-#stickZone{position:absolute;left:0;bottom:0;width:45%;height:60%;pointer-events:auto;touch-action:none}
+#stickZone{position:absolute;left:0;bottom:0;width:min(45%,calc(100% - 236px - env(safe-area-inset-right)));height:60%;pointer-events:auto;touch-action:none}
 /* it rests in the corner so a new player can see how to walk, and jumps to the thumb */
 #stick{position:absolute;left:calc(84px + env(safe-area-inset-left));top:calc(100% - 84px - env(safe-area-inset-bottom));width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,36,38,.3);opacity:.7}
 #stick.held{opacity:1}
@@ -262,7 +266,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   .stats b{font-size:20px}
 }
 @media (max-height:460px){
-  body.touch #obj{top:calc(8px + env(safe-area-inset-top));max-width:32vw;padding:6px 10px}
+  body.touch #obj{top:calc(8px + env(safe-area-inset-top));max-width:min(32vw,calc(50vw - 148px - env(safe-area-inset-left)));padding:6px 10px}
   body.touch #obj .tx{font-size:13px}
   body.touch #team{top:calc(84px + env(safe-area-inset-top))}
   body.touch #hotbar{left:50%;right:auto;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top))}
@@ -275,6 +279,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   .panel{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){#toast,#noise .bar i,#teach{transition:none}#alarm.on{animation-duration:.01s;opacity:1}}
+@media (pointer:coarse){#chatbox input,#sGfx{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>
@@ -283,7 +288,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 <div id="dim"></div><div id="vig"></div>
 <div id="hud" hidden>
   <div id="obj" class="hcard"><div class="rm" id="objRoom">Pillar Hall</div><div class="tx" id="objText">Cross quietly.</div></div>
-  <div id="clock" class="hcard"><span id="clockT">0:00</span><span class="cn" id="clockC">0 coins</span><button id="menuBtn" type="button" aria-label="Menu" data-no-ad-refresh>Esc</button></div>
+  <div id="clock" class="hcard"><span id="clockT">0:00</span><span class="cn" id="clockC">0 coins</span><button id="menuBtn" type="button" aria-label="Menu" data-pad-name="menu" data-no-ad-refresh>Esc</button></div>
   <div id="snaps" aria-label="Numbers you've snapped"></div>
   <div id="team"></div>
   <div id="noise" class="hcard"><div class="lb"><span>Noise</span><b id="noiseLb">Silent</b></div><div class="bar"><i id="noiseBar"></i></div><div class="st"><span id="stanceN">Walking</span><b id="stanceV" class="s">silent</b></div></div>
@@ -318,6 +323,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
     <div class="row" style="margin-bottom:10px"><button class="btn primary wide" id="solo" type="button">Play solo</button><button class="btn wide" id="quick" type="button">Quick match</button></div>
     <label class="f">Room code<div class="row"><input id="room" type="text" maxlength="17" autocomplete="off" spellcheck="false" placeholder="e.g. tiles42" style="flex:1"><button class="btn" id="joinRoom" type="button">Play in room</button></div></label>
     <button class="btn" id="rejoin" type="button" hidden style="width:100%;margin-bottom:10px"></button>
+    <div data-pad-list hidden></div>
     <div class="rules rules-touch"><b>LEFT</b><span>Drag to move · drag anywhere else to look</span>
       <b>JUMP</b><span>Walking and <b>CREEP</b> are silent · <b>RUN</b> is loud</span>
       <b>E</b><span>Hold to use: valves, pebbles, numbers, teammates</span>
@@ -367,6 +373,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   <div class="panel" style="width:min(360px,100%)">
     <h2>Paused</h2>
     <p class="sub" id="pauseSub">The run keeps going for everyone else.</p>
+    <div data-pad-list hidden></div>
     <div style="display:grid;gap:8px"><button class="btn primary" id="resume" type="button">Resume</button><button class="btn" id="pauseParty" type="button">Party</button><button class="btn" id="pauseSet" type="button">Settings</button><button class="btn" id="pauseHelp" type="button">How noise works</button><button class="btn warn" id="leave" type="button">Leave</button></div>
   </div>
 </div>
@@ -409,6 +416,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   </div>
 </div>
 
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
@@ -1658,11 +1666,19 @@ const CURRENT_TEX = (() => { const t = canvasTex(128, 128, (g, w) => { g.clearRe
 const PLANK_TEX = (() => { const t = canvasTex(64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#c9c5b2' : '#35607a'; g.fillRect(0, i * 32, w, 32); } g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 4, h); g.fillRect(w - 4, 0, 4, h); grime(g, w, h, 'plank', 0.8); }); t.wrapT = THREE.RepeatWrapping; return t; })();
 // the signs name keys; on a phone they name the buttons (only the picture changes, every browser still builds the same level)
 const TOUCH_SIGN = [['WASD move · SPACE jump|CTRL creep (silent) · SHIFT run (louder)', 'Left thumb: move · JUMP|CREEP is silent · RUN is louder'], ['(hold SHIFT)', '(hold RUN)'], [' · Tab opens it too', '']];
+let keySigns = [];   // the signs of this level that name a key: drawn again when the player picks up a controller (padSigns)
+function signWords(text) {
+  text = String(text);
+  if (PADS.on) { const n = PADS.name; return text.replace(TOUCH_SIGN[0][0], 'Left stick move · ' + n('a') + ' jump|' + n('b') + ' creep (silent) · ' + n('ls') + ' run (louder)').replace('(hold SHIFT)', '(' + n('ls') + ' to run)').replace('· Tab opens', '· ' + n('view') + ' opens').replace(/(press|tap) E/, 'press ' + n('x')); }
+  if (TOUCH) for (const [a, b] of TOUCH_SIGN) text = text.replace(a, b);
+  return text;
+}
+let PADS = { on: false };   // the controller, once the page has loaded (PAD)
+function padSigns() { keySigns.forEach(s => { s.draw(s.t.image.getContext('2d'), s.t.image.width, s.t.image.height); s.t.needsUpdate = true; }); }
 function signTex(text, o) {
-  if (TOUCH) for (const [a, b] of TOUCH_SIGN) text = String(text).replace(a, b);
   o = o || {};
-  const lines = String(text).split('|');
-  return canvasTex(1024, 256, (g, w, h) => {
+  const draw = (g, w, h) => {
+    const lines = signWords(text).split('|');
     g.fillStyle = o.bg || '#cfc9b2'; g.fillRect(0, 0, w, h);
     g.strokeStyle = o.edge || '#3b5a50'; g.lineWidth = 14; g.strokeRect(10, 10, w - 20, h - 20);
     if (!o.clean) grime(g, w, h, text, 0.7);
@@ -1670,7 +1686,8 @@ function signTex(text, o) {
     g.font = '900 ' + (lines.length > 1 ? 74 : 96) + 'px Archivo, Arial, sans-serif';
     g.fillText(lines[0], w / 2, lines.length > 1 ? 92 : h / 2, w - 60);
     if (lines[1]) { g.font = '600 40px "IBM Plex Mono", Menlo, monospace'; g.fillStyle = o.ink2 || '#2c3d37'; g.fillText(lines[1], w / 2, 178, w - 60); }
-  });
+  };
+  const t = canvasTex(1024, 256, draw); if (/WASD|SHIFT|Tab|(press|tap) E/.test(text)) keySigns.push({ t, draw }); return t;
 }
 function digitTex(n, d) {
   return canvasTex(128, 256, (g, w, h) => {
@@ -1687,7 +1704,7 @@ function disposeLevel() {
   if (!LV) return;
   scene.remove(LV.group);
   LV.group.traverse(o => { if (o.geometry && o.geometry !== BOX && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.own) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
-  LV = null;
+  LV = null; keySigns = [];
 }
 function ownMat(m) { m.userData.own = 1; return m; }
 function buildLevel(W) {
@@ -1883,10 +1900,10 @@ function buildLevel(W) {
     const post1 = new THREE.Mesh(BOX, MAT.dark); post1.position.set(-1.5, 1.4, -0.5); post1.scale.set(0.08, 2.8, 0.08); g.add(post1);
     const post2 = post1.clone(); post2.position.x = 1.5; g.add(post2);
     const can = new THREE.Mesh(BOX, ownMat(lampPatch(new THREE.MeshLambertMaterial({ color: st.k === 'equip' ? 0x3f8f80 : 0xc99a3c })))); can.position.set(0, 2.85, -0.2); can.scale.set(3.6, 0.14, 1.8); g.add(can);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + '|Walk up and press E'), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + (TOUCH ? '|Walk up and tap E' : '|Walk up and press E')), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
     G.add(g);
   }
-  const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85 })));
+  const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85, fog: !TOUCH })));   // on a phone it glows through the dark, all the way from where you start
   pad.position.set(L.pad.x, L.pad.y + 0.01, L.pad.z); G.add(pad); LV.pad = pad;
   const ps = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('TOUCH TO CREATE A PARTY|Stand in the ring · Tab opens it too'), color: 0xb5b2a6 })));
   ps.position.set(0, 3.2, -1.2); ps.rotation.y = Math.PI; G.add(ps);
@@ -2138,6 +2155,10 @@ if (!DEV) SET.lag = 0;
 const saveSet = () => store.set('hushpools:set', JSON.stringify(SET));
 let SAVE = cleanSave(json(store.get('hushpools:save')));
 const saveSave = () => store.set('hushpools:save', JSON.stringify(SAVE));
+// what is packed for a run is off the shelf until the run ends, so it is also noted here: a run that never got to end (the phone closed the page,
+// or the game was opened in another tab) gives it back the next time the game opens
+const notePacked = inv => store.set('hushpools:packed', inv ? JSON.stringify(inv) : '');
+{ const left = json(store.get('hushpools:packed')); if (Array.isArray(left)) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (left[i] | 0), 0, CARRY_MAX); saveSave(); notePacked(null); } }
 const r2 = v => Math.round(v * 100) / 100;
 const cleanName = s => { s = String(s || '').replace(/[^\w .\-]/g, '').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(s) : s; };
 const COLORS = ['#e8604c', '#3b8fd1', '#f2c14e', '#7a5cff', '#35cf8b', '#ff8fb1', '#f08a1c', '#5ec8ff'];
@@ -2495,7 +2516,7 @@ function enterPlay(online) {
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
   lockPointer();
   renderHotbar(); renderTeam();
-  toast(online ? 'Room ' + G.room.replace(/^hp-/, '') : 'Lobby: walk to the glowing ring and press E', 2.5);
+  toast(online ? 'Room ' + G.room.replace(/^hp-/, '') : PAD.on ? 'Lobby: walk to the glowing ring and press ' + PAD.name('x') : TOUCH ? 'Lobby: walk to the glowing ring and tap E' : 'Lobby: walk to the glowing ring and press E', 2.5);
 }
 function toMenu(why) {
   returnItems();
@@ -2512,6 +2533,7 @@ function returnItems() {
   // items you packed and didn't use go back on the shelf
   const P = myRec();
   if (G.packed.g >= 0 && G.packed.inv && P && P.inv) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (P.inv[i] | 0), 0, CARRY_MAX); saveSave(); }
+  if (G.packed.g >= 0) notePacked(null);
   G.packed = { g: -1, inv: null };
 }
 async function goOnline(room) {
@@ -2539,7 +2561,7 @@ const keys = {};
 let lookDX = 0, lookDY = 0, jumpQ = false;
 const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA'); };
 const isSprint = () => (keys.ShiftLeft || keys.ShiftRight || G.sprintT) && !G.crouch;
-function lockPointer() { if (TOUCH || G.mode !== 'play' || G.panel) return; try { const p = $('view').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function lockPointer() { if (TOUCH || PAD.on || G.mode !== 'play' || G.panel) return; try { const p = $('view').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 addEventListener('keydown', e => {
   if (G.mode !== 'play') return;
   if (e.code === 'Enter' && G.panel === 'chat') { sendChat(); e.preventDefault(); return; }
@@ -2556,7 +2578,39 @@ addEventListener('keydown', e => {
   keys[e.code] = true;
 });
 addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyQ') closeWheel(true); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; G.aiming = false; });
+Controls.letGo(() => { for (const k in keys) keys[k] = false; G.aiming = G.eHeld = false; closeWheel(false); });
+addEventListener('blur', () => { if (G.mode === 'play' && !G.panel && !TOUCH) openPause(); });
+// controllers (../controls.js), read at the top of every frame. Creep and run are on until pressed again, like the touch buttons
+const eKey = () => PAD.on ? PAD.name('x') : 'E';
+let padX = 0, padY = 0;
+function gait(k) { G[k] = !G[k]; if (G[k]) G[k === 'sprintT' ? 'crouchT' : 'sprintT'] = false; gaitShow(); }
+function gaitShow() { $('tRun').classList.toggle('on', G.sprintT); $('tSneak').classList.toggle('on', G.crouchT); }
+const PAD = PADS = Controls.pad({
+  playing: () => G.mode === 'play' && !G.panel,
+  move(x, y) { padX = x; padY = y; if (!x && !y && G.sprintT) { G.sprintT = false; gaitShow(); } },
+  look(x, y, dt) { lookDX += x * 3.4 * dt / 0.0022; lookDY += y * 2.3 * dt / 0.0022; },
+  buttons: { a: 'jump', x: 'use', rt: 'throw', b: 'creep', ls: 'run', lb: 'prev', rb: 'next', view: 'party', up: 'here', right: 'go', down: 'help', left: 'danger' },
+  press(k, on) {
+    const me = myRec();
+    if (k === 'use') { G.eHeld = on; if (on) pressE(); }
+    else if (k === 'throw') { if (on) { G.aiming = true; G.aimT = 0; } else if (G.aiming) { G.aiming = false; if (PAD.me) useItem(); } }   // (only when you let go yourself, not when the game pauses)
+    else if (!on) return;
+    else if (k === 'jump') { if (me && me.st === 2) G.specI++; else jumpQ = true; }
+    else if (k === 'creep') gait('crouchT');
+    else if (k === 'run') gait('sprintT');
+    else if (k === 'prev' || k === 'next') { G.sel = (G.sel + (k === 'next' ? 1 : 4)) % 5; renderHotbar(); sfx('click'); }
+    else if (k === 'party') openParty();
+    else if (G.V.ph === 'run') doPing(['here', 'go', 'help', 'danger'].indexOf(k));
+  },
+  labels: { jump: 'Jump', use: 'Use (hold)', throw: 'Hold to aim, let go to throw', creep: 'Creep on / off', run: 'Run on / off', prev: 'Item before', next: 'Next item', party: 'Party', here: 'Ping: here', go: 'Ping: go', help: 'Ping: help', danger: 'Ping: danger' },
+  pause: () => openPause(), resume: () => { if (G.mode === 'play' && G.panel === 'pause') closePanels(); },
+  back() {
+    if (G.mode === 'play') { if (G.panel === 'result') $('toLobby').click(); else closePanels(); }
+    else if (!$('settings').hidden) $('setClose').click(); else if (!$('nhelp').hidden) $('nhelpClose').click(); else return false;
+  },
+  first: '#resume,#readyBtn,#again,#kpKeys button,#nhelpClose,#sSens,#shopList button,#shopClose,#solo',
+  change(on) { padSigns(); if (on) { audioInit(); if (document.pointerLockElement) document.exitPointerLock(); } }
+});
 $('view').addEventListener('mousedown', e => {
   if (G.mode !== 'play' || TOUCH) return;
   audioInit();
@@ -2568,7 +2622,7 @@ addEventListener('mouseup', e => { if (e.button === 0 && G.aiming) { G.aiming = 
 addEventListener('contextmenu', e => { if (G.mode === 'play') e.preventDefault(); });
 addEventListener('mousemove', e => { if (document.pointerLockElement === $('view')) { lookDX += e.movementX; lookDY += e.movementY; if (G.wheelOpen) wheelMove(e.movementX, e.movementY); } });
 addEventListener('wheel', e => { if (G.mode === 'play' && document.pointerLockElement) { G.sel = (G.sel + (e.deltaY > 0 ? 1 : 4)) % 5; renderHotbar(); } }, { passive: true });
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && G.mode === 'play' && !G.panel && !TOUCH) openPause(); });
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && G.mode === 'play' && !G.panel && !TOUCH && !PAD.on) openPause(); });
 // touch: a stick on the left, drag anywhere else to look, buttons on the right
 const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, lookT = { id: null, x: 0, y: 0 };
 function bindTouch() {
@@ -2587,7 +2641,7 @@ function bindTouch() {
   hold('tUse', () => { G.eHeld = true; pressE(); }, () => { G.eHeld = false; });
   hold('tThrow', () => { G.aiming = true; G.aimT = 0; }, () => { if (G.aiming) { G.aiming = false; useItem(); } });
   hold('tPing', () => {}, () => doPing(0));
-  const tog = (id, k) => $(id).addEventListener('touchstart', e => { e.preventDefault(); G[k] = !G[k]; if (k === 'sprintT' && G[k]) G.crouchT = false; if (k === 'crouchT' && G[k]) G.sprintT = false; $('tRun').classList.toggle('on', G.sprintT); $('tSneak').classList.toggle('on', G.crouchT); }, { passive: false });
+  const tog = (id, k) => $(id).addEventListener('touchstart', e => { e.preventDefault(); gait(k); }, { passive: false });
   tog('tRun', 'sprintT'); tog('tSneak', 'crouchT');
 }
 if (TOUCH) bindTouch();
@@ -2635,7 +2689,7 @@ function useItem() {
     const r = sendAct({ k: 'rope', u: best }); if (r) toast(r, 1.2); else { sfx('throw'); toast('Rope thrown to ' + G.V.pl[best].n, 1.4); }
     return;
   }
-  if (!(me.inv[it] > 0)) { toast('No ' + ITEM_NAMES[it].toLowerCase() + ' left' + (it === 0 ? ': hold E at gray stones' : ''), 1.4); return; }
+  if (!(me.inv[it] > 0)) { toast('No ' + ITEM_NAMES[it].toLowerCase() + ' left' + (it === 0 ? ': hold ' + eKey() + ' at gray stones' : ''), 1.4); return; }
   const o = aimOrigin(), v = aimVel(), cs = ++G.ai;
   const r = sendAct({ k: 'th', it, o: o.map(r2), v: v.map(r2), cs });
   if (r) { toast(r, 1.2); return; }
@@ -2681,6 +2735,10 @@ function addPing(u, n, k, x, y, z) { for (let i = pingList.length - 1; i >= 0; i
 // ---- Panels ----
 function closePanels() { ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
 function openPanel(id) { closePanels(); G.panel = id; $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode === 'play' && !G.online && !G.panel)openPause()});
+// alone, the pause menu and what opens from it stop the run: the monster used to walk on under "The run is paused."
+const halted = () => !G.online && ['pause', 'settings', 'nhelp', 'party'].includes(G.panel) && (G.V.ph === 'run' || G.V.ph === 'wipe');
 function openPause() { openPanel('pause'); $('pauseSub').textContent = G.online ? 'The run keeps going for everyone else.' : 'The run is paused.'; }
 $('resume').onclick = () => closePanels();
 $('pauseParty').onclick = () => openParty();
@@ -2891,7 +2949,7 @@ function tipFrame(dt) {
   if (G.tipGap > 0) { G.tipGap -= dt; return; }
   if (busy || G.panel || !G.tipQ.length || G.toastT > 0) return;   // (one message at a time: a toast goes first)
   const k = G.tipQ.shift(); SET.tips = SET.tips || {}; SET.tips[k] = 1; saveSet();
-  G.tipK = k; G.tipT = 4.8; el.innerHTML = NIC[TIPS[k][0]] + '<span>' + TIPS[k][1] + '</span>'; el.classList.add('on');
+  G.tipK = k; G.tipT = 4.8; el.innerHTML = NIC[TIPS[k][0]] + '<span>' + (k === 'run' && PAD.on ? '<b>Running is loud.</b> Press ' + PAD.name('ls') + ' again to walk silently.' : TIPS[k][1]) + '</span>'; el.classList.add('on');
 }
 // The "How noise works" card: every cause from loudest to quietest, with how far each carries on this difficulty.
 function renderNoiseHelp() {
@@ -2913,13 +2971,13 @@ function renderNoiseHelp() {
     row('steps', 'Running', L.sprint, 'Each step while you run on a tile.') +
     row('quiet', 'Walking, creeping, standing still on tiles', 0, 'Silent. So is landing on the worn middle of a tile.') +
     '<h3>What you use</h3>' +
-    row('burst', 'Bottle', L.bottle, 'Smashes, then echoes a moment later.') + row('burst', 'Valve', L.valve, 'All the time you hold E on it.') +
+    row('burst', 'Bottle', L.bottle, 'Smashes, then echoes a moment later.') + row('burst', 'Valve', L.valve, 'All the time you hold ' + eKey() + ' on it.') +
     row('burst', 'Pebble into water', L.pebbleWater, 'A pebble that skips is quieter each bounce.') + row('burst', 'Wind-up toy', L.toy, 'Rattles where it lands.') +
     row('burst', 'Pebble on a tile', L.pebbleTile, 'Clatters, quietly.') + row('burst', 'Wrong keypad code', L.keypad, 'A short buzz.');
 }
 function objective() {
   const V = G.V, R = roomAt(G.W, G.body.z);
-  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : TOUCH ? 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.' : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
+  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : PAD.on ? 'Stalls for gear and upgrades. Press ' + PAD.name('x') + ' in the glowing ring to start a run.' : TOUCH ? (G.body.inW ? 'Out of the pool: push the stick at the edge and tap JUMP.' : 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.') : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
   if (V.ph === 'wipe') return [R.name, 'Everyone is down. Back to the checkpoint…'];
   if (V.ph === 'won') return ['Out', 'You escaped.'];
   const last = R.i === G.W.rooms.length - 1, n = V.valves.filter(v => v >= 1).length;
@@ -2950,11 +3008,11 @@ addEventListener('resize', resize);
 let attract = null;
 function startAttract() { const S = newState(); S.df = 1; S.seed = 1; S.ph = 'run'; S.mons = spawnMons(G.W, S, 0); attract = { S, t: 0 }; }
 function frame(now) {
-  requestAnimationFrame(frame);
+  requestAnimationFrame(frame); PAD.poll();
   const dt = Math.min(0.05, (now - last) / 1000); last = now; frameN++;
   U.time.value += dt;
   if (G.mode === 'menu') { menuFrame(dt); renderer.render(scene, camera); return; }
-  playFrame(dt);
+  if (!halted()) playFrame(dt);
   renderer.render(scene, camera);
 }
 function menuFrame(dt) {
@@ -2977,6 +3035,7 @@ function inputVec() {
   let f = 0, s = 0;
   if (!G.panel && !typing()) { if (keys.KeyW || keys.ArrowUp) f++; if (keys.KeyS || keys.ArrowDown) f--; if (keys.KeyD || keys.ArrowRight) s++; if (keys.KeyA || keys.ArrowLeft) s--; }
   if (stick.id != null) { f -= stick.y; s += stick.x; }
+  if (!G.panel) { f -= padY; s += padX; }
   const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
   // forward is (-sin yaw, cos yaw); right is (-cos yaw, -sin yaw)
   const fx = -Math.sin(G.yaw), fz = Math.cos(G.yaw), rx = -fz, rz = fx;
@@ -3002,8 +3061,9 @@ function playFrame(dt) {
       for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = Math.max(0, (SAVE.own[ITEMS[i]] | 0) - (me.inv[i] | 0));
       G.packed = { g: V.g, inv: me.inv.slice() };
     } else { returnItems(); G.packed = { g: V.g, inv: parsePack(packStr()) }; for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = 0; }
-    saveSave();
+    saveSave(); G.packed.now = '';
   }
+  if (G.packed.g === V.g && me && me.inv && V.ph === 'run' && me.inv.join() !== G.packed.now) { G.packed.now = me.inv.join(); notePacked(me.inv); }   // less what has been used since
   if (V.ph === 'lobby' && G.runG !== -1) {
     ensureWorld(1, 0); G.runG = -1; returnItems(); clearScare();
     const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = 0;
@@ -3451,11 +3511,11 @@ function drawHud(dt, it) {
   tipFrame(dt);
   // E prompt with its fill ring
   const pr = $('prompt');
-  if (it && !G.panel) { pr.hidden = false; if (G.prKey !== it.tx) { G.prKey = it.tx; $('promptTx').innerHTML = TOUCH ? it.tx.replace(/<kbd>E<\/kbd>/g, '<kbd>E</kbd>') : it.tx; } $('ring').style.strokeDashoffset = (94.25 * (1 - (it.prog || 0))).toFixed(1); }
+  if (it && !G.panel) { pr.hidden = false; const tx = it.tx.replace('<kbd>E<', '<kbd>' + eKey() + '<'); if (G.prKey !== tx) { G.prKey = tx; $('promptTx').innerHTML = tx; } $('ring').style.strokeDashoffset = (94.25 * (1 - (it.prog || 0))).toFixed(1); }
   else pr.hidden = true;
   // downed: who you're watching and how close you are to being pulled out
   const sp = $('spec');
-  if (me && me.st === 2 && (V.ph === 'run')) { sp.hidden = false; $('specT').textContent = "You're down" + (G.specName ? ' · watching ' + G.specName : ''); $('specS').textContent = Object.keys(V.pl).length > 1 ? 'A teammate can hold E next to you, or throw a rope. Click to watch someone else.' : 'Back to the checkpoint in a moment…'; $('specRv').style.width = Math.round(me.rv * 100) + '%'; }
+  if (me && me.st === 2 && (V.ph === 'run')) { sp.hidden = false; $('specT').textContent = "You're down" + (G.specName ? ' · watching ' + G.specName : ''); $('specS').textContent = Object.keys(V.pl).length > 1 ? 'A teammate can hold E next to you, or throw a rope. ' + (PAD.on ? 'Press ' + PAD.name('a') : TOUCH ? 'Tap' : 'Click') + ' to watch someone else.' : 'Back to the checkpoint in a moment…'; $('specRv').style.width = Math.round(me.rv * 100) + '%'; }
   else sp.hidden = true;
   const bn = $('banner');
   if (V.ph === 'wipe') { bn.hidden = false; $('bannerH').textContent = 'EVERYONE IS DOWN'; $('bannerP').textContent = 'Back to the checkpoint…'; }
@@ -3463,7 +3523,7 @@ function drawHud(dt, it) {
   else bn.hidden = true;
   if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) $('toast').classList.remove('on'); }
   if (frameN % 10 === 0) { renderHotbar(); renderTeam(); if (!$('party').hidden) renderParty(); }
-  $('cross').hidden = !!(me && me.st !== 0) || TOUCH;
+  $('cross').hidden = !!(me && me.st !== 0) || TOUCH && !PAD.on;
   // tags over heads: names, chat, pings
   const live = new Set();
   const place = (key, x, y, z, html, cls) => {
@@ -3481,6 +3541,8 @@ function drawHud(dt, it) {
     place('n' + u, dn ? P.dx : q.x, (dn ? P.dy : q.y) + 2.05, dn ? P.dz : q.z, esc(o.n) + (dn ? ' · DOWN' : '') + say, dn ? 'dn' : '');
   }
   if (G.say && nowP - G.say.t < 6000 && ME) place('me', ME.g.position.x, ME.g.position.y + 2.05, ME.g.position.z, '<b>' + esc(G.say.text) + '</b>');
+  // phones: a marker over the start ring, which is on the far side of the pool, until you stand in it
+  if (TOUCH && V.ph === 'lobby' && G.body && !G.panel) { const L = G.W.lobby.pad, d = Math.hypot(G.body.x - L.x, G.body.z - L.z); if (d > L.r) place('go', L.x, L.y + Math.min(4.7, 1.4 + d * 0.2), L.z, 'START HERE · ' + Math.round(d) + ' m', 'go'); }
   for (const [k, el] of tagEls) if (!live.has(k)) { el.remove(); tagEls.delete(k); }
   for (let i = pingList.length - 1; i >= 0; i--) {
     const pg = pingList[i]; if (nowP - pg.t > 5000) { pg.el.remove(); pingList.splice(i, 1); continue; }
@@ -3491,7 +3553,7 @@ function drawHud(dt, it) {
 $('view').addEventListener('click', () => { const me = myRec(); if (me && me.st === 2) G.specI++; });
 // A tab in the background gets no animation frames: keep our node fresh and, for the host, the run going.
 setInterval(() => {
-  if (!document.hidden || G.mode !== 'play') return;
+  if (!document.hidden || G.mode !== 'play' || !G.online) return;   // (alone, the run waits for you)
   try { if (G.host && (G.S.ph === 'run' || G.S.ph === 'wipe')) for (let i = 0; i < 30; i++) hostStep(G.S, G.W, 1 / 30); if (G.online) { onlineTick(); if (G.host) hostPublish(true); else if (performance.now() - Net.hbT > 2000) Net.upd(nodeBase()); } } catch (err) { console.error(err); }
 }, 1000);
 // remember the room for a quick rejoin after a reload or a dropped connection

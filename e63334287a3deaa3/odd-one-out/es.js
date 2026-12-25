@@ -97,6 +97,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Your name': 'Tu nombre', 'Mystery Box': 'Caja misteriosa', 'How to play': 'Cómo jugar',
   'get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to': 'tienen 30 segundos para esconderse mientras los cazadores esperan encerrados. Apunta a cualquier objeto y haz clic para',
   'it, then park yourself where it looks at home.': 'en él, y ubícate donde parezca estar en su lugar.',
+  'get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and tap': 'tienen 30 segundos para esconderse mientras los cazadores esperan encerrados. Apunta a cualquier objeto y toca',
+  ', then park yourself where it looks at home.': ', y ubícate donde parezca estar en su lugar.', 'Stick': 'Palanca', 'Drag': 'Arrastra',
   'Lock rotation': 'Bloquea el giro', 'to keep facing the way the real ones do while you look around. Keep still: moving gives you away.': 'para mirar hacia donde miran los de verdad mientras observas. Quédate quieto: moverte te delata.',
   'Size matters:': 'El tamaño importa:', 'a small object is harder to spot, but it moves a lot slower, has less health, and a shot that only just misses it still counts. A big one is quicker and tougher.': 'un objeto chico se ve menos, pero es mucho más lento, tiene menos vida, y un disparo que le pasa rozando también cuenta. Uno grande es más rápido y resistente.',
   'Every few seconds every prop lets out a': 'Cada pocos segundos cada objeto hace un', 'ping': 'ping',

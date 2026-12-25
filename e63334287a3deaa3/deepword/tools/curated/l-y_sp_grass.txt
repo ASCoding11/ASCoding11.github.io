@@ -35,6 +35,7 @@ lawn bowling
 capture the flag
 touch football
 --- 30
+Catch
 
 [lure]
 volleyball
@@ -55,7 +56,7 @@ AFL 9s
 Metro footy
 Rec footy
 touch rugby
-grass court tennis|lawn tennis
+grass court tennis|lawn tennis|grass tennis|wimbledon|tennis on grass
 pitch and putt
 Frisbee golf
 cyclo-cross|cyclocross
@@ -114,14 +115,13 @@ Marn Grook
 cnapan
 bando
 la soule
-knattleikr
 palin|chueca
 guts
 roundnet|Spikeball
 KanJam
 freeze tag
 red rover
-British bulldog
+British bulldog|bull rush|bulldog|bulldogs|bullrush
 sharks and minnows
 duck duck goose
 kick the can
@@ -148,7 +148,7 @@ parkrun
 cross country running
 bubble football|bubble soccer
 quadball
-bicycle polo
+bicycle polo|bike polo|cycle polo
 camel polo
 Segway polo
 paintball
@@ -157,8 +157,8 @@ speed-away
 sheepdog herding
 gun dog trials
 greyhound racing
-point to point racing
-picnic races
+point to point racing|point to point
+picnic races|picnic games
 sports day
 field day
 bat and trap
@@ -172,7 +172,57 @@ mixed football
 tag football
 nine man football
 twelve man football
-Gaelic games
+Gaelic games|gaa
 Australian football
 Aussie rules
 footy
+Catch|playing catch|game of catch|throwing a ball
+Putting|putting green|golf putting
+Fox hunting|foxhunting|hunting with hounds
+Mountainboarding|grass boarding|mountain boarding
+Swingball|totem tennis
+Woodball|wood ball
+Flyball|fly ball
+Boomerang throwing|boomerang|boomerangs
+Kite flying|kites|flying a kite|sport kiting
+Hacky sack|footbag
+Clock golf
+Cumberland wrestling|cumberland and westmorland wrestling
+Cornish wrestling
+Backhold wrestling|scottish backhold
+Oil wrestling|turkish oil wrestling|yagli gures
+Mongolian wrestling|bokh
+Buzkashi|kokpar
+Horse showing|horse show
+Dog showing|dog show
+field hockey|hockey|grass hockey
+tee ball|t ball|tball
+soccer|association football|footie|futbol|football soccer|soccor
+five a side football|5 a side|five a side|5 a side football
+Grass Track Racing|grasstrack
+footgolf|soccer golf|foot golf|football golf
+rugby sevens|rugby 7s|7s rugby|7s
+equestrian|horse riding|horseback riding
+steeplechase|steeplechase racing|steeplechasing
+Brännboll|brannbal
+Slowpitch Softball|softball slowpitch|slowpitch
+Fastpitch Softball|fastpitch
+cricket|womens cricket
+soccer|womens football|womens soccer
+ultimate frisbee|flying disc
+horseshoes|horse shoes
+croquet|crocket|lawn croquet
+tag|tig
+Boules
+show jumping|horse jumping
+lawn bowling|bowling on grass|bowling on the grass
+
+[drop]
+steeplechase racing
+steeplechasing
+point to point
+brannbal
+softball slowpitch
+womens cricket
+womens football
+flying disc

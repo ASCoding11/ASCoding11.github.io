@@ -24,6 +24,18 @@ Everything uses the `wet` material: painted colour and gloss, the working lamps 
 `FIG.props`, drawn with one shared material (`FMAT`); a room's light trays are hidden when it is more than 20 m
 away. Touch screens get simpler shapes.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
+**Paused means paused (December 2026):** alone, the pause menu, and Party, Settings and How noise works opened during a run, stop
+the run (`halted()`, asked in the frame loop), and a computer tab in the background waits too. Online the host has to keep going.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, A jumps (and changes who you
+watch while down), X is E, RT aims while held and throws when let go, B and pressing the left stick turn creeping and running on and off
+(running ends when the stick rests), LB and RB change item, the d-pad pings, View opens the party. Words with a key in them go through
+`eKey()`, and signs in the level that name keys are drawn again when the player picks up a controller (`keySigns`, `padSigns()`): only the
+picture changes. Pausing while aiming never throws.
+
 **Look:** dark on purpose, but the way across must read on a dim laptop: the mist is a dim green-grey (`FOG`), a
 cold fill (hemisphere and ambient light) keeps tiles, edges and the monster visible, and real light comes only from
 the few ceiling panels that still work and the lamps over the doors (`LV.lamps`, built in `buildLevel`: working
@@ -156,6 +168,10 @@ rope reach once you've owned that item). **stats.js:** `add('escapes')`, `min('f
 only), `add('revives')`, `add('rooms')` and `add('hard')`; the Leaderboards show Elo, Fastest escape, Escapes and
 Rescues (see elo.js for how a co-op escape is rated).
 
+**Finding the start ring on a phone (December 2026):** the ring is 17 m from where you start, across the lobby pool, so touch
+screens get a "START HERE" marker over it with the distance (`place('go', …)`), and the ring glows through the fog. In the
+pool, the hint box says how to climb out: push the stick at the edge and tap JUMP. Computers are as they were.
+
 **Touch:** shown only on touch screens (`body.touch`): a stick on the left, drag anywhere else to look, and Jump, E,
 Throw (hold to aim), Run, Creep and Ping buttons; the HUD rearranges itself for an upright or sideways phone.
 
@@ -190,3 +206,6 @@ reopened straight after, because equipment and upgrades are how you progress her
 name keys, and `signTex()` swaps them for the touch buttons on a phone; only the picture changes, so every browser still
 builds the same level. The keypad shows the numbers you snapped (`#kpHave`, touch only) and is two columns sideways. In
 the lobby you start facing the glowing ring.
+
+**The Menu button on a touch screen (December 2026):** it looks 47 by 25 px but takes a tap up to 12 px around it (`#clock button::after`).
+Keep that space free if the top right corner changes.

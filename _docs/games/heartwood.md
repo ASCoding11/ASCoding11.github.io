@@ -464,3 +464,9 @@ at the top, so you always see your character.
     the gaps between them, and each hire's cost in seconds of income, and checks that hires come more slowly later
     on, that the forest, workshop and hills come inside 9, 16 and 30 minutes, redwood inside about an hour and Frost
     Ridge inside 100 minutes with no Legacy at all.
+
+**Less work a frame, and interruptions (24 December 2026).** `placeBuy`, `placeHint` and `placeBox` measure four times a
+second and at once when a button or the goal changes, not on every frame. A page that goes out of sight lets go of the
+thumb. Lost graphics: `T.watchGL` (`_docs/site/tycoon.md`). Loading another save or starting over forgets that the last
+game had been asked about a new camp (`campT`, `campHush`). Full screen is hidden where the browser has none (an iPhone).
+The small buttons take a tap a little outside their edge.

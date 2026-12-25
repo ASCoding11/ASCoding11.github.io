@@ -87,6 +87,7 @@ summary::before{content:'+ ';color:var(--hunt)}
 details[open] summary::before{content:'− '}
 .keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:10px 0 0;font-size:13.5px}
 .keys div{display:flex;gap:8px;align-items:baseline}
+body:not(.touch) .tOnly{display:none!important}   /* and .kbOnly further down: buttons on a touch screen, keys on a computer */
 .keys dt{font-weight:900;min-width:64px;font-size:11.5px;background:var(--ink);color:var(--paper);border-radius:6px;padding:1px 6px;text-align:center;flex:0 0 auto}
 .keys dd{margin:0;font-weight:700}
 .setting{display:flex;align-items:center;gap:12px;margin:10px 0 0;font-weight:800;font-size:14px}
@@ -208,6 +209,7 @@ h1 .o{color:var(--hunt)}h1 .t{color:var(--prop)}
 .hset .seg.full{display:flex;justify-self:stretch;margin-top:-4px}
 .hset .seg.full button{flex:1 1 auto;padding:5px 3px}
 #lobby.guest .hset .seg{pointer-events:none;opacity:.75}
+@media (pointer:coarse){.seg button{min-height:38px}}   /* a finger needs more than a mouse */
 #lobbyMin{display:none}
 /* ready up: the button and the count stay outside the scrolling body, so they show even with the card hidden (Hide) */
 #lobby .rdrow{margin-top:10px;flex-wrap:nowrap}
@@ -246,13 +248,13 @@ body.touch #room::placeholder{font-size:.84em}
 #stick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(255,255,255,.78);border:2.5px solid var(--ink)}
 #tbtns{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,58px);grid-auto-rows:58px;gap:10px;pointer-events:none;direction:rtl}
 #tbtns button{direction:ltr;width:58px;height:58px;border-radius:50%;border:2.5px solid var(--ink);background:rgba(255,248,236,.9);font-weight:900;font-size:11px;line-height:1.05;box-shadow:0 3px 0 var(--ink);touch-action:none;padding:0;pointer-events:auto}
-#tbtns button.main{background:var(--hunt);color:#fff}
-#tbtns button.pmain{background:var(--prop);color:#fff}
+#tbtns button.main{background:var(--hunt)}
+#tbtns button.pmain{background:var(--prop)}
 #tbtns button.on{background:var(--sun);color:var(--ink)}
 #tbtns button.gone{visibility:hidden;pointer-events:none}
 #tTop{position:absolute;right:calc(12px + env(safe-area-inset-right,0px));top:calc(64px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:flex-end;gap:7px;pointer-events:auto}
 #tTop button{font-weight:900;font-size:12px;border:2.5px solid var(--ink);border-radius:11px;background:rgba(255,248,236,.92);padding:6px 11px;min-width:44px;min-height:40px;box-shadow:0 2px 0 var(--ink)}
-#tTop #tReady{background:var(--prop);color:#fff}
+#tTop #tReady{background:var(--prop)}
 body.touch #readyBtn{display:none!important}
 
 @media (max-width:760px){
@@ -285,7 +287,7 @@ body.touch #status{bottom:calc(166px + env(safe-area-inset-bottom,0px));min-widt
 body.touch #status .nm{font-size:16px}
 body.touch #ammo{font-size:26px}
 body.touch #spec{bottom:calc(166px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 24px);white-space:normal;text-align:center;width:max-content}
-body.touch #waitRoom{top:calc(180px + env(safe-area-inset-top,0px));padding:8px 14px}
+body.touch #waitRoom{top:calc(208px + env(safe-area-inset-top,0px));padding:8px 14px}
 body.touch #waitRoom b{font-size:17px}
 body.touch #tgt{top:auto;bottom:calc(50% + 24px)}
 body.touch #lobby{top:calc(104px + env(safe-area-inset-top,0px));left:12px;right:12px;width:auto;max-height:calc(100% - 290px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
@@ -307,6 +309,7 @@ body.touch #banner span{font-size:14px}
   body.touch #status{right:calc(232px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px))}
   body.touch #status .hpbar{width:140px;margin-left:auto}
 }
+@media (max-width:400px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="odd-one-out" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="odd-one-out" defer></script>
@@ -419,7 +422,8 @@ body.touch #banner span{font-size:14px}
         <details open>
           <summary>How to play</summary>
           <ol class="how">
-            <li><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
+            <li class="kbOnly"><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and click to <b>become</b> it, then park yourself where it looks at home.</li>
+            <li class="tOnly"><b>Props</b> get 30 seconds to hide while the hunters wait in a locked room. Aim at any object and tap <b>Become</b>, then park yourself where it looks at home.</li>
             <li><b>Lock rotation</b> to keep facing the way the real ones do while you look around. Keep still: moving gives you away.</li>
             <li><b>Size matters:</b> a small object is harder to spot, but it moves a lot slower, has less health, and a shot that only just misses it still counts. A big one is quicker and tougher.</li>
             <li>Every few seconds every prop lets out a <b>ping</b>, so the hunters can hear roughly where you are. Pings come faster in the last minute.</li>
@@ -429,7 +433,20 @@ body.touch #banner span{font-size:14px}
         </details>
         <details>
           <summary>Controls</summary>
-          <dl class="keys">
+          <dl class="keys tOnly">
+            <div><dt>Stick</dt><dd>Move</dd></div>
+            <div><dt>Drag</dt><dd>Look</dd></div>
+            <div><dt>Jump</dt><dd>Jump</dd></div>
+            <div><dt>Become</dt><dd>Prop: become it</dd></div>
+            <div><dt>Lock</dt><dd>Prop: lock rotation</dd></div>
+            <div><dt>Turn ↻</dt><dd>Prop: turn</dd></div>
+            <div><dt>Line up</dt><dd>Prop: line up</dd></div>
+            <div><dt>Fire</dt><dd>Hunter: shoot</dd></div>
+            <div><dt>Aim</dt><dd>Hunter: aim</dd></div>
+            <div><dt>Reload</dt><dd>Hunter: reload</dd></div>
+            <div><dt>Prev</dt><dd>Watch someone else</dd></div>
+          </dl>
+          <dl class="keys kbOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
             <div><dt>MOUSE</dt><dd>Look</dd></div>
             <div><dt data-kb="jump" data-kb-short data-kb-case="upper">SPACE</dt><dd>Jump</dd></div>
@@ -3813,7 +3830,7 @@ const G={
   hostUid:null,he:0,maxHe:0,lastRS:null,rsSeen:'',joinedAt:0,intentUnlock:false,hfSeen:{},boardHeld:false,
 };
 const MAG=25,DMG=12,FIRE_CD=.11,RELOAD=1.7,TF_CD=3,TF_RANGE=7;
-function now(){return G.mode==='online'?Net.now():Date.now()+(G.tOff||0)}
+function now(){return G.mode==='online'?Net.now():G.paused&&pausedAt?pausedAt:Date.now()+(G.tOff||0)}   // paused in practice: the clock on screen stands still too
 function myId(){return G.mode==='online'?Net.uid:'me'}
 function roleOf(id,rs){
   rs=rs||G.rs;if(!rs||rs.ph==='lobby')return 'free';
@@ -4770,9 +4787,11 @@ function toMenu(){
   setupAttract();showAd('adMenu');
 }
 let pausedAt=0,pauseShownAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='practice')showPause()});
 function showPause(){
   if(G.mode==='menu'||G.paused||!$('end').hidden)return;
-  G.paused=true;pausedAt=now();pauseShownAt=performance.now();
+  pausedAt=now();G.paused=true;pauseShownAt=performance.now();
   $('pause').hidden=false;$('copyInvite').hidden=!(G.mode==='online'&&!Net.isPublic);$('toLobby').hidden=!(G.mode==='online'&&G.host&&G.rs&&G.rs.ph!=='lobby');
   $('pauseSub').textContent=G.mode==='practice'?(G.pmode==='hunt'?'Hunt practice':'Hide practice')+' · '+MAPS[mapIdx].name+' · the clock is stopped':(Net.isPublic?'Public lobby':'Room '+Net.room)+' · '+MAPS[mapIdx].name+' · the round keeps going';
   $('inviteMsg').textContent='';$('sens2').value=sens;$('vol2').value=volume;$('volMu2').value=volMu;$('invY2').checked=invY;

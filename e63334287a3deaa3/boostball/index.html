@@ -198,6 +198,9 @@ details[open] summary::before{content:"– "}
 #knob{position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.28)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(8,12,30,.55);font-family:var(--f-d);font-size:13px;letter-spacing:.06em;color:#fff}
 .tb.on{background:rgba(47,140,255,.6)}
+/* a thumb that lands just beside a button or the stick still counts */
+.tb::before,#stick::before,#pauseBtn::before{content:'';position:absolute;inset:-7px;border-radius:50%}
+#stick::before{inset:-26px}
 #tJump{right:max(150px,env(safe-area-inset-right));bottom:max(40px,env(safe-area-inset-bottom));width:84px;height:84px}
 #tBoost{right:max(46px,env(safe-area-inset-right));bottom:max(150px,env(safe-area-inset-bottom));width:84px;height:84px;background:rgba(255,138,31,.45)}
 #tDrift{right:max(250px,env(safe-area-inset-right));bottom:max(30px,env(safe-area-inset-bottom));width:62px;height:62px;font-size:11px}
@@ -227,6 +230,7 @@ body.touch #feed div:nth-child(n+4){display:none}
   #tCam{right:max(121px,env(safe-area-inset-right));bottom:max(112px,env(safe-area-inset-bottom))}
   body.touch #feed{max-width:calc(100vw - 136px)}   /* up to the dial */
 }
+@media (max-width:350px){#tDrift{right:108px}}   /* clear of the stick on the narrowest */
 body.free #scorebar .sc{display:none}
 @media (max-width:640px){#scorebar .sc{font-size:26px;min-width:48px}#clock{font-size:22px;min-width:82px;padding-top:4px}#tnames{top:calc(max(10px,env(safe-area-inset-top)) + 36px)}}
 
@@ -313,6 +317,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
   html.rails body{position:fixed;top:0;bottom:0;left:var(--rail);right:var(--rail);width:auto;height:auto;margin:0;transform:translateZ(0);overflow:visible}
   html.rails .rail{display:flex}
 }
+@media (max-width:340px){.roomrow{flex-wrap:wrap}.roomrow .prefix{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="boostball" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="boostball" defer></script>
@@ -733,10 +738,11 @@ const BOT_NAMES=[
 ];
 const QUICK_CHAT=['Nice shot!','What a save!','Great pass!','Thanks!'];
 const DIFF={
-  easy:{name:'Rookie',react:.42,boost:.38,speed:.8,flip:.38,aerial:0,noise:2.5,keeper:.62,aim:.25,steer:2.6,swing:.35,pads:.5,padsBelow:25,high:.5,late:.13},
-  normal:{name:'Pro',react:.15,boost:.78,speed:.95,flip:.78,aerial:.35,noise:1,keeper:.88,aim:.5,steer:3,swing:.35,pads:.8,padsBelow:35,high:.85,late:.06},
-  hard:{name:'All-Star',react:.1,boost:1,speed:1,flip:1,aerial:.5,noise:.4,keeper:1,aim:.8,steer:4,swing:.35,pads:1,padsBelow:45,high:1,late:.02}
+  easy:{name:'Rookie',react:.5,boost:.15,speed:.72,flip:.15,up:.15,aerial:0,noise:2.6,aim:.2,steer:2.6,pads:.5,padsBelow:25,high:.45,late:.13,reach:4,cover:0,neat:.5,think:0},
+  normal:{name:'Pro',react:.32,boost:.55,speed:.92,flip:.55,up:.55,aerial:.15,noise:1.4,aim:.5,steer:4,pads:.8,padsBelow:35,high:.85,late:.06,reach:5.6,cover:.6,neat:1,think:0},
+  hard:{name:'All-Star',react:.12,boost:1,speed:1,flip:1,up:1,aerial:.5,noise:.3,aim:.8,steer:6,pads:1,padsBelow:50,high:1,late:.02,reach:8.5,cover:1,neat:1.2,think:1}
 };
+const BOT_ONLINE={react:.15,boost:.78,speed:.95,flip:.78,aerial:.35,noise:1,keeper:.88,aim:.5,steer:3,swing:.35,pads:.8,padsBelow:35,high:.85,late:.06};
 
 // ---------- collision world ----------
 // The arena is a rounded box: floor, ceiling, side walls, back walls and 45° corners, with every inside edge
@@ -1215,11 +1221,27 @@ function ballVsCars(now,touch){
   for(const c of list){
     _pre.pos.copy(ball.pos);_pre.vel.copy(ball.vel);
     const pw=carBall(c,ball,now);
-    if(pw){hits++;if(touch&&!c.remote)onLocalTouch(c,pw,now)}
+    if(pw){hits++;clashMark(c,now);if(touch&&!c.remote)onLocalTouch(c,pw,now)}
   }
   if(hits)unpinch(list);
+  if(hits&&!online)clash(list,now);
   for(const c of list){_qi.copy(c.q).invert();c.bl0.copy(ball.pos).sub(c.pos).applyQuaternion(_qi);c.blOk=true}
   return hits;
+}
+// Two cars meeting head on with the ball between them (within CLASH_MS of each other). Both noses are under its middle, so each
+// push sent it up as well as away: the pushes cancelled, the lift added up, and any clash at any speed fired the ball at
+// the roof. Now it pops up by how hard they met, 5 to 13 high, and goes whichever way the better hit sends it.
+const CLASH_MS=130;
+function clashMark(c,now){   // when this car last hit the ball, which way (level), and how fast it was going that way
+  const m=c.cl||(c.cl={t:0,x:0,z:0,v:0}),x=_pre.pos.x-c.pos.x,z=_pre.pos.z-c.pos.z,l=Math.hypot(x,z)||1;
+  m.t=now;m.x=x/l;m.z=z/l;m.v=Math.max(0,c.vel.x*m.x+c.vel.z*m.z);
+}
+function clash(list,now){
+  for(let i=0;i<list.length;i++)for(let j=i+1;j<list.length;j++){
+    const a=list[i].cl,b=list[j].cl;if(!a||!b||now-a.t>CLASH_MS||now-b.t>CLASH_MS)continue;
+    const against=clamp(-(a.x*b.x+a.z*b.z)*1.6-.3,0,1);
+    if(against)ball.vel.y=Math.min(ball.vel.y,lerp(BALL_MAX,clamp(6+(a.v+b.v)*.15,8,17),Math.sqrt(against)));
+  }
 }
 function unpinch(list){
   let worst=0;
@@ -2320,7 +2342,14 @@ function updateCarMesh(c,dt,time){
     if(Math.abs(c.sq)<1e-4&&Math.abs(c.sqV)<1e-3)c.sq=c.sqV=0;
     const d=c.sq*m.give;m.inner.position.y=d;for(const w of m.wheels)w.g.position.y=w.y0-d; // the wheels stay on the ground
   }
-  if(c.landT>0){c.landT-=dt;if(c.landT>0)m.g.quaternion.copy(c.landQ).slerp(c.q,1-c.landT/(c.landDur||.14))}
+  if(c.landT>0){c.landT-=dt;if(c.landT>0){
+    m.g.quaternion.copy(c.landQ).slerp(c.q,1-c.landT/(c.landDur||.14));
+    // landing tilted, the car's middle drops to its ride height at once while the body still turns: draw it as high as
+    // the turning body needs, or a wheel goes under the ground and comes back up
+    const N=c.gN,q=m.g.quaternion,un=_v1.set(0,1,0).applyQuaternion(q).dot(N);
+    const over=c.ti?_v2.subVectors(c.pos,c.tp).dot(N):0;   // (drawn between two ticks, it may still be on the way down)
+    m.g.position.addScaledVector(N,Math.max(0,CAR_HX*Math.abs(_v1.set(1,0,0).applyQuaternion(q).dot(N))+CAR_HZ*Math.abs(_v1.set(0,0,1).applyQuaternion(q).dot(N))+CAR_HY*Math.abs(un)+(un>0?(CAR_Y-CAR_HY)*un:0)-CAR_Y-over));
+  }}
   const fwdSp=_v1.set(0,0,1).applyQuaternion(c.q).dot(c.vel);
   c.wheelSpin+=fwdSp*dt/.36;
   // the front wheels point where the car is being steered. For another player's car that is worked out from how fast it is
@@ -2724,7 +2753,7 @@ function setScheme(i){
   if(state==='playing'&&mode==='free')$('tnames').textContent='Free play';
 }
 let warp=0; // only moved by the test hook
-function nowMs(){return online?Net.now():Date.now()+warp}
+function nowMs(){return online?Net.now():paused&&pauseAt?pauseAt:Date.now()+warp}   // paused against bots: time stands still, on the scoreboard too
 function carById(id){for(const c of cars)if(c.id===id)return c;return null}
 function localCars(){return cars.filter(c=>!c.remote&&c.active!==false)}
 function cleanName(n){return String(n||'').replace(/[^\w \-.'!?]/g,'').trim().slice(0,14)}
@@ -2828,7 +2857,7 @@ function setupKickoff(){
   touches=[];lastTouchBt=R?R.ko:0;owner=online?Net.hostUid():'local';goalPending=false;
   for(const p of PADS)p.t=0;
   for(const c of localCars()){
-    const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z));c.boost=KICK_BOOST;
+    const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z));c.boost=KICK_BOOST;if(c===me)camSnap=true;
   }
 }
 function respawnCar(c){
@@ -2839,7 +2868,7 @@ function respawnCar(c){
     for(const o of cars)if(o!==c&&o.demo<=0&&o.active!==false)d=Math.min(d,Math.hypot(o.pos.x-px,o.pos.z-pz));
     if(d>bd+.01){bd=d;best=[px,pz]}
   }
-  placeCar(c,best[0],best[1],c.team===0?0:Math.PI);c.boost=KICK_BOOST;
+  placeCar(c,best[0],best[1],c.team===0?0:Math.PI);c.boost=KICK_BOOST;if(c===me)camSnap=true;
 }
 function updateMatch(now){
   const ph=phaseOf(now);
@@ -3093,7 +3122,8 @@ const ballHist=[];
 function recordBall(now){ballHist.push({t:now,x:ball.pos.x,y:ball.pos.y,z:ball.pos.z,vx:ball.vel.x,vy:ball.vel.y,vz:ball.vel.z});while(ballHist.length&&now-ballHist[0].t>700)ballHist.shift()}
 const _bv=makeBallState();
 // Bots see the ball a short reaction time late, then predict its path from there.
-const PATH=[];for(let i=0;i<=40;i++)PATH.push(new V3());
+const PATH0=[];for(let i=0;i<=40;i++)PATH0.push(new V3());
+let PATH=PATH0;
 function botView(react,now){
   let h=ballHist[ballHist.length-1];
   for(let i=ballHist.length-1;i>=0;i--){if(now-ballHist[i].t>=react*1000){h=ballHist[i];break}h=ballHist[i]}
@@ -3102,6 +3132,7 @@ function botView(react,now){
   return _bv;
 }
 function buildPath(b){
+  PATH=PATH0;
   _pb.pos.copy(b.pos);_pb.vel.copy(b.vel);_pb.roll=false;PATH[0].copy(_pb.pos);
   for(let i=1;i<=40;i++){for(let k=0;k<3;k++)stepBall(_pb,1/30);PATH[i].copy(_pb.pos)}
 }
@@ -3209,8 +3240,8 @@ function savePlan(c,tc,seen,dir,from){
   for(let t=Math.min(from,tc-.05);t<=tc-.05;t+=.1){const k=saveCost(c,t,seen,dir);if(k<best){best=k;_saveT=t}}
   return best;
 }
-function botThink(c,dt,now,ph){
-  const inp=c.inp,b=c.brain,D=DIFF[c.diff]||DIFF.normal;
+function botThinkOnline(c,dt,now,ph){
+  const inp=c.inp,b=c.brain,D=BOT_ONLINE;
   inp.thr=0;inp.steer=0;inp.pitch=0;inp.roll=0;inp.boost=false;inp.slide=false;
   if(c.demo>0||ph==='countdown'||ph==='over'||!c.placed){inp.jump=false;return}
   // Stuck on the roof: jump to auto-flip back over. On a side or nose: throttle auto-rolls onto the wheels.
@@ -3425,6 +3456,459 @@ function botThink(c,dt,now,ph){
   }
 }
 
+const _bNow=new V3(),_bVel=new V3();
+// ---- what a bot sees ----
+// The ball's path for the next four seconds is worked out once for every bot, 30 times a second (every BOT_LOOK ticks),
+// and kept for a moment: a bot thinks with the one from its reaction time ago (DIFF: react), so it sees nothing a player
+// couldn't. Each look also has how soon every car could get to the ball (look.eta).
+const BOT_TICK=2,BOT_LOOK=4;   // in 1/120 s physics ticks: bots think 60 times a second whatever the screen or phone does
+const looks=[],_pl=makeBallState();
+let lookTick=0;
+function takeLook(now){
+  const L=looks.length>=24?looks.shift():{p:Array.from({length:41},()=>new V3()),eta:new Map(),at:0,goal:0,goalT:9};
+  L.at=now;L.goal=0;L.goalT=9;L.touch=lastTouchBt;
+  if(ballHidden){_pl.pos.set(0,BR,0);_pl.vel.set(0,0,0)}else{_pl.pos.copy(ball.pos);_pl.vel.copy(ball.vel)}
+  _pl.roll=false;L.p[0].copy(_pl.pos);
+  for(let i=1;i<=40;i++){
+    if(!L.goal)for(let k=0;k<6&&!L.goal;k++){stepBall(_pl,1/60);if(Math.abs(_pl.pos.z)>AL+BR){L.goal=_pl.pos.z>0?1:-1;L.goalT=i/10-.1+k/60}}
+    L.p[i].copy(_pl.pos);
+  }
+  L.eta.clear();for(const c of cars)L.eta.set(c.id,ballTime(c,L.p));
+  looks.push(L);
+}
+function seenLook(react,now){
+  for(let i=looks.length-1;i>0;i--)if(now-looks[i].at>=react*1000)return looks[i];
+  return looks[0];
+}
+// ---- how long things take ----
+// RUN[0], RUN[1]: how far a car gets and how fast it is, every 1/60 s from a standstill, on throttle and on boost (taken
+// from stepCar, like RISE). driveTime(c,x,z) is the time to get there from here, turning included.
+const RUN=[{x:[0],v:[0]},{x:[0],v:[0]}];
+function runTables(){
+  for(const k of [0,1]){
+    const c=makeCar({}),r=RUN[k];c.inp=newInput();c.inp.thr=1;c.inp.boost=!!k;c.pos.z=-90;
+    for(let i=0;i<(k?150:330);i++){c.boost=100;stepCar(c,1/120,false);stepCar(c,1/120,false);r.x.push(c.pos.z+90);r.v.push(c.vel.z)}
+  }
+}
+function runAt(a,v){let lo=0,hi=a.length-1;if(v>=a[hi])return hi;while(hi-lo>1){const m=(lo+hi)>>1;if(a[m]<=v)lo=m;else hi=m}return lo+(v-a[lo])/Math.max(1e-6,a[hi]-a[lo])}
+function runTime(v,d,fuel){
+  if(d<=0)return 0;
+  v=Math.max(0,v);let t=0;
+  if(fuel>.1&&v<MAXB-1){
+    const r=RUN[1],i=runAt(r.v,v),i1=Math.min(i+fuel*60,r.x.length-1),x0=lerp(r.x[i|0],r.x[Math.min((i|0)+1,r.x.length-1)],i%1);
+    const j=runAt(r.x,x0+d);if(j<i1)return (j-i)/60;
+    d-=r.x[i1|0]-x0;t=(i1-i)/60;v=r.v[i1|0];
+    if(d<=0)return t;
+  }
+  if(v>=MAXD-1){   // over the top driving speed it drops back slowly
+    const over=Math.max(0,v-MAXD),t1=over/OVERSPEED_DEC,d1=(v+MAXD)/2*t1;
+    return d<d1?t+d/v*1.05:t+t1+(d-d1)/MAXD;
+  }
+  const r=RUN[0],i=runAt(r.v,v),x0=lerp(r.x[i|0],r.x[Math.min((i|0)+1,r.x.length-1)],i%1),top=r.x[r.x.length-1];
+  return t+(x0+d>top?(x0+d-top)/MAXD+(r.x.length-1-i)/60:(runAt(r.x,x0+d)-i)/60);
+}
+function driveTime(c,x,z,near){
+  const dx=x-c.pos.x,dz=z-c.pos.z,d=Math.hypot(dx,dz);
+  const fx=_f.x,fz=_f.z,cos=d>.01?(dx*fx+dz*fz)/(d*(Math.hypot(fx,fz)||1)):1,phi=Math.acos(clamp(cos,-1,1));
+  const v=d>.01?(c.vel.x*dx+c.vel.z*dz)/d:0;
+  return runTime(v,d-(near||0),Math.max(0,c.boost-4)/BOOST_USE)+Math.max(0,phi-1.35)*.6+.06*phi+phi*.45*clamp((16-d)/10,0,1)+(c.onGround?0:.25);
+}
+// How soon a car can be at the ball, whichever way it then goes: up to a single jump off the floor.
+function ballTime(c,P){
+  if(c.demo>0||c.active===false||c.placed===false)return 9;
+  if(!RUN[0].x[2])runTables();if(!RISE[0].length)riseTables();
+  carAxes(c);
+  for(let i=0;i<=40;i++){
+    const p=P[i];if(p.y>6)continue;
+    const t=driveTime(c,p.x,p.z,BR+1)+(p.y>2.9?.15:0);
+    if(t<=i/10)return Math.max(t,i/10-.1);
+  }
+  return 4+driveTime(c,P[40].x,P[40].z,BR+1);
+}
+// The fastest a car can take a turn that bends k (1/unit): the other way round from curv().
+function turnSpeed(k){
+  k*=UU;for(let i=1;i<CURV.length;i++)if(k>=CURV[i][1]){const a=CURV[i-1],b=CURV[i];return k>=a[1]?0:lerp(b[0],a[0],(k-b[1])/(a[1]-b[1]))*UU}
+  return MAXB;
+}
+// ---- the hit a bot is going for ----
+// planHit picks where on the ball's path to meet it and which way to be driving when it does, so that the ball leaves
+// toward aim: into their net from anywhere it can be reached, across to the middle from deep in a corner, and away from
+// our own goal at our end. For each point it drives the run-in through in its head (runIn: the same steering, with the
+// car's real speeds and turning circle), and takes the best of soon, straight, hard, and before the other side get there.
+const HIT_OFF=2.8;   // from the middle of the car to the middle of a ball on the floor, when the nose meets it
+const _hv=new V3(),_ha=new V3(),_hs=new V3(),_hn=new V3(),_hg=new V3(),_hq=new V3();
+const newHit=()=>({ok:false,t:0,at:0,cost:0,p:new V3(),a:new V3(),s:new V3(),aim:new V3(),y:0,off:0,err:0,v:0});
+function hitAim(c,p,dir,D,out){
+  const z=p.z*dir;
+  if(z<-AL*.42){
+    // our end: out to the side it's on, up the field; from the middle, whichever side it is already going
+    const side=Math.abs(p.x)>3?Math.sign(p.x):Math.sign(p.x-c.pos.x)||1;
+    return out.set(clamp(p.x+side*22,-AW+6,AW-6),0,p.z+dir*26);
+  }
+  if(AL-z<Math.abs(p.x)-GW+7)return out.set(-Math.sign(p.x)*2,0,dir*(AL-24));   // no angle: across the front of their goal
+  return shotAim(c,p,dir,D,out);
+}
+function hitDir(p,v,aim,dir,out){
+  // the push that turns the ball's own speed into speed toward aim, never one toward our own goal
+  _hg.set(aim.x-p.x,0,aim.z-p.z).normalize();
+  out.set(_hg.x*42-v.x*.9,0,_hg.z*42-v.z*.9);if(out.lengthSq()<1)out.copy(_hg);out.normalize();
+  if(out.z*dir<.15&&p.z*dir<AL*.5){out.z=.15*dir;out.normalize()}
+  return out;
+}
+// Where to steer for, to swing round onto the line of the hit: a point back along that line from the spot, closer the
+// closer the car gets. dx,dz: to the spot. Leaves the point (from the car) in _lead.
+const _lead={x:0,z:0};
+function leadIn(dx,dz,ax,az){
+  const d=Math.hypot(dx,dz),al=dx*ax+dz*az,lat=Math.abs(dx*az-dz*ax);
+  const back=al<0?d*.6+4:clamp(d*.55,0,26)*clamp(lat*3/(d+.1),0,1);
+  _lead.x=dx-ax*back;_lead.z=dz-az*back;
+}
+// How fast to take it: as fast as the turn allows, no faster than gets there with the ball.
+// In the last moments it no longer brakes for the turn: it goes through the ball with what it has.
+function runSpeed(ang,td,d,t,v){
+  let w=MAXB;const far=Math.abs(ang);
+  if(d&&d<Math.max(5,v*.35)&&far<1)return w;
+  if(far>.1)w=Math.max(9,turnSpeed(2*Math.sin(Math.min(far,Math.PI/2))/Math.max(td,1))*1.12);
+  if(t>.12&&d>3)w=Math.min(w,Math.max(12,d/t*(1.06+.25*far)));
+  return w;
+}
+const ROLL={t:0,err:0,v:0,lat:0};
+const wrapPi=a=>Math.atan2(Math.sin(a),Math.cos(a));
+function runIn(c,s,a,T,D){
+  let x=c.pos.x,z=c.pos.z,h=Math.atan2(_f.x,_f.z),v=c.vel.x*Math.sin(h)+c.vel.z*Math.cos(h),fuel=D.boost>0?(c.boost-3)/BOOST_USE:0,t=0;
+  const dt=1/20,ah=Math.atan2(a.x,a.z),top=MAXD*D.speed;
+  if(!c.onGround){const w=clamp(c.pos.y*.06,0,.6);x+=c.vel.x*w;z+=c.vel.z*w;t=w}
+  for(let k=0;k<100;k++){
+    const dx=s.x-x,dz=s.z-z,d=Math.hypot(dx,dz);
+    if(d<1.3||d<5&&dx*a.x+dz*a.z<0||t>T+.5)break;
+    leadIn(dx,dz,a.x,a.z);
+    const ang=wrapPi(Math.atan2(_lead.x,_lead.z)-h),far=Math.abs(ang),w=runSpeed(ang,Math.hypot(_lead.x,_lead.z),d,T-t,v);
+    if(v>w*1.12+1)v=Math.max(w,v-BRAKE_ACC*dt);
+    else if(v<w){
+      if(fuel>0&&far<.3&&v>8){v=Math.min(w,v+(BOOST_GROUND+DRIVE_ACC*piece(DRIVE_CURVE,Math.abs(v)/UU))*dt);fuel-=dt}
+      else if(v<top)v=Math.min(top,v+DRIVE_ACC*piece(DRIVE_CURVE,Math.abs(v)/UU)*dt);
+    }
+    const sp=Math.max(v,3),turn=sp*curv(sp)*(far>1.25&&v>10?1.45:1)*dt;
+    h+=clamp(clamp(ang*D.steer,-1,1)*turn,-far,far);
+    // the last step only goes as far as the spot
+    const go=Math.min(1,Math.max(.1,(d-1.2)/Math.max(1,v*dt)));
+    x+=Math.sin(h)*v*dt*go;z+=Math.cos(h)*v*dt*go;t+=dt*go;
+  }
+  const dx=s.x-x,dz=s.z-z;
+  ROLL.t=t+Math.max(0,Math.hypot(dx,dz)-1.3)/Math.max(8,v);ROLL.err=Math.abs(wrapPi(h-ah));ROLL.lat=Math.abs(dx*a.z-dz*a.x);ROLL.v=v;ROLL.h=h;
+}
+function tryHit(c,look,seen,t,dir,D,foeT){
+  pathAt(t+seen,_hq);pathAt(t+seen+.1,_hv).sub(_hq).multiplyScalar(10);
+  hitAim(c,_hq,dir,D,_ha);hitDir(_hq,_hv,_ha,dir,_hn);
+  _hs.copy(_hq).addScaledVector(_hn,-HIT_OFF);
+  // no room behind it (against a wall): along the wall instead
+  if(Math.abs(_hs.x)>AW-2||Math.abs(_hs.z)>AL-2&&Math.abs(_hs.x)>GW-2||Math.abs(_hs.x)+Math.abs(_hs.z)>AW+AL-CUT-3){
+    _hv.set(_hs.x,BR+3,_hs.z);sdf(_hv,_hg);_hg.y=0;if(_hg.lengthSq()>.01)_hg.normalize();const into=_hn.dot(_hg);
+    if(into>0){_hn.addScaledVector(_hg,-into*1.02);if(_hn.lengthSq()<.02)_hn.set(-_hg.z,0,_hg.x);if(_hn.z*dir<0&&Math.abs(_hn.z)>.3)_hn.negate();_hn.normalize()}
+    _hs.copy(_hq).addScaledVector(_hn,-HIT_OFF);
+  }
+  _hs.y=0;
+  runIn(c,_hs,_hn,t,D);
+  const jump=_hq.y>2.9?jumpTime(_hq.y-.9):0,late=ROLL.t-t;
+  if(late>.09||jump>t+.1)return 99+late;
+  // the way the car will really be going when it gets there: never toward our own goal at our end
+  const hz=Math.cos(ROLL.h)*dir,own=_hq.z*dir<AL*.35?(hz<-.1?6:hz<.15?1:0):0;
+  return t+D.neat*Math.min(ROLL.err+ROLL.lat*.12,1.6)+Math.max(0,20-ROLL.v)*.035+(jump?.3:0)+(t>foeT?Math.min(2,(t-foeT)*1.6+.2):0)+own;
+}
+function setHit(H,t,k,now){H.ok=k<90;H.t=t;H.at=now+t*1000;H.cost=k;H.p.copy(_hq);H.a.copy(_hn);H.s.copy(_hs);H.aim.copy(_ha);H.y=_hq.y;H.err=ROLL.err;H.v=ROLL.v}
+function planHit(c,look,seen,dir,D,now,foeT){
+  const b=c.brain,H=b.hit||(b.hit=newHit());
+  carAxes(c);
+  let best=1e9;
+  // the plan it already has, unless someone has touched the ball since
+  if(H.key===look.touch&&H.ok&&H.at>now+30&&pathAt((H.at-now)/1000+seen,_hq).y<=D.reach){
+    const t=(H.at-now)/1000,k=tryHit(c,look,seen,t,dir,D,foeT);best=k-.12;setHit(H,t,best,now);
+  }
+  H.key=look.touch;
+  const end=look.goal?look.goalT:3.9;
+  for(let i=Math.ceil(seen*10+.3);i/10<end;i++){
+    const p=look.p[i],t=i/10-seen;if(p.y>D.reach)continue;
+    if(t>=best)break;
+    if(driveTime(c,p.x,p.z,HIT_OFF+1)>t+.15)continue;
+    const k=tryHit(c,look,seen,t,dir,D,foeT);
+    if(k<best){best=k;setHit(H,t,k,now)}
+  }
+  if(best>90){   // nothing it can get to in time: head for where the ball ends up
+    const t=Math.min(end,3.9);best=tryHit(c,look,seen,Math.max(.1,t-seen),dir,D,9);setHit(H,Math.max(.1,t-seen),99,now);
+  }
+  return H;
+}
+// The last half second: when the car will really be at the ball at the speed it is going, and so where the ball will be
+// then. A plan a few hundredths out caught a rolling ball half a unit off-centre and sent it wide.
+function lastMetres(c,H,dir,seen,now){
+  const dx=_bNow.x-c.pos.x,dz=_bNow.z-c.pos.z,d=Math.hypot(dx,dz)||1,close=((c.vel.x-_bVel.x)*dx+(c.vel.z-_bVel.z)*dz)/d;
+  if(close<5)return;
+  const t=clamp((d-HIT_OFF)/close,0,.8);
+  pathAt(t+seen,_hq);if(_hq.y>3.2)return;
+  pathAt(t+seen+.1,_hv).sub(_hq).multiplyScalar(10);hitDir(_hq,_hv,H.aim,dir,_hn);
+  if(_hn.dot(H.a)<.8)return;   // up against a wall the plan had its reasons
+  H.p.copy(_hq);H.a.copy(_hn);H.s.copy(_hq).addScaledVector(_hn,-HIT_OFF);H.s.y=0;H.y=_hq.y;H.t=t;H.at=now+t*1000;
+}
+// Flip into it or drive through it? Tried in its head first, on a copy of the car and of the ball it sees, with the same
+// physics the game runs: how good the ball is afterwards (2 or more: it goes in, sooner is better).
+let _gc=null;const _gb2=makeBallState();
+function tryShot(c,flip,dx,dir){
+  if(!_gc){_gc=makeCar({});_gc.inp=newInput()}
+  const g=_gc,b=_gb2;
+  for(const k of ['pos','vel','q','ang','gN','cN'])g[k].copy(c[k]);
+  for(const k of ['yaw','boost','onGround','jumping','hasJumped','jumpT','airT','airSinceJump','hasDbl','hasFlipped','flipping','flipT','flipF','flipS','autoFlipT','contact','hb','noLandT','prevJump','landT'])g[k]=c[k];
+  g.blOk=false;g.lastHit=0;g.demo=0;
+  b.pos.copy(_bNow);b.vel.copy(_bVel);b.roll=false;
+  let hit=0;const i=g.inp;Object.assign(i,FROZEN_INPUT);i.thr=1;i.boost=c.inp.boost;
+  for(let n=0;n<60;n++){
+    const t=n/120;
+    if(flip){i.jump=t<.05||t>=.11&&t<.14;i.pitch=t>=.11?1:0;i.steer=t>=.11?dx:0}
+    stepCar(g,1/120,false);stepBall(b,1/120);
+    if(carBall(g,b,1000+t*1000)>0&&!hit)hit=n+1;
+    if(hit&&n>=hit+7)break;
+  }
+  if(!hit)return -9;
+  let best=1e9;_pb.pos.copy(b.pos);_pb.vel.copy(b.vel);_pb.roll=false;
+  for(let t=0;t<2.6;t+=1/40){
+    stepBall(_pb,1/40);
+    if(_pb.pos.z*dir>AL+BR)return 4-t;
+    if(_pb.pos.z*dir<-AL-BR)return -5;
+    best=Math.min(best,Math.hypot(Math.max(0,Math.abs(_pb.pos.x)-GW),AL-_pb.pos.z*dir,Math.max(0,_pb.pos.y-GH)));
+  }
+  return 1-best*.02+Math.min(20,b.vel.z*dir)*.02;
+}
+// Getting in or out of a goal: through its mouth, not into a post.
+function throughMouth(c,target){
+  const sz=(Math.abs(c.pos.z)>Math.abs(target.z)?c.pos.z:target.z)<0?-1:1,line=AL-.6,a=c.pos.z*sz-line,b=target.z*sz-line;
+  if(a*b>=0||Math.max(Math.abs(c.pos.x),Math.abs(target.x))<GW-2.2)return;
+  const x=c.pos.x+(target.x-c.pos.x)*a/(a-b);
+  if(Math.abs(x)>GW-2.8)target.set(clamp(x,3.4-GW,GW-3.4),0,(line+(a>0?-3:2.5))*sz);
+}
+function botThink(c,dt,now,ph){
+  const inp=c.inp,b=c.brain,D=DIFF[c.diff]||DIFF.normal;
+  inp.thr=0;inp.steer=0;inp.pitch=0;inp.roll=0;inp.boost=false;inp.slide=false;
+  if(c.demo>0||ph==='countdown'||ph==='over'||!c.placed||!looks.length){inp.jump=false;b.jp=null;b.first=false;return}
+  // Stuck on the roof: jump to auto-flip back over. On a side or nose: throttle auto-rolls onto the wheels.
+  if(c.contact){carAxes(c);inp.thr=1;inp.jump=_u.dot(c.cN)<-.5&&!c.prevJump;b.jp=null;return}
+  // Bots don't play off the walls: if one ends up driving up a wall, it turns back down to the floor.
+  if(c.onGround&&c.gN.y<.75){
+    carAxes(c);_t1.set(0,-1,0).addScaledVector(c.gN,c.gN.y);
+    const side=_t1.dot(_rt),down=_t1.dot(_f);
+    // wedged nose-down where a wall meets the floor (the back of a goal): jump off the wall
+    if(c.vel.lengthSq()<2.6){b.stuck+=dt;if(b.stuck>1){b.stuck=0;b.wallJ=.2}}else b.stuck=0;
+    b.jp=null;
+    if(b.wallJ>0){b.wallJ-=dt;inp.jump=true;return}
+    inp.thr=1;inp.jump=false;inp.steer=down>0?clamp(side*3,-1,1):(side>=0?1:-1);return;
+  }
+  const dir=TEAM[c.team].dir,look=seenLook(D.react,now),seen=Math.max(0,(now-look.at)/1000);
+  PATH=look.p;pathAt(seen,_bNow);pathAt(seen+.1,_bVel).sub(_bNow).multiplyScalar(10);   // where it takes the ball to be now
+  // ---- who goes for the ball ----
+  // Whoever can get there first from the right side goes, everyone else covers. A bot that is going keeps going unless a
+  // mate is clearly better placed, and leaves the ball to a person who is on the way to it.
+  const mates=cars.filter(o=>o.team===c.team&&o.demo<=0&&o.active!==false&&o.placed!==false);
+  const claim=o=>{
+    let t=look.eta.has(o.id)?look.eta.get(o.id):5;
+    const ahead=(o.pos.z-_bNow.z)*dir;if(ahead>1)t+=.5+Math.min(1.5,ahead*.04);
+    if(o.isBot){if(o.brain.first)t-=.25}
+    else if(((_bNow.x-o.pos.x)*o.vel.x+(_bNow.z-o.pos.z)*o.vel.z)/(Math.hypot(_bNow.x-o.pos.x,_bNow.z-o.pos.z)+.1)<4)t+=.7;
+    return t;
+  };
+  for(const o of mates)o.claim=claim(o);
+  mates.sort((p,q)=>p.claim-q.claim||(p.id<q.id?-1:1));
+  const rank=Math.max(0,mates.indexOf(c));b.first=rank===0;
+  let foeT=9;for(const o of cars)if(o.team!==c.team&&look.eta.has(o.id))foeT=Math.min(foeT,look.eta.get(o.id));
+  foeT-=seen;const myT=(look.eta.has(c.id)?look.eta.get(c.id):5)-seen;
+  const kick=R&&now-R.ko<2600&&now>=R.ko&&mode!=='free'&&Math.abs(_bNow.x)+Math.abs(_bNow.z)<2;   // nobody has touched it yet
+  const threat=look.goal===-dir,bz=_bNow.z*dir,mySide=(_bNow.z-c.pos.z)*dir;   // mySide > 0: between the ball and our goal
+  let role='cover',target=_ga,H=null;
+  let go=rank===0||threat&&rank===1;
+  // Next to a ball loose in front of our net, on the right side of it: play it, whoever's turn it is. (Standing still
+  // there only turned it into the net.)
+  if(!go&&bz<-AL*.62&&mySide>.5&&_bNow.y<4&&Math.hypot(_bNow.x-c.pos.x,_bNow.z-c.pos.z)<13)go=true;
+  // Alone against someone who'll be there first: don't dive in, get back between the ball and the goal.
+  if(go&&mates.length===1&&!kick&&!threat&&D.cover>0&&myT-foeT>1-.7*D.cover&&(bz<AL*.25||mySide<0))go=false;
+  carAxes(c);
+  if(kick&&rank===0){
+    // better bots aim at the back of the ball rather than its middle, so it goes forward more often
+    role='kick';target.set(_bNow.x,0,_bNow.z-dir*BR*.45*D.aim);
+  }else if(go){
+    role='chase';
+    if(b.lookAt!==look.at||!b.hit){b.lookAt=look.at;planHit(c,look,seen,dir,D,now,foeT);carAxes(c)}
+    H=b.hit;H.t=Math.max(0,(H.at-now)/1000);
+    if(H.ok&&H.t<.6&&H.p.y<3.2)lastMetres(c,H,dir,seen,now);
+    const dx=H.s.x-c.pos.x,dz=H.s.z-c.pos.z,d=Math.hypot(dx,dz),off=d>1?Math.acos(clamp((dx*H.a.x+dz*H.a.z)/d,-1,1)):0;H.off=off;
+    if(d>1.5&&(off>1.4&&d<14||(H.p.z-c.pos.z)*dir<0&&H.p.z*dir<AL*.4)){
+      // on the wrong side of it: go round to our side, passing beside the ball, never through it
+      const sx=-H.a.z,sz=H.a.x,sd=(c.pos.x-H.p.x)*sx+(c.pos.z-H.p.z)*sz;let s=sd>=0?1:-1;
+      if(Math.abs(H.p.x+sx*s*(BR+4))>AW-3)s=-s;
+      role='around';
+      target.set(H.p.x+sx*s*(BR+3.2)-H.a.x*8,0,H.p.z+sz*s*(BR+3.2)-H.a.z*8);
+      const tx=target.x-c.pos.x,tz=target.z-c.pos.z,u=clamp(((_bNow.x-c.pos.x)*tx+(_bNow.z-c.pos.z)*tz)/(tx*tx+tz*tz||1),0,1);
+      if(Math.hypot(c.pos.x+tx*u-_bNow.x,c.pos.z+tz*u-_bNow.z)<BR+2.4)target.set(_bNow.x+sx*s*(BR+4.5),0,_bNow.z+sz*s*(BR+4.5));
+    }else if(d<2||H.t<.12){target.copy(H.p).addScaledVector(H.a,3)}   // there: straight through it
+    else{leadIn(dx,dz,H.a.x,H.a.z);target.set(c.pos.x+_lead.x,0,c.pos.z+_lead.z)}
+  }else{
+    // ---- covering ----
+    // On the line from our goal to the ball, further back the more dangerous it is: the next to go close enough to
+    // take over, the last one deeper. Nobody parks in the goal mouth while the ball is at the other end.
+    pathAt(seen+.5,_t1);const pz=clamp(_t1.z*dir,-AL,AL),last=rank===mates.length-1;
+    const alone=mates.length===1,gap=alone?30:rank===1?(pz<0?24:32):0;
+    let z=last&&!alone&&mates.length>2?-AL+5+(pz+AL)*.36:pz-gap;
+    if(last&&!alone&&mates.length===2)z=Math.min(z,-AL+6+(pz+AL)*.52);
+    z=clamp(z,-AL+4.5,AL*.3);
+    const f=clamp((z+AL)/Math.max(6,pz+AL),0,1);
+    let x=_t1.x*lerp(.3,.8,f);if(z<-AL+14)x=clamp(x,-GW+6,GW-6);
+    target.set(clamp(x,-AW+6,AW-6),0,z*dir);
+    // a shot coming: stand where it will cross the line
+    if(threat)for(let i=1;i<=40;i++)if(PATH[i].z*dir<-(AL-4)){target.set(clamp(PATH[i].x,-GW+4,GW-4),0,-dir*(AL-4));break}
+  }
+  // a high ball coming down into our net (b.hs: which touch sent it, whether this bot reads it, how far off its jump
+  // is, when it means to meet it, how high that is, and how many mates are better placed)
+  const hs=b.hs,tc=ballHidden||kick?0:highBall(seen,dir,!!hs&&hs.key===look.touch&&hs.at>now);
+  if(tc>.05){
+    const s=hs&&hs.key===look.touch?hs:b.hs={key:look.touch,ok:Math.random()<D.high,err:rand(-1,1)*D.late,at:0,next:0,y:0,n:0};
+    if(s.ok){
+      if(now>=s.next&&!(b.jp&&b.jp.save)){
+        s.next=now+200;
+        let k=savePlan(c,tc,seen,dir,.05),t=_saveT,n=0;
+        for(const o of mates)if(o!==c){const q=savePlan(o,tc,seen,dir,.05);if(q<k||q===k&&o.id<c.id)n++}
+        if(n){k=savePlan(c,tc,seen,dir,tc*.4*n);t=_saveT}
+        // keep to the plan unless another is clearly better
+        const t0=(s.at-now)/1000;
+        if(!(t0>.05&&t0<tc&&n===s.n&&saveCost(c,t0,seen,dir)<k+.5))s.at=now+t*1000;
+        s.n=n;
+      }
+      if(s.n<2){saveSpot(Math.max(.02,(s.at-now)/1000),seen,dir,target);s.y=target.y;target.y=0;role='save'}
+    }
+  }
+  carAxes(c);b.role=role;
+  // short of boost on the way somewhere (not to the ball, not while our net is in danger): grab a pad
+  if((role==='cover'||kick&&rank>0)&&!threat){const p=padStop(c,target,now,D,dir,_bNow.z);if(p){target.set(p.x,0,p.z);role='pad'}}
+  target.x=clamp(target.x,-AW+1.5,AW-1.5);
+  if(Math.abs(target.x)>GW-2.2)target.z=clamp(target.z,-AL+1.8,AL-1.8);else target.z=clamp(target.z,-AL-GD+3,AL+GD-3);
+  throughMouth(c,target);
+  _t2.subVectors(target,c.pos);_t2.y=0;
+  const td=_t2.length(),lx=-_t2.dot(_rt),lz=_t2.dot(_f),vf=c.vel.dot(_f),sp=c.vel.length();
+  let ang=Math.atan2(lx,lz);
+  if(b.noiseT===undefined||(b.noiseT-=dt)<0){b.noiseT=rand(.4,1);b.noise=rand(-1,1)*D.noise*.08}
+  ang+=b.noise;
+  const hitting=role==='chase',far=Math.abs(ang);
+  // ---- on the ground ----
+  if(c.onGround){
+    if(b.rev>0){b.rev-=dt;inp.thr=-1;inp.steer=ang>0?1:-1;return}
+    // how fast to go: as fast as the turn allows, no faster than gets it there with the ball
+    let want=MAXB;
+    if(hitting)want=runSpeed(ang,td,H.ok?Math.hypot(H.s.x-c.pos.x,H.s.z-c.pos.z):0,H.t,vf);
+    else want=runSpeed(ang,td,0,0,vf);
+    if(role==='cover')want=Math.min(want,Math.max(td*1.9,td>1.5?5:0));
+    inp.steer=clamp(-ang*D.steer,-1,1);
+    if(role==='cover'&&td<3.5||role==='cover'&&td<9&&far>1.7&&Math.abs(vf)<14){
+      // there, or it's just behind: stop, then shuffle round until the nose is on the ball
+      const bx=_bNow.x-c.pos.x,by=_bNow.z-c.pos.z,a2=Math.atan2(bx*_f.z-by*_f.x,bx*_f.x+by*_f.z)*1;
+      if(td>=3.5){const a=Math.atan2(Math.sin(ang-Math.PI),Math.cos(ang-Math.PI));inp.thr=clamp((-Math.min(16,td*2.2)-vf)*.35,-1,1);inp.steer=clamp(a*3,-1,1)}
+      else if(Math.abs(vf)>7)inp.thr=-Math.sign(vf);
+      else if(Math.abs(a2)<.3)inp.thr=Math.abs(vf)>1.5?-Math.sign(vf)*.5:0;
+      else{
+        if(!b.shuf||(b.shufT-=dt)<0){b.shuf=b.shuf===1?-1:1;b.shufT=.45}
+        inp.thr=b.shuf*.75;inp.steer=clamp(-a2*3,-1,1)*(vf<0?-1:1);
+      }
+    }else if(role==='save'){
+      // get there early and stop, or if it's close, arrive just as the ball does; backing up if the spot is just behind
+      const T=Math.max((b.hs.at-now)/1000,.03),h=b.hs.y;
+      if(td>1.5){
+        const back=td<12&&far>1.7&&vf<8,a=back?Math.atan2(Math.sin(ang-Math.PI),Math.cos(ang-Math.PI)):ang;
+        const w=Math.min(MAXB,T<.8?td/T:Math.max(Math.sqrt(td*80),td/T)*(Math.abs(a)>1.2?.5:1));
+        inp.thr=clamp(((back?-w:w)-vf)*.35,-1,1);
+        if(back)inp.steer=clamp(a*3,-1,1);
+        else if(w>vf+3&&vf>MAXD*.7&&far<.3&&c.boost>0&&D.boost>.3)inp.boost=true;
+      }else inp.thr=Math.abs(vf)>3?-Math.sign(vf):0;
+      // up in time to be at the ball's height when it gets here, if the car will be in its way
+      if(h>1.4&&h<HIGH_MAX+.3&&!b.jp){
+        const t1=riseTime(h,0),dbl=t1>5,miss=Math.hypot(target.x-c.pos.x-c.vel.x*T,target.z-c.pos.z-c.vel.z*T);
+        if(T<=(dbl?riseTime(h,1):t1)+.02+b.hs.err&&miss<(c.boost>15?3:2))b.jp={hold:.2,flip:dbl?.23:9,dx:0,dy:0,save:1,at:b.hs.at,t:0};
+      }
+    }else{
+      const top=Math.min(want,MAXD*(role==='kick'?1:D.speed));
+      inp.thr=vf>want*1.12+1?-1:vf>want+.5?0:vf>=top?clamp((top-vf)*.5+.3,0,1):1;
+      if(far>1.25&&sp>10&&td>4){inp.slide=true;if(far>1.9&&sp>18)inp.thr=0}
+      // boost: to get to the ball or back to our goal in time. The better bots spend it more freely.
+      const need=role==='kick'||hitting||role==='around'||role==='cover'&&(threat||mySide<-4||td>45&&bz<0)||role==='cover'&&c.boost>70&&td>30;
+      if(c.boost>0&&far<.3&&vf>8&&vf<Math.min(want-1.5,MAXD+(MAXB-MAXD)*D.boost)&&need)inp.boost=true;
+    }
+    // stuck against something: back up; still stuck after that, wedged on something, so jump out of it
+    if(Math.abs(inp.thr)>.3&&sp<1.6&&!(role==='cover'&&td<3.5)){b.stuck+=dt;if(b.stuck>.9){
+      b.stuck=0;
+      if(b.stuckAt&&now-b.stuckAt<3500&&!b.jp)b.jp={hold:.15,flip:.3,dx:0,dy:-1,t:0};else b.rev=.6;
+      b.stuckAt=now;
+    }}else b.stuck=0;
+    // ---- jumps and flips ----
+    // (one decision for each touch of the ball: does this bot flip into it, does it go up for it)
+    if(b.dk!==look.touch){b.dk=look.touch;b.dFlip=Math.random()<D.flip;b.dUp=Math.random()<D.up;b.dAir=Math.random()<D.aerial;b.dOff=rand(-1,1)*D.late}
+    if(!b.jp&&!ballHidden){
+      const bx=_bNow.x-c.pos.x,bzz=_bNow.z-c.pos.z,bh=Math.hypot(bx,bzz),by=_bNow.y,toBall=Math.atan2(-(bx*_rt.x+bzz*_rt.z),bx*_f.x+bzz*_f.z);
+      const T=H?H.t:9,miss=H?Math.hypot(H.s.x-c.pos.x-c.vel.x*T,H.s.z-c.pos.z-c.vel.z*T):9;
+      if(role==='kick'&&bh<7.5&&Math.abs(toBall)<.35)b.jp={hold:.06,flip:.1,dx:0,dy:1,t:0};
+      else if(hitting&&H.y>2.9&&b.dUp&&T<1.2){
+        // up to meet it: one jump and a flip into it, or a double jump if it's higher
+        const h=H.y-.9,t1=riseTime(h,0),dbl=t1>5,tr=dbl?riseTime(h,1):t1;
+        if(tr<5&&T<=tr+.03+b.dOff&&miss<2.4)b.jp={hold:.2,flip:dbl?.23:b.dFlip?Math.max(.24,T-.07):9,dx:dbl?0:clamp(-toBall,-.6,.6),dy:dbl?0:1,t:0};
+      }
+      else if(hitting&&by<2.9&&b.dFlip&&H.ok&&Math.abs(toBall)<.3&&sp>9){
+        // a flip into a ball on the floor, just before the car gets to it
+        const clos=((bx*(c.vel.x-_bVel.x)+bzz*(c.vel.z-_bVel.z))/(bh||1)),tb=(bh-BR-CAR_HZ)/Math.max(6,clos);
+        if(tb<(D.think?.32:.24)&&tb>.02&&clos>6){
+          const dx=clamp(-toBall*1.5,-.5,.5);let go=true;
+          // the best bots pick their moment: now if it goes in, else wait a touch; no flip at all if driving through is better
+          if(D.think&&bz>-AL*.42){
+            go=false;
+            if(b.tryAt!==look.at){
+              b.tryAt=look.at;const f=tryShot(c,true,dx,dir);
+              if(f>2)go=true;else if(tb<.12)go=f>tryShot(c,false,0,dir);
+              carAxes(c);
+            }
+          }
+          if(go)b.jp={hold:.05,flip:.11,dx,dy:1,t:0};
+        }
+      }
+      else if(b.dAir&&hitting&&by>7&&by<AH-3&&bh<by*1.5+4&&Math.abs(toBall)<.25&&c.boost>35&&foeT>.6)b.jp={hold:.22,flip:9,aerial:1,t:0};
+      // a flip to get up to speed on a long run without boost
+      else if(td>(role==='save'?70:30)&&far<.08&&sp>16&&sp<27&&c.boost<12&&D.flip>.5&&(b.runAt||0)<now){b.runAt=now+1800;b.jp={hold:.05,flip:.12,dx:0,dy:1,t:0}}
+    }
+  }
+  // ---- jump plan / in the air ----
+  if(b.jp){
+    const j=b.jp;j.t+=dt;
+    if(j.t<j.hold)inp.jump=true;
+    else if(j.t>=j.flip&&!j.done&&!c.onGround){inp.jump=true;inp.steer=j.dx;inp.pitch=j.dy;j.done=true}
+    else inp.jump=false;
+    if(j.aerial&&!c.onGround){
+      // aim where the ball will be by the time the car gets there
+      pathAt(seen+clamp(c.pos.distanceTo(_bNow)/Math.max(15,sp+6),0,1.5),_t1).sub(c.pos).normalize();
+      if(j.t>.12){airAim(c,_t1,Y_AXIS);inp.boost=c.boost>0&&_f.dot(_t1)>.8}
+      else{inp.pitch=-1}
+      if(j.t>2.2||_bNow.y<3)j.aerial=0;
+    }
+    if(j.save&&!c.onGround){
+      // going up for a high ball: nose at the ball, or where the car has to go if it's going to miss it, and boost there
+      const T=Math.max(.03,(j.at-now)/1000);
+      if(!inp.jump||j.t<j.hold){
+        saveSpot(T,seen,dir,_t1);_t1.sub(c.pos).addScaledVector(c.vel,-T);_t1.y+=CAR_GRAV*T*T/2;
+        const go=_t1.length()>1.2&&c.boost>0&&j.at>now;
+        if(!go)pathAt(seen,_t1).sub(c.pos);
+        _t1.normalize();airAim(c,_t1,Y_AXIS);inp.boost=go&&j.t>.1&&_f.dot(_t1)>.75;
+      }
+      if(now>j.at+400)j.save=0;
+    }
+    if(j.t>Math.min(j.flip+.8,3)||c.onGround&&j.t>.3)b.jp=null;
+  }else inp.jump=false;
+  const planActive=b.jp&&(b.jp.aerial||b.jp.save||b.jp.t<Math.min(b.jp.flip+.4,1.1));
+  if(!c.onGround&&!planActive&&!c.flipping){
+    // recover: land on the wheels, nose along the direction of travel
+    _t1.set(c.vel.x,0,c.vel.z);if(_t1.lengthSq()<4)_t1.set(_f.x,0,_f.z);_t1.normalize();
+    airAim(c,_t1,Y_AXIS);
+  }
+}
+
 // =====================================================================
 //  Input
 // =====================================================================
@@ -3524,30 +4008,45 @@ addEventListener('keydown',e=>{
   if(state!=='playing')return;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(c)||KB.actionsFor(c).length)e.preventDefault();
   if(e.repeat){keys[c]=true;return}
-  keys[c]=true;
+  keys[c]=true;jumpEdge();
   initAudio();
   if(c==='Escape'){paused?resumeGame():showPause();return}
   pressAction(c);
 });
-addEventListener('keyup',e=>{keys[e.code]=false;if(KB.is('board',e.code))boardKey=false});
+addEventListener('keyup',e=>{keys[e.code]=false;jumpEdge();if(KB.is('board',e.code))boardKey=false});
 addEventListener('blur',()=>{for(const k in keys)keys[k]=false;boardKey=false});
-canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();if(!touchIn.active)usedInput('keys');const c='Mouse'+e.button;if(e.button===1)e.preventDefault();keys[c]=true;if(KB.is('board',c))boardKey=true;pressAction(c)});
-addEventListener('mouseup',e=>{const c='Mouse'+e.button;keys[c]=false;if(KB.is('board',c))boardKey=false});
+canvas.addEventListener('mousedown',e=>{if(state!=='playing')return;initAudio();if(!touchIn.active)usedInput('keys');const c='Mouse'+e.button;if(e.button===1)e.preventDefault();keys[c]=true;jumpEdge();if(KB.is('board',c))boardKey=true;pressAction(c)});
+addEventListener('mouseup',e=>{const c='Mouse'+e.button;keys[c]=false;jumpEdge();if(KB.is('board',c))boardKey=false});
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
+// Jump presses are kept with the time they were made and played back tick by tick (jumpTick, in simulate). Reading the
+// button once a frame lost a quick double tap whenever both taps, or the gap between them, fell between two frames: no
+// flip on a slow phone. Every press and every let-go now counts for at least one tick, in order.
+const jumpQ=[];let jumpWas=false,jumpNow=false;
+function jumpEdge(){
+  const d=!!(touchIn.jump||KB.held('jump',keys));if(d===jumpWas)return;
+  jumpWas=d;if(state==='playing'&&!paused&&jumpQ.length<8)jumpQ.push({t:nowMs(),d});
+}
+// t: the time of this tick; last: the last tick of this frame (a press made since then is not kept waiting)
+function jumpTick(inp,t,last){
+  if(jumpQ.length&&(jumpQ[0].t<=t||last))jumpNow=jumpQ.shift().d;
+  else if(!jumpQ.length)jumpNow=jumpWas;
+  inp.jump=jumpNow||jumpPad;
+}
+let jumpPad=false;
 function readInput(inp){
   const k=keys,h=id=>KB.held(id,k);
   let thr=(h('forward')?1:0)-(h('back')?1:0);
   let steer=(h('right')?1:0)-(h('left')?1:0);
   let pitch=thr,roll=(h('rollRight')?1:0)-(h('rollLeft')?1:0);
-  let jump=h('jump'),boost=h('boost'),slide=h('slide');
+  let boost=h('boost'),slide=h('slide');jumpPad=false;
   const gp=pad.gp;
   if(gp){
     const dz=v=>Math.abs(v)<.15?0:v,on=i=>pad.down[i]&&!pad.mute[i],trig=i=>gp.buttons[i]&&!pad.mute[i]?gp.buttons[i].value||0:0;
     steer+=dz(gp.axes[0]||0);pitch+=-dz(gp.axes[1]||0);
     thr+=trig(7)-trig(6);
-    if(on(0))jump=true;if(on(1))boost=true;if(on(2))slide=true;
+    jumpPad=on(0);if(on(1))boost=true;if(on(2))slide=true;
     if(on(4))roll-=1;if(on(5))roll+=1;
     if(pad.hit[3])toggleBallCam();
     if(pad.hit[9])showPause();
@@ -3555,23 +4054,38 @@ function readInput(inp){
     if(mode==='free'){if(pad.hit[12])freeReset();if(pad.hit[15]&&SOLO)SOLO.skip()}
     else[12,14,15,13].forEach((b,i)=>{if(pad.hit[b])quickChat(i)});
   }
-  if(touchIn.active){steer+=touchIn.x;pitch+=touchIn.y;thr+=clamp(touchIn.y*1.6,-1,1);if(touchIn.jump)jump=true;if(touchIn.boost)boost=true;if(touchIn.slide)slide=true}
+  if(touchIn.active){steer+=touchIn.x;pitch+=touchIn.y;thr+=clamp(touchIn.y*1.6,-1,1);if(touchIn.boost)boost=true;if(touchIn.slide)slide=true}
   inp.thr=clamp(thr,-1,1);inp.steer=clamp(steer,-1,1);inp.pitch=clamp(pitch,-1,1);inp.roll=clamp(roll,-1,1);
-  inp.jump=jump;inp.boost=boost;inp.slide=slide;
+  jumpEdge();inp.boost=boost;inp.slide=slide;   // inp.jump: jumpTick
 }
 // touch controls
 (function(){
-  const stick=$('stick'),knob=$('knob');let sid=null,cx=0,cy=0;
-  const setK=()=>{knob.style.transform='translate('+(touchIn.x*44)+'px,'+(-touchIn.y*44)+'px)'};
+  const stick=$('stick'),knob=$('knob');let sid=null,cx=0,cy=0,kx=0,ky=0;
+  // a thumb is never quite straight: the first 7 px off the middle count as none, or a car told to go forward drifts to a side
+  const dead=v=>Math.abs(v)<.12?0:(v-Math.sign(v)*.12)/.88;
+  const setK=()=>{knob.style.transform='translate('+(kx*44)+'px,'+(-ky*44)+'px)'};
   stick.addEventListener('pointerdown',e=>{sid=e.pointerId;stick.setPointerCapture(sid);const r=stick.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;move(e);initAudio()});
-  const move=e=>{if(e.pointerId!==sid)return;let x=(e.clientX-cx)/60,y=-(e.clientY-cy)/60;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}touchIn.x=x;touchIn.y=y;setK()};
+  const move=e=>{if(e.pointerId!==sid)return;let x=(e.clientX-cx)/60,y=-(e.clientY-cy)/60;const l=Math.hypot(x,y);if(l>1){x/=l;y/=l}kx=x;ky=y;touchIn.x=dead(x);touchIn.y=dead(y);setK()};
   stick.addEventListener('pointermove',move);
-  const up=e=>{if(e.pointerId!==sid)return;sid=null;touchIn.x=touchIn.y=0;setK()};
+  const up=e=>{if(e.pointerId!==sid)return;sid=null;touchIn.x=touchIn.y=kx=ky=0;setK()};
   stick.addEventListener('pointerup',up);stick.addEventListener('pointercancel',up);
-  const hold=(id,key)=>{const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);touchIn[key]=true;el.classList.add('on');initAudio()});
-    const off=()=>{touchIn[key]=false;el.classList.remove('on')};el.addEventListener('pointerup',off);el.addEventListener('pointercancel',off)};
-  hold('tJump','jump');hold('tBoost','boost');hold('tDrift','slide');
-  $('tCam').addEventListener('click',()=>toggleBallCam());
+  // Hold buttons. The thumb can also slide from one to the next without lifting (Boost to Jump): the one under it is pressed.
+  const HOLD=[['tJump','jump'],['tBoost','boost'],['tDrift','slide']].map(([id,key])=>({el:$(id),key,by:new Set()}));
+  const set=(h,e,on)=>{if(on)h.by.add(e.pointerId);else h.by.delete(e.pointerId);touchIn[h.key]=h.by.size>0;h.el.classList.toggle('on',h.by.size>0);if(h.key==='jump')jumpEdge()};
+  for(const h of HOLD){
+    let cur=null;
+    h.el.addEventListener('pointerdown',e=>{e.preventDefault();try{h.el.setPointerCapture(e.pointerId)}catch(_){}cur=h;set(h,e,true);initAudio()});
+    h.el.addEventListener('pointermove',e=>{
+      if(!cur)return;
+      for(const o of HOLD)if(o!==cur){const r=o.el.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<r.width/2){set(cur,e,false);cur=o;set(o,e,true);break}}
+    });
+    const off=e=>{if(cur){set(cur,e,false);cur=null}};h.el.addEventListener('pointerup',off);h.el.addEventListener('pointercancel',off);
+  }
+  // Cam and Pause on the touch itself: a phone sends no click for a second finger while the first holds the stick, so they did
+  // nothing while you drove. (A click still works, for a mouse, a gamepad or the keyboard.)
+  const tap=(id,ev,f)=>{let at=-1e9;$(id).addEventListener(ev,e=>{if(e.pointerType!=='touch')return;at=performance.now();f()});$(id).addEventListener('click',()=>{if(performance.now()-at>700)f()})};
+  tap('tCam','pointerdown',()=>toggleBallCam());
+  tap('pauseBtn','pointerup',()=>{initAudio();if(state==='playing'&&!paused)showPause()});
   if(matchMedia('(pointer:coarse)').matches){touchIn.active=true;document.body.classList.add('touch');$('touch').hidden=false}
   addEventListener('pointerdown',e=>{if(e.pointerType==='touch')usedInput('touch')},true);
   addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchIn.active){touchIn.active=true;document.body.classList.add('touch');$('touch').hidden=false}},true);
@@ -3598,10 +4112,23 @@ const camPos=new V3(0,30,-70),camLook=new V3(),camV=new V3();
 // the system asks for reduced motion.
 const REDUCED_MOTION=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),_cdl=new V3();
 let camDip=0,camDipV=0;
-let shakeT=0,shakeA=0,orbitA=0,camElev=0,camSnap=false;const camUp=new V3(0,1,0),camFwd=new V3(0,0,1),_cu0=new V3();
+let shakeT=0,shakeA=0,orbitA=0,camElev=0,camFar=0,camSnap=false;const camUp=new V3(0,1,0),camFwd=new V3(0,0,1),_cu0=new V3();
 const CAM_DIST=270*UU,CAM_HGT=100*UU;
 function baseFov(){const a=camera.aspect||1.6;return Math.min(100,2*Math.atan(Math.tan(55*Math.PI/180)/a)*180/Math.PI)}
 function shake(a){shakeA=Math.max(shakeA,a*shakeAmt);shakeT=.5}
+// Ball cam under a high ball looked up so far that your own car dropped off the bottom of the screen (a phone held sideways
+// most of all). keepCar turns the look up or down so the car is in at the bottom and the ball in at the top, clear of the
+// score; when they are too far apart for that, both give a little.
+const _kc=new V3(),_kb=new V3(),_kl=new V3(),_kq=new QT(),_kx=new V3();
+function keepCar(look,p,b){
+  _kc.copy(p).sub(camPos);_kl.copy(look).sub(camPos);_kb.copy(b).sub(camPos);
+  const far=_kl.length();if(far<.1||_kc.lengthSq()<.1||_kb.lengthSq()<.1)return;
+  _kc.normalize();_kl.normalize();_kb.normalize();
+  const half=camera.fov*Math.PI/360,a=Math.acos(clamp(_kc.dot(_kl),-1,1)),sep=Math.acos(clamp(_kc.dot(_kb),-1,1)),car=half*.8,top=sep-half*.66,to=top>car?(top+car)/2:clamp(a,top,car);
+  if(Math.abs(a-to)<1e-3||sep<1e-3)return;
+  _kx.crossVectors(_kb,_kc);if(_kx.lengthSq()<1e-8)return;
+  _kq.setFromAxisAngle(_kx.normalize(),a-to);look.copy(camPos).addScaledVector(_kl.applyQuaternion(_kq),far);
+}
 function updateCamera(dt){
   const bvis=_t1.copy(ball.pos).add(ballVisOff);
   const kp=1-Math.exp(-dt*9),kl=1-Math.exp(-dt*12);
@@ -3610,8 +4137,13 @@ function updateCamera(dt){
     const des=_t2.set(Math.sin(orbitA)*110,46,Math.cos(orbitA)*135);
     camPos.lerp(des,1-Math.exp(-dt*1.5));camLook.lerp(_t3.set(bvis.x*.5,3,bvis.z*.5),1-Math.exp(-dt*2));
   }else if(!me||me.demo>0||!me.placed||mode==='online'&&me.active===false){
-    const s=me?TEAM[me.team].dir:1;
-    camPos.lerp(_t2.set(bvis.x*.4,30,-s*(AL+GD-2)),kp*.4);camLook.lerp(bvis,kl);
+    // demolished: it stays by where it happened, a little higher, and watches the ball. Waiting for a place: from above our
+    // own goal. Always inside the arena, and never right over the ball, where the view would spin round.
+    const s=me?TEAM[me.team].dir:1,out=me&&me.demo>0&&me.placed;
+    if(out)_t2.set(camPos.x,clamp(camPos.y,9,AH-8),Math.abs(camPos.z)>AL-6&&Math.abs(camPos.x)<GW?Math.sign(camPos.z)*(AL-6):camPos.z);
+    else _t2.set(bvis.x*.4,26,-s*(AL-8));
+    const ox=_t2.x-bvis.x,oz=_t2.z-bvis.z,od=Math.hypot(ox,oz);if(od<16){const k=od>.1?16/od:0;_t2.x=bvis.x+(k?ox*k:0);_t2.z=bvis.z+(k?oz*k:-16*s)}
+    camPos.lerp(_t2,kp*.4);camV.set(0,0,0);collideArena(camPos,camV,.8,0,0);camLook.lerp(bvis,kl);
   }else{
     // Rocket League's default camera: 270 uu behind, 100 uu up, 110° horizontal field of view.
     const p=me.pos,DIST=CAM_DIST,HGT=CAM_HGT;
@@ -3623,13 +4155,14 @@ function updateCamera(dt){
     // Which way the camera faces, as a direction along the plane it rides (camUp), turned toward smoothly. It used
     // to be a compass heading from the car's level forward direction, which vanishes when the car points up or down
     // a wall: the heading then jumped to a fallback and the view swung sideways at the top of every wall drive.
-    let elev=0;const want=_v2;
+    let elev=0,farther=0;const want=_v2;
     if(ballCam&&!ballHidden){
       want.subVectors(bvis,p);const above=want.dot(camUp);want.addScaledVector(camUp,-above);
       const l=want.length();
       if(l<.5)want.copy(_f).addScaledVector(camUp,-_f.dot(camUp));
       // swing down behind the car when the ball is above it, like the real ball cam
-      elev=clamp(Math.atan2(above-1,Math.max(l,1))*.55,-.15,.75);
+      const high=Math.atan2(above-1,Math.max(l,1)),half=camera.fov*Math.PI/360;elev=clamp(high*.55,-.15,.75);
+      farther=clamp((high-half*1.1)/.6,0,1);   // nearly overhead: further back too, so the car and the ball both fit
     }else{
       if(!me.onGround&&Math.hypot(me.vel.x,me.vel.z)>6)want.set(me.vel.x,0,me.vel.z);else want.copy(_f);
       const raw=want.length();
@@ -3654,14 +4187,15 @@ function updateCamera(dt){
       }
     }
     camElev+=(elev-camElev)*(camSnap?1:1-Math.exp(-dt*8));
-    const back=DIST*Math.cos(camElev),up=HGT-DIST*Math.sin(camElev)*.9;
+    camFar+=(farther-camFar)*(camSnap?1:1-Math.exp(-dt*3.5));
+    const back=DIST*Math.cos(camElev)*(1+camFar*1.3),up=HGT-DIST*Math.sin(camElev)*.9;
     const hb=_v1.copy(camFwd);
     const des=_t2.copy(p).addScaledVector(hb,-back).addScaledVector(camUp,Math.max(up,.5));
     if(camSnap)camPos.copy(des);else camPos.lerp(des,1-Math.exp(-dt*16));
     camV.set(0,0,0);collideArena(camPos,camV,.5,0,0);
     if(camPos.y<.55)camPos.y=.55;
     let look;
-    if(ballCam&&!ballHidden){look=_t3.copy(p).addScaledVector(camUp,1.1);const d=look.distanceTo(bvis);look.lerp(bvis,clamp(9/Math.max(d,9),0,1)*.5)}
+    if(ballCam&&!ballHidden){look=_t3.copy(p).addScaledVector(camUp,1.1);const d=look.distanceTo(bvis);look.lerp(bvis,clamp(9/Math.max(d,9),0,1)*.5);keepCar(look,p,bvis)}
     else look=_t3.copy(p).addScaledVector(hb,6).addScaledVector(camUp,1.25);
     if(camSnap){camLook.copy(look);camSnap=false}else camLook.lerp(look,1-Math.exp(-dt*20));
   }
@@ -3676,6 +4210,7 @@ function updateCamera(dt){
     if(Math.abs(camDip)<1e-4&&Math.abs(camDipV)<1e-3)camDip=camDipV=0;
     camera.position.addScaledVector(camUp,camDip);
   }
+  if(me&&state==='playing'&&mode!=='attract'){camV.set(0,0,0);collideArena(camera.position,camV,.35,0,0)}   // shake and dip stay inside too
   camera.lookAt(camDip?_cdl.copy(camLook).addScaledVector(camUp,camDip*.6):camLook);
   const sup=me&&state==='playing'&&me.vel.length()>SUPER?6:0;
   const base=baseFov();
@@ -4052,7 +4587,7 @@ function onRemoteState(uid,v){
   // bots run by whoever hosts the room
   if(typeof v.bh==='string'&&Net.hostUid()===uid){
     const ids=new Set(),bth=typeof v.bth==='string'?v.bth.split(','):[];let bi=-1;
-    for(const row of v.bh.split('|')){
+    for(const row of v.bh.split('|').slice(0,16)){
       bi++;const a=row.split(',');if(a.length<24)continue;const id=String(a[0]).slice(0,20);const n=a.slice(1).map(Number);if(!n.every(isFinite))continue;
       ids.add(id);
       let b=carById(id);
@@ -4330,6 +4865,8 @@ function toMenu(){
   return was;
 }
 let pauseAt=0;
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&state==='playing'&&mode!=='online'&&!paused)showPause()});
 function showPause(){
   if(state!=='playing')return;
   if(!paused)pauseAt=nowMs();
@@ -4346,7 +4883,7 @@ function showPause(){
 function resumeGame(){
   initAudio();$('pause').hidden=true;
   // practice and free play stop the clock while paused
-  if(paused&&mode!=='online'&&R&&pauseAt){const d=nowMs()-pauseAt;R.ko+=d;for(const p of PADS)if(p.t>pauseAt)p.t+=d}
+  if(paused&&mode!=='online'&&R&&pauseAt){const d=Date.now()+warp-pauseAt;R.ko+=d;for(const p of PADS)if(p.t>pauseAt)p.t+=d}
   paused=false;pauseAt=0;
 }
 function switchTeam(){
@@ -4361,7 +4898,7 @@ $('training').onclick=()=>{if(SOLO)SOLO.openTraining()};$('season').onclick=()=>
 $('newNo').onclick=()=>{SOLO.noOffer();paintOffer();sfx('click')};
 $('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate()});
 $('name').addEventListener('change',saveProfile);
-$('resume').onclick=resumeGame;$('switchTeam').onclick=switchTeam;$('pauseBtn').onclick=()=>{initAudio();showPause()};
+$('resume').onclick=resumeGame;$('switchTeam').onclick=switchTeam;
 $('leave').onclick=()=>{$('pause').hidden=true;const w=toMenu();if(w)SOLO.reopen(w)};
 $('toMenu').onclick=toMenu;
 $('again').onclick=()=>{
@@ -4498,6 +5035,15 @@ function tweenOut(){
   if(!tweened)return;tweened=false;
   for(const o of tweens){if(!o.ti)continue;o.ti=false;o.pos.copy(o.tp);if(o.q)o.q.copy(o.tq)}
 }
+// Bots think in the physics ticks, not once a frame, so they play the same on a slow phone and a fast screen.
+let botTicks=0;
+function botsTick(now,ph){
+  const k=botTicks++;if(k%BOT_TICK)return;
+  let any=false;for(const c of cars)if(c.isBot&&!c.remote){any=true;break}
+  if(!any){looks.length=0;return}
+  if(k%BOT_LOOK===0||!looks.length)takeLook(now);
+  for(const c of cars)if(c.isBot&&!c.remote){if(c.brain.old)botThinkOnline(c,BOT_TICK*H_STEP,now,ph);else botThink(c,BOT_TICK*H_STEP,now,ph)}
+}
 function physStep(h,now,ph){
   const frozen=ph==='countdown'||ph==='over'||state==='end'||ballHold===1;
   const locals=localCars(),flood=frozen?null:floodFx(ph);   // Cloudburst's water, while it pushes (floodPush)
@@ -4524,14 +5070,15 @@ function simulate(dt,freeze){
   const now=nowMs();
   if(!freeze){
     if(R)updateMatch(now);
-    const ph=R?phaseOf(now):'play';
-    if(me){if(testInput)testInput(me.inp,now,me);else if(state==='playing'&&!paused)readInput(me.inp);else Object.assign(me.inp,newInput())}
-    for(const c of localCars())if(c.isBot)botThink(c,dt,now,ph);
+    const ph=R?phaseOf(now):'play';let mine=null;
+    if(me&&!me.isBot){if(testInput)testInput(me.inp,now,me);   // (tests hand your car to a bot)
+      else if(state==='playing'&&!paused){readInput(me.inp);mine=me.inp}else{Object.assign(me.inp,newInput());jumpQ.length=0}}
+    if(online)for(const c of localCars())if(c.isBot)botThinkOnline(c,dt,now,ph);
     if(SOLO&&mode==='free'&&state==='playing')SOLO.tick(dt);
     // other players' cars move first, so the ball is checked against where they are drawn this frame
     if(online)updateRemotes(dt);
     acc+=dt;let n=0;
-    while(acc>=H_STEP&&n<13){acc-=H_STEP;n++;tweenMark(true);physStep(H_STEP,nowMs(),ph);tweenMark(false)}
+    while(acc>=H_STEP&&n<13){acc-=H_STEP;n++;if(mine)jumpTick(mine,now-acc*1000,acc<H_STEP||n===13);if(!online)botsTick(now-acc*1000,ph);tweenMark(true);physStep(H_STEP,nowMs(),ph);tweenMark(false)}
     if(n>=13)acc=0;
     for(const c of localCars()){
       if(c.demo>0){c.demo-=dt;if(c.demo<=0){c.demo=0;if(ph!=='countdown')respawnCar(c);else{const [x,z]=kickoffSpot(c);placeCar(c,x,z,Math.atan2(-x,-z))}}}
@@ -4777,7 +5324,7 @@ function giftPreview(id){
 function giftFrame(Gr,dt){if(!gpv||!gpv.live)return false;gpv.frame(dt,Gr.cam.aspect);return true}
 giftSync();
 if(navigator.webdriver)window.__bb={get SOLO(){return SOLO},placeCar,toMenu,get matchMin(){return matchMin},DIFF,pad,botView,buildPath,get ballCam(){return ballCam},get ballHold(){return ballHold},get KIT(){return KIT},get CS(){return GIFTS[0].fx},get CB(){return GIFTS[1].fx},get EH(){return GIFTS[2].fx},get HM(){return GIFTS[3].fx},get SW(){return GIFTS[4].fx},get DF(){return GIFTS[5].fx},GIFTS,get lk(){return lk},get gpv(){return gpv},giftSync,giftScorer,giftReady,csReady:()=>giftReady(GIFTS[0]),lockerOpen,lockerClose,lockerShow,CSAPI:GIFTAPI,GIFTAPI,floodPush,get myKit(){return myKit},kitOf,kitStr,kitLoad,get hiddenOn(){return hiddenOn()},get fxTier(){return fxTier},get state(){return state},get mode(){return mode},get me(){return me},get cars(){return cars},ball,get R(){return R},set R(v){R=v},PADS,Net,stepCar,carCar,carTouch,netBump,physStep,makeCar,newInput,stepBall,carBall,predictGoal,applyRound,onRemoteState,handleEvent,applyBallSnap,startLocal,setupAttract,keys,phaseOf,nowMs,
-  get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,
+  get owner(){return owner},fast(sec){for(let i=0;i<sec*60;i++){warp+=1000/60;simulate(1/60,false)}},get lastTouchBt(){return lastTouchBt},setPaused:v=>{paused=v},camera,renderer,scene,toggleBallCam,touches:()=>touches,scoreGoal,remainingAt,demolish,botThink,looks,driveTime,
   // fixed-step driving for tests: manual(true) stops the real-time loop; advance() runs whole frames (physics, camera,
   // HUD, landing marker) at 60 Hz without drawing; render() draws one frame.
   manual(v){manual=!!v},set noRender(v){noRender=!!v},set testInput(f){testInput=f},

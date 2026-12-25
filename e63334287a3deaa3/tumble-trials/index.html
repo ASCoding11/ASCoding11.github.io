@@ -299,6 +299,8 @@ body.touch #banner{top:30%}
   body.touch #tbtns{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   body.touch #cd{font-size:100px}
 }
+@media (pointer:coarse){#pracMap{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:340px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="tumble-trials" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="tumble-trials" defer></script>
@@ -3610,6 +3612,8 @@ function becomeHost(){
 }
 function stopHost(){G.host=false;G.he=0;Net.rsStr='';Net.rsKey='';Net.rsPend=null;Net.upd({rs:'',he:0,bt:'',sw:''});for(const e of ents.values())if(e.bot)e.local=false}
 function toMenu(){if(Net.refs)Net.leave();try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch(e){}showMenu()}
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode!=='online'&&!G.paused)showPause()});
 function showPause(){
   if(G.mode==='menu')return;pauseShownAt=performance.now();
   if(G.mode!=='online')G.paused=true;

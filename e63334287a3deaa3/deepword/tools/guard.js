@@ -19,6 +19,7 @@
  *      "germane" and Germany, never answer one question, so there the guess stays: that is a slip of the finger).
  *      The names of EXTRA count as the same kind as every answer of a geography list.
  *   4. That prompt does not take the name already, exactly or as the same answer written another way (level A).
+ * BY_HAND adds the few pairs these rules can't see.
  * curate.js apply works them out after the curated parts (they decide what a prompt knows) and writes them into
  * each list's rank line as q (a list with nothing curated gets a line with q alone). The page reads q only inside
  * guess(). No dependencies; nothing here is loaded by the browser.
@@ -36,6 +37,19 @@ const EXTRA = ('north america;south america;central america;latin america;middle
   'eurasia;balkans;baltics;iberia;benelux;siberia;patagonia;sahel;sahara;europe;asia;africa;america;americas;' +
   'western europe;eastern europe;northern europe;southern europe;central europe;new england;midwest;deep south;' +
   'pacific northwest;great plains;kurdistan;the south;mainland china;british isles;united kingdom;great britain').split(';');
+
+// Pairs the rules above can't find, seen in tests: a typed name that is a real thing, wrongly read as an answer one or
+// two letters away. By list; the name is left to the "Did you mean" buttons there unless the question takes it exactly.
+const BY_HAND = {
+  sports: ['cat racing', 'bus racing', 'water boarding'],           // car racing, BMX racing, wakeboarding
+  olympicsummer: ['horse racing'],                                  // the equestrian events
+  y_sp_grass: ['basketball'],                                       // baseball
+  y_sp_oldteam: ['indiana'],                                        // the Cleveland Indians
+  allanimals: ['king tiger'],                                       // the king eider
+  animatedfilms: ['frozen 3', 'moana 3', 'zootopia 3', 'inside out 3'], // the film before it (these aren't out)
+  y_hawaii: ['hawaiian pie'],                                       // poke, the Hawaiian fish dish
+  y_dairybrand: ['dairy', 'daily']                                  // the brand Daisy
+};
 
 function compute(g, opts) {
   opts = opts || {};
@@ -154,6 +168,12 @@ function compute(g, opts) {
       out.get(p.L).set(w, e.raw + ' (number words)');
     }
   });
+  // ---- the pairs written in by hand
+  for (const L in BY_HAND) {
+    if (!byL.has(L)) continue;
+    if (!out.has(L)) out.set(L, new Map());
+    for (const x of BY_HAND[L]) if (!out.get(L).has(g.norm(x))) out.get(L).set(g.norm(x), '(by hand)');
+  }
   for (const n of [...out.values()].flatMap(m => [...m.keys()])) if (/[;"\\|]/.test(n)) throw new Error('guard.js: a name with ; " \\ or | in it: ' + n);
   return out;
 }

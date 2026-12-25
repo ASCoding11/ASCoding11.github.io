@@ -61,3 +61,5 @@ untouched. The words are in `es.js`.
 and lists the on-screen buttons (`#tkeys`, the icons copied from `#touch`) instead of the keys. Controls, on the menu
 and the pause card, opens the same window at that list; the key settings stay behind its Change keys button for
 someone with a keyboard attached. A computer keeps the list of keys and the Controls panel.
+
+**Sand colour buttons (December 2026):** on a touch screen they are at least 40 by 38 px (`pointer:coarse`); a mouse keeps the small ones.

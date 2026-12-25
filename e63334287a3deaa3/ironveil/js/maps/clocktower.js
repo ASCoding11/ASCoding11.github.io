@@ -417,6 +417,7 @@
       L.bell = new THREE.Group(); fb.build(L.bell, { dynamic: false }); L.bell.position.set(T.x, BELL + 2.85, T.z); S.add(L.bell);
       const n = { x: 37.2, z: -29.6, face: -PI / 2 }, g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); L.mg = { g: g, s: null, x: n.x, z: n.z };
     },
+    bombs: () => shells,
     objective: (M) => { const p = M.state_().phase; return { title: p === 'climb' ? 'Climb to the belfry' : p === 'watch' ? 'Keep Marcel alive across the square' : p === 'shelled' ? 'Get down from the tower' : 'Get into the clock tower' }; },
     exitWhen: (M) => M.state_().phase === 'escape',
     marks: (M) => [

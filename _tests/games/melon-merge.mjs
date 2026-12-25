@@ -1,0 +1,54 @@
+// Melon Merge: fruit dropped into a jar, two alike join
+const at = (t, x) => t.eval(x => { const r = document.querySelector('#cv').getBoundingClientRect(), L = __mm.L; return [r.left + L.ox + x * L.s, r.top + r.height * 0.6]; }, x);
+// a fruit let go above x (0 to 520 across the jar)
+const drop = async (t, x, stage) => { if (stage) await t.eval(s => { __mm.G.cur = s; }, stage); const [px, py] = await at(t, x); if (t.touch) { const [q] = await at(t, 260); await t.drag(q, py, px, py, 120); } else { await t.page.mouse.move(px, py); await t.run(34); await t.tapAt(px, py); } };
+// a jar with more fruit in it than fits under the red line
+const heap = t => t.eval(() => { const S = __mm.G.sim; S.reset(); S.noMerge = true; for (let i = 0; i < 45; i++) S.add(5, 60 + (i % 5) * 97 + (i % 2) * 5, 660 - Math.floor(i / 5) * 95); });
+const end = async t => { await t.needs(() => !document.querySelector('#ovOver').hidden, 8000, 'the fruit is over the red line, but the game goes on'); await t.eval(() => { __mm.G.sim.noMerge = false; }); };
+const score = (t, n) => t.eval(n => { __mm.G.sim.score = n; }, n);
+
+export default {
+  ready: () => window.__mm && !document.querySelector('#ovStart').hidden,
+  start: t => t.press('#play'),
+  playing: () => __mm.state === 'active',
+  now: () => [__mm.G.sim.score, __mm.G.sim.bodies.map(b => [Math.round(b.x), Math.round(b.y), b.stage])],
+  // it ends with a fruit in the air, so that a pause has something to stop
+  play: async t => { for (const x of [100, 260, 420, 180, 340]) { await drop(t, x); await t.run(600); } t.same(await t.eval(() => __mm.G.sim.stepN > 0 && __mm.G.sim.units > 4), true, 'fruit in the jar after five drops'); await drop(t, 60); },
+  pause: t => (t.touch ? t.press('#bPause') : t.key('Escape')), paused: () => __mm.state === 'paused' && !document.querySelector('#ovPause').hidden, resume: t => t.press('#resume'),
+  more: async t => { await t.run(600); await drop(t, 460); await t.run(300); },
+  restart: async t => { await heap(t); await end(t); await t.fits('the end card'); await t.press('#again'); }, fresh: () => __mm.G.sim.score === 0 && __mm.G.sim.count() === 0,
+  toSave: async t => { await heap(t); await score(t, 7000); await end(t); }, saves: ['melon-merge:best'], saved: () => localStorage['melon-merge:best'],
+
+  rules: {
+    'two alike join into the next one, and score': async t => {
+      await t.press('#play'); await drop(t, 200, 1); await t.run(1500); await drop(t, 200, 2); await t.run(1500); t.same(await t.eval(() => [__mm.G.sim.score, __mm.G.sim.count()]), [0, 2], 'score and fruit after two that differ');
+      await drop(t, 60, 1); await t.run(1200); await t.eval(() => { const S = __mm.G.sim, [a, b] = S.bodies; a.x = 100; b.x = 420; a.vx = b.vx = S.bodies[2].vx = 0; S.bodies[2].x = 134.5; }); await t.run(1000);
+      t.same(await t.eval(() => [__mm.G.sim.score, __mm.G.sim.bodies.map(b => b.stage)]), [3, [2, 2]], 'two cherries: the score, and the fruit in the jar');
+      await t.eval(() => { __mm.G.sim.bodies.forEach((b, i) => { b.x = 240 + i * 45; b.vx = 0; }); }); await t.run(1000); await t.key('Escape'); t.same([await t.eval(() => __mm.G.sim.bodies.map(b => b.stage)), await t.text('#pauseScore')], [[3], 'Score 9'], 'then two strawberries');
+    },
+    'two watermelons burst for 200': async t => {
+      await t.press('#play'); await t.eval(() => { const S = __mm.G.sim; S.add(11, 260, 560); S.add(10, 190, 300); S.add(10, 330, 300); }); await t.run(3000);
+      t.same(await t.eval(() => [__mm.G.sim.score, __mm.G.sim.count()]), [66 + 200, 0], 'a watermelon made on top of another: the score, and the fruit left');
+    },
+    'a heap over the red line ends it, and only a better score is kept': async t => {
+      await t.eval(() => localStorage.setItem('melon-merge:best', '90')); await t.load(true); t.same(await t.text('#bestStart'), '90', 'the best on the start card'); await t.press('#play'); await heap(t); await score(t, 300); await t.run(1200); t.check(await t.eval(() => __mm.state === 'active'), 'it ended before the fruit had been over the line for a second and a half');
+      await end(t); t.same([await t.text('#eScore'), await t.text('#eBest'), await t.seen('#newBest')], ['300', '300', true], 'score, best and “new best” on the end card');
+      await t.press('#again'); await heap(t); await score(t, 40); await end(t); t.same([await t.text('#eScore'), await t.text('#eBest'), await t.seen('#newBest')], ['40', '300', false], 'the end card of a worse game'); await t.load(true); t.same(await t.text('#bestStart'), '300', 'the best after opening the game again');
+    },
+    'the best is still there after Start over': async t => {
+      await t.press('#play'); await drop(t, 200); await score(t, 500); await t.eval(() => __clk.away(true)); await t.run(500); await t.eval(() => __clk.away(false)); await t.run(200); t.same(await t.eval(() => localStorage['melon-merge:best']), '500', 'the best saved when the player leaves the app at 500');
+      await t.press('#resume'); await t.press('#bRestart'); await t.press('#confirmYes'); await heap(t); await score(t, 20); await end(t); await t.load(true); t.same(await t.text('#bestStart'), '500', 'the best after a game of 500 and one of 20');
+    },
+  },
+  known: [{ test: 'the best is still there after Start over', has: 'the best after a game of 500 and one of 20', bug: 'Start over forgets the best of the game it ends, and the next game writes a lower one over it' }],
+  breaks: [
+    { name: 'joining gives nothing', find: 'S.score+=SCORES[k+1];', put: '', test: 'two alike join into the next one, and score' },
+    { name: 'any two fruit join', find: 'if(S.noMerge||A.stage!==B.stage)continue;', put: '', test: 'two alike join into the next one, and score' },
+    { name: 'watermelons do not burst', find: 'if(k>=11){', put: 'if(k>=11)return null;if(k>=12){', test: 'two watermelons burst for 200' },
+    { name: 'the red line does nothing', find: 'if(mo>=OVER_LIMIT-1e-9&&!S.over)', put: 'if(false)', test: 'a heap over the red line ends it, and only a better score is kept' },
+    { name: 'over the line for a moment ends it', find: 'OVER_LIMIT=1.5', put: 'OVER_LIMIT=.3', test: 'a heap over the red line ends it, and only a better score is kept' },
+    { name: 'a worse score is written as the best', find: 'if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}store', put: '{G.best=G.sim.score;G.newBest=true}store', test: 'a heap over the red line ends it, and only a better score is kept' },
+    { name: 'the pause does not stop the fruit', find: "if(G.state==='active')setState('paused');\n", put: "if(G.state==='active'){setState('paused');const go=setInterval(()=>G.state==='paused'?G.sim.step():clearInterval(go),8)}\n" },
+    { name: 'letting go drops nothing', find: "if(G.state!=='active')return;\n  G.aimX=clampAim(toWorldX(e.clientX),G.cur||1);\n  tryDrop();", put: '', size: 'phone' },
+  ],
+};

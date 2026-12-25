@@ -35,6 +35,19 @@ Manati
 Vega Baja
 Yauco
 --- 30
+Salinas
+Guayama
+Toa Baja
+Toa Alta
+Moca
+Lares
+San Sebastián
+Cataño
+Hatillo
+Vega Alta
+Aibonito
+Barceloneta
+Juana Díaz
 
 [gem]
 Jayuya

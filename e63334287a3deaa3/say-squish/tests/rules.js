@@ -1,8 +1,8 @@
 // Say Squish!: the rules, played by bots in node. No page and no network. From the repo root, any of these can run side by side:
-//   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words
+//   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves
 // shows: whole shows for 2 to 8 people. text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
-// words: captions, prizes, the solo jobs.
-const SQ = require('../core.js'), Sh = require('../show.js'), W = require('../words.js'), QR = require('../qr.js'), part = process.argv[2] || 'all'; let bad = 0;
+// words: captions, prizes, the solo jobs. moves: hands, feet and hats: feet don't slide, nothing flies off, and a photo looks the same on every phone.
+const SQ = require('../core.js'), Sh = require('../show.js'), W = require('../words.js'), QR = require('../qr.js'), Mv = require('../move.js'), part = process.argv[2] || 'all'; let bad = 0;
 const ok = (v, name, x) => { console.log(v ? 'ok  ' : 'FAIL', name, v ? '' : JSON.stringify(x)); if (!v) bad++; return v; }, want = p => part === 'all' || part === p;
 const seats = (n, people = 0) => Array.from({ length: n }, (_, i) => ({ uid: i < people ? 'u' + i : '', name: 'P' + i, look: i, bot: i >= people }));
 function play(o, inputs, each) { const M = Sh.make(o); let t = 0; while (M.ph !== 'end') { Sh.step(M, M.ph === 'play' && inputs ? inputs(M.S) : null, true); if (each) each(M); if (++t > 60 * 60 * 12) throw new Error('never ends'); } M.secs = t / 60; return M; }
@@ -42,5 +42,25 @@ if (want('words')) {
     ok(M.aw.length >= 3 && new Set(M.aw.map(a => a[1])).size === M.aw.length && M.aw.every(a => Sh.AW[a[0]] && a[1] < 7), 'show ' + s + ': ' + M.aw.length + ' prizes, one each', M.aw); }
   ok(!left, 'every caption names somebody who is there', left); ok(repeats / total < 0.1, 'the album hardly repeats itself (' + repeats + ' of ' + total + ')'); for (const k of SQ.ORDERS) if (!W.SAY[k]) ok(false, 'words for the order ' + k);
   Sh.JOBS.forEach((j, i) => { let half = 0, own = 0; for (let r = 0; r < 8; r++) { const M = Sh.make({ seed: 60 + r, seats: seats(j.seats, 1), skill: j.skill, plan: [{ kind: j.kind, tw: j.tw || '', dbl: false }] }); let br = null, last = null; while (M.ph !== 'end') { let a = null; if (M.ph === 'play') { const p = M.S.ps[0]; if (last !== M.S) br = null; last = M.S; p.ai = br; a = SQ.think(M.S, p, 0.9); br = p.ai; p.ai = null; } Sh.step(M, [a], true); if (M.S) for (const e of M.S.ev) { if (e.k === 'board' && e.p === 0) M.boards = (M.boards | 0) + 1; if (e.k === 'flat' && e.by === 0) M.stomps = (M.stomps | 0) + 1; if (e.k === 'bonk' && e.by === 0) M.bonks = (M.bonks | 0) + 1; } } const t = Sh.ticks(M, j); half += t[0]; own += t[1]; } ok(half >= 2, 'job ' + (i + 1) + ' (' + j.n + '): a careful player gets through (' + half + ' of 8 in the top half, own goal ' + own + ' of 8)', half); });
+}
+if (want('moves')) {
+  // whole rounds with bots at 60 and at 30 pictures a second
+  for (const [tw, every] of [['', 1], ['', 2], ['moon', 1], ['ice', 1]]) {
+    const V = { ps: [], tw }; let slide = 0, steps = 0, odd = '', drag = 0, planted = 0, far = 0, high = 0, n = 0, us = 0;
+    play({ seed: 77, seats: seats(8), plan: [{ kind: 'class', tw, dbl: false }] }, null, M => {
+      if (!M.S || M.ph !== 'play') return; if (V.S !== M.S) { V.S = M.S; V.ps = M.S.ps; } if (++n % every) return;
+      const was = V.ps.map(p => p.m && p.m.F.map(f => ({ x: f.x, z: f.z, a: f.a, air: p.m.air }))), t = process.hrtime.bigint(); Mv.tick(V, every / 60); us += Number(process.hrtime.bigint() - t) / 1000;
+      V.ps.forEach((p, i) => {
+        if (p.off || !p.m) return; const m = p.m, o = SQ.outline(p); for (const q of [...m.hands, ...m.feet, m.hat]) for (const k in q) if (typeof q[k] === 'number' && !isFinite(q[k])) odd = odd || i + k;
+        m.hands.forEach((q, s) => { far = Math.max(far, Math.hypot(q.x - (s ? 1 : -1) * o.w / o.s * 0.9, q.y - o.h / o.s * 0.18)); }); high = Math.max(high, m.hat.lift);
+        m.F.forEach((f, k) => { const w = was[i] && was[i][k]; if (!w || m.air || w.air) return; if (w.a > 0 && !f.a) steps++; if (!w.a && !f.a) { planted++; const d = Math.hypot(f.x - w.x, f.z - w.z); if (Math.hypot(f.x - p.x - (k ? 1 : -1) * 0.42 * o.w / o.s, f.z - p.z) > 0.415) drag++; else slide = Math.max(slide, d); } });
+      });
+    });
+    const name = (tw || 'floor') + (every > 1 ? ', 30 a second' : '') + ': '; ok(!odd, name + 'every number is a number', odd); ok(steps > 300, name + 'they take steps (' + steps + ')'); if (tw !== 'ice') ok(slide < 0.01 && drag < planted * 0.05, name + 'a foot on the floor stays where it is (' + slide.toFixed(3) + ', dragged ' + (100 * drag / planted).toFixed(1) + '%)');
+    ok(far <= 1.31 && high <= 0.61, name + 'arms and hats stay near their owner', [far, high]); ok(us / (n / every) < 400, name + 'eight people cost next to nothing (' + Math.round(us / (n / every)) + ' millionths of a second)');
+  }
+  // the phone that runs the show has the photo's exact numbers, everybody else has them rounded: they must look alike
+  let all = 0, off = 0, ears = 0; for (let r = 0; r < 6; r++) play({ seed: 300 + r, seats: seats(5 + r % 4), rounds: 5 }, null).pics.forEach(a => { const b = Sh.unpackPic(Sh.packPic(a)), A = a.at.map((p, i) => ({ ...p, i })), B = b.at.map((p, i) => ({ ...p, i })); A.forEach((p, i) => { if (p.off) return; const x = Mv.still(p, A, a.s), y = Mv.still(B[i], B, b.s); all++; if (x.hands.some(q => q.v)) ears++; if (x.hands.concat(x.feet).some((q, k) => { const z = y.hands.concat(y.feet)[k]; return Math.hypot(q.x - z.x, q.y - z.y) > 0.08; }) || Math.abs(x.hat.lift - y.hat.lift) > 0.08) off++; }); });
+  ok(off <= all * 0.004, 'a photo looks the same on every phone (' + off + ' of ' + all + ' people differ)'); ok(ears > all * 0.01 && ears < all * 0.12, 'rabbit ears turn up now and then (' + ears + ' of ' + all + ')');
 }
 console.log(bad ? bad + ' FAILED' : 'all passed'); process.exit(bad ? 1 : 0);

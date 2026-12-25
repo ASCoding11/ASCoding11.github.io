@@ -85,6 +85,9 @@ drawn once into their own canvases and slid with the camera (`strip`, `drawStrip
 use their Super and get back to the stage are in `DIFFS`), two players on one keyboard with 0 to 2 computer players
 (hidden on touch screens), and online. The menu shows a fight between four Hard computer players behind it.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Online** (Firebase Realtime Database, same project as Rumble Karts, rooms `rooms/kf-<code>`, public rooms
 `kf-pub-1…4` for Quick match, invite links `#kf-<code>` through the home page; four people to a room; the page
 already asks for `NetRelay` if it is loaded, but it does not load the relay files and `kf` is not in
@@ -167,3 +170,5 @@ sets. `window.SmashLooks` lends the game's drawing to the Locker (`on(ctx, fn)` 
 moment). `window.KERFUFFLE` (also `window.SMASHDUDES`) exposes the state for tests, including `sim(cfg, frames)`,
 which plays a match between computer players as fast as it can and returns who was knocked out at what damage
 (useful when changing a move's numbers), and `tin`, the touch input, which tests can set.
+
+**The notch:** the menu's `.inner` keeps at least the phone's own left margin (`safe-area-inset-left`), as the touch buttons do.

@@ -221,11 +221,12 @@ body.touch .nt,body:not(.touch) .ot{display:none!important}   /* shown only with
 .day{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:2px}.day span{font-size:12px;color:var(--ink-dim)}.day b{font-size:17px;line-height:1}.day i{width:9px;height:9px;transform:rotate(45deg);border:1.5px solid rgba(228,224,210,.3)}
 .day:not(:disabled):hover,.days .ar:not(:disabled):hover{border-color:var(--brass)}.day:disabled,.days .ar:disabled{opacity:.3;cursor:default}.day.sel{border-color:var(--brass);background:rgba(216,172,78,.14)}
 .day.done i{background:var(--ink);border-color:var(--ink)}.day.gold i{background:#d8ac4e;border-color:#e7c56a}.day.silver i{background:#b8bec4;border-color:#d6dade}.day.bronze i{background:#a8642e;border-color:#c98a56}.day.lost i{background:linear-gradient(90deg,var(--ink-dim) 50%,transparent 50%)}
-@media (max-width:560px){.days .dr{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:48px}}
+@media (max-width:700px){.days .dr{grid-template-columns:repeat(7,minmax(0,1fr))}.day{min-height:48px}}
 .brief .facts{font-weight:700;letter-spacing:.02em}.brief .twist{border-top:1px solid rgba(38,35,26,.3);padding-top:10px}.brief .twist b{color:#8f2b1d}
 .say{font-size:19px;font-weight:600;margin:0 0 12px}.side{display:none;margin:0 0 10px;font-size:15px;color:var(--brass)}@media (orientation:portrait){body.touch .side{display:block}}
 /* there is more under the edge of a panel's middle (js/menus.js, see) */
 .panel.fx>.below{position:relative;z-index:1;align-self:center;height:26px;margin:-9px 0 9px;padding:0 14px;background:var(--slate-d);border:1px solid var(--brass);color:var(--brass);font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}.panel.fx>.below::after{content:" ▾"}
+body.touch .panel.fx>.below{height:38px;margin:-13px 0 5px}body.touch .days .ar{width:42px}
 body.touch .foot a{padding:12px 0;margin:-6px 0}body.touch .set input[type=checkbox]{width:32px;height:32px}body.touch .set input[type=range]{min-height:36px}
 
 /* ---------------- Films (js/cine.js): two black bars, the place and time, the narrator's line, Skip ---------------- */
@@ -291,7 +292,7 @@ body.touch #cSkip kbd{display:none}
   .now .t{font-size:20px}
   .panel.fx>.scroll{min-height:58px}#results .panel #lkNote{margin-bottom:8px}#results .big-medal{margin:0 0 6px}      /* (the first win: the medal, the Locker's line, More below and the buttons, all in 320 px) */
 }
-#err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}
+#err{position:absolute;left:12px;right:12px;bottom:12px;background:#3a0f0a;color:#ffd9cf;padding:10px 14px;font:14px/1.4 monospace;white-space:pre-wrap;z-index:50}#err .again{display:block;min-height:44px;margin-top:6px;padding:0 22px;background:#ffd9cf;color:#3a0f0a;border:0;font-weight:700}#pResume:disabled{opacity:.4}
 
 /* ---------------- Touch ---------------- */
 #touch{position:absolute;inset:0;pointer-events:none;display:none}
@@ -303,6 +304,7 @@ body.touch.playing #touch{display:block}
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(228,224,210,.55)}
 #tThr{position:absolute;left:calc(190px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:46px;height:150px;border-radius:23px;border:2px solid rgba(228,224,210,.4);background:rgba(10,15,20,.3);pointer-events:auto;touch-action:none}
 #tThr i{position:absolute;left:4px;right:4px;bottom:4px;height:30%;border-radius:18px;background:rgba(216,172,78,.6)}
+:lang(es) :is(#tLand,#tGear,#tRkt){font-size:12px!important;letter-spacing:.02em!important}:lang(es) #tBomb{font-size:11px!important;letter-spacing:0!important}   /* (BOMBA and PISTA stuck out of their circles) */
 #tThr span{position:absolute;left:0;right:0;top:-20px;text-align:center;font:700 12px var(--f-ui);letter-spacing:.1em;text-shadow:0 0 3px #000,0 0 5px rgba(0,0,0,.8)}
 #tFire{right:calc(26px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:96px;height:96px;font-size:17px}
 #tBomb{right:calc(136px + env(safe-area-inset-right,0px));bottom:calc(30px + env(safe-area-inset-bottom,0px));width:64px;height:64px}
@@ -311,7 +313,7 @@ body.touch.playing #touch{display:block}
 #tGear{right:calc(126px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tLand{right:calc(190px + env(safe-area-inset-right,0px));bottom:calc(112px + env(safe-area-inset-bottom,0px));width:52px;height:52px;font-size:12px}
 #tPause{right:calc(12px + env(safe-area-inset-right,0px));top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:18px}
-body.touch #obj{max-width:min(300px,calc(28vw - 26px))}
+body.touch #obj{max-width:min(300px,calc(28vw - 26px - env(safe-area-inset-left,0px)))}   /* (the radio line is in the middle of the screen, whatever a notch takes from the side) */
 body.touch #obj .o{font-size:14px}
 body.touch #sub{top:calc(58px + env(safe-area-inset-top,0px));font-size:14px;max-width:44vw}
 body.touch #toast{font-size:16px;letter-spacing:.12em}
