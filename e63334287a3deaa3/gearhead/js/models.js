@@ -688,14 +688,48 @@
   M.rr = function (x, X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); };
 
   // ---------- props
+  // One lumpy clump of leaves, a unit ball with its points pushed in and out a little. Every clump of every tree is this shape turned and sized.
+  var LEAF3 = [[0x2eae52, 0x3fcf5a, 0x6fe066], [0x189a62, 0x22b070, 0x3cc886], [0x4fbb3c, 0x7ad94a, 0xa6ee6a], [0xf070b0, 0xff8fc8, 0xffb8dc]], tuft, skirts, treeN = 0;   // shade, middle, lit: the far trees' colours (world.js)
+  function leafBall() {
+    if (tuft) return tuft;
+    tuft = new THREE.IcosahedronGeometry(1, 1); var P = tuft.attributes.position, v = new THREE.Vector3();
+    for (var i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); var h = Math.sin(v.x * 12.9 + v.y * 78.2 + v.z * 37.7) * 43758.5; v.multiplyScalar(0.93 + 0.16 * (h - Math.floor(h))); P.setXYZ(i, v.x, v.y, v.z); }
+    return tuft;
+  }
+  // a pine's skirt: a cone whose hem goes out and down at every other point, like a row of branch tips
+  function skirt() {
+    if (skirts) return skirts;
+    var n = 14, pos = []; function hem(i) { var a = i / n * Math.PI * 2, o = i % 2; return [Math.cos(a) * (o ? 0.78 : 1), o ? 0.16 : 0, Math.sin(a) * (o ? 0.78 : 1)]; }
+    for (var i = 0; i < n; i++) { var p = hem(i), q = hem((i + 1) % n); pos.push(0, 1, 0, q[0], q[1], q[2], p[0], p[1], p[2], 0, 0.3, 0, p[0], p[1], p[2], q[0], q[1], q[2]); }
+    skirts = new THREE.BufferGeometry(); skirts.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); skirts.computeVertexNormals(); return skirts;
+  }
+  // [out from the middle, height, size, shade]: a dark ring underneath, a middle, a bright cap. Inside the ball W.leaves() keeps the camera out of.
+  var ROUND = [[0, 3.15, 1.2, 1], [0.95, 2.62, 0.74, 0], [0.95, 2.72, 0.7, 0], [0.95, 2.6, 0.76, 0], [0.95, 2.7, 0.7, 0], [0.95, 2.64, 0.72, 0], [0.88, 3.45, 0.74, 1], [0.86, 3.6, 0.7, 2], [0.88, 3.42, 0.76, 1], [0.84, 3.62, 0.68, 2], [0.18, 4.05, 0.78, 2]], roundTop;
+  // the round top as three shapes, one for each shade, made once. Faces buried inside a neighbouring clump are left out: nobody can see them, and they are nearly half.
+  function roundCrown() {
+    if (roundTop) return roundTop;
+    var P = leafBall().attributes.position, at = ROUND.map(function (q, k) { var a = k < 6 ? k * 1.257 : k * 1.571 + 0.5; return new THREE.Vector3(Math.cos(a) * q[0], q[1], Math.sin(a) * q[0]); }), out = [[], [], []], e = new THREE.Euler(), v = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], n = new THREE.Vector3();
+    ROUND.forEach(function (q, k) {
+      e.set(k * 1.3, k * 2.1, k * 0.7);
+      for (var i = 0; i < P.count; i += 3) {
+        v.forEach(function (p, c) { p.fromBufferAttribute(P, i + c).applyEuler(e).multiplyScalar(q[2]).add(at[k]); });
+        if (at.some(function (o, j) { return j !== k && v.every(function (p) { return p.distanceTo(o) < ROUND[j][2] * 0.86; }); })) continue;
+        v.forEach(function (p) { n.copy(p).sub(at[k]).normalize(); out[q[3]].push([p.x, p.y, p.z, n.x, n.y, n.z]); });
+      }
+    });
+    return roundTop = out.map(function (l) {
+      var g = new THREE.BufferGeometry(), p = [], m = []; l.forEach(function (r) { p.push(r[0], r[1], r[2]); m.push(r[3], r[4], r[5]); });
+      g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(m, 3)); return g;
+    });
+  }
   M.tree = function (s, kind) {
-    var g = new THREE.Group(); s = s || 1;
+    var g = new THREE.Group(), c = LEAF3[kind || 0].map(function (h) { return std(h, 0.85); }), turn = (treeN++ * 2.4) % 6.283, i, m; s = s || 1;
     g.add(mesh(cyl(0.18 * s, 0.26 * s, 2.2 * s, 7), std(0xa0623a, 0.9), 0, 1.1 * s, 0));
-    var leaf = std([0x3fcf5a, 0x2fb070, 0x7ad94a, 0xff8fc8][kind || 0], 0.85);
-    if (kind === 1) { for (var i = 0; i < 3; i++) g.add(mesh(new THREE.ConeGeometry((1.6 - i * 0.4) * s, 1.8 * s, 8), leaf, 0, (2.4 + i * 1.0) * s, 0)); }
-    else { g.add(mesh(new THREE.IcosahedronGeometry(1.5 * s, 0), leaf, 0, 3.2 * s, 0)); g.add(mesh(new THREE.IcosahedronGeometry(1.0 * s, 0), leaf, 0.7 * s, 2.6 * s, 0.4 * s)); }
+    if (kind === 1) for (i = 0; i < 4; i++) { m = mesh(skirt(), c[i > 1 ? 2 : i], 0, (1.35 + i * 0.85) * s, 0); m.scale.set((1.65 - i * 0.36) * s, (1.75 - i * 0.12) * s, (1.65 - i * 0.36) * s); m.rotation.y = turn + i * 0.7; g.add(m); }
+    else roundCrown().forEach(function (geo, k) { m = mesh(geo, c[k], 0, 0, 0); m.scale.setScalar(s); m.rotation.y = turn; g.add(m); });
     return g;
   };
+  M.treeTop = function (kind) { var g = M.tree(1, kind); g.remove(g.children[0]); M.bake(g); return g.children[0].geometry; };   // its leaves alone, as one painted shape (world.js draws many of them at once)
   M.lamp = function () {
     var g = new THREE.Group(), pole = std(0x2a3a8a, 0.5, 0.2);
     g.add(mesh(cyl(0.08, 0.1, 5.5, 8), pole, 0, 2.75, 0));
