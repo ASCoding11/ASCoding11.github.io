@@ -93,7 +93,10 @@ reaches 2.4 m with a short lunge (the computer's 1.8 m). The power bar marks the
 
 **On touch screens**: a stick and six fixed buttons that change with the moment (`TBTN`, `modeNow()`): SKILL, LOB,
 THRU, SPRINT, PASS and SHOOT with the ball (hold SHOOT and slide your thumb up to chip, left to curl); HELP, SWITCH,
-JOCKEY, SPRINT, SLIDE and TACKLE without it; CROSS, CURL, PASS and SHOOT at a free kick.
+JOCKEY, SPRINT, SLIDE and TACKLE without it; CROSS, CURL, PASS and SHOOT at a free kick. How to play has two
+versions of the control parts: `.tc` names these buttons and shows on touch screens, `.kb` names the keys and is
+hidden on phones (a touch laptop gets both, buttons first), `.nt` is the short phone note computers keep. Change a
+control in both. While a menu is open on a touch screen the banner is hidden, or it showed through PAUSED.
 
 **The look**: players are `MK.human` rigs from `../modelkit.js` in loose shirts, shorts, long socks and boots
 (`buildMesh()`); each club has its own cloth pattern (`kitTex()`: hoops, stripes, a sash, thin hoops, halves,
