@@ -35,6 +35,45 @@ Coral
 Neon red
 Raspberry
 --- 30
+Primary red
+Deep red
+Lipstick red
+Rosewood
+Beet red
+Stop sign red
+Chili red
+Watermelon
+Lobster
+Pomegranate
+Fire
+Poppy red
+Coca-Cola red
+Ferrari red
+Christmas red
+Copper red
+Fuchsia
+Paprika
+Terracotta
+Pepper red
+Blood orange
+Velvet
+Black cherry
+red
+Barn red
+Stoplight Red
+Reddish brown
+Red clay
+Metallic red
+Pastel red
+Matte red
+Burnt red
+Blush
+Cinnamon
+Sunset red
+Red Violet
+Berry red
+Pinkish red
+Pink
 
 [lure]
 Cranberry
@@ -59,7 +98,7 @@ Orange Red|orangered
 Light Coral
 Medium Violet Red
 Pale Violet Red
-Red Violet
+Red Violet|purple red|reddish purple|red purple|purply red|purplish red
 Violet Red
 Wild Watermelon
 Razzmatazz
@@ -73,7 +112,7 @@ Scarlet Sage
 Fiesta
 Flame Scarlet
 Poppy
-Tango Red
+Tango Red|tango
 High Risk Red
 Chili Pepper
 Haute Red
@@ -81,7 +120,7 @@ Jester Red
 Samba
 Racing Red
 Barbados Cherry
-Goji Berry
+Goji Berry|goji
 Fiery Red
 Rococco Red
 Molten Lava
@@ -96,7 +135,7 @@ Barberry
 Rumba Red
 Red Plum
 Tibetan Red
-Cabernet
+Cabernet|cabernet sauvignon
 Windsor Wine
 Sun-Dried Tomato|sun dried tomato
 Red Alert
@@ -104,7 +143,7 @@ Grenadine
 Valiant Poppy
 Toreador
 Ruby Red
-Jalapeno Red|jalapeño red
+Jalapeno Red|jalapeño red|red jalapeno
 Mineral Red
 Burnt Henna
 Bossa Nova
@@ -162,157 +201,65 @@ London Bus Red
 Phone Box Red|telephone box red
 Postbox Red|post box red
 Chinese New Year Red
-Valentine Red
-Santa Red|santa claus red
+Valentine Red|heart red|valentines red|valentines day red
+Santa Red|santa claus red|santa|santa suit red
 Brick
-Barn
-Rust Red
-Clay
-Terra Cotta Red
-Adobe
-Adobe Red
+Adobe Red|adobe
 Brick Dust
-Red Rock
 Sedona Red
-Mars|martian red
-Red Cedar
 Cherrywood|cherry wood
-Bloodwood
-Padauk
 Cedar
-Sumac
-Red Maple
-Autumn Red
-Maple Leaf Red|canada red
-Peony Red
-Begonia
-Cardinal Flower
-Zinnia Red
-Anthurium
-Amaryllis
+Autumn Red|fall red
+Maple Leaf Red|canada red|maple red|leaf red|canadian red
 Bougainvillea
-Salvia Red
-Canna Red
-Gerbera Red
-Red Rose
-Red Tulip
-Red Poppy
-Red Carnation
 Cherry Red
 Strawberry Red
-Raspberry Red
-Watermelon Red
-Red Currant|redcurrant
-Lingonberry
-Goji
 Red Pepper
 Chili
 Chili Powder
-Crabapple
-Rosehip|rose hip
-Cranberry Juice
 Beet
 Beetroot
 Blood Orange Red
-Ruby Grapefruit
 Pomegranate Red
-Mulberry Red
 Wine Red
 Red Wine
-Cabernet Sauvignon
-Shiraz
-Pinot Noir
-Malbec
+Pinot Noir|pinot
 Chianti
-Port
-Port Wine
+Port Wine|port
 Burgundy Red
-Bordeaux Red
 Claret Red
-Rioja
-Sangria Wine
-Cherry Coke
 Red Velvet
 Ketchup
-Salsa
-Marinara
 Tomato Soup
 Tomato Red
-Red Curry
-Harissa
-Gochujang
-Cinnamon Red
 Candy Apple
 Candy Red
 Maraschino Cherry
-Cherry Jello|jello red
-Fruit Punch
 Red 40
-Hawaiian Punch
-Campari
-Campari Red
+Campari|campari red
 Garnet Red
-Spinel
-Rhodolite
-Pyrope
-Almandine
-Red Beryl
-Rubellite
-Red Agate
-Fire Opal
-Sunstone
-Carnelian Red
-Jasper Red
 Cardinal Red
-Scarlet Macaw
-Scarlet Ibis
 Fox Red
-Inferno Red
-Molten Red
+Inferno Red|inferno
 Magma Red
-Hellfire Red
 Blaze Red
-Bonfire Red
-Ember Red
 Lipstick
 Rouge Noir
 Russian Red
 Ruby Woo
-Red Carpet
 Classic Red
 Power Red
 Bold Red
 Passion Red
 Rich Red
 Pale Red
-Chimney Red
-Roof Tile Red
-Tile Red
-Mexican Red
-Santa Fe Red
-Farmhouse Red
+Tile Red|roof tile red
 Country Red
 Colonial Red
-Williamsburg Red
-Federal Red
 Redcoat|redcoat red
-British Red
-Guardsman Red
-Military Red
-Ottoman
-Byzantine Red
-Roman Red
-Pompeian
-Etruscan
-Venetian
-Tuscan
-Spanish
-Persian
-Bengal Red
 Sindoor|sindoor red
 Kumkum
 Vermilion Red|vermillion
-China
 Torii Red|torii gate red
 Shu|shu iro
 Akane
@@ -320,18 +267,12 @@ Beni
 Enji
 Kurenai
 Aka
-Siam Red
 Turkish Red
-Primary
-Pure
 Traffic Red
-Stoplight Red|traffic light red
-Emergency Red
-Danger Red
+Stoplight Red|traffic light red|brake light red|stop light red
+Danger Red|emergency red|hazard red
 Safety Red
-Hazard Red
 Fire Truck Red
-Ferrari
 Porsche Guards Red
 Viper Red
 Rosso Alfa
@@ -343,64 +284,20 @@ Rosso Monza
 Rosso Rubino
 Rosso Valencia
 Rosso Efesto
-Red Hibiscus
-Red Lily
-Red Orchid
-Red Velvet Rose
 Black Red|blackened red
-Red Ribbon
 Poinsettia Red
-Holly Berry
-Holly Red
-Festive Red
+Holly Berry|holly red|holly
 Fiesta Red
-Flamenco Red
-Tango
-Matador Red
-Lucky Red Envelope|red envelope
-Red Delicious
-Bing Cherry
-Morello
-Sour Cherry
-Black Cherry Red
+Flamenco Red|flamenco
+Matador Red|matador|bullfighter red
 Dark Cherry
-Deep Cherry
-Light Cherry
-Bright Cherry
 Cherry Bomb
-Cherry Pop
-Cherry Soda
-Red Raspberry
-Red Berry
-Wild Berry Red
-Mixed Berry Red
-Bramble
-Rowan Berry|rowanberry
-Barberry Red
-Elderberry Red
-Lingonberry Red
-Dragon Fruit Red|pitaya red
-Radicchio
-Red Bean
-Kidney Bean Red
-Adzuki Red
-Rare Steak Red
-Salmon Red
-Boiled Lobster Red
-Coral Reef Red
-Laterite
-Ochre Red
 Haematite|hematite red|hematite
 Iron Red
-Copper Penny
-Red Gold
-Red Brass
-Red Metallic
 Candy Metallic Red
 Pearl Red
 Satin Red
-Gloss Red
-Neon
+Gloss Red|glossy red|shiny red
 Fluorescent Red
 Day-Glo Red
 Infrared
@@ -409,7 +306,7 @@ Pantone Red
 Pantone 186
 Pantone 485
 Process Red
-Warm Red Pantone
+Warm Red Pantone|warm red
 Rubine
 Rhodamine Red
 Napthol Red|naphthol red
@@ -434,25 +331,164 @@ Primer Red
 Red Lead
 Minium
 Realgar
-Dragon's Blood Resin
 Sappanwood
 Logwood Red
 Safflower Red
-Turkey Red Dye
 Cochineal Red
 Kermes Red
 Lac Dye
-Henna
-Mahogany Red
+Henna|henna red
 Titian Red
 Auburn Red
-Fire Engine
-Old Glory Red
+Old Glory Red|american red|usa red
 Flag Red
 Hot Rod Red
-Barn Door Red
-Engine Red
-Cinnabar Red
 Bulls Blood|bull's blood
 Solferino
 Rose Red
+Blush|blush red
+Pinkish red|pink red|reddish pink|pinky red
+Dusty rose
+Sunburn red|sunburn|sunburnt
+Radio Flyer red|wagon red|little red wagon
+Tea rose
+American rose
+French rose
+Puce
+Gules
+Murrey
+Congo red
+Dark salmon
+Light salmon
+Kool-Aid red
+Alabama crimson|crimson tide
+Ohio State scarlet|ohio state red
+Liverpool red
+Arsenal red
+Manchester United red|man united red|man u red
+Elmo red|elmo
+Spider-Man red|spiderman
+Mario red
+Cool red
+Velvet|red velvet cake
+Cherry cola|cherry coke
+Sangria|sangria wine|sangria red
+Spanish red|spanish
+Persian red|persian
+Tuscan red|tuscan
+Venetian red|venetian
+China red|china
+Ottoman red|ottoman
+Etruscan red|etruscan
+Pompeian red|pompeian|pompeii red
+Primary red|primary
+Pure red|pure
+Mars red|mars|mars planet red
+Neon red|neon
+Barn red|barn|barn door red
+Red clay|clay|red dirt|dirt red
+Ferrari red|ferrari
+Fire engine red|fire engine|engine red
+Rose|red rose|rosy|rose petal red|roses
+Tulip red|red tulip|tulip
+Poppy red|red poppy
+Carnation red|red carnation|carnation
+Hibiscus|red hibiscus
+Geranium red|geranium
+Cherry|bing cherry|sour cherry|light cherry|bright cherry|deep cherry|cherries
+Raspberry|red raspberry|raspberry red
+Berry red|red berry|berry
+Currant|red currant
+Red ochre|ochre red|earth red
+Metallic red|red metallic
+Lucky red|red envelope
+Ember|ember red|embers
+Black cherry|black cherry red
+Licorice red|red licorice
+Terracotta|terra cotta red
+Rust|rust red|rusty red|rusty
+Cinnamon|cinnamon red
+Paprika|paprika red
+Cayenne|cayenne red
+Radish|radish red
+Merlot|merlot red
+Scarlet|scarlet red
+Crimson|crimson red
+Cranberry|cranberry red|cranberries
+Amaranth|amaranth red
+Watermelon|watermelon red
+Mulberry|mulberry red
+Bordeaux|bordeaux red
+Jasper|jasper red
+Carnelian|carnelian red
+Rouge|rouge red|blusher
+Dragons blood|dragons blood resin
+Turkey red|turkey red dye
+Burgundy|burgundy wine|burgandy
+Cinnabar|cinnabar red
+Mahogany|mahogany red
+Lobster|lobster red|crab red
+Lipstick red|lip red|red lipstick
+Apple red|apple|apples|red apples
+Copper red|copper|ginger|ginger red
+Sunset red|sunset
+Reddish brown|brown red|red brown|brownish red|redish brown
+Red orange|orangish red|redish orange|orangey red
+red|reddish|regular red|normal red|plain red|crayola red|rojo
+Red devil|devil red|devil
+Blood red|bloody|bloody red
+Muted red|faded red|washed out red
+Lava red|volcano red|volcano|magma
+Vampire red|vampire
+Candy cane red|candy cane
+Coca-Cola red|cola red
+Brick red|brick house red|bricks
+Imperial red|imperial
+Stop sign red|stop red
+Tomato|tomatoes|tomatoe
+Vermilion|vermillian|vermilon
+Magenta|magneta
+Maroon|marroon red|merroon
+Burgundy|burgendy|burgundi
+Beet red|beets
+Harvard crimson|harvard
+Ruby slipper|ruby slipper red
+Salmon|salmon pink
+Coral|coral red
+Magenta|magenta red
+Cardinal|red cardinal
+Pink|light pink|dark pink|baby pink
+Coca-Cola red|coca cola|coke
+
+[drop]
+red salsa
+sriracha
+tabasco
+red velvet cake
+red spinel
+red jasper
+star ruby
+bloodstone
+camellia red
+red clover
+red lentil
+red grape
+red cabbage
+red onion
+red licorice
+paprika red
+cayenne red
+radish red
+sangria red
+merlot red
+scarlet red
+crimson red
+cranberry red
+amaranth red
+henna red
+rouge red
+burgundy wine
+lobster red
+pompeii red
+Lava|purplish pink
+Lava|purplish red

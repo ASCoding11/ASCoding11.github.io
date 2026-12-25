@@ -891,7 +891,7 @@ function newRace(o){
     else c.ctrl=o.runBots?'bot':'remote';
   }
   if(o.party){cars=cars.filter(c=>o.humans.has(c.seat));for(let s=0;s<SEATS;s++)if(!o.humans.has(s))seatCar[s]=undefined}
-  race={track:o.track,laps:o.laps,go:o.go,cars,seatCar,party:!!o.party,me:cars.find(c=>c.ctrl==='me')||null,online:!!o.online,id:o.id||0,
+  race={track:clamp(o.track|0,0,TRACKS.length-1),laps:o.laps,go:o.go,cars,seatCar,party:!!o.party,me:cars.find(c=>c.ctrl==='me')||null,online:!!o.online,id:o.id||0,
     anyFin:0,firstFinT:0,ended:false,fr:new Float64Array(Math.ceil(o.laps*T.L/20)+80).fill(NaN),fastest:0,fastSeat:-1,
     attract:!!o.attract,lightsShown:false,goShown:false,finalShown:false};
   buildCars();
@@ -1905,7 +1905,7 @@ const Net={
     this.refs.me.onDisconnect().remove();
     // an empty room starts fresh; otherwise make sure there is a round to join
     const now=this.now(),pub=this.isPublic;
-    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:QUIZ_ON?QUIZ_TRACK:cur&&cur.tr!=null?cur.tr|0:(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),laps:cur&&cur.laps?cur.laps|0:(pub?3:prefs.laps),dl:pub?now+PUBLIC_LOBBY_MS:0});
+    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:QUIZ_ON?QUIZ_TRACK:cur&&cur.tr!=null?clamp(cur.tr|0,0,TRACKS.length-1):(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),laps:cur&&cur.laps?cur.laps|0:(pub?3:prefs.laps),dl:pub?now+PUBLIC_LOBBY_MS:0});
     await this.refs.round.transaction(cur=>{
       if(info.n===0)return fresh(cur);
       if(!cur||typeof cur.id!=='number')return fresh(cur);
@@ -3046,7 +3046,7 @@ function renderLobby(){
   if(state!=='lobby')return;
   const online=mode==='online',r=Net.round;
   const canEdit=!online||(!Net.isPublic&&Net.amHost&&r&&r.ph==='lobby');
-  const tr=QUIZ_ON?QUIZ_TRACK:online?(r?r.tr|0:0):prefs.track,laps=online?(r?r.laps|0:3):prefs.laps;
+  const tr=QUIZ_ON?QUIZ_TRACK:online?(r?clamp(r.tr|0,0,TRACKS.length-1):0):prefs.track,laps=online?(r?r.laps|0:3):prefs.laps;
   if(document.activeElement!==$('lbTrackSel'))$('lbTrackSel').value=tr;segSet($('lbLaps'),laps);
   $('lbLaps').classList.toggle('ro',!canEdit);
   $('lbTrackSel').disabled=!canEdit;$('lbLaps').querySelectorAll('button').forEach(b=>b.disabled=!canEdit);

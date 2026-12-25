@@ -213,7 +213,7 @@
         try { s = JSON.stringify(obj); } catch (e) { return false; }
         try {
           var prev = st.getItem(key);
-          if (prev && parse(prev)) st.setItem(key + ':bak', prev);
+          if (prev && parse(prev)) try { st.setItem(key + ':bak', prev); } catch (e) { st.removeItem(key + ':bak'); }   // no room for two: the save itself comes first
           st.setItem(key, s);
           api.ok = true; return true;
         } catch (e) { api.ok = false; return false; }

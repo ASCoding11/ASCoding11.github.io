@@ -35,6 +35,81 @@ cola
 oreo
 mint
 --- 30
+tofu
+date
+duck
+veal
+crab
+pita
+tart
+roll
+oats
+figs
+clam
+yams
+salt
+herb
+wing
+pies
+buns
+loaf
+coke
+soda
+spam
+hash
+goat
+mayo
+guac
+lima
+acai
+boba
+soba
+udon
+sage
+dill
+gyro
+lays
+trix
+chex
+twix
+rolo
+mars
+life
+melt
+cone
+bass
+sole
+flan
+curd
+orzo
+kelp
+chia
+spud
+jerk
+mung
+fava
+lard
+mash
+chop
+eggo
+peep
+pops
+seed
+teas
+hero
+pate
+bran
+edam
+mole
+blue
+jack
+ritz
+tots
+slaw
+yolk
+bark
+dove
+york
 
 [gem]
 brie
@@ -103,3 +178,279 @@ Jatz
 Solo
 Lilt
 Cobs
+Nova
+Kobe
+Ho Ho|hoho
+Icee|icees|icey
+Link|links
+Boca
+Stax
+Kiev
+mayo|mayos
+chex|checks
+
+[drop]
+corn|sweetcorn
+corn|sweet corn
+corn|corn on the cob
+corn|maize
+rice|rice grain
+rice|mexican rice
+rice|spanish rice
+taco|tacos de chorizo
+taco|tacos carne asada
+pear|bosc pear
+pear|comice pear
+pear|conference pear
+pear|williams pear
+kiwi|chinese gooseberry
+lime|persian lime
+lime|desert lime
+plum|victoria plum
+plum|sugar plum
+kale|curly kale
+kale|red kale
+kale|purple kale
+kale|baby kale
+okra|ladies fingers
+okra|lady fingers
+okra|ladyfinger
+okra|bhindi
+peas|pea pod
+peas|snow pea
+peas|sugar snap pea
+beet|beat root
+beet|golden beet
+mint|spearmint
+mint|peppermint
+mint|fresh mint
+mint|dried mint
+brie|double cream brie
+brie|triple cream brie
+naan|nan bread
+naan|garlic naan
+miso|soya paste
+miso|soybean paste
+leek|baby leeks
+feta|greek feta
+feta|sheep feta
+taro|dasheen
+taro|eddo
+taro|eddoe
+taro|arbi
+tofu|bean curd
+tofu|soybean curd
+pita|pitta bread
+pita|greek bread
+date|medjool date
+date|medjool
+orzo|risoni
+flan|flan napolitano
+flan|caramel flan
+flan|flan de caramelo
+flan|mexican flan
+edam|edammer
+edam|edam ball
+oats|oatmeal
+oats|porridge
+oats|oat grain
+tart|fruit tart
+tart|jam tart
+tart|lemon tart
+roll|dinner roll
+roll|bread roll
+roll|bap
+bran|wheat bran
+bran|oat bran
+curd|cuajada de queso
+dill|fresh dill
+dill|dried dill
+mole|mole poblano
+mole|mole sauce
+mole|black mole
+mole|mole rojo
+nori|laver
+nori|laverbread
+nori|gim
+rolo|nestle rolo
+rusk|zwieback
+rusk|biscotte
+sage|dried sage
+sage|purple sage
+sage|rubbed sage
+sage|ground sage
+salt|sea salt
+salt|table salt
+salt|kosher salt
+salt|rock salt
+trix|trix yogurt cereal
+trix|classic trix
+twix|raider
+twix|left twix
+twix|right twix
+chex|chex mix
+chex|chex original
+chex|plain chex
+fool|gooseberry fool
+fool|fruit fool
+roti|wrap roti
+sloe|blackthorn berry
+dots|tootsie dots
+polo|nestle polo
+life|original life
+life|quaker life
+life|life cereal original
+lulo|naranjilla
+amla|indian gooseberry
+amla|nellikai
+amla|usiri
+ugni|chilean guava
+ugni|tazziberry
+ugni|new zealand cranberry
+guar|cluster beans
+kelp|kombu
+kelp|wakame
+kelp|sugar kelp
+aero|rowntrees aero
+aero|nestle aero
+club|jacobs club
+rock|stick of rock
+rock|seaside rock
+rock|blackpool rock
+rock|brighton rock
+flax|linseed
+hemp|hemp hearts
+mace|ground mace
+mace|javitri
+mace|blade mace
+dosa|thosai
+boba|bubble tea
+boba|boba tea
+boba|milk tea
+Puri|poori bread
+Puri|pooris
+Kaak|lebanese kaak
+kuih|guoi
+kuih|koe
+pide|turkish pide
+pide|turkish bread
+pide|turkish flatbread
+zopf|hefezopf
+zopf|striezel
+masa|masa harina
+Milo|nestle milo
+Baba|baba au rhum
+Baba|baba napoletano
+Baba|easter babka
+Uirō|uiro mochi
+Mató|brull
+Soto|tauto
+Ageh|tamsui ageh
+Brik|feuille de brick
+Beji|bersagh
+Fini|fini gummies
+Fini|fini tubes
+Pusô|tamu
+Pusô|hanging rice
+Ulam|ulam ulaman
+sõir|soir ehk kohupiimajuust
+cuca|paledonia
+cuca|galleta pera
+cuca|galleta paledonia
+cuca|galleta negra
+Ohaw|rur
+Lufu|chinese cheese
+Biju|taboquinha
+Biju|cavaco chines
+Jang|sho
+Pone|corn pone
+Pone|cornpone
+Rose|rose petals
+Rose|rosebuds
+Rose|dried rose
+Tava|pacific lychee
+Puha|sow thistle
+Puha|sowthistle
+Fuki|japanese butterbur
+Soko|lagos spinach
+Soko|celosia
+Pako|vegetable fern
+Kabu|japanese turnip
+Bubs|bubs godis
+Bubs|swedish candy
+Bubs|bubs skulls
+Perk|cadbury perk
+Yeot|korean taffy
+Yeot|hobakyeot
+Yeot|pumpkin taffy
+Jben|moroccan fresh cheese
+Ayib|ethiopian cheese
+Ugba|oil bean seed
+Hops|hop flowers
+Podi|gunpowder
+Podi|milagai podi
+Kibi|kibbeh yucateco
+Kibi|kibis yucatecos
+Tuba|tuba colima
+Tuba|coconut palm drink
+Tuba|tuba fresca
+Poha|beaten rice
+Plov|osh
+Plov|pilaf
+Dabo|defo dabo
+Dabo|ethiopian honey bread
+koki|sindhi koki
+look
+mamy
+iris
+gien
+tyme
+weat
+guda
+coby
+tome
+aura
+fuse
+kits
+kick
+lori
+japp
+eris
+cubs
+jets
+elbo
+frey
+laka
+ziva
+osat
+lema
+tain
+nero
+arla
+hany
+tita
+susy
+nana
+jiao
+kadi
+musi
+galo
+paho
+isau
+onza
+amou
+utan
+appa
+atis
+toto
+jura
+rouy
+mape
+kupa
+ante
+bate
+beso
+tona
+moya
+geng
+krol

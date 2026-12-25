@@ -35,46 +35,51 @@ Hudson Yards
 Bleecker Street
 Brooklyn Bridge
 --- 30
+42nd Street Port Authority Bus Terminal
+Jamaica Center
+Astoria-Ditmars Boulevard
+Houston Street
+Spring Street
+Far Rockaway
+City Hall
+Howard Beach
+Prince Street
+Queens Plaza
 
 [gem]
-Howard Beach
 Hoyt-Schermerhorn
 Mets-Willets Point
-City Hall
 Van Cortlandt Park
 Roosevelt Island
-Far Rockaway
 Smith-Ninth Streets
 
 [add]
 51st Street
 59th Street
 Lexington Avenue 59th Street
-Lexington Avenue 63rd Street
-Lexington Avenue 53rd Street
+Lexington Avenue 63rd Street|63rd street|63rd st|63rd|lex 63rd
+Lexington Avenue 53rd Street|lex 53rd
 Cathedral Parkway
 116th Street Columbia University
 66th Street Lincoln Center
 59th Street Columbus Circle
 Times Square 42nd Street
 42nd Street
-42nd Street Port Authority Bus Terminal
-42nd Street Bryant Park
-Bryant Park
+42nd Street Port Authority Bus Terminal|port authority|42nd street port authority
+Bryant Park|42nd street bryant park|5th avenue bryant park
 47th-50th Streets Rockefeller Center|47th 50th streets
 Grand Central 42nd Street
-Gun Hill Road
+Gun Hill Road|gun hill|gun hill rd
 225th Street
-Baychester Avenue
-Eastchester Dyre Avenue|dyre avenue
+Baychester Avenue|baychester|baychester ave
+Eastchester Dyre Avenue|dyre avenue|eastchester dyre|eastchester dyre ave|dyre|dyre ave
 Morris Park
-110th Street Central Park North
-Central Park North
+Central Park North|110th street central park north
 Utica Avenue
 Crown Heights Utica Avenue
 Atlantic Avenue
 Atlantic Avenue Barclays Center
-Franklin Avenue Medgar Evers College
+Franklin Avenue Medgar Evers College|franklin medgar evers
 33rd Street Rawson Street
 82nd Street Jackson Heights
 103rd Street Corona Plaza
@@ -83,121 +88,116 @@ Vernon Boulevard
 Inwood 207th Street
 81st Street Museum of Natural History
 Jay Street MetroTech
-Aqueduct Racetrack
+Aqueduct Racetrack|aqueduct
 Aqueduct North Conduit Avenue
 Howard Beach JFK Airport
 Broad Channel
-Beach 67th Street
-Beach 60th Street
-Beach 44th Street
-Beach 36th Street
-Beach 25th Street
+Beach 67th Street|beach 67th|beach 67th st
+Beach 60th Street|beach 60th|beach 60th st
+Beach 44th Street|beach 44th|beach 44th st
+Beach 36th Street|beach 36th|beach 36th st
+Beach 25th Street|beach 25th|beach 25th st
 Far Rockaway Mott Avenue
-Beach 90th Street
-Beach 98th Street
-Beach 105th Street
+Beach 90th Street|beach 90th|beach 90th st
+Beach 98th Street|beach 98th street playland|beach 98th|beach 98th st
+Beach 105th Street|beach 105th|beach 105th st
 Rockaway Park Beach 116th Street|rockaway park
-Fourteenth Street Eighth Avenue|8th avenue
-Seventh Avenue
+Fourteenth Street Eighth Avenue
+Seventh Avenue|7th avenue|7th ave
 Fifth Avenue 53rd Street
-36th Street
-Steinway Street
+36th Street|36th|36th st
+Steinway Street|steinway|steinway st
 46th Street
-Northern Boulevard
-65th Street
+Northern Boulevard|northern|northern blvd
+65th Street|65th|65th st
 Jackson Heights Roosevelt Avenue|roosevelt avenue
 Elmhurst Avenue
 Grand Avenue Newtown
-Woodhaven Boulevard
+Woodhaven Boulevard|woodhaven|woodhaven blvd
 63rd Drive Rego Park|rego park
-67th Avenue
+67th Avenue|67th|67th ave
 Forest Hills 71st Avenue|71st avenue
-75th Avenue
+75th Avenue|75th|75th ave
 Kew Gardens Union Turnpike|union turnpike
 Briarwood
-Sutphin Boulevard Archer Avenue JFK Airport|sutphin boulevard
+Sutphin Boulevard Archer Avenue JFK Airport|sutphin boulevard|jfk|jfk airport|sutphin|sutphin blvd|sutphin archer
 Jamaica Van Wyck
-Parsons Boulevard
-169th Street
-21st Street Queensbridge
+Parsons Boulevard|parsons|parsons blvd
+169th Street|169th|169th st
+21st Street Queensbridge|queensbridge
 Court Square 23rd Street
 Metropolitan Avenue
-Fourth Avenue Ninth Street|4th avenue 9th street
+Fourth Avenue Ninth Street|4th avenue 9th street|4th avenue|4th ave|fourth avenue
 15th Street Prospect Park
-Fort Hamilton Parkway
-Broadway Lafayette Street|broadway lafayette
+Fort Hamilton Parkway|fort hamilton|fort hamilton pkwy
+Broadway Lafayette Street|broadway lafayette|broadway lafayette st
 East Broadway
-York Street
-Tremont Avenue
-182nd-183rd Streets
-Norwood 205th Street|205th street
-174th-175th Streets
+York Street|york|york st
+Tremont Avenue|tremont|tremont ave
+182nd-183rd Streets|182nd 183rd
+Norwood 205th Street|205th street|norwood 205th|norwood 205th st|205th|205th st
+174th-175th Streets|174th 175th
 161st Street Yankee Stadium
 Avenue I
-Bay Parkway
+Bay Parkway|bay|bay pkwy
 Avenue N
 Avenue P
 Avenue U
 Avenue X
-Neptune Avenue
-West 8th Street New York Aquarium|west 8th street
+Neptune Avenue|neptune|neptune ave
+West 8th Street New York Aquarium|west 8th street|west 8th|new york aquarium|aquarium|west 8th st
 Coney Island Stillwell Avenue|stillwell avenue
-18th Avenue
-Parkside Avenue
-Cortelyou Road
-Newkirk Plaza
+18th Avenue|18th ave
+Parkside Avenue|parkside|parkside ave
+Cortelyou Road|cortelyou|cortelyou rd
+Newkirk Plaza|newkirk
 Avenue H
 Avenue J
 Avenue M
-Neck Road
-Ocean Parkway
-Ninth Avenue
-55th Street
-62nd Street
-71st Street
-20th Avenue
-25th Avenue
-Bay 50th Street
-New Utrecht Avenue
-Union Street
-25th Street
-45th Street
+Neck Road|neck rd|neck
+Ocean Parkway|ocean|ocean pkwy
+Ninth Avenue|9th avenue|9th ave|ninth|ninth ave
+55th Street|55th|55th st
+62nd Street|62nd|62nd st
+71st Street|71st st
+20th Avenue|20th|20th ave
+25th Avenue|25th|25th ave
+Bay 50th Street|bay 50th|bay 50th st
+New Utrecht Avenue|new utrecht|new utrecht ave
+Union Street|union|union st
+25th Street|25th st
+45th Street|45th|45th st
 53rd Street
 Bay Ridge Avenue
 Bay Ridge 95th Street
-39th Avenue Dutch Kills|39th avenue
-36th Avenue
-30th Avenue
-Astoria Boulevard
+39th Avenue Dutch Kills|39th avenue|39th|39th ave
+36th Avenue|36th ave
+30th Avenue|30th|30th ave
+Astoria Boulevard|astoria blvd
 57th Street Seventh Avenue
 Court Street
 Bowery
-Hewes Street
-Kosciuszko Street
-Gates Avenue
-Chauncey Street
-Alabama Avenue
-Cleveland Street
-Norwood Avenue
-Crescent Street
+Hewes Street|hewes|hewes st
+Kosciuszko Street|kosciusko street|kosciusko|kosciuszko|kosciuszko st
+Gates Avenue|gates|gates ave
+Chauncey Street|chauncey|chauncey st
+Alabama Avenue|alabama|alabama ave
+Cleveland Street|cleveland|cleveland st
+Norwood Avenue|norwood|norwood ave
+Crescent Street|crescent|crescent st
 Cypress Hills
-75th Street Elderts Lane|elderts lane
-85th Street Forest Parkway|forest parkway
-121st Street
-Central Avenue
-Knickerbocker Avenue
-Seneca Avenue
-Forest Avenue
-Fresh Pond Road
+75th Street Elderts Lane|elderts lane|75th street
+85th Street Forest Parkway|forest parkway|forest|forest pkwy
+121st Street|121st|121st st
+Central Avenue|central|central ave
+Knickerbocker Avenue|knickerbocker|knickerbocker ave
+Seneca Avenue|seneca|seneca ave
+Forest Avenue|forest ave
+Fresh Pond Road|fresh pond|fresh pond rd
 Middle Village Metropolitan Avenue|middle village
 Canarsie Rockaway Parkway|rockaway parkway
 Sixth Avenue 14th Street
 Third Avenue 14th Street
-Beach 98th Street Playland
-Grand Central Shuttle
-Times Square Shuttle
-Franklin Avenue Shuttle
-Rockaway Park Shuttle
 St. George|st george
 Tompkinsville
 Stapleton
@@ -205,7 +205,7 @@ Clifton
 Grasmere
 Old Town
 Dongan Hills
-Jefferson Avenue
+Jefferson Avenue|jefferson ave
 Grant City
 New Dorp
 Oakwood Heights
@@ -228,22 +228,227 @@ Brooklyn Bridge City Hall
 34th Street Herald Square
 Fifth Avenue Bryant Park
 Lexington Avenue 51st Street
-Nostrand Avenue Brooklyn
-Kingston Throop
 Clinton Washington
 Inwood Dyckman
-Harlem 125th Street
-Lafayette Avenue Brooklyn
 Fulton Street Brooklyn
-Hoyt Street Brooklyn
-Borough Hall Brooklyn
-Jackson Heights 74th Street
 Lowery Street
 Bliss Street
 Rawson Street
-Hunters Point
-Queens Plaza South
-Ditmars Boulevard
-Astoria Ditmars
 Rutland Road
-Yankee Stadium 161st Street
+Times Square|42nd st|42nd|42 st|times sq 42nd st
+Grand Central|grand central station|grand central terminal
+34th Street - Penn|34th st|34th|34 st|34 street
+Union Square|union sq|14th st union sq
+Rockefeller Center|47th 50th|47 50|rockefeller|rock center
+Barclays Center|barclays|atlantic barclays|atlantic terminal|atlantic|atlantic ave
+Mets-Willets Point|citi field|shea stadium|shea
+Astoria-Ditmars Boulevard|astoria|ditmars|ditmars blvd|ditmars boulevard|astoria ditmars|astoria ditmars blvd
+Yankee Stadium|161st st|161st|yankees stadium|yankee stadium 161st street
+Coney Island|coney island stillwell|stillwell|stillwell ave
+Jamaica Center|jamaica|jamaica center parsons archer|archer avenue
+Bushwick Avenue - Aberdeen Street|bushwick|bushwick ave|aberdeen|aberdeen st
+168th Street|washington heights|168th street washington heights|168th|168th st
+Christopher Street|sheridan square|christopher street sheridan square|christopher|christopher st
+Smith-Ninth Streets|smith 9th|smith and 9th|smith ninth
+Second Avenue|2nd avenue|2nd ave|lower east side|lower east side 2nd avenue|second|second ave
+First Avenue|1st avenue|1st ave|first|1 ave
+Third Avenue|3rd avenue|3rd ave|third|third ave
+Fifth Avenue|5th avenue|5th ave|fifth|fifth ave
+Sixth Avenue|6th avenue|6th ave|sixth|sixth ave
+West 4th Street|west 4th|west 4|w 4th|w 4th st|west 4 st|west 4th washington square|west 4th st|west fourth|west fourth st
+Lexington Avenue|lexington|lex|lex 59|lex 59th|59th and lex|59th and lexington|lexington 59th|lexington and 59th|lexington ave|53rd|53rd st|51st|51st st
+Columbus Circle|59th st|59th
+Bay Ridge|95th street|95th st|bay ridge 95th
+Crown Heights|utica|crown heights utica|utica ave
+Jamaica-179th Street|179th street|179th st|179th|jamaica 179th|jamaica 179th st
+46th Street - Bliss Street|bliss|sunnyside|46th|46th st|bliss st
+33rd Street|33rd street rawson|33rd rawson|33rd|33rd st|rawson|rawson st
+West Farms Square - East Tremont Avenue|bronx zoo|west farms
+Beverly Road|beverley road|beverley rd|beverly|beverly rd
+74 Street-Broadway|74th street|74th st|jackson heights 74th street|74th street broadway|74 st
+Hunts Point Avenue|hunts point|hunts point ave
+Rockaway Boulevard|rockaway|rockaway blvd
+Botanic Garden|brooklyn botanic garden
+Prospect Park|prospect pk
+Van Cortlandt Park|van cortlandt|242nd|242nd st
+149th Street-Grand Concourse|149th grand concourse|149th|149th st
+Third Avenue - 149th Street|third avenue 149th|3rd ave 149th|the hub
+Myrtle-Wyckoff Avenues|myrtle wyckoff|wyckoff
+Essex Street|delancey essex|delancey street essex street|essex|essex st
+Flushing-Main Street|main street flushing|flushing main st|main st|flushing main|main
+South Ferry|south ferry loops
+Kings Highway|kings hwy|kings
+Wakefield-241st Street|241st|wakefield 241st|wakefield 241st st|241st st
+Kingston-Throop Avenues|kingston throop|throop
+Lafayette Avenue|lafayette avenue brooklyn|lafayette|lafayette ave
+Hoyt Street|hoyt street brooklyn|hoyt st
+Borough Hall|borough hall brooklyn|court|court st
+Nostrand Avenue|nostrand avenue brooklyn|nostrand|nostrand ave
+125th Street|harlem 125th street|125th|125th st|harlem 125th|harlem 125th st
+Hunters Point Avenue|hunters point
+Canal Street|canal|canal st
+Fulton Street|fulton|fulton st
+Wall Street|wall|wall st
+14th Street|14th|14th st
+Chambers Street|chambers|chambers st
+86th Street|86th|86th st
+Jackson Heights|82nd|82nd st|roosevelt|roosevelt ave
+96th Street|96th|96th st
+Bleecker Street|bleecker|bleecker st
+Hoyt-Schermerhorn|schermerhorn
+Jay Street|jay|jay st
+DeKalb Avenue|dekalb|dekalb ave
+Church Avenue|church|church ave
+Delancey Street|delancey|delancey st
+Grand Street|grand|grand st
+Spring Street|spring|spring st
+Prince Street|prince|prince st
+Houston Street|houston|houston st
+23rd Street|23rd|23rd st
+28th Street|28th|28th st
+50th Street|50th|50th st
+57th Street|57th|57th st
+66th Street|66th|66th st
+72nd Street|72nd|72nd st
+77th Street|77th|77th st
+79th Street|79th|79th st
+81st Street|81st|81st st
+103rd Street|103rd|103rd st
+110th Street|110th|110th st|cathedral|cathedral pkwy
+116th Street|116th|116th st
+135th Street|135th|135th st
+145th Street|145th|145th st
+181st Street|181st|181st st
+Dyckman Street|dyckman|dyckman st
+Inwood|inwood 207th|inwood 207th st
+Fordham Road|fordham|fordham rd
+Forest Hills|71st|71st ave
+Ditmas Avenue|ditmas|ditmas ave
+New Lots Avenue|new lots|new lots ave
+Canarsie|canarsie rockaway|canarsie rockaway pkwy|rockaway pkwy
+Halsey Street|halsey|halsey st
+Lorimer Street|lorimer|lorimer st|metropolitan|metropolitan ave
+Marcy Avenue|marcy|marcy ave
+Franklin Avenue|franklin|franklin ave
+Bergen Street|bergen|bergen st
+Carroll Street|carroll|carroll st
+Whitehall Street|whitehall|whitehall st
+Rector Street|rector|rector st
+Cortlandt Street|cortlandt|cortlandt st
+Broad Street|broad|broad st
+238th Street|238th|238th st
+68th Street-Hunter College|68th|68th st
+49th Street|49th|49th st
+231st Street|231st|231st st
+157th Street|157th|157th st
+207th Street|207th|207th st
+137th Street - City College|137th|137th st
+18th Street|18th|18th st
+Marble Hill-225th Street|225th|225th st
+215th Street|215th|215th st
+Franklin Street|franklin st
+69th Street|69th|69th st|irt 69th|irt 69th st
+Euclid Avenue|euclid|euclid ave
+Nevins Street|nevins|nevins st
+Ozone Park - Lefferts Boulevard|lefferts|lefferts blvd
+90th Street - Elmhurst Avenue|90th|90th st|elmhurst|elmhurst ave
+Bedford Park Boulevard - Lehman College|bedford park blvd
+155th Street|155th|155th st
+163rd Street - Amsterdam Avenue|163rd|163rd st|amsterdam|amsterdam ave
+Flatbush Avenue - Brooklyn College|flatbush|flatbush ave
+Nassau Avenue|nassau|nassau ave
+191st Street|191st|191st st
+Harlem-148th Street|harlem 148th|harlem 148th st|148th|148th st
+138th Street-Grand Concourse|138th|138th st
+Whitlock Avenue|whitlock|whitlock ave
+Montrose Avenue|montrose|montrose ave
+174th Street|174th|174th st
+Pennsylvania Avenue|pennsylvania|pennsylvania ave
+Ralph Avenue|ralph|ralph ave
+Westchester Square-East Tremont Avenue|east tremont|east tremont ave
+40th Street-Lowery Street|40th|40th st|lowery|lowery st
+190th Street|190th|190th st
+Greenpoint Avenue|greenpoint|greenpoint ave
+East 149th Street|east 149th|east 149th st
+104th Street|104th|104th st
+Mosholu Parkway|mosholu|mosholu pkwy
+Rockaway Avenue|rockaway ave
+Mount Eden Avenue|mount eden ave|eden|eden ave|mt eden|mt eden ave
+52nd Street|52nd|52nd st
+175th Street|175th|175th st
+170th Street|170th|170th st
+183rd Street|183rd|183rd st
+176th Street|176th|176th st
+Clinton-Washington Avenues|washington
+88th Street|88th|88th st
+167th Street|167th|167th st
+Burnside Avenue|burnside|burnside ave
+Morgan Avenue|morgan|morgan ave
+21st Street|21st|21st st
+111th Street|111th|111th st
+Kingsbridge Road|kingsbridge|kingsbridge rd
+Sutter Avenue|sutter|sutter ave
+80th Street|80th|80th st
+Van Siclen Avenue|van siclen|van siclen ave
+East 143rd Street - St. Mary's Street|east 143rd|east 143rd st|st marys|st marys st
+Pelham Parkway|pelham|pelham pkwy
+Nereid Avenue|nereid|nereid ave
+St. Lawrence Avenue|st lawrence|st lawrence ave|saint lawrence|saint lawrence ave
+Longwood Avenue|longwood|longwood ave
+Cypress Avenue|cypress|cypress ave
+Brook Avenue|brook|brook ave
+Junction Boulevard|junction|junction blvd
+Sutter Avenue-Rutland Road|rutland|rutland rd
+219th Street|219th|219th st
+Jackson Avenue|jackson|jackson ave
+Zerega Avenue|zerega|zerega ave
+233rd Street|233rd|233rd st
+Vernon Boulevard - Jackson Avenue|vernon|vernon blvd
+61st Street - Woodside|61st|61st st
+Liberty Avenue|liberty|liberty ave
+Grant Avenue|grant|grant ave
+Burke Avenue|burke|burke ave
+Simpson Street|simpson|simpson st
+High Street|high|high st
+Freeman Street|freeman|freeman st
+Shepherd Avenue|shepherd|shepherd ave
+Intervale Avenue|intervale|intervale ave
+Wilson Avenue|wilson|wilson ave
+Graham Avenue|graham|graham ave
+Saratoga Avenue|saratoga|saratoga ave
+Winthrop Street|winthrop|winthrop st
+Junius Street|junius|junius st
+Sterling Street|sterling|sterling st
+President Street-Medgar Evers College|president|president st
+Buhre Avenue|buhre|buhre ave
+Morrison Avenue - Soundview|morrison|morrison ave
+Castle Hill Avenue|castle hill|castle hill ave
+Middletown Road|middletown|middletown rd
+Elder Avenue|elder|elder ave
+Newkirk Avenue-Little Haiti|newkirk ave
+Myrtle-Willoughby Avenues|myrtle willoughby|willoughby
+East 180th Street|east 180th|east 180th st
+Classon Avenue|classon|classon ave
+Clark Street|clark|clark st
+Prospect Avenue|prospect|prospect ave
+Jefferson Street|jefferson|jefferson st
+East 105th Street|east 105th|east 105th st
+Livonia Avenue|livonia|livonia ave
+Allerton Avenue|allerton|allerton ave
+Eastern Parkway - Brooklyn Museum|eastern|eastern pkwy
+Bedford-Nostrand Avenues|bedford nostrand
+Worth Street|worth|worth st
+91st Street|91st|91st st
+Dean Street|dean|dean st
+180th Street - Bronx Park|180th|180th st
+221st Street|221st|221st st
+10th Avenue|10th|10th ave
+Eighth Avenue|8th avenue|8th ave
+Bedford Avenue|bedford|bedford ave
+
+[drop]
+south ferry loops
+christopher street sheridan square
+57th Street|seventh avenue
+14th Street|eighth avenue
+Bedford-Nostrand Avenues|bedford

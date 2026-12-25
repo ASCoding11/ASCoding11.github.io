@@ -120,7 +120,6 @@ Charreria
 Jineteada
 Coleo
 Sheep Shearing
-Racing Pigeons
 Big Game Fishing
 Surfcasting
 Bowfishing
@@ -142,7 +141,7 @@ Wildfowling
 Field trials
 Gundog trials
 Retriever trials
-Hawking
+falconry
 Cutting
 Team penning
 Ranch sorting
@@ -207,9 +206,7 @@ Escaramuza
 bull leaping
 recortes
 bowhunting
-saddle bronc riding
 horse riding
-rabbit hopping
 Arena polo
 Beach polo
 Chovgan
@@ -321,7 +318,6 @@ Corgi racing
 Cockroach racing
 Cat showing
 Octopus wrestling
-Goat yoga
 Ferret legging
 Sleigh racing
 Gymkhana

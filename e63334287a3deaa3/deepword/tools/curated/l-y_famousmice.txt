@@ -35,6 +35,33 @@ Punxsutawney Phil
 Sonic the Hedgehog
 Hammy
 --- 30
+Alvin and the Chipmunks
+Rocket Raccoon
+Rufus
+Fievel
+Bugs Bunny
+Peter Rabbit
+Easter Bunny
+Thumper
+Roger Rabbit
+White Rabbit
+Timon
+Itchy
+Angelina Ballerina
+The Mouse King
+Three Blind Mice
+Algernon
+Gopher
+Crash Bandicoot
+Judy Hopps
+Tails
+Energizer Bunny
+Dormouse
+Bernard
+Ratty
+Ratigan
+Knuckles
+Eevee
 
 [gem]
 Despereaux
@@ -47,7 +74,7 @@ Mrs. Brisby
 Mrs. Tittlemouse
 
 [add]
-Tuffy|nibbles mouse
+Tuffy|nibbles mouse|nibbles
 Herman the mouse
 Tanya Mousekewitz
 Papa Mousekewitz
@@ -56,15 +83,15 @@ Martin Brisby
 Teresa Brisby
 Jonathan Brisby
 Perla
-Suzy mouse
-Timothy Q Mouse|timothy mouse
-Roquefort
+Suzy mouse|suzy
+Timothy Q Mouse|timothy mouse|timothy|dumbos mouse|mouse from dumbo
+Roquefort|aristocats mouse
 Johnny Town Mouse
 Timmy Willie
 Appley Dapply
 Timmy Tiptoes
 Anna Maria rat
-Mouse from If You Give a Mouse a Cookie
+Mouse from If You Give a Mouse a Cookie|if you give a mouse a cookie
 Wilfred Toadflax
 Primrose Woodmouse
 Poppy Eyebright
@@ -72,22 +99,22 @@ Dusty Dogwood
 Morty and Ferdie|morty fieldmouse
 Millie and Melody
 Pearl Pureheart
-Hickory Dickory Dock mouse
+Hickory Dickory Dock mouse|hickory dickory dock
 Diddl
 Sullivan rat
 Auntie Shrew
-Ben the rat
+Ben the rat|ben|michael jackson rat
 Mr Ratburn
 Sid rat
 Bijou
 Oxnard
 Boss hamster
-Humphrey the hamster
-Hampton the Hampster
+Humphrey the hamster|humphrey
+Hampton the Hampster|hampton|hamster dance|hampster dance|hamsterdance
 Blaster
 Hurley
 Olga da Polga
-Brittany chipmunk
+Brittany chipmunk|brittany
 Jeanette
 Eleanor
 Ratatoskr
@@ -97,9 +124,9 @@ Sally Acorn
 Hedgehog in the Fog|yozhik
 Krtek|the little mole
 Monty Mole
-Mole from Wind in the Willows|moley
-Gopher
-Caddyshack gopher
+Mole from Wind in the Willows|moley|mr mole|mr toads mole|mole
+Gopher|gopher from winnie the pooh
+Caddyshack gopher|gopher from caddyshack|mr gopher|caddyshack
 General Beauregard Lee
 Buckeye Chuck
 Jimmy the Groundhog
@@ -108,20 +135,20 @@ Dunkirk Dave
 Milltown Mel
 French Creek Freddie
 Chattanooga Chuck
-Buck weasel
-Timon
+Buck weasel|buck|buck wild
+Timon|timon and pumbaa|lion king meerkat
 Aleksandr Orlov
 Sergei
 Stellaluna
 Batty Koda
 Bartok
-Crash and Eddie
+Crash and Eddie|eddie
 Pogo
 Sniffles
-Hubie and Bertie
+Hubie and Bertie|hubie|bertie
 singing mice from Babe
-Rat from Pearls Before Swine
-Ratbert
+Rat from Pearls Before Swine|pearls before swine rat
+Ratbert|dilbert rat
 Pizza Rat
 Mappy
 Mouser
@@ -153,8 +180,8 @@ Dandelion rabbit
 Pipkin
 Velveteen Rabbit
 Harvey
-Frank the rabbit
-Snowball rabbit
+Frank the rabbit|frank|donnie darko rabbit
+Snowball rabbit|snowball|snowball secret life of pets|secret life of pets bunny
 Bunnicula
 Ruby bunny
 Little Nutbrown Hare
@@ -205,7 +232,7 @@ Cally
 Caroline squirrel
 Mint squirrel
 Nibbles squirrel
-Peanut squirrel
+Peanut squirrel|peanut
 Pecan
 Sally squirrel
 Static
@@ -249,3 +276,80 @@ Maushold
 Zigzagoon
 Linoone
 Azurill
+Alvin and the Chipmunks|chipmunks|the chipmunks
+The Chipettes|chipettes
+Rocket Raccoon|rocket|rocket racoon|raccoon from guardians of the galaxy
+Meeko|pocahontas raccoon
+Sly Cooper
+Rascal|rascal the raccoon
+Rufus|rufus the mole rat|kim possible mole rat|rufus from kim possible|mole rat
+Pied Piper's rats|the pied piper rats|pied piper rats
+Boo|boo hamster|minsc and boo
+Weasel from Pop Goes the Weasel|pop goes the weasel
+Angry Beavers|the angry beavers
+Norbert
+Daggett|norbert and daggett
+Speckles
+Mr. Big|mr big from zootopia|zootopia mouse
+Fru Fru
+Foamy the Squirrel|foamy
+Tufty|tufty the squirrel
+Norman|norman the guinea pig|secret life of pets guinea pig
+Slowpoke Rodriguez|slowpoke
+Biker Mice from Mars|biker mice
+Cadbury Bunny
+Eevee|evee
+Mickey Mouse|mickey|mickie mouse|micky mouse|micky|steamboat willie
+Minnie Mouse|minnie|minney mouse|miney mouse|mini|mini mouse
+Jerry|tom and jerry|jerry mouse|jerry from tom and jerry|jerry the mouse
+Remy|ratatouille|rat from ratatouille|mouse from ratatouille|remi|ratatouie|ratatoullie
+Jaq|jack
+Gus|gus and jaq|jaq and gus|cinderellas mice|cinderella mice|mouse from cinderella|cinderella mouse
+Rocky|rocky the flying squirrel|rocky and bullwinkle|rocky squirrel
+Scrat|scrat the squirrel|ice age squirrel|squirrel from ice age|scratch from ice age
+Scabbers|peter pettigrew|wormtail|rons rat|ron weasleys rat|rat from harry potter|harry potter rat
+Ralph S. Mouse|the mouse and the motorcycle|motorcycle mouse|runaway ralph|ralph mouse
+Punxsutawney Phil|phil|groundhog phil|punxsutawney|puxatawney phil|punxatawny phil|groundhog day groundhog|punxatawney phil
+Sonic the Hedgehog|sonic hedgehog
+Despereaux|tale of despereaux
+Basil of Baker Street|great mouse detective
+Templeton|charlottes web rat|rat from charlottes web
+Fievel|feivel|an american tail|mouse from an american tail|american tail
+Bernard|the rescuers
+Itchy|itchy and scratchy
+Bugs Bunny|bugs|bug bunny
+Rabbit|rabbit from winnie the pooh
+Quicky|nesquik bunny|nesquik rabbit
+The Mouse King|rat king|nutcracker mouse king
+Roddy|flushed away|rat from flushed away
+Mouse from the Gruffalo|gruffalo mouse
+Town Mouse|the city mouse|town mouse and country mouse
+Three Blind Mice|three blind mouse|3 blind mice
+Nicodemus|rats of nimh|secret of nimh
+Matthias|redwall
+Algernon|flowers for algernon
+Rhino|rhino from bolt|bolt hamster
+Linny|linny the guinea pig|wonder pets
+Dormouse|door mouse|alice in wonderland dormouse|dormouse from alice in wonderland|mad hatter mouse|alice in wonderland mouse
+Darwin|g force
+Bucky O'Hare|bucky
+Mr. Jingles|jingles|green mile mouse
+Surly|surly squirrel|the nut job
+Pip|pip from enchanted|chipmunk from enchanted|enchanted chipmunk
+Oswald the Lucky Rabbit|oswald
+Hazel|watership down
+Rabbit of Caerbannog|killer rabbit|monty python rabbit
+Speedy Gonzales|speedy|gonzales|speedy gonzalez
+Stuart Little|stuart|stewart little
+Splinter|ninja turtles rat|teenage mutant ninja turtles rat
+Chuck E. Cheese|chuck e|chucky cheese|chuckie cheese|chucky cheeses
+Chip|chip and dale|chip an dale
+Alvin|alvin the chipmunk|alvin chipmunk
+Geronimo Stilton|geronimo
+Django|remys dad
+
+[drop]
+mr toads mole
+geronimo
+ralph mouse
+remys dad

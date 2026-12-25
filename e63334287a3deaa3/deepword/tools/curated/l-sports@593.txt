@@ -328,7 +328,6 @@ Chess960
 Correspondence Chess
 Model Yacht Racing
 Radio Controlled Car Racing
-Trampoline gymnastics
 Canoe marathon
 Wildwater canoeing
 Canoe freestyle
@@ -646,7 +645,6 @@ endurance riding
 ski orienteering
 mountain bike orienteering
 trail orienteering
-mogul skiing
 ski flying
 para alpine skiing
 para swimming
@@ -678,7 +676,6 @@ mens artistic gymnastics
 womens artistic gymnastics
 5k running
 10k running
-obstacle racing
 mud run
 trail riding
 cross country riding
@@ -714,7 +711,6 @@ trials riding
 urban golf
 alpine climbing
 ocean rowing
-canyoneering
 sup racing
 windsurf slalom
 speed sailing
@@ -866,3 +862,12 @@ javelin throw
 discus throw
 hurdling
 taichi
+dive
+crossfitting
+paraglide
+snow shoe
+longboard
+pole vaulting
+high jumping
+long jumping
+step aerobics

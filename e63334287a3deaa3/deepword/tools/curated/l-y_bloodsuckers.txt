@@ -28,6 +28,14 @@ Deer fly
 Dog flea
 Body louse
 Wasp
+Parasite
+Black fly
+Midge
+Gnat
+Hookworm
+Pinworm
+--- 30
+Horsefly
 
 [gem]
 Kissing bug
@@ -115,7 +123,7 @@ Tropical bed bug
 Mexican chicken bug
 Triatomine bug|triatoma
 Scabies mite
-Demodex mite|eyelash mite
+Demodex mite|eyelash mite|demodex
 Poultry red mite|chicken mite|red mite
 Mange mite
 Sarcoptic mange mite
@@ -190,7 +198,6 @@ Jewel wasp|emerald cockroach wasp
 Chalcid wasp
 Tachinid fly
 Twisted-wing parasite|strepsiptera
-Cuckoo bee
 Cuckoo wasp
 Velvet ant
 Bee fly
@@ -198,24 +205,7 @@ Spider wasp
 Thick-headed fly
 Ant-decapitating fly|phorid fly
 Zombie fly
-Slave-making ant
-Amazon ant
 Blister beetle larva|triungulin
-Common cuckoo
-Honeyguide
-Greater honeyguide
-Whydah
-Pin-tailed whydah
-Indigobird
-Village indigobird
-Cuckoo finch
-Black-headed duck
-Asian koel
-Channel-billed cuckoo
-Shining bronze cuckoo
-Great spotted cuckoo
-Pallid cuckoo
-Fan-tailed cuckoo
 Brown-headed cowbird
 Red-billed oxpecker
 Yellow-billed oxpecker
@@ -229,3 +219,92 @@ Myxozoan
 Whirling disease parasite
 Orthonectid
 Carnus fly
+Parasite|parasites|ectoparasite
+Maggot|maggots
+Clownfish|clown fish
+Remora|remora fish|sucker fish
+Lice|head lice|hair lice|human lice
+Body louse|body lice
+Itch mite|scabies
+Mosquito|skeeter|mosquitos|mozzie
+Leech|leach|leaches
+Fish louse|fish lice
+Whale louse|whale lice
+Worm|parasitic worm
+Lamprey|lamprey eel
+Mite|skin mites|mites
+Stable fly|biting fly
+Oxpecker|tick bird|ox pecker
+Vampire bat|vampire|vampire bats
+Tapeworm|tape worm
+Barnacle|barnacles
+Bedbug|bed bugs|bed bug|common bed bug
+Crab louse|crab lice|phthirus
+Tiger mosquito|asian tiger mosquito|forest day mosquito
+Yellow fever mosquito|dengue fever mosquito
+Medicinal leech|european medicinal leech
+jigger|chigoe flea|jigger flea|sand flea
+Dust mite|house dust mite
+Varroa mite|honey bee mite|honeybee mite
+Horsefly|horse fly|horse flies|horseflies
+
+[drop]
+bed bugs
+common bed bug
+crab lice
+asian tiger mosquito
+dengue fever mosquito
+european medicinal leech
+chigoe flea
+house dust mite
+honey bee mite
+human lice
+Fly|horsefly
+Fly|horse fly
+capibara
+blackstripe lampeye
+strawberry root louse
+flour mite
+clover mite
+peacock mite
+yellow mite
+kakabeak mite
+namaqua plumefoot mite
+rock louse
+glacier flea
+spectral bat
+ghost bat
+big eared woolly bat
+greater false vampire bat
+lesser false vampire bat
+heart nosed bat
+brook lamprey
+ukrainian brook lamprey
+kern brook lamprey
+vladykovs lamprey
+non parasitic lamprey
+greek lamprey
+american brook lamprey
+northern brook lamprey
+least brook lamprey
+southern brook lamprey
+lombardy lamprey
+mountain brook lamprey
+western brook lamprey
+turkish brook lamprey
+alaskan brook lamprey
+pit klamath brook lamprey
+elephant mosquito
+australian elephant mosquito
+long tailed koel
+shiny cowbird
+giant cowbird
+bronzed cowbird
+screaming cowbird
+bronze brown cowbird
+grayish baywing
+rallicola extinctus
+alaopsylla
+euchoplopsyllus
+xiphiopsylla lippa subsp lippa
+xiphiopsylla lippa subsp smithi

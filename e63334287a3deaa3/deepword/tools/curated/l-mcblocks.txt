@@ -257,8 +257,6 @@ structure void
 dragon's breath
 budding amethyst
 
-[deep]
-
 [add]
 # Batch 56: more real answers.
 light gray wool|silver wool
@@ -383,7 +381,7 @@ Frostbite Spawn Egg
 # ---- Wilderness Bound (26.3): the one block the data lacked
 Big Shelf Mushroom
 # ---- swords (the data had only stone, copper and netherite)
-Sword|swords|diamond sword
+Sword|swords|diamond sword|sord
 Iron Sword
 Golden Sword|gold sword
 Wooden Sword|wood sword
@@ -556,6 +554,17 @@ Spawner minecart|Spawner cart
 Stripped log
 Stripped wood
 Shulker boxes colored|Colored shulker box
+shovel|spade
+slime block|slime
+shulker box|shulker
+smithing table|smith table
+Stripped Oak Log|stripped oak
+Skeleton Skull|skeleton head
+soul torch|soulfire torch|soul fire torch
+snow|snow blocks
+sculk|skulk|sculk block
+scaffolding|scafolding|scafold
+stonecutter|stone saw
 
 [drop]
 # "Sulphur" was an old name for gunpowder. Since Chaos Cubed (June 2026) sulfur is a block of its own, so the
@@ -566,5 +575,3 @@ Block of Diamond
 Block of Iron
 Block of Gold
 Block of Emerald
-
-[show]

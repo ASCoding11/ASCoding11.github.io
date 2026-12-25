@@ -261,7 +261,7 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   item is owned). Signed in with Google, the wallet is mirrored into the player's own stats node
   `rooms/lb-all/players/<uid>` as `w {v, b (mangos), s, a (owned bitmasks by item number), e ('s12,h3'), lh (log
   hash), t, tw, aw (claimed weeks), gc (claimed gifts: sender uid to time), gs (unopened gifts sent)}`, kept under
-  950 characters so the node stays under the boards' 8,000. This is a transaction on `w` that adds this browser's
+  950 characters so the node stays under the boards' 16,000. This is a transaction on `w` that adds this browser's
   `pend` to the node's balance, so devices add up. The mirror waits until the node exists, and it rewrites `w` when
   a stats.js publish drops it.
 - **Local mode is not cheat-proof.** In the old browser-only mode (now only the `?cosmetics=1` test switch) the

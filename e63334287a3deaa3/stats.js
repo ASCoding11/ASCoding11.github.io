@@ -54,7 +54,7 @@
  *   g { <folder>: { s: seconds, <stat>: best } } (s is the account's total, every device together)
  *   gu { <folder>: { <stat>: best } } the same stats from unranked play (no seconds: play time is never split), for the
  *      Leaderboards' Ranked | Unranked | Total filter; kept under GU_CAP characters
- *   d { YYYYMMDD: { <folder>: seconds, _: seconds } } the last 30 days, 8 games a day, pruned until the node fits in 7,000
+ *   d { YYYYMMDD: { <folder>: seconds, _: seconds } } the last 30 days, 8 games a day, pruned until the node fits in 14,000
  *      characters; _ is that day's time in any further games (a ninth game and on, all together), so the day's total is
  *      still all there for the Leaderboards' This week board, just not split by game past the first eight
  *   q { <device id>: id of the last batch added from it } (the 12 most recent devices)
@@ -122,8 +122,8 @@
     return keyP;
   }
   var IDLE = 120000, GRACE = 30000, SAVE_MS = 15000, PUB_MS = 60000, DAY_MAX = 86400, TAB_FRESH = 3500;
-  var MAX_GAMES = 80, MAX_STATS = 240;   // 80 games: the Back Room has 21, plus 21 daily puzzles and their hub (was 40)
-  var DAYS = 30, DAY_GAMES = 8, NODE_CAP = 7000;    // per-day history: how many days and games a day are kept, and how big the node may get
+  var MAX_GAMES = 160, MAX_STATS = 240;   // 160 games: 85 pages count play time (was 80, and the last ones by name were dropped)
+  var DAYS = 30, DAY_GAMES = 8, NODE_CAP = 14000;    // per-day history: how many days and games a day are kept, and how big the node may get
   var DAY_REST = '_';                                 // a day's seconds in games past its first DAY_GAMES, all together
   var GU_CAP = 1600;                                  // the most characters the unranked stats (gu) may take in the node
   var HOLD_MS = 15 * 60000, MAX_HELD = 300, VERDICT_MS = 4000;           // unranked results of a rated game wait this long for their match's verdict
@@ -722,7 +722,7 @@
       var ge = okGe(x.ge) ? x.ge : okGe(cur.ge) ? cur.ge : '';
       if (ge) nd.ge = ge;
     }
-    // Keep the node small enough for leaderboard.js (8,000 characters): drop the oldest days first.
+    // Keep the node small enough for leaderboard.js (16,000 characters): drop the oldest days first.
     var days = Object.keys(nd.d).sort();
     while (days.length && JSON.stringify(nd).length > NODE_CAP) delete nd.d[days.shift()];
     if (!has(nd.d)) delete nd.d;

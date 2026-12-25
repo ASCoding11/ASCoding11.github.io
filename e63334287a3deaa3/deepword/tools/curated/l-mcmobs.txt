@@ -111,8 +111,6 @@ zoglin
 trader llama
 skeleton horse
 
-[deep]
-
 [add]
 # Batch 36: real mobs from Minecraft Dungeons; villager types, colour variants and babies folded into their mob.
 Armored zombie
@@ -312,6 +310,24 @@ Hoglin Jockey
 Strider Jockey
 Camel Husk Jockey
 Redstone Bug
+ghast|gast
+zombified piglin|pig zombie|zombie pig
+llama|lama|alpaca
+allay|ally
+happy ghast|dried ghast
+polar bear|bear
+tropical fish|fish
+pillager|illager|pilliger
+giant|giant zombie
+villager|blacksmith|priest|villger
+frog|toad
+enderman|enda man|slenderman
+axolotl|axolottle|axlotle|axel lotl
+creeper|creper
+ender dragon|end dragon|enderdragon boss
+elder guardian|big guardian
+mooshroom|mushroom
+creaking|creeking
 
 [drop]
 # Folded into the mob they are a kind of (see [add]): villager jobs, tropical fish patterns, babies.
@@ -373,5 +389,3 @@ Tough Skeleton
 Tough Zombie
 Tough Zombified Piglin
 Tough Zombified Piglin Hunter
-
-[show]

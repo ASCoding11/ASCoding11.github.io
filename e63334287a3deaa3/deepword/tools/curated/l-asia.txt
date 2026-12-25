@@ -67,11 +67,6 @@ brunei
 east timor
 kyrgyzstan
 
-[deep]
-# Nothing to write here: every hand-written answer left off the lists above has weight 1 and is deep already.
-# They are the rest of the bottom fifth: Tajikistan and Turkmenistan (the two least-said -stans), Bahrain (the small
-# Gulf island), and the four most people would place in Europe: Armenia, Azerbaijan, Georgia, Cyprus.
-
 [add]
 # Older and local names, and short forms, as one more spelling each.
 thailand|siam
@@ -108,7 +103,10 @@ armenia|aremnia|armina|armenea|arminia|armania|amenia|armeina|armnia
 cyprus|cypris|cypres|cyprius|ciprus|cyrpus|cypurs
 georgia|goergia|gorgia|georga|geogia|georiga|gerogia|georgea
 east timor|east timur|est timor|timor lest|east timore|east tymor|east timor leste
-
-[drop]
-
-[show]
+taiwan|tawain
+bhutan|bootan
+bahrain|bahrane
+kuwait|kuwate|koweit
+kyrgyzstan|kergistan
+tajikistan|tajikistn
+singapore|singapur

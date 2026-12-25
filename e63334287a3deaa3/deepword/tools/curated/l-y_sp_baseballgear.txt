@@ -35,6 +35,9 @@ bat bag
 water bottle
 bubble gum
 --- 30
+Catcher's gear
+Shorts
+Leggings
 
 [gem]
 donut
@@ -54,7 +57,7 @@ Compression shirt
 Compression sleeve
 Catcher's leg guards|leg guards
 Catcher's helmet|hockey style catcher's mask|hockey mask
-Skull cap
+Skull cap|beanie
 Earflap|ear flap
 Jaw guard|c flap|cflap|jaw flap
 Coach's helmet|base coach helmet
@@ -69,8 +72,8 @@ Batter's foot guard|foot guard
 Leg sleeve
 Wristband|wristbands|sweatband
 Bandana
-Hair tie|ponytail holder
-Hair bow|softball bow
+Hair tie|ponytail holder|scrunchie|hair ties|hair band
+Hair bow|softball bow|bow|bows|ribbon|hair ribbon
 Molded cleats|rubber cleats
 Toe plate|pitching toe|toe guard
 Cleat brush|cleat cleaner
@@ -80,16 +83,16 @@ Poncho
 Hand warmers|hand warmer
 Hand warmer pouch|pitcher's pouch
 Flip down sunglasses|flip ups|flip downs
-Eye black stickers|eye black strips
+Eye black stickers|eye black strips|eye patches|eye black patches
 Big League Chew
 Sports drink|gatorade
 Water jug|team water jug
 Ice
 Snacks
-Equipment bag|catcher's bag|wheeled bag
+Equipment bag|catcher's bag|wheeled bag|gear bag
 Baseball backpack|backpack
-Glove mallet
-Glove conditioner
+Glove mallet|mallet
+Glove conditioner|leather conditioner
 Glove steamer
 Glove lace|glove laces|lacing
 Lacing tool|lace tool
@@ -160,12 +163,12 @@ Batting tee|hitting tee
 Tee ball tee
 Wrist coach|play card|wristband play sheet
 GameChanger|gamechanger app
-Scorecard
+Scorecard|score card|score sheet
 Pencil
 Base pegs|base anchors
 Base plug
 Breakaway base|break away base
-Double first base|safety base
+Double first base|safety base|double base
 Portable mound|portable pitching mound
 Infield drag|drag mat
 Tamp|tamper
@@ -192,10 +195,10 @@ Kinesio tape|kt tape
 Foam roller
 Arm bands|jbands|j bands
 Heating pad
-Louisville Slugger
-Rawlings
+Louisville Slugger|louisville
+Rawlings|rawlings glove
 Wilson
-Easton
+Easton|easton bat
 Marucci
 Victus
 DeMarini
@@ -249,7 +252,7 @@ Team socks|high socks
 Knickers
 Windbreaker
 Pullover
-Long sleeve undershirt
+Long sleeve undershirt|long sleeve shirt|long sleeves
 Belt buckle
 Batting practice jersey|bp jersey
 Batting practice pitcher|l screen protector
@@ -274,3 +277,66 @@ Base
 First base
 Second base
 Third base
+Catcher's gear|catchers gear|catcher gear|catchers equipment|catcher equipment
+Batter's box|batters box
+Leggings|tights|compression pants|thermal leggings
+Baseball field|field|diamond|baseball diamond|ball field
+Shorts|softball shorts|baseball shorts
+Goggles|sports goggles|sports glasses|protective glasses
+Chin strap|helmet strap
+Helmet stickers|helmet decals
+Tanner Tee
+Hit-A-Way|hit a way|hitaway
+Umpire uniform|umpire shirt
+Bat case|bat holder
+Seat cushion|stadium seat|bleacher seat
+Pinstripes|pinstripe pants
+cup|athletic cup|protective cup|jock cup
+home plate|plate
+rosin bag|rosin|resin bag|resin
+elbow guard|elbow pad|elbow pads|elbow protector
+sliding mitt|sliding glove|sliding gloves
+first baseman's mitt|first base mitt|first base glove|first basemans glove
+face guard|fielding mask|infielders mask
+mound|pitchers mound|pitching mound
+pitcher's rubber|rubber|pitchers plate
+donut|doughnut
+bat grip tape|bat tape|grip|bat wrap
+athletic tape|tape|sports tape
+fungo bat|fungo
+wooden bat|wood bat|wooden baseball bat
+cleats|spikes|shoes|baseball shoes|sneakers|baseball cleats|softball cleats|nike cleats|trainers
+arm sleeve|sleeve|sleeves
+jersey|shirt|baseball shirt|t shirt|baseball tee|team shirt|softball jersey
+chalk|line chalk|white chalk
+glove|fielding glove|ball glove|fielders glove|leather glove|softball glove|baseball mitt|softball mitt|gloves
+bat|softball bat
+helmet|baseball helmet|softball helmet
+batting helmet with face mask|helmet with face mask|softball helmet with mask
+umpire's mask|umpire mask
+umpire's clicker|umpire clicker|indicator|pitch clicker
+necklace|titanium necklace|phiten necklace|braided necklace|rope necklace|chain
+jacket|pitching jacket|team jacket|bomber jacket
+baseball card|trading cards|baseball cards|trading card
+hat|snapback|baseball hat|ballcap
+plate brush|umpire brush|brush
+batting cage|cage|batting cages
+sliding shorts|sliders|slider shorts
+sunflower seeds|seeds
+catcher's mitt|catchers glove|catcher glove
+catcher's mask|catcher mask|catchers helmet and mask
+bat bag|softball bag|baseball bag
+pants|softball pants|baseball trousers|trousers
+belt|baseball belt
+socks|baseball socks|softball socks|long socks
+bubble gum|chewing gum|baseball gum
+water bottle|water
+batting gloves|batting glove|hitting gloves
+shin guards|shin pads
+mouthguard|mouth guard|mouthpiece|gum shield
+wrist guard|wrist band|wrist bands|sweatbands
+sunglasses|shades
+tee|t ball stand|tee stand
+ball bag|bag of balls
+fence|home run fence
+dugout|dug out

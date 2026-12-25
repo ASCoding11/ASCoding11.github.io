@@ -69,6 +69,10 @@ semimembranosus
 psoas major
 gracilis
 peroneus
+leg muscle
+arm muscle
+foot muscle
+hand muscle
 
 [lure]
 # The trivia muscles: "strongest", "longest", "smallest", "the heart is one too", and the long neck one.
@@ -92,8 +96,6 @@ ciliary muscle
 platysma
 zygomaticus
 corrugator supercilii
-
-[deep]
 
 [add]
 # plural spellings that belong to the singular answer
@@ -138,8 +140,6 @@ Serratus magnus
 Deltoideus
 Gluteus
 Levator glandulae thyroideae
-Thyroepiglottic
-Aryepiglottic
 Extensor carpi
 Flexor carpi
 Pronator
@@ -148,7 +148,6 @@ Extensor communis
 Flexor sublimis
 Flexor profundus
 Interosseous muscle|interosseous muscles
-Hamstrings muscle
 Biceps of the thigh
 Tibial muscle
 Fibular muscle
@@ -178,12 +177,9 @@ Iliopsoas
 Psoas
 Triceps brachii
 Deltoids|delts
-Upper traps
-Lower traps
-Middle traps
 Six pack
 Shin muscle
-Pyloric sphincter
+Pyloric sphincter|pyloric sphincter muscle
 Upper esophageal sphincter
 Sphincter of Oddi
 Pubococcygeus
@@ -210,14 +206,13 @@ Superior constrictor
 Middle constrictor
 Inferior constrictor
 Cricopharyngeus
-Aryepiglottic muscle
-Thyroepiglottic muscle
+Aryepiglottic muscle|aryepiglottic
+Thyroepiglottic muscle|thyroepiglottic
 Tensor tympani
 Superior tarsal muscle|mullers muscle
 Dilator pupillae
 Depressor septi
 Zygomaticus major
-Levator anguli oris muscle
 Risorius muscle
 Mentalis muscle
 Buccinator muscle
@@ -283,9 +278,9 @@ Slow twitch muscle
 Supraspinatus muscle
 Teres minor muscle
 Teres major muscle
-Upper trapezius
-Lower trapezius
-Middle trapezius
+Upper trapezius|upper traps|upper trap
+Lower trapezius|lower traps|lower trap
+Middle trapezius|middle traps|mid traps
 Pecs major
 Pecs minor
 Lat
@@ -321,9 +316,7 @@ Abdominals
 Bicep
 Tricep
 Glute max
-Lats muscle
 Sternalis
-Platysma neck muscle
 Epicranius muscle
 Levator labii
 Depressor anguli
@@ -340,11 +333,8 @@ Obliquus externus abdominis
 Obliquus internus abdominis
 Rectus abdominis muscle
 Esophageal muscle
-Pyloric sphincter muscle
 Sphincter pupillae muscle
 Salpingopharyngeal
-Levator veli palatini muscle
-Musculus uvulae muscle
 Palatoglossal
 Hyoid muscles
 Facial expression muscles
@@ -570,13 +560,13 @@ Rectus capitis lateralis muscle|rectus capitis lateralis
 # The tiny smooth muscle at the root of each hair: it pulls the hair upright and makes goosebumps.
 Arrector pili|arrector pili muscle|arrector pili muscles|goosebump muscles|goosebump muscle|goosebumps muscle|hair muscles|arrectores pilorum|erector pili|hair erector muscles
 # The muscle wall of the bladder.
-Detrusor|detrusor muscle|bladder muscle
+Detrusor|detrusor muscle|bladder muscle|bladder
 # The pad of muscle at the base of the thumb.
-Thenar muscles|thenar|thenar eminence|thumb muscle|thumb muscles|thumb pad muscles
+Thenar muscles|thenar|thenar eminence|thumb muscle|thumb muscles|thumb pad muscles|thumb
 cremaster
 puborectalis
 myometrium
-uterine muscle
+uterine muscle|uterus|womb
 precapillary sphincter
 orbicularis
 depressor
@@ -655,14 +645,12 @@ Rectus muscles of the eye
 Oblique muscles of the eye
 Serratus posterior muscles
 Shin muscle
-Bicep curl muscle
 Pelvic diaphragm
 Urogenital diaphragm
 Perineal muscles
 Anterior compartment muscles
 Posterior compartment muscles
 Lateral compartment muscles
-Flexor retinaculum muscle
 Tensor
 Sphincter urethrae
 Constrictor
@@ -677,24 +665,32 @@ Shoulder abductors
 Scapular retractors
 Trunk flexors
 Trunk extensors
-Prime mover|agonist muscle
-Antagonist muscle
-Synergist muscle
-Fixator muscle
 Multiunit smooth muscle
 Single unit smooth muscle
 Red muscle
 White muscle
 Type I muscle fiber|type 1 fibers
 Type II muscle fiber|type 2 fibers
-Muscle spindle
 Intrafusal muscle fibers
 Extrafusal muscle fibers
-Myoepithelial cells
-Pericardial muscle
 Gut muscles
 Uterus muscle
 Intestinal muscles
+hamstrings|hamstrings muscle
+lats|lats muscle
+platysma|platysma neck muscle
+Musculus uvulae|musculus uvulae muscle
+Levator veli palatini|levator veli palatini muscle
+Levator anguli oris|levator anguli oris muscle
+glutes|booty
+pelvic floor|kegel|kegels
+vastus medialis|teardrop
+heart|cardiac
+smooth muscle|smooth
+skeletal muscle|skeletal
+abs|stomach|tummy
+tibialis anterior|shin
+buccinator|cheek
 
 [drop]
 # The same muscle the hand-written list already has, under its "X muscle" name (now a spelling, see [add]).
@@ -771,4 +767,3 @@ sphincter ani internus muscle
 calf|Calf (gastrocnemius)
 jaw muscle|Jaw muscle (masseter)
 neck muscle|Neck muscle (sternocleidomastoid)
-

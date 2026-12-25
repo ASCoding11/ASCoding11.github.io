@@ -96,6 +96,26 @@ the ballad of john and yoko
 being for the benefit of mr. kite!
 lovely rita
 martha my dear
+Happiness Is a Warm Gun
+And I Love Her
+If I Fell
+Do You Want to Know a Secret
+She's Leaving Home
+Within You Without You
+For No One
+I'm Only Sleeping
+Please Mister Postman
+You Never Give Me Your Money
+I Me Mine
+Dig a Pony
+I've Just Seen a Face
+Roll Over Beethoven
+I Should Have Known Better
+Mother Nature's Son
+Mean Mr. Mustard
+Sun King
+Blue Jay Way
+Girl
 
 [lure]
 # The weird ones people love to bring up.
@@ -120,35 +140,23 @@ christmas time (is here again)
 [deep]
 love you to
 and your bird can sing
-for no one
 doctor robert
 i want to tell you
 she said she said
 fixing a hole
-she's leaving home
-within you without you
 good morning good morning
-blue jay way
 your mother should know
 the continuing story of bungalow bill
-happiness is a warm gun
 i'm so tired
 don't pass me by
 yer blues
-mother nature's son
 everybody's got something to hide except me and my monkey
 revolution 1
 honey pie
 good night
-you never give me your money
-sun king
-mean mr. mustard
 polythene pam
 she came in through the bathroom window
-dig a pony
-i me mine
 i've got a feeling
-i'm only sleeping
 
 [add]
 Sie liebt dich
@@ -318,6 +326,29 @@ A Beginning
 The Palace of the King of the Birds
 Paul's Piano Piece
 Whole Lotta Shakin' Goin' On
+Please Mister Postman|please mr postman|mr postman|please mister post man
+A Day in the Life|day in the life|a day in a life
+A Hard Day's Night|its been a hard days night
+A Taste of Honey|taste of honey
+Eight Days a Week|8 days a week|eight days week
+With a Little Help from My Friends|help from my friends|with a little help
+I Want to Hold Your Hand|hold your hand|i want to hold your hands
+All You Need Is Love|love is all you need|all we need is love
+Eleanor Rigby|eleanor|elena rigby
+Sgt. Pepper's Lonely Hearts Club Band|sargent peppers|sargeant pepper|sargent pepper
+While My Guitar Gently Weeps|guitar gently weeps|as my guitar gently weeps
+I Am the Walrus|walrus|im the walrus|the walrus
+I Saw Her Standing There|saw her standing there
+You've Got to Hide Your Love Away|hide your love away
+She Came In Through the Bathroom Window|through the bathroom window|bathroom window
+The Continuing Story of Bungalow Bill|bungalow bill
+Revolution 9|number nine|number 9|revolution number 9
+Yellow Submarine|submarine|we all live in a yellow submarine
+The Ballad of John and Yoko|john and yoko
+Maxwell's Silver Hammer|silver hammer|maxwells hammer
+Lucy in the Sky with Diamonds|lucy and the sky with diamonds
+Ob-La-Di, Ob-La-Da|obladi oblada life goes on|ooh bla di
+Everybody's Got Something to Hide Except Me and My Monkey|me and my monkey
 
 [drop]
 # Data copies of hand-written songs: their names are spellings above.

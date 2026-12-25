@@ -6,7 +6,7 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline, Fastbreak, Glidepuck, Rimshot, Sandspike, Putt Putt, Golf Tour, Pitchside, Asteroid Run, Sloped, Rampline, Flip Rider, Geometry Run.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline, Fastbreak, Glidepuck, Rimshot, Sandspike, Putt Putt, Golf Tour, Pitchside, Asteroid Run, Sloped, Rampline, Flip Rider, Geometry Run, Slither Snake, Halfsky, Dark Splash, Backrooms Escape, Stringwatch.
 Games with their own older controller code: Boostball.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
@@ -46,7 +46,7 @@ the other without lifting, and `fn` gets -1, 0 or 1. It returns a function that 
 
 ```
 node _tests/controls.mjs                    every game in _tests/controls/
-node _tests/controls.mjs shell-crackers     only this one     --only=keys|pad|touch   --size=computer|phone|sideways
+node _tests/controls.mjs shell-crackers     only this one     --only=keys|pad|touch|own   --size=computer|phone|sideways
 node _tests/controls.mjs shell-crackers --prove       breaks the controls on purpose: the test has to notice
 ```
 

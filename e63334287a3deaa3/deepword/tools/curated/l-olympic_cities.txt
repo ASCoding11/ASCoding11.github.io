@@ -117,10 +117,14 @@ Vancouver|Vancouver-Whistler
 Atlanta|ATL
 Pyeongchang|Pyongchang
 Pyeongchang|pyeong chang
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# Nothing: every answer here was written by hand. (Brisbane is dropped in l-olympic_cities@429.txt.)
+Seoul|soul
+Grenoble|grenobel|grenobl
+Chamonix|chamoni|shamonix|chamonics
+Antwerp|antwarp|antwurp
+St. Moritz|st morits|saint morits|st moritz switzerland
+Lake Placid|lake placcid|lake plasid|placid
+Garmisch-Partenkirchen|garmisch partenkirschen|garmisch partenkirken
+Sarajevo|sarayevo|sarajavo
 
 [show]
 # A better name to show for an answer: answer|Shown Name

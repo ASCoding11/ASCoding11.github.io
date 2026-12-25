@@ -123,7 +123,7 @@ Cable Wakeboarding
 Kite Foiling
 Ski Flying
 Freestyle Skating
-Pairs Skating
+pair skating
 Singles Skating
 Tricklining
 Rabbit Show Jumping
@@ -138,7 +138,6 @@ Formation Skydiving
 Parachuting
 Canopy Piloting
 Ninja Warrior
-Trampoline gymnastics
 Vert skateboarding
 110 metres hurdles
 400 metres hurdles
@@ -196,7 +195,6 @@ mens artistic gymnastics
 womens artistic gymnastics
 bull leaping
 freestyle kayaking
-rabbit hopping
 freerunning
 Bowl skating
 1 metre springboard
@@ -252,7 +250,6 @@ triple jumping
 aerial skiing
 Pancake racing
 Tire flipping
-Tyre flipping
 Death diving
 Cannonball diving
 Puddle jumping
@@ -261,6 +258,9 @@ ice figure skating
 cheer leading
 bungee
 hurdling
+dive
+freestyle bmx
+mogul skiing
 
 [drop]
 unicycling

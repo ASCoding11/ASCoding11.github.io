@@ -58,18 +58,12 @@ helena
 lincoln
 charleston
 
-[lure]
-
 [gem]
 # Small capitals of small states that a few players still have from fifth grade: the smallest capital of all,
 # the one said "peer", and the one that is neither Louisville nor Lexington.
 montpelier
 pierre
 frankfort
-
-[deep]
-# Nothing to write here: Jefferson City, Concord, Augusta and Dover (weight 2) are deep already when no line
-# above names them. With the three gems they are the bottom seven of the fifty.
 
 [add]
 # Short forms people type. (A capital with its state after it, "Austin Texas", is left to the game, which reads
@@ -92,7 +86,6 @@ jefferson city|jeferson city|jefferson cty|jefferson citty|jeffersen city|jefers
 concord|concorde|conkord|concrod|conchord|concored|concod|conccord|concourd
 augusta|agusta|augusa|auguste|augustia|augasta|agousta|augutsa|auguta
 dover|dovar|dovor|dovre
-
-[drop]
-
-[show]
+montpelier|montpeleir
+phoenix|pheniox
+pierre|pier

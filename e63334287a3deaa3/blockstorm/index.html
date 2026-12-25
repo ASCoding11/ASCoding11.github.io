@@ -1703,7 +1703,7 @@ function applyHostState(v) {
   if (!NET.rs || NET.rs.id !== G.matchId || !Array.isArray(v.ch)) return;
   const bm = v.bm && typeof v.bm === 'object' ? v.bm : {};
   const ids = new Set();
-  for (const row of v.ch) {
+  for (const row of v.ch.slice(0, MAX_PLAYERS * 2)) {
     if (!Array.isArray(row) || typeof row[0] !== 'string') continue;
     const id = row[0]; ids.add(id);
     const [, alive, hp, sh, kills, deaths, prot, best, team, tier, boost, life, sx, sz, syaw] = row;
@@ -1986,7 +1986,7 @@ function botLevel() { return netActive() && NET.rs ? clamp(NET.rs.bl | 0, 0, 3) 
 function botDiff() { return DIFF[Math.max(1, botLevel()) - 1]; }
 // "No bots" applies to online lobbies; a solo match always gets bots (medium)
 function wantedBots(humans) {
-  if (netActive()) { const rs = NET.rs || {}; return (rs.bl | 0) === 0 || partyRoom() ? 0 : Math.max(0, (rs.nb || profile.settings.bots) - humans); }
+  if (netActive()) { const rs = NET.rs || {}; return (rs.bl | 0) === 0 || partyRoom() ? 0 : Math.max(0, clamp((rs.nb || profile.settings.bots) | 0, 0, MAX_PLAYERS) - humans); }
   return Math.max(0, profile.settings.bots - humans);
 }
 

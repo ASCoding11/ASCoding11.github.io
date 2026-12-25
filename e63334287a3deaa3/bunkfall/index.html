@@ -2044,7 +2044,7 @@ function endRound(w, sc, why) {
     : won ? 'Last bed standing. Sweet dreams.' : w === -2 || (w >= 0 && me) ? 'Your team was knocked out. Next time, cover that bed.' : w >= 0 ? '' : 'No team was left standing.';
   if (sun && w < 0) $('oTitle').textContent = 'Draw at sunrise';
   const rows = (sc || scoreList()).slice().sort((a, b) => (b[1] === w) - (a[1] === w) || b[2] + b[3] * 2 + b[4] * 3 - (a[2] + a[3] * 2 + a[4] * 3));
-  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2]} KO · ${r[3]} final · ${r[4]} bed${r[4] === 1 ? '' : 's'}</em></div>`).join('');
+  $('oList').innerHTML = rows.map(r => `<div>${teamIcon(r[1])}${esc(r[0])}<em>${r[2] | 0} KO · ${r[3] | 0} final · ${r[4] | 0} bed${(r[4] | 0) === 1 ? '' : 's'}</em></div>`).join('');
   $('bAgain').textContent = G.solo ? 'Play again' : G.host ? 'Back to lobby' : 'Back to lobby';
   $('hud').hidden = true;
   // the results, after a moment; a victory dance goes first, and any press skips the rest of it
@@ -2189,6 +2189,8 @@ function onNodeGone(uid) {
   if (e) { feed(`${nameTag(e)} left`); e.dispose(); ents.delete(uid); }
   if (G.mode === 'lobby') renderLobby();
 }
+// The result list from the host's page: at most 16 rows of a name, a team and three numbers.
+const cleanScores = sc => Array.isArray(sc) ? sc.slice(0, 16).filter(Array.isArray).map(r => [cleanName(r[0]) || 'Sleeper', clamp(r[1] | 0, 0, 3), r[2] | 0, r[3] | 0, r[4] | 0]) : null;
 let lastRound = null;
 function onRound(v) {
   lastRound = v;
@@ -2200,10 +2202,12 @@ function onRound(v) {
   } else if (v.ph === 'play') {
     if (!G.R || G.R.id !== v.id) {
       if (!v.as || !Array.isArray(v.act)) return;
-      startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as: v.as, bots: Array.isArray(v.bots) ? v.bots : [], act: v.act.map(Number) });
+      const team = t => clamp(t | 0, 0, 3), as = Object.fromEntries(Object.entries(v.as).slice(0, 40).map(([u, t]) => [u, team(t)]));
+      const bots = (Array.isArray(v.bots) ? v.bots : []).filter(b => b && typeof b.id === 'string').slice(0, 8).map(b => ({ ...b, t: team(b.t) }));
+      startRound({ id: String(v.id), ph: 'play', st: +v.st || Net.now(), size: v.size | 0 || 1, diff: clamp(v.diff | 0, 0, 2), as, bots, act: v.act.map(Number).filter(t => t >= 0 && t < 4) });
     }
   } else if (v.ph === 'over') {
-    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(v.w | 0 === v.w ? v.w : -1, Array.isArray(v.sc) ? v.sc : null, v.why);
+    if (G.R && G.R.id === v.id && G.mode === 'play') endRound(Number.isInteger(v.w) && v.w >= -2 && v.w < 4 ? v.w : -1, cleanScores(v.sc), v.why);
   }
 }
 const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
