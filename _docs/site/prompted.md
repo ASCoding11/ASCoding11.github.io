@@ -37,3 +37,8 @@ cover it. Every box you type in is 16px on touch screens, so an iPhone does not 
 **Motion (December 2026):** windows and the messages at the bottom come in with a fade and small rise (0.22 s,
 `@starting-style`, styles only) and close at once, so nothing covers the list while it redraws. Off with reduced motion;
 a browser without `@starting-style` just shows them.
+
+**Reading a pasted page.** `parsePrompts()` finds each prompt with its limit (numbers or words, words or characters), a
+limit set for a group ("each", "choose one") and one-line questions. A line that has no limit of its own and doesn't ask
+anything is probably the page's menu or footer: it comes back with `on: false`, so the dialog lists it last, unchecked and
+without the group's limit. `on` and `likely` are only for the dialog and are never saved.

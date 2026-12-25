@@ -29,6 +29,7 @@
   for (var r = 0; r < 2; r++) for (var k = 0; k < 9; k++) L.QUEUE.push({ x: -26 + k * 5.6, z: r ? 8 : -8 });
   L.DISP = [[39, -5.5], [49, -5.5], [37, 19], [44, 19], [51, 19], [58, 19], [59, -5.5], [39, 3.5], [49, 3.5], [59, 3.5], [180, 4], [190, 4], [200, 4], [210, 4]].map(function (p) { return { x: p[0], z: p[1] }; });
   L.GAL = [[-62, 26], [-55, 26], [-48, 26], [-62, 32.5], [-55, 32.5], [-48, 32.5], [224, -24], [226, -24], [228, -24], [224, -24], [226, -24], [228, -24]].map(function (p, i) { return { x: p[0], z: p[1], y: i >= 6 ? 6 + (i - 6) * 5 : 0 }; });
+  L.GALLERY = { x: -54, z: 29, w: 24, d: 14 };   // the gallery's room: its middle and its size
   // the tower's cars sit on its floors, round the glass cylinder
   for (var t = 6; t < 12; t++) { var a = (t - 6) / 6 * Math.PI * 2; L.GAL[t] = { x: 225 + Math.cos(a) * 3.6, z: -15 + Math.sin(a) * 3.6, y: 3 + (t - 6) * 5.5, yaw: -a }; }
 
@@ -273,7 +274,7 @@
       var tm = new THREE.InstancedMesh(trunkG, std(0xa0623a, 0.9), spots.length);
       var round = spots.filter(function (s) { return !s[3]; }), pine = spots.filter(function (s) { return s[3]; });
       var pink = round.filter(function (s, i) { return i % 5 === 2; }); round = round.filter(function (s, i) { return i % 5 !== 2; });
-      // the ones you can walk up to (near the lots) wear the full clumped top of M.tree; the rest keep the plain one, which is a tenth of the triangles
+      // the ones you can walk up to (near the lots) wear the full clumped top of M.tree; the rest keep the plain one (80 triangles for 653; a pine 48 for 112)
       function closeBy(s) { return !lo && LOTS.some(function (l) { return s[0] > l[0] - NEAR && s[0] < l[2] + NEAR && s[1] > l[1] - NEAR && s[1] < l[3] + NEAR; }); }
       var NEAR = 24, tops = [];
       [[round, crownG, 0], [pine, pineG, 1], [pink, pinkG, 3]].forEach(function (k) {
@@ -374,6 +375,23 @@
       }
       return out;
     }
+    // a beam from the ceiling and a pool of light for each spot. One shape, spot after spot, so lighting the first n is a matter of drawing that much of it
+    function lamps(spots) {
+      var pos = [], col = [], N = 24, C = [1, 0.93, 0.68];
+      function v(x, y, z, a) { pos.push(x, y, z); col.push(C[0], C[1], C[2], a); }
+      spots.forEach(function (p) {
+        for (var i = 0; i < N; i++) {
+          var a = i / N * Math.PI * 2, b = (i + 1) / N * Math.PI * 2, ax = Math.cos(a), az = Math.sin(a), bx = Math.cos(b), bz = Math.sin(b), t = 0.35, r = 2.3;
+          v(p[0] + ax * t, 5.85, p[1] + az * t, 0.42); v(p[0] + bx * r, 0.34, p[1] + bz * r, 0); v(p[0] + ax * r, 0.34, p[1] + az * r, 0);
+          v(p[0] + ax * t, 5.85, p[1] + az * t, 0.42); v(p[0] + bx * t, 5.85, p[1] + bz * t, 0.42); v(p[0] + bx * r, 0.34, p[1] + bz * r, 0);
+          v(p[0], 0.33, p[1], 0.75); v(p[0] + bx * r, 0.33, p[1] + bz * r, 0.1); v(p[0] + ax * r, 0.33, p[1] + az * r, 0.1);
+        }
+      });
+      var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+      var m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+      m.userData.keep = true; m.userData.each = N * 9; m.renderOrder = 2; return m;
+    }
+    W.galLight = function (n) { var m = W.galLamps; if (m && m.userData.n !== n) { m.userData.n = n; m.visible = n > 0; m.geometry.setDrawRange(0, n * m.userData.each); } };
     // a boat's hull: hw half its width, from -back to a point at +front, h tall, narrower at the waterline
     function hull(hw, back, front, h) {
       var out = [[-0.9, -back], [0.9, -back], [1, front * 0.35], [0.72, front * 0.7], [0, front], [-0.72, front * 0.7], [-1, front * 0.35]], n = out.length, pos = [];
@@ -497,8 +515,32 @@
       gallery: function (g) {
         var cl = walls(g, A.gallery[0], A.gallery[1], 24, 14, 6, std(0x3a3fb8, 0.4), null, { side: 'e', w: 4 }, 's');
         slab(g, 23.6, 13.6, 0.12, std(0x1f2460, 0.15)); roofPlane(g, 24.6, 14.6, 6.1, std(0x2a2f8a, 0.5));
-        L.GAL.slice(0, 6).forEach(function (p) { var d = mesh(cyl(2.4, 2.6, 0.3, 24), std(0xf6f4ee, 0.3, 0.2), p.x - A.gallery[0], 0.15, p.z - A.gallery[1]); g.add(d); });
-        var s = sign('COLLECTOR GALLERY', '#3a3fb8', '#ffd21f', 9, 1.1); s.position.set(0, 5.0, 7.1); g.add(s);
+        function trim(geo, m, x, y, z) { var o = mesh(geo, m, x, y, z, false); o.userData.fine = true; g.add(o); return o; }
+        // a white stand with a gold edge for each car, on a dark foot
+        var spots = L.GAL.slice(0, 6).map(function (p) { return [p.x - A.gallery[0], p.z - A.gallery[1]]; }), stand = std(0xf6f4ee, 0.3, 0.2), foot = std(0x14173f, 0.6);
+        spots.forEach(function (p) {
+          g.add(mesh(cyl(2.4, 2.4, 0.3, 28), stand, p[0], 0.15, p[1])); trim(cyl(2.52, 2.58, 0.2, 28), goldM, p[0], 0.13, p[1]); trim(cyl(2.8, 2.8, 0.03, 28), foot, p[0], 0.135, p[1]);
+        });
+        // the red carpet: in at the door and down the middle, between gold edges
+        var carpet = std(0xe0263c, 0.9);
+        trim(box(23.2, 0.04, 1.2), carpet, 0.2, 0.14, 0.25); [-0.4, 0.9].forEach(function (z) { trim(box(23.2, 0.05, 0.1), goldM, 0.2, 0.14, z); });
+        trim(box(3, 0.1, 2.4), carpet, 13.6, 0.05, 0); [-1.25, 1.25].forEach(function (z) { trim(box(3, 0.11, 0.1), goldM, 13.6, 0.05, z); });
+        // gold posts with a red rope each side of it, outside
+        [-1.9, 1.9].forEach(function (z) {
+          [12.6, 14.8].forEach(function (x) { trim(cyl(0.24, 0.28, 0.08, 12), goldM, x, 0.04, z); trim(cyl(0.06, 0.06, 1, 8), goldM, x, 0.54, z); trim(cyl(0.12, 0.12, 0.12, 10), goldM, x, 1.06, z); });
+          [[13.05, -0.34], [13.7, 0], [14.35, 0.34]].forEach(function (q) { var r = trim(box(0.76, 0.09, 0.09), carpet, q[0], q[1] ? 0.82 : 0.71, z); r.rotation.z = q[1]; });
+        });
+        // the front: white posts, a gold band along the roof and one under the glass
+        [-11.9, -4, 4, 11.9].forEach(function (x) { g.add(mesh(box(0.4, 6, 0.4), white, x, 3, 6.95)); });
+        g.add(mesh(box(24.8, 0.35, 0.35), goldM, 0, 6.4, 7.3)); g.add(mesh(box(23.6, 0.3, 0.34), goldM, 0, 0.15, 7)); g.add(mesh(box(0.35, 0.35, 14.8), goldM, 12.3, 6.4, 0));
+        // three paintings on the back wall, of cars of course
+        [[-8, 0xff3d4e], [-1, 0x22c8f0], [6, 0xffc21f]].forEach(function (p) {
+          trim(box(4.8, 2.7, 0.12), goldM, p[0], 3.5, -6.62); trim(box(4.4, 2.3, 0.14), cream, p[0], 3.5, -6.6);
+          trim(box(3.2, 0.6, 0.14), std(p[1], 0.6), p[0], 3.25, -6.55); trim(box(1.7, 0.5, 0.14), std(p[1], 0.6), p[0] - 0.15, 3.78, -6.55); trim(box(1.35, 0.3, 0.15), navy, p[0] - 0.15, 3.76, -6.54);
+          [-1, 1].forEach(function (k) { trim(cyl(0.36, 0.36, 0.16, 16), dark, p[0] + k, 2.95, -6.53).rotation.x = Math.PI / 2; });
+        });
+        var s = sign('COLLECTOR GALLERY', '#3a3fb8', '#ffd21f', 10.5, 1.3); s.position.set(0, 7.35, 7.2); g.add(s);   // (over the roof's edge: any lower and it fills the screen when the camera is outside looking in)
+        W.galLamps = lamps(spots); g.add(W.galLamps); W.galLight(0);
         return cl;
       },
       fountain: function (g) {
@@ -907,7 +949,7 @@
       g.traverse(function (o) { if (o.isMesh && !o.material.transparent && !o.userData.fine) o.castShadow = true; });
       var foot = footOf(cl, a); if (foot.length) g.add(M.skirt(foot));
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
-      var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
+      var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht, W.galLamps].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
       own.forEach(function (o) { g.remove(o); }); M.bake(g, true); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
       W.structs[id] = { g: g, cl: cl };
       return W.structs[id];

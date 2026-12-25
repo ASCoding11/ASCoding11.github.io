@@ -250,6 +250,7 @@
     'A charge needs a clear line: no wall between you and the target.': 'Una carga necesita la línea libre: ningún muro entre tú y el objetivo.',
     'Out of fire for a few seconds, your health starts to come back.': 'Unos segundos lejos del fuego y tu salud empieza a volver.',
     'From behind, the rifle butt kills without a sound.': 'Por la espalda, la culata mata sin hacer ruido.',
+    'A guard turns his head to you before he is sure. Get out of his sight and he looks away.': 'Un guardia gira la cabeza hacia ti antes de estar seguro. Sal de su vista y mirará a otro lado.',
     // ---- the story: the Story screen, and the film that opens each mission (story.js, cine.js)
     'Story': 'Historia',
     'Reset the story': 'Reiniciar la historia', 'Press again to erase all progress': 'Pulsa otra vez para borrar todo el progreso',

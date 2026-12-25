@@ -641,7 +641,7 @@
 
   /* ------------------------------------------------------------------ the lobby */
   const mine = ['mp-lobby', 'mp-over'];
-  function show(id) { mine.forEach((s) => $(s).classList.toggle('on', s === id)); }
+  function show(id) { mine.forEach((s) => { const e = $(s); if (e) e.classList.toggle('on', s === id); }); }      // (not built yet when the page can't start, no 3D graphics say: main.js still has to say so, not stop here)
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
   let came = false, aloneNote = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
