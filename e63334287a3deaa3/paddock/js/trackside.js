@@ -98,7 +98,7 @@
         ['flags','L',100,1920,6.2], ['flags','L',780,1110,1.5], ['flags','L',1790,2050,1.5], ['boards','L',0,2050,0], ['poles','L',140,1900,6.2], ['marshal','L',320,null,6.5], ['marshal','L',950,null,1.5], ['marshal','L',1500,null,6.5], ['screen','L',760,null,9], ['tractor','L',1240,null,3], ['homes','L',110,440,6.5,{rows:2}], ['cars','L',450,790,6.5,{rows:3,rise:2.6}], ['homes','L',800,1270,6.5,{rows:2}], ['cars','L',1290,1580,6.5,{rows:2,rise:2.6}],
         ['homes','L',1590,1900,6.5,{rows:2}], ['tower','L',90,null,4], ['tower','L',1010,null,30], ['masts','R',0,2050,14,{every:120}], ['flags','R',500,1560,1.2], ['boards','R',500,1560,0], ['flags','L',1910,2040,.6]
       ],
-      trees: { main: ['cottonwood'], edge: 'hawthorn', light: 'cottonwood' }, water: [-325, -236], bush: ['#7c7a4a', '#948956'], lowTrees: 0.04, bush: ['#8a8452', '#7a7a48', '#968a58'], flat: 1
+      trees: { main: ['cottonwood'], edge: 'hawthorn', light: 'cottonwood' }, water: [-325, -236], lowTrees: 0.04, bush: ['#8a8452', '#7a7a48', '#968a58'], flat: 1
     },
     selvo: {
       lines: [
@@ -247,6 +247,7 @@
       const [a, b, , , col, , U] = args;
       if (!ads.has(U)) { sec.pic.quad(...args); continue; }
       const [ia, sd] = find(a), [ib] = find(b), i0 = sd > 0 ? ia : ib, len = (((sd > 0 ? ib : ia) - i0) % n + n) % n, wd = sd > 0 ? t.wl : t.wr;
+      if (!len) { sec.pic.quad(...args); continue; } // not along the wall: the end of the pit building
       // a point on the wall at sample m: between the two places where the wall has its own corners
       const P = (m, out, y) => { const q = m % n; let j = 0; while (V[j + 1] <= q) j++; const at = (v) => w.at(v, (wd[v % n] + out) * sd, y), u = (q - V[j]) / (V[j + 1] - V[j]), A = at(V[j]), B = at(V[j + 1]); return [lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)]; };
       const straight = (s, e) => { const A = P(s, 0, 0), B = P(e, 0, 0), dx = B[0] - A[0], dz = B[2] - A[2], l = Math.hypot(dx, dz) || 1; for (let m = s + 1; m < e; m++) if (V.includes(m % n)) { const q = P(m, 0, 0), f = ((m - s) / (e - s)); if (Math.abs((q[0] - A[0]) * dz - (q[2] - A[2]) * dx) / l > 0.02 || Math.abs(q[1] - lerp(A[1], B[1], f)) > 0.02) return false; } return true; };

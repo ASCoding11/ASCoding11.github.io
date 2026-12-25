@@ -88,8 +88,6 @@
     const r = MK.rand(seed), base = rgb(top).map((v) => Math.pow(v, 1 / 2.2) * 255);
     return [0.47, 0.6, 0.75, 0.9, 1.05, 1.2].map((l) => [0, 1, 2].map(() => { const g = canvas(48, 48); for (let i = 0; i < 26; i++) { const a = r() * TAU, q = Math.sqrt(r()) * 19, w = r() * 0.18 - 0.09; g.fillStyle = 'rgb(' + base.map((b, k) => clamp(b * (l + w) + (k === 0 ? 14 : k === 1 ? 12 : -4) * (l - 0.8) * 2, 0, 255) | 0).join(',') + ')'; g.beginPath(); g.ellipse(24 + Math.cos(a) * q, 24 + Math.sin(a) * q, 3 + r() * 2.6, 1.7 + r() * 1.4, r() * PI, 0, TAU); g.fill(); } return g.canvas; }));
   }
-  /* a tree in the cell [x, y, w, h] of the sheet: trunk and branches, then uneven masses of leaves from the back to the
-   * front, each lit by where it sits, with gaps left between them so the sky shows through */
   // five shopfronts in a row, 3.2 m each, repeating: warm white, teal, amber, shut, cream. No lettering
   function shopTex() {
     const g = canvas(1280, 256), r = MK.rand(63), ROOM = [['#fff2d8', '#c9a572'], ['#c4f2ea', '#2f7d78'], ['#ffd58a', '#a85f22'], ['#2a2e37', '#14161c'], ['#f6e8c4', '#9d8558']];
@@ -108,6 +106,8 @@
     });
     return tex(g);
   }
+  /* a tree in the cell [x, y, w, h] of the sheet: trunk and branches, then uneven masses of leaves from the back to the
+   * front, each lit by where it sits, with gaps left between them so the sky shows through */
   function drawTree(g, cell, kind, top, seed) {
     const [x0, y0, W, H] = cell, r = MK.rand(seed * 77), X = (u) => x0 + u * W, Y = (v) => y0 + H - v * H, base = rgb(top).map((v) => Math.pow(v, 1 / 2.2) * 255), leaf = (x, y, q, l, a) => { const w = r() * 0.16 - 0.08; g.fillStyle = 'rgb(' + base.map((b, i) => clamp(b * (l + w) + (i === 0 ? 14 : i === 1 ? 12 : -4) * (l - 0.8) * 2, 0, 255) | 0).join(',') + ')'; g.beginPath(); g.ellipse(x, y, q, q * 0.55, a, 0, TAU); g.fill(); };
     g.save(); g.beginPath(); g.rect(x0 + 4, y0 + 4, W - 8, H - 4); g.clip(); g.lineCap = 'round';

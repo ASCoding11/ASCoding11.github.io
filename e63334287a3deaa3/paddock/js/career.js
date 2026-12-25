@@ -82,7 +82,7 @@
     { id: 'i4', lic: 3, kind: 'run', n: 'Trust the wing', car: 'gt', track: 'aldermoor', s0: 1900, s1: 3120, v0: 45, say: 'The faster you go, the harder the air presses you down. Lift where a road car would brake.' },
     { id: 'i5', lic: 3, kind: 'run', n: 'The top step', car: 'gp', track: 'tern', s0: -80, s1: 3343, v0: 60, say: 'A full lap in the Grand Prix car. It is only frightening when you slow down.' }
   ];
-  const TT = { c1: [15.8, 13.9, 12.9], c2: [21.2, 18.6, 17.3], c3: [16.3, 14.2, 13.3], c4: [26.8, 23.5, 21.9], c5: [80.5, 70.4, 65.7], n1: [15.5, 13.6, 12.7], n2: [16.6, 14.6, 13.6], n3: [35.6, 31.2, 29.1], n4: [33.4, 29.2, 27.3], n5: [22.8, 20, 18.6], i1: [33.3, 29.2, 27.2], i2: [32, 28, 26.1], i3: [75.9, 66.4, 61.9], i4: [32, 28, 26.1], i5: [71.1, 62.2, 58.1] };
+  const TT = { c1: [15.8, 13.9, 12.9], c2: [21.2, 18.6, 17.3], c3: [16.3, 14.2, 13.3], c4: [26.8, 23.5, 21.9], c5: [80.5, 70.4, 65.7], n1: [15.5, 13.6, 12.7], n2: [16.6, 14.6, 13.6], n3: [35.9, 31.4, 29.3], n4: [33.4, 29.2, 27.3], n5: [22.8, 20, 18.6], i1: [33.4, 29.2, 27.3], i2: [32.3, 28.3, 26.4], i3: [76.5, 66.9, 62.4], i4: [32, 28, 26.1], i5: [71.1, 62.2, 58.1] };
   for (const t of TESTS) t.t = TT[t.id] || [99, 90, 80]; const XBY = {}; for (const t of TESTS) XBY[t.id] = t;
   // watches one attempt. step() after every step of the race: null while it runs, then { ok, t, why }
   class Test {
