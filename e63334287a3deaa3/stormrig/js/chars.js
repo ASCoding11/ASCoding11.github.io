@@ -1040,9 +1040,10 @@
     var on = !(!SR.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')), kd = this._ikd;
     this._ikw = this._snap || this._ikw == null ? (on ? 1 : 0) : M.approach(this._ikw, on ? 1 : 0, 9, dt); var iw = M.smooth(this._ikw);
     if (!on) {
-      this._fd = null; this._lk = null; if (iw < 0.01 || !kd) return;
-      for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]).addScaledVector(kd[s], iw); b['foot_' + s].getWorldQuaternion(_fq[s]); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); }
-      b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
+      this._fd = null; this._lk = null; if (iw < 0.01 || !kd) { if (!this.tread || !b.foot_l) return; iw = 0; }
+      for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); if (iw) { _ft[s].addScaledVector(kd[s], iw); _fq[s].premultiply(_fdq.identity().slerp(kd['q' + s], iw)); } }
+      if (!iw) { if (this._above()) this._legsTo(); return; }
+      if (this.tread) this._above(); b.pelvis.getWorldPosition(_v).addScaledVector(kd.p, iw); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true);
       this._legsTo(); return;
     }
     var mW = this._mW, snap = this._snap;
@@ -1125,7 +1126,17 @@
     if (!kd) kd = this._ikd = { l: new T.Vector3(), r: new T.Vector3(), p: new T.Vector3(), ql: new T.Quaternion(), qr: new T.Quaternion() };
     kd.l.subVectors(_ft.l, _f0.l); kd.r.subVectors(_ft.r, _f0.r); kd.p.set(hx, drop, hz); kd.ql.copy(_f0q.l).invert().premultiply(_fq.l); kd.qr.copy(_f0q.r).invert().premultiply(_fq.r);
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += drop; b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (this._above()) changed = true;
     if (changed) this._legsTo();
+  };
+  // no toe and no heel under the floor, whatever is being mixed (a.tread: also while the pose has the legs to itself, as in a hard landing); true if a foot had to come up
+  AP._above = function () {
+    for (var b = this.bones, fd = this._fd, i = 0, up = false; i < 2; i++) {
+      var s = FS[i], ft = b['foot_' + s], bl = b['ball_' + s]; if (!bl) return false;
+      ft.getWorldQuaternion(_fdq).invert().premultiply(_fq[s]); var y = bl.getWorldPosition(_v).sub(ft.getWorldPosition(_v2)).applyQuaternion(_fdq).y, n = this.root.position.y - (this.rise || 0) + (fd ? fd[s] : 0) - _ft[s].y - Math.min(y - 0.006, -0.055 * this.hs);
+      if (n > 0.002) { _ft[s].y += n; up = true; }
+    }
+    return up;
   };
   // both legs bent so that the feet are at _ft, turned as in _fq
   AP._legsTo = function () {
