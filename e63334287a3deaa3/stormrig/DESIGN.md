@@ -191,6 +191,15 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   and behind, one picture for each. `clLit` (`R.CLOUD_LIT` in render.js) mixes the five by where the light is, so the same picture is a fair-weather sky at home, the ceiling
   of the storm, the storm wall, the way through it and the eye, and lightning inside it shows its folds. The sky's own (`skyClouds`), the wall (`K.wall`, coast.js) and the
   tunnel (`Tunnel`, eye.js) each lay it over itself in two or three sizes. A change to `skyClouds` belongs into `skyIn` in water.js as well (a cheap copy, for what the sea mirrors).
+* **Clouds have an inside** (clouds.js, `SR.Clouds`). The painted sky ends where the clouds begin, so whoever climbs goes through three things. In them: shells of mist round the
+  eye that slide past (three on Low, four, five), rags that fly by, and less and less to see. On top of them: one disc whose picture is marched through a field of heaps (four, nine or
+  thirteen steps), which writes its true depth, so a suit half in it is half hidden; it thins out within 40 m, or it would lie over the suit. Above: the sky's own high colours
+  (`high` in `R.ATMOS`; one that has none turns black up there). `C.air()` has the fog and the sun for the height, and `wear()` in render.js asks it again at its end, or both flicker while the weather changes.
+  Searchlights and rain stop at the clouds. `C.hide(k)` puts cloud all round for a moment: every cut from outside a cloud to inside it goes through that (into the storm wall, in the opening too).
+* **There is a top to the air**, 62 m over the clouds: the suit is bent back softly (`lid` in bird.js), never turned over.
+* **Of the tunnel in the wall only a stretch is drawn**, from 170 m behind to 900 m ahead (`near` in `Tunnel`), and `SR.W.road` says that somebody is in it: no edge of the world, no top to the air and no clouds there.
+  So the tunnel has to hold them itself: the wind in it pulls harder the farther out they are, both its ends are closed, and whoever comes in from above the clouds is set down to where it begins (`P.shift`) while cloud covers the view.
+* **Reflections are always those from under the clouds** (`mirror` in render.js): they are made once and stay until the weather changes, wherever the suit flies meanwhile.
   `cloud` in `R.ATMOS`: `cov` less is more cloud, `soft` how torn the edges are, `lit` and `dark` its two colours. `sunLit` is the sun's light on things where that must be paler than the sun.
 * **The storm wall stands on the sea**: `SR.Water.foot` is where, and there the sea goes white and its spray is drawn round with the wall. Seen from outside, the wall is drawn only above the water.
 * **Splashes are thrown water**, not puffs: `F.splash` (a person is about .3, a boat 2) and `F.surge` (the giant's) are a crown, a jet that hangs and falls, drops, mist and a patch of foam
@@ -270,6 +279,9 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Voices come first.** While somebody speaks, effects, music and weather go down (`A.frame` in audio.js) and `dip` takes a wide bite out of them round
   1.9 kHz, where words are made out. Measured on recordings of whole chapters, every line is to be 3 dB or more above everything else together.
 * Everything a scene sets inside `scene(...)` must also hold when the player skips it: set the final state again after it.
+* **One press skips a scene** (`scene(what happens, 'its slide')` in mine.js): a new press, half a second in at the earliest, because in the air Space is held to rise. The
+  second word names its lines in `SR.GIST` (lines.js), and `SR.slide` (story.js) shows those on a dark page until the next press: at most two, only what the next part
+  needs, and nothing the goal says anyway. A scene that is only something to look at has none. While the page is up `tick` in main.js takes no steps, so nothing goes on behind it.
 * **What is in the way is moved between two shots.** The Hermit falls wherever it was hit last, which could be right between the hero and the eye afterwards. While the view is on the wall, `tidy()`
   in boil.js sets the wreck down where it always lies after a save point (`h.layAt`), solid from then on, and nobody is left lying where the sea comes in.
 * **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
@@ -362,8 +374,8 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   than 400 m behind for a second and a half: `gone()` in harbour.js, and never in the first six seconds of control) and won early (the launch's boiler
   has hit points of its own). It begins in the air behind the launch, looking at it, and the launch waits a little: nobody loses a chase during its scene.
   In the mine the foreman walks in and takes the plate back if the crawl is open or nobody is at the bench (anywhere along it counts) when he comes. Flying flat into rock, or into the sea at speed, hurts a little.
-* **Nothing is watched twice.** After a failure the scenes already seen from that save point pass by at once (`SR.Menu.seen`, in `scene()` in mine.js).
-* **People talk while you work.** No scene longer than about 40 s before the end of the story: the first minute at home is a shot, a walk to the microphone, a scene, and then the
+* **Nothing is watched twice.** After a failure the scenes already seen from that save point pass by at once, slide and all (`SR.Menu.seen`, in `scene()` in mine.js).
+* **People talk while you work.** No scene longer than about 30 s before the end of the story, and no line that only makes one longer: the first minute at home is a shot, a walk to the microphone, a scene, and then the
   plan told on the way to the press; after the lamp is lit Kit stands on the gallery for a few seconds with the player's own eyes.
 * **Steam is what the Kettle fights with.** 3.5 a second by itself, 7 for every blow that lands. The slam costs 15, a ram 14, Boil Over 45. Boil Over
   (130 within 9 m, and 60 back on the hull) is the reward for hitting people, not something that is simply there again.

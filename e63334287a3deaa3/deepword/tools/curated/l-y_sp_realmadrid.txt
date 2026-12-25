@@ -154,7 +154,7 @@ Ito
 Gonzalo Marzá|marza
 Juan Azcárate|azcarate
 Miche
-Emilín
+Emilín|Emilio Alonso Larrazábal
 José Macanás|macanas
 Esteban Fernández
 Emilio Sánchez
@@ -417,6 +417,10 @@ James Rodríguez|hames rodriguez
 Raphaël Varane|veran
 Antonio Rüdiger|anthony rudiger|roodiger
 Ángel Di María|di mara|dimaria|de maria
+Manuel Martínez Canales
+Juan Artola
+Andrés Mendieta
+Jonathan Pérez Olivero
 
 [drop]
 marc hagit cucurella

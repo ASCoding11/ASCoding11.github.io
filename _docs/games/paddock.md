@@ -55,3 +55,6 @@ money.
 - **Tests.** `node e63334287a3deaa3/paddock/tests/core-check.js [circuit]` and `tests/race-check.js [circuit]`; run
   both after any change to `core.js`, `cars.js` or `tracks.js`, and `licence-check.js` and `career-check.js` too,
   which prove every test can be passed and every event won.
+- **Computer drivers in traffic** (`Driver` in `core.js`) look about 30 times a second at every car in their way within
+  60 m, not only the nearest, which in a pack is often the one alongside, and on street circuits aim no closer than
+  1.65 m to the wall. `race-check.js` fails a race with more than 12 hard hits; the most is now 6.

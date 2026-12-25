@@ -172,20 +172,9 @@ scooter kickball
 scooter tug of war
 scooter pull
 scooter train
-rope climb
-rope climbing
-climbing wall|rock wall
-bouldering
-traverse wall
-gymnastics
-trampoline
 mat games
 wrestling
 sumo wrestling
-dance
-square dancing
-line dancing
-folk dancing
 Just Dance
 jump rope games
 jump rope relay
@@ -211,7 +200,6 @@ newcomb volleyball
 cooperative volleyball
 volley tennis
 four-way volleyball
-beach volleyball
 21
 around the world basketball
 H-O-R-S-E
@@ -270,7 +258,6 @@ kick baseball
 crazy ball
 cricket
 sock ball
-gator skin
 nerf war
 indoor snowball fight
 paper snowball fight
@@ -301,7 +288,6 @@ piggy in the middle
 pass ball
 hot potato
 bean bag game
-bean bags
 beanbag tag
 beanbag balance
 bean bag basketball
@@ -321,25 +307,7 @@ target games
 archery
 Nerf archery
 bow and arrow
-juggling
-juggling scarves
-scarf juggling
-diabolo
-yo-yo
-devil sticks
-poi
-plate spinning
-circus skills
-unicycling
-stilts
-pogo sticks
-roller skating
-skating
-rollerblading
-inline skating
-skateboarding
 bike rodeo
-bicycle safety course
 tricycle races
 cup stacking game
 speed stacking
@@ -398,7 +366,6 @@ soccer juggling
 headers and volleys
 crossbar challenge
 Mini Olympics
-field day
 track and field
 high jump
 long jump
@@ -678,3 +645,12 @@ rocket tag
 astronaut tag
 alien tag
 UFO tag
+
+[drop]
+bosu ball
+stability ball
+gym ball
+nerf ball
+water basketball
+underwater hockey
+australian rules football

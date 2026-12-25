@@ -45,3 +45,95 @@ Pygmy hippo
 Snow leopard
 Bongo
 Shoebill
+
+[drop]
+barbary lion
+barbary leopard
+javan tiger
+bali tiger
+cape lion
+american lion
+caspian tiger
+zanzibar leopard
+scimitar cat
+sinai leopard
+european leopard
+tuscany lion
+sunda island tiger
+trinil tiger
+american cheetah
+giant cheetah
+mosbach lion
+longdan tiger
+ngandong tiger
+wanhsien tiger
+issoire lynx
+black tiger
+blue tiger
+cave lynx
+martelli cat
+arizona jaguar
+european lion
+natodomeri lion
+giant jaguar
+ice age leopard
+bornean tiger
+palawan tiger
+japanese tiger
+formosan clouded leopard
+bergmans bear
+atlas bear
+california grizzly
+mexican grizzly
+arctotherium
+arctodus
+deningers bear
+auvergne bear
+agriotherium
+indarctos
+ursavus
+plionarctos
+kretzoiarctos
+etruscan bear
+ursus abstrusus
+tyrant polar bear
+gran dolina bear
+pygmy giant panda
+ailuropoda baconi
+ailurarctos
+agriarctos
+huracan
+protarctos
+protursus
+ballusia
+aurorarctos
+parictis
+miomaci
+toolache wallaby
+desert rat kangaroo
+crescent nail tail wallaby
+lake mackay hare wallaby
+eastern hare wallaby
+diprotodon
+fanged kangaroo
+reunion ibis
+cuban macaw
+king island emu
+kangaroo island emu
+tasmanian emu
+waitaha penguin
+jamaican red macaw
+new caledonian lorikeet
+martinique macaw
+lesser antillean macaw
+st croix macaw
+red headed macaw
+violet macaw
+asian ostrich
+new zealand swan
+conquered lorikeet
+sinotos lorikeet
+jamaican ibis
+arabian ostrich
+red throated lorikeet
+eastern cougar

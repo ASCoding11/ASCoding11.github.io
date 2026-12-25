@@ -776,19 +776,15 @@
   function barnNew() { var b = core.barn.now(); return core.barn.crates() > 0 && !!b && !b.m && !b.job && !b.nth && barnMute <= 90; }
   // how long, in words short enough for the box; '' when it is too long to be of any use
   function soon(s) { s = Math.ceil(s); return !(s < 100 * 3600) ? '' : s < 60 ? s + ' s' : s < 3600 ? Math.ceil(s / 60) + ' min' : Math.floor(s / 3600) + ' h' + (s % 3600 >= 60 ? ' ' + Math.floor(s % 3600 / 60) + ' min' : ''); }
-  // the next building in words: what it costs and when you will have that much at what comes in now; and how far along you are, 0 to 1
+  /* The next building in words. tx names it and its price and stays the same while you save up; st, at the right end of the line, is the
+     one thing that changes: the money to go, the time to go once a mechanic earns it without you, the register, or the pad. (All of it was
+     one sentence, which changed its shape every few steps and wrapped, and a percentage said what the bar under it shows.) pct: 0 to 1 */
   function nextWords() {
-    var a = aim; if (!a) return { tx: tr('Everything built!'), pct: 1 };
-    var id = a.pad && a.why !== 'rep' ? a.pad : a.id, c = core.padCost(id), can = S.cash >= c, t = can ? '' : soon(core.timeTo(c)), v = { p: tr(PAD[id].name), n: a.n || a.lvl, m: money(c), l: money(c - S.cash), t: t }, w = Math.min(1, S.cash / c);
-    // the rest of it is lying in the register: say that, not a time
-    if (!can && S.cash + S.till >= c && !core.perks.auto && (a.pad || a.n)) return { tx: tr('{p}, {m}: empty the register for the rest', v), pct: w };
-    if (a.why === 'rep') return { tx: tr('Needs reputation level {n}, then {m}', v), pct: Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]) };
-    // the first minutes: the arrow is at a car, so the words say so too
-    var pp = !can && a.pad && padPlace(); if (pp && pp.what === 'fix') return { tx: tr('{p}, {m}: fix cars, {l} to go', v), pct: w };
-    if (a.why === 'goal') return { tx: can ? tr('Costs {m}: step on its pad', v) : t ? tr('Costs {m}, ready in {t}', v) : tr('Costs {m}, {l} to go', v), pct: w, can: can };
-    if (a.why === 'first') return { tx: can ? tr('First: {p}, {m}', v) : t ? tr('First: {p}, {m}, ready in {t}', v) : tr('First: {p}, {m}, {l} to go', v), pct: w, can: can };
-    if (!a.pad) return { tx: tr('Next: {p}, {m}, at reputation level {n}', v), pct: Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]) };
-    return { tx: can ? tr('Next: {p}, {m}', v) : t ? tr('Next: {p}, {m}, ready in {t}', v) : tr('Next: {p}, {m}, {l} to go', v), pct: w, can: can };
+    var a = aim; if (!a) return { tx: tr('Everything built!'), st: '', pct: 1 };
+    var id = a.pad && a.why !== 'rep' ? a.pad : a.id, c = core.padCost(id), can = S.cash >= c, t = can || !(S.staff.mechanic > 0) ? '' : soon(core.timeTo(c)), v = { p: tr(PAD[id].name), n: a.n || a.lvl, m: money(c), l: money(c - S.cash), t: t }, w = Math.min(1, S.cash / c);
+    if (a.why === 'rep' || !a.pad) { var r = Math.min(1, S.rep / D.REP_LEVELS[a.lvl - 1]); return { tx: tr(a.why === 'rep' ? 'Needs reputation level {n}, then {m}' : 'Next: {p}, {m}, at reputation level {n}', v), st: Math.floor(r * 100) + '%', pct: r }; }
+    return { tx: tr(a.why === 'goal' ? 'Costs {m}' : a.why === 'first' ? 'First: {p}, {m}' : 'Next: {p}, {m}', v), pct: w, can: can,
+      st: can ? tr('step on its pad') : S.cash + S.till >= c && !core.perks.auto ? tr('empty the register') : t ? tr('ready in {t}', v) : tr('{l} to go', v) };
   }
   function goalBox(goal) {
     var done = !goal && !objBusy, w = second, bn = w === 'barn', pad = done || bn || w === 'pad', job = done ? !race.run && !!core.jobs.line() : w === 'job';
@@ -799,11 +795,11 @@
       if ($('goalX').textContent !== bt) $('goalX').textContent = bt; if ($('goalP').textContent !== bp) { $('goalP').textContent = bp; $('goalBar').style.width = bj.job / bj.of * 100 + '%'; } $('goal').classList.remove('full');
     } else if (pad) {
       var nw = nextWords(); if ($('goalX').textContent !== nw.tx) $('goalX').textContent = nw.tx;
-      var ps = Math.floor(nw.pct * 100) + '%'; if ($('goalP').textContent !== ps) { $('goalP').textContent = ps; $('goalBar').style.width = nw.pct * 100 + '%'; }
+      if ($('goalP').textContent !== nw.st) $('goalP').textContent = nw.st; var wd = Math.floor(nw.pct * 100) + '%'; if ($('goalBar').style.width !== wd) $('goalBar').style.width = wd;
       $('goal').classList.toggle('full', !!nw.can);
     }
     // the second line is about something else (or there is none): the next building stays in sight, small
-    var nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null, nx = nw2 ? nw2.tx : ''; $('gNext').hidden = !nx; $('gNext').classList.toggle('can', !!(nw2 && nw2.can)); if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
+    var nw2 = !race.run && !objBusy && aim && (bn || !pad) ? nextWords() : null, nx = nw2 ? nw2.tx + (nw2.st && !nw2.can ? ' \u00B7 ' + nw2.st : '') : ''; $('gNext').hidden = !nx; $('gNext').classList.toggle('can', !!(nw2 && nw2.can)); if (nx && $('gnX').textContent !== nx) $('gnX').textContent = nx;
     // the arrow goes to the line it is about: the pad's, the job's, or else the goal's (a gift box brings its own sign)
     var gEl = $('guide'), home = race.run ? $('objRow') : (guideFor === 'pad' || guideFor === 'barn') && pad ? $('gRow') : guideFor === 'job' && job ? $('jRow') : $('objList').hidden && pad ? $('gRow') : $('objRow');
     if (gEl.parentNode !== home) home.appendChild(gEl);
@@ -844,17 +840,23 @@
   }
   /* Where the arrow goes for the building the box names: to its pad once you can pay for it; to the register when the rest of the money
      lies in there; and in the first minutes to a car you can fix (what: 'pay', 'till', 'fix'). Otherwise nowhere: there is nothing to do at a pad you can't pay for. */
+  // which car to fix: the one you stand at, else one you have begun, else the nearest. (It was always the first bay, so the arrow sent
+  // you away from the car you were working on.) ok: which bays count
+  function fixBay(ok) {
+    var at = mine(), rank = function (b) { return ('bay:' + b.i === at ? 0 : b.cust.me > 0 ? 1 : 2) * 1000 + Math.hypot(L.BAYS[b.i].x - P.x, L.BAYS[b.i].z - P.z); };
+    return core.bayList().filter(function (b) { return b.cust && ok(b); }).sort(function (p, q) { return rank(p) - rank(q); })[0] || null;
+  }
   function padPlace() {
     var c = core.padCost(aim.pad), p = world.pads[aim.pad];
     if (S.cash >= c) return p && p.g.visible ? { what: 'pay', at: p } : null;
     if (S.cash + S.till >= c && !core.perks.auto) return { what: 'till', at: L.REGPAD };
-    var b = core.settled() ? null : core.bayList().filter(function (x) { return x.cust && !x.staffed; })[0];
+    var b = core.settled() ? null : fixBay(function (x) { return !x.staffed; });
     return b ? { what: 'fix', at: L.BAYS[b.i] } : null;
   }
   // the place of the job on the second line, while you are on foot (behind the wheel only the parts have one)
   function jobPlace() {
     var j = core.jobs.line(), d = j && j.i && core.jobs.def(j.i); if (!d || P.mode === 'drive') return null;
-    if (d.on === 'fix') { var b = core.bayList().filter(function (x) { return x.cust; })[0]; return L.BAYS[b ? b.i : 0]; }
+    if (d.on === 'fix') { var b = fixBay(function () { return true; }); return L.BAYS[b ? b.i : 0]; }
     if (d.on === 'stage') return { x: L.RESTO.x, z: L.RESTO.z + 2 };
     if (d.on === 'race') return L.RACES[j.i === 'ridge' ? 'ridge' : 'sprint'].start;
     if (d.on === 'gift') return core.gift && world.giftAt ? world.giftAt : null;
@@ -893,7 +895,7 @@
     else if (jb) { t = dp; guideFor = 'job'; }
     else if (second === 'barn' && barnNew()) { t = world.barnDoor; guideFor = 'barn'; gb = null; }   // just opened: the arrow goes there first
     else if (o) {
-      if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = core.bayList().filter(function (b) { return b.cust && !b.staffed && (o.id !== 'lucky' || b.cust.lucky); })[0]; if (bl) t = L.BAYS[bl.i]; }
+      if (o.id === 'serve1' || o.id === 'serve10' || o.id === 'combo' || o.id === 'lucky') { var bl = fixBay(function (b) { return !b.staffed && (o.id !== 'lucky' || b.cust.lucky); }); if (bl) t = L.BAYS[bl.i]; }
       if (o.id === 'gift') t = core.gift && world.giftAt ? world.giftAt : null;
       if (o.id === 'drive') t = P.mode === 'drive' ? null : CARX.s;
       if (o.id === 'collect') t = L.REGPAD;
@@ -913,7 +915,7 @@
     if (!t && !gb) guideFor = 'goal';
     var gift = !t && !gb && !race.run && P.mode === 'walk' && !!(core.gift && world.giftAt); if (gift) t = world.giftAt;
     var work = !t && !gb && !race.run ? workPlace() : null; if (work) t = work.at; else if (t) bored = S.time;
-    guideTarget = t; guidePic = gift ? '\uD83C\uDF81 ' : work ? work.pic : ''; nextAt = pp && pp.what === 'pay' && t !== pp.at ? pp.at : null;
+    guideTarget = t; guidePic = gift ? '\uD83C\uDF81 ' : work ? work.pic : pp && t === pp.at && pp.what === 'fix' ? '\uD83D\uDD27 ' : pp && t === pp.at && pp.what === 'till' ? '\uD83E\uDE99 ' : ''; nextAt = pp && pp.what === 'pay' && t !== pp.at ? pp.at : null;
     var gEl = $('guide');
     if (!t && gb) {   // up, down or across the screen to the button
       gEl.hidden = false; var r = gb.getBoundingClientRect(), g = gEl.getBoundingClientRect();

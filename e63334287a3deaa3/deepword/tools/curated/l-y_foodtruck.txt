@@ -42,3 +42,19 @@ banh mi
 birria tacos
 elote
 lobster roll
+
+[drop]
+cream cheese
+milk powder
+agglomerated food powder
+arrabbiata sauce
+coconut milk powder
+instant sauce
+powdered cheese
+powdered eggs
+sugar mice
+wenzhou pig powder
+worcestershire sauce
+yak butter
+frozen vegetable
+frozen noodles

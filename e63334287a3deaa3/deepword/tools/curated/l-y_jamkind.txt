@@ -343,3 +343,167 @@ Rum Raisin Jam
 Amaretto Peach Jam
 Grand Marnier Marmalade
 Brandy Cherry Jam
+
+[drop]
+aaruul curd
+aaruul dried curd
+ajvar spread
+akkawi spread
+anchovy spread
+ardennes pate spread
+artichoke spread
+bagel spread
+bean spread
+beef dripping spread
+benedictine spread
+bertolli spread
+beyaz peynir spread
+black bean spread
+black sesame spread
+bone marrow spread
+boursin spread
+brigadeiro spread
+brussels pate spread
+bueno spread
+cabbage chutney
+cacao spread
+caper berry spread
+carob spread
+cashew spread
+catupiry spread
+caviar spread
+cenovis spread
+cheddar and chutney
+cheddar spread
+chicken salad spread
+citadel spread
+clotted cream spread
+clover spread
+cocoa spread
+cod roe spread
+condensed milk spread
+cream and jam
+crumpets with jam
+curry leaf chutney
+crepe a la confiture
+dahi chutney
+dairy free spread
+dhaniya chutney
+duck fat spread
+dulce de leche spread
+elote spread
+empanadas de membrillo
+fafda chutney
+ferrero spread
+fish roe spread
+fudge spread
+gathiya chutney
+garri thickened cassava jam
+gentlemans relish spread
+ghee spread
+ginger milk curd
+gingerbread spread
+goose fat spread
+green chili chutney
+hagelslag spread
+halva spread
+ham spread
+hari chutney
+herring spread
+hersheys spread
+hoagie spread
+homemade
+ikra spread
+in n out spread
+jibneh spread
+kashkaval spread
+kaviar spread
+kinder spread
+king curd
+lard spread
+lasun chutney
+lehsun chutney
+liptauer spread
+liver sausage spread
+liver spread
+lobster spread
+lotus spread
+low fat spread
+marshmallow spread
+marzipan spread
+mascarpone spread
+matcha spread
+mettwurst spread
+milk spread
+miso spread
+momo chutney
+monte cristo with jam
+muhammara spread
+mushroom spread
+nduja spread
+nut spread
+nut free spread
+nutella and jam
+oat spread
+olive nut spread
+olive oil spread
+ovomaltine spread
+oxo spread
+paneer spread
+pastelitos de membrillo
+piccalilli spread
+pickle spread
+pig blood curd
+pimento spread
+pimiento spread
+pistachio cream spread
+pistachio spread
+ploughmans spread
+potted shrimps spread
+protein spread
+pudina chutney
+radish chutney
+red ant chutney
+red chili chutney
+red chilli chutney
+red pepper spread
+reeses spread
+ricotta and jam
+ricotta spread
+ridge gourd chutney
+salt cod spread
+salted caramel spread
+sardine spread
+schezwan chutney
+scone with jam
+scones and jam
+sesame chutney
+sesame halva spread
+set curd
+shado beni chutney
+shark chutney
+shrimp spread
+smoked fish spread
+smoked sausage spread
+smorrebrod spread
+sobrasada spread
+spam spread
+speculoos spread
+spread
+stroopwafel spread
+sunflower seed spread
+sweet cream biscuits and peach jam
+tahini and jam
+tahini spread
+tartine de confiture
+teewurst spread
+toffee spread
+topfen spread
+truffle spread
+turkish breakfast spread
+vegemite spread
+waffle with jam
+white bean spread
+whitefish spread
+yak milk curd
+zucchini spread

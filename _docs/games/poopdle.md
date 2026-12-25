@@ -28,7 +28,8 @@ for random goal words.
 **The page:** the ladder, then the Daily / Unlimited switch, the hint line, Undo, Hint and Give up, and on touch
 screens an on-screen keyboard (with the phone sideways the ladder sits on the left and the panel on the right). The
 Leaderboard is the trophy in the top bar: stats.js puts its own button in the hidden `#lbHold` (`data-board-in`) and
-the trophy presses it, as on Sudoku, so nothing is added under the keyboard or beside the ladder. Typed letters pop
+the trophy presses it, as on Sudoku, so nothing is added under the keyboard or beside the ladder. The same row, with
+the Ranked | Unranked switch, shows at the end of Statistics and goes back when it closes. Typed letters pop
 in, a new step's tiles pop in left to right, the goal row bounces in a wave on a win (all off with reduced motion).
 Storage: `daily:poopdle` (`score` = moves over par), `poopdle:day` and `poopdle:free` (the ladder, moves, emoji log,
 hints, times), `poopdle:any`, `poopdle:seen`. Share: one square per move (🟩 closer, 🟨 no closer, 🟥 further, ↩️ undo,

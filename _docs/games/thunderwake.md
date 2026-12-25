@@ -18,8 +18,8 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
 - **Files:** `js/` has one file per system, all on `window.TW`, each with its use written at the top: `core.js` (all
   the numbers in `TW.TUNING`), `hammer.js` (the throw, the bend, the way back, and the lightning), `hero.js`,
   `foes.js`, `serpent.js`, `clay.js`, `beasts.js` (goats, chariot, hounds), `kit.js` and `jobs.js` (what a chapter
-  is written with: scenes, tasks, save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js` (a phone's buttons;
-  in a scene only the pause and Hold to skip, which is jump), and
+  is written with: scenes, tasks, save points), `lines.js` (every spoken line), `recaps.js` (what a skipped scene
+  comes down to), `es.js` (Spanish), `touch.js` (a phone's buttons; in a scene only the pause and Skip, which is jump), and
   `js/levels/ch1.js` to `ch5.js`, `yard.js` (the practice yard) and `hold.js` (the long night, an endless mode in
   the same yard). `runes.js` is silver, the runes it buys, and the carved stones and chests off the path; `eagle.js`
   the boss in the sky in chapter 4; `front.js` the fighting in the background; `braid.js` Magni's hair. `tools/`
@@ -27,6 +27,13 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   copy is its own, so a fix in one doesn't reach the other.
 - **Saved** in localStorage only: `thunderwake:save` (chapter reached, save point, best times, silver, runes, finds,
   best night) and `thunderwake:settings`. Both are this browser's; neither is in the account's list yet.
+- **Scenes are short and can be skipped** (owner's wish, December 2026: less story, and one key to skip it). One press of jump (Space)
+  in a scene stops the world and puts one slide up: a title and two lines from `recaps.js`, by the id in `K.scene(true, 'c1a')`.
+  Space again, or a few seconds, and the rest of the scene runs behind a dark screen (`rush` in `main.js`: up to 40 steps a frame,
+  no sounds, fades at once, questions take their usual answer). So a scene must reach its end by steps and `L.draw` alone. A new
+  scene needs an id, a recap and its Spanish. Watching every scene takes about 10 minutes of a playthrough (it was 12); lines that
+  were cut from the scenes are still in `lines.js` with their voices. Skipping doesn't work in the first 0.6 s (a jump under way),
+  while a scene asks a question, or where `G.noSkip` is set.
 - **Jumping backwards** (`leapBack` in `hero.js`, numbers in `TW.TUNING.hero.back`) is its own move: 0.6 m up and 4 m back with the hammer,
   0.8 m and 5 m without, facing what is in front the whole way. The keys bend it in the air: forwards holds it back. Its two clips
   (`hopB`, `leapB`) are only in this game: `tools/anims/add.py` puts them after Agent 00X's 80. Already running that way, Space is the usual jump.

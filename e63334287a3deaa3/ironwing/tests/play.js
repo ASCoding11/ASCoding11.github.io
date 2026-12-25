@@ -43,6 +43,8 @@
    ground    guns, tanks, hangars and masts are really drawn from 1,000 m, and the guns stand on trodden ground.
    trips     strike missions: rearmed, you are back in the air short of the target, at a fair place or not at all; every tank of
              Kalder Reef is a checkpoint, and older checkpoints open where they were; the time medals, and medals won before, hold.
+   skip      Space, Enter, Esc or the button takes any film to one slide with its mission's name and two lines, in both languages; again, and
+             play begins (and the key does not fire); left alone the slide goes by itself; a press in the first half second does nothing.
    straight  what the mouse or a finger does in the opening film or while loading is thrown away: play begins looking straight down the deck.
    clear     close to something to bomb or rocket your own aircraft goes see-through, and the prompt is along the bottom edge, under it.
    truth     an order you have broken shows as failed; "finish it" is said only to somebody who can; a kill names who made it; a beaten raid
@@ -780,6 +782,20 @@ const PARTS = {
     await q.goto(BASE + '/e63334287a3deaa3/ironwing/?q=1&noclouds&test&unlock'); await q.waitForFunction(() => window.IW && IW.state && IW.state() === 'menu'); const M = await got(); ok(maps.sort().join() === 'aircraft-maps,campaign-maps,ground-maps,ships-maps' && M.n === L.n && !M.bare.length, 'Medium has every one of them', [maps, M]);
     ok(!errs.length, 'no errors', errs); await c.close();
   },
+  /* a film is skipped with one press, to one slide */
+  async skip(b) {
+    const p = await open(b, { q: '&test&unlock&cine', vp: { width: 960, height: 540 } }), st = () => p.evaluate(() => { const e = document.getElementById('cSlide'); return { state: IW.state(), up: e.classList.contains('on'), words: [...e.children].slice(0, 4).map(c => c.textContent), skip: document.querySelector('#cSkip span').textContent, ammo: IW.player.ammo, t: IW.time }; });
+    const film = async (id, ms) => { await p.evaluate(id => { IW.save.seen = {}; __IW__.start(id, 0); }, id); await p.waitForFunction(() => IW.state() === 'film'); await p.waitForTimeout(ms == null ? 900 : ms); };
+    for (const how of ['Space', 'Enter', 'Escape', 'click']) {
+      const press = () => how === 'click' ? p.click('#cSkip') : p.keyboard.press(how, { delay: 80 }); await film('atoll'); await press(); await p.waitForTimeout(500); const a = await st(); await p.waitForTimeout(300); const c = await st();
+      ok(a.state === 'film' && a.up && a.words.every(w => w.length > 5) && a.skip === 'Go on' && a.t === c.t, how + ': one press, and the slide says what matters while the world waits', a);
+      await press(); await p.waitForFunction(() => IW.state() === 'play', null, { timeout: 2500 }).catch(() => {}); const d = await st(); ok(d.state === 'play' && !d.up && d.ammo === a.ammo, how + ': the next press begins play, and fires nothing', d); await p.evaluate(() => IW.app.toMenu());
+    }
+    await film('school', 0); await p.evaluate(() => IW.cine.key('Space')); let r = await st(); ok(r.state === 'film' && !r.up, 'a press as the film begins does nothing', r); await p.evaluate(() => { while (IW.cine.on) IW.cine.skip(); }); await p.evaluate(() => IW.app.toMenu());
+    r = await p.evaluate(async () => { const o = {}; for (const lang of ['en', 'es']) { BackRoomLang.set(lang); for (const d of IW.missions.list) { IW.save.seen = {}; await __IW__.start(d.id, 0, { film: true }); if (IW.state() !== 'film') continue; IW.cine.skip(); const e = document.getElementById('cSlide'), W = [...e.children].slice(0, 4), bad = W.filter(c => { const q = c.getBoundingClientRect(); return !c.textContent || q.left < 0 || q.right > innerWidth || q.top < 0 || q.bottom > innerHeight - 40; }).map(c => c.textContent); o[lang + ' ' + d.id] = bad.length ? bad : W.map(c => c.textContent).join(' | '); IW.cine.skip(); } } return o; });
+    console.log(Object.entries(r).map(e => e.join(': ')).join('\n')); ok(Object.keys(r).length === 20 && Object.values(r).every(v => typeof v === 'string') && Object.keys(r).filter(k => k.startsWith('en')).every(k => r[k] !== r['es' + k.slice(2)]), 'every film has its slide in both languages', r);
+    await p.evaluate(() => { BackRoomLang.set('en'); IW.app.toMenu(); }); await film('dawnstrike'); await p.keyboard.press('Space'); const t = Date.now(); await p.waitForFunction(() => IW.state() === 'play', null, { timeout: 40000 }); const s = (Date.now() - t) / 1000; ok(s > 5, 'left alone, the slide goes by itself after long enough to read it', s); ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
+  },
   /* what the mouse or a finger does during the opening film, the briefing or the loading screen is thrown away: play begins looking straight
      down the deck, and answers from then on. The loop really runs here, with the real pointer lock */
   async straight(b) {
@@ -787,9 +803,9 @@ const PARTS = {
     const go = async (p, id, f) => { await p.evaluate(id => { IW.save.seen = {}; __IW__.start(id, 0); }, id); await f('loading'); await p.waitForFunction(() => IW.state() === 'film'); await p.waitForTimeout(500); await f('film'); };
     let p = await open(b, { q: '&test&unlock&cine', vp: { width: 640, height: 360 } }), r = []; await p.mouse.move(320, 300);
     const wave = async () => { for (let i = 0; i < 20; i++) await p.mouse.move(320 + i * 5, 300 - i * 14); };
-    for (const id of ['school', 'atoll', 'reefraid', 'school', 'dawnstrike']) { await go(p, id, wave); await p.keyboard.press('Space'); await wave(); await p.keyboard.press('Space'); await p.waitForFunction(() => IW.state() === 'play'); await p.waitForTimeout(700); r.push([id, await off(p), await up(p)]); await p.evaluate(() => IW.app.toMenu()); }
+    for (const id of ['school', 'atoll', 'reefraid', 'school', 'dawnstrike']) { await go(p, id, wave); await p.keyboard.press('Space'); await wave(); await p.waitForTimeout(400); await p.keyboard.press('Space'); await p.waitForFunction(() => IW.state() === 'play'); await p.waitForTimeout(700); r.push([id, await off(p), await up(p)]); await p.evaluate(() => IW.app.toMenu()); }
     ok(r.every(x => x[1] < 0.5 && Math.abs(x[2]) < 12), 'with the mouse moved through the loading and the film, play begins looking straight down the deck', r);
-    await go(p, 'school', async () => {}); await p.keyboard.press('Space'); await p.keyboard.press('Space'); await p.waitForFunction(() => IW.state() === 'play'); await p.waitForTimeout(1700); const a = await off(p); await p.evaluate(() => { for (let i = 0; i < 5; i++) document.getElementById('view').dispatchEvent(new MouseEvent('mousemove', { movementX: 40, movementY: 0, bubbles: true })); }); await p.waitForTimeout(400); const c = await off(p); ok(a < 0.5 && c > 3, 'and a moment later the mouse steers as ever', [a, c]);
+    await go(p, 'school', async () => {}); await p.keyboard.press('Space'); await p.waitForTimeout(400); await p.keyboard.press('Space'); await p.waitForFunction(() => IW.state() === 'play'); await p.waitForTimeout(1700); const a = await off(p); await p.evaluate(() => { for (let i = 0; i < 5; i++) document.getElementById('view').dispatchEvent(new MouseEvent('mousemove', { movementX: 40, movementY: 0, bubbles: true })); }); await p.waitForTimeout(400); const c = await off(p); ok(a < 0.5 && c > 3, 'and a moment later the mouse steers as ever', [a, c]);
     ok(!p.errs.length, 'no errors', p.errs); await p.context().close();
     // a finger that was already dragging, or on the stick, when play began
     p = await open(b, { q: '&test&unlock&cine', touch: true, vp: { width: 844, height: 390 } }); r = await p.evaluate(async () => { const el = id => document.getElementById(id), ev = (id, t, x, y, n) => el(id).dispatchEvent(new PointerEvent(t, { pointerId: n, pointerType: 'touch', clientX: x, clientY: y, bubbles: true })), w = ms => new Promise(r => setTimeout(r, ms));

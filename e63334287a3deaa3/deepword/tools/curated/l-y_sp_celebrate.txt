@@ -561,8 +561,6 @@ Mannequin challenge
 Slow motion|slow mo|slow-mo celebration
 Slow motion run
 Pretend to fall|fake fall
-Fake injury
-Dead|play dead|lie down dead
 Zombie|zombie walk
 Robot|the robot
 Moonwalk dance
@@ -680,10 +678,8 @@ Dye your hair|dye hair|hair dye|bleach hair
 Shave your head|shave heads|buzz cut
 Mohawk|get a mohawk
 Grow a beard|playoff beard|playoff beards|shave the beard
-Bet payout|collect a bet
 Free pizza|free tacos|free food
 Free donuts
-Coupon
 Buy a round|buy drinks|drinks on me|round of drinks
 Shots|do shots|take shots
 Fancy dinner|steak dinner|steak
@@ -706,11 +702,6 @@ Soda|pop
 Lemonade
 Treat|treats
 Trophy for everyone|participation trophy
-Medals
-Certificates|certificate
-Stickers|gold star|sticker
-Gold medal
-Plaque
 Banquet|awards banquet|end of season banquet
 Party bus
 Limo|limo ride|limousine
@@ -748,8 +739,6 @@ Wave goodbye to the other team|goodbye wave|na na hey hey|sing goodbye
 Na na na na hey hey goodbye|nana hey hey
 Overrated chant|overrated
 Scoreboard chant
-Sweep|brooms|broom|bring out the brooms|wave brooms
-Three peat|repeat|threepeat
 Number one|we're number one|we are number one|we're number 1
 Foam finger|foam fingers|number one foam finger
 Index finger up|one finger up
@@ -775,7 +764,6 @@ Skip for joy
 Sing for joy
 Shout for joy
 Tears|happy tears
-Goosebumps
 Hug it out
 Make out
 Kiss the crowd|blow kisses|blow kisses to the crowd
@@ -786,8 +774,6 @@ Shape a heart
 Thank god|thank the lord|praise god|praise|thank heaven
 Look up and point|point up to the sky|sky point
 Dedicate to a loved one|dedication|tribute
-Black armband|moment of silence|moment of applause
-Memorial|tribute to a fan
 Hold up a baby|hold your baby|kid on the field|bring kids on the field
 Bring the family|family on the field
 Carry your kid|carry your child
@@ -800,14 +786,9 @@ Hug the ball boy|hug the ballboy
 Sit on the trophy
 Wear the trophy|trophy hat|trophy on head|put the trophy on your head
 Kiss the cup|kiss the stanley cup|stanley cup kiss
-Stanley cup|hoist the cup|lift the cup|lift the stanley cup
 Cup skate|skate with the cup
 Lift the world cup|world cup
 Hold the jug|claret jug
-Lombardi|lombardi trophy
-Larry O'Brien trophy|larry obrien
-Commissioner's trophy
-Vince Lombardi trophy
 Green jacket ceremony
 Swim with the trophy
 Trophy in the pool
@@ -891,10 +872,7 @@ Swap shirts|jersey swap|shirt swap|exchange shirts|trade jerseys
 Exchange jerseys
 Shake hands
 Hug opponents
-Console the loser|console the other team|comfort opponents
-Fair play|good sportsmanship
 Good game|gg|good game line|say good game
-Sportsmanship
 Three cheers|hip hip hooray|hip hip hurray|three cheers for the other team
 Hooray|hurray|hurrah
 Yay|yippee|woohoo|yahoo|yeehaw|woo hoo|whoopee
@@ -902,14 +880,9 @@ Let's go|lets go|let's gooo
 Vamos
 Yes|yesss
 Get in|come on|c'mon|come on then
-Goal|goooal|golazo|scream goal|shout goal|goooooal
-Touchdown|scream touchdown
-Score|we scored
 Bingo
-Jackpot
 Boom|boom shakalaka
 Kaboom
-Explosion|mind blown|mind blown gesture|explode
 Fireball|fireballs
 Kamehameha
 Hadouken
@@ -998,10 +971,6 @@ Party hat|party hats
 Champion hat
 Sunglasses|put on sunglasses|shades
 Ski mask
-Lucky socks|lucky shirt|lucky jersey
-Superstition|lucky ritual
-Ritual
-Burn the boats|burn a scarf
 Trashing the locker room
 Shred the net
 Dunk on the rim
@@ -1014,7 +983,6 @@ Waving towel on the bench
 Bench jump
 Fall off the bench
 Bench pile
-Shot clock|buzzer beater|buzzer beater celebration
 Mob the shooter|swarm|swarm the player|mob|mobbed
 Group celebration|team celebration|celebrate together
 Line of players|choreographed celebration|routine|choreography
@@ -1044,7 +1012,6 @@ Flour bomb|flour
 Water gun|water pistol|water guns|super soaker
 Hose|hose down|spray with a hose
 Fire hose
-Ice pack|ice
 Slushie|slushies
 Snow cone|snow cones|shaved ice
 Popsicle|popsicles|ice lolly|ice lollies|ice pop|freeze pops
@@ -1086,36 +1053,15 @@ Brunch
 Breakfast|champions breakfast
 Lunch
 Dessert
-Candy bar|candy bars
-Gummy bears|gummies
-Lollipop|lollipops
-Bubble tea|boba
-Hot chocolate|hot cocoa
-Coffee
-Energy drink
-Sports drink|gatorade|powerade
-Chocolate milk
 Root beer float
 Cotton candy|candy floss|fairy floss
-Sprinkles
 Brownies|brownie
-Bagels
 Cookie cake
-Fruit|fruit platter
-Watermelon
-Grapes
-Banana
 Sunflower seeds
 Bubblegum
 Big league chew
-Licorice|liquorice
-Gum
-Pop rocks
 Sweets
 Lollies
-Jelly beans
-Chips|crisps
-Pretzels
 Popcorn party
 Pizza and wings
 Chinese food|takeout|take away|takeaway

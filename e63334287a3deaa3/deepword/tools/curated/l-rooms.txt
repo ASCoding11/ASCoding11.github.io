@@ -118,8 +118,6 @@ lanai
 garret
 jack and jill bathroom
 
-[deep]
-
 [add]
 Throne room
 Swimming pool room
@@ -739,7 +737,6 @@ Rear porch
 Entry porch
 Storm porch
 Screen room
-Lath house
 Shade house
 Tea house
 Garden pavilion
@@ -971,7 +968,6 @@ Ice room
 Walk in fridge
 Cold cellar
 Dry pantry
-Can room
 Bulk storage room
 Prepper pantry
 Storm room

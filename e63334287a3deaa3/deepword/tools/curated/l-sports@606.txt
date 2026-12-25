@@ -28,16 +28,13 @@ slalom
 pelota
 hammer
 sprint
-gaming
 boccia
 motogp
 enduro
-hurdle
-tenpin
---- 30
 rugger
 luging
 inline
+--- 30
 bungee
 sevens
 kungfu
@@ -59,3 +56,8 @@ padel
 parkour
 ultimate frisbee
 billiards
+bowling
+esports
+kabaddi
+hurdles
+relay

@@ -3,6 +3,7 @@
  *   yield SR.say('c1_wake')            waits for the line to finish (returns { done })
  *   SR.say('t_low', { now: 1 })        cuts in; { soft: 1 } is dropped if anybody is talking; { after: 1 } waits its turn (the default)
  *   SR.hush() stops everybody. SR.talking is true while a line plays
+ *   yield SR.slide('wake')             what a skipped scene was about, on a plain dark page (SR.GIST in js/lines.js). The world stands still behind it until a press
  */
 (function () {
   'use strict';
@@ -20,5 +21,12 @@
   // how far the line has got, by the sound itself where there is any (the faces go by this)
   SR.lineTime = function () { if (!cur) return 99; var c = cur.clip, t = c && c.time ? c.time() : null; return t != null ? t : c && cur.t < .5 ? 0 : cur.t; };
   SR.storyFrame = function (real) { if (!cur || SR.G.paused) return; cur.t += real; if (cur.t >= cur.dur) { cur.done = true; next(); } };
+  // one press goes on (jump, Enter, a click, or a finger anywhere), but not the one that skipped the scene, nor one from the pause menu
+  SR.slide = function (id) { var l = SR.GIST[id], h = { id: id, done: !l, t: 0, taps: SR.In.taps }; if (!l) { console.warn('no gist ' + id); return h; } SR.sliding = h; SR.Hud.slide(l); return h; };
+  SR.slideFrame = function (real) {
+    var h = SR.sliding, I = SR.In; h.t += real; if (h.t < .4) { h.taps = I.taps; return; } if (!I.pressed('jump') && !I.pressed('ok') && !I.pressed('fire') && I.taps === h.taps) return;
+    I.spend('jump'); I.spend('fire'); SR.sliding = null; h.done = true; SR.Hud.slide(null); if (SR.Audio) SR.Audio.play('uiTick', { vol: 1 });
+  };
+  SR.on('levelClear', function () { if (SR.sliding) { SR.sliding = null; SR.Hud.slide(null); } });
   SR.resetLines = function () { SR.hush(); times = {}; };
 })();

@@ -5,8 +5,8 @@ const faded = async t => { for (let i = 0; i < 300 && !await t.eval(() => getCom
 const opens = async (t, what) => { await t.needs(() => TW.G.running && !TW.Menu.at && !document.querySelector('#load.on'), 15000, `${what} did not open`); await faded(t); await t.run(500); };
 // a button of a menu, by its first words
 const tap = async (t, words) => { await t.needs(w => { document.querySelectorAll('[data-tap]').forEach(b => b.removeAttribute('data-tap')); const b = [...document.querySelectorAll('#screens button')].find(b => b.textContent.startsWith(w)); if (b) b.dataset.tap = 1; return !!b; }, 2000, `there is no “${words}” to press`, words); await t.press('[data-tap]'); };
-// a scene goes by while jump is held
-const skip = async (t, done, ms, say) => { await t.run(300); if (t.touch) await t.finger('touchStart', [await t.mid('#touch [data-act=jump]')]); else await t.page.keyboard.down(' '); await t.needs(done, ms, say); if (t.touch) await t.finger('touchEnd'); else await t.page.keyboard.up(' '); await t.run(100); };
+// one press of jump skips a scene to a slide, the next one goes on from there
+const skip = async (t, done, ms, say) => { await t.run(300); for (let n = 0; n < ms && !await t.eval(done); n += 750) { if (t.touch) await t.finger('touchStart', [await t.mid('#touch [data-act=jump]')]); else await t.page.keyboard.down(' '); await t.run(50); if (t.touch) await t.finger('touchEnd'); else await t.page.keyboard.up(' '); await t.until(done, 700); } await t.needs(done, 100, say); await t.run(100); };
 const keep = (t, o) => t.eval(o => { localStorage['thunderwake:save'] = JSON.stringify(o); }, o);
 // a saved game at a save point, gone on with from the title
 const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {}, cpc: ch, cp, ...more }); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [ch, cp], 'the chapter and the save point it goes on from'); };
@@ -63,7 +63,7 @@ export default {
     { name: 'down starts the chapter over', file: 'js/menu.js', find: 'again = true; N.play(N.id, N.cp || 0); again = false;', put: 'again = true; N.play(N.id, 0); again = false;', test: 'down is back to the save point' },
     { name: 'a rune costs nothing', file: 'js/runes.js', find: 'TW.save.silver -= r[3];', put: '', test: 'silver buys a rune once, and only one you can pay for' },
     { name: 'nobody is counted', file: 'js/levels/hold.js', find: "f.tag === 'h') felled++;", put: "f.tag === 'h') felled += 0;", test: 'the long night: what you fell is counted, and the best night is kept' },
-    { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused) { TW.Cam.turn(In.look); acc += dt;', put: '{ TW.Cam.turn(In.look); acc += G.paused ? real : dt;' },
+    { name: 'pause does not stop the game', file: 'js/main.js', find: 'still = G.paused || G.slide && G.slide.hold;', put: 'still = false;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(TW.save));', put: '' },
   ],
 };

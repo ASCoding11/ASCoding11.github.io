@@ -25,7 +25,7 @@
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
   var BODIES = {
-    ines: { fem: true, hero: true }, marisol: { fem: true, hero: true }, dot: { fem: true }, olu: {}, hush: {}, ruth: { fem: true }, fire: {}, townA: { fem: true }, townB: {}, townC: {}, townD: { fem: true }
+    rafa: { hero: true, build: true }, marisol: { fem: true, hero: true }, dot: { fem: true }, olu: {}, hush: {}, ruth: { fem: true }, fire: {}, townA: { fem: true }, townB: {}, townC: {}, townD: { fem: true }
   };
   var KINDS = {}; Object.keys(BODIES).forEach(function (k) { KINDS[k] = [k]; });
 
@@ -53,9 +53,9 @@
     function prog(n, a, b) { seen[n] = a; if (b) totals[n] = b; var x = 0, y = 0; for (var k in totals) { x += Math.min(seen[k] || 0, totals[k]); y += totals[k]; } if (onProgress) onProgress(y ? x / y : 1); }
     if (!libs) { totals.anim = 8.4e5; libs = C.decoder()
       .then(function () { return A.load('assets/anim/', ANIM_VERSION, function (a, b) { prog('anim', a, b); }); }).then(setupLib); }
-    names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n]) totals[n] = 2.6e5; });
-    jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
-    return jobs.then(function () { C.info.loaded = true; if (GB.Poses && !GB.Poses.ready && TEMPLATES.ines) GB.Poses.bake(TEMPLATES.ines); return C; });
+    names = (names || []).filter(function (n) { return BODIES[n]; }); names.forEach(function (n) { if (!TEMPLATES[n] && !BODIES[n].build) totals[n] = 2.6e5; });
+    jobs = libs.then(function () { return Promise.all(names.map(function (n) { return waits[n] || (waits[n] = BODIES[n].build ? made(n) : loadGLB(n, prog).then(function (g) { return template(n, g); })); })); });
+    return jobs.then(function () { C.info.loaded = true; if (GB.Poses && !GB.Poses.ready && TEMPLATES.rafa) GB.Poses.bake(TEMPLATES.rafa); return C; });
   };
   C.template = function (n) { return TEMPLATES[n]; };
 
@@ -79,6 +79,12 @@
     });
     TEMPLATES[name] = root;
     return Promise.all(jobs.map(halve));
+  }
+
+  // the lead is not loaded but built (lead.js)
+  function made(name) {
+    var root = GB.Lead.build(GB.R.q && GB.R.q.small); root.traverse(function (o) { if (!o.isMesh) return; var L = /^LOD(\d)/.exec(o.name); o.castShadow = o.receiveShadow = true; o.userData.lods = L ? [0, +(L[1] === '1'), +(L[1] === '2')] : [1, 0, 0]; o.geometry.boundingSphere = new T.Sphere(new T.Vector3(0, 0.9, 0), 1.5); o.boundingSphere = o.geometry.boundingSphere.clone(); });
+    TEMPLATES[name] = root; return Promise.resolve();
   }
 
   // ------------------------------------------------------------------ bone helpers
@@ -296,7 +302,7 @@
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
     brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true },
-    // Ines on her feet (tools/moves/bake.js). go: when the wind-up ends and the fist starts, so the blow itself is quick however long
+    // Rafa on his feet (tools/moves/bake.js). go: when the wind-up ends and the fist starts, so the blow itself is quick however long
     // it was wound up. step: the clip takes a stride of its own, so the feet go where it puts them. soft: walking off ends it
     right: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'cross2', c0: 0.05, c1: 0.98, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.075, out: 0.24, soft: 0.2 },
     left: { dur: 0.62, hit: [0.1, 0.18], go: 0.055, clip: 'hook2', c0: 0.04, c1: 0.92, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.075, out: 0.24, soft: 0.2 },
@@ -348,7 +354,7 @@
       if (!o.isMesh) return;
       // body, hair and the simpler bodies hang on the same bones: one skeleton for all of them is worked out and sent to the graphics once, not once each
       sks.some(function (s) { if (!sameBones(s, o.skeleton)) return false; o.skeleton = s; return true; }) || o.skeleton && sks.push(o.skeleton);
-      meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
+      meshes.push(o); o.visible = !!o.userData.lods[0]; if (def.hero || opts.own) { var k0 = o.material.uuid; o.material = mats[k0] || (mats[k0] = o.material.userData.make ? o.material.userData.make() : GB.Ink.person(o.material, o.name === 'Hair')); if (o.name !== 'Hair') self.mat = o.material; }
     });
     this.lodLevel = 0;
     this.height = tpl.userData.h; this.hs = this.height / 1.8;

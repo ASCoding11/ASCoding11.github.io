@@ -390,3 +390,68 @@ Obatzter
 Frischkäse
 Quarkspeise
 Schichtkäse
+kartoffelknodel|potato dumplings|potato dumpling
+
+[drop]
+appenzeller siedwurst
+beef on weck
+berger cookies
+berner haselnusslebkuchen
+berner honiglebkuchen
+berner zungenwurst
+black forest gummies
+blini
+bavarian cream donut
+borek
+bratwurst st gallen
+cadbury black forest
+cheddarwurst
+chicken and waffles
+cholent
+crudos
+cup cheese
+currywurst fork
+funnel cake
+gefilte fish
+german chocolate bundt cake
+german chocolate cheesecake
+german chocolate donut
+german chocolate layer cake
+german chocolate sheet cake
+german paper
+glarner kalberwurst
+hamloaf
+hedgehog slice
+ischoklad
+israeli schnitzel
+jalapeno bratwurst
+karlsbad style coffee maker
+knysza
+konditorei
+moorkop
+pelt porridge
+philadelphia pepper pot
+pickled beet egg
+pierogi
+pit beef
+pizza wurstel e patatine
+raspeball
+ricet
+russ and daughters
+r dgr d
+salmon tartare
+schwartzs
+shoofly pie
+siemieniotka
+smiley fries
+smoked brisket
+st galler bratwurst igp
+strudel cu mere
+strudel di mele
+system buttner coffee maker
+tilsl rte bondepiker
+toaster strudel
+theodor hildebrand and sohn
+tete de veau
+wurstelstand
+zabars

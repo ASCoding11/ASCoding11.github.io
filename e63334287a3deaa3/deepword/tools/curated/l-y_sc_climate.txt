@@ -45,3 +45,58 @@ sustainability
 conservation
 coral bleaching
 wetlands
+
+[drop]
+pigsty
+dovecote
+pavement crack
+brick wall
+woodpile
+window box
+indoor
+kitchen
+bedroom
+mattress
+carpet
+barn loft
+cattle ranch
+harbour
+wall
+roof
+churchyard
+golf course
+under a rock
+railway embankment
+bridge
+church tower
+skin
+internal energy
+rotational energy
+vibrational energy
+translational energy
+rest energy
+ionization energy
+activation energy
+lattice energy
+zero point energy
+surface energy
+electric potential energy
+fermi energy
+nuclear potential energy
+resonance energy
+solvation energy
+hydration energy
+conformational energy
+coulomb energy
+exchange energy
+orbital energy
+vibrational kinetic energy
+body energy
+treadmill power
+ox power
+dog sled power
+rowing power
+cosmic energy
+monster energy
+pasta energy
+dark energy

@@ -156,3 +156,6 @@ Rossington Main
 Armthorpe Welfare
 Hemsworth Miners Welfare
 Nostell Miners Welfare
+
+[drop]
+laxey

@@ -12,7 +12,9 @@ the start of 2025-26", and a `+` token meaning the list is incomplete (those pla
 Four). Extra facts: `main:` (main club when it isn't the longest spell), `wc:` (World Cup-winning squads, up to
 2022), `bdo:` (Ballon d'Or, up to 2025), `caps:`/`ig:` (men's caps and goals, only for players who have finished
 with their country), `plg:` (Premier League goals, only for players who have left it). Everything is as of 2025 and
-only facts we were sure of; anything doubtful was left out. `kit.js` (`window.FBK`) builds the top bar, How to play
+only facts we were sure of; anything doubtful was left out. `kit.js` (`window.FBK`; the pages load it as
+`kit.js?v=<date>`: raise that in all eight when a page starts to need something new in it, because browsers keep scripts
+for 4 hours and pages not at all, so a new page would meet the old script and not start) builds the top bar, How to play
 and Stats modals, the player picker (accents, case and punctuation ignored; unique surnames and listed aliases like
 "Mbappe" or "CR7" work), shares, and the storage contract: `daily:<slug>` = `{v:1,
 days:{YYYYMMDD:{done,win,score,tries,time}} (60 days), played, wins, streak, maxStreak, last, dist}`; the daily

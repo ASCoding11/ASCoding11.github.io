@@ -9,7 +9,7 @@
  */
 (function () {
   'use strict';
-  var M = SR.M, T3 = THREE, A = SR.Audio = { ok: false, ready: false }, url = 'assets/audio/', V = '?v=' + SR.ASSET_V, ctx, master, comp, dip, bus = {}, rev = {}, idx = null, banks = {}, bufs = {}, loops = [], lp = new T3.Vector3(), lr = new T3.Vector3(), held = false, live = 0, last = {}, duck = 1, mus = null, heat = 0, want = null, sp = 'cave', MUS = 1.1;
+  var M = SR.M, T3 = THREE, A = SR.Audio = { ok: false, ready: false }, url = 'assets/audio/', V = '?v=4', ctx, master, comp, dip, bus = {}, rev = {}, idx = null, banks = {}, bufs = {}, loops = [], lp = new T3.Vector3(), lr = new T3.Vector3(), held = false, live = 0, last = {}, duck = 1, mus = null, heat = 0, want = null, sp = 'cave', MUS = 1.1;
   A.init = function () {
     if (ctx) { if (ctx.state !== 'running' && ctx.state !== 'closed' && !held) ctx.resume(); return; } var C = window.AudioContext || window.webkitAudioContext; if (!C) return; try { ctx = new C({ latencyHint: 'interactive' }); } catch (e) { return; }
     comp = ctx.createDynamicsCompressor(); comp.threshold.value = -10; comp.knee.value = 10; comp.ratio.value = 3.5; comp.attack.value = .004; comp.release.value = .2; master = ctx.createGain(); master.connect(comp);

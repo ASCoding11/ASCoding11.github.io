@@ -27,14 +27,14 @@
 
   // What a show is made of. Every round is another kind until all of them have been on; the kinds you haven't played for longest come first (had: what this phone
   // played, the latest last). Nobody's first show starts with anything but a short class photo, because that teaches the thumb, the button and the smile.
-  // A first show also takes the three kinds that are furthest from a class photo (FAR), so nobody goes home thinking it is all one game.
+  // A first show also takes the three kinds that are furthest from a class photo (FAR), one of them straight after it, so nobody goes home thinking it is all one game.
   // The last round counts double, and half the time it is on ice or on the moon. LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
   var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4 }, FAR = ['cake', 'stools', 'pile'], SLIDE = ['class', 'hide', 'selfie'];
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
   function plan(seed, rounds, had) {
     var rand = SQ.rng((seed >>> 0) + 11), l = shuffle(SQ.NAMES.slice(), rand), out, last; had = had || [];
     l = l.map(function (k, i) { return [had.lastIndexOf(k), i, k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; });
-    if (!had.length && rounds > 1) { l = l.filter(function (k) { return k !== 'class' && FAR.indexOf(k) < 0; }); l = ['class'].concat(shuffle(FAR.concat(l[0]), rand), l.slice(1)); }
+    if (!had.length && rounds > 1) { l = l.filter(function (k) { return k !== 'class' && FAR.indexOf(k) < 0; }); var far = shuffle(FAR.slice(), rand); l = ['class', far[0]].concat(shuffle([far[1], far[2], l[0]], rand), l.slice(1)); }
     out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
     while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: rand() < 0.5 ? 'ice' : 'moon', dbl: false, shots: 4 });
     last = out[out.length - 1]; last.dbl = true; if (!last.tw && SLIDE.indexOf(last.kind) >= 0 && rand() < 0.5) last.tw = rand() < 0.5 ? 'ice' : 'moon'; return out;

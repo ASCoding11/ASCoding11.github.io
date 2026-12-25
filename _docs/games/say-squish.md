@@ -19,7 +19,7 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
 kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so nobody
 needs more than two shows to see them all. A phone's very first show opens with a three-photo Class Photo, because that
-teaches the controls, and then has the three kinds that play least like it (`FAR`) and one more; later shows can start with anything. The last round is double points and is sometimes on ice or on
+teaches the controls, then one of the three kinds that play least like it (`FAR`), then the other two and one more in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
 the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
 The first version opened every show with a full minute of Class Photo, so people didn't find out that
 there were other rounds.
@@ -34,7 +34,8 @@ there were other rounds.
   gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
 - **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200.
   Walk into a stool to sit; push again or hop to get up. Hopping into somebody knocks them off, and for 0.7 s only you
-  can take that stool (`claim`, `mine`). About 0.8 s before the flash is the best moment for it; much earlier loses.
+  can take that stool (`claim`, `mine`). In the first half second after sitting down (`SNUG`) you can't be knocked off, or the last
+  stool would be empty in half of all rounds. About 0.8 s before the flash is the best moment to jump; much earlier or later loses.
 - **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
   more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
 - **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs. The last three kinds take no twist.
@@ -43,8 +44,9 @@ You reach a stool or a head with your thumb still pushing, so pushing only count
 0.7 s (`GRIP`). Without that people walked straight off again.
 
 **What the last three remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
-a slice in hand, 2 for each one in a basket. Stools: which stool, plus one. Pile: the level. So they needed nothing new sent
+a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. So they needed nothing new sent
 between phones, and `net.js` doesn't know about them. The others work out the sounds from how it changes (`changed` in `game.js`).
+Measured over 40 stool photos online: a friend gets a seat as often as whoever runs the room (16 and 17).
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
 Alone, there are fifteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
@@ -109,5 +111,5 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
   rules of the last three rounds: slices add up, one bean to a stool, nobody stands on nothing.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|late|away|again|full|direct|down` (real
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|late|away|again|full|direct|down` (real
   browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Each part takes under a minute; run two at a time.

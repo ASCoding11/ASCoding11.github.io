@@ -1418,6 +1418,7 @@ Bac de Roda Bridge|calatrava bridge
 Stone Bridge|fatih sultan mehmet koprusu
 # "High bridge" alone is New York's High Bridge for this crowd; Lincoln's keeps its other spellings (see [add]).
 High Bridge, Lincoln|high bridge
+rosh hanikra crossing
 
 [show]
 # The hand-written names leave out the word "bridge"; show them the way people say them.

@@ -10,23 +10,20 @@
 (function () {
   'use strict';
   var HW = window.HW = window.HW || {};
-  var ctx = null, sfx = null, mus = null, amb = null, noiseBuf = null, sfxV = 0.8, musV = 0.45, sawNode = null, born = 0, out = null, muted = false;
+  var ctx = null, sfx = null, mus = null, amb = null, noiseBuf = null, sfxV = 0.8, musV = 0.45, sawNode = null, born = 0, mix = null, muted = false, lv = 1, pb = 1;   // lv, pb: how loud and how high the sound being played now is (mix.again)
   function now() { return ctx.currentTime; }
   function init() {
     if (ctx) return;
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
-    var master = ctx.createDynamicsCompressor(); out = ctx.createGain(); out.gain.value = muted ? 0 : 1; master.connect(out); out.connect(ctx.destination);
-    sfx = ctx.createGain(); sfx.gain.value = sfxV; sfx.connect(master);
-    mus = ctx.createGain(); mus.gain.value = musV * 0.5; mus.connect(master);
-    amb = ctx.createGain(); amb.gain.value = sfxV * 0.35; amb.connect(master);
+    mix = window.Tycoon.mix(ctx, { sfx: 1.35, music: 2.3, amb: 0.5 }); sfx = mix.sfx; mus = mix.music; amb = mix.amb; mix.set(sfxV, musV); if (muted) mix.mute(true);   // the desk all three games share (tycoon.js)
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     startMusic(); startAmbience(); born = Date.now();
   }
   // it plays now, or is just waking up from the very first tap
   function live() { return !!ctx && (ctx.state === 'running' || Date.now() - born < 1500); }
-  function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+  function env(g, t, a, peak, dec) { peak *= lv; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
   function noise(dest, t, dur, type, freq, q, peak, a) {
     var s = ctx.createBufferSource(); s.buffer = noiseBuf; s.loop = true;
     var f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq || 1000; f.Q.value = q || 1;
@@ -35,16 +32,16 @@
     return f;
   }
   function tone(dest, t, freq, dur, type, peak, a, glide) {
-    var o = ctx.createOscillator(); o.type = type || 'sine'; o.frequency.setValueAtTime(freq, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide, t + dur);
+    var o = ctx.createOscillator(); o.type = type || 'sine'; o.frequency.setValueAtTime(freq * pb, t); if (glide) o.frequency.exponentialRampToValueAtTime(glide * pb, t + dur);
     var g = ctx.createGain(); env(g, t, a || 0.005, peak, dur); o.connect(g); g.connect(dest); o.start(t); o.stop(t + dur + 0.1);
   }
   var A = HW.Audio = {
     init: init,
     ready: function () { return !!ctx; },
     ctx: function () { return ctx; },
-    setSfx: function (v) { sfxV = v; if (sfx) { sfx.gain.value = v; amb.gain.value = v * 0.35; } },
-    setMusic: function (v) { musV = v; if (mus) mus.gain.setTargetAtTime(v * 0.5, now(), 0.3); },
-    setMute: function (m) { muted = !!m; if (out) out.gain.setTargetAtTime(muted ? 0 : 1, now(), 0.02); },
+    setSfx: function (v) { sfxV = v; if (mix) mix.set(sfxV, musV); },
+    setMusic: function (v) { musV = v; if (mix) mix.set(sfxV, musV); },
+    setMute: function (m) { muted = !!m; if (mix) mix.mute(muted); },
     // an axe in wood: a dull knock and a woody crack; a distance (0 = here) makes far chops quieter
     chop: function (far) {
       if (!live()) return; var t = now(), v = 1 / (1 + (far || 0) * 0.15);
@@ -141,6 +138,15 @@
       tone(sfx, t + 0.85, 98, 1.2, 'sine', 0.3, 0.02, 65);
     }
   };
+
+  // the crew's work, and what it brings in, comes nonstop later on: these get quieter the faster they come (your own chops, close by, hardly).
+  // BIG: the music makes room for them
+  var OFTEN = { chop: [0.05, 0.3], thud: [0.12, 0.3], till: [0.08, 0.3], coin: [0.05, 0.2], knock: [0.05, 0.15], drop: [0.03, 0.08], jingle: [0.025, 0.04] };
+  Object.keys(OFTEN).forEach(function (k) {
+    var play = A[k], o = OFTEN[k];
+    A[k] = function (x, far) { if (!live()) return; var own = k === 'chop' && !x, v = mix.again(own ? 'mine' : k, o[0], own ? 0.05 : o[1]); if (!v) return; lv = v; pb = mix.bend; try { play(x, far); } finally { lv = pb = 1; } };
+  });
+  ['milestone', 'rare', 'tada', 'fanfare', 'legacy'].forEach(function (k) { var play = A[k]; A[k] = function () { if (live()) mix.duck(); play.apply(A, arguments); }; });
 
   // ---- music: a soft pad that drifts between four chords, and a plucked tune over it
   var SCALE = [0, 2, 4, 7, 9, 12, 14, 16, 19];          // major pentatonic, two octaves

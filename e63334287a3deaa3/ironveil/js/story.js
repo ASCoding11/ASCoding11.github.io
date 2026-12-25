@@ -12,6 +12,10 @@
    beachhead has one road, through Les Quatre-Chemins (6); an order found there names the corps headquarters in the
    Château de Mérival (7). Six months later the same men, fewer, are in the Ardennes in the snow (8).
 
+   The films are short (17 to 27 seconds) and say only what you need to follow the campaign; the Story screen has the
+   longer telling for whoever wants it (an owner's wish, 25 December 2026: less story, and all of it skippable). Skipping
+   one goes to its slide, MO.story.briefs: a title, what happened, why it matters, and last what to do (js/cine.js).
+
    A film is a function of the level (so it can read the start point and the targets) that returns { shots: [...] }; the
    coordinates in it are that mission's own map (x east, z south, metres), so a map that moves things must move its film. */
 (function () {
@@ -37,6 +41,18 @@
         after: 'The plans crossed the Channel by noon. When the counter-attack came two days later, the guns were waiting for it. Normandy was over for the section.' },
       radiomast: { before: 'Six months on. The section that landed twelve strong is five, and it is snowing in the Ardennes. The enemy\'s last offensive has broken through the forest, and a signals compound in the woods is calling his guns down on your line. The same men, the same kind of night, one more thing to break.',
         after: 'The mast is down. The guns were blind until dawn, and by dawn the line had held.' }
+    },
+    /* the slide a skipped film goes to: three short lines at most, the last one the job (when: what stands over the title, the mission's own place and time if left out) */
+    briefs: {
+      nightdrop: { title: 'Operation Midnight', lines: ['Flak cut your glider loose three miles short. You came down beside a hamlet.', 'Its three guns are shooting down the second wave.', 'Destroy all three guns.'] },
+      bridge: { title: 'The only bridge', lines: ['The landings need a road inland. No other bridge for ten miles will carry a tank.', 'They have wired this one to blow.', 'Cut the wires on both charges, then hold the bridge.'] },
+      railyard: { title: 'Marcel\'s train', lines: ['Marcel drives for the Resistance. He brought you to a train full of fuel.', 'It is for the tanks that will attack the beaches.', 'Set three charges on the tank wagons, then get to his truck.'] },
+      clocktower: { title: 'Marcel\'s crossing', lines: ['Marcel is carrying the plans of every gun on this coast.', 'To hand them over he has to walk across a guarded square.', 'Get up the clock tower and shoot anyone who goes for him.'] },
+      battery: { title: 'The guns on the dunes', lines: ['Marcel\'s plans led you here: four heavy guns, shelling the beach where our ships unload.', 'The ships come back at first light.', 'Get through the wire and destroy all four guns.'] },
+      crossroads: { title: 'The road north', lines: ['Their tanks are gathering to cut the beachhead in two. Their only road runs through this village.', 'Abbott and Reyes are all that is left of the men holding it.', 'Hold the crossroads until the relief column comes.'] },
+      chateau: { title: 'Behind their line', lines: ['The tanks at the crossroads were sent from this house.', 'The plans for their next attack are in the general\'s safe.', 'Get in quietly, take the plans, and meet Marcel at the back gate.'] },
+      radiomast: { title: 'Six months later', lines: ['It is December. Of the twelve who landed, five are left.', 'A radio in these woods is calling shells down on your line.', 'Destroy the transmitter in the bunker, then drop the mast.'] },
+      end: { title: 'The twelve', when: 'June to December 1944', lines: ['The mast is down, and the line held.', 'Twelve of you landed in June. Five are left: Rowan, Dunning, Hale, Marsh and Reyes.', 'The ships came in, and the bridge is still standing.'] }
     }
   };
   if (!C) return;
@@ -69,22 +85,25 @@
 
   // ------------------------------------------------------------------------------------------ 1. Night Drop
   C.film('nightdrop', (L) => {
-    const guns = L.targets.map((t) => [t.x, t.z]), sp = L.spawn, GX = -70, GY = 175;
+    const guns = L.targets.map((t) => [t.x, t.z]), sp = L.spawn, GX = -70, GY = 175, FLY = 5.5;      // (FLY: seconds on the rope before the flak hits)
     let gl = null, tug = null, rope = null, others = [];
     const gz = (t) => 300 - t * 46;        // the glider's place along its run north, t seconds into the flight
     const setRope = () => { const p = rope.geometry.attributes.position; p.setXYZ(0, gl.position.x, gl.position.y + 0.2, gl.position.z + 6.5); p.setXYZ(1, tug.position.x, tug.position.y - 0.4, tug.position.z - 9); p.needsUpdate = true; };
-    /* the one shot from high up: the ground is a 700 m square, whose corner showed against black, so it is four times as wide while the shot
-       lasts; and the searchlights are out, or the foot of each beam hangs in the air */
+    /* the one shot that looks down on the hamlet: the ground is a 700 m square, whose corner showed against black, so it is four times as wide while the shot
+       lasts; and the searchlights are out, or the foot of each beam hangs in the air. On the rope the ground is not drawn at all (sea):
+       a corner of it lay under the glider as a pale slab, and below you is the sea at night */
+    const sea = (on) => { MO.ground.mesh.visible = !on; };
     const high = (on) => { const g = MO.ground.mesh, k = on ? 4 : 1; if (g.matrix.elements[0] !== k) { g.matrix.elements[0] = g.matrix.elements[10] = k; g.matrixWorldNeedsUpdate = true; } for (const q of L.beams || []) q.visible = !on; };
     return { music: 0.55, shots: [
-      { t: 7.5, map: { sheet: 'channel', from: 'airfield', via: ['coast'], to: 'nightdrop', show: ['dz'], mark: ['coast', 0.7, 'Tow rope cut'], kicker: '5 June 1944, 23:10', title: 'Operation Midnight' }, fadeIn: 0.8, fadeOut: 0.5,
-        cap: [[0.7, 'They gave us one night to break the guns behind the beaches. Twelve men and one glider.'], [4.4, 'We never reached the landing zone.']] },
-      { t: 8, fadeIn: 0.7, slug: 'Over the coast of Normandy. 6 June 1944, 01:31', cam: [0, 0, 0], look: [0, 0, 0], fov: [42, 46],
-        cap: [[0.8, 'Chalk Seven. A plywood glider on the end of a rope, over a coast full of guns.']],
+      { t: 5.5, map: { sheet: 'channel', from: 'airfield', via: ['coast'], to: 'nightdrop', show: ['dz'], mark: ['coast', 0.7, 'Tow rope cut'], kicker: '5 June 1944, 23:10', title: 'Operation Midnight' }, fadeIn: 0.8, fadeOut: 0.5,
+        cap: [[0.7, 'One night to break the guns behind the beaches. Twelve men, one glider.']] },
+      { t: FLY, fadeIn: 0.7, slug: 'Over the coast of Normandy. 6 June 1944, 01:31', cam: [0, 0, 0], look: [0, 0, 0], fov: [42, 46],
+        cap: [[0.7, 'A plywood glider on the end of a rope, over a coast full of guns.']],
         on: (S) => {
           gl = S.prop(gliderParts, { cast: false }); tug = S.add(PR.plane(MO.R.scene)); tug.visible = true; others = [0, 1].map(() => { const p = S.add(PR.plane(MO.R.scene)); p.visible = true; return p; });
           const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3)); rope = S.add(new THREE.Line(geo, new THREE.LineBasicMaterial({ color: 0x8a8672 }))); rope.frustumCulled = false; rope.material.userData = {}; rope.userData.ownMat = true;
-          S.v.eng = S.loop('tank_engine'); S.v.ft = 0; },
+          S.v.eng = S.loop('tank_engine'); S.v.ft = 0; sea(true); },
+        off: () => sea(false),
         tick: (S, k, dt, t) => {
           const z = gz(t), bob = Math.sin(t * 1.3) * 0.5; fly(gl, GX, GY + bob, z, PI, 0.02, Math.sin(t * 0.9) * 0.04); fly(tug, GX + Math.sin(t * 0.7) * 0.8, GY + 6, z - 62, PI, 0, 0); setRope();
           others.forEach((p, i) => fly(p, GX + (i ? 120 : -95), GY + (i ? 30 : -18), z - 160 + i * 240, PI, 0, 0));
@@ -93,10 +112,11 @@
           every(S, 'fs', dt, 1.1, () => S.sfx('flak', { x: GX, y: 20, z: z - 60, vol: 0.5 })); every(S, 'fb', dt, 1.6, () => S.sfx('explosion_far', { x: GX + rr(40), y: GY, z: z - 80, vol: 0.45 }));
           S.v.eng.set(tug.position.x, tug.position.y, tug.position.z, 0.9, 1.5); F().shake = Math.max(F().shake, 0.1);
         } },
-      { t: 5.2, cam: [0, 0, 0], look: [0, 0, 0], fov: 46,
-        cap: [[1.5, 'The flak found our tug three miles short. The rope went slack, and then it was gone.']],
+      { t: 4.8, cam: [0, 0, 0], look: [0, 0, 0], fov: 46,
+        cap: [[1.2, 'The flak hit our tug three miles short, and the rope went.']],
+        on: () => sea(true),
         tick: (S, k, dt, t) => {
-          const T0 = 8 + t, z = gz(T0), hit = t > 0.9, h = Math.max(0, t - 0.9), cam = MO.R.camera;
+          const T0 = FLY + t, z = gz(T0), hit = t > 0.9, h = Math.max(0, t - 0.9), cam = MO.R.camera;
           if (hit && !S.v.hit) { S.v.hit = true; rope.visible = false; F().add.add({ x: tug.position.x + 3, y: tug.position.y, z: tug.position.z, life: 0.4, size: 22, grow: 90, r: 6, g: 4, b: 1.6 }); F().shake = 0.9; S.sfx('explosion', { x: tug.position.x, y: tug.position.y, z: tug.position.z, vol: 0.9 }); S.sfx('hit_wood', { vol: 0.9 }); }
           fly(gl, GX - h * h * 1.2, GY - h * h * 1.6, z, PI + h * 0.05, -h * 0.07, hit ? -0.1 - h * 0.09 : 0);
           fly(tug, GX + h * h * 3.2, GY + 6 - h * h * 2.6, z - 62 - h * 6, PI - h * 0.09, -h * 0.08, h * 0.22); if (!hit) setRope();
@@ -106,9 +126,9 @@
           cam.position.set(GX - 12 - h * 1.5, GY + 4 - h * h * 1.2, z + 20); cam.lookAt(gl.position.x + 3, gl.position.y + 1, z - 26); MO.player.pos.set(cam.position.x, 0, cam.position.z);
           every(S, 'ft', dt, 0.14, () => { const g = guns[Math.floor(R() * guns.length)]; flakAt(S, g[0], g[1], GX + 20 + rr(40), GY + rr(16), z - 50 - R() * 140, 30); }); bursts(S, dt);
           S.v.eng.set(tug.position.x, tug.position.y, tug.position.z, hit ? Math.max(0, 0.9 - h * 0.25) : 0.9, hit ? 1.5 - h * 0.12 : 1.5);
-        }, off: (S) => { tug.visible = false; others.forEach((p) => { p.visible = false; }); S.v.eng.set(0, 0, 0, 0, 1); } },
-      { t: 4.6, fadeIn: 0.25, cam: [0, 0, 0], look: [0, 0, 0], fov: [50, 62],
-        cap: [[0.3, 'Nobody steers a glider with no tow. You pick a field, and you hope.']],
+        }, off: (S) => { sea(false); tug.visible = false; others.forEach((p) => { p.visible = false; }); S.v.eng.set(0, 0, 0, 0, 1); } },
+      { t: 4.2, fadeIn: 0.25, cam: [0, 0, 0], look: [0, 0, 0], fov: [50, 62],
+        cap: [[0.3, 'You pick a field, and you hope.']],
         tick: (S, k, dt, t) => {
           const e = k * 0.8 + k * k * 0.2, x0 = sp.x + 62, z0 = sp.z + 150, x1 = sp.x - 3, z1 = sp.z - 8, dl = Math.hypot(x1 - x0, z1 - z0), dx = (x1 - x0) / dl, dz = (z1 - z0) / dl;
           const x = lerp(x0, x1, e), y = lerp(58, 2.4, Math.pow(e, 0.85)), z = lerp(z0, z1, e), wob = Math.sin(t * 2.6) * 0.08 * (1 - e * 0.5);
@@ -117,19 +137,19 @@
           const cam = MO.R.camera; cam.position.set(x - dx * 25 + dz * 3, y + 6.5 - e * 2.5, z - dz * 25 - dx * 3); cam.lookAt(x + dx * 16, y - 3, z + dz * 16); cam.rotateZ(wob * 0.6); MO.player.pos.set(cam.position.x, 0, cam.position.z); F().shake = Math.max(F().shake, 0.15 + k * k * 0.75);
           every(S, 'ft', dt, 0.3, () => { const g = guns[Math.floor(R() * guns.length)]; flakAt(S, g[0], g[1], rr(80), 150 + rr(30), rr(80), 40); }); bursts(S, dt);
         }, off: (S) => { gl.visible = false; high(false); } },
-      { t: 2.6, black: true, slug: L.def.stamp, on: (S) => { S.sfx('melee_wall', { vol: 1 }); S.sfx('hit_wood', { vol: 1 }); S.sfx('explosion', { vol: 0.5, pitch: 0.7 }); F().shake = 1; }, tick: (S, k, dt, t) => { if (t > 0.35 && !S.v.c2) { S.v.c2 = true; S.sfx('hit_wood', { vol: 0.8, pitch: 0.8 }); S.sfx('melee_wall', { vol: 0.7, pitch: 0.7 }); } } },
-      { t: 6.5, ease: true, toPlayer: true, fadeIn: 2.4, cam: [sp.x + 0.5, 0.24, sp.z + 0.6], look: [-36, 1.6, 55], fov: 58, roll: [1.15, 0], capHold: true,
-        cap: [[1.2, 'I came to in wet grass with the glider burning beside me. Somewhere close, the guns we had come to kill were still firing.']],
+      { t: 1.8, black: true, slug: L.def.stamp, on: (S) => { S.sfx('melee_wall', { vol: 1 }); S.sfx('hit_wood', { vol: 1 }); S.sfx('explosion', { vol: 0.5, pitch: 0.7 }); F().shake = 1; }, tick: (S, k, dt, t) => { if (t > 0.35 && !S.v.c2) { S.v.c2 = true; S.sfx('hit_wood', { vol: 0.8, pitch: 0.8 }); S.sfx('melee_wall', { vol: 0.7, pitch: 0.7 }); } } },
+      { t: 5.5, ease: true, toPlayer: true, fadeIn: 1.8, cam: [sp.x + 0.5, 0.24, sp.z + 0.6], look: [-36, 1.6, 55], fov: 58, roll: [1.15, 0], capHold: true,
+        cap: [[0.9, 'I came to beside the wreck. Close by, the guns we had come for were still firing.']],
         tick: (S, k, dt) => { every(S, 'ft', dt, 0.5, () => { const g = guns[Math.floor(R() * guns.length)]; flakAt(S, g[0], g[1], rr(80), 150 + rr(30), rr(80), 40); }); bursts(S, dt); every(S, 'fs', dt, 2.2, () => S.sfx('flak', { x: guns[0][0], y: 3, z: guns[0][1], vol: 0.6 })); } }
     ] };
   });
 
-  // ------------------------------------------------------------------------------------------ the shots most films share
+  // ------------------------------------------------------------------------------------------ the shots the films share
   /* a point given from where the mission starts: f metres ahead of the way you face there, r metres to your right */
   const pt = (L, f, r) => { const s = L.spawn, yaw = s.yaw || 0, fx = -Math.sin(yaw), fz = -Math.cos(yaw); return [s.x + fx * f - fz * (r || 0), s.z + fz * f + fx * (r || 0)]; };
   /* the nearest place to x, z that a man can stand */
   const free = (x, z) => { const Ph = MO.phys; for (let r = 0; r < 9; r += 0.7) for (let k = 0; k < (r ? 12 : 1); k++) { const a = k / 12 * PI * 2, px = x + Math.sin(a) * r, pz = z + Math.cos(a) * r; if (Ph.walkable(px, pz) && !Ph.blocked(px, 0, pz, 0.34, 1.7)) return [px, pz]; } return [x, z]; };
-  const mapShot = (m, cap, t) => ({ t: t || 7, map: m, fadeIn: 0.8, fadeOut: 0.5, slug: '', cap: cap });
+  const mapShot = (m, cap, t) => ({ t: t || 5.5, map: m, fadeIn: 0.8, fadeOut: 0.5, slug: '', cap: cap });
   /* one of the mission's title views, drifting d metres toward what it looks at (or along `to`) */
   const viewShot = (v, o) => { const dx = v[3] - v[0], dy = v[4] - v[1], dz = v[5] - v[2], l = Math.hypot(dx, dy, dz) || 1, d = o.d === undefined ? 2.5 : o.d;
     return Object.assign({ t: 7, fadeIn: 0.7, fov: [50, 47], cam: [v[0], v[1], v[2], v[0] + dx / l * d + (o.sx || 0), v[1] + dy / l * d + (o.sy || 0), v[2] + dz / l * d + (o.sz || 0)], look: [v[3], v[4], v[5]] }, o); };
@@ -158,99 +178,96 @@
       off: (S) => { S.drop(men); } }, o); };
   /* the last shot: from behind and above the start point down into your own eyes */
   const arrive = (L, o) => { const c = pt(L, -(o.back || 7), o.r === undefined ? 2.4 : o.r), l = pt(L, 14, 0);
-    return Object.assign({ t: 5.5, ease: true, toPlayer: true, squad: true, fadeIn: 0.7, fov: 50, capHold: true, cam: [c[0], (o.h || 3.4) + (L.spawn.y || 0), c[1]], look: [l[0], 1.3, l[1]] }, o); };
+    return Object.assign({ t: 4.8, ease: true, toPlayer: true, squad: true, fadeIn: 0.7, fov: 50, capHold: true, cam: [c[0], (o.h || 3.4) + (L.spawn.y || 0), c[1]], look: [l[0], 1.3, l[1]] }, o); };
   /* someone stands in front of you and says his piece, then goes: seen over your shoulder */
   const talkShot = (L, o) => { let who = null; const at = free.apply(null, pt(L, o.f || 4.2, o.r || 0.8)), away = o.away || pt(L, 16, 5), c = pt(L, 0.6, -0.7), s = L.spawn;
-    return Object.assign({ t: 7.5, fadeIn: 0.7, fov: [42, 40], cam: [c[0], (s.y || 0) + 1.62, c[1], c[0], (s.y || 0) + 1.6, c[1]], look: [at[0], 1.5, at[1]],
+    return Object.assign({ t: 6.2, fadeIn: 0.7, fov: [42, 40], cam: [c[0], (s.y || 0) + 1.62, c[1], c[0], (s.y || 0) + 1.6, c[1]], look: [at[0], 1.5, at[1]],
       on: (S) => { who = S.actor(o.kind || 'c', at[0], at[1], Math.atan2(s.x - at[0], s.z - at[1])); },
-      tick: (S, k, dt, t) => { if (t > (o.leave || 5.4) && !S.v.left) { S.v.left = true; S.go(who, [free(away[0], away[1])], 1.6); } const cam = MO.R.camera; cam.lookAt(who.x, who.y + 1.5, who.z); },
+      tick: (S, k, dt, t) => { if (t > (o.leave || 4.7) && !S.v.left) { S.v.left = true; S.go(who, [free(away[0], away[1])], 1.6); } const cam = MO.R.camera; cam.lookAt(who.x, who.y + 1.5, who.z); },
       off: (S) => { S.drop([who]); } }, o); };
 
   // ------------------------------------------------------------------------------------------ 2. Bridge at Dawn
   C.film('bridge', (L) => { const V = L.def.views; return { shots: [
     mapShot({ sheet: 'normandy', from: 'nightdrop', to: 'bridge', done: ['nightdrop'], show: ['beach'], kicker: '6 June 1944, 03:50', title: 'Four miles of hedgerow' },
-      [[0.7, 'The guns were quiet. Now the landings needed a road inland, and the road needed a bridge.']]),
-    walkShot(L, { f0: -19, f1: -7, slug: 'Normandy. 6 June 1944, 05:40', cap: [[0.8, 'The others stayed to hold the guns. Hale, Marsh and I walked until the sky went grey.']] }),
-    viewShot(V[1], { t: 8, d: 5, cap: [[0.6, 'One low stone bridge, the only one for ten miles that would carry a tank.'], [4.3, 'They had it wired to blow, and a machine gun looking straight down it.']] }),
-    arrive(L, { cap: [[0.8, 'We would go in along the river bank.']] })
+      [[0.7, 'The guns were quiet. Now the landings needed a road inland.']]),
+    viewShot(V[1], { t: 7.5, d: 5, slug: 'Normandy. 6 June 1944, 05:40', cap: [[0.6, 'The only bridge for ten miles that would carry a tank.'], [4.1, 'They had it wired to blow.']] }),
+    arrive(L, { cap: [[0.7, 'Hale, Marsh and I would go in along the river bank.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ 3. Rail Yard
   C.film('railyard', (L) => { const V = L.def.views; let lor = null; return { shots: [
     mapShot({ sheet: 'normandy', from: 'bridge', to: 'railyard', done: ['nightdrop', 'bridge'], kicker: '6 June 1944, 22:40', title: 'Marcel\'s lorry' },
-      [[0.7, 'A Frenchman in a baker\'s lorry found us at the bridge. His name was Marcel.'], [4.2, 'He said there was a train we ought to see.']]),
-    { t: 6.5, fadeIn: 0.7, fov: [40, 44], slug: 'Normandy. 7 June 1944, 01:05', cam: [-46, 1.25, 29.2, -46, 1.35, 29.2], look: [0, 1.4, 27.6],
-      cap: [[0.8, 'He drove us through his own town with the lamps out, past the men who were looking for him.']],
+      [[0.7, 'A Frenchman called Marcel found us at the bridge. He knew of a train.']]),
+    { t: 5.5, fadeIn: 0.7, fov: [40, 44], slug: 'Normandy. 7 June 1944, 01:05', cam: [-46, 1.25, 29.2, -46, 1.35, 29.2], look: [0, 1.4, 27.6],
+      cap: [[0.7, 'He drove us through his own town with the lamps out.']],
       on: (S) => { lor = lorry(S, 'paint_field'); S.v.eng = S.loop('tank_engine'); },
-      tick: (S, k) => { const e = MO.smoother(Math.min(1, k * 1.25)); drive(lor, 58, 27.6, -30, 27.6, e, k < 0.8); MO.R.camera.lookAt(lor.position.x, 1.5, lor.position.z); S.v.eng.set(lor.position.x, 1.2, lor.position.z, 0.7 * (1 - MO.sat((k - 0.75) * 4)), 1.7 - e * 0.6); },
+      tick: (S, k) => { const e = MO.smoother(Math.min(1, k * 1.25)); drive(lor, 34, 27.6, -30, 27.6, e, k < 0.8); MO.R.camera.lookAt(lor.position.x, 1.5, lor.position.z); S.v.eng.set(lor.position.x, 1.2, lor.position.z, 0.7 * (1 - MO.sat((k - 0.75) * 4)), 1.7 - e * 0.6); },
       off: (S) => { S.v.eng.set(0, 0, 0, 0, 1); lor.visible = false; } },
-    viewShot(V[0], { t: 8, d: 6, cap: [[0.6, 'Six tank wagons of fuel behind an engine with steam up.'], [4.2, 'Enough to move every tank between here and the coast.']] }),
-    arrive(L, { cap: [[0.8, 'Marcel would wait behind the engine shed. We went in through the gardens.']] })
+    viewShot(V[0], { t: 5.5, d: 5, cap: [[0.6, 'Six wagons of fuel, for every tank between here and the coast.']] }),
+    arrive(L, { cap: [[0.7, 'Marcel would wait behind the engine shed.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ 4. The Clocktower
   C.film('clocktower', (L) => { const V = L.def.views; return { shots: [
     mapShot({ sheet: 'normandy', from: 'railyard', to: 'clocktower', done: ['nightdrop', 'bridge', 'railyard'], kicker: '8 June 1944, 21:15', title: 'The market town' },
-      [[0.7, 'Marcel had not come to us only about the train.'], [3.6, 'In his coat were the plans of every gun on that coast.']]),
-    viewShot(V[0], { t: 8, d: 3, sy: 1.2, slug: 'Normandy. 8 June 1944, 21:30', cap: [[0.6, 'The people who could get them to England were on the far side of a market square.'], [4.4, 'Every corner of it was watched.']] }),
+      [[0.7, 'In Marcel\'s coat were the plans of every gun on that coast.']]),
+    viewShot(V[0], { t: 6.8, d: 3, sy: 1.2, slug: 'Normandy. 8 June 1944, 21:30', cap: [[0.6, 'The people who needed them were across a market square.'], [3.9, 'Every corner of it was watched.']] }),
     talkShot(L, { cap: [[0.9, 'I cross at twenty to ten. If I do not reach the far side, burn what is in my coat.', 'Marcel']] }),
-    arrive(L, { squad: false, cap: [[0.8, 'I would be in the clock tower, with the rifle.']] })
+    arrive(L, { squad: false, cap: [[0.7, 'I would be in the clock tower, with the rifle.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ 5. The Battery
   C.film('battery', (L) => { const V = L.def.views, G = L.targets.filter((t) => t.kind === 'coastGun'); return { shots: [
     mapShot({ sheet: 'normandy', from: 'clocktower', to: 'battery', done: ['nightdrop', 'bridge', 'railyard', 'clocktower'], show: ['beach'], kicker: '9 June 1944, 02:30', title: 'The guns on the dunes' },
-      [[0.7, 'Marcel\'s plans showed four heavy guns in concrete on the dunes.'], [3.8, 'They were still shelling the beach where our supply ships unloaded.']]),
-    { t: 8, fadeIn: 0.7, fov: [52, 48], slug: 'The coast of Normandy. 9 June 1944, 02:55', cam: [G[3].x + 30, 9, G[3].z + 30, G[3].x + 24, 8, G[3].z + 26], look: [G[1].x, 3, G[1].z + 6],
-      cap: [[0.8, 'The ships would be back at first light.'], [4, 'So the guns had until first light.']],
+      [[0.7, 'Marcel\'s plans showed four heavy guns, shelling the beach where our ships unloaded.']], 6),
+    { t: 6.8, fadeIn: 0.7, fov: [52, 48], slug: 'The coast of Normandy. 9 June 1944, 02:55', cam: [G[3].x + 30, 9, G[3].z + 30, G[3].x + 24, 8, G[3].z + 26], look: [G[1].x, 3, G[1].z + 6],
+      cap: [[0.7, 'The ships would be back at first light.'], [3.6, 'So the guns had until first light.']],
       tick: (S, k, dt) => { every(S, 'gf', dt, 1.5, () => { const g = G[Math.floor(R() * G.length)], x = g.x, z = g.z + 8.5; F().add.add({ x: x, y: 3, z: z, life: 0.16, size: 9, grow: 60, r: 6, g: 4.4, b: 2.2 }); F().light(x, 3.5, z, [1, 0.75, 0.45], 40, 60, 0.14);
         for (let i = 0; i < 5; i++) F().smoke.add({ x: x + rr(1.5), y: 3 + rr(1), z: z + 2 + R() * 4, vx: rr(1), vy: 0.8, vz: 5 + R() * 5, life: 3 + R() * 2, size: 3, grow: 3, r: 0.12, g: 0.11, b: 0.1, a: 0.4, fade: 1 });
         S.sfx('tank_gun', { x: x, y: 3, z: z, vol: 1, pitch: 0.7 }); F().shake = Math.max(F().shake, 0.35); }); } },
-    walkShot(L, { f0: -17, f1: -6, n: 3, cap: [[0.8, 'Dunning brought the radio up to the wire himself. The rest was for Hale, Marsh and me.']] }),
-    arrive(L, { cap: [[0.8, 'Through the wire, along the trench, and a charge on every breech.']] })
+    arrive(L, { cap: [[0.7, 'Through the wire, along the trench, and a charge on every breech.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ 6. The Crossroads
   C.film('crossroads', (L) => { const V = L.def.views, s = L.spawn; let lor = null; return { shots: [
     mapShot({ sheet: 'normandy', from: 'battery', via: ['sea', 'beach'], to: 'crossroads', done: ['nightdrop', 'bridge', 'railyard', 'clocktower', 'battery'], kicker: '11 June 1944, 04:50', title: 'The road north' },
-      [[0.7, 'A boat off the beach, a day asleep in a barn, and a lorry back to the war.'], [4.2, 'Their armour was gathering to cut the beachhead in two. It had one road.']], 7.5),
-    { t: 7, fadeIn: 0.7, fov: [38, 44], slug: L.def.stamp, cam: [s.x + 3.4, 1.3, s.z - 9, s.x + 3.8, 1.5, s.z - 8], look: [s.x, 1.4, s.z - 40],
-      cap: [[0.8, 'It ran through Les Quatre-Chemins, a village where four roads met.']],
+      [[0.7, 'Their tanks were gathering to cut the beachhead in two. They had one road.']], 6),
+    { t: 5.5, fadeIn: 0.7, fov: [38, 44], slug: L.def.stamp, cam: [s.x + 3.4, 1.3, s.z - 9, s.x + 3.8, 1.5, s.z - 8], look: [s.x, 1.4, s.z - 40],
+      cap: [[0.7, 'It ran through Les Quatre-Chemins, a village where four roads met.']],
       on: (S) => { lor = lorry(S, 'paint_olive', true); S.v.eng = S.loop('tank_engine'); },
       tick: (S, k) => { const e = MO.smoother(Math.min(1, k * 1.2)); drive(lor, s.x - 0.4, s.z - 58, s.x - 0.4, s.z - 17, e, k < 0.8); MO.R.camera.lookAt(lor.position.x, 1.5, lor.position.z); S.v.eng.set(lor.position.x, 1.2, lor.position.z, 0.7 * (1 - MO.sat((k - 0.8) * 5)), 1.7 - e * 0.6); },
       off: (S) => { S.v.eng.set(0, 0, 0, 0, 1); } },
-    viewShot(V[0], { t: 7.5, d: 4, squad: true, cap: [[0.6, 'Abbott and Reyes had held it for two days.'], [3.8, 'There had been more of them when they started.']] }),
-    arrive(L, { cap: [[0.8, 'We had until the relief column came up the north road. So did they.']] })
+    viewShot(V[0], { t: 6.5, d: 4, squad: true, cap: [[0.6, 'Abbott and Reyes had held it for two days.'], [3.4, 'There had been more of them when they started.']] }),
+    arrive(L, { cap: [[0.7, 'We had to hold it until the relief column came.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ 7. The Château
   C.film('chateau', (L) => { const V = L.def.views; return { shots: [
     mapShot({ sheet: 'normandy', from: 'crossroads', to: 'chateau', done: ['nightdrop', 'bridge', 'railyard', 'clocktower', 'battery', 'crossroads'], kicker: '13 June 1944, 00:40', title: 'Behind their line' },
-      [[0.7, 'One of their officers at the crossroads had carried an order.'], [3.8, 'It came from a château a few kilometres behind their line.']]),
-    viewShot(V[1], { t: 8.5, d: 5, slug: L.def.stamp, cap: [[0.6, 'A corps headquarters. The plans for their next attack were in the general\'s safe.'], [4.6, 'Nobody had asked us to go. Dunning said that was because nobody thought anyone would.']] }),
+      [[0.7, 'The tanks at the crossroads had been sent from a château behind their line.']]),
+    viewShot(V[1], { t: 6, d: 4, slug: L.def.stamp, cap: [[0.6, 'The plans for their next attack were in the general\'s safe.']] }),
     talkShot(L, { cap: [[0.9, 'The breach in the wall is where I told you. I will have the car at the back gate.', 'Marcel']] }),
-    arrive(L, { cap: [[0.8, 'Marcel had driven supplies to that house for years. He knew its kitchen door.']] })
+    arrive(L, { cap: [[0.7, 'We would go in by the kitchen door.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ 8. The Radio Mast
   C.film('radiomast', (L) => { const V = L.def.views; return { music: 0.5, shots: [
     mapShot({ sheet: 'ardennes', from: 'lines', to: 'radiomast', show: ['guns'], kicker: '22 December 1944, 02:00', title: 'Six months later' },
-      [[0.7, 'Six months later, and a long way east. Twelve of us had landed in June. Five were left.'], [4.8, 'Their last offensive had come through the forest, and something in these woods was telling their guns where we were.']], 9),
-    walkShot(L, { t: 8, f0: -20, f1: -7, speed: 1.2, slug: L.def.stamp, cap: [[0.8, 'We walked in through the snow. Hale and Marsh would wait at the treeline until it got loud.']] }),
-    viewShot(V[0], { t: 8, d: 5, cap: [[0.6, 'A mast, a bunker, a searchlight.'], [3.6, 'The same men, the same kind of night. One more thing to break.']],
+      [[0.7, 'December, in the Ardennes. Twelve of us had landed in June. Five were left.']], 6),
+    viewShot(V[0], { t: 6.8, d: 5, slug: L.def.stamp, cap: [[0.6, 'A radio in these woods was telling their guns where we were.']],
       tick: (S, k, dt) => { every(S, 'af', dt, 2.4, () => { const x = rr(90), z = -200 - R() * 60; F().add.add({ x: x, y: 20 + R() * 20, z: z, life: 0.35, size: 60, grow: 120, r: 2.2, g: 2, b: 1.8 }); S.sfx('explosion_far', { x: x, y: 10, z: z, vol: 0.6, delay: 0.7 }); }); } }),
-    arrive(L, { squad: false, cap: [[0.8, 'I went in alone.']] })
+    arrive(L, { squad: false, cap: [[0.7, 'Hale and Marsh would wait at the treeline. I went in alone.']] })
   ] }; });
 
   // ------------------------------------------------------------------------------------------ the end of it
   /* The film that closes the campaign, after mission 8 (main.js plays it before the grade; the Story screen has it again).
-     The count is kept with the rest of the story: twelve landed; four were lost where the glider came down, Finn and Cole at
+     The film gives only the count, five of twelve, kept with the rest of the story: twelve landed; four were lost where the glider came down, Finn and Cole at
      Les Quatre-Chemins (Abbott and Reyes were 'down to two' there), Abbott in the autumn; five are left. */
   C.film('end', (L) => { const V = L.def.views; return { music: 0.15, shots: [
-    viewShot(V[0], { t: 9, d: 4, fadeIn: 1.4, squad: false, slug: MO.T('The Ardennes. 22 December 1944, before dawn'), cap: [[1.2, 'Their guns were blind until dawn.'], [4.8, 'By dawn the line had held.']] }),
-    walkShot(L, { t: 9, f0: -18, f1: -6, n: 4, speed: 1.15, cap: [[0.8, 'We walked back the way we had come. Dunning switched the set off, and for once nobody had anything to say.']] }),
+    viewShot(V[0], { t: 7, d: 4, fadeIn: 1.2, squad: false, slug: MO.T('The Ardennes. 22 December 1944, before dawn'), cap: [[1, 'Their guns were blind until dawn.'], [3.9, 'By dawn the line had held.']] }),
+    walkShot(L, { t: 6.5, f0: -18, f1: -6, n: 4, speed: 1.15, cap: [[0.7, 'We walked back the way we had come.']] }),
     mapShot({ sheet: 'normandy', from: 'crossroads', to: 'chateau', done: ['nightdrop', 'bridge', 'railyard', 'clocktower', 'battery', 'crossroads'], kicker: 'June to December 1944', title: 'The twelve' },
-      [[0.8, 'Four of us never left the field where the glider came down.'], [4.6, 'Finn and Cole are at Les Quatre-Chemins. Abbott got as far as the autumn.'], [9, 'Rowan, Dunning, Hale, Marsh and Reyes. Five, out of twelve.']], 13),
-    { t: 11, black: true, slug: '', cap: [[1, 'Midnight was a small job, done in the dark, and it will not be in the histories.'], [6, 'But the ships came in, and the bridge is still standing.']] }
+      [[0.7, 'Twelve of us landed in June.'], [3.2, 'Rowan, Dunning, Hale, Marsh and Reyes. Five, out of twelve.']], 7.5),
+    { t: 7.5, black: true, slug: '', cap: [[0.7, 'It was a small job, and it will not be in the histories.'], [4, 'But the ships came in, and the bridge is still standing.']] }
   ] }; });
 })();

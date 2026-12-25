@@ -193,7 +193,6 @@ Thunder Run
 House of the Rising Sun
 The Rising Sun
 Children of the Sun
-Sundays and Cybele
 The Sundowners
 The Sun Shines Bright
 Kiss the Sky
@@ -347,3 +346,17 @@ Star in the Night
 Sunny Skies
 Sky Murder
 Destination Moonbase-Alpha
+
+[drop]
+never on sunday
+one wonderful sunday
+black sunday
+saturday night and sunday morning
+sunday in new york
+sunday in august
+sunday bloody sunday
+sunday woman
+saturday sunday and friday
+a sunday in the country
+sunday lovers
+bloody sunday

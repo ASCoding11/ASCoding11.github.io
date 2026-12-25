@@ -568,3 +568,189 @@ Yellow-legged buttonquail
 Houbara bustard
 Little bustard
 Great bustard
+
+[drop]
+wood hoopoe
+australian owlet nightjar
+green wood hoopoe
+new caledonian owlet nightjar
+feline owlet nightjar
+slate throated whitestart
+white headed wood hoopoe
+forest wood hoopoe
+violet wood hoopoe
+black billed wood hoopoe
+mountain owlet nightjar
+barred owlet nightjar
+starry owlet nightjar
+moluccan owlet nightjar
+wallaces owlet nightjar
+vogelkop owlet nightjar
+paria whitestart
+yellow crowned whitestart
+spectacled whitestart
+golden fronted whitestart
+brown capped whitestart
+white fronted whitestart
+white faced whitestart
+guaiquinima whitestart
+archbolds owlet nightjar
+tepui whitestart
+new zealand owlet nightjar
+grants wood hoopoe
+karimui owlet nightjar
+great eared nightjar
+black crowned crane
+crowned crane
+nene
+sunbittern
+laysan duck
+inca tern
+campbell teal
+brown teal
+auckland teal
+madagascar pochard
+berniers teal
+salvadoris teal
+andaman teal
+mascarene teal
+blue winged goose
+amsterdam wigeon
+mauritius sheldgoose
+reunion sheldgoose
+eatons pintail
+south georgia pintail
+barbary dove
+dusky turtle dove
+adamawa turtle dove
+malagasy turtle dove
+mauritian turtle dove
+rodrigues pigeon
+saint helena hoopoe
+black scimitarbill
+madagascar hoopoe
+bush stone curlew
+beach stone curlew
+double striped thick knee
+great stone curlew
+black honey buzzard
+long tailed honey buzzard
+barred honey buzzard
+philippine honey buzzard
+new zealand bittern
+forest bittern
+white crested bittern
+satanic nightjar
+malayan eared nightjar
+vauries nightjar
+nechisar nightjar
+philippine nightjar
+black shouldered nightjar
+andaman nightjar
+puerto rican nightjar
+jerdons nightjar
+brown nightjar
+cayenne nightjar
+ladder tailed nightjar
+white tailed nightjar
+collared nightjar
+montane nightjar
+archbolds nightjar
+blackish nightjar
+batess nightjar
+swallow tailed nightjar
+prigogines nightjar
+cuban nightjar
+long trained nightjar
+bonapartes nightjar
+star spotted nightjar
+pygmy nightjar
+white winged nightjar
+sulawesi nightjar
+salvadoris nightjar
+papuan nightjar
+yucatan nightjar
+yucatan poorwill
+tawny collared nightjar
+anthonys nightjar
+sombre nightjar
+donaldson smiths nightjar
+meess nightjar
+silky tailed nightjar
+roraiman nightjar
+palau nightjar
+solomons nightjar
+hispaniolan nightjar
+new caledonian nightjar
+ruwenzori nightjar
+todds nightjar
+timor nightjar
+madagascar nightjar
+slender tailed nightjar
+rufous bellied nighthawk
+least nighthawk
+band tailed nighthawk
+plain tailed nighthawk
+short tailed nighthawk
+tahiti sandpiper
+christmas sandpiper
+polynesian sandpiper
+moorea sandpiper
+tuamotu sandpiper
+nauru reed warbler
+bokikokiko
+nightingale reed warbler
+pitcairn reed warbler
+henderson reed warbler
+caroline reed warbler
+tuamotu reed warbler
+saipan reed warbler
+southern marquesan reed warbler
+northern marquesan reed warbler
+cook islands reed warbler
+rimatara reed warbler
+tahiti reed warbler
+pagan reed warbler
+moorea reed warbler
+aguiguan reed warbler
+mangareva reed warbler
+garretts reed warbler
+mountain yellow warbler
+papyrus yellow warbler
+african yellow warbler
+black wheatear
+white crowned wheatear
+red rumped wheatear
+hooded wheatear
+abyssinian wheatear
+humes wheatear
+arabian wheatear
+somali wheatear
+buff breasted wheatear
+mountain chat
+luzon water redstart
+tahiti swallow
+red sea cliff swallow
+white tailed swallow
+forest swallow
+white thighed swallow
+pacific swallow
+hill swallow
+golden swallow
+mangrove swallow
+white winged swallow
+white banded swallow
+black collared swallow
+andean swallow
+pale footed swallow
+tumbes swallow
+sri lanka swallow
+brown bellied swallow
+fiji woodswallow
+great woodswallow
+ivory backed woodswallow
+white backed woodswallow
+new zealand swan
+new zealand goose
+pomeranian goose
+pilgrim goose

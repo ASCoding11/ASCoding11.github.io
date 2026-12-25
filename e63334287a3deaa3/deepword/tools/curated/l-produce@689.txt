@@ -97,8 +97,6 @@ hass avocado
 yellow tomato
 parsnip root
 chinese white cabbage
-neep
-turnip cabbage
 mooli
 kaddu
 
@@ -151,3 +149,7 @@ mistletoe berry
 winterberry
 snowberry
 turnip
+potato
+rutabaga
+kohlrabi
+horseradish

@@ -88,3 +88,17 @@ moose
 toucan
 arctic hare
 prairie dog
+chimpanzee
+hedgehog
+chinchilla
+mosquito
+flamingo
+woodpecker
+capybara
+kookaburra
+anchovy
+king crab
+flatworm
+firefly
+marmoset
+mantella

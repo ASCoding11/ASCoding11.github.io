@@ -94,8 +94,6 @@ thumbnails
 optic nerves
 achilles tendons
 
-[deep]
-
 [add]
 # ---- more spellings for pairs the list already has
 eyes|eyeballs|eyeball|two eyes
@@ -286,14 +284,12 @@ Deltoid muscles
 Biceps brachii
 Triceps brachii
 Brachioradialis
-Thenar muscles
 Masseters|masseter muscles
 Temporalis muscles
 Sternocleidomastoid muscles
 Erector spinae
 Quadratus lumborum
 Cheek muscles|buccinators
-Zygomaticus muscles
 Palatine tonsils
 Sideburns
 Elbow pits
@@ -333,7 +329,6 @@ Axillary arteries
 Axillary nerves
 Musculocutaneous nerves
 Common peroneal nerves|common fibular nerves
-Saphenous veins|great saphenous veins
 Cephalic veins
 Basilic veins
 Internal carotid arteries
@@ -595,7 +590,6 @@ Renal capsules
 Renal cortices
 Renal medullas
 Adrenal veins
-Hypothenar muscles
 Medial menisci
 Lateral menisci
 Deltoid ligaments
@@ -609,7 +603,6 @@ Prepatellar bursae
 Subacromial bursae
 Trochanteric bursae
 Fat pads of the heel
-Knuckles of the thumb
 Popliteal fossae
 Cubital fossae
 Axillae
@@ -719,23 +712,19 @@ Pubofemoral ligaments
 Ischiofemoral ligaments
 Coracoclavicular ligaments
 Coracoacromial ligaments
-Glenohumeral ligaments
 Annular ligaments
 Transverse carpal ligaments
 Calcaneofibular ligaments
 Posterior talofibular ligaments
 Spring ligaments
-Patellar retinacula
 Infrapatellar fat pads
 Iliotibial tracts
 Clavicular notches
 Mandibular rami
-Coronoid processes
 Mental foramina
 Infraorbital foramina
 Supraorbital notches
 Styloid processes
-Pterygoid plates
 Jugular foramina
 Carotid canals
 Internal acoustic meatuses
@@ -757,7 +746,6 @@ Foramina ovale
 Foramina rotunda
 Foramina spinosa
 Nasolacrimal ducts
-Tarsal plates
 Optic radiations
 Lateral geniculate bodies
 Medial geniculate bodies
@@ -779,7 +767,6 @@ Vertebral veins
 Inferior epigastric arteries
 Superior epigastric arteries
 Deep femoral arteries
-Circumflex femoral arteries
 Superior pulmonary veins
 Inferior pulmonary veins
 Piriform recesses
@@ -822,14 +809,11 @@ Glenohumeral joints
 Humeroulnar joints
 Humeroradial joints
 Costoclavicular ligaments
-Medial epicondyles
-Lateral epicondyles
 Ischial spines
 Anterior superior iliac spines
 Posterior superior iliac spines
 Iliac fossae
 Greater sciatic notches
-Sciatic foramina
 Obturator membranes
 Pubic tubercles
 Scapular spines
@@ -846,7 +830,6 @@ Tibial shafts
 Fibular heads
 Calcaneal tuberosities
 Navicular tuberosities
-Zygomatic processes
 Superior nasal conchae
 Middle nasal conchae
 Iris sphincters
@@ -877,7 +860,6 @@ Costodiaphragmatic recesses
 Renal hila
 Renal sinuses
 Ureteric orifices
-Adrenal arteries
 Superior gluteal nerves
 Inferior gluteal nerves
 Superior gluteal arteries
@@ -892,7 +874,3 @@ Nasociliary nerves
 Frontal nerves
 Medial pectoral nerves
 Lateral pectoral nerves
-
-[drop]
-
-[show]

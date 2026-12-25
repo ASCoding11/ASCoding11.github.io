@@ -10,14 +10,11 @@
  */
 (function () {
   'use strict';
-  var A = {}, ctx = null, master, sfxBus, musBus, noiseBuf, started = false, last = {};
+  var A = {}, ctx = null, mix, sfxBus, musBus, noiseBuf, started = false, lv = 1, pb = 1;   // lv, pb: how loud and how high the sound being played now is (mix.again)
   var vol = { sfx: 0.7, music: 0.35 };
-  function curve(v) { return v <= 0 ? 0 : v * v; }
   A.set = function (sfx, music) {
     vol.sfx = sfx; vol.music = music;
-    if (!ctx) return;
-    sfxBus.gain.setTargetAtTime(curve(sfx), ctx.currentTime, 0.05);
-    musBus.gain.setTargetAtTime(curve(music) * 0.45, ctx.currentTime, 0.2);
+    if (ctx) mix.set(sfx, music);
   };
   A.ctx = function () { return ctx; };
   A.start = function () {
@@ -25,10 +22,7 @@
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     try { ctx = new AC(); } catch (e) { return; }
     started = true;
-    master = ctx.createGain(); master.gain.value = 0.9;
-    var comp = ctx.createDynamicsCompressor(); comp.threshold.value = -12; comp.ratio.value = 4;
-    master.connect(comp); comp.connect(ctx.destination);
-    sfxBus = ctx.createGain(); musBus = ctx.createGain(); sfxBus.connect(master); musBus.connect(master);
+    mix = window.Tycoon.mix(ctx, { sfx: 3.4, music: 6 }); sfxBus = mix.sfx; musBus = mix.music;   // the desk all three games share (tycoon.js)
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     var d = noiseBuf.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     A.set(vol.sfx, vol.music);
@@ -37,26 +31,30 @@
 
   function tone(type, f, t0, dur, g, bus, f2, att) {
     var o = ctx.createOscillator(), a = ctx.createGain();
-    o.type = type; o.frequency.setValueAtTime(f, t0);
-    if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g *= lv; o.type = type; o.frequency.setValueAtTime(f * pb, t0);
+    if (f2) o.frequency.exponentialRampToValueAtTime(f2 * pb, t0 + dur);
     a.gain.setValueAtTime(0.0001, t0); a.gain.exponentialRampToValueAtTime(g, t0 + (att || 0.005)); a.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     o.connect(a); a.connect(bus || sfxBus); o.start(t0); o.stop(t0 + dur + 0.05);
   }
   function noise(t0, dur, g, freq, q, type) {
     var s = ctx.createBufferSource(); s.buffer = noiseBuf;
     var f = ctx.createBiquadFilter(); f.type = type || 'bandpass'; f.frequency.value = freq; f.Q.value = q || 1;
-    var a = ctx.createGain(); a.gain.setValueAtTime(g, t0); a.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    var a = ctx.createGain(); a.gain.setValueAtTime(g * lv, t0); a.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     s.connect(f); f.connect(a); a.connect(sfxBus); s.start(t0); s.stop(t0 + dur + 0.02);
   }
   var SC = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24];
   function hz(semi) { return 523.25 * Math.pow(2, semi / 12); }
 
+  // the work of forty miners, and what it brings in: these get quieter the faster they come. BIG: the music makes room for them
+  var OFTEN = { coin: [0.045, 0.3], pick: [0.05, 0.3], chunk: [0.06, 0.3], cash: [0.08, 0.3], power: [0.1, 0.3], whoosh: [0.05, 0.2], buy: [0.05, 0.1] };
+  var BIG = { big: 1, milestone: 1, goal: 1, trophy: 1, build: 1, welcome: 1, hire: 1, bang: 1, roar: 1 };
   A.play = function (name, x) {
     if (!ctx || ctx.state !== 'running') return;
-    var now = ctx.currentTime, gap = { coin: 0.045, pick: 0.05, chunk: 0.06, cash: 0.08 }[name] || 0.02;
-    if (last[name] && now - last[name] < gap) return;
-    last[name] = now;
-    x = x == null ? Math.random() : x;
+    var often = OFTEN[name], v = mix.again(name, often ? often[0] : 0.02, often ? often[1] : 0); if (!v) return;
+    if (often) { lv = v; pb = mix.bend; } if (BIG[name]) mix.duck();
+    try { sound(name, x == null ? Math.random() : x, ctx.currentTime); } finally { lv = pb = 1; }
+  };
+  function sound(name, x, now) {
     switch (name) {
       case 'pick': noise(now, 0.07, 0.5, 2400 + x * 800, 3); tone('square', 1300 + x * 300, now, 0.06, 0.06); break;
       case 'chunk': noise(now, 0.12, 0.35, 500 + x * 300, 1.2); break;
@@ -87,22 +85,28 @@
       case 'roar': tone('sawtooth', 150 - x * 60, now, 0.9, 0.16, null, 60, 0.12); tone('square', 96 - x * 30, now, 0.8, 0.07, null, 44, 0.12); noise(now + 0.05, 0.8, 0.3, 420, 0.8); break;
       case 'welcome': [0, 4, 7, 11, 12, 16, 19, 24].forEach(function (s, i) { tone('triangle', hz(s), now + i * 0.06, 0.25, 0.14); }); break;
     }
-  };
+  }
 
-  // ---- music: two-bar phrases picked from the scale, a bass on the beat. TN: the mine's own key, speed and mood
+  // ---- music: a two-bar phrase picked from the scale, a bass on the beat. The phrase comes back (A A B A), so it is a tune and not notes at
+  // random; every eight bars a new one, and every third time round the bass plays alone for four. TN: the mine's own key, speed and mood
   var CH = [[0, 4, 7], [-3, 0, 4], [-7, -3, 0], [-5, -1, 2]], CHM = [[0, 3, 7], [-4, 0, 3], [-7, -4, 0], [-5, -2, 2]], SCM = [0, 3, 5, 7, 10, 12, 15], TN = { key: 0, beat: 0.3 };
   A.tune = function (t) { if (t) TN = t; };
   function music() {
-    var t = ctx.currentTime + 0.1, bar = 0;
+    var t = ctx.currentTime + 0.1, bar = 0, A1, B1;
+    function phrase() { for (var p = [], i = 0; i < 16; i++) p.push(Math.random() < (i % 2 ? 0.35 : 0.7) ? (i % 4 ? Math.floor(Math.random() * 7) : [0, 2, 3, 5][Math.floor(Math.random() * 4)]) + (Math.random() < 0.2 ? 100 : 0) : -1); return p; }
     function sched() {
       if (!ctx) return;
+      if (t < ctx.currentTime) t = ctx.currentTime + 0.1;   // the page was busy: go on from here, not with everything it missed at once
       while (t < ctx.currentTime + 1.2) {
+        if (bar % 8 === 0) { A1 = phrase(); B1 = phrase(); }
+        var ph = Math.floor(bar % 8 / 2) === 2 ? B1 : A1, rest = bar % 24 >= 20;
         var beat = TN.beat, k = TN.key, ch = (TN.minor ? CHM : CH)[bar % 4];
         tone('triangle', hz(k + ch[0] - 24), t, beat * 1.8, 0.22, musBus);
         for (var b = 0; b < 8; b++) {
           var tt = t + b * beat / 2;
-          if (Math.random() < 0.55) {
-            var n = k + (TN.minor ? SCM : SC)[Math.floor(Math.random() * 7)] + (Math.random() < 0.3 ? 12 : 0);
+          var nt = ph[bar % 2 * 8 + b];
+          if (nt >= 0 && !rest) {
+            var n = k + (TN.minor ? SCM : SC)[nt % 100] + (nt > 99 ? 12 : 0);
             tone('sine', hz(n), tt, 0.22, 0.09, musBus);
             tone('triangle', hz(n + 12), tt, 0.08, 0.03, musBus);
           }

@@ -414,7 +414,7 @@
     this._upperName = null; this._upFade = 0.2;
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
-    this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
+    this._hb = null; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
     this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.before = null; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
@@ -484,14 +484,32 @@
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
   AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
-  AP.flinch = function (fx, fz, k) {
-    // hit FROM direction (world): bend away from it
-    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw);
-    var lx = fx * c - fz * s, lz = fx * s + fz * c;
-    this._flinch.set(lx, 0, lz).normalize().multiplyScalar(Math.min(1, k)); this._fl = 1;
+  // A BLOW TAKEN. Hit FROM a direction (world): the back, the neck and the hips are each a weight on a spring, knocked their own way by each kind of
+  // blow. They snap away, come back past where they were and settle, the feet stay where they are and the knees give. how: the blow's name in MOVES
+  //   back, head: bent away (rad) · turn, look: the chest and the face knocked round, + to their left · tip: the head on its side · give: the knees (m) · hips: pushed back (m)
+  var HITS = {
+    any: { back: .50, head: .55, turn: 0, look: 0, tip: 0, give: .07, hips: .09 },
+    jab: { back: .34, head: .70, turn: -.10, look: .12, tip: 0, give: .03, hips: .05 }, right: { back: .56, head: .30, turn: -.42, look: -.60, tip: -.30, give: .08, hips: .10 }, left: { back: .36, head: .15, turn: .46, look: .70, tip: .40, give: .09, hips: .07 },
+    kick: { back: -.62, head: -.55, turn: 0, look: 0, tip: 0, give: .10, hips: .26 }, haymaker: { back: .60, head: .50, turn: -.6, look: -.7, tip: -.4, give: .14, hips: .16 }, uppercut: { back: .50, head: 1.0, turn: 0, look: 0, tip: 0, give: -.05, hips: .10 },
+    whirl: { back: .20, head: .15, turn: .6, look: .7, tip: .5, give: .12, hips: .16 }
+  };
+  HITS.cross = HITS.right; HITS.hook = HITS.left; HITS.hopKick = HITS.kick; C.HITS = HITS;
+  var HW = [12, 12, 13, 15, 15, 16, 10, 11], HZ = .42;   // (how quick each is, rad/s: pitch, roll and turn of the back, of the head, then knees and hips)
+  AP.flinch = function (fx, fz, k, how) {
+    var yaw = this.root.rotation.y, c = Math.cos(yaw), s = Math.sin(yaw), lx = fx * c - fz * s, lz = fx * s + fz * c, l = Math.hypot(lx, lz) || 1, h = HITS[how] || HITS.any, b = this._hb || (this._hb = { x: new Float64Array(8), v: new Float64Array(8), d: [0, 0] }), r = .88 + Math.random() * .24, f = lz / l, i, to;
+    lx /= l; lz /= l; k = Math.min(1.4, k) * r; to = [-lz * h.back, lx * Math.abs(h.back), h.turn * f, -lz * h.head, lx * Math.abs(h.head) + h.tip * f, h.look * f, h.give, h.hips]; b.d = [-lx, -lz];
+    for (i = 0; i < 8; i++) b.v[i] = b.v[i] * .4 + to[i] * k * HW[i] / .62;
+  };
+  AP._takeBlow = function (dt) {
+    var h = this._hb, b = this.bones, n = Math.max(1, Math.ceil(dt / .009)), d = dt / n, i, j, e = 0; for (i = 0; i < 8; i++) { for (j = 0; j < n; j++) { h.v[i] += (-h.x[i] * HW[i] * HW[i] - 2 * HZ * HW[i] * h.v[i]) * d; h.x[i] += h.v[i] * d; } e += Math.abs(h.x[i]) + Math.abs(h.v[i]) * .05; } if (e < .01) { this._hb = null; return; }
+    var x = h.x, sp = [['spine_01', .40], ['spine_02', .32], ['spine_03', .28]], hd = [['neck_01', .42], ['Head', .58]];
+    for (i = 0; i < 3; i++) { j = b[sp[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[0] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[1] * sp[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[2] * sp[i][1])); }
+    for (i = 0; i < 2; i++) { j = b[hd[i][0]]; if (!j) continue; rotWorld(j, _q.setFromAxisAngle(AXL, x[3] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(AXF, x[4] * hd[i][1])); rotWorld(j, _q.setFromAxisAngle(UP, x[5] * hd[i][1])); }
+    // the arms are left behind by the chest
+    ['l', 'r'].forEach(function (s, q) { var u = b['upperarm_' + s], lo = b['lowerarm_' + s]; if (!u) return; rotWorld(u, _q.setFromAxisAngle(AXL, M.clamp(-x[0] * 1.5 - (q ? 1 : -1) * x[2] * .7, -.9, .9))); rotWorld(u, _q.setFromAxisAngle(AXF, (q ? -1 : 1) * Math.min(.5, Math.abs(x[0]) * .8))); if (lo) rotWorld(lo, _q.setFromAxisAngle(AXL, -Math.min(.7, Math.abs(x[0]) * 1.1))); });
   };
   // the ragdoll takes over: drop every layer
-  AP.resetAnim = function () { this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
+  AP.resetAnim = function () { this._hb = null; this.fulls = []; this.moves = []; this._upperName = undefined; this._blendFrom = null; this._lk = null; this._bolt = -1; this._ovs = []; this._idleAsk = null; };
   // The ragdoll lets go (TL.Rag.release): the get-up clip for how the body lies (face up or face down) is lined up with
   // it, so the clip's first frame lies where the body is (the body's length along the same line, the hips on the
   // hips), and the bones blend from the ragdoll's pose into it. Returns where the feet (root) and facing go.
@@ -567,7 +585,7 @@
       clip = best || 'deathBack'; at = FALLS[clip] ? FALLS[clip].at[o.cover ? 0 : 1] * (o.cover || run ? 1 : 0) : 0;
     }
     this.setUpper(null, 0.12);
-    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._fl = 0; this._bolt = -1; this._lk = null;
+    this.moves = []; this.aimPT = this.aimYT = 0; this.lhWant = 0; this.reloadU = null; this._hb = null; this._bolt = -1; this._lk = null;
     this.st.speed = 0; this.st.sprint = 0; this.st.turnRate = 0;
     var dur = 2.4, sp = 0.92 + Math.random() * 0.16;
     if (!o.clip) dur = this.playFull(clip, { fade: at ? 0.16 : 0.1, hold: true, speed: sp, start: at }) - at / sp;
@@ -967,12 +985,7 @@
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
     }
     // flinch
-    if (this._fl > 0) {
-      this._fl = Math.max(0, this._fl - dt * 5);
-      var kf = Math.sin(this._fl * Math.PI) * 0.35, fv = this._flinch;
-      rotWorld(b.spine_02, _q.setFromAxisAngle(AXL, -fv.z * kf)); rotWorld(b.spine_02, _q.setFromAxisAngle(AXF, fv.x * kf));
-      if (b.Head) rotWorld(b.Head, _q.setFromAxisAngle(AXL, -fv.z * kf * 0.8));
-    }
+    if (this._hb) this._takeBlow(dt);
     // aim offset over the spine, neck and head
     var aw = this.aimW * (1 - F * 0.85) * (1 - MF * 0.85);
     if (aw > 0.01 && (Math.abs(this.aimP) > 1e-3 || Math.abs(this.aimY) > 1e-3)) {
@@ -1088,6 +1101,8 @@
     // a landing dips
     for (i = 0; i < this.moves.length; i++) { var m = this.moves[i]; if (m.def.proc === 'land') { var lt = m.t / m.dur; drop -= 0.2 * m.w * (lt < 0.2 ? M.smooth(lt / 0.2) : 1 - M.smooth((lt - 0.2) / 0.8)) * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); } }
     drop *= free;
+    // a blow: the hips go with it and the knees give, over feet that stay
+    if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
     if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
     if (!changed) return;
     for (i = 0; i < 2; i++) {

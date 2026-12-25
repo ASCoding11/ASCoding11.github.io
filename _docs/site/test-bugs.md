@@ -7,6 +7,9 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
 
 | Game | What a player sees | Where |
 |---|---|---|
+| 42 games with several scripts of their own | For up to 4 hours after an update, a player who was there earlier can get the new page with an old script, and the game may not start (it happened to the eight football puzzles on 25 December 2026). ascoding11.com tells browsers to keep scripts for 4 hours, and pages not at all. | Cloudflare's Browser Cache TTL, a setting outside this repo; or `?v=<date>` on a game's own scripts, raised with every change |
+| The eight football puzzles | The same puzzle open in a second tab after midnight ends the streak, though yesterday's is then won in the first tab. | `normaliseDaily` and `finish` in `football-data/kit.js` |
+| Abyssal (secret) | A daily dive finished after midnight counts for the new day, and the streak shows 0 until today's dive is done. | `endDive` and `streakOf` in `abyssal/index.html` |
 | Puffer Party | Alone against bots, the fuse burns on while How to play is open, and there is no other pause. | `openHelp` in `puffer-party/index.html` (#1343 is open for this game) |
 | Deepword | Practice can't be paused on a phone, so the air runs out while you are away from the game. | the Escape key in `deepword/index.html` (#1157 and #1343 are open for this game) |
 | Kartwheel (archived) | On a phone every race begins with a stall: the gas is always on with touch, also in the countdown, where the game punishes it. | `humanInput` in `kartwheel/index.html` |

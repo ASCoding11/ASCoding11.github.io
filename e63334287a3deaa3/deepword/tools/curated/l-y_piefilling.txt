@@ -409,3 +409,6 @@ Sloppy joe
 Pepperoni|pizza
 Chicken alfredo
 Chicken enchilada
+
+[drop]
+trenton tomato pie

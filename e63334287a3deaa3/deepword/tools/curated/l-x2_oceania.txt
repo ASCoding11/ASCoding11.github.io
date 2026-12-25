@@ -143,10 +143,6 @@ Great Barrier Island
 Waiheke Island
 Federated States of Micronesia|FSM
 Western New Guinea|West New Guinea|Irian Jaya
-Melanesia
-Polynesia
-Australasia
-Zealandia
 Pagan Island|Pagan
 Agrihan
 Anatahan
@@ -499,31 +495,9 @@ Houtman Abrolhos|Abrolhos Islands
 Garden Island
 Montebello Islands
 Cockatoo Island
-Kimberley
-Arnhem Land
-Cape York Peninsula
-Pilbara
 Te Ika-a-Maui
 Te Waipounamu
 Rakiura
-Northland
-Waikato
-Bay of Plenty
-Gisborne
-Hawke's Bay|Hawkes Bay
-Taranaki
-Manawatu-Whanganui|Manawatu
-Wellington Region
-Tasman District
-Nelson
-Marlborough
-West Coast
-Canterbury
-Otago
-Southland
-Auckland Region
-Fiordland
-Coromandel
 Realm of New Zealand
 D'Urville Island|Durville Island
 Kapiti Island
@@ -545,7 +519,6 @@ Kawau Island
 Arapaoa Island|Arapawa Island
 Resolution Island
 Secretary Island
-Bay of Islands
 Ha'apai Group
 Vava'u Group
 Territory of Papua
@@ -572,71 +545,10 @@ Misool
 Salawati
 Batanta
 Numfor
-Papua Barat|West Papua Province
-Central Papua
-Highland Papua
-South Papua
-Southwest Papua
-East New Britain
-West New Britain
-East Sepik
-West Sepik|Sandaun
-Madang Province
-Morobe
-Milne Bay Province|Milne Bay
-Oro Province|Northern Province
-Gulf Province
-Western Province
-Central Province
-Enga
-Hela
-Jiwaka
-Chimbu|Simbu
-Eastern Highlands
-Western Highlands
-Southern Highlands
-Manus Province
-New Ireland Province
-National Capital District
-Guadalcanal Province
-Malaita Province
-Isabel Province
-Temotu
-Makira-Ulawa
-Rennell and Bellona
-Choiseul Province
-Shefa
-Sanma
-Tafea
-Malampa
-Penama
-Torba
-Central Division
-Western Division
-Northern Division
-Eastern Division
-Aimeliik
-Airai
-Melekeok
-Ngaraard
-Ngarchelong
-Ngardmau
-Ngatpang
-Ngchesar
-Ngeremlengui
-Ngiwal
 Yap State
 Pohnpei State|Ponape
 Kosrae State|Kusaie
-North Province
-South Province
-Loyalty Islands Province
 Tuamotu-Gambier
-Hawaii County
-Maui County
-Honolulu County
-Kauai County
-Kalawao County
 Lord Howe Island Group
 Bass Strait Islands
 Kent Group
@@ -710,27 +622,6 @@ Cartier Island
 Ashmore Reef
 Thevenard Island
 Bonaparte Archipelago
-Top End
-Red Centre
-Gippsland
-Riverina
-New England
-Goldfields
-Nullarbor
-Eyre Peninsula
-Yorke Peninsula
-Fleurieu Peninsula
-Far North Queensland
-Gulf Country
-Channel Country
-Darling Downs
-Hunter Valley
-Illawarra
-Mallee
-Wimmera
-Northern Rivers
-Central Australia
-Wheatbelt
 Great Mercury Island|Ahuahu
 Slipper Island
 Mokoia Island
@@ -775,15 +666,6 @@ Disappointment Island
 L'Esperance Rock|Lesperance Rock
 Cheeseman Island
 Tokelau Islands|Union Islands
-Wairarapa
-Waitomo
-Central Otago
-Mackenzie Country
-Banks Peninsula
-Golden Bay
-Far North
-East Cape
-King Country
 Hauraki Gulf Islands
 Ford Island
 Moku o Loe
@@ -935,7 +817,6 @@ Wagina
 Simbo
 Vangunu
 Nggatokae|Gatokae
-Marovo Lagoon
 Mbanika
 Pavuvu
 San Jorge Island

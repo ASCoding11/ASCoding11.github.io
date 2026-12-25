@@ -4,7 +4,7 @@
  */
 (function () {
   'use strict';
-  var SKIP = 'Hold to skip', B = {}, host, t = 0, last = '', L = [ // act, word, right, bottom, size
+  var SKIP = 'Skip', ON = 'Go on', B = {}, host, t = 0, last = '', L = [ // act, word, right, bottom, size
     ['fire', 'Strike', 24, 30, 'big'], ['aim', 'Throw', 112, 24, 'big'], ['jump', 'Jump', 26, 118, ''], ['dodge', 'Dodge', 96, 112, ''], ['slam', 'Slam', 162, 104, ''], ['bolt', 'Bolt', 26, 186, ''], ['whirl', 'Whirl', 94, 178, ''], ['belt', 'Belt', 160, 170, 'sm'], ['use', 'Use', 200, 30, '']];
   TW.Touch = { init: function (h) {
     host = h; if (!TW.touch) return;
@@ -15,8 +15,8 @@
   function set(a, on, cls, word) { var b = B[a]; b.classList.toggle('hide', !on); b.classList.toggle('lit', cls === 1); b.classList.toggle('dim', cls === -1); if (word && b._w !== word) { b._w = word; b.textContent = TW.t(word); } }
   function frame() {
     var P = TW.G.player, G = TW.G; host.classList.toggle('off', !P || !G.running || !!TW.Kit.choice); host.classList.toggle('cine', !!G.cine); if (!P) return;
-    if (G.cine) { for (var k in B) set(k, false); if (!G.noSkip && !G.skipping) set('jump', true, 0, SKIP); return; }   // a scene: only the pause, and a button to run through it (scene.js wants jump held)
-    if (B.jump._w === SKIP) set('jump', false, 0, 'Jump'); buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
+    if (G.cine) { for (var k in B) set(k, false); if (G.slide && G.slide.hold) set('jump', true, 1, ON); else if (TW.Kit.canSkip()) set('jump', true, 0, SKIP); return; }   // a scene: only the pause, and a button to skip it (which is jump, as scene.js wants)
+    if (B.jump._w === SKIP || B.jump._w === ON) set('jump', false, 0, 'Jump'); buttons(P); var pr = TW.Hud.pressing; if (pr && B[pr]) set(pr, true, 1);   // whatever the ring asks for has a button, lit
   }
   function buttons(P) {
     if (P.touch) { for (var k in B) set(k, !!P.touch[k], 0, P.touch[k] === true ? null : P.touch[k]); return; } // (a boat, a table and a chariot have their own few)

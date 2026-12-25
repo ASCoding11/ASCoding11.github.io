@@ -42,3 +42,6 @@ anvil
 space shuttle
 Liberty Bell
 Thor's hammer
+
+[drop]
+curling stone

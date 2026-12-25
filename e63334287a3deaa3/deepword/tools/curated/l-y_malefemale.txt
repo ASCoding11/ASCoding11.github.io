@@ -38,3 +38,145 @@ Bird of paradise
 Stag beetle
 Proboscis monkey
 Kudu
+
+[drop]
+white browed sparrow weaver
+slate throated whitestart
+grey capped social weaver
+black capped social weaver
+tiny tyrant manakin
+sparrow weaver
+serra do mar tyrant manakin
+dwarf tyrant manakin
+chestnut crowned sparrow weaver
+paria whitestart
+yellow crowned whitestart
+spectacled whitestart
+golden fronted whitestart
+brown capped whitestart
+white fronted whitestart
+saffron crested tyrant manakin
+white faced whitestart
+guaiquinima whitestart
+pale bellied tyrant manakin
+wieds tyrant manakin
+donaldson smiths sparrow weaver
+sulphur bellied tyrant manakin
+tepui whitestart
+chestnut backed sparrow weaver
+sociable weaver
+rufous tailed hummingbird
+violet crowned hummingbird
+olive spotted hummingbird
+speckled hummingbird
+buff bellied hummingbird
+cinnamon hummingbird
+azure crowned hummingbird
+berylline hummingbird
+green bellied hummingbird
+scaly breasted hummingbird
+copper rumped hummingbird
+steely vented hummingbird
+white bellied hummingbird
+giant hummingbird
+southern giant hummingbird
+northern giant hummingbird
+amazilia hummingbird
+buffy hummingbird
+sombre hummingbird
+tumbes hummingbird
+many spotted hummingbird
+spot throated hummingbird
+chestnut bellied hummingbird
+green fronted hummingbird
+loja hummingbird
+blue vented hummingbird
+gilded sapphire
+cinnamon sided hummingbird
+fiery throated hummingbird
+geoffroys daggerbill
+fox kestrel
+greater kestrel
+dickinsons kestrel
+banded kestrel
+seychelles kestrel
+mauritius kestrel
+malagasy kestrel
+reunion kestrel
+maleo
+red billed brushturkey
+collared brushturkey
+black billed brushturkey
+laysan duck
+white winged duck
+marbled duck
+grey teal
+red billed teal
+cape teal
+andaman teal
+sunda teal
+berniers teal
+salvadoris teal
+white cheeked pintail
+yellow billed pintail
+south georgia pintail
+chiloe wigeon
+andean teal
+puna teal
+silver teal
+blue billed teal
+philippine mallard
+marbled wood quail
+spot winged wood quail
+mountain quail
+scaled quail
+banded quail
+rufous tailed weaver
+scaly feathered weaver
+speckle fronted weaver
+white headed buffalo weaver
+king kong grosbeak
+yellow green grosbeak
+black faced grosbeak
+black thighed grosbeak
+yellow shouldered grosbeak
+japanese grosbeak
+corn bunting
+cape bunting
+socotra bunting
+olive sunbird
+grey sunbird
+little green sunbird
+batess sunbird
+ursulas sunbird
+giant sunbird
+socotra sunbird
+grey chinned sunbird
+mangrove sunbird
+tooth billed bowerbird
+fawn breasted bowerbird
+vogelkop bowerbird
+cinnamon manakin tyrant
+olive manakin
+green manakin
+greater coucal
+red crested cardinal
+red capped cardinal
+yellow billed cardinal
+red cowled cardinal
+masked cardinal
+crimson fronted cardinal
+australian white ibis
+american woodcock
+macgregors honeyeater
+painted redstart
+zebra duiker
+cougar
+monkfish
+monk
+pacific goosefish
+sargassum fish
+
+[add]
+Blackbird
+House sparrow|sparrow

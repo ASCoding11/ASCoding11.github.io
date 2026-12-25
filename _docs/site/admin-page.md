@@ -23,8 +23,8 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   checked with leaderboard.js's own `parse` (the page loads `leaderboard.js` with `data-lib`, which only exposes its
   checks, games table and formatters as `window.BackRoomBoards` and adds nothing to the page), so a node the boards
   would skip (stale, from the future, over the caps, malformed) is skipped here too and counted as such. On top of
-  that it reads the fields the boards don't show: `ga`/`gn` (the account signed in with Google, and its display
-  name) and `d` (seconds per day per game for the last 30 days: real dates within the last 30 days only, games the
+  that it reads the fields the boards don't show: `ga` (the account signed in with Google; its display name comes from
+  the sealed `ge`, see Players) and `d` (seconds per day per game for the last 30 days: real dates within the last 30 days only, games the
   boards know, whole seconds, no more in a day than 24 hours or than that game's total; a range's sum for a game is
   capped at the game's total). It shows totals (hours, players with time in the range, Google accounts among them,
   accounts on the boards and how many nodes were skipped), an **Engagement over time** chart (the last 30 days, one
@@ -41,7 +41,7 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   would show them, Slipstream laps and course records included) and a 30-day activity strip (one bar a day, today
   outlined; the chosen game only when one is picked). Filters: today, 7 days or 30 days (from the per-day data) or
   all time (from the totals), game, and Google accounts only. Nothing here is a date-bounded query: it's one read,
-  filtered in the browser, and Refresh reads it again. It doesn't read the analytics (`pv`) or `who` at all. Each
+  filtered in the browser, and Refresh reads it again. It doesn't read the analytics (`pv`) at all. Each
   person's details have a **Reset hours to 0** button (and **Undo hours reset** once reset) and a **Remove from the
   leaderboards** button for fake or junk accounts (and **Put back on the leaderboards**): it signs the change with
   the admin key unwrapped at the door and saves it with leaderboard.js's hours resets, so the boards everywhere
@@ -60,7 +60,7 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   **Same person?** lists pairs of accounts that look like one person, scored and best first (Likely / Possible),
   with the reasons under each. Only accounts that share a name key (the whole normalized name, the name without
   trailing numbers, its first three letters) or a custom avatar code (`av`) are compared, so it stays quick with
-  thousands of accounts. Points come mostly from names (Online name `n`, Google name `gn` and its first name,
+  thousands of accounts. Points come mostly from names (Online name `n`, the Google name and its first name,
   compared without accents, capitals, spaces or punctuation: the same name, the same but for numbers, a Google
   name's first name, one or two letters apart, one name starting the other; names of three letters or fewer count
   less, and default names like Player or Guest never count), then the same custom avatar, one account holding
@@ -104,10 +104,11 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   `g`: online if the heartbeat is under 75 s old, party size and leader, game), never the whole node, so its lounge
   and private messages are never downloaded; and the **account save mirror** size from one read of
   `rooms/sv-saves/players/<uid>` (bytes, number of saved keys, last saved; the contents aren't shown). No messages,
-  nothing beyond those three nodes, except one thing: **Google account**. A Google player's email travels in their
-  leaderboard node as `ge`, sealed to the admin key by `stats.js` (like the chat log, so anyone can download the
-  node but only the two admin codes open it); the tab opens every `ge` when it loads, with the key unwrapped at the
-  door, and shows the email under the player's name, in their details and in a person's merged-accounts list, and
+  nothing beyond those three nodes, except one thing: **Google account**. A Google player's email and display name
+  travel in their leaderboard node as `ge`, sealed to the admin key by `stats.js` (like the chat log, so anyone can
+  download the node but only the two admin codes open it); this tab and Stats open every `ge` when they load
+  (`openIds`), with the key unwrapped at the door. A node that hasn't been written since the name was sealed still has it
+  in the clear as `gn`, which is used until then. The tab shows the email under the player's name, in their details and in a person's merged-accounts list, and
   the search finds it. No Google sign-in needed. A sealed box that names a different uid (copied from someone else's
   node) is shown only in the details, with a warning. Accounts that haven't published since `ge` was added have none
   yet; their details offer **Look it up in the sign-in records**, an optional Google sign-in on a second Firebase
@@ -191,12 +192,17 @@ ones), and a save while stubbed goes back into them and into `window.__admin.sav
 
 **Who can see what:** the sealed parts of `chatlog` and `feedback` (message text, names, seats, reply details) need
 both codes. The rest is readable by anyone using the site's anonymous sign-in once these rules are in: which
-accounts wrote to the log and when, each feedback note's game, kind and done flag, and the `who` documents (Online
-name, seat and analytics visitor ID per account). The Stats tab's data (`rooms/lb-all/players`) is already readable
-by anyone signed in, as the Leaderboards need it to be: every player's hours per game and per day, bests, Online
-name and, for Google sign-ins, the Google display name. Anyone signed in can also tick feedback done or not done. If
+accounts wrote to the log and when, each feedback note's game, kind and done flag, and any old `who` documents (see
+below). The Stats tab's data (`rooms/lb-all/players`) is already readable
+by anyone signed in, as the Leaderboards need it to be: every player's hours per game and per day, bests and Online
+name. (Google names are sealed; see `ge` above.) Anyone signed in can also tick feedback done or not done. If
 someone should get the admin page, give them the door word, the number and the password; there's no per-person
 access.
+
+**To clean up in the Firebase console:** until December 25, 2026 `social.js` also kept a `who/<uid>` document per account
+(Online name, seat and analytics visitor ID). Nothing read it, and nothing writes it any more. If the rules have a
+`match /who/{docId}` block, an owner can delete that block and the `who` collection: until then anyone signed in can read
+what is there.
 
 **Firestore rules to add** inside `match /databases/{database}/documents { … }` (no emails to fill in). The
 `feedback` block replaces the earlier `feedback` block: remove that one first. **Before pasting it, look at the
@@ -218,22 +224,6 @@ match /chatlog/{id} {
     && request.resource.data.box is string
     && request.resource.data.box.size() > 0 && request.resource.data.box.size() <= 12000
     && request.resource.data.box.matches('1[.][A-Za-z0-9+/=]+[.][A-Za-z0-9+/=]+[.][A-Za-z0-9+/=]+');
-  allow read: if request.auth != null;
-}
-
-// One document per account: its Online name and seat and its analytics visitor ID (social.js). Nothing reads it any
-// more (the admin page's Stats come from the leaderboard nodes), so this block is optional; social.js still writes it.
-match /who/{docId} {
-  allow create, update: if request.auth != null
-    && docId == request.auth.uid
-    && request.resource.data.keys().hasOnly(['uid', 'vid', 'name', 'seat', 'ts'])
-    && request.resource.data.keys().hasAll(['uid', 'vid', 'name', 'seat', 'ts'])
-    && request.resource.data.uid == request.auth.uid
-    && request.resource.data.vid is string && request.resource.data.vid.matches('[a-z0-9]{0,40}')
-    && request.resource.data.name is string
-    && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
-    && request.resource.data.seat is string && request.resource.data.seat.matches('[0-9]{1,2}[A-F]')
-    && request.resource.data.ts == request.time;
   allow read: if request.auth != null;
 }
 

@@ -181,10 +181,7 @@ requests are never logged. Instead, a **Report** button in each private conversa
 reporter's browser shows it (the last 20 messages, invites and request steps, decrypted on the reporter's side, at
 most 4,000 characters), after a confirm box that says exactly what is sent:
 `{kind: 'report', uid (the reporter), ts, box}` with the reporter's name and seat, the other person's uid, name and
-seat, and the transcript inside `box`; one report a minute per person. Each browser also keeps a plain `who/<uid>`
-document (`uid`, `vid` = the analytics visitor ID from localStorage `an_vid` if there is one, `name`, `seat`, `ts`),
-written when it goes online and when the name changes (not while hidden), so the admin stats can put a name to a
-visitor. All three go through the Firestore REST API with the account's ID token, like `feedback.js`; until the
+seat, and the transcript inside `box`; one report a minute per person. Both go through the Firestore REST API with the account's ID token, like `feedback.js`; until the
 rules from the admin page entry are added, Firestore refuses them, and that is silent and never holds up the chat
 (the report says reports aren't switched on yet). The key pair is kept (non-exportable) in the browser's IndexedDB
 (`backroom-online`), so it survives reloads; conversations are kept for the tab in sessionStorage (`ol:threads`) and

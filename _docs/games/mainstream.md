@@ -55,7 +55,9 @@ time that was left.
 **The strip under the mode switch** is the run drawn as a river in ten stretches that widen with the multiplier; a
 finished stretch is filled as far as that answer placed (the top answer fills the channel, an off-board answer is a
 thread, a pass or time-out a dry dashed bed). After each answer the board shows all ten with bars as long as their
-points, the player's row marked; the results list opens each prompt's board again. On a phone the Enter and Pass
+points, the player's row marked; the results list opens each prompt's board again. On a computer (900 px wide and 640 px tall
+or more) everything is bigger, and under 860 px of height the board is two columns so that it and Next fit without a
+scroll. On a phone the Enter and Pass
 buttons don't take the cursor out of the box (the keyboard stays up between tries), the keyboard drops for the
 board, a phone on its side gets the board in two columns, and under 300 px of height (sideways with the keyboard up)
 only the prompt, the clock and the box show; under 220 px on a phone the title bar goes too, so the prompt, the box and

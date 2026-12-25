@@ -106,3 +106,8 @@ dubbo
 accra
 quito
 hanoi
+wayne
+wright
+lisle
+moers
+fords

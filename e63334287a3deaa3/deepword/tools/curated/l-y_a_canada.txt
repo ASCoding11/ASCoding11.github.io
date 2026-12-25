@@ -628,3 +628,6 @@ Slug
 Banana slug
 Snail
 Crayfish
+
+[drop]
+american ivory billed woodpecker

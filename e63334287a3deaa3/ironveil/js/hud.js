@@ -52,7 +52,8 @@
     if (last.esc === key) return; const was = last.escK; last.esc = key; e.classList.toggle('on', !!name); if (!name) return;
     $('h-escl').textContent = name; $('h-escb').style.width = Math.round(k * 100) + '%'; e.classList.toggle('low', k < 0.35); last.escK = k;
     if (was !== undefined && k < was - 0.005) { e.classList.remove('hit'); void e.offsetWidth; e.classList.add('hit'); clearTimeout(H._escT); H._escT = setTimeout(() => e.classList.remove('hit'), 180); } };
-  H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; c.textContent = t; c.classList.toggle('on', !!t); };
+  H.clock = (t) => { const c = document.getElementById('h-clock'); if (last.ck === t) return; last.ck = t; const q = t.lastIndexOf(': '), i = q < 0 ? 0 : q + 2; c.textContent = '';
+    if (i) { const s = document.createElement('small'); s.textContent = t.slice(0, i); c.appendChild(s); } c.appendChild(document.createTextNode(t.slice(i))); c.classList.toggle('on', !!t); c.classList.toggle('w', !/\d/.test(t)); };      // ("Guns called: " by itself: on a phone it stands small above the time, side by side they ran into Under fire)
   let pingEl = null, pingD = '';
   H.ping = (p) => { pingEl = pingEl || document.getElementById('h-ping'); H.pingAt = p; if (!p) pingEl.style.display = 'none'; };
   /* the map (M, or the Map button on touch screens): a paper sketch of the mission, north at the top. Drawn once: the

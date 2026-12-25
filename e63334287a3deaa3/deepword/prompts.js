@@ -101,7 +101,7 @@ p('geo','Name a mountain','mountains');
 p('geo','Name a mountain range','ranges');
 p('geo','Name a volcano','volcanoes');
 p('geo','Name an ocean or a sea','oceans');
-p('geo','Name a sea (not an ocean)','oceans','sea$|gulf|bay|channel');
+p('geo','Name a sea (not an ocean)','oceans','sea$|gulf|bay|channel|^(red|black|dead|north|white|yellow|coral|irish|celtic|aegean|adriatic|ionian|baltic|caspian|arabian|bering|tasman|tyrrhenian|ligurian|aral|barents|beaufort|weddell|ross|philippine|java|celebes|norwegian|greenland|labrador|sargasso|kara|laptev|andaman|timor|arafura|salton)$');
 p('geo','Name an island','islands');
 p('geo','Name an island in the Caribbean','islands','^(cuba|jamaica|puerto rico|bahamas|barbados|aruba|curacao|trinidad|grenada|saint lucia|antigua|martinique|guadeloupe|dominica|hispaniola|cayman islands|turks and caicos|virgin islands|st barts|tortuga|bermuda)$');
 p('geo','Name an island in the Mediterranean','sicily:5;crete:4;corsica:3;sardinia:3;cyprus:4;malta:4;majorca|mallorca:3;ibiza:3;santorini:3;mykonos:2;rhodes:2;capri:2;minorca|menorca:1;elba:1;gozo:1;corfu:2;kos:1;naxos:1;paros:1;lesbos:1;ischia:1;formentera:1;zakynthos|zante:1;kefalonia|cephalonia:1;lampedusa:1;djerba:1;hydra:1;milos:1;ios:1;sardegna:1;aegina:1;chios:1;samos:1;karpathos:1;lipari:1;stromboli:1;pantelleria:1;hvar:1;korcula:1;brac:1');

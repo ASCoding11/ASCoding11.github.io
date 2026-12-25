@@ -16,7 +16,7 @@
  *                              t: seconds (walk cycle), swing: 0..1 (dig), ore: ore colour carried, gold: gold helmet, tint }
  * MLArt.operator / carrier / manager(ctx, x, y, o)   the same idea
  * MLArt.ore(ctx, i, x, y, size)                       an ore icon centred at (x, y)
- * MLArt.rockTile(pal)                                 a 256 px canvas of a mine's rock, for createPattern
+ * MLArt.rockTile(pal, id)                             a 512 px canvas of a mine's rock, for createPattern (js/deep.js buries things in it)
  * plus the buildings, lift, crate, truck, clouds and UI shapes used by game.js.
  *
  * MLArt.look = { worker, cart, theme, pet }: what the player is wearing (looks.js sets it; null is the game's own look).
@@ -383,25 +383,27 @@
   };
 
   // ---------------------------------------------------------------- rock and scenery
-  var tiles = {};
+  // One tile of a mine's rock, repeated over the whole screen: big quiet patches and a few pebbles, so it reads as rock and not as a pattern.
+  // Everything is drawn nine times, once for each neighbour, so nothing is cut at the edge.
+  var tiles = {}, TILE = 512;
   A.rockTile = function (pal, id) {
     if (tiles[id]) return tiles[id];
-    var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+    var cv = document.createElement('canvas'); cv.width = cv.height = TILE;
     var c = cv.getContext('2d'), R = rnd(id.length * 977 + 13);
-    c.fillStyle = pal.rock[0]; c.fillRect(0, 0, 256, 256);
-    // big soft blobs in the other layer colours, drawn wrapped so the tile repeats without seams
-    function wrap(fn) { for (var dx = -256; dx <= 256; dx += 256) for (var dy = -256; dy <= 256; dy += 256) fn(dx, dy); }
-    for (var i = 0; i < 26; i++) {
-      var x = R() * 256, y = R() * 256, r = 14 + R() * 34, col = pal.rock[1 + Math.floor(R() * 3)];
-      wrap(function (dx, dy) { c.fillStyle = col; c.beginPath(); c.ellipse(x + dx, y + dy, r * 1.4, r, R() * 0.4, 0, Math.PI * 2); c.fill(); });
+    c.fillStyle = pal.rock[0]; c.fillRect(0, 0, TILE, TILE);
+    function wrap(fn) { for (var dx = -TILE; dx <= TILE; dx += TILE) for (var dy = -TILE; dy <= TILE; dy += TILE) fn(dx, dy); }
+    function lump(x, y, r, a, col) { c.fillStyle = col; wrap(function (dx, dy) { c.beginPath(); c.ellipse(x + dx, y + dy, r * 1.5, r, a, 0, Math.PI * 2); c.fill(); }); }
+    var x, y, r, a, i, soft = mix(pal.rock[0], pal.rock[1], 0.55), deep = mix(pal.rock[0], pal.rock[1], 0.95);
+    for (i = 0; i < 20; i++) lump(R() * TILE, R() * TILE, 26 + R() * 44, R() * 0.5 - 0.25, i % 3 ? soft : deep);
+    // stones: a dark edge under, a light one on top
+    for (i = 0; i < 15; i++) {
+      x = R() * TILE; y = R() * TILE; r = 7 + R() * 11; a = R() * 0.7 - 0.35;
+      lump(x, y + 2.5, r + 1, a, pal.rock[2]); lump(x, y, r, a, pal.rock[1]); lump(x - r * 0.25, y - r * 0.35, r * 0.5, a, mix(pal.rock[0], pal.rock[1], 0.3));
     }
-    for (i = 0; i < 60; i++) {
-      var px = R() * 256, py = R() * 256, pr = 2 + R() * 6, pc = R() < 0.5 ? shade(pal.rock[0], 0.25) : shade(pal.rock[3], -0.15);
-      wrap(function (dx, dy) {
-        c.fillStyle = pc; c.beginPath(); c.ellipse(px + dx, py + dy, pr * 1.3, pr, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = 'rgba(42,24,64,.35)'; c.lineWidth = 1.5; c.stroke();
-      });
-    }
+    for (i = 0; i < 34; i++) lump(R() * TILE, R() * TILE, 1.6 + R() * 2.6, 0, R() < 0.5 ? shade(pal.rock[0], 0.2) : pal.rock[2]);
+    // a few cracks
+    c.strokeStyle = pal.rock[2]; c.lineWidth = 2.5; c.lineCap = c.lineJoin = 'round';
+    for (i = 0; i < 6; i++) { x = R() * TILE; y = R() * TILE; var p = [[0, 0]]; for (var j = 0; j < 3; j++) p.push([p[j][0] + 10 + R() * 14, p[j][1] + R() * 22 - 11]); wrap(function (dx, dy) { c.beginPath(); p.forEach(function (q) { c.lineTo(x + dx + q[0], y + dy + q[1]); }); c.stroke(); }); }
     tiles[id] = cv;
     return cv;
   };

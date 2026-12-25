@@ -45,3 +45,204 @@ Gila monster
 Roadrunner
 California condor
 Jaguarundi
+
+[drop]
+harpy eagle
+american lion
+carolina parakeet
+california grizzly bear
+california grizzly
+wake island rail
+rocky mountain locust
+florida black wolf
+texas gray wolf
+texas red wolf
+eastern elk
+bermuda towhee
+maryland darter
+phantom shiner
+scioto madtom
+american pygmy kingfisher
+sailfin grouper
+san francisco piranha
+giant tree frog
+mountain thrush
+santa cruz ground dove
+santa cruz nesoryzomys
+santa cruz shrikebill
+santa cruz dwarf frog
+santa cruz white eye
+santa cruz mouse
+zaisan mole vole
+american cinchona plantation treefrog
+american ground frog
+new england tree frog
+mozambique wolf snake
+american wall gecko
+american snail eater
+caille
+galapagos marine iguana
+sardina
+american elephantfish
+japanese rice fish
+striped panchax
+turquiose killifish
+bluefin notho
+romanian darter
+pogge
+kirks killifish
+arabian toothcarp
+korthaus killifish
+cuatrocienegas killifish
+caprivi killifish
+ash meadows killifish
+scaleless killifish
+salado shiner
+common catopra
+tepehuan shiner
+footless killifish
+mediterranean killifish
+longspined bullhead
+norway bullhead
+ameca shiner
+soto la marina shiner
+conchos shiner
+largemouth shiner
+cuatro cienegas shiner
+dianchi bullhead
+alpine bullhead
+annual tropical killifish
+african bullhead
+bermuda killifish
+ceylon killifish
+guinean killifish
+tanganyika killifish
+beira killifish
+nile killifish
+durango shiner
+chiapas killifish
+kings bullhead
+lovers lake killifish
+eggers killifish
+yellow shiner
+togo killifish
+yucatan killifish
+andean killifish
+nazas shiner
+calabazas shiner
+maravatio shiner
+zacapu shiner
+balsas shiner
+indian glaskilli
+mexican darter
+rio salado darter
+mexican prairie dog
+san quintin kangaroo rat
+puebla deer mouse
+mexican deer mouse
+smoky pocket gopher
+giant pocket gopher
+oaxacan pocket gopher
+michoacan pocket gopher
+phillipss kangaroo rat
+bunkers woodrat
+mexican volcano mouse
+slevins mouse
+yucatan deer mouse
+merriams pocket gopher
+hispid pocket gopher
+chiriqui pocket gopher
+black eared mouse
+aztec mouse
+burts deer mouse
+nicaraguan woodrat
+michoacan deer mouse
+nelsons kangaroo rat
+bolanos woodrat
+goldmans woodrat
+magdalena rat
+bullers pocket gopher
+nelsons woodrat
+allens woodrat
+tamaulipan woodrat
+sinaloan pocket mouse
+nelsons giant deer mouse
+san lorenzo mouse
+lined pocket mouse
+nayarit mouse
+chihuahuan mouse
+nimble footed mouse
+cherries pocket gopher
+thomass giant deer mouse
+false canyon mouse
+crested tailed deer mouse
+zempoaltepec deer mouse
+hoopers mouse
+perote mouse
+goldmans diminutive woodrat
+el carrizo deer mouse
+variable pocket gopher
+alcorns pocket gopher
+blackish deer mouse
+diminutive woodrat
+jico deer mouse
+thaelers pocket gopher
+black wristed deer mouse
+tres marias island mouse
+san esteban island mouse
+guatemalan deer mouse
+chinanteco deer mouse
+tawny deer mouse
+underwoods pocket gopher
+big pocket gopher
+plateau mouse
+tropical pocket gopher
+angel island mouse
+dickeys deer mouse
+gleaning mouse
+yellow isthmus rat
+nicaraguan pocket gopher
+pembertons deer mouse
+big deer mouse
+anthonys woodrat
+brown deer mouse
+black tailed mouse
+darien pocket gopher
+stirtons deer mouse
+winkelmanns mouse
+chiapan deer mouse
+goldmans pocket gopher
+oaxaca giant deer mouse
+maya mouse
+zacatecan deer mouse
+mount pirri isthmus rat
+orizaba deer mouse
+san martin island woodrat
+ixtlan deer mouse
+transvolcanic deer mouse
+schmidlys deer mouse
+oriental basin pocket gopher
+perote pocket gopher
+turner island woodrat
+queretaro pocket gopher
+kilpatricks deer mouse
+carletons deer mouse
+zinsers pocket gopher
+giant deermouse
+crested bobwhite
+guadalupe junco
+spot bellied bobwhite
+volcano junco
+collared towhee
+white throated towhee
+yucatan bobwhite
+bairds junco
+lesser roadrunner
+conchos darter
+ocellated killifish
+giant killifish
+gibbous shiner
+tufa darter
+
+[add]
+Florida panther|panther

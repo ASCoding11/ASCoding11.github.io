@@ -119,7 +119,6 @@ sinkhole
 wash
 wadi
 arroyo
-gully
 drain
 trench
 abyss
@@ -148,7 +147,6 @@ stormwater pond
 balancing pond
 evaporation pond
 salt pan
-salt flat
 saltern
 playa
 playa lake
@@ -170,7 +168,6 @@ hypersaline lake
 meromictic lake
 maar lake
 crater pond
-lava lake
 oxbow
 billabong lake
 cutoff lake
@@ -274,8 +271,6 @@ mediterranean sea
 epicontinental sea
 shelf sea
 semi enclosed sea
-tidal bore
-standing wave
 storage reservoir
 service reservoir
 holding pond
@@ -462,7 +457,6 @@ Seasonal lake|intermittent lake
 Delta lake
 Coastal lake
 Dune lake
-Shrinking lake|remnant lake
 Eutrophic lake
 Oligotrophic lake
 Mesotrophic lake
@@ -471,7 +465,6 @@ Acid lake
 Pink lake
 Blue lake
 Green lake
-Asphalt lake|pitch lake|tar pit
 Twin lakes
 Chain of lakes|chain lakes
 Sinking stream|losing stream|disappearing stream
@@ -564,8 +557,6 @@ Bedrock river
 Exotic river
 Seasonal river|seasonal stream
 Dry river|dry riverbed|dry creek bed
-Freshet
-Spate|river in spate
 Floodwater|flood waters|flood water|flood
 Flood channel|flood relief channel
 Flood basin
@@ -625,7 +616,6 @@ Outer harbor|outer harbour
 Deepwater harbor|deep water port
 River port|inland port
 Tidal dock
-Mooring|moorings
 Open bay
 Sheltered bay
 Bay mouth
@@ -674,7 +664,6 @@ Jheel|jhil
 Tso
 Khlong
 Hamun
-Kavir
 Shatt
 Birket
 Sebkha
@@ -688,7 +677,6 @@ Cienaga
 Albufera
 Marisma
 Igarape
-Salar
 Salina
 Bofedal
 Clay pan|claypan
@@ -756,7 +744,6 @@ Boiling spring
 Bubbling spring
 Travertine pool|travertine terrace pool
 Sinter pool
-Geyser basin|geyser pool
 Hot spring pool|onsen
 Fishing lake
 Fishing pond
@@ -904,7 +891,6 @@ Mud creek
 Sand creek
 Rock creek
 Dry creek
-Dry wash|dry gulch
 Desert spring
 Desert stream
 Desert waterhole
@@ -960,8 +946,3 @@ Park lake
 Park pond
 City canal
 City harbor|city harbour
-
-[drop]
-# (nothing: every answer here was written by hand)
-
-[show]

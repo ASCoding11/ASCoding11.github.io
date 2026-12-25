@@ -197,7 +197,9 @@ adding up to 20 and then fits them to the limits. The creator fits on a screen w
 SE turned sideways (568 × 320; smaller buttons below 420 and 360 px tall); on short upright phones the panel
 scrolls. Every overlay keeps clear of a notch (`env(safe-area-inset-*)` on `.ov`). The pick grid shows eight across
 (four across on a narrow screen, eight on a short sideways one), heroes first with a HERO badge and a tint of their
-power's colour, and the selected hero's power is described in his slot; the online lobby picker shows four across
+power's colour, and the selected hero's power is described in his slot (for anyone else, his two best skills in
+words, `bestAt()`; a phone's cards have no skill bars). Where the cards do have bars, a line under them says what the
+short names stand for (`#statKey`). The online lobby picker shows four across
 (eight on a short sideways screen).
 
 **Street Tour** (December 2026; `TOURS`, `openTour()`, `#tour`): twelve stops through the six courts, each against a

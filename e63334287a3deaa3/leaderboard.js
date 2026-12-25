@@ -5,7 +5,8 @@
  *
  * Loaded like feedback.js: a <script defer> in the <head> of the Back Room page and the phone page, and by the home
  * page's reveal(). It adds a "Leaderboards" section under the games and reads nothing until that section is near the
- * screen (or someone picks a board), then reads rooms/lb-all/players once (Refresh reads it again).
+ * screen (or someone picks a board), then reads rooms/lb-all/players once (Refresh reads it again). The last read is kept
+ * on the device for 5 minutes and shared by every page and game panel (nodes()), with the player's own node read fresh.
  *
  * The data is written by stats.js inside each game: rooms/lb-all/players/<uid> =
  *   { n, c, x, z, h, ts, v: 1 or 2, st, g: { <game folder>: { s: seconds played, <stat>: number } }, … }
@@ -1555,7 +1556,36 @@
   }
   function timeout(p, ms) { var t; return Promise.race([p, new Promise(function (_, rej) { t = setTimeout(function () { rej(new Error('timeout')); }, ms); })]).finally(function () { clearTimeout(t); }); }
 
-  async function load() {
+  // Everyone's nodes in one go are the site's biggest download, and it grows with every player. So the last one is kept on
+  // the device (Cache Storage 'lb-nodes', without the boxes only the admin page can open) and stands in for FRESH on every
+  // page: the hub, the phone page and each game's own panel. The player's own node is always read again, so a new best
+  // shows at once. Refresh (force) always downloads. Gives { t: when it was downloaded, v: the nodes }.
+  var COPY = 'lb-nodes', COPY_KEY = '/__lb-nodes';
+  async function nodes(db, uids, force) {
+    var c = null, now = Date.now();
+    if (!force) try {
+      c = await (await (await caches.open(COPY)).match(COPY_KEY)).json();
+      if (!(c.t <= now && now - c.t < FRESH && c.v && typeof c.v === 'object')) c = null;
+    } catch (e) { c = null; }   // nothing kept, or no Cache Storage here
+    if (c) {
+      await Promise.all(uids.map(function (u) {
+        return db.ref(PATH + '/' + u).once('value').then(function (s) { var v = s.val(); if (v) c.v[u] = v; else delete c.v[u]; });
+      }));
+      return c;
+    }
+    c = { t: now, v: (await db.ref(PATH).once('value')).val() || {} };
+    keep(c);
+    return c;
+  }
+  async function keep(c) {
+    try {
+      var out = {};
+      Object.keys(c.v).forEach(function (u) { var n = c.v[u]; if (n && typeof n === 'object') { n = Object.assign({}, n); delete n.ge; delete n.ac; } out[u] = n; });
+      await (await caches.open(COPY)).put(COPY_KEY, new Response(JSON.stringify({ t: c.t, v: out })));
+    } catch (e) {}
+  }
+
+  async function load(force) {
     if (loading || Date.now() - lastLoad < 8000) return;
     loading = true; $refresh.disabled = true; say(people ? 'Refreshing…' : 'Loading the leaderboards…');
     try {
@@ -1571,8 +1601,10 @@
         b = await P.boot();
       }
       myUid = b.uid;
-      var snap = (await timeout(Promise.all([b.db.ref(PATH).once('value'), readResets(b.db)]), 15000))[0];
-      take(snap.val() || {}, P.now ? P.now() : Date.now());
+      var mine = [myUid, ls('lbs:uid')].filter(function (u, i, a) { return typeof u === 'string' && /^[\w-]{1,128}$/.test(u) && a.indexOf(u) === i; });
+      var got = (await timeout(Promise.all([nodes(b.db, mine, force), readResets(b.db)]), 15000))[0];
+      take(got.v, P.now ? P.now() : Date.now());
+      lastLoad = got.t;
       say('');
     } catch (e) {
       say(e && e.message && e.message !== 'timeout' && !/network-request-failed/.test(e.code || e.message) ? e.message : 'Couldn’t reach the leaderboards. If you’re on a school or work network it may be blocking the game database.', true);
@@ -1797,7 +1829,7 @@
     var li = e.target.closest('li[data-t]'); if (!li || !TRACKS[li.getAttribute('data-t')]) return;
     view.t = li.getAttribute('data-t'); view.b = 'lap'; picked = true; save(); draw();
   });
-  $refresh.addEventListener('click', function () { lastLoad = 0; load(); });
+  $refresh.addEventListener('click', function () { lastLoad = 0; load(true); });
   // avatar.js and miles.js may load after the boards were drawn (the home page loads them alongside this file).
   document.addEventListener('backroom:avatar', function () { if (people) draw(); });
   // A change of language: the mini-badge line names boards inside a sentence, so it is drawn again in the new language.

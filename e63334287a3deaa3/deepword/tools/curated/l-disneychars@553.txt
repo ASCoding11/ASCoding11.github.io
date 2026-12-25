@@ -28,17 +28,15 @@ dopey
 bruno
 baloo
 daisy
-pumba
 flynn
 ralph
-sully
 mater
 kuzco
 happy
 wendy
---- 30
 tramp
 pongo
+--- 30
 marie
 luisa
 flash
@@ -192,3 +190,7 @@ chloe the chihuahua
 [drop]
 maui
 miguel
+pumbaa
+eeyore
+stitch
+sulley

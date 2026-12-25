@@ -273,6 +273,7 @@ document.body.insertBefore(h('header', { id: 'top' }, [
 ]), document.body.firstChild);
 // The Leaderboard: stats.js puts its button in the hidden #lbHold (data-board-in), and the trophy in the top bar presses it,
 // so nothing is added under the keyboard or squeezed in beside the ladder with the phone sideways (as Sudoku does).
+// The whole row, with the Ranked | Unranked switch, shows at the end of Statistics.
 const lbBtn = $('lbBtn');
 lbBtn.addEventListener('click', () => { const b = document.getElementById('brlb-open'); if (b) b.click(); });
 function lbReady() { lbBtn.hidden = !document.getElementById('brlb-open'); }
@@ -288,7 +289,7 @@ function modal(title, body) {
   const m = h('div', { class: 'modal', onclick: (e) => { if (e.target === m) closeModal(); } }, [box]);
   lastFocus = document.activeElement; document.body.appendChild(m); openModal = m; box.querySelector('.x').focus();
 }
-function closeModal() { if (openModal) { openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
+function closeModal() { if (openModal) { const lb = $('lbHold'); if (openModal.contains(lb)) { lb.hidden = true; document.body.appendChild(lb); } openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
 function copyText(t) {
   function fallback() {
     const a = h('textarea', { readonly: '', style: 'position:fixed;left:-9999px;top:0' }); a.value = t; document.body.appendChild(a); a.select();
@@ -334,6 +335,7 @@ function openStats(meKey) {
       h('span', { class: 'cd', id: 'cd', text: countdown() }),
       t ? h('button', { class: 'cta', text: 'Share', onclick: share }) : null])
   ]));
+  const lb = $('lbHold'); if (lb.querySelector('#brlb-open')) { openModal.querySelector('.box').appendChild(lb); lb.hidden = false; }   // the Ranked | Unranked switch lives here (closeModal puts it back)
   clearInterval(cdTimer); cdTimer = setInterval(() => { const c = $('cd'); if (!c) { clearInterval(cdTimer); return; } c.textContent = countdown(); }, 1000);
 }
 $('helpBtn').addEventListener('click', openHelp);

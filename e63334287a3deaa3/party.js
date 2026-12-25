@@ -261,7 +261,7 @@
   // name a game saved. The same order as social.js's guessName.
   function guessName() {
     var A = site(), u = A && A.user && A.user();
-    if (u && (u.displayName || u.email)) return cleanName((u.displayName || u.email).split(/[\s@]/)[0]);
+    if (u && u.displayName) return cleanName(u.displayName.split(/[\s@]/)[0]);   // never the email: other players see this
     var s = store('party:name'); if (s) return cleanName(s);
     var keys = ['coil:name', 'ss:name', 'sd:name', 'spire:name', 'updraft:name', 'boostball-name', 'shellcr-name', 'br1v1-name', 'rk_name', 'chroma-name', 'oddone-name', 'tumble-name', 'kw:name', 'quarry:name'];
     for (var i = 0; i < keys.length; i++) {

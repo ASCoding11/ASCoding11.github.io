@@ -113,3 +113,112 @@ Generals Highway
 Old Courthouse|old courthouse st louis
 Lincoln Memorial Reflecting Pool|reflecting pool
 Arlington Memorial Bridge
+Martin Luther King Jr. Memorial|martin luther king memorial|mlk memorial
+
+[drop]
+national natural landmark
+bright angel trail
+arizona state route 67
+south kaibab trail
+badger pass ski area
+white river entrance
+utah state route 9
+linn cove viaduct
+national parkway
+north kaibab trail
+rim trail
+under the rim trail
+shadow mountain trail
+lake haiyaha trail
+panorama trail
+tonahutu creek trail
+east inlet trail
+fern lake trail
+flattop mountain trail
+mist trail
+north inlet trail
+pierce stocking scenic drive
+national register information system
+every kid in a park
+degnans restaurant
+fort mason tunnel
+cedar pass lodge
+cumberland knob picnic area
+pa hay okee trail
+greenstone ridge trail
+lost lake trail
+riggs spring fire trail
+harpers ferry center
+anacostia riverwalk trail
+giant logs trail
+pinery trail
+hot springs canyon trail
+spruce burl trail
+angels landing trail
+mount scott trail
+feldtmann ridge trail
+crystal cave trail
+south rim trail
+sargent mountain trail
+hells bay canoe trail
+coastal trail
+canyons trail
+horace m albright training center
+valley loop trail
+watchman peak trail
+pohono trail
+yosemite falls trail
+lassen peak trail
+grand promenade trail
+carlsbad caverns trail
+hidden canyon trail
+owachomo bridge trail
+knife edge trail
+lava flow trail
+warner point nature trail
+island trail
+east rim trail
+petroglyph point trail
+spruce canyon trail
+sprague lake trail
+white house trail
+ponderosa loop trail
+mesa creek trail
+park avenue trail
+coyote valley trail
+sundew trail
+smith spring trail
+mckittrick canyon trail
+santa elena canyon trail
+guadalupe peak trail
+cave spring trail
+juniper canyon trail
+balconies trail
+boy scout trail
+willow hole trail
+hugh norris trail
+desert ecology trail
+devastated area interpretive trail
+canal lock trail
+lower yosemite fall trail
+tuolumne grove trail
+sand dune arch trail
+landscape arch trail
+silver forest trail
+wheeler peak trail system
+diablo lake trail
+congress trail
+sliding sands trail
+step house trail
+loop trail
+bayside trail
+castle trail
+alkali flat trail
+sunset trail
+gem lake trail
+ypsilon lake trail
+onahu creek trail
+canyon overlook trail
+emerald pools trail
+grotto trail
+canyon rim trail

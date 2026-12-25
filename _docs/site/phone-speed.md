@@ -62,15 +62,20 @@ Old and new version timed in turns on the same computer, so both met it equally 
 differ from the first numbers below, which were taken with nothing else running.
 
 <!-- fixed -->
-| Game | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |
-|---|---|---|---|---|---|---|---|---|
-| Shell Crackers | 14.4 → 10.9 | 743 → 629 | 22.6 → 30.1 | 17.5 → 20.9 | 220.8 → 200.8 | 98 → 82 | 100.9 → 101 |  → 100.7 |
-| Long Hunt | 43.7 → 25.0 | 471 → 475 | 72.4 → 57.6 | 31.8 → 31.4 | 350.8 → 232.3 | 105 → 95 | 163.7 → 164.2 | 163.2 → 163.9 |
-| Stringwatch | 21.8 → 15.8 | 441 → 449 | 20.5 → 18.2 | 16 → 14.2 | 455.8 → 168.6 | 151 → 0 | 58.2 → 43 | 60.4 → 43 |
-| Golf Tour | 21.1 → 19.3 | 549 → 554 | 25.9 → 45 | 18.9 → 30.8 | 418.5 → 355.9 | 53 → 72 | 59.4 → 72.9 | 50.8 → 63.2 |
-| Backrooms Escape | 16.8 → 9.3 | 361 → 370 | 23.4 → 20.5 | 18.9 → 18.1 | 134.3 → 189 | 86 → 0 | 43.8 → 41 | 38.5 → 40.3 |
-| Updraft | 35.4 → 11.4 | 552 → 573 | 30.3 → 35.7 | 26.6 → 24.5 | 73.4 → 36.6 | 72 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
+| Game | Menu after (s) | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |
+|---|---|---|---|---|---|---|---|---|---|
+| Slipstream | 11.8 → 4.4 | 15.7 → 14.1 | 871 → 878 | 88.2 → 90.4 | 70 → 70.8 | 133 → 118.5 | 107 → 150 | 44.8 → 41.3 |  |
+| Shell Crackers | 9.4 → 4.6 | 14.4 → 10.9 | 743 → 629 | 22.6 → 30.1 | 17.5 → 20.9 | 220.8 → 200.8 | 98 → 82 | 100.9 → 101 |  → 100.7 |
+| Long Hunt | 15.1 → 4.0 | 43.7 → 25.0 | 471 → 475 | 72.4 → 57.6 | 31.8 → 31.4 | 350.8 → 232.3 | 105 → 95 | 163.7 → 164.2 | 163.2 → 163.9 |
+| Stringwatch | 3.6 → 3.7 | 21.8 → 15.8 | 441 → 449 | 20.5 → 18.2 | 16 → 14.2 | 455.8 → 168.6 | 151 → 0 | 58.2 → 43 | 60.4 → 43 |
+| Golf Tour | 14.1 → 4.7 | 21.1 → 19.3 | 549 → 554 | 25.9 → 45 | 18.9 → 30.8 | 418.5 → 355.9 | 53 → 72 | 59.4 → 72.9 | 50.8 → 63.2 |
+| Backrooms Escape | 10.5 → 3.2 | 16.8 → 9.3 | 361 → 370 | 23.4 → 20.5 | 18.9 → 18.1 | 134.3 → 189 | 86 → 0 | 43.8 → 41 | 38.5 → 40.3 |
+| Updraft | 33.3 → 7.6 | 35.4 → 11.4 | 552 → 573 | 30.3 → 35.7 | 26.6 → 24.5 | 73.4 → 36.6 | 72 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
 <!-- /fixed -->
+
+Slipstream's frames are no shorter although its script does the same race in half the time: on a phone this slow the old game
+skipped part of each frame's time and raced at little more than half speed. Now it plays all of it, which is about twice the
+race for each picture, and that is also why its longest hitch is a little longer.
 
 ## The first numbers
 

@@ -32,7 +32,7 @@
     return gx >= GX0 && gz >= GZ0 && gx < GX0 + GW && gz < GZ0 + GH ? (gz - GZ0) * GW + (gx - GX0) : -1;
   }
   W.reset = function (bounds) {
-    W.boxes = []; W.deep = null; W.bounds = bounds;   // {x0, z0, x1, z1}
+    W.boxes = []; W.deep = null; W.road = false; W.bounds = bounds;   // {x0, z0, x1, z1}
     GX0 = Math.floor(bounds.x0 / CELL) - 2; GZ0 = Math.floor(bounds.z0 / CELL) - 2;
     GW = Math.ceil(bounds.x1 / CELL) + 2 - GX0; GH = Math.ceil(bounds.z1 / CELL) + 2 - GZ0;
     GRID = new Array(GW * GH);

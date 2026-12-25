@@ -369,7 +369,6 @@ horseshoes
 treasure hunt|scavenger hunt
 paintball
 airsoft
-laser tag
 archery
 3D archery
 target shooting
@@ -482,7 +481,6 @@ Pierra Menta
 Mezzalama
 Freeride World Tour
 X Games Aspen|winter x games
-Winter Olympics
 Burton US Open
 Dew Tour
 Engadin Skimarathon
@@ -561,7 +559,6 @@ slope soaring|model gliding
 rc flying
 drone photography
 creeking
-slalom canoeing
 river surfing
 tenkara fishing
 sluicing
@@ -578,13 +575,8 @@ schwingen|swiss wrestling
 stone throwing|steinstossen
 hornussen
 flag throwing|fahnenschwingen
-Highland games
-caber toss
 Cumberland wrestling
 yak racing
-White Turf|horse racing on snow
-cricket on ice
-ice hockey
 jogging
 running
 cycling

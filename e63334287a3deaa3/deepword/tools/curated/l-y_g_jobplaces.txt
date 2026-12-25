@@ -40,3 +40,7 @@ Captain Cook
 Sawyer
 Weaverville
 Slaterville
+
+[drop]
+monkey junction
+monkeys eyebrow
