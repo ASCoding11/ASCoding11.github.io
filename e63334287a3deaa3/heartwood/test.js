@@ -1593,5 +1593,13 @@ test('sideways means wider than high, and the notch, the banner and the lowest s
   assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
 });
 
+test('every little picture in the texts and on the pads is one of the drawn set, and the drawings are sound', () => {
+  const fs = require('fs'), T = require('../tycoon-icons.js'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/world.js', 'js/bank.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)));
+  assert.ok(used.size > 35, used.size + ' found'); assert.deepStrictEqual([...used].filter(e => !T.has(e)), []);
+  T.names.forEach(e => { const s = T.svg(e); assert.ok(/^<svg /.test(s) && !/undefined|NaN/.test(s) && s === T.html(e), e); });
+  assert.ok(!T.html('👷 3 · 🖌️ ⭐').match(/[👷🖌⭐\uFE0F]/u)); assert.strictEqual(T.html('<b>No picture &amp; $5</b>'), '<b>No picture &amp; $5</b>');
+});
+
 console.log('\n' + passed + ' passed, ' + failed + ' failed');
 process.exit(failed ? 1 : 0);

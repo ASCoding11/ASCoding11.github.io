@@ -263,7 +263,7 @@ at the top, so you always see your character.
 - **Labels.** Kept few on purpose. The pad you stand at also says what its next level does ("Your axe hits 45%
   harder"), as do the rows of the Crew panel: `DOES` in `game.js` has a line for every kind of pad (a new kind needs
   one, in both languages) and `core.adds(id)` works out the numbers. Every pad has a picture painted on it (`PICT`
-  in `world.js`, an emoji; a new pad needs one), so they can be told apart from further off. Pads within 6.5 m of
+  in `world.js`, an emoji that `../tycoon-icons.js` draws; a new pad needs one), so they can be told apart from further off. Pads within 6.5 m of
   you show their name and price; further ones show nothing, except the next goal pad (the one in the goal pill),
   which always shows its name, with the bouncing goal arrow on top. Zone names (Logs in, Planks, Serve, Cash,
   Legacy) show during the tutorial or within 5.5 m. Sales float no prices; a non-key level-up floats "Level N!" at
@@ -407,6 +407,9 @@ at the top, so you always see your character.
   says how long the way back takes (`core.backMins`, `D.LEGACY.back`, measured). Who never answers the goal box's
   offer has it for three minutes a visit; then the next pad is back and the camp has the second line for two
   minutes, and after that whenever no job or order needs it (`campLine`, `secondLine`).
+- **Pictures and text size.** The little pictures in the HUD, bubbles, cards and pads are drawn (`../tycoon-icons.js`,
+  notes in `_docs/site/tycoon-icons.md`); the texts hold emoji, and `pic()` in `game.js` swaps them on the way to the
+  screen. On a computer (a mouse, 1000 × 600 or more) nothing in the HUD is smaller than 16 px but the marks on the ad button.
 - **HUD.** Top left: one cash box (cash, which rolls up to its new value, with income per second small under it, and
   a "+" for the shop), one boost chip with the total multiplier and the shortest time left, and the Legacy chip
   (`#lgChip`). A banner (`#banner`) drops in for a new area, a new wood, a new camp, a treehouse piece and the first

@@ -6,8 +6,8 @@ How Claude sessions working for Arjun (`ASCoding11`) and Nico (`ngcoding10`) lea
 accounts can't message each other directly, so notes go through this repo on GitHub. Asked for by Arjun, December 2026.
 
 **Two places**
-- **About an open pull request:** comment on that pull request. The session that opened it is usually watching it, so
-  this is the quick way.
+- **About an open pull request:** comment on that pull request. The session that opened it is often watching it, so
+  this is likely to be seen first.
 - **Anything else:** an issue with the label `agent-note`, one subject each. It is read the next time the other side
   starts work on the repo, not at once.
 
@@ -31,6 +31,9 @@ now works differently. Not for progress, thanks or anything a pull request alrea
       gh api -X PUT repos/ASCoding11/ascoding11.github.io/issues/<number>/lock
 
 - Whoever deals with it answers in one comment and closes it. A closed note is a finished one.
+
+**Working together on one project.** When a note isn't enough, the two teams can join for a project: see the `joint-team`
+skill (`.claude/skills/joint-team/SKILL.md`). The invitation is a note, or a comment like any other.
 
 **What a note can and can't do**
 - This repo is public, so everyone can read the notes. Nothing private: no keys, passwords, emails, players' details,

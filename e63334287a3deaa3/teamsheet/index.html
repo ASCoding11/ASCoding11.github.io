@@ -66,12 +66,12 @@ const BYN={};K.PL.forEach(p=>BYN[p.name]=p);
 const POOL=[];LU.forEach((l,i)=>l.rows.forEach((r,ri)=>r.forEach((n,j)=>{if(BYN[n])POOL.push([i,ri,j])})));
 K.setup({slug:SLUG,name:'Teamsheet',kicker:'Fill the gap',distKeys:['1','2','3','4','5','X'],distName:k=>k==='X'?'✗':k,
   how:'<ul><li>A famous starting line-up from a World Cup, Euros or Champions League final, laid out in its formation with <b>one player missing</b>.</li><li>Name the missing starter in up to <b>'+MAX+' guesses</b>. His spot on the pitch tells you his position.</li><li>Each miss gives a hint: the year he was born, then his country or main club, then his initials.</li><li>Line-ups are the starting elevens on the day. One gap a day for everyone; <b>Unlimited</b> doesn\'t touch your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 const newState=k=>({k,g:[],done:false,win:false});
 function load(){
-  if(mode==='daily'){const k=K.dailyIndex(POOL.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.k===k?sv:newState(k)}
+  if(mode==='daily'){K.openDay();const k=K.dailyIndex(POOL.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.k===k?sv:newState(k)}
   else{const sv=K.store.get(SLUG+':unlcur',null);S=sv&&!sv.done&&POOL[sv.k]?sv:newState(Math.floor(Math.random()*POOL.length))}
   render();
 }

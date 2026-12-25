@@ -214,6 +214,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/tycoon-gate.js` [notes](_docs/site/tycoon-gate.md): the preview gate for the tycoon games
 - `e63334287a3deaa3/tycoon.js` [notes](_docs/site/tycoon.md): the shared numbers for the tycoon games, as `window.Tycoon`
 - `e63334287a3deaa3/tycoon-jobs.js` [notes](_docs/site/tycoon-jobs.md): today's jobs, for the three tycoon games
+- `e63334287a3deaa3/tycoon-icons.js` [notes](_docs/site/tycoon-icons.md): the drawn little pictures of the tycoon games, in place of emoji
 - `e63334287a3deaa3/account-nudge.js` [notes](_docs/site/account-nudge.md): the sign-in nudge and account save
 - `e63334287a3deaa3/seasons.js` [notes](_docs/site/seasons.md): seasonal looks
 - `e63334287a3deaa3/looks.js` [notes](_docs/site/looks.md): the Doomsday and Dune Sea site themes, for the two films' release week

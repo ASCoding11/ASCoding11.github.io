@@ -92,6 +92,10 @@ view). Until then the crosshair had a sum of its own, the same number of pixels 
 on a phone, the same standing or crouched, and too small in the air, where on a laptop two rounds in three landed
 outside it. Where rounds go did not change. An objective's marker is fainter near the crosshair (the compass has it).
 
+**The compass reads on any sky (25 December 2026; test: `versus-hold.js`).** Its letters, diamonds and labels have a
+dark edge (`hud.js`): the labels hang below the dark band, and by day A, B and C were pale on a pale sky. Every edge is
+drawn before any word, or one label's edge covers its neighbour.
+
 **Falling in Warzone (December 2026).** Beyond 35 m a computer soldier's aim falls off fast and he comes closer
 instead (`TB.far`, `js/bots.js`); players' guns are as they were. You are back after 2.5 s (`TV.respawn`, it was 5;
 the computer soldiers too), and the view goes down but stays level (`js/player.js`; the campaign's still tips over).
@@ -1380,6 +1384,20 @@ a new line comes up or the screen changes size), and it drew the compass again e
 0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
 still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
 the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
+**How the soldiers move (25 December 2026; test: `tests/moves.js`).** Everyone is posed in code, no recorded clips
+(`pose()` and `feet()` in `js/enemy.js`; the numbers are `MO.TUNE.walk`), the same for the campaign, the squad, the films
+and Warzone. A foot that is down belongs to the ground, not to the man: he moves and turns over it until it has to leave.
+The two take turns by a clock that runs with the ground he really covers, each step going to where he will be when it
+lands; the foot comes down on the heel and leaves off the toe. How long a stride is, how long a foot is down, how high it
+swings and when the hips are lowest go by his speed, as measured from people walking and running (a run has a moment with
+both feet off the ground). Standing, a foot steps only when it is out of place: he turned, raised his weapon, knelt, or
+was pushed by a hit (then the foot on that side goes first, to where the push will leave him). Going sideways his hips
+turn part of the way while his weapon stays on you; he leans into starts, stops and turns; crouched he walks bent over,
+his head as high as when he kneels. Until then the feet hung on the body: they slid 47 cm when he turned on the spot, 55
+when he stopped, and a crouched man glided along on one knee without a step. Nothing about where he goes, how fast or when
+he shoots changed. Rounds are matched to the head as drawn, so keep the heights that the test asks for. It costs about
+0.02 ms a man a picture on a computer, as before. `SHOTS=<folder> node .../tests/moves.js` saves film strips: look at them after any change.
 
 **Mortar bombs (25 December 2026; test: `tests/bombs.js`).** One rule in all four missions that drop them near you (Bridge
 at Dawn, The Radio Mast, The Crossroads, The Clocktower): a bomb whistles on its way down (`incoming`), hurts only with a clear
