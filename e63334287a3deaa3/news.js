@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.223.1', title: 'Stringwatch stays smooth after a break', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.']},
     {date: '2026-12-24', version: '2.223', title: 'Dark Splash: play with a controller', kind: 'feature',
      tags: ['Dark Splash'], items: [
       'Playing alone, the pause menu now really stops the monster',

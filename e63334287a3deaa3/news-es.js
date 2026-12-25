@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch stays smooth after a break": "Stringwatch sigue fluido después de una pausa",
+    "Stringwatch": "Stringwatch",
+    "Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.": "Salir del juego y volver ya no lo hace más lento cada vez. Tu teléfono también se calienta menos, porque nada se dibuja dos veces.",
     "Dark Splash: play with a controller": "Dark Splash: juega con un control",
     "Dark Splash": "Dark Splash",
     "Playing alone, the pause menu now really stops the monster": "Al jugar en solitario, el menú de pausa ahora detiene de verdad al monstruo",
