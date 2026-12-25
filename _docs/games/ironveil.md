@@ -1137,6 +1137,10 @@ was not measured):
   time, without a reload. A steady 30 frames a second is left alone: a browser saving power gives every page that. What
   it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
   next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
+- **How sharp it starts** (25 December 2026, both games). `autores.js` remembers its resolution step for the next visit
+  (`localStorage` `autores:<page>`), but on a 60 Hz screen it never gives one back (it steps up under 15 ms a frame; a frame
+  there takes 16.7), so the picture ended at half size after a few visits. Now `index.html` starts each visit two steps
+  sharper than the last one ended; a computer that really is slow loses them again in seconds. Test: `tests/sharp.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 

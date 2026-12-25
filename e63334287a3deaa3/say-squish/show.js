@@ -23,22 +23,26 @@
     pile: { n: 'Pile Up', go: 'Hop onto somebody\'s head. Then higher.', tip: 'Carrying people scores a bit too.' },
     pie: { n: 'Pie Fight', go: 'Grab a pie. Throw it. Keep your own face clean.', tip: 'Every creamy face in the photo pays whoever threw it.' }
   };
-  var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' } };
+  var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' },
+    wind: { n: 'in a Gale', tip: 'A big fan blows everybody along. It swaps sides every photo.' } };
   function title(p) { return ABOUT[p.kind].n + (p.tw ? ' ' + TW[p.tw].n : ''); }
 
   // What a show is made of. Every round is another kind until all of them have been on; the kinds you haven't played for longest come first (had: what this phone
   // played, the latest last). Nobody's first show starts with anything but a short class photo, because that teaches the thumb, the button and the smile.
   // A first show of five also takes three of the four kinds that are furthest from a class photo (FAR), one of them straight after it, so nobody goes home thinking it is all one game.
-  // The last round counts double, and half the time it is on ice or on the moon. LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
-  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5 }, FAR = ['cake', 'stools', 'pile', 'pie'], SLIDE = ['class', 'hide', 'selfie'];
+  // The last round counts double, and most of the time it has a twist: the big fan, or ice or the moon for the kinds in SLIDE. From your second show on, one round
+  // in the middle has the fan too. WINDY: the kinds the fan works in (nobody stays on a pile in a gale, and too many fall off in Do as You're Told). LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
+  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5, cake: 4, stools: 5, pile: 4, pie: 5 }, FAR = ['cake', 'stools', 'pile', 'pie'], SLIDE = ['class', 'hide', 'selfie'], WINDY = ['class', 'hide', 'selfie', 'cake', 'stools', 'pie'];
+  function twist(k, rand) { var l = SLIDE.indexOf(k) >= 0 ? ['ice', 'moon', 'wind', ''] : WINDY.indexOf(k) >= 0 ? ['wind', ''] : ['']; return l[Math.floor(rand() * l.length)]; }
   function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
   function plan(seed, rounds, had) {
     var rand = SQ.rng((seed >>> 0) + 11), l = shuffle(SQ.NAMES.slice(), rand), out, last; had = had || [];
     l = l.map(function (k, i) { return [had.lastIndexOf(k), i, k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; });
     if (!had.length && rounds > 1) { l = l.filter(function (k) { return k !== 'class' && FAR.indexOf(k) < 0; }); var far = shuffle(FAR.slice(), rand); l = ['class', far[0]].concat(shuffle([far[1], far[2], l[0]], rand), far[3], l.slice(1)); }
     out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
-    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: rand() < 0.5 ? 'ice' : 'moon', dbl: false, shots: 4 });
-    last = out[out.length - 1]; last.dbl = true; if (!last.tw && SLIDE.indexOf(last.kind) >= 0 && rand() < 0.5) last.tw = rand() < 0.5 ? 'ice' : 'moon'; return out;
+    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: ['ice', 'moon', 'wind'][Math.floor(rand() * 3)], dbl: false, shots: 4 });
+    last = out[out.length - 1]; last.dbl = true; if (!last.tw) last.tw = twist(last.kind, rand);
+    var mid = had.length ? out.slice(1, -1).filter(function (p) { return !p.tw && WINDY.indexOf(p.kind) >= 0; }) : []; if (mid.length) mid[Math.floor(rand() * mid.length)].tw = 'wind'; return out;
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function make(o) {
@@ -114,7 +118,8 @@
     { n: 'Grandma\'s birthday', by: 'She baked it herself. Hands off', kind: 'cake', seats: 5, skill: 0.3, own: 'Never get caught moving', of: 5, want: function (M) { return pics(M, function (r) { return r.by !== 99; }); } },
     { n: 'The dentist\'s waiting room', by: 'Six sore teeth, not enough stools', kind: 'stools', seats: 6, skill: 0.35, own: 'Have a seat in 3 photos', of: 3, want: function (M) { return pics(M, function (r) { return r.star; }); } },
     { n: 'Cheerleading trials', by: 'Nobody brought a mat', kind: 'pile', seats: 6, skill: 0.35, own: 'Be the highest in 2 photos', of: 2, want: function (M) { return pics(M, function (r) { return r.star; }); } },
-    { n: 'The baker\'s birthday', by: 'Nobody has eaten a single slice', kind: 'pie', seats: 5, skill: 0.4, own: 'Clean face in 3 photos', of: 3, want: function (M) { return pics(M, function (r) { return r.see > 0.6 && r.by < 0; }); } }
+    { n: 'The baker\'s birthday', by: 'Nobody has eaten a single slice', kind: 'pie', seats: 5, skill: 0.4, own: 'Clean face in 3 photos', of: 3, want: function (M) { return pics(M, function (r) { return r.see > 0.6 && r.by < 0; }); } },
+    { n: 'Kite club reunion', by: 'Somebody left the big fan plugged in', kind: 'class', tw: 'wind', seats: 5, skill: 0.4, own: 'Stay on the stage all round', of: 1, want: function (M) { return M.ph === 'end' && !M.st[0].off ? 1 : 0; } }
   ];
   function ticks(M, job) { var r = ranks(M).filter(function (q) { return q.i === 0; })[0].rank; return [r <= Math.ceil(job.seats / 2), job.want(M) >= job.of, r === 1]; }
 

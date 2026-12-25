@@ -177,6 +177,31 @@ test('gallery: only collection cars, up to the spots', () => {
   const ok = c.S.cars.map(x => c.setGallery(x.uid, true).ok).filter(Boolean).length;
   assert.strictEqual(ok, 6); assert.ok(c.galleryIncome() > 0);
 });
+test('gallery: each different car on show adds to all income, by rarity; a second one of the same car and the founder car add nothing', () => {
+  const c = mk(), on = id => { c.S.cash = 1e18; const r = c.buyCar(id); assert.ok(r.ok, id); const x = c.S.cars[c.S.cars.length - 1]; return x; };
+  const show = id => D.RARITY[c.D.CARS.filter(x => x.id === id)[0].rar].show / 100;
+  const early = on('sprig'); assert.strictEqual(c.showBonus([early]), 0); assert.strictEqual(c.showGain(), 0); assert.strictEqual(c.showBest().ok, false);
+  buildAll(c, 'gallery');
+  const pay = c.payMult(), sale = c.saleMult(), mult = c.carMult();
+  assert.ok(c.setGallery(early.uid, true).ok); const s1 = show('sprig');
+  assert.ok(s1 > 0 && Math.abs(c.showBonus() - s1) < 1e-9); assert.ok(Math.abs(c.carMult() - mult - s1) < 1e-9);
+  assert.ok(c.payMult() > pay, 'pay'); assert.ok(c.saleMult() > sale, 'sales');
+  const twin = on('sprig'), vis = c.galleryIncome(), m2 = c.carMult(); assert.ok(c.setGallery(twin.uid, true).ok);
+  assert.ok(Math.abs(c.carMult() - m2) < 1e-9, 'a second one adds nothing'); assert.ok(c.galleryIncome() > vis, 'but visitors still pay for it');
+  assert.ok(D.RARITY.every((r, i) => r.show >= 1 && (!i || r.show >= D.RARITY[i - 1].show)), 'a rarer car never adds less');
+});
+test('gallery: "show my best cars" fills it with the rarest, one of each first, and never lowers the bonus', () => {
+  const c = mk(); buildAll(c, 'gallery');
+  const buy = id => { c.S.cash = 1e18; return c.buyCar(id).ok; }, ids = c.D.CARS.map(x => x.id).filter(buy).slice(0, 40);
+  assert.ok(ids.length >= 7, ids.length + ' cars to choose from'); assert.ok(buy(ids[0]) && buy(ids[ids.length - 1]), 'second ones');
+  c.S.cars.slice(0, 3).forEach(x => c.setGallery(x.uid, true));
+  const was = c.showBonus(), gain = c.showGain(), r = c.showBest(); assert.ok(r.ok); assert.strictEqual(r.n, c.gallerySpots());
+  assert.ok(Math.abs(c.showBonus() - was - gain) < 1e-9); assert.strictEqual(c.showGain(), 0);
+  const shown = c.onShow(); assert.strictEqual(shown.length, 6); assert.strictEqual(new Set(shown.map(x => x.id)).size, 6, 'no car twice while others wait');
+  const rar = id => c.D.CARS.filter(x => x.id === id)[0].rar, low = Math.min(...shown.map(x => rar(x.id)));
+  c.S.cars.filter(x => !x.gal).forEach(x => assert.ok(rar(x.id) <= low || shown.some(y => y.id === x.id), x.id));
+  const uids = shown.map(x => x.uid).join(); c.showBest(); assert.strictEqual(c.onShow().map(x => x.uid).join(), uids, 'a second press changes nothing');
+});
 
 // ---------- customization
 test('customization: saved per car, cosmetic vs performance', () => {

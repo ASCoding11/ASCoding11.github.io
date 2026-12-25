@@ -853,12 +853,14 @@
     L.length = n;
     // (the free right hand of the player; a guard with his gun held low only looks about)
     var list = this.isPlayer ? (this.held ? HABITS.guard : HABITS.player) : this.noHabits ? null : HABITS.guard, at = this._upperName;
-    if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle')) {
+    if (this.stand) list = this.stand.way.habits;
+    this._ease = 0; if (!list || s > 0.05 || this._cw > 0.05 || this._rw > 0.05 || this._sw > 0.05 || this._F > 0 || this.moves.length || this.dead || (at && at !== 'holdRifle')) {
       this._still = 0; for (i = 0; i < L.length; i++) if (L[i].once) L[i].to = 0;
       return;
     }
-    this._still += dt; if (this._still < (this._habitAt || (this._habitAt = 8 + Math.random() * 8)) || n) return;
-    this._still = 0; this._habitAt = 9 + Math.random() * 14;
+    this._ease = this.airborne ? 0 : 1; this._looks = n ? 0 : 1; var W = this.stand && this.stand.way.wait || [8, 9];
+    this._still += dt; if (this._still < (this._habitAt || (this._habitAt = W[0] * (1 + Math.random()))) || n) return;
+    this._still = 0; this._habitAt = W[1] * (1 + Math.random() * 1.5);
     o = A.clips[list[this._habitN++ % list.length]]; if (o) L.push({ c: o, t: 0, w: 0, to: 1, rate: 4, once: true });
   };
 
@@ -986,6 +988,7 @@
       if (Math.abs(this._pitchLean) > 0.002) rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, this._pitchLean * free));
       var br = Math.sin(this._breath * 1.6) * 0.012 * (1 - mW) * free * Math.max(aimNow, this._cw);   // (the standing idles breathe on their own)
       if (lod === 0 && Math.abs(br) > 1e-4) rotWorld(b.spine_03, _q.setFromAxisAngle(AXL, -br));
+      if (this.stand) { for (var hit = 0, mv = 0; mv < this.moves.length; mv++) hit = Math.max(hit, this.moves[mv].env); this.stand.frame(dt, free > .7 && mW < .1 && aimNow < .1 ? this._ease : 0, this._looks, this.airborne ? 0 : this._rw * free * (1 - aimNow), mW, hit); this.stand.top(this._turn || (this._turn = function (n, k, a) { var j = b[n]; if (j && Math.abs(a) > 1e-4) rotWorld(j, _q.setFromAxisAngle(k === 0 ? AXL : k === 1 ? AXF : UP, a)); })); }
     }
     // flinch
     if (this._hb) this._takeBlow(dt);
@@ -1072,7 +1075,7 @@
       if ((!stepping || both) && (L.cool <= 0 || both)) {
         var dl = Math.hypot(L.l.p.x - _ft.l.x, L.l.p.z - _ft.l.z) + L.l.q.angleTo(_fq.l) * turn, dr = Math.hypot(L.r.p.x - _ft.r.x, L.r.p.z - _ft.r.z) + L.r.q.angleTo(_fq.r) * turn;
         if (L.l.s >= 0) dl = 0; if (L.r.s >= 0) dr = 0;
-        var far = Math.max(dl, dr), go = far > (both ? 0.22 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
+        var far = Math.max(dl, dr), go = far > (both ? 0.22 : this.stand && this.stand.w > .5 ? 0.06 : 0.12) ? (dl > dr ? 'l' : 'r') : null;   // (left well behind: the second foot follows before the first is down)
         if (go) { L[go].s = 0; L[go].d = M.lerp(0.3, 0.17, M.clamp((far - 0.15) / 0.25, 0, 1)); L[go].p0.copy(L[go].p); L[go].q0.copy(L[go].q); }
       }
       for (i = 0; i < 2; i++) {
@@ -1106,7 +1109,10 @@
     drop *= free;
     // a blow: the hips go with it and the knees give, over feet that stay
     if (this._hb) { var hb = this._hb, hq = hb.x[7]; drop -= Math.max(-.06, hb.x[6]); hx += (AXL.x * hb.d[0] + AXF.x * hb.d[1]) * hq; hz += (AXL.z * hb.d[0] + AXF.z * hb.d[1]) * hq; }
-    if (Math.abs(drop) > 0.002 || Math.abs(hx) + Math.abs(hz) > 0.002) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    // standing about: the weight over one leg, the hips tipped with it, over feet that stay
+    var sd = this.stand; if (sd && sd.w > .002) { hx += AXL.x * sd.x * sd.w; hz += AXL.z * sd.x * sd.w; drop -= sd.dip * sd.w; }
+    if (Math.abs(drop) > (sd ? 0 : 0.002) || Math.abs(hx) + Math.abs(hz) > (sd ? 0 : 0.002)) { changed = true; _v.copy(_fpl); _v.x += hx; _v.z += hz; _v.y += Math.max(-0.45, drop); b.pelvis.parent.worldToLocal(_v); b.pelvis.position.copy(_v); b.pelvis.updateMatrixWorld(true); }
+    if (sd && sd.w > .002) sd.hips(this._turn);
     if (!changed) return;
     for (i = 0; i < 2; i++) {
       s = FS[i]; var th = b['thigh_' + s], cf = b['calf_' + s], ft = b['foot_' + s];

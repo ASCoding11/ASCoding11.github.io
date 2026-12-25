@@ -27,6 +27,14 @@ Big Shoulders. A new public page that uses `site.css` should load `pages.css` an
 Cycle Exchange have the same grey look written into their own styles (see their entries); the Back Room and every
 game keep their own looks.
 
+**No jump when the web fonts arrive (December 2026):** `site.css` starts with stand-in fonts ("Plex Sans Fallback",
+"Inter Tight Fallback"): the device's own Arial, resized to take the same room as the web fonts, so text keeps its lines
+when the real ones load. They cover only letters and punctuation (`unicode-range`), so arrows and symbols still come from
+the device's own font. Keep each one right after its web font in `--body` and `--head`. Text widths in `site.css`,
+`pages.css`, the home page, Outreach and the Marketplace are in `em`, not `ch`: `ch` is the width of a "0" in whichever
+font is showing, so a box set in `ch` changed width when the font loaded. In IBM Plex Sans 1ch is 0.6em, and in Inter
+Tight 600 it is 0.63em. Pages with other fonts (Canvas Wrapped, Firsthand, Handwriting) keep their own widths.
+
 **Small links on touch screens (December 2026):** `pages.css` gives the logo, the trail above the title (`.crumbs a`),
 a game page's type link (`.kicker a`) and the Marketplace's "Rules and fees" fold-out room to tap that can't be seen,
 about 40 px tall, inside `@media (pointer:coarse)`. Links in `.guide` paragraphs, lists and tables get 7 px of unseen

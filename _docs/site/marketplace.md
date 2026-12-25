@@ -87,3 +87,6 @@ Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and
 spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the
 screen, on computers too. A title gets two lines on a card in Browse and all of its lines in My deals. A new spot that
 shows something a person typed needs the same.
+
+While the listings load, `#view` is kept as tall as one row of them (`min-height:354px`), so the fold-outs under it
+don't jump down when they arrive. If a card gets taller or shorter, change that number to match.
