@@ -7,6 +7,8 @@ const quiet = t => G(t, () => { __tw.game.scene.enemies = []; }), foe = (t, dx) 
 const has = t => G(t, () => { const g = __tw.game; return [g.score, g.buttons, g.lives]; });
 const lost = async (t, words) => { await t.needs(() => __tw.game.mode === 'intro', 7000, words); await t.needs(() => __tw.game.mode === 'play', 4000, 'the stage never started again'); };
 const CELLAR = 'the smoking chimney leads down to the buttons and up again further on, and a hundred buttons are a life', SPARKS = 'a pepper throws sparks, two at a time, and five of them beat the Tollkeeper', SHELL = 'a stomped Whelk is a shell: kicked, it fells the others and hurts Pip when it comes back', SECOND = 'a life lost in the second stage starts that stage again, and a new game the first';
+const PLANKS = 'big Pip breaks the planks, small Pip only bumps them, and a bump fells whoever stands on them', GLOW = 'a firefly jar makes Pip glow: whoever touches him falls, until it runs out', HIDDEN = 'the hidden crate holds a life, once, and the loose planks a row of buttons, up to ten';
+const TOLL = 'the Tollkeeper hurts from above too, and big Pip can duck a bolt', KEPT = 'a best score is kept when the page is closed in the middle of a game';
 
 export default {
   ready: () => window.__tw && __tw.game.mode === 'title',
@@ -67,8 +69,42 @@ export default {
       t.same([await has(t), await G(t, () => { const g = __tw.game; return [g.stage, g.player.power, g.player.x < 60, g.time > 398]; })], [[score, buttons, lives - 1], [1, 0, true, true]], 'points, buttons and lives; the stage, Pip’s size, whether he is at its beginning and has all the time again');
       await G(t, () => { __tw.game.lives = 1; __tw.game.time = 1; }); await t.needs(() => __tw.game.mode === 'gameover', 6000, 'the game never ended'); await t.run(1200); await t.key('Enter'); await t.needs(() => __tw.game.mode === 'title', 6000, 'the title never came back'); await begin(t); t.same([await has(t), await G(t, () => __tw.game.stage)], [[0, 0, 3], 0], 'points, buttons and lives, and the stage of a new game');
     },
+    [PLANKS]: async t => {
+      await begin(t); await keep(t); await quiet(t); const pay = await G(t, () => [__tw.C.BUMP_KILL_POINTS, __tw.C.BRICK_POINTS]), at = () => G(t, () => __tw.game.map.tiles[10].slice(25, 28).join('')), up = async tx => { await stand(t, tx); await hold(t, 'jump', 400); await t.run(500); };
+      await up(25); t.same([await at(), await has(t)], ['BBB', [0, 0, 3]], 'the three planks, points, buttons and lives after small Pip bumps one'); await G(t, () => { const g = __tw.game, e = __tw.spare; Object.assign(e, { dead: false, state: 'walk', active: true, x: 26 * 16 + 1, y: 10 * 16 - e.h, vx: 0.01 }); g.scene.enemies = [e]; }); await up(26); t.same([await at(), await G(t, () => __tw.spare.state), await has(t)], ['BBB', 'flip', [pay[0], 0, 3]], 'the planks, the puddle that stood on them, points, buttons and lives');
+      await G(t, () => { __tw.game.player.setPower(1); }); await up(26); t.same([await at(), await has(t)], ['B.B', [pay[0] + pay[1], 0, 3]], 'the planks, points, buttons and lives after big Pip hits the middle one');
+    },
+    [GLOW]: async t => {
+      await begin(t); await keep(t); await quiet(t); await stand(t, 114); await hold(t, 'jump', 400); await t.needs(() => __tw.game.scene.items.length && __tw.game.scene.items[0].rising <= 0, 2000, 'nothing came out of the planks'); t.same(await G(t, () => __tw.game.scene.items[0].kind), 'jar', 'what came out'); await G(t, () => { const g = __tw.game, it = g.scene.items[0], p = g.player; it.x = p.x; it.y = p.y; }); await t.run(100); await quiet(t);
+      const [before, , lives] = await has(t), [ms, pay] = await G(t, () => [__tw.C.STAR_TIME * 1000 / 60, __tw.C.STAR_KILL_POINTS]), meet = async words => { await foe(t, 30); await t.needs(() => __tw.spare.state === 'flip', 2500, words); }; t.check(ms > 5000, `the glow lasts ${ms} ms`);
+      await meet('a puddle that touches Pip does not fall while he glows'); await t.run(ms - 3500); await meet('the glow is over before its time'); t.same(await has(t), [before + 2 * pay, 0, lives], 'points, buttons and lives after two puddles'); await quiet(t); await t.run(3500); await foe(t, 30); await t.needs(() => __tw.game.mode === 'dying', 2500, 'Pip glows on and on'); await lost(t, 'the touch cost nothing');
+    },
+    [HIDDEN]: async t => {
+      await begin(t); await quiet(t); const hit = async () => { await hold(t, 'jump', 100); await t.needs(() => __tw.game.player.onGround, 2000, 'Pip never came down'); await t.run(34); }, tile = (x, y) => G(t, ([x, y]) => __tw.game.map.tiles[y][x], [x, y]);
+      await stand(t, 105); await hold(t, 'jump', 400); await t.needs(() => __tw.game.scene.items.length && __tw.game.scene.items[0].rising <= 0, 2000, 'nothing came out of the hidden crate'); await G(t, () => { const g = __tw.game, it = g.scene.items[0], p = g.player; it.x = p.x; it.y = p.y; }); await t.run(200); t.same((await has(t))[2], 4, 'lives after the clover'); await hold(t, 'jump', 400); await t.run(700); t.same([await G(t, () => __tw.game.scene.items.length), (await has(t))[2]], [0, 4], 'what came out of it the second time, and lives');
+      await stand(t, 79); await quiet(t); const [score] = await has(t); let n = 0; for (; n < 14 && await tile(79, 9) === 'M'; n++) await hit(); const [max, each] = await G(t, () => [__tw.C.MULTI_MAX, __tw.C.BUTTON_POINTS]); t.check(n > 4 && n <= max, `hits until the loose planks were empty: ${n}, and not 5 to ${max}`); t.same(await has(t), [score + n * each, n, 4], `points, buttons and lives after ${n} hits`); await hit(); t.same((await has(t))[1], n, 'buttons after one more hit');
+    },
+    [TOLL]: async t => {
+      await begin(t); await G(t, () => { const g = __tw.game; g.stage = 1; g.power = 1; g.toIntro(); }); await t.needs(() => __tw.game.mode === 'play', 4000, 'the second stage never started'); await quiet(t); await stand(t, 78, 12); await G(t, () => { __tw.game.player.setPower(1); }); await t.needs(() => __tw.game.scene.boss.state === 'pace', 3000, 'the Tollkeeper never showed up');
+      // a bolt at the height of big Pip's head, a little to his right
+      const bolt = () => G(t, () => { const g = __tw.game, p = g.player, y = 12 * 16 - __tw.C.BOLT_LANES[1] - 4; g.invuln = 0; g.scene.boss.spitT = 9999; g.scene.bolts = [{ x: p.x + 60, y, ty: y, w: __tw.C.BOLT_W, h: __tw.C.BOLT_H, vx: -__tw.C.BOLT_VX, dead: false, anim: 0 }]; }), size = () => G(t, () => [__tw.game.player.power, __tw.game.mode]);
+      await stand(t, 77, 12); await t.page.keyboard.down('ArrowDown'); await t.run(100); await bolt(); await t.run(2500); await t.page.keyboard.up('ArrowDown'); t.same(await size(), [1, 'play'], 'Pip’s size and the game after a bolt over his head'); await t.run(100); await bolt(); await t.needs(() => __tw.game.player.power === 0, 2500, 'a bolt goes through big Pip'); await t.run(300);
+      const [score, , lives] = await has(t); await G(t, () => { const g = __tw.game, p = g.player, b = g.scene.boss; g.invuln = 0; g.scene.bolts = []; p.place(b.x + 8, b.y - 12, 0); p.vy = 3; }); await t.needs(() => __tw.game.mode === 'dying', 1500, 'Pip can stand on the Tollkeeper'); t.same([await G(t, () => __tw.game.scene.boss.hits), (await has(t))[0]], [0, score], 'hits on the Tollkeeper, and points'); await lost(t, 'it cost nothing'); t.same((await has(t))[2], lives - 1, 'lives then');
+    },
+    [KEPT]: async t => { await begin(t); await quiet(t); await stand(t, 18); await hold(t, 'jump', 400); await t.run(500); const [score] = await has(t); t.need(score > 0, 'the crate paid nothing'); await t.key('Escape'); await t.load(true); t.same(await G(t, () => __tw.game.hi), score, 'the best on the title after closing the page in a game'); },
   },
+  known: [{ test: KEPT, has: 'the best on the title after closing the page in a game', bug: 'a best score is lost when you close the page or go back in the middle of a game: it is only saved at game over and at the ending' }],
   breaks: [
+    { name: 'small Pip breaks planks', file: 'js/game.js', find: "case 'B':\n        if (p.big) {", put: "case 'B':\n        if (true) {", test: PLANKS },
+    { name: 'a bump does nothing to whoever stands on top', file: 'js/game.js', find: 'E.flipEnemy(e, e.x + e.w / 2 < l + 8 ? -1 : 1);\n        this.addScore(C.BUMP_KILL_POINTS, e.x, e.y);', put: '', test: PLANKS },
+    { name: 'the glow fells nobody', file: 'js/game.js', find: "if (this.star > 0) { E.flipEnemy(e, Math.sign(e.x - p.x) || 1);", put: 'if (false) {', test: GLOW },
+    { name: 'the glow never ends', file: 'js/game.js', find: 'if (this.star > 0) { this.star--;', put: 'if (this.star > 0) {', test: GLOW },
+    { name: 'a life at every bump', file: 'js/game.js', find: "case 'H': bump(); used();", put: "case 'H': bump();", test: HIDDEN },
+    { name: 'the loose planks pay once', file: 'js/game.js', find: 'if (m.n >= C.MULTI_MAX || m.t <= 0) used();', put: 'used();', test: HIDDEN },
+    { name: 'the loose planks pay for ever', file: 'js/game.js', find: 'if (m.n >= C.MULTI_MAX || m.t <= 0) used();', put: '', test: HIDDEN },
+    { name: 'the Tollkeeper is harmless', file: 'js/game.js', find: "if (b && b.state === 'pace' && overlaps(p, b)) this.hurt();", put: '', test: TOLL },
+    { name: 'bolts are harmless', file: 'js/game.js', find: 'if (overlaps(p, bo)) this.hurt();', put: '{}', test: TOLL },
+    { name: 'big Pip cannot duck', file: 'js/player.js', find: 'if (inp.down && !this.crouch) this.setCrouch(true);\n      else', put: '', test: TOLL },
     { name: 'a crate never runs out', file: 'js/game.js', find: "case 'L': bump(); used();", put: "case 'L': bump();", test: 'a crate gives a button once, and stomps in a row pay more' },
     { name: 'the jump button does nothing', find: '<button class="ab jump" type="button" data-act="jump">', put: '<button class="ab jump" type="button">', test: 'a crate gives a button once, and stomps in a row pay more', size: 'phone' },
     { name: 'water is harmless', file: 'js/game.js', find: 'if (E.touchesWater(this.map, p) || p.y > this.map.h * TILE)', put: 'if (p.y > this.map.h * TILE + 1e6)', test: 'water, a touch and the clock each cost a life, and the best score is kept' },
