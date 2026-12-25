@@ -147,6 +147,8 @@
     const x = r.left + r.width / 2, y = r.top + r.height / 2; if (y > innerHeight || x > innerWidth || y < 0 || x < 0) return 'off';
     const top = document.elementFromPoint(x, y); return !!top && (top === el || el.contains(top) || top.contains(el));
   };
+  // Is a loading screen still over the game? What a finger in the middle of the screen would touch says so.
+  P.covered = () => { for (let e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); e && e !== document.body; e = e.parentElement) if (/load|splash|boot/i.test(e.id + ' ' + (e.getAttribute('class') || '')) && e.clientWidth > innerWidth * .8 && e.clientHeight > innerHeight * .8) return true; return false; };
   P.find = sel => { for (const el of document.querySelectorAll(sel)) if (P.seen(el)) return el; return null; };
   // The same, but scrolls a list inside the page to bring it into view first, as a player would.
   P.reach = sel => { const e = P.find(sel); if (e) return e; for (const el of document.querySelectorAll(sel)) if (el.offsetParent && el.getBoundingClientRect().width > 4) { el.scrollIntoView({ block: 'center' }); if (P.seen(el)) return el; } return null; };

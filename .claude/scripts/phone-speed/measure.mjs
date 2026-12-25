@@ -45,12 +45,12 @@ export async function steps(page, g, limit = 60000) {
     }, 60);
   }), [g.loadOnly ? g.play.slice(0, 1) : g.play, limit, !!(g.stays || g.loadOnly)]);
 }
-// In the game: the last thing tapped is gone, and the game has drawn five more frames.
+// In the game: the last thing tapped is gone, no loading screen is left, and the game has drawn five more frames.
 export const playing = (page, g, limit = 90000) => page.evaluate(([last, limit]) => new Promise(done => {
   const P = __phone, t0 = P.realNow(); let from = 0;
   let rest = 0;
   const id = setInterval(() => {
-    const t = P.realNow(), gone = !last || !P.find(last);
+    const t = P.realNow(), gone = (!last || !P.find(last)) && !P.covered();
     if (!gone) { from = rest = 0; } else { if (!from) from = (P.ticks || 0) + 1; rest = P.resting() ? rest + 1 : 0; }
     if (gone && ((P.ticks || 0) - from >= 4 || rest >= 3) || t - t0 > limit) { clearInterval(id); done({ at: Math.round(t), slow: t - t0 > limit }); }
   }, 60);
@@ -111,16 +111,21 @@ export const idle = async (page, ms) => { const a = await page.evaluate(() => { 
 export async function endurance(g, port, opt = {}) {
   const s = await open(g, port, { net: false, cpu: 1 }), { page, cdp, browser } = s, out = { game: g.name };
   const mins = opt.minutes || 10, runFast = (sec, w) => page.evaluate(([sec, w]) => __phone.fast(sec, w ? () => __phone.find(w) : null), [sec, w || null]);
-  try {
+  const begin = async () => {
     await page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await page.waitForFunction(() => window.__phone && document.body);
     const st = await steps(page, g, 90000); if (st.stuck) { out.stuck = st.stuck; } await playing(page, g); await sleep(2500);
     await page.evaluate(([th, again]) => { Object.assign(__phone.thumbs, th || {}); __phone.each = again || null; __phone.bot = true; __phone.noDraw = true; requestAnimationFrame(() => {}); }, [g.thumbs, g.again]);
-    await runFast(20); out.start = await memory(page, cdp);
+    await runFast(20);
+  };
+  try {
+    if (!opt.restarts) {
+    await begin(); out.start = await memory(page, cdp);
     out.points = []; const h = Date.now(); for (let m = 0; m < mins; m += 2) { await runFast(120); out.points.push((await memory(page, cdp)).total); } out.realSeconds = Math.round((Date.now() - h) / 1000);
     out.after10 = await memory(page, cdp); out.agains = await page.evaluate(() => __phone.agains || 0);
     if (opt.shots) { await page.evaluate(() => { __phone.noDraw = false; return __phone.fast(.3); }); fs.mkdirSync(opt.shots, { recursive: true }); await page.screenshot({ path: path.join(opt.shots, g.name + '-10min.jpg'), type: 'jpeg', quality: 70, timeout: 60000 }).catch(() => {}); await page.evaluate(() => { __phone.noDraw = true; }); }
-    if (g.restart) {
-      let done = 0; out.restartPoints = [];
+    }
+    if (g.restart) { // the page is opened again first: after ten minutes a game can be on any screen
+      await begin(); out.before5 = (await memory(page, cdp)).total; let done = 0; out.restartPoints = [];
       for (let i = 0; i < 5; i++) {
         await page.evaluate(() => { __phone.bot = false; __phone.lift(); }); let ok = true;
         for (const sel of [g.pause, ...g.restart].filter(Boolean)) { const e = await page.evaluate(([sel]) => { const e = __phone.find(sel); if (e) return __phone.tap(e); return false; }, [sel]); if (!e) { await runFast(8, sel); if (!await page.evaluate(sel => __phone.tap(sel), sel)) { ok = sel; if (sel !== g.pause) break; } } await runFast(.6); }
@@ -135,13 +140,13 @@ export async function endurance(g, port, opt = {}) {
 
 if (import.meta.filename === process.argv[1]) {
   const a = process.argv.slice(2), opt = {}, names = [];
-  for (let i = 0; i < a.length; i++) { if (['--all', '--memory'].includes(a[i])) opt[a[i].slice(2)] = true; else if (a[i].startsWith('--')) opt[a[i].slice(2)] = a[++i]; else names.push(a[i]); }
+  for (let i = 0; i < a.length; i++) { if (['--all', '--memory', '--restarts'].includes(a[i])) opt[a[i].slice(2)] = true; else if (a[i].startsWith('--')) opt[a[i].slice(2)] = a[++i]; else names.push(a[i]); }
   const list = opt.all ? Object.keys(GAMES) : names, bad = list.filter(n => !GAMES[n]); if (bad.length || !list.length) { console.error(bad.length ? 'Not in games.mjs: ' + bad.join(', ') : 'Which games?'); process.exit(2); }
   const srv = await serve(ROOT); if (opt.out) fs.mkdirSync(opt.out, { recursive: true });
   for (const n of list) {
     const file = opt.out && path.join(opt.out, n + (opt.memory ? '.memory' : '') + '.json'); if (file && opt.skip && fs.existsSync(file)) continue;
-    const runs = []; for (let i = 0; i < (+opt.runs || 1); i++) runs.push(await (opt.memory ? endurance : speed)(GAMES[n], srv.port, { shots: opt.shots, seconds: +opt.seconds || 0, minutes: +opt.minutes || 0 }));
-    const out = runs.length > 1 ? middle(runs) : runs[0], show = { ...out }; delete show.files; if (srv.log.length) show.log = [...new Set(srv.log.splice(0))].slice(0, 6);
+    const runs = []; for (let i = 0; i < (+opt.runs || 1); i++) runs.push(await (opt.memory ? endurance : speed)(GAMES[n], srv.port, { shots: opt.shots, seconds: +opt.seconds || 0, minutes: +opt.minutes || 0, restarts: opt.restarts }));
+    const out = opt.restarts ? { ...JSON.parse(fs.readFileSync(file, 'utf8')), restartStuck: undefined, ...runs[0] } : runs.length > 1 ? middle(runs) : runs[0], show = { ...out }; delete show.files; if (srv.log.length) show.log = [...new Set(srv.log.splice(0))].slice(0, 6);
     console.log(JSON.stringify(show)); if (file) fs.writeFileSync(file, JSON.stringify({ ...out, log: show.log }, null, 1));
   }
   srv.close(); process.exit(0);
