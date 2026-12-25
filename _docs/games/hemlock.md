@@ -126,8 +126,10 @@ every step. The order of the list matters more than anything in it.
   anyway; someone hidden in a bush only within 9 m. It still knows where they are for half a second to just over a
   second after losing sight of them. After a fight or a watch it then walks to where it last knew them to be, if that
   is within 30 m and safe, looks to both sides, and gives up. After running away it doesn't go looking. Whoever it
-  loses, in a fight, a flight or any other way and whether or not it goes to look, it remembers as lost at that moment
-  (`lostId`, `lostUntil`): for a minute the signs it follows when roaming don't lead to them (unless only two are
+  loses, in a fight, a flight or while a fire, the fog or a weapon to pick up has drawn it off them (`withId`), and
+  whether or not it goes to look, it remembers as lost at that moment (not someone it only passed on its way or chose to
+  leave, nor one it stopped minding for a beast or another person before they went out of sight). That is `lostId` and
+  `lostUntil`: for a minute the signs it follows when roaming don't lead to them (unless only two are
   left, or it finds them first). Only the last one lost is remembered, and a search that finds nobody starts the
   minute again. A boar or a pack after it comes before the looking. Its head and guard follow the same rule (`lookFor`
   and `wary` in `js/rig.js`, on every page, from the bushes and the clear view; only the page that runs the bots also
@@ -135,8 +137,9 @@ every step. The order of the list matters more than anything in it.
 - **Two states only the abler ones use** (none on Easy): `patch`, winding a bandage on, under 60 health, in sight of a
   foe who is far enough off. It is dropped if they come, unless it is all but done, and the bot then keeps facing them
   for up to 2 seconds rather than turn its back or run for a bush. And `watch`, keeping low 10 to 15 m from two others
-  fighting, or in a bush close by, one watcher to a fight, for five to ten seconds and not again for twenty. It stops
-  sooner if either is badly hurt or the watcher is hit.
+  fighting, or in a bush close by, one watcher to a fight, for five to ten seconds and not again for twenty. If a third
+  one takes its eye, it is that one's fight it watches from then on. It stops sooner if either is badly hurt or the
+  watcher is hit.
 - **Called by the crows:** the branch `called` (`js/ai.js`) sits after the fog wall and before crates, finds and
   bushes, so a fight, a danger, a beast or hiding still comes first. A called bot goes right up to where the person
   really is, since the crows give them away to everybody. It stops looking for whoever it lost, forgets that it had

@@ -103,7 +103,7 @@
       strafe: Math.random() < 0.5 ? 1 : -1, strafeT: 0, atkCd: 0.4 + Math.random(), guardAt: -1, guardUntil: -1, seenSeq: -1, backT: 0, avoidT: 0, avoidDir: 0, stuckT: 0, lastX: 0, lastZ: 0,
       fleeT: 0, rush: Math.random() < 0.22, greed: Math.random(), drawT: -1, shootCd: 0, clock: 0, probe: 0, run: false, napT: 0, aim: new THREE.Vector3(), side: 1, sideT: 0, toWall: false,
       bt: HK.Brain.memory(), branch: '',      // (which branch of the tree is running: brain.js; and its name, for tests)
-      knewT: -1e9, knewX: 0, knewZ: 0, knewYaw: 0, blind: false, lostId: null, lostUntil: -1e9, lookYaw: 0, lookAt: 0,      // where I last knew whoever I was after to be; whoever I lost and gave up
+      knewT: -1e9, knewX: 0, knewZ: 0, knewYaw: 0, blind: false, withId: null, lostId: null, lostUntil: -1e9, lookYaw: 0, lookAt: 0,      // where I last knew whoever I was after to be; who I am at odds with (engage); whoever I lost and gave up
       cry: null,      // (whose crows I am on my way to)
       crowdT: -1e9,   // (till when I take it that a crate is still being fought over)
       patchAt: 0, patchHit: 0, patchSeq: -1, patchCd: -1e9, dropAt: -1e9, backOk: false, watchOn: false, watchT: 0, watchCd: -1e9, watchHit: 0, watchOther: null, watchBush: null,
@@ -174,7 +174,7 @@
   // One object for all of them, filled afresh each time: only one bot thinks at a time. Nothing in it outlasts the
   // thought; what a bot remembers is in c.ai.
   const bb = { c: null, ai: null, t: 0, night: false,
-    tgt: null, td: 1e9, heard: false,                 // who to mind, how far off, and whether only heard
+    tgt: null, td: 1e9, heard: false, was: null,      // who to mind, how far off, and whether only heard; who it was last time
     saw: false,                                       // there was somebody, whatever letGo made of them since
     busy: false, gang: 1, gone: false,                // they are fighting somebody else; how many foes are on me; whoever I was after is out of sight and hearing
     myR: 0,                                           // the best weapon I have
@@ -284,14 +284,16 @@
       const s = bestSlot(c);
       if (s >= 0 && s !== c.sel && !(ai.state === 'fight' && cls !== 'bow') && !((ai.state === 'perch' || (ai.state === 'fight' && ai.target && ai.target.isChar && perchOf(ai.target))) && cls === 'bow' && c.arrowsN > 0)) c.select(s);
     }
-    const zone = b.zone = M.zone || M.zoneAt(Math.max(0, t)), was = ai.target;
+    const zone = b.zone = M.zone || M.zoneAt(Math.max(0, t)), was = b.was = ai.target;
     ai.pick = '';
+    // (withId: at odds with them still, though something more pressing has me: a fire, the fog, a weapon to run for)
+    if (!was || was.id !== ai.withId) ai.withId = null;
     chooseTarget(b);
     const tgt = b.tgt;
     b.saw = !!tgt;
     // lost: remembered at once, whether or not I go and look, or have someone else to mind (or roam's signs would lead to
     // where they really are)
-    if (b.gone && ENGAGED[ai.state]) { ai.lostId = was.id; ai.lostUntil = t + MIND.FORGET; }
+    if (b.gone && (ENGAGED[ai.state] || ai.withId === was.id)) { ai.lostId = was.id; ai.lostUntil = t + MIND.FORGET; }
     else if (tgt && tgt.id === ai.lostId) ai.lostId = null;
     if (!tgt && b.gone) lookFor(b, was);
     ai.blind = !tgt && ai.state === 'flee' && (b.gone || ai.blind);      // running from someone I can no longer see
@@ -439,7 +441,7 @@
     const { c, ai } = b;
     for (const a of HK.Match.animals) {
       if (!a.alive || a.kind !== 'boar' || a.ai.target !== c || a.ai.state === 'roam') continue;
-      if (dist2(c, a) < 16 && (b.myR < 4 || c.hp < 60)) { ai.target = a; ai.state = 'flee'; ai.fleeT = 5; return RUN; }
+      if (dist2(c, a) < 16 && (b.myR < 4 || c.hp < 60)) { ai.target = a; ai.state = 'flee'; ai.fleeT = 5; ai.blind = false; return RUN; }
     }
     return FAIL;
   }
@@ -561,8 +563,8 @@
     b.other = null; f.watchReady = false;
     if (b.busy) {
       const on = ai.state === 'watch';
-      // (my eye may move from one of them to the other: then it is the first who is the other one now)
-      if (on && ai.watchOther === tgt) { ai.watchOther = against(c, tgt); ai.watchBush = null; }
+      // (my eye may move from one of them to the other, or to a third: then who that one is fighting is the other one now)
+      if (on && tgt !== b.was) { ai.watchOther = against(c, tgt); ai.watchBush = null; }
       b.other = on ? ai.watchOther : against(c, tgt);
       if (on && (t > ai.watchT || c.lastHitT !== ai.watchHit || !mayWatch(b, b.other))) endWatch(ai, t);
       f.watchReady = mayWatch(b, b.other);
@@ -588,6 +590,7 @@
       dropPatch(c, t);
     }
     if (what !== 'watch') endWatch(ai, t);
+    ai.withId = what === 'leave' ? null : tgt.id;
     // (dropped the bandage because they are coming, though they aren't near enough to fight yet: no turning my back on
     // them, to walk off or to make for a bush in full view)
     if (was === 'patch' && (what === 'leave' || what === 'hide') && t - ai.dropAt < MIND.PATCH_FACE[0] && plan.closing > MIND.PATCH_FACE[1] && b.td < MIND.PATCH_FACE[2]) return RUN;
