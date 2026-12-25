@@ -116,7 +116,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha', 'Line up with nearby objects': 'Alinearte con objetos cercanos', 'Shoot': 'Disparar', 'As a hunter': 'Como cazador',
   'Watch the previous player': 'Mirar al jugador anterior', 'Watching': 'Mirando', 'Watch the next player': 'Mirar al jugador siguiente',
   // net messages
-  'Connecting…': 'Conectando…', 'Finding a lobby…': 'Buscando una sala…', 'Still signing in…': 'Todavía iniciando sesión…',
+  'Connecting…': 'Conectando…', 'Getting the map ready…': 'Preparando el mapa…', 'Finding a lobby…': 'Buscando una sala…', 'Still signing in…': 'Todavía iniciando sesión…',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play a practice mode.": 'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega una práctica.',
   'Could not reach the game server. Check your connection, or play a practice mode.': 'No se pudo llegar al servidor del juego. Revisa tu conexión o juega una práctica.',
   'Signing in to the game server timed out. Check your connection, or play a practice mode.': 'Se agotó el tiempo para entrar al servidor. Revisa tu conexión o juega una práctica.',

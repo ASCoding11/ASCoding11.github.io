@@ -263,11 +263,39 @@ made from `lo` by `melt`, which joins points closer than an eighth of its size),
 type's size, the distance, the zoom and the quality. Real objects (`showProps`) and disguised players
 (`scene.onBeforeRender`) both use `levelOf`, which is what keeps them alike; never give one a rule the other hasn't
 got. `showProps` also leaves out objects the camera can't see, and switches each 12 m patch of furniture between
-plain and detailed shapes. Low only ever makes the plainer sets. Averaged over random spots, a frame on High is
-about 76,000 to 145,000 triangles and 138 to 193 draw calls depending on the map, and on Low 49,000 to 98,000 and
-118 to 164 (the old models: 100,000 to 158,000 and 96 to 128); not timed on a real graphics card. The outline round
+plain and detailed shapes. Low only ever makes the plainer sets. The outline round
 what a prop is aiming at pushes every point out by the same width (`outlineMat`). A type missing from `props.js`, or
 replaced for Turkey Week, falls back to its old shapes.
+
+**Loading and speed (December 2026):** the menu is up before any map is. What must not break:
+
+- **Maps are built a step at a time.** `MAPS[i].build()` ends in `Builder.finish`, a generator, and each `yield` in it is a
+  place to stop. `prepare(i)` starts a map, `work(ms)` carries on with it for a few milliseconds, `mapReady(i)` is a promise,
+  `showMap(i)` puts it up in the menu when it is ready, and `loadMap(i)` puts it up now, finishing whatever is left at once.
+  Everything a map decides (its `r()` calls, objects, boxes) still happens in the same order. A map's own last touches
+  go in the function given to `finish(info, after)`. Pressing a practice button before the map is ready says "Getting the
+  map ready…" and starts as soon as it is. Online, the next round's map is got ready during the results (`soonMap`).
+- **Shaders are asked for first** (`early`): all five maps use the same 25 or so, so they are listed there and the graphics
+  chip works through them while the first map is built. A new kind of material still works if it isn't on the list, it is
+  only made later. `warm` then draws every new thing once, onto one dot, before a map is shown. Both lean on how three.js
+  r128 works inside; check them if three.js is ever updated.
+- **Nothing in a map moves**, so its matrices are worked out once and `group.updateMatrixWorld` does nothing. Anything
+  added to `MAP.group` later has to set its own `matrixWorld`.
+- **Shadows** (see SHADOWS in the code): the map's shadows are drawn once and kept. Each picture only puts back the places
+  where players were (`mend`) and draws the players again. Set `still.ok = false` if anything changes in the map's shadows or the sun.
+  Objects and disguised players cast from the same joined shape (`castOf`), always in full detail, so distance and a player's own view
+  never make a disguise's shadow differ from the real thing's. A browser without WebGL 2 draws all of them every time, as before.
+- **Furniture** is one mesh per material for the whole map (`Builder.fixtures`), with the list of triangles put together again
+  in `showProps` when a patch comes into view or changes detail. See-through materials keep one mesh a patch.
+- **Time:** `frame` counts up to 0.15 s a picture and works through it in steps of at most 0.05 s (`tick`), so the game keeps
+  its speed down to about 7 pictures a second (it used to slow down under 20). Positions are still sent at most once a picture.
+- **A paused practice game stops drawing** after two pictures. `fresh()` asks for another one; call it after changing anything that
+  can be seen while paused.
+- **Two of each shared material:** instanced copies use `copiesOf(material)`, plain meshes the material itself. One material on both
+  makes three.js work its shader out again every time it goes from one to the other. Change both when changing one (as `shine` does).
+
+Measured with hunt practice on High at 1440 x 900, without a graphics card: the menu after 0.9 s (2.9 before), the longest freeze
+while loading 0.16 s (1.5), a picture 285 draw calls (504). Nothing here has been timed on a real graphics card.
 
 **Menu backdrop:** the camera looks slowly from side to side from a spot inside the chosen map (`menu` in `MAPS`: x,
 y, z, the way it faces and how far it turns) instead of circling above the roof; a new map needs a `menu` entry, or
