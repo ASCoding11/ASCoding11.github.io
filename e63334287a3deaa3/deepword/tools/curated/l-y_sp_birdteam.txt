@@ -125,10 +125,10 @@ William Smith Herons
 Dominican Penguins
 Endicott Gulls
 Salisbury Sea Gulls
-Green Bay Phoenix
+Green Bay Phoenix|phoenix
 Elon Phoenix
 Cumberland Phoenix
-Minnesota United|Minnesota United Loons
+Minnesota United|Minnesota United Loons|loons|minnesota loons
 Down East Wood Ducks
 Idaho Falls Chukars
 Trois-Rivieres Aigles
@@ -231,3 +231,35 @@ Binggrae Eagles
 Essex Eagles
 Derbyshire Falcons
 Hampshire Hawks
+Rochester Knighthawks|knighthawks
+Quad City Mallards|mallards
+Orem Owlz|owlz
+Inter Miami Herons|inter miami|the herons|herons|las garzas
+Iowa Hawkeyes|hawkeyes|iowa
+Norwich Canaries|canaries|norwich
+Sydney Swans|swans
+Swansea Swans|swansea
+Collingwood Magpies|magpies|collingwood
+Adelaide Crows|crows
+Brighton Seagulls|seagulls
+Cardiff Bluebirds|bluebirds
+Bristol City Robins|robins|bristol city
+Sydney Roosters|roosters
+Manly Sea Eagles|sea eagles|manly
+Seattle Thunderbirds|thunderbirds|t birds
+Coachella Valley Firebirds|firebirds
+Chicago Blackhawks|blackhawks
+Saint Peter's Peacocks|peacocks|st peters
+Anaheim Ducks|mighty ducks of anaheim
+Toledo Mud Hens|mud hens|mudhens|toledo
+Bakersfield Condors|condors
+UTSA Roadrunners|roadrunners|road runners
+Delmarva Shorebirds|shorebirds
+Memphis Redbirds|redbirds
+UNC Wilmington Seahawks|uncw
+Saint Joseph's Hawks|st josephs|st joes
+Philadelphia Eagles|philly eagles|eagles philadelphia
+New Haven Nighthawks|nighthawks
+Saint Louis Cardinals|stl cardinals
+Seattle Seahawks|sea hawks|seahawks seattle
+Newcastle Magpies|newcastle

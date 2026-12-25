@@ -29,6 +29,13 @@ Wahiawa
 Mililani
 Wailea
 Laie
+pearl harbor
+'Ewa Beach
+Hanalei
+Waianae
+Kapalua
+--- 30
+Kā'anapali
 
 [gem]
 Hanapepe
@@ -58,7 +65,6 @@ pearl harbor
 red hill
 mapunapuna
 kalihi kai
-sand island
 kapalama
 pacific heights
 makiki
@@ -155,3 +161,17 @@ momilani
 pearl city peninsula
 honokai hale
 glenwood
+Hickam Housing|hickam
+Honolulu|honalulu|honululu|honolulu hawaii
+Kaneohe|kaneohe bay|kanehoe
+Lahaina|lahina|lahaina town
+Haleiwa|halewa|north shore haleiwa
+Wahiawa|wahiwa
+Kailua-Kona|kailua kona town
+Kahuku|turtle bay
+Lanai City|lanai
+Hanalei|hanalai
+Princeville|princville
+
+[drop]
+hawaii volcanoes national park

@@ -61,11 +61,6 @@ vanuatu
 lesotho
 czechia
 
-[deep]
-# Nothing to write here: the rarely said ones are deep already because no said line names them. They are Burundi,
-# Comoros and Eritrea (hand-written with weight 1) and Türkiye, Curaçao and Vatican from [add]. With the three gems
-# that is 9 of 49, about a fifth of the set.
-
 [add]
 # Seven-letter names people use for a country. The main "countries" list takes every one of these, so a player
 # who has just had "England" or "Holland" counted on another question must not be refused here.
@@ -91,3 +86,10 @@ burundi|burindi|barundi
 comoros|comores
 eritrea|eritera|eretria
 Surinam
+Antigua|antiqua|antegua
+St Lucia|st lusia
+DR Congo|d r congo
+lesotho|losotho|leshoto|lesotto
+comoros|camoros|comoras|komoros
+burundi|burandi|burundy
+bahrain|bahrane

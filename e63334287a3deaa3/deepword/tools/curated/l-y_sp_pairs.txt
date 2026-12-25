@@ -1,5 +1,5 @@
 list: y_sp_pairs
-# Name a sport that can be played by a team of just two people
+# Name a sport or game played in pairs (teams of two)
 
 [said]
 tennis doubles

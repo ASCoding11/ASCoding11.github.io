@@ -52,5 +52,3 @@ wallyball
 
 [drop]
 synchronized swimming
-softball slowpitch
-ballroom latin

@@ -18,7 +18,6 @@ sepak takraw
 kendo
 tai chi
 aikido
-table tennis
 yoga
 ninjutsu
 dragon boat racing
@@ -30,6 +29,7 @@ go
 keirin
 wing chun
 camel racing
+Drifting
 
 [gem]
 kho kho
@@ -39,7 +39,7 @@ mallakhamb
 pencak silat
 
 [add]
-Kyudo
+Kyudo|japanese archery
 Yabusame
 Inuoumono
 Kyujutsu
@@ -69,23 +69,22 @@ Tankendo
 Bo-taoshi|Botaoshi
 Kibasen
 Tamaire
-Puroresu|Japanese pro wrestling
+Puroresu|Japanese pro wrestling|new japan pro wrestling|njpw
 Shoot boxing
 Pancrase
-Kendama
+Kendama|cup and ball
 Competitive karuta|Karuta
 Kakutogi
 Chen-style tai chi|Chen tai chi
 Yang-style tai chi|Yang tai chi
 Wu-style tai chi|Wu tai chi
 Sun-style tai chi|Sun tai chi
-Taijiquan
 Wudang kung fu|Wudang
 Emei kung fu|Emei
 Choy gar
 Eagle claw kung fu|Eagle claw
 Monkey kung fu|Monkey style
-Drunken boxing|Drunken fist|Zui quan
+Drunken boxing|Drunken fist|Zui quan|drunken master
 Snake kung fu|Snake style
 Tiger crane
 Five animals kung fu|Five animals
@@ -105,7 +104,7 @@ Yiquan
 Lei tai
 Wushu taolu|Taolu
 Tai chi sword
-Diabolo|Chinese yo-yo|Kongzhu
+Diabolo|Chinese yo-yo|Kongzhu|chinese yoyo
 Chuiwan
 Touhu|Pitch pot
 Jiaodi
@@ -147,11 +146,10 @@ Paika akhada|Paika
 Inbuan wrestling|Inbuan
 Khomlainai
 Pari khanda
-Rekla race|Rekla
+Rekla race|Rekla|bullock cart racing|bull cart racing
 Uttarayan kite flying|Patang
 Malakhra
 Naiza bazi
-Pittu garam
 Hadudu
 Nouka baich
 Cheena di
@@ -178,7 +176,6 @@ Vo co truyen
 Binh dinh martial arts
 Thaing
 Bando
-Pradal serey
 Pacu jalur
 Pasola
 Caci
@@ -205,3 +202,78 @@ Sunmudo
 Neolttwigi
 Hapkiyusul
 Gumdo
+Drifting|car drifting|drift racing|touge
+Kenpo|kempo
+Horseback archery|mounted archery|horse archery
+Woodball|wood ball
+Throwball|throw ball
+Chin na|qinna|chin na fa
+Northern Shaolin|bak siu lam
+Mas wrestling|mas-wrestling
+Buno
+K-1|k1
+Camel polo
+Nunchaku|nunchucks|nunchuku|numchucks
+Tape ball cricket|tape ball
+Matkot
+Tiger kung fu|tiger style
+ninjutsu|ninja|ninjitsu|ninja training
+pencak silat|silat
+shaolin kung fu|shaolin
+xingyiquan|xingyi|hsing i|xing yi
+tai chi|tai chi chuan|taijiquan|taichi|thai chi
+taekkyon|taekkyeon
+go|baduk|weiqi|igo
+mahjong|mah jongg|mah jong|majong
+gilli danda|gulli danda|gillidanda
+mallakhamb|mallakhamba
+vovinam|viet vo dao
+shotokan|shotokan karate
+muay thai|thai boxing|muay tai|thai kickboxing
+vallam kali|snake boat racing|snake boat race
+dragon boat racing|dragon boat|dragon boating|dragon boats
+arnis|stick fighting|filipino stick fighting|filipino martial arts
+bojutsu|bo staff
+sport chanbara|chambara|sports chanbara
+karate|karate do|karatee
+lagori|seven stones|pitthu|pithu|pittu garam|7 stones
+white crane kung fu|white crane
+hung gar|hung kuen|hung ga
+kok boru|ulak tartysh|kokpar
+kite fighting|patang bazi|kites|kite running
+top spinning|gasing|spinning tops|beigoma
+kun khmer|pradal serey|khmer boxing|cambodian boxing
+kalaripayattu|kalari|kalaripayat
+mongolian wrestling|bokh
+kushti|pehlwani|indian wrestling
+gungdo|korean archery
+ssireum|korean wrestling
+lethwei|burmese boxing
+shuai jiao|chinese wrestling
+sanda|chinese kickboxing
+kendo|japanese fencing
+sumo|japanese wrestling|sumo wrestler
+xiangqi|chinese chess
+shogi|japanese chess
+kung fu|kungfu|gung fu|kung foo|chinese martial arts
+bokator|kun lbokator
+kyokushin|kyokushin karate|kyokushinkai
+taekwondo|tae kwon do|tkd|taekwondoe|korean karate
+ninja warrior|sasuke
+jianzi|chinese hacky sack|chinese kick shuttlecock
+judo|judoka
+wushu|wu shu
+jiu jitsu|japanese jiu jitsu
+naginata|naginatajutsu
+kenjutsu|samurai sword fighting|japanese sword fighting
+wing chun|wing tsun
+badminton|badmitton
+oil wrestling|turkish wrestling|turkish oil wrestling
+pachisi|parcheesi
+falconry|hawking
+
+[drop]
+footbag net
+kalari
+bokh
+pehlwani

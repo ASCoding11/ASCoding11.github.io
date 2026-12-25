@@ -33,6 +33,9 @@ Big Windup!
 Birdie Wing
 Hikaru no Go
 Chihayafuru
+Space Jam
+--- 30
+Rocket Power
 
 [gem]
 Giant Killing
@@ -53,9 +56,9 @@ Double Dribble
 How to Swim
 The Art of Skiing
 How to Play Golf
-Baseball Bugs
+Baseball Bugs|bugs bunny baseball
 Rabbit Punch
-Charlie Brown's All Stars|charlie browns all stars
+Charlie Brown's All Stars|charlie browns all stars|charlie brown|charlie brown baseball|peanuts|snoopy
 You're in the Super Bowl Charlie Brown|youre in the super bowl charlie brown
 Race for Your Life Charlie Brown
 Super Duper Sumos
@@ -65,7 +68,7 @@ Hulk Hogan's Rock 'n' Wrestling|hulk hogans rock n wrestling
 Mucha Lucha|¡mucha lucha!
 Turbo FAST|turbo fast
 Yogi's Space Race|yogis space race
-Laff-A-Lympics|laff a lympics|scooby's all-star laff-a-lympics
+Laff-A-Lympics|laff a lympics|scooby's all-star laff-a-lympics|scooby doo laff a lympics|laff olympics
 Wheelie and the Chopper Bunch
 Speed Buggy
 Fender Bender 500
@@ -91,15 +94,15 @@ Saki Achiga-hen
 Garbage Time
 Hajime no Ippo New Challenger
 Slam Dunk The First Slam Dunk|the first slam dunk
-Blue Lock Episode Nagi
+Blue Lock Episode Nagi|blue lock movie|episode nagi
 Tsurune The Linking Shot
 The New Prince of Tennis|shin tennis no oujisama
 Captain Tsubasa 2018
 Inazuma Eleven GO|inazuma eleven go
 Inazuma Eleven Ares
 Ippon Again|ippon again
-Keppeki Danshi Aoyama-kun|aoyama kun
-Taiso Zamurai|taiso samurai
+Keppeki Danshi Aoyama-kun|aoyama kun|clean freak aoyama kun|aoyama|clean freak
+Taiso Zamurai|taiso samurai|gymnastics samurai|the gymnastics samurai
 Ginban Kaleidoscope
 Prince of Stride|prince of stride alternative
 Dive!!|dive
@@ -128,7 +131,7 @@ Buzzer Beater
 Yowamushi Pedal Glory Line
 Nasu Summer in Andalusia|nasu
 Nasu A Migratory Bird with Suitcase
-Minami Kamakura High School Girls Cycling Club
+Minami Kamakura High School Girls Cycling Club|minami kamakura
 Ride Your Wave
 Steel Ball Run
 Bakuon
@@ -139,9 +142,7 @@ Akagi
 Saki
 Bakusou Kyoudai Lets and Go|lets and go|let's and go
 Kattobase Dreamers
-Tamayomi The Baseball Girls
 Hachigatsu no Cinderella Nine|cinderella nine
-Princess Nine anime
 Samurai Giants
 Ganbare Tabuchi-kun
 Abu-san
@@ -152,8 +153,8 @@ Rough
 Slow Step
 Mr Fullswing
 Ike! Inachu Takkyubu|ping pong club
-Ginga e Kickoff!!
-Attacker You!
+Ginga e Kickoff!!|victory kickoff|ginga e kick off
+Attacker You!|jeanne et serge|mila e shiro
 Haikyuu!! To the Top|haikyuu to the top
 Haikyu!! Land vs Air|haikyuu land vs air
 Pro Golfer Saru
@@ -177,7 +178,7 @@ Sport Billy
 Kick-Heart|kick heart
 NFL Rush Zone|nfl rush zone guardians of the core
 Stoked
-Mighty Ducks animated series|mighty ducks the animated series
+Mighty Ducks animated series|mighty ducks the animated series|mighty ducks|the mighty ducks
 Wild Grinders
 Space Jam
 Space Jam A New Legacy
@@ -204,9 +205,102 @@ Grand Blue
 Grappler Baki The Ultimate Fighter
 Shura no Mon|shura no mon
 Kotaro Makaritoru
-2.43 Seiin High School Boys Volleyball Team|2 43
+2.43 Seiin High School Boys Volleyball Team|2 43|243|two forty three|seiin high school
 kurokos basketball|kuroko no basket|kuroko no basuke
 run with the wind|kaze ga tsuyoku fuiteiru
 ace of diamond|diamond no ace|daiya no a
 prince of tennis|tennis no oujisama|tennis no ouji sama
 tomorrows joe|ashita no joe|ashita no jo
+An Extremely Goofy Movie|extremely goofy movie
+Dance Dance Danseur
+Shakariki!|shakariki
+Try Knights
+Offside|off side
+Angel Voice
+Softenni|softenni the animation
+Sorairo Utility
+Ooi! Tonbo|tonbo|oi tonbo
+Amanchu!|amanchu
+Dodge Danpei|dodgeball boy dodge danpei|honoo no toukyuuji dodge danpei|honoo no tokyuji dodge danpei|dodgeball boy
+Battle Athletes|battle athletes victory|battle athletes daiundoukai
+Everyone's Hero
+Win or Lose
+GOAT|goat movie|goat 2026
+Blue Thermal
+Dragon League
+Ashita e Free Kick|free kick
+Hikari no Densetsu
+Judo Boy|kurenai sanshiro
+Kick no Oni
+Animal 1|animal one
+eX-Driver|ex driver
+Rinkai!|rinkai
+Highspeed Etoile|high speed etoile
+Negative Positive Angler
+Slow Loop
+Diary of Our Days at the Breakwater|houkago teibou nisshi|hokago teibo nisshi
+Tsuritama
+Fisherman Sanpei|tsurikichi sanpei
+Grander Musashi
+Scan2Go
+Hot Wheels Battle Force 5|battle force 5
+Hot Wheels Let's Race|lets race
+Hot Wheels World Race|hot wheels highway 35|highway 35|highway 35 world race
+Roary the Racing Car|roary
+Blaze and the Monster Machines
+Tony Hawk in Boom Boom Sabotage|boom boom sabotage|tony hawk
+Goofy Gymnastics
+Tennis Racquet
+The Art of Self Defense|art of self defense
+Casey at the Bat
+Casey Bats Again
+Batty Baseball
+Porky's Baseball Broadcast
+Gone Batty
+Tee for Two
+Cue Ball Cat
+The Bowling Alley-Cat|bowling alley cat
+Tennis Chumps
+Underdogs|metegol|the unbeatables
+Rally Road Racers
+Early Man
+The Triplets of Belleville|triplets of belleville|belleville rendez vous
+Racetime
+Wind Breaker|windbreaker
+The God of High School|god of high school
+Canine Caddy
+Mickey's Polo Team|mickeys polo team
+Wheely
+Hajime no Ippo|ippo|hajime no ippo the fighting
+Free!|free iwatobi swim club|iwatobi swim club
+Future GPX Cyber Formula|cyber formula|shinseiki gpx cyber formula
+Haikyu!! The Dumpster Battle|haikyuu dumpster battle|battle of the garbage dump|the dumpster battle|haikyuu the dumpster battle|haikyuu movie|dumpster battle
+Teekyu|teekyuu
+Wave!! Surfing Yappe!!|wave|wave surfing|wave lets go surfing
+Scorching Ping Pong Girls|shakunetsu no takkyuu musume|shakunetsu no takkyu musume
+Goofy|goofy how to play football
+Foot 2 Rue|street football|street soccer
+Slam Dunk|slam dunk manga|slamdunk
+Yowamushi Pedal|yowapeda|yowamushi
+Kuroko's Basketball|kuroko|kuroko basketball|the basketball which kuroko plays|knb
+Blue Lock|blue lock vs u20|blue lock season 2|bluelock
+Captain Tsubasa|super campeones|holly e benji|holly and benji|oliver y benji|olive et tom|flash kicker|tsubasa
+Ganbare, Kickers!|kickers
+Attack No. 1|mila superstar
+Big Windup!|ookiku furikabutte|oofuri
+Tamayomi|tamayomi the baseball girls
+Encouragement of Climb|yama no susume
+Ace of Diamond|ace of the diamond
+Sk8 the Infinity|skate the infinity|sk8 infinity
+Haikyuu!!|haikuu
+Welcome to the Ballroom|ballroom
+Iwa-Kakeru!|iwa kakeru climbing girls
+Run with the Wind|kazetsuyo
+Eyeshield 21|eyeshield
+Prince of Tennis|tenipuri
+Farewell, My Dear Cramer|cramer
+Bakuten!!|bakuten|backflip anime
+
+[drop]
+ookiku furikabutte
+street football

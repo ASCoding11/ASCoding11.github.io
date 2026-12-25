@@ -35,6 +35,31 @@ Sleeping Murder
 4.50 from Paddington
 The Pale Horse
 --- 30
+Murder in Mesopotamia
+The Memoirs of Sherlock Holmes
+The Return of Sherlock Holmes
+His Last Bow
+The Big Four
+Appointment with Death
+Cards on the Table
+Three Blind Mice
+The Mirror Crack'd from Side to Side
+A Caribbean Mystery
+The Seven Dials Mystery
+Why Didn't They Ask Evans?
+Witness for the Prosecution
+Endless Night
+A Pocket Full of Rye
+Hickory Dickory Dock
+The Murder on the Links
+Nemesis
+The Empty House
+The Five Orange Pips
+Murder Is Easy
+At Bertram's Hotel
+The Case-Book of Sherlock Holmes
+The Musgrave Ritual
+The Moving Finger
 
 [gem]
 Five Little Pigs
@@ -245,3 +270,43 @@ Sussex Vampire|The Adventure of the Sussex Vampire
 Shoscombe Old Place|The Adventure of Shoscombe Old Place
 Charles Augustus Milverton|The Adventure of Charles Augustus Milverton
 Three Students|The Adventure of the Three Students
+The House of Silk
+Moriarty
+The Seven-Per-Cent Solution|the 7 percent solution|seven per cent solution
+Murder on the Orient Express|orient express|the orient express|murder on the express|orient express murder
+And Then There Were None|then there were none|there were none|ten little soldiers|10 little indians|ten little soldier boys
+Death on the Nile|death on nile|the nile
+The Hound of the Baskervilles|hounds of baskerville|hound of baskerville|the hounds of baskervilles|baskervilles|hounds of the baskervilles
+A Study in Scarlet|study in scarlet
+The Adventures of Sherlock Holmes|sherlock
+The Murder of Roger Ackroyd|roger ackroyd|roger akroyd
+A Scandal in Bohemia|scandal in bohemia
+The A.B.C. Murders|abc|alphabet murders|the alphabet murders
+The Mysterious Affair at Styles|styles|affair at styles
+A Murder Is Announced|murder is announced
+The Murder at the Vicarage|vicarage
+Hercule Poirot's Christmas|poirots christmas
+Hallowe'en Party|haunting in venice|a haunting in venice
+The Mystery of the Blue Train|blue train|the blue train
+Cat Among the Pigeons|cat amongst the pigeons
+A Pocket Full of Rye|pocketful of rye|pocket full of rye|a pocketful of rye
+The Mirror Crack'd from Side to Side|mirror cracked|the mirror cracked|the mirror cracked from side to side
+A Caribbean Mystery|caribbean mystery
+At Bertram's Hotel|bertrams hotel
+Murder in Mesopotamia|mesopotamia
+The Thirteen Problems|13 problems
+The Seven Dials Mystery|seven dials|7 dials|7 dials mystery
+The Final Problem|reichenbach falls|the reichenbach falls|the reichenbach fall|reichenbach
+His Last Bow|the last bow|last bow
+The Man with the Twisted Lip|twisted lip
+Charles Augustus Milverton|milverton
+The Problem of Thor Bridge|thor bridge
+A Case of Identity|case of identity|the case of identity
+The Boscombe Valley Mystery|boscombe valley
+An Autobiography|agatha christies autobiography
+4.50 from Paddington|paddington 450
+The Adventures of Sherlock Holmes|sherlock homes
+
+[drop]
+agatha christie bibliography
+agatha christie an autobiography

@@ -28,6 +28,17 @@ Grand Palace
 Grand Isle
 Grand Terrace
 Grand Turk
+MGM Grand
+Grand Ole Opry
+Grand Coulee Dam
+Grand Hotel Mackinac
+Grand Canyon National Park
+Grand Hyatt
+--- 30
+Grand River
+Grand Avenue
+Grand Street
+Grand Teton National Park
 
 [gem]
 Grand Manan
@@ -84,13 +95,13 @@ Grand Duchy of Baden
 Grand Duchy of Moscow
 Grand Hyatt
 Grand Hotel Tremezzo
-Grand Floridian|disney's grand floridian resort
-Grand Californian|disney's grand californian hotel
-Grand Wailea
+Grand Floridian|disney's grand floridian resort|disney grand floridian|disneys grand floridian
+Grand Californian|disney's grand californian hotel|grand californian hotel|disneys grand californian
+Grand Wailea|grand wailea resort
 Grand Hotel Europe
 Grand Hotel Stockholm
 Grand Lisboa
-Grand Sierra Resort
+Grand Sierra Resort|grand sierra|the grand sierra
 Grand Victoria Casino
 Grand Ole Opry House
 Grand Central Terminal
@@ -148,7 +159,7 @@ Grand Haven State Park
 Grand Mere State Park
 Grand Pier
 Grand Opera House Belfast
-Grand Opera House Wilmington
+Grand Opera House Wilmington|grand opera house|the grand opera house
 Grand Rapids Public Museum
 Grand Rapids Art Museum
 Grand Hotel Brighton
@@ -175,7 +186,6 @@ Peterhof Grand Palace
 Grand Rex
 Grand Theatre Geneva|grand theatre de geneve
 Grand Hotel Villa Serbelloni
-Canal Grande
 Grand Hotel Rimini
 Grand Traverse Resort
 Grand Lake Lodge
@@ -214,3 +224,31 @@ Grand Hotel Minneapolis
 Grand Turk Lighthouse
 Grand Mosque of Kairouan|great mosque of kairouan
 Grand Mosque of Mecca|masjid al-haram
+Grand Theatre|grand theater|the grand theatre|the grand theater
+Grandfather Mountain|grandfather mountain nc
+Grand Strand|the grand strand|myrtle beach grand strand
+Grand Casino|grand casino hinckley|grand casino mille lacs
+Grand Bohemian Hotel|grand bohemian
+Grand Oasis Cancun|grand oasis
+Grand Turk|grand turk island|grand turk island tci
+Grand Army Plaza|grand army plaza brooklyn
+Grand Canal|canal grande
+Grand Hotel Mackinac|grand hotel|the grand hotel|mackinac island grand hotel
+Grand Cayman|grand caymans|grand cayman island|grand cayman islands
+Grand Ole Opry|grand old opry|grand ol opry
+Grand Place|la grand place|grand place brussels
+Grand Teton|grand tetons|the grand tetons|teton grand
+Grande Prairie|grand prairie alberta
+Grand Canyon|gran canyon
+MGM Grand|mgm grand las vegas|mgm grand hotel
+Grand Traverse Bay|grand traverse
+Grand Palais|le grand palais|grand palais paris
+Grand Bazaar|grand bazaar istanbul|istanbul grand bazaar
+Grand Palace|grand palace bangkok|bangkok grand palace
+Grand Canal|grand canal venice|venice grand canal
+Grand Avenue|grand ave mall
+
+[drop]
+grand turk island tci
+grand turk island
+grand army plaza brooklyn

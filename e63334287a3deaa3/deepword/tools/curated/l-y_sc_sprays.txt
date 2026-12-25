@@ -35,6 +35,34 @@ dishwasher
 pressure washer
 water balloon
 --- 30
+soda
+lemon
+orange
+eye drops
+Washing machine
+hot tub
+watering can
+water bottle
+hand sanitizer
+Deodorant
+body spray
+shaving cream
+All purpose cleaner
+snake
+Squirtle
+waterfall
+leaky pipe
+Champagne bottle
+Bidet
+whipped cream can
+Syringe
+ocean wave
+Lysol
+pepper spray
+Spray can
+Toilet
+Rain cloud
+firefighter
 
 [gem]
 splash pad
@@ -53,7 +81,7 @@ Water rocket
 Bidet
 Toilet bidet sprayer|bidet sprayer
 Drinking fountain|bubbler
-Eyewash station
+Eyewash station|eye wash|eyewash
 Emergency shower
 Sprinkler system|fire sprinkler
 Lawn sprinkler
@@ -67,9 +95,9 @@ Hose nozzle|spray nozzle
 Rain shower head|shower head
 Handheld shower
 Steam shower
-Car windshield washer|windshield washer
+Car windshield washer|windshield washer|windscreen washer|windscreen wipers
 Headlight washer
-Firefighting aircraft|water bomber
+Firefighting aircraft|water bomber|fire plane
 Fire truck
 Water tender
 Sprinkler head
@@ -87,7 +115,7 @@ Steamboat Geyser
 Fumarole
 Mud pot
 Water spout|waterspout
-Rain cloud
+Rain cloud|cloud|clouds
 Sea spray
 Crashing wave
 Spitting spider
@@ -123,9 +151,9 @@ Cooling mist fan
 Evaporative cooler
 Mist tent
 Overheating car radiator|overheating car
-Champagne bottle
+Champagne bottle|champagne
 Champagne shower
-Beer can
+Beer can|beer
 Beer keg
 Beer tap
 Soda can
@@ -176,7 +204,7 @@ Herbicide sprayer
 Fertilizer sprayer
 Hose end sprayer
 Backpack sprayer
-Pump sprayer
+Pump sprayer|sprayer
 Atomizer
 Perfume atomizer
 Cologne
@@ -196,7 +224,7 @@ Face mist
 Rose water spray
 Toner mist
 Makeup setting spray
-Self tanner
+Self tanner|fake tan
 Sunscreen spray
 After sun spray
 Aloe spray
@@ -216,8 +244,8 @@ Fabric refresher
 Wrinkle release spray
 Ironing spray
 Spray starch
-Glass cleaner
-All purpose cleaner
+Glass cleaner|window cleaner
+All purpose cleaner|cleaning spray|cleaner|cleaning product
 Shower cleaner
 Bathroom cleaner
 Oven cleaner
@@ -285,7 +313,7 @@ Outdoor faucet
 Kitchen faucet
 Pot filler
 Dishwasher spray arm
-Refrigerator water dispenser
+Refrigerator water dispenser|fridge water dispenser|ice dispenser|fridge
 Water dispenser
 Hot water dispenser
 Instant hot water tap
@@ -347,7 +375,7 @@ Dust suppression truck
 Riot water cannon
 Hydro cannon
 Inkjet printer
-Paintball gun
+Paintball gun|paintball
 Paint gun
 Cool mist humidifier
 Vaporizer
@@ -370,8 +398,37 @@ Passion fruit
 Gyoza
 Xiao long bao
 Juicy lucy
-Cream puff
-Eclair
-Boston cream donut
 Popping boba
-Runny egg
+Splash Mountain
+fire hose|fire engine|firetruck
+Spray can|aerosol can|aerosol
+Toilet
+Washing machine
+Pipette
+Lysol|disinfectant
+fire hydrant|hydrant
+faucet|tap|taps|sink faucet
+water gun|water pistol|nerf super soaker
+pressure washer|jet wash
+cow being milked|udder|cow udder
+ocean wave|ocean|sea|wave
+whipped cream can|squirty cream
+soda|soda bottle|pop bottle|fizzy drink
+Mentos and Coke|coke and mentos
+seltzer bottle|soda siphon
+clown's flower|joke flower
+irrigation|irrigation system
+leaky pipe|pipe
+bug spray|insecticide|raid
+cooking spray|oil spray
+dentist's water tool|dentist tool
+pool jet|water jet|water jets
+firefighter|fireman|firemen
+pimple|zit|zits
+Febreze|febreeze|fabreeze
+
+[drop]
+bus
+airplane
+helicopter
+submarine

@@ -91,8 +91,6 @@ one piece film red
 # The classic with a number that people are pleased to think of (101 Dalmatians is ranked by the list).
 snow white and the 7 dwarfs
 
-[deep]
-
 [gem]
 # A rag doll called 9, Disney's concert sequel, Timon and Pumbaa's half-film, Shinkai's cherry blossoms, a planet of
 # little green suburbanites, the second Pokemon film, a moon-landing childhood and a train to the stars.
@@ -161,5 +159,46 @@ Three Heroes and the Princess of Egypt
 Three Heroes and the Sea King
 Three Heroes Knights Move
 Three Heroes and the Horse on the Throne
-
-[drop]
+Snow White and the Seven Dwarfs
+One Hundred and One Dalmatians
+Eight Crazy Nights
+Frozen II
+Big Hero Six
+Happy Feet Two
+Transformers One
+The Three Caballeros
+The Three Musketeers
+Two by Two
+Nine
+The Seven Deadly Sins the Movie: Prisoners of the Sky
+Jujutsu Kaisen Zero
+The Twelve Tasks of Asterix
+Barbie in the Twelve Dancing Princesses|the twelve dancing princesses|twelve dancing princesses
+Five Centimeters per Second
+Apollo Ten and a Half
+Planet Fifty One|planet fifty-one
+One Piece
+Tarzan II
+Bambi II
+Mulan II
+Lady and the Tramp II
+Toy Story Two
+Toy Story Three
+Toy Story Four
+Toy Story Five
+Shrek Two
+Inside Out Two
+Moana Two
+Zootopia Two
+Despicable Me Two
+Despicable Me Three
+Despicable Me Four
+Kung Fu Panda Two
+Kung Fu Panda Three
+Kung Fu Panda Four
+Cars Two
+Cars Three
+Incredibles Two
+How to Train Your Dragon Two
+Sing Two
+Minions Two

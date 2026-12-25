@@ -526,10 +526,6 @@ clementine
 beatrix
 lorelei
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # ---- more spellings and short forms for answers the list has (Catherine came from the data as an answer of its
 # own: it is dropped below and is a spelling of Katherine here)
@@ -925,7 +921,7 @@ Bisola
 Bjork
 Blair|Blaire
 Blake
-Blakely
+Blakely|blakeley
 Blanca
 Blanche
 Blathnaid
@@ -950,7 +946,7 @@ Bria
 Brianne
 Briar
 Bridget|Bridgette|Brigid|Bridgett
-Bridie
+Bridie|bridey
 Briella
 Brielle
 Brienne
@@ -1046,7 +1042,7 @@ Chinwe
 Chioma
 Chitra
 Chiyo
-Chrissy
+Chrissy|crissy|krissy|crissie|krissie
 Christa|Krista
 Christiana
 Christine|Kristine
@@ -1202,7 +1198,7 @@ Echo
 Ecrin
 Eda
 Eden
-Edith|Edie
+Edith|Edie|eadie|eedie
 Edna
 Eevi
 Effie
@@ -1244,7 +1240,7 @@ Elora
 Elphaba
 Els
 Elsa
-Elsie
+Elsie|elsy
 Elspeth
 Elva
 Elvira
@@ -1959,12 +1955,12 @@ Marissa|Marisa
 Marit
 Marites
 Maritza
-Marjorie|Margery|Marge|Margie
+Marjorie|Margery|Marge|Margie|marjory
 Marketa
 Marla
 Marlene|Marlen
 Marley|Marleigh
-Marnie
+Marnie|marny
 Marta
 Martha
 Martina
@@ -5448,7 +5444,7 @@ Raleigh
 Rennie
 Ronnie
 Tally
-Tawny
+Tawny|tawney
 Tessie
 Tinsley
 Whitley
@@ -5535,7 +5531,7 @@ Maudie
 Mazey
 Meggie
 Merrie
-Mickie
+Mickie|micky
 Myrtie
 Murphy
 Aiya
@@ -6144,6 +6140,32 @@ Sanni
 Siiri
 Sini
 Sinikka
+Pammy|Pammie
+Jilly|Jillie
+Yvie
+Romilly
+Romany
+Lydie
+Dusty
+Ellery
+Embry
+Natty
+Kirby
+Dellie
+Lissie
+Cory|Corey
+Sookie
+Randy
+Teddy|Teddie
+Robbie
+July
+Ollie
+Cody|Codie
+Topsy
+Tierney
+Delancey
+Rosemarie
+katie|kaity|kaitee
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

@@ -54,10 +54,6 @@ saint kitts and nevis
 antigua and barbuda
 saint vincent and the grenadines
 
-[deep]
-# Nothing to write here: Grenada and Dominica (weight 1) and the data answers Curacao and Sint Maarten are deep
-# already when no line above names them.
-
 [add]
 # Short forms, older names and the Spanish names many US players grew up with.
 united states|estados unidos|eeuu
@@ -84,7 +80,7 @@ grenada|granada|grenda|greneda|grenata|grenadia|granda
 dominica|dominca|domenica|dominika|domnica|domincia
 Curaçao|curacoa|curaco|curazao|curacau|curasao|curacou|curraco|curacow|curocao|curcao
 Sint Maarten|st maarten|saint maarten|sint marten|st marten|saint marten|sint martin|st marteen|st maartin|saint maartin|sint maartin|st maartens
-
-[drop]
-
-[show]
+haiti|hatie
+belize|beleez
+saint kitts and nevis|st christopher and nevis
+antigua and barbuda|antiga

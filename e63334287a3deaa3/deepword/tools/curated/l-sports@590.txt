@@ -85,21 +85,15 @@ eskrima
 pitch and putt
 top golf
 shuffleboard
-table shuffleboard
 beep baseball
 basque pelota
 speedminton
 jai alai
 pelota
-fives
 rackets
-footgolf
-disc golf
-horseball
 underwater hockey
 gilli danda
 stickball
-streetball
 frescobol
 beach tennis
 sled hockey
@@ -112,7 +106,6 @@ gatka
 iaido
 canoe polo
 skittles
-tejo
 Ball Hockey
 Dek Hockey
 Inline Hockey
@@ -121,7 +114,6 @@ Rinkball
 Unicycle Hockey
 Underwater Ice Hockey
 Electric Wheelchair Hockey
-Bandy Rink
 Field Lacrosse
 Women's Lacrosse
 Intercrosse
@@ -131,14 +123,11 @@ Snow Polo
 Yak Polo
 Segway Polo
 Camel Polo
-Cycle Polo
 Hardcourt Bike Polo
 Jeu de Paume
-Court Tennis
+real tennis
 Lawn Tennis
 Hardball Squash
-Pelota Mixteca
-Valencian Pilota
 Xare
 Pala
 Paleta
@@ -147,7 +136,6 @@ Knur and Spell
 Trap Ball
 Town Ball
 Vintage Base Ball
-Brannbal
 Fastpitch Softball
 Slowpitch Softball
 Over the Line
@@ -300,11 +288,8 @@ Novuss
 Trobriand cricket
 Pelota purepecha
 Tamboreu
-rackets sport
 old cat
 brannboll
-softball slowpitch
-womens cricket
 hardcourt tennis
 artistic billiards
 squash 57
@@ -329,7 +314,6 @@ Motorcycle polo
 russian pyramid
 bagatelle
 wheelchair tennis
-la canne
 Joko garbi
 Rebote
 Pala larga
@@ -340,7 +324,6 @@ Rouliqiu
 Sagol kangjei
 Trugo
 Abula
-Salto del pastor
 kubb
 jugger
 baton twirling
@@ -367,3 +350,24 @@ unihockey
 rounder
 t ball
 wiffle
+hurley
+crocket
+padel tennis
+paddle
+quidditch
+Blind golf
+Golf simulator
+Walking hockey
+Walking cricket
+Walking tennis
+Twirling
+Snow snake
+Mas Wrestling
+Sport chanbara
+Box hockey
+Tip cat
+
+[drop]
+disc golf
+footgolf
+fives

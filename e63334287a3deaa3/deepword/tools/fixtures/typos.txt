@@ -127,7 +127,7 @@
 59 | lino | button | lion | four letters typed: too short to put right unasked
 59 | snak | button | snake | four letters typed
 59 | wolg | button | wolf | four letters typed
-5 | texs | button | texas | four letters typed
+5 | texs | count | texas | four letters typed (now "tex" is written in as a spelling, so it counts)
 5 | utha | button | utah | four letters typed
 5 | ohoi | button | ohio | four letters typed
 0 | nigera | button | nigeria | two known answers are one letter away (Nigeria, Niger): the player picks

@@ -35,6 +35,87 @@ Snowman
 Ghost
 Flour
 --- 30
+Pillow
+Bathtub
+Baseball
+Dove
+White rabbit
+Unicorn
+Cauliflower
+Onion
+Garlic
+Popcorn
+Frosting
+White chocolate
+Mayonnaise
+Yogurt
+Whipped cream
+Mozzarella
+Coconut
+Noodles
+Toothpaste
+Soap
+Bandage
+Lab coat
+Underwear
+Towel
+Sheets
+Napkin
+Plate
+Sink
+Washing machine
+Door
+Ceiling
+Picket fence
+Airplane
+Envelope
+Printer paper
+Glue
+Candle
+Light
+Daisy
+Rose
+Feather
+Goose
+Seagull
+Skeleton
+Eyeball
+Lightning
+Sneakers
+Stars
+Ice
+Potato
+Mushroom
+Cream
+Curtains
+Old people's hair
+Santa's beard
+Cotton swab
+Aspirin
+Van
+Dice
+Angel
+Veil
+Dishwasher
+Stove
+Paper cup
+Fog
+Smoke
+Bathroom tile
+Wool
+White horse
+Lamb
+Chicken
+Duck
+Spider web
+Sour cream
+Cream cheese
+Ranch dressing
+Mountain goat
+White fish
+Styrofoam
+Page
+Canvas
 
 [lure]
 Snowflake
@@ -118,15 +199,15 @@ Basmati rice
 Sushi rice
 Rice cake
 Mochi
-Steamed bun|bao
+Steamed bun|bao|bao bun|bao buns
 White bread
 Wonder bread
 Pizza dough|dough
-Cream|heavy cream
+Cream|heavy cream|coffee cream
 Half and half
 Buttermilk
 Goat milk
-Coconut flesh
+Coconut flesh|coconut inside|inside of a coconut
 Lychee
 Dragon fruit flesh
 Rice milk
@@ -140,7 +221,7 @@ Kefir
 Labneh
 Ricotta
 Feta
-Brie rind
+Brie rind|brie|camembert|brie cheese
 Goat cheese
 Paneer
 Burrata
@@ -157,7 +238,7 @@ Toum|garlic sauce
 White bbq sauce
 Sugar cube
 Mints
-Altoids
+Altoids|peppermint|peppermints
 Mentos
 Chiclets
 Marshmallow fluff
@@ -170,7 +251,7 @@ Fondant
 Cool whip|whipped topping
 Vanilla frosting
 Wedding cake
-White cake
+White cake|vanilla cake|coconut cake
 Rice pudding
 Panna cotta
 Blancmange
@@ -190,7 +271,7 @@ Rice flour
 Lard
 Crisco|shortening
 Suet
-White fish
+White fish|cod
 Squid|calamari
 Scallops
 Crab meat
@@ -200,7 +281,7 @@ Bean sprouts
 Hearts of palm
 Water chestnut
 Jicama
-Judo uniform|judo gi
+Judo uniform|judo gi|judo suit
 Fencing uniform
 Cricket whites
 Navy whites|sailor uniform
@@ -240,11 +321,11 @@ Chalk cliffs
 Salt flats
 Gypsum
 White sands
-Snowcap|snow capped mountains
+Snowcap|snow capped mountains|snowy mountain|mountain top|mountain peak|mountain tops|mount everest|everest
 Cumulus cloud
 Cirrus cloud
-Contrail|jet trail
-Whitecaps
+Contrail|jet trail|plane trail|airplane trail|chemtrail
+Whitecaps|waves|wave|ocean waves
 Whitewater
 Sleet
 Snowdrift
@@ -263,7 +344,7 @@ Gazebo
 Urinal
 Bidet
 Bath mat
-Paper cup
+Paper cup|cup|cups
 Styrofoam cup
 Takeout container
 Kitchen trash bag
@@ -279,7 +360,7 @@ Whitehead
 Skull
 Cartilage
 Tendon
-White blood cell
+White blood cell|blood cells
 Tooth enamel
 Albino
 White walker
@@ -313,7 +394,7 @@ Ice cream truck
 Usps mail truck
 Sails
 Space shuttle
-White limo|limousine
+White limo|limousine|limo
 Satellite dish
 Wind turbine
 Spirit bear|kermode bear
@@ -335,7 +416,7 @@ Mute swan
 Trumpeter swan
 Polar ice cap
 Antarctica
-North pole
+North pole|arctic|the arctic
 Snow globe
 Led light
 Paper airplane
@@ -344,7 +425,7 @@ Label
 Playing cards
 Flash cards
 Calendar
-Hospital walls
+Hospital walls|hospital|hospital room
 Hospital sheets
 N95 mask
 Gauze
@@ -393,3 +474,110 @@ White hot chocolate
 Yakult
 Ayran
 Lassi
+Wool|lambswool
+Soccer ball
+Baseball pants|baseball uniform|cricket uniform
+Swiss cheese
+Coffee creamer|creamer
+Conditioner|shampoo|hair conditioner
+Sanitary pad|pad|tampon|pads|tampons|maxi pad
+Orchid|orchids
+Lightning|lightning bolt
+Printer
+PS5|playstation 5|playstation|playstation five
+Christening gown|baptism dress|baptism gown|christening dress|baptismal gown
+Pope's robes|pope|the popes hat|popes robe|popes hat|pope hat
+Spider web|cobweb|cobwebs|web|spiderweb
+White chess pieces|chess piece|chess pieces|white chess piece|white queen
+Shower|shower stall|shower tray
+Shower curtain
+Sand dollar
+Dryer sheets|fabric softener sheet|dryer sheet
+Laundry detergent|washing powder|detergent|soap powder
+Pita bread|pita
+Grits|hominy
+Tapioca pudding|tapioca
+Communion wafer|communion bread|communion|eucharist
+Thobe|arab robe|arabian robe|kandura
+Radiator
+Kitchen cabinets|cabinets|kitchen cabinet|cabinet|cupboards
+Trim|baseboards|baseboard|skirting board
+Window sill|windowsill
+Air conditioner|ac unit
+Eye cream|face cream|face mask|cold cream
+Ranch dressing|ranch|ranch sauce
+Mozzarella|mozzarella cheese|goats cheese
+Bird poop|bird droppings|seagull poop|pigeon poop
+Spacesuit|astronaut suit|astronaut|astronauts
+Wite-Out|white out|correction fluid|tipp ex|tippex|correction pen
+Paper|sheet of paper|blank paper|a piece of paper
+Bathtub|tub|bath tub|bath
+Washing machine|washer|washer and dryer
+Stove|oven|cooker|stove top
+Whiteboard|board|white boards
+Styrofoam|polystyrene|foam cup
+Tennis outfit|tennis skirt|tennis clothes|wimbledon outfit|wimbledon clothes
+White belt|karate belt
+Vanilla ice cream|ice cream|icecream
+Nurse's shoes|nurse shoes
+Nurse uniform|nurse outfit|nurse hat|nurses uniform|nurse
+Cotton swab|cotton bud|cotton buds
+Mountain goat|goat
+Ivory|tusk|tusks|elephant tusks
+Moon|moonlight
+Fog|mist
+Old people's hair|old persons hair|old lady hair|white hair|old mans hair|grandpas hair
+Grandpa's beard|old mans beard
+Gandalf|gandalfs beard
+Fingernail tips|nail tips|french tips|french manicure|tips of nails
+Printer paper|computer paper
+Outlet|plug socket|socket|plug|electrical outlet
+Veil|bridal veil|brides veil
+Wedding dress|bride|bridal gown|wedding gown|brides dress
+Sailboat|boat|boats|sailing boat
+Milk|glass of milk
+Foam|bubbles|bubble bath|soap suds|suds|soap bubbles
+Road lines|lines on the road|line on the road|road markings
+Chicken|chicken breast|chicken meat|chicken feathers
+Plate|dishes|dish|saucer|dinner plate
+Piano keys|keys on a piano
+Canvas|blank canvas
+Bathroom tile|bathroom|bathroom walls|bathroom floor
+Chef coat|chef|chef uniform|chefs outfit|chef jacket
+Pearl|pearl necklace|pearls
+Feather|swan feather|dove feather
+Baby powder|talcum powder|talc
+Tortilla|flour tortilla
+First Communion dress|communion dress
+Eyeball|white of the eye|white part of eye
+Gum|chewing gum
+Toilet|toilet bowl|commode
+Toilet paper|toilet roll|loo roll
+Snow|fresh snow|snowfall
+Sheep|sheeps
+Teeth|clean teeth
+Socks|sock
+Doctor's coat|doctor|doctors jacket|doctor coat
+Ghost|spirit
+Refrigerator|freezer
+Shirt|plain shirt|blouse
+Pillow|pillows|cushion
+Light|lamp
+Stars|starlight
+Sneakers|trainers|nikes|nike shoes
+Van|white van
+Glue|elmers glue|pva glue
+Bandage|band aid
+Hedwig|harry potters owl
+Lace|lace dress
+Page|page of a book
+Christmas|christmas snow
+
+[drop]
+ranch
+mozzarella cheese
+bird droppings
+astronaut suit
+white out
+tennis ball lines
+bus

@@ -1,5 +1,5 @@
 list: y_sp_circskill
-# Name a circus or street-performing skill, or a stunt that takes balance
+# Name a circus act or street-performing skill
 
 [said]
 juggling
@@ -33,6 +33,24 @@ ventriloquism
 balloon animals
 splits
 somersault
+Singing
+--- 30
+Dancing
+Knife throwing
+Sword swallowing
+Lion taming
+Skipping
+card tricks
+Guitar
+Face painting
+Piano
+Painting
+fire eating
+dog tricks
+beatboxing
+Horse riding act
+Elephant act
+puppetry
 
 [gem]
 diabolo
@@ -45,24 +63,24 @@ rola bola
 chinese pole
 
 [add]
-Knife throwing
-Sword swallowing
-Lion taming
-Elephant act
-Horse riding act|equestrian act|trick riding
+Knife throwing|axe throwing|throwing knives|knife thrower
+Sword swallowing|sword swallower|swallowing swords
+Lion taming|tiger taming|lion tamer|taming lions|lion tricks|lions|lion|lion act|tigers|tiger
+Elephant act|elephant riding|elephants|elephant tricks
+Horse riding act|equestrian act|trick riding|horse riding|horse tricks|horse acts|horses|horse|pony riding
 Bareback riding
 Liberty horses
 Roman riding
 Trick roping|rope spinning
-Fire dancing
+Fire dancing|fire spinning|fire twirling|fire dance
 Fire staff
 Fire fans
 Fire whip
 Fire sword
-Glass walking|walking on broken glass
-Bed of nails
-Hot coal walking|fire walking
-Human blockhead
+Glass walking|walking on broken glass|walking on glass
+Bed of nails|lying on a bed of nails|walking on nails|nails|laying on nails
+Hot coal walking|fire walking|walking on fire|walking on hot coals|hot coals|walking on coals|firewalking
+Human blockhead|blockhead
 Escapology|straitjacket escape
 Chain escape
 Lockpicking escape
@@ -71,18 +89,15 @@ Bending steel
 Tearing phone books
 Pulling a truck
 Teeth pulling|iron jaw
-Hair hang
+Hair hang|hair hanging|hanging by hair
 Iron jaw act
 Hand to hand
 Flying trapeze
-Swinging trapeze
 Triple trapeze
 Catcher
 Russian cradle
 Korean plank
-Aerial ring|lyra
 Aerial net
-Aerial rope
 Aerial pole
 Aerial chains
 Aerial chandelier
@@ -93,31 +108,22 @@ Pole dancing|pole acrobatics
 Mallakhamb
 Contortion on a cane|cane balancing
 Hand balancing canes
-Chair stack|stacked chairs
 Table balancing
 Ladder walking|free standing ladder
 Rolla bolla tower
 Bicycle balancing
 Penny farthing riding
 Giraffe unicycle|tall unicycle
-Mountain unicycling
 Trials unicycling
 Ultimate wheel
-Unicycle hockey
-Tightwire|high wire|tight wire
 Highline|highlining
-Rope walking
-Skywalk
-Funambulism
 Crossing Niagara Falls on a tightrope
 Wire walking on stilts
 Stilt dancing
-Drywall stilts
 Spring stilts|jumping stilts
-Pogo stick
-Hoop diving
+Pogo stick|pogo|pogo sticking|pogo stick tricks|pogo tricks
+Hoop diving|jumping through hoops|jump through a hoop|jumping through a hoop|chinese hoop diving
 Chinese hoops
-Lyra hoop
 Multi hoop|multiple hula hoops
 Hoop spinning
 Skipping rope tricks
@@ -135,7 +141,7 @@ Partner acrobatics
 Base and flyer
 Shoulder stand
 Thigh stand
-Human tower|castells
+Human tower|castells|human ladder
 Wall run
 Wall flip
 Webster
@@ -148,18 +154,16 @@ Full twist
 Layout
 Tuck jump
 Kip up
-Flips
-Handstand walking
+Flips|flip|flipping
+Handstand walking|walking on hands|walking on your hands|walking on your hand|hand walking|walk on your hands
 Handstand pushup
 Elbow lever
-Crocodile pose|crow pose
 Bottle balancing
 Glass balancing on head
 Sword balancing
 Ladder on chin
-Balancing on a ball
+Balancing on a ball|ball balancing|balancing a ball
 Rolling globe
-Spinning plates on sticks
 Ring spinning
 Umbrella spinning
 Bowl balancing on unicycle
@@ -174,20 +178,17 @@ Nunchaku tricks
 Baton twirling
 Rifle spinning
 Sabre spinning
-Rope skipping
-Yo-yo|yoyo
+Yo-yo|yoyo|yo yo tricks|yo yoing
 Spinning tops
 Ball spinning
-Football freestyle|keepy uppy
-Bounce juggling balls
 Numbers juggling
 Siteswap
 Seven ball juggling
-Knife juggling
+Knife juggling|juggling knives|juggling swords
 Torch juggling
-Chainsaw juggling
+Chainsaw juggling|juggling chainsaws
 Ping pong ball juggling with mouth|ping pong mouth juggling
-Head balance
+Head balance|head balancing
 Nose balance
 Mouth stick balance
 Clown car
@@ -197,8 +198,7 @@ Clown routine
 Physical comedy
 Pantomime
 Commedia dell'arte
-Statue performance|human statue
-Robot dance
+Robot dance|the robot
 Moonwalk
 Popping and locking|popping|locking
 Krumping
@@ -215,45 +215,42 @@ Street dance
 Fire limbo
 Limbo
 Human slingshot
-High dive|high diving
+High dive|high diving|diving into a small pool|diving
 Death dive
-Globe of death|motorcycle globe
+Globe of death|motorcycle globe|ball of death|motorcycle cage|cage of death
 Wall of death
-Motorcycle stunts
+Motorcycle stunts|Stunt riding|motorcycle jumping|motorbike stunts|motorcycle tricks|motorcycle jump
 Wheelie|wheelies
 Stoppie
-Stunt riding
 Car jumping
 Ramp jump
 Trick bike|stunt bike
-Trials riding|bike trials
-Skateboard tricks
+Skateboard tricks|skateboarding tricks|skateboarding|skateboard
 Inline skating tricks
-Roller skating tricks
-Ice skating spins
+Ice skating spins|ice skating
 Slack rope juggling
-Sword fighting display
+Sword fighting display|sword fighting|sword fight
 Hand shadows
 Card manipulation
 Sleight of hand
-Cups and balls
+Cups and balls|cup and ball|cups and ball|cup game|shell game|cup trick
 Three card monte
 Close up magic
 Street magic
 Pickpocket act
-Hypnotism|stage hypnosis
+Hypnotism|stage hypnosis|hypnosis|hypnotist|hypnotizing
 Mind reading
-Escape from a water tank
-Levitation
-Sawing a person in half
+Escape from a water tank|water escape|underwater escape|water torture cell
+Levitation|levitating
+Sawing a person in half|sawing a lady in half|sawing a woman in half|sawing someone in half|cutting someone in half
 Disappearing act
 Rabbit out of a hat
 Linking rings
 Fortune telling
-Caricature drawing
-Face painting
-Chalk art|pavement art
-Spray paint art
+Caricature drawing|caricature|caricatures|drawing caricatures|portraits|drawing portraits
+Face painting|face paint
+Chalk art|pavement art|chalk drawing|street art|sidewalk chalk|chalk
+Spray paint art|spray painting
 Speed painting
 Balloon twisting
 Giant bubbles
@@ -262,23 +259,18 @@ Marionettes
 Ventriloquist dummy
 Storytelling
 Stilt walking
-Unicycle juggling
-Hand walking
 Rope climbing
 Aerial dance
 Wheel of death walking
-Crossbow act
-Archery trick shots
-Trick shooting
+Crossbow act|crossbow shooting
+Archery trick shots|archery|bow and arrow
+Trick shooting|trick shots
 Bullwhip
 Plate juggling
 Rope skipping on a unicycle
 Hula hoop on stilts
-Skipping
+Skipping|jump rope|rope skipping|jump roping|skipping rope
 Balance board|bongo board
-Indo board
-Slackline yoga
-Trampoline basketball|slam dunk trampoline
 Teeterboard somersault
 Human pyramids on bikes
 Chinese bicycle act
@@ -291,6 +283,121 @@ Scorpion
 Needle
 Bow and arrow pose
 Splits on a wire
-Bridge walking|crab walk
 Wire walk on a unicycle
 Risley|foot juggling a barrel|antipodist barrel
+Aerial acrobatics|aerialist|aerial arts|aerial artist
+Pen spinning|pen twirling
+Glass eating|eating glass
+Snake charming|snake charmer
+Animal training|animal taming|animal tricks|animal acts
+Ring of fire|flaming hoop|jumping through a ring of fire|jumping through fire
+Card throwing|throwing cards
+Musical saw|playing the saw
+Singing|sing|singer
+Dancing|dance|dancer
+Guitar|playing guitar|guitar playing|playing the guitar
+Bucket drumming|drumming|drums|playing drums|steel drums|bucket drums|bucket drummer
+Stand up comedy|comedy|telling jokes|jokes
+Frisbee tricks|freestyle frisbee|frisbee freestyle|frisbee
+Sword dance|sword dancing
+Foot archery|archery with feet|shooting a bow with your feet
+Ringmaster|ring master
+Tall bike|tall bike riding
+Violin|playing the violin|playing violin
+Rapping|rap|freestyle rap
+Bagpipes|playing the bagpipes
+Saxophone|playing the saxophone
+juggling on a unicycle|Unicycle juggling
+freestyle football|Football freestyle
+chair balancing|Chair stack
+trapeze|Swinging trapeze
+unicycle|unicycling|unicycles|unicyclist
+contortion|contortionist|contorting|contortionism
+trampoline|trampolining|trampolines|trampoline jumping
+tightrope|walking a tightrope|walking on a tightrope|walking the tightrope|tight rope|tightwire|high wire|highwire|tight wire|wire walking|rope walking|funambulism|skywalk|tightrope walker|tight rope walking
+living statue|statue|statue performance|statues
+rola bola|rolla bolla|rolla bola
+aerial straps|straps
+trapeze|trapeze flying|trapeze artist|trapeeze|flying on a trapeze|trapeze swinging
+ball juggling|juggling balls
+club juggling|juggling clubs|juggling pins
+passing clubs|club passing
+cigar box juggling|cigar boxes
+lasso|rope tricks|lassoing|rope twirling
+strongman|weight lifting|weightlifting|strong man|lifting weights
+bicycle act|bicycle tricks|bike tricks|bike stunts
+slack rope|slack wire|slackwire
+chinese pole|pole act|pole climbing
+ladder balance|ladder balancing
+accordion playing|accordion|playing the accordion
+spinning a basketball on your finger|basketball spinning|spinning a ball on your finger|spinning a ball
+bubble show|bubbles|blowing bubbles
+dog tricks|dog act|dog show
+rollerskating act|roller skating|roller skating tricks|rollerskating
+breakdancing|break dance|break dancing|breakdance
+fire eating|fire swallowing|eating fire
+escape artist|straightjacket escape|straight jacket escape|escaping a straitjacket|houdini|escape act|escaping
+human cannonball|cannonball|shot out of a cannon|being shot out of a cannon|shot from a cannon|human cannon
+human pyramid|pyramids|pyramid|people pyramid
+aerial hoop|lyra hoop|aerial ring
+bounce juggling|bounce juggling balls
+plate spinning|spinning plates on sticks|balancing plates|plate balancing
+corde lisse|aerial rope
+magic|magician|doing magic|magic show|illusionist
+clowning|clowns|being a clown|clown act
+acrobatics|acrobat|acrobats
+juggling|juggler|juggle
+stilts|walking on stilt|stilt walker|stilt
+mime|mimes|mime artist
+handstand|handstands|hand stand|hand stands
+cartwheel|cartwheels|cart wheel
+backflip|backflips|back flip
+hula hooping|hooping|hula hoops|hula hooper
+splits|doing the splits
+balancing act|balance|balancing objects
+aerial silks|silk|aerial silk|silk dancing|aerial fabric
+fire breathing|fire breather|breathing fire|fire blowing
+gymnastics|gymnast
+ventriloquism|ventriloquist
+balloon animals|balloon animal|making balloon animals
+puppetry|puppets|puppet
+headstand|headstands|head stand
+somersault|somersaults|summersault
+slacklining|slack line
+one-man band|one person band
+contact juggling|crystal ball juggling
+diabolo|chinese yo yo|diablo
+flag spinning|flag twirling
+cup stacking|stacking cups
+card tricks|card trick
+chair balancing|balancing chairs|chair tower
+Piano|keyboard|playing piano|piano playing
+Flute|playing the flute|recorder
+Harmonica|mouth organ
+Trumpet|playing the trumpet
+Painting|painting pictures|painter
+Ballet|ballet dancing|ballerina
+Belly dancing|belly dance|belly dancer
+Opera singing|opera|opera singer
+Poetry reading|poetry|poet
+Bear act|bears|bear|dancing bear
+Seal act|seals|seal|sea lions|sea lion
+Monkey act|monkeys|monkey
+fire eating|fire eater|fire eaters
+unicycle|unicycle riding|unicycle rider
+busking|busker|buskers|street performer
+beatboxing|beatbox|beat boxing|beat boxer
+plate spinning|plate spinner|plates
+human cannonball|cannon|canon ball
+hula hooping|hoop|hoops
+aerial silks|ribbons|ribbon dancing
+puppetry|puppeteer
+tap dancing|tap dance|tap dancer
+dog tricks|dogs|dog
+
+[drop]
+skateboarding tricks
+yo yo tricks
+pogo stick tricks
+wire walking
+pyramids

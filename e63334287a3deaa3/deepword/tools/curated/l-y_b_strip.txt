@@ -32,6 +32,9 @@ Bizarro
 Pickles
 Heathcliff
 Get Fuzzy
+The Adventures of Tintin
+Betty Boop
+--- 30
 
 [gem]
 Ziggy
@@ -185,3 +188,89 @@ Hopalong Cassidy
 Roy Rogers
 Gene Autry
 Cisco Kid
+The Adventures of Tintin|tintin|tin tin
+Betty Boop
+Felix the Cat|felix
+DogS of C-Kennel|dogs of c kennel|dog of c kennel
+Slylock Fox and Comics for Kids|slylock fox
+Hocus-Focus|hocus focus
+Six Chix
+Crabgrass
+The Flying McCoys|flying mccoys
+9 Chickweed Lane|chickweed lane
+Fort Knox
+Dark Side of the Horse
+The Middletons|middletons
+Free Range
+Ben
+The Barn
+The Buckets|buckets
+Big Top
+On a Claire Day
+PC and Pixel
+The Norm
+The Quigmans|quigmans
+Buckles
+Safe Havens
+On the Fastrack|fastrack|on the fast track
+Kevin and Kell
+Triple Take
+Take It from the Tinkersons|the tinkersons
+Tina's Groove
+Bliss
+Loose Parts
+Mike du Jour
+Half Full
+Retail
+Todd the Dinosaur
+The Brilliant Mind of Edison Lee|edison lee
+Daddy Daze
+Olive & Popeye|olive and popeye
+Intelligent Life
+Arctic Circle
+The Perry Bible Fellowship|perry bible fellowship
+The K Chronicles|k chronicles
+That's Life
+Working It Out
+The Other Coast
+The Elderberries|elderberries
+Out of the Gene Pool
+Rip Haywire
+Scary Gary
+My Cage
+Barkeater Lake
+Eek & Meek|eek and meek
+The Girls
+Goosemyer
+Conchy
+Motley's Crew
+Latigo
+Smidgens
+The Small Society|small society
+Berry's World
+Wright Angles
+Dunagin's People
+Bumper Snickers
+Graffiti
+Hägar the Horrible|hagar|hagar the viking
+For Better or For Worse|for better or worse
+Little Orphan Annie|orphan annie|annie
+Brenda Starr, Reporter|brenda starr
+Rex Morgan, M.D.|rex morgan
+Barney Google and Snuffy Smith|barney google
+Mandrake the Magician|mandrake
+Ripley's Believe It or Not!|ripleys
+Adam@home|adam at home
+Peanuts|the peanuts gang|woodstock|snoopy and charlie brown|charlie brown and snoopy
+Garfield|garfield the cat|garfield and friends|garfield and odie
+Calvin and Hobbes|calvin|hobbes|calvin hobbes
+Blondie|dagwood|dagwood and blondie|blondie and dagwood
+Family Circus|the circus
+Dennis the Menace|the menace
+Zippy the Pinhead|zippy
+The Heart of Juliet Jones|juliet jones
+Bringing Up Father|maggie and jiggs
+Inside Woody Allen|inside woody
+Get Fuzzy|fuzzy
+Big Nate|big nate comics
+Doonesbury|doonsberry

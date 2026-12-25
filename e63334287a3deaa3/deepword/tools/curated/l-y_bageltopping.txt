@@ -30,6 +30,97 @@ turkey
 capers
 tomato
 whole wheat
+honey
+egg salad
+tuna salad
+ham and cheese bagel
+--- 30
+sausage egg and cheese bagel
+bacon egg and cheese
+egg and cheese bagel
+egg and cheese
+scrambled egg
+fried egg
+steak
+pastrami
+roast beef
+pepperoni
+chicken cutlet
+chicken salad
+salami
+lettuce
+spinach
+mayo
+mustard
+ketchup
+hot sauce
+pickles
+red onion
+cucumber
+pizza sauce
+bagel bites
+bagel chips
+strawberry jam
+grape jelly
+raspberry jam
+strawberries
+bananas
+nutella
+hummus
+garlic
+cheddar bagel
+swiss cheese
+american cheese
+rye bagel
+multigrain
+sourdough bagel
+french toast bagel
+rainbow bagel
+pumpkin bagel
+chocolate bagel
+cinnamon sugar
+cinnamon
+strawberry cream cheese
+chive cream cheese
+vegetable cream cheese
+jalapeno cream cheese
+honey walnut cream cheese
+blueberry cream cheese
+jalapeno cheddar
+jalapenos
+mini bagels
+goat cheese
+mozzarella
+feta
+everything bagel seasoning
+peanut butter and jelly
+peanut butter and banana
+bacon and eggs
+blt
+hash brown
+new york bagel
+cranberry bagel
+maple syrup
+pesto
+veggie bagel
+brown sugar
+mushrooms
+marshmallow fluff
+sour cream
+chives
+salsa
+sugar
+almond butter
+bagel
+lox and bagel
+black pepper
+dill
+ranch
+olives
+omelet
+apple butter
+gluten free bagel
+apple cinnamon bagel
 
 [gem]
 pumpernickel
@@ -39,52 +130,47 @@ whitefish salad
 za'atar
 
 [add]
-Rye bagel
-Marble rye bagel
+Rye bagel|rye
+Marble rye bagel|marble|marble bagel
 Oat bran bagel
 Spinach bagel
-Honey wheat bagel
+Honey wheat bagel|honey wheat
 Sun dried tomato bagel
 Pesto bagel
-Matcha bagel|green tea bagel
-Black sesame bagel
+Matcha bagel|green tea bagel|matcha
 Charcoal bagel
-Gluten free bagel
-Keto bagel
-Protein bagel
+Gluten free bagel|gluten free
+Keto bagel|keto|low carb bagel
+Protein bagel|protein
 Two ingredient bagel
 Spelt bagel
-Seven grain bagel
 Flax bagel
-Sunflower seed bagel
-Pumpkin seed bagel
-Ancient grain bagel
-Oatmeal bagel
-Apple cinnamon bagel
+Sunflower seed bagel|sunflower seeds
+Pumpkin seed bagel|pumpkin seeds
+Oatmeal bagel|oat|oats|oat bagel
+Apple cinnamon bagel|apple cinnamon|cinnamon apple
 Banana nut bagel
-Cinnamon swirl bagel
-Cranberry orange bagel
 Strawberry bagel
 Raspberry bagel
-Chocolate bagel
-Birthday cake bagel|funfetti bagel
-Red velvet bagel
-Maple bagel
+Chocolate bagel|chocolate
+Birthday cake bagel|funfetti bagel|birthday cake
+Red velvet bagel|red velvet
+Maple bagel|maple
 Brown sugar bagel
 Honey bagel
-Coconut bagel
+Coconut bagel|coconut
 Cherry bagel
 Lemon poppy seed bagel
-Orange bagel
+Orange bagel|orange
 Chili cheese bagel
 Bacon cheddar bagel
-Salt and pepper bagel
+Salt and pepper bagel|salt and pepper
 Black pepper bagel
-Rosemary bagel
-Herb bagel
-Tomato basil bagel
-Spinach feta bagel
-Garlic herb bagel
+Rosemary bagel|rosemary|rosemary olive oil|rosemary olive oil bagel
+Herb bagel|herbs
+Tomato basil bagel|tomato basil
+Spinach feta bagel|spinach and feta|spinach feta|spinach and feta bagel
+Garlic herb bagel|garlic herb|garlic and herb
 Simit
 Obwarzanek
 Bublik
@@ -93,37 +179,30 @@ Sushka
 Kaak
 Beigel|Brick Lane beigel
 Pletzel
-New York bagel
-Kettle boiled bagel
-Steamed bagel
-Flagel|flat bagel
-Bagel chips
-Bagel crisps
+New York bagel|new york|new york style|new york style bagel|ny bagel
+Flagel|flat bagel|bagel thin|bagel thins
+Bagel chips|bagel crisps
 Bagel bombs
 Bagel twist
-Green bagel
-Wheat bagel
+Green bagel|green|st patricks day bagel
 Thomas bagels
 Lenders bagels
 Einstein Bros bagel
 Brueggers bagel
 Dunkin bagel
 Gravlax
-Nova lox
 Sable
 Sturgeon
-Herring
-Pickled herring
+Pickled herring|herring
 Kippers
 Smoked trout
-Smoked whitefish
 Caviar
-Salmon roe
+Salmon roe|roe|fish eggs
 Trout roe
 Shrimp salad
 Crab salad
 Lobster salad
-Chicken cutlet
+Chicken cutlet|chicken|grilled chicken
 Corned beef
 Bresaola
 Prosciutto
@@ -148,8 +227,8 @@ Radish
 Shallots
 Scallions|green onions
 Chives
-Roasted red peppers
-Jalapenos
+Roasted red peppers|roasted red pepper|roasted peppers
+Jalapenos|jalapeno
 Banana peppers
 Pepperoncini
 Olives
@@ -157,7 +236,7 @@ Kalamata olives
 Artichoke hearts
 Sun dried tomatoes
 Mushrooms
-Bell peppers
+Bell peppers|peppers|pepper|bell pepper
 Kale
 Pickled red onions
 Sauerkraut
@@ -165,8 +244,6 @@ Kimchi
 Coleslaw
 Beets
 Carrots
-Zucchini
-Eggplant
 Roasted vegetables
 Basil
 Cilantro
@@ -176,8 +253,7 @@ Provolone
 Pepper jack
 Muenster
 Havarti
-Gouda
-Smoked gouda
+Gouda|smoked gouda
 Feta
 Cottage cheese
 Mascarpone
@@ -189,16 +265,15 @@ Pimento cheese
 Boursin
 Gruyere
 Halloumi
-Maple syrup
+Maple syrup|syrup
 Agave
 Brown sugar
 Cinnamon
-Chocolate spread
 Cookie butter|Biscoff spread
 Lemon curd
 Dulce de leche
 Caramel
-Marshmallow fluff
+Marshmallow fluff|fluff|marshmallow|marshmallow spread
 Sprinkles
 Raspberries
 Apples
@@ -226,9 +301,7 @@ Margarine
 Ghee
 Olive oil
 Clotted cream
-Yogurt
-Greek yogurt
-Skyr
+Yogurt|greek yogurt
 Quark
 Tzatziki
 Baba ganoush
@@ -243,7 +316,6 @@ Hot honey
 Furikake
 Red pepper flakes
 Black pepper
-Flaky sea salt
 Truffle oil
 Balsamic glaze
 Ranch
@@ -256,22 +328,16 @@ Russian dressing
 Thousand island
 Tartar sauce
 Horseradish
-Marinara
 Marmite
 Vegemite
 Tahini
 Sour cream
-Tofutti
-Omelet
-Frittata
+Omelet|omelette|omelete
 Home fries
 Latke
 Tater tots
 Pastrami salmon
-Smoked salmon spread
-Whitefish spread
 Tuna melt
-Pizza toppings
 Cheese and tomato
 Tomato and basil
 Caprese
@@ -282,24 +348,298 @@ Gyro meat
 Falafel
 Shakshuka
 Benedict sauce|hollandaise
-Mayo and egg
-Ketchup and egg
 Steak and egg
-Pepper and egg
 Cinnamon and honey
-Butter and cinnamon sugar
 Sugar
 Powdered sugar
 Icing
 Glaze
 Peanuts
 Crushed nuts
-Chopped onion
-Fried onions
-Crispy shallots
+Fried onions|crispy shallots
 Capers and onion
 Lemon
 Dill cream cheese
-Garlic flakes
 Dried onion flakes
-Pretzel salt
+Bacon egg and cheese|bacon egg cheese|bacon egg n cheese|bacon egg and cheese bagel
+Ham egg and cheese|ham egg cheese|ham egg and cheese bagel
+Steak egg and cheese|steak egg cheese|steak egg and cheese bagel
+Turkey and cheese|turkey and cheese bagel
+Three cheese bagel|three cheese|3 cheese
+Four cheese bagel|four cheese|4 cheese
+Dutch apple bagel|dutch apple
+Spinach artichoke bagel|spinach artichoke
+Cookies and cream cream cheese|cookies and cream|oreo cream cheese
+Power bagel|power|power protein bagel
+Honey almond cream cheese|honey almond
+plain|water bagel|kettle boiled bagel
+bagel|bagel toast|bagel sandwich|bagel roll
+cream cheese|cream cheese bagel|cream cheese spread|whipped cream cheese|philadelphia cream cheese|plain cream cheese|cream chease|creme cheese
+lox|smoked salmon bagel|nova lox|locks|nova|salmon|smoked salmon and lox
+lox and bagel|salmon and cream cheese|smoked salmon and cream cheese|lox and cream cheese|cream cheese and smoked salmon
+whitefish salad|bagel with whitefish|whitefish bagel|whitefish spread|smoked whitefish
+montreal bagel|montreal style bagel|st viateur bagel|fairmount bagel|montreal|montreal style
+jerusalem bagel|jerusalem bagel bread
+everything|everything bagel sandwich
+everything bagel seasoning|bagel seasoning|seasoning
+avocado|avocado bagel
+turkey|turkey bagel
+tuna salad|tuna bagel|tuna fish
+strawberry cream cheese|cream cheese and strawberry|strawberries and cream cheese
+chive cream cheese|chives and cream cheese|cream cheese and chives|onion and chive cream cheese|chive and onion|onion and chive|chive and onion cream cheese|chives and onion cream cheese|chives and onion
+vegetable cream cheese|garden vegetable cream cheese|garden vegetable|garden veggie cream cheese|veggie spread
+garlic herb cream cheese|garlic and herb cream cheese|garlic cream cheese|herb cream cheese
+Jalapeno cream cheese|cream cheese and jalapeno|jalapeno cheddar cream cheese
+Smoked salmon cream cheese|lox cream cheese|lox spread|lox and capers cream cheese|smoked salmon spread
+cucumber cream cheese spread|cream cheese and cucumber
+Pepper jelly and cream cheese|pepper jelly cream cheese|cream cheese and pepper jelly
+cinnamon cream cheese|cream cheese and cinnamon sugar|cinnamon raisin cream cheese
+cream cheese and tomato bagel|cream cheese and tomato
+pumpkin cream cheese|pumpkin spice cream cheese
+bacon cream cheese|bacon scallion cream cheese
+Olive cream cheese|olive pimento cream cheese
+honey cream cheese|cream cheese and honey
+vegan cream cheese|tofu cream cheese|oat cream cheese|almond cream cheese|cashew cream cheese|tofutti
+strawberry jam|strawberry rhubarb jam|strawberry jelly|strawberry preserves
+raspberry jam|seedless raspberry jam|raspberry jelly
+grape jelly|welchs grape jelly
+Cherry jam|sour cherry jam
+Mixed fruit jam|summer fruit jam
+Chilli jam|jalapeno jelly|habanero jelly|tomato jam
+Apple jelly|apple jam
+jelly|sugar free jam|chia jam
+peanut butter|natural peanut butter|peter pan peanut butter|honey roasted peanut butter
+Peanut butter and chocolate|chocolate peanut butter|white chocolate peanut butter
+almond butter|almond butter and jam
+nutella|chocolate spread
+egg salad|egg mayo|egg mayonnaise
+Bacon and eggs|fried egg and bacon
+Ham and egg|egg and ham
+Egg and salmon|smoked salmon and egg
+Avocado and smoked salmon|avocado and salmon
+Avocado and bacon|bacon and avocado
+Avocado and chili|avocado and chilli flakes
+bacon|back bacon
+cinnamon sugar|butter and cinnamon sugar|cinnamon and sugar|cinnamon sugar bagel
+cinnamon raisin|cinnamon swirl bagel|raisin|raisins|raisin bagel|cinnamon raisen
+cranberry bagel|cranberry orange bagel|cranberry|cranberry orange|orange cranberry
+multigrain|seven grain bagel|ancient grain bagel|9 grain|nine grain|multigrain bagel|multi grain
+whole wheat|wheat bagel|wheat|whole grain|whole grain bagel
+sesame|black sesame bagel|sesame seed bagel|sesame seeds
+onion|chopped onion
+pizza sauce|marinara|pizza
+salt|flaky sea salt
+poppy seed|poppy|poppyseed|poppyseed bagel|poppy seeds
+pumpkin bagel|pumpkin|pumpkin spice|pumpkin spice bagel
+pumpernickel|pumpernickle|pumpernikel
+sausage egg and cheese bagel|sausage egg and cheese|sausage egg cheese
+ham and cheese bagel|ham and cheese
+honey walnut cream cheese|honey walnut|honey nut|honey nut cream cheese|honey walnut spread
+veggie bagel|veggie|veggies|vegetable|vegetables
+cheddar bagel|cheddar|cheddar cheese
+swiss cheese|swiss
+mayo|mayonnaise|mayonaise
+french toast bagel|french toast
+bananas|banana|bannana
+rainbow bagel|rainbow
+sourdough bagel|sourdough
+pretzel bagel|pretzel
+mini bagels|mini|mini bagel
+pickles|pickle|dill pickle|dill pickles
+sausage|sausage patty|breakfast sausage
+eggs|fried eggs on bagel
+egg bagel|egg bagels
+cheese|melted cheese|shredded cheese
+strawberries|strawberry
+garlic|garlic bagels
+
+[drop]
+jelly|jello
+strawberry cream cheese|strawberry dip
+turkish bagel
+cream cheese fruit dip
+bagel spread
+century egg
+egg curry
+avocado oil
+jam drizzle
+eggs in purgatory
+tea eggs
+salted egg
+pickled eggs
+coddled egg
+baked egg
+shirred eggs
+egg bhurji
+creamed eggs
+quail eggs
+duck egg
+eggs florentine
+eggs royale
+egg in a hole
+deviled eggs
+ramen eggs
+egg yolk
+powdered peanut butter
+rose petal jam
+rosehip jam
+rowan jelly
+medlar jelly
+hawthorn jelly
+elderflower jelly
+hibiscus jam
+violet jam
+sweet potato jam
+carrot jam
+sea buckthorn jam
+muscadine jelly
+prickly pear jelly
+cactus jelly
+sloe jelly
+whitecurrant jam
+tayberry jam
+saskatoon jam
+ume jam
+papaya jam
+passion fruit jam
+milk jam
+pandan jam
+kiwi jam
+banana jam
+greengage jam
+mulberry jam
+loganberry jam
+lavender jelly
+pear and ginger jam
+strawberry and vanilla jam
+raspberry and rose jam
+apricot and almond jam
+blackberry and apple jam
+plum and cinnamon jam
+cherry and almond jam
+peach melba jam
+fig and walnut jam
+blueberry lavender jam
+low sugar jam
+freezer jam
+mint jelly
+cress and egg mayo
+peanut butter and marmite
+peanut butter and pickles
+peanut butter and sriracha
+marmite and avocado
+vegemite and avocado
+tahini and jam
+avocado and pomegranate
+avocado and lime
+avocado hummus
+beetroot hummus
+sweet potato hummus
+edamame hummus
+black bean hummus
+halloumi and avocado
+turkish eggs
+avocado crema
+avocado salsa
+mushroom bacon
+coconut bacon
+smoked salmon dip
+egg and cress
+peanut butter banana and bacon
+nutella and marshmallow
+whole earth peanut butter
+cinnamon raisin peanut butter
+jam and cream
+cream and jam
+bagele
+asparagus and egg
+hartleys jam
+tiptree jam
+gooseberry jam
+elderberry jelly
+hummus and cucumber
+hummus and tomato
+hummus and roasted peppers
+avocado and hummus
+cottage cheese and avocado
+cottage cheese and jam
+ricotta and jam
+tuna and avocado
+chicken and avocado
+mango jam
+pumpkin jam
+water bagel
+bagel toast
+bagel sandwich
+bagel roll
+cream cheese bagel
+cream cheese spread
+whipped cream cheese
+smoked salmon bagel
+salmon and cream cheese
+cream cheese and smoked salmon
+bagel with whitefish
+montreal style bagel
+st viateur bagel
+fairmount bagel
+jerusalem bagel bread
+everything bagel sandwich
+bagel seasoning
+avocado bagel
+turkey bagel
+tuna bagel
+cream cheese and strawberry
+strawberries and cream cheese
+chives and cream cheese
+cream cheese and chives
+onion and chive cream cheese
+garden vegetable cream cheese
+garlic and herb cream cheese
+garlic cream cheese
+herb cream cheese
+cream cheese and jalapeno
+jalapeno cheddar cream cheese
+lox cream cheese
+lox spread
+lox and capers cream cheese
+cream cheese and cucumber
+pepper jelly cream cheese
+cream cheese and pepper jelly
+cream cheese and cinnamon sugar
+cinnamon raisin cream cheese
+cream cheese and tomato
+pumpkin spice cream cheese
+bacon scallion cream cheese
+olive pimento cream cheese
+cream cheese and honey
+tofu cream cheese
+oat cream cheese
+almond cream cheese
+cashew cream cheese
+strawberry rhubarb jam
+seedless raspberry jam
+raspberry jelly
+welchs grape jelly
+sour cherry jam
+summer fruit jam
+jalapeno jelly
+habanero jelly
+tomato jam
+apple jam
+sugar free jam
+chia jam
+natural peanut butter
+peter pan peanut butter
+honey roasted peanut butter
+chocolate peanut butter
+white chocolate peanut butter
+almond butter and jam
+egg mayo
+fried egg and bacon
+egg and ham
+smoked salmon and egg
+avocado and salmon
+bacon and avocado
+avocado and chilli flakes
+back bacon
+bagel thin

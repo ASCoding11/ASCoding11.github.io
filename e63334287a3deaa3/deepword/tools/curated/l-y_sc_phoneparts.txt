@@ -33,6 +33,57 @@ Wi-Fi symbol
 search bar
 back
 emoji keyboard
+TikTok
+--- 30
+Instagram
+YouTube
+Snapchat
+WhatsApp
+Facebook
+Twitter
+Netflix
+Spotify
+Roblox
+Google app
+Chrome
+Safari
+games
+photos
+calculator
+calendar
+contacts
+mail
+maps
+Google Maps
+music app
+weather app
+notes
+alarm
+date
+passcode
+fingerprint sensor
+screen protector
+front camera
+camera lens
+charging cable
+glass
+signal bars
+battery icon
+wallet
+phone app
+voicemail
+Bluetooth
+airplane mode
+app icon
+number pad
+SD card slot
+Internet
+FaceTime
+flash
+brightness slider
+volume slider
+Apple logo
+cracks
 
 [gem]
 gyroscope
@@ -48,7 +99,7 @@ antenna lines
 WhatsApp
 Facebook
 Messenger
-Twitter|x app
+Twitter|x app|x
 Threads
 Pinterest
 Reddit
@@ -63,7 +114,7 @@ DoorDash
 Google Maps
 Gmail
 Chrome|google chrome
-Google app
+Google app|google
 Zoom
 Microsoft Teams
 Slack
@@ -106,8 +157,8 @@ Podcasts app|podcasts
 Apple TV app
 Apple Music
 Books app|apple books
-News app
-Stocks app
+News app|news
+Stocks app|stocks
 Reminders
 Measure app
 Magnifier
@@ -213,7 +264,7 @@ Display connector
 Gorilla Glass
 Ceramic Shield
 Camera cover glass
-Speaker grille|speaker grill
+Speaker grille|speaker grill|speaker holes
 Microphone hole|mic hole
 Power button|side button|lock button|sleep wake button
 Bixby button
@@ -229,7 +280,7 @@ Scroll wheel
 Slide out keyboard
 Punch hole camera|hole punch
 Under display camera
-Pop up camera
+Pop up camera|pop up selfie
 Chin
 Waterproof seal|gasket
 Heat sink
@@ -252,7 +303,7 @@ Wireless charger|charging pad
 App drawer
 Navigation bar
 Back button
-Home indicator
+Home indicator|swipe up bar
 Recent apps button
 App switcher|multitasking
 Split screen
@@ -324,7 +375,7 @@ Pop up|alert
 Banner notification
 Unread count
 Share sheet|share button
-Three dots menu|three dots|menu button
+Three dots menu|three dots|menu button|menu
 Hamburger menu
 Close button|x button
 Search icon|magnifying glass icon
@@ -435,8 +486,35 @@ Lint in the port|pocket lint
 Battery swelling|swollen battery
 Charging light
 Rubber bumper|bumper case
-Pop up selfie
-Ear speaker grill
-Proximity
-Gyro
-Fingerprint scanner under screen|in display fingerprint
+Internet|browser
+Apple Pay|google pay
+Silent mode|silent|vibrate|vibrate mode
+Scratches|scratch
+proximity sensor|sensor|proximity
+gyroscope|gyro
+earpiece|ear speaker grill|ear speaker
+fingerprint sensor|fingerprint scanner under screen|under screen fingerprint scanner
+ringer switch|silent switch
+microphone|mic
+charging cable|charger|wire|charging wire|charging cord
+SIM tray|sim card tray|sim tray slot
+SD card slot|sd card|memory card
+case|phone case|cover|phone cover
+camera lens|lens
+flashlight|torch
+weather app|weather
+mail|email|emails|mail app
+photos|pictures|photo app
+music app|music
+lock screen|background|home screen picture
+passcode|password
+processor|cpu
+number pad|numbers
+Apple logo|logo|apple symbol
+brightness slider|brightness
+volume slider|volume
+USB-C port|usb port|usb
+
+[drop]
+silent switch
+swipe up bar

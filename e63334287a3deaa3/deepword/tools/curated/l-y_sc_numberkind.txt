@@ -35,6 +35,37 @@ Roman numeral
 lucky
 ordinal
 --- 30
+zero
+infinite
+round
+million
+billion
+trillion
+random
+pi
+thousands
+hundreds
+tens
+High number
+Low number
+first
+repeating decimal
+terminating decimal
+improper fraction
+multiple
+factor
+average
+dozen
+exponent
+unlucky
+favorite
+age
+Social Security number
+serial number
+Lottery number
+googol
+factorial
+scientific notation
 
 [gem]
 perfect
@@ -50,17 +81,17 @@ happy number
 Quaternion
 Octonion
 Sedenion
-Dual number
-Split-complex number|split complex number
-Hypercomplex number
+Dual number|dual
+Split-complex number|split complex number|split complex
+Hypercomplex number|hypercomplex
 Countable number
 Uncountable number
 Infinitesimal
 Algebraic integer
 Quadratic irrational
-Computable number
+Computable number|computable
 Definable number
-Normal number
+Normal number|normal
 Liouville number
 Period
 Gaussian rational
@@ -93,45 +124,45 @@ Mersenne number
 Multiply perfect number
 Superperfect number
 Semiperfect number|pseudoperfect number
-Weird number
-Practical number
-Untouchable number
-Sociable number
+Weird number|weird
+Practical number|practical
+Untouchable number|untouchable
+Sociable number|sociable
 Superabundant number
 Colossally abundant number
 Highly abundant number
 Sphenic number
-Squarefree number|square free number
-Powerful number
+Squarefree number|square free number|square free|squarefree
+Powerful number|powerful
 Perfect power
 Achilles number
-Smooth number
-Rough number
-Carmichael number
+Smooth number|smooth
+Rough number|rough
+Carmichael number|carmichael
 Pseudoprime
 Probable prime
 Ulam number
-Sad number|unhappy number
+Sad number|unhappy number|sad
 Self number
 Friedman number
-Vampire number
+Vampire number|vampire
 Keith number
 Lychrel number
-Polite number
-Evil number
-Odious number
+Polite number|polite
+Evil number|evil
+Odious number|odious
 Pernicious number
 Dudeney number
 Munchausen number
-Hamming number|regular number
+Hamming number|regular number|ugly|ugly number
 Perfect totient number
 Harmonic divisor number|ore number
-Taxicab number|hardy ramanujan number
-Star number
+Taxicab number|hardy ramanujan number|taxicab
+Star number|star
 Centered square number
 Centered triangular number
 Square triangular number
-Pronic number
+Pronic number|pronic
 Fourth power
 Octahedral number
 Dodecahedral number
@@ -188,11 +219,11 @@ Bacon number
 Dunbars number|dunbar's number
 Condition number
 Pseudorandom number
-Floating point number|float
+Floating point number|float|floating point
 Fixed point number
 Double precision|double
-Long integer
-Short integer
+Long integer|long
+Short integer|short
 BigInt|bignum
 Twos complement|two's complement
 NaN|not a number
@@ -224,7 +255,7 @@ Routing number
 Credit card number|card number
 CVV|security code
 Passport number
-Drivers license number|driver's license number
+Drivers license number|driver's license number|license number
 Student ID number|student number
 Employee number
 Order number
@@ -262,7 +293,7 @@ Verse number
 Track number
 Opus number|catalogue number
 Bib number|race number
-Lottery number
+Lottery number|winning number|winning
 Ticket number|raffle number
 Bingo number
 Locker number
@@ -292,15 +323,14 @@ Channel number
 Radio frequency
 Population
 Birth year
-Nominal number
+Nominal number|nominal
 Four digit number
 Five digit number
 Six figures|six figure
 Seven figures
-Approximate number|approximation
-Nonnegative number|non negative number
-Nonzero number|non zero
-Recurring decimal
+Approximate number|approximation|approximate
+Nonnegative number|non negative number|non negative|nonnegative
+Nonzero number|non zero|nonzero
 Non-terminating decimal|nonterminating decimal
 Surd
 Radical
@@ -357,7 +387,6 @@ Bajillion
 Umpteen
 Silver ratio
 Plastic number|plastic ratio
-Telephone number|involution number
 Magic square number|magic constant
 Square root of two|root two
 Tau
@@ -379,3 +408,55 @@ Even perfect number
 Odd perfect number
 Prime power
 Mixed decimal
+High number|high
+Low number|low
+Friendly number|friendly
+Angel number|angel
+Common factor|highest common factor|greatest common factor
+transcendental|transcendental number
+decimal|decimal number
+repeating decimal|recurring decimal|recurring
+phone number|telephone number
+natural|counting
+cube|cubic
+odd|uneven
+Arabic numeral|arabic
+hexadecimal|hex
+triangular|triangle
+palindrome|palindromic
+Armstrong number|armstrong|narcissistic
+Mersenne prime|mersenne
+base ten|base 10
+estimate|estimated|estimation
+ones|units|unit
+pentagonal number|pentagonal
+hexagonal number|hexagonal
+Heptagonal number|heptagonal
+Octagonal number|octagonal
+Hyperreal number|hyperreal
+Surreal number|surreal
+happy number|happy
+Catalan number|catalan
+Lucas number|lucas
+Kaprekar number|kaprekar
+Automorphic number|automorphic
+Harshad number|harshad
+Smith number|smith
+P-adic number|p adic
+Figurate number|figurate
+tetrahedral number|tetrahedral
+pyramidal number|pyramidal
+Oblong number|oblong
+Polygonal number|polygonal
+Highly composite number|highly composite
+Constructible number|constructible
+Transfinite number|transfinite
+Pandigital number|pandigital
+
+[drop]
+law of large numbers
+ordering numbers
+missing number
+nearest whole number
+transcendental number
+decimal number
