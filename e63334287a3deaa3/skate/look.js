@@ -102,7 +102,7 @@ const lit = CG.lit = function (m, o) {
       .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (o.normal || ''))
       .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + hex(o.emis || ''))
       .replace('#include <lights_fragment_begin>', 'vec3 ccWn = normalize(vWN) * (gl_FrontFacing ? 1.0 : -1.0); float ccSun = ccFar(vWP, ccWn);\n' + L)
-      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n ' + (o.ao || '') + '\n reflectedLight.indirectDiffuse *= ccAo; reflectedLight.indirectSpecular *= ccAo * mix(1.0, 0.35, uIn); reflectedLight.directDiffuse += diffuseColor.rgb * ccLamps(vWP, ccWn) * 0.3183;')
+      .replace('#include <aomap_fragment>', '#include <aomap_fragment>\n ' + (o.ao || '') + '\n { float ccK = mix(1.1, 40.0, max(metalnessFactor, 1.0 - smoothstep(0.12, 0.34, roughnessFactor))); reflectedLight.directSpecular /= 1.0 + reflectedLight.directSpecular / ccK; } reflectedLight.indirectDiffuse *= ccAo; reflectedLight.indirectSpecular *= ccAo * mix(1.0, 0.35, uIn); reflectedLight.directDiffuse += diffuseColor.rgb * ccLamps(vWP, ccWn) * 0.3183;')
       .replace('#include <opaque_fragment>', hex(o.light || '') + '\n outgoingLight = ccHaze(outgoingLight, vWP);\n #ifdef CC_LOW\n outgoingLight = ccFinish(outgoingLight);\n #endif\n #include <opaque_fragment>');
   };
   const key = 'cc' + (low ? 'L' : 'H') + (o.key || '') + (o.near ? 'n' : ''); m.customProgramCacheKey = () => key; return m;
