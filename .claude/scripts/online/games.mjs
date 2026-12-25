@@ -1,0 +1,40 @@
+// Every listed game with online rooms: where it is, how to join, and where its page keeps the other players.
+//   k room prefix · max people in a room · on 'relay' or 'fb' (Realtime Database) · hook the page's debug object
+//   who where the page keeps the others, when it isn't Net.others: gives [[uid, {n, ts}], ...]
+//   ids the join boxes, when they aren't name / room / joinRoom · pre something to press first
+// Wet Paint, Hunger Trials and WWII Frontline: Warzone are left out: other people test those. Quizstream, Trivium,
+// Boxed and Hype Cycle Exchange don't use rooms like these: see firestore.mjs and quizstream's own test.
+export const GAMES = {
+  'rumble-karts': { n: 'Rumble Karts', k: '', max: 12, on: 'relay', hook: '__rumble', ids: { name: 'inName', room: 'inRoom', join: 'bOnline' } },
+  'shell-crackers': { n: 'Shell Crackers', k: 'sc', max: 8, on: 'relay', hook: '__sc' },
+  slipstream: { n: 'Slipstream', k: 'ss', max: 22, on: 'relay', hook: '__ss' },
+  boostball: { n: 'Boostball', k: 'bb', max: 6, on: 'relay', hook: '__bb', who: `H.cars.filter(c => c.remote && !c.isBot).map(c => [c.id, { n: c.name }])` },
+  coil: { n: 'Slither Snake', k: 'cl', max: 10, on: 'relay', hook: '__coil', who: `[...H.Net.others].map(([u, o]) => [u, { ts: o.ts, n: ([...H.snakes.values()].find(s => s.owner === u && s.id === u) || {}).name || '' }])` },
+  'backrooms-1v1': { n: 'Backrooms 1v1–4v4', k: 'br', max: 8, on: 'relay', hook: '__br' },
+  chromaflage: { n: 'Chromaflage', k: 'cf', max: 8, on: 'relay', hook: '__cf' },
+  spire: { n: 'Spire', k: 'tw', max: 12, on: 'relay', hook: '__tw' },
+  'turbo-trail': { n: 'Turbo Trail', k: 'sr', max: 12, on: 'relay', hook: '__sr' },
+  escapade: { n: 'Escapade', k: 'er', max: 12, on: 'relay', hook: '__er' },
+  updraft: { n: 'Updraft', k: 'up', max: 12, on: 'relay', hook: '__up' },
+  'tumble-trials': { n: 'Tumble Trials', k: 'ko', max: 16, on: 'relay', hook: '__ko' },
+  'drop-zone': { n: 'Battle Royale', k: 'dz', max: 30, on: 'relay', hook: '__dz' },
+  blockstorm: { n: 'Blockstorm', k: 'bs', max: 12, on: 'relay', hook: '__bs' },
+  'sky-duel': { n: 'Sky Duel', k: 'vq', max: 8, on: 'relay', hook: '__skd' },
+  putterby: { n: 'Putt Putt', k: 'qg', max: 8, on: 'relay', hook: '__qg' },
+  'lunge-line': { n: 'Lokop', k: 'gd', max: 8, on: 'relay', hook: '__ll' },
+  lanternhold: { n: 'Tower Defense', k: 'lh', max: 4, on: 'relay', hook: '__lh', ids: { name: 'name', room: 'room', join: 'joinBtn' } },
+  bunkfall: { n: 'Bed Battles', k: 'bf', max: 8, on: 'relay', hook: '__bunk', ids: { name: 'iName', room: 'iRoom', join: 'bJoin' } },
+  'hush-pools': { n: 'Dark Splash', k: 'hp', max: 4, on: 'relay', hook: '__hp', who: `[...H.G.others]` },
+  rimshot: { n: 'Rimshot', k: 'rs', max: 2, on: 'relay', hook: '__rs' },
+  showdown: { n: 'Showdown', k: 'sd', max: 10, on: 'fb', hook: '__sd', query: '?test' },
+  'odd-one-out': { n: 'Props vs Hunters', k: 'ph', max: 16, on: 'fb', hook: '__ph' },
+  deepword: { n: 'Deepword', k: 'dw', max: 12, on: 'fb', hook: '__dw' },
+  'puffer-party': { n: 'Puffer Party', k: 'pf', max: 12, on: 'fb', hook: '__pf' },
+  sketchy: { n: 'Scribble Live', k: 'sk', max: 12, on: 'fb', hook: '__sk', who: `[...H.Net.nodes]` },
+  kerfuffle: { n: 'Smash Dudes', k: 'kf', max: 4, on: 'fb', hook: '__kf', patch: s => s.replace(/\}\)\(\);\s*<\/script>(?![\s\S]*\}\)\(\);)/, m => 'window.__kf={Net};' + m) },
+  glidepuck: { n: 'Glidepuck', k: 'gk', max: 2, on: 'fb', hook: '__gp' },
+  'tread-duel': { n: 'Tank Duel', k: 'td', max: 2, on: 'fb', hook: '__td' },
+  ringout: { n: 'Sumo Duel', k: 'rg', max: 2, on: 'fb', hook: '__ro', who: `H.NET.opp ? [[H.NET.opp.uid, H.NET.opp]] : []` },
+  sandspike: { n: 'Sandspike', k: 'vb', max: 2, on: 'fb', hook: '__ss' },
+  fairwild: { n: 'Golf Tour', k: 'gt', max: 8, on: 'fb', hook: '__fw', ids: { name: 'name', room: 'room', join: 'onGo' } },
+};
