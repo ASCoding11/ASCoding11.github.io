@@ -5,7 +5,7 @@
 (function () {
 'use strict';
 const T = window.THREE, MK = window.MK, CC = window.CC, PI = Math.PI, TAU = PI * 2, { clamp, lerp, smooth } = MK;
-const CG = window.CG, { INKS, U, ink, propMat, MATS, TINT, backdrop, skyDome } = CG, paint = CG.paintTex;
+const CG = window.CG, { INKS, propMat, TINT } = CG, paint = CG.paintTex;
 // ---------- props, built from modelkit shapes into one mesh ----------
 const P$ = (g, c, o) => MK.paint(g, c, o);
 const bx = (w, h, d, x, y, z, c, r) => P$(MK.at(MK.box(w, h, d, r == null ? 0.03 : r, 1), x, y, z), c);
@@ -34,30 +34,24 @@ CG.ringMat = null;
 // ---------- a level ----------
 CG.level = function (S, B) {
   if (S.world) { S.scene.remove(S.world); S.world.traverse((o) => { if (o.geometry && !o.geometry.keep) o.geometry.dispose(); }); }
-  const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.scene.add(G); S.dir.set(...K.dir).normalize(); S.scene.fog = new T.Fog(K.fog, K.near, K.far); S.scene.background = new T.Color(K.fog);
-  U.shade.value.set(K.shade).lerp(new T.Color('#ffffff'), 0.14); U.sun.value.set(K.sun).multiplyScalar(1.06); U.dots.value = B.indoor ? 0.15 : 1; // dots on every ramp side were too busy indoors
-  if (S.sky) S.scene.remove(S.sky); S.sky = null; if (K.disc) { S.sky = skyDome(K); S.scene.add(S.sky); } if (K.back) G.add(backdrop(K.back, K));
-  const edges = [];
+  const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.B = B; S.scene.add(G); S.light(B.id, B);
   for (const name in B.mesh) {
     const d = B.mesh[name], g = new T.BufferGeometry(), F = (a, k) => new T.BufferAttribute(new Float32Array(a), k); g.setAttribute('position', F(d.p, 3)); g.setAttribute('normal', F(d.n, 3)); g.setAttribute('uv', F(d.u, 2)); g.setAttribute('color', F(d.c, 3));
-    if (name === 'mesh') { const t = paint('mesh', 64, (q) => { q.strokeStyle = '#ffffff'; q.lineWidth = 5; q.beginPath(); q.moveTo(0, 0); q.lineTo(64, 64); q.moveTo(64, 0); q.lineTo(0, 64); q.stroke(); }, 0.34); const m = new T.Mesh(g, new T.MeshBasicMaterial({ map: t, color: K.line, transparent: true, opacity: 0.5, side: T.DoubleSide, depthWrite: false })); m.renderOrder = 2; G.add(m); continue; }
-    const M = MATS[name] || MATS.conc, tx = paint(name, !S.low && /^(glass2?|bricktower)$/.test(name) ? 1024 : 512, M[0], M[1]), m = ink(new T.MeshLambertMaterial({ map: tx, vertexColors: true, color: tint[name] || '#ffffff', side: name === 'edge' ? T.DoubleSide : T.FrontSide }), { calm: 1 }) /* flat ground prints solid, so ramps, rails and shadows stand out */; G.add(toMesh(g, m));
-    if (!['rail', 'edge', 'coping', 'metal'].includes(name)) edges.push(g);
+    if (name === 'mesh') { const t = paint('mesh', 128, (q) => { q.strokeStyle = '#ffffff'; q.lineWidth = 7; q.beginPath(); for (const k of [-128, 0, 128]) { q.moveTo(k, 0); q.lineTo(k + 128, 128); q.moveTo(k + 128, 0); q.lineTo(k, 128); } q.stroke(); }, 0.12); const m = new T.Mesh(g, CG.lit(new T.MeshStandardMaterial({ map: t, color: '#8d9294', roughness: 0.4, metalness: 0.7, transparent: true, side: T.DoubleSide, depthWrite: false }), { key: 'mesh' })); m.renderOrder = 7; G.add(m); continue; }
+    G.add(toMesh(g, CG.surf(name, { tint: tint[name], side: name === 'edge' ? T.DoubleSide : T.FrontSide })));
   }
-  // ink lines round every hard edge
-  if (!S.low) { const L = []; for (const g of edges) { const e = new T.EdgesGeometry(g, 32); L.push(...e.attributes.position.array); e.dispose(); } const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(L), 3)); G.add(new T.LineSegments(g, new T.LineBasicMaterial({ color: K.line, transparent: true, opacity: 0.55 }))); }
   const L = []; for (const p of B.props) { const f = PROPS[p.t]; if (!f) continue; const l = f(Object.assign({ K, low: S.low, s: 1 }, p)); if (!l.length) continue; const g = MK.join(l); MK.at(g, p.x, p.y, p.z, 0, p.t === 'tree' || p.t === 'palm' || p.t === 'bush' ? 0 : p.h); L.push(g); }
   if (L.length) G.add(toMesh(MK.join(L), propMat()));
   if (B.w.court) { // painted court lines
     const pts = (cx, cz) => { const o = [], arc = []; for (let i = 0; i <= 24; i++) { const a = PI + i / 24 * PI; arc.push([cx + Math.cos(a) * 5, cz + 4.6 + Math.sin(a) * 5]); } o.push(arc, [[cx - 1.8, cz + 5.6], [cx - 1.8, cz + 1], [cx + 1.8, cz + 1], [cx + 1.8, cz + 5.6]]); return o; }, V = [];
     for (const [x, z] of B.w.court) for (const l of pts(x, z)) for (let i = 0; i < l.length - 1; i++) { const [a, b] = [l[i], l[i + 1]], dx = b[0] - a[0], dz = b[1] - a[1], q = Math.hypot(dx, dz) || 1, nx = -dz / q * 0.06, nz = dx / q * 0.06, y = 0.012; V.push(a[0] + nx, y, a[1] + nz, b[0] + nx, y, b[1] + nz, b[0] - nx, y, b[1] - nz, a[0] + nx, y, a[1] + nz, b[0] - nx, y, b[1] - nz, a[0] - nx, y, a[1] - nz); }
-    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); g.computeVertexNormals(); const m = new T.Mesh(g, ink(new T.MeshLambertMaterial({ color: '#fff6e0', side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }))); m.receiveShadow = true; G.add(m);
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(V), 3)); g.computeVertexNormals(); const m = new T.Mesh(g, CG.lit(new T.MeshStandardMaterial({ color: '#c9c4b8', roughness: 0.8, side: T.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), {})); m.receiveShadow = true; G.add(m);
   }
   if (B.indoor) { const m = new T.Mesh(new T.PlaneGeometry(82, 54), new T.MeshBasicMaterial({ color: '#2a5558' })); m.rotation.x = PI / 2; m.position.y = 13; G.add(m); const v = document.createElement('canvas'); v.width = 64; v.height = 128; const g = v.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(255,241,194,.34)'); gr.addColorStop(1, 'rgba(255,241,194,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 128); const t = new T.CanvasTexture(v), bm = new T.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, side: T.DoubleSide, fog: false, blending: T.AdditiveBlending }); if (!S.low) for (const x of [-24, -8, 8, 24]) for (const z of [-12, 12]) { const c = new T.Mesh(new T.CylinderGeometry(0.6, 3, 8.6, 16, 1, true), bm); c.position.set(x, 4.9, z); c.renderOrder = 5; G.add(c); } }
   if (CG.dress) CG.dress(S, B, K, G); // art.js: painted ground, people, things in the air
   // things to pick up
   S.picks = {}; for (const q of B.w.pick) { const m = pickMesh(q); m.position.set(q.x, q.y, q.z); G.add(m); S.picks[q.id] = m; }
-  S.scene.traverse((o) => { if (o.isMesh && o.material && o.material.fog === undefined) o.material.fog = true; });
+  S.bake(G, B.w.lim);
   return G;
 };
 const pickCache = {};
