@@ -2662,11 +2662,11 @@ function hitsStatic(b,sh,pass){
   return false;
 }
 // Something low in a ramp's way that you can still walk up past: it stays under the slope, or you are already standing on it (a
-// roof that runs under the ramp's whole foot, as a hillside may)
+// roof that runs under the ramp's whole foot and 2 m or more in front of it, as a hillside may)
 function rampClears(r,q){
   const y=r.L*4,top=q.max[1];if(top>y+LOW)return false;
   const a=r.dir%2?2:0,c=2-a,a0=(a?r.z:r.x)*4,c0=(c?r.z:r.x)*4,in0=r.dir<2?q.min[a]-a0:a0+4-q.max[a];
-  return top<=y+Math.max(0,in0)+.35||(in0<=0&&q.min[c]<=c0+.5&&q.max[c]>=c0+3.5);
+  return top<=y+Math.max(0,in0)+.35||(in0<=-2&&q.min[c]<=c0+.5&&q.max[c]>=c0+3.5);
 }
 function specValid(s){
   if(!s||typeof s!=='object')return false;
