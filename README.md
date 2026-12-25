@@ -198,6 +198,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/flex.js` [notes](_docs/site/flex.md): the rank-up share card
 - `e63334287a3deaa3/netrelay.js` [notes](_docs/site/netrelay.md): the game relay for online games (with `colyseus.js` and `netrelay-config.js`)
 - `e63334287a3deaa3/netsmooth.js` [notes](_docs/site/netsmooth.md): smooth movement for other players in the online games
+- `e63334287a3deaa3/soundback.js` [notes](_docs/site/soundback.md): game sound that comes back after a player leaves the app and returns
 - `e63334287a3deaa3/autores.js` [notes](_docs/site/autores.md): automatic resolution for the 3D games, so they stay smooth on school laptops
 - `e63334287a3deaa3/loadscreen.js` [notes](_docs/site/loadscreen.md): the shared loading screen for the big games
 - `e63334287a3deaa3/lockerkit.js` [notes](_docs/site/lockerkit.md): the shared Locker for a game's looks
