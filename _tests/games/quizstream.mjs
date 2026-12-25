@@ -69,6 +69,33 @@ export default {
       const code = await t.text('#shareCode'); t.check(/^[A-Z2-9]{6}$/.test(code), 'the class code is “' + code + '”'); await t.press('#setBack'); await t.eval(() => localStorage.removeItem('quizstream:sets')); await t.load(true); await t.page.fill('#name', 'Kim'); await t.page.fill('#code', code.toLowerCase()); await t.press('#join'); await t.needs(() => !document.querySelector('#vSet').hidden, 15000, 'the code did not open the set');
       t.same([await t.text('#lobTitle'), await t.text('#lobSub')], ['Rivers', '2 questions · 20 seconds each'], 'the set the code opened'); await t.press('#setBack'); await t.page.fill('#code', 'abcdef'); await t.press('#join'); await t.needs(() => /^No class is using the code ABCDEF/.test(document.querySelector('#homeMsg').textContent), 15000, 'a code nobody has does not say so');
     },
+    'what you miss comes back soon, what you know does not, and nine right answers lead to the fastest car': async t => {
+      // from standing still at the same place on the straight: how fast after five seconds on the throttle
+      const fast = async () => { await t.eval(() => { const S = kid().__ss, c = S.race.me, a = S.posAt(60, 0); Object.assign(c, { x: a.x, z: a.z, h: a.h, idx: a.i, P: 60, s: 60, lat: 0, k: 0, v: 0, ex: null }); }); await t.key('ArrowUp', 5000); return t.eval(() => kid().__ss.race.me.v); }, seen = [];
+      await race(t); await asked(t); const missed = await see(t, '#qzQ'); await answer(t, false); t.same(await see(t, '#qzTag'), 'CAR 1950S', 'the car after a wrong answer in the oldest one'); await t.run(3200); const slow = await fast();
+      for (let i = 0; i < 9; i++) { await asked(t); seen.push(await see(t, '#qzQ')); await answer(t); await t.run(1300); }
+      const at = seen.indexOf(missed); t.check(at > 0 && at < 8, `the question you missed came back as number ${at + 1} of the next ${seen.length} (0: never)`); t.same(new Set(seen).size, 9, 'different questions among the nine you knew');
+      t.same(await see(t, '#qzTag'), 'CAR ROCKET', 'the car after nine right answers'); const v = await fast(); t.check(v > slow * 1.5, `after five seconds the first car does ${slow.toFixed(0)} m/s and the last one ${v.toFixed(0)}`);
+      await answer(t); t.same(await see(t, '#qzTag'), 'CAR ROCKET', 'the car after one more right answer');
+    },
+    'the numbers of every race and visit add up, and the best car and finish stay': { spec: { flags: { 'quizstream:me:lens12': '{"ok":5,"no":3,"rc":2,"lv":4,"bp":2}' } }, test: async t => {
+      await race(t); await answer(t); await t.run(1300); await answer(t, false); await t.run(3200); await leave(t); await t.run(2500); t.same(await board(t), [['Kim 01 (you)', '6', '4', '60%', '1990s', '2', 'P2']], 'the class board after one right and one wrong answer more');
+      await room(t); await t.until(racing, 100); await tap(t, '#ready').catch(() => {}); await t.needs(racing, 15000, 'the second race never started'); t.same(await see(t, '#qzTag'), 'CAR 1950S', 'the car at the start of the second race'); await answer(t); await t.run(1300); await leave(t); await t.run(2500);
+      const row = ['Kim 01 (you)', '7', '4', '64%', '1990s', '2', 'P2']; t.same(await board(t), [row], 'the class board after the second race'); await t.load(true); await set(t); await t.needs(() => document.querySelectorAll('#boardRows tr').length, 5000, 'the class board is empty after opening the page again'); t.same(await board(t), [row], 'the class board after opening the page again');
+    } },
+    'the class board puts the most right answers first, for today or for everyone': async t => {
+      const now = await t.eval(() => Date.now()), put = (n, ok, no, more) => t.db.write([['rooms/qz-lens12/players/' + n, { n, c: '#ff2a36', x: 0, z: 0, h: 0, ts: now, ok, no, rc: 1, bp: 3, lv: 2, ...more }]], null), who = async () => (await board(t)).map(r => r[0]);
+      await set(t); await t.run(500); t.check(await t.seen('#boardEmpty'), 'an empty class board does not say so'); await put('Ana', 9, 3); await put('Ben', 9, 1); await put('Cal', 30, 0, { ts: now - 20 * 3600e3, lv: 9, bp: 1, rc: 6 }); await put('Dee', 12, 12); await put('Eli', 0, 0); await put('Fay', 0, 2, { bp: 0, rc: 0, lv: 0 }); await t.run(300);
+      t.same(await who(), ['Dee', 'Ben', 'Ana', 'Fay'], 'today, from the top'); t.same((await board(t))[3], ['Fay', '0', '2', '0%', '1950s', '0', '–'], 'who has nothing right and never finished'); await t.page.selectOption('#boardWhen', 'all'); await t.run(100); t.same(await who(), ['Cal', 'Dee', 'Ben', 'Ana', 'Fay'], 'everyone, from the top'); t.same((await board(t))[0], ['Cal', '30', '0', '100%', 'Rocket', '6', 'P1'], 'the line of the best');
+      await put('Ana', 40, 3); await t.run(300); t.same((await who())[0], 'Ana', 'the top after Ana answered more, with the page still open');
+    },
+    'a half-written set is still there, and a set you change keeps its code': async t => {
+      const list = () => t.eval(() => [...document.querySelectorAll('#sets li span')].map(e => e.textContent)), row = i => t.eval(i => [...document.querySelectorAll('#qs .q')[i].querySelectorAll('textarea,input')].map(e => e.value), i), shared = () => t.needs(() => !document.querySelector('#vSet').hidden, 15000, 'saving the set never ended');
+      await t.press('#newSet'); await t.page.fill('#setTitle', 'Planets'); await t.page.selectOption('#setSecs', '30'); await t.page.fill('#qs .q:nth-child(1) textarea', 'Which is the biggest?'); await t.page.fill('#qs .q:nth-child(1) input.right', 'Saturn'); await t.load(true);
+      t.check((await list()).length === 1 && (await list())[0].startsWith('Planets'), 'your sets after closing the page halfway: ' + JSON.stringify(await list())); await t.press('#sets [data-edit]'); t.same([await t.page.inputValue('#setTitle'), await t.page.inputValue('#setSecs'), await row(0)], ['Planets', '30', ['Which is the biggest?', 'Saturn', '', '', '']], 'what you had typed');
+      await t.page.fill('#qs .q:nth-child(1) input:nth-child(2)', 'Mars'); await t.press('#share'); await shared(); const code = await t.text('#shareCode'), sent = () => JSON.parse(t.db.at(`rooms/qz-${code.toLowerCase()}/players/${t.uid}/q`)); t.same(sent().q, [['Which is the biggest?', 'Saturn', 'Mars']], 'the questions the class gets');
+      await t.load(true); await t.press('#sets [data-edit]'); await t.page.fill('#qs .q:nth-child(1) input.right', 'Jupiter'); await t.press('#share'); await shared(); t.same(await t.text('#shareCode'), code, 'the class code after changing the set'); t.same([sent().s, sent().q], [30, [['Which is the biggest?', 'Jupiter', 'Mars']]], 'the time and questions the class gets after the change'); await t.press('#setBack'); t.same((await list()).length, 1, 'sets in your list');
+    },
   },
   online: {
     join: async (t, name, seat, both) => { await set(t); await room(t, seat ? both : null); },
@@ -86,6 +113,14 @@ export default {
     { name: 'races are not counted', file: 'quiz.js', find: 'cur.counted = true; tot.rc++;', put: 'cur.counted = true;', test: 'answers, cars and finishes go on the class board and stay' },
     { name: 'the last answer never reaches the class board', find: 'if(waitMs<=0)go();else pushT=setTimeout(go,waitMs);', put: '', test: 'answers, cars and finishes go on the class board and stay' },
     { name: 'a set is saved without its last question', find: 'const body=pack(set),parts=[];', put: 'const body=pack({title:set.title,secs:set.secs,q:set.q.slice(0,-1)}),parts=[];', test: 'a set you write gets a code that opens it' },
+    { name: 'a missed question never comes back', file: 'quiz.js', find: 'queue.splice(Math.min(4, queue.length), 0, asking.qi);', put: '', test: 'what you miss comes back soon, what you know does not, and nine right answers lead to the fastest car' },
+    { name: 'newer cars are no faster', file: 'quiz.js', find: 'me.qv = ERAS[lvl].v; me.qa = ERAS[lvl].a;', put: '', test: 'what you miss comes back soon, what you know does not, and nine right answers lead to the fastest car' },
+    { name: 'every race starts the numbers again', find: 'base={ok:b.ok|0,no:b.no|0,rc:b.rc|0,lv:b.lv|0,bp:b.bp|0};', put: 'base={ok:0,no:0,rc:0,lv:0,bp:0};', test: 'the numbers of every race and visit add up, and the best car and finish stay' },
+    { name: 'the last car replaces the best one', find: 'lv:Math.max(base.lv,o.lv|0)', put: 'lv:o.lv|0', test: 'the numbers of every race and visit add up, and the best car and finish stay' },
+    { name: 'the class board is in no order', find: 'rows.sort((a,b)=>(b.ok|0)-(a.ok|0)||(a.no|0)-(b.no|0)||', put: 'rows.sort((a,b)=>', test: 'the class board puts the most right answers first, for today or for everyone' },
+    { name: 'Today shows everyone', find: '(!day||t-(+r.ts||0)<16*3600e3)', put: 'true', test: 'the class board puts the most right answers first, for today or for everyone' },
+    { name: 'what was half written is lost', find: "ls.set('drafts',[{id:editing.id,title,secs,rows,paste}].concat(", put: "void([{id:editing.id,title,secs,rows,paste}].concat(", test: 'a half-written set is still there, and a set you change keeps its code' },
+    { name: 'a changed set gets another code', find: "let code=it.code&&it.uid===uid?it.code:'';", put: "let code='';", test: 'a half-written set is still there, and a set you change keeps its code' },
     { name: 'the class board never hears from the others', find: 'boardVal=s.val()||{};drawBoard()', put: 'boardVal={};drawBoard()', test: 'online' },
     { name: 'the score is not kept', find: 'ls.set(scoreKey(),m);', put: '' },
     { name: 'answers fall off the screen', file: 'quiz.js', find: "'#qzA{display:grid;", put: "'#qzA{margin-top:900px;display:grid;", size: 'phone' },

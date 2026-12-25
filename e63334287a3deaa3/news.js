@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.231', title: 'New tool: type in your own handwriting', kind: 'feature',
+     tags: ['Handwriting Typewriter'], link: {text: 'Open Handwriting Typewriter', href: '/handwriting/'}, items: [
+      'Photograph your handwriting once, then everything you type comes out in it.',
+      'Save a page as a PDF or picture, or turn your letters into a font.']},
     {date: '2026-12-25', version: '2.230.56', title: 'Game links show the game', kind: 'fix',
      items: [
       'Copy a game\'s address into a chat and it now shows the game\'s name and picture.']},

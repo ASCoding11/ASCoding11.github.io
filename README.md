@@ -235,6 +235,7 @@ What each part of the site is, in the order it was written.
 - `docket/` [notes](_docs/site/docket.md): Docket, a study planner for Canvas students
 - `prompted/` [notes](_docs/site/prompted.md): Prompted, a supplemental essay tracker for college applicants
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
+- `handwriting/` [notes](_docs/site/handwriting.md): Handwriting Typewriter, photograph your handwriting and type in it
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
 - `e63334287a3deaa3/m/` [notes](_docs/site/phone-page.md): the phone version of the Back Room
 - `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one, and a game says so when it can't save

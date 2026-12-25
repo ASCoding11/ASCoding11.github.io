@@ -1,6 +1,6 @@
 // Scribble Live: one player draws a word, the others guess it in the chat. Friends are written into the test's own database
 const R = 'rooms/sk-testroom/players/';
-const friend = async (t, n, j = 9e13) => { await t.db.write([[R + n, { n, c: '#2b3bdc', x: 0, z: 0, h: 0, ts: 9e13, av: 321, j }]], null); await t.run(300); };
+const friend = async (t, n, j = 9e13, r = R) => { await t.db.write([[r + n, { n, c: '#2b3bdc', x: 0, z: 0, h: 0, ts: 9e13, av: 321, j }]], null); await t.run(300); };
 const room = async t => { await t.page.fill('#name', 'Tester'); await t.page.fill('#room', 'testroom'); await t.press('#joinRoom'); await t.needs(() => __sk.G.host && __sk.G.rs.ph === 'lobby', 9000, 'could not open a room'); };
 const go = async t => { await t.press('#startBtn'); await t.needs(() => __sk.G.rs.ph === 'choose', 3000, 'the game did not start'); };
 const pick = async t => { await t.press('#ov .choices button'); await t.needs(() => __sk.G.rs.ph === 'draw' && !document.querySelector('#tools').hidden, 3000, 'it was never time to draw'); };
@@ -46,6 +46,30 @@ export default {
       await line(t, 200, 300, 600, 300); t.same(await see(), [black, white], 'after a line across the middle'); await t.press('#tFill'); await t.press('#pal button:nth-child(3)'); await t.tapAt(...await spot(t, 100, 500)); t.same(await see(), [black, red], 'after filling the rest with red');
       await t.press('#tUndo'); t.same(await see(), [black, white], 'after Undo'); await t.press('#tClear'); t.same(await see(), [white, white], 'after Clear');
     } },
+    'the host picks the words, how many to choose from, the time and the hints': async t => {
+      const mine = ['tree frog', 'doodlebug', 'windmill', 'moon base', 'paperclip'], put = (id, v) => t.page.selectOption(id, String(v)), shown = () => t.eval(() => [...document.querySelectorAll('#word .bl')].map(e => e.textContent.trim()));
+      await room(t); await friend(t, 'Bo'); await put('#sWc', 2); await put('#sTime', 30); await put('#sHn', 5); await t.page.fill('#sCw', mine.join(', ')); await t.press('#sCo'); await go(t); await t.press('#ov .choices button');
+      const two = await t.eval(() => { const s = __sk.G.rs; return __sk.choicesFor(s); }); t.check(two.length === 2 && two[0] !== two[1] && two.every(w => mine.includes(w)), 'the words to choose from: ' + two); await t.needs(() => __sk.G.rs.ph === 'draw', 3000, 'it was never time to draw'); t.check(+(await t.text('#clock')) <= 30, 'the clock starts at ' + await t.text('#clock')); await t.db.write([[R + 'Bo/gk', '1.9000']], null);
+      // Bo draws and you guess: letters come one by one, in their places, never more than half of them
+      await theirs(t); const w = [...(await word(t)).replace(/ /g, '')]; t.check(mine.includes(await word(t)), 'the word that was picked for Bo: ' + await word(t)); t.same(await shown(), w.map(() => ''), 'the letters at the start'); await t.run(8000); const some = (await shown()).filter(Boolean).length; await t.run(20000); const l = await shown(), n = l.filter(Boolean).length;
+      t.check(some > 0 && n > some && n <= w.length / 2, `letters of “${w.join('')}” after 8 seconds: ${some}, after 28: ${n}`); t.check(l.every((c, i) => !c || c === w[i]), `the letters ${JSON.stringify(l)} are not those of “${w.join('')}”`); t.same(await t.eval(() => __sk.G.rs.ph), 'draw', 'after 28 of the 30 seconds'); await t.needs(() => __sk.G.rs.ph === 'reveal', 3000, 'the time was not up after 30 seconds');
+    },
+    'two votes put a player out of the room, and out they stay': async t => {
+      const here = () => t.eval(() => [...document.querySelectorAll('#players .pl-row .nm')].map(e => e.textContent.split(' ')[0]).sort()), out = () => t.eval(() => __sk.G.screen === 'menu'), vote = async n => { await t.db.write([[R + n + '/vk', t.uid]], null); await t.run(700); };
+      await room(t); for (const n of ['Bo', 'Cy', 'Di']) await friend(t, n); t.same(await here(), ['Bo', 'Cy', 'Di', 'Tester'], 'who is in the room'); await t.press('#players .pl-row[data-uid=Bo]'); await t.press('#pmenu .bad'); await t.run(500); t.same(await here(), ['Cy', 'Di', 'Tester'], 'who is in the room after the host put Bo out'); await go(t); t.check(!await t.eval(() => __sk.G.rs.ord.includes('Bo')), 'Bo, who was put out, still gets a turn');
+      await vote('Cy'); t.same(await out(), false, 'out of the room after one vote'); await vote('Di'); t.same(await out(), true, 'out of the room after two votes'); t.check(!t.db.at(R + t.uid), 'you are still in the room for the others'); await t.db.write([[R + 'Cy/vk', null], [R + 'Di/vk', null]], null); await t.press('#joinRoom'); await t.run(3000); t.same(await out(), true, 'out of the room after trying to come back'); t.check(await t.text('#netMsg'), 'it does not say why you can’t come back');
+      await t.page.fill('#room', 'another'); await t.press('#joinRoom'); await t.needs(() => __sk.G.screen === 'game', 9000, 'you can’t get into any other room either');
+    },
+    'when the artist leaves the turn ends and the game goes on, until you are alone': async t => {
+      await room(t); await friend(t, 'Bo', 1); await friend(t, 'Cy'); await go(t); await theirs(t); t.same(await t.eval(() => __sk.G.rs.dr), 'Bo', 'who draws first'); const w = await word(t); await t.run(3000); await t.db.write([[R + 'Bo', null]], null); await t.run(600);
+      t.same(await t.eval(() => [__sk.G.rs.ph, document.querySelector('#ov .w') && document.querySelector('#ov .w').textContent]), ['reveal', w], 'after the artist left: the turn, and the word it was'); await t.needs(() => __sk.G.rs.ph === 'choose', 8000, 'nobody else got a turn'); t.check(await t.eval(() => __sk.G.rs.dr === __sk.Net.uid), 'it is not your turn'); await pick(t);
+      await t.db.write([[R + 'Cy', null]], null); await t.needs(() => __sk.G.rs.ph === 'lobby', 9000, 'everybody left and the game goes on without them'); await t.press('#startBtn'); await t.run(500); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'Start with nobody else there'); await friend(t, 'Di'); await go(t); t.same(await t.eval(() => [__sk.G.rs.rn, __sk.G.rs.ord.length]), [1, 2], 'the round and the players of the next game');
+    },
+    'Play joins the fullest public room that has a place, and it starts by itself': async t => {
+      const pub = n => `rooms/sk-pub-${n}/players/`; await friend(t, 'Al', 9e13, pub(1)); for (const n of ['Bo', 'Cy']) await friend(t, n, 9e13, pub(3)); for (let i = 0; i < 12; i++) await friend(t, 'Full' + i, 9e13, pub(4));
+      await t.page.fill('#name', 'Tester'); await t.press('#quick'); await t.needs(() => __sk.G.screen === 'game' && __sk.G.host && __sk.G.rs.as, 9000, 'Play leads to no room'); t.same(await t.eval(() => __sk.G.room), 'sk-pub-3', 'the room'); t.check(!await t.seen('#startBtn'), 'a public room has a Start button');
+      const at = await t.eval(() => Math.round((__sk.G.rs.as - __sk.Net.now()) / 1000)); t.check(at > 3 && at < 30, `it starts in ${at} seconds`); await t.run((at - 2) * 1000); t.same(await t.eval(() => __sk.G.rs.ph), 'lobby', 'two seconds before that'); await t.needs(() => __sk.G.rs.ph === 'choose', 4000, 'the game never starts by itself'); t.same(await t.eval(() => __sk.G.rs.ord.length), 3, 'players in the game');
+    },
   },
   online: {
     join: async (t, r) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', r); await t.press('#joinRoom'); await t.needs(() => __sk.G.screen === 'game', 9000, 'could not get into the room: ' + await t.text('#netMsg')); }, players: () => __sk.liveIds().length,
@@ -64,6 +88,15 @@ export default {
     { name: 'the word can be sent to everyone', find: "if(containsWord(raw,word)){chatLine(Net.uid,text,false,'(only you can see this)');return}", put: '', test: 'a near miss is called close, and nobody can give the word away' },
     { name: 'a tie has one winner', find: 'const tie=ranked.length>1&&rk[1]===1;', put: 'const tie=false;', test: 'the most points win, and the same points share the place' },
     { name: 'Undo does nothing', find: 'undo(){', put: 'undo(){return;', test: 'brush, fill, undo and clear do what they say', size: 'phone' },
+    { name: 'the room’s own words are mixed with all the others', find: 'if(set.co&&custom.length>=3)return custom;', put: '', test: 'the host picks the words, how many to choose from, the time and the hints' },
+    { name: 'every turn lasts as long', find: 'rs.ends=now+rs.set.t*1000;', put: 'rs.ends=now+80000;', test: 'the host picks the words, how many to choose from, the time and the hints' },
+    { name: 'no hints', find: 'const cap=Math.max(0,Math.min(rs.set.hn,', put: 'const cap=Math.max(0,Math.min(0,', test: 'the host picks the words, how many to choose from, the time and the hints' },
+    { name: 'one vote is enough', find: 'function kickNeed(n){return Math.max(2,Math.ceil((n-1)/2))}', put: 'function kickNeed(n){return 1}', test: 'two votes put a player out of the room, and out they stay' },
+    { name: 'whoever was put out comes straight back', find: "try{sessionStorage.setItem('sketchy:kicked:'+G.room,String(Date.now()))}catch(e){}", put: '', test: 'two votes put a player out of the room, and out they stay' },
+    { name: 'the turn goes on without its artist', find: 'if(!liveSet.has(rs.dr)||allIn||', put: 'if(allIn||', test: 'when the artist leaves the turn ends and the game goes on, until you are alone' },
+    { name: 'a turn goes on for nobody', find: '||live.length<2){endTurn(', put: '){endTurn(', test: 'when the artist leaves the turn ends and the game goes on, until you are alone' },
+    { name: 'Play takes the first room', find: 'if(n<MAX_ROOM&&n>bn){bn=n;best=i}', put: '', test: 'Play joins the fullest public room that has a place, and it starts by itself' },
+    { name: 'a public room never starts', find: 'else if(now>=rs.as){startGame(rs,live,now);ch=true}', put: '', test: 'Play joins the fullest public room that has a place, and it starts by itself' },
     { name: 'the drawing is never sent', find: "o['g'+i]=part||null;", put: '', test: 'online' },
     { name: 'the room is not remembered', find: "store.set('room',code);", put: '' },
     { name: 'points carry over to the next game', find: 'rs.sc={};for(const p of live)rs.sc[p.uid]=0;', put: '' },
