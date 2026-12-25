@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.10', title: 'Battle Royale: weapon names fit in small windows too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Crowbar and Shotgun now show in full in the hotbar, even when the game\'s window is small on a computer.']},
     {date: '2026-12-24', version: '2.230.9', title: 'Deepword: 5,000 more right answers', kind: 'fix',
      tags: ['Deepword'], items: [
       '193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.',

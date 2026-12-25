@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: weapon names fit in small windows too": "Battle Royale: los nombres de las armas caben también en ventanas pequeñas",
+    "Battle Royale": "Battle Royale",
+    "Crowbar and Shotgun now show in full in the hotbar, even when the game's window is small on a computer.": "Los nombres de la palanca, la escopeta y la chatarra ya se ven completos en la barra, aunque la ventana del juego sea pequeña en la computadora.",
     "Deepword: 5,000 more right answers": "Deepword: 5000 respuestas correctas más",
     "Deepword": "Deepword",
     "193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.": "Otras 193 preguntas aceptan unas 5000 respuestas nuevas y 30 000 formas más de escribirlas: ciudades del mundo, clubes de fútbol, canciones, películas, dulces, animales y más.",
