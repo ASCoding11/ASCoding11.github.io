@@ -83,12 +83,12 @@ Nothing is for sale.
   `PH.reach` and the drawing follows. Always the back foot; crew with `goofy` (Dex) stand and push the other way round, and so does
   anyone riding switch. Online, the last number of the pose says who is pushing and each browser runs the same cycle
   to draw them.
-- **Bodies** (December 2026, an owner's call: plain white for now). `body.js` sculpts every skater as one smooth
-  surface (a distance field, meshed once for each build and kept), so no limb jumps in thickness where parts meet;
-  sizes are the `lathe` tables in `sculpt`. `CC_BODY.dress` puts it on the `MK.human` rig, whose bones and poses are
-  unchanged. `CG.PLAIN` in `gfx.js` turns it on and hides clothes, hats and the Outfit row; set it to `false` for
-  the old look. Earned and chosen outfits (`fit`) stay saved and are still sent online. `surf.z` is a slight glow so
-  white stays white in shade.
+- **Bodies** (December 2026: realistic; the plain white figures of before are gone, and the Outfit row is back). `body.js`
+  sculpts each person and their clothes as smooth surfaces (distance fields, meshed once per look and kept):
+  `CC_BODY.sculpt`, put on the `MK.human` bones by `rig`; `freeze` makes a still one. Trousers, tops, hems and shoes are
+  their own volumes, so nothing shows through when a back bends. `crew.js` has everyone's looks (`CREW`, height, build, hair, clothes),
+  outfits, the cloth, skin and hair shader, the board, and people to stand around: `CG.bystander(seed, pose, low)`
+  with `CG.personMat(low)`. Ids, order and stats of crew, decks and outfits are saved and sent online: never change them.
 - **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
   skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
   `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is
