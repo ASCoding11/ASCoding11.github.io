@@ -54,4 +54,14 @@ others):
 - Games are never deleted. The tests are in
   `.claude/scripts/online/tests/other.mjs`, with a made-up rounds file.
 
+**When the server can't be reached:** only the class games (Join and Host) need Firebase. The Daily Challenge is played
+and saved in the browser, so the start screen with its card opens anyway: at once when Firebase's files didn't load
+(some school networks block them), as soon as the first sign-in fails, or after 3 seconds when nothing answers. The
+notice above it says the class games are out and the Daily still works (`cantReach` in `index.html`, the reason is kept
+in `apart`), it stays off the screen while the Daily is open, and Join and Host say they aren't connected yet. The page
+keeps trying, and a player who was in a class game goes back into it by themselves once it answers (`resume`), or when
+they close the Daily if they were playing that, but not once they have started typing in Join or Host. Their saved game
+code (`hce.code`) is dropped only when the server says the game is gone; when the lookup fails it is tried again.
+`_tests/games/hype-cycle-exchange.mjs` checks this.
+
 **The notch:** the page's side padding is at least the phone's own side margins (`safe-area-inset-left/right`).

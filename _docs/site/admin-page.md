@@ -178,7 +178,10 @@ small updates a second, paused while the tab is hidden, and still with reduced m
   signed is ignored. The newest copy of each part wins, so they can fill in their own parts at the same time; if
   both changed the same part, the tab asks which to keep. Requests are the `feedback` notes with `game: 'college'`;
   they show here, soonest deadline first, and not on the Feedback tab. "Download content.js" makes the file that
-  replaces `firsthand/content.js`; nothing on the tab publishes by itself. In tests,
+  replaces `firsthand/content.js`; nothing on the tab publishes by itself. "Load a backup" takes a file in the
+  draft's shape that may hold only some of it (one person, or just the questions): it replaces the parts the file
+  holds, says which before it does, and marks only those as changed. The other parts, and any field or answer the
+  file leaves out, stay as they are. In tests,
   `__admin.stub({college: {uid: node}})` seeds the saved nodes and `__admin.college` reads them.
 
 Everything is shown as plain text (never parsed as HTML). A test hook (`window.__admin`, which swaps Firestore for

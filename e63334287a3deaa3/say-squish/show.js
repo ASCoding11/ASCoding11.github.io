@@ -3,7 +3,7 @@
  * No page and no clock in here, so the tests play whole shows in node. Online, one phone runs the show and the others get it as text (packShow,
  * SQ.pack for the round itself, packPic for each photo).
  *
- *   make(o)      o: { id, seed, seats: [{ uid, name, look, bot }], rounds, skill, plan }
+ *   make(o)      o: { id, seed, seats: [{ uid, name, look, bot }], rounds, skill, plan, had }
  *   step(M, inputs, go)   one 60th of a second. inputs: by seat. go: true when everybody has read the card (or tapped Ready).
  *                What happened is in M.ev (cards) and M.S.ev (the round).
  * M.ph: intro (the card that says what's next) > play > marks (the scores so far) > intro > ... > end (the album).
@@ -22,16 +22,22 @@
   var TW = { ice: { n: 'on Ice', tip: 'The floor is very, very slippery.' }, moon: { n: 'on the Moon', tip: 'Hops go on for ages up here.' } };
   function title(p) { return ABOUT[p.kind].n + (p.tw ? ' ' + TW[p.tw].n : ''); }
 
-  // What a show is made of: a class photo first, because it teaches the thumb, the button and the smile. Then the others, shuffled. The last one counts double.
-  function plan(seed, rounds) {
-    var rand = SQ.rng((seed >>> 0) + 11), l = ['hide', 'orders', 'selfie'], i, k, a, out = []; for (i = 2; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; }
-    if (rounds <= 1) return [{ kind: ['class', 'hide', 'orders', 'selfie'][Math.floor(rand() * 4)], tw: '', dbl: false }];
-    out.push({ kind: 'class', tw: '', dbl: false }); for (i = 0; i < Math.min(3, rounds - 1); i++) out.push({ kind: l[i], tw: '', dbl: false });
-    while (out.length < rounds) out.push({ kind: 'class', tw: rand() < 0.5 ? 'ice' : 'moon', dbl: false }); out[out.length - 1].dbl = true; return out;
+  // What a show is made of. Every round is another kind until all of them have been on; the kinds you haven't played for longest come first (had: what this phone
+  // played, the latest last). Nobody's first show starts with anything but a short class photo, because that teaches the thumb, the button and the smile.
+  // The last round counts double, and half the time it is on ice or on the moon. LONG: how many photos a round takes in a show, so none lasts much over 40 seconds.
+  var LONG = { class: 4, hide: 4, orders: 5, selfie: 5 }, SLIDE = ['class', 'hide', 'selfie'];
+  function shuffle(l, rand) { for (var i = l.length - 1, k, a; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = l[i]; l[i] = l[k]; l[k] = a; } return l; }
+  function plan(seed, rounds, had) {
+    var rand = SQ.rng((seed >>> 0) + 11), l = shuffle(SQ.NAMES.slice(), rand), out, last; had = had || [];
+    l = l.map(function (k, i) { return [had.lastIndexOf(k), i, k]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (q) { return q[2]; });
+    if (!had.length && rounds > 1) l = ['class'].concat(l.filter(function (k) { return k !== 'class'; }));
+    out = l.slice(0, rounds).map(function (k, i) { return { kind: k, tw: '', dbl: false, shots: !had.length && !i && rounds > 1 ? 3 : LONG[k] }; }); if (rounds <= 1) return out;
+    while (out.length < rounds) out.push({ kind: SLIDE[Math.floor(rand() * 3)], tw: rand() < 0.5 ? 'ice' : 'moon', dbl: false, shots: 4 });
+    last = out[out.length - 1]; last.dbl = true; if (!last.tw && SLIDE.indexOf(last.kind) >= 0 && rand() < 0.5) last.tw = rand() < 0.5 ? 'ice' : 'moon'; return out;
   }
   function tally() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
   function make(o) {
-    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
+    var M = { id: o.id || (o.seed >>> 0), seed: o.seed >>> 0, plan: o.plan || plan(o.seed, o.rounds || 3, o.had), at: 0, ph: 'intro', t: INTRO, seats: o.seats.map(function (q) { return { uid: q.uid || '', name: q.name, look: q.look, bot: !!q.bot }; }), skill: o.skill == null ? 0.5 : o.skill, S: null, pics: [], aw: null, ev: [] };
     M.sums = M.seats.map(function () { return 0; }); M.st = M.seats.map(tally); return M;
   }
   function skills(M) { return M.seats.map(function (q, i) { return q.bot ? Math.max(0, Math.min(1, M.skill + (i % 3 - 1) * 0.12)) : null; }); }

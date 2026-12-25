@@ -13,7 +13,7 @@
   // ------------------------------------------------------------------ tuning: every number that decides how it feels
   TW.TUNING = {
     gravity: 20, stepUp: 0.45, radius: 0.36, sens: 0.0022, camFov: 58,
-    hero: { run: 5.4, sprint: 7.8, aim: 2.6, accel: 44, decel: 38, turn: 15, jump: 7.2, hp: 100, regen: 7, regenAfter: 5, dodge: 10.5, dodgeT: 0.36, dodgeCool: 0.28, dodgeSafe: 0.30 },
+    hero: { run: 5.4, sprint: 7.8, aim: 2.6, accel: 44, decel: 38, turn: 15, jump: 7.2, hp: 100, regen: 7, regenAfter: 5, dodge: 10.5, back: { heavy: { up: 5.0, go: 8.2 }, free: { up: 5.7, go: 8.8 }, side: 5, bend: 24 }, dodgeT: 0.36, dodgeCool: 0.28, dodgeSafe: 0.30 },
     hammer: { strike: [34, 34, 62], reach: 2.5, lunge: 3, speed: 46, range: 46, dmg: 48, bend: 3.4, shake: 0.10, home: 1.3, backDmg: 40, catchT: 0.35, draw: 0.55, pin: 3,
       slam: 70, slamR: 5, slamHigh: 7.5, bolt: 85, jump: 0.6, jumps: 6, jumpLen: 9, charges: 3, perStrike: 0.08, perSky: 0.55, whirl: 26, whirlRate: 5, whirlR: 2.4, whirlT: 3 },
     belt: { t: 8, k: 2, fill: 1 / 2400 },       // fills by damage dealt
