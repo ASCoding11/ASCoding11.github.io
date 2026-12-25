@@ -1040,7 +1040,7 @@ const cellOf=p=>({gx:Math.round(p.x/T+(GW-1)/2),gz:Math.round(p.z/T+(GH-1)/2)});
 //  Sound: a few blips made in the page (Web Audio)
 // =====================================================================
 let AC=null,master=null,sound=store.get('sound','1')!=='0';
-function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.32;master.connect(AC.destination)}catch(e){AC=null}}
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=matchMedia('(pointer:coarse)').matches?.95:.32;/* a phone speaker hardly plays .32 */master.connect(AC.destination)}catch(e){AC=null}}
 function tone(f0,f1,dur,type,vol,dl){const t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
 let noiseBuf=null;
 function noise(dur,vol,fq,dl){if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}

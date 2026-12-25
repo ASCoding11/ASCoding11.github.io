@@ -7,6 +7,20 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rumble Karts: no more leaving by accident": "Rumble Karts: se acabó salir sin querer",
+    "Phones": "Móviles",
+    "On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.": "En el móvil, Salir queda cerca del pulgar y terminaba la partida con un toque. Ahora pide un segundo toque.",
+    "On small sideways phones the round's opening message no longer runs under Leave.": "En móviles pequeños de lado, el mensaje inicial de la ronda ya no queda debajo de Salir.",
+    "Tower Defense and Slither Snake: sound you can hear": "Tower Defense y Slither Snake: sonido que se oye",
+    "Phones": "Móviles",
+    "On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.": "En el móvil, Tower Defense sonaba mucho más bajo que los demás juegos. Disparos, oleadas y fugas ahora suenan igual de fuerte que el resto.",
+    "Slither Snake is louder on a phone too.": "Slither Snake también suena más fuerte en el móvil.",
+    "Golf Tour: the menus by controller too": "Golf Tour: también los menús con el control",
+    "Golf Tour": "Golf Tour",
+    "The line under the swing meter, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "La línea bajo el medidor, Cómo se juega y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "Bigger club, scorecard and pause buttons on phones": "Botones de palo, tarjeta y pausa más grandes en el móvil",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Small buttons that are easier to hit": "Botones pequeños más fáciles de acertar",
     "Phones": "Móviles",
     "Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.": "Dark Splash: el botón Menu acepta un toque justo al lado, así que pausar funciona a la primera.",

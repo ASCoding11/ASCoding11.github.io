@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.213.2', title: 'Rumble Karts: no more leaving by accident', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.',
+      'On small sideways phones the round\'s opening message no longer runs under Leave.']},
+    {date: '2026-12-24', version: '2.213.1', title: 'Tower Defense and Slither Snake: sound you can hear', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.',
+      'Slither Snake is louder on a phone too.']},
+    {date: '2026-12-24', version: '2.213', title: 'Golf Tour: the menus by controller too', kind: 'feature',
+     tags: ['Golf Tour'], items: [
+      'The line under the swing meter, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Bigger club, scorecard and pause buttons on phones',
+      'The menus work with a controller too, and unplugging it pauses',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.212.1', title: 'Small buttons that are easier to hit', kind: 'fix',
      tags: ['Phones'], items: [
       'Dark Splash: the Menu button takes a tap from just beside it, so pausing works first time.',
