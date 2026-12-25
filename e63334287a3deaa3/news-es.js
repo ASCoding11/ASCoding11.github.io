@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Escapade: faster to load and lighter to run": "Escapade: carga más rápido y pesa menos al jugar",
+    "Escapade": "Escapade",
+    "Opens sooner, with less of a wait while the first level gets ready.": "Se abre antes, con menos espera mientras se prepara el primer nivel.",
+    "Shadows and sky are drawn with much less work, and look the same.": "Las sombras y el cielo se dibujan con mucho menos esfuerzo y se ven igual.",
+    "Pausing a solo game now rests your computer.": "Al pausar una partida en solitario, tu ordenador ahora descansa.",
     "Fastbreak: a much faster start": "Fastbreak: arranca mucho más rápido",
     "Fastbreak": "Fastbreak",
     "The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.": "En el ordenador, el menú aparece en bastante menos de un segundo, en lugar de más de uno, y la cancha se construye detrás.",
