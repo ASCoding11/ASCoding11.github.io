@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "A clearer top row in Backrooms": "Una fila superior más clara en Backrooms",
+    "Phones": "Móviles",
+    "On a sideways phone, your health and shield bars no longer run into the score box.": "Con el móvil de lado, tus barras de vida y escudo ya no chocan con el marcador.",
+    "SHOTGUN fits inside its box.": "ESCOPETA cabe en su recuadro.",
+    "Sandspike: the menus by controller too": "Sandspike: también los menús con el control",
+    "Sandspike": "Sandspike",
+    "The coach, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "El entrenador, Cómo se juega y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Buttons answer your finger": "Los botones responden a tu dedo",
     "Phones": "Móviles",
     "In every game, a button dims while you press it. In 53 of them most buttons showed nothing before.": "En todos los juegos, un botón se oscurece mientras lo pulsas. En 53 de ellos la mayoría no mostraba nada.",

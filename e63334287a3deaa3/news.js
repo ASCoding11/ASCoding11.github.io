@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.211.1', title: 'A clearer top row in Backrooms', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a sideways phone, your health and shield bars no longer run into the score box.',
+      'SHOTGUN fits inside its box.']},
+    {date: '2026-12-24', version: '2.211', title: 'Sandspike: the menus by controller too', kind: 'feature',
+     tags: ['Sandspike'], items: [
+      'The coach, How to play and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.210.6', title: 'Buttons answer your finger', kind: 'fix',
      tags: ['Phones'], items: [
       'In every game, a button dims while you press it. In 53 of them most buttons showed nothing before.',
