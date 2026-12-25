@@ -41,7 +41,7 @@ export const GAMES = {
   'blitzline': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
   'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true, clock: '__ps.G.simT' },
   'fastbreak': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
-  'putterby': { play: ['#solo'], pause: '#bMenu', restart: null },
+  'putterby': { play: ['#solo'], pause: '#bMenu', restart: ['js:__qg.toMenu()', '#solo'], clock: '__qg.clock' },
   'fairwild': { play: ['#tNew', '#sGo'], pause: '#bMenu', restart: ['#pQuit', '#tNew', '#sGo'], wide: true, clock: 'skyU.uTime.value' },
   'kerfuffle': { play: ['#practice'], pause: '#tPause', restart: ['#leave', '#practice'], again: ['#again'], wide: true },
   'lunge-line': { play: ['#mBot'], pause: '#pauseBtn', restart: ['#pQuit', '#mBot'], again: ['#again'], wide: true },
