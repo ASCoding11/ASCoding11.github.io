@@ -25,6 +25,11 @@ why) before changing it.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
+- **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
+  later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
+  appears. The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
+  what shows of them is worked out. A foe's plates are cut once a kind and shared (`GB.wear`), and a person, sign or foe
+  that leaves lets go of its textures (`dispose`).
 - **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
   out of sight or a menu holds the game, and is asked for again when you come back and at every touch until it runs
   (iPhones stop it by themselves for a call: `A.hold` and `back` in `audio.js`). If the phone takes the graphics back
