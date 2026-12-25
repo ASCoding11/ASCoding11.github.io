@@ -110,7 +110,7 @@
       '.pad-note{position:fixed;z-index:2147483500;pointer-events:none;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;background:rgba(12,14,20,.86);color:#fff;font:700 14px/1.3 system-ui,sans-serif;white-space:nowrap;display:flex;gap:14px}' +
       '.pad-note[hidden]{display:none}.pad-tip{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-tip.pad-over{left:auto;right:calc(10px + env(safe-area-inset-right,0px))}.pad-say{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px))}' +
       '.pad-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0;font:600 13px/1.35 system-ui,sans-serif}.pad-list[hidden]{display:none}.pad-list span{white-space:nowrap}' +
-      '.pad-list b,.pad-note b{display:inline-block;min-width:1.5em;margin-right:5px;padding:1px 6px;border-radius:7px;background:#f2f3f7;color:#14161d;text-align:center;font-weight:800}';
+      '.pad-list b,.pad-note b{display:inline-block;min-width:1.5em;margin-right:5px;padding:1px 6px;border-radius:7px;background:#f2f3f7;color:#14161d;text-align:center;font-weight:800;box-shadow:0 0 0 1px rgba(20,22,29,.3)}';
     document.head.appendChild(s);
   }
   const note = cls => { style(); const d = document.createElement('div'); d.className = 'pad-note ' + cls; d.hidden = true; if (cls === 'pad-say') d.setAttribute('role', 'status'); document.body.appendChild(d); return d; };

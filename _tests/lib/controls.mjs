@@ -120,13 +120,17 @@ export const CHECKS = [
     // a thumb that lands beside the stick, and one that slides far off it
     await t.finger('touchStart', [[sx + go[0] * (R + 14), sy + go[1] * (R + 14)]]); await t.run(34); await moves(t, s, 'a thumb that lands 14 px outside the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it');
     await t.finger('touchStart', [[sx, sy]]); for (const k of [0.5, 1, 2, 2.6]) { await t.finger('touchMove', [[Math.max(4, sx + go[0] * R * k), Math.max(4, sy + go[1] * R * k)]]); await t.run(34); } await t.run(500); await moves(t, s, 'the thumb slid far off the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it');
-    // three fingers: move, turn, press. Lifting one leaves the others
+    // several fingers: move, turn, press. Lifting one leaves the others
+    const st = [sx + go[0] * R * 0.9, sy + go[1] * R * 0.9];
     if (T.look) {
-      const [lx, ly] = T.lookAt ? await t.eval(T.lookAt) : [W[0] * 0.62, W[1] * 0.3], st = [sx + go[0] * R * 0.9, sy + go[1] * R * 0.9], v = await t.eval(s.view);
+      const [lx, ly] = T.lookAt ? await t.eval(T.lookAt) : [W[0] * 0.62, W[1] * 0.3], v = await t.eval(s.view);
       await t.finger('touchStart', [st]); await t.run(50); await t.finger('touchStart', [st, [lx, ly]]); for (let i = 1; i <= 6; i++) { await t.finger('touchMove', [st, [lx + i * 9, ly]]); await t.run(34); }
       t.check(Math.abs(await t.eval(s.view) - v) > 0.05, 'turning the view does not work while the other thumb moves'); await moves(t, s, 'moving while the other thumb turns');
       await lift(t, 1, [lx + 54, ly]); await t.run(350); await moves(t, s, 'moving after the other thumb is lifted'); await t.finger('touchEnd'); await still(t, s, 'after lifting both');
-      const a = Object.entries(s.acts || {}).find(([, a]) => a.touch); if (a) { if (a[1].reset) await t.eval(a[1].reset); const b = await t.mid(a[1].touch); await t.finger('touchStart', [st]); await t.run(200); const w = JSON.stringify(await t.eval(a[1].seen)); await t.finger('touchStart', [st, b]); await t.run(120); t.check(JSON.stringify(await t.eval(a[1].seen)) !== w, `${a[0]} does nothing while the other thumb moves`); await moves(t, s, `moving while pressing ${a[0]}`); await lift(t, 1, b); await t.run(350); await moves(t, s, `moving after letting go of ${a[0]}`); await t.finger('touchEnd'); }
+    }
+    for (const [n, a] of Object.entries(s.acts || {}).filter(([, a]) => a.touch).slice(0, 2)) {
+      if (a.reset) await t.eval(a.reset); const b = await t.mid(a.touch); await t.finger('touchStart', [st]); await t.run(a.rest || 300); const w = JSON.stringify(await t.eval(a.seen)); await t.finger('touchStart', [st, b]); await t.run(120);
+      t.check(JSON.stringify(await t.eval(a.seen)) !== w, `${n} does nothing while the other thumb moves`); await moves(t, s, `moving while pressing ${n}`); await lift(t, 1, b); await t.run(350); await moves(t, s, `moving after letting go of ${n}`); await t.finger('touchEnd'); await t.run(500);
     }
     // the page itself stays where it is
     await t.run(300); const p0 = [sx, Math.min(W[1] - 40, sy)]; for (let i = 0; i < 2; i++) { await t.finger('touchStart', [p0]); await t.run(30); await t.finger('touchEnd'); await t.run(60); }
