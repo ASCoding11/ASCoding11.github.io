@@ -3,7 +3,7 @@
 
 Writes play/index.html (the Games hub), play/<slug>/index.html (one page per game with its write-up) and
 play/img/<slug>.jpg (a copy of the game's 560 x 350 phone thumbnail, so the public pages never name the Back Room
-folder). Each game's Play button goes to its typed address, /<slug> (see 404.html), which opens the game on the
+folder) and play/img/<slug>-1280.webp (a copy of its preview-1280.webp, for the big picture on a computer). Each game's Play button goes to its typed address, /<slug> (see 404.html), which opens the game on the
 home page. Rerun after editing games.json:  python3 .claude/scripts/gen_play_pages.py
 Then make sure every /play/ address is in sitemap.xml and _routes.json (the script prints the list).
 
@@ -51,12 +51,12 @@ HEAD = '''<!doctype html>
 .pg-grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin:22px 0 46px}}
 .pg-card{{display:block;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);color:var(--ink);text-decoration:none;transition:border-color .16s,transform .16s}}
 @media (hover:hover) and (pointer:fine){{.pg-card:hover{{border-color:var(--ink-3);transform:translateY(-2px)}}}}
-.pg-card img{{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:var(--panel-2)}}
+.pg-card img{{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;background:var(--panel-2)}}
 .pg-card div{{padding:14px 16px 16px}}
 .pg-card h3{{margin:0 0 6px;font:600 19px/1.2 var(--display)}}
 .pg-card p{{margin:0;color:var(--ink-2);font-size:15px;line-height:1.45}}
 .pg-cat{{margin:40px 0 0;font:600 26px/1.2 var(--display)}}
-.pg-hero{{display:block;width:100%;max-width:760px;aspect-ratio:8/5;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:26px 0 0}}
+.pg-hero{{display:block;width:100%;height:auto;max-width:760px;aspect-ratio:8/5;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:26px 0 0}}
 .pg-body{{max-width:68ch;font-size:17px;line-height:1.6}}
 .pg-body h2{{font:600 24px/1.25 var(--display);margin:36px 0 10px}}
 .pg-body li{{margin:6px 0}}
@@ -145,6 +145,8 @@ def main():
     os.makedirs(os.path.join(PLAY, 'img'), exist_ok=True)
     for g in games:
         shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
+        # the same picture, sharp enough for the big one at the top of the game's page on a computer
+        shutil.copyfile(os.path.join(BR, g['folder'], 'preview-1280.webp'), os.path.join(PLAY, 'img', g['slug'] + '-1280.webp'))
 
     # The hub
     desc = (f'{len(games)} free browser games by ASCoding: shooters, racing, obbies, sports, puzzles and more. Play solo or '
@@ -191,7 +193,7 @@ def main():
     <p class="intro">{e(g["tag"])}</p>
     <p class="pg-meta">Players: {e(g["players"])} · Free · Runs in the browser</p>
     <div class="pg-actions"><a class="btn primary" href="/{g["slug"]}">Play {e(g["name"])}</a><a class="btn" href="/play/">All games</a></div>
-    <img class="pg-hero" src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} gameplay screenshot" width="560" height="350">
+    <picture><source media="(min-width:700px) and (hover:hover)" type="image/webp" srcset="/play/img/{g["slug"]}-1280.webp"><img class="pg-hero" src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} gameplay screenshot" width="560" height="350"></picture>
   </header>
   <article class="pg-body">
     <h2>About {e(g["name"])}</h2>
