@@ -67,6 +67,11 @@ export default {
       await path(t, ['right', 2000], ['up', 900], ['left', 2000], ['down', 1100]); await t.needs(() => !__pa.me.out, 2000, 'the loop never closed'); t.same([await own([250, -250], [250, -80], [250, 70]), await t.eval(() => __pa.S.bodies.find(b => b.id !== 'me').alive), await t.text('#hKo')], [['them', 'you', 'you'], true, '0'], 'the far part, the part inside the loop, the part that was cut off, the rival and your snips'); t.check(await land(t) > had + 1.5, 'your land went from ' + had + ' to ' + await land(t));
       await alone(t, { at: [190, 0] }); await path(t, ['up', 600], ['right', 1900], ['down', 1200], ['left', 1900], ['up', 600]); await t.needs(() => !__pa.me.out, 2000, 'the loop never closed'); t.same([await own([190, 0]), await t.eval(() => { const S = __pa.S, b = S.bodies.find(b => b.id !== 'me'); return [b.alive, S.count[b.land], __pa.me.alive]; }), await t.text('#hKo')], [['you'], [false, 0, true], '1'], 'the middle of their patch, the rival, their land, you, and your snips');
     },
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = (v, l) => t.eval(([v, l]) => { localStorage.setItem('turf:stats', JSON.stringify(v)); localStorage.setItem('turf:level', JSON.stringify(l)); }, [v, l]), is = () => t.eval(() => { const { ST, setup } = __pa; return [ST.cells, ST.kos, ST.rounds, ST.wins, ST.best, ST.big, setup.level]; });
+      await set({ cells: 9000, kos: 'x', rounds: 12, wins: null, best: 'x', big: { x: 1 } }, 'x'); await t.load(true); t.same(await is(), [9000, 0, 12, 0, 0, 0, 1], 'the bad parts'); t.same(await t.text('#pbMenu'), '–', 'your best on the menu'); await t.press('#play'); await alone(t);
+      await set({ cells: 9000, kos: 31, rounds: 12, wins: 4, best: 22.5, big: 6 }, 2); await t.load(true); t.same(await is(), [9000, 31, 12, 4, 22.5, 6, 2], 'a good save'); t.same(await t.text('#pbMenu'), '23%', 'your best on the menu');
+    },
     'a creature is shut until you earn it, and the one you wear stays on': async t => {
       const all = () => t.eval(() => [...document.querySelectorAll('#wCr button')].map(b => ({ n: b.textContent, shut: b.classList.contains('no'), on: b.getAttribute('aria-checked') === 'true' }))), worn = l => l.filter(c => c.on).map(c => c.n).join();
       await t.press('#lookBtn'); const a = await all(), first = a.findIndex(c => c.shut); t.check(first > 0, 'nothing has to be earned'); await t.press(`#wCr button:nth-child(${first + 1})`); t.same(worn(await all()), worn(a), 'what you wear after a press on one you have not earned'); t.check((await t.text('#wMsg')).includes('%'), 'it does not say how far you are: ' + await t.text('#wMsg')); await t.press('#wDone');
@@ -103,6 +108,9 @@ export default {
     { name: 'your biggest loop is not kept', find: "cheer(LT('Your biggest loop yet!'),'big');ST.big=p}", put: "cheer(LT('Your biggest loop yet!'),'big')}", test: 'a creature is shut until you earn it, and the one you wear stays on' },
     { name: 'your path is never sent', find: 'p:this.packPath()}', put: "p:''}", test: 'online' },
     { name: 'the pause does not stop the arena', find: 'if(!paused){clock+=dt;', put: 'if(1){clock+=dt;' },
+    { name: 'a bad number in the save is kept', find: "if(typeof ST[k]!=='number'||!(ST[k]>=0))ST[k]=0;", put: ';', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a good number is wiped with the bad', find: "if(typeof ST[k]!=='number'||!(ST[k]>=0))ST[k]=0;", put: 'ST[k]=0;', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad level in the save is kept', find: 'if(![0,1,2].includes(setup.level))setup.level=1;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'your look is not saved', find: "store.set('look',look);$('wMsg')", put: "$('wMsg')" },
   ],
 };

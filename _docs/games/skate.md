@@ -146,6 +146,7 @@ Nothing is for sale.
   key), and `skate:unlock` (the title's "Testing: unlock everything" switch, which works only while `SKATE_PREVIEW`
   is true and never changes the saved goals) as JSON, and `skate:name`, which is plain text because party.js writes
   it. Keys are in `keybinds:skate`. account-nudge.js saves the first three and the name to the player's account.
+  A part of `skate:prog` that can't be read starts again as the game opens, and the rest stays.
 - **Online.** `rooms/gr-<code>/players/<uid>`, 8 at most, quick match in `gr-pub-1` to `gr-pub-4`; the room runs on
   the game relay (`netrelay-config.js`). Everyone writes only their own node, always with `n, c, x, z, h, ts` (the
   shared rules want them), plus the pose packed in `q` (`pack`/`unpack`: only add to its end), score `sc`, best
