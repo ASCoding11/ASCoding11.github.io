@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.231.1', title: 'Leaf Sweep: scoop up leaves with both hands', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Both gloves now sweep the leaves into a heap, lift it and pour it into your sack.',
+      'Click quickly and the heap grows before you tip it in. Watch a few leaves slip off on the way!']},
     {date: '2026-12-25', version: '2.231', title: 'New tool: type in your own handwriting', kind: 'feature',
      tags: ['Handwriting Typewriter'], link: {text: 'Open Handwriting Typewriter', href: '/handwriting/'}, items: [
       'Photograph your handwriting once, then everything you type comes out in it.',

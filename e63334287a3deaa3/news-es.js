@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: scoop up leaves with both hands": "Leaf Sweep: recoge hojas con las dos manos",
+    "Leaf Sweep": "Leaf Sweep",
+    "Both gloves now sweep the leaves into a heap, lift it and pour it into your sack.": "Ahora los dos guantes juntan las hojas en un montón, lo levantan y lo vuelcan en tu saco.",
+    "Click quickly and the heap grows before you tip it in. Watch a few leaves slip off on the way!": "Haz clic rápido y el montón crece antes de volcarlo. ¡Mira cómo se escapan algunas hojas por el camino!",
     "New tool: type in your own handwriting": "Nueva herramienta: escribe con tu propia letra",
     "Handwriting Typewriter": "Handwriting Typewriter",
     "Open Handwriting Typewriter": "Abrir Handwriting Typewriter",
