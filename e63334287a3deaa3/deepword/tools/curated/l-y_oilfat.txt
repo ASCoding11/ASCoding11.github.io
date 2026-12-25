@@ -338,6 +338,13 @@ chili oil|chile oil|chili|chilli
 goose fat|goose grease
 rice bran oil|rice oil
 country crock|country crock margarine
+butter|budder
+canola oil|kanola oil
+peanut oil|peant oil
+corn oil|korn oil
+ghee|ghe|ghea
+crisco|krisco
+pam|pamm
 
 [drop]
 olive oil|oil and vinegar

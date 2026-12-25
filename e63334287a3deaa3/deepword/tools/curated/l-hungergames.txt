@@ -280,6 +280,9 @@ rue|rue from district 11|roo
 president snow|coriolanis|coriolanus snowe
 effie trinket|effy trinket|effie trinkets
 glimmer|glimer
+effie trinket|efie
+rue|ru
+plutarch heavensbee|plutark
 
 [drop]
 # The same tribute twice: "reaper" is hand-written, so the data's second copy goes and its name becomes a spelling.

@@ -202,6 +202,16 @@ modern pentathlon|pentathalon
 archery|bow and arrow
 track and field|run|field events
 swimming|50m freestyle|100m freestyle|200m freestyle|400m freestyle|800m freestyle|1500m freestyle|100m backstroke|100m butterfly|100m breaststroke|200m individual medley
+golf|glof
+rugby sevens|rugbie|rgby
+field hockey|hockie
+wrestling|restling
+archery|archerie
+judo|judoe
+track and field|trak
+gymnastics|jimnastics
+soccer|futball
+weightlifting|waitlifting
 
 [show]
 # A better name to show for an answer: answer|Shown Name

@@ -35,6 +35,40 @@ Linux
 Hootsuite
 Ram
 --- 30
+KFC
+Bass Pro Shops
+Red Robin
+Angry Birds
+PetSmart
+Petco
+Porsche
+Buffalo Wild Wings
+Dodge
+Chuck E. Cheese
+Gorilla Glue
+Crocs
+Caterpillar
+John Deere
+Beanie Babies
+Hello Kitty
+TripAdvisor
+MGM
+StarKist
+Build-A-Bear
+Webkinz
+Nesquik
+Trix
+Energizer
+Froot Loops
+20th Century Fox
+Fox News
+Paw Patrol
+Charmin
+DuckDuckGo
+SurveyMonkey
+USPS
+Bumble Bee
+Animal Crossing
 
 [gem]
 Hush Puppies
@@ -102,7 +136,7 @@ Bluebird buses|blue bird
 Cunard
 Swan Hellenic
 Great Wolf Lodge
-Red Lion Hotels
+Red Lion Hotels|red lion
 Ritz-Carlton|ritz carlton
 Travelodge
 Flamingo Las Vegas|flamingo hotel
@@ -137,10 +171,10 @@ Kicking Horse Coffee
 Juan Valdez
 Black Sheep Coffee
 Frosted Flakes|frosties
-Froot Loops|toucan sam
+Froot Loops|toucan sam|fruit loops|fruit loop
 Cocoa Puffs
 Honey Smacks
-Kellogg's Corn Flakes|corn flakes
+Kellogg's Corn Flakes|corn flakes|kelloggs
 Golden Crisp|sugar bear
 Cocoa Krispies|coco pops
 Cookie Crisp
@@ -304,7 +338,7 @@ Gorilla Tape
 Gorilla Glass
 Rhino Linings
 Duck Tape|duck brand
-Elmer's|elmers
+Elmer's|elmers|elmers glue
 Pelikan
 Faber-Castell
 Andrex
@@ -428,3 +462,47 @@ Knopf
 Ravensburger
 Kakao
 Line Friends
+KFC|kentucky fried chicken
+Bass Pro Shops|bass pro|bass pro shop
+Bumble
+Bobcat
+Arctic Fox
+Dogecoin|doge
+Robinhood|robin hood
+HappyCow|happy cow
+Turtle Wax
+Teenage Mutant Ninja Turtles|ninja turtles|tmnt
+Long John Silver's
+Church's Chicken
+Gorilla Tag
+Plenty of Fish|pof
+Zebra|zebra pens|zebra technologies
+Swan
+Audubon Society|audubon|national audubon society
+USPS|us postal service|united states postal service|postal service
+Stork
+Vlasic
+Kodiak Cakes|kodiak
+Corgi Toys|corgi
+Frogger
+Skunk Works
+RhinoShield|rhino shield
+TigerDirect|tiger direct
+Animal Crossing
+Dove|dove chocolate
+Caterpillar|cat|catapillar|caterpiller
+John Deere|deere|john deer
+Borden|elsie
+Buffalo Wild Wings|b dubs|bdubs|bww
+Gorilla Glue|gorilla
+Beanie Babies|ty beanie babies
+Garuda Indonesia|garuda
+Mobil|mobil gas
+Evernote|evernote elephant
+Puma|pooma
+Lamborghini|lambo|lamborgini
+Snapchat|snap chat|snap
+Ram|dodge ram
+
+[drop]
+dodge ram

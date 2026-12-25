@@ -262,6 +262,20 @@ Ye|ip
 Tian|tin
 Zhan|cham|chim
 Cho|joh
+Kim|kimm
+Chen|chne|cehn
+Wang|wnag
+Park|prak|pakr
+Liu|liou
+Tran|trna
+Pham|phma
+Yang|ynag|yagn
+Huang|haung
+Choi|chio|cohi
+Zhao|zao|zhoa
+Jung|jugn
+Song|sogn
+Kang|knag|kagn
 
 [drop]
 Xie|dare

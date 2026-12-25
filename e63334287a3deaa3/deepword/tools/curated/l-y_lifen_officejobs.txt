@@ -534,6 +534,7 @@ Tax preparer|tax man|tax person|taxes
 Office manager|office management
 Courier|office delivery person
 Spokesperson|spokesman
+Boss|bsos
 
 [drop]
 human resources director

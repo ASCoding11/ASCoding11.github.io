@@ -75,7 +75,7 @@ Makruk
 Othello|reversi
 Connect Four
 Scrabble
-Poker
+Poker|poker tournament
 Texas hold'em|texas holdem
 Mahjong
 Riichi mahjong
@@ -148,7 +148,6 @@ Sprint cars
 Short track racing
 Oval racing
 Street racing
-Hill climb racing
 Vintage car racing|historic racing
 Formula Vee
 Spec Miata
@@ -156,7 +155,7 @@ Club racing
 Track days
 Karting
 Superkart racing
-Rotax karting
+Rotax karting|rotax max
 Tractor racing
 Truck drag racing
 Monster truck racing
@@ -168,8 +167,6 @@ Street luge
 Buttboarding
 Classic toboggan racing
 Snow scooting
-Snowmobile cross
-Skijoring by snowmobile
 Mounted games
 Pony club games
 Tent pegging
@@ -207,8 +204,7 @@ Horse racing
 Racing
 Bull riding
 Bareback riding
-Mutton busting
-Sheep riding
+Mutton busting|sheep riding
 Ostrich riding
 Camel riding
 Pony riding
@@ -221,13 +217,11 @@ Kayak slalom
 Para canoe va'a|va'a
 Waka ama
 Surfski paddling|surfski
-Sit-on-top kayaking
+Sit-on-top kayaking|sit on top kayak
 Pedal boating
 Tubing
 River tubing
 Hydroplane racing
-Unlimited hydroplane racing
-Powerboating
 Jet boat racing
 Speedboat racing
 Rowing machine racing|erg racing
@@ -245,8 +239,7 @@ Land yachting
 Kite buggy racing
 Wind sailing on land
 Glider racing
-Air racing Formula One
-Red Bull Air Race
+Air racing Formula One|formula one air racing|formula 1 air racing
 Gyrocopter flying
 Ultralight flying
 Aerobatic flying
@@ -268,20 +261,16 @@ Bowfishing
 Table football|foosball
 Air hockey
 Table shuffleboard
-Rowing ergometer
-Spinning
-Stationary biking
-Spin class
+Rowing ergometer|rowing machine|erg|ergometer
+Spin class|spinning|indoor cycling class|stationary bike|stationary biking|exercise bike
 Peloton riding
 Recumbent biking
-Handbiking
 Tandem riding
 BMX freestyle
 BMX
 Dirt jumping
 Bike trials
 Bike polo
-Road racing cycling
 Track sprint
 Keirin
 Team pursuit
@@ -291,20 +280,17 @@ Points race
 Scratch race
 Elimination race
 Team sprint
-Kilo|1 km time trial
+Kilo|1 km time trial|kilometre time trial|kilometer time trial
 Hour record
 Gran fondo
-Sportive
+Sportive|cyclosportive
 Randonneuring|audax
 Bikepacking
-Gravel riding
-Cyclosportive
 Unicycle trials
-Wheelchair basketball 3x3
+Wheelchair basketball 3x3|3x3 wheelchair basketball
 Sitting basketball
 Sitting football
 Sitting handball
-Seated volleyball
 Seated tai chi
 Seated yoga|chair yoga
 Chair aerobics
@@ -321,56 +307,40 @@ Whitewater rafting race
 Bobsleigh
 Two-man bobsled
 Four-man bobsled
-Women's monobob
-Toboggan
 Sleigh racing
 Ice sledging
 Sledge hockey
-Snow tubing race
 Sledge racing
-Dog mushing
-Mushing
+Mushing|dog mushing
 Sled dog racing
-Skidoo racing
-Quad biking
+Quad biking|atv riding|atv
 ATV racing
 Dirt biking
 Trail biking
 Off-roading
 Overlanding
-Rock crawling competition
 Jeeping
 4x4 trials
-Hill climbing motorcycles
-Speedway racing
-Grasstrack
 Sand racing
 Beach cross
-Ice racing motorcycles
 Snowbike racing
 Electric car racing
-Solar racing
 Formula Student
 Shell Eco-marathon
 Greenpower racing
-Drag racing motorcycles
 Pro stock
 Top fuel
 Funny car
 Quarter mile racing
 Rally driving
-Rallying stages
 Co-driving
-Navigation rallying
+Navigation rallying|navigational rallying|navigational rally|road rally navigation
 Hillclimb
 Car racing
 Motor racing
 Motorsport|motorsports
 Auto racing
-Racing driving
 Driving
-Chariot races
-Harness driving
 Carriage racing
 Wagon racing
 Goat cart racing
@@ -387,19 +357,68 @@ Slot racing
 Scalextric
 Sim racing league
 Flight simulation
-Esports racing
-Chess boxing rounds
 Quiz bowl
 Mental arithmetic
 Memory championship
 Speed stacking|sport stacking
-Rubik's speedsolving
 Puzzle solving
 Jigsaw racing
-Card games
-Bridge tournaments
+Card games|cards|playing cards
 Board games
-Checkers tournament
-Draughts tournament
-Backgammon tournament
-Poker tournament
+Zip lining|ziplining|zip line
+Steeplechase Racing|steeplechase
+canoe polo|kayak polo
+Bicycle polo|cycle polo
+handcycling|handbiking
+sitting volleyball|seated volleyball
+Snowmobile racing|skidoo racing
+speedcubing|rubiks speedsolving
+Bridge|bridge tournaments
+Checkers|checkers tournament
+Backgammon|backgammon tournament
+Chess boxing|chess boxing rounds
+Hillclimbing|hill climb racing
+Rock Crawling|rock crawling competition
+Air racing|red bull air race
+Bronc riding|saddle bronc riding
+Grass Track Racing|grasstrack
+land sailing|sand yachting
+Ice Boating|iceboat racing
+Rally Raid|dakar rally|baja 1000
+Snocross|snowmobile cross
+Solar car racing|solar racing
+drifting|drift racing
+go-karting|kart racing
+horse riding|horse|riding a horse|horseback
+powerboat racing|boat racing|speed boating|unlimited hydroplane racing
+rowing|coxing
+white water rafting|water rafting
+NASCAR|race car driving
+cycling|byciling|bike
+Tandem Cycling|tandem
+Moped racing|moped|scooter racing
+canoeing|kanoeing
+luge|loge|luje
+handcycling|handcycleing
+sitting volleyball|sit volleyball
+polo|polow
+chess|chss
+road cycling|road racing cycling
+tobogganing|toboggan
+snow tubing|snow tubing race
+powerboat racing|powerboating
+speedway|speedway racing
+Gravel racing|gravel riding
+Ice speedway|motorcycle ice racing
+
+[drop]
+kayak polo
+cycle polo
+iceboat racing
+sand yachting
+dakar rally
+baja 1000
+saddle bronc riding
+horse
+drift racing
+kart racing

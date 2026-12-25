@@ -1,5 +1,5 @@
 list: y_song_dance
-# Name a song with "dance", "party" or "music" in its title
+# Name a song with a music or dancing word in its title (like dance, party, rock or song)
 
 [said]
 Party in the U.S.A.
@@ -31,6 +31,18 @@ Your Song
 Dancing with a Stranger
 Video Killed the Radio Star
 Tiny Dancer
+let's dance
+dancing in the moonlight
+get the party started
+--- 30
+party all the time
+you should be dancing
+dancing on my own
+party monster
+the sound of music
+music
+play that funky music
+dancing in the street
 
 [gem]
 Crocodile Rock
@@ -41,7 +53,7 @@ Boogie Woogie Bugle Boy
 Dance Wiv Me
 Dance with the Devil
 Dance Little Sister
-Dance Yourself Clean
+Dance Yourself Clean|dance yrself clean
 Dance Apocalyptic
 Dancing Shoes
 Dancing with Your Ghost
@@ -55,13 +67,13 @@ Disco Dancer
 Dance into the Light
 Dance of the Hours
 Danse Macabre
-Hungarian Dance No 5
+Hungarian Dance No 5|hungarian dance
 Sabre Dance
 Dance of the Knights
 Polovtsian Dances
 Slavonic Dances
 Dance of the Blessed Spirits
-Ritual Fire Dance
+Ritual Fire Dance|fire dance
 Dance of the Seven Veils
 Dance of the Little Swans
 Dance of the Mirlitons
@@ -87,7 +99,7 @@ Party 4 U
 Party Ain't Over
 After Party
 House Party
-Fight for Your Right to Party|Fight for Your Right
+Fight for Your Right to Party|Fight for Your Right|you gotta fight for your right to party
 This Is How We Party
 Where the Party At
 Let the Music Play
@@ -95,7 +107,7 @@ Music and Lights
 Music Again
 Music Non Stop
 Pop Music
-Can't Stop the Music
+Can't Stop the Music|you cant stop the music
 When the Music's Over
 I Love Music
 Music Box Dancer
@@ -137,3 +149,91 @@ Sweet Music Man
 I Am the Music Man
 Silly Dance Contest
 Dance with Somebody
+D.A.N.C.E.|the dance garth brooks
+Murder on the Dancefloor|murder on the dance floor
+Come Dance with Me
+Come Dancing
+Dance Macabre
+Could I Have This Dance
+Can I Have This Dance
+Slow Dance
+Moondance|moon dance
+All She Wants to Do Is Dance
+I Bet You Look Good on the Dancefloor|i bet that you look good on the dancefloor
+Pool Party
+Block Party
+Beach Party
+Dance No More
+Dance You Outta My Head
+Dancing in the Kitchen
+Dancing Is Healing
+Dancing in My Room
+Dance Like Yo Daddy
+Dance (While the Music Still Goes On)
+Dance (Disco Heat)
+Slow Dancing (Swayin' to the Music)
+Let's Face the Music and Dance
+Neutron Dance
+Flashdance... What a Feeling|flashdance|what a feeling
+Riverdance
+Dance of Death
+The Dance of Eternity
+Norwegian Dance No. 2|norwegian dance
+Anitra's Dance
+Symphonic Dances
+Romanian Folk Dances
+Spanish Dance
+Square Dance
+S Club Party|aint no party like an s club party
+Ain't No Party
+Party in the CIA
+The Party Song
+Here for the Party
+Party Out of Bounds
+Party of One
+Party on Fifth Ave
+Party Time
+Pumpin' Up the Party
+Gyal You a Party Animal|party animal
+Face the Music
+Turn the Music Up
+Music to My Eyes
+Music Is the Answer
+Music Is Love
+Music Must Change
+My Music at Work
+American Music
+Dancing Crazy
+Dancing Nancies
+Dancing Bear
+Dancing with a Broken Heart
+Dirty Dancing
+Keep On Dancing
+I Don't Dance
+I Won't Dance
+If You Can't Dance
+We Don't Have to Dance
+Somebody Dance with Me
+Let's Dance to Joy Division
+Ballroom Dancing
+Breakdance
+Get the Party Started|lets get this party started|lets get the party started|party started
+Dance of the Sugar Plum Fairy|sugar plum fairy
+the hamster dance|hampster dance|hampsterdance
+Save the Last Dance for Me|save the last dance
+Don't Stop the Music|please dont stop the music|dont stop music
+Party Rock Anthem|party rock|party rocking|party rockers
+Dancing in the Dark|dancing in the darkness
+Party in the U.S.A.|party in the united states|party in usa miley
+Just Dance|just dance lady gaga|gust dance
+I Wanna Dance with Somebody (Who Loves Me)|i want to dance with somebody|wanna dance with somebody
+Shut Up and Dance|shut up and dance with me
+Dancing Queen|dance queen|the dancing queen abba
+Dance Monkey|dancing monkey
+Dance the Night|dance the night dua lipa
+Permission to Dance|permission to dance bts
+Dancing with a Stranger|dancing with the stranger
+Video Killed the Radio Star|video killed the radio
+Blame It on the Boogie|blame it on the bogie
+Jingle Bells|gingle bells
+Everybody Dance Now|gonna make you sweat

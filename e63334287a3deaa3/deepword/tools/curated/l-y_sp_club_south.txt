@@ -267,6 +267,30 @@ Deportivo Portugués|portugues
 Uruguay Athletic Club|uruguay athletic
 Deportes Aviación|aviacion
 Deportivo Los Chankas|los chankas
+River Plate|ca river plate|river plate argentina
+Racing Club|racing club de avellaneda|la academia
+Independiente|cai|independiente de avellaneda|el rojo
+San Lorenzo|el ciclon
+Newell's Old Boys|leprosos
+Estudiantes|studiantes
+Peñarol|ca penarol
+Nacional|nacional uruguay
+Colo-Colo|colo colo chile|kolo kolo
+Atlético Nacional|atletico nacional medellin|nacional colombia
+Millonarios|millonarios bogota
+Argentinos Juniors|argentinos jrs|argentinian juniors
+Universidad de Chile|university of chile|la u de chile
+LDU Quito|liga deportiva universitaria
+Barcelona SC|barcelona ecuador|barcelona sporting club|barca ecuador
+América de Cali|deportivo america
+Olimpia|club olimpia|olimpia asuncion|olimpia paraguay|olympia asuncion
+Universitario|la u peru|universitario lima
+Independiente del Valle|idv|del valle|independiente valle
+Lanús|club atletico lanus|lanoos|lanus argentina
+Huracán|club atletico huracan
+Belgrano|belgrano de cordoba|belgrano cordoba
+Universidad Católica|la catolica|catholic university|la cato
+Emelec|amelec
 
 [drop]
 estudiantes de la plata

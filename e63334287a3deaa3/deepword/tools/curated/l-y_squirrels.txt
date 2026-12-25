@@ -98,6 +98,24 @@ Richardson's ground squirrel|flickertail
 Arctic ground squirrel|siksik|parka squirrel
 Tian Shan ground squirrel|relict ground squirrel|tien shan ground squirrel
 Cape ground squirrel|south african ground squirrel
+Gray squirrel|gray skwirl
+Red squirrel|red skwirl
+Flying squirrel|flying skwirl
+Ground squirrel|ground skwirl
+Black squirrel|black skwirl
+Fox squirrel|fox skwirl
+Brown squirrel|brown skwirl
+White squirrel|white skwirl
+Tree squirrel|tree skwirl
+Eastern gray squirrel|eastern gray skwirl
+Rock squirrel|rock skwirl
+Yellow-bellied marmot|yellow belly marmot
+Arctic ground squirrel|arctic ground skwirl
+Giant squirrel|giant skwirl
+Western gray squirrel|western gray skwirl
+Northern flying squirrel|northern flying skwirl
+Southern flying squirrel|southern flying skwirl
+squirrel|skwirl
 
 [drop]
 whistle pig

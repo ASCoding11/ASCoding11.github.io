@@ -345,3 +345,10 @@ tee|t ball stand|tee stand
 ball bag|bag of balls
 fence|home run fence
 dugout|dug out
+glove|gluv|glov
+catcher's mitt|mit|mits
+cleats|cletes
+chest protector|chest guard
+socks|soks
+home plate|home base
+jersey|tshirt

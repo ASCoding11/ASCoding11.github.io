@@ -139,7 +139,7 @@ Cypridina
 Metridia
 Keroplatus
 Beetle|glowing beetle
-Snail|sea snail
+Snail|sea snail|snale
 Disco clam|electric clam
 Clam
 Turtle|sea turtle
@@ -171,6 +171,12 @@ Lanternfish|headlight fish|diaphus
 Lantern shark|lanternshark|dwarf lanternshark|lantern sharks
 GloFish|glo fish|glow fish|glowing fish
 Brauer's bristlemouth|garrick|bent tooth lightfish|brauers eye nosed fish
+Squid|sqid
+Fish|fihs
+Coral|corral
+Shark|shrak
+Worm|werm
+Krill|kril
 
 [drop]
 krill shrimp

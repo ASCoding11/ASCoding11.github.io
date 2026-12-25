@@ -411,6 +411,21 @@ concentrate|juice from concentrate|orange juice concentrate
 martinellis apple juice|martinellis|martinelli's|martinellis sparkling cider
 birch|birch sap
 cranapple|apple cranberry|apple and cranberry|cranberry and apple
+apple|appl|apel
+orange|orang
+grape|grap|graip|grpe
+cranberry|kranberry
+lemon|leman
+peach|pech|peche
+carrot|karrot
+kiwi|kewi|kiwie|keewee|kiwy|kwi
+guava|quava
+lime|liem|lyme|lme
+beet|beete|bete|biet
+prune|prun
+celery|selery
+berry|bery
+pear|paer|perr
 
 [drop]
 juicer

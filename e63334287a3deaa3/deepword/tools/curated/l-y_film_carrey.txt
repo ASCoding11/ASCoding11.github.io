@@ -149,3 +149,8 @@ Happy Feet Two|happy feet 2
 Flubber|flubba
 Mr. Popper's Penguins|mr poppers|popper penguins
 Fun with Dick and Jane
+Jumanji|gumanji
+Mulan|moolan
+Liar Liar|lier lier
+Hook|captain hook
+A Series of Unfortunate Events|unfortunate events

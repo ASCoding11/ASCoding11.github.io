@@ -231,6 +231,27 @@ Tobias Rau|rau
 Einar Jan Aas|aas
 Sepp Weiß|wei
 Antonio Di Salvo|di salvo
+Harry Kane|harry cain
+Robert Lewandowski|lewa
+Manuel Neuer|nuer|noyer|neur
+Jamal Musiala|moosiala
+Franck Ribéry|ribery franck
+Alphonso Davies|alfonzo davies|alfonso davis
+Leroy Sané|saney
+Michael Olise|oleese
+Sadio Mané|sadio|manay
+Philippe Coutinho|couthino|phil coutinho|felipe coutinho
+Kingsley Coman|koman
+Serge Gnabry|nabry
+Toni Kroos|tony cross|croos|kros|toni cruz
+Matthijs de Ligt|matt de ligt
+Philipp Lahm|phil lahm
+Franz Beckenbauer|kaiser franz
+James Rodríguez|hames rodriguez|hames
+Luis Díaz|lucho diaz
+Oliver Kahn|khan|olli kahn
+Xabi Alonso|xabi|zabi alonso|chabi alonso
+Dayot Upamecano|opamecano
 
 [drop]
 udo lattek

@@ -341,6 +341,10 @@ banh mi|sandwich|sandwiches|vietnamese sandwiches
 banh xeo|pancake|pancakes|crepe|crepes
 vietnamese chicken curry|curry
 vietnamese salad|salad
+pho|poh
+vietnamese coffee|vietnam coffee
+rice|ryce|rcie|riec
+fish sauce|fish sos
 
 [drop]
 vietnamese coffee|coffee caramel

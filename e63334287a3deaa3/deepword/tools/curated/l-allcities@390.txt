@@ -106,10 +106,6 @@ saragossa
 stettin
 ulaanbaatar
 
-[lure]
-
-[deep]
-
 [gem]
 hallstatt
 carcassonne
@@ -119,8 +115,6 @@ nouakchott
 deadwood
 coober pedy
 bukittinggi
-
-[add]
 
 [drop]
 budapest
@@ -191,3 +185,4 @@ gaza city
 bloemfontein
 brno
 douglas
+beirut

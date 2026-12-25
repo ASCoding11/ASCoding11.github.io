@@ -35,6 +35,27 @@ lights
 fence
 trash can
 --- 30
+Food
+Water
+Safety gear
+Adults
+Families
+Jump
+Flips
+Broken leg
+Drinks
+Teenage boys
+skate shop
+bruises
+backpack
+grass
+falling
+parents
+dog
+birds
+sign
+grind
+tony hawk
 
 [gem]
 funbox
@@ -83,7 +104,7 @@ Invert
 McTwist
 540
 900
-Air
+Air|aerial|airs|aerials
 Indy grab|indy
 Melon grab|melon
 Method air|method
@@ -119,7 +140,7 @@ Slam
 Wipeout
 Shin hit
 Bloody knee
-Scraped elbow
+Scraped elbow|cuts|scratches|cut|scratch
 Skinned knee
 Broken arm
 Broken wrist
@@ -129,12 +150,10 @@ Ambulance
 Paramedics
 Kicker
 Ledge
-Manny pad|manual box
-Flat bar
+Flat bar|flat rail
 Round rail
 Kinked rail|kink rail
 Down rail
-Flat rail
 A-frame|a frame
 Hubba ledge
 Stair set
@@ -185,7 +204,7 @@ Light pole
 Trees
 Shade tree
 Tarp
-Sun
+Sun|sunshine
 Heat
 Wind
 Rain
@@ -200,18 +219,18 @@ Wasps
 Dust
 Dirt
 Gravel
-Rocks
+Rocks|stones|stone
 Sticks
-Litter
+Litter|trash|garbage|rubbish|empty bottles
 Bottle caps
-Soda cans
+Soda cans|cans|empty can
 Energy drink
 Monster Energy|monster
 Red Bull
 Gatorade
 Sports drink
 Slushie
-Ice cream truck
+Ice cream truck|ice cream van
 Ice cream
 Hot dog
 Burger
@@ -226,8 +245,7 @@ Juice box
 Teenagers|teens
 Skateboarders|skateboarder
 Scooter riders
-Inline skaters|inline skater
-Rollerbladers|rollerblader
+Rollerbladers|rollerblader|inline skaters
 Rollerblades|inline skates
 Quad skates
 Mountain bike
@@ -239,15 +257,15 @@ Toddlers
 Big brother
 Little brother
 Older guys
-Pros|pro skater
+Pros|pro skater|professional skater|famous skater|pro skaters|professional skaters
 Filmer
 Locals
 Groms|grom
 Posers|poser
 Spectators|crowd
 Fans
-Security guard
-Police officer|cop
+Security guard|security
+Police officer|cop|police|cops
 Park ranger
 Coach
 Skate lesson
@@ -281,7 +299,7 @@ TikTok
 Selfies
 Livestream
 Skate shoes
-Sneakers
+Sneakers|shoes|trainers
 High tops
 Worn out shoes|shoes with holes
 Shoelaces
@@ -312,9 +330,9 @@ Long hair
 Mullet
 Graphic tee
 Band shirt
-Thrasher shirt|thrasher
+Thrasher shirt|thrasher|thrasher hoodie
 Supreme
-Nike SB
+Nike SB|nike|nikes
 Element
 Santa Cruz
 Powell Peralta
@@ -381,21 +399,17 @@ Lawn chairs
 Folding chair
 Blanket
 Stroller
-Bicycle
 Car
 Minivan
 Parents waiting in cars
 Dog on a leash|leash
 Puppy
 Skate stopper
-Bench seat
-Bleacher seats
-Bathroom|restroom
+Bathroom|restroom|toilets|toilet|restrooms|bathrooms
 Porta potty
-Drinking fountain
 Vending machine
 Lockers
-Map of the park
+Map of the park|map
 Rules sign
 Skate at your own risk sign
 No bikes sign
@@ -414,7 +428,7 @@ Jump ramp
 Shadows
 Dusk
 Moon
-Streetlights
+Streetlights|lamp post|lamp|lamppost|lamp posts
 Night session
 Morning session
 Cheers
@@ -424,12 +438,7 @@ Board tapping
 Hooting
 Yelling
 Screaming
-Rolling sound
-Clacking
-Pop sound
-Grinding noise
 Slapping boards
-Echo
 Friends
 Crew
 Best friends
@@ -438,15 +447,12 @@ Dates
 Group photo
 Videographer
 Smiles
-Bravery
 Fear
 Concentration
 Practice
-Patience
 Learning
-Teaching
-Showing off
-Peer pressure
+Teaching|lessons|skate lessons|lesson|skateboard lessons
+Showing off|show off|show offs
 Waiting your turn
 Snaking
 Dropping in
@@ -463,3 +469,93 @@ Wet concrete
 Fog
 Rainbow
 Sunrise
+Adults|grown ups|men|women
+Old man|old people
+Teenage boys|teen boys
+Babies|baby
+Families|family
+Food|snack food
+Drinks|drink
+Water
+Sky
+Ground|floor
+Pole|poles|metal pole
+Pipe|pipes|metal pipe
+Obstacles|obstacle|obstacle course
+Jacket|jackets|coat|coats
+Bags|bag
+Bushes|bush
+Safety gear|protective gear|pads|padding|safety equipment
+Injured person|hurt people|injured people|people getting hurt
+Broken leg|broken bones|broken bone
+Scars|scar
+Baggy clothes|clothes
+Pants|trousers
+Watch|smartwatch
+Necklace
+Earrings|earring
+Wheelchair|wheelchair skater
+Cat|cats
+Insects|bugs|flies
+Security camera|cctv|cctv camera
+Chewing gum
+Notice board|notice
+Entrance
+Gate|gates
+Table|tables
+Chairs|chair|seating|camp chair
+Cafe
+Shop|store
+Road|street
+Mud
+Crying kid|crying|child crying
+Arguments|argument|fighting|fight
+Asphalt|pavement|tarmac|blacktop
+YouTubers|youtuber|influencer|influencers|vlogger
+Graffiti artist
+Punks|punk|goths|goth|emo|emos
+Foam pit
+Resi ramp|resi
+Loop|loop ramp
+deck|broken skateboard|snapped board|snapped skateboard
+Jump|jumps|jumping
+Flips|flip|flip tricks
+Slope|hill
+Wooden ramp|wood ramp
+Bike lock
+Students|school kids
+skateboard|board|boards|skateboarding
+skaters|skater boy|skater girl|sk8er boi|skating
+bikes|bmx|bmx bike|bicycle|bicycles|push bike
+bmx riders|bmxers|cyclists|cyclist|bike riders|bike rider|bikers|biker
+ramp|skate ramp|skateboard ramp|concrete ramp
+rail|metal rail|railing|metal bar|bar|railings
+manual pad|manny pad
+bench|bench seat
+bleachers|bleacher seats|grandstand|viewing area
+water fountain|drinking fountain
+kids|children|child
+camera|video camera|cameras
+trash can|bin|rubbish bin|garbage can|dustbin|bins
+water bottle|bottle|bottles|plastic bottle|plastic bottles
+concrete|cement
+vans|checkered vans
+prize|trophy|trophies|medal
+chain wallet|chains|chain
+grind|grinding
+box|box jump|boxes
+playground|swings|swing
+falling|someone falling|fall
+sign|warning sign|signs|warning signs
+paint|spray cans
+ramp|rampe
+rail|rale|rial
+scooters|scuter|scuters
+graffiti|grafity
+knee pads|nee pads
+stairs|stares
+ollie|olly|olli
+bowl|bole
+hoodie|hoody
+vans|vanz
+phone|fone

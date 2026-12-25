@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 5,000 more right answers": "Deepword: 5000 respuestas correctas más",
+    "Deepword": "Deepword",
+    "193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.": "Otras 193 preguntas aceptan unas 5000 respuestas nuevas y 30 000 formas más de escribirlas: ciudades del mundo, clubes de fútbol, canciones, películas, dulces, animales y más.",
+    "\"An animal with exactly nine letters\" now counts letters only, so \"polar bear\" is right.": "«Un animal con exactamente nueve letras» ahora cuenta solo las letras, así que «polar bear» es correcta.",
+    "13 questions have clearer wording, like \"Name a brand or company known for a red logo\".": "13 preguntas están escritas con más claridad, como la de nombrar una marca o empresa conocida por su logotipo rojo.",
+    "Battle Royale: see where a shot came from": "Battle Royale: mira de dónde vino el disparo",
+    "Battle Royale": "Battle Royale",
+    "Get hit and a red mark by the crosshair points to where the shot was fired. Below it means behind you.": "Si te dan, una marca roja junto a la mira apunta a donde salió el disparo. Si está abajo, te dispararon por la espalda.",
+    "A harder hit makes a wider mark, and up to four show at once when a fight gets crowded.": "Un golpe más fuerte hace una marca más ancha, y se ven hasta cuatro a la vez cuando la pelea se llena.",
     "Stringwatch: the night starts much sooner": "Stringwatch: la noche empieza mucho antes",
     "Stringwatch": "Stringwatch",
     "On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.": "En un móvil lento, la noche empieza en unos dos tercios del tiempo de antes, sin quedarse congelada al cargar.",

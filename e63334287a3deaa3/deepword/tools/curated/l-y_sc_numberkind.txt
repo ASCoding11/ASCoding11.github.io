@@ -452,6 +452,13 @@ Highly composite number|highly composite
 Constructible number|constructible
 Transfinite number|transfinite
 Pandigital number|pandigital
+whole|hole
+even|evin
+fraction|frackshun
+irrational|irashional
+natural|nachural
+real|reel
+complex|complecks
 
 [drop]
 law of large numbers

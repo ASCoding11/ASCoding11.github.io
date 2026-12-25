@@ -236,6 +236,9 @@ Van|van pattern
 Ticked tabby|ticked
 Rosettes|rosetted
 Bengal|bengal cat
+Black|blak
+White|wite
+Tiger|tigr
 
 [drop]
 color point

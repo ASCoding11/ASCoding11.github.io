@@ -210,6 +210,8 @@ mantle|middle mantle
 stratosphere|stratisphere|stratusphere
 troposphere|trophosphere|tropisphere
 thermosphere|thermisphere
+core|coar
+oceanic crust|oshianic crust
 
 [show]
 moho|Moho

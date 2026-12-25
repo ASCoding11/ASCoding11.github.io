@@ -33,6 +33,19 @@ Sponge
 Tube worm
 Greenland shark
 Oarfish
+Dragonfish
+--- 30
+Frilled shark
+Hagfish
+Sea spider
+King crab
+Fish
+Halibut
+Deep sea anemone
+Spider crab
+Mussel
+Sea slug
+Snailfish
 
 [gem]
 Barreleye
@@ -53,14 +66,14 @@ Deep sea red crab
 Golden crab
 Snow crab
 Vent shrimp|rimicaris
-Stalked barnacle
+Stalked barnacle|barnacle
 Tanaid
 Giant ostracod|gigantocypris
-Deep sea hermit crab
+Deep sea hermit crab|hermit crab
 Vent snail
 Chiton
 Deep sea limpet
-Deep sea scallop
+Deep sea scallop|scallop
 Vent mussel|bathymodiolus
 Giant white clam
 Tusk shell
@@ -73,7 +86,7 @@ Strawberry squid
 Xenoturbella
 Big red jellyfish|tiburonia
 Venus flytrap anemone
-Deep sea anemone
+Deep sea anemone|sea anemone
 Bamboo coral
 Bubblegum coral
 Lophelia|deep sea coral
@@ -213,3 +226,43 @@ Northern prawn|pandalus borealis
 Blue and red shrimp
 Javelin spookfish
 Pricklefish
+Sea slug
+Sponge|sea sponge
+Sea snail|snail
+Shrimp|prawn
+Sea lily|crinoid
+Zombie worm|bone worm
+Tube worm|worm|worms|sea worm
+Stingray|ray
+Monk|monkfish
+Cuvier's beaked whale|beaked whale
+Bigfin squid|magnapinna
+Anglerfish|fish with a light|fish with light on head|anglerfish from nemo|anglar fish
+Fish|deep sea fish
+Crab|deep sea crab|krab
+Shark|deep sea shark|sark
+Jellyfish|deep sea jellyfish
+Dragonfish|deep sea dragonfish
+Speckled Deepwater Scorpionfish|scorpionfish
+Squid|sqid|skwid
+Whale|wale
+Eel|deep sea eel
+Coral|corral
+Blobfish|blob fish
+
+[drop]
+kwang yang asian frog
+lake victoria deepwater catfish
+deep water hap
+deepwater cisco
+deepwater sculpin
+new providence cusk eel
+frogfish
+striated frogfish
+spotfin frogfish
+little dragonfish
+longtail seamoth
+Dragonfish|seamoths
+Dragonfish|sculptured dragonfish
+Dragonfish|sculptured seamoth
+lined wrasse

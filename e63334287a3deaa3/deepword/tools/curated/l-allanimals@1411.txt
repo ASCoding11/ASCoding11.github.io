@@ -33,3 +33,6 @@ Mudskipper
 Dipper
 Whippoorwill
 Barrelfish
+
+[drop]
+leopard

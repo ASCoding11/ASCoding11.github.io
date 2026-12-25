@@ -3129,3 +3129,18 @@ King baboon spider|king spider|king baboon
 kinglet|kinglet bird
 king penguin|king penquin|king pinguin
 king crab|king crabs
+owl|oul
+eel|eal
+bear|bare
+frog|forg
+goat|gote|gaot
+deer|dear|dere
+Bird|berd
+swan|swon
+worm|werm
+lynx|lnyx
+hawk|hauk
+foal|fole
+hare|hair
+king snake|kign snake
+king vulture|king vulcher

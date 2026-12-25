@@ -58,3 +58,4 @@ croquet
 padel
 parkour
 ultimate frisbee
+billiards

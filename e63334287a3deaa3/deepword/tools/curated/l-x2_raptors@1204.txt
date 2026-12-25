@@ -16,12 +16,14 @@ Black kite
 Red kite
 White-tailed eagle
 Philippine eagle
-Cooper's hawk
-Broad-winged hawk
 Prairie falcon
-Great horned owl
 Northern goshawk
-Rough-legged hawk
+Black hawk
+American eagle
+Gray hawk
+Mexican eagle
+Turkey vulture
+Tawny eagle
 
 [gem]
 Ferruginous hawk
@@ -32,7 +34,6 @@ Cinereous vulture
 Himalayan vulture
 
 [add]
-Rough-legged hawk
 altai falcon
 amur falcon
 aplomado falcon
@@ -40,185 +41,31 @@ bicolored hawk
 bicolored sparrowhawk
 chilean hawk
 chinese sparrowhawk
-chocolate boobook
-cinnabar boobook
-cinnabar hawk owl
-cinnamon screech owl
 congo serpent eagle
 cayenne kite
-chaco owl
-choco screech owl
-colima pygmy owl
-colombian screech owl
-costa rican pygmy owl
-central american pygmy owl
-christmas boobook
-christmas island hawk owl
-comoro scops owl
-grand comoro scops owl
-curacao barn owl
-cyprus scops owl
-dusky eagle owl
 falkland caracara
-fulvous owl
-guadalcanal boobook
 guadalupe caracara
-guatemalan pygmy owl
-guatemalan screech owl
-halmahera boobook
-hispaniolan barn owl
 japanese buzzard
 japanese sparrowhawk
-japanese scops owl
 kamchatka sea eagle
 kinabalu serpent eagle
 levant sparrowhawk
-lord howe boobook
-luzon boobook
-luzon hawk owl
-luzon scops owl
-luzon highland scops owl
-luzon lowland scops owl
-magellanic horned owl
-makira boobook
 malagasy crowned eagle
 malagasy harrier
-malay eagle owl
-malay fish owl
-malaita boobook
-manus boobook
-manus masked owl
-mayotte scops owl
-mentawai scops owl
 mexican eagle
-mexican spotted owl
-middle american screech owl
-minahasa masked owl
-mindanao boobook
-mindanao hawk owl
-mindanao scops owl
-mindoro boobook
-mindoro hawk owl
-mindoro scops owl
-moheli scops owl
 moluccan goshawk
 moluccan kestrel
-moluccan boobook
-moluccan masked owl
-moluccan scops owl
-morotai boobook
-negros scops owl
-norfolk island boobook
 nubian vulture
-oaxaca screech owl
-omani owl
 orange breasted falcon
-oriental bay owl
 oriental hobby
-oriental scops owl
 pacific baza
-pacific pygmy owl
-pacific screech owl
-palau owl
-palawan scops owl
-papuan boobook
 papuan harrier
-papuan hawk owl
-pemba scops owl
-pernambuco pygmy owl
-peruvian pygmy owl
-peruvian screech owl
-principe scops owl
-puerto rican owl
-puerto rican screech owl
 puna hawk
-rinjani scops owl
-rio napo screech owl
-rodrigues owl
-romblon boobook
-romblon hawk owl
-roraiman screech owl
-rote boobook
-ryukyu scops owl
-russet boobook
-russet hawk owl
-rusty barred owl
-sandy scops owl
-santa marta screech owl
-sao tome barn owl
-sao tome scops owl
-seram boobook
-seram masked owl
-seram scops owl
-serendib scops owl
 seychelles kestrel
-seychelles scops owl
-siau scops owl
-siberian eagle owl
-sichuan wood owl
-simeulue scops owl
 socotra buzzard
-socotra scops owl
-sokoke scops owl
-sri lanka bay owl
 steppe buzzard
 steppe eagle
-sula scops owl
-sulu boobook
-sulu hawk owl
-sumba boobook
-little sumba hawk owl
-sunda scops owl
-taliabu masked owl
-tamaulipas pygmy owl
-tanimbar boobook
-tasmanian boobook
-tasmanian masked owl
-timor boobook
-togian boobook
-togian hawk owl
-tumbes screech owl
-turkmenian eagle owl
-ural owl
-usambara eagle owl
-west solomons boobook
-wetar scops owl
-xingu screech owl
-yungas pygmy owl
-yungas screech owl
-alagoas screech owl
-albertine owlet
-alor boobook
-amazonian pygmy owl
-anjouan scops owl
-annobon scops owl
-arabian eagle owl
-arabian scops owl
-abyssinian owl
-australasian grass owl
-balsas screech owl
-banggai scops owl
-bermuda saw whet owl
-biak scops owl
-bismarck boobook
-bismarck hawk owl
-camiguin boobook
-camiguin hawk owl
-cebu boobook
-cebu hawk owl
-congo bay owl
-enggano scops owl
-mantanani scops owl
-ngami owlet
-sangihe scops owl
-rufescent screech owl
 vinous breasted sparrowhawk
-ochre bellied boobook
-ochre bellied hawk owl
-ashy faced owl
-buff fronted owl
-buff fronted saw whet owl
-buffy fish owl
 mangrove black hawk
 common black hawk
 semiplumbeous hawk
@@ -238,13 +85,8 @@ Arctic peregrine
 Black eagle
 Grey-bellied goshawk|gray bellied goshawk
 Blue hawk
-Bengal eagle-owl|bengal eagle owl
-Eastern grass owl
 bay winged hawk
 pallid harrier
-pallid scops owl
-itombwe owl
-austral pygmy owl
 Christmas Island goshawk
 Bermuda hawk
 Réunion kestrel|reunion kestrel
@@ -255,3 +97,173 @@ Florida red-shouldered hawk
 California red-shouldered hawk
 Sri Lankan hawk-eagle|ceylon hawk eagle|sri lanka hawk eagle
 Papuan eagle
+Turkey vulture
+
+[drop]
+great horned owl
+snowy owl
+tawny owl
+eagle owl
+great grey owl
+long eared owl
+short eared owl
+northern saw whet owl
+hawk owl
+andaman hawk owl
+new britain boobook
+javan scops owl
+wallaces scops owl
+lesser sunda scops owl
+northern tawny bellied screech owl
+southern tawny bellied screech owl
+chestnut owlet
+javan owlet
+long whiskered owl
+andaman barn owl
+andaman masked owl
+lesser masked owl
+greyish eagle owl
+black banded wood owl
+rufous banded wood owl
+cuban giant owl
+mauritius owl
+reunion owl
+american barn owl
+western barn owl
+eastern barn owl
+australian masked owl
+sooty owl
+lesser sooty owl
+greater sooty owl
+african grass owl
+golden masked owl
+sulawesi masked owl
+madagascar red owl
+northern spotted owl
+himalayan owl
+black and white owl
+black banded owl
+rufous banded owl
+rufous legged owl
+brown wood owl
+african wood owl
+madagascar long eared owl
+southern saw whet owl
+asian barred owlet
+chestnut backed owlet
+red chested owlet
+african barred owlet
+long whiskered owlet
+northern pygmy owl
+eurasian pygmy owl
+ferruginous pygmy owl
+andean pygmy owl
+cuban pygmy owl
+mountain pygmy owl
+eastern screech owl
+western screech owl
+long tufted screech owl
+white throated screech owl
+black capped screech owl
+tawny bellied screech owl
+eurasian scops owl
+indian scops owl
+mountain scops owl
+african scops owl
+philippine scops owl
+sulawesi scops owl
+madagascar scops owl
+andaman scops owl
+nicobar scops owl
+flores scops owl
+reddish scops owl
+white fronted scops owl
+northern white faced owl
+southern white faced owl
+brown fish owl
+tawny fish owl
+rufous fishing owl
+philippine eagle owl
+cape eagle owl
+Rock eagle-owl
+crested owl
+tawny browed owl
+rufous owl
+southern boobook
+brown hawk owl
+philippine hawk owl
+northern boobook
+solomons boobook
+bare legged owl
+jamaican owl
+galapagos short eared owl
+hawaiian short eared owl
+white owl
+lesser horned owl
+white faced scops owl
+baja pygmy owl
+brown boobook
+australian boobook
+red boobook
+andaman boobook
+galapagos barn owl
+lesser antillean barn owl
+cape verde barn owl
+himalayan eagle owl
+cuban screech owl
+australian barn owl
+indian barn owl
+african barn owl
+european barn owl
+eurasian tawny owl
+himalayan wood owl
+california spotted owl
+Eastern grass owl
+great horned
+long eared
+coopers hawk
+broad winged hawk
+rough legged hawk
+stellers sea eagle
+stellers eagle
+martial eagle
+sharp shinned hawk
+harriss hawk
+swainsons hawk
+saker falcon
+crowned eagle
+gyrfalcon
+gyr
+gyr saker
+gyr peregrine
+caracara
+bateleur
+bateleur eagle
+batleur
+long tailed hawk
+long billed vulture
+lesser kestrel
+greater kestrel
+bat hawk
+bat falcon
+crested honey buzzard
+long tailed honey buzzard
+long legged buzzard
+long tailed buzzard
+lizard buzzard
+short tailed hawk
+roadside hawk
+crested eagle
+chaco eagle
+ornate hawk eagle
+changeable hawk eagle
+wallaces hawk eagle
+long crested eagle
+greater spotted eagle
+lesser spotted eagle
+short toed snake eagle
+crested serpent eagle
+lesser fish eagle
+crested goshawk
+long winged harrier
+hooded vulture

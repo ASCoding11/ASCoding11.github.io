@@ -406,6 +406,7 @@ Coca-Cola Raspberry|raspberry coke|coke raspberry
 blueberry muffin tops|muffin tops
 blackberry sage tea|blackberry sage
 blueberry crisp|blueberry streusel
+smoothie|smoothy|smothy
 
 [drop]
 mixed berry glazed donut

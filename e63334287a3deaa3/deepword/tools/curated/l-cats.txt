@@ -329,6 +329,8 @@ tonkinese|blue tonkinese|champagne tonkinese|platinum tonkinese|natural mink ton
 devon rex|cream devon rex
 ocicat|silver ocicat|tawny ocicat|chocolate ocicat
 Russian White, Black, and Tabby|russian black|russian tabby
+tabby|taby|tabbie
+ginger|jinger
 
 [drop]
 # Not breeds.

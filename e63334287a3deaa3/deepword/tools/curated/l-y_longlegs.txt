@@ -160,6 +160,12 @@ Pacific reef heron|eastern reef heron
 Chinese egret|swinhoes egret
 Greater adjutant|adjutant stork
 Crested ibis|japanese crested ibis
+Crane|crain
+Emu|emoo|eemu
+Ibis|ibus
+Cassowary|casuary
+Whooping crane|hooping crane
+Rhea|rea
 
 [drop]
 pink flamingo

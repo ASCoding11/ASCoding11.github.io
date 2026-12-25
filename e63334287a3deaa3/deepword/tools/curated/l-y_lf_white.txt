@@ -572,6 +572,19 @@ Hedwig|harry potters owl
 Lace|lace dress
 Page|page of a book
 Christmas|christmas snow
+Snow|snwo|sonw
+Milk|mikl|mlik|mik
+Teeth|teth
+Sheep|shep
+Eggs|egs|eggz
+Rice|riec|rcie
+Salt|satl
+Cotton|coton
+Swan|swna
+Wall|wal
+Socks|soks
+Chalk|chak|chok
+Ghost|gost
 
 [drop]
 ranch

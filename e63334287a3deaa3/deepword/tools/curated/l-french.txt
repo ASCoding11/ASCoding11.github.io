@@ -98,3 +98,9 @@ madagascar|malagasy republic
 cameroon|kamerun
 switzerland|swisserland
 djibouti|jabouti
+france|frans
+canada|kanada
+senegal|cenegal
+congo|kongo
+cameroon|kameroon
+seychelles|seshells

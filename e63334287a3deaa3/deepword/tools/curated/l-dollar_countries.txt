@@ -2,9 +2,10 @@ list: dollar_countries
 # Curated answers for the list "dollar_countries" (bank file l-dollar_countries.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   357 | Name a country or territory whose money is called the dollar
-# A closed set of 35 countries: the ones with a dollar of their own, the six that share the Eastern Caribbean
-# dollar, and the ones whose everyday money is the US or Australian dollar. Places with a dollar that are not
-# countries (Hong Kong, Bermuda, the Cayman Islands, Puerto Rico) are left out on purpose.
+# A closed set of 37 countries: the ones with a dollar of their own, the six that share the Eastern Caribbean
+# dollar, and the ones whose everyday money is the US, Australian or New Zealand dollar (the Cook Islands and Niue).
+# Places with a dollar that are not countries (Hong Kong, Bermuda, the Cayman Islands, Puerto Rico) are left out on
+# purpose.
 # The eight that people genuinely rarely say are the Pacific island states, East Timor and Dominica: they were
 # hand-written as rare, so they are deep without a line here (the Abyss), and three of them are the gems.
 # Dominica is kept deep for a second reason: on the said list, a typed "Dominican" (meant for the Dominican
@@ -61,7 +62,7 @@ kiribati
 
 [add]
 # Short forms, nicknames, older names and the half of a two-island name that people type on its own. (Not
-# "Barbuda": with it, a typed Bermuda, which is not a country, was offered Antigua and Barbuda.)
+# "Barbuda": it is one slip away from Bermuda, which is an answer of its own.)
 united states|states|us of a
 australia|aus|oz|down under
 new zealand|aotearoa
@@ -103,3 +104,10 @@ Christmas Island|christmas islands|xmas island
 Cocos (Keeling) Islands|cocos islands|cocos island|keeling islands|cocos keeling|cocos
 Tokelau|tokelau islands|tokalau
 Pitcairn Islands|pitcairn|pitcairn island|pitcarin|pitcarin island
+canada|kanada
+australia|ostralia|austrila
+singapore|cingapore
+fiji|figi|feeji
+taiwan|tawain|tywan
+belize|baleze
+el salvador|al salvador

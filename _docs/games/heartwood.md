@@ -134,11 +134,19 @@ at the top, so you always see your character.
     your load goes (`houseNo`); while you stand at a pile the piece needs, the carriers leave it to you (`kept` in
     `core.js`).
   - One piece on the day the hills first open (three for a player who has already had a new camp), then three more
-    every calendar day until 13 have come, two a day until 19 and one a day for the last three (`D.HOUSE.day`), so
-    there is something to build for about ten days. They wait and add up; there is no streak and no countdown, and a
+    every calendar day until 13 have come, two a day until 19 and one a day from then on (`D.HOUSE.day`), so the
+    house itself takes about ten days. They wait and add up; there is no streak and no countdown, and a
     clock turned back gives nothing.
   - Each piece is +1% on every sale for good and stays up in every new camp. With the zip line up, stand at the foot
     of the ladder to ride from the lookout to the sawmill.
+  - **Made over** (`D.HOUSE.over`, since December 2026). When the 22nd piece is up the whole house is made anew, one
+    piece a day in the same order, which is something to do until about day 33. Each is done by the job of the piece
+    `shift` further on, so it is never the job it was the first time, and in the wood or the paint it is given now. It
+    adds 2% on every sale for good, pays ten minutes of income at once (`core.grant`, why `house`) and hangs a lantern
+    of its color on strings in the tree (`M.lanterns`); after the last one the old maple is in bloom
+    (`M.oldMaple(true)`). `th.n` and `th.w` simply count on past 22 to 44, so a save with a finished house goes on
+    from there, one piece on its next day; `core.house.look()` is what each piece is made of now, `over()` how many are
+    made over, `first` is 22 and `all` 44.
   - Helpers and time away never add to it. Events: `plank` (one thing brought, `k` its kind), `dip` (a paint
     chosen), `tap`, `nail` (a nail in or a dab done), `house` (a piece done), `houseNo`, `houseNew`, `houseDay`,
     `climb`, `zip`, `zipEnd`. New pieces only go at the end of `D.HOUSE.parts`, each with a job unlike the one

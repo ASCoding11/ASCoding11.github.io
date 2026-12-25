@@ -154,6 +154,19 @@ Washington Bullets|capitol bullets
 Syracuse Nationals|nationals|nats
 mavericks|mavrics
 raptors|dinos
+celtics|seltics|keltics
+bulls|buls
+mavericks|mavericks dallas|mavrix
+spurs|sa spurs
+thunder|oklahoma thunder
+bucks|bux
+76ers|philly 76ers|76s|philly sixers
+suns|sunz
+raptors|raptors toronto
+pacers|indianapolis pacers
+grizzlies|grizzlys
+jazz|jaz|jass|utah jass
+wizards|wizards washington
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

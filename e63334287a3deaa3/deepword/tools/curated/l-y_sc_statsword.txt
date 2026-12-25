@@ -35,6 +35,49 @@ unlikely
 pictograph
 Excel
 --- 30
+statistics
+bar chart
+graph
+chart
+maximum
+minimum
+high
+low
+tally chart
+Venn diagram
+sample
+population
+odds
+fifty-fifty
+impossible
+possible
+certain
+trend
+ratio
+fraction
+decimal
+lottery
+luck
+deck of cards
+estimate
+prediction
+total
+sum
+increase
+decrease
+variable
+poll
+Gamble
+percentile
+bar
+Add
+count
+most
+least
+pie
+event
+outcome
+frequency table
 
 [gem]
 box-and-whisker plot
@@ -60,7 +103,7 @@ Donut chart|doughnut chart
 Bullet chart
 Gauge chart
 Org chart|organizational chart|organisation chart
-Pareto chart
+Pareto chart|pareto
 Control chart
 Run chart
 Strip plot
@@ -113,7 +156,7 @@ Hypothesis
 Null hypothesis
 Alternative hypothesis
 P-value|p value
-Statistical significance|significant
+Statistical significance|significant|significance
 Significance level|alpha level
 Type I error|type 1 error|false positive
 Type II error|type 2 error|false negative
@@ -121,7 +164,7 @@ Statistical power
 Effect size
 T-test|t test
 Z-test|z test
-Chi-square test|chi squared test
+Chi-square test|chi squared test|chi square
 ANOVA|analysis of variance
 F-test
 Mann-Whitney U test
@@ -329,7 +372,7 @@ Seven Bridges of Konigsberg
 Four color theorem|four colour theorem
 Pie slice|slice
 Sector
-Data collection
+Data collection|collect|collecting data
 Frequency distribution
 Bar diagram
 Pictograph key
@@ -339,8 +382,8 @@ Contingency table
 Cross tabulation|crosstab
 Matrix
 Raw score
-Test score
-Grading curve|curve the grades
+Test score|score|test|scores
+Grading curve|curve the grades|grade|grades
 Margin
 Approximation
 Rounding
@@ -374,7 +417,6 @@ Entropy
 Information theory
 Die|six sided die
 Probability tree
-Spinning top|teetotum
 Dreidel
 Fair coin
 Biased coin
@@ -395,5 +437,52 @@ Percentage change|percent change
 Percent increase
 Percent decrease
 Ratio scale
-Index number
+Index number|index
 Weighted index
+Proportion|proportional
+Column|columns
+Row|rows
+Guess|guessing|guesstimate
+Add|adding|addition
+Divide|dividing|division
+Gap
+Analysis|analyze|analyse|data analysis
+Measure|measurement|measuring
+Maybe|perhaps
+Never
+Always
+Poker
+Equation
+Population pyramid|pyramid
+Highest
+Lowest
+symmetric|symmetrical|symmetry
+bias|biased
+luck|lucky
+maximum|max
+minimum|min
+mode|most common|common
+area graph|area
+x-axis|x
+y-axis|y
+certain|certainty
+Cumulative frequency|cumulative
+weather forecast|weather
+margin of error|error
+box-and-whisker plot|box
+stem-and-leaf plot|stem|leaf
+Ordinal data|ordinal
+Nominal data|nominal
+mean|meen
+mode|moad
+data|dayta
+x-axis|ex axis
+y-axis|why axis
+dice|dise|dyce
+axis|axsis|acsis
+key|kee
+Excel|exel
+
+[drop]
+median of a triangle
+mean value theorem

@@ -414,6 +414,12 @@ great auk|giant auk|auk
 penguin|penquin|pinguin|pengwen|baby penguin
 kakapo|kakapoo|kakapo bird
 Greater rhea|american rhea
+emu|eemu
+chicken|chikin
+rhea|rea
+Southern cassowary|southern casuary
+elephant bird|elefent bird
+Somali ostrich|somali ostridge
 
 [drop]
 Greater rhea|balicassiao

@@ -596,6 +596,11 @@ History club|history
 French club|french
 Spanish club|spanish|spanish class club
 German club|german
+Band|bnad|badn
+Robotics|robotix
+Choir|quire
+Track|trak
+Wrestling|restling
 
 [drop]
 rocketry club

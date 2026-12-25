@@ -32,6 +32,22 @@ Richland
 Kirkland
 Zululand
 Overland
+Lapland
+Zealand
+--- 30
+New England
+Neverland
+Wonderland
+Legoland
+Cumberland
+Rhineland
+Loveland
+Graceland
+Northumberland
+Dreamland
+Tomorrowland
+Gotland
+Heligoland
 
 [gem]
 Jutland
@@ -190,3 +206,33 @@ Norwegian Lapland
 Franconian Switzerland
 Legoland Deutschland
 Finnish Lapland
+Holyland|the holy land
+Van Diemen's Land
+Rupert's Land
+La La Land|la land|lala land
+Swampland|swamp land|swamplands
+Cropland|crop land|croplands
+Shrubland|shrub land|shrublands
+England|inglan|ingland
+Finland|findlend
+Iceland|iselend|iclend
+Switzerland|swissland
+Thailand|tieland|tiland|thighland|tyland|ty land
+Cleveland|clevlend
+Portland|porland
+Oakland|oaklen
+Swaziland|swizeland
+Northern Ireland|north ireland|n ireland
+Sunderland|sunderlend|sundaland|sunderlnd
+Lapland|laplend|laplnd|lappland
+
+[drop]
+danna
+stroma
+palm island
+cavallo iland
+bremen roland
+wooden churches of southern lesser poland
+wolves of vinland
+bank of england
+electricity sector in iceland

@@ -374,7 +374,7 @@ Viera
 Tilo
 Quill
 Sexton Mouse
-Kuromi
+Kuromi|coromi
 Algernon|algernon from flowers for algernon|flowers for algernon
 Reader Rabbit
 Crusader Rabbit
@@ -456,3 +456,11 @@ Reepicheep|repicheep|reapacheep
 Thumper|thumper from bambi
 White Rabbit|alice in wonderland rabbit|the rabbit from alice in wonderland
 Mouse|if you give a mouse a cookie
+Jerry|gerry
+Baloo|baloo the bear|ballou|baloo bear
+Stuart Little|steward little
+Judy Hopps|judy hop
+Roger Rabbit|rodger rabbit|roger rabit
+Fozzie Bear|fozzy|fozy bear
+Miffy|miffie|mify
+Speedy Gonzales|speedy|speedy gonzalas

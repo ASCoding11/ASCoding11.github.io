@@ -459,6 +459,20 @@ space rock|rock|rocks|stones|stone
 rainstorm|storm|thunderstorm
 birds|dead birds
 skydiver|person|people
+rain|rane|rian
+snow|sno
+meteor|meatier
+airplane|airplain|areoplane
+lightning|litening
+ice|ise
+balloon|bloon
+parachute|parashoot
+feather|fethur
+water|wotter
+satellite|satalite
+drone|droan
+fireworks|firwerks|fireworx
+apple|aple
 
 [drop]
 pie

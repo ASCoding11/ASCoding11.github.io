@@ -229,6 +229,16 @@ Boca Raton Bowl|Cheribundi Boca Raton Bowl|Marmot Boca Raton Bowl
 Fenway Bowl|Wasabi Fenway Bowl
 St. Petersburg Bowl|Bitcoin St. Petersburg Bowl|Beef O Brady's St. Petersburg Bowl
 Military Bowl|Go Bowling Military Bowl|Northrop Grumman Military Bowl
+Rose Bowl|rose bole|rose bowl stadium|rosebowl stadium
+Gator Bowl|taxslayer gator bowl
+Holiday Bowl|san diego holiday bowl
+Music City Bowl|music bowl
+Independence Bowl|independant bowl
+New Orleans Bowl|nola bowl|r and l carriers new orleans bowl
+Senior Bowl|reeses senior bowl|reeses bowl
+Cheez-It Bowl|cheez it
+Outback Bowl|outback steakhouse bowl
+New Mexico Bowl|isleta bowl|nm bowl
 
 [drop]
 united bowl

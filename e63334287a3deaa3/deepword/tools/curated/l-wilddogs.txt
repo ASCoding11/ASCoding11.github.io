@@ -355,6 +355,7 @@ Egyptian wolf|egyptian jackal
 Sri Lankan jackal|sri lankan golden jackal
 Rocky Mountain red fox|montane red fox
 Plains coyote|texas plains coyote
+wolf|wofl
 
 [drop]
 # A group name, not an animal.

@@ -259,7 +259,8 @@ Adamstown|adamstwon
 georgetown|george town|georgetwon|gorgetown
 # Capitals of more overseas territories, regions and dependencies (France's overseas regions and collectivities,
 # the Dutch Caribbean, Australia's and Norway's outlying islands, the Northern Marianas, Montserrat) and of
-# breakaway states with a government of their own.
+# breakaway states with a government of their own. (Episkopi Cantonment, the headquarters of the British bases on
+# Cyprus, is an army base, not a city: every question it fits drops it.)
 Basse-Terre|basse terre|bassterre
 Fort-de-France|fort de france
 Cayenne|cayene
@@ -485,6 +486,24 @@ Accra|akra
 Oslo|oslow
 Phnom Penh|nom pen
 Vientiane|veintiane|vientianne|viantiane
+Bangkok|bangcock|bancock
+Beirut|bayroot
+Kabul|cabul
+Kuala Lumpur|quala lumpur|cuala lumpur
+Kuwait City|cuwait|kuwate|quwait
+Helsinki|elsinki
+Hanoi|anoi
+Amsterdam|amstadam
+Cairo|kairo
+Canberra|kanberra
+Seoul|seol
+Oslo|ozlo
+Jerusalem|gerusalem
+Singapore|cingapore
+Jakarta|gakarta
+Oslo|osloe
+Havana|avana
+luxembourg city|luxembug|luxumbourg
 
 [drop]
 # No answer is dropped. These are spellings that came with the data and are not a name of the city (see the rule

@@ -484,6 +484,24 @@ Museum at FIT|fashion museum
 Barnum's American Museum|barnum
 Museum of Comic and Cartoon Art|museum of comic art|comic museum
 American Museum of Natural History|american museum|dinosaur museum
+American Museum of Natural History|nat history museum
+9/11 Memorial & Museum|nine eleven museum
+Intrepid Museum|air space museum
+Madame Tussauds|madame trousseaus
+Brooklyn Museum|museum of brooklyn
+Frick|frick art museum
+Museum of the City of New York|new york city museum|city museum|nyc museum
+Transit Museum|transportation museum
+Children's Museum of Manhattan|childrens museum of nyc
+Museum of Illusions|optical illusion museum
+Cooper Hewitt|design museum
+Museum of the Moving Image|movie museum|film museum
+Museum of Broadway|theater museum
+Jewish Museum|jewish history museum
+Neue Galerie|neue
+Hall of Science|queens science museum|new york science museum
+Museum of Arts and Design|museum of design
+Museum of the American Indian|museum of the native american|national museum of the native american|museum of native americans
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

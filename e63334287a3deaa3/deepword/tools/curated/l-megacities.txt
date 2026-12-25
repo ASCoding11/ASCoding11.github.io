@@ -86,7 +86,9 @@ Dongguan
 Dongguan
 Rhine-Ruhr|Rhein-Ruhr|Rhine-Ruhr region|Rhine-Ruhr metropolitan region
 Pearl River Delta
-# Left out on purpose (under ten million by the usual counts): Chicago, Hong Kong, Singapore, Toronto, Dubai,
+# Hefei passed ten million at the end of 2025 (10.005 million).
+# Left out on purpose (under ten million by the usual counts): Harbin (under ten million
+# since 2021), Chicago, Hong Kong, Singapore, Toronto, Dubai,
 # Washington, Taipei, Kuala Lumpur, Riyadh, Baghdad, Ahmedabad, Hanoi, Dar es Salaam; and Yokohama, Kobe, Incheon,
 # Foshan and Quezon City, which are parts of a megacity but not one on their own; and the Ruhr alone (5 million).
 # --- other names people use: short forms, the wider metro name, older spellings, Spanish names, slips a
@@ -133,6 +135,11 @@ Qingdao
 Linyi
 Hefei|hefei city
 Seoul|soul
+Beijing|beging
+Delhi|new dheli
+Seoul|seol
+Cairo|kairo
+Bangkok|bangcock|bancock
 
 [show]
 # A better name to show for an answer: answer|Shown Name

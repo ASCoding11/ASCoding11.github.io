@@ -68,6 +68,25 @@ munter hitch
 trinity
 half knot
 bend
+Hair knot
+Muscle knot
+Knot in wood
+Nautical knot
+Climbing knot
+Rope knot
+Top knot
+Tight knot
+Loose knot
+Triple knot
+Scout knot
+Diamond knot
+Garlic knot
+Friendship bracelet knot
+Water knot
+Trick knot
+Hanging knot
+Knot in your stomach
+Endless knot
 
 [lure]
 # The famous "odd" names people reach for when they want a rare knot.
@@ -88,7 +107,6 @@ honda knot
 [deep]
 # Hand-written with a high weight, but only specialists say them: climbing, sailing and rare tie knots.
 albright
-water knot
 marlinspike hitch
 spanish bowline
 klemheist
@@ -97,7 +115,6 @@ buntline hitch
 midshipman's hitch
 ashley stopper
 stevedore
-diamond knot
 eldredge
 pratt
 kelvin
@@ -124,13 +141,10 @@ Ground line hitch
 Reverse cow hitch
 Pedigree cow hitch
 Picket line hitch
-Trucker's knot|wagoners hitch
 Jar sling knot
 Hackamore knot
-Bosun's chair|bosuns chair knot
-Spanish windlass
 Marline hitch
-Daisy chain
+Daisy chain|daisy chain knot
 Artillery hitch
 Harness bend
 Alpine butterfly bend
@@ -139,18 +153,14 @@ Double figure eight loop
 Inline figure eight
 Clove hitch on a bight
 Double clove hitch
-Ground line
 Constrictor hitch
 Double constrictor knot
 Transom knot
-Strangle hitch
 Gripping sailor's hitch
-Icicle
 Bowline bend
 Double bowline bend
 Racking bend
 Reever knot
-Ashley's bend
 Simple Simon over
 Simple Simon under
 Triple fisherman's knot
@@ -164,7 +174,6 @@ Non-slip loop knot
 Homer Rhode loop
 Spider twist
 Haywire twist
-Crimp loop
 Tucked blood knot
 Eugene bend
 Seaguar knot
@@ -173,24 +182,19 @@ Shocker knot
 Dropper knot
 Bobber stopper knot
 Hair rig knot|knotless knot
-Water bight
 EDK|offset water knot
 Offset figure eight bend
-Swabisch hitch
 Valdotain tresse|vt hitch
 Michoacan hitch
-Schwabisch hitch
+Schwabisch hitch|swabisch hitch
 Kreuzklem
 Machard hitch
 Heddon knot
-Bachmann knot
 Penberthy knot
 Tensionless hitch|no knot anchor
-Mariner's knot
 Radium release hitch
 Load releasing hitch
 Super munter
-Garda knot
 Alpine clutch
 Double dragon loop
 Bowline on the coil
@@ -200,8 +204,6 @@ Triple crown knot
 Crown sinnet
 King cobra knot
 Snake knot stitch
-Fishtail braid|fishtail weave
-Trilobite weave
 Globe knot
 Pineapple knot
 Double Matthew Walker
@@ -218,17 +220,16 @@ Prolong knot
 Triangle mat
 Ocean plait
 Chain knot
-Plafond knot
-Celtic heart knot
+Plafond knot|plafond
+Celtic heart knot|heart knot
 Friendship knot
 Shamrock knot
 Dragonfly knot
 Agemaki
 Hanamusubi
-Mizuhiki knot
+Mizuhiki knot|mizuhiki
 Awaji knot
-Kumihimo
-Macrame square knot
+Macrame square knot|macrame knot|macrame
 Half square knot|spiral knot
 Lark's head sennit
 Alternating half hitch
@@ -239,7 +240,7 @@ Overhand bead knot
 Bead knot
 Sliding knot
 Adjustable sliding knot
-Friendship bracelet knot
+Friendship bracelet knot|friendship bracelet
 Forward knot
 Backward knot
 Forward backward knot
@@ -247,15 +248,12 @@ Diagonal half hitch
 Horizontal half hitch
 Vertical half hitch
 Cording knot
-Bowtie
 Ian's secure knot
 Double slip knot
 Granny bow
 Reef bow
 Turban knot
 Diagonal knot
-Small knot
-Trinity knot tie
 Atlantic knot
 Truelove knot
 Rose knot
@@ -263,8 +261,8 @@ Hanging knot
 Kent knot
 Shelby knot|pratt shelby
 Bear paw knot
-Ascot knot
-Cravat knot
+Ascot knot|ascot
+Cravat knot|cravat
 Scarf knot
 Parisian knot
 Sailor's hitch
@@ -276,9 +274,7 @@ Topsail halyard bend
 Bucket hitch
 Blackwall hitch
 Double Blackwall hitch
-Cat's paw hitch
 Sheet bend on a bight
-Weaver's hitch
 Netting knot|mesh knot
 Fisherman's net knot
 Hammock hitch
@@ -294,7 +290,6 @@ Masthead knot
 Jury mast hitch
 Bell ringer's knot
 Chain hitch
-Daisy chain knot
 Pile knot
 Post hitch
 Horse hitch
@@ -344,11 +339,8 @@ Bourchier knot
 Dacre knot
 Cinquefoil knot
 Three twist knot
-Borromean rings
-Hopf link
-Whitehead link
 Torus knot
-Pretzel knot
+Pretzel knot|pretzel
 Conway knot
 Kinoshita Terasaka knot
 Perko pair
@@ -356,8 +348,8 @@ Wild knot
 Prime knot
 Satellite knot
 Alternating knot
-Knot in wood|wood knot
-Muscle knot
+Knot in wood|wood knot|tree knot|wood|tree|knot in a tree
+Muscle knot|muscle|back knot|shoulder knot|knot in your back|knot in your neck
 # Other names for knots the list has (first the knot, then the new names).
 square knot|flat knot|hercules knot
 slip knot|running knot|slipped knot
@@ -401,17 +393,17 @@ perfection loop|angler's loop
 bimini twist|bimini
 matthew walker knot|matthew walker
 # Knots the list was missing.
-Double knot
+Double knot|double
 Double overhand knot|double overhand|double overhand stopper
-Celtic knot|celtic knotwork
-Sailor's knot|sailor knot
-Tie knot|necktie knot|neck tie knot
-Hitch
+Celtic knot|celtic knotwork|celtic|keltic knot|seltic knot
+Sailor's knot|sailor knot|sailor
+Tie knot|necktie knot|neck tie knot|tie|necktie
+Hitch|hich
 Bend
 Stopper knot|stopper
 Loop knot|loop
 Half knot
-Chinese knot|chinese knotting|chinese good luck knot|good luck knot
+Chinese knot|chinese knotting|chinese good luck knot|good luck knot|chinese
 Endless knot|eternal knot|mystic knot|pan chang knot|panchang knot
 Trefoil knot|trefoil
 Stafford knot
@@ -421,8 +413,8 @@ Cobra knot|cobra weave|cobra stitch|solomon bar|portuguese sinnet
 Chain sinnet|chain sennit|monkey braid
 French knot
 Packer's knot|butcher's knot
-Halter hitch|halter knot|quick release knot|quick release hitch
-Honda knot|honda|hondo|lasso knot
+Halter hitch|halter knot|quick release knot|quick release hitch|quick release
+Honda knot|honda|hondo|lasso knot|lariat|lasso|lasso loop
 Ian knot|ians knot
 Mooring hitch
 Jug sling hitch|jug sling|bottle sling
@@ -559,9 +551,9 @@ Montesinos knot
 Rational knot
 Two bridge knot
 Cable knot
-Top knot|topknot
+Top knot|topknot|bun|hair bun|man bun
 Bantu knot
-Hair knot
+Hair knot|hair|knot in your hair|knot of hair|tangle|tangled|tangled hair|matted hair
 Red knot
 Great knot
 Live knot
@@ -575,11 +567,11 @@ Black knot
 Bale sling hitch
 Sling hitch
 Basket hitch
-Nautical knot
-Climbing knot
+Nautical knot|nautical
+Climbing knot|climbers knot
 Sailing knot
-Scout knot
-Rope knot
+Scout knot|boy scout knot|boy scout
+Rope knot|rope
 Decorative knot
 Friction knot
 Binding knot
@@ -631,7 +623,6 @@ Reef knot
 Running noose
 Underhand knot
 Shoelace knot
-Bunny ears knot
 Double bow
 Surgeon's shoelace knot
 Turleigh knot
@@ -652,8 +643,6 @@ Alpine coil
 Gasket coil
 Adjustable bend
 Overhand on a bight
-Rabbit ears knot
-Bowline with Yosemite finish
 Munter mule overhand
 Italian hitch
 Swiss prusik
@@ -678,16 +667,11 @@ Fisherman's sliding knot
 Vidalenc knot
 Linwood Taurus knot
 Small Windsor
-Plafond
 Josephine sinnet
 Chinese staircase
-Square knot sinnet
-Viper weave
-Ladder rack
 Endless falls
 Pistil knot
-Garlic knot
-Knot roll
+Garlic knot|garlic knots|garlic bread knot
 Septafoil knot
 Miller Institute knot
 Legendrian knot
@@ -702,8 +686,6 @@ Mutant knot
 Whitehead double
 Chiral knot
 Invertible knot
-Torus link
-Brunnian link
 Encased knot
 Intergrown knot
 Edge knot
@@ -732,21 +714,48 @@ Taiko musubi
 Bunko musubi
 Cho musubi
 Furoshiki knot
-Mizuhiki
 Karate belt knot
 Rosette knot
-Reverse drape
-Fake knot
 Pashmina knot
 Double half hitch
 Picot knot
 Spiral sinnet
-Coachwhipping
-Cockscombing
 Turk's head mat
 Eternity knot
 Witch's knot
 Elf knot|elflock
+Gordian knot|gordian
+Miller's knot|miller knot
+Blood knot|barrel
+Snell knot|snell
+Anchor bend|anchor
+Bachmann hitch|bachmann knot|bachmann
+Garda hitch|garda knot
+Overhand knot|basic knot|regular knot|normal knot|standard knot
+Bow knot|bunny ear knot|bunny ears knot|rabbit ears knot|shoestring|shoestring knot|bowtie|shoelaces|shoe laces
+Improved clinch knot|cinch
+Celtic button knot|button knot
+Yosemite bowline|bowline with yosemite finish
+Icicle hitch|icicle
+Cat's paw|cats paw hitch
+Ashley bend|ashleys bend
+Sheet bend|weavers hitch
+Trucker's hitch|truckers knot
+Mariner's hitch|mariners knot
+Strangle knot|strangle hitch
+Trinity knot|trinity knot tie
+Slip knot|slippery knot
+Fisherman's knot|fishermens knot|fishing line knot
+Noose|nooses
+Figure-eight knot|8 knot|eight knot
+Monkey's fist|monkey knot
+Square knot|squareknot
+Windsor knot|tie windsor
+Triple knot|triple
+Knot in your stomach|stomach knot|stomach|knots in your stomach
+Figure-eight knot|figure ate knot
+Noose|nuse
+Clove hitch|glove hitch
 
 [drop]
 # The one data answer is not a knot.

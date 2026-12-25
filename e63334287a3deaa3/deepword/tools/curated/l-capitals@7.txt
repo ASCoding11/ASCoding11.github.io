@@ -5,3 +5,4 @@ prompt: 7 | Name a capital city
 # Lagos was Nigeria's capital until 1991 (it is Abuja now). It is a hand-written answer, so the list file cannot
 # drop it. Taken out here, and in the two letter prompts it reaches (386 and 388).
 lagos
+episkopi cantonment

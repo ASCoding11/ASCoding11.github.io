@@ -35,6 +35,62 @@ gravity
 rainbow
 gas
 --- 30
+orange
+Space
+Earth
+Moon
+Mercury
+Venus
+Mars
+orbit
+seasons
+spring
+winter
+dawn
+daylight
+Sunshine
+plants
+trees
+Flowers
+clouds
+rain
+desert
+Florida
+California
+heat wave
+weather
+Skin cancer
+sweat
+swimming
+pool
+Swimsuit
+vacation
+umbrella
+shade
+hat
+sunbathe
+tanning bed
+Sunday
+solar flare
+sunspot
+UV rays
+helium
+global warming
+sunny-side up egg
+Here Comes the Sun
+You Are My Sunshine
+Icarus
+Ra
+Superman
+Vampires
+Ball of gas
+happiness
+life
+Gold
+Phoenix Suns
+Milky Way
+NASA
+solar energy
 
 [gem]
 corona
@@ -117,13 +173,13 @@ Sunlight takes 8 minutes
 Distance to the sun
 Size of the sun
 Mass of the sun
-Temperature of the sun
+Temperature of the sun|temperature
 Age of the sun
 Lifespan of the sun
 Sun's death
 Red giant phase
-Closest star
-Star at the center of the solar system
+Closest star|brightest star
+Star at the center of the solar system|center
 Earth's rotation
 Earth's orbit
 Revolving around the sun
@@ -133,7 +189,6 @@ Longest day
 First day of summer
 First day of winter
 Solar term
-Day of the Sun|dia del sol
 Sun dog
 Sun bonnet|sunbonnet
 Sun umbrella
@@ -165,7 +220,7 @@ Summer vacation
 Spring break
 Sunlight
 Sunshine
-Sunbeam
+Sunbeam|beam
 Solar energy
 Solar eclipse
 Total eclipse
@@ -366,7 +421,7 @@ Costa del Sol
 Puerta del Sol
 Sun Records
 Sun Microsystems
-The Sun newspaper|the sun
+The Sun newspaper|the sun|newspaper
 Sunkist
 Sunbeam bread
 Sunoco
@@ -378,7 +433,7 @@ Sundance Kid
 Sun Ra
 Sunny Day Real Estate
 Solaire
-Praise the sun
+Praise the sun|dark souls
 Sunflower seeds
 Sunflower oil
 Sunchoke
@@ -386,13 +441,13 @@ Sundew
 Sun tea jar
 Sunny side up
 Sunrise tequila|tequila sunrise
-Sun cream|suncream
+Sun cream|suncream|lotion
 Sun protection
 Sun damage
 Sunstroke
 Heat exhaustion
 Dehydration
-Skin cancer
+Skin cancer|cancer
 Melanoma
 Wrinkles
 Sun spots on skin|age spots
@@ -501,11 +556,8 @@ Alpha Centauri
 Proxima Centauri
 Star formation
 Nebula
-Supernova
 Black dwarf
 Planetary nebula
-Red dwarf
-Blue giant
 Hertzsprung Russell diagram
 Stellar evolution
 Five billion years
@@ -529,7 +581,6 @@ Sunshine Lollipops
 Sunrise Sunset
 Mr Blue Sky
 Waterloo Sunset
-Sunday Morning
 Soak Up the Sun
 Island in the Sun
 Steal My Sunshine
@@ -550,17 +601,16 @@ Tears of the Sun
 Sun Valley Serenade
 Sunshine Cleaning
 The Sun Also Rises novel
-Sun baby
 Sunshine Carebear|funshine bear
-Super Mario Sunshine
-Pokemon Sun
+Super Mario Sunshine|mario sunshine
+Pokemon Sun|pokemon
 Solgaleo
 Volcarona
 Sunkern
 Sunflora
 Ho Oh
 Groudon
-Sunny weather|sunny
+Sunny weather|sunny|sunny day
 Dog days of summer
 Heat index
 Sun shower
@@ -583,9 +633,9 @@ Rickets
 Snow blindness
 Glare
 Lens flare
-Blinding light
-Don't look at the sun|dont look at the sun
-Eclipse blindness|solar retinopathy
+Blinding light|blinding
+Don't look at the sun|dont look at the sun|don't look at it
+Eclipse blindness|solar retinopathy|eye damage
 Sungazing
 Heliophobia
 Heliophilia
@@ -602,3 +652,67 @@ Ray of sunshine
 Make hay while the sun shines
 Nothing new under the sun
 Place in the sun
+Space|outer space
+Flowers|flower
+Swimsuit|bathing suit|bikini
+Shorts
+Drought
+Ball of gas|ball of fire|ball|sphere|big ball of gas
+NASA
+East|rises in the east
+West|sets in the west
+Time|clock
+Big|huge
+Gold|golden
+June
+July
+August
+Leo
+Vampires|vampire
+Sun Devils|sun devil
+Solar Beam
+The Lion King|circle of life
+Sun-Maid raisins|sun maid
+Teletubbies baby|baby sun|sun baby
+Moon|sun and moon
+fire|flames
+solar flare|flare
+UV rays|uv
+warm|warmth
+bright|brightness
+hot|hotness
+sunburn|burn|burning
+global warming|climate change
+Florida|miami
+Milky Way|galaxy
+revolution|revolve
+yellow dwarf|dwarf star
+telescope with a filter|telescope
+sky|blue sky
+Japan's flag|japan flag
+Argentina's flag|argentina flag
+Uruguay's flag|uruguay flag
+tarot card|tarot
+curtains|blinds
+ice cream melting|ice cream
+smile|smiley face
+crayon drawing|drawing|corner of the page
+Superman|superman's powers
+photosynthesis|growth
+light|lite
+fire|fier|fyre
+sunflower|sunflour
+eclipse|iclipse
+warm|wram
+rays|rayes|raise
+sky|skie|skye
+shadow|shado
+planets|planits
+energy|inergy
+bright|brite
+rainbow|ranebow
+Sunday|day of the sun
+
+[drop]
+lunch
+breakfast

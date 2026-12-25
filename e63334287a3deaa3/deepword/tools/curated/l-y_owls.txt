@@ -143,6 +143,7 @@ Rufous-legged owl|concon
 Morepork|ruru
 Eastern Grass Owl|australian grass owl
 Curaçao barn owl|curacao barn owl
+Eagle owl|egal owl
 
 [drop]
 northern saw whet owl

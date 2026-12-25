@@ -193,6 +193,12 @@ Muay Lao|lao boxing
 Kun Khmer|khmer boxing
 muay thai|thai boxing|thai kickboxing
 soccer|womens football|womens soccer
+rugby|rugbie|rgby
+futsal|futsle
+capoeira|capuera
+karate|carate
+taekwondo|tikwondo
+soccer|futball
 
 [drop]
 savate boxing

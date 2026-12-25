@@ -35,6 +35,17 @@ tetherball
 air hockey
 mini golf
 --- 30
+Martial arts
+bowling
+darts
+archery
+kung fu
+dodgeball
+soccer
+Foosball
+Pro wrestling
+fencing
+rugby
 
 [gem]
 hurling
@@ -111,7 +122,6 @@ rossall hockey
 bando
 box lacrosse
 field lacrosse
-womens lacrosse
 intercrosse
 para ice hockey
 pitch and putt
@@ -149,9 +159,8 @@ bowls
 ten pin bowling|tenpin bowling|bowling
 duckpin bowling
 five pin bowling
-nine pin bowling
+nine pin bowling|kegel
 skittles
-kegel
 curling
 ice stock sport|eisstockschiessen
 kubb
@@ -174,7 +183,7 @@ compound archery
 darts
 steel tip darts
 soft tip darts
-shooting
+shooting|target shooting|gun shooting
 rifle shooting
 pistol shooting
 air rifle
@@ -199,17 +208,17 @@ sabre fencing
 olympic fencing
 wheelchair fencing
 kenjutsu
-hema|historical european martial arts
+hema|historical european martial arts|sword fighting|swordfighting
 longsword fencing
 naginata
 tankendo
 sport chanbara
-lightsaber dueling|lightsaber combat
+lightsaber dueling|lightsaber combat|lightsaber
 buhurt|armored combat
 medieval combat
 jousting
 tent pegging
-eskrima|arnis|kali
+eskrima|arnis|kali|escrima
 silambam
 gatka
 bataireacht
@@ -220,7 +229,7 @@ bokator
 pencak silat
 silat
 vovinam
-krav maga
+krav maga|self defense|self defence
 jeet kune do
 wing chun
 hapkido
@@ -236,14 +245,11 @@ k-1
 glory kickboxing
 dutch kickboxing
 japanese kickboxing
-low kick
 kun khmer|pradal serey
 tomoi
 yaw-yan
-boxe francaise
 olympic boxing
 professional boxing
-womens boxing
 chess boxing
 slap fighting|power slap
 pillow fighting
@@ -276,7 +282,6 @@ seidokaikan
 kajukenbo
 okinawan karate
 sport karate
-kumite
 point fighting|point sparring
 songahm taekwondo
 five animals kung fu
@@ -345,7 +350,7 @@ seven ball
 six ball
 three ball
 cowboy pool
-candlepin bowling
+candlepin bowling|candlestick bowling
 raffa
 sport boules|boules lyonnaises
 washer toss|washers
@@ -354,7 +359,6 @@ archery tag
 bubble soccer|bubble football
 gellyball
 rugby sevens
-tackle football
 arena football
 canadian football
 roller derby
@@ -373,7 +377,7 @@ four square
 two square
 slapball
 timbersports|lumberjack sports
-fitness boxing|boxercise
+fitness boxing|boxercise|punching bag|bag boxing
 cardio kickboxing
 field target
 metallic silhouette shooting
@@ -391,7 +395,6 @@ slingshot shooting
 night golf|glow golf
 nine wicket croquet|backyard croquet
 six wicket croquet
-lawn croquet
 rink hockey|quad hockey
 indoor golf
 wheelchair rugby|murderball
@@ -444,3 +447,52 @@ ring tilting|ring jousting
 kanga cricket
 underwater target shooting
 ki-o-rahi
+Martial arts|martial art
+Pro wrestling|wwe|wrestling
+Foosball|table football|foos ball|table soccer
+Polocrosse
+Sparring
+Batting practice|batting cage|batting cages
+Bicycle polo|cycle polo
+real tennis|court tennis|jeu de paume
+rackets|rackets sport
+jai alai|jai alai cesta punta
+boxing|womens boxing|punching
+football|tackle football
+Kyokushin|kyokushin karate
+Savate|savate boxing|boxe francaise
+Rink bandy|bandy rink
+Brännboll|brannbal
+Slowpitch Softball|softball slowpitch
+croquet|lawn croquet
+karate|kumite
+cricket|womens cricket
+hockey|womens ice hockey
+lacrosse|womens lacrosse
+tennis|tennis doubles
+hockey|hockie
+golf|glof
+squash|skwash
+croquet|crokwet|crokay
+taekwondo|tikwondo
+cricket|kricket
+polo|polow
+karate|carate
+pool|snuker
+football|futball
+
+[drop]
+korbball
+cycle polo
+court tennis
+jeu de paume
+rackets sport
+jai alai cesta punta
+kyokushin karate
+savate boxing
+bandy rink
+brannbal
+candlestick bowling
+softball slowpitch
+womens cricket
+womens ice hockey
