@@ -64,8 +64,25 @@ export default {
       t.same(out.join(), '', 'tabs out of sight');
       t.check(await S(t, () => [...document.querySelectorAll('#tabs [data-tab]')].filter(b => b.offsetWidth).length) >= 8, 'too few tabs to tell');
     } },
+    'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      t.same(await t.eval(() => {
+        const send = (el, o) => !el.dispatchEvent(new WheelEvent('wheel', Object.assign({ bubbles: true, cancelable: true }, o)));
+        const row = document.createElement('div'); row.style.cssText = 'position:fixed;left:0;top:0;width:100px;overflow-x:auto;z-index:9'; row.innerHTML = '<div style="width:400px;height:20px"></div>'; document.body.appendChild(row);
+        const r = [send(document.body, { deltaY: -4, ctrlKey: true }), send(document.body, { deltaX: 60, deltaY: 3 }), send(document.body, { deltaY: 60 }), send(row, { deltaX: 60 }), send(row, { deltaX: -60 })];
+        row.remove(); return r.join();
+      }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
+    } },
+    'the mouse wheel zooms the camera by the size of the step': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const d = await t.eval(() => { const was = Tycoon.zoomBy, got = []; Tycoon.zoomBy = e => { const k = was(e); got.push(k); return k; };
+        [100, 4].forEach(y => document.getElementById('view').dispatchEvent(new WheelEvent('wheel', { deltaY: y, bubbles: true, cancelable: true }))); Tycoon.zoomBy = was; return got; });
+      t.check(d.length === 2 && Math.abs(d[0] - 1.1) < 0.01 && d[1] < 1.01, 'a mouse notch is about 10%, a small trackpad step is small: ' + d);
+    } },
   },
   breaks: [
+    { name: 'every wheel step zooms alike', file: 'js/game.js', find: 'cam.dist * T.zoomBy(e)', put: 'cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)', test: 'the mouse wheel zooms the camera by the size of the step' },
+    { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, scene, camera);', put: '', test: 'looking round for the first time never stops the picture' },
     { name: 'the paint menu hides tabs again', file: 'index.html', find: '#panel.look #tabs{flex-wrap:wrap;overflow:visible;', put: '#panel.look #tabs{', test: 'every menu tab can be clicked beside the car being painted' },
     { name: 'your own work goes to the register', file: 'js/core.js', find: "earn(pay, 'service', byMe ? 'hand' : 'till');", put: "earn(pay, 'service', 'till');", test: 'fixing a car by hand pays you, the mechanic’s work waits in the register' },
