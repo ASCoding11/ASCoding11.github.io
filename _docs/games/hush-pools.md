@@ -197,3 +197,6 @@ reopened straight after, because equipment and upgrades are how you progress her
 name keys, and `signTex()` swaps them for the touch buttons on a phone; only the picture changes, so every browser still
 builds the same level. The keypad shows the numbers you snapped (`#kpHave`, touch only) and is two columns sideways. In
 the lobby you start facing the glowing ring.
+
+**The Menu button on a touch screen (December 2026):** it looks 47 by 25 px but takes a tap up to 12 px around it (`#clock button::after`).
+Keep that space free if the top right corner changes.
