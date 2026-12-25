@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 830 more everyday answers count": "Deepword: ya cuentan 830 respuestas normales más",
+    "Deepword": "Deepword",
+    "Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 20 000 respuestas normales y añadimos las justas que rechazaban.",
+    "New ones include Die Hard for a movie set in California, Shaun of the Dead for one set in Britain and Sausage rolls for a picnic.": "Entre las nuevas están Die Hard como película ambientada en California, Shaun of the Dead como una ambientada en Gran Bretaña y Sausage rolls para un picnic.",
+    "Hogwarts, Central Perk and other made-up places no longer count as a real place where a movie or show is set.": "Hogwarts, Central Perk y otros lugares inventados ya no cuentan como un lugar real donde se ambienta una película o serie.",
     "Hype Cycle Exchange speaks Spanish": "Hype Cycle Exchange habla español",
     "Play Hype Cycle Exchange in Spanish: menus, the Daily Challenge and class games.": "Juega Hype Cycle Exchange en español: menús, el Reto diario y las partidas de clase.",
     "Boxed speaks Spanish": "Boxed ya habla español",
