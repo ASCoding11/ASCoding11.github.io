@@ -1238,7 +1238,7 @@
     function start(){
       if(started)return;started=true;
       if(window.THREE){boot();return}
-      var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      var sc=document.createElement('script');sc.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';sc.integrity='sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu';sc.crossOrigin='anonymous';
       sc.onload=boot;sc.onerror=function(){note.textContent='The 3D viewer could not be loaded. The steps on the right still work.'};
       document.head.appendChild(sc);
     }

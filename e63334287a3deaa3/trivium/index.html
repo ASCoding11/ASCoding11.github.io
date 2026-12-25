@@ -1238,7 +1238,7 @@ function drawQR(el, text){
   if (!el) return;
   const go = () => { try { el.innerHTML = ""; new QRCode(el, {text, width: 160, height: 160, colorDark: "#0D0F2B", colorLight: "#F6F2E7", correctLevel: QRCode.CorrectLevel.M}); } catch(e){ el.hidden = true; } };
   if (window.QRCode) return go();
-  if (!qrLoading){ qrLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  if (!qrLoading){ qrLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.integrity = "sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU"; s.crossOrigin = "anonymous"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   qrLoading.then(go, () => { el.hidden = true; });
 }
 
