@@ -19,6 +19,7 @@
  *
  * Speed: an answer is handed to the page as soon as it starts arriving; saving the copy happens in the background
  * (event.waitUntil), and a file whose ETag / Last-Modified / size matches the saved copy isn't written again.
+ * Room: past LIMIT, the games and sections that haven't been opened for the longest are dropped (see trim).
  * Pages tell it about files they loaded before it was running (the first visit) with a {cache: [urls]} message.
  * Bump VERSION only if the saved files need wiping on every device.
  */
@@ -35,6 +36,11 @@ const CDN = [
   /^https:\/\/www\.gstatic\.com\/firebasejs\//,
   /^https:\/\/fonts\.gstatic\.com\//
 ];
+// A device keeps up to LIMIT bytes. Past that, trim() drops whole folders (a game either opens offline or isn't there), the
+// longest unopened first, until TARGET. Files outside a folder of their own (shared scripts, the shell) and anything opened
+// in the last day always stay.
+const LIMIT = 300e6, TARGET = 220e6, HOUR = 36e5, DAY = 24 * HOUR;
+const USED = 'offline-used', USED_KEY = '/__offline-used';   // a small cache of its own: { folder: when it was last opened, '': the last clear-out }
 const FONT_CSS = /^https:\/\/fonts\.googleapis\.com\/css2?\?/;
 
 // ascoding11.com (Cloudflare Pages) redirects /offline.html to /offline, so shell files are stored under the address
@@ -67,7 +73,57 @@ function kind(url) {
   if (CDN.some((r) => r.test(url.href))) return 'cdn';
   return '';
 }
-function keyOf(url) { const u = new URL(url); u.hash = ''; return u.href; }
+// What a file is saved under. This site's files are the same whatever follows the ?, which is only there to get past the
+// browser's cache (?v=12), so they're saved without it: one copy of each, not one for every version.
+function keyOf(url) { const u = new URL(url); u.hash = ''; if (u.origin === self.location.origin) u.search = ''; return u.href; }
+// The folder a file of this site belongs to: a game's, an Explore place's or a section's; '' for the shared ones.
+function folderOf(path) { const m = /^\/(?:(?:e63334287a3deaa3|explore)\/)?[^/]+\//.exec(path); return m && !/^\/(e63334287a3deaa3|explore|icons)\/$/.test(m[0]) ? m[0] : ''; }
+
+let usedP = null;
+function usedMap() {
+  return usedP || (usedP = caches.open(USED).then((c) => c.match(USED_KEY)).then((r) => (r ? r.json() : {})).catch(() => ({})));
+}
+async function keepUsed(u) { try { await (await caches.open(USED)).put(USED_KEY, new Response(JSON.stringify(u))); } catch (_) { /* storage full */ } }
+// Remembers that a folder is in use (written at most once an hour for each).
+async function note(url) {
+  const f = folderOf(url.pathname); if (!f) return;
+  const u = await usedMap();
+  if (Date.now() - (u[f] || 0) < HOUR) return;
+  u[f] = Date.now();
+  await keepUsed(u);
+}
+// At most once a day (u[''] says when): the browser goes on counting a dropped file for as long as this worker, which has
+// just measured it, is running, so a second look too soon would drop more than it should.
+async function trim() {
+  if (navigator.onLine === false || !(navigator.storage && navigator.storage.estimate)) return;   // never while offline: that's when they're needed
+  try {
+    let over = (await navigator.storage.estimate()).usage;
+    if (!(over > LIMIT)) return;
+    const u = await usedMap();
+    if (Date.now() - (u[''] || 0) < DAY) return;
+    u[''] = Date.now();
+    over -= TARGET;
+    const cache = await caches.open(CACHE), folders = new Map();
+    for (const req of await cache.keys()) {
+      const url = new URL(req.url), f = url.origin === self.location.origin ? folderOf(url.pathname) : '';
+      if (!f) continue;
+      if (!folders.has(f)) folders.set(f, []);
+      folders.get(f).push(req);
+    }
+    // One with no date was saved before dates were kept, and not opened since: those go first.
+    const old = [...folders.keys()].filter((f) => Date.now() - (u[f] || 0) > DAY).sort((a, b) => (u[a] || 0) - (u[b] || 0));
+    for (const f of old) {
+      if (over <= 0) break;
+      for (const req of folders.get(f)) {
+        const res = await cache.match(req, { ignoreVary: true });
+        if (res) over -= (await res.blob()).size;
+        await cache.delete(req, { ignoreVary: true });
+      }
+      delete u[f];
+    }
+    await keepUsed(u);
+  } catch (_) { /* try again another time */ }
+}
 
 // Only whole, plain answers are kept (no errors, redirects, partial ranges or opaque responses).
 function keepable(res) {
@@ -88,6 +144,10 @@ async function save(key, res) {
     const old = await cache.match(key, { ignoreVary: true });
     if (old && same(old, res)) return;
     await cache.put(key, res);
+    // Copies an older version of this worker saved with their ? part.
+    if (!old && new URL(key).origin === self.location.origin) {
+      for (const k of await cache.keys(key, { ignoreSearch: true, ignoreVary: true })) if (k.url !== key) await cache.delete(k, { ignoreVary: true });
+    }
   } catch (_) { /* storage full or the download was cut off: skip */ }
 }
 async function saved(key, opts) {
@@ -110,7 +170,7 @@ async function own(e, nav) {
   try {
     res = await fetch(req);
   } catch (err) {
-    const hit = (await saved(key)) || (await saved(key, { ignoreSearch: true }));
+    const hit = (await saved(key)) || (await saved(req.url)) || (await saved(key, { ignoreSearch: true }));
     if (hit) return hit;
     // A game's own address isn't a file: 404.html sends it on to the home page, which opens the game from its saved copy.
     const word = nav && /^\/([a-z0-9-]{1,40})\/?$/i.exec(new URL(key).pathname), page = word && await saved('/404.html');
@@ -150,7 +210,7 @@ self.addEventListener('fetch', (e) => {
   let url;
   try { url = new URL(req.url); } catch (_) { return; }
   const k = kind(url);
-  if (k === 'own') e.respondWith(own(e, req.mode === 'navigate'));
+  if (k === 'own') { e.respondWith(own(e, req.mode === 'navigate')); e.waitUntil(note(url)); }
   else if (k === 'cdn') e.respondWith(cdn(e, false));
   else if (k === 'font-css') e.respondWith(cdn(e, true));
 });
@@ -165,10 +225,12 @@ self.addEventListener('message', (e) => {
       let url;
       try { url = new URL(u, self.location.origin); } catch (_) { continue; }
       const k = kind(url), key = keyOf(url.href);
+      if (k === 'own') await note(url);
       if (!k || (await saved(key))) continue;
       try {
-        await save(key, await (k === 'own' ? fetch(key) : fetch(key, { mode: 'cors', credentials: 'omit' })));
+        await save(key, await (k === 'own' ? fetch(url.href) : fetch(key, { mode: 'cors', credentials: 'omit' })));
       } catch (_) { /* offline or blocked: skip */ }
     }
+    await trim();
   })());
 });
