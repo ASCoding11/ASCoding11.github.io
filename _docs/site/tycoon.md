@@ -26,6 +26,15 @@ stands still. A game's `audio.js` never calls `resume` or `suspend` itself. `T.o
 listener: after a turn an iPhone first reports the old size and says nothing when the right one is there, so it looks
 again. `T.low()` is the one test for "held sideways" (wider than high, at most 500 px high) and `T.notch()` gives what
 the notch and the home bar take. `T.skipHidden(scene)` keeps three.js from placing hidden objects every frame (about
-half of that work late in the Woodshop and the Garage).
+half of that work late in the Woodshop and the Garage). `T.watchGL(canvas, save, fresh)` is for the two games drawn in 3D:
+when a phone takes the graphics away from a page in the background it saves, and loads the page again if they are not back
+after six seconds of somebody looking (with `fresh` as soon as they are back, for what was painted only on the graphics
+card), once a minute at most.
 
 `node e63334287a3deaa3/tycoon-test.js` runs the tests for this file and `tycoon-shop.js` (283 checks).
+
+`node e63334287a3deaa3/tycoon-phone-test.js [heartwood|motherlode|gearhead] [room|clear|away|gl]` opens the three games on
+small phones in a real browser: `room` checks that the goal box covers nothing and is whole at 320x460, 375x553, 390x844,
+568x320 and 750x340 in both languages, `clear` that you and your car are in sight above it (Garage), `away` that a page out of sight is silent, that nobody walks or drives on by
+himself after a call and that the next touch brings the sound back, `gl` that the picture and the money are back after the
+graphics were lost.
