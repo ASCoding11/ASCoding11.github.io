@@ -79,7 +79,7 @@ Mini Milk
 Nobbly Bobbly
 Screwball cone
 Mr Whippy
-99 Flake|Ninety-nine
+99 Flake|Ninety-nine|99
 Arctic roll
 Wall's Cornetto
 Magnum Classic
@@ -588,3 +588,7 @@ Triple scoop
 Kiddie cone
 Pup cup
 Dog ice cream|Frosty Paws
+Jubbly
+slushie|slush puppy
+ice lolly|lolly|lollies
+ice cream|tub of ice cream

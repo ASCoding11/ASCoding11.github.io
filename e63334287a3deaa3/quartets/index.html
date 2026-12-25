@@ -59,7 +59,7 @@
     <div id="endBox" hidden></div>
   </div>
 </main>
-<script src="/e63334287a3deaa3/wordplay/kit.js"></script>
+<script src="/e63334287a3deaa3/wordplay/kit.js?v=20261225"></script>
 <script src="/e63334287a3deaa3/quartets/puzzles.js"></script>
 <script>
 'use strict';
@@ -89,7 +89,7 @@ const board = $('board'), endBox = $('endBox');
 function groupOf(p, w) { for (let i = 0; i < 4; i++) if (p[i][1].indexOf(w) >= 0) return i; return -1; }
 function save() {
   if (st.mode !== 'daily') return;
-  K.store.set(SLUG + ':day', { day: st.day, idx: st.idx, order: st.order, solved: st.solved, guesses: st.guesses, mistakes: st.mistakes, done: st.done, win: st.win, t0: st.t0, t1: st.t1 });
+  K.Daily.put(SLUG, { day: st.day, idx: st.idx, order: st.order, solved: st.solved, guesses: st.guesses, mistakes: st.mistakes, done: st.done, win: st.win, t0: st.t0, t1: st.t1 });
 }
 function fresh(idx, seed) {
   const words = [].concat(...P[idx].map(g => g[1]));
@@ -266,7 +266,7 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('resize', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
-setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown(); if (st && st.mode === 'daily' && st.day !== K.today() && !busy && !st.sel.length) start('daily'); }, 1000);
+setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + K.countdown(); if (st && st.mode === 'daily' && K.Daily.due(st.day, st.done, st.t0) && !busy && !st.sel.length) start('daily'); }, 1000);
 start('daily');
 if (navigator.webdriver) window.__qt = {
   get st() { return st; }, get busy() { return busy; }, start, submit, toggle, P,

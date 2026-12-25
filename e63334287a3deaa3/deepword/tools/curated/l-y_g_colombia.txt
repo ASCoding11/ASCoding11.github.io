@@ -32,3 +32,10 @@ Barichara
 Villa de Leyva
 Zipaquira
 Mompox
+
+[add]
+Sabaneta
+Minca
+Taganga
+Guadalajara de Buga|Buga
+Girardot City|Girardot

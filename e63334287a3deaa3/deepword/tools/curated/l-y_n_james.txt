@@ -32,6 +32,9 @@ James Naismith
 James McAvoy
 Jimmy Buffett
 James Marsden
+James Blunt
+Jimmy Carr
+--- 30
 
 [gem]
 James Watt
@@ -641,6 +644,11 @@ Diamond Jim Brady|james buchanan brady
 Catfish Hunter|jim hunter
 Hacksaw Jim Duggan|jim duggan
 Superfly Jimmy Snuka|jimmy snuka
+Jim Davidson
+Jim Bowen
+James Hewitt
+James Anderson|Jimmy Anderson
+James I|King James|King James I
 
 [drop]
 jimin

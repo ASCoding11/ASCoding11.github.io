@@ -33,3 +33,9 @@ Abergavenny
 Machynlleth
 Blaenau Ffestiniog
 Laugharne
+
+[add]
+Menai Bridge
+Cowbridge
+Mumbles|The Mumbles
+Llanfairpwllgwyngyll|Llanfairpwll

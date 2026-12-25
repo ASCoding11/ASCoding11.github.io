@@ -117,6 +117,38 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.90', title: 'Battle Royale: online bots find the stairs too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Bots in online Duos and Trios now use stairs, doors and balconies, the way practice bots already do.',
+      'Your bot team-mate no longer gets stuck upstairs, and rival bots turn up better armed.']},
+    {date: '2026-12-25', version: '2.233.89', title: 'Daedalus: whiteboard lists are readable in Light mode', kind: 'fix',
+     items: [
+      'The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.']},
+    {date: '2026-12-25', version: '2.233.88', title: 'Daily puzzles: midnight no longer takes your puzzle', kind: 'fix',
+     tags: ['Daily Puzzles'], items: [
+      'Still solving at midnight? Your puzzle stays until you finish it, and it counts for the day you started.',
+      'Win it after midnight and your streak goes up by one instead of dropping back to 1.',
+      'A puzzle left open in another tab can no longer end your streak or replace the new day\'s puzzle.']},
+    {date: '2026-12-25', version: '2.233.87', title: 'Deepword: 1,300 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 25,000 normal guesses, then added the fair ones they refused.',
+      'New ones include David Beckham for the sports Hall of Fame, Goodfellas for a movie set in New York and Twilight for a book series.',
+      'A few wrong answers are out, like ketchup as something you sprinkle on food.']},
+    {date: '2026-12-25', version: '2.233.86', title: 'Productivity and Web Apps: every project is now listed at the top', kind: 'fix',
+     items: [
+      'Click Docket, Prompted, Canvas Wrapped or any other name and the page jumps straight to it, so you no longer have to scroll to find out what is there.']},
+    {date: '2026-12-25', version: '2.233.85', title: 'Tap Play early and it still counts', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a slow connection, tap a menu button the moment you see it: 2048, Slither Snake, Rimshot, Smash Dudes, Lokop, Sumo Duel and Sandspike now remember the tap and start by themselves.',
+      'Geometry Run, Glidepuck, Tank Duel, Melon Merge, Hunch, Stackfall and the phone page do the same.',
+      'A small note tells you the game is still loading, so you know your tap was heard.']},
+    {date: '2026-12-25', version: '2.233.84', title: 'Mistyped addresses: the Page not found screen now suggests the right page', kind: 'fix',
+     items: [
+      'Type /dockett by mistake and it offers you Docket. It works for the study tools, the Explore places and the public games.']},
+    {date: '2026-12-25', version: '2.233.83', title: 'Prompted: bring your essays to a new computer', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'The start screen now has a Restore from backup button, so you can load your saved schools and drafts before adding anything.',
+      'Pick the wrong file and it tells you which one to look for.']},
     {date: '2026-12-25', version: '2.233.82', title: 'Blockstorm loadouts speak Spanish', kind: 'fix',
      tags: ['Blockstorm', 'Español'], items: [
       'Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.']},

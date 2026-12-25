@@ -43,6 +43,11 @@ Credits are only ever earned by driving; nothing is for real money.
   race. Rivals drive the same cars and tyres through `DR.step`. Rookie, Pro and Ace differ in how well they drive
   (`BRAIN`, and `EVEN` for a circuit that suits people more or less than it suits them) and in how many of your
   garage parts they get too: none, half or all of them. **Nobody is ever sped up for being behind.**
+  `EVEN` touches only the rivals, not the test driver in your seat. December 2026: it eases Pro on the pass, the city and
+  the lake so a practised player in the first car with no parts wins about half of the Pro races on all six circuits (it was
+  none on the lake), and eases Ace so that car can win there at all (race-lab's best driver won 0 of 72 in it). Ace is still the hardest everywhere.
+  Rustwater Dock's Ace is not eased: race-check's R5 wants 75 km/h laps from it and it has nothing to spare. On the lake, easing
+  Rookie under 0.87 leaves some of them never using boost (R16). Measure with `tests/race-lab.js`, 24 races or more: 12 is noise.
   The quicker rivals tend to start further up, but not in order, so they have cars to pass, and they use boost to get by as
   well as on the way out of a bend. Lined up fastest first they strung out from the first corner. A rival stopped nose to
   tail behind a parked car backs straight off to about 13 m and then swings round it (`A.wall`): with 10 m it can't turn

@@ -1941,3 +1941,8 @@ Biscuits de Reims
 Petits fours secs
 Mignardises
 Macarons Ladurée
+Baguette|french stick|french bread
+Gratin dauphinois|dauphinoise potatoes
+Crepe|pancakes
+Profiterole|choux bun|choux buns
+Wine|red wine

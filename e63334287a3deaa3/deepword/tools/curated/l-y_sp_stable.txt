@@ -122,7 +122,7 @@ Turnout blanket|turnout rug
 Cooler|wool cooler
 Quarter sheet
 Exercise sheet
-Stable rug|horse rug
+Stable rug|horse rug|rug
 Polo wraps
 Standing wraps|stable wraps
 Splint boots
@@ -181,7 +181,7 @@ Feed bags
 Grain bin
 Hay barn
 Indoor arena
-Outdoor arena
+Outdoor arena|manege
 Dressage arena|dressage letters
 Riding ring
 Mirror|arena mirror
@@ -737,3 +737,13 @@ Snap hooks
 Carabiner
 Trail map
 Trail markers
+Hi vis|high vis|hi vis vest
+Bedding
+Tack
+halter|headcollar|head collar
+helmet|hard hat
+crop|whip
+peppermints|polo mints
+sugar cubes|sugar lumps
+poop|muck|dung
+shovel|fork

@@ -103,6 +103,24 @@
     'That room is full ({n} players). Try another code.': 'Esa sala está llena ({n} jugadores). Prueba con otro código.',
     'Could not reach the game server. Check your connection, or play the Daily or Practice.': 'No se pudo conectar con el servidor del juego. Revisa tu conexión, o juega el Diario o la Práctica.',
     "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play the Daily or Practice.": 'No se pudo conectar con la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede que la bloquee; prueba otra red, o juega el Diario o la Práctica.',
+    // Deepword Unlimited (pass.js)
+    "Today's dive is done: {m}. A new one opens at midnight.": 'Ya buceaste hoy: {m}. El próximo se abre a medianoche.',
+    'Keep diving': 'Sigue buceando', 'The Daily Dive is free, once a day. Unlimited opens the rest.': 'El Buceo diario es gratis, una vez al día. Unlimited abre lo demás.',
+    'Practice dives, as many as you like, on any topic': 'Buceos de práctica, todos los que quieras, de cualquier tema',
+    'The last 30 Daily Dives, to replay any time': 'Los últimos 30 Buceos diarios, para repetirlos cuando quieras',
+    'On your phone and your computer, with your Google account': 'En tu teléfono y tu computadora, con tu cuenta de Google',
+    'Paid once. Not a subscription.': 'Un solo pago. No es una suscripción.', 'Sign in with Google': 'Entrar con Google', 'Get Unlimited · {p}': 'Conseguir Unlimited · {p}',
+    'One moment…': 'Un momento…', 'Back to the menu': 'Volver al menú', 'Terms': 'Términos', 'Help with a payment': 'Ayuda con un pago',
+    'Under 18? Ask a parent or guardian before you buy. All sales are final. ·': '¿Tienes menos de 18? Pregúntale a tu madre, tu padre o tu tutor antes de comprar. Todas las ventas son definitivas. ·',
+    "You've got Unlimited": 'Ya tienes Unlimited', 'Practice and Past dives are open, on every device where you sign in.': 'La Práctica y los Buceos anteriores están abiertos, en cada dispositivo donde entres.',
+    'Start diving': 'Empezar a bucear', 'Almost there': 'Ya casi', 'Adding Unlimited to your account…': 'Agregando Unlimited a tu cuenta…', 'Nothing was charged.': 'No se cobró nada.',
+    'Signed in as {e}.': 'Entraste como {e}.', 'Ready. Press Sign in again.': 'Listo. Toca Entrar otra vez.', 'Sign in with the account you paid with, and Unlimited will be there.': 'Entra con la cuenta con la que pagaste y Unlimited va a estar ahí.',
+    "It's taking longer than usual. Reload this page in a minute. If it still isn't here, use Help with a payment below and we'll sort it out.": 'Está tardando más de lo normal. Recarga esta página en un minuto. Si todavía no aparece, usa Ayuda con un pago aquí abajo y lo resolvemos.',
+    'The shop isn’t open yet.': 'La tienda todavía no está abierta.', 'Something went wrong. Try again in a minute.': 'Algo salió mal. Prueba de nuevo en un minuto.',
+    'Couldn’t start checkout. Try again in a minute.': 'No se pudo abrir el pago. Prueba de nuevo en un minuto.', 'That’s a lot of clicks. Wait a minute and try again.': 'Son muchos toques. Espera un minuto y prueba de nuevo.',
+    'Your browser blocked the sign-in window. Allow pop-ups for this site and try again.': 'Tu navegador bloqueó la ventana para entrar. Permite las ventanas emergentes de este sitio y prueba de nuevo.',
+    "Couldn't reach Google. Check your connection and try again.": 'No se pudo conectar con Google. Revisa tu conexión y prueba de nuevo.', "Sign-in didn't work. Please try again.": 'No se pudo entrar. Prueba de nuevo.',
+    "Couldn't load sign-in. Check your connection.": 'No se pudo cargar el inicio de sesión. Revisa tu conexión.',
     'Signing in to the game server timed out. Check your connection.': 'Se tardó demasiado en entrar al servidor del juego. Revisa tu conexión.'
   });
   // Paragraphs with bold words inside are swapped whole (they carry data-i18n-html and data-noi18n).

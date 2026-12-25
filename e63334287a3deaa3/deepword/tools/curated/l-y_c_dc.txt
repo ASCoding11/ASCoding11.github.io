@@ -43,3 +43,8 @@ Bat-Mite
 Hawkgirl
 Zatanna
 Booster Gold
+
+[add]
+Lobo
+Hush
+General Zod|Zod

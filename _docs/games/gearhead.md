@@ -376,7 +376,9 @@ level 4 each kind comes in four of the ten colours (`pickColour`), so a long vis
       minute, or you are driving its parts), else the pad to save for, with a bar, once you can pay for it within a
       minute, else crates waiting in the old barn, else a job there is time for; with one of the last three there,
       the next build and its price stand in small print under the goal (`#gNext`), with a small arrow of its own
-      (straight there, not round the walls) once you can pay for it (`nextAt`). During a race only the arrow is
+      (straight there, not round the walls) once you can pay for it (`nextAt`), when it turns green and says "Ready to
+      buy: <pad>, <price>". The barn is never on two lines: while the goal itself is about it (`barn22`, `barn39`), the
+      second line is the pad or the job. During a race only the arrow is
       left. The race clock, toasts and (on an upright phone) the prompt take their place from the box's measured
       height (`--boxb`, `--boxt`), so nothing covers it. A done objective ticks, flashes and flies its reward coins
       into the cash. After all 41 (and beside the last one) the pad line is "Next: <pad> 72%", or the next Grand
