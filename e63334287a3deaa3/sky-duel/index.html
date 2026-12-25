@@ -1429,7 +1429,8 @@ function applyState(e,a,ts,now){
   // a: x y z h p r speed flags hull kills deaths
   if(!finN(a[0])||!finN(a[1])||!finN(a[2]))return;
   const f=a[7]|0,was=e.alive;e.speed=numIn(a[6],0,400,100);e.firing=!!(f&1);e.boosting=!!(f&2);e.rolling=!!(f&4);e.alive=!!(f&8)&&!e.out;e.shield=f&16?.3:0;e.grace=f&64?.3:0;if(e.alive&&!was)e.spawnT=G.time;
-  e.hp=numIn(a[8],0,100,100);e.kills=numIn(a[9],0,999,0)|0;e.deaths=numIn(a[10],0,999,0)|0;
+  e.hp=numIn(a[8],0,100,100);const k=numIn(a[9],0,999,0)|0,d=numIn(a[10],0,999,0)|0;
+  if(!rateDue||(k>=e.kills&&d>=e.deaths)){e.kills=k;e.deaths=d}   // (lower while the last match is still to be rated: that's the next one's score)
   pushSnap(e,ts,clamp(a[0],-4000,4000),clamp(a[1],-50,3000),clamp(a[2],-4000,4000),numIn(a[3],-7,7,0),numIn(a[4],-2,2,0),numIn(a[5],-7,7,0),now);
 }
 function onNode(uid,v){

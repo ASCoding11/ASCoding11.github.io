@@ -61,6 +61,17 @@ for (const [how, away] of [['who closes the page', b => b.reload()], ['who goes 
     if (how.includes('closes')) { await openGame(b, 'sky-duel'); ok(await join(b, code), 'Ben could not come back in'); }
     ok(await until(async () => await games() === was + 1, 30000), `rated games: ${was} before, ${await games()} after`); await sleep(5000); ok(await games() === was + 1, `rated ${await games() - was} times`);
   });
+test('sky-duel: when the next match starts at once, the last one is rated by its own scores', { game: 'sky-duel', players: 3 }, async ({ ps: [a, b, c], ok }) => {
+  await begin([a, b, c]); ok(await a.eval(() => __skd.G.rs.md) === 1, 'not everyone for themselves');
+  await b.eval(() => { const was = BackRoomElo.report; window.__sent = []; BackRoomElo.report = function (m) { __sent.push(m); return was.apply(this, arguments); }; });
+  await a.eval(() => { __skd.G.me.kills = 9; }); await b.eval(() => { __skd.G.me.kills = 4; });
+  ok(await until(() => b.eval(u => (__skd.G.ents.get(u) || {}).kills === 9, a.uid), 8000, 50), "Ben never saw Ann's nine");
+  ok(await until(() => c.eval(() => { if (!__skd.G.ended) __skd.G.me.kills = 99; return __skd.G.phase === 'end'; }), 20000, 50), 'the match did not end for Cy');
+  for (const p of [a, b]) if (!ok(await until(() => p.eval(() => __skd.G.phase === 'end'), 12000, 20), 'the match did not end for everyone')) return;
+  await click(a, 'again'); ok(await until(() => b.eval(() => __sent.length), 5000, 50), 'never rated');
+  const [m] = await b.eval(() => __sent), against = u => (m.opp.find(o => o.u === u) || {}).s;
+  ok(against(a.uid) === 0 && against(c.uid) === 0, `Ben (4) against Ann (9): ${against(a.uid)}, against Cy who won: ${against(c.uid)}`);
+});
 // Leaving a match after 45 seconds is last place; a page that is back in the same match gets that back, and the match is rated once, at its end.
 for (const how of ['reloads', 'was put away and shown again']) test(`shell-crackers: a player who ${how} during a match doesn't pay for leaving, and is rated once at the end`, { game: 'shell-crackers', players: 2 }, async ({ ps: [a, b], ok, code }) => {
   const rank = () => b.eval(() => [__sc.rank.g, Math.round(__sc.rank.r)]), saved = () => b.eval(async () => { const v = (await __sc.Net.db.ref('rooms/sc-ratings/players/' + __sc.Net.uid).once('value')).val(); return v ? [v.g, v.r] : [0, 0]; });
