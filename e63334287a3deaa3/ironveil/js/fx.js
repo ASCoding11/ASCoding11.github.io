@@ -138,17 +138,18 @@
     const n = Math.max(1, Math.floor(9000 * MO.R.Q.rain * MO.mood.rain)), g = quad(), seed = new Float32Array(n * 4); for (let i = 0; i < n * 4; i++) seed[i] = Math.random();
     g.setAttribute('aSeed', new THREE.InstancedBufferAttribute(seed, 4)); g.instanceCount = n;
     const dry = []; for (let i = 0; i < NDRY; i++) dry.push(new THREE.Vector4(1e6, 1e6, 1e6, 1e6));
-    rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 } },
-      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[${NDRY}]; uniform float uDryY; varying float vA; varying vec2 vUv;
+    rain = F.rain = new THREE.Mesh(g, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, uniforms: { uTime: MO.shared.uTime, uDry: { value: dry }, uDryY: { value: 6 }, uK: { value: 1 }, uPy: { value: 0.0028 } },
+      vertexShader: `attribute vec4 aSeed; uniform float uTime; uniform vec4 uDry[${NDRY}]; uniform float uDryY, uPy; varying float vA; varying vec2 vUv;
         void main(){ vec3 box = vec3(30.0, 20.0, 30.0), vel = vec3(2.6, -(17.0 + 5.0 * aSeed.w), 0.9);
           vec3 p = aSeed.xyz * box + vel * uTime; p = mod(p - cameraPosition + 0.5 * box, box) - 0.5 * box + cameraPosition;
           float a = 1.0; for (int i = 0; i < ${NDRY}; i++) { if (p.x > uDry[i].x && p.x < uDry[i].z && p.z > uDry[i].y && p.z < uDry[i].w && p.y < uDryY) a = 0.0; } if (p.y < 0.0) a = 0.0;
           vec4 mv = viewMatrix * vec4(p, 1.0); vec3 vv = (viewMatrix * vec4(normalize(vel), 0.0)).xyz; vec2 d = normalize(vv.xy + vec2(1e-5));
-          float len = 0.38 + 0.25 * aSeed.w, w = max(0.006, -mv.z * 0.0011);
+          float len = 0.38 + 0.25 * aSeed.w, w = max(0.006, -mv.z * uPy * 1.5 / projectionMatrix[1][1]);      // (never thinner than a pixel and a half, and fainter for it: thinner, a drop was a dotted line)
           mv.xy += d * position.y * len + vec2(-d.y, d.x) * position.x * w; gl_Position = projectionMatrix * mv;
           vA = a * (0.006 / w) * smoothstep(0.3, 1.4, -mv.z) * smoothstep(15.0, 9.0, -mv.z) * (0.5 + 0.5 * aSeed.w); vUv = position.xy + 0.5; }`,
-      fragmentShader: 'precision highp float; uniform float uK; varying float vA; varying vec2 vUv; void main(){ float a = (1.0 - abs(vUv.x - 0.5) * 2.0) * smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.6, vUv.y); gl_FragColor = vec4(vec3(0.42, 0.52, 0.7) * a * vA * 0.6 * uK, 1.0); }' }));
-    rain.frustumCulled = false; rain.renderOrder = 18; S.add(rain);      // (0.4 of the brightness it was written with, December 2026, when it first drew at all: the world was to look less wet)
+      fragmentShader: 'precision highp float; uniform float uK; varying float vA; varying vec2 vUv; void main(){ float a = max(0.0, 1.0 - abs(vUv.x - 0.5) * 2.0) * smoothstep(0.0, 0.3, vUv.y) * smoothstep(1.0, 0.6, vUv.y); gl_FragColor = vec4(vec3(0.42, 0.52, 0.7) * a * vA * 0.48 * uK, 1.0); }' }));
+    // (max, above: at the edge of a thin streak the card works vUv out just past the side of it, where this went below nothing and took light away: a row of black dots down every drop until 25 December 2026)
+    rain.frustumCulled = false; rain.renderOrder = 18; S.add(rain);      // (0.4 of the brightness it was written with, December 2026, when it first drew at all: the world was to look less wet; 0.32 since 25 December 2026, when the black dots that had cancelled part of it went)
     MO.on('reflect', (on) => { rain.visible = !on; add.mesh.visible = !on; });
     // --- bullet holes and scorch marks (DN, above)
     const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(new Float32Array(DN * 12), 3)); dg.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(DN * 8), 2)); dg.setAttribute('aD', new THREE.BufferAttribute(new Float32Array(DN * 16), 4));
@@ -331,6 +332,7 @@
         const fl = MO.phys.floor(s.p.x, s.p.y + 0.3, s.p.z, 0.02) + 0.006; if (s.p.y < fl) { s.p.y = fl; s.v.y *= -0.38; s.v.x *= 0.55; s.v.z *= 0.55; s.w.multiplyScalar(0.5); s.b++; if (s.b === 1) MO.audio && MO.audio.play('shell', { x: s.p.x, y: s.p.y, z: s.p.z, vol: 0.5 }); if (s.b >= 4) E.set(Math.PI / 2, R01() * 6, 0), s.q.setFromEuler(E); } }
       if (s.life <= 0) s.p.y = -50; M4.compose(s.p, s.q, SC); m.setMatrixAt(i, M4); }
     if (any) m.instanceMatrix.needsUpdate = true; m.visible = any; }
+    rain.material.uniforms.uPy.value = 2 / (MO.R.h || 720);      // (a pixel's height, for the rain's streaks)
     // rain splashes around the player: little crowns where drops land
     splashT += dt; const pp = MO.player.pos;
     const every = 0.012 / MO.mood.rain;
