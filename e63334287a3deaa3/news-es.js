@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Phone instructions for phone players": "Instrucciones de móvil para quien juega en móvil",
+    "Phones": "Móviles",
+    "Battle Royale, Backrooms, Props vs Hunters and Updraft now list the buttons on your screen, not keyboard keys.": "Battle Royale, Backrooms, Props vs Hunters y Updraft ahora muestran los botones de tu pantalla, no teclas.",
+    "Golf Tour, Dark Splash and Yardstick say tap where they said click or press a key.": "Golf Tour, Dark Splash y Yardstick dicen tocar donde decían hacer clic o pulsar una tecla.",
+    "The TAB button in Blockstorm and Shell Crackers is now a scoreboard icon, and Showdown's buttons drop their key letters.": "El botón TAB de Blockstorm y Shell Crackers ahora es un icono de marcador, y los botones de Showdown pierden las letras de teclas.",
     "Rumble Karts: no more leaving by accident": "Rumble Karts: se acabó salir sin querer",
     "Phones": "Móviles",
     "On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.": "En el móvil, Salir queda cerca del pulgar y terminaba la partida con un toque. Ahora pide un segundo toque.",

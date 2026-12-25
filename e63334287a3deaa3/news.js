@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.213.3', title: 'Phone instructions for phone players', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Battle Royale, Backrooms, Props vs Hunters and Updraft now list the buttons on your screen, not keyboard keys.',
+      'Golf Tour, Dark Splash and Yardstick say tap where they said click or press a key.',
+      'The TAB button in Blockstorm and Shell Crackers is now a scoreboard icon, and Showdown\'s buttons drop their key letters.']},
     {date: '2026-12-24', version: '2.213.2', title: 'Rumble Karts: no more leaving by accident', kind: 'fix',
      tags: ['Phones'], items: [
       'On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.',
