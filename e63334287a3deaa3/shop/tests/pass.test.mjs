@@ -83,6 +83,41 @@ const tests = [
     // A test payment sent while the live key is set gives nothing.
     await ask(BOB, LIVE); assert.ok((await hook('checkout.session.completed', paid('c'), LIVE, { livemode: false })).data.unclaimed);
     assert.equal(doc('entitlements/' + BOB), null);
+  }],
+  ['paid for twice: refunding either payment keeps the pass, refunding both takes it', async () => {
+    const refund = (s, part) => hook('charge.refunded', { payment_intent: s.payment_intent, amount: 399, amount_refunded: part || 399 }, LIVE);
+    const dispute = (s, type, status) => hook('charge.dispute.' + type, { payment_intent: s.payment_intent, status }, LIVE);
+    const has = () => !!((doc('entitlements/' + ALICE) || {}).items || {})[SKU], status = (s) => doc('orders/' + s.id).status;
+    async function twice() {
+      fresh(true);
+      await ask(ALICE, LIVE); const a = paid('a'), b = paid('b');
+      assert.equal((await hook('checkout.session.completed', a, LIVE)).data.granted, SKU);
+      assert.equal((await hook('checkout.session.completed', b, LIVE)).data.duplicate, SKU);
+      assert.equal(status(b), 'duplicate');
+      return [a, b];
+    }
+    for (const first of [0, 1]) {
+      const two = await twice(), x = two[first], y = two[1 - first];
+      await refund(x); await refund(x);
+      assert.ok(has(), 'the other payment still stands'); assert.equal(status(x), 'refunded');
+      assert.equal(status(y), 'credited', 'and is no longer one to refund');
+      await refund(y); assert.ok(!has(), 'both refunded'); assert.equal(status(y), 'refunded');
+    }
+    // A chargeback on the first: kept while it is open, and once it is won there are two payments again.
+    let [a, b] = await twice();
+    await dispute(a, 'created', 'needs_response'); assert.ok(has()); assert.equal(status(a), 'disputed'); assert.equal(status(b), 'credited');
+    await dispute(a, 'closed', 'won'); assert.ok(has()); assert.equal(status(a), 'duplicate');
+    await refund(b); assert.ok(has()); await refund(a); assert.ok(!has());
+    // Part of a refund changes nothing, and one that arrives before its payment never gives or takes anything.
+    [a, b] = await twice(); await refund(b, 100); assert.equal(status(b), 'duplicate'); await refund(a); assert.ok(has());
+    const c = paid('c'); await refund(c); assert.ok(has()); assert.equal((await hook('checkout.session.completed', c, LIVE)).data.already, true); assert.ok(has());
+    // The pass came from before payments were kept (or an owner gave it): a second payment refunded leaves it, and
+    // refunding the first one too takes it.
+    [a, b] = await twice();
+    delete fs.docs.get('entitlements/' + ALICE).fields.paid;
+    fs.docs.delete('orders/' + b.id);
+    await hook('checkout.session.completed', b, LIVE); assert.equal(status(b), 'duplicate');
+    await refund(b); assert.ok(has()); await refund(a); assert.ok(!has());
   }]
 ];
 for (const [name, fn] of tests) await test(name, fn);

@@ -19,6 +19,7 @@
  *                   mode: nothing credited, the owners decide by hand), 'refunded' / 'partly-refunded' / 'disputed'
  *                   (refunded = cents refunded, dispute = Stripe's dispute status, clawed = mangos taken back); an item's
  *                   (kind 'item') says 'credited', 'duplicate' or the same refund words, and taken while it is taken away
+ *   entitlements/{uid}  items { sku: time bought } and paid { sku: { session id: time } }, see setItem
  *
  * Every change is one Firestore transaction (read the wallet, check, debit, grant, write the ledger), retried when
  * Firestore says another request changed the same wallet first, so double clicks and concurrent requests can't
@@ -464,15 +465,24 @@ export async function creditEmeralds(env, s, at) {
 }
 
 // ---------- Item-shop purchases (a sku that isn't an emerald pack) ----------
-// The whole entitlements document is never rewritten: only this sku's field is set, or (no value) removed.
-function setItem(uid, sku, at) {
-  const items = at === null ? {} : { [sku]: enc(at) };
-  return { update: { name: DOCS + '/entitlements/' + encodeURIComponent(uid), fields: { items: { mapValue: { fields: items } } } }, updateMask: { fieldPaths: ['items.' + sku] } };
+// The whole entitlements document is never rewritten: only this sku's two fields are set, or (no value) removed.
+// items.<sku> = when it was bought: the player has it. paid.<sku> = { Checkout session id: time }: every payment for it that
+// still stands, so an item paid for twice stays until both are refunded. 'before' stands for an item given with no
+// record of its payment (one from before paid was kept, or given by hand).
+function setItem(uid, sku, at, paid) {
+  const one = v => v === null ? {} : { [sku]: enc(v) }, by = paid && Object.keys(paid).length ? paid : null;
+  return { update: { name: DOCS + '/entitlements/' + encodeURIComponent(uid), fields: { items: { mapValue: { fields: one(at) } }, paid: { mapValue: { fields: one(by) } } } },
+    updateMask: { fieldPaths: ['items.' + sku, 'paid.' + sku] } };
+}
+// -> { at: when the player got it (null: they don't have it), paid: the payments that stand }
+async function itemOf(get, uid, sku) {
+  const e = (await get(docPath('entitlements', uid))) || {}, i = e.items || {}, p = e.paid || {};
+  return { at: has(i, sku) ? i[sku] : null, paid: has(p, sku) && p[sku] && typeof p[sku] === 'object' ? p[sku] : {} };
 }
 // A paid Checkout for an item: gives it once per Checkout session. The order is read and written in the same transaction,
 // so a repeated webhook (Stripe can resend one for weeks) finds it and does nothing: it can't hand back an item that a
 // refund or chargeback has since taken away. Paid for twice (two tabs): the second order is marked 'duplicate' and gives
-// nothing, for the owners to refund; refunding it leaves the item alone.
+// nothing, for the owners to refund; refunding either one leaves the item alone.
 export async function creditItem(env, s, at) {
   const md = s.metadata || {}, uid = String(md.uid || ''), sku = String(md.sku || '');
   if (!/^[A-Za-z0-9_]{1,200}$/.test(String(s.id || ''))) return { skipped: 'no session id' };
@@ -481,12 +491,12 @@ export async function creditItem(env, s, at) {
   return transact(env, async get => {
     const op = docPath('orders', s.id);
     if (await get(op)) return { writes: [], result: { already: true } };
-    const items = ((await get(docPath('entitlements', uid))) || {}).items, dup = !!items && has(items, sku);
+    const own = await itemOf(get, uid, sku), dup = own.at !== null;
     const order = { uid, sku, kind: 'item', status: dup ? 'duplicate' : 'credited', amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || ''),
       email: (s.customer_details && s.customer_details.email) || s.customer_email || '', created: at,
       pi: typeof s.payment_intent === 'string' ? s.payment_intent : '', livemode: !!s.livemode };
-    const writes = [put(op, order, true)];
-    if (!dup) writes.push(setItem(uid, sku, at));
+    const standing = !dup ? {} : Object.keys(own.paid).length ? own.paid : { before: own.at };
+    const writes = [put(op, order, true), setItem(uid, sku, dup ? own.at : at, { ...standing, [s.id]: at })];
     return { writes, result: dup ? { duplicate: sku } : { granted: sku } };
   });
 }
@@ -516,7 +526,7 @@ export async function recordUnclaimed(env, s, at, reason) {
 // below zero (the wallet then can't buy, open chests or send gifts until topped up). A refund that arrives before
 // the purchase was credited writes the order first, so the purchase is never credited afterwards.
 // An item (creditItem) is taken away while a dispute is open or lost, or once all of its price is refunded, and comes back
-// when the dispute is won. A partial refund leaves it.
+// when the dispute is won. A partial refund leaves it, and so does another payment for it that still stands.
 export const DISPUTE_FREE = ['won', 'warning_closed'];
 // Puts a refund or dispute event into the order: refunded (the most seen, so late events change nothing), charged (the
 // charge's own total, in the currency of amount_refunded: a player abroad may have paid in theirs, see creditEmeralds), and
@@ -534,15 +544,32 @@ function reverseItem(env, s, o, isDispute, evAt, at, pi) {
   const uid = String(s.metadata.uid), sku = String(s.metadata.sku);
   return transact(env, async get => {
     const op = docPath('orders', s.id), found = await get(op), writes = [];
-    // Never credited to this player (unclaimed, or paid twice): there is nothing to take away.
-    if (found && (found.status === 'unclaimed' || found.status === 'duplicate')) return { writes, result: { skipped: found.status } };
+    // Never credited to this player: there is nothing to take away.
+    if (found && found.status === 'unclaimed') return { writes, result: { skipped: found.status } };
+    const own = await itemOf(get, uid, sku), known = has(own.paid, s.id);
+    // Paid twice, from before the payments were kept: the item came from the other one.
+    if (found && found.status === 'duplicate' && !known) return { writes, result: { skipped: found.status } };
     const order = found || { uid, sku, kind: 'item', status: 'reversed', amount: int(s.amount_total) ? s.amount_total : 0, currency: String(s.currency || ''), created: at, pi };
     const r = noteReversal(order, o, isDispute, evAt), gone = r.disputed || (r.amt > 0 && r.refunded >= r.amt);
     // Nothing given yet and nothing to take: leave no order behind, or the purchase could never be given.
     if (!found && !gone) return { writes, result: { taken: false } };
-    if (gone && !order.taken) { if (found) writes.push(setItem(uid, sku, null)); order.taken = true; }
-    else if (!gone && order.taken) { writes.push(setItem(uid, sku, int(order.created) ? order.created : at)); order.taken = false; }
-    order.status = r.disputed ? 'disputed' : gone ? 'refunded' : order.refunded > 0 ? 'partly-refunded' : 'credited';
+    const standing = { ...own.paid };
+    let dup = found && found.status === 'duplicate';
+    if (gone && !order.taken) {
+      delete standing[known ? s.id : 'before'];
+      const left = Object.keys(standing);
+      if (found) writes.push(setItem(uid, sku, left.length ? own.at : null, standing));
+      // The one payment left is now what the item was bought with, so it is no longer one for the owners to refund.
+      const other = found && left.length === 1 && left[0] !== 'before' ? docPath('orders', left[0]) : '', q = other ? await get(other) : null;
+      if (q && q.status === 'duplicate') writes.push(put(other, { ...q, status: 'credited' }));
+      order.taken = true;
+    } else if (!gone && order.taken) {
+      dup = own.at !== null;
+      const since = int(order.created) ? order.created : at;
+      if (dup && !Object.keys(standing).length) standing.before = own.at;
+      writes.push(setItem(uid, sku, dup ? own.at : since, { ...standing, [s.id]: since })); order.taken = false;
+    }
+    order.status = r.disputed ? 'disputed' : gone ? 'refunded' : dup ? 'duplicate' : order.refunded > 0 ? 'partly-refunded' : 'credited';
     writes.unshift(put(op, order));
     return { writes, result: { taken: !!order.taken } };
   });
