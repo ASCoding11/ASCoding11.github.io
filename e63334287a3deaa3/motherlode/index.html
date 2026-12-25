@@ -64,7 +64,8 @@ h1,h2,h3{font-family:var(--f-d);margin:0;font-weight:700}
 #coin{width:34px;height:34px;flex:none;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7b0 0 18%,#ffd21f 19% 62%,#f0a400 63%);border:3px solid var(--ink);display:grid;place-items:center;font-family:var(--f-d);font-size:17px;color:#9a5a00}
 #money .tx{display:flex;flex-direction:column;line-height:1;min-width:0}
 #cash{font-family:var(--f-d);font-weight:700;font-size:28px;letter-spacing:.01em;white-space:nowrap}
-#cash.pop{animation:pop .28s}
+#cash.pop{animation:cpop .28s}
+@keyframes cpop{40%{transform:translateY(-2px);color:#ff8a1f}}   /* (it swelled over the edge of its box) */
 @keyframes pop{40%{transform:scale(1.12);color:#ff8a1f}}
 #inc{font-size:13px;color:#16a34a;white-space:nowrap;margin-top:2px}
 #inc.slk{color:#c2186a}
@@ -535,6 +536,18 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   .adb .tv{display:none}
 }
 /* ---- reduced motion: nothing pulses, wobbles or shines on its own, and cards and banners fade instead of bouncing in ---- */
+/* a computer's screen is an arm away: nothing at the edges smaller than 16 px there, but for the ad's own mark */
+@media (pointer:fine) and (min-width:1000px) and (min-height:600px){
+  #money{padding-right:12px}#inc,#goal,#gTwo,#goal .gr,#goal .tj-line,.chip,#dock .cb{font-size:16px}#goal{max-width:min(460px,calc(100vw - 24px))}
+  #dock .cb{min-width:74px}#dock #shopBtn{font-size:17px}.badge{font-size:14px;min-width:24px;height:24px}
+  .adb .adt,.adw .adt{font-size:12px}.adb small[data-ad-left]{font-size:14px}.adb,.adw{font-size:17px}
+  .toast{font-size:16px}.toast b{font-size:19px}
+  /* the cards and the side panel: all of it a fifth larger, and what was 12 is 13 first */
+  #pbody .mg{flex-wrap:wrap}#pbody .mg .mt{flex:1 1 118px}#pbody .mg>.cb,#pbody .mg .bc{margin-left:auto}   /* a long button goes under the words, not over their room */
+  #mbox{zoom:1.2}#pms,.mg .mt,#pnote,#panel .hd small{font-size:14.5px}
+  .crow .cb small,.hcard .cb small,.bc .cb.qn small,.sflow small,.pw .pn b em,.card .shl,.fline{font-size:13px}#cineS{font-size:21px}
+}
+@media (pointer:fine) and (min-width:1000px) and (min-height:820px){#panel .hd,#pbody{zoom:1.2}#panel{width:430px}#pms,.mg .mt,#pnote,#panel .hd small{font-size:13.5px}}   /* (lower than this, the panel would have to be scrolled) */
 @media (prefers-reduced-motion:reduce){
   .shine::after,#starBtn.ready,#menuBtn.alert,#minesBtn.alert,#crewBtn.alert,#boostBtn.on,.crow.slk,.sflow>i,#goal.done,.pw.bought,#cash.pop,#wAmt.pop,.cb.hit,#dock.pop>*,#cine.flash #cineFlash{animation:none}
   .shine::after{display:none}
@@ -558,29 +571,29 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
       <button class="cb y shine" id="cashPlus" data-tycoon-shop="cash" hidden title="Get cash" aria-label="Get cash">+</button>
     </div>
     <div id="topR">
-      <button class="cb" id="starBtn" hidden data-noi18n title="Stars" aria-label="Stars"><i>⭐</i><span class="sl"></span><b id="starTx" class="num"></b></button>
+      <button class="cb" id="starBtn" hidden data-noi18n title="Stars" aria-label="Stars"><i class="tic">⭐</i><span class="sl"></span><b id="starTx" class="num"></b></button>
       <button class="cb" id="menuBtn" title="Menu: Stars, Trophies, Settings" aria-label="Menu">☰<span class="badge" id="menuN" hidden data-noi18n>!</span></button>
     </div>
   </header>
 
   <div id="sub">
     <div id="goal" data-noi18n hidden>
-      <button id="goalB" type="button"><span class="gi">🎯</span><span class="gt"><span id="gtx"></span><span class="gb"><i id="gbar"></i></span></span><span class="gr" id="grw"></span></button>
+      <button id="goalB" type="button"><span class="gi tic">🎯</span><span class="gt"><span id="gtx"></span><span class="gb"><i id="gbar"></i></span></span><span class="gr" id="grw"></span></button>
       <button id="gTwo" type="button" hidden></button>
       <button id="jobLn" class="tj-line" type="button" hidden></button>
     </div>
     <div id="boosts" data-noi18n></div>
   </div>
   <div id="ads">
-    <button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" aria-label="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
-    <button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
+    <button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x income for 3 minutes" aria-label="Watch an ad: 2x income for 3 minutes" data-no-ad-refresh><span class="tv tic" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
+    <button class="adb" data-tycoon-ad="cash" hidden type="button" title="Watch an ad for free cash" aria-label="Watch an ad for free cash" data-no-ad-refresh><span class="tv tic" aria-hidden="true">📺</span><span>Free cash</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button>
   </div>
 
   <nav id="dock">
-    <button class="cb g" id="crewBtn" hidden><i>👷</i>Crew<span class="badge" id="crewN" hidden data-noi18n>0</span></button>
-    <button class="cb b" id="minesBtn" hidden><i>🗺️</i>Mines<span class="badge" id="minesN" hidden data-noi18n>!</span></button>
+    <button class="cb g" id="crewBtn" hidden><i class="tic">👷</i>Crew<span class="badge" id="crewN" hidden data-noi18n>0</span></button>
+    <button class="cb b" id="minesBtn" hidden><i class="tic">🗺️</i>Mines<span class="badge" id="minesN" hidden data-noi18n>!</span></button>
     <button class="cb p shine" id="shopBtn" data-tycoon-shop hidden><i><span class="gem"></span></i>Shop</button>
-    <button class="cb p" id="boostBtn" data-tycoon-shop="boost" hidden><i>⚡</i><span id="boostTx">2x</span></button>
+    <button class="cb p" id="boostBtn" data-tycoon-shop="boost" hidden><i class="tic">⚡</i><span id="boostTx">2x</span></button>
   </nav>
 
   <section id="dig" hidden tabindex="-1" role="dialog" aria-label="The dig" data-noi18n data-no-ad-refresh>
@@ -611,6 +624,7 @@ textarea{width:100%;min-height:80px;border-radius:12px;border:2px solid var(--in
   <div id="loading">Idle Mine Tycoon</div>
 </div>
 <script src="../tycoon.js"></script>
+<script src="../tycoon-icons.js"></script>
 <script src="../wallet.js"></script>
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>

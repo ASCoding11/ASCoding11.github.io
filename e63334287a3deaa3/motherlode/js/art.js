@@ -620,8 +620,16 @@
     c.fillStyle = 'rgba(255,255,255,.45)'; rr(c, x + 8, y + dy + 4, w - 16, h * 0.28, h * 0.14); c.fill();
     return b[2];
   };
+  // an emoji in the text is drawn (../tycoon-icons.js), a little larger than the letters
+  var ICO = typeof window !== 'undefined' && window.TycoonIcons;
   A.text = function (c, s, x, y, size, fill, align, weight) {
     c.font = (weight || 700) + ' ' + size + 'px Fredoka,ui-rounded,system-ui,sans-serif';
+    var bits = ICO && ICO.split(String(s)), is = size * 1.3;
+    if (bits) {
+      var w = bits.map(function (b) { return b[1] ? is : c.measureText(b[0]).width; }), all = w.reduce(function (a, b) { return a + b; }, 0), at = align === 'left' ? x : align === 'right' ? x - all : x - all / 2;
+      bits.forEach(function (b, i) { if (b[1]) ICO.draw(c, b[0], at + is / 2, y - size * 0.06, is, INK); else A.text(c, b[0], at, y, size, fill, 'left', weight); at += w[i]; });
+      return;
+    }
     c.textAlign = align || 'center'; c.textBaseline = 'middle';
     c.lineJoin = 'round'; c.lineWidth = Math.max(3, size / 5); c.strokeStyle = INK; c.strokeText(s, x, y);
     c.fillStyle = fill || '#fff'; c.fillText(s, x, y);
