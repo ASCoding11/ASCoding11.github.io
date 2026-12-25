@@ -13,6 +13,12 @@ const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {
 const back = async t => { await t.needs(() => !TW.Menu.failing && TW.G.running && !document.querySelector('#load.on'), 9000, 'no way back to the save point'); await faded(t); };
 const kept = t => t.eval(() => { const s = JSON.parse(localStorage['thunderwake:save']); return [s.cpc, s.cp]; });
 const paused = async t => { await (t.touch ? t.press('#touch [data-act=pause]') : t.key('Escape')); await t.run(200); };
+// what the same blow takes off him now, from full health; and a choice in the settings, from the pause
+const blow = t => t.eval(() => { const P = TW.G.player; P.safe = 0; P.hp = P.hpMax; P.hurt(20, { kind: 'strike', dir: new THREE.Vector3(1, 0, 0), at: P.cpos.clone() }); const lost = P.hpMax - P.hp; P.hp = P.hpMax; return Math.round(lost * 10) / 10; });
+const choose = async (t, what) => { await paused(t); await tap(t, 'Settings'); await tap(t, what); await tap(t, 'Back'); await t.press('.pane .go'); await t.run(200); };
+// stands him beside something to find, looking at it, and presses E for as long as a chest takes; gives back the silver it brought
+const open = async (t, id) => { const had = await t.eval(id => { const f = TW.Finds.here.find(f => f.id === id), P = TW.G.player; P.place(f.pos.x, null, f.pos.z - 1.3, 0); TW.Cam.snap(0, -0.1); return TW.save.silver; }, id); await t.run(300); await t.key('e', 800); await t.run(200); return await t.eval(() => TW.save.silver) - had; };
+const HURT = 'Hard hurts more than Easy, and after a fall the same blow a little less', FOUND = 'a carved stone and a chest pay once, and stay found', CHAPTERS = 'chapters open one after the other, and keep their best time', THROW = 'the hammer comes back when called, through whoever is in its way, and each lightning costs a spark', TIME = 'the time of a chapter counts what was played before opening the game again';
 
 export default {
   limit: 300,
@@ -55,7 +61,38 @@ export default {
       await t.eval(() => { TW.G.player.safe = 0; TW.G.player.hurt(9999, { kind: 'strike', dir: new THREE.Vector3(1, 0, 0), at: TW.G.player.cpos.clone() }); }); await t.needs(() => TW.Menu.at === 'end', 6000, 'he is down and the night goes on'); await t.fits('the end of the night'); t.same(await t.eval(() => [...document.querySelectorAll('.pane .row')].slice(0, 2).map(r => r.textContent)), ['Hour1', 'Felled1'], 'the first lines of the result'); t.same(await t.eval(() => JSON.parse(localStorage['thunderwake:save']).best.hold), { h: 1, k: 1 }, 'the best night saved');
       await t.load(true); t.check(await t.eval(() => /Best: hour 1, 1 felled/.test(document.querySelector('.list').textContent)), 'the title does not show the best night');
     },
+    [HURT]: async t => {
+      await from(t, 1, 2); await t.run(500); const normal = await blow(t); await choose(t, 'Hard'); const hard = await blow(t); await choose(t, 'Easy'); const easy = await blow(t); t.check(easy > 0 && easy < normal && normal < hard, `the same blow takes ${easy} on Easy, ${normal} on Normal and ${hard} on Hard`);
+      await t.eval(() => { TW.G.player.safe = 0; TW.G.player.hurt(9999, { kind: 'strike', dir: new THREE.Vector3(1, 0, 0), at: TW.G.player.cpos.clone() }); }); await t.needs(() => TW.Menu.failing, 4000, 'he is down and nothing comes of it'); await back(t); await t.run(300); const again = await blow(t); t.check(again > easy / 2 && again < easy, `after a fall the same blow takes ${again}, before it ${easy}`);
+      await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); t.same([await t.eval(() => TW.settings.difficulty), await blow(t)], ['easy', easy], 'the difficulty and the same blow after opening the game again');
+    },
+    [FOUND]: async t => {
+      await from(t, 1, 1, { done: { 1: { t: 100 } } }); await t.run(500); const n = async () => { await paused(t); await tap(t, 'Carved stones'); const r = [+(await t.text('.stones .now')).match(/\d+/)[0], await t.eval(() => document.querySelectorAll('.verses blockquote:not(.no)').length)]; await tap(t, 'Back'); await t.press('.pane .go'); return r; };
+      t.same(await n(), [0, 0], 'stones found, and verses to read, at the start'); const stone = await open(t, 'c1a'); t.check(stone > 0, 'the first stone brought nothing'); t.same(await open(t, 'c1a'), 0, 'silver for reading it again'); const chest = await open(t, 'h1'); t.check(chest > 0, 'the chest brought nothing'); t.same(await open(t, 'h1'), 0, 'silver for opening the chest again'); t.same(await n(), [1, 1], 'stones found, and verses to read, after one');
+      await t.load(true); t.same(await t.eval(() => [TW.save.silver, Object.keys(TW.save.finds).sort()]), [stone + chest, ['c1a', 'h1']], 'the silver and what is found, after opening the game again'); await t.press('.list .go'); await opens(t, 'Continue'); t.same([await open(t, 'c1a'), await open(t, 'h1')], [0, 0], 'silver for the same two then'); t.check(await open(t, 'c1b') > 0, 'another stone brings nothing then');
+    },
+    [CHAPTERS]: async t => {
+      await keep(t, { v: 1, ch: 2, done: { 1: { t: 125 } }, cpc: 2, cp: 1 }); await t.load(true); await tap(t, 'Chapters'); await t.fits('the chapters'); const list = () => t.eval(() => [...document.querySelectorAll('.chs button')].map(b => [!b.disabled, (b.querySelector('u') || {}).textContent || ''])); t.same(await list(), [[true, '2:05'], [true, ''], [false, ''], [false, ''], [false, '']], 'which chapters are open, and their best times');
+      await t.page.mouse.click(...await t.mid('.chs button:nth-child(3)')); await t.run(500); t.same(await t.eval(() => [TW.Menu.at, TW.save.cpc]), ['chapters', 2], 'the page, and the chapter in hand, after a click on a shut one'); await t.press('.chs button:nth-child(1)'); await opens(t, 'chapter 1'); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [1, 0], 'the chapter and the save point');
+      // (the end itself is another test's; here it comes early)
+      const ends = async () => { await t.eval(() => { TW.Menu.done([]); }); await t.run(200); return t.eval(() => [document.querySelector('.end .row b').textContent, JSON.parse(localStorage['thunderwake:save'])]); }; let [time, save] = await ends(); const best = save.done[1].t; t.check(best < 60, `a faster time was not kept: ${best} s`); t.same(time, `0:${String(Math.round(best)).padStart(2, '0')}`, 'the time at the end');
+      await tap(t, 'Play it again'); await opens(t, 'chapter 1'); await t.run(6000); [time, save] = await ends(); t.same([save.done[1].t, save.ch], [best, 2], 'the best time, and the furthest chapter, after a slower one'); t.check(time !== `0:${String(Math.round(best)).padStart(2, '0')}`, 'the time at the end is not the one of this try'); await tap(t, 'Next chapter'); await opens(t, 'chapter 2'); t.same(await t.eval(() => [TW.Menu.id, TW.Menu.cp]), [2, 0], 'the chapter and the save point after “Next chapter”');
+    },
+    [THROW]: async t => {
+      await tap(t, 'Practice yard'); await opens(t, 'the practice yard'); await t.needs(() => TW.Foes.alive('w') > 0, 15000, 'nobody came to practise on'); await t.page.mouse.move(683, 384); await t.run(100); const st = () => t.eval(() => TW.G.player.hammer.st), hp = () => t.eval(() => __f.hp), aim = () => t.page.mouse.click(683, 384, { button: 'right' });
+      // one of them, who can take a lot and stands still, nine metres off
+      await t.eval(() => { const P = TW.G.player, f = window.__f = TW.G.foes.find(f => f.alive && f.tag === 'w'); TW.G.foes.forEach(g => { g.stag = 1e6; }); f.hp = f.hpMax = 1e5; P.god = true; P.place(f.pos.x, null, f.pos.z - 9, 0); TW.Cam.snap(0, -0.2); }); await t.run(300); t.same(await st(), 'hand', 'the hammer before'); let was = await hp();
+      await aim(); await t.needs(h => __f.hp < h, 2000, 'the hammer goes past the one he looks at', was); await t.needs(() => TW.G.player.hammer.st === 'stuck', 3000, 'the hammer never came down'); await t.run(3000); t.same(await st(), 'stuck', 'the hammer, when nobody calls it'); was = await hp();
+      await aim(); await t.needs(() => TW.G.player.hammer.st === 'hand', 3000, 'the hammer does not come when he calls'); t.check(await hp() < was, 'the hammer came home and did nothing to the one in its way');
+      await t.eval(() => { TW.G.player.hammer.n = 1; }); await t.run(300); was = await hp(); await t.key('f'); await t.needs(h => __f.hp < h, 1500, 'the lightning does not reach the one he looks at', was); await t.run(1000); was = await hp(); t.check(await t.eval(() => TW.G.player.hammer.n < 1), 'the lightning cost nothing'); await t.key('f'); await t.run(1500); t.same(await hp(), was, 'his health after lightning without a spark left');
+    },
+    [TIME]: async t => {
+      await from(t, 1, 4); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw'); await t.run(20000); const before = await t.eval(() => TW.G.time); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => TW.G.player.can.throw && !TW.G.cine, 15000, 'he never gets to throw after opening the game again');
+      await t.page.mouse.click(683, 384, { button: 'right' }); await skip(t, () => TW.Menu.at === 'end', 60000, 'the chapter does not end'); const [after, kept] = await t.eval(() => [TW.G.time, JSON.parse(localStorage['thunderwake:save']).done[1].t]); t.check(kept > before + after - 1, `${Math.round(before)} s played, then ${Math.round(after)} s after opening the game again, and the time kept is ${Math.round(kept)} s`);
+    },
   },
+
+  known: [{ test: TIME, has: 'and the time kept is', bug: 'the time of a chapter, on its end page and as the best time, leaves out what was played before the game was opened again' }],
 
   breaks: [
     { name: 'no button for it in a scene', file: 'js/touch.js', find: "set('jump', true, 0, SKIP); return; }", put: 'return; }', size: 'phone' },
@@ -63,6 +100,15 @@ export default {
     { name: 'down starts the chapter over', file: 'js/menu.js', find: 'again = true; N.play(N.id, N.cp || 0); again = false;', put: 'again = true; N.play(N.id, 0); again = false;', test: 'down is back to the save point' },
     { name: 'a rune costs nothing', file: 'js/runes.js', find: 'TW.save.silver -= r[3];', put: '', test: 'silver buys a rune once, and only one you can pay for' },
     { name: 'nobody is counted', file: 'js/levels/hold.js', find: "f.tag === 'h') felled++;", put: "f.tag === 'h') felled += 0;", test: 'the long night: what you fell is counted, and the best night is kept' },
+    { name: 'Hard is no harder', file: 'js/core.js', find: 'hard: { hurt: 1.5,', put: 'hard: { hurt: 1,', test: HURT },
+    { name: 'a fall makes nothing easier', file: 'js/core.js', find: 'Math.pow(.87, TW.falls)', put: '1', test: HURT },
+    { name: 'a stone pays every time', file: 'js/runes.js', find: 'if (first) { N.give(n,', put: 'if (true) { N.give(n,', test: FOUND },
+    { name: 'what is found is not saved', file: 'js/runes.js', find: "TW.writeSave(); TW.emit('found', f);", put: "TW.emit('found', f);", test: FOUND },
+    { name: 'every chapter is open', file: 'js/menu.js', find: 'e.disabled = !open;', put: '', test: CHAPTERS },
+    { name: 'the last time is kept, not the best', file: 'js/menu.js', find: 'd.t = d.t ? Math.min(d.t, t) : t;', put: 'd.t = t;', test: CHAPTERS },
+    { name: 'the hammer does not listen', file: 'js/hero.js', find: 'if (fl.o.keep && fl.call())', put: 'if (false)', test: THROW },
+    { name: 'on its way back it hurts nobody', file: 'js/hammer.js', find: "TH.backDmg, 'back'); for (i = 0; i < (e.length || 0); i++) strike(e[i]);", put: "TH.backDmg, 'back');", test: THROW },
+    { name: 'lightning is free', file: 'js/hero.js', find: 'if (!P.free) P.hammer.n = Math.max(0, P.hammer.n - 1);', put: '', test: THROW },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'still = G.paused || G.slide && G.slide.hold;', put: 'still = false;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(TW.save));', put: '' },
   ],
