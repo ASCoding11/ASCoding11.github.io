@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "The site: clear of the notch",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "The home page, the Back Room, the other pages and My replays keep clear of the notch when you hold your phone sideways."
+  ],
+  "es": {
+    "The site: clear of the notch": "El sitio: lejos de la muesca",
+    "Phones": "Móviles",
+    "The home page, the Back Room, the other pages and My replays keep clear of the notch when you hold your phone sideways.": "La página de inicio, el Back Room, las demás páginas y Mis repeticiones quedan lejos de la muesca cuando giras el móvil."
+  }
+}
