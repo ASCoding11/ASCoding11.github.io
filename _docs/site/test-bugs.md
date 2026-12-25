@@ -26,4 +26,3 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
 | Hail Mary (archived) | On a phone there is no way to pause or leave a match. | `hail-mary/index.html`, `pauseGame` |
 | Trivium | No pause when you play alone: the seconds for a question run on. It waits after every answer, so a break costs one question at most. | `trivium/index.html` |
 | Rumble Karts | No pause, even alone against bots: Escape and Leave end the match at once. | the Escape key and `leaveToMenu` in `rumble-karts/index.html` |
-| Showdown | After one hand of practice the menu says "1 hands played". | `updateFoot` in `showdown/index.html` (#1343 is open for this game); the rule about the better hand checks that text |
