@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Boostball: a clear view in the goal",
+  "tags": [
+    "Boostball"
+  ],
+  "items": [
+    "The camera slides round the goalposts, so nothing hides your car when you defend."
+  ],
+  "es": {
+    "Boostball: a clear view in the goal": "Boostball: vista despejada en la portería",
+    "Boostball": "Boostball",
+    "The camera slides round the goalposts, so nothing hides your car when you defend.": "La cámara rodea los postes, así que nada tapa tu coche cuando defiendes."
+  }
+}

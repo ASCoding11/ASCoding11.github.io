@@ -147,6 +147,8 @@ details[open] summary::before{content:"– "}
 .tbl.t0 td{background:rgba(var(--t0-rgb),.1)} .tbl.t1 td{background:rgba(var(--t1-rgb),.1)}
 .tbl tr.me td{color:#fff;font-weight:700}
 .tbl .mvp{font-family:var(--f-d);font-size:10px;letter-spacing:.08em;background:#ffd34a;color:#2a1a00;border-radius:3px;padding:1px 4px;margin-left:6px;vertical-align:2px}
+@media (min-width:521px){.tbl .nm{display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}.tbl td:first-child{white-space:nowrap}}
+#end .card.mini{width:min(660px,100%)}
 .tbl .bot{color:var(--ink-2);font-size:12px;margin-left:4px}
 
 /* ---------- HUD ---------- */
@@ -157,6 +159,7 @@ details[open] summary::before{content:"– "}
 #scorebar .sc.o{color:var(--t1-ink);background:linear-gradient(180deg,var(--t1-hi),var(--t1-lo));clip-path:polygon(0 0,calc(100% - 14px) 0,100% 100%,0 100%)}
 #clock{font-family:var(--f-d);font-size:28px;min-width:104px;text-align:center;background:rgba(8,12,30,.88);padding:5px 10px 0;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:.02em}
 #clock.ot{color:#ffd34a}
+#clock.low{color:#ff8f86}
 #tnames{position:absolute;top:calc(max(10px,env(safe-area-inset-top)) + 46px);left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.7);white-space:nowrap}
 #tnames.bip{color:#ffd34a;font-weight:700;background:rgba(8,12,30,.78);padding:2px 10px;border-radius:4px;animation:bip 1s ease-in-out infinite alternate}
 @keyframes bip{to{color:#fff}}
@@ -171,19 +174,25 @@ details[open] summary::before{content:"– "}
 #banner.t1 b{color:var(--t1-p);text-shadow:0 6px 0 var(--t1-d),0 0 50px rgba(var(--t1-rgb),.85)}
 #boost{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:132px;height:132px}
 #boost svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(135deg)}
+#boost::before{content:'';position:absolute;inset:11%;border-radius:50%;background:rgba(8,12,30,.6)}
+#boost.dry b{color:#ff8f86}
 #boost .trk{fill:none;stroke:rgba(8,12,30,.75);stroke-width:13}
 #boost #boostArc{fill:none;stroke:url(#bgrad);stroke-width:9;stroke-linecap:round;transition:stroke-dashoffset .08s}
 #boost b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:42px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);padding-bottom:6px}
-#boost span{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:12px;letter-spacing:.2em;color:rgba(255,255,255,.65)}
-#speed{position:absolute;right:max(160px,calc(env(safe-area-inset-right) + 160px));bottom:max(22px,env(safe-area-inset-bottom));font-family:var(--f-d);font-size:15px;color:rgba(255,255,255,.7);text-shadow:0 2px 6px rgba(0,0,0,.6)}
-#speed.ss{color:#fff}
+#boost span{position:absolute;left:0;right:0;bottom:24px;text-align:center;font-size:12px;letter-spacing:.2em;text-indent:.2em;color:rgba(255,255,255,.9)}
+#speed{position:absolute;right:max(160px,calc(env(safe-area-inset-right) + 160px));bottom:max(22px,env(safe-area-inset-bottom));font-family:var(--f-d);font-size:16px;font-variant-numeric:tabular-nums;color:#dfe8ff;background:rgba(8,12,30,.72);border-radius:4px;padding:2px 9px}
+#speed.ss{color:#ffd34a}
 #camTag{position:absolute;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));font-family:var(--f-d);font-size:12px;letter-spacing:.14em;background:rgba(8,12,30,.7);border-radius:4px;padding:4px 8px;color:var(--ink-2)}
 #camTag.on{color:#fff;background:rgba(47,140,255,.55)}
-#hint{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(8,12,30,.78);border-radius:8px;padding:7px 14px;font-size:15px;color:var(--ink-2);text-align:center;transition:opacity .6s;max-width:min(680px,80vw)}
+#hint{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(8,12,30,.78);border-radius:8px;padding:7px 14px;font-size:15px;color:var(--ink-2);text-align:center;transition:opacity .6s;box-sizing:border-box;width:max-content;max-width:min(860px,80vw)}
+@media (min-width:1000px){body:not(.touch) #hint{max-width:min(860px,calc(100vw - 540px))}}   /* clear of the speed and the dial */
 #hint b{color:#fff}
 #arrow{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;opacity:0}
+#ballMark{position:absolute;left:0;top:0;width:16px;height:11px;margin:-11px 0 0 -8px;opacity:0}
 #tags{position:absolute;inset:0;overflow:hidden}
-.ntag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font-size:14px;font-weight:700;padding:1px 7px;border-radius:4px;background:rgba(8,12,30,.62);white-space:nowrap;will-change:transform}
+#banner{z-index:1}
+#hud.bd #banner{visibility:hidden}
+.ntag{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font-size:14px;font-weight:700;padding:1px 7px;border-radius:4px;background:rgba(8,12,30,.62);white-space:nowrap;will-change:transform;transition:opacity .15s}
 .ntag.t0{color:var(--t0-2)} .ntag.t1{color:var(--t1-2)}
 .ntag i{font-style:normal;display:inline-block;width:26px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin-left:6px;vertical-align:2px;overflow:hidden}
 .ntag i u{display:block;height:100%;background:#ffd34a}
@@ -304,7 +313,8 @@ body.solo.touch #hint{display:none}
 .kb-panel .kb-label{font-weight:600}
 .kb-panel .kb-key{text-transform:uppercase;letter-spacing:.05em}
 /* Rebinding keys is for keyboards: the touch layout leaves those buttons out. */
-body.touch #keysMenu,body.touch #keysPause{display:none}
+body.touch #keysMenu,body.touch #keysPause,body.touch #volPause{display:none}   /* (a phone has its own volume buttons) */
+#volPause{margin-top:16px}
 /* Side rails: two tall ads beside the game on wide screens (1180px+). The game area shrinks to sit
    between them (body becomes the game's frame), so nothing overlaps play. Off until a slot is set. */
 :root{--rail:184px}
@@ -337,6 +347,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
     <div id="feed" aria-live="polite"></div>
     <div id="banner"><b></b><span></span></div>
     <div id="tags"></div>
+    <svg id="ballMark" viewBox="0 0 16 11" aria-hidden="true"><path d="M1.5 1.5h13L8 9.5z" fill="#fff" stroke="#080c1e" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <svg id="arrow" viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2 L31 30 L17 23 L3 30 Z" fill="#fff" stroke="rgba(0,0,0,.5)" stroke-width="2" stroke-linejoin="round"/></svg>
     <div id="boost">
       <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="bgrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd34a"/><stop offset="1" stop-color="#ff6a1a"/></linearGradient></defs><circle class="trk" cx="60" cy="60" r="50" stroke-dasharray="235.6 314.2"/><circle id="boostArc" cx="60" cy="60" r="50" stroke-dasharray="235.6 314.2" stroke-dashoffset="0"/></svg>
@@ -454,6 +465,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
         <button class="btn alt" id="keysPause" type="button">Controls</button>
         <button class="btn red" id="leave" type="button">Leave match</button>
       </div>
+      <label class="setting" id="volPause"><span>Volume</span><input type="range" id="vol2" min="0" max="1" step="0.05"><output id="volOut2"></output></label>
       <p class="msg" id="inviteMsg"></p>
     </div>
   </section>
@@ -2402,7 +2414,7 @@ function updateParts(dt){
     const d=Math.exp(-p.drag*dt);p.vx*=d;p.vy*=d;p.vz*=d;p.vy-=p.grav*dt;
     p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;
     const k=Math.max(0,p.life/p.max);
-    pPos[i*3]=p.x;pPos[i*3+1]=p.y;pPos[i*3+2]=p.z;pCol[i*3]=p.r;pCol[i*3+1]=p.g;pCol[i*3+2]=p.b;pA[i]=p.cover?-.85*k:k;pS[i]=p.s*(.4+.6*k);
+    pPos[i*3]=p.x;pPos[i*3+1]=p.y;pPos[i*3+2]=p.z;pCol[i*3]=p.r;pCol[i*3+1]=p.g;pCol[i*3+2]=p.b;pA[i]=p.cover?-.85*k*p.cover:k;pS[i]=p.cover&&p.cover<1?p.s*(1.5-.8*k):p.s*(.4+.6*k);
   }
   if(live||pLive){pGeo.attributes.position.needsUpdate=true;pGeo.attributes.color.needsUpdate=true;pGeo.attributes.alpha.needsUpdate=true;pGeo.attributes.size.needsUpdate=true}
   pLive=live;
@@ -2589,23 +2601,26 @@ function driftFx(c,dt,time){
     const last=c.skid[w];
     if(!last)c.skid[w]=_skW.clone();
     else if(last.distanceToSquared(_skW)>.09){addSkid(last,_skW,_u,.34*lw.scale.x,.55*amt+.15,time);last.copy(_skW)}
-    if(Math.random()<amt*.9)emit(_skW.x,_skW.y+.15,_skW.z,c.vel.x*.15+rand(-1,1),rand(.6,1.8),c.vel.z*.15+rand(-1,1),rand(.5,.9),rand(1.1,1.8),pick([0x5a5f6a,0x6d7280,0x4a4e58]),-.6,1.5);
+    for(let n=amt*54*dt;n>0;n--)if(Math.random()<n)emit(_skW.x,_skW.y+.15,_skW.z,c.vel.x*.15+rand(-1,1),rand(.6,1.8),c.vel.z*.15+rand(-1,1),rand(.5,.9),rand(1.3,2.1),pick([0xd3d7de,0xc4c9d2,0xdfe2e8]),-.6,1.5,.55);
   }
 }
+const BOOST_PUFFS=220,SPARKS=80;   // a second, on every screen (it was two a frame: dots on a slow one, twice as thick on a fast one)
 function boostTrail(c,dt){
   if(!c.mesh||c.demo>0)return;
   if(c.mesh.kitTrail&&KIT.trail(c,dt))return; // the car's own boost trail (kit.js)
   carAxes(c);
   const T=TEAM[c.team],[jy,jz]=c.mesh.jet;
-  for(let i=0;i<2;i++){ // from the nozzle, in the team's colour
-    const f=jz-.25,r=rand(-.22,.22),u=jy+rand(-.1,.12),x=c.pos.x+_f.x*f+_rt.x*r+_u.x*u,y=c.pos.y+_f.y*f+_rt.y*r+_u.y*u,z=c.pos.z+_f.z*f+_rt.z*r+_u.z*u;
+  c.puff=Math.min(22,(c.puff||0)+dt*BOOST_PUFFS);const n=Math.floor(c.puff);c.puff-=n;
+  for(let k=0;k<n;k++){ // from the nozzle, in the team's colour
+    const i=(c.puffN=(c.puffN|0)+1)%2,ago=(k+Math.random())/n*dt,f=jz-.25,r=rand(-.22,.22),u=jy+rand(-.1,.12),x=c.pos.x-c.vel.x*ago+_f.x*f+_rt.x*r+_u.x*u,y=c.pos.y-c.vel.y*ago+_f.y*f+_rt.y*r+_u.y*u,z=c.pos.z-c.vel.z*ago+_f.z*f+_rt.z*r+_u.z*u;
     emit(x,y,z,-_f.x*8+c.vel.x*.12+rand(-1,1),-_f.y*8+c.vel.y*.12+rand(-.5,1),-_f.z*8+c.vel.z*.12+rand(-1,1),rand(.22,.42),rand(.6,1.1),i?T.col:T.glow,0,0,1);
   }
 }
-function superTrail(c){
+function superTrail(c,dt){
   if(!c.mesh||c.demo>0)return;
   carAxes(c);
-  for(const s of [-1,1])emit(c.pos.x-_f.x*1.2+_rt.x*s*.8-_u.x*.25,c.pos.y-_f.y*1.2+_rt.y*s*.8-_u.y*.25,c.pos.z-_f.z*1.2+_rt.z*s*.8-_u.z*.25,c.vel.x*.1,0,c.vel.z*.1,.3,.4,0xffffff);
+  c.spark=Math.min(8,(c.spark||0)+dt*SPARKS);const n=Math.floor(c.spark);c.spark-=n;
+  for(let k=0;k<n;k++){const ago=(k+Math.random())/n*dt;for(const s of [-1,1])emit(c.pos.x-c.vel.x*ago-_f.x*1.2+_rt.x*s*.8-_u.x*.25,c.pos.y-c.vel.y*ago-_f.y*1.2+_rt.y*s*.8-_u.y*.25,c.pos.z-c.vel.z*ago-_f.z*1.2+_rt.z*s*.8-_u.z*.25,c.vel.x*.1,0,c.vel.z*.1,.24,.3,0xffffff)}
 }
 
 // ---------- the first picture ----------
@@ -2989,8 +3004,8 @@ function onLocalTouch(c,power,now){
     const d=TEAM[c.team].dir;
     c.stats.t=(c.stats.t|0)+1;   // a touch (the same car again within 0.6 s is one touch, see fresh above)
     const [b0,b1]=c.hitB,before=predictGoal(b0.pos,b0.vel,2.6),after=predictGoal(b1.pos,b1.vel,3);   // the ball before and after this car's own hit
-    if(after===d&&before!==d){c.stats.sh++}
-    if(before===-d&&after!==-d){c.stats.sv++;sv=1;addFeed(c.name+' made a save!','t'+c.team);if(c===me)banner('SAVE!','',1,c.team)}
+    if(after===d&&before!==d){c.stats.sh++;cheer(.4)}
+    if(before===-d&&after!==-d){c.stats.sv++;sv=1;cheer(.7);addFeed(c.name+' made a save!','t'+c.team);if(c===me)banner('SAVE!','',1,c.team)}
   }
   if(online&&!Net.private()){Net.sentBt=bt;Net.send({type:'touch',id:c.id,tm:c.team,bt,st:Math.round(now),b:packBall(ball),sv})}
 }
@@ -3928,7 +3943,7 @@ let camDip=0,camDipV=0;
 let shakeT=0,shakeA=0,orbitA=0,camElev=0,camFar=0,camSnap=false;const camUp=new V3(0,1,0),camFwd=new V3(0,0,1),_cu0=new V3();
 const CAM_DIST=270*UU,CAM_HGT=100*UU;
 function baseFov(){const a=camera.aspect||1.6;return Math.min(100,2*Math.atan(Math.tan(55*Math.PI/180)/a)*180/Math.PI)}
-function shake(a){shakeA=Math.max(shakeA,a*shakeAmt);shakeT=.5}
+function shake(a){if(REDUCED_MOTION)return;shakeA=Math.max(shakeA,a*shakeAmt);shakeT=.5}
 // Ball cam under a high ball looked up so far that your own car dropped off the bottom of the screen (a phone held sideways
 // most of all). keepCar turns the look up or down so the car is in at the bottom and the ball in at the top, clear of the
 // score; when they are too far apart for that, both give a little.
@@ -3941,6 +3956,20 @@ function keepCar(look,p,b){
   if(Math.abs(a-to)<1e-3||sep<1e-3)return;
   _kx.crossVectors(_kb,_kc);if(_kx.lengthSq()<1e-8)return;
   _kq.setFromAxisAngle(_kx.normalize(),a-to);look.copy(camPos).addScaledVector(_kl.applyQuaternion(_kq),far);
+}
+// In or beside a goal the arena is a room with a narrow door: the camera can be inside the arena and still have the post
+// or the bar between it and the car. seeCar slides it toward the line straight out of the goal, only as far as it takes
+// to see the car, so it follows the car round the post instead of jumping past it.
+const CAM_GLIDE=84,_camWas=new V3(),_carWas=new V3();   // metres a second, measured from the car
+const _seeTo=new V3(),_seeC=new V3(),_seeN=new V3(),_seeP=new V3();
+function byGoal(v){return Math.abs(v.z)>AL-12&&Math.abs(v.x)<GW+12}
+function carSeen(c,p){for(let i=1;i<16;i++){_seeP.lerpVectors(p,c,i/16);if(sdf(_seeP,_seeN)<.05)return false}return true}
+function seeCar(cam,p){
+  if(Math.max(Math.abs(p.z),Math.abs(cam.z))<AL-RAMP||Math.abs(p.x)>GW+20)return;
+  if(carSeen(cam,p))return;
+  _seeTo.set(p.x,Math.min(cam.y,Math.max(p.y,GH-1)),p.z-(Math.sign(p.z)||1)*Math.hypot(cam.x-p.x,cam.z-p.z));   // one line for both sides of the post, or it would jump as the car crosses it
+  let lo=0,hi=1;for(let i=0;i<8;i++){const m=(lo+hi)/2;_seeC.lerpVectors(cam,_seeTo,m);if(carSeen(_seeC,p))hi=m;else lo=m}
+  cam.lerp(_seeTo,hi);
 }
 function updateCamera(dt){
   const bvis=_t1.copy(ball.pos).add(ballVisOff);
@@ -4007,6 +4036,19 @@ function updateCamera(dt){
     if(camSnap)camPos.copy(des);else camPos.lerp(des,1-Math.exp(-dt*16));
     camV.set(0,0,0);collideArena(camPos,camV,.5,0,0);
     if(camPos.y<.55)camPos.y=.55;
+    seeCar(camPos,p);
+    // crawling right along a post the way round it changes at once: glide there in a few frames instead
+    if(!camSnap){const go=_seeTo.copy(camPos).sub(_camWas).sub(p).add(_carWas),l=go.length(),most=CAM_GLIDE*dt;
+      if(l>most&&byGoal(p)&&byGoal(_camWas)&&p.distanceTo(_carWas)<2){
+        _seeC.copy(_camWas).add(p).sub(_carWas);let least=1e9;
+        for(let k=1;k>.1;k*=.5){   // a step that ends inside the post can be pushed out on its far side: then a shorter one, or the one that moves least
+          camPos.copy(_seeC).addScaledVector(go,most/l*k);camV.set(0,0,0);collideArena(camPos,camV,.5,0,0);
+          const d=camPos.distanceTo(_seeC);if(d<least){least=d;_seeP.copy(camPos)}
+          if(d<=most*1.05)break;
+        }
+        camPos.copy(_seeP);
+      }}
+    _camWas.copy(camPos);_carWas.copy(p);
     let look;
     if(ballCam&&!ballHidden){look=_t3.copy(p).addScaledVector(camUp,1.1);const d=look.distanceTo(bvis);look.lerp(bvis,clamp(9/Math.max(d,9),0,1)*.5);keepCar(look,p,bvis)}
     else look=_t3.copy(p).addScaledVector(hb,6).addScaledVector(camUp,1.25);
@@ -4033,10 +4075,10 @@ function updateCamera(dt){
 // =====================================================================
 //  HUD
 // =====================================================================
-const tagEls=new Map();
+const tagEls=new Map(),tagBox=[],tagList=[];   // tagBox: the places taken on the screen this frame, four numbers each
 let bannerT=0,flashT=0;
 function banner(big,small,dur,team){const b=$('banner');b.querySelector('b').textContent=big;b.querySelector('span').textContent=small||'';b.className=team===0?'t0':team===1?'t1':'';b.style.opacity=1;bannerT=dur||1.5}
-function flash(a){$('flash').style.transition='none';$('flash').style.opacity=a;flashT=.05}
+function flash(a){if(REDUCED_MOTION)return;$('flash').style.transition='none';$('flash').style.opacity=a;flashT=.05}
 function addFeed(text,cls){
   const f=$('feed');const row=document.createElement('div');row.textContent=text;if(cls)row.className=cls;f.prepend(row);
   while(f.children.length>5)f.lastChild.remove();
@@ -4060,11 +4102,14 @@ function updateHud(dt,now){
       // 0:00 with the ball still in the air: say so under the clock until it lands
       const bip=ballInPlay(now);
       if(rem<=0&&R.sb===R.so&&!bip){setT('clock','+'+fmtClock(-rem));ck.classList.add('ot')}else{setT('clock',fmtClock(Math.max(0,rem)));ck.classList.remove('ot')}
+      // the last ten seconds are in red and tick
+      const lo=ph==='play'&&!bip&&mode!=='attract'&&rem>0&&rem<=10000?Math.ceil(rem/1000):0;
+      if(lo!==hudCache.lo){hudCache.lo=lo;ck.classList.toggle('low',lo>0);if(lo)sfx('tick')}
       if(bip!==hudCache.bip){hudCache.bip=bip;$('tnames').classList.toggle('bip',bip);$('tnames').textContent=bip?T('0:00 · ball in play'):TN(0)+' · '+TN(1)}
     }
   }
   if(me){
-    const bs=Math.round(me.boost);setT('boostNum',String(bs));
+    const bs=Math.round(me.boost);if(hudCache.dry!==(bs===0)){hudCache.dry=bs===0;$('boost').classList.toggle('dry',bs===0)}setT('boostNum',String(bs));
     const arc=$('boostArc');const off=(235.6*(1-me.boost/100)).toFixed(1);if(hudCache.arc!==off){hudCache.arc=off;arc.setAttribute('stroke-dashoffset',off)}
     const kmh=Math.round(me.vel.length()*3.6);setT('speed',kmh+' KM/H');$('speed').classList.toggle('ss',me.vel.length()>=SUPER);
   }
@@ -4072,24 +4117,42 @@ function updateHud(dt,now){
   if(bannerT>0){bannerT-=dt;if(bannerT<=0)$('banner').style.opacity=0}
   if(flashT>0){flashT-=dt;if(flashT<=0){$('flash').style.transition='opacity .6s';$('flash').style.opacity=0}}
   if(hintT>0){hintT-=dt;if(hintT<=0)$('hint').style.opacity=0}
-  const bd=boardKey||pad.board;$('board').hidden=!bd;if(bd&&(hudCache.boardT=(hudCache.boardT||0)-dt)<0){hudCache.boardT=.5;renderTeams($('boardTeams'),false)}
-  // name tags
+  const bd=boardKey||pad.board;$('board').hidden=!bd;if(hudCache.bd!==bd){hudCache.bd=bd;$('hud').classList.toggle('bd',!!bd)}if(bd&&(hudCache.boardT=(hudCache.boardT||0)-dt)<0){hudCache.boardT=.5;renderTeams($('boardTeams'),false)}
+  // name tags: the nearest car's first; each keeps clear of the ball and of the tags before it, by moving up a line or, far
+  // away, by not being there
   const W=viewW,H=viewH;   // (kept by resize(): asking the page for them here made it lay itself out again every frame)
+  const px=H/2/Math.tan(camera.fov*Math.PI/360);
+  tagBox.length=tagList.length=0;let far=0;
+  if(!ballHidden){   // the ball's own place; when it is only a few pixels wide a small marker over it says where it is
+    _hp.copy(ball.pos).add(ballVisOff);const d=_hp.distanceTo(camera.position);_hp.project(camera);
+    if(_hp.z<1){const r=BR/d*px,x=(_hp.x+1)/2*W,y=(1-_hp.y)/2*H;far=mode==='attract'?0:clamp((15-r)/4,0,1);tagBox.push(x-r-3,y-r-(far?18:3),x+r+3,y+r+3);if(far)$('ballMark').style.transform='translate('+x.toFixed(1)+'px,'+(y-r-3).toFixed(1)+'px)'}
+  }
+  {const o=far.toFixed(2);if(hudCache.far!==o){hudCache.far=o;$('ballMark').style.opacity=o}}
   const seen=new Set();
   for(const c of cars){
     if(c===me||c.demo>0||!c.mesh||!c.mesh.g.visible||c.active===false)continue;
     _hp.copy(c.pos);_hp.y+=1.7;const dist=_hp.distanceTo(camera.position);_hp.project(camera);
     if(_hp.z>1||_hp.x<-1.1||_hp.x>1.1||_hp.y<-1.1||_hp.y>1.1||dist>220)continue;
-    let el=tagEls.get(c.id);
-    if(!el){el=document.createElement('div');el.innerHTML='<span></span><i><u></u></i>';$('tags').appendChild(el);tagEls.set(c.id,el)}
-    const cls='ntag t'+c.team;if(el.className!==cls)el.className=cls;
-    const sp=el.firstChild;if(sp.textContent!==c.name)sp.textContent=c.name;
-    const u=el.lastChild.firstChild;const w=Math.round(c.boost)+'%';if(u.style.width!==w)u.style.width=w;
-    el.lastChild.style.display=c.team===(me?me.team:0)?'':'none';
-    el.style.transform='translate('+((_hp.x+1)/2*W).toFixed(1)+'px,'+((1-_hp.y)/2*H).toFixed(1)+'px) translate(-50%,-100%)';
-    el.style.display='';seen.add(c.id);
+    tagList.push({c,dist,x:(_hp.x+1)/2*W,y:(1-_hp.y)/2*H});
   }
-  for(const [id,el] of tagEls)if(!seen.has(id))el.style.display='none';
+  tagList.sort((a,b)=>a.dist-b.dist);
+  for(const {c,dist,x,y} of tagList){
+    let el=tagEls.get(c.id);const fresh=!el;
+    if(fresh){el=document.createElement('div');el.innerHTML='<span></span><i><u></u></i>';$('tags').appendChild(el);tagEls.set(c.id,el);el.up=0}
+    const cls='ntag t'+c.team;if(el.className!==cls){el.className=cls;el.w=0}
+    const sp=el.firstChild;if(sp.textContent!==c.name){sp.textContent=c.name;el.w=0}
+    const u=el.lastChild.firstChild;const w=Math.round(c.boost)+'%';if(u.style.width!==w)u.style.width=w;
+    const bar=c.team===(me?me.team:0)?'':'none';if(el.lastChild.style.display!==bar){el.lastChild.style.display=bar;el.w=0}
+    if(el.style.display)el.style.display='';
+    if(!el.w){el.w=el.offsetWidth;el.h=el.offsetHeight}   // (measured only when the words change)
+    let up=0,ok=false;const most=dist<45?3:dist<110?1:0;
+    for(let i=0;i<=most&&!ok;i++){up=i*(el.h+2);ok=true;for(let k=0;k<tagBox.length;k+=4)if(x-el.w/2<tagBox[k+2]&&x+el.w/2>tagBox[k]&&y-up-el.h<tagBox[k+3]&&y-up>tagBox[k+1]){ok=false;break}}
+    if(ok){tagBox.push(x-el.w/2,y-up-el.h,x+el.w/2,y-up);el.up=fresh?up:lerp(el.up,up,1-Math.exp(-dt*14))}
+    const op=ok?dist<70?'1':clamp(1-(dist-70)/160,.45,1).toFixed(2):'0';if(el.style.opacity!==op)el.style.opacity=op;
+    el.style.transform='translate('+x.toFixed(1)+'px,'+(y-el.up).toFixed(1)+'px) translate(-50%,-100%)';
+    seen.add(c.id);
+  }
+  for(const [id,el] of tagEls)if(!seen.has(id)&&el.style.display!=='none')el.style.display='none';
   // ball arrow when the ball is off screen
   const ar=$('arrow');
   if(ballHidden||!me||me.demo>0){ar.style.opacity=0}
@@ -4115,35 +4178,46 @@ function renderTeams(el,end){
   el.innerHTML=[0,1].map(t=>{
     const rows=statsRows(t);
     return '<table class="tbl t'+t+'"><caption>'+TN(t)+(R?' · '+(t?R.so:R.sb):'')+'</caption><tr><th>Player</th><th>Score</th><th>Goals</th><th>Assists</th><th>Saves</th><th>Shots</th><th>Touches</th></tr>'+
-      (rows.length?rows.map(r=>'<tr class="'+(r.c===me?'me':'')+'"><td>'+esc(r.c.name)+(r.c.isBot?'<span class="bot">BOT</span>':'')+(r.c===mvp?'<span class="mvp">MVP</span>':'')+'</td><td>'+r.p+'</td><td>'+r.c.stats.g+'</td><td>'+r.c.stats.a+'</td><td>'+r.c.stats.sv+'</td><td>'+r.c.stats.sh+'</td><td>'+(r.c.stats.t|0)+'</td></tr>').join(''):'<tr><td colspan="7">No one yet</td></tr>')+'</table>';
+      (rows.length?rows.map(r=>'<tr class="'+(r.c===me?'me':'')+'"><td><span class="nm">'+esc(r.c.name)+'</span>'+(r.c.isBot?'<span class="bot">BOT</span>':'')+(r.c===mvp?'<span class="mvp">MVP</span>':'')+'</td><td>'+r.p+'</td><td>'+r.c.stats.g+'</td><td>'+r.c.stats.a+'</td><td>'+r.c.stats.sv+'</td><td>'+r.c.stats.sh+'</td><td>'+(r.c.stats.t|0)+'</td></tr>').join(''):'<tr><td colspan="7">No one yet</td></tr>')+'</table>';
   }).join('');
 }
 
 // =====================================================================
 //  Audio (all synthesised)
 // =====================================================================
-let actx=null,master=null,engG=null,engO=null,engF=null,bstG=null,crowdG=null,skidG=null;
+// Everything goes into mix, through a limiter that stops a goal, a demolition and three hits at once from crackling, and
+// then through master, your Volume setting. A sound with a place comes from its side of the screen (sfx).
+let actx=null,mix=null,master=null,engG=null,engO=null,engF=null,bstG=null,crowdG=null,skidG=null,near=null;
+const MIX=1.2;   // how loud the whole mix is (measured: about -24 LUFS in a 3v3 at the Volume you start with)
 function initAudio(){
   if(actx){if(actx.state==='suspended')actx.resume();return}
   try{
     actx=new (window.AudioContext||window.webkitAudioContext)();
     master=actx.createGain();master.gain.value=volume;master.connect(actx.destination);
+    const lim=actx.createDynamicsCompressor();lim.threshold.value=-8;lim.knee.value=4;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.12;lim.connect(master);
+    mix=actx.createGain();mix.gain.value=MIX;mix.connect(lim);
     engO=actx.createOscillator();engO.type='sawtooth';engO.frequency.value=50;
     const o2=actx.createOscillator();o2.type='square';o2.frequency.value=25;const g2=actx.createGain();g2.gain.value=.4;o2.connect(g2);
     engF=actx.createBiquadFilter();engF.type='lowpass';engF.frequency.value=380;
     engG=actx.createGain();engG.gain.value=0;
-    engO.connect(engF);g2.connect(engF);engF.connect(engG);engG.connect(master);engO.start();o2.start();engO._sub=o2;
+    engO.connect(engF);g2.connect(engF);engF.connect(engG);engG.connect(mix);engO.start();o2.start();engO._sub=o2;
     const nb=actx.createBuffer(1,actx.sampleRate*2,actx.sampleRate),d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
     actx._noise=nb;
     const ns=actx.createBufferSource();ns.buffer=nb;ns.loop=true;
     const bf=actx.createBiquadFilter();bf.type='bandpass';bf.frequency.value=900;bf.Q.value=.7;
-    bstG=actx.createGain();bstG.gain.value=0;ns.connect(bf);bf.connect(bstG);bstG.connect(master);ns.start();
+    bstG=actx.createGain();bstG.gain.value=0;ns.connect(bf);bf.connect(bstG);bstG.connect(mix);ns.start();
     const cs=actx.createBufferSource();cs.buffer=nb;cs.loop=true;cs.playbackRate.value=.5;
     const cf=actx.createBiquadFilter();cf.type='bandpass';cf.frequency.value=600;cf.Q.value=.4;
-    crowdG=actx.createGain();crowdG.gain.value=0;cs.connect(cf);cf.connect(crowdG);crowdG.connect(master);cs.start();
+    crowdG=actx.createGain();crowdG.gain.value=0;cs.connect(cf);cf.connect(crowdG);crowdG.connect(mix);cs.start();
     const ks=actx.createBufferSource();ks.buffer=nb;ks.loop=true;ks.playbackRate.value=1.3;
     const kf=actx.createBiquadFilter();kf.type='bandpass';kf.frequency.value=2300;kf.Q.value=4;
-    skidG=actx.createGain();skidG.gain.value=0;ks.connect(kf);kf.connect(skidG);skidG.connect(master);ks.start();
+    skidG=actx.createGain();skidG.gain.value=0;ks.connect(kf);kf.connect(skidG);skidG.connect(mix);ks.start();
+    // the nearest other car, from its side: you hear one coming before you see it
+    const no=actx.createOscillator();no.type='sawtooth';no.frequency.value=60;const nf=actx.createBiquadFilter();nf.type='lowpass';nf.frequency.value=420;
+    const ng=actx.createGain();ng.gain.value=0;const nw=actx.createBufferSource();nw.buffer=nb;nw.loop=true;nw.playbackRate.value=.9;
+    const nbf=actx.createBiquadFilter();nbf.type='bandpass';nbf.frequency.value=1100;nbf.Q.value=.7;const nbg=actx.createGain();nbg.gain.value=0;
+    const np=actx.createStereoPanner?actx.createStereoPanner():actx.createGain();
+    no.connect(nf);nf.connect(ng);ng.connect(np);nw.connect(nbf);nbf.connect(nbg);nbg.connect(np);np.connect(mix);no.start();nw.start(0,.7);near={o:no,g:ng,b:nbg,p:np};
   }catch(e){actx=null}
 }
 function audioTick(dt){
@@ -4159,17 +4233,44 @@ function audioTick(dt){
   engG.gain.setTargetAtTime(live?(.045+sp*.0012)*(E?E.g:1):0,t,.12);
   bstG.gain.setTargetAtTime(live&&me.boosting?.11:0,t,.05);
   skidG.gain.setTargetAtTime(live&&me.driftVis?.09*me.driftVis:0,t,.04);
-  crowdG.gain.setTargetAtTime(state==='playing'?.035+(crowdBoost>0?.16*crowdBoost:0):state==='menu'?.015:0,t,.3);
+  nearCar(live,t);
+  // the crowd: up for a goal, a save or a shot, and rising while the ball flies at a goal
+  const dg=state==='playing'&&!ballHidden&&!ballHold?clamp((Math.abs(ball.pos.z)-AL+50)/50,0,1)*clamp(ball.vel.z*Math.sign(ball.pos.z)/30,0,1):0;
+  crowdG.gain.setTargetAtTime(state==='playing'?.035+Math.max(.16*crowdBoost,.08*dg):state==='menu'?.015:0,t,.3);
+  if(live){if(me.boost<=.5&&wasBoost&&!me.boosting)sfx('dry');wasBoost=me.boosting}else wasBoost=false;
   if(crowdBoost>0)crowdBoost=Math.max(0,crowdBoost-dt*.3);
 }
-let crowdBoost=0;
-function tone(t0,dur,type,f0,f1,vol,dest){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f0,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t0+dur);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(dest||master);o.start(t0);o.stop(t0+dur+.02)}
-function noise(t0,dur,freq,q,vol,type){const s=actx.createBufferSource();s.buffer=actx._noise;const f=actx.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=freq;f.Q.value=q;const g=actx.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(master);s.start(t0,Math.random());s.stop(t0+dur+.02)}
+let crowdBoost=0,wasBoost=false;
+const cheer=k=>{crowdBoost=Math.max(crowdBoost,k)};
+// Which side of the screen a place is on, -1 to 1 (never all the way: one ear alone is unpleasant).
+const _sp=new V3(),_sr=new V3();
+function sideOf(pos){_sp.copy(pos).sub(camera.position);const d=_sp.length();_sr.setFromMatrixColumn(camera.matrixWorld,0);return clamp(_sp.dot(_sr)/(d+4),-1,1)*.8}
+function nearCar(live,t){
+  if(!near)return;
+  let c=null,bd=45;if(live)for(const o of cars)if(o!==me&&o.demo<=0&&o.active!==false){const d=o.pos.distanceTo(me.pos)-(o.boosting?6:0);if(d<bd){bd=d;c=o}}
+  if(!c){near.g.gain.setTargetAtTime(0,t,.12);near.b.gain.setTargetAtTime(0,t,.08);return}
+  const d=c.pos.distanceTo(me.pos),k=clamp(1-d/45,0,1),f=k*k,sp=c.vel.length(),v=c.remote?c.tvel:c.vel;
+  const come=_sp.copy(c.pos).sub(me.pos).normalize().dot(_sr.copy(me.vel).sub(v));   // how fast it closes in: the note rises, then drops as it goes by
+  near.o.frequency.setTargetAtTime((46+sp*2.4)*clamp(1+come/300,.8,1.2),t,.06);
+  near.g.gain.setTargetAtTime(f*(.02+sp*.0011),t,.09);near.b.gain.setTargetAtTime(c.boosting?f*.12:0,t,.06);
+  if(near.p.pan)near.p.pan.setTargetAtTime(sideOf(c.pos),t,.06);
+}
+// While sfx() runs: where its parts go (sOut) and how far this one is off the usual pitch (sPit), so ten hits in a row
+// are not the same hit ten times.
+let sOut=null,sPit=1;
+const VARIED={hit:.07,bounce:.09,bump:.08,land:.06,jump:.05,flip:.06,demo:.06};
+function tone(t0,dur,type,f0,f1,vol,dest){const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.setValueAtTime(f0*sPit,t0);if(f1)o.frequency.exponentialRampToValueAtTime(f1*sPit,t0+dur);g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g);g.connect(dest||sOut||mix);o.start(t0);o.stop(t0+dur+.02)}
+function noise(t0,dur,freq,q,vol,type){const s=actx.createBufferSource();s.buffer=actx._noise;const f=actx.createBiquadFilter();f.type=type||'bandpass';f.frequency.value=freq*sPit;f.Q.value=q;const g=actx.createGain();g.gain.setValueAtTime(vol,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);s.connect(f);f.connect(g);g.connect(sOut||mix);s.start(t0,Math.random());s.stop(t0+dur+.02)}
 function sfx(name,pos,x){
-  if(!actx||state==='menu'&&name!=='click')return;
+  if(!actx||document.hidden||state==='menu'&&name!=='click')return;
   let v=1;if(pos){const d=pos.distanceTo(camera.position);v=1/(1+d/28)}
   if(v<.04)return;
-  const t=actx.currentTime;
+  const t=actx.currentTime,vr=VARIED[name];
+  if(vr){sPit=1+rand(-vr,vr);v*=rand(.88,1.06)}
+  if(pos&&actx.createStereoPanner){sOut=actx.createStereoPanner();sOut.pan.value=sideOf(pos);sOut.connect(mix)}
+  sfxPlay(name,t,v,x);sOut=null;sPit=1;
+}
+function sfxPlay(name,t,v,x){
   switch(name){
     case 'hit':{const p=.35+(x||.5)*.65;tone(t,.18,'sine',140,48,.5*p*v);noise(t,.09,1400,1.2,.35*p*v);break}
     case 'bounce':tone(t,.12,'sine',90,50,.22*Math.min(1,x||.5)*v);noise(t,.05,700,1,.08*v);break;
@@ -4182,7 +4283,11 @@ function sfx(name,pos,x){
     case 'count':tone(t,.16,'square',660,0,.08);break;
     case 'go':tone(t,.4,'square',990,0,.1);tone(t,.4,'square',1320,0,.05);break;
     case 'whistle':tone(t,.5,'triangle',2100,2000,.08);tone(t+.08,.4,'triangle',2350,2300,.06);break;
-    case 'goal':{tone(t,.9,'sawtooth',196,0,.12);tone(t,.9,'sawtooth',247,0,.1);tone(t,.9,'sawtooth',294,0,.1);noise(t,1.2,180,.6,.5,'lowpass');crowdBoost=1;break}
+    case 'goal':{tone(t,.9,'sawtooth',196,0,.12);tone(t,.9,'sawtooth',247,0,.1);tone(t,.9,'sawtooth',294,0,.1);noise(t,1.2,180,.6,.5,'lowpass');
+      if(me&&x===1-me.team&&mode!=='free'){tone(t+.12,.8,'triangle',233,175,.1);crowdBoost=.7}   // theirs: a note that sinks
+      else{[392,494,587,784].forEach((f,i)=>tone(t+.1+i*.09,.5,'triangle',f,0,.09));crowdBoost=1}break}   // yours: four that climb
+    case 'tick':tone(t,.06,'square',1040,0,.045);break;   // the last ten seconds
+    case 'dry':for(let i=0;i<3;i++)noise(t+i*.07,.05,520-90*i,1.4,.16-.04*i);break;   // out of boost
     case 'demo':noise(t,.6,160,.7,.6*v,'lowpass');tone(t,.4,'sawtooth',120,30,.15*v);break;
     case 'chat':tone(t,.08,'sine',880,0,.06);tone(t+.07,.1,'sine',1175,0,.06);break;
     case 'click':tone(t,.05,'sine',700,0,.05);break;
@@ -4787,8 +4892,12 @@ function toMenu(){
   return was;
 }
 let pauseAt=0;
-// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&state==='playing'&&mode!=='online'&&!paused)showPause()});
+// Leaving the app, or going to another tab, comes back to the pause menu, so a call or a look at something else never costs a
+// solo game (online never pauses), and there is no sound meanwhile (the engine used to hum on in the other tab).
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&state==='playing'&&mode!=='online'&&!paused)showPause();
+  if(actx){const p=document.hidden?actx.suspend():actx.resume();if(p&&p.catch)p.catch(()=>{})}
+});
 function showPause(){
   if(state!=='playing')return;
   if(!paused)pauseAt=nowMs();
@@ -4858,9 +4967,9 @@ segBind('markSeg','m',()=>markerOn?1:0,v=>{markerOn=v==='1';store.set('marker',m
   paint();
 })();
 (function settings(){
-  const vol=$('vol'),sh=$('shake');vol.value=volume;sh.value=shakeAmt;
-  const paint=()=>{$('volOut').textContent=Math.round(volume*100)+'%';$('shakeOut').textContent=Math.round(shakeAmt*100)+'%'};
-  vol.oninput=()=>{volume=+vol.value;store.set('vol',volume);paint()};sh.oninput=()=>{shakeAmt=+sh.value;store.set('shake',shakeAmt);paint()};paint();
+  const vol=$('vol'),vol2=$('vol2'),sh=$('shake');vol.value=vol2.value=volume;sh.value=shakeAmt;
+  const paint=()=>{$('volOut').textContent=$('volOut2').textContent=Math.round(volume*100)+'%';$('shakeOut').textContent=Math.round(shakeAmt*100)+'%'};
+  vol.oninput=vol2.oninput=e=>{volume=+e.target.value;vol.value=vol2.value=volume;store.set('vol',volume);paint()};sh.oninput=()=>{shakeAmt=+sh.value;store.set('shake',shakeAmt);paint()};paint();
 })();
 function renderGarageUI(){
   const bodies=$('bodies');
@@ -5039,7 +5148,7 @@ function stepVisuals(dt,now,freeze){
     updateCarMesh(c,dt,clock);
     if(c.boosting&&c.demo<=0&&!freeze)boostTrail(c,dt);
     if(!freeze)driftFx(c,dt,clock);
-    if(c.vel.length()>=SUPER&&c.demo<=0&&!freeze&&Math.random()<.6)superTrail(c);
+    if(c.vel.length()>=SUPER&&c.demo<=0&&!freeze)superTrail(c,dt);
   }
   padsVisual(now,clock);
   if(!freeze){updateParts(dt);updateRings(dt);updateFx(dt);if(KIT){KIT.update(dt);kitWarm()}}
@@ -5076,7 +5185,7 @@ if(inv){setMsg('You were invited to room bb-'+inv[1]+'. Press Play in room to jo
 // ---- fetching kit.js (see KIT near the top) ----
 // What the kit is lent from this page. It only draws: nothing here lets it touch the physics, the ball or the room.
 const KITAPI={THREE,scene,camera,renderer,warmDraw,TEAM,ACCENTS,BODY_SHAPES,SHARED_G,joinGeoms,loft,stadiumEnv,glossOn,wheelG,hubCapG,spokesG,BR,AW,AL,AH,GW,GH,ballMesh,store,get garageOn(){return garageOn()},cosOn,hiddenOn,KIT_LEN,kitOf,
-  low:()=>touchIn.active||gfx==='fast',flash,shake,sfx,audio:()=>actx&&volume>0?{actx,master,tone,noise}:null,reduced:()=>REDUCED_MOTION,
+  low:()=>touchIn.active||gfx==='fast',flash,shake,sfx,audio:()=>actx&&volume>0&&!document.hidden?{actx,master:mix,tone,noise}:null,reduced:()=>REDUCED_MOTION,
   get garage(){return garage},get state(){return state},get myKit(){return myKit},get myAccent(){return myAccent},
   setKit(k){myKit=withGift(kitOf(k));if(me&&!me.remote)me.kit=myKit},giftOk,giftFor,giftPreview:id=>giftPreview(id),giftFrame:(Gr,dt)=>giftFrame(Gr,dt)};
 let kitAsked=false;
@@ -5138,7 +5247,7 @@ const GIFTAPI={THREE,scene,camera,renderer,warmDraw,MAP,ballMesh,AW,AL,AH,GW,GH,
   get myBody(){return myBody},get myAccent(){return myAccent},
   carModels:()=>cars.map(c=>c.mesh),
   junk:()=>{const j=[skMesh,ballShadow,pointsObj];if(KIT&&KIT.sprites)j.push(KIT.sprites.pts);return j},
-  low:()=>touchIn.active||gfx==='fast',reduced:()=>REDUCED_MOTION,shake,audio:()=>actx&&volume>0?{actx,master,tone,noise}:null,
+  low:()=>touchIn.active||gfx==='fast',reduced:()=>REDUCED_MOTION,shake,audio:()=>actx&&volume>0&&!document.hidden?{actx,master:mix,tone,noise}:null,
   // seconds until the arena must be back to normal: the countdown (or the final whistle); free play has no kickoff (null)
   holdLeft(){
     if(mode==='free'||!R)return null;
@@ -5251,7 +5360,7 @@ if(navigator.webdriver)window.__bb={get SOLO(){return SOLO},takeLook,placeCar,to
   advance(sec,fps){const f=fps||60,n=Math.round(sec*f);const nr=noRender;noRender=true;try{for(let i=0;i<n;i++){if(!online)warp+=1000/f;step(1/f)}}finally{noRender=nr}},
   render(){if(cold)warmEnd();drawScene()},get cold(){return cold},physStep,carCar,ballVsCars,sdf,land,predictLanding,ballInPlay,get camUp(){return camUp},camFwd,camPos,camLook,get ballVisOff(){return ballVisOff},
   get ballHidden(){return ballHidden},set ballHidden(v){ballHidden=!!v},updateCamera,setupKickoff,landDecal,arcPts,
-  boom,fxMat,fxLight,goalExplosion,TEAM,SCHEMES,buildCarModel,BODY_SHAPES,BODIES,THREE,get garageOn(){return garageOn()},garageSync,get myBody(){return myBody},get garage(){return garage},get schemeIdx(){return schemeIdx},get teamPref(){return teamPref}};
+  parts,sideOf,sfx,get actx(){return actx},boom,fxMat,fxLight,goalExplosion,TEAM,SCHEMES,buildCarModel,BODY_SHAPES,BODIES,THREE,get garageOn(){return garageOn()},garageSync,get myBody(){return myBody},get garage(){return garage},get schemeIdx(){return schemeIdx},get teamPref(){return teamPref}};
 
 resize();renderGarageUI();initGarage();
 setupAttract();showAd('adMenu');
