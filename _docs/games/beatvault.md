@@ -110,6 +110,9 @@ act, P or Esc to pause, R to restart, Z and X for checkpoints, M for sound, all 
 **Touch** (`body.touch`): tap anywhere, a big pause button top right, and in practice two checkpoint buttons bottom
 left; the stage is sized to show at least 13 units across (16 in landscape), so a phone held upright sees the same
 distance ahead with more sky above and below.
+On an upright phone the editor's zoom and scroll buttons (`#edSide`) and its messages sit above the pieces at the bottom,
+because the buttons at the top take four or five rows; on a sideways phone the start screen has a small logo and no
+tagline so the first Play buttons show.
 
 **Spanish**: `beatvault/es.js` (lang.js); level and song names stay English, everything else is translated,
 including the form names (Salto, Flotar, Girar, Zigzag, Pogo). A test hook (`window.__bv`: state, presses, a

@@ -7,8 +7,8 @@
  * the one with a show going does, and of two of those the one who took over last, because the others have been following that one. Somebody new never takes over
  * before hearing from the runner (grace).
  * A node: n name, c colour, x z h (where you stand; the rules want them), ts, j when you came in, l look, i your thumb "mx,mz,hops,number", k the card you have
- * tapped Ready on, a 1 while your page is put away. The runner's node also has g the room's settings, when it took over and whether a show is going, s the show (SQShow.packShow), b where everybody is
- * (SQ.pack, then # and the last thumb number it used from each seat), p the last photo. Each update stays far under the relay's 4 KB.
+ * tapped Ready on, a 1 while your page is put away, f the photo on the last page you put a heart on (show:round.shot).
+ * The runner's node also has g the room's settings, when it took over and whether a show is going, s the show (SQShow.packShow), b where everybody is (SQ.pack, then # and the last thumb number it used from each seat), p the last photo. Each update stays far under the relay's 4 KB.
  * Your own person moves on your own phone at once (SQ.solo) and is nudged to where the runner has them; the others are shown a moment in the past (netsmooth.js).
  */
 (function (G) {
@@ -50,7 +50,7 @@
     },
     leave: function () { if (!N.ref) return; try { N.all.off(); N.ref.onDisconnect().cancel(); N.ref.remove(); } catch (e) {} N.ref = N.all = null; N.host = false; N.hostId = null; N.others.clear(); N.room = ''; },
     again: function () { if (!N.ref) return; N.fullT = 0; try { N.ref.onDisconnect().remove(); } catch (e) {} },
-    base: function () { var M = Game.M, S = M && M.S, i = Game.me, p = S && i >= 0 ? S.ps[i] : null, t = N.thumb || { mx: 0, mz: 0 }; return { n: Game.name, c: G.SQDraw.LOOKS[Game.look].c, x: p ? Math.round(p.x * 100) / 100 : 0, z: p ? Math.round(p.z * 100) / 100 : 0, h: 0, ts: Math.round(N.now()), j: N.j, l: Game.look, i: Math.round(t.mx * 50) + ',' + Math.round(t.mz * 50) + ',' + N.hops + ',' + N.seq, k: N.ready, a: N.away ? 1 : 0 }; },
+    base: function () { var M = Game.M, S = M && M.S, i = Game.me, p = S && i >= 0 ? S.ps[i] : null, t = N.thumb || { mx: 0, mz: 0 }; return { n: Game.name, c: G.SQDraw.LOOKS[Game.look].c, x: p ? Math.round(p.x * 100) / 100 : 0, z: p ? Math.round(p.z * 100) / 100 : 0, h: 0, ts: Math.round(N.now()), j: N.j, l: Game.look, i: Math.round(t.mx * 50) + ',' + Math.round(t.mz * 50) + ',' + N.hops + ',' + N.seq, k: N.ready, a: N.away ? 1 : 0, f: Game.fav }; },
     // everybody who is really here, longest first
     people: function () { var t = N.now(), l = [{ uid: N.uid, name: Game.name, look: Game.look, j: N.j, me: true, k: N.ready, a: N.away }]; N.others.forEach(function (o) { if (t - o.ts < FRESH) l.push(o); }); return l.sort(function (a, b) { return a.j - b.j || (a.uid < b.uid ? -1 : 1); }); },
 
@@ -58,7 +58,7 @@
     node: function (uid, v) {
       if (!v || typeof v.ts !== 'number') return; var o = N.others.get(uid), i = String(v.i || '').split(',').map(Number), fresh = !o; if (!o) { o = { uid: uid }; N.others.set(uid, o); }
       if (v.ts !== o.ts) o.at = performance.now(); o.ts = v.ts; o.name = clean(v.n); o.look = Math.abs(v.l | 0) % 8; o.j = +v.j || v.ts; o.k = +v.k || 0; o.a = !!v.a; o.mx = SQ.clamp((i[0] || 0) / 50, -1, 1); o.mz = SQ.clamp((i[1] || 0) / 50, -1, 1); o.hops = i[2] | 0; o.q = i[3] | 0; o.v = v.s || v.g ? v : null; i = String(v.g || '').split(','); o.tk = v.g ? (+i[2] || 1) + (i[3] === '1' ? LIVE : 0) : 0;
-      if (fresh || uid === N.hostId && (!o.tk || o.a) || N.host && o.tk) N.elect(); if (uid === N.hostId && !N.host) N.follow(v); if (fresh) Game.people();
+      Game.voted(uid, v.f); if (fresh || uid === N.hostId && (!o.tk || o.a) || N.host && o.tk) N.elect(); if (uid === N.hostId && !N.host) N.follow(v); if (fresh) Game.people();
     },
     elect: function () {
       if (!N.ref) return; var t = N.now(), live = !!(Game.M && Game.M.ph !== 'end'), best = null, top = 0; N.people().forEach(function (o) { if (!o.me && t - o.ts > HOSTFRESH || live && o.a) return; var k = o.me ? N.host ? N.tk + (live ? LIVE : 0) : 0 : o.tk; if (!best || k > top) { best = o; top = k; } }); var id = best ? best.uid : N.uid; if (id === N.hostId || id === N.uid && !N.host && t < N.grace) return;
@@ -83,7 +83,7 @@
     // ------------------------------------------------------------------ following the runner
     follow: function (v) {
       if (v.g) { var g = String(v.g).split(','); N.set = { r: SQ.clamp(+g[0] || 3, 1, 9), f: SQ.clamp(g[1] | 0, 0, 8) }; } if (!v.g) return; if (!v.s) { if (N.sTxt) { N.sTxt = null; Game.follow(null); } return; }
-      if (v.s !== N.sTxt) { var M = Sh.unpackShow(v.s, clean); if (!M) return; var was = Game.M, key = M.id + ':' + M.at; if (!was || was.id !== M.id) { M.pics = []; } else { M.pics = was.pics; M.S = was.at === M.at ? was.S : null; ['shown', 'boards', 'stomps', 'bonks'].forEach(function (k) { M[k] = was[k]; }); } if (N.key !== key) { N.key = key; N.newest = null; N.snaps = []; M.S = null; N.lag = G.NetSmooth.lag({ start: 110 }); N.hist = []; } N.sTxt = v.s; Game.follow(M); }
+      if (v.s !== N.sTxt) { var M = Sh.unpackShow(v.s, clean); if (!M) return; var was = Game.M, key = M.id + ':' + M.at; if (!was || was.id !== M.id) { M.pics = []; } else { M.pics = was.pics; M.S = was.at === M.at ? was.S : null; ['shown', 'boards', 'stomps', 'bonks', 'favs'].forEach(function (k) { M[k] = was[k]; }); } if (N.key !== key) { N.key = key; N.newest = null; N.snaps = []; M.S = null; N.lag = G.NetSmooth.lag({ start: 110 }); N.hist = []; } N.sTxt = v.s; Game.follow(M); }
       if (v.p && v.p !== N.pTxt) { N.pTxt = v.p; N.pic(v.p); } if (v.b && v.b !== N.bTxt) { N.bTxt = v.b; N.snapshot(v.b); }
     },
     pic: function (t) { var M = Game.M, i = t.indexOf('!'), p; if (!M || +t.slice(0, i) !== M.id % 1e6) return; p = Sh.unpackPic(t.slice(i + 1)); if (!p || p.at.length > M.seats.length) return; N.last = t; i = M.pics.findIndex(function (q) { return q.r === p.r && q.s === p.s; }); if (i < 0) M.pics.push(p); else if (Sh.packPic(M.pics[i]) !== t.slice(t.indexOf('!') + 1)) M.pics[i] = p; },

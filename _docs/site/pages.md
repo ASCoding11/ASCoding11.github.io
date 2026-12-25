@@ -26,7 +26,8 @@ game keep their own looks.
 
 **Small links on touch screens (December 2026):** `pages.css` gives the logo, the trail above the title (`.crumbs a`),
 a game page's type link (`.kicker a`) and the Marketplace's "Rules and fees" fold-out room to tap that can't be seen,
-about 40 px tall, inside `@media (pointer:coarse)`. The words keep their size and place. A new small link that stands
+about 40 px tall, inside `@media (pointer:coarse)`. Links in `.guide` paragraphs, lists and tables get 7 px of unseen
+padding above and below, which doesn't move the lines; Canvas Wrapped's footer has its own. The words keep their size and place. A new small link that stands
 on its own should get the same.
 
 **Very narrow phones** (340 px and under, such as a folding phone's outer screen): a long web or email address inside

@@ -306,6 +306,9 @@ body.touch #specBar span{flex:1 1 100%;text-align:center;white-space:nowrap}
 body.touch #specBar:not([hidden])~#feed{top:calc(150px + env(safe-area-inset-top,0px))}
 body.touch #banner{width:calc(100% - 150px)}
 body.touch #coach{bottom:calc(224px + env(safe-area-inset-bottom,0px));font-size:15px;white-space:normal}
+@media (orientation:portrait){body.touch #coach{top:calc(80px + env(safe-area-inset-top,0px));bottom:auto;left:calc(50% + 24px);width:max-content;max-width:calc(100% - 130px)}} /* over the sky, not over the climber's feet */
+@media (max-width:380px){body.touch #secLbl{letter-spacing:0;font-size:9.5px}}
+body.touch #hbar{z-index:0} /* keeps your dot under the Pause and results cards */
 body.touch #banner{top:30%}
 body.touch #banner b{font-size:clamp(28px,9vw,46px)}
 @media (orientation:landscape){
@@ -2799,7 +2802,7 @@ function updateHud(){
   if(!G.finished)G.finT=G.t-G.startT;
   if(G.mode==='obby'){const st=obbyStageOf(G.cp);setText('secLbl','Stage '+Math.min(OBBY_STAGES,G.cp+1)+' of '+OBBY_STAGES);setText('towerName',WORLDS[st.world].name)}
   else if(G.mode==='practice'){setText('secLbl',['Easy','Normal','Hard'][G.pracD===0?0:G.pracD===1?2:1]+' · try '+(G.tries||1));setText('towerName',W.name)}
-  else{const k=secOf(me.y);setText('secLbl',(G.finished?'Finished · ':'')+'Section '+(k+1)+' of '+W.sections.length);setText('towerName',W.name)}
+  else{const k=secOf(me.y);setText('secLbl',G.finished&&touchUI?'Finished':(G.finished?'Finished · ':'')+'Section '+(k+1)+' of '+W.sections.length);setText('towerName',W.name)}
   // height bar
   if(W.kind==='tower'){
     const top=W.top,list=[{id:'me',y:me.y,c:myColor,n:myName||'You'}];
