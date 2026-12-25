@@ -59,17 +59,24 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   terminal-drive, through-check, thumb-check, thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check,
   units, villages-escape, villages-garden, villages-greens, wayout-check, wedding-check, weigh, window-check,
   yards-check.
-- Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
+- And: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, cars-nudge, cans,
+  blind-check, mission-fights, outings-check, plazas-check, police-play, rooftops-check, scars-check, shapes-check, switchyard-check,
+  tables-check, under-check, thrown, resume-check, first-check, hitch-check, nan-check, long-play, peds-play, rooms-check, cars-check,
+  streets-check, shops-check, rooms-sound, sound-check, sound-load, sound-memory, all since then.
 
-Not run yet when this was written (strike out what the pull request says has passed since):
+These still say FAILED. None stops a player, and those marked * fail in the same way on the code from before 25 December:
 
-mission-fights outings-check panes-check plazas-check police-play rooftops-check scars-check shapes-check spots-play
-switchyard-check tables-check under-check view-check walk-check
+- walk-check * on Low: it looks at people up to 24 m away, and on Low feet are only held within 16 m. On Medium "feet hold" is just over.
+- view-check *: Fifth Avenue has 9 people in view where it wants 10.
+- crowd-stays *: Midtown keeps a few more people than asked for.
+- street-check *: 14 things don't let you over (mostly a stoop's iron railing, from the side). From each of them you can walk off again.
+- spots-play * on Low: people don't sit as long as the test wants. Passes on High.
+- panes-check: names the three shops that gave way to a hand-made house (grocer12, grocer13, cafe7; a new place: `node tools/rooms/sites.js`).
+
+Run shapes-check and the chess part of friends-check (ONLY=chess) with Q=medium: on Low there is nothing for them to see.
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
-cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
-rooms-sound, sound-check, sound-load, sound-memory, light-*, change-check, first-check, hitch-check, nan-check, long-play,
-peds-play, register, real, cuts.
+cabs-check, story-check, traffic-check. Also outside the 210 and not run: light-*, change-check, register, real, cuts.
 
 ## The 16 missions
 
@@ -85,7 +92,7 @@ peds-play, register, real, cuts.
 ## Still open, most important to a player first
 
 1. Nothing has ever been measured on a real phone. Settings > Screen > How it runs here (`js/report.js`) keeps the numbers while somebody plays: ask an owner to play half an hour, Times Square included, and send a picture of that page. It says as well whether the browser threw the page out.
-2. What is left of the checks (above).
+2. The six checks above that still say FAILED.
 3. Speed: every street that was over budget is inside it now, once `RP.Hidden` has settled (about a second after you arrive; `tests/weigh.js` waits for it). Low: at most 458,000
    triangles and 149 calls (Washington Square; the limit is 450,000 and 170). Medium: at most 951,000 and 266 (Union Square; the limit is 1,000,000 and 300).
    A tile of the city that comes in is dressed in parts, a frame each (`js/city/city.js`); `tests/stutter.js` shows which steps take long on a drive.

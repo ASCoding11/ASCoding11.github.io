@@ -1,4 +1,4 @@
-// The shapes of the faces as they are kept (chars.js, sparse) against the file they came from, and what the card is given.   node tests/play.js tests/shapes-check.js
+// The shapes of the faces as they are kept (chars.js, sparse) against the file they came from, and what the card is given.   Q=medium node tests/play.js tests/shapes-check.js   (on Low a passer-by next to you has the lighter body, whose face does not move: nothing to count there)
 const r = await ev(async () => {
   const T = THREE, out = {}; await __RP__.start('new'); await RP.Chars.need('mara', 'nyf03');
   for (const n of ['mara', 'nyf03']) { const l = new T.GLTFLoader(); l.setMeshoptDecoder(window.MeshoptDecoder); const g = await new Promise((ok, no) => l.load('assets/people/' + n + '.glb', ok, undefined, no)); let A, B; g.scene.traverse(o => { if (o.name === 'Face') A = o.geometry; }); RP.Chars.template(n).traverse(o => { if (o.name === 'Face') B = o.geometry; });
