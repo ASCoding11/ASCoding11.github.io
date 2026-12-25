@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.41', title: 'Puffer Party: see the category while you type', kind: 'fix',
+     tags: ['Puffer Party'], items: [
+      'Hold your phone sideways and the category, your air and the answer box all stay above the keyboard.',
+      'Rematch stays in view under a long result list.']},
     {date: '2026-12-24', version: '2.188.40', title: 'Smash Dudes: no more fighting behind the buttons', kind: 'fix',
      tags: ['Smash Dudes'], items: [
       'Hold your phone sideways and the camera now keeps the fight between your thumbs, even at the edge of the stage',

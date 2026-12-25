@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Puffer Party: see the category while you type": "Puffer Party: ve la categoría mientras escribes",
+    "Puffer Party": "Puffer Party",
+    "Hold your phone sideways and the category, your air and the answer box all stay above the keyboard.": "Con el móvil en horizontal, la categoría, el aire y tu respuesta quedan siempre encima del teclado.",
+    "Rematch stays in view under a long result list.": "Revancha queda a la vista aunque la lista de resultados sea larga.",
     "Smash Dudes: no more fighting behind the buttons": "Smash Dudes: se acabó pelear detrás de los botones",
     "Smash Dudes": "Smash Dudes",
     "Hold your phone sideways and the camera now keeps the fight between your thumbs, even at the edge of the stage": "Pon el teléfono de lado y la cámara mantiene la pelea entre tus pulgares, incluso al borde del escenario",
