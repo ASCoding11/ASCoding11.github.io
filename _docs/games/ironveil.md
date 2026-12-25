@@ -1500,10 +1500,16 @@ way to skip the bolt; a grenade waits until the bolt is home. G with no grenades
 of these presses were lost: a man in your face in the middle of a reload could not be hit for up to two seconds, and after a round of
 the M1903 for one.
 
+**A gun with nothing left for it (25 December 2026; test: the end of `tests/hands.js`).** Not in Warzone. The pull that clicks brings up
+the other gun, if that has any rounds, in it or in the bag (`W.update`, `js/weapon.js`), with keys as well as by thumb; an automatic
+gun does it with the trigger still held after its last round. With nothing in either it clicks and says "Out of ammunition. The fallen
+leave some." (every 3 s at most), and stays in your hands. Until then a gun run dry at a computer only clicked until you pressed Q, and
+with both empty nothing on the screen said why.
+
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
 `I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
-left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
+left for it brings up the other gun (the paragraph above; it began here). **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It
