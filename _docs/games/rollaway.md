@@ -120,7 +120,8 @@ set on the new track has `g: 2`, and an older one from the same day is kept as `
 `max('od-score', score)`, `add('runs', 1)`; the Sloped row in `../leaderboard.js` shows those, with the old
 `distance` and `score` kept as the classic Rollaway boards.
 
-**Spanish:** `rollaway/es.js` (ball names stay English); text built in code goes through `TX()`. In an automated
+**Spanish:** `rollaway/es.js` (ball names stay English); text built in code goes through `TX()`,
+including the "BEST" flag on the track, which is painted once when the page loads. In an automated
 browser `window.__ra` drives it (`startRun(daily, seed)`, `bot(true)`, `run(seconds, hz, draw)`, `state()`, `info()`
 for draw calls and triangles).
 
