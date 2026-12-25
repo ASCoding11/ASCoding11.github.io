@@ -70,13 +70,38 @@
     else if (L.h === 'glasses') { c.fillStyle = '#5b3b28'; c.beginPath(); c.moveTo(-w * 0.6, u * 0.12); c.quadraticCurveTo(-w * 0.5, -u * 0.1, 0, -u * 0.06); c.quadraticCurveTo(w * 0.5, -u * 0.1, w * 0.6, u * 0.12); c.quadraticCurveTo(0, -u * 0.02, -w * 0.6, u * 0.12); c.fill(); }
     c.restore();
   }
+  // Ah-Choo!: the three faces of a sneeze. p.tick = 0 to 1 while it builds, 2 once it has gone off, 3 if it was held in
+  function sneezy(c, u, p, t, ex, ey, line, eye) {
+    var k = Math.min(1, p.tick), i, wob = p.still ? 0 : Math.sin(t * 38) * u * 0.012 * k; c.save(); c.strokeStyle = C.ink; c.lineWidth = line * 1.5;
+    if (p.tick === 2) { // eyes screwed shut, everything else wide open
+      for (i = -1; i < 2; i += 2) { c.beginPath(); c.moveTo(i * (ex + u * 0.085), ey - u * 0.085); c.lineTo(i * (ex - u * 0.06), ey - u * 0.005); c.lineTo(i * (ex + u * 0.085), ey + u * 0.06); c.stroke(); }
+      c.lineWidth = line; c.fillStyle = '#7c1f2e'; ell(c, 0, u * 0.235, u * 0.15, u * 0.115); c.fill(); c.stroke(); c.fillStyle = '#ff9a9a'; ell(c, 0, u * 0.3, u * 0.08, u * 0.04); c.fill();
+    } else if (p.tick === 3) { // held in: cheeks like balloons and eyes that water
+      eye(-ex, u * 0.115, u * 0.035, 0); eye(ex, u * 0.115, -u * 0.035, 0); c.lineWidth = line; for (i = -1; i < 2; i += 2) { c.fillStyle = '#ff8f86'; ell(c, i * u * 0.2, u * 0.2, u * 0.11, u * 0.095); c.fill(); c.stroke(); c.fillStyle = '#8fd8ff'; ell(c, i * (ex + u * 0.1), ey + u * 0.12, u * 0.03, u * 0.045); c.fill(); }
+      c.beginPath(); c.moveTo(-u * 0.05, u * 0.225); c.quadraticCurveTo(-u * 0.025, u * 0.195, 0, u * 0.225); c.quadraticCurveTo(u * 0.025, u * 0.255, u * 0.05, u * 0.225); c.stroke();
+    } else { // building: the head goes back, the eyes close, the mouth opens
+      c.translate(wob, -u * 0.07 * k); if (k < 0.55) { eye(-ex, u * 0.095, 0, -u * 0.03); eye(ex, u * 0.095, 0, -u * 0.03); } else for (i = -1; i < 2; i += 2) { c.beginPath(); c.moveTo(i * ex - u * 0.075, ey); c.quadraticCurveTo(i * ex, ey - u * 0.075, i * ex + u * 0.075, ey); c.stroke(); }
+      for (i = -1; i < 2; i += 2) { c.beginPath(); c.moveTo(i * (ex + u * 0.09), ey - u * 0.13); c.lineTo(i * (ex - u * 0.05), ey - u * (0.16 + 0.05 * k)); c.stroke(); } c.lineWidth = line; c.fillStyle = '#7c1f2e'; ell(c, 0, u * 0.215, u * (0.05 + 0.055 * k), u * (0.04 + 0.085 * k)); c.fill(); c.stroke();
+    }
+    k = p.tick >= 2 ? 1 : k; c.fillStyle = '#ff4f45'; ell(c, 0, u * 0.07, u * (0.055 + 0.045 * k), u * (0.045 + 0.04 * k)); c.fill(); c.lineWidth = line * 0.9; c.stroke(); c.fillStyle = 'rgba(255,255,255,.8)'; ell(c, -u * 0.025, u * 0.05, u * 0.022, u * 0.016); c.fill(); c.restore();
+  }
+  // what comes out: a ring of streaks and drops round (x, y). k: 0 just gone, 1 all over
+  function spray(c, x, y, r, k) {
+    var i, a, q = 1 - (1 - k) * (1 - k), n = 12, d, e; c.save(); c.lineCap = 'round';
+    for (d = 0; d < 2; d++) for (i = 0; i < n; i++) {
+      a = i * TAU / n + (i * 7 % 5) * 0.05; e = r * (0.62 + (i * 5 % 7) * 0.065) * (0.45 + 0.55 * q); c.globalAlpha = Math.min(1, (1 - k) * 1.8); c.strokeStyle = d ? '#e4f7a8' : C.ink; c.lineWidth = r * (d ? 0.045 : 0.085) * (1 - 0.5 * k); c.beginPath(); c.moveTo(x + Math.cos(a) * e * (0.76 + 0.14 * k), y + Math.sin(a) * e * 0.8 * (0.76 + 0.14 * k)); c.lineTo(x + Math.cos(a) * e, y + Math.sin(a) * e * 0.8); c.stroke();
+      if (i % 2) { c.fillStyle = d ? '#cdeb7c' : C.ink; ell(c, x + Math.cos(a) * e * 1.17, y + Math.sin(a) * e * 0.94 + r * 0.25 * k * k, r * (d ? 0.045 : 0.066), r * (d ? 0.045 : 0.066)); c.fill(); }
+    }
+    c.restore();
+  }
   // the face, drawn round (0, 0). m: what they are going through
   function face(c, L, u, p, t, sx, sy) {
     c.save(); c.scale(sx, sy); c.lineCap = c.lineJoin = 'round'; var line = Math.max(1.3, u * 0.034), ex = u * 0.135, ey = -u * 0.045, sm = p.smile || 0, i, tired = p.held > SQ.F.tired * 0.75, k; c.strokeStyle = c.fillStyle = C.ink; c.lineWidth = line;
     var look = clamp((p.vx || 0) * 0.4, -1, 1) * u * 0.03, blink = !p.still && (t * 0.37 + (p.i || 0) * 0.31) % 1 > 0.972;
     function eye(x, r, px, py) { c.fillStyle = C.white; ell(c, x, ey, r * 0.92, r * 1.3, x < 0 ? 0.09 : -0.09); c.fill(); c.fillStyle = C.ink; ell(c, x * 0.94 + px, ey + py + r * 0.12, r * 0.6, r * 0.8); c.fill(); c.fillStyle = C.white; ell(c, x * 0.94 + px - r * 0.2, ey + py - r * 0.26, r * 0.22, r * 0.26); c.fill(); }
     // Biggest Fan: whoever got their photo has heart eyes in it
-    if (p.got) { for (i = -1; i < 2; i += 2) heart(c, i * ex * 1.12, ey, u * 0.125); c.strokeStyle = C.ink; c.lineWidth = line; c.fillStyle = '#7c1f2e'; c.beginPath(); c.moveTo(-u * 0.15, u * 0.11); c.quadraticCurveTo(0, u * 0.34, u * 0.15, u * 0.11); c.closePath(); c.fill(); c.stroke(); }
+    if (p.tick) sneezy(c, u, p, t, ex, ey, line, eye);
+    else if (p.got) { for (i = -1; i < 2; i += 2) heart(c, i * ex * 1.12, ey, u * 0.125); c.strokeStyle = C.ink; c.lineWidth = line; c.fillStyle = '#7c1f2e'; c.beginPath(); c.moveTo(-u * 0.15, u * 0.11); c.quadraticCurveTo(0, u * 0.34, u * 0.15, u * 0.11); c.closePath(); c.fill(); c.stroke(); }
     else if (p.down > 0) { for (i = -1; i < 2; i += 2) { c.beginPath(); c.moveTo(i * ex - u * 0.06, ey - u * 0.06); c.lineTo(i * ex + u * 0.06, ey + u * 0.06); c.moveTo(i * ex + u * 0.06, ey - u * 0.06); c.lineTo(i * ex - u * 0.06, ey + u * 0.06); c.stroke(); } c.fillStyle = '#7c1f2e'; ell(c, 0, u * 0.15, u * 0.09, u * 0.1); c.fill(); c.stroke(); c.fillStyle = '#ff8d8d'; ell(c, 0, u * 0.2, u * 0.05, u * 0.035); c.fill(); }
     else if (p.flat > 0) { eye(-ex * 1.15, u * 0.125, -u * 0.03, 0); eye(ex * 1.15, u * 0.125, u * 0.03, 0); c.fillStyle = C.ink; c.beginPath(); c.moveTo(-u * 0.12, u * 0.15); c.lineTo(u * 0.12, u * 0.15); c.stroke(); c.fillStyle = '#ff8d8d'; rr(c, -u * 0.045, u * 0.15, u * 0.11, u * 0.12, u * 0.05); c.fill(); c.stroke(); }
     // Biggest Fan: whoever has just spotted their fan glares at them. cross: which side the fan is on, -1 or 1
@@ -248,12 +273,22 @@
     cake: { a: '#ffe0c9', b: '#eeb29c', c: '#c07f78', paint: 'parlour' }, stools: { a: '#d79fc4', b: '#9a5688', c: '#5c2c58', paint: 'drapes' }, pile: { a: '#d8f1fb', b: '#8ccbea', c: '#5b9fce', paint: 'sky', tall: 5.7 }, pie: { a: '#f0938c', b: '#c2505a', c: '#7a2a3a', paint: 'bakery' },
     scarf: { a: '#e9d6ae', b: '#c99f6a', c: '#7c4f38', paint: 'cloak', f: ['#7f5a44', '#a37a5a', '#c39b75'], l: 'rgba(60,30,20,.16)' },
     ducks: { a: '#cfeaf0', b: '#9fd0c4', c: '#5f9a58', paint: 'pond', f: ['#6fae5c', '#8cc46d', '#a9d784'], l: 'rgba(40,90,40,.13)' },
+    sneeze: { a: '#f7e7bd', b: '#dfeab2', c: '#7a8f4e', paint: 'flowershow', f: ['#a9c97a', '#b7d489', '#9dbf6e'], l: 'rgba(50,75,20,.16)' },
     fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
     class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' },
     selfie: { a: '#ffe2ab', b: '#ffb98a', c: '#e98a86', paint: 'sea' }, ice: { a: '#dff3fb', b: '#a9d3ea', c: '#7aa9cf', paint: 'snow', f: ['#8fbcd8', '#c4e3f1', '#eaf8fd'], l: 'rgba(80,130,170,.22)' }, moon: { a: '#3a3f78', b: '#262a5a', c: '#181a3d', paint: 'space', f: ['#8d8aa0', '#b9b6c8', '#d8d5e2'], l: 'rgba(60,55,90,.12)' }
   };
   function paint(g, k, x, y, w, h, U, rnd) {
     var i, j, a, b; if (k === 'sea') { g.fillStyle = '#fff3c9'; ell(g, x + w * 0.24, y + h * 0.36, U * 0.62, U * 0.62); g.fill(); g.fillStyle = '#4aa6b5'; g.fillRect(x - w, y + h * 0.66, w * 2, h); g.fillStyle = 'rgba(255,255,255,.35)'; for (i = 0; i < 26; i++) { a = x + (rnd() * 2 - 1) * w; g.fillRect(a, y + h * (0.69 + rnd() * 0.3), U * (0.2 + rnd() * 0.4), U * 0.035); } g.strokeStyle = g.fillStyle = '#5a4467'; g.lineWidth = U * 0.14; g.lineCap = 'round'; for (i = -1; i < 2; i += 2) { a = x + i * w * 0.84; b = y + h * 0.3; g.beginPath(); g.moveTo(a, y + h); g.quadraticCurveTo(a + i * U * 0.1, y + h * 0.6, a - i * U * 0.3, b); g.stroke(); for (j = 0; j < 6; j++) { g.save(); g.translate(a - i * U * 0.3, b); g.rotate(j * 1.05 + 0.2); ell(g, U * 0.42, 0, U * 0.44, U * 0.1, 0.25); g.fill(); g.restore(); } } }
+    else if (k === 'flowershow') {
+      // a flower show in a big tent: striped canvas, a table of prize blooms, two giants by the poles, and far too much pollen
+      for (i = -7; i < 7; i++) if (i & 1) { g.fillStyle = 'rgba(240,140,130,.3)'; g.beginPath(); g.moveTo(x + i * U * 0.16, y + h - U * 4.6); g.lineTo(x + (i + 1) * U * 0.16, y + h - U * 4.6); g.lineTo(x + (i + 1) * U * 0.8, y + h - U * 2.2); g.quadraticCurveTo(x + (i + 0.5) * U * 0.8, y + h - U * 1.98, x + i * U * 0.8, y + h - U * 2.2); g.fill(); g.fillStyle = 'rgba(240,140,130,.13)'; g.fillRect(x + i * U * 0.8, y + h - U * 2.1, U * 0.8, U * 2.2); }
+      g.fillStyle = '#f6efe0'; g.fillRect(x - w, y + h - U * 0.62, w * 2, U * 0.7); g.fillStyle = 'rgba(120,100,60,.16)'; for (i = -9; i < 10; i++) { g.beginPath(); g.moveTo(x + i * U * 0.6, y + h - U * 0.62); g.lineTo(x + i * U * 0.6 + U * 0.09, y + h); g.lineTo(x + i * U * 0.6 - U * 0.09, y + h); g.fill(); }
+      var bloom = function (bx, by, r, col, n, tall) { var q, z; g.strokeStyle = '#5f8a45'; g.lineWidth = r * 0.2; g.lineCap = 'round'; g.beginPath(); g.moveTo(bx, by + tall); g.quadraticCurveTo(bx + r * 0.25, by + tall * 0.5, bx, by); g.stroke(); g.fillStyle = '#6f9d50'; ell(g, bx + r * 0.42, by + tall * 0.62, r * 0.42, r * 0.17, -0.5); g.fill(); for (q = 0; q < n; q++) { z = q * TAU / n; g.fillStyle = col; ell(g, bx + Math.cos(z) * r * 0.66, by + Math.sin(z) * r * 0.66, r * 0.42, r * 0.24, z); g.fill(); } g.fillStyle = '#a4683c'; ell(g, bx, by, r * 0.4, r * 0.4); g.fill(); g.fillStyle = 'rgba(255,230,150,.5)'; ell(g, bx - r * 0.1, by - r * 0.1, r * 0.2, r * 0.18); g.fill(); };
+      for (i = -5; i < 6; i++) { a = x + (i + (rnd() - 0.5) * 0.2) * U * 0.78; b = U * (0.3 + rnd() * 0.28); bloom(a, y + h - U * 0.92 - b, U * (0.2 + rnd() * 0.07), ['#f2a0b5', '#f6d56a', '#c9a3e0', '#fff6ea', '#f0936f'][(i + 5) % 5], 9, b); g.fillStyle = '#c8794f'; g.beginPath(); g.moveTo(a - U * 0.16, y + h - U * 0.94); g.lineTo(a + U * 0.16, y + h - U * 0.94); g.lineTo(a + U * 0.12, y + h - U * 0.62); g.lineTo(a - U * 0.12, y + h - U * 0.62); g.fill(); }
+      [-1, 1].forEach(function (q) { a = x + q * U * 2.25; bloom(a, y + h - U * 2.05, U * 0.56, '#f5c648', 15, U * 2.1); g.fillStyle = '#d8556a'; star(g, a + q * U * 0.05, y + h - U * 1.05, U * 0.2, 0); g.fill(); g.fillStyle = '#fff3d6'; ell(g, a + q * U * 0.05, y + h - U * 1.05, U * 0.1, U * 0.1); g.fill(); });
+      for (i = 0; i < 70; i++) { g.fillStyle = i % 3 ? 'rgba(255,214,90,.55)' : 'rgba(255,250,215,.8)'; a = U * (0.018 + rnd() * 0.03); ell(g, x + (rnd() - 0.5) * U * 9, y + h - rnd() * U * 3.6, a, a); g.fill(); }
+    }
     else if (k === 'stagedoor') {
       // the back of a theatre at dusk: bricks, the artists' door with its lamp, posters either side, a string of bulbs
       for (j = 0; j * U * 0.27 < h; j++) for (i = -Math.ceil(w / U / 0.62); i * U * 0.62 < w; i++) { a = x + (i + (j % 2) * 0.5) * U * 0.62; b = y + h - (j + 1) * U * 0.27; g.fillStyle = ['rgba(70,45,100,.12)', 'rgba(255,235,245,.09)', 'rgba(70,45,100,.05)'][Math.floor(rnd() * 3)]; g.fillRect(a + U * 0.02, b + U * 0.02, U * 0.58, U * 0.23); }
@@ -441,6 +476,7 @@
     });
     if (wind) gusts(c, V, X, Y, U, o.t, wind, 1);
     if (V.photo && V.kind === 'ball') verdict(c, V, X, Y, U, o.W, o.H);
+    if (V.photo && V.kind === 'sneeze') V.ps.forEach(function (p) { if (p.tick === 2 && !p.off) { var n = SQ.outline(p); spray(c, X(n.x), Y(n.y) - U * 0.1, U * 1.55, 0.3); } });
     // evidence: whoever Grandma caught is ringed on the photo
     V.ps.forEach(function (p) { if (!V.photo || !p.shock || p.off) return; q = SQ.outline(p); c.lineCap = 'round'; for (var i = 0; i < 2; i++) { c.strokeStyle = i ? C.star : C.ink; c.lineWidth = U * (i ? 0.075 : 0.15); c.beginPath(); c.ellipse(X(q.x), Y(q.y), (q.w + 0.3 * q.s) * U, (q.h + 0.24 * q.s) * U, -0.08, -1.2, TAU - 0.95); c.stroke(); } });
     // in a selfie the arm holding the phone reaches out of the bottom of the picture
@@ -449,7 +485,7 @@
   }
   // a photo: just what was inside the frame, on its own canvas
   function photo(pic, looks, w) {
-    var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
+    var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; var hs = pic.kind === 'sneeze' && pic.hold > 0 ? pic.hold >> 3 * i & 7 : 0; q.tick = !(hs & 1) || p.down > 0 || p.flat > 0 ? 0 : hs & 4 ? 3 : hs & 2 ? 2 : 0.95; q.got = pic.kind === 'fans' && !!pic.rows && !!pic.rows[i] && pic.rows[i].pts >= SQ.FANS.got; q.shock = pic.kind === 'cake' && !!pic.rows && !!pic.rows[i] && pic.rows[i].by === 99; return q; });
     scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, bits: SQ.BITS[pic.kind] ? pic.hold : 0, eye: 1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
   }
   function portrait(c, L, x, y, U, mood, t) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, smile: 1, i: 0, vx: 0, held: 0 }; for (var k in mood || {}) p[k] = mood[k]; var o = SQ.outline(p); person(c, typeof L === 'number' ? LOOKS[L % LOOKS.length] : L, p, o, x, y - o.y * U, U, t || 0); }
@@ -469,6 +505,7 @@
   EX.scarf = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 0 << 3 | 2 << 6, props: [{ x: 1.9, z: 2.3, k: 8, down: 0 }], at: [at(-1.45, 0.8), at(0.35, 0.9), at(-0.5, 0.45, { down: 0.45, smile: 0, by: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 0 << 3 | 2 << 6, props: [{ x: 1.9, z: 2.2, k: 8, down: 0 }], at: [at(-0.75, 0.8, { smile: 0 }), at(0.05, 0.9, { smile: 0 }), at(1.2, 1.2)] }];
   EX.ducks = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, props: [{ x: -0.65, z: 0.7, k: 9, down: 1 }, { x: -0.1, z: 0.55, k: 9, down: 1 }, { x: 0.42, z: 0.7, k: 9, down: 1 }, { x: 0.95, z: 0.6, k: 9, down: 1 }, { x: 1.0, z: 2.0, k: 9, down: 2 }], at: [at(-1.45, 0.8), at(1.75, 1.9), at(0.1, 2.3, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, props: [{ x: -1.9, z: 0.6, k: 9, down: 0 }, { x: 0.75, z: 0.4, k: 9, down: 0 }, { x: -0.2, z: 1.8, k: 9, down: 0 }, { x: 1.15, z: 2.0, k: 9, down: 2 }], at: [at(-0.6, 0.6, { down: 0.45, smile: 0, by: 1 }), at(1.8, 1.7), at(0.7, 2.6, { smile: 0 })] }];
   EX.ball = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 << 3 | 1 << 6, props: [{ x: 1.15, z: 0.9, k: 7, down: 0 }], at: [at(-1.3, 0.8), at(0.3, 2.1, { smile: 0 }), at(1.95, 1.9, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 << 3 | 1 << 6, props: [{ x: -1.75, z: 0.8, k: 7, down: 0 }], at: [at(-1, 1.9, { smile: 0 }), at(0.55, 0.9), at(1.65, 1.5)] }];
+  EX.sneeze = [{ frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 3 << 3 | 2 << 6, at: [at(-1.55, 0.9), at(0.75, 1), at(1.75, 1.9, { down: 0.75, side: 1, smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 2 | 3 << 3, at: [at(0.55, 0.8, { down: 0.75, side: 1, smile: 0 }), at(-0.75, 1), at(1.6, 1.7, { smile: 0.5 })] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
   function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
@@ -490,5 +527,5 @@
     return sc;
   }
 
-  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
+  G.SQDraw = { poses: poses, C: C, LOOKS: LOOKS, scene: scene, photo: photo, portrait: portrait, person: person, example: example, podium: podium, handset: handset, star: star, spray: spray, heart: heart, rr: rr, ell: ell, clear: function () { rooms = []; } };
 })(window);
