@@ -25,6 +25,10 @@ why) before changing it.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
+- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind her, out at the shoulder, and has the last
+  word on where it is every frame: off every wall, nothing between it and her (a lamp post may pass), under a bridge and not
+  on top of it. With a wall at her back there is no room behind her, so it goes to where her head is and she is not drawn
+  (`P.actor.root.visible`; a scene that hides her must use `actor.setVisible`, which the camera respects).
 - **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
   later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
   appears. The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
