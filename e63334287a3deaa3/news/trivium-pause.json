@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Pause a Trivium game",
+  "tags": ["Trivium"],
+  "items": [
+    "Playing alone against the clock? A Pause button stops it and covers the question until you carry on.",
+    "Switch to another app mid-question and the game pauses by itself, Blitz included."
+  ],
+  "es": {
+    "Trivium": "Trivium",
+    "Pause a Trivium game": "Pausa en Trivium",
+    "Playing alone against the clock? A Pause button stops it and covers the question until you carry on.": "¿Juegas solo contra el reloj? El botón Pausa lo detiene y tapa la pregunta hasta que sigas.",
+    "Switch to another app mid-question and the game pauses by itself, Blitz included.": "Si cambias de aplicación en plena pregunta, la partida se pausa sola, también en Blitz."
+  }
+}
