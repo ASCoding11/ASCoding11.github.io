@@ -117,6 +117,17 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.222.3', title: 'Stringwatch: the puppets hang from their strings', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Arms and legs swing late and settle when a puppet steps, turns or lunges.',
+      'Vell walks up with his knees pulled by strings, and the Prompter drags himself along arm by arm.',
+      'On the cameras, somebody sometimes plucks a string.']},
+    {date: '2026-12-24', version: '2.222.2', title: 'Your progress is safer when you switch devices or share a computer', kind: 'fix',
+     items: [
+      'Signing in on a second device keeps whichever save is further on, instead of the newest one.',
+      'Start as a guest, then sign in: your ratings come with you.',
+      'If this device runs out of storage, your account save waits and tells you instead of losing anything.',
+      'Prompted open in two tabs keeps what you wrote in both.']},
     {date: '2026-12-24', version: '2.222.1', title: 'Deepword: 3,000 more right answers', kind: 'fix',
      tags: ['Deepword'], items: [
       '203 more questions take about 3,000 new answers and 18,000 more spellings: Olympic cities, cat breeds, donuts, soccer clubs, movie titles and more.',

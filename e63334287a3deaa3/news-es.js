@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch: the puppets hang from their strings": "Stringwatch: las marionetas cuelgan de sus hilos",
+    "Stringwatch": "Stringwatch",
+    "Arms and legs swing late and settle when a puppet steps, turns or lunges.": "Los brazos y las piernas se balancean con retraso y se calman cuando una marioneta da un paso, gira o se abalanza.",
+    "Vell walks up with his knees pulled by strings, and the Prompter drags himself along arm by arm.": "Vell se acerca con las rodillas tiradas por hilos, y el Apuntador se arrastra brazo a brazo.",
+    "On the cameras, somebody sometimes plucks a string.": "En las cámaras, a veces alguien tira de un hilo.",
+    "Your progress is safer when you switch devices or share a computer": "Tu progreso está más seguro al cambiar de dispositivo o compartir ordenador",
+    "Signing in on a second device keeps whichever save is further on, instead of the newest one.": "Al iniciar sesión en otro dispositivo se conserva la partida más avanzada, no la más reciente.",
+    "Start as a guest, then sign in: your ratings come with you.": "Empieza como invitado y luego inicia sesión: tus puntuaciones van contigo.",
+    "If this device runs out of storage, your account save waits and tells you instead of losing anything.": "Si este dispositivo se queda sin espacio, el guardado de tu cuenta espera y te avisa en vez de perder algo.",
+    "Prompted open in two tabs keeps what you wrote in both.": "Prompted abierto en dos pestañas conserva lo que escribiste en ambas.",
     "Deepword: 3,000 more right answers": "Deepword: 3000 respuestas correctas más",
     "Deepword": "Deepword",
     "203 more questions take about 3,000 new answers and 18,000 more spellings: Olympic cities, cat breeds, donuts, soccer clubs, movie titles and more.": "Otras 203 preguntas aceptan unas 3000 respuestas nuevas y 18 000 formas más de escribirlas: ciudades olímpicas, razas de gato, donas, clubes de fútbol, títulos de películas y más.",
