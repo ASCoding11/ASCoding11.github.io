@@ -16,6 +16,11 @@ const arrest = async (t, thief) => {
   await t.eval(thief => { const M = WP.museum, C = M.crowd, r = M.job.rogues().list[0].p, v = window.__held = thief ? r : C.people.find(q => !q.guard && !q.gone && q !== r && !q.had); v.had = true; C.people.forEach(q => { if (!q.guard && !q.gone && q !== r && q !== v && (thief || !q.had)) { C.take(q); q.x = q.z = -60; } }); C.take(v); }, thief);
   const still = () => { const v = window.__held; v.x = 22.5; v.z = 31; WP.museum.put(22.5, 31.95, Math.PI); }; await t.eval(still); await t.page.keyboard.down('f'); for (let i = 0; i < 12; i++) { await t.run(50); if (i < 9) await t.eval(still); } await t.page.keyboard.up('f'); await t.run(50);
 };
+// a game where these levels have been won: the best times of the thief's four and the guard's four, and which one of each comes up
+const won = (thief, guard, thiefAt = 0, guardAt = 0, more = {}) => ({ flags: { 'wetpaint:levels': JSON.stringify({ thief, guard, thiefAt, guardAt, thiefRounds: 2, guardRounds: 2 }), ...more } });
+// all three in the tube, and out by the front steps
+const out = async t => { await t.eval(() => { const J = WP.museum.job, q = J.OUT[0]; J.wanted.forEach(w => { w.copy = WP.easel.copy(w.id); w.copy.like = 1; w.step = 3; }); WP.museum.put(q.x, q.z - 2.6, 0); }); await walk(t, 1500); };
+const closing = t => t.eval(() => { const J = WP.museum.job; J.time = J.rules.shuts - 1; }), open = t => t.eval(() => [...document.querySelectorAll('#levels button:not(.day)')].filter(b => !b.disabled).length);
 let code = '';
 
 export default {
@@ -56,6 +61,24 @@ export default {
     'three visitors arrested, and the case is lost': async t => {
       await t.press('#sideGuard'); await t.press('#go'); for (let i = 0; i < 3; i++) { await arrest(t); await t.run(1300); t.same(await t.eval(() => WP.museum.job.arrests), 2 - i, 'arrests left'); } await card(t, 'Out of arrests'); t.same((await levels(t)).guard, [0, 0, 0, 0], 'the best times');
     },
+    'early closing: still inside when the museum shuts is lost, out in time opens the last level': { spec: won([60, 60, 0, 0], [0, 0, 0, 0], 2), test: async t => {
+      await t.press('#go'); await alone(t); await pictures(t); await t.eval(() => WP.museum.job.wanted.forEach((w, i) => { if (i < 2) w.step = 4; })); await closing(t); await card(t, 'Closing time'); t.same([(await levels(t)).thief, await t.text('#go')], [[60, 60, 0, 0], 'Play again'], 'the best times with two out at closing time, and the button on the card');
+      await t.press('#go'); t.same(await open(t), 3, 'levels open after that'); await t.press('#go'); await alone(t); await pictures(t); await t.eval(() => { const J = WP.museum.job; J.time = J.rules.shuts - 60; }); await out(t); await card(t, 'Away clean'); const l = (await levels(t)).thief; t.check(l[2] > 60 && !l[3], `the best times after getting out a minute before closing time: ${l}`); t.same(await t.text('#go'), 'Next level', 'the button on the card'); await t.press('#go'); t.same([await open(t), (await levels(t)).thiefAt], [4, 3], 'levels open, and the one that comes up');
+    } },
+    'against two thieves one is not enough, but with nothing stolen by closing time it is': { spec: won([0, 0, 0, 0], [60, 0, 0, 0], 0, 1, { 'wetpaint:side': 'guard' }), test: async t => {
+      await t.press('#go'); await closing(t); await card(t, 'Closing time'); const l = await levels(t); t.same([l.guard, l.kept, await t.text('#go')], [[60, 0, 0, 0], [0, 0, 0, 0], 'Play again'], 'the times and the levels held with nobody caught at closing time, and the button'); await t.press('#go'); await t.press('#go');
+      await arrest(t, true); await t.run(2500); t.same(await t.eval(() => [WP.museum.job.state, WP.museum.job.rogues().list.filter(r => r.caught).length, WP.museum.job.info().out]), ['on', 1, 0], 'the round with one of the two caught, how many are, and pictures stolen'); await closing(t); await card(t, 'All three are safe'); const m = await levels(t); t.same([m.guard, m.kept, await t.text('#go')], [[60, 0, 0, 0], [0, 1, 0, 0], 'Next level'], 'the times and the levels held, and the button');
+      await t.load(true); t.same([await open(t), await t.eval(() => document.querySelectorAll('#levels button')[1].textContent)], [3, '2✓'], 'levels open after opening the game again, and what the second says');
+    } },
+    'a picture that leaves the building is stolen, and the third one loses the case': async t => {
+      const steal = i => t.eval(i => { const J = WP.museum.job, r = J.rogues().list[0], w = J.wanted[i], q = J.OUT[0]; WP.museum.put(8, 5.6, 0); w.copy = WP.easel.copy(w.id); w.copy.holds = 170; WP.easel.auto(w.copy, 1, 0); J.hang(w).show(1); w.fake.done = true; w.step = 3; Object.assign(r, { carry: w, w, plan: 'roam', at: 'there', left: 0, wait: 0, roams: 0, path: null }); r.p.x = q.x; r.p.z = q.z - 1.5; }, i), gone = n => t.needs(n => WP.museum.job.info().out === n, 9000, `the thief never got out with picture ${n}`, n);
+      await t.press('#sideGuard'); await t.press('#go'); await pictures(t); for (const n of [1, 2]) { await steal(n - 1); await gone(n); await t.run(1800); t.same(await t.eval(() => [WP.museum.job.state, WP.museum.job.card]), ['on', false], `the case, and whether a card is up, with ${n} out`); } await steal(2); await card(t, 'They got away'); t.same([await t.text('#sSeen'), (await levels(t)).guard, await t.text('#go')], ['3', [0, 0, 0, 0], 'Play again'], 'pictures stolen, the best times and the button on the card');
+    },
+    'the round of the day is the same for everybody, and its win stands on its own': { spec: won([60, 0, 0, 0], [60, 0, 0, 0], 0, 0, { 'wetpaint:daily': '{"2026-12-19":{"guard":90}}' }), test: async t => {
+      const day = () => t.eval(() => [WP.museum.job.wanted.map(w => w.id).join(), WP.museum.job.rules.name, WP.museum.job.twist.id]), all = () => t.eval(() => JSON.parse(localStorage['wetpaint:daily'])); await t.press('#levels .day'); const one = await day(); await t.press('#sideGuard'); t.same(await day(), one, 'pictures, level and twist for the guard on the same day'); await t.press('#sideThief');
+      await t.press('#go'); await alone(t); await pictures(t); await out(t); await t.needs(() => WP.museum.job.card, 6000, 'no card at the end'); const d = await all(); t.check(d['2026-12-20']?.thief > 0, `no time was kept for today: ${JSON.stringify(d)}`); t.same([(await levels(t)).thief, (await t.text('#cardS')).includes('2 days in a row')], [[60, 0, 0, 0], true], 'the times of the levels, and whether the card says it is the second day in a row');
+      await t.load(true); t.check((await t.text('#levels .day')).includes('✓'), 'today’s win has no tick after opening the game again'); await t.eval(() => { for (let i = 0; i < 9; i++) Math.random(); }); await t.press('#levels .day'); t.same(await day(), one, 'pictures, level and twist for somebody with other luck'); await t.eval(() => { WP.daily.only = '2026-12-21'; }); await t.press('#levels button:not(.day)'); await t.press('#levels .day'); t.check((await day())[0] !== one[0], 'the next day has the same pictures');
+    } },
   },
   online: {
     join: async (t, room, seat) => {
@@ -78,6 +101,15 @@ export default {
     { name: 'the staff rooms are open to all', file: 'js/heist.js', find: "if (R && R.staff) return [0.55, 'Staff only'];", put: '', test: 'a guard catches a thief in the staff rooms, and the last arrest ends it' },
     { name: 'catching the thief does not end it', file: 'js/heist.js', find: "if (!left) { end('won'", put: "if (left === 9) { end('won'", test: 'the guard wins by catching the thief, with one mistake' },
     { name: 'a wrong arrest is free', file: 'js/heist.js', find: 'busy = 1.1; job.arrests--; crowd.take(p); p.flee = null;', put: 'busy = 1.1; crowd.take(p); p.flee = null;', test: 'three visitors arrested, and the case is lost' },
+    { name: 'the museum never shuts on a thief', file: 'js/heist.js', find: "if (rules.shuts && job.time >= rules.shuts) { WP.sound.play('lost'); end('shut', 1.4); } else hands(dt);", put: 'hands(dt);', test: 'early closing: still inside when the museum shuts is lost, out in time opens the last level' },
+    { name: 'only the first level opens another', file: 'js/heist.js', find: 'opened = lvl < 3 &&', put: 'opened = lvl < 1 &&', test: 'early closing: still inside when the museum shuts is lost, out in time opens the last level' },
+    { name: 'one of two thieves is enough', file: 'js/heist.js', find: "if (!left) { end('won'", put: "if (left < 2) { end('won'", test: 'against two thieves one is not enough, but with nothing stolen by closing time it is' },
+    { name: 'a level held until closing time is not kept', file: 'js/heist.js', find: 'else saved.kept[lvl] = 1;', put: '', test: 'against two thieves one is not enough, but with nothing stolen by closing time it is' },
+    { name: 'the first stolen picture loses the case', file: 'js/heist.js', find: 'function stolen() { hud(); if (count(4) === 3)', put: 'function stolen() { hud(); if (count(4) > 0)', test: 'a picture that leaves the building is stolen, and the third one loses the case' },
+    { name: 'all three stolen, and it goes on', file: 'js/heist.js', find: 'function stolen() { hud(); if (count(4) === 3)', put: 'function stolen() { hud(); if (count(4) === 9)', test: 'a picture that leaves the building is stolen, and the third one loses the case' },
+    { name: 'everybody has other pictures on the same day', file: 'js/heist.js', find: 'pick(day && day.roll())', put: 'pick()', test: 'the round of the day is the same for everybody, and its win stands on its own' },
+    { name: 'the round of the day counts for the level, too', file: 'js/heist.js', find: 'if (!day && (rec || held))', put: 'if (rec || held)', test: 'the round of the day is the same for everybody, and its win stands on its own' },
+    { name: 'today’s win is not kept', file: 'js/heist.js', find: 'if (day && (all || held)) WP.daily.won(', put: 'if (false) WP.daily.won(', test: 'the round of the day is the same for everybody, and its win stands on its own' },
     { name: 'the map does not stop the game', file: 'js/museum.js', find: 'if (mapOpen) { if (live) {', put: 'if (false) { if (live) {' },
     { name: 'the levels are not saved', file: 'js/heist.js', find: 'function keep() {', put: 'function keep() { return;' },
     { name: 'sketches are not told to the others', file: 'js/heist.js', find: "if (net) net.did('sk', w);", put: '', test: 'online' },

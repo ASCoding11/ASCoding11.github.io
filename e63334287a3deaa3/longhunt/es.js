@@ -6,7 +6,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Four wild places, twenty hunts, one rifle. Read the wind, hold your breath, and make it count.': 'Cuatro lugares salvajes, veinte cacerías, un rifle. Lee el viento, aguanta la respiración y que cada tiro cuente.',
   'Hunt': 'Cazar', 'Hunts': 'Cacerías', 'Open Season': 'Temporada abierta', 'Workshop': 'Taller', 'Field guide': 'Guía de campo', 'Back Room': 'Back Room', 'Money': 'Dinero', 'You': 'Tú',
   'Walking to the hide': 'Caminando hacia el puesto', 'All hunts': 'Todas las cacerías', 'Next hunt': 'Siguiente cacería', 'Hunt again': 'Cazar otra vez', 'Try again': 'Intentar otra vez',
-  'Earn {n} more stars to open this place.': 'Gana {n} estrellas más para abrir este lugar.', 'Opens at {n} stars': 'Se abre con {n} estrellas', 'Not played yet': 'Sin jugar', 'Best {n}': 'Récord {n}',
+  'Earn {n} more stars to open this place.': 'Gana {n} estrellas más para abrir este lugar.', 'Earn 1 more star to open this place.': 'Gana 1 estrella más para abrir este lugar.', 'Opens at {n} stars': 'Se abre con {n} estrellas', 'Not played yet': 'Sin jugar', 'Best {n}': 'Récord {n}',
   'Three minutes. Every animal that is not protected scores. Long shots, heart shots and hits in a row score more.': 'Tres minutos. Todo animal que no esté protegido suma. Los tiros largos, al corazón y seguidos suman más.',
   'This browser can\'t draw 3D. Try another browser, or turn on hardware acceleration in its settings.': 'Este navegador no puede dibujar en 3D. Prueba con otro, o activa la aceleración por hardware en su configuración.', 'Back to the Back Room': 'Volver a Back Room', 'Long Hunt game view': 'Vista del juego Long Hunt',
   // the briefing

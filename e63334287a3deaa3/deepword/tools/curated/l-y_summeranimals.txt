@@ -35,6 +35,7 @@ Shark
 Dog
 Worm
 --- 30
+Cockroach
 
 [gem]
 June bug
@@ -591,3 +592,13 @@ jamaican spindalis
 grey crowned goldfinch
 campo troupial
 orange backed troupial
+
+[add]
+Midge|midgie
+Hoverfly
+Cockroach|roach
+Mosquito|mozzie|mossie
+Aphid|greenfly
+Daddy longlegs|Crane fly
+Bluebottle|blue bottle|blowfly|blow fly
+Ant|flying ant|flying ants

@@ -36,6 +36,7 @@ Sofia
 Kida
 Asha
 --- 30
+Little Mermaid
 
 [gem]
 Eilonwy

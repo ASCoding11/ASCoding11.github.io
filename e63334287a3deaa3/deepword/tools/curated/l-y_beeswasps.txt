@@ -31,6 +31,7 @@ Parasitic wasp
 African bee
 Fig wasp
 Digger bee
+Asian hornet
 
 [gem]
 Cicada killer
@@ -332,3 +333,9 @@ Blue mason bee|Osmia caerulescens
 Large yellow-face bee|Hylaeus signatus
 Southeastern blueberry bee|Habropoda laboriosa
 Sand-tailed digger wasp|Cerceris arenaria
+Solitary bee
+Digger wasp
+Carder bee
+Flower bee
+Fairyfly|fairy wasp
+Murder hornet|northern giant hornet

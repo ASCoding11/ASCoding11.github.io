@@ -35,6 +35,8 @@ Shells
 Eel
 Tetra
 --- 30
+Waterweed
+Catfish
 
 [gem]
 Bubbler
@@ -417,3 +419,13 @@ Saltwater fish
 Freshwater fish
 Coldwater fish
 Pet fish
+Waterweed|pondweed
+Catfish
+Rocks|Stones
+Air pump|pump
+Fish food|food
+Betta|fighting fish
+Plecostomus|plec
+Sea anemone|anemone
+Fish poop|poo
+Driftwood|Wood

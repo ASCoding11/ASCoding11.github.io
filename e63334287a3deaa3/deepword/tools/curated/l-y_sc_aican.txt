@@ -207,7 +207,7 @@ Fake reviews
 Answer customer service calls|customer service
 Run a chatbot
 Be a chatbot
-Be a virtual assistant
+Be a virtual assistant|voice assistant
 Be a friend
 Keep you company
 Be a tutor|tutor
@@ -217,7 +217,7 @@ Be a pen pal
 Pretend to be a character
 Talk like a pirate
 Do impressions
-Copy someone's voice|clone a voice
+Copy someone's voice|clone a voice|copy voices
 Clone your voice
 Copy an art style
 Copy handwriting
@@ -237,7 +237,7 @@ Recommend restaurants
 Recommend games
 Pick a movie
 Pick a restaurant
-Find a recipe
+Find a recipe|give recipes
 Find a job
 Screen job applications
 Interview people
@@ -376,7 +376,7 @@ Finish Beethoven's symphony
 Write like Shakespeare
 Write in any style
 Talk in any accent
-Speak to you
+Speak to you|speak
 Have a conversation
 Answer the phone
 Screen calls
@@ -393,7 +393,7 @@ Solve CAPTCHAs
 Write malware
 Spy on people
 Track people
-Recognize your face to unlock
+Recognize your face to unlock|face unlock
 Unlock doors
 Lock doors
 Watch security cameras
@@ -413,7 +413,7 @@ Make captions for deaf people
 Help people talk
 Give people a voice
 Control prosthetic arms
-Move robot arms
+Move robot arms|run robots
 Build cars
 Paint cars
 Weld
@@ -799,3 +799,10 @@ Count votes
 Run surveys
 Read surveys
 Do polls
+discover new medicines|find new medicines
+recommend movies|recommend films
+do math|solve maths|do maths
+deepfake|make a deepfake
+run a smart home|control smart home
+drive cars|self driving cars|driving
+take jobs|replace jobs|replace people

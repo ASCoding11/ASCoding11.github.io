@@ -145,7 +145,7 @@ ironworker
 steel worker
 scaffolder
 demolition worker
-excavator operator
+excavator operator|digger driver
 bulldozer driver
 backhoe operator
 heavy equipment operator
@@ -186,7 +186,7 @@ cell tower climber
 tower climber
 signal maintainer
 railroad worker
-track worker
+track worker|railway worker
 train conductor
 brakeman
 railway engineer
@@ -543,7 +543,7 @@ siding installer
 gutter installer
 roofer's helper|roofers helper
 chimney repairman
-painter and decorator
+painter and decorator|decorator
 exterior painter
 sign painter
 muralist
@@ -610,3 +610,11 @@ trawlerman
 net mender
 fish spotter
 bait seller
+PE teacher|p.e. teacher|gym teacher
+Market trader|market stall holder
+Coalman|coal man
+Car washer
+Garbage man|bin man|dustman|binman
+Street sweeper|road sweeper
+Construction worker|labourer
+Coach|sports coach

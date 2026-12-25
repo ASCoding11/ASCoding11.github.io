@@ -35,6 +35,10 @@ mike and ike
 whoppers
 red vines
 --- 30
+maltesers
+cotton candy
+Pick n mix
+peanuts
 
 [gem]
 sno-caps
@@ -54,7 +58,7 @@ Jelly tots
 Fruit gums
 Jelly babies
 Percy pigs
-Pick n mix|pick and mix
+Pick n mix|pick and mix|sweet bag|bag of sweets
 Sherbet lemons
 Fizzy cola bottles
 Chocolate raisins
@@ -296,3 +300,16 @@ Mini donuts
 Funnel cake fries
 Fried oreos
 Deep fried candy bar
+Choc ice|choc ices|chocice
+Poppets
+Magnum|magnum ice cream
+Cornetto|cornettos
+candy|sweets
+chips|crisps
+peanuts|nuts
+icee|slush puppy
+soda|fizzy drink|fizzy drinks|fizzy pop
+cotton candy|candy floss|candyfloss
+licorice|liquorice
+cookies|biscuits
+frozen yogurt|frozen yoghurt

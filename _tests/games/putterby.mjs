@@ -9,6 +9,8 @@ const sink = async t => { await near(t); await putt(t, 0.24); await t.needs(() =
 const lastHole = (t, card) => t.eval(card => { const g = __qg; g.G.card = card.concat(null); g.G.holeIdx = 8; g.loadHole(g.prepHole(g.COURSE[g.G.from + 8])); }, card);
 const over = t => t.needs(() => !document.querySelector('#cardScreen').hidden, 7000, 'no card after the last hole');
 
+const CARD = 'pass and play: the next player can putt after a look at the card', LEAVE = 'a full round is kept when you leave right after the last putt';
+
 export default {
   ready: () => window.__qg && __qg.ready, start: t => t.press('#solo'),
   playing: () => __qg.G.mode === 'solo' && !document.querySelector('#hud').hidden && !__qg.G.cardOpen, now: () => [__qg.G.holeIdx, __qg.G.strokes, __qg.G.state, +__qg.ball.x.toFixed(2), +__qg.ball.z.toFixed(2)],
@@ -46,6 +48,23 @@ export default {
       await t.needs(() => !document.querySelector('#turnScreen').hidden, 6000, 'it never handed over'); t.same(await t.text('#turnName'), 'Ben', 'who is next'); await t.eval(() => { const G = __qg.G; G.holeIdx = 8; for (const p of G.pl) p.card = [2, 3, 3, 3, 3, 3, 3, 3, null]; G.pl[0].card[8] = 2; }); await t.press('#turnGo'); await t.eval(() => { __qg.G.card = __qg.G.pl[1].card; }); await near(t); await putt(t, 0.24); await t.needs(() => !document.querySelector('#cardScreen').hidden, 9000, 'no card at the end');
       t.same([await t.text('#cardTitle'), await t.text('#cardNote')], ['Ben wins!', 'By 1 over Ann, with 24 (-3).'], 'the card at the end');
     },
+    'the back nine keeps a best of its own': { spec: { flags: { 'putterby:best': '22' } }, test: async t => {
+      await t.press('#solo'); await lastHole(t, [3, 3, 3, 3, 3, 3, 3, 3]); await sink(t); await over(t); await t.press('#cardBtns button:nth-child(1)'); t.same(await t.eval(() => [__qg.G.from, __qg.G.len, __qg.G.holeIdx, document.querySelector('#hInfo').textContent.slice(0, 7)]), [9, 9, 0, 'Hole 10'], 'where Play the back nine takes you');
+      await lastHole(t, [3, 3, 4, 4, 3, 4, 3, 3]); await sink(t); await over(t); const [tot, par] = await t.eval(() => [__qg.G.card.reduce((a, b) => a + b, 0), __qg.COURSE.slice(9, 18).reduce((a, h) => a + h.par, 0)]); t.check((await t.text('#cardTitle')).startsWith(`Round complete: ${tot} (${tot - par} over par)`), 'the card after the back nine says: ' + await t.text('#cardTitle'));
+      await t.load(true); const best = await t.eval(() => [...document.querySelectorAll('#courseSeg button')].map(b => +(/best (\d+)/.exec(b.textContent) || [])[1] || 0)); t.same(best, [22, tot, 0], 'the best on the front nine, the back nine and all eighteen, after opening the game again');
+    } },
+    'a putt that is too hard runs over the hole': async t => {
+      await t.press('#solo'); await near(t); await putt(t, 0.36); await still(t); const [state, past, n] = await t.eval(() => [__qg.G.state, __qg.ball.z - __qg.hole.cup[1], __qg.G.strokes]); t.same([state, n], ['aim', 1], 'after a firm putt from 70 cm: your turn again, and putts'); t.check(past > 0.3, `the ball stopped ${past.toFixed(2)} m past the hole instead of well behind it`);
+      const [x, z] = await t.eval(() => __qg.hole.cup); await put(t, x, z + 0.7, x, z); await putt(t, 0.24); await t.needs(() => __qg.G.state === 'done', 6000, 'the soft putt back did not drop'); t.same(await t.eval(() => __qg.G.card[0]), 2, 'the hole on the card');
+    },
+    'a daily hole finished after midnight counts for the day it began': { spec: { date: '2026-12-20T23:59:50-05:00', flags: { 'putterby:daily': '{"k":20261219,"first":3,"best":2,"n":4}' } }, test: async t => {
+      await t.press('#dailyBtn'); await t.run(12000); t.same(await t.eval(() => new Date().getDate()), 21, 'the day it is by now'); await sink(t); await over(t); t.same(await t.eval(() => [...document.querySelectorAll('#scTable tr:last-child td')].slice(2).map(d => d.textContent)), ['1', '1', '5 days'], 'the score, the best and the streak'); await t.press('#cardBtns .cta'); t.same(await t.text('#dailyLine'), 'A new daily hole is up. Keep your 5-day streak going.', 'the menu, now that it is the next day');
+    } },
+    [CARD]: async t => {
+      await t.press('#localBtn'); await t.press('#localGo'); await t.press('#turnGo'); await sink(t); await t.run(400); await t.key('Tab'); t.need(await t.seen('#cardScreen'), 'Tab did not open the card'); await t.needs(() => !document.querySelector('#turnScreen').hidden, 6000, 'it never handed over');
+      await t.press('#turnGo'); await putt(t, 0.3); await t.run(300); t.same(await t.eval(() => __qg.G.strokes), 1, 'putts of the second player after putting once');
+    },
+    [LEAVE]: async t => { await t.press('#solo'); await lastHole(t, [2, 3, 3, 3, 3, 3, 3, 3]); await sink(t); await t.run(1000); t.same(await t.eval(() => __qg.G.card), [2, 3, 3, 3, 3, 3, 3, 3, 1], 'the card with all nine holes on it'); await t.press('#bMenu'); await t.load(true); t.same(await t.text('#courseSeg .on'), 'Front ninePar 27 · best 24', 'the best on the menu after'); },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
@@ -59,6 +78,9 @@ export default {
       a.need(await both(9000, async () => await a.eval(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim') && await b.eval(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim')), 'the second hole did not start in both windows');
     },
   },
+  known: [
+    { test: LEAVE, has: 'the best on the menu after', bug: 'leave within two seconds of the last putt of a round (four and a half after a hole in one), and the round is not kept' },
+  ],
   breaks: [
     { name: 'putts are not counted', find: 'ball.lip=false;G.strokes++;', put: 'ball.lip=false;', test: 'every putt counts, and the hole goes on the card' },
     { name: 'the fewest putts are not kept', find: "store.set('holeBest',a);", put: '', test: 'every putt counts, and the hole goes on the card' },
@@ -66,6 +88,10 @@ export default {
     { name: 'any round is the best', find: 'G.newBest=!best||tot<best;', put: 'G.newBest=true;', test: 'the lowest round stays the best' },
     { name: 'a second try changes the day’s score', find: 'if(d.k!==k){first=true;', put: 'if(true){first=true;', test: 'the daily hole counts once, with its streak' },
     { name: 'the highest total wins', find: 'const low=Math.min(...rows.map(r=>r.s))', put: 'const low=Math.max(...rows.map(r=>r.s))', test: 'pass and play: each finishes the hole, and the lowest total wins' },
+    { name: 'the back nine writes over the front nine', find: "from:9,len:9,best:'bestBack'", put: "from:9,len:9,best:'best'", test: 'the back nine keeps a best of its own' },
+    { name: 'the back nine starts at the first hole', find: "back:{n:'Back nine',from:9,", put: "back:{n:'Back nine',from:0,", test: 'the back nine keeps a best of its own' },
+    { name: 'the hole takes every ball', find: 'if(sp<1.9){', put: 'if(sp<19){', test: 'a putt that is too hard runs over the hole' },
+    { name: 'midnight gives the score to the next day', find: 'const d=dailyState(),k=G.dkey;', put: 'const d=dailyState(),k=dayKey();', test: 'a daily hole finished after midnight counts for the day it began' },
     { name: 'the score is not sent', find: 'Net.upd({sc:cardStr(),hd:G.hd,s:st})', put: '', test: 'online' },
     { name: 'the ball can’t be putted', find: 'if(d.p>=0.04&&canAim())shoot(d.dx,d.dz,d.p)}\n  else', put: '}\n  else', size: 'phone' },
     { name: 'the course is not remembered', find: "store.set('course',b.getAttribute('data-k'));", put: '' },

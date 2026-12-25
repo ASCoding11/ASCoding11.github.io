@@ -35,6 +35,7 @@ poke bowl
 general tso's chicken
 pork
 --- 30
+Chinese food
 
 [gem]
 soba
@@ -96,3 +97,6 @@ plum dumpling
 potato dumplings
 italian dumpling
 idrija dumplings
+
+[add]
+Chinese food|chinese|chinese takeaway

@@ -362,3 +362,6 @@ Linus's blanket|linus blanket
 Mouse pad|mousepad|mouse mat|desk mat
 Tissue box cover
 Furniture|cloth furniture|fabric furniture
+Cushion cover
+Windbreak
+Washcloth|flannel

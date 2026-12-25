@@ -150,7 +150,7 @@ Fallout 76
 The Witcher
 The Witcher 2
 The Witcher 3 Wild Hunt
-Cyberpunk 2077
+Cyberpunk 2077|Cyberpunk
 Baldur's Gate 3
 Divinity Original Sin
 Divinity Original Sin 2
@@ -163,7 +163,7 @@ Elden Ring
 Sekiro Shadows Die Twice
 Persona 3
 Persona 4
-Persona 5
+Persona 5|Persona
 Persona 5 Royal
 Persona 3 Reload
 Shin Megami Tensei V
@@ -314,7 +314,7 @@ Hollow Knight Silksong
 Ori and the Blind Forest
 Ori and the Will of the Wisps
 Metroid Dread
-Metroid Prime
+Metroid Prime|Metroid
 Castlevania Symphony of the Night
 Bloodstained Ritual of the Night
 Axiom Verge

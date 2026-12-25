@@ -35,10 +35,10 @@ turkey
 veggie burgers
 grilled cheese
 --- 30
+halloumi
 
 [gem]
 peaches
-halloumi
 romaine
 oysters
 tri-tip
@@ -226,3 +226,17 @@ walnut shrimp
 worlds longest hot dog
 wuxi spare ribs
 scallop roe
+
+[add]
+Toast
+Cheese
+Kidneys|kidney
+Black pudding
+Fish fingers|fish sticks|fish finger
+corn|sweetcorn
+zucchini|courgette|courgettes
+eggplant|aubergine|aubergines
+potatoes|jacket potatoes|jacket potato
+pita|pitta|pitta bread
+Gammon steak|gammon
+burgers|beef burger|beef burgers

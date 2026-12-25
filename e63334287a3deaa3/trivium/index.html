@@ -149,6 +149,10 @@ footer a{color:var(--ink-2)}
 .timer{font:600 18px var(--mono);min-width:3.2em;text-align:right}
 .timer.low{color:var(--no)}
 .qcard{margin:18px auto 0;max-width:900px}
+.held{display:none;margin:18px auto 0;max-width:900px;padding:56px 20px;text-align:center}
+.held p{margin:10px 0 22px;color:var(--ink-2)}
+#solo.paused .qcard{display:none}
+#solo.paused .held{display:block}
 .qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .qmeta .grow{flex:1}
 .diff{font:600 12px var(--mono);color:var(--ink-3);letter-spacing:.05em}
@@ -406,6 +410,7 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   <main id="solo" hidden>
     <div class="hud">
       <button class="link" id="soloQuit" type="button">‹ Quit</button>
+      <button class="link" id="soloPause" type="button" hidden>Pause</button>
       <span class="chip" id="soloMode"></span>
       <span class="prog" id="soloProg"></span>
       <span class="grow"></span>
@@ -423,7 +428,12 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
         <button class="btn primary big" id="soloNext" type="button">Next ›</button>
         <div class="factbox" id="soloFact" data-noi18n></div>
       </div>
-      <p class="keys">Keys: 1–4 or A–D to answer, Enter for the next question.</p>
+      <p class="keys">Keys: 1–4 or A–D to answer, Enter for the next question. <span id="soloPauseKey" hidden>P to pause.</span></p>
+    </section>
+    <section class="held" id="soloPaused" aria-label="Paused">
+      <h2>Paused</h2>
+      <p>The clock has stopped. The question stays covered until you carry on.</p>
+      <button class="btn primary big" id="soloResume" type="button">Resume</button>
     </section>
     <div class="blitz-flash" id="flash"></div>
   </main>
@@ -752,7 +762,8 @@ function startSolo(mode){
   show("solo");
   $("soloMode").textContent = TR(MODE_NAME[mode]) + (mode === "daily" ? " #" + dayNum(solo.date) : "");
   $("soloLives").hidden = mode !== "survival";
-  $("soloBarWrap").hidden = mode !== "blitz" && !solo.secs;
+  $("soloBarWrap").hidden = $("soloPause").hidden = $("soloPauseKey").hidden = mode !== "blitz" && !solo.secs;
+  $("solo").classList.remove("paused");
   SFX.start();
   if (mode === "blitz") solo.endsAt = Date.now() + 60000;
   nextSolo();
@@ -849,7 +860,7 @@ function answerSolo(v){
   if (m === "blitz"){
     const fl = $("flash"); fl.className = "blitz-flash " + (ok ? "r" : "w");
     setTimeout(() => { fl.className = "blitz-flash"; }, 220);
-    setTimeout(() => { if (solo && solo.mode === "blitz" && !$("solo").hidden) nextSolo(); }, ok ? 380 : 900);
+    setTimeout(() => { if (solo && solo.cur === cur && !solo.heldAt && !$("solo").hidden) nextSolo(); }, ok ? 380 : 900);
     return;
   }
   clearInterval(soloTimer);
@@ -864,6 +875,19 @@ function answerSolo(v){
   $("soloNext").focus({preventScroll: true});
   toAfter();
 }
+/* Pause, only for games with a clock. The question is covered, so a pause can't buy time to think. */
+function pauseSolo(on){
+  if (!solo || $("solo").hidden || $("soloPause").hidden || !!solo.heldAt === on) return;
+  $("solo").classList.toggle("paused", on);
+  if (on){ solo.heldAt = Date.now(); clearInterval(soloTimer); $("soloResume").focus(); return; }
+  const away = Date.now() - solo.heldAt;
+  solo.heldAt = 0; solo.qStart += away; if (solo.endsAt) solo.endsAt += away;
+  if (!solo.answered){ toQuestion(); soloTimer = setInterval(soloTick, 100); soloTick(); }
+  else if (solo.mode === "blitz") nextSolo();
+}
+$("soloPause").onclick = () => pauseSolo(true);
+$("soloResume").onclick = () => pauseSolo(false);
+document.addEventListener("visibilitychange", () => { if (document.hidden && solo && (solo.mode === "blitz" || !solo.answered)) pauseSolo(true); });
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };
 
@@ -1272,7 +1296,9 @@ document.addEventListener("keydown", e => {
   if (e.target.matches("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
   if (!$("solo").hidden && solo){
-    if (!solo.answered && idx >= 0){ e.preventDefault(); answerSolo(idx); }
+    if (k === "p"){ e.preventDefault(); if (!e.repeat) pauseSolo(!solo.heldAt); }
+    else if (solo.heldAt) return;
+    else if (!solo.answered && idx >= 0){ e.preventDefault(); answerSolo(idx); }
     else if (solo.answered && (k === "enter" || k === " ") && !$("soloAfter").hidden){ e.preventDefault(); if (!e.repeat) nextSolo(); }
   } else if (!$("game").hidden && state && state.phase === "question" && idx >= 0){ e.preventDefault(); liveAnswer(idx); }
 });

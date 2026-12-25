@@ -1,6 +1,6 @@
 /* Flood Crew (first built as Ebbwork; the folder and save key keep that name) in Spanish: this game's own words
    for lang.js (see the comment at the top of ../lang.js). The game's name and the place names (Marlow Row, Pell Street...)
-   stay in English as names; the signs painted on walls inside the jobs stay in English too. Everything else is translated. */
+   stay in English as names. The signs on walls and over the shops are painted when a job is built. */
 if (window.BackRoomLang) BackRoomLang.add({
   'How to play': 'Cómo jugar',
   'Settings': 'Ajustes',
@@ -260,5 +260,17 @@ if (window.BackRoomLang) BackRoomLang.add({
   '{p} has burst!': '{p}: ¡se rompió!',
   'A pipe has burst!': '¡Se rompió un caño!',
   'It needs the {t}.': 'Hace falta: {t}.',
-  'Plugged in, but that socket is dead. Its power is off somewhere.': 'Enchufada, pero ese tomacorriente no tiene corriente. Está cortada en algún lado.'
+  'Plugged in, but that socket is dead. Its power is off somewhere.': 'Enchufada, pero ese tomacorriente no tiene corriente. Está cortada en algún lado.',
+  // the pipes named when one bursts
+  'Standpipe': 'Toma de agua', 'Water main': 'Red de agua', 'Garden tap pipe': 'Caño del jardín', 'Dripping joint': 'Unión que gotea',
+  // signs on the walls and over the shops
+  'STOP TAP': 'LLAVE DE PASO', 'STANDPIPE': 'TOMA DE AGUA', 'WATER MAIN': 'RED DE AGUA', 'POWER': 'CORRIENTE', 'JOB BOARD': 'TRABAJOS', 'LOAD THE VAN': 'CARGAR', 
+    'SALTMOUTH HARBOUR': 'PUERTO SALTMOUTH', 'TIDE MILL': 'MOLINO DE MAREA', 'LIFEBOAT STATION': 'BOTE SALVAVIDAS', 'HOLLOWAY FELL CHAPEL': 'CAPILLA HOLLOWAY', 'HOLLOWAY FELL SCHOOL': 'ESCUELA HOLLOWAY',
+    'BOILER ROOM': 'SALA DE CALDERAS', 'KITCHEN': 'COCINA', 'HALL': 'SALÓN', 'CLASS 1': 'AULA 1', 'CLASS 2': 'AULA 2',
+    'TOILETS': 'BAÑOS', 'CELLAR MAIN': 'CAÑO DEL SÓTANO', 'BARN WATER': 'AGUA DEL GRANERO', 'INN': 'POSADA', 'THE RIVER WALK': 'PASEO DEL RÍO',
+    'OPEN LATE ON FRIDAYS': 'VIERNES HASTA TARDE', 'ARCH 10  BIKE REPAIRS': 'ARCO 10  TALLER DE BICIS', 'LAUNDERETTE': 'LAVANDERÍA', 'HOT FOOD': 'COMIDA CALIENTE', 'RAMP SOCKETS': 'ENCHUFES: RAMPA',
+    'CORNER SHOP': 'TIENDA DE BARRIO', 'ALL NIGHT PHARMACY': 'FARMACIA DE NOCHE', 'ALL NIGHT CAFE': 'CAFÉ DE NOCHE', 'CAR PARK  ·  LEVEL -1': 'ESTACIONAMIENTO · NIVEL -1', 'LEVEL  -1': 'NIVEL  -1',
+    'FUSE BOARD': 'TABLERO', 'PUMP CONTROL': 'CONTROL DE BOMBAS', 'DANGER · 415 VOLTS': 'PELIGRO · 415 VOLTIOS', 'STANDBY GENERATOR': 'GENERADOR DE RESERVA', 'CULVERT': 'ALCANTARILLA',
+  'PUMP OUT OF ORDER': 'BOMBA AVERIADA', 'SUMP PUMP: BROKEN': 'BOMBA: AVERIADA',
+  'BAKERY': 'PANADERÍA', 'HARDWARE': 'FERRETERÍA', 'BOOKS': 'LIBROS', 'GREENGROCER': 'VERDULERÍA', 'CAFE': 'CAFÉ', 'CLEANERS': 'TINTORERÍA'
 });

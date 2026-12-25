@@ -662,10 +662,14 @@
   // px: letters in the mine, grown on a small screen until they can be read there (at most by half)
   function px(n, least) { return Math.max(n, Math.min(n * 1.5, least / SC)); }
   function levelButton(x, y, w, h, lv, sub, can, share) {
-    var tc = A.button(g, x, y, w, h, can ? 'up' : 'off'), cx = x + w / 2 - (can ? 11 : 0), has = share != null;
+    var tc = A.button(g, x, y, w, h, can ? 'up' : 'off'), cx = x + w / 2 - (can ? 11 : 0), has = share != null, sm = px(13, 10), full = false;
+    if (sm > 13) {   // grown letters: a word too long to stand beside the arrow gets the whole width, and the arrow moves up beside the level
+      g.font = '700 ' + sm + 'px Fredoka,ui-rounded,system-ui,sans-serif'; var tw = g.measureText(sub).width;
+      full = can && tw > w - 40; if (tw > w - 16) sm *= (w - 16) / tw;
+    }
     A.text(g, L('LV') + ' ' + lv, cx, y + h * (has ? 0.31 : 0.36) - (px(13, 10) - 13) * 0.3, px(20, 12), tc);
-    A.plainText(g, sub, cx, y + h * (has ? 0.65 : 0.74), px(13, 10), can ? '#0d4a20' : '#3f3358');
-    if (can) A.text(g, '⬆', x + w - 20, y + h * (has ? 0.42 : 0.5), 19, '#fff');
+    A.plainText(g, sub, full ? x + w / 2 : cx, y + h * (has ? 0.65 : 0.74), sm, can ? '#0d4a20' : '#3f3358');
+    if (can) A.text(g, '⬆', x + w - 20, y + h * (full ? (has ? 0.31 : 0.36) : has ? 0.42 : 0.5), 19, '#fff');
     if (has) {
       var bw = w - 30, bx = x + 15, by = y + h - 10;
       A.rr(g, bx, by, bw, 5, 2.5); g.fillStyle = 'rgba(42,24,64,.35)'; g.fill();
@@ -1092,17 +1096,19 @@
     if (window.TycoonShop && TycoonShop.isOpen && TycoonShop.isOpen()) return;   // the shop panel has the keys
     if (adOpen()) return;                                                         // so does a rewarded ad
     if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
-    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (e.key !== 'm' && e.key !== 'M') return; }
+    if (T.combo(e)) return;                                                       // Cmd+C is the browser's, not the crew's
+    var k = T.letter(e, 'wscm');
+    if (dv.isOpen()) { if (dv.key(e)) { e.preventDefault(); return; } if (k !== 'm') return; }
     if (e.key === 'Escape') { if (!modalEl.hidden) closeModal(); else if (!panel.hidden) closePanel(); else openMenu(); e.preventDefault(); return; }
     if (!modalEl.hidden) return;
     var step = 60 / SC;
-    if (e.key === 'ArrowDown' || e.key === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
-    else if (e.key === 'ArrowUp' || e.key === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
+    if (e.key === 'ArrowDown' || k === 's') { camGoal = null; camY += step; clampCam(); e.preventDefault(); }
+    else if (e.key === 'ArrowUp' || k === 'w') { camGoal = null; camY -= step; clampCam(); e.preventDefault(); }
     else if (e.key === 'PageDown') { camGoal = null; camY += VH / SC * 0.8; clampCam(); }
     else if (e.key === 'PageUp') { camGoal = null; camY -= VH / SC * 0.8; clampCam(); }
     else if (e.key === 'Home') { camGoal = homeCam(); }
-    else if ((e.key === 'c' || e.key === 'C') && !e.repeat) { openCrew(); }
-    else if ((e.key === 'm' || e.key === 'M') && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
+    else if (k === 'c' && !e.repeat) { openCrew(); }
+    else if (k === 'm' && !e.repeat) { mute(!set.mute); toast(set.mute ? L('Sound is off') : L('Sound is on'), ''); }
     else if (e.key === ' ' && core.crystal && onScreen(core.crystal.i * ROW + 86)) { if (!e.repeat) tapCrystal(); e.preventDefault(); }
     else if (e.key === ' ' && core.vein.now && core.vein.now.m === S().cur && onScreen(core.vein.now.i * ROW + 86)) { if (!e.repeat) tapVein(); e.preventDefault(); }
     else if (e.key === ' ') { var m = S().cur, M = S().mines[m]; for (var i = 0; i < M.shafts.length; i++) if (!core.isAuto(m, i)) { tapShaft(m, i); break; } e.preventDefault(); }
@@ -1693,8 +1699,10 @@
   // The goal in the box. "Cash in for Stars" is never the goal itself: the box names the next thing to build, the cheapest of a shaft
   // (also one in an old mine that was never finished), the next mine and the Golden Headframe (next: true, and it pays nothing), and
   // once cashing in is worth it that is its second line (starLine). So somebody who never cashes in is never stuck on it.
+  // The endless "Earn $X in all" goal waits the same way after a cash-in, until this run has earned a tenth of it.
   function goalNow() {
-    var gl = core.goal(); if (gl.kind !== 'prest') return gl;
+    var gl = core.goal(), far = gl.kind === 'earn' && gl.endless && S().runEarn < gl.n * 0.1;
+    if (gl.kind !== 'prest' && !far) return gl;
     var b = core.foreShaft(), k = core.nextMine(), c = core.towerCost(), a = [];
     S().mines.forEach(function (M, m) { var bc = M.open && (m === b || !core.isFull(m)) ? core.buildCost(m) : 0; if (bc) a.push({ kind: 'shafts', text: S().mines[1].open ? 'Shaft {n} in {m}: {c}' : 'Build Shaft {n}: {c}', n: M.shafts.length + 1, c: bc, m: m, mine: D.MINES[m].name }); });
     if (k > 0) a.push({ kind: 'mines', text: 'Open {m}: {c}', n: 1, c: core.mineCost(k), mine: D.MINES[k].name });
@@ -1741,7 +1749,7 @@
     var gp = goalPay(gl); if (gp !== goalPayK) { goalPayK = gp; q('#grw').innerHTML = pic(esc(gp)); } q('#grw').hidden = !gp;
     if (welcoming) core.youFirst();                        // the Foreman's minute starts when the card closes
     // the second line: whichever matters now, never more than one (secondLine)
-    var had = !!second, what = second = (!digSeen && secondLine() === 'dig' ? '' : starLine()) || secondLine(), b2 = what === 'dig' && core.dig.now(), l2 = b2 ? L('The dig: {b}', { b: dv.of(b2.round, D.DIG.list[b2.c].bones[b2.part]) }) + '|' + b2.got + '/' + b2.of : what === 'star' ? L('Cash in for Stars') + '|x' + multTx(core.starGainMult()) : '';
+    var had = !!second, what = second = (!digSeen && !core.goal().endless && secondLine() === 'dig' ? '' : starLine()) || secondLine(), b2 = what === 'dig' && core.dig.now(), l2 = b2 ? L('The dig: {b}', { b: dv.of(b2.round, D.DIG.list[b2.c].bones[b2.part]) }) + '|' + b2.got + '/' + b2.of : what === 'star' ? L('Cash in for Stars') + '|x' + multTx(core.starGainMult()) : '';
     if (l2 !== gTwoK) { gTwoK = l2; q('#gTwo').hidden = !l2; l2 = l2.split('|'); q('#gTwo').innerHTML = pic(what === 'star' ? '⭐' : '🦴') + ' <span>' + esc(l2[0]) + '</span><b>' + esc(l2[1] || '') + '</b>'; }
     TycoonJobs.line(jobLn, core.jobs, what !== 'job');
     if (had !== !!second) resize();
@@ -1790,20 +1798,21 @@
 
   // 'dig', 'job' or '': what the second line of the box is about. The dig until it has been looked at once; then whichever of the two
   // you are in the middle of (its count moved in the last minute); else a job, and once those are done, a bone that waits.
-  var boxB = 0, second = '', gTwoK = '', goalPayK = null, digSeen = false, seen = { job: '', dig: '' }, movedAt = { job: -1e9, dig: -1e9 };
+  var boxB = 0, second = '', gTwoK = '', goalPayK = null, digSeen = false, seen = { job: '', dig: '' }, movedAt = { job: -1e9, dig: -1e9 }, jobIds = '';
   function moved(k, v) { if (seen[k] !== v) { if (seen[k]) movedAt[k] = performance.now(); seen[k] = v; } return performance.now() - movedAt[k] < 60000; }
   function secondLine() {
-    var b = core.dig.now(), job = !!core.jobs.line(), bm = moved('dig', b ? b.n + ':' + b.got : ''), jm = moved('job', core.jobs.today().map(function (j) { return j.i + j.n; }).join('|'));
+    var today = core.jobs.today(), ids = today.map(function (j) { return j.i; }).join(); if (ids !== jobIds) { jobIds = ids; seen.job = ''; }   // a new day's list is not work you did
+    var b = core.dig.now(), job = !!core.jobs.line(), bm = moved('dig', b ? b.n + ':' + b.got : ''), jm = moved('job', today.map(function (j) { return j.i + j.n; }).join('|'));
     if (b && (!b.n && !b.got && !digSeen || bm && movedAt.dig >= movedAt.job)) return 'dig';
     if (job && jm) return 'job';
     return b && bm ? 'dig' : job ? 'job' : b ? 'dig' : '';
   }
 
-  // 'star' when cashing in is the goal and worth it: for the first two minutes, then only while nothing else has the line, and
+  // 'star' when cashing in is worth it and the goal, or the goals have run out (the endless ones never ask for it): for the first two minutes, then only while nothing else has the line, and
   // never while you are in the middle of a job or the dig
   var starAt = 0;
   function starLine() {
-    if (core.goal().kind !== 'prest' || !core.starReady()) { starAt = 0; return ''; }
+    var gl = core.goal(); if (gl.kind !== 'prest' && !gl.endless || !core.starReady()) { starAt = 0; return ''; }
     var t = performance.now(); if (!starAt) starAt = t;
     var other = secondLine(); return !other || t - starAt < 120000 && t - Math.max(movedAt.job, movedAt.dig) > 60000 ? 'star' : '';
   }
@@ -1910,6 +1919,6 @@
   document.dispatchEvent(new CustomEvent('tycoon:ready', { detail: { game: 'motherlode', core: core } }));
   if (window.TycoonShop && TycoonShop.attach) TycoonShop.attach({ game: 'motherlode', core: shopCore, looks: 'js/looks.js', toast: function (txt) { toast(txt, '', 'pink'); } });
   if (window.TycoonAds && TycoonAds.attach) TycoonAds.attach({ game: 'motherlode', core: shopCore, toast: function (txt) { toast(txt, '', 'pink'); } });
-  T.labels();
+  T.labels(); T.trackpad();
   requestAnimationFrame(function (t) { lastT = t; frame(t); });
 })();

@@ -1,4 +1,4 @@
-// WWII: Frontline (preview). Rules are tried in the last mission (two charges and a way out) and at the end of the first.
+// WWII: Frontline (preview). Rules are tried in the last mission (two charges and a way out), at the end of the first, and with Marcel in the fourth.
 const save = more => ({ 'ironveil:preview': '1', 'ironveil:terms': '1', ...(more ? { 'ironveil:save': JSON.stringify({ v: 2, settings: {}, missions: {}, hintsSeen: {}, seen: {}, ...more }) } : {}) });
 const mast = { flags: save(), query: '?m=radiomast&unlock=1&nocine=1' };
 const inPlay = t => t.needs(() => MO.mission.state === 'play' && !MO.screen, 9000, 'the mission never began');
@@ -10,6 +10,10 @@ const plant = async (t, id) => {
   t.check(await t.eval(id => MO.level.targets.find(o => o.id === id).destroyed, id), 'the charge on target ' + id + ' did not go off');
 };
 const list = async t => { await t.press('#b-missions'); const l = await t.eval(() => [...document.querySelectorAll('#m-list .ms')].map(b => [b.querySelector('.st').textContent, b.disabled])); await t.press('#b-mclose'); return l; };
+// Continue from a checkpoint in the last mission: which charges are done, the seconds, the retries, and men down, rounds and hits so far
+const left = (ids, time, retries, tl, id = 'radiomast', st = {}) => ({ last: id, seen: { [id]: 1 }, cp: { id, ids, pos: { x: 0, z: 0, yaw: 0 }, st, time, retries, tl } });
+const goOn = async t => { await t.eval(() => { const c = MO.save.cp, L = MO.level; c.pos = { x: L.spawn.x, z: L.spawn.z, yaw: L.spawn.yaw || 0 }; }); await t.press('#b-cont'); await inPlay(t); await t.eval(() => { MO.enemies.clear(); }); };
+const fall = async t => { await t.eval(() => { MO.enemies.clear(); MO.player.god = false; MO.player.damage(9999, 0, 0, 'nade'); }); await t.needs(() => MO.screen === 'dead', 4000, 'no death screen'); await t.run(300); };
 
 export default {
   flags: { 'ironveil:preview': '1' }, limit: 300,
@@ -54,7 +58,25 @@ export default {
       await t.run(1000); t.same(await t.text('#h-clock'), 'Hold: 0:44', 'the clock a second in'); await t.eval(() => { MO.mission.state_().holdT = 1; }); await t.needs(() => MO.screen === 'done', 8000, 'the hold is over and the mission goes on'); await t.run(200); t.same(await t.text('#g-kills'), '4', 'enemies down, counting those from before the page was closed');
       await t.press('#b-next'); await t.load(true); t.same(await t.eval(() => MO.missions.current.id), 'bridge', 'the mission the page opens on'); const m = await list(t); t.check(/^Cleared/.test(m[0][0]) && !m[1][1] && m[2][1], 'the first is not cleared, or the second not open, or the third open too: ' + JSON.stringify(m.slice(0, 3)));
     } },
+    'fast, accurate and without a retry is the top grade, and a worse finish takes nothing away': { spec: { ...mast, flags: save(left(['R', 'M'], 100, 0, [4, 20, 10])) }, test: async t => {
+      const end = async () => { await goOn(t); await t.eval(() => { const e = MO.level.exit; __mo.tp(e.x, e.z, 0); }); await t.needs(() => MO.screen === 'done', 5000, 'you are at the way out and the mission goes on'); await t.run(200); return [...await t.eval(() => ['g-time', 'g-acc', 'g-kills', 'g-tries'].map(id => document.getElementById(id).textContent)), +/\d/.exec(await t.text('#g-of'))[0]]; }, kept = () => t.eval(() => { const r = JSON.parse(localStorage['ironveil:save']).missions.radiomast; return [r.done, r.best, r.time]; });
+      const [time, ...rest] = await end(); t.check(/^1:4\d$/.test(time), 'the time on the last screen, from 1:40 on, is ' + time); t.same(rest, ['50%', '4', '0', 6], 'accuracy, enemies down, retries and the grade of six'); const good = await kept(); t.same(good.slice(0, 2), [true, 5], 'the mission done, and its grade kept'); const word = await t.text('#g-grade');
+      await t.eval(cp => { const s = JSON.parse(localStorage['ironveil:save']); s.last = 'radiomast'; s.cp = cp; localStorage['ironveil:save'] = JSON.stringify(s); }, left(['R', 'M'], 3000, 4, [4, 100, 10]).cp); await t.load(true); t.same((await end()).slice(1), ['10%', '4', '4', 1], 'the same after a slow, wild one with four retries'); t.same(await kept(), good, 'what is kept: done, best grade and best time'); await t.press('#b-gquit'); t.check((await list(t))[7][0].endsWith(word), 'the list of missions does not say ' + word);
+    } },
+    'falling twice at the same place offers Recruit, where the same hit hurts less, and a wound heals': { spec: { ...mast, flags: save(left(['R'], 100, 0, [4, 20, 10])) }, test: async t => {
+      const hurt = () => t.eval(() => { const P = MO.player, a = P.hp; P.god = false; P.damage(20, P.pos.x, P.pos.z - 5, 'r'); return a - P.hp; }), offer = () => t.eval(() => !document.getElementById('b-easy').hidden);
+      await goOn(t); const a = await hurt(); t.check(a > 0, 'a hit takes no health'); const low = await t.eval(() => MO.player.hp); await t.run(6000); t.check(await t.eval(() => MO.player.hp) > low, 'six seconds after the hit nothing has healed'); await fall(t); t.same(await offer(), false, 'an easier level offered after the first fall'); await t.press('#b-retry'); await inPlay(t); await fall(t); t.need(await offer(), 'no easier level after the second fall at the same place');
+      await t.press('#b-easy'); await inPlay(t); await t.eval(() => MO.enemies.clear()); t.same(await t.eval(() => [MO.settings.diff, MO.mission.done, MO.mission.retries]), ['recruit', 1, 2], 'the level, the charges done and the retries'); const b = await hurt(); t.check(b > 0 && b < a * 0.9, `the same hit takes ${a} on Regular and ${b} on Recruit`); await t.load(true); t.same(await t.eval(() => document.getElementById('s-diff').value), 'recruit', 'the level in Settings when the page is opened again');
+    } },
+    'if Marcel is shot the mission is lost, and Try again brings him back': { spec: { flags: save(left([], 300, 0, [4, 20, 10], 'clocktower', { phase: 'watch' })), query: '?m=clocktower&unlock=1&nocine=1' }, test: async t => {
+      const him = () => t.eval(() => { const c = MO.missions.current.courier; return [c.live, c.hp]; }), hit = n => t.eval(n => { const c = MO.missions.current.courier; for (let i = 0; i < n; i++) c.hit({ x: c.x + 9, z: c.z }, 'r'); }, n); await goOn(t); await t.eval(() => { MO.player.god = true; }); const [live, hp] = await him(); t.need(live, 'Marcel is not on his way'); await hit(3); await t.run(3500); t.same([(await him())[0], await t.eval(() => MO.mission.state)], [true, 'play'], 'Marcel alive and the mission on after three hits');
+      await hit(40); await t.needs(() => MO.screen === 'dead', 6000, 'Marcel is shot and the mission goes on'); t.same(await t.text('#d-head'), 'Mission failed', 'the death screen'); await t.run(300); await t.press('#b-retry'); await inPlay(t); t.same([await him(), await t.eval(() => [MO.player.alive, MO.mission.retries])], [[true, hp], [true, 1]], 'Marcel alive with all his health, you too, and the retries');
+    } },
+    'a fall counts as a retry, also when you quit and Continue': { spec: { ...mast, flags: save(left(['R', 'M'], 100, 0, [4, 20, 10])) }, test: async t => {
+      await goOn(t); await fall(t); await t.press('#b-dquit'); await goOn(t); await t.eval(() => { const e = MO.level.exit; __mo.tp(e.x, e.z, 0); }); await t.needs(() => MO.screen === 'done', 5000, 'you are at the way out and the mission goes on'); await t.run(200); t.same(await t.text('#g-tries'), '1', 'retries on the last screen after a fall, Quit and Continue');
+    } },
   },
+  known: [{ test: 'a fall counts as a retry, also when you quit and Continue', has: 'retries on the last screen after a fall', bug: 'fall, press Quit and then Continue: the fall is no retry, and its time and shots are not counted either' }],
   breaks: [
     { name: 'the pause screen does not stop the mission', file: 'js/main.js', find: "M.prev = M.state; M.state = 'pause';", put: 'M.prev = M.state;' },
     { name: 'settings are not kept', file: 'js/core.js', find: 'MO.store = (over) => {', put: 'MO.store = (over) => { return;' },
@@ -63,5 +85,14 @@ export default {
     { name: 'a checkpoint is not kept for the next visit', file: 'js/mission.js', find: 'tl: Object.values(M.tally()) }; MO.store();', put: 'tl: Object.values(M.tally()) };', test: 'falling brings you back in at your last charge, also when the page is opened again' },
     { name: 'a reload takes nothing from the pouch', file: 'js/weapon.js', find: 'S.ammo += n; S.reserve -= n; }', put: 'S.ammo += n; }', test: 'a shot in the head kills, every shot costs a round, and R fills the magazine from the pouch' },
     { name: 'a finished mission is not marked done', file: 'js/mission.js', find: 'sv.done = true;', put: '', test: 'holding the cross to the end clears the first mission and opens the second' },
+    // (saving also keeps the better of what is stored and what is new, so these two write over what is stored first)
+    { name: 'the last grade is the one kept', file: 'js/mission.js', find: 'sv.best = Math.max(sv.best || 0, pts);', put: 'sv.best = pts; MO.save.missions[def.id] = sv; MO.store(true);', test: 'fast, accurate and without a retry is the top grade, and a worse finish takes nothing away' },
+    { name: 'a slower time is kept', file: 'js/mission.js', find: 'sv.time ? Math.min(sv.time, Math.round(M.time)) : Math.round(M.time)', put: '(sv.time = Math.round(M.time), MO.save.missions[def.id] = sv, MO.store(true), sv.time)', test: 'fast, accurate and without a retry is the top grade, and a worse finish takes nothing away' },
+    { name: 'retries do not cost a grade', file: 'js/mission.js', find: '(M.retries === 0 ? 1 : 0)', put: '0', test: 'fast, accurate and without a retry is the top grade, and a worse finish takes nothing away' },
+    { name: 'Recruit is never offered', file: 'js/mission.js', find: '&& (fell >= 2 || M.retries >= 2)', put: '&& false', test: 'falling twice at the same place offers Recruit, where the same hit hurts less, and a wound heals' },
+    { name: 'a hit hurts the same on every level', file: 'js/player.js', find: 'n *= MO.hurtK || 1;', put: '', test: 'falling twice at the same place offers Recruit, where the same hit hurts less, and a wound heals' },
+    { name: 'wounds do not heal', file: 'js/player.js', find: 'P.hp = Math.min(P.cap, P.hp + TP.regen * dt);', put: '', test: 'falling twice at the same place offers Recruit, where the same hit hurts less, and a wound heals' },
+    { name: 'the mission goes on without Marcel', file: 'js/maps/clocktower.js', find: 'CR.failed = true; M.fail(\'Marcel is down. The plans are lost.\');', put: 'CR.failed = true;', test: 'if Marcel is shot the mission is lost, and Try again brings him back' },
+    { name: 'Marcel cannot be hurt', file: 'js/maps/clocktower.js', find: 'if (CR.hp <= 0) down(by); };', put: 'CR.hp = 100; };', test: 'if Marcel is shot the mission is lost, and Try again brings him back' },
   ],
 };

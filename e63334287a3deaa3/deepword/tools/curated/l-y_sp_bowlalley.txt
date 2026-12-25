@@ -35,6 +35,7 @@ disco ball
 vending machine
 counter
 --- 30
+queue
 
 [gem]
 shoe spray
@@ -450,7 +451,7 @@ Buzzer
 Pager
 Reservation
 Front counter
-Counter staff
+Counter staff|staff
 Desk clerk
 Manager
 Lane attendant
@@ -502,7 +503,7 @@ No street shoes sign
 No food on the approach sign
 Wet floor sign
 Caution sign
-Restrooms
+Restrooms|toilets|toilet
 Men's room
 Women's room
 Changing table
@@ -966,3 +967,10 @@ Bowling alley logo
 Logo on the wall
 Big logo
 Bowling alley name sign
+fruit machine|fruit machines
+queue
+slushies|slush
+counter|desk
+pins|skittles
+snack bar|cafe
+bumpers|barriers

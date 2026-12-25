@@ -169,9 +169,9 @@ Silly Putty
 Plasticine
 Paving slab
 Roof slate
-Ceramic tile
+Ceramic tile|ceramic
 Porcelain
-China plate
+China plate|china
 Stoneware
 Glass jar
 Glass vase
@@ -302,3 +302,5 @@ Alvin
 Deepsea Challenger
 U-boat
 Nautilus
+teacup|cup
+marble statue|stone statue

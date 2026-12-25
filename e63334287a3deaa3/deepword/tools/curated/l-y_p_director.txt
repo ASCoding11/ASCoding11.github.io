@@ -71,3 +71,9 @@ tina turner
 jerry bruckheimer
 carlo ponti
 adolph zukor
+
+[add]
+David Lynch
+Woody Allen
+Joel Coen|coen brothers|coens
+Joe Russo|russo brothers

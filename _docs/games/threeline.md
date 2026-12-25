@@ -82,13 +82,22 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   (`standMarlow` broad, arms off his body; `standDez` on one leg, hands never quite still; `standPip` hand on her hip), with numbers in
   `way.stand` in `js/hero.js`. They breathe, move their weight and keep it there, look at things and look back, and every so often do a
   habit: a captured clip, for which the top half of the stance makes way (without that, no hand reached the sleeve it should brush).
-  Lengths and sizes are new each time, nothing swings on a clock. It is gone within a third of a second of setting off. Guards and
-  bosses have no `actor.stand` and stand as before.
+  Lengths and sizes are new each time, nothing swings on a clock. It is gone within a third of a second of setting off. Bosses
+  and people in the street have no `actor.stand` and stand as before.
 - **Squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `square` and `circle`): with an enemy near, each
   hero has a guard of their own, where all three used to share one: Marlow broad and low with open hands (`guardMarlow`), Dez side-on
   with the front hand loose (`guardDez`), Pip small and springy with both fists by her cheeks (`guardPip`). The numbers are `guard` in
   `way.stand` in `js/hero.js`; `fist` is how far the hands close, through `actor.fists`. A blow takes the guard to nothing at once and
   it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
+  A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that. He looks about him
+  only when nobody is near: in the guard his eyes stay on the enemy (within 15 degrees, measured there too).
+- **Enemies square up too** (December 2026; `WAY` in `js/foes.js`, `tests/foes.js`, strips `foeRound`, `foeRoundThrower`, `foeRoundHeavy`): once
+  one has seen you he has a guard of his own kind, on the same `actor.stand` as the heroes: the cutter low behind his tool (`guardHand`), the
+  thrower side-on with the next one ready (`guardThrower`), the big man with his hammer across him (`guardHeavy`). It stays up as he walks
+  round you (`walk` in his `way.stand.guard`: how much of it walking takes away), is gone when a blow leaves, while he stumbles and while he is
+  tied, and comes back after. The tremble before a blow is still the cue to dodge. The hips of each guard are lowered to match its bent knees:
+  change the legs and the feet leave the street. `stand.mine` turns each man's shoulders and arms a little differently, so two of a kind never
+  stand alike. A thrower faces you from as far as he throws (26 m), not only from close by.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
@@ -105,11 +114,14 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   (`b.bendA`). It used to be all in one frame, 54 degrees on average, and every catch looked like a jerk. The top of a wall within reach
   (`over`) is a hurdle at the speed he had, not a stop. Thrown at a wall with nothing held, the speed takes him a few steps up it
   (`b.rush`) before he hangs on. Low over a roof that goes on no line is thrown: he comes down, runs, and the line is for the edge. A long
-  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn.
+  fall has two halves (`fall`, then `sky` in `js/poses.js`): treading the air, then tipped over flat on it, leaning into the turn. In each half the legs
+  go round four shapes (`round` in `js/hero.js`: a shape, its second, and both mirrored). They swapped between one shape and its mirror, and
+  came to rest at each end: a foot could go only 10 cm in half a second (`tests/moves.js` asks for 22, over six falls).
 - **Jumps keep moving** (December 2026; `tests/moves.js`): off a run a hero goes up in a long stride (`stride` in `js/poses.js`, by how fast the
   run was: `runUp` in `js/hero.js`) and the legs change places over the top. The falling shape starts as soon as he comes down; it waited for
   3 m/s, so most of a jump was one held pose. Dez's scarf falls as fast as cloth does once he stands still (`tail` in `js/fight.js`): it
-  stood straight up over the head for a second after a roll or a hard landing.
+  stood straight up over the head for a second after a roll or a hard landing. A swing up also dies sooner the slower he goes, or the ends came
+  up past his neck out of a sideways roll; never a swing down, or they hang over his head after a hard landing.
 - **Arcs clear the street** (December 2026; `swing` in `js/body.js`): an arc that would end in the ground is drawn in, its hub sliding down
   the line toward him, until it just clears it. He keeps all his speed; he used to lose a quarter of it on the first swing of the game.
   A hurdle also needs room to stand on top (`W.blocked`): under chapter 5's upside-down street a house's "roof" is what it hangs from.

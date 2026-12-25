@@ -35,6 +35,8 @@ popcorn
 energy drink
 cheez-its
 --- 30
+Chocolate bar
+Milkshake
 
 [gem]
 headphones
@@ -288,7 +290,7 @@ onigiri|rice ball
 hot dog
 pasta
 mac and cheese
-cup noodles
+cup noodles|noodles
 oatmeal cup
 cereal
 parfait
@@ -356,3 +358,16 @@ dog treats
 pet food
 holy water
 omikuji|fortune slip
+Chocolate bar|chocolate|chocolate bars
+Fresh fruit|fruit
+Milkshake|milk shake
+Tickets|ticket
+chips|crisps|packet of crisps
+candy|sweets
+gum|chewing gum
+cookies|biscuits|biscuit
+soda|fizzy drink|fizzy pop
+mixed nuts|nuts
+granola bar|cereal bar
+hot soup|soup
+yogurt|yoghurt

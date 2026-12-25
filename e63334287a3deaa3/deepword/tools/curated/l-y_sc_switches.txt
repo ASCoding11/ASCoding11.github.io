@@ -747,3 +747,16 @@ Space shuttle cockpit
 Soyuz
 Apollo command module
 Lunar rover
+Immersion heater|immersion
+stove|cooker
+electric kettle|kettle
+vacuum|hoover
+electric guitar|guitar
+TV|telly
+radio|wireless
+clothes dryer|tumble dryer
+stove|hob
+lamp|bedside lamp
+game controller|controller
+Plug socket|wall socket|socket
+slot machine|fruit machine

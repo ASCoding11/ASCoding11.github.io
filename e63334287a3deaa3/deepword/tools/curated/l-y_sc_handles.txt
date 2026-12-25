@@ -33,6 +33,11 @@ wagon
 mop
 stroller
 jug
+saucepan
+--- 30
+kettle
+teapot
+briefcase
 
 [gem]
 gumball machine
@@ -398,3 +403,7 @@ Barcode scanner
 Price gun
 Radar gun
 Thermometer gun
+stroller|pushchair
+hairbrush|brush
+shopping cart|trolley|shopping trolley
+tennis racket|racket|racquet

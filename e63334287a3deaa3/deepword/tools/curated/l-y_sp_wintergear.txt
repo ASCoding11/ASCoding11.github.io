@@ -877,3 +877,6 @@ locker
 ski boot locker
 heated boot locker
 hot cocoa|cocoa
+ski wax|wax
+curling broom|broom
+sunscreen|sun cream|suncream

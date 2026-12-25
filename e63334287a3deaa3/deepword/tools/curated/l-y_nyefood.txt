@@ -35,6 +35,14 @@ meatballs
 sushi
 pretzels
 --- 30
+Finger food
+Sausage rolls
+Buffet
+shrimp cocktail
+cocktail wieners
+Mince pies
+Cheese board
+Trifle
 
 [gem]
 twelve grapes
@@ -47,3 +55,35 @@ pickled herring
 
 [drop]
 witch hat cookies
+
+[add]
+Sausage rolls|sausage roll
+Quiche
+Vol-au-vents|vol au vent
+Brie|baked brie
+Hors d'oeuvres|hors d'oeuvres|hors doeuvres|horderves|hordovers
+Finger food|finger foods|nibbles|appetizers|party food
+Buffet|buffet food
+Pavlova
+Haggis
+Black bun
+Takeaway|takeout|take away
+Chinese food|chinese|chinese takeaway
+Mince pies|mince pie
+Trifle
+Pork pie|pork pies
+Scotch egg|scotch eggs
+Twiglets
+Cheese board
+Cheese and pineapple|cheese and pineapple sticks
+chips|crisps
+shrimp|prawns
+charcuterie board|Charcuterie
+shrimp cocktail|Prawn cocktail
+chips and salsa|Salsa
+fruit|Fruit platter|fruit tray
+cocktail wieners|Cocktail sausages|cocktail weenies
+chocolate covered strawberries|chocolate strawberries
+shortbread cookies|Shortbread
+pickled herring|Herring
+chili|Chilli

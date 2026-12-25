@@ -35,6 +35,8 @@ Davy Crockett
 John Adams
 Clara Barton
 --- 30
+Christopher Columbus
+Al Capone
 
 [gem]
 Sojourner Truth
@@ -42,3 +44,13 @@ Daniel Boone
 Sitting Bull
 Cesar Chavez
 Ruby Bridges
+
+[add]
+Christopher Columbus|Columbus
+Billy the Kid
+Jesse James
+Al Capone|Capone
+Lewis and Clark
+Wild Bill Hickok
+Calamity Jane
+Elvis Presley|Elvis

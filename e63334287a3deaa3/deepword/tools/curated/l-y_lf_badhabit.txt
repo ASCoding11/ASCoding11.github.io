@@ -35,6 +35,9 @@ Snacking
 Thumb sucking
 Chewing on pencils
 --- 30
+Drinking too much
+Leaving the lights on
+Scrolling
 
 [lure]
 Doomscrolling
@@ -911,3 +914,13 @@ Forgetting your retainer
 Not wearing your mouthguard
 Not wearing your glasses
 Losing your retainer
+Moaning
+Tutting
+Spending too much money|spending too much
+Talking with your mouth full|talking with mouth full
+Twirling your hair|hair twirling
+Picking at your skin|picking skin
+Drinking too much|Drinking
+Phone at the dinner table|Phone at the table
+Leaving the lights on|Leaving lights on
+Scrolling|scrolling on your phone|doom scrolling

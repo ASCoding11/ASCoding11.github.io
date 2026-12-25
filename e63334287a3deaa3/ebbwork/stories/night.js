@@ -395,11 +395,12 @@ function ntex(H){if(NTX)return NTX;NTX={
   lid:H.tex(128,function(x,N){x.fillStyle='#8a8884';x.fillRect(0,0,N,N);x.strokeStyle='#4a4a48';x.lineWidth=5;for(var k=-N;k<2*N;k+=16){x.beginPath();x.moveTo(k,0);x.lineTo(k+N,N);x.stroke();x.beginPath();x.moveTo(k,N);x.lineTo(k+N,0);x.stroke()}x.lineWidth=9;x.beginPath();x.arc(N/2,N/2,N/2-8,0,6.283);x.stroke()}),
   ad:H.tex(256,function(x,N){var g=x.createLinearGradient(0,0,0,N);g.addColorStop(0,'#1d3f6e');g.addColorStop(0.55,'#e8834a');g.addColorStop(1,'#2a2030');x.fillStyle=g;x.fillRect(0,0,N,N);
     x.fillStyle='#ffd98a';x.beginPath();x.arc(N*0.5,N*0.56,N*0.17,0,6.283);x.fill();x.fillStyle='#1b1d2a';x.fillRect(0,N*0.62,N,N*0.38);x.fillStyle='rgba(255,210,140,0.5)';for(var k=0;k<7;k++)x.fillRect(N*0.42+k*3-(k*k),N*0.66+k*12,N*0.16+k*6,3);
-    x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText('THE RIVER WALK',N/2,N*0.2);x.font='600 20px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText('OPEN LATE ON FRIDAYS',N/2,N*0.3)})};
+    x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText(say('THE RIVER WALK'),N/2,N*0.2,N*0.92);x.font='600 20px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText(say('OPEN LATE ON FRIDAYS'),N/2,N*0.3,N*0.92)})};
   return NTX}
-// a sign as wide as it needs: a canvas of w x h pixels, text centred
+// a sign as wide as it needs: a canvas of w x h pixels, text centred, in the player's language
+function say(s){return root.BackRoomLang?root.BackRoomLang.t(s):s}
 function wideSign(text,w,h,bg,fg,font,line){var T3=root.THREE,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);if(line){x.fillStyle=line;x.fillRect(0,h*0.78,w,h*0.08)}
-  x.fillStyle=fg;x.font=font||('700 '+Math.round(h*0.56)+'px "Barlow Condensed",Arial Narrow,sans-serif');x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,h*0.44,w*0.92);var t=new T3.CanvasTexture(c);t.anisotropy=4;return t}
+  x.fillStyle=fg;x.font=font||('700 '+Math.round(h*0.56)+'px "Barlow Condensed",Arial Narrow,sans-serif');x.textAlign='center';x.textBaseline='middle';x.fillText(say(text),w/2,h*0.44,w*0.92);var t=new T3.CanvasTexture(c);t.anisotropy=4;return t}
 function NightKit(L,w,H,B,grp,opt){var K=this;scratch();K.L=L;K.w=w;K.H=H;K.B=B;K.grp=grp;K.clip=opt.clip?[opt.clip]:null;K.tx=ntex(H);
   K.glow=new H.Batch();K.black=new H.Batch();K.glz=new H.Batch();K.lamps=[];K.ups=[];K.sw=[];K.leds=[];K.pt=0;K.dirty=true;K.wt=0;K.trafT=5;
   for(var k=0;k<PEND.length;k++){var p=PEND[k];K.glow.box(p[0],p[1],p[2],p[3],p[4],p[5],p[6])}PEND.length=0}

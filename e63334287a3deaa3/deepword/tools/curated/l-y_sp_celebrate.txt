@@ -47,7 +47,7 @@ kiss the badge
 cartwheel
 
 [add]
-Spray champagne|champagne shower|champagne spray
+Spray champagne|champagne shower|champagne spray|champagne
 Pop champagne|pop the champagne|pop bottles|popping champagne
 Gatorade shower|gatorade bath|gatorade dump
 Beer shower|beer spray
@@ -206,11 +206,11 @@ Hug the ball
 Hold the ball up
 Spin the ball
 Ball spike
-Ball under the shirt|thumb sucking|suck thumb
+Ball under the shirt
 Rock the baby|baby rock|rock a baby
 Cradle the ball
 Point to the crowd
-Cup the ear|hand to the ear|ear cup|can't hear you
+Cup the ear|hand to the ear|ear cup|can't hear you|cup ear
 Finger to lips|shh|finger over lips
 Calm down gesture|calm calm|calma
 Palms down|keep calm
@@ -339,7 +339,7 @@ Bubbly
 Sparkling wine
 Toast|raise a glass
 Clink glasses
-Drink beer|beer
+Drink beer|beer|drink
 Chug|chug a beer|shotgun a beer|shoey
 Drink champagne from the trophy|champagne from the cup
 Sleep with the trophy|take the trophy to bed
@@ -837,7 +837,7 @@ Flags on the car|car flag|car flags
 Hang out the window|hang out of the car
 Sunroof|stand through the sunroof
 Lean out the sunroof
-Toot the horn
+Toot the horn|beep horn
 Fly the flag from the balcony|balcony
 Balcony celebration|balcony wave
 Wave from the balcony
@@ -1091,3 +1091,7 @@ Jeroboam
 Sabering champagne|saber the bottle|sabrage
 Cork pop|cork popping|popping corks
 Bottle spray
+take off shirt|take shirt off
+pile on|bundle
+corner flag dance|corner flag
+Suck your thumb|thumb sucking|suck thumb|thumb suck

@@ -35,6 +35,9 @@ fruit
 mozzarella sticks
 quesadilla
 --- 30
+Dips
+Carrot sticks
+Pick n mix
 
 [gem]
 puppy chow
@@ -186,7 +189,7 @@ Hamburgers
 Mini corn dogs
 Sloppy joes
 Meatballs
-Cocktail weenies|little smokies
+Cocktail weenies|little smokies|cocktail sausages
 Deviled eggs
 Egg salad sandwiches
 Sandwiches
@@ -356,3 +359,18 @@ Cinnamon twists
 Cinnabon
 Cinnamon toast
 Cereal and milk
+Dips
+Carrot sticks
+Maltesers
+Chocolate buttons|buttons
+Jelly babies
+Pick n mix|pick and mix
+Wotsits
+Quavers
+Monster Munch
+Hula Hoops
+Cola bottles
+chips|crisps
+candy|sweets
+cookies|biscuits
+chicken nuggets|nuggets

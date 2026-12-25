@@ -45,3 +45,13 @@ Brown pelican
 Chinchilla
 Dugong
 Kiwi
+
+[add]
+Hare
+Vole
+Shrew
+Thrush
+Buzzard
+Woodlouse|woodlice
+Stoat
+Deer|stag

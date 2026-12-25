@@ -35,11 +35,16 @@ pie
 chips
 steak
 --- 30
+bangers and mash
+Apple crumble
+roast dinner
+shepherds pie
+toast
+beef stew
 
 [gem]
 chicken and dumplings
 congee
-shepherd's pie
 poutine
 matzo ball soup
 khichdi
@@ -228,7 +233,7 @@ Cullen skink
 Sticky toffee pudding
 Jam roly poly
 Treacle tart
-Apple crumble
+Apple crumble|crumble
 Crumble and custard
 Bread and butter pudding
 Christmas pudding
@@ -423,7 +428,7 @@ Buttered noodles
 Egg noodles
 Ramen with cheese
 Cup noodles
-Instant noodles
+Instant noodles|pot noodle|pot noodles
 Instant ramen
 Kraft dinner
 Easy mac
@@ -505,7 +510,7 @@ Cheez its
 Doritos
 Cheetos
 Pringles
-Potato chips
+Potato chips|crisps
 French onion dip
 Mac and cheese pizza
 Deep dish pizza
@@ -665,3 +670,18 @@ Truffle mac and cheese
 Baked mac and cheese
 Stovetop mac and cheese
 Velveeta shells and cheese|shells and cheese
+Cup of tea|tea|cuppa
+Takeaway|takeout
+Chinese takeaway|chinese|chinese food
+Fish finger sandwich|fish fingers sandwich|fish finger butty
+Bacon sandwich|bacon butty|bacon sarnie
+Broth
+Boiled egg|dippy egg|dippy eggs|egg and soldiers
+bangers and mash|sausage and mash|sausages and mash
+pasta|spag bol
+grilled cheese|toastie|cheese toastie
+chicken pot pie|chicken pie
+jello|jelly
+donuts|doughnut|doughnuts
+candy|sweets
+french toast|eggy bread

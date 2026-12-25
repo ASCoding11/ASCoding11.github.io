@@ -35,6 +35,8 @@ old people
 sprinklers
 rake
 --- 30
+fairway
+Water hazard
 
 [gem]
 ball washer
@@ -42,7 +44,6 @@ yardage marker
 divot tool
 gopher
 scorecard
-fairway
 mower
 ball marker
 
@@ -320,7 +321,7 @@ Windbreaker
 Vest
 Knickers|plus fours
 Pullover
-Golf cap
+Golf cap|cap
 Rory McIlroy
 Scottie Scheffler
 Jack Nicklaus
@@ -763,3 +764,6 @@ Long par 5
 Signature hole
 Finishing hole
 Opening hole
+golf cart|golf buggy|buggy
+sand|sand pit
+signs|signpost

@@ -18,7 +18,9 @@ Nothing is for sale.
   in Node; its tuning is all in `CC.PH` and the trick tables under it. `levels.js` has the level builder
   (`CC.Builder`), the four levels and their goals (`CC.LEVELS`: After Hours, Block Party, Loading Bay, Overlook
   Park) and the lesson yard. `bots.js` has the bots (they press the same buttons as a player) and `CC.Duel`, the
-  trick duel's rules. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
+  trick duel's rules. A duel turn runs on the computer's clock, so against bots `frame()` moves its end (`d.end`)
+  on by the time the game stood still (paused, or the app away); online the clock belongs to the room and isn't
+  touched. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
   (the places and what stands in them, dust and sparks), `crew.js` (`CG.CREW`, `CG.DECKS` and `CG.FITS`, what can be
   earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people), `rider.js` (how a skater
   moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes: hits are
@@ -113,7 +115,11 @@ Nothing is for sale.
   level itself (`S.B.w`), hands first, then a slide, and it gets up before the game puts the skater back; `Patch` is
   the ground near it and `Loose` the board going its own way. How long a fall lasts is still `core.js`'s business. It needs
   `MK.human`'s 17 bone names and the board's `userData.deck`, `trucks` (front, back) and `wheels`. `FAT` is how thick the
-  body is for falls: raise it if bodies get thicker. Known: a limb can clip a ledge's edge for a few frames.
+  body is for falls: raise it if bodies get thicker. Arms, legs and the two sides of
+  the back also stop at edges between the points (`Fall.edges`, list in `LIMBS`): an edge cuts a limb when a ray along it goes in through
+  one face and comes out through another. The drawn elbow and knee are cleared the same way in `hinge`, which only changes the picture,
+  never how long a fall lasts. Every correction there is eased (joint turn speed, the push on a hand or foot, the ground height while
+  getting up), because an instant one shows as a one-frame jump. Known: about 1 fall in 200 beside a ledge still clips by a few cm.
 - **Goals.** Ten a level, 40 in all, and the total opens levels (0, 3, 8, 15), crew, boards and outfits. Score goals
   only count in a run; the rest also count in free skate; none count in battles. They are saved by their place in
   the level's `goals` list, so add new ones at the end and never reorder them.

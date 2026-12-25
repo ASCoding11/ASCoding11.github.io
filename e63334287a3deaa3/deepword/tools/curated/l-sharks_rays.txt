@@ -118,8 +118,6 @@ bowmouth guitarfish
 ninja lanternshark
 tasselled wobbegong
 
-[deep]
-
 [add]
 # ---- everyday, fishing and fish-shop names for answers the list already has
 megalodon|the meg|megalodon shark|meg|otodus megalodon
@@ -569,11 +567,12 @@ Sixgill saw shark
 Bahamas saw shark
 Japanese saw shark
 Tropical saw shark
+cookiecutter shark|cookiecutter
+sixgill shark|sixgill|six gill
+sevengill shark|sevengill|seven gill
 
 [drop]
 # A double of the hand-written "dogfish" (its name is added above as a spelling).
 dogfish shark
 # A real species, but its name is not one for a school site.
 phallic catshark
-
-[show]

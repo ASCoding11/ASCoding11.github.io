@@ -311,7 +311,7 @@ vanilla sugar
 pearl sugar
 custard
 Bird's custard
-gravy granules
+gravy granules|gravy
 Bisto
 stuffing mix
 coating mix
@@ -680,3 +680,11 @@ Bt powder
 pyrethrum powder
 krill powder
 algae powder
+laundry detergent|soap powder
+baking soda|bicarb|bicarbonate of soda
+cocoa powder|hot chocolate
+baby formula|formula
+blush|blusher
+powder paint|paint powder
+gelatin|jelly crystals
+Holi colors|holi powder|holi colours

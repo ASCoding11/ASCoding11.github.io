@@ -35,6 +35,8 @@ Brandenburg Gate
 Crazy Horse
 Hachiko
 --- 30
+Angel of the North
+Taj Mahal
 
 [gem]
 Manneken Pis
@@ -80,3 +82,14 @@ morro solar
 synod of chanforan
 friday of sorrows
 funerary hatchment
+
+[add]
+Taj Mahal
+Trafalgar Square lions|trafalgar lions
+Boudicca statue|boudicca|boadicea
+Churchill statue
+Paddington statue
+Lady Justice
+Liver Birds
+Statue of Eros|eros
+Great Buddha of Kamakura|great buddha

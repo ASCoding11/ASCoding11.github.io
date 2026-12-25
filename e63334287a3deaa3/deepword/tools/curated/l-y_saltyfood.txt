@@ -47,3 +47,14 @@ salt water taffy
 [drop]
 cotton candy popcorn
 happy pizza
+
+[add]
+Bovril
+Chips and dip
+Stock cube
+Samphire
+Twiglets
+Kippers|kipper
+nuts|salted nuts
+pickles|gherkins|gherkin
+salted cod|salt fish|saltfish

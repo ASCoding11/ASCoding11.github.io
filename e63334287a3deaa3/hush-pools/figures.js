@@ -4,6 +4,7 @@
  *
  *   const F = DarkFigures(THREE, { LAMPU, GLSL_LAMPS, low })     the working lamps' uniforms and shader code from index.html
  *   F.swimmer(colour, mine, look)   { g, cm: { color, emissive }, pose(o, dt), dispose() }; look: what they wear (locker.js), or nothing
+ *   F.monsterSteps()    F.monster() in steps: the last one returns it
  *   F.monster()         the same pivots poseMonster has always turned (hip, knee, neck, jaw ...), as bones in one skin
  *   F.props             geometries for the ladder, valve, lifebuoy, thrown things ... painted; draw them with F.mat
  *
@@ -158,7 +159,8 @@ window.DarkFigures = function (THREE, D) {
   let monMat = null;
   const vn = (() => { const h = (x, y, z) => { let n = (x * 374761393 + y * 668265263 + z * 2147483647) | 0; n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; }; return (x, y, z) => { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), u = smooth(0, 1, x - X), v = smooth(0, 1, y - Y), w = smooth(0, 1, z - Z); let s = 0; for (let i = 0; i < 8; i++) s += h(X + (i & 1), Y + (i >> 1 & 1), Z + (i >> 2)) * (i & 1 ? u : 1 - u) * (i & 2 ? v : 1 - v) * (i & 4 ? w : 1 - w); return s; }; })();
   const push = (g, fn) => { const P = g.attributes.position.array, N = g.attributes.normal.array; for (let i = 0; i < P.length; i += 3) { const d = fn(P[i], P[i + 1], P[i + 2], N[i], N[i + 1], N[i + 2]); P[i] += d[0]; P[i + 1] += d[1]; P[i + 2] += d[2]; } g.computeVertexNormals(); return g; };
-  function monster() {
+  // (in steps, so the page can build it a little at a time behind the menu; monster() does them all at once)
+  function* monsterSteps() {
     const Q = low ? 0 : 1, g = new THREE.Group(), bones = [], parts = [], B = (p, x, y, z) => { const b = new THREE.Bone(); b.position.set(x, y, z); p.add(b); b.i = bones.length; bones.push(b); return b; };
     const FLESH = '#69766d', DEEP = '#272e2a', BONEC = '#8b968a', INKH = '#0b0d0d', put = (q, w, c, r, o) => { parts.push([MK.paint(q, c, Object.assign({ r: r == null ? 0.42 : r }, o)), typeof w === 'number' || typeof w === 'function' ? w : w.i]); return q; };
     const blend = (a, b, y0, y1) => (x, y) => { const t = smooth(y0, y1, y); return t <= 0 ? [a.i, 1] : t >= 1 ? [b.i, 1] : [a.i, 1 - t, b.i, t]; };
@@ -187,10 +189,12 @@ window.DarkFigures = function (THREE, D) {
     put(trunk, (x, y) => { if (y > 2.86) { const t = smooth(2.86, 2.96, y); return [torso.i, 1 - t, neck.i, t]; } const t = smooth(1.46, 1.74, y); return [body.i, 1 - t, torso.i, t]; },
       (x, y, z) => { const r = ribs(x, y, z), k = inRibs(y), zz = z - bow(y); let c = MK.mix(FLESH, DEEP, 0.62 * k * (1 - r)); if (zz > 0) c = MK.mix(c, DEEP, 0.6 * bump(x, 0.10) * bump(y - 2.0, 0.08)); c = MK.mix(c, BONEC, 0.4 * k * r + 0.55 * (zz < 0 ? bump(x, 0.018) * (0.5 + 0.5 * Math.cos(TAU * (y - 1.6) / 0.118)) : 0)); return MK.mix(c, DEEP, 0.35 * smooth(0.55, 0.9, vn(x * 9, y * 7, z * 9 + 4)) + 0.3 * smooth(1.66, 1.5, y)); });
     for (const s of [-1, 1]) put(MK.tube([[s * 0.012, 2.725, 0.022], [s * 0.12, 2.785, 0.046], [s * 0.22, 2.80, 0.006], [s * 0.325, 2.842, -0.040]], [0.006, 0.015, 0.014, 0.010], Q ? 8 : 5), torso, MK.mix(FLESH, BONEC, 0.35), 0.42);  // collarbones
+    yield;
     // --- neck: thin, with cords
     const nk = MK.loft([{ y: 2.86, z: 0.005, w: 0.085, f: 0.060, b: 0.066 }, { y: 2.93, z: 0.014, w: 0.056, f: 0.050, b: 0.054 }, { y: 3.12, z: 0.02, w: 0.044, f: 0.044, b: 0.048 }, { y: 3.32, z: 0.014, w: 0.046, f: 0.044, b: 0.052 }, { y: 3.46, z: -0.002, w: 0.066, f: 0.040, b: 0.066 }], { seg: Q ? 18 : 9, sub: Q ? 5 : 2, cap: 'none' });
     push(nk, (x, y, z, nx, ny, nz) => { const a = Math.atan2(z - 0.015, x), c = 0.011 * (bump(Math.abs(a - PI / 2) - 0.62, 0.2) - 0.55 * bump(a - PI / 2, 0.3)) + (z < 0.01 ? 0.012 * bump(x, 0.014) * (0.5 + 0.5 * Math.cos(TAU * y / 0.1)) : 0); return [nx * c, 0, nz * c]; });
     put(nk, (x, y) => { if (y < 3.0) { const t = smooth(2.86, 2.96, y); return [torso.i, 1 - t, neck.i, t]; } const t = smooth(3.36, 3.46, y); return [neck.i, 1 - t, headP.i, t]; }, (x, y, z) => MK.mix(FLESH, DEEP, 0.5 * bump(Math.atan2(z - 0.015, x) - PI / 2, 0.3) + 0.25 * vn(x * 30, y * 10, z * 30)));
+    yield;
     // --- the head. hx, hy, hz: its pivot. The mouth line runs level across the front and curls up to where ears would be.
     const HY = 3.44, HZ = 0.02, lip = (x) => 0.004 + 0.062 * smooth(0.05, 0.155, Math.abs(x)), up = (q) => MK.at(q, 0, HY, HZ);
     const skullAt = (d) => {
@@ -211,25 +215,30 @@ window.DarkFigures = function (THREE, D) {
       let c = MK.mix(FLESH, DEEP, clamp(1.35 * pit, 0, 1)); if (pit > 0.3) c = MK.mix(c, '#060808', smooth(0.3, 0.8, pit)); c = MK.mix(c, '#0a0c0b', 0.85 * f * bump(a - 0.0125, 0.008) * bump(y - 0.112 + a * 0.6, 0.02));
       c = MK.mix(c, '#141a18', 0.75 * f * bump(a - 0.074 - 0.004 * Math.sin(y * 90), 0.008) * smooth(0.0, 0.06, y) * smooth(0.2, 0.15, y));  // what has run down from the eyes
       c = MK.mix(c, DEEP, 0.55 * bump(y - 0.09, 0.03) * bump(a - 0.108, 0.03) + 0.3 * smooth(0.5, 0.85, vn(x * 16, y * 16, z * 16))); c = MK.mix(c, '#3d1f1c', 0.75 * smooth(lip(x) + 0.017, lip(x) + 0.003, y) * smooth(-0.13, 0, z)); return y > 0.24 ? MK.mix(c, BONEC, 0.2) : c; });
+    yield;
     // the lower jaw: a long bowl on its own pivot; loose skin at the corners stretches as it drops
     const jawAt = (d) => { let x = d[0] * 0.140, y = d[1] < 0 ? d[1] * 0.118 : 0, z = -0.03 + d[2] * (d[2] > 0 ? 0.200 : 0.115); const f = smooth(0, 1, d[2]); x *= 1 - 0.24 * f * smooth(0.3, 1, d[2]); if (d[1] < 0) { y *= 1 - 0.22 * (1 - f) + 0.12 * f; x *= 1 - 0.30 * d[1] * d[1]; z += 0.018 * f * smooth(-0.2, -0.8, d[1]); x -= Math.sign(x) * 0.016 * bump(d[1] + 0.35, 0.25) * bump(d[2] - 0.2, 0.4); } y += lip(x) * smooth(-0.13, 0, z) - 0.006 - (d[1] >= 0 ? 0.018 * (1 - Math.hypot(d[0], d[2])) : 0); return [x, y, z]; };
     put(up(MK.blob(Q ? 48 : 20, Q ? 28 : 12, jawAt)), jaw, (X, Y, Z, nx, ny) => { const x = X, y = Y - HY, l = lip(x); return ny > 0.6 && y > l - 0.035 ? '#1c0b0b' : MK.mix(MK.mix(FLESH, DEEP, 0.35 * smooth(0.4, 0.8, vn(x * 18, y * 18, Z * 18)) + 0.3 * smooth(-0.04, -0.12, y)), '#3d1f1c', 0.75 * smooth(l - 0.024, l - 0.008, y)); }, 0.36);
     { const G = parts[parts.length - 1][0], C = G.attributes.color.array, S = G.attributes.surf.array; for (let i = 0; i < C.length; i += 3) if (C[i] < 0.13 && C[i + 1] < 0.06) { S[i] = 0.86; S[i + 1] = 1; } } // the inside of the mouth is dull, so it stays black
     put(up(MK.at(MK.ball(0.105, 0.075, 0.10, Q ? 16 : 8), 0, -0.012, -0.055)), headP, '#090404', 0.8);                         // the throat
     for (const s of [-1, 1]) for (let i = 0; i < 4; i++) { const x = s * (0.128 - i * 0.006), z = -0.075 + i * 0.030, l = lip(x); put(up(MK.tube([[x * 0.99, l + 0.026, z], [x * 1.005, l, z + 0.003], [x * 0.98, l - 0.034, z]], [0.011 - i * 0.001, 0.006 - i * 0.0012, 0.011 - i * 0.001], Q ? 6 : 4)), (X, Y) => { const t = smooth(HY + l + 0.02, HY + l - 0.02, Y); return [headP.i, 1 - t, jaw.i, t]; }, '#4a3530', 0.3); }
+    yield;
     // teeth: needles, all lengths, set in dark gums
     const tooth = (x, y, z, len, dir, lean, in_) => { const b = in_ ? 0.55 : 0.12, h = Math.hypot(x, z + 0.04) || 1, ox = x / h, oz = (z + 0.04) / h; return MK.tube([[x, y, z], [x + lean * len * 0.4 - ox * b * 0.35 * len, y + dir * len * 0.5, z - oz * b * 0.35 * len], [x + lean * len - ox * b * len, y + dir * len * (in_ ? 0.85 : 1), z - oz * b * len]], [0.0064, 0.0046, 0.0007], Q ? 5 : 4, { sub: Q ? 2 : 1 }); };
     const rnd = MK.rand(77), nU = Q ? 27 : 17, nL = Q ? 23 : 15, arc = (a, rx, rz, z0) => [Math.sin(a) * rx, z0 + Math.cos(a) * rz], gumU = [], gumL = [];
     for (let i = 0; i < nU; i++) { const a = (i / (nU - 1) - 0.5) * 2.75, [x, z] = arc(a, 0.137, 0.198, -0.040), y = lip(x); if (i % 2 === 0 || i === nU - 1) gumU.push([x * 0.99, y + 0.004, z - 0.004]); put(up(tooth(x, y + 0.008, z, 0.036 + rnd() * 0.045 * (1 - 0.4 * Math.abs(a) / 1.4), -1, (rnd() - 0.5) * 0.3)), headP, (X, Y) => MK.mix('#d9d0ae', '#6d5a3c', smooth(HY + y - 0.02, HY + y + 0.006, Y)), 0.22, { m: 1 }); }
     for (let i = 0; i < nL; i++) { const a = (i / (nL - 1) - 0.5) * 2.6, [x, z] = arc(a, 0.121, 0.176, -0.034), y = lip(x) - 0.010; if (i % 2 === 0 || i === nL - 1) gumL.push([x * 1.0, y - 0.002, z]); put(up(tooth(x, y - 0.004, z, 0.030 + rnd() * 0.042 * (1 - 0.4 * Math.abs(a) / 1.3), 1, (rnd() - 0.5) * 0.3, 1)), jaw, (X, Y) => MK.mix('#d9d0ae', '#6d5a3c', smooth(HY + y + 0.016, HY + y - 0.004, Y)), 0.22, { m: 1 }); }
     put(up(MK.tube(gumU, 0.0105, Q ? 6 : 4, { sub: Q ? 2 : 1 })), headP, '#34191a', 0.22); put(up(MK.tube(gumL, 0.0105, Q ? 6 : 4, { sub: Q ? 2 : 1 })), jaw, '#34191a', 0.22);
+    yield;
     // eyes: small, milky and blind, not quite level
     for (const s of [-1, 1]) { const r = s > 0 ? 0.0165 : 0.0138; put(up(MK.at(MK.ball(r, r * 0.92, r, Q ? 16 : 8), s * 0.067, 0.196 + (s > 0 ? -0.006 : 0.002), 0.107)), headP, (x, y, z) => MK.mix('#8a9690', '#4b5653', smooth(0.012, 0.0, Math.hypot(x - s * 0.068 + s * 0.004, y - HY - 0.194))), 0.12, { m: 1, e: 0.42 }); }
+    yield;
     // --- hair: a wet cap over the crown and long flat locks hanging from it. Each lock's top stays on the head and its end follows its pivot.
     put(up(MK.blob(Q ? 56 : 18, Q ? 18 : 12, (d) => { const p = skullAt(d), line = d[2] > 0 ? lerp(0.35, 0.80, smooth(0.0, 0.65, d[2])) : lerp(0.35, -0.35, smooth(0, -0.6, d[2])), k = d[1] > line ? 1.05 + 0.022 * Math.sin(Math.atan2(d[0], d[2]) * (Q ? 14 : 4)) * smooth(0, 0.5, Math.hypot(d[0], d[2])) : 0.93; return [p[0] * k, 0.16 + (p[1] - 0.16) * k, -0.045 + (p[2] + 0.045) * k]; })), headP, INKH, 0.34, { m: 1 });
     const strands = [];
     for (let i = 0; i < 22; i++) {
       const a = (i / 22) * TAU, front = Math.cos(a) > 0.55, len = front ? 0.45 + (i % 3) * 0.12 : 0.7 + ((i * 7) % 5) * 0.11; if (front && Math.abs(Math.sin(a)) < 0.6) continue; // a wide parting: the face shows through
+      yield;
       const px = Math.sin(a) * 0.17, pz = Math.cos(a) * 0.19 - 0.02, p = B(headP, px, 0.36, pz); p.base = front ? 0.12 : 0.2; p.rotation.x = 0; p.fr = Math.cos(a); strands.push(p);
       for (let j = 0; j < (Q ? 3 : 2); j++) {
         const b = a + (j - 1) * 0.13 + (rnd() - 0.5) * 0.08, sn = Math.sin(b), cs = Math.cos(b), L = len * (0.72 + rnd() * 0.42), wv = (rnd() - 0.5) * 0.05, w = 0.024 + rnd() * 0.014, pt = (r, y) => [sn * r * 0.93, 0.36 + y, cs * r * 1.06 - 0.035];
@@ -241,6 +250,7 @@ window.DarkFigures = function (THREE, D) {
     }
     // --- arms and hands
     for (const A of arms) {
+      yield;
       const s = A.s, X = s * 0.36, y0 = 2.83, arm = MK.loft([{ y: y0 + 0.055, x: X - s * 0.04, z: -0.01, w: 0.040, f: 0.040 }, { y: y0 + 0.018, x: X - s * 0.008, w: 0.062, f: 0.060 }, { y: y0 - 0.06, x: X + s * 0.004, w: 0.055, f: 0.056 }, { y: y0 - 0.20, x: X, w: 0.036, f: 0.043, b: 0.040 }, { y: y0 - 0.50, x: X, w: 0.035, f: 0.042, b: 0.036 }, { y: y0 - 0.82, x: X, w: 0.028, f: 0.030 }, { y: y0 - 0.955, x: X, w: 0.041, f: 0.034, b: 0.044 }, { y: y0 - 1.02, x: X, w: 0.045, f: 0.034, b: 0.047 }, { y: y0 - 1.09, x: X, w: 0.035, f: 0.034 }, { y: y0 - 1.24, x: X, w: 0.039, f: 0.040, b: 0.034 }, { y: y0 - 1.60, x: X, w: 0.027, f: 0.026 }, { y: y0 - 1.92, x: X, w: 0.023, f: 0.021 }, { y: y0 - 2.02, x: X, w: 0.034, f: 0.026 }, { y: y0 - 2.08, x: X, w: 0.034, f: 0.022 }], { seg: Q ? 14 : 8, sub: Q ? 4 : 2 });
       push(arm, (x, y, z, nx, ny, nz) => { const a = Math.atan2(z, x - X), c = 0.006 * Math.cos(a * 3 + s) * smooth(1.85, 1.95, Math.abs(y - 1.83) + 1.7) + (vn(x * 30, y * 12, z * 30) - 0.5) * 0.006; return [nx * c, 0, nz * c]; });
       const dark = (y) => smooth(1.7, 0.55, y);
@@ -250,6 +260,7 @@ window.DarkFigures = function (THREE, D) {
       A.fingers.forEach((f, i) => bent(X + f.position.x, 0.78 + f.position.y, 0, 0.40 - Math.abs(i - 1.4) * 0.045, f.rz, 1, f));
       bent(X - s * 0.045, 0.735, 0.012, 0.22, -s * 0.42, 1.6, A.hand); // the thumb
     }
+    yield;
     // --- legs: long shins that fold backwards, three hooked toes
     for (const L of legs) {
       const s = L.s, X = s * 0.15, leg = MK.loft([{ y: 1.64, x: X - s * 0.03, z: -0.01, w: 0.062, f: 0.056, b: 0.070 }, { y: 1.52, x: X, w: 0.074, f: 0.066, b: 0.080 }, { y: 1.36, x: X, w: 0.058, f: 0.062, b: 0.062 }, { y: 1.05, x: X, w: 0.045, f: 0.050, b: 0.044 }, { y: 0.87, x: X, w: 0.040, f: 0.042 }, { y: 0.785, x: X, w: 0.056, f: 0.062, b: 0.044 }, { y: 0.72, x: X, w: 0.056, f: 0.058, b: 0.044 }, { y: 0.63, x: X, w: 0.041, f: 0.042, b: 0.046 }, { y: 0.46, x: X, w: 0.041, f: 0.036, b: 0.056 }, { y: 0.14, x: X, w: 0.027, f: 0.031, b: 0.026 }, { y: -0.04, x: X, w: 0.030, f: 0.029, b: 0.036 }, { y: -0.12, x: X, w: 0.036, f: 0.034, b: 0.046 }, { y: -0.20, x: X, w: 0.028, f: 0.026, b: 0.030 }, { y: -0.44, x: X, w: 0.032, f: 0.022, b: 0.022 }, { y: -0.52, x: X, z: 0.01, w: 0.036, f: 0.026, b: 0.020 }], { seg: Q ? 14 : 8, sub: Q ? 3 : 1 });
@@ -257,6 +268,7 @@ window.DarkFigures = function (THREE, D) {
       put(leg, (x, y) => { if (y > 1.35) { const t = smooth(1.62, 1.42, y); return [body.i, 1 - t, L.hip.i, t]; } if (y > 0.3) { const t = smooth(0.83, 0.67, y); return [L.hip.i, 1 - t, L.knee.i, t]; } const t = smooth(-0.04, -0.16, y); return [L.knee.i, 1 - t, L.ank.i, t]; }, (x, y, z) => MK.mix(MK.mix(FLESH, BONEC, 0.5 * bump(y - 0.75, 0.05) * smooth(0, 0.04, z)), DEEP, 0.7 * smooth(0.7, 0.0, y) + 0.3 * smooth(0.5, 0.85, vn(x * 12, y * 6, z * 12 + 3))));
       for (let i = -1; i <= 1; i++) put(MK.tube([[X + i * 0.02, -0.505, 0.012], [X + i * 0.045, -0.515, 0.10], [X + i * 0.065, -0.508, 0.18], [X + i * 0.075, -0.535, 0.26]], [0.017, 0.014, 0.012, 0.001], Q ? 6 : 4, { sub: 2 }), L.ank, DEEP, 0.35);
     }
+    yield;
     if (!monMat) monMat = wet({ skin: true, flesh: true, rim: 0x4a645d, specular: 0x7c8f89 });
     const mesh = skinned(g, bones, parts, monMat, 3.4, 1.6);
     for (const A of arms) for (const f of A.fingers) f.rotation.z = 0;
@@ -286,5 +298,6 @@ window.DarkFigures = function (THREE, D) {
     toy: () => { const L = [P(MK.at(MK.box(0.11, 0.05, 0.20, 0.014), 0, 0, 0), '#e0a92f', 0.35), P(MK.at(MK.box(0.10, 0.062, 0.075, 0.016), 0, 0.05, 0.045), '#e0a92f', 0.35), P(MK.at(MK.box(0.104, 0.032, 0.05, 0.008), 0, 0.054, 0.047), '#274247', 0.12), P(MK.at(MK.box(0.098, 0.035, 0.10, 0.006), 0, 0.034, -0.045), '#b23a2c', 0.4)]; for (const x of [-1, 1]) for (const z of [-1, 1]) L.push(P(MK.at(MK.wheelTurn([[0, 0.012], [0.02, 0.012], [0.03, 0.008], [0.03, -0.008], [0.02, -0.012], [0, -0.012]], 10), x * 0.056, -0.026, z * 0.062), '#15191a', 0.6)); L.push(P(MK.tube([[0, 0.05, -0.09], [0, 0.115, -0.09]], 0.006, 5, { straight: 1 }), '#aab0ac', 0.2)); for (const s of [-1, 1]) L.push(P(MK.at(MK.ball(0.022, 0.017, 0.005, 8), s * 0.021, 0.125, -0.09), '#aab0ac', 0.2)); return MK.join(L); },
     flare: () => MK.join([P(MK.turn([[0, -0.15], [0.03, -0.15], [0.032, -0.145], [0.032, 0.09], [0, 0.09]], 10), '#b13327', 0.5, { e: 0.5 }), P(MK.turn([[0.0326, -0.06], [0.033, -0.055], [0.033, -0.02], [0.0326, -0.015]], 10), '#e6dfc8', 0.6, { e: 0.4 }), P(MK.at(MK.ball(0.034, 0.05, 0.034, 8), 0, 0.115, 0), '#ffd9a0', 0.9, { e: 3 })])
   };
-  return { swimmer, monster, props, mat: () => wet({}), wet };
+  function monster() { const steps = monsterSteps(); let r; while (!(r = steps.next()).done); return r.value; }
+  return { swimmer, monster, monsterSteps, props, mat: () => wet({}), wet };
 };

@@ -360,3 +360,7 @@ Traction engine
 Steam roller
 Steam shovel
 Steam crane
+egg beater|hand whisk|egg whisk|rotary whisk
+can opener|tin opener
+mixer|food mixer
+clock|clockwork

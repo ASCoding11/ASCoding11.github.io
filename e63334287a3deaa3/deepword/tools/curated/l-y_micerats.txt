@@ -38,3 +38,6 @@ Cloud rat
 Hopping mouse
 Long-eared jerboa
 Bosavi woolly rat
+
+[add]
+House mouse|pet mouse

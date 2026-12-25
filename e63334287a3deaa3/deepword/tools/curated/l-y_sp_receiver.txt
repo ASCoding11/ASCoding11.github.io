@@ -33,6 +33,13 @@ Malik Nabers
 Brock Bowers
 Mark Andrews
 Tony Gonzalez
+Tyreek Hill
+--- 30
+George Pickens
+Sam LaPorta
+Trey McBride
+Kyle Pitts
+Nico Collins
 
 [gem]
 Lynn Swann
@@ -41,3 +48,12 @@ Steve Largent
 Antonio Gates
 Wes Welker
 Raymond Berry
+
+[add]
+Tyreek Hill
+Sam LaPorta
+Trey McBride
+Kyle Pitts
+Nico Collins
+George Pickens
+Chad Johnson|Ochocinco

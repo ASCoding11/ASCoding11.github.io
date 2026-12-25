@@ -143,7 +143,7 @@ Desert rose
 [add]
 Bones|bone|animal bones|cow bones|dead animal bones
 Skull|skulls|animal skeleton|cow skull|animal skull|cattle skull|skeleton|skeletons|skelton|scull
-Heat waves|heat wave|heatwave|heatwaves|heat haze|heat shimmer|shimmering air
+Heat waves|heat wave|heatwave|heatwaves|heat haze|heat shimmer|shimmering air|heat
 People|person|humans|man|men|woman|a person|human|local people|locals
 Road|roads|desert road|dirt road|path|highway|street|dirt track
 Plants|plant|desert plants|vegetation

@@ -35,6 +35,7 @@ wendy's
 garlic parmesan
 bacon cheese
 --- 30
+Beer battered fries
 
 [gem]
 poutine
@@ -129,7 +130,7 @@ Chip sandwich
 Hot chips
 Chicken salt chips
 Chicken salt fries
-Beer battered fries
+Beer battered fries|Beer battered
 Beer battered chips
 Battered fries
 Coated fries
@@ -683,3 +684,11 @@ Satay fries
 Peanut sauce fries
 Banh mi fries
 Vietnamese garlic butter fries
+steak|steak cut
+shoestring|thin cut|skinny fries
+belgian|belgian frites
+curly|spiral
+crinkle cut|zigzag|zig zag
+waffle|criss cut|crisscross
+skin on|natural cut
+smiley|smiley faces

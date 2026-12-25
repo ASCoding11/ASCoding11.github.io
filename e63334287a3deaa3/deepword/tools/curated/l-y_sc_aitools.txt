@@ -113,7 +113,7 @@ Echo Dot
 Echo Show
 Nest Hub
 Nest Mini
-Google Nest
+Google Nest|nest
 Sonos Voice Control
 Siri Shortcuts
 Apple Image Playground
@@ -893,3 +893,7 @@ Keenious
 Inciteful
 Litmaps
 Bohrium
+HAL 9000|hal
+JARVIS from Iron Man|jarvis
+Echo|amazon echo
+Copilot|copilot microsoft

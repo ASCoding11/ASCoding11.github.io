@@ -44,3 +44,14 @@ Siwa Oasis
 Khan el-Khalili
 White Desert
 Saint Catherine's Monastery
+
+[add]
+Bazaar|souk
+Dahab
+Mummies|mummy
+Edfu Temple|Edfu
+Siwa Oasis|Siwa
+Citadel of Saladin|Citadel
+Tutankhamun's Tomb|Tutankhamun
+Saint Catherine's Monastery|St Catherine's Monastery|St Catherine's
+Nile|Nile cruise|Nile river cruise

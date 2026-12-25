@@ -522,7 +522,7 @@
       for (const q of MO.props.lights) if (q.i0) q.i = q.i0;
       for (const t of L.targets) if (t.kick) { t.kick = 0; if (!t.destroyed) t.k.barrel.position.z = PIV; }
       if (godByMe) { P.god = false; godByMe = false; }
-      st.phase = PH[i]; st.go = 0;
+      st.phase = PH[i]; st.go = 0; st.guard = 0;
       for (const n of L.mg) n.s = null; gunners();
       // Hale and Marsh are with you the whole way (on the post's roof, they wait at the foot of its stair)
       const spot = (k) => { if (P.pos.y > 2) return [72.4 - k * 1.4, 18.9];
@@ -550,6 +550,10 @@
       if (ph === 0 && p.z > -9) { st.phase = 'trench'; spawnPart(st, 'gal'); M.checkpoint({ x: SAP.x, z: -2.5, yaw: PI }); M.objective(); M.say(WHO, st.alarm ? 'In. The command post is at the west end of the trench line. They know we are here, so keep moving.' : 'In. The command post is at the west end of the trench line. Quietly, if we can.', 4.5); }
       if (ph <= 1 && p.x > GX0 + 1 && p.x < GX1 && p.z > G0 && p.z < G1) { st.phase = 'gal'; standDown(['out'], 25, true); spawnPart(st, 'cas'); const w = p.x < 0; M.checkpoint({ x: w ? GX0 + 2 : GX1 - 4, z: 18.5, yaw: w ? -PI / 2 : PI / 2 }); M.objective();
         M.say(WHO, 'The gallery runs under the whole battery, with a branch to the back of each gun. One charge on every breech.', 5.5); }
+      // --- the last gun is guarded: three men come in at that end of the gallery as you near it, whichever gun you left for last. (Until 25 December 2026
+      //     nobody was left by then: 27 s from the last man of the wave before to the bang, on the way to the gun that matters most)
+      if (ph === 3 && M.done === 3 && !st.guard && inside(p.x, p.z)) { const t = L.targets.find((q) => q.kind === 'coastGun' && !q.destroyed);
+        if (t && !t.planted && Math.abs(p.x - t.x) < 24) { st.guard = 1; EN.wave(2, 1, [t.x < 0 ? G_GW : G_GE]); M.say(WHO, 'They have men on the last gun. Straight through them!', 3.5); } }
       // --- seen before the guns go: the alarm, and everyone near comes
       if (!st.alarm && ph <= 2 && EN.onYou > 0) { st.alarm = true; A.play('alarm', { x: -20, y: 6, z: 12, vol: 0.8 }); EN.shout(p.x, p.z, 70, p.x, p.z);
         { const g = ph <= 1 ? [G_ROAD, G_ROAD2, G_WEST] : [G_GW, G_GE]; EN.fetch(g, () => EN.wave(2, 1, g)); } M.say(WHO, 'They have seen us. The whole battery is awake now: keep moving.', 4); }

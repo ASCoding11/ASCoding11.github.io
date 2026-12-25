@@ -115,8 +115,6 @@ chattering teeth
 glassy eyes
 cold sweat
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 sore ear|sore ears
@@ -821,7 +819,7 @@ swollen ankles|swollen feet|puffy ankles|swollen legs|swollen ankles and feet
 cold hands|cold feet|cold hands and feet|cold fingers|icy hands
 # ---- the whole body
 Malaise|feeling unwell|feeling off|feeling under the weather|feeling rough|feeling poorly|generally unwell|feeling lousy|under the weather|feeling ill|feeling bad|not feeling well|feeling rubbish
-Feeling cold|always cold|cold all the time|feeling chilly|cant get warm
+Feeling cold|always cold|cold all the time|feeling chilly|cant get warm|cold
 Hot flashes|hot flushes|hot flash|hot flush|feeling flushed and hot
 Cold sweat|cold sweats|breaking out in a cold sweat
 Clammy skin|clammy|clammy hands|cold clammy skin|sticky skin
@@ -1332,7 +1330,4 @@ Looking flushed
 Looking tired
 Heavy eyes
 Swollen under the eyes
-
-[drop]
-
-[show]
+fever|hot

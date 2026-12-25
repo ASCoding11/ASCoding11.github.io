@@ -602,3 +602,7 @@ Egg carrier
 Pie basket
 Cake basket
 Picnic tote
+Punnet
+grocery bag|carrier bag
+beeswax wrap|wax wrap
+kitchen paper|kitchen roll

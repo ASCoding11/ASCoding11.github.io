@@ -1012,10 +1012,16 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   { const src = g.match(/  function goalNow\(\) \{[\s\S]*?\n  \}\n/)[0]; const c = fresh(); c.S.goal = D.GOALS.findIndex(x => x.id === 'p2'); c.S.stats.prest = 1; c.S.stars = 10; c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e6; c.S.starEarn = 1e30;
     const now = () => new Function('core', 'S', 'D', src + 'return goalNow();')(c, () => c.S, D), a = now(); ok(c.goal().kind === 'prest' && c.starReady() && a.kind === 'shafts' && a.next && a.mine === 'Sunny Hollow' && a.n === 2 && /in \{m\}/.test(a.text), 'goal: worth cashing in or not, the box names the next thing to build and in which mine');
     c.S.cash = 1e300; while (c.build(0)) c.S.cash = 1e300; c.S.mines[0].shafts.length = 3; ok(now().mine === 'Ruby Ridge', 'goal: an old mine that was finished once is left alone');
-    const sl = g.match(/  var starAt = 0;\n  function starLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6, ready = true, other = 'job'; const mv = { job: -1e9, dig: -1e9 };
-    const f = new Function('core', 'performance', 'movedAt', 'secondLine', sl + 'return starLine;')({ goal: () => ({ kind: 'prest' }), starReady: () => ready }, { now: () => clock }, mv, () => other), says = [f()];
+    const sl = g.match(/  var starAt = 0;\n  function starLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6, ready = true, other = 'job', gl = { kind: 'prest' }; const mv = { job: -1e9, dig: -1e9 };
+    const f = new Function('core', 'performance', 'movedAt', 'secondLine', sl + 'return starLine;')({ goal: () => gl, starReady: () => ready }, { now: () => clock }, mv, () => other), says = [f()];
     mv.job = clock; says.push(f()); mv.job = -1e9; clock += 125e3; says.push(f()); other = ''; says.push(f()); ready = false; says.push(f()); ok(says.join() === 'star,,,star,', 'goal: cashing in has the second line for two minutes, not while you do a job, then when nothing else needs it (' + says + ')');
+    ready = true; const ends = [{ kind: 'shafts' }, { kind: 'earn', endless: true }, { kind: 'tower', endless: true }].map(x => { gl = x; return f(); }); ok(ends.join() === ',star,star', 'goal: past the end of the list it is said too, and never beside another goal of the list (' + ends + ')');
     ok(!D.GOALS.some(x => /^Build Shaft 6/.test(x.text)), 'goal: six shafts says "in a mine"'); }
+
+  // nor does it stand still on the endless "Earn $X in all" goal after a cash-in: until this run has earned a tenth of it, the box names a building
+  { const src = g.match(/  function goalNow\(\) \{[\s\S]*?\n  \}\n/)[0], c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e6; c.S.goal = D.GOALS.length + 14; c.S.stats.prest = 5; c.S.totalEarn = 3e20; c.S.runEarn = 1e6;
+    const now = () => new Function('core', 'S', 'D', src + 'return goalNow();')(c, () => c.S, D), gl = c.goal(), a = now(); ok(gl.kind === 'earn' && gl.endless && Math.abs(gl.n / 1e21 - 1) < 1e-9 && a.kind === 'shafts' && a.next && a.at > 0, 'goal: after a cash-in the endless goal waits, and the box names the next thing to build (' + a.kind + ')');
+    c.S.runEarn = 2e20; ok(now().kind === 'earn' && now().n === gl.n, 'goal: a run that has caught up gets the endless goal in the box'); c.S.runEarn = c.S.totalEarn; ok(now().kind === 'earn', 'goal: nobody who never cashed in sees anything else'); ok(c.goal().n === gl.n && c.S.goal === D.GOALS.length + 14, 'goal: the goal itself is still counted'); }
 
   // the Foreman on "Spend half" lets the cash reach the next shaft
   { const go = part => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.view(1); c.S.cash = 1e300; c.build(1); const M = c.S.mines[1]; M.shafts.forEach(x => { x.mgr = true; x.L = 20; }); M.lift.L = M.yard.L = 35; M.lift.boss = M.yard.boss = true; c.S.fore.L = 6; c.S.fore.on = true; c.S.fore.mode = 'half';
@@ -1032,7 +1038,10 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
     const src = g.match(/var boxB = 0, second = ''[\s\S]*?\n  function secondLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6; const w = { b: { n: 0, got: 0 }, j: { i: 'dig', n: 0 }, seen: false };
     const f = new Function('core', 'performance', 'w', src + 'return function () { digSeen = w.seen; return secondLine(); };')({ dig: { now: () => w.b }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] } }, { now: () => clock }, w), says = [];
     says.push(f()); w.seen = true; says.push(f()); w.b = { n: 0, got: 1 }; says.push(f()); clock += 3e4; w.j.n = 3; says.push(f()); clock += 1e4; w.b = { n: 0, got: 2 }; says.push(f()); clock += 7e4; says.push(f()); clock += 5e4; says.push(f()); w.j = null; says.push(f()); w.b = null; says.push(f());
-    ok(says.join() === 'dig,job,dig,job,dig,job,job,dig,', 'box: a new dig until you have looked at it, then what you are in the middle of, then a job, then a bone that waits (' + says + ')'); }
+    ok(says.join() === 'dig,job,dig,job,dig,job,job,dig,', 'box: a new dig until you have looked at it, then what you are in the middle of, then a job, then a bone that waits (' + says + ')');
+    let day = { i: 'old', n: 2 }; const jobAt = new Function('core', 'performance', src + 'return function () { secondLine(); return movedAt.job; };')({ dig: { now: () => null }, jobs: { line: () => 'x', today: () => [day] } }, { now: () => clock }), at = [jobAt()];
+    day = { i: 'new', n: 0 }; at.push(jobAt()); day = { i: 'new', n: 1 }; at.push(jobAt());
+    ok(at[0] < 0 && at[1] < 0 && at[2] === clock, 'box: a new day\'s jobs coming in is not a job you are in the middle of, a count that moves is (' + at + ')'); }
 
   // toasts keep off the box and the crystal, at every size
   { const src = g.match(/  function placeToasts\(\) \{[\s\S]*?\n  \}\n/)[0], num = k => +g.match(new RegExp('\\b' + k + ' = (-?\\d+)'))[1], ROW = num('ROW'), bad = [];

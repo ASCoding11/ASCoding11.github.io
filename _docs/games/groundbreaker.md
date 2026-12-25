@@ -15,7 +15,7 @@ style. No gore, swearing or sexual content. Read its `DESIGN.md` (story, powers,
 why) before changing it.
 
 - **Files:** `js/` has one file per system, all on `window.GB`, each with its use written at the top: `core.js` (all
-  the numbers in `GB.TUNING`), `lead.js` (his body), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
+  the numbers in `GB.TUNING`), `lead.js` (his body), `stand.js` (how he stands about and squares up), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
   (buildings that break cell by cell), `map.js`, `cam.js`, `ink.js` (the drawing style), `stage.js` and `chapter.js`
   (scenes, tasks and save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js`, and
   `js/levels/c1.js` to `c5.js`, one a chapter. The engine began as Agent 00X's and Stormrig's; the copies are its
@@ -72,6 +72,19 @@ why) before changing it.
   `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
   The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
   `tests/moves.js` now checks that each looks different from plain flight and the hover.
+- **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
+  `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
+  (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
+  keeps it there, looks about, and now and then does a habit (a captured clip, for which the top half of the stance makes way). A blow
+  takes the guard to nothing at once and it comes back after; in it he keeps his eyes on the enemy and looks about only when nobody is near; it is off in the air and at a run. Bosses have no `actor.stand`; the Tally have their own way (next line).
+  A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that.
+- **How the Tally hold themselves** (December 2026; `f.way` in `js/foe.js`, `tests/foes.js`, `tests/film.js` strips `foeAir`, `foeGround` and
+  `foeCome`, with `Clerk` or `Big` behind for the other two): each kind has five poses in `js/poses.js`, `<kind>Air`, `Air2`, `Street`, `Street2`
+  and `Fly`. It drifts between the first two (or the street pair) and never repeats, arms and legs on their own time, and leans into `Fly` by how
+  fast it comes at you, on a spring. The collector is upright and patient, the clerk thin and hunched over its sums, the assessor broad with its arms
+  out. A blow winds up from wherever that has got to; when the blow lands is not touched by any of it. Knocked away, they curl up and swing their feet under them. An enemy that starts on the street stays on it, also while it backs away from you; it takes off only to come up after you.
+- `P.place` puts him somewhere without `P.setMode`, so anything a jump switched on must be switched off there too (`S.hop`). Until
+  December 2026 a retry in the middle of a jump left the jump pose on for good.
 - **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
   looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
   a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of

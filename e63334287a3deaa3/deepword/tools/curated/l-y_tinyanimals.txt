@@ -45,3 +45,8 @@ Aphid
 Pygmy seahorse
 Copepod
 Brine shrimp
+
+[add]
+Aphid|greenfly
+Lice|nit|head lice
+Fairyfly|fairy wasp

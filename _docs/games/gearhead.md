@@ -16,7 +16,10 @@ chooses to watch; `stats.js` counts play time under `gearhead`).
 **Cars**: every car is made by `../carkit.js` (`M.car` in `js/models.js`; `SHAPE` there picks the ready body for
 each kind of car, while length, width, axles and wheel size still come from the `B` table, which parking and driving
 use). Shapes are kept per car, colour and look, customers' cars and phones get the lighter version (`M.lowCars`),
-and the game sets `MK.linear = false` because it writes its colours straight to the screen.
+and the game sets `MK.linear = false` because it writes its colours straight to the screen. Which car a customer
+drives is looks only (`pickModel` in `js/core.js`): half bring one of the best cars the reputation level draws, half any
+ordinary car up to that, never a collector's, barn or founder's car. Before, the top level sent only three wedges. From
+level 4 each kind comes in four of the ten colours (`pickColour`), so a long visit keeps about 60 shapes at most.
 
 - **Files.**
   - `index.html`: markup, styles, HUD, panels and touch controls.
@@ -164,7 +167,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     on (`crown`); if you make it bigger, make its ball in `crowns` bigger too, or the camera goes through the leaves.
     Trees you can walk up to have a fuller top, `M.tree` in `models.js`: eleven lumpy clumps (`ROUND`), dark ones in a
     ring underneath, lighter ones above and a bright cap, or four zigzag skirts for a pine (`skirt`), in the colours of
-    `LEAF3`. `roundCrown()` leaves out the faces buried inside a neighbouring clump. The instanced trees within `NEAR`
+    `LEAF3`. `clumps()` makes the leaf clumps and leaves out the faces buried inside a neighbouring one. The bushes in
+    the flower beds (`M.bush`) use it too. Hedges are `M.hedge(w, d, h, step)`: rings of points with an uneven skin, each
+    face painted in one of the same three greens; `step` is the gap between rings (wider on low quality). Only the looks:
+    what you bump into and jump over is still the plain low box in `boxes`. The instanced trees within `NEAR`
     metres of a lot wear the same top (`M.treeTop`) on medium and high; the far ones, and all of them on low, keep the
     plain shape: 80 triangles for 653 on a round tree, 48 for 112 on a pine. `LEAF3` and the colours given to `round3` should stay the same.
   - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
@@ -180,7 +186,9 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a
     coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
 - **Play.**
-  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look).
+  - You walk a blocky character (WASD, Shift run, Space jump, E use, drag to look). A letter with Cmd or Ctrl is
+    left to the browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey`), here and in the barn.
+    WASD keep their places on other keyboards (`T.letter`); a new letter key goes in `LETTERS` in `game.js`.
   - Hold E at a bay with a customer car to do the job; the money goes straight to cash. Staff takings go to the cash
     register, which you walk onto to collect.
   - Pads glow on the lot with a price card and a beam: green with a bouncing arrow when you can afford them, orange
@@ -273,6 +281,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - **Lucky customer** (`D.LUCKY`): every 70–130 s of play the next customer is a golden car with a LUCKY tag and
     sparkles. It pays 4x plus a tip of 20 s of what the business earns now (`core.liveRate`, at least $50; the tip
     is its own income source, `tip`), and triples the reputation.
+    The LUCKY and VIP signs come from `M.sign`, which draws each once and shares it. Don't use `M.label` for
+    anything that comes and goes: every call makes a new picture on the graphics card that nothing frees.
   - **Gift box** (`D.GIFT`): after your 3rd car, a box drops on the lot every 45–90 s at one of 8 spots (`L.GIFTS`).
     It stays for 40 s and pays 25 s of what the business earns now (`core.liveRate`, at least $25) when you walk
     into it (`core.openGift`). Neither is sized by lifetime earnings any more, so a new company does not open on a
@@ -610,11 +620,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
     clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap
-    to a second row where they don't fit; beside the Customize car, on screens under 300 px high and on phones up to
-    374 px wide they scroll on one line with a chevron at the edge. The speedometer stands on a dark plate.
+    to a second row where they don't fit, beside the Customize car on a computer too (a mouse can't swipe a row).
+    On a phone, beside the Customize car, on screens under 300 px high and up to 374 px wide, they scroll on one line
+    with a chevron at the edge. The speedometer stands on a dark plate.
     The start card has the EN / ES switch.
   - `letGo()` lets go of the stick, the look finger and every button when the page is left, hidden or shows an ad.
 - **Layout notes.**
+  - In a window 701 to 1000 px wide (half a Mac screen) the job line and its arrow chip may take two rows (`#jRow`
+    wraps), because beside each other the job was squeezed to a word a line. `_tests/games/gearhead.mjs` checks it.
   - The cash register and its pad sit just off the customer cars' lane (pad at z -21; cars drive in to the bays
     along z -19.2 and out along z -16.8).
   - "YOUR CAR" (`L.HOMECAR`) is clear of the exit lane, so customer cars no longer drive through it. A car called
