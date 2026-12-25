@@ -190,6 +190,16 @@ jaguars|jagwires
 eagles|iggles|birds
 saints|who dat
 steelers|pittsburgh pirates
+chiefs|cheif
+patriots|new england pats
+eagles|eagals
+rams|rames
+bengals|bangles|bengles|cincy bengals
+buccaneers|tampa bucs|bucaneer
+saints|saints new orleans
+cardinals|saint louis cardinals|st louis cards
+colts|indy colts
+jaguars|jacksonville jags
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

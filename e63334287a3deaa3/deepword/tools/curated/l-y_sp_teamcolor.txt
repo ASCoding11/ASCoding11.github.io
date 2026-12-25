@@ -89,7 +89,7 @@ Cincinnati Redlegs|Redlegs
 Chicago White Stockings|white stockings
 Army Black Knights|black knights|army|army black knights football
 Golden Gophers|Minnesota Golden Gophers|minnesota gophers|gophers|minnesota golden gophers football
-Golden Bears|California Golden Bears|cal golden bears|cal bears|california golden bears football
+Golden Bears|California Golden Bears|cal golden bears|cal bears|california golden bears football|cal|uc berkeley golden bears
 Golden Eagles|Marquette Golden Eagles
 Southern Miss Golden Eagles|southern miss golden eagles football
 Oral Roberts Golden Eagles
@@ -111,7 +111,7 @@ Big Green|Dartmouth Big Green|dartmouth|dartmouth big green football
 Big Red|Cornell Big Red|cornell|cornell big red football
 Big Blue|Big Blue Nation
 Mean Green|North Texas Mean Green|north texas|unt mean green|north texas mean green football
-Orange|Syracuse Orange|syracuse|syracuse orange football
+Orange|Syracuse Orange|syracuse|syracuse orange football|cuse
 Syracuse Orangemen|Orangemen
 Blue Raiders|Middle Tennessee Blue Raiders|middle tennessee|mtsu blue raiders|middle tennessee blue raiders football
 Blue Hose|Presbyterian Blue Hose|presbyterian|presbyterian blue hose football
@@ -122,7 +122,7 @@ Blue Jays Creighton|Creighton Bluejays|creighton|creighton blue jays
 Blue Bombers
 Blue Knights
 Blue Streaks
-Red Raiders|Texas Tech Red Raiders|texas tech|texas tech red raiders football
+Red Raiders|Texas Tech Red Raiders|texas tech|texas tech red raiders football|texas tech raiders
 Red Storm|St. John's Red Storm|st johns
 Red Foxes|Marist Red Foxes|marist
 Red Flash|Saint Francis Red Flash
@@ -132,7 +132,7 @@ Seattle Redhawks
 Red Wolves|Arkansas State Red Wolves|arkansas state
 Red Dragons
 Red Rocks
-Crimson Tide|Alabama Crimson Tide|alabama|bama|roll tide
+Crimson Tide|Alabama Crimson Tide|alabama|bama|roll tide|alabama crimson
 Harvard Crimson|Crimson|harvard
 Crimson Hawks
 Scarlet Knights|Rutgers Scarlet Knights|rutgers
@@ -146,7 +146,7 @@ Purple Raiders|Mount Union Purple Raiders
 Green Terror|McDaniel Green Terror
 Green Knights
 Greenjackets
-Yellow Jackets|Georgia Tech Yellow Jackets|georgia tech|georgia tech yellow jackets football|yellowjackets
+Yellow Jackets|Georgia Tech Yellow Jackets|georgia tech|georgia tech yellow jackets football|yellowjackets|ga tech yellow jackets|gt yellow jackets
 Black Bears|Maine Black Bears
 Black Hills State Yellow Jackets
 Blackbirds|LIU Blackbirds
@@ -299,6 +299,17 @@ Red Bull Racing|red bull f1|red bull formula 1
 New York Red Bulls|ny red bulls
 Augusta GreenJackets|green jackets
 Denver Gold
+Boston Red Sox|bosox
+Cincinnati Reds|cincy reds
+Golden State Warriors|gsw
+Vegas Golden Knights|vegas knights|las vegas knights
+Chicago White Sox|chicago white socks|chi sox
+St. Louis Blues|saint louis blues|blus
+New York Red Bulls|nyrb
+Red Bull Racing|oracle red bull|red bull team
+Red Star Belgrade|crvena zvezda
+Golden State Valkyries|valkyries|valkaries|valkyrie|valkeries|valkries
+Salford Red Devils|salford reds|salford devils
 
 [drop]
 green bay

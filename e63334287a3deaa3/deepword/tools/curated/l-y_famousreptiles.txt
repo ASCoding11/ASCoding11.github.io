@@ -285,6 +285,9 @@ Master Viper|kung fu panda snake
 Hypno Toad|hypno
 Naveen|prince naveen
 Rattlesnake Jake|jake
+Michelangelo|micheal angelo
+Koopa Troopa|coopa troopa
+Frog|forg
 
 [drop]
 prince naveen

@@ -110,3 +110,13 @@ kuwait|kuwate|koweit
 kyrgyzstan|kergistan
 tajikistan|tajikistn
 singapore|singapur
+china|chyna|shina
+japan|japn
+india|endia
+thailand|tylend
+russia|rusha
+taiwan|tywan
+singapore|cingapore
+cambodia|kambodia
+iraq|iraqu
+united arab emirates|united arab emerits

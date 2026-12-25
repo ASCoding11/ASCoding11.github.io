@@ -286,10 +286,10 @@
     // THE SECOND LINE: whichever matters now, never more than one (secondLine)
     var o = s.ord, what = second = s.tut < TUT.length ? '' : core.hall.wants() ? 'hall' : secondLine(then), l = '', r = '', h = core.house.now();
     if (what === 'hall') l = '🏡 ' + t("Makers' House: choose who moves in");
-    else if (what === 'house') { l = '🏠 ' + t('Treehouse: {p}', { p: t(h.name) }); r = JOB[h.job] + ' ' + (h.job === 'paint' && !h.sp ? t('Pick a paint') : (h.job === 'wood' ? t(D.SPECIES[h.sp].name) + ' ' : '') + h.got + '/' + h.of); }
+    else if (what === 'house') { l = '🏠 ' + t(h.over ? 'Make over: {p}' : 'Treehouse: {p}', { p: t(h.name) }); r = JOB[h.job] + ' ' + (h.job === 'paint' && !h.sp ? t('Pick a paint') : (h.job === 'wood' ? t(D.SPECIES[h.sp].name) + ' ' : '') + h.got + '/' + h.of); }
     else if (what === 'boat') {
       var bg = core.boat.gift(), bw = core.boat.wish().filter(function (w) { return w.got < w.of; })[0];
-      l = bg ? '🎁 ' + t('A present from {w}', { w: t(core.boat.who()) }) : '⛵ ' + t('Boat for {w}', { w: t(core.boat.who()) });
+      l = bg ? '🎁 ' + t(core.boat.more() ? 'A chest from {w}' : 'A present from {w}', { w: t(core.boat.who()) }) : '⛵ ' + t('Boat for {w}', { w: t(core.boat.who()) });
       if (bw) r = JOB[bw.k] + ' ' + (bw.sp ? t(D.SPECIES[bw.sp].name) + ' ' : '') + bw.got + '/' + bw.of;
     }
     else if (what === 'order') { l = '📦 ' + t('Order for {w}', { w: t(D.ORDER.who[o.w]) }) + (o.pay > 0 ? ': +' + money(core.orderPay()) : ''); r = (o.k ? JOB[o.k] + ' ' : '') + Math.min(o.got, o.n) + '/' + o.n + (o.secs && o.t < o.secs ? ' · ' + T.time(o.secs - o.t) : ''); }
@@ -474,7 +474,7 @@
     if (hn && hn.k) zoneLabel('z-house', hn.job === 'log' ? t('{p}: {a}/{b} logs', hs) : hn.job === 'wood' ? t('{p}: {a}/{b} {w}', hs) : hn.job === 'plank' ? t('{p}: {a}/{b} planks', hs) : t('{p}: {a}/{b} chairs', hs), HO.drop[0], 0.1, HO.drop[1] + 1.55);
     else if (hq) zoneLabel('z-house', hn.job === 'nail' ? t('{p}: {a}/{b} nails', hs) : t('{p}: {a}/{b} painted', hs), hq[0], 0.1, hq[1] + 1.05);
     else if (hn) zoneLabel('z-house', t('{p}: pick a paint', hs), (pots[0].x + pots[2].x) / 2, 0.1, (pots[0].z + pots[3].z) / 2);
-    else if (th && !hn && core.house.built()) zoneLabel('z-house', core.house.built() >= core.house.all ? t('Treehouse: +{p}% on every sale', { p: Math.round((core.house.mult() - 1) * 100) }) : t('Treehouse {a}/{b}: more pieces tomorrow', { a: core.house.built(), b: core.house.all }), HO.at[0], 0.1, HO.at[1] + 4.7);
+    else if (th && !hn && core.house.built()) zoneLabel('z-house', core.house.built() >= core.house.all ? t('Treehouse: +{p}% on every sale', { p: Math.round((core.house.mult() - 1) * 100) }) : core.house.built() >= core.house.first ? t('Made over {a}/{b}: another piece tomorrow', { a: core.house.over(), b: core.house.first }) : t('Treehouse {a}/{b}: more pieces tomorrow', { a: core.house.built(), b: core.house.first }), HO.at[0], 0.1, HO.at[1] + 4.7);
     else hideLabel('z-house');
     for (var pi = 0; pi < 4; pi++) if (pots[pi]) zoneLabel('pot-' + pi, t(pots[pi].name), pots[pi].x, 0.1, pots[pi].z + 0.95); else hideLabel('pot-' + pi);
     if (core.hall.wants()) zoneLabel('z-hall', t('Who moves in?'), D.HALL.door[0], 0.1, D.HALL.door[1] + 1.5); else hideLabel('z-hall');
@@ -482,8 +482,8 @@
     if (core.house.zip() && !(s.p.ride > 0)) zoneLabel('z-zip', t('Zip line'), HO.ride[0], 0.1, HO.ride[1] + 0.9); else hideLabel('z-zip');
     // the river boat's landing: what it still takes, a present to pick up, or when it is back
     var bw = core.boat.wish(), BD = D.BOAT.drop, ba = core.boat.away();
-    if (core.boat.gift()) { zoneLabel('z-boat', t('Take your present!'), BD[0], 0.1, BD[1] + 1.9); label('gift', 'beacon', '<i></i>', BD[0], 1.7, BD[1], -1); }
-    else { hideLabel('gift'); if (bw.length) zoneLabel('z-boat', '⛵ ' + bw.map(function (w) { return w.got >= w.of ? '✓ ' + thing(w) : thing(w) + ' ' + w.got + '/' + w.of; }).join(' · '), BD[0], 0.1, BD[1] + 1.9); else if (ba > 0) zoneLabel('z-boat', '⛵ ' + t('Back with a present in {n} min', { n: Math.ceil(ba / 60) }), BD[0], 0.1, BD[1] + 1.9); else hideLabel('z-boat'); }
+    if (core.boat.gift()) { zoneLabel('z-boat', t(core.boat.more() ? 'Take your chest!' : 'Take your present!'), BD[0], 0.1, BD[1] + 1.9); label('gift', 'beacon', '<i></i>', BD[0], 1.7, BD[1], -1); }
+    else { hideLabel('gift'); if (bw.length) zoneLabel('z-boat', '⛵ ' + bw.map(function (w) { return w.got >= w.of ? '✓ ' + thing(w) : thing(w) + ' ' + w.got + '/' + w.of; }).join(' · '), BD[0], 0.1, BD[1] + 1.9); else if (ba > 0) zoneLabel('z-boat', '⛵ ' + t(core.boat.more() ? 'Back with a chest in {n} min' : 'Back with a present in {n} min', { n: Math.ceil(ba / 60) }), BD[0], 0.1, BD[1] + 1.9); else hideLabel('z-boat'); }
     // over the river: what grows on each plot, the tree you are chopping, and the bell of the log run
     D.FAR.plots.forEach(function (pt, i) {
       var V = core.river, q = V.open() ? V.plot(i) : null, ripe = q && !(q.left > 0);
@@ -889,7 +889,7 @@
       case 'legacy': cashShown = S().cash; chipKey = ''; break;
       // the treehouse (house.js)
       case 'houseNew': news.push(function () { banner(t('Build a treehouse!'), t('By the old maple in the Autumn Hills. Every piece is a different job'), '', 5); }); break;
-      case 'houseDay': news.push(function () { toast('🏠 ' + esc(t('New treehouse pieces to build: {n}', { n: core.house.left() })), true); }); break;
+      case 'houseDay': news.push(function () { if (e.first) banner(t('Make your treehouse over!'), t('A piece a day, in any color you like. Each hangs a lantern in the tree'), '', 5); else toast('🏠 ' + esc(t(e.over ? 'Treehouse pieces to make over: {n}' : 'New treehouse pieces to build: {n}', { n: core.house.left() })), true); }); break;
       case 'dip': float(t(e.name), e.x, 1.6, e.z, 'wake'); buzz(20); break;
       // what you brought is no use for this piece: what it takes, and where the things in your arms go instead
       case 'houseNo': {
@@ -900,11 +900,15 @@
       }
       // the river boat (boat.js)
       case 'boatNew': news.push(function () { banner(t('A boat on the river!'), t('It waits at the landing in the Autumn Hills. Fill it and it brings your camp a present'), '', 5); }); break;
+      case 'boatMore': news.push(function () { banner(t('The boat trades now!'), t('Every load brings a chest of cash and a flag. All {n} flags: every sale pays {p}% more, for good', { n: D.ORDER.who.length, p: Math.round(D.BOAT.more.per * 100) }), '', 5.5); }); break;
       case 'boatNo':
         if (!started || overlayOpen()) { news.push(function () { handle(e); }); break; }
         toast('⛵ ' + esc(t('The boat takes {w}', { w: e.wish.filter(function (w) { return w.got < w.of; }).map(thing).join(' + ') }))); A.deny(); break;
-      case 'boatOff': toast('⛵ ' + esc(t('All aboard! It comes back with a present from {w}', { w: t(e.who) })), true); buzz(40); save(); break;
-      case 'boatIn': news.push(function () { toast('🎁 ' + esc(t('The boat is back with a present from {w}!', { w: t(e.who) })), true); }); save(); break;
+      case 'boatOff': toast('⛵ ' + esc(t(core.boat.more() ? 'All aboard! It comes back with a chest from {w}' : 'All aboard! It comes back with a present from {w}', { w: t(e.who) })), true); buzz(40); save(); break;
+      case 'boatIn': news.push(function () { toast('🎁 ' + esc(t(core.boat.more() ? 'The boat is back with a chest from {w}!' : 'The boat is back with a present from {w}!', { w: t(e.who) })), true); }); save(); break;
+      case 'chest':
+        banner(e.all ? t('All {n} flags are up!', { n: e.of }) : t('A chest from {w}', { w: t(e.who) }), '+' + money(e.cash) + ' · ' + (e.all ? t('Every sale pays {p}% more, for good', { p: Math.round(D.BOAT.more.per * 100) }) : t('Flags: {a} of {b}', { a: e.flags, b: e.of })), '', e.all ? 6 : 3.5);
+        buzz(60); save(); break;
       case 'gift':
         banner(t('Your present: {n}', { n: t(e.name) }), t(e.all ? 'That was the last one! With all your presents, every sale pays {p}% more, for good' : 'Go and see it! With your presents, every sale pays {p}% more, for good', { p: Math.round((core.boat.mult() - 1) * 100) }), '', e.all ? 6 : 4);
         buzz(60); save(); break;
@@ -924,7 +928,8 @@
         save(); break;
       case 'nail': float(e.n + '/' + e.of, e.x, 1.6, e.z, 'wake'); break;
       case 'house':
-        if (e.all) banner(t('The treehouse is finished!'), t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }), '', 5);
+        if (e.over) banner(e.all ? t('The old maple is in bloom!') : t('{n}: made over!', { n: t(e.name) }), '+' + money(e.cash) + ' · ' + t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }), '', e.all ? 6 : 4);
+        else if (e.all) banner(t('The treehouse is finished!'), t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }), '', 5);
         else banner(t('{n}: done!', { n: t(e.name) }), e.part === 'zip' ? t('Stand at the foot of the ladder and hold on!') : t('Every sale pays {p}% more now, for good', { p: Math.round((core.house.mult() - 1) * 100) }));
         buzz(60); save(); break;
       case 'hand': float('+' + money(e.v), W.headPos().x, W.headPos().y + 0.3, W.headPos().z, 'money small'); break;   // your own work

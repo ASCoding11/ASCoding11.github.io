@@ -211,3 +211,19 @@ Charlie Daniels|charlie daniels band
 Joss Stone
 India.Arie|india arie
 Earth, Wind & Fire|earth wind and fire|earth wind fire
+Beyoncé|bionce
+Usher|usher raymond
+Michael Jackson|mike jackson
+Shakira|shakeera
+Jennifer Lopez|jay lo
+Prince|prince rogers nelson|prins|artist formerly known as prince
+Maroon 5|adam levin|adam lavine
+Eminem|m and m|enimem|marshall mathers
+Snoop Dogg|snoop doggy dogg
+Dr. Dre|doctor dre|dr dray
+Coldplay|coalplay
+Bad Bunny|el conejo malo
+SZA|siza|sizza
+Alicia Keys|alesha keys
+Paul McCartney|sir paul mccartney
+U2|you two|you 2

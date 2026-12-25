@@ -569,6 +569,20 @@ koh|the faceless one
 tenzin|tensen
 aang|aang the avatar|ahng|aung
 Mechanist|the inventor
+zuko|zuco|zooko
+toph|tophe
+iroh|eroh
+appa|appah
+momo|mohmoh
+fire lord ozai|osai
+suki|sukie
+ty lee|ty li
+mai|may
+mako|macko|maco
+asami|osami
+jinora|ginora
+amon|ahmon
+king bumi|boomi|bumy
 
 [drop]
 # The same person twice: "opal" is hand-written, so the data's second copy goes and its name becomes a spelling.

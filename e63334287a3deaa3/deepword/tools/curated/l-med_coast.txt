@@ -34,19 +34,12 @@ monaco
 syria
 albania
 
-[lure]
-# None: on a set this small the clever picks (Malta, Cyprus, Monaco) sit where they really fall on the said list.
-
 [gem]
 # The short coasts at the top of the Adriatic that people forget: Bosnia's 20 km at Neum, Slovenia's 47 km around
 # Koper and Piran, Montenegro's Bay of Kotor.
 bosnia and herzegovina
 slovenia
 montenegro
-
-[deep]
-# Palestine (right, through the Gaza Strip, but almost nobody types it) is a weight-2 answer that no line above
-# names, so it is deep (90) without a line here.
 
 [add]
 # Other names people type. Local names that are unmistakable, the usual abbreviation for Bosnia, and the formal
@@ -65,7 +58,10 @@ slovenia|slovania|slovenija|slovinia|slovena|sloveina|solvenia|slovenea|slovenya
 montenegro|montenagro|montengro|montenegero|montinegro|montenigro|montnegro|monetnegro|montenegrow
 bosnia and herzegovina|bosnia and herzgovina|bosnia and herzogovina|bosnia and hertzegovina|bosnia and herzagovina|bosnia and herzigovina|bosnia and herzegovnia|bosnia and herzegovena|bosnia and herzegovinia|bosnia hercegovina|bosnia herzgovina|bosnia herzogovina|bosnia hertzegovina|bosnia herzagovina|bosnia i hercegovina|bosna i hercegovina|bosna|bosina
 Palestine|palestein|palastine|palistine|palestina|palestin|pallestine|palestien|palestene|palastein
-
-[drop]
-
-[show]
+italy|itly
+greece|grees
+spain|spane
+france|frans
+egypt|egpt
+croatia|kroatia
+cyprus|syprus

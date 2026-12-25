@@ -1,5 +1,5 @@
 list: y_sp_marathon
-# Name a marathon or road race
+# Name a marathon or another running race
 
 [said]
 Boston Marathon
@@ -35,6 +35,42 @@ Rome Marathon
 Toronto Marathon
 Bay to Breakers
 --- 30
+Flying Pig Marathon
+Atlanta Marathon
+Austin Marathon
+Dallas Marathon
+Miami Marathon
+Seattle Marathon
+Portland Marathon
+Pittsburgh Marathon
+Cleveland Marathon
+Columbus Marathon
+Baltimore Marathon
+Colorado Colfax Marathon
+Vancouver Marathon
+Singapore Marathon
+Manchester Marathon
+Edinburgh Marathon
+Brighton Marathon
+Madrid Marathon
+Barcelona Marathon
+Beijing Marathon
+Barkley Marathons
+Badwater 135
+Grandma's Marathon
+Phoenix Marathon
+Rock n Roll Nashville
+Race for the Cure
+Jingle Bell Run
+parkrun
+Broad Street Run
+Cherry Blossom Ten Mile Run
+Bolder Boulder
+Cooper River Bridge Run
+NYC Half Marathon
+Ragnar Relay
+Orange County Marathon
+St. Louis Marathon
 
 [gem]
 Great Wall Marathon
@@ -48,25 +84,25 @@ Monument Avenue 10K
 
 [add]
 Gasparilla Distance Classic
-Cooper River Bridge Run
+Cooper River Bridge Run|cooper river
 Lilac Bloomsday Run|bloomsday
-Broad Street Run
+Broad Street Run|broad street
 Crescent City Classic
-Cherry Blossom Ten Mile Run|cherry blossom 10 miler
+Cherry Blossom Ten Mile Run|cherry blossom 10 miler|cherry blossom|cherry blossom run
 Beach to Beacon 10K
 Manchester Road Race
-Utica Boilermaker|boilermaker road race
+Utica Boilermaker|boilermaker road race|boilermaker|the boilermaker
 Bix 7
 Gate River Run
 Dipsea Race|dipsea
-Pikes Peak Marathon
+Pikes Peak Marathon|pikes peak
 Mount Washington Road Race
 Dam to Dam
 Shamrock Shuffle
-Disneyland Half Marathon
-Disney Princess Half Marathon
-NYC Half Marathon|united airlines nyc half
-Brooklyn Half Marathon
+Disneyland Half Marathon|disney half marathon
+Disney Princess Half Marathon|princess half marathon|disney princess
+NYC Half Marathon|united airlines nyc half|nyc half|new york half marathon|new york half
+Brooklyn Half Marathon|brooklyn half
 Fifth Avenue Mile
 Great South Run
 Great Manchester Run
@@ -75,7 +111,7 @@ Great Birmingham Run
 Great Ireland Run
 Great Ethiopian Run
 Bristol Half Marathon
-Royal Parks Half Marathon
+Royal Parks Half Marathon|royal parks half
 Bath Half Marathon
 Cardiff Half Marathon
 The Big Half
@@ -111,7 +147,7 @@ Ottawa 10K
 Vancouver Sun Run|sun run
 Around the Bay Road Race
 Tely 10
-City2Surf
+City2Surf|city to surf
 Gold Coast Marathon
 Round the Bays
 Hong Kong Marathon
@@ -133,7 +169,7 @@ Victoria Falls Marathon
 Grand Raid Reunion|diagonale des fous
 UTMB|ultra trail du mont blanc
 Western States 100|western states
-Badwater 135|badwater ultramarathon
+Badwater 135|badwater ultramarathon|badwater
 Hardrock 100
 Spartathlon
 Javelina Jundred
@@ -176,8 +212,8 @@ Osaka International Womens Marathon
 Tokyo International Womens Marathon
 Baltimore Marathon
 Columbus Marathon
-Kentucky Derby Festival Marathon
-San Antonio Rock n Roll Marathon
+Kentucky Derby Festival Marathon|louisville marathon|kentucky derby marathon
+San Antonio Rock n Roll Marathon|san antonio marathon|rock n roll san antonio
 Hartford Marathon
 Buffalo Marathon
 Long Beach Marathon
@@ -185,13 +221,13 @@ Surf City Marathon
 Salt Lake City Marathon
 Fargo Marathon
 Lincoln Marathon
-St Jude Memphis Marathon
-Mercedes Marathon
+St Jude Memphis Marathon|memphis marathon|st jude marathon
+Mercedes Marathon|birmingham alabama marathon|mercedes benz marathon
 Charleston Marathon
 Space Coast Marathon
-Shamrock Marathon
+Shamrock Marathon|virginia beach marathon|yuengling shamrock marathon
 Mount Desert Island Marathon
-Mayors Marathon
+Mayors Marathon|anchorage marathon
 Eugene Marathon
 Missoula Marathon
 Big Sur Half Marathon
@@ -201,15 +237,15 @@ Dopey Challenge
 Goofys Race and a Half Challenge
 parkrun
 Race for Life
-Santa Dash|santa run
+Santa Dash|santa run|santa fun run
 Jingle Bell Run
-Wings for Life World Run
-Terry Fox Run
+Wings for Life World Run|wings for life
+Terry Fox Run|terry fox
 Sport Relief Mile
-Race for the Cure|komen race for the cure
+Race for the Cure|komen race for the cure|susan g komen|komen race|susan g komen race for the cure
 JP Morgan Corporate Challenge
-Hot Chocolate 15K
-Ragnar Relay
+Hot Chocolate 15K|hot chocolate run|hot chocolate 5k
+Ragnar Relay|ragnar
 World Championships marathon
 Commonwealth Games marathon
 Trans American Footrace|bunion derby
@@ -217,19 +253,19 @@ Run the Bluegrass
 Grandmas Half Marathon
 Philadelphia Half Marathon
 Chicago Half Marathon
-Indianapolis Mini Marathon|500 festival mini marathon
+Indianapolis Mini Marathon|500 festival mini marathon|indy mini
 Boston 5K|baa 5k
 Marine Corps 10K
-Army Ten Miler
+Army Ten Miler|army 10 miler
 Navy Air Force Half Marathon
 Twin Cities 10 Mile
-Rock n Roll Nashville
+Rock n Roll Nashville|country music marathon|nashville marathon|rock n roll nashville marathon|st jude rock n roll nashville
 Rock n Roll Seattle
 Rock n Roll Philadelphia
-Rock n Roll New Orleans
+Rock n Roll New Orleans|new orleans marathon
 Rock n Roll Raleigh
 Rock n Roll Savannah
-Rock n Roll Madrid
+Rock n Roll Madrid|rock n roll madrid marathon
 Rock n Roll Lisbon
 Rock n Roll Dublin
 Rock n Roll Liverpool
@@ -252,3 +288,253 @@ Kigali Peace Marathon
 Dakar Marathon
 Tunis Marathon
 Luxor Marathon
+Madrid Marathon
+Barcelona Marathon
+Frankfurt Marathon
+Cologne Marathon
+Stockholm Marathon
+Budapest Marathon
+Bucharest Marathon
+Zurich Marathon
+New Delhi Marathon
+Cairo Marathon
+Rio de Janeiro Marathon
+Lima Marathon
+Mesa Marathon
+Phoenix Marathon
+Tucson Marathon
+Oakland Marathon
+Jacksonville Marathon
+Louisiana Marathon
+Ogden Marathon
+Big Cottonwood Marathon
+Providence Marathon
+Erie Marathon
+Rochester Marathon
+Delaware Marathon
+Outer Banks Marathon
+Hilton Head Marathon
+Kiawah Island Marathon
+Rocket City Marathon
+Leeds Marathon
+Southampton Marathon
+Linz Marathon
+Salzburg Marathon
+Lyon Marathon
+Bordeaux Marathon
+Nantes Marathon
+Strasbourg Marathon
+Palermo Marathon
+Naples Marathon
+Bologna Marathon
+Bergen City Marathon
+Stavanger Marathon
+Cork City Marathon
+Limerick Marathon
+Karachi Marathon
+Dhaka Marathon
+Bengaluru Marathon
+Phuket Marathon
+Cebu Marathon
+Perth Marathon
+Adelaide Marathon
+Christchurch Marathon
+Queenstown Marathon
+Wellington Marathon
+Rotorua Marathon
+Hawke's Bay Marathon
+Edmonton Marathon
+Hamilton Marathon
+Prince Edward Island Marathon
+Banff Marathon
+Prairie Fire Marathon
+Bismarck Marathon
+Sioux Falls Marathon
+Montana Marathon
+Bozeman Marathon
+Crazy Horse Marathon
+Estes Park Marathon
+Aspen Valley Marathon
+Spokane Marathon
+Tacoma City Marathon
+Yakima River Canyon Marathon
+Bellingham Bay Marathon
+Santa Rosa Marathon
+Modesto Marathon
+Two Cities Marathon
+Ventura Marathon
+Malibu Marathon
+Mountains 2 Beach Marathon
+Orange County Marathon
+Lake Tahoe Marathon
+Hall of Fame Marathon
+Kalamazoo Marathon
+Ann Arbor Marathon
+Bayshore Marathon
+Fox Cities Marathon
+Wisconsin Marathon
+Door County Marathon
+Quad Cities Marathon
+Fox Valley Marathon
+Rockford Marathon
+St. Louis Marathon
+Bass Pro Marathon
+Hogeye Marathon
+Chattanooga Marathon
+Snickers Marathon
+Pensacola Marathon
+Daytona Beach Marathon
+Palm Beaches Marathon
+Asheville Marathon
+Wrightsville Beach Marathon
+Tobacco Road Marathon
+One City Marathon
+Harrisburg Marathon
+Lehigh Valley Marathon
+Jersey City Marathon
+Lake Placid Marathon
+Hamptons Marathon
+Clarence DeMar Marathon
+Sugarloaf Marathon
+Kauai Marathon
+Kona Marathon
+Chester Marathon
+Blackpool Marathon
+Windermere Marathon
+Shakespeare Marathon
+Abingdon Marathon
+Dresden Marathon
+Bremen Marathon
+Mainz Marathon
+Regensburg Marathon
+Graz Marathon
+Brussels Marathon
+Antwerp Marathon
+Eindhoven Marathon
+Utrecht Marathon
+Enschede Marathon
+San Sebastián Marathon
+Bilbao Marathon
+Zaragoza Marathon
+Murcia Marathon
+Palma de Mallorca Marathon
+Malta Marathon
+Izmir Marathon
+Baku Marathon
+Tbilisi Marathon
+Dead Sea Marathon
+Petra Desert Marathon
+Sahara Marathon
+Medellín Marathon
+Montevideo Marathon
+Curitiba Marathon
+Porto Alegre Marathon
+Cancún Marathon
+Monterrey Marathon
+Reggae Marathon
+Bermuda Marathon
+Barbados Marathon
+Cayman Islands Marathon
+Capitol 10K|statesman capitol 10k|capital 10k|cap 10k
+3M Half Marathon|three m half marathon
+America's Finest City Half Marathon|afc half marathon
+Carlsbad 5000
+Bogotá Half Marathon|bogota marathon
+Marathon Bahamas|bahamas marathon|nassau marathon
+Wharf to Wharf
+Crim Festival of Races|crim 10 mile|crim
+Freihofer's Run for Women
+NYRR Mini 10K|mini 10k|new york mini 10k
+Azalea Trail Run
+Tulsa Run
+Bellin Run
+Crazylegs Classic|crazylegs
+New Haven Road Race|new haven 20k
+Hospital Hill Run
+26.2 with Donna|donna marathon
+Beach to Bay Relay Marathon|beach to bay
+London Landmarks Half Marathon|london landmarks
+London 10,000|vitality london 10000|london 10k
+Oxford Half Marathon
+Cambridge Half Marathon
+Great Eastern Run
+Great Yorkshire Run
+Electric Run
+Color Me Rad
+Rock 'n' Roll Running Series|rock n roll marathon|rock and roll marathon|rock n roll half marathon|rock and roll half marathon
+Hapalua Half Marathon|the hapalua
+OUC Orlando Half Marathon|orlando half marathon
+Houston Half Marathon|aramco houston half marathon
+Hershey Half Marathon
+Edinburgh Half Marathon
+Detroit Marathon|detroit free press marathon
+Helsinki Marathon|helsinki city marathon
+Chennai Marathon|givelife chennai marathon
+Charlotte Marathon|charlotte observer marathon
+Las Vegas Marathon|rock n roll las vegas marathon|vegas marathon
+Boston Marathon|boston
+New York City Marathon|new york|nyc|new york city
+Chicago Marathon|chicago
+London Marathon|london
+Berlin Marathon|berlin
+Tokyo Marathon|tokyo
+Paris Marathon|paris
+Honolulu Marathon|honolulu|hawaii marathon
+Turkey Trot|thanksgiving turkey trot|turkey day run|turkey run
+Walt Disney World Marathon|disney world marathon|disneyworld marathon
+Marine Corps Marathon|marine corps|marines marathon
+Twin Cities Marathon|twin cities|minneapolis st paul marathon
+Peachtree Road Race|peachtree|peachtree 10k
+Big Sur Marathon|big sur
+Great North Run|great north
+Flying Pig Marathon|flying pig|cincinnati marathon
+Comrades Marathon|comrades
+Two Oceans Marathon|two oceans
+Barkley Marathons|barkley|the barkley
+Grandma's Marathon|grandmas|duluth marathon
+Marathon des Sables|mds
+Vienna City Marathon|vienna marathon
+Cracovia Marathon|krakow marathon
+Milano City Marathon|milan marathon
+Košice Peace Marathon|kosice marathon
+Seoul International Marathon|seoul marathon
+Amazing Thailand Marathon Bangkok|bangkok marathon
+KL Marathon|kuala lumpur marathon
+Marathon Oasis de Montreal|montreal marathon
+California International Marathon|cim|sacramento marathon
+Rock 'n' Roll San Diego Marathon|san diego marathon|rock n roll san diego
+Rock 'n' Roll Arizona Marathon|arizona marathon|rock n roll arizona
+Rock 'n' Roll USA Marathon|dc marathon|washington dc marathon|national marathon
+Monumental Marathon|indianapolis marathon|indy marathon
+City of Oaks Marathon|raleigh marathon
+PNC Milwaukee Marathon|milwaukee marathon
+Colorado Colfax Marathon|denver marathon|colfax marathon
+Napa Valley Marathon|napa marathon
+Falmouth Road Race|falmouth
+New York City Marathon|tcs new york city marathon
+Chicago Marathon|bank of america chicago marathon
+London Marathon|virgin london marathon
+Marine Corps Marathon|marine marathon|mcm
+Walt Disney World Marathon|disney run|disney race|rundisney|run disney|walt disney marathon
+Houston Marathon|chevron houston marathon
+Philadelphia Marathon|philly marathon
+Twin Cities Marathon|twin city marathon
+San Francisco Marathon|san fran marathon|sf marathon
+Honolulu Marathon|honalulu|hawaiian marathon|honolulu run
+Color Run|color fun run
+Peachtree Road Race|peachtree race|peach tree race|peach tree|peachtree road|ajc peachtree road race|peach tree 10k
+Big Sur Marathon|big sir
+Athens Marathon|greece marathon|original marathon
+Dublin Marathon|dublin city marathon
+Great North Run|great northern run|great north race
+Las Vegas Marathon|las vegas run
+Bay to Breakers|bay and breakers
+Flying Pig Marathon|flying pigs marathon|flying pigs
+
+[drop]
+detroit free press marathon
+helsinki city marathon
+givelife chennai marathon
+charlotte observer marathon
+country music marathon
+rock n roll las vegas marathon

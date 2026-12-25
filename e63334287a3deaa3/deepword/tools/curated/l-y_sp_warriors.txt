@@ -161,7 +161,7 @@ John Payak|payak
 Mel Payton
 Jim Phelan|phelan
 Gary Phillips
-Kristaps Porzingis|porzingis|kp|zinger|the unicorn
+Kristaps Porzingis|porzingis|kp|zinger|the unicorn|kristaps|christaps porzingis
 Josh Powell|powell
 Frank Radovich
 Ray Radziszewski|radziszewski
@@ -243,6 +243,17 @@ Derrek Dickey|dickey
 David Vaughn III|vaughn
 Wesley Cox|cox
 Vinny Del Negro
+Andre Iguodala|andre iggy
+Wilt Chamberlain|wilt the stilt
+Chris Paul|christopher paul
+Jonathan Kuminga|jon kuminga
+Gary Payton II|gary payton the second|gary payton junior|gpii
+Shaun Livingston|sean livingstone
+Brandin Podziemski|brandin podz|brandon podz
+Al Horford|big al
+Jeremy Lin|geremy lin
+Leandro Barbosa|leonardo barbosa
+David Lee|dave lee
 
 [drop]
 dave cowens

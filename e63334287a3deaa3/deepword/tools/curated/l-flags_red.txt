@@ -151,16 +151,12 @@ tonga
 vanuatu
 burkina faso
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # The list had 98 countries; these are the others whose flag has red (each one checked against the flag: a red
 # stripe, field, triangle, star or emblem, or the Union Jack in the corner).
-Germany|deutschland|west germany
+Germany|deutschland|west germany|jermany
 Iran|persia
 Colombia|columbia
 Venezuela
@@ -598,9 +594,30 @@ Transcaucasian Democratic Federative Republic
 Russian SFSR
 Moldavian Democratic Republic
 United Tribes of New Zealand
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-
-[show]
-# A better name to show for an answer: answer|Shown Name
+united states|merica
+china|chna
+canada|kanada
+japan|japn|jpan
+russia|rusha
+england|inglan|ingland
+switzerland|swissland
+spain|spane|espana
+vietnam|vietman
+south korea|korea south
+australia|austraila
+austria|ostria
+norway|norwegia
+indonesia|endonesia
+cuba|cooba|kuba
+peru|peroo|puru
+egypt|egyt
+thailand|tieland|tyland
+portugal|portagul
+singapore|singapur
+puerto rico|porta rico
+czech republic|chekia
+hong kong|hk
+taiwan|tawain
+croatia|kroatia|croashia
+iraq|irak|irac|iraque
+morocco|marocko

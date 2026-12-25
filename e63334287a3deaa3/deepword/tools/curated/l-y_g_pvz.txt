@@ -19,7 +19,6 @@ Squash
 Football Zombie
 Cabbage-pult
 Jalapeño
-Crazy Dave
 Zomboni
 Dr. Zomboss
 Torchwood
@@ -34,7 +33,44 @@ Bungee Zombie
 Corn-pult
 Zombie
 Pole Vaulting Zombie
+Newspaper Zombie
 --- 30
+Pumpkin
+Starfruit
+Iceberg Lettuce
+Bonk Choy
+Split Pea
+Sun-shroom
+Fume-shroom
+Hypno-shroom
+Doom-shroom
+Ice-shroom
+Garlic
+Spikeweed
+Twin Sunflower
+Winter Melon
+Cattail
+Coffee Bean
+Zombie Yeti
+Balloon Zombie
+Digger Zombie
+Dolphin Rider Zombie
+Screen Door Zombie
+Jack-in-the-Box Zombie
+Backup Dancer
+Snapdragon
+Coconut Cannon
+Bloomerang
+Mushroom
+Pirate Zombie
+Mummy Zombie
+Flower Pot
+Snorkel Zombie
+Ladder Zombie
+Grave Buster
+Scaredy-shroom
+Pogo Zombie
+Ducky Tube Zombie
 
 [gem]
 Dancing Zombie
@@ -45,25 +81,22 @@ Imp
 
 [add]
 Kernel-pult|kernel pult|kernelpult
-Explode-o-nut|explode o nut
+Explode-o-nut|explode o nut|explosive nut|exploding nut|explosive wall nut|exploding wall nut|red wall nut|bomb nut
 Giant Wall-nut|giant wallnut
 Disco Zombie
-Peashooter Zombie
+Peashooter Zombie|zombie peashooter|zombie with a peashooter head
 Wall-nut Zombie|wallnut zombie
 Jalapeno Zombie
 Gatling Pea Zombie
 Squash Zombie
 Tall-nut Zombie|tallnut zombie
-Penny
-Stinky the Snail|stinky
-Zombie Dolphin
 Basic Zombie|browncoat zombie|browncoat
 Chili Bean
 E.M.Peach|em peach|emp peach
 Tile Turnip
 Hot Potato
 Sun Bean
-Wasabi Whip
+Wasabi Whip|wasabi
 Chard Guard
 Stallia
 Coldsnapdragon|cold snapdragon
@@ -120,9 +153,9 @@ Imp Pirate Zombie
 Shield Zombie
 Disco-tron 3000|discotron
 Disco Jetpack Zombie
-Bug Bot Imp
+Bug Bot Imp|bug bot
 Gargantuar Prime
-Robo-Zombie
+Robo-Zombie|robot zombie
 Imp Monk
 Dark Ages Gargantuar
 Deep Sea Gargantuar
@@ -143,16 +176,11 @@ Jurassic Bully
 Jurassic Fossilhead
 Jurassic Gargantuar
 Jurassic Imp
-Raptor
-Stegosaurus
-T-Rex
-Pterodactyl
-Ankylosaurus
 Torchlight Zombie
 Wild West Gargantuar
 Mummy Gargantuar
 Pirate Gargantuar
-Sarcophagus Zombie
+Sarcophagus Zombie|sarcophagus|coffin zombie|sarcofagus zombie
 Bot Swarm
 Zombot Sphinx-inator|sphinxinator
 Zombot Plank Walker
@@ -276,7 +304,7 @@ Navy Bean
 Pear Cub
 Sage Sage
 Wing-nut|wingnut
-Venus Flytraplanet
+Venus Flytraplanet|venus flytrap planet
 Planet of the Grapes
 Ketchup Mechanic
 Snowdrop
@@ -307,36 +335,16 @@ Bungee Plumber
 Cat Lady
 Cuckoo Zombie
 Wizard Gargantuar
-Dolphin Rider
 Pogo Bouncer
 Smashing Gargantuar
 Undying Pharaoh
 Treasure Yeti
 Leprechaun Imp
-Turkey-pult|turkey pult
-Imp Dragon Zombie
+Turkey-pult|turkey pult|turkey catapult
+Imp Dragon Zombie|imp dragon|dragon imp
 Pinata Zombie
 Pirate Imp
 Mermaid Imp
-Jester
-Wizard
-Knight
-Peasant
-Mummy
-Explorer
-Swashbuckler
-Seagull
-Pianist
-Prospector
-Cowboy
-Surfer
-Fisherman
-Octo
-Hunter
-Troglobite zombie
-Parasol
-Punk
-Glitter
 Grow-Shroom|grow shroom
 Bluesberry
 Lil' Buddy|lil buddy
@@ -416,3 +424,146 @@ Zombie Parrot
 Shadow Peashooter
 Goo Peashooter
 Sunflower Singer
+Mushroom|mushrooms|shroom|shrooms|mushroom plant
+Caulipower|cauliflower|cauli power
+Electric Peashooter|electric pea|lightning peashooter
+Parsnip
+Olive Pit
+Draftodil|daffodil
+Imp Pear
+Blockoli|broccoli|brocoli
+Buttercup
+Mega Gatling Pea|mega gatling
+Bramble Bush
+Rhubarbarian|rhubarb
+Ultomato|tomato
+Boingsetta|poinsettia
+Tiger Grass
+Dartichoke|artichoke
+Sunday Edition Zombie|sunday edition
+Blockhead Zombie|block head zombie|ice block zombie|ice block head zombie
+Brickhead Zombie|brick head zombie|brick zombie
+Peashooter|pea|peas|green peashooter|normal peashooter|regular peashooter|p shooter|pea shoot
+Sunflower|sunflour|sun flour|sunflwr
+Wall-nut|walnuts|wolnut|nut
+Potato Mine|potato bomb|potatoe|potato|potatoe bomb|exploding potato|potatos
+Cherry Bomb|cherry|cherries|exploding cherries|chery
+Gargantuar|garg|giant zombie|big zombie|giant|big guy zombie|zombie giant
+Snow Pea|frozen pea|ice peashooter|freeze pea|frost pea|frozen peashooter|snow peashooter|freezing pea|blue peashooter|ice pea shooter|frost peashooter|freeze peashooter
+Conehead Zombie|traffic cone zombie|zombie with a cone|coanhead|zombie with cone|zombie with a cone on his head|zombie with a traffic cone|traffic cone head zombie
+Repeater|double pea|double peashooter|reapeter|repeat peashooter|double pea shooter|two pea shooter
+Buckethead Zombie|zombie with a bucket|zombie with bucket|zombie with a bucket on his head|iron bucket zombie
+Chomper|venus flytrap|venus fly trap|fly trap|flytrap|chompa|purple chomper|venus fly traps
+Squash|skwash
+Football Zombie|football player zombie|american football zombie
+Cabbage-pult|cabbage|cabbage shooter|cabbage catapult|cabbage thrower|cabage|cabbage launcher
+Jalapeño|halapeno|jalepano|jalapeno pepper|halapenyo|pepper|hot pepper|chili pepper|chilli pepper|chilli|red pepper|holapeno
+Zomboni|zambonie|zomboney|zamboni zombie|zomboni zombie|zambonie zombie|zombie zamboni|ice machine zombie
+Dr. Zomboss|doctor zomboss|boss zombie|zombie boss|the boss|dr zombie|doctor zombie|edgar zomboss
+Torchwood|fire log|tree stump|fire stump|flaming stump|burning log|fire tree
+Flag Zombie|zombie with a flag|flag bearer|zombie with flag|flag holder zombie|zombie flag
+Melon-pult|melon|watermelon|watermelon pult|watermelon catapult|watermellon|mellon|melon catapult|watermelon launcher|water melon pult|melon launcher|watermelon thrower
+Lily Pad|lily|lilly|water lily|lilie pad
+Puff-shroom|small mushroom|purple mushroom|puff|little mushroom
+Threepeater|triple pea|triple peashooter|three headed peashooter|3 peater|3peater|tripeater|triple pea shooter|three headed pea shooter|3 headed peashooter|three way peashooter
+Cactus|cacti|kactus
+Tall-nut|tall walnut|tall wall nut|big wall nut|tall wallnut
+Bungee Zombie|bungee|bungee jumper zombie|bungee jumping zombie|bunjy zombie|bungee jumper
+Corn-pult|corn|corn catapult|colonel pult|corn thrower|butter corn|corn launcher|kernel catapult|kernal
+Zombie|regular zombie|normal zombie|ordinary zombie|plain zombie|zomby|zomboi|standard zombie|a zombie|default zombie
+Pole Vaulting Zombie|pole vaulter|pole zombie|pole vault zombie|pole jumper zombie|pole vaulter zombie|pole vault|zombie with a pole|pole jumping zombie|jumping zombie|pole volt zombie
+Dancing Zombie|michael jackson zombie|disco|dancer zombie|dance zombie|micheal jackson zombie|zombie dancer|disco dancing zombie|dancing zombi|zombie michael jackson|dancer
+Marigold|marygold|marrigold|mary gold|merigold
+Gatling Pea|gatling|gattling pea|gatling gun pea|gatlin pea|gatling peashooter|machine gun pea|machine gun peashooter|gatling pea shooter|gattling|gatling gun peashooter|minigun pea|quad pea
+Cob Cannon|corn cannon|corn canon|cob canon|corn cob cannon|corn missile|corn on the cob cannon|corn cob
+Imp|baby zombie|small zombie|mini zombie|little zombie|imp zombie|tiny zombie|zombie baby|zombie imp|kid zombie
+Newspaper Zombie|zombie with newspaper|zombie with a newspaper|paper zombie|old man zombie|reading zombie|newspapper zombie|zombie reading newspaper|angry newspaper zombie
+Screen Door Zombie|door zombie|zombie with a door|zombie with a screen door|screen zombie|zombie with door|metal door zombie|iron door zombie
+Jack-in-the-Box Zombie|jack in the box|jack in a box|jack in the box zombi|jack in a box zombie|exploding zombie|jackinthebox
+Ducky Tube Zombie|duck zombie|zombie duck|ducky tube|duck tube zombie|rubber duck zombie|ducky zombie|swimming zombie|floaty zombie|pool zombie|duckie tube zombie|zombie with a duck floaty|rubber ring zombie
+Zombie Bobsled Team|bobsled|bobsled zombie|bobsled team|bob sled zombie|bobsled zombies|bobsleigh zombie|bobsleigh|sled zombie|zombie bobsled|sledding zombie|bobsleigh zombies
+Dolphin Rider Zombie|dolphin zombie|dolphin rider|zombie dolphin|zombie on a dolphin|zombie riding a dolphin|dolfin zombie|dolphin rider zombi
+Digger Zombie|digger|miner zombie|mining zombie|digging zombie|zombie miner|miner|tunnel zombie|underground zombie
+Pogo Zombie|pogo stick zombie|pogo|pogostick zombie|zombie on a pogo stick|pogo stick|pogo jumper zombie|bouncing zombie|pogo bouncer zombie
+Zombie Yeti|yeti zombie|yeti|yetti|yeti zombi|bigfoot zombie|yety
+Catapult Zombie|basketball zombie|catapult|basket ball zombie|zombie catapult|catapolt zombie|basketball catapult zombie|bus zombie
+Balloon Zombie|baloon zombie|ballon zombie|zombie with a balloon|floating zombie|flying zombie|zombie balloon|zombie with balloon|balloon zombi
+Snorkel Zombie|snorkle zombie|snorkling zombie|snorkeling zombie|snorkeler zombie|scuba zombie|snorkler zombie|diver zombie|scuba diver zombie|underwater zombie
+Ladder Zombie|zombie with a ladder|lader zombie|latter zombie|zombie with ladder
+Backup Dancer|backup dancer zombie|backup zombie|back up dancer zombie
+Giga-gargantuar|giga garg|red eyed gargantuar|red eye gargantuar|giga gargantua|red eyes gargantuar
+Pharaoh Zombie|pharaoh|pharoah zombie|pharoah|pharo zombie|faro zombie
+Bloomerang|boomerang|boomerang plant|bloomarang|boomerang flower
+Zombie King|king zombie
+All-Star|all star zombie|football star zombie
+Scientist|scientist zombie|mad scientist zombie
+Engineer|engineer zombie|construction zombie|builder zombie
+Foot Soldier|soldier|soldier zombie|foot soldier zombie|army zombie
+Captain Deadbeard|deadbeard|dead beard|pirate captain
+Cave Zombie|caveman zombie|cave man zombie|caveman
+Chicken Wrangler Zombie|chicken wrangler|chicken zombie
+Tomb Raiser Zombie|tomb raiser|tombraiser
+Barrel Roller Zombie|barrel roller|barrel zombie
+Robo-Cone Zombie|robo cone|robot cone zombie
+Twin Sunflower|double sunflower|two headed sunflower|double sun flower|twins sunflower|2 headed sunflower|golden sunflower
+Winter Melon|ice melon|winter mellon|frozen melon|ice watermelon|winter watermelon|frozen watermelon|snow melon|blue melon
+Imitater|imitator|immitator|imitater plant|immitater
+Tangle Kelp|kelp|seaweed|tangled kelp|tangle|tangle seaweed|tangel kelp
+Umbrella Leaf|umbrella plant|umberella leaf|umbrela leaf
+Starfruit|star frute|starfrut
+Scaredy-shroom|scaredy cat shroom|scared shroom|scaredy mushroom|scaredy cat mushroom|scardy shroom|scared mushroom|scaredy cat
+Bonk Choy|bok choy|bonk choi|bok choi|bonk boy|bok choy plant|punching plant|boxing plant
+Split Pea|split peashooter|split pea shooter|backwards peashooter|two way peashooter
+Iceberg Lettuce|iceburg lettuce|ice lettuce|lettuce|iceberg|frozen lettuce|iceberg letuce|iceburg|freezing lettuce
+Coconut Cannon|coconut|coconut canon|cocnut cannon|coconut launcher
+Snapdragon|fire dragon plant|fire snapdragon|dragon plant
+Garlic|garlick
+Pumpkin|pumkin|punkin|pumpkin shell
+Spikeweed|spikes|spike|spike plant|spike grass
+Spikerock|rock spikes
+Cattail|cattail plant|cat plant
+Coffee Bean|cofee bean|coffe bean|coffie bean|coffee plant
+Sun-shroom|sun mushroom|yellow mushroom|sunshrum
+Fume-shroom|fume mushroom|fume shrum|fumeshrum
+Hypno-shroom|hypnotize mushroom|hypno mushroom|hypnosis mushroom|hypnotizing mushroom|hipno shroom|hypnosis shroom|hypnotic mushroom
+Doom-shroom|doom mushroom|nuke mushroom|bomb mushroom|doom shrum|nuclear mushroom
+Ice-shroom|ice mushroom|freeze mushroom|frozen mushroom|ice shrum|freezing mushroom|snow mushroom
+Magnet-shroom|magnet mushroom|magnetic mushroom|magnet shrum
+Gloom-shroom|gloom mushroom
+Sea-shroom|sea mushroom|water mushroom
+Grave Buster|grave eater|grave digger|gravestone buster
+Plantern|planter|lantern plant|plant lantern|plant tern
+Blover|clover|fan plant|blowver|four leaf clover
+Flower Pot|plant pot|flour pot
+Gold Magnet|gold magnet shroom|golden magnet
+Laser Bean|lazer bean|laser beam|lazer beam
+Citron|citrus|citron plant
+Lightning Reed|lightening reed|lightning read|lightning|electric reed
+Power Lily|power lilly
+Banana Launcher|banana|banana cannon|bannana launcher
+Pea Pod|three peas in a pod
+Fire Peashooter|flaming peashooter|flame peashooter|fire peashoter
+Ghost Pepper|ghost peper
+Pirate Zombie|pirate|pirates
+Mummy Zombie|mummy|mumy zombie|egyptian zombie|mommy zombie
+Cowboy Zombie|cowboy|western zombie
+Knight Zombie|knight
+Peasant Zombie|peasant
+Jester Zombie|jester|court jester zombie
+Wizard Zombie|wizard|wizzard zombie|magician zombie
+Explorer Zombie|explorer|torch zombie
+Swashbuckler Zombie|swashbuckler
+Seagull Zombie|seagull
+Pianist Zombie|pianist|piano zombie
+Prospector Zombie|prospector|dynamite zombie
+Surfer Zombie|surfer|surfboard zombie|surfing zombie|beach zombie
+Fisherman Zombie|fisherman|fishing zombie
+Octo Zombie|octo|octopus zombie
+Hunter Zombie|hunter|ice hunter zombie
+Troglobite|troglobite zombie
+Parasol Zombie|parasol|umbrella zombie
+Punk Zombie|punk|punk rock zombie|rocker zombie
+Glitter Zombie|glitter|roller skate zombie
+MC Zom-B|mc zombie|rapper zombie
+Super Brainz|super brains|superhero zombie
+Magnifying Grass|magnifying glass|magnifying glass plant

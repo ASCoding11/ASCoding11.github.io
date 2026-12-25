@@ -117,6 +117,39 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.11', title: 'Boostball online: matches that survive a bad signal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Everyone\'s clock now matches, so nobody gets away early at kickoff.',
+      'Lost your signal for a moment? You come back to the right score, ball and car.',
+      'Friends who join at the same moment are split onto two teams.',
+      'If the player running the match leaves, the bots and the ball carry on.',
+      'Bots in online rooms play as smart as Pro bots in practice.',
+      'Head-on clashes keep the ball in play online too.']},
+    {date: '2026-12-24', version: '2.230.10', title: 'Battle Royale: weapon names fit in small windows too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Crowbar and Shotgun now show in full in the hotbar, even when the game\'s window is small on a computer.']},
+    {date: '2026-12-24', version: '2.230.9', title: 'Deepword: 5,000 more right answers', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.',
+      '"An animal with exactly nine letters" now counts letters only, so "polar bear" is right.',
+      '13 questions have clearer wording, like "Name a brand or company known for a red logo".']},
+    {date: '2026-12-24', version: '2.230.8', title: 'Battle Royale: see where a shot came from', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Get hit and a red mark by the crosshair points to where the shot was fired. Below it means behind you.',
+      'A harder hit makes a wider mark, and up to four show at once when a fight gets crowded.']},
+    {date: '2026-12-24', version: '2.230.7', title: 'Stringwatch: the night starts much sooner', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.',
+      'Tap Clock in early and the night starts by itself as soon as the booth is ready.',
+      'A camera that is still being wired up shows NO SIGNAL for a moment.',
+      'Pausing rests your phone instead of drawing the theatre behind the card.']},
+    {date: '2026-12-24', version: '2.230.6', title: 'Lanternhold: selling a tower pays the full 70%', kind: 'fix',
+     tags: ['Lanternhold'], items: [
+      'Lanternhold: selling a tower gives back the full 70% of what it cost. Some towers paid one gold too little, 118 instead of 119 for a 170-gold tower.']},
+    {date: '2026-12-24', version: '2.230.5', title: 'Battle Royale: every way to play is on the first screen on a computer', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Quick match, Play in room and Practice all show as soon as the menu opens. No more scrolling to find them on a laptop.',
+      'Hotbar names fit their slots: Crowbar and Shotgun are no longer cut off.']},
     {date: '2026-12-24', version: '2.230.4', title: 'Battle Royale: everyone runs, takes a hit and falls like a real person', kind: 'fix',
      tags: ['Battle Royale'], items: [
       'Running, jogging and walking follow real footsteps: heels kick up, knees drive through, and planted feet stay put.',

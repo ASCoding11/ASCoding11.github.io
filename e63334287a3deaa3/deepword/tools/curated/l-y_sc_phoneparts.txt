@@ -514,6 +514,9 @@ Apple logo|logo|apple symbol
 brightness slider|brightness
 volume slider|volume
 USB-C port|usb port|usb
+apps|aps
+flashlight|flashlite
+emoji keyboard|imoji keyboard
 
 [drop]
 silent switch

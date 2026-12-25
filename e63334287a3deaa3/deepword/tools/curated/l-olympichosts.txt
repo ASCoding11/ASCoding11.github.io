@@ -281,3 +281,24 @@ Vaires-sur-Marne|vaires sur marne
 Pomona
 nagano|nagona
 grenoble|grenobel
+beijing|bayjing|bejeng
+salt lake city|salt lake utah
+milan|millan|meelan
+lake placid|placid
+innsbruck|insbrook
+sarajevo|sarayavo
+oslo|oslow|osloh|olso
+sapporo|saparo
+athens|ethens
+barcelona|barcelona spain
+berlin|berlin germany
+rome|rome italy|rom
+moscow|moscow russia
+seoul|soul|seol|seoul korea|soel
+munich|munich germany
+montreal|montreal canada|montriel
+brisbane|brisbain|brisbane australia
+melbourne|melburn|melbourne australia
+stockholm|stockholm sweden
+amsterdam|amsterdam netherlands
+helsinki|helinski|helsinki finland

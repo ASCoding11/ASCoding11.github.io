@@ -87,10 +87,6 @@ quilava
 servine
 pignite
 
-[lure]
-
-[deep]
-
 [gem]
 # The dizzy panda and the haunted anchor from the list, then the sea cucumber that punches with its insides, the
 # pink sunfish whose name reads the same both ways, the moon rock, the hanging flytrap, the firefly and the sumo.
@@ -103,11 +99,12 @@ carnivine
 illumise
 hariyama
 
-[add]
-
 [drop]
 # Three of the list's lures that end in a consonant and are in here only under a Japanese name (Kamonegi,
 # Sonansu, Bippa): a 30-point lure nobody could reach for.
 farfetch'd
 wobbuffet
 bidoof
+mew
+mankey
+manaphy

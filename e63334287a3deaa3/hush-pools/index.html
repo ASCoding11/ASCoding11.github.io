@@ -2294,7 +2294,7 @@ const G = {
   online: false, host: true, room: '', W: null, Wk: '', S: newState(), V: null, hostUid: '', maxHe: 0, he: 0,
   body: newBody(0, TOP, -21), yaw: Math.PI * 0, pitch: -0.12, sel: 0, aiming: false, aimT: 0, eHeld: false, eAct: '', crouch: false, sprintT: false, crouchT: false,
   tpSeen: 0, runG: -1, lastNoise: 0, rings: [], clock: 0, ready: false, panel: '', snaps: [null, null, null, null], scare: null, prevSt: 0, specI: 0,
-  sendT: 0, repT: 0, acts: [], ai: 0, banked: { g: -1, n: 0, rv: 0, cl: 0 }, packed: { g: -1, inv: null }, reported: -1, ghosts: [], chat: [], chatId: 0, ping: null, pingId: 0,
+  sendT: 0, repT: 0, acts: [], ai: 0, banked: { g: -1, n: 0, rv: 0, cl: 0 }, packed: { g: -1, inv: null, used: null }, inAt: 0, paid: 0, reported: -1, ghosts: [], chat: [], chatId: 0, ping: null, pingId: 0,
   heartT: 0, dripT: 2, toastT: 0, lastValves: 0, lastDoor: 0, lastKb: 0, kpCode: '', noiseShow: 0, noiseLbl: 'Silent', menuT: 0, others: new Map(), monViews: [], lastCp: 0, sawWon: -1
 };
 G.V = G.S;
@@ -2446,12 +2446,12 @@ function decodeRS(p) {
   const D = { ph: p.ph, g: p.g | 0, df: clamp(p.df | 0, 0, 2), seed: num(p.sd) ? p.sd >>> 0 : 1, t: num(p.t) ? p.t : 0, ts: num(p.ts) ? p.ts : Net.now(), cp: clamp(p.cp | 0, 0, 8), count: num(p.ct) ? p.ct : 0,
     valves: [0, 0], vOpen: -1, door: 0, endT: 0, cleared: 0, kpBad: 0, mons: [], noise: [], pl: {}, proj: [], toys: [], flares: [], stoneCd: [] };
   if (Array.isArray(p.va)) D.valves = [clamp(+p.va[0] || 0, 0, 1), clamp(+p.va[1] || 0, 0, 1)];
-  if (num(p.vo)) D.vOpen = p.vo; D.door = p.dr ? 1 : 0; if (num(p.et)) D.endT = p.et; D.cleared = p.cl | 0; D.kpBad = p.kb | 0;
+  if (num(p.vo)) D.vOpen = p.vo; D.door = p.dr ? 1 : 0; if (num(p.et)) D.endT = p.et; D.cleared = clamp(p.cl | 0, 0, 9); D.kpBad = p.kb | 0;
   if (Array.isArray(p.m)) for (const m of p.m.slice(0, 60)) if (Array.isArray(m)) D.mons.push({ x: +m[0] || 0, z: +m[1] || 0, h: +m[2] || 0, st: m[3] | 0, grab: typeof m[4] === 'string' ? m[4] : '', room: m[5] | 0 });
   if (Array.isArray(p.n)) for (const e of p.n.slice(0, 40)) if (Array.isArray(e) && num(e[0])) D.noise.push({ id: e[0], x: +e[1] || 0, y: +e[2] || 0, z: +e[3] || 0, l: clamp(+e[4] || 0, 0, 2), src: String(e[5]).slice(0, 10), u: typeof e[6] === 'string' ? e[6] : '' });
   if (p.p && typeof p.p === 'object') for (const u in p.p) { const a = p.p[u]; if (!Array.isArray(a) || u.length > 128) continue;
     const tp = String(a[8] || '0_0_0_0').split('_').map(Number);
-    D.pl[u] = { st: clamp(a[0] | 0, 0, 3), dx: +a[1] || 0, dy: +a[2] || 0, dz: +a[3] || 0, inv: String(a[4] || '').split('.').map(v => clamp(v | 0, 0, 999)), coins: clamp(a[5] | 0, 0, 1e5), rv: clamp(+a[6] || 0, 0, 1), sh: +a[7] || 0, tp: tp.length === 4 && tp.every(num) ? tp : [0, 0, 0, 0], downs: a[9] | 0, revives: a[10] | 0, help: a[11] | 0, n: cleanName(a[12]) || 'Swimmer', gone: a[13] ? 1 : 0 }; }
+    D.pl[u] = { st: clamp(a[0] | 0, 0, 3), dx: +a[1] || 0, dy: +a[2] || 0, dz: +a[3] || 0, inv: String(a[4] || '').split('.').map(v => clamp(v | 0, 0, 999)), coins: clamp(a[5] | 0, 0, 1e5), rv: clamp(+a[6] || 0, 0, 1), sh: +a[7] || 0, tp: tp.length === 4 && tp.every(num) ? tp : [0, 0, 0, 0], downs: a[9] | 0, revives: clamp(a[10] | 0, 0, 99), help: a[11] | 0, n: cleanName(a[12]) || 'Swimmer', gone: a[13] ? 1 : 0 }; }
   if (Array.isArray(p.pr)) for (const q of p.pr.slice(0, 30)) if (Array.isArray(q)) D.proj.push({ id: q[0] | 0, k: clamp(q[1] | 0, 0, 3), x: +q[2] || 0, y: +q[3] || 0, z: +q[4] || 0, vx: +q[5] || 0, vy: +q[6] || 0, vz: +q[7] || 0, own: String(q[8] || ''), cs: q[9] | 0 });
   if (Array.isArray(p.ty)) for (const q of p.ty.slice(0, 20)) if (Array.isArray(q)) D.toys.push({ x: +q[0] || 0, y: +q[1] || 0, z: +q[2] || 0 });
   if (Array.isArray(p.fl)) for (const q of p.fl.slice(0, 10)) if (Array.isArray(q)) D.flares.push({ x: +q[0] || 0, y: +q[1] || 0, z: +q[2] || 0, left: +q[3] || 0, r: +q[4] || 6 });
@@ -2506,7 +2506,7 @@ function setMsg(t) {
   if (t && t !== was && TOUCH && m.getBoundingClientRect().bottom > innerHeight - 8) m.scrollIntoView({ block: 'center', behavior: 'smooth' });   // phones: it's below the screen, and the button looked dead
 }
 function enterPlay(online) {
-  G.mode = 'play'; G.online = online; G.ready = false; G.panel = '';
+  G.mode = 'play'; G.online = online; G.ready = false; G.panel = ''; G.inAt = performance.now(); G.paid = 0;
   $('menu').hidden = true; $('hud').hidden = false; document.body.classList.toggle('touch', TOUCH); $('touch').hidden = !TOUCH; if (TOUCH) $('menuBtn').textContent = 'Menu';
   audioInit();
   ensureWorld(1, 0);
@@ -2529,12 +2529,25 @@ function toMenu(why) {
   setMsg(why || ''); renderMenuExtras();
 }
 function myRec() { return G.V && G.V.pl ? G.V.pl[myUid()] : null; }
+const packFor = (g, inv) => ({ g, inv, used: [0, 0, 0, 0, 0] });
+// What is left of the items you packed. The host counts them too, but the host is another player's page: it can say a throw didn't
+// happen (it is right about that), not that you used more than you did or packed more than you had.
+function packLeft() {
+  const K = G.packed, P = myRec(), inv = P && P.inv || [];
+  return K.inv.map((n, i) => i ? clamp(Math.max(inv[i] | 0, n - K.used[i]), 0, n) : inv[0] | 0);
+}
+// Coins for a run come from the host as well: never more than the whole run pays, and online no more than one whole Hard run for each
+// minute you've been in the room (nobody gets through the halls faster than that). What is over that waits for the next minute.
+function coinsDue(due) {
+  const halls = G.W.rooms.length, room = G.online ? runCoins(DIFFS.length - 1, halls, true) * (1 + Math.floor((performance.now() - G.inAt) / 60000)) - G.paid : 1e9;
+  const n = clamp(Math.min(due, runCoins(G.V.df, halls, true)) - G.banked.n, 0, Math.max(0, room));
+  G.paid += n; G.banked.n += n; return n;
+}
 function returnItems() {
   // items you packed and didn't use go back on the shelf
-  const P = myRec();
-  if (G.packed.g >= 0 && G.packed.inv && P && P.inv) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (P.inv[i] | 0), 0, CARRY_MAX); saveSave(); }
+  if (G.packed.g >= 0 && G.packed.inv) { const left = packLeft(); for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + left[i], 0, CARRY_MAX); saveSave(); }
   if (G.packed.g >= 0) notePacked(null);
-  G.packed = { g: -1, inv: null };
+  G.packed = { g: -1, inv: null, used: null };
 }
 async function goOnline(room) {
   setMsg('Connecting…'); $('joinRoom').disabled = $('quick').disabled = true;
@@ -2686,13 +2699,14 @@ function useItem() {
     let best = null, bs = 1e9; const fx = -Math.sin(G.yaw), fz = Math.cos(G.yaw), R = ropeRangeOf(SAVE.up);
     for (const u in G.V.pl) { const P = G.V.pl[u]; if (u === myUid() || P.st !== 2) continue; const dx = P.dx - G.body.x, dz = P.dz - G.body.z, d = Math.hypot(dx, dz); if (d > R) continue; const s = d * (2 - (dx * fx + dz * fz) / Math.max(d, 0.01)); if (s < bs) { bs = s; best = u; } }
     if (!best) { toast(me.inv[4] > 0 ? 'Nobody down in reach (' + R + ' m)' : 'No rope', 1.4); return; }
-    const r = sendAct({ k: 'rope', u: best }); if (r) toast(r, 1.2); else { sfx('throw'); toast('Rope thrown to ' + G.V.pl[best].n, 1.4); }
+    const r = sendAct({ k: 'rope', u: best }); if (r) toast(r, 1.2); else { if (G.packed.used) G.packed.used[4]++; sfx('throw'); toast('Rope thrown to ' + G.V.pl[best].n, 1.4); }
     return;
   }
   if (!(me.inv[it] > 0)) { toast('No ' + ITEM_NAMES[it].toLowerCase() + ' left' + (it === 0 ? ': hold ' + eKey() + ' at gray stones' : ''), 1.4); return; }
   const o = aimOrigin(), v = aimVel(), cs = ++G.ai;
   const r = sendAct({ k: 'th', it, o: o.map(r2), v: v.map(r2), cs });
   if (r) { toast(r, 1.2); return; }
+  if (G.packed.used) G.packed.used[it]++;
   sfx('throw');
   // show it flying straight away; the host decides what it does when it lands
   G.ghosts.push({ k: it, x: o[0], y: o[1], z: o[2], vx: v[0], vy: v[1], vz: v[2], skips: skipsOf(SAVE.up), m: projMesh(it), cs, age: 0 });
@@ -3059,11 +3073,11 @@ function playFrame(dt) {
     if (G.online && L && L.room === G.room && L.g === V.g && L.ret) {
       // this browser handed the items back when it closed; the run still has them, so take them off the shelf again
       for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = Math.max(0, (SAVE.own[ITEMS[i]] | 0) - (me.inv[i] | 0));
-      G.packed = { g: V.g, inv: me.inv.slice() };
-    } else { returnItems(); G.packed = { g: V.g, inv: parsePack(packStr()) }; for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = 0; }
+      G.packed = packFor(V.g, me.inv.slice());
+    } else { returnItems(); G.packed = packFor(V.g, parsePack(packStr())); for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = 0; }
     saveSave(); G.packed.now = '';
   }
-  if (G.packed.g === V.g && me && me.inv && V.ph === 'run' && me.inv.join() !== G.packed.now) { G.packed.now = me.inv.join(); notePacked(me.inv); }   // less what has been used since
+  if (G.packed.g === V.g && me && me.inv && V.ph === 'run') { const left = packLeft(); if (left.join() !== G.packed.now) { G.packed.now = left.join(); notePacked(left); } }   // less what has been used since
   if (V.ph === 'lobby' && G.runG !== -1) {
     ensureWorld(1, 0); G.runG = -1; returnItems(); clearScare();
     const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = 0;
@@ -3172,7 +3186,7 @@ function runEvents(dt) {
   if (!me) return;
   // coins, rescues and rooms for the leaderboard
   if (G.banked.g === V.g) {
-    if (me.coins > G.banked.n) { SAVE.coins += me.coins - G.banked.n; G.banked.n = me.coins; saveSave(); }
+    if (me.coins > G.banked.n) { const n = coinsDue(me.coins); if (n) { SAVE.coins += n; saveSave(); } }
     if (me.revives > G.banked.rv) { const d = me.revives - G.banked.rv; G.banked.rv = me.revives; try { window.BackRoomStats && BackRoomStats.add('revives', d); } catch (e) {} }
     if (V.cleared > G.banked.cl) { const d = V.cleared - G.banked.cl; G.banked.cl = V.cleared; try { window.BackRoomStats && BackRoomStats.add('rooms', d); } catch (e) {} }
   }
@@ -3194,7 +3208,7 @@ function runEvents(dt) {
   // the end
   if (V.ph === 'won' && G.sawWon !== V.g) {
     G.sawWon = V.g; sfx('escape');
-    returnItems(); G.packed = { g: -1, inv: null };
+    returnItems();
     SAVE.esc++; if (V.df === 1) SAVE.nw++; if (V.df === 2) SAVE.hw++; if (V.df >= 1 && (!SAVE.best || V.endT < SAVE.best)) SAVE.best = Math.round(V.endT); saveSave();
     try { if (window.BackRoomStats) { BackRoomStats.add('escapes', 1); if (V.df >= 1) BackRoomStats.min('fastest', Math.round(V.endT)); if (V.df === 2) BackRoomStats.add('hard', 1); } } catch (e) {}
     reportElo();

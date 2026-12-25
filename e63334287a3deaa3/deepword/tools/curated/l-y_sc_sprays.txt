@@ -426,6 +426,13 @@ pool jet|water jet|water jets
 firefighter|fireman|firemen
 pimple|zit|zits
 Febreze|febreeze|fabreeze
+whale|wale
+faucet|fosset
+volcano|vulcano
+geyser|geizer
+ketchup bottle|catchup bottle
+llama|lama
+pressure washer|presher washer
 
 [drop]
 bus

@@ -479,6 +479,10 @@ Recorder|flute
 Umbrella|raincoat
 Map|world map
 Calendar|calender
+Pen|pne
+Glue|gleu|gloo|glew
+Book|bok|boko
+Tape|taep|tpae
 
 [drop]
 business card

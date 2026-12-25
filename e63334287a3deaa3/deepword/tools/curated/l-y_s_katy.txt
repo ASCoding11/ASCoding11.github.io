@@ -91,6 +91,8 @@ Bandaids|bandages|band aids
 Teenage Dream|teen dream|teenage dreams
 Dark Horse|black horse
 365|365 zedd
+Roar|rore
+Cozy Little Christmas|cosie little christmas
 
 [drop]
 hey hey hey cry

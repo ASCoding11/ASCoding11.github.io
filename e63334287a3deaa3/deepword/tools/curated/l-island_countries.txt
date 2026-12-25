@@ -5,9 +5,9 @@ list: island_countries
 # One answer per line, in any spelling the list accepts (node tools/curate.js show island_countries prints them).
 # Then: node tools/curate.js check island_countries
 #
-# A closed set of 48, all hand-written, so the order is the whole job. Territories stay out, as in the game's
-# other country lists (Greenland, Puerto Rico, Hawaii, the Cook Islands and Niue are answers to the territories
-# question instead).
+# A closed set of 54: the 48 written by hand, the five island countries the list "countries" takes as well (Aruba,
+# Curaçao, Sint Maarten, the Cook Islands, Niue) and Greenland, a country within the Kingdom of Denmark. Other
+# territories stay out, as in the game's other country lists (Puerto Rico, Hawaii).
 
 [said]
 # The island nation everybody thinks of, then the two big Caribbean ones.
@@ -71,7 +71,7 @@ sao tome and principe
 bahrain
 
 [add]
-# Other names people type. No new answers: the set is complete.
+# Other names people type, and the six answers the list was missing.
 united kingdom|gb|united kingdom of great britain and northern ireland
 sri lanka|ceylon
 taiwan|formosa|chinese taipei|roc
@@ -157,6 +157,15 @@ Australia|down under|aus
 New Zealand|n zealand
 United Kingdom|scotland|wales|northern ireland|n ireland
 Ireland|southern ireland
+Japan|japn
+Cuba|kuba
+Iceland|iseland
+Australia|ostralia|austrila
+Fiji|figi|feeji
+Taiwan|tywan
+Singapore|cingapore
+Cyprus|syprus
+Seychelles|seshells
 
 [show]
 # The hand-written names are all lower case; each country is shown with its capitals.

@@ -33,6 +33,33 @@ Guts
 Ivy + Bean
 The Kissing Hand
 Fudge
+To Kill a Mockingbird
+--- 30
+The Perks of Being a Wallflower
+Holes
+Charlotte's Web
+The Giver
+Percy Jackson and the Olympians
+Lord of the Flies
+The Fault in Our Stars
+The Catcher in the Rye
+Harriet the Spy
+Are You There God? It's Me, Margaret.
+Heartstopper
+Roller Girl
+The Magic School Bus
+Hoot
+Stargirl
+Sisters
+Rodrick Rules
+Dog Days
+The Summer I Turned Pretty
+Thirteen Reasons Why
+To All the Boys I've Loved Before
+The Giving Tree
+winnie the pooh
+twilight
+the hate u give
 
 [gem]
 Chrysanthemum
@@ -43,19 +70,19 @@ Out of My Mind
 Miss Nelson Is Missing!
 
 [add]
-To Kill a Mockingbird
-The Perks of Being a Wallflower
+To Kill a Mockingbird|how to kill a mockingbird|kill a mockingbird|to kill the mockingbird|killing a mockingbird|tkam|to kill mockingbird
+The Perks of Being a Wallflower|perks of a wallflower|perks of being wallflower
 Speak
-Thirteen Reasons Why
+Thirteen Reasons Why|13 reasons why|thirteen reason why|13 reason why|13 reasons|thirteen reasons
 Looking for Alaska
-The Fault in Our Stars
+The Fault in Our Stars|the fault in the stars|falt in our stars|tfios|the fault of our stars|the fall in our stars
 Paper Towns
 Eleanor and Park
 Fangirl
-Simon vs. the Homo Sapiens Agenda|simon vs the homo sapiens agenda
-Aristotle and Dante Discover the Secrets of the Universe
-The Absolutely True Diary of a Part-Time Indian|absolutely true diary of a part time indian
-Lord of the Flies
+Simon vs. the Homo Sapiens Agenda|simon vs the homo sapiens agenda|love simon|simon vs|simon verses the homosapien agenda
+Aristotle and Dante Discover the Secrets of the Universe|aristotle and dante
+The Absolutely True Diary of a Part-Time Indian|absolutely true diary of a part time indian|absolutely true diary|diary of a part time indian|part time indian
+Lord of the Flies|lord of flies|lord of the flys|lords of the flies|lord of the flyes
 The Chocolate War
 Jane Eyre
 David Copperfield
@@ -77,12 +104,12 @@ I Know Why the Caged Bird Sings
 The Bell Jar
 The Body|stand by me
 Carrie
-The Giver
+The Giver|the givver
 Number the Stars
 Tuck Everlasting
 Hatchet
 Island of the Blue Dolphins
-Where the Red Fern Grows
+Where the Red Fern Grows|red fern|were the red fern grows|where the red ferns grow|where red fern grows
 Old Yeller
 Sounder
 Roll of Thunder Hear My Cry
@@ -94,9 +121,9 @@ Inside Out and Back Again
 The War That Saved My Life
 Wonderstruck
 The Invention of Hugo Cabret
-From the Mixed-Up Files of Mrs. Basil E. Frankweiler|from the mixed up files of mrs basil e frankweiler|mixed up files
+From the Mixed-Up Files of Mrs. Basil E. Frankweiler|from the mixed up files of mrs basil e frankweiler|mixed up files|from the mixed up files|mixed up files of mrs basil e frankweiler
 A Wrinkle in Time
-Danny the Champion of the World
+Danny the Champion of the World|danny champion of the world
 The BFG
 James and the Giant Peach
 Boy|boy tales of childhood
@@ -124,7 +151,7 @@ Out of the Dust
 Wayside School Is Falling Down
 Wayside School Gets a Little Stranger
 Sideways Arithmetic from Wayside School
-The Magic School Bus
+The Magic School Bus|majic school bus
 Junie B. Jones and the Stupid Smelly Bus|junie b jones and the stupid smelly bus
 Junie B. First Grader|junie b first grader
 Ramona and Beezus
@@ -142,7 +169,7 @@ Forever
 Tiger Eyes
 Starring Sally J. Freedman as Herself|starring sally j freedman as herself
 The Pain and the Great One
-Rodrick Rules
+Rodrick Rules|roderick rules|rodericks rules|rodrick rulez|diary of a wimpy kid rodrick rules
 Diary of an Awesome Friendly Kid|diary of an awesome friendly kid
 Diary of a Minecraft Zombie
 Timmy Failure
@@ -192,7 +219,7 @@ Shiloh
 Hank Zipzer
 Nerds|nerds michael buckley
 The Mysterious Benedict Society
-Percy Jackson and the Olympians|percy jackson|the lightning thief
+Percy Jackson and the Olympians|percy jackson|the lightning thief|percy jackson and the lightning thief|percy jackson books
 Ever After High
 Monster High
 Divergent
@@ -200,8 +227,8 @@ Twilight
 Gossip Girl
 The Clique
 The Sisterhood of the Traveling Pants
-Georgia Nicolson|angus thongs and full frontal snogging
-The Secret Diary of Adrian Mole|adrian mole
+Georgia Nicolson|angus thongs and full frontal snogging|angus thongs and perfect snogging
+The Secret Diary of Adrian Mole|adrian mole|the secret diary of adrian mole aged 13 3/4|adrian moles diary|diary of adrian mole
 Tracy Beaker|the story of tracy beaker
 Hetty Feather
 The Suitcase Kid
@@ -222,7 +249,7 @@ First Term at Malory Towers|first term at malory towers
 Five Go Adventuring Again|the famous five|famous five
 The Secret Seven
 Jennings
-Just William
+Just William|just william books
 Billy Bunter
 Stalky and Co|stalky & co
 The Chalet School
@@ -379,7 +406,7 @@ Skellig
 Millions
 Cosmic
 Framed
-The Curious Incident of the Dog in the Night-Time|curious incident of the dog in the night time
+The Curious Incident of the Dog in the Night-Time|curious incident of the dog in the night time|the curious incident|curious incident of the dog
 Room
 The Kite Runner
 Ender's Game|enders game
@@ -422,11 +449,9 @@ It's Kind of a Funny Story|its kind of a funny story
 Jesse's Girl|jessies girl
 Dumplin'|dumplin
 Puddin'|puddin
-To All the Boys
 The Duff
 Moxie
 Better Than the Movies
-Red White and Royal Blue
 The Inexplicable Logic of My Life
 The Poet X
 With the Fire on High
@@ -524,7 +549,6 @@ Fifteen
 The Luckiest Girl
 Jean and Johnny
 Sister of the Bride
-Are You There God
 Here's to You Rachel Robinson|heres to you rachel robinson
 Summer Sisters
 Clementine's Letter|clementines letter
@@ -666,7 +690,126 @@ Dump Days
 The Library Card
 Knots in My Yo-Yo String|knots in my yo yo string
 Harry Potter and the Philosopher's Stone|harry potter and the philosophers stone
-Ivy and Bean
 Mr. Lincoln's Way|mr lincolns way
 Five on a Treasure Island
 Emma
+Dog Days|diary of a wimpy kid dog days
+The Last Straw
+The Ugly Truth
+Cabin Fever
+The Third Wheel
+Hard Luck
+The Long Haul
+Old School
+Double Down
+The Getaway
+The Meltdown
+Wrecking Ball
+The Deep End
+Big Shot
+No Brainer
+Hot Mess
+The Kissing Booth
+Nicholas Nickleby
+The Boy at the Back of the Class
+The Boy in the Dress
+Billionaire Boy
+Mr Stink
+The Giving Tree
+Henry and Mudge
+Diper Överlöde|diaper overload|diper overload
+Posted
+Partypooper|party pooper
+So B. It
+The Secret History
+Prep
+Queen Bees and Wannabes
+The Demon Headmaster
+Murder Most Unladylike
+Spud
+Trebizon
+Dear Evan Hansen
+My Teacher Is an Alien
+Miss Nelson Is Back
+Giraffes Can't Dance
+Leo the Late Bloomer
+Ira Sleeps Over
+Love You Forever
+The Ugly Duckling
+A Kestrel for a Knave|kes
+Looking for Alibrandi
+The Wave|the wave morton rhue
+Up the Down Staircase
+To Sir, with Love
+About a Boy
+Malala's Magic Pencil
+Ban This Book
+The Losers Club
+The Dare Game
+My Sister Jodie
+The Care and Keeping of You
+Franklin Goes to School
+Archie Comics|archie
+Ms. Bixby's Last Day|miss bixby's last day
+How to Survive Middle School
+That Was Then, This Is Now|that was then
+Ready, Freddy!
+Komi Can't Communicate|komi san|komi
+A Silent Voice|silent voice
+Assassination Classroom
+My Teacher Is a Monster!|my teacher is a monster no i am not
+Alexander and the Terrible, Horrible, No Good, Very Bad Day|alexander and the terrible horrible|terrible horrible no good very bad day|alexander and the horrible day
+Extra Credit
+The Friendship War
+Candyfloss
+Lola Rose
+Sleepovers
+Spot Goes to School
+Topsy and Tim Start School|topsy and tim
+The Rest of Us Just Live Here
+The First Rule of Punk
+How to Be Popular
+It's Not Summer Without You
+We'll Always Have Summer
+Down with Skool!|molesworth|down with school
+The Principal from the Black Lagoon
+Diary of a Wimpy Kid|wimpy kid|diary of the wimpy kid|doawk|wimpy kids|whimpy kid|dairy of the wimpy kid
+Wonder|wonder book|wonder by rj palacio|wonder rj palacio
+Harry Potter|harry potter series|harry potter books
+Dork Diaries|dork dairy
+Junie B. Jones|junie b|junie b jones is a graduation girl|junie b jones first grader
+The Baby-Sitters Club|bsc
+Smile|smile raina telgemeier
+Big Nate|big nate books|big nate in a class by himself|big nate strikes again|big nate on a roll
+Sideways Stories from Wayside School|sideways stories|sideways stories of wayside school|wayside stories
+Frindle|frindal
+New Kid|new kid jerry craft
+Tales of a Fourth Grade Nothing|tales of a 4th grade nothing|fourth grade nothing|4th grade nothing|tales of the fourth grade nothing
+Ramona Quimby, Age 8|ramona quimby|romona quimby|ramona quimbly|romona and beezus
+Because of Winn-Dixie|winn dixie|win dixie
+Bridge to Terabithia|a bridge to terabithia|terabithia
+Captain Underpants|captain underwear|capt underpants|the adventures of captain underpants
+Middle School: The Worst Years of My Life|middle school worst years of my life|worst years of my life|middle school books
+My Weird School|my weird school daze|weird school
+Anne of Green Gables|green gables|ann of the green gables
+Guts|guts raina telgemeier
+Ivy + Bean|ivy and bean|ivy and beans
+Fudge|fudge books
+Tom Gates|the brilliant world of tom gates
+Malory Towers|mallory towers|mallory tower
+Frog and Toad Are Friends|frog and toad|frog and toads
+Horrible Harry in Room 2B|horrible harry
+The Catcher in the Rye|catcher and the rye|catcher in the ry|catcher rye|cather in the rye|catcher on the rye|catcher in the wry
+To All the Boys I've Loved Before|to all the boys|to all the boys i loved before|all the boys i've loved before|to all the boys ive loved|to all the boys i loved
+Lilly's Purple Plastic Purse|lilly's purple purse|purple plastic purse|lily's purple plastic purse|lilys purple purse|lilly and the purple purse
+Wemberly Worried|wemberly
+Miss Nelson Is Missing!|miss nelson|miss nelson's missing|ms nelson is missing|mrs nelson is missing
+The Berenstain Bears Go to School|berenstain bears|berenstein bears|bernstein bears|berenstien bears|barenstein bears
+Charlotte's Web|charlottes webb|charlotte web|charlets web|charlotts web|sharlottes web|charolettes web
+Harriet the Spy|harriot the spy|harriet spy|harriett the spy|hariet the spy|herriet the spy
+Are You There God? It's Me, Margaret.|are you there god|are you there god its me margret|its me margaret|are you their god its me margaret|hello god it's me margaret|are you there god it's margaret
+Holes|holes louis sachar
+Sisters|sisters raina telgemeier
+The Summer I Turned Pretty|the summer i turn pretty|tsitp|the summer i was pretty
+Judy Moody|judy moody saves the world|judy moody gets famous|judy moody and stink
+Matilda|roald dahl matilda|matilda roald dahl

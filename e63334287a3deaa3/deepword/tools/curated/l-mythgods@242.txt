@@ -145,7 +145,7 @@ Chronos
 Phanes
 Tartarus
 Hemera
-Aether
+Aether|aither
 Ourea
 Thalassa
 Physis
@@ -215,7 +215,7 @@ Elpis
 Eleos
 Eusebeia
 Homonoia
-Kairos
+Kairos|caerus
 Soteria
 Sophrosyne
 Pistis
@@ -253,7 +253,7 @@ Peneus
 Inachus
 Castor
 Pollux|polydeuces
-Dioscuri
+Dioscuri|castor and pollux|dioskouroi
 Despoina
 Typhon
 Cybele
@@ -615,7 +615,7 @@ Demos
 Oikoumene
 Agon
 Oistros
-Hyacinthus
+Hyacinthus|hyakinthos|hyacinth
 bendis
 sabazios
 kotys
@@ -719,3 +719,17 @@ erigeneia
 hecat
 rhamnusia
 nine muses
+Furies
+haydees
+aries
+artimus
+heira
+dionisis
+nikey
+god pan
+selena
+irise
+hipnose
+tike
+atless
+okeanos

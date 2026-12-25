@@ -31,6 +31,58 @@ rocks
 shampoo
 marble floor
 socks on wood floor
+wet road
+wet leaves
+wet grass
+--- 30
+wet hands
+wet tile
+hardwood floor
+shower floor
+ice cube
+icy road
+frozen lake
+puddle
+Rain
+dish soap
+conditioner
+hair gel
+baby oil
+olive oil
+cooking oil
+motor oil
+Vaseline
+jelly
+Jell-O
+syrup
+honey
+egg white
+Banana
+Raw chicken
+Raw meat
+slug
+Snail
+worm
+octopus
+jellyfish
+dolphin
+seal
+penguin
+salmon
+algae
+Glass
+Metal
+silk
+plastic wrap
+frying pan
+tongue
+mucus
+Sweat
+soap bubbles
+skis
+sled
+Phone screen
+dishes
 
 [gem]
 black ice
@@ -43,7 +95,6 @@ oyster
 otter
 
 [add]
-Wet soap
 Soap scum
 Bubble bath
 Bath oil
@@ -79,12 +130,10 @@ Wax
 Floor wax
 Car wax
 Ski wax
-Surf wax
 Candle wax
 Furniture polish
 Floor polish
 Shoe polish
-Nail polish
 Glycerin
 Liquid soap
 Laundry detergent
@@ -96,12 +145,7 @@ Slime toy
 Gak
 Oobleck
 Flubber
-Silly putty
-Play-Doh|play doh
 Goo
-Jelly beans
-Gummy worms
-Gummies
 Pudding
 Salad dressing
 Vinaigrette
@@ -118,7 +162,7 @@ Spaghetti
 Wet spaghetti
 Rice noodles
 Udon
-Ramen noodles
+Ramen noodles|ramen
 Glass noodles
 Jelly noodles
 Tapioca pearls|boba
@@ -146,11 +190,7 @@ Wet skin
 Wet feet
 Wet socks
 Socks
-Slippers
-Flip flops
 Wet flip flops
-Rain boots
-High heels
 Dress shoes
 Ice skating rink|ice rink
 Skating rink
@@ -160,7 +200,6 @@ Dance floor
 Basketball court
 Gym floor
 Wet gym floor
-Squash court
 Tile floor
 Bathroom floor
 Kitchen floor
@@ -201,7 +240,7 @@ Packed snow
 Slush
 Wet snow
 Snowy hill
-Sledding hill
+Sledding hill|hill
 Bobsled
 Luge
 Skeleton sled
@@ -216,8 +255,6 @@ Lazy river
 Wave pool
 Swimming pool floor
 Pool steps
-Wet towel
-Wet rope
 Wet log
 Fallen log
 Wet wood
@@ -236,14 +273,12 @@ Muddy field
 Muddy trail
 Wet clay
 Wet sand
-Quicksand
 Bog
 Marsh
 Swamp mud
 Mudflat
 Wet leaves on the sidewalk
 Pine needles
-Autumn leaves
 Wet moss
 Lichen
 Algae covered rocks
@@ -303,8 +338,8 @@ Eel skin
 Slimy fish
 Wet fish
 Raw fish
-Raw chicken
-Raw meat
+Raw chicken|chicken
+Raw meat|meat
 Liver
 Tofu
 Silken tofu
@@ -313,8 +348,6 @@ Agar
 Gelatin
 Panna cotta
 Flan
-Creme brulee
-Mochi
 Lychee
 Peeled lychee
 Longan
@@ -329,8 +362,7 @@ Grape
 Cherry pit
 Olive
 Pickle
-Canned peaches
-Wet bar of soap
+Canned peaches|peach
 Ice pop|ice pops
 Wet plate
 Wet glass bottle
@@ -350,7 +382,6 @@ Wax paper
 Parchment paper
 Plastic bag
 Plastic sheet
-Tarp
 Vinyl
 Wet rubber
 Balloon
@@ -362,19 +393,14 @@ Polyester
 Nylon
 Leather
 Patent leather
-Glossy paper
+Glossy paper|paper
 Magazine
 Laminated paper
 Playing cards
-Phone screen
-Glass phone
-Wet phone
+Phone screen|phone|iphone|smartphone|glass phone
 Teflon
 Nonstick pan
 Greased pan
-Cookie sheet
-Baking sheet
-Cutting board
 Wet cutting board
 Wet dishes
 Wet cup
@@ -382,14 +408,14 @@ Wet bowl
 Cooking spray
 Butter wrapper
 Greasy pizza
-Bacon grease
+Bacon grease|bacon
 Chicken grease
 Fat
 Lard bucket
 Suet
 Tallow
 Ghee
-Shortening
+Shortening|crisco
 Vegetable oil
 Canola oil
 Sesame oil
@@ -404,8 +430,7 @@ Sewing machine oil
 Gun oil
 Oiled wood
 Glossy floor
-Freshly mopped floor
-Mopped floor
+Freshly mopped floor|mopped floor
 Waxed car
 Bowling ball
 Pool ball|billiard ball
@@ -433,22 +458,19 @@ Hair wax
 Baby shampoo
 Bubble solution
 Soap dish
-Soap bar
 Bathtub floor
 Hot tub
 Steam room floor
 Locker room floor
-Wet bench
 Wet slide
 Metal slide
 Plastic slide
 Banister
-Handrail
+Handrail|railing
 Stair rail
 Fireman pole
 Greased pole
 Pole
-Balance beam
 Wet trampoline
 Inflatable slide
 Banana boat
@@ -459,12 +481,9 @@ Wakeboard
 Water ski
 Skimboard
 Ship deck
-Fish scale
+Fish scale|scales|fish scales
 Fish skin
 Wet fishing line
-Fishing net
-Wet net
-Ice fishing hole
 Wet ice
 Ice block
 Ice sculpture
@@ -477,9 +496,8 @@ Hoar frost
 Frozen ground
 Frozen lawn
 Ice pellets
-Frozen sidewalk
+Frozen sidewalk|sidewalk
 Frozen windshield
-Wet leaves on the road
 Mud on the road
 Gravel road
 Loose sand
@@ -491,19 +509,14 @@ Glass floor
 Glass stairs
 Ice slide
 Snow slide
-Wet grass hill
 Dew covered grass
-Morning dew
-Dewy lawn
 Wet clay court
 Tennis court lines
-Painted lines
 Road markings
 Crosswalk paint
 Metal grate
 Sewer grate
 Drain cover
-Manhole
 Train tracks
 Rails
 Metal ramp
@@ -530,7 +543,6 @@ Seal rock
 Fish market floor
 Butcher shop floor
 Restaurant kitchen floor
-Bar floor
 Spilled beer
 Spilled soda
 Spilled milk
@@ -541,8 +553,8 @@ Spilled syrup
 Banana leaf
 Wet lettuce
 Cucumber slice
-Tomato slice
-Sliced onion
+Tomato slice|tomato|tomato seeds
+Sliced onion|onion
 Peeled potato
 Boiled potato
 Gnocchi
@@ -567,7 +579,58 @@ Jellyfish tentacle
 Sea anemone
 Wet sponge
 Rainwater
-Wet weather
 Rain
-Dew
+Dew|morning dew
 Condensation
+Snail|snails
+Blood
+Ketchup|sauce
+Gravy
+Yogurt
+Bath bomb
+Contact lens|contact lenses|contacts
+Leather seat|leather seats|car seat|leather couch
+Football|wet ball|wet football
+Wet baby|baby in the bath|baby
+Intestines|guts|organs
+soap|bar of soap|soap bar|wet soap|wet bar of soap
+wet leaves|leaves|wet leaves on the road|autumn leaves
+wet grass|grass|dewy lawn
+egg white|egg|eggs
+bathtub|tub|bath
+pool deck|poolside
+hardwood floor|wood floor
+satin sheets|sheets|satin pillowcase
+snake|snakeskin
+mango|mango pit
+pumpkin guts|pumpkin seeds
+jelly|jam
+frying pan|pan
+wet plastic|plastic
+mayonnaise|mayo
+sunscreen|suntan lotion
+metal bridge|bridge|icy bridge
+boat deck|boat
+wet tile|tiles|ceramic tile|ceramic
+slope|slippery slope
+dishes|soapy dishes|plate
+wet hands|fingers
+new shoes|shoes
+manhole cover|manhole
+painted lines on a road|painted lines
+ice|ise
+soap|sope
+oil|oyl
+floor|flor
+snow|sno
+butter|budder
+water|wotter
+eel|eal
+lotion|loshun
+rocks|roks
+socks on wood floor|sox on wood floor
+wet road|wet rode
+wet leaves|wet leafs
+
+[drop]
+bar of soap

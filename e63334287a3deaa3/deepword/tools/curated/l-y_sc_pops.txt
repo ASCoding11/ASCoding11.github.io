@@ -19,7 +19,6 @@ Pop Rocks
 jack-in-the-box
 tire
 fireworks
-wheel
 popsicle
 ball
 Rice Krispies
@@ -32,6 +31,44 @@ tab
 collar
 grease
 Whac-A-Mole
+Champagne cork
+Champagne bottle
+cork
+--- 30
+water balloon
+bike tire
+eyes
+blister
+jar lid
+chip bag
+bones
+neck
+back
+hot air balloon
+airbag
+grape
+boba
+soap bubbles
+Coca-Cola
+bubble tea
+popcorn chicken
+music
+Funko Pop
+pop quiz
+bacon
+light bulb
+campfire
+football
+Car tire
+Blow pop
+Pop-up window
+whoopee cushion
+pop gun
+tent
+soccer ball
+shoulder
+Pop-top can
+Gunshot
 
 [gem]
 egg in the microwave
@@ -44,11 +81,11 @@ bouncy castle
 Mentos and Coke
 
 [add]
-Champagne cork
-Champagne bottle
+Champagne cork|shampagne cork
+Champagne bottle|champagne|shampagne bottle
 Prosecco
 Sparkling wine
-Christmas cracker
+Christmas cracker|cracker
 Cherry bomb
 Bottle rocket
 Mortar firework
@@ -56,19 +93,19 @@ Black cat firecracker
 Starting pistol
 Cork gun
 Paintball
-Gunshot
+Gunshot|gun|gunfire
 Car backfire|backfire
 Pop-up camper
 Pop-up headlights
 Pop-up sprinkler
 Pop-up toaster
 Pop-up card
-Pop-up window
+Pop-up window|pop up|popup
 Pop-up message
 Pop-up target
 Trouble board game
 Fidget popper
-Simple dimple
+Simple dimple|dimple toy
 Slime bubble
 Bubblegum
 Hubba Bubba
@@ -89,27 +126,25 @@ Fox nuts
 Amaranth
 Cumin seeds
 Sesame seeds
-Frying oil
+Frying oil|oil
 Splattering grease
 Bacon grease
 Hot dog in microwave
-Egg yolk
-Hard boiled egg in microwave
-Microwaved egg
+Egg yolk|yolk
 Sausage casing
 Chestnuts
 Roasting chestnuts
 Pine cone
 Fire
 Bonfire
-Burning wood
+Burning wood|wood
 Firewood
 Sap in a log
 Knot in wood
 Charcoal
 Fireplace
 Grape tomato
-Pea pod
+Pea pod|pod|peas
 Touch-me-not
 Impatiens
 Jewelweed
@@ -125,7 +160,6 @@ Snap on a jacket
 Pants button
 Seam
 Stitches
-Zipper
 Press stud
 Rivet
 Mason jar lid
@@ -133,7 +167,7 @@ Canning jar
 Baby food jar
 Safety button
 Vacuum seal
-Tupperware lid
+Tupperware lid|tupperware
 Pull tab
 Beer can
 Cinnamon roll can
@@ -199,7 +233,7 @@ Frozen bottle
 Transformer
 Capacitor
 Vinyl record
-Popping your lips
+Popping your lips|lips|mouth
 Toes
 Kneecap
 Ears on a plane
@@ -207,7 +241,7 @@ Ears in an elevator
 Ear pressure
 Veins popping
 Abscess
-Boil on skin
+Boil on skin|boil
 Cyst
 Water blister
 Blood blister
@@ -223,7 +257,7 @@ Club soda
 Tonic water
 Ginger ale
 Cola
-Coca-Cola
+Coca-Cola|coke
 Pepsi
 Sprite
 7 Up
@@ -231,7 +265,7 @@ Dr Pepper
 Mountain Dew
 Fanta
 Kombucha
-Beer
+Beer|beer bottle
 Sparkling juice
 Sparkling cider
 Alka-Seltzer
@@ -257,20 +291,11 @@ Bladderwrack
 Seaweed bladders
 Kelp float
 Sea grapes
-K-pop
-J-pop
-Pop punk
-Synth pop
-Pop culture
-Pop art
-Pop Smoke
 Pop shove-it
 Gas cap
 Fuel door
-Sunroof
 Pop-up roof
 Blowout
-Bike tyre|tyre
 Ice pop
 Freezer pop
 Otter pop
@@ -286,18 +311,17 @@ Second crack
 Pizza dough bubble
 Popping corn
 Corn kernels in oil
-Balloon at a party
 Birthday balloon
 Latex balloon
 Punching balloon
 Balloon pop game
 Darts and balloons|balloon darts
 Cava
-Wine cork
+Wine cork|wine|wine bottle
 Paint bubble
 Wallpaper bubble
 Screen protector bubble
-Blister pack
+Blister pack|pill packet
 Bubble mailer
 Air cushion
 Air bubble
@@ -321,7 +345,7 @@ Pop-up drain
 Pop-up spout
 Pop-up straw
 Sports bottle cap
-Pop-top can|pop top
+Pop-top can|pop top|can|tin can
 Pop-up hamper|pop-up laundry basket
 Pop-up canopy|pop-up gazebo
 Pop-up beach tent
@@ -331,7 +355,6 @@ Pop-up outlet
 Pop-up socket|popsocket
 Pop-up camera
 Pop-up flash
-Toast from a toaster
 Car door lock
 Trunk latch
 Hood latch
@@ -347,8 +370,8 @@ ACL
 Slipped disc
 Herniated disc
 Bubble economy
-Housing bubble
-Stock market bubble
+Housing bubble|housing market
+Stock market bubble|stock market
 Dot-com bubble
 Tin lid
 Paint can lid
@@ -424,7 +447,6 @@ Fizz Wiz
 Peta Zeta
 Bubblicious
 Bubble gum balls
-Tire bubble
 Inflatable unicorn
 Inflatable flamingo
 Moon bounce
@@ -464,7 +486,6 @@ Bull kelp
 Prairie dog popping up
 Meerkat
 Gopher
-Eggo waffle in a toaster
 Toaster Strudel
 Pop-up kids tent
 Play tent
@@ -485,3 +506,50 @@ Homemade soda
 Ramune bottle|ramune marble
 Codd-neck bottle
 Swing-top bottle|flip-top bottle|grolsch bottle
+Bright colors|colors|color|colour
+Pop-up shop
+Rubber band|elastic|elastic band
+Guitar string|string
+Blackhead|blackheads
+Pomegranate seeds|pomegranate
+Berries|berry
+Snap, Crackle and Pop|snap crackle pop
+bottle top|bottle
+Funko Pop|funko
+Pringles can|pringles lid
+Lego piece|lego
+bike tire|bike tyre
+egg in the microwave|egg|egg in microwave|microwaved egg|hard boiled egg in microwave
+soda|soda bottle|soda pop|fizzy pop
+eyes|eyeball|eyeballs
+pop quiz|quiz
+jar lid|jar|lid|bottle lid
+chip bag|bag of chips|crisp packet|packet of crisps
+paper bag|bag
+pimple|spot|spots|acne
+tomatoes in a pan|tomato
+notification|phone notification
+whack-a-mole mole|mole
+ears|eardrum|ear drum|airplane ears
+shoulder|shoulder joint
+hood of a car|hood|bonnet
+trunk|boot
+Pop It|fidget toy
+gushers|fruit gushers
+wheelie on a bike|a wheelie|wheelie
+toast|tost
+knuckles|nuckles|nuckels|nukles
+ears|eers
+tire|tyer|tier
+fireworks|firwerks|fireworx
+popsicle|popsical
+Rice Krispies|rice crispys
+corn|korn
+weasel|weezel|wesel
+corn kernel|korn kernel|corn colonel
+grease|greece
+
+[drop]
+pop warner
+iggy pop
+turkey

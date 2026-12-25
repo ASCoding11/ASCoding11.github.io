@@ -74,6 +74,8 @@ fideo
 penne lisce
 mezze penne
 pipe rigate
+tubes
+ribbons
 
 [lure]
 # The shapes people name to show they know more than spaghetti.
@@ -98,8 +100,6 @@ garganelli
 creste di gallo
 cascatelli
 su filindeu
-
-[deep]
 
 [add]
 # plural spellings that belong to the singular answer
@@ -182,7 +182,7 @@ candele|candles|candele lunghe
 sedani|celery pasta|sedani rigati
 gnudi|nudi|malfatti
 lokshen|lokshen noodles|luckshen
-kluski|kluski noodles|kluski slaskie
+kluski|kluski noodles
 chifferi|gomiti|chifferi rigati|chiferi
 lumaconi|giant snails|big snails
 trottole|spinning tops|tops
@@ -223,28 +223,28 @@ Mezzani|mezzanelli
 
 # ---- short shapes
 Mezze penne|mezzi penne|half penne|mezze penne rigate
-Mezzi rigatoni|half rigatoni|mezzo rigatone
+Mezzi rigatoni|half rigatoni|mezzo rigatone|mezze rigatoni|rigatoni corti|mini rigatoni|short rigatoni
 Millerighe
 Eliche|elica|eliche giganti
 Marille
 Castellane
 Cortecce
 Bombolotti
-Racchette|tennis rackets|racquet pasta|racket pasta
+Racchette|tennis rackets|racquet pasta|racket pasta|tennis racket|tennis racket pasta
 Quattrotini
 Canestrini|canestri|little baskets
 
 # ---- tiny soup shapes
 Filini|fili|filini pasta
 Tempestine|tempesta|tempestina
-Grattini|grattoni|pasta grattata
+Grattini|grattoni|pasta grattata|grattini alluovo|grattugiata
 Semi di melone|melon seeds|seme di melone
 Corallini|corallina|coralli
-Ptitim|israeli couscous|pearl couscous|giant couscous|pearled couscous|moghrabieh|maftoul
+Ptitim|israeli couscous|pearl couscous|giant couscous|pearled couscous|moghrabieh|maftoul|ptitim israeli couscous
 Hilopites|chilopites|hylopites
 
 # ---- filled shapes
-Tortelli|tortello|tortelli di zucca|pumpkin tortelli
+Tortelli|tortello|tortelli di zucca|pumpkin tortelli|tortelli maremmani|tortelli mugellani|tortelli piacentini|tortelli derbetta|tortelli cremaschi|tortelli di patate
 Marubini
 Casunziei|casunzei
 Cjarsons|cjalsons|cjalzons
@@ -252,8 +252,8 @@ Schlutzkrapfen|schlutzer|mezzelune tirolesi
 Maultaschen|maultasche|swabian ravioli
 Francobolli|postage stamp ravioli|stamp ravioli
 Balanzoni
-Triangoli|triangle ravioli|triangles
-Girasoli|sunflower ravioli
+Triangoli|triangle ravioli|triangles|triangle
+Girasoli|sunflower ravioli|sunflower pasta|sunflower
 Fazzoletti|handkerchief pasta|handkerchiefs
 
 # ---- dumpling-like and from north of the Alps
@@ -264,55 +264,37 @@ Csipetke|pinched noodles
 
 # ---- Asian noodle shapes, next to the udon and ramen the list already had
 Ho fun|chow fun|hor fun|flat rice noodles|kway teow|kuey teow|sen yai|shahe fen|he fen|wide rice noodles
-Biang biang noodles|biangbiang noodles|biang biang|belt noodles
-Knife-cut noodles|knife cut noodles|dao xiao mian|knife shaved noodles|shaved noodles|daoxiaomian
+Biang biang noodles|biangbiang noodles|biang biang|belt noodles|biangbiang mian
+Knife-cut noodles|knife cut noodles|dao xiao mian|knife shaved noodles|shaved noodles|daoxiaomian|daoxiao mian
 Hand-pulled noodles|hand pulled noodles|lamian|la mian|pulled noodles|lanzhou noodles
 Cat's ear noodles|cat ear noodles|mao er duo
 spirals
 radiators
-rotini tricolore
 jumbo shells|conchiglioni
 spaghetti rigati
-linguine piatte
-fettuccine rigate
-fettucce
-tagliatelle verdi
-pappardelle all uovo
+fettucce|fettuce
 reginette
 reginelle
 mafalde
-lasagnette ricce
-tripolini ricci
 nastri
 nastrini
-pizzoccheri della valtellina
 vermicelloni
 vermicellini
-capellini fini
 spaghetti quadrati
 chitarrine
 ziti lunghi
 mezzi ziti
-maccheroni lisci
 maccheroncelli
 penne rigate
 penne mezzane
-pennoni rigati
 penne zita
 sedanini
-tortiglioni rigati
-rigatoni corti
-mezze rigatoni
-mezzemaniche rigate
 cannolicchi
 ditali
-ditali rigati
-ditalini rigati
 tubettini
 avemarie
 paternostri
 lancette
-anellini siciliani
 anelletti
 ricciolini
 risoni|risone
@@ -321,37 +303,18 @@ semi d'orzo|semi dorzo
 seme di cicoria
 orzetto
 pastina
-stelline piccole
 alfabeto|alfabetini
-lettere
 numeri
-ditalini lisci
 gnocchetti sardi
 gnocchetti
-gnocchi di patate
-gnocchi alla romana
-gnocchi di ricotta
+gnocchi alla romana|gnocchi di semolino
+gnocchi di ricotta|ricotta gnocchi
 strangolapreti
-canederli
 spatzle
 knöpfle|knoepfle
-umbrichelli
 stringozzi
-ciriole ternane
-lombrichelli
-bucatini corti
-perciatellini
-fusilli corti
-fusilli napoletani
-fusilli avellinesi
-fusilli calabresi
-fileja calabresi
 maccheroni al ferretto
 maccaruni i casa
-busiate trapanesi
-cavatelli pugliesi
-orecchiette pugliesi
-strascinati pugliesi
 chiancarelle
 pociacche
 stacchiodde
@@ -360,242 +323,73 @@ tacconi
 tacconelle
 taccozzette
 maltagliati emiliani
-quadrettini all'uovo
-grattugiata
-grattini all'uovo
-pasta reale
-tagliatelle bolognesi
-tagliolini al tartufo
 tajarin
-ravioli del plin
-tortelli maremmani
-tortelli mugellani
-tortelli piacentini
-tortelli d'erbetta
-cappelletti romagnoli
-anolini parmigiani
 agnolini mantovani
-casoncelli bergamaschi
-ravioli genovesi
-ravioli di ricotta
-ravioli capresi
-ravioli nudi
-mezzelune ripiene
 sacchettini
-cannelloni ripieni
-lasagne verdi
-mafaldine corte
-farfalle tonde
-farfalle rigate
-farfalle tricolore
-farfalline piccole
-creste di gallo rigate
-lumaconi ripieni
-chiocciole
-chifferini
-gomiti rigati
 cornetti
-cavatappi rigati
 cellentani
-tortiglioni lisci
 torcetti
 torchietti
 radiatore
-ruote pazze
-rotelle piccole
-trottoline
-gigli toscani
-campanelle rigate
-fiori di sicilia
-orecchiette piccole
-gramigna emiliana
-garganelli all'uovo
-maccheroncini di campofilone
-strozzapreti romagnoli
-tagliatelle di castagne
-pappardelle di castagne
-testaroli della lunigiana
-panigacci
-mandilli de sea
-trofie liguri
 trofiette
 croxetti
-corzetti stampati
-picagge verdi
-lorighittas sarde
-malloreddus sardi
-su filindeu sardo
 andarinos
-maccarrones de busa
-maccheroni di busa
+maccheroni di busa|maccarrones de busa
 filatelli
 maccaruni
-zitoni rigati
-paccheri lisci
-paccheri rigati
-calamarata rigata
-calamari pasta
-candele napoletane
-pasta mista
-pasta ammiscata
-spaghetti spezzati
-vermicelli spezzati
-fidelini
+pasta mista|pasta ammiscata
 fideus|fideuà|fideua
 nouilles
 pâtes|pates
 macaronis
-raviole|ravioles
-ravioles du dauphiné
-krautfleckerl
-fleckerl
-schinkenfleckerl
-nockerl
-nockerln
-spatzen
-kässpätzle|kasespatzle
+raviole|ravioles|ravioles du dauphine|raviole du dauphine
+fleckerl|krautfleckerl
+nockerl|nockerln
 schlickkrapfen
-łazanki
-pierogi ruskie
 uszka
 kopytka
-farfel matzo
 pastitsio pasta
 trahana
 makarounes
-gogoşi pasta
 tăiţei|taitei
 vareniki|varenyky
 pelmeni
-manti
-khinkali
-chuchvara
-dushbara
-tushbera
+manti|mantu
 lapsha
 lagman
-beshbarmak noodles
 reshteh
 erişte|eriste
 berkoukes
 mhamsa
 rechta
 kesksou
-ptitim israeli couscous
 cellophane noodles
-naengmyeon
-jjolmyeon
-kalguksu
-sujebi
-japchae noodles
-ramyeon
-jajangmyeon
-champon
 udon noodles
-sanuki udon
-inaniwa udon
-hoto
-kishimen
-hiyamugi
 soba noodles
-cha soba
-zaru soba
 ramen noodles
-tsukemen
-hiyashi chuka
-kuzukiri
 konjac noodles
-daoxiao mian
-biangbiang mian
-dan dan noodles
-liangpi
-youmian
-mian pian
-ban mian
-yi mein|e fu noodles
-mee pok
-mee kia
-hokkien mee
-mee goreng
-laksa noodles
-banh canh
-banh hoi
-mi quang
-hu tieu
-cao lau
-khanom chin
-sen lek
-sen mee
-ba mee
-glass vermicelli
+yi mein|e fu noodles|yee mee|yi mian|longevity noodles
 idiyappam
-sevai
-rice stick noodles
-pancit canton
-pancit bihon
-pancit miki
-pancit sotanghon
-pancit malabon
-pancit palabok
-misua
-mee sua
-thukpa noodles
-thenthuk
-chow chow noodles
-hakka noodles
+misua|mee sua
 cup noodles
 pot noodle
-top ramen
-ravioli squares
-mini ravioli
-tortellini rings
-gnocchi sardi
-sweet potato gnocchi
-pumpkin gnocchi
-spinach gnocchi
-ricotta gnocchi
-cauliflower gnocchi
-quinoa pasta
-spelt pasta
-whole wheat penne
-tri color rotini
-veggie rotini
-beet pasta
-tomato pasta
-pumpkin pasta
-chocolate pasta
-saffron pasta
-mini farfalle
-mini penne
 long fusilli
-corkscrew pasta|corkscrews
 twists
-tubes
-ribbons
-little tongues
-little worms
-little strings
+tubes|tube|tube pasta|tubular pasta|tube shaped
+ribbons|ribbon|ribbon pasta|long ribbons
 spaghetti noodles
-spaghettoni grossi
-vermicelli no 5
-noodle nests|nests
-nidi
-pasta nests
-cavatappi corti
+noodle nests|nests|nidi|pasta nests
 cartoon shapes
-pumpkin shapes
-christmas tree pasta
-heart shaped pasta|cuori
-hearts pasta
-pasta stars
-football pasta
-spaceships pasta
+pumpkin shapes|halloween pasta|pumpkin|pumpkins|jack o lantern pasta
+christmas tree pasta|christmas tree|christmas trees|christmas pasta
+heart shaped pasta|cuori|hearts pasta|heart|hearts|heart pasta|valentines pasta|heart shapes
+football pasta|football|footballs
+spaceships pasta|spaceships|rocket pasta|rockets
 spaghetti hoops
 alphabetti spaghetti
 Ciciones|cicciones
 Fregnacce
 Nocchette
-Orecchioni
 Pizzicotti
 Pencarelli
 Spaccatelle
@@ -617,28 +411,10 @@ Fiocchi
 Sagnette
 Taccozze
 Margheritine
-Pennine
-Fusilli giganti
-Lumachelle
-Chiocciole rigate
-Torsades
-Papillons
-Coquilles
 Hornchen|hornchennudeln
 Suppennudeln
-Buchstabennudeln
-Fadennudeln
-Eierspatzle
-Espirales
-Lazos
-Estrellitas
-Caracolas
 Monitos
 Municiones
-Conchitas
-Caracolitos
-Tirabuzones
-Mostachol
 Tallarines verdes
 Zacierka
 Lane kluski
@@ -647,7 +423,6 @@ Cernametelt
 Csusza
 Kocka teszta|square noodles
 Rozhki
-Vermishel
 Fleky
 Halushky
 Kreplach
@@ -656,85 +431,33 @@ Shairiya|shaariya
 Rivels
 Kesme
 Tutmac
-Bakmi
-Kwetiau
-Bihun
-Soun
 Lai fun|silver needle noodles|lou shu fun|rat noodles
-Cheung fun|rice noodle roll
-Jook sing noodles|bamboo noodles
-Reganmian|hot dry noodles
-Mixian|yunnan rice noodles
-Guilin rice noodles
-Banh da
-Mien|vietnamese glass noodles
-Wun sen
-Shan noodles
-Pancit habhab
-Lomi|pancit lomi
-Saimin
-Okinawa soba|soki soba
-Milmyeon
-Memil guksu
-Guksu
-Ashak
-Mantu
-Teddy bear pasta
-Bunny pasta
-Shark pasta
-Unicorn pasta
-Snowflake pasta
+Teddy bear pasta|teddy bears|bears|bear pasta
+Bunny pasta|bunnies|bunny|rabbit pasta
+Shark pasta|sharks|shark
+Unicorn pasta|unicorn|unicorns
+Snowflake pasta|snowflakes|snowflake
 Shamrock pasta
-Halloween pasta
-Mini wheels
-Jumbo elbows
-Oven ready lasagna|no boil lasagna
 Lasagnoni
 Mezze ziti
-Mezzi tubetti
 Fusilli al ferretto
-Gnocchi di semolino
-Gnocchi di zucca
 Sagne a pezze
-Tagliatelline
 Pappardelline
-Tortelli di patate
-Ravioli di zucca
-Ravioli di magro
 Mezzi canneroni
 Ditaloni rigati
 Spighette
-Fettuccine verdi
-Scarpinocc di parre
-Tortelli cremaschi
-Ravioli di pesce
-Agnolotti dal plin
 Cappellotti
 Tortelli amari
-Casoncelli bresciani
-Bigoli mori
 Gargati
 Rascatelli
-Orecchiette di grano arso
-Tagghiarini
-Cavateddi
 Fusiddi
 
 # third pass: more real shapes and regional names
-Lumache rigate
-Tagliatelle nere|squid ink tagliatelle
 Tordelli
 Chicche
 Manfricoli
-Mostaccioli rigati
-Ziti spezzati|broken ziti
-Tubetti rigati
 Fenescecchie
 Mischiglio
-Fusilli lunghi bucati
-Trenette avvantaggiate
-Spaghetti grossi
-Capelvenere
 Ricciutelle
 Semini
 Diavoletti
@@ -742,29 +465,132 @@ Blecs
 Mlinci
 Krpice
 Zlikrofi
-Struklji|štruklji
 Bombardoni
 Cannarozzi
 Tria
 Cavatellucci
 Pizzicarieddi
-Pennette rigate
-Sen chan
-Yee mee|e fu noodles|yi mian
-Longevity noodles
 Dragon beard noodles
-Shanghai noodles
-Cumian
-Ise udon
-Mizusawa udon
-Himokawa udon
 Chow mein noodles
-Mee tai mak
-Wheat noodles
-Alkaline noodles
 Kasnudeln
 Egg barley
 fregola|fregula
+Mickey Mouse pasta|mickey mouse|disney pasta|mickey pasta|mickey mouse shapes
+SpongeBob pasta|spongebob|spongebob shapes|spongebob squarepants
+Princess pasta|disney princess pasta|disney princess|princesses
+Paw Patrol pasta|paw patrol|paw patrol shapes
+Easter egg pasta|easter pasta|easter eggs
+spaghetti|little strings|spaghetti spezzati|string|strings|spagehtti|spagettie
+linguine|little tongues|linguine piatte
+vermicelli|little worms|vermicelli spezzati|vermicelli no 5|vermishel
+fettuccine|fettuccine rigate|fettuccine verdi
+spinach pasta|tagliatelle verdi
+lasagna|lasagne verdi|oven ready lasagna|no boil lasagna|sheet|sheets|pasta sheet|flat sheets
+cannelloni|cannelloni ripieni
+paccheri|paccheri lisci|paccheri rigati
+farfalle|farfalle tonde|farfalle rigate|papillons|lazos|bow|tie|bow tie noodle|butterfly noodles|ribbon bows
+farfalline|farfalline piccole|mini farfalle|mini bow ties|small bow ties|tiny bow ties
+tricolore|farfalle tricolore|tri color rotini|rotini tricolore|veggie rotini|rotini tricolor|tri color|tricolor|tricolored rotini|rainbow rotini
+lumaconi|lumaconi ripieni
+rotelle|rotelle piccole|mini wheels|rotelline|ruote pazze|wagon wheel pasta|car wheels|wheel shaped|tires
+trottole|trottoline
+gigli|gigli toscani
+campanelle|campanelle rigate|bells|bell|bell pasta|flower pasta
+fiori|fiori di sicilia|flowers|flower|little flowers
+orecchiette|orecchiette piccole|orecchiette pugliesi|orecchiette di grano arso|orecchioni|oreccchiette|orechietti|orchiette|orecciette|ear
+Gramigna|gramigna emiliana
+garganelli|garganelli alluovo
+maccheroncini|maccheroncini di campofilone
+strozzapreti|strozzapreti romagnoli
+tagliatelle|tagliatelle bolognesi|tagliatelle di castagne
+pappardelle|pappardelle all uovo|pappardelle di castagne|papardelli|wide ribbons|paparadelle
+testaroli|testaroli della lunigiana
+Mandilli di seta|mandilli de sea
+trofie|trofie liguri
+corzetti|corzetti stampati
+Picagge|picagge verdi
+lorighittas|lorighittas sarde
+malloreddus|malloreddus sardi|gnocchi sardi|sardinian gnocchi|mallareddus
+Su filindeu|su filindeu sardo
+zitoni|zitoni rigati
+calamarata|calamarata rigata|calamari pasta
+candele|candele napoletane|candle
+Fedelini|fidelini
+spaetzle|spatzen|kasspatzle|kasespatzle|eierspatzle
+Lazanki|azanki
+pierogi|pierogi ruskie
+glass noodles|japchae noodles|glass vermicelli|wun sen|mien|vietnamese glass noodles|sen chan|soun
+ramen|ramyeon
+udon|sanuki udon|inaniwa udon|ise udon|mizusawa udon|himokawa udon|kishimen
+soba|cha soba|zaru soba|okinawa soba|soki soba
+rice noodles|sen lek|sen mee|rice stick noodles|laksa noodles|mixian|yunnan rice noodles|guilin rice noodles|banh canh|banh hoi|kwetiau
+rice vermicelli|bihun|pancit bihon|sevai
+lo mein noodles|shanghai noodles|pancit canton|hakka noodles|chow chow noodles
+egg noodles|ba mee|bakmi|ban mian|alkaline noodles|wheat noodles
+instant noodles|top ramen
+ravioli|ravioli squares|ravioli di ricotta|ravioli genovesi|ravioli capresi|ravioli di pesce|ravioli di magro|ravioli di zucca|cheese ravioli|ravoli pasta|square ravioli
+raviolini|mini ravioli
+tortellini|tortellini rings|cheese tortellini|tortellinis
+gnocchi|gnocchi di patate|sweet potato gnocchi|pumpkin gnocchi|spinach gnocchi|cauliflower gnocchi|gnocchi di zucca|gnocci pasta|gnoccis
+gnudi|ravioli nudi
+penne|whole wheat penne
+pennette|mini penne|pennette rigate|pennine
+cavatappi|corkscrew pasta|cavatappi corti|cavatappi rigati|tirabuzones|cork screw|cork screws|corkscrew noodles|cavatappis|cavitappi
+Spaghettoni|spaghettoni grossi|spaghetti grossi
+stelline|pasta stars|stelline piccole|estrellitas|star shaped|star shaped pasta|baby stars
+macaroni|jumbo elbows|maccheroni lisci|macaroni noodles|elbow shaped
+conchiglie|coquilles|caracolas|shell shaped|big shells
+conchigliette|conchitas|caracolitos
+chifferi|gomiti rigati|chifferini
+ditalini|ditalini lisci|ditalini rigati|ditali rigati|mezzi tubetti
+tubetti|tubetti rigati
+cappelletti|cappelletti romagnoli|hats|hat|hat pasta
+anolini|anolini parmigiani
+casoncelli|casoncelli bergamaschi|casoncelli bresciani
+agnolotti|ravioli del plin|agnolotti dal plin
+mezzelune|mezzelune ripiene
+pizzoccheri|pizzoccheri della valtellina
+fusilli|fusilli corti|fusilli napoletani|fusilli avellinesi|fusilli calabresi|fusilli giganti|espirales|torsades|curly|curls|curly noodles|twist|twisted|swirl|swirls|twirl
+fusilli lunghi|fusilli lunghi bucati
+fileja|fileja calabresi
+busiate|busiate trapanesi
+cavatelli|cavatelli pugliesi|cavateddi
+strascinati|strascinati pugliesi
+Quadrettini|quadrettini alluovo
+tagliolini|tagliolini al tartufo|tagghiarini|tagliatelline
+anellini|anellini siciliani|little rings|small rings
+Ciriole|ciriole ternane
+bucatini|bucatini corti|bucattinni|long tubes|hollow spaghetti
+perciatelli|perciatellini
+Umbricelli|umbrichelli|lombrichelli
+trenette|trenette avvantaggiate
+scarpinocc|scarpinocc di parre
+mostaccioli|mostaccioli rigati|mostachol
+tortiglioni|tortiglioni rigati|tortiglioni lisci
+pennoni|pennoni rigati
+mezze maniche|mezzemaniche rigate
+mafaldine|mafaldine corte|reginetti|reginetta|wavy ribbons|malfadine|mafaldini
+creste di gallo|creste di gallo rigate|rooster comb|rooster combs|cresta di gallo|creste di galli|cockscombs
+alphabet pasta|lettere|buchstabennudeln|abc|letter|alphabet shapes|letters pasta
+lumache|lumache rigate|chiocciole|chiocciole rigate|lumachelle|snail|snail shell
+bigoli|bigoli mori
+tripoline|tripolini ricci|tripolini
+lasagnette|lasagnette ricce
+capellini|capellini fini|fadennudeln
+angel hair|capelvenere|angel|angel hairs
+squid ink pasta|tagliatelle nere|squid ink tagliatelle
+ziti|ziti spezzati|broken ziti|zitis
+dinosaur pasta|animals|animal|dinosaur|zoo animals|dino
+anelli|circle|circles|ring
+quadretti|square|squares|little squares|square pasta
+orzo|rice shaped|orzos
+radiatori|radiatorre|radiattore
+gemelli|gemili|twin
+rigatoni|big tubes|rigitoni|rigatonis
+quadrefiore|four petal pasta
+occhi di lupo|wolf eyes
+manicotti|manicottis|stuffed manicotti
+Cascatelli|cascateli|cascatelli pasta
 [drop]
 # Dishes, brands, labels and whole categories that came in with the data, not shapes.
 egg pasta
@@ -788,5 +614,5 @@ crouzets
 lasagne sheet
 cappellacci di zucca ferraresi pgi
 filindeu
-
-[show]
+raviole du dauphine
+tripolini

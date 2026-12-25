@@ -436,6 +436,9 @@ double kick|double kicks|two legged kick
 hitch kick|hitch
 kickball kick|kickball
 whip kick|whip kicks|whipkick
+high kick|hi kick
+goal kick|gole kick
+scissor kick|sizzor kick
 
 [drop]
 penalty

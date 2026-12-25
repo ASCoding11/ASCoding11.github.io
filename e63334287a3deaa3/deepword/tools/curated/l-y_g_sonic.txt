@@ -294,3 +294,7 @@ Tikal|tikal the echidna
 Sonic|sonik|the hedgehog
 Rouge|the bat|rogue the bat
 Vector|vector the croc
+Doctor Eggman|doctor robotnik|egg head
+Big the Cat|big cat
+Chaos|kaos
+Charmy Bee|charmie

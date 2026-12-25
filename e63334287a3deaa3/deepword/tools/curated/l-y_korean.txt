@@ -29,6 +29,50 @@ gochujang
 cold noodles
 pork belly
 seaweed soup
+Chicken feet
+Shin ramyun
+Soju
+Bulgogi burger
+perilla leaves
+--- 30
+doenjang
+ssamjang
+seaweed
+jajangmyeon
+fish cake
+banchan
+pajeon
+kimchi pancake
+soy sauce
+Korean taco
+barley tea
+egg bread
+hoe
+Tofu
+Spam
+choco pie
+pepero
+banana milk
+ssam
+Korean garlic bread
+street toast
+bossam
+samgyetang
+galbijjim
+jjamppong
+bokkeum-bap
+tteok
+tanghulu
+san-nakji
+gejang
+sesame oil
+kongnamul
+danmuji
+omurice
+corn cheese
+Kimchi dumpling
+cucumber kimchi
+doenjang jjigae
 
 [gem]
 bungeoppang
@@ -39,10 +83,7 @@ dalgona
 
 [add]
 Naengmyeon
-Mul naengmyeon
-Bibim naengmyeon
-Hamheung naengmyeon
-Pyongyang naengmyeon
+Bibim naengmyeon|hamheung naengmyeon
 Galbi
 Dak galbi|dakgalbi
 Samgyeopsal
@@ -52,17 +93,15 @@ Galmaegisal
 Chadolbaegi
 Deungsim
 Anchangsal
-LA galbi
 Dwaeji bulgogi
-Jeyuk bokkeum
+Jeyuk bokkeum|spicy pork|spicy pork stir fry|jeyuk
 Ojingeo bokkeum
 Nakji bokkeum
 Jjukkumi bokkeum
 Makchang
 Daechang
 Yeomtong
-Dakbal
-Chimaek
+Chimaek|chicken and beer
 Budae jjigae
 Sundubu jjigae
 Dongtae jjigae
@@ -73,30 +112,20 @@ Hobak jeon
 Saengseon jeon
 Gul jeon
 Dongeurang ttaeng
-Yachae jeon
 Nokdu jeon
-Yangnyeom gejang
 Ganjang gejang
 Ganjang saeu
 Myeongnan jeot
 Ojingeo jeot
 Saeu jeot
 Eoriguljeot
-Gul bossam
 Patbingsu
-Injeolmi bingsu
-Mango bingsu
 Nurungji
 Boribap
 Japgokbap
 Kongnamul bap
-Hoedeopbap
-Albap
-Gun mandu
-Mul mandu
-Jjin mandu
-Wang mandu
-Gogi mandu
+Hoedeopbap|raw fish bibimbap
+Albap|roe bibimbap
 Haemul jjim
 Dakdoritang
 Baeksuk
@@ -111,23 +140,21 @@ Cheese ramyeon
 Odeng|eomuk
 Eomuk tang
 Ppopgi
-Kkwabaegi
+Kkwabaegi|korean twisted donut|twisted donut|twisted donuts|korean donut|korean doughnut
 Yugwa
 Misutgaru
 Makgeolli
-Soju
+Soju|sojo
 Dongdongju
 Bokbunja ju
 Cheongju
 Yakju
 Gimbap
-Chamchi gimbap
-Kkoma gimbap
 Yubu chobap
 Mulhoe
 Saeu twigim
 Gochu twigim
-Gimmari
+Gimmari|kimmari|fried seaweed rolls|seaweed fritters
 Sundaeguk
 Sundae bokkeum
 Ttukbaegi bulgogi
@@ -139,26 +166,18 @@ Kongnamul guk
 Sigeumchi guk
 Muguk
 Sogogi muguk
-Kkori gomtang
 Gomtang
 Dogani tang
-Haemul sundubu
 Dakgangjeong
-Ganjang chicken
-Huraideu chicken
-Kongnamul muchim
-Sigeumchi namul
+Sigeumchi namul|korean spinach|seasoned spinach
 Gosari namul
 Doraji namul
-Musaengchae
 Myeolchi bokkeum
 Eomuk bokkeum
 Gamja jorim
 Kongjaban
 Gim
 Gim jaban
-Oi sobagi
-Oi kimchi
 Sukju namul
 Gaji namul
 Hobak bokkeum
@@ -166,28 +185,19 @@ Maneul jangajji
 Kkaennip jangajji
 Gochu jangajji
 Yangnyeom jang
-Gochugaru
+Gochugaru|korean chili powder|korean chili flakes|korean red pepper flakes|red pepper powder|korean pepper flakes
 Makjang
-Japchae bap
 Ganjjajang
 Jjajangbap
 Yusanseul
 Palbochae
 Nanjawanseu
 Ojingeo sundae
-Abai sundae
-Chapssal sundae
-Gyeongju bread|gyeongju ppang
-Hwangnam ppang
-Ssiat hotteok
-Mozzarella corn dog
-Gamja hot dog
+Gyeongju bread|gyeongju ppang|hwangnam ppang
 Jeju black pork|heuk dwaeji
 Okdom gui
-Galchi jorim
-Galchi gui
-Godeungeo gui
-Godeungeo jorim
+Galchi gui|galchi jorim
+Godeungeo gui|godeungeo jorim
 Jogi gui
 Samchi gui
 Gulbi
@@ -199,47 +209,33 @@ Gaebul
 Haesam
 Yukhoe bibimbap
 Ganjang gyeran bap
-Kimchi bibimbap
 Bibimmyeon
-Ramyeon tteokbokki
-Gireum tteokbokki
 Jjajang tteokbokki
-Carbonara tteokbokki
-Cream tteokbokki
 Kimchi jeon
 Dak kalguksu
 Bajirak kalguksu
 Kongguksu
 Kimchi mari guksu
 Bibim mandu
-Yachae gimbap
 Samgak kimbap
 Galbi tang
-Ttaro gukbap
-Sogogi gukbap
 Kongnamul gukbap
-Seonji haejangguk
-Ppyeo haejangguk
 Dak bokkeum
 Dakgui
-Saengseon gui
-Jangeo gui
-Hongeo
+Saengseon gui|grilled fish|korean grilled fish|grilled mackerel
+Jangeo gui|grilled eel|korean eel
+Hongeo|hongeohoe|hongeo muchim
 Hongeo samhap
 Samhap
-Mayak gyeran
-Mayak eggs
+Mayak eggs|soy egg|mayak gyeran
 Gyeran bap
-Dalgyal ppang
 Twigim set
-Yakbap
+Yakbap|yaksik
 Omija
 Maesil
 Hallabong
-Chamoe
-Korean pear|nashi
+Korean pear|nashi|asian pear|korean pears
 Goguma
-Kkaennip
 Minari
 Ssukgat
 Doraji
@@ -248,3 +244,304 @@ Gosari
 Chwinamul
 Dallae
 Naengi
+Chicken feet|dakbal|spicy chicken feet|chicken feets
+Tofu|dubu|korean tofu|silken tofu
+Spam|spam and rice|fried spam|spam gift set|spam musubi korean
+Persimmon|persimmons|korean persimmon
+Ginseng|red ginseng|korean ginseng|insam
+Lotus root|yeongeun|braised lotus root|yeongeun jorim
+Korean radish|radish|mu|korean radishes
+Shine Muscat grapes|shine muscat
+Turtle chips|kkobuk chips|turtle chip
+Melona|melona bar|melona ice cream|melona bars
+Samanco|bungeo samanco|fish ice cream|fish shaped ice cream
+Kkokkalcorn|kokal corn|corn cone chips
+Banana kick
+Onion rings snack|onion ring chips
+Pocachip|poca chip
+Ottogi curry|ottogi
+Chicken mayo rice|chicken mayo
+Cup ramyeon|cup ramen|convenience store ramen
+Salt bread|sogeumppang|korean salt bread
+fire noodles|cheese fire chicken
+kimchi|baechu kimchi|cabbage kimchi|napa cabbage kimchi|vegan kimchi|kimchi brine|kimchis|kimichi|kimche|kimshi|spicy cabbage|kim chee
+jeon|buchimgae|buchim|jeonbyeong|jijim|jijimgae|jijimi|yachae jeon
+kimchi pancake|kimchijeon|kimchi jeon
+kkakdugi|diced radish kimchi
+bulgogi|bulgogi beef|bulgolgi|bolgogi|bulgogee|korean bbq beef|marinated beef|bulgogi chicken|chicken bulgogi|dak bulgogi|pork bulgogi|bulgogi pork
+egg bread|korean egg bread|dalgyal ppang
+gyeran mari|korean rolled omelette|korean egg roll|rolled egg
+gyeran jjim|korean steamed egg
+street toast|korean street toast|korean egg toast|korean street toast sandwich|gilgeori toast|korean egg drop sandwich|egg drop sandwich|egg drop|korean egg sandwich|isaac toast
+kimbap|triangular gimbap|samgak gimbap|mayak gimbap|kkoma gimbap|yachae gimbap|kimchi kimbap|seaweed rice rolls|seaweed rice roll|kimbab|gimbab|korean sushi|spam kimbap|vegetable kimbap
+Tuna kimbap|chamchi gimbap
+Bulgogi kimbap|bulgogi roll
+fire noodles|buldak ramen|buldak bokkeum myeon|hot chicken flavor ramen|spicy noodles|samyang noodles|spicy ramen|buldak noodles|buldak carbonara|carbonara buldak|carbonara fire noodles|spicy korean noodles|spicy korean ramen
+ramen|kimchi ramen|kimchi noodles|instant noodles|ramen noodles|instant ramen|raman|ramin
+tteokbokki|tteokbokki cup|gireum tteokbokki|topoki|tokbokki|dukbokki|tteobokki|ddeokbokki|ddeokbokgi|tteokboki|spicy rice cake|tteokboggi|teokbokki
+rabokki|tteokbokki rabokki|tteokbokki ramen|ramyeon tteokbokki
+rose tteokbokki|rose tteokbokki noodles|cream tteokbokki|carbonara tteokbokki
+So-tteok so-tteok|sotteok
+cold noodles|korean cold noodles|korean chinese cold noodles|jungguk naengmyeon|mul naengmyeon|pyongyang naengmyeon|cold noodle
+kalguksu|kalguksu chicken|dak kalguksu|haemul kalguksu|jang kalguksu|kalguksu clam|bajirak kalguksu
+kimchi stew|kimchi jjigae with tuna|kimchi nabe|kimchi nabe stew|chamchi jjigae
+tofu soup|haemul sundubu|soft tofu soup|tofu stew|silken tofu stew|spicy tofu soup|sundubu stew|soondubu chigae|soon tofu
+doenjang jjigae|doenjang soup|doenjang guk|soybean paste soup
+short ribs|galbi rice|la galbi|beef short ribs|korean ribs|korean short ribs|beef ribs|galbi ribs
+gamjatang|korean pork bone stew|pork bone soup|gamjatang soup
+haejangguk|seonji haejangguk|ppyeo haejangguk|seonji guk|blood curd soup
+gukbap|ttaro gukbap|sogogi gukbap
+gomguk|sagol|beef leg bones|kkori gomtang|bone broth|beef bone broth
+soju chicken|dakgalbi with potatoes|dakgalbi fried rice
+yukgaejang|spicy beef soup korean
+dak-bokkeum-tang|korean spicy chicken stew|korean chicken stew
+Andong jjimdak|braised chicken korean
+bibimbap|bibimbap jeonju|kimchi bibimbap|jeonju bibimbap|jinju bibimbap|bibimpap|bibimbab|bimbimbop|mixed rice
+mandu|mul mandu|gun mandu|jjin mandu|wang mandu|gogi mandu|mandoo|korean dumplings fried|fried dumplings
+Kimchi dumpling|kimchi mandu|kimchi pork dumpling
+hotteok|hoeddeok|ssiat hotteok|hotteok potato
+banana milk|banana flavored milk|korean banana milk|banana milk korean
+sujeonggwa|korean cinnamon punch
+yuja tea|yuja cha|honey citron tea|yuzu tea|korean citron tea|korean honey citron tea
+pine needle tea|pine needle tea korean
+chrysanthemum tea|chrysanthemum tea korean
+hodu-gwaja|korean walnut cake
+yakgwa|korean honey pastry|korean honey cookie|honey cookie korean|korean honey cookies|honey cookies
+yeot|korean taffy
+corn dog|gamja hot dog|mozzarella corn dog|korean corn dogs|corn dogs|korean hot dog|korean corndogs|k dog|korn dog
+Korean taco|korean bbq tacos|kimchi quesadilla|korean tacos|bulgogi tacos|bulgogi taco|kimchi taco|kimchi tacos
+Bulgogi burger|chicken bulgogi sandwich|tteokgalbi sandwich
+Kimchi grilled cheese|kimchi sandwich
+Gochujang mayo|gochujang aioli|gochujang dip
+kimchi dressing|kimchi vinaigrette|gochujang sesame dressing|gochujang honey dressing|gochujang lime dressing|korean bbq dressing|bulgogi dressing
+Korean bbq sauce|korean bbq dip
+korean slaw|kimchi slaw
+Korean beef salad|beef bulgogi salad
+Kimchi noodle soup|kimchi guksu
+kongnamul|kongnamul muchim|soybean sprout|soybean sprouts
+dried shredded squid|korean salted squid|dried squid|squid snack|squid jerky|dried squid snack
+gejang|yangnyeom gejang|soy sauce crab|raw crab|marinated crab|raw marinated crab|spicy crab
+japchae|cellophane noodles|crystal noodles|japchae bap|chapchae|japchae noodles|chap chae|sweet potato noodles
+dalgona|korean honeycomb|dalgona candy|squid game candy|squid game cookie|honeycomb candy
+perilla leaves|kkaennip|perilla|sesame leaves|sesame leaf|perilla leaf
+korean melon|chamoe
+tongdak|huraideu chicken
+soy garlic chicken|ganjang chicken
+cucumber kimchi|stuffed cucumber|oi sobagi|oi kimchi
+pa-kimchi|green onion kimchi
+Korean tea|korean black tea
+bossam|gul bossam|boiled pork|pork wraps
+sundae|abai sundae|chapssal sundae|blood sausage
+kimchi fried rice|kimchi rice bowl
+korean radish salad|musaengchae
+Dongchimi|dongchimi guksu
+Memil guksu|mak guksu
+bingsu|injeolmi bingsu|mango bingsu|patbingsoo|bingsoo|korean shaved ice|bing soo|red bean shaved ice
+kkochi|sanjeok|skewers
+korean bbq|bbq|korean barbeque|k bbq|korean grill
+fried chicken|chicken|korean chicken|spicy chicken|korean fried chicken wings|korean wings
+rice|white rice|steamed rice|bap|ryce
+Jjapaguri|ram don|ramdon
+hot pot|jeongol|hotpot
+gochujang|red pepper paste|red chili paste|gochu jang|chili paste
+seaweed|dried seaweed|kim|laver|seaweed snacks|seaweed snack
+pork belly|samgyupsal|grilled pork belly
+seaweed soup|miyeok guk soup
+samgyetang|korean chicken soup
+shrimp crackers|shrimp chips|saeukkang
+Chapssal-tteok|korean mochi
+pajeon|pajun|seafood pancake|seafood pajeon|pa jeon|korean pancakes
+jokbal|pigs feet|pig feet|pigs trotters|pig trotters
+dak kkochi|dakkochi
+hoe|raw fish|hwe|hweh|korean sashimi
+san-nakji|live octopus|octopus|raw octopus|moving octopus|sannakji|baby octopus
+gopchang|intestines|pig intestines|beef intestines|korean intestines
+Dongaseu|donkatsu|cheese donkatsu
+jjamppong|jjampong|jampong|jjambbong|spicy seafood noodle soup
+corn cheese|korean cheese corn|korean corn cheese|cheese corn
+Korean garlic bread|cream cheese garlic bread
+danmuji|yellow radish|yellow pickled radish|pickled yellow radish
+hobakjuk|pumpkin porridge
+juk|porridge
+jeonbokjuk|abalone porridge
+beondegi|silkworm|silkworm larvae|silkworm pupae|silkworms
+bungeoppang|fish bread|fish shaped bread|fish waffle|carp bread
+gamja-jeon|gamjajeon
+twigim|korean tempura
+dwaeji-gukbap|pork rice soup
+agwi-jjim|monkfish|agujjim|braised monkfish
+maeuntang|spicy fish stew|spicy fish soup
+doenjang|soybean paste|bean paste|fermented soybean paste|dwenjang|korean soybean paste
+ssamjang|ssam sauce
+jajangmyeon|black bean sauce|black bean sauce noodles|jajang noodles|jjajang|chunjang|black noodles
+Tangsuyuk|sweet and sour pork|korean sweet and sour pork
+songpyeon|songpyun|half moon rice cakes
+choco pie|chocopie|choco pies
+pepero|korean pocky|pepero sticks
+honey butter chips|honey butter chip
+tteokguk|rice cake soup|new year soup|new years soup|tteok guk
+fish cake|fish cakes|korean fish cake|fish cake skewers|fishcake
+army stew|spam stew|army soup|budaejjigae|armystew
+banchan|side dish|korean side dishes
+galbitang|short rib soup|beef short rib soup
+cheese tteokbokki|cheesy rice cakes|cheese rice cakes
+croffle|croffles|croissant waffle
+tanghulu|tanghuru|candied strawberries|sugar coated fruit
+soy sauce|korean soy sauce
+sesame oil|korean sesame oil
+Cup-bop|cupbap|cup rice
+Morkovcha|korean carrots|korean carrot salad|korean style carrots|spicy korean carrots
+Kuksu|guksu|gooksu|kooksoo
+pyanse|pyan se|paensae
+Yuhwang ori|sulfur duck
+
+[drop]
+dalgona coffee|christian
+tteokbokki|rice pasta
+chili powder|chili powder blend
+Jang|jiang
+soy sauce|jiangyou
+soy sauce|shoyu
+mint tea|east asian wild mint tea
+glutinous rice|oryza sativa var glutinosa
+glutinous rice|mochi rice
+jeotgal|soups and stews
+kelp tea|kobu cha
+smoked plum|ubai
+smoked plum|wumei
+roasted sweet potatoes|yakiimo
+dried persimmon|hoshigaki
+dried persimmon|shibing
+patjuk|azukigayu
+Bulgogi burger|bulgogi cheesesteak
+kelp tea|kombu cha
+cabbage roll
+yellow tea
+mapo doufu
+edamame
+korean style carrots
+korean carrot salad russian
+morioka reimen
+paensae
+compressed tea
+fermented tea
+gimjang
+dabang
+jeolgu
+korean sponge cake
+chili shrimp
+fried shrimp
+korean baked goods
+rose sauce
+egg garnish
+kudzu powder
+poktanju
+palgwatang
+carbonated milk
+korean brining salt
+honeycomb toffee
+congee
+korean raw vegetable salad
+baechu kimchi
+vegan kimchi
+kimchi brine
+buchimgae
+jijimi
+kimchijeon
+diced radish kimchi
+bulgogi beef
+korean egg bread
+korean rolled omelette
+korean steamed egg
+korean street toast
+gilgeori toast
+korean egg drop sandwich
+triangular gimbap
+samgak gimbap
+mayak gimbap
+kimchi kimbap
+bulgogi roll
+buldak ramen
+kimchi ramen
+kimchi noodles
+tteokbokki cup
+tteokbokki rabokki
+tteokbokki ramen
+rose tteokbokki noodles
+sotteok
+korean cold noodles
+korean chinese cold noodles
+jungguk naengmyeon
+kalguksu chicken
+haemul kalguksu
+jang kalguksu
+kalguksu clam
+kimchi jjigae with tuna
+kimchi nabe
+kimchi nabe stew
+chamchi jjigae
+doenjang soup
+doenjang guk
+galbi rice
+korean pork bone stew
+seonji guk
+sagol
+dakgalbi with potatoes
+dakgalbi fried rice
+spicy beef soup korean
+korean spicy chicken stew
+braised chicken korean
+raw fish bibimbap
+roe bibimbap
+bibimbap jeonju
+jeonju bibimbap
+jinju bibimbap
+kimchi mandu
+kimchi pork dumpling
+hoeddeok
+hotteok potato
+banana flavored milk
+korean banana milk
+banana milk korean
+korean cinnamon punch
+yuja cha
+korean citron tea
+korean honey citron tea
+pine needle tea korean
+chrysanthemum tea korean
+korean walnut cake
+korean twisted donut
+korean honey pastry
+korean honey cookie
+korean taffy
+korean bbq tacos
+chicken bulgogi sandwich
+tteokgalbi sandwich
+kimchi sandwich
+gochujang aioli
+gochujang dip
+kimchi vinaigrette
+gochujang sesame dressing
+gochujang honey dressing
+gochujang lime dressing
+korean bbq dressing
+bulgogi dressing
+korean bbq dip
+kimchi slaw
+beef bulgogi salad
+kimchi guksu
+soybean sprout
+korean salted squid
+cellophane noodles
+korean honeycomb
+soy egg
+stuffed cucumber
+green onion kimchi
+korean black tea
+kimchi rice bowl
+dongchimi guksu
+mak guksu
+sanjeok
+hongeohoe
+hongeo muchim
+yaksik

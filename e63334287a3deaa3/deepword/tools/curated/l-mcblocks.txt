@@ -565,6 +565,11 @@ snow|snow blocks
 sculk|skulk|sculk block
 scaffolding|scafolding|scafold
 stonecutter|stone saw
+stick|stik
+saddle|sadel
+steak|stake|stek
+sign|sine
+stairs|stares
 
 [drop]
 # "Sulphur" was an old name for gunpowder. Since Chaos Cubed (June 2026) sulfur is a block of its own, so the

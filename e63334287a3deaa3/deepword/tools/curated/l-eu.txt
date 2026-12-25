@@ -82,3 +82,10 @@ germany|jermany
 portugal|portugle
 latvia|letvia
 croatia|kroatia
+france|frans
+italy|itly
+spain|spane
+portugal|portagul
+greece|grees
+austria|ostria
+hungary|ungary

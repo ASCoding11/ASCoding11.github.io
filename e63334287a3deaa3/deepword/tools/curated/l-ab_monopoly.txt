@@ -222,3 +222,5 @@ Tennessee|tenessee avenue|tenessee
 Pennsylvania|pencilvania|pensylvania avenue|pensylvania
 Pennsylvania Railroad|pensylvania railroad
 Boardwalk|broadwalk
+Jail|gaol|jale
+Ventnor|ventner

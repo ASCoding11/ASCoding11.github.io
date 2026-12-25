@@ -2,40 +2,103 @@ prompt: 1405 | Name an animal with exactly seven letters in its name
 
 [said]
 Giraffe
-Leopard
 Gorilla
+Leopard
 --- 3
 Dolphin
-Penguin
-Ostrich
-Cheetah
 Panther
+Cheetah
+Penguin
 Hamster
 Chicken
+Sea lion
 --- 10
-Raccoon
+Ostrich
+Octopus
 Lobster
+Raccoon
 Buffalo
-Pelican
-Opossum
-Lioness
-Mustang
 Peacock
 Rooster
 Meerkat
-Catfish
-Octopus
 Sparrow
-Tadpole
+Pelican
 Vulture
-Wallaby
+Catfish
 Warthog
+Wallaby
+Mustang
+Opossum
+Lioness
+Tadpole
+Gazelle
+Blue jay
+--- 30
+Ladybug
+Cricket
+Seagull
+Axolotl
+Narwhal
+Manatee
+Piranha
+Bulldog
+Pit bull
+Mammoth
 Tigress
 Polecat
-Mammoth
---- 30
+Echidna
+Caribou
+Barn owl
+Terrier
+Shih tzu
+Mastiff
+Fire ant
+Firefly
+Termite
+Red wolf
+Red deer
+Swallow
+Sea star
+Fur seal
+Muskrat
+Mole rat
+Koi fish
+Sea slug
+Lemming
+Herring
+Sardine
+Anchovy
+Halibut
+Haddock
+Sawfish
+Sunfish
+Sea bass
+Wildcat
+Wild dog
+Sand cat
+Caracal
+Macaque
+Kestrel
+Buzzard
+Mallard
+Monarch
+Tilapia
+Snapper
+Grouper
+Red kite
+Sun bear
+Gosling
+Crawdad
+Bush dog
+Army ant
+Bullock
+Mud crab
 
 [gem]
 Gerenuk
 Bittern
 Wryneck
+
+[drop]
+cobb 500
+ross 308

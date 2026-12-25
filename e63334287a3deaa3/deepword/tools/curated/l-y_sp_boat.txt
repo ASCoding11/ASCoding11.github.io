@@ -338,6 +338,7 @@ Airboat racing|airboat|airboating
 punting|punt
 paddling|paddle
 Solo sailing|single handed yacht racing
+canoeing|kanoeing
 
 [drop]
 tournament fishing

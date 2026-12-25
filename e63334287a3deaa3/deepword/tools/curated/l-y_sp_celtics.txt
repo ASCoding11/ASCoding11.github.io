@@ -155,6 +155,16 @@ Dan Dickau|dickau
 Chris Cenac Jr.|cenac
 Todd Day|day
 Allan Ray|ray
+Kyrie Irving|kyri
+Shaquille O'Neal|shaq oneal|shaqueal oneal|shaq o neil
+Rajon Rondo|playoff rondo
+Isaiah Thomas|isiah thomas
+Derrick White|derek white
+Jrue Holiday|drew holiday|true holiday|drew holliday
+Kristaps Porzingis|kristaps|christaps porzingis
+Robert Parish|rob parish
+Danny Ainge|daniel ainge
+Terry Rozier|rosier
 
 [drop]
 brad stevens

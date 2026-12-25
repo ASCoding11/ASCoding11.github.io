@@ -1,0 +1,4 @@
+prompt: 113 | Name a pasta shape
+
+[drop]
+rotelline

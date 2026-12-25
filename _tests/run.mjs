@@ -53,6 +53,7 @@ async function once(browser, site, j, name) {
   clearTimeout(timer); await t.close(); return t;
 }
 
+process.on('SIGTERM', () => process.exit(143));   // (stopped from outside: say nothing more. Playwright would only close the browser, and every test left would "fail")
 const sound = {};   // --prove: the unbroken game has to pass the same test first
 const times = +opt.times || 1, queue = [], results = [], plain = await serve(), T0 = Date.now();
 for (let i = 0; i < times; i++) for (const j of jobs) queue.push({ ...j, run: i });
@@ -66,7 +67,7 @@ async function worker() {
       const B = j.brk; let hit = 0; const patch = {}; const file = (specs[j.g].dir ? specs[j.g].dir + '/' : '') + (B.file || 'index.html'), rel = path.posix.normalize((await import('./lib/site.mjs')).dirOf(j.g) + '/' + file);
       patch[rel] = s => { const n = s.split(B.find).length - 1; hit = Math.max(hit, n); return s.split(B.find).join(B.put); };
       const test = B.test || 'shared', first = await (sound[[j.g, test, j.size]] ||= once(b, plain, j, test)), site = await serve(patch), t = await once(b, site, j, test); site.close();
-      why = first.why.length ? ['the test fails without breaking anything: ' + first.why[0]] : !hit ? [`the line to break is no longer in ${file}: update this proof`] : t.why.length ? [] : ['the game was broken on purpose and the test did not notice']; note = t.why[0] || '';
+      why = first.why.length ? ['the test fails without breaking anything: ' + first.why[0]] : !hit ? [`the line to break is no longer in ${file}: update this proof`] : t.why.length ? (/has been closed|Target closed|^took more than/.test(t.why[0].replace('stopped: ', '')) ? ['the run was cut off, so this proves nothing: ' + t.why[0]] : []) : ['the game was broken on purpose and the test did not notice']; note = t.why[0] || '';
     } else { let t = await once(b, plain, j, j.name); why = t.why; note = t.log.join(', '); }
     // faults that are on the bug list already (`known` in the game's file) are named but don't fail the run: only something new does
     let known = []; if (j.kind !== 'prove') { const K = (specs[j.g].known || []).filter(k => (!k.size || k.size === j.size) && (!k.test || k.test === j.name)); known = K.filter(k => why.some(w => w.includes(k.has))); why = why.filter(w => !K.some(k => w.includes(k.has))); }

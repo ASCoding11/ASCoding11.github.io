@@ -219,3 +219,5 @@ King Arthur: Legend of the Sword|king arthur movie
 Prince of Persia: The Sands of Time|sands of time
 The Chronicles of Narnia: Prince Caspian|narnia prince caspian|narnia 2
 Mary, Queen of Scots|mary queen of scotts
+The Princess and the Frog|princess frog
+The Little Prince|the little prinse

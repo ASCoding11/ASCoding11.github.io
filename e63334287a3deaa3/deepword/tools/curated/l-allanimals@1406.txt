@@ -3,35 +3,86 @@ prompt: 1406 | Name an animal with exactly eight letters in its name
 [said]
 Elephant
 Kangaroo
-Antelope
---- 3
-Squirrel
 Tortoise
+--- 3
 Hedgehog
-Dinosaur
-Anteater
-Chipmunk
+Squirrel
+Antelope
 Flamingo
+Dinosaur
+Red panda
+Chipmunk
 --- 10
+Anteater
 Reindeer
 Starfish
-Mongoose
 Platypus
 Goldfish
 Scorpion
 Mosquito
-Porpoise
 Seahorse
-Aardvark
 Stingray
-Bluebird
+Capybara
+Mongoose
+Aardvark
+Honey bee
+Sea otter
+Porpoise
 Pheasant
 Anaconda
-Cockatoo
+Wild boar
 Cardinal
+Tree frog
+--- 30
+Bluebird
+Cockatoo
 Lionfish
 Monkfish
 Barnacle
+Fruit bat
+Bullfrog
+Gray wolf
+King crab
+Pangolin
+House cat
+House fly
+Fruit fly
+Crayfish
+Parakeet
+Terrapin
+Dormouse
+Harp seal
+Grey seal
+Snowy owl
+Lovebird
+Starling
+Blobfish
+Duckling
+Ladybird
+Stick bug
+Stink bug
+Labrador
+Doberman
+Malamute
+Sheepdog
+Cave bear
+Moon bear
+Dire wolf
+Sea snail
+Sea snake
+Rat snake
+Brown rat
+Black rat
+Horsefly
+Mealworm
+Blue crab
+Sea eagle
+Wood duck
+Sturgeon
+Shoebill
+Kinkajou
+Wallaroo
+Wild goat
 
 [gem]
 Escargot
@@ -39,3 +90,8 @@ Tamandua
 bateleur
 chochito
 crevalle
+
+[drop]
+guinea pig
+tsetse fly
+fennec fox

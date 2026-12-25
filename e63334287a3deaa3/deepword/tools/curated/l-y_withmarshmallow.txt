@@ -327,6 +327,13 @@ chocolate cream pie|cream pie|chocolate cream pies
 key lime pie|keylime pie
 Bubble waffle sundae|bubble waffle|egg waffle
 charleston chew|charlston chew
+pie|pye|piee|pei
+peeps|peps
+jello|jelo|gello
+cupcakes|kupcakes
+fudge|fuge|fudg
+ice cream|ice creme|icream
+parfait|parfay|parfet|parfate
 
 [drop]
 teacake|toasted teacake

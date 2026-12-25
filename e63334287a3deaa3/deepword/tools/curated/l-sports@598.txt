@@ -56,6 +56,7 @@ ski jumping
 mountaineering
 caving
 zip lining
+roller skating
 
 [gem]
 camogie
@@ -628,3 +629,11 @@ snowmobile
 longboard
 water rafting
 downhill biking
+roller skating
+speed skating
+tee ball
+Tractor pulling
+canoeing
+Volcano Boarding
+triathlon
+wakeboarding

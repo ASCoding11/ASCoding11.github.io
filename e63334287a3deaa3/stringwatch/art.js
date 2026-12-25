@@ -9,7 +9,7 @@ const SW = window.SW, LAY = SW.LAY, A = SW.art = {}, PI = Math.PI;
 let sd = 11; const rn = (a, b) => { sd = (sd * 16807) % 2147483647; const r = (sd - 1) / 2147483646; return a == null ? r : a + (b - a) * r; };
 SW.FACE = 0.4;   // how much of a head one face picture covers, in metres
 const both = (fn) => { fn(-1); fn(1); };
-function speck(g, w, h, n, a, dark, light) { for (let i = 0; i < n; i++) { g.fillStyle = 'rgba(' + (rn() < 0.6 ? dark || '30,18,8' : light || '255,240,210') + ',' + rn() * a + ')'; const s = 0.6 + rn() * rn() * 3; g.fillRect(rn() * w, rn() * h, s, s); } }
+function speck(g, w, h, n, a, dark, light) { const D = 'rgb(' + (dark || '30,18,8') + ')', L = 'rgb(' + (light || '255,240,210') + ')', was = g.globalAlpha; for (let i = 0; i < n; i++) { g.fillStyle = rn() < 0.6 ? D : L; g.globalAlpha = was * (rn() * a); const s = 0.6 + rn() * rn() * 3; g.fillRect(rn() * w, rn() * h, s, s); } g.globalAlpha = was; }
 function soft(g, x, y, rx, ry, col, a, hard) { g.save(); g.translate(x, y); g.scale(rx, ry); const q = g.createRadialGradient(0, 0, hard || 0, 0, 0, 1); q.addColorStop(0, 'rgba(' + col + ',' + a + ')'); q.addColorStop(1, 'rgba(' + col + ',0)'); g.fillStyle = q; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); }
 function face(g, fn) {
   g.fillStyle = '#fff'; g.fillRect(0, 0, 512, 512); g.save(); g.translate(256, 256); g.scale(512 / SW.FACE, -512 / SW.FACE); g.lineCap = g.lineJoin = 'round'; fn(g); g.restore();

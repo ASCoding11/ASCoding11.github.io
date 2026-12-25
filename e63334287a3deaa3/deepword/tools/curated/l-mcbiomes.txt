@@ -314,3 +314,7 @@ ocean monument|water monument|underwater temple
 desert temple|temple
 mineshaft|abandoned mine|mines
 nether fortress|fort
+the end|the ender
+plains|planes
+ocean|oshean|ocen
+nether fortress|nether fort

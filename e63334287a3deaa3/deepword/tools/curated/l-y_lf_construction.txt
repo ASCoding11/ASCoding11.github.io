@@ -439,6 +439,13 @@ Food truck|taco truck
 Elevator shaft|elevator
 Roof|rooftops
 Scaffolding|scaffold|scaffolds|scafolding
+Crane|crain
+Wood|wodo|wod
+Cement|sement
+Dirt|drit|ditr
+Drill|dril
+Cement mixer|sement mixer
+Dust|dsut
 
 [drop]
 tweezers

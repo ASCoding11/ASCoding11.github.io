@@ -337,7 +337,7 @@ Ham sandwiches
 Peanut butter and jelly sandwich
 Rice pudding
 Pig|roast pig|suckling pig
-Jam|jams|strawberry jam
+Jam|jams|strawberry jam|jamm
 Wolf stew|wolf soup|big bad wolf stew
 Berries|berry|wild berries
 Goodies|basket of goodies|basket of food|grandmas goodies|picnic basket
@@ -407,3 +407,17 @@ worms|how to eat fried worms
 gum|chewing gum|bubble gum
 milk and cookies|cookies and milk
 mock turtle soup|turtle soup
+apple|appl|apel
+pie|pye|piee|pei
+candy|cany|kandy|candee|cady|cndy
+eggs|egs|eggz|egges|eegs
+honey|hony|honie
+cookies|cookys|kookies
+peas|peaz|paes
+carrots|karrots
+cake|cak|kake|caek
+tea|tae
+cheese|cheez|sheese
+pizza|piza|peeza|pzza|pizz
+ice cream|ice creme|icream
+banana|bananana

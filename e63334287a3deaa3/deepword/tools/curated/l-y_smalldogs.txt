@@ -184,6 +184,9 @@ Maltese|bichon maltais
 bolognese|bichon bolognese
 Corgi|pembroke welsh corgi
 Bulldog|english bulldog|british bulldog
+Pug|pugg
+Dachshund|dotson
+Westie|westy
 
 [drop]
 west highland terrier
