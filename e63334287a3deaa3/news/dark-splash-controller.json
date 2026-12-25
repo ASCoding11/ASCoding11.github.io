@@ -1,0 +1,21 @@
+{
+  "kind": "feature",
+  "title": "Dark Splash: play with a controller",
+  "tags": [
+    "Dark Splash"
+  ],
+  "items": [
+    "Playing alone, the pause menu now really stops the monster",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included",
+    "The pause menu lists every button by the name on your own controller",
+    "Keys no longer stick when you switch tabs or use a Cmd shortcut"
+  ],
+  "es": {
+    "Dark Splash: play with a controller": "Dark Splash: juega con un control",
+    "Dark Splash": "Dark Splash",
+    "Playing alone, the pause menu now really stops the monster": "Al jugar en solitario, el menú de pausa ahora detiene de verdad al monstruo",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick when you switch tabs or use a Cmd shortcut": "Las teclas ya no se quedan pulsadas al cambiar de pestaña o usar un atajo con Cmd"
+  }
+}
