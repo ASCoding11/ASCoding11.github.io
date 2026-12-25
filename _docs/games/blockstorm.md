@@ -89,3 +89,9 @@ own gun and on the gun others see. Hits never depend on what is drawn.  **Spanis
 `blockstorm/es.js` (the menus are rebuilt as HTML and translated by lang.js as they appear); the flag and Storm Core
 lines the host sends to the room stay English on the wire and each page shows them in its own language, and gun,
 set, bot and loadout names stay as they are.
+
+**Phones (December 2026):** the sniper's black scope is drawn over the HUD, so while it's up `updateCrosshair()` puts
+`scoped` on `#hud` and the touch buttons, health bars and gun slots go on top of it (touch only). Under 480 px tall the
+start screen drops its headline so Quick match is on the first screen, and the result hides the podium and keeps its
+buttons stuck to the bottom of the panel. `setNetMsg()` scrolls its message into view on touch. Ligatures are off for the
+whole page, because Pixelify Sans joins fl and fi into something like an A.
