@@ -58,7 +58,9 @@ If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the n
 ## Before and after
 
 <!-- fixed -->
-None yet.
+| Game | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |
+|---|---|---|---|---|---|---|---|---|
+| Updraft | 31.0 → 11.4 | 552 → 573 | 20.8 → 35.7 | 18.6 → 24.5 | 60.4 → 36.6 | 70 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
 <!-- /fixed -->
 
 ## The first numbers
