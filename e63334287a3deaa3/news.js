@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.12', title: 'Game sound comes back after you leave the app', kind: 'fix',
+     tags: ['Phones'], items: [
+      'Answer a message or lock your phone in the middle of a game: the sound is there again when you come back.',
+      'Works in every game with sound, with no need to reload.']},
     {date: '2026-12-24', version: '2.188.11', title: 'Bed Battles: the walking stick works on phones', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Push the stick and keep walking. It used to let go after one step.']},

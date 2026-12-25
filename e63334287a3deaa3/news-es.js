@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Game sound comes back after you leave the app": "El sonido de los juegos vuelve después de salir de la app",
+    "Phones": "Móviles",
+    "Answer a message or lock your phone in the middle of a game: the sound is there again when you come back.": "Contesta un mensaje o bloquea el móvil en plena partida: el sonido sigue ahí cuando vuelves.",
+    "Works in every game with sound, with no need to reload.": "Funciona en todos los juegos con sonido, sin tener que recargar.",
     "Bed Battles: the walking stick works on phones": "Bed Battles: la palanca para caminar funciona en el móvil",
     "Bed Battles": "Bed Battles",
     "Push the stick and keep walking. It used to let go after one step.": "Empuja la palanca y sigue caminando. Antes se soltaba al primer paso.",
