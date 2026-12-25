@@ -484,7 +484,8 @@
   function cells(list) {
     var Q = {}, l = []; list.forEach(function (o) { (o.boxes || []).forEach(function (b) { var x = Math.floor(b.x / 128), z = Math.floor(b.z / 128), q = x + '_' + z; if (!Q[q]) l.push(Q[q] = { x: x * 128 + 64, z: z * 128 + 64, b: [], in: null }); Q[q].b.push(b); }); }); return l;
   }
-  function drop(m) { var h = m.userData.thin; if (h) { thins.splice(thins.indexOf(h), 1); h.near.dispose(); } L.root.remove(m); m.geometry.dispose(); }
+  function drop(m) { var h = m.userData.thin; if (h) { thins.splice(thins.indexOf(h), 1); h.near.dispose(); h.list.forEach(function (o) { if (o.home === h) o.home = null; }); }   // (what still points at it keeps all its lists in memory)
+    L.root.remove(m); m.geometry.dispose(); }
   function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; }   // a detail, and what was solid in it
   // What one part has made by hand no other part's list makes again (o.rows: the list a group is made from, one line for each of its cuts and details); between two lists the first wins
   function once() {
@@ -532,7 +533,7 @@
   function close(o) { return R.qname === 'low' ? o.near * 0.6 : o.near; }   // metres from which its close work is there (on Low nearer: fewer to build and to draw)
   function leave(q) {
     if (job && (job.q === q || q.list.indexOf(job.o) >= 0)) { job.k.free(); job = null; }
-    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = null; });
+    q.list.forEach(function (o) { away(o); if (o.i != null && o.i < MAXN - 1) { near(o.i, false); free.push(o.i); } o.i = null; o.on = false; o.boxes = o.cityRoofs = o.tops = o.low = null; });
     if (q.mesh) { drop(q.mesh); q.mesh = null; } q.cells.forEach(function (c) { if (c.in) RP.W.drop(c.in); L.cells.splice(L.cells.indexOf(c), 1); }); q.cells = []; q.state = 0;
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them

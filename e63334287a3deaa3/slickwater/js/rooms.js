@@ -346,7 +346,7 @@
   function fold(r, on) {
     var wh = r.def.whole, o = RP.Landmarks && RP.Landmarks.by && RP.Landmarks.by[r.def.landmark], F = r.folds || (r.folds = []), h = r.fronts[0], w = h.w / 2 + 0.2, hl = r.def.hall; if (!o) { r.found = r.fronts.length; return; }
     function one(key, g, X, a, b, done) {
-      if (!g || F.some(function (f) { return f.key === key; })) return; if (!X || !g.attributes.position.array) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var P = g.attributes.position.array, L = [], i, k, q, lo, ok;
+      if (!g || F.some(function (f) { return f.key === key; })) return; var P = X && RP.numbers(g.attributes.position); if (!P) { console.warn('the front of ' + r.def.landmark + ' stays shut'); return; } var L = [], i, k, q, lo, ok;
       if (wh) for (i = a; i < b; i += 3) { if (X[i] === X[i + 1] && X[i] === X[i + 2]) continue; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = q.x > wh[0] && q.x < wh[1] && q.z > wh[2] && q.z < wh[3] && P[X[i + k] * 3 + 1] < wh[4]; } if (ok) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       else for (i = a; i < b; i += 3) { lo = 9; ok = true; for (k = 0; k < 3 && ok; k++) { q = r.loc(P[X[i + k] * 3], P[X[i + k] * 3 + 2]); ok = Math.abs(q.z) < (hl ? 0.8 : 0.16) && Math.abs(q.x) < w && P[X[i + k] * 3 + 1] < h.h + (hl ? 0.12 : 0.7); lo = Math.min(lo, P[X[i + k] * 3 + 1]); } if (ok && (hl || lo < 0.6)) { L.push([i, X[i + 1], X[i + 2]]); X[i + 1] = X[i + 2] = X[i]; } }
       F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();

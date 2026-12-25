@@ -531,6 +531,7 @@
       city/cuts
       city/railcut
       city/ramps
+      city/bridgemouth
       city/yards
       city/rooftops
       city/boards

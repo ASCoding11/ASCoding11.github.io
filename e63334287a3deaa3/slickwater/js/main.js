@@ -55,15 +55,16 @@
     var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
       if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
       // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes; and what the first picture is drawn with is built)
-      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) && (t - t1 > 20000 || !R.ahead(null)) || t - t0 > 40000 && !(held && lacks(x, z))) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
+      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) && (t - t1 > 20000 || !R.ahead(null)) || t - t0 > 40000 && !(held && short() && (t - t0 < 90000 || navigator.onLine === false))) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   // in play a street can still be on its way: a weak signal, a slow phone, a fast car. Without this you drove on over water and through the houses. The game stands still until it is
-  // there: 0.3 s in the picture, after that behind the dark. (tests that step the game by hand ask for it: RP.waits)
-  var gapT = 0, held = false;
-  function lacks(x, z) { return RP.City.listed(x, z) && !RP.City.at(x, z); }
+  // there: 0.3 s in the picture, after that behind the dark. A file that has not come in ninety seconds with a connection is not there: on without it. (tests that step the game by hand ask for it: RP.waits)
+  var gapT = 0, held = false, never = {};
+  function lacks(x, z) { return RP.City.listed(x, z) && !RP.City.at(x, z) && !never[RP.City.key(x, z)]; }
+  function short() { return lacks(focus.x, focus.z) || lacks(focus.x + focus.vx * 0.7, focus.z + focus.vz * 0.7); }
   function gap(dt) {
-    if (RP.test && !RP.live && !RP.waits || !RP.City.count || RP.Switch && RP.Switch.busy) return false; if (!lacks(focus.x, focus.z) && !lacks(focus.x + focus.vx * 0.7, focus.z + focus.vz * 0.7)) { gapT = 0; return false; }
-    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; held = G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { held = G.loading = false; acc = 0; sound(); dark(false); }); return true;
+    if (RP.test && !RP.live && !RP.waits || !RP.City.count || RP.Switch && RP.Switch.busy) return false; if (focus.y < -4 || !short()) { gapT = 0; return false; }
+    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; held = G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); held = G.loading = false; acc = 0; sound(); dark(false); }); return true;
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;

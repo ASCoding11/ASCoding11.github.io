@@ -28,7 +28,8 @@ from there up to 110th it is the City's own shapes with general fronts, plainly 
 **Never export all tiles again** (40 MB in the repo's history each time): single buildings are put right with
 `tools/city/fixes/*.json` and `fixes.py`, and `tools/photos/byaddress.py` puts 1,866 of them beside a street photograph
 (looked at only, never in the repo). **Where it ends:** Manhattan is all there is. The four East River bridges
-can be driven up to the middle, where City Patrol has shut them (`js/sets/bridges.js`; `js/here.js` says so on the
+can be driven up to the middle, where City Patrol has shut them (`js/sets/bridges.js`; the street in
+front of their roadways is `js/city/bridgemouth.js`; `js/here.js` says so on the
 way up, at the fence and on the water), the four road tunnels are shut at their mouths (`js/sets/tunnels.js`),
 streets that leave the map are closed off (`js/city/edges.js`), and a current brings swimmers and boats back.
 

@@ -411,7 +411,7 @@ quad(k, [x0 + nx * a, y - h, z0 + nz * a], [x1 + nx * a, y - h, z1 + nz * a], [x
     var o, e, j; for (i = 0; i < 5; i++) { var a = A[i], arr = new a[1](k.n * a[3]); arr.set(k[a[2]].subarray(0, arr.length)); if (i % 2) yield 0; g.setAttribute(a[0], new T.BufferAttribute(arr, a[3], !!a[4])); }
     var X = k.n > 65535 ? new Uint32Array(k.X.length) : new Uint16Array(k.X.length); for (o = 0; o < X.length; o += 21000) { for (e = Math.min(X.length, o + 21000), j = o; j < e; j++) X[j] = k.X[j]; yield 0; } g.setIndex(new T.BufferAttribute(X, 1));
     var P = g.attributes.position.array, b = [1e9, 1e9, 1e9, -1e9, -1e9, -1e9]; for (o = 0; o < P.length; o += 21000) { for (e = Math.min(P.length, o + 21000), j = o; j < e; j += 3) { if (P[j] < b[0]) b[0] = P[j]; if (P[j] > b[3]) b[3] = P[j]; if (P[j + 1] < b[1]) b[1] = P[j + 1]; if (P[j + 1] > b[4]) b[4] = P[j + 1]; if (P[j + 2] < b[2]) b[2] = P[j + 2]; if (P[j + 2] > b[5]) b[5] = P[j + 2]; } yield 0; }
-    g.boundingBox = new T.Box3(new T.Vector3(b[0], b[1], b[2]), new T.Vector3(b[3], b[4], b[5])); g.boundingSphere = g.boundingBox.getBoundingSphere(new T.Sphere()); return g;
+    g.boundingBox = new T.Box3(new T.Vector3(b[0], b[1], b[2]), new T.Vector3(b[3], b[4], b[5])); g.boundingSphere = g.boundingBox.getBoundingSphere(new T.Sphere()); return RP.upOnly(g);
   }
   // Its trees, plants and benches go to the pool by blocks of 128 m (four of the pool's own squares), one a frame: the Battery's five thousand at once took 10 ms.
   function* blocks(p) {
