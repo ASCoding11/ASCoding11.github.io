@@ -292,6 +292,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
   #teams{grid-template-columns:1fr 1fr}
   .lbopts{grid-template-columns:1fr}
 }
+@media (max-width:560px){.qzRow #room{flex:1 0 100%!important}}   /* Quizstream has a third button in the room row: the code gets its own line */
 @media (max-width:560px){#resTable th:nth-child(4),#resTable td:nth-child(4){display:none}.card{padding:18px 16px 14px}.logo{font-size:38px}}
 @media (max-height:560px){#tower li:nth-child(n+9):not(.me):not(.gap){display:none}}
 
@@ -501,7 +502,7 @@ let COS=null;
 // driven through (no car-to-car contact), and every quiz race is on the Quizstream Speedway, a track only quiz mode
 // has. Without ?quiz=1 nothing is loaded and the game is unchanged.
 const QUIZ_ON=/[?&]quiz=/.test(location.search);let QUIZ=null;
-const QUIZ_V=4;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
+const QUIZ_V=5;   // bump with every Quizstream change: it is in quiz.js's address (and the Quizstream page's v= for this page), so no browser keeps an old copy
 // Grand Prix weekend and Championship (weekend.js, see README): qualifying, a season, tyres, pit stops, jump starts and
 // flags, for one player. The file is fetched when one of them is opened. Its sessions run in mode 'gp' and have race.gp;
 // every hook here is `if(race.gp)` or reads a number only weekend.js sets on a car (c.tg tyre grip, c.pit in the pit lane,
@@ -2901,7 +2902,8 @@ function startPractice(){
   beginRaceView();
 }
 // ---------- online ----------
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg');if(QUIZ_ON&&err)t=t.replace(', or play Practice','');   // there is no practice in Quizstream
+  m.textContent=t;m.classList.toggle('err',!!err)}
 // A party launch (party.js, Play together) opens a room named p + 6 characters from party.js's own alphabet. Those
 // races are for the party's people only: just their cars, no bots, whoever hosts.
 function isPartyRoom(r){return /^p[a-hjkmnp-z2-9]{6}$/.test(sanitizeRoom(r))}
@@ -3206,6 +3208,9 @@ if(QUIZ_ON){
   // (style.display, not hidden: the page's CSS gives some of these a display of their own)
   for(const el of [$('ers').querySelector('small'),$('ersBar'),$('boostTag'),$('tbo')])el.style.display='none';
   document.querySelectorAll('dt[data-kb="boost"],dt[data-kb="pit tyre"]').forEach(dt=>{dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'});
+  // the touch list on phones: the same, and there are no ghosts either
+  document.querySelectorAll('.keys.tk dt').forEach(dt=>{if(/^(BOOST|TURBO|👻)$/.test(dt.textContent.trim())){dt.style.display='none';if(dt.nextElementSibling)dt.nextElementSibling.style.display='none'}});
+  $('room').parentNode.classList.add('qzRow');   // quiz.js puts a third button here
   prefs.track=QUIZ_TRACK;   // not saved: Slipstream itself keeps the track you last picked
   $('trackSel').hidden=true;$('lbTrackSel').parentNode.hidden=true;$('diffSeg').parentNode.hidden=true;   // one track, no bots
   loadScript('../quizstream/quiz.js?v='+QUIZ_V).then(()=>{

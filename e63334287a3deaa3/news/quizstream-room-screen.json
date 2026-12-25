@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Quizstream: the room screen fits on phones",
+  "tags": [
+    "Quizstream"
+  ],
+  "items": [
+    "On an upright phone you can see the whole room code, not just its first letter.",
+    "If the game can't connect, it no longer tells you to play a Practice that Quizstream doesn't have."
+  ],
+  "es": {
+    "Quizstream: the room screen fits on phones": "Quizstream: la pantalla de la sala cabe en el móvil",
+    "Quizstream": "Quizstream",
+    "On an upright phone you can see the whole room code, not just its first letter.": "Con el móvil en vertical se ve el código de sala entero, no solo la primera letra.",
+    "If the game can't connect, it no longer tells you to play a Practice that Quizstream doesn't have.": "Si el juego no puede conectarse, ya no te manda a jugar una práctica que Quizstream no tiene."
+  }
+}

@@ -516,7 +516,7 @@ function progress(o){
   const waitMs=2000-(Date.now()-lastPush);
   if(waitMs<=0)go();else pushT=setTimeout(go,waitMs);
 }
-const GAME_V=4;   // keep in step with QUIZ_V in ../slipstream/index.html
+const GAME_V=5;   // keep in step with QUIZ_V in ../slipstream/index.html
 function startRace(together){
   const n=readName($('name2'));
   if(!n){$('name2').focus();return say('setMsg','Type your name first, so the class board knows who you are.',true)}
