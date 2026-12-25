@@ -565,7 +565,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Graphics:** Low / Medium / High in Settings (phones start on Low, computers on Medium), plus `autores.js`. Low
   also halves the sparkle and confetti pools. Each building is folded into a few shapes when it is built
   (`buildStruct`, `M.bake`; roofs and moving parts stay apart, so mark new ones), and cars more than 34 m away (24 m
-  on phones) swap to one shape each (`M.lod`).
+  on phones) swap to one shape each (`M.lod`). `T.warm` (tycoon.js) gets every material ready before play;
+  only the old barn, which is its own scene, makes its own on first opening.
 - **Touch.**
   - `body.touch` is set at load on a phone or tablet, or on the first touch. It shows a left stick and Use/Jump on
     foot, and Gas/Brake/Drift/Reset/Exit when driving.

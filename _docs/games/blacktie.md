@@ -147,8 +147,11 @@ after the clips go through `rotWorld`; `endMove` takes a name or a pattern (`/^j
 14_01), a front kick (135_04), a baseball swing for the bat, the nine iron and the pry bar (124_07: both hands on
 the handle, the whole body turning through, facing forward at contact), an overhead chop for the claw hammer and the
 cane knife (80_71), a straight thrust for the knife; each strike's clip is time-warped so its moment of contact
-lands a frame after the move's hit window opens, when the combat code deals the blow (`contactT`), and the striking
-hand or foot is pulled onto a victim in reach around then. Punches, chops and thrusts play over the upper body, so
+lands a frame after the move's hit window opens, when the combat code deals the blow (`contactT`). The clip's own mark
+is where the hand is furthest from the hips; a swung blow is past its man by then, so the cross, hook, uppercut and gun
+whip name their own moment (`at`). The striking hand or foot is pulled onto a victim in reach around then: a fist so that
+the knuckles touch the skin and don't sink in, the chest leaning in as far as the arm is short, and whoever is struck
+stays put for that one frame (`kb.hold`), because the hit pause holds it on the screen. Punches, chops and thrusts play over the upper body, so
 they work on the move; the kick and the swing take the whole body. Motion capture records no roll of the wrist, so a
 one-handed weapon is steered at the wrist from wind-up through contact to follow-through (`WD`, `_wristAim`). The
 gun whip (yours and the guards') is a wound-up swing from the hip across the head (`slash`), and with a long gun in
@@ -221,7 +224,8 @@ you were last seen, the rest to the cover round it, wider the longer it lasts, a
 then. Without a gun in your hands those beside you fight with their hands too, one at a time (`fists`, `strike`,
 `blow`; numbers in `AI.TUNE.fist`): each blow is drawn back for about half a second to three quarters, a ring closes
 on the man who strikes, and it can be met with a blow of your own that stops him, or dodged (Space), which opens him
-for a counter worth double (`RP.Player.slipped`). Hitting the same man without a pause makes him block. Your blows
+for a counter worth double (`RP.Player.slipped`). Hitting the same man without a pause makes him block. A gun you walk over
+in a fight or between two of your own blows goes into the kit, not into your hands (`takeWeapon`). Your blows
 go for the man you push towards or look at (`foeFor` in `player.js`), you keep facing him, and the camera steps back
 and to the side so that he isn't hidden behind you (`C.brawl`). Whoever joins later (`AI.arrive`, reinforcements)
 starts on a spot neither you nor the camera can see, never against a wall (they were pushed into view from there).
@@ -247,7 +251,9 @@ F gets in and out (out at sea there is no wall round the map: a current turns th
 back, `W.edge` in `world.js`), arcade handling, a chase camera, one-handed guns and SMGs fire from the driver's
 seat, also at whoever is behind (over the right shoulder); map data can list them in `RP.map.vehicles`. Their
 shapes, and those of the small boats, scooters, van and coach standing about, are made in code in `cars.js` and
-`craft.js`. Boats ride the sea's real swell (`RP.Sea.ride`), and the launch stops at walls, piers, moored boats and
+`craft.js`. At speed a wheel's windows, slots or fins melt into a smooth ring (`BLUR`, `C.spinBlur`: a ring that
+doesn't turn, over each wheel, in the colour they come to on average); without it they stood still or ran backwards.
+Boats ride the sea's real swell (`RP.Sea.ride`), and the launch stops at walls, piers, moored boats and
 the beach; a wake and whatever falls in leave froth and rings on the water (`S.wake`, `S.ring`, `F.splash`).
 
 **Getting in and out** (`aboard.js`; what it does is written at its top): everybody, bystanders and Halcyon's men

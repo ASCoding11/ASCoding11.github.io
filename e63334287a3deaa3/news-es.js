@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stackfall: calmer with reduced motion": "Stackfall: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the board no longer shakes on hard drops.": "Si tu dispositivo está configurado para reducir el movimiento, el tablero ya no tiembla con las caídas rápidas.",
+    "Stackfall": "Stackfall",
+    "Tower Defense: calmer with reduced motion": "Tower Defense: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.": "Si tu dispositivo está configurado para reducir el movimiento, el mapa ya no tiembla y la vista del menú se queda quieta.",
+    "Tower Defense": "Tower Defense",
     "Melon Merge: calmer with reduced motion": "Melon Merge: más calma con movimiento reducido",
     "If your device is set to reduce motion, the box no longer shakes or flashes on big merges.": "Si tu dispositivo está configurado para reducir el movimiento, la caja ya no tiembla ni destella con las grandes fusiones.",
     "Melon Merge": "Melon Merge",
