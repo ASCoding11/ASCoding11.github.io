@@ -60,6 +60,7 @@
     'Plain': 'Liso', 'Stripe': 'Franja', 'Twin stripes': 'Dos franjas', 'Two-tone': 'Dos tonos', 'Pattern': 'Diseño', 'Stripe colour': 'Color de la franja',
     'Stripe colour {n}': 'Color de la franja {n}', 'Rims': 'Llantas', 'Name': 'Nombre', 'Neon': 'Neón', 'Smoke': 'Humo', 'Flame': 'Llama', 'Rainbow': 'Arcoíris',
     // runs and results
+    'go,': 'acelerar,', 'brake, left stick steer,': 'frenar, palanca izquierda girar,', 'air brake,': 'freno de aire,', 'restart,': 'reiniciar,', 'back to the checkpoint,': 'volver al punto de control,', 'camera,': 'cámara,', 'pause.': 'pausa.', 'Steer': 'Girar',
     'Air brake': 'Freno de aire', 'In the air: stop the car turning and level it for the landing (the brake does it too)': 'En el aire: frena los giros y endereza el auto para caer (el freno también lo hace)',
     'Start the run again from the start': 'Empieza la vuelta otra vez desde la salida', 'Back to checkpoint': 'Volver al punto de control', 'The clock keeps running': 'El reloj sigue corriendo',
     'Brake / reverse': 'Frenar / marcha atrás', 'Drive': 'Manejo', 'Run': 'Vuelta', 'Sound on / off': 'Sonido sí / no',
