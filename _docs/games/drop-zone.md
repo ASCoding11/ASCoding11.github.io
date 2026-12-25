@@ -454,6 +454,11 @@ over to its next shot (`useHeld`). So every gun fires at the same pace at 24, 30
 before, an SMG held down fired 10 shots a second at 30, 12 at 60 and 13.3 at 144. Bots keep their own timing, and what the
 shot target's browser accepts (`acceptHit`) still goes by `rate`.
 
+**Computer screen (December 2026):** the menu puts each label beside its buttons and the name on one line (`#menu` under
+`(hover:hover) and (pointer:fine)`), so Quick match, Play in room and Practice are on the first screen in every mode and
+both languages from a 1280 × 665 window up; under 760 px high the intro goes, because the mode's text says the same. A
+name too long for its hotbar slot shrinks (`fitSlotName`, no smaller than 8.5 px; 6.5 on a phone) instead of being cut.
+
 **Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
 `#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the
 time (`#hud.building`). A computer keeps them in the hotbar; their places are under `body.touch`, because a bare

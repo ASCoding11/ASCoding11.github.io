@@ -90,6 +90,7 @@ button:disabled{opacity:.5;cursor:default}
 #vitals{position:absolute;left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:6px;width:min(310px,38vw);padding:8px 12px 10px;background:var(--panel);border-radius:8px}
 .bar.hp .num{font-size:34px;width:58px} .bar.hp .track{height:20px}
 .bar.sh .num{font-size:20px;width:58px} .bar.sh .track{height:11px}
+body:not(.touch) .bar .num{width:66px}   /* (100 is wider than 58 and ran into the bar) */
 #vitals.low .bar.hp .fill{background:var(--bad)} #vitals.low #hpNum{color:var(--bad)}
 .bar{display:flex;align-items:center;gap:8px}
 .bar .num{width:44px;text-align:right;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,.6)}
@@ -107,6 +108,7 @@ button:disabled{opacity:.5;cursor:default}
 #slots.building .slot.build{display:flex}
 #slots.building .slot.scrap{border-color:var(--sun);box-shadow:inset 0 0 0 1px var(--sun)}
 .slot.scrap b{position:absolute;right:7px;top:5px;font-size:30px;font-weight:800;line-height:1;color:#ffd79a;font-variant-numeric:tabular-nums;text-shadow:0 2px 2px rgba(0,0,0,.6)}
+.slot.scrap b.long{font-size:23px;top:8px}
 .slot.scrap .nm{color:#f2d29b;letter-spacing:.1em}
 .slot.scrap.low{border-color:var(--bad)} .slot.scrap.low b{color:#ff9a8a}
 .slot.build .am{color:#ffd79a}
@@ -192,6 +194,18 @@ button:disabled{opacity:.5;cursor:default}
   #menu .title{font-size:50px} #menu .lede{font-size:15px}
   #lobby .menu-inner{gap:8px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px} #lobby .title{font-size:34px!important} #lobby .title br{display:none} #lobby .title span{margin-left:.3em} #lobby .plist{max-height:24vh}
 }
+/* a computer: each label beside its buttons and the name of the game on one line, so Quick match, Play in room and Practice are
+   all on the first screen, also in a small laptop's window (they were below it) */
+@media (min-width:900px) and (min-height:521px) and (hover:hover) and (pointer:fine){
+  #menu .menu-inner{width:min(660px,100%);padding-inline:clamp(24px,5vw,64px) 24px;padding-block:28px 24px;gap:12px}
+  #menu .m-head{gap:9px} #menu .title{font-size:min(66px,6.6vw)} #menu .lede{font-size:16px;max-width:none}
+  #menu .group:has(>.label),#menu .m-head .field{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px 14px;align-items:center}
+  #menu .group:has(>.label){padding-top:12px} #menu .group:has(>.label)>:not(.label){grid-column:2}
+  #menu .group>.label{grid-area:1/1;letter-spacing:.1em} #menu .m-head .label{letter-spacing:.1em}
+  #menu .group:has(>.label) .row{flex-wrap:nowrap} #menu .group:has(>.label) .row>span,#menu .group:has(>.label) .msg{font-size:14px!important;line-height:1.3}
+  #menu .m-head .text,#menu .group .text{padding-block:7px}
+}
+@media (min-width:900px) and (min-height:521px) and (max-height:760px) and (hover:hover) and (pointer:fine){#menu .lede{display:none}}   /* (the mode's own text says it too) */
 .label{font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-dim);font-weight:700}
 .group{display:flex;flex-direction:column;gap:10px;padding-top:14px;border-top:1px solid var(--line)}
 .text{background:rgba(0,0,0,.35);border:1px solid var(--line);color:var(--ink);font:600 19px var(--f-hud);padding:9px 12px;min-width:0;width:100%;letter-spacing:.03em;border-radius:5px}
@@ -312,7 +326,7 @@ body.touch .fc-hint{display:none}
 }
 @media (max-width:960px){
   body:not(.touch) .slot{width:54px;height:54px} body:not(.touch) .slot .nm{font-size:11px} body:not(.touch) .slot.scrap{width:78px} body:not(.touch) .slot.scrap b{font-size:26px} body:not(.touch) .slot .ic{width:46px;height:23px;top:16px}
-  body:not(.touch) #vitals{width:min(250px,34vw)} body:not(.touch) .bar.hp .num{font-size:28px;width:48px} body:not(.touch) .bar.sh .num{width:48px}
+  body:not(.touch) #vitals{width:min(250px,34vw)} body:not(.touch) .bar.hp .num{font-size:28px;width:55px} body:not(.touch) .bar.sh .num{width:55px}
 }
 @media (max-width:820px){
   body:not(.touch) #vitals{bottom:calc(84px + env(safe-area-inset-bottom,0px));width:210px}
@@ -7099,7 +7113,7 @@ function slotLabel(s){if(!s)return[touchUI?'–':T('Empty'),''];const d=WEAP[s.t
 // a weapon's whole name if it fits its slot, else just its type (so the slot always says what kind of gun it is)
 function fitSlotName(el,it){if(it&&WEAP[it.t]&&el.scrollWidth>el.clientWidth+.5){const sh=WEAP[it.t].short;el.textContent=T(sh);
   if(el.scrollWidth>el.clientWidth+.5){const k=sh+' (tight)',v=T(k);if(v!==k)el.textContent=v}}
-  el.style.fontSize='';const sw=el.scrollWidth,cw=el.clientWidth;if(touchUI&&sw>cw+.5)el.style.fontSize=Math.max(6.5,Math.floor(parseFloat(getComputedStyle(el).fontSize)*cw/sw*10)/10)+'px'}   // (a language whose word for the type is longer has a shorter one for the narrowest slots)
+  el.style.fontSize='';const sw=el.scrollWidth,cw=el.clientWidth;if(sw>cw+.5)el.style.fontSize=Math.max(touchUI?6.5:8.5,Math.floor(parseFloat(getComputedStyle(el).fontSize)*cw/sw*10)/10)+'px'}   // (a language whose word for the type is longer has a shorter one for the narrowest slots)
 addEventListener('resize',()=>{lastHud=''});   // the slots change size with the screen: fit the names again
 let tagClock=0;const _tag=new V3(),_tagD=new V3();
 // The line of help while editing: the shape so far, then what to do next. The first time (until your first edit is
@@ -7121,12 +7135,12 @@ function updateHud(dt){
   const key=[Math.ceil(p.hp),Math.ceil(p.sh),p.sel,mode,buildType,p.mats,p.inv.map(x=>x?x.t+x.r+x.n:'-').join(','),p.reloadT>0,w?p.ammo[w.am]:0,p.useT>0,edit?edit.mask:-1,editHold?1:0,editHelp,editRelease].join('|');
   if(key!==lastHud){lastHud=key;
     hud.hpN.textContent=Math.max(0,Math.ceil(p.hp));hud.hpF.style.width=Math.max(0,p.hp)+'%';
-    hud.shN.textContent=Math.ceil(p.sh);hud.shF.style.width=p.sh+'%';if(hud.mats._n!==p.mats){const up=hud.mats._n!=null;hud.mats._n=p.mats;hud.mats.textContent=GM==='cr'?'∞':p.mats;if(up&&!RM&&hud.mats.animate)hud.mats.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:280,easing:'ease-out'})}hud.matsBox.classList.toggle('low',p.mats<COST);hud.slots.classList.toggle('building',mode==='build');$('hud').classList.toggle('building',mode==='build');hud.matsBox.classList.toggle('many',p.mats>99);hudSet(hud.matsNm,'#mn',T(touchUI?(mode==='build'?'Done':'Build'):'Scrap'));   // (the count jumps a little when it changes)
+    hud.shN.textContent=Math.ceil(p.sh);hud.shF.style.width=p.sh+'%';if(hud.mats._n!==p.mats){const up=hud.mats._n!=null;hud.mats._n=p.mats;hud.mats.textContent=GM==='cr'?'∞':p.mats;hud.mats.classList.toggle('long',!touchUI&&GM!=='cr'&&p.mats>99);if(up&&!RM&&hud.mats.animate)hud.mats.animate([{transform:'scale(1.35)'},{transform:'scale(1)'}],{duration:280,easing:'ease-out'})}hud.matsBox.classList.toggle('low',p.mats<COST);hud.slots.classList.toggle('building',mode==='build');$('hud').classList.toggle('building',mode==='build');hud.matsBox.classList.toggle('many',p.mats>99);hudSet(hud.matsNm,'#mn',T(touchUI?(mode==='build'?'Done':'Build'):'Scrap'));   // (the count jumps a little when it changes)
     for(let i=0;i<4;i++){const el=$('slot'+i),it=p.inv[i],[nm,am]=slotLabel(it),ne=el.querySelector('.nm');ne.textContent=nm;el.querySelector('.am').textContent=it&&WEAP[it.t]&&p.sel===i&&p.reloadT>0?T('reload'):am;
       el.querySelector('.rar').style.background=it&&WEAP[it.t]?RARH[it.r|0]:'transparent';slotIcon(el,it?(WEAP[it.t]?it.t:HEALS[it.t]&&HEALS[it.t].sh?'sh':'hp'):'');
       el.classList.toggle('empty',!it);el.classList.toggle('on',mode==='combat'&&p.sel===i);fitSlotName(ne,it)}
     $('vitals').classList.toggle('low',p.hp<=30);
-    $('slotX').classList.toggle('on',mode==='combat'&&p.sel<0);$('slotX').querySelector('.nm').textContent=T(touchUI?'Bar':'Crowbar');slotIcon($('slotX'),'cb');
+    $('slotX').classList.toggle('on',mode==='combat'&&p.sel<0);{const ne=$('slotX').querySelector('.nm'),k=touchUI+'|'+innerWidth;if(ne._k!==k){ne._k=k;ne.textContent=T(touchUI?'Bar':'Crowbar');fitSlotName(ne)}}slotIcon($('slotX'),'cb');
     for(const k of ['wall','floor','ramp']){const el=$('slot'+k);el.classList.toggle('on',mode==='build'&&buildType===k);slotIcon(el,k);el.classList.toggle('cant',p.mats<COST)}
     hud.ammo.innerHTML=w?`<span class="wn" style="color:${RARH[s.r|0]}">${itemLabel(w.id,s.r)}</span><span><b>${s.n}</b><small> / ${GM==='cr'?'∞':p.ammo[w.am]}</small></span>`:'';hud.ammo.hidden=!w;if(w)hud.ammo.classList.toggle('low',s.n<=Math.max(1,w.mag*.25));
     hud.hint.hidden=mode==='combat';if(mode==='build')hud.hint.textContent=T('Build · {b}',{b:T(buildType)})+T(p.mats<COST?' · needs {n} scrap':touchUI?' · hold Place':' · hold to place',{n:COST});
