@@ -117,6 +117,68 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.198.2', title: 'Updraft: messages no longer land on your climber', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'With the phone upright, big messages now sit higher, so you can see your climber while you read them.']},
+    {date: '2026-12-24', version: '2.198.1', title: 'Fastbreak: banners are readable on a sideways phone', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The turbo bar no longer cuts through TIP-OFF, OUT OF BOUNDS and the other big signs.']},
+    {date: '2026-12-24', version: '2.198', title: 'Spire: play with a controller', kind: 'feature',
+     tags: ['Spire'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.197.2', title: 'Tank Duel: spot your tank at a glance on a phone', kind: 'fix',
+     tags: ['Tank Duel'], items: [
+      'YOU stands over your own tank as every round starts',
+      'Hold your phone upright and the score bar still says which side is yours',
+      'Rematch is always in sight after a match, even with your phone sideways']},
+    {date: '2026-12-24', version: '2.197.1', title: 'Hunch: the Enter key reads in full on small phones', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn a small phone sideways and every key shows its whole label']},
+    {date: '2026-12-24', version: '2.197', title: 'Turbo Trail: play with a controller', kind: 'feature',
+     tags: ['Turbo Trail'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.196.2', title: 'Docket keeps up with a full plan', kind: 'fix',
+     items: [
+      'Ticking off a study session is quicker on phones when you have a lot of assignments.']},
+    {date: '2026-12-24', version: '2.196.1', title: 'Forkful: the Ranked switch fits sideways', kind: 'fix',
+     tags: ['Forkful'], items: [
+      'Pick Ranked or Unranked with your phone on its side',
+      'How to play now covers every goal, up to mate in 4']},
+    {date: '2026-12-24', version: '2.196', title: 'Updraft: play with a controller', kind: 'feature',
+     tags: ['Updraft'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.195.4', title: 'Thereabouts: see why a guess was refused', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'On a phone held sideways, the reason now moves into view under your guess']},
+    {date: '2026-12-24', version: '2.195.3', title: 'Asteroid Run: a level map you can read on phones', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'With the phone upright, zone names on the level map no longer cover each other or the levels.']},
+    {date: '2026-12-24', version: '2.195.2', title: 'Word puzzles: Enter does what it says', kind: 'fix',
+     tags: ['Quartets', 'Crosslet', 'Sleight'], items: [
+      'After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.',
+      'Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.',
+      'Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over.']},
+    {date: '2026-12-24', version: '2.195.1', title: 'Flip Rider: the menu fits small phones', kind: 'fix',
+     tags: ['Flip Rider'], items: [
+      'On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.']},
+    {date: '2026-12-24', version: '2.195', title: 'Tumble Trials: play with a controller', kind: 'feature',
+     tags: ['Tumble Trials'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.194.5', title: 'Rimshot: Rematch is right there on a sideways phone', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'On small phones held sideways, the results now show the score, the stats and every button without scrolling.']},
     {date: '2026-12-24', version: '2.194.4', title: 'Spire: the first hints no longer cover your climber', kind: 'fix',
      tags: ['Spire'], items: [
       'With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.',

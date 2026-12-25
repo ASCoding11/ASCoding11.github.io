@@ -34,7 +34,9 @@
       actor.sink = Math.max(0, gait.dip.x); actor.sway = gait.roll.x * .5; actor.quick = S.chg > 0 ? .8 : M.lerp(.78, .68, M.smooth(M.inv(2.6, 4.2, sp)));
     }
     actor.flex = function () {
-      var b = actor.bones, n = gait.nod.x, r = gait.roll.x; if (Math.abs(n) + Math.abs(r) < .002) return; gx.set(1, 0, 0).applyQuaternion(actor.root.quaternion); gz.set(0, 0, 1).applyQuaternion(actor.root.quaternion);
+      // a blow comes out of the shoulders: they draw back first, then go through with it
+      var b = actor.bones, n = gait.nod.x, r = gait.roll.x, p = S.pun, u = p ? p.t / p.at : 9, tw = u < .62 ? -Math.sin(u / .62 * Math.PI) * .42 : u < 1.9 ? Math.sin((u - .62) / 1.28 * Math.PI) * .22 : 0;
+      if (tw) { if (p.c.side === 'l') tw = -tw; RV(b.spine_01, gq.setFromAxisAngle(UP, tw * .4)); RV(b.spine_03, gq.setFromAxisAngle(UP, tw * .6)); RV(b.neck_01, gq.setFromAxisAngle(UP, -tw * .8)); } if (Math.abs(n) + Math.abs(r) < .002) return; gx.set(1, 0, 0).applyQuaternion(actor.root.quaternion); gz.set(0, 0, 1).applyQuaternion(actor.root.quaternion);
       RV(b.spine_01, gq.setFromAxisAngle(gx, n * .6)); RV(b.spine_01, gq.setFromAxisAngle(gz, -r * .6)); RV(b.spine_02, gq.setFromAxisAngle(gx, n * .4)); RV(b.spine_02, gq.setFromAxisAngle(gz, -r * .4)); RV(b.neck_01, gq.setFromAxisAngle(gx, -n * .7)); RV(b.neck_01, gq.setFromAxisAngle(gz, r * .75));
     };
     function stomp(at, k) { Cam.shake(.055 * k); F.puff(at.x, P.pos.y + .04, at.z, 2 * k, { s0: .2, s1: 1.1, speed: 1.2 * k, a: .35, col: [.4, .37, .33], area: .2 }); A().play('stomp', { vol: Math.min(1, .5 * k), rate: M.rnd(.92, 1.06) }); SR.emit('noise', P.pos, 24, P); }

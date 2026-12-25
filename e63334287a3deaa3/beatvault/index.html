@@ -1329,7 +1329,9 @@ var BV = (function () {
   var SAVE = load('beatvault:save', { v: 1, lv: {} });
   var SET = load('beatvault:set', { v: 1, mv: 75, sv: 80, lat: 0, fx: 0, hb: 1 });
   var EDIT = load('beatvault:edit', { v: 1, lv: [] });
-  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('beatvault:set') == null) SET.fx = 1;
+  if (!SAVE.lv || typeof SAVE.lv !== 'object') SAVE.lv = {};
+  if (!Array.isArray(EDIT.lv)) EDIT.lv = [];
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches && localStorage.getItem('beatvault:set') == null) SET.fx = 1; } catch (e) { SET.fx = 1; }   // storage can be blocked
   document.documentElement.classList.toggle('calm', SET.fx === 1); if (document.body) document.body.classList.toggle('calm', SET.fx === 1);
   function rec(id) { return SAVE.lv[id] || (SAVE.lv[id] = { b: 0, pb: 0, c: 0, k: 0, a: 0, t: 0 }); }
   function saveAll() { store('beatvault:save', SAVE); }

@@ -31,7 +31,7 @@ async function quick(t, name, how, a, down, up) {
 // lift one finger of several (touchEnd names the finger that goes up)
 const lift = (t, id, [x, y]) => t.cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x, y, id }] });
 const home = (t, s) => s.home && t.eval(s.home);   // back to a safe place, with room to run
-const still = async (t, s, words) => { await t.run(1100); const a = await t.eval(s.pos); await t.run(300); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); t.check(d < 0.06 * (s.scale || 1), `${words}: still moving (${d.toFixed(2)} in 0.3 s)`); };
+const still = async (t, s, words) => { await t.run(1100); if (s.edge) { await home(t, s); await t.run(200); } const a = await t.eval(s.pos); await t.run(300); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); t.check(d < 0.06 * (s.scale || 1), `${words}: still moving (${d.toFixed(2)} in 0.3 s)`); };
 const moves = async (t, s, words, ms = 500) => { await home(t, s); const a = await t.eval(s.pos); await t.run(ms); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); return t.check(d > 0.25 * (s.scale || 1), `${words}: did not move (${d.toFixed(2)})`); };
 
 // through the menus with the D-pad, as a player does it, until the button is lit; then A

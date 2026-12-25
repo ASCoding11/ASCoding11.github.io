@@ -13,7 +13,8 @@ each) and 2 Players (P1 on W/S to drive, A/D to turn, Space to fire, Q or E to u
 J, K, L), / or O to fire, . or U for a pickup; or two controllers, the first one P1, where the d-pad is tank
 controls and the stick points and drives like the touch stick; every key can be changed under Change keys). P2 fires
 on / or O rather than K because K is already Back in the I J K L cluster. Against a bot either player's keys work.
-The menu picks the arena (one of six, or Mixed: a different one each round, in a random order per match), the rounds
+On a phone the 2 Players card has no Play button until a key is pressed or two controllers are connected (`twoOk()`,
+`body.notwo`). The menu picks the arena (one of six, or Mixed: a different one each round, in a random order per match), the rounds
 to win (3, 5 or 7) and turns Pickups on or off.
 
 **The core** is the `<script id="core">` block (`window.TDCore`): the whole match as plain functions on plain
@@ -62,7 +63,9 @@ level beats the one below it most of the time (see the pull request for the numb
 **Drawing**: the arena is drawn once into its own canvas per size (floor, shadows) with the walls on a second layer
 drawn over the tanks, so a tank just above a wall slips behind it; tread prints and scorch marks go on a third layer
 cleared each round; crates, pickups, mines, tanks, shells, trails and effects are drawn each frame. A dotted line
-shows where each human player's barrel points.
+shows where each human player's barrel points. On phones, YOU stands over your own tank until about 3 s into each
+round (against the bot and online), an upright phone's score bar has the names over the dots, the turn-your-phone line
+sits under the arena (`--ty` from `layout()`), and Rematch and Menu stay pinned to the bottom of the results sideways.
 
 **Sound** is made in the page (`SFX`) with a quiet engine hum per tank; there is no music, and nobody has listened
 to it on many devices yet. **Online** (`rooms/td-<code>` in the shared Firebase Realtime Database, the same config,

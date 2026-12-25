@@ -63,6 +63,10 @@ look (bevelled edges from a per-face `fe` attribute, as in Spire), moving, blink
 own meshes, scenery is one mesh per level, the sky one shader and particles one point buffer, so a level is about 20
 to 30 draw calls; Pretty graphics adds sun shadows.
 
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): sticks run and look, A or RT jumps (hold to keep hopping), View restarts the level, a
+click on the right stick is Shift lock, LB and RB zoom. The mouse is not caught
+while a controller is in use.
+
 **The look is blocky on purpose:** box people and simple shapes. Owner decision, December 2026: smooth runners and
 scenery were tried and taken out again, so don't refine the models. (`turbo-trail/props.js` holds the smooth
 scenery; only Tumble Trials uses it now, for its islands.) Leaderboards hooks: `BackRoomStats.min('obby', seconds)`
