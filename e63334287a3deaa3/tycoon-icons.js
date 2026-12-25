@@ -6,10 +6,11 @@
  *   TycoonIcons.svg('⭐')            one drawing as SVG text, '' when there is none ('\uE001', of no emoji, is a plank)
  *   TycoonIcons.page(el)             swaps the ones written in a page's own HTML (every element with class tic)
  *   TycoonIcons.draw(ctx, '⭐', x, y, size)   the same drawing on a canvas, its middle at x, y; false when there is none
+ *   TycoonIcons.split('⚡ Power on') the pieces of a text to draw on a canvas, null when there is no picture in it
  *
  * One style for all: a 32 x 32 square, flat colours, one darker or paler patch, a dark outline 2 thick (the game's --ink), round
  * corners. An icon is a list of layers, drawn in order: [colour, path] has the outline, ['-' + colour, path] has none, and
- * ['~' + colour + width, path] is a line. SVG text takes the size of the words round it (1.25em, class ti).
+ * ['~' + colour + width, path] is a line. SVG text takes the size of the words round it (1.25em, class ty-ico).
  */
 (function (root) {
   'use strict';
@@ -27,7 +28,7 @@
     '💜': [['rose', 'M16 27.8C6.3 20.6 3 16.2 3 11.5 3 7.6 5.9 4.9 9.4 4.9c2.8 0 5.1 1.5 6.6 4 1.5-2.5 3.8-4 6.6-4 3.5 0 6.4 2.7 6.4 6.6 0 4.7-3.3 9.1-13 16.3z'], ['-w', 'M6.3 11.7c0-2 1.2-3.4 2.9-3.5.9 0 1 1.1.2 1.5-1 .5-1.3 1.2-1.4 2.2-.1.9-1.7.8-1.7-.2z']],
     '🏅': [['blue', 'M8.5 2.5h6l3 8-5 3z'], ['red', 'M23.5 2.5h-6l-3 8 5 3z'], ['sun', o(16, 20, 8.6)], ['-gold', ring(5, 5.2, 2.5, 16, 20.3)]],
     '💤': [['sky', 'M4 12.5h11v3.6L9.6 23H15v4H3.5v-3.7l5.4-6.8H4z'], ['sky', 'M18.5 4H28v3.2l-4.8 5.6H28v3.7h-9.8v-3.3l4.7-5.5h-4.4z']],
-    '⬆': [['leaf', 'M16 3l11 11.5h-6V28H11V14.5H5z']],
+    '⬆': [['w', 'M16 3l11 11.5h-6V28H11V14.5H5z']],
     '⏰': [['red', 'M3.4 10.5a5 5 0 0 1 6.9-6.6zM28.6 10.5a5 5 0 0 0-6.9-6.6z'], ['~ink3', 'M8.5 25l-2.7 3.3M23.5 25l2.7 3.3'], ['w', o(16, 17, 10.5)], ['~ink2.4', 'M16 11v6.3l4 2.4']],
     '📋': [['wood', box(5, 5, 22, 24, 3)], ['-w', box(8.2, 9, 15.6, 17, 1)], ['grey', box(11, 2.5, 10, 6, 2)], ['~leaf2.2', 'M10.5 15l1.5 1.6 2.6-3M10.5 21.5l1.5 1.6 2.6-3'], ['~slate2', 'M17 15.2h4.5M17 21.7h4.5']],
     '🎯': [['w', o(16, 16, 13)], ['-red', o(16, 16, 12)], ['-w', o(16, 16, 8.2)], ['-red', o(16, 16, 4.6)]],
@@ -69,6 +70,36 @@
     '🌉': [['sky', 'M3 23h26v5.5H3z'], ['wood', 'M2.5 16C10 8.5 22 8.5 29.5 16v5h-4.5a9 7 0 0 0-18 0H2.5z'], ['~ink2.2', 'M5 14V7.5M12.3 10.5V5M19.7 10.5V5M27 14V7.5'], ['~bark2.2', 'M4 8.5c7-5 17-5 24 0']],
     '⛵': [['~ink2.6', 'M15 4v19'], ['w', 'M17 3.5c6 4 9 9.5 9.5 16H17z'], ['red', 'M13 7c-1.5 5-4 9.5-8 12.5h8z'], ['wood', 'M3 22h26c-1 4-3.5 6.5-7 6.5H10C6.5 28.5 4 26 3 22z']],
     '🌊': [['blue', 'M2.5 28.5C3 15 9.5 5 18.5 5c6 0 10 4 10 8.5-2-2.5-6.5-3.5-9-.5-3 3.5-.5 9.5 10 9v6.5z'], ['~w2.4', 'M7.5 24C9 16 13 10 19 9'], ['~sky2.4', 'M13 25c4 1.5 9 1.5 13 .5']],
+    '🏆': [['~ink6', 'M8 7H4.5c0 5 2 7.5 5 8M24 7h3.5c0 5-2 7.5-5 8'], ['~gold2', 'M8 7H4.5c0 5 2 7.5 5 8M24 7h3.5c0 5-2 7.5-5 8'], ['gold', 'M14 18h4v6h-4z'], ['bark', box(9, 23.5, 14, 5.5, 1.5)], ['sun', 'M7.5 3.5h17V11c0 5-3.5 8.5-8.5 8.5S7.5 16 7.5 11z'], ['~w2.2', 'M11.5 7v4c0 1.6.6 2.8 1.5 3.7']],
+    '🏷': [['amber', 'M28.5 5.5v9.2c0 .8-.3 1.5-.9 2.1L16.3 28.1a3 3 0 0 1-4.2 0l-8.2-8.2a3 3 0 0 1 0-4.2L15.2 4.4a3 3 0 0 1 2.1-.9h9.2a2 2 0 0 1 2 2z'], ['w', o(22.7, 9.3, 2.2)], ['~w2.4', 'M9.5 17.5l5 5M13 14l5 5']],
+    '💵': [['leaf', box(2.5, 7.5, 27, 17, 2.5)], ['-pine', box(5, 10, 22, 12, 1)], ['-leaf', o(5, 10, 3.2) + o(27, 10, 3.2) + o(5, 22, 3.2) + o(27, 22, 3.2)], ['w', o(16, 16, 4.8)], ['~pine2.2', 'M16 13.5v5']],
+    '🔑': [['gold', 'M14.5 14.5h15v5h-3V23h-4.5v-3.5h-7.5z'], ['sun', o(10, 17, 7.5)], ['w', o(8.5, 17, 2.6)]],
+    // how things stand
+    '🔒': [['~ink6.4', 'M10.5 15v-4a5.5 5.5 0 0 1 11 0v4'], ['~grey2.8', 'M10.5 15v-4a5.5 5.5 0 0 1 11 0v4'], ['gold', box(5.5, 13.5, 21, 15.5, 3)], ['ink', 'M16 18a2 2 0 0 1 1.2 3.6l.5 3.4h-3.4l.5-3.4A2 2 0 0 1 16 18z']],
+    '✅': [['leaf', o(16, 16, 13)], ['~w3.6', 'M10 16.5l4.3 4.3L22.5 12']],
+    '⏳': [['w', 'M8.5 5h15c0 6-3.5 8-5.5 11 2 3 5.5 5 5.5 11h-15c0-6 3.5-8 5.5-11-2-3-5.5-5-5.5-11z'], ['-sun', 'M11.5 9.5h9c-.8 2.2-3 3.8-4.5 6-1.5-2.2-3.7-3.8-4.5-6zM10 26c.5-3 3-4 6-4s5.5 1 6 4z'], ['bark', box(6, 2.5, 20, 4, 1.5)], ['bark', box(6, 25.5, 20, 4, 1.5)]],
+    '⏸': [['blue', o(16, 16, 13)], ['-w', box(10.5, 10, 4, 12, 1) + box(17.5, 10, 4, 12, 1)]],
+    '✨': [['sun', 'M13 6c1.2 7 3 8.8 10 10-7 1.2-8.8 3-10 10-1.2-7-3-8.8-10-10 7-1.2 8.8-3 10-10z'], ['sun', 'M24.5 2c.6 3.4 1.6 4.4 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.6 4.4-1.6 5-5z'], ['sun', 'M24.5 20c.5 2.9 1.3 3.7 4.2 4.2-2.9.5-3.7 1.3-4.2 4.2-.5-2.9-1.3-3.7-4.2-4.2 2.9-.5 3.7-1.3 4.2-4.2z']],
+    '👆': [['skin', 'M12.5 5a2.5 2.5 0 0 1 5 0v8.5l7 1.5a3.5 3.5 0 0 1 2.8 4l-1.3 7a4 4 0 0 1-4 3.3h-6.5a4 4 0 0 1-3.3-1.8L6.3 19.8c-1.3-2.2 1.7-4.4 3.5-2.6l2.7 2.6z'], ['~bark1.8', 'M17.5 14v4M21.5 15v3.2']],
+    '🤝': [['blue', 'M1.5 9.5L8 6.5l4 10-6.5 3.5z'], ['red', 'M30.5 9.5L24 6.5l-4 10 6.5 3.5z'], ['skin', 'M10 9c3-1.5 4.5-1.5 6 0 2-1.5 4-1.5 6 0l3.5 8.5L18 25a2.8 2.8 0 0 1-4 0l-7.5-7.5z'], ['~bark2', 'M16 9l-4 4.5c1.5 2 3.5 1.5 5-.5l5.5 5.5M15 20.5l2.5 2.5']],
+    '👥': [['red', 'M14.5 28c0-6 2.5-9 7-9s7.5 3 7.5 9z'], ['skin', o(21.5, 12.5, 5)], ['blue', 'M2.5 28.5c0-6.5 3-9.5 8-9.5s8 3 8 9.5z'], ['skin', o(10.5, 11.5, 5.7)]],
+    '😎': [['sun', o(16, 16.5, 12)], ['-ink', 'M4.5 12h23v2l-1.5.5c-.3 3.5-1.8 5.5-4.8 5.5S16.7 18 16.4 15h-.8c-.3 3-1.8 5-4.8 5S6.3 18 6 14.5L4.5 14z'], ['~ink2.2', 'M12 23.5c2.5 1.5 6 1.2 8.5-1']],
+    // the machine room of a menu
+    '⚙': [['~ink7.6', 'M16 9L16 3.6M20.9 11.1L24.8 7.2M23 16L28.4 16M20.9 20.9L24.8 24.8M16 23L16 28.4M11.1 20.9L7.2 24.8M9 16L3.6 16M11.1 11.1L7.2 7.2'], ['grey', o(16, 16, 9.4)], ['~grey4', 'M16 9L16 3.6M20.9 11.1L24.8 7.2M23 16L28.4 16M20.9 20.9L24.8 24.8M16 23L16 28.4M11.1 20.9L7.2 24.8M9 16L3.6 16M11.1 11.1L7.2 7.2'], ['w', o(16, 16, 4)]],
+    '🔊': [['blue', 'M3 12h5.5L17 4.5v23L8.5 20H3z'], ['~ink2.6', 'M21.5 11a7 7 0 0 1 0 10M25.5 7a12.5 12.5 0 0 1 0 18']],
+    '🔇': [['grey', 'M3 12h5.5L17 4.5v23L8.5 20H3z'], ['~red3.4', 'M21.5 12l7.5 8M29 12l-7.5 8']],
+    '⬅': [['blue', 'M3 16L14.5 5v6H28v10H14.5v6z']],
+    '🌙': [['sun', 'M20 3.5A13 13 0 1 0 28.5 21 11 11 0 0 1 20 3.5z'], ['-gold', o(11, 19.5, 2) + o(16, 24, 1.3)]],
+    '🗓': [['w', box(4, 6, 24, 23, 3)], ['red', 'M4 13V9a3 3 0 0 1 3-3h18a3 3 0 0 1 3 3v4z'], ['~ink2.8', 'M10.5 3v5.5M21.5 3v5.5'], ['-slate', box(8, 16.5, 4, 3.5, .8) + box(14, 16.5, 4, 3.5, .8) + box(20, 16.5, 4, 3.5, .8) + box(8, 22, 4, 3.5, .8)], ['-leaf', box(14, 22, 4, 3.5, .8)]],
+    '🗺': [['leaf', 'M3 8l8.5-3.5v20L3 28z'], ['sky', 'M11.5 4.5l9 3.5v20l-9-3.5z'], ['leaf', 'M20.5 8L29 4.5v20L20.5 28z'], ['~w2', 'M5.5 21c3-1 3-6 6.5-6'], ['~red3', 'M22.5 12.5l4 4.5M26.5 12.5l-4 4.5']],
+    // the mine and the garage
+    '⛏': [['wood', 'M18.5 9.5l4 4L8.3 28.2a2.8 2.8 0 0 1-4-4z'], ['grey', 'M9 4.5C16.5 2 22 3.5 25.5 6.5S30 15.5 27.5 23c-1.2-5-3-8-6-11s-7-6.3-12.5-7.5z']],
+    '🛗': [['slate', box(4.5, 2.5, 23, 27, 2.5)], ['sky', 'M8.5 9.5H16V26H8.5zM16 9.5h7.5V26H16z'], ['-sun', 'M12.5 4.5l2 2.7h-4zM19.5 7.2l-2-2.7h4z'], ['-w', 'M10.3 11.5h2.2v8h-2.2zM17.8 11.5H20v8h-2.2z']],
+    '🚃': [['gold', 'M7 9.5c1-3 3-4 5-3 1-2 4-2.5 5.5-.5 2-1.5 4.5-.5 5 1.5 1.5 0 2.5 1 2.5 2z'], ['red', 'M3 9.5h26L25.5 22h-19z'], ['-deep', 'M5.5 17h21L25 21H7z'], ['slate', o(10.5, 25, 3.4) + o(21.5, 25, 3.4)]],
+    '🦴': [['w', 'M9 17.5L17.5 9c-1.5-3 .5-6 3.5-6 2.5 0 3.8 1.6 4 4 2.4.2 4 1.5 4 4 0 3-3 5-6 3.5L14.5 23c1.5 3-.5 6-3.5 6-2.5 0-3.8-1.6-4-4-2.4-.2-4-1.5-4-4 0-3 3-5 6-3.5z'], ['~grey2', 'M13 20.5l7.5-7.5']],
+    '🔧': [['grey', 'M27.8 8.2l-5 5-4-4 5-5C20 2.5 16 3.5 14.3 6.7c-1 2-.9 4-.2 5.8L4 22.6a3.8 3.8 0 0 0 5.4 5.4l10.1-10.1c1.8.7 3.8.8 5.8-.2 3.2-1.7 4.2-5.7 2.5-9.5z'], ['w', o(7.4, 24.6, 1.3)]],
+    '🛠': [['wood', 'M12.5 11.5l3-3L28.3 24a2.7 2.7 0 0 1-3.8 3.8z'], ['slate', 'M3 11.5L11.5 3l5.5 3-3 1.5 1 3-4.5 4.5-3-1-1 1.5z'], ['grey', 'M28.3 6.5l-3.8 3.8-2.8-2.8 3.8-3.8c-3-1.2-6 0-7.2 2.5-.8 1.6-.7 3-.2 4.3L4 24.8A2.6 2.6 0 0 0 7.7 28.5l14.3-14.3c1.3.5 2.7.6 4.3-.2 2.5-1.2 3.5-4.5 2-7.5z']],
+    '🏭': [['grey', 'M22.5 14l1-11.5h4L28.5 14z'], ['red', 'M3 29V14.5l6.5 4v-4l6.5 4v-4l6.5 4V13H29v16z'], ['-sun', 'M7 22h4v3.5H7zM14 22h4v3.5h-4zM21 22h4v3.5h-4z']],
     // who buys
     '🏫': [['~ink2.4', 'M16 8V2'], ['red', 'M16.8 2.5h6.4v4.2h-6.4z'], ['amber', 'M3 16h26v13H3z'], ['amber', 'M9.5 29V13.5L16 7.5l6.5 6V29z'], ['w', o(16, 16, 2.6)], ['blue', 'M13.2 22.5h5.6V29h-5.6z'], ['-w', 'M5 19.5h2.8v3.4H5zM24.3 19.5h2.8v3.4h-2.8z']],
     '🥐': [['wood', 'M3.5 23.5C2 14 8 5.5 17 5.5c6 0 11 4 12 9.5.5 3-2.5 4-4.5 2-2-2.2-4.5-3-7-2-3 1.2-4.5 4-5 8-.4 3.5-8 4.5-9 .5z'], ['~bark2', 'M5.5 15.5l6 3.5M11 8.5l4 6M19.5 6l-.5 8M27 10.5l-5 4.5']],
@@ -90,12 +121,18 @@
   var made = {};
   function svg(e) {
     e = clean(e); if (made[e] != null) return made[e]; if (!I[e]) return (made[e] = '');
-    return (made[e] = '<svg class="ti" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' + I[e].map(function (l) {
+    return (made[e] = '<svg class="ty-ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' + I[e].map(function (l) {
       var p = parse(l); function col(c) { return c === 'ink' ? 'var(--ink,' + INK + ')' : hex(c); }
       return '<path d="' + l[1] + '" ' + 'fill="' + (p.stroke ? 'none' : col(p.fill)) + '" stroke="' + (p.stroke ? col(p.stroke) : p.w ? col('ink') : 'none') + '" stroke-width="' + (p.w || 0) + '"/>';
     }).join('') + '</svg>');
   }
   var ANY = new RegExp('(?:' + Object.keys(I).join('|') + ')\\uFE0F?', 'g');
+  // the pieces of a text for a canvas: [['⚡', true], [' Power on', false]], or null when it has no picture (split)
+  function split(s) {
+    if (!/[^\x00-\u20FF]/.test(s)) return null; var a = [], at = 0;
+    s.replace(ANY, function (e, i) { if (i > at) a.push([s.slice(at, i), false]); a.push([clean(e), true]); at = i + e.length; return e; });
+    if (!a.length) return null; if (at < s.length) a.push([s.slice(at), false]); return a;
+  }
   function html(s) { return String(s).replace(ANY, function (e) { return svg(e); }); }
   function draw(x, e, cx, cy, size, ink) {
     e = clean(e); if (!I[e] || typeof Path2D === 'undefined') return false;
@@ -109,8 +146,8 @@
   }
   function page(el) { [].forEach.call((el || document).querySelectorAll('.tic'), function (e) { if (!e.firstElementChild) e.innerHTML = html(e.textContent); }); }
   if (typeof document !== 'undefined' && document.head) {
-    var st = document.createElement('style'); st.textContent = '.ti{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;stroke-linejoin:round;stroke-linecap:round;overflow:visible;flex:none}'; document.head.insertBefore(st, document.head.firstChild);
+    var st = document.createElement('style'); st.textContent = '.ty-ico{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;stroke-linejoin:round;stroke-linecap:round;overflow:visible;flex:none}'; document.head.insertBefore(st, document.head.firstChild);
   }
-  var api = { html: html, page: page, svg: svg, draw: draw, names: Object.keys(I), has: function (e) { return !!I[clean(e)]; } };
+  var api = { html: html, page: page, split: split, svg: svg, draw: draw, names: Object.keys(I), has: function (e) { return !!I[clean(e)]; } };
   root.TycoonIcons = api; if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

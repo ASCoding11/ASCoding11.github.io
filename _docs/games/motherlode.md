@@ -362,3 +362,8 @@ between the money and the Stars.
 **Thumbs and small letters (24 December 2026):** the mine shrinks to fit a small screen but thumbs do not: a button in the
 mine takes a tap at least 42 px across (`addHit`), and the words on the level buttons grow by up to half (`px`). The Crew
 badge counts the slackers of the mine you are in, as the card and the arrows do. The dig is drawn at 1.25 on Low.
+- **Pictures and text on a computer.** The little pictures are drawn (`../tycoon-icons.js`, notes in
+  `_docs/site/tycoon-icons.md`): the texts hold emoji, `pic()` in `game.js` swaps them in HTML and `A.text` on the canvas.
+  With a mouse and 1000 × 600 or more, nothing in the HUD is under 16 px but the marks on the ad button, and the cards are
+  a fifth larger (`zoom`); the side panel too from 820 px high. "+$" at one place adds up while the last one is still low
+  (`payFloat`), and a coin gets small and pale before it crosses the cash number.
