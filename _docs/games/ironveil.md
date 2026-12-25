@@ -124,6 +124,12 @@ going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 1
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
 
+**No way there (25 December 2026; test: `tests/routes.js`).** `P.path` (`js/phys.js`, shared with Warzone's bots) used to find out that a place cannot be
+walked to by filling the map, 9000 cells at a time and again through every `P.via`: 5 to 28 ms. A squad man without a route asked again in every picture, so with
+you up a stair, on a stage or behind a fence a step of the game took 33 ms on the crossroads, chateau and clocktower maps, against half a millisecond elsewhere. Now
+each grid is divided once into areas that hang together (`areas()`), and two places in different ones have no way between them, said at once. The
+routes are the same ones as before (40,000 pairs over all eight maps, none different), and a squad man asks again after 0.7 s (`noWay`).
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
