@@ -97,6 +97,9 @@ FIND_CSS = '''.pg-find{margin:34px 0 0}
 .pg-tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .pg-tab small{margin-left:7px;font:500 12px/1 var(--mono);opacity:.75}
 .pg-msg{margin:18px 0 0;color:var(--ink-2);font-size:16px}
+.pg-more{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.pg-more p{margin:0;color:var(--ink-2);font-size:16px}
+.pg-more .btn{font-family:inherit;cursor:pointer}
 .pg-find :focus-visible:not(input){outline:2px solid var(--accent);outline-offset:2px}
 .pg-find [hidden],.pg-off{display:none!important}
 @media (max-width:640px){.pg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%)}.pg-tabs::-webkit-scrollbar{display:none}}
@@ -168,7 +171,7 @@ def main():
             continue
         out += f'  <h2 class="pg-cat" id="{c.lower()}">{e(c)} games</h2>\n  <div class="pg-grid">\n'
         out += ''.join(hub_card(g, find) for g in gs) + '  </div>\n'
-    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261223a" defer></script>\n<script src="/analytics/', 1)
+    out += FOOT.replace('<script src="/analytics/', '<script src="/gamefind.js?v=20261223b" defer></script>\n<script src="/play/find.js?v=20261225a" defer></script>\n<script src="/analytics/', 1)
     open(os.path.join(PLAY, 'index.html'), 'w').write(out)
 
     # One page per game

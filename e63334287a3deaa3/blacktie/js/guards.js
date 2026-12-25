@@ -512,7 +512,7 @@
       var h = SQ.heat * HEAT[g.type] * (0.7 + 0.3 * g.settle);
       if (h >= F.miss) pk = g.ty.acc * df.acc * M.lerp(F.from, 1, M.clamp((h - F.miss) / (1 - F.miss), 0, 1)) * atRange(gun, dP) * (pace > 5 ? F.sprint * (car ? M.clamp(8 / pace, 0.3, 1) : 1) : pace > 2.5 ? F.jog : pace > 0.6 ? F.walk : F.still)
         * (p.state === 'roll' || p.state === 'dodge' ? F.roll : p.state === 'ragdoll' || p.state === 'getup' ? F.down : 1) * behind(p) * (g.act === 'push' ? 0.7 : 1) * (g.supp > TN.supp.duck ? 0.5 : 1);
-      if (dP < F.near) pk = Math.max(pk, 0.5);
+      if (dP < F.near) pk = Math.max(pk, 0.5 * Math.min(1, df.acc * g.ty.acc / (AI.TYPES[g.type] || g.ty).acc));   // (right beside you even a poor shot hits; an easier man less often)
       if (Math.random() >= pk) {   // past him: beside, or over the head; never so far off that it doesn't count as a warning
         var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, off = (car ? rnd(1.3, 2.4) : rnd(0.5, 1.1)) * (Math.random() < 0.5 ? 1 : -1);   // (past the whole car, when he is in one)
         _to.x += sx / sl * off; _to.z += sz / sl * off; _to.y += rnd(-0.25, 0.55);
@@ -659,7 +659,7 @@
     glint(g, S.t < 0.8 ? 1 - S.t / 0.8 : 0);
     if (S.t > 0) return;
     // where you are when he fires, less sure the faster you go: stop and he has you, sprint or roll and he misses
-    parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 0.85 * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : p.state === 'ragdoll' || p.state === 'getup' ? TN.fire.down : 1) * (p.state === 'cover' ? behind(p) * 1.2 : 1);
+    parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 1.06 * g.ty.acc * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : p.state === 'ragdoll' || p.state === 'getup' ? TN.fire.down : 1) * (p.state === 'cover' ? behind(p) * 1.2 : 1);
     if (Math.random() >= hit) { var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, o = rnd(0.45, 0.9) * (Math.random() < 0.5 ? 1 : -1); _to.x += sx / sl * o; _to.z += sz / sl * o; _to.y += rnd(-0.1, 0.4); }
     var mz = muzzleOf(g).clone(), eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize(); g.mag--; S.t = 0.85; g.fireCd = rng(gunOf(g).pause) * TN.fire.pace[level()]; glint(g, 0);
     RP.Combat.fire(g, eye, dir, g.def, { spread: 0.05, dmgMul: gunOf(g).dmg || TN.fire.dmg, muzzle: mz }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { by: g }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });
@@ -975,7 +975,7 @@
     var p = RP.G.player, at = wayIn(spot, p);
     var g = AI.spawnGuard(type, at || spot, opts); g.came = !!at; if (opts && opts.post) { g.post.x = spot.x; g.post.z = spot.z; }   // (post: he goes to his place first, whatever he sees on the way)
     if (at && spot.yaw == null) g.yaw = Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z);
-    AI.alertGuard(g, p.pos, false); g.react = rnd(0.05, at ? 0.9 : 0.6); return g;
+    AI.alertGuard(g, p.pos, false); g.react = rnd(0.05, at ? 0.9 : 0.6) * RP.diff().react; return g;
   };
   function wayIn(spot, p) {
     var N = W.nav, cam = RP.R.camera.position, now = RP.G.time, y0 = spot.y != null ? spot.y : W.terrainH(spot.x, spot.z), list = [], c, y, i, k; if (!N) return null;

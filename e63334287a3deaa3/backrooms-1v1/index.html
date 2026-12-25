@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script> <!-- this game's Spanish words -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -131,6 +132,18 @@ button:disabled{opacity:.5;cursor:default}
 .overlay{position:absolute;inset:0;display:flex;align-items:center;overflow-y:auto}
 .menu{background:linear-gradient(90deg,rgba(18,15,6,.94) 0%,rgba(18,15,6,.82) 40%,rgba(18,15,6,.2) 78%,transparent 100%)}
 .menu-inner{width:min(560px,100%);padding-inline:clamp(16px,6vw,72px);padding-block:calc(56px + env(safe-area-inset-top,0px)) 32px;display:flex;flex-direction:column;gap:16px;margin-block:auto}
+.m-head{display:contents}
+/* phones held sideways: the title on the left, the ways into a match on the right, and a result that fits with its buttons */
+@media (orientation:landscape) and (max-height:520px){
+  #menu.menu{background:linear-gradient(90deg,rgba(18,15,6,.94) 0%,rgba(18,15,6,.88) 70%,rgba(18,15,6,.6) 100%)}
+  #menu .menu-inner{width:min(940px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;row-gap:12px;align-items:start;
+    padding-block:calc(14px + env(safe-area-inset-top,0px)) 14px;padding-inline:calc(16px + env(safe-area-inset-left,0px)) calc(16px + env(safe-area-inset-right,0px))}
+  #menu .m-head{display:flex;flex-direction:column;gap:10px;grid-column:1;grid-row:1 / span 3}
+  #menu .menu-inner>*{grid-column:1 / -1} #menu .menu-inner>.m-head{grid-column:1} #menu .menu-inner>.group{grid-column:2;gap:8px}
+  #menu .m-head+.group{border-top:0;padding-top:0}
+  #menu .title{font-size:50px} #menu .lede{font-size:15px} #menu .group .row{gap:8px} #menu .group .row span,#menu .msg{font-size:13px!important} #menu .cta{font-size:17px;padding:8px 16px 7px}
+}
+@media (max-height:520px){#end .menu-inner{gap:6px;padding-block:calc(12px + env(safe-area-inset-top,0px)) 12px}#end .title{font-size:44px!important}#end .result-score{font-size:44px;line-height:1}}
 .osd-line{font-family:var(--f-osd);font-size:22px;letter-spacing:.06em;display:flex;gap:16px;color:var(--ink-dim);flex-wrap:wrap}
 .osd-line .rec{color:var(--rec)}
 .title{margin:0;font-family:var(--f-osd);font-weight:400;font-size:clamp(60px,10vw,116px);line-height:.82;letter-spacing:.02em;color:#f6e7a6;text-shadow:3px 0 rgba(255,50,50,.55),-3px 0 rgba(40,200,255,.45);text-wrap:balance}
@@ -250,6 +263,8 @@ body.touch #vitals{left:calc(60px + env(safe-area-inset-left,0px));bottom:auto;t
 body.touch .bar .num{font-size:15px;width:30px}
 body.touch .bar .track{height:9px}
 body.touch #slots{pointer-events:auto;z-index:1;right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));max-width:none;flex-wrap:nowrap;gap:4px}
+body.touch #pause,body.touch #end{z-index:2}   /* over the gun slots */
+@media (orientation:landscape) and (max-width:700px){body.touch #hud #score{left:calc(184px + env(safe-area-inset-left,0px));transform:scale(.62)}}
 body.touch .slot{width:44px;height:42px;padding:3px 4px}
 body.touch .slot .k{display:none}
 body.touch .slot .nm{font-size:10px}
@@ -270,7 +285,7 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
   body.touch #find{left:auto;right:calc(10px + env(safe-area-inset-right,0px));top:calc(14px + env(safe-area-inset-top,0px))}
   body.touch #net{left:50%;transform:translateX(-50%);top:calc(170px + env(safe-area-inset-top,0px));max-width:calc(100vw - 32px);text-align:center}
   body.touch #hint{top:calc(198px + env(safe-area-inset-top,0px))}
-  body.touch #feed{top:calc(232px + env(safe-area-inset-top,0px))}
+  body.touch #feed{top:calc(286px + env(safe-area-inset-top,0px))}   /* clear of the two lines of the round banner */
 }
 @media (prefers-reduced-motion:reduce){.blink{animation:none}#banner.show{animation:none}#find i{transition:none}}
 </style>
@@ -333,12 +348,14 @@ body.touch #find{left:calc(60px + env(safe-area-inset-left,0px));transform:none;
 
   <section id="menu" class="overlay menu">
     <div class="menu-inner">
+      <div class="m-head">
       <div class="osd-line"><span class="rec">● REC</span><span>CAM 01</span><span>LEVEL 0</span></div>
       <h1 class="title" data-noi18n>BACKROOMS<br><span>1v1–4v4</span></h1>
       <p class="lede">Up to eight people noclipped into Level 0, split into Red and Blue. Build cover, take height, and wipe out the other team before they get you.</p>
       <div class="field">
         <label class="label" for="name">Your name</label>
         <input class="text" id="name" maxlength="16" autocomplete="off" spellcheck="false" style="max-width:260px">
+      </div>
       </div>
 
       <div class="group">

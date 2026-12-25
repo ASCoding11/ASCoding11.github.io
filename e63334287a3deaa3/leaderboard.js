@@ -580,7 +580,7 @@
       if (n && n !== SLIP_SEASON) console.warn('Leaderboards: Slipstream record season is ' + SLIP_SEASON + ' in leaderboard.js but ' + n + ' in stats.js. Set both to the same number (README: stats.js).');
     } catch (e) {}
   }
-  var BY = {}; GAMES.forEach(function (g) { BY[g.d] = g; });
+  var BY = Object.create(null); GAMES.forEach(function (g) { BY[g.d] = g; });
 
   // ---------------- Helpers ----------------
   function ls(k, v) {
@@ -1533,7 +1533,7 @@
     // av: the player's edited avatar as a code; avatar.js checks it and draws their own avatar if it's anything else.
     var BA = window.BackRoomAvatar && window.BackRoomAvatar.learn ? window.BackRoomAvatar : null;
     for (var i = 0; i < keys.length && out.length < MAX_NODES; i++) {
-      var p = parse(keys[i], val[keys[i]], now); if (!p) continue;
+      var p = null; try { p = parse(keys[i], val[keys[i]], now); } catch (e) {} if (!p) continue;
       out.push(p);
       if (BA && typeof val[keys[i]].av === 'string') { try { BA.learn(keys[i], val[keys[i]].av); } catch (e) {} }
       // nt: the colour of their name tile, checked by avatar.js the same way (row() paints it).

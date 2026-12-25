@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- who may see the Wardrobe while it is not public (see README) -->
 <script src="/e63334287a3deaa3/gameshop.js" data-game="odd-one-out" data-name="Props vs Hunters" data-items="oo-outfit oo-tool oo-taunt oo-poof" data-locker="#wdOpen" data-gate="wardrobe"></script> <!-- the shop in this game (gameshop.js) -->
@@ -184,7 +185,7 @@ h1 .o{color:var(--hunt)}h1 .t{color:var(--prop)}
 #waitRoom b{display:block;font-family:var(--f-d);font-size:22px;color:#ffb070}
 #waitRoom span{display:block;font-weight:800;font-size:14px;margin-top:3px}
 #vig{position:absolute;inset:0;opacity:0;transition:opacity .3s;background:radial-gradient(ellipse at center,transparent 45%,rgba(239,68,68,.55) 100%)}
-#board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100% - 40px);overflow:auto;padding:16px;pointer-events:auto}
+#board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(640px,calc(100vw - 24px));max-height:calc(100% - 40px);overflow:auto;padding:16px;pointer-events:auto;color:var(--ink);text-shadow:none}
 #board h2{font-family:var(--f-d);font-weight:400;font-size:22px;margin:0}
 #board p{margin:4px 0 0;font-weight:800;color:var(--ink-2);font-size:13px}
 
@@ -220,6 +221,9 @@ h1 .o{color:var(--hunt)}h1 .t{color:var(--prop)}
 
 /* ---------- results ---------- */
 .mini{max-width:680px;width:100%}
+/* sideways phones: Play again and Menu stay at the bottom of the screen while a long result scrolls behind them */
+@media (max-height:480px){#end{padding-bottom:0}#end .row{position:sticky;bottom:0;z-index:1;background:var(--paper);margin:10px -20px 0!important;padding:10px 20px 14px;border-radius:0 0 18px 18px}#end .msg:empty{display:none}}
+body.touch #room::placeholder{font-size:.84em}
 .mini h2{font-family:var(--f-d);font-weight:400;font-size:38px;margin:0;line-height:1}
 .mini h2.prop{color:var(--prop-2)}.mini h2.hunt{color:var(--hunt-2)}
 .mini .sub{font-weight:800;color:var(--ink-2);margin:6px 0 4px}
@@ -4933,7 +4937,9 @@ tButton('tBoard',()=>{G.boardHeld=!G.boardHeld});
 tButton('tMenu',()=>{for(const k in tAct)tAct[k]=false;showPause()});
 
 // ---------- menus ----------
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  // phones: the line is below the practice options, so bring it into view or the button looks dead
+  if(t&&(!was||err)&&document.body.classList.contains('touch')&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^ph-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['crate','lamp','cone','chair','box','plant','bench','mug','sofa'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','joinRoom','pracHunt','pracHide'])$(id).disabled=on}

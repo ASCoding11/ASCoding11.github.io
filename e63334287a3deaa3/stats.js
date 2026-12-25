@@ -887,9 +887,13 @@
   //  - a page with a canvas and no #menu: a small round button fixed in the bottom left corner, hidden while the pointer
   //    is locked and for 8 s after any key press or any press on the page, so it is only there when nobody is playing.
   // The script tag can override: data-board="off" (none), "tl", "tr", "bl", "br" (fixed in that corner, with the label),
-  // or data-board-in="<css selector>" (appended inside that element instead).
+  // or data-board-in="<css selector>" (appended inside that element instead), and data-board-touch for touch screens only.
   function boardButton() {
     var where = (me0 && me0.getAttribute('data-board')) || '', into = (me0 && me0.getAttribute('data-board-in')) || '';
+    // data-board-touch="<css selector>": on a phone or tablet the button and switch go inside that element (the end of a pause
+    // or start card) and nowhere else, for games whose board or buttons reach the corner they would float in
+    var tin = (me0 && me0.getAttribute('data-board-touch')) || '', calm = false;
+    try { if (tin && matchMedia('(pointer: coarse)').matches && document.querySelector(tin)) { into = tin; where = ''; calm = true; } } catch (e) {}
     // No check for being inside a frame: the home page, phone page and party layer all open games in one, and that is
     // how nearly everyone plays, so the button has to be there too.
     if (where === 'off') return;
@@ -983,7 +987,7 @@
         b.innerHTML = ICON + '<span>Leaderboard</span>';
         b.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
         row.appendChild(b); row.appendChild(sw); host.appendChild(row);
-        if (!tail) pill(row);
+        if (!tail && !calm) pill(row);
       } else {
         var v = where.charAt(0) === 't' ? 'top' : 'bottom', h = where.charAt(1) === 'r' ? 'right' : 'left';
         var pos = 'position:fixed;' + v + ':calc(10px + env(safe-area-inset-' + v + ',0px));' + h + ':calc(10px + env(safe-area-inset-' + h + ',0px));z-index:2147481000;display:none;';

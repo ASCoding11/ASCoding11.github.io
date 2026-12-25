@@ -103,3 +103,6 @@ is worn; read in `cleanNode`), and the picture wears the frame and brush of whoe
 `window.__sk` exists only in automated browsers. Not on the game relay and doesn't use `netsmooth.js`: nothing moves
 except the drawing, which is replayed exactly. It doesn't load `gamechat.js`, because the game has its own chat and
 the party feed would sit over the player list.
+
+**The phone's keyboard:** `seenBox()` says how tall the part you can see is. Android makes the page shorter while you type
+and an iPhone only covers it; either way `layout()` keeps the upright layout and sizes `#game` to what is left.

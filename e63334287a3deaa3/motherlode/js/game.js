@@ -299,8 +299,9 @@
         break;
       case 'digNew': toast(L('Old bones under the mine!'), L('Tap the bone line up here to dig them up.'), 'gold'); updateHud(true); break;
       case 'tower':
-        AU.play('build'); AU.play('milestone'); buzz(50); kick(0.6); party(120, null, null, true);
-        cine(L('Golden Headframe'), L('Floor {n}', { n: e.L }), L('All income +{p}%, for good. It stays when you cash in.', { p: Math.round(D.TOWER.per * 100) }), { flash: true, sec: 2.6 });
+        var big = core.towerAdd(e.L) > D.TOWER.per;
+        AU.play('build'); AU.play('milestone'); buzz(50); kick(big ? 0.9 : 0.6); party(big ? 220 : 120, null, null, true);
+        cine(L('Golden Headframe'), L('Floor {n}', { n: e.L }), L('All income +{p}%, for good. It stays when you cash in.', { p: Math.round(core.towerAdd(e.L) * 100) }), { flash: true, sec: 2.6 });
         camGoal = minCam(); dirty = true; break;
       case 'prestige': prestigeShow(e); break;
       case 'power':
@@ -710,7 +711,8 @@
     if (nv && nv.sq > 0) { nv.sq = Math.max(0, nv.sq - 0.06); x += Math.sin(nv.sq * 20) * 8 * nv.sq; }
     A.signpost(g, x, y + bob, w, h, true);
     A.text(g, L('GOLDEN HEADFRAME'), x + w / 2, y + 24 + bob, 22, '#ffe14a');
-    A.text(g, L('Floor {n}: all income +{p}%, for good', { n: S().tower + 1, p: Math.round(D.TOWER.per * 100) }), x + w / 2, y + 48 + bob, 14, '#fff');
+    var nx = core.towerNext(), bg = nx.n + (D.TOWER.step - nx.n % D.TOWER.step) % D.TOWER.step;
+    A.text(g, bg === nx.n ? L('Floor {n}: all income +{p}%, for good', nx) : L('Floor {n}: income +{p}%. Floor {k}: +{q}%', { n: nx.n, p: nx.p, k: bg, q: Math.round(D.TOWER.big * 100) }), x + w / 2, y + 48 + bob, 14, '#fff');
     var tc = A.button(g, x + 90, y + 64 + bob, w - 180, 38, can ? 'up' : 'off');
     A.text(g, money(cost), x + w / 2, y + 83 + bob, 20, tc);
     addHit(x, y, w, h + 10, tryTower, 2);
@@ -1391,7 +1393,7 @@
     var c = core.towerCost(), n = S().tower, short = c - S().cash, p = Math.round(D.TOWER.per * 100);
     var btn = c ? '<button class="cb ' + (short <= 0 ? 'y shine' : 'off') + '" data-tower="1">' + esc(L('Build floor {n} for {c}', { n: n + 1, c: money(c) })) + '</button>' : '<button class="cb off" disabled>🔒 ' + esc(L('Open every mine first')) + '</button>';
     return '<div class="card mine tow' + (c ? '' : ' lock') + '"><div class="art"><canvas data-tower-art width="400" height="168"></canvas></div><b>' + esc(L('Golden Headframe')) + (n ? ' · ' + esc(L('Floor {n}', { n: n })) : '') + '</b><span class="rule">✨ ' +
-      esc(L('Every floor is +{p}% on all income, for good. It never runs out, and it stays when you cash in.', { p: p })) + '</span>' + (n ? '<span class="step">' + esc(L('Now: income x{x}', { x: multTx(core.towerMult()) })) + '</span>' : '') +
+      esc(L('Every floor is +{p}% on all income, and every {k}th is +{q}%, for good. It never runs out, and it stays when you cash in.', { p: p, k: D.TOWER.step, q: Math.round(D.TOWER.big * 100) })) + '</span>' + (n ? '<span class="step">' + esc(L('Now: income x{x}', { x: multTx(core.towerMult()) })) + '</span>' : '') +
       (c && short > 0 ? '<div class="shr"><i style="width:' + Math.max(2, Math.min(100, S().cash / c * 100)).toFixed(1) + '%"></i></div>' : '') + btn + '</div>';
   }
   function towerArt(cv) {
@@ -1671,10 +1673,10 @@
     var b = core.foreShaft(), k = core.nextMine(), c = core.towerCost(), a = [];
     S().mines.forEach(function (M, m) { var bc = M.open && (m === b || !core.isFull(m)) ? core.buildCost(m) : 0; if (bc) a.push({ kind: 'shafts', text: S().mines[1].open ? 'Shaft {n} in {m}: {c}' : 'Build Shaft {n}: {c}', n: M.shafts.length + 1, c: bc, m: m, mine: D.MINES[m].name }); });
     if (k > 0) a.push({ kind: 'mines', text: 'Open {m}: {c}', n: 1, c: core.mineCost(k), mine: D.MINES[k].name });
-    if (c) a.push({ kind: 'tower', text: 'Headframe floor {n}: {c}', n: S().tower + 1, c: c });
+    if (c) a.push(core.towerNext());
     if (!a.length) return gl; a.sort(function (x, y) { return x.c - y.c; }); a[0].next = true; a[0].at = Math.min(1, S().cash / a[0].c); return a[0];
   }
-  function goalTx(gl) { return L(gl.text, { c: money(gl.c || gl.n), n: gl.n, m: gl.mine ? L(gl.mine) : '' }); }
+  function goalTx(gl) { return L(gl.text, { c: money(gl.c || gl.n), n: gl.n, p: gl.p, m: gl.mine ? L(gl.mine) : '' }); }
   function goalPay(gl) { return gl.next ? '' : gl.kind === 'prest' ? '+' + T.fmt(core.starsFor()) + ' ⭐' : '+' + money(core.goalReward(gl)); }
 
   // ---------------------------------------------------------------- HUD

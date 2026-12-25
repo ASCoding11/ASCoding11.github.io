@@ -17,7 +17,9 @@
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
     MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
       MO.audio && MO.audio.play(killed ? 'killmark' : 'hitmark', { vol: 1, pitch: head ? 1.12 : 1 }); });      // (a tick you hear as well as see; higher for the head)
-    MO.on('hurt', (n, fx, fz) => { const P = MO.player, a = Math.atan2(fx - P.pos.x, fz - P.pos.z), rel = MO.angDiff(P.yaw + Math.PI, a); const d = el.dmg[dmgI++ % 3]; d.style.transform = 'rotate(' + (-rel * 180 / Math.PI) + 'deg)'; d.className = ''; void d.offsetWidth; d.className = 'on'; });
+    /* where a hit came from, or (paler) a shot from somebody outside the view that went past you: an arc round the middle that keeps pointing at the place as you turn */
+    const from = (cls, fx, fz) => { const d = el.dmg[dmgI++ % 3]; d.fx = fx; d.fz = fz; d.till = MO.time + 1.1; point(d); d.className = ''; void d.offsetWidth; d.className = cls; };
+    MO.on('hurt', (n, fx, fz) => from('on', fx, fz)); MO.on('warn', (fx, fz) => from('on warn', fx, fz));
     MO.on('msg', (t) => H.msg(t)); el['h-wave'].addEventListener('animationend', () => { el['h-wave'].className = 'h-wave'; });      // (.on only while the red words are there)
     MO.on('capped', () => { const e = el['h-hp']; e.classList.remove('cap'); void e.offsetWidth; e.classList.add('cap'); });      // the cap just dropped (player.js, worn down): the lost end of the bar flashes
     if (window.ResizeObserver) new ResizeObserver(() => { const o = el['h-obj']; if (o.offsetHeight) document.body.style.setProperty('--ob', (o.offsetTop + o.offsetHeight) + 'px'); }).observe(el['h-obj']);      // (index.html, --ob: the radar and what goes with it stand below the objective, however many lines it takes)
@@ -32,6 +34,7 @@
     if (last.ot !== title) { last.ot = title; el['h-objt'].textContent = title; el['h-obj'].classList.remove('flash'); void el['h-obj'].offsetWidth; el['h-obj'].classList.add('flash'); }
     const key = done + '/' + total + word; if (last.os !== key) { last.os = key; const s = el['h-objs']; s.textContent = ''; if (total) { s.appendChild(document.createTextNode((word || '') + ' ')); for (let i = 0; i < total; i++) { const b = document.createElement('i'); if (i < done) b.className = 'on'; s.appendChild(b); } s.appendChild(document.createTextNode(' ' + done + '/' + total)); } }
   };
+  const point = (d) => { const P = MO.player; d.style.transform = 'rotate(' + (-MO.angDiff(P.yaw + Math.PI, Math.atan2(d.fx - P.pos.x, d.fz - P.pos.z)) * 180 / Math.PI).toFixed(1) + 'deg)'; };
   /* radio subtitles, queued: who, text, seconds */
   H.quiet = () => { el.radio.classList.remove('on'); radioQ.length = 0; radioT = 0; };      // whatever was being said, and was waiting to be, is over
   H.say = (who, text, dur) => { radioQ.push({ who: who, text: text, dur: dur || Math.max(3, text.length * 0.06) }); };
@@ -258,6 +261,7 @@
     const a = el['h-alert'], fr = MO.enemies.firedT, hot = fr <= MO.time && MO.time - fr < 2.2, st = hot ? 'h' : aw > 0.08 ? 'w' : '';      // ('Under fire' only while shots are coming at you; it used to stay on as long as any one man was still looking for a fight)
     if (last.al !== st) { last.al = st; a.className = 'h-alert' + (st ? ' on' : '') + (hot ? ' hot' : ''); a.firstChild.textContent = hot ? MO.T('Under fire') : MO.T('Seen'); }
     if (st) a.lastChild.firstChild.style.width = (hot ? 100 : Math.min(100, aw * 100)).toFixed(0) + '%';
+    if (!MO.mp) for (const d of el.dmg) if (d.till > MO.time) point(d);
     // compass
     const c = el.compass, w = c.clientWidth, h = c.clientHeight, pr = Math.min(2, devicePixelRatio || 1);
     if (cw !== w || ch !== h) { cw = w; ch = h; c.width = w * pr; c.height = h * pr; }

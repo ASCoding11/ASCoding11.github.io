@@ -154,7 +154,7 @@
 .wb-ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px 16px;padding:12px 14px}
 .wb-ctl label{display:block;font-family:var(--mono);font-size:12px;color:var(--bd)}
 .wb-ctl select,.wb-ctl input[type=range]{display:block;width:100%;margin-top:4px}
-.wb-ctl select{font:inherit;font-size:14px;color:var(--bt);background:var(--b0);border:1px solid var(--bl);border-radius:6px;padding:6px 8px;min-height:36px}
+.wb-ctl select{font:inherit;font-size:14px;color:var(--bt);background:var(--b0);border:1px solid var(--bl);border-radius:6px;padding:6px 8px;min-height:36px;text-overflow:ellipsis}
 .wb-ctl input[type=range]{accent-color:var(--bc)}
 .wb-ctl output{color:var(--bt)}
 .wb-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
@@ -173,6 +173,20 @@
 .wb .st.p{color:var(--bg)}.wb .st.m{color:var(--bw)}.wb .st.f{color:var(--br)}
 .wb .wb-foot{color:var(--bd);font-size:13.5px;margin:12px 0 0}
 @media (max-width:860px){.wb .wb-steps{display:none}.wb-two{grid-template-columns:minmax(0,1fr)}.wb-head h2{font-size:21px}.wb-panel{padding:12px}.wb-head{padding:14px 12px 0}}
+/* The workbench is dark in Light mode too, so its links keep the dark theme's orange (Light's is too dim here). */
+.wb .wb-foot a{color:#F58025}
+/* Fingers: taller buttons, sliders and lists. 16px in the lists stops iPhones zooming the page when one is opened. */
+@media (pointer:coarse){
+ .wb .wbtn{min-height:42px;min-width:42px}
+ .wb-bar label{min-height:42px}
+ .wb-bar input[type=checkbox]{width:22px;height:22px;margin:0}
+ .wb input[type=range]{height:36px;margin-bottom:0}
+ .wb-ctl{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+ .wb-ctl select{font-size:16px;min-height:44px}
+ .wb .wb-list{gap:7px}
+ .wb .wb-list li{margin:0}
+ .wb-list button{display:block;font-size:12.5px;min-height:40px;padding:6px 12px}
+}
 </style>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
@@ -288,7 +302,7 @@
 <label>Charging current<select id="wbChg"><option value="0.25">0.25 A (5 kΩ resistor)</option><option value="0.37" selected>0.37 A (3 kΩ, the plan)</option><option value="0.58">0.58 A (2 kΩ)</option><option value="1">1.0 A (1.2 kΩ)</option></select></label>
 <label>Hours played a day <output id="wbHrsOut"></output><input type="range" id="wbHrs" min="0.5" max="6" step="0.5" value="2"></label>
 <label>How many you build<select id="wbQty"><option>10</option><option selected>30</option><option>50</option><option>200</option></select></label>
-<label>Battery price<select id="wbBatP"><option value="3">About $3 (marketplace, unconfirmed)</option><option value="7.41">$7.41 (cheapest confirmed)</option></select></label>
+<label>Battery price<select id="wbBatP"><option value="3">About $3 (unconfirmed)</option><option value="7.41">$7.41 (cheapest confirmed)</option></select></label>
 <label>Rubber pads<select id="wbPad"><option value="2.99">$2.99 a set, bought singly</option><option value="2.25">$2.25 each in a lot of 100</option></select></label>
 </div><div class="wb-bar" style="border-top:1px solid var(--bl);border-bottom:0"><button type="button" class="wbtn" id="wbWorkReset">Reset to the plan</button><span>Every figure below is worked out from datasheets and price lists. None has been measured on a built controller.</span></div></div>
 <div class="wb-tiles" id="wbTiles"></div>

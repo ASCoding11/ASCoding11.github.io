@@ -31,7 +31,9 @@ less in that prompt, so never an Abyss answer or a Seafloor find): the same unde
 so on), or one edit away (a letter wrong, missing, extra, or two swapped) for five letters or more with the first
 letter right, or two edits from nine letters typed, each only when exactly one known answer is that close; a list's
 guard names (`q` in its rank data, written by `curate.js apply` from `tools/guard.js`: well-known names one or two
-letters from an answer, like Iceland next to Ireland) are never guessed.
+letters from an answer, like Iceland next to Ireland, and number words like "eighty nine" next to 81) are never
+guessed. Two names are only treated as the same thing there when one answer has both as spellings, never through a
+chain of answers: with this many answers a chain joins nearly everything, and Australia was read as Austria.
 
 **C, "Did you mean …?" buttons** (`suggest`, at most two; the player has to press one): known answers one edit away
 (two from seven letters), and one deep answer with the first letter right, one edit away from seven letters typed

@@ -13,7 +13,8 @@
  *   2. A prompt of the list (or the list with no filter, as the Brawl may use it) has a known answer that guess()
  *      could turn the name into: the same under canon(), or the first letter right, both five letters or more, and
  *      one edit apart (two from nine letters typed), as guess() works.
- *   3. That answer is a different thing of the same kind: no list has the two names as spellings of one answer, and
+ *   3. That answer is a different thing of the same kind: the two are separate answers in the question's own list, or no
+ *      answer of any list has both names as spellings (one answer, not a chain of them: a chain joins everything), and
  *      some list has both as answers of their own (Iceland and Ireland are both countries; "franc" and France, or
  *      "germane" and Germany, never answer one question, so there the guess stays: that is a slip of the finger).
  *      The names of EXTRA count as the same kind as every answer of a geography list.
@@ -34,7 +35,7 @@ const EXTRA = ('north america;south america;central america;latin america;middle
   'sub saharan africa;scandinavia;caribbean;oceania;australasia;polynesia;melanesia;micronesia;antarctica;arctic;' +
   'eurasia;balkans;baltics;iberia;benelux;siberia;patagonia;sahel;sahara;europe;asia;africa;america;americas;' +
   'western europe;eastern europe;northern europe;southern europe;central europe;new england;midwest;deep south;' +
-  'pacific northwest;great plains;the south;mainland china;british isles;united kingdom;great britain').split(';');
+  'pacific northwest;great plains;kurdistan;the south;mainland china;british isles;united kingdom;great britain').split(';');
 
 function compute(g, opts) {
   opts = opts || {};
@@ -89,6 +90,16 @@ function compute(g, opts) {
     const y = new Set((inLists.get(e.n) || []).concat(inLists.get(a) || []));
     return x.some(li => y.has(li));
   };
+  // ---- the same thing: one answer of one list has both names as spellings (never through a chain of lists: with a
+  // million answers the chains join almost everything, Iceland - Icelandic - Icelandic horse - ... - Irish - Ireland)
+  const ids = new Map(); let id = 0;
+  for (const L of g.lists) { if (wordList.has(L)) continue; let ents; try { ents = g.all(L); } catch (e) { continue; }
+    for (const e of ents) { id++; if (e.al.length > 1) for (const a of e.al) if (need.has(a)) { const v = ids.get(a); if (!v) ids.set(a, [id]); else v.push(id); } } }
+  // but two answers of their own in the question's own list are never the same thing there, whatever another list says
+  // (Frozen is no slip for Frozen 2 where the title needs a number, nor basketball for baseball)
+  const whole = new Map(), own = (L, x) => { let m = whole.get(L); if (!m) whole.set(L, m = new Map(g.all(L).flatMap(e => e.al.map(a => [a, e.n])))); return m.get(x); };
+  const apart = (L, n, e) => { const x = own(L, n), y = own(L, e.n); return x !== undefined && y !== undefined && x !== y; };
+  const same = (x, y) => { if (x === y) return true; const v = ids.get(x), w = ids.get(y); if (!v || !w) return false; const s = new Set(v); return w.some(k => s.has(k)); };
   // ---- symmetric deletes over the targets: up to one letter out, two for targets of seven letters or more
   const del = new Map();
   const put = (k, b) => { let s = del.get(k); if (!s) del.set(k, s = new Set()); s.add(b); };
@@ -108,25 +119,41 @@ function compute(g, opts) {
   const consider = (n, hits) => {
     for (const [p, e, a] of hits) {
       const m = out.get(p.L); if (m && m.has(n)) continue;
-      if (find(n) === find(e.n) || (parent.has(a) && find(n) === find(a))) continue;
+      if (!apart(p.L, n, e) && (same(n, e.n) || same(n, a))) continue;
       if (!sameKind(n, e, a, p.L)) continue;
       if (takes(p, n)) continue;
       if (!out.has(p.L)) out.set(p.L, new Map());
       out.get(p.L).set(n, e.raw + (p.b != null ? ' (#' + p.b + ' ' + p.q + ')' : ' (the list with no filter)'));
     }
   };
-  for (const n of known) {
-    const s = sq(n); if (s.length < 5) continue;
-    const c = canonT.get(g.canon(n)); if (c) consider(n, c);
+  // the answers guess() could turn a name into, handed to fn a group at a time
+  const near = (n, fn) => {
+    const s = sq(n); if (s.length < 5) return;
+    const c = canonT.get(g.canon(n)); if (c) fn(c);
     const two = s.length >= 9 ? 2 : 1;
     const keys = new Set([s]); for (const x of dels1(s)) { keys.add(x); if (two === 2) for (const y of dels1(x)) keys.add(y); }
     const cand = new Set(); for (const k of keys) { const h = del.get(k); if (h) for (const b of h) cand.add(b); }
     for (const b of cand) {
       if (b === s || b[0] !== s[0] || b.length < 5 || Math.abs(b.length - s.length) > two) continue;
       if (g.dlev(s, b, two) > two) continue;
-      consider(n, targets.get(b));
+      fn(targets.get(b));
     }
-  }
+  };
+  for (const n of known) near(n, hits => consider(n, hits));
+  // ---- lists of numbers (square numbers, primes, powers of two): one number in words is never a slip for another
+  // ("eighty nine" is not 81), and most numbers are in no list, so rule 3 cannot see them
+  const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+  const TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+  const inWords = (n, and) => n < 20 ? ONES[n] : n < 100 ? TENS[n / 10 | 0] + (n % 10 ? ' ' + ONES[n % 10] : '')
+    : ONES[n / 100 | 0] + ' hundred' + (n % 100 ? (and ? ' and ' : ' ') + inWords(n % 100, and) : '');
+  const numL = new Set(); for (const L of byL.keys()) { const ents = g.all(L); if (ents.length && ents.filter(e => /^[0-9 ]+$/.test(e.n)).length >= ents.length * 0.8) numL.add(L); }
+  if (numL.size) for (let n = 0; n < 1000; n++) for (const w of new Set([inWords(n, false), inWords(n, true)])) near(w, hits => {
+    for (const [p, e] of hits) {
+      if (!numL.has(p.L) || takes(p, w)) continue;
+      if (!out.has(p.L)) out.set(p.L, new Map());
+      out.get(p.L).set(w, e.raw + ' (number words)');
+    }
+  });
   for (const n of [...out.values()].flatMap(m => [...m.keys()])) if (/[;"\\|]/.test(n)) throw new Error('guard.js: a name with ; " \\ or | in it: ' + n);
   return out;
 }
