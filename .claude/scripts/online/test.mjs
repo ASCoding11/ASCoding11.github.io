@@ -5,7 +5,7 @@
 // A test file: import { test } from '../test.mjs';
 //   test('what must be true', { game: 'spire', players: 2 }, async ({ lab, ps: [a, b], code, room, ok }) => { ... });
 // It starts a fresh lab (see lab.mjs) with that many players already in the same room. players: 0 gives an empty lab;
-// roots: ['old', 'new'] serves player 1 an older copy of the site (OLD=folder, a git worktree of the version before).
+// skew: [0, 90000] sets player 2's own clock 90 seconds fast. roots: ['old', 'new'] serves player 1 an older copy of the site (OLD=folder, a git worktree of the version before).
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url';
 import { startLab, sleep, until, turn, HERE } from './lab.mjs';
 import { newPlayer, openGame, join, view, says, nodes, roomOf } from './play.mjs';
@@ -21,7 +21,7 @@ async function run({ title, o, fn }) {
   try {
     for (let i = 0; i < (o.players ?? 2); i++) {
       const old = o.roots && o.roots[i] === 'old'; if (old && !process.env.OLD) { console.log(`skip  ${title}: set OLD to a folder with the older site`); return true; }
-      const p = await newPlayer(lab, o.game, { name: NAMES[i], phone: !!(o.phones && o.phones[i]), ...(old ? { root: path.resolve(process.env.OLD) } : {}) }); p.tag = p.shown = NAMES[i];
+      const p = await newPlayer(lab, o.game, { name: NAMES[i], phone: !!(o.phones && o.phones[i]), skew: o.skew && o.skew[i] || 0, ...(old ? { root: path.resolve(process.env.OLD) } : {}) }); p.tag = p.shown = NAMES[i];
       await openGame(p, o.game); if (!await join(p, code)) throw new Error(`${p.tag} could not join: ${(await says(p)).join(' / ')}`); p.uid = (await view(p)).uid; ps.push(p);
     }
     await fn({ lab, ps, code, room: o.game && roomOf(o.game, code), ok, nodes: () => nodes(lab, o.game, code) });

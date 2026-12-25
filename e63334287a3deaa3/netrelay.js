@@ -143,7 +143,7 @@
   // ---------------- Settings, clock, connection ----------------
   // maxMessage: the most bytes the relay takes in one message (its own limit is 4096).
   var cfg = { url: '', getToken: null, debug: false, maxMessage: 4096 };
-  var client = null, conns = {}, offset = 0, timeP = null, infoL = [], connected = false;
+  var client = null, conns = {}, offset = 0, timed = false, timeP = null, infoL = [], connected = false;
 
   function httpBase() { return cfg.url.replace(/^ws(s?):/, 'http$1:').replace(/\/+$/, ''); }
   function token() {
@@ -183,7 +183,7 @@
           setConnected(true);
         }).catch(function () {}).then(function () {
           if (++n < 3) return go();
-          if (best) offset = Math.round(best.off);
+          if (best) { offset = Math.round(best.off); timed = true; } else timeP = null;   // no answer: ask again next time
           fireInfo(); res(offset);
         });
       })();
@@ -255,6 +255,8 @@
           if (self.room !== room) return;
           var mine = self.mine(); self.heard = Date.now(); self.fails = 0; self.retryAt = 0; self.had = true;
           self.tree = m.tree || null;
+          // Joined before the clock was known (a slow line): the server's hello says the time too, near enough.
+          if (!timed && typeof m.now === 'number') { offset = Math.round(m.now - Date.now()); fireInfo(); syncTime(); }
           // A write the server never answered (lost in a long outage) shouldn't linger on screen forever.
           var old = Date.now() - 20000;
           self.pending = self.pending.filter(function (p) { return p.at > old; });
@@ -470,7 +472,8 @@
   var gone = false;
   if (G.addEventListener) {
     G.addEventListener('pagehide', function () { gone = true; for (var k in conns) if (conns[k].room) try { conns[k].room.leave(true).catch(function () {}); } catch (e) {} });
-    G.addEventListener('pageshow', function () { if (!gone) return; gone = false; for (var k in conns) if (!conns[k].room || conns[k].room.leaving) conns[k].lost(); });
+    var again = function () { if (!gone || G.document && G.document.hidden) return; gone = false; for (var k in conns) if (!conns[k].room || conns[k].room.leaving) conns[k].lost(); };
+    G.addEventListener('pageshow', again); if (G.document) G.document.addEventListener('visibilitychange', again);
   }
 
   // ---------------- Snapshots ----------------

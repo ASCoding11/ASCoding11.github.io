@@ -1,5 +1,5 @@
 // The shared fixes: netrelay.js (games on the game relay) and netkeep.js (games straight on Firebase, and the notice).
-import { test, sleep, until, view, says } from '../test.mjs';
+import { test, sleep, until, view, says, newPlayer, openGame, join } from '../test.mjs';
 
 // Spire sends only what changes, so a player whose entry was removed used to come back without a name.
 for (const [game, on] of [['spire', 'relay'], ['puffer-party', 'Firebase']]) {
@@ -29,6 +29,11 @@ test('relay: an entry too big for one message arrives in pieces, and nobody is c
   await sleep(3000); const v = (await nodes())[b.uid]; ok(v && v.n === 'Ben' && v.big0 && v.big5 && v.big5.length === 1500, 'it did not all arrive'); ok(!await b.eval(() => window.__drops), 'the relay hung up'); ok((await view(a)).who[b.uid] === 'Ben', 'Ann lost Ben');
   const one = await b.eval(() => __tw.Net.refs.me.update({ huge: 'x'.repeat(9000) }).then(() => 'sent', e => e.message)); await sleep(2000);
   ok(one !== 'sent' && !await b.eval(() => window.__drops), 'one huge field: ' + one); ok(((await nodes())[b.uid] || {}).n === 'Ben', 'Ben was lost with it');
+});
+for (const game of ['spire', 'puffer-party']) test(`${game}: a phone whose own clock is wrong, on a line that lost the first answers`, { game, players: 1 }, async ({ lab, ps: [a], code, ok }) => {
+  const b = await newPlayer(lab, game, { name: 'Ben', phone: true, skew: 90000 }); await b.ctx.addInitScript(() => { const f = self.fetch; self.fetch = (u, o) => /\/time/.test(String(u)) && !self.__clockOk ? Promise.reject(new TypeError('Failed to fetch')) : f(u, o); });
+  await openGame(b, game); ok(await join(b, code), 'Ben could not join'); const uid = (await view(b)).uid; await sleep(3000);
+  ok((await view(a)).who[uid] === 'Ben', 'Ann does not see Ben'); ok((await view(b)).who[a.uid] === 'Ann', 'Ben does not see Ann'); ok((await view(a)).host === (await view(b)).host || game !== 'spire', 'they disagree about who runs the round');
 });
 test('relay: closing the tab is leaving, at once', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok, nodes }) => {
   await b.leave(); ok(await until(async () => !((await nodes())[b.uid]), 4000, 100), 'still in the room 4 seconds after the tab closed'); ok(await until(async () => !(b.uid in (await view(a)).who), 4000), 'Ann still sees Ben');

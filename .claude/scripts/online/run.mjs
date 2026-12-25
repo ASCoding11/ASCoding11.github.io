@@ -2,6 +2,7 @@
 //   node .claude/scripts/online/run.mjs                      every game (about an hour and a half; run it in the background)
 //   node .claude/scripts/online/run.mjs spire coil           only these
 //   STEPS=drop5,drop30 node .claude/scripts/online/run.mjs   only these steps (join always runs first)
+//   SKEW=90000  the phone's own clock is 90 seconds fast
 //   OUT=file.json  also saves everything;  SLOTS=2  two games at a time (each has three browsers)
 // Nothing here touches the live database: see lab.mjs.
 import fs from 'node:fs';
@@ -32,7 +33,7 @@ async function check(d) {
     const lost = Object.keys(before).filter(k => !(k in v) && ['n', 'c', 'j', 'ts', 'x', 'z', 'h'].includes(k)); if (lost.length) fault(step, `${p.tag}'s entry came back without ${lost.join(', ')}`);
   };
   try {
-    const a = await newPlayer(lab, d, { name: 'Ann', phone: true }), b = await newPlayer(lab, d, { name: 'Ben' }), c = g.max > 2 ? await newPlayer(lab, d, { name: 'Ben' }) : null;
+    const a = await newPlayer(lab, d, { name: 'Ann', phone: true, skew: +process.env.SKEW || 0 }), b = await newPlayer(lab, d, { name: 'Ben' }), c = g.max > 2 ? await newPlayer(lab, d, { name: 'Ben' }) : null;
     Object.assign(a, { tag: 'Ann (phone)', shown: 'Ann' }); Object.assign(b, { tag: 'Ben', shown: 'Ben' }); if (c) Object.assign(c, { tag: 'the second Ben', shown: 'Ben' });
     const enter = async p => { await openGame(p, d); const t0 = Date.now(); if (!await join(p, code)) { fault('join', `${p.tag} could not join: ${(await says(p)).join(' / ')}`); return false; } note('join ' + p.tag, ((Date.now() - t0) / 1000).toFixed(1) + ' s'); p.uid = (await view(p)).uid; return true; };
     if (!await enter(a) || !await enter(b)) throw new Error('nobody to test with');

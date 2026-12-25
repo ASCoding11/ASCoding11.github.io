@@ -194,14 +194,17 @@ const HIDE = () => { let hid = false; const raf = self.requestAnimationFrame.bin
   const send = WebSocket.prototype.send; WebSocket.prototype.send = function (d) { const n = typeof d === 'string' ? d.length : d.byteLength ?? d.size; if (/colyseus/.test(this.url) && n > (self.__lab.big || 0)) self.__lab.big = n; return send.call(this, d); };   // the biggest message to the relay, which takes 4096 bytes
   self.__lab = { hide(h) { if (h === hid) return; hid = h; if (!h) held.splice(0).forEach(f => raf(f)); document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); self.dispatchEvent(new Event(h ? 'blur' : 'focus')); } }; };
 
-async function makePlayer(lab, { name = 'Player', phone = false, root = ROOT, draw = false, storage, patch = {} } = {}) {
+const SKEW = ms => { const D = Date, now = D.now.bind(D); self.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(now() + ms); } static now() { return now() + ms; } }; };
+
+async function makePlayer(lab, { name = 'Player', phone = false, root = ROOT, draw = false, storage, skew = 0, patch = {} } = {}) {
+  // skew: how many ms this phone's own clock is ahead (or behind)
   // patch: { '/path/': text => text } changes a page on its way to this player only (to open up a page with no debug object)
   const line = new Line(); let at = root; const proxy = makeProxy(lab, line, () => at, f => patch[f]);
   await new Promise(ok => proxy.listen(0, '127.0.0.1', ok));
   const browser = await chromium.launch({ channel: 'chromium', proxy: { server: 'http://127.0.0.1:' + proxy.address().port, bypass: '<-loopback>' }, args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--mute-audio', '--ignore-certificate-errors', '--disable-quic'] });
   const { defaultBrowserType, ...ph } = devices['iPhone 13'];
   const ctx = await browser.newContext({ ...(phone ? { ...ph, deviceScaleFactor: 1 } : { viewport: { width: 960, height: 600 } }), ignoreHTTPSErrors: true, serviceWorkers: 'block', storageState: storage });
-  if (!draw) await ctx.addInitScript(NO_DRAW); await ctx.addInitScript(HIDE);
+  if (!draw) await ctx.addInitScript(NO_DRAW); await ctx.addInitScript(HIDE); if (skew) await ctx.addInitScript(SKEW, skew);
   const p = { name, phone, line, ctx, browser, errors: [], logs: [], page: null, setRoot: r => { at = r; } };
   p.open = async url => {
     const page = p.page = await ctx.newPage();
