@@ -56,7 +56,7 @@ Someone who touches nothing for 90 seconds is taken out of a match with others.
 **Quick match** joins the fullest of four open rooms (`mo-pub-1` to `mo-pub-4`, always 4v4), which start by
 themselves with two in and keep going; its button is hidden until `QUICK_MATCH` in `js/mp.js` is true, which the
 owners decide at the opening, since a changed page there could still aim for its player, see through walls or refuse
-to fall. You come back 5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
+to fall. You come back 2.5 seconds after going down, at your own end of the map, and nothing can hurt you for 2.5
 seconds or until you fire. Esc opens the usual menu without stopping the fight; Tab shows both sides' kills and
 deaths. The Difficulty setting does nothing here. The numbers are in `MO.TUNE.versus`. The hooks in the campaign's
 files are small and all test `MO.mp`, which exists only in WWII Frontline: Warzone: `main.js` (the lobby, the menu,
