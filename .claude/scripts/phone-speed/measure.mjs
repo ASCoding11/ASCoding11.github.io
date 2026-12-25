@@ -4,7 +4,7 @@
 //   node .claude/scripts/phone-speed/measure.mjs --all --out folder    every game; one JSON file each in the folder
 //   --shots folder   a picture of each game once it is being played     --runs 3   middle value of three runs
 // What the numbers mean and how they were taken: _docs/site/phone-speed.md. They come from a test browser, not a real phone.
-import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path';
+import { createRequire } from 'node:module'; import fs from 'node:fs'; import path from 'node:path'; import os from 'node:os';
 import { GAMES } from './games.mjs'; import { serve, HOST } from './server.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = process.env.SITE || path.resolve(import.meta.dirname, '../../..'), INPAGE = fs.readFileSync(path.join(import.meta.dirname, 'inpage.js'), 'utf8');
@@ -12,7 +12,19 @@ export const PHONE = { cpu: 6, down: 1.6e6 / 8, up: 750e3 / 8, rtt: 150, tall: {
 const sleep = ms => new Promise(r => setTimeout(r, ms)), r1 = x => Math.round(x * 10) / 10, avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const pct = (a, p) => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : 0; };
 
+// Two runs on one computer spoil each other's times, so each waits its turn: the file holds the number of the process whose go it is
+const TURN = path.join(os.tmpdir(), 'phone-speed.turn'), alive = pid => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === 'EPERM'; } };
+async function myTurn() {
+  for (let said = false; ; await new Promise(r => setTimeout(r, 500 + Math.random() * 500))) {
+    let pid = 0; try { pid = +fs.readFileSync(TURN, 'utf8'); } catch (e) {}
+    if (pid === process.pid) return;
+    if (pid && alive(pid)) { if (!said) console.error('waiting for another run on this computer to finish'); said = true; continue; }
+    if (pid) fs.rmSync(TURN, { force: true });
+    try { fs.writeFileSync(TURN, String(process.pid), { flag: 'wx' }); process.on('exit', () => { try { if (+fs.readFileSync(TURN, 'utf8') === process.pid) fs.rmSync(TURN); } catch (e) {} }); } catch (e) {}
+  }
+}
 export async function open(g, port, { net = true, cpu = PHONE.cpu, seen = {} } = {}) {
+  await myTurn();
   const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !/proxy/i.test(k)));   // the browser only ever talks to the test's own server
   const browser = await chromium.launch({ env, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required', '--enable-precise-memory-info',
     '--no-proxy-server', '--ignore-certificate-errors', `--host-resolver-rules=MAP * 127.0.0.1:${port}`, '--disable-renderer-backgrounding', '--disable-background-timer-throttling'] });

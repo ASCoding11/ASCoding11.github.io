@@ -1,6 +1,7 @@
 // Turns the folders measure.mjs --out writes into the tables of _docs/site/phone-speed.md, and keeps the numbers in _docs/site/phone-speed.json.
 //   node .claude/scripts/phone-speed/report.mjs before <folder>              the first numbers of every game, ranked
 //   node .claude/scripts/phone-speed/report.mjs after <folder> <game>...     the numbers of these games after their fix
+//   node .claude/scripts/phone-speed/report.mjs was <folder> <game>...       the old version, timed again in turns with the new one
 import fs from 'node:fs'; import path from 'node:path'; import { GAMES } from './games.mjs';
 const DOC = path.resolve(import.meta.dirname, '../../../_docs/site/phone-speed.md'), DATA = DOC.replace(/\.md$/, '.json');
 const KEEP = ['menuMs', 'playMs', 'kb', 'requests', 'frameMs', 'frameP95', 'scriptMs', 'pageMs', 'freezeMs', 'calls', 'tris', 'c2d', 'drawMs'];
@@ -23,7 +24,7 @@ const s1 = ms => ms === undefined ? '' : (ms / 1000).toFixed(1), v = x => x === 
 const list = Object.keys(data.games).filter(n => data.games[n].before && data.games[n].before.playMs).map(n => ({ n, b: data.games[n].before, a: data.games[n].after, p: score(data.games[n].before) })).sort((x, y) => y.p - x.p);
 const row = (o, h) => [s1(o.playMs), v(o.kb), o.loadOnly ? '' : v(o.frameMs), o.loadOnly ? '' : v(o.pageMs), v(o.drawMs), o.loadOnly ? '' : v(o.freezeMs), o.calls ? `${o.calls} / ${Math.round(o.tris / 1000)}k` : '', v(o.memStart), v(o.mem10), v(o.mem5)].join(' | ');
 let first = '| # | Game | Points | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Draw calls / triangles | Memory at start (MB) | after 10 min | after 5 restarts |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n' + list.map((x, i) => `| ${i + 1} | ${title(x.n)} | ${x.p} | ${row(x.b)} |`).join('\n');
-const done = list.filter(x => x.a && x.a.playMs);
+const done = list.filter(x => x.a && x.a.playMs).map(x => ({ ...x, b: { ...x.b, ...data.games[x.n].was } }));   // timed side by side where it can be: the computer isn't equally fast every hour
 const pair = (b, a, f) => b === undefined && a === undefined ? '' : `${f(b)} → ${f(a)}`;
 let fixed = done.length ? '| Game | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |\n|---|---|---|---|---|---|---|---|---|\n' + done.map(x => `| ${title(x.n)} | ${[pair(x.b.playMs, x.a.playMs, s1), ...['kb', 'frameMs', 'pageMs', 'drawMs', 'freezeMs', 'mem10', 'mem5'].map(k => pair(x.b[k], x.a[k], v))].join(' | ')} |`).join('\n') : 'None yet.';
 if (fs.existsSync(DOC)) { let t = fs.readFileSync(DOC, 'utf8'); for (const [k, x] of [['first', first], ['fixed', fixed]]) t = t.replace(new RegExp(`(<!-- ${k} -->\\n)[\\s\\S]*?(\\n<!-- /${k} -->)`), (_, a, b) => a + x + b); fs.writeFileSync(DOC, t); }
