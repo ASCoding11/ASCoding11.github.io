@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sudoku: read the whole hint on your phone": "Sudoku: lee la pista entera en el móvil",
+    "Sudoku": "Sudoku",
+    "Everyday hints now show the full reason at a glance": "Las pistas de cada día muestran el motivo completo de un vistazo",
+    "Solve one sideways and your time, the levels and the buttons all stay on the screen": "Resuelve uno en horizontal: tu tiempo, los niveles y los botones quedan en la pantalla",
     "Trivium opens faster on slow phones": "Trivium se abre antes en móviles lentos",
     "Trivium": "Trivium",
     "The menu shows right away on a slow connection instead of a blank screen": "El menú aparece enseguida con mala conexión, en vez de una pantalla en blanco",

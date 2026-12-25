@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.191.2', title: 'Sudoku: read the whole hint on your phone', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Everyday hints now show the full reason at a glance',
+      'Solve one sideways and your time, the levels and the buttons all stay on the screen']},
     {date: '2026-12-24', version: '2.191.1', title: 'Trivium opens faster on slow phones', kind: 'fix',
      tags: ['Trivium'], items: [
       'The menu shows right away on a slow connection instead of a blank screen',
