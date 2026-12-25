@@ -199,7 +199,7 @@
       const verb = 'Hold to set the charge on its engine deck';
       L.targets = [
         { id: 'T1', label: 'Tank', kind: 'tank', x: 0, z: 31.75, route: [[0, 88], [0, 30]], face: PI, reach: 2.6, big: 1.8, verb: verb, cp: { x: -8.5, z: 38.5, yaw: 0 }, onPark: parked },
-        { id: 'T2', label: 'Tank', kind: 'tank', x: -2.75, z: -25, route: [[80, 0], [0.5, 0], [0.5, -25], [-4.5, -25]], face: -PI / 2, reach: 2.6, big: 1.8, verb: verb, cp: { x: 2, z: -36, yaw: PI }, onPark: parked }
+        { id: 'T2', label: 'Tank', kind: 'tank', x: -2.75, z: -25, route: [[80, 0], [0.5, 0], [0.5, -25], [-4.5, -25]], road: 5.4, face: -PI / 2, reach: 2.6, big: 1.8, verb: verb, cp: { x: 2, z: -36, yaw: PI }, onPark: parked }
       ];
       // --- the men with each tank (see spawnPart): behind the first, out of sight of the barricade; round the second's back
       const post = (part, k, x, z, o) => { L.posts.push(Object.assign({ part: part, k: k, x: x, z: z }, o)); };
@@ -294,7 +294,7 @@
         M.say(WHO, ['Reyes', 'Abbott'].every((n) => MO.squad.list.some((f) => f.name === n && f.alive)) ? 'Into the yard and keep your heads down. They will try the west side now. Reyes, Abbott: a gate each.' : 'Into the yard and keep your head down. They will try the west side now.', 5); }
       if (ph === 5 && ((st.t > 30 && beaten(st)) || st.t > 80)) { st.phase = 'tank2'; st.t = 0; M.checkpoint(CP.house); tank(2).tank.go(); M.objective(); MO.hud.wave(MO.T('Tank!'));
         M.say(WHO, 'Another tank, coming in by the east road. Stay out of sight of the lane until it stops.', 5); }
-      // (it is forty seconds on the road, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
+      // (it is half a minute on the road, forty seconds before `road` above, and until 25 December 2026 there was nothing to do but wait for it: two riflemen come ahead of it, over the fields west of the yard)
       if (ph === 6 && !st.scouts && st.t > 3) { st.scouts = 1; if (tank(2).tank.state === 'drive') EN.wave(2, 0, [G_W, G_NW]); }
       // --- mortars: the second attack and the fall-back
       if ((ph === 2 && st.sent) || ph === 4) { mortT -= dt; if (mortT <= 0) { mortT = 2.6 + Math.random() * 2.8; mortar(); } }
