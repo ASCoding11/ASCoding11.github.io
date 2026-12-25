@@ -35,6 +35,8 @@ sheep
 ski lodge
 cliff
 --- 30
+peak
+Birds
 
 [gem]
 marmot
@@ -45,3 +47,16 @@ cairn
 crevasse
 cable car
 yak
+
+[add]
+Heather
+Trig point
+Tarn
+Scree
+Mountain hut|hut
+Mountain rescue
+Birds|bird
+fog|mist
+hikers|walkers|walker
+trail|footpath
+wildflowers|flowers

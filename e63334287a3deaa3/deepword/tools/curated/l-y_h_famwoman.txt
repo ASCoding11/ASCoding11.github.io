@@ -57,5 +57,8 @@ Barbara Windsor
 Mary Berry
 Margaret Thatcher|Maggie Thatcher
 Boudica|Boadicea
-Billie Eillish|Billie Eilish
+Billie Eillish|Billie Eilish|eilish|billy eilish
 Queen Elizabeth II|the Queen
+
+[drop]
+billie eillish

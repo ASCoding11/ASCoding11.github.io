@@ -72,7 +72,7 @@ HDMI cable
 Aux cord
 Wired headphones
 Power adapter
-Wall plug
+Wall plug|wall plugs|rawl plugs
 Old cell phone
 Flip phone
 Pager
@@ -895,3 +895,15 @@ Gizmo
 Gadget
 Whatchamacallit
 Widget
+Clothes pegs|pegs|clothes peg
+Tape|sellotape
+Rubber bands|elastic bands|elastic band
+Takeout menus|takeaway menus
+Tacks|drawing pins
+Flashlight|torch
+Chopsticks|takeaway chopsticks
+Playing cards|cards
+Band-Aids|plasters
+Medicine|tablets
+Hair ties|hair bobbles
+Coupons|vouchers

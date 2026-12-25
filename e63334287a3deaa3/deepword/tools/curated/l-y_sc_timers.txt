@@ -31,6 +31,10 @@ escape room
 swim meet
 toaster
 gym
+stopwatch
+kitchen timer
+radio
+--- 30
 
 [gem]
 Cinderella's castle
@@ -43,7 +47,7 @@ Jeopardy!
 New Year's Eve ball drop
 
 [add]
-VCR
+VCR|video recorder
 DVR
 Cable box|set top box
 DVD player
@@ -100,7 +104,7 @@ White noise machine|sound machine
 Night light|nightlight
 Espresso machine
 Keurig
-Electric kettle
+Electric kettle|kettle
 Instant Pot
 Sous vide|sous vide cooker
 Smoker
@@ -115,7 +119,7 @@ Curling iron
 Tanning bed
 Hot tub
 Pool heater
-Space heater
+Space heater|heater
 Electric blanket
 Ceiling fan
 Air purifier
@@ -794,3 +798,7 @@ Go tournament
 Bridge tournament
 Scrabble
 Boggle Jr
+Bread maker
+dryer|tumble dryer
+time bomb|bomb
+stove|cooker

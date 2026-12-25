@@ -35,6 +35,9 @@ Dubai
 Barcelona
 Rio de Janeiro
 --- 30
+Lagos
+São Paulo
+Buenos Aires
 
 [gem]
 Surabaya

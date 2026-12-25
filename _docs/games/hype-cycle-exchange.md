@@ -66,6 +66,8 @@ code (`hce.code`) is dropped only when the server says the game is gone; when th
 
 **The notch:** the page's side padding is at least the phone's own side margins (`safe-area-inset-left/right`).
 
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through `LT()`, and `backroom:lang` redraws the charts and the share sheet. Player names and class codes are `data-noi18n`, and so is round text that comes from a rounds file or the database, which shows as written. The game's name, company names, the page title and `guide/` stay in English. A new line of text needs its entry in `es.js`.
+
 **Share cards:** "Share my result" (the Daily's final screen, not practice markets; and on the podium once the reveal
 has ended, for a player with a place, never the host) opens a sheet with a picture of that player's own result and
 three buttons: Share (the device's share sheet, with the picture where it takes files, else the text; hidden where

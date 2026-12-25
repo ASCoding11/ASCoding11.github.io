@@ -941,7 +941,7 @@ function startLocal(){
 }
 function startLocalHole(){loadHole(prepHole(courseHole(G.holeIdx)));for(const p of G.pl)p.done=false;turn(0)}
 function turn(i){
-  const p=G.pl[i],q=totals(p.card);G.cur=i;G.card=p.card;GARDEN.paint(ballMesh,p.c);teeUp();G.state='wait';updateHud();showHint('');
+  const p=G.pl[i],q=totals(p.card);G.cur=i;G.card=p.card;GARDEN.paint(ballMesh,p.c);teeUp();G.state='wait';G.cardOpen=false;updateHud();showHint('');
   $('turnHole').textContent='Hole '+(G.from+G.holeIdx+1)+' · '+hole.n;$('turnPar').textContent='Par '+hole.par;
   $('turnName').innerHTML='<i style="background:'+p.c+'"></i>'+esc(p.n);
   $('turnLead').textContent=q.k?'Your putt. So far: '+q.s+' ('+rel(q.d)+').':'You’re up. Finish the hole, then hand over.';

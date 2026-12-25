@@ -32,6 +32,11 @@ keyhole
 tree
 flute
 net
+doughnut
+Polo mint
+--- 30
+Needle
+pipe
 
 [gem]
 ozone layer
@@ -476,3 +481,10 @@ Waste basket|wastebasket
 Wire basket
 Fryer basket
 Bike basket
+vinyl record|vinyl
+sweater|jumper
+pants|trousers
+inner tube|rubber ring
+pepper shaker|pepper pot
+birdhouse|bird box
+tire|tyre|tyres|tires

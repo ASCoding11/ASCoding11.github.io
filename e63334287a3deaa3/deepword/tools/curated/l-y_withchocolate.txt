@@ -152,3 +152,24 @@ truffle sausage
 truffle tremor
 truffle vinaigrette
 truffle xiao long bao
+
+[add]
+Penguin biscuit|penguin
+Coco Pops
+Revels
+Cornetto
+Mars bar|mars bars
+Celebrations
+chocolate chip cookies|cookie|cookies
+Chocolate biscuit|biscuit|biscuits
+chocolate gateau|gateau
+donuts|doughnut
+churros with chocolate|churros
+chocolate fondue|fondue
+Jacob's Club|club|club biscuit
+chocolate krave|krave
+weetos chocolate|weetos
+chocolate lava cake|fondant
+Cadbury Mini Rolls|mini roll|mini rolls
+chocolate cornflake cake|cornflake cake|cornflake cakes|chocolate cornflake cakes
+Chocolate rice krispie treats|crispy cakes|crispy cake|chocolate crispy cakes

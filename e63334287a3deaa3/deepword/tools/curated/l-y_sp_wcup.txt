@@ -35,6 +35,11 @@ Eden Hazard
 Bukayo Saka
 Ángel Di María
 --- 30
+Erling Haaland
+Gareth Bale
+Lamine Yamal
+Virgil van Dijk
+Wayne Rooney
 
 [gem]
 Landon Donovan
@@ -95,3 +100,14 @@ north korea mens national football team
 panama mens national football team
 new zealand mens national football team
 honduras mens national football team
+
+[add]
+Harry Maguire|maguire
+Erling Haaland|haaland
+Xavi|xavi hernandez
+Gareth Bale|bale
+Aaron Ramsey|ramsey
+Lamine Yamal|yamal
+Virgil van Dijk|van dijk
+Ángel Di María|di maria
+Vinícius Júnior|vinicius

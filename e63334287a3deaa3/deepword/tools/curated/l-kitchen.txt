@@ -186,8 +186,6 @@ egg slicer
 spoon rest
 toast rack
 
-[deep]
-
 [drop]
 # Things the data put in a kitchen that belong in other rooms, or are not things at all.
 iron
@@ -591,7 +589,7 @@ Souffle dish
 Cookie press|cookie gun
 Piping nozzle|piping tip|icing tip|icing nozzle|piping tips|piping nozzles
 Cake turntable|icing turntable
-Offset spatula|palette knife|icing spatula|frosting spatula
+Offset spatula|palette knife|icing spatula|frosting spatula|pallet knife
 Baking mat|silicone mat|pastry mat|silpat|silicone baking mat
 Pie weights|baking beans
 Pie bird|pie funnel

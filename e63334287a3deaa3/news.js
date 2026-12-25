@@ -117,6 +117,39 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.78', title: 'Pause a Trivium game', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Playing alone against the clock? A Pause button stops it and covers the question until you carry on.',
+      'Switch to another app mid-question and the game pauses by itself, Blitz included.']},
+    {date: '2026-12-25', version: '2.233.77', title: 'Curb Club: pausing stops the trick duel clock', kind: 'fix',
+     tags: ['Curb Club'], items: [
+      'Pause a trick duel against bots and the time to set or copy a trick waits for you. It used to keep running, and could cost you a letter.']},
+    {date: '2026-12-25', version: '2.233.76', title: 'Showdown: one hand is one hand', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'After your first practice hand, the menu now says "1 hand played" instead of "1 hands played".']},
+    {date: '2026-12-25', version: '2.233.75', title: 'Puffer Party: How to play stops the fuse', kind: 'fix',
+     tags: ['Puffer Party'], items: [
+      'Playing the bots on your own? Open How to play in the middle of a turn and the fuse waits. Close it and you have just as much time left as before.']},
+    {date: '2026-12-25', version: '2.233.74', title: 'Lokop: How to play no longer freezes the duel', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.']},
+    {date: '2026-12-25', version: '2.233.73', title: 'Rampline: undo brings back the old look', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place']},
+    {date: '2026-12-25', version: '2.233.72', title: 'Putt Putt: no more stuck turns', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it\'s their turn']},
+    {date: '2026-12-25', version: '2.233.71', title: 'Golf Tour speaks Spanish', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.']},
+    {date: '2026-12-25', version: '2.233.70', title: 'Deepword: 830 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',
+      'New ones include Die Hard for a movie set in California, Shaun of the Dead for one set in Britain and Sausage rolls for a picnic.',
+      'Hogwarts, Central Perk and other made-up places no longer count as a real place where a movie or show is set.']},
+    {date: '2026-12-25', version: '2.233.69', title: 'Hype Cycle Exchange speaks Spanish', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'Play Hype Cycle Exchange in Spanish: menus, the Daily Challenge and class games.']},
     {date: '2026-12-25', version: '2.233.68', title: 'Boxed speaks Spanish', kind: 'fix',
      tags: ['Boxed'], items: [
       'Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.']},

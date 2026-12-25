@@ -972,6 +972,7 @@ Merlin navy
 Medalist navy
 Sanilac navy
 Seaway navy
+peas|processed peas
 
 [show]
 # A better name to show for an answer: answer|Shown Name

@@ -45,3 +45,16 @@ Delaware Blue Coats
 Indiana Mad Ants
 Capital City Go-Go
 ASVEL
+
+[add]
+Plymouth City Patriots
+Milton Keynes Breakers
+Worthing Thunder
+London Towers
+Dubai Basketball|dubai
+New Zealand Breakers
+London Lions Basketball Club|london lions
+Caledonia Gladiators|glasgow rocks
+Crvena Zvezda|red star
+Team USA|usa|united states|us national team|dream team|the dream team
+Great Britain|team gb|gb

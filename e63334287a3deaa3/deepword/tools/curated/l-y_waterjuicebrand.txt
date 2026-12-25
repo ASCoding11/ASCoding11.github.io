@@ -35,6 +35,14 @@ perrier
 gold peak
 v8
 --- 30
+Volvic
+Buxton
+Highland Spring
+Innocent
+Tetley
+PG Tips
+Twinings
+Ribena
 
 [gem]
 mountain valley
@@ -252,7 +260,7 @@ Remedy kombucha
 Inko's
 Harrods tea
 Lipton Yellow Label
-Lipton Ice Tea
+Lipton Ice Tea|lipton iced tea
 Goodricke
 Davidson's Organics
 Higgins and Burke
@@ -303,7 +311,7 @@ Meijer water
 Brecon Carreg
 Radnor Hills
 Llanllyr Source
-Strathmore water
+Strathmore water|strathmore
 Deeside water
 Cotswold Spring
 Hildon water
@@ -400,3 +408,12 @@ Arizona Mucho Mango
 Arizona Arnold Palmer Lite
 Gold Peak Sweet Tea
 Pure Leaf Sweet Tea
+Drench
+Shloer
+Kia-Ora|kia ora
+Princes
+Britvic
+Mogu Mogu
+Harrogate Spa Water|harrogate spring|harrogate water
+Rubicon Drinks|rubicon
+Clipper tea|clipper

@@ -15,6 +15,8 @@ avoid facts that go out of date (current office-holders, records likely to be br
 **The notch:** `.wrap` keeps at least the phone's own side margins (`safe-area-inset-left/right`), so the answers' letters are never
 under it sideways.
 
+**Pause.** Every solo game with a clock has a Pause button beside Quit (P on a keyboard), and leaving the app pauses it too. The clock stops and the question is covered. On Resume `pauseSolo()` moves `qStart` and Blitz's `endsAt` on by the time away. Live contests have no pause.
+
 **On phones** the solo game keeps the question in view by itself: `toQuestion()` scrolls to the question when it starts and
 `toAfter()` to the verdict, Next and the fact after an answer. Under 480 px tall (sideways) the top bar, clock, question
 and answers are slimmer so all four answers fit on one screen.

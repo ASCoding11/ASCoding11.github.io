@@ -320,3 +320,11 @@ off until `XP_PACKS.enabled`.
 **Testing:** on localhost `?shot=title|tee|green|approach|flora&c=<course>&h=<hole>` opens a fixed scene for
 screenshots (`flora` lines up that course's plant models, `&m=<page>`), and under WebDriver `window.__fw` exposes
 the state and the simulation; test runs never write the saved round unless the URL has `?save=1`.
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`). Fixed text is
+translated on the page by `lang.js`; text built in code, `confirm()` dialogs and canvas signs go through `LT()`, and
+`say()` or the `backroom:lang` handler redraws it when the language changes. The HUD, the meter line, the caddie and
+the banners are `data-noi18n`, so their words must go through `LT()`. Saved and sent values (`TERMS`, match results,
+computer golfers' position words, format names) stay in English and are translated only when shown. The game's name,
+course names, upgrade tiers, awards and default player names stay in English. In an online lobby the line describing
+the match is still in English. A new line of text needs its entry in `es.js`.

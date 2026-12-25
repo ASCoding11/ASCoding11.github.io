@@ -35,6 +35,7 @@ Coin
 Kansas
 Dollar bill
 --- 30
+Sidewalk
 
 [lure]
 Frisbee
@@ -670,3 +671,14 @@ Panini press
 Flat grill
 Teppan
 Plancha
+Ceiling
+Flat battery|dead battery
+Vinyl record|vinyl
+Cookie|biscuit
+Pita|pitta|pitta bread
+Countertop|worktop
+Cutting board|chopping board
+Sidewalk|pavement
+Ballet flats|ballet pumps
+Tire|tyre
+Soda|lemonade

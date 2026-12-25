@@ -474,3 +474,9 @@ Poncho
 Tabard
 Surcoat
 Tunic top
+Corset top|corset
+Fleece
+Tie-dye shirt|tie dye
+Long sleeve|long sleeve top
+Jersey|football shirt
+Pajama top|pyjama top
