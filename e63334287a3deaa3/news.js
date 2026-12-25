@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.37', title: 'Slipstream: the menu is up much sooner on phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.',
+      'Press Start early and the race begins by itself the moment the circuit is ready.',
+      'A slow phone now races at the same speed as everyone else instead of in slow motion.',
+      'A paused race no longer keeps your phone busy.']},
     {date: '2026-12-25', version: '2.230.36', title: 'Melon Merge: how to drop, in full', kind: 'fix',
      tags: ['Melon Merge'], items: [
       'On phones the first tip shows whole in Spanish: drag to aim, lift your finger to drop.']},
