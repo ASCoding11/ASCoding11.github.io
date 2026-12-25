@@ -138,7 +138,7 @@ class Rider {
     const b = 1 - q; this.armsTo(P, o, 0.26, -0.80 + 0.16 * b, -0.30 + 0.78 * b, 0.28, -0.80 + 0.18 * q, -0.34 + 0.88 * q);
   }
   // From wherever the feet are to where they are now wanted, in one quick step
-  skip() { this.sk = 1; this.ft.forEach((e) => { e.o.copy(e.s); e.oq.copy(e.sq); }); }
+  skip() { this.sk = 1; const q = _qi.copy(this.tQ).invert(); this.ft.forEach((e) => { e.o.copy(e.s).sub(this.bP).applyQuaternion(q); e.oq.copy(q).multiply(e.sq); }); } // kept as seen from the deck: if that jumps up now, so do they
   // Waiting: one foot on the board, the other on the ground beside it, weight on that leg, looking about
   rest(s, P, dt) {
     const i = this.idle, R = this.R || (this.R = { a: 0, y: 0, t: 0, pit: 0, yaw: 0, l: 0, n: 2 }); if (i <= 0) return; const t = this.t, w = smooth(0, 1, i), mix = (k, v) => { P[k] = lerp(P[k], v, w); }, br = Math.sin(t * 1.55), sh = Math.sin(t * 0.47) * 0.6 + Math.sin(t * 0.31 + 1.3) * 0.4;
@@ -168,10 +168,10 @@ class Rider {
   flip(s, P, B, f0, f1, dt) {
     const D = s.flip.d, F = this.F, tt = clamp(s.flip.t / D.t, 0, 1), k = this.fk = this.fk > tt + 0.3 || !this.fk ? tt : Math.max(this.fk, lerp(this.fk, tt, this.net ? ease(dt, 25) : 1)), C = 0.87, u = Math.min(1, k / C), e = lerp(u * u, 1 - Math.pow(1 - u, 1.45), smooth(0, 0.22, u)), r = (D.roll || 0) * TAU, y = (D.yaw || 0) * TAU, pi = D.pitch > 0.4 ? D.pitch * TAU : 0;
     B.k = 400; B.roll = -F * r * e; B.yaw = -F * y * e; B.pit = (B.pit || 0) * (1 - smooth(0, 0.6, k)); if (D.pitch && !pi) B.pit += 0.35 * hump(k / C); const left = Math.max(Math.abs(r), Math.abs(y) * 0.5) * (1 - e);
-    const out = smooth(0.0, 0.11, k), c1 = k > 0.4 ? smooth(0.62, 0.10, left) : 0, c0 = k > 0.4 ? smooth(0.40, 0.03, left) : 0, kick = D.roll ? Math.sign(D.roll) : 0, sn = Math.abs(Math.sin(r * e)), cs = Math.cos(r * e);
+    const out = smooth(0.0, 0.16, k), c1 = k > 0.4 ? smooth(0.62, 0.10, left) : 0, c0 = k > 0.4 ? smooth(0.40, 0.03, left) : 0, kick = D.roll ? Math.sign(D.roll) : 0, sn = Math.abs(Math.sin(r * e)), cs = Math.cos(r * e);
     P.x = Math.max(P.x, lerp(0.66, 0.74, k)); P.pp += 0.06; P.sp -= 0.04; P.fu += 0.06; P.bu += 0.10; P.look = 0; P.down = 1; // eyes on the board
-    if (pi) { // wrapped round the back foot, which it turns about; the front leg gets out of its way
-      const a = pi * e, x = -0.17 * F, m = hump(k / C); B.pit = a; _a.set(x, RIDE + 0.03, 0); B.a = F * _a.x - (-0.17 * Math.cos(a)) + 0; B.y = _a.y + 0.17 * Math.sin(a) - 0.0; B.t = 0.15 * m; f1.w = Math.max(1 - smooth(0, 0.1, k), smooth(0.86, 0.96, k)); f1.fa = -0.17; f1.fy = RIDE + 0.06; f1.ft = 0.0 - 0.07 * m; f0.w = Math.max(1 - out, smooth(0.86, 0.97, k)); f0.fa = 0.20 + 0.10 * m; f0.fy = RIDE + 0.06 + 0.22 * Math.max(0, Math.sin(Math.min(a, 1.5))) * (1 - m) + 0.50 * m; f0.ft = -0.05 - 0.10 * m; P.x += 0.16 * m; P.la -= 0.05 * m; return;
+    if (pi) { // wrapped round the back foot, which it turns about; the front foot kicks out past the nose, out of its way
+      const a = pi * e, x = -0.17 * F, m = hump(k / C); B.pit = a; const d = 0.085; /* the grip always faces the foot, half a shoe away from its middle */ B.a = F * x + d * Math.sin(a) + 0.17 * Math.cos(a); B.y = RIDE + 0.03 * smooth(0, 0.08, k) * (1 - smooth(0.9, 1, k)) + d * (1 - Math.cos(a)) + 0.17 * Math.sin(a); B.t = 0.15 * m; f1.w = Math.max(1 - smooth(0, 0.1, k), smooth(0.86, 0.96, k)); f1.fa = -0.17; f1.fy = RIDE + 0.06; f1.ft = 0.0 - 0.07 * m; f0.w = Math.max(1 - smooth(0, 0.10, k), smooth(0.86, 0.97, k)); const go = smooth(0, 0.10, k) * (1 - smooth(0.62, 0.90, k)); f0.fr = f1.fr = 1; f0.fa = 0.24 + 0.27 * go; f0.fy = RIDE + 0.06 + 0.26 * go; f0.ft = -0.05 - 0.06 * m; P.x += 0.16 * m; P.la -= 0.05 * m; return;
     }
     const clr = r ? Math.max(0.115 * sn + 0.012 * cs, 0.112 * sn - 0.092 * cs, 0.02) + 0.03 : 0.075, fw = this.bo.y, nose = Math.max(0, Math.sin(this.bp), Math.sin(B.pit)); // the feet clear the edge as it comes past, and the nose while that is still up
     f1.w = Math.max(1 - smooth(0.0, 0.09, k), c1); f1.fa = -0.24 - 0.05 * hump(k * 1.4); f1.ft = -0.045 - (y ? 0.09 * hump(k / 0.4) * Math.sign(D.yaw) : 0); f1.fy = RIDE + fw + clr + 0.035 * hump(k); f1.fp = 0.30 * hump(k / 0.8);
@@ -192,7 +192,7 @@ class Rider {
     else if (d.pose === 'tower') { mix('x', 0.985); mix('pp', 0); mix('sp', -0.06); mix('py', 0.1); mix('sy', 0.1); this.armsTo(P, w, 0.16, 0.97 + o * 0.3, 0.05, 0.12, -0.96, 0.02); foot(f0, 0.10, -0.05, 0.1); foot(f1, -0.10, -0.045, 0); }
   }
   free(f, a, y, t, w) { f.w = 1 - w; f.fa = a; f.fy = y; f.ft = t; f.fp = 0.7; f.fyaw = 0; }
-  carry(B, a, y, t, pit, roll, w) { B.a = a * w; B.y = lerp(RIDE, y, w); B.t = t * w; B.pit = pit * w; B.roll = roll * w; }
+  carry(B, a, y, t, pit, roll, w) { B.a = a * w; B.y = lerp(RIDE, y, w); B.t = t * w + 0.42 * hump(w); /* round the front of the legs, not through them */ B.pit = pit * w; B.roll = roll * w; }
 
   // ---- on a rail or ledge: which part of the board is on it, soft knees that buzz with the metal, arms out ----
   grind(s, P, B, f0, f1) {
@@ -228,7 +228,7 @@ class Rider {
     // [over, round, sideways], about the middle of the body
     let b = null, k = 0; if (this.fl && this.fl.d.body) { b = this.fl.d.body; k = smooth(0, 1, clamp(this.fl.t / this.fl.d.t, 0, 1)) * TAU; } const ox = -c.t0[0] + (b ? b[0] * k : 0), oy = c.t1[0] + (b ? b[1] * k * F : 0), oz = c.t2[0] + (b ? b[2] * k * F : 0);
     e.setFromAxisAngle(Y, oy); e.multiply(_r.setFromAxisAngle(Z, -F * ox)).multiply(_r.setFromAxisAngle(X, F * oz)); g.quaternion.copy(q); g.position.set(p[0], p[1], p[2]).add(this.jo);
-    const big = b || Math.abs(ox) + Math.abs(oy) + Math.abs(oz) > 0.002; if (this.inv > 0.01) { const i = smooth(0, 1, this.inv); e.premultiply(_r.setFromAxisAngle(_d.set(0.25, 0, F).normalize(), F * 2.95 * i)); _e.set(-F * 0.05, 1.62 * this.k, 0.03); _f.copy(_e).applyQuaternion(e); _g.set(0, 0.55, 0); _h.copy(_g).applyQuaternion(e); _g.sub(_h).lerp(_f.multiplyScalar(-1), i); g.position.add(_g.applyQuaternion(q)); g.quaternion.multiply(e); }
+    const big = b || Math.abs(ox) + Math.abs(oy) + Math.abs(oz) > 0.002; if (this.inv > 0.01) { const i = smooth(0, 1, this.inv); e.premultiply(_r.setFromAxisAngle(_d.set(0.25, 0, F).normalize(), 2.95 * i)); _e.set(-F * 0.05, 1.62 * this.k, 0.03); _f.copy(_e).applyQuaternion(e); _g.set(0, 0.55, 0); _h.copy(_g).applyQuaternion(e); _g.sub(_h).lerp(_f.multiplyScalar(-1), i); g.position.add(_g.applyQuaternion(q)); g.quaternion.multiply(e); }
     else if (big) { _g.set(0, 0.62, 0); _h.copy(_g).applyQuaternion(e); g.position.add(_g.sub(_h).applyQuaternion(q)); g.quaternion.multiply(e); }
   }
 
@@ -261,10 +261,10 @@ class Rider {
   pose(s, P, f0, f1, dt) {
     const B = this.rig.B, c = this.c, F = this.F, feet = this.ft, st = s.st || 'ground'; _a.set(Math.tan(clamp(c.la[0], -0.9, 0.9)), 1, Math.tan(clamp(c.lt[0], -0.9, 0.9))).normalize(); const lean = this.lq || (this.lq = Qn()); lean.setFromUnitVectors(Y, _a);
     // where each foot is on the deck, and the deck in space
-    const kf = ease(dt, st === 'air' ? 26 : 15); [f0, f1].forEach((q, i) => { const e = feet[i]; e.a = lerp(e.a, q.a, this.fresh ? 1 : kf); e.t = lerp(e.t, q.t, kf); e.y = lerp(e.y, q.y, kf); e.pit = lerp(e.pit || 0, q.pit, kf); e.roll = lerp(e.roll || 0, q.roll, kf); e.w = q.w; this.onDeck(e, e.a, e.t, e.y, e.pit, e.roll, i ? -F : F); if (e.w < 1) { _s.setFromAxisAngle(Y, F * q.fyaw).multiply(_r.setFromAxisAngle(X, q.fp)); this.ankle(_e.set(F * q.fa, q.fy, q.ft), F * q.fyaw, q.fp, 0, _s, _f); e.p.lerp(_f, 1 - e.w); e.q.slerp(_s, 1 - e.w); if (this.fl) this.over(e); } }); this.fresh = 0;
+    const kf = ease(dt, st === 'air' ? 26 : 15); [f0, f1].forEach((q, i) => { const e = feet[i]; e.a = lerp(e.a, q.a, this.fresh ? 1 : kf); e.t = lerp(e.t, q.t, kf); e.y = lerp(e.y, q.y, kf); e.pit = lerp(e.pit || 0, q.pit, kf); e.roll = lerp(e.roll || 0, q.roll, kf); e.w = q.w; this.onDeck(e, e.a, e.t, e.y, e.pit, e.roll, i ? -F : F); if (e.w < 1) { _s.setFromAxisAngle(Y, F * q.fyaw).multiply(_r.setFromAxisAngle(X, q.fp)); this.ankle(_e.set(F * q.fa, q.fy, q.ft), F * q.fyaw, q.fp, 0, _s, _f); e.p.lerp(_f, 1 - e.w); e.q.slerp(_s, 1 - e.w); this.over(e, dt, st === 'air' && !q.fr); } else if (e.up > 0.001) this.over(e, dt, false); }); this.fresh = 0;
     if (P.leg > 0.001 && st === 'ground') this.pushFeet(P.leg, dt); P.leg = 0; const rest = P.rest || 0; P.rest = 0;
     if (rest > 0) { const R = this.R, e = feet[1], up = 0.10 * hump(rest); _s.setFromAxisAngle(Y, F * R.yaw); this.ankle(_e.set(F * R.a, up, R.t), F * R.yaw, 0, 0, _s, _f); e.p.lerp(_f, rest); e.q.slerp(_s, rest); this.onDeck(_ft, 0.20, -0.02, 0.85, 0, 0, F); feet[0].p.lerp(_ft.p, rest); feet[0].q.slerp(_ft.q, rest); }
-    if (this.sk > 0) { this.sk = Math.max(0, this.sk - dt / 0.2); const w = smooth(0, 1, this.sk); for (const e of feet) { const d = e.o.distanceTo(e.p); e.p.lerp(e.o, w); e.p.y += hump(this.sk) * Math.min(0.09, d * 0.3); e.q.slerp(e.oq, w); } } for (const e of feet) { e.s.copy(e.p); e.sq.copy(e.q); }
+    if (this.sk > 0) { this.sk = Math.max(0, this.sk - dt / 0.2); const w = smooth(0, 1, this.sk); for (const e of feet) { _e.copy(e.o).applyQuaternion(this.tQ).add(this.bP); const d = _e.distanceTo(e.p); e.p.lerp(_e, w); e.p.y += hump(this.sk) * Math.min(0.09, d * 0.3); e.q.slerp(_t.copy(this.tQ).multiply(e.oq), w); } } for (const e of feet) { e.s.copy(e.p); e.sq.copy(e.q); }
     // hips: so much leg above the feet (above the ground foot when waiting), over the board
     const base = _g.set(this.bP.x * (st === 'ground' || st === 'grind' ? 0 : 0.6), lerp(RIDE + this.bo.y * (st === 'grind' ? 0.7 : 1) * (this.gw > 0 ? 0.4 : 1), 0, rest) + this.deckY(0) * (1 - rest), 0); _h.set(c.hx[0], this.A + this.L * c.hy[0], c.hz[0]).applyQuaternion(lean).add(base); B.hips.position.copy(_h);
     B.hips.quaternion.copy(lean).multiply(_q.setFromAxisAngle(Y, c.py[0])).multiply(_q.setFromAxisAngle(X, c.pp[0])).multiply(_q.setFromAxisAngle(Z, c.pr[0])); const sp = c.sp[0], sy = c.sy[0], sr = c.sr[0]; B.spine.quaternion.setFromEuler(_eu.set(sp * 0.46, sy * 0.42, sr * 0.5, 'YXZ')); B.chest.quaternion.setFromEuler(_eu.set(sp * 0.54, sy * 0.58, sr * 0.5, 'YXZ'));
@@ -279,13 +279,14 @@ class Rider {
   reachUp(feet, dt) { const B = this.rig.B, F = this.F, m = this.L - 0.004; let d = 0; for (const i of [0, 1]) { if (feet[i].w < 1) continue; const th = (i ? F < 0 : F > 0) ? B.thL : B.thR; _a.copy(th.position).applyQuaternion(B.hips.quaternion).add(B.hips.position).sub(feet[i].p); const h2 = _a.x * _a.x + _a.z * _a.z, y = Math.sqrt(Math.max(0.01, m * m - h2)); d = Math.max(d, _a.y - y); } this.dip = Math.max(0, d, (this.dip || 0) * Math.exp(-dt * 13)); return this.dip > 0.0005; }
   // the ankle, for a foot standing at p (under the ankle), turned by yaw, heel up by pit (about the ball of the foot), rolled on to its outer edge
   ankle(p, yaw, pit, roll, q, out) { const b = (pit >= 0 ? 0.105 : -0.05) * this.k * Math.min(1, Math.abs(pit) * 12), x = roll * 0.055; return out.set(x, 0, b).applyAxisAngle(Y, yaw).add(_h.set(-x, this.A, -b).applyQuaternion(q)).add(p); }
-  // a loose foot stays above the deck, however it is turned just now
-  over(e) {
-    let up = 0; const N = _c.set(0, 1, 0).applyQuaternion(this.bQ); if (Math.abs(N.y) < 0.2) return; _u.copy(this.bQ).invert(); for (const z of FOOT) { _a.set(0, -this.A, z).applyQuaternion(e.q).add(e.p).sub(this.bP); _b.copy(_a).applyQuaternion(_u); if (Math.abs(_b.x) > BW + 0.02 || Math.abs(_b.z) > BL + 0.02) continue; const need = -(N.x * _a.x + N.z * _a.z) / N.y + 0.03 - _a.y; if (need > up && need < 0.32) up = need; }
-    e.p.y += up;
+  // a loose foot stays above the deck, kicked ends and all, however it is turned just now. The push comes and goes smoothly as the board passes under.
+  over(e, dt, on) {
+    let up = 0; const N = _c.set(0, 1, 0).applyQuaternion(this.bQ), ny = Math.abs(N.y); if (on && ny > 0.12) { _u.copy(this.bQ).invert(); for (const z of FOOT) { _b.set(0, -this.A, z).applyQuaternion(e.q).add(e.p).sub(this.bP).applyQuaternion(_u); const need = N.y > 0 ? (this.deckY(this.end ? -_b.z : _b.z) + 0.015 - _b.y) / N.y : _b.y / ny + 0.03; if (need > 0) up = Math.max(up, Math.min(need, 0.32) * smooth(BW + 0.05, BW, Math.abs(_b.x)) * smooth(BL + 0.02, BL - 0.05, Math.abs(_b.z)) * smooth(0.12, 0.35, ny) * smooth(0.50, 0.34, need)); } }
+    e.up = up > (e.up || 0) ? Math.min(up, (e.up || 0) + dt * 3) : lerp(e.up || 0, up, ease(dt, 16)); e.p.y += e.up;
   }
   onDeck(e, a, t, yaw, pit, roll, side) {
     const F = this.F, R = roll * side; _s.setFromAxisAngle(Y, F * yaw); _s.multiply(_r.setFromAxisAngle(X, pit)); if (R) _s.multiply(_r.setFromAxisAngle(Z, -R)); this.ankle(_e.set(F * a, this.deckY(a) + 0.002, t), F * yaw, pit, R ? Math.sign(R) * Math.min(1, Math.abs(R) * 4) : 0, _s, e.p); if (Math.abs(a) > 0.27) { /* on a kicked end the foot tips with it */ const g = (this.deckY(a + 0.03) - this.deckY(a - 0.03)) / 0.06; _s.premultiply(_r.setFromAxisAngle(Z, F * g * 0.6)); }
+    if (pit || R) { let up = 0; for (const z of FOOT) { _f.set(0, -this.A, z).applyQuaternion(_s).add(e.p); if (Math.abs(_f.z) < BW + 0.02) up = Math.max(up, this.deckY(_f.x * F) + 0.002 - _f.y); } e.p.y += up; } // up on its edge it stands on the deck, not in it
     e.p.applyQuaternion(this.tQ).add(this.bP); e.q.copy(this.tQ).multiply(_s);
   }
   pushFeet(w, dt) {
@@ -321,7 +322,7 @@ class Rider {
 }
 CG.Rider = Rider;
 const FOOT = [-0.04, 0.04, 0.12], _eu = new T.Euler(), _ft = { p: V(), q: Qn() }; let BE = 0;
-const foot = (f, a, t, y) => { f.a = a; f.t = t; f.y = y; f.pit = f.roll = 0; f.w = 1; f.fa = a; f.ft = t; f.fy = 0; f.fp = 0; f.fyaw = y; };
+const foot = (f, a, t, y) => { f.a = a; f.t = t; f.y = y; f.pit = f.roll = 0; f.w = 1; f.fa = a; f.ft = t; f.fy = 0; f.fp = 0; f.fyaw = y; f.fr = 0; };
 // Two bones from _a... along _b (a unit vector) with the middle joint towards _c (square to _b): _q is how the upper one is
 // turned and BE the bend. way: 1 the lower bone folds back (a knee), -1 forward (an elbow)
 function bend(l1, l2, d, way) {
