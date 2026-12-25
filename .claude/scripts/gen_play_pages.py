@@ -146,8 +146,8 @@ def main():
         shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
 
     # The hub
-    desc = (f'{len(games)} free browser games made by ASCoding: shooters, racing, obbies, sports, party, puzzle, word and '
-            'horror games. Play solo or online with friends, on a computer or a phone, with nothing to install.')
+    desc = (f'{len(games)} free browser games by ASCoding: shooters, racing, obbies, sports, puzzles and more. Play solo or '
+            'online with friends, on a phone or computer.')
     out = HEAD.format(title='Free Browser Games by ASCoding', desc=e(desc), url=GH + '/play/',
                       img=f'{GH}/play/img/{games[0]["slug"]}.jpg', cur=' aria-current="page"')
     out = out.replace('</style>', FIND_CSS + '</style>', 1)
