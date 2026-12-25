@@ -13,9 +13,12 @@
   const MO = window.MO, I = MO.input = { mx: 0, my: 0, lx: 0, ly: 0, fire: false, aim: false, sprint: false, steady: false, crouch: false, prone: false, use: false, status: false, jumpP: false, reloadP: false, pauseP: false, slideP: false, meleeP: false, nadeP: false, inspectP: false, mapP: false, pingP: false, swapP: false, slotP: 0, locked: false, active: false };
   const keys = {}, K = (c) => !!keys[c];
   let PAD = null, plx = 0, ply = 0, pmx = 0, pmy = 0, run = false, pAim = false, pUse = false, pStat = false;      // a controller: its sticks, and what it holds down
-  let canvas, aimToggle = false, mouseAim = false, capsOn = false, wAt = -9, wRun = false;      // wAt: when W was last pressed (s); wRun: W was pressed twice within WTAP and is still held
+  let canvas, aimToggle = false, mouseAim = false, aimOn = false, spWas = false, capsOn = false, wAt = -9, wRun = false;      // wAt: when W was last pressed (s); wRun: W was pressed twice within WTAP and is still held
   const WTAP = 0.3;
   const mac = () => MO.settings.keys === 'mac';
+  /* "Press once to aim" in the settings (aimTap, off unless it is asked for): a press of the aim button turns the aim on or off (aimOn) instead of
+     it being held. The sprint key ends it, except through a scope, where that key holds your breath. */
+  const tapAim = () => { if (MO.settings.aimTap) aimOn = !aimOn; };
   /* A Mac doesn't tell a page that a letter came up while Cmd was held, and the key would stay down for good. So when Cmd comes up, every key but
      the ones a Mac does tell about is let go; one that is still held goes on repeating, and that takes it up again. */
   const MODS = /^(Meta|Control|Shift|Alt|CapsLock)/, loose = {};
@@ -73,6 +76,7 @@
       if (I.active && (e.ctrlKey || e.code === 'Tab' || e.code === 'Space' || e.code.startsWith('Arrow'))) e.preventDefault();
       if (e.repeat) { if (loose[e.code]) { keys[e.code] = true; loose[e.code] = false; } return; } keys[e.code] = true; loose[e.code] = false;
       if (!I.active) return;
+      if (mac() && e.code.startsWith('Shift') && !e.metaKey) tapAim();
       if (e.code === 'KeyW') { const t = performance.now() / 1000; wRun = t - wAt < WTAP; wAt = t; }
       if (e.code === 'Space') I.jumpP = true;
       if (e.code === 'KeyR') I.reloadP = true;
@@ -94,7 +98,7 @@
     /* Control and W closes the tab on Windows and Chromebooks, and a page can't stop that; it can have the browser ask first */
     addEventListener('beforeunload', (e) => { if (!I.active || !(K('ControlLeft') || K('ControlRight'))) return; e.preventDefault(); e.returnValue = ''; allUp(); });
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-      if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
+      if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) { mouseAim = true; tapAim(); } });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     // The mouse's thumb buttons go back and forward a page, Control and the wheel zoom the page and two fingers sideways go back on a Mac: not while you play
@@ -141,9 +145,10 @@
     const l = Math.hypot(I.mx, I.my); if (l > 1) { I.mx /= l; I.my /= l; }
     const ks = 520 * dt; I.lx += ((K('ArrowRight') ? 1 : 0) - (K('ArrowLeft') ? 1 : 0)) * ks; I.ly += ((K('ArrowDown') ? 1 : 0) - (K('ArrowUp') ? 1 : 0)) * ks;
     if (!MO.touch || I.locked) {
-      const w2 = wRun && K('KeyW');
-      if (mac()) { I.sprint = K('ControlLeft') || K('ControlRight') || w2; I.aim = mouseAim || K('ShiftLeft') || K('ShiftRight'); }
-      else { I.sprint = K('ShiftLeft') || K('ShiftRight') || w2; I.aim = mouseAim; if (K('ControlLeft')) { I.crouch = true; I.prone = false; } }
+      const w2 = wRun && K('KeyW'), sp = mac() ? K('ControlLeft') || K('ControlRight') : K('ShiftLeft') || K('ShiftRight'), go = (sp || w2) && I.my > 0.5;
+      if (mac()) { I.sprint = sp || w2; I.aim = mouseAim || K('ShiftLeft') || K('ShiftRight'); }
+      else { I.sprint = sp || w2; I.aim = mouseAim; if (K('ControlLeft')) { I.crouch = true; I.prone = false; } }
+      if (MO.settings.aimTap) { if (pad || (go && !spWas && (w2 || !(MO.weapon.scopeK > 0.5)))) aimOn = false; I.aim = aimOn; } spWas = go;
       I.use = K('KeyE'); I.status = K('Tab') || capsOn;
     }
     if (pad) {
@@ -156,12 +161,12 @@
   /* everything that is held is let go of: the game takes the buttons away (you die, it pauses) or you leave it, and a phone does not always
      say that the fingers went. Until December 2026 a thumb that was on the stick or on Fire then could stay there: you came back
      walking and firing by yourself, and the left thumb looked round. A finger still down is taken up again when it moves. */
-  I.drop = () => { run = pAim = pUse = pStat = false; I.fire = I.fireP = false; I.use = false; I.steady = false; I.sprint = false; if (MO.canTouch) { letGo(); document.querySelectorAll('#touch .tb.on').forEach((e) => e.classList.remove('on')); } };
+  I.drop = () => { aimOn = false; run = pAim = pUse = pStat = false; I.fire = I.fireP = false; I.use = false; I.steady = false; I.sprint = false; if (MO.canTouch) { letGo(); document.querySelectorAll('#touch .tb.on').forEach((e) => e.classList.remove('on')); } };
 
   /* A device that can be touched and also has a mouse or a keyboard: whichever is used last is what the game is played with. The buttons go when
      the mouse moves or a key is pressed, and come back at a touch. Not while a finger is down, not for typing a name (a phone's own
      keyboard sends key presses too), and not for the odd pixel a mouse moves by itself. */
-  function mode(on) { if (MO.touch === on) return; MO.touch = on; if (!on) letGo(); I.fire = false; I.aim = false; I.steady = false; I.use = false; I.status = false; I.sprint = false; mouseAim = false; aimToggle = false; if (on) I.unlock(); MO.emit('touch', on); }
+  function mode(on) { if (MO.touch === on) return; MO.touch = on; if (!on) letGo(); I.fire = false; I.aim = false; I.steady = false; I.use = false; I.status = false; I.sprint = false; mouseAim = aimOn = false; aimToggle = false; if (on) I.unlock(); MO.emit('touch', on); }
   function watch() { const down = new Set(); let moved = 0, at = 0, last = -1e4;
     const real = (e) => e.isTrusted && e.pointerType === 'mouse' && !down.size && performance.now() - last > 500;
     addEventListener('pointerdown', (e) => { if (e.isTrusted && e.pointerType === 'touch') { down.add(e.pointerId); last = performance.now(); mode(true); } else if (real(e) && MO.touch) { mode(false); if (I.active) I.lock(); } }, true);
