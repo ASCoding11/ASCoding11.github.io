@@ -254,7 +254,7 @@
       }
       return parts.join(sep == null ? ' / ' : sep) || nm('unbound');
     }
-    function short(id, nm) { const k = keysOf(id)[0]; return (nm || String)(k ? keyName(k) : 'unbound'); }
+    function short(id, nm) { const k = keysOf(id)[0]; return (typeof nm === 'function' ? nm : String)(k ? keyName(k) : 'unbound'); }   // games write keys.map(KB.short), which passes a number as nm
     function hints(root) {
       const els = (root || document).querySelectorAll('[data-kb]');
       for (const el of els) {
