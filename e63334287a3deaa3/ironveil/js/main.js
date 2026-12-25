@@ -50,8 +50,9 @@
       for (const gun of MO.weapon.ahead()) await later(gun);
       await later(() => { MO.weapon.init(); bootStep(0.66, 'Checking the weapon'); });
       await later(() => { MO.actions.init(); MO.hud.init(); MO.input.init(canvas); bootStep(0.72); if (!ahead) ui(); });
-      // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay)
-      const v = MO.missions.current.views[0]; for (const k of ['r', 's', 'f']) await later(() => { figs.push(MO.enemies.actor(k, v[3] + figs.length * 0.8, v[5])); bootStep(0.72 + 0.06 * figs.length); });
+      // one of each figure stands in front of the camera while the shaders are built, then goes (the programs stay). A mission that also
+      // shows somebody else says so (figures: ['c'], Marcel), or he is made the moment he walks in and the picture stops for it
+      const v = MO.missions.current.views[0]; for (const k of ['r', 's', 'f'].concat((!MO.mp && MO.missions.current.figures) || [])) await later(() => { figs.push(MO.enemies.actor(k, v[3] + figs.length * 0.8, v[5])); bootStep(0.72 + 0.06 * figs.length); });
       await later(() => { MO.R.hideWeapon = true; MO.player.pos.set(-2, 0, 22); MO.R.camera.position.set(v[0], v[1], v[2]); MO.R.camera.lookAt(v[3], v[4], v[5]); MO.R.camera.updateMatrixWorld();
         if (MO.R.noCard) { const f = $('t-foot'); f.textContent = MO.T('This browser is drawing without your graphics card, so the game will run slowly. Turn on graphics acceleration in the browser\'s settings, then reload the page.'); f.style.color = 'rgba(232,227,214,.85)'; }
         if (MO.jobs) MO.jobs.show(figs[0]); MO.enemies.prime(); MO.R.ask(); });
