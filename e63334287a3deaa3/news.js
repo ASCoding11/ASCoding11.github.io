@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.23', title: 'Rampline: calmer with reduced motion', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'If your device is set to reduce motion, Speed effects now start switched off and the finish flash is gone.',
+      'You can still turn Speed effects on in settings.']},
     {date: '2026-12-25', version: '2.233.22', title: 'Pages hold still while they load', kind: 'fix',
      tags: ['Home', 'Marketplace'], items: [
       'Text on the home page, Outreach and About no longer shifts when the fonts arrive.',

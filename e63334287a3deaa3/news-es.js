@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rampline: calmer with reduced motion": "Rampline: más calma con movimiento reducido",
+    "If your device is set to reduce motion, Speed effects now start switched off and the finish flash is gone.": "Si tu dispositivo está configurado para reducir el movimiento, los efectos de velocidad ahora empiezan desactivados y ya no hay destello en la meta.",
+    "You can still turn Speed effects on in settings.": "Aún puedes activar los efectos de velocidad en los ajustes.",
+    "Rampline": "Rampline",
     "Pages hold still while they load": "Las páginas no se mueven al cargar",
     "Home": "Inicio",
     "Marketplace": "Marketplace",
