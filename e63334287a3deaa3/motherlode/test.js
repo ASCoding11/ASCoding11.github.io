@@ -177,10 +177,11 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   const m1 = c.saleMult(); c.S.troph.e1k = 1; ok(near(c.saleMult(), m1 * 1.04 / 1.02), 'each trophy is +2% income');
   { // the second half: money once, not income for good; a save that has earned many of them gets one message, and only once
     const e = fresh(), got = []; e.on(x => { if (x.k === 'trophy' && x.cash) got.push(x); }); e.S.mines[0].shafts[0].L = 30; e.S.mines[0].shafts[0].mgr = e.S.mines[0].lift.boss = e.S.mines[0].yard.boss = true;
-    const once = D.TROPHIES.filter(t => t.sec); ok(D.TROPHIES.length - once.length === 32 && once.length === 37, 'thirty-two for good and thirty-seven that pay once');
+    const once = D.TROPHIES.filter(t => t.sec); ok(D.TROPHIES.length - once.length === 32 && once.length === 68, 'thirty-two for good and sixty-eight that pay once: a hundred');
     e.S.stats.taps = 16000; e.S.stats.wakes = 180; e.checkNow(); const m = e.saleMult(), n = e.trophies(), all = e.trophiesAll(); e.S.stats.wakes = 200; const c0 = e.S.cash; e.checkNow();
     ok(got.length === 2 && got[0].n === 4 && got[1].n === 1 && got[1].cash > 0 && e.S.cash - c0 >= got[1].cash, 'one message for four, then one for one, each with its money: ' + got.map(x => x.n));
     ok(got[0].cash / got[1].cash < 3.01 && e.saleMult() === m && e.trophies() === n && e.trophiesAll() === all + 1, 'no more income for good, and never a pile of money');
+    ok(new Set(D.TROPHIES.map(t => t.id)).size === D.TROPHIES.length && new Set(D.TROPHIES.map(t => t.name)).size === D.TROPHIES.length && new Set(D.TROPHIES.map(t => t.kind + t.n)).size === D.TROPHIES.length && D.TROPHIES.length === 100, 'a hundred trophies, no two alike');
     // the ones for cashing in come when nothing earns yet
     for (const head of [0, 5]) { const p = fresh(), won = []; p.S.stars = 3000; p.S.pow.head = head; p.S.stats.prest = 11; for (let k = 10; p.starsFor() < 50 && k < 300; k++) p.S.runEarn = p.S.starEarn = p.S.totalEarn = Math.pow(10, k); p.checkNow(); p.on(x => { if (x.k === 'trophy' && x.t.sec) won.push(x); }); ok(p.prestige() > 0, 'cashed in'); const start = p.S.cash; p.checkNow();
       ok(won.length === 1 && won[0].cash >= Math.max(500, start) && near(p.S.cash, start + won[0].cash), 'a trophy for cashing in pays, with Head Start ' + head + ': $' + (won[0] || {}).cash); }
@@ -1158,6 +1159,15 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   ok(a.hits === G.hp / G.spot && b.hits === G.hp, 'gold: ' + a.hits + ' taps on the bright spot, ' + b.hits + ' beside it');
   ok(near(a.sec, G.sec, 1e-6) && near(b.sec, G.sec, 1e-6) && a.bits === G.bits && b.bits === G.bits, 'gold: pays ' + G.sec + ' s of income either way, boosts not counted (' + a.sec + ', ' + b.sec + ')');
   ok(a.same === 0 && a.spots > 2, 'gold: the spot jumps after every good tap');
+  const rdg = () => require('fs').readFileSync(__dirname + '/js/game.js', 'utf8');
+  { // Rich Veins (a Star Power): the same taps, more in it; bought with a vein open, the rest of that one pays more too
+    const P = D.POWERS.vein, r = make(); r.S.stars = 1e9; const s0 = r.saleMult(); let L = 0; while (r.buyPower('vein')) L++; const s1 = r.saleMult(); run(r, G.first); r.vein.show(0, 2); const unit = r.cashFor(1, true); let sum = 0, hits = 0; while (r.vein.now && hits < 99) { sum += r.vein.hit(true); hits++; }
+    ok(L === P.max && near(s1, s0) && hits === G.hp / G.spot && near(sum / unit, G.sec * (1 + P.add * P.max), 1e-6) && near(r.veinSec(), sum / unit, 1e-6), 'Rich Veins: at the top a vein pays ' + r.veinSec() / 60 + ' minutes, for the same taps');
+    ok(r.veinSec(0) === G.sec && r.veinSec(1) === G.sec * (1 + P.add) && fresh().veinSec() === G.sec, 'Rich Veins: each level adds ' + P.add * G.sec + ' s');
+    // it lasts: dearer than what a player has when the others are done, and every level more than the one before
+    const cost = l => Math.round(P.c0 * Math.pow(P.g, l - 1)), sum2 = l => { let x = 0; for (let k = 1; k <= l; k++) x += cost(k); return x; }; ok(sum2(3) < 25000 && sum2(P.max) > 5e6, 'Rich Veins: three levels in the first week of the Headframe, the last one a month later (' + sum2(P.max) + ' Stars)');
+    ok(/powIds\.map\(/.test(rdg()) && /!!core\.powerCost\(id\) === more/.test(rdg()), 'the Star Powers still to buy come first, the finished ones last');
+    const t = D.TROPHIES.filter(x => x.kind === 'powers').reduce((m, x) => Math.max(m, x.n), 0); ok(t === D.POWER_ORDER.reduce((m, id) => m + D.POWERS[id].max, 0), 'the last trophy for Star Powers is all of them: ' + t); }
   ok(!a.c.vein.due(), 'gold: the next one takes a while'); run(a.c, G.every + 1); ok(a.c.vein.due(), 'gold: and comes');
   const z = make(); run(z, G.first); z.vein.show(0, 1); z.S.mines[0].shafts[1].slk = 5; ok(z.vein.hit(true) === 0 && z.vein.now.hp === G.hp && !(z.S.mines[0].shafts[1].slk > 0), 'gold: a tap on sleepers wakes them first');
   const p = make(); run(p, G.first); p.vein.show(0, 2); p.S.mines[0].shafts.length = 1; run(p, 1); ok(!p.vein.now && !p.vein.due() && p.vein.hit(true) === 0, 'gold: gone with its shaft after a cash-in');
