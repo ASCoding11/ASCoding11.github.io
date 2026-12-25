@@ -850,6 +850,7 @@ lures:
 at 70: 19
 gems: kea, tui, moa, auk, kob, Dzo, Ani
 lures: 
+dropped: rockfish
 
 == 103 | allanimals | Name an animal with four letters in its name
 1-3: lion, bear, frog
@@ -18520,7 +18521,7 @@ lures:
 4-10: chicken pox, measles, rabies, polio, strep throat, pink eye, mumps
 11-30: tetanus, pneumonia, mono, stomach bug, whooping cough, lice, hepatitis B, tuberculosis, smallpox, hand foot and mouth disease, meningitis, bronchitis, malaria, fever, rubella, Ebola, parvo, RSV, sore throat, cough
 at 70: 27
-gems: ringworm, kennel cough, diphtheria, fifth disease, scarlet fever, shingles, tapeworm
+gems: ringworm, diphtheria, fifth disease, scarlet fever, shingles, tapeworm
 lures: 
 
 == 2288 | y_sc_medtech | Name something doctors use to see or fix the inside of your body

@@ -409,8 +409,6 @@ Ghost|ghosts|haunted room
 Hidden camera|hidden cameras|spy camera|secret camera|cameras|camera
 Dead body|a body|corpse
 Trouser press|pants press
-Lobby
-Pool|swimming pool
 Fingerprints
 Germs|bacteria
 Honeymooners|newlyweds|honeymoon couple

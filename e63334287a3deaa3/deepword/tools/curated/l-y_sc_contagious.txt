@@ -65,7 +65,6 @@ Worms
 
 [gem]
 ringworm
-kennel cough
 diphtheria
 fifth disease
 scarlet fever
@@ -195,9 +194,7 @@ Haemophilus influenzae|hib
 Meningococcal disease|meningococcus
 Enteric fever
 Camel flu
-Cat flu
 Mad cow disease|bse
-Foot and mouth disease|hoof and mouth disease|hoof and mouth|foot and mouth
 Newcastle disease
 Glanders
 Scarlatina
@@ -377,6 +374,7 @@ chicken pox|chickenpocks
 athlete's foot|foot fungus|athletes feet
 Urinary tract infection|uti|bladder infection|water infection
 stomach bug|sick bug
+hand foot and mouth disease|foot and mouth disease|foot and mouth|hoof and mouth disease|hoof and mouth
 
 [drop]
 COVID|wuhan pneumonia
@@ -386,3 +384,4 @@ typhoid fever
 feline distemper
 distemper
 feline leukemia
+kennel cough

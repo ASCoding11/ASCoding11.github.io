@@ -62,3 +62,6 @@ auk
 kob
 dzo
 ani
+
+[drop]
+rockfish
