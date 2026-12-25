@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Updraft: climbers move like real people": "Updraft: los escaladores se mueven como personas reales",
+    "Updraft": "Updraft",
+    "Running, sprinting, long leaps and hard landings now use real people's moves, recorded with motion capture.": "Correr, esprintar, los saltos largos y los aterrizajes duros ahora usan movimientos de personas reales, grabados con captura de movimiento.",
+    "Shoes grip the ground instead of sliding, and you hear each step as the foot lands.": "Las zapatillas se agarran al suelo en vez de resbalar, y escuchas cada paso cuando el pie lo toca.",
+    "Long falls look the part: arms windmilling and legs running on nothing.": "Las caídas largas se ven como deben: los brazos dando vueltas y las piernas corriendo en el aire.",
     "Boostball: bots that play as a team": "Boostball: bots que juegan en equipo",
     "Boostball": "Boostball",
     "Bots line up their shots, finish open goals and leave one car back to defend.": "Los bots preparan sus tiros, marcan a puerta vacía y dejan un coche atrás para defender.",

@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.220.2', title: 'Updraft: climbers move like real people', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'Running, sprinting, long leaps and hard landings now use real people\'s moves, recorded with motion capture.',
+      'Shoes grip the ground instead of sliding, and you hear each step as the foot lands.',
+      'Long falls look the part: arms windmilling and legs running on nothing.']},
     {date: '2026-12-24', version: '2.220.1', title: 'Boostball: bots that play as a team', kind: 'fix',
      tags: ['Boostball'], items: [
       'Bots line up their shots, finish open goals and leave one car back to defend.',
