@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.194.5', title: 'Rimshot: Rematch is right there on a sideways phone', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'On small phones held sideways, the results now show the score, the stats and every button without scrolling.']},
     {date: '2026-12-24', version: '2.194.4', title: 'Spire: the first hints no longer cover your climber', kind: 'fix',
      tags: ['Spire'], items: [
       'With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.',

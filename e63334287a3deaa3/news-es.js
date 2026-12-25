@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: Rematch is right there on a sideways phone": "Rimshot: Revancha está a mano con el móvil en horizontal",
+    "Rimshot": "Rimshot",
+    "On small phones held sideways, the results now show the score, the stats and every button without scrolling.": "En móviles pequeños en horizontal, los resultados muestran el marcador, las estadísticas y todos los botones sin deslizar.",
     "Spire: the first hints no longer cover your climber": "Spire: los primeros consejos ya no tapan a tu escalador",
     "Spire": "Spire",
     "With the phone upright, the opening hints now sit at the top, so you can see your feet and where to land.": "Con el móvil en vertical, los consejos del principio están arriba, así ves tus pies y dónde caer.",
