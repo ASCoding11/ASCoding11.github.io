@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: weapon swaps you can see",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Swapping guns now puts the old one away over your shoulder and pulls the new one out. Pistols go to your hip. It takes no longer than before."
+  ],
+  "es": {
+    "Battle Royale: weapon swaps you can see": "Battle Royale: cambios de arma que se ven",
+    "Battle Royale": "Battle Royale",
+    "Swapping guns now puts the old one away over your shoulder and pulls the new one out. Pistols go to your hip. It takes no longer than before.": "Al cambiar de arma, ahora guardas la anterior sobre el hombro y sacas la nueva. Las pistolas van a la cadera. No tarda más que antes."
+  }
+}
