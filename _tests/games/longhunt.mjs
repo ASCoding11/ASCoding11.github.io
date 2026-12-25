@@ -64,6 +64,11 @@ export default {
       await go(t, 'a5'); await only(); await pin(t, 'bear', 'body'); t.same([await t.eval(() => __lh.H.hits), await last()], [1, [0, null]], 'hits, bears taken and the end after one bullet in the body'); await pin(t, 'bear', 'body'); t.same(await last(), [1, 'win'], 'bears taken and the end after the second'); await t.needs(over, 4000, 'no results'); t.same((await saved(t)).stars.a5.slice(0, 2), [1, 0], 'stars for finishing, and for doing it with one bullet');
       const cash = (await saved(t)).cash; await t.press('[data-go="again"]'); await t.needs(() => __lh.mode === 'play' && __lh.H.t < 2, 3000, 'no second hunt'); await only(); await pin(t, 'bear', 'body'); await t.eval(() => { const c = __lh.wild.list.find(c => c.k === 'bear'); delete c.think; }); await t.needs(() => __lh.H.done, 25000, 'the wounded bear never came'); t.same(await t.eval(() => [__lh.H.done, __lh.H.why]), ['lose', 'reach'], 'how it ended'); await t.needs(over, 4000, 'no results'); const s = await saved(t); t.same([s.stars.a5.slice(0, 2), s.cash], [[1, 0], cash], 'stars and money after losing');
     },
+    'a locked place says how many stars it still needs': async t => {
+      for (const [n, says] of [[3, 'Earn 3 more stars to open this place.'], [5, 'Earn 1 more star to open this place.']]) {
+        await t.eval(n => { localStorage['longhunt:v1'] = JSON.stringify({ v: 1, cash: 0, stars: { a2: [1, 1, 1], a1: [1, 1, 1].map((x, i) => i < n - 3 ? 1 : 0) }, kit: {}, set: { cam: 0 } }); }, n); await t.load(true); await t.press('[data-go="hunts"]'); await t.press('[data-go="hunts:plains"]'); t.same((await t.text('.locked p')).trim(), says, `the plains with ${n} of 6 stars`);
+      }
+    },
     'the sixth star opens the plains, and a worse hunt takes no star away': async t => {
       await t.eval(() => { localStorage['longhunt:v1'] = JSON.stringify({ v: 1, cash: 0, stars: { a2: [1, 1, 1] }, kit: {}, set: { cam: 0 } }); }); await t.load(true); await t.press('[data-go="hunts"]'); await t.press('[data-go="hunts:plains"]'); t.check(!await t.seen('[data-go="brief:p1"]'), 'the plains are open with three stars');
       const third = async miss => { await go(t, 'a1'); await t.eval(miss => { __lh.H.taken = { hind: 2 }; __lh.H.clean = miss ? 0 : 2; __lh.H.miss = miss; }, miss); await pin(t, 'hind', 'vital'); await t.needs(over, 4000, 'three deer and the hunt goes on'); return (await saved(t)); }; const a = await third(0); t.same(a.stars.a1, [1, 1, 1], 'stars of a clean hunt');
@@ -83,6 +88,7 @@ export default {
     { name: 'the last wolf down wins nothing', file: 'js/game.js', find: 'ok = H.sent >= g.n && !wild', put: 'ok = false && !wild', test: 'three sheep lost to the wolves end the hunt, the last wolf down wins it' },
     { name: 'a body shot kills a bear', file: 'js/wild.js', find: 'const kill = c.bird || !c.sp.big ||', put: 'const kill = true ||', test: 'a bear hit in the body comes for the hide unless a second bullet stops it' },
     { name: 'a wounded bear does not come', file: 'js/wild.js', find: "charge() { this.st = 'attack';", put: "charge() { return; this.st = 'attack';", test: 'a bear hit in the body comes for the hide unless a second bullet stops it' },
+    { name: 'one star is called stars', file: 'js/game.js', find: 'LH.NEED[place] - allStars() === 1', put: 'false', test: 'a locked place says how many stars it still needs' },
     { name: 'every place is open', file: 'js/game.js', find: 'allStars() >= LH.NEED[p]', put: 'true', test: 'the sixth star opens the plains, and a worse hunt takes no star away' },
     { name: 'a worse hunt takes stars away', file: 'js/game.js', find: 'Math.max(v, st[i])', put: 'st[i]', test: 'the sixth star opens the plains, and a worse hunt takes no star away' },
     { name: 'the pause does not stop the hunt', file: 'js/game.js', find: "mode = 'pause'; for", put: 'for' },
