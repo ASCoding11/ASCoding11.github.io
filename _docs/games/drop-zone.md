@@ -443,13 +443,17 @@ and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts
 dances until the lobby (`cheerPose`). The leap and the two dances are motion capture from MotionKit (`jumpHigh`,
 `danceSilly`, `danceChicken`), kept as rows of numbers in `cheer.js`; the match's seed picks the dance, so every screen shows the
 same one. A victory pose from the Locker comes first. `cheerCamera` brings the view round to the front of them, to the side
-with the most room and no team-mate in the way (walled in on all sides it stays behind; far off it cuts), with confetti
+with the most room and no team-mate in the way (walled in on all sides it stays behind; far off, or with a wall on the way round, it
+cuts), with confetti
 (one instanced mesh, 150 strips, 70 on Fast and touch screens). `camTarget` gives everyone out of the match the winner to look at. The
-end screen waits 4.6 s (`CHEER_END`; 2.8 s when nobody won) and, on a wide screen, stands on the left with the winner beside
-it (`#end.hero`). Meanwhile a winner's controls do nothing but the pause menu, and the rest of the HUD is hidden (`#hud.cheer`).
+end screen waits 4.6 s (`cheerWait`; 2.8 s when nobody dances or a panel is up already) and, on a wide screen, stands on the left with the
+winner beside it (`#end.hero`). Meanwhile a winner's controls do nothing but the pause menu (`cheering`), and the rest of the HUD is hidden
+(`#hud.cheer`). A winner still in the plane or the air keeps the controls until they land; one who is down watches the team-mate who won.
+In Duos and Trios the "Knocked out" panel waits 1.8 s after the last of your team (`sqGone`), so the last fight ends with the dance.
 Knocked out, half a second on your own fall and then the view turns to whoever did it and closes in on them if they are in sight
 (`killCam`, until 2.9 s), with their name showing through walls; the message says the weapon and the distance, and the end screen
-also what they had left (`gotMe`). In Duos and Trios this is only for a shot that puts you straight out, not for bleeding out.
+also what they had left (`gotMe`). In Duos and Trios this is only for a shot that puts you straight out, not for bleeding out. The
+modes with rounds have no such end screen, so they say the weapon and the distance only.
 Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
 result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
 
