@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.82', title: 'Blockstorm loadouts speak Spanish', kind: 'fix',
+     tags: ['Blockstorm', 'Español'], items: [
+      'Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.']},
     {date: '2026-12-25', version: '2.233.81', title: 'The Light and Dark menu speaks Spanish', kind: 'fix',
      tags: ['Español'], items: [
       'With the site in Spanish, the Auto, Light and Dark menu is now fully in Spanish in Boxed, in Hype Cycle Exchange and here in the Back Room.']},

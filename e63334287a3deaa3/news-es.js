@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blockstorm loadouts speak Spanish": "Los equipos de Blockstorm hablan español",
+    "Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.": "¿Juegas en español? Tus cuatro equipos iniciales de Blockstorm ahora tienen nombre en español. Los nombres que escribiste tú quedan tal como los pusiste.",
     "The Light and Dark menu speaks Spanish": "El menú Claro y Oscuro ya está en español",
     "Español": "Español",
     "With the site in Spanish, the Auto, Light and Dark menu is now fully in Spanish in Boxed, in Hype Cycle Exchange and here in the Back Room.": "Con el sitio en español, el menú Auto, Claro y Oscuro ya sale completo en español en Boxed, en Hype Cycle Exchange y aquí en el Back Room.",
