@@ -95,7 +95,7 @@ test('Dark Splash: items packed for a run that never got to end go back on the s
   const page = src('hush-pools/index.html'), a = page.indexOf("let SAVE = cleanSave("), z = page.indexOf('\n', page.indexOf("json(store.get('hushpools:packed'))", a)), mem = { 'hushpools:packed': '[6,1,0,2,0]' };
   const open = () => { const w = { cleanSave: s => s || { own: { bottle: 1, flare: 2 } }, json: s => (s ? JSON.parse(s) : null), store: { get: k => mem[k], set: (k, v) => { mem[k] = v; } }, ITEMS: ['pebble', 'bottle', 'toy', 'flare', 'rope'], CARRY_MAX: 3, clamp: (v, lo, hi) => Math.min(hi, Math.max(lo, v)) }; vm.runInNewContext(page.slice(a, z).replace('let SAVE', 'var SAVE'), w); return JSON.stringify(w.SAVE.own); };
   assert.equal(open(), '{"bottle":2,"flare":3,"toy":0,"rope":0}'); assert.equal(open(), '{"bottle":2,"flare":3,"toy":0,"rope":0}');
-  assert.match(page, /me\.inv\.join\(\) !== G\.packed\.now\) \{ G\.packed\.now = me\.inv\.join\(\); notePacked\(me\.inv\); \}/); assert.match(page, /if \(G\.packed\.g >= 0\) notePacked\(null\);/);
+  assert.match(page, /const left = packLeft\(\); if \(left\.join\(\) !== G\.packed\.now\) \{ G\.packed\.now = left\.join\(\); notePacked\(left\); \}/); assert.match(page, /if \(G\.packed\.g >= 0\) notePacked\(null\);/);
 });
 // the real editor code of Quizstream on a page made of plain objects; what is typed is [title, seconds, rows]
 function quiz(mem) {
