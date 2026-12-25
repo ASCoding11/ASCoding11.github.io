@@ -161,7 +161,8 @@ matches. Behind the title the computer plays itself.
 
 **Saved in this browser only**: `pitchside:save` (`{ v: 1, mine, opp, diff, len, rec: { amateur, pro, world: [wins,
 draws, losses] }, mute, keys, cam, type, form, ment, offside, fouls, replay, subs }`; everything after `mute` may be
-missing in an older save and has a default). A shoot-out win counts as a win.
+missing in an older save and has a default). A part that can't be read goes back to how a new player has it as the
+game opens, and the rest stays. A shoot-out win counts as a win.
 
 **Stats** (stats.js): `add('wins')` and `max('beat', 1 to 3)` for a win, `add('goals')` for each of your team's
 goals (not shoot-out kicks); the Leaderboards show Wins and Goals. **Looks** (`pitchside/locker.js`, the shared

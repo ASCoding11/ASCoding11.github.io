@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Seven games now mend a damaged save",
+  "tags": [
+    "Fixes"
+  ],
+  "items": [
+    "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.",
+    "Only the damaged part starts again. Your other records, coins and gear stay."
+  ],
+  "es": {
+    "Seven games now mend a damaged save": "Siete juegos ya reparan una partida guardada dañada",
+    "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.": "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt y Leaf Sweep ahora se abren aunque una parte de tu partida guardada esté dañada.",
+    "Only the damaged part starts again. Your other records, coins and gear stay.": "Solo la parte dañada empieza de nuevo. Tus demás récords, monedas y equipo se quedan.",
+    "Fixes": "Arreglos"
+  }
+}

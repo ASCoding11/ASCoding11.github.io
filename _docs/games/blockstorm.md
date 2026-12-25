@@ -9,7 +9,8 @@ edge. Free-for-all (most kills when the clock runs out) or capture the flag (Blu
 captures). Everyone starts a match with the same Common guns and kills unlock the next rarity (`TIER_KILLS`: Rare at
 5, Epic 10, Legendary 20, Mythic 30); a storm core on the middle tower gives a full shield and +30% damage for 15 s.
 The Shop (all free, new guns every day from a seeded generator) and Loadouts are the original game's and are saved
-in this browser only (`blockstorm_profile`); they don't change the guns used in matches.
+in this browser only (`blockstorm_profile`); they don't change the guns used in matches. `mendProfile` checks the save as it is read: a part that
+can't be read goes back to how a new player has it and the rest stays (one bad part used to leave the menu empty).
 
 **What changed in the port:** the original's online play went through public MQTT relays (HiveMQ and EMQX, with
 mqtt.js from jsdelivr), a lobby hub and an "online now" list on those relays, and an owner account (a

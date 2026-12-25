@@ -24,6 +24,12 @@ export default {
   saves: ['fastbreak:save'], saved: () => __fb.SAVE.rec,
 
   rules: {
+    'a save with a bad part in it still opens, and keeps the rest': async t => {
+      const set = v => t.eval(v => localStorage.setItem('fastbreak:save', JSON.stringify(v)), v), is = () => t.eval(() => { const S = __fb.SAVE; return [S.mine, S.opp, S.diff, S.rec.rookie, S.rec.pro, S.rec.allstar]; });
+      await set({ v: 1, mine: 'x', opp: 99, diff: 7, len: 'x', rec: { rookie: [4, 1], pro: null, allstar: 'x' } }); await t.load(true); t.same(await is(), [0, 1, 'pro', [4, 1], [0, 0], [0, 0]], 'the bad parts'); await start(t);
+      await set({ v: 1, mine: 3, opp: 2, diff: 'rookie', len: 60, rec: { rookie: [12, 1], pro: [30, 14], allstar: [5, 9] } }); await t.load(true); t.same(await is(), [3, 2, 'rookie', [12, 1], [30, 14], [5, 9]], 'a good save'); await start(t);
+      await set({ v: 1, rec: [] }); await t.load(true); t.same(await t.eval(() => JSON.parse(JSON.stringify(__fb.SAVE.rec)).rookie), [0, 0], 'a record that would be lost when it is saved');
+    },
     'inside the arc is 2, behind it 3, and they get the ball': async t => {
       await start(t); await ball(t, 8, 0, { score: [0, 0] }); await shoot(t, 0); await t.needs(() => __fb.G.score[0], 3000, 'the shot went up and never in'); await t.run(50); t.same(await score(t), [2, 0], 'the score after a shot from 4.7 m'); t.same(await t.eval(() => [__fb.G.poss, __fb.G.inb && __fb.G.inb.team]), [1, 1], 'whose ball it is after that');
       await ball(t, 5, 0, { score: [0, 0] }); await shoot(t, 0); await t.needs(() => __fb.G.score[0], 3000, 'the shot from behind the arc never went in'); await t.run(50); t.same(await score(t), [3, 0], 'the score after a shot from 7.7 m');
@@ -71,6 +77,10 @@ export default {
     },
   },
   breaks: [
+    { name: 'a bad team in the save is kept', find: 'if (!team(SAVE.mine)) SAVE.mine = 0;', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a bad record in the save is kept', find: 'if (!won(SAVE.rec[d]))', put: 'if (false)', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a list for a record in the save is kept', find: ' || Array.isArray(SAVE.rec)', put: '', test: 'a save with a bad part in it still opens, and keeps the rest' },
+    { name: 'a good record is wiped with the bad', find: 'if (!won(SAVE.rec[d]))', put: 'if (true)', test: 'a save with a bad part in it still opens, and keeps the rest' },
     { name: 'every basket is two', find: "launchShot(p, make, three ? 3 : 2, kind);", put: 'launchShot(p, make, 2, kind);', test: 'inside the arc is 2, behind it 3, and they get the ball' },
     { name: 'a free throw is worth two', find: "launchShot(p, good, 1, 'ft');", put: "launchShot(p, good, 2, 'ft');", test: 'a free throw is one, if it goes in' },
     { name: 'the shot clock never ends', find: "if (G.shot <= 0 && b.st !== 'shot'", put: "if (false && b.st !== 'shot'", test: 'when the shot clock runs out it is their ball' },

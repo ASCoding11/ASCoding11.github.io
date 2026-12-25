@@ -15,7 +15,11 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 const store = { get(k, d) { try { const v = localStorage.getItem('skate:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('skate:' + k, JSON.stringify(v)); } catch (e) {} } };
 const TOUCH = matchMedia('(pointer: coarse)').matches && !matchMedia('(any-pointer: fine)').matches; document.body.classList.toggle('touch', TOUCH || QS.has('touch') && LOCAL);
 const SET = Object.assign({ sfx: 0.8, mus: 0.5, gfx: 'auto', bal: 0 }, store.get('set', {})), saveSet = () => store.set('set', SET);
-const PROG = Object.assign({ g: {}, b: {}, c: {}, l: 0 }, store.get('prog', {})); for (const L of CC.LEVELS) if (!Array.isArray(PROG.g[L.id])) PROG.g[L.id] = []; const saveProg = () => store.set('prog', PROG);
+const PROG = Object.assign({ g: {}, b: {}, c: {}, l: 0 }, store.get('prog', {}));
+// a damaged save keeps every part that still makes sense; the rest starts again instead of stopping the game
+for (const k of ['g', 'b', 'c']) if (!PROG[k] || typeof PROG[k] !== 'object' || Array.isArray(PROG[k])) PROG[k] = {};
+for (const k of ['b', 'c']) for (const id in PROG[k]) if (!(Number.isFinite(PROG[k][id]) && PROG[k][id] > 0)) delete PROG[k][id];
+for (const L of CC.LEVELS) PROG.g[L.id] = Array.isArray(PROG.g[L.id]) ? PROG.g[L.id].filter((i) => Number.isInteger(i)) : []; const saveProg = () => store.set('prog', PROG);
 const goalsDone = () => CC.LEVELS.reduce((n, L) => n + PROG.g[L.id].length, 0), goalsAll = CC.LEVELS.reduce((n, L) => n + L.goals.length, 0), PREVIEW = !!window.SKATE_PREVIEW, open = (o) => goalsDone() >= o.need || (PREVIEW && store.get('unlock', 0) === 1); // unlock: the testers' switch on the title, only while the game is a preview; it never touches the saved goals
 document.documentElement.classList.toggle('preview', PREVIEW);
 const byId = (l, id) => Math.max(0, l.findIndex((x) => x.id === id)); const LOOK = Object.assign({ crew: 'nia', deck: 'plain', fit: 'own' }, store.get('look', {}));
