@@ -12,11 +12,11 @@
 (function () {
   'use strict';
   var T = THREE, M = TL.M, W = TL.W, V3 = T.Vector3, HALF = .95, R = .46;
-  // len: line length at a stroll and what speed adds · top: speed (m/s) pushing on can reach · pump: how hard (m/s2) · turn: how fast an arc bends (rad/s) · kick: a good release adds
+  // len: line length at a stroll and what speed adds · top: speed (m/s) pushing on can reach · pump: how hard (m/s2) · turn: how fast an arc bends (rad/s) · bend: how far a new line turns the flight toward where one steers (rad) · kick: a good release adds
   TL.HERO = {
-    marlow: { run: 7.6, sprint: 10.5, accel: 30, jump: 9.6, grav: 23, air: 11, len: [25, .36], reach: 70, top: 35, pump: 4.6, turn: .85, kick: 3.6, up: 4.2, zip: 34, wall: 11.5, wallT: 1.9, crawl: 3.0, dive: 62, auto: 46, hands: 2 },
-    dez:    { run: 9.6, sprint: 13.5, accel: 46, jump: 10.8, grav: 21, air: 17, len: [16, .32], reach: 58, top: 41, pump: 7.2, turn: 1.45, kick: 5.0, up: 5.2, zip: 42, wall: 15.5, wallT: 3.0, crawl: 4.4, dive: 66, auto: 48, hands: 1 },
-    pip:    { run: 8.6, sprint: 11.8, accel: 40, jump: 10.6, grav: 18, air: 19, len: [18, .32], reach: 62, top: 36, pump: 6.0, turn: 1.3, kick: 4.2, up: 6.0, zip: 38, wall: 13, wallT: 2.4, crawl: 3.9, dive: 54, auto: 50, hands: 1 }
+    marlow: { run: 7.6, sprint: 10.5, accel: 30, jump: 9.6, grav: 23, air: 15, len: [25, .36], reach: 70, top: 35, pump: 4.6, turn: 1.15, bend: .62, kick: 3.6, up: 4.2, zip: 34, wall: 11.5, wallT: 1.9, crawl: 3.0, dive: 62, auto: 46, hands: 2 },
+    dez:    { run: 9.6, sprint: 13.5, accel: 46, jump: 10.8, grav: 21, air: 21, len: [16, .32], reach: 58, top: 41, pump: 7.2, turn: 1.75, bend: .95, kick: 5.0, up: 5.2, zip: 42, wall: 15.5, wallT: 3.0, crawl: 4.4, dive: 66, auto: 48, hands: 1 },
+    pip:    { run: 8.6, sprint: 11.8, accel: 40, jump: 10.6, grav: 18, air: 22, len: [18, .32], reach: 62, top: 36, pump: 6.0, turn: 1.6, bend: .85, kick: 4.2, up: 6.0, zip: 38, wall: 13, wallT: 2.4, crawl: 3.9, dive: 54, auto: 50, hands: 1 }
   };
   var h = new V3(), t0 = new V3(), t1 = new V3(), up = new V3(0, 1, 0), hit = {}, fl = {};
 
@@ -32,12 +32,14 @@
     function heading(o) { var c = b.ctl, s = hspeed(), m = Math.hypot(c.x, c.z); if (s > 5) o.set(b.v.x / s, 0, b.v.z / s); else o.set(c.look.x, 0, c.look.z).normalize(); if (m > .2) { var k = s > 5 ? .75 : 2; o.x += c.x / m * k; o.z += c.z / m * k; } if (o.lengthSq() < 1e-4) o.set(Math.sin(b.yaw), 0, Math.cos(b.yaw)); return o.normalize(); }
 
     function throwLine() {
-      heading(h); var sp = b.v.length(), a = TL.Lines.find(b.c, h, Math.min(K.reach * .72, K.len[0] + sp * K.len[1]), K.reach, b.side); if (!a) { b.wait = .12; b.ev('miss'); return false; }
+      heading(h); var c0 = b.ctl, m0 = Math.hypot(c0.x, c0.z), v0 = hspeed(); if (m0 > .2 && v0 > 4) { var a0 = Math.atan2(b.v.x, b.v.z), d0 = M.clamp(M.wrap(Math.atan2(c0.x, c0.z) - a0), -K.bend, K.bend); h.set(Math.sin(a0 + d0), 0, Math.cos(a0 + d0)); } var sp = b.v.length(), a = TL.Lines.find(b.c, h, Math.min(K.reach * .72, K.len[0] + sp * K.len[1]), K.reach, b.side); if (!a) { b.wait = .12; b.ev('miss'); return false; }
       b.grip.set(a.x, a.y, a.z); b.gripN.set(a.nx, a.ny, a.nz);
       // the pivot: out from the wall, over the way we are going
       t0.subVectors(b.grip, b.c); var along = t0.x * h.x + t0.z * h.z, sx = t0.x - h.x * along, sz = t0.z - h.z * along; b.piv.set(b.grip.x - sx * .62, b.grip.y, b.grip.z - sz * .62);
       b.L = b.c.distanceTo(b.piv); W.floor(b.c.x + h.x * along, b.c.y, b.c.z + h.z * along, fl); b.want = Math.min(b.L, Math.max(7, b.piv.y - Math.max(fl.y, b.floorMin || -1e3) - 3.4)); b.line = { grip: b.grip, n: b.gripN, box: a.box, t: 0 };
       b.side = a.side ? -a.side : -b.side;
+      // each new line is a turn as well: the flight comes round toward where the player steers, as far as this hero can (without it nobody new got round a corner)
+      var cm = Math.hypot(b.ctl.x, b.ctl.z), hv = hspeed(); if (cm > .2 && hv > 4) { var da = M.wrap(Math.atan2(b.ctl.x, b.ctl.z) - Math.atan2(b.v.x, b.v.z)), na = Math.atan2(b.v.x, b.v.z) + M.clamp(da, -K.bend, K.bend); b.v.x = Math.sin(na) * hv; b.v.z = Math.cos(na) * hv; h.set(Math.sin(na), 0, Math.cos(na)); }
       // the catch: speed kept, turned along the arc
       sp = Math.max(sp, 13); t1.subVectors(b.c, b.piv).normalize(); var r = b.v.dot(t1); t0.copy(b.v).addScaledVector(t1, -r); if (t0.lengthSq() < 9) t0.copy(h).addScaledVector(t1, -h.dot(t1)); t0.normalize(); if (t0.x * h.x + t0.z * h.z < 0) t0.lerp(t1.copy(h), .9).normalize();
       b.v.copy(t0).multiplyScalar(sp); b.chain++; set('swing'); b.ev('throw', b.line); return true;
@@ -52,7 +54,9 @@
 
     function toWall(nx, nz, box) {
       var c = b.ctl, into = -(b.v.x * nx + b.v.z * nz), wish = -(c.x * nx + c.z * nz), sp = b.v.length(); if (!box || box.y1 - (b.c.y - HALF) < .5 || box.y1 - box.y0 < 2.6) return false;
-      if (!(c.line && sp > 7 && !(b.spent > 0) || c.crawl || wish > .35 && b.mode === 'air')) return false;
+      // only somebody who steers into it, or flies straight at it, runs on a wall: brushed in passing, it is slid along and the swing goes on (with the line held all the time, as anybody new does, every touch became a run on a wall nobody had asked for)
+      var meant = wish > .3 && into > sp * .2 || into > sp * .75 || b.mode === 'ground';
+      if (!(c.line && sp > 7 && meant && !(b.spent > 0) || c.crawl || wish > .35 && b.mode === 'air' && !(c.line && sp > 7 && !meant))) return false;
       b.drop(); b.n.set(nx, 0, nz); b.box = box; b.run = c.line && sp > 7 && !c.crawl && !(b.spent > 0);
       if (b.run) { // speed into the wall goes up it
         var tx = b.v.x + nx * into, tz = b.v.z + nz * into, tl = Math.hypot(tx, tz), vy = Math.max(b.v.y, 0) + Math.max(0, into) * .85; b.v.set(tx, vy, tz); var l = b.v.length(); if (l < 5) b.v.set(0, K.wall, 0); else b.v.multiplyScalar(M.clamp(sp, K.wall * .8, K.wall * 1.7) / l); b.stam = K.wallT; } else b.v.set(0, 0, 0);
@@ -91,12 +95,12 @@
       if (b.kite) g *= .30; b.v.y -= g * dt; var term = b.diving ? K.dive : b.kite ? 7 : 46; if (b.v.y < -term) b.v.y = M.damp(b.v.y, -term, 4, dt);
       if (m > .1) { var s0 = hspeed(), a = K.air * dt; b.v.x += c.x * a; b.v.z += c.z * a; var s1 = hspeed(), cap = Math.max(s0, 12); if (s1 > cap) { b.v.x *= cap / s1; b.v.z *= cap / s1; } } if (b.diving) { var s2 = hspeed(); if (s2 < 24) { heading(h); b.v.x += h.x * 7 * dt; b.v.z += h.z * 7 * dt; } }
       if (c.line && b.wait <= 0 && b.v.y < 3.5 && !b.kite) if (throwLine()) return;
-      travel(dt);
+      if (c.line) street(dt); travel(dt);
     }
     function swing(dt, c, m) {
-      b.line.t += dt; var r = t1.subVectors(b.c, b.piv), len = r.length(); r.divideScalar(len); if (b.L > b.want) b.L = Math.max(b.want, b.L - 13 * dt); var y0 = b.c.y, e = .5 * b.v.lengthSq() + K.grav * y0;
+      b.line.t += dt; street(dt); var r = t1.subVectors(b.c, b.piv), len = r.length(); r.divideScalar(len); if (b.L > b.want) b.L = Math.max(b.want, b.L - 13 * dt); var y0 = b.c.y, e = .5 * b.v.lengthSq() + K.grav * y0;
       b.v.y -= K.grav * dt; var s = b.v.length(); if (m > .15) { heading(h); // push on (only on the way down, and only while there is room under the top speed), and bend the arc
-        t0.copy(b.v).normalize(); if (b.v.y < 2 && s < K.top) { var push = K.pump * dt * m; b.v.addScaledVector(t0, push); e += s * push; } var cr = b.v.x * c.z - b.v.z * c.x, hs = hspeed(); if (hs > 2) { var a = M.clamp(cr / hs / m, -1, 1) * K.turn * dt, cs = Math.cos(a), sn = Math.sin(a), x = b.v.x, z = b.v.z; b.v.x = x * cs - z * sn; b.v.z = x * sn + z * cs; // the pivot comes round with it a little, so a turn is a turn and not a spiral
+        t0.copy(b.v).normalize(); if (b.v.y < 2 && s < K.top) { var push = K.pump * dt * m; b.v.addScaledVector(t0, push); e += s * push; } var cr = b.v.x * c.z - b.v.z * c.x, hs = hspeed(); if (hs > 2) { var a = (b.v.x * c.x + b.v.z * c.z < 0 ? Math.sign(cr) || 1 : M.clamp(cr / hs / m * 1.3, -1, 1)) * K.turn * dt, cs = Math.cos(a), sn = Math.sin(a), x = b.v.x, z = b.v.z; b.v.x = x * cs - z * sn; b.v.z = x * sn + z * cs; // the pivot comes round with it a little, so a turn is a turn and not a spiral
           b.piv.x += (b.grip.x - b.piv.x) * .2 * dt; b.piv.z += (b.grip.z - b.piv.z) * .2 * dt; } }
       if (s > K.top) { b.v.multiplyScalar(1 - .10 * dt * (s / K.top)); e -= s * s * .10 * dt * (s / K.top); }
       b.c.addScaledVector(b.v, dt); r.subVectors(b.c, b.piv); len = r.length();
@@ -104,13 +108,20 @@
         var want = Math.sqrt(Math.max(9, 2 * (e - K.grav * b.c.y))), sn2 = b.v.length(); if (sn2 > 1) b.v.multiplyScalar(M.clamp(want / sn2, .9, 1.12)); }
       if (contact(dt)) return; var gy = W.floor(b.c.x, b.c.y, b.c.z, fl).y; if (b.c.y - HALF < gy + .05) { b.floor = gy; if (hspeed() > 9) { b.c.y = gy + HALF + .06; b.v.y = Math.max(b.v.y, 1.5); b.want = Math.min(b.want, b.L - .6); } else { land(); return; } }
       var ang = Math.atan2(Math.hypot(b.c.x - b.piv.x, b.c.z - b.piv.z), b.piv.y - b.c.y) / M.D; if (c.jump) { c.jump = false; letGo(true); return; } if (!c.line) { letGo(false); return; }
-      if (b.v.y > 0 && ang > K.auto || b.line.t > .5 && b.c.y > b.piv.y - 2 || b.line.t > 5.5) letGo(false);
+      if (b.v.y > 0 && ang > K.auto && b.line.t > .4 || b.line.t > .5 && b.c.y > b.piv.y - 2 || b.line.t > 5.5) letGo(false);
+    }
+    // a wall is coming that the player is not steering for: the flight bends down the street a little before it, the way somebody would who can see
+    var way = null, wayT = 0; function street(dt) {
+      var hs = hspeed(), c = b.ctl; if (hs < 9) return; var x = b.v.x / hs, z = b.v.z / hs, far = hs * .85 + 2; if ((wayT -= dt) <= 0) { wayT = .05; way = W.ray(b.c.x, b.c.y, b.c.z, x, 0, z, far, NOW); if (way && Math.abs(way.ny) < .5) way = { x: way.nx, z: way.nz, t: way.t }; else way = null; } if (!way) return;
+      var into = -(x * way.x + z * way.z), m = Math.hypot(c.x, c.z); if (into <= .02 || m > .1 && -(c.x * way.x + c.z * way.z) > .8 * m && into > .8) return;   // (straight at it, and meant: he runs up it)
+      var tx = -way.z, tz = way.x, on = m > .1 ? c.x * tx + c.z * tz : c.look.x * tx + c.look.z * tz; if (into < .8 || Math.abs(on) < .05) on = x * tx + z * tz; if (on < 0) { tx = -tx; tz = -tz; } var a = Math.atan2(tx * z - tz * x, x * tx + z * tz), k = Math.min(Math.abs(a), (1.1 + 2.4 * (1 - way.t / far)) * K.turn * dt) * Math.sign(a), cs = Math.cos(k), sn = Math.sin(k), vx = b.v.x, vz = b.v.z; b.v.x = vx * cs + vz * sn; b.v.z = -vx * sn + vz * cs;
+      if (b.mode === 'swing' && Math.hypot(b.piv.x - b.grip.x, b.piv.z - b.grip.z) < 12) { b.piv.x += way.x * 5 * dt; b.piv.z += way.z * 5 * dt; }
     }
     // air and swing meet walls
     function contact(dt) {
       W.touch(b.c, R, hit); if (!hit.n) return false; var vn = b.v.x * hit.x + b.v.y * hit.y + b.v.z * hit.z;
       if (hit.y > .6) return false; if (Math.abs(hit.y) < .5) { var l = Math.hypot(hit.x, hit.z) || 1; if (toWall(hit.x / l, hit.z / l, hit.box)) return true; }
-      if (vn < 0) { var s = b.v.length(); b.v.x -= hit.x * vn; b.v.y -= hit.y * vn; b.v.z -= hit.z * vn; var s1 = b.v.length(); if (b.mode === 'swing' && s1 > 2) b.v.multiplyScalar(Math.min(1.6, s * .94 / s1)); if (-vn > 9) b.ev('bump', -vn); } return false;
+      if (vn < 0) { var s = b.v.length(); b.v.x -= hit.x * vn; b.v.y -= hit.y * vn; b.v.z -= hit.z * vn; var s1 = b.v.length(); if (b.mode === 'swing' && s1 > 2) { b.v.multiplyScalar(Math.min(1.6, s * .94 / s1)); if (Math.abs(b.piv.x - b.grip.x) + Math.abs(b.piv.z - b.grip.z) < 9) { b.piv.x += hit.x * .5; b.piv.z += hit.z * .5; } } else if (b.mode === 'air' && s1 > 6 && Math.abs(hit.y) < .5) b.v.multiplyScalar(Math.min(1.25, s * .9 / s1)); if (-vn > 9) b.ev('bump', -vn); } return false;
     }
     function travel(dt) {
       var n = Math.max(1, Math.ceil(b.v.length() * dt / .4)), i; for (i = 0; i < n; i++) {
@@ -128,7 +139,12 @@
         b.stam -= dt; s = b.v.length(); var ty = on * .9 + (Math.abs(side) > .3 ? .05 : .25); t0.set(tx * side, ty, tz * side); if (t0.lengthSq() < .02) t0.copy(b.v); t0.normalize(); t1.copy(b.v).normalize(); t1.lerp(t0, 1 - Math.exp(-3.4 * dt)).normalize(); var want = K.wall * (b.stam > 0 ? 1 : M.sat(1 + b.stam * 1.6)); s = s > want ? s - 7 * dt : M.damp(s, want, 5, dt); b.v.copy(t1).multiplyScalar(s); if (b.stam < 0) b.v.y -= 8 * dt;
         // out of breath: somebody climbing holds on and creeps; somebody going along it hops off, and has the next line in a moment (creeping sideways at a run, no hand could keep its hold)
         if (!c.line || b.stam < -.55) { b.run = false; if (!c.line || on < .5) { b.v.addScaledVector(n, c.line ? 5 : 3); if (c.line) b.v.y = Math.max(b.v.y, 3); b.spent = c.line ? .9 : 0; b.wait = .15; set('air'); b.ev('off'); return; } }
-      } else { var k = K.crawl * (c.line ? 1.7 : 1); t0.set(tx * side * k, on * k, tz * side * k); b.v.lerp(t0, 1 - Math.exp(-12 * dt)); if (c.dive || c.crawl === false && on < -.5 && b.c.y - HALF - W.floor(b.c.x + n.x, b.c.y, b.c.z + n.z, fl).y < .3) { b.v.set(n.x * 3, 0, n.z * 3); set('air'); b.wait = .2; b.ev('off'); return; } }
+      } else {
+        // creeping, with the line held and steering anywhere but into the wall: off it, and swing (he crept down the wall instead, for as long as it took to work out why)
+        b.offT = c.line && m > .1 && on < .35 * m ? (b.offT || 0) + dt : 0; if (b.offT > .12) { b.offT = 0; b.v.set(n.x * 5 + c.x * 4, 6, n.z * 5 + c.z * 4); b.spent = .9; b.wait = .2; set('air'); b.ev('wallJump'); return; }
+        // and pushing on up it, he gets his breath back and runs again: a tall wall is climbed in bursts, not in a long creep
+        b.rest = c.line && on > .5 ? (b.rest || 0) + dt : 0; if (b.rest > .55 && !(b.spent > 0)) { b.rest = 0; b.run = true; b.stam = K.wallT * .6; b.v.set(0, K.wall * .8, 0); b.ev('wall', true); return; }
+        var k = K.crawl * (c.line ? 1.35 : 1); t0.set(tx * side * k, on * k, tz * side * k); b.v.lerp(t0, 1 - Math.exp(-12 * dt)); if (c.dive || c.crawl === false && on < -.5 && b.c.y - HALF - W.floor(b.c.x + n.x, b.c.y, b.c.z + n.z, fl).y < .3) { b.v.set(n.x * 3, 0, n.z * 3); set('air'); b.wait = .2; b.ev('off'); return; } }
       b.c.addScaledVector(b.v, dt);
       // still a wall there? a small ray into it: over the top, round the corner, or onto the next one
       var q = W.ray(b.c.x + n.x * .3, b.c.y, b.c.z + n.z * .3, -n.x, 0, -n.z, 1.6, NOW);
