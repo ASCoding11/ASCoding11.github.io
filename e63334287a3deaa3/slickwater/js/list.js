@@ -631,6 +631,7 @@
       credits
       here
       hints
+      page
       es/screens`,
 
     main: `

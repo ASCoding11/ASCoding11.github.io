@@ -362,7 +362,10 @@
     if (b._hold !== h) { b._hold = h; if (h) b.setAttribute('data-hold', h); else b.removeAttribute('data-hold'); } if (h) css(b, '--h', (RP.Use.held || 0).toFixed(3));
     if (on) { txt(b, text); if (b._act !== act) { b._act = act; b.setAttribute('data-act', act); } }
     if (H._use !== on) { H._use = on; b.classList.toggle('show', on); document.body.classList.toggle('use', on); }
+    // (some say so much that they need two lines or three: the talk over it makes room, game.css --uh)
+    if (on && (b._said !== text || b._saidH !== h)) { b._said = text; b._saidH = h; document.body.style.setProperty('--uh', b.offsetHeight + 'px'); }
   }
+  window.addEventListener('resize', function () { if (H.el && H.el.tUse) H.el.tUse._said = null; });
 
   // ------------------------------------------------------------------ every frame
   var _mz = new T.Vector3(), _md = new T.Vector3(), _om = new T.Vector3();

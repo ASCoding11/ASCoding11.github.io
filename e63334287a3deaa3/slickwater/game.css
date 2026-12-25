@@ -61,7 +61,7 @@ h2{font:600 40px/1.1 var(--f-head);letter-spacing:-.02em;margin:0 0 18px}
 #resTitle{font:500 18px var(--f);color:var(--red)} #resName{font:600 40px/1.12 var(--f-head);letter-spacing:-.02em;margin:6px 0 18px} #resRows .tip{margin:0;font-size:17px;line-height:1.55;color:rgba(238,240,236,.86)}
 .set{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:0 24px;align-items:center;font-size:17px} .set>*{min-height:52px;display:flex;align-items:center} .set label{color:var(--chalk)}
 .set select{width:100%;min-height:42px;background:var(--night-2);color:var(--chalk);border:1px solid var(--line);border-radius:3px;padding:6px 10px;font:inherit}
-.set[hidden],.ctl[hidden]{display:none!important} body.touch .set .kb,body:not(.touch) .set .tc{display:none}
+.set[hidden],.ctl[hidden],.set [hidden]{display:none!important} body.touch .set .kb,body:not(.touch) .set .tc{display:none}
 body.touch .set input[type=range]{height:44px} body.touch .set input[type=range]::-webkit-slider-runnable-track{height:22px} body.touch .set input[type=range]::-webkit-slider-thumb{width:9px;height:34px;margin-top:-6px}
 .set input[type=range]{appearance:none;width:100%;min-height:0;height:26px;margin:0;background:none;cursor:pointer;--v:50%} .set input[type=range]::-webkit-slider-runnable-track{height:18px;background:repeating-linear-gradient(90deg,transparent 0 3px,var(--night) 3px 8px),linear-gradient(90deg,var(--lamp) var(--v),rgba(238,240,236,.26) var(--v))} .set input[type=range]::-moz-range-track{height:18px;background:repeating-linear-gradient(90deg,transparent 0 3px,var(--night) 3px 8px),linear-gradient(90deg,var(--lamp) var(--v),rgba(238,240,236,.26) var(--v))}
 .set input[type=range]::-webkit-slider-thumb{appearance:none;width:5px;height:26px;margin-top:-4px;background:var(--chalk);border-radius:1px} .set input[type=range]::-moz-range-thumb{width:5px;height:26px;border:0;border-radius:1px;background:var(--chalk)} .set input[type=range]:focus-visible{outline:2px solid var(--lamp);outline-offset:3px} .set input[type=checkbox]{min-height:0;width:26px;height:26px;accent-color:var(--lamp);justify-self:start}
@@ -220,7 +220,7 @@ body.driving #tFire{--s:56px;--x:126px;--y:130px} body.driving #tAim{--x:196px;-
 /* sideways: map, then objective and the next turn top left; patrol and money beside the weapon; one stack between the two thumbs (choices,
    talk, and under them the contextual button) */
 body.touch{--m:12px} body.touch #hud{--m:12px;gap:7px;padding:0 calc(250px*var(--k) + env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) calc(min(200px,24vw) + env(safe-area-inset-left))}
-body.touch.use:not(.driving) #hud{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
+body.touch.use:not(.driving) #hud{padding-bottom:calc(max(var(--uh,46px),46px) + 22px + env(safe-area-inset-bottom))}   /* (--uh: how high the button is, js/hud.js) */
 body.touch :is(#br,#prompt,#feed){display:none}
 body.touch #bl{bottom:auto;top:var(--t)} body.touch #minimap{width:112px;height:112px}
 body.touch #tl{left:calc(var(--l) + 124px);width:min(280px,33vw)} body.touch #tl::before{left:calc(-124px - var(--l));width:min(560px,74vw);height:180px}
@@ -486,8 +486,8 @@ body.touch #touch :is(#tFire,#tAim,#tJump,#tCover,#tReload,#tMelee,#tThrow,#tSte
 /* a low upright phone (the browser's bars on). The use button stands right over the thumb's buttons and the gun's plate over it. While a goal is new and somebody talks there is no room for all: the turn sign, the
    gun's plate and the radio wait. A hint stands over the steering thumb, in the speed's place */
 @media (orientation:portrait) and (max-height:700px){
-  body.touch #tUse{bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} body.touch.use #tWheel{bottom:calc(250px*var(--k) + 58px + env(safe-area-inset-bottom))}
-  body.touch.driving #tUse{bottom:calc(222px*var(--k) + env(safe-area-inset-bottom))} body.touch.driving.use #tWheel{bottom:calc(222px*var(--k) + 54px + env(safe-area-inset-bottom))}
+  body.touch #tUse{bottom:calc(250px*var(--k) + env(safe-area-inset-bottom))} body.touch.use #tWheel{bottom:calc(250px*var(--k) + max(var(--uh,46px),46px) + 12px + env(safe-area-inset-bottom))}
+  body.touch.driving #tUse{bottom:calc(222px*var(--k) + env(safe-area-inset-bottom))} body.touch.driving.use #tWheel{bottom:calc(222px*var(--k) + max(var(--uh,46px),46px) + 8px + env(safe-area-inset-bottom))}
   body.touch:has(#objective.new):has(#subs div) #way{display:none} body.touch:has(#objective.new):has(#subs div) #radioBtn{opacity:0;pointer-events:none} body.touch.use:has(#objective.new):has(#subs div) #tWheel{opacity:0;visibility:hidden}
   body.touch #hint{left:var(--l);translate:none;top:auto;max-width:calc(50vw - 22px);bottom:calc(214px*var(--k) + env(safe-area-inset-bottom))} body.touch:has(#hint.on) #speed{opacity:0}
 }
