@@ -99,6 +99,10 @@ header{border-bottom:1px solid var(--line);padding-bottom:40px}
 .kicker::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(245,128,37,.18)}
 h1{font:700 clamp(46px,7.2vw,96px)/.96 var(--head);letter-spacing:-.04em;text-transform:none;margin:0 0 0 -.03em;text-wrap:balance}
 .intro{max-width:36em;font-size:clamp(17px,1.45vw,19px);line-height:1.55;color:var(--ink-2);margin:20px 0 0}
+/* links to each project, under the intro (Web Development Projects and Productivity); names only on a narrow screen */
+.jump{margin-top:32px}
+.project[id]{scroll-margin-top:24px}
+@media (max-width:640px){.jump .related{grid-template-columns:1fr 1fr}.jump .related span{display:none}}
 .crumbs{font:500 12px/1.4 var(--mono);letter-spacing:.03em;color:var(--ink-3);margin:0 0 14px}
 .crumbs a{color:var(--ink-2);text-decoration:none}
 @media (hover:hover) and (pointer:fine){.crumbs a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}}

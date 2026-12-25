@@ -239,6 +239,70 @@
     c.fillStyle = '#7b4a55'; ell(c, -u * 0.05, -h - u * 0.02, u * 0.3, u * 0.075); c.fill(); c.stroke(); c.beginPath(); c.moveTo(-u * 0.22, -h - u * 0.03); c.quadraticCurveTo(-u * 0.24, -h - u * 0.32, -u * 0.05, -h - u * 0.3); c.quadraticCurveTo(u * 0.14, -h - u * 0.32, u * 0.12, -h - u * 0.03); c.closePath(); c.fill(); c.stroke();
     knit(c, [[-u * 0.1, -u * 0.6], [0, -u * 0.57], [u * 0.1, -u * 0.6]], u * 1.25, col); c.restore();
   }
+  /* The see-saw. Everybody's shadow is drawn here too, because it falls on the plank and not on the floor. */
+  function seesaw(c, V, X, Y, U) {
+    var e = V.half * 1.05, z0 = 1.4, z1 = 2.95, n = 10, i, a, b;
+    function at(x, y, z) { var q = SQ.project(x, y, z); return [X(q.x), Y(q.y)]; }
+    function on(x, z, d) { return at(x, SQ.height(V, x) - (d || 0), z); }
+    function poly(l, fill, line) {
+      c.beginPath(); l.forEach(function (q, i) { c[i ? 'lineTo' : 'moveTo'](q[0], q[1]); }); c.closePath();
+      if (fill) { c.fillStyle = fill; c.fill(); } if (line) c.stroke();
+    }
+    c.lineJoin = c.lineCap = 'round'; c.strokeStyle = C.ink; c.lineWidth = Math.max(1.5, U * 0.04);
+    poly([at(-e, 0, z0), at(e, 0, z0), at(e, 0, z1), at(-e, 0, z1)], C.shade);
+    [z1 - 0.2, z0 + 0.2].forEach(function (z, i) {
+      poly([at(-0.8, 0, z), at(-0.5, 0, z), at(0, 1.15, z), at(0.5, 0, z), at(0.8, 0, z), at(0.16, 1.62, z), at(-0.16, 1.62, z)], i ? '#4f86c6' : '#3c6aa3', true);
+    });
+    for (i = 0; i < n; i++) {
+      a = -e + 2 * e * i / n; b = -e + 2 * e * (i + 1) / n;
+      poly([on(a, z0), on(b, z0), on(b, z1), on(a, z1)], i % 2 ? C.paper : C.star);
+      poly([on(a, z0), on(b, z0), on(b, z0, 0.2), on(a, z0, 0.2)], i % 2 ? '#d9cdb8' : C.starD);
+    }
+    poly([on(-e, z0), on(e, z0), on(e, z1), on(-e, z1)], null, true);
+    poly([on(-e, z0), on(e, z0), on(e, z0, 0.2), on(-e, z0, 0.2)], null, true);
+    a = on(0, z0, 0.1); c.fillStyle = '#4f86c6'; ell(c, a[0], a[1], U * 0.13, U * 0.13); c.fill(); c.stroke();
+    V.ps.forEach(function (p) {
+      if (p.off) return;
+      var h = SQ.height(V, p.x), q = SQ.project(p.x, h, p.z), k = 1 - clamp((p.y - h) * 0.35, 0, 0.5);
+      c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.04, Y(q.y) + U * 0.02, U * 0.5 * q.s * k, U * 0.17 * q.s * k); c.fill();
+    });
+  }
+  /* The cat that tips it: asleep (0), off to the right (1) or to the left (2). */
+  function cat(c, V, p, X, Y, U, t) {
+    var q = SQ.project(p.x, SQ.height(V, p.x), p.z), u = U * q.s * 1.22, nap = !p.down, f = p.down === 2 ? -1 : 1,
+      s = nap || V.photo ? 0 : Math.sin((t || 0) * 11), hx = nap ? 0.34 : 0.46, hy = nap ? -0.24 : -0.56, i;
+    function fat(w, col) { c.strokeStyle = col; c.lineWidth = w; c.stroke(); }
+    c.save(); c.translate(X(q.x), Y(q.y)); c.rotate(-Math.atan(SQ.SEE.up * V.props[0].x / V.half)); c.scale(f, 1);
+    c.lineJoin = c.lineCap = 'round'; var l = Math.max(1.5, u * 0.035);
+    c.beginPath(); c.moveTo(-u * 0.44, -u * 0.22);
+    if (nap) c.bezierCurveTo(-u * 0.75, -u * 0.02, -u * 0.3, u * 0.02, u * 0.05, -u * 0.05);
+    else c.bezierCurveTo(-u * 0.8, -u * 0.3, -u * 0.5, -u * 0.75, -u * (0.72 + s * 0.05), -u * 0.86);
+    fat(u * 0.13 + l * 2, C.ink); fat(u * 0.13, '#f2a24a');
+    c.strokeStyle = C.ink; c.lineWidth = l; c.fillStyle = '#dd8a35';
+    if (!nap) for (i = 0; i < 4; i++) { ell(c, u * (-0.3 + i * 0.2 + (i % 2 ? s : -s) * 0.05), -u * 0.08, u * 0.08, u * 0.1); c.fill(); c.stroke(); }
+    c.fillStyle = '#f2a24a'; ell(c, 0, -u * (nap ? 0.25 : 0.36), u * 0.52, u * (nap ? 0.26 : 0.3)); c.fill(); c.stroke();
+    c.strokeStyle = '#b9632a'; c.lineWidth = l * 1.7;
+    for (i = 0; i < 3; i++) { c.beginPath(); c.moveTo(u * (-0.26 + i * 0.16), -u * (nap ? 0.46 : 0.6)); c.lineTo(u * (-0.28 + i * 0.16), -u * (nap ? 0.3 : 0.42)); c.stroke(); }
+    c.translate(u * hx, u * (hy + s * 0.015)); c.strokeStyle = C.ink; c.lineWidth = l; c.fillStyle = '#f2a24a';
+    [-1, 1].forEach(function (i) { c.beginPath(); c.moveTo(i * u * 0.21, -u * 0.06); c.lineTo(i * u * 0.2, -u * 0.32); c.lineTo(i * u * 0.05, -u * 0.18); c.closePath(); c.fill(); c.stroke(); });
+    ell(c, 0, 0, u * 0.25, u * 0.21); c.fill(); c.stroke();
+    c.fillStyle = '#e9e6f2'; ell(c, u * 0.02, u * 0.08, u * 0.12, u * 0.08); c.fill();
+    [-1, 1].forEach(function (i) {
+      if (nap) { c.beginPath(); c.arc(i * u * 0.1, -u * 0.04, u * 0.05, 0.2, Math.PI - 0.2); c.stroke(); }
+      else { c.fillStyle = C.ink; ell(c, i * u * 0.1 + u * 0.01, -u * 0.03, u * 0.03, u * 0.045); c.fill(); }
+      c.beginPath(); c.moveTo(i * u * 0.13, u * 0.07); c.lineTo(i * u * 0.33, u * 0.04); c.moveTo(i * u * 0.13, u * 0.1); c.lineTo(i * u * 0.32, u * 0.13); c.stroke();
+    });
+    c.fillStyle = '#e58a9a'; ell(c, u * 0.02, u * 0.04, u * 0.035, u * 0.025); c.fill();
+    c.restore();
+    if (nap) {
+      c.strokeStyle = C.ink; c.lineWidth = l;
+      for (i = 0; i < 2; i++) {
+        var k = V.photo ? 0.5 : ((t || 0) * 0.6 + i * 0.5) % 1, zx = X(q.x) + u * (0.5 + i * 0.16 + k * 0.12), zy = Y(q.y) - u * (0.55 + i * 0.2 + k * 0.25), r = u * (0.07 + i * 0.025);
+        c.globalAlpha = Math.sin(k * Math.PI); c.beginPath(); c.moveTo(zx - r, zy - r); c.lineTo(zx + r, zy - r); c.lineTo(zx - r, zy + r); c.lineTo(zx + r, zy + r); c.stroke();
+      }
+      c.globalAlpha = 1;
+    }
+  }
   function stool(c, x, y, u) {
     var h = SQ.SEAT * u, i; c.lineCap = 'round'; for (i = -1; i < 2; i++) { c.beginPath(); c.moveTo(x + i * u * 0.18, y - h * 0.8); c.lineTo(x + i * u * 0.28, y + (i ? 0 : u * 0.07)); c.strokeStyle = C.ink; c.lineWidth = u * 0.13; c.stroke(); c.strokeStyle = '#b87a40'; c.lineWidth = u * 0.06; c.stroke(); }
     c.strokeStyle = C.ink; c.lineWidth = Math.max(1.5, u * 0.045); ell(c, x, y - h * 0.82, u * 0.38, u * 0.15); c.fillStyle = C.starD; c.fill(); c.stroke(); ell(c, x, y - h, u * 0.38, u * 0.15); c.fillStyle = C.star; c.fill(); c.stroke(); ell(c, x - u * 0.08, y - h - u * 0.03, u * 0.17, u * 0.045); c.fillStyle = '#ffe28f'; c.fill();
@@ -273,6 +337,7 @@
     cake: { a: '#ffe0c9', b: '#eeb29c', c: '#c07f78', paint: 'parlour' }, stools: { a: '#d79fc4', b: '#9a5688', c: '#5c2c58', paint: 'drapes' }, pile: { a: '#d8f1fb', b: '#8ccbea', c: '#5b9fce', paint: 'sky', tall: 5.7 }, pie: { a: '#f0938c', b: '#c2505a', c: '#7a2a3a', paint: 'bakery' },
     scarf: { a: '#e9d6ae', b: '#c99f6a', c: '#7c4f38', paint: 'cloak', f: ['#7f5a44', '#a37a5a', '#c39b75'], l: 'rgba(60,30,20,.16)' },
     ducks: { a: '#cfeaf0', b: '#9fd0c4', c: '#5f9a58', paint: 'pond', f: ['#6fae5c', '#8cc46d', '#a9d784'], l: 'rgba(40,90,40,.13)' },
+    seesaw: { a: '#e3f5fc', b: '#c3e6f7', c: '#8fc6e8', tall: 4.4, paint: 'park', f: ['#8fc47a', '#a3d08a', '#8abf70'], l: 'rgba(40,80,20,.14)' },
     sneeze: { a: '#f7e7bd', b: '#dfeab2', c: '#7a8f4e', paint: 'flowershow', f: ['#a9c97a', '#b7d489', '#9dbf6e'], l: 'rgba(50,75,20,.16)' },
     fans: { a: '#8a83b8', b: '#b79cc0', c: '#5a5480', paint: 'stagedoor', f: ['#a7a2bd', '#b5b0c9', '#9a95b2'], l: 'rgba(40,25,80,.16)' },
     class: { a: C.slateL, b: C.slate, c: C.slateD }, hide: { a: '#8fc3a4', b: '#4c8a72', c: '#2b5a50' }, orders: { a: '#b79fd6', b: '#7a62a8', c: '#4a3a74' },
@@ -288,6 +353,21 @@
       for (i = -5; i < 6; i++) { a = x + (i + (rnd() - 0.5) * 0.2) * U * 0.78; b = U * (0.3 + rnd() * 0.28); bloom(a, y + h - U * 0.92 - b, U * (0.2 + rnd() * 0.07), ['#f2a0b5', '#f6d56a', '#c9a3e0', '#fff6ea', '#f0936f'][(i + 5) % 5], 9, b); g.fillStyle = '#c8794f'; g.beginPath(); g.moveTo(a - U * 0.16, y + h - U * 0.94); g.lineTo(a + U * 0.16, y + h - U * 0.94); g.lineTo(a + U * 0.12, y + h - U * 0.62); g.lineTo(a - U * 0.12, y + h - U * 0.62); g.fill(); }
       [-1, 1].forEach(function (q) { a = x + q * U * 2.25; bloom(a, y + h - U * 2.05, U * 0.56, '#f5c648', 15, U * 2.1); g.fillStyle = '#d8556a'; star(g, a + q * U * 0.05, y + h - U * 1.05, U * 0.2, 0); g.fill(); g.fillStyle = '#fff3d6'; ell(g, a + q * U * 0.05, y + h - U * 1.05, U * 0.1, U * 0.1); g.fill(); });
       for (i = 0; i < 70; i++) { g.fillStyle = i % 3 ? 'rgba(255,214,90,.55)' : 'rgba(255,250,215,.8)'; a = U * (0.018 + rnd() * 0.03); ell(g, x + (rnd() - 0.5) * U * 9, y + h - rnd() * U * 3.6, a, a); g.fill(); }
+    }
+    else if (k === 'park') { /* mostly sky: that is where the camera looks */
+      g.fillStyle = 'rgba(255,255,255,.9)';
+      [[-0.7, 0.2, 1], [0.12, 0.1, 1.25], [0.74, 0.34, 0.9], [-0.2, 0.48, 0.75]].forEach(function (q) {
+        a = x + q[0] * w; b = y + q[1] * h; j = U * 0.42 * q[2];
+        [[-1, 0, 0.7], [0, -0.3, 1], [1, 0, 0.75], [0, 0.2, 1.1]].forEach(function (r) { ell(g, a + r[0] * j, b + r[1] * j, j * r[2], j * r[2] * 0.62); g.fill(); });
+      });
+      g.fillStyle = '#a9d793'; ell(g, x - w * 0.55, y + h, w * 0.75, h * 0.2); g.fill();
+      g.fillStyle = '#93c97e'; ell(g, x + w * 0.55, y + h, w * 0.85, h * 0.27); g.fill();
+      [[-0.78, 0.17, 1], [-0.42, 0.19, 0.7], [0.5, 0.26, 0.85], [0.85, 0.22, 1.1]].forEach(function (q) {
+        a = x + q[0] * w; b = y + h - q[1] * h * 0.8; j = U * 0.34 * q[2];
+        g.fillStyle = '#a07c58'; g.fillRect(a - j * 0.14, b - j * 0.9, j * 0.28, j * 1.1);
+        g.fillStyle = '#6fae63'; ell(g, a, b - j * 1.5, j * 0.85, j); g.fill();
+        g.fillStyle = '#82bd72'; ell(g, a - j * 0.22, b - j * 1.75, j * 0.5, j * 0.55); g.fill();
+      });
     }
     else if (k === 'stagedoor') {
       // the back of a theatre at dusk: bricks, the artists' door with its lamp, posters either side, a string of bulbs
@@ -505,12 +585,12 @@
     // where the next stool lands
     if (V.kind === 'stools') (V.props || []).forEach(function (b) { if (!(b.due > 0 && b.due < 0.95)) return; q = SQ.project(b.x, 0, b.z); k = U * q.s * (0.5 + 0.45 * b.due); ell(c, X(q.x), Y(q.y), k, k * 0.42); c.fillStyle = 'rgba(255,194,46,.55)'; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.09; c.stroke(); c.strokeStyle = C.star; c.lineWidth = U * 0.055; c.stroke(); });
     if (V.star) { q = SQ.project(V.star.x, 0, V.star.z); k = V.order === 'star' ? 1.45 : 1; c.save(); c.translate(X(q.x), Y(q.y)); c.scale(1, 0.46); c.rotate(o.t * 0.5); star(c, 0, 0, U * 0.62 * k * q.s, 0); c.fillStyle = C.star; c.fill(); c.lineWidth = U * 0.05; c.strokeStyle = C.starD; c.stroke(); c.restore(); }
-    var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.down && b.k !== 7 && b.k !== 9 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
-    order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
+    var order = V.ps.map(function (p, i) { return [p.z - (pile ? p.y * 0.5 : 0), i, p.off]; }).filter(function (q) { return !q[2]; }).concat((V.props || []).map(function (b, i) { return [b.k === 6 ? SQ.pieAt(b).z - 0.02 : b.k === 10 ? 98 : b.k === 11 ? b.z : b.down && b.k !== 7 && b.k !== 9 && !(b.k === 4 && V.kind === 'pie') ? 99 : b.z + (b.k === 5 ? 0.08 : -0.001), 100 + i]; })).concat(V.kind === 'scarf' ? ropes(V) : []).sort(function (a, b) { return b[0] - a[0]; });
+    order.forEach(function (e) { if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t, 1); if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k > 9) return; if (p.k === 6) { if (p.x >= SQ.GONE) return; p = SQ.pieAt(p); q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.26 * q.s, U * 0.09 * q.s); c.fill(); return; } if (p.k === 7) { q = SQ.project(p.x, 0, p.z); k = 1 - bounce(V, p, o.t)[0] * 0.15; c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.64 * q.s * k, U * 0.24 * q.s * k); c.fill(); return; } if (p.k === 9) { q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x), Y(q.y), U * 0.25 * q.s, U * 0.085 * q.s); c.fill(); return; } k = p.due > 0 ? clamp(1 - p.due / 0.8, 0, 1) : 1; if (p.down && !(p.k === 4 && V.kind === 'pie') || !k) return; if (p.k === 5) k *= 0.8; q = SQ.project(p.x, 0, p.z); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y), U * 0.62 * q.s * k, U * (p.k > 2 ? 0.22 : 0.16) * q.s * k); c.fill(); return; } p = V.ps[e[1]]; if (p.tops && pile || V.kind === 'seesaw' && !p.off) return; q = SQ.project(p.x, 0, p.z); k = 1 - clamp(p.y * 0.35, 0, 0.5); c.fillStyle = C.shade; ell(c, X(q.x) + U * 0.05, Y(q.y) + U * 0.02, U * 0.56 * q.s * k, U * 0.2 * q.s * k); c.fill(); });
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
     order.forEach(function (e) {
       if (e[1] >= 200) return rope(c, V, e[1] - 200, X, Y, U, o.t);
-      if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
+      if (e[1] >= 100) { p = V.props[e[1] - 100]; if (p.k === 10) { seesaw(c, V, X, Y, U); return; } if (p.k === 11) { cat(c, V, p, X, Y, U, o.t); return; } if (p.k === 6) { if (p.x < SQ.GONE) flying(c, p, X, Y, U); return; } q = SQ.project(p.x, p.up || 0, p.z); if (p.k === 4 && V.kind === 'pie') trolley(c, X(q.x), Y(q.y), U * q.s, !p.down, o.t); else if (p.k === 7) { k = bounce(V, p, o.t); q = SQ.project(p.x, k[0], p.z); beachball(c, X(q.x), Y(q.y), U * q.s * SQ.BALL.r, (p.x + p.z * 0.4) / SQ.BALL.r, k[1]); } else if (p.k === 9) duckling(c, V, p, e[1] - 100, X(q.x), Y(q.y), U * q.s, o.t); else if (p.k < 3) board(c, p, X(q.x), Y(q.y), U); else if (p.k === 3) table(c, X(q.x), Y(q.y), U * q.s, left); else if (p.k === 4) basket(c, X(q.x), Y(q.y), U * q.s); else if (p.k === 8) { left = V.ps.findIndex(function (a, i) { return other(V, i) === p; }); k = left < 0 ? null : V.ps[left]; stand(c, X(q.x), Y(q.y), U * q.s, WOOL[Math.max(0, left)], k && !k.off ? clamp((k.x - p.x) * 0.06, -0.12, 0.12) : 0); } else if (!(p.up > 20)) stool(c, X(q.x), Y(q.y), U * q.s); return; }
       var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } p.gale = wind; person(c, look(V, i), p, q, X(q.x), Y(q.y), U, o.t); if (p.mate >= 0) { k = wound(V, i); if (k >= 0) { wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], -0.05); wrap(c, q, X(q.x), Y(q.y), U, WOOL[k % 8], 0.55); } wrap(c, q, X(q.x), Y(q.y), U, WOOL[pair(V, i) % 8], 0.3, k < 0); }
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
     });
@@ -547,6 +627,8 @@
   EX.ducks = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, props: [{ x: -0.65, z: 0.7, k: 9, down: 1 }, { x: -0.1, z: 0.55, k: 9, down: 1 }, { x: 0.42, z: 0.7, k: 9, down: 1 }, { x: 0.95, z: 0.6, k: 9, down: 1 }, { x: 1.0, z: 2.0, k: 9, down: 2 }], at: [at(-1.45, 0.8), at(1.75, 1.9), at(0.1, 2.3, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, props: [{ x: -1.9, z: 0.6, k: 9, down: 0 }, { x: 0.75, z: 0.4, k: 9, down: 0 }, { x: -0.2, z: 1.8, k: 9, down: 0 }, { x: 1.15, z: 2.0, k: 9, down: 2 }], at: [at(-0.6, 0.6, { down: 0.45, smile: 0, by: 1 }), at(1.8, 1.7), at(0.7, 2.6, { smile: 0 })] }];
   EX.ball = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 << 3 | 1 << 6, props: [{ x: 1.15, z: 0.9, k: 7, down: 0 }], at: [at(-1.3, 0.8), at(0.3, 2.1, { smile: 0 }), at(1.95, 1.9, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 << 3 | 1 << 6, props: [{ x: -1.75, z: 0.8, k: 7, down: 0 }], at: [at(-1, 1.9, { smile: 0 }), at(0.55, 0.9), at(1.65, 1.5)] }];
   EX.sneeze = [{ frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 3 << 3 | 2 << 6, at: [at(-1.55, 0.9), at(0.75, 1), at(1.75, 1.9, { down: 0.75, side: 1, smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.6, h: 3.3 }, hold: 2 | 3 << 3, at: [at(0.55, 0.8, { down: 0.75, side: 1, smile: 0 }), at(-0.75, 1), at(1.6, 1.7, { smile: 0.5 })] }];
+  EX.seesaw = [{ frame: { x: 0, y: 4.6, w: 4.8, h: 2.9 }, props: [{ x: 0.9, z: 0, k: 10, down: 0 }, { x: -1.75, z: 1.42, k: 11, down: 0 }], at: [at(1.65, 1.9, { y: 2.85 }), at(0.75, 2.3, { y: 2.22 }), at(-0.8, 2, { y: 1.14, smile: 0 })] },
+    { frame: { x: 0, y: 4.6, w: 4.8, h: 2.9 }, props: [{ x: -0.9, z: 0, k: 10, down: 0 }, { x: 1.75, z: 1.42, k: 11, down: 0 }], at: [at(1.0, 1.9, { y: 1.00, smile: 0 }), at(-0.75, 2.3, { y: 2.22 }), at(-1.65, 2, { y: 2.85 })] }];
   EX.fans = [{ frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, rows: [{ pts: 100 }], at: [at(-0.45, 1), at(0.6, 1.1, { smile: 0.5 }), at(-1.75, 2.2, { smile: 0 })] }, { frame: { x: 0, y: 1.3, w: 4.9, h: 3.5 }, hold: 1 | 2 << 3, at: [at(-1.35, 0.9), at(1.5, 1.6), at(0.35, 2.4, { smile: 0.4 })] }];
   function example(kind, tw, good, look, w) { var e = EX[kind][good ? 0 : 1], l = [look], i; for (i = 0; l.length < 3; i++) if (i !== look) l.push(i); return photo({ kind: kind, tw: tw, frame: e.frame, at: e.at, rows: e.rows, props: e.props || [], hold: e.hold == null ? -1 : e.hold, star: null, half: 2.2 }, l, w); }
 
