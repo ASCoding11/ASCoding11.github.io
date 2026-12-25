@@ -199,3 +199,5 @@ effect travel as `lk` on the player's node (left out when none is worn) and the 
 the Locker's files. A test hook (`window.__gp`: `start(cfg)`, `cfgFor(mode)`, `G`, `V`, `toTable()`, `SX()`/`SY()`,
 `run(seed, secs, hz)` for two bots that play the same match every time, and more) exists only when
 `navigator.webdriver` is set. It has Spanish: its words are in `glidepuck/es.js` (lang.js).
+
+**Short screens:** `#lvlSeg` (the four bot levels) shares out the card's width, so Expert isn't cut off sideways.

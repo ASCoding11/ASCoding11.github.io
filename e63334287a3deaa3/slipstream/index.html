@@ -146,6 +146,10 @@ button,input{font:inherit;color:inherit}
 
 #tb{right:18px;width:96px;height:96px;font-size:15px;letter-spacing:.08em}
 #tbo{right:126px;bottom:60px;width:70px;height:70px;font-size:13px;letter-spacing:.06em;border-color:rgba(255,210,31,.5)}
+/* the controls lists on the menu and pause cards: the keys on a computer, the touch buttons on a phone */
+.keys.tk{display:none} body.touch .keys.tk{display:grid} body.touch .keys:not(.tk){display:none}
+/* the practice lobby's Start race sits under eleven team cards: keep it in reach */
+body.touch #readyRow{position:sticky;bottom:-24px;z-index:2;margin:10px -4px 0;padding:10px 4px 12px;background:#101218}
 /* touch screens: steering buttons along the bottom, so everything else moves up */
 body.touch #lapbox{top:10px;right:10px}
 body.touch #tower{top:10px;left:10px;bottom:auto}
@@ -159,21 +163,35 @@ body.touch #toasts{top:auto;bottom:128px}
 body.touch #hint,body.touch #spec{bottom:176px}
 body.touch #lights{top:22%}
 @media (max-width:560px){
-  body.touch #dash{top:auto;bottom:214px}
+  /* small, above the steering pad and beside BOOST and DRS: in the middle of the screen it covered your own car */
+  body.touch #dash{top:auto;bottom:122px;left:8px;transform:none;padding:6px 8px 7px;gap:5px 6px}
+  body.touch #ers{width:96px!important} body.touch #steerBar{display:none}
+  body.touch #leds{gap:3px} body.touch #leds i{width:8px;height:5px}
+  body.touch #tags{gap:3px;margin-top:5px;min-height:15px} body.touch #tags .tag{font-size:9px;letter-spacing:0;padding:1px 3px} body.touch #boostTag{display:none}   /* the BOOST button itself lights up */
   body.touch #tower{width:150px}
   body.touch #tower .hd{font-size:11px;padding:5px 8px}
   body.touch #toasts{bottom:318px}
-  body.touch #hint,body.touch #spec{bottom:360px;white-space:normal;text-align:center;max-width:90%}
+  body.touch #hint,body.touch #spec{bottom:366px;white-space:normal;text-align:center;width:max-content;max-width:90%}
+  body.touch #lights{left:10px;top:142px;transform:none;gap:5px;padding:7px} body.touch #lights .lt{gap:4px;padding:4px} body.touch #lights .lt span{width:22px;height:22px}   /* beside the map: in the middle they covered it, the pause button and the hint */
   body.touch #lapbox #times{display:none}
   body.touch #ghud{left:auto;transform:none;right:10px;top:68px}
   #tsteer{width:180px}
   #tbo{right:18px;bottom:132px}
   #tdrs{right:110px;bottom:136px}
 }
+@media (max-width:380px){body.touch #ers{width:78px!important}}
+@media (max-width:560px) and (max-height:600px){body.touch #hint{bottom:auto;top:244px} body.touch #toasts{bottom:auto;top:296px}}
+body.touch #hint{color:#fff;background:rgba(5,7,11,.72)}
+/* Race again and Menu stay at the bottom of the results on a short screen: dragging the table scrolls only the table */
+@media (max-height:500px){#resBtns{position:sticky;bottom:-24px;z-index:2;margin:6px -4px 0;padding:8px 4px 10px;background:#101218}}
 /* Phones held sideways are short: the sound, pause and camera buttons go in a row under the lap box, with the map below them. */
 @media (max-height:500px){
   body.touch #mute{top:84px;right:10px} body.touch #pauseBtn{top:84px;right:56px} body.touch #camBtn{top:84px;right:102px} body.touch #ghostBtn{top:84px;right:148px}
   body.touch #mini{top:130px;right:10px;width:90px;height:90px}
+  /* nothing in the middle but the start lights and the notes: the ghost's time goes under the timing tower, the hint to the bottom edge */
+  body.touch #ghud{left:10px;transform:none;top:146px}
+  body.touch #lights{top:108px;gap:8px;padding:8px 11px} body.touch #lights .lt{gap:5px;padding:5px} body.touch #lights .lt span{width:22px;height:22px}
+  body.touch #hint{bottom:8px;white-space:normal;text-align:center;width:max-content;max-width:calc(100vw - 420px);padding:4px 10px;border-radius:12px}
   body.touch #lapbox #times{display:none}   /* as on an upright phone: with the three times showing, the lap box ran down behind the buttons and the map */
 }
 /* on the shorter ones the dash reached over the timing tower */
@@ -356,6 +374,12 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <div class="row gpRow"><button class="ghost" id="gpBtn" type="button">Grand Prix weekend</button><button class="ghost" id="chBtn" type="button">Championship</button></div>
       <div class="aidrow"><label class="f" id="aidLbl">Driving help</label><div class="seg aidseg" role="group" aria-labelledby="aidLbl"><button type="button" data-aid="line">Racing line</button><button type="button" data-aid="brk">Brake help</button><button type="button" data-aid="st">Steering help</button></div><p class="ghnote aidnote"></p></div>
       <div class="ghrow"><label class="f" id="ghostLbl">Ghost car</label><div class="seg" id="ghostSeg" role="radiogroup" aria-labelledby="ghostLbl"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div><span class="ghnote">Race your own best lap on each track</span></div>
+      <dl class="keys tk">
+        <dt>◀ ▶</dt><dd>Slide your thumb on the pad to steer. The car accelerates by itself</dd>
+        <dt>BRAKE</dt><dd>Brake (hold when stopped to reverse)</dd><dt>BOOST</dt><dd>Boost (uses ERS; brake to recharge)</dd>
+        <dt>DRS</dt><dd>Tap it when it appears, within 1 s of the car ahead, for more speed on the straight</dd>
+        <dt>🎥</dt><dd>Change camera</dd><dt>👻</dt><dd>Ghost car on or off</dd>
+      </dl>
       <dl class="keys">
         <dt data-kb="up">W / ↑</dt><dd>Throttle</dd><dt data-kb="down">S / ↓</dt><dd>Brake (hold when stopped to reverse)</dd>
         <dt data-kb="left right">A D / ← →</dt><dd>Steer (tap to correct, hold to turn)</dd><dt data-kb="boost" data-kb-short>Space</dt><dd>Boost (uses ERS; brake to recharge)</dd>
@@ -386,7 +410,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <div class="ghrow" id="lbGhostRow" hidden><label class="f" id="lbGhostLbl">Ghost car</label><div class="seg" id="lbGhost" role="radiogroup" aria-labelledby="lbGhostLbl"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div><span class="ghnote">Race your own best lap on this track</span></div>
       <p id="lbStatus">Pick a seat.</p>
       <div id="teams"></div>
-      <div class="row"><button class="cta" id="ready" type="button">Ready</button><button class="ghost" id="startNow" type="button" hidden>Start now</button></div>
+      <div class="row" id="readyRow"><button class="cta" id="ready" type="button">Ready</button><button class="ghost" id="startNow" type="button" hidden>Start now</button></div>
       <p class="msg" id="lbMsg"></p>
     </div>
   </section>
@@ -400,6 +424,12 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <p class="msg" id="inviteMsg"></p>
       <div class="aidrow"><label class="f" id="aidLbl2">Driving help</label><div class="seg aidseg" role="group" aria-labelledby="aidLbl2"><button type="button" data-aid="line">Racing line</button><button type="button" data-aid="brk">Brake help</button><button type="button" data-aid="st">Steering help</button></div><p class="ghnote aidnote"></p></div>
       <div class="row"><div data-lang-toggle></div></div>
+      <dl class="keys tk">
+        <dt>◀ ▶</dt><dd>Slide your thumb on the pad to steer. The car accelerates by itself</dd>
+        <dt>BRAKE</dt><dd>Brake (hold when stopped to reverse)</dd><dt>BOOST</dt><dd>Boost (uses ERS; brake to recharge)</dd>
+        <dt>DRS</dt><dd>Tap it when it appears, within 1 s of the car ahead, for more speed on the straight</dd>
+        <dt>🎥</dt><dd>Change camera</dd><dt>👻</dt><dd>Ghost car on or off</dd>
+      </dl>
       <dl class="keys">
         <dt data-kb="up">W / ↑</dt><dd>Throttle</dd><dt data-kb="down">S / ↓</dt><dd>Brake / reverse</dd><dt data-kb="left right">A D / ← →</dt><dd>Steer</dd>
         <dt data-kb="boost" data-kb-short>Space</dt><dd>Boost</dd><dt data-kb="drs">E</dt><dd>DRS</dd><dt data-kb="pit tyre">P N</dt><dd>Pit stop, next tyres (Grand Prix races)</dd><dt data-kb="cam">C</dt><dd>Camera</dd><dt data-kb="reset">R</dt><dd>Back onto the track</dd><dt data-kb="mute">M</dt><dd>Mute</dd>
@@ -412,7 +442,7 @@ body.touch #keysMenu,body.touch #keysPause{display:none}
       <div class="lbhead"><div><h2 id="resTitle">Results</h2><p id="resSub"></p></div></div>
       <div class="resWrap"><table id="resTable"><thead><tr><th>Pos</th><th></th><th>Driver</th><th>Team</th><th>Time</th><th>Pen</th><th>Best lap</th></tr></thead><tbody></tbody></table></div>
       <p id="resNext"></p>
-      <div class="row"><button class="cta" id="again" type="button">Race again</button><button class="ghost" id="toLobby" type="button">Change seat</button><button class="ghost" id="toMenu" type="button">Menu</button></div>
+      <div class="row" id="resBtns"><button class="cta" id="again" type="button">Race again</button><button class="ghost" id="toLobby" type="button">Change seat</button><button class="ghost" id="toMenu" type="button">Menu</button></div>
       <div class="adbox" id="adEnd" hidden><span class="ad-lbl">Advertisement</span><ins class="adsbygoogle"></ins></div>
     </div>
   </section>

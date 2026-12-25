@@ -1252,9 +1252,10 @@ body:not(:has(.hero)) .hm-film{display:none}
   requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('ready')})});   // the first placing doesn't slide
   window.addEventListener('resize',bubble);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bubble,function(){});
-  // The pictures in the tabs that aren't open load once the page has finished loading and the browser has a quiet
-  // moment, so switching is instant but nothing on the first screen waits for them on a slow connection. Pointing
-  // at the tabs (or touching or tabbing to them) loads them straight away; an opened tab's pictures load anyway.
+  // The pictures in the tabs that aren't open load once the page has finished loading, this part of it is on screen
+  // and the browser has a quiet moment, so switching is instant but nothing on the first screen waits for them, and
+  // someone who goes straight to another page never downloads them. Pointing at the tabs (or touching or tabbing to
+  // them) loads them straight away; an opened tab's pictures load anyway.
   var woke=false;
   function wake(){
     if(woke||!wrap.isConnected)return;woke=true;   // (not if the Back Room has already opened in its place)
@@ -1262,7 +1263,11 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
   ['pointerenter','touchstart','focusin'].forEach(function(ev){bar.addEventListener(ev,wake,{once:true,passive:true})});
   var idle=function(){if(window.requestIdleCallback)requestIdleCallback(wake,{timeout:2500});else setTimeout(wake,600)};
-  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+  function loaded(){
+    if(!window.IntersectionObserver){idle();return}
+    var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){io.disconnect();idle()}});io.observe(wrap);
+  }
+  if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded);
 })();
 
 // ---------- Web applications: the framed preview ----------
@@ -1273,7 +1278,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   var rows=[].slice.call(list.querySelectorAll('a')),imgs=stage.querySelectorAll('.view img'),url=stage.querySelector('.url');
   var cur=0,timer=0,hold=false,vis=false,still=matchMedia('(prefers-reduced-motion: reduce)');
   // Only the first preview comes with the page. The others wait (their addresses in data-src, and their WebP copies'
-  // in data-srcset) until the page has finished loading, or until one is wanted, whichever is first.
+  // in data-srcset) until one is wanted: while the preview steps along on screen the next one loads ahead of its turn,
+  // and pointing at the list loads them all. Someone who goes straight to another page never downloads them.
   function wake(im){
     var s=im.previousElementSibling;   // the <source> in its <picture>
     if(s&&s.hasAttribute('data-srcset')){s.srcset=s.getAttribute('data-srcset');s.removeAttribute('data-srcset')}
@@ -1287,11 +1293,12 @@ body:not(:has(.hero)) .hm-film{display:none}
     if(im.complete&&im.naturalWidth)picture(i);
     else im.addEventListener('load',function(){if(cur===i)picture(i)},{once:true});   // the old one stays until it's in
     url.textContent=rows[i].getAttribute('data-url')||'';
-    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick')}
+    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick');ahead(imgs[(i+1)%rows.length])}
   }
-  var later=function(){if(stage.isConnected)[].forEach.call(imgs,wake)};
-  var idle=function(){if(window.requestIdleCallback)requestIdleCallback(later,{timeout:2500});else setTimeout(later,600)};
-  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+  function ahead(im){   // once the page itself has loaded, so it never holds up the first screen
+    if(document.readyState==='complete')wake(im);else window.addEventListener('load',function(){wake(im)},{once:true});
+  }
+  list.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')[].forEach.call(imgs,wake)},{once:true});
   function arm(){
     clearTimeout(timer);timer=0;
     var auto=vis&&!hold&&!still.matches&&!document.hidden;
@@ -1553,7 +1560,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
-    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261224b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261224a';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
+    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261225a';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261224a';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
     var mi=document.createElement('script');mi.src=dir+'miles.js';document.body.appendChild(mi);
     // The feedback box (a <script> in the Back Room page's <head>, which this page doesn't run) also lives in the Back Room folder.
