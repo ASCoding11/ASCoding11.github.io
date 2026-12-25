@@ -44,3 +44,5 @@ game's own); physics, sizes, scores and the saved best are untouched. The words 
 
 **Held sideways** (under 420 px tall) the start card sits at the top and is packed small, so Play stays clear of the
 floating Ranked switch from `stats.js`.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the box doesn't shake and the full-screen flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

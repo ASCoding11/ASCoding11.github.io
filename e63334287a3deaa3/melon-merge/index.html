@@ -220,6 +220,8 @@ html:not(.touch) .touch-only{display:none!important}
 <script>
 (function(){
 'use strict';
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const TEST=!!navigator.webdriver;
 const $=id=>document.getElementById(id);
 const TAU=Math.PI*2;
@@ -1270,7 +1272,7 @@ function drawEndArt(){
 let scoreStr='0',bestStr='0';
 function render(alpha){
   const d=L.dpr,S=L.s*d;
-  const sx=G.shake>0?(Math.random()-.5)*G.shake:0,sy=G.shake>0?(Math.random()-.5)*G.shake:0;
+  const sx=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0,sy=G.shake>0&&!CALM?(Math.random()-.5)*G.shake:0;
   ctx.setTransform(1,0,0,1,0,0);
   ctx.fillStyle='#1b1531';ctx.fillRect(0,0,cv.width,cv.height);
   ctx.drawImage(BG,sx*d,sy*d);
@@ -1359,7 +1361,7 @@ function render(alpha){
   ctx.globalAlpha=1;
   // front glass sheen
   ctx.fillStyle='rgba(255,255,255,.035)';ctx.beginPath();ctx.moveTo(CW*.08,0);ctx.lineTo(CW*.16,0);ctx.lineTo(CW*.05,CH);ctx.lineTo(CW*-.03,CH);ctx.fill();
-  if(G.flash>0){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
+  if(G.flash>0&&!CALM){ctx.globalAlpha=G.flash*.45;ctx.fillStyle='#fffadc';ctx.fillRect(VX0,VY0,VW,VH);ctx.globalAlpha=1}
 
   drawHud(t);
 }
