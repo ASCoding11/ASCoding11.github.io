@@ -67,6 +67,7 @@ input,select{font:inherit}
 #clock{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));padding:8px 12px;font:600 14px/1.2 var(--f-m);text-align:right;display:flex;gap:14px;align-items:center}
 #clock .cn{color:var(--amber)}
 #clock button{pointer-events:auto;font:600 12px var(--f-m);padding:5px 9px;border-radius:6px;background:rgba(255,255,255,.1)}
+@media (pointer:coarse){#clock button{position:relative}#clock button::after{content:'';position:absolute;inset:-12px -10px}}   /* a thumb needs 48 px; the button keeps its look */
 #team{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(92px + env(safe-area-inset-top));display:grid;gap:6px}
 #team .tm{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;font:700 13px var(--f-d);min-width:150px}
 #team .tm i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}

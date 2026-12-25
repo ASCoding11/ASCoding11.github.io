@@ -166,3 +166,6 @@ geometry per item, one shared material); a tool takes the place of the blaster's
 the page's own blaster stays) and a hat replaces the Turkey Week hat, so dressing up adds one draw call at most. It
 has Spanish: its words are in `chromaflage/es.js` (lang.js; map names and the signs inside the maps stay in
 English), with a Language switch in Settings and the pause menu.
+
+**Choice buttons on a touch screen (December 2026):** bots, hide time, rounds and the other rows are 38 px high (`pointer:coarse`); a mouse
+keeps 29.

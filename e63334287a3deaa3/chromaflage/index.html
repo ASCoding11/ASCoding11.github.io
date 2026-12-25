@@ -181,6 +181,7 @@ h1 span{display:inline-block}
 .hset{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;margin-top:8px;font-weight:800;font-size:13px}
 .hset .seg button{padding:5px 8px;font-size:12px}
 .hset .seg{justify-self:start}
+@media (pointer:coarse){.seg button{min-height:38px}}   /* a finger needs more than a mouse */
 #lobby.guest .hset .seg,#lobby.guest .hset .sel{pointer-events:none;opacity:.75}
 .sel{border:2.5px solid var(--ink);border-radius:13px;background:#fff;color:var(--ink);font:inherit;font-weight:900;font-size:13px;padding:6px 8px;max-width:100%;min-width:0}
 .hset .sel{justify-self:start;font-size:12px;padding:4px 6px}
