@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hunch: the Hard mode switch works after a word": "Hunch: el interruptor de Hard mode funciona al acabar una palabra",
+    "Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.": "Activa o desactiva Hard mode cuando termines tu palabra, y el interruptor muestra lo que usará la siguiente.",
+    "Hunch": "Hunch",
     "Hunch and Fourcast: Unlimited always has a puzzle ready": "Hunch y Fourcast: Unlimited siempre tiene un puzle listo",
     "Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.": "Vuelve a Unlimited después de terminar un puzle y te espera uno nuevo. Antes volvía el tablero viejo y ninguna tecla hacía nada.",
     "Hunch": "Hunch",

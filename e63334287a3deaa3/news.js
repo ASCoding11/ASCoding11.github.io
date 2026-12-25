@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.47', title: 'Hunch: the Hard mode switch works after a word', kind: 'fix',
+     tags: ['Hunch'], items: [
+      'Turn Hard mode on or off once your word is over, and the switch shows what your next word will use.']},
     {date: '2026-12-25', version: '2.230.46', title: 'Hunch and Fourcast: Unlimited always has a puzzle ready', kind: 'fix',
      tags: ['Hunch', 'Fourcast'], items: [
       'Come back to Unlimited after finishing a puzzle and a new one is waiting. Before, the old board came back and no key did anything.']},
