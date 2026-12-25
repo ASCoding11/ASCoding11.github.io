@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.19', title: 'Statue places in Explore open sooner', kind: 'fix',
+     tags: ['Explore'], items: [
+      'The National Mall, Eiffel Tower, Statue of Liberty and Giza download 1 to 3 MB less.',
+      'The statues look exactly the same up close.']},
     {date: '2026-12-25', version: '2.233.18', title: 'Sharper sleepers in Bed Battles', kind: 'fix',
      tags: ['Bed Battles'], items: [
       'Normal and Hard bots finish breaking a bed they\'ve nearly got through, so guard yours early.',

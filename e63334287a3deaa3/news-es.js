@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Statue places in Explore open sooner": "Los lugares con estatuas de Explore se abren antes",
+    "Explore": "Explore",
+    "The National Mall, Eiffel Tower, Statue of Liberty and Giza download 1 to 3 MB less.": "El National Mall, la Torre Eiffel, la Estatua de la Libertad y Giza descargan de 1 a 3 MB menos.",
+    "The statues look exactly the same up close.": "Las estatuas se ven exactamente igual de cerca.",
     "Sharper sleepers in Bed Battles": "Durmientes más listos en Bed Battles",
     "Bed Battles": "Bed Battles",
     "Normal and Hard bots finish breaking a bed they've nearly got through, so guard yours early.": "Los bots en Normal y Difícil terminan de romper una cama cuando casi lo han logrado, así que protege la tuya pronto.",
