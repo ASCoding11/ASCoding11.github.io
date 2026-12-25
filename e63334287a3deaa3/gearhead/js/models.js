@@ -133,7 +133,7 @@
       var m = o.material, em = m.emissive && (m.emissive.r + m.emissive.g + m.emissive.b) * (m.emissiveIntensity == null ? 1 : m.emissiveIntensity) > 0.001;
       var plain = m.isMeshToonMaterial && !m.transparent && !em && m.side === THREE.FrontSide && !m.vertexColors;
       // parts keep their own shadow flags: a wall that never received shadows must not start to (it shows as speckle); casting is shared
-      var key = (plain ? 'plain' : m.uuid) + (o.receiveShadow ? 'r' : '');
+      var key = (plain ? 'plain' : m.uuid) + (o.receiveShadow ? 'r' : '') + (o.userData.fine ? 'f' : '');   // (fine: trim too small to throw a shadow of its own)
       if (!groups[key]) { groups[key] = { plain: plain, mat: m, pos: [], nor: [], col: [], cast: false, recv: false }; order.push(key); }
       var G = groups[key], g = o.geometry, P = g.attributes.position, N = g.attributes.normal, ix = g.index, n = ix ? ix.count : P.count;
       bkM.multiplyMatrices(bkI, o.matrixWorld); bkN.getNormalMatrix(bkM);

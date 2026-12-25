@@ -135,6 +135,11 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
     per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
     darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - Houses (`house()` in `world.js`) get their depth from parts that stand out from the wall or sit in it: stone foot, corner
+    boards, eaves, gable boards, framed windows with sills and shutters, a door with a step and a small roof. Mark parts too
+    small to need a shadow of their own `userData.fine`; `M.bake` keeps them in one mesh that throws none, so all the houses
+    together are still a handful of draw calls. Their doorsteps are in `W.floors`. A tree's top is one shape with its shades of green painted
+    on (`crown`); if you make it bigger, make its ball in `crowns` bigger too, or the camera goes through the leaves.
   - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
     The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
     together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
