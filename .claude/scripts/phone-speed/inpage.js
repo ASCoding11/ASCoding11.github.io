@@ -10,7 +10,8 @@
 
   // ---- workers: the browser can only slow down the page's own thread, so an answer from a worker is held back for as long as
   // a processor this many times slower would still be busy with it. The worker itself says how long it was busy.
-  const CPU = 1, Work = window.Worker;
+  const CPU = 1, COMPUTER = false, Work = window.Worker;
+  P.noGL = COMPUTER;   // while a game loads on a computer its 3D pictures aren't drawn: this machine has no graphics card, and at that size its slow drawing would be most of the time
   if (Work && CPU > 1) window.Worker = class Worker extends Work {
     constructor(url, o) {
       super(URL.createObjectURL(new Blob([`(() => { let t = 0; const post = self.postMessage.bind(self); addEventListener('message', () => { t = performance.now(); });
@@ -120,7 +121,7 @@
     g.__rp = g.readPixels;
     const bound = new WeakMap(), st = gl => { let s = bound.get(gl); if (!s) { s = { tex: {}, unit: 0, buf: {}, rb: null }; bound.set(gl, s); ctxGL = gl; } return s; };
     const wrap = (n, f) => { const o = g[n]; if (typeof o === 'function') g[n] = function () { return f.call(this, o, arguments); }; };
-    const draw = (n, ci, ii) => wrap(n, function (o, a) { C.calls++; const m = a[0], k = a[ci]; C.tris += (m === 4 ? k / 3 : m === 5 || m === 6 ? Math.max(0, k - 2) : 0) * (ii === undefined ? 1 : a[ii]); ctxGL = this; if (!P.noDraw) return o.apply(this, a); });
+    const draw = (n, ci, ii) => wrap(n, function (o, a) { C.calls++; const m = a[0], k = a[ci]; C.tris += (m === 4 ? k / 3 : m === 5 || m === 6 ? Math.max(0, k - 2) : 0) * (ii === undefined ? 1 : a[ii]); ctxGL = this; if (!P.noDraw && !P.noGL) return o.apply(this, a); });
     draw('drawArrays', 2); draw('drawElements', 1); draw('drawArraysInstanced', 2, 3); draw('drawElementsInstanced', 1, 4); draw('drawRangeElements', 3);
     wrap('activeTexture', function (o, a) { st(this).unit = a[0]; return o.apply(this, a); });
     wrap('bindTexture', function (o, a) { st(this).tex[st(this).unit + ':' + a[0]] = a[1]; return o.apply(this, a); });
@@ -171,7 +172,21 @@
   const ev = (K, type, el, o) => el.dispatchEvent(new K(type, Object.assign({ bubbles: true, cancelable: true, composed: true, view: window }, o)));
   for (const m of ['setPointerCapture', 'releasePointerCapture']) { const f = Element.prototype[m]; Element.prototype[m] = function (id) { try { return f.call(this, id); } catch (e) {} }; }
   const touches = new Map();
+  // On a computer (COMPUTER): the left thumb is the W A S D keys, the right one the mouse. A game that asks for the mouse gets it (a made-up
+  // click may not lock it), so looking round and the pause that Esc brings work as they do for a player.
+  const keysDown = new Set(), key = (code, on) => { if (on === keysDown.has(code)) return; on ? keysDown.add(code) : keysDown.delete(code); const o = { code, key: code === 'Escape' ? code : code.slice(3).toLowerCase(), keyCode: code === 'Escape' ? 27 : code.charCodeAt(3) }; ev(KeyboardEvent, on ? 'keydown' : 'keyup', document.activeElement || document.body, o); };
+  let lock = null; if (COMPUTER) { const say = e => { lock = e; Promise.resolve().then(() => document.dispatchEvent(new Event('pointerlockchange', { bubbles: true }))); };
+    Object.defineProperty(document, 'pointerLockElement', { configurable: true, get: () => lock }); Element.prototype.requestPointerLock = function () { say(this); return Promise.resolve(); }; Document.prototype.exitPointerLock = () => { if (lock) say(null); }; }
+  const mouse = { x: 0, y: 0 };
+  function hand(kind, id, x, y) {
+    if (id === 0) { const q = touches.get(0) || touches.set(0, { x, y }).get(0), dx = x - q.x, dy = y - q.y, on = kind === 'move'; key('KeyW', on && dy < -12); key('KeyS', on && dy > 12); key('KeyA', on && dx < -12); key('KeyD', on && dx > 12); if (kind === 'end') touches.delete(0); return true; }
+    const el = lock || document.elementFromPoint(x, y) || document.body, o = { clientX: x, clientY: y, screenX: x, screenY: y, movementX: Math.round(x - mouse.x), movementY: Math.round(y - mouse.y), button: 0, buttons: kind === 'end' ? 0 : 1, detail: 1 }, p = { ...o, pointerId: 1, pointerType: 'mouse', isPrimary: true, pressure: kind === 'end' ? 0 : .5 };
+    if (kind === 'start') { o.movementX = o.movementY = p.movementX = p.movementY = 0; } mouse.x = x; mouse.y = y;
+    const n = { start: 'down', move: 'move', end: 'up' }[kind], a = ev(PointerEvent, 'pointer' + n, el, { ...p, button: kind === 'move' ? -1 : 0 }); return ev(MouseEvent, 'mouse' + n, el, o) && a || true;
+  }
+  P.pause = sel => { if (P.tap(sel)) return true; if (!COMPUTER) return false; if (lock) document.exitPointerLock(); else { key('Escape', true); key('Escape', false); } return true; };
   function touch(kind, id, x, y) {   // kind: start, move, end
+    if (COMPUTER) return hand(kind, id, x, y);
     const el = kind === 'start' ? (document.elementFromPoint(x, y) || document.body) : (touches.get(id) || {}).el; if (!el) return;
     const p = { pointerId: 100 + id, pointerType: 'touch', isPrimary: id === 0, clientX: x, clientY: y, screenX: x, screenY: y, button: kind === 'move' ? -1 : 0, buttons: kind === 'end' ? 0 : 1, pressure: kind === 'end' ? 0 : .5, width: 20, height: 20 };
     const T = new Touch({ identifier: id, target: el, clientX: x, clientY: y, screenX: x, screenY: y, pageX: x, pageY: y, radiusX: 10, radiusY: 10, force: .5 });
@@ -186,7 +201,7 @@
     const el = typeof sel === 'string' ? P.reach(sel) : sel; if (!el) return false;
     if (P.seen(el) === 'off') el.scrollIntoView({ block: 'center' });
     const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
-    const a = touch('start', 7, x, y); const b = touch('end', 7, x, y); if (a !== false && b !== false && P.seen(el) === true) el.click(); return true;   // (no click if the touch itself brought something up over it, as on a phone)
+    if (lock) document.exitPointerLock(); const a = touch('start', 7, x, y); const b = touch('end', 7, x, y); if (a !== false && b !== false && P.seen(el) === true) el.click(); return true;   // (no click if the touch itself brought something up over it, as on a phone)
   };
   document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a && P.bot) e.preventDefault(); }, true);
   window.open = () => null;
