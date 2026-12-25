@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.60', title: 'Rumble Karts: a tidier screen on phones', kind: 'fix',
+     tags: ['Rumble Karts'], items: [
+      'The round-over card now fits a phone held either way, with nothing on top of it, and you can leave from it.',
+      'Messages, weapon tips and wreck news no longer cover each other or the clock.']},
+    {date: '2026-12-24', version: '2.188.59', title: 'The games page opens smoother on phones', kind: 'fix',
+     items: [
+      'What\'s new and the rows of games do less work while the page opens, so it stops freezing sooner and your first taps get through.']},
     {date: '2026-12-24', version: '2.188.58', title: 'Boostball: a clearer match screen on phones', kind: 'fix',
      tags: ['Boostball'], items: [
       'The goal and save messages no longer cover the score or the clock.',

@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rumble Karts: a tidier screen on phones": "Rumble Karts: una pantalla más ordenada en el móvil",
+    "Rumble Karts": "Rumble Karts",
+    "The round-over card now fits a phone held either way, with nothing on top of it, and you can leave from it.": "La tarjeta de fin de ronda ya cabe con el móvil en vertical o en horizontal, sin nada encima, y puedes salir desde ella.",
+    "Messages, weapon tips and wreck news no longer cover each other or the clock.": "Los mensajes, los consejos de armas y los avisos de choques ya no se tapan entre sí ni tapan el reloj.",
+    "The games page opens smoother on phones": "La página de juegos abre más fluida en el móvil",
+    "What's new and the rows of games do less work while the page opens, so it stops freezing sooner and your first taps get through.": "Las novedades y las filas de juegos trabajan menos mientras se abre la página, así que deja de congelarse antes y responde a tus primeros toques.",
     "Boostball: a clearer match screen on phones": "Boostball: partido más claro en el móvil",
     "Boostball": "Boostball",
     "The goal and save messages no longer cover the score or the clock.": "Los mensajes de goles y atajadas ya no tapan el marcador ni el reloj.",
