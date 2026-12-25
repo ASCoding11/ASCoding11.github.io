@@ -46,6 +46,25 @@ export default {
       await t.press('#endlessBtn'); await t.eval(() => __hs.G.L.lanes.forEach(l => { for (const k in l) l[k] = l[k].filter(o => o.x > 60); })); await crash(t); const m = await t.eval(() => Math.floor(__hs.G.S.x)); t.check(m >= 58, `crashed at ${m}`); t.same((await save(t)).end, m, 'metres saved');
       await t.run(800); await crash(t); const m2 = await t.eval(() => Math.floor(__hs.G.S.x)); t.check(m2 < m, `the second run got to ${m2}`); await t.load(true); t.same(await t.text('#endBest'), `Best ${m} m`, 'the longest run on the menu after a shorter one');
     },
+    'every level keeps its own best, and a later one goes faster': async t => {
+      const run = async i => { await t.press(`#levels .lv:nth-child(${i})`); const x0 = await t.eval(() => __hs.G.S.x); await t.run(1000); const v = await t.eval(() => __hs.G.S.x) - x0; await crash(t); const pct = await t.eval(() => Math.floor(__hs.G.S.x / __hs.G.L.len * 100)); await t.key('Escape'); await t.press('#pMenu'); return [v, pct]; };
+      const [v1, a] = await run(1), [v6, b] = await run(6); t.check(a > 0 && b > 0, `crashed at ${a}% of the first level and ${b}% of the last`); t.check(v6 > v1 * 1.2, `in a second the first level goes ${v1} and the last ${v6}`); const s = await save(t); t.same([s.best, s.att], [[a, 0, 0, 0, 0, b], [1, 0, 0, 0, 0, 1]], 'best percents and attempts saved');
+      await t.load(true); t.same(await t.eval(() => [...document.querySelectorAll('.lv .pc')].map(e => e.textContent)), [a + '%', '', '', '', '', b + '%'], 'the levels on the menu after opening the game again');
+    },
+    'a pad throws a runner over a high block, and hanging crystals hurt only a runner who jumps, as long as the button is held': async t => {
+      await level(t); const go = () => t.eval(() => { const { G } = __hs; G.L.lanes[0] = { b: [{ x: 22.5, w: 2, h: 3, y: 0 }], s: [], g: [], p: [{ x: 20, y: 0 }], r: [] }; G.L.lanes[1] = { b: [], s: [], g: [], p: [], r: [{ x: 23, w: 5, y: 1.25 }] }; __hs.jumpTo(16); }), out = () => t.eval(() => [__hs.G.S.x > 28, ...__hs.G.S.r.map(r => !!r.dead)]);
+      await go(); await t.run(700); const up = await t.eval(() => __hs.G.S.r.map(r => r.y > 2.5)); t.same(up, [true, false], 'who is high up after the pad: sun, moon'); await t.run(900); t.same(await out(), [true, false, false], 'past both with no button pressed, the sun out, the moon out');
+      await go(); await t.key('w', 1300); t.same(await out(), [false, false, true], 'the same with the moon’s button held');
+    },
+    'practice to the gate is no clear, and the results count the attempts of a real one': async t => {
+      const gate = async () => { await lastBit(t); await bot(t, 1e9); await t.needs(() => !document.querySelector('#doneOv').hidden, 4000, 'no results at the gate'); }; await t.page.check('#pracSw'); await level(t); await gate(); t.same([await t.seen('#doneBest'), await t.eval(() => localStorage['halfsky:save'] || null)], [false, null], 'whether practice says first clear, and what it saved'); await t.press('#dMenu'); t.same(await t.text('.lv .pc'), '', 'the level on the menu');
+      await t.page.uncheck('#pracSw'); await level(t); await crash(t); await t.run(800); await gate(); t.check(/\b2\b/.test(await t.text('#doneAtt')), 'crashed once, then through the gate; the results say: ' + await t.text('#doneAtt')); t.check(await t.seen('#doneBest'), 'the results do not say it is the first clear'); const s = await save(t); t.same([s.clr[0], s.best[0], s.att[0]], [1, 100, 2], 'cleared, best percent and attempts saved');
+    },
+    'Endless goes faster and gets busier the further you are, and is never the same twice': async t => {
+      const way = () => t.eval(() => JSON.stringify(__hs.G.L.lanes)), pace = async x => { await t.eval(x => { __hs.G.L.lanes.forEach(l => { for (const k in l) l[k] = []; }); __hs.G.L.made = 1e6; __hs.jumpTo(x); }, x); await t.run(500); return t.eval(x => __hs.G.S.x - x, x); }; await t.press('#endlessBtn'); const first = await way(); await crash(t); await t.run(800); t.same(await t.eval(() => __hs.G.att), 2, 'the attempt after a crash'); t.check(first !== await way(), 'the second run has just the same obstacles as the first');
+      const busy = await t.eval(() => { const both = L => { let n = 0; for (let i = 1; i < L.cps.length; i++) { const on = l => Object.values(l).some(a => a.some(o => o.x >= L.cps[i - 1] && o.x < L.cps[i])); if (L.lanes.every(on)) n++; } return n / (L.cps.length - 1); }, near = __hs.HS.endless(7), far = __hs.HS.endless(7); far.cps = []; far.lanes.forEach(l => { for (const k in l) l[k] = []; }); far.made = 1200; const S = __hs.HS.newRun(far, 1200); for (let i = 0; i < 40; i++) { S.x = far.made - 70; S.over = 0; S.r.forEach(r => { r.dead = 0; r.y = 0; r.vy = 0; }); __hs.HS.step(S, far); } return [both(near), both(far)]; }); t.check(busy[0] === 0 && busy[1] > 0.4, `both runners have something in the way at once in ${busy[0]} of the first stretches and in ${busy[1]} of those after 1200 m`);
+      const a = await pace(0), b = await pace(800); t.check(b > a * 1.2, `half a second takes you ${a} m at the start and ${b} m after 800 m`);
+    },
   },
   breaks: [
     { name: 'the buttons are swapped', find: "if (m) press(1, ", put: 'if (m) press(0, ', test: 'each runner has its own button' },
@@ -57,5 +76,15 @@ export default {
     { name: 'the pause does not stop the run', find: "G.mode = 'paused'; G.pauseAt", put: 'G.pauseAt' },
     { name: 'saves cannot be read', find: 'if (raw && raw.v === 1) {', put: 'if (raw && raw.v === 2) {', test: 'the gate at the end clears the level for good' },
     { name: 'nothing is saved', find: 'try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}', put: '' },
+    { name: 'every level writes the best of the first', find: 'save.best[G.lvl] = pct; store();', put: 'save.best[0] = pct; store();', test: 'every level keeps its own best, and a later one goes faster' },
+    { name: 'all levels go at one speed', find: 'len: 0, v: def.v,', put: 'len: 0, v: 8,', test: 'every level keeps its own best, and a later one goes faster' },
+    { name: 'a pad is no more than a jump', find: 'p.vy = PV;', put: 'p.vy = JV;', test: 'a pad throws a runner over a high block, and hanging crystals hurt only a runner who jumps, as long as the button is held' },
+    { name: 'hanging crystals hurt on the ground', find: 'p.y + R > c.y + 0.12', put: 'true', test: 'a pad throws a runner over a high block, and hanging crystals hurt only a runner who jumps, as long as the button is held' },
+    { name: 'a held button jumps once', find: '(p.buf >= 0 || p.held)', put: '(p.buf >= 0)', test: 'a pad throws a runner over a high block, and hanging crystals hurt only a runner who jumps, as long as the button is held' },
+    { name: 'practice counts as a clear', find: 'if (G.prac) return;\n', put: '', test: 'practice to the gate is no clear, and the results count the attempts of a real one' },
+    { name: 'the results always say the first attempt', find: 'G.att++;', put: 'G.att = 1;', test: 'practice to the gate is no clear, and the results count the attempts of a real one' },
+    { name: 'Endless never goes faster', find: 'v: Math.min(11.5, 7.5 + x / 320)', put: 'v: 7.5', test: 'Endless goes faster and gets busier the further you are, and is never the same twice' },
+    { name: 'Endless never gets busier', find: 'Math.min(0.75, x / 1500)', put: '0', test: 'Endless goes faster and gets busier the further you are, and is never the same twice' },
+    { name: 'every Endless run is the same', find: 'HS.endless((Date.now() & 0xffff) + 1)', put: 'HS.endless(5)', test: 'Endless goes faster and gets busier the further you are, and is never the same twice' },
   ],
 };

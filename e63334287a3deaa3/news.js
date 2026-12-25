@@ -117,6 +117,24 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.34', title: 'Long Hunt counts one star properly', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'A locked place that needs one more star now says “1 more star”, not “1 more stars”.']},
+    {date: '2026-12-25', version: '2.233.33', title: 'Avis miles in Spanish', kind: 'fix',
+     items: [
+      'Playing in Spanish? The Avis miles window is now all in Spanish too, from the form to the note that says whether your claim was approved.']},
+    {date: '2026-12-25', version: '2.233.32', title: 'Aisles in Spanish', kind: 'fix',
+     items: [
+      'Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.']},
+    {date: '2026-12-25', version: '2.233.31', title: 'Battle Royale: build on roofs, upstairs and through trees', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Walls now go up on rooftops, upstairs and inside rooms. Before, the game refused nearly every wall you tried up there.',
+      'Put a second storey on your build and the door you cut below stays open.',
+      'Trees, posts, crates and roof edges no longer stop a wall or a ramp in the middle of a fight.']},
+    {date: '2026-12-25', version: '2.233.30', title: 'Prompted spots top 50 schools you type in', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don\'t have to paste them.',
+      'On a keyboard, saving or adding a school keeps your place in the list.']},
     {date: '2026-12-25', version: '2.233.29', title: 'Canvas Wrapped tells you when a paste is wrong', kind: 'fix',
      link: {text: 'Open Canvas Wrapped', href: '/canvas-wrapped/'}, items: [
       'Drop or type the wrong text into the Canvas Wrapped box and it now says what\'s missing instead of doing nothing.',
