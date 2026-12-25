@@ -245,7 +245,8 @@ details.ctrl[open] .keys{margin-top:10px}
 .center{justify-content:center;background:rgba(8,24,37,.82)}
 #hud.cheer,#hud.cheer *{visibility:hidden!important} #hud.cheer #tPause{visibility:visible!important}   /* (the winner's celebration: only the banner over the picture, bigger and clear of their head, and the pause button) */
 #hud.cheer ~ #banner{top:calc(18px + env(safe-area-inset-top,0px))} #hud.cheer ~ #banner .big{font-size:clamp(34px,min(9vw,13vh),104px);color:#ffd84a}
-@media (orientation:landscape){#hud.out ~ #banner{top:calc(clamp(40px,9vh,84px) + env(safe-area-inset-top,0px))} #hud.out.rnd ~ #banner{top:calc(94px + env(safe-area-inset-top,0px))}}   /* (knocked out: clear of whoever got you, and of their name: killCam. Upright it stays below the map and the feed) */
+@media (orientation:landscape){#hud.out ~ #banner{top:calc(clamp(40px,9vh,84px) + env(safe-area-inset-top,0px))} #hud.out.rnd ~ #banner{top:calc(94px + env(safe-area-inset-top,0px))}}   /* (knocked out: clear of whoever got you, and of their name: killCam. Upright the map and the feed are up there, so it goes under their feet) */
+@media (orientation:portrait){#hud.out ~ #banner{top:62%}}
 /* the match is over and the winner is in the picture (cheerCamera moves them over to the right): the panel stands on the left */
 @media (min-width:900px) and (min-aspect-ratio:6/5){#end.hero{justify-content:flex-start;background:linear-gradient(90deg,rgba(8,24,37,.95) 0,rgba(8,24,37,.86) 420px,rgba(8,24,37,.5) 580px,transparent 760px)}}
 .plist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:4px 12px;max-height:40vh;overflow-y:auto}
