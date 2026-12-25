@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Smash Dudes: no more fighting behind the buttons": "Smash Dudes: se acabó pelear detrás de los botones",
+    "Smash Dudes": "Smash Dudes",
+    "Hold your phone sideways and the camera now keeps the fight between your thumbs, even at the edge of the stage": "Pon el teléfono de lado y la cámara mantiene la pelea entre tus pulgares, incluso al borde del escenario",
+    "How to play on a phone now explains the buttons on your screen, not keyboard keys": "En el teléfono, Cómo se juega ahora explica los botones de tu pantalla, no las teclas",
+    "The way back is easier to tap": "Volver atrás es más fácil de tocar",
+    "On phones, the small Home and Productivity links above a page's title now react to a tap anywhere near them.": "En el móvil, los enlaces pequeños Home y Productivity sobre el título de una página ahora responden aunque toques cerca.",
     "Chromaflage: the paint tools are up front on phones": "Chromaflage: las herramientas de pintura van primero en el móvil",
     "Chromaflage": "Chromaflage",
     "Brush, Pick, Fill all and Undo now sit at the top of the Paint studio, so you can match a wall before time runs out.": "Pincel, Tomar, Rellenar y Deshacer ahora están arriba en el Taller de pintura, para igualar una pared antes de que acabe el tiempo.",

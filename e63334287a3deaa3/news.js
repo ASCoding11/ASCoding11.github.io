@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.40', title: 'Smash Dudes: no more fighting behind the buttons', kind: 'fix',
+     tags: ['Smash Dudes'], items: [
+      'Hold your phone sideways and the camera now keeps the fight between your thumbs, even at the edge of the stage',
+      'How to play on a phone now explains the buttons on your screen, not keyboard keys']},
+    {date: '2026-12-24', version: '2.188.39', title: 'The way back is easier to tap', kind: 'fix',
+     items: [
+      'On phones, the small Home and Productivity links above a page\'s title now react to a tap anywhere near them.']},
     {date: '2026-12-24', version: '2.188.38', title: 'Chromaflage: the paint tools are up front on phones', kind: 'fix',
      tags: ['Chromaflage'], items: [
       'Brush, Pick, Fill all and Undo now sit at the top of the Paint studio, so you can match a wall before time runs out.',
