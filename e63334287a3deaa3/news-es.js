@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: smoother running jumps and landings": "Battle Royale: saltos en carrera y aterrizajes más fluidos",
+    "Battle Royale": "Battle Royale",
+    "Running jumps, landings, gliders and weapon switches flow into each other instead of snapping.": "Los saltos en carrera, los aterrizajes, el planeador y los cambios de arma se enlazan con fluidez, sin tirones.",
+    "Stairs and landings no longer jolt the view.": "Las escaleras y los aterrizajes ya no sacuden la vista.",
     "A clearer top row in Backrooms": "Una fila superior más clara en Backrooms",
     "Phones": "Móviles",
     "On a sideways phone, your health and shield bars no longer run into the score box.": "Con el móvil de lado, tus barras de vida y escudo ya no chocan con el marcador.",
