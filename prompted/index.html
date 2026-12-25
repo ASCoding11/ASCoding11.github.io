@@ -532,7 +532,24 @@ function sortedSchools(){
 function essayOrder(a, b){ return (b.required - a.required) || (a.order || 0) - (b.order || 0); }
 
 /* ---------- prompt parsing ---------- */
+/* "two hundred and fifty words" -> "250 words". Below ten stays as written, so "in one word" sets no limit. */
+const NUM_WORDS = {one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const NUM_RE = new RegExp('\\b(?:(?:a|' + Object.keys(NUM_WORDS).join('|') + '|hundred|thousand)\\b[\\s-]*(?:and\\s+)?)+(?=(?:words?|characters?)\\b)', 'gi');
+function numerals(s){
+  return s.replace(NUM_RE, m => {
+    let t = m.toLowerCase();
+    if ((t.match(/hundred/g) || []).length > 1) t = t.slice(t.lastIndexOf(' and ') + 5); // "between two hundred and three hundred"
+    let total = 0, cur = 0;
+    for (const w of t.split(/[\s-]+/)) {
+      if (NUM_WORDS[w]) cur += NUM_WORDS[w];
+      else if (w === 'hundred') cur = (cur || 1) * 100;
+      else if (w === 'thousand') { total += (cur || 1) * 1000; cur = 0; }
+    }
+    return total + cur >= 10 ? (total + cur) + ' ' : m;
+  });
+}
 function parseLimit(s){
+  s = numerals(s);
   const re = /(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(words?|characters?|chars?)\b/gi;
   let best = null, m;
   while ((m = re.exec(s))) {
@@ -562,17 +579,32 @@ function guessType(p, limit, unit){
 }
 const LEAD = /^\s*(?:\(?\d{1,2}[.):]|[a-h][.)]|[•●▪◦\-*–—]|q\d+[.):]?|prompt\s*\d+[.):]?|question\s*\d+[.):]?|(?:essay\s+)?option\s*(?:\d+|[a-h])\b[.):]?)\s+/i;
 const LIMIT_TXT = /\(?\s*(?:up to|max(?:imum)?(?: of)?|no more than|word limit:?|limit:?)?\s*(\d{1,3}(?:,\d{3})+|\d+)(?:\s*(?:-|–|—|to)\s*(\d{1,3}(?:,\d{3})+|\d+))?\s*-?\s*(?:words?|characters?|chars?)(?:\s*(?:max(?:imum)?|limit|or (?:fewer|less)|each))?\s*\)?/gi;
+const LIMIT_FILL = /\b(please|enter|write|respond|responses?|answers?|essays?|your|you|the|an?|this|it|each|all|in|of|to|with|for|and|or|is|are|be|should|must|may|can|not|no|exceed|keep|between|about|around|approximately|roughly|under|than|more|fewer|less|at|least|most|using|length|limited?|word|count|max(?:imum)?|min(?:imum)?|required|optional)\b/gi;
 /* A label is a line that is only metadata: "Required – 150 words", "(250 words)", "Optional", "Short answers (35 words each)" */
 function isLabel(s){
   if (/\?/.test(s)) return false;
-  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
+  s = numerals(s);
+  // "Please enter a response between 50 and 250 words.", "Respond in 200-250 words.": a whole sentence that only sets the limit
+  if (parseLimit(s) && wordsIn(s) <= 16 && !s.replace(LIMIT_TXT, ' ').replace(LIMIT_FILL, ' ').replace(/[^a-z]+/gi, ' ').trim()) return true;
+  const rest = s.replace(LIMIT_TXT, ' ').replace(/\b20\d\d\b/g, ' ').replace(/\b(required|optional|(?:choose|select|pick|answer) (?:any )?(?:one|two|three|four|\d)(?: of (?:the )?(?:following|\w+))?|short[- ]answers?|each|questions?|prompts?|essay|response|max(imum)?|limit)\b/gi, ' ').replace(/[^a-z0-9]+/gi, ' ').trim();
   return wordsIn(rest) <= 1 && wordsIn(s) <= 12;
 }
 const INSTRUCT = /\b(applicants?|the following|all (required )?(prompts|questions)|respond to (each|all|the|both|one|two)|answer (each|all|the|both|one|two))\b/i;
 /* "Please respond to each question in 50 words or fewer": instructions whose limit covers the questions after them */
 const EACH = /\b(respond to|answer|complete) (each|all|both|the following|these)\b/i;
+/* "Choose one of the following prompts (300 words max)": not a prompt; its limit covers every option after it */
+const CHOOSE = /^(?:please\s+)?(?:choose|select|pick|answer|respond to|write about|write on|complete)\s+(?:any\s+|only\s+)?(?:one|two|three|four|\d)\b[^.?!]*\b(?:prompts?|questions?|options?|topics?|following|below)\b/i;
+const isChoose = s => !/\?/.test(s) && wordsIn(s) <= 25 && CHOOSE.test(s) && !/\b(?:tell|describe|explain|share|discuss|reflect)\b/i.test(s);
+const isOr = s => /^[\s\-–—*(]*or[\s\-–—*).:]*$/i.test(s);
+/* Does this line ask for something? A page copied whole also brings its menu, headings and footer. */
+const ASK = /(?:^|[.!:;,)–—]\s*|\bplease\s+|\bto\s+)(?:briefly\s+|optional:?\s+)?(?:tell|describe|explain|reflect|share|write|discuss|list|name|elaborate|consider|imagine|identify|choose|pick|select|give|finish|respond|recall|recount|think|create|summari[sz]e|introduce|teach|design|invent|propose|complete)\b|\b(?:tell|let) us\b/i;
+const asks = s => /\?/.test(s) || (wordsIn(s) >= 4 && ASK.test(s));
 function parsePrompts(raw){
-  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ');
+  const text = String(raw || '').replace(/\r/g, '').replace(/\u00a0/g, ' ').replace(/[ \t]+/g, ' ')
+    .split('\n').filter(l => !/^\s*\d+\s*\/\s*\d+\s*$/.test(l)).map(l => l.replace(/\s*\*+\s*$/, '')).join('\n'); // a form's "0/250" counter and its * for required
+  let each = false; // the last label said "each" or "short answers", so the lines under it are separate prompts
+  const noteEach = l => { each = isChoose(l) || /\beach\b|short[- ]answers?/i.test(l); };
+  const alone = l => isLabel(l) || isChoose(l) || isOr(l);
   let blocks = text.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
   blocks = blocks.flatMap(b => {
     const lines = b.split('\n').map(l => l.trim()).filter(Boolean);
@@ -582,7 +614,8 @@ function parsePrompts(raw){
     // label lines ("Required – 150 words", "(250 words)") stand alone, so they never get glued to a prompt
     const res = []; let grp = [];
     for (const l of lines) {
-      if (lines.length > 1 && isLabel(l.replace(LEAD, ''))) { if (grp.length) res.push(...splitLines(grp)); grp = []; res.push(l); }
+      const bare = l.replace(LEAD, '');
+      if (alone(bare)) { if (grp.length) res.push(...splitLines(grp)); grp = []; res.push(l); if (!isOr(bare)) noteEach(bare); }
       else grp.push(l);
     }
     if (grp.length) res.push(...splitLines(grp));
@@ -603,30 +636,37 @@ function parsePrompts(raw){
       if (cur.length) parts.push(cur.join(' '));
       return parts;
     }
+    // three or more lines that are each a question, or lines under an "each" label that each ask something
+    if (lines.length > 2 && lines.every(l => /\?$/.test(l))) return lines;
+    if (each && lines.length > 1 && lines.every(l => /[.?!]$/.test(l) && asks(l))) return lines;
     return [lines.join(' ')];
   }
   const out = []; let pend = {};
   for (const b0 of blocks) {
     const b = b0.replace(LEAD, '').trim();
-    if (!b) continue;
+    if (!b || isOr(b)) continue;
     const lim = parseLimit(b);
     const opt = /\boptional\b/i.test(b), req = /\brequired\b/i.test(b);
+    if (isChoose(b)) { pend = {lim: lim || pend.lim || null, sticky: true, options: true, optional: opt ? true : pend.optional}; continue; }
     if (isLabel(b)) {
       const prev = out[out.length - 1];
       // "(250 words)" right after a prompt with no limit belongs to that prompt
-      if (lim && prev && !prev.limit && !opt && !req && !/\beach\b/i.test(b)) { prev.limit = lim.n; prev.unit = lim.unit; continue; }
+      if (lim && prev && !prev.limit && !opt && !req && !/\beach\b/i.test(b)) { prev.limit = lim.n; prev.unit = lim.unit; prev.on = true; continue; }
       pend = {lim: lim || null, sticky: /\beach\b|short[- ]answers?/i.test(b)};
       if (opt) pend.optional = true; else if (req) pend.optional = false;
       continue;
     }
     if (!/\?/.test(b) && EACH.test(b)) { pend = {lim: lim || null, sticky: true}; continue; }
     if (!lim && !/\?/.test(b) && INSTRUCT.test(b)) continue; // instructions, not a prompt
-    const L = lim || pend.lim || null;
+    const own = !!lim || (!!pend.lim && !pend.options && !pend.sticky) || asks(b);
+      const L = lim || (own ? pend.lim : null) || null;
     const optional = pend.optional != null ? pend.optional : opt;
-    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional});
-    if (!pend.sticky) pend = {};
+    if (!out.some(o => o.prompt === b)) out.push({prompt: b, limit: L ? L.n : '', unit: L ? L.unit : 'words', required: !optional, on: own});
+    if (!pend.sticky || (pend.options && lim)) pend = {};
   }
-  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); o.on = true; });
+  // anything that asks nothing and has no limit is most likely the page's own text: still listed, but unticked
+  const some = out.some(o => o.on);
+  out.forEach(o => { o.type = guessType(o.prompt, o.limit, o.unit); if (!some) o.on = true; });
   return out;
 }
 
@@ -848,7 +888,9 @@ function pasteStep(n){
 function updatePasteCount(){
   const k = found.filter(f => f.on).length;
   $('#dpGo').textContent = `Add ${k} prompt${k === 1 ? '' : 's'}`; $('#dpGo').disabled = !k;
-  $('#dpFoundLine').textContent = `Found ${found.length} prompt${found.length === 1 ? '' : 's'}. Uncheck anything that isn't a prompt, and fix any limit or kind that looks wrong.`;
+  const n = found.filter(f => f.likely !== false).length, more = found.length - n;
+  $('#dpFoundLine').textContent = `Found ${n} prompt${n === 1 ? '' : 's'}. Uncheck anything that isn't a prompt, and fix any limit or kind that looks wrong.`
+    + (more ? ` ${more} other line${more === 1 ? ' looks' : 's look'} like the page's own text, so ${more === 1 ? "it's at the end, unchecked" : "they're at the end, unchecked"}. Check any that ${more === 1 ? 'is' : 'are'} a prompt.` : '');
 }
 function renderFound(){
   const typeOpts = TYPES.map(t => `<option value="${t[0]}">${esc(t[1])}</option>`).join('');
@@ -879,6 +921,8 @@ $('#dpBack').addEventListener('click', () => pasteStep(1));
 $('#dpGo').addEventListener('click', () => {
   if (!$('#dpStep1').classList.contains('hide')) {
     found = parsePrompts($('#dpText').value);
+    /* lines that look like the page's own text go last, unchecked */
+    found.forEach(f => { f.likely = f.on; }); found.sort((a, b) => b.likely - a.likely);
     if (!found.length) { $('#dpMsg').textContent = $('#dpText').value.trim() ? "Couldn't find any prompts in that text. Try putting a blank line between prompts, or add them one at a time." : 'Paste the prompts first.'; $('#dpMsg').classList.remove('hide'); return; }
     renderFound(); pasteStep(2); return;
   }
