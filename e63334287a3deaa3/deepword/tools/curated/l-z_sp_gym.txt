@@ -1,0 +1,328 @@
+list: z_sp_gym
+# Name something you would use or wear for gymnastics, dance or cheerleading
+
+[said]
+Leotard
+Pom poms
+Tutu
+--- 3
+Ballet shoes
+Mat
+Balance beam
+Tights
+Skirt
+Shoes
+Uniform
+--- 10
+Hair bow
+Trampoline
+Uneven bars
+Leggings
+Tap shoes
+Music
+Chalk
+Hair tie
+Shorts
+Socks
+Megaphone
+Ribbon
+Makeup
+Water bottle
+Costume
+Bun
+Vault
+Glitter
+Crop top
+Tank top
+--- 30
+Hula hoop
+Springboard
+Mirror
+Ballet barre
+Hairspray
+Bobby pins
+Foam pit
+Rings
+Pointe shoes
+T-shirt
+Dress
+Pommel horse
+Headband
+Speaker
+Stage
+Ball
+Grips
+Knee pads
+Jazz shoes
+Spanky shorts
+Sweatpants
+Gym bag
+Lipstick
+Sequins
+Tumble track
+Baton
+Leg warmers
+Warm-up jacket
+Unitard
+Gym
+Foam blocks
+Dance studio
+Jump rope
+Signs
+Hair clips
+Bandages
+Wrist guards
+Flags
+Bodysuit
+Towel
+Eyelash glue
+Tiara
+
+[lure]
+Hairnet
+Toe pads
+Body glitter
+Climbing rope
+Leg stretcher
+Rosin
+
+[gem]
+Rhythmic clubs
+Stunt stand
+Marley floor
+Wedge mat
+Taps
+
+[add]
+Shorts|short|gym shorts|dance shorts|cheer shorts
+Spanky shorts|spankies|cheer briefs|spandex|spandex shorts|bike shorts|bloomers
+Socks|sock|no show socks|grip socks|dance socks
+Leg warmers|legwarmers|leg warmer
+Crop top|crop tops|croptop
+Tank top|tank tops|vest top|singlet
+T-shirt|tshirt|shirt|shirts|tee shirt
+Bodysuit|body suit|body suits
+Unitard|biketard|one piece
+Dress|dresses|gown|ballgown|ball gown|dance dress
+Costume|costumes|dance costume|recital costume
+Shell top|cheer top|cheer shell|cheerleading top|sweater vest
+Letterman jacket|varsity jacket
+Warm-up jacket|jacket|warm ups|team jacket|tracksuit|warm up suit
+Sweatpants|sweat pants|joggers|track pants
+Hoodie|sweatshirt|sweater
+Wrap sweater|ballet wrap|shrug|cardigan|wrap top|ballet cardigan
+Wrap skirt|ballet skirt|chiffon skirt
+Pointe shoes|toe shoes|point shoes|pointe shoe|pointes
+Jazz shoes|jazz shoe|jazz boots
+Gymnastics shoes|gym slippers|gymnastic slippers|beam shoes
+Half-sole shoes|foot undies|half soles|lyrical shoes|toe undies
+Character shoes|character heels|heels|high heels|dance heels|ballroom shoes
+Ghillies|irish dance shoes|soft shoes|hard shoes|jig shoes
+Clogs|clogging shoes
+Cowboy boots|boots|line dancing boots|country boots
+Bare feet|barefoot|feet
+Taps|tap plates|heel taps
+Toe pads|toe pad|gel toe pads|ouch pouch|toe spacers|toe spacer
+Ballet ribbons|shoe ribbons|shoe elastics|pointe shoe ribbons
+Hairnet|hair net|bun net
+Bun|hair bun|ballet bun|ponytail|pony tail|braids|braid|high ponytail
+Bun maker|bun form|donut bun maker|sock bun|hair donut
+Bobby pins|bobby pin|hair pins|hairpin|kirby grips
+Hair clips|hair clip|barrette|barrettes|claw clip|clips
+Hairspray|hair spray|hair gel|gel
+Hairbrush|brush|comb|hair brush
+Curling iron|hair curler|curls|curlers|flat iron|hair straightener
+Headband|headbands
+Headpiece|feathers|feather headdress|hair flower|flower crown
+Tiara|crown|tiaras
+Wig|wigs|curly wig
+Hat|hats|top hat|fedora|bowler hat
+Makeup|make up|stage makeup|cosmetics
+Lipstick|red lipstick|lip gloss|lipgloss
+Mascara|eyeliner|eye liner|eyeshadow|eye shadow
+Eyelash glue|fake eyelashes|false eyelashes|eyelashes|lashes
+Glitter|sparkles|glitter makeup
+Body glitter|glitter gel|glitter spray
+Sequins|sequin|sequence
+Rhinestones|rhinestone|crystals|gems|jewels|diamantes
+Face paint|temporary tattoos|cheek stickers
+Nail polish|nails
+Earrings|stud earrings|jewelry
+Gloves|long gloves|satin gloves|glove
+Fishnet tights|fishnets|fish net stockings|stockings
+Cape|cloak|capes
+Mask|masquerade mask|masks
+Wings|butterfly wings|fairy wings|angel wings
+Cheer sweater|letter sweater|cheerleading sweater
+Dance tape|marley tape|floor tape|spike tape
+Warm-up booties|ballet booties|booties|ballet boots
+Trash bag pants|sauna pants|warm up pants
+Practice tutu|rehearsal tutu|rehearsal skirt
+Tulle skirt|tulle|long tulle skirt
+Footless tights|stirrup tights|convertible tights
+Body liner|skin tone leotard|skin colored leotard
+Lamb's wool|toe wool
+Blister plaster|blister pads|moleskin|blister cushion
+Clothes steamer|steamer|iron
+Makeup bag|makeup case|makeup mirror
+Makeup remover|makeup wipes|face wipes
+Blush|foundation|rouge
+Spray tan|fake tan|self tanner|bronzer
+Contact lenses|contacts
+Record player|cd player|cd|tape recorder|cassette player|record
+Headphones|earbuds|earphones|airpods
+Notebook|dance notebook|notepad
+Timer|stopwatch|clock
+Chalk bucket|chalk bowl|chalk stand|bucket of chalk
+Honey|honey for grip
+Spray bottle|water spray bottle
+Grip brush|sandpaper|wire brush
+Beam pad|beam mat
+Bar pad|bar mat|bar pads
+Sting mat|throw mat|skill cushion|skill mat
+Runway|vault runway|vaulting runway
+Safety collar|vault safety mat
+Handstand canes|handstand blocks|handstand trainer
+Strap bar|bar straps|giant straps
+Stall bars|wall bars|swedish ladder
+Air barrel|air roll
+Play parachute|parachute|gym parachute
+Bean bags|bean bag
+Bungee cord|bungee|bungee harness
+Drum|drums|hand drum|drumsticks
+Maracas|maraca
+Sword|swords|fencing sword|dance sword
+Glow sticks|glow stick|light up gloves|led gloves
+Ankle bells|bells|ghungroo
+Bangles|bangle|bracelet|bracelets
+Folk costume|folk dress|dirndl|lederhosen
+Sombrero
+Dragon costume|lion costume|chinese dragon|lion head
+Nutcracker|nutcracker prop|nutcracker costume
+Jazz pants|dance pants|flared pants|bell bottoms
+Jeans|ripped jeans|denim
+Bandana|bandanna
+Sunglasses
+Gold chain|chain|necklace|necklaces
+Tie|necktie
+Fingerless gloves
+Swimsuit|bathing suit|swim suit
+Sash|satin sash|belt|belts
+Guitar|flamenco guitar
+Carpet|carpeted floor|rug
+Knee socks|knee high socks|knee highs|thigh highs
+Toe socks
+Compression socks|compression sleeve|compression sleeves
+Wristband|sweatband|wristbands|sweatbands|wrist band
+Lacrosse ball|massage stick|massage gun
+Foot soak|epsom salt|ice bath|foot bath
+Muscle cream|muscle rub|icy hot|pain cream
+Costume glue|body glue|fashion tape|double sided tape
+Hot glue gun|glue gun|hot glue|glue
+Ballet flats|flats
+Moccasins
+Wooden shoes|dutch clogs
+Mary Janes|mary jane shoes|saddle shoes
+Platform shoes|platforms|disco shoes
+Dress shoes|patent leather shoes|oxford shoes|oxfords
+Feather boa|boa
+Hair extensions|hairpiece|fake hair|hair piece
+Hair ribbon|hair scarf
+Backdrop|scenery|stage set
+Smoke machine|fog machine
+Whistle
+Water cooler|cooler
+Knee sleeve|knee sleeves
+Calf sleeve|calf sleeves|shin splint sleeves
+Safety pins|safety pin|sewing kit|needle and thread
+Garment bag|costume bag|costume rack
+Vault|vaulting table|vault table|vaulting horse|vaulting
+Springboard|spring board|vault board
+Pommel horse|pommel|pommelhorse|pommel horses
+Rings|still rings|gymnastic rings|gymnastics rings|ring
+Horizontal bar|pull up bar|chin up bar|kip bar
+Mushroom trainer|pommel mushroom|mushroom
+Low beam|floor beam|practice beam|sectional beam
+Parallettes|parallette bars|mini parallel bars|paralettes
+Foam pit|pit|foam cubes pit
+Foam blocks|foam block|foam cubes|foam|yoga block|yoga blocks|blocks
+Tumble track|tumbletrack|tumbling track|air track|airtrack|inflatable mat
+Spring floor|sprung floor|floor|gym floor|springfloor|dance floor
+Marley floor|vinyl floor|dance mat
+Wedge mat|cheese mat|incline mat|wedge|cheese wedge
+Crash mat|landing mat|crash pad|thick mat|safety mat|landing mats
+Panel mat|folding mat|folding mats
+Octagon mat|octagon|barrel mat|octagon tumbler|backbend roller|back handspring barrel|boulder mat
+Stunt stand|flyer stand|cheer stand|balance stand|stunting stand
+Trapeze|aerial hoop|lyra
+Aerial silks|silks|aerial silk
+Climbing rope|rope|ropes
+Spotting belt|harness|spotting harness|spotter belt
+Spotting block|spotting blocks|coach's block
+Grips|grip|hand grips|gymnastics grips|dowel grips|leather grips
+Wrist guards|wrist guard|wrist supports|wrist wraps|wrist support
+Rosin|rosin box|resin
+Tape|athletic tape|kt tape|kinesiology tape
+Bandages|band aids|band aid|bandage|plasters|bandaid
+Ankle brace|ankle support|ankle wrap|brace|knee brace
+Knee pads|kneepads|knee pad
+Ice pack|ice|ice packs|ice bag
+First aid kit|first aid
+Hand cream|hand balm|rip cream
+Hula hoop|hoop|hoops|hoola hoop|rhythmic hoop
+Ball|balls|rhythmic ball|gymnastics ball
+Rhythmic clubs|clubs|club|juggling clubs
+Jump rope|skipping rope
+Baton|batons|twirling baton|baton twirler
+Flags|flag|color guard flags|silk flags
+Fans|fan|folding fan|hand fan|chinese fan|silk fans
+Scarf|scarves|silk scarf|veil|dance scarves
+Finger cymbals|castanets|zills|tambourine
+Cane|dance cane|canes
+Umbrella|parasol
+Chair|chairs|dance chair
+Signs|sign|cheer signs|poster|posters|cheer sign
+Banner|banners|run through banner
+Spirit stick|spirit fingers
+Mirror|mirrors|studio mirrors|wall mirror
+Ballet barre|barre|ballet bar|portable barre|barres|ballet barr
+Leg stretcher|stretching strap|stretch band|foot stretcher|stretching machine|stretch strap
+Resistance bands|resistance band|exercise band|theraband|exercise bands
+Turning board|turn board|spin board|turning disc
+Balance ball|exercise ball|yoga ball|stability ball|balance board
+Ankle weights|weights|dumbbells
+Foam roller|roller|massage ball
+Yoga mat|exercise mat
+Speaker|speakers|sound system|stereo|boombox|boom box|bluetooth speaker
+Phone|cell phone|iphone|ipod
+Microphone|mic|headset
+Piano|pianist
+Metronome
+Choreography|routine|dance routine|dance moves|cheer routine
+Stage|stages|theater
+Stage lights|spotlight|lights|spotlights|stage lighting
+Curtain|curtains|stage curtain
+Props|prop
+Gym|gymnasium|gymnastics gym|gymnastics center
+Dance studio|studio|ballet studio
+Water bottle|water|water bottles|bottled water
+Snacks|snack|granola bar|energy bar
+Gym bag|dance bag|duffel bag|bag|backpack|cheer bag|duffle bag|cheer backpack
+Towel|towels|sweat towel
+Video camera|camera|video|tripod
+Competition number|number|pin on number|bib number
+Corset|bodice|corsets
+Petticoat|crinoline|hoop skirt
+Kimono|sari
+Poodle skirt|flamenco dress|flamenco skirt|ruffled skirt
+Kilt|kilts
+Belly dance scarf|coin belt|hip scarf|belly dancing belt
+Hula skirt|grass skirt|lei|leis
+Baggy pants|harem pants|cargo pants|hip hop pants
+Baseball cap|snapback|beanie|caps|ball cap
+Leather jacket
+Suspenders|bow tie|vest
+Suit|tuxedo|tailcoat
+Swing dance shoes|salsa shoes|latin shoes
+Shoe polish|shoe glue|jet glue
+Dance dance revolution mat|dance pad|dance game

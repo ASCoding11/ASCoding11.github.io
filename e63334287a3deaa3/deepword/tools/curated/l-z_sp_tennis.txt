@@ -1,0 +1,462 @@
+list: z_sp_tennis
+# Name something you'd see at a tennis match
+
+[said]
+Tennis ball
+Racket
+Net
+--- 3
+Players
+Court
+Umpire
+Fans
+Ball boy
+Skirt
+Scoreboard
+--- 10
+Lines
+Water bottle
+Shoes
+Bleachers
+Headband
+Towels
+Umpire's chair
+Hats
+Coach
+Trophy
+Serve
+Seats
+Bench
+Line judge
+Grass
+Sunglasses
+Wristband
+Polo shirt
+Shorts
+White clothes
+--- 30
+Lights
+Camera
+Clapping
+Strawberries and cream
+Ball basket
+Fence
+Announcer
+Racket bag
+Grunting
+Sweat
+Sunscreen
+Popcorn
+Clock
+Signs
+Can of tennis balls
+Volley
+Forehand
+Backhand
+Celebrities
+Tickets
+Socks
+T-shirts
+Security guard
+Snacks
+Ace
+Fuzz
+Speed gun
+Sports drink
+Soda
+Bananas
+Big screen
+Umbrella
+Clay
+Microphone
+Photographer
+Fault
+Dress
+Smash
+Rally
+Tiebreak
+Broken racket
+Concession stand
+Hot dogs
+Ice cream
+Flags
+Restrooms
+Handshake at the net
+Reporter
+Gate
+Kids
+Parents
+Sponsors
+Advertisements
+Quiet please sign
+Champagne
+Doubles partner
+Bow
+Trees
+
+[lure]
+Net post
+Racket strings
+Ball machine
+Scorecard
+Ponytail
+Rain cover
+
+[gem]
+Net strap
+Vibration dampener
+Royal box
+Hawk-Eye
+Overgrip
+
+[add]
+Serve|serves|serving|server|first serve|second serve
+Forehand|forehands
+Backhand|backhands|two handed backhand
+Volley|volleys
+Smash|overhead smash|overhead|smashes
+Lob|lobs
+Drop shot|dropshot|drop shots
+Slice|slices|topspin|spin
+Ace|aces
+Fault|faults|double fault|foot fault
+Rally|rallies|long rally
+Let|let serve|net cord
+Deuce|advantage|love|forty love|match point|set point|break point
+Tiebreak|tie break|tie breaker|tiebreaker
+Set|sets|games|game|game set match
+Coin toss|coin flip|coin|coins
+Line judge|line judges|linesman|line umpire|line umpires|linesmen
+Line call|challenge|out call|out|bad call
+Hawk-Eye|hawkeye|instant replay|replay|electronic line calling
+Speed gun|serve speed|speed display|radar gun|serve speed display
+Quiet please sign|quiet|quiet sign|quiet please|silence
+Net post|net posts|net pole|poles|pole|posts|post
+Net strap|center strap|centre strap|net tape|net band
+Service box|service boxes|box|serving box
+Baseline|base line|service line|center mark
+Doubles alley|tramline|alley
+Doubles partner|mixed doubles|doubles team|partner|doubles players|doubles
+Grass|turf|lawn|green grass|grass court
+Clay|clay court|red clay|dirt|dust
+Broken racket|smashed racket|racket smash|broken raquet|racket throwing
+Racket strings|strings|string|broken string|broken strings
+Racket bag|tennis bag|racquet bag|bag|bags|racket case
+Racket cover|racket sleeve
+Vibration dampener|dampener|shock absorber
+Overgrip|grip|grip tape|racket grip|racket handle
+Stringing machine|racket stringer
+Spare rackets|extra racket|extra rackets
+Can of tennis balls|can of balls|tennis ball can|ball can|tube of balls|new balls|tennis ball tube
+Ball basket|basket|basket of balls|ball hopper|hopper|bucket of balls|ball cart
+Ball machine|tennis ball machine|ball launcher
+Ball clip|ball holder|ball in pocket|pocket
+Ball pick up tube|ball tube|ball collector
+Fuzz|tennis ball fuzz|fluff
+Polo shirt|polo|polos|collared shirt|polo shirts
+White clothes|whites|tennis whites|white outfit|white uniform|white clothing|white shirt
+Dress|tennis dress|dresses
+Shorts|white shorts
+Uniform|uniforms|outfit|outfits|matching outfits|tennis outfit|jersey
+Warm-up jacket|tracksuit|track suit|warm up suit
+Undershorts|spandex shorts|leggings|compression shorts
+Compression sleeve|arm sleeve|elbow brace|arm band
+Watch|watches|wrist watch|smart watch
+Jewelry|necklace|earrings|bracelet|tennis bracelet
+Ponytail|braid|hair tie|hair ties|scrunchie|braids|bandana
+Blister tape|finger tape|taped fingers
+Sweat|sweaty players|sweating
+Grunting|grunt|grunts|screaming|yelling|loud grunts
+Hedge|hedges|bushes|ivy
+Dress shoes|heels|high heels|loafers
+Blazer|suit|suits|tie|suit and tie
+Fancy hats|fancy hat|fancy clothes|fancy outfits
+Designer bags|designer bag|luxury bag
+Ring|rings
+Tattoo|tattoos
+Beard|beards
+Cat|cats
+Carpet|red carpet|carpet court
+Pasta|bowl of pasta
+Judges|judge
+Tights|compression tights
+Bouncing ball|ball bouncing|bouncing the ball|ball bounce
+Heads turning|heads going back and forth|people turning their heads|crowd turning heads
+Fist pump|come on|celebration|celebrating
+Bow|curtsy|waving to the crowd|wave
+Handshake at the net|handshake|shaking hands|handshakes|handshake with umpire
+Argument|arguing|arguing with the umpire|player arguing|tantrum|angry player
+Player's box|friends box|coaching box|family box
+Royal box
+Royalty|royals|king|queen|royal family|princess|prince
+VIP box|vip|vip seats|skybox|suite|vip section|corporate box|luxury box
+Center court|centre court|main court|show court
+Stadium|tennis stadium|arena|tennis club|clubhouse
+Retractable roof|roof|closed roof
+Rain cover|tarp|court cover|rain delay|rain tarp|covers
+Court squeegee|squeegee|court roller|roller dryer
+Clay broom|court brush|drag brush|broom|brooms|brush|line sweeper
+Court blower|leaf blower
+Umbrella|umbrellas|shade umbrella|parasol|bench umbrella
+Umpire's tablet|scoring tablet|scoring device
+Flower pots|flowers|flower|potted plants|hydrangeas|plants
+Strawberries and cream|strawberries|strawberry|strawberrys and cream|cream
+Champagne|prosecco|wine|glass of champagne
+Pimm's|cocktail|cocktails
+Scones|scone|afternoon tea|tea|cup of tea
+Honey deuce|melon balls
+Salad|sushi|wrap|wraps
+Hot dogs|hot dog|hotdog|hotdogs|hot dog stand
+Giant tennis ball|big tennis ball|jumbo tennis ball
+Trophy ceremony|trophy presentation|award ceremony|prize ceremony|winners speech|speech
+Runner-up|second place
+Runner-up plate|silver plate|plate
+Venus Rosewater Dish|rosewater dish|winners plate|dish
+Check|cheque|prize money|giant check
+Seeding|draw|bracket|brackets|tournament bracket|draw sheet
+Order of play|schedule|match schedule
+Scorecard|score card|score sheet|score cards|flip scoreboard|scorekeeper
+Injury timeout|medical timeout|injury|injured player|hurt player
+Bathroom break|toilet break
+Changeover|switching sides|changing ends|change of ends
+Warm-up|warming up|warm ups|stretching|practice serve|practice court|hitting partner
+Fence|fences|fencing|chain link fence|windscreen|wind screen|green fence|back wall
+Gate|gates|court gate
+Ball stuck in the fence|lost ball|ball over the fence
+Practice wall|hitting wall|wall|backboard
+Wheelchair tennis|wheelchair player
+Net judge|net cord judge
+Interview|on court interview|post match interview|player interview
+Player's name board|name board|names on the scoreboard
+Court number sign|court number|court sign
+Lawn seating|big screen hill|henman hill|murray mound
+Bucket hat|sun hat|straw hat|panama hat|wide brim hat
+Neck towel|ice towel|cooling towel|ice vest|ice around the neck
+Pickle juice|pickles|pickle
+Energy gel|gel
+Seat cushion|cushion|stadium cushion
+Squirrel|squirrels|butterfly|moth
+Birds|bird|pigeon|pigeons|seagull|seagulls|falcon|hawk
+Diving shot|dive|diving
+Between-the-legs shot|tweener|trick shot
+Winner|winners|champion|champ
+Announcer|announcers|commentator|commentators|sportscaster|broadcaster|commentary
+Security guard|security|security guards|guards|bouncer
+Police officer|police|cops|cop|policeman|police officers
+Photographer|photographers|cameraman|camera man|camera men|camera crew|camera operator|press photographers
+Reporter|reporters|journalist|journalists|sideline reporter|news reporter|the press
+Parents|mom|dad|moms|dads|mum|soccer mom|proud parents|families|family
+Kids|children|kid|child|little kids
+Friends|friend
+Babies|baby|toddler
+Celebrities|celebrity|famous people|movie star|movie stars
+Vendors|vendor|food seller|food vendors|hot dog man|peanut vendor|food vendor|beer man
+Ushers|usher|stewards|steward
+Medic|medics|paramedic|paramedics|doctor|team doctor|first aider|physio|athletic trainer|trainer|physiotherapist
+Janitor|cleaners|cleaner|cleaning crew|custodian
+Interpreter|sign language interpreter
+Volunteers|volunteer|helpers
+Ticket seller|ticket taker|ticket collector
+Ticket scalper|scalper|scalpers|ticket tout|tout
+Grandparents|grandma|grandpa|grandfather|grandmother
+National anthem singer|anthem singer|singer
+Sponsors|sponsor
+Team owner|owner|club owner
+Sign language|asl
+Popcorn|pop corn
+Nachos|nacho|nachos and cheese|nacho cheese
+Pretzels|pretzel|soft pretzel|soft pretzels
+Soda|sodas|pop|coke|coca cola|cola|soft drinks|sprite|pepsi
+Sports drink|gatorade|powerade|sports drinks|gatoraid
+Pizza|pizza slices|slice of pizza
+Candy|sweets|candy bar|candies
+Ice cream|icecream|ice cream cone|dippin dots|ice cream truck
+Burgers|burger|hamburger|hamburgers|cheeseburger
+French fries|fries|chips and gravy|cheese fries
+Chips|crisps|bag of chips|potato chips
+Beer|beers|cup of beer
+Coffee|cup of coffee
+Hot chocolate|cocoa|hot cocoa
+Lemonade|lemon ade|frozen lemonade
+Snacks|snack|food|junk food
+Drinks|drink|beverages|drinks stand
+Ketchup|catsup|ketchup packets
+Chocolate|chocolate bar|chocolate bars
+Gum|chewing gum|bubble gum|bubblegum
+Sandwiches|sandwich|subs sandwich|cheesesteak
+Orange slices|oranges|orange|orange wedges
+Bananas|banana
+Energy bars|energy bar|granola bar|granola bars|protein bar
+Ice|ice cubes|bucket of ice
+Straws|straw|drinking straw
+Paper cups|cups|plastic cups|paper cup|souvenir cup
+Napkins|napkin
+Food tray|tray|cardboard tray|food trays
+Cooler|coolers|ice chest|cool box|water cooler|gatorade cooler|drinks cooler
+Donuts|donut|doughnut|doughnuts
+Cookies|cookie
+Fruit|fruits|apple|apples|grapes
+Wrappers|candy wrapper|food wrappers
+Iced tea|ice tea
+Energy drink|energy drinks|red bull
+T-shirts|t shirt|tshirt|tshirts|tee shirt|shirts|shirt
+Sunglasses|sun glasses|shades
+Hoodie|hoodies|sweatshirt|sweatshirts|sweater
+Jackets|jacket|coat|coats
+Socks|sock|long socks
+Knee brace|ankle brace|brace|ankle tape
+Wristband|wristbands|wrist band
+Sunscreen|sun screen|sun cream|suncream|sunblock
+Raincoat|poncho|ponchos|rain poncho|rain jacket
+Folding chairs|lawn chairs|lawn chair|folding chair|camping chair|camp chair
+Blanket|blankets
+Signs|sign|poster|posters|fan sign|fan signs|homemade signs|handmade sign|sign boards
+Flags|flag|national flag|team flag|american flag
+Cell phone|phone|phones|cell phones|mobile phone|smartphone|cellphone|iphone
+Camera|cameras|tv camera|tv cameras|video camera
+Selfie|selfies|selfie stick
+Tripod|camera tripod
+Backpack|backpacks|rucksack|clear bag
+Gym bag|duffel bag|duffle bag|sports bag|kit bag|equipment bag
+Money|cash|dollar bills|wallet
+Purse|handbag|purses
+Wheelchair|wheelchairs|wheel chair
+Stroller|strollers|pushchair|pram|buggy
+Binoculars|binocular
+Earplugs|ear plugs|ear muffs|ear defenders
+Electric fan|hand fan|paper fan|cooling fan
+Scarf|scarves|team scarf|scarfs
+Lanyard|lanyards|badge|press pass|vip pass|id badge
+Autographs|autograph|signature|signatures|autograph book
+Marker|markers|sharpie|pen|pens
+Souvenirs|souvenir|merchandise|merch|team merch|souvenir shop|gift shop|merchandise stand|merch stand|souvenir stand
+Tickets|ticket|season ticket|ticket stub
+Program|programme|programs|match programme|game program|programmes
+Keychain|key chain|keyring
+Glasses|eyeglasses|spectacles
+Hand sanitizer|sanitizer
+Gloves|glove|winter gloves|mittens
+Seats|seat|chairs|chair|stadium seats|seating|stadium seating
+Lights|floodlights|stadium lights|spotlights|floodlight|light|spotlight
+Speakers|speaker|loudspeaker|loudspeakers|pa system|sound system
+Microphone|microphones|mic|mike|headset|headsets
+Big screen|jumbotron|screen|screens|video board|tv screen|jumbo tron|giant screen|big screen tv|tv screens
+Clock|timer|clocks|countdown clock
+Concession stand|concessions|snack bar|food stand|food stands|concession stands|food stall|snack stand|concession|snack shack|snack shop
+Restrooms|bathroom|bathrooms|restroom|toilet|toilets|porta potty|port a potty|portable toilet|porta potties
+Trash can|trash cans|garbage can|bin|bins|rubbish bin|trash|garbage|litter|trashcan
+Stairs|steps|stair|staircase
+Parking lot|car park|parking|cars|parked cars
+Ticket booth|box office|ticket office|ticket window|turnstile|turnstiles
+Metal detector|metal detectors|security scanner
+Locker room|locker rooms|changing room|lockers|changing rooms|dressing room
+Press box|commentary box|broadcast booth|announcers booth|media box
+Tunnel|players tunnel|team tunnel
+Exit signs|exit sign|exit|exits|emergency exit
+Fire extinguisher|fire extinguishers
+Advertisements|ads|advertisement|advertising|billboard|billboards|adverts|ad boards|advertising boards|sponsor logos|commercials
+Logo|logos|team logo
+Long line|queue|queues|lines for the bathroom|line for food|long lines
+Railings|railing|handrail|barrier|barriers|rail
+Doors|door|entrance
+Elevator|escalator|lift
+First aid kit|first aid|medical kit|med kit
+Ice pack|ice packs|icepack|ice bag|bag of ice
+Stretcher|stretchers
+Crutches|crutch
+Ambulance|ambulances
+Bandages|bandage|band aid|band aids|bandaid|athletic tape|tape|kt tape
+Clipboard|clip board|clipboards
+Tablet|ipad|laptop|computer
+Walkie-talkie|radio|walkie talkies|two way radio|earpiece
+Medals|medal|gold medal
+Television|tv|tvs|tv crew
+Mop|mops
+Table|tables|tables and chairs
+Bench|benches|team bench|players bench
+Numbers|number|player numbers|jersey numbers|numbers on shirts
+Name tags|name tag|name tape
+Music|songs|song
+Drone|drones
+Blimp|airship|goodyear blimp
+Clapping|applause|cheering|cheers|clap
+High fives|high five|fist bump|fist bumps
+National anthem|anthem|star spangled banner
+Marriage proposal|proposal|wedding proposal
+Puddles|puddle|mud
+Sprinklers|sprinkler
+Lawn mower|mower|ride on mower
+Trees|tree
+Bugs|flies|mosquitoes|bees|bee|insects|bug
+Dog|dogs|puppy
+Clouds|cloud|sky|blue sky
+Sun|sunshine|sunlight
+Rain|rain clouds|raindrops
+Rainbow|rainbows
+Tent|tents|canopy|gazebo|marquee
+Food truck|food trucks|food van|burger van
+Golf cart|golf buggy|golf carts
+Shadows|shadow
+Groundskeeper|groundskeepers|grounds crew|ground crew|groundsman|grounds keeper|groundsmen
+Airplane|plane|airplanes|planes|helicopter|flyover
+Vending machine|vending machines|soda machine
+Water fountain|drinking fountain|water fountains|water refill station
+Crying|tears|crying fan|sad fans|sad people
+DJ|dj booth|disc jockey
+Losing team|loser|losers|losing player
+Stopwatch|stop watch
+News crew|news van|news|news team|tv truck|satellite truck
+Cup holder|cup holders|cupholder
+Seat numbers|row numbers|section numbers|section signs|row number
+Seating chart|map|stadium map|arena map
+Menu|menu board|menus|food prices|price list
+Cash register|card reader|card machine|till|cashier
+Refrigerator|fridge|drinks fridge
+Wet wipes|wipes|tissues|tissue|paper towels
+Service dog|guide dog|police dog|sniffer dog|k9
+Wheelchair ramp|ramp|ramps
+Star player|star|superstar|mvp|best player|star players
+Rookie|rookies|new player
+Retired players|legends|former players|hall of famer|legend
+Mayor|politician|politicians|the president|governor
+QR code|qr codes|barcode
+Newspaper|newspapers|sports section|magazine
+Popsicle|popsicles|ice pop|ice lolly
+Milkshake|smoothie|shake|milk shake|smoothies|milkshakes
+Bake sale|brownies|brownie|cupcakes|cupcake|cake|baked goods
+Trail mix|nuts|almonds|cashews
+Juice|juice box|juice boxes|orange juice
+Spilled drink|spilled popcorn|spilled soda|spilled food|spilt drink
+Sticky floor|peanut shells|popcorn on the floor
+Season ticket holders|season ticket holder
+Empty seats|empty seat
+Sleeping fan|people sleeping|sleeping people|bored kids|bored people
+Couples|couple|date|boyfriend|girlfriend|people on a date|husband|wife
+Headphones|earbuds|airpods|earphones
+Phone charger|charger|power bank|portable charger
+Camera flash|flash photography|phone flashlights|flashes|flashlight
+Notebook|notepad|note pad|notebooks|notes
+Press conference|post game press conference
+Hugs|hugging|hug|people hugging
+Laughing|laughter|smiles|smiling people|happy people|happy fans
+Standing ovation|people standing|fans standing up|people standing up
+Traffic|traffic jam|traffic jams
+Team bus|bus|buses|team buses|school bus
+Bike rack|bikes parked
+Statue|statues|player statue
+Flagpole|flag pole|flag poles
+Light show|laser lights|lasers|laser show
+Colored hair|hair dye|dyed hair|colorful hair|crazy hair
+Fanny pack|belt bag|bum bag
+Elderly people|old people|old man|old men|old lady
+Lost and found|lost child
+Firefighters|firefighter|fire truck|fireman
+Wrist wrap|wrist tape|taped wrist|wrist brace
+Moon|sunset|night sky
+Wind|breeze|windsock
+Lightning|thunder|thunderstorm|storm|storm clouds
+Picnic|picnic blanket|picnic table|picnic basket|picnic tables
+Bug spray|insect repellent|bugspray
+Hill|grassy hill|grass bank|berm
+Ants|dragonfly|spider|ant
+Hose|watering the field|garden hose

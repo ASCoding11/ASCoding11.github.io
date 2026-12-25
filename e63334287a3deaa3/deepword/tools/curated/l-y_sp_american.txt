@@ -44,6 +44,12 @@ Horseshoes
 Roller skating
 Kayaking
 Canoeing
+Frisbee
+Four square
+Wakeboarding
+Laser tag
+Pro wrestling
+Double dutch
 
 [gem]
 water skiing

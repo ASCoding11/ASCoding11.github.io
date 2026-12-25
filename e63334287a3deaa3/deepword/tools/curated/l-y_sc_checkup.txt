@@ -52,6 +52,7 @@ medications
 light
 hair
 computer
+bmi
 
 [gem]
 growth chart
@@ -59,7 +60,6 @@ lymph nodes
 posture
 belly button
 oxygen level
-BMI
 allergies
 moles
 

@@ -93,6 +93,9 @@ Circus performers
 Animal trainer
 Sparkly costumes
 Food
+contortionist
+sword swallower
+Center ring
 
 [lure]
 Whip
@@ -103,9 +106,7 @@ Dancing bear
 
 [gem]
 Calliope
-Contortionist
 Knife thrower
-Sword swallower
 Squirting flower
 Bed of nails
 

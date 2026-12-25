@@ -86,7 +86,7 @@
   621 sports | Name a club that has played in France's Ligue 1
   233 pop | Name a video game character
   486 animals | Name a rodent
-  456 science | Name a man-made (synthetic) chemical element
+  456 science | Name something you'd see at a science museum
 
 2026-11-10 Tue
   757 words | Name a word that ends in -ary
@@ -119,7 +119,7 @@
   665 life | Name something you'd find in a castle
 
 2026-11-13 Fri
-  699 science | Name a chemical element named after a person or a place
+  699 science | Name something made of leather
   521 food | Name a kind of salad
   486 animals | Name a rodent
   292 sports | Name a baseball word
@@ -681,7 +681,7 @@
 2027-01-08 Fri | Elvis's birthday
   1254 animals | Name a pose, an exercise, a dance or a sports move named after an animal
   2026* pop | Name a singer or band that was already famous before 1980
-  856 sports | Name a chess opening
+  856 sports | Name something you'd see on a basketball court or at a basketball game
   2914 life | Name something that smells bad
   1119 geo | Name a Chicago neighborhood or suburb
   1665 food | Name something you bake in the oven
@@ -1710,7 +1710,7 @@
 
 2027-04-21 Wed
   588 pop | Name a game you could finish in ten minutes
-  853 science | Name a theorem in maths
+  853 science | Name something made of cloth that isn't clothing (like a flag)
   930 words | Name a grammar word (like "noun")
   894 animals | Name a kind of frog, toad, newt or salamander
   874 geo | Name a wonder of the world (ancient, modern or natural)
@@ -1790,7 +1790,7 @@
 
 2027-04-29 Thu
   53 geo | Name a country with five letters in its name
-  854 science | Name a mathematical constant (like pi)
+  854 science | Name something with a string, a rope or a chain on it (like a kite)
   62 animals | Name a big cat (or any wild cat)
   990 life | Name something you sit on
   1813 words | Name a word that starts with UP (like UPSTAIRS)
@@ -1885,7 +1885,7 @@
   903 food | Name an Indian dish or food
   2357 science | Name something with stripes that isn't an animal
   1210 animals | Name a sea creature that has no bones
-  2539 sports | Name a famous volleyball player
+  2539 sports | Name something you'd find in a school gym
   243 pop | Name a Disney animated movie
 
 2027-05-09 Sun | Mother's Day
@@ -2143,7 +2143,7 @@
   2411 science | Name an AI chatbot, a voice assistant or another AI tool
   1948 pop | Name a book that is about school, friends or growing up
   737 words | Name a word with AIM hiding inside it (like clAIM)
-  1057 geo | Name a dam
+  1057 geo | Name something you'd see in a desert
   2939 life | Name a shade of white or cream (like ivory)
   1729 food | Name a word or thing you would see on a menu
   1264 animals | Name a real dinosaur that ate meat
@@ -2289,7 +2289,7 @@
   595 sports | Name a sport done on wheels
 
 2027-06-18 Fri
-  2545 sports | Name a famous fencer, archer, darts or snooker player
+  2545 sports | Name something you'd see at a baseball game
   1247 animals | Name an animal that a school, college or pro team uses as its name or mascot
   1803 words | Name a word that ends in -tch (like CATCH)
   122 food | Name an Italian dish
@@ -2533,7 +2533,7 @@
   575 pop | Name a Pokémon with exactly seven letters
   1102 geo | Name a famous market or shopping street where people sell from stalls
   215 words | Name a word that means BIG
-  456 science | Name a man-made (synthetic) chemical element
+  456 science | Name something you'd see at a science museum
   2490 sports | Name a soccer player who is, or was, a defender
   533 food | Name something you find in a fridge
   680 life | Name a hobby that ends in -ing
@@ -2644,7 +2644,7 @@
   1232 animals | Name a dog breed from Britain or Ireland
   405 geo | Name a US state with an O in its name
   1628 food | Name something you would put on a cheese, meat and cracker board
-  2546 sports | Name a famous sumo wrestler, Olympic wrestler or judo fighter
+  2546 sports | Name something you would use or wear to play American football
   2949 life | Name an old-time job that hardly anyone does today (like milkman)
   1775 words | Name a word that ends in -ly (like SLOWLY)
 
@@ -2723,7 +2723,7 @@
   1255 animals | Name an animal that has been to space, or one you can find in the stars (like a constellation)
   2792 life | Name something you'd find in a sewing or knitting basket
   342 geo | Name a city or town in Switzerland or Austria
-  2540 sports | Name a famous table tennis, badminton or squash player
+  2540 sports | Name something an athlete might eat or drink before, during or after a game
   1565 food | Name a food or drink with marshmallows or whipped cream in it or on it
   447 science | Name a muscle in the human body
   1823 words | Name a word that rhymes with STORE
@@ -2792,7 +2792,7 @@
   678 life | Name a boy's name that ends in N
   2160 pop | Name a movie with The Rock or Jack Black in it
   103 animals | Name an animal with four letters in its name
-  2544 sports | Name a famous horse rider, jockey or rower
+  2544 sports | Name something you'd see at a soccer game
   771 words | Name a word that starts with PRE
   2246 science | Name something with a blade, a fan or a propeller
   1140 geo | Name a time zone (like Eastern Time)
@@ -3031,7 +3031,7 @@
 2027-08-31 Tue
   2063 pop | Name a girl or woman superhero, or a female comic book character
   1507 food | Name a vanilla food, drink or treat
-  699 science | Name a chemical element named after a person or a place
+  699 science | Name something made of leather
   501 animals | Name an animal that starts with N
   324 life | Name something you see or bring at the beach
   34 geo | Name a language
@@ -3702,7 +3702,7 @@
   837 geo | Name a New York City landmark or building
   2346 science | Name a word to do with movement and forces, the kind you learn in science class
   2877 life | Name something you fold
-  565 pop | Name a wizarding-world word with a double letter
+  565 pop | Name something a superhero wears, carries or uses
   921 words | Name an English word that came from Japanese (like "karaoke")
   1402 animals | Name an animal whose name ends in S
   1564 food | Name a dish or food with mushrooms in it
@@ -4115,7 +4115,7 @@
   982* life | Name something you see at an airport
   1594 food | Name something you would put in soup
   2016 pop | Name an Ed Sheeran song
-  2542 sports | Name a famous rock climber or mountaineer
+  2542 sports | Name something a hiker or mountain climber would carry or wear
   1013 geo | Name a city or town in Wisconsin or Minnesota
 
 2027-12-18 Sat

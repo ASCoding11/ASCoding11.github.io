@@ -181,6 +181,15 @@ left, clear of the Kneel and Lift buttons. Portrait and landscape have their own
 drag on the view or on the Use button looks around. `WR.test` at the bottom of `game.js` is only for test scripts
 (start without a click, step the simulation, hold the tool, a simulation benchmark); nothing in the game calls it.
 
+**Controls.** Controllers go through [controls.js](../site/controls.md) (`PAD` in `js/game.js`, read at the top of every
+frame): RT works the tool in hand, LT is its second action (rake push or pull, or a story tool's own), X is E, A jumps,
+B kneels, LS runs until the stick is let go, LB and RB change tool, Y is the leaf finder, View the shed. A story's words
+name them through `ctx.pad` (`{rt, lt}`, or null without a controller) and `introDo(touch, pad)`, where `{k}` in the
+text is RT. `setTouch(true)` goes back from the touch layout to keys and mouse: a W, A, S or D press or a mouse click
+does it, so a laptop with a touch screen is not left without its mouse after a tap. The stick has an invisible rim
+(`#tStick::before`), so a thumb that lands just beside it still walks. Held keys let go through `Controls.letGo`, and
+leaving the page pauses on computers. Test: `node _tests/controls.mjs windrow`.
+
 **Weekly Garden (`js/story-weekly.js`, story id `weekly`):** a new garden every week, the same for every player,
 made in code from the week's number (weeks start Monday 00:00 UTC; `WEEK0` in the file is the first Monday counted),
 so nobody builds it by hand: a 3 x 2 or 2 x 3 grid of walled plots 11 to 15 m a side, a path through five of them

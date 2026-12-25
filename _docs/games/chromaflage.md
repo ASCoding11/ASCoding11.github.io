@@ -135,6 +135,19 @@ card rises into place; all of these are skipped when the device asks for reduced
 colours and patterns, the paint palette and how paint is sampled were deliberately left alone, because in this game
 any change to how a surface is lit changes how well a paint job matches it.
 
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, RT tags (held, it
+keeps firing), A jumps or lets go of a wall, B crouches, X lies, LB flattens, RB sticks to a wall, d-pad left and right
+turn the body (or change who you watch), up squeaks, down moves into the lobby card (`padX.card`; B leaves it), View is
+Ready and Y opens the paint studio. In the studio the left stick moves a dot (`#padDot`, `DOT`) over the whole screen,
+slower over your body, and RT or A presses what is under it: your body to paint, or anything in the panel
+(`dotDown`, `dotDrag`, `dotUp`). LT takes the colour under the dot, the right stick goes round your body, LB and RB set
+the brush size, d-pad up and down zoom, X undoes, Y or B closes.
+
+**Every stroke must end in `endStroke`**: while `G.stroking` is on, paint is not sent to the others. It also runs when a
+second finger lands (to zoom) and when the studio shuts with a finger still down, and `closeStudio` clears `SC.ptrs`; a
+finger left in there made every later touch count as a pinch, so the brush was dead until the page was loaded again.
+The thumb that holds Tag can slide to aim (`lookBy`).
+
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): seekers wear a pilgrim hat as part of their gear; hiders
 never do, because a hat would give them away: one shared hat geometry and material from `events.js` (`tkHat`), one
 extra draw call each. The game reads the one Turkey Week switch on the Back Room page (see `events.js` below) once,

@@ -189,6 +189,7 @@
       e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true }));
     }
     function menus(g, hit, dt) {
+      if (document.querySelector('[data-pad-list][hidden]')) list();   // a menu the game has just written
       const s = stick(g.axes[0], g.axes[1]), d = down(g, 12) || s[1] < -0.55 ? 'u' : down(g, 13) || s[1] > 0.55 ? 'd' : down(g, 14) || s[0] < -0.55 ? 'l' : down(g, 15) || s[0] > 0.55 ? 'r' : '';
       let go = false; if (dir === null) { dir = d; dirT = 0.38; } else if (d !== dir) { dir = d; dirT = 0.38; go = !!d; } else if (d && (dirT -= dt) <= 0) { dirT = 0.12; go = true; }
       let lost = null; if (at && (!at.isConnected || !seen(at) || at.disabled)) { if (!at.isConnected) lost = place; at.classList.remove('pad-at', 'pad-in'); at = null; }
