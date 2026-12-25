@@ -89,6 +89,14 @@ come after some 20 s, so missions take no longer. A man who was watching needs 0
 poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
 left alone.
 
+**Hearing them come, and walls (25 December 2026; test: `tests/heard.js`).** Campaign only. Until then nobody but you made a footstep. Now each
+foot that comes down (`feet()` in `enemy.js`) calls `MO.tread` (`js/flank.js`, numbers in `MO.flank.S`): theirs are heard to 24 m at a run,
+14 at a walk and 7 bent low, a little louder from behind you, on whatever they tread on; the squad's are much softer. At 8 m a run is about as loud as the
+rain. No more than twelve sound in a second and those within 9 m come first, because a whole crowd's steps filled the quiet moments: with them the
+loudness range of `play.js --sound` fell from about 5.6 to 5.0 LU, and with the limit it is back at 5.5 (four runs of each, half a unit apart by chance).
+`audio.js` `play()` also looks whether something solid stands between you and a placed sound, once, as it starts: a step then loses most of its
+top and 40% of its level, a gun 30%, a blast 15%. Warzone has neither (`MO.mp`), since what you hear of other players there is part of the match.
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
@@ -1528,12 +1536,23 @@ left you in the fight with a loose mouse until you clicked, and that click was n
 150 ms after a refusal, for 2.5 s, while the game still wants the mouse. Warzone's menu has it too. A made-up Esc from a test never starts
 the browser's pause, so the test acts the refusal itself.
 
+**Cmd on a Mac (25 December 2026; test: `tests/keys.js`).** A Mac does not tell a page that a letter came up while Cmd
+was held, so W let go with a thumb on Cmd stayed down and you walked on by yourself until you pressed W again (Enter
+fired on in the same way). Now every key except Control, Shift, Option and Caps Lock is let go when Cmd comes up; one
+that is still held goes on repeating, and that takes it up again. Cmd and a letter is left to the browser and does
+nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is held back, as before, so it does not
+leave the page in a fight.
+Tested with sent key events, not on a real Mac. Shared with Warzone.
+
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
 and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
 (`js/mission.js`; `on(st)` says when), and its place belongs with the `gates` of its `EN.wave`: move both together (the test fails when
 a man comes in more than 62 degrees off). Until then only the radio said it, once. Night Drop's short hold has none: its men come from
 whichever of the map's own gates are out of sight, so there is no one side to show. Warzone's letters and rings are not these.
+On the paper map (M) it is a red arrow from that side towards you, also only while the attack is on (`drawMap`, `js/hud.js`). For its
+first hours the map took these markers for Warzone's strongpoints, stopped with an error and shut itself, so M did nothing in those two
+missions. `tests/map.js` now opens and closes the map in all eight.
 
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in

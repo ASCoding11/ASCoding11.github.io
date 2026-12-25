@@ -621,7 +621,7 @@
           if (go) { F.down = false; F.q = 0; F.x0 = F.ax; F.y0 = F.ay; F.z0 = F.az; F.yaw0 = F.ayaw; F.p0 = F.p; F.dur = MO.clamp(W.step - 0.08 * (Math.abs(ty) - W.turn) - 0.25 * (off - 0.2), 0.14, W.step); F.h = 0.045 + 0.16 * Math.min(0.4, off); } }
         if (!F.down) {
           F.q += G.on ? (u >= bl ? (1 - F.q) * Math.min(1, dt * o.spd / (Math.max(0, 0.985 - u) * o.Lc + dt * o.spd)) : dt / 0.09) : dt / F.dur;
-          if (F.q >= 0.985) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; } }
+          if (F.q >= 0.985) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; if (G.on && MO.tread) MO.tread(this, o.spd); } }      // (tread: what you hear of it, flank.js)
         if (F.down) {      // on the ground: flat after the heel, then up on the toe as he goes over it
           let p = tp; if (G.on) { const w = u < bl ? u / bl : 1; p = w < 0.18 ? tp * (1 - w / 0.18) : w > 0.5 ? L(0, L(0.62, 0.72, o.runK), o.fk) * (1 - 0.35 * c) * Math.pow((w - 0.5) / 0.5, 1.6) * (hurt ? 1 - 0.6 * o.lp : 1) : 0; }
           F.p += (p - F.p) * (1 - Math.exp(-dt * (G.on ? 45 : 14))); const q = rolled(F.p); F.ax = F.x + Math.sin(F.yaw) * q[0]; F.az = F.z + Math.cos(F.yaw) * q[0]; F.ay = q[1]; F.ayaw = F.yaw; }

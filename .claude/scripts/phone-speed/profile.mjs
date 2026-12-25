@@ -1,4 +1,4 @@
-// Shows where a public game's time goes on the slow test phone, so a fix starts from the real cause.
+// Shows where a public game's time goes in the test browser (a computer; ON=phone for the slow phone), so a fix starts from the real cause.
 //   node .claude/scripts/phone-speed/profile.mjs load slipstream      from opening the page to being in the game: files, script by function
 //   node .claude/scripts/phone-speed/profile.mjs play slipstream      ten seconds of play: script by function, what is made new, draw calls
 //   node .claude/scripts/phone-speed/profile.mjs heap slipstream      what keeps being made: bytes allocated per function in ten seconds

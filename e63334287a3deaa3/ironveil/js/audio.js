@@ -1295,18 +1295,21 @@
 
   function play(name, o) {
     if (!ctx || paused || away || (ran && ctx.state !== 'running')) return;      // (the sound is stopped: whatever happens meanwhile must not all go off together when it comes back)
-    if (name.length > 5 && name.charCodeAt(4) === 95 && name.slice(0, 5) === 'step_' && MO.mood && MO.mood.snow && MO.weather && MO.weather.snowAt) { const P = MO.player.pos; if (MO.weather.snowAt(P.x, P.y, P.z, 1)) name = 'step_snow'; }      // your steps in snow crunch
+    if (name.length > 5 && name.charCodeAt(4) === 95 && name.slice(0, 5) === 'step_' && MO.mood && MO.mood.snow && MO.weather && MO.weather.snowAt) { const P = !MO.mp && o && typeof o.x === 'number' ? o : MO.player.pos; if (MO.weather.snowAt(P.x, P.y, P.z, 1)) name = 'step_snow'; }      // steps in snow crunch (where he treads, not where you stand)
     const d = defs[name];
     if (!d || d.internal || !d.bufs.length) return;                // not built yet: say nothing
     o = o || {};
     const pos = typeof o.x === 'number';
-    let dist = 0, att = 1;
+    let dist = 0, att = 1, wall = 0;
     if (pos) {
       const dx = o.x - LP[0], dy = (o.y || 0) - LP[1], dz = (o.z || 0) - LP[2];
       dist = Math.sqrt(dx * dx + dy * dy + dz * dz);
       att = d.ref / (d.ref + d.roll * Math.max(0, dist - d.ref));
+      /* something solid between: duller and softer, a step or a voice more than a gun, and that more than a blast. (To a hand's breadth short of it: what strikes a
+         wall sounds on its near side.) Not in Warzone, where what you hear of the others stays as it was */
+      if (!MO.mp && MO.phys && dist > 1.5 && dist < 120 && o.y < LP[1] + 12) { const f = 1 - 0.35 / dist; if (!MO.phys.los(LP[0], LP[1], LP[2], LP[0] + dx * f, Math.max(0.35, LP[1] + dy * f), LP[2] + dz * f)) wall = d.ref < 8 ? 1 : d.ref < 20 ? 2 : 3; }
     }
-    const vol = d.vol * (o.vol === undefined ? 1 : o.vol), eff = vol * att;
+    const vol = d.vol * (o.vol === undefined ? 1 : o.vol) * [1, 0.6, 0.7, 0.85][wall], eff = vol * att;
     if (eff < 0.002) return;
     if (voices.length >= MAX_VOICES && !steal(d.prio)) return;
     d.rr = (d.rr + 1) % d.bufs.length;
@@ -1323,7 +1326,7 @@
       if (pan.positionX) { pan.positionX.value = o.x; pan.positionY.value = o.y || 0; pan.positionZ.value = o.z || 0; } else pan.setPosition(o.x, o.y || 0, o.z || 0);
       // air and distance take the top off: a far rifle keeps its thump and tail and loses its crack
       lp.type = 'lowpass'; lp.Q.value = 0.5;
-      lp.frequency.value = clamp(18000 / (1 + Math.pow(dist / d.lpd, 1.5)), 320, 18000);
+      lp.frequency.value = clamp(18000 / (1 + Math.pow(dist / d.lpd, 1.5)) * (wall ? 0.35 : 1), 320, wall ? [0, 1300, 1900, 2800][wall] : 18000);
       src.connect(lp); lp.connect(gain); gain.connect(pan); pan.connect(sfxBus);
     } else { src.connect(gain); gain.connect(sfxBus); }
     src.onended = () => endVoice(v);

@@ -109,8 +109,11 @@
       b.c.addScaledVector(b.v, dt); r.subVectors(b.c, b.piv); len = r.length(); if (b.line.t < TAKE && len > b.L) b.L = len;   // (it pays out a little rather than pull him up short)
       if (len > b.L) { r.divideScalar(len); b.c.copy(b.piv).addScaledVector(r, b.L); var vr = b.v.dot(r); if (vr > 0) b.v.addScaledVector(r, -vr); // back to the speed that height leaves it
         var want = Math.sqrt(Math.max(9, 2 * (e - K.grav * b.c.y))), sn2 = b.v.length(); if (sn2 > 1) b.v.multiplyScalar(M.clamp(want / sn2, .9, 1.12)); }
-      if (contact(dt)) return; var gy = W.floor(b.c.x, b.c.y, b.c.z, fl).y; if (b.c.y - HALF < gy + .05) { b.floor = gy; if (hspeed() > (gy > 5 ? 17 : 9)) {   // (slow, on a roof: he lets go and runs)
-         b.c.y = gy + HALF + .06; b.v.y = Math.max(b.v.y, 1.5); b.want = Math.min(b.want, b.L - .6); } else { land(); return; } }
+      if (contact(dt)) return; var gy = W.floor(b.c.x, b.c.y, b.c.z, fl).y, sw = b.v.length();
+      // an arc that would end in the ground is drawn in to one that just clears it, all its speed kept: the hub slides down the line toward him. (He used to smack into the street and lose a quarter of it, on the first swing of the game)
+      if (b.v.y < -3 && b.line.t > TAKE * .5) { var room = b.c.y - HALF - gy - .7, dip = 1 - hspeed() / sw, Rn = Math.max(9, room / Math.max(dip, .02)); if (Rn < b.L) { r.subVectors(b.c, b.piv).normalize(); b.L = Math.max(Rn, b.L - 160 * dt); b.piv.copy(b.c).addScaledVector(r, -b.L); b.want = Math.min(b.want, b.L); } }
+      if (b.c.y - HALF < gy + .05) { b.floor = gy; if (hspeed() > (gy > 5 ? 17 : 9)) {   // (slow, on a roof: he lets go and runs)
+         b.c.y = gy + HALF + .06; b.v.y = Math.max(b.v.y, 1.5); b.want = Math.min(b.want, b.L - .6); var hk = hspeed(); if (hk < sw * .97) { b.v.x *= sw * .97 / hk; b.v.z *= sw * .97 / hk; } } else { land(); return; } }
       var ang = Math.atan2(Math.hypot(b.c.x - b.piv.x, b.c.z - b.piv.z), b.piv.y - b.c.y) / M.D; if (c.jump) { c.jump = false; letGo(true); return; } if (!c.line) { letGo(false); return; }
       if (b.v.y > 0 && ang > K.auto && b.line.t > .4 || b.line.t > .5 && b.c.y > b.piv.y - 2 || b.line.t > 5.5) letGo(false);
     }
@@ -124,6 +127,7 @@
     // the top of a wall within reach of a hand and a foot: over it, and on, at the speed he had (it used to stop him dead)
     function over(vn) {
       var bx = hit.box, up = bx ? bx.y1 - (b.c.y - HALF) : 9; if (!(up > -.2 && up < 2.1) || vn > -2 || b.v.y < -16) return false; var l = Math.hypot(hit.x, hit.z) || 1; W.floor(b.c.x - hit.x / l * 1.1, bx.y1 + 1.2, b.c.z - hit.z / l * 1.1, fl); if (fl.y > bx.y1 + .5 || fl.y < bx.y1 - 2.5 || W.ray(b.c.x, bx.y1 + 1.2, b.c.z, -hit.x / l, 0, -hit.z / l, 1.6, NOW)) return false;
+      if (W.blocked(b.c.x, bx.y1 + .1, b.c.z, .4, 1.6) || W.blocked(b.c.x - hit.x / l * 1.1, bx.y1 + .1, b.c.z - hit.z / l * 1.1, .4, 1.6)) return false;   // (room to stand up there: under the upside-down street of the last chapter the top of a house is where it hangs from, and he went in)
       b.drop(); b.hop = { y: bx.y1 + HALF + .06, t: .3, s: Math.max(hspeed(), 7) }; b.v.y = 0; b.wait = .3; set('air'); b.ev('vault'); return true;
     }
     // air and swing meet walls

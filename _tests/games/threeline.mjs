@@ -13,6 +13,10 @@ const from = async (t, ch, cp, more = {}) => { await keep(t, { v: 1, ch, done: {
 const back = async t => { await t.needs(() => !TL.Menu.failing && TL.G.running && !document.querySelector('#load.on'), 9000, 'no way back to the save point'); await faded(t); };
 const kept = t => t.eval(() => { const s = JSON.parse(localStorage['threeline:save']); return [s.cpc, s.cp]; });
 const paused = async t => { await (t.touch ? t.press('#touch [data-act=pause]') : t.key('Escape')); await t.run(200); };
+// down in the street with one clipper, three metres off; and what the hero's next blow takes from him
+const foe = async t => { await t.eval(() => TL.G.player.place(3, 0.14, -100, 0)); await t.run(300); await t.eval(() => { const p = TL.G.player, s = Math.sin(p.yaw), c = Math.cos(p.yaw); window.__f = TL.Foes.man('hand', 'clip', p.pos.x + s * 3, p.pos.y, p.pos.z + c * 3, { yaw: p.yaw + Math.PI, hp: 5000 }); if (!window.__got) { window.__got = []; TL.on('landed', (f, d) => __got.push(d)); } }); };
+const blow = async t => { await t.eval(() => { __got.length = 0; }); await t.page.mouse.down(); await t.run(50); await t.page.mouse.up(); await t.needs(() => __got.length, 1500, 'the blow did not land'); return t.eval(() => __got[0]); };
+const own = t => t.eval(() => [TL.G.player.hp, TL.G.player.th]);
 
 export default {
   limit: 300,
@@ -52,13 +56,47 @@ export default {
       const wall = () => { const g = TL.G.player.b.grip, near = TL.W.near(g.x, g.z, 3, []), q = {}; for (let i = 0; i < TL.W.nearN; i++) { const b = near[i]; TL.W.toLocal(b, g.x, g.z, q); const out = Math.max(Math.abs(q.x) - b.hx, Math.abs(q.z) - b.hz); if (!b.off && Math.abs(out) < 0.1 && g.y > b.y0 && g.y < b.y1) return true; } return g.toArray().map(v => v.toFixed(1)); };
       t.check(await swing(30), 'between the houses the line found nothing'); t.same(await t.eval(wall), true, 'the line holds to a wall at'); t.check(!await swing(600), 'high over the city, the line held to the sky');
     },
+    'a blow dodged in the last moment does not hurt, and the next one counts double': async t => {
+      await from(t, 1, 2); await t.page.mouse.move(640, 380); await foe(t); await t.eval(() => { __f.wait = 99; }); const once = await blow(t); await t.run(1500); const [full] = await own(t);
+      await t.eval(() => { __f.wait = 0; }); await t.needs(h => TL.G.player.hp < h, 6000, 'he stands still and is never hit', full); await t.run(1500);
+      await t.eval(() => { __f.wait = 0; }); await t.needs(() => TL.Foes.danger(TL.G.player) > 0.6, 6000, 'no second blow is on its way'); const [hp] = await own(t); await t.key('x'); await t.run(700); t.check((await own(t))[0] >= hp, 'he dodged in time and was hit'); await t.eval(() => { __f.wait = 99; });
+      const twice = await blow(t); t.check(twice > once * 1.8 && twice < once * 2.2, `a blow takes ${once}, the one after a dodge in the last moment ${twice}`); await t.run(1500); const after = await blow(t); t.check(Math.abs(after - once) < 1, `the one after that takes ${after}, not ${once}`);
+    },
+    'a thread mends: not without one, and not without a scratch': async t => {
+      await from(t, 1, 2); const [full, th] = await own(t); t.check(th >= 1, 'no thread to begin with'); await t.key('z'); await t.run(300); t.same(await own(t), [full, th], 'the health and the threads after mending with nothing wrong');
+      await t.eval(() => { TL.G.player.hp = 20; }); await t.key('z'); await t.run(200); const a = await own(t); t.check(a[0] > 40 && a[0] < full, `mended from 20 to ${a[0]} of ${full}`); t.same(a[1], th - 1, 'the threads left');
+      await t.eval(() => { TL.G.player.hp = 20; TL.G.player.th = 0; }); await t.key('z'); await t.run(200); const b = await own(t); t.check(b[0] < 25 && b[1] === 0, `without a thread, mended to ${b[0]}`);
+    },
+    'free swing: the hero and the city you pick, and the story is left where it was': async t => {
+      await keep(t, { v: 1, ch: 3, done: {}, cpc: 2, cp: 1 }); await t.load(true); await tap(t, 'Free swing'); await tap(t, 'Pip'); await tap(t, 'Glass'); await tap(t, 'Go'); await opens(t, 'Free swing'); t.same(await t.eval(() => [TL.G.player.who, TL.G.level.city.cells.every(c => c.st === 'glass')]), ['pip', true], 'the hero, and the city all glass');
+      await t.key('w', 700); await paused(t); await tap(t, 'Quit to title'); await t.needs(() => TL.Menu.at === 'title' && !document.querySelector('#load.on'), 9000, 'no way back to the title'); await faded(t); t.same(await kept(t), [2, 1], 'the chapter and the save point'); await t.press('.list .go'); await opens(t, 'Continue'); t.same(await t.eval(() => [TL.Menu.id, TL.Menu.cp, TL.G.player.who]), [2, 1, 'dez'], 'the chapter, the save point and the hero Continue leads to');
+    },
+    'chapter 4: 1, 2 and 3 change the hero, and all three together only with full lines': async t => {
+      await from(t, 4, 2); for (const [k, who] of [['1', 'marlow'], ['2', 'dez'], ['3', 'pip']]) { await t.run(600); await t.key(k); await t.run(100); t.same(await t.eval(() => [TL.G.player.who, TL.Team.list.length]), [who, 3], `the hero after ${k}, and how many there are`); }
+      await t.needs(() => TL.G.foes.filter(f => f.alive && f.c.distanceTo(TL.G.player.c) < 15).length > 1, 9000, 'nobody comes to fight'); await t.eval(() => { window.__all = 0; TL.on('together', () => __all++); TL.Team.k = 0.5; }); await t.key('g'); await t.run(200); t.same(await t.eval(() => __all), 0, 'thrown with the lines half full'); const hurt = () => __near.reduce((n, f) => n + Math.max(0, f.hp), 0);
+      await t.eval(() => { TL.Team.k = 1; window.__near = TL.G.foes.filter(f => f.alive && f.c.distanceTo(TL.G.player.c) < 15); }); const a = await t.eval(hurt); await t.key('g'); await t.run(300); t.same(await t.eval(() => [__all, TL.Team.k < 0.5]), [1, true], 'thrown with full lines, and the lines empty after it'); await t.run(2500); const b = await t.eval(hurt); t.check(b < a / 2, `all three together left ${Math.round(b)} of ${Math.round(a)}`);
+    },
+    'the time of a chapter counts what was played before a reload': async t => {
+      await from(t, 1, 4); await t.run(20000); await t.eval(() => TL.Menu.checkpoint(7)); await t.load(true); await t.press('.list .go'); await opens(t, 'Continue'); await skip(t, () => TL.Menu.at === 'end', 30000, 'the last scene of chapter 1 does not end it');
+      const s = await t.eval(() => JSON.parse(localStorage['threeline:save']).done[1].t); t.check(s > 20, `more than 20 s played, and the time kept is ${Math.round(s)} s`);
+    },
   },
+
+  known: [{ test: 'the time of a chapter counts what was played before a reload', has: 'and the time kept is', bug: 'the time of a chapter, on its end page and as the best time, leaves out what was played before a reload' }],
 
   breaks: [
     { name: 'a finished chapter opens nothing', file: 'js/menu.js', find: 'TL.save.ch = Math.max(TL.save.ch, Math.min(5, id + 1));', put: '', test: 'the end of chapter 1 opens chapter 2' },
     { name: 'the time never runs out', file: 'js/kit.js', find: 'if (K.timer.t <= 0) { K.timer = null; if (o.lost)', put: 'if (0) { K.timer = null; if (o.lost)', test: 'the falling wall: too late, and you start again; tied back in time, on it goes' },
     { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'return N.play(N.id, N.cp || 0); };', put: 'return N.play(N.id, 0); };', test: 'the falling wall: too late, and you start again; tied back in time, on it goes' },
     { name: 'a line holds an arm’s length off the wall', file: 'js/lines.js', find: 'x: px + w.x * .04, y: y, z: pz + w.z * .04', put: 'x: px + w.x * 2, y: y, z: pz + w.z * 2', test: 'a line holds to a wall, never to thin air' },
+    { name: 'a dodge in time gives nothing', file: 'js/fight.js', find: 'if (H.edge > 0 && !o.noEdge) { dmg *= 2;', put: 'if (H.edge > 0 && !o.noEdge) {', test: 'a blow dodged in the last moment does not hurt, and the next one counts double' },
+    { name: 'every blow after a dodge counts double', file: 'js/fight.js', find: "if (kind === 'strike') kind = 'finish'; H.edge = 0; }", put: "if (kind === 'strike') kind = 'finish'; H.edge = 99; }", test: 'a blow dodged in the last moment does not hurt, and the next one counts double' },
+    { name: 'mending costs nothing', file: 'js/fight.js', find: 'H.th -= 1; H.hp = Math.min(H.hpMax, H.hp + 35);', put: 'H.hp = Math.min(H.hpMax, H.hp + 35);', test: 'a thread mends: not without one, and not without a scratch' },
+    { name: 'a thread is spent on nothing', file: 'js/fight.js', find: 'if (H.th < 1 || H.hp >= H.hpMax || H.dead)', put: 'if (H.th < 1 || H.dead)', test: 'a thread mends: not without one, and not without a scratch' },
+    { name: 'free swing always with Dez', file: 'js/menu.js', find: 'TL.freeRun = { who: who, st: st };', put: "TL.freeRun = { who: 'dez', st: st };", test: 'free swing: the hero and the city you pick, and the story is left where it was' },
+    { name: 'free swing loses the save point', file: 'js/menu.js', find: 'if (num) { TL.save.cpc = id; TL.save.cp = cp || 0; TL.writeSave(); }', put: 'TL.save.cpc = num ? id : 0; TL.save.cp = cp || 0; TL.writeSave();', test: 'free swing: the hero and the city you pick, and the story is left where it was' },
+    { name: 'the keys change no hero', file: 'js/mates.js', find: "if (In.pressed(k)) Tm.swap(['marlow', 'dez', 'pip'][i]);", put: '', test: 'chapter 4: 1, 2 and 3 change the hero, and all three together only with full lines' },
+    { name: 'all three together whenever you like', file: 'js/mates.js', find: "if (Tm.k < 1 && !force) { TL.emit('notYet'); return; }", put: '', test: 'chapter 4: 1, 2 and 3 change the hero, and all three together only with full lines' },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused) { TL.Cam.turn(In.look); acc += dt;', put: '{ TL.Cam.turn(In.look); acc += G.paused ? real : dt;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(TL.save));', put: '' },
   ],

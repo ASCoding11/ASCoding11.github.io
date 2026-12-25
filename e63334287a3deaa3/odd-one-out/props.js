@@ -137,33 +137,57 @@ window.PHLook = function (THREE, S, H) {
   { const names = Object.keys(PRINTS).sort((a, b) => PRINTS[b][1] - PRINTS[a][1]); let x = PAD, y = PAD, rowH = 0; for (const n of names) { const [w, h] = PRINTS[n]; if (x + w + PAD > SIZE) { x = PAD; y += rowH + PAD * 2; rowH = 0; } RECT[n] = [x, y, w, h]; x += w + PAD * 2; rowH = max(rowH, h); } rows = y + rowH + PAD; }
   const SHEET = [SIZE, rows <= 1024 ? 1024 : 2048];
   let tex = null, page = null, dpr = 1;
-  const drawSheet = () => {
+  const drawSheet = function* () {   // a step at a time: each yield is a place to stop
     const x = page.getContext('2d'); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, page.width, page.height); x.imageSmoothingEnabled = false;
-    for (const n in PRINTS) { const [a, b, w, h] = RECT[n], c = cv(Math.ceil(w * dpr), Math.ceil(h * dpr)), q = c.getContext('2d'); q.scale(dpr, dpr); PRINTS[n][2](q, w, h); 
+    for (const n in PRINTS) { const [a, b, w, h] = RECT[n], c = cv(Math.ceil(w * dpr), Math.ceil(h * dpr)), q = c.getContext('2d'); q.scale(dpr, dpr); PRINTS[n][2](q, w, h);
       // its edge is smeared outward, so a print seen from far away does not pick up its neighbours' colours
-      const A = a * dpr, B = b * dpr, W = c.width, HH = c.height, p = PAD * dpr * .9; x.drawImage(c, 0, 0, 1, HH, A - p, B, p, HH); x.drawImage(c, W - 1, 0, 1, HH, A + W, B, p, HH); x.drawImage(c, 0, 0, W, 1, A, B - p, W, p); x.drawImage(c, 0, HH - 1, W, 1, A, B + HH, W, p); x.drawImage(c, A, B); }
+      const A = a * dpr, B = b * dpr, W = c.width, HH = c.height, p = PAD * dpr * .9; x.drawImage(c, 0, 0, 1, HH, A - p, B, p, HH); x.drawImage(c, W - 1, 0, 1, HH, A + W, B, p, HH); x.drawImage(c, 0, 0, W, 1, A, B - p, W, p); x.drawImage(c, 0, HH - 1, W, 1, A, B + HH, W, p); x.drawImage(c, A, B); yield; }
   };
-  // the sheet's texture (small: half size, for phones). Drawn again once the site's fonts have loaded
-  const atlas = (small) => {
-    if (tex) return tex; dpr = small ? .5 : 1; page = cv(SHEET[0] * dpr, SHEET[1] * dpr); drawSheet(); tex = new THREE.CanvasTexture(page); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8;
-    const f = document.fonts; if (f && f.load) Promise.all([f.load('400 40px Bungee'), f.load('900 40px Nunito')]).then(() => { drawSheet(); tex.needsUpdate = true; }).catch(() => {}); return tex;
+  // the site's fonts are asked for straight away; if they come after the sheet was drawn, it is drawn again (a little at a time)
+  let inked = false; const f = document.fonts, fonts = f && f.load ? Promise.all([f.load('400 40px Bungee'), f.load('900 40px Nunito')]).then(() => { inked = true; }).catch(() => {}) : null;
+  const again = () => { const it = drawSheet(), go = () => { const t = performance.now(); do if (it.next().done) { tex.needsUpdate = true; if (H.fresh) H.fresh(); return; } while (performance.now() - t < 6); setTimeout(go, 0); }; go(); };
+  // the sheet's texture (small: half size, for phones), all at once or in steps
+  const atlasSteps = function* (small) {
+    if (tex) return; dpr = small ? .5 : 1; page = cv(SHEET[0] * dpr, SHEET[1] * dpr); const late = !inked; yield* drawSheet(); if (tex) return;
+    tex = new THREE.CanvasTexture(page); tex.encoding = THREE.sRGBEncoding; tex.anisotropy = 8; if (late && fonts) fonts.then(again);
   };
+  const atlas = (small) => { for (const _ of atlasSteps(small)); return tex; };
 
   // ---------- making a drawing ----------
-  const I4 = new THREE.Matrix4(), I3 = new THREE.Matrix3(), col = new THREE.Color();
+  const col = new THREE.Color(), inks = new Map();
+  const ink = (c) => { let k = inks.get(c); if (!k) { col.set(c).convertSRGBToLinear(); k = [col.r, col.g, col.b]; if (typeof c === 'string') inks.set(c, k); } return k; };   // a colour as light, worked out once
+  // a shape g added to k with a pattern on it: the same as S.bake(k, S.finish(g), ...) in shapes.js, without the turning and stretching, which nothing here uses
+  const f32 = Math.fround; let spot0 = new Int32Array(1 << 15), spot1 = new Int32Array(1 << 15), lap = 0;
+  const lay = (k, g, tile, sh) => {
+    const P = g.P, N = g.N, U = g.U, I = g.I, H = g.H, p = k.p, n = k.n, u = k.u, ix = k.i, base = p.length / 3; let count = 0; lap++;
+    if (P.length / 3 * 16 > spot0.length) { spot0 = new Int32Array(P.length * 8); spot1 = new Int32Array(P.length * 8); }
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ax = P[a], ay = P[a + 1], az = P[a + 2], ux = P[b] - ax, uy = P[b + 1] - ay, uz = P[b + 2] - az, vx = P[c] - ax, vy = P[c + 1] - ay, vz = P[c + 2] - az, nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+      const x = abs(nx), y = abs(ny) * 1.02, z = abs(nz) * 1.01; if (x + y + z < 1e-12) continue;
+      const how = H[t / 3], f = how === 2 ? 12 : (y >= x && y >= z ? (ny > 0 ? 2 : 3) : z >= x ? (nz > 0 ? 4 : 5) : (nx > 0 ? 0 : 1)) + how * 6;
+      for (let e = 0; e < 3; e++) {
+        const q = I[t + e], at = q * 16 + f; let j = spot1[at];
+        if (spot0[at] !== lap) {
+          spot0[at] = lap; j = spot1[at] = count++; const X = f32(P[q * 3]), Y = f32(P[q * 3 + 1]), Z = f32(P[q * 3 + 2]), A = f32(N[q * 3]), B = f32(N[q * 3 + 1]), C = f32(N[q * 3 + 2]), l = 1 / (Math.sqrt(A * A + B * B + C * C) || 1); p.push(X, Y, Z); n.push(A * l, B * l, C * l);
+          if (f === 12) u.push(f32(U[q * 2]), f32(U[q * 2 + 1]));
+          else { const d = f % 6, s = d === 0 ? -Z / tile : d === 1 ? Z / tile : d === 5 ? -X / tile : X / tile, w = d < 2 || d > 3 ? Y / tile : d === 2 ? -Z / tile : Z / tile; if (f > 5) u.push(w + sh, s + sh * .7); else u.push(s + sh, w + sh * .7); }
+        }
+        ix.push(base + j);
+      }
+    }
+  };
   class Look {
     constructor(fh) { this.by = new Map(); this.fh = fh || .12; }
     // one piece: m material, c colour, fn(g) makes it. o.k: brighter or darker (a number, or a function of the place); o.flat: no darkening near the floor
     add(m, c, fn, o) {
       o = o || {}; const g = S.G(); fn(g); const def = MATS[m]; let k = this.by.get(m); if (!k) this.by.set(m, k = { p: [], n: [], u: [], c: [], i: [] }); if (!g.I.length) return this;
       const from = k.p.length / 3;
-      if (def.tile) S.bake(k, S.finish(g), I4, I3, null, def, o.shift || 0);
-      else { for (const v of g.P) k.p.push(v); for (const v of g.N) k.n.push(v); const R = o.rect; if (R) { const [a, b, w, h] = RECT[R]; for (let i = 0; i < g.U.length; i += 2) k.u.push((a + clamp(g.U[i], 0, 1) * w) / SHEET[0], 1 - (b + (1 - clamp(g.U[i + 1], 0, 1)) * h) / SHEET[1]); } else for (const v of g.U) k.u.push(v); for (const i of g.I) k.i.push(from + i); }
-      const lit = m === 'pvLit' || m === 'pvScreen' || o.flat, P = k.p, N = k.n, fh = this.fh, many = typeof c === 'function';
-      col.set(many ? '#ffffff' : c).convertSRGBToLinear(); let R = col.r, G = col.g, B = col.b;
-      for (let i = from; i < P.length / 3; i++) {
-        const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], ny = N[i * 3 + 1]; let s = lit ? 1 : (ny < -.55 ? .72 : 1) * (fh < 0 ? 1 : .66 + .34 * smooth(-.01, fh, y)); if (o.k != null) s *= typeof o.k === 'function' ? o.k(x, y, z, N[i * 3], ny, N[i * 3 + 2]) : o.k;
-        if (many) { col.set(c(x, y, z)).convertSRGBToLinear(); R = col.r; G = col.g; B = col.b; } k.c.push(R * s, G * s, B * s);
+      if (def.tile) lay(k, g, def.tile, o.shift || 0);
+      else { const add = (to, a) => { for (let i = 0; i < a.length; i++) to.push(a[i]); }; add(k.p, g.P); add(k.n, g.N); const R = o.rect; if (R) { const [a, b, w, h] = RECT[R]; for (let i = 0; i < g.U.length; i += 2) k.u.push((a + clamp(g.U[i], 0, 1) * w) / SHEET[0], 1 - (b + (1 - clamp(g.U[i + 1], 0, 1)) * h) / SHEET[1]); } else add(k.u, g.U); const I = g.I, ix = k.i; for (let i = 0; i < I.length; i++) ix.push(from + I[i]); }
+      const lit = m === 'pvLit' || m === 'pvScreen' || o.flat, P = k.p, N = k.n, C = k.c, fh = this.fh, many = typeof c === 'function', by = o.k, fn1 = typeof by === 'function', end = P.length / 3; let R = 1, G = 1, B = 1; if (!many) [R, G, B] = ink(c);
+      for (let i = from; i < end; i++) {
+        const x = P[i * 3], y = P[i * 3 + 1], z = P[i * 3 + 2], ny = N[i * 3 + 1]; let s = lit ? 1 : (ny < -.55 ? .72 : 1) * (fh < 0 ? 1 : .66 + .34 * smooth(-.01, fh, y)); if (by != null) s *= fn1 ? by(x, y, z, N[i * 3], ny, N[i * 3 + 2]) : by;
+        if (many) { const q = ink(c(x, y, z)); R = q[0]; G = q[1]; B = q[2]; } C.push(R * s, G * s, B * s);
       }
       return this;
     }
@@ -884,7 +908,7 @@ window.PHLook = function (THREE, S, H) {
   };
 
   return {
-    S, MATS, atlas, RECT, prints: Object.keys(PRINTS), has: (id) => !!D[id], ids: Object.keys(D),
+    S, MATS, atlas, atlasSteps, RECT, prints: Object.keys(PRINTS), has: (id) => !!D[id], ids: Object.keys(D),
     // moved: how far index.html shifted the plain parts [x, z], if it did
     make(id, hi, moved) { if (!D[id]) return null; const was = S.hi; S.hi = !!hi; const L = new Look(); try { D[id](L); } finally { S.hi = was; } if (moved) for (const b of L.by.values()) for (let i = 0; i < b.p.length; i += 3) { b.p[i] += moved[0]; b.p[i + 2] += moved[1]; } return L.done(); },
     kit: { Look, blend, spot, fuzz, ball, pic, wrap, axle, stud, sheet, ripple, leaves, squircle, four, D },

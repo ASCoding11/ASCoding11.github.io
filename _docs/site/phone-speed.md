@@ -2,6 +2,9 @@
 
 `.claude/scripts/phone-speed/` · [All notes](../../README.md)
 
+**On hold (owner decision, December 2026): games are measured and tested on a computer only for now, and phones are all tested
+later.** The numbers that count now are in [Computer speed](computer-speed.md). The scripts still do a phone with `ON=phone` in front.
+
 How fast every public game opens and runs on a slow phone, what was wrong with the slowest ones, and the check that
 fails if a fixed one gets slow or heavy again. Boostball and the previews on the admin page are left out (December 2026:
 other work is going on there).
@@ -12,7 +15,7 @@ saver all differ, and iPhones run Safari, not Chrome.
 
 ## How it is measured
 
-`node .claude/scripts/phone-speed/measure.mjs <game>` (and `--memory`, `--all`, `--out folder`, `--shots folder`). Every
+`ON=phone node .claude/scripts/phone-speed/measure.mjs <game>` (and `--memory`, `--all`, `--out folder`, `--shots folder`). Every
 game goes through the same steps:
 
 - **The phone:** headless Chrome at 360 × 740 with a 2x screen (turned sideways for the games played that way), touch,
@@ -38,11 +41,11 @@ game goes through the same steps:
 **Points** (`score` in `report.mjs`) put the games in order, worst for a player first: up to 20 for waiting past
 3 seconds, 20 for slow frames, 12 for heavy drawing, 8 for freezes, 8 for holding a lot of memory and 10 for memory that grows.
 
-`profile.mjs load|play|heap <game>` shows which files and functions the time and memory go to. Look there before changing anything.
+`ON=phone node .claude/scripts/phone-speed/profile.mjs load|play|heap <game>` shows which files and functions the time and memory go to. Look there before changing anything.
 
 ## The check
 
-`node .claude/scripts/phone-speed/check.mjs` fails when a fixed game gets slow or heavy again. Without a name it looks at
+`ON=phone node .claude/scripts/phone-speed/check.mjs` fails when a fixed game gets slow or heavy again. Without a name it looks at
 the fixed games the branch touches (a shared script counts for every fixed game that loads it); `--all` does every one. Run it
 before opening a pull request that touches one of them. Its limits are in `budgets.json`, a little above how each game was after
 its fix.
@@ -54,7 +57,7 @@ takes over a fixed sum. Then it plays the game on a screen of 12, 30, 60 and 144
 clock (`clock` in `games.mjs`): they must agree within 4%.
 
 If it fails, find what got heavier (`profile.mjs`) and fix that. Only when the new weight is worth it, write new limits with
-`check.mjs --set <game>` and say so in the pull request.
+`ON=phone … check.mjs --set <game>` and say so in the pull request.
 
 ## Before and after
 
