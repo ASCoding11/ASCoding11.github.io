@@ -361,6 +361,7 @@ kbd{display:inline-block;min-width:22px;padding:2px 6px;margin:0 1px;border:1px 
 .lvt th:first-child,.lvt td:first-child{text-align:left}
 .lvt td{padding:8px 6px;text-align:right;border-top:1px solid var(--line);color:var(--ink-2)}
 .lvt td b{color:var(--ink)}
+@media (max-width:380px){.lvt th{letter-spacing:.02em;padding:4px 3px}.lvt td{padding:8px 3px}}
 .cd{font:700 24px var(--f-d);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .foot{margin:16px 0 0;font:400 12.5px/1.5 var(--f-u);color:var(--ink-3)}
 .foot a{color:var(--ink-3)}
@@ -577,7 +578,7 @@ function modal(title, body) {
   tick();
   return m;
 }
-function closeModal() { if (openModal) { openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} tick(); } }
+function closeModal() { if (openModal) { const lb = $('lbHold'); if (openModal.contains(lb)) { lb.hidden = true; document.body.appendChild(lb); } openModal.remove(); openModal = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} tick(); } }
 function copyText(t) {
   function fallback() {
     const a = h('textarea', { readonly: '', style: 'position:fixed;left:-9999px;top:0' }); a.value = t; document.body.appendChild(a); a.select();
@@ -639,6 +640,7 @@ function openStats() {
       shareOk ? h('button', { class: 'cta', html: ICONS.share + '<span>Share</span>', onclick: share }) : null])
   ]);
   modal('Statistics', body);
+  const lb = $('lbHold'); if (lb.querySelector('#brlb-open')) { body.appendChild(lb); lb.hidden = false; }   // the Ranked | Unranked switch lives here (closeModal puts it back)
   clearInterval(cdTimer); cdTimer = setInterval(() => { const c = $('cd'); if (!c) { clearInterval(cdTimer); return; } c.textContent = countdown(); }, 1000);
 }
 function setRow(key, label, sub) {
@@ -670,7 +672,7 @@ $('helpBtn').addEventListener('click', openHelp);
 $('statsBtn').addEventListener('click', openStats);
 $('setBtn').addEventListener('click', openSettings);
 // The Leaderboard: stats.js puts its button in the hidden #lbHold (data-board-in), and the trophy in the top bar presses it,
-// so nothing sits over the board or the number pad.
+// so nothing sits over the board or the number pad. The whole row, with the Ranked | Unranked switch, shows at the end of Statistics.
 const lbBtn = $('lbBtn');
 lbBtn.addEventListener('click', () => { const b = document.getElementById('brlb-open'); if (b) b.click(); });
 function lbReady() { lbBtn.hidden = !document.getElementById('brlb-open'); }
