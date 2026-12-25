@@ -137,8 +137,6 @@ pinchy
 shary bobbins
 rex banner
 
-[deep]
-
 [add]
 # ---- spellings and short names for the regulars
 homer simpson|homer simson|homer thompson|mr plow|mr x|homer the dad|pie man|homr
@@ -274,13 +272,13 @@ shary bobbins|sherry bobbins
 fallout boy|fall out boy
 # ---- the family's pets and relatives
 She's the Fastest|shes the fastest
-Laddie
-Strangles
-Coltrane|snowball iv|snowball 4
-Princess|lisas pony|princess the pony
+Laddie|laddie the dog
+Strangles|strangles the snake
+Coltrane|snowball iv|snowball 4|coltrane the cat
+Princess|lisas pony|princess the pony|princess the horse
 Chirpy Boy and Bart Junior|chirpy boy|bart junior|bart jr
 Nibbles|nibbles the hamster
-Bobo|bobo the bear|mr burns teddy bear|burns teddy bear
+Bobo|bobo the bear|mr burns teddy bear|burns teddy bear|mr burns teddy bear bobo
 The Hounds|mr burns hounds|burns hounds|the hounds of mr burns
 Hugh Parkfield
 Zia Simpson|zia
@@ -325,7 +323,7 @@ Frankie the Squealer|frankie
 Don Vittorio DiMaggio|don vittorio
 Molloy|the cat burglar|cat burglar|springfield cat burglar
 Ms Botz|lucille botzcowski|babysitter bandit|the babysitter bandit|miss botz
-Don Brodka
+Don Brodka|brodka
 Freddy Quimby
 Bob Arnold|congressman bob arnold
 Birch Barlow
@@ -367,12 +365,12 @@ Gavin
 Grady
 Julio
 Kitenge
-Lugash
+Lugash|coach lugash|lugash the gym teacher
 Poor Violet|violet
 Frank Ormand|the pretzel man|pretzel man
 Dr Velimirovic
-Mr Honeybunny
-Apu's Octuplets|the octuplets|octuplets
+Mr Honeybunny|mister honeybunny
+Apu's Octuplets|the octuplets|octuplets|nahasapeemapetilon octuplets
 Abe Simpson|Abraham Simpson
 Carl Carlson
 Barney Gumble
@@ -395,9 +393,7 @@ Kearney Zzyzwicz
 Dolph Starbeam
 Gary Chalmers
 Joe Quimby|Diamond Joe Quimby
-Anthony D'Amico
 Snake Jailbird
-Barry Duffman
 Pedro Chespirito
 Doris
 Elizabeth Hoover
@@ -408,10 +404,6 @@ Marvin Monroe
 Mrs Krabappel
 Superintendent Gary Chalmers
 Snowball II
-Coltrane the cat
-Laddie the dog
-Strangles the snake
-Bart's elephant Stampy
 Lil' Lisa|Lil Lisa
 Bartman
 Lisa Lionheart
@@ -421,48 +413,29 @@ Evil Homer
 Max Power
 Ray Patterson
 Mona Penelope Simpson
-Dr Hibbert's wife|Bernice
 Elizabeth Hibbert
-Ms Pommelhorst
-Lindsay Naegle
 Hugo Simpson
 Herbert Powell
 Bea Simmons
-Jub Jub the iguana
 Lord Thistlewick
-Mr Burns' teddy bear Bobo
-Lugash the gym teacher
-Sherri and Terri Mackleberry
 Francine Rhenquist
-Sideshow Cecil
-Gabbo the puppet
 Dr Nick Riviera
-Rainier
 McBain
 Captain McCallister
 Frink
 Mr Largo
 Reverend Timothy Lovejoy
-Lou the cop
-Eddie the cop
-Akira the waiter
 Gloria Jailbird
 Jenny the vegetarian
 Judge Roy Snyder
 Constance Harm
-Louie the mobster
 J Loren Pryor
-Nahasapeemapetilon octuplets
 Lunchlady Dora
 Kumiko Nakamura
 Jasper Beardly
 Professor Frink Sr
-Dr Pryor
 Gunter and Ernst
-Coach Lugash
 Tabitha Vixx
-Lurlene
-Brodka
 Armin Tamzarian
 Snowball I
 Snowball III
@@ -470,26 +443,19 @@ Orville J Simpson
 Jenda
 Cesar and Ugolin
 Adil Hoxha
-Gil the salesman
 Legs and Louie
 Doug the nerd
 Martha Prince
 Martin Prince Sr
 Lester and Eliza
-Fat Tony D'Amico
 Marion Anthony D'Amico
-Lou the policeman
 Captain Bonita De Wolf
-Llewellyn Sinclair
-Llewelyn Sinclair
+Llewellyn Sinclair|llewelyn sinclair
 Jacques the bowler
 Krusty the Klown
-Herschel Shmoikel Pinchas Yerucham Krustofsky
 Bartholomew JoJo Simpson
 Lisa Marie Simpson
-Margaret Simpson
 Homer Jay Simpson
-Nedward Flanders
 Edna Krabappel Flanders
 Jebediah Obadiah Zachariah Jedediah Springfield
 Martha Quimby
@@ -502,7 +468,6 @@ The Collector
 King Snorky
 Marge Bouvier
 Tipsy McStagger
-Pimple faced kid
 Anoop
 Gheet
 Uma
@@ -518,7 +483,7 @@ Veronica
 Griff McDonald
 Dr Wolfe
 Zombie Flanders
-Krusty doll
+Krusty doll|evil krusty doll|evil krusty
 Linguo
 Jamshed
 Homer's brain
@@ -528,6 +493,53 @@ Dubya Spuckler
 Cooder
 Shelbyville Milhouse
 Shelbyville Bart
+edna krabappel|crabapple|miss krabappel|miss crabapple|barts teacher|mrs crabtree
+dr hibbert|hibbert|doctor hibert
+helen lovejoy|helen
+mona simpson|grandma from the simpsons
+Rich Texan|tex o hara
+Jacqueline Bouvier|jacqueline
+Rabbi Krustofsky|rabbi
+reverend lovejoy|reverend|the reverend|the priest
+groundskeeper willie|willie the groundskeeper|janitor
+troy mcclure|troy
+lenny|lennie
+carl|karl carlson
+chief wiggum|chief wiggins|police chief|the police chief
+ralph wiggum|ralph wiggins
+krusty the clown|the clown|clown
+apu|apoo|abu
+comic book guy|comic book man
+duffman|duff|the duff beer guy|duff beer guy|barry duffman
+Lyle Lanley|the monorail guy|monorail guy|monorail man
+kent brockman|news guy|the news anchor|news reporter
+barney|drunk guy
+smithers|waylon smithers junior|wayland smithers|weyland smithers
+sideshow bob|side show bob terwilliger
+milhouse|milhaus
+maggie simpson|margaret simpson
+ned flanders|nedward flanders
+fat tony|anthony damico|fat tony damico
+superintendent chalmers|superintendent
+Lou|lou the cop|lou the policeman
+Eddie|eddie the cop
+Stampy|barts elephant stampy
+Lindsey Naegle|lindsay naegle
+Jub-Jub|jub jub the iguana
+Cecil Terwilliger|sideshow cecil
+Gabbo|gabbo the puppet
+Akira|akira the waiter
+Louie|louie the mobster
+Lurleen Lumpkin|lurlene
+gil|gil the salesman
+rainier wolfcastle|rainier
+sherri and terri|sherri and terri mackleberry
+Dr. J. Loren Pryor|dr pryor
+Squeaky Voiced Teen|pimple faced kid
+Blinky|the fish with three eyes
+Bernice Hibbert|dr hibberts wife
+hans moleman|mr moleman
+Mrs. Pommelhorst|ms pommelhorst
 
 [drop]
 # Real people who only appear as themselves, and a religious figure.
@@ -572,5 +584,4 @@ sophia mussolini
 mr snrub
 plow king
 c w mcallister
-
-[show]
+mr moleman

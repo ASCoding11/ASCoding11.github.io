@@ -50,18 +50,11 @@ latvia
 kazakhstan
 bahrain
 
-[lure]
-# None: a closed set (see the note at Monaco).
-
 [gem]
 # The far end of the set: a yellow moon on blue, a red cross in the corner of a red flag, a yellow sun on red.
 palau
 tonga
 kyrgyzstan
-
-[deep]
-# Micronesia and North Macedonia are deep too (90): they are weight-2 answers that no line above names, so they
-# need no line here. With the three gems that is five of the 39 in the Abyss.
 
 [add]
 # England and Scotland are countries with their own two-colour flags (the red cross on white, the white saltire
@@ -92,9 +85,9 @@ kyrgyzstan|kirghizia|kirgistan|kyrgistan|kyrgyzistan|kirgyzstan|kyrgyztan|kyrgiz
 palau|republic of palau|palua|palao|pulau
 tonga|kingdom of tonga|tounga
 micronesia|micronisia|mircronesia|micronesa|mikronesia|micronessia
-
-[drop]
-# Nothing came from data: all 37 answers were written by hand, and every one is right.
-
-[show]
-# No changes.
+tonga|friendly islands
+micronesia|micronesea
+palau|pelau|pallau|belau
+bahrain|bahrane
+kyrgyzstan|krygystan|kyrgastan|krgyzstan|kirgizia
+singapore|singapur

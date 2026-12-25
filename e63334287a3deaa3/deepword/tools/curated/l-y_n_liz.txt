@@ -36,10 +36,10 @@ Liza Snyder
 Liza Tarbuck
 Lizzie Borden
 Lizzie Velasquez
-Lizzie Yarnold
+Lizzie Yarnold|lizzy yarnold
 Lizzie Armitstead
-Elizabeth Holmes
-Elizabeth Smart
+Elizabeth Holmes|liz holmes
+Elizabeth Smart|liz smart
 Elizabeth Bathory|elizabeth báthory|erzsebet bathory
 Elizabeth Vargas
 Elizabeth Berkley
@@ -75,20 +75,20 @@ Elizabeth Tudor
 Elizabeth Petrovna
 Elizabeth Christine of Brunswick
 Elisabeth of Valois|elizabeth of valois
-Elisabeth of Bavaria Queen of Belgium
+Elisabeth of Bavaria Queen of Belgium|queen elizabeth of belgium|queen elisabeth of belgium
 Princess Elisabeth of Belgium|princess elisabeth duchess of brabant
 Elisabeth Shue
-Elisabeth Hasselbeck
+Elisabeth Hasselbeck|elizabeth hasselbeck
 Elisabeth Sladen
 Elisabeth Bergner
 Elisabeth Rehn
-Elisabeth Elliot
+Elisabeth Elliot|elizabeth elliot
 Elisabeth Waterston
 Elisabeth Harnois
 Elisabeth Vigee Le Brun|élisabeth vigée le brun|elisabeth vigee lebrun
 Elisabeth Borne|élisabeth borne
 Elisabeth Badinter
-Elisabeth Murdoch
+Elisabeth Murdoch|elizabeth murdoch
 Elisabeth Pahtz
 Elisabeth Seitz
 Elisabeth Gorgl
@@ -155,7 +155,7 @@ Bethany Cosentino
 Bethany Antonia
 Bethenny Frankel
 Betsy DeVos
-Betsey Johnson
+Betsey Johnson|betsy johnson
 Betsy Brandt
 Betsy Palmer
 Betsy King
@@ -191,14 +191,13 @@ Betty Lynn
 Betty Clooney
 Betty Aberlin
 Betty Hemings
-Betty Parris
+Betty Parris|elizabeth parris
 Betty Washington Lewis
 Betty Zane
 Bette Bourne
 Betty Driver
 Betty Marsden
 Betty Jackson
-Queen Elisabeth of Belgium
 Princess Elizabeth of Yugoslavia
 Elizabeth Harrower
 Elizabeth Jolley
@@ -265,3 +264,40 @@ Liz Saville Roberts
 Liz Ann Sonders
 Liz Claman
 Elizabeth Mann Borgese
+Elizabeth Jennings Graham
+Elizabeth Packard
+Elizabeth Proctor
+Elizabeth Macarthur
+Saint Elizabeth, mother of John the Baptist|elizabeth mother of john the baptist
+Elizabeth Sung
+Elizabeth Cappuccino
+Elizabeth Ludlow
+Eliza Orlins
+Lizzy Musi
+Liz Watson
+Queen Elizabeth II|queen elizabeth the second|queen elizabeth 2|the queen|elizabeth the second|elizabeth ii of england|queen elizabeth ii of england|queen lizzie|queen liz|elizabeth ii
+Elizabeth I|elizabeth the first|queen elizabeth the first|queen elizabeth 1|good queen bess|the virgin queen|elizabeth i of england|queen bess
+Queen Elizabeth the Queen Mother|queen mother|the queen mother|the queen mum|queen mum
+Eliza Schuyler Hamilton|eliza schuyler|elizabeth schuyler|elizabeth schuyler hamilton|elizabeth hamilton
+Elisabeth Moss|elizabeth moss
+Elisabeth of Austria|sissi|sisi|empress sisi|empress elisabeth|empress elizabeth|empress sissi
+Lizzy McAlpine|lizzie mcalpine
+Lizzy Caplan|lizzie caplan
+Elizabeth Freeman|mum bett
+Elizabeth Siddal|lizzie siddal
+Elizabeth Jagger|lizzy jagger
+Elizabeth Kenny|sister elizabeth kenny
+Elisabeth Kübler-Ross|elizabeth kubler ross
+Elizabeth Warren|liz warren
+Elizabeth Banks|liz banks
+Bette Davis|bett davis
+Elizabeth Shue|elisabeth shoe
+Elizabeth Bowes-Lyon|bowes lyon
+
+[drop]
+betty
+elizabeth ii
+elizabeth i of england
+elizabeth schuyler hamilton
+Elizabeth of Schönau|elizabeth
+Elizabeth Carter|eliza

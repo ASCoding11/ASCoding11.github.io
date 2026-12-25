@@ -31,6 +31,27 @@ Mickey Mouse pancakes
 Sour worms
 Cat cookies
 Animal cookies
+Mickey Mouse ice cream bar
+SpongeBob popsicle
+Penguin biscuits
+--- 30
+Imitation crab
+Toad in the hole
+Dragonfruit
+Teddy bear toast
+Gummy snakes
+Chicken fried steak
+Turtle brownies
+Chocolate frog
+Percy Pigs
+Crab apple
+Buffaloberry
+Chili dog
+Horseradish
+Crab Rangoon
+Jelly snakes
+Chocolate reindeer
+Gooseberry
 
 [gem]
 Koala's March
@@ -54,11 +75,10 @@ Colomba|Easter dove cake|colomba pasquale
 Cavallucci
 Agnello pasquale|marzipan lamb
 Marzipan pig|Glücksschwein|lucky pig marzipan
-Sugar mouse|sugar mice|marzipan mouse
 Marzipan frog
-Bee sting cake|Bienenstich
+Bee sting cake|Bienenstich|bee sting
 Bärentatzen|bear paws cookies|bear paw cookies
-Schweineohren|pig's ears pastry|palmier|orejas
+Schweineohren|pig's ears pastry|palmier|orejas|pigs ears|pig ears
 Kalter Hund
 Mock turtle soup
 Mock duck
@@ -75,18 +95,13 @@ Djungelvrål
 Katjes|licorice cats
 Lakritz Schnecken|licorice snails
 Haribo Twin Snakes
-Haribo Frogs
-Haribo Dinosaurs
-Haribo Starmix
-Black Forest Gummy Bears
-Albanese gummy bears
 Gummy bunnies
 Gummy bats
 Gummy mice
 Gummy starfish
 Gummy centipede
 Gummy unicorns
-Gummy bugs
+Gummy bugs|bug gummies
 Giant gummy bear
 Gummy fish
 Gummy ducks
@@ -96,10 +111,10 @@ Frogs Alive
 Freddo|Freddo Frog
 Caramello Koala
 Animal Bar
-Lindt Gold Bunny|Lindt bunny
+Lindt Gold Bunny|Lindt bunny|gold bunny
 Lindt Teddy
 Lindt Reindeer
-Cadbury Caramel Bunny|Caramel Bunny
+Cadbury Caramel Bunny|Caramel Bunny|cadbury bunny
 Reese's Peanut Butter Bunny|Reese's bunny
 Kinder Happy Hippo|Happy Hippo
 Kinder Pingui
@@ -114,8 +129,6 @@ Shark Bites
 Sharkies
 Dunkaroos
 Tiger's Milk bar
-Circus animal cookies|frosted animal crackers|Mother's circus animals
-Barnum's Animals|Barnum's animal crackers
 Snackimals
 Cheddar Bunnies
 Bunny mac and cheese|Annie's bunny pasta
@@ -230,12 +243,12 @@ Alligator pear
 Monkey orange
 Elephant apple
 Turkey berry
-Ladybird cake
+Ladybird cake|ladybug cake|ladybug cookies|ladybug cupcakes
 Mouse cake
 Owl cake
 Pig cake
 Panda cake
-Bear cake
+Bear cake|teddy bear cake
 Turtle cupcakes
 Chocolate chick
 Chocolate hedgehog
@@ -245,8 +258,6 @@ Chocolate bear
 Chocolate penguin
 Chocolate duck
 Bear biscuits
-Animal biscuits
-Zoo biscuits
 Iced animals
 Bunny crackers
 Butterfly cookies
@@ -266,6 +277,55 @@ Snake bread
 Octopus bread
 Bunny bread
 Pig bread
-Teddy bear cake
 Caterpillar cake
 Snail bread
+Mickey Mouse ice cream bar|mickey bar|mickey ice cream|mickey ice cream bar|mickey mouse ice cream
+Mickey waffles|mickey mouse waffles|mickey waffle
+SpongeBob popsicle|sponge bob popsicle|spongebob ice cream|spongebob ice cream bar
+Sonic popsicle|sonic ice cream|sonic the hedgehog ice cream
+Ninja Turtle ice cream|ninja turtle popsicle|ninja turtle ice cream bar
+Pink Panther wafers|pink panther
+Tiny Teddies|tiny teddy
+Tiger prawns|tiger shrimp
+Grasshopper pie|grasshopper
+Chicken of the Sea
+Dove chocolate|dove bar
+Chocolate reindeer
+Dino nuggets|dinosaur chicken nuggets|dino chicken nuggets|dinosaur shaped nuggets|dinosaur shaped chicken nuggets|turkey dinosaurs
+Bird's nest soup|bird nest soup
+Cat's tongue cookies|cat tongues|langue de chat
+Koala's March|koala march|koala cookies|koalas
+Gummy sharks|shark gummies
+Puppy chow|monkey munch|puppy chow snack
+Butterfly pasta|bow tie pasta|bowtie pasta|butterfly noodles
+Goldfish|goldfish grahams|fish shaped crackers|fish crackers snack|pepperidge farm goldfish|fish crackers
+Animal crackers|zoo animal crackers|animal cracker|barnums animals|barnums animal crackers
+Teddy Grahams|teddy bear cookies|teddy bears|bear crackers|teddy crackers|teddy bear crackers|bear grahams
+Jelly snakes|snakes|sour snakes
+Chocolate mice|white mice|sugar mouse|sugar mice|marzipan mouse
+Trolli Sour Brite Crawlers|sour brite crawlers|gummy crawlers
+Haribo Goldbears|haribo|haribo gold bears|gold bears
+Worms and dirt|cup of dirt|worms in dirt|dirt cake
+Dino oatmeal|dinosaur oatmeal
+Gummy dinosaurs|dinosaur gummies|haribo dinosaurs
+Hello Panda|panda cookies
+Peeps|marshmallow peeps|peeps bunnies|peeps chicks|marshmallow chicks peeps|marshmallow bunnies|marshmallow chicks
+Teddy Bear bread|bear bread
+Snail pastry|cinnamon snail
+Puffins cereal|puffin cereal
+Swedish Fish|candy fish|fish candy|red fish|red fish candy
+Gummy bears|gummi bears|gummie bears|gummy bear candy|black forest gummy bears|albanese gummy bears
+Paw Patrol fruit snacks|paw patrol snacks
+Chocolate bunny|easter bunny chocolate|chocolate rabbit
+Animal cookies|mothers cookies|circus animal cookies|frosted animal crackers|mothers circus animals|animal biscuits|zoo biscuits
+Pigs in a blanket|pig in a blanket|pigs in blankets
+Hot dog|hot dogs|hotdogs
+Moose Tracks|moose track ice cream
+Bear claw|bear claws|bearclaw|bear claw donut
+Gummy frogs|haribo frogs
+
+[drop]
+pepperidge farm goldfish
+fish crackers
+marshmallow bunnies
+marshmallow chicks

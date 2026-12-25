@@ -35,6 +35,55 @@ Doctor
 Lamp
 Computer
 --- 30
+Bathroom
+Brochures
+Front desk
+Sign
+Carpet
+Wall
+Floor
+Blocks
+Stuffed animals
+Coloring books
+Crayons
+Newspaper
+Cartoons
+Crying baby
+Coughing person
+Coughing
+Elderly people
+Parents
+Pregnant woman
+Wheelchair
+Crutches
+Coats
+Purses
+Bandages
+Gloves
+Germs
+Scale
+Stethoscope
+Diplomas
+Calendar
+Radio
+Vase
+Rug
+Fan
+Security guard
+Business card
+Waiting room
+Janitor
+Remote
+Stickers
+Exit sign
+Mirror
+Snacks
+Scrubs
+Water bottles
+Bored people
+Stroller
+Printer
+Lobby
 
 [lure]
 Insurance card
@@ -52,15 +101,9 @@ Sliding glass window
 
 [add]
 Armchair
-Waiting chairs
-Row of chairs
-Plastic chairs
-Padded chairs
-Sofa
 Loveseat
 Magazine rack
 Magazine holder
-Old magazines
 Parents magazine
 Sports Illustrated
 Reader's Digest
@@ -70,16 +113,15 @@ Golf Digest
 Field and Stream
 Car magazine
 Cooking magazine
-Kids magazines
+Kids magazines|magazine for kids
 Health magazine
 Flyers
 Informational brochures
 Flu shot sign
-Vaccine poster
+Vaccine poster|vaccination poster
 Covid sign
 Mask dispenser
 Box of masks
-Box of tissues
 Kleenex
 Hand wipes
 Sanitizing wipes
@@ -89,17 +131,12 @@ Air purifier
 Humidifier
 Paper cone cups
 Keurig
-Tea bags
 Snacks
 Dum dums
 Peppermints
-Candy jar
 Goldfish
 Tropical fish
 Clownfish
-Fake flowers
-Artwork
-Framed pictures
 Landscape photos
 Photos of the doctors
 Staff photos
@@ -107,10 +144,7 @@ Doctor's diploma
 Medical license
 Awards
 Plaques
-Wall clock
 Digital clock
-Television screen
-Flat screen tv
 Health channel
 Hgtv
 Weather channel
@@ -123,30 +157,17 @@ Music playing
 Elevator music
 Background music
 Speaker
-Ceiling speaker
-Phone ringing
-Ringing phones
-Receptionist desk
-Check in desk
 Check out desk
-Glass partition
-Plexiglass shield
-Window to the front desk
-Sliding window
 Bell
 Service bell
 Sign in clipboard
 Pen cup
-Pens with flowers
-Pens taped to flowers
-Chained pen
 New patient forms
 Consent forms
-Hipaa form
+Hipaa form|privacy form
 Privacy notice
 Patient rights poster
-Copay sign
-Payment sign
+Payment sign|copay sign|payment due sign
 Credit card machine
 Card reader
 Cash
@@ -163,14 +184,12 @@ Qr code sign
 Kiosk
 Tablet for check in
 Ipad
-Computer screen
-Monitor
 Keyboard
 Fax machine
-Filing cabinet
+Filing cabinet|file cabinet
 File folders
 Medical charts
-Patient files
+Patient files|medical records|files|folder|folders|file
 Stack of papers
 Stapler
 Tape
@@ -179,37 +198,31 @@ Post its
 Desk calendar
 Telephone headset
 Headset
-Scrubs
-Nurses in scrubs
+Scrubs|nurses in scrubs|nurse uniform
 Medical assistant
 Front desk staff
 Office manager
-Doctor in a white coat
-White coat
+White coat|doctor in a white coat|doctors coat
 Stethoscope
 Lab coat
 Sick kids
 Kids playing
 Toddlers
-Crying kids
-Screaming baby
+Crying kids|crying kid
+Screaming baby|screaming kids|screaming child
 Baby in a car seat
 Newborn
 Grandparents
 Grandma
 Grandpa
 Teenager
-Teenagers on phones
-Pregnant women
 Person in a wheelchair
-Person with a cast
-Person with crutches
+Person with a cast|person with cast
 Person with a cough
 Person with a mask
-Someone reading
-Someone knitting
+Someone reading|people reading|person reading|reading
+Someone knitting|knitting
 Someone sleeping
-Someone on a laptop
 Someone eating
 Someone talking on the phone
 Someone filling out forms
@@ -231,39 +244,27 @@ Hangers
 Wet umbrellas
 Shoe mat
 Door chime
-Entrance door
-Glass door
 Doorbell
 Buzzer
-Exit door
 Fire exit sign
 Fire alarm pull
 Evacuation map
-Emergency lights
-Clock on the wall
-Wall art
 Mural of animals
-Kids corner
-Play area
+Kids corner|play area|kids area|childrens area|childrens corner
 Toy box
-Bead toy
 Wooden toys
 Jigsaw puzzle
 Duplo
 Toy trains
 Toy animals
 Toy dinosaurs
-Board books
-Kids books
-Children's books
+Children's books|kids books|board books|baby books
 Dr Seuss books
-Magazine for kids
 Coloring pages
 Markers
 Etch a sketch
 Magna doodle
 Rubik's cube
-Fidget toys
 Stress ball
 Bubble tube
 Rocking horse
@@ -280,22 +281,15 @@ Cartoons on tv
 Video game
 Game console
 Tablet for kids
-Height poster
 Growth chart
-Scale for weighing
-Weight scale
-Blood pressure cuff
 Pulse oximeter
 Thermometer gun
 Forehead thermometer
 Temperature check
 Screening questions
-Hand sanitizer station
-Sanitizer pump
 Gloves box
 Biohazard bin
 Paper towels
-Kleenex box
 Cough drops
 First aid poster
 Cpr poster
@@ -308,20 +302,10 @@ Brain poster
 Teeth poster
 Eye chart
 Snellen chart
-Ear model
-Skeleton model
-Model of a spine
-Model of a heart
-Model of a knee
-Nutrition poster
+Skeleton model|skeleton
 My plate poster
-Food chart
-Exercise poster
-Smoking poster
 Quit smoking poster
-Vaccination schedule
-Flu season poster
-Germs poster
+Flu season poster|flu poster
 Cover your cough sign
 Handwashing poster
 Allergy poster
@@ -331,8 +315,6 @@ Medicine ad
 Pharmaceutical posters
 Free samples
 Vitamin samples
-Toothbrushes
-Toothpaste samples
 Stickers for kids
 Prize box
 Treasure chest
@@ -353,12 +335,8 @@ Cork board
 Thank you cards
 Cards from patients
 Baby announcements
-Baby pictures
-Pictures of babies delivered
-Wall of babies
+Baby pictures|wall of babies|pictures of babies delivered
 Photo wall
-Fish tank filter
-Fish food
 Plant in the corner
 Ficus
 Peace lily
@@ -370,59 +348,37 @@ Silk plant
 Rubber plant
 Fiddle leaf fig
 Vase of flowers
-Candy dish
 Bowl of mints
-Fruit bowl
 Coffee station
 Water pitcher
-Mini fridge
-Microwave
 Snack machine
 Soda machine
-Change machine
-Charging cables
-Charging port
-Usb charger
-Wifi sign
-Wifi network
-Guest wifi
 Earbuds
 Headphones
 Laptops
-Books to read
 Novel
 Wall street journal
 Local newspaper
-Church bulletin
 Community board
 Advertisements
 Posters for clinical trials
-Clinical trial flyer
 Blood drive flyer
 Health fair flyer
 Support group flyer
 Mental health poster
-Suicide hotline sign
-Domestic violence poster
 Language line sign
-Interpreter sign
-Spanish signs
 Bilingual signs
 Translation services sign
 Sign language interpreter
-Hours sign
 Office hours
 Please wait to be called sign
-Please sign in sign
 Please silence your phone sign
 No food or drink sign
 No outside food sign
 No pets sign
 No weapons sign
 No smoking
-Late policy sign
 Cancellation policy sign
-Payment due sign
 Please have your insurance card ready
 Ring bell for service
 Social distancing sign
@@ -434,39 +390,29 @@ Well child waiting area
 Divider
 Partition
 Room divider
-Overhead lights
-Parking lot view
 Hallway to exam rooms
-Exam room doors
-Door to the back
+Exam room doors|door to the exam room
 Nurse calling your name
 Names being called
 Patient being called
 Doctor walking by
-Pharmaceutical rep
+Pharmaceutical rep|salesman
 Delivery person
 Mail carrier
 Packages
-Lab courier
 Janitor's cart
 Cleaning cart
 Mop
 Broom
 Vacuum
-Cleaning spray
-Smell of disinfectant
 Whispering
-Coughs
-Sneezes
-Sniffles
 Yawning
 Long wait
 Wait time sign
 Waitlist
 Number system
-Ticket number
+Ticket number|ticket machine|number|numbers|ticket
 Number display
-Buzzer pager
 Appointment slip
 Lab slip
 Referral form
@@ -495,24 +441,85 @@ Jacket
 Sweater
 Blanket
 Pillow
-Baby blanket
 Diaper bag
 Diapers
-Changing table
-Baby changing station
+Changing table|baby changing station|baby changing table
 Pacifier
 Baby bottle
 Sippy cup
-Snacks for kids
 Cheerios
 Goldfish crackers
 Juice box
 Teddy bear
-Blankie
 Baby carrier
 Car seat carrier
-High chair
-Nursing room
-Lactation room
-Breastfeeding sign
-Mother's room
+Nursing room|lactation room|mothers room
+Chairs|waiting chairs|row of chairs|plastic chairs|padded chairs|empty chairs|waiting room chairs|comfy chairs|uncomfortable chairs
+Couch|sofa
+Coughing|coughs|people coughing|cough
+Sneezing|sneezes|people sneezing
+Phone|ringing phones|phone ringing
+Blood pressure machine|blood pressure cuff
+Pregnant woman|pregnant women|pregnant lady|pregnant person|pregnant people
+Magazines|old magazines|magizines|magazene|mags
+Clock|clock on the wall|wall clock|clocks
+TV|flat screen tv|television screen|tv screen|tvs|telly|big screen tv
+Sliding glass window|plexiglass shield|glass partition|sliding window|window to the front desk|glass window|plexiglass|plastic shield|plastic screen
+Front desk|receptionist desk|check in desk|desk|receptionists desk
+Books|books to read
+Tissues|kleenex box|box of tissues|kleenex tissue|tissue
+Plants|fake flowers|tree|trees|plastic plants|plastic plant|flower pot
+Pictures|framed pictures|artwork|art|wall art|artwork on the wall
+Pen with a flower|pens with flowers|pens taped to flowers
+Pen on a chain|chained pen|pens on chains
+Hand sanitizer dispenser|hand sanitizer station|sanitizer pump
+Scale|weight scale|scale for weighing|weighing scale|scales
+Height chart|height poster
+Person with a broken arm|broken arm|someone with a broken arm
+Crutches|person with crutches
+Door|glass door|entrance door|exit door|door to the back|front door
+Lamp|overhead lights|emergency lights
+Candy bowl|candy jar|candy dish|jar of candy|bowl of candy
+Charging station|charging cables|charging port|usb charger|charger|phone charger
+Wi-Fi password sign|wifi sign|wifi network|guest wifi|wifi password|free wifi sign
+Computer|computer screen|monitor
+Opening hours sign|hours sign
+Bead maze|bead toy|bead roller coaster|wire toy|toy with beads
+People|sick person|people waiting|patient|others|other people|sick patients|ill people
+Kids|child|kid
+Elderly people|elderly|elderly person|old person
+Receptionist|secretary|receptionists|reception lady|front desk person|front desk lady
+Clipboard|papers|clip board|form|paper|clipboards|paper work
+News on tv|news|tv playing the news
+Toys|childrens toys|toy
+Hand sanitizer|sanitizer|hand gel|hand sanatizer
+People on their phones|people on phones|person on phone
+Electrical outlets|outlet|outlets|plug
+Diplomas|degrees|diploma|degree|doctors degree
+Sign-in sheet|list|sign in list|sign up sheet
+Person sleeping|man sleeping|sleeping person|people sleeping
+Medical history form|questionnaire|survey|health questionnaire
+Crying baby|crying|crying babies
+Parents|parent|mothers|mother|father
+Please wear a mask sign|mask sign
+Purses|bags|bag|handbag
+Check-in kiosk|self check in
+Doctor|physician|dr
+Water cooler|water machine|water jug|bottled water
+Fish tank|fishtank|fishes
+Bathroom|bathrooms|washroom
+Brochures|flyers and brochures|information leaflets|booklets|booklet|leaflet
+Crossword puzzle|puzzle|crossword|word search
+Hallway|corridor|hall
+Masks|face mask|mask
+Carpet|carpet floor
+Trash can|trash|garbage|rubbish bin
+Sick bag|vomit bag|throw up bag|barf bag
+Vomit|throw up|puke
+Nervous people|worried people|anxious people|nervous person
+Impatient people|angry people|annoyed people
+Suggestion box|feedback box
+Whiteboard
+Families|family
+Caregiver|carer
+Coughing person|person coughing

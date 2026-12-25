@@ -841,6 +841,8 @@ body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-co
     addEventListener('pagehide', () => { Net.gone = true; try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} }); addEventListener('pageshow', () => { if (Net.gone) { Net.gone = false; Net.back(); } });
     if (window.BackRoomLang && BackRoomLang.apply) { BackRoomLang.apply($('mp-lobby')); BackRoomLang.apply($('mp-over')); }
   }
+  /* the language was changed: what this file wrote itself is written again */
+  MP.relang = () => { MP.lk = ''; $('mp-safe').textContent = T('Protected'); $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); if (lkB) lkB.forEach((b) => { b.textContent = T('Locker'); }); if (MP.state !== 'match') lobby(); };
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests

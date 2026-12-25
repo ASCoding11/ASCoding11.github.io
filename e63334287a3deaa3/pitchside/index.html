@@ -102,6 +102,7 @@ body.touch #keys{display:none}
 #radar{position:absolute;left:50%;bottom:calc(46px + env(safe-area-inset-bottom));transform:translateX(-50%);width:200px;height:128px;border-radius:6px;background:rgba(9,20,14,.55);border:1px solid var(--line)}
 #touch{position:absolute;inset:0;pointer-events:none;display:none}
 body.touch #touch{display:block}
+#stick::before{content:'';position:absolute;inset:-22px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #stick{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(9,20,14,.42);border:2px solid rgba(246,248,242,.25);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(246,248,242,.35);border:2px solid rgba(246,248,242,.6)}
 #tb{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,auto);gap:9px;justify-items:center;align-items:end;pointer-events:auto}
@@ -297,6 +298,7 @@ body:not(.touch) .help .tc,.help span.tc,body.touch .help .nt{display:none}
 <div id="pause" class="screen" hidden>
   <div class="tw">
     <div style="font:64px/1 var(--f-d);letter-spacing:.05em">PAUSED</div>
+    <div data-pad-list hidden></div>
     <div class="col" style="margin-top:16px">
       <button class="btn pri" id="pResume" data-back>Resume</button>
       <button class="btn" id="pTeam">Team</button>
@@ -326,6 +328,7 @@ body:not(.touch) .help .tc,.help span.tc,body.touch .help .nt{display:none}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../modelkit.js"></script>
 <script>
 /*
@@ -1630,7 +1633,7 @@ function beginSP(kind, p, gx, so) {
     // a taker often shows which way he's going in his run-up: the better the side, the less he gives away
     S.tell = kind === 'pen' ? (Math.random() < [0.85, 0.7, 0.55][D().lvl - 1] ? Math.sign(c) : -Math.sign(c)) : 0;
   }
-  if (!G.auto) { G.charge = null; input.shoot = false; if (you) G.user = p.i; setHint(you ? kind === 'pen' ? 'Penalty: aim, then hold ' + btn('shoot') + ' and let go' : TOUCH ? 'Free kick: aim, CURL bends it, hold SHOOT' : 'Free kick: aim, ' + btn('curl') + ' to bend it, hold ' + btn('shoot') + ' to shoot, or ' + btn('pass') + ' to pass' : kind === 'pen' ? TOUCH ? 'Your keeper: hold the stick left or right to dive' : 'Your keeper: hold ' + (padOn ? 'the stick' : 'A or D') + ' the way you want to dive. Watch his run-up' : ''); G.hintT = 60; }
+  if (!G.auto) { G.charge = null; input.shoot = false; if (you) G.user = p.i; setHint(you ? kind === 'pen' ? 'Penalty: aim, then hold ' + btn('shoot') + ' and let go' : TOUCH && !PAD.on ? 'Free kick: aim, CURL bends it, hold SHOOT' : 'Free kick: aim, ' + btn('curl') + ' to bend it, hold ' + btn('shoot') + ' to shoot, or ' + btn('pass') + ' to pass' : kind === 'pen' ? TOUCH && !PAD.on ? 'Your keeper: hold the stick left or right to dive' : 'Your keeper: hold ' + (PAD.on ? 'the stick' : 'A or D') + ' the way you want to dive. Watch his run-up' : ''); G.hintT = 60; }
 }
 function stepSP(dt) {
   const S = G.sp, b = G.ball, p = S.p, k = S.k; S.t += dt;
@@ -2065,9 +2068,9 @@ function banner(t, s, cls) { $('bnT').textContent = t; $('bnS').textContent = s 
 function note(html, team) { if (G.title) return; const n = $('note'); n.innerHTML = '<u style="background:' + colours(team).c + '"></u>' + html; n.className = 'on'; noteT = 3.2; }
 function setHint(t) { $('hint').textContent = t; $('hint').hidden = !t; G.hintT = 6; }
 // the button for a job, by its name on whatever you're holding
-let padOn = false;
 const BTN = { pass: ['J', 'A', 'PASS'], through: ['L', 'Y', 'THRU'], lob: ['I', 'X', 'LOB'], shoot: ['K', 'B', 'SHOOT'], curl: ['Q or E', 'LB or RB', 'CURL'], skill: ['F', 'RS', 'SKILL'] };
-const btn = (n) => BTN[n][TOUCH ? 2 : padOn ? 1 : 0];
+const padSays = (t) => t.replace(/\b(A|B|X|Y|LB|RB|LT|RT|RS)\b/g, (m) => PAD.name(m.toLowerCase()));   // written with Xbox names, shown with the player's own
+const btn = (n) => PAD.on ? padSays(BTN[n][1]) : BTN[n][TOUCH ? 2 : 0];
 let hudKey = '';
 function updateHUD(force) {
   const m = minNow(), mm = Math.floor(m), ss = Math.floor((m - mm) * 60), s = G.stats;
@@ -2125,7 +2128,7 @@ function modUp(side) { if (side < 0) input.touch = false; else input.fin = G.hel
 function letGo() { for (const k in keys) keys[k] = false; keyAxis(); input.sprint = input.press = input.jock = input.fin = input.touch = G.help = false; }
 const playing = () => !G.paused && !G.title && (G.mode === 'live' || G.mode === 'dead' || G.mode === 'so');
 addEventListener('keydown', (e) => {
-  audio(); if (padOn) { padOn = false; keyMode = null; }
+  audio();
   if (G.rep) { if (!e.repeat) skipReplay(); e.preventDefault(); return; }
   if (e.code === 'Escape' || e.code === 'KeyP') { if (!e.repeat) { if (!$('squad').hidden) closeSquad(); else togglePause(); } return; }
   if (!playing()) return;
@@ -2156,7 +2159,7 @@ addEventListener('keyup', (e) => {
   if (e.code === 'KeyE') modUp(1);
   if (e.code === 'KeyF') input.jock = false;
 });
-addEventListener('blur', () => { letGo(); if (G.charge != null) shootUp(); });
+Controls.letGo(() => { letGo(); if (G.charge != null) shootUp(); });
 {
   const st = $('stick'), kn = $('knob'); let id = null, cx = 0, cy = 0;
   st.addEventListener('pointerdown', (e) => { e.preventDefault(); audio(); id = e.pointerId; st.setPointerCapture(id); const r = st.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; mv(e); });
@@ -2170,43 +2173,41 @@ $('skip').onclick = () => skipReplay();
 // a controller, with the layout the genre has settled on: A pass, B shoot, X lob, Y through ball; without the ball A closes
 // down, B tackles, X slides, Y calls a second man; LB and RB are Q and E, LT jockeys, RT sprints, the right stick does the
 // skill moves. In the menus the d-pad moves, A chooses and B goes back
-const PADB = {}; let padAx = false, padNav = 0;
-function readPad(dt) {
-  if (!navigator.getGamepads) return;
-  let g = null; for (const q of navigator.getGamepads()) if (q && q.connected && q.buttons.length > 11) { g = q; break; }
-  if (!g) return;
-  const on = (i) => { const b = g.buttons[i]; return !!b && (b.pressed || b.value > 0.4); }, down = {}, up = {};
-  for (let i = 0; i < 16; i++) { const v = on(i); down[i] = v && !PADB[i]; up[i] = !v && PADB[i]; PADB[i] = v; if (down[i] && !padOn) { padOn = true; keyMode = null; audio(); } }
-  let x = g.axes[0] || 0, y = -(g.axes[1] || 0); if (Math.hypot(x, y) < 0.22) x = y = 0;
-  x = clamp(x + (on(15) ? 1 : 0) - (on(14) ? 1 : 0), -1, 1); y = clamp(y + (on(12) ? 1 : 0) - (on(13) ? 1 : 0), -1, 1);
-  if ((x || y) && !padOn) { padOn = true; keyMode = null; }
-  if (G.rep) { if (down[0] || down[1] || down[9]) skipReplay(); return; }
-  if (down[9]) { if (!$('squad').hidden) closeSquad(); else togglePause(); return; }
-  if (!playing()) { // menus
-    const box = SCREENS.map($).find((s) => !s.hidden); if (!box || !padOn) return;
-    padNav -= dt; if (!x && !y) padNav = 0;
-    if ((x || y) && padNav <= 0) { padNav = 0.22; const L = [...box.querySelectorAll('button,summary')].filter((b) => b.offsetParent), a = document.activeElement, r = L.includes(a) ? a.getBoundingClientRect() : null; let best = r ? null : L[0], bd = 1e9; const vx = Math.abs(x) > Math.abs(y) ? Math.sign(x) : 0, vy = vx ? 0 : -Math.sign(y); if (r) for (const b of L) { if (b === a) continue; const q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - r.left - r.width / 2, dy = q.top + q.height / 2 - r.top - r.height / 2, al = dx * vx + dy * vy, ac = Math.abs(dx * vy) + Math.abs(dy * vx); if (al < 6) continue; const d = al + ac * 2; if (d < bd) { bd = d; best = b; } } if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); } }
-    if (down[0] && document.activeElement && box.contains(document.activeElement)) document.activeElement.click();
-    if (down[1]) { const b = box.querySelector('[data-back]'); if (b) b.click(); }
-    return;
-  }
-  if (padOn && (x || y || padAx)) { input.x = x; input.y = y; padAx = !!(x || y); }
+// (../controls.js: it also moves through the menus, names the buttons and pauses when the controller is pulled out)
+const PAD = Controls.pad({
+  playing: () => !SCREENS.some((s) => !$(s).hidden),
+  labels: { look: 'Skill move' },
+  words: { a: 'Pass', y: 'Through ball', x: 'Lob, slide tackle', b: 'Shoot (hold), tackle', rt: 'Sprint', lt: 'Jockey', lb: 'Switch player', rb: 'Call a second man', view: 'Camera' },
+  pause: () => { if (G.rep) skipReplay(); togglePause(); },
+  resume: () => { if (!$('squad').hidden) closeSquad(); else if (G.paused) togglePause(); },
+  back: () => { const b = document.querySelector('.screen:not([hidden]) [data-back]'); if (b) b.click(); },
+  first: '.screen .btn.pri',
+  change: (on) => { keyMode = null; if (on) audio(); }
+});
+let padAx = false, padWas = false, padRs = false;
+function readPad() {
+  PAD.poll(); const q = PAD.me;
+  if (!q || !playing()) { if (padWas) { padWas = padAx = false; letGo(); if (G.charge != null) shootUp(); } return; }
+  padWas = true; const { hit, up, is } = q;
+  if (G.rep) { if (hit.a || hit.b) skipReplay(); return; }
+  const x = clamp(q.x + (is.right ? 1 : 0) - (is.left ? 1 : 0), -1, 1), y = clamp(-q.y + (is.up ? 1 : 0) - (is.down ? 1 : 0), -1, 1);
+  if (x || y || padAx) { input.x = x; input.y = y; padAx = !!(x || y); }
   const u = G.pl[G.user], has = !!u && holder() === u, d = !has && !G.sp && !coming(u);
-  if (down[7]) input.sprint = true; if (up[7]) input.sprint = false;
-  if (down[4]) modDown(-1); if (up[4]) modUp(-1); if (down[5]) modDown(1); if (up[5]) modUp(1);
-  if (down[6]) { if (!has) input.jock = true; } if (up[6]) input.jock = false;
+  if (hit.rt) input.sprint = true; if (up.rt) input.sprint = false;
+  if (hit.lb) modDown(-1); if (up.lb) modUp(-1); if (hit.rb) modDown(1); if (up.rb) modUp(1);
+  if (hit.lt) { if (!has) input.jock = true; } if (up.lt) input.jock = false;
   if (d) {
-    if (down[0]) input.press = true;
-    if (down[1]) { passDown('ground'); input.press = false; }
-    if (down[2]) shootDown();
-    if (down[3]) G.help = true;
+    if (hit.a) input.press = true;
+    if (hit.b) { passDown('ground'); input.press = false; }
+    if (hit.x) shootDown();
+    if (hit.y) G.help = true;
   } else {
-    if (down[0]) passDown('ground'); if (down[1]) shootDown(); if (down[2]) passDown('lob'); if (down[3]) passDown('through');
+    if (hit.a) passDown('ground'); if (hit.b) shootDown(); if (hit.x) passDown('lob'); if (hit.y) passDown('through');
   }
-  if (up[0]) input.press = false; if (up[1] || up[2] && G.charge != null && !on(1)) shootUp(); if (up[3] && !on(5)) G.help = false;
-  if (down[10] || down[11]) skillDown(); if (up[10] || up[11]) input.jock = on(6);
-  const rx = g.axes[2] || 0, ry = -(g.axes[3] || 0), rs = Math.hypot(rx, ry) > 0.65; if (rs && !PADB.rs && has && !u.lock) skillMove(u, rx, -ry); if (rs && !PADB.rs && !has) switchPlayer(); PADB.rs = rs;
-  if (down[8]) { SAVE.cam = SAVE.cam === 'wide' ? 'tv' : 'wide'; persist(); resize(); }
+  if (up.a) input.press = false; if (up.b || up.x && G.charge != null && !is.b) shootUp(); if (up.y && !is.rb) G.help = false;
+  if (hit.ls || hit.rs) skillDown(); if (up.ls || up.rs) input.jock = !!is.lt;
+  const rs = Math.hypot(q.rx, q.ry) > 0.62; if (rs && !padRs) { if (!has) switchPlayer(); else if (!u.lock) skillMove(u, q.rx, q.ry); } padRs = rs;
+  if (hit.view) { SAVE.cam = SAVE.cam === 'wide' ? 'tv' : 'wide'; persist(); resize(); }
 }
 
 // ---------- screens ----------
@@ -2443,25 +2444,25 @@ function markMe(u) {
 }
 // the controls for what you're doing right now, bottom left on a computer (H hides it): the basics, then the extras.
 // Each row is the job, the key and the controller button
-const MV = ['Move', 'W A S D', 'Left stick'], RN = ['Sprint', 'Shift', 'RT'];
+const MV = ['Move', 'WASD', 'Left stick'], RN = ['Sprint', 'Shift', 'RT'];
 const KEYS = {
   ball: ['With the ball', [MV, RN, ['Pass', 'J', 'A'], ['Through ball', 'L', 'Y'], ['Lob / cross', 'I', 'X'], ['Shoot (hold)', 'K / Space', 'B']], [['Skill move', 'F', 'Right stick'], ['Curled shot, driven pass', 'E +', 'RB +'], ['Chip, one-two', 'Q +', 'LB +']]],
   deep: ['With the ball', [MV, RN, ['Pass', 'J', 'A'], ['Through ball', 'L', 'Y'], ['Long ball', 'I', 'X'], ['Clear it (hold)', 'K / Space', 'B']], [['Skill move', 'F', 'Right stick'], ['Driven pass', 'E + J', 'RB + A'], ['One-two', 'Q + J', 'LB + A']]],
   air: ['Ball on its way', [['Shoot first time', 'K / Space', 'B'], ['Pass first time', 'J', 'A'], ['Head it on or in', 'J / K', 'A / B']], []],
-  restart: ['Restart', [['Aim', 'W A S D', 'Left stick'], ['Pass', 'J', 'A'], ['Long', 'I', 'X']], []],
+  restart: ['Restart', [['Aim', 'WASD', 'Left stick'], ['Pass', 'J', 'A'], ['Long', 'I', 'X']], []],
   corner: ['Corner', [['Near or far post', 'W / S', 'Left stick'], ['Cross', 'I', 'X'], ['Short pass', 'J', 'A']], []],
-  fk: ['Free kick', [['Aim', 'W A S D', 'Left stick'], ['Bend it', 'Q / E', 'LB / RB'], ['Shoot (hold)', 'K / Space', 'B'], ['Pass', 'J', 'A'], ['Cross', 'I', 'X']], []],
-  pen: ['Penalty', [['Aim', 'W A S D', 'Left stick'], ['Shoot (hold)', 'K / Space', 'B']], []],
+  fk: ['Free kick', [['Aim', 'WASD', 'Left stick'], ['Bend it', 'Q / E', 'LB / RB'], ['Shoot (hold)', 'K / Space', 'B'], ['Pass', 'J', 'A'], ['Cross', 'I', 'X']], []],
+  pen: ['Penalty', [['Aim', 'WASD', 'Left stick'], ['Shoot (hold)', 'K / Space', 'B']], []],
   save: ['Your keeper', [['Dive left or right', 'A / D', 'Left stick']], []],
   def: ['Defending', [MV, RN, ['Tackle (hold: close down)', 'J', 'B'], ['Slide tackle', 'K / Space', 'X'], ['Switch player', 'Q', 'LB']], [['Call a second man (hold)', 'E', 'RB'], ['Jockey (hold)', 'F', 'LT']]]
 };
 let keyMode = null;
 function keyGuide(mode) {
-  if (TOUCH || SAVE.keys === false) mode = '';
+  if (TOUCH && !PAD.on || SAVE.keys === false) mode = '';
   if (mode === keyMode) return; keyMode = mode;
   const el = $('keys'); el.hidden = !mode; if (!mode || !KEYS[mode]) { el.hidden = true; return; }
-  const [t, rows, more] = KEYS[mode], line = (c) => ([a, k, g]) => '<div class="' + c + '"><span>' + a + '</span><b>' + (padOn ? g : k).split(' / ').map((x) => '<kbd>' + x + '</kbd>').join('') + '</b></div>';
-  el.innerHTML = '<div class="ttl">' + t.toUpperCase() + '</div>' + rows.map(line('')).join('') + more.map(line('xt')).join('') + '<div class="foot">' + (padOn ? 'Start: pause and team' : 'T team · C camera · H hides this') + '</div>';
+  const [t, rows, more] = KEYS[mode], line = (c) => ([a, k, g]) => '<div class="' + c + '"><span>' + a + '</span><b>' + (PAD.on ? padSays(g) : k).split(' / ').map((x) => '<kbd>' + x + '</kbd>').join('') + '</b></div>';
+  el.innerHTML = '<div class="ttl">' + t.toUpperCase() + '</div>' + rows.map(line('')).join('') + more.map(line('xt')).join('') + '<div class="foot">' + (PAD.on ? PAD.name('menu') + ': pause and team' : 'T team · C camera · H hides this') + '</div>';
 }
 const rc = $('radar').getContext('2d');
 function drawRadar() {

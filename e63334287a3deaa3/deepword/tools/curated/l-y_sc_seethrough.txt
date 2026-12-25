@@ -30,6 +30,32 @@ light bulb
 jellyfish
 shower door
 diamond
+Plastic
+sunglasses
+binoculars
+plastic cup
+--- 30
+microscope
+wine glass
+fence
+sheer curtains
+fishbowl
+crystal ball
+Your eyes
+ocean
+camera lens
+shower curtain
+screen door
+snow globe
+greenhouse
+keyhole
+Rain
+lake
+Swimming pool
+Vodka
+car window
+Picture frame glass
+drinking glass
 
 [gem]
 glass frog
@@ -71,19 +97,17 @@ Produce bag
 Freezer bag
 Scotch tape
 Packing tape
-Laminate|lamination sheet
+Laminate|lamination sheet|laminated paper|lamination|laminated sheet
 Plastic sleeve
 Clear binder
-Pencil case|clear pencil case
 Plastic bottle
 Water bottle
 Glass bottle
 Baby bottle
 Watch crystal
-Picture frame glass
+Picture frame glass|picture frame
 Window film
 Clear raincoat|raincoat
-Poncho
 Jelly shoes
 Clear bag|stadium bag
 Shower screen
@@ -130,7 +154,7 @@ Decanter
 Punch bowl
 Shot glass
 Pint glass
-Beer mug
+Beer mug|beer glass
 Champagne flute
 Martini glass
 Margarita glass
@@ -150,10 +174,10 @@ Syringe
 Oxygen mask
 Invisalign|clear braces
 Retainer
-Clear stream
+Clear stream|river|clear river
 Puddle
 Tide pool
-Swimming pool
+Swimming pool|pool
 Glass squid
 Glass catfish
 Glass eel
@@ -218,7 +242,7 @@ Clear silicone
 Epoxy
 Varnish
 Wax paper
-Parchment paper
+Parchment paper|greaseproof paper|baking paper
 Vellum
 Organza
 Chiffon
@@ -227,7 +251,7 @@ Voile
 Net curtains
 Cheesecloth
 Fishnet
-Netting
+Netting|fishing net|goal net|nets
 Window screen
 Lattice
 Trellis
@@ -275,7 +299,7 @@ Magnifying lens
 Hand lens
 Fresnel lens
 Eyepiece
-Rifle scope|scope
+Rifle scope|scope|gun scope
 Spotting scope
 Night vision goggles
 Windscreen
@@ -285,12 +309,12 @@ Sneeze guard
 Plastic divider
 Glass partition
 Glass counter
-Bus shelter
-Phone booth
+Bus shelter|bus stop
+Phone booth|phone box|telephone booth|telephone box
 Clear kayak
 Soap bubble
 Clear balloon
-Plastic lid|cup lid
+Plastic lid|cup lid|lid|clear lid
 Takeout container
 Clamshell container
 Deli container
@@ -306,7 +330,7 @@ Cold frame
 Photo slide
 Film negative
 Film strip
-Lie
+Lie|a lie|lies
 Bluff
 Disguise
 Knothole
@@ -356,19 +380,52 @@ Gumball machine
 Candy dispenser
 Cereal dispenser
 Water cooler jug
-Fuel tank sight glass
 Sight glass
 Lava lamp
 Glass jar
 Plastic jar
 Glass pitcher
-Mason jar lid
 Paperweight glass
 Glass coaster
 Glass cutting board
 Glass shelf
-Glass top stove
 Glass table top
 Glass desk
 Plexiglass shield
 Clear umbrella hat
+Plastic|clear plastic
+Two-way mirror|one way mirror|two way mirror|one way glass
+Your eyes|eyes|eye|eyeball|eyeballs
+Tunnel
+Blinds|window blinds
+Your fingers|fingers
+Crack in the wall|cracks|crack
+Shop window|store window
+Blender
+Spider web|cobweb|spiders web
+Colander
+Sieve|strainer
+Gate
+Donut|doughnut|donut hole
+Hoop|basketball hoop
+Casper|casper the friendly ghost
+Glass box
+tape|sellotape|sticky tape
+phone case|clear phone case|clear case
+camera lens|camera
+sheer curtains|curtain|curtains
+glass table|glass coffee table
+ghost shrimp|shrimp|prawn|see through shrimp
+plexiglass|perspex
+clear umbrella|bubble umbrella|see through umbrella
+watch face|clock face
+quartz|clear quartz
+window|windowpane|window pane
+measuring cup|measuring jug
+ocean|sea|the sea
+veil|wedding veil
+dragonfly wing|wing|insect wings
+overhead transparency|overhead projector sheet
+car window|tinted windows|tinted window
+clear folder|plastic folder
+plastic tube|tube|tubes

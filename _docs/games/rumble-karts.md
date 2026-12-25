@@ -112,3 +112,7 @@ per 1.2 s; older pages ignore it). In practice the bots wear random Garage looks
 banners, the feed, results and the Garage; the banner and objective pointers are translated in the page
 (`data-noi18n`), and bot names, map names, weapon names that are invented, drivers' taunts and the brand-like mode
 name Gun Game stay as they are.
+
+**Leave on a touch screen (December 2026):** in a match the first tap turns Leave red and says "Tap again" for 3 seconds; only a second
+tap leaves. It leaves at once when a round's results are on screen, and always on a computer (Esc too). Sideways, the big message
+(`#banner`) is at most the screen's width less 370 px, so it stays between the stick and Leave.

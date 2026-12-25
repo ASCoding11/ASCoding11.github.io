@@ -1,5 +1,5 @@
 list: y_sp_mononym
-# Name a soccer star known by just one name
+# Name a soccer star who goes by a nickname or first name only, like Pelé
 
 [said]
 Pelé
@@ -35,19 +35,28 @@ Alisson
 Vitinha
 Jorginho
 --- 30
-
-[gem]
-Garrincha
+Romário
 Socrates
 Zico
+Garrincha
+Raúl
+Vini Jr
 Bebeto
+Oscar
+Coutinho
+Firmino
+Adriano
+Fernandinho
+Willian
+Eusébio
+
+[gem]
 Tostão
 Formiga
-Romário
 Dunga
 
 [add]
-Vini Jr|vinicius junior|vinicius jr|vinicius
+Vini Jr|vinicius junior|vinicius jr|vinicius|vini|vini junior
 Robinho
 Alex
 Elber
@@ -126,3 +135,61 @@ Pedrinho
 Kerlon
 Marcelinho Paraiba
 Wagner Love|vagner love
+Gabi
+Kepa
+Memphis
+Felipe
+Dani
+Chiquinho
+Pepe|pepe porto
+Florentino
+Rony
+Rodinei
+Rafael
+Lulinha
+Jucilei
+Evandro
+Fran
+Donato
+Alfonso
+Sergi
+Vicente
+Everton
+Caio
+Luan
+Luciano
+Nikão
+Vitinho
+Thiaguinho
+Gum
+Réver
+Ralf
+Diguinho
+Carlinhos
+Evair
+Leandro
+Batista
+Bellini
+Orlando
+Mauro
+Joel
+Letícia
+Tarciane
+Antonia
+Lorena
+Yasmim
+Kika
+Misa
+Athenea
+Patri
+Alisson|allison|alison
+Ronaldo|r9|o fenomeno|cr7|cristiano ronaldo|the phenomenon
+Ronaldinho|ronaldino|ronaldhino
+Neymar|naymar|neymer
+Sandro
+Ronaldo|cristiano
+Fagner
+
+[drop]
+ezequiel fernandez
+xqc

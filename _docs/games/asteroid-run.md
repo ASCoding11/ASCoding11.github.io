@@ -90,7 +90,11 @@ for the runner it had picked), `asteroid-run:set` (sound, graphics, touch layout
 `max('crystals', crystals collected in total)`, `max('distance', metres)` and `max('dist-<runner>', metres)` at the
 end of an Endless run, `add('runs', 1)` for each level cleared and each Endless run. Touch: arrow buttons bottom
 left and a jump button bottom right (hold it for a bigger jump), Spool's bridge button above it, or (Settings,
-Touch: Screen halves) hold either half of the screen to sidestep.
+Touch: Screen halves) hold either half of the screen to sidestep. The two arrows are one pad: a thumb
+can slide from one to the other, and one that lands a little beside them counts. Controllers go through
+[controls.js](../site/controls.md) (`PAD`): stick or D-pad to sidestep, A or a trigger to jump, X for the bridge, Y to
+restart. Leaving the page pauses; leaving while the runner is falling pauses the next try (`G.wantPause`). Its test is
+`_tests/controls/asteroid-run.mjs`.
 
 **Wardrobe** (hidden: captains only for now): aliens to run as, run trails and tunnel colours, all drawn in code by
 `wardrobe.js` beside the page, which the page fetches (with `../cosmetics.js`, for the names:

@@ -132,8 +132,6 @@ barleycorn
 banana equivalent dose
 scruple
 
-[deep]
-
 [add]
 Tonne|metric ton
 Long ton
@@ -252,7 +250,7 @@ Imperial gallon
 US gallon
 Imperial pint
 Palm
-Cable length
+Cable length|cable
 Shackle
 Mickey
 Microinch
@@ -1266,7 +1264,7 @@ billion cubic feet|bcf
 trillion cubic feet|tcf
 Olympic swimming pool|olympic size swimming pool
 sydharb|sydney harbour
-football field
+football field|football pitch|soccer field|soccer pitch
 Library of Congress
 cental|short hundredweight
 long hundredweight
@@ -1603,6 +1601,18 @@ events per second
 instructions per cycle
 cycles per instruction
 watts per channel
+centimeter|cm|cms
+kilometer|km|kms
+millimeter|mm
+meter|m
+inch|in
+foot|ft
+yard|yd|yds
+mile|mi
+nanometer|nm
+light year|ly
+step|footstep|footsteps
+Span|hand span|handspan
 
 [drop]
 # Not units: scraps from the data.

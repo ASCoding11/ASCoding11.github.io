@@ -1,5 +1,5 @@
 list: y_film_royal
-# Name a movie with a king, queen, prince or princess in its title
+# Name a movie with a royal or noble title in its name, like king, princess, knight or lady
 
 [said]
 The Lion King
@@ -31,6 +31,8 @@ The Scorpion King
 Princess Protection Program
 The Princess Switch
 My Fair Lady
+Kingsman: The Secret Service
+The King's Man
 
 [gem]
 The King and I
@@ -57,7 +59,7 @@ the prince and me 2
 the prince and me 3
 prince charming
 a prince for christmas
-a christmas prince the royal wedding
+a christmas prince the royal wedding|christmas prince royal wedding|christmas prince 2
 a christmas prince the royal baby
 the prince
 prince of persia
@@ -110,7 +112,7 @@ king of hearts
 kings of summer
 king of the mountain
 king of the corner
-king of the ants
+king of the ants|king of ants
 the king is alive
 king of the children
 the queen's guard
@@ -191,3 +193,29 @@ king of peking
 kings and queen
 the princess of cleves
 the prince of homburg
+The King's Man|the kings man
+Kingsman: The Secret Service|kingsman|kingsmen|kings man secret service
+Kingsman: The Golden Circle|kingsman 2|the golden circle
+Outlaw King|the outlaw king
+Kingdom of Heaven
+Kingpin
+Kingdom Come
+One Night with the King
+The Curse of King Tut's Tomb|king tut|curse of king tuts tomb|king tuts tomb
+The Royal Tenenbaums|royal tenenbaums
+Disney Princess Enchanted Tales: Follow Your Dreams|disney princess enchanted tales
+The Lion King|lion king 2019
+Harry Potter and the Half-Blood Prince|harry potter 6|harry potter half blood prince
+The Lord of the Rings: The Return of the King|lord of the rings return of the king|lotr return of the king
+Godzilla King of the Monsters|king of the monsters
+Jurassic World Fallen Kingdom|fallen kingdom
+Barbie as the Island Princess|barbie the island princess
+Barbie: The Pearl Princess|barbie and the pearl princess
+The Last Kingdom Seven Kings Must Die|the last kingdom|seven kings must die
+Sofia the First: Once Upon a Princess|once upon a princess
+The Princess and the Frog|princess and the toad|the princess and the toad
+Mufasa: The Lion King|mustafa
+King Arthur: Legend of the Sword|king arthur movie
+Prince of Persia: The Sands of Time|sands of time
+The Chronicles of Narnia: Prince Caspian|narnia prince caspian|narnia 2
+Mary, Queen of Scots|mary queen of scotts

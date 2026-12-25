@@ -35,6 +35,47 @@ uno
 casey's
 lou malnati's
 --- 30
+tony's
+celeste
+ellio's
+stouffer's french bread
+trader joe's
+amy's
+newman's own
+caulipower
+pizza pizza
+pizza inn
+mr. gatti's
+peter piper pizza
+giordano's
+pizza express
+boston pizza
+pieology
+villa
+ray's pizza
+joe's pizza
+anthony's coal fired pizza
+great value
+sams club pizza
+totinos pizza rolls
+dr oetker
+goodfellas
+chicago town
+old chicago
+toppers
+lunchables
+hunt brothers pizza
+noble roman's
+larosa's
+buddy's
+rosati's
+pizza time
+gino's east
+debonairs pizza
+lombardi's
+grimaldi's
+hideaway pizza
+mountain mike's
 
 [gem]
 imo's
@@ -52,16 +93,15 @@ foxs pizza den
 pizza pro
 ameci pizza and pasta|ameci
 woodstocks pizza
-nicks pizza
+nicks pizza|nicks
 famous famiglia|famiglia
-original rays|famous rays
-roccos pizza
-nypd pizza
+roccos pizza|roccos
+nypd pizza|nypd
 project pie
 spin neapolitan pizza
 blackjack pizza
 johnnys pizza house
-pizza king
+pizza king|kings pizza
 garlic jims
 valentinos
 paul reveres pizza
@@ -76,26 +116,23 @@ toarminas pizza
 spinatos pizza|spinatos
 rascal house pizza
 masseys pizza
-stouffers
-lean cuisine
-lean pockets
-totinos pizza rolls|pizza rolls
+lean cuisine|lean cuisine french bread pizza
+totinos pizza rolls|pizza rolls|pizza roll|totino pizza rolls
 annies
-real good foods
+real good foods|real good|real good pizza
 miltons
 daiya
 sweet earth
 urban pie
-great value
-kirkland
+great value|walmart|walmart pizza|great value pizza
 market pantry
-good and gather
+good and gather|target|target pizza
 signature select
 kroger
 private selection
 wegmans
-mama cozzis
-365 whole foods market|365 by whole foods
+mama cozzis|aldi|aldi pizza|mama cozzi
+365 whole foods market|365 by whole foods|whole foods|whole foods pizza
 raos
 carbone
 tattooed chef
@@ -105,16 +142,14 @@ glutino
 schar
 smart ones
 michelinas
-totinos party pizza
 sams choice
-members mark
 pillsbury
 boboli
-chef boyardee pizza kit
+chef boyardee pizza kit|chef boyardee|chef boyardee pizza
 appian way
 mama marys
 stonefire
-lunchables
+lunchables|pizza lunchables|lunchable pizza|pizza lunchable|lunchables pizza
 dr oetker
 ristorante
 casa di mama
@@ -124,7 +159,7 @@ goodfellas
 crosta and mollica
 buitoni
 mccain
-ask italian
+ask italian|ask
 rudys pizza
 crust bros
 basilico
@@ -142,12 +177,11 @@ pizza alvolo
 pizza etang
 gopizza
 pizza maru
-angels pizza
+angels pizza|angels
 s and r pizza
 patroni
 braz pizzaria
 speranza
-joeys
 smileys
 pizza max
 losteria
@@ -218,7 +252,7 @@ pizzeria mozza
 lamonicas
 mulberry street pizzeria
 jon and vinnys
-numero uno pizza
+numero uno pizza|numero uno
 apizza scholls
 kens artisan pizza
 anthonys pizza and pasta
@@ -232,27 +266,19 @@ westside pizza
 spartan pizza
 pizza boy
 tony sackos
-little caesars hot n ready|hot n ready
-stouffers french bread pizza
-lean cuisine french bread pizza
-pizza lunchables
-motor city pizza
 sabatasso
-freschetta brick oven
-sams club pizza|sams club cafe
-sheetz pizza
-wawa pizza
-kwik trip pizza
+sams club pizza|sams club cafe|members mark|sams club|sams pizza
+sheetz pizza|sheetz
+wawa pizza|wawa
+kwik trip pizza|kwik trip
 pizzeria da michele|da michele
-sorbillo
-gino sorbillo
+gino sorbillo|sorbillo
 di matteo
 pizzeria starita
 50 kalo
 pizzeria brandi
 franco pepe|pepe in grani
-pizzarium
-bonci
+pizzarium|bonci
 da attilio
 la notizia
 pizza 4ps|pizza 4p's
@@ -269,7 +295,7 @@ stavros pizza|stavros
 3 for 1 pizza
 firezza
 perfect pizza
-yard sale pizza
+yard sale pizza|yard sale
 voodoo ray's
 pizza punks
 dough bros
@@ -289,10 +315,8 @@ pizza lazza
 scooters pizza
 homeslice
 pizza loves emily
-l and b
 louie and ernie's
 sottocasa
-keste pizza e vino
 motorino
 pizzeria sei
 pizzeria lola
@@ -301,15 +325,226 @@ golden boy pizza
 goat hill pizza
 escape from new york pizza
 arizmendi
-cheese board pizza
-pizzeria delfina
-delfina
+cheese board pizza|cheeseboard|cheeseboard pizza
+pizzeria delfina|delfina
 pizzetta 211
 dimos pizza
 spacca napoli
 square pie guys
 blue line pizza
 pizza antica
-red's savoy pizza|reds savoy
+red's savoy pizza|reds savoy|savoy
 punch pizza|punch neapolitan pizza
 pizza nea
+Marketside|market side|walmart marketside|marketside pizza
+Fat Boy's Pizza|fat boys pizza|fat boys
+McPizza|mcdonalds pizza
+Banza|banza pizza
+Lotzza Motzza|lotza motza|lotsa motsa|lotza motza pizza
+Brew Pub|brew pub pizza|brew pub lotzza motzza
+Bernatello's|bernatellos|bernatellos pizza
+Orv's|orvs|orvs pizza
+Heggies|heggies pizza
+Roma|roma pizza
+Table 87|table 87 pizza
+Talia di Napoli
+Cappello's|cappellos|cappello's pizza
+Quest|quest pizza
+Kashi|kashi pizza
+Kid Cuisine|kid cuisine pizza
+Luigi's|luigis pizza|luigi's pizza
+Angelo's Pizza|angelos|angelos pizza
+Vinnie's Pizza|vinnies|vinnies pizza
+Brooklyn Pizza|brooklyn pizza company
+Little Italy|little italy pizza
+Speedway|speedway pizza
+Detroit Style Pizza Company|detroit style|detroit style pizza
+domino's|dominos pizza israel|domino|dominos pizza place
+pizza hut|pizza hut israel
+blaze|blaze fast fired pizza|blaze pizza place
+hungry howie's|hungry howies pizza|howies
+donatos|donatos pizza|donato|donatos pizza place
+uno|pizzeria uno|uno chicago grill
+lou malnati's|lou malnatis pizzeria
+shakey's|shakeys pizza|shakeys super delivery|shakeys pizza parlor|shakeys pizza restaurant
+jack's|jacks frozen|jacks pizza|jacks frozen pizza
+giordano's|giordanos pizzeria
+mountain mike's|mountain mikes pizza
+frank pepe|frank pepe pizzeria napoletana|franks|franks pizza|frank pepes
+grimaldi's|grimaldis pizzeria
+lombardi's|lombardis pizza
+di fara|di fara pizza
+ray's pizza|original rays|famous rays|rays
+pizzeria regina|regina pizzeria|regina pizza
+toppers|toppers pizza
+aurelio's|aurelios pizza
+rosati's|rosatis authentic chicago pizza
+nancy's|nancys pizza
+connie's|connies frozen
+cottage inn|cottage inn pizza
+happy's|happys pizza
+monical's|monicals pizza
+larosa's|larosas pizzeria|larosas family pizzeria
+east of chicago|east of chicago pizza
+vocelli|vocelli pizza|pizza outlet
+villa|villa pizza|villa italian
+sal's|sals pizza
+mr. gatti's|mr gattis pizza|gattis pizza|gattis
+figaro's|figaros pizza
+pietro's|pietros pizza
+pagliacci|pagliacci pizza
+zachary's|zacharys chicago pizza
+tony's|tonys frozen|tonys pizza
+1000 degrees|1000 degrees pizza
+stouffer's french bread|stouffers french bread pizza|stouffers|french bread pizza|stouffers pizza
+motor city pizza co|motor city pizza
+Yellow Cab Pizza Co.|yellow cab pizza|yellow cab
+Pizza Delight|pizza delight canada
+Greco Pizza Restaurant|greco pizza
+Pizza Salvatoré|salvatore
+Fireaway Pizza|fireaway
+Joey's Pizza|joeys
+totino's|totinos party pizza|totinos pizza|tostinos
+little caesars|little caesars hot n ready|hot n ready|little caesers|little ceaser|little caesar
+john's of bleecker|johns of bleecker street|johns pizzeria|johns|johns pizza|bleecker street
+double dave's|doubledaves pizzaworks
+uncle maddio's|uncle maddios pizza joint
+marion's|marions piazza
+cassano's|cassanos pizza king
+Spumoni Gardens|l and b|l and b spumoni gardens
+Kesté|keste pizza e vino
+freschetta|freschetta brick oven
+costco|kirkland|costco pizza|kirkland pizza|costcos
+papa murphy's|take and bake|papa murphys take and bake|papa murphy
+papa john's|pappa johns|papa jhons|papa johns uk
+chuck e. cheese|chucky cheese|chuckie cheese|chuck e cheese pizza|chuckee cheese
+red baron|red barron|red baron pizza
+digiorno|digornio|digiornos|delissio|di giorno|digorno|digiorno pizza
+tombstone|tombstone pizza
+california pizza kitchen|california kitchen|california pizza
+screamin' sicilian|screaming sicilian|screamin sicillian|screaming sicillian
+trader joe's|trader joes pizza
+ShowBiz Pizza Place|showbiz pizza|showbiz
+peter piper pizza|peter piper
+hideaway pizza|hideaway
+Patsy's Pizzeria|patsys|patsys pizza
+modern apizza|modern
+Big Mama's & Papa's Pizzeria|big mamas|big mamas and papas
+casey's|caseys general store|caseys pizza|casey
+7-eleven|711|7 11|seven eleven|7 eleven pizza
+Hunt Brothers Pizza|hunt brothers|hunts brothers pizza|hunts brothers
+Debonairs Pizza|debonairs
+Roman's Pizza|romans
+Dodo Pizza|dodo
+Greenwich Pizza|greenwich
+anthony's coal fired pizza|anthonys|anthonys coal fired|coal fired|anthonys pizza
+celeste|mama celeste|celeste pizza|celeste pizza for one
+Artichoke Basille's Pizza|artichoke|artichoke pizza|artichoke basilles
+Mario's Pizzeria|marios|marios pizza
+Mr. Pizza|mister pizza korea
+round table|roundtable|round table pizza place
+godfather's|godfather pizza
+mellow mushroom|mellow mushroom pizza
+marco's|marcos pizza place
+cicis|cc's pizza|cicis pizza buffet|ceceis
+sbarro|sbarros|sbaro
+bagel bites|bagel bite|pizza bagel bites
+boston pizza|boston pizzas
+caulipower|cauliflower pizza caulipower|caulipower pizza
+ellio's|ellios pizza|elios
+home run inn|home run inn pizza
+newman's own|newmans own pizza|newmans
+amy's|amys pizza|amys kitchen
+joe's pizza|joes pizza nyc
+jet's|jets pizza place|jet pizza
+
+[drop]
+pizza hut|pizza hut mobile app
+telepizza|food delivery brands sa
+pentagon pizza theory
+noid
+none pizza with left beef
+pzone
+pizza delivery
+pizzeria
+dominos farms
+olive garden
+romanos macaroni grill
+buca di beppo
+maggianos little italy
+old spaghetti factory
+il fornaio
+johnny carinos
+tillerman
+filomena ristorante
+angelos civita farnese
+moscas
+piada italian street food
+valbella
+old canteen
+in bocca al lupo
+moms spaghetti
+chef volas
+lardente
+city house
+lincoln winebar
+pieros italian cuisine
+figarettis italian restaurant
+pastamania
+npc international
+jubilant foodworks
+king of donair
+cappozolis
+hot pockets
+combination pizza hut and taco bell
+cili
+vicino
+guarinos
+dominos pizza israel
+pizza hut israel
+blaze fast fired pizza
+hungry howies pizza
+donatos pizza
+pizzeria uno
+uno chicago grill
+lou malnatis pizzeria
+shakeys pizza
+jacks frozen
+giordanos pizzeria
+mountain mikes pizza
+frank pepe pizzeria napoletana
+grimaldis pizzeria
+lombardis pizza
+di fara pizza
+regina pizzeria
+toppers pizza
+aurelios pizza
+rosatis authentic chicago pizza
+nancys pizza
+connies frozen
+cottage inn pizza
+happys pizza
+monicals pizza
+larosas pizzeria
+east of chicago pizza
+vocelli pizza
+pizza outlet
+villa pizza
+sals pizza
+mr gattis pizza
+figaros pizza
+pietros pizza
+pagliacci pizza
+zacharys chicago pizza
+tonys frozen
+1000 degrees pizza
+yellow cab pizza
+pizza delight canada
+greco pizza
+salvatore
+fireaway
+johns of bleecker street
+doubledaves pizzaworks
+uncle maddios pizza joint
+marions piazza
+cassanos pizza king

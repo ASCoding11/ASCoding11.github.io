@@ -72,6 +72,55 @@ sis kebab
 stinky tofu
 fried chicken on a stick
 potato skewer
+kulfi
+dum dums
+tootsie pop
+blow pop
+ring pop
+fudgsicle
+creamsicle
+magnum classic
+grasshoppers on a stick
+tikka kebab
+tofu skewer
+octopus kebab
+smoked sausage on a stick
+bratwurst on a stick
+pineapple on a stick
+watermelon on a stick
+mango on a stick
+frozen grapes on a stick
+cheesecake on a stick
+rice krispie treat on a stick
+brownie pop
+fudge on a stick
+ribs on a stick
+lobster on a stick
+crab leg on a stick
+salmon kebab
+tuna skewer
+fish on a stick
+alligator on a stick
+pork chop on a stick
+deep fried candy bar
+deep fried twinkie
+mac and cheese on a stick
+egg rolls on a stick
+sandwich on a stick
+stick bread
+pie on a stick
+pudding pop
+takoyaki
+pepper and onion skewer
+zucchini skewer
+lollipop chicken
+siu mai on a stick
+mochi pop
+taco on a stick
+spaghetti on a stick
+tarantula on a stick
+paneer tikka
+falafel skewer
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -95,8 +144,6 @@ odeng
 espetada
 maple taffy
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 kebab|shish kabob|shish kabobs|kabobs|kebob|kebobs|shish|kabab|meat skewer|meat on a stick|meat skewers|bbq skewers|grilled skewers|barbecue skewers|mixed kebab|kebab stick|kebab skewer|shishkabob|shish kebob|kebap|sheesh kebab|skewered meat|meat kebab
@@ -108,8 +155,8 @@ toffee apple|candied apple|taffy apple|toffee apples|candy apples|caramel apples
 marshmallow|roasted marshmallow|marshmallow on a stick|campfire marshmallows|marshmallow pop|marshmallow skewer|marshmallow pops
 satay|satay chicken|chicken sate|sate chicken|satay sticks|satay skewers|beef satay|pork satay|satay ayam|satay kajang|sate padang|sate madura|lamb satay|satays|mutton satay|kipsate|sate kip|tempeh satay
 cake pop|cakepop|cakepops|cake lollipop|cake ball|cake balls|cakesicle|cakesicles|cupcake pop|cupcake on a stick|cake on a stick|cake lolly|cake lollies|popcake
-ice cream bar|ice cream on a stick|magnums|dove bar|chocolate ice cream bar|ice cream lolly|strawberry shortcake bar|good humor bar|ice cream pop|feast|solero|paddle pop|mini milk|fudge pop|fudgesicle|dreamsicle|orange creamsicle|eskimo pie|esquimau|milk lolly
-hot dog|hot dog on a stick|hot dogs|hotdog|sausage stick|wiener|frankfurter|campfire hot dog|sausages|bratwurst|brat on a stick|kielbasa|american dog|spider dogs|boerewors|boerewors on a stick
+ice cream bar|ice cream on a stick|chocolate ice cream bar|ice cream lolly|good humor bar|ice cream pop|feast|solero|paddle pop|eskimo pie|esquimau|milk lolly
+hot dog|hot dog on a stick|hot dogs|hotdog|sausage stick|wiener|frankfurter|campfire hot dog|sausages|american dog
 fruit kebab|fruit kebabs|fruit skewers|fruit on a stick|fruit kabob|fruit kabobs|fruit stick|fruit sticks|fruit wand|rainbow fruit skewers|melon skewer|grapes on a stick|melon balls
 corn on the cob|corn on a stick|grilled corn|roasted corn|mexican street corn|street corn|corn cob on a stick|corn on the cob on a stick|mealies|bhutta|sweetcorn|corn on cob|yaki tomorokoshi
 yakitori|yakitori chicken|tsukune|negima|chicken yakitori|yakiton|tsukune skewer|torikawa
@@ -120,10 +167,10 @@ chicken skewer|chicken skewers|chicken kebabs|chicken kabob|chicken on a stick|c
 shrimp skewer|shrimp on a stick|prawn skewers|shrimp kebab|shrimp kabob|grilled shrimp|shrimp on the barbie|prawn kebab|gambas
 fish balls|fish ball|fishball|curry fish balls|fish ball stick|lobster balls|squid balls|kikiam
 lamb kebab|lamb kabob|lamb kebabs|lamb skewers|lamb shish|kofta kebab|kofte kebab|kofta skewer|lamb kofta|seekh kabab|sheekh kebab|mutton kebab|mutton skewer|lamb on a stick|lamb souvlaki|bihari kebab|boti kebab|reshmi kebab|kefta|kefta skewers
-beef skewer|beef skewers|beef kebabs|beef kabob|beef on a stick|steak kebab|steak skewers|steak kabobs|suya skewers|beef suya|tsire|chichinga|kyinkyinga|mishkaki|mshikaki|brochettes de boeuf|bulgogi skewer|sanjeok|gyukushi|beef tongue skewer
-pork skewer|pinchitos|pinchos morunos|pincho moruno|brochetas|brocheta|pork kebab|pork kabob|pork on a stick|pork souvlaki|pork brochette|pork stick|pork belly skewer|frigarui
+beef skewer|beef skewers|beef kebabs|beef kabob|beef on a stick|steak kebab|steak skewers|steak kabobs|mishkaki|mshikaki|brochettes de boeuf|bulgogi skewer|sanjeok|gyukushi|beef tongue skewer
+pork skewer|pork kebab|pork kabob|pork on a stick|pork souvlaki|pork brochette|pork stick|pork belly skewer
 vegetable kebab|vegetable skewer|vegetable skewers|veggie kebab|veggie kabob|vegetable kabobs|veggie skewers|grilled vegetables|grilled veggie skewers|veg skewer|vegan skewers|vegan kebab
-halloumi skewer|halloumi|grilled halloumi|halloumi kebab|paneer skewer|paneer tikka skewer|paneer kebab|paneer shashlik|chicken tikka|tandoori paneer|malai tikka|fish tikka|tikka skewers
+halloumi skewer|halloumi|grilled halloumi|halloumi kebab
 tornado potato|potato swirl|chips on a stick|spiral fries on a stick|twist potato|tornado fries|hurricane potato|potato twister|spud on a stick|potato spiral|spiral spud|chip on a stick|tornado chips|hweori gamja
 cheese on a stick|cheese stick|fried cheese stick|cheese dog|mozzarella corn dog|cheese cubes|cheese cube|cheese on a toothpick|cheese on cocktail sticks|fried cheese on a stick
 pickle on a stick|pickles|pickle pop|fried pickle on a stick|pickle dog|dill pickle
@@ -132,8 +179,8 @@ chocolate strawberries|chocolate fruit|chocolate covered fruit|chocolate fruit s
 chocolate marshmallow|s mores|smores on a stick|chocolate covered marshmallow|chocolate dipped marshmallow
 rock|rock candy stick|rock sugar stick|sugar stick|seaside rock|blackpool rock|brighton rock|crystal candy stick|zuurstok
 candy cane|candy canes|peppermint stick
-lolly ice|fruit pastille lolly|nobbly bobbly|funny feet|zoom lolly|fab lolly|twister lolly|rocket ice lolly|push up|push up pop|chuppa chups|dum dums|blow pops|ring pops
-paleta|paletas|mexican popsicle|kulfi on a stick|kulfi bar|paleta de hielo
+lolly ice|fruit pastille lolly|nobbly bobbly|funny feet|zoom lolly|fab lolly|twister lolly|rocket ice lolly|push up|push up pop
+paleta|paletas|mexican popsicle|paleta de hielo
 pancake on a stick|pancakes on a stick|pancake and sausage on a stick|pancake wrapped sausage|pancake corn dog|pancake pops|pancake skewers|pancake kebab
 waffle on a stick|waffle pop|waffle pops|waffle stick|waffles on a stick|bubble waffle on a stick|waffle dog|waffle lolly|chicken and waffles on a stick
 pizza on a stick|pizza pop|pizza pops|pizza lollipop|pizza skewer
@@ -145,11 +192,11 @@ tteokbokki skewer|tteok skewer|ddeokkochi|sotteok sotteok|rice cake stick
 hotteok skewer|korean corndog|korean cheese dog|gamja hot dog|potato corn dog|k dog
 odeng|eomuk skewer|fishcake skewer|korean fish cake|fish cake skewer|eomuk kkochi|odeng skewer
 kushikatsu|kushi katsu|kushi|kushi age|fried skewers|japanese fried skewers
-isaw|isaw manok|filipino barbecue|pinoy bbq|pork bbq skewers|filipino pork bbq|adidas|helmet|walkman|inihaw|ihaw ihaw|chicken intestine|bananacue|banana q|kamote cue|camote cue|proben
+isaw|isaw manok|filipino barbecue|pinoy bbq|pork bbq skewers|filipino pork bbq|inihaw|ihaw ihaw|chicken intestine|proben
 chuan|chuan er|xinjiang lamb skewers|yangrou chuan|kawap|chinese bbq skewers|shaokao|lamb chuanr|cumin lamb skewers|xinjiang kebab
-stinky tofu|grilled tofu|tofu kebab|tofu satay|fried tofu skewer|tofu puffs
-squid on a stick|squid skewer|ikayaki|calamari skewer|grilled octopus|octopus skewer|squid kebab|octopus on a stick|tako tamago|sotong bakar
-scorpion|scorpions|scorpion on a stick|fried scorpion|insects|fried insects|bug kebab|silkworm|grasshoppers|tarantula|fried tarantula|starfish|seahorse|centipede|scorpion skewer|insects on a stick
+stinky tofu
+squid on a stick|squid skewer|ikayaki|calamari skewer|squid kebab|sotong bakar
+scorpion|scorpions|scorpion on a stick|fried scorpion|scorpion skewer
 anticuchos|anticucho|anticuchos de corazon|beef heart skewers|beef heart|peruvian skewers|anticuchos de pollo
 espetada|espetadas|espetinhos|espetinho de carne|espeto de carne|churrasquinho|churrasco skewer|picanha skewer|espetada madeirense
 sosatie|sosatie kebab|south african kebab|lamb sosaties|chicken sosaties|braai skewers|braai kebab
@@ -170,628 +217,397 @@ cheese and pineapple|cheese and pineapple hedgehog|pineapple and cheese|cheese p
 caprese skewer|salad on a stick|salad skewer|caprese sticks|caprese kebab|caprese bites|antipasti skewers
 olive|cocktail olive|martini olive|stuffed olive|olives on sticks|green olive
 cherry|cocktail cherry|maraschino cherry|cherries|glace cherries
-mushroom|mushroom skewer|pepper|bell pepper|onions|cherry tomato|cherry tomatoes|tomato|shishito peppers|shishito|eggplant|aubergine|grilled mushrooms|padron peppers
-cookie pop|cookie pops|cookie on a stick|rice krispie treat pop|brownie on a stick|cookie lollipop|oreo pops|oreo pop|oreo lollipop|oreo on a stick
+mushroom|mushroom skewer|grilled mushrooms
+cookie pop|cookie pops|cookie on a stick|cookie lollipop|oreo pops|oreo pop|oreo lollipop|oreo on a stick
 candy kebab|candy skewer|gummy kebab|gummy skewer|sweet skewer|sweetie kebab|candy kabob|marshmallow kebab
 doughnut skewer|donut skewer|donut on a stick|doughnut on a stick|donut pop|donut pops|donut kebab|mini donuts skewer|donut lollipop
 pretzel|pretzel rods|pretzel sticks|chocolate covered pretzel|chocolate dipped pretzel rod|pretzel on a stick|soft pretzel on a stick|pretzel dog|pretzel pop
-pocky|pocky sticks|pepero|mikado|breadsticks|grissini|yan yan
+pocky|pocky sticks|pepero|mikado|yan yan
 # ---- the fairground and the campfire
 Pork chop on a stick|pork chop
 Deep fried candy bar|deep fried snickers|fried snickers|deep fried mars bar|fried candy bar|snickers on a stick
 Deep fried twinkie|fried twinkie|fried twinkies|twinkie on a stick
-Cheesecake on a stick|frozen cheesecake on a stick|chocolate covered cheesecake|deep fried cheesecake
-Key lime pie on a stick|frozen key lime pie|chocolate dipped key lime pie
+Cheesecake on a stick|frozen cheesecake on a stick|chocolate covered cheesecake|deep fried cheesecake|frozen cheesecake bar|cheesecake pop|chocolate covered cheesecake pop|frozen chocolate covered cheesecake
+Key lime pie on a stick|frozen key lime pie|chocolate dipped key lime pie|frozen key lime pie on a stick
 Pie on a stick|pie pop|pie pops|apple pie on a stick
 Cookie dough on a stick|deep fried cookie dough|fried cookie dough
-Mac and cheese on a stick|fried mac and cheese|macaroni and cheese on a stick
-Alligator on a stick|gator on a stick|alligator|gator kebab|crocodile skewers|crocodile on a stick
+Mac and cheese on a stick|fried mac and cheese|macaroni and cheese on a stick|mac n cheese on a stick
+Alligator on a stick|gator on a stick|alligator|gator kebab|crocodile skewers|crocodile on a stick|gator|aligator
 Egg rolls on a stick|eggroll on a stick|eggrolls on a stick
-Fried chicken on a stick|karaage stick|karaage skewer|chicken nuggets on a stick|popcorn chicken skewer
+Fried chicken on a stick|karaage stick|karaage skewer|chicken nuggets on a stick|popcorn chicken skewer|chicken tender on a stick|fried chicken
 City chicken|mock chicken
 Chislic
-Lobster on a stick|lobster tail on a stick|lobster skewer
-Popcorn ball|popcorn balls|popcorn pops|popcorn lollipop|popcorn ball on a stick
+Lobster on a stick|lobster tail on a stick|lobster skewer|lobster tail skewer|lobster
 Pudding pop|pudding pops|jello pudding pops
-Sandwich on a stick|sandwich skewers|sandwich kebab|sandwich kabobs|lunch kebab|lunchbox skewers
-Breakfast on a stick|breakfast skewers|french toast on a stick|french toast skewers|breakfast kebab
-Stick bread|campfire bread|damper on a stick|twist bread|snobrod|stockbrot|bannock on a stick|campfire twists|pinnebrod
+Sandwich on a stick|sandwich skewers|sandwich kebab|sandwich kabobs|lunch kebab|lunchbox skewers|club sandwich skewer|blt skewer
+Breakfast on a stick|breakfast skewers|french toast on a stick|french toast skewers|breakfast kebab|french toast kebab
+Stick bread|campfire bread|damper on a stick|twist bread|snobrod|stockbrot|bannock on a stick|campfire twists|pinnebrod|snobr d|pinnbrod|steckerlbrot|bread on a stick|damper
 Maple taffy|maple taffy on snow|tire sur la neige|maple syrup taffy|sugar on snow|maple toffee|tire d erable
 Hot chocolate stick|hot chocolate on a stick|hot chocolate spoon|hot chocolate stirrer|chocolate stirrer
 Sugar daddy|caramel lollipop|caramel pop|slo poke
-Sugar painting|tang hua|chinese sugar painting
+Sugar painting|tang hua|chinese sugar painting|sugar figurine
 Ice gola|gola|chuski|baraf ka gola|ice golas
 # ---- party sticks
-Cocktail sausages|cocktail sausage|mini sausages|chipolatas|sausages on sticks|lil smokies|pigs in blankets
-Cocktail onion|pickled onion|cocktail onions|silverskin onion|cheese and pickled onion|cheese and onion sticks
+Cocktail sausages|cocktail sausage|mini sausages|chipolatas|sausages on sticks|lil smokies|pigs in blankets|cocktail stick sausage|cocktail weenies|weenies|weenie
+Cocktail onion|pickled onion|cocktail onions|silverskin onion|cheese and onion sticks
 Devils on horseback|angels on horseback|bacon wrapped dates
-Bacon wrapped scallops|scallops wrapped in bacon|scallop skewer|scallops
+Bacon wrapped scallops|scallops wrapped in bacon|scallop skewer|scallops|hotate skewer|scallop kebab|scallop
 Rumaki
-Gilda|gildas|banderillas|banderilla
+Gilda|gildas|banderillas|banderilla|gilda pintxo
 Tortellini skewers|pasta skewers|tortellini on a stick
 Melon and prosciutto skewers|prosciutto melon skewers|melon and prosciutto|melon and ham skewers
-Mango on a stick|mango flower|mango de palito|mango lollipop
-Pineapple on a stick|grilled pineapple|pineapple spears|pineapple skewer|abacaxi
-Watermelon on a stick|watermelon pop|watermelon popsicle|watermelon slice on a stick
-Potato skewer|potatoes on a stick|baby potato skewer|hasselback potato skewer|potato kebab|potato lollipop|potato pops|mashed potato on a stick
+Mango on a stick|mango flower|mango de palito|mango lollipop|mango kebab|mango
+Pineapple on a stick|grilled pineapple|pineapple spears|pineapple skewer|abacaxi|pineapple kebab|tandoori pineapple|pineapple
+Watermelon on a stick|watermelon pop|watermelon popsicle|watermelon slice on a stick|watermelon ice pop|watermelon
+Potato skewer|potatoes on a stick|baby potato skewer|hasselback potato skewer|potato kebab|potato lollipop|potato pops|mashed potato on a stick|potato|potatoes
 # ---- more from the world's grills and night markets
-Fish on a stick|grilled fish on a stick|fish skewer|fish kebab|ayu|shioyaki|steckerlfisch|espetos|espeto|sardine skewers|salmon on a stick|salmon skewer|walleye on a stick
-Chao tom|sugarcane shrimp|shrimp on sugar cane|sugar cane prawns
-Chicken hearts|chicken heart skewers|coracao|coracao de galinha|coracao de frango|hatsu|heart skewers
-Gizzard skewers|chicken gizzards|gizzards|sunagimo
-Liver kebab|ciger sis|ciger kebabi|jigar|liver skewers|chicken liver skewers
+Fish on a stick|grilled fish on a stick|fish skewer|fish kebab|ayu|shioyaki|steckerlfisch|espetos|espeto|sardine skewers|salmon on a stick|salmon skewer|walleye on a stick|fried fish skewer|grilled mackerel on a stick|grilled sardines on a stick|salt grilled fish on a stick|trout on a stick|yamame on a stick|iwana shioyaki|grilled sweetfish|ayu shioyaki|ikan bakar on a stick|tandoori fish tikka|fish|grilled fish
+Chao tom|sugarcane shrimp|shrimp on sugar cane|sugar cane prawns|chao tom on sugarcane
+Chicken hearts|chicken heart skewers|coracao|coracao de galinha|coracao de frango|hatsu|heart skewers|hatsu yakitori|duck heart skewer
+Gizzard skewers|chicken gizzards|gizzards|sunagimo|chicken gizzard skewer
+Liver kebab|ciger sis|ciger kebabi|jigar|liver skewers|chicken liver skewers|reba yakitori|liver
 Queijo coalho|queijo de coalho|coalho cheese|brazilian grilled cheese|grilled cheese on a stick
 Chuzos|chuzo|carne en palito|carne en vara|pinchos de carne
-Gohei mochi|goheimochi|kiritanpo|grilled rice on a stick|grilled mochi|rice on a stick
+Gohei mochi|goheimochi|kiritanpo|grilled rice on a stick|grilled mochi|rice on a stick|yakimochi|yaki onigiri on a stick
 Cucumber on a stick|pickled cucumber on a stick|kyuri|chilled cucumber on a stick|ice cucumber
-Dengaku|miso dengaku|tofu dengaku|konnyaku skewer|konnyaku dengaku
+Dengaku|miso dengaku|tofu dengaku|konnyaku skewer|konnyaku dengaku|konjac skewer|tamakonnyaku
 Lok lok|loklok|satay celup|hot pot skewers|chuan chuan|chuan chuan xiang|mala skewers|malatang skewer
 Siu mai on a stick|siomai|shumai skewer|siu mai skewer|fried siomai|dumpling skewer|gyoza skewer|dim sum on a stick
 Taiwanese sausage|taiwan sausage|xiang chang|grilled taiwanese sausage
 Pig blood cake|pigs blood cake|blood cake|zhu xie gao|blood rice cake
-Bakso bakar|grilled meatball skewer|cilok|sempol|pentol bakar|sosis bakar
-Soya chaap|soya chaap stick|tandoori chaap|malai chaap
+Bakso bakar|grilled meatball skewer|cilok|sempol|pentol bakar|sosis bakar|beef balls on a stick
+Soya chaap|soya chaap stick|tandoori chaap|malai chaap|soya chaap tikka
 Popsicle
-Fudgsicle
-Creamsicle
+Fudgsicle|fudgesicle|fudge pop|fudge bar|fudgcicle|fudge pops
+Creamsicle|dreamsicle|orange creamsicle|creamsicles
 Push pop
-Choc ice on a stick
 Rocket lolly
 Calippo
-Klondike bar
-Drumstick ice cream
 Frozen banana
-Frozen grapes on a stick
-Frozen cheesecake bar
-Kulfi
-Paletas de fruta|fruit paleta
-Mangonada paleta
+Frozen grapes on a stick|grape skewer|grapes|frozen grapes|grape
+Kulfi|kulfi stick|kulfi on a stick|kulfi bar
 Chamoy pickle
-Corn cob
-Jacket potato on a stick
 Potato tornado
-Deep fried cheese curds on a stick
-Mozzarella stick on a stick
-Deep fried PB and J
-Deep fried Kool-Aid
-Deep fried brownie
 Deep fried banana
-Deep fried peaches
-Fried green tomatoes on a stick
-Chocolate frozen banana
 Caramel apple
 Toffee banana
-S'more on a stick
-Rice Krispie treat on a stick|Rice Krispie pop
-Brownie pop
-Cheesecake pop
+Rice Krispie treat on a stick|Rice Krispie pop|rice krispie treat pop
+Brownie pop|brownie kebab|brownie on a stick
 Sausage on a stick
-Bratwurst on a stick
-Kielbasa on a stick
-Cocktail stick sausage
-Cheese and pickle on a stick
-Cheese cube on a stick
+Bratwurst on a stick|bratwurst skewer|weisswurst on a stick|brat|brats|bratwurst|brat on a stick
 Antipasto skewer
-Greek salad skewer
-Grape skewer
-Grilled peach skewer
-Apple on a stick
+Grilled peach skewer|peach kebab
 Picklesicle
 Tamale on a stick
 Taco on a stick
 Spaghetti on a stick
-Lasagna on a stick
-Meatloaf on a stick
 Chicken satay
-Prawn satay
 Sate ayam
 Sate kambing
-Sate babi
-Sate telur puyuh|quail egg satay
-Sate klathak
-Luk chin|Thai meatball skewer
-Grilled squid skewer
-Grilled prawns
 Crab stick skewer
 Eomuk|Korean fish cake skewer
 Tteok-kkochi
-Hotbar
 Gochujang chicken skewer
-Galbi skewer
+Galbi skewer|korean bbq skewer|bulgogi beef skewer|tteokgalbi skewer
 Kushiyaki
 Momo yakitori
 Kawa yakitori|chicken skin skewer
 Tebasaki
-Reba yakitori
-Hatsu yakitori
 Bonjiri
-Shiitake skewer
-Shishito pepper skewer
-Asparagus bacon skewer
-Kushi dango
-Bocchan dango
-Goma dango
-Ayu shioyaki
-Grilled sweetfish
+Shishito pepper skewer|shishito|shishito peppers|padron peppers
+Asparagus bacon skewer|bacon wrapped asparagus|asparagus yakitori
 Mizuame
 Anzu ame
 Gari-Gari-kun
 Okonomiyaki on a stick|hashimaki
-Oden skewer
 Gyutan skewer
-Wagyu skewer
 Candied strawberries
-Sugar figurine
-Dragon beard candy
-Beef chuan
-Xinjiang lamb kebab
 Chuan'r
-Grilled tofu skewer
-Bang bang chicken skewer
 Fish ball skewer
-Beef balls on a stick
-Cuttlefish balls
-Grilled king oyster mushroom
-Taiwanese corn
 Turon on a stick
-Kwek-kwek
+Kwek-kwek|tokneneng on a stick
 Betamax
-Pork barbecue Filipino|Filipino pork barbecue
 Chicken inasal
-Barbecue isaw
-Kalamares on a stick
-Thit nuong skewer
 Bo la lot
-Chao tom on sugarcane
 Sach ko ang|Cambodian beef skewers
 Ping kai|Lao grilled chicken
 Burmese skewers
 Ayam percik
-Ikan bakar on a stick
-Otak-otak
 Seekh kebab
-Paneer tikka
-Tandoori chicken skewer
-Chapli kebab
-Galouti kebab
-Hariyali kebab
-Soya chaap tikka
+Paneer tikka|achari paneer tikka|paneer|paneer skewer|paneer tikka skewer|paneer kebab|paneer shashlik|tandoori paneer
 Shish tawook|shish taouk
 Shish kebab
 Adana kebab
-Joojeh kebab
-Kebab barg
-Kebab torsh
 Mtsvadi
-Tikka kebab
-Lamb kofta skewer
-Kokoreç
-Souvlaki pita
-Kontosouvli
-Kebapche
+Tikka kebab|tikka boti|behari boti|hariyali kebab|kalmi kebab|tangdi kebab|tandoori chicken skewer|chicken tikka|tikka|tandoori chicken|malai tikka|tikka skewers|fish tikka
 Ražnjići
-Pljeskavica on a stick
 Shashlyk
-Szaszłyk
-Mici
-Brochette
-Beef brochette
+Brochette|brochettes|brochetas|brocheta|frigarui
 Seafood brochette
-Shrimp brochette
-Brochette de poulet
-Espetinho de queijo
-Anticucho de corazón
-Pinchos
-Gilda pintxo
+Pinchos|pincho|pintxos|pinchitos|pinchos morunos|pincho moruno
 Arrosticini
-Spiedini di gamberi
-Spiedini siciliani
-Supplì on a stick
-Arancini on a stick
-Fiori di zucca skewer
-Brochette de fruits
-Pommes d'amour|love apple
 Chicharrón on a stick
 Pepino con chile
 Jicama on a stick
 Cucumber spear on a stick
-Chuzo desgranado
 Chuzo de pollo
 Pinchos de pollo|Puerto Rican pinchos
-Pincho de cerdo
 Choripán on a stick
-Salchipapa skewer
-Pollo en palito
-Asado on a stick
-Cordero al palo
-Asado al palo
-Suya
+Suya|suya skewers|beef suya|tsire|chichinga|kyinkyinga
 Agashe
-Brochettes de chèvre
 Nyama choma skewer
 Sosaties
 Salami on a stick
-Tofu skewer
+Tofu skewer|grilled tofu skewer|tofu|grilled tofu|tofu kebab|tofu satay|fried tofu skewer|tofu puffs
 Tempeh skewer
 Seitan skewer
-Pepper and onion skewer
-Zucchini skewer
-Cherry tomato skewer
-Eggplant skewer
-Potato wedges skewer
-Sweet potato skewer
+Pepper and onion skewer|peppers|pepper|bell pepper|onion|onions|bell peppers
+Zucchini skewer|zucchini|courgette
+Eggplant skewer|eggplant|aubergine
+Sweet potato skewer|sweet potato stick
 Gnocchi skewer
 Spring roll on a stick
 Buffalo chicken on a stick
 Fried catfish on a stick
 Bacon on a stick
-Candied bacon on a stick
 Pork rind on a stick
-Hot pork chop on a stick
-Ribs on a stick
+Ribs on a stick|rib on a stick
 Brisket on a stick
-Smoked sausage on a stick
-Lollipop chicken|chicken lollipop
+Smoked sausage on a stick|kielbasa on a stick|hot link on a stick|spicy sausage skewer|sausage kebab|campfire sausage|polish sausage|kielbasa|smoked sausage
+Lollipop chicken|chicken lollipop|chicken leg|drumstick|chicken lollipops
 Lamb lollipop|lamb lollipops
-Frog legs on a stick
+Frog legs on a stick|frog legs|frog
 Rattlesnake on a stick
 Bison on a stick
 Elk on a stick
-Kangaroo skewer
-Ostrich skewer
+Kangaroo skewer|kangaroo
+Ostrich skewer|ostrich
 Camel kebab
-Grasshoppers on a stick
-Silkworm skewer
-Starfish skewer
-Seahorse skewer
-Locust skewer
-Tarantula on a stick
-Snake skewer
+Grasshoppers on a stick|grasshoppers|grasshopper|crickets|cricket|bugs|bug|insects|fried insects|insects on a stick|bug kebab
+Silkworm skewer|silkworm|silkworms
+Starfish skewer|starfish
+Seahorse skewer|seahorse
+Tarantula on a stick|spider|spiders|tarantula|fried tarantula|spider on a stick
+Snake skewer|snake|snake on a stick
 Duck tongue skewer
-Duck heart skewer
-Chicken gizzard skewer
 Lamb kidney skewer
 Oyster on a stick
 Clam skewer
-Mussel skewer
 Eel skewer|unagi kushi
-Tuna skewer
-Swordfish skewer
+Tuna skewer|tuna kebab|tuna
+Swordfish skewer|swordfish kebab
 Monkfish skewer
-Lobster tail skewer
-Crab leg on a stick
-Rock candy on a stick
-Hard candy lollipop
-Giant lollipop
-Chupa Chups
-Tootsie Pop
-Charms lollipop
+Crab leg on a stick|crab|crab leg
+Chupa Chups|chuppa chups|chupa chup|chupachups
+Tootsie Pop|tootsie pops|tootsie roll pop
+Charms lollipop|charms pop
 Saf-T-Pops
 Whistle pop
-Baby Bottle Pop
 Spin pop
-Candy cane stick
-Barley sugar stick
 Chocolate lollipop
 Maple lollipop
-Honey stick
 Honey lollipop
 Fudge on a stick
 Brigadeiro on a stick
 Marzipan on a stick
 Nougat on a stick
 Toasted marshmallow
-Snobrød
-Pinnbröd
-Campfire sausage
-Campfire cinnamon roll
-Kürtőskalács on a stick
-Spit cake
-Baumkuchen on a stick
 Gingerbread on a stick
-Gelato on a stick
-Sorbet on a stick
-Choco Taco on a stick
-Eskimo bar
+Gelato on a stick|gelato pop|sorbet on a stick
 Toasted almond bar
 Chocolate eclair bar
-Sundae on a stick
-Haagen-Dazs bar
-Feast lolly
-Cornetto on a stick
-Screwball lolly
 Golden Gaytime
 Splice
 Bubble O' Bill
 Weis bar
-Frozen custard on a stick
-Frozen key lime pie on a stick
-Frozen chocolate-covered cheesecake
-Lemon ice on a stick
-Hot chocolate bomb on a stick
-Cheese fondue skewer
 Chocolate fondue skewer
-Fondue fork bread
-Rotisserie chicken
-Döner kebab
-Gyro
-Shawarma
-Al pastor
-Spit roast
-Hog roast
-Lechon
-Rotisserie pig
-Cochinillo
-Suckling pig on a spit
-Lamb on a spit
-Chicken on a spit
-Duck on a spit
-Fish on a spit
-Grilled sardines on a stick
-Grilled mackerel on a stick
-Salmon on a plank stick
-Elephant ear
-Fried Coke
-Deep fried pickles
-Deep fried Oreos on a stick
-Deep fried s'mores
-Deep fried bubble gum
+Fondue fork bread|cheese fondue skewer
 Deep fried Pop-Tart
-Deep fried Jell-O
-Deep fried Pepsi
-Deep fried avocado
-Deep fried corn on the cob
-Deep fried ravioli
-Deep fried pizza
-Deep fried bacon
-Deep fried cookie
-Deep fried pecan pie
-Deep fried lasagna
-Deep fried Spam
-Spam musubi on a stick
-Spam skewer
+Spam musubi on a stick|spam skewer|spam musubi|spam
 Hawaiian chicken skewer
-Huli huli chicken
 Teriyaki beef skewer
 Pineapple chicken skewer
-Mango chicken skewer
-Tandoori shrimp skewer
 Coconut shrimp skewer
 Thai peanut chicken skewer
 Lemongrass chicken skewer
-Lemongrass pork skewer
-Five spice skewer
 Sichuan skewer
-Honey garlic skewer
-BBQ pork skewer
-Char siu skewer
-Peking duck on a stick
 Rice cake skewer
-Sticky rice on a stick
-Grilled sticky rice|khao jee
+Sticky rice on a stick|grilled sticky rice|khao jee
 Tamagoyaki skewer
-Quail eggs on a stick
-Boiled egg on a stick
+Quail eggs on a stick|uzura no tamago|sate telur puyuh|quail egg satay
 Hotteok on a stick
 Tornado sausage
 Cheese tteokbokki skewer
 Sundae skewer
 Dak-ggochi
-Tteokgalbi skewer
-Chicken tender on a stick
 Pork tenderloin on a stick
 Corn fritter on a stick
 Fried shrimp on a stick
-Fried calamari skewer
-Fried fish skewer
 Tempura skewer
 Ebi fry skewer
-Teriyaki salmon skewer
-Yaki onigiri on a stick
 Shiso maki
-Bacon-wrapped asparagus
 Bacon-wrapped shrimp
 Bacon-wrapped jalapeno
-Pork belly yakitori
-Kuromame skewer
-Chickpea skewer
 Falafel skewer
-Feta skewer
-Watermelon feta skewer
-Berry skewer
-Kiwi skewer
-Banana split on a stick
-Frozen peanut butter banana
+Watermelon feta skewer|feta skewer
+Berry skewer|strawberry kebab|kiwi skewer
 Frozen yogurt-covered strawberries
 Chocolate-covered pineapple
 Chocolate-covered kiwi
-Chocolate-covered cheesecake pop
-Candy apple pop
 Caramel corn on a stick
 Cotton candy grapes skewer
-Gummy bear skewer
-Candy sushi skewer
-Licorice wheel on a stick
 Sugar skull lollipop
 Butterscotch lollipop
 Root beer lollipop
-Chili lollipop
-Vero Mango|Mexican chili lollipop
-Pulparindo stick
+Vero Mango|Mexican chili lollipop|chili lollipop
 Tamarind lollipop
 Rebanaditas
 Paleta Payaso
-Mango paleta
-Coconut paleta
-Strawberry paleta
-Lime paleta
-Gelato pop
-Bubble tea ice pop
-Mochi pop
+Mango paleta|mangonada paleta|paleta de mango con chile
+Coconut paleta|paleta de coco|coconut ice pop|coconut water pop
+Strawberry paleta|paleta de fresa
+Lime paleta|paleta de limon
+Mochi pop|mochi
 Korean melona bar|Melona
-Pistachio kulfi
-Mango kulfi
-Malai kulfi
-Ais krim potong
-Potong ice cream
-Stick candy
-Barley sugar lollipop
+Pistachio kulfi|mango kulfi|malai kulfi
+Ais krim potong|potong ice cream
+Barley sugar lollipop|barley sugar stick
 Toffee lolly
-Coconut ice pop
-Lemonade ice lolly
-Orange ice lolly
-Cola ice lolly
+Lemonade ice lolly|frozen lemonade pop|lemon ice on a stick
 Strawberry split
-Feast ice cream
-Mr Freeze
 Funny Foot
 Bomb lolly
-Rocket ice pop
 Polar bear lolly
-Jelly ice pop
-Freezie
-Freezer pop
-Twister ice lolly
-Magnum Classic
+Magnum Classic|magnum|magnums|magnum bar|magnum ice cream
 Magnum Almond
-Choc ice lolly
 Strawberry Magnum
 Fruttare
-Nestle Crunch bar
-Snickers ice cream bar
-Mars ice cream
-Twix ice cream bar
 Heath bar ice cream
-Big Stick
-SpongeBob ice pop
-Sonic ice pop
-Batman ice pop
-Spider-Man ice pop
-Paw Patrol ice pop
-Bubblegum ice pop
-Blue Raspberry ice pop
-Jolly Rancher pop
-Popsicle Firecracker
-Frozen lemonade pop
+SpongeBob ice pop|sonic ice pop|batman ice pop|spider man ice pop|paw patrol ice pop
 Frozen coffee pop
-Frozen hot chocolate pop
-Mango sticky rice pop
-Coconut water pop
-Watermelon ice pop
-Paleta de mango con chile
 Paleta de nuez
 Paleta de arroz con leche
-Paleta de fresa
-Paleta de limon
-Paleta de coco
-Paleta de pepino
-Paleta de tamarindo
 Paleta de chocolate
-Elotes asados
-Hot link on a stick
 Andouille skewer
 Chorizo skewer
 Merguez skewer
 Lamb merguez skewer
-Spicy sausage skewer
-Bratwurst skewer
-Weisswurst on a stick
-Steckerlbrot
-Spießbraten
-Skewered lamb liver
-Mtsvadi pork
-Khorovats skewer
-Tikka boti
-Kalmi kebab
-Tangdi kebab
-Achari paneer tikka
-Mushroom tikka
-Aloo tikka skewer
-Gobi tikka
+Gobi tikka|tandoori aloo|aloo tikka skewer
 Tandoori prawns
-Tandoori fish tikka
-Tandoori aloo
-Tandoori pineapple
-Afghani chicken
 Murgh malai kebab
-Chicken 65 skewer
-Kathi kebab
-Tunday kebab
 Kakori kebab
 Sutli kebab
-Behari boti
-Lamb tikka skewer
-Salmon kebab
-Swordfish kebab
-Tuna kebab
-Scallop kebab
-Octopus kebab
-Calamari kebab
+Salmon kebab|grilled salmon on a stick|teriyaki salmon skewer|salmon
+Octopus kebab|octopus|grilled octopus|octopus skewer|octopus on a stick|tako tamago
 Mixed grill skewer
-Mushroom kebab
-Corn kebab
-Pineapple kebab
-Mango kebab
-Peach kebab
 Banana kebab
-Strawberry kebab
-Brownie kebab
-Doughnut kebab
-Waffle kebab
-French toast kebab
-Sausage kebab
-Caesar salad skewer
-Wedge salad skewer
-BLT skewer
-Club sandwich skewer
-Cubano skewer
-Antipasto stick
 Charcuterie skewer
 Cheese tortellini skewer
 Pesto chicken skewer
-Lemon chicken skewer
-Garlic shrimp skewer
-Cajun shrimp skewer
-Honey sriracha skewer
-Bulgogi beef skewer
-Korean BBQ skewer
-Chicken teriyaki skewer
-Beef yakitori
-Pork yakitori
 Duck yakitori
-Quail yakitori
-Asparagus yakitori
-Corn yakitori
 Leek skewer
 Okra skewer
 Ginkgo skewer
 Cherry tomato bacon skewer
-Uzura no tamago
 Gyukatsu skewer
-Kushi oden
-Chikuwa skewer
-Kamaboko skewer
-Konjac skewer
-Tamakonnyaku
-Sweet potato stick
-Yakimochi
-Sasa dango
-Sakura dango
-Yomogi dango
-Kinako dango
-Anko dango
-Chadango
-Zunda dango
-Ika sugata yaki
-Hotate skewer
-Sazae skewer
-Iwana shioyaki
-Yamame on a stick
-Trout on a stick
-Grilled salmon on a stick
-Salt-grilled fish on a stick
+Strawberry shortcake bar|strawberry shortcake ice cream bar
+Dove bar|dove bars
+Ring Pop|ring pops
+Dum Dums|dum dum|dum dum lollipop|dumdums
+Blow Pop|blow pops|charms blow pop
+Banana cue|bananacue|banana q
+Kamote cue|camote cue
+Boerewors|boerewors on a stick
+fruit kebab|brochette de fruits
+corn on the cob|corn cob|corn kebab|corn yakitori|elotes asados|taiwanese corn
+chicken skewer|brochette de poulet|pollo en palito|bang bang chicken skewer
+shrimp skewer|shrimp brochette|grilled prawns|prawn satay|garlic shrimp skewer|cajun shrimp skewer|tandoori shrimp skewer
+lamb kebab|lamb kofta skewer|lamb tikka skewer|lamb
+beef skewer|beef brochette|beef yakitori|wagyu skewer|beef
+pork skewer|pork yakitori|bbq pork skewer|char siu skewer|pork belly yakitori|pincho de cerdo|pork
+yakitori|quail yakitori
+candy cane|candy cane stick
+waffle on a stick|waffle kebab
+deep fried oreo|deep fried oreos on a stick
+squid on a stick|grilled squid skewer|fried calamari skewer|calamari kebab|kalamares on a stick|ika sugata yaki
+bacon|deep fried bacon|candied bacon on a stick
+jelly lolly|jelly ice pop
+mushroom|mushroom tikka|mushroom kebab|shiitake skewer|grilled king oyster mushroom
+doughnut skewer|doughnut kebab
+scorpion|locust skewer
+egg on a stick|boiled egg on a stick|egg|eggs|boiled egg|hard boiled egg
+teriyaki chicken|chicken teriyaki skewer|teriyaki
+cheese on a stick|mozzarella stick on a stick|deep fried cheese curds on a stick|cheese cube on a stick|cheese and pickle on a stick|cheese|mozzarella|mozzarella sticks|mozzarella cheese stick
+caprese skewer|antipasto stick|greek salad skewer|cherry tomato skewer|cherry tomato|cherry tomatoes|tomato|tomatoes
+chocolate marshmallow|smore on a stick|deep fried smores
+chocolate banana|chocolate frozen banana|frozen peanut butter banana|banana split on a stick
+candy kebab|gummy bear skewer|candy sushi skewer|candy|gummies|gummy bears
+lollipop|hard candy lollipop|giant lollipop|charms|charm pop|suckers on a stick
+rock|rock candy on a stick|stick candy
+toffee apple|pommes damour|love apple|candy apple pop|apple on a stick|carmel apple|caramel apple on a stick
+odeng|oden skewer|kushi oden|chikuwa skewer|kamaboko skewer
+dango|kushi dango|bocchan dango|goma dango|sasa dango|sakura dango|yomogi dango|kinako dango|anko dango|chadango|zunda dango
+fish balls|cuttlefish balls
+chuan|beef chuan|xinjiang lamb kebab
+kabab koobideh|joojeh kebab|kebab barg|kebab torsh
+shashlik|mtsvadi pork|khorovats skewer|szasz yk
+souvlaki|kontosouvli
+espetada|espetinho de queijo
+anticuchos|anticucho de corazon
+spiedini|spiedini di gamberi|spiedini siciliani
+nem nuong|thit nuong skewer|lemongrass pork skewer
+moo ping|luk chin|thai meatball skewer
+sate lilit|sate babi|sate klathak
+isaw|barbecue isaw|pork barbecue filipino|filipino pork barbecue
+ice cream bar|eskimo bar|choc ice on a stick|choc ice lolly|haagen dazs bar|nestle crunch bar|feast ice cream|feast lolly|ice cream|ice creams|ice cream bars|nutty buddy
+lolly ice|rocket ice pop|twister ice lolly|big stick
+ice lolly|orange ice lolly|cola ice lolly|popsicle firecracker|blue raspberry ice pop|bubblegum ice pop|jolly rancher pop|frozen hot chocolate pop|otter pop|pop sickle|popcicle|popcicles|popsickle|popsicle on a stick
+paleta|paletas de fruta|fruit paleta|paleta de pepino|paleta de tamarindo
+steak on a stick|steak|steak on stick
+turkey leg|turkey legs|turkey drumstick
+kebab|bbq|barbecue|meat|barbeque|kebobs on a stick
+vegetable kebab|vegetables|veggies|vegetable
+tornado potato|french fries on a stick|tornado potatoes
+tteokbokki skewer|rice cake|tteokbokki|rice cakes
+cake pop|cake pops on a stick
+meatball|meat ball
+hot dog|hot dogs on a stick|weiner|hotdog on a stick
+satay|satay stick|chicken satay skewers
 
 [drop]
+lolly ice|ring pop
+lolly ice|chupa chups
+lolly ice|dum dum
+lolly ice|blow pop
+lolly ice|tootsie pop
+isaw|banana cue
+isaw|kwek kwek
+mushroom|peppers
+mushroom|onion
+mushroom|courgette
+mushroom|zucchini
+pocky|breadstick
+scorpion|crickets
+scorpion|bugs
+squid on a stick|octopus
+halloumi skewer|paneer tikka
+halloumi skewer|tikka
+stinky tofu|tofu
+stinky tofu|tofu skewer
+cookie pop|rice krispie pop
+cookie pop|brownie pop
+paleta|kulfi
+paleta|kulfi stick
+pork skewer|pinchos
+pork skewer|pincho
+pork skewer|pintxos
+pork skewer|brochette
+pork skewer|brochettes
+beef skewer|suya
+espetada|churrasco
+ice cream bar|magnum
+ice cream bar|fudgsicle
+ice cream bar|creamsicle
 
 [show]
 hotteok skewer|Korean corn dog

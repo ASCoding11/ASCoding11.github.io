@@ -33,6 +33,8 @@ Degrassi High
 UA High School
 Greendale Community College
 Horace Green Prep
+The Umbrella Academy
+--- 30
 
 [gem]
 Miss Cackle's Academy for Witches
@@ -44,60 +46,60 @@ Walkerville Elementary School
 
 [add]
 Jean Grey School for Higher Learning
-Brakebills
-Salvatore School for the Young and Gifted|salvatore school
-Goode High School
+Brakebills|brakebills university|brakebills college
+Salvatore School for the Young and Gifted|salvatore school|salvatore
+Goode High School|goode high
 Yancy Academy
 Westover Hall
 Meriwether College Prep
-Liberty High School
-Rosewood High School
+Liberty High School|liberty high
+Rosewood High School|rosewood|rosewood high
 Constance Billard School for Girls|constance billard
-St Judes School for Boys
-Moordale Secondary School|moordale
+St Judes School for Boys|st judes
+Moordale Secondary School|moordale|moordale high|moordale school|moordale secondary
 Las Encinas
 Hartley High
-Ridgemont High
+Ridgemont High|ridgemont|ridgemont high school
 Westerburg High School|westerburg high
-Lawndale High
-Sweet Valley High
+Lawndale High|lawndale high school
+Sweet Valley High|sweet valley high school
 Stoneybrook Middle School
-Tom Landry Middle School
-South Park Elementary
+Tom Landry Middle School|tom landry middle
+South Park Elementary|south park elementary school
 West Springfield Elementary
-James Woods High School
+James Woods High School|james woods high
 Wagstaff School
 Pacific Coast Academy|pca
-Millard Fillmore Middle School
-Hillridge Junior High
+Millard Fillmore Middle School|millard fillmore middle
+Hillridge Junior High|hillridge junior high school
 Lawrence Middle School
 Seaview Middle School
-Belleville High School
-James K Polk Middle School
+Belleville High School|belleview high school|belleview high|belleview|belleville high
+James K Polk Middle School|james k polk|polk middle school|james k polk middle
 Palm Woods School
-Dalton Academy
-Carmel High School
+Dalton Academy|dalton
+Carmel High School|carmel high
 Harbor School
-East Dillon High School
+East Dillon High School|east dillon high
 Hearst College
-Vanderbilt High School
-Monroe High School
-James Buchanan High School
-Jefferson High School
-Ojai North High School
-Carver High School
-John Hughes High School
-East Compton High School
+Vanderbilt High School|vanderbilt high
+Monroe High School|monroe high
+James Buchanan High School|james buchanan high
+Jefferson High School|jefferson high
+Ojai North High School|ojai north high
+Carver High School|carver high
+John Hughes High School|john hughes high
+East Compton High School|east compton high
 Faber College
 Harrison University
 Adams College
-South Harmon Institute of Technology
+South Harmon Institute of Technology|south harmon
 Pacific Tech
 Fear Tech
 Stonewall Prep
-Nancy Reagan High School
-East Highland High School
-Sherman Oaks High School
+Nancy Reagan High School|nancy reagan high
+East Highland High School|east highland high
+Sherman Oaks High School|sherman oaks high
 Our Lady Immaculate College
 Rudge Park Comprehensive
 Abbey Grove School
@@ -106,23 +108,23 @@ Truham Grammar School
 Higgs Girls School
 Coal Hill School
 City College
-Winslow High School
-Wellsbury High
-West Valley High School
-Summer Heights High
+Winslow High School|winslow high
+Wellsbury High|wellsbury high school
+West Valley High School|west valley high
+Summer Heights High|summer heights|summer heights high school
 Ackley Bridge
-Parkmont High School
-Bates High School
-Woodsboro High School
-Haddonfield High School
-Springwood High School
+Parkmont High School|parkmont high
+Bates High School|bates high
+Woodsboro High School|woodsboro high
+Haddonfield High School|haddonfield high
+Springwood High School|springwood high
 Middlesex Ridge School
 St Benedicts Academy
-West Canaan High School
-Herrington High School
-Huntington Hills High School
-East Great Falls High School
-Dancing Elk High School
+West Canaan High School|west canaan high
+Herrington High School|herrington high
+Huntington Hills High School|huntington hills high
+East Great Falls High School|east great falls high
+Dancing Elk High School|dancing elk high
 Baird School
 St Matthews Academy
 San Fransokyo Institute of Technology
@@ -131,21 +133,21 @@ Coles Academic High School
 Brooklyn Visions Academy
 Upstate University
 Walden College
-Seven Seas High
+Seven Seas High|seven seas high school
 H G Wells Junior Senior High School
-John Quincy Adams Middle School
-Marino High School
-Ridgewood High School
+John Quincy Adams Middle School|john quincy adams middle
+Marino High School|marino high
+Ridgewood High School|ridgewood high
 Jefferson Middle School
-Hiddenville High
+Hiddenville High|hiddenville high school
 Rocky Road Middle School
 Thompson High
-Bullworth Academy
-Gekkoukan High School|gekkoukan
-Yasogami High School|yasogami
-St Hermelin High School
-Seven Sisters High School
-Hopes Peak Academy
+Bullworth Academy|bullworth
+Gekkoukan High School|gekkoukan|gekkoukan high
+Yasogami High School|yasogami|yasogami high
+St Hermelin High School|st hermelin high
+Seven Sisters High School|seven sisters high
+Hopes Peak Academy|hopes peak
 Officers Academy
 Galbadia Garden
 Trabia Garden
@@ -153,7 +155,7 @@ Foxbury Institute
 Britechester University
 Blackwell Academy
 Themis Legal Academy
-Shiketsu High School
+Shiketsu High School|shiketsu high
 Ketsubutsu Academy
 Inarizaki High
 Kamomedai High
@@ -173,7 +175,7 @@ Rikkaidai
 Deimon High School
 Sohoku High School
 Hakone Academy
-Iwatobi High School
+Iwatobi High School|iwatobi high
 Samezuka Academy
 Kaibara High
 Ohashi High
@@ -193,19 +195,19 @@ Yokai Academy
 Magnostadt Academy
 Ashford Academy
 Duel Academy
-Domino High School
+Domino High School|domino high
 Alice Academy
-Royal Woods Elementary
+Royal Woods Elementary|royal woods elementary school
 Bridgeton Middle School
-Lucky Junior High
-Stiles High
+Lucky Junior High|lucky junior high school
+Stiles High|stiles high school
 Princess Charm School
 School of Friendship
 Dragon Hall
-West High
-Seabrook High
-Degrassi Junior High
-St Vladimirs Academy
+West High|west high school
+Seabrook High|seabrook high school
+Degrassi Junior High|degrassi junior high school
+St Vladimirs Academy|st vladimirs|saint vladimirs
 Culver Creek Preparatory School|culver creek
 Learning Institute for the Very Enlightened
 Prufrock Preparatory School
@@ -216,7 +218,7 @@ Whyteleafe School
 Linbury Court
 St Custards
 St Jims
-Gallagher Academy for Exceptional Young Women|gallagher academy
+Gallagher Academy for Exceptional Young Women|gallagher academy|gallagher girls
 CIA Academy of Espionage
 Shadowhunter Academy
 The Magisterium|magisterium
@@ -225,40 +227,274 @@ Jade Mountain Academy
 The Scholomance|scholomance
 Jordan College
 Little Palace
-Jedi Academy
+Jedi Academy|jedi temple|jedi school
 Pokemon Tech
-Pokemon Trainers School
+Pokemon Trainers School|pokemon school|pokemon academy|pokemon trainer school
 Earls Pokemon Academy
-Justice High School
+Justice High School|justice high
 Taiyo High School
 Gorin High School
 Thors Military Academy
 Grissom Academy
 Akademeia
 Ultimate Academy for Gifted Juveniles
-Akademi High School
+Akademi High School|akademi high
 Baldis Schoolhouse
 Octavian Country Day School
-Albert Einstein High School
+Albert Einstein High School|albert einstein high
 Gregory School
 Glenwood School
-Lincoln Elementary School
+Lincoln Elementary School|lincoln elementary
 Lark Creek Elementary
 Trinity School
 Ault School
 Hampden College
-Merryweather High School
+Merryweather High School|merryweather high
 Williamson Prep
-Adler High School
+Adler High School|adler high
 Westchester Country Day School
 McQuarrie Middle School
 Riverdale Academy Day School
 Trebizon School|trebizon
 Bloors Academy
 Sword and Cross
-Clone High
+Clone High|clone high school
 Gotham University
 Metropolis University
-Shadyside High School
+Shadyside High School|shadyside high
 Vampire Academy
 Unicorn Academy
+The Umbrella Academy|umbrella academy
+Royale High
+Acme Looniversity|acme loo|looniversity|acme university
+College of Winterhold|winterhold|mage college of winterhold
+Academy of Raya Lucaria|raya lucaria|raya lucaria academy
+Beacon Academy
+Atlas Academy
+Sumeru Akademiya|akademiya|the akademiya
+Miskatonic University|miskatonic
+Mars University
+Eden Hall Academy|eden hall
+Knibb High|knibb high school
+Medfield College
+Merlin Academy
+Zootopia Police Academy|police academy
+Strange Academy
+Titans Academy|teen titans academy
+Imperial Academy|the imperial academy
+Collège Françoise Dupont|francoise dupont|francoise dupont high school|college francoise dupont
+Danville High School|danville high
+Corleone Junior High|corleone junior high school|corleone middle school
+Sugar Hill Junior High|sugar hill junior high school|sugar hill high school|sugar hill
+Walden Academy
+Webster High School|webster high
+Mission Creek High School|mission creek high|mission creek
+Horace Mantis Academy
+Cheevers High School|cheevers high
+Freshwater High|freshwater high school
+Norrisville High|norrisville high school
+Hazelnut Middle School|hazelnut middle
+X Middle School
+Lester B. Pearson Middle School
+Oakey Oaks Middle School|oakey oaks
+New Mushroomton High School|new mushroomton high
+Prometheus Academy
+Mesa High School|mesa high
+Witch University
+Beebe Bluff Middle School
+Saint James Middle School|st james middle school
+Gravesfield High School|gravesfield high
+Tremorton High|tremorton high school
+Gallagher Elementary|gallagher elementary school
+Huber Elementary|huber elementary school
+Royal Woods Middle School|royal woods middle
+Royal Woods High School|royal woods high
+Bikini Bottom Elementary
+Aberdale Elementary
+College University
+Glasshouse Primary School|glasshouse primary
+Arcadia Oaks High|arcadia oaks high school
+Galaxy Garrison
+Kadic Academy|kadic
+Angel Grove High School|angel grove high|angel grove
+Reefside High School|reefside high
+Bedrock High School|bedrock high
+Springfield High School|springfield high
+Shelbyville Elementary|shelbyville elementary school
+Highland High School|highland high
+Pearl Bailey High School|pearl bailey high|pearl bailey
+Buddy Cianci Junior High|buddy cianci junior high school
+Harry Herpson High School|harry herpson high
+Huxley High School|huxley high
+Wossamotta U|wossamotta university|whatsamatta u
+Miss Grimwood's Finishing School for Ghouls|miss grimwoods|miss grimwoods finishing school|miss grimwoods school|grimwood school
+Hawkins Elementary School|hawkins elementary
+Stonewall High
+St Brutus's Secure Centre for Incurably Criminal Boys|st brutus|st brutuss
+Wizarding Academy of Dramatic Arts
+Experiment House
+William Penn Academy
+Medford High School|medford high
+Orson High School|orson high
+Westbridge High School|westbridge high
+Weemawee High School|weemawee high
+Walt Whitman High|walt whitman high school
+Korean Independent School of Seoul|kiss
+Kildare County High School|kildare county high|kildare academy
+Freeridge High|freeridge high school
+South Crenshaw High School|south crenshaw high|south crenshaw
+Los Feliz High School|los feliz high
+Blue Valley High School|blue valley high
+Split River High School|split river high
+Matheson Academy
+King's Dominion Atelier of the Deadly Arts|kings dominion
+Cornwall Prep
+Illyria Prep|illyria
+North Valley High School|north valley high
+Bomont High School|bomont high
+Coolidge College
+Port Chester University
+Huxley College
+St. Francis Academy|st francis academy|st francis high school
+South Central Louisiana State University|sclsu
+University of American Samoa
+Sweet Valley University
+Strixhaven
+Walford High School|walford high
+Weatherfield High
+Summer Bay High|summer bay high school
+Erinsborough High|erinsborough high school
+Roundview College
+Fenn Street School|fenn street
+Ashton Primary School
+CHERUB|cherub campus
+Aretuza
+Oxenfurt Academy|oxenfurt
+Copperdale High School|copperdale high
+Spooky High|spooky high school
+Sweet Amoris High School|sweet amoris high|sweet amoris
+Abydos High School|abydos
+Weston College
+Furinkan High School|furinkan high|furinkan
+Ba Sing Se University
+Royal Fire Academy for Girls
+Hogwarts|hogwarts school|hogwarts academy|hogwarts legacy|hogwarts school of witchcraft
+Xavier's School for Gifted Youngsters|xaviers school|xaviers school for the gifted|school for the gifted|professor xaviers school|professor xaviers school for gifted youngsters|x men school|charles xavier school|xavier academy|xaviers academy|gifted youngsters
+Rydell High|rydell
+Bayside High|bayside
+Westview High|westview
+Riverdale High|riverdale
+Sunnydale High|sunnydale|university of california sunnydale
+William McKinley High|william mckinley high school|mckinley high|mckinley|william mckinley
+Nevermore Academy|nevermore high|nevermore school
+UA High School|ua high|ua|ua academy|yuuei|yuei
+Hollywood Arts|hollywood arts academy
+Boating School|mrs puffs|boat school|mrs puffs boat school|bikini bottom boating school|mrs puffs school
+Greendale Community College|greendale|greendale college|greendale community
+Crunchem Hall|crunchem|crunchem hall elementary|crunchem hall school|crunchem hall primary school|crunchem hall elementary school
+Shiz University|shiz|shiz academy
+Horace Green Prep|horace green preparatory|horace green school|horace green elementary
+Midtown High|midtown|midtown tech|midtown science high school|midtown science|midtown school of science
+Auradon Prep|auradon|auradon high|auradon academy
+Wayside School|wayside|wayside elementary
+Ridgeway Junior High|ridgeway|ridgeway high school
+Degrassi High|degrassi community school|degrassi school
+Miss Cackle's Academy for Witches|miss cackles academy|cackles academy|cackles|cackles academy for witches
+North Shore High School|north shore
+Welton Academy|welton
+Rushmore Academy|rushmore
+Shermer High School|shermer
+Capeside High School|capeside
+West Beverly Hills High|west beverly high|west beverly|west beverly high school|beverly hills high
+Chilton Academy|chilton|chilton prep
+Luna Nova Magical Academy|luna nova
+Ouran Academy|ouran|ouran high
+Garreg Mach|garreg mach monastery
+Naranja Academy|naranja
+Uva Academy|uva
+Pencey Prep|pencey
+Devon School|devon
+Bronson Alcott High School|bronson alcott
+Tree Hill High School|tree hill
+Dillon High School|dillon
+Lowood|lowood school|lowood institution
+Dotheboys Hall|dotheboys
+Smeltings Academy|smeltings
+Hexside|hexside school|hexside high
+St. Olga's Reform School for Wayward Princesses|st olgas|st olgas reform school|saint olgas
+Echo Creek Academy|echo creek
+Coolsville High School|coolsville
+Dimmsdale Elementary School|dimmsdale
+Lindbergh Elementary School|retroville elementary
+Casper High|amity park high
+Walkerville Elementary School|walkerville
+Elmore Junior High|elmore high|elmore junior
+Pennbrook University|pennbrook
+Barden University|barden
+Karasuno High School|karasuno
+Shujin Academy|shujin
+Orange Star High School|orange star
+Kunugigaoka Junior High School|kunugigaoka
+Konoha Academy|ninja school|leaf village academy
+Beacon Hills High School|beacon hills
+Mystic Falls High School|mystic falls
+Smallville High School|smallville
+Monsters University|monsters inc university|monster inc university|mu
+Alfea|alfea college
+Third Street School|third street elementary school
+Sky High|sky high academy
+Starfleet Academy|starfleet
+Abbott Elementary|willard r abbott
+School for Good and Evil|the school of good and evil|school of good and evil
+Hawkins Middle School|hawkins middle
+Sky High|sky high school
+Abbott Elementary|abbott elementary school
+Ridgeway Junior High|ridgeway junior high school
+Hawkins High School|hawkins high
+Degrassi High|degrassi high school
+Walkerville Elementary School|walkerville elementary
+Ever After High|ever after high school
+Monster High|monster high school
+Canterlot High School|canterlot high
+Seaford High School|seaford high
+Padua High School|padua high
+North Shore High School|north shore high
+Shermer High School|shermer high
+Bronson Alcott High School|bronson alcott high
+Hill Valley High School|hill valley high
+Mystic Falls High School|mystic falls high
+Forks High School|forks high
+Beacon Hills High School|beacon hills high
+Capeside High School|capeside high
+Neptune High School|neptune high
+Stars Hollow High School|stars hollow high
+Dillon High School|dillon high
+Tree Hill High School|tree hill high
+John Adams High School|john adams high
+Roosevelt Franklin Elementary School|roosevelt franklin elementary
+Polk High|polk high school
+Truman High School|truman high
+Rancho Carne High School|rancho carne high
+Lakewood Elementary School|lakewood elementary
+Dimmsdale Elementary School|dimmsdale elementary
+Lindbergh Elementary School|lindbergh elementary
+Elmore Junior High|elmore junior high school
+Middleton High School|middleton high
+Bikini Bottom High School|bikini bottom high
+Gravity Falls High School|gravity falls high
+Orange Star High School|orange star high
+Jujutsu High|jujutsu high school
+Kunugigaoka Junior High School|kunugigaoka junior high
+Karasuno High School|karasuno high
+Nekoma High|nekoma high school
+Seirin High School|seirin high
+Shohoku High School|shohoku high
+Sakuragaoka High School|sakuragaoka high
+Hills Village Middle School|hills village middle
+Jerome Horwitz Elementary School|jerome horwitz elementary
+Swellview Junior High|swellview junior high school
+Coolsville High School|coolsville high
+Super Hero High|super hero high school
+Smallville High School|smallville high
+Gotham High|gotham high school
+Baxter High|baxter high school

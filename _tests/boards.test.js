@@ -12,6 +12,14 @@ test('Leaderboards: a record that can not be read is skipped', () => {
   assert.deepEqual(out.map(p => p.uid), ['a', 'd']);
 });
 
+test('Leaderboards: with thousands of players, the last one in the list still counts', () => {
+  const max = new Function(line('leaderboard.js', 'var TOP = 25, MAX_NODES') + ';return MAX_NODES')();
+  const take = new Function('parse', 'MAX_NODES', 'window', 'let got,people,everyone,lastLoad;const collapse=o=>got=o,pushTops=()=>{},seasonCheck=()=>{},document={dispatchEvent(){}},CustomEvent=function(){};' + fn('leaderboard.js', 'function take(') + ';return (v,t)=>{take(v,t);return got}')(uid => ({ uid }), max, {});
+  const all = {}; for (let i = 0; i < 10000; i++) all['a' + i] = {}; all.zLast = {};
+  const out = take(all, 1);
+  assert.equal(out.length, 10001); assert.equal(out[out.length - 1].uid, 'zLast');
+});
+
 test('Leaderboards: a word every object knows is not a game', () => {
   const by = new Function('GAMES', line('leaderboard.js', 'var BY = Object.create(null)') + ';return BY')([{ key: 'coil', k: 'coil', id: 'coil', stats: [] }]);
   for (const k of ['constructor', 'toString']) assert.equal(by[k], undefined);

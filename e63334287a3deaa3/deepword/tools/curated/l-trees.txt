@@ -133,8 +133,6 @@ quaking aspen
 osage orange
 monkey puzzle
 
-[deep]
-
 [add]
 # ---- the everyday names, with the spellings people type
 oak|oaks|oak trees
@@ -913,7 +911,7 @@ barren oak
 iron oak
 French oak
 common oak
-American white oak
+American white oak|american oak
 Irish oak
 durmast oak
 bog oak
@@ -1041,7 +1039,7 @@ Karpick maple
 Scarlet Sentinel maple
 Northwood maple
 columnar maple
-Crimson King maple
+Crimson King maple|crimson king
 Schwedler maple
 Emerald Queen maple
 Deborah maple
@@ -1056,7 +1054,7 @@ Commemoration maple
 Bonfire maple
 Apollo maple
 Silver Queen maple
-Bloodgood maple
+Bloodgood maple|bloodgood
 Crimson Queen maple
 Emperor One maple
 Sango Kaku maple
@@ -1259,6 +1257,11 @@ golden English oak
 weeping English oak
 Westminster Globe oak
 Fastigiata oak
+maple|acer
+oak|quercus
+Autumn Blaze maple|autumn blaze
+October Glory maple|october glory
+red maple|scarlet maple
 
 [drop]
 # The same tree twice (the plain name now has the "tree" spelling), a keyboard smash, and two entries whose first

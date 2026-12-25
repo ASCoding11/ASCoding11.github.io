@@ -27,6 +27,23 @@ plantar fasciitis
 cystitis
 mastitis
 phlebitis
+gastroenteritis
+Hepatitis B
+Hepatitis C
+Hepatitis A
+Peritonitis
+Rhinitis
+--- 30
+Ulcerative colitis
+periodontitis
+Prostatitis
+Psoriatic arthritis
+Vaginitis
+Esophagitis
+Costochondritis
+Folliculitis
+Vasculitis
+Nephritis
 
 [gem]
 labyrinthitis
@@ -48,3 +65,8 @@ viral meningitis
 bacterial meningitis
 Achilles tendinitis
 lymphadenitis
+
+[drop]
+mad cow disease
+thrombocythemia
+noma

@@ -18,15 +18,15 @@ node _tests/run.mjs                 every game that has a test
 node _tests/run.mjs spire coil      only these
 node _tests/run.mjs --changed       only the games this branch touches; all of them if it changes a script games share
 node _tests/run.mjs spire --times=10    each test ten times: they must all end the same way
-node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, nothing on disk): its tests have to notice
+node _tests/run.mjs spire --prove       breaks the game on purpose (in memory, nothing on disk): its tests have to notice (--prove="part of a name": one)
 node _tests/run.mjs --list          every game and what tests it has
 ```
 
 More options are at the top of `run.mjs` (`--only=shared`, `--rule="…"`, `--size=phone`, `--workers`, `--part`, `SHOTS=folder`).
 
 **What every game is tested for** (`lib/shared.mjs`), on a computer screen (1366 × 768) and an iPhone 13: it opens, starts, is played
-for a few seconds with simple input, pauses, stands still while paused, comes back, survives the player leaving the app for a moment,
-starts over, and still has its saves after the page is opened again. It fails on an error in the script or the console, a missing file, a
+for a few seconds with simple input, pauses, stands still while paused, comes back, survives the player leaving the app three times
+(without one more game loop each time), starts over, and still has its saves after the page is opened again. It fails on an error in the script or the console, a missing file, a
 blank or frozen screen, a button or box off the screen, a page or panel that scrolls sideways, and a save that is gone or lower than it was.
 
 **What a game's own tests check** (`rules` in `games/<folder>.mjs`): winning, losing, scoring and saving by its own rules. `online`: two
@@ -82,7 +82,10 @@ fixed the run says so, and the line comes out.
 - `_tests/lib.js` cuts a function (`fn`) or one line (`line`) out of a page or script and hands back its source, so a test
   runs the site's real code, not a copy. If the code it looks for is renamed, the test says so: point it at the new name.
 - `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
-  Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else.
+  Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else, and the leaderboards
+  keep everyone when thousands play.
+- `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
+  minutes after, and leaving the page still saves the time up to that moment.
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
 - `_tests/level-codes.test.js`: Geometry Run's level codes (built-in and editor pieces come through whole, oversized ones are left out).
 - `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see
@@ -90,3 +93,5 @@ fixed the run says so, and the line comes out.
 - `_tests/open-anyway.test.js`: Geometry Run, Lokop and Abyssal open when storage is blocked or holds something they can't use.
 - `_tests/outside-scripts.test.js`: every library loaded from another site (three.js, KaTeX, the QR code maker, Chart.js) carries its fingerprint, so a
   browser refuses it if the file is ever changed there. A new version needs its new fingerprint in the page and in this test.
+- `_tests/saves.test.js` and `_tests/saves-pages.test.js`: nobody loses progress: several devices, two tabs, full, blocked or
+  damaged storage, shared computers, guests signing in. `_tests/devices.js` is the pretend devices, clock and account.

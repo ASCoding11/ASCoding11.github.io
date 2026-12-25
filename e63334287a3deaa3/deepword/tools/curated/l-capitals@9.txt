@@ -51,13 +51,6 @@ muscat
 sanaa
 nicosia
 
-[lure]
-# Ulaanbaatar and Kathmandu are the list's own lures: the two "clever" Asian capitals pay 30 here.
-
-[deep]
-# Nothing to write: Male, Manama, Aden, Ramallah, East Jerusalem and Putrajaya are deep because no said line
-# names them, like the eight gems.
-
 [gem]
 # Bhutan, Brunei, three of the -stans' capitals, Laos, Myanmar's built-from-nothing capital and East Timor.
 thimphu
@@ -122,8 +115,6 @@ ramallah
 east jerusalem
 erbil
 north nicosia
-episkopi cantonment
 sukhumi
 tskhinvali
-
-[drop]
+kabool

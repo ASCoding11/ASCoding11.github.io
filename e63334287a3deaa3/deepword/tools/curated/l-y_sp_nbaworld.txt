@@ -33,6 +33,13 @@ Deandre Ayton
 Alperen Sengun
 Patty Mills
 Drazen Petrovic
+Kyrie Irving
+--- 30
+Arvydas Sabonis
+Serge Ibaka
+Ricky Rubio
+Goran Dragić
+Nikola Vučević
 
 [gem]
 Peja Stojakovic
@@ -44,132 +51,306 @@ Yuta Watanabe
 Leandro Barbosa
 
 [add]
-Dillon Brooks
+Dillon Brooks|dillon the villain|brooks
 Tristan Thompson
-Trey Lyles
-Chris Boucher
-Oshae Brissett
-Nickeil Alexander-Walker
-Bennedict Mathurin
-Andrew Nembhard
-Olivier-Maxence Prosper
+Trey Lyles|lyles
+Chris Boucher|boucher
+Oshae Brissett|brissett
+Nickeil Alexander-Walker|naw|alexander walker
+Bennedict Mathurin|mathurin|ben mathurin|benn mathurin
+Andrew Nembhard|nembhard
+Olivier-Maxence Prosper|prosper
 Leonard Miller
 Ryan Nembhard
-Brandon Clarke
-Lindell Wigginton
-Robert Sacre
-Kyle Wiltjer
-Dyson Daniels
-Josh Giddey
-Josh Green
-Jock Landale
-Jonah Bolden
-Kyrie Irving
-Xavier Cooks
-Duop Reath
-Jack White
-Johnny Furphy
-Will Magnay
-Theo Maledon
-Bilal Coulibaly
+Brandon Clarke|clarke
+Lindell Wigginton|wigginton
+Robert Sacre|sacre
+Kyle Wiltjer|wiltjer
+Dyson Daniels|daniels
+Josh Giddey|giddey
+Josh Green|green
+Jock Landale|landale
+Jonah Bolden|bolden
+Kyrie Irving|kyrie|irving
+Xavier Cooks|cooks
+Duop Reath|reath
+Jack White|white
+Johnny Furphy|furphy
+Will Magnay|magnay
+Theo Maledon|maledon
+Bilal Coulibaly|bilal|coulibaly
 Ousmane Dieng
-Rayan Rupert
-Moussa Diabate
-Timothe Luwawu-Cabarrot
-Jaylen Hoard
-Tidjane Salaun
-Pacome Dadiet
-Joel Ayayi
+Rayan Rupert|rupert
+Moussa Diabate|diabate
+Timothe Luwawu-Cabarrot|luwawu cabarrot
+Jaylen Hoard|hoard
+Tidjane Salaun|salaun
+Pacome Dadiet|dadiet
+Joel Ayayi|ayayi
 Olivier Sarr
-Mamadi Diakite
-Tariq Abdul-Wahad
-Isaia Cordinier
-Maxi Kleber
-Paul Zipser
-Ariel Hukporti
-Shawn Bradley
+Mamadi Diakite|diakite
+Tariq Abdul-Wahad|abdul wahad
+Maxi Kleber|kleber
+Paul Zipser|zipser
+Ariel Hukporti|hukporti
+Shawn Bradley|bradley
 Kiki Vandeweghe
-Willy Hernangomez
-Juancho Hernangomez
-Ricky Rubio
-Nemanja Bjelica
-Bogdan Bogdanovic
-Vasilije Micic
-Aleksej Pokusevski
-Marko Guduric
-Nikola Topic
-Vladimir Radmanovic
-Miroslav Raduljica
-Marko Simonovic
-Filip Petrusev
-Tristan Vukcevic
-Dino Radja
-Luka Samanic
-Vlatko Cancar
-Zydrunas Ilgauskas
-Mindaugas Kuzminskas
-Deividas Sirvydis
-Georgios Papagiannis
-Enes Kanter|enes freedom|enes kanter freedom
-Simone Fontecchio
-Nicolo Melli
-Vincenzo Esposito
-Andrei Kirilenko
-Sandro Mamukelashvili
-Vit Krejci
-Jeremy Sochan
-Kyshawn George
-Jonas Jerebko
-Pelle Larsson
-Bobi Klintman
-John Amaechi
-Ben Gordon
-OG Anunoby
-Pat Burke
-Josh Okogie
-Precious Achiuwa
-Chimezie Metu
-Udoka Azubuike
-Charles Bassey
-Adem Bona
-Christian Koloko
-Ulrich Chomche
-Tacko Fall
+Willy Hernangomez|hernangomez
+Juancho Hernangomez|juan hernangomez
+Ricky Rubio|rubio
+Nemanja Bjelica|bjelica
+Bogdan Bogdanovic|bogi
+Vasilije Micic|micic
+Aleksej Pokusevski|pokusevski
+Marko Guduric|guduric
+Nikola Topic|topic
+Vladimir Radmanovic|radman|vlade radmanovic|radmanovic
+Miroslav Raduljica|raduljica
+Marko Simonovic|simonovic
+Filip Petrusev|petrusev
+Tristan Vukcevic|vukcevic
+Dino Radja|dino rada|radja
+Luka Samanic|samanic
+Vlatko Cancar|cancar
+Zydrunas Ilgauskas|ilgauskas
+Mindaugas Kuzminskas|kuzminskas
+Deividas Sirvydis|sirvydis
+Georgios Papagiannis|papagiannis
+Enes Kanter|enes freedom|enes kanter freedom|kanter|freedom|enes
+Simone Fontecchio|fontecchio
+Nicolo Melli|melli
+Vincenzo Esposito|esposito
+Andrei Kirilenko|kirilenko|ak47
+Sandro Mamukelashvili|mamukelashvili
+Vit Krejci|krejci
+Jeremy Sochan|sochan
+Kyshawn George|george
+Jonas Jerebko|jerebko
+Pelle Larsson|larsson
+Bobi Klintman|klintman
+John Amaechi|amaechi
+Ben Gordon|gordon
+OG Anunoby|og|anunoby
+Pat Burke|burke
+Josh Okogie|okogie
+Precious Achiuwa|achiuwa
+Chimezie Metu|metu
+Udoka Azubuike|azubuike
+Charles Bassey|bassey
+Adem Bona|bona
+Christian Koloko|koloko
+Ulrich Chomche|chomche
+Tacko Fall|tacko|fall
 Makhtar N'Diaye
-Ibou Badji
-Mouhamed Gueye
-Jonathan Kuminga
-Oscar Tshiebwe
-Emmanuel Mudiay
-Wenyen Gabriel
+Ibou Badji|badji
+Mouhamed Gueye|gueye
+Jonathan Kuminga|kuminga
+Oscar Tshiebwe|tshiebwe
+Emmanuel Mudiay|mudiay
+Wenyen Gabriel|gabriel
 Bol Bol
-Ater Majok
-Bruno Fernando
-Neemias Queta
-Zhou Qi
-Facundo Campazzo
-Patricio Garino
-Gabriel Deck
-Gui Santos
-Al Horford
-Chris Duarte
-Luis Flores
-Rolando Blackman
-Patrick Ewing
-Nick Richards
-Kai Jones
-Olden Polynice
-Milt Palacio
-Sean Marks
-Dominique Wilkins
-Rony Seikaly
-Swen Nater
-Yinka Dare
-Tom Meschery
-Hank Biasatti
-Bob Houbregs
-Gino Sovran
+Bruno Fernando|fernando
+Neemias Queta|queta
+Zhou Qi|qi
+Facundo Campazzo|campazzo
+Patricio Garino|garino
+Gabriel Deck|deck
+Gui Santos|santos
+Al Horford|horford
+Chris Duarte|duarte
+Luis Flores|flores
+Rolando Blackman|blackman
+Patrick Ewing|ewing
+Nick Richards|richards
+Kai Jones|jones
+Olden Polynice|polynice
+Milt Palacio|palacio
+Sean Marks|marks
+Dominique Wilkins|dominique|the human highlight film|wilkins
+Rony Seikaly|seikaly
+Swen Nater|nater
+Yinka Dare|dare
+Tom Meschery|meschery
+Hank Biasatti|biasatti
+Bob Houbregs|houbregs
+Gino Sovran|sovran
 Lars Hansen
-Yves Missi
-Dalano Banton
-Mfiondu Kabengele
+Yves Missi|missi
+Dalano Banton|banton
+Mfiondu Kabengele|kabengele
+Joakim Noah|noah
+Carlos Arroyo|arroyo
+J. J. Barea|jj barea|jose juan barea|barea
+Daniel Santiago|santiago
+José Ortiz|ortiz
+Butch Lee|lee
+Peter John Ramos|ramos
+Ramón Rivas|rivas
+Tim Duncan|duncan|the big fundamental
+Raja Bell|bell
+Isaiah Hartenstein|hartenstein
+Killian Hayes|hayes
+Matisse Thybulle|thybulle
+Jeffery Taylor|jeff taylor|taylor
+Adonal Foyle|foyle
+Francisco Elson|elson
+Nico Mannion|mannion
+Ernie Grunfeld|grunfeld
+Abdel Nader|nader
+Alaa Abdelnaby|abdelnaby
+Erik Murphy|murphy
+Rawle Marshall|marshall
+Norvel Pelle|pelle
+Gary Forbes|forbes
+Hank Beenders|beenders
+Rumeal Robinson|robinson
+Stuart Gray|gray
+Wayne Sappleton|sappleton
+Emanuel Sharp|sharp
+Ugonna Onyenso|onyenso
+V. J. Edgecombe|vj edgecombe|edgecombe
+Tarik Biberović|biberovic
+Yanic Konan Niederhäuser|yanic niederhauser|niederhauser
+Egor Dëmin|demin
+Ben Saraf|saraf
+Nolan Traoré|traore
+Noa Essengue|essengue
+Khalifa Diop
+Norchad Omier|omier
+Tyrese Proctor|proctor
+Moussa Cissé|cisse
+Malevy Leons|leons
+Vladislav Goldin|vlad goldin|goldin
+Kasparas Jakučionis|jakucionis
+Bogoljub Marković|markovic
+Joan Beringer|beringer
+Rocco Zikarsky|zikarsky
+Karlo Matković|matkovic
+Mohamed Diawara
+Khaman Maluach|maluach
+Sidy Cissoko|cissoko
+Maxime Raynaud|raynaud
+David Jones García|david jones garcia|david jones
+Will Riley|riley
+Amari Williams|williams
+Aleksandar Vezenkov|sasha vezenkov|vezenkov
+Andreas Glyniadakis|glyniadakis
+Dairis Bertāns
+Anžejs Pasečņiks|pasecniks
+Joel Bolomboy|bolomboy
+Ben Bentil|bentil
+Joshua Primo|josh primo|primo
+Nicolás Brussino|brussino
+Alex Antetokounmpo
+Admiral Schofield|schofield
+Chima Moneke|moneke
+Luke Travers|travers
+Max Shulga|shulga
+Jesse Edwards|edwards
+Georgios Kalaitzakis|kalaitzakis
+Adama Sanogo|sanogo
+Nathan Mensah|mensah
+Yves Pons|pons
+Norm Baker|baker
+Emanuel Miller
+Nate Darling|darling
+Tosan Evbuomwan|evbuomwan
+Eugene Omoruyi|omoruyi
+Killian Tillie|tillie
+Jaime Echenique|echenique
+Lachlan Olbrich|olbrich
+Nikola Đurišić|urisic
+Dmytro Skapintsev|skapintsev
+Armel Traoré
+Taran Armstrong|armstrong
+Jack McVeigh|mcveigh
+A. J. Lawson|aj lawson|lawson
+Mãozinha Pereira|pereira
+Karim Mané|mane
+N'Faly Dante|dante
+D'Moi Hodge|hodge
+Giannis Antetokounmpo|greek freak|the greek freak|yannis|yanis|janis
+Nikola Jokic|joker|the joker
+Dirk Nowitzki|dirk|the german wunderkind|nowitsky|dirk novitski
+Yao Ming|yao
+Manu Ginobili|manu|ginobli
+Shai Gilgeous-Alexander|shai|shai alexander
+Hakeem Olajuwon|hakeem|the dream|olajuan|akeem olajuwon
+Franz Wagner|franz|f wagner
+Peja Stojakovic|peja
+Rui Hachimura|rui
+Victor Wembanyama|wemb|wembenyama
+Joel Embiid|the process|embid
+Kristaps Porzingis|zinger|kp|the unicorn
+Domantas Sabonis|domantas|domas
+Shaedon Sharpe|shaedon
+Yuta Watanabe|yuta
+Boban Marjanović|boban
+Zaza Pachulia|zaza
+Goran Dragić|goran|drogic
+Rudy Gobert|rudy|the stifle tower
+Alperen Sengun|sengoon|alperen|baby jokic
+Dikembe Mutombo|dikembe
+Serge Ibaka|air congo
+Pascal Siakam|pascal
+Hidayet Türkoğlu|hedo
+Mehmet Okur|memo okur|memo
+Samuel Dalembert|sam dalembert
+Rasho Nesterović|rasho
+Darko Miličić|darko
+Tomáš Satoranský|sato
+Yi Jianlian|yi
+Luka Doncic|luca doncic
+Lauri Markkanen|lauri
+Pau Gasol|pau
+Marc Gasol|big spain
+Tony Parker|tp
+Drazen Petrovic|drazen|the mozart of basketball
+Buddy Hield|buddy
+Andrew Wiggins|wiggs|maple jordan
+Jamal Murray|the blue arrow
+Arvydas Sabonis|arvydas
+Vlade Divac|vlade
+Andrea Bargnani|il mago
+Marcin Gortat|the polish hammer
+Rik Smits|the dunking dutchman
+Danilo Gallinari|gallo
+Marco Belinelli|beli
+Nikola Vučević|vooch|vucci mane
+Nikola Mirotić|niko mirotic
+Jonas Valančiūnas|jv
+Steven Adams|aquaman
+Joe Ingles|jingles
+RJ Barrett|rj
+Jakob Pöltl|poeltl
+Zaccharie Risacher|zach risacher
+Marcos Louzada Silva|didi louzadaos louzada
+Goga Bitadze|goga
+Luguentz Dort|the dorture chamber
+Leandro Barbosa|the brazilian blur
+Gheorghe Mureșan|ghita muresan
+Manute Bol|bol
+Alex Len|len
+Nando de Colo|de colo
+Rick Fox|fox
+Isaac Bonga|bonga
+Sun Yue|yue
+Pape Sy|sy
+Tristan da Silva|da silva
+Ndudi Ebi|ebi
+Pape Sow|sow
+Deng Gai|gai
+Sergio de Larrea|de larrea
+
+[drop]
+ettore messina
+neven spahija
+jay triano
+yam madar
+arthur stewart
+emilio john
+karim lopez
+jack kayil
+vsevolod ishchenko
+yuki togashi
+Tito Horford|horford

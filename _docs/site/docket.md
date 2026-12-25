@@ -12,7 +12,8 @@ assignment is matched to one that's already there by id, else by title and due t
 the feed and pasted text don't make copies, and a due date or class the student changed stays unless the teacher
 moves the date. The session going on right now is pinned in `S.live`, so redraws don't slide it later. Everything is
 one object in localStorage `docket:v1`; two tabs follow each other through the `storage` event, and Study hours has
-a JSON backup and restore (`tidy` fills in or drops anything damaged). The bookmark reuses an open Docket tab, so an
+a JSON backup and restore (`tidy` fills in or drops anything damaged). A plan that can't be read at all is copied to
+`docket:v1:unread`, with a Download offer, before a new one is saved. The bookmark reuses an open Docket tab, so an
 import can also arrive as a `hashchange`. Its `preview.jpg` has two WebP copies beside it, `preview-1280.webp` and
 `preview-1920.webp`, which the home page shows (see `index.html`): make them again if the picture is retaken. No ads
 on this page.

@@ -40,3 +40,5 @@ holland
 soviet union
 czechia
 turkiye
+espana
+chilli

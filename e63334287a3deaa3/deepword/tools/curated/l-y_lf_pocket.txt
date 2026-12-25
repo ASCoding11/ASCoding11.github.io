@@ -35,6 +35,87 @@ Watch
 Kleenex
 Bandana
 --- 30
+Chocolate
+Cookies
+Crackers
+Granola bar
+Nuts
+Lollipop
+Skittles
+M&M's
+Flashlight
+Lighter
+Notepad
+Small notebook
+Marker
+Eraser
+Paper clip
+Rubber band
+String
+Battery
+USB drive
+Phone charger
+MP3 player
+Keychain
+House key
+Car key
+Student ID
+Driver's license
+Gift card
+Debit card
+Business card
+Library card
+Photo
+Grocery list
+Map
+Bug
+Frog
+Sand
+Dirt
+Flower
+Stick
+Seashell
+Penny
+Bill
+Pin
+Badge
+Bracelet
+Earrings
+Stickers
+Trading cards
+Action figure
+Toy car
+Bouncy ball
+Calculator
+Hand sanitizer
+Hand warmers
+Gloves
+Hat
+Face mask
+Bandaid
+Inhaler
+Pill
+Cough drops
+Toothpick
+Comb
+Nail clippers
+Lipstick
+Mirror
+Lotion
+Napkin
+Wrapper
+Trash
+Crumbs
+Mouse
+Passport
+Plastic bag
+Lucky penny
+Letter
+Fidget toy
+Button
+Screwdriver
+Whistle
+Makeup
 
 [lure]
 Marbles
@@ -63,29 +144,26 @@ Pocket diary
 Address book
 Checkbook|chequebook
 Pocket dictionary
-Pocket calendar
-Pocket mirror|compact mirror
+Pocket mirror|compact mirror|compact
 Pocket radio|transistor radio
 Pocket protector
-Pocket guide
 Half dollar
 Two-dollar bill|two dollar bill
-Twenty-dollar bill|twenty dollar bill
+Twenty-dollar bill|twenty dollar bill|20 dollars|twenty dollars|20 bucks
 Cash|wad of cash
 Foreign coin|foreign coins
 Arcade token|arcade tokens
-Casino chip
-Poker chip
+Poker chip|casino chip
 Subway token
 Bus pass|transit pass
 Check|cheque
-Lottery ticket
+Lottery ticket|lotto ticket
 Scratch-off|scratch card
 IOU
 Earbuds|earphones
 Key fob|car fob
-AirTag|tile tracker
-Laser pointer
+AirTag|tile tracker|tile
+Laser pointer|laser
 Walkman
 Game cartridge
 Yu-Gi-Oh card|yugioh cards
@@ -119,9 +197,9 @@ Marshmallow
 Fortune cookie
 Sugar cube|sugar cubes
 Carrot
-Salt packet
+Salt packet|salt
 Mustard packet
-Hot sauce packet
+Hot sauce packet|hot sauce
 Soy sauce packet
 Honey packet
 Jelly packet
@@ -155,7 +233,7 @@ Mascara
 Reading glasses
 Glasses case
 Lens cloth
-Contact lens case
+Contact lens case|contact case
 Pill box
 Painkillers
 Ibuprofen
@@ -164,7 +242,6 @@ Tums|antacid
 Allergy pills
 Insulin pen
 Glucose tablets
-Nicotine gum
 Breath spray
 Nasal spray
 Vitamins
@@ -176,23 +253,16 @@ Zip tie|cable tie
 Duct tape
 Tire pressure gauge
 Washer
-Drill bit
 Sandpaper
-Pencil stub
 Fishing line
-Fishing hook
 Fishing fly
-Bobber
-Sinker
 Bait
 Flint|fire steel|ferro rod
 Firestarter
-Signal mirror
-Pocket chainsaw
 Paracord
 Twine
 Padlock
-Key card|hotel key card
+Key card|hotel key card|hotel key|room key
 Lanyard
 Parking ticket
 Valet ticket
@@ -205,7 +275,6 @@ Temporary tattoo
 Note|folded note
 Love note
 Permission slip
-Report card
 Homework
 Flyer
 Brochure
@@ -220,7 +289,6 @@ Valentine
 Polaroid
 Bookmark
 Playbill
-Takeout menu
 Directions
 Scorecard
 Bingo card
@@ -230,7 +298,7 @@ Gym card
 Fishing license
 Hunting license
 Social security card
-Vaccination card
+Vaccination card|vaccine card|covid card
 Health insurance card|medicare card
 Green card
 SIM card
@@ -275,7 +343,6 @@ Evil eye charm
 Challenge coin
 Sobriety chip
 Scarf
-Socks
 Shoelace
 Cufflinks
 Tie clip
@@ -288,7 +355,7 @@ Needle and thread|needle
 Corkscrew
 Can opener
 Spork
-Plastic spoon
+Plastic spoon|spoon
 Chopsticks
 Travel toothbrush
 Capo
@@ -311,7 +378,6 @@ Pedometer
 Fitbit
 Tire lever
 Puncture repair kit|patch kit
-Skate key
 Skateboard tool
 Checkers piece
 Game piece
@@ -323,15 +389,13 @@ D20
 Tarot card
 Film canister
 Disposable camera
-Lens cap
 Camera battery
-Remote control|tv remote
+Remote control|tv remote|remote
 Car remote
 Floppy disk
 Cassette tape
 Flip phone
 Tally counter
-Hand warmer packet
 Travel toothpaste|toothpaste
 Breath strips
 Eyeglass screwdriver
@@ -391,19 +455,13 @@ Fruit leather
 Fruit roll-up|fruit by the foot
 Applesauce pouch
 Coffee beans
-Instant coffee packet
-Creamer
 Mayo packet|mayonnaise packet
-Ranch packet
-Relish packet
-Duck sauce packet
 PopSocket|pop socket
 Screen cleaner
 GoPro
-Digital camera
 Voice recorder
 Pocket wifi|mobile hotspot
-Nintendo DS
+Nintendo DS|ds
 Silly Bandz
 Shopkins
 Polly Pocket
@@ -423,20 +481,15 @@ Magic coin
 Fortune teller fish|miracle fish
 Chinese finger trap|finger trap
 Glow-in-the-dark star
-Water balloon
 Balloon
 Confetti
 Opera glasses
 Jeweler's loupe|loupe
-Wire nut
-Voltage tester
 Fuse
 Tire valve cap
 Spare key
 Skeleton key
 Locker key
-Tinder
-Water purification tablets|iodine tablets
 Emergency blanket|space blanket
 Bird call
 Duck call
@@ -450,15 +503,12 @@ Lunch money
 Lunch card
 Protractor
 Pencil grip
-Eraser cap
 Pencil lead
 Correction tape|whiteout
-Flash cards
 Cheat sheet
 Binder clip
 Staples
 Thumbtack|push pin
-Locker combination
 Rat
 Gecko
 Pocket pet
@@ -468,12 +518,93 @@ Pet rock
 Gold coin
 Silver dollar
 Wheat penny
-Hundred-dollar bill|hundred dollar bill
+Hundred-dollar bill|hundred dollar bill|100 dollars|hundred dollars|100 bucks
 Fifty-dollar bill|fifty dollar bill
-Ten-dollar bill|ten dollar bill
-Five-dollar bill|five dollar bill
+Ten-dollar bill|ten dollar bill|10 dollars|ten dollars
+Five-dollar bill|five dollar bill|five dollars|5 dollars
 EBT card
 Prepaid card
 Traveler's checks|travelers checks
-Paper money
 Bus transfer
+Phone|iphone|mobile|mobile phone|cellphone|smartphone|smart phone|android|android phone|samsung phone|cell|fone|phon
+Joey|baby kangaroo
+Rosary|rosary beads
+USB drive|thumb drive|usb|usb stick|memory stick|usb key
+Hand warmers|hand warmer packet|heat pack
+Change|loose change|spare change|pocket change|quarters|pennies
+Credit card|card|cards|credit cards|visa card
+Debit card|bank card|atm card
+Driver's license|license|driving licence|driving license|licence|drivers licence
+Gum|chewing gum|pack of gum|stick of gum|bubblegum pack
+Mints|altoids|mint|peppermint
+Snack|food
+Handkerchief|hankie|hankerchief|handkercheif|cloth
+Small notebook|notebook|mini notebook|pocket notebook
+Grocery list|list
+Hand sanitizer|sanitizer|purell|hand gel
+Phone charger|charger|phone cord
+Power bank|portable charger|battery pack
+Multi-tool|leatherman
+Flashlight|torch
+Trading cards|pokemon|playing card
+Golf tee|tee|tees
+Tape measure|measuring tape
+Hand|your hand|my hand|my hands|your hands|fingers|your fingers|finger|fist
+Lint|pocket lint|fluff|fuzz|lent
+Trash|garbage|rubbish
+Badge|work badge|id badge
+Photo|picture of your family|family photo|photograph|photos|pictures
+Ring|wedding ring|engagement ring|rings
+Rabbit's foot|rabbit foot|lucky rabbits foot
+Four-leaf clover|four leaf|clover|lucky clover
+Crucifix|cross
+Poop bag|dog bag|doggy bag
+Plastic bag|bag
+Candy|sweets|sweet|piece of candy|candies|sweeties
+Ketchup packet|ketchup
+Pager|beeper
+Dollar|one dollar|dollars|bucks
+Gem|diamond|diamonds|jewel|jewels
+Fishing lure|lure
+Guitar pick|pick
+Carabiner|carabiner clip
+Keychain|key ring|keyring
+Metro card|bus card
+Coupon|voucher|coupons
+Ice cube|ice
+Keys|bunch of keys|set of keys|my keys
+Money|cash money|moola|dough|bills and coins
+Wallet|wallets|billfold|walet
+Hair tie|hair ties|hair band|hairband|bobble|hair elastic
+Chapstick|chap stick|lipbalm|carmex|burts bees|lip chap
+Tissue|used tissue|tissue paper|toilet paper
+AirPods|air pods|ear buds|ear phones|ear pods|airpod
+ID|identification|i d|ids
+Pencil|pens|pencils
+Paper|notes|piece of paper|scrap of paper|paper note
+Receipt|receipts|reciept|recipt
+Pocketknife|pocket knives|pen knife|penknife|jack knife
+Lighter|lighters|bic
+Hat|cap
+Bandaid|plaster|plasters
+Pill|tablets
+Ticket|tickets
+Toy|toys|little toy
+Pound coin|pound|pounds|quid
+Euro|euros
+Camera|digital camera
+BlackBerry
+Makeup|make up|powder|foundation|blush|eyeliner
+Werther's Original|werthers
+Locket
+Hairbrush|brush|hair brush
+Fork
+One Ring|the one ring|my precious|precious
+Money|paper money
+
+[drop]
+baby kangaroo
+rosary beads
+thumb drive
+dice bag
+hope

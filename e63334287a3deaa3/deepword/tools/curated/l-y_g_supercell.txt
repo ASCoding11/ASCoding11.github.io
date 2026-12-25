@@ -35,6 +35,23 @@ Witch
 Bull
 Mini P.E.K.K.A
 --- 30
+Brock
+Dynamike
+Frank
+Emz
+Bibi
+Musketeer
+Miner
+Prince
+Dark Prince
+Bowler
+Healer
+Minions
+Royal Champion
+Grand Warden
+Sandy
+Surge
+Kenji
 
 [gem]
 Archer Queen
@@ -52,11 +69,11 @@ mr p|mister p
 ruffs|colonel ruffs
 pekka|p.e.k.k.a
 el primo|elprimo
-colette
+colette|collette
 shade
 pierce
 gigi
-glowbert
+glowbert|glowy
 barbarian king|barb king
 master builder
 goblin builder
@@ -77,7 +94,7 @@ super bowler
 super miner
 super hog rider
 super yeti
-electro owl
+electro owl|owl
 siege barracks
 battle drill
 troop launcher
@@ -96,6 +113,61 @@ suspicious bush
 robo boss|boss robot
 starr robot
 ike|siege bot
-bruce
+bruce|bear|nitas bear
 scrappy
 clyde
+Bolt
+Cosmo
+Damian
+Najia
+Nori
+Rey
+Ruby
+Sirius
+Starr Nova|star nova
+Thunder Frogs
+Vince
+Wendy
+Buzz Lightyear
+Ronin
+Goblin King
+Azure Dragon
+Ice Minion
+Meteor Golem
+C.O.O.K.I.E|cookie
+Barcher
+Lavaloon
+Broom Witch
+Greedy Raven
+Golemite|golemites
+Lava Pup|lava pups
+Yetimite|yetimites
+Ice Pup|ice pups
+Hog Rider|hog|hogrider|santa hog rider
+Barbarian|barb|barbs
+Archer Queen|queen|the queen
+Grand Warden|warden
+Balloon|loon|loons
+El Primo|primo
+Valkyrie|valk|valks
+Dynamike|dyna|dinamike|dynamite mike
+Rico|ricochet
+Jessie|jesse
+Tara|tarra
+Jacky|jackie
+Electro Wizard|e wiz|ewiz|electric wizard
+Three Musketeers|3 musketeers
+Royal Ghost|ghost
+Electro Dragon|edrag|e drag|e dragon|electric dragon
+Lava Hound|lava
+Skeleton Army|skarmy
+Elite Barbarians|ebarbs|e barbs
+Mighty Yak|yak
+Edgar|edger
+Spike|cactus
+Melodie|melody
+Royal Recruits|recruits
+Skeleton|skelly|skeli
+Mega Knight|mega night
+Mini P.E.K.K.A|mini peka|mini pecka
+P.E.K.K.A|peka|pecka
