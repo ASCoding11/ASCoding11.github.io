@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Quizstream has left the Back Room": "Quizstream ya no está en la Back Room",
+    "Quizstream": "Quizstream",
+    "Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.": "Quizstream, la versión de Slipstream con preguntas para clase, ya no está en el sitio y sus códigos de clase ya no se abren.",
+    "Slipstream itself is just as it was.": "Slipstream sigue igual que siempre.",
     "Marketplace: listings no longer show street addresses": "Marketplace: los anuncios ya no muestran direcciones",
     "Marketplace": "Marketplace",
     "A listing's area can be a town, a neighbourhood or a school, but not a street address.": "La zona de un anuncio puede ser una ciudad, un barrio o una escuela, pero no una dirección.",

@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.232.7', title: 'Quizstream has left the Back Room', kind: 'fix',
+     tags: ['Quizstream'], items: [
+      'Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.',
+      'Slipstream itself is just as it was.']},
     {date: '2026-12-25', version: '2.232.6', title: 'Marketplace: listings no longer show street addresses', kind: 'fix',
      tags: ['Marketplace'], items: [
       'A listing\'s area can be a town, a neighbourhood or a school, but not a street address.',
