@@ -22,7 +22,8 @@ puzzle is `dailyIndex(n, slug)`, a fixed shuffled order walked one per day from 
 until every puzzle has been used. A puzzle opened before midnight stays that day's: the game calls `openDay()` as it
 opens the daily puzzle, and `day()` is used for what it saves, counts and shares (`today()` is the real date). On a later
 day the new puzzle opens when the player comes back to the page or closes the stats (`newDay` in `setup`), unless the
-old one is half played. `cats.js` (`window.FBCAT`) defines the grid/group categories (`c:` club, `n:`
+old one is half played. The streak follows the same rules as every daily puzzle's ("At midnight" in `daily-puzzles.md`):
+`liveStreak` is what is shown, and what is saved is never cut short just by opening the page. `cats.js` (`window.FBCAT`) defines the grid/group categories (`c:` club, `n:`
 nation, `l:` league country, `wc`, `wy:` World Cup year, `bdo`, `d:` birth decade, `y:` birth year, `p:` position).
 
 **After any data edit run `node e63334287a3deaa3/football-data/check.js`**: it checks clubs/nations, careers in

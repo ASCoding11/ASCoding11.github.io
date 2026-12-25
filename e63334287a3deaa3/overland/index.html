@@ -46,7 +46,7 @@
 </main>
 <script src="/e63334287a3deaa3/geo-data/countries.js"></script>
 <script src="/e63334287a3deaa3/geo-data/shapes.js"></script>
-<script src="/e63334287a3deaa3/geo-data/geo.js"></script>
+<script src="/e63334287a3deaa3/geo-data/geo.js?v=20261225"></script>
 <script>
 'use strict';
 (function () {
@@ -125,7 +125,7 @@ function setup(a, b) {
   dA = G.hops(a); dB = G.hops(b); D = dA[b];
   st.a = a; st.b = b; st.short = D - 1; st.max = st.short + EXTRA;
 }
-function save() { if (st.mode === 'daily') G.store.set(SLUG + ':day', { day: st.day, guesses: st.guesses, done: st.done, win: st.win, t0: st.t0, t1: st.t1 }); }
+function save() { if (st.mode === 'daily') G.Daily.put(SLUG, { day: st.day, guesses: st.guesses, done: st.done, win: st.win, t0: st.t0, t1: st.t1 }); }
 function start(m) {
   tipId = null; pathSet = {};
   if (m === 'daily') {
@@ -213,7 +213,7 @@ function render(newId) {
   }
   map.draw(); placeTip();
 }
-setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + G.countdown(); if (st && st.mode === 'daily' && st.day !== G.today() && !box.input.value) start('daily'); }, 1000);
+setInterval(() => { const e = $('nextIn'); if (e) e.textContent = 'Next in ' + G.countdown(); if (st && st.mode === 'daily' && G.Daily.due(st.day, st.done, st.t0) && !box.input.value) start('daily'); }, 1000);
 function shareText() {
   const n = st.guesses.length, sq = { green: '🟩', yellow: '🟨', red: '🟥' };
   const line = st.win ? '✅ ' + n + ' guess' + (n === 1 ? '' : 'es') + (n === st.short ? ' (perfect)' : ' (shortest ' + st.short + ')') : '❌ (shortest ' + st.short + ')';
