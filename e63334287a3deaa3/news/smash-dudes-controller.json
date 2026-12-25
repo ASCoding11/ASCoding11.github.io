@@ -1,0 +1,19 @@
+{
+  "kind": "feature",
+  "title": "Smash Dudes: the menus by controller too",
+  "tags": [
+    "Smash Dudes"
+  ],
+  "items": [
+    "The menus work with a controller too, and unplugging it pauses",
+    "Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller",
+    "Keys no longer stick after a Cmd shortcut on a Mac"
+  ],
+  "es": {
+    "Smash Dudes: the menus by controller too": "Smash Dudes: también los menús con el control",
+    "Smash Dudes": "Smash Dudes",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller": "Las pistas y el menú de pausa nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac"
+  }
+}
