@@ -179,8 +179,6 @@ dandie dinmont terrier
 new guinea singing dog
 kooikerhondje
 
-[deep]
-
 [add]
 Basset Griffon Vendeen
 Belgian Sheepdog
@@ -232,7 +230,7 @@ Bulloxer
 Basset Fauve
 Basset Bleu
 Brittany Spaniel
-Blenheim Spaniel
+Blenheim Spaniel|blenheim
 Bea-tzu
 Beaski
 Bossi-Poo
@@ -315,7 +313,7 @@ Shetland Collie
 Siberian Laika
 Skye
 Soft Coated Wheaten
-South Russian Shepherd Dog
+South Russian Shepherd Dog|south russian shepherd
 Spinone Italiano
 Springer
 Schiller Hound
@@ -513,7 +511,7 @@ Huskita
 Labsky|huskador|siberian retriever
 Goberian
 Corgipoo|corgidoodle
-Bordoodle|border doodle
+Bordoodle|border doodle|borderpoo
 Irish doodle
 Double doodle
 Newfypoo|newfiedoodle|newfydoodle
@@ -609,7 +607,7 @@ Brusselranian
 Basset Shepherd
 Baskimo
 Basschshund
-Beagi
+Beagi|borgi
 Bichomo
 Bushland Terrier
 Bullwhip
@@ -889,7 +887,7 @@ Renascence Bulldogge
 Panda Shepherd
 Sinka
 Miniature Labradoodle|mini labradoodle
-Smooth Coat Chihuahua
+Smooth Coat Chihuahua|short haired chihuahua
 Long-haired German Shepherd
 Kangaroo Dog
 Camp Dog
@@ -1009,6 +1007,40 @@ Saint Bernard Dog
 smooth collie|Smooth-haired Collie
 slovak cuvac|Slovensky Cuvac
 Serbian Tricolor Hound
+Spaniel
+Spitz
+Shepherd|shepard|sheperd
+samoyed|samoid|samoyad
+siberian husky|siberian
+shetland sheepdog|shetland
+scottish terrier|scotty
+silky terrier|silky
+saint bernard|saint|st barnard
+swedish vallhund|swedish cattle dog
+shih tzu|shiatsu|shih zu
+schnauzer|schnawzer|snauzer|shnowzer
+shar pei|sharpay
+shiba inu|sheba inu|shebainu
+Black German Shepherd|black shepherd
+Bavarian Mountain Hound|bavarian mountain dog|bavarian
+Berger Picard|berger
+Braque Français|braque
+Barak hound|bosnian hound
+Bulgarian Shepherd Dog|bulgarian shepherd
+Bucovina Shepherd Dog|bucovina shepherd
+boston terrier|boston|bostan terrier
+border collie|border
+Bakharwal dog|bakharwal
+Bankhar dog|bankhar
+Basque Shepherd Dog|basque shepherd
+Braque du Bourbonnais|bourbonnais pointer
+bernese mountain dog|bernie|burmese
+belgian malinois|belgian
+bichon frise|bijon|bichon freeze|bishon freeze
+labrador|black labrador|brown lab
+German Shorthaired Pointer|shorthair|short haired pointer
+collie|scottish sheepdog
+pit bull|blue nose pit|blue pitbull
 
 [drop]
 # Not breeds: catch-all words and stray lines from the data.
@@ -1052,5 +1084,3 @@ Appenzeller Sennenhund|Blackberry Pink Justice
 Saarloos wolfdog|perro enojón
 Russian Toy|Russian Terrier
 Philippines Islands Dog|Philippines Edible Dog
-
-[show]

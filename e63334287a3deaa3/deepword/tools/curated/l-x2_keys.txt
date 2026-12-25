@@ -36,6 +36,26 @@ W
 Q
 E
 --- 30
+Period
+Comma
+Slash
+Number keys
+Letter keys
+1
+S
+Z
+X
+M
+P
+Semicolon
+Exclamation mark
+At key
+Equals
+Mute
+Volume up
+Hash key
+Asterisk
+WASD keys
 
 [gem]
 SysRq
@@ -77,24 +97,24 @@ Right Command
 Left Option
 Right Option
 Fn Lock|Function lock
-Next track
-Previous track
+Next track|next|skip|skip button|next button
+Previous track|previous|previous button
 Stop key|Media stop
 Fast forward
 Rewind
 Mic mute|Microphone mute
 Camera key|Camera toggle
-Keyboard backlight|Backlight key|Keyboard brightness
+Keyboard backlight|Backlight key|Keyboard brightness|backlight|keyboard light|light key
 Lock key|Screen lock
-Zoom in key
-Zoom out key
+Zoom in key|zoom in|zoom
+Zoom out key|zoom out
 Task view key
-Emoji key
+Emoji key|emoji|emojis
 Overview key|Show windows
 Fullscreen key|Full screen
-Refresh key|Reload
-Back key
-Forward key
+Refresh key|Reload|refresh|refresh button
+Back key|back|back button|back arrow
+Forward key|forward|forward button
 Assistant key
 Eisu
 Zenkaku Hankaku|Zenkaku/Hankaku|Hankaku
@@ -105,10 +125,10 @@ Execute
 Select
 Undo key|Undo
 Redo key|Redo
-Copy key
-Paste key
-Cut key
-Find key
+Copy key|copy|copy button
+Paste key|paste|paste button
+Cut key|cut
+Find key|find
 Again key
 Props key
 Open key
@@ -117,8 +137,8 @@ Line feed
 Attn
 Erase EOF
 Shift Lock
-Hash key|Pound key|Number sign key
-At key|At sign key
+Hash key|Pound key|Number sign key|hashtag|hash|hash tag|hashtag key|pound|number sign|hash sign|octothorpe|pound sign
+At key|At sign key|at|at symbol|at sign|at the rate sign
 Browser forward
 Browser refresh
 Browser search
@@ -126,34 +146,34 @@ Browser stop
 Browser favorites|Favorites key
 My Computer key
 Media select|Media key
-Wi-Fi key|Airplane mode key
+Wi-Fi key|Airplane mode key|airplane mode|flight mode key
 Display key|Projector key|Display switch
 Touchpad toggle|Trackpad key
 Screenshot key|Snipping tool key
 Office key
 Delete forward
-Numeric keypad|Numpad
-Euro key
-Pound sign key
-Underscore
-Asterisk
-Ampersand
-Caret
-Percent
-Dollar sign
-Exclamation mark
-Less than
-Greater than
-Quotation mark|Double quote
-Curly brace|Brace
+Numeric keypad|Numpad|number pad|keypad|num pad|numerical pad|numeric pad|ten key
+Euro key|euro|euro sign
+Pound sign key|pound sterling|british pound
+Underscore|underscore key|under score
+Asterisk|star|star key|asterix|star sign|asterisk key|asterisks
+Ampersand|and sign|and symbol|and key|ampersand sign|ampersand key
+Caret|carrot|caret key|hat symbol|up caret
+Percent|percent sign|percentage|percentage sign|percent key|per cent
+Dollar sign|dollar|dollar key|dollar symbol
+Exclamation mark|exclamation point|exclamation|exclamation key
+Less than|less than sign
+Greater than|greater than sign|more than
+Quotation mark|Double quote|quotation|speech marks|speech mark|quotation marks|quotes|inverted commas|quote marks
+Curly brace|Brace|curly bracket|curly brackets|curly braces|braces|squiggly bracket|squiggly brackets
 Windows Lock key|Win Lock
 Power button|Power key
 Pipe|vertical bar|pipe key
-Left parenthesis|open parenthesis|left paren
+Left parenthesis|open parenthesis|left paren|parenthesis|parentheses|round bracket|round brackets|parentheses key
 Right parenthesis|close parenthesis|right paren
 Backtick|backquote|grave accent|grave
-Number keys|number row
-Letter keys
+Number keys|number row|numbers|number|digits|any number|number key
+Letter keys|letters|letter|alphabet|the alphabet|any letter|letter key
 Modifier keys
 Home row
 Function keys|F keys|function row
@@ -195,12 +215,12 @@ Numpad left parenthesis
 Numpad right parenthesis
 F lock
 Volume knob|volume wheel|volume dial|rotary encoder
-Record key
+Record key|record
 Brightness up
 Brightness down
 Bluetooth key
 Battery key
-Settings key
+Settings key|settings
 Notification center key
 Language key|input language key|lang key
 IME key
@@ -226,7 +246,7 @@ Closed Apple key|solid apple key
 Reset key
 Expose key
 Dashboard key
-Spotlight key
+Spotlight key|spotlight
 Commodore key
 Run Stop key|run stop
 Restore key
@@ -291,18 +311,18 @@ Close key
 Reply key
 Send key
 Spell check key|spell key
-Save key
-Print key
+Save key|save
+Print key|print
 Word key
 Excel key
-Calendar key
+Calendar key|calendar
 Zoom slider
 123 key|numbers key
 Go key
 Done key
 Next key
 GIF key
-Sym key|symbol key|symbols key
+Sym key|symbol key|symbols key|symbols|symbol
 Raise key
 Lower key
 Layer key
@@ -311,8 +331,6 @@ Thumb keys|thumb cluster
 Touch Bar
 Scroll wheel key
 Print Screen SysRq
-Insert Delete
-Home End
 Plus minus key
 Micro key|mu key
 Left meta
@@ -322,14 +340,14 @@ Right super
 Right fn
 Game mode key
 Fan key|performance mode key
-Mic key
+Mic key|mic|microphone|microphone key
 Webcam key|camera shutter key
 Keyboard lock key
 Screen rotate key
 Presentation key
 Hibernate key
 Web key|internet key
-Email key
+Email key|email
 Shop key
 Photo key
 Music key
@@ -342,12 +360,114 @@ Volume slider
 Return|return key
 Option|option key
 Question mark
-Plus key|plus sign
-Arrow up|up arrow
+Plus key|plus sign|add|plus button|addition|add sign
 Down arrow
 Left arrow
 Right arrow
 Break|pause break
-Context menu key|application key
-At sign|@ key
 Hyphen|dash key
+WASD keys|wasd
+A|letter a|a key|the letter a
+B|letter b|b key|the letter b
+C|letter c|c key|the letter c
+D|letter d|d key|the letter d
+E|letter e|e key|the letter e
+F|letter f|f key|the letter f
+G|letter g|the letter g
+H|letter h|h key|the letter h
+I|letter i|i key|the letter i
+J|letter j|j key|the letter j
+K|letter k|k key|the letter k
+L|letter l|l key|the letter l
+M|letter m|m key|the letter m
+N|letter n|n key|the letter n
+O|letter o|o key|the letter o
+P|letter p|p key|the letter p
+Q|letter q|q key|the letter q
+R|letter r|r key|the letter r
+S|s key|the letter s
+T|letter t|t key|the letter t
+U|letter u|u key|the letter u
+V|letter v|v key|the letter v
+W|letter w|w key|the letter w
+X|letter x|x key|the letter x
+Y|letter y|y key|the letter y
+Z|letter z|z key|the letter z
+0|zero|number 0|number zero|0 key
+1|one|number 1|number one|1 key
+2|two|number 2|number two|2 key
+3|three|number 3|number three|3 key
+4|four|number 4|number four|4 key
+5|five|number 5|number five|5 key
+6|six|number 6|number six|6 key
+7|seven|number 7|number seven|7 key
+8|eight|number 8|number eight|8 key
+9|nine|number 9|number nine|9 key
+F1|f1 key
+F2|f2 key
+F3|f3 key
+F4|f4 key
+F5|f5 key
+F6|f6 key
+F7|f7 key
+F8|f8 key
+F9|f9 key
+F10|f10 key
+F11|f11 key
+F12|f12 key
+Enter|enter key|enter button|return button
+Space bar|space key|space button|spacebar key|space bar key|long key
+Shift|shift key|shift button
+Backspace|backspace key|back space key|backspace button
+Caps Lock|caps lock key|caps lock button|caps key|cap locks|capital lock
+Delete|delete key|delete button|del key
+Tab|tab key|tab button
+Escape|escape key|esc key|escape button|excape
+Control|control key|ctrl key|control button|ctrl button
+Alt|alt key|alt button
+Arrow keys|up|down|left|right|cursor keys|directional keys|direction keys|arrow buttons|up arrow key|down arrow key|left arrow key|right arrow key|arrow up|arrow down|arrow left|arrow right
+Windows key|windows|windows button|windows logo|windows logo key|start|start button|win key
+Command|command key|cmd key
+Function|function key|fn key|function button
+Home|home key|home button
+End|end key
+Page Up|page up key|pg up
+Page Down|page down key|pg down
+Print Screen|print screen key|print scrn|screenshot|screen shot|prt screen
+Insert|insert key
+Num Lock|num lock key|number lock|num|number lock key
+Scroll Lock|scroll lock key|scroll|scroll key
+Pause|pause key|break key
+Menu key|menu|menu button|app key|apps key|context menu key
+Power|on button|on off button|off button
+Mute|mute key|mute button
+Volume up|volume|volume key|volume keys|volume button|sound|sound key
+Volume down|volume down key|turn down volume
+Play/Pause|play|play button|pause play|play key
+Brightness|brightness key|brightness keys|brightness button
+Globe key|globe|globe button
+Copilot key|copilot
+Search key|search|search button
+Tilde|squiggle|squiggly line|tilda|tilde key|squiggly key|wavy line|swung dash
+Minus|minus sign|subtract|minus key|minus button|hyphen key|take away
+Equals|equal|equal sign|equals sign|equals key|equal key
+Left bracket|square bracket|square brackets|brackets|open bracket
+Right bracket|close bracket|closed bracket
+Backslash|back slash key|backslash key
+Slash|slash key|forward slash key|question mark key
+Semicolon|semi colon key|semicolon key|colon key
+Apostrophe|apostrophe key|apostrophy|apostrafe|single quote
+Comma|comma key|coma
+Period|period key|full stop key|dot key|fullstop
+Numpad asterisk|times|multiplication|multiply sign|multiplication sign
+Numpad slash|division|divide sign|division sign
+Yen key|yen
+Calculator key|calculator
+Mail key|mail
+Touch ID|fingerprint|fingerprint reader|fingerprint sensor
+Left Shift|left shift key
+Right Shift|right shift key
+Left Ctrl|left control|left ctrl key
+Right Ctrl|right control|right ctrl key
+Wake|wake up|wake key
+Sleep|sleep key|sleep button

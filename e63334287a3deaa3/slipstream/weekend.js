@@ -433,10 +433,7 @@ api.key=code=>{
   if(G.state!=='race'||!$('pause').hidden||!G.race.gp.ty)return false;
   if(KB.is('pit',code)){act('pit');return true}if(KB.is('tyre',code)){act('tyre');return true}return false;
 };
-api.pad=k=>{ // the D-pad in a race; the A button presses the main button of a weekend screen
-  if(G.state==='race'){if(k!=='ok')act(k);return}
-  if(k==='ok'&&!$('wk').hidden){const b=$('wkCard').querySelector('.cta');if(b&&!b.disabled)b.click()}
-};
+api.pad=k=>{if(G.state==='race')act(k)}; // the D-pad in a race
 api.lights=t=>{const g=G.race.gp;return g.q?99:t<0?Math.min(-.001,t+g.hold):t};
 api.hud=(dt,t)=>{
   const R=G.race,g=R.gp,me=R.me;if((hudT-=dt)>0)return;hudT=.1;
@@ -453,7 +450,7 @@ api.hud=(dt,t)=>{
   if(!g.ty||me.fin){panel.hidden=true;return}
   const y=me.ty,pc=wearPct(me),nx=me.pit?me.pit.k:me.next!=null?me.next:planned(me),done=stopped(me),col=pc>50?'#2fd36b':pc>22?'#ffd21f':'#ff4a4a';
   const s=me.pit?(me.pit.ph===1?T('On the jacks {t}',{t:Math.max(0,me.pit.wait).toFixed(1)}):T('Pit lane · 80 km/h')):done?T(y.laps===1?'Stop done · {n} lap on these':'Stop done · {n} laps on these',{n:y.laps}):pc<20?T('Tyres are going: stop soon'):T('One stop to make'),w=!done&&!me.pit;
-  const key=a=>'<kbd>'+esc(T(KB.short(a)))+'</kbd>';
+  const key=a=>'<kbd>'+esc(T(G.kn(a)))+'</kbd>';
   const h='<div class="a">'+ring(y.c,'ring')+'<span class="bar"><i style="width:'+pc+'%;background:'+col+'"></i></span><span class="pc">'+pc+'%</span></div><div class="s'+(w?' w':'')+'">'+esc(s)+'</div>',
     b=(me.pit?'':'<div class="b"><button type="button" data-p="pit" class="'+(me.box?'on':'')+'">'+key('pit')+T(me.box?'BOXING':'PIT')+'</button><button type="button" data-p="tyre" aria-label="'+esc(T('Next tyre'))+'">'+key('tyre')+T('NEXT')+ring(nx)+'</button></div>');
   // the buttons are only rebuilt when they change, so a tap that starts just before the tyre number moves isn't lost
@@ -471,9 +468,9 @@ api.tower=()=>{
 api.tag=c=>{if(!G.race.gp.ty)return '';return c.pit?'<span class="pi">'+T('PIT')+'</span>':'<i class="wt" style="background:'+TY[c.ty.c].col+'"></i>'};
 api.begin=()=>{ // the race view has just opened
   const R=G.race,g=R.gp;sig='';hudT=0;hud.classList.add('gp');flagEl.hidden=true;
-  if(g.q){banner(T('QUALIFYING')+'<small>'+esc(T('{n} timed laps, the best one counts',{n:Q_LAPS}))+'</small>',2800);hint(T(G.touch?'The track is yours. DRS is open in every green zone · cutting the track deletes the lap':'The track is yours. DRS ({k}) is open in every green zone · cutting the track deletes the lap',{k:KB.short('drs')}),7000);return}
+  if(g.q){banner(T('QUALIFYING')+'<small>'+esc(T('{n} timed laps, the best one counts',{n:Q_LAPS}))+'</small>',2800);hint(T(G.touch?'The track is yours. DRS is open in every green zone · cutting the track deletes the lap':'The track is yours. DRS ({k}) is open in every green zone · cutting the track deletes the lap',{k:G.kn('drs')}),7000);return}
   toast(T('Starting P{p} for {t}',{p:R.me.gridPos,t:TEAMS[R.me.team].n}));
-  if(g.ru&&!G.touch)hint(T('Wait for the red lights to go out, then hold {k} · moving early is a {n} s penalty',{k:KB.short('up'),n:JUMP_PEN}),7500);
+  if(g.ru&&!G.touch)hint(T('Wait for the red lights to go out, then hold {k} · moving early is a {n} s penalty',{k:G.kn('up'),n:JUMP_PEN}),7500);
 };
 api.title=()=>T(kind==='ch'?'Championship':'Grand Prix weekend')+' · '+(G.race.gp.q?T('Qualifying')+' · ':'');
 // the pause screen gets one more button
@@ -518,7 +515,7 @@ const V={
     if(wk.comp<0)wk.comp=1;
     return '<h2>'+T('Starting grid')+'</h2><p class="sub">'+esc(trackName(wk.track)+' · '+lapsTxt(wk.laps)+' · '+T('you start P{p}',{p:pos}))+'</p>'+
       '<div class="grid" style="margin-top:12px">'+l.map((s,i)=>'<div class="slot'+(s===wk.seat?' me':'')+'"><b>'+(i+1)+'</b><span class="c" style="background:'+TEAMS[s>>1].c+'"></span><span class="w">'+shortName(s,wk.seat)+'</span><span class="x">'+(tm[s]?i?'+'+(tm[s]-p0).toFixed(3):fmtTime(tm[s]):T('No time'))+'</span></div>').join('')+'</div>'+
-      (wk.ty?'<label class="f">'+T('Start on')+'</label><div class="seg cy" role="radiogroup" aria-label="'+esc(T('Start on'))+'">'+[2,1,0].map(k=>'<button type="button" role="radio" data-k="comp" data-v="'+k+'" aria-checked="'+(wk.comp===k)+'">'+ring(k)+esc(tyreName(k))+'</button>').join('')+'</div><p class="note">'+esc(tyreNote(wk.comp))+' '+esc(T('Stop once for a different kind: press {k} on the lap you want to come in.',{k:G.touch?T('PIT'):KB.short('pit')}))+'</p>':'')+
+      (wk.ty?'<label class="f">'+T('Start on')+'</label><div class="seg cy" role="radiogroup" aria-label="'+esc(T('Start on'))+'">'+[2,1,0].map(k=>'<button type="button" role="radio" data-k="comp" data-v="'+k+'" aria-checked="'+(wk.comp===k)+'">'+ring(k)+esc(tyreName(k))+'</button>').join('')+'</div><p class="note">'+esc(tyreNote(wk.comp))+' '+esc(T('Stop once for a different kind: press {k} on the lap you want to come in.',{k:G.touch?T('PIT'):G.kn('pit')}))+'</p>':'')+
       '<div class="row">'+btn('race',T('Start race'),1)+(kind==='ch'?btn('hub',T('Standings')):btn('setup',T('Change setup')))+btn('menu',T('Menu'))+'</div>';
   },
   results(){

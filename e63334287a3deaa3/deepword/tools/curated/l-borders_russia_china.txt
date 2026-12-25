@@ -36,18 +36,12 @@ estonia
 latvia
 lithuania
 
-[lure]
-# None: Mongolia is the "clever" answer here, and so many players say it that it is place 1.
-
 [gem]
 # Bhutan, the small Himalayan kingdom on China's southern edge, and the two mountain republics of Central Asia
 # on its western edge.
 bhutan
 kyrgyzstan
 tajikistan
-
-[deep]
-# Nothing to list: Azerbaijan (it meets Russia in the Caucasus) was hand-written as rare, so it is deep already.
 
 [add]
 # Other names.
@@ -68,6 +62,5 @@ ukraine|the ukraine|ukraina
 vietnam|viet-nam|socialist republic of vietnam
 kazakhstan|qazaqstan|kazachstan
 mongolia|mongol uls
-[drop]
-
-[show]
+north korea|korea
+bhutan|buthan

@@ -50,10 +50,6 @@ superbike racing
 endurance racing
 dirt track racing
 
-[lure]
-
-[deep]
-
 [gem]
 artistic cycling
 cycle ball
@@ -382,6 +378,19 @@ wheelbarrow race
 outhouse racing
 segway polo
 Urban mushing
+biking
+triathalon
+formula one
+mtb
+rollerskating
+inline
+go karting
+rally
+indy car
+monster truck racing
+murderball
+trotting
+road racing
 
 [drop]
 street hockey

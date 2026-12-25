@@ -63,8 +63,6 @@ wing foiling
 underwater hockey
 flyboarding
 
-[deep]
-
 [gem]
 underwater rugby
 finswimming
@@ -385,5 +383,15 @@ Specimen fishing
 Halibut fishing
 Tuna fishing
 Marlin fishing
-
-[drop]
+swim
+waterpolo
+triathalon
+kayak
+canoe
+kiteboarding
+sailboarding
+waterskiing
+artistic swimming
+scuba
+snorkelling
+freediving

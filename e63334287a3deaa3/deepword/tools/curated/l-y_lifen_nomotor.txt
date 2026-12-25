@@ -35,6 +35,38 @@ Paddle boat
 Boogie board
 Stroller
 --- 30
+Boat
+Rocking chair
+Cow
+Camel
+Bull
+Wheelchair
+Pony
+Mule
+Mountain bike
+Bobsled
+Water slide
+Piggyback
+Office chair
+Merry-go-round
+Inner tube
+Sleigh
+Chariot
+Tandem bike
+Water skis
+Big Wheel
+Buggy
+Penny board
+Gondola
+Rope swing
+Llama
+Ostrich
+Dolphin
+Zebra
+Parachute
+Tire swing
+Dragon
+Unicorn
 
 [lure]
 Elephant
@@ -78,7 +110,6 @@ Trials bike
 Gravity bike
 Kids bike
 Strider bike|strider
-Push bike
 Run bike
 Velocipede
 Boneshaker
@@ -107,7 +138,6 @@ Stationary bike
 Giraffe unicycle
 Mountain unicycle
 Human-powered aircraft|pedal plane
-Pedalo
 Water bike
 Pedal kayak
 Kick scooter
@@ -125,24 +155,21 @@ Inline skates
 Figure skates
 Hockey skates
 Speed skates
-Skate shoes
 Cozy Coupe
 Plasma Car
 Wiggle car
 Sit 'n Spin|sit n spin
-Space hopper
 Hippity hop
 Spring horse
 Ride-on toy|ride on toy
 Kiddie car
 Slip 'n Slide|slip n slide
 Wave
-Rapids
+Rapids|river|current
 Lazy river
 Flying fox
-Tarzan swing
 Giant swing
-Bucking bronco
+Bucking bronco|bucking horse
 Calf
 Steer
 Pony ride
@@ -167,10 +194,10 @@ Bronco
 Dromedary
 Bactrian camel
 Zebra
-Giant tortoise
+Giant tortoise|tortoise|turtle|sea turtle|giant turtle
 Moose
 Goat
-Big dog
+Big dog|dog|great dane
 Horse-drawn carriage|carriage ride
 Hansom cab
 Surrey with the fringe on top
@@ -200,7 +227,6 @@ Airboard
 Plastic sled
 Wooden sled
 Snow disc
-Bobsleigh
 Ice slide
 Ski bike
 Snowbike
@@ -228,8 +254,6 @@ Packraft
 Tandem kayak
 Sit-on-top kayak
 Stand-up paddleboard|sup
-Canadian canoe
-Birchbark canoe
 Racing shell
 Scull
 Dory
@@ -249,7 +273,7 @@ Clipper ship
 Tall ship
 Galleon
 Brigantine
-Sailing yacht
+Sailing yacht|yacht
 Laser dinghy
 Optimist dinghy
 Hobie Cat
@@ -269,17 +293,101 @@ Air mattress|lilo
 Pool noodle
 Kickboard
 Gas balloon
-Swing set
 Teeter-totter
-Gravity car
+Gravity car|gravity racer
 Pump trolley
 Rail bike
 Mine cart
 Toboggan run
 Bobsled run
-Downhill cart
-Hobby horse on a stick
-Carriage horse
-Push scooter
-Snow sled
 Cardboard slide
+Boat|ship
+Cow
+Pig
+Whale|orca|killer whale
+Dragon
+Unicorn|pegasus|flying horse
+Rocking chair
+Pirate ship
+Garbage bag|trash bag|bin bag|bin liner
+Ride-on suitcase|suitcase|trunki|luggage
+Baby walker|walker
+Barrel
+Toy car|ride on car|ride on toy car|toy truck
+Exercise ball|yoga ball|gym ball
+Sleeping bag
+Block of ice|ice block|ice blocking
+Stretcher|gurney|hospital bed
+Tire|tyre|old tire
+Blanket
+Toy tractor|pedal tractor
+Knee scooter|knee walker
+Bike|push bike|cycling|biking|riding a bike|bike riding|pushbike|cycle|bycicle|bycycle
+Skateboard|skateboarding|skate board|skating board
+Scooter|push scooter|razor|non electric scooter|manual scooter|kick board scooter
+Horse|horseback riding|horse riding|horseback|riding a horse|horses back
+Roller skates|roller skating|roller skate|skates
+Sled|sledge|sledding|snow sled|sledging|go sledding
+Wagon|kids wagon|wagon cart
+Tricycle|three wheeler
+Unicycle|unicycling|one wheel bike
+Surfboard|surfing|surf
+Canoe|canoeing|birchbark canoe|canadian canoe
+Snowboard|snowboarding
+Skis|skiing|snow skis
+Rollerblades|rollerblading|roller blading|in line skates
+Kayak|kayaking
+Swing|swing set|swings|swinging|playground swing
+Sailboat|sailing|sailing boat|sail boat
+Hot air balloon|balloon|air balloon
+Rowboat|rowing boat|rowing|row boat
+Ice skates|ice skating
+Raft|rafting
+Zipline|zip wire|zip lining|ziplining|zipwire
+Slide|playground slide
+Paddleboard|paddle boarding|paddleboarding
+Carriage|horse and cart
+Paddle boat|pedalo|pedal boats
+Boogie board|body boarding|boogie boarding
+Stroller|pram|pushchair|baby carriage|baby stroller|push chair
+Shopping cart|shopping trolley|trolley|grocery cart|supermarket trolley
+Dogsled|husky sled|dog sledding|sled dogs|dog sleigh
+Soapbox car|soapbox|soap box|soap box racer|soapbox racer
+Magic carpet|flying carpet|aladdins carpet
+Office chair|chair|spinning chair|desk chair|wheely chair|wheelie chair|chair with wheels|computer chair
+Tandem bike|tandem|two person bike
+Dolly|hand truck|moving dolly|sack truck
+Windsurfer|windsurf|windsurfing|windsurfing board
+Cardboard sled|cardboard|piece of cardboard
+Lunch tray|tray|tea tray|cafeteria tray|baking tray
+Piggyback|someones back|dads back|moms back|brothers back|person|my dad|persons back
+Dad's shoulders|someones shoulders
+Roller shoes|heelies|wheelies|shoes with wheels
+Snow tube|snow tubing|tubing
+Saucer sled|saucer|snow saucer
+Trash can lid|garbage can lid|bin lid|dustbin lid
+Quad skates|quads
+Bouncy ball|space hopper|hoppity hop|bouncing ball
+Water buffalo|buffalo
+Hobbyhorse|hobby horse on a stick|toy horse|stick pony
+Broomstick|nimbus 2000|flying broom|witches broom|witch broom|magic broom
+Pool float|inflatable|inflatables|floaty|floaties
+Bobsled|bobsleigh|bobsledding|bob sleigh
+Bike with training wheels|kids bicycle
+Rope swing|tarzan swing
+Seesaw|see saw|teeter totters
+Rocking horse|spring horse toy
+Merry-go-round|roundabout
+Mattress down the stairs|mattresses
+Horse and buggy|amish buggy
+Kiteboard|kite surfing|kite surfboard|kitesurfing|kiteboarding
+Water skis|water skiing|water ski
+Parachute|parachuting
+Paraglider|paragliding
+Hang glider|hang gliding
+Exercise bike|spinning bike|peloton
+Pedal go-kart|kids go kart|pedal cart
+Inner tube|inflatable tube
+
+[drop]
+moon shoes

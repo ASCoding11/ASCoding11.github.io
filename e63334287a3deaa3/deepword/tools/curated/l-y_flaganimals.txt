@@ -35,6 +35,16 @@ Salmon
 Cat
 Dolphin
 --- 30
+Rooster
+Goat
+Falcon
+Hawk
+Zebra
+Giraffe
+Rhino
+Kiwi
+Fox
+Duck
 
 [gem]
 Quetzal
@@ -62,7 +72,7 @@ Cormorant
 Talbot
 Irish wolfhound|wolfhound
 Woodcock
-Hen
+Hen|chicken
 Wren
 Iguanodon
 Plesiosaurus
@@ -124,7 +134,7 @@ Brown bear
 Chamois
 Golden eagle
 Bald eagle
-Black grouse
+Black grouse|grouse
 Capercaillie
 Capelin
 Lumpfish
@@ -152,9 +162,9 @@ Porcupine
 Mole
 Ladybug|ladybird
 Dragonfly
-Scarab|scarab beetle
+Scarab|scarab beetle|beetle
 Grasshopper
-Cobra
+Cobra|king cobra
 Clownfish
 Zimbabwe bird
 Wild boar
@@ -184,3 +194,27 @@ Goldfinch
 Osprey
 Gyrfalcon
 Bateleur
+Gazelle
+Scallop|scallop shell|escallop
+Trout|brown trout
+Merlion
+Eagle|white eagle
+Lion|golden lion|red lion
+Dragon|red dragon|welsh dragon
+Bear|california grizzly|grizzly
+Horse|white horse|wild horse
+Snake|serpent
+Tiger|bengal tiger
+Panther|black panther
+Elephant|white elephant
+Hawk|hawk of quraish
+Rooster|cockerel
+Pelican|brown pelican
+Penguin|king penguin
+Frigatebird|frigate
+Heron|white heron|great egret|kotuku
+Wolf|she wolf
+Whale|blue whale
+Dove|turtle dove
+Griffin|griffon
+Dog|doge|shiba inu

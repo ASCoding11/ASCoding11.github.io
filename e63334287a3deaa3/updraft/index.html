@@ -229,7 +229,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   body.touch #board{top:calc(64px + env(safe-area-inset-top,0px));right:calc(14px + env(safe-area-inset-right,0px));min-width:0;width:min(160px,42vw);max-width:none}
   body.touch #board li:nth-child(n+6){display:none}
   body.touch #bar{top:calc(214px + env(safe-area-inset-top,0px));height:min(24vh,190px)}
-  body.touch #toast{top:36%;width:min(74vw,560px)}
+  body.touch #toast{top:max(28%,182px);width:min(74vw,560px)}   /* two lines of words end above the climber's head */
 }
 @media (orientation:landscape){
   body.touch #toast{top:37%;width:min(42vw,420px)}
@@ -413,7 +413,7 @@ body.touch #spec{bottom:calc(160px + env(safe-area-inset-bottom,0px))}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
 <script src="../scenery.js"></script>

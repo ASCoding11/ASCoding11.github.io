@@ -27,8 +27,6 @@ morocco
 portugal
 uruguay
 
-[lure]
-
 [deep]
 # Hosted once, a lifetime ago.
 switzerland
@@ -42,3 +40,10 @@ colombia
 
 [add]
 colombia
+west germany
+three lions
+korea
+soviet union
+saudi
+rsa
+usa

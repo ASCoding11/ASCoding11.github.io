@@ -35,19 +35,45 @@ Taxi driver
 Restaurant worker
 First officer
 --- 30
+Flight crew
+Sniffer dog
+Uber driver
+Undercover cop
+Supervisor
+Fast food worker
+Shop worker
+Airport manager
+Ground crew
+Firefighter
+Maintenance worker
+Border patrol agent
+Immigration officer
+Information desk worker
+Bartender
+Customer service agent
+Baggage screener
+Dog handler
+Custodian
+Airline CEO
+Nurse
+Doctor
+Purser
+Lounge attendant
+Electrician
+Paramedic
+Wheelchair attendant
+Travel agent
+Fighter pilot
 
 [lure]
-Luggage inspector
 X-ray operator
 Barista
 Passport checker
 
 [gem]
 Ramp agent
-Aircraft marshaller
 Flight engineer
 Skycap
-Immigration officer
 Dispatcher
 De-icer
 
@@ -58,16 +84,11 @@ Stewardess
 Air hostess
 Cabin crew
 Cabin crew member
-Lead flight attendant
-Senior flight attendant
-Flight purser
 In-flight chef
 Galley attendant
 Sommelier
 Second officer
-Relief first officer
 Flight dispatcher
-Aircraft dispatcher
 Load controller
 Load planner
 Weight and balance agent
@@ -75,7 +96,6 @@ Ramp supervisor
 Ramp controller
 Apron controller
 Ground controller
-Tower controller
 Approach controller
 Clearance delivery controller
 Flight data assistant
@@ -93,7 +113,6 @@ Line maintenance technician
 Engine mechanic
 Sheet metal technician
 Aircraft painter
-Aircraft cabin cleaner
 Aircraft interior technician
 Upholsterer
 Avionics engineer
@@ -104,29 +123,21 @@ Hydraulics technician
 Tire technician
 Composite technician
 Aircraft welder
-Aircraft refueler
-Fuel attendant
-Into-plane fueler
 Fuel farm operator
 Lavatory service agent|lav truck driver
 Water service agent
-Aircraft cleaner
 Aircraft groomer
-De-icing technician
 Deicer truck driver
 Catering truck driver
-Caterer
-Airline caterer
+Caterer|airline caterer|catering
 Flight kitchen chef
-Baggage screener
-Baggage scanner operator
+Baggage screener|bag screener|screener|luggage inspector|security screener|luggage checker|luggage scanner|luggage screener
 Bag tagger
 Baggage service agent
 Baggage runner
 Lost luggage agent
 Ticket counter agent
 Airline agent
-Customer service representative
 Passenger service agent
 Transfer desk agent
 Special assistance agent
@@ -134,50 +145,28 @@ Unaccompanied minor escort
 Ticketing agent
 Sales agent
 Revenue manager
-Airline marketer
+Airline marketer|marketing
 Frequent flyer agent
 Call center agent
 Kiosk attendant
-Queue attendant
-Line attendant
-Cart driver
-Electric cart driver
-Jet bridge operator
-Jetway operator
+Line attendant|queue attendant
+Cart driver|electric cart driver|golf cart driver|buggy driver
+Jet bridge operator|jetway operator
 Aircraft tow driver
-Tug operator
 Airstair driver
 Shuttle driver
-Shuttle bus driver
-Train operator
+Train operator|train driver|tram driver
 People mover operator
 Parking enforcement officer
-Traffic controller
-Curbside agent
-Curbside check-in agent
+Curbside check-in agent|curbside agent
 Porter
-Luggage porter
-Cart collector
-Trolley collector
-Airport police
-Airport firefighter
-Crash rescue firefighter
-Aircraft rescue firefighter
-Security officer
-Bomb technician
-Explosive detection dog handler
-K9 officer
+Cart collector|trolley collector|cart pusher|luggage cart collector|cart person
+Bomb technician|bomb squad|bomb disposal
 Customs agent
-Border officer
-Border agent
-Immigration agent
-Passport control officer
-Federal air marshal
-Sky marshal
 Agriculture specialist
 Health inspector
 Quarantine officer
-Veterinarian
+Veterinarian|vet
 Animal handler
 Livestock handler
 Bartender
@@ -186,13 +175,11 @@ Chef
 Line cook
 Dishwasher
 Food court worker
-Bookstore clerk
-Newsstand clerk
-Salesclerk
-Retail worker
+Bookstore clerk|bookseller
+Newsstand clerk|newsagent
 Store manager
 Pharmacist
-Currency exchange clerk
+Currency exchange clerk|currency exchange|money exchange|money changer
 Bank teller
 Hairdresser
 Barber
@@ -203,8 +190,7 @@ Shoeshiner
 Housekeeper
 Hotel clerk
 Chaplain
-Doctor
-Airport doctor
+Doctor|airport doctor
 Plumber
 Carpenter
 HVAC technician
@@ -212,12 +198,11 @@ Painter
 Baggage system technician
 Conveyor technician
 Locksmith
-Groundskeeper
+Groundskeeper|gardener
 Landscaper
 Mower operator
 Runway lighting technician
 Airfield electrician
-Paving worker
 Snow removal operator
 Airport engineer
 Airport planner
@@ -230,7 +215,6 @@ Station agent
 Crew chief
 Ramp lead
 Flight operations officer
-Pilot trainer
 Simulator instructor
 Check pilot
 Ferry pilot
@@ -238,7 +222,6 @@ Corporate pilot
 Air ambulance pilot
 Seaplane pilot
 Glider pilot
-Airline captain
 Cargo handler supervisor
 Freight forwarder
 Customs broker
@@ -247,29 +230,25 @@ Postal worker
 Courier
 Warehouse worker
 Ground handling agent
-Aircraft loader
 Cargo agent
 Dangerous goods inspector
 Security supervisor
 Checkpoint officer
 Bag checker
 Body scanner operator
-Metal detector operator
+Metal detector operator|metal detector person|metal detector guy
 ID checker
 Document checker
 Translator
-Public address announcer
 Information officer
 Photographer
-Window washer
-Trash collector
+Window washer|window cleaner
+Trash collector|garbage man|garbage collector
 Recycling worker
 Sanitation worker
 Pest controller
-Air quality technician
 Weather observer
 Flight planner
-Aviation meteorologist
 Safety officer
 Safety manager
 Security manager
@@ -279,9 +258,8 @@ Network engineer
 Software engineer
 Data analyst
 Network technician
-Lounge host
+Lounge host|host
 Lounge bartender
-Airline lounge agent
 VIP host
 Greeter
 Meet and greet agent
@@ -290,7 +268,7 @@ Airport ambassador
 Volunteer guide
 Wheelchair pusher
 Cleaning supervisor
-Restroom attendant
+Restroom attendant|bathroom attendant
 Toilet cleaner
 Recruiter
 Pilot recruiter
@@ -304,10 +282,115 @@ Crane operator
 Air cargo pilot
 Banner tow pilot
 Aerial photographer
-Flight medic
-Flight paramedic
-Hot air balloon pilot
+Flight medic|flight paramedic
 Air show pilot
 Wing walker
 Skydiver
 Smokejumper
+Sniffer dog|police dog|detection dog|K9 dog|K9|security dog
+Uber driver|lyft driver
+Flight crew|crew|crew member|airline crew|air crew|aircrew
+Undercover cop|undercover police
+Secretary
+Student pilot|pilot in training
+Food vendor|vendor
+Restaurant manager
+Homeland security agent|homeland security|homeland security officer
+ICE agent
+Soldier|army|military|military police
+Detective
+Supervisor
+Therapy dog handler|therapy dog
+Musician|piano player|pianist
+Traffic cop|traffic police|traffic officer
+Tow truck driver
+Delivery driver
+Cabin manager|cabin service manager|head of cabin crew
+Restaurant host|restaurant hostess
+Night guard|night watchman
+Airport worker|airport staff|airport employee|airline worker|airline employee
+Relief pilot|relief first officer
+Flight attendant|hostess|trolley dolly|flight steward|lead flight attendant|senior flight attendant|chief steward|air stewardess|sky waitress|plane waitress|flight host|flight hostess|airline stewardess|head flight attendant|stewart
+Pilot|plane driver|airplane pilot|plane pilot|pilots
+Copilot|second pilot|pilots assistant|backup pilot
+Air traffic controller|air traffic control|atc|traffic controller|controller|traffic control|flight controller|tower controller|air controller
+Baggage handler|baggage loader|bag handler|loader|luggage loader|baggage|luggage|luggage carrier|bag loader|suitcase handler|luggage man|bag man|bag thrower|baggage carrier|luggage worker
+Security guard|security officer|airport security|security check|security agent|airport security officer
+TSA agent|tsa worker|tsa guy
+Janitor|caretaker|sweeper
+Mechanic|plane mechanic|plane engineer
+Ticket agent|ticket seller|ticket lady|ticket person|ticket sales|ticket clerk|ticketer
+Ticket taker|ticket checker|ticket collector|boarding pass checker|ticket scanner|ticket inspector
+Gate agent|gate attendant|gate keeper|gate worker
+Customs officer|customs|customs inspector|customs official
+Border patrol agent|border control|border officer|border agent|border guard|border force officer|border force
+Immigration officer|immigration|immigration agent
+Passport checker|passport officer|passport control officer|passport inspector|passport agent
+Check-in agent|check in|check in desk|check in clerk|check in worker|check in lady|check in staff
+Captain|airline captain
+Marshaller|aircraft marshaller|plane guide|plane director|guy who waves the sticks|person with the orange sticks|guy with the glow sticks|guy with the light sticks|signalman|plane parker|flagger|flag man|runway guy|plane waver
+Police officer|police|cop|airport police|policeman|policewoman
+Cook|sous chef
+Fueler|aircraft refueler|fuel attendant|fuel man|gas man|plane fueler
+Bus driver|shuttle bus driver|driver|shuttle bus
+Cleaner|plane cleaner|aircraft cleaner|cleaning lady|cleaning crew|cleaning staff|cabin cleaner
+Waiter|food server|drink server
+Air marshal|federal air marshal|sky marshal|air marshall
+Taxi driver|cab driver|taxi
+Restaurant worker|food service|food worker|cafe worker
+Ramp agent|ramp worker
+Skycap|luggage porter|bellhop
+Dispatcher|aircraft dispatcher
+De-icer|de icing technician
+Dog handler|k9 officer|k9 handler|k9 unit|police dog handler|sniffer dog handler
+Shop worker|shop assistant|salesperson|sales assistant|sales|retail worker|retail|shopkeeper|store worker|sales clerk|salesman|saleswoman
+Duty-free clerk|duty free|duty free worker
+Airport manager|manager|boss
+Ground crew|ground staff|ground worker
+Firefighter|fireman|airport firefighter
+Information desk worker|information desk|info desk|information clerk|information desk clerk
+Maintenance worker|maintenance|maintenance man|maintenance technician|maintenance crew
+Aircraft engineer|aircraft technician|technician
+Massage therapist|masseuse
+Shoe shiner|shoe shine|shoe shine guy
+Bird controller|bird control|bird scarer
+X-ray operator|x ray technician|baggage scanner operator|x ray guy|x ray machine operator|scanner
+Lost and found clerk|lost and found|lost property|lost and found worker
+Control tower operator|tower operator
+Fast food worker|mcdonalds worker|mcdonalds|fast food
+Barista|starbucks worker|starbucks|coffee maker|coffee shop worker
+Airline CEO|ceo|owner|airline owner|airport owner
+Human resources|hr
+IT technician|it|tech support|it support|computer technician
+Announcer|public address announcer|intercom person
+Customer service agent|customer service representative|customer support|customer service rep
+Cargo handler|cargo loader|aircraft loader|cargo worker
+Flight instructor|pilot instructor|pilot trainer|flying instructor
+Meteorologist|aviation meteorologist|weather man|weatherman|weather reporter
+Lounge attendant|airline lounge agent|lounge worker
+Tug driver|tug operator|baggage cart driver|luggage cart driver
+Purser|flight purser
+Wheelchair attendant|wheelchair person|wheelchair assistant|wheelchair helper
+Aerospace engineer|aeronautical engineer
+Radar technician|radar operator
+Paramedic|emt
+Nurse|airport nurse
+Gift shop worker|gift shop
+Firefighter|crash rescue firefighter|aircraft rescue firefighter|airplane firefighter
+Flight attendant|attendant
+Baggage handler|baggage guy|luggage guy|baggage man
+
+[drop]
+Pilot|maritime pilot
+Pilot|naval navigator
+aircraft marshaller
+baggage loader
+airport security officer
+customs inspector
+ramp worker
+luggage inspector
+security screener
+cargo loader
+pilot instructor
+maintenance technician
+chief steward

@@ -47,7 +47,7 @@ for your eyes only
 a view to a kill
 
 [add]
-Never Say Never Again|never say never again 1983|nsna
+Never Say Never Again|never say never again 1983|nsna|never say never
 dr no|doctor no|dr no 1962|james bond dr no
 goldeneye|golden eye|goldeneye 007
 licence to kill|licence to kil|license to kil
@@ -72,3 +72,17 @@ casino royale|casino royal|casino royale 2006|casino royale 1967
 skyfall|sky fall
 spectre|specter
 goldfinger|gold finger
+Casino Royale|royal casino
+Skyfall|james bond skyfall|bond skyfall
+Quantum of Solace|solace|quantum of silence|quantum of solstice
+Spectre|007 spectre|james bond spectre
+You Only Live Twice|only live twice|live twice|you live only twice|u only live twice
+The World Is Not Enough|world is never enough|world isnt enough|worlds not enough
+Live and Let Die|live and let live|to live and let die
+From Russia with Love|from russia w love|to russia with love
+Die Another Day|die another
+The Man with the Golden Gun|man who had the golden gun
+Licence to Kill|licensed to kill|license 2 kill|licence 2 kill
+For Your Eyes Only|your eyes only|for ur eyes only|for your eyes
+A View to a Kill|view to kill
+On Her Majesty's Secret Service|majestys secret service|her majesty|on her majestys

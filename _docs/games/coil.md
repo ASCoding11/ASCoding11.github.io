@@ -49,3 +49,6 @@ sound button) calls the same `openPause()` as Esc: Practice freezes, an online a
 pointerdown, like Boost, because a phone sends no click while the other thumb is steering. In play the hint says
 "Drag to steer" instead of the mouse one, How to play lists only what a phone can do, and `setMsg` scrolls its message
 into view when it is below the screen. Sideways, the result card is packed so its title and buttons both fit.
+
+**The notch:** `--nl` and `--nr` on `#app` are how much further in things sit beside it (0 without one). Anything placed from
+the left or right edge adds them.

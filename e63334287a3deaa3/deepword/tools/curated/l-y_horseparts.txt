@@ -35,6 +35,14 @@ Ankle
 Ribs
 Fur
 --- 30
+Skin
+Jaw
+Lungs
+Brain
+Bones
+Muscles
+Thigh
+Face
 
 [gem]
 Withers
@@ -54,7 +62,7 @@ Esophagus|oesophagus|gullet
 Larynx|voice box
 Pharynx
 Aorta
-Jugular vein
+Jugular vein|jugular
 Jugular groove
 Carotid artery
 Veins
@@ -93,7 +101,7 @@ Achilles tendon
 Sesamoid bones|sesamoids
 Long pastern bone
 Short pastern bone
-Carpus
+Carpus|wrist
 Tarsus
 Metacarpal
 Metatarsal
@@ -121,7 +129,6 @@ Hyoid bone
 Rib cage
 Hoof horn
 Periople
-Coronary band
 Laminae|lamellae
 Digital cushion
 Lateral cartilages|collateral cartilages
@@ -169,7 +176,6 @@ Forehand
 Rump
 Haunches
 Quarters
-Cannon
 Breast
 Brisket
 Groin
@@ -203,10 +209,38 @@ Muzzle whiskers
 Joints
 Eyebrows
 Forelegs
-Hind feet
-Front feet
-Hoof bars
+Hind feet|hind hoof|hind hooves|back hooves
+Front feet|front hoof|front hooves
 Collateral grooves
 Central sulcus
 Seat of corn
 Hoof quarters
+Teeth|tooth
+Cannon bone|shin|shin bone|lower leg|cannon
+Udder|teats
+Bridge of the nose|bridge of nose|nose bridge
+Underbelly|underline
+Butt|bottom|backside|behind|rear|rear end|bum
+Coffin bone|pedal bone
+Windpipe|trachea
+Canine teeth|canine
+Wolf teeth|wolf tooth
+Flank|side|sides
+Heel bulb|bulb
+Belly|tummy
+Forelock|fringe|bangs
+Mane|horse hair|main|mane hair|neck hair|horse mane
+Nostrils|nose hole|nose holes
+Hoof|hove
+Tail|horse tail|pony tail|ponytail
+Eyelashes|lashes
+Eyes|eyeball
+Intestines|bowels|guts
+Tongue|toung
+Whiskers|mustache|beard
+Feathers|leg hair|feathered feet
+Bars|hoof bars
+Coronet|coronary band
+Skeleton
+Cheekbone|cheek bone
+Torso|body

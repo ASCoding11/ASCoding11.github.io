@@ -93,7 +93,7 @@ input{user-select:text;-webkit-user-select:text}
 .chev,details.how summary::before{flex:none;width:0;height:0;border:5px solid transparent;border-left:7px solid currentColor;border-right:0}
 
 /* top bar */
-#top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) 12px 0;display:flex;align-items:center;gap:8px;pointer-events:none;z-index:5}
+#top{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) 0 max(12px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:8px;pointer-events:none;z-index:5}
 #top>*{pointer-events:auto}
 .pill{background:rgba(10,19,38,.8);border:1px solid var(--steel);border-radius:0;padding:7px 11px 6px;font:19px/1 var(--f-d);letter-spacing:.06em;color:var(--ink-2);white-space:nowrap}
 .pill b{color:var(--ink)}
@@ -107,7 +107,7 @@ a.pill:hover,button.pill:hover{color:var(--ink);background:var(--panel-2)}
 #app[data-scene=dive] #top,#app[data-scene=pause] #top{padding-top:calc(72px + env(safe-area-inset-top,0px))}
 
 /* screens */
-.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));z-index:3}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(58px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(18px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:3}
 .card,.pcard{background:rgba(15,25,48,.94);clip-path:var(--cut)}
 .card{width:min(540px,100%);max-height:100%;overflow:auto;padding:clamp(20px,3.5vh,30px) clamp(18px,4vw,30px);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
 /* open pages (the menu and the results): no box, the water shows behind; long ones scroll */
@@ -404,7 +404,7 @@ li.open>.rhead .chev{transform:rotate(90deg)}
 /* roomier seats when the window has the height for two rows of them */
 @media (min-width:601px) and (min-height:700px){.fish{width:82px}.fish .fn,.fish .fa{max-width:82px;font-size:19px}}
 @media (prefers-reduced-motion:reduce){.hint.wait::before,.fsvg,.fpx,.fish .fpx,.burst,.screen:not([hidden])>.card,.screen:not([hidden])>.pwrap,.rlist li,.dlist li,.brev span,.kicker b.blip,.rAns,.rTier,.rTier.t4,.rTier.t5,.rPts,.shake,#rCatch,.dcol b,.dcol .catch,.dcol .none{animation:none}}
-#bLeave{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4}
+#bLeave{position:absolute;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:4}
 .center{text-align:center}
 .center .row{justify-content:center}
 
@@ -453,11 +453,14 @@ li.open>.rhead .chev{transform:rotate(90deg)}
   .go{padding-top:16px}
   #daily{padding:15px 10px 13px;font-size:26px}
 }
+/* phones: a long message wraps, and sits below the answer box instead of over the question */
+@media (max-width:600px),(max-height:460px){#toast{white-space:normal;width:max-content;max-width:calc(100% - 130px);text-align:center;font-size:24px}
+  #app[data-scene=dive] #toast{top:auto;bottom:calc(28px + env(safe-area-inset-bottom,0px))}}
 /* sideways phones: the depth, squares and points move into the middle of the top row */
 @media (max-height:460px){
   .screen{padding-top:calc(50px + env(safe-area-inset-top,0px));padding-bottom:8px;align-items:flex-start}
   #app[data-scene=dive] #top,#app[data-scene=pause] #top{padding-top:calc(10px + env(safe-area-inset-top,0px))}
-  .hud,#dive .hud{top:calc(8px + env(safe-area-inset-top,0px));left:110px;right:120px;justify-content:center;align-items:center}
+  .hud,#dive .hud{top:calc(8px + env(safe-area-inset-top,0px));left:calc(98px + max(12px,env(safe-area-inset-left,0px)));right:calc(108px + max(12px,env(safe-area-inset-right,0px)));justify-content:center;align-items:center}
   .hbox{padding:4px 12px 3px;display:flex;align-items:center;gap:8px}.hbox b{margin:0;font-size:24px}
   .hprog{padding:0;display:flex;align-items:center;gap:8px}.sqs{margin:0}
   #dive{padding-top:calc(56px + env(safe-area-inset-top,0px))}

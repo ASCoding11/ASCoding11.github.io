@@ -60,8 +60,9 @@ purely os
 very berry cheerios
 unicorn cereal
 baby shark cereal
-
-[lure]
+Honey Rings
+Teddy Grahams cereal
+Annies Honey Bunnies
 
 [gem]
 # An animal, a colour and a shape in three words. Then a donkey, a cow, a red baron, a seabird, the Muppets'
@@ -103,7 +104,6 @@ green slime cereal
 tom brown
 erewhon crispy brown rice
 # ---- a shape in the name
-ice cream cones
 heart to heart
 estrelitas
 otees
@@ -145,7 +145,6 @@ heartwise
 fruity dyno bites
 rainbow brite cereal
 mapl flake
-snackimals cereal
 moonstones
 hello kitty cereal
 teddy grahams cereal
@@ -157,7 +156,7 @@ Ancient Grains Cheerios
 Very Chocolate Cheerios
 Froot Loops with Marshmallows
 Banana Crunch Frosted Flakes|frosted flakes banana crunch
-Cinnamon Oatmeal Squares
+Cinnamon Oatmeal Squares|cinnamon oat squares
 Brown Sugar Oatmeal Squares
 Heritage Flakes
 Millet Rice Flakes
@@ -171,6 +170,8 @@ Multigrain Puffs
 Optimum Blueberry Cinnamon
 Golden Balls
 Nature's Path Heritage O's
+Alpha-Bits
+bunnies
 
 [drop]
 # ---- newer adds the loose filter catches: honey, bran, shredded, pops, krispies, coco, strawberry
@@ -438,3 +439,7 @@ Three Wishes Honey
 Three Wishes Cocoa
 Catalina Crunch Honey Graham
 Seven Sundays Real Cocoa Sunflower Cereal
+honey bunches of oats pecan and maple brown sugar
+honey bunches of oats banana blueberry
+early bird granola
+ice cream cones

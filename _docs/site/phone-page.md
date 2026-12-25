@@ -72,3 +72,8 @@ headlines, layout.js's Even rows, tabs.js's bubble); put off what can wait to `r
 before the next picture is drawn (Even rows after cards change, the margin social.js and playingnow.js copy from the
 Party panel); and don't set a style to the value it already has (gamesearch.js's `--gs-above`). While What's new builds,
 news.js looks each game's name up on the page once (`found`).
+
+**Presses (December 2026):** the browser's grey tap box is off here, so a line in the page's own style dims whatever is
+under the finger (`:active`); Daily Puzzles has the same line. Hover looks on both pages, in `games.css`, the What's new
+covers (`news.js`) and Online now (`social.js`) sit inside `@media (hover:hover) and (pointer:fine)`: a phone keeps a
+hover look on after a tap, which left a cover lifted after closing it.

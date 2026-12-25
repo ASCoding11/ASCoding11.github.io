@@ -29,6 +29,37 @@ custard
 steak sandwich
 potatoes
 pork sandwich
+piri piri
+Wine
+Port wine
+chicken
+feijoada
+--- 30
+presunto
+seafood rice
+Tinned fish
+codfish cakes
+tuna
+squid
+leitao
+Sangria
+canned sardines
+sponge cake
+flan
+caldeirada
+Vinho verde
+Madeira
+portuguese donuts
+bola de berlim
+croquetes
+bolo rei
+Sapateira recheada
+Lagosta suada
+Couve galega
+piri piri sauce
+queijo
+Mousse de chocolate
+Cabrito assado
 
 [gem]
 ovos moles
@@ -53,11 +84,11 @@ Bacalhau a lagareiro
 Bacalhau assado
 Bacalhau com broa
 Grao com bacalhau|salada de grao com bacalhau
-Arroz de polvo
-Arroz de cabidela
-Arroz de tomate
+Arroz de polvo|octopus rice
+Arroz de cabidela|chicken cabidela|frango de cabidela
+Arroz de tomate|tomato rice
 Arroz de grelos
-Arroz de feijao
+Arroz de feijao|bean rice|rice and beans
 Arroz de sarrabulho
 Arroz de lingueirao
 Arroz de lampreia
@@ -73,23 +104,23 @@ Choco frito
 Lulas recheadas|stuffed squid
 Salada de polvo
 Berbigao|cockles
-Gambas ao alho|garlic prawns
+Gambas ao alho|garlic prawns|garlic shrimp|shrimp in garlic
 Santola recheada
-Sapateira recheada|stuffed crab
+Sapateira recheada|stuffed crab|stuffed crabs|sapateira
 Lagosta suada
 Massada de peixe
 Feijoada de marisco
 Feijoada a transmontana
-Tripas a moda do Porto|tripas|tripe porto style
+Tripas a moda do Porto|tripas|tripe porto style|tripe|tripe stew|tripe and beans
 Cozido das Furnas
 Alcatra
-Carne de vinha d'alhos|carne de vinha dalhos|vinha dalhos
+Carne de vinha d'alhos|carne de vinha dalhos|vinha dalhos|carne vinha d'alhos|garlic pork
 Prego|prego no pao|prego no bolo do caco
-Bife a portuguesa
+Bife a portuguesa|beef steak|portuguese steak|bife
 Frango assado
 Frango de churrasco
-Cabrito assado|roast kid goat
-Borrego assado|roast lamb
+Cabrito assado|roast kid goat|cabrito|goat|kid goat|roasted goat|roast goat
+Borrego assado|roast lamb|roasted lamb
 Ensopado de borrego
 Leitao da Bairrada
 Secretos de porco preto
@@ -102,7 +133,7 @@ Iscas|iscas com elas
 Moelas
 Caracois|snails
 Ovos verdes
-Pasteis de massa tenra
+Pasteis de massa tenra|meat pies|meat pie
 Chamucas
 Sandes de leitao
 Bolo levedo
@@ -111,15 +142,15 @@ Broa de milho|corn bread
 Regueifa
 Pao com chourico
 Pao de lo de Ovar
-Bolo de laranja
+Bolo de laranja|orange cake
 Bolo de amendoa
 Pastel de Chaves
 Filhos|filhoses
 Sonhos
 Coscoroes
 Fartura|farturas
-Leite creme
-Mousse de chocolate
+Leite creme|creme brulee|portuguese creme brulee
+Mousse de chocolate|chocolate mousse|mousse
 Serradura|sawdust pudding
 Doce da casa
 Lampreia de ovos
@@ -139,18 +170,18 @@ Maranhos
 Pera Rocha
 Ameixas d'Elvas|elvas plums|ameixas de elvas
 Cereja do Fundao
-Laranja do Algarve
+Laranja do Algarve|oranges|algarve oranges|orange
 Banana da Madeira
 Maracuja dos Acores
 Ananas dos Acores
 Medronho
 Alfarroba|carob
-Ginjinha|ginja
-Vinho verde
-Port wine|porto wine|port
+Ginjinha|ginja|cherry liqueur|sour cherry liqueur|cherry brandy
+Vinho verde|green wine
+Port wine|porto wine|port|porto|vintage port|tawny port|ruby port
 Licor Beirao
 Aguardente
-Moscatel de Setubal
+Moscatel de Setubal|moscatel
 Poncha
 Meia de leite
 Abatanado
@@ -161,7 +192,7 @@ Doce de ginja
 Doce de abobora
 Doce de tomate
 Doce de chila|chila jam
-Flor de sal
+Flor de sal|sea salt
 Especies
 Queijadas da Graciosa
 Morcela com ananas
@@ -183,11 +214,11 @@ Duchesse
 Bolo de chila
 Pastel de batata doce
 Castanhas assadas
-Couve galega
+Couve galega|kale|collard greens|portuguese cabbage|galician cabbage|collards|portuguese kale
 Grelos|turnip greens
 Salada de feijao frade
-Pescada cozida
-Peixe espada preto|black scabbardfish
+Pescada cozida|hake|boiled hake
+Peixe espada preto|black scabbardfish|espada|scabbard fish|scabbardfish|black scabbard fish
 Linguado|sole
 Salmonete|red mullet
 Sargo
@@ -201,3 +232,125 @@ Carabineiro
 Lagostins|langoustines
 Sopa de tomate e cebola
 Sandes mista
+Portuguese pastries|portuguese pastry
+Coelho a cacador|rabbit stew|rabbit|coelho
+Wine|portuguese wine|red wine|white wine
+Sangria|portuguese sangria
+Petiscos|portuguese tapas|tapas
+Tinned fish|canned fish|conservas|tinned seafood|fish in a tin|canned seafood
+Torrada|buttered toast
+Tarte de amendoa|almond tart|almond pie
+Favas com chourico|fava beans|favas|broad beans
+Ervilhas com ovos|peas and eggs|peas with eggs
+Jardineira|jardineira stew
+Azores butter|portuguese butter
+Shrimp rice|arroz de camarao|prawn rice
+Hake fillets|filetes de pescada
+Carne assada|roast beef
+rissois|rissole|rissoles|rissois de camarao|shrimp rissoles|shrimp turnovers|prawn rissoles
+cozido|cocido|portuguese boiled dinner
+pasteis de tentugal|pastel de tentugal
+azeitao cheese|queijo de azeitao|azeitao
+bolo de caco|bolo do caco
+pastel de feijão|pasteis de feijao
+codfish cakes|bolinhos de bacalhau|cod cakes|fishcakes|fish cakes|cod croquettes|cod balls|codfish balls|salt cod fritters|codfish fritters|bolinhos
+pasteis de belem|pastel de nata de belem|pastel de belem|belem tart|belem tarts|pastel de belém tart
+egg tarts|custard tarts portuguese|pasteis|pasteis brasileiros|portuguese tart|portuguese tarts|nata|natas|pastel de natas|pastais de nata|portuguese egg tarts|portuguese custard tarts|custard tarts|egg custard|pastel del nata|pasta de nata|pastal de nata|pasties de nata|nata tart|pastel|pastels|pastei de nata|natas tart|pastelde nata|pastel de nada
+galao|galao portuguese
+francesinha|portuguese francesinha|francescinha|fransesinha|francesina|franceshina|francesinhas|franchesinha|francesinha sandwich
+pork sandwich|portuguese pork sandwich|bifanas|pork roll|pork steak sandwich
+bolo rei|portuguese king cake
+portuguese donuts|portuguese doughnut
+quince paste|quince cheese
+pudim|creme caramel|custard pudding|baked custard|caramel custard|pudding|puddings|pudim flan
+lapas|grilled lapas|grilled limpets|limpets|limpet
+piri piri|piri piri dip|piri piri dressing|peri peri|periperi|piripiri|pili pili
+sausage|portuguese sausage|linguisa|sausages|smoked sausage|cured sausage
+piri piri chicken|portuguese chicken|chicken piri piri|chicken peri peri|spicy chicken|grilled chicken|periperi chicken
+papo secos|portuguese roll|papo seco|portuguese rolls
+caldeirada|portuguese fish stew|caldeirada de bacalhau|fish stew|seafood stew|caldeirada de peixe
+cod|codfish|cod fish|dried cod|dried codfish|salted codfish|salted cod|bacalao|bacalau|bacalhao|bacalhoa|bacala|bacalhau fish|salt codfish
+soup|green soup|sopa|cabbage soup|portuguese soup|portuguese kale soup
+octopus|polvo|grilled octopus
+clams|ameijoas|clams in garlic
+carne de porco a alentejana|pork|carne de porco alentejana|pork alentejana|pork and clam
+shrimp|prawns|prawn|shrimps|grilled prawns|tiger prawns
+feijoada|bean stew|beans and pork stew
+Madeira|madeira wine
+bread|pao|crusty bread|bread rolls
+bola de berlim|bolas de berlim|berliner|custard doughnut
+serra da estrela cheese|serra da estrela|serra cheese|queijo da serra|queijo serra da estrela|sheeps cheese|sheep cheese
+presunto|ham|cured ham|smoked ham|dry cured ham
+leitao|suckling pig|roast pig|roast piglet|piglet
+croquetes|croquettes|croquette|meat croquettes|beef croquettes
+bitoque|steak and egg|steak and eggs|steak with egg
+percebes|goose barnacles|gooseneck barnacles|barnacle
+tremocos|lupins|lupin beans|lupini
+arroz de tamboril|monkfish|monkfish rice
+canned sardines|tinned sardines|sardines in a can|sardine tin
+sao jorge cheese|azores cheese|azorean cheese|sao jorge
+Rojões à moda do Minho|rojoes
+tosta mista|tosta|ham and cheese toastie|ham and cheese toast
+morcela|blood sausage|black pudding|blood pudding
+chourico|chorizo sausage|chouriço assado|flaming chorizo|flaming chourico|chourizo|chorico
+acorda|bread soup|bread stew|acorda de marisco
+rice|white rice
+sardines|sardine|grilled sardine|sardinhas
+olives|olive|azeitonas
+squid|calamari|grilled squid|fried squid|fried calamari
+custard|custards
+bolo de arroz|rice cake|rice muffin
+sea bream|dourada
+sea bass|robalo
+sericaia|sericaia with plums
+chestnuts|chestnut|castanhas
+cheese|portuguese cheese|goats cheese|goat cheese
+broa|cornbread|portuguese cornbread|portuguese corn bread
+egg tarts|tart|tarts
+
+[drop]
+egg tarts|flans patissier
+sweet bread|hawaiian roll
+pasteis|pasteis brasileiros
+churro
+empanada
+merienda
+sofrito
+bebinca
+charcuterie
+rosette
+cumberland sauce
+madeira cake
+galinha a africana
+balchao
+hog maw
+white cheese
+fish moolie
+canja de goa
+portuguese sausage eggs and rice
+caldo verde stew
+rissole
+cocido
+portuguese boiled dinner
+pastel de tentugal
+queijo de azeitao
+bolo do caco
+pasteis de feijao
+bolinhos de bacalhau
+pastel de nata de belem
+custard tarts portuguese
+galao portuguese
+portuguese francesinha
+portuguese pork sandwich
+portuguese king cake
+portuguese doughnut
+quince cheese
+creme caramel
+grilled lapas
+piri piri dip
+piri piri dressing
+portuguese sausage
+portuguese chicken
+portuguese roll
+pasteis
+portuguese fish stew

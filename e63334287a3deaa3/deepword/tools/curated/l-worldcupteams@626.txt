@@ -21,11 +21,10 @@ costa rica
 czech republic
 china
 
-[lure]
-
-[deep]
-
 [gem]
 cuba
 cape verde
 curacao
+
+[drop]
+el salvador

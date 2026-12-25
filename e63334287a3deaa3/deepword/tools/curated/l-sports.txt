@@ -187,8 +187,6 @@ tchoukball
 fistball
 buzkashi
 
-[deep]
-
 [add]
 # "skating" on its own means ice skating to most players (it was a spelling of skateboarding, so the ice prompt refused it)
 ice skating|skating
@@ -237,13 +235,13 @@ trials|bike trials|motorcycle trials
 Surf ski|surfski|surf ski racing
 # Ball, bat and goal games the list was missing.
 Canadian football|canadian rules football
-Arena football
+Arena football|arena ball
 Fistball|faustball
-Kin ball|kinball|kin-ball
-Pushball
-Wallyball
+Kin ball|kinball|kin-ball|omnikin|omnikin ball
+Pushball|cage ball|earth ball
+Wallyball|walleyball
 Throwball
-Newcomb ball|newcomb
+Newcomb ball|newcomb|nukem|nukem ball|nuke em|catchball|cachibol|catch ball
 Cycle ball|cycleball|radball
 Horseball
 Motoball
@@ -255,7 +253,7 @@ Peteca
 Frescobol
 Underwater rugby
 Streetball
-3x3 basketball|three on three basketball|3 on 3 basketball
+3x3 basketball|three on three basketball|3 on 3 basketball|3v3 basketball|3 v 3 basketball|half court basketball|3 on 3
 Tag rugby
 Powerchair football|power soccer
 Amputee football
@@ -274,7 +272,7 @@ Shinny
 American handball|wall handball|one wall handball
 Beach ultimate
 Guts|guts frisbee
-Disc dog
+Disc dog|frisbee dog|dog frisbee
 Hornussen
 Road bowling|long bullets
 Pitch and putt
@@ -285,21 +283,21 @@ Showdown
 Beep baseball
 Wheelchair curling
 Wheelchair fencing
-Wheelchair racing
+Wheelchair racing|wheelchair race|wheel chair racing
 Handcycling|hand cycling
 # Rackets and paddles.
-Frontenis
+Frontenis|frontennis|fronton
 Racketlon
 Paddleball
 Pop tennis
 # Aiming and throwing.
-Shooting|sport shooting|target shooting|rifle shooting|pistol shooting|marksmanship
-Clay pigeon shooting|skeet shooting|skeet|trap shooting|sporting clays|clay shooting
-Axe throwing|ax throwing|hatchet throwing
-Knife throwing
-Boomerang throwing|boomeranging
+Shooting|sport shooting|target shooting|rifle shooting|pistol shooting|marksmanship|pistol|rifle|target practice|gun shooting|riflery|sharpshooting
+Clay pigeon shooting|skeet shooting|skeet|trap shooting|sporting clays|clay shooting|clay target shooting|clays|trap|trapshooting
+Axe throwing|ax throwing|hatchet throwing|throwing axes
+Knife throwing|throwing knives
+Boomerang throwing|boomeranging|boomerang|boomerangs
 Kyudo
-Mounted archery|horseback archery|yabusame
+Mounted archery|horseback archery|yabusame|horse archery
 Candlepin bowling|candlepin
 Duckpin bowling|duckpin
 Nine pin bowling|ninepin bowling|kegel
@@ -313,7 +311,7 @@ hammer throw|hammer
 highland games|tossing the caber
 # Fighting sports.
 Freestyle wrestling
-Greco roman wrestling|greco-roman wrestling
+Greco roman wrestling|greco-roman wrestling|greco roman
 Folkstyle wrestling|collegiate wrestling|scholastic wrestling
 Sambo
 Savate|french boxing
@@ -334,7 +332,7 @@ Tang soo do
 Iaido
 Naginata
 Historical fencing|hema|historical european martial arts
-Jousting|joust
+Jousting|joust|tilting
 Gatka
 Shin kicking
 Toe wrestling
@@ -362,14 +360,14 @@ Whitewater kayaking|white water kayaking
 Outrigger canoeing|outrigger|va'a|waka ama
 Bodysurfing|body surfing
 Big wave surfing
-Wing foiling|wing foil|wingsurfing
-Foil surfing|hydrofoil surfing|foiling
-Barefoot water skiing|barefooting
+Wing foiling|wing foil|wingsurfing|wingboarding
+Foil surfing|hydrofoil surfing|foiling|foil boarding|foilboarding
+Barefoot water skiing|barefooting|barefoot skiing
 Spearfishing|spear fishing
 Finswimming|fin swimming
 Cave diving
 Coasteering
-Ice swimming|winter swimming
+Ice swimming|winter swimming|polar plunge|polar bear plunge|polar bear swim|cold water swimming
 Flyboarding|flyboard
 Bog snorkelling|bog snorkeling
 # Snow and ice.
@@ -383,7 +381,7 @@ Super g|super giant slalom
 Speed skiing
 Short track speed skating|short track
 Ice cross downhill|crashed ice
-Ice speedway
+Ice speedway|motorcycle ice racing|ice motorcycle racing
 Ice canoeing
 Roller skiing|rollerskiing
 # Wheels and engines.
@@ -401,37 +399,37 @@ Truck racing
 Off road racing
 Dirt track racing
 Sprint car racing|sprint cars
-Demolition derby
+Demolition derby|crash derby|car derby
 Tractor pulling|truck and tractor pulling|tractor pull
 Lawn mower racing|lawnmower racing
 Soapbox racing|soap box derby|soapbox derby|gravity racing
 Keirin
-Gravel racing|gravel cycling
+Gravel racing|gravel cycling|gravel|gravel biking|gravel riding|gravel bike racing
 Artistic cycling
 Artistic roller skating
 Land sailing|land yachting|blokarting
 # Air.
 Air racing
-Indoor skydiving|bodyflight
+Indoor skydiving|bodyflight|wind tunnel flying|indoor sky diving
 Paramotoring|paramotor
 Aeromodelling|model aircraft flying
 # Animals.
 Endurance riding
-Equestrian vaulting|horse vaulting
+Equestrian vaulting|horse vaulting|vaulting
 Reining
-Bull riding
-Bronc riding|saddle bronc|bareback riding
-Team roping|roping|calf roping|tie down roping
-Steer wrestling|bulldogging
+Bull riding|professional bull riding
+Bronc riding|saddle bronc|bareback riding|bucking bronco|bronco riding|bronco busting
+Team roping|roping|calf roping|tie down roping|cattle roping|roping cattle
+Steer wrestling|bulldogging|bull wrestling
 Mounted games
 Tent pegging
 Pato
 Flyball
-Dock diving
+Dock diving|dock jumping|dock dogs|dog diving|dog jumping
 Canicross
 Carriage driving|combined driving
 Kambala
-Skijoring|ski joring
+Skijoring|ski joring|skijor|skijouring
 Buzkashi|kokpar
 # Odd but real competitions.
 Chess boxing|chessboxing
@@ -439,7 +437,7 @@ Cheese rolling
 Wife carrying
 Airsoft
 Fierljeppen|canal jumping
-Sport kiting|stunt kiting|power kiting
+Sport kiting|stunt kiting|power kiting|kiting
 Speed climbing
 Lead Climbing
 Free Solo Climbing
@@ -450,11 +448,11 @@ Mountain Bike Orienteering
 Trail Orienteering
 Banked Slalom
 Splitboarding
-Freeride Skiing
+Freeride Skiing|off piste skiing|off piste
 Heli Skiing
 Mogul Skiing
 Ski Flying
-Para Alpine Skiing
+Para Alpine Skiing|adaptive skiing|disabled skiing
 Para Swimming
 Para Athletics
 Para Cycling
@@ -485,12 +483,12 @@ Freestyle Skateboarding
 Vert Skating
 Street Skateboarding
 Park Skating
-Snowskating
+Snowskating|snow skate
 Mountain Unicycling
 Trials Unicycling
 Unicycle Hockey
 Unicycle Basketball
-Dirt Jumping
+Dirt Jumping|bmx dirt jumping
 Slopestyle Mountain Biking
 Cross Country Mountain Biking
 Fat Biking
@@ -499,8 +497,8 @@ Team Pursuit
 Individual Pursuit
 Madison Cycling
 Omnium
-Time Trial Cycling
-Criterium Racing
+Time Trial Cycling|time trial|time trials
+Criterium Racing|criterium|crit racing
 Hill Climb Cycling
 Hardcourt Bike Polo
 Velodrome Racing
@@ -534,12 +532,12 @@ Personal Watercraft Racing
 Ocean Racing
 Match Racing
 Keelboat Racing
-Catamaran Sailing
+Catamaran Sailing|catamaran racing
 Ice Boating
 Iceboat Racing
 Model Yacht Racing
 Radio Controlled Car Racing
-Rowing Eights
+Rowing Eights|eights
 Single Sculls
 Gig Rowing
 Surfboat Racing
@@ -552,10 +550,10 @@ Wakeskating
 Cable Wakeboarding
 Kite Foiling
 Windfoiling
-Parasailing
+Parasailing|parasail|parascending
 Bodyboard Racing
 River Surfing
-Tow-in Surfing
+Tow-in Surfing|tow surfing
 Longboard Surfing
 Shortboard Surfing
 Tandem Surfing
@@ -582,23 +580,23 @@ Big Game Fishing
 Surfcasting
 Casting Sport
 Bowfishing
-Competitive Eating
+Competitive Eating|pie eating contest|pie eating|hot dog eating|hot dog eating contest|eating contest|speed eating
 Speed Stacking
-Competitive Yo-Yo
+Competitive Yo-Yo|yo yo|yoyo|yoyoing
 Freestyle Frisbee
 Disc Freestyle
 Double Disc Court
 Goaltimate
 Flying Disc
-Kendama
+Kendama|cup and ball
 Diabolo
 Juggling
 Joggling
 Pole Sport
 Aerial Silks
 Aerial Hoop
-Trapeze
-Circus Arts
+Trapeze|flying trapeze|trapeze artist
+Circus Arts|circus|circus skills
 Acrobatics
 Acro Dance
 Tumbling Track
@@ -611,8 +609,8 @@ Women's Artistic Gymnastics
 Vertical Kilometer
 Road Running
 Half Marathon
-5K Running
-10K Running
+5K Running|5k
+10K Running|10k
 Parkrun
 Backward Running
 Beer Mile
@@ -632,7 +630,7 @@ Cornish Wrestling
 Cumberland Wrestling
 Backhold Wrestling
 Yağlı Güreş
-Pankration
+Pankration|pancratium
 Shoot Boxing
 K-1
 Taolu
@@ -643,7 +641,7 @@ Kyokushin Karate
 Goju-ryu
 Shorinji Kempo
 Kobudo
-Bojutsu
+Bojutsu|bo staff
 Kenjutsu
 Jukendo
 Kudo
@@ -665,7 +663,7 @@ La Canne
 Bartitsu
 Singlestick
 Quarterstaff
-Bare Knuckle Boxing
+Bare Knuckle Boxing|bare knuckle fighting|bare knuckle|bareknuckle fighting
 Slap Fighting
 Power Slap
 Sport Jujitsu
@@ -692,24 +690,24 @@ Xare
 Pala
 Paleta
 Bat and Trap
-Knur and Spell
+Knur and Spell|knurr and spell
 Trap Ball
 Town Ball
 Vintage Base Ball
 Old Cat
 Brannbal
-Brännboll
+Brännboll|brannball
 Baseball5
 Softball Slowpitch
-Fastpitch Softball
-Slowpitch Softball
+Fastpitch Softball|fastball|fastpitch|fast pitch
+Slowpitch Softball|slo pitch|slow pitch
 Over the Line
 Corkball
 Cricket Sixes
 T20 Cricket
 Beach Cricket
 Street Cricket
-Tape Ball Cricket
+Tape Ball Cricket|tape ball
 Gully Cricket
 Single Wicket
 Women's Cricket
@@ -749,7 +747,7 @@ Trick Shot Pool
 Subbuteo
 Table Hockey
 Bubble Hockey
-Curling Mixed Doubles
+Curling Mixed Doubles|mixed doubles curling|mixed doubles
 Stick Curling
 Bandy Rink
 Rinkball
@@ -775,26 +773,26 @@ Flat Racing
 Thoroughbred Racing
 Quarter Horse Racing
 Endurance Horse Racing
-Chuckwagon Racing
+Chuckwagon Racing|wagon racing
 Bikejoring
-Weight Pulling
+Weight Pulling|weight pull
 Dog Dancing
-Obedience Trials
-Herding Trials
+Obedience Trials|obedience|dog obedience
+Herding Trials|herding
 Lure Coursing
 Ferret Racing
 Pig Racing
 Snail Racing
 Frog Jumping
 Ostrich Racing
-Bull Leaping
+Bull Leaping|bull jumping
 Course Landaise
 Recortes
 Jineteada
 Coleo
 Sheep Shearing
 Axe Racing
-Wood Chopping
+Wood Chopping|wood splitting|log splitting|wood cutting|woodcutting
 Stone Put
 Weight Over Bar
 Sheaf Toss
@@ -805,7 +803,7 @@ Grip Sport
 Finger Pulling|fingerhakeln
 Mas Wrestling
 Leg Wrestling
-Thumb Wrestling
+Thumb Wrestling|thumb war|thumb wars
 Stone Lifting
 Bench Press
 Deadlift
@@ -816,7 +814,7 @@ Fitness Competition
 Hyrox
 Functional Fitness
 Burpee Racing
-Spinning
+Spinning|spin class|cycling class|peloton|spin
 Indoor Cycling
 Virtual Cycling
 Sim Racing
@@ -843,7 +841,7 @@ Powered Paragliding
 Canopy Piloting
 Formation Skydiving
 Freeflying
-Skysurfing
+Skysurfing|air surfing|sky boarding
 Wingsuit Racing
 Highlining
 Tricklining
@@ -857,12 +855,12 @@ Kite Landboarding
 Street Luge
 Buttboarding
 Classic Luge
-Natural Track Luge
-Skibobbing
-Snow Biking
-Snow Scooting
+Natural Track Luge|natural luge
+Skibobbing|skibob
+Snow Biking|snow bike|snow cycling
+Snow Scooting|snowscoot
 Ice Racing
-Ice Driving
+Ice Driving|ice drifting
 Ice Golf
 Snow Golf
 Snow Rugby
@@ -877,7 +875,7 @@ Ice Theatre
 Pairs Skating
 Singles Skating
 Precision Skating
-Speed Skating Mass Start
+Speed Skating Mass Start|mass start
 Team Pursuit Skating
 Ski Archery
 Biathlon Summer
@@ -900,11 +898,11 @@ Randonneuring
 Audax
 Touring Cycling
 Penny Farthing Racing
-Tandem Cycling
+Tandem Cycling|tandem bike|tandem biking|tandem bike riding|tandem bicycle
 Paracycling
 Mountain Bike Marathon
 Enduro Mountain Biking
-Downhill Racing
+Downhill Racing|downhill
 Four Cross
 Dual Slalom
 Freeride Mountain Biking
@@ -915,8 +913,8 @@ Park BMX
 Vert BMX
 Speedway Bikes
 Cycle Speedway
-Golf Putting
-Long Drive Golf
+Golf Putting|putting|putting contest
+Long Drive Golf|long drive|long driving
 Speed Golf
 Urban Golf
 Adventure Golf
@@ -940,9 +938,9 @@ table football|foosball
 lawn bowls|bowls
 Log Rolling|birling
 Timbersports|lumberjack sports
-Rabbit Show Jumping|kaninhop
+Rabbit Show Jumping|kaninhop|bunny hopping|bunny jumping|rabbit jumping|rabbit agility
 Charreria|charreada|charrería
-Snowball Fighting|yukigassen
+Snowball Fighting|yukigassen|snowball fight|snowball fights|snowball|snow ball fight|snowball wars
 skipping|rope skipping
 billiards|pocket billiards
 Trampoline gymnastics
@@ -964,7 +962,7 @@ Air pistol
 Double trap
 Five stand
 Benchrest shooting
-Practical shooting|ipsc
+Practical shooting|ipsc|precision shooting
 Cowboy action shooting
 Silhouette shooting|metallic silhouette
 Bullseye shooting
@@ -977,13 +975,13 @@ Target archery
 3D archery
 Flight archery
 Clout archery
-Crossbow shooting|crossbow
+Crossbow shooting|crossbow|crossbow archery
 Popinjay
 Compound archery
 Recurve archery
 Barebow archery|barebow
 Slingshot shooting|slingshot
-Blowgun|sport blowgun|fukiya
+Blowgun|sport blowgun|fukiya|blow darts|blow dart|blowpipe
 Atlatl|spear throwing
 Club throw
 Weight throw
@@ -995,7 +993,7 @@ Weight throw
 400 metres hurdles|400m hurdles
 4x100 relay|4x100 metres relay
 4x400 relay|4x400 metres relay
-Standing long jump
+Standing long jump|broad jump|standing broad jump
 Standing high jump
 Indoor track
 Snowshoe running|snowshoe racing
@@ -1017,14 +1015,14 @@ Big wall climbing
 Mixed climbing
 Dry tooling
 Buildering
-Tree climbing
+Tree climbing|climbing trees
 Competition climbing
 Crack climbing
 Freestyle swimming|front crawl
 Backstroke
 Breaststroke
-Butterfly stroke|butterfly swimming
-Individual medley
+Butterfly stroke|butterfly swimming|butterfly|butterfly swim
+Individual medley|medley
 Medley relay
 Masters swimming
 Long distance swimming
@@ -1059,7 +1057,7 @@ Drag boat racing
 F1 powerboat racing|formula 1 powerboat
 Jet sprint|jet sprinting|jet boat racing
 Airboat racing
-Hydrofoiling
+Hydrofoiling|hydrofoil
 Efoiling|e foiling
 Water ski racing
 Show skiing
@@ -1101,11 +1099,11 @@ Gundog trials
 Retriever trials
 Hawking
 Cutting|cutting horse
-Team penning
+Team penning|cattle penning
 Ranch sorting
 Breakaway roping
 Goat tying
-Mutton busting
+Mutton busting|sheep riding
 Steer riding
 Cowboy mounted shooting|mounted shooting
 Pony racing
@@ -1121,10 +1119,10 @@ Trick riding
 Roman riding
 TREC|le trec|mounted orienteering
 Steeplechasing
-National Hunt racing|jump racing
+National Hunt racing|jump racing|jumps racing
 Arabian racing
 Mule racing
-Donkey racing
+Donkey racing|donkey derby|donkey races
 Yak racing
 Reindeer racing
 Buffalo racing|carabao racing
@@ -1136,9 +1134,9 @@ Dog racing
 Whippet racing
 Dog surfing
 Heelwork to music
-Dog showing|conformation showing|dog shows
+Dog showing|conformation showing|dog shows|dog show
 Schutzhund|igp
-Earthdog trials
+Earthdog trials|earthdog
 Barn hunt
 Scent work|nosework
 Treibball
@@ -1171,7 +1169,7 @@ Pickup truck racing
 Bandolero racing
 Folkrace
 Snowmobile racing
-Snocross
+Snocross|snowcross
 Watercross
 Supermoto
 Supersport racing
@@ -1185,14 +1183,14 @@ Minibike racing
 Pit bike racing
 Moped racing
 Sidecarcross
-Quad racing|atv racing
+Quad racing|atv racing|quad biking|atv riding|four wheeling|quad bikes
 UTV racing|side by side racing
 Cross country rallying
 Short course off road racing
 Stadium Super Trucks
 Mud racing
 Sand drag racing
-Dune buggy racing
+Dune buggy racing|buggy racing|dune buggy
 Swamp buggy racing
 School bus racing
 Caravan racing
@@ -1225,7 +1223,7 @@ E-bike racing
 BMX street
 BMX park
 BMX dirt
-Tricycle racing
+Tricycle racing|trike racing
 Velomobile racing
 Human powered vehicle racing
 Cycling esports
@@ -1241,15 +1239,15 @@ Roller freestyle
 Roller basketball
 Longboard dancing
 Freeboarding
-Caster boarding|ripstik
+Caster boarding|ripstik|wave boarding|rip stick|rip sticking|street surfing
 Snakeboarding|streetboarding
 Freestyle scootering
-Onewheel racing
+Onewheel racing|one wheel|onewheeling
 Electric skateboarding
 Dirtsurfing
 Grass skiing
 Rink bandy
-Spongee
+Spongee|sponge hockey
 Ice cricket
 Ice karting
 Ice diving
@@ -1266,7 +1264,7 @@ Four man bobsleigh|four man bobsled
 Airboarding
 Snow kayaking
 Snow snake
-Kicksledding
+Kicksledding|kicksled|kick sledding
 Pulka
 Freeskiing
 Ski halfpipe
@@ -1276,7 +1274,7 @@ Dual moguls
 Alpine combined
 Parallel slalom
 Parallel giant slalom
-Snowboard halfpipe
+Snowboard halfpipe|snowboarding halfpipe|half pipe snowboarding
 Snowboard slopestyle
 Snowboard big air
 Boardercross
@@ -1285,7 +1283,7 @@ Freeride snowboarding
 Freestyle snowboarding
 Alpine snowboarding
 Snow surfing|powsurfing|noboarding
-Monoskiing
+Monoskiing|mono ski
 Sit skiing
 Skiboarding|snowblading
 Ski biking
@@ -1303,14 +1301,14 @@ Para biathlon
 Snow soccer
 Seven a side football|7 a side
 Street soccer|street football
-Futnet|football tennis|soccer tennis
+Futnet|football tennis|soccer tennis|foot tennis
 Jorkyball
-Bubble football|bubble soccer
+Bubble football|bubble soccer|zorb football|bumper ball|bubble ball|bumper ball soccer|zorb ball
 Swamp football|swamp soccer
 Three sided football
 Cerebral palsy football|cp football
-Crab soccer
-Minifootball
+Crab soccer|crab football
+Minifootball|mini soccer|mini football
 Socca
 Showbol
 Rugby X
@@ -1329,8 +1327,8 @@ Samoa rules
 Ladies Gaelic football
 Poc fada
 Composite rules shinty hurling|shinty hurling
-Twenty one|21 basketball
-Horse|h o r s e
+Twenty one|21 basketball|21
+Horse|h o r s e|horse basketball
 Slamball
 Beach basketball
 Deaf basketball
@@ -1396,7 +1394,7 @@ Home run derby
 Indoor hockey
 Hockey5s|hockey 5s
 Floor hockey|gym hockey
-Knee hockey|mini sticks
+Knee hockey|mini sticks|mini hockey
 Beach hockey
 Bando
 Cammag
@@ -1416,7 +1414,7 @@ Battledore and shuttlecock|battledore
 Indiaca
 Hardbat
 Sandpaper table tennis|sandpaper ping pong
-Headis
+Headis|head tennis
 Teqvoly
 Qianball
 Matkot
@@ -1425,7 +1423,7 @@ Trinquet
 Frontball
 Remonte
 Pala corta
-Doubles squash
+Doubles squash|squash doubles
 Stické|sticke
 Swingball|totem tennis
 Spec tennis
@@ -1479,9 +1477,9 @@ Sjoelen
 Shove ha'penny|shove halfpenny
 Marbles|ringer
 Hopscotch
-Chinese jump rope|elastics
+Chinese jump rope|elastics|french skipping|chinese skipping|french elastic
 Hula hooping|hooping
-Pogo|extreme pogo|xpogo|pogo sticking
+Pogo|extreme pogo|xpogo|pogo sticking|pogo stick|pogo jumping|pogo stick jumping|pogo sticks
 Stilt walking
 Powerbocking|jumping stilts
 Kangoo jumps
@@ -1490,7 +1488,7 @@ Tricking|martial arts tricking
 Acrobatic rock and roll
 Competitive dance
 Boogie woogie
-Pole dancing|pole fitness
+Pole dancing|pole fitness|pole dance
 Aerial yoga
 Acro yoga|acroyoga
 Majorettes
@@ -1629,7 +1627,7 @@ Scissor broad jump
 Arm pull
 Head pull
 Greasy pole|greased pole|gostra
-Pillow fighting
+Pillow fighting|pillow fight
 Clean and jerk
 Squat
 Strongwoman
@@ -1649,7 +1647,7 @@ Truck pull
 Yoke walk
 Hay bale toss
 Haggis hurling
-Welly wanging|gumboot throwing|welly throwing
+Welly wanging|gumboot throwing|welly throwing|welly boot throwing|wellie wanging|wellie throwing
 Boot throwing
 Mobile phone throwing
 Egg throwing
@@ -1666,9 +1664,9 @@ Man versus horse marathon
 Worm charming
 Bed racing
 Pram racing
-Pancake racing
+Pancake racing|pancake flipping|pancake race
 Egg and spoon race
-Sack race|sack racing
+Sack race|sack racing|potato sack race|potato sack racing|potato sack
 Three legged race
 Wheelbarrow race
 Tin bath racing
@@ -1784,7 +1782,7 @@ Jaripeo
 Escaramuza
 Women's football|women's soccer|womens football|womens soccer
 Women's ice hockey|womens ice hockey|womens hockey
-Robot soccer|robocup
+Robot soccer|robocup|robot football
 Powerchair hockey|power hockey|wheelchair hockey
 Speedball
 Kronum
@@ -1794,7 +1792,7 @@ Harrow football
 Winchester College football|winchester football|winkies
 Roller polo
 Auto polo
-Roll ball|rollball
+Roll ball|rollball|roller ball
 Wheelchair pickleball|para pickleball
 Wheelchair padel
 Blind tennis|sound tennis
@@ -1807,7 +1805,7 @@ Tennis ball cricket
 Hantis
 Crossnet
 Flowboarding|flowriding
-Fingerboarding
+Fingerboarding|tech deck|finger skateboarding|tech decks
 Wakefoiling
 Pump foiling|pumpfoiling
 Downwind foiling
@@ -1820,7 +1818,7 @@ iQFoil
 Formula Kite
 Bowl skating|bowl skateboarding
 Surfskating|surfskate
-Jet surfing|jetsurfing|motosurf
+Jet surfing|jetsurfing|motosurf|jetboarding|jetboard|electric surfing|motorised surfboard
 Snowboard slalom
 Snowboard giant slalom
 1 metre springboard|1m springboard
@@ -1969,14 +1967,14 @@ Horizontal bar|high bar
 Parallel bars
 Pommel horse
 Still rings|rings
-Stunt cheer|stunt
+Stunt cheer|stunt|stunting|cheer stunts
 Freestyle jump rope
 Puissance
 Leapfrog
 Wall trampoline
 Russian bar
 Russian swing
-Slam dunk contest|dunk contest
+Slam dunk contest|dunk contest|slam dunk|dunking|slam dunking|dunk
 Wheelchair football
 Wheelchair lacrosse
 WCMX|wheelchair motocross
@@ -2079,7 +2077,7 @@ Solo sailing|single handed sailing
 Canoe sailing
 Kayak cross|extreme slalom|extreme kayak
 Boatercross
-Pedalo racing|pedal boat racing
+Pedalo racing|pedal boat racing|paddle boating|pedal boating|paddle boat racing|pedalo
 Water jousting|joutes nautiques|fischerstechen
 Gondola racing|regata storica
 Venetian rowing|voga alla veneta
@@ -2095,7 +2093,7 @@ IRB racing
 Nippers
 Pool lifesaving
 Sea swimming
-Handplaning|handplane bodysurfing
+Handplaning|handplane bodysurfing|handboarding
 Jacks|knucklebones
 Pelota mano|hand pelota|esku pilota
 Pasaka
@@ -2240,10 +2238,10 @@ Tag football
 Team sailing
 Tennis doubles
 Thai boxing
-Tightrope walking
+Tightrope walking|tight rope|tightrope|high wire
 Toboggan racing
 Trail biking
-Trick shooting
+Trick shooting|trick shots|trick shot|trickshots
 Tumbling gymnastics
 Tyre flipping
 Tabletop shuffleboard
@@ -2271,28 +2269,171 @@ Halibut fishing
 Tuna fishing
 Marlin fishing
 Fox hunting
-Duck hunting
-Deer hunting
+Duck hunting|duck shooting
+Deer hunting|buck hunting
 Turkey hunting
 Elk hunting
-Boar hunting|wild boar hunting
+Boar hunting|wild boar hunting|pig hunting|hog hunting|wild hog hunting
 Stag hunting
 Beagling
-Hare coursing
+Hare coursing|coursing
 Ferreting
-Pheasant shooting
+Pheasant shooting|pheasant hunting
 Grouse shooting
 Game shooting
 Urban mushing
 Equitation
 Side saddle riding|sidesaddle
 Hunter pace
+NASCAR|racing
+hurling|hurley
+wrestling|wrestle
+weightlifting|weights|weight training|lifting weights
+wakeboarding|wakeboard
+windsurfing|windsurf|wind sailing|windsurfer
+power walking|walk|power walk
+wingsuit flying|wing suiting|wingsuiting|wingsuit|wing suit
+water aerobics|water gymnastics|water exercise|aquacise
+white water rafting|water rafting|river rafting
+walking football|walking soccer
+surfing|wave surfing|wave riding|surfboarding|surf board|surfboard
+tag|world chase tag
+biathlon|winter biathlon|ski shooting
+synchronized swimming|water ballet|synchronized swim|synchronised swim
+race walking|walking race|race walk|walk racing
+underwater hockey|water hockey
+Pro wrestling|wwf|tag team wrestling|pro wrestler
+pole vault|pole vaulting|pole jumping
+pair skating|pairs figure skating|pairs
+paddle tennis|paddle
+canoeing|paddling|canoe paddling
+pigeon racing|pigeon flying|homing pigeons
+padel|padel tennis|paddel
+paddleboarding|paddleboard|paddle surfing|paddle surf
+paintball|paintballing|paint balling
+skydiving|parachute|skydive|parachute jumping|tandem skydiving|tandem jump|tandem jumping
+petanque|petonk|petank
+modern pentathlon|pentathalon
+powerlifting|power lift
+paragliding|paraglide|paraglider
+parkour|parcour|parkor|parcore|pakour|free runner
+boxing|prizefighting|pro boxing|fist fighting
+equestrian|pony riding|horse back riding
+highland games|caber tossing
+swimming|competitive swimming|swimming race|swim racing
+cycling|bicycle|bike|bicycle racing|cycle|cycle race
+croquet|crocket|croket|crokay
+karting|gokart|go carting|go cart|go cart racing|go kart|carting|kart
+camel racing|camel riding
+rowing|crew rowing|crew racing|row|rowing crew
+road cycling|cycling road race|road bike racing|road biking
+lawn bowls|carpet bowling|bowling green|lawn bowl
+drifting|car drifting
+caving|spelunking|cave exploring|cave climbing
+kickboxing|cardio kickboxing
+cyclocross|cyclecross|cycle cross
+crossfit|crossfitting|cross fit training
+harness racing|trot racing|trotting races|trotting race
+triple jump|triple jumping|hop skip and jump|hop step and jump
+long jump|long jumping
+high jump|high jumping
+touch football|touch
+trials|trials biking|trial biking|trials bike
+tobogganing|toboggan|sled|sledge|sled riding|sled racing|sledge riding
+hiking|trail hiking|trail walking|hike
+tai chi|thai chi
+taekwondo|tykwondo|tie kwon do|thai kwon do
+track|track running
+trampoline|trampoline park|trampolene|trampoleen
+triathlon|tri
+powerboat racing|boat racing|powerboat|speedboat racing|speed boat racing
+beach soccer|beach football
+baton twirling|baton
+BMX|bicycle motocross|bmxing
+breakdancing|breakdance|bboy|b boying|break dancer
+hunting|big game hunting|safari hunting|game hunting
+bobsled|bobsleighing|bobsledging|bob sledging
+bodyboarding|boogie board|bodyboard
+inline skating|blading|inline skates
+australian rules football|aussie rules football|aussie football
+billiards|8 ball|9 ball|eightball|nineball
+soccer|futball|footie|kickabout|soccor|mls
+footvolley|foot volleyball|footvolleyball
+ladder golf|ladder ball
+sitting volleyball|sit volleyball|seated volleyball
+basketball|nba|1 on 1 basketball|one on one basketball
+beach handball|sandball|sand ball
+footgolf|football golf|foot golf
+ballet|ballet dancing
+ballroom dancing|ballroom
+four square|4 square
+tennis|doubles tennis|grass court tennis
+korfball|corfball
+futsal|5 a side|5 aside football
+five a side football|5 a side football|5 a side soccer|five a side soccer
+sled hockey|ice sledge hockey|para hockey|sledge ice hockey
+skiing|snow skiing
+snowboarding|snowboard|boarding
+snowmobiling|snowmobile|ski doo|skidoo|ski dooing|snowmachining|snow machine racing
+dog sledding|dog sled racing|dogsled racing|dog sled|husky racing|husky sledding|iditarod|dogsled
+snowshoeing|snow shoe
+ski ballet|acroski
+ice skating|ice skate|iceskate|ice skates
+telemark skiing|telemark|telemarking
+cross country skiing|cross country ski|langlauf
+jump rope|jumping rope|skip rope|jumprope
+platform diving|tower diving
+aerials|aerial skiing|ski aerials
+high diving|high dive
+ski jumping|ski jump
+tumbling|tumble|backflips|front flips|somersaults|flips
+show jumping|horse jumping|stadium jumping
+eventing|three day eventing|3 day eventing|three day event
+longboarding|longboard|long board
+skateboarding|skateboard|penny boarding|penny board
+sandboarding|sand surfing
+cornhole|bags|bag toss|baggo
+mountainboarding|grass boarding|all terrain boarding|dirt boarding|land boarding
+springboard diving|springboard|diving board
+surf lifesaving|surf rescue
+kneeboarding|kneeboard
+skimboarding|skimboard
+kitesurfing|kiteboard|kitesurf
+rackets|racquets
+dog agility|dog obstacle course
+sheepdog trials|sheep herding|sheepdog herding|sheep dog herding
+gaelic football|gaelic
+floorball|unihoc|uni hoc
+kung fu|kungfu
+bocce|boccie
+esports|esport
+relay|relays
+zip lining|zip wire|zipwire|zip line|flying fox|zip wiring
+hacky sack|hackey sack|hacky sac
+ultimate frisbee|frisby|frizbee|frisbee throwing
+roller skating|rollerblade|roller skate|rollerblades|roller blades
+arm wrestling|arm wrestle
+aerobics|step aerobics|jazzercise
+indycar|indy 500|indianapolis 500
+NASCAR|daytona 500|stock cars|nascar racing
+american football|nfl|pro football
+baseball|mlb
+rugby league|nrl
+downhill mountain biking|downhill biking|downhill bike racing
+running|run
+sepak takraw|sepak|takraw
+polo|polo on horses|polo on horseback
+kayaking|kayak racing
+soccer|11 a side football
+soccer|european football
 
 [drop]
 skateboarding|skating
 # Not a sport but a tournament, and a family of sports rather than one.
 FIFA World Cup
 water sports
+NASCAR|racing
+downhill mountain biking|downhill
 
 [show]
 mma|MMA

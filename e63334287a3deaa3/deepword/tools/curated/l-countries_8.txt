@@ -35,6 +35,7 @@ botswana
 barbados
 # Djibouti is the name people love to say, but it is hard to spell and few count it here.
 djibouti
+Trinidad
 
 [gem]
 # The deep end of the set: Kiribati (said "Kiribas"), Eswatini (Swaziland's name since 2018) and Suriname, the
@@ -42,10 +43,6 @@ djibouti
 kiribati
 eswatini
 suriname
-
-[deep]
-# Nothing to write here: Dominica (weight 1, and mixed up with the Dominican Republic) and Aotearoa from [add] are
-# deep already because no said line names them. With the three gems that is 5 of 27, about a fifth of the set.
 
 [add]
 # Scotland is a country (one of the four of the United Kingdom) and the main list counts England, so it counts here.
@@ -64,3 +61,7 @@ Rhodesia
 Abkhazia
 Moldavia
 Zanzibar
+Trinidad
+Hrvatska
+Hayastan
+cambodia|kambodia

@@ -43,8 +43,6 @@ my neighbors the yamadas
 the red turtle
 from up on poppy hill
 
-[deep]
-
 [add]
 # ---- more spellings: short names and the Japanese titles
 spirited away|sen to chihiro no kamikakushi|sen to chihiro|spirited
@@ -82,7 +80,6 @@ Koro's Big Day Out|koros big day out|koro no daisanpo
 Water Spider Monmon|mizugumo monmon
 Ghiblies: Episode 2|ghiblies episode 2|ghiblies
 Zen - Grogu and Dust Bunnies|zen grogu and dust bunnies|grogu and dust bunnies
-Ronja, the Robber's Daughter|ronja the robbers daughter|ronia the robbers daughter|sanzoku no musume ronja
 Looking for a Home|yadosagashi
 Mouse Sumo|chuzumo|a sumo wrestlers tail
 The Day I Bought a Star|hoshi o katta hi
@@ -96,7 +93,17 @@ Nandarou
 The Night of Taneyamagahara|taneyamagahara no yoru
 Portable Airport
 Space Station No. 9|space station no 9|space station number 9
-
-[drop]
-
-[show]
+howls moving castle|moving castle|howls flying castle|howls castle movie
+grave of the fireflies|graveyard of the fireflies|fireflies
+the boy and the heron|the heron|the boy and the bird
+castle in the sky|laputa castle|the castle in the sky laputa
+nausicaa of the valley of the wind|valley of the wind|nausicaa valley of wind|nowsicaa
+whisper of the heart|whisper of a heart|whispering heart
+kikis delivery service|kiki the witch|kikis delivery services
+the wind rises|the wind also rises|the wind is rising
+princess mononoke|princess mononoke movie|princess mononoky
+porco rosso|porko roso|red pig
+the cat returns|return of the cat|the cats return
+my neighbor totoro|my friend totoro|tortorro
+only yesterday|just yesterday
+the secret world of arrietty|arietty|the secret life of arrietty

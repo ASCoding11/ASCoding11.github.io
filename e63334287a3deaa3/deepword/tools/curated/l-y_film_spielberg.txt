@@ -3,17 +3,22 @@ list: y_film_spielberg
 
 [said]
 Jurassic Park
+Star Wars
 E.T.
-Jaws
 --- 3
+Jaws
 Raiders of the Lost Ark
 Back to the Future
+The Empire Strikes Back
 Ready Player One
 Jurassic World
+Return of the Jedi
+--- 10
 Transformers
+The Phantom Menace
+Revenge of the Sith
 The BFG
 West Side Story
---- 10
 The Goonies
 Hook
 Men in Black
@@ -21,20 +26,26 @@ Close Encounters of the Third Kind
 Who Framed Roger Rabbit
 Gremlins
 War of the Worlds
-Super 8
+Schindler's List
+Saving Private Ryan
+Indiana Jones and the Temple of Doom
+Indiana Jones and the Last Crusade
 Lincoln
 The Lost World: Jurassic Park
-War Horse
 Catch Me If You Can
-Indiana Jones and the Temple of Doom
+Attack of the Clones
+--- 30
+Super 8
+War Horse
 The Adventures of Tintin
 The Terminal
-Indiana Jones and the Last Crusade
 Real Steel
 An American Tail
 Bridge of Spies
 Indiana Jones and the Kingdom of the Crystal Skull
---- 30
+Minority Report
+The Land Before Time
+Poltergeist
 
 [gem]
 Batteries Not Included
@@ -45,8 +56,8 @@ Young Sherlock Holmes
 The Fabelmans
 
 [add]
-Schindler's List|schindlers list
-Saving Private Ryan
+Schindler's List|schindlers list|schindlers|schindler
+Saving Private Ryan|private ryan
 A.I. Artificial Intelligence|ai artificial intelligence|a.i.|artificial intelligence
 Munich
 Poltergeist
@@ -74,3 +85,46 @@ Young Indiana Jones and the Treasure of the Peacock's Eye|treasure of the peacoc
 Young Indiana Jones and the Attack of the Hawkmen|attack of the hawkmen
 Young Indiana Jones: Travels with Father|travels with father
 Young Indiana Jones and the Hollywood Follies|hollywood follies
+The Flintstones in Viva Rock Vegas|viva rock vegas|flintstones viva rock vegas|the flintstones 2
+The BFG|big friendly giant|the big friendly giant
+Back to the Future|back to the future 1
+Back to the Future Part II|back to the future 2|back to the future two
+Back to the Future Part III|back to the future 3
+Men in Black|mib|men in black 1
+Men in Black II|mib 2|men in black 2
+Men in Black 3|mib 3
+The Lost World: Jurassic Park|jurassic park 2|jurassic park the lost world
+Jurassic Park III|jurassic park 3
+Jurassic World|jurassic world 1
+Jurassic World: Fallen Kingdom|fallen kingdom|jurassic world 2
+Jurassic World Dominion|dominion|jurassic world 3
+Jurassic World Rebirth|rebirth|jurassic world 4
+An American Tail|fievel|an american tale|american tale
+An American Tail: Fievel Goes West|fievel goes west
+Indiana Jones and the Temple of Doom|indiana jones 2
+Indiana Jones and the Last Crusade|indiana jones 3
+Indiana Jones and the Kingdom of the Crystal Skull|crystal skull|indiana jones and the crystal skull|indiana jones 4
+Indiana Jones and the Dial of Destiny|dial of destiny|indiana jones 5
+The Fabelmans|fablemans|the fablemans
+The Mask of Zorro|zorro
+We're Back! A Dinosaur's Story|were back
+Transformers: Dark of the Moon|dark of the moon|transformers 3
+Transformers: Age of Extinction|age of extinction|transformers 4
+Transformers: The Last Knight|the last knight|transformers 5
+Transformers: Rise of the Beasts|rise of the beasts
+The Hundred-Foot Journey|100 foot journey|the 100 foot journey
+Star Wars|star wars 4|star wars 1977|episode 4|star wars episode 4|star wars episode iv|star wars iv
+The Phantom Menace|star wars 1|star wars the phantom menace|episode 1|star wars episode 1|star wars episode i
+Attack of the Clones|star wars 2|star wars attack of the clones|episode 2|star wars episode 2|star wars episode ii
+Revenge of the Sith|star wars 3|star wars revenge of the sith|episode 3|star wars episode 3|star wars episode iii
+The Empire Strikes Back|star wars 5|star wars empire strikes back|episode 5|star wars episode 5|star wars episode v
+Return of the Jedi|star wars 6|star wars return of the jedi|episode 6|star wars episode 6|star wars episode vi
+American Graffiti|american grafitti
+THX 1138|thx
+Caravan of Courage: An Ewok Adventure|ewoks|the ewok movie
+Twilight Zone The Movie|twilight zone|the twilight zone
+Close Encounters of the Third Kind|close encounters of the 3rd kind
+Harry and the Hendersons|bigfoot and the hendersons
+Tucker: The Man and His Dream|tucker
+Ready Player One|ready player 1
+Gremlins 2: The New Batch|gremlins 2

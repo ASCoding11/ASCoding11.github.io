@@ -92,8 +92,6 @@ dr aurelius
 atala
 louella mccoy
 
-[deep]
-
 [add]
 Lepidus Malmsey
 # ---- short names and spellings for answers the list has
@@ -150,7 +148,7 @@ mizzen|mizzen of district 4
 dill|dill of district 11
 homes|holmes
 # ---- the trilogy: District 12
-Mr Mellark|otho mellark|the baker|peetas dad|peetas father
+Mr Mellark|otho mellark|the baker|peetas dad|peetas father|otho
 Mrs Mellark|peetas mom|peetas mother
 Hazelle Hawthorne|hazelle|mrs hawthorne
 Rory Hawthorne|rory
@@ -188,7 +186,7 @@ Egeria
 Antonius
 # ---- The Ballad of Songbirds and Snakes
 Grandma'am|grandmaam|the grandmaam|lady grandmaam|grandma am
-Crassus Snow|crassus xanthos snow
+Crassus Snow|crassus xanthos snow|crassus
 Strabo Plinth|mr plinth|strabo
 Ma Plinth|mrs plinth
 Maude Ivory|maude ivory baird
@@ -200,7 +198,7 @@ Mayfair Lipp|mayfair
 Mayor Lipp
 Spruce
 Lil
-Jessup|jessup diggs
+Jessup|jessup diggs|jesup
 Lamina
 Marcus
 Sabyn
@@ -265,6 +263,23 @@ Buck
 Hull
 Mr McCoy
 Agrippina Sickle|professor sickle
+katniss everdeen|everdeen|catness|katness|kat
+peeta mellark|mellark|peter|the boy with bread|peter mellark
+gale hawthorne|hawthorne|gail|gayle
+haymitch abernathy|abernathy|hamitch|haymich abernathy
+caesar flickerman|flickerman|cesar flickerman
+finnick odair|odair|finnic|finnick odare
+johanna mason|mason|johana
+plutarch heavensbee|heavensbee
+seneca crane|crane|gamemaker|the gamemaker|head gamemaker
+primrose everdeen|katnisss sister|katniss sister
+cinna|sina
+cato|kato|catto
+beetee|bt|beety|beedee
+rue|rue from district 11|roo
+president snow|coriolanis|coriolanus snowe
+effie trinket|effy trinket|effie trinkets
+glimmer|glimer
 
 [drop]
 # The same tribute twice: "reaper" is hand-written, so the data's second copy goes and its name becomes a spelling.

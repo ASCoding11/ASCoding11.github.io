@@ -51,12 +51,13 @@ mache
 luffa
 choko
 ancho
-
-[lure]
-
-
-[deep]
-
+Pears
+Plums
+Limes
+Kiwis
+Thyme
+chive
+navel
 
 [gem]
 # Five letters, real, and hardly ever said.
@@ -69,9 +70,6 @@ ramps
 nashi
 mamey
 
-[add]
-
-
 [drop]
 # These only pass the filter through a misspelling the list forgives ("carot", "chery"): a carrot has six letters.
 carrot
@@ -79,3 +77,40 @@ cherry
 # Berries nobody should eat (holly, mistletoe, yew, nightshade ...) are berries for "Name a berry", but they are
 # not a fruit or vegetable anyone means here.
 holly berry
+seven pot pepper
+story apple
+index cherry
+condo pear
+debit grape
+satin cherry
+penny cherry
+linda potato
+laura potato
+elena plum
+elise apple
+saxon potato
+vista cherry
+samba cherry
+selah cherry
+xenia pear
+tosca pear
+sonya apple
+katja apple
+isaaq apple
+unica potato
+kiona cherry
+ditta potato
+agata potato
+faber grape
+zenit grape
+novac grape
+aztec apple
+friar plum
+rolle grape
+simka plum
+valor plum
+wilja potato
+duras grape
+nasco grape
+misty
+cesar grape

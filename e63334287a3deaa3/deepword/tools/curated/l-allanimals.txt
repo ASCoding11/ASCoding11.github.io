@@ -3118,3 +3118,7 @@ Amboina king parrot
 King cormorant
 King swallowtail
 Kingfisher|kingfishers
+Dzo|dso
+lugworm|lug
+botfly|bot
+Chihuahua|chi
