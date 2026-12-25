@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour speaks Spanish": "Golf Tour ya habla español",
+    "Golf Tour": "Golf Tour",
+    "Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.": "Pon el sitio en español y Golf Tour también cambia: menús, cómo jugar, tu caddie, tarjetas y resultados.",
     "Deepword: 830 more everyday answers count": "Deepword: ya cuentan 830 respuestas normales más",
     "Deepword": "Deepword",
     "Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 20 000 respuestas normales y añadimos las justas que rechazaban.",

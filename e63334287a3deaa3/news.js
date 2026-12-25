@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.71', title: 'Golf Tour speaks Spanish', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.']},
     {date: '2026-12-25', version: '2.233.70', title: 'Deepword: 830 more everyday answers count', kind: 'fix',
      tags: ['Deepword'], items: [
       'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',
