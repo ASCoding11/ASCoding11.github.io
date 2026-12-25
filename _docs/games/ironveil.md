@@ -849,7 +849,9 @@ one, else the one closest to going out: from 2 to 5 December 2026 that search wa
 flash took the first light and put out the one before, and firing just after a blast cut its glow short; a flash can
 light your own gun and hands less than the world, and your own muzzle flash gives them only 0.3 of it,
 `MO.weapon.flashOnGun`, set by `F.forGun` around the gun's own pass: at full strength, half a metre from the
-receiver, it lit your trigger hand like a lamp on every shot until December 2026); camera shake is a 0 to 1 "trauma"
+receiver, it lit your trigger hand like a lamp on every shot until December 2026; and since 25 December 2026 the shine
+of any light on the gun levels off, `gS` in `gunmodel.js`, because the Thompson's flat top was a white slab whenever
+you faced the moon: `tests/shot.js`); camera shake is a 0 to 1 "trauma"
 that decays, `MO.fx.shake`, which the frame loop turns into a smooth wobble by its square: a blast sets it by
 distance, a hit on you adds to it, and so do your own shots up to a limit, `joltCap`; on top of it, since December
 2026, the picture's own shake, added to the camera in `F.update` after the gun has fired so it never moves where
