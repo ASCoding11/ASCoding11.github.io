@@ -8,8 +8,7 @@ export default {
   playing: () => __coil.player && __coil.player.alive && document.querySelector('#pause').hidden,
   now: () => { const p = __coil.player; return p && [Math.round(p.x), Math.round(p.y)]; },
   play: async t => { for (const [dx, dy] of [[120, 0], [0, 120], [-120, 0]]) await steer(t, dx, dy, 900); },
-  noPause: ['phone'],                        // only Esc opens it: see the bug list
-  pause: t => t.key('Escape'), paused: () => !document.querySelector('#pause').hidden, resume: t => t.press('#resume'),
+  pause: t => (t.touch ? t.press('#pauseBtn') : t.key('Escape')), paused: () => !document.querySelector('#pause').hidden, resume: t => t.press('#resume'),
   more: t => steer(t, 100, -60, 600),
   // out over the edge, then Play again
   restart: async t => { await t.eval(() => __coil.kill(__coil.player)); await t.needs(() => !document.querySelector('#end').hidden, 3000, 'no end screen after a crash'); await t.fits('the end screen'); await t.press('#again'); },
