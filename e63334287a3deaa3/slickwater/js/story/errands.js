@@ -15,6 +15,7 @@
   var D = [['soup', 'fast'], ['lobster', 'soft'], ['cake', 'fast'], ['glass', 'soft'], ['teeth', 'fast'], ['wasps', 'soft'], ['note', 'fast'], ['ice', 'fast']];
   var TO = ['bryantPark', 'chelseaMarket', 'chinatown', 'christopher', 'chrysler', 'columbusCircle', 'empireState', 'federalHall', 'flatiron', 'garden', 'grandCentral', 'guggenheim', 'highLine', 'koreatown', 'library', 'lincolnCenter', 'littleItaly', 'madisonPark', 'meatpacking', 'naturalHistory', 'rockefeller', 'seaport', 'soho', 'stMarks', 'tompkins', 'unionSquare', 'unitedNations', 'washingtonArch', 'woolworth', 'chelseaPiers', 'battery', 'intrepid'];
 
+  var HAND = { soup: ['bag', '#a98558'], lobster: ['bag', '#e6e2da'], cake: ['cake'], glass: ['case', '#4a2d1b'], teeth: ['bag', '#e6e2da'], wasps: ['case', '#2b1b12'], ice: ['bag', '#a98558'] };   // what is in their hand on foot (js/story/kit.js, K.holds)
   function S() { var s = RP.part('story', { flags: {} }); return s.errands || (s.errands = { f: 0, d: 0, fi: 0, di: 0 }); }
   function cab() { var v = K.car0(), k = v && (v.ty && v.ty.kind || v.type); return v && /^(cab|cabsuv|taxi)$/.test(k) ? v : null; }
   function free() { return !RP.Run.cur && !G.over && !G.loading && G.player && G.player.alive !== false && !(RP.Alert && RP.Alert.level > 0) && !(RP.Police && RP.Police.level > 0); }
@@ -25,7 +26,7 @@
     if (P) for (var i = 2; i < P.length; i += 2) m += Math.hypot(P[i] - P[i - 2], P[i + 1] - P[i - 1]); return { to: c, name: RP.PLACES[n].name, m: Math.max(m, Math.hypot(c.x - p.x, c.z - p.z)) };
   }
   function begin(kind, id, wish) {
-    var o = far(), j = X.now = { kind: kind, id: id, wish: wish, to: o.to, name: o.name, m: o.m, care: 1, t: 0, v: 0, out: 0 }; if (wish === 'fast') j.left = j.most = 25 + o.m / 10.5; idle = 0;
+    var o = far(), j = X.now = { kind: kind, id: id, wish: wish, to: o.to, name: o.name, m: o.m, care: 1, t: 0, v: 0, out: 0 }; if (wish === 'fast') j.left = j.most = 25 + o.m / 10.5; if (HAND[id] && kind === 'd') j.holds = HAND[id]; idle = 0;
     j.pay = Math.round((kind === 'f' ? 35 + o.m * 0.07 : 45 + o.m * 0.06) / 5) * 5; RP.Marks.add({ id: 'errand', x: o.to.x, z: o.to.z, y: o.to.y, r: 14, icon: 'goal', name: o.name, goal: true, edge: true });
     RP.HUD.objective(RP.t(kind === 'f' ? 'Passenger for: {p}' : 'Delivery for: {p}', { p: RP.t(o.name) }), wish === 'fast' ? 'As fast as you like. Faster.' : wish === 'soft' ? 'Gently: no knocks, no hard braking.' : 'Any way you like.');
     T.play('errands/' + kind + '-' + id); return j;

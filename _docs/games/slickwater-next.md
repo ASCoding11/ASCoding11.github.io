@@ -69,7 +69,10 @@ peds-play, register, real, cuts.
 ## The 16 missions
 
 - All 16 are finished at phone size (844 x 390, touch, Low). golden-gull and closing-time were finished before, the last without a real browser.
-- At computer size (1366 x 620, in Spanish): lunch-rush, shopping-list, wedding-cake, safe-deposit, the-quiet-room and the-viewing so far. The pictures were looked at, nothing is cut off.
+- All 16 are finished at computer size as well (1366 x 620, in Spanish). The pictures of both were looked at twice: nothing is cut off, and each shows what its scene is about.
+- **Talks shown as in a film:** a step with `film: ['odell', 'mara']` in `js/story/m*.js` holds the player and cuts to whoever speaks (`js/story/kit.js`, filming). `tests/films.js` starts each one and says when the speaker is out of the picture or seen from behind. The closing scenes have it; a talk in the middle of a mission does not.
+- **Things in the player's hands:** `K.holds(mm, 'bag' or 'cake' or 'case', colour, kilos)`, null when it is given away. Lunch Rush, Wedding Cake and Nell's deliveries use it (`tests/cake.js`).
+- **The garbage truck in Dust to Dust** (`js/story/m10.js`) builds its bags, tins and press itself while the scene lasts (`tests/tins.js`).
 - A few were played in two parts, because drawing without a graphics card takes three to six times as long as playing: `node tests/story-play.js <mission> <step>` begins at a step.
 - The test player says "NO WAY" inside the auction house: that is its way finding among shut doors, not a wall.
 - `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top. `TOUCH=1 W=844 H=390 PROF=1 REAL=3600` for a phone.
@@ -77,7 +80,7 @@ peds-play, register, real, cuts.
 ## Still open, most important to a player first
 
 1. Nothing has ever been measured on a real phone. Settings > Screen > How it runs here (`js/report.js`) keeps the numbers while somebody plays: ask an owner to play half an hour, Times Square included, and send a picture of that page. It says as well whether the browser threw the page out.
-2. What is left of the checks and of the missions at computer size (above).
+2. What is left of the checks (above).
 3. Speed: every street that was over budget is inside it now, once `RP.Hidden` has settled (about a second after you arrive; `tests/weigh.js` waits for it). Low: at most 458,000
    triangles and 149 calls (Washington Square; the limit is 450,000 and 170). Medium: at most 951,000 and 266 (Union Square; the limit is 1,000,000 and 300).
    A tile of the city that comes in is dressed in parts, a frame each (`js/city/city.js`); `tests/stutter.js` shows which steps take long on a drive.

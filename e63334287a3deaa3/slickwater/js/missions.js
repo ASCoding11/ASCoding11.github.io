@@ -84,7 +84,7 @@
     var d = mm.def, t = R.time(), pay = d.reward ? d.reward(mm) : d.pay || 0, o = S.done[d.id] || { n: 0, best: 0, medals: {} }, won = (d.medals || []).filter(function (m) { try { return m.test(mm); } catch (e) { return false; } });
     o.n++; o.best = o.best ? Math.min(o.best, Math.round(t)) : Math.round(t); o.medals = o.medals || {}; won.forEach(function (m) { o.medals[m.id] = 1; }); S.done[d.id] = o; tidy('done'); R.cp = null;
     if (pay) RP.Cash.add(pay, d.title); RP.Audio.ui('ok'); RP.HUD.card('Job done', d.title, (pay ? '$' + pay.toLocaleString('en-US') + ' · ' : '') + mmss(t), 6);
-    won.forEach(function (m, i) { RP.after(1.2 + i * 0.5, function () { RP.emit('toast', RP.t('Medal: {m}', { m: RP.t(m.text) })); }); }); RP.writeSave();
+    RP.writeSave();   // (the card shows the medals: js/hud.js)
   }
   R.fail = function (why) { var mm = R.cur; if (!mm || G.over) return; G.over = true; R.why = why; RP.emit('mission', mm.id, 'fail', why); RP.after(1.1, function () { RP.Game.lost(why, mm.def); }); };
   // from the last checkpoint: the same mission starts again there, with what you carried

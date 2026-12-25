@@ -17,7 +17,7 @@
  *   K.meter('Room', 0..1, warn) or K.meter(null) · K.lock(on) no moving for a moment · K.fade(fn) a cut · K.room('garage', fn) a cut to a room
  *
  *   K.shot({x,y,z}, {x,y,z} or fn, fov, drift) the story's own camera while K.lock(true) holds the player · K.shot(null)
- *   K.dark(0..1) lamps out, below 0 too bright · K.load(14) the player carries so many kilos · a step with plan: 'loud' is only for mm.plan === 'loud'
+ *   K.dark(0..1) lamps out, below 0 too bright · K.load(14) the player carries so many kilos · K.holds(mm, 'bag') something in their hands · a step with film: ['mara'] is a talk shown as in a film · a step with plan: 'loud' is only for mm.plan === 'loud'
  *
  * WHAT IT ASKS OF THE OTHER PARTS (each is used when it's there; the plain stand-in here keeps the mission playable till then):
  *   RP.Police.report({ level, x, z, car: {kind, color}, clothes, easy }), .forget(what), .clear(), .level, .seen    (street life)
@@ -55,7 +55,7 @@
     K.list.push(o.id); RP.missions.register(o); return o;
   };
   K.clear = function (mm) { K.wrong = false;
-    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.shot(null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
+    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); cut(); K.shot(null); K.holds(mm, null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) { v.keep = false; v.left = G.time || 1; } else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = []; for (k in mm.heals) { var h = mm.heals[k]; if (h && !h.gone) { h.gone = true; if (h.g && h.g.parent) h.g.parent.remove(h.g); if (h.hl && h.hl.parent) h.hl.parent.remove(h.hl); } } mm.heals = null;
     unclothe(); for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
@@ -77,6 +77,8 @@
   K.near = function (p, r) { return K.to(p) < r; };
   K.off = function (v) { return Math.hypot(here().x - v.pos.x, here().z - v.pos.z); };
   K.by = function (p, dx, dz) { p = K.at(p); return { x: p.x + dx, z: p.z + dz, yaw: p.yaw || 0 }; };
+  // on from a past b: as far again as k says (1: at b)
+  K.past = function (a, b, k) { return Object.assign({}, b, { x: a.x + (b.x - a.x) * k, z: a.z + (b.z - a.z) * k }); };
   // a parking place on the street nearest to p, on its right hand side
   K.curb = function (p, yaw) { p = K.at(p); var s = RP.Roads && RP.Roads.snap(p.x, p.z, yaw, null, p.y || 0); if (!s) return { x: p.x, z: p.z, yaw: yaw || 0 }; return { x: s.x, y: s.y, z: s.z, yaw: s.yaw }; };
   // the raised road along the East River, from its foot at South Street up to the park: metres along it (-1: not on it) and the way it goes there
@@ -226,8 +228,16 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     finch: 'nym23', cyril: 'nym16', buyer: 'nyf06', bernard: 'nym12', milton: 'nym03', alma: 'nyf10', lou: 'nym01', stan: 'nym25', theo: 'nym07', ruth: 'nyf17', ida: 'nyf17', winnie: 'nyf18', otto: 'nym09', edith: 'nyf18', marisol: 'nyf10' };
   var KIND = { officer: 'patrol', boyle: 'patrolf', bastion: 'sentry', guard: 'sentry', captain: 'enforcer', crew: 'nym21' };
   function face(id, look) { var n = String(id).replace(/\d+$/, ''); if (BODY[n]) return { kind: 'guest', body: BODY[n] }; n = KIND[n] || KIND[look] || look || n; return /^(ny|patrolf)/.test(n) ? { kind: n === 'patrolf' ? 'patrol' : 'guest', body: n } : { kind: n }; }
+  // out in the street, a place inside a wall (narrow pavements): the nearest one beside it. In a room the places are measured
+  function beside(at) {
+    var W = RP.W, y = at.y || 0, d, i, x, z, g; if (at.room || !W || Math.abs(y - (W.terrainH ? W.terrainH(at.x, at.z) : 0)) > 6 || !W || !W.blocked || RP.Rooms && RP.Rooms.here) return at;
+    g = W.ground(at.x, at.z, y + 1.4).y; if (g > y - 0.6 && g < y + 0.6 && g !== y) { at = Object.assign({}, at, { y: g }); y = g; }   // (the kerb is 15 cm: nobody stands up to the ankles in the pavement)
+    if (!W.blocked(at.x, y + 0.05, at.z, 0.3, 1.6)) return at;
+    for (d = 0.5; d < 3; d += 0.5) for (i = 0; i < 12; i++) { x = at.x + Math.sin(i * Math.PI / 6) * d; z = at.z + Math.cos(i * Math.PI / 6) * d; g = W.ground(x, z, y + 1.4).y; if (g > y - 0.05 && g < y + 0.5 && !W.blocked(x, g + 0.05, z, 0.35, 1.6)) return Object.assign({}, at, { x: x, y: g, z: z }); }
+    return at;
+  }
   K.person = function (mm, id, at, look, o) {
-    var e = mm.men[id]; if (e && e.alive !== false) return e; at = K.at(at); o = Object.assign({ wander: 0 }, face(id, look), o || {});
+    var e = mm.men[id]; if (e && e.alive !== false) return e; at = beside(K.at(at)); o = Object.assign({ wander: 0 }, face(id, look), o || {});
     e = mm.men[id] = RP.AI.spawnCiv({ x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (!e) return null; if (o.calm !== false && e.scare) e.scare = function () {}; if (at.room) e.inAt = at; if (T.NAMES[id]) T.as[id] = e; return e;
   };
   // somebody on a chair: `at` is where the feet are, facing away from the seat (js/motion.js, 'sit')
@@ -237,7 +247,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   function keep(e) { var s = e.seat; if (s && e.state !== 'flee') { e.pos.x = s.x; e.pos.z = s.z; e.yaw = s.yaw; if (s.y != null && Math.abs(e.pos.y - s.y) < 0.3) e.pos.y = s.y; } }   // (js/ai.js turns people who have nothing to do, and pushes them off what is solid)
   function seats(mm) { for (var k in mm.men) if (mm.men[k].seat) keep(mm.men[k]); }
   K.guard = function (mm, id, at, o) {
-    var e = mm.men[id]; if (e) return e; at = K.at(at); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
+    var e = mm.men[id]; if (e) return e; at = beside(K.at(at)); o = o || {}; e = mm.men[id] = RP.AI.spawnGuard(o.type || 'sentry', { x: at.x, y: at.y, z: at.z, yaw: at.yaw || 0 }, o); if (e) { e.foe = true; e.post = { x: at.x, z: at.z, yaw: at.yaw || 0 }; if (at.room) e.inAt = at; } return e;
   };
   // a box with a red cross on it, for a step that can turn into a fight. One per name, gone with the mission
   K.heal = function (mm, id, at) { if (!RP.Items || !RP.Items.pickup) return; mm.heals = mm.heals || {}; var it = mm.heals[id]; if (it && !it.gone) return; at = K.at(at); mm.heals[id] = RP.Items.pickup('health', at.x, at.z, at.y); };
@@ -336,17 +346,26 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   // the doors of a room as a scene wants them: K.doors('bank', { gate: true (locked) or 'a line why', safe: false (open) }). Again and again, since a room comes and goes
   K.doors = function (id, o) { var r = RP.Rooms && RP.Rooms.all && RP.Rooms.all[id], k, p, w; if (!r || r.st !== 'in') return; for (k in o) { p = r.parts[k]; if (!p) continue; if (K.now) { w = K.now.doors || (K.now.doors = {}); if (!((id + '.' + k) in w)) w[id + '.' + k] = p.locked || false; } if (o[k]) { if (p.want) p.want = 0; p.lock(o[k]); } else if (p.locked) p.unlock(); } };
   K.load = function (kg) { if (G.player) G.player.load = kg || 0; };                                    // what they carry: the action part makes them slower for it
+  // something in their hands while they walk (js/motion.js, carry): K.holds(mm, 'bag'), K.holds(mm, 'cake', null, 14) as heavy as 14 kg, K.holds(mm, null) when it is given away. In a car, in a fall or with a gun out it isn't seen
+  var inHand = null, AWAY = /^(drive|ride|dead|ragdoll|getup|swim|ladder|climb)$/;
+  K.holds = function (mm, what, hex, kg) { if (mm) mm.holds = what ? [what, hex || null, kg || 0] : null; hand(); };
+  function hand() {
+    var p = G.player, a = p && p.actor, j = K.now || K.errands && K.errands.now, w = j && j.holds, on = w && a && a.carry && p.alive !== false && !p.vehicle && !AWAY.test(p.state);
+    if (inHand && (!on || inHand[0] !== a || inHand[1] !== w)) { if (inHand[0].carry && !inHand[0].dead) inHand[0].carry(null); if (inHand[1][2]) K.load(0); inHand = null; }
+    if (on && !inHand) { if (p.cur && p.cur !== 'fists' && !(RP.Alert && RP.Alert.level > 0) && RP.Player && RP.Player.equip) RP.Player.equip(p, 'fists', true); if (w[2]) K.load(w[2]); a.carry(w[0], w[1]); inHand = [a, w]; }
+  }
   // the story's own camera while the player can't move: from one point, looking at another ({x, y, z}, or a function giving one), fov degrees up and down on a wide screen;
   // drift: metres a second it creeps nearer. K.shot(null) gives the view back. Everything in the corners goes, what is said and the answers stay
+  // (and with goal the goal does too, for a scene in which there is something to do)
   var shot = null, hooked = false, css = null;
-  K.shot = function (from, to, fov, drift) {
+  K.shot = function (from, to, fov, drift, goal) {
     if (typeof THREE === 'undefined' || !RP.Cam || !RP.Cam.update || !RP.R || !RP.R.camera || typeof document === 'undefined' || !document.body) return;
-    if (!css) { css = document.createElement('style'); css.textContent = 'body.shot #bl,body.shot #tl,body.shot #tr,body.shot #br,body.shot #speed,body.shot #objMark,body.shot #cross,body.shot #place,body.shot #way,body.shot #hint,body.shot #prompt,body.shot #radioTag,body.shot #touch>:not(#tPause):not(#tUse){visibility:hidden!important}'; document.head.appendChild(css); }
-    var c = RP.R.camera; if (!from) { if (shot) { shot = null; document.body.classList.remove('shot'); c.fov = RP.Cam.fov; c.updateProjectionMatrix(); RP.Cam.reset(G.player); } return; }
-    if (!hooked) { hooked = true; var up = RP.Cam.update; RP.Cam.update = function (dt, p) { up(dt, p); if (!shot) return; if (!K.now || !K.locked) return K.shot(null);
+    if (!css) { css = document.createElement('style'); css.textContent = 'body.shot #bl,body.shot #tl,body.shot #tr,body.shot #br,body.shot #speed,body.shot #objMark,body.shot #cross,body.shot #place,body.shot #way,body.shot #hint,body.shot #prompt,body.shot #radioTag,body.shot #touch>:not(#tPause):not(#tUse){visibility:hidden!important}body.shot.goal #tl{visibility:visible!important}'; document.head.appendChild(css); }
+    var c = RP.R.camera; if (!from) { if (shot) { shot = null; document.body.classList.remove('shot', 'goal'); c.fov = RP.Cam.fov; c.updateProjectionMatrix(); RP.Cam.reset(G.player); } return; }
+    if (!hooked) { hooked = true; var up = RP.Cam.update; RP.Cam.update = function (dt, p) { up(dt, p); if (!shot) return; if (!K.now || !K.locked) return K.shot(null); if (RP.Through) RP.Through.off();
       var a = typeof shot.from === 'function' ? shot.from() : shot.from, b = typeof shot.to === 'function' ? shot.to() : shot.to, k; shot.t += dt; k = Math.min(0.35, shot.t * shot.drift / Math.max(1, Math.hypot(b.x - a.x, b.z - a.z))); c.position.set(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k, a.z + (b.z - a.z) * k); c.lookAt(b.x, b.y, b.z);
       c.fov = shot.fov; c.updateProjectionMatrix(); c.updateMatrixWorld(); if (p.actor && p.actor.root) p.actor.root.visible = true; }; }
-    shot = { from: from, to: to, fov: fov || 40, drift: drift || 0, t: 0 }; document.body.classList.add('shot');
+    shot = { from: from, to: to, fov: fov || 40, drift: drift || 0, t: 0 }; document.body.classList.add('shot'); document.body.classList.toggle('goal', !!goal);
   };
   // somebody you talk to, from the first side with nothing in the way
   function free(a, b) {   // no car and not the player between them
@@ -358,6 +377,36 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
     for (i = 0; i < a.length; i++) { dx = Math.sin(y + a[i]); dz = Math.cos(y + a[i]); q = { x: h.x + dx * far, y: h.y + 0.2, z: h.z + dz * far }; if (free(h, q) && (!RP.W || !RP.W.ray || !RP.W.ray(h.x + dx * 0.4, h.y, h.z + dz * 0.4, dx, 0.05, dz, far, {}))) break; }
     K.shot(q, h, 38, 0.05);
   };
+  // A talk you only listen to: a step with film: ['mara', 'odell'] holds you and shows it the way a film does. First everybody in it, then whoever speaks. It waits for a cut to a room,
+  // for you to be out of the car and for the police to be off your back, and gives the controls back when the step is over.
+  var film = null;
+  // somebody stands in the way of the camera at a, looking at b, or right in front of it (skip: who is being looked at)
+  function hides(a, b, skip) { var L = [G.player], k, dx = b.x - a.x, dz = b.z - a.z, q = dx * dx + dz * dz || 1; for (k in film.mm.men) L.push(film.mm.men[k]); return L.some(function (e) { if (!e || !e.pos || skip.indexOf(e) >= 0) return false; var t = ((e.pos.x - a.x) * dx + (e.pos.z - a.z) * dz) / q, n = Math.hypot(e.pos.x - a.x, e.pos.z - a.z); if (n < 0.6 || n < 1.5 && t * Math.sqrt(q) > n * 0.55) return true; t = Math.max(0, Math.min(1, t)); return Math.hypot(a.x + dx * t - e.pos.x, a.z + dz * t - e.pos.z) < 0.42; }); }
+  function open(a, b) { var dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, l = Math.hypot(dx, dy, dz); return !RP.W || !RP.W.ray || !RP.W.ray(a.x, a.y, a.z, dx / l, dy / l, dz / l, l, {}); }
+  function cars(a, b) { return (RP.Vehicles && RP.Vehicles.list || []).some(function (v) { var dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1.1, ((v.pos.x - a.x) * dx + (v.pos.z - a.z) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a.x + dx * t - v.pos.x, a.z + dz * t - v.pos.z) < 1.8; }); }
+  function head(e) { return { x: e.pos.x, y: e.pos.y + 1.45, z: e.pos.z }; }
+  function side(q, c, w) { var a = Math.atan2(c.x - q.x, c.z - q.z) + w; return { x: q.x + Math.sin(a) * 1.8, y: q.y - 0.1, z: q.z + Math.cos(a) * 1.8 }; }   // (no post or cupboard right in front of the lens)
+  function wide() {
+    var p = G.player, L = [p].concat(film.L.filter(function (e) { return Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z) < 4.2; })), c = { x: 0, y: L[0].pos.y + 1.2, z: 0 }, r = 0, best = null, n = -1, a0, a, d, q, k; if (!L[1]) return false; a0 = Math.atan2(L[1].pos.x - p.pos.x, L[1].pos.z - p.pos.z); L.forEach(function (e) { c.x += e.pos.x / L.length; c.z += e.pos.z / L.length; }); L.forEach(function (e) { r = Math.max(r, Math.hypot(e.pos.x - c.x, e.pos.z - c.z)); });
+    [1.2, -1.2, 1.7, -1.7, 0.8, -0.8, 2.3, -2.3].forEach(function (o) { for (d = Math.min(5, 2 + r * 1.5); d > 2; d -= 0.8) { a = a0 + o; q = { x: c.x + Math.sin(a) * d, y: c.y + 0.45, z: c.z + Math.cos(a) * d }; if (cars(c, q) || !open(q, { x: c.x, y: c.y, z: c.z }) || !open(q, side(q, c, 0.35)) || !open(q, side(q, c, -0.35))) continue; k = L.filter(function (e) { return open(head(e), q) && !hides(q, e.pos, [e]); }).length + d * 0.06; if (k > n + 0.01) { n = k; best = q; } } });
+    if (!best || n < 2) return false; K.shot(best, c, 46, 0.05); return true;
+  }
+  function close(e) {
+    var h = head(e), y = e.yaw || 0, a = [0.62, -0.62, 0.4, -0.4, 0.85, -0.85, 1.15, -1.15], i, d, q; if (e.pos.y > G.player.pos.y + 3) return false;
+    for (d = 2.3; d > 1.4; d -= 0.4) for (i = 0; i < a.length; i++) { q = { x: h.x + Math.sin(y + a[i]) * d, y: h.y + 0.12, z: h.z + Math.cos(y + a[i]) * d }; if (open(h, q) && !cars(h, q) && !hides(q, e.pos, [e])) { K.shot(q, { x: h.x, y: h.y - 0.05, z: h.z }, 36, 0.04); return true; } }
+    return false;
+  }
+  function cut() { var f = film; if (!f) return; film = null; K.shot(null); K.lock(f.was); if (f.p) f.p.ghost = f.ghost; }
+  function filming(mm, dt) {
+    var st = mm.def.steps[mm.step], p = G.player, l, e; if (film && (film.mm !== mm || film.st !== st || film.p !== p)) cut(); if (!st || !st.film) return;
+    if (!film) {
+      if (!T.run || p.vehicle || p.state !== 'move' || RP.Police && RP.Police.level > 0) return; var L = st.film.map(function (n) { return mm.men[n]; }).filter(function (e) { return e && e.pos && e.alive !== false && Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z) < 9 && Math.abs(e.pos.y - p.pos.y) < 1.5; }); if (!L.length) return;
+      film = { mm: mm, st: st, L: L, p: p, t: 0, was: !!K.locked, ghost: p.ghost, who: null }; K.lock(true); p.ghost = true; if (p.vel) p.vel.set(0, 0, 0); p.yaw = Math.atan2(L[0].pos.x - p.pos.x, L[0].pos.z - p.pos.z); film.wide = wide(); film.line = l = T.now; if (film.wide) return; e = l && !l.l.via && (p.who === l.l.who ? p : mm.men[l.l.who]); if (e && close(e)) film.who = e; else if (!close(L[0])) K.look(L[0], 2.4); return;
+    }
+    film.t += dt; l = T.now; if (!l || l === film.line || film.t < 1.2) return; film.line = l; e = l.l.via ? null : p.who === l.l.who ? p : mm.men[l.l.who] || null; if (e && e !== p && film.L.indexOf(e) < 0) e = null;
+    if (e === film.who) return; if (e ? close(e) : film.wide && wide()) { film.who = e; film.t = 0; }
+  }
+  K.filmed = function () { return !!film; };
   K.lock = function (on) { K.locked = !!on; if (G.player) G.player.locked = !!on; };
   var el = null; function bar(name, v, warn) {
     if (typeof document === 'undefined' || !document.body) return; if (!name) { if (el) el.style.display = 'none'; return; }
@@ -388,7 +437,7 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   var bare = null; RP.on('switched', function (w) { delete T.as[w]; if (bare && bare === K.now && !(RP.Alert && RP.Alert.level > 0) && G.player && G.player.cur !== 'fists' && RP.Player && RP.Player.equip) RP.Player.equip(G.player, 'fists', true); bare = null; });
 
   RP.sys.add('story', { order: 81, start: function () { if (G.player) wear(G.player.who || 'jonah'); }, step: function (dt) {
-    var mm = K.now, i; if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); clothe(mm); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
+    var mm = K.now, i; if (inHand || (mm || K.errands && K.errands.now)) hand(); if (K.going && K.going.room) roomStep(dt); if (hold(dt) || !mm || !G.player || K.going) return; mm.t += dt; crumb(); clothe(mm); filming(mm, dt); spare(mm); wreck(mm, dt); seats(mm); if (mm.grace > 0 && (mm.grace -= dt) <= 0) { K.quietly(true); if (mm.report) K.wanted(mm.report, true); mm.report = null; } for (i = 0; i < drivers.length; i++) if (!drivers[i].v.dead) stepDriver(drivers[i], dt);
     if (W.on) { W.t = K.near(W, W.r) ? 0 : W.t + dt; if (W.t > 3) W.on = false; }
   } });
 })();

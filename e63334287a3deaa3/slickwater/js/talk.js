@@ -146,7 +146,7 @@
   }
   function say(r, l) {
     var text = RP.t(l.en), v = voice(r.sc.of, l), q = r.heard ? rest(text, r.heard) : [0, text]; r.heard = 0; text = q[1]; if (v && q[0]) { v.from += v.dur * q[0]; v.dur *= 1 - q[0]; } var dur = v ? v.dur : Math.max(LEAST, text.length / READ + 0.55), tail = /—$/.test(l.en) ? -0.12 : 0.28;
-    var n = T.now = { of: r, l: l, i: r.i - 1, t: 0, skip: q[0], dur: dur, len: dur + tail, src: v ? sound(v, l) : null }, a = T.as[l.who];
+    var n = T.now = { of: r, l: l, i: r.i - 1, t: 0, skip: q[0], dur: dur, len: dur + tail, src: v ? sound(v, l) : null }, a = T.as[l.who] || !l.via && RP.G.player && RP.G.player.who === l.who && RP.G.player;
     if (a) { var ac = a.actor || a; if (ac.say) try { ac.say(dur, l.mood); } catch (e) { console.error(e); } }
     var o = { who: l.who, name: RP.t(T.NAMES[l.who] || l.who), text: text, via: l.via === 'wall' ? 'tape' : l.via || (rings(l) ? 'phone' : l.via), mood: l.mood, dur: dur }; RP.emit('line', o); RP.emit('speech', true);
     if (!(RP.HUD && RP.HUD.line)) { unsub(); T.shown = o.name + ': ' + text; RP.emit('sub', T.shown, dur + 0.3); } T.said = (T.said || 0) + 1; return n;

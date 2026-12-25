@@ -76,7 +76,7 @@
           return K.near(K.spot('seaport.bench', MARKET, 46, 7), 5) && !T.busy(1) && K.calm();
         } },
 
-      { id: 'end', text: '', enter: function (mm) { K.gone(mm, 'officer'); K.gone(mm, 'officer2'); var a = K.spot('seaport.bench', MARKET, 46, 7); if (mm.retry) K.be('jonah', a); K.face(K.person(mm, 'dov', K.spot('seaport.bench2', MARKET, 47.5, 7))); K.say(mm, 'end', { then: function () { mm.over = true; T.save('dov'); } }); }, check: function (mm) { return mm.over; } }
+      { id: 'end', text: '', film: ['dov'], enter: function (mm) { K.gone(mm, 'officer'); K.gone(mm, 'officer2'); var a = K.spot('seaport.bench', MARKET, 46, 7); if (mm.retry) K.be('jonah', a); K.face(K.person(mm, 'dov', K.spot('seaport.bench2', MARKET, 47.5, 7))); K.say(mm, 'end', { then: function () { mm.over = true; T.save('dov'); } }); }, check: function (mm) { return mm.over; } }
     ],
     medals: [
       { id: 'nobody', text: 'Nobody we know: past the officers with nothing left to know you by', test: function (mm) { return clean(mm); } },

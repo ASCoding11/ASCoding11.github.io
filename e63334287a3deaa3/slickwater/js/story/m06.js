@@ -106,8 +106,8 @@
         enter: function (mm) { var v = K.car(mm, 'armour', 'armouredVan', yard('van'), GREY); if (mm.retry) { K.be('mara'); K.sit(v); } K.halt(v); T.hush(); K.say(mm, 'got'); if (!mm.ordered && !mm.retry) K.wanted({ level: 1, car: { kind: 'van', color: GREY } }); },
         on: function (mm, dt) { bank(mm, dt); if (K.heat() === 0 && K.speed() > 3 && !(mm.bank && !mm.bankOver)) K.fill(mm, dt, mm.said.home1 ? 32 : 16, mm.said.home3 ? 'home4' : mm.said.home2 ? 'home3' : mm.said.home1 ? 'home2' : 'home1'); } }),
 
-      { id: 'end', text: '',
-        enter: function (mm) { K.fade(function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); },
+      { id: 'end', text: '', film: ['odell', 'mara', 'nell'],
+        enter: function (mm) { K.fade(function () { K.be('jonah', K.spot('garage.bench', 'garage', 0, 5)); ['mara', 'odell', 'nell'].forEach(function (n, i) { K.face(K.person(mm, n, K.spot('garage.' + n, 'garage', 1.5 + i, 6))); }); K.say(mm, 'end', { then: function () { mm.over = true; } }); }); },
         check: function (mm) { return mm.over; } }
     ],
     medals: [

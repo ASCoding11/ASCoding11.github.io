@@ -62,9 +62,9 @@
         },
         check: function (mm, dt) { K.along(mm, 'odell', dt, 2); K.along(mm, 'mara', dt, 3); K.along(mm, 'nell', dt, 4); K.along(mm, 'dov', dt, 5); if (mm.said.out && !K.near(street(0, 0), 45)) K.once(mm, 'sign'); return (K.to(K.curb(H)) > AWAY || K.near('diner', 20)) && !!mm.said.sign; } },
 
-      { id: 'diner', text: '', at: null, checkpoint: true,
+      { id: 'diner', text: '', film: ['jonah', 'nell', 'odell', 'dov'], at: null, checkpoint: true,
         enter: function (mm) {
-          for (var k in mm.men) K.gone(mm, k); K.room('diner', function () { if (RP.Clock) RP.Clock.set(2); K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); K.lock(true); [['jonah', 'jonah'], ['nell', 'counter'], ['odell', 'till'], ['dov', 'back']].forEach(function (q, i) { K.face(K.person(mm, q[0], K.spot('diner.' + q[1], 'diner', 1.5 + i, 6))); }); K.say(mm, 'diner', { then: function () { mm.over = true; } }); });
+          for (var k in mm.men) K.gone(mm, k); K.room('diner', function () { if (RP.Clock) RP.Clock.set(2); K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); K.lock(true); [['jonah', 'jonah'], ['nell', 'counter'], ['odell', 'till'], ['dov', 'in']].forEach(function (q, i) { K.face(K.person(mm, q[0], K.spot('diner.' + q[1], 'diner', 1.5 + i, 6))); }); K.say(mm, 'diner', { then: function () { mm.over = true; } }); });
         },
         check: function (mm) { if (!mm.over) return false; K.lock(false); T.save('evicted'); return true; } }
     ],

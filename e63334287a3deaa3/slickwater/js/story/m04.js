@@ -108,10 +108,9 @@
         check: function (mm, dt) { var near = Math.min(K.to(YARD) / 2, mm.cars.chase0 && !mm.cars.chase0.dead ? K.off(mm.cars.chase0) : 999, mm.cars.chase1 && !mm.cars.chase1.dead ? K.off(mm.cars.chase1) : 999); mm.awayT = near > 110 ? mm.awayT + dt : 0; return K.in(mm.cars.big) && mm.awayT > 2.5; },
         fail: function (mm) { return mm.cars.big.dead ? 'That was the radio' : null; } },
 
-      { id: 'end', text: '',
+      { id: 'end', text: '', film: ['fenn', 'nell'],
         enter: function (mm) {
-          K.room('diner', function () { var v = mm.cars.big; if (v) K.halt(v); K.be('jonah', K.spot('diner.booth', 'diner', 0, 5)); K.person(mm, 'fenn', K.spot('diner.booth2', 'diner', 1.5, 5)); K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2.5, 4)); });
-          K.say(mm, 'end', { then: function () { mm.over = true; } });
+          K.room('diner', function () { var v = mm.cars.big; if (v) K.halt(v); K.be('jonah', K.spot('diner.booth', 'diner', 0, 5)); K.person(mm, 'fenn', K.spot('diner.booth2', 'diner', 1.5, 5)); K.person(mm, 'nell', K.spot('diner.counter', 'diner', 2.5, 4)); K.face(mm.men.fenn); K.face(mm.men.nell); K.say(mm, 'end', { then: function () { mm.over = true; } }); });
         },
         check: function (mm) { return mm.over; } }
     ],

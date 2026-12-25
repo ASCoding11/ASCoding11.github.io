@@ -1113,7 +1113,7 @@
   }
   P.frame = function (p, dt) {
     var a = p.actor, d = def(p);
-    a.setBack((p.load || 0) >= 4 ? 'lootbag' : backGun(p));
+    a.setBack((p.load || 0) >= 4 && a._holds !== 'cake' ? 'lootbag' : backGun(p));
     if (p.model && p.model.userData.w) {   // the slide, the pump, the bolt; and a hot barrel smokes
       var gs = p._gs || (p._gs = {}), e = p.inv[p.cur], gw = p.model.userData.w; gs.empty = !!(e && d.mag && e.mag === 0 && !d.taser); gs.reload = p.reload ? (p.reload.type === 'shell' ? -1 : p.reload.t / p.reload.dur) : -1; gs.wasEmpty = !!(p.reload && p.reload.empty); gs.trig = p.fireHeld && !d.melee; RP.GunModels.work(p.model, dt, gs);
       if (gw.heat > 0.45 && gw.t > 0.14 && gw.t < 1.6) { p._smk = (p._smk || 0) - dt; if (p._smk <= 0) { p._smk = 0.07; RP.FX.wisp(p.model.userData.muzzle.getWorldPosition(_o), gw.heat * (1 - gw.t / 1.6)); } }

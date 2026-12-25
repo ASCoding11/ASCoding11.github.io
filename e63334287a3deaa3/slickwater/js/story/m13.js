@@ -63,7 +63,7 @@
         check: function (mm) { if (!mm.begun || !mm.begun.calls) { if (K.near(post(4, 5), 45)) return false; K.once(mm, 'calls'); } return !!mm.said.calls; } },
 
       // the cut is the point: nobody drives anywhere with that in their hand
-      { id: 'garage', text: '', at: null, checkpoint: true,
+      { id: 'garage', text: '', film: ['odell', 'jonah'], at: null, checkpoint: true,
         enter: function (mm) {
           for (var k in mm.men) K.gone(mm, k); K.room('garage', function () {
             if (RP.Clock) RP.Clock.set(23.5); var v = K.car(mm, 'duchess', 'coupe', K.curb('garage'), DARK); K.put(v, K.curb('garage')); K.be('mara', K.spot('garage.car', 'garage', 1, 3.4)); K.lock(true); K.person(mm, 'odell', K.spot('garage.seat', 'garage', -0.6, 3)); K.person(mm, 'jonah', K.spot('garage.door', 'garage', -6, 6)); K.face(mm.men.jonah, mm.men.odell.pos); K.face(mm.men.odell); RP.emit('music', 'none');

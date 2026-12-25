@@ -68,7 +68,7 @@
         },
         check: function (mm) { if (K.speed() > 3.4) { mm.ran = true; K.bark('norun'); } if (mm.men.marlow && K.near(mm.men.marlow.pos, 5)) { if (K.once(mm, 'marlow')) K.face(mm.men.marlow); } return K.near(sp('street', -34, 5), 6) && !T.busy(2); } },
 
-      { id: 'board', text: '', at: null, checkpoint: true,
+      { id: 'board', text: '', film: ['jonah', 'nell', 'fenn'], at: null, checkpoint: true,
         enter: function (mm) { if (mm.retry) { mm.found = Object.assign({}, mem().found); } for (var k in mm.men) K.gone(mm, k); K.room('diner', function () { if (RP.Clock) RP.Clock.set(23); K.be('mara', K.spot('diner.booth', 'diner', 0, 5)); K.lock(true); [['jonah', 'booth2'], ['nell', 'counter'], ['fenn', 'till']].forEach(function (q, i) { K.face(K.person(mm, q[0], K.spot('diner.' + q[1], 'diner', 1.5 + i, 6))); }); K.say(mm, 'board', { then: function () { mm.over = true; } }); }); },
         check: function (mm) { if (!mm.over) return false; K.lock(false); T.save('viewed'); return true; } }
     ],
