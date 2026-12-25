@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Tumble Trials: see your bean at the start",
+  "tags": [
+    "Tumble Trials"
+  ],
+  "items": [
+    "The start arch no longer blocks the view on upright phones when you start from the back rows."
+  ],
+  "es": {
+    "Tumble Trials: see your bean at the start": "Tumble Trials: ve a tu frijol en la salida",
+    "Tumble Trials": "Tumble Trials",
+    "The start arch no longer blocks the view on upright phones when you start from the back rows.": "El arco de salida ya no tapa la vista en móviles en vertical si sales desde atrás."
+  }
+}
