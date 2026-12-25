@@ -62,8 +62,18 @@ export default {
       await crew(t); const at = () => S(t, () => { const c = Motherlode.core.S; return [c.mines[0].shafts[0].slk > 0, +c.stats.mined.toFixed(3), c.stats.wakes]; }); await t.run(5000); const work = (await at())[1]; t.check(work > 0, 'he dug nothing in five seconds before he sat down'); await t.eval(() => { Motherlode.core.forceSlack(0, 'shaft', 0); }); await t.run(300); const sat = await at(); t.same([sat[0], sat[2]], [true, 0], 'whether he sits, and how often you woke somebody'); await t.run(7000); t.same(await at(), sat, 'the same and the ore dug, seven seconds later');
       await tap(t, 'miner'); await t.run(100); const up = await at(); t.same([up[0], up[2]], [false, 1], 'whether he sits, and how often you woke somebody, after tapping him'); await t.run(5000); t.check((await at())[1] > sat[1], 'awake, and he still digs nothing');
     },
+    'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
+      await t.press('#menuBtn'); await t.run(300);
+      t.same(await t.eval(() => {
+        const send = (el, o) => !el.dispatchEvent(new WheelEvent('wheel', Object.assign({ bubbles: true, cancelable: true }, o)));
+        const row = document.createElement('div'); row.style.cssText = 'position:fixed;left:0;top:0;width:100px;overflow-x:auto;z-index:9'; row.innerHTML = '<div style="width:400px;height:20px"></div>'; document.body.appendChild(row);
+        const r = [send(document.body, { deltaY: -4, ctrlKey: true }), send(document.body, { deltaX: 60, deltaY: 3 }), send(document.body, { deltaY: 60 }), send(row, { deltaX: 60 }), send(row, { deltaX: -60 })];
+        row.remove(); return r.join();
+      }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
+    } },
   },
   breaks: [
+    { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
     { name: 'the minecart sells nothing', file: 'js/core.js', find: 'core.tapYard = function (m) { return tapMover(m, \'yard\'); };', put: 'core.tapYard = function (m) { return false; };', test: 'ore pays only once it has been dug, lifted and sold' },
     { name: 'levels are free', file: 'js/core.js', find: 'S.cash -= inf.cost; if (S.cash < 0) S.cash = 0;', put: '', test: 'a level costs its price and digs more' },
     { name: 'time away pays nothing', file: 'js/core.js', find: "cash = earn(cash, -1, 'away');", put: 'cash = 0;', test: 'managers run the mine, and it earns half while the game is closed' },
