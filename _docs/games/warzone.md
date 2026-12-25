@@ -226,6 +226,12 @@ Hard, before (12 to 24 matches a kind) and after (30 to 60):
 (The last three were measured at 0.95, 0.77 and 0.7; the numbers in the game are 0.93, 0.8 and 0.65.) A player who
 does nothing still wins none. With people on both sides nothing changed: those bots are at full strength.
 
+**You come in looking along the way out (25 December 2026; test: `versus-map.js`).** `wayOut()` in `js/mp.js` turns
+you to the furthest point you can see of the first 14 m of the walk to the middle. Until then it was straight at the
+middle, whatever stood between: leaves or a wall filled over half the picture at one start in eleven by day and one
+in eighteen at The Hamlet (now one in 330 and one in 38). Starts so hemmed in that no way out is in sight are left
+out (9 of 397 by day, 1 of 273 at The Hamlet).
+
 **Names.** `private_` in `js/mp.js` refuses a name with seven digits or more in all, or an e-mail or web address,
 says why, and shows such a name from an older page as a plain one; `/namefilter.js`, which 63 pages share, is as it
 was.
