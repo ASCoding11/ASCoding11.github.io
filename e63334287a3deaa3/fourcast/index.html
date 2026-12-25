@@ -658,7 +658,7 @@ $('share').onclick=()=>{
 // ---- settings ----
 function syncSettings(){
   const hs=$('hardSw');
-  hs.setAttribute('aria-checked',String(G.hard));
+  hs.setAttribute('aria-checked',String(G.done?S.hard:G.hard)); // with the word over, it is about the next one
   // hard mode can only change before the first guess of a game
   hs.disabled=G.guesses.length>0&&!G.done;
   $('hardNote').textContent=hs.disabled?'You can switch hard mode before your first guess of a game.':'Letters you’ve found must be used in every later guess.';
@@ -668,7 +668,7 @@ function syncSettings(){
 if(BOARDS>1)$('hardRow').hidden=true;
 $('hardSw').onclick=()=>{
   if($('hardSw').disabled)return;
-  S.hard=!G.hard;ls.set(SLUG+':settings',S);
+  S.hard=!(G.done?S.hard:G.hard);ls.set(SLUG+':settings',S);
   if(!G.done){G.hard=S.hard;saveProgress()}
   render();toast(S.hard?'Hard mode on':'Hard mode off',1000);
 };
