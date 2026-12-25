@@ -1373,7 +1373,7 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     w.GH = { DATA: D, money: n => '$' + n };
     ['js/wrecks.js', 'js/models.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     const world = w.GH.World(new w.THREE.Scene(), quality || 'medium');
-    return { W: world, L: world.L, GH: w.GH };
+    return { W: world, L: world.L, GH: w.GH, THREE: w.THREE };
   }
   // a new business with the pads up to (not including) `id` built, the town drawn for it
   const next = (c, id) => { const p = D.PADS.concat(D.CUP).find(q => q.id === id); c.S.cash = c.padCost(id) * 2; if (p.lvl) c.S.rep = Math.max(c.S.rep, D.REP_LEVELS[p.lvl - 1]); return c.buy(id); };
@@ -1445,6 +1445,18 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const t = town(), c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c); assert.strictEqual(c.builtCount(), D.PADS.length);
     // the estate: its pad stands clear of the rock, on the road that ends there, with the lift's doors in front of it
     const e = L.PADPOS.estate, k = L.CLIFF; assert.ok(Math.hypot(e[0] - k.x, e[1] - k.z) > k.r + 4); assert.ok(t.W.isRoad(e[0], e[1])); assert.ok(!t.W.collide(e[0], e[1], 2).hit);
+  });
+
+  test('floors: you, the helpers and the cars stand on every floor, not in it, and on the ground everywhere else', () => {
+    const t = town(), { W, L } = t, c = mk(); W.sync(c);
+    assert.strictEqual(W.floorAt(L.SPAWN.x, L.SPAWN.z), 0); assert.strictEqual(W.floorAt(L.BAYS[0].x, L.BAYS[0].z), 0.1); assert.strictEqual(W.floorAt(44, -6), 0, 'no floor in a showroom that is not built');
+    assert.strictEqual(W.floorAt(L.BAYS[5].x, L.BAYS[5].z), 0, 'nor in a bay that is not');
+    D.PADS.forEach(p => next(c, p.id)); W.sync(c);
+    [[L.DISP[0], 0.12], [L.DISP[9], 0.12], [L.RESTO, 0.12], [L.STUDIO, 0.12], [L.BREAK, 0.1], [L.BAYS[5], 0.1], [{ x: -52, z: 12 }, 0.12], [{ x: 195, z: 12 }, 0.145], [L.SPAWN, 0], [{ x: 0, z: 48 }, 0]].forEach(([p, y]) => assert.ok(Math.abs(W.floorAt(p.x, p.z) - y) < 1e-9, JSON.stringify(p) + ' ' + W.floorAt(p.x, p.z)));
+    // the top of each listed floor is where its shape's top is
+    const V = new t.THREE.Vector3(), ray = new t.THREE.Raycaster(), ms = []; W.scene.updateMatrixWorld(true); W.scene.traverse(o => { if (o.isMesh && !o.userData.blob) ms.push(o); });
+    [L.DISP[0], L.RESTO, { x: -52, z: 12 }].forEach(p => { ray.set(V.set(p.x + 1.3, 1, p.z + 1.7), new t.THREE.Vector3(0, -1, 0)); const h = ray.intersectObjects(ms, false)[0]; assert.ok(h && Math.abs(h.point.y - 0.12) < 0.005, JSON.stringify(p) + ' ' + (h && h.point.y)); });
+    const o = {}; W.stand(o, 0, 48); assert.strictEqual(o.floor, 0); W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(o.floor > 0 && o.floor < 0.06, 'a step up, not a jump'); for (let i = 0; i < 40; i++) W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(Math.abs(o.floor - 0.12) < 0.001);
   });
 
   // ---------- the arrow
