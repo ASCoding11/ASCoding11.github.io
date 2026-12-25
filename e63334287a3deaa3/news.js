@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.206.1', title: 'Scribble Live: see the whole drawing while you type', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows.']},
+    {date: '2026-12-24', version: '2.206', title: 'Blitzline: the menus by controller too', kind: 'feature',
+     tags: ['Blitzline'], items: [
+      'The buttons over your receivers, the tips and How to play show what is printed on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you']},
     {date: '2026-12-24', version: '2.205.3', title: 'Showdown: every shown card can be read', kind: 'fix',
      tags: ['Showdown'], items: [
       'Sideways on a phone, cards shown at the end sit beside each player\'s name, so two players on one side no longer hide each other\'s.',

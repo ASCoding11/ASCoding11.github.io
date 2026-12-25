@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Scribble Live: see the whole drawing while you type": "Scribble Live: ves todo el dibujo mientras escribes",
+    "Scribble Live": "Scribble Live",
+    "Sideways on a phone, the bottom of the drawing was cut off when the keyboard opened. Now all of it shows.": "En horizontal en el móvil, la parte de abajo del dibujo se cortaba al abrir el teclado. Ahora se ve entero.",
+    "Blitzline: the menus by controller too": "Blitzline: también los menús con el control",
+    "Blitzline": "Blitzline",
+    "The buttons over your receivers, the tips and How to play show what is printed on your own Xbox, PlayStation or Nintendo controller": "Los botones sobre tus receptores, las pistas y Cómo se juega muestran lo que pone en tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
     "Showdown: every shown card can be read": "Showdown: se leen todas las cartas mostradas",
     "Showdown": "Showdown",
     "Sideways on a phone, cards shown at the end sit beside each player's name, so two players on one side no longer hide each other's.": "En horizontal en el móvil, las cartas que se muestran al final van junto al nombre de cada jugador, así que dos jugadores del mismo lado ya no se las tapan.",
