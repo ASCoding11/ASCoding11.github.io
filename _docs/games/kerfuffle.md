@@ -165,3 +165,5 @@ sets. `window.SmashLooks` lends the game's drawing to the Locker (`on(ctx, fn)` 
 moment). `window.KERFUFFLE` (also `window.SMASHDUDES`) exposes the state for tests, including `sim(cfg, frames)`,
 which plays a match between computer players as fast as it can and returns who was knocked out at what damage
 (useful when changing a move's numbers), and `tin`, the touch input, which tests can set.
+
+**The notch:** the menu's `.inner` keeps at least the phone's own left margin (`safe-area-inset-left`), as the touch buttons do.

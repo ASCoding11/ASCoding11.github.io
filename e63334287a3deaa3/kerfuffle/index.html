@@ -104,6 +104,7 @@ body.portrait #tGrb{right:calc(84px + env(safe-area-inset-right,0px));bottom:cal
 .menu{background:linear-gradient(100deg,rgba(11,13,26,.97) 0%,rgba(11,13,26,.9) 38%,rgba(11,13,26,.3) 70%,transparent 100%);align-items:flex-start}
 .center{background:rgba(11,13,26,.62);align-items:center;justify-content:center}
 .inner{width:min(520px,100%);padding:clamp(18px,4vh,44px) clamp(18px,4vw,46px);margin:auto 0}
+.menu .inner{padding-left:max(clamp(18px,4vw,46px),env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
 .center .inner{background:var(--panel-2);border:1px solid var(--line);border-radius:6px;margin:auto;width:min(480px,calc(100% - 24px));padding:22px 24px;box-shadow:0 30px 80px rgba(0,0,0,.55);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
 .kicker{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;font:600 12px var(--f-u);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
 .kicker b{color:var(--hot)}
