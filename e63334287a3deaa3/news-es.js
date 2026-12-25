@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: clear of the notch": "Deepword: lejos de la muesca",
+    "Deepword": "Deepword",
+    "Quit, the clock and the Dive button keep clear of the notch when you hold your phone sideways.": "Salir, el reloj y el botón de sumergirse quedan lejos de la muesca cuando giras el móvil.",
+    "Messages fit the screen and no longer cover the question.": "Los mensajes caben en la pantalla y ya no tapan la pregunta.",
     "Stackfall: clear of the notch": "Stackfall: lejos de la muesca",
     "Stackfall": "Stackfall",
     "Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.": "Los botones de mover, girar y soltar quedan lejos de la muesca cuando giras el móvil.",

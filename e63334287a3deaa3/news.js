@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.201.5', title: 'Deepword: clear of the notch', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Quit, the clock and the Dive button keep clear of the notch when you hold your phone sideways.',
+      'Messages fit the screen and no longer cover the question.']},
     {date: '2026-12-24', version: '2.201.4', title: 'Stackfall: clear of the notch', kind: 'fix',
      tags: ['Stackfall'], items: [
       'Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.']},
