@@ -12,6 +12,8 @@
 //   touch: { stick, look, buttons: [] }                            selectors; stick and buttons as the player sees them
 //            float: true        the stick is wherever the thumb lands in that box (then `stick` is the box, and only its middle counts for the notch)
 //            hold: '#right'     no stick: the button that moves you while it is held
+//            area: true         that is no button but the whole screen: you go where the finger is
+//            field()            [left, top, right, bottom] of the playing field on the canvas: nothing may cover it
 //   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
 //   two: { begin(t), pos(), go: [,], acts: { name: { pad, seen(i) } } }      two players at one screen, each with a controller: pos() is [[x, y], [x, y]]
 //   pause: { shown() }                                             true while the pause menu is up
@@ -63,7 +65,7 @@ export const CHECKS = [
     await s.begin(t); const k = s.keys.go, K = t.page.keyboard;
     await K.down(k); await moves(t, s, 'holding the key'); await K.up(k); await still(t, s, 'after letting go');
     // another tab while the key is down: the page never hears it come up
-    await K.down(k); await t.run(400); await t.eval(() => __clk.away(true)); await t.run(300); await t.eval(() => __clk.away(false)); await K.up(k).catch(() => {});
+    await K.down(k); await t.run(400); await t.eval(() => { __clk.away(true); __clk.deaf(true); }); await t.run(300); await K.up(k).catch(() => {}); await t.eval(() => { __clk.deaf(false); __clk.away(false); });
     if (await t.eval(s.pause.shown)) await s.resume(t); await t.needs(s.playing, 3000, 'it did not come back from the other tab'); await still(t, s, 'a key held while leaving for another tab');
     // Cmd + the key on a Mac: the letter's own keyup never comes
     await t.eval(k => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', k, k.slice(-1).toLowerCase(), true); say('keyup', 'MetaLeft', 'Meta', false); }, k);
@@ -130,11 +132,15 @@ export const CHECKS = [
     const box = await t.eval(l => l.map(q => { const e = document.querySelector(q); if (!e) return [q]; const b = e.getBoundingClientRect(); return [q, b.left, b.top, b.right, b.bottom, !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 45 : b.width * 0.45) && Math.abs(b.width - b.height) < 4]; }), [T.stick || T.hold, ...T.buttons].filter(Boolean));
     const W = await t.eval(() => [innerWidth, innerHeight]), I = insets[t.size], on = box.filter(b => b[5] && b[3] - b[1] > 4); t.check(on.length > 1, 'no touch controls on the screen');
     for (const [q, l, u, r, d] of on) {
-      if (T.float && q === T.stick) continue;
+      if (T.float && q === T.stick || T.area && q === T.hold) continue;
       const over = Math.max(I.left - l, I.top - u, r - (W[0] - I.right), d - (W[1] - I.bottom)); t.check(over <= 1, `${q} is ${Math.round(over)} px under the notch or the home bar`);
       t.check(Math.min(r - l, d - u) >= 39.5, `${q} is only ${Math.round(Math.min(r - l, d - u))} px wide`);
     }
-    for (let i = 0; i < on.length; i++) for (let k = i + 1; k < on.length; k++) { const a = on[i], b = on[k], x = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), y = Math.min(a[4], b[4]) - Math.max(a[2], b[2]); const far = a[6] && b[6] && Math.hypot((a[1] + a[3] - b[1] - b[3]) / 2, (a[2] + a[4] - b[2] - b[4]) / 2) > (a[3] - a[1] + b[3] - b[1]) / 2 - 3; t.check(far || !(x > 3 && y > 3), `${a[0]} and ${b[0]} are on top of each other (${Math.round(x)} × ${Math.round(y)} px)`); }
+    for (let i = 0; i < on.length; i++) for (let k = i + 1; k < on.length; k++) { const a = on[i], b = on[k], x = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), y = Math.min(a[4], b[4]) - Math.max(a[2], b[2]); const far = T.area && a[0] === T.hold || a[6] && b[6] && Math.hypot((a[1] + a[3] - b[1] - b[3]) / 2, (a[2] + a[4] - b[2] - b[4]) / 2) > (a[3] - a[1] + b[3] - b[1]) / 2 - 3; t.check(far || !(x > 3 && y > 3), `${a[0]} and ${b[0]} are on top of each other (${Math.round(x)} × ${Math.round(y)} px)`); }
+    if (T.field) {   // what is drawn on the canvas: not under a button, the notch or the home bar
+      const [l, u, r, d] = await t.eval(T.field), over = Math.max(I.left - l, I.top - u, r - (W[0] - I.right), d - (W[1] - I.bottom)); t.check(over <= 1, `the playing field is ${Math.round(over)} px under the notch or the home bar`);
+      for (const [q, a, b, c, e] of on) if (q !== T.hold) { const x = Math.min(r, c) - Math.max(l, a), y = Math.min(d, e) - Math.max(u, b); t.check(!(x > 1 && y > 1), `${q} covers ${Math.round(y)} px of the playing field`); }
+    }
     const main = T.stick || T.hold; if (!main) return pageStays(t, W, [W[0] / 2, W[1] * 0.7]);
     const [sx, sy] = await t.mid(main), zone = on.find(b => b[0] === main), R = T.hold ? 0 : T.float ? 45 : (zone[3] - zone[1]) / 2, go = T.go || [0, -1];
     const down = async p => { if (T.float) { await t.finger('touchStart', [[sx, sy]]); await t.run(17); await t.finger('touchMove', [p]); } else await t.finger('touchStart', [p]); };

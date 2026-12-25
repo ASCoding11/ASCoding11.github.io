@@ -89,6 +89,8 @@
   Object.defineProperty(Document.prototype, 'hidden', { configurable: true, get: () => hidden });
   Object.defineProperty(Document.prototype, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
   clk.away = on => { hidden = on; document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); W.dispatchEvent(new Event(on ? 'blur' : 'focus')); };
+  // a key let go of while another tab is open: this page never hears it (Chrome's keyboard would still tell it here)
+  let deaf = false; clk.deaf = on => { deaf = on; }; W.addEventListener('keyup', e => { if (deaf && e.isTrusted) e.stopImmediatePropagation(); }, true);
 
   // ---- drawing in 3D is by far the slowest part without a graphics card: it is only done when a picture is wanted
   for (const G of [W.WebGLRenderingContext, W.WebGL2RenderingContext]) if (G) for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements', 'clear', 'blitFramebuffer']) {

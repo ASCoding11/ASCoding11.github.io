@@ -6,8 +6,8 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop.
-Games with their own older controller code: Boostball, Fastbreak, Rimshot, Blitzline, Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline.
+Games with their own older controller code: Boostball, Fastbreak, Rimshot, Glidepuck, Sandspike, Putt Putt, Golf Tour, Pitchside.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
 
@@ -21,7 +21,7 @@ Games with their own older controller code: Boostball, Fastbreak, Rimshot, Blitz
   caught (pointer lock) has to let `PAD.on` through as it does for touch: a browser never catches the mouse for a controller.
 - A trigger as a slider: `PAD.value('rt')` is 0 to 1 (Slipstream's throttle).
 - Buttons that change with the moment (Blitzline's A snaps, throws, stiff-arms or switches): leave `buttons` out, read `PAD.me` after `PAD.poll()`
-  (sticks, `is` held, `hit` pressed, `up` let go; null unless the controller is playing), and give the words for the list in `words`.
+  (sticks, `is` held, `hit` pressed, `up` let go; null unless the controller is playing), and give the words for the list in `words`. `table` is a selector for help cells written with Xbox names; they get the player's own.
 - Two players at one screen: give `players: () => 2` (or 1 while one plays alone) and read `PAD.seat[0]` and `PAD.seat[1]` after `PAD.poll()`: the
   stick, what is held (`is`), what was just pressed (`hit`) and `name(btn)` for that player's own controller. Pulling out either one pauses.
 - Unplugging it, or an empty battery, calls the game's `pause`, but only if the controller was what the player was using.

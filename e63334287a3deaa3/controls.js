@@ -11,6 +11,7 @@
      press: (action, down) => {},                         // that action begins (true) or ends (false)
      labels: {jump: 'Jump', fire: 'Fire'},                // words for the list of buttons, in English (lang.js puts them in Spanish)
      words: {rt: 'Sprint'},                               // the list of buttons for a game without `buttons` (see PAD.me)
+     table: '#help td:nth-child(3)',                      // cells written with Xbox names (A, LB, RT, Back, Start): they get the names on the player's own
      pause: () => {},                                     // Menu button while playing, and when the controller is unplugged
      resume: () => {},                                    // Menu button while paused (left out: nothing)
      back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent; return false to send it too)
@@ -215,6 +216,9 @@
 
     function list() {
       document.querySelectorAll('[data-pad-key]').forEach(e => { e.hidden = !P.on; const n = P.name(e.dataset.padKey); if (e.textContent !== n) e.textContent = n; });
+      if (cfg.table && P.on) document.querySelectorAll(cfg.table).forEach(e => {
+        if (e.textContent !== e.dataset.n) e.dataset.w = e.textContent; const n = e.dataset.n = e.dataset.w.replace(/\b(A|B|X|Y|LB|RB|LT|RT|Back|Start)\b/g, m => P.name(m === 'Back' ? 'view' : m === 'Start' ? 'menu' : m.toLowerCase())); if (e.textContent !== n) e.textContent = n;
+      });
       const l = document.querySelectorAll('[data-pad-list]'); if (!l.length) return; style();
       const w = cfg.labels || {}, out = [];
       if (cfg.move || cfg.words) out.push([tr('Left stick'), tr(w.move || 'Move')]); if (cfg.look) out.push([tr('Right stick'), tr(w.look || 'Look')]);
