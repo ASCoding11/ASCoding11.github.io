@@ -282,6 +282,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **One press skips a scene** (`scene(what happens, 'its slide')` in mine.js): a new press, half a second in at the earliest, because in the air Space is held to rise. The
   second word names its lines in `SR.GIST` (lines.js), and `SR.slide` (story.js) shows those on a dark page until the next press: at most two, only what the next part
   needs, and nothing the goal says anyway. A scene that is only something to look at has none. While the page is up `tick` in main.js takes no steps, so nothing goes on behind it.
+* **Every figure and word of the HUD has a dark plate under it** (`dark` and `plate` in hud.js), the list of keys at the bottom right too: white spray and lit cloud run right behind them in a chase.
 * **What is in the way is moved between two shots.** The Hermit falls wherever it was hit last, which could be right between the hero and the eye afterwards. While the view is on the wall, `tidy()`
   in boil.js sets the wreck down where it always lies after a save point (`h.layAt`), solid from then on, and nobody is left lying where the sea comes in.
 * **A press is never lost.** The fighting code does not ask "was this pressed in this step" but `SR.In.want(action)`: pressed within the last .3 s and not
