@@ -16,7 +16,7 @@ after. Hunger Trials goes first and must pass before the next one starts, becaus
 Mark each line when it is merged.
 
 1. **First:** Hunger Trials (done, #1605).
-2. **Shooters and fighters:** Shell Crackers, Blockstorm, Battle Royale, Bed Battles, Sky Duel, Backrooms 1v1–4v4,
+2. **Shooters and fighters:** Shell Crackers (done, #1676), Blockstorm, Battle Royale, Bed Battles, Sky Duel, Backrooms 1v1–4v4,
    Smash Dudes, Lokop, WWII: Frontline, WWII: Ironwing, WWII Frontline: Warzone.
 3. **Sports and duels:** Boostball, Rimshot, Sandspike, Glidepuck, Sumo Duel, Tank Duel, Blitzline, Fastbreak,
    Pitchside, Golf Tour.
