@@ -12,6 +12,7 @@
 //   touch: { stick, look, buttons: [] }                            selectors; stick and buttons as the player sees them
 //            float: true        the stick is wherever the thumb lands in that box (then `stick` is the box, and only its middle counts for the notch)
 //            hold: '#right'     no stick: the button that moves you while it is held
+//            words: ['#tip']    lines of text that must not lie on the buttons
 //            area: true         that is no button but the whole screen: you go where the finger is
 //            field()            [left, top, right, bottom] of the playing field on the canvas: nothing may cover it
 //   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
@@ -129,12 +130,12 @@ export const CHECKS = [
   { kind: 'touch', name: 'thumbs', sizes: ['phone', 'sideways'], needs: s => s.touch, run: async (t, s) => {
     const T = s.touch; t.cdp ||= await t.ctx.newCDPSession(t.page); await t.cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: insets[t.size] }); await s.begin(t); await t.run(400);
     // where things are: clear of the notch and the home bar, big enough, not on top of each other, within a thumb's reach
-    const box = await t.eval(l => l.map(q => { const e = document.querySelector(q); if (!e) return [q]; const b = e.getBoundingClientRect(); return [q, b.left, b.top, b.right, b.bottom, !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 45 : b.width * 0.45) && Math.abs(b.width - b.height) < 4]; }), [T.stick || T.hold, ...T.buttons].filter(Boolean));
+    const box = await t.eval(l => l.map(q => { const e = document.querySelector(q); if (!e) return [q]; const b = e.getBoundingClientRect(); return [q, b.left, b.top, b.right, b.bottom, !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 45 : b.width * 0.45) && Math.abs(b.width - b.height) < 4]; }), [T.stick || T.hold, ...T.buttons, ...(T.words || [])].filter(Boolean));
     const W = await t.eval(() => [innerWidth, innerHeight]), I = insets[t.size], on = box.filter(b => b[5] && b[3] - b[1] > 4); t.check(on.length > 1, 'no touch controls on the screen');
     for (const [q, l, u, r, d] of on) {
       if (T.float && q === T.stick || T.area && q === T.hold) continue;
       const over = Math.max(I.left - l, I.top - u, r - (W[0] - I.right), d - (W[1] - I.bottom)); t.check(over <= 1, `${q} is ${Math.round(over)} px under the notch or the home bar`);
-      t.check(Math.min(r - l, d - u) >= 39.5, `${q} is only ${Math.round(Math.min(r - l, d - u))} px wide`);
+      if (!(T.words || []).includes(q)) t.check(Math.min(r - l, d - u) >= 39.5, `${q} is only ${Math.round(Math.min(r - l, d - u))} px wide`);
     }
     for (let i = 0; i < on.length; i++) for (let k = i + 1; k < on.length; k++) { const a = on[i], b = on[k], x = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), y = Math.min(a[4], b[4]) - Math.max(a[2], b[2]); const far = T.area && a[0] === T.hold || a[6] && b[6] && Math.hypot((a[1] + a[3] - b[1] - b[3]) / 2, (a[2] + a[4] - b[2] - b[4]) / 2) > (a[3] - a[1] + b[3] - b[1]) / 2 - 3; t.check(far || !(x > 3 && y > 3), `${a[0]} and ${b[0]} are on top of each other (${Math.round(x)} × ${Math.round(y)} px)`); }
     if (T.field) {   // what is drawn on the canvas: not under a button, the notch or the home bar
