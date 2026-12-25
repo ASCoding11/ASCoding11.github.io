@@ -102,31 +102,31 @@
     var g = MADE[pose + side]; if (!g) { g = MADE[pose + side] = new Builder().geometry(); JOBS.push(function () { shape(g, pose, side); }); if (late) WR.fillHands(); }
     return worn(new THREE.Mesh(g, mat || HM), pose, side);
   }
-  /* An open right glove that can close: glove.close(0..1) curls the fingers down and the thumb in. The bend is worked out
+  /* An open glove that can close (side: 1 the right one, -1 the left): glove.close(0..1) curls the fingers down and the thumb in. The bend is worked out
      once, half way and all the way, as two morph targets, so closing costs the processor nothing. */
-  function bend(g, much) {
+  function bend(g, much, side) {
     var p = g.attributes.position.array, n = g.attributes.normal.array, P = new Float32Array(p.length), N = new Float32Array(p.length), Y0 = 0.002, Z0 = -0.024, E = new THREE.Euler(), M = new THREE.Matrix4(), v = new THREE.Vector3();
     for (var i = 0; i < p.length; i += 3) {
-      var x = p[i], y = p[i + 1], z = p[i + 2], a = n[i], b = n[i + 1], c = n[i + 2], eg = -0.051 - Math.max(0, -0.038 - z) * 0.25, hf = 0.0003 + 0.0052 * step(-0.036, -0.020, z), th = step(eg + hf, eg - hf, x) * step(0.022, -0.016, z), mf = much * (1 - th);   // th: how far this spot is thumb (a clean cut between it and the first finger, a soft one in the web)
+      var x = p[i] * side, y = p[i + 1], z = p[i + 2], a = n[i] * side, b = n[i + 1], c = n[i + 2], eg = -0.051 - Math.max(0, -0.038 - z) * 0.25, hf = 0.0003 + 0.0052 * step(-0.036, -0.020, z), th = step(eg + hf, eg - hf, x) * step(0.022, -0.016, z), mf = much * (1 - th);   // th: how far this spot is thumb (a clean cut between it and the first finger, a soft one in the web)
       if (th > 0) { E.set(-0.25 * much * th, -0.42 * much * th, 0.40 * much * th); M.makeRotationFromEuler(E); v.set(x + 0.040, y + 0.004, z - 0.008).applyMatrix4(M); x = v.x - 0.040; y = v.y - 0.004; z = v.z + 0.008; v.set(a, b, c).applyMatrix4(M); a = v.x; b = v.y; c = v.z; }
       if (z < Z0 && mf > 1e-3) { var K = mf / 0.085, f = Math.min(mf * 1.05, (Z0 - z) * K), past = (Z0 - z) - f / K, s = Math.sin(f), q = Math.cos(f), h = y - Y0; z = Z0 - s / K - q * past - s * h; y = Y0 - (1 - q) / K - s * past + q * h; var b2 = b * q + c * s; c = -b * s + c * q; b = b2; }
-      P[i] = x; P[i + 1] = y; P[i + 2] = z; N[i] = a; N[i + 1] = b; N[i + 2] = c;
+      P[i] = x * side; P[i + 1] = y; P[i + 2] = z; N[i] = a * side; N[i + 1] = b; N[i + 2] = c;
     }
     return [new THREE.BufferAttribute(P, 3), new THREE.BufferAttribute(N, 3)];
   }
-  var CLOSING = null;
+  var CLOSING = {};
   // (it copies the open glove, so its shape is a job of its own, done after that one; until then it is empty, morph targets and all)
-  function grabber() {
-    var m = hand('open', 1), open = m.geometry, g = CLOSING;
+  function grabber(side) {
+    var m = hand('open', side), open = m.geometry, g = CLOSING[side];
     if (!g) {
-      g = CLOSING = new THREE.BufferGeometry(); closing(g, open);
-      JOBS.push(function () { closing(g, open); g.boundingBox = g.boundingSphere = null; }); if (late) WR.fillHands();
+      g = CLOSING[side] = new THREE.BufferGeometry(); closing(g, open, side);
+      JOBS.push(function () { closing(g, open, side); g.boundingBox = g.boundingSphere = null; }); if (late) WR.fillHands();
     }
     m.geometry = g; m.updateMorphTargets(); m.close = function (t) { var I = m.morphTargetInfluences; if (I) { I[0] = t < 0.5 ? t * 2 : 2 - t * 2; I[1] = t < 0.5 ? 0 : t * 2 - 1; } }; return m;
   }
-  function closing(g, open) {
+  function closing(g, open, side) {
     for (var k in open.attributes) g.setAttribute(k, open.attributes[k]);
-    var A = bend(g, 0.95), B = bend(g, 1.9); g.morphAttributes = { position: [A[0], B[0]], normal: [A[1], B[1]] };
+    var A = bend(g, 0.95, side), B = bend(g, 1.9, side); g.morphAttributes = { position: [A[0], B[0]], normal: [A[1], B[1]] };
   }
   // a tube along +z, from z to z + len
   function tube(b, x, y, z, r0, r1, len, color, seg) { b.rod(x, y, z, x, y, z + len, r0, r1, color, seg || 12); }
