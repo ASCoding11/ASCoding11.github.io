@@ -105,12 +105,12 @@ when this version first wrote the node: "legacy" time, which may overlap between
 merge keeps the larger of it instead of adding), `al` (`{<uid>: ms}`, anonymous accounts merged into this one, at
 most 8), `to` (on an anonymous account's node: the account it was merged into) and, only when the account it
 publishes under is a Google sign-in (not anonymous: the hub page's `account.js` sign-in that party.js reuses, or the
-game's own Firebase user), `ga: 1` and `gn` (the Google display name, 40 characters, never the email or photo URL);
+game's own Firebase user), `ga: 1` (who it is only goes in `ge`, below, because anyone signed in can read the node);
 `av`, the player's edited avatar as a code (see `avatar.js`; taken from this browser's `avatar:v1` when it is for
 this account, else kept as the node has it); and `nt`, the colour of their name tile (`'t1:<index>'` or `'t0'`, see
 `avatar.js`; taken from this browser's `nametile:v1` only when it is for this account and the account is a Google
-sign-in, else kept as the node has it). The admin page reads `d`, `ga` and `gn` (it skips `_`, which isn't a game);
-the Leaderboards read `d` for This week and ignore `ga` and `gn`. Older copies of stats.js still open somewhere drop
+sign-in, else kept as the node has it). The admin page reads `d`, `ga` and `ge` (it skips `_`, which isn't a game);
+the Leaderboards read `d` for This week and ignore `ga` and `ge`. Older copies of stats.js still open somewhere drop
 `_` when they next write the node (their `cleanDays` doesn't know it), which only loses that overflow time from `d`,
 never from the totals. The node is never removed on disconnect, because it is the player's entry; clearing the
 browser doesn't wipe it either (only unsent seconds live in the browser). The older version overwrote the whole
@@ -139,10 +139,15 @@ game: load stats.js in the game with its folder name, then either add a reader t
 already saves or add a one-line hook where it happens, and give the game a row in `GAMES` in leaderboard.js. A test
 hook (`window.__lbs`) exists only when `navigator.webdriver` is set.
 
-**Email (`ge`):** on a Google account, each publish carries the account's email sealed to the admin key
-(`adminkey.js`'s `BackRoomSeal` of `{ k: 'ge', e, u: uid }`, about 200 characters, loaded only when there's
-something to seal), sealed once per account in each browser (localStorage `lbs:ge`) and otherwise kept as the node
-has it; only the admin page opens it. Never on anonymous accounts, and never in the clear.
+**Email and Google name (`ge`):** on a Google account, each publish carries the account's email and display name sealed
+to the admin key (`adminkey.js`'s `BackRoomSeal` of `{ k: 'ge', e, g, u: uid }`, about 250 characters, loaded only when
+there's something to seal), sealed once per account and name in each browser (localStorage `lbs:ge2`: the uid and a hash of the name) and otherwise kept
+as the node has it; only the admin page opens it. Never on anonymous accounts, and never in the clear. Until December 25,
+2026 the display name was in the node in the clear, as `gn`: it goes with that player's next publish, so nodes of people
+who haven't played since still have it (only they, or an owner in the Firebase console, can change them).
+An account with no display name is called by a name it typed or a game saved, else Player, never by its email (the same in
+social.js, party.js, aisles.js and account-nudge.js).
+`_tests/private-names.test.js` checks that no name or email is readable.
 
 **Miles kept across a records reset (`sx`):** before a game's retired record names are dropped (Slipstream's season
 1), each write folds them into `sx` on the node, `{ slipstream: { l: { <track>: best lap }, r: race records } }`,
