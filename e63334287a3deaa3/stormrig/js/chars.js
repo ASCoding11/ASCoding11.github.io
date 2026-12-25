@@ -796,7 +796,8 @@
     var mW = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
     var gl = this._gl; gl.length = 0;
-    var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
+    var Ts = 0, Vs = 0, Ws = 0, Rm = 0, gs = this._gs || (this._gs = []);
+    for (i = 0; i < gs.length; i++) gs[i].to = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
@@ -804,9 +805,15 @@
         _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
-          gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
+          for (var gi = 0; gi < gs.length && gs[gi].c !== c; gi++); if (gi === gs.length) gs.push({ c: c, w: 0, to: 0, rm: 1 }); gs[gi].to += ww; gs[gi].rm = RATE[k];
         }
       }
+    }
+    // One gait gives way to the next over an eighth of a second, however fast the speed changes: a hard stop goes through sprint, jog and walk
+    // in as many pictures, and the arms used to jump at each of them. (All of them share one phase, so they mix at any moment.)
+    for (i = 0; i < gs.length; i++) {
+      var ge = gs[i]; ge.w = snap || this._mW < 0.02 ? ge.to : M.damp(ge.w, ge.to, 12, dt); if (ge.w < 0.004) { if (!ge.to) gs.splice(i--, 1); continue; }
+      gl.push(ge.c, ge.w); Ts += ge.w * ge.c.dur; Vs += ge.w * ge.c.speed * sc; Ws += ge.w; Rm += ge.w * ge.rm;
     }
     if (Ws > 0) {
       // slower than the clips: shorter steps as well as slower ones (a person strolling does not take marching strides in
