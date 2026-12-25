@@ -174,7 +174,7 @@
     for (n = view.getUint32(o, true), o += 4, i = 0; i < n; i++) { var t = { o: o + 4, n: view.getUint16(o + 2, true), id: (view.getInt8(o) + 64) * 128 + view.getInt8(o + 1) + 64 }; tiles[view.getInt8(o) + '_' + view.getInt8(o + 1)] = t; t.base = cells; t.first = shops; front(t).forEach(function (f) { cells += f.nc; shops += f.shops.length; }); o = t.end; l.push(t); }
     var H0 = Math.ceil(cells / W), H = H0 + Math.ceil(shops * 8 / W), A = new Uint8Array(W * H * 4); S.count = shops; if (shops > 131071) console.error('more shops than tShop can number');
     l.forEach(function (t) { list(t, true).forEach(function (f) { f.shops.forEach(function (s, j) { var id = f.first + j, q; for (q = 0; q < s.c; q++) { var a = (f.base + s.at + q) * 4; A[a] = id & 255; A[a + 1] = id >> 8; A[a + 2] = id > 65535 ? s.c : q; A[a + 3] = id > 65535 ? q : s.c; } pack(A, (H0 * W + id * 8) * 4, s); }); }); });
-    var x = new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
+    var x = RP.picOnce(new T.DataTexture(A, W, H, T.RGBAFormat, T.UnsignedByteType)); x.minFilter = x.magFilter = T.NearestFilter; x.generateMipmaps = false; x.unpackAlignment = 4; x.needsUpdate = true; U.tShop.value = x; S.ROW = H0;
   }
   // the sheets of letters: six layers, one byte a point
   function sheets() {

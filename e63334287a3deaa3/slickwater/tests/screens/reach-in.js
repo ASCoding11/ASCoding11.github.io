@@ -15,3 +15,14 @@ window.REACH = function () {
   });
   return out;
 };
+// ... and big enough: how far a finger may miss its middle and still have it (what lies round a button counts, if a tap there goes to the button). window.SMALL(least) is a list of the ones that are less
+// than `least` high or wide, 36 if you don't say
+window.SMALL = function (least) {
+  const out = []; least = least || 36; document.querySelectorAll('button, select, a[href], input, summary, [data-act], [role=button]').forEach(e => {
+    if (e.disabled) return; const r = e.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!r.width || x < 0 || y < 0 || x > innerWidth || y > innerHeight) return;
+    const box = e.closest('label') || e, on = (a, b) => { const t = document.elementFromPoint(a, b); return !!t && (box.contains(t) || t === box); }; if (!on(x, y)) return;
+    const far = (dx, dy) => { let n = 0; while (n < 60 && on(x + dx * (n + 1), y + dy * (n + 1))) n++; return n; }, w = far(1, 0) + far(-1, 0) + 1, h = far(0, 1) + far(0, -1) + 1;
+    if (Math.min(w, h) < least) out.push((e.id || e.tagName.toLowerCase() + '.' + String(e.className).slice(0, 24)) + ' "' + (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 24) + '" ' + w + ' x ' + h);
+  });
+  return out;
+};
