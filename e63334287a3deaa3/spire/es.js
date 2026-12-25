@@ -94,7 +94,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Next tower in a few seconds…': 'La próxima torre empieza en unos segundos…',
   // online
   'Getting the tower…': 'Cargando la torre…', 'Connecting…': 'Conectando…', 'Finding a tower…': 'Buscando una torre…',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room tw-{r}. Press Join.': 'Te invitaron a la sala tw-{r}. Toca Unirse.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play on your own.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega solo.',

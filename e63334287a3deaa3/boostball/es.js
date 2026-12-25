@@ -85,7 +85,7 @@
     'Starting the next match…': 'Empezando el próximo partido…', 'The next match starts in a few seconds.': 'El próximo partido empieza en unos segundos.',
     'You joined while your team was losing, so this loss costs you no Elo.': 'Entraste cuando tu equipo iba perdiendo, así que esta derrota no te quita Elo.',
     'Finding a lobby…': 'Buscando una sala…', 'Copy this link: {u}': 'Copia este enlace: {u}', 'You': 'Tú', 'Player': 'Jugador', 'Someone': 'Alguien', 'Bot': 'Bot',
-    'Invite link copied. Friends who open it and enter the code land in this room.': 'Invitación copiada. Tus amigos la abren, ponen el código y caen en esta sala.',
+    'Invite link copied. Friends who open it land in this room.': 'Invitación copiada. Tus amigos la abren y caen en esta sala.',
     'You were invited to room bb-{c}': 'Te invitaron a la sala bb-{c}',
     'Blue': 'Azul', 'Orange': 'Naranja', 'Red': 'Rojo', 'Green': 'Verde', 'Yellow': 'Amarillo', 'Purple': 'Violeta', 'Pink': 'Rosa', 'Teal': 'Verde azulado', 'Cyan': 'Cian', 'Violet': 'Morado',
     "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play Practice.": 'No se pudo conectar con la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede que esté bloqueada; prueba otra red o juega una práctica.',

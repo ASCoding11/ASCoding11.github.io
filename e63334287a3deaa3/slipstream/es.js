@@ -74,7 +74,7 @@
     'Connecting…': 'Conectando…', 'Finding a race…': 'Buscando una carrera…',
     'You': 'Tú', 'You ({n})': 'Tú ({n})', 'READY': 'LISTO', 'Start race': 'Empezar carrera', 'Not ready': 'No estoy listo', 'Starting…': 'Empezando…',
     '{n} already has that seat.': '{n} ya tiene ese lugar.', 'Someone else grabbed that seat first. Pick another.': 'Alguien tomó ese lugar antes. Elige otro.',
-    'Invite link copied. Friends open it and enter the code to join.': 'Invitación copiada. Tus amigos la abren y ponen el código para unirse.',
+    'Invite link copied. Friends open it to join.': 'Invitación copiada. Tus amigos la abren y entran.',
     'You were invited to room ss-{c}. Press Play in room to join.': 'Te invitaron a la sala ss-{c}. Toca Jugar en la sala para entrar.',
     // errors
     "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play Practice.": 'No se pudo conectar con la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede que esté bloqueada; prueba otra red o juega una práctica.',

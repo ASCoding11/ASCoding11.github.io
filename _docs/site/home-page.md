@@ -83,6 +83,14 @@ so the land moves straight across as it turns; drag it sideways to turn it). Unt
 was a "coming soon" card with a countdown to the new year (in the git history). When a page is added to the site,
 add it to the matching panel here.
 
+**Invites** (`openInvite()` in the last script; December 2026): an invite link, the home page address and `#<room>`,
+opens its game as soon as the page loads, on a computer and a phone, with a short "Opening your friend's game…" screen
+over the home page while the Back Room is fetched. Party (`#pt-`) and Aisle (`#xj-`) invites open the Back Room the same
+way. If it can't be fetched, that screen says so and offers Try again and the home page; the room is kept, so the Games
+band's button still opens it. Until then the room was only held, from when the site needed a code, and friends landed on
+the home page with nothing about the invite. An invite or game address pasted while the page is already open only changes
+the part after the `#`, so a `hashchange` listener loads the page again.
+
 **The Games band** (`.br-door`): the heading "Games" and a "Take me to the games →" button (`#brOpen`, a `<button>`
 rather than a link, so it isn't a crawlable link to the hidden folder), which opens the Back Room on the page
 without the code, the same way the code does (`reveal()`; on a phone, the phone version); the band hides once the
