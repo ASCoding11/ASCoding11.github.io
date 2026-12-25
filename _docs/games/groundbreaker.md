@@ -70,8 +70,11 @@ why) before changing it.
   folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
-- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
-  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+- **Flying.** Nothing in the air holds one shape. Straight flight and the boost each have two ends of a gust to drift
+  between (`cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Hanging still has three:
+  `hang()` in `hero.js` carries him from `hoverB` through `hover` to `hoverC` on one gust for the arms and another for the legs,
+  so he really reaches both ends. A story scene that hangs him in the air sets `P.pose = 'hanging'` for the same drift, never
+  one of those poses by itself, which holds him like a statue (`tests/moves.js` measures both over 10 s). Never
   change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
   the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
   swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
