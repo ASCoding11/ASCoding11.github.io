@@ -752,6 +752,7 @@
   /* figures on the same rig that are not the enemy (the squad): made here, kept out of the list, moved and posed by
      whoever owns them. drive: walk toward tx,tz at sp metres a second (0 stands), turn to face, raise the weapon, kneel. */
   EN.extra = [];      // actors a mission owns (mission 5's courier): taken away with the enemy at every start, retry and quit
+  EN.figures = () => Object.keys(rigs);        // every figure made so far (for the tests: play must not add one)
   EN.dress = (kind, ki) => rig(kind, ki);      // make a kit's figure ahead of time (Warzone's lobby, so nobody waits for it in the match)
   /* TELLING YOUR OWN MEN FROM THEIRS without the name tags: in the campaign every one of yours wears a pale blue band of cloth round each upper arm, the colour your side wears in Warzone (the
      other side wears nothing there). Its own plain colour, not lit, or at night on Low it would be as dark as the sleeve; how bright goes by

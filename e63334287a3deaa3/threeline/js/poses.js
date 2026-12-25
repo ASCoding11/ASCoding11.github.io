@@ -52,6 +52,11 @@
     cast: { back: [10, 24, 0], head: [-8, -18, 0], armR: arm([-.24, .12, .96], [-.04, .16, .98], [0, .2, .98], [0, -.98, .1], 10), armL: arm([.66, -.50, -.55], [.40, -.30, .86], [.2, -.2, .95], [-.8, -.2, .3], 2), l: leg([.20, -.90, .38], [.06, -.95, -.30], [.16, -.05, .98]), r: leg([-.20, -.96, -.16], [-.07, -.88, -.46], [-.3, -.1, .94]) },
     hold: { back: [18, 0, 0], head: [-14, 0, 0], p: [0, -.20, 0], arm: arm([.62, -.10, .70], [.46, .34, .82], [.3, .8, .5], [.2, -.5, .84], 12), l: leg([.36, -.72, .58], [.10, -.95, -.28], [.3, -.05, .95]), r: leg([-.36, -.84, .20], [-.10, -.86, -.50], [-.4, -.05, .9]) },
     slam: { back: [50, 0, 0], head: [-34, 0, 0], p: [0, -.40, .04], arm: arm([.30, -.62, .72], [.10, -.94, .32], [.05, -.98, .2], [-.4, -.1, -.9], 2), l: leg([.36, -.34, .87], [.06, -.96, -.26], [.24, 0, .97]), r: leg([-.24, -.90, .30], [-.05, -.30, -.95], [-.04, -.88, .3]) },
+    // A BLOW WITH NOTHING UNDERFOOT: there is no floor to push off, so the legs do it. blow: the left fist goes and the right knee drives up against it, the other
+    // leg thrown out behind (blowR: the right fist) · sweep: a left hook, both knees swung the other way (sweepR) · spike: the last one, everything in a line behind it
+    blow: { back: [8, -10, 0], head: [-6, 6, 0], arm: arm([.62, -.62, .48], [-.10, -.10, .99], [-.2, .2, .96], [-.8, -.3, .4], 8), l: leg([.12, -.90, -.42], [.05, -.52, -.85], [.04, -.80, -.60]), r: leg([-.13, .06, .99], [-.02, -.95, -.30], [-.03, -.86, .5]) },
+    sweep: { back: [10, -14, -4], head: [-6, 8, 0], arm: arm([.62, -.62, .48], [-.10, -.10, .99], [-.2, .2, .96], [-.8, -.3, .4], 8), l: leg([.52, -.40, .75], [.66, -.58, -.48], [.60, -.72, -.1]), r: leg([.18, -.62, .76], [.52, -.62, -.59], [.46, -.80, -.2]) },
+    spike: { back: [26, 0, 0], head: [-22, 0, 0], arm: arm([.60, -.66, .44], [.20, -.60, .77], [.1, -.5, .86], [-.7, -.3, .4], 6), l: leg([.14, -.84, -.52], [.07, -.70, -.71], [.05, -.76, -.64]), r: leg([-.12, -.92, -.36], [-.05, -.60, -.80], [-.04, -.70, -.71]) },
     slamUp: { back: [-20, 0, 0], head: [-6, 0, 0], arm: arm([.26, .90, .30], [-.32, .82, -.42], [-.3, .8, -.5], [-.9, 0, .1], 26), l: leg([.14, -.62, .76], [.04, -.80, -.60], [.05, -.9, .2]), r: leg([-.14, -.74, .66], [-.04, -.82, -.57], [-.05, -.9, .2]) },
     // carried, wrapped, or being kept: for the people in the story
     bound: { back: [6, 0, 0], head: [8, 0, 0], arm: arm([.12, -.98, .08], [-.20, -.92, .30], [-.3, -.9, .3], [-.9, 0, -.3], 0), l: leg([.05, -.99, .08], [0, -.99, -.1], [.05, 0, .99]), r: leg([-.05, -.99, .06], [0, -.99, -.1], [-.05, 0, .99]) },
@@ -60,7 +65,7 @@
   // the same shapes the other way round, for the other hand on the line: 'down_' is 'down' in a mirror
   function flipA(a) { var o = {}; for (var k in a) o[k] = Array.isArray(a[k]) ? [-a[k][0], a[k][1], a[k][2]] : a[k]; return o; }
   S.TWO = ['down', 'low', 'up', 'push', 'rise', 'stride', 'float', 'fall', 'fall2', 'sky', 'reach', 'kite', 'zip'];
-  S.TWO.forEach(function (n) { var d = DEF[n], o = DEF[n + '_'] = { p: d.p, arm: d.arm, l: flipA(d.r), r: flipA(d.l) }; ['back', 'head'].forEach(function (k) { if (d[k]) o[k] = [d[k][0], -d[k][1], -d[k][2]]; }); if (d.armL) { o.armL = flipA(d.armR); o.armR = flipA(d.armL); } });
+  S.TWO.concat('blow', 'sweep').forEach(function (n) { var d = DEF[n], o = DEF[n + (S.TWO.indexOf(n) < 0 ? 'R' : '_')] = { p: d.p, arm: d.arm, l: flipA(d.r), r: flipA(d.l) }; ['back', 'head'].forEach(function (k) { if (d[k]) o[k] = [d[k][0], -d[k][1], -d[k][2]]; }); if (d.armL) { o.armL = flipA(d.armR); o.armR = flipA(d.armL); } });
   var FING = /^(thumb|index|middle|ring|pinky)_/, V = function (a) { return new T.Vector3(a[0], a[1], a[2]).normalize(); };
 
   S.bake = function (tpl) {

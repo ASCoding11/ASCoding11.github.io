@@ -409,7 +409,8 @@ a hit) is a bar under the objective, and if he dies the mission fails.
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
 (the bell swings and rings, `bell`), and after 17 s the belfry takes a direct hit that fails the mission if you are
-still above 9 m (a "Get down" clock under the objective). At the foot of the stairs the town is awake: men in the
+still above 9 m (a "Get down" clock under the objective). Until you are on your way down, a Stairs marker shows
+where they leave the belfry floor (`STAIR`), since you are facing the square with them behind you. At the foot of the stairs the town is awake: men in the
 courtyard, a machine gun at the east end of the back street, Hale and Marsh waiting in it, and help coming in from
 both its ends. Through the bakery (a box of ammunition by the oven), out of its back door and across the gardens to
 the truck in the orchard lane (`exitHold`; once you reach it you can't be hurt). Checkpoints: inside the tower, in
@@ -737,7 +738,10 @@ second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `m
 (`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
 needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
 stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
-`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. **And for people:** the loading screen makes one rifleman, one sergeant
+and one of ours; a mission that also shows somebody else must name him in its `figures` (`figures: ['c']`, Marcel, in `clocktower` and `chateau`). Until
+25 December 2026 he was made as he walked in, which stopped the picture for about 50 ms on Low and 75 to 100 on High. `tests/play.js` fails if a mission or its film makes a figure
+that the loading screen did not (`MO.enemies.figures()`). Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:

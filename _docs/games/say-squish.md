@@ -19,7 +19,7 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
 kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so nobody
 needs more than two shows to see them all. A phone's very first show opens with a three-photo Class Photo, because that
-teaches the controls, then one of the three kinds that play least like it (`FAR`), then the other two and one more in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
+teaches the controls, then one of the four kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
 the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
 The first version opened every show with a full minute of Class Photo, so people didn't find out that
 there were other rounds.
@@ -44,20 +44,28 @@ there were other rounds.
   short: at 0.5 s everybody can hop a second before the flash and nothing more can happen.
 - **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
   more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
-- **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs. The last three kinds take no twist.
+- **Pie Fight**: the frame is the whole stage and there are five quick photos. Each trolley holds one pie: touch it to pick the pie
+  up. With a pie in your hands the button throws it at whoever you face (it helps you aim); without one it hops. A hit is cream on the
+  face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. Hopping into
+  somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
+- **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs. The last four kinds take no twist.
 
 You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
 0.7 s (`GRIP`). Without that people walked straight off again.
 
-**What the last three remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
-a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. So they needed nothing new sent
+**What the last four remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
+a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. Pie: 1 for a pie in hand, 2 to 6 for how
+much cream is left (6 is fresh). Trolleys (`k` 4, `down` 1 when empty) and pies in the air (`k` 6, `down` is the way they fly) are props, like the
+cardboard cutouts. So they needed nothing new sent
 between phones, and `net.js` doesn't know about them. The others work out the sounds from how it changes (`changed` in `game.js`),
 and a dodge from who falls over next to somebody up in the air (`event`). Your own dodge shows on your phone at once (`home` in `solo`).
 Measured over 120 stool photos online: a friend gets a seat as often as whoever runs the room (52 and 49). That needs `solo` to put them
 down on a stool they stole as soon as the runner says so: while it let the hop finish first, they couldn't dodge and got 26 to 45.
+When another phone takes a Pie Fight over, `heal` in `core.js` makes a fair guess at what isn't sent: how far each pie has flown, how long a trolley has been
+empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 30 points for a face hit just before that.
 `KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
 
-Alone, there are fifteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+Alone, there are sixteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
 are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
@@ -117,7 +125,8 @@ code), `saysquish:had` (the kinds of round played, the latest last). Nothing is 
 
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
-  rules of the last three rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing.
+  rules of the last four rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
+  each pie rule by itself, and 30 pie fights that another phone takes over.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|dodge|late|away|again|full|direct|down` (real
-  browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Each part takes under a minute; run two at a time.
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|dodge|late|away|again|full|direct|down` (real
+  browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Most parts take under a minute, `kinds` and `hand` about two and a half; run two at a time.

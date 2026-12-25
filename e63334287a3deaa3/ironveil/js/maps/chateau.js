@@ -259,6 +259,7 @@
 
   let godByMe = false, rumbleT = 0;      // not part of the saved state
   MO.missions.register({
+    figures: ['c'],      // (Marcel, in the film that opens it: main.js)
     id: 'chateau', num: 7, seed: 8123, title: 'The Château', place: 'Normandy, 13 June 1944', stamp: 'Château de Mérival, Normandy. 13 June 1944, 01:50',
     line: 'Raid their corps headquarters in a château behind the line: blow the general\'s safe, take the plans, silence their radio and get out.',
     mood: 'moon', edge: 74, guns: [0, 1],      // (a dry night since December 2026: it was the storm's 'night', rain and all)

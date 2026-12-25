@@ -37,6 +37,8 @@
   function hand(p, o, s, m, t, ps, shot, e) {
     var w = o.w / o.s, h = o.h / o.s, ay = h * 0.18, k, r, vy = p.vy == null ? -5 : p.vy, v = m ? Math.hypot(m.vx, m.vz) : Math.abs(p.vx || 0), run = clamp(v / 3, 0, 1);
     if (p.holds && s > 0 && !(p.down > 0) && !(p.flat > 0)) return [w + 0.12, ay - 0.18, 0.08];
+    if (s > 0 && p.pie && !(p.flat > 0)) return [w + 0.24, -h * 0.66 + 0.1, 0.16];             // a pie, held up at the side, ready to go
+    if (s > 0 && m && m.fling > 0) { k = m.fling / 0.28; return [w + 0.3 + 0.3 * Math.sin(k * Math.PI), ay - (h * 0.9 + 0.1) * k, 0.04]; }   // and gone
     if (p.tray) return [s * 0.27, -h - 0.22, 0.2];                                     // a slice of cake, over your head where nobody can reach it
     if (p.under && !(p.flat > 0)) return [s * 0.36, -h + 0.02, 0.3];                    // holding somebody up
     if (p.sat) return [s * (w + 0.03), h * 0.8, 0.14];                                  // holding on to the seat
@@ -91,7 +93,7 @@
     V.ps.forEach(function (p, n) {
       if (p.off) { p.m = null; return; } var o = SQ.outline(p), m = p.m || (p.m = fresh(p, o)), i, s, q, e, h = o.h / o.s, r = Math.min(1, dt * 25), jump = Math.hypot(p.x - m.X, p.z - m.Z) > 1.2; if (jump) { m = p.m = fresh(p, o); r = 0; }
       m.t += dt; m.vx += ((p.x - m.X) / dt - m.vx) * r; m.vz += ((p.z - m.Z) / dt - m.vz) * r; m.X = p.x; m.Z = p.z;
-      feet(p, o, m, dt, ice, function (v) { if (p.vj != null) p.vj += Math.min(2.6, v * 0.8); }); e = p.air || p.down > 0 || p.flat > 0 || p.tray || p.sat || p.tops || p.under ? null : ears(p, V.ps, shot);
+      if (m.had && !p.pie) m.fling = 0.28; else if (m.fling > 0) m.fling -= dt; m.had = !!p.pie; feet(p, o, m, dt, ice, function (v) { if (p.vj != null) p.vj += Math.min(2.6, v * 0.8); }); e = p.air || p.down > 0 || p.flat > 0 || p.tray || p.sat || p.tops || p.under ? null : ears(p, V.ps, shot);
       for (i = 0; i < 2; i++) {
         s = i ? 1 : -1; q = hand(p, o, s, m, m.t, V.ps, shot, e); var x = q[0], y = q[1], d = m.H[i], T = out(o, x, y); if (p.holds && s > 0) { d.x = d.tx = T[0]; d.y = d.ty = T[1]; d.vx = d.vy = 0; } else swing(d, T[0], T[1], 190, 13, 0.5, dt);
         T = back(o, d.x, d.y); var ax = s * o.w / o.s * 0.9, ay = h * 0.18, l = Math.hypot(T[0] - ax, T[1] - ay), max = p.tray || p.under || e && e.s === s ? 1.3 : 0.8; if (l > max) { T[0] = ax + (T[0] - ax) * max / l; T[1] = ay + (T[1] - ay) * max / l; q = out(o, T[0], T[1]); d.x = q[0]; d.y = q[1]; } m.hands[i] = { x: T[0], y: T[1], e: hand(p, o, s, m, m.t, V.ps, shot, e)[2], v: !!q[3] };

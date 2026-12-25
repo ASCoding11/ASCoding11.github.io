@@ -304,10 +304,13 @@ async function soundRun(DUR) {
 
 (async () => {
   const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : { channel: 'chromium' }), args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });      // (the whole browser, not Playwright's small "headless shell": that one copies every picture through memory, falls behind, grew to 8 GB on the walks and was killed)
+  // a figure made after the loading screen stops the picture (Marcel did, for a tenth of a second: figures, main.js)
+  const figures = async (page) => { const n = await page.evaluate(() => MO.enemies.figures().filter((k) => !window.__made.includes(k))); (n.length ? fail : pass)('every figure is made behind the loading screen' + (n.length ? ', but not ' + n.join(', ') : '')); };
+  const loaded = async (page) => { await page.waitForFunction('window.__ready === true', null, { timeout: 180000 }); await page.evaluate(() => { window.__made = MO.enemies.figures(); }); };
   const open = async (mission) => { const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } });
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
     const page = await ctx.newPage(), errs = []; page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
-    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
+    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await loaded(page);
     await page.evaluate(() => window.__mo.deploy(false)); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => window.__mo.step(150));
     return { page, ctx, errs }; };
   const guard = async (fn) => { try { await fn(); } catch (e) { fail('the check stopped: ' + String((e && e.message) || e).split('\n')[0]); } };      // (a browser that dies or a wait that runs out is a failure, not the end of the run)
@@ -455,7 +458,7 @@ async function soundRun(DUR) {
     const ctx = await browser.newContext({ viewport: { width: 960, height: 540 } }), errs = [];
     await ctx.addInitScript(() => { try { sessionStorage.setItem('ironveil:preview', '1'); localStorage.setItem('ironveil:terms', '1'); } catch (e) {} });
     const page = await ctx.newPage(); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); }); page.on('pageerror', (e) => errs.push(e.message));
-    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await page.waitForFunction('window.__ready === true', null, { timeout: 180000 });
+    await page.goto(BASE + '/e63334287a3deaa3/ironveil/?q=low&unlock=1&nocine=1&m=' + mission, { waitUntil: 'load' }); await loaded(page);
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state !== 'title' && MO.mission.state !== 'boot', null, { timeout: 60000 });
     const r = await page.evaluate(() => { window.requestAnimationFrame = () => 0; const was = MO.mission.state, D = MO.missions.current, far = D.far === undefined ? MO.mood.far || 0 : D.far; let n = 0, band = 0, white = 0, caps = new Set(), last = null;
       while (MO.mission.state === 'cine' && n < 3000) { __mo.step(1); n++; const S = MO.cine.stage(), cm = MO.R.camera, look = Math.tan(cm.fov * Math.PI / 360) / 0.7536; white = Math.max(white, MO.cine.on ? MO.shared.uFar.value : 0);
@@ -470,6 +473,7 @@ async function soundRun(DUR) {
     (!r.on && !r.box && r.left === 0 && r.gun && r.squad && r.at < 0.5 ? pass : fail)('nothing of it is left: overlay ' + (r.box ? 'up' : 'gone') + ', ' + r.left + ' film things in the world, gun ' + (r.gun ? 'shown' : 'hidden') + ', you ' + r.at.toFixed(2) + ' m from the start');
     (r.band <= 1.1 && r.white <= 2.5 && r.farNow === r.far ? pass : fail)('the men in it look like men: arm bands ' + r.band + ' times their size at most, far men picked out by ' + r.white + ' (' + r.farNow + ' again in the mission)');
     (r.seen ? pass : fail)('the mission is marked as seen, so it does not play by itself again');
+    await figures(page);
     await page.evaluate(() => __mo.deploy(false, true)); await page.waitForFunction(() => MO.mission.state === 'cine', null, { timeout: 60000 }).catch(() => 0);
     await page.evaluate(() => __mo.step(90)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(30)); await page.keyboard.down('Space'); await page.evaluate(() => __mo.step(300));      // (the second down is the browser's repeat of a held key)
     const k = await page.evaluate(() => { const S = MO.cine.stage(), b = document.getElementById('c-brief'), t = [document.getElementById('c-bt')].concat([...document.querySelectorAll('#c-bl p')]), H = innerHeight, bar = document.querySelector('#cine .bar.b').getBoundingClientRect().top;
@@ -527,6 +531,7 @@ async function soundRun(DUR) {
       if (stuck > (r.hold ? 60 : 24)) { end = 'stuck at step ' + r.i + ' (' + r.x + ', ' + r.z + ')'; why = await page.evaluate(stall); break; }
     }
     (end === 'done' ? pass : fail)('walk: ' + end + ' after ' + (r ? r.t : 0) + ' s of play, ' + deaths + ' deaths'); if (where.length) console.log('       died at: ' + where.join('; ')); if (why) console.log('       what it saw: ' + JSON.stringify(why));
+    await figures(page);
     const [gave, gaveAt] = await page.evaluate(() => [MO.enemies.gaveUp || 0, (window.__bot.gave || []).join('; ')]); if (gave > 3) fail('soldiers gave up trying to walk somewhere ' + gave + ' times: something is in their way that the path grid does not know about: ' + gaveAt); else if (gave) console.log('       soldiers gave up walking ' + gave + ' time(s): ' + gaveAt);
     const moErrs = await page.evaluate(() => MO.errors || []); if (errs.length || moErrs.length) fail('errors: ' + errs.concat(moErrs).slice(0, 3).join(' | '));
     await ctx.close();
