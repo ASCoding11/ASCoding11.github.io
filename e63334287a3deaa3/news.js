@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.42', title: 'Geometry Run: the results always come', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'Pausing right after you finish a level no longer freezes the game. The results come up every time.']},
     {date: '2026-12-25', version: '2.230.41', title: 'Props vs Hunters: a much faster start', kind: 'fix',
      tags: ['Props vs Hunters'], items: [
       'The menu is up in about a second on a computer, instead of three, and the map is built behind it while you choose.',

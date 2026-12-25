@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Geometry Run: the results always come": "Geometry Run: los resultados siempre llegan",
+    "Pausing right after you finish a level no longer freezes the game. The results come up every time.": "Pausar justo después de terminar un nivel ya no congela el juego. Los resultados aparecen siempre.",
+    "Geometry Run": "Geometry Run",
     "Props vs Hunters: a much faster start": "Props vs Hunters: empieza mucho antes",
     "Props vs Hunters": "Props vs Hunters",
     "The menu is up in about a second on a computer, instead of three, and the map is built behind it while you choose.": "El menú aparece en más o menos un segundo en el ordenador, en vez de tres, y el mapa se construye detrás mientras eliges.",
