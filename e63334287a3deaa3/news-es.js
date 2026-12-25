@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Marketplace: see where your money is": "Mercado: mira dónde está tu dinero",
+    "Marketplace": "Mercado",
+    "A refund or a bank dispute now shows on the deal, for the buyer and the seller.": "Un reembolso o una disputa con el banco ahora se ve en el trato, para quien compra y para quien vende.",
+    "Report something you paid for and it goes straight to the site's owners.": "Si denuncias algo que ya pagaste, les llega directo a los dueños del sitio.",
+    "Pressing Pay twice can't charge you twice.": "Pulsar Pagar dos veces no puede cobrarte dos veces.",
     "Gridpop: see your rank right after a game": "Gridpop: mira tu puesto justo al terminar",
     "Gridpop": "Gridpop",
     "The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.": "La tarjeta final tiene un botón de Tabla de posiciones, y en la computadora hay un trofeo en la barra de arriba.",
