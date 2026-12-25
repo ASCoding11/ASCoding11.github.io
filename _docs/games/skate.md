@@ -21,7 +21,10 @@ Nothing is for sale.
   trick duel's rules. The drawing is window.CG, in five files: `look.js` (light, surfaces, sky, picture), `gfx.js`
   (the places and what stands in them, dust and sparks), `crew.js` (`CG.CREW`, `CG.DECKS` and `CG.FITS`, what can be
   earned, `need` = goals done; the board, the skaters' clothes; `body.js` shapes the people), `rider.js` (how a skater
-  moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes. `main.js` is input, camera, goals, screens and online
+  moves) and `art.js` (paint, wear, signs, people). `audio.js` (window.CA) makes the sounds and four tunes: hits are
+  worked out as the rings and bursts the real thing makes, rolling and grinding are noise read faster as you go faster,
+  through filters for what is under the wheels (`SURF`; triangles and ledges carry their material as `m`), and `CA.place`
+  gives each level its own air and echo. Every `CA.fx` name is listed at its top. Low graphics get a short echo. `main.js` is input, camera, goals, screens and online
   play; `es.js` the Spanish (trick and gap names stay in English on purpose).
 - **The look** (December 2026, an owner's call: as real as Powder Flip, in place of the halftone print). Everything is made
   in code, in `look.js`. `LIGHT` has each place's sun, sky, haze and film settings, all in one table. `MATS` is one small
