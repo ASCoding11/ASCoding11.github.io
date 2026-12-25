@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.199.1', title: 'Sloped: the pause card fits a sideways phone', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.']},
+    {date: '2026-12-24', version: '2.199', title: 'Props vs Hunters: play with a controller', kind: 'feature',
+     tags: ['Props vs Hunters'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.198.2', title: 'Updraft: messages no longer land on your climber', kind: 'fix',
      tags: ['Updraft'], items: [
       'With the phone upright, big messages now sit higher, so you can see your climber while you read them.']},

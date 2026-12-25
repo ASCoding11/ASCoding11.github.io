@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sloped: the pause card fits a sideways phone": "Sloped: el menú de pausa cabe con el móvil en horizontal",
+    "Sloped": "Sloped",
+    "With the phone sideways, Quit to title no longer hangs out past the edge of the pause card.": "Con el móvil en horizontal, Salir al inicio ya no se sale del borde del menú de pausa.",
+    "Props vs Hunters: play with a controller": "Props vs Hunters: juega con un control",
+    "Props vs Hunters": "Props vs Hunters",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Updraft: messages no longer land on your climber": "Updraft: los mensajes ya no caen sobre tu escalador",
     "Updraft": "Updraft",
     "With the phone upright, big messages now sit higher, so you can see your climber while you read them.": "Con el móvil en vertical, los mensajes grandes salen más arriba, así ves a tu escalador mientras los lees.",
