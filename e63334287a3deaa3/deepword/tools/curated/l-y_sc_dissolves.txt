@@ -33,6 +33,33 @@ Tide Pods
 dirt
 aspirin
 vitamin C
+brown sugar
+--- 30
+lollipop
+bubble bath
+toothpaste
+mint
+hand soap
+snowflake
+Cocoa powder
+Chalk
+bleach
+hard candy
+Tissue paper
+baby formula
+dish soap
+popsicle
+ice cream
+Baking powder
+mud
+Bubbles
+powdered sugar
+vitamin
+sea salt
+Instant tea
+powdered milk
+Makeup
+Alcohol
 
 [gem]
 Epsom salt
@@ -49,7 +76,7 @@ Instant coffee|instant coffee granules
 Nescafe
 Folgers crystals
 Espresso powder
-Instant tea
+Instant tea|tea
 Cocoa powder
 Nesquik
 Ovaltine
@@ -72,7 +99,7 @@ Grenadine
 Sugar substitute|artificial sweetener|sweetener
 Splenda
 Equal sweetener|equal
-Sweet'N Low|sweet n low
+Sweet'N Low|sweet n low|sweet and low
 Stevia
 Truvia
 Saccharin
@@ -140,7 +167,6 @@ Ricola
 Strepsils
 Fisherman's Friend
 Zinc lozenge
-Nicotine lozenge
 Tums
 Rolaids
 Ibuprofen
@@ -156,7 +182,7 @@ Sugar pill
 Homeopathic pellets
 Gelatin capsule|capsule|gel cap
 Pill coating
-Dissolvable stitches|dissolving stitches
+Dissolvable stitches|dissolving stitches|stitches
 Polident
 Efferdent
 Steradent
@@ -194,7 +220,6 @@ Iron sulfate
 Urea
 Fertilizer|fertiliser
 Plant fertilizer spikes
-Bone meal
 Caffeine
 Fluoride
 Sulfur dioxide
@@ -257,13 +282,10 @@ Foundation
 Glue stick
 Wallpaper paste
 Papier-mache|paper mache
-Tissue paper
+Tissue paper|tissue|tissues
 Kleenex
-Paper towel
 Napkin
 Newspaper
-Receipt
-Sticky note
 Paper straw
 Dissolvable paper|water soluble paper
 Seed paper
@@ -338,9 +360,6 @@ Gypsum
 Halite
 Salt flat
 Soil
-Topsoil
-Silt
-Sediment
 Bicarbonate
 Carbonate
 Nitrate
@@ -370,7 +389,7 @@ Lactose
 Maltodextrin
 Glucose tablets|dextrose tablets
 Glucose gel
-Electrolyte tablets
+Electrolyte tablets|electrolytes|electrolyte
 Salt tablets
 Potassium citrate
 Sodium nitrate
@@ -414,3 +433,23 @@ Sugar wafer
 Rice candy|botan rice candy
 Ostia wafer
 Dissolving confetti
+Polo mints|polo|polos|polo mint
+Potassium
+Lithium
+Acid|acids
+antacid tablet|antacid|antacids
+vitamin C|vitamin c tablet|vitamin c tablets
+Tide Pods|laundry pod|laundry pods|washing pod|detergent pod|laundry capsule
+hot chocolate mix|hot chocolate powder|hot cocoa mix
+drink mix|juice powder|drink powder|powdered juice
+baby formula|formula|formula milk
+baking soda|bicarbonate of soda|bicarb|bicarb soda
+Jell-O|jelly|jelly cubes
+food coloring|food dye|food colouring
+washable marker|marker|markers
+Wicked Witch of the West|witch|wicked witch|witches|the witch
+carbon dioxide|co2
+powdered sugar|icing sugar|confectioners sugar
+table salt|sodium chloride
+sea salt|salt crystals
+toilet cleaning tablet|toilet cleaner

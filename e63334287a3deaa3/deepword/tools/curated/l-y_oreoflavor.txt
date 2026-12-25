@@ -35,6 +35,80 @@ coca-cola
 cinnamon bun
 marshmallow
 --- 30
+coffee
+orange
+peppermint
+cherry
+banana
+blueberry pie
+raspberry
+coconut
+cookies and cream
+cheesecake
+brownie
+cinnamon
+white chocolate
+milk chocolate
+mocha latte
+hot cocoa
+gingerbread
+candy cane
+easter oreo
+christmas oreo
+green tea
+tiramisu
+apple pie
+candy corn
+peeps
+snickerdoodle
+white fudge covered
+chocolate covered oreos
+oreos
+double chocolate
+chocolate chip
+chocolate peanut butter
+mint chocolate chip
+chocolate mint
+cookie butter
+sugar cookie
+bubble gum
+graham cracker
+fudge
+nutter butter
+joe-joe's
+pokemon
+most stuf
+pride
+sour patch kids
+rocky road
+neapolitan
+pistachio
+nutella
+biscoff
+butter pecan
+strawberry cheesecake
+strawberry shortcake
+waffles and syrup
+jelly donut
+root beer float
+grape
+mango
+pineapple
+peach
+spring
+winter
+gluten free
+cakesters
+toffee
+pretzel
+peanut butter and jelly
+milano
+vienna fingers
+dulce de leche
+churro
+caramel apple
+mint fudge covered
+chocolate strawberry
 
 [gem]
 hydrox
@@ -46,467 +120,244 @@ hot chicken wing
 rocky road trip
 
 [add]
-Double Stuf Golden|golden double stuf
+Double Stuf Golden|golden double stuf|oreo golden double stuf
 Golden Oreo|vanilla
-Chocolate Creme|chocolate creme oreo
-Mint Creme|mint creme oreo
-Peanut Butter Creme
-Berry Burst Ice Cream|berry burst
+Berry Burst Ice Cream|berry burst|berry burst oreo
 Lemon Twist
 Fudge Covered|fudge dipped|fudge covered oreo
-Mint Fudge Covered
-White Fudge
-Banana Split Creme
-Cinnamon Bun Oreo
+Mint Fudge Covered|mint fudge
 Birthday Cake Golden
 Strawberry Shortcake
-Chocolate Chip
+Chocolate Chip|oreo chocolate chip
 Chocolate Chip Cookie Dough
-Mississippi Mud Pie Oreo
-Piña Colada Oreo
 Firework|firework oreo|fireworks oreo
 Filled Cupcake
-Cherry Cola Oreo
-Swedish Fish Oreo
-Peeps Oreo
 Marshmallow Crispy|marshmallow crisp
 Caramel Coconut
-Chocolate Peanut Butter Pie
-Dark Chocolate Oreo|dark chocolate creme
-Mocha Oreo|mocha
-Coffee|coffee creme
+Chocolate Peanut Butter Pie|oreo peanut butter pie
+Coffee|coffee ice cream|coffee creme|coffe|kona coffee
 Cappuccino
 Espresso
 Hazelnut
 Nutella
 Salted Caramel
-Chocolate Marshmallow
 Chocolate Strawberry
-Chocolate Mint
-Mint Chocolate Chip
-Cookies and Creme
-Oreo Thins Mint
-Thins Lemon
-Thins Golden
-Thins Latte
-Thins Tiramisu
-Thins Coconut
-Thins Dark Chocolate
-Thins Mint
-Oreo Thins Cookies and Cream
-Pumpkin Spice Oreo|pumpkin
-Spooky Oreo|spooky halloween
-Gingerbread Oreo
-Snickerdoodle Oreo
-Hot Cocoa Oreo
+Chocolate Mint|mint chocolate oreo|mint chocolate|thin mint|thin mints|grasshopper
+Mint Chocolate Chip|oreo mint chocolate chip|baskin robbins mint chocolate chip
 Sugar Cookie
-Candy Cane|candy cane oreo
+Candy Cane|candy cane oreo|joe joes peppermint|trader joes joe joes candy cane|candy cane joe joes|oreo peppermint
 Peppermint
-Peppermint Bark Oreo
-Winter Oreo
-Christmas Oreo|holiday oreo
+Christmas Oreo|holiday oreo|christmas|holiday|christmas oreos
 Valentine's Day Oreo|valentines|valentine
-Easter Oreo
-Spring Oreo
-Summer Oreo
-Lemon Creme
+Easter Oreo|easter
+Summer Oreo|summer
 Lemon Meringue
 Lemon Bar
 Key Lime
-Lime
-Orange
-Orange Creme
+Orange|orange oreo|orange creme oreo
 Blood Orange
-Mango
+Mango|oreo mango
 Mango Orange
 Passion Fruit
-Grape
+Grape|oreo grape
 Grape Peach
-Peach
+Peach|oreo peach
 Apricot
 Blueberry
 Blueberry Ice Cream
 Raspberry Brownie
 Blackberry Cream
 Lychee
-Watermelon Oreo
 Kiwi
 Pineapple
-Coconut Oreo
 Coconut Delight
 Banana Cream Pie
 Banana Pudding
-Cotton Candy Oreo
 Bubble Gum
-Root Beer Float Oreo
-Cherry Oreo|cherry creme
 Cherry Chocolate
 Fruity Crisp
 Fruity Pebbles
 Froot Loops
 Cereal and Milk
 Pancake
-Maple
-Maple Creme
+Maple|maple syrup|maple creme oreo
 Shortbread
-Brownie
+Brownie|fudge brownie|brownies
 Chocolate Brownie
-Fudge Brownie
-Cookie Butter
-Biscoff
-Speculoos
-Cinnamon
+Cookie Butter|oreo cookie butter
+Biscoff|biscoff sandwich|biscoff sandwich cookies|lotus biscoff creme|speculoos
+Cinnamon|oreo cinnamon
 Cinnamon Roll
 Cinnamon Sugar
 Cinnamon Toast Crunch
 Honey
-Honey Graham
-Graham Cracker
+Graham Cracker|honey graham
 Toasted Marshmallow
-Campfire S'mores
-Hot Chocolate
 White Chocolate
 Milk Chocolate
-Triple Chocolate Oreo
 Double Chocolate
-Chocolate Hazelnut Oreo
 Chocolate Caramel
 Chocolate Cherry
-Chocolate Orange
-Chocolate Peanut Butter
+Chocolate Orange|orange chocolate
+Chocolate Peanut Butter|peanut butter chocolate
 Chocolate Coconut
 Chocolate Raspberry
 Peanut Butter and Jelly|pb and j|peanut butter and jam
-Peanut Butter Chocolate
 Almond
-Pistachio Oreo
 Pecan Pie
 Maple Pecan
 Caramel Macchiato
-Latte Oreo
 Mocha Latte
 Irish Cream
-Chai
-Chai Tea Latte
+Chai|chai tea latte
 Earl Grey
-Green Tea Oreo|matcha|matcha green tea
-Milk Tea
-Bubble Tea
-Taro Oreo
+Bubble Tea|milk tea
 Purple Yam|ube oreo
 Red Bean
 Black Sesame
 Mochi
-Sakura|cherry blossom oreo
 Yuzu
 Lemon Ice
 Strawberry Milk
 Strawberry Ice Cream
 Strawberry Lemonade
 Strawberry Banana
-Mixed Berry
+Mixed Berry|berry|berries
 Wild Berry
 Cranberry
 Pomegranate
-Raspberry Creme
-Neapolitan Oreo
-Vanilla Ice Cream
+Vanilla Ice Cream|ice cream
 Mint Ice Cream
 Cookie Dough Ice Cream
 Chocolate Ice Cream
 Ice Cream Oreo
-Rocky Road Oreo
 Birthday Cake Ice Cream
 Cake Batter
-Confetti Cake
+Confetti Cake|confetti
 Funfetti
 Red Velvet Cake
-Carrot Cake Oreo
 Cheesecake
-Strawberry Cheesecake Oreo
 Pumpkin Cheesecake
-Tiramisu Oreo
 Boston Cream Pie
 Lemon Pie
-Apple Pie Oreo
 Cherry Pie
-Blueberry Pie Oreo
 Sweet Potato Pie
-Brownie Batter Oreo
-Cookie Dough Oreo
-Jelly Doughnut|jelly donut oreo
 Glazed Donut
 Maple Bacon
-Pretzel
-Salted Pretzel
+Pretzel|salted pretzel
 Salted Caramel Brownie
-Toffee
+Toffee|oreo toffee
 English Toffee
 Butterscotch
-Dulce de Leche Oreo
-Caramel Creme
-Sea Salt Caramel
-Popcorn
-Movie Theater Popcorn
-Kettle Corn Oreo
+Popcorn|movie theater popcorn|butter popcorn|buttered popcorn
 Caramel Popcorn
-Candy Corn Oreo
 Peeps Marshmallow
 Easter Egg
 Jelly Bean
-Sour Patch Kids Oreo
-Pop Rocks Oreo
-Pokemon Oreo
-Star Wars Oreo
-Mario Oreo|super mario oreo
+Star Wars Oreo|star wars
 Marvel Oreo
 DC Oreo
 Game of Thrones Oreo
-Lady Gaga Oreo|chromatica
-Selena Gomez Oreo
-Post Malone Oreo
-Blackpink Oreo
 Messi Oreo
-Space Dunk Oreo
-Most Stuf Oreo
-Mega Stuf Oreo
 The Most Oreo Oreo|most oreo oreo
-Oreo Loaded|loaded oreo
-Oreo Mini|mini oreo
-Oreo Double Stuf|double stuff
 Oreo Crispy|crispy oreo
-Oreo Wafer|wafer
+Oreo Wafer|wafer|wafer cookie
 Oreo Soft Cookie|soft cookie
-Oreo Cakesters|cakesters oreo
-Oreo Zero Sugar|zero sugar
-Sugar Free Oreo|sugar free
-Gluten Free Oreo
+Oreo Zero Sugar|zero sugar|sugar free oreo|sugar free|no sugar
 Vegan Oreo
-Oreo Mint Creme
 Oreo Golden Lemon|golden lemon
-Golden Birthday
-Golden Gingerbread
 Cookie Swirl
-Oreo Peanut Butter Pie
 Oreo Pumpkin Pie
-Cadbury Coated|cadbury coated oreo
 Milka Oreo
-Oreo Choco|choco oreo
-Oreo Chocolate Dipped
-Oreo Fudge Dipped
-Oreo White Fudge
-Oreo Dipped
-Oreo Coated
-Oreo Pure Milk Chocolate
-Oreo Enrobed
-Hydrox Cookie
-Newman-O's|newmanos|newman os
-Joe-Joe's|joe joes|trader joes joe joes
-Nutter Butter
-Nutter Butter Bites
-Vienna Fingers
-Lemon Vienna Fingers
-Chocolate Vienna Fingers
+Newman-O's|newmanos|newman os|newman os mint|newman os ginger|newman os peanut butter|newman os hint o mint
+Joe-Joe's|joe joes|trader joes joe joes|joe joes vanilla|joe joes gingerbread|joe joes peanut butter|joe joes pumpkin
+Nutter Butter|nutter butter bites
+Vienna Fingers|lemon vienna fingers|chocolate vienna fingers
 Keebler Fudge Sticks|fudge stripes|fudge stripe
-Keebler E.L. Fudge|el fudge
-Elfwich
-Milano
-Double Milano
-Mint Milano
-Orange Milano
-Raspberry Milano
-Salted Caramel Milano
-Brussels|brussels cookies
+Keebler E.L. Fudge|el fudge|elfwich
+Milano|double milano|mint milano|orange milano|raspberry milano|salted caramel milano
 Lido
-Grandma's Sandwich Cremes|grandmas cookies
-Little Debbie Oatmeal Creme Pie|oatmeal creme pie|oatmeal cream pie
+Grandma's Sandwich Cremes|grandmas cookies|grandmas
+Little Debbie Oatmeal Creme Pie|oatmeal creme pie|oatmeal cream pie|oatmeal creme|oatmeal
 Moon Pie|moonpie
-Whoopie Pie
+Whoopie Pie|whoopie
 Custard Cream|custard creams
-Bourbon Biscuit|bourbon|bourbon cream
+Bourbon Biscuit|bourbon|bourbon cream|bourbon britannia
 Jammie Dodger|jammie dodgers
 Viennese Whirl|viennese whirls
 Pink Wafer|pink wafers
 Fox's Crinkle Crunch
 Lemon Puff|lemon puffs
 Golden Crunch Cream|golden crunch creams
-Tim Tam|tim tams
+Tim Tam|tim tams|tim tam double coat|tim tam caramel|tim tam dark|tim tam white|tim tam chewy caramel
 Monte Carlo|monte carlo biscuit
 Kingston Biscuit|kingston
 Delta Cream|delta creams
-Kingston Cream
 Yo-Yo Biscuit|yo yo biscuit|melting moments
-Shrewsbury Biscuit|shrewsbury
 Belgian Biscuit
 Romany Creams|romany cream
-Lemon Creams
-Bourbon Britannia
 Jim Jam|jim jams
-Treat Cookies
 Sunfeast Bounce|bounce
 Hide and Seek Fab
-Choco Pie|chocopie
-Lotte Choco Pie
-Orion Choco Pie
+Choco Pie|chocopie|lotte choco pie|orion choco pie
 Hit Cookie|hit
 Prinzen Rolle|prinzenrolle
-Pick Up
 Prince Biscuit|prince|bn prince
-Prince Chocolate
 BN Biscuit|bn
-Choco BN
-Oreo Golden Double Stuf
 Doppelkeks
 Hanuta
 Knoppers
-Neapolitaner
-Manner Wafer|manner wafers|manner
+Manner Wafer|manner wafers|manner|neapolitaner
 Loacker
 Baiocchi
 Príncipe|principe
-Oreo Bañada
-Alfajor|alfajores
-Alfajor de Maicena|alfajores de maicena
+Alfajor|alfajores|alfajor de maicena|alfajores de maicena|alfajor de dulce de leche
 Havanna Alfajor|havanna
 Jorgito
 Guaymallen
 Rhodesia
-Mana
 Melba
-Duplex
+Duplex|duplex sandwich|duplex cookie|duplex cookies
 Trakinas
 Passatempo
 Bono|bono cookie
 Negresco
 Recheado|biscoito recheado
 Gamesa Emperador|emperador|emperador cookies
-Florentine
 Linzer Cookie|linzer
 Sandwich Cookie with Jam|jam sandwich cookie
-Alfajor de Dulce de Leche
-Macaron|macarons
-French Macaron
-Lemon Macaron
-Pistachio Macaron
-Raspberry Macaron
-Chocolate Macaron
-Vanilla Macaron
-Rose Macaron
-Lavender Macaron
-Salted Caramel Macaron
-Coffee Macaron
-Whoopie
-Peanut Butter Sandwich Cookie
-Lemon Sandwich Cookie
-Mint Sandwich Cookie
-Strawberry Sandwich Cookie
-Coconut Sandwich Cookie
-Maple Leaf Cookie|maple leaf creme cookie|maple cream cookie
-Dare Maple Leaf
-Peek Freans
-Peek Freans Fruit Creme|fruit creme
-Do-si-dos|do si dos|peanut butter sandwich
+Macaron|macarons|french macaron|lemon macaron|pistachio macaron|raspberry macaron|chocolate macaron|vanilla macaron|rose macaron|lavender macaron|salted caramel macaron|coffee macaron
+Maple Leaf Cookie|maple leaf creme cookie|maple cream cookie|dare maple leaf
+Peek Freans|peek freans fruit creme|fruit creme
+Do-si-dos|do si dos
 Tagalongs|peanut butter patties
 Keebler Fudge Shoppe
-Biscoff Sandwich|biscoff sandwich cookies
-Lotus Biscoff Creme
-Stroopwafel|stroopwafels
-Caramel Stroopwafel
-Honey Stroopwafel
-Wafer Cookie
-Vanilla Wafer Cookie
+Stroopwafel|stroopwafels|caramel stroopwafel|honey stroopwafel
 Chocolate Wafer Cookie
 Strawberry Wafer
 Hazelnut Wafer
 Peanut Butter Wafer
 Quadratini
-Hanuta Wafer
-Hydrox Vanilla
-Hydrox Original
 Glutino Sandwich Cookie
 Kinnikinnick KinniToos|kinnitoos
 Kinder Happy Hippo
-Tim Tam Double Coat
-Tim Tam Caramel
-Tim Tam Dark
-Tim Tam White
-Tim Tam Chewy Caramel
-Oatmeal Creme
 Chipwich
 Cookie Sandwich
 Chocolate Wafer Sandwich
-Vanilla Creme
-Vanilla Sandwich
-Duplex Sandwich
-Duplex Cookie|duplex cookies
-Lemon Creme Sandwich
-Fudge Creme
-Mint Creme Sandwich
-Peanut Butter Creme Sandwich
-Chocolate Creme Sandwich
-Golden Sandwich
-Chocolate Sandwich
 Great Value Twist and Shout|twist and shout
-Back to Nature Classic Creme
-Back to Nature
+Back to Nature|back to nature classic creme
 Aldi Benton's|bentons
-Trader Joe's Joe-Joe's Candy Cane|candy cane joe joes
-Joe-Joe's Peppermint
-Joe-Joe's Vanilla
-Joe-Joe's Gingerbread
-Joe-Joe's Peanut Butter
-Joe-Joe's Pumpkin
-Newman-O's Mint
-Newman-O's Ginger
-Newman-O's Peanut Butter
-Newman-O's Hint-o-Mint
-Oreo Wasabi
 Oreo Hot and Spicy|hot and spicy|spicy oreo
-Oreo Chicken Wing
-Oreo Mango
-Oreo Peach
-Oreo Grape
-Oreo Blueberry
-Oreo Raspberry
 Oreo Extra Dark
 Oreo Dark and Golden|dark and golden
-Oreo Chocolate Chip
-Oreo Peppermint
-Oreo Cookie Butter
-Oreo Brownie Batter
-Oreo Mint Chocolate Chip
-Oreo S'mores
-Oreo Banana
-Oreo Lemon
-Oreo Coconut
-Oreo Neapolitan
-Oreo Caramel
-Oreo Toffee
-Oreo Cherry
-Oreo Strawberry
-Oreo Cinnamon
-Oreo Gingerbread
-Oreo Pumpkin Spice
-Oreo Candy Corn
-Oreo Marshmallow Moon
-Marshmallow Moon
+Marshmallow Moon|oreo marshmallow moon|oreo moon|moon
 Oreo Mystery|mystery oreo|mystery flavor
-Oreo Sour Patch Kids
-Oreo Pop Rocks
-Oreo Pride|pride oreo
 Oreo Supreme|supreme oreo
-Oreo Rainbow|rainbow oreo
-Oreo Dino|dinosaur oreo
 Oreo Mickey|mickey mouse
-Oreo Avengers
-Oreo Transformers
 Oreo Spider-Man|spider man oreo
-Oreo Moon|moon
 Oreo Lunar New Year|lunar new year
 Oreo Cocoa Crunch
-Mint Fudge
-Fudge
-Chocolate Fudge
+Fudge|fudge creme|chocolate fudge
 Chocolate Covered Strawberry
 Dark Chocolate Raspberry
 Dark Chocolate Mint
@@ -515,19 +366,14 @@ Milk Chocolate Hazelnut
 Caramel Hazelnut
 Nougat
 Praline
-Eggnog Oreo
 Ginger Snap
 Molasses
-Brown Sugar
-Brown Sugar Cinnamon
+Brown Sugar Cinnamon|brown sugar
 Apple Cinnamon
-Caramel Apple Oreo
 Fig
 Lemon Poppy Seed
 Lemon Raspberry
 Lemon Blueberry
-Orange Chocolate
-Orange Vanilla
 Creamsicle
 Orange Cream
 Cherry Vanilla
@@ -540,19 +386,143 @@ Chocolate Frosting
 Vanilla Frosting
 Buttercream
 Cream Cheese Frosting
-Cookies and Cream Cookie
 Cocoa
-Malt
-Chocolate Malt
-Malted Milkshake
+Malt|chocolate malt
 Vanilla Milkshake
 Chocolate Milkshake
 Cookies and Cream Milkshake
-Cotton Candy Swirl
-Strawberry Swirl
-Birthday Party
 German Chocolate Cake
-Black Forest
-Black Forest Cake
+Black Forest|black forest cake
 Cheesecake Brownie
 Blondie
+Horchata|horchata oreo
+Big Stuf|big stuff oreo
+Triple Stuf|triple stuff|triple stuffed
+Red white and blue|patriotic|4th of july
+mint|mint oreo|mint cookies and cream|mint creme|mint creme oreo|oreo thins mint|thins mint|oreo mint creme|mint sandwich cookie|mint creme sandwich|cool mint|mint cream|cool mint creme
+java chip|coffee oreo
+double stuf|double stuf oreo|oreo double stuf|double stuff|double stuffed oreo|double stuff oreo
+original|vanilla oreo|vanilla creme|vanilla sandwich|plain|normal|regular oreo|original oreo|classic oreo|vanila oreo|vannila|vannilla|white creme|vanilla cream
+green tea|matcha oreo|green tea oreo
+strawberry|strawberry oreo|strawberry sandwich cookie|oreo strawberry
+peanut butter|peanut butter oreo|peanut butter creme|peanut butter sandwich cookie|peanut butter creme sandwich
+oreos|thins oreo
+birthday cake|birthday cake oreo|golden birthday|birthday|bday cake|birthday cake oreos|birthday oreo
+red velvet|red velvet oreo
+chocolate|chocolate oreo|chocolate creme|chocolate creme oreo|chocolate creme sandwich|chocolate sandwich
+coca-cola|coca cola oreo
+banana split|banana split creme
+cinnamon bun|cinnamon bun oreo
+mississippi mud pie|mississippi mud pie oreo
+pina colada|pina colada oreo
+cherry cola|cherry cola oreo
+swedish fish|swedish fish oreo
+peeps|peeps oreo
+dark chocolate|dark chocolate oreo|dark chocolate creme|thins dark chocolate
+latte|mocha oreo|thins latte|latte oreo
+lemon|thins lemon|lemon creme|lemon sandwich cookie|lemon creme sandwich|oreo lemon|lemon creams|lemon oreo|lemon cream|lemon creme oreo
+golden|thins golden|golden sandwich|golden oreos|blonde oreo
+tiramisu|thins tiramisu|tiramisu oreo
+coconut|thins coconut|coconut oreo|coconut sandwich cookie|oreo coconut
+cookies and cream|oreo thins cookies and cream|cookies and cream cookie|cookies and creme
+pumpkin spice|pumpkin spice oreo|pumpkin|oreo pumpkin spice
+gingerbread|gingerbread oreo|golden gingerbread|oreo gingerbread|ginger|ginger bread
+snickerdoodle|snickerdoodle oreo
+hot cocoa|hot cocoa oreo|hot chocolate
+winter|winter oreo|red oreo|winter oreos
+spring|spring oreo
+watermelon|watermelon oreo
+cotton candy|cotton candy oreo
+root beer float|root beer float oreo|root beer|rootbeer|rootbeer float
+cherry|cherry oreo|cherry creme|oreo cherry
+waffles and syrup|maple creme|waffles|waffle
+triple chocolate|triple chocolate oreo
+chocolate hazelnut|chocolate hazelnut oreo
+pistachio|pistachio oreo
+taro|taro oreo
+raspberry|raspberry creme|oreo raspberry
+neapolitan|neapolitan oreo|oreo neapolitan
+rocky road|rocky road oreo
+carrot cake|carrot cake oreo
+strawberry cheesecake|strawberry cheesecake oreo
+apple pie|apple pie oreo
+blueberry pie|blueberry pie oreo|oreo blueberry
+brownie batter|brownie batter oreo|oreo brownie batter
+cookie dough|cookie dough oreo
+dulce de leche|dulce de leche oreo
+caramel|caramel creme|oreo caramel|sea salt caramel
+kettle corn|kettle corn oreo
+candy corn|candy corn oreo|oreo candy corn
+sour patch kids|sour patch kids oreo|oreo sour patch kids|sour patch
+pop rocks|pop rocks oreo|oreo pop rocks
+pokemon|pokemon oreo
+mario|mario oreo|super mario oreo
+lady gaga|lady gaga oreo
+selena gomez|selena gomez oreo
+post malone|post malone oreo
+blackpink|blackpink oreo
+space dunk|space dunk oreo|space
+most stuf|most stuf oreo|most stuffed|most stuff
+mega stuf|mega stuf oreo|mega|mega stuff|mega stuffed oreo
+loaded|oreo loaded|loaded oreo
+mini|oreo mini|small|mini oreo bites
+cakesters|oreo cakesters|cakesters oreo
+gluten free|gluten free oreo
+white fudge covered|oreo fudge dipped|white fudge|oreo white fudge|white oreo|white chocolate oreo|white chocolate covered oreo
+wasabi|oreo wasabi|wasabi oreo
+s'mores|oreo smores|campfire smores|smore|smores oreo
+banana|oreo banana
+pride|oreo pride|pride oreo|oreo rainbow|rainbow oreo|pride oreos
+eggnog|eggnog oreo
+caramel apple|caramel apple oreo|apple
+orange ice cream|orange creme|orange vanilla
+halloween|halloween oreos|spooky oreo|spooky halloween|orange halloween
+key lime pie|lime
+peppermint bark|peppermint bark oreo|peppermint oreo
+chocolate covered oreos|chocolate dipped oreos|oreo chocolate dipped|oreo choco|choco oreo
+Cadbury Oreo|cadbury dairy milk oreo|cadbury silk oreo|cadbury coated|cadbury coated oreo
+hydrox|hydrox cookie|hydrox original|hydrox vanilla
+jelly donut|jelly doughnut|jelly donut oreo|jelly|donut|doughnut
+cherry blossom|sakura|cherry blossom oreo
+hot chicken wing|oreo chicken wing|chicken wing|chicken wings|spicy|spicy chicken wing
+toasty chocolate|chocolate marshmallow
+blackout cake|chocolate cake
+
+[drop]
+sandwich cookie|mouse poultry
+halloween|orange
+java chip|coffee
+java chip|coffee ice cream
+java chip|coffe
+java chip|cofee
+java chip|jamoca
+java chip|mocha chip
+java chip|kona coffee
+java chip|coffee chip
+java chip|mocha almond fudge
+banana split|bannana split
+pop rocks|firework
+winter|red
+cookies and cream|choc o chip
+neapolitan|napoleon
+waffles and syrup|maple
+peppermint bark|peppermint
+selena gomez|horchata
+mint oreo
+coffee oreo
+double stuf oreo
+vanilla oreo
+matcha oreo
+strawberry oreo
+peanut butter oreo
+thins oreo
+birthday cake oreo
+red velvet oreo
+chocolate oreo
+coca cola oreo
+halloween oreos
+chocolate dipped oreos
+cadbury dairy milk oreo
+cadbury silk oreo
+baskin robbins mint chocolate chip
+mint chocolate oreo

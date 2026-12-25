@@ -2,7 +2,7 @@ list: cereal
 # Curated answers for the list "cereal" (bank file l-cereal.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   119 | Name a breakfast cereal
-#   694 | Name a breakfast cereal with an animal, a colour or a shape in its name   (its own file, l-cereal@694.txt)
+#   694 | Name a breakfast cereal with an animal, a colour or a shape in its name (flakes, hoops and stars count)   (its own file, l-cereal@694.txt)
 # Open-ended: boxed cereals from anywhere, the plain kinds (granola, bran flakes) and the hot ones (oatmeal,
 # grits). The list was strong on the US and UK shelves and on 1980s oddities; the adds are the store-brand bag
 # cereals, the tie-in boxes of the last few years, the health-aisle brands and the breakfast bowls of the rest

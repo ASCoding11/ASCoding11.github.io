@@ -112,7 +112,7 @@ Inner Tube Water Polo
 Indoor Netball
 Fast5 Netball
 Lawn Tennis
-Court Tennis
+real tennis
 Jeu de Paume
 Drone Soccer
 Deaf Football
@@ -162,7 +162,7 @@ Tennikoit
 Tamboreu
 ice fishing
 fly fishing
-kayak polo
+canoe polo
 international rules football
 hardcourt tennis
 five a side football
@@ -245,7 +245,6 @@ Specimen fishing
 Halibut fishing
 Tuna fishing
 Marlin fishing
-Tennis doubles
 gaelic
 sepak
 padel tennis
@@ -255,8 +254,6 @@ seated volleyball
 walking soccer
 sandball
 foot volleyball
-Wheelchair badminton
-Wheelchair table tennis
 Walking basketball
 Walking tennis
 Walking hockey
@@ -283,6 +280,7 @@ net ball
 pickle ball
 unihockey
 roundnet
+hurley
 
 [drop]
 rugby league

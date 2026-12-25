@@ -79,6 +79,48 @@ worcestershire
 sprouts
 arugula
 sesame seeds
+steak
+cream cheese
+sour cream
+honey
+feta
+brie
+gouda
+monterey jack
+colby jack
+parmesan
+nacho cheese
+sausage
+hot dog
+fried chicken
+turkey
+grilled chicken
+green onions
+hot peppers
+pickled onions
+grilled tomato
+cabbage
+carrot
+corn
+refried beans
+soy sauce
+tartar sauce
+buffalo sauce
+marinara
+mixed greens
+sweet potato
+doritos
+italian dressing
+caesar dressing
+jelly
+gravy
+kale
+hummus
+zucchini
+muenster
+havarti
+toothpick
+extra patty
 
 [lure]
 # The answers people reach for to sound adventurous: Australia's beet slice, the peanut butter burger, the
@@ -100,8 +142,6 @@ fry sauce
 potato sticks
 hollandaise
 giardiniera
-
-[deep]
 
 [add]
 # ---- more spellings for answers the list already has
@@ -204,10 +244,10 @@ gochujang|gochujang sauce|gochujang mayo|gochuchang|kochujang|korean chili paste
 Salt|sea salt|kosher salt|a pinch of salt|salt and pepper|table salt|flaky salt|sal
 Pepper|black pepper|ground pepper|cracked pepper|cracked black pepper|ground black pepper|fresh cracked pepper|peppercorn|peppercorns|white pepper|pimienta
 Seasoning|seasoned salt|seasoning salt|burger seasoning|steak seasoning|montreal steak seasoning|lawrys|lawrys seasoned salt|garlic salt|onion powder|spices|seasonings|grill seasoning|all purpose seasoning|adobo seasoning|sazon
-Cajun seasoning|cajun spice|blackened seasoning|blackening spice|old bay|creole seasoning|cajun rub|tony chacheres
+Cajun seasoning|cajun spice|blackened seasoning|blackening spice|old bay|creole seasoning|cajun rub|tony chacheres|cajun|blackening
 Sesame seeds|sesame seed|sesame|toasted sesame seeds|everything bagel seasoning|everything seasoning
-Bun|buns|top bun|sesame seed bun|brioche bun|hamburger bun|burger bun|the bun|bottom bun|potato bun|pretzel bun|kaiser roll|brioche|toasted bun|bap
-Extra patty|second patty|another patty|double patty|double meat|extra meat|two patties|second burger|another burger
+Bun|buns|top bun|sesame seed bun|brioche bun|hamburger bun|burger bun|the bun|bottom bun|potato bun|pretzel bun|kaiser roll|brioche|toasted bun|bap|bread|toast|burger buns|seeded bun|wheat bun|whole wheat bun|gluten free bun
+Extra patty|second patty|another patty|double patty|double meat|extra meat|two patties|second burger|another burger|third patty|triple patty|extra beef patty|second beef patty
 # ---- cheeses
 Provolone|provolone cheese|provalone|provolone slice|smoked provolone|sharp provolone|provelone|provolon
 Mozzarella|mozzarella cheese|fresh mozzarella|mozzerella|mozarella|mozzarela|mozz|buffalo mozzarella|smoked mozzarella
@@ -334,7 +374,7 @@ Pepper jelly|jalapeno jelly|red pepper jelly|hot pepper jelly|jalapeno jam|peppe
 Animal style spread
 Mumbo sauce
 Alabama white sauce
-Caesar dressing
+Caesar dressing|caesar
 Italian dressing
 Vinaigrette
 Carolina gold sauce
@@ -385,25 +425,23 @@ Chives
 Black garlic
 Ginger
 Pickled ginger
-Zucchini
+Zucchini|courgette
 Squash
 Fajita veggies
 Artichoke
 Sweet potato
 Pumpkin
 Pinto beans
-Ciabatta
+Ciabatta|ciabatta bun|ciabatta roll
 Lettuce wrap
 Texas toast
 English muffin
-Whole wheat bun
-Gluten free bun
 Hawaiian roll|Kings Hawaiian
 Ramen bun
 Rice bun
-Glazed donut|donut bun
+Glazed donut|donut bun|donut|doughnut|krispy kreme donut
 Lemon pepper
-Smoked paprika
+Smoked paprika|paprika
 Chili powder
 Cumin
 Red pepper flakes
@@ -468,7 +506,7 @@ Blistered shishito peppers|shishito
 Carolina Reaper
 Scotch bonnet
 Fresno chili
-Peri peri sauce
+Peri peri sauce|piri piri|peri peri|piri piri sauce|nandos sauce
 Jerk sauce
 Mango habanero sauce
 Garlic parmesan sauce
@@ -479,8 +517,6 @@ Shawarma sauce
 Zhoug
 Amba
 Pickled turnips
-Fattoush
-Tabbouleh
 Falafel
 Lamb
 Gyro sauce
@@ -495,19 +531,11 @@ Maui onion
 Apricot jam
 Raspberry chipotle sauce
 Waffles
-Pancakes
-French toast
 Grilled cheese
 Pretzel
-Chicken fried steak
 Beef jerky
-Biltong
 Pulled chicken
 Duck confit
-Tuna
-Fried fish
-Fish stick
-Calamari
 Crawfish
 Labneh
 Smoked brie
@@ -528,7 +556,6 @@ Tilsit
 Kasseri
 Kefalotyri
 Graviera
-Queso de bola
 Asadero
 Panela
 Bel Paese
@@ -558,7 +585,7 @@ Avocado ranch
 Green goddess
 French dressing
 Catalina dressing
-Malt vinegar
+Malt vinegar|vinegar|white vinegar
 Maple mustard
 Bourbon mustard
 Horseradish mustard
@@ -581,7 +608,6 @@ Lime
 Cilantro lime crema
 Achar|Indian pickle
 Garam masala
-Butter chicken sauce
 Chaat masala
 Sev
 Zaatar
@@ -597,7 +623,7 @@ Togarashi
 Nashville hot sauce
 Red chile sauce
 Pepitas
-Potato wedges
+Potato wedges|wedges
 Brown sugar
 Banana
 Orange marmalade
@@ -609,21 +635,18 @@ Cherry peppers relish
 Muffuletta olive salad
 Pickled fresno peppers
 Calabrian chili
-Nduja
+Nduja|nduja spread
 Sobrasada
-Bratwurst slices
 Liverwurst
-Head cheese
-Pickled herring
 Lox
-Caviar spread
-Taramasalata
-Clam
-Fried clams
-Shrimp salad
-Sea urchin
-Tuna tartare
-Steak tartare
-Chicken salad
-Egg salad
-Tuna salad
+Steak|shaved steak|philly steak|sliced steak
+Gold leaf|gold|edible gold|gold flakes
+Marmite|vegemite|marmite mayo
+Toothpick|cocktail stick|burger pick|skewer|tooth pick
+Chick-fil-A sauce|chick fil a sauce|chickfila sauce
+Polynesian sauce
+Olive oil|oil|evoo
+cheese|shredded cheese
+pickles|pickle spear|pickle juice
+mayo|dukes mayo|dukes|hellmans
+special sauce|sauce|in n out sauce|in and out sauce|sause|burger sause

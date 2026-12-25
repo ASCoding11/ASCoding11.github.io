@@ -127,7 +127,6 @@ Tape Ball Cricket
 Gully Cricket
 Single Wicket
 Jeu de Paume
-Court Tennis
 Lawn Tennis
 Hardcourt Tennis
 Hardball Squash
@@ -236,11 +235,9 @@ trap ball
 old cat
 brannboll
 womens cricket
-irish road bowling
 artistic billiards
 russian pyramid
 segway polo
-cycle polo
 camel polo
 Powerchair hockey
 Wheelchair pickleball
@@ -297,6 +294,7 @@ base ball
 lacross
 ping pong
 wall ball
+hurley
 
 [drop]
 footgolf

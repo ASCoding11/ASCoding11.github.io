@@ -75,6 +75,9 @@ thai
 highland fold
 traditional persian
 american wirehair
+Black cat
+Gray cat
+Domestic longhair
 
 [lure]
 # The "clever" picks lots of cat fans reach for: the werewolf cat, the toy tiger, the bobcat look-alike, the
@@ -106,64 +109,30 @@ cymric
 # The all-brown cat with green eyes.
 havana brown
 
-[deep]
-
 [add]
-Napoleon
-Celtic Shorthair
-Asian Semi-longhair
-Thai Bobtail
 Oriental Longhair
 Colorpoint Longhair
-Domestic Longhair
-Domestic Mediumhair|domestic medium hair
+Domestic Longhair|dlh|domestic long haired cat|long hair|long haired cat|longhair|longhair cat
+Domestic Mediumhair|dmh|medium hair
 Moggy|moggie
 American Lynx
 Highland Lynx
 Mojave Spotted
-Torbie
 Tortie
-Caliby
-Dilute Calico
 Orange Tabby
-Mackerel Tabby
-Classic Tabby
-Spotted Tabby
-Siamese Tabby|lynx point
-Bicolor|bicolour
-Harlequin
-Van Pattern
-Smoke
-Golden Persian
 Silver Persian
 Asian Smoke
 Asian Tabby
 Bombay Longhair
 Japanese Bobtail Longhair
-Manx Longhair
 Selkirk Rex Longhair
 American Curl Longhair
-Scottish Fold Longhair
-Exotic Shorthair Longhair
 Wichien Maat
 Konja|kohana
 Bramble
-Si-Sawat
-Russian Black
-Russian Tabby
 Pixie-bob Longhair
-Cyprus Cat
-Anatolian Cat
-Van Kedisi
-Ankara Cat
 Brazilian Longhair
 Chinese Harlequin
-Tabby Point
-Lilac Point
-Seal Point
-Blue Point
-Flame Point
-Chocolate Point
 # spellings the school-safe filter used to refuse (now allowed in check-safe.js)
 maine coon|maine coon cat|coon cat
 # ---- more spellings for answers the list already has
@@ -181,7 +150,7 @@ scottish fold|fold|scottish fold kitten|lop eared cat
 munchkin|munchkin kitten|short legged cat
 tuxedo|tux|tuxie|black and white cat|felix cat
 ginger|ginger cat|orange cat|marmalade cat|orange|ginger tabby|red tabby|marmalade
-domestic shorthair|domestic shorthair cat|mixed breed cat|mixed breed|mutt cat|domestic long haired cat|domestic medium hair|standard issue cat
+domestic shorthair|domestic shorthair cat|mixed breed cat|mixed breed|mutt cat|standard issue cat
 siberian|sibirskaya koshka
 norwegian forest cat|skogkatt|norsk skogkatt|norwegian forest kitty|weegie
 american shorthair|american short hair
@@ -248,7 +217,7 @@ ashera|ashera cat
 serengeti|serengeti kitty
 scottish straight|scottish shorthair
 # ---- breeds the list is missing
-Highland Fold|scottish fold longhair|coupari|longhair fold|highland fold cat
+Highland Fold|scottish fold longhair|coupari|longhair fold|highland fold cat|scottish fold longhair
 American Polydactyl|polydactyl|polydactyl cat|hemingway cat|mitten cat|six toed cat|american polydactyl cat
 Desert Lynx|desert lynx cat
 Alpine Lynx|alpine lynx cat
@@ -259,7 +228,6 @@ Jungle Curl|jungle curl cat
 Scottish Kilt|kilt|kilt cat|scottish kilt cat
 Serrade Petit|serrade petit cat
 Tasman Manx|tasman manx cat
-Isle of Man Longhair|isle of man longhair cat
 Classicat|ocicat classic|classic ocicat
 Pantherette|pantherette cat
 Bristol|bristol cat
@@ -267,7 +235,6 @@ Mexican Hairless cat|aztec cat|new mexican hairless|mexican hairless
 Sumxu|chinese lop eared cat|droop eared cat|chinese lop
 Brooklyn Wooly
 Cashmere Bengal|bengal longhair
-Marble Bengal
 Dutch Rex
 Missouri Rex
 Ohio Rex
@@ -281,7 +248,6 @@ Euro-chausie
 Stone Cougar
 Jungle Bob
 Bahraini Dilmun cat|dilmun cat
-Shirazi
 Lion cat|linqing lion cat|shandong lion cat
 Scyth-Toy-Bob
 Templecat
@@ -294,34 +260,9 @@ Clippercat
 Arctic Curl
 Vienna Woods
 Indian Mau|indian billi
-Ticked tabby
-Tortie point
-Cream point
-Red point
-Blue cream
 Black cat
 White cat
-Colorpoint
-Mitted
-Cameo
-Maltese cat
-Odd-eyed white
-Cinnamon point
-Fawn point
-Black smoke
-Blue smoke
-Chinchilla silver
-Shaded golden
-Lavender|lilac cat
-Sepia
-Mink
-Blue bicolor
-Seal bicolor
-Seal mitted
-Seal lynx point
-Blue lynx point
-Chocolate tortie
-Blue tortie|dilute tortoiseshell|dilute tortie
+Maltese cat|maltese|maltese blue
 Honeybear
 Cherubim
 Snow-Bob
@@ -332,110 +273,62 @@ German Angora
 
 # Third pass: breed varieties and older or regional breed names people give as breeds.
 Oriental longhair|oriental long hair|mandarin cat
-Blue Persian
 Silver Persian
-Cream Persian
-White Persian
-Black Persian
-Red Persian
-Tabby Persian
-Smoke Persian
-Bicolor Persian
-Calico Persian
-Golden chinchilla
 Shaded silver
-Ruddy Abyssinian|usual abyssinian
-Sorrel Abyssinian|red abyssinian
-Blue Abyssinian
-Fawn Abyssinian
-Silver Abyssinian
-Charcoal Bengal
-Blue Bengal
-Brown Bengal
-Rosetted Bengal
-Blue British Shorthair|british blue
-Lilac British Shorthair
-Golden British Shorthair|golden british
-Silver tabby British Shorthair|silver british shorthair
-Cinnamon British Shorthair
-Colourpoint British Shorthair|colorpoint british shorthair
-Black British Shorthair
-White British Shorthair
-Applehead Siamese|apple head siamese|traditional siamese|old style siamese
 Wichien Maat|wichienmaat|vichien mas
-Frost point|frost point siamese
-Caramel point
-Apricot point
-Seal point Ragdoll
-Blue Ragdoll
-Lilac Ragdoll
-Bicolor Ragdoll
-Blue mitted Ragdoll
-Flame point Ragdoll
-Champagne Burmese
-Platinum Burmese
-Blue Burmese
-Brown Burmese
-Cream tabby
-Blue tabby
-Patched tabby
-Tabby and white
-Shell cameo
-Shaded cameo
-Tipped
-Particolor|parti color
-Rumpy riser|rumpy-riser
-Stumpy|stumpy manx
-Longy|longy manx
 Sacred cat of Burma|sacred birman
-Foreign blue
-Foreign lilac
-Foreign black
 Canadian Sphynx|canadian hairless
 Don Sphynx|don hairless
 Siberian forest cat
 Li Hua|li hua mao|chinese li hua
-Levkoy
-Siamese Balinese
-Lilac Burmese
-Chocolate Burmese
-Cream Burmese
-Red Burmese
-Seal point Birman
-Blue point Birman
-Silver Siberian
-Golden Siberian
-Blue Exotic
-Red Exotic
-Snowshoe Siamese
-Bombay black panther
-Silver Persian chinchilla
-Golden Persian chinchilla
-Blue Point Himalayan
-Seal Point Himalayan
-Flame point Himalayan
-Chocolate Persian
-Lilac Persian
-Ticked Abyssinian
-Blue Tonkinese
-Champagne Tonkinese
-Platinum Tonkinese
-Natural mink Tonkinese
-Ebony Oriental
-Havana Oriental
-Cinnamon Oriental
-Fawn Oriental
-Oriental tabby
-Oriental shaded
-Oriental smoke
-Silver Egyptian Mau
-Bronze Egyptian Mau
-Smoke Egyptian Mau
-Blue Korat
-Cream Devon Rex
-Silver Ocicat
-Tawny Ocicat
-Chocolate Ocicat
+Gray cat|grey cat
+sphynx|sfinks|sphinks|spinx
+bengal|bengle|bengals|charcoal bengal|blue bengal|brown bengal|rosetted bengal|marble bengal
+munchkin|dwarf cat
+tabby|tiger cat|tiger striped cat|mackerel tabby|classic tabby|spotted tabby|ticked tabby|cream tabby|blue tabby|patched tabby|tabby and white
+domestic shorthair|domestic cat|domestic|short hair|short haired cat|shorthair|shorthair cat
+british shorthair|british|british cat|blue british shorthair|lilac british shorthair|golden british shorthair|golden british|silver tabby british shorthair|silver british shorthair|cinnamon british shorthair|colourpoint british shorthair|colorpoint british shorthair|black british shorthair|white british shorthair
+russian blue|russian|russian cat
+scottish fold|scottish|scottish cat
+turkish van|van|van kedisi
+oriental shorthair|oriental|foreign blue|foreign lilac|foreign black|ebony oriental|havana oriental|cinnamon oriental|fawn oriental|oriental tabby|oriental shaded|oriental smoke
+Brazilian Shorthair|brazilian|brazilian cat
+Kurilian Bobtail|kurilian
+burmese|burma cat|champagne burmese|platinum burmese|blue burmese|brown burmese|lilac burmese|chocolate burmese|cream burmese|red burmese
+birman|burman|seal point birman|blue point birman
+siamese|siamise|siameese|simese|siamese tabby|lynx point|lilac point|seal point|blue point|flame point|chocolate point|tabby point|applehead siamese|apple head siamese|tortie point|cream point|red point|cinnamon point|fawn point|frost point|frost point siamese|caramel point|apricot point|seal lynx point|blue lynx point
+abyssinian|abasinian|abbysinian|abysinnian|ruddy abyssinian|usual abyssinian|sorrel abyssinian|red abyssinian|blue abyssinian|fawn abyssinian|silver abyssinian|ticked abyssinian
+norwegian forest cat|norwegian|norwegian cat|norwegian forrest cat
+maine coon|maine coone
+himalayan|himalaya|himilayan|himalian|blue point himalayan|seal point himalayan|flame point himalayan
+ragdoll|ragdol|seal point ragdoll|blue ragdoll|lilac ragdoll|bicolor ragdoll|blue mitted ragdoll|flame point ragdoll
+egyptian mau|egyptian|egyptian cat|silver egyptian mau|bronze egyptian mau|smoke egyptian mau
+Minuet|napoleon
+European Shorthair|celtic shorthair
+Tiffanie|asian semi longhair
+Mekong Bobtail|thai bobtail
+korat|si sawat|blue korat
+Aphrodite|cyprus cat
+Anatoli|anatolian cat
+turkish angora|ankara cat
+Ukrainian Levkoy|levkoy
+persian|shirazi|golden persian|blue persian|cream persian|white persian|black persian|red persian|tabby persian|smoke persian|bicolor persian|calico persian|chocolate persian|lilac persian
+Cymric|manx longhair|isle of man longhair|isle of man longhair cat
+Exotic Longhair|exotic shorthair longhair
+Colorpoint Shorthair|colorpoint
+manx|rumpy riser|stumpy|stumpy manx|longy|longy manx
+tortoiseshell|torbie|chocolate tortie|blue tortie|dilute tortoiseshell|dilute tortie|blue cream
+calico|caliby|dilute calico
+snowshoe|snowshoe siamese
+balinese|siamese balinese
+bombay|bombay black panther
+chinchilla Persian|golden chinchilla|chinchilla silver|silver persian chinchilla|golden persian chinchilla|shaded golden
+siberian|silver siberian|golden siberian
+exotic shorthair|blue exotic|red exotic
+tonkinese|blue tonkinese|champagne tonkinese|platinum tonkinese|natural mink tonkinese
+devon rex|cream devon rex
+ocicat|silver ocicat|tawny ocicat|chocolate ocicat
+Russian White, Black, and Tabby|russian black|russian tabby
 
 [drop]
 # Not breeds.
@@ -453,6 +346,10 @@ British Semi-longhair
 Kohona
 Napoleon
 Cyprus
+domestic shorthair|domestic longhair
+domestic shorthair|dlh
+domestic shorthair|domestic mediumhair
+domestic shorthair|dmh
 
 [show]
 deutsche langhaarkatze|German Longhair

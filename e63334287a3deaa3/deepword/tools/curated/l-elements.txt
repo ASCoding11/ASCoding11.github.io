@@ -259,6 +259,14 @@ livermorium|ununhexium|livermoriam|livermoruim|livermoreum|element 116
 tennessine|ununseptium|tennessin|tennessene|tennisine|element 117
 oganesson|ununoctium|oganneson|oganessan|oganession|element 118
 tellurium|tellerium
+uranium|uranium 235|uranium 238|enriched uranium|depleted uranium
+plutonium|plutonium 239|plutonium 238
+polonium|polonium 210
+radium|radium 226
+radon|radon 222|radon gas
+thorium|thorium 232
+americium|americium 241
+californium|californium 252
 
 [drop]
 # Spellings that came with the data and are not names of the element.

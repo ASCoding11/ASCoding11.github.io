@@ -24,6 +24,7 @@ Brown owl
 Saw-whet owl
 Hoot owl
 Masked owl
+Owlet
 
 [gem]
 Boreal owl
@@ -40,7 +41,6 @@ Ridgway's pygmy owl|Ridgways pygmy owl
 Cactus ferruginous pygmy owl
 Peruvian pygmy owl
 Sick's pygmy owl|Sicks pygmy owl
-Brown hawk owl
 Jungle hawk owl
 Southern boobook
 Barred eagle owl
@@ -56,17 +56,12 @@ Galapagos barn owl
 Galapagos short eared owl
 Common barn owl
 Cuban giant owl
-Australian grass owl
 Sooty owl
 Grass owl
 Wood owl
 Horned owl
 Scops owl
 Eared owl
-Ghost owl
-Monkey faced owl
-Church owl
-Ruru
 Hume's owl|Humes owl
 Visayan scops owl
 Lanyu scops owl
@@ -79,7 +74,6 @@ Peruvian screech owl
 Roraiman screech owl
 Northern tawny bellied screech owl
 Bismarck hawk owl
-Solomons hawk owl
 Russet hawk owl
 Seram boobook
 Hantu boobook
@@ -91,10 +85,7 @@ Barred owlet
 Arctic owl
 Siberian eagle owl
 Great grey owl
-Lapland owl
 Desert eagle owl
-Northern white faced scops owl
-Southern white faced scops owl
 White faced owl
 Malay fish owl
 Ketupa
@@ -116,6 +107,57 @@ Ciccaba
 Micrathene
 Surnia
 Nyctea
-Strigidae
-Tytonidae
-Typical owl
+Strigidae|typical owl
+Tytonidae|barn owls and bay owls|tytonids
+Barn owl|barn|barne owl|monkey faced owl|ghost owl|church owl
+Snowy owl|snowy|snowey owl
+Tawny owl|tawny
+Great horned owl|great horned|big horned owl|great horn owl|grey horned owl
+Great gray owl|gray owl|grey owl|great gray|great grey|lapland owl
+Screech owl|screeching owl|scream owl
+Hoot owl|hooting owl|hoo hoo owl
+Burrowing owl|burrow owl|ground owl|borrowing owl|boroughing owl
+Owlet|baby owl
+Pygmy owl|pigmy owl|pygmie owl|eurasian pygmy owlet
+Spectacled owl|spectacle owl
+Barred owl|bard owl|bared owl
+Long-eared owl|long ear owl
+Short-eared owl|short ear owl
+Saw-whet owl|saw wet owl|sawwhet owl|northern saw whet owl
+Eagle owl|eurasian eagle
+Brown owl|common brown owl
+Northern boobook|northern boobok
+Blakiston's fish owl|blakistons eagle owl
+Brown Boobook|brown hawk owl
+Mindanao boobook|mindanao hawk owl
+Mindoro boobook|mindoro hawk owl
+Romblon boobook|romblon hawk owl|spotted hawk owl
+Sulu boobook|sulu hawk owl
+Cebu boobook|cebu hawk owl
+Luzon boobook|luzon hawk owl
+Solomons Boobook|solomons hawk owl
+Northern White-faced Owl|northern white faced scops owl
+Southern White-faced Owl|southern white faced scops owl
+Père David's owl|sichuan wood owl
+Rufous-legged owl|concon
+Morepork|ruru
+Eastern Grass Owl|australian grass owl
+Curaçao barn owl|curacao barn owl
+
+[drop]
+northern saw whet owl
+eurasian pygmy owlet
+northern boobok
+blakistons eagle owl
+mindanao hawk owl
+mindoro hawk owl
+romblon hawk owl
+sulu hawk owl
+cebu hawk owl
+luzon hawk owl
+sichuan wood owl
+barn owls and bay owls
+concon
+owl
+Northern White-faced Owl|african great horned owl
+curacao schleiereule

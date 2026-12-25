@@ -79,15 +79,12 @@ moldova
 montenegro
 north macedonia
 
-[deep]
-# Nothing to list: the deep hand-written answers have weight 1 already.
-
 [add]
 # --- real answers the list was missing ---
 # Scotland and Wales count as their own answers, so the fourth nation of the UK does too.
 Northern Ireland|N Ireland|North Ireland|Irlanda del Norte
 # Georgia, Armenia and Kazakhstan are accepted, so the third country of the Caucasus is as well.
-Azerbaijan|Azerbijan|Azerbajan|Azerbaidjan|Azerbaijhan|Azerbaiyan
+Azerbaijan|Azerbijan|Azerbajan|Azerbaidjan|Azerbaijhan|Azerbaiyan|azerbaijn|azerbeijan|azarbaijan|azerbajian|azerbiajan|azerbaidzhan
 # --- other names ---
 united kingdom|gb|reino unido|inglaterra
 czech republic|czech rep|republica checa|chequia
@@ -129,6 +126,15 @@ moldova|maldova|moldovia
 san marino|san merino|san mareno
 kosovo|kosova
 kazakhstan|kazakstan|khazakstan|kazahkstan|kazakhistan|kazajistan
+Vatican City|vatican state
+Armenia|armania|armina|arminia|armenea|aremnia
+Georgia|gorgia|goergia|georga
+Moldova|muldova
+North Macedonia|northern macedonia|masedonia|macedona|macidonia
+Montenegro|montinegro|montenagro
+Kosovo|kossovo
+Serbia|srbija
+Belarus|white russia
 
 [drop]
 # No answer is dropped; one stray spelling from the data.

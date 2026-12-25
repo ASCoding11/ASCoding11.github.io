@@ -1,5 +1,5 @@
 list: y_sp_british
-# Name a sport that was invented in Britain or Ireland
+# Name a sport that began in Britain or Ireland
 
 [said]
 soccer

@@ -35,6 +35,71 @@ blazin
 atomic
 korean bbq
 --- 30
+original hot
+honey hot
+caribbean jerk
+honey sriracha
+sweet and sour
+soy garlic
+hot bbq
+spicy bbq
+sweet bbq
+smoky bbq
+spicy garlic
+garlic butter
+sesame
+orange
+general tso
+pineapple
+peach
+mango
+curry
+tandoori
+peri peri
+dill pickle
+salt and pepper
+black pepper
+hickory bbq
+brown sugar
+ghost pepper
+habanero
+jalapeno
+buffalo ranch
+bbq ranch
+blue cheese
+cheddar
+bacon
+maple
+bourbon glaze
+sweet
+sweet heat
+inferno
+triple x
+wild
+chili lime
+lemon garlic
+lemon
+lime
+ranch rub
+smoked
+grilled
+pizza
+taco
+cola
+mustard
+tabasco
+franks redhot
+thai
+asian
+szechuan
+peanut butter and jelly
+honey butter
+pineapple habanero
+kung pao
+dr pepper
+root beer
+sea salt
+spicy ranch
 
 [gem]
 old bay
@@ -47,27 +112,23 @@ nashville hot
 
 [add]
 Hot honey
-Honey hot
+Honey hot|mikes hot honey|hot honey rub|honey hot wings|spicy honey|honey spicy|hot honey bbq|honey and hot
 Honey habanero
-Habanero
-Jalapeno|jalapeño
+Habanero|habanero gold
+Jalapeno|jalapeño|jalepeno|jalapeno wings
 Jalapeno lime
-Chili garlic
 Sweet Thai chili|Thai chili
-Thai peanut
 Coconut curry
-Thai curry
-Red curry
-Green curry
+Thai curry|red curry|green curry
 Butter chicken
-Lemon herb
-Garlic herb
+Lemon herb|lemon and herb|herb and lemon
+Garlic herb|herb|herb garlic|garlic and herb|herbs
 Rosemary garlic
-Italian herb
+Italian herb|italian
 Cajun dry rub
 Cajun garlic
 Blackened
-Smoked paprika
+Smoked paprika|paprika
 Chili powder
 Taco seasoning
 Fajita
@@ -78,15 +139,14 @@ Mango chamoy
 Chili mango
 Valentina
 Al pastor
-Birria
 Chipotle honey
 Chipotle BBQ
-Bourbon BBQ
-Bourbon glaze
-Whiskey glaze
+Bourbon BBQ|bourbon bbq wings
+Bourbon glaze|bourbon|bourbon chicken|honey bourbon glaze
+Whiskey glaze|whiskey|whisky|whiskey bbq
 Honey whiskey
 Maple bacon
-Bacon ranch
+Bacon ranch|bacon and ranch
 Maple bourbon
 Maple sriracha
 Apple butter
@@ -96,15 +156,14 @@ Raspberry chipotle
 Blackberry habanero
 Strawberry habanero
 Cherry bomb
-Cherry BBQ
+Cherry BBQ|cherry
 Pineapple teriyaki
 Coconut
 Lime
 Key lime
 Citrus
 Orange ginger
-Ginger soy
-Garlic soy
+Ginger soy|ginger
 Sesame ginger
 Honey sesame
 Honey ginger
@@ -129,8 +188,6 @@ Sichuan peppercorn
 Cumin
 Chili cumin
 Vindaloo
-Madras curry
-Butter garlic
 Greek
 Lemon oregano
 Za'atar
@@ -141,55 +198,49 @@ Suya
 Piri piri
 Mumbo sauce|mumbo
 Carolina gold
-Carolina mustard
-Memphis dry rub
-Kansas City BBQ
-Texas BBQ
+Carolina mustard|mustard bbq sauce|carolina|carolina gold bbq|gold bbq
+Memphis dry rub|memphis|memphis bbq
+Kansas City BBQ|kansas city bbq sauce|kansas city
+Texas BBQ|texas bbq sauce|texas
 St. Louis BBQ
-Hot garlic
 Extra hot
 Volcano
 Fire
 Lava
-Dragon
+Dragon|dragon fire|dragon breath|dragons breath
 Thai
 Buffalo garlic
 Buffalo honey
-Cinnamon sugar
-Churro
-Coffee rub
+Cinnamon sugar|cinnamon
+Coffee rub|coffee
 Espresso BBQ
 Beer
 Beer BBQ
 Guinness
 Tequila lime
-Margarita
 Hennessy
 Lemon pepper dry
 Buffalo dry rub
 Parmesan herb
 Cheddar
 Nacho cheese
-Cool ranch
-Flamin' Hot
+Cool ranch|doritos|cool ranch doritos
+Flamin' Hot|hot cheetos|flaming hot|flamin hot cheeto|hot cheeto|cheeto
 Takis
-Hot Cheetos
 Sour cream and onion
 Cheddar bacon
 Bacon
 Sweet and tangy
 Tangy
 Zesty
-Smoky
 Sweet
-Savory
 Hot chili
 Red hot
 Spicy ranch
 Jalapeno ranch
 Avocado ranch
 Pickle brine
-Hot dill
+Hot dill|buffalo dill
 Honey Dijon
 Dijon
 Whole grain mustard
@@ -197,7 +248,6 @@ Beer mustard
 Spicy mustard
 Sweet onion
 Vidalia onion
-Garlic chili
 Black garlic
 Roasted garlic
 Smoked garlic
@@ -205,25 +255,17 @@ Salsa verde
 Tomatillo
 Habanero lime
 Chipotle lime
-Fiery
-Habanero gold
-Reaper
 Sweet Baby Ray's
 Stubb's
 KC Masterpiece
 Texas Pete
 Tapatio
 El Yucateco
-Mike's Hot Honey
-Trappey's
 Desert Heat
 Bourbon honey mustard
-Hot honey rub
 Original hot
-Hickory smoked BBQ
 Garlic sriracha
-Southwest
-Southwestern ranch
+Southwest|southwestern|southwestern ranch
 Golden BBQ
 Bee sting
 Sweet teriyaki
@@ -238,7 +280,6 @@ Pomegranate molasses
 Raspberry
 Strawberry
 Blueberry BBQ
-Grape jelly
 Orange marmalade
 Pepper jelly
 Hot pepper jelly
@@ -247,8 +288,6 @@ Plum sauce
 Duck sauce
 Sweet chili garlic
 Ginger scallion
-Scallion
-Black bean
 Black bean garlic
 XO sauce
 Char siu
@@ -262,9 +301,7 @@ Lemon habanero
 Lime habanero
 Habanero BBQ
 Jalapeno BBQ
-Ghost pepper BBQ
-Reaper BBQ
-Honey reaper
+Honey reaper|reaper bbq
 Honey ghost
 Honey jalapeno
 Honey jerk
@@ -286,21 +323,16 @@ Satay
 Peanut chili
 Szechuan hot
 Hunan
-Mongolian
-Mongolian BBQ
+Mongolian|mongolian bbq
 Orange sesame
 Firecracker
 Dynamite
 Hellfire
-Inferno BBQ
-Smokehouse
-Smokehouse BBQ
-Applewood
-Applewood smoked
+Smokehouse|smokehouse bbq
+Applewood|applewood smoked
 Pecan smoked
 Cherrywood
 Oak smoked
-Hickory smoked
 Mesquite BBQ
 Molasses BBQ
 Coca-Cola BBQ
@@ -322,31 +354,22 @@ Cowboy butter
 Buffalo butter
 Ranch seasoning
 Dill ranch
-Buffalo dill
-Everything seasoning
 Pizza seasoning
 Italian seasoning
-Montreal steak
-Steakhouse
-Sea salt
-Truffle salt
-Smoked salt
-Lemon salt
-Lime salt
+Montreal steak|steakhouse
+Sea salt|salt|just salt
 Chili salt
 Garlic salt
 Caramelized onion
 French onion
 Hot ranch
 Honey ranch
-Sweet heat BBQ
 Sweet chipotle
 Smoky chipotle
 Chipotle ranch
 Chipotle mango
 Adobo chipotle
 Tex-Mex
-Southwestern
 Street corn
 Esquites
 Chili lime salt
@@ -359,12 +382,173 @@ Rosemary
 Thyme
 Mediterranean
 Tzatziki
-Feta
-Gyro
-Souvlaki
 Harissa honey
 Moroccan
 Ras el hanout
 Curry ketchup
 Sweet chili lime
 Chili lime honey
+BBQ ranch|ranch bbq|barbecue ranch|bbq and ranch
+Garlic pepper|pepper garlic|garlic and pepper
+Asian|asian style|asian sauce
+Apple BBQ|apple|apple bbq sauce|apple cider bbq
+Kimchi
+Cayenne|cayenne pepper|red pepper
+Sticky|sticky wings|sticky sauce|sticky glaze
+Seasoned|seasoned salt|lawrys|seasoning salt
+Cherry cola|cherry coke
+Honey buffalo bbq|honey buffalo barbecue
+Lemon pepper parmesan|lemon pepper parm|lemon parm
+Mango bbq|mango barbecue
+Pineapple bbq|pineapple barbecue
+Peach mango|mango peach
+Garlic lime|lime garlic
+Signature rub|house rub|house seasoning
+blue cheese|blue cheese dressing|bleu cheese dressing|blue cheese sauce|blue cheese drizzle|blue cheese wings
+sweet and sour|sweet and sour sauce|sweet n sour|polynesian sauce|sweet and sour dip|sweet and sour wings
+bbq|bbq sauce|barbecue sauce|bbq dip|barbeque sauce|bbq wings|bar b que|bar b q|barbeque|barbecue wings|original bbq|regular bbq|mild bbq
+sweet chili|sweet chili sauce|sweet chilli|sweet chilli dip|thai sweet chili|mae ploy|sweet chili wings|sweet thai chilli|sweet chili thai|sweet thai|thai sweet chilli
+curry|curry sauce|curry dip|chip shop curry sauce|katsu sauce|katsu curry sauce|curry wings
+lemon pepper|lemon pepper wings|lemon and pepper|lemon pepper dry rub
+teriyaki|teriyaki sauce|teriyaki wings|honey teriyaki|teriyaki glaze
+garlic parmesan|garlic parmesan wings|parmesan|garlic parm|parm garlic|garlic and parmesan|parmesan and garlic|parmesan garlic wings|garlic parm wings
+smoked|smoked chicken wings|smoked wings
+salt and pepper|salt and pepper wings|salt n pepper|salt pepper
+sesame|sesame chicken wings|asian sesame|sesame seed|toasted sesame
+honey|honey chicken wings|honey wings
+grilled|grilled chicken wings
+white bbq|white bbq sauce|alabama|alabama white sauce|alabama bbq
+honey bbq|honey bbq sauce|honey bbq wings|honey barbecue|honey barbeque|honey bbq boneless|bbq honey
+smoky bbq|smoky bbq sauce|smoky|smokey bbq|smokey|bbq smoky
+hickory bbq|hickory bbq sauce|hickory smoked bbq|hickory smoked|hickory|hickory smoked brown sugar
+korean bbq|korean bbq sauce|korean bbq wings|korean fried chicken|korean fried|korean chicken|spicy korean|korean spicy
+hot|louisiana hot sauce|crystal hot sauce|hot wings|extra spicy|super hot|very hot|super spicy|hot wing|hot buffalo|buffalo hot
+buffalo|buffalo hot sauce|buffalo wings|buffalo sauce|buffalo wing sauce|wing sauce|buffalo chicken|buffalo chicken wings|classic buffalo|traditional buffalo|bufallo
+Franks redhot|franks hot sauce|franks red hot|red hot sauce|franks wing sauce
+peanut sauce|thai peanut
+mustard|spicy brown mustard|brown mustard|deli mustard|spicy mustard
+garlic butter|butter garlic|garlic butter wings
+soy garlic|garlic soy|soy garlic wings|soy sauce|soy|garlic soy sauce|korean soy garlic
+spicy garlic|hot garlic|garlic chili|chili garlic|spicy garlic wings
+sweet heat|sweet heat bbq
+carolina reaper|reaper
+ghost pepper|ghost pepper bbq
+everything bagel|everything seasoning|everything
+wild|fiery
+inferno|inferno bbq
+mild|mild wings|mild buffalo|mild buffalo sauce
+spicy|spicy wings|hot and spicy|hot n spicy|spicey
+honey mustard|honey mustard wings
+garlic|garlic wings|sweet garlic|roasted garlic wings
+mango habanero|mango habanero wings|habanero mango|mango habenero|spicy mango|mango hab
+plain|plain wings|regular|classic|traditional|no sauce|unseasoned|nothing on them|unsauced
+ranch|ranch wings|hidden valley|hidden valley ranch
+medium|medium wings|medium buffalo|medium hot
+honey garlic|honey garlic wings
+cajun|cajun wings|creole|cajun rub|cajun spice
+sriracha|sriracha wings|siracha wings
+sweet and spicy|sweet and spicy wings
+jerk|jerk wings|jamaican|rasta jerk|jamaican jerk wings|jerk chicken
+hawaiian|hawaiian wings
+old bay|old bay wings|bay seasoning|old bay seasoning|crab seasoning|maryland style
+salt and vinegar|salt and vinegar wings|salt n vinegar|salt and vinegar dry rub
+nashville hot|nashville hot wings|nashville|hot chicken|nashville hot chicken|nashville wings
+peach|peach wings
+pineapple|pineapple wings
+general tso|general tso wings
+orange|orange wings
+pizza|pizza wings
+taco|taco wings|mexican|taco seasoned
+dill pickle|dill pickle wings|pickle|pickle wings|pickle brine wings
+tandoori|tandoori wings
+peri peri|peri peri wings
+dry rub|dry rub wings|dry|dry seasoning|dry spice
+louisiana rub|louisiana rub wings|louisiana|louisiana hot|louisiana dry rub|louisianna rub|louisiana hot rub
+caribbean jerk|caribbean jerk wings|carribean jerk|caribean jerk
+honey sriracha|honey sriracha wings|sriracha honey|honey siracha
+chipotle|chipotle wings
+sweet bbq|sweet bbq wings
+ranch rub|dry ranch|ranch dry rub
+blazin|blazing|blazing hot|blazin hot|blazin wings
+brown sugar|brown sugar bbq rub|sweet brown sugar
+peanut butter and jelly|pb and j|peanut butter jelly
+buffalo ranch|ranch buffalo|hot ranch buffalo
+tikka masala|tikka|chicken tikka masala
+cola|coke|coca cola
+black pepper|pepper|cracked pepper|cracked black pepper
+triple x|xxx|3x hot
+
+[drop]
+carolina reaper|carolina gold
+hot|buffalo sauce
+hot|buffalo dressing
+hot|wing sauce
+hot|franks red hot
+honey|hot honey
+fish sauce|vietnamese
+chicken wings
+fried chicken wings
+stuffed chicken wings
+swiss sauce chicken wings
+swiss wing
+pig wing
+skate wing
+glaze
+rub
+spice rub
+meat glaze
+olive oil
+mayonnaise
+vinaigrette
+thousand island
+green goddess
+chutney
+brown sauce
+tomato sauce
+remoulade
+crema
+relish
+queso
+nduja
+horseradish
+oyster sauce
+worcestershire sauce
+italian dressing
+pico de gallo
+lemon juice
+lime juice
+vinegar
+truffle oil
+steak sauce
+fermented hot sauce
+green hot sauce
+chinese hot sauce
+aioli
+tahini
+blue cheese dressing
+sweet and sour sauce
+bbq sauce
+sweet chili sauce
+curry sauce
+lemon pepper wings
+teriyaki sauce
+garlic parmesan wings
+smoked chicken wings
+salt and pepper wings
+sesame chicken wings
+honey chicken wings
+grilled chicken wings
+white bbq sauce
+honey bbq sauce
+kansas city bbq sauce
+texas bbq sauce
+smoky bbq sauce
+hickory bbq sauce
+korean bbq sauce
+mustard bbq sauce
+louisiana hot sauce
+crystal hot sauce
+buffalo hot sauce
+franks hot sauce
+spicy brown mustard
+parmesan

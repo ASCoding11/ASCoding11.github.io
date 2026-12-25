@@ -1,5 +1,5 @@
 list: y_sp_footstadium
-# Name a stadium in the United States where football is played
+# Name a stadium in the United States where football or soccer is played
 
 [said]
 MetLife Stadium
@@ -35,6 +35,9 @@ Huntington Bank Field
 Northwest Stadium
 Nissan Stadium
 --- 30
+Reliant Stadium
+Cotton Bowl
+EverBank Field
 
 [gem]
 Bryant-Denny Stadium
@@ -47,32 +50,32 @@ Yale Bowl
 Harvard Stadium
 
 [add]
-Jordan-Hare Stadium|jordan hare stadium
-Vaught-Hemingway Stadium|vaught hemingway stadium
-Williams-Brice Stadium|williams brice stadium
-Darrell K Royal-Texas Memorial Stadium|dkr texas memorial stadium|darrell k royal stadium
-Ross-Ade Stadium|ross ade stadium
+Jordan-Hare Stadium|jordan hare stadium|jordan hare
+Vaught-Hemingway Stadium|vaught hemingway stadium|vaught hemingway
+Williams-Brice Stadium|williams brice stadium|williams brice
+Darrell K Royal-Texas Memorial Stadium|dkr texas memorial stadium|darrell k royal stadium|darrell k royal|dkr|texas memorial stadium
+Ross-Ade Stadium|ross ade stadium|ross ade
 Jack Trice Stadium
-Carter-Finley Stadium|carter finley stadium
-Rice-Eccles Stadium|rice eccles stadium
+Carter-Finley Stadium|carter finley stadium|carter finley
+Rice-Eccles Stadium|rice eccles stadium|rice eccles
 Maverik Stadium
 Canvas Stadium
 Arizona Stadium|casino del sol stadium
-Navy-Marine Corps Memorial Stadium|navy marine corps memorial stadium
+Navy-Marine Corps Memorial Stadium|navy marine corps memorial stadium|navy
 Clarence T.C. Ching Athletics Complex|ching complex
 Gerald J. Ford Stadium|gerald j ford stadium|ford stadium
 Skelly Field at H.A. Chapman Stadium|chapman stadium|skelly field
 Dowdy-Ficklen Stadium|dowdy ficklen stadium
-Protective Stadium
+Protective Stadium|protective
 Doyt Perry Stadium
 InfoCision Stadium|infocision stadium summa field
 Peden Stadium
-Yager Stadium
+Yager Stadium|fred c yager stadium
 Brooks Stadium
-Paulson Stadium
+Paulson Stadium|allen e paulson stadium
 Hancock Whitney Stadium
 M.M. Roberts Stadium|mm roberts stadium|roberts stadium
-Malone Stadium
+Malone Stadium|malone
 Johnny Red Floyd Stadium|floyd stadium
 Bowers Stadium|elliott t bowers stadium
 Burgess-Snow Field at JSU Stadium|burgess snow field
@@ -156,23 +159,23 @@ Bethpage Federal Credit Union Stadium
 Rice-Totten Stadium|rice totten stadium
 Jack Spinks Stadium|jack spinks marino casem stadium
 Simmons Bank Field
-Candlestick Park|3com park|monster park
-Shea Stadium
-Yankee Stadium
+Candlestick Park|3com park|monster park|candlestick
+Shea Stadium|shea
+Yankee Stadium|yankee
 Polo Grounds
 Wrigley Field
 Comiskey Park
 Briggs Stadium
 Oakland Coliseum|oakland alameda county coliseum|ringcentral coliseum
 Anaheim Stadium|angel stadium
-The Dome at America's Center|edward jones dome|trans world dome
+The Dome at America's Center|edward jones dome|trans world dome|twa dome
 Shibe Park|connie mack stadium
 Forbes Field
 RCA Dome|hoosier dome
 Fenway Park
-Dignity Health Sports Park|stubhub center
-Ratliff Stadium
-Eagle Stadium|allen eagle stadium
+Dignity Health Sports Park|stubhub center|dignity health
+Ratliff Stadium|ratliff
+Eagle Stadium|allen eagle stadium|allen high school stadium
 McKinney ISD Stadium
 Legacy Stadium|katy legacy stadium
 The Ford Center at The Star|ford center
@@ -197,7 +200,7 @@ Seattle Memorial Stadium
 Breese Stevens Field
 Bowman Gray Stadium
 Aggie Stadium
-Ladd-Peebles Stadium|ladd peebles stadium
+Ladd-Peebles Stadium|ladd peebles stadium|ladd peebles
 Rubber Bowl
 Ownby Stadium
 Geodis Park
@@ -213,3 +216,127 @@ Sportsman's Park|sportsmans park
 Crosley Field
 Kansas City Municipal Stadium
 Bears Stadium
+Pratt & Whitney Stadium at Rentschler Field|rentschler field|pratt and whitney stadium|uconn stadium
+Veterans Stadium|troy stadium
+Robert W. Plaster Stadium|plaster stadium
+MetLife Stadium|met life|met life stadium|metlife|new giants stadium|jets stadium
+SoFi Stadium|sofi|so fi stadium|rams stadium
+AT&T Stadium|at and t|att stadium|at t|dallas cowboys stadium
+Lambeau Field|lambeau|lambo field|lambo|lambeu field|packers stadium
+Arrowhead Stadium|arrowhead|geha field|geha field at arrowhead|chiefs stadium
+Allegiant Stadium|allegiant|raiders stadium|death star|the death star|allegient stadium
+Levi's Stadium|levis|levi stadium
+Mercedes-Benz Stadium|mercedes|mercedes benz|mercedes benz dome
+Gillette Stadium|gillette|gillete stadium|gillete
+Soldier Field|soldier|soldiers field|soldiers stadium
+Lincoln Financial Field|the linc|linc|lincoln financial|lincoln financial stadium
+Hard Rock Stadium|hard rock|joe robbie stadium|joe robbie|pro player stadium|sun life stadium|dolphin stadium|dolphins stadium
+Lumen Field|lumen|qwest field|qwest
+Caesars Superdome|louisiana superdome
+Raymond James Stadium|raymond james|ray jay
+U.S. Bank Stadium|us bank
+State Farm Stadium|state farm|university of phoenix stadium|cardinals stadium
+Lucas Oil Stadium|lucas oil
+M&T Bank Stadium|m and t bank|mt bank stadium|psinet stadium|ravens stadium
+Empower Field at Mile High|mile high|sports authority field|sports authority field at mile high|invesco field|invesco field at mile high|broncos stadium
+NRG Stadium|nrg
+Highmark Stadium|highmark|bills stadium
+Bank of America Stadium|bank of america|ericsson stadium
+Paycor Stadium|paycor
+Huntington Bank Field|browns stadium
+Northwest Stadium|commanders field
+Nissan Stadium|nissan|lp field|adelphia coliseum
+Acrisure Stadium|acrisure
+Rose Bowl|rose bowl stadium
+Reliant Stadium|reliant
+EverBank Field|everbank stadium|everbank|tiaa bank field|alltel stadium|jaguars stadium
+Bryant-Denny Stadium|bryant denny
+Neyland Stadium|neyland|nayland stadium
+Ohio Stadium|the shoe|ohio state stadium
+Notre Dame Stadium|notre dame
+Kyle Field|kyle
+Tiger Stadium|death valley|lsu tiger stadium
+Yale Bowl|yale
+Harvard Stadium|harvard
+Memorial Stadium|clemson memorial stadium|memorial stadium clemson|nebraska memorial stadium|memorial stadium lincoln
+Michigan Stadium|michigan
+Sanford Stadium|sanford
+Beaver Stadium|beaver|penn state stadium
+Ben Hill Griffin Stadium|ben hill griffin|the swamp|swamp|florida field
+Doak Campbell Stadium|doak campbell|doak
+Camp Randall Stadium|camp randall
+Los Angeles Memorial Coliseum|coliseum|the coliseum|los angeles coliseum
+Autzen Stadium|autzen
+Kinnick Stadium|kinnick
+Nippert Stadium|nippert
+Kenan Memorial Stadium|kenan|kenan stadium
+Wallace Wade Stadium|wallace wade
+Davis Wade Stadium|davis wade
+Pontiac Silverdome|silverdome|the silverdome
+Robert F. Kennedy Memorial Stadium|rfk
+Albertsons Stadium|smurf turf|the smurf turf|blue turf|boise state
+San Diego Stadium|qualcomm|jack murphy
+LaVell Edwards Stadium|lavell edwards
+Mountain America Stadium|sun devil stadium|sun devils stadium
+Gaylord Family Oklahoma Memorial Stadium|gaylord family|gaylord|gaylord memorial stadium|oklahoma memorial stadium|owen field
+Boone Pickens Stadium|boone pickens
+Faurot Field|faurot
+SHI Stadium|rutgers
+Snapdragon Stadium|snapdragon
+Camping World Stadium|citrus bowl|camping world
+Tom Benson Hall of Fame Stadium|tom benson|fawcett stadium|hall of fame stadium
+Simmons Bank Liberty Stadium|liberty bowl
+Husky Stadium|husky
+Lane Stadium|lane|worsham field
+Scott Stadium|scott
+Kroger Field|kroger|commonwealth stadium
+FirstBank Stadium|dudley field
+Allegacy Federal Credit Union Stadium|bb and t field
+Martin Stadium|gesa field|martin
+Reser Stadium|reser
+Folsom Field|folsom
+Falcon Stadium|falcon
+Sam Boyd Stadium|sam boyd
+Mackay Stadium|mackay
+Michie Stadium|michie|west point|army stadium
+Franklin Field|franklin
+Princeton University Stadium|princeton|princeton stadium
+Schoellkopf Field|schoellkopf
+Ryan Field|ryan
+Rynearson Stadium|rynearson
+Huskie Stadium|huskie
+Kelly/Shorts Stadium|kelly shorts
+Waldo Stadium|waldo
+Fouts Field|fouts
+Yulman Stadium|yulman
+Eddie Robinson Stadium|eddie robinson
+Bridgeforth Stadium and Zane Showker Field|bridgeforth stadium
+Cajun Field at Our Lady of Lourdes Stadium|cajun field|our lady of lourdes stadium
+Kornblau Field at S.B. Ballard Stadium|s b ballard stadium|sb ballard stadium
+Three Rivers Stadium|three rivers
+Riverfront Stadium|riverfront
+Veterans Stadium|the vet
+Hubert H. Humphrey Metrodome|hubert humphrey
+Meadowlands Sports Complex|meadowlands|the meadowlands
+
+[drop]
+avista stadium
+dell diamond
+engel stadium
+diamond
+newman outdoor field
+crutcher scott field
+stanley coveleski regional stadium
+littlejohn coliseum
+salt river fields at talking stick
+camelback ranch
+avenue grounds
+lake placid equestrian stadium
+roberto clemente coliseum
+roberto clemente stadium
+estadio francisco montaner
+estadio luis rodriguez olmo
+parque yldefonso sola morales
+sacramento convention center complex
+sicks stadium
+rate field

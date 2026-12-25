@@ -35,6 +35,32 @@ Giratina
 Mareep
 Shinx
 --- 30
+Raikou
+Magneton
+Metagross
+Slowbro
+Slowking
+Celebi
+Unown
+Rotom
+Mr. Mime
+Jynx
+Deoxys
+Latias
+Latios
+Jirachi
+Exeggutor
+Starmie
+Chandelure
+Mismagius
+Zekrom
+Gallade
+Aegislash
+Dragapult
+Necrozma
+Lunala
+Magnezone
+Electivire
 
 [gem]
 Dedenne
@@ -45,7 +71,7 @@ Sableye
 Pawmi
 
 [add]
-Alolan Raichu
+Alolan Raichu|alola raichu
 Galarian Ponyta
 Galarian Rapidash
 Galarian Slowpoke
@@ -67,7 +93,7 @@ Wash Rotom
 Frost Rotom
 Fan Rotom
 Mow Rotom
-Pom-Pom Oricorio
+Pom-Pom Oricorio|oricorio
 Pa'u Oricorio
 Sensu Oricorio
 Dusk Mane Necrozma
@@ -85,10 +111,50 @@ Mega Ampharos
 Mega Manectric
 Mega Banette
 Mega Sableye
-Mega Mewtwo X
+Mega Mewtwo X|mega mewtwo
 Mega Mewtwo Y
 Mega Medicham
 Mega Metagross
 Mega Latias
 Mega Latios
 Mega Slowbro
+Alolan Geodude
+Alolan Graveler
+Alolan Golem
+Mega Raichu X|mega raichu
+Mega Raichu Y
+Mega Chandelure
+Mega Froslass
+Mega Starmie
+Mega Eelektross
+Mega Malamar
+Mega Delphox
+Mega Golurk
+Mega Chimecho
+Mega Meowstic
+Mega Absol Z
+Mega Zeraora
+Pikachu|pika|detective pikachu|ashs pikachu|gigantamax pikachu|gmax pikachu
+Gengar|ganger|gigantamax gengar|gmax gengar
+Mewtwo|armored mewtwo|shadow mewtwo|armoured mewtwo
+Kadabra|cadabra
+Drowzee|drowsy|drowsee
+Lugia|loogia|luiga
+Mimikyu|mimic you|mimicyu|mimikew
+Celebi|celeby|selebi
+Unown|unknown
+Wobbuffet|wobuffet|wobafet|wabafet|wobbafet
+Raikou|raiku
+Drifloon|drifoon|driffloon
+Mr. Mime|mister mime
+Jynx|jinx
+Chandelure|chandelier
+Toxtricity|gigantamax toxtricity
+Hatterene|gigantamax hatterene
+Orbeetle|gigantamax orbeetle
+Rotom|rotum
+Deoxys|deoxis
+Metagross|metagros
+Magneton|magniton
+Jirachi|girachi
+Rotom|roto

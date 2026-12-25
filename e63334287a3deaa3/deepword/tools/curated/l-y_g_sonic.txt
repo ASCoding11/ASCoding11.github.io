@@ -33,6 +33,25 @@ Gerald Robotnik
 Agent Stone
 Jet the Hawk
 Infinite
+Wave the Swallow
+--- 30
+Storm the Albatross
+Vanilla the Rabbit
+Sally Acorn
+Orbot
+Cubot
+Hyper Sonic
+Classic Sonic
+Tikal
+Tails Doll
+Mephiles the Dark
+Werehog
+Zavok
+Mecha Sonic
+Motobug
+Wade Whipple
+Chip
+Froggy
 
 [gem]
 Longclaw
@@ -96,7 +115,7 @@ Lady Walrus
 Lyric the Last Ancient|Lyric
 Fastidious Beaver
 Perci the Bandicoot
-Clutch the Opossum
+Clutch the Opossum|clutch
 D-Fekt
 Max Acorn|King Max Acorn
 Elias Acorn
@@ -111,7 +130,7 @@ Lien-Da
 Dimitri the Echidna
 Locke the Echidna
 Fiona Fox
-Scourge the Hedgehog
+Scourge the Hedgehog|scourge
 Monkey Khan
 Ixis Naugus|Naugus
 Mammoth Mogul
@@ -154,15 +173,15 @@ Trevor
 Bartleby
 Cyrus
 Wes Weasley
-Mimic the Octopus
-Rough the Skunk
+Mimic the Octopus|mimic
+Rough the Skunk|rough and tumble
 Tumble the Skunk
 Clove the Pronghorn
 Gadget the Wolf
 Thorn Rose
 Black Rose
 Knuckles the Dread
-Sails
+Sails|sails tails
 Chaos Sonic
 Crazy Carl
 Agent Willoughby
@@ -225,3 +244,53 @@ Toxomister
 Batbot
 Iwamodoki
 Spikebonker
+Barry the Quokka|barry
+Dark Sonic|dark super sonic
+Hyper Knuckles
+Chaotix|team chaotix|the chaotix
+Dodon Pa
+Tails|tales|miles|tails the fox|the fox|tailes
+Knuckles|nuckles|knuckels|nuckels
+Doctor Eggman|ivo robotnik|dr ivo robotnik|egg man|robotnick
+Tom Wachowski|tom|donut lord|sheriff tom|tom and maddie
+Maddie Wachowski|maddie
+Gerald Robotnik|gerald|professor gerald|professor robotnik
+Agent Stone|stone
+Wave the Swallow|wave
+Storm the Albatross|storm
+Mighty the Armadillo|mighty
+Tangle the Lemur|tangle
+Whisper the Wolf|whisper
+Fang the Sniper|fang|nack|fang the hunter|fang the weasel
+Ray the Flying Squirrel|ray
+Bean the Dynamite|bean
+Bark the Polar Bear|bark
+Surge the Tenrec|surge
+Dr. Starline|starline|doctor starline
+Belle the Tinkerer|belle
+Jewel the Beetle|jewel
+Lanolin the Sheep|lanolin
+Trip the Sungazer|trip
+Orbot|orbot and cubot
+Mephiles the Dark|mephiles
+Princess Elise|elise
+Eclipse the Darkling|eclipse
+Marine the Raccoon|marine
+Shade the Echidna|shade
+Honey the Cat|honey
+Sally Acorn|sally|princess sally|princess sally acorn
+Bunnie Rabbot|bunnie|bunny rabbot
+Antoine D'Coolette|antoine
+Rotor the Walrus|rotor
+Scratch|scratch and grounder
+Manic the Hedgehog|manic
+Sonia the Hedgehog|sonia
+Chris Thorndyke|chris
+Wade Whipple|wade
+Abraham Tower|gun commander
+Chaos|chaos zero
+Amy Rose|amy the hedgehog|amy rose the hedgehog
+Tikal|tikal the echidna
+Sonic|sonik|the hedgehog
+Rouge|the bat|rogue the bat
+Vector|vector the croc

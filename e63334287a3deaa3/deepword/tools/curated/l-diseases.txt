@@ -159,8 +159,6 @@ sleeping sickness
 chagas disease
 ergotism
 
-[deep]
-
 [add]
 # Answers the bank took before the December 2026 rebuild that its new data lost, put back by hand.
 Congenital heart disease
@@ -800,6 +798,7 @@ Perihepatitis
 Glomerulitis
 Mesenteric adenitis|mesenteric lymphadenitis
 Cervical lymphadenitis
+Necrotizing ulcerative stomatitis
 
 [drop]
 # Wrong spellings in the hand-written answers: COPD is not the common cold, and hives are not HIV.

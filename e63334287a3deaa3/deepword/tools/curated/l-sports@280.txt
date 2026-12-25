@@ -70,8 +70,6 @@ speedcubing
 sport stacking
 shin kicking
 
-[deep]
-
 [gem]
 shinty
 savate
@@ -81,7 +79,5 @@ swimrun
 ski mountaineering
 speed climbing
 sipa
-
-[add]
 
 [drop]

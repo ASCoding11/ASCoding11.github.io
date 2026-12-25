@@ -35,6 +35,15 @@ roller derby
 windsurfing
 spikeball
 --- 30
+ten-pin bowling
+MMA
+Miniature golf
+Trampolining
+Jet skiing
+Horseshoes
+Roller skating
+Kayaking
+Canoeing
 
 [gem]
 water skiing
@@ -47,8 +56,8 @@ ringette
 Padel|paddle tenis
 Frontenis
 Pelota purepecha
-Ulama|mesoamerican ballgame|pok ta pok|pok-ta-pok
-Charreria|charrería
+Ulama|mesoamerican ballgame|pok ta pok|pok-ta-pok|ullamaliztli|ulama de cadera
+Charreria|charrería|charreada
 Escaramuza
 Jaripeo
 Lucha libre
@@ -61,7 +70,7 @@ Practical shooting|ipsc
 Benchrest shooting
 Bodyboarding|boogie boarding
 Skimboarding
-Stand up paddleboarding|sup|paddleboarding
+Stand up paddleboarding|sup|paddleboarding|stand up paddle|paddle boarding
 Tow-in surfing|tow surfing
 Big wave surfing
 Wakesurfing
@@ -89,7 +98,6 @@ Snowskating
 Quadball|quidditch
 Kin-Ball|kinball|omnikin
 Intercrosse|soft stick lacrosse
-Women's lacrosse|womens lacrosse
 Shinny
 Pond hockey
 Ball hockey
@@ -99,7 +107,7 @@ Around the world
 Half rubber
 Indoor baseball
 Fuzzball
-Vintage base ball
+Vintage base ball|town ball
 Nine man football
 Nine man volleyball
 Indoor football
@@ -111,7 +119,7 @@ American kickboxing|full contact karate
 Jeet Kune Do
 Kajukenbo
 Tricking|martial arts tricking
-Folkstyle wrestling|collegiate wrestling
+Folkstyle wrestling|collegiate wrestling|scholastic wrestling
 Shootfighting
 Saddle bronc riding
 Bareback riding|bareback bronc riding
@@ -130,9 +138,9 @@ Modified racing
 Figure 8 racing
 Dirt track racing
 Monster truck freestyle
-Off-road racing
+Off-road racing|off roading|off road
 Short course off-road racing
-Desert racing
+Desert racing|baja racing|baja 1000
 Stadium Super Trucks
 Top Fuel
 Funny car racing
@@ -161,10 +169,8 @@ One pocket
 Ten ball
 Rotation pool
 Cutthroat pool
-Obstacle course racing
 Spartan Race
 Roundnet
-Snowboard cross
 Big air snowboarding
 Rail jam
 Mogul skiing|moguls
@@ -172,3 +178,77 @@ Dek hockey
 Hardcourt bike polo
 Pickup basketball
 Ultimate
+MMA|ufc|mixed martial arts|cage fighting
+Miniature golf|mini golf|putt putt|crazy golf|minigolf
+Trampolining|trampoline|trampoline gymnastics
+Jet skiing|jet ski|jetskiing|jet ski racing
+Horseshoes|horseshoe pitching|pitching horseshoes|horse shoes
+Indoor soccer|arena soccer
+Roller skating|quad skating|rollerskating
+Inline skating|rollerblading|roller blading|rollerblades
+Competitive eating|hot dog eating|hot dog eating contest|pie eating contest|eating contest
+Axe throwing|hatchet throwing|tomahawk throwing|ax throwing
+Dog sledding|dog sled racing|sled dog racing|iditarod|mushing|dogsledding
+Kayaking|kayak|kayak racing
+Canoeing|canoe|canoe racing
+Powerlifting
+Arm wrestling|wristwrestling
+Tap dance|tap dancing|tap
+Double dutch|double dutch jump rope
+Mechanical bull riding|mechanical bull
+Beer pong|beirut|water pong
+Mountainboarding|mountain boarding|all terrain boarding
+Freestyle skiing|hot dog skiing|hotdogging|hot dogging
+Short track speed skating|short track
+Autocross
+Hot rod racing|hot rodding|hot rods
+Swamp buggy racing|swamp buggy
+Airboat racing|airboats
+Bass fishing|tournament bass fishing|bassmaster|competitive bass fishing
+Inner tube water polo|innertube water polo
+Flickerball
+Fantasy football|fantasy sports|fantasy baseball
+Snowshoeing|snowshoe racing|snowshoe running
+Home run derby
+Turkey bowling
+Endurance riding
+ATV racing|atv|quad racing
+Hydroplane racing|hydroplanes|unlimited hydroplane racing
+Board track racing
+Crossnet
+Hooverball|hoover ball
+Fricket
+Angleball
+Cowboy polo
+Quarter horse racing
+Knee hockey|mini sticks|mini hockey
+Pond skimming
+Shovel racing
+Firefighter combat challenge
+Slam dunk contest|dunk contest
+Polish horseshoes|beersbie|frisbeener
+Flip cup
+pro wrestling|wwe|professional wrestling
+five pin bowling|5 pin bowling|5 pin
+ten-pin bowling|bowling|tenpin|ten pin|10 pin bowling|tenpin bowling
+eight-ball|8 ball|eightball|pool|pocket billiards
+roller hockey|inline hockey|roller inline hockey
+timbersports|lumberjack sports|lumberjacking|logging sports|lumberjack competition
+log rolling|birling|logrolling
+3x3 basketball|three on three basketball|half court basketball|3 on 3|3 on 3 basketball
+sport stacking|speed stacking
+washers|washer pitching|washer toss
+football|gridiron|tackle football|nfl
+esports|video games|gaming|competitive gaming
+newcomb ball|newcomb
+barefoot water skiing|barefoot skiing
+boardercross|snowboard cross
+monster trucks|monster truck
+skateboarding|skate boarding
+snowboarding|snow boarding
+cornhole|corn hole|bean bag toss|bags
+
+[drop]
+zumba
+topgolf
+ninja warrior

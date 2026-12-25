@@ -32,6 +32,15 @@ Bobbit worm
 Maggot
 Sandworm
 Waxworm
+Woodworm
+Nematode
+--- 30
+Caterpillar
+Worm on a String
+Fluke
+Superworm
+Cutworm
+Grub worm
 
 [gem]
 Christmas tree worm
@@ -89,7 +98,7 @@ Hydatid worm|echinococcus
 Canine roundworm|dog roundworm
 Raccoon roundworm
 Giant roundworm|ascaris
-Trichina worm|trichinella
+Trichina worm|trichinella|pork worm
 Rat lungworm
 Giant kidney worm|kidney worm
 Tongue worm|pentastomid
@@ -104,8 +113,8 @@ African giant earthworm
 New Zealand glowworm
 Lesser waxworm
 Butterworm
-Tobacco hornworm
-Woolly worm|woolly bear
+Tobacco hornworm|carolina sphinx|goliath worm
+Woolly worm|woolly bear|wooly bear|wooly worm|fuzzy worm|fuzzy caterpillar
 Measuring worm|looper
 Spanworm
 Cankerworm
@@ -119,9 +128,9 @@ Green cloverworm|cloverworm
 Rat-tailed maggot
 New World screwworm
 Old World screwworm
-Grub worm|white grub
+Grub worm|white grub|grub
 Mango worm|tumbu fly larva
-Maguey worm|agave worm|tequila worm|mezcal worm|gusano de maguey
+Maguey worm|agave worm|tequila worm|mezcal worm|gusano de maguey|gusano
 Bamboo worm
 Sago worm|sago grub
 Mopane worm
@@ -133,11 +142,11 @@ Worm lizard|amphisbaenian
 Worm snake
 Lambton Worm
 Wyrm
-Shai-Hulud
-Graboid
+Shai-Hulud|dune worm|dune sandworm|worm from dune|sandworm from dune
+Graboid|tremors worm|tremors
 Earthworm Jim
 Stuxnet
-ILOVEYOU worm|Love Bug worm
+ILOVEYOU worm|Love Bug worm|i love you virus|love bug virus
 Morris worm
 Code Red worm
 Conficker
@@ -155,7 +164,7 @@ Wriggler|wiggler
 Plastic worm|soft plastic worm
 Dew worm|dewworm
 Angleworm
-Fishworm
+Fishworm|fishing worm|bait worm
 Rainworm
 Mudworm
 Lobworm|lob worm
@@ -181,7 +190,7 @@ Red-backed cutworm|redbacked cutworm
 Darksided cutworm
 Yellowstriped armyworm
 Lawn armyworm
-True armyworm
+True armyworm|white speck|common armyworm|rice armyworm|true armyworm moth|white speck moth
 Western corn rootworm
 Southern corn rootworm
 Mexican corn rootworm
@@ -221,3 +230,54 @@ Land leech
 Giant Amazon leech
 Buffalo leech
 Duck leech
+Worm on a String|fuzzy worm on a string|magic worm|fuzzy magic worm|squirmle
+Slimey|slimey the worm|oscar the grouchs worm
+Lowly Worm
+Alaskan Bull Worm
+Parasitic worm|intestinal worm|helminth
+C. elegans|caenorhabditis elegans
+Beard worm|pogonophoran
+Purple Worm
+Red worm|compost worm|composting worm
+Fall webworm|webworm|web worm
+Planarian|planaria
+Gummy worm|sour worms|sour gummy worm|jelly worm|candy worm
+Zombie worm|bone worm|bone eating worm
+Feather duster worm|feather duster
+Horsehair worm|hair worm|horse hair worm
+Polychaete|marine worm|sea worm
+Corn earworm|corn worm
+Tomato hornworm|tomato worm
+Giant Gippsland earthworm|giant earthworm
+Giant Palouse earthworm|palouse earthworm
+Ice worm|glacier worm
+Earthworm|garden worm|dirt worm|common worm|earth worms|brown worm
+Mongolian death worm|death worms
+Slow worm|common slow worm|hag worm|slaw worm|deaf adder
+Superworm|giant mealworm beetle|king mealworm|superworm beetles|king worm|morio worm
+Tent caterpillar|western tent caterpillar|eastern tent caterpillar|pacific tent caterpillar|sonoran tent caterpillar
+Hawaiian beet webworm|beet webworm moth
+Eri silkworm|eri silkmoth
+
+[drop]
+common slow worm
+carolina sphinx
+giant mealworm beetle
+white speck
+western tent caterpillar
+eastern tent caterpillar
+pacific tent caterpillar
+sonoran tent caterpillar
+Silkworm|don hugo
+worm
+flannel moth caterpillar
+giant leopard moth
+southern flannel moth
+gulf fritillary
+saddleback caterpillar
+zebra caterpillar
+smartweed caterpillar
+dark sword grass
+banded sable
+eri silkmoth
+thorny worm

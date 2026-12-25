@@ -67,44 +67,38 @@ Sri Jayawardenepura Kotte
 Ngerulmud
 Gitega
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-# No line needed. Deep without one: Palikir (weight 2) and the adds Lobamba, Yaren, Taipei, Ciudad de la Paz,
-# Brussels, Putrajaya and Cetinje.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
 # --- capitals the list left out
 # South Africa has three capitals and Johannesburg is bigger than all of them.
 Cape Town|Capetown
-Bloemfontein|Bloemfontain|Bloemfontien|Blomfontein|Mangaung
+Bloemfontein|Bloemfontain|Bloemfontien|Blomfontein|Mangaung|bloomfontein|bloemfontin
 # Ecuador: Guayaquil has always been the bigger city (the 2022 census put Quito's wider district just ahead, so
 # Quito is ranked low rather than left out).
 Quito
 # The Gambia: Serekunda is many times bigger.
-Banjul
+Banjul|bathurst
 # Sri Lanka's official capital, next door to the much bigger Colombo.
 Sri Jayawardenepura Kotte|Kotte|Sri Jayawardenepura|Jayawardenepura Kotte|Jayawardenepura|Sri Jayewardenepura Kotte|Sri Jayewardenepura|Sri Jayawardenapura Kotte|Sri Jayawardenapura
 # Eswatini's royal and legislative capital (Mbabane is the administrative one; Manzini is about as big).
-Lobamba
+Lobamba|labamba|lobomba
 # Scotland is a country (the game's own Europe list accepts it) and Glasgow is bigger.
 Edinburgh|Edinborough|Edinburg
 # Nauru has no official capital; Yaren is the one every atlas gives, and it is not the most populated district.
 Yaren|Yaren District
 # Taiwan (the game's Asia list accepts it): New Taipei, Taichung and Kaohsiung all have more people.
-Taipei|Taibei
+Taipei|Taibei|taipai|tapei|taipeh
 # Equatorial Guinea's new capital on the mainland, which the government is moving to; Bata is the biggest city.
 Ciudad de la Paz|Oyala|Djibloho
 # Belgium: the constitution makes the City of Brussels the capital, and that city (about 200,000 people) is much
 # smaller than Antwerp (over half a million), the same reason Manila counts next to Quezon City.
-Brussels|Bruxelles|Brussel|City of Brussels
+Brussels|Bruxelles|Brussel|City of Brussels|brusels|brussles|brussells
 # Malaysia: Putrajaya is the administrative capital (the prime minister, the ministries and the top courts), a
 # planned town far smaller than Kuala Lumpur.
-Putrajaya
+Putrajaya|putrajya
 # Montenegro: the constitution names Cetinje its Old Royal Capital; Podgorica is the capital and far bigger.
-Cetinje
+Cetinje|cetinye|cetine
 # Left out on purpose: The Hague (the seat of government, but famously not the capital), Sejong (South Korea's
 # courts ruled that Seoul stays the capital), Aden and Port Sudan (wartime seats of government), Nusantara and
 # Egypt's New Administrative Capital (not the official capital yet), Bonn and every other former capital, and state
@@ -123,11 +117,16 @@ Ngerulmud|Melekeok|Ngerulmund|Ngerelmud
 Port of Spain|Puerto Espana
 Naypyidaw|Nay Pyi Daw
 # Sudan: Omdurman, across the Nile, has more people than Khartoum itself.
-Khartoum
-
-[drop]
-# Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
-# Nothing: every answer here was written by hand or added above.
+Khartoum|khartum|kartoum|khartom|khartoom
+Ramallah|ramalah|ramalla|rammallah
+Canberra|cambera|canbarra
+Yamoussoukro|yamoussokro|yamousoukro|yamassoukro
+Mbabane|embabane
+Gitega|gitaga
+Palikir|palikeer|palikar
+Astana|akmola|tselinograd
+Abu Dhabi|abu dabhi
+Ngerulmud|ngerulmad|ngurulmud
 
 [show]
 # A better name to show for an answer: answer|Shown Name

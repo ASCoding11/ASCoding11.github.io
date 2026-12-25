@@ -105,3 +105,5 @@ vancouver bc
 sotchi
 pyeong chang
 milano
+grenobel
+nagona

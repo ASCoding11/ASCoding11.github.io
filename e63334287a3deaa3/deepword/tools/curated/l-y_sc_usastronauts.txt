@@ -32,14 +32,37 @@ Mike Massimino
 Eileen Collins
 Fred Haise
 Jack Swigert
+Jeff Bezos
+Katy Perry
+--- 30
+John Young
+Ed White
+Pete Conrad
+Alan Bean
+Judith Resnik
+Ronald McNair
+Roger Bruce Chaffee
+Bob Behnken
+Doug Hurley
+Wally Schirra
+Frank Borman
+David Scott
+Mark Watney
+Frank Rubio
+Jonny Kim
+Harrison Schmitt
+Ham the chimp
+Kathryn D. Sullivan
+Gordon Cooper
+Joseph Cooper
+Gayle King
+Michael Strahan
 
 [gem]
-Harrison Schmitt
 Story Musgrave
 Bruce McCandless
 Franklin Chang-Diaz
 Reid Wiseman
-Ed White
 Deke Slayton
 Charles Duke
 
@@ -78,12 +101,10 @@ Katy Perry
 Aisha Bowe
 Amanda Nguyen
 Kerianne Flynn
-Chris Boshuizen
 Beth Moses
 Mark Stucky
-Michael Masucci
+Michael Masucci|mike masucci
 Kelly Latimer
-Ana Mayers
 Ken Baxter
 Ron Rosano
 Alan Stern
@@ -96,10 +117,9 @@ Dave Bowman
 Frank Poole
 Roger Healey
 Steve Austin
-Nancy Currie
-Heide Stefanyshyn-Piper
-Dottie Metcalf-Lindenburger
-Brian BinnieCameron Jones
+Nancy Currie|nancy currie gregg|nancy j currie gregg
+Heide Stefanyshyn-Piper|heidemarie stefanyshyn piper
+Dottie Metcalf-Lindenburger|dorothy metcalf lindenburger|dorothy m metcalf lindenburger
 Marty Allen
 Joseph Cooper|coop
 Amelia Brand
@@ -128,4 +148,241 @@ Eugene Grin
 Robie Vaughn
 Neil Kornswiet
 Andy Sadhwani
-Francis Scobee|scobee
+Francis Scobee|scobee|francis r scobee
+Charles Duke|charlie duke
+David Scott|dave scott
+Ronald McNair|ron mcnair
+Charles Bolden|charlie bolden
+Kathryn D. Sullivan|kathryn sullivan|kathy sullivan
+Thomas P. Stafford|thomas stafford
+William C. McCool|bill mccool|william mccool
+Michael P. Anderson|michael anderson|mike anderson
+Ronald Evans|ron evans
+Michael J. Smith|michael smith
+Gregory Jarvis|greg jarvis
+Wendy B. Lawrence|wendy lawrence
+Susan J. Helms|sue helms|susan helms
+William R. Pogue|william pogue
+Jack R. Lousma|jack lousma
+Timothy Kopra|tim kopra
+Janice E. Voss|janice voss
+Owen K. Garriott|owen garriott
+Michael Barratt|mike barratt
+Vance D. Brand|vance brand
+Janet L. Kavandi|janet kavandi
+Mary L. Cleave|mary cleave
+Jeffrey Williams|jeff williams
+Tamara E. Jernigan|tamara jernigan
+Steven Lindsey|steve lindsey
+Stephen Robinson|steve robinson
+John M. Grunsfeld|john grunsfeld
+Steven Swanson|steve swanson
+Michael López-Alegría|mike lópez-alegría
+Stephen Bowen|steve bowen
+Joseph P. Kerwin|joe kerwin|joseph kerwin
+Christopher Ferguson|chris ferguson
+Michael E. Fossum|michael fossum|mike fossum
+Gregory Olsen|greg olsen
+Dominic A. Antonelli|dominic antonelli
+John L. Phillips|john phillips
+Kathryn C. Thornton|kathryn thornton|kathy thornton
+Ronald J. Garan|ron garan|ronald garan
+Kenneth Ham|ken ham
+Daniel M. Tani|dan tani|daniel tani
+Linda M. Godwin|linda godwin
+Daniel C. Burbank|dan burbank|daniel burbank
+Rex J. Walheim|rex walheim
+Douglas H. Wheelock|doug wheelock|douglas wheelock
+Richard Mastracchio|rick mastracchio
+Frank L. Culbertson|frank culbertson
+Stephen Frick|steve frick
+Charles O. Hobaugh|charles hobaugh
+Gregory Chamitoff|greg chamitoff
+David Wolf|dave wolf
+Terry W. Virts|terry virts
+Frederick D. Gregory|fred gregory|frederick gregory
+James P. Bagian|james bagian|jim bagian
+Joseph P. Allen|joe allen|joseph allen
+Jerry L. Ross|jerry ross
+James C. Adamson|james adamson|jim adamson
+Steven Hawley|steve hawley
+John M. Lounge|john lounge
+Donald E. Williams|don williams|donald williams
+Karol J. Bobko|karol bobko
+Donald H. Peterson|don peterson|donald peterson
+Andrew M. Allen|andrew allen|andy allen
+Thomas Akers|tom akers
+Stanley G. Love|stanley love
+Nicholas Patrick|nick patrick
+Scott E. Parazynski|scott parazynski
+Andrew J. Feustel|andrew feustel|andy feustel
+William S. McArthur|bill mcarthur|william mcarthur
+Robert Curbeam|bob curbeam
+Michael Coats|mike coats
+Patrick Forrester|pat forrester
+William Oefelein|bill oefelein
+Robert Satcher|bob satcher
+Michael L. Gernhardt|michael gernhardt|mike gernhardt
+James D. Halsell|jim halsell
+James S. Voss|james voss|jim voss
+Michael T. Good|michael good|mike good
+Don L. Lind|don lind
+Jose M. Hernandez|jose hernandez
+Steven R. Nagel|steve nagel|steven nagel
+William E. Thornton|bill thornton
+Daniel Brandenstein|dan brandenstein
+John E. Blaha|john blaha
+James Dutton|jim dutton
+Joseph R. Tanner|joe tanner|joseph tanner
+Eugene H. Trinh|eugene trinh
+Michael J. Bloomfield|michael bloomfield|mike bloomfield
+David M. Walker|dave walker|david walker
+Kenneth Cockrell|ken cockrell
+Robert F. Overmyer|bob overmyer|robert overmyer
+Ronald J. Grabe|ron grabe|ronald grabe
+Robert L. Stewart|bob stewart|robert stewart
+David C. Hilmers|dave hilmers|david hilmers
+Steven Smith|steve smith
+Kenneth D. Cameron|ken cameron|kenneth cameron
+Bruce E. Melnick|bruce melnick
+Sidney M. Gutierrez|sidney gutierrez
+Jack D. Fischer|jack fischer
+Richard M. Linnehan|richard linnehan|rick linnehan
+Robert A. Parker|bob parker|robert parker
+William G. Gregory|bill gregory|william gregory
+Brent W. Jett|brent jett
+Byron K. Lichtenberg|byron lichtenberg
+Jeffrey Ashby|jeff ashby
+Anthony W. England|anthony england|tony england
+Carl E. Walz|carl walz
+Kevin P. Chilton|kevin chilton
+James F. Reilly|jim reilly
+Daniel W. Bursch|dan bursch|daniel bursch
+Sherwood C. Spring|sherwood spring
+James Buchli|jim buchli
+Michael A. Baker|michael baker|mike baker
+Andrew R. Morgan|andrew morgan|andy morgan
+James van Hoften|jim van hoften
+Bryan D. O'Connor|bryan o'connor
+Paul W. Richards|paul richards
+Mark C. Lee|mark lee
+Daniel T. Barry|daniel barry
+Charles L. Veach|charles veach
+Winston E. Scott|winston scott
+Duane G. Carey|duane carey
+Michael J. McCulley|michael mcculley|mike mcculley
+Pierre J. Thuot|pierre thuot
+Stephen S. Oswald|stephen oswald|steve oswald
+Jerry M. Linenger|jerry linenger
+James H. Newman|james newman|jim newman
+Mark N. Brown|mark brown
+Donald R. McMonagle|don mcmonagle|donald mcmonagle
+Scott D. Tingle|scott tingle
+Charles Camarda|charlie camarda
+Charles D. Gemar|charles gemar
+Roy D. Bridges Jr.|roy bridges
+Richard A. Searfoss|richard searfoss|rick searfoss
+Samuel T. Durrance|samuel durrance
+William F. Readdy|bill readdy
+Carl J. Meade|carl meade
+Charles J. Precourt|charles precourt|charlie precourt
+Kevin R. Kregel|kevin kregel
+Ronald M. Sega|ronald sega
+Robert J. Cenker|bob cenker|robert cenker
+Terence T. Henricks|terence henricks
+Richard Hieb|rick hieb
+Roger K. Crouch|roger crouch
+Gregory J. Harbaugh|greg harbaugh|gregory harbaugh
+David Leestma|dave leestma
+Donald A. Thomas|don thomas|donald thomas
+John S. Bull|john bull
+Jay C. Buckey|jay buckey
+James A. Pawelczyk|james pawelczyk|jim pawelczyk
+Josh A. Cassada|josh cassada
+Martin J. Fettman|martin fettman
+Thomas J. Hennen|thomas hennen|tom hennen
+Robert C. Springer|bob springer|robert springer
+Frederick W. Leslie|fred leslie|frederick leslie
+Philip K. Chapman|philip chapman
+William A. Pailes|bill pailes|william pailes
+Gregory T. Linteris|greg linteris|gregory linteris
+Ronald A. Parise|ron parise|ronald parise
+Christopher Williams|chris williams
+Stephen D. Thorne|steve thorne
+Donald Holmquest|don holmquest
+Anthony Llewellyn|tony llewellyn
+John L. Finley|john finley
+Richard E. Lawyer|richard lawyer
+Christopher Loria|chris loria
+Larry D. James|larry james
+Michael Lampton|mike lampton
+Joseph Acaba|joseph m acaba|joe acaba
+Serena Aunon-Chancellor|serena m aunon chancellor
+Kate Rubins|kathleen rubins
+Butch Wilmore|barry e wilmore
+Bob Behnken|robert behnken|robert l behnken
+Doug Hurley|douglas hurley|douglas g hurley
+Mike Massimino|michael massimino|michael j massimino
+Frank Rubio|francisco rubio
+Jeanette Epps|jeanette j epps
+Leland Melvin|leland d melvin
+Joseph Albert Walker|joe walker
+Michael James Adams|mike adams
+William Frederick Fisher|bill fisher|william fisher
+Thomas David Jones|tom jones
+Robert Henry Lawrence|robert h lawrence
+Robert Michael White|bob white
+James Alan Abrahamson|james abrahamson
+Richard O. Covey|richard covey
+Richard N. Richards|richard richards
+Richard R. Arnold|richard arnold|ricky arnold
+Frederick W. Sturckow|frederick sturckow|rick sturckow
+Frederick Hauck|rick hauck
+Kathryn P. Hire|kathryn hire
+Robert L. Gibson|robert gibson
+Timothy Creamer|tj creamer|tim creamer
+George Nelson|pinky nelson
+Charles E. Brady Jr.|charles brady|chuck brady
+Michael Collins|mike collins
+Alan G. Poindexter|alan poindexter
+Dominic L. Pudwill Gorie|dominic gorie|dom gorie
+Karl Gordon Henize|karl henize
+John Oliver Creighton|john creighton|jo creighton
+Laurence Retman Young|laurence young|larry young
+Margaret Rhea Seddon|margaret seddon
+Livingston L. Holder, Jr.|livingston holder
+Kenneth S. Reightler, Jr.|kenneth reightler|ken reightler
+John-David F. Bartoe|john david bartoe
+S. David Griggs|david griggs
+G. David Low|david low
+F. Drew Gaffney|drew gaffney
+L. Blaine Hammond|blaine hammond
+Gregory C. Johnson|greg c johnson
+Gregory H. Johnson|gregory johnson|greg johnson|box johnson
+Joe F. Edwards|joe edwards
+Michael R. Clifford|michael clifford|rich clifford
+Terrence W. Wilcutt|terrence wilcutt|terry wilcutt
+Lawrence J. DeLucas|larry delucas
+Theodore Freeman|ted freeman
+Edward Givens|ed givens
+William Shepherd|bill shepherd|shep shepherd
+David M. Brown|david brown|dave brown
+Michael Foale|mike foale
+Mary Helen Johnston|mary johnston
+
+[drop]
+robert r gilruth
+flash gordon
+joseph m acaba
+nancy j currie gregg
+heidemarie stefanyshyn piper
+dorothy m metcalf lindenburger
+serena m aunon chancellor
+kathleen rubins
+barry e wilmore
+robert l behnken
+douglas g hurley
+michael j massimino
+francisco rubio
+jeanette j epps
+leland d melvin
