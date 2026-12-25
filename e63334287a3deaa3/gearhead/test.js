@@ -1397,6 +1397,18 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     return out;
   }
   const JOBS_DROPS = require('./js/jobs.js').DROPS;
+  // The arrow used to say "go to the first bay" also while you stood at the car in the second one, half done
+  test('arrow: with a car to fix it stays with the one you are at, then the one you began, then the nearest', () => {
+    const src = read('js/game.js'), f = src.match(/  function fixBay\(ok\) \{[\s\S]*?\n  \}/)[0], L = town().L, P = { x: 0, z: 0 }; let here = '', bays = [];
+    const fix = new Function('mine', 'L', 'P', 'core', f + '; return fixBay;')(() => here, L, P, { bayList: () => bays.map((b, i) => Object.assign({ i }, b)) });
+    const go = (at, list, ok) => { P.x = L.BAYS[at].x; P.z = L.BAYS[at].z + 3; bays = list; const b = fix(ok || (() => true)); return b ? b.i : -1; };
+    here = 'bay:1'; assert.strictEqual(go(1, [{ cust: { me: 5 } }, { cust: {} }]), 1);               // the one you stand at
+    here = ''; assert.strictEqual(go(2, [{ cust: {} }, { cust: { me: 1 } }, { cust: {} }]), 1);        // the one you began
+    assert.strictEqual(go(2, [{ cust: {} }, { cust: {} }, { cust: {} }]), 2);                          // the nearest
+    assert.strictEqual(go(0, [{ cust: {}, staffed: true }, { cust: null }, { cust: {} }], b => !b.staffed), 2);   // not a mechanic's, not an empty one
+    assert.strictEqual(go(0, [{ cust: null }]), -1);
+    assert.ok(!/bayList\(\)\.filter\(function \(x\) \{ return x\.cust/.test(src));
+  });
   test('cars: the desk of the showroom is solid, in the small one and the big one', () => { for (const last of ['show', 'glass']) { const t = town(), c = mk(); for (const p of D.PADS) { next(c, p.id); if (p.id === last) break; } t.W.sync(c); assert.ok(t.W.collide(t.L.DESK.x, t.L.DESK.z, t.L.BODY).hit, last); assert.ok(!t.W.collide(t.L.DESK.x, t.L.DESK.z + 1.5, t.L.BODY).hit); } });
   test('cars: a car you call stands clear from bumper to bumper, with room to drive off and for the camera behind it', () => {
     const t = town(), { W, L } = t, c = mk(); W.sync(c); const bad = []; let n = 0, far = 0;
