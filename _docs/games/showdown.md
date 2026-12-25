@@ -62,3 +62,5 @@ are gone. Cards of the seats along the top (`.seat.down`) start just below the n
 when hands are shown.
 
 **The notch:** `#bar` and the menu's `.inner` keep at least the phone's own side margins (`safe-area-inset-left/right`).
+The table another player deals is rebuilt from plain numbers and short text (`cleanTable`) before anything draws or uses
+it: a new field in the public table has to be added there too, or it is dropped.

@@ -7,8 +7,14 @@ by the Back Room's game types (Shooter, Racing, Obby, Party, Puzzle, Sports, Fig
 script, `cat` in the JSON), and `play/<slug>/index.html` is one page per game: what it is, how to play, controls,
 tips and three more games like it. All of it is generated from `play/games.json` by
 `python3 .claude/scripts/gen_play_pages.py`, which also copies each game's phone thumbnail
-(`e63334287a3deaa3/m/thumbs/<folder>.jpg`) to `play/img/<slug>.jpg`; edit the JSON and rerun it rather than editing
-the pages.
+(`e63334287a3deaa3/m/thumbs/<folder>.jpg`) to `play/img/<slug>.jpg` and its `preview-1280.webp` to
+`play/img/<slug>-1280.webp`; edit the JSON and rerun it rather than editing the pages.
+
+**Pictures (December 2026):** the big picture on a game's page is the 1280 px copy on a computer (`<source>` with
+`min-width:700px` and `hover:hover`) and the small one everywhere else, so phones download no more than before; the
+cards and the link preview always use the small one. `.pg-card img` and `.pg-hero` need their `height:auto`: the `<img>`
+tags carry `height="350"`, and without it that height wins over `aspect-ratio`, which cut the sides off every card.
+After a game gets a new `preview.jpg`, rerun the script so both copies follow.
 
 **Search and tabs (December 2026):** `play/find.js`, only on the hub, adds a search box (matched by `/gamefind.js`,
 like the Back Room's) and a tab per type above the games; without JavaScript every game still shows. Typing swaps

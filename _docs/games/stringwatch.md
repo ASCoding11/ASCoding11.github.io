@@ -34,7 +34,10 @@ player who checks the lights uses more power, so it's harder for people.
 **At the booth** a puppet moves (`act()` in `index.html`; the poses are only looks, `step()` decides when it comes in):
 it walks out of the dark into the doorway, Vell sways and beckons, Pirouette turns a notch at a time like a music box,
 Gully's face comes up in the vent. In its last two seconds of patience it leans in and its eyes light up; a closed
-shutter keeps it back, and giving up shakes the steel three times. The Prompter can be seen dragging himself up the hall
+shutter keeps it back, and giving up shakes the steel three times. Limbs hang on strings (`swing()`): whenever the
+puppet moves, turns, stops or lunges they lag behind, swing and settle, worked out from its own movement and added on top of the pose;
+a twitch on the cameras plucks a string (`pluck()`). Steps are a knee pulled up and let go. People's captured moves
+(`motionkit/`) were left out on purpose: these are puppets, and moving like a person makes them less frightening. The Prompter can be seen dragging himself up the hall
 on the side he picked, if you light it. Calm mode leaves the shaking out.
 
 **Sound captions** (`cue()`): "◂ Footsteps, close", "Dragging ▸", "Little bells above". A phone held upright plays both
@@ -45,7 +48,7 @@ everybody, and always on while the sound is off.
 upright phone neither doorway is in view from the desk. A drag takes over. At the cameras the bottom row is Lights up on
 the left and The booth (the way back) on the right. Computers keep the keys, the mouse and the layout they had.
 
-**Tests:** `tests/play.js` in the game's folder, in four parts (`phone`, `sizes`, `computer`, `nights`); how to run it is at its top.
+**Tests:** `tests/play.js` in the game's folder, in five parts (`phone`, `sizes`, `computer`, `nights`, `moves`); how to run it is at its top.
 
 **Drawing** (December 2026 rebuild, all made in code, namespace `SW`): `surfaces.js` paints the close-up textures
 (colour, relief and roughness for wallpaper, planks, panelling, carpet, plaster, brick, velvet, painted steel),

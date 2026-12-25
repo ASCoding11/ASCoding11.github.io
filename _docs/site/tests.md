@@ -93,3 +93,7 @@ fixed the run says so, and the line comes out.
 - `_tests/open-anyway.test.js`: Geometry Run, Lokop and Abyssal open when storage is blocked or holds something they can't use.
 - `_tests/outside-scripts.test.js`: every library loaded from another site (three.js, KaTeX, the QR code maker, Chart.js) carries its fingerprint, so a
   browser refuses it if the file is ever changed there. A new version needs its new fingerprint in the page and in this test.
+- `_tests/saves.test.js` and `_tests/saves-pages.test.js`: nobody loses progress: several devices, two tabs, full, blocked or
+  damaged storage, shared computers, guests signing in. `_tests/devices.js` is the pretend devices, clock and account.
+- `_tests/online-input.test.js`: what another player's page can send into a room is turned into plain numbers and short text first.
+- `_tests/elo.test.js`: what a rating counts and what it refuses to count.
