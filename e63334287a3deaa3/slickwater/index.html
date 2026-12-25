@@ -271,7 +271,7 @@ if (!window.SW_LOCKED) LoadScreen.open({
 (function () {
   if (window.SW_LOCKED) { document.getElementById('swLocked').style.display = 'grid'; return; }
   if (window.matchMedia && matchMedia('(pointer:coarse)').matches) document.body.classList.add('touch');
-  var L = ['/lib/three/r187/three.min.js', '../autores.js', '/lib/three/r187/three-addons.min.js', 'js/list.js'];
+  var L = ['/lib/three/r187/three.min.js', '/lib/three/r187/three-addons.min.js', 'js/list.js'];
   L.forEach(function (src) {
     var s = document.createElement('script'); s.src = src; s.async = false;
     if (src === 'js/list.js') { s.setAttribute('data-with', 'all'); s.onload = function () { SCRIPTS.then(function () { RP.Game.boot(); }, function (e) { console.error(e); LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }); }; }

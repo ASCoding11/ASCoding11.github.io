@@ -21,7 +21,7 @@
   var T = THREE;
 
   var Q = RP.QUALITY = {
-    // pr: pixel-ratio cap · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
+    // pr: dots to a point (js/sharp.js goes below it when pictures come late, and on a phone's Low above it) · shadow: the size of the sun's shadow map close to the player · wide: the one for the whole
     // town (its size, how far it reaches each way in metres) · post: the HDR frame path · msaa: samples in its target · sea: sea detail · far: draw distance (m) ·
     // ao: samples of the contact shading (0: none) · lod: people's mid and far distances (m) · fol: foliage density · decals · particles · aniso: texture sharpness
     low:    { pr: 0.85, shadow: 0,    wide: null, post: false, msaa: 0, ao: 0, sea: 0, far: 12000, lod: [5, 13],  fol: 0.8,  decals: 40,  particles: 0.5, aniso: 4 },
@@ -40,7 +40,7 @@
     if (!Q[name]) name = RP.touch ? 'low' : 'medium';
     R.qname = name; R.q = Q[name];
     var r = R.renderer = new T.WebGLRenderer({ canvas: canvas, antialias: !R.q.post, powerPreference: 'high-performance', stencil: false, preserveDrawingBuffer: !!RP.test });
-    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, R.q.pr));
+    var least = R.q.pr * 0.55; RP.Sharp.init(r, { key: name, plain: R.q.pr, off: RP.test && !/[?&]sharp\b/.test(location.search), least: least, from: name === 'low' && RP.touch ? 1 : R.q.pr, most: name === 'low' ? RP.touch ? 1.7 : 1 : R.q.pr });
     R.aniso = Math.min(r.capabilities.getMaxAnisotropy ? r.capabilities.getMaxAnisotropy() : 4, R.q.aniso);
     r.outputEncoding = T.sRGBEncoding;
     r.toneMapping = T.ACESFilmicToneMapping;
@@ -48,6 +48,15 @@
     r.shadowMap.type = T.PCFSoftShadowMap;
     r.info.autoReset = false;
     R.scene = new T.Scene();
+    // Before each picture three.js works out where everything stands, and a scene as it comes makes it do so for the walls and streets as well. This one only does what moves
+    // (matrixAutoUpdate, or matrixWorldNeedsUpdate set by whoever moved it or added it), and the people waiting out of sight (hundreds of bones) one picture in four:
+    // who asks for a bone in between uses getWorldPosition, which works it out itself. tests/placed-check.js looks whether everything stands where it should.
+    var add = T.Object3D.prototype.add, turn = 0; R.scene.matrixAutoUpdate = false;
+    T.Object3D.prototype.add = function (o) { if (arguments.length === 1 && o) o.matrixWorldNeedsUpdate = true; return add.apply(this, arguments); };
+    R.scene.updateMatrixWorld = function (force) {
+      var c = this.children, i, o; if (force) return T.Object3D.prototype.updateMatrixWorld.call(this, force);
+      for (turn++, i = 0; i < c.length; i++) { o = c[i]; if (o.visible || !o.isGroup || !((turn + i) & 3)) o.updateMatrixWorld(false); }
+    };
     R.camera = new T.PerspectiveCamera(RP.TUNING.camFov, 1, 0.08, R.q.far);
     R.scene.add(R.camera);
     var sun = R.sun = new T.DirectionalLight(0xffffff, 2.4);
@@ -389,7 +398,7 @@
       P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);
       var aw = Math.max(2, w >> 1), ah = Math.max(2, h >> 1); P.aoA.setSize(aw, ah); P.aoB.setSize(aw, ah);
       P.ao.uniforms.uPx.value.set(1 / w, 1 / h); P.ao.uniforms.uHp.value.set(1 / aw, 1 / ah); P.fin.uniforms.uHp.value.set(1 / aw, 1 / ah);
-      // drawn below the screen's own resolution (a dense screen past the preset's cap, or ../autores.js stepping down on
+      // drawn below the screen's own resolution (a dense screen past the preset's cap, or js/sharp.js stepping down on
       // a slow laptop) the picture is stretched and goes soft: sharpen more the further below it is
       var css = (R.renderer.domElement.clientWidth || w) * (window.devicePixelRatio || 1);
       P.fin.uniforms.uSharp.value = 0.25 + (1 - Math.min(1, w / Math.max(1, css))) * 0.6;
@@ -408,7 +417,7 @@
     if (P) { var fu = P.fin.uniforms; fu.uExp.value = eye; fu.uLift.value = _look.lift + (R.PUNCH[0] - _look.lift) * pk; fu.uCon.value = _look.con + (R.PUNCH[1] - _look.con) * pk; fu.uSat.value = _look.sat * (1 - 0.16 * pk); } else r.toneMappingExposure = Math.min(7.9, eye * 0.9) + 8 * Math.round(pk * 63);   // (Low has no final pass: the punch rides along in whole eights)
     if (!P) { r.setRenderTarget(null); r.render(R.scene, R.camera); }
     else {
-      // ../autores.js changes the drawing size by itself when frames drop: the targets follow it
+      // js/sharp.js changes the drawing size by itself when frames drop: the targets follow it
       var bs = r.getDrawingBufferSize(_bs), w = Math.max(4, bs.x | 0), h = Math.max(4, bs.y | 0);
       if (w !== P.w || h !== P.h) P.size(w, h);
       r.setRenderTarget(P.hdr); r.clear(); r.render(R.scene, R.camera);

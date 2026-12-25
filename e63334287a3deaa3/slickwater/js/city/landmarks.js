@@ -255,9 +255,11 @@
     this.box(x, z, t * 3.0, t * 3.0, y1 - c * 0.14, y1, s, { plain: true }); return this;
   };
   K.solid = function (x, z, hx, hz, y0, y1, yaw) { this.solids.push({ x: x, z: z, hx: hx, hz: hz, y0: y0, y1: y1, yaw: yaw || 0, mat: 'stone' }); return this; };
-  K.geometry = function (keep) {
-    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); g.setAttribute('aS', new T.BufferAttribute(new Uint16Array(this.Q), 4)); g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
-    g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); g.computeBoundingBox(); g.computeBoundingSphere(); return RP.upOnly(g, keep);
+  K.geometry = function (keep) { for (var s = this.made(keep), r; !(r = s.next()).done; ); return r.value; };
+  // (a whole square's takes 10 to 40 ms: one list after the other)
+  K.made = function* (keep) {
+    var g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.P), 3)); yield 0; g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.N), 4, true)); yield 0; g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.U), 2)); yield 0; g.setAttribute('aS', new T.BufferAttribute(new Uint16Array(this.Q), 4)); yield 0; g.setAttribute('aL', new T.BufferAttribute(new Uint8Array(this.F), 4, true));
+    yield 0; g.setIndex(new T.BufferAttribute(this.n > 65535 ? new Uint32Array(this.X) : new Uint16Array(this.X), 1)); yield 0; g.computeBoundingBox(); g.computeBoundingSphere(); return RP.upOnly(g, keep);
   };
   L.Kit = Kit;
 
@@ -266,7 +268,7 @@
   // the pieces of each shell are put in order, thick ones first, and from far only those are drawn: o.many[n] corners are left when everything
   // thinner than THICK[n - 1] metres is gone. A piece is what one call of the kit makes. What stands up against the sky (a mast, a finial) and all of
   // a bridge counts three times, a tall narrow piece (the fins that give a tower its stripes) nearly as much. Strips that go on from one another (a round tower made of narrow ones) are one piece, however narrow each is
-  var THICK = [0.2, 0.35, 0.6, 1, 1.6, 2.5, 4, 6.5], NOT = { v: 1, t: 1, tn: 1, at: 1, far: 1, style: 1, rect: 1, arch: 1, solid: 1, geometry: 1, on: 1, side: 1, mass: 1, row: 1, steps: 1, fence: 1, graves: 1, letters: 1, balustrade: 1, hull: 1 }, FLAT = { quad: 4, wall: 1, poly: 2, face: 1, leaf: 2 };
+  var THICK = [0.2, 0.35, 0.6, 1, 1.6, 2.5, 4, 6.5], NOT = { v: 1, t: 1, tn: 1, at: 1, far: 1, style: 1, rect: 1, arch: 1, solid: 1, geometry: 1, made: 1, on: 1, side: 1, mass: 1, row: 1, steps: 1, fence: 1, graves: 1, letters: 1, balustrade: 1, hull: 1 }, FLAT = { quad: 4, wall: 1, poly: 2, face: 1, leaf: 2 };
   // Past the last of those (two miles off on a small screen, three on a large one) the corners that are left are drawn together, all of one cell of a
   // grid to one of them, and what has no breadth then goes: a round tower of two hundred strips is one of twenty (o.low: its triangles)
   var STEP = THICK.concat(7.4), GRID = [1, 2, 3.5, 5.5];
@@ -457,7 +459,7 @@
   // ------------------------------------------------------------------ all of them
   L.add = function (id, o) { if (L.by[id]) console.warn('landmark ' + id + ' twice'); o.id = id; o.file = here(); o.near = o.near || 260; L.list.push(o); L.by[id] = o; return o; };
   // (of a shell the corners and the triangles stay: tops.js, night.js and compose() read them; and of a detail with o.opens: js/rooms.js opens its front for a room)
-  function mesh(k, cast, keep) { var m = new T.Mesh(k.geometry(cast && !keep ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
+  function mesh(k, cast, keep, made) { var m = new T.Mesh(made || k.geometry(cast && !keep ? null : ['position', 'index']), L.mat); m.matrixAutoUpdate = false; m.receiveShadow = true; m.castShadow = !!cast; L.root.add(m); return m; }
   L.uFar = uFar;
   // a number for the shader's list of who is seen from near; only those with parts for the distance (k.far) need one, taken when the first is drawn; local ones give it back
   var free = []; for (var fi = 0; fi < MAXN - 1; fi++) free.push(MAXN - 2 - fi);
@@ -529,7 +531,7 @@
     var o = job.o, k = job.k, q = job.q;
     if (q) {
       if (job.n < q.list.length) { o = q.list[job.n++]; shell(k, o, o.j); return; }
-      if (k.n) { q.mesh = mesh(k); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
+      if (k.n) { if (!job.steps) job.steps = k.made(['position', 'index']); var made = job.steps.next(); if (!made.done) return; q.mesh = mesh(k, false, false, made.value); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
     if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; job = null;

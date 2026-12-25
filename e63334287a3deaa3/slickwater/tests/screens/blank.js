@@ -1,9 +1,9 @@
-// No picture comes out blank, whatever AutoRes does at that moment: changing the size of the canvas empties it. The game's own loop runs, and the canvas keeps
+// No picture comes out blank, whatever js/sharp.js does at that moment: changing the size of the canvas empties it. The game's own loop runs, and the canvas keeps
 // nothing between two pictures, as for a player.   LIVE=1 INIT=tests/screens/blank-init.js W=800 H=500 OUT=/tmp/b_ node tests/play.js tests/screens/blank.js
 const kept = await ev(() => RP.R.renderer.getContext().getContextAttributes().preserveDrawingBuffer); ok('the canvas keeps nothing, as in the real game', kept === false);
 await ev(async () => { await __RP__.start('new'); if (RP.Run.cur) RP.Run.quit(); });
 const look = `window.dark = b => createImageBitmap(b).then(i => { const c = document.createElement('canvas'); c.width = 32; c.height = 20; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 32, 20); const d = x.getImageData(0, 0, 32, 20).data; let n = 0; for (let k = 0; k < d.length; k += 4) if (d[k] + d[k + 1] + d[k + 2] < 24) n++; return n / 640; });
-  window.sizes = () => { const r = RP.R.renderer, q = [0.6, 1, 0.7, 0.9]; window._sz = (window._sz || 0) + 1; r.__set(r.__want * q[_sz % 4]); };`;
+  window.sizes = () => { const r = RP.R.renderer, q = [0.6, 1, 0.7, 0.9]; window._sz = (window._sz || 0) + 1; r.setPixelRatio(0.85 * q[_sz % 4]); };`;
 await ev(look);
 // the phone: the size changes before the press, right after it, at every picture, and just after the grab
 const F = await ev(async () => { const out = [], was = HTMLCanvasElement.prototype.toBlob, got = []; HTMLCanvasElement.prototype.toBlob = function (fn, a, b) { was.call(this, z => { got.push(z); fn(z); }, a, b); };

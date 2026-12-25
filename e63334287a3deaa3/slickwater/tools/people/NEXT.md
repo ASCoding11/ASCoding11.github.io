@@ -64,7 +64,7 @@ takes pictures. Not good yet:
 - Two people with the same body (3.5% of the pairs within 15 m in a full Times Square) differ in the main garment and the hair, not in face, build or trousers; nyf15's suit can't be dyed (its cloth counts as skin).
 - `tests/people-check.js`, "no pose jumps", failed once in some fourteen runs (December 24) and never in 677 rounds of the same moves alone. Cause unknown; the check now says which move and joint.
 
-- Blank test pictures (only the HUD on the page's background) are not a fault of the game: `../autores.js` resizes the canvas when frames are slow, which empties it, and a test that steps by hand takes its picture before the next frame. `AutoRes.off()` at the start of the test stops it.
+- Blank test pictures (only the HUD on the page's background) are not a fault of the game: `js/sharp.js` resizes the canvas when frames are slow, which empties it, and a test that steps by hand takes its picture before the next frame. `RP.Sharp.off()` at the start of the test stops it.
 - Short hair: the edge is soft from a metre on (Medium and High, `SOFT` in `furOf`), but still a little too even at 1.6 m, like the edge of a wig.
 
 - nyf03: a faint line where neck and chest meet, still there at 2 m (the rest of the necks are lit as one skin with the chest now). medicf: a dark patch at the temple. Long hair at the middle distance parts into loose strips over the cheek (nyf11, nyf16, seen from the side).

@@ -142,7 +142,7 @@
 
   // ------------------------------------------------------------------ the loop
   var acc = 0, last = 0, STEP = TU.step;
-  function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; tick(dt); }
+  function loop(now) { requestAnimationFrame(loop); var dt = Math.min(0.1, (now - last) / 1000 || 0.016); last = now; if (document.hidden || (RP.test && !RP.live)) return; RP.Sharp.frame(now, G.running && !!G.player && !G.paused && !G.loading); tick(dt); }
   var unseen = 0;
   // (behind the dark: are programs for this picture still being built? For 20 s at most; then it is drawn all the same)
   var aheadT = 0; function ahead() { var n = R.ahead(null), t = performance.now(); if (!n) { aheadT = 0; return false; } aheadT = aheadT || t; return t - aheadT < 20000; }

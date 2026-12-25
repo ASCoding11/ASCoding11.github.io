@@ -202,7 +202,7 @@
     this.mx = (x0 + x1) / 2; this.mz = (z0 + z1) / 2; this.r = Math.hypot(x1 - x0, z1 - z0) / 2; this.N = new Float32Array(this.N); this.G = new Float32Array(this.G); this.K = new Float32Array(this.K);
     // (put sorts them into cells: find each again by where it stands)
     if (this.passing) this.H = this.H.filter(function (h) { return h.b && h.b.brk; });   // (only what can break is ever looked for again)
-    var at = {}, s = this.set, key = 'yard ' + this.key; if (s.n) { P.put(key, s); for (i = 0; i < s.n; i++) { var w = i * N, id = s.a[w] + ' ' + s.a[w + 2] + ' ' + s.a[w + 7] + ' ' + s.a[w + 1]; (at[id] = at[id] || []).push(w); } this.H.forEach(function (h) { var q = at[Math.fround(h.x) + ' ' + Math.fround(h.z) + ' ' + P.id[h.m] + ' ' + Math.fround(h.y)]; h.a = s.a; h.w = q && q.length ? q.shift() : -1; }); }
+    var at = {}, s = this.set, key = 'yard ' + this.key, want = {}; this.H.forEach(function (h) { want[P.id[h.m]] = true; }); if (s.n) { P.put(key, s); if (this.H.length) for (i = 0; i < s.n; i++) { var w = i * N; if (!want[s.a[w + 7]]) continue; var id = s.a[w] + ' ' + s.a[w + 2] + ' ' + s.a[w + 7] + ' ' + s.a[w + 1]; (at[id] = at[id] || []).push(w); } this.H.forEach(function (h) { var q = at[Math.fround(h.x) + ' ' + Math.fround(h.z) + ' ' + P.id[h.m] + ' ' + Math.fround(h.y)]; h.a = s.a; h.w = q && q.length ? q.shift() : -1; }); }
     slabs.put(key, this.K, this.mx, this.mz, this.r); nets.put(key, this.N, this.mx, this.mz, this.r); paints.put(key, this.G, this.mx, this.mz, this.r); Y.lots[this.key] = this; this.keep(); return this;
   };
   Lot.prototype.near = function (on) {

@@ -16,7 +16,7 @@
       places`,
 
     light: `
-      render
+      sharp render
       squeeze
       city/light
       sky
