@@ -26,7 +26,8 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **Saved** in localStorage only: `threeline:save` (chapter reached, save point, best times) and
   `threeline:settings`. Neither is in the account's list yet.
 - **Rules worth keeping:** a line never holds to thin air; the tremble before a blow is the cue to dodge, so every
-  attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`); Ctrl is never a control.
+  attack needs one; a fall off a fighting roof brings you back up (`ringStep` in `kit.js`), and whoever else falls off one is out and
+  counted (`P.fell` in `foes.js`; `tests/stuck.js`), or the fight could not end; Ctrl is never a control.
   Voices are computer-made and in English only. After changing a line in `script.js`, change `es.js` and make its
   voice again with `tools/audio/voices.py`. `tests/README.md` says how to play a chapter by script.
 - **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
