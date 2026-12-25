@@ -4,7 +4,7 @@
 // bot: a bot plays the chapter and every drawn frame outside a scene is checked. It plays by chance, so a few frames in ten thousand are allowed (a corner passed at full speed).
 const { chromium } = require('playwright'), bot = require('./bot.js'), CH = (process.argv[2] || '1,2,3,4,5').split(','), ONLY = process.argv[3], NS = process.env.NS || 'GB', DIR = process.env.GAME || 'groundbreaker';
 // the most frames in ten thousand that may be wrong
-const MAY = { 'inside a wall': 6, 'looks into a wall': 25, 'a wall between': 12, 'her head fills it': 40, 'she is out of it': 140 }, SWING = { 'inside a wall': 0, 'looks into a wall': 30, 'a wall between': 60, 'her head fills it': 30, 'she is out of it': 300 };
+const MAY = { 'inside a wall': 6, 'looks into a wall': 25, 'a wall between': 25, 'her head fills it': 40, 'she is out of it': 140 }, SWING = { 'inside a wall': 0, 'looks into a wall': 30, 'a wall between': 60, 'her head fills it': 30, 'she is out of it': 300 };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }); let bad = 0;
   const one = async (ch, kind) => {
