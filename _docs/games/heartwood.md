@@ -170,7 +170,8 @@ at the top, so you always see your character.
   new camp too.
   - Levels are given out from the day the hills first open, so the first quarter of an hour stays as it was; counting
     begins with the first tree. An old save gets all it has earned in one go, with the pay of five at the most
-    (`most`) and one banner.
+    (`most`) and one banner. When the hills open while you play, three or four are due at once: they pay for one, or the
+    first things to buy there would all be paid for before the first maple log.
   - `at` are the first levels, then one every `step`. With the test player that is about 60 levels by day 11, 100 by
     day 27 and 140 by day 45, one or two a visit. Measure again before changing the steps.
   - The card (`#badges`) opens from the crew panel, the settings, B, or a tap on the badge line in the goal box; the
