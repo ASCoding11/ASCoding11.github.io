@@ -414,6 +414,10 @@ in the belfry watches the square, not the stairs (a soldier with `perch` in `ene
 a floor the path grid knows nothing about, turns, looks and fights, but never walks). The belfry's sill is thin and
 0.85 m above the floor: standing at an arch you see the square, the main street both ways and the mouths of the
 streets south; kneeling leaves only your eyes over it, and lying down hides you.
+Six men hold the way in: a patrol in the back street, two at the courtyard gate, one walking the courtyard, one inside
+the tower and the lookout. Until 25 December 2026 none of them was there: `skipPost` is asked before `onBegin` sets the
+first phase, and it left out the part "behind you" (a mission's `skipPost` must read a missing phase as the first one).
+`tests/play.js` now counts the men each mission begins with.
 
 **The watch:** Marcel (a civilian rig, kind `c` in `enemy.js`: a long belted brown overcoat, a beret and a satchel,
 nothing in his hands, his arms swinging as he walks and over his head when he is pinned down) walks a set route
