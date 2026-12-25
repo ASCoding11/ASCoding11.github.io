@@ -685,6 +685,15 @@
     sp.userData.redraw();
     return sp;
   };
+  // a sign that many cars carry (LUCKY, VIP): drawn once, and every car after that shares the picture
+  var signs = {};
+  M.sign = function (key, w, h, draw) {
+    if (!signs[key]) {
+      var first = M.label(w, h, draw); signs[key] = first.material;
+      if (document.fonts && document.fonts.load) document.fonts.load('900 52px Nunito').then(first.userData.redraw, function () {});   // it may be drawn before its font is here
+    }
+    return new THREE.Sprite(signs[key]);
+  };
   M.rr = function (x, X, Y, W, H, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); };
 
   // ---------- props
