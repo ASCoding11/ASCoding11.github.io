@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline: a much faster start": "Blitzline: arranca mucho más rápido",
+    "Blitzline": "Blitzline",
+    "Once the stadium is up, Kick off starts at once if you keep the two teams from the menu, and so does Play again.": "Con el estadio listo, el partido empieza al instante si mantienes los dos equipos del menú, y también al volver a jugar.",
+    "Each picture takes less work to draw, the game needs less memory, and a paused game rests.": "Cada imagen cuesta menos de dibujar, el juego necesita menos memoria y, en pausa, descansa.",
+    "The menu is up in well under a second on a computer, instead of more than one, and the stadium is built behind it.": "En el ordenador, el menú aparece en bastante menos de un segundo, en lugar de más de uno, y el estadio se construye detrás.",
+    "There are fewer short hitches while the rest of the players get ready during the coin toss.": "Hay menos tirones breves mientras el resto de los jugadores se prepara durante el sorteo.",
     "Slipstream: calmer with reduced motion": "Slipstream: más calma con movimiento reducido",
     "If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.": "Si tu dispositivo está configurado para reducir el movimiento, la cámara de persecución se mantiene estable, sin temblores y sin que la vista se estire a gran velocidad.",
     "Slipstream": "Slipstream",

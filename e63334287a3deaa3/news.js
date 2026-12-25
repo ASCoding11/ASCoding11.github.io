@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.21', title: 'Blitzline: a much faster start', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'The menu is up in well under a second on a computer, instead of more than one, and the stadium is built behind it.',
+      'Once the stadium is up, Kick off starts at once if you keep the two teams from the menu, and so does Play again.',
+      'There are fewer short hitches while the rest of the players get ready during the coin toss.',
+      'Each picture takes less work to draw, the game needs less memory, and a paused game rests.']},
     {date: '2026-12-25', version: '2.233.20', title: 'Slipstream: calmer with reduced motion', kind: 'fix',
      tags: ['Slipstream'], items: [
       'If your device is set to reduce motion, the chase camera stays steady, with no shaking and no stretching view at speed.']},
