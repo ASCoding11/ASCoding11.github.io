@@ -218,6 +218,8 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Something is still dripping. Use the wrench': 'Algo sigue goteando. Usa la llave inglesa',
   'One puddle has no way out. Bucket: key 3': 'Hay un charco sin salida. Cubo: tecla 3',
   'One puddle has no way out. Use the bucket': 'Hay un charco sin salida. Usa el cubo',
+  'The bucket is full. Tip it out by the drain': 'El cubo está lleno. Vacíalo junto al desagüe',
+  'Walk up to the job board, then tap Do': 'Acércate al tablero de trabajos y toca Hacer',
   'The water has stopped going down. Find where it stands in your trench and dig the high part deeper': 'El agua ha dejado de bajar. Busca dónde se queda en tu canal y cava más hondo la parte alta',
   'Left thumb walks. Drag to look.': 'El pulgar izquierdo camina. Arrastra para mirar.',
   'Still filling': 'Sigue entrando',
