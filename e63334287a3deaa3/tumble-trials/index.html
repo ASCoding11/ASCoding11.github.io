@@ -299,6 +299,8 @@ body.touch #banner{top:30%}
   body.touch #tbtns{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   body.touch #cd{font-size:100px}
 }
+@media (pointer:coarse){#pracMap{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:340px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="tumble-trials" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="tumble-trials" defer></script>

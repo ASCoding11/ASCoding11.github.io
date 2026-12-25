@@ -326,6 +326,8 @@ body.touch #studio h2{order:-2;font-size:18px} body.touch #tools{order:-1;margin
   body.touch #blind b{font-size:min(14vw,20vh)}
   body.touch #blind p{font-size:15px}
 }
+@media (pointer:coarse){#setMap,#hex,#pracMap{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:380px){.roomrow{flex-wrap:wrap}.roomrow .field{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="chromaflage" defer></script>
 <script src="/e63334287a3deaa3/elo.js" data-game="chromaflage" defer></script>
