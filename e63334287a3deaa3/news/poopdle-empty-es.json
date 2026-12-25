@@ -1,0 +1,10 @@
+{
+  "kind": "fix",
+  "title": "Poopdle: empty rungs read out in Spanish",
+  "tags": ["Poopdle"],
+  "items": ["With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too."],
+  "es": {
+    "Poopdle: empty rungs read out in Spanish": "Poopdle: los pasos vacíos se leen en español",
+    "With the game in Spanish, a screen reader now says an empty step of the ladder in Spanish too.": "Con el juego en español, el lector de pantalla ahora también dice en español los pasos vacíos de la escalera."
+  }
+}
