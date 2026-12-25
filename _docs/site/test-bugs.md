@@ -7,7 +7,6 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
 
 | Game | What a player sees | Where |
 |---|---|---|
-| The eight football puzzles | A daily puzzle begun before midnight and finished after it counts for the new day, whose own puzzle then doesn't count. | `football-data/kit.js`, `finish`, and `dayKeyS` in each game |
 | Puffer Party | Alone against bots, the fuse burns on while How to play is open, and there is no other pause. | `openHelp` in `puffer-party/index.html` (#1343 is open for this game) |
 | Deepword | Practice can't be paused on a phone, so the air runs out while you are away from the game. | the Escape key in `deepword/index.html` (#1157 and #1343 are open for this game) |
 | Kartwheel (archived) | On a phone every race begins with a stall: the gas is always on with touch, also in the countdown, where the game punishes it. | `humanInput` in `kartwheel/index.html` |

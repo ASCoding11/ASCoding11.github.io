@@ -74,12 +74,12 @@ const sh=n=>SHORT[n]||n;
 const lgName=c=>LGS[c]||K.league(c);
 K.setup({slug:SLUG,name:'Scout Report',kicker:'Mystery player',distKeys:['1','2','3','4','5','6','7','8','X'],distName:k=>k==='X'?'✗':k,
   how:'<ul><li>Find today\'s <b>mystery player</b> in '+MAX+' guesses. Every guess is compared with him on six things:</li><li><b>Nation</b> green if the same, yellow if from the same continent. <b>League</b> and <b>Club</b> are each player\'s main club (where he played longest, or is best known); club is yellow when the mystery player also played for that club at some point.</li><li><b>Pos</b> goalkeeper, defender, midfielder or forward. <b>Born</b> year: yellow within 2 years. <b>Shirt</b> the number he\'s best known for at his main club: yellow within 2. The arrows say whether the mystery player\'s number is higher ↑ or lower ↓.</li><li>One mystery player a day for everyone; <b>Unlimited</b> doesn\'t touch your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 const newState=id=>({id,g:[],done:false,win:false});
 function load(){
-  if(mode==='daily'){const id=POOL[K.dailyIndex(POOL.length,SLUG)].id,sv=K.store.get(dayKeyS(),null);S=sv&&sv.id===id?sv:newState(id)}
+  if(mode==='daily'){K.openDay();const id=POOL[K.dailyIndex(POOL.length,SLUG)].id,sv=K.store.get(dayKeyS(),null);S=sv&&sv.id===id?sv:newState(id)}
   else{const sv=K.store.get(SLUG+':unlcur',null);S=sv&&!sv.done&&POOL.some(p=>p.id===sv.id)?sv:newState(POOL[Math.floor(Math.random()*POOL.length)].id)}
   render(true);
 }

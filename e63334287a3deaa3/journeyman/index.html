@@ -61,12 +61,12 @@ const sigs={};K.PL.forEach(p=>{const k=sig(p);sigs[k]=(sigs[k]||0)+1});
 const POOL=K.PL.filter(p=>!p.partial&&p.spells.length>=4&&p.clubs.length>=3&&sigs[sig(p)]===1).sort((a,b)=>a.name<b.name?-1:1);
 K.setup({slug:SLUG,name:'Journeyman',kicker:'Follow the career',distKeys:['1','2','3','4','5','6','X'],distName:k=>k==='X'?'✗':k,
   how:'<ul><li>A player\'s senior career, club by club, with years. Only the <b>first club</b> is shown at the start.</li><li><b>Name the player</b> in up to '+MAX+' guesses. Every miss shows the next club; when the clubs run out you get his nationality, then his position.</li><li>Stuck? <b>Show the next club</b> costs one guess.</li><li>Loans are marked. Reserve and youth teams are left out.</li><li>One career a day for everyone; <b>Unlimited</b> plays random ones and doesn\'t touch your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 const newState=id=>({id,g:[],done:false,win:false});
 function load(){
-  if(mode==='daily'){const id=POOL[K.dailyIndex(POOL.length,SLUG)].id,sv=K.store.get(dayKeyS(),null);S=sv&&sv.id===id?sv:newState(id)}
+  if(mode==='daily'){K.openDay();const id=POOL[K.dailyIndex(POOL.length,SLUG)].id,sv=K.store.get(dayKeyS(),null);S=sv&&sv.id===id?sv:newState(id)}
   else{const sv=K.store.get(SLUG+':unlcur',null);S=sv&&!sv.done&&POOL.some(p=>p.id===sv.id)?sv:newState(POOL[Math.floor(Math.random()*POOL.length)].id)}
   render();
 }
