@@ -349,6 +349,10 @@ details.how[open] summary::before{content:'– '}
 #app.dock #center{top:46%}
 #app.dock #tmsg{display:none}
 #app.dock .seat.me .hole .cd{--w:calc(var(--mw)*.86)}
+/* sideways, two players on one side sit close: cards shown at the end go beside the name, towards the middle, so neither hides the other's */
+#app.dock .seat.shown.sl .hole{left:calc(100% + 3px);top:50%;bottom:auto;transform:translateY(-50%)}
+#app.dock .seat.shown.sr .hole{left:auto;right:calc(100% + 3px);top:50%;bottom:auto;transform:translateY(-50%)}
+@media (max-height:330px){#app.dock .seat.shown:not(.me) .hole .cd{--w:23px}#app.dock .seat.me .hole{bottom:calc(100% - 20px)}#app.dock .seat.me .hole .cd{--w:calc(var(--mw)*.68)}#app.dock #center{top:43%}}   /* the shortest phones: smaller cards, so yours don't cover the table's */
 #dockmsg{display:none}
 #app.dock #dockmsg{display:block;position:absolute;right:0;top:calc(56px + env(safe-area-inset-top,0px));width:calc(204px + env(safe-area-inset-right,0px));padding:0 calc(10px + env(safe-area-inset-right,0px)) 0 10px;z-index:16;pointer-events:none;
   font:700 13px/1.35 var(--f-u);color:var(--gold-2);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -1479,7 +1483,7 @@ function renderPot(S){
   if(potEl.innerHTML!==h)potEl.innerHTML=h;
   let m='';
   if(S.ph==='wait')m=S.msg||'Next hand starting…';
-  else if(S.ph==='show'&&S.win&&S.win.length){
+  else if(S.ph==='show'&&S.win&&S.win.length){if($('app').classList.contains('dock')&&$('toast').dataset.turn)$('toast').style.opacity=0;   // sideways both sit in the same corner: who won goes first
     m=S.win.map(([i,a,hn])=>{const s=S.seats[i];const x=(s?(s.u===G.me?'You win ':s.n+' wins '):'')+fmt(a)+(hn?' · '+hn:'');return window.SD_TR?SD_TR(x,sdNames()):x}).join(' · ');
   }
   if(window.SD_TR&&S.ph==='wait')m=SD_TR(m,sdNames());$('tmsg').textContent=m;$('dockmsg').textContent=G.mode==='attract'?'':m;
@@ -1503,6 +1507,7 @@ function renderSeats(){
     const me=i===ms&&G.mode!=='attract';
     const down=!me&&sa<-.35;
     el.classList.toggle('me',me);el.classList.toggle('down',down);
+    el.classList.toggle('sl',!me&&x<L.cx-L.tw*.2);el.classList.toggle('sr',!me&&x>L.cx+L.tw*.2);el.classList.toggle('shown',!!(s&&s.i&&s.sh));
     const holeEl=el.firstChild,plate=holeEl.nextSibling,tag=plate.nextSibling;
     if(!s){
       el.className='seat empty'+(down?' down':'');
@@ -1616,7 +1621,7 @@ function animate(P,S){
   const ms=mySeat();
   if(ms>=0&&S.turn===ms&&(P.turn!==ms||P.q!==S.q||P.id!==S.id)&&G.mode!=='attract'){
     if(G.preCF){const s=S.seats[ms],toCall=S.cb-s.b;G.preCF=false;setTimeout(()=>doAct(toCall>0?'f':'c',0),250);return}
-    sfx('turn');toast('Your turn');
+    sfx('turn');toast('Your turn');$('toast').dataset.turn=1;
   }
 }
 let toastT=0;
@@ -1624,7 +1629,7 @@ function toast(t){const e=$('toast');const r=table.getBoundingClientRect(),cw=pa
   // with the bar docked on the right (phone sideways) the note goes above the buttons, so it never covers your cards
   if($('app').classList.contains('dock')){const a=$('actions').getBoundingClientRect();e.style.top=(a.top+8)+'px';e.style.left=(a.left+a.width/2)+'px'}
   else{e.style.top=(r.top+r.height/2+cw*1.2)+'px';e.style.left=(r.left+r.width/2)+'px'}
-  e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
+  delete e.dataset.turn;e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
 // the timer ring on whoever is acting
 function ringLoop(){
   const S=G.S;

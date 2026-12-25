@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Showdown: every shown card can be read",
+  "tags": [
+    "Showdown"
+  ],
+  "items": [
+    "Sideways on a phone, cards shown at the end sit beside each player's name, so two players on one side no longer hide each other's.",
+    "\"Your turn\" no longer covers who won."
+  ],
+  "es": {
+    "Showdown: every shown card can be read": "Showdown: se leen todas las cartas mostradas",
+    "Showdown": "Showdown",
+    "Sideways on a phone, cards shown at the end sit beside each player's name, so two players on one side no longer hide each other's.": "En horizontal en el móvil, las cartas que se muestran al final van junto al nombre de cada jugador, así que dos jugadores del mismo lado ya no se las tapan.",
+    "\"Your turn\" no longer covers who won.": "«Te toca» ya no tapa quién ganó."
+  }
+}
