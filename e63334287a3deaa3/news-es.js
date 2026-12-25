@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hype Cycle Exchange: clear of the notch": "Hype Cycle Exchange: lejos de la muesca",
+    "Hype Cycle Exchange": "Hype Cycle Exchange",
+    "Prices and buttons keep clear of the notch when you hold your phone sideways.": "Los precios y los botones quedan lejos de la muesca cuando giras el móvil.",
     "Smash Dudes: clear of the notch": "Smash Dudes: lejos de la muesca",
     "Smash Dudes": "Smash Dudes",
     "The menu keeps clear of the notch when you hold your phone sideways.": "El menú queda lejos de la muesca cuando giras el móvil.",
