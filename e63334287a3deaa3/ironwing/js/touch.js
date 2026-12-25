@@ -28,7 +28,7 @@
   const setThr = e => { const r = th.getBoundingClientRect(); const v = IW.clamp(1 - (e.clientY - r.top - 6) / (r.height - 12), 0, 1); I.throttle = v; fill.style.height = Math.max(8, v * 100) + '%'; };
   th.addEventListener('pointerdown', e => { e.preventDefault(); tid = e.pointerId; th.setPointerCapture(tid); setThr(e); });
   th.addEventListener('pointermove', e => { if (e.pointerId === tid) setThr(e); });
-  th.addEventListener('pointerup', e => { if (e.pointerId === tid) tid = null; });
+  for (const k of ['pointerup', 'pointercancel', 'lostpointercapture']) th.addEventListener(k, e => { if (e.pointerId === tid) tid = null; });
   TC.syncThrottle = function () { if (!IW.touch) return; I.throttle = IW.player.throttle; fill.style.height = Math.max(8, IW.player.throttle * 100) + '%'; };
   // buttons
   function hold(id, act) {

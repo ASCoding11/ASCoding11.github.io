@@ -86,12 +86,13 @@
   }
   app.pause = function () {
     if (state !== 'play') return;
-    state = 'paused'; IW.input.clear(); IW.input.unlock(); IW.audio.silence();
+    state = 'paused'; IW.input.clear(); IW.touchUI.reset();      // (a finger the phone never says was lifted)
+    IW.input.unlock(); IW.audio.silence();
     const a = M.objs.filter(o => o.state === 'active' && !o.optional)[0];
     $('pauseObj').textContent = a ? a.text : ''; $('pCp').hidden = !M.cp;
     UI.show('pause');
   };
-  app.resume = function () { if (state !== 'paused') return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (ending && ending.due) { finish(); return; } if (!IW.touch) IW.input.requestLock(); };
+  app.resume = function () { if (state !== 'paused' || W.lost) return; UI.hideAll(); state = 'play'; document.body.classList.add('playing'); acc = 0; if (ending && ending.due) { finish(); return; } if (!IW.touch) IW.input.requestLock(); };
   app.toMenu = function () { state = 'menu'; ending = null; $('fade').style.opacity = 0; IW.hud.show(false); IW.input.unlock(); IW.audio.silence(); backdrop(); };
   app.quit = function () { M.bank(); app.toMenu(); UI.campaign(); };
   IW.on('escape', () => {
@@ -104,7 +105,8 @@
   });
   IW.on('pausekey', () => { if (state === 'paused' && UI.cur === 'pause') app.resume(); });      // (P again: it resumes, as Esc does)
   // the graphics card was reset: the game waits in the pause menu, and carries on once the picture is back (world.js)
-  IW.on('gfxlost', () => app.pause());
+  IW.on('gfxlost', () => { app.pause(); $('pResume').disabled = true; });
+  IW.on('gfxback', () => { $('pResume').disabled = false; });
   IW.on('lostlock', () => { if (state === 'play' && !IW.touch && !IW.test) app.pause(); });
   // the results or the failed screen, a moment after the mission ends. Paused in that moment, it waits and comes on Resume
   let ending = null;
@@ -140,7 +142,7 @@
     IW.fx.frame(dt);
     if (IW.locker) IW.locker.frame(dt);
     W.frame(dt, P.render);
-    IW.hud.frame(dt);
+    IW.hud.frame(IW.touchUI.blocked ? 0 : dt);      // (under the "turn your phone" card the first order waits as well)
     IW.touchUI.frame();
     W.draw(dt);
   }
@@ -158,7 +160,7 @@
     requestAnimationFrame(frame);
     if (loopPaused) return;
     const dt = Math.min(0.1, (now - (last || now)) / 1000); last = now;
-    IW.music.frame();
+    IW.music.frame(); if (W.lost) return;      // (no picture: a film, and everything else, waits for it)
     if (state === 'play') {
       acc += IW.touchUI.blocked ? 0 : dt; let n = 0;
       while (acc >= STEP && n < 6) { simulate(STEP); acc -= STEP; n++; if (state !== 'play') break; }

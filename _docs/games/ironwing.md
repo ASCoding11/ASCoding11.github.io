@@ -588,3 +588,11 @@ part of the aircraft. The "turn your phone" card is up during flight only. A lin
 `IW.byTouch('... (G)', '... tap Gear ...')`, and whatever shows it asks `IW.words(line)`; on the page, `.nt` shows
 only with keys and a mouse and `.ot` only by touch (Controls has a list for each). There is no blood: aircraft are
 shot down and ships sunk, and their crews are gone from the model the moment that happens.
+
+**Phones and interruptions (24 December 2026).** Sound comes back at the next touch whatever the phone calls the pause (an
+iPhone says `interrupted` after a call). Pause lets go of both thumbs (`IW.touchUI.reset()`), and the throttle lets go when
+the phone takes a touch away. When the graphics are lost the mission waits, Resume is off until they are back (`W.lost`),
+and the message has a Reload button. The radar's place is worked out from where the Pause button really is (`pauseX`), so a
+notch moves both. No text on the canvas goes under 11 px. On Low by touch the canvas is drawn at 1.5 with no blurred
+shadows. The daily flight's clock cannot fail it after it is won. How to brake is said by touch too: pull the throttle bar
+all the way down. `tests/play.js away` checks this.
