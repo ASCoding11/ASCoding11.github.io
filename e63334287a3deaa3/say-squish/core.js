@@ -277,7 +277,7 @@
   }
   // one person's own thumb, on their own phone, among the others as this phone draws them. Nobody else is changed: what happens to them is for the phone running the match to say
   function solo(S, i, input) {
-    var p = S.ps[i], k, q, b; S.ev.length = 0; thumb(p, input); move(S, p); if (p.off) return;
+    var p = S.ps[i], k, q, b; S.ev.length = 0; if (p.off) { p.off = Math.max(0.02, p.off - DT); return; } thumb(p, input); move(S, p); // off the stage: only the runner says when you are back, and where
     for (k = 0; k < S.n; k++) {
       q = S.ps[k]; if (q === p || q.off) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.y > q.y + high(q) || q.y > p.y + high(p)) continue;
       if (p.air && !q.air && p.y > 0.45) { if (p.vy > 0) continue; if (p.y < 1 && !p.used && !q.safe) { p.used = true; p.vy = 3.8; continue; } } if (q.air && q.y > 0.45) continue;

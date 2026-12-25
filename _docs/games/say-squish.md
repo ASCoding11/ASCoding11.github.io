@@ -52,7 +52,9 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 
 - One phone runs the show and says so in its `g` (settings and when it took over); the rest follow it. If it goes
   quiet for 3.5 s, or its page is put away, whoever has been there longest carries on from the last thing it heard.
-  If two say they run it, the one who took over last does.
+  If two say they run it, one with a show going beats one without, then the one who took over last. Somebody new
+  waits up to 6 s to hear from the runner before running anything (`grace`), or a joiner could wipe out a show.
+- "Play with friends" looks for a code nobody is using (`create`).
 - A seat whose phone is silent for 4 s, or put away, is played by a bot until it is back. A friend who comes in the
   middle takes a bot's seat at once. The same phone gets its own seat and points back.
 - Your own bean moves on your phone straight away and is nudged to where the runner has it (`mend`); the others are

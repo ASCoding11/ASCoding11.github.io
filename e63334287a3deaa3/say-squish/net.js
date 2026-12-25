@@ -4,15 +4,16 @@
  *
  * Whoever has been in the room longest runs the show, and says so (g); everybody else follows it. If the runner's phone goes quiet for 3.5 s, or its page is put
  * away, the one who has been there longest carries on from the last thing it heard, scores and all. If two say they run it (one had lost the Wi-Fi and is back),
- * the one who took over last does, because the others have been following that one.
+ * the one with a show going does, and of two of those the one who took over last, because the others have been following that one. Somebody new never takes over
+ * before hearing from the runner (grace).
  * A node: n name, c colour, x z h (where you stand; the rules want them), ts, j when you came in, l look, i your thumb "mx,mz,hops,number", k the card you have
- * tapped Ready on, a 1 while your page is put away. The runner's node also has g the room's settings and when it took over, s the show (SQShow.packShow), b where everybody is
+ * tapped Ready on, a 1 while your page is put away. The runner's node also has g the room's settings, when it took over and whether a show is going, s the show (SQShow.packShow), b where everybody is
  * (SQ.pack, then # and the last thumb number it used from each seat), p the last photo. Each update stays far under the relay's 4 KB.
  * Your own person moves on your own phone at once (SQ.solo) and is nudged to where the runner has them; the others are shown a moment in the past (netsmooth.js).
  */
 (function (G) {
   'use strict';
-  var SQ = G.SQ, Sh = G.SQShow, MAXP = 8, SEND = 66, FRESH = 9000, HOSTFRESH = 3500, SDK = 'https://www.gstatic.com/firebasejs/10.12.2/', BLOCKED = 'Can\'t reach the game server. Check the Wi-Fi and try again.';
+  var SQ = G.SQ, Sh = G.SQShow, MAXP = 8, SEND = 66, FRESH = 9000, HOSTFRESH = 3500, LIVE = 1e14, SDK = 'https://www.gstatic.com/firebasejs/10.12.2/', BLOCKED = 'Can\'t reach the game server. Check the Wi-Fi and try again.';
   // the same project and database rules as every other game on the site
   var CONFIG = { apiKey: 'AIzaSyDZD_Ku8cixteXfwkDYzGv3GKiZFF8sRSM', authDomain: 'rumblekarts.firebaseapp.com', databaseURL: 'https://rumblekarts-default-rtdb.firebaseio.com', projectId: 'rumblekarts', storageBucket: 'rumblekarts.firebasestorage.app', messagingSenderId: '910009166464', appId: '1:910009166464:web:cb0f8872c8f06749fc9465' };
   var WORDS = ['mop', 'fig', 'pea', 'bun', 'sock', 'jam', 'wig', 'plum', 'toast', 'duck', 'crumb', 'pickle', 'noodle', 'custard'];
@@ -37,9 +38,13 @@
     },
     // anything that goes wrong on the way in is said in our own words
     join: function (c) { return N.enter(c).catch(function (e) { throw e && e.ours ? e : new Error(BLOCKED); }); },
+    // a room of your own: a code that nobody is using
+    create: function () { return (async function () { await N.init(); for (var i = 0; i < 6; i++) { var c = newCode(); if (!(await N.count(c)).n) return c; } throw new Error(BLOCKED); })().catch(function () { throw new Error(BLOCKED); }).then(N.join); },
+    // how many others are in a room, and how many of them were heard from just now
+    count: async function (c) { var s = await within(N.db.ref('rooms/sq-' + c + '/players').once('value'), 12000), k = { n: 0, near: 0 }; s.forEach(function (q) { var v = q.val(), t = v && N.now() - (+v.ts || 0); if (q.key === N.uid || !v) return; if (t < FRESH) k.n++; if (t < HOSTFRESH) k.near++; }); return k; },
     enter: async function (c) {
-      N.leave(); await N.init(); var path = 'rooms/sq-' + c + '/players', s = await within(N.db.ref(path).once('value'), 12000), n = 0; s.forEach(function (q) { var v = q.val(); if (q.key !== N.uid && v && N.now() - (+v.ts || 0) < FRESH) n++; }); if (n >= MAXP) throw Object.assign(new Error('That room is full. Eight is the most.'), { ours: true });
-      N.room = c; N.others.clear(); N.host = false; N.hostId = null; N.sent = {}; N.fullT = N.sendT = 0; N.ready = 0; N.away = document.hidden; N.elT = N.now() + (n ? 6000 : 150); N.j = Math.round(N.now()); N.G = null; N.sTxt = N.bTxt = N.pTxt = null; N.out = {}; N.newest = null; N.seen = new Map(); N.hist = [];
+      N.leave(); await N.init(); var path = 'rooms/sq-' + c + '/players', k = await N.count(c); if (k.n >= MAXP) throw Object.assign(new Error('That room is full. Eight is the most.'), { ours: true });
+      N.room = c; N.others.clear(); N.host = false; N.hostId = null; N.sent = {}; N.fullT = N.sendT = 0; N.ready = 0; N.away = document.hidden; N.elT = N.grace = N.now() + (k.near ? 6000 : 150); N.j = Math.round(N.now()); N.G = null; N.sTxt = N.bTxt = N.pTxt = null; N.out = {}; N.newest = null; N.seen = new Map(); N.hist = [];
       N.ref = N.db.ref(path + '/' + N.uid); N.all = N.db.ref(path); await within(N.ref.set(N.base()), 12000); N.ref.onDisconnect().remove();
       var up = function (s) { if (s.key !== N.uid) N.node(s.key, s.val()); }; N.all.on('child_added', up); N.all.on('child_changed', up); N.all.on('child_removed', function (s) { if (s.key === N.uid) N.again(); else { N.others.delete(s.key); N.elect(); } });
     },
@@ -52,11 +57,11 @@
     // ------------------------------------------------------------------ hearing from the others
     node: function (uid, v) {
       if (!v || typeof v.ts !== 'number') return; var o = N.others.get(uid), i = String(v.i || '').split(',').map(Number), fresh = !o; if (!o) { o = { uid: uid }; N.others.set(uid, o); }
-      if (v.ts !== o.ts) o.at = performance.now(); o.ts = v.ts; o.name = clean(v.n); o.look = Math.abs(v.l | 0) % 8; o.j = +v.j || v.ts; o.k = +v.k || 0; o.a = !!v.a; o.mx = SQ.clamp((i[0] || 0) / 50, -1, 1); o.mz = SQ.clamp((i[1] || 0) / 50, -1, 1); o.hops = i[2] | 0; o.q = i[3] | 0; o.v = v.s || v.g ? v : null; o.tk = v.g ? +String(v.g).split(',')[2] || 1 : 0;
+      if (v.ts !== o.ts) o.at = performance.now(); o.ts = v.ts; o.name = clean(v.n); o.look = Math.abs(v.l | 0) % 8; o.j = +v.j || v.ts; o.k = +v.k || 0; o.a = !!v.a; o.mx = SQ.clamp((i[0] || 0) / 50, -1, 1); o.mz = SQ.clamp((i[1] || 0) / 50, -1, 1); o.hops = i[2] | 0; o.q = i[3] | 0; o.v = v.s || v.g ? v : null; i = String(v.g || '').split(','); o.tk = v.g ? (+i[2] || 1) + (i[3] === '1' ? LIVE : 0) : 0;
       if (fresh || uid === N.hostId && (!o.tk || o.a) || N.host && o.tk) N.elect(); if (uid === N.hostId && !N.host) N.follow(v); if (fresh) Game.people();
     },
     elect: function () {
-      if (!N.ref) return; var t = N.now(), live = !!(Game.M && Game.M.ph !== 'end'), best = null, top = 0; N.people().forEach(function (o) { if (!o.me && t - o.ts > HOSTFRESH || live && o.a) return; var k = o.me ? N.host ? N.tk : 0 : o.tk; if (!best || k > top) { best = o; top = k; } }); var id = best ? best.uid : N.uid; if (id === N.hostId) return;
+      if (!N.ref) return; var t = N.now(), live = !!(Game.M && Game.M.ph !== 'end'), best = null, top = 0; N.people().forEach(function (o) { if (!o.me && t - o.ts > HOSTFRESH || live && o.a) return; var k = o.me ? N.host ? N.tk + (live ? LIVE : 0) : 0 : o.tk; if (!best || k > top) { best = o; top = k; } }); var id = best ? best.uid : N.uid; if (id === N.hostId || id === N.uid && !N.host && t < N.grace) return;
       N.hostId = id; if (id === N.uid) N.take(); else { if (N.host) { N.host = false; N.sent = {}; N.ref.update({ s: null, b: null, p: null, g: null }).catch(function () {}); } N.sTxt = N.bTxt = null; N.newest = null; N.snaps = []; N.hist = []; N.lag = G.NetSmooth.lag({ start: 110 }); var o = N.others.get(id); if (o && o.v) N.follow(o.v); } Game.people();
     },
     // the show is ours to run now
@@ -124,7 +129,7 @@
     },
     send: function () {
       if (!N.ref) return; var u = N.base(), now = u.ts, M = Game.M, k, o = N.out || {};
-      if (N.host) { u.g = N.set.r + ',' + N.set.f + ',' + N.tk; if (M) { if (!N.sent.s || now > (N.showT || 0) || M.seats.map(function (s) { return s.uid + s.bot; }).join() !== N.seatTxt) { N.showT = now + 1500; N.seatTxt = M.seats.map(function (s) { return s.uid + s.bot; }).join(); u.s = Sh.packShow(M); } if (M.ph === 'play' && M.S) u.b = SQ.pack(M.S) + '#' + M.seats.map(function (s) { var q = N.others.get(s.uid); return q && !s.bot ? (q.q + Math.min(30, Math.round((performance.now() - q.at) * 0.06))).toString(36) : ''; }).join(','); if (o.p) u.p = o.p; N.out = {}; } else u.s = null; }
+      if (N.host) { u.g = N.set.r + ',' + N.set.f + ',' + N.tk + ',' + (M && M.ph !== 'end' ? 1 : 0); if (M) { if (!N.sent.s || now > (N.showT || 0) || M.seats.map(function (s) { return s.uid + s.bot; }).join() !== N.seatTxt) { N.showT = now + 1500; N.seatTxt = M.seats.map(function (s) { return s.uid + s.bot; }).join(); u.s = Sh.packShow(M); } if (M.ph === 'play' && M.S) u.b = SQ.pack(M.S) + '#' + M.seats.map(function (s) { var q = N.others.get(s.uid); return q && !s.bot ? (q.q + Math.min(30, Math.round((performance.now() - q.at) * 0.06))).toString(36) : ''; }).join(','); if (o.p) u.p = o.p; N.out = {}; } else u.s = null; }
       // only what changed; everything every 3 s, in case the server dropped us while the Wi-Fi was away
       var keep = {}; for (k in u) keep[k] = u[k]; if (now > N.fullT) { N.fullT = now + 3000; if (N.host && M) { u.s = u.s || N.sent.s || Sh.packShow(M); if (N.last) u.p = N.last; } } else for (k in u) if (k !== 'ts' && N.sent[k] === u[k]) delete u[k]; for (k in keep) N.sent[k] = keep[k]; if (u.s) N.sent.s = u.s;
       var z = JSON.stringify(u).length; N.stats.b++; N.stats.big = Math.max(N.stats.big, z); N.ref.update(u).catch(function () { N.again(); });
