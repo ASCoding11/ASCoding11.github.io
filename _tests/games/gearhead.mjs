@@ -54,9 +54,20 @@ export default {
       for (let i = 0; i < 2; i++) await t.drag(100, 360, 1180, 360, 1500); // all the way round, twice
       t.same(await S(t, () => window.__links), 0, 'shaders built after pressing play');
     } },
+    // the narrow menu beside the car being painted: a mouse can't swipe a row of tabs, so none may be out of sight
+    'every menu tab can be clicked beside the car being painted': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      await S(t, () => { ['custom', 'resto', 'deal'].forEach(id => { Gearhead.state.built[id] = 1; }); Gearhead.state.stats.serve = 50; Gearhead.state.life = 1e9; });
+      await panel(t, 'cust'); await t.run(300);
+      t.same(await S(t, () => document.querySelector('#panel').classList.contains('look')), true, 'the menu stands beside the car');
+      const out = await S(t, () => { const r = document.querySelector('#tabs').getBoundingClientRect(); return [...document.querySelectorAll('#tabs [data-tab]')].filter(b => { const q = b.getBoundingClientRect(); return q.width && (q.right > r.right + 1 || q.left < r.left - 1); }).map(b => b.dataset.tab); });
+      t.same(out.join(), '', 'tabs out of sight');
+      t.check(await S(t, () => [...document.querySelectorAll('#tabs [data-tab]')].filter(b => b.offsetWidth).length) >= 8, 'too few tabs to tell');
+    } },
   },
   breaks: [
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, scene, camera);', put: '', test: 'looking round for the first time never stops the picture' },
+    { name: 'the paint menu hides tabs again', file: 'index.html', find: '#panel.look #tabs{flex-wrap:wrap;overflow:visible;', put: '#panel.look #tabs{', test: 'every menu tab can be clicked beside the car being painted' },
     { name: 'your own work goes to the register', file: 'js/core.js', find: "earn(pay, 'service', byMe ? 'hand' : 'till');", put: "earn(pay, 'service', 'till');", test: 'fixing a car by hand pays you, the mechanic’s work waits in the register' },
     { name: 'the Use button is dead', file: 'js/game.js', find: "if (id === 'tAct') { ePressed = true; eHeld = true; }", put: '', test: 'fixing a car by hand pays you, the mechanic’s work waits in the register', size: 'phone' },
     { name: 'pads are free', file: 'js/core.js', find: 'S.cash -= c; return true; }', put: 'return true; }', test: 'a pad takes its price once, and stays built' },
