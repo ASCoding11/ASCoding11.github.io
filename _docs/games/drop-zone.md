@@ -555,13 +555,6 @@ into a ceiling and end inside a building's outer wall. A ramp may go over someth
 building's own walls still do. Walls are drawn 2 cm low so their tops don't show through the floor above. A page on version 6
 doesn't share matches with one on 7.
 
-**Which ramp you get (December 2026):** `playerBuildSpec` only picks the piece, so none of this is a rule and the map version
-stays. On a ramp already (`rampUnderfoot`), the next one joins its top. It used to round your height down when you were low on a
-ramp, so running up also built a ramp a level too low at every step, at double the scrap. From the bare ground, `rampMeets`
-walks ahead over the land and asks whether you would end up on the ramp (a foot more than a step up, one over your head and a
-cliff all say no); if not, `rampNear` looks for one you would: the one leading up to that foot, or the next one up the hill.
-What is left out of reach is mostly cliffs, and land where every lower ramp would be buried (`landOk`).
-
 **Bots on the land:** `buildNav()` cuts the island into 4 m cells and closes the ones that are cliff, inside a
 building, or filled by a boulder, the dam's wall or the foot of a stair; when the straight line to a goal crosses a
 closed cell (`landClear`), `landPath()` finds a way round (A*, run only when a bot picks a goal) and hands back a
