@@ -111,8 +111,8 @@
     if (note) { $('flag').textContent = note; $('flag').hidden = false; }
     // The mark beside the title: complete when the script found nothing to tidy (no tour step or named file gone missing).
     var gaps = (map.gaps || []).length, done = $('done'); sampleMap = !!note;
-    done.textContent = note ? 'Sample' : gaps ? plural(gaps, 'thing') + ' to tidy' : '\u2713 Complete';
-    done.className = 'done' + (note || gaps ? ' warn' : ''); done.hidden = false;
+    done.textContent = gaps ? plural(gaps, 'thing') + ' to tidy' : '\u2713 Complete';   // (the sample shows the mark as the real map does; its amber bar says it is made up)
+    done.className = 'done' + (gaps ? ' warn' : ''); done.hidden = false;
     $('tour').hidden = !(map.tour && map.tour.length);
     draw(); show(null);
     var t, again = function () { clearTimeout(t); t = setTimeout(draw, 80); };
