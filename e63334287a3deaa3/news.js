@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.226.1', title: 'Deepword: 15 tough questions swapped for fun ones', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '15 questions hardly anyone could answer, like chess openings and maths theorems, are now about things you know: a superhero\'s gear, a school gym, a science museum, a desert.',
+      'Each new question takes 230 to 480 answers, plus common misspellings.']},
+    {date: '2026-12-24', version: '2.226', title: 'Long Hunt: play with a controller', kind: 'feature',
+     tags: ['Long Hunt'], items: [
+      'Hold the left trigger to raise the scope, and push the left stick to zoom while you aim',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.225.2', title: 'Updraft: tap and climb, without the long wait', kind: 'fix',
      tags: ['Updraft'], items: [
       'The game opens much sooner on phones: the tower builds itself from the street up while you start climbing.',

@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: 15 tough questions swapped for fun ones": "Deepword: 15 preguntas difíciles cambiadas por otras divertidas",
+    "Deepword": "Deepword",
+    "15 questions hardly anyone could answer, like chess openings and maths theorems, are now about things you know: a superhero's gear, a school gym, a science museum, a desert.": "15 preguntas que casi nadie podía responder, como aperturas de ajedrez y teoremas, ahora tratan de cosas que conoces: el equipo de un superhéroe, un gimnasio escolar, un museo de ciencias, un desierto.",
+    "Each new question takes 230 to 480 answers, plus common misspellings.": "Cada pregunta nueva acepta entre 230 y 480 respuestas, además de los errores de escritura comunes.",
+    "Long Hunt: play with a controller": "Long Hunt: juega con un control",
+    "Long Hunt": "Long Hunt",
+    "Hold the left trigger to raise the scope, and push the left stick to zoom while you aim": "Mantén el gatillo izquierdo para subir la mira y empuja la palanca izquierda para acercar mientras apuntas",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Updraft: tap and climb, without the long wait": "Updraft: toca y sube, sin la espera larga",
     "Updraft": "Updraft",
     "The game opens much sooner on phones: the tower builds itself from the street up while you start climbing.": "El juego abre mucho antes en los teléfonos: la torre se construye desde la calle hacia arriba mientras empiezas a subir.",
