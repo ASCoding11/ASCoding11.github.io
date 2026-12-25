@@ -276,7 +276,11 @@ moved to Low and stays there (`SET.slow`, cleared by picking Automatic again in 
 round (leaderboard.js); the leaderboard button sits inside the title screen (`data-board-in`).
 
 **Phones:** `body.touch` (set from a coarse pointer or the first touch) shows the Swing button and aim arrows; the
-bottom bar wraps in portrait and stays on one row sideways. **Looks:** `locker.js` (`window.GolfLooks`) draws every
+bottom bar wraps in portrait and stays on one row sideways. The line under the meter names keys, so touch hides it and
+`meterUI` writes the steps into the line above the meter instead (3 taps, then POWER at the gold mark, then STRIKE on
+the white line); a swing nobody finished says "Too late". Upright, `addressCam` tips the view down so the ball stands
+clear above the bottom bar. New round, Practice and the end of a round keep their buttons pinned to the bottom of the
+panel, the title fits a sideways phone, and How to play has a touch wording (`.tc`) beside the keys (`.kb`). **Looks:** `locker.js` (`window.GolfLooks`) draws every
 item in `../shop/catalog/fairwild.js` (15 outfits, 15 balls, 10 club sets, 10 bags and 10 ball trails) and opens the
 game's Locker (the Locker button on the title screen, from `../lockerkit.js`; captains only while payments are off).
 It builds with the golfer's own shape kit, handed over as `golfer.userData.kit`, and paints cloth, leather and metal
