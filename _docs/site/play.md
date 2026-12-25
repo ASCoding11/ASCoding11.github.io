@@ -26,7 +26,11 @@ the ones here and has a "See every game" button, which opens the whole Back Room
 here for a game that is only there (sudoku, the daily puzzles) said no games match and led nowhere. It is a button
 made by the script, not a link, like the home page's, and names no other company's game. The pages never name the
 Back Room folder: each
-Play button goes to the game's typed address (`/<slug>`, which must be in the `GO` list in `404.html`). They load
+Play button goes to `/#play=<word>`, which is where `404.html` sends the game's typed address (`/<slug>`), so the home
+page opens the game and the address bar still ends up as `ascoding11.com/<name>`. The buttons used to link to the typed
+address itself, which answers with a 404 status before it forwards, so search engines saw a link to a missing page on
+every game's page (changed December 2026). The script reads `GO` and `OLD` from `404.html` for the word (an old slug
+such as `driftfall` becomes `drop-zone`) and stops if a slug isn't there. They load
 `pages.css`, are indexed, and every address is in `sitemap.xml` and `_routes.json` (so `functions/_middleware.js`
 points their canonical links at ascoding11.com and adds the AdSense site code). The Back Room itself is still
 noindex. Only original games belong here (no secret or preview games, nothing made from another game's characters or
