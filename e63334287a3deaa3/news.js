@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.43', title: 'Football puzzles: the arrow keys pick the right player', kind: 'fix',
+     tags: ['Football puzzles'], items: [
+      'Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.']},
     {date: '2026-12-25', version: '2.230.42', title: 'Geometry Run: the results always come', kind: 'fix',
      tags: ['Geometry Run'], items: [
       'Pausing right after you finish a level no longer freezes the game. The results come up every time.']},

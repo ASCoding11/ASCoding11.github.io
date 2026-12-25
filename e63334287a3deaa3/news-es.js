@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Football puzzles: the arrow keys pick the right player": "Puzles de fútbol: las flechas eligen al jugador correcto",
+    "Choose a name with the arrow keys and press Enter, and that player is your guess. Before, typing “Ronaldo” always guessed Cristiano Ronaldo.": "Elige un nombre con las flechas y pulsa Enter, y ese jugador es tu intento. Antes, al escribir “Ronaldo” siempre salía Cristiano Ronaldo.",
+    "Football puzzles": "Football puzzles",
     "Geometry Run: the results always come": "Geometry Run: los resultados siempre llegan",
     "Pausing right after you finish a level no longer freezes the game. The results come up every time.": "Pausar justo después de terminar un nivel ya no congela el juego. Los resultados aparecen siempre.",
     "Geometry Run": "Geometry Run",
