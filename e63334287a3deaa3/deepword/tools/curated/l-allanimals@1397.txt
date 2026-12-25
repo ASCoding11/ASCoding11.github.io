@@ -37,3 +37,6 @@ ringed seal
 weddell seal
 sewellel
 american kestrel
+
+[drop]
+wolf

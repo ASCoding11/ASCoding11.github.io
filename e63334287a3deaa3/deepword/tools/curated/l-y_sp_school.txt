@@ -209,6 +209,16 @@ lacrosse|lax
 weightlifting|lifting
 football|tackle football
 cross country|x country
+golf|glof
+rugby|rugbie|rgby
+hockey|hockie
+wrestling|restling
+cricket|kricket
+track|trak
+chess|chss
+gymnastics|jimnastics
+dance|danceing
+football|futball
 
 [drop]
 hockey|field hockey

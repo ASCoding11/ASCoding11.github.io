@@ -318,6 +318,8 @@ Squidina Star|patricks sister squidina
 Sherm SquarePants|sherm
 Monty P. Moneybags|mr moneybags
 mystery|seahorse|the seahorse
+pearl|purl
+karen|caren
 
 [drop]
 # Doubles: the same fish under a second name (the name is kept as a spelling above).

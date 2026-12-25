@@ -1,5 +1,5 @@
 list: y_cookiemade
-# Name a food or treat made with cookies, brownies or cookie dough
+# Name a treat with pieces of cookie, brownie or cookie dough in it
 
 [said]
 cookies and cream ice cream
@@ -35,6 +35,44 @@ ben & jerry's
 pie crust
 gingerbread house
 --- 30
+Oreo ice cream
+oreo
+ice cream cake
+cookie milkshake
+whoopie pie
+mud pie
+brownie a la mode
+oreo brownies
+cookie pizza
+cookie bars
+oreo pudding
+brownie cake
+cookie dough bites
+hot fudge brownie
+cookies and cream milkshake
+cookies and cream cake
+Cake pops
+brownie bites
+moon pie
+Brownie milkshake
+Biscoff
+cookie dough truffles
+oreo o's
+cookie pie
+Cookie dough cake
+brownie parfait
+brownie cheesecake
+oreo donut
+Milkshake
+Ice cream sundae
+cookie sundae
+cookies and cream cupcakes
+Oatmeal cream pie
+cookies and cream cheesecake
+cookie dough blizzard
+Brownie pie
+chocolate covered oreos
+Cookie dough balls
 
 [gem]
 grasshopper pie
@@ -47,62 +85,40 @@ key lime pie
 icebox pie
 
 [add]
-Brownie pie
+Brownie pie|brownie bottom pie|brownie mud pie
 Brownie trifle
 Brownie truffles
 Brownie cake pops
 Brownie bread pudding
 Brownie waffles
 Brownie pancakes
-Brownie cookies
-Brownie milkshake
+Brownie cookies|brownie batter cookies|brownie cookie sandwich
+Brownie milkshake|brownie batter milkshake
 Brownie frappuccino
 Brownie ice cream sandwich
 Brownie s'mores bars
-Brownie bottom cheesecake
-Brownie bottom pie
-Brownie mousse cake
-Brownie torte
 Brownie tiramisu
-Brownie trifle cups
-Brownie cupcakes
+Brownie cupcakes|brownie batter cupcakes
 Brownie fries
-Brownie pops
-Brownie crust pizza
-Brownie bowl
-Brownie cookie sandwich
+Brownie pops|brownie pop|brownie on stick
+Brownie bowl|brownie ice cream bowl
 Brownie cobbler
 Brownie lasagna
-Brownie mud pie
-Brownie skillet
-Brownie sundae cups
-Brownie batter ice cream
-Brownie batter milkshake
-Brownie batter cookies
-Brownie batter fudge
-Brownie batter cupcakes
-Brownie batter cheesecake
-Chocolate fudge brownie ice cream
+Brownie skillet|skillet brownie
 Half Baked|half baked ice cream
-Chocolate chip cookie dough Ben and Jerry's
 Milk and Cookies ice cream
-Cookie Dough Core
-Brownie Batter Core
 Blondie sundae
 Cookie dough pie
-Cookie dough cheesecake
-Cookie dough cake
-Cookie dough truffle cake
+Cookie dough cheesecake|chocolate chip cookie dough cheesecake|cheesecake factory chocolate chip cookie dough cheesecake
+Cookie dough cake|cookie dough truffle cake
 Cookie dough stuffed cookies
 Cookie dough stuffed brownies
 Cookie dough cake pops
 Cookie dough ice cream sandwich
 Cookie dough frosting
 Cookie dough popsicles
-Cookie dough protein balls
-Cookie dough energy bites
-Cookie dough pancakes
-Cookie dough waffles
+Cookie dough protein balls|cookie dough energy bites
+Cookie dough pancakes|cookie dough waffles
 Cookie dough cinnamon rolls
 Cookie dough croissant
 Cookie dough french toast
@@ -111,240 +127,107 @@ Cookie dough parfait
 Cookie dough trifle
 Cookie dough sundae
 Cookie dough quesadilla
-Cookie dough egg rolls
+Cookie dough egg rolls|chocolate chip cookie dough egg rolls
 Cookie dough dumplings
 Cookie dough calzone
 Cookie dough pizza
 Cookie dough s'mores
 Cookie dough bark
-Cookie dough oreos
-Cookie dough stuffed oreos
-Cookie Dough Bites candy
-Cookie dough protein bar
-Cookie dough Quest bar
-Cookie dough Clif bar
-Cookie dough yogurt
-Cookie dough Greek yogurt
-Cookie dough frozen yogurt
+Cookie dough oreos|cookie dough stuffed oreos
+Cookie dough protein bar|cookie dough quest bar|cookie dough clif bar
+Cookie dough yogurt|cookie dough greek yogurt|cookie dough frozen yogurt
 Cookie dough overnight oats
 Cookie dough smoothie
 Cookie dough cereal
-Cookie Crisp cereal
-Oreo O's cereal
 Cookie shot
-Milk and cookie shots
-Cookie bowl
-Cookie cups with ice cream
-Cookie crust pie
-Cookie crust cheesecake
+Cookie bowl|ice cream cookie bowl
 Oreo crust
-Oreo pie crust
 Graham cracker crust
-Nilla wafer crust
-Chocolate wafer crust
-Vanilla wafer pie crust
-Gingersnap crust
-Shortbread crust
-Biscoff crust
-Banana pudding with Nilla wafers
-Magnolia Bakery banana pudding
-Chessmen banana pudding
-Oreo banana pudding
+Oreo banana pudding|golden oreo banana pudding
 Dirt cups|dirt pudding cups
-Worms in dirt
-Graveyard dirt cake
-Mud cups
 Oreo truffles
 Oreo cake pops
-Oreo cookie balls
 Oreo stuffed cookies
 Oreo stuffed brownies
-Oreo cookie dough
 Oreo blondies
-Oreo cheesecake bars
-Oreo cheesecake cupcakes
 Oreo ice cream cake
 Oreo ice cream sandwich
 Oreo fluff
-Oreo dessert lasagna
-Oreo icebox cake
-Oreo delight
-Oreo dream dessert
-Oreo poke cake
-Oreo mug cake
-Oreo frappuccino
+Oreo dessert lasagna|oreo lasagna|oreo lasagne
 Oreo shake
-Oreo smoothie
 Oreo hot chocolate
 Oreo waffles
 Oreo french toast
 Oreo crepes
 Oreo pizza
 Oreo s'mores
-Oreo fudge brownies
-Oreo cookie bark
 Oreo popcorn
-Oreo Rice Krispies
 Oreo puppy chow
 Oreo Blizzard
 Oreo McFlurry
 Oreo Frosty
-Oreo Sonic Blast
-Cookies and cream milkshake Chick-fil-A
-Oreo Thins
-Oreo cookie cake
-Oreo mousse cake
-Oreo tiramisu
-Oreo trifle
+Oreo Sonic Blast|sonic oreo blast
 Oreo eclair
 Oreo macarons
 Oreo cannoli
-Oreo cupcakes with oreo frosting
-Oreo frosting
-Oreo buttercream
+Oreo frosting|oreo buttercream
 Oreo whipped cream
-Oreo pudding pie
-Oreo cream pie
-Oreo tart
-Oreo cheesecake pie
-Oreo cheesecake brownies
 Oreo crumble
 Oreo crumbs
-Oreo dirt pie
-Oreo stuffed pancakes
 Deep fried Oreo
-Chocolate covered Oreo pops
-Oreo pops
-Oreo turkey cookies
-Oreo spiders
-Oreo owls
-Oreo bats
-Oreo mummies
-Oreo snowmen
-Oreo reindeer
-Oreo penguins
-Oreo truffle balls
+Oreo pops|oreo snowmen|oreo reindeer|oreo penguins|oreo owls|oreo bats|oreo mummies|oreo spiders|oreo turkey cookies
 Oreo cookie butter
-Oreo Ice cream bar
-Klondike Oreo bar
-Oreo Good Humor bar
 Good Humor cookies and cream bar
-Good Humor strawberry shortcake bar
-Cookie ice cream sandwich bar
-Nestle Toll House ice cream sandwich
-Toll House cookie dough
-Toll House pie
-Toll House bars
-Chocolate chip cookie bars
-Chocolate chip cookie pie
-Chocolate chip cookie cheesecake
+Good Humor strawberry shortcake bar|strawberry shortcake bar|strawberry shortcake ice cream bar
 Chocolate chip cookie cupcakes
-Chocolate chip cookie pizza
-Chocolate chip cookie skillet
-Chocolate chip cookie sundae
-Chocolate chip cookie ice cream sandwich
-Chocolate chip cookie milkshake
-Chocolate chip cookie pancakes
-Chocolate chip cookie waffles
-Chocolate chip cookie dough cheesecake
-Cookie cake with frosting
-Great American Cookies cookie cake
-Mrs. Fields cookie cake
-Insomnia Cookies cookie cake
+Chocolate chip cookie pancakes|chocolate chip cookie waffles
 Crumbl cookies and cream
-Cookie gram
 Cookie tray
-Cookie platter
-Cookie monster cupcakes
-Cookie monster ice cream
-Blue Monster ice cream
-Cookie Monster cake
-Cookie crumb topping
-Streusel cookie bars
-Seven layer bars|magic bars|hello dolly bars
+Cookie platter|plate of cookies|cookie plate
+Cookie monster ice cream|blue monster ice cream
+Cookie Monster cake|cookie monster cupcakes
+Seven layer bars|magic bars|hello dolly bars|seven layer cookie bars|hello dollies|magic cookie bars|7 layer bars|seven layer cookies|magic bar
 Nanaimo bars
 Graham cracker bars
-S'mores bars
 S'mores dip
 S'mores pie
 S'mores cupcakes
 S'mores brownies
 S'mores cookies
 S'mores ice cream
-Graham cracker pie crust
 Graham cracker toffee
 Graham cracker sandwiches
-Graham cracker eclair cake|eclair cake
+Graham cracker eclair cake|eclair cake|chocolate eclair cake
 Graham cracker pudding
-Graham cracker icebox cake
-Chocolate eclair cake
 Lemon icebox pie
 Lemon cookie pie
 Key lime pie bars
-Seven layer cookie bars
-Millionaire shortbread
-Twix bars homemade
-Tiffin
-Prince William's groom's cake
-Chocolate fridge cake
-Fridge cake|refrigerator cake
-Famous chocolate wafer icebox cake
-Chocolate wafer cookie log
-Charlotte cake
-Ladyfinger cake
-Ladyfinger trifle
-Trifle with ladyfingers
-Tiramisu cake
-Tiramisu cups
-Strawberry tiramisu
-Lemon tiramisu
-Matcha tiramisu
-Biscoff tiramisu
-Speculoos cheesecake
-Speculoos ice cream
+Millionaire shortbread|scottish millionaire shortbread|caramel shortbread|millionaires shortbread
+Fridge cake|refrigerator cake|chocolate fridge cake|tiffin|chocolate biscuit cake|prince williams grooms cake
+Ladyfinger trifle|trifle with ladyfingers
+Biscoff tiramisu|speculoos tiramisu|cookie butter tiramisu
 Speculoos spread
-Speculoos tiramisu
-Lotus Biscoff cheesecake
-Lotus cake
-Lotus milkshake
-Lotus ice cream
-Biscoff ice cream
-Biscoff milkshake
-Biscoff blondies
+Biscoff milkshake|lotus milkshake|cookie butter milkshake
+Biscoff blondies|cookie butter blondies
 Biscoff brownies
-Biscoff cookie butter cookies
-Biscoff truffles
-Biscoff Rice Krispies
-Biscoff pancakes
-Biscoff french toast
+Biscoff cookie butter cookies|cookie butter cookies|cookie butter shortbread|cookie butter biscotti
+Biscoff truffles|cookie butter truffles
+Biscoff Rice Krispies|cookie butter rice krispies
+Biscoff pancakes|cookie butter pancakes
+Biscoff french toast|cookie butter french toast
 Biscoff frappe
-Biscoff frosting
-Biscoff mug cake
-Biscoff cupcakes
-Biscoff tart
+Biscoff frosting|cookie butter frosting
+Biscoff cupcakes|cookie butter cupcakes|cookie butter muffins
 Biscoff banoffee
-Cookie butter cookies
-Cookie butter truffles
-Cookie butter Rice Krispies
-Cookie butter pancakes
-Cookie butter french toast
-Cookie butter frosting
 Gingerbread trifle
 Gingersnap ice cream sandwich
-Gingersnap crust pumpkin pie
-Pumpkin icebox cake
-Pumpkin cheesecake with gingersnap crust
+Pumpkin cheesecake with gingersnap crust|gingersnap crust pumpkin pie
 Gingerbread cheesecake
 Cookie Christmas tree
 Cookie wreath
-Cookie house
-Gingerbread village
-Gingerbread train
-Graham cracker gingerbread house
 Sugar cookie bars
 Sugar cookie cake
-Sugar cookie pizza|fruit pizza
-Fruit pizza with cookie crust
+Sugar cookie pizza|fruit pizza|fruit pizza with cookie crust
 Sugar cookie cheesecake
 Sugar cookie fudge
 Sugar cookie truffles
@@ -358,14 +241,11 @@ Peanut butter cookie ice cream sandwich
 Nutter Butter truffles
 Nutter Butter banana pudding
 Nutter Butter cheesecake
-Nutter Butter ghosts
-Nutter Butter acorns
+Nutter Butter ghosts|nutter butter acorns
 Thin Mint cheesecake
 Thin Mint brownies
 Thin Mint truffles
 Thin Mint ice cream
-Thin Mint Blizzard
-Thin Mint milkshake
 Thin Mint pie
 Samoa cheesecake
 Samoa cookie bars
@@ -375,11 +255,8 @@ Do-si-dos pie
 Girl Scout cookie ice cream
 Girl Scout cookie cereal
 Girl Scout cookie Blizzard
-Lemonades cheesecake
-Trefoil crust
 Shortbread trifle
 Shortbread cheesecake bars
-Scottish millionaire shortbread|caramel shortbread
 Biscuit tortoni
 Amaretti tart
 Amaretti cheesecake
@@ -387,111 +264,350 @@ Amaretti peaches|baked peaches with amaretti
 Amaretti semifreddo
 Biscotti tiramisu
 Biscotti cheesecake
-Biscotti crust
 Pizzelle ice cream sandwich
 Pizzelle cannoli
 Stroopwafel ice cream
 Stroopwafel milkshake
 Stroopwafel cheesecake
 Stroopwafel sundae
-Animal cracker bark
-Animal cracker fudge
-Circus animal cookie cake
-Circus animal cookie bark
-Frosted animal cracker cupcakes
-Circus animal cookie milkshake
+Animal cracker bark|circus animal cookie bark|animal cracker fudge
+Circus animal cookie cake|frosted animal cracker cupcakes
+Circus animal cookie milkshake|animal cookie milkshake
 Fig Newton bars
-Vanilla wafer cake
-Nilla wafer banana pudding
-Nilla wafer pie
+Nilla wafer pie|vanilla wafer cake
 Nilla wafer truffles
-Nilla wafer cheesecake bites
-Mini cheesecakes with vanilla wafers
-Wafer cookie cake
-Chocolate wafer cake
+Mini cheesecakes with vanilla wafers|nilla wafer cheesecake bites
+Chocolate wafer cake|wafer cookie cake
 Kit Kat cake
 Pirouette cookie cake
 Pocky cake
 Pocky sundae
-Chips Ahoy pie crust
 Chips Ahoy ice cream sandwich
 Chips Ahoy cake
 Chips Ahoy Blizzard
-Chips Ahoy milkshake
+Chips Ahoy milkshake|famous amos milkshake
 Chips Ahoy cereal
-Famous Amos milkshake
 Keebler fudge stripe pie
 Fudge Stripe cookie bark
 E.L. Fudge milkshake
 Teddy Grahams snack mix
 Teddy Graham bears in pudding
-Golden Oreo cheesecake
 Golden Oreo truffles
-Golden Oreo banana pudding
-Lemon Oreo cheesecake
 Pumpkin spice Oreo truffles
-Brookie bars
 Brookie cake
-Brookie cookies
 Brookie pie
-Cookie dough brookie
 Cookie dough blondies
-M&M cookie bars
-M&M cookie cake
 M&M brownies
-Monster cookie bars
-Monster cookie dough
 Monster cookie ice cream
 Oatmeal cookie ice cream sandwich
-Oatmeal cream pie|little debbie oatmeal creme pie
+Oatmeal cream pie|little debbie oatmeal creme pie|oatmeal creme pie|oatmeal creme pies|oatmeal pie|oatmeal cream pies
 Oatmeal cream pie milkshake
 Oatmeal cookie crumble
 Oatmeal cookie pancakes
-Oatmeal raisin cookie dough
 Cosmic brownies
 Little Debbie Cosmic Brownie milkshake
 Cosmic Brownie cereal
-Brownie brittle bark
-Brownie crisps
-Brownie thins
-Brownie bark
-Brownie edges
 Brownie crumbs
-Brownie bites with frosting
-Brownie bites sundae
-Brownie cups
 Brownie in a jar
 Cookie in a jar
-Skillet cookie|pizookie sundae
-BJ's Pizookie
-Chili's Skillet Cookie
 Applebee's Blondie
-Applebee's Brownie Bite
+Applebee's Brownie Bite|applebees brownie
 Olive Garden Black Tie Mousse Cake
-Cheesecake Factory Oreo Dream Extreme Cheesecake
-Cheesecake Factory chocolate chip cookie dough cheesecake
-Cheesecake Factory Hershey's chocolate bar cheesecake
 TGI Fridays brownie obsession
 Outback Chocolate Thunder from Down Under
 Texas Roadhouse big ol' brownie
 Buffalo Wild Wings chocolate fudge cake
-Chick-fil-A cookies and cream milkshake
-Dairy Queen cookie dough Blizzard
-Dairy Queen Oreo Blizzard
-Dairy Queen brownie dough Blizzard
-Sonic Oreo Blast
 Culver's Oreo concrete mixer
 Culver's cookie dough concrete mixer
-Shake Shack cookie shake
-Cold Stone cookie dough ice cream
 Cold Stone Cookie Doughn't You Want Some
-Baskin-Robbins cookies 'n cream
-Baskin-Robbins cookie dough
-Dippin' Dots cookie dough
-Cookies 'n Cream Dippin' Dots
-Insomnia Cookies deep dish cookie
-Crumbl ice cream sandwich
-Doughp cookie dough
-Edible cookie dough bites
-Ice cream cookie bowl
-Brownie ice cream bowl
+Oreo ice cream
+Deep fried brownies|deep fried brownie|fried brownies|fried brownie
+Cookie dough balls|cookie dough ball
+Rum balls|rum ball|bourbon balls|bourbon ball
+Cookie crust|cookie crusts
+The Tonight Dough|the tonight dough|tonight dough|jimmy fallon ice cream
+Cake pops|cake pop
+Brownie in a mug|mug brownie|microwave brownie|brownie mug cake
+Mug cookie|cookie in a mug
+Milkshake
+Cookies and cream protein powder|cookies and cream protein|cookies and cream protein bar|cookies and cream protein shake|cookies and cream quest bar
+Ice cream sundae|sundae|sundaes|ice cream sundaes
+Rocky road|rocky road bars|rocky road brownies
+Dunkaroos
+cookie crisp|cookie crisp cereal|cookie crisps|cookies crisp
+cookies and cream ice cream|cookies and cream gelato|cookies and cream frozen yogurt|cookies and cream semifreddo|baskin robbins cookies n cream|oreo cookies n cream|cookies n cream ice cream|cookies and cream icecream|cookies in cream|cookies an cream|cookie n cream|cookies ncream|cookies and cream blizzard|cookies in cream ice cream
+cookies and cream cake|cookies and cream bundt cake|cookies and cream pound cake|cookies and cream sheet cake|cookies and cream layer cake|cookies and cream loaf cake|cookies and cream chiffon cake|cookies and cream crumb cake|cookies and cream mug cake|cookies and cream poke cake|cookies and cream swiss roll|cookies and cream sponge cake|cookies and cream cake roll|cookies and cream pudding cake|cookies and cream coffee cake|cookies and cream lava cake|cookies and cream icebox cake|cookies and cream cake pops
+cookies and cream pie|cookies and cream cream pie|cookies and cream tart
+cookies and cream donuts|cookies and cream doughnut|cookies and kreme donut|cookies and cream glazed donut|cookies and cream frosted donut|cookies and cream filled donut|cookies and cream cake donut|cookies and cream sprinkle donut
+cookies and cream milkshake|cookies and cream shake|cookies and cream milkshake chick fil a|chick fil a cookies and cream milkshake
+cookies and cream bar|hersheys cookies and creme|cookies n creme|hersheys cookies n creme
+cookies and cream parfait|cookies and cream trifle
+cookies and cream dippin dots|cookies n cream dippin dots
+cookies and cream biscuits|cookies and cream shortbread|cookies and cream biscotti
+cookie butter|biscoff cookie butter|cookie butter crunch|cookiebutter|speculoos cookie butter
+Biscoff|lotus biscoff
+cookie butter ice cream|cookie butter gelato|cookie butter frozen yogurt|cookie butter semifreddo|biscoff ice cream|lotus ice cream|speculoos ice cream
+Biscoff cake|biscoff bundt cake|biscoff pound cake|biscoff sheet cake|biscoff layer cake|biscoff loaf cake|biscoff mug cake|lotus cake|cookie butter bundt cake|cookie butter pound cake|cookie butter sheet cake|cookie butter layer cake|cookie butter loaf cake|cookie butter chiffon cake|cookie butter crumb cake|cookie butter mug cake|cookie butter ice cream cake|cookie butter poke cake|cookie butter swiss roll|cookie butter sponge cake|cookie butter cake roll|cookie butter pudding cake|cookie butter coffee cake|cookie butter lava cake|cookie butter icebox cake|cookie butter cake pops
+biscoff cheesecake|lotus biscoff cheesecake|speculoos cheesecake|cookie butter cheesecake
+cookie butter pie|cookie butter cream pie|cookie butter tart|biscoff tart
+Biscoff donut|biscoff doughnut|krispy kreme biscoff|biscoff glazed donut|biscoff frosted donut|biscoff filled donut|biscoff cake donut|biscoff sprinkle donut|cookie butter donuts|cookie butter donut
+Biscoff latte|cookie butter latte
+cookie butter parfait|cookie butter trifle|cookie butter sundae
+oreo cake|oreo bundt cake|oreo pound cake|oreo sheet cake|oreo layer cake|oreo loaf cake|oreo poke cake|oreo mug cake|oreo mousse cake|oreos cake
+oreo balls|oreo cookie balls|oreo truffle balls|oreo truffle|oreo cookie truffles
+oreo cheesecake|oreo cheesecake bars|oreo cheesecake cupcakes|oreo cheesecake pie|cheesecake factory oreo dream extreme cheesecake|golden oreo cheesecake|lemon oreo cheesecake|oreo cheese cake|oreo cheescake
+oreo pudding|oreo delight|oreo dream dessert|oreo dessert
+oreo pie|oreo cream pie|oreo pudding pie|oreo tart|oreo dirt pie|oreo pies
+oreo parfait|oreo trifle
+oreo brownies|oreo fudge brownies|oreo cheesecake brownies
+oreo bark|oreo cookie bark
+oreo rice krispies treats|oreo rice krispies|oreo rice krispie treats|oreo rice crispy treats
+oreo o's|oreo os cereal
+oreo cupcakes|oreo cupcakes with oreo frosting
+oreo pancakes|oreo stuffed pancakes
+oreo milkshake|oreo smoothie|oreo milk shake|oreo shakes
+oreo frappe|oreo frappuccino
+blizzard|dairy queen oreo blizzard|blizard|dq blizzard|dairy queen blizzard|blizzards
+cookie dough blizzard|dairy queen cookie dough blizzard
+brownie blizzard|dairy queen brownie dough blizzard
+oreo|oreo cookies|oreo stuffed cookies|vanilla oreo|matcha oreo|strawberry oreo|peanut butter oreo|thins oreo|mini oreo|birthday cake oreo|red velvet oreo|mint chocolate oreo|chocolate oreo|oreo double stuf|oreo golden|oreo biscuit|oreo mint|halloween oreos|orange oreos|coca cola oreo|oreo thins|mint oreo|mint cookies and cream|oreo cookie|orios|orio
+chocolate covered oreos|chocolate dipped oreos|oreo fudge covered|chocolate covered oreo pops
+fried oreos|fried oreos with chocolate|fried oreo on a stick|fried oreo sundae|friend oreos|deep fryed oreos
+oreo funnel cake|funnel cake with oreo
+Cadbury dairy milk oreo|cadbury oreo
+klondike oreo|klondike oreo bar|oreo ice cream bar|oreo good humor bar
+edible cookie dough|doughp cookie dough|edible cookie dough bites|chocolate cookie dough|sugar cookie dough|peanut butter cookie dough|toll house cookie dough|oatmeal raisin cookie dough|monster cookie dough|oreo cookie dough|eatable cookie dough
+cookie dough ice cream|chocolate chip cookie dough ice cream|chocolate chip cookie dough ben and jerrys|cookie dough core|cookie dough swirl|cold stone cookie dough ice cream|baskin robbins cookie dough|dippin dots cookie dough|cookie doe ice cream|cookie dough icecream|raw cookie dough|cookiedough ice cream|cooke dough ice cream
+cookie dough fudge|chocolate chip cookie dough fudge
+Cookie dough donut|cookie dough filled donut
+cookie dough bites|cookie dough bites candy
+cookie dough dip|cookie dough hummus
+Brownie batter dip|brownie batter hummus
+brownie ice cream|chocolate brownie ice cream|chocolate fudge brownie ice cream|brownie batter ice cream|fudge brownie swirl|fudge brownie chunk|brownie batter swirl|brownie batter core|brownie bits|brownie icecream|brownies and ice cream|brownie and ice cream|ice cream brownie|brownies with ice cream
+brownie sundae|chocolate brownie sundae|brownie sundae cups|brownie bites sundae|brownie sunday|brownie sundaes|browny sundae|hot fudge brownie sundae|brownie fudge sundae
+Brownie cake|chocolate brownie cake|brownie mousse cake|brownie torte
+brownie parfait|brownie trifle cups
+brownie cheesecake|brownie bottom cheesecake|brownie batter cheesecake
+brownie batter donut|brownie donut|fudge brownie donut
+brownie fudge|chocolate brownie fudge|brownie batter fudge
+brownie pizza|brownie crust pizza
+brownie bites|brownie bites with frosting|brownie cups|little bites brownies|brownie bite
+brownie brittle|brownie crisps|brownie thins|brownie brittle bark|brownie bark|brownie edges
+cookie cake|chocolate chip cookie cake|cookie cake with frosting|great american cookies cookie cake|mrs fields cookie cake|insomnia cookies cookie cake|oreo cookie cake|m and m cookie cake|cooky cake|cookies cake|cookie cakes|birthday cookie cake
+cookie pizza|chocolate chip cookie pizza|pizza cookie|cookie pizzas
+cookie pie|chocolate chip cookie pie|toll house pie
+cookie bars|chocolate chip cookie bars|toll house bars|m and m cookie bars|monster cookie bars|cookie bar
+cookie cheesecake|chocolate chip cookie cheesecake|cookie crust cheesecake
+pizookie|skillet cookie|pizookie sundae|cookie skillet|chocolate chip cookie skillet|bjs pizookie|chilis skillet cookie|insomnia cookies deep dish cookie|pazookie|pizooki|pizzookie|pizookies|chilis cookie skillet|chili s cookie skillet
+cookie sundae|chocolate chip cookie sundae
+ice cream sandwich|ice cream cookie sandwich|cookie ice cream sandwich|cookie ice cream sandwich bar|chocolate chip cookie ice cream sandwich|nestle toll house ice cream sandwich|crumbl ice cream sandwich|icecream sandwich|ice cream sandwhich|ice cream cookie sandwhich|ice cream sandwiches|ice cream sandwitch|ice cream cookie|ice cream cookies|cookie icecream sandwich|icecream sandwiches|toll house cookie sandwich|nestle cookie sandwich|tollhouse ice cream sandwich
+cookie milkshake|chocolate chip cookie milkshake|shake shack cookie shake
+cookie cup|milk and cookie shots|cookie cups with ice cream
+cookie crumbs|cookie crumble|cookie crumb topping
+milk and cookies|cookies and milk|cookie dunkers|cookies in milk|milk n cookies
+pie crust|oreo pie crust|nilla wafer crust|chocolate wafer crust|vanilla wafer pie crust|gingersnap crust|shortbread crust|biscoff crust|graham cracker pie crust|trefoil crust|biscotti crust|chips ahoy pie crust|cookie crust pie|cookie pie crust|cheesecake crust|grahm cracker crust
+banana pudding|banana pudding with nilla wafers|magnolia bakery banana pudding|chessmen banana pudding|nilla wafer banana pudding|bannana pudding|nana pudding|banana puding
+dirt cake|worms in dirt|graveyard dirt cake|mud cups|oreo dirt cake|worms and dirt|dirt and worms|dirt cup|dirt dessert|dirt pie
+icebox cake|famous chocolate wafer icebox cake|oreo icebox cake|chocolate wafer cookie log|graham cracker icebox cake|ice box cake|icebox cakes
+tiramisu|tiramisu cake|tiramisu cups|strawberry tiramisu|lemon tiramisu|tiramasu|tiramissu|tirimisu|tiramisou
+cookies and cream tiramisu|oreo tiramisu
+charlotte russe|charlotte cake|ladyfinger cake
+gingerbread house|cookie house|gingerbread village|gingerbread train|graham cracker gingerbread house|ginger bread house|gingerbread houses|gingerbred house
+s'mores|smores bars|smore|s more|smoars|smor|somores
+thin mint shake|thin mint milkshake|thin mint blizzard
+brookie|brookie bars|brookie cookies|cookie dough brookie|cookie dough brownies|brooky|cookie brownie|cookie brownies|brownie cookies bar
+mcflurry|mc flurry|mcflury|mcflurries|mcdonalds mcflurry|oreo mc flurry
+cookie sandwich|cookie sandwhich|cookie sandwiches
+brownie batter|brownie mix|brownie batters
+ben & jerry's|ben and jerrys half baked|ben and jerry s half baked|ben n jerrys|ben and jerry
+brownie a la mode|warm brownie|brownie alamode|brownie ala mode
+hot fudge brownie|fudge brownie sundae
+whoopie pie|whoopie pies|woopie pie|whoopi pie|whoopy pie
+moon pie|moonpie|moon pies|moonpies
+chipwich|chip wich|chipwhich
+mud pie|mudpie|oreo mud pie
+mississippi mud pie|missisippi mud pie
+ice cream cake|icecream cake|oreo icecream cake
+pave|brazilian pave
+
+[drop]
+cookie sandwich|mouse poultry
+cookie sandwich|round sandwich biscuit
+Graham cracker|graham central station
+Graham cracker|graham
+Graham cracker|graham cracker swirl
+android oreo
+oreo boycott
+cookie table
+brownie chocolate drink
+pumpkin cookies decorated
+honey cookie spice
+arrowroot cookies philippines
+butter cookies tin
+almond cookie chinese
+butter cookie hong kong
+coconut cookie indian
+almond cookies chinese
+walnut cookies chinese
+butter cookies danish
+maple cookies canada
+walnut cookie american
+oreo argentina
+almond cookies greek
+sesame cookies arabic
+tahini cookies israeli
+cookie amaretti
+cookies and caramel
+cookies and mint
+coffee cookies and cream
+honey graham cracker
+cinnamon graham cracker
+chocolate graham cracker
+biscoff biscuits
+parfait
+cookies and cream gelato
+cookies and cream frozen yogurt
+cookies and cream semifreddo
+oreo cookies n cream
+cookies and cream bundt cake
+cookies and cream pound cake
+cookies and cream sheet cake
+cookies and cream layer cake
+cookies and cream loaf cake
+cookies and cream chiffon cake
+cookies and cream crumb cake
+cookies and cream mug cake
+cookies and cream poke cake
+cookies and cream swiss roll
+cookies and cream sponge cake
+cookies and cream cake roll
+cookies and cream pudding cake
+cookies and cream coffee cake
+cookies and cream lava cake
+cookies and cream icebox cake
+cookies and cream cake pops
+cookies and cream cream pie
+cookies and cream tart
+cookies and cream doughnut
+cookies and kreme donut
+cookies and cream glazed donut
+cookies and cream frosted donut
+cookies and cream filled donut
+cookies and cream cake donut
+cookies and cream sprinkle donut
+cookies and cream shake
+hersheys cookies and creme
+hersheys cookies n creme
+cookies and cream trifle
+cookies and cream shortbread
+cookies and cream biscotti
+biscoff cookie butter
+cookie butter crunch
+lotus biscoff
+cookie butter gelato
+cookie butter frozen yogurt
+cookie butter semifreddo
+biscoff bundt cake
+biscoff pound cake
+biscoff sheet cake
+biscoff layer cake
+biscoff loaf cake
+cookie butter bundt cake
+cookie butter pound cake
+cookie butter sheet cake
+cookie butter layer cake
+cookie butter loaf cake
+cookie butter chiffon cake
+cookie butter crumb cake
+cookie butter mug cake
+cookie butter ice cream cake
+cookie butter poke cake
+cookie butter swiss roll
+cookie butter sponge cake
+cookie butter cake roll
+cookie butter pudding cake
+cookie butter coffee cake
+cookie butter lava cake
+cookie butter icebox cake
+cookie butter cake pops
+cookie butter cheesecake
+cookie butter cream pie
+cookie butter tart
+biscoff doughnut
+krispy kreme biscoff
+biscoff glazed donut
+biscoff frosted donut
+biscoff filled donut
+biscoff cake donut
+biscoff sprinkle donut
+cookie butter donuts
+cookie butter tiramisu
+cookie butter milkshake
+cookie butter latte
+cookie butter blondies
+cookie butter cupcakes
+cookie butter muffins
+cookie butter shortbread
+cookie butter biscotti
+cookie butter trifle
+cookie butter sundae
+oreo bundt cake
+oreo pound cake
+oreo sheet cake
+oreo layer cake
+oreo loaf cake
+oreo cookies
+vanilla oreo
+matcha oreo
+strawberry oreo
+peanut butter oreo
+thins oreo
+mini oreo
+birthday cake oreo
+red velvet oreo
+mint chocolate oreo
+chocolate oreo
+oreo double stuf
+oreo golden
+oreo biscuit
+oreo mint
+halloween oreos
+coca cola oreo
+mint oreo
+chocolate dipped oreos
+oreo fudge covered
+fried oreos with chocolate
+fried oreo on a stick
+fried oreo sundae
+funnel cake with oreo
+cadbury oreo
+chocolate cookie dough
+sugar cookie dough
+peanut butter cookie dough
+chocolate chip cookie dough ice cream
+cookie dough swirl
+chocolate chip cookie dough fudge
+cookie dough filled donut
+chocolate chip cookie dough egg rolls
+cookie dough hummus
+brownie batter hummus
+chocolate brownie ice cream
+fudge brownie swirl
+fudge brownie chunk
+brownie batter swirl
+brownie bits
+chocolate brownie sundae
+chocolate brownie cake
+brownie donut
+fudge brownie donut
+chocolate brownie fudge
+chocolate chip cookie cake
+cookie skillet
+ice cream cookie sandwich
+cookie ice cream sandwich
+cookie crumble
+cookies and milk
+cookie dunkers
+chocolate biscuit cake
+animal cookie milkshake
+cookie dough brownies

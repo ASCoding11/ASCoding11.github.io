@@ -155,7 +155,6 @@ speedcubing
 sport stacking
 ballet
 breakdancing
-ice dance
 snowboard cross
 big air
 halfpipe
@@ -202,8 +201,6 @@ springboard diving
 cliff diving
 finswimming
 modern pentathlon
-rogaining
-ekiden
 clay pigeon shooting
 knife throwing
 kite flying
@@ -324,8 +321,6 @@ Quadrathlon
 Tetrathlon
 Mile Run
 Memory Sport
-Chess960
-Correspondence Chess
 Model Yacht Racing
 Radio Controlled Car Racing
 Canoe marathon
@@ -461,7 +456,6 @@ Skiathlon
 Ski marathon
 Skate skiing
 Classic skiing
-Horse
 Discathon
 Hopscotch
 Hula hooping
@@ -811,15 +805,11 @@ Specimen fishing
 Halibut fishing
 Tuna fishing
 Marlin fishing
-Fox hunting
 Duck hunting
 Deer hunting
 Turkey hunting
 Elk hunting
 Boar hunting
-Stag hunting
-Beagling
-Hare coursing
 Ferreting
 Pheasant shooting
 Grouse shooting
@@ -871,3 +861,13 @@ pole vaulting
 high jumping
 long jumping
 step aerobics
+jet skiing
+snowmobiling
+dressage
+show jumping
+karting
+biathlon
+bull riding
+
+[drop]
+ice dance

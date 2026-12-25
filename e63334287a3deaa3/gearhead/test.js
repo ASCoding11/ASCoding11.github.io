@@ -1373,7 +1373,7 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     w.GH = { DATA: D, money: n => '$' + n };
     ['js/wrecks.js', 'js/models.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     const world = w.GH.World(new w.THREE.Scene(), quality || 'medium');
-    return { W: world, L: world.L, GH: w.GH };
+    return { W: world, L: world.L, GH: w.GH, THREE: w.THREE };
   }
   // a new business with the pads up to (not including) `id` built, the town drawn for it
   const next = (c, id) => { const p = D.PADS.concat(D.CUP).find(q => q.id === id); c.S.cash = c.padCost(id) * 2; if (p.lvl) c.S.rep = Math.max(c.S.rep, D.REP_LEVELS[p.lvl - 1]); return c.buy(id); };
@@ -1445,6 +1445,44 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const t = town(), c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c); assert.strictEqual(c.builtCount(), D.PADS.length);
     // the estate: its pad stands clear of the rock, on the road that ends there, with the lift's doors in front of it
     const e = L.PADPOS.estate, k = L.CLIFF; assert.ok(Math.hypot(e[0] - k.x, e[1] - k.z) > k.r + 4); assert.ok(t.W.isRoad(e[0], e[1])); assert.ok(!t.W.collide(e[0], e[1], 2).hit);
+  });
+
+  test('floors: you, the helpers and the cars stand on every floor, not in it, and on the ground everywhere else', () => {
+    const t = town(), { W, L } = t, c = mk(); W.sync(c);
+    assert.strictEqual(W.floorAt(L.SPAWN.x, L.SPAWN.z), 0); assert.strictEqual(W.floorAt(L.BAYS[0].x, L.BAYS[0].z), 0.1); assert.strictEqual(W.floorAt(44, -6), 0, 'no floor in a showroom that is not built');
+    assert.strictEqual(W.floorAt(L.BAYS[5].x, L.BAYS[5].z), 0, 'nor in a bay that is not');
+    D.PADS.forEach(p => next(c, p.id)); W.sync(c);
+    [[L.DISP[0], 0.12], [L.DISP[9], 0.12], [L.RESTO, 0.12], [L.STUDIO, 0.12], [L.BREAK, 0.1], [L.BAYS[5], 0.1], [{ x: -52, z: 12 }, 0.12], [{ x: 195, z: 12 }, 0.145], [L.SPAWN, 0], [{ x: 0, z: 48 }, 0]].forEach(([p, y]) => assert.ok(Math.abs(W.floorAt(p.x, p.z) - y) < 1e-9, JSON.stringify(p) + ' ' + W.floorAt(p.x, p.z)));
+    // the top of each listed floor is where its shape's top is
+    const V = new t.THREE.Vector3(), ray = new t.THREE.Raycaster(), ms = []; W.scene.updateMatrixWorld(true); W.scene.traverse(o => { if (o.isMesh && !o.userData.blob) ms.push(o); });
+    [L.DISP[0], L.RESTO, { x: -52, z: 12 }].forEach(p => { ray.set(V.set(p.x + 1.3, 1, p.z + 1.7), new t.THREE.Vector3(0, -1, 0)); const h = ray.intersectObjects(ms, false)[0]; assert.ok(h && Math.abs(h.point.y - 0.12) < 0.005, JSON.stringify(p) + ' ' + (h && h.point.y)); });
+    const o = {}; W.stand(o, 0, 48); assert.strictEqual(o.floor, 0); W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(o.floor > 0 && o.floor < 0.06, 'a step up, not a jump'); for (let i = 0; i < 40; i++) W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(Math.abs(o.floor - 0.12) < 0.001);
+  });
+
+  test('buildings: no tree or planter stands in one, the wash stays open at both ends, and trim throws no shadow', () => {
+    const { W, L, THREE: T } = town(), c = mk(); W.sync(c); D.PADS.concat(D.CUP).forEach(p => next(c, p.id)); W.sync(c); for (let i = 0; i < 80; i++) W.update(0.05, c); W.scene.updateMatrixWorld(true);
+    const roofs = W.roofs.map(r => [r, new T.Box3().setFromObject(r)]); assert.ok(roofs.length >= 8);
+    W.leaves().forEach(([x, , z]) => roofs.forEach(([, b]) => assert.ok(!(x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z), 'a tree at ' + [x, z].map(Math.round) + ' stands in a building')));
+    // a car's width through the middle of the wash, from end to end, brushes aside
+    const ray = new T.Raycaster(new T.Vector3(24, 3.9, -35), new T.Vector3(1, 0, 0), 0, 28), wash = []; W.structs.wash.g.traverse(o => { if (o.isMesh && !W.brushes.includes(o) && o !== W.washCar && !W.roofs.includes(o)) wash.push(o); });
+    [-36.4, -35, -33.6].forEach(z => { ray.ray.origin.z = z; assert.strictEqual(ray.intersectObjects(wash, false).length, 0, 'something in the way at z ' + z); });
+    let trim = 0; W.scene.traverse(o => { if (o.userData.fine) { trim++; assert.ok(!o.castShadow); } }); assert.ok(trim < 60, 'loose trim that was not folded: ' + trim);
+  });
+  test('people: each is one shape that follows its own parts, whatever they wear, and it is freed after they go', () => {
+    const { GH: G, THREE: T } = town(), M = G.models, V = new T.Vector3();
+    const solid = g => { const l = []; g.traverse(o => { if (o.isMesh && !o.userData.blob && !o.userData.ghost) l.push(o); }); return l; };
+    ['player', 'mechanic', 'sales', 'restorer', 'factory', 'buyer', 'visitor', 'cashier', 'valet', 'detailer', 'foreman'].forEach(k => {
+      const g = M.person(k, 7), sk = g.userData.whole, a = sk.geometry.attributes; assert.strictEqual(solid(g).length, 1, k + ' is drawn in more than one piece');
+      assert.ok(sk.geometry.index.count / 3 < 6000, k); Object.keys(a).forEach(n => assert.strictEqual(a[n].count, a.position.count, n));
+      // raise the left leg: its points move with it, the head's stay
+      const at = b => { g.updateMatrixWorld(true); const y = []; for (let i = 0; i < a.position.count; i++) if (a.skinIndex.getX(i) === b) y.push(V.fromBufferAttribute(a.position, i).applyMatrix4(sk.skeleton.bones[b].matrixWorld).z); return Math.max(...y); };
+      const leg = at(3), head = at(2); g.userData.parts.ll.rotation.x = -1.45; assert.ok(at(3) > leg + 0.4, k + ': the leg stays down'); assert.ok(Math.abs(at(2) - head) < 1e-6);
+      ['sit', 'nap', 'phone', 'coffee', 'lean', null].forEach(p => { M.animatePerson(g, 1, 1, false); M.posePerson(g, p, 1); });   // (a cup and a phone still have a hand to hang from)
+    });
+    const a = M.person('visitor', 3), b = M.person('visitor', 3), geo = a.userData.whole.geometry; assert.strictEqual(b.userData.whole.geometry, geo, 'two alike share a shape');
+    let gone = 0; geo.addEventListener('dispose', () => gone++); M.drop(a); M.drop(a); assert.strictEqual(gone, 0, 'still worn by the other'); M.drop(b);
+    for (let i = 0; i < 60; i++) M.drop(M.person('buyer', i)); assert.strictEqual(gone, 1, 'freed once, when newer ones need the room');
+    assert.ok(/M\.drop\(q\.g\)/.test(src('js/cars.js')), 'someone who leaves the lot is freed');
   });
 
   // ---------- the arrow

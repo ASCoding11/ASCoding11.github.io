@@ -33,6 +33,36 @@ ophthalmologist
 waiting room
 picture
 prescription
+receptionist
+--- 30
+optician
+flashlight
+magazines
+TV
+reading glasses
+chin rest
+dark room
+pupil
+nearsighted
+farsighted
+blurry vision
+vision
+colored dots
+magnifying glass
+screen
+Nurse
+astigmatism
+cataract
+glaucoma
+pink eye
+retina
+Eye exam
+pen
+Front desk
+Patients
+contact lens case
+3D glasses
+Children
 
 [gem]
 house at the end of a road
@@ -46,30 +76,30 @@ red and green lights
 
 [add]
 Optometrist
-Eye exam
+Eye exam|exam|test
 Vision test
 Visual acuity test
 Eye chart poster
 Big E
 Letter E
-Smaller letters
+Smaller letters|small letters|tiny letters
 Bottom line
 Top line
 Eye patch
-Occluder
+Occluder|paddle
 Eye cover paddle
-Spoon occluder
+Spoon occluder|spoon
 Lensometer
 Lens meter
 Keratometer
 Topographer
 Corneal topography
-Visual field test
+Visual field test|field test
 Visual field machine
 Humphrey field analyzer
 OCT scan
 Optical coherence tomography
-Retinal camera
+Retinal camera|camera
 Fundus camera
 Optomap
 Eye scan
@@ -84,8 +114,7 @@ Fluorescein dye
 Blue light exam
 Cobalt blue light
 Eye pressure
-Pupil dilation
-Dilation drops
+Pupil dilation|dilation|dilated eyes
 Disposable sunglasses
 Roll up sunglasses
 Eye wash station
@@ -125,7 +154,7 @@ Temple tips
 Hinges
 Glasses repair kit
 Frame measurements
-Pupillary distance
+Pupillary distance|pupil distance
 PD ruler
 Pupilometer
 Bridge size
@@ -133,7 +162,6 @@ Lens width
 Eyewear
 Spectacles
 Monocle
-Pince nez
 Rimless glasses
 Half rim glasses
 Aviator glasses
@@ -147,7 +175,7 @@ Titanium frames
 Metal frames
 Acetate frames
 Flexible frames
-Sports goggles
+Sports goggles|goggles
 Safety glasses
 Swim goggles
 Prescription goggles
@@ -170,7 +198,7 @@ Doctor's stool
 Exam chair
 Rolling stool
 Foot pedal
-Lamp arm
+Lamp arm|lamp
 Instrument stand
 Refraction
 Refractor
@@ -203,10 +231,9 @@ Spots
 Halos
 Glare
 Double vision
-Blurred vision
 Dry eyes
 Itchy eyes
-Red eyes
+Red eyes|redness
 Watery eyes
 Eye strain
 Headache
@@ -229,17 +256,17 @@ Ishihara test
 Color plates
 Color blind dots
 Number in the dots
-Stereo test
-Fly test
+Stereo test|3d test
+Fly test|picture of a fly
 Stereo fly
 3D fly
 Butterfly test
 Randot test
 Lea symbols
-Shapes chart
+Shapes chart|shapes
 Apple house square circle
 Kids eye chart
-Animal chart
+Animal chart|animals
 Allen pictures
 Landolt C
 Broken rings
@@ -287,7 +314,7 @@ Fovea
 Blind spot
 Optic disc
 Blood vessels
-Eye diagram
+Eye diagram|diagram
 Eye poster
 Eyeball model
 Plastic eyeball
@@ -301,14 +328,14 @@ Lasik
 Lasik consultation
 Laser
 Cataract surgery
-Eye surgery
+Eye surgery|surgery
 Contact lens brochure
 Vision insurance
 Copay
 Bill
 Receipt
 Check in desk
-Front desk
+Front desk|desk
 Sign in sheet
 Medical history form
 Health questionnaire
@@ -354,9 +381,9 @@ Minus lens
 Perfect vision
 Legally blind
 Eye doctor's assistant
-Children
+Children|kids|child
 Parents
-Patients
+Patients|people
 Elderly patients
 Seniors
 Glasses wearers
@@ -383,7 +410,7 @@ Air Optix
 Dailies
 Contact lens boxes
 Sample boxes
-Glasses cleaning spray
+Glasses cleaning spray|spray
 Microfiber cloth
 Ultrasonic cleaner
 Glasses pouch
@@ -412,7 +439,6 @@ Braille
 White cane
 Guide dog
 Eye patch for kids
-Pirate patch
 Vision therapy
 Eye exercises
 Pencil push ups
@@ -470,7 +496,6 @@ Mirror for trying on
 Handheld mirror
 Glasses on a shelf
 Children's play area
-Snellen
 Tumbling E
 Jaeger chart
 Ishihara
@@ -526,6 +551,53 @@ Transitions demo
 Lens samples
 Brochure rack
 Price list
-Eye bag
 Glasses box
 Shopping bag
+Nurse
+Your hand|hand
+Posters|poster
+Blind person|blind people
+Eyebrows|eyebrow
+Eye infection|infection
+Red dot
+Cross|plus sign
+Pointer|pointing stick|stick
+Mask|face mask
+Sink
+clicker|remote
+letters|letters on a wall
+glasses|eyeglasses|eye glasses
+eye chart|chart
+eye drops|drops
+air puff|air puff machine
+house at the end of a road|house picture|farm picture|picture of a house|picture of a farm
+hot air balloon|balloon
+colorblind test|color blindness test|colour blindness test
+colored dots|dots|dot|colors|colours|color dots
+nearsighted|short sighted
+farsighted|long sighted
+20/20|20 20 vision
+blurry vision|blurry|blurriness|blurred vision
+better one or better two|better one or two|1 or 2
+receptionist|secretary
+dark room|darkness|dark
+insurance card|insurance
+paperwork|paper|forms
+glasses case|case
+cleaning cloth|cloth
+dilating drops|dilation drops
+Snellen chart|snellen
+frame display|display
+designer frames|designer glasses
+eye model|model eye
+clicker|button|buzzer
+flashing lights|blinking lights
+retina photo|photo
+lines of letters|lines|line|rows of letters
+contacts|contax
+light|lite
+frames|fraims
+eyes|eys
+ophthalmologist|opthomologist
+waiting room|weighting room
+picture|picher

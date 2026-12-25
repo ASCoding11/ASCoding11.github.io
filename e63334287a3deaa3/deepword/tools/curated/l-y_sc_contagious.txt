@@ -375,6 +375,13 @@ athlete's foot|foot fungus|athletes feet
 Urinary tract infection|uti|bladder infection|water infection
 stomach bug|sick bug
 hand foot and mouth disease|foot and mouth disease|foot and mouth|hoof and mouth disease|hoof and mouth
+flu|floo|flew
+tetanus|tetnis
+stomach bug|stumick bug
+lice|lise|lyce
+smallpox|smallpocks
+hand foot and mouth disease|hand foot mouth desease
+rubella|roobella
 
 [drop]
 COVID|wuhan pneumonia

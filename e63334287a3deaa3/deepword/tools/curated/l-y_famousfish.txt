@@ -339,8 +339,8 @@ Peacock mantis shrimp
 Irukandji jellyfish
 Lion's mane jellyfish|lions mane jellyfish
 Sea bunny
-Shark|sharks
-Whale
+Shark|sharks|shrak
+Whale|wale|whal
 Siren
 Squirtle
 Blastoise
@@ -394,6 +394,7 @@ Flotsam and Jetsam|flotsam|jetsam
 Andre|andre the seal
 Neil the seal|neil
 Ecco|ecco the dolphin
+Megalodon|megladon
 
 [drop]
 flotsam

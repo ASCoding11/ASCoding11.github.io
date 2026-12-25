@@ -262,6 +262,15 @@ Steer wrestling|bull dogging
 handball|european handball
 cheerleading|cheer
 judo|judo throws
+rugby|rugbie|rgby
+hockey|hockie
+wrestling|restling
+judo|judoe
+karate|carate
+sumo|sumoe
+quidditch|quidich
+taekwondo|tikwondo
+football|futball
 
 [drop]
 saddle bronc riding

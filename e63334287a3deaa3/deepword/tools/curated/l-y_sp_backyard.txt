@@ -375,6 +375,12 @@ manhunt|man hunt
 ladder toss|hillbilly golf|ladder ball
 flashlight tag|flash light tag
 sprinkler|sprinklers|running through sprinklers
+golf|glof
+croquet|crokwet|crokay
+cricket|kricket
+bocce|bochi|botchy
+cornhole|kornhole
+football|futball
 
 [drop]
 kick the can tag

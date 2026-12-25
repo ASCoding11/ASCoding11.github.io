@@ -5,8 +5,8 @@
  *   PROPS.reset()                                 a new map is being built
  *   PROPS.rec(kind, boxes, o, mirrored)           the map builder says what it just made out of blocks (a car, a tank, stairs ...)
  *   PROPS.plan()                                  works out what will be drawn, and marks in PROPS.hid the blocks that are drawn as
- *                                                 something else (meshWorld leaves those out)
- *   PROPS.draw(out, light)                        adds the shapes to meshWorld's lists, one per texture, so they cost no draw call
+ *                                                 something else (meshBlocks leaves those out)
+ *   PROPS.draw(out, light)                        adds the shapes to meshBlocks' lists, one per texture, so they cost no draw call
  *
  * LOOKS ONLY. The blocks are never changed: walking, shots, sight lines and the bots all still use them. So a shape has to fill the
  * blocks it stands for: nothing solid-looking where there is no block and no gap where there is one, to within about 15 cm (thin
@@ -17,7 +17,7 @@
  */
 window.SCProps = function (THREE, S, X) {
   'use strict';
-  const { W, HY, G, M_, MATV, vget, vIdx } = X, PI = Math.PI, TAU = PI * 2, { sin, cos, abs, max, min, floor } = Math, GY = G * .5;
+  const { W, HY, G, M_, MATV, vget, vIdx, vox } = X, WW = W * W, PI = Math.PI, TAU = PI * 2, { sin, cos, abs, max, min, floor } = Math, GY = G * .5;
   const { rbox, turn, curve, tube, beam, slab, roundRect } = S, hid = new Uint8Array(W * W * HY);
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t;
   const rnd = (x, y, z) => { let h = Math.imul(x | 0, 374761393) ^ Math.imul(y | 0, 668265263) ^ Math.imul(z | 0, 1274126177); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
@@ -27,16 +27,51 @@ window.SCProps = function (THREE, S, X) {
   let recs = [], jobs = [], out = null, light = null, tris = 0; const col = new THREE.Color();
 
   // ---- adding a shape. key: the texture it is drawn with, hex: its colour, sc: metres per repeat [across, up]
+  // This is S.finish (shapes.js) and the copying after it in one go, with no lists made on the way, because it handles every point of
+  // every shape on the map. A point is split where the triangles that share it face different ways, as there; `slot` remembers which
+  // new point an old one became for each way (0 to 5, +6 with the grain turned, 12 its own u and v).
+  let slot = new Int32Array(13 * 4096);
   function put(key, hex, g, sc, tint) {
-    const p = S.finish(g), B = out[key] || (out[key] = { p: [], n: [], uv: [], c: [], ix: [] }), b0 = B.p.length / 3, s0 = sc ? sc[0] : 2, s1 = sc ? sc[1] || sc[0] : 2; col.set(hex);
-    for (let i = 0; i < p.ax.length; i++) {
-      const x = p.pos[i * 3], y = p.pos[i * 3 + 1], z = p.pos[i * 3 + 2], nx = p.nor[i * 3], ny = p.nor[i * 3 + 1], nz = p.nor[i * 3 + 2], a = p.ax[i], f = (a % 6) >> 1; let u, v;
-      if (a >= 12) { u = p.uv[i * 2]; v = p.uv[i * 2 + 1]; } else { if (f === 1) { u = x / s0; v = z / s0; } else if (f === 0) { u = z / s0; v = y / s1; } else { u = x / s0; v = y / s1; } if (a >= 6) [u, v] = [v * s1 / s0, u * s0 / s1]; }
-      const l = light(x, y, z, nx, ny, nz) * (tint ? tint(x, y, z, nx, ny, nz) : 1);
-      B.p.push(x, y, z); B.n.push(nx, ny, nz); B.uv.push(u, v); B.c.push(col.r * l, col.g * l, col.b * l);
+    const B = out[key] || (out[key] = X.list()), P = g.P, N = g.N, U = g.U, I = g.I, H = g.H, n = g.n, s0 = sc ? sc[0] : 2, s1 = sc ? sc[1] || sc[0] : 2, F = Math.fround; col.set(hex);
+    if (slot.length < n * 13) slot = new Int32Array(n * 16); else slot.fill(0, 0, n * 13);
+    B.room(I.length, I.length); const BP = B.p, BN = B.n, BU = B.uv, BC = B.c, BI = B.ix; let nv = B.nv, ni = B.ni;
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t] * 3, b = I[t + 1] * 3, c = I[t + 2] * 3, ax = P[a], ay = P[a + 1], az = P[a + 2], px = P[b] - ax, py = P[b + 1] - ay, pz = P[b + 2] - az, qx = P[c] - ax, qy = P[c + 1] - ay, qz = P[c + 2] - az;
+      const mx = py * qz - pz * qy, my = pz * qx - px * qz, mz = px * qy - py * qx, x_ = abs(mx), y_ = abs(my) * 1.02, z_ = abs(mz) * 1.01; if (x_ + y_ + z_ < 1e-12) continue;
+      const how = H[t / 3], way = how === 2 ? 12 : (y_ >= x_ && y_ >= z_ ? (my > 0 ? 2 : 3) : z_ >= x_ ? (mz > 0 ? 4 : 5) : (mx > 0 ? 0 : 1)) + how * 6;
+      for (let e = 0; e < 3; e++) {
+        const q = I[t + e], k = q * 13 + way; let v = slot[k];
+        if (v === 0) {
+          const x = F(P[q * 3]), y = F(P[q * 3 + 1]), z = F(P[q * 3 + 2]), nx = F(N[q * 3]), ny = F(N[q * 3 + 1]), nz = F(N[q * 3 + 2]), f = (way % 6) >> 1; let u, w;
+          if (way >= 12) { u = F(U[q * 2]); w = F(U[q * 2 + 1]); } else { if (f === 1) { u = x / s0; w = z / s0; } else if (f === 0) { u = z / s0; w = y / s1; } else { u = x / s0; w = y / s1; } if (way >= 6) { const o = u; u = w * s1 / s0; w = o * s0 / s1; } }
+          const l = light(x, y, z, nx, ny, nz) * (tint ? tint(x, y, z, nx, ny, nz) : 1), i3 = nv * 3;
+          BP[i3] = x; BP[i3 + 1] = y; BP[i3 + 2] = z; BN[i3] = nx; BN[i3 + 1] = ny; BN[i3 + 2] = nz; BU[nv * 2] = u; BU[nv * 2 + 1] = w; BC[i3] = col.r * l; BC[i3 + 1] = col.g * l; BC[i3 + 2] = col.b * l;
+          slot[k] = v = ++nv;
+        }
+        BI[ni++] = v - 1;
+      }
     }
-    for (let i = 0; i < p.idx.length; i++) B.ix.push(p.idx[i] + b0); tris += p.idx.length / 3;
+    tris += (ni - B.ni) / 3; B.nv = nv; B.ni = ni;
   }
+  // Smooth shading, as Shape.soft in shapes.js (points in the same place are shaded as one), without a text key for every point: the
+  // places are kept in a small table by their rounded numbers. Set on this game's own copy of the shapes only.
+  Object.getPrototypeOf(S.G()).soft = function (from, crease) {
+    const P = this.P, N = this.N, I = this.I, n = this.n, m = n - from; if (m <= 0) return this;
+    let size = 16; while (size < m * 2) size *= 2; const mask = size - 1, tab = new Int32Array(size), K = new Int32Array(m * 3), id = new Int32Array(n), acc = new Float64Array(m * 3); let k = 0;
+    for (let i = 0; i < m; i++) {
+      const o = (from + i) * 3, x = Math.round(P[o] * 2e4), y = Math.round(P[o + 1] * 2e4), z = Math.round(P[o + 2] * 2e4); let h = Math.imul(x, 73856093) ^ Math.imul(y, 19349663) ^ Math.imul(z, 83492791); h = (h ^ h >>> 15) & mask;
+      for (;;) { const j = tab[h]; if (!j) { K[k * 3] = x; K[k * 3 + 1] = y; K[k * 3 + 2] = z; id[from + i] = k; tab[h] = ++k; break; } const q = (j - 1) * 3; if (K[q] === x && K[q + 1] === y && K[q + 2] === z) { id[from + i] = j - 1; break; } h = h + 1 & mask; }
+    }
+    for (let t = 0; t < I.length; t += 3) {
+      const a = I[t], b = I[t + 1], c = I[t + 2]; if (a < from) continue; const A = a * 3, B = b * 3, C = c * 3, ax = P[A], ay = P[A + 1], az = P[A + 2], px = P[B] - ax, py = P[B + 1] - ay, pz = P[B + 2] - az, qx = P[C] - ax, qy = P[C + 1] - ay, qz = P[C + 2] - az, nx = py * qz - pz * qy, ny = pz * qx - px * qz, nz = px * qy - py * qx;
+      let q = id[a] * 3; acc[q] += nx; acc[q + 1] += ny; acc[q + 2] += nz; q = id[b] * 3; acc[q] += nx; acc[q + 1] += ny; acc[q + 2] += nz; q = id[c] * 3; acc[q] += nx; acc[q + 1] += ny; acc[q + 2] += nz;
+    }
+    for (let i = 0; i < m; i++) {
+      const q = id[from + i] * 3, x = acc[q], y = acc[q + 1], z = acc[q + 2], l = Math.hypot(x, y, z) || 1, nx = x / l, ny = y / l, nz = z / l, o = (from + i) * 3; if (abs(x) + abs(y) + abs(z) < 1e-12) continue;
+      if (crease && nx * N[o] + ny * N[o + 1] + nz * N[o + 2] < crease) continue; N[o] = nx; N[o + 1] = ny; N[o + 2] = nz;
+    }
+    return this;
+  };
   // a local drawing board: shapes are made round (0, 0, 0) facing +x, then turned and moved into place
   const board = (x, y, z, ry) => (key, hex, fn, sc, tint) => { const g = S.G(); fn(g); if (g.n) put(key, hex, g.move(0, { x, y, z, ry: ry || 0 }), sc, tint); };
   const boxAt = (g, x0, y0, z0, x1, y1, z1, r, skip) => rbox(g, x0, y0, z0, x1, y1, z1, r || 0, r ? 1 : 0, skip ? { skip } : null);
@@ -65,7 +100,7 @@ window.SCProps = function (THREE, S, X) {
   // =====================================================================
   //  Leaves: every exposed leaf block face, halved and pulled into a lumpy crown, with leaves sticking out of it
   // =====================================================================
-  function crown(cells, hex) {
+  function* crown(cells, hex) {
     const L = new Set(cells.map((c) => c.join())), V = new Map(), quads = [], isL = (x, y, z) => L.has(x + ',' + y + ',' + z);
     const key = (x, y, z) => x + ',' + y + ',' + z, vert = (x, y, z) => { const k = key(x, y, z); let v = V.get(k); if (!v) { v = { p: [x * .5, y * .5, z * .5], n: [0, 0, 0], a: [], i: V.size }; V.set(k, v); } return v; };   // (half-metre lattice)
     for (const [x, y, z] of cells) for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) {
@@ -74,21 +109,21 @@ window.SCProps = function (THREE, S, X) {
       for (let i = 0; i < 2; i++) if (dx) { const a = X0 + (dx > 0 ? 2 : 0), c = [[a, y, Z0 + i], [a, y + 1, Z0 + i], [a, y + 1, Z0 + i + 1], [a, y, Z0 + i + 1]]; add(dx > 0 ? c : c.reverse()); } else if (dz) { const a = Z0 + (dz > 0 ? 2 : 0), c = [[X0 + i, y, a], [X0 + i + 1, y, a], [X0 + i + 1, y + 1, a], [X0 + i, y + 1, a]]; add(dz > 0 ? c : c.reverse()); }
         else for (let j = 0; j < 2; j++) { const a = y + (dy > 0 ? 1 : 0), c = [[X0 + i, a, Z0 + j], [X0 + i, a, Z0 + j + 1], [X0 + i + 1, a, Z0 + j + 1], [X0 + i + 1, a, Z0 + j]]; add(dy > 0 ? c : c.reverse()); }
     }
-    const vs = [...V.values()]; for (let k = 0; k < 2; k++) { const np = vs.map((v) => { const m = [0, 0, 0]; for (const a of v.a) for (let e = 0; e < 3; e++) m[e] += a.p[e] / v.a.length; return m.map((q, e) => lerp(v.p[e], q, .5)); }); vs.forEach((v, i) => (v.p = np[i])); }
+    yield; const vs = [...V.values()]; for (let k = 0; k < 2; k++) { const np = vs.map((v) => { const m = [0, 0, 0]; for (const a of v.a) for (let e = 0; e < 3; e++) m[e] += a.p[e] / v.a.length; return m.map((q, e) => lerp(v.p[e], q, .5)); }); vs.forEach((v, i) => (v.p = np[i])); }
     for (const v of vs) { const l = Math.hypot(...v.n) || 1, n = v.n.map((q) => q / l), k = .1 + (noise(v.p[0] * 1.15 + 9, v.p[1] * 1.3, v.p[2] * 1.15) - .5) * .46 + (rnd(v.p[0] * 40, v.p[1] * 40, v.p[2] * 40) - .5) * .08; v.p = v.p.map((q, e) => q + n[e] * k); v.k = k; }
-    const g = S.G(); for (const v of vs) v.g = g.v(...v.p, 0, 1, 0); for (const [q] of quads) if (((q[0].i + q[1].i) & 1)) g.q(q[0].g, q[1].g, q[2].g, q[3].g); else g.q(q[1].g, q[2].g, q[3].g, q[0].g);
+    yield; const g = S.G(); for (const v of vs) v.g = g.v(...v.p, 0, 1, 0); for (const [q] of quads) if (((q[0].i + q[1].i) & 1)) g.q(q[0].g, q[1].g, q[2].g, q[3].g); else g.q(q[1].g, q[2].g, q[3].g, q[0].g);
     g.soft(0); const lo = Math.min(...vs.map((v) => v.p[1])), hi = Math.max(...vs.map((v) => v.p[1])), shade = (y) => lerp(.72, 1.12, clamp((y - lo) / (hi - lo), 0, 1));
     const lump = new Map(vs.map((v) => [v.p.map((q) => Math.round(q * 1e3)).join(), v.k]));
     put('leaves', hex, g, [2, 2], (x, y, z) => shade(y) * lerp(.74, 1.1, clamp(((lump.get([x, y, z].map((q) => Math.round(q * 1e3)).join()) || .1) + .1) / .38, 0, 1)));
     // loose leaves, seen from both sides
-    const h = S.G(); quads.forEach(([q, dx, dy, dz], i) => {
+    yield; const h = S.G(); quads.forEach(([q, dx, dy, dz], i) => {
       if (rnd(i, 1, 0) < (dy < 0 ? .75 : .42)) return; for (let k = 0; k < 1; k++) {
         const r = (e) => rnd(q[0].p[0] * 97 + i, k * 7 + e, q[0].p[2] * 97), u = r(0), v = r(1), c = [0, 1, 2].map((e) => lerp(lerp(q[0].p[e], q[1].p[e], u), lerp(q[3].p[e], q[2].p[e], u), v)), n = [dx + (r(2) - .5) * 1.3, dy + (r(3) - .35) * 1.3, dz + (r(4) - .5) * 1.3], l = Math.hypot(...n), d = n.map((e) => e / l);
         let s = [d[2], (r(5) - .5) * .8, -d[0]]; const sl = Math.hypot(...s) || 1; s = s.map((e) => e / sl); const len = .2 + r(6) * .17, w = .085 + r(7) * .035, a = c.map((e, j) => e - d[j] * .05), m = c.map((e, j) => e + d[j] * len * .5), t = c.map((e, j) => e + d[j] * len - (j === 1 ? .05 : 0));
         for (const f of [1, -1]) { const nn = [s[1] * d[2] - s[2] * d[1], s[2] * d[0] - s[0] * d[2], s[0] * d[1] - s[1] * d[0]].map((e) => e * f * .35 + .3 * (e * f > 0 ? 1 : 0)); nn[1] += .7; const nl = Math.hypot(...nn), N = nn.map((e) => e / nl), A = h.v(...a, ...N), B = h.v(m[0] + s[0] * w, m[1] + s[1] * w, m[2] + s[2] * w, ...N), C = h.v(...t, ...N), D = h.v(m[0] - s[0] * w, m[1] - s[1] * w, m[2] - s[2] * w, ...N); if (f > 0) h.q(A, B, C, D); else h.q(A, D, C, B); }
       }
     });
-    put('leaves', tone(hex, 1.12), h, [2, 2], (x, y) => shade(y));
+    yield; put('leaves', tone(hex, 1.12), h, [2, 2], (x, y) => shade(y));
   }
   const BARK = 0x7d5433;
   // a trunk filling one column of blocks, y0 to y1 in metres: a rounded square, ridged, spreading a little at the foot
@@ -139,8 +174,9 @@ window.SCProps = function (THREE, S, X) {
     const f = F / 2, e = lid ? 0 : .003; if (!lid) { if (seed < .5) plank(-a + F, -b + F, a - F, b - F, .05, -.014); else plank(-a + F, b - F, a - F, -b + F, .05, -.014); } else { plank(-a, 0, a, 0, .055, -.012); }
     const lo = lid ? 0 : .014, E = F - .022; plank(-a, -b + f - lo, a, -b + f - lo, f, 0); plank(-a, b - f, a, b - f, f, 0); plank(-a + f, -b + E - lo, -a + f, b - E, f, -e); plank(a - f, -b + E - lo, a - f, b - E, f, -e);   // (posts run a little way under the rails, and the lowest rail into the floor, so no light shows at the corners)
   }
-  function crates(list) {
-    for (const [x, y, z, h] of list) {
+  function* crates(list) {
+    let n = 0; for (const [x, y, z, h] of list) {
+      if (++n % 6 === 0) yield;
       const s = rnd(x, y, z), hex = WOODS[floor(s * 4)], g = S.G(), k = S.G(), y0 = y * .5, H = h * .5, open = (dx, dz) => { for (let i = 0; i < h; i++) if (air(x + dx, y + i, z + dz) || hid[vIdx(x + dx, y + i, z + dz)] && vget(x + dx, y + i, z + dz) !== M_.CRATE) return true; return false; };
       for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (open(dx, dz)) crateFace(g, k, [x + .5 + dx * .5, y0 + H / 2, z + .5 + dz * .5], [dz, 0, -dx], [0, 1, 0], [dx, 0, dz], 1, H, rnd(x + dx, y, z + dz), 0);
       if (air(x, y + h, z)) crateFace(g, k, [x + .5, y0 + H, z + .5], [1, 0, 0], [0, 0, -1], [0, 1, 0], 1, 1, 0, 1);
@@ -251,11 +287,12 @@ window.SCProps = function (THREE, S, X) {
   fr(M_.METAL, 0x6d747c); fr(M_.PANEL, 0x3f79bd); fr(M_.ICE, 0x7fb4d4); fr(M_.STUCCO, 0x7a5236, 'plank', 0x3f8f9a); fr(M_.PLASTER, 0x9c5a44, 'plank', 0x5f7f9a); fr(M_.SANDSTONE, 0xb98f5c, 'stone'); fr(M_.TRIM, 0x7d6250); fr(M_.TILE, 0x8fa6ad); fr(M_.CRED, 0x8f2f26); fr(M_.CBLUE, 0x27578f); fr(M_.CYEL, 0xb07f1c); fr(M_.CGRN, 0x2f7549);
   const CAP = Object.assign({}, FR, { [M_.BRICK]: [0xd9d2c4, 'concrete'], [M_.WHITEWOOD]: [0xc9bfae, 'plank'], [M_.STUCCO]: [0xc98f5e, 'concrete'], [M_.PLASTER]: [0xcdbfae, 'concrete'], [M_.PANEL]: [0x9fb4c4], [M_.CONCRETE]: [0xa7a49d, 'concrete'], [M_.STONE]: [0xd0c9bb, 'concrete'], [M_.REDROCK]: null, [M_.ROOF]: [0xa8412b], [M_.SLATE]: [0x4a5664] });
   // (u, v) in the plane of a wall to x, z. ax 0: the wall runs along x and is crossed along z; ax 1: the other way
-  function openings() {
+  const HARD = new Uint8Array(256).fill(1); for (const m of [0, M_.WATER, M_.BARRIER, M_.LEAVES]) HARD[m] = 0;
+  function* openings() {
     const F = {}, box = (c, t, ax, u0, y0, w0, u1, y1, w1, r, sk) => { const k = t + c, g = F[k] || (F[k] = { c, t, g: S.G() }); if (ax === 0) boxAt(g.g, u0, y0, w0, u1, y1, w1, r, sk); else boxAt(g.g, w0, y0, u0, w1, y1, u1, r, sk); };
     for (let ax = 0; ax < 2; ax++) {
-      const at = (u, y, w) => (ax ? vget(w, y, u) : vget(u, y, w)), S_ = (u, y, w) => { const m = at(u, y, w); return m !== 0 && m !== M_.WATER && m !== M_.BARRIER && m !== M_.LEAVES; }, thin = (u, y, w) => S_(u, y, w) && !S_(u, y, w - 1) && !S_(u, y, w + 1);
-      for (let w = 1; w < W - 1; w++) for (let y = 1; y < HY - 2; y++) for (let u = 1; u < W - 1; u++) {
+      const su = ax ? W : 1, sw = ax ? 1 : W, at = (u, y, w) => vox[y * WW + w * sw + u * su], S_ = (u, y, w) => HARD[at(u, y, w)] === 1, thin = (u, y, w) => S_(u, y, w) && !S_(u, y, w - 1) && !S_(u, y, w + 1);
+      for (let w = 1; w < W - 1; w++, w % 12 || (yield)) for (let y = 1; y < HY - 2; y++) for (let u = 1; u < W - 1; u++) {   // (every place looked up below is inside the map)
         if (S_(u, y, w) || !thin(u - 1, y, w) || !S_(u, y - 1, w)) continue; let u1 = u, y1 = y, ok = true; while (u1 < W - 1 && u1 - u < 7 && !S_(u1, y, w)) u1++; if (!thin(u1, y, w)) continue; while (y1 < HY - 1 && y1 - y < 10 && !S_(u, y1, w)) y1++; if (!S_(u, y1, w)) continue;
         for (let a = u; a < u1 && ok; a++) { if (!S_(a, y1, w) || !S_(a, y - 1, w)) ok = false; for (let b = y; b < y1 && ok; b++) if (S_(a, b, w) || S_(a, b, w - 1) || S_(a, b, w + 1)) ok = false; } for (let b = y; b < y1 && ok; b++) if (!thin(u - 1, b, w) || !thin(u1, b, w)) ok = false; if (!ok) continue;
         const m = at(u - 1, y, w), f = FR[m]; if (!f) continue; const [c, t, sh] = f, win = !S_(u, y - 1, w - 1) && !S_(u, y - 1, w + 1), a0 = u, a1 = u1, b0 = y * .5, b1 = y1 * .5, p = .045, k = .13, j = .035;
@@ -264,23 +301,23 @@ window.SCProps = function (THREE, S, X) {
         if (win && sh && u1 - u <= 2) for (const s of [-1, 1]) { const o = ax ? [w + s, u] : [u, w + s]; if (X.covered(o[0], y, o[1])) continue; for (const e of [-1, 1]) { const q = e < 0 ? u - 1 : u1; if (!(S_(q, y, w) && S_(q, y1 - 1, w))) continue; const z = s < 0 ? w - .05 : w + 1, x0 = e < 0 ? a0 - k - .44 : a1 + k, x1 = x0 + .44; box(sh, 'plank', ax, x0 + .02, b0 - .04, z, x1 - .02, b1 + .05, z + .05, 0, ax ? [s > 0 ? 1 : 0] : [s > 0 ? 5 : 4]); for (let i = 0; i < 4; i++) box(tone(sh, .78), 'plank', ax, x0 + .08, lerp(b0 + .05, b1 - .04, (i + .15) / 4), z - (s < 0 ? .014 : 0), x1 - .08, lerp(b0 + .05, b1 - .04, (i + .65) / 4), z + .05 + (s > 0 ? .014 : 0), 0, ax ? [s > 0 ? 1 : 0, 4, 5] : [s > 0 ? 5 : 4, 0, 1]); } }
       }
     }
-    for (const k in F) put(F[k].t, F[k].c, F[k].g, [2, 2]);
+    for (const k in F) { yield; put(F[k].t, F[k].c, F[k].g, [2, 2]); }
   }
   // long thin pieces laid along rows of blocks: test(u, y, w) says where, piece(u0, u1, y, w, m, ax) draws one
-  function rows(test, piece) { for (let ax = 0; ax < 2; ax++) for (let y = 1; y < HY - 1; y++) for (let w = 0; w < W; w++) for (let u = 0; u < W; u++) { const at = (a, b, c) => (ax ? vget(c, b, a) : vget(a, b, c)), m = test(at, u, y, w, ax); if (!m) continue; let e = u + 1; while (e < W && test(at, e, y, w, ax) === m) e++; piece(u, e, y, w, m, ax); u = e - 1; } }
+  function* rows(test, piece) { for (let ax = 0; ax < 2; ax++) { const at = (a, b, c) => (ax ? vget(c, b, a) : vget(a, b, c)), su = ax ? W : 1, sw = ax ? 1 : W; for (let y = 1; y < HY - 1; y++, y % 6 || (yield)) for (let w = 0; w < W; w++) for (let u = 0; u < W; u++) { if (vox[y * WW + w * sw + u * su] === 0) continue; const m = test(at, u, y, w, ax); if (!m) continue; let e = u + 1; while (e < W && test(at, e, y, w, ax) === m) e++; piece(u, e, y, w, m, ax); u = e - 1; } } }   // (test says no to an empty place, so those are passed over)
   const S1 = (m) => m !== 0 && m !== M_.WATER && m !== M_.BARRIER && m !== 255;
-  function wallTops() {
+  function* wallTops() {
     const F = {}, box = (c, t, ax, u0, y0, w0, u1, y1, w1, r) => { const k = t + c, g = F[k] || (F[k] = { c, t, g: S.G() }); if (ax === 0) boxAt(g.g, u0, y0, w0, u1, y1, w1, r); else boxAt(g.g, w0, y0, u0, w1, y1, u1, r); };
     // a coping along the top of every wall, fence and rail one block thick
-    rows((at, u, y, w, ax) => { const m = at(u, y, w); if (!S1(m) || !CAP[m] || S1(at(u, y + 1, w)) || S1(at(u, y, w - 1)) || S1(at(u, y, w + 1))) return 0; if (hid[ax ? vIdx(w, y, u) : vIdx(u, y, w)]) return 0; const run = S1(at(u - 1, y, w)) || S1(at(u + 1, y, w)); return run ? m : 0; }, (u0, u1, y, w, m, ax) => {
+    yield* rows((at, u, y, w, ax) => { const m = at(u, y, w); if (!S1(m) || !CAP[m] || S1(at(u, y + 1, w)) || S1(at(u, y, w - 1)) || S1(at(u, y, w + 1))) return 0; if (hid[ax ? vIdx(w, y, u) : vIdx(u, y, w)]) return 0; const run = S1(at(u - 1, y, w)) || S1(at(u + 1, y, w)); return run ? m : 0; }, (u0, u1, y, w, m, ax) => {
       if (u1 - u0 < 2) return; const [c, t] = CAP[m]; if (!ax) { const more = (u) => vget(u, y, w) === m && !S1(vget(u, y + 1, w)) && !(S1(vget(u, y, w - 1)) && S1(vget(u, y, w + 1))); if (more(u0 - 1)) u0--; if (more(u1)) u1++; } box(c, t || 'plain', ax, u0 - .04, y * .5 + .42, w - .055, u1 + .04, y * .5 + .54, w + 1.055, .02); });
     // roofs: every step of tiles ends in a rounded nose, with tiles running up from it
-    const T = {}; for (const s of [-1, 1]) rows((at, u, y, w) => { const m = at(u, y, w); return (m === M_.ROOF || m === M_.SLATE) && !S1(at(u, y + 1, w)) && !S1(at(u, y, w + s)) && !S1(at(u, y - 1, w + s) && 0) && S1(at(u, y + 1, w - s)) && at(u, y + 1, w - s) === m ? m : 0; }, (u0, u1, y, w, m, ax) => {
+    const T = {}; for (const s of [-1, 1]) yield* rows((at, u, y, w) => { const m = at(u, y, w); return (m === M_.ROOF || m === M_.SLATE) && !S1(at(u, y + 1, w)) && !S1(at(u, y, w + s)) && !S1(at(u, y - 1, w + s) && 0) && S1(at(u, y + 1, w - s)) && at(u, y + 1, w - s) === m ? m : 0; }, (u0, u1, y, w, m, ax) => {
       const c = MATV[m].c, k = 'plain' + tone(c, .86), g = F[k] || (F[k] = { c: tone(c, .86), t: 'plain', g: S.G() }), e = s > 0 ? w + 1 : w, yt = y * .5 + .5; if (ax === 0) boxAt(g.g, u0 - .03, yt - .12, e - .07, u1 + .03, yt + .03, e + .07, .03); else boxAt(g.g, e - .07, yt - .12, u0 - .03, e + .07, yt + .03, u1 + .03, .03);
       const q = T[m] || (T[m] = S.G()); for (let i = 0; i < (u1 - u0) * 2; i++) { const st = q.n, r = .15; for (const [z, h] of [[.05, .02], [-1.02, .1]]) for (const [a, b, nx, ny] of [[-r, 0, -.8, .6], [-r * .55, .085, -.45, .9], [r * .55, .085, .45, .9], [r, 0, .8, .6]]) q.v(a, b + h, z, nx, ny, 0); for (let j = 0; j < 3; j++) q.q(st + j, st + j + 1, st + j + 5, st + j + 4); q.move(st, ax === 0 ? { x: u0 + .25 + i * .5, y: yt - .03, z: e, ry: s > 0 ? 0 : PI } : { x: e, y: yt - .03, z: u0 + .25 + i * .5, ry: s > 0 ? PI / 2 : -PI / 2 }); }
     });
-    for (const m in T) put('plain', MATV[m].c, T[m], [1, 1], (x, y, z) => .84 + .26 * rnd(floor(x * 2 + .01), floor(y * 2 + .5), floor(z * 2 + .01)));
-    for (const k in F) put(F[k].t, F[k].c, F[k].g, [2, 2]);
+    for (const m in T) { yield; put('plain', MATV[m].c, T[m], [1, 1], (x, y, z) => .84 + .26 * rnd(floor(x * 2 + .01), floor(y * 2 + .5), floor(z * 2 + .01))); }
+    for (const k in F) { yield; put(F[k].t, F[k].c, F[k].g, [2, 2]); }
   }
   // a building's outside: a skirting, a moulded band at each floor, boards down the corners
   function shell(o) {
@@ -313,7 +350,7 @@ window.SCProps = function (THREE, S, X) {
   // =====================================================================
   //  Lamps
   // =====================================================================
-  function lamps(list) {
+  function* lamps(list) {
     const g = S.G(), post = []; for (const [x, y, z] of list) {
       let n = 0; while (vget(x, y - 1 - n, z) === M_.TRIM) n++; if (n >= 4 && air(x + 1, y - 1, z) && air(x - 1, y - 1, z) && air(x, y - 1, z + 1) && air(x, y - 1, z - 1)) { post.push([x, y, z, n]); continue; }
       for (const [dx, dy, dz] of [[1, 0, 0], [-1, 0, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]]) { if (!air(x + dx, y + dy, z + dz)) continue; const p = .035, L = (a, b, c) => vget(x + a, y + b, z + c) === M_.LAMP;
@@ -322,6 +359,7 @@ window.SCProps = function (THREE, S, X) {
     }
     if (g.n) put('plain', 0x4a4650, g, [1, 1]);
     for (const [x, y, z, n] of post) {   // a street lamp: a moulded post and a lantern
+      yield;
       const b = board(x + .5, 0, z + .5), yb = (y - n) * .5, yt = y * .5, I = 0x3f4a4a, sq = (r, k) => outline([[-r, -r], [r, -r], [r, r], [-r, r]], k, 3);
       b('plain', I, (g) => { const q = [[yb, 0], [yb + .34, 0], [yb + .4, .06], [yb + .5, .1], [yb + .56, .05], [yb + .64, .11], [yb + .8, .13], [yt - .5, .15], [yt - .42, .08], [yt - .34, .08], [yt - .26, .14], [yt - .08, .03], [yt, .02]]; q.crease = .55; stack(g, sq(.5, .14), q); for (let i = 0; i < 8; i++) { const a = i / 8 * TAU + .39, st = g.n; boxAt(g, -.03, yb + .86, .34, .03, yt - .55, .385); g.move(st, { ry: a }); } }, [1, 1]);
       b('lamp', 0xffffff, (g) => { const q = [[yt + .02, .1], [yt + .48, .05]]; stack(g, sq(.5, .05), q); }, [1, 1]);
@@ -332,10 +370,10 @@ window.SCProps = function (THREE, S, X) {
   // =====================================================================
   //  On the ground: tufts of grass, flowers, pebbles. Low enough to hide nothing
   // =====================================================================
-  function ground() {
-    const tuft = S.G(), dry = S.G(), pet = S.G(), mid = S.G(), peb = S.G(); let n = 0;
+  function* ground() {
+    let tuft = S.G(), dry = S.G(); const tufts = [tuft], dries = [dry], pet = S.G(), mid = S.G(), peb = S.G(); let n = 0;
     const blade = (g, x, y, z, a, h, w, lean) => { const c = cos(a), s = sin(a), N = [s * .3, .95, -c * .3], A = [x - c * w, y, z - s * w], B = [x + c * w, y, z + s * w], C = [x + s * lean, y + h, z - c * lean], v = (p) => g.v(...p, ...N), a1 = v(A), b1 = v(B), c1 = v(C); g.t(a1, b1, c1); g.t(a1, c1, b1); };
-    for (let z = 1; z < W - 1; z++) for (let x = 1; x < W - 1; x++) {
+    for (let z = 1; z < W - 1; z++) { if (z % 6 === 0) { yield; if (tuft.n > 3000) tufts.push(tuft = S.G()); if (dry.n > 3000) dries.push(dry = S.G()); } for (let x = 1; x < W - 1; x++) {   // (the grass is kept in a few lots, so none takes long to add)
       let y = -1; for (let k = G + 9; k >= G - 5; k--) if (S1(vget(x, k, z))) { y = k; break; } if (y < 0 || X.covered(x, y + 1, z)) continue; let flat = 0; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (S1(vget(x + dx, y, z + dz)) && !S1(vget(x + dx, y + 1, z + dz))) flat++; if (flat < 3) continue; const m = vget(x, y, z), r = rnd(x, 77, z), gy = (y + 1) * .5; if (vget(x, y + 1, z) !== 0) continue;
       const near = S1(vget(x + 1, y + 1, z)) || S1(vget(x - 1, y + 1, z)) || S1(vget(x, y + 1, z + 1)) || S1(vget(x, y + 1, z - 1));
       if (m === M_.GRASS && r < (near ? .42 : .12)) { const px = x + .2 + rnd(x, 1, z) * .6, pz = z + .2 + rnd(x, 2, z) * .6; for (let i = 0; i < 5; i++) blade(tuft, px + (rnd(x, i, z) - .5) * .28, gy, pz + (rnd(z, i, x) - .5) * .28, rnd(x + i, 3, z) * TAU, .13 + rnd(x, i + 9, z) * .13, .016, (rnd(x, i, z + 5) - .5) * .16);
@@ -343,8 +381,8 @@ window.SCProps = function (THREE, S, X) {
       else if ((m === M_.SAND || m === M_.DIRT) && r < (near ? .22 : .05) && y > G - 5) { const px = x + .5, pz = z + .5; for (let i = 0; i < 8; i++) blade(dry, px + (rnd(x, i, z) - .5) * .2, gy, pz + (rnd(z, i, x) - .5) * .2, rnd(x + i, 3, z) * TAU, .16 + rnd(x, i + 9, z) * .16, .012, (rnd(x, i, z + 5) - .5) * .3); }
       if ((m === M_.SAND || m === M_.DIRT || m === M_.GRASS || m === M_.SANDSTONE || m === M_.STONE) && rnd(x, 5, z) < (near ? .2 : .035)) for (let i = 0; i < 2; i++) { const st = peb.n, k = .05 + rnd(x, i, z + 2) * .08; const o = Array.from({ length: 6 }, (_, q) => { const a = q / 6 * TAU, l = k * (.85 + .4 * rnd(q, x + i, z)); return [cos(a) * l, sin(a) * l * .8]; }), w = [[0, 0], [k * .5, k * .02], [k * .8, k * .4]]; w.crease = .6; w.dome = k * .06; stack(peb, o, w); peb.move(st, { x: x + .15 + rnd(i, x, z) * .7, y: gy - .012, z: z + .15 + rnd(i, z, x) * .7, ry: rnd(i, x, z) * 6 }); }
       n++;
-    }
-    put('low', 0x4f9438, tuft, [1, 1], (x, y) => .82 + 1.6 * (y * 2 % 1) * .5); put('low', 0xb59a58, dry, [1, 1]); if (pet.n) put('low', 0xffffff, pet, [1, 1], (x, y, z) => 1.05); if (mid.n) put('low', 0xffc22e, mid, [1, 1]); if (peb.n) put('low', X.mapPebble(), peb, [1, 1], (x, y, z) => .85 + .3 * rnd(x * 3, 1, z * 3));
+    } }
+    for (const g of tufts) { yield; put('low', 0x4f9438, g, [1, 1], (x, y) => .82 + 1.6 * (y * 2 % 1) * .5); } for (const g of dries) { yield; put('low', 0xb59a58, g, [1, 1]); } yield; if (pet.n) put('low', 0xffffff, pet, [1, 1], (x, y, z) => 1.05); if (mid.n) put('low', 0xffc22e, mid, [1, 1]); yield; if (peb.n) put('low', X.mapPebble(), peb, [1, 1], (x, y, z) => .85 + .3 * rnd(x * 3, 1, z * 3));
   }
 
   // =====================================================================
@@ -354,9 +392,15 @@ window.SCProps = function (THREE, S, X) {
   const whole = (b) => { for (let y = b[1]; y <= b[4]; y++) for (let z = b[2]; z <= b[5]; z++) for (let x = b[0]; x <= b[3]; x++) if (vget(x, y, z) !== b[6] || hid[vIdx(x, y, z)]) return false; return true; };
   const mir = (b) => [W - 1 - b[3], b[1], W - 1 - b[5], W - 1 - b[0], b[4], W - 1 - b[2], b[6]];
   // whole boxes of one material: each block not taken yet starts the biggest box it can
-  function boxes(m, minY, fn) { const seen = new Set(); for (let y = minY; y < HY; y++) for (let z = 0; z < W; z++) for (let x = 0; x < W; x++) { const k = (a, b, c) => vIdx(a, b, c); const is = (a, b, c) => vget(a, b, c) === m && !seen.has(k(a, b, c)) && !hid[k(a, b, c)]; if (!is(x, y, z)) continue; let x1 = x, z1 = z, y1 = y; while (is(x1 + 1, y, z)) x1++; grow: for (;;) { for (let a = x; a <= x1; a++) if (!is(a, y, z1 + 1)) break grow; z1++; } up: for (;;) { for (let c = z; c <= z1; c++) for (let a = x; a <= x1; a++) if (!is(a, y1 + 1, c)) break up; y1++; } for (let b = y; b <= y1; b++) for (let c = z; c <= z1; c++) for (let a = x; a <= x1; a++) seen.add(k(a, b, c)); fn([x, y, z, x1, y1, z1, m]); } }
+  function boxes(m, minY, fn) {
+    const seen = new Set(), is = (a, b, c) => { if (vget(a, b, c) !== m) return false; const i = vIdx(a, b, c); return !seen.has(i) && !hid[i]; };
+    for (let at = vox.indexOf(m, minY * WW); at >= 0; at = vox.indexOf(m, at + 1)) {
+      const y = floor(at / WW), z = floor(at / W) % W, x = at % W; if (!is(x, y, z)) continue; let x1 = x, z1 = z, y1 = y; while (is(x1 + 1, y, z)) x1++; grow: for (;;) { for (let a = x; a <= x1; a++) if (!is(a, y, z1 + 1)) break grow; z1++; } up: for (;;) { for (let c = z; c <= z1; c++) for (let a = x; a <= x1; a++) if (!is(a, y1 + 1, c)) break up; y1++; }
+      for (let b = y; b <= y1; b++) for (let c = z; c <= z1; c++) for (let a = x; a <= x1; a++) seen.add(vIdx(a, b, c)); fn([x, y, z, x1, y1, z1, m]);
+    }
+  }
   const walled = (B) => { const own = new Set(B.map((q) => q[0] + ',' + q[2])); return B.some((q) => [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dz]) => { const x = q[0] + dx, z = q[2] + dz; if (own.has(x + ',' + z)) return false; for (let y = q[1]; y <= q[4]; y++) if (!S1(vget(x, y, z))) return false; return true; })); };
-  function plan() {
+  function* plan() {
     hid.fill(0); jobs = []; const todo = (kind, fn) => jobs.push([kind, fn]);
     for (const r of recs) {
       if (r.kind === 'building') { todo('shell', () => shell(r.o)); continue; } if (r.kind === 'stairs') { todo('stairs', () => stairEdge(r.o)); continue; } if (r.kind === 'wall') { todo('boundary', () => boundary(r.o.h, r.o.m)); continue; }
@@ -365,14 +409,15 @@ window.SCProps = function (THREE, S, X) {
       if (r.kind === 'tree') { if (!whole(B[0])) continue; const n = B.length; B = B.filter((q, i) => !i || vget(q[0], q[1], q[2]) === M_.LEAVES); if (B.length < n * .5) continue; } else if (!B.every(whole)) continue;
       if (r.kind === 'round' && X.small() && walled(B)) continue;   // (a small arena's wall runs through it: rounding it would leave gaps in the wall)
       B.forEach(hide); let x0 = 99, y0 = 99, z0 = 99, x1 = 0, y1 = 0, z1 = 0; for (const b of B) { x0 = min(x0, b[0]); y0 = min(y0, b[1]); z0 = min(z0, b[2]); x1 = max(x1, b[3] + 1); y1 = max(y1, b[4] + 1); z1 = max(z1, b[5] + 1); } const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, ry = (r.o.turn || 0) + (r.m ? PI : 0), b = board(cx, y0 * .5, cz, ry), seed = rnd(x0, y0, z0);
-      if (r.kind === 'tree') { const t = B[0]; todo('tree', () => { tree(t[0] + .5, t[2] + .5, t[1] * .5, t[4] * .5 + .5, x0); crown(r.leaves, tone(0x58a544, .92 + seed * .2)); }); r.leaves = []; for (const q of B.slice(1)) for (let y = q[1]; y <= q[4]; y++) for (let z = q[2]; z <= q[5]; z++) for (let x = q[0]; x <= q[3]; x++) r.leaves.push([x, y, z]); }
+      if (r.kind === 'tree') { const t = B[0]; todo('tree', function* () { tree(t[0] + .5, t[2] + .5, t[1] * .5, t[4] * .5 + .5, x0); yield; yield* crown(r.leaves, tone(0x58a544, .92 + seed * .2)); }); r.leaves = []; for (const q of B.slice(1)) for (let y = q[1]; y <= q[4]; y++) for (let z = q[2]; z <= q[5]; z++) for (let x = q[0]; x <= q[3]; x++) r.leaves.push([x, y, z]); }
       else if (r.kind === 'palm') { const t = B[0]; todo('palm', () => palmTree(t[0] + .5, t[2] + .5, t[1] * .5, t[4] * .5 + .5, x0)); } else if (r.kind === 'cactus') todo('cactus', () => cactusAt(B, x0)); else if (r.kind === 'car') todo('car', () => car(b, r.o.hex, seed * .1)); else if (r.kind === 'bus') todo('bus', () => bus(b, r.o.hex, r.o.turn ? z1 - z0 : x1 - x0, (y1 - y0) * .5)); else if (r.kind === 'tractor') todo('tractor', () => tractor(b)); else if (r.kind === 'tipper') todo('tipper', () => tipper(b, r.o.hex));
       else if (r.kind === 'round') todo('round', () => round(footprint(B.map((q) => [q[0], q[2]]), B.length > 14 ? 1 : 2), B[0][1] * .5, B[0][4] * .5 + .5, B[0][6], seed));
     }
+    yield;
     // crates, each a metre (or half a metre) high; whole stacks of hay; sandbags; containers; lamps
-    const cr = [], la = []; for (let z = 0; z < W; z++) for (let x = 0; x < W; x++) for (let y = 1; y < HY; y++) { const m = vget(x, y, z); if (m === M_.LAMP) la.push([x, y, z]); if (m !== M_.CRATE) continue; let h = 1; while (vget(x, y + h, z) === M_.CRATE) h++; for (let k = 0; k < h; k += 2) cr.push([x, y + k, z, min(2, h - k)]); y += h; } for (const [x, y, z, h] of cr) hide([x, y, z, x, y + h - 1, z]); todo('crates', () => crates(cr));
-    boxes(M_.HAY, G, (b) => { if (b[4] - b[1] < 1 && b[3] - b[0] > 2) return; hide(b); todo('hay', () => hayStack(b)); }); boxes(M_.SANDBAG, G, (b) => { hide(b); todo('sandbags', () => sandbags(b)); });
-    for (const m of [M_.CRED, M_.CBLUE, M_.CYEL, M_.CGRN]) boxes(m, G, (b) => { const w = b[3] - b[0] + 1, d = b[5] - b[2] + 1, h = b[4] - b[1] + 1; if (h !== 5 || min(w, d) !== 2 || max(w, d) < 4) return; hide(b); todo('container', () => container(board((b[0] + b[3] + 1) / 2, b[1] * .5, (b[2] + b[5] + 1) / 2, d > w ? PI / 2 : 0), MATV[m].c, max(w, d), h * .5, 2, rnd(b[0], b[1], b[2]))); });
+    const cr = [], la = []; for (let z = 0; z < W; z++) for (let x = 0; x < W; x++) for (let y = 1; y < HY; y++) { const m = vox[y * WW + z * W + x]; if (m === 0) continue; if (m === M_.LAMP) la.push([x, y, z]); if (m !== M_.CRATE) continue; let h = 1; while (vget(x, y + h, z) === M_.CRATE) h++; for (let k = 0; k < h; k += 2) cr.push([x, y + k, z, min(2, h - k)]); y += h; } for (const [x, y, z, h] of cr) hide([x, y, z, x, y + h - 1, z]); todo('crates', () => crates(cr));
+    yield; boxes(M_.HAY, G, (b) => { if (b[4] - b[1] < 1 && b[3] - b[0] > 2) return; hide(b); todo('hay', () => hayStack(b)); }); boxes(M_.SANDBAG, G, (b) => { hide(b); todo('sandbags', () => sandbags(b)); });
+    yield; for (const m of [M_.CRED, M_.CBLUE, M_.CYEL, M_.CGRN]) boxes(m, G, (b) => { const w = b[3] - b[0] + 1, d = b[5] - b[2] + 1, h = b[4] - b[1] + 1; if (h !== 5 || min(w, d) !== 2 || max(w, d) < 4) return; hide(b); todo('container', () => container(board((b[0] + b[3] + 1) / 2, b[1] * .5, (b[2] + b[5] + 1) / 2, d > w ? PI / 2 : 0), MATV[m].c, max(w, d), h * .5, 2, rnd(b[0], b[1], b[2]))); });
     for (const [x, y, z] of la) { let n = 0; while (vget(x, y - 1 - n, z) === M_.TRIM) n++; if (n >= 4 && air(x + 1, y - 1, z) && air(x - 1, y - 1, z) && air(x, y - 1, z + 1) && air(x, y - 1, z - 1)) hide([x, y - n, z, x, y, z]); } todo('lamps', () => lamps(la));
     todo('openings', openings); todo('wallTops', wallTops); todo('ground', ground);
   }
@@ -380,6 +425,8 @@ window.SCProps = function (THREE, S, X) {
   return {
     hid, plan, count, reset() { recs = []; jobs = []; hid.fill(0); },
     rec(kind, bx, o, mirrored) { recs.push({ kind, boxes: bx, o: o || {}, m: 0 }); if (!mirrored) return; const q = Object.assign({}, o); if (kind === 'building') Object.assign(q, { x0: W - 1 - o.x1, x1: W - 1 - o.x0, z0: W - 1 - o.z1, z1: W - 1 - o.z0 }); if (kind === 'stairs') { const px = o.dz ? o.w - 1 : 0, pz = o.dx ? o.w - 1 : 0; Object.assign(q, { x: W - 1 - o.x - px, z: W - 1 - o.z - pz, dx: -o.dx, dz: -o.dz }); } if (kind !== 'wall') recs.push({ kind, boxes: bx.map(mir), o: q, m: 1 }); },
-    draw(o, l) { out = o; light = l; const was = S.hi; S.hi = true; for (const k in count) delete count[k]; try { for (const [k, f] of jobs) { tris = 0; f(); count[k] = (count[k] || 0) + tris; } } finally { S.hi = was; out = light = null; jobs = []; } },
+    // Both of these stop now and then (yield) so the page can build a map a few milliseconds at a time (index.html). A map that is
+    // given up halfway leaves nothing behind that the next one doesn't clear.
+    * draw(o, l) { out = o; light = l; S.hi = true; for (const k in count) delete count[k]; for (const [k, f] of jobs) { tris = 0; const r = f(); if (r) yield* r; else yield; count[k] = (count[k] || 0) + tris; } out = light = null; jobs = []; },
   };
 };

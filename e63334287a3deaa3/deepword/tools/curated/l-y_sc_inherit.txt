@@ -436,3 +436,18 @@ habits|bad habits
 dishes|crockery|plates
 jewelry|jewellery|jewelery
 stocks|shares
+height|hite
+nose|noze
+freckles|freckals
+money|mony
+house|hous
+face|fase
+blood type|blud type
+feet|feat
+ears|eers
+allergies|alergys
+intelligence|inteligents
+genes|jeens
+bad eyesight|bad eyesite
+weight|wate|wait
+teeth|teth

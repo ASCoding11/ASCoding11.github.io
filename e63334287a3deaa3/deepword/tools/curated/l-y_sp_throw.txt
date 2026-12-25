@@ -168,6 +168,12 @@ cricket|womens cricket
 Nine pin bowling|kegeln
 Candlepin bowling|candlestick bowling
 jai alai|cesta punta
+rugby|rugbie|rgby
+judo|judoe
+cricket|kricket
+bocce|botchy
+cornhole|kornhole
+football|futball
 
 [drop]
 five a side football

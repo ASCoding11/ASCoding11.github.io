@@ -271,6 +271,13 @@ badminton|badmitton
 oil wrestling|turkish wrestling|turkish oil wrestling
 pachisi|parcheesi
 falconry|hawking
+judo|judoe
+polo|polow
+chess|chss
+karate|carate
+sumo|sumoe
+yoga|yoger
+taekwondo|tikwondo
 
 [drop]
 footbag net

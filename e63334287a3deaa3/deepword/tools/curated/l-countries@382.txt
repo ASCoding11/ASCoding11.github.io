@@ -30,11 +30,6 @@ tanzania
 # kept out of the Abyss: placed here it pays 50.
 swaziland
 
-[lure]
-# Djibouti and Kyrgyzstan are the list's own lures: the "clever" J and Z pay 30 here.
-
-[deep]
-
 [gem]
 # Five names where the letter hides: the Q in Equatorial, the Z in Herzegovina, the only X besides Mexico's, the J
 # in the least-known -stan and the Z in the small English-speaking country of Central America.
@@ -44,9 +39,10 @@ luxembourg
 tajikistan
 belize
 
-[add]
-
 [drop]
 # Let through only by the slang "Naija" and the misspelling "Equador".
 nigeria
 ecuador
+germany
+georgia
+kuwait

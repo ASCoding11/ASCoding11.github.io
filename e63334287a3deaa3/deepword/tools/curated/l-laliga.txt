@@ -142,6 +142,17 @@ extremadura|cf extremadura
 burgos|burgos cf
 atletico madrid|athletico
 Hércules|alicante
+valencia|balencia
+sevilla|sevia|cevilla
+girona|jirona
+celta vigo|selta vigo
+getafe|jetafe
+deportivo la coruna|dep la coruna
+cadiz|kadiz
+almeria|almira
+levante|levantay|leventa|ud levante
+elche|elchay|elxe|elce
+eibar|aibar|ebar|iebar
 
 [show]
 # A better name to show for an answer: answer|Shown Name

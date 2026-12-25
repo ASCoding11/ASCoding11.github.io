@@ -215,6 +215,10 @@ Sri Lankan sloth bear|melursus ursinus inornatus
 Short-faced bear|arctodus|arctodus simus
 ABC Islands bear|admiralty island brown bear|abc bear
 Eurasian brown bear|russian brown bear
+sun bear|sun bare
+sloth bear|slof bear
+moon bear|moon bare
+cave bear|cave bare
 
 [drop]
 Mexican grizzly bear

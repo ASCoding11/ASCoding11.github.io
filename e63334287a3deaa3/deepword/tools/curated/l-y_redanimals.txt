@@ -33,6 +33,28 @@ Spider
 Butterfly
 Irish setter
 Lizard
+Shrimp
+--- 30
+Flamingo
+Red deer
+House finch
+Red coral
+Red salmon
+Rhode Island Red
+Crawfish
+Red king crab
+Koi
+Woodpecker
+Red-tailed hawk
+Clifford
+Clownfish
+Hereford cow
+Howler monkey
+Earthworm
+Sea anemone
+Dog
+Dachshund
+Red admiral
 
 [gem]
 Scarlet ibis
@@ -130,7 +152,7 @@ Nova Scotia duck tolling retriever|toller
 Red heeler
 Australian kelpie|kelpie
 Chow chow
-Ginger cat|red tabby|orange cat
+Ginger cat|red tabby|orange cat|red cat
 Red milk snake|milk snake
 Red ackie monitor|red ackie
 Red-headed rock agama
@@ -147,11 +169,11 @@ Blackbelly rosefish
 Thornyhead|shortspine thornyhead
 Red Irish lord
 Red sea bream|madai
-Red tilapia
+Red tilapia|tilapia
 Redtail catfish
 Rosy barb
 Red platy
-Red swordtail
+Red swordtail|swordtail
 Red devil cichlid
 Red zebra cichlid
 Flowerhorn cichlid|flowerhorn
@@ -172,7 +194,7 @@ Red sea cucumber
 Red octopus|east pacific red octopus
 Atolla jellyfish
 Blood-belly comb jelly
-Big red jellyfish
+Big red jellyfish|jellyfish
 Red spider mite
 Firebug
 Cotton stainer
@@ -211,3 +233,88 @@ Red fox squirrel
 Red velvet ant
 Red-banded leafhopper
 Red-shouldered ladybird
+Clifford|clifford the big red dog
+Red-tailed hawk|red tail hawk
+Red-bellied woodpecker
+Pileated woodpecker
+Red-winged blackbird
+Squid|red squid
+Indian red scorpion|red scorpion|scorpion
+Mexican red knee tarantula|red knee tarantula|tarantula
+Dog
+Poodle|red poodle
+Redback spider
+Boxelder bug
+Red racer
+Red salmon|salmon
+Rooster|hen
+Irish setter|red setter
+Starfish|sea star|red starfish
+Christmas Island red crab|christmas island crab
+Red panda|red panda bear
+Velvet mite|mite|red mite
+Two-spotted spider mite|spider mite
+Summer tanager|tanager
+House finch|finch
+Dragonfly|red dragonfly
+Butterfly|monarch
+Red-spotted newt|eft
+Red encrusting sponge|sponge|red sponge
+Sea anemone|anemone
+Hereford cow|bull|cattle
+Red river hog|hog
+Duroc|pig|duroc pig
+Earthworm|worm
+Red lory|lory
+Eastern red bat|bat
+Howler monkey|monkey
+Spider|red spider
+Cardinal beetle|beetle
+Ladybug|ladybird|lady bird|red ladybug
+Red bird of paradise|bird of paradise
+Frog|red frog|poison frog|forg
+Parrot|red parrot|red macaw
+Red drum|redfish
+Crab|krab
+Bird|red bird|brid|burd
+Fish|red fish|fihs
+Wolf|wulf|wofl
+Horse|hors
+Snake|snak|red snake
+Robin|red robin
+Squirrel|squirl|skwirl
+Kangaroo|kangaru
+Betta fish|beta fish
+
+[drop]
+Reedfish|red fish
+Reedfish|redfish
+cougar
+bobcat
+eel
+yacare caiman
+crappie
+bear paw clam
+coney
+reedfish
+red oak borer
+red maple borer
+red pine shoot moth
+red pine tip moth
+red bay psyllid
+red gum lerp psyllid
+red clover seed weevil
+red sunflower seed weevil
+red goldenrod aphid
+red mangrove shell
+red turnip beetle
+red date scale
+strawberry bud weevil
+strawberry sap beetle
+strawberry root louse
+strawberry flea beetle
+strawberry crown moth
+strawberry spider mite
+red hills salamander
+red hill copper
+mountain laurel mirid

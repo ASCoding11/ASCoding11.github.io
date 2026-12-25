@@ -42,8 +42,6 @@ camelopardalis
 phoenix
 lynx
 
-[deep]
-
 [gem]
 # The little fox, the toucan, the chameleon, the hunting dogs, the lizard and the foal.
 vulpecula
@@ -146,6 +144,5 @@ Anser Americanus|the american goose
 Xiphias|the swordfish constellation
 Pica Indica|the indian magpie
 Gallina|the hen constellation
-Circlet of Pisces|the circlet|circlet
 Three Leaps of the Gazelle|three leaps
 Niu mansion

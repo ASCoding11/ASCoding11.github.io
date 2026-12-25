@@ -28,6 +28,42 @@ Scar
 King Boo
 Padmé Amidala
 White Queen
+Daenerys Targaryen
+Cersei Lannister
+Joffrey Baratheon
+Nala
+Red Queen
+Anna
+--- 30
+King Triton
+Queen Elizabeth II
+Henry VIII
+King Charles III
+Cleopatra
+King Tut
+King Fergus
+Queen Elinor
+Marie Antoinette
+Queen Victoria
+White Witch
+Theoden
+Peter Pevensie
+Thor
+Odin
+King Candy
+Queen Poppy
+Jon Snow
+Night King
+King Leonidas
+King George III
+Aquaman
+Monkey King
+Goblin King
+Sarabi
+King Friday XIII
+Zeus
+Queen Charlotte
+Queen Bee
 
 [gem]
 Macbeth
@@ -39,31 +75,30 @@ Snow Queen
 
 
 [add]
-Robert Baratheon|king robert
-Joffrey Baratheon|king joffrey
-Tommen Baratheon|king tommen
-Cersei Lannister|queen cersei
-Margaery Tyrell|queen margaery
-Robb Stark|king in the north
-Jon Snow
-Stannis Baratheon
-Renly Baratheon
+Robert Baratheon|king robert|robert baratheon game of thrones
+Joffrey Baratheon|king joffrey|joffrey|joffery|jeoffrey|king joffery|jofry|king geoffrey game of thrones|geoffrey baratheon
+Tommen Baratheon|king tommen|tommen
+Cersei Lannister|queen cersei|cersei|cersi|circe lannister|cercei|cersie|cersi lannister
+Margaery Tyrell|queen margaery|margaery|marjorie tyrell
+Robb Stark|king in the north|robb|king robb|rob stark
+Jon Snow|john snow|jon snow game of thrones
+Stannis Baratheon|stannis|king stannis
+Renly Baratheon|renly|king renly
 Balon Greyjoy
 Euron Greyjoy
-Bran Stark|bran the broken
-Sansa Stark|queen sansa
-Aerys Targaryen|mad king|the mad king
-Viserys Targaryen|viserys
-Rhaenyra Targaryen|rhaenyra
-Aegon Targaryen|aegon the conqueror|aegon ii
-Jaehaerys Targaryen|jaehaerys
-Alicent Hightower|queen alicent
-Helaena Targaryen
+Bran Stark|bran the broken|bran|king bran
+Sansa Stark|queen sansa|sansa|queen in the north
+Aerys Targaryen|mad king|the mad king|aerys
+Viserys Targaryen|viserys|king viserys
+Rhaenyra Targaryen|rhaenyra|queen rhaenyra|rhaenera|raenyra
+Aegon Targaryen|aegon the conqueror|aegon ii|aegon|king aegon
+Jaehaerys Targaryen|jaehaerys|king jaehaerys
+Alicent Hightower|queen alicent|alicent
+Helaena Targaryen|helaena|queen helaena
 Mance Rayder|king beyond the wall
-Night King
+Night King|night's king|white walker king
 Olenna Tyrell|queen of thorns
 Selyse Baratheon
-Elessar
 Arwen
 Eomer
 Thengel
@@ -86,20 +121,20 @@ Queen Helen
 Tisroc
 Lady of the Green Kirtle
 King Cor
-King Triton|triton
+King Triton|triton|king tritan|ariel's father|ariels dad|king tryton|king tritin|king trident
 Queen Grimhilde|grimhilde
 Queen Ingrith
-Queen Clarion
-Kida|queen kida
+Queen Clarion|clarion|tinkerbell queen
+Kida|queen kida|princess kida
 King Kashekim Nedakh
-Zeus
-Hera
+Zeus|king zeus|zues|king of the gods
+Hera|queen hera
 Queen Ravenna|ravenna
 Queen Clementianna
 King Ben
-Queen Belle
+Queen Belle|belle
 King Adam|the beast
-King Roland
+King Roland|roland|sofia's dad|sofia the first dad
 King William
 Queen Uberta
 Horned King
@@ -110,9 +145,9 @@ Ruggedo
 Iracebeth
 Mirana
 Frigga
-Valkyrie
+Valkyrie|king valkyrie|valkyrie thor|valkrie
 T'Challa|tchalla
-Shuri
+Shuri|queen shuri
 M'Baku|mbaku
 Nereus
 King Atlan
@@ -124,8 +159,8 @@ Queen Aleena
 Daphnes Nohansen Hyrule
 King of Red Lions
 Ganondorf
-Sidon
-King Dorephan
+Sidon|king sidon|prince sidon
+King Dorephan|dorephan
 King Bulblin
 Zant
 Igos du Ikana
@@ -146,8 +181,6 @@ King Garon
 Queen Mikoto
 Elincia
 Dimitri
-Kingler
-Kingdra
 Kingambit
 Vespiquen
 Calyrex
@@ -184,12 +217,12 @@ Jarvan
 Viego|ruined king
 Lich King
 Arthas
-Varian Wrynn
+Varian Wrynn|king varian|varian
 Anduin Wrynn
 Terenas Menethil
-Magni Bronzebeard
+Magni Bronzebeard|magni
 Queen Azshara|azshara
-Sylvanas|banshee queen
+Sylvanas|banshee queen|sylvanas windrunner|queen sylvanas
 Moira Bronzebeard
 Talanji
 King Rastakhan
@@ -197,19 +230,19 @@ King Llane
 King Krush
 King Mukla
 King Togwaggle
-Hades
+Hades|king hades|king of the underworld
 Persephone
 Pale King
 White Lady
 King of All Cosmos
-Marceline|vampire queen
+Marceline|vampire queen|marceline the vampire queen|marcelline
 Vampire King
 Ice Queen
-Asgore|king asgore
+Asgore|king asgore|asgore dreemurr
 Toriel|queen toriel
 Card King
 King Slime
-Queen Bee
+Queen Bee|bee queen
 Queen Slime
 Queen Sectonia|sectonia
 King Hippo
@@ -224,14 +257,14 @@ Queen Zeal
 King Guardia
 Queen Leene
 Queen Himiko
-Queen Elizabeth II|queen elizabeth
+Queen Elizabeth II|queen elizabeth|the queen|queen elizabeth the second|elizabeth ii|queen elisabeth|queen elizabith|queen elizebeth|queen elizabeth 2
 King George VI
-Edward VIII
-King Charles III|king charles
-King George III|king george
-Queen Victoria
+Edward VIII|king edward|king edward viii
+King Charles III|king charles|prince charles king|charles iii|king charles 3
+King George III|king george|george iii|mad king george|king george 3|george the third|king george hamilton
+Queen Victoria|victoria|queen victorea|queen vic|queen victor|the young victoria
 Elizabeth I|queen elizabeth i
-Henry VIII|king henry viii
+Henry VIII|king henry viii|king henry|henry the eighth|henry 8|king henry the eighth|henry the 8th|king henry 8|king henry the 8th|henry viiii
 Anne Boleyn
 Catherine of Aragon
 Jane Seymour
@@ -239,11 +272,11 @@ Anne of Cleves|anna of cleves
 Katherine Howard
 Catherine Parr
 Mary Queen of Scots|mary stuart
-Marie Antoinette
-Louis XIV|sun king
-Cleopatra
+Marie Antoinette|queen marie antoinette|marie antionette|mary antoinette|marie antoinet|maria antoinette|let them eat cake queen
+Louis XIV|sun king|king louis|king louis xiv|king louis 14|louis the fourteenth
+Cleopatra|queen cleopatra|cleopetra|cleopatera|queen of egypt|cleopatre
 Nefertiti
-King Tut|tutankhamun
+King Tut|tutankhamun|king tutankhamun|tutankamun|king tut ankh amun|tutankhamen|tutenkamen|king tutt|king toot
 Ramses|rameses
 Seti
 Ahkmenrah
@@ -253,16 +286,16 @@ Queen Anne
 Eleanor of Aquitaine
 Henry II
 Edward Longshanks|edward i
-Robert the Bruce
-Ragnar Lothbrok|king ragnar
-King Ecbert
+Robert the Bruce|robert bruce
+Ragnar Lothbrok|king ragnar|ragnar|ragnar lodbrok|ragnar lothbrock|ragnar vikings
+King Ecbert|ecbert|king egbert
 King Aelle
 Harald Finehair
-Bjorn Ironside
+Bjorn Ironside|bjorn|king bjorn
 Alfred the Great|king alfred
-King Jaffe Joffer
-Akeem
-Pirate King
+King Jaffe Joffer|jaffe joffer|king joffer|coming to america king|king jaffe joffa
+Akeem|prince akeem|king akeem
+Pirate King|elizabeth swann|pirate king elizabeth
 Queen Amidala
 Queen Jamillia
 Queen Breha
@@ -285,7 +318,7 @@ King Thorax
 King Thistle
 Queen Thistle
 King Andrias
-King Harrow
+King Harrow|harrow
 King Ezran|ezran
 Queen Sarai
 Queen Aanya
@@ -295,10 +328,10 @@ Fire Lord Zuko|zuko
 Fire Lord Azulon
 Fire Lord Sozin
 Fire Lord Izumi
-Queen Celeste
+Queen Celeste|celeste|babar's wife
 Ahadi
 King Obasi
-Queen Watevra Wa'Nabi|watevra wanabi
+Queen Watevra Wa'Nabi|watevra wanabi|watevra|queen whatevra|queen whatever wanabi|queen whatevra wa'nabi
 Queen of the Night
 Jack Skellington
 Mouse King
@@ -307,7 +340,7 @@ King Thrushbeard
 Frog King
 King Shahryar|shahryar
 Scheherazade
-Monkey King|sun wukong
+Monkey King|sun wukong|wukong
 Dragon King
 Queen of Sheba
 King Saul
@@ -347,7 +380,7 @@ Queen Margaret
 Edward IV
 Aegeus
 Pelias
-Creon
+Creon|king creon
 Laius
 Tantalus
 Sisyphus
@@ -379,7 +412,7 @@ Jupiter
 Juno
 Kronos|cronus
 Rhea
-Poseidon
+Poseidon|king poseidon|posiden
 Wealhtheow
 Hygelac
 Dasharatha
@@ -463,7 +496,7 @@ Meruem
 Ainz Ooal Gown|ainz
 Queen Serenity
 Neo-Queen Serenity
-Queen Beryl
+Queen Beryl|beryl
 King Endymion
 Queen Nehelenia
 Atem|pharaoh atem
@@ -490,8 +523,6 @@ Queen Tabitha
 King Colbert
 Regan
 Cordelia
-Queen Titania
-King Oberon
 Ozma
 Queen Zixi
 King Rinkitink
@@ -501,11 +532,11 @@ King Grizzle
 King Charming
 Queen Rapunzel
 King Philip
-Queen Aurora
-King Eric
+Queen Aurora|aurora
+King Eric|prince eric
 Queen Ariel
 King Naveen
-Queen Tiana
+Queen Tiana|tiana
 Queen Evie
 Queen Mal
 Queen Tilly
@@ -513,7 +544,7 @@ King Magnus
 Queen Lucinda
 Queen Medb of Connacht
 King Conchobar
-Queen Maeve
+Queen Maeve|maeve|queen mave
 King Lir
 King Cormac
 Queen Boudica|boudicca
@@ -521,7 +552,7 @@ King Canute
 King Cnut
 William the Conqueror
 Richard the Lionheart
-Mary Tudor|bloody mary
+Mary Tudor|bloody mary|queen mary tudor|mary i|queen mary 1
 Lady Jane Grey
 Henry VII
 Edward VI
@@ -536,18 +567,6 @@ Queen Mary
 King Edward VII
 King George V
 Queen Alexandra
-King Juan Carlos
-Queen Margrethe
-King Harald
-King Carl Gustaf
-Queen Silvia
-Queen Maxima
-Queen Rania
-King Abdullah
-King Hussein
-King Bhumibol
-King Mswati
-King Tupou
 King Kamehameha
 Queen Liliuokalani
 Queen Kaahumanu
@@ -603,7 +622,6 @@ Krishnadevaraya
 King Harsha
 Tipu Sultan
 Raja Ranjit Singh
-Robert Bruce
 Mary of Guise
 James VI
 Charles I
@@ -613,5 +631,135 @@ William III
 Queen Mary II
 George I
 George II
-George IV
+George IV|king george iv|prince regent
 William IV
+Loki|king loki
+Queen Mia|mia thermopolis|mia from princess diaries|princess mia
+Queen Elena|elena of avalor|elena
+King Raul
+King Pig|angry birds king pig
+King of Ooo
+King Rauru|rauru
+Queen Sonia
+Queen Atta|princess atta|atta
+Queen Ant|ant queen
+Lagertha|queen lagertha
+King Aethelwulf|aethelwulf
+Queen Akasha|akasha|queen of the damned
+Mordred
+King Julien|king julien xiii|julien|king julien madagascar|julian madagascar|king juliet madagascar|madagascar king|lemur king
+Elsa|elsa from frozen|alsa|elza|elsa frozen|ice queen elsa|elsa the snow queen
+King Arthur|arthur|arthur pendragon|arther
+Mufasa|king mufasa|simba's dad|mustafa lion king|simba's father|mufasa lion king
+Simba|king simba|simba the lion king|cimba
+Queen of Hearts|alice in wonderland queen|off with their heads queen
+Evil Queen|snow white's stepmother|evil queen snow white|snow white queen|the evil queen from snow white|snow white's evil queen|mirror mirror queen
+Black Panther|king t'challa|king of wakanda|black panther king|tachala
+Bowser|king bowser|browser mario|king browser
+Aragorn|king aragorn|king elessar|king aragon|elessar|strider|king of gondor|aragorn lord of the rings
+King Kong|donkey kong king|kong
+Old King Cole|king cole|king coal
+Ice King|simon petrikov|ice king adventure time
+King Midas|midas|midas king|king with golden touch
+Burger King|burger king guy
+King Dedede|dedede|king ddd|king dede
+Queen Clarisse Renaldi|clarisse renaldi|queen renaldi|julie andrews princess diaries|princess diaries queen
+Aslan|king aslan|aslan the lion
+King Harold|harold|fiona's dad|shrek king|harold shrek|king frog shrek|king harald shrek
+Queen Lillian|lillian|fiona's mom|queen lilly shrek|fionas mum|queen lilly
+Scar|king scar|taka|scar lion king|scar from the lion king|uncle scar
+King Boo|boo king
+Padmé Amidala|padme|amidala|queen padme|padmay|padmae
+Red Queen|red quean
+King Louie|louie|king lewie|king louis jungle book|jungle book king|king luie
+King Lear|lear|king leer|king leir|king leah lear
+Macbeth|king macbeth|mcbeth|macbeath|mackbeth
+King Babar|babar the elephant|barbar|king barbar|baba the elephant|babar elephant
+Queen Guinevere|gwenevere|guenevere|gwen queen|queen gwenevere|queen guenevere|gwinevere|guinivere|queen guinivere|quinevere
+Nala|queen nala|nalla|narla
+Sarabi|queen sarabi|simba's mom|simba's mum|sarabie
+Anna|anna from frozen|princess anna|ana frozen
+Theoden|king theoden|king of rohan|king theodin|theodan
+Peter Pevensie|king peter|peter narnia|peter from narnia
+Susan Pevensie|queen susan|susan from narnia|susan narnia
+Edmund Pevensie|king edmund|edmund|edmund from narnia|edmond narnia
+Lucy Pevensie|queen lucy|lucy from narnia|lucy narnia
+Caspian|prince caspian|king caspien
+King Claudius|claudius|king cladius|claudius hamlet
+Queen Gertrude|gertrude|hamlet's mother|hamlet's mum
+Duncan|king duncan
+Daenerys Targaryen|daenerys|khaleesi|dany|queen daenerys|denerys|daenarys|dragon queen|mother of dragons|daenerys targarian|kaleesi|khalesi|danaerys|daneris|calisi|kalisi|danerys
+King Agnarr|agnarr|elsa's dad|anna and elsa's dad
+Queen Iduna|iduna|elsa's mom|elsas mum
+King Hubert|hubert|prince phillips dad
+King Stefan|stefan|sleeping beauty's dad|king stephan|king steven sleeping beauty
+King Fergus|fergus|merida's dad
+Queen Elinor|elinor|queen eleanor|merida's mom|queen elenor|meridas mum
+King Magnifico|magnifico|king from wish
+King Leonidas|leonidas|spartan king|king leonides|leonidis|king of sparta|300 king
+Priam|king priam
+Agamemnon|king agamemnon|agamemmnon|agamenon
+King Oedipus|oedipus|oedipus rex|odipus|eodipus
+King Minos|minos|king of crete
+Menelaus|king menelaus
+Odysseus|king odysseus|ulysses|odyseus|oddyseus|king of ithaca
+Queen Jocasta|jocasta
+Queen Narissa|narissa|enchanted queen
+Queen Ramonda|ramonda|black panthers mom
+King Orm|orm|ocean master
+Atlanna|queen atlanna|aquaman's mom
+Aquaman|arthur curry|king of atlantis|acquaman
+Hippolyta|queen hippolyta|wonder woman's mom|wonder woman's mother
+Namor|king namor|namor the submariner
+T'Chaka|king t'chaka
+Thranduil|king thranduil|legolas's dad|legolas dad|elf king the hobbit
+King Thorin|thorin|king under the mountain
+Dain Ironfoot|dain|king dain
+Tirian|king tirian
+Miraz|king miraz
+Witch-king of Angmar|witch king|lord of the nazgul
+King Randor|randor|he man's dad|king randor he man
+Bumi|king bumi
+Kuei|king kuei
+King Friday XIII|king friday|mister rogers king|king friday 13th|king friday daniel tiger
+Queen Sara Saturday|queen sara|queen saturday|queen sarah saturday
+Uther Pendragon|uther|king uther|arthur's father
+King Pellinore|pellinore
+King Rhoam|rhoam|zelda's dad
+King Moonracer|king moonraiser|king of misfit toys|king of the misfit toys|moonracer|king of the island of misfit toys
+Queen Barb|barb|barb trolls|queen of rock trolls
+King Gristle|king gristle jr|gristle|king gristle junior|bergen king
+Queen Poppy|poppy trolls|princess poppy|poppy from trolls
+King Peppy|peppy|poppys dad
+Thor|king thor|king of asgard|thor odinson
+Odin|king odin|odin allfather
+Goblin King|king jareth|david bowie labyrinth|labyrinth goblin king
+Pumpkin King|jack skellinton|halloween town king|jack skelington
+White Witch|the white witch of narnia|white witch narnia|the witch from narnia
+Jadis|queen jadis
+Killmonger|king killmonger|erik killmonger
+King Candy|king kandy wreck it ralph|wreck it ralph king|turbo wreck it ralph
+Oberon|king oberon|king of the fairies|fairy king
+Titania|queen titania|fairy queen|queen of the fairies
+King Humperdinck|humperdinck|humperdink
+King Richard|king richard the lionheart|king richard robin hood|richard lionheart|king richard lion heart
+Prince John|prince john robin hood
+King Neptune|neptune|king neptune spongebob|king neptun
+King K. Rool|k rool|king k role
+Gilgamesh|king gilgamesh
+Beowulf|king beowulf|baowulf
+King Dice|king dice cuphead|mr king dice
+Queen Charlotte|charlotte|queen charlotte bridgerton|bridgerton queen|queen charlot
+King of Siam|the king and i|king mongkut|king mongut
+King Bob|king bob minions|king bob recess|bob minion king
+Emperor Kuzco|kuzko|emperor cusco|cuzco
+The Sultan|jasmine's dad|sultan aladdin
+King Bradley|fuhrer king bradley|wrath
+
+[drop]
+slaking
+banquo
+lord licorice
+fiona
+princess celestia
+king julien xiii

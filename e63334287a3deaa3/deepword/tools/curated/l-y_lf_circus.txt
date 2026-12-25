@@ -554,6 +554,9 @@ Caramel corn|caramel popcorn
 Apes|ape
 Tent|circus tent|big circus tent
 Plate spinner|plate spinning
+Tent|tetn|tnet
+Monkeys|monkies
+Magician|magishan
 
 [drop]
 pies

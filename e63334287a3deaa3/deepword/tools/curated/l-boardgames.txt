@@ -157,8 +157,6 @@ hnefatafl
 13 dead end drive
 shut the box
 
-[deep]
-
 [add]
 Camp Pinetop
 Cauldron Quest
@@ -173,7 +171,7 @@ Clue: The Office|clue the office
 Clue: Discover the Secrets|clue discover the secrets|cluedo discover the secrets
 Clue Escape|clue escape the midnight hotel
 Carcassonne: Mists over Carcassonne|mists over carcassonne
-Carcassonne Junior
+Carcassonne Junior|kids of carcassonne
 # ---- more spellings for answers the list already has
 monopoly|monopoly junior|monopoly jr|monopoly board game
 chess|chess board
@@ -277,9 +275,9 @@ Tiddlywinks|tiddly winks|tiddledywinks
 Peg solitaire|peg game|hi q
 # ---- little-kid and family shelf games
 Bingo|bingo game|bingo cards
-Memory|memory game|matching game|the memory game|concentration
+Memory|memory game|matching game|the memory game|concentration|concentrate
 Pop the Pig
-Cootie|the game of cootie|cooties
+Cootie|the game of cootie|cooties|cootie bug|cootie bugs|cootys|kootie
 Hi Ho! Cherry-O|hi ho cherry o|hi ho cherrio|hi ho cherry oh|hi-ho cherry-o
 Don't Wake Daddy|dont wake daddy|don't wake dad
 Ants in the Pants|ants in pants
@@ -353,7 +351,7 @@ Tenzi
 Left Center Right|lcr|left right center
 Qwixx
 Rack-O|racko
-Chickenfoot|chicken foot
+Chickenfoot|chicken foot|chicken foot dominoes|chicken feet
 # ---- party, word and trivia games
 Tapple
 Blurt
@@ -385,7 +383,7 @@ Medium
 Herd Mentality
 Hues and Cues
 Blank Slate
-The Chameleon|chameleon
+The Chameleon|chameleon|camelion|cameleon|chamelion|chamelon
 Insider
 Spyfall
 A Fake Artist Goes to New York|fake artist
@@ -436,7 +434,7 @@ Munchkin
 Fluxx
 Bohnanza
 6 Nimmt|take 5|6 nimmt!
-Citadels
+Citadels|citidels|citadells
 Bang|bang!
 Saboteur
 Guillotine
@@ -444,7 +442,7 @@ Gloom
 Killer Bunnies|killer bunnies and the quest for the magic carrot
 Skull|skull and roses
 Sheriff of Nottingham
-Cockroach Poker
+Cockroach Poker|cockroaches poker|roach poker
 Deception Murder in Hong Kong|deception
 Blood on the Clocktower
 Two Rooms and a Boom
@@ -459,7 +457,7 @@ Escape The Curse of the Temple
 # ---- strategy and hobby games
 Photosynthesis
 Parks
-Calico
+Calico|calicko|caliko|calico cats
 Century Spice Road|century
 Lanterns
 Forbidden Desert
@@ -468,7 +466,7 @@ Risk Legacy
 Risk 2210
 Flash Point Fire Rescue|flash point
 Horrified
-Castle Panic
+Castle Panic|castel panic|castle panick|panic castle
 Ghost Stories
 Burgle Bros
 Elder Sign
@@ -591,8 +589,8 @@ Fallout|fallout board game
 The Witcher Old World|witcher old world
 Dune War for Arrakis
 Cat Crimes
-Chicken Cha Cha Cha
-Coconuts
+Chicken Cha Cha Cha|chicken cha cha
+Coconuts|crazy coconuts
 Cheating Moth
 Cash 'n Guns|cash n guns|cash and guns
 Celestia
@@ -653,7 +651,7 @@ Clank Legacy
 Clank Catacombs
 Clinic
 Clockwork Wars
-Cloud 9
+Cloud 9|cloud nine
 Cloudspire
 Clue Master Detective
 Clue VCR Mystery Game
@@ -661,7 +659,7 @@ Clumsy Thief
 CO2|co2 second chance
 Coal Baron
 Coatl
-Cobra Paw
+Cobra Paw|kobra paw
 Cockroach Salad
 Code 777
 Codenames Undercover
@@ -716,7 +714,7 @@ Cytosis
 Cthulhu Realms
 Calimala
 Caesar and Cleopatra
-Camp Granada
+Camp Granada|camp grenada
 Campaign for North Africa
 Cannon
 Capablanca chess
@@ -731,7 +729,7 @@ Chu shogi
 Churchill
 Circular chess|byzantine chess|round chess
 Clash of Monarchs
-Clue Junior Case of the Missing Cake
+Clue Junior Case of the Missing Cake|clue junior missing cake
 Conhex
 Conquest of Paradise
 Cram
@@ -793,7 +791,7 @@ Colossal Arena
 Command and Colors Ancients
 Company of Heroes
 Complots
-Connect 4 Launchers
+Connect 4 Launchers|connect 4 launch|connect four launchers
 Council of Verona
 Coup Rebellion G54
 Crazy Eights
@@ -853,9 +851,9 @@ Chopper Strike
 Cir Kis
 City Square Off
 Clash of Rage
-Clue Harry Potter
-Clue Star Wars
-Clue The Simpsons
+Clue Harry Potter|harry potter clue|clue hogwarts
+Clue Star Wars|star wars clue
+Clue The Simpsons|clue simpsons|simpsons clue
 Clue DVD Game
 Codinca
 Cogs and Commissars
@@ -1314,7 +1312,7 @@ Cave Evil
 Cavemen The Quest for Fire
 Caesar Seize Rome in 20 Minutes
 Chaosmos
-Charades
+Charades|sharades|sherades|sharades game|charads
 Charioteer
 Charon Inc
 Cheeky Monkey
@@ -1441,7 +1439,7 @@ Chase the Ace
 Chinese poker
 Calculation
 Chutes Away
-Call of Cthulhu The Card Game
+Call of Cthulhu The Card Game|call of cthulhu|call of cthulu|call of cuthulu
 Castle Ravenloft Board Game
 Catacombs and Castles
 Cat Stax
@@ -1454,7 +1452,7 @@ Clue Game of Thrones
 Clue Liars Edition
 Clue Conspiracy
 Clue Treachery at Tudor Mansion
-Connect 4 Blast
+Connect 4 Blast|connect four blast
 Connect Four Stackers
 Candy Land Disney Princess
 Candy Land Sweet Celebration
@@ -1478,6 +1476,55 @@ Crossbows and Catapults Fortress War
 Cruel Necessity
 Cuphead Fast Rolling Dice Game
 Cyclades Titans
+Commands and Colors|commands & colours|command and colors|command and colours
+Cities
+China
+Continuo
+Cube Quest
+Click Clack Lumberjack
+Coco Crazy|coco crazy game
+Criss Cross|crisscross
+Conquest
+Countdown|countdown board game
+The Cat in the Hat Game|cat in the hat|cat in the hat i can do that
+Chicken vs Hotdog|chicken vs hot dog|chicken versus hotdog
+Coraline Beware the Other Mother|coraline
+Cranium Wow
+Cranium Turbo
+Clue FX
+Caves and Claws
+chess|chest|chezz|chss
+clue|cleu|clu|clew|clue board game|klue|clewdo|kluedo
+candy land|kandy land
+connect four|conekt 4|connecting 4|connect forth
+chutes and ladders|shutes and ladders|shoots and laders
+catan|katan|catan settlers|catan board game
+chinese checkers|china checkers
+cards against humanity|cards against humans|cards of humanity|cards vs humanity
+carcassonne|carcason|karkasone
+cribbage|cribidge|crib board
+catch phrase|catch fraze|catch fase|katch phrase
+Crocodile Dentist|crocodile game|crocodile teeth game|alligator dentist|crocodile teeth|crocodile mouth game|crocodile biting game
+coup|coop|coupe|coup d'etat
+cascadia|kascadia
+camel up|camel race|camel racing
+Careers|carriers
+chinese chess|china chess
+Crokinole|croquinole|crokinol|crokanole|crockinole|krokinole|crokonole|croknole|crokenole
+Carrom|carrooms|carom board|caram board|caromm|karom
+Cosmic Encounter|cosmic|cosmic encouters
+Can't Stop|cant stop won't stop|cant stop dice
+Captain Sonar|captin sonar|captain sonor
+The Castles of Burgundy|castles of burgandy|castle of burgundy|castle of burgandy|burgundy castles|castles burgundy
+Cartographers|cartografers|cartographas
+crossbows and catapults|crossbow and catapults
+cash flow|cashflow 101
+The Crew|crew mission deep sea
+Caverna|cavurna|caverna cave farmers
+Caylus|kaylus|cailus
+Concordia|concordea|conkordia
+Civilization|civ|sid meier's civilization|civilazation|civillization
+connect four advanced|connect 4 advanced|advanced connect 4
 
 [drop]
 # Not board games: a spoken word game, a folk dance game, a track event and a squeeze toy.

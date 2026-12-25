@@ -521,9 +521,8 @@ sets the car's inputs) and see the ball a reaction time late (`react`); the leve
 `DIFF`: reaction, noise, aim, steering, top speed on the throttle, how much they boost, flips (`flip`), going up for a
 ball (`up`, `reach`), aerials, pad use, `cover` (how readily one alone drops back instead of diving in), `neat` (how
 much it cares to be lined up), `think`, and high balls: `high`, how often a bot reads one, and `late`, how far off its
-jump can be. **Rewritten in December 2026 for play against bots on your own page; bots in online rooms still use the
-old brain, `botThinkOnline`, with its own numbers in `BOT_ONLINE`.** They think in the physics ticks (`botsTick`, 60
-times a second, a fresh look at the ball's path 30 times a second), not once a frame, so they play the same on a slow
+jump can be. **Rewritten in December 2026, the same brain for practice and for online rooms (Pro there, run by the host).** They
+think in the physics ticks (`botsTick`, 60 times a second, a fresh look at the ball's path 30 times a second), not once a frame, so they play the same on a slow
 phone. How it works: (1) `takeLook` works out the ball's path for 4 s and how soon every car could get to it
 (`ballTime`, `driveTime`, from tables made with the real car). (2) On each team whoever can get there first from the
 right side goes (`claim`), the next covers behind it and the last stays deeper; a bot leaves the ball to a person who
@@ -539,9 +538,8 @@ themselves unstuck. Over about 60 matches a pairing, each level wins about three
 or in teams; Rookie is easier than it was and All-Star much harder. A high ball dropping into their own net (`highBall`: it passes over 6 up on its way in) they meet in
 the air (Dec 2026): `savePlan` picks where on the ball's path, the bot gets to the goal side of that spot, waits,
 and jumps or double-jumps in time (`riseTime`, from the car's real jump), with boost only to put a miss right; the
-best placed bot goes, the next covers a later point and a third plays on. Before a change to the bots, watch old
-against new with `tests/watch.js` (`OLD=orange` gives one side the old brain, `SET` tries other numbers) over a couple
-of hundred matches per level: single results swing a lot. `tests/bots.js` checks the levels' order, own goals, packs,
+best placed bot goes, the next covers a later point and a third plays on. Before a change to the bots, watch a couple
+of hundred matches per level with `tests/watch.js` (`SET` tries other numbers): single results swing a lot. `tests/bots.js` checks the levels' order, own goals, packs,
 empty goals, cars that get stuck, open goals and that no bot reacts before its reaction time. Each match the bots get random names from `BOT_NAMES` (no two alike, never a
 human player's name in the room; the host gives a bot a new name if someone joins with its name). Online the host
 sends each bot's name as its position in `BOT_NAMES` (in its `bh` row), so add new names at the end and don't
@@ -552,9 +550,20 @@ freezing until the room picks a new host.
 
 **Head-on clashes** (`clash`, December 2026): two cars that hit the ball from opposite sides within 0.13 s used to fire it
 at the roof at any speed, because the pushes away cancelled and the lift of each added up. The ball now leaves with
-at most 8 to 17 of upward speed (4 to 13 high), by how hard they met; sideways nothing changed. **Only in matches on
-your own page so far (`!online` in `ballVsCars`)**: online every player's page works out its own touches, so all have to
-change at once.
+at most 8 to 17 of upward speed (4 to 13 high), by how hard they met; sideways nothing changed. Online every
+player's page works out its own touches, so against someone on an older page the ball can still go up from their side.
+
+**Screen and sound** (`tests/screen.js`, on computer sizes). Name tags are placed nearest car first, and each keeps clear
+of the ball and of the tags already placed: near ones move up a line, far ones are left out. A ball only a few pixels wide
+gets a small marker over it (`#ballMark`). Tag sizes are measured only when their words change, never every frame. The last
+ten seconds are red and tick. The Volume slider in the pause menu (computers only) is the same `boostball-vol` setting.
+All sound goes through `mix`, a limiter and `master` (your Volume); goal effects are handed `mix` as their `master`. `sfx`
+puts anything with a place on its side of the screen (`sideOf`) and shifts repeated sounds a little (`VARIED`), so pass a
+position whenever there is one. `nearCar` plays the nearest other car's engine and boost. The crowd (`cheer`) answers goals,
+saves and shots and rises as the ball flies at a goal. A 3v3 measures about -24 LUFS at the starting volume, peaks under
+-5 dB. Going to another tab silences the game and pauses it against bots (online never pauses). Boost trails, supersonic
+sparks and drift smoke are so many a second along the car's path (`BOOST_PUFFS`, `SPARKS`), not so many a frame, so they
+look the same on a slow and a fast screen.
 
 **Camera** (`updateCamera`; `tests/camera.js` drives four matches and measures every frame). It is kept inside the arena
 at all times (`collideArena`), shake and landing dip included. In ball cam `keepCar` turns the look up or down so your
@@ -562,7 +571,11 @@ car is on the screen at the bottom and the ball at the top, clear of the score, 
 camera also moves back (`camFar`): before, a phone held sideways lost your own car under a high ball. While you are
 out after a demolition it stays by the spot, a little higher, and watches the ball (it used to fly out through the
 back wall); waiting for a place, it looks from above your own goal. A new start (kickoff, respawn) is a cut
-(`camSnap`), not a flight across the pitch.
+(`camSnap`), not a flight across the pitch. In or beside a goal the camera can be inside the
+arena and still have the post between it and your car, so `seeCar` slides it toward the line straight out of the goal, just
+far enough to see the car, and never faster than `CAM_GLIDE` when both are by a goal, or it would jump round the post.
+`tests/camera.js` drives a car round all four posts for that: a random match gets there too
+seldom, and one lucky match passed while about one in seven had the fault.
 
 **Controls:** jump presses are kept with their time (`jumpEdge`) and played back tick by tick (`jumpTick`), so two quick
 taps make a flip even when both fall between two frames; everything else is read once a frame (`readInput`). On touch,
@@ -589,6 +602,45 @@ on from their last update along the curve they were turning on (`tw`, the turn r
 updates), for up to 0.4 s when an update is late; the drawn car moves at its own speed and closes the gap to that
 estimate no faster than `CORR_V`, so a late update makes it glide rather than jump. A host running no bots sends no
 `bh`, and everyone then drops the bots it ran before.
+
+**Online on a bad line, and people coming and going (December 2026):** paths, fields and formats are as they were, so
+pages from before play in the same room; everything below is worked out on each page.
+- **One clock:** `.info/serverTimeOffset` is timed while the page is still loading and came out up to 0.36 s wrong,
+  differently for each player. `Net.askTime` asks again from inside the match with a tiny event (`type: 'clk'`, `m: -1`,
+  which every page skips; removed at once) that comes back with the server's time: six times after coming in, then
+  every 10 s. The quickest trip counts, and a correction is eased in inside `Net.now()`: the room's time never goes
+  back, because what the bots remember of the ball (`PATH`) goes by it.
+- **Coming in** (`settle`, the first `SETTLE` ms only): people who press Play in the same moment (a party launch does)
+  all find the room empty, so the last ones in on a team two or more bigger change sides, a car on someone else's
+  kickoff spot takes a free one (`freeSpot`; the host's bots too), and anyone past the room's size is sent back to the
+  menu ("That room is full…") or, from Quick match, to another lobby. Someone who has used Switch team is never moved, nor
+  the friend they joined (`ch` in their player node, the time they pressed it; older pages ignore it). The window starts when the match
+  is first known, because a slow line can take seconds to get that far.
+- **Goals wait for the line:** `Net.alive()` is false when the server has not answered this page for 1.5 s. A goal seen
+  then waits, with the ball held in the net (`heldV` keeps its speed for the banner), until it answers; if someone else has
+  had the ball since, it never happened.
+- **Away for more than `LOST` (3 s without an answer)**, and for up to a second after coming back, a page's own touches are
+  private (`Net.private`): they are not sent, the room's ball goes before them (`newerTouch`), and no goal counts. If nobody
+  else has had the ball by then, it is still theirs. The host that takes the ball over stamps it later than anything the
+  quiet page can have sent. So nobody comes back with a ball, or a goal, that only their screen had.
+- **Someone goes quiet** (a dead phone; closing the page is seen at once): after `QUIET_BALL` (3.5 s) the host runs the
+  ball on, after `QUIET_HOST` (4 s) there is a new host with the same bots, and after 9 s the car goes, as before.
+- **Back again:** a page that missed a kickoff sets it up when it returns (`missedKickoff`; the ball used to stay
+  invisible until the next goal, also for someone who came in while the menu's own match had just scored), updates older
+  than the last one are dropped (a dropped line delivers them all at once, in no order) unless they go on coming for half
+  a second, which is a clock that was put right, your own node being cleared up
+  after a reload doesn't take your car, and after 3 s without the server you are told so.
+- **An empty room:** the relay can close a room and open it again with nothing in it. The host puts the match back as its
+  page has it (`Net.putBack`), or goals would never count again.
+- **Coming in after the final whistle** counts as neither a win nor a loss (`Net.played`: the match this page saw being
+  played). Two touches in the same millisecond go to the lower uid on every page (`newerTouch`).
+
+**Testing online:** `node e63334287a3deaa3/boostball/tests/online.js` from the repo root plays all of that with real pages
+in one room (about five minutes; name a test to run just that one; `soak 6 phone 60` plays a match on a bad phone line and
+prints how far apart the screens are). It never touches the live relay or Firebase: `tests/fakenet.js` stands in for both
+(`NET=firebase` for the second), with lines that are slow, uneven, stall, drop and die, and the top of that file says where
+it is a guess at the real server. `tests/onlinekit.js` opens the pages, records what each one shows and compares them.
+`OLD=<folder>` puts a page from an older copy of the site in the room as well.
 
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): the ball is drawn as a pumpkin (`drawPumpkin` paints the
 ball texture, plus a stem on the ball mesh) and the pitch in autumn grass colours (`drawField`). The ball's physics

@@ -160,6 +160,21 @@ eintracht frankfurt|eintracht
 fortuna dusseldorf|fortuna
 rb leipzig|red bull
 hertha berlin|berlin
+bayern munich|byron munich
+borussia dortmund|dortmund bvb
+rb leipzig|rbl
+schalke|shalka
+vfb stuttgart|studgart|stuggart
+werder bremen|verder bremen
+wolfsburg|wolfberg
+Borussia Mönchengladbach|borussia gladbach
+cologne|kologne
+freiburg|freiberg|frieberg|frybourg|frieborg
+mainz|minez|manz
+augsburg|ogsburg|ausberg
+bochum|bokum
+holstein kiel|keil
+karlsruhe|carlsruhe
 
 [show]
 # A better name to show for an answer: answer|Shown Name

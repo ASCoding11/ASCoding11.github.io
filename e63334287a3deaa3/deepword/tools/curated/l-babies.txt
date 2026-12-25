@@ -528,5 +528,9 @@ duckling|ducky
 cygnet|swanling
 foal|foul|foal horse
 fawn|phawn
+chick|chik
+lamb|lam
+bunny|buny
+filly|fillie
 [show]
 efts|Eft

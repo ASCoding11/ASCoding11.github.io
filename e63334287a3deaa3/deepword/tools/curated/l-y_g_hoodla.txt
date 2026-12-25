@@ -35,6 +35,42 @@ Hollywood Hills
 Boyle Heights
 Los Feliz
 --- 30
+Manhattan Beach
+Redondo Beach
+Hermosa Beach
+Century City
+Anaheim
+Irvine
+Alhambra
+Downey
+Highland Park
+Skid Row
+Little Tokyo
+Chinatown
+Pacific Palisades
+North Hollywood
+Northridge
+Santa Clarita
+East Los Angeles
+South Los Angeles
+Carson
+Hawthorne
+Pomona
+Los Angeles
+San Pedro
+Playa Vista
+El Segundo
+Woodland Hills
+Reseda
+Topanga
+San Fernando Valley
+Whittier
+Santa Ana
+Palmdale
+Lancaster
+Huntington Beach
+Newport Beach
+Riverside
 
 [gem]
 Tarzana
@@ -65,8 +101,8 @@ Cahuenga Pass
 La Tuna Canyon
 North Hills
 Sepulveda
-San Fernando Valley|the valley
-San Gabriel Valley
+San Fernando Valley|the valley|sfv
+San Gabriel Valley|sgv
 South Bay
 Westside
 Eastside
@@ -126,3 +162,98 @@ Pacific Palisades Highlands|palisades highlands
 Kentwood
 Rampart Village
 Hollywood Studio District
+Anaheim|disneyland anaheim
+Santa Ana
+Irvine
+Fullerton
+Costa Mesa
+Huntington Beach
+Newport Beach|newport
+Laguna Beach
+Garden Grove
+Buena Park
+Orange
+Tustin
+Seal Beach
+La Habra
+Brea
+Yorba Linda
+Placentia
+Cypress
+Los Alamitos
+Westminster
+Fountain Valley
+Stanton
+La Palma
+Mission Viejo
+Lake Forest
+Laguna Niguel
+Laguna Hills
+Dana Point
+San Clemente
+San Juan Capistrano
+Aliso Viejo
+Rancho Santa Margarita
+Villa Park
+Orange County|the oc|oc
+Thousand Oaks
+Simi Valley
+Oxnard
+Ventura
+Camarillo
+Moorpark
+Oak Park
+Riverside
+San Bernardino
+Ontario
+Rancho Cucamonga
+Upland
+Fontana
+Chino
+Chino Hills
+Corona
+Montclair
+Griffith Park
+Southeast Los Angeles|southeast la|sela
+Inland Empire
+Downtown|downtown los angeles|dt la
+Fairfax|fairfax district
+West Los Angeles|west la|westla
+Palos Verdes Peninsula|pv
+Rancho Palos Verdes|rpv
+Historic Filipinotown|filipinotown|hifi
+Atwater Village|atwater
+La Canada Flintridge|la canada|flintridge
+East Los Angeles|east los|east l a
+Hollywood|holywood|hollywierd
+Venice|venice canals
+Marina del Rey|marina
+Universal City|universal studios
+Mid-Wilshire|midwilshire
+Venice|venus beach
+Malibu|malaboo|maliboo
+Bel Air|belle air
+Inglewood|englewood
+Glendale|glendail|glendell
+Echo Park|ekko park
+Culver City|culver
+Watts|wats
+Encino|incino
+Van Nuys|van nyes|van nies|van nise|van nyse
+Torrance|torence
+Los Feliz|los filez
+Manhattan Beach|manhatan beach|manhattan beech|manhatten beech
+Marina del Rey|marina del ray|marina delray|marina del re|marina dell rey
+
+[drop]
+amoco junction
+butte street junction
+burbank junction
+bouquet junction
+avenue e trailer park
+august f haw
+neighborhoods of agoura hills
+pacific palisades bowl mobile estates
+downtown los angeles
+fairfax district
+theatre row hollywood

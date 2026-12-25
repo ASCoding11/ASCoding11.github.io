@@ -176,6 +176,7 @@ Tar Heel State|tar hill state|tar heal state
 Peace Garden State|peace gardens
 Yellowhammer State|yellow hammer
 Cornhusker State|corn huskers
+Silver State|cilver
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

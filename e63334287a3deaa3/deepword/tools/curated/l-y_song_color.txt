@@ -32,6 +32,17 @@ Rainbow Connection
 Pink
 Big Yellow Taxi
 Blue (Da Ba Dee)
+blackbird
+rainbow
+--- 30
+gold
+red solo cup
+true colors
+gold digger
+little red corvette
+purple haze
+black hole sun
+blue moon
 
 [gem]
 Lily the Pink
@@ -87,7 +98,7 @@ Black Steel in the Hour of Chaos
 Black Sheep
 Black Celebration
 Black Cow
-Black Is the Color of My True Love's Hair|Black Is the Colour
+Black Is the Color of My True Love's Hair|Black Is the Colour|the color of my true loves hair
 Black and White Town
 Black Mirror
 Black Country Woman
@@ -118,7 +129,7 @@ Red Light Spells Danger
 Red Morning Light
 Seeing Red
 Under the Red Sky
-Paint the Town Red
+Paint the Town Red|painted the town red
 Red Flavor
 Red Wing
 Green Eyes
@@ -126,7 +137,7 @@ Green Grass and High Tides
 The Green Door|Green Door
 Green Leaves of Summer
 Greensleeves
-Green Eyed Lady
+Green Eyed Lady|green eyed girl
 Green Fields
 Green Garden
 Green Shirt
@@ -168,7 +179,7 @@ Grey Street
 Grey Day
 Shades of Gray|Shades of Grey
 Grey Seal
-Bad, Bad Leroy Brown|Bad Bad Leroy Brown|Leroy Brown
+Bad, Bad Leroy Brown|Bad Bad Leroy Brown|Leroy Brown|bad leroy brown
 Brown Eyes
 Brown Skin
 Mr. Brown|Mr Brown
@@ -250,3 +261,113 @@ Black Math
 Purple Toupee
 Blue Morning, Blue Day|Blue Morning Blue Day
 Love Is Blue|L'amour est bleu
+Red High Heels
+Red Ragtop
+Long Black Train
+White Walls
+White Liar
+White Knuckles
+White as Snow
+White Mercedes
+White Tee
+White Sandy Beach of Hawaii|white sandy beach
+Little White Church
+Little White Lies
+Blue Ocean Floor
+Something Blue
+Blue Canary
+Blue Sunday
+Blue Tacoma
+Blue Strips
+Blue Notes
+Royal Blue
+Dark Blue
+Sky Blue
+My Blue Heaven|blue heaven
+Bluebird of Happiness|blue bird of happiness
+Courtesy of the Red, White and Blue|red white and blue|toby keith red white and blue
+Redneck Woman|red neck woman
+Red Alert
+Red Lipstick
+Red Red Red
+Red Cadillac and a Black Moustache|red cadillac
+Silver Soul
+Silver Spoon
+Band of Gold
+All Gold Everything
+Golden Girl
+Green and Gold
+Green Green Rocky Road|green rocky road
+Evergreen
+Rose-Colored Boy|rose coloured boy
+Jet Black Heart
+Cherry Red
+Black Cadillac
+Black Cars
+Black Butterfly
+Black Eyes
+Black Heart
+Black Me Out
+Black Cherry
+Black Lung
+Black Tears
+Black Out Days|blackout days
+Black Suits Comin'|black suits coming|black suits comin nod ya head
+Black and White|black and white three dog night
+Little Black Dress
+Little Black Submarines
+That Old Black Magic|old black magic
+Brown Skin Girl|brown skinned girl
+Brown Eyed Lover
+Behind These Hazel Eyes|hazel eyes|these hazel eyes
+Yellow Eyes
+Pink Soldiers
+The Color Violet|color violet
+The Color Purple
+99 Red Balloons|99 luftballons|99 luft balloons|ninety nine red balloons
+Goodbye Yellow Brick Road|yellow brick road
+Tie a Yellow Ribbon Round the Ole Oak Tree|yellow ribbon|tie a yellow ribbon|tie a yellow ribbon round that old oak tree
+Itsy Bitsy Teenie Weenie Yellow Polkadot Bikini|yellow polka dot bikini|polka dot bikini|itsy bitsy teenie weenie|teeny weeny yellow polka dot bikini|itsy bitsy bikini|yellow bikini song
+rudolph the red nosed reindeer|red nose reindeer|rednose reindeer
+Pink elephants on parade|pink elephant|pink elephants
+big red car|toot toot chugga chugga
+sing a rainbow|red and yellow and pink and green
+mr golden sun|mr sun
+Li'l Red Riding Hood|lil red ridin hood
+The Pink Panther Theme|pink panther|pink panther song
+Baby's in Black|babys in black beatles
+Big Yellow Taxi|yellow taxi|they paved paradise
+Black Horse and the Cherry Tree|black horse and a cherry tree|cherry tree
+Lavender Haze|lavendar hayes
+Black and Yellow|black yellow
+Blue (Da Ba Dee)|im blue da ba dee|da ba dee|im blue song|blue eiffel 65
+Pink Pony Club|pink pony|pony club
+Mr. Blue Sky|mister blue sky
+Over the Rainbow|judy garland rainbow
+Purple People Eater|flying purple people eater
+Whiter Shade of Pale|a lighter shade of pale|whiter shade of white
+Coat of Many Colors|coat of many colours dolly parton
+Red|red taylors version|red taylor swift
+Yellow Rose of Texas|yellow rose
+Bodak Yellow|bodack yellow|cardi b bodak yellow
+Colors of the Wind|color of the wind|colour of the wind
+Long Cool Woman in a Black Dress|long cool woman in black
+Welcome to the Black Parade|black parade my chemical romance
+Don't It Make My Brown Eyes Blue|brown eyes blue
+Itsy Bitsy Teenie Weenie Yellow Polkadot Bikini|itsy bitsy yellow polka dot
+big red car|toot toot chugga chugga big red car
+sing a rainbow|i can sing a rainbow
+mr golden sun|oh mr sun sun mr golden sun
+the little green frog|mmm ah went the little green frog
+higgledy piggledy my black hen|hickety pickety my black hen
+Li'l Red Riding Hood|hey little red riding hood
+Green Green Grass
+
+[drop]
+itsy bitsy yellow polka dot
+toot toot chugga chugga big red car
+i can sing a rainbow
+oh mr sun sun mr golden sun
+mmm ah went the little green frog
+hickety pickety my black hen
+hey little red riding hood

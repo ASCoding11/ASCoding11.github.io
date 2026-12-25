@@ -487,6 +487,10 @@ Earn money shoveling|make money|make money shoveling
 Play outside|play in the backyard
 Snowball fight|snowball throwing contest
 Make popcorn|eat popcorn
+Sled|slde|seld
+Sleep|slep
+Read|raed
+Bake|baek
 
 [drop]
 play legos

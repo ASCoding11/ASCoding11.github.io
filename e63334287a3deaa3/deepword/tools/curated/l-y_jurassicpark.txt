@@ -216,3 +216,5 @@ Tiger
 Panthera
 John Hammond|john
 Reuben Delgado|reuben
+Pterodactyl|terodactyl
+Ankylosaurus|anklosaurus

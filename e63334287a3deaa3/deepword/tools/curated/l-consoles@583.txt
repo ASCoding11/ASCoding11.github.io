@@ -39,10 +39,9 @@ psp 3000
 sega master system 2
 legion go 2
 --- 30
-
-[lure]
-
-[deep]
+Commodore VIC-20
+Atari 400
+Atari 800
 
 [gem]
 # Sega's mushroom-shaped add-on for the Genesis, the disk drive Nintendo sold only in Japan, Commodore's CD
@@ -61,6 +60,19 @@ c64 mini
 xbox one
 xbox one x
 xbox one s
+Intellivision II
+Fairchild Channel F System II
+playstation five
+playstation four
+playstation three
+playstation two
+nintendo switch two
+nintendo sixty four
+xbox three sixty
+three ds
+two ds
+three do
+mega drive ii
 
 [drop]
 # In only by a spelling that is not a name with a number: "Switch 1", "16 bit", "8 bit", a code name ("Saturn 2",
@@ -73,3 +85,146 @@ virtual boy
 atari jaguar
 playstation classic
 pandora
+etch a sketch animator 2000
+vtech precomputer 2000
+vtech precomputer 1000
+amiga 2000
+amiga 3000
+amiga 4000
+commodore 116
+commodore pet 2001
+sharp x68000 compact
+pc 6001
+pc 8801
+pc 9801
+oculus dk1
+oculus dk2
+sharp x1
+fm 7
+atari tt030
+atari 1450xld
+sony smc 777
+htc vive pro 2
+hp reverb g2
+pimax 8k
+pimax 5k plus
+forte vfx1
+casio pv 7
+casio mx 10
+panasonic cf 2700
+philips p2000
+tandy 1000
+trs 80 model i
+trs 80 model iii
+trs 80 model 4
+trs 80 mc 10
+telmac 1800
+vtech laser 200
+vtech laser 310
+vtech laser 500
+fisher price fun 2 learn computer cool school
+20q
+arcade1up countercade
+arcade1up partycade
+arcade1up infinity game table
+sharp x1 twin
+sharp x68000 xvi
+sharp x68030
+sharp mz 700
+sharp mz 80k
+sharp mz 2500
+nec pc 6601
+nec pc 8001
+nec pc 8201
+nec pc 9821
+nec pc 100
+fujitsu fm 8
+fujitsu fm 77
+fujitsu fm 77av
+fujitsu fm 11
+fujitsu fm 16 beta
+hitachi mb h1
+toshiba pasopia 7
+toshiba hx 10
+sanyo mpc 100
+sanyo phc 25
+mitsubishi ml 8000
+yamaha cx5m
+yamaha yis 503
+canon v 20
+spectravideo sv 318
+spectravideo sv 328
+spectravideo svi 728
+msx2 plus
+panasonic fs a1
+panasonic fs a1gt
+sony hb f1
+sony hb 10
+philips nms 8250
+philips vg 8020
+1chipmsx
+msx0
+msx3
+commodore 65
+commodore 128d
+commodore pet 4032
+commodore pet 8032
+commodore 264
+commodore amiga 1000
+commodore amiga 1500
+commodore amiga 3000t
+commodore amiga 4000t
+commodore 64x
+mega65
+commander x16
+foenix f256k
+neo6502
+timex sinclair 1000
+timex sinclair 1500
+timex sinclair 2068
+timex computer 2048
+pentagon 128
+scorpion zs 256
+elektronika bk 0010
+elektronika bk 0011m
+vector 06c
+agat 7
+agat 9
+radio 86rk
+orion 128
+lviv pc 01
+robotron kc 85
+robotron kc 87
+robotron z 1013
+amstrad pcw 8256
+amstrad pc1512
+amstrad nc100
+acorn a3000
+acorn a3010
+acorn a5000
+acorn a7000
+acorn a4000
+acorn a310
+acorn a440
+dragon 200
+memotech mtx500
+memotech mtx512
+enterprise 64
+enterprise 128
+ti 99 8
+apple lisa 2
+ohio scientific challenger 1p
+thomson mo5
+thomson to7
+thomson to7 70
+thomson to8
+thomson mo6
+thomson to9
+matra alice 32
+matra alice 90
+exelvision exl 100
+philips vg 5000
+micronique hector 2hr
+sega sf 7000
+atari falcon030
+amiga 2500

@@ -36,3 +36,6 @@ Bee-eater
 Sweetlips
 Honeycreeper
 Greenfinch
+
+[drop]
+seal

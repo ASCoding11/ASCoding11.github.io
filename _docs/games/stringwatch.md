@@ -55,20 +55,39 @@ the left and The booth (the way back) on the right. Computers keep the keys, the
 `art.js` paints the flat pictures (posters, Marsh's notes, clock face, signs), `kit.js` is the geometry maker
 (turned, bevelled and swept shapes merged by material, plus `SW.around`, the soft light everything reflects),
 `puppets.js` builds the four marionettes, `booth.js` the projection booth and `rooms.js` the eight camera rooms.
-`SW.surfaces`, `SW.booth` and `SW.puppets` are built in steps: `SW.work(ms)` runs a few milliseconds of them per
-frame while the title is up, the canvas fades in when the booth and Vell are ready, and `SW.finish()` finishes the
-rest if someone starts a night first. `SW.hi` is false on touch screens, which get simpler shapes and smaller
-textures. Each puppet is carved in parts on ball joints (`P.j`, including a jaw), with its own string material so
+It is all built in short steps while the page is up (see Loading). `SW.hi` is false on touch screens, which get
+simpler shapes and smaller textures. Each puppet is carved in parts on ball joints (`P.j`, including a jaw), with its own string material so
 the strings fade when the light goes; `place()` moves them between scenes, `setPose()` holds the poses and `gaze()`
 turns the eyes to the camera. The booth is one scene drawn straight to the screen (ACES tone mapping); `lights(on)`
 sets every lamp from `OF.K` and dims everything in `OF.glow`, and shadow maps are only redrawn for a hall light
 while it is lit and for the ceiling lamp every other frame. Each camera is its own small scene (`ROOMS`) drawn into
 a 1152 × 648 half-float target with 4 samples (768 × 432 on touch screens) and shown through a full-screen shader
 (`postMat`) that makes it a grainy green CCTV feed, with a burst of static when someone moves on the camera being
-watched; `warm()` draws each room once before it is needed so switching cameras never stutters. The dressing room's
+watched. The dressing room's
 mirror is a real reflection, drawn every other frame. Where puppets stand is in each room's `slots` in `rooms.js`:
 if you move furniture there, check them on the camera. When the power runs out Vell's glowing eyes always show in
 the left doorway. On an upright phone the feed shows whole above the camera map.
+
+**Loading** (redone in December 2026: a night starts in about two thirds of the time on a slow phone, and nothing freezes the page
+for long; before, one step held it for 11 seconds).
+- Building is a queue of jobs in short steps (`SW.later` in `kit.js`). `work()` in `index.html` does a few milliseconds of it
+  each frame: the booth and its pictures (`THE_BOOTH`), Vell, then the canvas fades in (`show()`), then the other puppets and the
+  camera rooms. Keep a step under about 30 ms on a phone that is 6 times slower than a computer; add a `yield` if one grows.
+- A job that waits for the graphics card yields `true`, and the next one goes on meanwhile. So **a job can overtake the one
+  before it**: if it needs something from another job, it must wait for it (`SW.until(...)`), as the booth does for the pictures.
+- A night needs only the booth. Clock in tapped too early says "Opening the booth…" and starts by itself. The rest is built
+  during the night: a camera whose room isn't up yet shows snow and NO SIGNAL and jumps the queue (`signal()`, `wanted()`), and a
+  puppet that is needed at the booth is finished on the spot (`need()`). Anything new that shows a puppet there must call `need()`.
+- The graphics card gets its programs early and is asked later whether they are ready (`SW.compile`, `SW.prepare`), and each
+  scene is drawn once at 32 x 18, a material at a time, before it is needed (`SW.warm`). Lamps must be in a scene before its
+  material is prepared, or the program is made twice.
+- `kit.js` shares corners between triangles (an index) and sorts what stays put nearest first (`eye`), so hidden dots are not
+  worked out. Code that needs three corners of its own for each triangle must call `toNonIndexed()` (the paper lantern does).
+- The big material skips a lamp that can't reach a dot (`RE_Direct` in `surfaces.js`). The picture is the same.
+
+**Resting:** paused, or a second and a half into a result, the picture is drawn a last time and then left alone (`resting()`).
+Anything that changes the picture meanwhile must set `same = 0`; a look does it with `LK.redraw()`. The buttons and the numbers on
+the screen are only written when one of them changes (`hud()`).
 
 **Saved in the browser only:** `stringwatch-night` (nights unlocked, up to 6), `stringwatch-best` (furthest night
 survived), `stringwatch-mute`, `stringwatch-calm` (Calm mode: no shaking or lunges, also on with
@@ -77,13 +96,13 @@ Leaderboards show Furthest night survived), `add('shifts', 1)` when caught. Cont
 the shutters, W the vent, S or Space the cameras (1–8 or ← → to pick), C hold to crank, L Lights up, Esc or P pause,
 M sound; touch screens get the same as buttons along the bottom. Its Spanish is in `stringwatch/es.js`.
 `?shot=office|cam|cam8|cams|hud` on localhost sets up a scene for the card pictures, and `window.__sw` (only in
-automated browsers or with `?shot`) exposes the state for tests.
+automated browsers or with `?shot`) exposes the state for tests; its `startNight()` builds the whole theatre first.
 
 **Looks:** `locker.js` draws the game's 48 looks (`shop/catalog/stringwatch.js`) on the shared Locker (see
 `lockerkit.js`): 8 booth themes, 10 monitor sets, 12 desk plushes, 10 desk toys and 8 flashlights. `gameshop.js`
 fetches it (`data-looks`) only for someone who may see it, and it hooks in through `window.StringLooks` (`LK` in
-`index.html`: the booth's scene, lamps and material; `made()` once the booth is built, `tick()` each frame, `warm`,
-the lamps' colour). They are looks only: the simulation never reads them, the halls, doorways, shutters, vent,
+`index.html`: the booth's scene, lamps and material; `made()` once the booth is built, `finish()` to build it now,
+`redraw()` after a change, `tick()` each frame, `warm`, the lamps' colour). They are looks only: the simulation never reads them, the halls, doorways, shutters, vent,
 puppets and everything on the cameras are left alone, nothing makes a sound (bells and footsteps are how you hear
 them coming), and everything that shines goes out with the power. A theme's lamps are exactly as strong as the plain
 ones whatever their colour (`even()`), so a puppet in a doorway is as easy to see under every one of them; check

@@ -62,6 +62,7 @@ box lacrosse
 walking football
 canadian football
 arena football
+sailing
 
 [lure]
 sepak takraw
@@ -143,7 +144,6 @@ canoe polo
 dragon boat racing
 Baseball5
 Fastpitch Softball
-Slowpitch Softball
 Cricket Sixes
 T20 Cricket
 Indoor Netball
@@ -225,7 +225,6 @@ Indian relay
 Canopy formation
 Team time trial
 Roller basketball
-Rink bandy
 Spongee
 Ice cricket
 Theatre on ice
@@ -531,3 +530,10 @@ laser quest
 paintballing
 walking soccer
 sandball
+sailing
+rafting
+white water rafting
+double dutch
+petanque
+bocce
+lawn bowls

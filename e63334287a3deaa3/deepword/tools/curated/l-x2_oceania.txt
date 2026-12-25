@@ -1,6 +1,6 @@
 list: x2_oceania
 # Curated answers for the list "x2_oceania" (bank file l-x2_oceania.js), in our own words. How this file works is at the
-# top of tools/curate.js. Its prompt: Name a country or territory in Oceania
+# top of tools/curate.js. Its prompt: Name a country, territory or island in Oceania
 
 [said]
 Australia

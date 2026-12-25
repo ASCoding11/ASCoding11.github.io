@@ -138,6 +138,17 @@ McKinney|mckinny
 Fort Lauderdale|lauderdale
 San Bernardino|san berdoo|san bernadino
 Pittsburgh|pittsburg
+Chicago|shicago
+Houston|huston|hueston
+Phoenix|phoniex
+Las Vegas|las vages
+Austin|ostin
+Detroit|detriod
+Washington, D.C.|district|district of columbia
+Charlotte|charlot|sharlotte
+Tampa|tampa bay|tamp
+Minneapolis|minnesota
+St. Louis|st lewis
 
 [drop]
 lexington fayette

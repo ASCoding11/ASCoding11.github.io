@@ -42,10 +42,6 @@ seychelles
 comoros
 kyrgyzstan
 
-[deep]
-# Nothing to write here: the three gems are the hand-written deep end (weight 1), and Bharat from [add] is deep
-# too. That is 4 of 26.
-
 [add]
 Hayastan
 Cymru
@@ -65,3 +61,12 @@ seychelles|seychells|seyshells|seychels|sychelles|seychelles islands
 kyrgyzstan|kirgizstan|kyrgistan|kyrgyztan|kirghizstan|kirgistan|kyrgizstan
 comoros|comores
 kazakhstan|qazaqstan
+canada|kanada
+japan|japn
+kosovo|cosovo
+greece|grees
+egypt|egpt
+congo|kongo
+fiji|feeji
+cyprus|syprus
+kazakhstan|cazakhstan

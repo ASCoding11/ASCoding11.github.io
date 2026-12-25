@@ -306,6 +306,11 @@ Pomp and Circumstance|graduation song
 Principal|headmaster|head teacher|headteacher|headmistress
 Security guards|security|security guard
 Laughing|laughter
+Cap and gown|cap n gown
+Principal|princible|princaple
+Hugs|hgus
+Cake|caek|ckae
+Sash|sahs
 
 [drop]
 class year sign

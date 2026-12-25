@@ -35,6 +35,159 @@ Fridge
 Dollar bill
 Building
 --- 30
+Sticky note
+Whiteboard
+Pool table
+Domino
+Newspaper
+Magazine
+Ticket
+Map
+Poster
+Calendar
+Check
+Stamp
+Milk carton
+Cereal box
+Pizza box
+Shoebox
+Cardboard box
+Photo
+Painting
+Passport
+Swimming pool
+Basketball court
+Tennis court
+Mattress
+Couch
+Dresser
+Bookshelf
+Cabinet
+Drawer
+Oven
+Dishwasher
+Washing machine
+Dryer
+Toaster
+Suitcase
+Briefcase
+Lunchbox
+Toolbox
+Safe
+Locker
+Elevator
+Room
+House
+Bus
+Truck
+Parking spot
+Sandbox
+Baseball base
+Soccer field
+Mat
+Placemat
+Blanket
+Towel
+Tablecloth
+Curtain
+Sign
+Billboard
+License plate
+Scoreboard
+Chalkboard
+Bulletin board
+Canvas
+Mirror
+Sticker
+Business card
+Gift card
+Driver's license
+Board game
+Crossword puzzle
+Puzzle
+Diary
+Folder
+Ruler
+Eraser
+Keyboard
+Keyboard keys
+Monitor
+Remote control
+Nintendo Switch
+Xbox
+PlayStation
+Speaker
+Radio
+Camera
+Battery
+Light switch
+Soap
+Sponge
+Butter
+Tofu
+Cheese
+Cheez-it
+Sandwich
+Pop-Tart
+Graham cracker
+Chex
+Rice Krispies treat
+Lasagna
+Sicilian pizza
+Sheet cake
+Marshmallow
+Sugar cube
+Granola bar
+Gum
+Glasses
+Watch
+Bag
+Wallet
+Present
+Crate
+Brick wall
+Floor tile
+Roof
+Solar panel
+Windowpane
+Gate
+Coffin
+Gravestone
+Bathtub
+Sink
+Aquarium
+Garden
+Colorado
+Stage
+Boxing ring
+Kite
+Cube
+Rectangle
+App icon
+Pixel
+QR code
+Creeper
+Steve from minecraft
+Robot
+Coaster
+Tray
+Baking sheet
+Cutting board
+Garage door
+Chocolate bar
+Backpack
+Clock
+Trash can
+Smartphone
+Kindle
+Skyscraper
+Vending machine
+Notepad
+Phone case
+Tissue
+Freezer
+utah
+wyoming
 
 [lure]
 Ice cube
@@ -74,7 +227,7 @@ Spam
 Spam musubi
 Paneer
 Halloumi
-Feta
+Feta|feta block|feta cheese
 Velveeta
 Cream cheese|cream cheese brick
 Fish stick|fish fingers
@@ -107,7 +260,7 @@ Pencil box
 Crayon box
 Bento box
 Tool chest
-Toy chest
+Toy chest|toy box
 Hope chest
 Footlocker
 Filing cabinet
@@ -122,7 +275,7 @@ Spiral notebook
 Ledger
 Paperback
 Hardcover
-Kindle|e reader
+Kindle|e reader|ebook reader
 Smartphone|iphone
 Apple Watch|smartwatch
 TV screen
@@ -161,16 +314,16 @@ Yard sign
 Campaign sign
 Protest sign
 Banner
-Flag of Japan
-Flag of Vatican City
+Flag of Japan|japanese flag|japan flag
+Flag of Vatican City|vatican flag|vatican city flag
 Cinder block
 Concrete block
-Paver
+Paver|paving stone|slab|paving slab
 Flagstone
 Stepping stone
 Subway tile
 Shingle
-Plank
+Plank|wood|wood plank|piece of wood|wooden board
 2x4|two by four
 Plywood
 Drywall|sheetrock
@@ -203,11 +356,11 @@ Lasagna noodle
 Wonton wrapper
 Egg roll wrapper
 Nori|seaweed sheet
-Seaweed snack
+Seaweed snack|seaweed
 Puff pastry
 Phyllo dough|filo
 Toaster Strudel
-Ice cube tray
+Ice cube tray|ice tray
 Baking dish|casserole dish
 9x13 pan|nine by thirteen pan
 Cake pan
@@ -220,8 +373,8 @@ Freezer
 Chest freezer
 Toaster oven
 Air fryer
-Window air conditioner
-Space heater
+Window air conditioner|air conditioner|ac|ac unit
+Space heater|heater
 Dehumidifier
 Air purifier
 Router
@@ -230,7 +383,7 @@ Cable box
 Wii
 DVD player
 Blu-ray case
-USB stick|flash drive
+USB stick|flash drive|usb|usb drive
 External hard drive
 SSD
 Power bank
@@ -253,7 +406,7 @@ Freight car|boxcar
 Van
 Box truck
 Semi trailer
-RV
+RV|caravan|camper
 Duplo block
 Bananagrams tile
 Boggle cube
@@ -287,7 +440,7 @@ Lap pool
 Hot tub
 Wrestling ring
 Basketball backboard|backboard
-Soccer goal
+Soccer goal|goal|goalpost|football goal|goal posts
 Hockey net
 Tennis net
 Cornhole board
@@ -305,7 +458,7 @@ Throw pillow
 Countertop
 Kitchen island
 Medicine cabinet
-Shower stall
+Shower stall|shower|shower door
 Toilet tank
 Breadboard
 Raspberry Pi
@@ -337,9 +490,9 @@ PO box
 Safe deposit box
 Phone booth|telephone booth
 Porta potty|porta john
-Vending machine
+Vending machine|soda machine|snack machine
 ATM
-Arcade cabinet
+Arcade cabinet|arcade machine|arcade game
 Pinball machine
 Slot machine
 Claw machine
@@ -367,7 +520,6 @@ Kaaba
 Twin Towers
 United Nations building
 Stonehenge stone
-Plankton's computer|karen from spongebob
 Seven layer bar
 Nanaimo bar
 Magic bar
@@ -378,10 +530,8 @@ Shreddies
 Crispix
 Frosted Mini-Wheats|mini wheats
 Shredded wheat
-Feta block
 Turkish delight
 Toffee
-Kit Kat bar
 Mille-feuille|napoleon
 Tiramisu
 Moussaka
@@ -392,11 +542,162 @@ Ramen block|instant ramen
 Ketchup packet
 Condiment packet
 Butter pat
-Butter stick
 Bacon strip
-Bread slice
 Stuffing cube
 Tetra Pak
 Cake box
 Donut box
 Boxed wine
+Tile|bathroom tile|bathroom tiles
+Floor tile|floor|kitchen floor|the floor
+Ceiling tile|ceiling|the ceiling
+Dice|die
+Dollar bill|bill|bills|banknote|bank note|cash
+Basketball court|court
+Swimming pool|pool
+Washing machine|washer
+Bookshelf|shelf|shelves|book shelf
+Chalkboard|blackboard
+Whiteboard|board|dry erase board
+Garage door|garage
+Room|bathroom|bedroom|classroom|living room|a room
+Train car|subway car|train carriage|carriage
+Shipping container|container|containers
+Present|package|parcel
+Keyboard keys|key|keys|keys on a keyboard
+Remote control|tv remote
+Light switch|switch
+CD case|dvd
+Cassette tape|cassette|cassettes|tape
+Memory card|sd card
+Microchip|chip|computer chip|cpu
+Paper|page|pages|a4 paper
+Billboard|ad|advert|advertisement
+Fence panel|fence
+Bathtub|tub|bath
+Ice cube|ice|ice cubes
+Band-aid|bandage|plaster|sticking plaster
+Handkerchief|hankie|hanky
+Parking spot|parking space
+Mat|wrestling mat
+Baseball base|second base|first base|third base
+Building|school|mall|library|hotel
+Gravestone|grave
+Colorado|state of colorado|colorado state
+Tetris piece|tetris|tetris block|tetris blocks
+App icon|app|apps|phone app
+Couch|sofa
+Table|coffee table|kitchen table
+Treasure chest|chest|trunk
+Safe|vault
+Aquarium|tank
+Cutting board|chopping board
+Glasses|square glasses|glasses frames
+Rectangle|square|a square|a rectangle
+Elevator|elevator door|lift
+Flag of switzerland|swiss flag|switzerland flag
+Book|book cover|bible|dictionary|novel
+Cheese slice|american cheese|kraft singles|kraft single|sliced cheese
+Bread|bread slice
+Butter|butter stick
+Domino|domino tile|dominoes
+Polaroid|polaroid picture|polaroid photo
+Picture frame|painting frame|photo frame
+Sidewalk|sidewalk square|pavement
+Four square|four square court
+Hopscotch|hopscotch square
+Ping pong table|ping pong
+Creeper|creeper face|creeper head
+Kit Kat|kit kat bar
+Pool table|billiard table|billiards table
+Lego|lego brick|lego block
+Crossword puzzle|crossword square
+Quilt|quilt square|quilt patch
+Spreadsheet cell|table cell|excel cell
+Instagram post|instagram photo
+Label|sticky labels|sticky label
+Steve from minecraft|minecraft steves head|minecraft steve|steve
+Rice Krispies treat|rice krispie|rice krispie treat|rice krispies
+Suitcase|luggage
+Football field|soccer pitch|football pitch
+Truck|lorry
+Wallet|purse
+Sink|kitchen sink
+Tray|food tray
+Tablecloth|table cloth
+Monitor|computer monitor
+Tofu|block of tofu
+Brownie|brownies
+Waffle|waffles
+Pillow|pillows
+Sponge|sponges
+Chocolate bar|chocolate|candy bar|hershey bar|hersheys|hershey|bar of chocolate|dairy milk
+Backpack|school bag|rucksack
+Popcorn box|movie popcorn box
+Clock|alarm clock|digital clock|square clock|wall clock
+Trash can|bin|recycling bin|garbage can|rubbish bin|dustbin
+Fireplace|fire place
+Radiator|car radiator
+Air vent|vent|vents|air duct
+Bathroom scale|scale|scales|weighing scale|weighing scales
+Hash brown|hashbrown|hash browns
+Tissue|kleenex|tissues
+Patio|deck|terrace
+Driveway|drive way
+Bench|park bench
+Laundry basket|laundry hamper|basket|hamper
+Hockey rink|ice rink|ice hockey rink
+Kansas|state of kansas
+North Dakota|state of north dakota
+South Dakota|state of south dakota
+Game console|console|gaming console|games console
+iPod|mp3 player
+Album cover|record sleeve|vinyl cover|record cover
+Harmonica|mouth organ
+Question block|mario block|mario question block|mario question mark block
+Amp|guitar amp|amplifier
+Wafer|biscuit|sugar wafer|wafers
+Pocket square|suit pocket square
+Box|bxo|boxx
+Book|bok|boko
+Phone|fone|phoan
+Door|doro|dor
+Dice|dise|diec
+Tile|tiel
+Desk|deks|dsek
+Block|blok
+IPad|ipda
+Card|crad|cadr
+Brick|brik
+Bed|bedd
+Lego|leog
+Rug|rugg
+Barcode|barcodes|bar code
+Driver's license|license|licence
+
+[drop]
+domino tile
+polaroid picture
+newspaper hat
+popcorn bucket
+painting frame
+sidewalk square
+four square court
+hopscotch square
+ping pong
+creeper face
+billiard table
+lego brick
+crossword square
+quilt square
+quilt patch
+table cell
+instagram photo
+sticky labels
+minecraft steves head
+rice paper
+rice krispie
+glasses frames
+Kit Kat|chocolate bar
+Kit Kat|hershey bar
+Bag|backpack

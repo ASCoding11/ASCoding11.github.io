@@ -268,14 +268,19 @@
     }
     // THE TREEHOUSE (house.js the rules, treehouse.js the pieces): the old maple, the pieces so far in one shape and the newest
     // on its own so it can drop in; what was brought for the next one in a heap, and what to do now: the hammer or the brush at the next spot, or the paints to choose from
-    var HO = D.HOUSE, maple = tall(M.oldMaple()); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
-    var hs = { n: -1, key: '', old: null, top: null, pop: 1 }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨'), zBrush = M.padMesh(0.62, '🖌️'), pots = {}, potsKey = '';
+    var HO = D.HOUSE, maple = tall(M.oldMaple(core.house.over() >= core.house.first)); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple);
+    var hs = { n: -1, key: '', old: null, top: null, pop: 1, lamps: null, bloom: core.house.over() >= core.house.first }, zLogs = M.zone('down', '#ff9f1c'), zNail = M.padMesh(0.62, '🔨'), zBrush = M.padMesh(0.62, '🖌️'), pots = {}, potsKey = '';
     zLogs.position.set(HO.drop[0], 0, HO.drop[1]); scene.add(zLogs); scene.add(zNail); scene.add(zBrush);
     function drawHouse(dt, t) {
       var th = S().th, n = core.house.built(), key = n ? th.w.join() : '', now = core.house.now(), i;
       if (n !== hs.n || key !== hs.key) {
         ['old', 'top'].forEach(function (k) { if (hs[k]) { scene.remove(hs[k].g); M.drop(hs[k].g); hs[k] = null; } });
-        if (n > 1) hs.old = M.house(th.w, 0, n - 1); if (n) hs.top = M.house(th.w, n - 1, n);
+        var made = core.house.look(), last = n ? (n - 1) % core.house.first : -1, rest = made.map(function (w, j) { return j; }).filter(function (j) { return j !== last; });
+        if (rest.length) hs.old = M.house(made, rest); if (n) hs.top = M.house(made, [last]);
+        if (hs.lamps) { scene.remove(hs.lamps); M.drop(hs.lamps); hs.lamps = null; }
+        if (core.house.over()) { hs.lamps = M.lanterns(th.w.slice(core.house.first)); hs.lamps.position.set(HO.at[0], 0, HO.at[1]); scene.add(tall(hs.lamps)); }
+        var bloom = core.house.over() >= core.house.first;   // every piece made over: the tree blooms
+        if (bloom !== hs.bloom) { hs.bloom = bloom; scene.remove(maple); M.drop(maple); maple = tall(M.oldMaple(bloom)); maple.position.set(HO.at[0], 0, HO.at[1]); scene.add(maple); }
         ['old', 'top'].forEach(function (k) { if (hs[k]) { hs[k].g.position.set(HO.at[0], 0, HO.at[1]); scene.add(tall(hs[k].g)); } });
         hs.pop = hs.n >= 0 && n === hs.n + 1 ? 0 : 1; hs.n = n; hs.key = key;
       }
@@ -302,20 +307,24 @@
     // THE RIVER BOAT AND ITS PRESENTS (boat.js the rules, gifts.js the shapes): the boat lies at the landing while there is
     // something to load or a present to hand over, and comes from and goes to the west, down the river. A present pops up
     // the first time its place is on the screen, and moves and makes its sound when you walk up to it.
-    var BO = D.BOAT, jet = M.jetty(), ship = M.riverBoat(), parcel = M.present(), zBoat = M.zone('down', '#ff9f1c'), giftG = {}, fresh = null;
+    var BO = D.BOAT, jet = M.jetty(), ship = M.riverBoat(), parcel = M.present(), purse = M.chest(), mast = null, mastKey = '', zBoat = M.zone('down', '#ff9f1c'), giftG = {}, fresh = null;
     var sail = { x: -34, v: 0, snap: true, hit: 0 }, bounce = 0;
-    jet.position.set(BO.drop[0], 0, 12.8); scene.add(jet); zBoat.position.set(BO.drop[0], 0, BO.drop[1]); scene.add(zBoat); scene.add(tall(ship.g)); ship.g.add(parcel.g); parcel.g.position.set(-1.35, 0.45, 0);
+    jet.position.set(BO.drop[0], 0, 12.8); scene.add(jet); zBoat.position.set(BO.drop[0], 0, BO.drop[1]); scene.add(zBoat); scene.add(tall(ship.g)); ship.g.add(parcel.g); parcel.g.position.set(-1.35, 0.45, 0); ship.g.add(purse.g); purse.g.position.set(-1.35, 0.45, 0);
     function shipX() { return BO.at[0] + sail.x; }
     function hold(i, j) { return new THREE.Vector3(shipX() + (i ? 1.35 : -1.35), 0.9 + 0.1 * (j || 0), BO.at[1]); }
     function drawBoat(dt, t) {
       var s = S().boat, dock = !!s && (s.w.length > 0 || s.g > 0), i, j;
       if (sail.snap) { sail.snap = false; sail.x = dock ? 0 : -34; sail.v = 0; }
       if (dock) { sail.v = 0; sail.x += (0 - sail.x) * Math.min(1, dt * 1.1); if (sail.x > -0.01) sail.x = 0; } else if (sail.x > -34) { sail.v = Math.min(6.5, sail.v + dt * 1.6); sail.x = Math.max(-34, sail.x - sail.v * dt); }
-      sail.hit = Math.max(0, sail.hit - dt * 0.6); ship.g.visible = sail.x > -34; parcel.g.visible = !!s && s.g > 0;
-      if (ship.g.visible) { ship.g.position.set(shipX(), -0.05 + Math.sin(t * 1.5) * 0.04, BO.at[1]); ship.g.rotation.set(Math.sin(t * 1.1) * 0.03, 0, Math.sin(t * 1.5 + 1) * 0.012 + sail.v * 0.004); ship.move(t, Math.max(sail.hit, sail.v > 0 ? 0.8 : 0)); if (parcel.g.visible) parcel.move(t, 0); }
+      sail.hit = Math.max(0, sail.hit - dt * 0.6); ship.g.visible = sail.x > -34; parcel.g.visible = !!s && s.g > 0 && !core.boat.more(); purse.g.visible = !!s && s.g > 0 && core.boat.more();
+      if (ship.g.visible) { ship.g.position.set(shipX(), -0.05 + Math.sin(t * 1.5) * 0.04, BO.at[1]); ship.g.rotation.set(Math.sin(t * 1.1) * 0.03, 0, Math.sin(t * 1.5 + 1) * 0.012 + sail.v * 0.004); ship.move(t, Math.max(sail.hit, sail.v > 0 ? 0.8 : 0)); if (parcel.g.visible) parcel.move(t, 0); if (purse.g.visible) purse.move(t, 0); }
+      // the mast with the shops' flags, once it trades; all eight stay up until the next one comes
+      var key = core.boat.more() ? [core.boat.loads() && core.boat.flags() || (core.boat.loads() ? 8 : 0), core.boat.rounds()].join() : '';
+      if (key !== mastKey) { mastKey = key; if (mast) { scene.remove(mast.g); M.drop(mast.g); mast = null; } if (key) { mast = M.mast(+key.split(',')[0], +key.split(',')[1]); mast.g.position.set(BO.more.mast[0], 0, BO.more.mast[1]); scene.add(tall(mast.g)); } }
+      if (mast) mast.move(t, 0);
       // what is on board, never more than nine of a kind: each kind on its own deck. (Off down the river it is under way with both decks full)
       var W2 = core.boat.wish(); zBoat.visible = core.boat.wants();
-      if (zBoat.visible) zBoat.userData.fill.material.opacity = 0.3 + (parcel.g.visible || S().p.stack.some(function (x) { return W2.some(function (w) { return w.got < w.of && x[0] === w.k && (!w.sp || spOf(x[1]) === w.sp); }); }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
+      if (zBoat.visible) zBoat.userData.fill.material.opacity = 0.3 + (s && s.g > 0 || S().p.stack.some(function (x) { return W2.some(function (w) { return w.got < w.of && x[0] === w.k && (!w.sp || spOf(x[1]) === w.sp); }); }) ? 0.3 * (0.5 + 0.5 * Math.sin(t * 6)) : 0);
       if (dock && s.w.length) sail.load = s.w.map(function (w) { return [w[0], w[1], Math.min(w[0] === 'furn' ? 4 : 9, Math.ceil((w[0] === 'furn' ? 4 : 9) * w[3] / w[2]))]; }); else if (s && s.g) sail.load = null;
       if (ship.g.visible && sail.load) sail.load.forEach(function (w, i) {
         for (j = 0; j < w[2]; j++) {
@@ -325,7 +334,7 @@
         }
       });
       // the presents
-      var n = core.boat.got(), up = 0;
+      var n = Math.min(BO.gifts.length, core.boat.got()), up = 0;
       for (i = 0; i < n; i++) {
         var gd = BO.gifts[i], id = gd[0], x = gd[2][0], z = gd[2][1], G = giftG[id];
         if (!G) { G = giftG[id] = M.gift(id); G.hit = 0; G.pop = started ? 0 : 1; G.r = gd[3] || 1.7; G.g.position.set(x, 0, z); scene.add(tall(G.g)); G.g.visible = false; }
@@ -703,8 +712,11 @@
         case 'load':   // something for the river boat, off your back onto its deck
           fly(e.k, backTop(-1), (function (i) { return function () { return hold(i); }; })(e.i), 0.34, null, { arc: 1.6, sp: e.sp }); if (A) A.drop();
           break;
-        case 'boatOff': case 'boatIn': case 'boatNew':
+        case 'boatOff': case 'boatIn': case 'boatNew': case 'boatMore':
           sail.hit = 1; if (A) A.horn();
+          break;
+        case 'chest':
+          celebrate(e.all ? 3 : 1, BO.drop[0], BO.drop[1] + 1); if (A) { if (e.all) A.fanfare(); else A.tada(); }
           break;
         case 'gift':
           celebrate(e.all ? 3 : 2, BO.drop[0], BO.drop[1] + 1); if (A) { if (e.all) A.fanfare(); else A.tada(); } fresh = W.fresh = { id: e.id, x: BO.gifts[e.n - 1][2][0], z: BO.gifts[e.n - 1][2][1] };

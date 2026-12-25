@@ -205,3 +205,13 @@ tandem cycling|tandem bike
 badminton|wheelchair badminton
 skiing|monoskiing|visually impaired skiing
 volleyball|volleyball standing
+wheelchair rugby|rugbie|rgby
+sled hockey|hockie
+archery|archerie
+judo|judoe
+wheelchair curling|kurling
+track|trak
+boccia|bocci|bochi|botchy
+canoeing|kanoeing
+taekwondo|tikwondo
+blind football|futball
