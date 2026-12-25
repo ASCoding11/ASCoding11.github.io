@@ -141,9 +141,11 @@
   const GUN_FN = `
   roughnessFactor = mix(mix(roughnessFactor, uBareR, gWear), 0.92, clamp(gDirt * 0.7, 0.0, 1.0)); metalnessFactor *= 1.0 - clamp(gDirt * 0.8, 0.0, 1.0);
 `;
-  // the light that reaches into a recess: little of the sky's, some of the moon's
+  // the light that reaches into a recess: little of the sky's, some of the moon's; and the shine of a lamp, the moon or a flash levels off (gS), so a flat top
+  // turned to the moon is lit steel (until 25 December 2026 the Thompson's was one white slab on Night Drop, all the time you walked toward the moon)
   const GUN_FE = `
-  { float gO = clamp(vGC.b, 0.0, 1.0); reflectedLight.indirectDiffuse *= 1.0 - 0.75 * gO; reflectedLight.indirectSpecular *= 1.0 - 0.85 * gO; reflectedLight.directDiffuse *= 1.0 - 0.3 * gO; reflectedLight.directSpecular *= 1.0 - 0.5 * gO; }
+  { float gO = clamp(vGC.b, 0.0, 1.0); reflectedLight.indirectDiffuse *= 1.0 - 0.75 * gO; reflectedLight.indirectSpecular *= 1.0 - 0.85 * gO; reflectedLight.directDiffuse *= 1.0 - 0.3 * gO; reflectedLight.directSpecular *= 1.0 - 0.5 * gO;
+    vec3 gS = reflectedLight.directSpecular; reflectedLight.directSpecular = gS / (1.0 + max(gS.r, max(gS.g, gS.b)) * 3.0); }
 `;
   function gunMats() {
     if (MO.matInfo('gun_blue').gun) return;
