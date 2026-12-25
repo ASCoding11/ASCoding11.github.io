@@ -193,7 +193,7 @@ h1 span{color:var(--lime)}
 
 /* ---------- touch controls (only on touch screens) ---------- */
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-d)}
-body.touch.playing #touch{display:block}
+body.touch.playing:not(.pad) #touch{display:block}   /* playing with a controller: no buttons in the way, until a finger touches the screen */
 #tSteer{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 body:not(.halves) #tSteer{display:none}
 body.halves #tL,body.halves #tR{display:none}
