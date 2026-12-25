@@ -154,6 +154,7 @@ test('putterby: a player who reloads during a round keeps their card and the sho
   if (!ok(await until(async () => (await putt(b)).hole === 1 && (await putt(b)).ph === 'play', 20000), 'the second hole never began')) return;
   await b.eval(() => { __qg.G.strokes = 2; __qg.Net.upd({ s: 2 }); }); await sleep(600); await b.reload(); await reopened(b); ok(await join(b, code), 'could not come back in');
   ok(await until(async () => { const y = await putt(b); return y.in && y.hole === 1; }, 15000), 'not back on the hole: ' + JSON.stringify(await putt(b))); await sleep(500); const y = await putt(b);
+  ok(await b.eval(() => document.getElementById('lobby').hidden && !document.getElementById('hud').hidden), 'they are on the hole the others are waiting for, but their screen shows the lobby');
   ok(y.card[0] === 4 && y.shots === 2, 'the card or the shots are gone: ' + JSON.stringify(y));
   ok(await until(() => a.eval(u => /^4,/.test((__qg.Net.others.get(u) || {}).sc || ''), b.uid), 6000), 'the other page does not have their card');
 });

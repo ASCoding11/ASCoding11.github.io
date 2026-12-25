@@ -132,7 +132,8 @@ of updates (`NetSmooth`), sent at most 10 times a second while the ball moves an
 connection is up, and after coming back it has heard everyone it knows of again, 10 s at most). Before, a page without
 signal took itself for the last one left, became host with a newer number, and pulled everybody back to its own hole when
 it returned. Holes the others finished while you were away count as picked up (`pickUpMissed`, 8), so you stay ranked. The
-tab keeps your card, and the shots on your hole, in sessionStorage (`putterby:round`), so a reload brings you back with them.
+tab keeps your card, and the shots on your hole, in sessionStorage (`putterby:round`), so a reload brings you back with them,
+straight onto the hole: the lobby only opens after joining if no hole has come in yet (`G.holeRid`).
 
 **On phones:** under 420 px wide the score against par (`#hInfo i`) sits at the top right of the plate, beside the
 hole's name (`#holeBox.tot`), because at the end of the second line it ran under Card; check the longest name,

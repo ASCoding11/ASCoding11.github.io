@@ -1444,7 +1444,9 @@ async function joinRoom(code,isPublic){
     G.mode='online';setCourse('front');G.rs=null;G.rid=0;G.hd=-1;G.holeRid=-1;G.state='idle';G.joinedAt=performance.now();
     loadHole(prepHole(COURSE[0]));G.state='idle';
     await Net.join(room,isPublic);
-    show('lobby');renderLobby();setMsg('');
+    // the round came in while joining: straight onto its hole, which the others are waiting for; else the lobby
+    if(G.holeRid===-1){show('lobby');renderLobby()}
+    setMsg('');
   }catch(e){G.mode='menu';setMsg(e.message||String(e),true);show('menu')}
   $('quick').disabled=$('joinRoom').disabled=false;
 }
