@@ -734,7 +734,7 @@
       if (wide < (innerWidth >= 1100 && innerHeight >= 600 && !touchUI() ? 440 : 300)) { var x0 = Math.ceil((hTLr.right + 12) / 20) * 20, gap = mr.left - 12 - x0; if (gap > wide) { wide = gap; at = Math.round(x0 + gap / 2) + 'px'; } }   // no room in the middle of the screen: the middle of the free space
       var mw = Math.round(Math.max(150, Math.min(460, wide))) + 'px'; if (ho.style.maxWidth !== mw) ho.style.maxWidth = mw; if (ho.style.left !== at) ho.style.left = at;
     } else if (ho.style.maxWidth) { ho.style.maxWidth = ''; ho.style.left = ''; }
-    var goal = core.objective(), gk = goal ? goal.id + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
+    var goal = core.objective(), gk = goal ? goal.id + (goal.end ? goal.n : '') + carsOf(goal) + (goal.ready && foundUp ? fmtX(fi.gain) : '') + core.objCash(goal) : 'done'; if ((gk !== lastObj || touchUI() !== objTouch) && !objBusy) { lastObj = gk; objTouch = touchUI(); drawObjectives(); }   // the wording follows the controls (E, or the USE button)
     var x2 = bs.filter(function (x) { return x.mult >= 2; }).reduce(function (m, x) { return Math.max(m, x.left); }, 0), bt = x2 > 0 ? T.time(x2) : '';
     if ($('mBoostT').textContent !== bt) $('mBoostT').textContent = bt;
     document.body.classList.toggle('racing', !!race.run); world.turn(race.run && race.run.id === 'sprint' && race.run.next === 0);
@@ -758,15 +758,16 @@
   var objBusy = false;
   function goalText(o) {
     var c = o.cars ? core.stepCar() : null, fi = o.ready ? core.foundInfo() : null;
-    return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : '' });
+    return tr(fi && foundUp ? o.ready : touchUI() && o.touch ? o.touch : o.text, { c: c ? CAR[c.id].name : '', n: fi ? fmtX(fi.gain) : o.n || '' });
   }
   function carsOf(o) { var n = o.cars || o.n || (o.id === 'aurora' ? 12 : 0); return n ? Math.min(n, o.k ? core.objCount(o) : core.distinctOwned()) + '/' + n : ''; }
   // won: the goal just finished (an event of the core), ticked. It need not be the one on show: a race is only a suggestion, and
   // building the garage expansion used to put the tick on "try the Town Sprint"
   function drawObjectives(won) {
-    var o = won ? D.OBJECTIVES.filter(function (q) { return q.id === won.id; })[0] : core.objective(), bit = !o ? '' : o.cash && !o.k ? '+' + money(won ? won.cash : core.objCash(o)) : carsOf(o);
+    var o = won ? D.OBJECTIVES.concat(D.OBJ_END).filter(function (q) { return q.id === won.id; })[0] : core.objective(); if (won && won.n) o = Object.assign({}, o, { n: won.n });   // (n: a goal that never runs out, data.js D.OBJ_END)
+    var bit = !o ? '' : o.cash && !o.k ? '+' + money(won ? won.cash : core.objCash(o)) : carsOf(o);
     $('objList').innerHTML = o ? '<div class="o cur"><i></i><span>' + esc(goalText(o)) + '</span>' + (bit ? '<b>' + bit + '</b>' : '') + '</div>' : '';
-    $('obj').title = tr('Next step') + ' ' + Math.min(S.obj + 1, D.OBJECTIVES.length) + ' / ' + D.OBJECTIVES.length;
+    $('obj').title = tr('Next step') + (S.obj < D.OBJECTIVES.length ? ' ' + (S.obj + 1) + ' / ' + D.OBJECTIVES.length : '');
   }
   var aim = null, jobSeen = '', jobAt = -1e9;   // jobSeen, jobAt: today's jobs as they stood, and when one last moved on
   // 'pad', 'barn', 'job' or '': what the second line is about. A job you are in the middle of, then a pad you can pay for or will be able
