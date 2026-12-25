@@ -1506,6 +1506,13 @@ gun does it with the trigger still held after its last round. With nothing in ei
 leave some." (every 3 s at most), and stays in your hands. Until then a gun run dry at a computer only clicked until you pressed Q, and
 with both empty nothing on the screen said why.
 
+**Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
+attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,
+and with no distance, because it is where to look and not where to go. A mission adds one to its `marks` with `M.foeSide(x, z, on)`
+(`js/mission.js`; `on(st)` says when), and its place belongs with the `gates` of its `EN.wave`: move both together (the test fails when
+a man comes in more than 62 degrees off). Until then only the radio said it, once. Night Drop's short hold has none: its men come from
+whichever of the map's own gates are out of sight, so there is no one side to show. Warzone's letters and rings are not these.
+
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
 `I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
