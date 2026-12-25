@@ -71,7 +71,8 @@ money.
   which prove every test can be passed and every event won.
 - **Computer drivers in traffic** (`Driver` in `core.js`) look about 30 times a second at every car in their way within
   60 m, not only the nearest, which in a pack is often the one alongside, and on street circuits aim no closer than
-  1.65 m to the wall. They move across at 1.3 m/s at most and ease off when about to run off the edge. `race-check.js`
-  fails a race with more than 12 hard hits; the most is now 6.
+  1.65 m to the wall. They move across at 1.3 m/s at most and ease off when about to run off the edge. For a car stopped
+  or crawling they brake from up to 120 m, also when only their line ahead goes through it. `race-check.js` fails a race
+  with more than 12 hard hits; the most is now 6.
 - **Far rivals** (over 42 m from the camera) have simple wheels in one piece at Low and Medium (`plain` in `js/view.js`),
   and at Medium only the player's wheels throw a shadow.

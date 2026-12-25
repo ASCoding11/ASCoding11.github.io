@@ -199,12 +199,14 @@
       this.errT -= DT; if (this.errT < 0) { this.errT = lerp(9, 34, clamp(this.skill, 0, 1)) * (0.6 + this.rnd()); this.err = 1.6 + this.rnd(); this.errK = lerp(0.075, 0.03, clamp(this.skill, 0, 1)) * (0.5 + this.rnd()); } if (this.err > 0) this.err -= DT;
       // ---- slow for whoever is in the way ---- (not only the nearest: in a pack that is often the one alongside)
       this.look = (this.look || 0) - DT; if (this.look < 0) { this.look = 0.03; this.cap = 1e9;
-        for (const o of others) { if (o === c || o.gone || Math.abs(o.lat - c.lat) > 2.0) continue; let d = o.dist - c.dist; d = ((d % t.L) + t.L) % t.L; if (d > 60) continue;
+        for (const o of others) { if (o === c || o.gone) continue; let d = o.dist - c.dist; d = ((d % t.L) + t.L) % t.L; if (d > 120) continue;
+          // a car nearly stopped counts from further off, and also when it is only the line ahead that goes through it: before a bend that is often across the road from here
+          const j = near(c.idx, Math.round(d / t.ds)), slow = this.slow(o, j); if (d > 60 && !slow) continue; if (Math.abs(o.lat - c.lat) > 2.0 && !(slow && Math.abs(o.lat - clamp(t.ln[j] + this.off, -t.hw[j] + 1, t.hw[j] - 1)) < 2.0)) continue;
           const soon = d - 4.8, cl = Math.max(0, c.u - o.u); if (soon < 1.5 + cl * cl / 9 + cl * 0.35) this.cap = Math.min(this.cap, o.u + clamp((soon - 1.2) * 0.8, -3, 4)); } }
       // ---- who is around ----
       this.think -= DT; if (this.think < 0) { this.think = 0.12; let ahead = null, ad = 1e9, room = 0; const w = t.hw[li] - 1.0;
         for (const o of others) { if (o === c || o.gone) continue; let d = o.dist - c.dist; d = ((d % t.L) + t.L) % t.L; if (d > t.L / 2) d -= t.L; const cl = c.u - o.u, gap = Math.abs(d) - 4.6; if (d > 0 && d < 60 && d < ad) { ad = d; ahead = o; } if (Math.abs(d) < 6.4) { const dl = o.lat - c.lat, need = 2.15; if (Math.abs(dl) < need + 0.7) room += (dl > 0 ? -1 : 1) * (need + 0.7 - Math.abs(dl)); } }
-        if (ahead) { const cl = c.u - ahead.u, soon = ad - 4.8, tt = soon / Math.max(0.5, cl), ln = t.ln[li]; if ((ad < 9 + v * 0.35 && cl > -1.5) || tt < 2.4) { // choose a side with room, the inside of the next bend if both have it
+        if (ahead) { const cl = c.u - ahead.u, soon = ad - 4.8, tt = soon / Math.max(0.5, cl), j = near(c.idx, Math.round(ad / t.ds)), ln = t.ln[this.slow(ahead, j) ? j : li]; if ((ad < 9 + v * 0.35 && cl > -1.5) || tt < 2.4) { // choose a side with room, the inside of the next bend if both have it
               const L = w - ahead.lat, R = ahead.lat + w, kn = this.next(li); let side = this.side || 0; if (!side || this.passT <= 0) { const sl = L + (kn > 0 ? 2.2 * this.brave : 0), sr = R + (kn < 0 ? 2.2 * this.brave : 0); side = sl > sr ? 1 : -1; } const have = side > 0 ? L : R; if (have > 2.6) { this.side = side; this.passT = 2.2; this.want = clamp(ahead.lat + side * 2.7, -w, w) - ln; } else { this.want = 0; this.side = 0; } } }
         if (this.passT > 0) this.passT -= 0.12; else { this.want *= 0.9; if (!ahead || ad > 40) this.side = 0; if (Math.abs(this.want) < 0.2) this.want = 0; } this.room = room; }
       const goal = this.want + (this.room || 0) * 1.1 + this.bias; this.off += clamp(goal - this.off, -1.3 * DT, 1.3 * DT); // moves across at 1.3 m/s at most: any quicker and it runs into walls and the car alongside
@@ -218,9 +220,10 @@
         run = c.lat + (c.vx * t.tz[c.idx] - c.vz * t.tx[c.idx]) * 0.7 + (c.ay - t.k[c.idx] * v * v) * 0.24, out = c.off ? 0 : clamp(Math.abs(run) - t.hw[c.idx] + (Math.min(t.wl[c.idx], t.wr[c.idx]) - t.hw[c.idx] < 3 ? 0.7 : 0.1), 0, 3), cut = 1 - Math.max(wide * 0.05, out * 0.05); let tar = Math.min(P.v[k0], P.v[k1]) * p * cut, tb = Math.min(P.brake[k0], P.brake[k1]) * p * cut; if (this.cap < tar) { tar = this.cap; tb = Math.min(tb, this.cap); }
       if (c.off > 1) { tar = Math.min(tar, Math.max(14, v * 0.98)); }
       const e2 = tb - v; ctl.gas = clamp((tar - v) * 0.55 + (tb > v + 1.5 ? 0.9 : 0.35), 0, 1) * (Math.abs(c.v) > 3 ? 0.6 : 1); ctl.brake = e2 < -0.35 ? clamp(-e2 * 0.42, 0.05, lerp(1, this.cap < 1e8 ? 0.7 : 0.25, smooth(0.5, 1, Math.abs(need)))) : 0; if (ctl.brake > 0) ctl.gas = 0; ctl.hb = 0;
-      // ---- stuck against something: back out ----
-      if (c.u < 1.5 && go) c.stuck += DT; else if (c.u > 4) c.stuck = 0; if (c.stuck > 2.2) { this.back = 1.5; c.stuck = 0.4; } if (this.back > 0) { this.back -= DT; ctl.gas = 0; ctl.brake = 1; ctl.steer = -Math.sign(ang || 1); }
+      // ---- stuck against something: back out, then have over two seconds to drive on before backing out again ----
+      if (c.u < 1.5 && go) c.stuck += DT; else if (c.u > 4) c.stuck = 0; if (c.stuck > 2.2) { this.back = 1.5; c.stuck = -1.5; } if (this.back > 0) { this.back -= DT; ctl.gas = 0; ctl.brake = 1; ctl.steer = -Math.sign(ang || 1); }
     }
+    slow(o, j) { return o.u < this.car.u - 3 && o.u < 0.6 * this.prof.v[j]; } // nearly stopped, or crawling: far slower than the road there allows
     next(i) { const t = this.t; let k = 0; for (let j = 0; j < 90; j += 3) { const q = t.lk[(i + j) % t.n]; if (Math.abs(q) > Math.abs(k)) k = q; } return Math.abs(k) > 0.004 ? k : 0; }
   }
 
