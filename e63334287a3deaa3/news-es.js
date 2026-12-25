@@ -7,6 +7,19 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Deepword: more right answers count": "Deepword: cuentan más respuestas correctas",
+    "Deepword": "Deepword",
+    "212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.": "212 preguntas con listas cortas aceptan ahora unas 2500 respuestas correctas más, y miles de formas de escribirlas y erratas.",
+    "Wrong answers came out too: a red panda is no longer a country's national animal.": "También salieron respuestas incorrectas: el panda rojo ya no es el animal nacional de ningún país.",
+    "\"X, Y or Z\" movie and singer questions now rank famous answers for every star they name.": "Las preguntas de películas y cantantes del tipo «X, Y o Z» ahora incluyen respuestas famosas de cada estrella que nombran.",
+    "Four questions have clearer wording, like the Harry Potter one about names ending in Y.": "Cuatro preguntas están escritas con más claridad, como la de Harry Potter sobre nombres que terminan en Y.",
+    "Glidepuck: clear of the notch": "Glidepuck: lejos de la muesca",
+    "Glidepuck": "Glidepuck",
+    "The menu cards keep clear of the notch when you hold your phone sideways.": "Las tarjetas del menú quedan lejos de la muesca cuando giras el móvil.",
+    "The games page on your phone answers every tap": "La página de juegos en tu móvil responde a cada toque",
+    "Buttons, game tiles and What's new covers on the phone page and Daily Puzzles dim while you press them.": "Los botones, las fichas de los juegos y las portadas de Novedades de la página del móvil y de los Puzles diarios se atenúan mientras los pulsas.",
+    "On an iPhone turned sideways, text on the site keeps its size.": "En un iPhone en horizontal, el texto del sitio mantiene su tamaño.",
+    "In Prompted, the page behind stays put while you scroll the list of schools, and the keyboard's Search key puts the keyboard away.": "En Prompted, la página de detrás no se mueve mientras recorres la lista de universidades, y la tecla Buscar del teclado lo oculta.",
     "Gridpop: clear of the notch": "Gridpop: lejos de la muesca",
     "Gridpop": "Gridpop",
     "The buttons, your score and the pieces keep clear of the notch when you hold your phone sideways.": "Los botones, tu puntuación y las piezas quedan lejos de la muesca cuando giras el móvil.",

@@ -117,6 +117,20 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.202.4', title: 'Deepword: more right answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.',
+      'Wrong answers came out too: a red panda is no longer a country\'s national animal.',
+      '"X, Y or Z" movie and singer questions now rank famous answers for every star they name.',
+      'Four questions have clearer wording, like the Harry Potter one about names ending in Y.']},
+    {date: '2026-12-24', version: '2.202.3', title: 'Glidepuck: clear of the notch', kind: 'fix',
+     tags: ['Glidepuck'], items: [
+      'The menu cards keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.202.2', title: 'The games page on your phone answers every tap', kind: 'fix',
+     items: [
+      'Buttons, game tiles and What\'s new covers on the phone page and Daily Puzzles dim while you press them.',
+      'On an iPhone turned sideways, text on the site keeps its size.',
+      'In Prompted, the page behind stays put while you scroll the list of schools, and the keyboard\'s Search key puts the keyboard away.']},
     {date: '2026-12-24', version: '2.202.1', title: 'Gridpop: clear of the notch', kind: 'fix',
      tags: ['Gridpop'], items: [
       'The buttons, your score and the pieces keep clear of the notch when you hold your phone sideways.']},
