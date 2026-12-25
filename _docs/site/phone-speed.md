@@ -65,6 +65,7 @@ differ from the first numbers below, which were taken with nothing else running.
 | Game | Menu after (s) | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |
 |---|---|---|---|---|---|---|---|---|---|
 | Slipstream | 11.8 → 4.4 | 15.7 → 14.1 | 871 → 878 | 88.2 → 90.4 | 70 → 70.8 | 133 → 118.5 | 107 → 150 | 44.8 → 41.3 |  |
+| Blockstorm | 16.0 → 3.4 | 19.1 → 13.7 | 600 → 656 | 63.8 → 44.9 | 48.8 → 22.4 | 80.2 → 113.3 | 107 → 76 | 75.2 → 64.4 | 63.8 → 65.6 |
 | Shell Crackers | 9.4 → 4.6 | 14.4 → 10.9 | 743 → 629 | 22.6 → 30.1 | 17.5 → 20.9 | 220.8 → 200.8 | 98 → 82 | 100.9 → 101 |  → 100.7 |
 | Long Hunt | 15.1 → 4.0 | 43.7 → 25.0 | 471 → 475 | 72.4 → 57.6 | 31.8 → 31.4 | 350.8 → 232.3 | 105 → 95 | 163.7 → 164.2 | 163.2 → 163.9 |
 | Stringwatch | 3.6 → 3.7 | 21.8 → 15.8 | 441 → 449 | 20.5 → 18.2 | 16 → 14.2 | 455.8 → 168.6 | 151 → 0 | 58.2 → 43 | 60.4 → 43 |
