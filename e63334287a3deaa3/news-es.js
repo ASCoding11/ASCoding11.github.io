@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Updraft: the last English signs now speak Spanish": "Updraft: los últimos carteles en inglés ya están en español",
+    "Updraft": "Updraft",
+    "In Spanish, the sign at 3,000 m and the name shown for a climber without one are now in Spanish too.": "En español, el cartel de los 3000 m y el nombre que aparece para un escalador sin nombre ahora también están en español.",
     "Battle Royale: winners celebrate": "Battle Royale: los ganadores celebran",
     "Battle Royale": "Battle Royale",
     "Win a match and the camera swings round to your face while you leap, dance and get showered in confetti.": "Gana una partida y la cámara gira hasta tu cara mientras saltas, bailas y te cae una lluvia de confeti.",
