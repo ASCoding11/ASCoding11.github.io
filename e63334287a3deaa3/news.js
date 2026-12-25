@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.192', title: 'Sky Duel: play with a controller', kind: 'feature',
+     tags: ['Sky Duel'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.191.4', title: 'Putt Putt: your score is easy to read on small phones', kind: 'fix',
      tags: ['Putt Putt'], items: [
       'Your score against par now sits beside the hole\'s name instead of hiding under the Card button.',
