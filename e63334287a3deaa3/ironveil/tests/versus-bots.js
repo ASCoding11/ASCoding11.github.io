@@ -57,7 +57,8 @@ let failed = 0; const check = (ok, what) => { console.log((ok ? '  ok   ' : '  F
   // --- and theirs him
   await a.waitForFunction(() => MO.player.alive && MO.mp._.dbg().protectT <= 0, null, { timeout: 20000 }); await still(a);
   const t = await a.evaluate(async () => { const B = MO.mp.bots, b = B.list.find((q) => q.tm !== MO.mp.me.tm && q.gun === 0), P = MO.player; P.hp = 100; const d0 = MO.mp.me.d, x = P.pos.x, z = P.pos.z, dir = [[0, -6], [0, 6], [6, 0], [-6, 0]].find((q) => MO.phys.walkable(x + q[0], z + q[1]) && MO.phys.los(x, 1.2, z, x + q[0], 1.6, z + q[1])) || [0, -3];
-    b.up = true; b.hp = 100; b.life++; b.x = x + dir[0]; b.z = z + dir[1]; b.yaw = Math.atan2(dir[0], dir[1]); b.y = 0; b.lookT = 0; b.wait = 0; B.hold = false; const t0 = performance.now(); while (P.alive && performance.now() - t0 < 25000) { b.hp = 100; await new Promise((r) => setTimeout(r, 60)); } return { t: (performance.now() - t0) / 1000, d: MO.mp.me.d - d0 }; });
+    b.up = true; b.hp = 100; b.life++; b.x = x + dir[0]; b.z = z + dir[1]; b.yaw = Math.atan2(dir[0], dir[1]); b.y = 0; b.lookT = 0; b.wait = 0; B.hold = false; const t0 = performance.now(); while (P.alive && performance.now() - t0 < 45000) { b.hp = 100; await new Promise((r) => setTimeout(r, 60)); } return { t: (performance.now() - t0) / 1000, d: MO.mp.me.d - d0 }; });
+  /* (about 7 s as a rule, but one in twenty takes near 20: 27 of each timed on 25 December 2026, before and after the changes to small teams) */
   await sleep(300); check(t.d === 1 && t.t > 0.9, 'one of theirs who finds him standing 6 m off brings him down, but not at once (' + t.t.toFixed(1) + ' s)'); check(/Bot /.test(await text(a, 'mp-dk')), 'and is named: ' + await text(a, 'mp-dk'));
 
   // --- a friend comes in
