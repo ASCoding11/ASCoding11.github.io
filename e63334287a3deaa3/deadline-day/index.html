@@ -71,12 +71,12 @@ const HINTS=[
 ];
 K.setup({slug:SLUG,name:'Deadline Day',kicker:'Name the transfer',distKeys:['1','2','3','4','5','6','X'],distName:k=>k==='X'?'✗':k,
   how:'<ul><li>You see a famous transfer: the club he left, the club he joined, the year and the fee that was reported.</li><li><b>Name the player</b> in up to '+MAX+' guesses. Start typing and pick him from the list.</li><li>Each miss unlocks a hint: nationality, then position, then his age that year, then his initials.</li><li>A new transfer every day, the same for everyone. <b>Unlimited</b> gives you random ones that don\'t count towards your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 function newState(idx){return{i:idx,g:[],done:false,win:false}}
 function load(){
-  if(mode==='daily'){const idx=T[K.dailyIndex(T.length,SLUG)].i,sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===idx?sv:newState(idx)}
+  if(mode==='daily'){K.openDay();const idx=T[K.dailyIndex(T.length,SLUG)].i,sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===idx?sv:newState(idx)}
   else{const sv=K.store.get(SLUG+':unlcur',null);S=sv&&!sv.done&&T.some(t=>t.i===sv.i)?sv:newState(T[Math.floor(Math.random()*T.length)].i)}
   render();
 }
