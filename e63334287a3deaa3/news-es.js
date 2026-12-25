@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms 1v1–4v4: menus fit a sideways phone": "Backrooms 1v1–4v4: los menús caben con el móvil en horizontal",
+    "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
+    "Quick match and Practice are on the first screen when you hold your phone sideways.": "Partida rápida y Práctica están en la primera pantalla con el móvil en horizontal.",
+    "Rematch and Menu are in view as soon as a match ends.": "Revancha y Menú quedan a la vista en cuanto termina la partida.",
+    "Guess an address and it opens": "Adivina una dirección y se abre",
+    "Type ascoding11.com/games for the games, /puzzles for today's puzzles, /planner for Docket or /college for Prompted. They used to open the wrong page or none at all.": "Escribe ascoding11.com/games para los juegos, /puzzles para los puzles de hoy, /planner para Docket o /college para Prompted. Antes abrían otra página o ninguna.",
     "Clear boards on phones": "Tableros despejados en el móvil",
     "Puzzles": "Puzzles",
     "The Leaderboard and Ranked buttons moved into the menu in 2048, Gridpop, Melon Merge and Stackfall. They used to cover tiles and the Play button.": "Los botones Tabla de posiciones y Con ranking pasaron al menú en 2048, Gridpop, Melon Merge y Stackfall. Antes tapaban fichas y el botón Jugar.",

@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.25', title: 'Backrooms 1v1–4v4: menus fit a sideways phone', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Quick match and Practice are on the first screen when you hold your phone sideways.',
+      'Rematch and Menu are in view as soon as a match ends.']},
+    {date: '2026-12-24', version: '2.188.24', title: 'Guess an address and it opens', kind: 'fix',
+     items: [
+      'Type ascoding11.com/games for the games, /puzzles for today\'s puzzles, /planner for Docket or /college for Prompted. They used to open the wrong page or none at all.']},
     {date: '2026-12-24', version: '2.188.23', title: 'Clear boards on phones', kind: 'fix',
      tags: ['Puzzles'], items: [
       'The Leaderboard and Ranked buttons moved into the menu in 2048, Gridpop, Melon Merge and Stackfall. They used to cover tiles and the Play button.']},
