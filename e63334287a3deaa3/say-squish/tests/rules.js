@@ -27,7 +27,8 @@ if (want('shows')) {
 }
 if (want('text')) {
   let big = 0, bigS = 0, bigP = 0, wrong = '';
-  for (const kind of SQ.NAMES) for (const tw of SQ.TWISTS) { const M = play({ seed: 77, seats: seats(8, 8).map(s => ({ ...s, uid: 'x'.repeat(28), name: 'W'.repeat(12), bot: true })), plan: [{ kind, tw, dbl: true }] }, null, M => {
+  // 7 players as well as 8: an odd number has a coat stand in One Scarf
+  for (const kind of SQ.NAMES) for (const tw of SQ.TWISTS) for (const n of tw ? [8] : [7, 8]) { const M = play({ seed: 77, seats: seats(n, n).map(s => ({ ...s, uid: 'x'.repeat(28), name: 'W'.repeat(12), bot: true })), plan: [{ kind, tw, dbl: true }] }, null, M => {
     if (M.S && M.S.tick % 23 === 0) { const t = SQ.pack(M.S), U = SQ.unpack(t); big = Math.max(big, t.length); if (!U || SQ.pack(U) !== t) wrong = wrong || kind + ' round ' + t; else if (SQ.fan(U) !== SQ.fan(M.S) || Math.abs(Math.max(0, SQ.gust(U)) - Math.max(0, SQ.gust(M.S))) > 0.12) wrong = wrong || kind + ' wind ' + SQ.gust(M.S) + ' ' + SQ.gust(U); } });
     const s = Sh.packShow(M), u = Sh.unpackShow(s); bigS = Math.max(bigS, s.length); if (!u || Sh.packShow(u) !== s) wrong = wrong || 'show ' + s; for (const p of M.pics) { const t = Sh.packPic(p), q = Sh.unpackPic(t); bigP = Math.max(bigP, t.length); if (!q || Sh.packPic(q) !== t) wrong = wrong || 'photo ' + t; } }
   ok(!wrong, 'a round, a show and a photo come back from text exactly as they went', wrong); ok(big + bigS + bigP + 400 < 3500, 'all of it in one update stays under the relay\'s 4 KB (round ' + big + ', show ' + bigS + ', photo ' + bigP + ')');
