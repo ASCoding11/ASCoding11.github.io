@@ -62,7 +62,9 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
 - And: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, cars-nudge, cans,
   blind-check, mission-fights, outings-check, plazas-check, police-play, rooftops-check, scars-check, shapes-check, switchyard-check,
   tables-check, under-check, thrown, resume-check, first-check, hitch-check, nan-check, long-play, peds-play, rooms-check, cars-check,
-  streets-check, shops-check, rooms-sound, sound-check, sound-load, sound-memory, all since then.
+  streets-check, shops-check, rooms-sound, sound-check, sound-load, sound-memory, all since then. After the memory and voices work of the last
+  evening: talk-heard (both languages), rooms-left, crowd-room (Low and Medium), villages-solid, through-check, landmarks-solid,
+  inside-check, nan-check, crowd-check, peds-play, smoke, and Last Stop from beginning to end.
 
 These still say FAILED. None stops a player, and those marked * fail in the same way on the code from before 25 December:
 
@@ -103,13 +105,16 @@ cabs-check, story-check, traffic-check. Also outside the 210 and not run: light-
    Two ways, neither begun: landmarks far from where you start come after the title (they register with `once()`, the styles table and `L.init`, so that has to be able to run twice), or the lists
    are packed as text (tried on paper: 1,275 KB become 1,019). Starting the big files together with the scripts was tried and is slower: they push the scripts back.
    After the download, `L.init` in `js/city/landmarks.js` puts up the walls of every landmark that is seen from afar, all at once: about a tenth of the time before the title.
-8. Memory on a long tour of the city at phone size (`tests/memory-check.js`, forty jumps): at most 876 MB, about 180 less than before 25 December (a part of town you leave gives its memory back now:
-   it never did). The goal of 700 is not met. Kept small: a room's unpacked file goes once it stands (`letGo`, `spare` in `js/rooms.js`), a house's look keeps only what differs from the standard
-   (`L.style`), a shop's colours are one list each (`hex`), pictures drawn once go after they are on the card (`RP.picOnce`). What is left is many small lists: the landmarks' boxes to walk against (25 MB),
-   the scripts themselves (20 MB), the props' picture (28 MB), the people's shapes (32 MB; hats, bags and the far crowd are measured on them), the far skyline's lists (15 MB; `runs` in
-   `js/city/facade.js` reads them again whenever the camera moves). If the browser throws the page out all the same, the title says so and Continue goes on from the job's last checkpoint
-   (`RP.Report.out`, `R.resume`; `tests/resume-check.js`, `tests/screens/thrown.js`).
+8. Memory on a long tour of the city at phone size (`tests/memory-check.js`, forty jumps): at most 808 MB, about 245 less than before 25 December. The goal of 700 is not met. What grew for as long as you played is
+   gone: a part of town you leave, a room you leave (2 MB each, `go` in `js/rooms.js`; `tests/rooms-left.js`), the walls of landmarks you passed (`leave` in `js/city/landmarks.js`), cells nothing stands in any more
+   (`js/world.js`) and the voices of all but the last three missions (`T.ready`) give theirs back. Kept small: a room's unpacked file goes once it stands (`letGo`, `spare`), a house's look keeps only what differs from
+   the standard (`L.style`), a shop's colours are one list each (`hex`), pictures drawn once go after they are on the card (`RP.picOnce`), places without a tree are a bit each (`F.NOT`), and the far crowd keeps room for
+   the bodies this device fetches (`C.coming`; `tests/crowd-room.js`). What is left is many small lists: the landmarks' boxes to walk against (25 MB), the scripts themselves (20 MB), the props' picture (28 MB), the
+   people's shapes (32 MB; hats, bags and the far crowd are measured on them), the far skyline's lists (15 MB; `runs` in `js/city/facade.js` reads them again whenever the camera moves). If the browser throws the page
+   out all the same, the title says so and Continue goes on from the job's last checkpoint (`RP.Report.out`, `R.resume`; `tests/resume-check.js`, `tests/screens/thrown.js`).
 9. The photo check of 1,866 fronts, the raised drive, the drive's footbridges, the Beekman (handoff, "Left").
+10. Lost Property (`js/story/lost.js`) has no voices, in neither language: 70 lines that can only be read. `tools/story/voice.py` makes them with an outside voice model; whether the game keeps such voices is the
+   owner's question under "Rules to keep". `tests/talk-heard.js` checks every other line and that each is really fetched.
 
 ## Testing
 
