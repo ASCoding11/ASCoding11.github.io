@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Thereabouts: How to play, all in Spanish",
+  "tags": [
+    "Thereabouts"
+  ],
+  "items": [
+    "One paragraph of How to play was still in English when the game was in Spanish."
+  ],
+  "es": {
+    "Thereabouts: How to play, all in Spanish": "Thereabouts: Cómo se juega, todo en español",
+    "Thereabouts": "Thereabouts",
+    "One paragraph of How to play was still in English when the game was in Spanish.": "Un párrafo de Cómo se juega seguía en inglés con el juego en español."
+  }
+}
