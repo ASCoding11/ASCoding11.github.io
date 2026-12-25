@@ -234,7 +234,8 @@ new step of the start must be short, or be split. `window.__ready` still means t
 shaders and the pictures earlier was tried and took longer. Warzone still loads first and then shows its lobby.
 
 **When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
-defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
+defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button (with no
+graphics at all, the site's own box, `#autores-no3d` in `autores.js`, covers the page, so the button goes into that box; Warzone does the same); if the
 browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
 texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
 (`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
