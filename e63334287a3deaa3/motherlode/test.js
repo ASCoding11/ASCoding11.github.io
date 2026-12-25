@@ -1188,5 +1188,22 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   floats[0].t = 0.8; pay('truck', 0, 0, 3, 24); ok(floats.length === 3 && floats[2].txt === '+$3', 'pay: once that one has risen, a new one'); floats.length = 0; pay('truck', 0, 0, 4, 24); ok(floats.length === 1 && floats[0].txt === '+$4', 'pay: nor to one that is gone');
 }
 
+// ---- with a mouse the texts say Click (js/click.js)
+{
+  const W = require('./js/click.js').words;
+  ok(W('Tap the miner to dig. Every tap pays!') === 'Click the miner to dig. Every click pays!' && W('TAP!') === 'CLICK!' && W('Keep tapping. {n} taps') === 'Keep clicking. {n} clicks', 'click: English');
+  ok(W('Tape measure, tapestry, captain') === 'Tape measure, tapestry, captain', 'click: only the word itself');
+  ok(W('Toca al minero para cavar. ¡Cada toque paga!', 'es') === 'Haz clic en el minero para cavar. ¡Cada clic paga!' && W('Toca 30 mil veces', 'es') === 'Haz clic 30 mil veces' && W('Toca para activarlo', 'es') === 'Haz clic para activarlo' && W('¡Tócalo!', 'es') === '¡Haz clic!' && W('Tocar las nubes', 'es') === 'Tocar las nubes', 'click: Spanish');
+  const src = require('fs').readFileSync(__dirname + '/es.js', 'utf8'), left = (src.match(/': '(?:[^'\\]|\\.)*'/g) || []).map(x => W(x.slice(4, -1), 'es')).filter(x => /(^|[^\wáéíóúñ])t([oó]ca|oque)/i.test(x) && x !== 'Tocar las nubes');
+  ok(!left.length, 'click: no Spanish text still says toca: ' + left.join(' / '));
+}
+
+// ---- what is buried beside the mine (js/deep.js): the same finds every time, never two alike side by side
+{
+  global.window = { MLArt: { INK: '#000' } }; require('./js/deep.js'); const X = global.window.MLDeep; delete global.window;
+  let same = 0, n = 0, all = 0; D.MINES.forEach(M => { ok(!!X.KINDS[M.id], 'deep: ' + M.id + ' has its own finds'); for (let y = 0; y < 14; y++) for (let x = -12; x < 12; x++) { const k = X.at(M.id, x, y); all++; if (k) { n++; if (k === X.at(M.id, x + 1, y) || k === X.at(M.id, x, y + 1)) same++; } } });
+  ok(n / all > 0.5 && n / all < 0.8, 'deep: about two places in three hold something (' + (n / all).toFixed(2) + ')'); ok(same / n < 0.12, 'deep: hardly ever two alike side by side (' + (same / n).toFixed(2) + ')');
+}
+
 console.log(pass + ' passed, ' + fail + ' failed');
 process.exit(fail ? 1 : 0);
