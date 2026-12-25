@@ -26,3 +26,6 @@ iframe, which is how most people play); only the hidden stats sidecar frame has 
 **On a phone, `data-board-touch="<css selector>"`** puts the button and the Ranked switch inside that element (the end of a
 pause or start card) instead of floating in the corner. 2048, Gridpop, Melon Merge and Stackfall use it: their boards and
 buttons reach the corner, so the pills covered tiles and the Play button. On a computer nothing changes.
+
+**Where the corner is taken** (a keyboard, a legend, a guess box), don't let the button float: put it in a hidden element
+with `data-board-in` and press it from a trophy in the top bar. Hotspot, Poopdle and Sudoku do this. Gridpop keeps the button in its pause card on every screen, with the trophy on a computer.

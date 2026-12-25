@@ -4,7 +4,7 @@
 
 the little pictures of the tycoon games (`window.TycoonIcons`, or `require` in node), drawn in code in one style: a
 32 × 32 square, flat colours, a dark outline. They take the place of emoji, which look different on every system and
-have no outline, so a yellow ⚡ was lost on a yellow chip. Loaded by the Woodshop and the Mine.
+have no outline, so a yellow ⚡ was lost on a yellow chip. Loaded by all three.
 
 The texts in a game still hold the emoji; they are swapped where the text goes on the screen, so the words and their
 Spanish stay as they are. `TycoonIcons.html(s)` swaps all it knows in ready HTML (escape names first), `.page()` does it
