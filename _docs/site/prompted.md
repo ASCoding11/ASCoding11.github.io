@@ -30,3 +30,7 @@ cover it. Every box you type in is 16px on touch screens, so an iPhone does not 
 
 **Long names and links (December 2026):** a school's notes and its prompts wrap a link or a long word with no spaces
 (`overflow-wrap:anywhere`), so nothing is cut at the card's edge on a phone.
+
+**Motion (December 2026):** windows and the messages at the bottom come in with a fade and small rise (0.22 s,
+`@starting-style`, styles only) and close at once, so nothing covers the list while it redraws. Off with reduced motion;
+a browser without `@starting-style` just shows them.
