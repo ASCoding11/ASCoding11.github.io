@@ -449,6 +449,9 @@ shot can hit does too. In a match on one machine that area follows the kneeling 
 is a head shot. Healing (`healAt`, only you and this machine's bots, as others' heals aren't sent): the Shield Fizz is drunk from one hand, the
 Shield Jug from both with a breath halfway, and with a Bandage or Medkit the right hand goes from the box to the chest and the belly by turns.
 The "Down" line stands lower while you are down, so it isn't across your body (`#prompt.low`).
+  A bot kneels only while its pick-up is really going on (`revT` stays behind when it is called away), and a team-mate online who has
+  shot in the last seconds doesn't. Getting up, the hands take the weapon again halfway. Knocked out on one knee, the fall goes on from
+  there (`F.sk`). Sideways the steps are shorter, because a knee only reaches so far out: past that the shin flips over.
 
 **Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
 and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
