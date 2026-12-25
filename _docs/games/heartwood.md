@@ -52,7 +52,8 @@ at the top, so you always see your character.
   beards, hats, plaid shirts, aprons, capes; a person is one draw: the limbs are
   bones and the shapes on them are joined into one skinned mesh, `whole`; people made of the same pieces share it and only
   the colours are their own, so call `M.refold(p)` when one goes; your own axe head stays apart for the gold axe), `yard.js` (the buildings, forklift, benches, bridge, the Legacy tree, pets, and `M.item`: logs,
-  planks and furniture in the wood they are made of; call `M.drop(g)` when a building or pet is replaced),
+  planks and furniture in the wood they are made of; call `M.drop(g)` when a building or pet is replaced;
+  all forklifts share one set of shapes, `FORK`, so never drop one),
   `house.js` (the treehouse's rules, no DOM, loads in node), `treehouse.js` (the old maple and the drawing of every
   piece, `M.house`), `boat.js` (the river boat's rules, no DOM, loads in node), `river.js` (the giant trees' and the
   log run's rules, the same), `badges.js` (the camp badges' rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
