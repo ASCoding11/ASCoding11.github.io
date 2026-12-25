@@ -27,6 +27,13 @@ export default {
       for (const m of [1, 2, 0.5]) { await one(false); await t.run(100); await times(t, m); got.push(await points(t), (await t.text('#result .cmp')).split(': ').pop()); } t.same(got, [100, 'within 3%.', 20, '2 times too big.', 20, '2 times too small.'], 'the right size, twice it and half of it');
       const ends = []; for (const [end, m] of [['lo', 1], ['hi', 1], ['hi', 2]]) { await one(true); await t.run(100); await times(t, m, end); ends.push(await points(t)); } t.same(ends, [100, 100, 20], 'the smallest and the biggest real size of a thing that has a range, and twice the biggest');
     },
+    'the fact says nothing twice, and a size stays with its unit': async t => {
+      await t.press('.seg button:nth-child(2)'); const fact = async id => { await t.eval(id => { const p = __ys.PAIRS.find(p => p[1] === id); __ys.play(p[0], p[1]); }, id); await t.run(100); await times(t, 1); return t.text('#result .fact'); };
+      const box = await fact('phone-box'), wheel = await fact('london-eye'); t.check(!box.includes('8 ft 3 in'), `the height is there twice: ${box}`); t.check(wheel.includes('(The wheel itself is 120 m across.)'), `the note is gone: ${wheel}`);
+      const split = q => t.eval(q => [...document.querySelectorAll(q)].flatMap(b => { const n = b.firstChild, out = []; for (const m of n.textContent.matchAll(/[\d.,]+\s(mm|cm|m|km|ft|in|mi)\b/g)) { const r = document.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length); if (new Set([...r.getClientRects()].map(c => Math.round(c.top))).size > 1) out.push(m[0]); } return out; }), q);
+      for (const id of ['phone-box', 'titanic', 'saturn-v', 'boeing-747', 'big-ben']) for (const m of [0.3, 1.5, 2.2]) { await t.eval(id => { const p = __ys.PAIRS.find(p => p[1] === id); __ys.play(p[0], p[1]); }, id); await t.run(60); await times(t, m); t.same(await split('#result .cmp b'), [], 'sizes after a round that are cut from their unit by the end of a line'); }
+      await t.press('.seg button:nth-child(1)'); for (let i = 0; i < 5; i++) { await times(t, 1.5); await next(t); } await t.run(400); t.same(await split('#rows .gv b'), [], 'sizes in the results that are cut from their unit');
+    },
     'the five rounds add up and the day counts once': async t => {
       await t.eval(() => { localStorage['daily:yardstick'] = JSON.stringify({ v: 1, days: { 20261219: { done: true, win: true, score: 300 } }, played: 2, wins: 2, streak: 2, maxStreak: 2, last: '20261219', dist: {} }); }); await t.load(true);
       for (const [m, end] of [[1, 'lo'], [2, 'hi'], [0.5, 'lo'], [1, 'hi'], [1, 'lo']]) { await times(t, m, end); await next(t); }
@@ -45,6 +52,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'the height is said twice', find: "/.test(o.note || '') ? '' : OB(o, 'note');", put: "/.test(o.note || '') ? OB(o, 'note') : OB(o, 'note');", test: 'the fact says nothing twice, and a size stays with its unit' },
+    { name: 'the unit drops to a line of its own', find: "'$1\\u00a0')", put: "'$1 ')", test: 'the fact says nothing twice, and a size stays with its unit', size: 'phone' },
     { name: 'half the size scores in full', find: 'return Math.max(g / a, a / g); }', put: 'return g / a; }', test: 'twice too big scores the same as half the size' },
     { name: 'a range counts only in its middle', find: 'function nearest(o, g) { return', put: 'function nearest(o, g) { return o.m; return', test: 'twice too big scores the same as half the size' },
     { name: 'only the last round counts', find: 'const total = () => st.rounds.reduce((a, r) => a + r.s, 0);', put: 'const total = () => st.rounds[st.rounds.length - 1].s;', test: 'the five rounds add up and the day counts once' },

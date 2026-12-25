@@ -1,5 +1,5 @@
 // Back Four: sixteen players, four links of four, four mistakes
-import { football, mode, overOnPhone, KIT } from './_football.mjs';
+import { football, mode, overOnPhone, KIT, NIGHT, midnight, nightBreak } from './_football.mjs';
 import { fourInARow, WON, LOST, counted, notCounted } from './_daily.mjs';
 const groups = t => t.eval(() => __game.PZ[__game.S.i].map(g => g[1]));
 const send = async (t, names, key) => {
@@ -18,6 +18,7 @@ export default {
   fresh: () => !__game.S.hist.length && document.querySelectorAll('.tile').length === 16 && document.querySelector('[data-m=unl]').classList.contains('on'),
 
   rules: {
+    [NIGHT]: midnight('back-four', async t => send(t, wrong(await groups(t), 0)), solve),
     'four links found win': { spec: fourInARow('back-four'), test: async t => {
       const g = await groups(t); await send(t, wrong(g, 0), 'Enter'); t.same([await t.text('#toast.on'), await left(t)], ['One away…', 3], 'after three of a link and one other'); for (const x of g) { t.need(await t.eval(() => !__game.S.done), 'it ended before the last link'); await send(t, x, 'Enter'); }
       t.same([await t.text('#res .lbl'), await t.text('#res .big')], ['Solved', 'All four links'], 'the words at the end'); await counted(t, 'back-four', { ...WON, score: 3, tries: 5, dist: { 1: 1 } }, () => __game.S.win && document.querySelectorAll('.grp').length === 4);
@@ -29,6 +30,7 @@ export default {
     'everything can be reached on a phone when it is over': overOnPhone(solve),
   },
   breaks: [
+    nightBreak,
     { name: 'a win is not written down', file: KIT, find: "    store.set('daily:' + slug, o);\n    var S", put: '    var S', test: 'four links found win' },
     { name: 'three of a link are not told', find: "top===3?'One away…':'Not a group.'", put: "'Not a group.'", test: 'four links found win' },
     { name: 'the same four cost twice', find: "{K.toast('You already tried that four.');return}", put: '{}', test: 'the fourth mistake loses, and the same four twice are not one' },

@@ -63,6 +63,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       `M.bake(root)` merges a model's plain toon parts into one vertex-coloured mesh (other materials merge per
       material; parts that do and don't receive shadows stay apart), which is what keeps a busy lot near 450 draw
       calls: a person is one mesh (see Look), a car up close about 14, and the town's static scenery is baked once. Mark a mesh `userData.keep` to leave it out.
+    - `lot.js`: what stands on the open ground of the lot, which used to be bare paving from the first day to the last.
+      `LAWNS` with kerbs lie wherever no car drives, and the paving left between them is the way to walk. On them stand
+      trees, hedges, flower beds, benches and picnic tables, and by the old garage tires, drums and pallets. `PLOTS`
+      are the buildings still to come: bare earth, four stakes, a rope and a board with the pad's name, so a new player
+      sees what the lot will be. `lot.sync` (from `W.sync`) takes a plot away when its building comes, and lays a
+      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. All of it is looks: nothing is saved
+      or pays. It costs about 8 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
+      that nothing in `lot.js` stands in the way. The flat sheets lie by depth offset, over the paving and under `M.blob`.
     - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its
       colliders, the Ridge Circuit oval, sea, houses (gable roofs) and trees, and Motor Valley, a second district
       south-west of the main road (x < -110, z > 84) with its arch, toll road and six big buildings. The garage lot
@@ -309,15 +317,18 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Easy start and the HUD.**
   - A glowing chevron trail on the ground and the arrow chip (`#guide`, inside the box, on the line it is about)
     lead to whatever the objective needs. The arrow only goes to a pad you can pay for (`padPlace`): when the rest
-    of the money lies in the register it goes there, in the first minutes to a car you can fix ("Waiting area, $650:
-    fix cars, $280 to go"), and otherwise nowhere. For selling it goes to the buyer waiting at a car, not to the
+    of the money lies in the register it goes there (🪙), in the first minutes to a car you can fix (🔧;
+    `fixBay`: the one you stand at, else one you began, else the nearest), and otherwise
+    nowhere. For selling it goes to the buyer waiting at a car, not to the
     dealer desk (`sellPlace`).
 
     **The words and the arrow never name two different things**: when the objective is about a place, both do;
-    otherwise `core.aim()` picks the pad for both, and the box's second line says why it is that one: "Costs $45K,
-    $33K to go", "First: Waiting area, $650" (something on the way to the goal's pad has to stand first, the
+    otherwise `core.aim()` picks the pad for both, and the box's second line says why it is that one: "Costs $45K",
+    "First: Waiting area, $650" (something on the way to the goal's pad has to stand first, the
     cheapest open one), "Needs reputation level 5. Meanwhile: ..." or, for goals with no pad, "Next: Glass luxury
-    showroom, $900K, ready in 12 min": the next build (`core.nextBuild`: the first you can pay for, else the
+    showroom, $900K". Those words stay the same while you save up; at the right end of the line are the few that change
+    (`nextWords`: "$33K to go", "ready in 12 min" once a mechanic earns it without you, "empty the register", "step on its
+    pad"). It was one sentence that changed its shape every few steps, and wrapped. The next build (`core.nextBuild`: the first you can pay for, else the
     cheapest open one, else the next that waits for a reputation level, else the next Grand Cup) is always named
     with its price, and while you save for it with the time that takes at the present income (`core.timeTo`). The
     arrow goes there once you can pay. A race is only a suggestion: it has the arrow while there is no pad you can

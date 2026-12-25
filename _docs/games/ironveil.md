@@ -186,6 +186,12 @@ long telling is still on the Story screen. Dunning's first radio line in each mi
 it is gone: the radio opens with what to do. A new mission needs its slide and the Spanish;
 `tests/play.js --films` checks both.
 
+**Men in the films look like men (25 December 2026).** Two helps for telling men apart in a fight spoiled the films. The
+squad's pale blue arm bands grow with distance, and in a film nothing sized them for the squad, so they were glaring
+plates: `Stage.step` in `js/cine.js` does it now, and `EN.bandSize` goes by how far off a man looks, so a film's long lens or
+a scope counts. And on Low the light that picks out men past 24 m (`uFar`, `js/sky.js`) made them white: it is 2.5 at most
+while a film runs, and back as it was for the mission (`strike` in `cine.js`).
+
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
 start in a quiet field beside the crashed glider, out of sight. The three flak guns are spiked in order (farmyard,
@@ -511,9 +517,9 @@ them), the coach house on its east side (its arch leads to the back gate), and o
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
-you are inside, the alarm goes and men come from the huts and from the west, though the men in the house stay at
-their posts: the alarm's call reaches 30 m round you, as far as a man who spots you calls out), and in by the
-kitchen door; through the house room by room to the study, past fourteen men in its rooms and three at the front;
+you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
+its front stay at their posts: see `stays` below), and in by the kitchen door; through the house room by room to the
+study, past fourteen men in its rooms and three at the front;
 the maps on the operations room's table if you want them (an optional `papers` target); a charge on the safe's door
 (`safe`: the door swings open and smokes when it goes), then the plans out of it (`papers`, an `instant` target that
 is `locked` and `hidden` until the safe is open). The safe wakes the house (`M.alarm`): men come up the drive and
@@ -523,6 +529,18 @@ charge on the radio in the signals office so that nobody can warn the roadblocks
 to Marcel's car at the back gate (`exitHold`: once you reach it nothing can hurt you, and 2.5 s later the mission is
 over). Ammunition is in the kitchen until the alarm and on the terrace after it. Checkpoints: inside whichever door
 you got into the house by, in the hall, at the safe, with the plans, with the maps and at the radio.
+
+**The house keeps its posts (`stays`, 25 December 2026):** a mission may say which of its men stay where they are
+although a call or a shot has reached them: `stays(s, x, z)`, read by `EN.shout` and the `shot` listener in
+`enemy.js` (`s.post.part` is the post's part). Such a man turns to the noise and stands ready for 9 s, and joins in
+only if he sees you himself, is hit, or hears you within 9 m. The Château uses it for the house and the front until the
+safe goes up: for every call and shot while you are outside, and once you are in for anything more than `ROOM` (11 m)
+away, so a fight in a room still brings that room and the next.
+Before, each man hit on the lawn called the ones within 22 to 30 m of him, those were hit in their turn, and the calls
+ran on through the walls. Six plays each with the weaker player (`--skill human`): before, 7 to 14 men on you at once
+on the lawn and three deaths; now 3 to 6, and none. A first try used `ROOM` on the lawn as well: 6 to 10 men and still
+three deaths, because one man of the house who saw you through a window called in the rooms round his own. `play.js
+chateau` checks who joins in on a call and a shot on the lawn, a call in a room, and the alarm.
 
 **The soldiers:** every post has a `part` (the lawn, the house, the front, the windows, the yard, the loft), as in
 The Battery: `PART` gives the phases in which the parts posted from the start are kept (`skipPost` leaves them out
@@ -1441,11 +1459,26 @@ because you are alone there until the first gun. Its soldiers now find you a qua
 (`ease: 0.75` in `js/maps/hamlet.js`; any mission may have one). With both changes: 12 and 19 bullets in two runs, and none
 or one death where there were two.
 
-**Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone
-(`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
-two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
-wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
-forward half a second later. Until then Fire did nothing at all while you ran. Aim is a button you press once, so it is easily
+**A press on Fire is a round (24 December 2026 by thumb, 25 December 2026 with a mouse or Enter; tests: `phone.js thumbs`,
+`tests/clicks.js`).** Never in Warzone (`MO.mp`: people fight people there). A press is kept for 0.3 s (`I.fireP`, `js/input.js`;
+`TAP`, `js/weapon.js`), so one that comes between two rounds of the M1, while the gun is still coming up from a run, just
+before the M1903's bolt is closed, or down and up within one slow frame is not lost; and wanting to fire stops a run
+(`W.shooting`, read by `js/player.js`), which goes on by itself when you still hold forward and Shift 0.2 s after the last round
+(half a second by thumb). No gun fires any faster for it. Until then Fire did nothing at all while you ran, and the M1,
+clicked six times a second, fired three rounds a second, not its five.
+
+**F, G and R while your hands are busy (25 December 2026; test: `tests/hands.js`).** Never in Warzone, where such a press does nothing,
+as before. `W.asked` (`js/weapon.js`) is the newest press of the three that has not been answered yet, kept for 0.75 s (R 1.15 s, long
+enough for the M1903's bolt; a second F in a swing or G in a throw 0.3 s, so a double tap does it once), and done as soon as the hands
+are free: after a change of guns, a swing, a throw or the bolt. F and G do not wait for a reload: they leave it, at once (`W.leave`).
+What has gone in stays in: the magazine's rounds count when it is home (`load()`; in Warzone when the reload is over), a bolt left open is
+shut on the rounds pressed in so far, and the gun and both hands ease back in 0.14 s from where they were (`fade`, `LP`). A reload left
+early gives nothing and costs nothing. A swing in the middle of the bolt's cycle leaves the bolt to be worked after it (`owe`), so it is no
+way to skip the bolt; a grenade waits until the bolt is home. G with no grenades left says so and leaves the reload alone. Until then all
+of these presses were lost: a man in your face in the middle of a reload could not be hit for up to two seconds, and after a round of
+the M1903 for one.
+
+**Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone: Aim is a button you press once, so it is easily
 left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
 `I.poll`, `js/input.js`); an Aim pressed while you already run stays on. Fire on a gun without a round
 left for it brings up the other gun, if that has any (`js/weapon.js`; it used to click and no more). **Aim help** (`aimHelp`, `js/player.js`,
@@ -1453,7 +1486,7 @@ numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on 
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It
 never fires, needs a clear line to him (the same rays the soldiers see by: no help through walls or hedges) and stops at
-45 m. With a mouse nothing is different.
+45 m. With a mouse there is no aim help.
 
 **The M1's own sights (24 December 2026, the owner's wish; test: `tests/sights.js`).** Aimed, the M1 comes up to the
 eye (`line` in `GUNS`, `js/weapon.js`): the tip of its front post stands where the round goes, seen through the ring

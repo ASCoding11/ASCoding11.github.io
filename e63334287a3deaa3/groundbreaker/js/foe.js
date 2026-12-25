@@ -20,10 +20,12 @@
     if (bonesAt[kind]) return bonesAt[kind]; var c = T.SkeletonUtils.clone(GB.Chars.template(kind)), o = { p: {}, inv: {} }; c.position.set(0, 0, 0); c.updateMatrixWorld(true); c.traverse(function (b) { if (b.isBone) { o.p[b.name] = b.getWorldPosition(new V3()); o.inv[b.name] = b.matrixWorld.clone().invert(); } }); return bonesAt[kind] = o;
   }
   var pmat = null; function mat() { return pmat || (pmat = GB.Ink.wrap(new T.MeshLambertMaterial({ vertexColors: true }), { local: true, stroke: 20, key: 'plate' })); }
-  // their shader, made while the chapter loads: once as a stray wears it, once as plates on bones do; and people's hair, whose shadow is cut to its shape and is only drawn near by
+  // their shader, made while the chapter loads: once as a stray wears it, once as plates on bones do; and the people: their hair, whose shadow is cut to its shape and is only drawn near by, and their bodies
   function onBone(g, mt) { var n = g.attributes.position.count, w = new Float32Array(n * 4), b = new T.Bone(); for (var i = 0; i < n; i++) w[i * 4] = 1; g.setAttribute('skinIndex', new T.BufferAttribute(new Uint16Array(n * 4), 4)); g.setAttribute('skinWeight', new T.BufferAttribute(w, 4)); var m = new T.SkinnedMesh(g, mt); m.add(b); m.bind(new T.Skeleton([b])); m.receiveShadow = true; return m; }
   function box() { return GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]); }
-  GB.R.early.push(function () { return new T.Mesh(box(), mat()); }, function () { return onBone(box(), mat()); }, function () { return onBone(new T.PlaneGeometry(1, 1), GB.Ink.person({ map: new T.CanvasTexture(document.createElement('canvas')) }, true)); });
+  // All bodies share one shadow material, and three.js only asks for another shader when a skinned thing follows one that isn't: so the painted body and the plates each come after a plain box
+  function pic() { return { map: new T.CanvasTexture(document.createElement('canvas')) }; } function plain() { return new T.Mesh(box(), mat()); }
+  GB.R.early.push(plain, function () { var g = new T.PlaneGeometry(1, 1); g.setAttribute('_mat', new T.BufferAttribute(new Float32Array(16), 4)); return onBone(g, GB.Ink.person(pic())); }, plain, function () { return onBone(box(), mat()); }, function () { return onBone(new T.PlaneGeometry(1, 1), GB.Ink.person(pic(), true)); });
   // list: { b: bone, to: other end (bone) or null, s: [w, h, d], o: offset, r: euler, c: colour, tp: taper at the top, marks: n (tally marks on its front) }
   // key: what it is. The same plates on the same body are cut once and shared from then on (a new round of foes used to cut its own, and stutter)
   var cut = {}; GB.wear = function (actor, list, keep, key) {

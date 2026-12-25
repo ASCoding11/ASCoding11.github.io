@@ -128,8 +128,10 @@ mission's own world between two black bars with the narrator's lines under it, t
 own camera behind your aircraft, so play begins without a cut. During a film the world is alive but the mission's
 clock and script wait (`filmStep` in `js/main.js` steps aircraft, ships and effects but not `M.step`; under the
 chart nothing is stepped or drawn), and your aircraft holds its deck or flies itself straight and level (`P.hold` in
-`js/flight.js`). Skip with the Skip button, or with Space, Enter or Esc twice (the first press only lights the
-button). `?cine` plays the film on every start and `?nocine` never; under `?test` films are off unless `?cine` is
+`js/flight.js`). A film is about 14 seconds with one line a shot (owner's wish, December 2026: less story, and one key
+to skip it). **Skip** with the button, or one press of Space, Enter or Esc (not in the first half second): the film goes to
+one dark slide with the chart's heading, the chart's line and one more shot's line (the second shot, or the one the film's
+`say` names); the same press, or a few seconds, begins play. `tests/play.js skip` checks it. `?cine` plays the film on every start and `?nocine` never; under `?test` films are off unless `?cine` is
 given. A shot is data (`at`, `cam`, `look`, `fov`, `slug`, `cap`, `chart`, `toPlayer`; the comment at the top of
 `js/cine.js` describes each).
 

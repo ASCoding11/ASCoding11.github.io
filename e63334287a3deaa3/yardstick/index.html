@@ -89,6 +89,7 @@
 .row5 .nm small{display:block;font:600 11.5px var(--f-u);color:var(--ink-3)}
 .row5 .gv{color:var(--ink-2);font-variant-numeric:tabular-nums}
 .row5 .gv b{color:var(--ink)}
+.row5 .gv i{font-style:normal}
 .row5 .bar{height:9px;border-radius:5px;background:rgba(241,247,255,.1);overflow:hidden}
 .row5 .bar i{display:block;height:100%;border-radius:5px;background:currentColor}
 .row5 .sc{text-align:right;font:700 18px var(--f-d);font-variant-numeric:tabular-nums}
@@ -119,6 +120,7 @@
   #result .pts{font-size:36px;min-width:60px}
   #result .cta{grid-row:3;grid-column:1 / -1;width:100%}
   .row5{grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) 36px}.row5 .bar{display:none}
+  .row5 .gv i{display:block;height:0;overflow:hidden}   /* your size and the real one get a line each, with no dot left hanging */
   #hint{display:none}
 }
 /* a phone held sideways: the drawing on the left, everything else in a column on the right */
@@ -235,6 +237,10 @@ const dimWord = o => TR(o.dim === 'height' ? 'tall' : o.dim === 'diameter' ? 'ac
 const dimNoun = o => o.dim;
 function realText(o) { return o.lo != null ? TR('{a} to {b}', { a: metric(o.lo, 4).replace(/ \S+$/, ''), b: metric(o.hi, 4) }) : both(o.m, 4); }
 const realShort = o => o.lo != null ? metric(o.lo, 4).replace(/ \S+$/, '') + '–' + metric(o.hi, 4) : metric(o.m, 4);
+// a note that is only the size in feet or inches says again what the line above it has just said
+const extra = o => /^[\d.,/ ]+ (ft|in)( [\d/ ]+ in)?$/.test(o.note || '') ? '' : OB(o, 'note');
+// a number and its unit, and "You" or "real" and its size, stay on one line
+const keep = s => s.replace(/(\d) (?=(?:mm|cm|m|km|ft|in|mi)\b)/g, '$1\u00a0').replace(/ <b>/g, '\u00a0<b>');
 const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ shell
@@ -386,9 +392,9 @@ function showResult() {
   const last = st.mode === 'daily' && st.i === ROUNDS - 1;
   box.append(
     h('div', { class: 'pts c' + b, html: rd.s + '<small>' + GW(WORD[b]) + '</small>' }),
-    h('div', { class: 'cmp', html: TR('You made it <b class="g">{g}</b>. Really <b class="a">{a}</b> {d}: {o}.', { g: both(rd.g), a: realText(t), d: dimWord(t), o: offText(t, rd.g) }) }),
+    h('div', { class: 'cmp', html: keep(TR('You made it <b class="g">{g}</b>. Really <b class="a">{a}</b> {d}: {o}.', { g: both(rd.g), a: realText(t), d: dimWord(t), o: offText(t, rd.g) })) }),
     h('button', { type: 'button', class: 'cta', id: 'nextBtn', text: last ? 'See your results' : 'Next round', onclick: next }),
-    h('div', { class: 'fact' }, [OB(t, 'fact') + (OB(t, 'note') ? ' (' + cap(OB(t, 'note')) + '.) ' : ' '), h('a', { href: t.src[1], target: '_blank', rel: 'noopener noreferrer', text: TR('Source: {s}', { s: t.src[0] }), 'data-noi18n': '' })]));
+    h('div', { class: 'fact' }, [OB(t, 'fact') + (extra(t) ? ' (' + cap(extra(t)) + '.) ' : ' '), h('a', { href: t.src[1], target: '_blank', rel: 'noopener noreferrer', text: TR('Source: {s}', { s: t.src[0] }), 'data-noi18n': '' })]));
   $('controls').hidden = true; $('hint').hidden = true; box.hidden = false; $('wrap').classList.add('rev');
   resize(false);
   setTimeout(() => { const n = $('nextBtn'); if (n && !S.isOpen()) n.focus({ preventScroll: true }); }, 60);
@@ -625,7 +631,7 @@ function showSummary() {
       h('p', { text: ['A tough day for the tape measure. Tomorrow is a new five.', 'Some of these were a long way out. That is how you learn them.', 'A decent eye. A couple of these fooled you.', 'A sharp eye for size.', 'Outstanding: you could measure by looking.'][b] })]),
     h('div', { id: 'rows' }, items.map(it => h('div', { class: 'row5 c' + band(it.rd.s) }, [
       h('div', { class: 'nm', html: '' }, [OB(it.tgt, 'name'), h('small', { text: TR('next to {n}', { n: OB(it.ref, 'name') }) })]),
-      h('div', { class: 'gv', html: TR('You <b>{g}</b> · real <b>{a}</b>', { g: metric(it.rd.g), a: realShort(it.tgt) }) + '<br>' + offText(it.tgt, it.rd.g) }),
+      h('div', { class: 'gv', html: keep(TR('You <b>{g}</b> · real <b>{a}</b>', { g: metric(it.rd.g), a: realShort(it.tgt) })).replace(' · ', '<i> · </i>') + '<br>' + offText(it.tgt, it.rd.g) }),
       h('div', { class: 'bar' }, [h('i', { style: 'width:' + it.rd.s + '%' })]),
       h('div', { class: 'sc', text: String(it.rd.s) })]))),
     h('div', { class: 'acts' }, [

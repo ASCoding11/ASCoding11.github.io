@@ -23,7 +23,7 @@
   var padWait = 0; N.frame = function (real) { if (!N.at || GB.In.dev !== 'pad') return; padWait -= real; var l = Array.prototype.slice.call(root.querySelectorAll('button,input')), i = l.indexOf(document.activeElement), d = GB.In.move.y > .5 ? -1 : GB.In.move.y < -.5 ? 1 : 0; if (d && padWait <= 0) { padWait = .22; (l[(i + d + l.length) % l.length] || l[0]).focus(); } if (!d) padWait = 0; if (GB.In.take('jump') && l[i]) l[i].click(); };
 
   // the masthead, with a bite out of it
-  function mark() { return '<div class="mast"><p><span>' + txt('The Verrano Courier') + '</span><span>' + txt('Late edition') + '</span></p><h1><i>GROUND</i><i>BREAKER</i></h1><p><span>' + txt('Girl, 17, leaves hole in Calle Mayor') + '</span></p></div>'; }
+  function mark() { return '<div class="mast"><p><span>' + txt('The Verrano Courier') + '</span><span>' + txt('Late edition') + '</span></p><h1><i>GROUND</i><i>BREAKER</i></h1><p><span>' + txt('Local lad, 19, leaves hole in Calle Mayor') + '</span></p></div>'; }
   // whatever page held the sound back, the way on from it brings the sound back too
   function sound() { if (GB.Audio && GB.Audio.hold) GB.Audio.hold(false); }
   N.title = function () {
@@ -81,7 +81,7 @@
     function done(k) { GB.saveSettings(); if (GB.Audio && GB.Audio.setVolume) GB.Audio.setVolume(); if (k === 'quality' && GB.R.setQuality) GB.R.setQuality(st.quality); }
   };
   N.controls = function (back) {
-    var b = h('div', 'pane ctl'), K = [['Everywhere', [['move', 'Move'], ['look', 'Look'], ['use', 'Help somebody, use, hold to get up'], ['objective', 'Where to go']]], ['Off the ground', [['jump', 'Jump. Hold and let go: leap'], ['sprint', 'Hold to fly where you look'], ['push', 'Flying: push harder'], ['brake', 'Flying: brake'], ['crouch', 'Hold to drop. From high up, a slam']]], ['Hands', [['fire', 'Punch. The third one throws them'], ['fire', 'Hold and let go: haymaker'], ['fire', 'While they are in the air: go after them'], ['aim', 'Pick up a car, or somebody dazed. Again to throw'], ['clap', 'Clap: knocks back a crowd, blows out fire'], ['dodge', 'Dodge']]]]; b.appendChild(h('h2', '', txt('Controls'))); var w = h('div', 'cols'); K.forEach(function (k) { var c = h('section', '', '<h3>' + txt(k[0]) + '</h3>'); k[1].forEach(function (r) { c.appendChild(h('p', '', '<kbd>' + GB.Hud.key(r[0]) + '</kbd><span>' + txt(r[1]) + '</span>')); }); w.appendChild(c); }); b.appendChild(w); b.appendChild(btn('Back', back, 'back')); N.back = back; show('ctl', b);
+    var b = h('div', 'pane ctl'), K = [['Everywhere', [['move', 'Move'], ['look', 'Look'], ['use', 'Help somebody, use, hold to get up'], ['objective', 'Where to go'], ['jump', 'In a scene: skip it']]], ['Off the ground', [['jump', 'Jump. Hold and let go: leap'], ['sprint', 'Hold to fly where you look'], ['push', 'Flying: push harder'], ['brake', 'Flying: brake'], ['crouch', 'Hold to drop. From high up, a slam']]], ['Hands', [['fire', 'Punch. The third one throws them'], ['fire', 'Hold and let go: haymaker'], ['fire', 'While they are in the air: go after them'], ['aim', 'Pick up a car, or somebody dazed. Again to throw'], ['clap', 'Clap: knocks back a crowd, blows out fire'], ['dodge', 'Dodge']]]]; b.appendChild(h('h2', '', txt('Controls'))); var w = h('div', 'cols'); K.forEach(function (k) { var c = h('section', '', '<h3>' + txt(k[0]) + '</h3>'); k[1].forEach(function (r) { c.appendChild(h('p', '', '<kbd>' + GB.Hud.key(r[0]) + '</kbd><span>' + txt(r[1]) + '</span>')); }); w.appendChild(c); }); b.appendChild(w); b.appendChild(btn('Back', back, 'back')); N.back = back; show('ctl', b);
   };
 
   // the end of a chapter
@@ -91,5 +91,5 @@
     if (typeof id === 'number' && id < 5 && GB.Levels[id + 1]) b.appendChild(btn('Next chapter', function () { GB.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (GB.Hud) GB.Hud.card('', line || 'She stays down', 2.6); GB.G.noPause = true; var s = GB.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (GB.Hud) GB.Hud.card('', line || 'He stays down', 2.6); GB.G.noPause = true; var s = GB.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
 })();
