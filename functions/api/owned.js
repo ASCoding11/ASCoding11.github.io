@@ -28,7 +28,8 @@ export async function onRequestGet(ctx) {
   const { request, env } = ctx, url = new URL(request.url);
   if (url.searchParams.has('uids')) return publicOwned(ctx, url);
   const h = cors(request, env);
-  const user = await googleUser(request);
+  let user;
+  try { user = await googleUser(request); } catch (e) { return json({ error: 'Couldn’t check your sign-in. Try again in a minute.', reason: 'server' }, 502, h); }
   if (!user) return json({ error: 'Sign in with Google to see your items.' }, 401, h);
   try { return json({ items: await ownedItems(env, user.uid) }, 200, h); }
   catch (e) { return json({ error: 'Couldn’t load your items.' }, 502, h); }
