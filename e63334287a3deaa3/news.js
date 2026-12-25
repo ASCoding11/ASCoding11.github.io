@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.200.2', title: 'Sumo Duel: the Tournament fits a sideways phone', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Your record, the next wrestler and the bout button now show together, with no scrolling.',
+      'After a bout the panel opens on your new score.']},
     {date: '2026-12-24', version: '2.200.1', title: 'Sandspike: names and Rematch stay in full view on phones', kind: 'fix',
      tags: ['Sandspike'], items: [
       'Hold your phone upright and every name sits right over its score, even at match point',

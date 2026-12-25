@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sumo Duel: the Tournament fits a sideways phone": "Sumo Duel: el Torneo cabe en el móvil en horizontal",
+    "Sumo Duel": "Sumo Duel",
+    "Your record, the next wrestler and the bout button now show together, with no scrolling.": "Tu balance, el próximo luchador y el botón del asalto ahora se ven juntos, sin deslizar.",
+    "After a bout the panel opens on your new score.": "Después de un asalto, el panel se abre en tu nuevo resultado.",
     "Sandspike: names and Rematch stay in full view on phones": "Sandspike: los nombres y la Revancha siempre a la vista en el teléfono",
     "Sandspike": "Sandspike",
     "Hold your phone upright and every name sits right over its score, even at match point": "Con el teléfono vertical, cada nombre va justo encima de sus puntos, incluso en el punto de partido",
