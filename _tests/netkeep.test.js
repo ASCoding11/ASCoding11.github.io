@@ -308,3 +308,20 @@ test('a match taken along over a reload: the same tab, room and player, for a mi
   const shut = { getItem() { throw new Error('no'); }, setItem() { throw new Error('no'); }, removeItem() { throw new Error('no'); } };
   page(shut, 1e6).carry('td-ABCD', 'ann', { sc: [1, 0] }); page(shut, 1e6).carry(); assert.equal(back(1e6, 'td-ABCD', 'ann', shut), null);
 });
+
+test('a match taken along over a reload: who has to be in the room for it', () => {
+  const kept = {}, store = { getItem: k => k in kept ? kept[k] : null, setItem: (k, v) => { kept[k] = String(v); }, removeItem: k => { delete kept[k]; } };
+  const w = { sessionStorage: store, console, setTimeout, clearTimeout, setInterval, clearInterval, Date: { now: () => 1e6 } }; w.window = w; vm.runInNewContext(CODE, w);
+  const now = 5e6, ben = ago => ({ n: 'Ben', ts: now - ago }), eve = ago => ({ n: 'Eve', ts: now - ago });
+  w.NetKeep.carry('td-ABCD', 'ann', { opp: 'ben', them: { n: 'Ben', ts: now - 4000 }, sc: [2, 1] });
+  const who = found => { const m = w.NetKeep.carried('td-ABCD', 'ann', found, now); return m && [m.v.n, m.v.ts, String(m.sc)]; };
+  assert.deepEqual(who({ ben: ben(500) }), ['Ben', now - 500, '2,1'], 'the other player is there');
+  assert.deepEqual(who({ ben: ben(500), eve: eve(500) }), ['Ben', now - 500, '2,1'], 'and somebody else too');
+  assert.deepEqual(who({}), ['Ben', 0, '2,1'], 'they are gone for now: the match waits, with what was last known of them');
+  assert.deepEqual(who({ ann: { n: 'Ann', ts: now } }), ['Ben', 0, '2,1'], 'our own old entry is nobody else');
+  assert.deepEqual(who({ ben: ben(20000) }), ['Ben', now - 20000, '2,1'], 'their entry is there and old: they lost their signal');
+  assert.deepEqual(who({ eve: eve(20000) }), ['Ben', 0, '2,1'], 'what is left of somebody who went long ago');
+  assert.equal(who({ eve: eve(500) }), null, 'they are gone and somebody else is waiting to play');
+  assert.equal(who({ ben: ben(20000), eve: eve(500) }), null);
+  w.NetKeep.carry('td-ABCD', 'ann', { opp: 'ben', sc: [2, 1] }); assert.equal(who({}), null, 'nothing known of them at all');
+});

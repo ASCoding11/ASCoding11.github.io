@@ -242,9 +242,19 @@
   function carry(room, uid, match) {
     try { if (match) sessionStorage.setItem(CARRY, JSON.stringify({ room: room, uid: uid, at: Date.now(), match: match })); else sessionStorage.removeItem(CARRY); } catch (e) {}
   }
-  function carried(room, uid) {
+  // With `found` (the players in the room, by uid) and `now` (the room's clock) the match also has to have its other player,
+  // match.opp. The match gets `v`: their entry, or match.them (saved with it) while theirs is gone with their connection. If
+  // theirs is old or gone and somebody else is in the room, there is no match any more.
+  var SEEN_MS = 10000;                                // an entry older than this is somebody whose connection is gone
+  function carried(room, uid, found, now) {
     var r = null; try { r = JSON.parse(sessionStorage.getItem(CARRY)); } catch (e) {}
-    return isObj(r) && isObj(r.match) && r.room === room && r.uid === uid && Math.abs(Date.now() - r.at) < CARRY_MS ? r.match : null;
+    if (!(isObj(r) && isObj(r.match) && r.room === room && r.uid === uid && Math.abs(Date.now() - r.at) < CARRY_MS)) return null;
+    var m = r.match; if (!found) return m;
+    function here(k) { return isObj(found[k]) && now - (+found[k].ts || 0) < SEEN_MS; }
+    if (!here(m.opp) && Object.keys(found).some(function (k) { return k !== uid && here(k); })) return null;
+    m.v = isObj(found[m.opp]) ? found[m.opp] : m.them;
+    if (isObj(m.v) && m.v === m.them) m.v.ts = 0;     // not here now
+    return isObj(m.v) ? m : null;
   }
 
   G.NetKeep = { line: line, quiet: quiet, hold: hold, alone: alone, carry: carry, carried: carried };

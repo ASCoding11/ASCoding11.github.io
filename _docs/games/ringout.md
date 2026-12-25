@@ -184,7 +184,7 @@ screens with a countdown, and goes on with the same score once they are back. A 
 again gets the same match back too. So does the host, whose page holds the match: it takes the match along over the
 reload (`carryMatch()`, `carried()`, `backToMatch()`, see `NetKeep.carry` in `_docs/site/netkeep.md`) and has it in the
 very first thing it writes, because a guest who sees the host without a match goes to the lobby. The bout that was on
-starts again. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
+starts again. The match stands still until the room has the host again and the guest is there too, so it also outlasts a guest whose connection drops during that reload. A guest on a page from before December 2026 may be in the lobby by then; a new match can start there. After
 45 s (`WAIT_MS`), or at once when the other player leaves on purpose (`bye: 1` in their node just before it goes; a closed tab can't
 be told from a reload, so that one is waited for), you are back in the lobby. Somebody else who comes into the room
 meanwhile can't take a seat or touch the match, and is told the room is full. A page from before December 2026 still

@@ -922,6 +922,11 @@ body.touch.playing #touch{display:block}
   // ---------- the step ----------
   var NOIN = { l: 0, r: 0, sh: 0, shP: 0, stP: 0, spP: 0, dash: 0 };
 
+  // somebody's shot is on its way, or they are in the air to finish one
+  function shotUp(S) {
+    var b = S.ball, a = S.P[0].st, c = S.P[1].st;
+    return (b.mode === 'shot' && !b.made && !b.floor) || a === 'dunk' || c === 'dunk' || ((a === 'layup' || c === 'layup') && b.mode === 'hold');
+  }
   function step(S, inA, inB) {
     S.t += DT; S.pt += DT;
     if (S.slow > 0) S.slow -= DT;
@@ -999,10 +1004,9 @@ body.touch.playing #touch{display:block}
   function timeUp(S) {
     var b = S.ball;
     if (S.foul && b.mode === 'hold' && S.P[b.hold].st === 'shoot') { ev(S, 'buzzer', { up: false }); whistle(S); return; }   // fouled before the horn: he still shoots his free throw
-    var shotUp = (b.mode === 'shot' && !b.made && !b.floor) || S.P[0].st === 'dunk' || S.P[1].st === 'dunk' ||
-      ((S.P[0].st === 'layup' || S.P[1].st === 'layup') && b.mode === 'hold');
-    ev(S, 'buzzer', { up: shotUp });
-    if (shotUp) { S.buzz = true; S.buzzT = 0; b.buzz = true; return; }  // a shot already up still counts
+    var up = shotUp(S);
+    ev(S, 'buzzer', { up: up });
+    if (up) { S.buzz = true; S.buzzT = 0; b.buzz = true; return; }  // a shot already up still counts
     finish(S);
   }
 
@@ -1947,7 +1951,7 @@ body.touch.playing #touch{display:block}
   root.RSCore = {
     DT: DT, C: C, BR: BR, GP: GP, GB: GB, CHARS: CHARS, HEROES: HEROES, POW: POW, jvOf: jvOf, pwOn: pwOn, BUDGET: BUDGET, ST_MIN: ST_MIN, ST_MAX: ST_MAX, MK_MAX: MK_MAX, MK_SJ: MK_SJ, BOTS: BOTS, SHOT_CLOCK: SHOT_CLOCK, CHECK_T: CHECK_T, MADE_T: MADE_T, GOOD: GOOD, SHOT: SHOT,
     FT_T: FT_T, gwOf: gwOf, toWon: toWon,
-    newMatch: newMatch, resume: resume, step: step, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
+    newMatch: newMatch, resume: resume, step: step, shotUp: shotUp, contest: contest, blockBox: blockBox, behind: behind, stunned: stunned, rnd: rnd, reachOf: reachOf
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
@@ -4921,7 +4925,7 @@ function joinRoom() {
   try { localStorage.setItem(NAME_KEY, nm); } catch (e) {}
   netLeave();
   $('joinRoom').disabled = true; netMsg('netMsg', 'Joining rs-{c}…', false, { c: code });
-  var room = 'rs-' + code;
+  var room = 'rs-' + code, mine = null;
   netInit().then(function () {
     return withTimeout(NET.db.ref('rooms/' + room + '/players').once('value'), 10000, NET_BLOCKED);
   }).then(function (sn) {
@@ -4932,46 +4936,52 @@ function joinRoom() {
     var ref = NET.db.ref('rooms/' + room);
     NET.room = room; NET.others = {}; NET.amHost = false; NET.host = null; NET.rd = 0; NET.m = null; NET.mid = 0; NET.j = Math.round(netNow());
     if (back) backToMatch(back);                 // before the first write: a guest who sees the host without the match goes to the lobby
-    NET.refs = { players: ref.child('players'), me: ref.child('players/' + NET.uid) };
-    return withTimeout(NET.refs.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
+    mine = NET.refs = { players: ref.child('players'), me: ref.child('players/' + NET.uid) };
+    return withTimeout(mine.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
+      if (NET.refs !== mine) return;
       NET.refs = null; throw e.message === NET_BLOCKED ? e : new Error(TX('The game server turned the room down ({e}).', { e: e.code || e.message }));
     });
   }).then(function () {
-    var r = NET.refs; r.me.onDisconnect().remove();
+    if (window.NetKeep && NetKeep.carry) NetKeep.carry();
+    if (NET.refs !== mine) return netMsg('netMsg', '');      // left (or joined again) while that was on its way
+    if (NET.wait) NET.wait = performance.now();              // a match brought back waits for the other player from now
+    var r = mine; r.me.onDisconnect().remove();
     var up = function (sn) { if (sn.key !== NET.uid) onNode(sn.key, sn.val()); };
     r.players.on('child_added', up); r.players.on('child_changed', up);
-    r.players.on('child_removed', function (sn) { delete NET.others[sn.key]; });
+    r.players.on('child_removed', function (sn) { if (sn.key === NET.mate) NET.mateAt = NET.others[sn.key]; delete NET.others[sn.key]; });
     NET.fullAt = 0; NET.pubT = setInterval(netPulse, NET.relay ? SEND_RELAY_MS : SEND_MS);
     NET.tickT = setInterval(netTick, 250);
     try { history.replaceState(null, '', '#' + NET.room); } catch (e) {}
-    if (window.NetKeep && NetKeep.carry) NetKeep.carry();
     netMsg('netMsg', ''); if (!isNet()) openLobby(); netTick();
-  }).catch(function (err) { netLeave(); if (G.mode === 'play') openNet(); netMsg('netMsg', err && err.message || String(err), true); })
+  }).catch(function (err) { var on = G.mode === 'play' && isNet(); netLeave(); if (on) openNet(); netMsg('netMsg', err && err.message || String(err), true); })
     .then(function () { $('joinRoom').disabled = false; });
 }
 // The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is
-// in the room again (joinRoom), if the other player is still waiting in that match. The possession that was on starts over.
+// in the room again (joinRoom), and waits there for the other player if their connection went as well. The possession that was
+// on starts over, but a shot already on its way is played out first: one at the buzzer still counts.
 var CARRY_S = ['seed', 't', 'live', 'clock', 'gold', 'goldDone', 'sudden', 'buzz', 'winner'], CARRY_P = STATS.concat(STATS2, ['heat', 'hot', 'pwT']);
 function carryMatch() {
   var S = G.S;
   if (!window.NetKeep || !NetKeep.carry || !NET.refs || !NET.amHost || !NET.m || !isNet() || G.me !== 0 || S.over) return;
+  for (var n = 0; n < 900 && S.phase === 'live' && R.shotUp(S); n++) R.step(S, null, null);
   var f = S.phase === 'ft' && S.ft ? { on: S.ft.i, by: 1 - S.ft.i } : S.foul;      // a free throw still to come
-  NetKeep.carry(NET.room, NET.uid, { j: NET.j, m: NET.m, seq: NET.seq, sc: S.score, foul: f ? { on: f.on, by: f.by } : null,
+  NetKeep.carry(NET.room, NET.uid, { j: NET.j, m: NET.m, opp: NET.m.gu, them: NET.others[NET.mate] || NET.mateAt, seq: NET.seq, sc: S.score, foul: f ? { on: f.on, by: f.by } : null,
     nxt: S.phase === 'made' || S.phase === 'dead' ? S.next : S.poss, s: CARRY_S.map(function (k) { return S[k]; }),
     st: S.P.map(function (p) { return CARRY_P.map(function (k) { return p[k]; }); }) });
 }
 function carried(room) {
-  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, NET.uid) : null, v = c && NET.found[c.m.gu];
-  return v && !v.bye && +v.mi === c.m.id && fresh(v) ? c : null;
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, NET.uid, NET.found, netNow()) : null;
+  return c && !c.v.bye && +c.v.mi === c.m.id ? c : null;
 }
 function backToMatch(c) {
   NET.j = c.j; NET.amHost = true; NET.m = c.m;
-  G.cfg = null; onNode(c.m.gu, NET.found[c.m.gu]);      // who they are
-  netBegin(c.m, 0); NET.seq = c.seq;
+  G.cfg = null; onNode(c.m.gu, c.v);                    // who they are
+  var at = c.v.ts; c.v.ts = netNow(); netBegin(c.m, 0); c.v.ts = at; NET.seq = c.seq;      // (people() leaves out an entry that is old)
   var S = G.S; S.score = c.sc; S.foul = c.foul;
   CARRY_S.forEach(function (k, q) { S[k] = c.s[q]; });
   c.st.forEach(function (a, i) { CARRY_P.forEach(function (k, q) { S.P[i][k] = a[q]; }); });
   R.resume(S, c.nxt);
+  NET.wait = performance.now(); NET.waitS = 0;          // nothing moves until we are in the room and they are too (matchTick)
 }
 addEventListener('pagehide', function () { carryMatch(); });
 addEventListener('pageshow', function (e) { if (e.persisted && window.NetKeep && NetKeep.carry) NetKeep.carry(); });      // (the same page again: it still has the match)
@@ -5033,7 +5043,7 @@ function matchTick() {
     NET.hereAt = t;
     if (NET.wait) {
       NET.wait = 0; NET.inQ = []; NET.gIn = 0; NET.lagIn = inLag(); NET.snaps = []; NET.lagV = NetSmooth.lag(); NET.lastBits = -1; NET.own = null;
-      G.intro = 1; toast(TX('{n} is back', { n: NET.mateN }), 1400);
+      G.intro = 1; if (NET.waitS) toast(TX('{n} is back', { n: NET.mateN }), 1400);
     }
     return;
   }
@@ -5042,7 +5052,7 @@ function matchTick() {
   if (!NET.wait) { NET.wait = t; NET.waitS = 0; }
   if (t - NET.wait > WAIT_MS) return netEnd('The connection was gone too long, so the match is over.');
   var s = Math.ceil((WAIT_MS - t + NET.wait) / 1000);
-  if (s !== NET.waitS) { NET.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: NET.mateN, s: s }), 1500); }
+  if (s !== NET.waitS && t - NET.wait > 1000) { NET.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: NET.mateN, s: s }), 1500); }
 }
 function netEnd(msg) { NET.wait = 0; G.S = null; G.cfg = null; touchOff(); openLobby(); netMsg('lobMsg', msg, true); }
 
@@ -5119,7 +5129,7 @@ function netBegin(m, me) {
   G.S = R.newMatch({ chars: [c0, c1], len: G.cfg.len, to: G.cfg.to, one: G.cfg.one, make: G.cfg.make, foul: G.cfg.foul, gold: G.cfg.gold, clear: G.cfg.clear, bots: [null, null], seed: m.seed >>> 0 });
   NET.mid = m.id; NET.rd = 0; NET.guest = me === 0 ? m.gu : null; NET.guestJ = 0;
   NET.mate = me === 0 ? m.gu : NET.host; NET.mateN = names[1 - me]; NET.hereAt = performance.now(); NET.wait = 0;
-  NET.out = []; NET.seq = 0; NET.inQ = []; NET.inSeq = 0; NET.gIn = 0; NET.lagIn = inLag(); NET.playT = 0;
+  NET.mateAt = null; NET.out = []; NET.seq = 0; NET.inQ = []; NET.inSeq = 0; NET.gIn = 0; NET.lagIn = inLag(); NET.playT = 0;
   NET.snaps = []; NET.lagV = NetSmooth.lag(); NET.evQ = []; NET.evSeq = 0; NET.myIn = []; NET.mySeq = 0; NET.lastBits = -1; NET.lm = null; NET.hist = []; NET.inDue = 0; NET.liveAt = 0; NET.own = null;
   resetScene(); G.pr = { streak: 0, open: false }; G.lastTick = -1; G.res = null; G.big = [0, 0]; G.gp = 0; G.relStep = false;
   G.mode = 'play'; showOnly(null); bodyMode(false, true);

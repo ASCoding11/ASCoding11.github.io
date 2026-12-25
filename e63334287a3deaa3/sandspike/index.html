@@ -3250,6 +3250,7 @@ function netCount(room) {
   });
 }
 function netJoin(room) {
+  var mine = null;
   return netInit().then(function () { return withTimeout(netCount(room), 10000, NET_BLOCKED); }).then(function (n) {
     var back = carried(room);                                 // (this page was loaded again in the middle of a match it ran)
     if (n >= 2 && !back) throw new Error('That room already has two players. Try another code.');
@@ -3257,18 +3258,21 @@ function netJoin(room) {
     N.room = room; N.others = {}; N.seen = {}; N.amHost = false; N.host = null; N.hs = null; N.mid = 0; N.opp = null;
     N.refs = null; N.j = nowMs(); N.on = true;
     if (back) backToMatch(back);                              // before the first write: a guest who sees the host without the match goes to the lobby
-    N.refs = { players: rr.child('players'), events: rr.child('events'), me: rr.child('players/' + N.uid) };
-    return withTimeout(N.refs.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
+    mine = N.refs = { players: rr.child('players'), events: rr.child('events'), me: rr.child('players/' + N.uid) };
+    return withTimeout(mine.me.set(nodeOf()), 10000, NET_BLOCKED).catch(function (e) {
+      if (N.refs !== mine) return;
       N.on = false; N.refs = null;
       throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game. They need to allow rooms/vb-… the same way they allow the other games\' rooms.');
     });
   }).then(function () {
-    var r = N.refs, joinT = nowMs();
+    var r = mine, joinT = nowMs();
     if (window.NetKeep && NetKeep.carry) NetKeep.carry();
+    if (N.refs !== mine) return false;                        // left while that was on its way
+    if (N.wait) N.wait = performance.now();                   // a match brought back waits for the other player from now
     if (window.NetKeep) r.keep = NetKeep.hold(r.me); else r.me.onDisconnect().remove();
     var up = function (s) { if (s.key !== N.uid) onNode(s.key, s.val()); };
     r.players.on('child_added', up); r.players.on('child_changed', up);
-    r.players.on('child_removed', function (s) { delete N.others[s.key]; });
+    r.players.on('child_removed', function (s) { if (s.key === N.mate) N.was = N.others[s.key]; delete N.others[s.key]; });
     r.events.on('child_added', function (s) {
       var e = s.val(); if (!e || typeof e.t !== 'number' || e.t < joinT - 1500 || e.by === N.uid || N.seen[s.key]) return;
       N.seen[s.key] = 1; onNetEvent(e);
@@ -3369,7 +3373,7 @@ function matchTick() {
     if (N.seat === 1 && hs && hs.ph === 'play' && hs.mid && hs.mid !== N.mid && (!hs.g || hs.g === N.uid)) { startOnline(hs); return; }      // a rematch
     if (S.over ? N.seat === 0 || (hs && hs.mid === N.mid) : o.m === N.mid) {
       N.hereAt = t;
-      if (N.wait) { N.wait = 0; N.rem = { lag: null, snaps: [] }; if (!S.over) G.intro = 1; toast(TX('{n} is back', { n: N.oppName }), 1400); }
+      if (N.wait) { N.wait = 0; N.rem = { lag: null, snaps: [] }; if (!S.over) G.intro = 1; if (N.waitS) toast(TX('{n} is back', { n: N.oppName }), 1400); }
       return;
     }
     if (N.seat === 1 && t - N.hereAt > 1500) { toLobby(); toast(TX('This match can’t go on. You can start a new one here.'), 3200); return; }      // the host is back, but without the match
@@ -3378,14 +3382,14 @@ function matchTick() {
   if (!N.wait) { N.wait = t; N.waitS = 0; }
   if (t - N.wait > WAIT_MS) { toLobby(); toast(TX('The connection was gone too long, so the match is over.'), 3200); return; }
   var s = Math.ceil((WAIT_MS - t + N.wait) / 1000);
-  if (s !== N.waitS) { N.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: N.oppName, s: s }), 1500); }
+  if (s !== N.waitS && t - N.wait > 1000) { N.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: N.oppName, s: s }), 1500); }
 }
 
 // ---------------- the room
 function startOnline(hs) {
   var c = [clamp(hs.c[0] | 0, 0, CH.length - 1), clamp(hs.c[1] | 0, 0, CH.length - 1)], c0 = CH[c[0]], c1 = CH[c[1]];
   if (c[0] === c[1]) c1 = away(c1);
-  N.mid = hs.mid; N.seat = N.amHost ? 0 : 1; N.mate = N.opp.uid; N.oppName = N.opp.n; N.hereAt = performance.now(); N.wait = 0;
+  N.mid = hs.mid; N.seat = N.amHost ? 0 : 1; N.mate = N.opp.uid; N.oppName = N.opp.n; N.hereAt = performance.now(); N.wait = 0; N.was = null;
   G.cfg = { mode: 'online', typ: 'solo', to: hs.to === 15 ? 15 : 7, beach: clamp(hs.bch | 0, 0, 2), c: c, lvl: null }; G.demo = false; G.online = true;
   G.beach = G.cfg.beach;
   var S = R.newMatch({ chars: [c0, c1], to: G.cfg.to, bots: [null, null], seed: hs.seed >>> 0 });
@@ -3402,27 +3406,34 @@ function startOnline(hs) {
   netPublish(true);
 }
 // The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is in
-// the room again (netJoin), if the other player is still waiting in that match. The rally that was on starts again.
+// the room again (netJoin), and waits there for the other player if their connection went as well. The rally that was on starts
+// again. A point the page was still holding back (hostShow) counts, with its events, so it is never half in.
 var CARRY_P = ['pts', 'kills', 'aces', 'digs', 'errs', 'spikes', 'blocks'];
 function carryMatch() {
-  var S = G.S, pd = !!N.pend;                                 // (pd: a point that the other player's touch may still undo)
-  if (!window.NetKeep || !NetKeep.carry || !N.amHost || !N.hs || !G.online || !N.mid || !S || (S.over && !pd)) return;
-  NetKeep.carry(N.room, N.uid, { j: N.j, hs: N.hs, opp: N.mate, sc: shownScore(), sv: S.phase === 'dead' && !pd ? S.nextServer : S.server,
+  var S = G.S, o = N.others[N.mate] || N.was, q = N.seq, log = N.log;
+  if (!window.NetKeep || !NetKeep.carry || !N.amHost || !N.hs || !G.online || !N.mid || !S || (S.over && G.overT > 0.05)) return;
+  N.log = log.slice();
+  if (N.pend) N.pend.evs.forEach(logEv);
+  NetKeep.carry(N.room, N.uid, { j: N.j, hs: N.hs, opp: N.mate, them: o && { n: o.n, ch: o.ch, j: o.j, lk: o.lk, g: { m: N.mid } },
+    sc: S.score, over: S.over, w: S.winner, sv: S.phase === 'dead' ? S.nextServer : S.server,
     rn: S.rallyN, hid: S.ball.hid, t: S.t, lg: S.longest, q: N.seq, log: N.log, st: S.P.map(function (p) { return CARRY_P.map(function (k) { return p[k]; }); }) });
+  N.seq = q; N.log = log;
 }
 function carried(room) {
-  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, N.uid) : null, v = c && N.found[c.opp];
-  return v && !v.bye && v.g && +v.g.m === c.hs.mid && nowMs() - (+v.ts || 0) < FRESH ? c : null;
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, N.uid, N.found, nowMs()) : null;
+  return c && !c.v.bye && c.v.g && +c.v.g.m === c.hs.mid ? c : null;
 }
 function backToMatch(c) {
-  var S;
+  var S, o;
   N.j = c.j; N.host = N.uid; N.amHost = true; N.hs = c.hs;
-  G.online = false; onNode(c.opp, N.found[c.opp]);            // who they are
-  N.opp = humans().filter(function (h) { return h.uid === c.opp; })[0];
+  G.online = false; onNode(c.opp, c.v); o = N.others[c.opp];  // who they are
+  N.opp = { uid: c.opp, n: o.n, ch: o.ch, j: o.j };
   startOnline(c.hs); S = G.S;
   S.score = c.sc; S.longest = c.lg; S.t = c.t; S.ball.hid = c.hid + 1; N.seq = c.q; N.log = c.log;
   c.st.forEach(function (a, i) { CARRY_P.forEach(function (k, q) { S.P[i][k] = a[q]; }); });
   S.rallyN = c.rn; R.setupServe(S, c.sv);                     // a new rally, one on from the last
+  if (c.over) { S.over = true; S.winner = c.w; S.phase = 'dead'; S.deadT = 0; }                 // the last point was already won
+  N.wait = performance.now(); N.waitS = 0;                    // nothing moves until we are in the room and they are too (matchTick)
 }
 function hostStart() {
   if (!N.amHost || !N.opp || (G.online && N.wait)) return;
@@ -3493,7 +3504,7 @@ function doJoin(code) {
   setNetMsg(TX('Joining {r}…', { r: PRE + code }));
   if (N.on) netLeave();
   var slow = setTimeout(function () { if (N.busy) setNetMsg(TX('Still connecting…')); }, 8000);
-  netJoin(PRE + code).then(function () { setNetMsg(''); if (!G.online) toLobby(); }, function (err) { netLeave(); if (G.mode === 'play') showMenu(); setNetMsg(TX(err && err.message || String(err)), true); })
+  netJoin(PRE + code).then(function (ok) { setNetMsg(''); if (ok !== false && !G.online) toLobby(); }, function (err) { var on = G.online; netLeave(); if (on) showMenu(); setNetMsg(TX(err && err.message || String(err)), true); })
     .then(function () { clearTimeout(slow); N.busy = false; ['joinRoom', 'netPlay'].forEach(function (id) { $(id).disabled = false; }); });
 }
 $('joinRoom').addEventListener('click', function () { audio(); doJoin($('room').value); });

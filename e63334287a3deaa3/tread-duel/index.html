@@ -2187,7 +2187,7 @@ var Net = {
     });
   },
   join: function (room) {
-    var self = this;
+    var self = this, mine = null;
     return this.init().then(function () { return withTimeout(self.count(room), 10000, TX(NET_BLOCKED)); }).then(function (n) {
       var back = carried(room);
       if (n >= 2 && !back) throw new Error(TX('That room already has two players. Try another code.'));
@@ -2195,14 +2195,17 @@ var Net = {
       self.refs = null; self.others = {}; self.j = Math.round(self.now()); self.lastKey = '';
       ON.on = true; ON.room = room; ON.host = false; ON.hostUid = ''; ON.opp = ''; ON.mid = 0; ON.m = null; ON.hLag = null; ON.gLag = null;
       if (back) backToMatch(back);        // before the first write: a room whose host has no match sends the other player to the lobby
-      self.refs = { players: r.child('players'), me: r.child('players/' + self.uid) };
-      return withTimeout(self.refs.me.set(stateOf()), 10000, TX(NET_BLOCKED)).catch(function (e) {
+      mine = self.refs = { players: r.child('players'), me: r.child('players/' + self.uid) };
+      return withTimeout(mine.me.set(stateOf()), 10000, TX(NET_BLOCKED)).catch(function (e) {
+        if (self.refs !== mine) return;
         ON.on = false; self.refs = null;
         throw e && e.message === TX(NET_BLOCKED) ? e : new Error(TX('The game server turned the room down ({e}).', { e: (e && (e.code || e.message)) || '?' }));
       });
     }).then(function () {
-      var R2 = self.refs;
+      var R2 = mine;
       if (window.NetKeep && NetKeep.carry) NetKeep.carry();
+      if (self.refs !== mine) return false;                   // left while that was on its way
+      if (ON.wait) ON.wait = performance.now();               // a match brought back waits for the other player from now
       if (window.NetKeep) R2.keep = NetKeep.hold(R2.me); else R2.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       R2.players.on('child_added', up); R2.players.on('child_changed', up);
@@ -2299,14 +2302,14 @@ function matchTick() {
   if (live && !inIt && !ON.host && t - ON.hereAt > 1500) { toast(TX('This match can’t go on. You can start a new one here.'), 3200); toLobby(); return; }   // the host is back, but without the match
   if (inIt) {
     ON.hereAt = t; ON.oppName = o.n;
-    if (ON.wait) { ON.wait = 0; ON.goAt = t + 900; ON.gLag = ON.hLag = null; ON.gSnaps = []; ON.hSnaps = []; ON.world = []; toast(TX('{n} is back', { n: ON.oppName }), 1400); }
+    if (ON.wait) { ON.wait = 0; ON.goAt = t + 900; ON.gLag = ON.hLag = null; ON.gSnaps = []; ON.hSnaps = []; ON.world = []; if (ON.waitS) toast(TX('{n} is back', { n: ON.oppName }), 1400); }
     setNames(); return;
   }
   if (!ON.wait && o && t - ON.hereAt < AWAY_MS) return;
   if (!ON.wait) { ON.wait = t; ON.waitS = 0; }
   if (t - ON.wait > WAIT_MS) { toast(TX('The connection was gone too long, so the match is over.'), 3200); toLobby(); return; }
   var s = Math.ceil((WAIT_MS - t + ON.wait) / 1000);
-  if (s !== ON.waitS) { ON.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: ON.oppName, s: s }), 1500); }
+  if (s !== ON.waitS && t - ON.wait > 1000) { ON.waitS = s; toast(TX('Waiting for {n} to come back… {s}', { n: ON.oppName, s: s }), 1500); }
 }
 function held() { return inOnline() && !G.S.over && (ON.wait > 0 || performance.now() < ON.goAt); }
 function onNode(uid, v) {
@@ -2494,16 +2497,16 @@ function startOnline(m) {
   Net.publish(true);
 }
 // The host's page runs the match for both. When it is loaded again it takes the match along, and goes on with it once it is in
-// the room again (Net.join), if the other player is still waiting in that match. The round that was on starts again.
+// the room again (Net.join), and waits there for the other player if their connection went as well. The round that was on starts again.
 function carryMatch() {
   var S = G.S;
   if (!window.NetKeep || !NetKeep.carry || !ON.host || !inOnline() || S.over) return;
-  NetKeep.carry(ON.room, Net.uid, { j: Net.j, opp: ON.opp, n: ON.oppName, m: ON.m, rd: S.round, sc: S.score, dr: S.draws, mix: S.mixStart,
+  NetKeep.carry(ON.room, Net.uid, { j: Net.j, opp: ON.opp, them: { g: { mid: ON.mid } }, n: ON.oppName, m: ON.m, rd: S.round, sc: S.score, dr: S.draws, mix: S.mixStart,
     st: [S.P[0].st, S.P[1].st], evq: ON.evq, fq: ON.fq, uq: ON.uq });
 }
 function carried(room) {
-  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, Net.uid) : null, v = c && Net.found[c.opp];
-  return v && v.g && v.g.mid === c.m.id && Net.now() - (+v.ts || 0) < FRESH ? c : null;
+  var c = window.NetKeep && NetKeep.carried ? NetKeep.carried(room, Net.uid, Net.found, Net.now()) : null;
+  return c && !c.v.bye && c.v.g && c.v.g.mid === c.m.id ? c : null;
 }
 function backToMatch(c) {
   var S;
@@ -2513,6 +2516,7 @@ function backToMatch(c) {
   S.mixStart = (c.mix + R.ARENAS.length - 1) % R.ARENAS.length;      // the round gets a new number, in the arena it was in
   if (Math.max(S.score[0], S.score[1]) >= S.target) { S.phase = 'end'; S.pt = 99; } else R.newRound(S);
   ON.evq = c.evq; ON.fq = c.fq; ON.uq = c.uq;
+  ON.wait = performance.now(); ON.waitS = 0;                  // nothing moves until we are in the room and they are too (matchTick)
 }
 function hostStart() {
   if (!ON.on || !ON.host || !ON.opp || ON.wait) return;
@@ -2536,7 +2540,7 @@ function joinRoom() {
   $('room').value = code;
   $('joinRoom').disabled = true; netMsg(TX('Joining td-{c}…', { c: code }));
   Net.leave();
-  Net.join('td-' + code).then(function () { netMsg(''); if (!inOnline()) { netRoles(); toLobby(); } }, function (err) { Net.leave(); if (G.mode === 'play') { showMenu(); openNet(); } netMsg(err && err.message || String(err), true); })
+  Net.join('td-' + code).then(function (ok) { netMsg(''); if (ok !== false && !inOnline()) { netRoles(); toLobby(); } }, function (err) { var on = G.mode === 'play' && !G.demo && G.cfg && G.cfg.mode === 'online'; Net.leave(); if (on) { showMenu(); openNet(); } netMsg(err && err.message || String(err), true); })
     .then(function () { $('joinRoom').disabled = false; });
 }
 var OPTS = document.querySelector('#menu .opts'), MFOOT = document.querySelector('#menu .foot');
