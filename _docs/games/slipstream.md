@@ -126,7 +126,8 @@ host passes finished results on in `fr` in its own node (`seat,fin,best,pen,uid,
 `alreadyHome` fills them in for whoever missed them. Pages from before `fr` ignore it. The rating and the cosmetics go
 out once, by the final order (`settleResults`): at once when every driver's own time is in, otherwise after 3.5 s (a
 lost signal only shows after 3), or when the signal is back; leaving the room, the lobby, the next race and closing or
-reloading the page send them first (elo.js then rates the match on the next visit). A car that this page was driving
+reloading the page send them first, also in the second or two between the end of the race and the results screen
+(`race.unsettled` is set in `endRace`; elo.js then rates the match on the next visit). A car that this page was driving
 and that turns out to be somebody's carries on from where it stands (`snapHere`), as a ghost once it is quiet. While a page is cut off
 from people who were still there it doesn't end the race by itself (`Net.away`, two minutes at most). Someone who has
 already finished and then drops out keeps their car, name and time (`adoptOrphans` passes them over). A car taken over

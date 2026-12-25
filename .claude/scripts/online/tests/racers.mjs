@@ -195,6 +195,15 @@ test('slipstream: a driver whose signal goes while the results are up is rated o
   const early = await b.eval(() => window.__rep.length); b.line.restore(); ok(await until(() => b.eval(() => __ss.state === 'lobby'), 20000), 'Ben is not back in the lobby'); await sleep(4000);
   const rep = await b.eval(() => window.__rep); ok(!early, 'rated before Ben had his signal back'); ok(rep.length === 1 && rep[0].opp.some(o => o.u === a.uid), `rated ${rep.length} times: ${JSON.stringify(rep).slice(0, 200)}`);
 });
+test('slipstream: a driver who reloads after the race is over but before the results are up is rated, once', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok, code }) => {
+  const games = () => b.eval(() => (JSON.parse(localStorage.getItem('elo:slipstream') || '{}').g || 0));
+  await inRace([a, b], ok); const was = await games();
+  await b.eval(() => addEventListener('pagehide', () => sessionStorage.setItem('gap', __ss.race.ended + ' ' + __ss.state)));
+  await endNow(a); ok(await until(() => b.eval(() => !!__ss.race.ended), 12000, 30), 'the race did not end for Ben'); await b.reload();
+  const at = await b.eval(() => sessionStorage.getItem('gap')); if (!ok(at === 'true race', 'the reload was not between the end and the results: ' + at)) return;
+  await openGame(b, 'slipstream'); ok(await join(b, code), 'Ben could not come back in');
+  ok(await until(async () => await games() === was + 1, 30000), `rated games: ${was} before, ${await games()} after`); await sleep(12000); ok(await games() === was + 1, `rated ${await games() - was} times`);
+});
 test('slipstream: a driver who reloads as soon as the results are up is still rated, once', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok, code }) => {
   const again = async () => { await b.reload(); await openGame(b, 'slipstream'); ok(await join(b, code), 'Ben could not come back in'); };   // (the page signs in when it goes into a room)
   const games = () => b.eval(() => (JSON.parse(localStorage.getItem('elo:slipstream') || '{}').g || 0));

@@ -2966,7 +2966,7 @@ function onFastest(c){
 }
 function endRace(){
   if(!race||race.attract||race.endedShown)return;
-  race.ended=true;race.endedShown=true;
+  race.ended=true;race.endedShown=true;race.unsettled=race.gp?0:1;   // (from here on, so that leaving before the results are up counts too)
   if(mode==='online'&&Net.amHost)hostDuties();
   const r=race,wait=r.me&&r.me.fin&&raceT()-r.me.fin<2.5?2500:900;
   setTimeout(()=>{if(race===r&&state==='race')showResults()},wait);
@@ -3453,7 +3453,7 @@ function showResults(){
   $('resNext').textContent=me&&mode==='practice'&&!QUIZ_ON&&gh.best&&gh.tr===race.track?LT('Your ghost on this track: {t}',{t:fmtTime(gh.best.t)})+(gh.lbRec?' · '+LT('Track record {t} · {n}',{t:fmtTime(gh.lbRec.v),n:gh.lbRec.n}):''):'';
   hideScreens();$('results').hidden=false;showHud(false);
   {const w=document.querySelector('.resWrap'),y=$('resTable').querySelector('tr.me');w.scrollTop=!QUIZ_ON&&y?Math.max(0,y.offsetTop-(w.clientHeight-y.offsetHeight)/2):0}   // your own row, wherever you finished
-  race.unsettled=1;settleResults();
+  settleResults();
   showAd('adEnd');
 }
 $('again').onclick=()=>startPractice();
