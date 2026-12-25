@@ -413,7 +413,8 @@
       // with bare hands or a bat the big button hits, and shows it; the small one beside it would be the same (keeping low it is a whistle). At the wheel neither does anything
       if (H._fist !== !!d.melee) { H._fist = !!d.melee; H.tb.tFire.innerHTML = H.icon(d.melee ? 'melee' : 'fire') + (d.melee ? '<i>' + t('Hit') + '</i>' : ''); H.tb.tFire.setAttribute('aria-label', t(d.melee ? 'Hit' : 'Fire')); }
       cls(H.tb.tMelee, 'hide', d.melee && !p.stealth && p.state !== 'cover'); cls(H.tb.tFire, 'hide', d.melee && !!p.vehicle); cls(H.tb.tAim, 'hide', d.melee && !!p.vehicle);
-      cls(H.tb.tReload, 'hide', d.melee); cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
+      cls(H.tb.tReload, 'hide', d.melee || !p.reload && (inv.mag >= d.mag || inv.reserve <= 0));   // (with nothing to reload it would only do what Hit beside it does)
+      cls(H.tb.tThrow, 'hide', !tn); cls(H.tb.tStealth, 'lit', p.stealth); cls(H.tb.tCover, 'lit', p.state === 'cover'); cls(H.tb.tSwitch, 'hide', !H.maySwap()); cls(H.tb.tHorn, 'hide', !p.vehicle || !!(p.vehicle.ty.water || p.vehicle.ty.air));
     } else {
       var pr = '', sc = p.locked && RP.Talk && RP.Talk.scene(); H.heldT = sc ? (H.heldT || 0) + dt : 0;
       if (p.locked) pr = sc && H.heldT < 6 ? keyCap('interact') + t('Next') : '';   // (said for a moment at the start of a scene; the key goes on working)
