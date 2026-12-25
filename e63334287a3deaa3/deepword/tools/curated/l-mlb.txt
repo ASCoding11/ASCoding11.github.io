@@ -59,10 +59,6 @@ marlins
 # The one team of the past that ordinary fans still say (it left Montreal in 2004).
 expos
 
-[lure]
-# At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
-# None: the clever picks here are the small clubs (Marlins, Rays, Rockies), and those are on the said list.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Old clubs a keen fan can name: Washington's two teams that left town, the St. Louis team that became the
@@ -77,11 +73,6 @@ highlanders
 cleveland spiders
 kansas city monarchs
 homestead grays
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-# None: every hand-written answer here is a club playing today.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -269,11 +260,7 @@ Indianapolis Athletics
 Indianapolis Crawfords
 St. Louis Giants
 Louisville White Sox
-Baltimore Stars
-Philadelphia Royal Giants
 Pittsburgh Keystones
-Chicago Columbia Giants
-Detroit Senators
 Cincinnati Clowns
 Cincinnati Buckeyes
 Chicago Giants
@@ -294,6 +281,12 @@ Baltimore Marylands|marylands
 Brooklyn Grays
 Cuban Stars West|cuban stars of havana
 Cuban Stars East
+yankees|new york|ny
+dodgers|los angeles|la
+cubs|chicago
+orioles|oriels
+St. Louis Browns|browns
+athletics|las vegas
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

@@ -58,12 +58,6 @@ barrel of monkeys
 peas in a pod
 smarty pants
 
-[lure]
-# None of its own: the Pizza Planet truck is the list's lure and pays 30 here too.
-
-[deep]
-# Nothing to write: everything not ranked above is deep already.
-
 [gem]
 # The old toy repairer with the drawers of spare parts, the pull-along phone who knows the way out of Sunnyside,
 # the doll's head on metal spider legs from Sid's room, the wrestler figure in Andy's room, the broken-hearted
@@ -169,7 +163,7 @@ Pocketeers
 Battlesaurs
 Cleric
 # pass 2: more real answers
-Mrs Nesbitt
+Mrs Nesbitt|mrs nesbit
 Troikas
 Magic 8 Ball|magic eight ball
 See n Say|farmer says|the farmer says
@@ -183,7 +177,7 @@ Spanish Buzz|spanish mode buzz|el buzzo
 One-Eyed Bart|one eyed bart
 One-Eyed Betty|one eyed betty
 Jack-in-the-Box|jack in the box
-Axel the carnie
+Axel the carnie|axel
 Miss Wendy
 Rib Tickles|miss rib tickles|officer rib tickles
 Rejean
@@ -240,5 +234,30 @@ Wirewolf
 XL
 Torque
 Grubs
-
-[drop]
+the horse
+fork
+penguin
+pricklepants
+triceratops
+unicorn
+sergeant
+ducky and bunny
+sheriff woody
+buzz
+jessie the yodeling cowgirl
+little bo peep
+potato head
+mrs potatohead
+rex the dinosaur
+evil dr porkchop
+slinky
+andy davis
+sid phillips
+lots o huggin bear
+duke
+gabby
+emperor zurg
+little green men
+prospector
+barbara millicent roberts
+bonnie anderson

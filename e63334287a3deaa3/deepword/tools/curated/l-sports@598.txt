@@ -57,10 +57,6 @@ mountaineering
 caving
 zip lining
 
-[lure]
-
-[deep]
-
 [gem]
 camogie
 bandy
@@ -614,5 +610,24 @@ Fox hunting
 Equitation
 Side saddle riding
 Hunter pace
-
-[drop]
+base ball
+gridiron
+soft ball
+lacross
+snow boarding
+biking
+bobsledding
+skeleton sled
+horse race
+formula one
+kayak
+mtb
+inline
+hanggliding
+alpinism
+go karting
+rally
+indy car
+scooter riding
+potholing
+ziplining

@@ -27,8 +27,46 @@ kraft dinner
 all dressed chips
 fries and gravy
 maple cookies
-caesar salad pizza
 ginger beef
+Montreal smoked meat
+cheddar
+cheese curds
+perogies
+bannock
+Wild rice
+--- 30
+Smoked salmon
+Maple butter
+iced capp
+baked beans
+wild blueberries
+McIntosh apple
+Ice wine
+moose
+alberta beef
+cod
+maple bacon
+california roll
+dill pickle chips
+split pea soup
+aero
+steak spice
+canada dry
+bison
+sugar pie
+Caesar cocktail
+Snow crab
+Tim Hortons coffee
+Cranberries
+hickory sticks
+fiddleheads
+Tarte aux bleuets
+maple donut
+lobster roll
+oh henry
+Clamato juice
+steamed hot dog
+bakeapple
 
 [gem]
 tourtiere
@@ -49,9 +87,9 @@ Pickerel cheeks
 Halibut|pacific halibut
 Sablefish|black cod
 Dungeness crab
-Snow crab|queen crab
+Snow crab|queen crab|atlantic crab
 Lobster supper|pei lobster supper
-Seafood chowder|maritime chowder
+Seafood chowder|maritime chowder|chowder|fish chowder|clam chowder
 Solomon Gundy|solomon grundy
 Lunenburg pudding
 Newfoundland fish cakes|cod cakes|fish cakes
@@ -71,7 +109,7 @@ Ah Caramel|ah caramel cakes
 Galettes de sarrasin|buckwheat crepes
 St-Hubert chicken|st hubert chicken|st hubert barbecue
 St-Hubert sauce|st hubert gravy
-Tarte aux bleuets|blueberry pie quebec
+Tarte aux bleuets|blueberry pie quebec|blueberry pie|wild blueberry pie
 Queen Elizabeth cake|gateau reine elisabeth|queen elizabeth date cake
 Soupe aux pois|habitant pea soup|french canadian pea soup
 Bleu Benedictin|bleu bénédictin
@@ -94,7 +132,7 @@ Fuzzy Peach|fuzzy peaches|maynards fuzzy peach
 Swedish Berries|swedish berry
 Wine gums|maynards wine gums
 Sour Cherry Blasters|cherry blasters
-Thrills gum|thrills
+Thrills gum|thrills|soap gum
 Roast chicken chips|roast chicken potato chips
 Covered Bridge chips|covered bridge potato chips
 Humpty Dumpty chips|humpty dumpty
@@ -118,7 +156,7 @@ Pacific oysters|bc oysters
 Triple O burger|white spot burger|white spot
 Cedar plank salmon|cedar planked salmon
 Maple glazed salmon|maple salmon
-Seal meat|seal stew
+Seal meat|seal stew|seal
 Igunaq
 Pipsi|dried arctic char
 Bannock tacos|indian tacos|bannock taco
@@ -127,12 +165,11 @@ Oatcakes|nova scotia oatcakes
 Digby chicken|smoked herring
 Cows ice cream|cow's ice cream|cows creamery
 Lobster bisque pei
-Maple butter|maple cream|maple spread
+Maple butter
 Maple sugar|maple sugar candy
 Maple fudge
 Maple water
-Maple glazed doughnut
-A&W Teen Burger|teen burger|a and w teen burger
+A&W Teen Burger|teen burger|a and w teen burger|a and w|a&w burger
 Mary Brown's chicken|mary browns|mary browns chicken
 New York Fries|new york fries poutine
 McCain fries|mccain
@@ -148,16 +185,13 @@ Pea meal bacon roll|peameal on a bun
 Red Rose tea|red rose
 Habitant soup|habitant
 Clamato juice|clamato
-Caesar cocktail|bloody caesar|caesar drink
+Caesar cocktail|bloody caesar|caesar drink|caesar|canadian caesar|caesars
 Ice cider|cidre de glace
 Ice wine|icewine
-Montreal smoked meat sandwich
 Fairmount bagel|fairmount bagels
 St-Viateur bagel|st viateur bagels|st viateur
 Schwartz's smoked meat|schwartzs
 Toronto street hot dog|street meat
-Beaver tail pastry
-Montreal poutine
 Chicken fricot
 Acadian meat pie|pâté à la viande|pate a la viande
 Tarte au sucre
@@ -173,13 +207,9 @@ Arctic char sushi
 Butter tart squares|butter tart square
 Maple leaf candy|maple sugar leaves
 Montreal smoked meat poutine
-Dutch apple pie canadian
 Coffee crisp ice cream
 Hawkins cheezies
-Old Dutch ripples|ripple chips
-Ketchup chips lays
 Hickory sticks
-Shreddies cereal
 Vector cereal|vector
 Kraft Dinner hot dogs|kd and hot dogs|kd with hot dogs
 Lobster dinner
@@ -189,5 +219,151 @@ Pizza fudge
 Fiddlehead soup
 Rhubarb pie
 Blueberry buckle
-Strawberry social
 Kraft peanut butter cookies
+Quebec cheese|canadian cheese
+Montreal smoked meat|smoked meat|montreal smoked beef|smoked meat sandwich|montreal deli meat|montreal meat|montreal smoked meat sandwich|montreal style smoked meat|montreal style pastrami
+McIntosh apple|mcintosh apples|mcintosh|macintosh apple|macintosh
+Cranberries|cranberry|canadian cranberries
+London Fog|london fog latte
+Canola oil|canola
+Wheat|canadian wheat|durum wheat
+Vachon cakes|vachon|vachon snack cakes
+Dare cookies|dare maple cookies
+President's Choice cookies|presidents choice|pc cookies|the decadent
+Shawarma poutine
+Maple walnut ice cream|maple ice cream
+Maynards candy|maynards
+Taber corn
+Canada goose|canada geese
+Lake Erie perch|perch|yellow perch
+Eulachon|oolichan|ooligan
+Farmer sausage|mennonite sausage|mennonite farmer sausage
+Winnipeg rye bread
+Indian ice cream|soapberry ice cream|sxusem
+Gibelotte|gibelotte de sorel
+Ringolos
+Deep'n Delicious cake|deep and delicious|mccain deep and delicious|deep n delicious
+Obama cookie|obama cookies
+Green onion cake|edmonton green onion cake|green onion cakes
+kraft dinner|macaroni and cheese|macaroni cheese|macaroni pie|kraft mac and cheese|kraft macaroni and cheese|kraft diner|mac n cheese
+butter tarts|canadian butter tart|butter tart canadian
+beaver tails|beaver tail pastry|beavertail pastry|beaver tail|beavertail
+bagels|montreal style bagel|bagel|canadian bagel
+maple candy|maple snow|maple syrup taffy
+maple syrup tart|maple tart
+maple donut|canadian maple donut|maple glazed doughnut
+maple cookies|maple cookies canada|maple leaf cream cookie|maple creme cookies|maple cremes|maple leaf creme cookies
+saskatoon berry pie|saskatoon pie
+saskatoon berry jam|saskatoon jam
+steak spice|montreal steak seasoning
+toutons|newfoundland toutons|newfoundland touton
+ketchup chips|ketchup chips lays
+shreddies|shreddies cereal
+lobster|canadian lobster
+canadian bacon|canadian back bacon|back bacon|peameal back bacon
+windsor pizza|windsor style pizza
+pets de soeurs|pets de s urs|brown sugar rolls
+nanaimo bar|nanaimo|nanimo bar|nanimo bars|nanamo bar|naniamo bar
+poutine|montreal poutine|pouteen|pooteen|poutin|puteen|poutaine|putine|fries gravy and cheese|fries with gravy and cheese|fries with gravy and cheese curds|fries cheese and gravy|fries and cheese curds|chips cheese and gravy|poutines
+cheddar|canadian cheddar
+old dutch chips|old dutch ripples|ripple chips|old dutch
+perogies|pierogi poutine|pyrohy|perogy|pierogies|pyrogies|perogie|perogis|pirogies
+fries|french fries
+maple syrup|maple|maple sirup|canadian maple syrup|quebec maple syrup
+donuts|doughnuts|doughnut|donut|tim hortons donuts
+pancakes|pancakes and syrup|pancakes with maple syrup|pancake|pancakes and maple syrup
+fries and gravy|fries with gravy|chips and gravy|gravy on fries
+tourtiere|meat pie|tortiere|tourtière pie|pork meat pie
+split pea soup|yellow pea soup|yellow split pea soup
+cheese curds|curds|squeaky cheese|fresh cheese curds
+aero|aero bar|mint aero
+all dressed chips|all dressed|all dressed crisps|all dressed ruffles|ruffles all dressed
+milk in bags|bagged milk|bag milk|milk bags|milk in a bag
+bakeapple|cloudberries|cloudberry|bakeapples|baked apple berry
+moose|moose meat|moose burger|moose steak
+alberta beef|canadian beef|alberta steak
+bison|buffalo|buffalo meat|bison meat
+harvey's burger|harveys|harveys burgers
+swiss chalet|swiss chalet chicken|rotisserie chicken|quarter chicken dinner
+persians|thunder bay persian
+Tiger tail ice cream|tiger tail|tiger ice cream
+date square|matrimonial cake|matrimony cake|date squares
+muktuk|maktaaq|maktak|whale blubber|whale skin
+Mae West|may west|may west cakes
+Jos. Louis|joe louis|jos louis cakes|joe louis cake
+British Columbia roll|bc roll|b c roll
+cod|codfish|atlantic cod
+timbits|timbit|tim bit
+duck|brome lake duck
+wild blueberries|blueberry
+caramilk|caramilk secret|caramilk bars
+salmon|canadian salmon|bc salmon
+smarties|canadian smarties
+timbits|tims
+maple cookies|maple leaf
+
+[drop]
+caesar salad pizza|montreal smoked meat
+caesar salad pizza|smoked meat
+caesar salad pizza|montreal smoked beef
+ice wine jelly|maple butter
+fries|belgian fries
+fries|finger chips
+fries|hot chips
+fries|hranolky
+maple syrup|aunt jemima
+caesar salad pizza
+great canadian maple syrup heist
+clam garden
+newfoundland evaporation basin
+individual meal pack
+pizza in canada
+montreal hebrew delicatessen
+sugar house
+persillade
+nougat
+english muffin
+alaskan ice cream
+home fries
+hot cross bun
+plum pudding
+liver and onions
+mock turtle soup
+corn on the cob
+chicken and dumplings
+sheet cake
+cheese fries
+onion ring
+coleslaw
+fish finger
+fish and chips
+bread pudding
+sour cream
+cinnamon roll
+christmas cookies
+nuns puffs
+canadian cookies
+coconut doughnut
+empire christmas pudding
+macaroni and cheese
+canadian butter tart
+butter tart canadian
+montreal style bagel
+montreal style smoked meat
+maple snow
+maple syrup taffy
+maple tart
+canadian maple donut
+maple cookies canada
+maple leaf cream cookie
+saskatoon pie
+saskatoon jam
+montreal steak seasoning
+newfoundland toutons
+canadian lobster
+canadian back bacon
+windsor style pizza
+pets de s urs
+nanaimo
+canadian cheddar
+pierogi poutine

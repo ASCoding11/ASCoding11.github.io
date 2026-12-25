@@ -805,8 +805,8 @@ function loadKatex(){
   if (katexP) return katexP;
   const V = "https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/";
   katexP = new Promise((res, rej) => {
-    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = V + "katex.min.css"; document.head.appendChild(l);
-    const sc = document.createElement("script"); sc.src = V + "katex.min.js"; sc.onload = res; sc.onerror = () => { katexP = null; rej(new Error("katex")); };
+    const l = document.createElement("link"); l.rel = "stylesheet"; l.href = V + "katex.min.css"; l.integrity = "sha384-n8MVd4RsNIU0tAv4ct0nTaAbDJwPJzDEaqSD1odI+WdtXRGWt2kTvGFasHpSy3SV"; l.crossOrigin = "anonymous"; document.head.appendChild(l);
+    const sc = document.createElement("script"); sc.src = V + "katex.min.js"; sc.integrity = "sha384-XjKyOOlGwcjNTAIQHIpgOno0Hl1YQqzUOEleOLALmuqehneUG+vnGctmUb0ZY0l8"; sc.crossOrigin = "anonymous"; sc.onload = res; sc.onerror = () => { katexP = null; rej(new Error("katex")); };
     document.head.appendChild(sc);
   });
   katexP = within(katexP, 5000).catch(e => { katexP = null; throw e; });

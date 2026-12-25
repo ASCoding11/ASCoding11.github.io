@@ -54,8 +54,6 @@ turkmen
 aramaic
 sanskrit
 
-[lure]
-
 [gem]
 # Real Asian languages a few players will know: the language of Japan's first people, the national language of
 # Bhutan, the language of East Timor, the language of the old Qing emperors, the language of the Hunza valley that
@@ -90,6 +88,41 @@ burushaski
 ket
 dhivehi
 okinawan
+mandarin
+japanese language
+arabic language
+hindi language
+korean language
+turkish language
+hebrew language
+vietnamese language
+thai language
+filipino
+bengali language
+urdu language
+punjabi language
+tamil language
+telugu language
+marathi language
+gujarati language
+cantonese language
+indonesian language
+malay language
+persian
+georgian language
+armenian language
+azerbaijani language
+kazakh language
+uzbek language
+mongolian language
+tibetan language
+nepali language
+sinhala language
+burmese language
+khmer language
+lao language
+malayalam language
+kannada language
 
 [drop]
 # Feed answers that are not Asian languages. Portuguese (East Timor, Macau) and Greek (Cyprus) stay.

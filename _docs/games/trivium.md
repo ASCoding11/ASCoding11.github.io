@@ -12,6 +12,9 @@ their text, so editing a question's wording makes it a new question. To add a ca
 tag for it in its `index.html` (and a color in `CAT_COLOR`). Keep every question and fact in your own words, and
 avoid facts that go out of date (current office-holders, records likely to be broken).
 
+**The notch:** `.wrap` keeps at least the phone's own side margins (`safe-area-inset-left/right`), so the answers' letters are never
+under it sideways.
+
 **On phones** the solo game keeps the question in view by itself: `toQuestion()` scrolls to the question when it starts and
 `toAfter()` to the verdict, Next and the fact after an answer. Under 480 px tall (sideways) the top bar, clock, question
 and answers are slimmer so all four answers fit on one screen.

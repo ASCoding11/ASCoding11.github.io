@@ -34,24 +34,16 @@ saint lucia
 grenada
 antigua and barbuda
 
-[lure]
-# None: on a set this small the clever picks (Belize, Barbados) sit where they really fall on the said list.
-
 [gem]
 # The two-name island countries of the eastern Caribbean that are hardest to bring to mind.
 saint kitts and nevis
 saint vincent and the grenadines
 
-[deep]
-# Nothing to write here: Dominica (weight 2) and the added Curacao and Sint Maarten are deep (90) already when no
-# line above names them. Dominica is kept out of the gems because "Dominican" is one letter away, and the two Dutch
-# islands because they are countries inside a kingdom rather than independent states.
-
 [add]
 # The three Dutch Caribbean countries (see the top of the file).
 Aruba
-Curaçao|curacoa|curaco|curazao|curasao|curacau|curacow|curocao|curcao
-Sint Maarten|st maarten|saint maarten|sint marten|st marten|saint marten|sint maartin|st maartin|saint maartin|sint martin
+Curaçao|curacoa|curaco|curazao|curasao|curacau|curacow|curocao|curcao|curracao
+Sint Maarten|st maarten|saint maarten|sint marten|st marten|saint marten|sint maartin|st maartin|saint maartin|sint martin|st martin|saint martin
 # Short forms, the Spanish name, an older name.
 dominican republic|dr|dom rep|republica dominicana
 belize|british honduras
@@ -81,7 +73,5 @@ barbados|barbadoes|bajan
 jamaica|jamica
 panama|panamá|republic of panama
 costa rica|costarica republic
-
-[drop]
-
-[show]
+haiti|hatie
+belize|beleez

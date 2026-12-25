@@ -864,6 +864,10 @@ Svirala
 pku
 Straw oboe
 Trombita
+bassoons
+kazoos
+flugel horn
+japanese bamboo flute
 [drop]
 # You squeeze bellows on an accordion or concertina, and an organ is fed by bellows or a fan: nobody blows into them.
 accordion

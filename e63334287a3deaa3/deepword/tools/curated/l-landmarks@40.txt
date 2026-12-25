@@ -99,8 +99,6 @@ four corners monument
 half dome
 world's largest ball of twine
 
-[deep]
-
 [gem]
 # The rock tower of Close Encounters, Arizona's light-beam slot canyon, ten Cadillacs nose-down in a Texas field,
 # Stonehenge rebuilt from old cars in Nebraska, the house whose owner never stopped building, the house over a
@@ -1477,5 +1475,21 @@ Natural Bridge Kentucky
 Muhammad Ali Center
 Belle of Louisville
 Big Four Bridge
-
-[drop]
+lady liberty
+bridge that couldnt be built
+mt rushmore
+canon of colorado
+empire state
+whitehouse
+hollywoodland sign
+spaceneedle
+gatewayarch
+linc
+washington national monument
+new york and brooklyn bridge
+alcatraz island
+hooverdam
+oldfaithful
+libertybell
+pearlharbor
+strip

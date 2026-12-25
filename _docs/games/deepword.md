@@ -91,6 +91,12 @@ for another question and run `node tools/plan.js` (it refuses a day without one 
 fourth themed question or a wrong question text); never touch a day that has come, and leave a week before the day
 you change.
 
+**Rewording a question** keeps its position, so change its words in every place at once: the `p(...)` line, its lines in
+`tools/calendar.txt`, and the first line of its curated file when that is a `prompt:` file (`l-<list>@<position>.txt` or
+`p<position>.txt`), or `curate.js apply` refuses. Then run `node tools/plan.js` and `apply`. Leave alone the words of a
+question that is a Mainstream board (`mainstream/boards.js` finds it by its words), was asked in the last 30 days (Past
+dives) or is planned for the coming week. Check the new words both ways: what they let in and what they shut out.
+
 **Before the end of 2027** plan the next year with `node tools/plan.js fill 20280101 20281231 [dates file]`, which
 asks the questions rested longest first (a `later | 1402 1403` line in the dates file names hard ones to leave for
 last; 2027 left out the 67 most specialist ones, which Practice still asks).
@@ -330,3 +336,6 @@ fish of whoever is out (a bot's shows the player's own). In a Brawl a player's o
 wear, checked by `kit.parse`) and `em` (the time of their last emote); neither is read by the rules, and only
 someone with the Locker sees them. The code between the `answers and scoring` markers doesn't know about any of
 this. `kitlooks.test.mjs` checks that a dive scores the same whatever is worn.
+
+**The notch and messages on phones:** `#top`, `.screen` and the sideways `.hud` keep at least the phone's own side margins
+(`safe-area-inset-left/right`). `#toast` wraps on phones and, during a dive, sits at the bottom instead of over the question.

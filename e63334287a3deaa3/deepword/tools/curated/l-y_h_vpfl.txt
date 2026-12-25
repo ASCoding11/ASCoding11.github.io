@@ -33,6 +33,21 @@ Harry S. Truman
 Betty Ford
 Rosalynn Carter
 Gerald Ford
+Richard Cheney
+--- 30
+Pat Nixon
+Mamie Eisenhower
+Andrew Johnson
+Calvin Coolidge
+Martin Van Buren
+John Tyler
+Bess Truman
+Walter Mondale
+Spiro Agnew
+Hubert Humphrey
+Nelson Rockefeller
+Chester A. Arthur
+Millard Fillmore
 
 [gem]
 Hannibal Hamlin
@@ -42,7 +57,7 @@ Edith Wilson
 Dan Quayle
 
 [add]
-Richard Cheney|Cheney|Richard B. Cheney
+Richard Cheney|Cheney|Richard B. Cheney|dick cheney
 Rachel Jackson
 Hannah Van Buren
 Ellen Arthur|Ellen Herndon Arthur
@@ -55,3 +70,79 @@ Betty Taylor Bliss|Mary Elizabeth Taylor Bliss
 Mary Abigail Fillmore
 Martha Johnson Patterson
 Lucy Webb Hayes|Lucy Hayes
+Michelle Obama|michelle|mrs obama|michele obama
+Kamala Harris|kamala|harris|camala harris|kamala haris
+JD Vance|james david vance|jd vans
+Mike Pence|michael pence
+Melania Trump|mrs trump|melanie trump
+Jill Biden|jill|dr jill biden|mrs biden
+Hillary Clinton|hillary|hilary|hilary clinton|clinton|mrs clinton
+Joe Biden|joseph biden|joe byden
+Eleanor Roosevelt|eleanor|elenor roosevelt|elanor roosevelt
+Theodore Roosevelt|roosevelt|theodor roosevelt
+Martha Washington|martha|mrs washington
+John Adams|adams
+Abigail Adams|abigail|abagail adams
+Jacqueline Kennedy Onassis|jackie|jackie o|jackie onassis|jacqueline onassis|jacqueline|jacky kennedy|mrs kennedy|jackie kennedy onassis
+Mary Todd Lincoln|mary todd|mary lincoln|mrs lincoln
+Aaron Burr|burr|aron burr|arron burr
+Thomas Jefferson|jefferson
+Dolley Madison|dolley|dolly|dolly madison
+Nancy Reagan|nancy|nancy regan|nancy reagen
+Laura Bush|laura
+Barbara Bush|barbara|barbra bush
+George H. W. Bush|bush|george bush sr|george bush senior|george bush
+Lyndon B. Johnson|johnson|lyndon johnson
+Harry S. Truman|harry truman
+Betty Ford|betty
+Gerald Ford|ford|jerry ford
+Rosalynn Carter|rosalynn|rosalind carter|rosalyn carter|roslyn carter
+Hannibal Hamlin|hamlin
+Elbridge Gerry|gerry
+Dan Quayle|quayle|dan quail|quail
+Lady Bird Johnson|lady bird|ladybird johnson|claudia johnson
+Edith Wilson|edith bolling wilson
+John Tyler|tyler
+Millard Fillmore|fillmore
+Chester A. Arthur|arthur|chester arthur
+Calvin Coolidge|coolidge
+Martin Van Buren|van buren
+John C. Calhoun|calhoun|john calhoun
+Daniel D. Tompkins|tompkins|daniel tompkins
+Richard Mentor Johnson|richard johnson|richard m johnson
+George M. Dallas|dallas|george dallas
+William R. King|william king|william rufus king
+John C. Breckinridge|breckinridge|john breckinridge
+Schuyler Colfax|colfax
+William A. Wheeler|wheeler|william wheeler
+Thomas A. Hendricks|hendricks|thomas hendricks
+Levi P. Morton|morton|levi morton
+Adlai Stevenson I|stevenson|adlai stevenson
+Garret Hobart|hobart
+Charles W. Fairbanks|fairbanks|charles fairbanks
+James S. Sherman|sherman|james sherman
+Thomas R. Marshall|marshall|thomas marshall
+Charles G. Dawes|dawes|charles dawes
+Charles Curtis|curtis
+John Nance Garner|garner|john garner
+Henry A. Wallace|wallace|henry wallace
+Alben W. Barkley|barkley|alben barkley
+Hubert Humphrey|humphrey|hubert h humphrey
+Spiro Agnew|agnew|spiro|spiro t agnew
+Nelson Rockefeller|rockefeller
+Walter Mondale|mondale|fritz mondale
+Letitia Christian Tyler|letitia tyler
+Julia Gardiner Tyler|julia tyler
+Sarah Childress Polk|sarah polk
+Margaret Taylor|peggy taylor
+Eliza McCardle Johnson|eliza johnson
+Lucy Webb Hayes|lemonade lucy
+Ida Saxton McKinley|ida mckinley
+Helen Herron Taft|helen taft|nellie taft
+Ellen Axson Wilson|ellen wilson
+Lou Henry Hoover|lou hoover
+Mamie Eisenhower|mamie|mrs eisenhower
+Pat Nixon|patricia nixon|mrs nixon
+Louisa Adams|louisa catherine adams
+Harriet Lane|harriet lane johnston
+Frances Cleveland|frances folsom cleveland

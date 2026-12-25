@@ -35,6 +35,9 @@ Lippy the Lion
 MGM Lion
 Vitani
 --- 30
+Black Panther
+Sphinx
+Prince John
 
 [gem]
 Elsa
@@ -83,7 +86,6 @@ Mohatu
 Askari
 Zuri
 Tiifu
-Diego the sabertooth
 Soto
 Shira
 Zeke
@@ -93,13 +95,10 @@ Kiros
 Obasi
 Eshe
 Masego
-Daniel Striped Tiger
 Mom Tiger
 Dad Tiger
 Margaret Tiger
-Lambert the Sheepish Lion
 Androcles' lion
-Great Sphinx of Giza
 Lion of Babylon
 Lion Gate lions
 Lion of Lucerne|Lion Monument
@@ -109,7 +108,7 @@ Lion of Venice|Lion of Saint Mark
 Lion of Knidos
 Lion of Amphipolis
 Lions of Delos|Terrace of the Lions
-Trafalgar Square lions
+Trafalgar Square lions|trafalgar lions|nelsons column lions
 Gryffindor lion
 Bastet
 Mafdet
@@ -182,7 +181,7 @@ Shasta the cougar
 Cosmo the Cougar
 Butch T. Cougar|Butch the Cougar
 Truman the Tiger
-Paws
+Paws|detroit tiger
 Stanley C. Panther
 Roc the Panther
 Roar-ee
@@ -226,3 +225,44 @@ Sirga
 Half-Tail
 Bella the leopard
 Honey the cheetah
+Black Panther
+King Richard|king richard the lionheart
+Makucha
+Drooper
+Linus the Lionhearted
+Pumyra
+WilyKit
+WilyKat
+Mayor Lionheart|leodore lionheart|lionheart
+King Moonracer
+King Leonardo|king leo
+Clawhauser|officer clawhauser|benjamin clawhauser
+Bagheera|bagira
+Champawat Tiger|champawat tigress
+Sabertooth|sabretooth
+Tony the Tiger|tony tiger|kelloggs tiger|frosted flakes tiger
+Richard Parker|life of pi tiger
+Patience|patience and fortitude
+Cowardly Lion|wizard of oz lion|the lion from wizard of oz|dorothys lion
+Detroit Lion mascot Roary|roary the lion
+Simba|lion king
+Aslan|narnia lion|lion from narnia
+Sphinx|the great sphinx|sphinx of giza|great sphinx of giza
+Lion-O|thundercats
+Shere Khan|jungle book tiger
+Alex|madagascar lion|lion from madagascar
+Tigger|winnie the pooh tiger
+Diego|ice age tiger|ice age sabertooth|diego the sabertooth
+Tigress|kung fu panda tigress
+Lambert|lambert the sheepish lion
+Clarence|clarence the cross eyed lion
+Machli|machali|t 16|lady of the lakes|machhli
+Goleo|goleo vi
+Daniel Tiger|daniel striped tiger
+
+[drop]
+clarence the cross eyed lion
+machali
+goleo vi
+owha
+Hachi|hachiko

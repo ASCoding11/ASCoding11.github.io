@@ -26,6 +26,39 @@ vermicelli bowl
 egg coffee
 shaking beef
 grilled pork
+papaya salad
+Vietnamese iced coffee
+vietnamese chicken curry
+vietnamese salad
+hot pot
+bo kho
+sriracha sauce
+banh bao
+--- 30
+peanut sauce
+balut
+chicken wings
+congee
+mi quang
+Vit quay
+Bo vien
+Lemongrass beef
+sticky rice
+Suon nuong
+Nuoc cham
+durian
+dragon fruit
+jackfruit
+Bia hoi
+canh chua
+thit kho
+mung bean sprout
+ca kho to
+nem ran
+Goi ga
+banh chung
+sweet soup
+morning glory
 
 [gem]
 cao lau
@@ -49,7 +82,7 @@ Bun ca sua|jellyfish noodle soup
 Banh hoi
 Banh tam bi
 broken rice|com tam|com tam suon|broken rice with pork chop
-Com ga hoi an|hoi an chicken rice|com ga
+Com ga hoi an|hoi an chicken rice|com ga|chicken rice|hainanese chicken|hainanese chicken rice
 fried rice|com chien|vietnamese fried rice
 Com hen|clam rice
 Com suon|com suon nuong
@@ -75,11 +108,11 @@ Xiu mai|banh mi xiu mai|vietnamese meatballs in tomato sauce
 Banh mi cha ca
 Banh mi chao|pan banh mi
 Bo luc lac
-Bo bay mon|seven courses of beef
+Bo bay mon|seven courses of beef|bo 7 mon|seven course beef|7 courses of beef
 Bo tai chanh|vietnamese beef carpaccio
-Bo nhung giam|vietnamese beef fondue
+Bo nhung giam|vietnamese beef fondue|bo nhung dam|beef in vinegar
 vietnamese steak and eggs|bo ne|sizzling beef and eggs
-Bo vien|vietnamese beef balls
+Bo vien|vietnamese beef balls|beef balls|beef meatballs|meatballs|beef meatball
 Bo bit tet|vietnamese beefsteak
 Ga kho gung|ginger chicken
 Ga xao sa ot|lemongrass chili chicken
@@ -92,14 +125,14 @@ Canh rau ngot
 Canh cai|mustard greens soup
 Rau muong xao toi|water spinach with garlic|stir fried water spinach
 Dau hu sot ca chua|tofu in tomato sauce|dau phu sot ca chua
-Dau hu chien|fried tofu vietnamese
+Dau hu chien|fried tofu vietnamese|tofu|fried tofu
 Trung chien|vietnamese omelette
-Heo quay|thit heo quay|vietnamese roast pork
+Heo quay|thit heo quay|vietnamese roast pork|crispy pork belly|crispy pork|crispy roast pork
 Thit nuong|vietnamese grilled meat
-Suon nuong|grilled pork chop|vietnamese pork chop
+Suon nuong|grilled pork chop|vietnamese pork chop|grilled pork chops|lemongrass pork chop
 Suon xao chua ngot|sweet and sour ribs
 Thit luoc|boiled pork
-Vit quay|vietnamese roast duck
+Vit quay|vietnamese roast duck|roast duck|duck
 Vit nau chao
 Lau thai|thai style hot pot
 Lau mam|fermented fish hot pot
@@ -110,7 +143,7 @@ Lau ga la e
 Lau ech|frog hot pot
 Mi xao|vietnamese stir fried noodles
 Mi vit tiem|duck egg noodle soup
-Mi hoanh thanh|vietnamese wonton noodle soup|wonton noodles
+Mi hoanh thanh|vietnamese wonton noodle soup|wonton noodles|wonton|wonton soup|wontons|wonton noodle soup|hoanh thanh
 Hu tieu nam vang|phnom penh noodle soup
 Hu tieu go
 Hu tieu my tho
@@ -127,14 +160,14 @@ Muc chien nuoc mam|fish sauce squid
 Cua rang me|tamarind crab
 Cua rang muoi|salt and pepper crab
 Nghieu hap sa|lemongrass clams|steamed clams with lemongrass
-Ech chien bo|butter fried frog
+Ech chien bo|butter fried frog|frog|frog legs|frogs legs
 Ca loc nuong trui|grilled snakehead fish
-Goi ga|vietnamese chicken salad cabbage
+Goi ga|vietnamese chicken salad cabbage|vietnamese chicken salad|vietnamese cabbage chicken salad|vietnamese chicken cabbage salad|vietnamese chicken slaw|goi ga bap cai
 Goi muc|squid salad
 Goi tom|shrimp salad vietnamese
 Nom hoa chuoi|banana blossom salad|goi bap chuoi
 Goi bo|beef salad vietnamese
-Dua mon|vietnamese pickled vegetables
+Dua mon|vietnamese pickled vegetables|pickled vegetables|pickled daikon|do chua|pickled carrots and daikon|pickled veg
 Dua chua|pickled mustard greens
 Ca phao|pickled eggplant
 Mam tom|shrimp paste
@@ -143,7 +176,7 @@ Mam ruoc
 Nuoc cham|dipping sauce
 Muoi tieu chanh|salt pepper lime dip
 Muoi ot xanh|green chili salt
-Tuong ot|vietnamese chili sauce
+Tuong ot|vietnamese chili sauce|chili sauce|chilli sauce
 Ruoc|pork floss|vietnamese pork floss
 vietnamese ham|cha lua|gio lua|vietnamese pork roll
 Cha bo|beef sausage roll
@@ -169,7 +202,7 @@ Che hat sen|lotus seed sweet soup
 Che khoai mon|taro pudding
 Che dau den|black bean sweet soup
 Suong sa hat luu|rubies and coconut milk
-Rau cau|vietnamese jelly|thach rau cau
+Rau cau|vietnamese jelly|thach rau cau|coconut jelly|coconut jello
 Kem dua|coconut ice cream vietnamese
 Kem chuoi|banana ice cream vietnamese
 Sinh to|vietnamese smoothie
@@ -178,8 +211,8 @@ Nuoc dua|coconut drink
 vietnamese iced tea|tra da
 vietnamese iced coffee|ca phe sua da|vietnamese iced milk coffee
 Ca phe muoi|salt coffee
-Bac xiu
-Bia hoi|fresh beer
+Bac xiu|white coffee
+Bia hoi|fresh beer|vietnamese beer|saigon beer|333 beer
 Ruou can|rice wine with straws
 Nuoc sam|cooling herbal drink
 Tra atiso|artichoke tea
@@ -193,12 +226,11 @@ Banh khoai|hue pancake
 Banh it la gai
 Banh tro
 Banh chuoi hap|steamed banana cake
-Banh khot vung tau
 Nem lui|lemongrass pork skewers
 Mien ga|glass noodle chicken soup
 Mien luon|eel glass noodle soup
 Mien xao cua|crab glass noodles
-Sup cua|vietnamese crab soup
+Sup cua|vietnamese crab soup|crab soup
 Sup mang tay cua|asparagus crab soup
 Bap xao|stir fried corn|vietnamese corn
 Bap nuong|grilled corn vietnamese
@@ -227,9 +259,125 @@ Cha muc|squid cake
 Ca vien chien|fried fish balls
 Bot chien trung|fried rice flour cake with egg
 Banh trang cuon thit heo|pork rice paper rolls
-Bo cuon la lot
 Nem cua be|crab spring rolls
 Nem chay|vegetarian spring rolls
 Cha gio tom|shrimp egg rolls
 chicken pho|pho ga
 rare beef pho|pho bo tai|pho tai
+Canh|vietnamese soup|canh soup|soup|soups
+Oc|vietnamese snails|snails|sea snails
+Banh da|sesame rice cracker|sesame rice crackers|rice crackers|rice cracker
+Rau xao|stir fried vegetables|stir fried veg
+Basa|basa fish
+Lemongrass beef|bo xao xa ot|beef lemongrass|lemongrass
+Banh tom|shrimp fritters|west lake shrimp cake
+Bo nuong|grilled beef|vietnamese grilled beef
+Chao tom|sugar cane shrimp|sugarcane shrimp|shrimp on sugarcane|sugarcane prawns
+Com nieu|clay pot rice|claypot rice
+Com chay|crispy rice|burnt rice
+Garlic noodles|vietnamese garlic noodles
+Viet-Cajun crawfish|cajun crawfish|vietnamese crawfish
+Xoi ngu sac|five color sticky rice|five colour sticky rice
+White rose dumplings|white rose dumpling|white rose|dumplings|dumpling
+Banh dap|smashed rice paper
+Thang co|horse stew
+Cha ruoi|worm patties
+banh flan|creme caramel|custard pudding|baked custard|caramel custard
+fried bananas|banana fritter|banh chuoi chien|fried banana|banana fritters
+thit kho|thit kho tau|caramel pork|caramelized pork|caramelised pork|braised pork belly|pork and eggs|caramelized pork and eggs
+spring rolls|vietnamese spring roll|fresh rolls|cold rolls|vietnamese fresh rolls|vietnamese rolls|vietnamese summer rolls|vietnamese rice paper rolls|salad rolls|spring roll|shrimp spring rolls|goi cuon tom thit|prawn rolls
+Vietnamese iced coffee|iced vietnamese coffee|hot vietnamese milk coffee|ca phe sua nong|cafe sua da|condensed milk coffee|coffee with condensed milk|milk coffee|vietnamese coffee with condensed milk
+egg coffee|vietnamese egg coffee|ca phe trung|cafe trung
+papaya salad|vietnamese papaya salad|green papaya salad|goi du du|vietnamese green papaya salad
+lotus tea|vietnamese lotus tea
+rice noodles|vietnamese noodles|vietnamese rice noodles|rice vermicelli|thin rice noodle|vermicelli noodles|bun noodles|bun|rice noodle vermicelli|vermicilli|vermicelli rice noodles
+Banh da cua|banh a cua
+lotus root salad|vietnamese lotus salad
+bo kho|vietnamese beef stew|banh mi bo kho
+banh khot|banh khot vung tau|mini pancakes|mini savory pancakes
+bo la lot|bo cuon la lot|betel leaf beef|beef in betel leaf|beef in betel leaves|beef wrapped in betel leaves
+nuoc mia|sugarcane juice
+pho|noodle soup|vietnamese noodle soup|fo|pha|fuh|phu|faux|phoe|pho bowl|vietnamese pho|pho noodle soup|phoo|fah|fuh soup|pho with beef
+beef pho|beef noodle soup|beef noodles|pho dac biet|steak pho|pho beef
+chicken pho|chicken noodle soup|pho chicken
+banh mi|bhan mi|bahn me|ban me|bon mi|banh me|bang me|bun mi|bahn mee|ban mee|bahn mi|bahn mi sandwich|ban mi|bang mi|baguette|banh mi thit|vietnamese baguette|vietnamese sub|bo mi|banhmi|bun me
+egg rolls|imperial rolls|crispy rolls|fried rolls|crispy spring rolls|deep fried spring rolls|nem|imperial roll|fried spring roll|egg roll|cha gio rolls
+banh xeo|vietnamese pancake|vietnamese pancakes|vietnamese crepe|vietnamese crepes|sizzling pancake|savory crepe|crispy crepe|rice pancake|crispy pancakes|savoury pancake
+vietnamese coffee|coffee|viet coffee|vietnamese drip coffee
+canh chua|hot and sour soup|vietnamese sour soup|sweet and sour soup|tamarind soup
+banh bao|steamed buns|bao|bao buns|bao bun|steamed bun|pork bun|pork buns|vietnamese steamed buns
+ca kho to|catfish|clay pot catfish|catfish in clay pot|ca kho|braised fish|clay pot fish|claypot catfish|caramelised fish
+cha ca|cha ca la vong|turmeric fish|turmeric dill fish
+vietnamese chicken curry|chicken curry|vietnamese curry|ca ri ga|cari ga|ca ri
+vietnamese salad|goi
+vermicelli bowl|noodle bowl|rice noodle bowl|bo bun|bobun|vermicelli noodle bowl|noodle bowls
+mung bean sprout|bean sprouts|bean sprout|beansprouts
+balut|duck egg|fertilised duck egg|duck eggs|balute
+vietnamese ham|pork roll|vietnamese bologna
+nem chua|fermented pork|sour pork|fermented pork sausage
+pandan waffle|vietnamese waffle
+rice paper|banh trang|rice paper wraps|rice paper wrap|rice wraps
+morning glory|rau muong|stir fried morning glory|garlic morning glory
+stuffed bitter melon soup|stuffed bitter melon|bitter melon soup|bitter melon
+sriracha sauce|hot sauce|siracha|sirracha
+sweet soup|sweet dessert soup|dessert soup
+fish sauce|nuoc cham sauce|fishsauce|vietnamese fish sauce
+broken rice|rice plate|broken rice plate|com
+hot pot|hotpot
+bun bo hue|bun bo|spicy beef noodle soup|bun bo hue soup|hue noodle soup
+bun cha|bun cha ha noi|bun cha hanoi|obama bun cha
+shaking beef|bo luc loc|cubed beef|garlic beef cubes
+sticky rice in bamboo|com lam|bamboo rice
+coconut coffee|ca phe cot dua
+bubble tea|milk tea|tra sua|boba tea
+chao|rice soup|chicken congee
+peanut sauce|peanut dipping sauce
+rice|steamed rice|white rice|jasmine rice
+durian|durian fruit
+chicken wings|fried chicken wings|vietnamese chicken wings
+glutinous rice|sweet sticky rice
+sesame balls|sesame ball
+banh mi|sandwich|sandwiches|vietnamese sandwiches
+banh xeo|pancake|pancakes|crepe|crepes
+vietnamese chicken curry|curry
+vietnamese salad|salad
+
+[drop]
+vietnamese coffee|coffee caramel
+vietnamese coffee|coffee fudge
+pho|feu
+broken rice|oqishoq
+cabbage roll
+seitan
+mango sticky rice
+turtle soup
+rice burger
+guazi
+tapioca pudding
+soy egg
+biscuit roll
+vietnamese gumbo
+laotian banh mi
+smoked egg
+hog maw
+num banh chok
+nom banh choc
+lao pho
+cassava based dishes
+creme caramel
+banana fritter
+banh chuoi chien
+thit kho tau
+vietnamese spring roll
+iced vietnamese coffee
+hot vietnamese milk coffee
+vietnamese egg coffee
+vietnamese papaya salad
+vietnamese lotus tea
+vietnamese noodles
+rice vermicelli
+banh a cua
+vietnamese chicken salad
+vietnamese lotus salad
+vietnamese beef stew
+sugarcane juice

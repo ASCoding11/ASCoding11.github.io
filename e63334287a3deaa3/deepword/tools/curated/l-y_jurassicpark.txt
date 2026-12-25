@@ -50,7 +50,6 @@ Bumpy
 Robert Burke|dr robert burke
 Mark Degler
 Jimmy Fallon
-Microceratops
 Taylor Nichols
 Ian Malcolm|dr malcolm|dr ian malcolm
 Owen Grady|owen
@@ -67,7 +66,6 @@ Buck and Doe|buck|doe
 Junior|baby t rex
 Pteranodon
 Edmontosaurus
-Tyrannosaurus|tyrannosaurus rex
 Great white shark|shark
 Horse
 Anchiornis
@@ -77,9 +75,9 @@ Cooper
 Nash
 Carter
 Rainn Delacourt
-Teresa Delgado
-Isabella Delgado
-Xavier Dobbs
+Teresa Delgado|teresa
+Isabella Delgado|isabella
+Xavier Dobbs|xavier
 Bobby Atwater
 Nina
 LeClerc
@@ -101,7 +99,6 @@ Arliss Howard
 Vanessa Lee Chester
 Richard Schiff
 Peter Stormare
-Thomas F Duffy
 William H Macy
 Tea Leoni
 Alessandro Nivola
@@ -151,9 +148,71 @@ Phil Tippett
 John Williams
 Michael Giacchino
 Jack Horner
-Baby triceratops
-Baby velociraptor|baby raptor
-Sick triceratops
 Raptor
 Pterosaur
 Frog
+Cathy Bowman|cathy|camilla belle
+Metriacanthosaurus
+Proceratosaurus
+Herrerasaurus
+Segisaurus
+Dilophosaurus|spitter|spitting dinosaur|frilled dinosaur|dilo
+Indominus rex|indominus|i rex
+Locust|giant locust
+Distortus rex|d rex|distortus|mutant dinosaur
+T. rex|jurassic park rex|tyrannosaurus
+Alan Grant|dr grant|grant|alan
+John Hammond|hammond
+Dennis Nedry|nedry|dennis
+Robert Muldoon|muldoon
+Donald Gennaro|gennaro|lawyer
+Claire Dearing|claire
+Ellie Sattler|ellie|dr sattler
+Vic Hoskins|hoskins
+Simon Masrani|masrani
+Vivian Krill|vivian
+Franklin Webb|franklin
+Zia Rodriguez|zia
+Ken Wheatley|wheatley
+Kayla Watts|kayla
+Lewis Dodgson|dodgson
+Kelly Curtis|kelly
+Eric Kirby|eric
+Billy Brennan|billy
+Paul Kirby|mr kirby|kirby
+Peter Ludlow|ludlow
+Roland Tembo|tembo|roland
+Chris Pratt|grady
+Jeff Goldblum|ian|malcolm
+Zora Bennett|zora
+Henry Loomis|loomis|dr loomis
+Duncan Kincaid|kincaid|duncan
+Martin Krebs|krebs
+Sarah Harding|sarah
+Nick Van Owen|nick
+Gerry Harding|gerry|dr harding
+Soyona Santos|santos
+Darius Bowman|darius
+Kenji Kon|kenji
+Sammy Gutierrez|sammy
+Brachiosaurus|brachio|long neck|longneck
+Parasaurolophus|parasaur
+Triceratops|trike|baby triceratops|sick triceratops
+Stegosaurus|stego
+Ankylosaurus|ankylo
+Apatosaurus|brontosaurus
+Giganotosaurus|giga
+Titanosaurus|titanosaur
+Pachycephalosaurus|pachy
+Mosasaurus|mosasaur|mosa
+Quetzalcoatlus|quetzal
+Ray Arnold|mr arnold|arnold
+Dr. Wu|wu
+Microceratus|microceratops
+Velociraptor|baby velociraptor|baby raptor
+Ghost
+Red
+Tiger
+Panthera
+John Hammond|john
+Reuben Delgado|reuben

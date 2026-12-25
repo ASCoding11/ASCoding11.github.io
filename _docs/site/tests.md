@@ -88,3 +88,5 @@ fixed the run says so, and the line comes out.
 - `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see
   [Search engines](search-engines.md)).
 - `_tests/open-anyway.test.js`: Geometry Run, Lokop and Abyssal open when storage is blocked or holds something they can't use.
+- `_tests/outside-scripts.test.js`: every library loaded from another site (three.js, KaTeX, the QR code maker, Chart.js) carries its fingerprint, so a
+  browser refuses it if the file is ever changed there. A new version needs its new fingerprint in the page and in this test.

@@ -90,10 +90,6 @@ jerry west
 pete maravich
 manu ginobili
 
-[lure]
-
-[deep]
-
 [gem]
 # Real players a few will know: the 7-foot-7 Sudanese centre, the 5-foot-3 point guard, the Croatian shooting star,
 # the 5-foot-7 dunk champion, the first great big man, the Lithuanian giant, and the Celtics' dribbling wizard of
@@ -1828,3 +1824,22 @@ breanna stewart
 maya moore
 sabrina ionescu
 cheryl miller
+jordan
+lebron
+kobe
+steph curry
+shaq
+earvin magic johnson
+kareem
+load
+william russell
+giannis
+jokic
+luka
+wemby
+caitlin elizabeth clark
+zion
+rose
+robin
+ming yao
+emanuel ginobili

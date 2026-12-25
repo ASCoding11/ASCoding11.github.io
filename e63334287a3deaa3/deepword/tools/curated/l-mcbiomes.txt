@@ -96,8 +96,6 @@ eroded badlands
 small end islands
 windswept gravelly hills
 
-[deep]
-
 [add]
 # ---- the biomes added in 2026
 Sulfur Caves|sulphur caves|sulfur cave
@@ -116,15 +114,15 @@ End Midlands
 End Highlands
 End Barrens
 # ---- structures and generated features the list had skipped
-Swamp Hut|witch hut|witchs hut|witch house|swamp house
+Swamp Hut|witch hut|witchs hut|witch house|swamp house|witches hut
 Ocean Ruins|ocean ruin|underwater ruins|underwater ruin|sunken ruins|warm ocean ruins|cold ocean ruins
-Buried Treasure|treasure chest|buried chest
+Buried Treasure|treasure chest|buried chest|treasure
 Trail Ruins|trail ruin
 Abandoned Camp|camp
 Dungeon|monster room|spawner room|dungeons
 Desert Well|well
 Fossil|fossils|nether fossil
-Amethyst Geode|geode|geodes
+Amethyst Geode|geode|geodes|amethyst cave|amethyst
 Iceberg|icebergs
 Ravine|canyon|ravines
 Coral Reef|coral reefs
@@ -210,12 +208,12 @@ Shrubland
 Ice Desert
 Far Lands|farlands
 Nether Reactor|nether spire
-Nether Portal
+Nether Portal|portal
 Spaghetti Caves
 Noodle Caves
 Aquifer|flooded cave
 Underwater Ravine|ocean ravine|underwater canyon
-Lava Lake|lava pool
+Lava Lake|lava pool|lava
 Lava Sea|nether lava ocean|lava ocean
 Underground Lake|water lake
 Spring|water spring|lava spring
@@ -225,7 +223,7 @@ Basalt Pillar
 Basalt Columns
 Huge Mushroom|giant mushroom
 Huge Fungus|huge fungi|giant fungus
-Chorus Tree|chorus plant
+Chorus Tree|chorus plant|chorus forest
 Exit Portal|end fountain|end exit portal
 Bonus Chest
 Kelp Forest
@@ -235,10 +233,10 @@ Sculk Patch
 Fallen Tree|fallen log
 Azalea Tree
 Mega Jungle Tree|giant jungle tree
-Village House|villager house
+Village House|villager house|house
 Blacksmith|village blacksmith|smithy
-Village Church|village temple
-Village Library
+Village Church|village temple|church
+Village Library|library
 Meeting Point|village center|village bell
 Village Farm
 Butcher Shop
@@ -273,7 +271,7 @@ The Moon
 Brick Pyramid
 Monolith
 Indev House
-Savanna Village
+Savanna Village|savannah village
 Taiga Village
 Snowy Village|snow village|igloo village
 Clay Disk|clay patch
@@ -287,6 +285,32 @@ Spawn Platform|obsidian platform|end spawn platform
 Outer Islands|outer end islands|outer end
 Mossy Boulder|mossy rock
 Pumpkin Patch
-[drop]
-
-[show]
+the nether|netherworld|nether biome|the neather|the nether world
+the end|the end dimension|ender dragon island|end dimension
+desert|desserts|dessert|deserts
+plains|plain|grasslands|grassland
+forest|woods|forrest|oak forest|forests
+ocean|sea|the sea|oceans
+swamp|swampland|swamps
+overworld|normal world|the overworld dimension
+taiga|tyga|spruce forest|tiga|taigas
+mountains|hills|mountain biome
+badlands|red desert|clay canyon
+snowy plains|snow|snowy|snow biome|ice biome|arctic|ice lands
+cherry grove|cherry biome|pink biome|cherry trees|cherry
+deep dark|sculk|warden biome
+mushroom fields|mushroom|mooshroom|mooshroom biome|mushrooms
+dark forest|dark oak|roof forest
+birch forest|birch
+flower forest|flower biome|flowers
+crimson forest|crimson
+warped forest|warped
+soul sand valley|soul sand
+bamboo jungle|bamboo|bamboo forest
+pillager outpost|pillager tower|pillager|pillagers tower
+pale garden|pale oak
+ancient city|warden city
+ocean monument|water monument|underwater temple
+desert temple|temple
+mineshaft|abandoned mine|mines
+nether fortress|fort

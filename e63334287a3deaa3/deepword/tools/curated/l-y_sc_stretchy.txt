@@ -30,6 +30,29 @@ trampoline
 headband
 muscle
 Mr. Fantastic
+Stretch pants
+belly
+face
+pizza
+--- 30
+jello
+Underwear
+gloves
+tights
+spring
+stretch jeans
+T-shirt
+plastic wrap
+rubber gloves
+glue
+slingshot
+gummy worm
+noodles
+hose
+wetsuit
+Bra
+tongue
+Snake
 
 [gem]
 kangaroo pouch
@@ -42,19 +65,18 @@ cat
 
 [add]
 Scrunchie
-Hair elastic|ponytail holder
 Compression socks
 Compression shorts
 Compression sleeve
 Support stockings|support hose
-Pantyhose
+Pantyhose|hosiery
 Stockings
 Bodysuit
 Unitard
 Bike shorts|cycling shorts
 Joggers
 Sweatpants
-Swim trunks
+Swim trunks|trunks|swimming trunks|swim shorts
 Bikini
 Onesie
 Elastane
@@ -62,10 +84,10 @@ Neoprene
 Latex
 Silicone
 Polyurethane
-Stretch denim
-Stretch fabric
+Stretch denim|denim
+Stretch fabric|fabric|stretchy fabric|stretchy material|material
 Elastic thread
-Elastic cord|shock cord
+Elastic cord|shock cord|elastic string|stretchy string|stretch cord
 Bungee strap
 Exercise band
 Resistance tube
@@ -82,7 +104,7 @@ Waist trainer
 Shapewear
 Girdle
 Maternity pants
-Belly band
+Belly band|pregnancy belly band
 Cling film|cling wrap
 Stretch wrap|pallet wrap
 Shower cap
@@ -95,7 +117,6 @@ Silicone bracelet|rubber bracelet
 Loom bands|rainbow loom
 Silly bandz
 Chinese jump rope|french skipping
-Bungee jumping cord
 Bungee trampoline
 Slackline
 Mozzarella
@@ -151,7 +172,7 @@ Stretchy lizard toy
 Rubber chicken
 Elastigirl
 Monkey D Luffy|luffy
-Plastic man
+Plastic man|plasticman
 Elongated man
 Ms Marvel|kamala khan
 Inspector gadget
@@ -177,7 +198,7 @@ Cartilage
 Veins
 Blood vessels
 Diaphragm
-Uterus
+Uterus|womb
 Eardrum
 Belly skin
 Calf muscle
@@ -186,18 +207,14 @@ Achilles tendon
 Rubber tree sap
 Kelp
 Spider web|cobweb
-Snot
+Snot|booger|boogers|bogey|bogies|mucus
 Drool|spit
-Diaper|diapers
-Pull ups diaper
-Curly cord|coiled cord
+Diaper|diapers|nappy|nappies|pull ups diaper|pull ups
+Curly cord|coiled cord|coiled cable|curly cable|spiral cord
 Coil keychain|spiral keychain
 Spiral hair tie
-Telephone cord
 Hair band
 Elastic headband
-Swim goggles strap
-Swimming costume
 Rash guard
 Dancewear
 Ballet tights
@@ -207,7 +224,7 @@ Running tights
 Thermal underwear
 Long johns
 Boxer briefs
-Underwear
+Underwear|undies|underpants|knickers|panties|briefs
 Cuff
 Turtleneck sweater
 Knit hat
@@ -216,29 +233,25 @@ Fingerless gloves
 Arm sleeves
 Leg warmers
 Snood|neck gaiter
-Balaclava
+Balaclava|ski mask
 Tube top
 Crop top
-Tank top
+Tank top|vest
 Camisole
-Stretch pants
-Pajama pants
+Stretch pants|stretchy pants|stretch trousers|elastic pants
+Pajama pants|pajamas|pyjamas|pjs
 Elastic waist pants
-Stretch belt
-Elastic belt
+Stretch belt|elastic belt|stretchy belt
 Suspender straps
 Bungee shoelaces|elastic laces
 Elastic straps
 Sling
-Tension band
 Rubber tubing
 Surgical tubing
 Medical gloves
 Nitrile gloves
 Dish gloves
-Oven mitt cover
 Mattress protector
-Stretch couch cover|sofa cover
 Chair cover
 Bowl cover
 Silicone lid|stretch lid
@@ -249,8 +262,8 @@ Tourniquet
 Dough ball
 Cheese stick
 Pizza pull
-Quesadilla cheese
-Grilled cheese
+Quesadilla cheese|quesadilla
+Grilled cheese|toastie|cheese toastie|cheese toasty|grilled cheese sandwich
 Cheese pull
 Kashar
 Burrata
@@ -261,7 +274,7 @@ Honey taffy
 Molasses taffy
 Laffy taffy rope
 Airheads extremes
-Chewy candy
+Chewy candy|candy|sweets|chewy sweets
 Gummy rope
 Sour straws
 Mochi ice cream
@@ -270,7 +283,6 @@ Pasta sheet
 Fruit leather
 Octopus tentacle
 Mozzarella sticks
-String cheese sticks
 Trampoline springs
 Exercise ball
 Yoga ball|swiss ball
@@ -279,34 +291,32 @@ Water balloon launcher
 Bungee run
 Reverse bungee
 Hot dog casing|sausage casing
-Gelatin
+Gelatin|gelatine
 Bicycle tube
 Expandable hose
 Accordion folder
 Spring toy
-Rubber ball
+Rubber ball|bouncy ball|bouncing ball
 Stretchy bracelet|stretch bracelet
 Beaded bracelet
 Hair tie bracelet
 Elastic necklace
 Watch band
-Guitar string
-Violin string
 Rubber string
 Fishing line
 Bow string
 Trampoline net
-Soccer net
+Soccer net|goal net|football net
 Basketball net
 Hammock net
-Fishnet
+Fishnet|fishnet stockings|fishnet tights
 Mesh shirt
 Net bag
 String bag
 Produce bag
-Plastic bag
+Plastic bag|carrier bag|shopping bag
 Grocery bag
-Trash bag
+Trash bag|bin bag|bin liner|garbage bag
 Balloon dog
 Balloon sword
 Water bladder
@@ -330,20 +340,15 @@ Spider man suit
 Morphsuit
 Elastic sleeve
 Ribbed sleeve
-Pregnancy belly band
 Sweater cuffs
 Hoodie cuffs
-Waistband of shorts
-Boxers waistband
 Spanx
 Cheek skin
 Baby cheeks
 Gum bubble
 Pizza crust
-Naan dough
+Naan dough|naan|naan bread
 Croissant dough
-Phyllo dough
-Puff pastry
 Mochi dough
 Bao dough
 Dumpling wrapper
@@ -352,7 +357,6 @@ Spring roll wrapper
 Wonton wrapper
 Tortilla dough
 Mozzarella balls
-Cheese strings
 Toffee
 Nougat bar
 Milky way
@@ -370,7 +374,6 @@ Sour patch kids
 Swedish fish
 Gummy worms
 Nerds rope
-Push pop
 Bubble tape
 Bubblicious
 Trident
@@ -378,3 +381,85 @@ Juicy fruit
 Extra gum
 Dubble bubble
 Chiclets
+Pizza|cheesy pizza|pizza slice
+Jell-O|jello|jelly
+Gym clothes|workout clothes|sportswear|activewear|athletic wear|gym wear|yoga clothes
+Lululemon|lululemon leggings|lululemons
+Boxers|boxer shorts
+Bra|bralette
+Speedo|speedos
+Jodhpurs|riding pants|riding breeches
+Net|netting|nets
+Blu Tack|blue tack|sticky tack|poster putty|white tack
+Koosh ball
+Stretchy man|stretchy toy|stretchy hero toy|stretch toy
+Goo|gloop|gunk
+Snake
+Face|your face
+Mouth|your mouth
+Your body|body|human body
+Gymnast|gymnasts
+Contortionist
+Elbow skin|skin on your elbow|elbow
+Jake the Dog|jake from adventure time
+Majin Buu|buu
+Curly Wurly
+Chewits
+Strawberry laces|candy laces|shoestring licorice|liquorice laces
+Aligot|cheesy mashed potato
+Natto
+Fufu|foo foo
+Sourdough|sourdough starter
+Pretzel dough
+Catsuit|cat suit
+Inchworm
+Red Vines
+Ears|ear|your ear
+Mesh|mesh fabric
+Eyelid|eyelids
+Tube skirt
+Gym shorts|running shorts|sports shorts
+Rubber phone case|silicone phone case
+Rubber dog toy|tug toy
+Bodycon dress|stretchy dress|tube dress|tight dress
+hair tie|hair bobble|bobble|hair bobbles|hair elastic|ponytail holder|ponytail|hair thing|elastic hair tie
+bungee cord|bungee|bungie|bungy|bungee rope|bungee cable|bungee jumping cord|bungee jump cord
+pants|trousers|stretchy trousers
+waistband|elastic waistband|waistband of shorts|boxers waistband|pant waistband|trouser waistband
+swimsuit|swimming costume|swimmers|swimwear|one piece
+stretch jeans|jeans|skinny jeans|stretchy jeans
+T-shirt|shirt|stretchy shirt|long sleeve shirt
+sweater|jumper|pullover
+socks|tube socks|knee high socks|knee highs|long socks|ankle socks
+suspenders|braces
+fitted sheet|bed sheet|bed sheets|bedsheet|sheets
+jersey fabric|jersey
+resistance band|stretchy band|stretch band|workout band|gym band|fitness band|pilates band|tension band
+slingshot|catapult|catapult rope|sling shot
+Mr. Fantastic|reed richards|mister fantastic|helen parr|elasti girl
+gummy worm|jelly snake|jelly snakes|gummy snake|gummy snakes|jelly worms
+Fruit Roll-Up|fruit winders|fruit winder
+pizza cheese|cheese on pizza|stretchy cheese
+string cheese|cheese strings|string cheese sticks|cheesestring|cheese string
+Play-Doh|playdough|play dough
+glue|hot glue
+phone cord|telephone cord
+goggles strap|goggles|swim goggles|swimming goggles|swim goggles strap
+mask strap|face mask|mask|surgical mask
+bandage|plaster|plasters
+rubber gloves|washing up gloves|marigolds
+spider silk|web|spiders web|spider mans web|spidermans web
+stomach|belly|tummy|gut|your belly
+skin|your skin|human skin
+hair|curly hair
+bubble|soap bubble|bubbles
+couch cover|stretch couch cover|sofa cover|slipcover
+
+[drop]
+chain mail armor net
+condiment glove
+catapult rope
+tutu waistband
+phyllo
+bag
+leash

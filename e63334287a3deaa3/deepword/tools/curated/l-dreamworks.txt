@@ -71,9 +71,6 @@ flushed away
 orion and the dark
 spirit untamed
 
-[deep]
-# Weight-1 films and the adds below are deep without a line.
-
 [add]
 # ---- the film the bank lost
 The Bad Guys|bad guys movie|the bad guys movie
@@ -143,7 +140,7 @@ Kung Fu Panda: Secrets of the Masters|secrets of the masters
 Kung Fu Panda: Secrets of the Scroll|secrets of the scroll
 Legend of the Boneknapper Dragon
 Book of Dragons
-Gift of the Night Fury
+Gift of the Night Fury|dragons gift of the night fury|night fury
 Dawn of the Dragon Racers
 How to Train Your Dragon: Homecoming|httyd homecoming
 Monsters vs. Aliens: Mutant Pumpkins from Outer Space|mutant pumpkins from outer space
@@ -158,11 +155,32 @@ The Boss Baby: Get That Baby!|get that baby
 Bilby
 Bird Karma
 Marooned
+Shrek 5|shrek five
+The Boss Baby: Christmas Bonus|christmas bonus|boss baby christmas bonus
+Almost Home
+To: Gerard|to gerard
+First Flight
+Far Far Away Idol
+Shrek in the Swamp Karaoke Dance Party|swamp karaoke|shrek karaoke
+shrek|shrek one
+the croods|crudes|the crudes|the crudes movie
+shark tale|a shark tale
+bee movie|b movie
+turbo|turbo the snail|turbo snail
+abominable|abominable snowman|abominible
+the hidden world|how to train your dragon hidden world
+shrek forever after|shrek ever after|shrek happily ever after|happily ever after
+the boss baby|the baby boss|baby boss
+spirit stallion of the cimarron|spirit horse|spirit the horse|spirit the wild horse
+monsters vs aliens|aliens vs monsters
+kung fu panda|kung fu
+how to train your dragon|train your dragon
+the wild robot|the robot
+the road to el dorado|road to eldarado|eldorado
+chicken run|chickens run
 
 [drop]
 # The bank file glued "the bad guys" onto Wallace and Gromit as two extra spellings (a lost separator).
 wallace and gromit|the bad guys
 wallace and gromit|bad guys
 wallace and gromit|curse of the were rabbthe bad guys
-
-[show]

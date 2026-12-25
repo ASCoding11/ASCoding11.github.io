@@ -179,6 +179,14 @@ the player a fixed step at a time). A thumb that lands up to 26 px beside the st
 places or uses the held item, A jumps, B turns sneaking on or off, X opens the stall, LB and RB change the item, Y the camera, View the scores
 while held. B closes the stall. The stall hint names the key you really use, or the button.
 
+**On phones nothing may cover the crosshair** (it is the middle of the screen). Upright, the health bar sits under
+the items, just above the stick; `buildHotbar` gives the bar the class `many` over 7 items and `most` over 10, which
+make the slots smaller, and on a screen under 640 px high the items stay in one row that slides sideways and keeps
+the held one in view. News lines are on the left, beside the resource counters. Sideways, the news hides while a big
+message is up (both need the same strip), and the start card is laid out in two columns by the order of its children,
+so check those `nth-child` rules in the `max-height:500px` block after adding a row to `#sMenu`. How to play opens
+with the touch controls on phones and leaves the keys out; computers see it as before.
+
 **Looks:** `locker.js` draws the game's 67 looks (`shop/catalog/bunkfall.js`): 15 outfits, 12 beds, 12 swords, 10
 bonks (what a knockout you score looks like), 10 dances and 8 islands. It is fetched by `../gameshop.js`
 (`data-looks`) only for someone who may see it, and hooks in through `window.BedLooks` (`LK`, set up empty in

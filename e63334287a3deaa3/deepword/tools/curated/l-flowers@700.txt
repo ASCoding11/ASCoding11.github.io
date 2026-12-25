@@ -60,10 +60,6 @@ briar
 narcissus
 lantana
 
-[lure]
-
-[deep]
-
 [gem]
 # Real flowers with a first name in them that few people think of: Tansy, Bryony, Saffron (the crocus), Linnea (the
 # twinflower), Marguerite (the daisy), Valerian, and two with a boy's name inside: herb Robert and Jack-in-the-pulpit.
@@ -911,5 +907,7 @@ swan river daisy
 lily of the valley
 lily of the valley orchid
 lily of the incas
-
-[drop]
+salvia
+sweet briar
+speedwell
+twinflower

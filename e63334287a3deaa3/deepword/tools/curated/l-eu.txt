@@ -43,10 +43,6 @@ cyprus
 slovenia
 latvia
 
-[deep]
-# Slovakia and Lithuania are the other two of the deep five. They are hand-written with weight 2, so they are deep
-# (90) simply by not being on the said list; a line here would do nothing.
-
 [add]
 # The country's own name for itself, the Spanish name (heard a lot in the US), and the formal name. All of these
 # are just other spellings of members the list already has.
@@ -82,3 +78,7 @@ slovenia|slovinia|slovena|slovenja|sloveina
 latvia|lativa|latva|latavia|latvea
 slovakia|slovokia|slovackia|slovakya|slovacia|slovaka
 lithuania|lithunia|lithuenia|lithuwania|lithuainia|lithuaina|lituanya|lithuiana|litheuania|lithuanian republic
+germany|jermany
+portugal|portugle
+latvia|letvia
+croatia|kroatia

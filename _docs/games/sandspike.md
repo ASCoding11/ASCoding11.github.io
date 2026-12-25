@@ -120,7 +120,11 @@ streak (3 or more).
 
 **On touch screens** (`body.touch`): a left and right pad, JUMP and HIT (hold HIT to power a serve; in one-on-one
 hold the arrow away from the net while tapping HIT to set), in the band of sand under the court; best played
-sideways. They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone).
+sideways. They are hidden in 2 Players, which needs a keyboard or two controllers (the menu says so on a phone). On an
+upright phone the score bar puts each name over its score (and the sets won beside it), and a long middle line such
+as MATCH POINT takes two rows when it has to, so the names always show whole. Sideways, the results keep Rematch,
+Change players and Menu pinned to the bottom of the panel. The painted beach is 26 m wide, or as wide as the screen
+sees on a short, wide phone (`BG.wx0`, `BG.wx1`).
 
 **Online 1v1** (added December 2026; the gameplay and tuning are untouched; doubles and Full matches are not
 online): the menu's third card has a name box (`#name`, saved as `sandspike:name`, falling back to `ol:name`), a

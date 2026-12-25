@@ -46,3 +46,56 @@ Poland
 Iceland
 Canada
 Senegal
+usa
+united mexican states
+peoples republic of china
+hindustan
+kingdom of spain
+austrailia
+russian federation
+eygpt
+republic of argentina
+southafrica
+republic of kenya
+newzealand
+islamic republic of pakistan
+saudiarabia
+iri
+republic of iraq
+isreal
+chili
+republic of colombia
+republic of peru
+venezuala
+morroco
+ethopia
+afganistan
+kazakstan
+uzbekstan
+mongola
+quatar
+uae
+kuwiat
+sultanate of oman
+republic of yemen
+kingdom of jordan
+syrian arab republic
+bahrein
+tunesia
+peoples democratic republic of algeria
+lybia
+sud
+federal republic of somalia
+republic of angola
+nambia
+botswanna
+republic of mali
+republic of the niger
+republic of chad
+murutaane
+eritria
+djbouti
+republic of bolivia
+turkmenstan
+pse
+republic of somaliland

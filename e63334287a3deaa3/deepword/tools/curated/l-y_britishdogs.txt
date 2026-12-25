@@ -35,6 +35,13 @@ Airedale terrier
 Bullmastiff
 Cairn terrier
 --- 30
+Terrier
+Spaniel
+Basset hound
+English pointer
+Fox terrier
+Border terrier
+Lurcher
 
 [gem]
 Clumber spaniel
@@ -58,13 +65,13 @@ Tweed water spaniel
 Southern hound
 North Country beagle
 Turnspit dog
-Smithfield sheepdog|Smithfield collie
+Smithfield sheepdog|Smithfield collie|smithfield
 Hairy mou'ed collie
 Victorian bulldog
 Dorset Olde Tyme Bulldogge
 Longdog
 Bedlington lurcher
-Sprocker spaniel
+Sprocker spaniel|sprocker
 kerry blue terrier|irish blue terrier
 irish wolfhound|irish wolf dog
 scottish deerhound|deerhound
@@ -74,3 +81,50 @@ Jack Russell|Parson Jack Russell terrier
 Scottish terrier|Scotch terrier
 rough collie|rough coated collie
 glen of imaal terrier|irish glen terrier
+Terrier
+Spaniel
+Retriever
+Toy Bulldog
+Trail hound
+Bearded collie|beardie
+Corgi|pembroke corgi|queens corgi|corgy|korgi
+Cavalier King Charles spaniel|king charles|king charles cavalier
+Springer spaniel|springer
+Flat-coated retriever|flatcoat|flat coat|flattie
+Golden retriever|goldie|goldy
+Labrador|chocolate lab|brown lab|fox red lab|white lab|english lab|golden lab|golden labrador
+Old English sheepdog|dulux dog|oes
+Parson Russell terrier|parson jack russell
+Welsh sheepdog|welsh collie
+Yorkshire terrier|yorkshire
+Irish water spaniel|water spaniel|irish spaniel
+Border collie|border
+Airedale terrier|airdale|airdale terrier|airedale|king of terriers|bingley terrier
+Sheltie|shetland|shetland dog|shetland collie
+Staffordshire bull terrier|staffordshire|english staffy|staff
+Miniature bull terrier|mini bull terrier
+Greyhound|greyhond
+Whippet|wippet|whipit
+Basset hound|basset|bassett hound
+Westie|west highland|west highland terrier|poltallock terrier|poltalloch terrier
+Welsh springer spaniel|welsh spaniel|welsh springer
+Curly-coated retriever|curly retriever|curly
+Gordon setter|gordon
+Kerry blue terrier|kerry terrier
+Jack Russell terrier|jack russell|jrt|jack russel|jack russel terrier|parson jack russell terrier
+Sealyham terrier|sealyham
+Skye terrier|skye
+Sussex spaniel|sussex
+Scottish terrier|scotty
+
+[drop]
+jack russell
+west highland terrier
+airedale
+sealyham
+skye
+sussex
+shetland collie
+Cocker spaniel|american cocker spaniel
+longhaired whippet
+white english bulldog

@@ -112,7 +112,7 @@
 0 | egipt | fix | egypt | one letter wrong
 243 | frozzen | fix | frozen | a doubled letter
 243 | the little mermiad | fix | little mermaid | two letters swapped, after "the"
-278 | soccor | fix | soccer | one letter wrong
+278 | soccor | count | soccer | one letter wrong (now written in as a spelling, so it counts exactly)
 278 | voleyball | fix | volleyball | a doubled letter left out
 311 | saxaphone | count | saxophone | one letter wrong (now written in as a spelling, so it counts exactly)
 311 | gitar | count | guitar | a letter missing (now written in as a spelling, so it counts exactly)

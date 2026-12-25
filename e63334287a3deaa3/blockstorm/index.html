@@ -471,6 +471,7 @@ LoadScreen.open({
 <!-- three.js r160 as an ES module, from cdnjs like the other 3D games' three.js. It is put on window.THREE as a plain
      object so autores.js (a classic script, run next because module and deferred scripts run in page order) can wrap
      THREE.WebGLRenderer the way it does for the games that load three.min.js; the game script below then uses it. -->
+<script type="importmap">{"integrity":{"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js":"sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv"}}</script>
 <script type="module">
 import * as T from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js';
 window.THREE = Object.assign({}, T);

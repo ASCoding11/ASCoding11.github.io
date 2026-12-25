@@ -79,6 +79,8 @@ mix with Spire's), `max('stars', total)`, `add('levels', 1)` at every portal and
 against at least one other runner. Ads follow the `AD_SLOT` pattern (empty). A test hook (`window.__sr`, with
 `advance(seconds)`, `autopilot(on)` and `buildLevel`/`runBot`) exists only when `navigator.webdriver` is set.
 
+**The end card** counts gold medals with a line of its own for exactly one ("1 gold medal so far"), in both languages.
+
 **Spanish:** it loads `../lang.js` and its own words in `turbo-trail/es.js` (level names stay English; signs drawn
 on canvases use `T()` and follow the language when the level is built), with an EN | ES switch next to Controls in
 the menu and pause card.

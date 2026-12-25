@@ -14,10 +14,14 @@
      resume: () => {},                                    // Menu button while paused (left out: nothing)
      back: () => {},                                      // B in a menu (left out: resume, and if that does nothing, the Esc key is sent; return false to send it too)
      first: '#play, #resume',                             // what a menu starts on: the first of these that can be seen
+     players: () => 2,                                    // two at one screen (see PAD.seat); then pulling out either controller pauses
      change: on => {}                                     // the player picked up the controller, or put it down for keys, mouse or touch
    });
      PAD.poll()      call it at the top of the game's frame, so a press counts in that very frame
      PAD.on          true while the controller is what the player is using
+     PAD.value('rt') how far that button is pressed, 0 to 1 (a throttle on a trigger); 0 unless the controller is playing
+     PAD.seat        with `players`: the first two controllers, each {x, y, rx, ry, is: {a: true}, hit: {a: true}, name(btn)}: its sticks, what is held
+                     and what was pressed since the last frame. The game asks these itself while playing() is true
    Any element with data-pad-list is filled with the buttons and what they do, and only shown while a controller is in use.
    An element with data-pad-key="lb" shows that button's name, also only then (for a hint in the game itself).
 
@@ -107,6 +111,7 @@
   function style() {
     if (css) return; css = true; const s = document.createElement('style');
     s.textContent = '.pad-at{scroll-margin:64px 24px!important;outline:3px solid #fff!important;outline-offset:2px!important;box-shadow:0 0 0 8px #1f6bff!important}' +
+      '.pad-at.pad-in{outline-offset:-7px!important;box-shadow:inset 0 0 0 5px #1f6bff!important}' +   // cut to a shape (clip-path): a ring round it would be cut off, so it goes inside
       '.pad-note{position:fixed;z-index:2147483500;pointer-events:none;box-sizing:border-box;max-width:calc(100vw - 24px);padding:7px 14px;border-radius:999px;background:rgba(12,14,20,.86);color:#fff;font:700 14px/1.3 system-ui,sans-serif;white-space:nowrap;display:flex;gap:14px}' +
       '.pad-note[hidden]{display:none}.pad-tip{left:calc(10px + env(safe-area-inset-left,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px))}.pad-tip.pad-over{left:auto;right:calc(10px + env(safe-area-inset-right,0px))}.pad-say{left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px))}' +
       '.pad-list{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin:8px 0;font:600 13px/1.35 system-ui,sans-serif}.pad-list[hidden]{display:none}.pad-list span{white-space:nowrap}' +
@@ -117,8 +122,8 @@
   const key = n => '<b>' + n + '</b>';
 
   function pad(cfg) {
-    const P = { on: false, type: 'xbox', name: b => NAMES[P.type][b] || ARROWS[b] || b };
-    let idx = -1, was = {}, held = {}, moved = false, mode = null, last = 0, polled = false, looping = false, dir = null, dirT = 0, at = null, tip = null, say = null, sayT = 0, seenAt = {};
+    const P = { on: false, type: 'xbox', seat: [], name: b => NAMES[P.type][b] || ARROWS[b] || b };
+    let idx = -1, was = {}, held = {}, moved = false, mode = null, last = 0, polled = false, looping = false, dir = null, dirT = 0, at = null, tip = null, say = null, sayT = 0, seenAt = {}, now = null;
     const buttons = cfg.buttons || {}, call = (f, ...a) => { if (f) try { return f(...a); } catch (e) { console.error(e); } };
 
     const real = g => g && g.connected !== false && (g.mapping === 'standard' || g.buttons.length >= 12 && g.axes.length >= 4);
@@ -126,12 +131,22 @@
     const down = (g, i, w) => { const b = g.buttons[i]; return !!b && (b.value > (w ? 0.2 : 0.35) || b.pressed && !(b.value > 0 && b.value <= 0.2)); };   // (a trigger counts from a third of the way, and lets go lower: it never flickers)
     const busy = g => g.buttons.some((b, i) => i < 16 && down(g, i)) || Math.hypot(g.axes[0] || 0, g.axes[1] || 0) > 0.5 || Math.hypot(g.axes[2] || 0, g.axes[3] || 0) > 0.5;
 
-    function release() { for (const k in held) if (held[k]) { held[k] = false; call(cfg.press, k, false); } if (moved) { moved = false; call(cfg.move, 0, 0); } }
+    // a trigger is a slider: its first few hundredths are play, and the last ones too
+    P.value = b => { const q = P.on && mode && now && now.buttons[IDS.indexOf(b)]; return q ? Math.max(0, Math.min(1, ((q.value || (q.pressed ? 1 : 0)) - 0.06) / 0.88)) : 0; };
+    const chairs = {};
+    function seats(l) {
+      P.seat = l.slice(0, 2).map(g => {
+        const c = chairs[g.index] || (chairs[g.index] = { is: {} }), s = stick(g.axes[0], g.axes[1]), t = kind(g.id || ''), was = c.is; c.is = {}; c.hit = {};
+        IDS.forEach((k, i) => { if (down(g, i, was[k])) { c.is[k] = true; if (!was[k]) c.hit[k] = true; } });
+        c.x = s[0]; c.y = s[1]; [c.rx, c.ry] = stick(g.axes[2], g.axes[3]); c.name = b => NAMES[t][b] || ARROWS[b] || b; return c;
+      });
+    }
+    function release() { now = null; P.seat = []; for (const k in held) if (held[k]) { held[k] = false; call(cfg.press, k, false); } if (moved) { moved = false; call(cfg.move, 0, 0); } }
     function use(on) {
       if (P.on === on) return; P.on = on; style(); document.body.classList.toggle('pad', on); if (!on) { release(); mark(null); if (tip) tip.hidden = true; }
       list(); call(cfg.change, on);
     }
-    function mark(e) { if (at && at !== e) at.classList.remove('pad-at'); at = e; if (e) { e.classList.add('pad-at'); try { e.focus({ preventScroll: true }); } catch (x) {} e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
+    function mark(e) { if (at && at !== e) at.classList.remove('pad-at', 'pad-in'); at = e; if (e) { e.classList.add('pad-at'); e.classList.toggle('pad-in', getComputedStyle(e).clipPath !== 'none'); try { e.focus({ preventScroll: true }); } catch (x) {} e.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } }
     function start(l) {
       for (const s of (cfg.first || '').split(',')) if (s.trim()) for (const e of document.querySelectorAll(s)) if (l.includes(e)) return e;
       const a = document.activeElement; if (a && l.includes(a)) return a;
@@ -146,7 +161,7 @@
     function menus(g, hit, dt) {
       const s = stick(g.axes[0], g.axes[1]), d = down(g, 12) || s[1] < -0.55 ? 'u' : down(g, 13) || s[1] > 0.55 ? 'd' : down(g, 14) || s[0] < -0.55 ? 'l' : down(g, 15) || s[0] > 0.55 ? 'r' : '';
       let go = false; if (dir === null) { dir = d; dirT = 0.38; } else if (d !== dir) { dir = d; dirT = 0.38; go = !!d; } else if (d && (dirT -= dt) <= 0) { dirT = 0.12; go = true; }
-      if (at && (!at.isConnected || !seen(at) || at.disabled)) { at.classList.remove('pad-at'); at = null; }
+      if (at && (!at.isConnected || !seen(at) || at.disabled)) { at.classList.remove('pad-at', 'pad-in'); at = null; }
       if (!at || go) {
         const l = choices(); if (at && !l.includes(at)) mark(null);
         if (!at) { const e = start(l); if (e) mark(e); go = false; }
@@ -163,8 +178,9 @@
 
     function poll() { polled = true; run(); }
     function run() {
-      const l = all(); if (!l.length) return;
-      if (document.hasFocus && !document.hasFocus()) { if (P.on) release(); return; }
+      const l = all(); if (!l.length) { P.seat = []; return; }
+      if (document.hasFocus && !document.hasFocus()) { if (P.on) release(); P.seat = []; return; }
+      if (cfg.players) seats(l);
       let g = l.find(q => q.index === idx); if (!g || !P.on || !busy(g)) { const q = l.find(q => q !== g && busy(q)); if (q) g = q; }
       if (!g) return; if (g.index !== idx) { idx = g.index; was = {}; }
       if (!P.on) {   // picked up: in a menu the first press only shows where you are, it does not press anything yet
@@ -174,6 +190,7 @@
       const hit = {}, up = {}; IDS.forEach((k, i) => { const v = down(g, i, was[k]); if (v && !was[k]) hit[k] = true; if (!v && was[k]) up[k] = true; was[k] = v; });
       const play = !!call(cfg.playing); if (play !== mode) { mode = play; release(); dir = null; if (play) mark(null); if (tip) tip.hidden = true; }
       if (!play) { if (!tip) tip = note('pad-tip'); if (tip.hidden || tip.dataset.k !== P.type) { tip.dataset.k = P.type; tip.innerHTML = '<span>' + tr('{k} Select', { k: key(P.name('a')) }) + '</span><span>' + tr('{k} Back', { k: key(P.name('b')) }) + '</span>'; tip.hidden = false; } menus(g, hit, dt); return; }
+      now = g;
       for (const k in buttons) {
         const a = buttons[k]; if (up[k] && held[a]) { held[a] = false; call(cfg.press, a, false); }
         if (hit[k]) { held[a] = true; call(cfg.press, a, true); }
@@ -200,7 +217,9 @@
 
     addEventListener('gamepadconnected', e => { if (!real(e.gamepad)) return; if (!seenAt[e.gamepad.index]) tell(tr('Controller connected')); seenAt[e.gamepad.index] = 1; wake(); });
     addEventListener('gamepaddisconnected', e => {
-      const i = e.gamepad.index; delete seenAt[i]; if (i !== idx) return; idx = -1; was = {};
+      const i = e.gamepad.index; delete seenAt[i];
+      if (i !== idx) { if (chairs[i] && call(cfg.playing) && call(cfg.players) > 1) { tell(tr('Controller unplugged')); release(); call(cfg.pause); } delete chairs[i]; return; }
+      delete chairs[i]; idx = -1; was = {};
       if (!P.on) return; const play = !!call(cfg.playing); release(); use(false); tell(tr('Controller unplugged')); if (play) call(cfg.pause); mode = null;
     });
     // keys, mouse or a finger again: the controller steps back (a mouse that only trembles does not count)

@@ -45,7 +45,7 @@
     'Resume': 'Seguir', 'Restart': 'Reiniciar', 'Menu': 'Menú', 'Sound: on': 'Sonido: sí', 'Sound: off': 'Sonido: no',
     // keys panel
     'Player 1, and you against a bot': 'Jugador 1, y tú contra un bot', 'Player 2, and you against a bot': 'Jugador 2, y tú contra un bot',
-    'Forward': 'Adelante', 'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha', 'Use pickup': 'Usar objeto', 'Sound on / off': 'Sonido sí / no',
+    'Forward': 'Adelante', 'Turn left': 'Girar a la izquierda', 'Turn right': 'Girar a la derecha', 'Use pickup': 'Usar objeto', 'Point and drive': 'Apuntar y avanzar', 'Sound on / off': 'Sonido sí / no',
     // in play
     'You': 'Tú', 'Bot': 'Bot', 'Round {n}': 'Ronda {n}', 'ROUND {n}': 'RONDA {n}', '{s}s left': 'quedan {s} s', 'Match point': 'Punto de partido',
     'GO!': '¡YA!', 'Round to you!': '¡Ronda para ti!', 'The bot takes it': 'El bot se la lleva', '{p} scores': '{p} suma',

@@ -210,3 +210,5 @@ the Locker's files. A test hook (`window.__gp`: `start(cfg)`, `cfgFor(mode)`, `G
 `navigator.webdriver` is set. It has Spanish: its words are in `glidepuck/es.js` (lang.js).
 
 **Short screens:** `#lvlSeg` (the four bot levels) shares out the card's width, so Expert isn't cut off sideways.
+
+**The notch:** on short screens `.ov` keeps at least the phone's own side margins (`safe-area-inset-left/right`).

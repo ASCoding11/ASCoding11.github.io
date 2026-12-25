@@ -70,6 +70,12 @@ worcestershire sauce
 chutney
 borscht
 adobo
+Margarita
+Whiskey sour
+Key lime cheesecake
+Jolly Ranchers
+Cider
+Sour beer
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -92,8 +98,6 @@ ponzu
 preserved lemon
 sourgrass
 shrub
-
-[deep]
 
 [add]
 # ---- more spellings for answers the list already has
@@ -224,7 +228,7 @@ Titaura|lapsi|lapsi candy|paun|nepali titaura
 Hajmola|churan|imli goli|chatmola|fatafat|digestive candy|anardana goli|khatti meethi goli
 Aam papad|amawat|mango leather|aamsotto|mamidi tandra
 Lavashak|sour fruit leather|tklapi|pestil|fruit leather|bastegh|tursh lavash
-Lemon ice|lemon italian ice|lemon ice lolly|lemon popsicle|lime popsicle|lemonade popsicle|sour ice pop|sour popsicle|sour slush|sour slushie|sour apple slush|lime sorbet|sour ice lolly
+Lemon ice|lemon italian ice|lemon ice lolly|lemon popsicle|lime popsicle|lemonade popsicle|sour ice pop|sour popsicle|sour slush|sour slushie|sour apple slush|lime sorbet|sour ice lolly|italian ice|lemon slushy|lemon ices
 Lime chips|hint of lime tostitos|hint of lime|limon chips|lays limon|chili lime chips|takis|takis fuego|limon lays|sabritas limon
 Vinegar pie|buttermilk pie|sour cream pie|sour cream raisin pie|lemon chess pie|lemon icebox pie
 # ---- sour drinks
@@ -405,7 +409,6 @@ Visinata
 Sour cherry soup
 Orange juice
 Bloody Mary
-V8
 Jun tea
 Tepache
 Chicha
@@ -422,7 +425,6 @@ Lemon chicken
 Chicken piccata
 Veal piccata
 Lemon pepper
-Ceviche de pescado
 Sour fish soup
 Sour milk cheese
 Feta
@@ -442,7 +444,6 @@ Yakult
 Calpis
 Probiotic drink
 Sour lassi
-Lemon curd tart
 Lemon sorbetto
 Granita di limone
 Lemon ice pop
@@ -460,11 +461,8 @@ Rose's lime juice
 Sour lemon candy
 Lemon sherbet
 Lime sherbet
-Orange sherbet
-Rainbow sherbet
 Raspberry sorbet
 Passion fruit sorbet
-Mango sorbet
 Grapefruit sorbet
 Italian ice lemon
 Cherry pie
@@ -613,9 +611,34 @@ Injera flatbread
 Kisra bread
 Ogi porridge
 Kunu
-Sobia
 Bouza
+Kola cubes|cola cubes|kola kubes
+Appletini|sour apple martini
+Jolly Ranchers|jolly rancher
+Cider|hard cider
+Hot lemon drink|lemsip
+Sour candy canes
+lemon curd|lemon curd tart
+ceviche|ceviche de pescado
+sour sweets|sour patch grapes|sour patch gummies|sourpatch|sourpatch kids|sour patches|sour patch kid|sour candys|sour patch candy|lemon warheads|sour warheads
+sour skittles|haribo tangfastics|brite crawlers|fuzzy peaches|cola bottles|sour gummy|sour gummy candy|sour gummi worms|sour gummy worm|sour worm|tangfastic|sour haribos|sour airheads
+sauerkraut|sourcraut|sauercraut|sour crout|sourkraut|sower kraut|sauerkrout|saurkraut|sour kraut
+vinegar|vinager|vineger|vinigar|vinnegar
+sourdough|sour bread|sour dough bread|sourdo
+sherbet|lemon candy|lemon sweets|lemon hard candy|lemon lollipop
+lemon|lemmon|lemon juice squeezed
+grapefruit|grapefuit|grape fruit
+rhubarb|rubarb|rubharb
+tamarind|tamarin|tamerind
+kombucha|kombucca|kambucha|kumbucha
+yogurt|yougurt|yogert|yogart
+kimchi|kimche|kimchee pickle
+pickle|pickel|pickels|dill pickel
+cranberry|cranbery|cranberrys juice
+sour cream|sower cream|sour creme
+raspberry|rasberry
+salt and vinegar crisps|salt and vinegar potato chips
+lemon water|lemon lime|lemon and lime|lemon lime drink
 
 [drop]
-
-[show]
+sourdough starter|yeast

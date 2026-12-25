@@ -75,11 +75,6 @@ charlotte bobcats
 Cincinnati Royals
 Toronto Huskies
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-# None: every hand-written answer is a team playing today, and all of them are on the said list.
-
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -130,8 +125,8 @@ pistons|fort wayne pistons
 # 3. Teams of the past with a nickname of their own, from the first seasons in 1946 on.
 washington bullets|baltimore bullets|capital bullets
 charlotte bobcats|bobcats
-Cincinnati Royals|rochester royals
-Tri-Cities Blackhawks
+Cincinnati Royals|rochester royals|royals
+Tri-Cities Blackhawks|blackhawks
 Chicago Packers
 Chicago Zephyrs
 Toronto Huskies
@@ -149,6 +144,16 @@ Anderson Packers
 knicks|nyk|knickerbockers|new york knickerbockers
 Sheboygan Red Skins
 Waterloo Hawks
+lakers|los angeles|la
+knicks|nicks
+grizzlies|griz
+cavaliers|cavilers
+kings|sac kings
+Buffalo Braves|braves
+Washington Bullets|capitol bullets
+Syracuse Nationals|nationals|nats
+mavericks|mavrics
+raptors|dinos
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

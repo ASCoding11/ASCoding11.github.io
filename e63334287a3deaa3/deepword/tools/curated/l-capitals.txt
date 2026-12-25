@@ -222,18 +222,6 @@ bishkek
 ngerulmud
 belmopan
 
-[deep]
-# Nothing to write: every hand-written capital of weight 3 or more is on the said list, and the deep ones have
-# weight 1 or 2, so they are deep because no said line names them. By region: Niamey, N'Djamena, Gaborone, Asmara,
-# Yaounde, Bangui, Banjul, Bissau, Brazzaville, Bujumbura, Gitega, Conakry, Yamoussoukro, Abidjan, Lome,
-# Porto-Novo, Cotonou, Nouakchott, Libreville, Ciudad de la Paz, Sao Tome, Praia, Moroni, Victoria, Port
-# Louis, Mbabane, Lobamba, Maseru, Lilongwe, Bloemfontein, Hargeisa - Thimphu, Male, Naypyidaw, Vientiane, Bandar
-# Seri Begawan, Dili, Putrajaya, Manama, Aden, Ramallah, East Jerusalem, Bishkek, Dushanbe, Ashgabat - Podgorica,
-# Chisinau, Pristina, Vaduz, Andorra la Vella, San Marino, Douglas, Torshavn, Mariehamn, Gibraltar, Saint Helier,
-# Saint Peter Port - Belmopan, Paramaribo, Georgetown, Sucre, Basseterre, Bridgetown, Castries, Kingstown, St.
-# George's, Roseau, St. John's, Port of Spain and the territory capitals - Ngerulmud, Majuro, Palikir, Tarawa,
-# Funafuti, Yaren, Honiara, Port Vila, Nuku'alofa, Apia and the Pacific territory capitals.
-
 [add]
 # ---- capitals the list was missing
 # A second capital, or the place the government really sits.
@@ -488,6 +476,10 @@ North Nicosia|northern nicosia
 The Bottom
 Tifariti
 Buka
+Kyiv|keiv|kyev
+Kabul|kabool
+Lilongwe|lilongway
+Funafuti|funafooti
 
 [drop]
 # No answer is dropped. These are spellings that came with the data and are not a name of the city (see the rule
