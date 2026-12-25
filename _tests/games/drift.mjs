@@ -10,6 +10,7 @@ const RACE = 'a race is all its laps, the place you take pays, the first win pay
 const GARAGE = 'every step of a part costs its price and the car gets quicker, a look is tried on first, and both stay';
 const STREAK = 'the Daily slide counts days in a row: each pays more, short of the target it is not done, and a missed day starts again';
 const CHAIN = 'swapping sides raises the multiplier, a hard knock loses the chain, and in a free drift every slide you bank pays';
+const DONE = 'Done stays in view in Settings on a short window, and a message never covers it';
 // the race goes on, without its pictures, until you have this many laps behind you or it is over
 const laps = (t, n) => t.eval(n => { const r = DBG.G.race; for (let i = 0; i < 120 * 900 && r.phase !== 'end' && r.me.n0 < n; i++) { r.ev.length = 0; r.step({ steer: 0, thr: 0, brk: 0, hb: 0 }); } return [r.me.n0, r.phase]; }, n);
 // to the results of a race; slides, clean passes and a clean race pay a little each, so they are left out. The credits it brought
@@ -49,6 +50,12 @@ export default {
         for (let s = 45; s < E.len - 45; s += 3) for (const f of [-0.95, -0.6, -0.3, 0, 0.3, 0.6, 0.95]) { E.at(E.s0 + s, f * E.W[Math.floor(s / E.ds) % E.n], O); ray.set(new THREE.Vector3(O.x, O.y + 2.6, O.z), new THREE.Vector3(0, -1, 0)); ray.far = 2.2; if (ray.intersectObjects(ms, false).length) hit.add(Math.round(O.x) + ',' + Math.round(O.z)); } return [...hit]; }), [], 'places on the Overflow Lot race road with something standing on them');
       await t.key('Escape'); await t.press('#pQuit'); await drive(t, 'race', 'city'); const far = await t.eval(() => { const c = DBG.G.c; Object.assign(c, { x: -85.3, z: -75.3, h: 3.57, vx: 0, vz: 0, v: 0, w: 0 }); c.px = c.x; c.pz = c.z; c.ph = c.h; DBG.G.snap = true; DBG.tick(1 / 60); const p = DBG.cam.position; return [p.x, p.z]; });
       t.check(!(Math.abs(far[0] + 63) < 20 && Math.abs(far[1] + 63) < 20), 'the camera is inside the tower at ' + far.map(Math.round));
+    },
+    [DONE]: async t => {
+      if (!t.touch) await t.page.setViewportSize({ width: 1280, height: 660 });
+      await t.press('#setBtn'); await t.eval(() => { document.querySelector('#sUnlR').hidden = false; document.querySelector('#set .box').scrollTop = 0; const m = document.querySelector('#toast'); m.textContent = 'Low graphics are on, to keep it smooth. Change it in Settings.'; m.hidden = false; });
+      const at = () => t.eval(() => { const b = document.querySelector('#setX'), r = b.getBoundingClientRect(), m = document.querySelector('#toast'), q = m.getBoundingClientRect(); return [r.top >= 0 && r.bottom <= innerHeight && !m.hidden, document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b, q.bottom > r.top && q.top < r.bottom]; });
+      t.same(await at(), [true, true, false], 'Done is on the screen, takes the click, and has a message over it'); await t.press('#setX'); t.check(!await t.seen('#set'), 'Done does not close Settings');
     },
     [RACE]: async t => {
       await t.press('#mDrive'); await t.press('#modeSeg [data-v=race]'); const n = +(await t.text('[data-p=lot] .lp')).match(/\d+/)[0]; t.check(n > 1 && !await t.seen('[data-p=lot] .pos'), 'the card shows a place before the first race'); await t.press('[data-p=lot]'); await t.needs(go, 9000, 'the race never started'); const front = m => t.eval(m => { const r = DBG.G.race; r.cars.forEach(e => { e.run -= (e.me ? m : m + 2) * r.env.len; }); }, m);
@@ -92,6 +99,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'Done is below the edge of a short window', file: 'index.html', find: '.box>.acts{position:sticky;', put: '.box>.acts{', test: DONE },
+    { name: 'a message covers Done', file: 'index.html', find: '.dlg:not([hidden])~#toast{', put: '.dlg.none~#toast{', test: DONE },
     { name: 'banking adds nothing', file: 'js/core.js', find: 'S.total += p;', put: '', test: 'a slide only counts once you straighten up, and going back to the road loses it' },
     { name: 'going back to the road banks the chain', file: 'js/game.js', find: "if (G.S.chain) DR.lose(G.S, 'reset');", put: 'if (G.S.chain) DR.bank(G.S);', test: 'a slide only counts once you straighten up, and going back to the road loses it' },
     { name: 'a medal pays every time', file: 'js/game.js', find: 'if (h && !b.g[i])', put: 'if (h)', test: 'two minutes end a run, a medal pays once, and the best is kept' },
