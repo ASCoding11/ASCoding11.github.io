@@ -130,7 +130,8 @@ three bones are one of each.
 **To dig:** tap or hold the rock (or arrows and WASD) and the little digger goes there, round boulders, slowly
 through stone, and a crackling rock blows a hole; nobody shows where the bone's seven pieces are, but the lamp gets
 warmer the nearer you are (`D.DIG.lamp`), and "Right beside it!" means one of the four squares next to the digger,
-which light up.
+which light up. In the mine and in the dig a letter with Cmd or Ctrl is left to the browser, and Cmd lets go
+of a held key (`T.combo`, `T.cmdKey` in `tycoon.js`).
 
 **To clean:** the bone sits in a block of sand and slower mud; hold and rub, and a brush follows the finger, never
 faster than `D.DIG.clean.speed`; hard lumps want three taps, a glowing one blows its surroundings clean, and each of

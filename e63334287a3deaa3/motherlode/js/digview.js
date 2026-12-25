@@ -255,6 +255,7 @@
     api.key = function (e) { if (e.key === 'Escape') { api.close(); return true; } var k = KEY[e.key], jb = dig().now(); if (jb && jb.job !== 'dig' && !win) { var on2 = document.activeElement; if (e.key === 'Enter' || e.key === ' ') { if (on2 && on2.tagName === 'BUTTON') return false; k = 'do'; } if (!k) return false; if (on2 !== el) el.focus({ preventScroll: true }); if (!e.repeat) jv.key(k); return true; } if (!k) return false; if (!e.repeat && !win) { keys = keys.filter(function (x) { return x !== k; }); keys.push(k); goal = null; if (dig().now()) { var m = dig().digger(); dig().go(m.x + k[0], m.y + k[1]); if (!dig().going()) no = 1; } } return true; };
     addEventListener('keyup', function (e) { var k = KEY[e.key]; if (k) jv.key(null); if (k) keys = keys.filter(function (x) { return x[0] !== k[0] || x[1] !== k[1]; }); });
     addEventListener('blur', function () { keys = []; down = false; jv.key(null); jv.up(true); });
+    window.Tycoon.cmdKey(function () { keys = []; jv.key(null); });
 
     var back = null;
     api.open = function () {

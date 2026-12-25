@@ -490,7 +490,8 @@ at the top, so you always see your character.
   ad, was neither free nor worth it.) The welcome card's "Watch ad: +25%" (`#wAd`, always after "Collect" and
   smaller) shows only when `TycoonAds.ready('away')`, grants a quarter of the away amount (`TycoonAds.AWAY`) through
   `core.grant(amount, 'ad')` and hides. On `tycoon:ad` with `playing`, the game pauses (no steps), mutes and drops
-  input. The keyboard is ignored while `TycoonAds.isOpen()`.
+  input. The keyboard is ignored while `TycoonAds.isOpen()`. A letter with Cmd or Ctrl is left to the
+  browser, and Cmd lets go of every held key (`T.combo`, `T.cmdKey` in `tycoon.js`).
 - **Tests.** `node e63334287a3deaa3/heartwood/test.js` runs 150 tests. They cover:
   - over the river (the way there, seeds, which planting brings a new kind, chopping, every level of the log run,
     time away, a new camp, broken saves) and choosing the next big order (the four sorts, late ones, friends and
