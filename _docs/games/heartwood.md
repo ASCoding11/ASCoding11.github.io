@@ -304,7 +304,14 @@ at the top, so you always see your character.
   bubble over the front customer only (the item and a plank-shaped swatch in the wood's colour, with no number: the
   order size stays hidden and a customer happily buys whatever you have of it, up to their order, so handing over 3
   when they'd take 6 never looks like a failed sale). They take any wood after 4 s without it and switch to the
-  other item after 12 s. Standing on the "Serve" spot serves the front customer one at a time: a ring fills (1 s ×
+  other item after 12 s (`patience`), or after 4 s when you serve them yourself. They start to make up their mind
+  while they stand in line, so they know what they'll take at the front. Until 25 December 2026 each one only began at
+  the front: with a cashier the line stood still for 80% of the time beside a full shelf, so a better till or more
+  customers changed nothing (23 customers in three minutes, now 72 to 81), and the first armful of furniture met a
+  line that had all come for planks. A shorter `patience` sells a little more still, but then following the arrow late
+  in a camp pays hardly more than standing about, so leave it. The workshop opens with 6 pieces made
+  (`D.SHOP.opening`). None of this moves the days the new woods come on.
+  Standing on the "Serve" spot serves the front customer one at a time: a ring fills (1 s ×
   0.9 per Serving speed level), the items fly into their arms from your stack (first) or the stock shelf, coins fly
   from the customer to the register with a till sound and the cash goes on the counter (your own sales float a small
   amount; the cashier's don't), and they walk back down the road carrying their wood. Stepping off pauses it. With
