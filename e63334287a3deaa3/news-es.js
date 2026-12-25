@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Melon Merge: how to drop, in full": "Melon Merge: cómo soltar, completo",
+    "Melon Merge": "Melon Merge",
+    "On phones the first tip shows whole in Spanish: drag to aim, lift your finger to drop.": "En el teléfono, la primera pista se ve entera en español: arrastra para apuntar, levanta el dedo para soltar.",
     "Boostball: the menu in Spanish fits": "Boostball: el menú en español cabe entero",
     "Boostball": "Boostball",
     "Training, Free play and Tutorial show their whole name on every phone, in Spanish too.": "Entrenamiento, Juego libre y Tutorial muestran su nombre completo en cualquier teléfono, también en español.",
