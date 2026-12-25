@@ -1,5 +1,6 @@
 // Say Squish! with friends: real browser windows in one room, over the real sign-in and relay. In parts, two at a time side by side:
 //   python3 -m http.server 8962 (repo root), then NODE_PATH=$(npm root -g) node e63334287a3deaa3/say-squish/tests/online.js play|late|away|again|full|direct|down
+// DESK=1 plays it in computer windows instead of phones.
 // play: two phones, a whole round, the same photos and points on both, and the runner leaves. late: someone joins in the middle, reloads, and comes back to the same seat.
 // away: the runner's page is put away and comes back, then its line goes silent for six seconds. again: three phones to the last page, back to the room, and a second show.
 // full: eight phones play a round, the ninth is turned away. direct: the site's off switch for the relay
@@ -10,7 +11,7 @@ const until = async (p, f, name, ms, a) => { const t = Date.now(); try { await p
 (async () => {
   const b = await chromium.launch(PROXY ? { proxy: { server: PROXY, bypass: 'localhost,127.0.0.1' } } : {});
   async function phone(name, o = {}) {
-    const x = o.ctx || await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true, ignoreHTTPSErrors: true });
+    const x = o.ctx || await b.newContext(Object.assign({ ignoreHTTPSErrors: true }, process.env.DESK ? { viewport: { width: 1200, height: 800 } } : { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }));
     if (!o.ctx) await x.addInitScript(light => {
       // __hide: the page is put away as a phone does it: no frames, a timer a second, and it is told. __cut: the line goes silent without closing; everything is delivered when it is back
       let hidden = false, cut = false; const raf = window.requestAnimationFrame.bind(window), late = [], waiting = []; Object.defineProperty(document, 'hidden', { get: () => hidden }); window.__hide = v => { hidden = v; document.dispatchEvent(new Event('visibilitychange')); if (!v) waiting.splice(0).forEach(f => raf(f)); };
