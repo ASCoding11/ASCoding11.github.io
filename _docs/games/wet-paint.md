@@ -576,3 +576,20 @@ real ones in the public domain (`CREDITS.md`).
   balance, solo and with friends, has been tried with scripted players only, never with real people. `WP.viewer` is
   exposed on the three character pages for tests (base body: `figs()`, `shape`, `set(key, value)`, `anim(name)`,
   `shown()`, renderer).
+
+## Phones and interruptions (24 December 2026)
+
+- **Small screens.** The rules for a low screen (520 px and less) need `orientation:landscape` too: the smallest phones
+  held upright are as low, and got the sideways layout in 320 px. Keep that when you add one.
+- **The stick** walks at any push inside its ring and runs only past 70 px (`RUNS_AT` in `js/museum.js`; the knob turns
+  yellow): before, a full push was a run, and running is what guards hear. A thumb that lands near the edge of the glass
+  has less room that way, so its push counts for more there, up to twice as much.
+- **Alone on a phone** the crowd hides you from 2.65 m instead of 2.1 m (`inCrowd()` in `js/heist.js`), because a phone
+  shows 32 visitors and not 58; online everybody has the same rule. On the first, mild level running twice brings a guard
+  to look but does not make them all wary.
+- **Leaving the page:** a round alone waits behind the map (`away()`), sound stops, and every key and thumb is let go. An
+  online round goes on. If the phone took the graphics and has not given them back after six seconds of somebody looking,
+  a card offers Reload (`#glost`).
+- The notch: `--il` and `--ir` are read by `js/museum.js` (`view.in`), so marks at the edge stay clear of it.
+- `tests/phone.js [upright|stick|notch|away|mild]` checks all of this; `PHONE=1 node tests/painters.js` plays rounds with a
+  phone's crowd.

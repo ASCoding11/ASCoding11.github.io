@@ -273,7 +273,8 @@
     function wall(x, z) { var c = MAP.cj(z) * MAP.W + MAP.ci(x); return MAP.kind[c] === 1 || MAP.high[c] > 1.25; }
     function line(x, z, tx, tz) { if (doors.cut(x, z, tx, tz)) return false; var dx = tx - x, dz = tz - z, n = Math.ceil(Math.sqrt(dx * dx + dz * dz) / 0.16), i; for (i = 2; i < n - 1; i++) if (wall(x + dx * i / n, z + dz * i / n)) return false; return true; }
     function sees(p, x, z, far, half) { var dx = x - p.x, dz = z - p.z, d = Math.sqrt(dx * dx + dz * dz); if (d > far) return 0; if (Math.abs(wrap(Math.atan2(dx, dz) - p.yaw)) > half && d > 0.9) return 0; return line(p.x, p.z, x, z) ? clamp(1.2 - d / far, 0.2, 1) : 0; }
-    function inCrowd() { var i, p, n = 0, dx, dz; if (act || side === 'guard' || o.speed() > 2) return false; for (i = 0; i < crowd.people.length; i++) { p = crowd.people[i]; if (p.guard || p.gone) continue; dx = p.x - pos.x; dz = p.z - pos.z; if (dx * dx + dz * dz < 4.4 && line(p.x, p.z, pos.x, pos.z)) n++; } return n > 1; }
+    // (2.1 m; alone on a phone 2.65 m: with 32 visitors where a computer has 58, two of them stood that close to each other three times less often)
+    function inCrowd() { var i, p, n = 0, dx, dz; if (act || side === 'guard' || o.speed() > 2) return false; for (i = 0; i < crowd.people.length; i++) { p = crowd.people[i]; if (p.guard || p.gone) continue; dx = p.x - pos.x; dz = p.z - pos.z; if (dx * dx + dz * dz < (o.few && !net ? 7 : 4.4) && line(p.x, p.z, pos.x, pos.z)) n++; } return n > 1; }
 
     // ------------------------------------------------------------------ guards off their rounds
     function go(g, tx, tz, speed, dt, kind) {                 // towards (tx, tz): straight if the floor is clear, round things if not. Returns how far there is to go, as the crow flies
@@ -369,8 +370,8 @@
     function noisy(dt) {
       var ears = rules.hear || 0, new_ = !ears && saved.thiefRounds > CALM; if ((!ears && !new_) || net || side !== 'thief') return; if (o.speed() <= 2.3 || heat > 0 || crowd.wild > 0 || job.pen || slip > 0 || outside()) { dashed = Math.max(0, dashed - dt); return; }
       dashed += dt; if (dashed < 0.6 || job.time < hush) return; var R = o.room(), g = guards.filter(function (g) { if (g.p.gone || (g.mode !== 'round' && g.mode !== 'look')) return false; var Q = MAP.at(g.p.x, g.p.z), here = !!Q && !!R && Q.id === R.id; return new_ ? here : g.sees || (near(g) < ears * ears && (here || line(g.p.x, g.p.z, pos.x, pos.z))); }).sort(function (a, b) { return near(a) - near(b); })[0]; if (!g) return;
-      loud++; dashed = 0; hush = job.time + 7; set(g, 'look'); g.wait = 0; g.why = 'No running in here'; g.at = { x: pos.x, z: pos.z }; g.heard = job.time + 7; g.sus = Math.max(g.sus, Math.min(0.85, 0.3 + 0.15 * loud)); WP.sound.play('look'); if (loud === 2) wary = true;
-      toast(loud === 1 ? 'A guard heard you run and comes to look. Walk!' : loud === 2 ? 'They heard you run again. Now they know your face.' : 'They heard you run!', true); hud();
+      loud++; dashed = 0; hush = job.time + 7; set(g, 'look'); g.wait = 0; g.why = 'No running in here'; g.at = { x: pos.x, z: pos.z }; g.heard = job.time + 7; g.sus = Math.max(g.sus, Math.min(0.85, 0.3 + 0.15 * loud)); WP.sound.play('look'); if (loud === 2 && !rules.mild) wary = true;
+      toast(loud === 1 || (loud === 2 && rules.mild) ? 'A guard heard you run and comes to look. Walk!' : loud === 2 ? 'They heard you run again. Now they know your face.' : 'They heard you run!', true); hud();
     }
     function search(g, dt) {                             // from stop to stop
       var p = g.p, q = g.stops[0], d; if (!q || (heat <= 0 && !q.fake)) { set(g, 'round'); return; }
@@ -647,7 +648,7 @@
         s = Math.min(3, stage()); n = count(3); rest = !net && n + count(4) < 3; hurry = wary || heat > 0 || job.fakes.some(function (f) { return f.k > 0 || f.noticed; }); k = target(); w = s === 1 || s === 3 ? null : k && k.step === s ? k : aimW && aimW.step === s && job.wanted.indexOf(aimW) >= 0 ? aimW : nearest(s);
         t = ['Go and sketch this', 'Paint your copies', 'Hang your fake here', rest ? hurry ? n > 1 ? 'Take them outside' : 'Take it outside' : n > 1 ? 'Bank them, or go on' : 'Bank it, or go on' : 'Get out!'][s]; sub = s === 1 ? (touch ? 'Tap the brush when no guard is near.' : 'Press F when no guard is near.') : s === 3 ? rest ? hurry ? 'Follow the arrows, then come back for the rest.' : count(0) ? 'The arrows lead to the next painting.' : 'Or paint the next one in a quiet corner.' : 'Follow the arrows to the front steps.' : ''; pic = STEPS[s === 3 ? 3 : s][0];
       }
-      aimW = w; key = s + t + (!thief && (job.heard || spots.length || at) ? sub + wearing() : '') + (w ? w.id : call ? call.room + call.till : '') + L.get();
+      aimW = w; key = s + t + (!thief && (job.heard || spots.length || at) ? sub + wearing() : '') + (w ? w.id : call ? call.room + call.till : '') + touch + L.get();
       if (key !== aimKey) {
         aimKey = key; say(aimT, t); aimS.textContent = (!thief && call && call.fled ? L.t(call.fled) + ' \u2192 ' : '') + L.t(w ? MAP.room[w.p.room].name : sub) + (!thief && job.heard && call && !call.fled ? ' \u00b7 ' + L.t('Look for') + ': ' + wearing() : ''); aimN.textContent = thief && !job.pen && s < 4 ? L.t('Step {n} of 4').replace('{n}', s + 1) : ''; while (aimPic.firstChild) aimPic.removeChild(aimPic.firstChild);
         if (w) { if (!w.goal) w.goal = thumb(w.id, 72, 72); aimPic.appendChild(w.goal); } else aimPic.appendChild(icon(pic)); aimPic.classList.toggle('sym', !w); aimEl.classList.remove('new'); void aimEl.offsetWidth; aimEl.classList.add('new');
@@ -681,7 +682,7 @@
     var mark = { x: 0, y: 0 };
     function pin(b, p, size, up) {
       var cam = o.camera, x, y, off, a; V.set(p.x, up || 1.95, p.z).applyMatrix4(cam.matrixWorldInverse); off = V.z > -0.2; V.applyMatrix4(cam.projectionMatrix); x = V.x; y = -V.y; if (off) { x = -x; y = 1; }
-      off = off || Math.abs(x) > 0.94 || y < -0.9 || y > 0.9; if (off) { a = Math.max(Math.abs(x) / 0.9, Math.abs(y) / 0.62, 1e-6); x /= a; y /= a; }
+      off = off || Math.abs(x) > 0.94 || y < -0.9 || y > 0.9; if (off) { a = Math.max(Math.abs(x) / Math.min(0.9, 1 - 2 * ((o.view.in || 0) + 24) / o.view.w), Math.abs(y) / 0.62, 1e-6); x /= a; y /= a; }
       a = 24 * size; mark.x = (x + 1) * o.view.w / 2; mark.y = (y + 1) * o.view.h / 2; var wide = a, tall = a;
       if (b.classList.contains('tag')) { if (!b.__wide) b.__wide = b.offsetWidth / 2; wide = Math.max(a, b.__wide * size); tall = 14 * size; mark.x = clamp(mark.x, wide + 6, o.view.w - wide - 6); }        // a friend's name (js/online.js)
       WP.keep(mark, wide, tall, wide, tall + (b.__far ? 26 : 0), !off, WP.keep.pin);
