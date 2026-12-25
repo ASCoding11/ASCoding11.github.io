@@ -64,6 +64,8 @@
   function obPath(s, b, f) { s.beginPath(); for (let k = 0; k < 4; k++) { const lx = (k === 1 || k === 2 ? 1 : -1) * b.hx, lz = (k < 2 ? -1 : 1) * b.hz;
     const x = f(b.ox + b.oc * lx + b.os * lz), z = f(b.oz - b.os * lx + b.oc * lz); if (k) s.lineTo(x, z); else s.moveTo(x, z); } s.closePath(); }
   const MAPR = 76, ms = (v, N) => (v + MAPR) / (2 * MAPR) * N, INK = '#3a3326';
+  /* the map is drawn 640 wide and shown as small as 180 on a phone: its letters are as much bigger, so they never come out under about 11 px */
+  let mapK = 1; const mapFit = () => { const w = document.getElementById('h-mapc').clientWidth || 640, k = MO.touch ? MO.clamp(11 / 15 * 640 / w, 1, 2.6) : 1; if (Math.abs(k - mapK) > 0.05) { mapK = k; mapStatic = null; } };
   function mapBase(N) {
     const cv = document.createElement('canvas'); cv.width = cv.height = N; const s = cv.getContext('2d'), G = 304, im = s.createImageData(G, G), d = im.data;
     for (let j = 0; j < G; j++) for (let i = 0; i < G; i++) { const g = MO.ground.at((i + 0.5) / G * 2 * MAPR - MAPR, (j + 0.5) / G * 2 * MAPR - MAPR), o = (j * G + i) * 4;
@@ -78,23 +80,23 @@
       if (b.thin) { s.strokeStyle = '#4b4b4b'; s.setLineDash([3, 3]); if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.stroke(); } else s.strokeRect(x0, z0, Math.max(1, x1 - x0), Math.max(1, z1 - z0)); s.setLineDash([]); continue; }
       s.fillStyle = col[b.tag] || (b.maxY > 2.2 ? '#5d574d' : b.maxY < 0.5 ? '#a39b8a' : '#857d6f'); s.globalAlpha = b.soft ? 0.5 : 0.92; if (b.ob) { obPath(s, b, (v) => ms(v, N)); s.fill(); } else s.fillRect(x0, z0, Math.max(1.5, x1 - x0), Math.max(1.5, z1 - z0)); s.globalAlpha = 1; }
     // place names, with a paper-coloured halo so they read over walls and hedges
-    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 15px ' + SMALL; s.lineJoin = 'round';
-    for (const n of MO.missions.current.mapNotes || []) { const x = ms(n[0], N), y = ms(n[1], N), t = MO.T(n[2]); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
+    s.textAlign = 'center'; s.textBaseline = 'middle'; s.font = '600 ' + Math.round(15 * mapK) + 'px ' + SMALL; s.lineJoin = 'round'; const put = [];
+    for (const n of MO.missions.current.mapNotes || []) { const t = MO.T(n[2]), hw = s.measureText(t).width / 2, x = MO.clamp(ms(n[0], N), hw + 6, N - hw - 6), y = ms(n[1], N); if (mapK > 1.2 && put.some((q) => Math.abs(q.x - x) < q.hw + hw && Math.abs(q.y - y) < 15 * mapK)) continue; put.push({ x: x, y: y, hw: hw }); s.strokeStyle = 'rgba(226,219,202,.9)'; s.lineWidth = 4; s.strokeText(t, x, y); s.fillStyle = INK; s.fillText(t, x, y); }
     s.textBaseline = 'alphabetic';
     // frame, north, and a 20 m scale bar
     s.strokeStyle = INK; s.lineWidth = 2; s.strokeRect(1, 1, N - 2, N - 2);
-    s.fillStyle = INK; s.font = '22px "Black Ops One", Impact, sans-serif'; s.fillText('N', N / 2, 26);
+    s.fillStyle = INK; s.font = Math.round(Math.max(22, 15 * mapK)) + 'px "Black Ops One", Impact, sans-serif'; s.fillText('N', N / 2, 26);
     s.beginPath(); s.moveTo(N / 2, 30); s.lineTo(N / 2 - 5, 40); s.lineTo(N / 2 + 5, 40); s.closePath(); s.fill();
     const bar = 20 / (2 * MAPR) * N, bx = 16, by = N - 16; s.lineWidth = 2; s.beginPath(); s.moveTo(bx, by - 5); s.lineTo(bx, by); s.lineTo(bx + bar, by); s.lineTo(bx + bar, by - 5); s.stroke();
-    s.font = '600 13px ' + SMALL; s.textAlign = 'left'; s.fillText('20 m', bx + bar + 6, by + 1);
+    s.font = '600 ' + Math.round(13 * mapK) + 'px ' + SMALL; s.textAlign = 'left'; s.fillText('20 m', bx + bar + 6, by + 1);
     return cv;
   }
   function drawMap() {
     const c = document.getElementById('h-mapc'), N = 640; if (c.width !== N) { c.width = N; c.height = N; }
-    const g = c.getContext('2d'); if (!mapStatic) mapStatic = mapBase(N);
+    const g = c.getContext('2d'); mapFit(); if (!mapStatic) mapStatic = mapBase(N);
     g.drawImage(mapStatic, 0, 0);
-    g.textAlign = 'center'; g.font = '600 15px ' + UI; g.lineJoin = 'round';
-    const label = (t, x, y, colr) => { g.strokeStyle = 'rgba(226,219,202,.9)'; g.lineWidth = 4; g.strokeText(t, x, y); g.fillStyle = colr; g.fillText(t, x, y); };
+    g.textAlign = 'center'; g.font = '600 ' + Math.round(15 * Math.min(2.2, mapK)) + 'px ' + UI; g.lineJoin = 'round';
+    const label = (t, x, y, colr) => { const hw = g.measureText(t).width / 2; x = MO.clamp(x, hw + 6, N - hw - 6); if (y < 15 * mapK) y += 15 * mapK + 24; g.strokeStyle = 'rgba(226,219,202,.9)'; g.lineWidth = 4; g.strokeText(t, x, y); g.fillStyle = colr; g.fillText(t, x, y); };
     if (!MO.mp) for (const t of MO.level.targets) { if (t.hidden && t.hidden(MO.mission)) continue; const x = ms(t.x, N), y = ms(t.z, N), done = t.destroyed, opt = t.optional && !done;
       g.strokeStyle = done ? '#77726a' : opt ? '#8a5a2a' : '#b3261e'; g.lineWidth = 3; g.beginPath(); g.moveTo(x - 7, y - 7); g.lineTo(x + 7, y + 7); g.moveTo(x + 7, y - 7); g.lineTo(x - 7, y + 7); g.stroke();
       label(MO.T(t.label), x, y - 11, done ? '#77726a' : '#7a1610'); }
@@ -107,7 +109,7 @@
   H.resetMap = () => { mapStatic = null; };
   function mapKey() {       // the line under the map: what the marks mean and how to close it
     const k = document.getElementById('h-mapk'), part = (cls, text) => { const s = document.createElement('span'), i = document.createElement('i'); i.className = cls; s.appendChild(i); s.appendChild(document.createTextNode(text)); return s; };
-    k.textContent = ''; if (!MO.mp) { k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); } k.appendChild(part('mk-y', MO.T('You'))); k.appendChild(part('mk-p', MO.T('Ping')));
+    k.textContent = ''; if (!MO.mp) { k.appendChild(part('mk-t', MO.T('Target'))); k.appendChild(part('mk-e', MO.T('Way out'))); } k.appendChild(part('mk-y', MO.T('You'))); if (!MO.touch) k.appendChild(part('mk-p', MO.T('Ping')));      // (nothing on a phone can ping)
     const cl = document.createElement('span'); cl.className = 'mk-c'; cl.textContent = MO.T(MO.touch ? 'Tap Map to close' : 'M to close'); k.appendChild(cl);
   }
   H.fuse = (t) => { const f = el['h-fuse']; if (t <= 0) { if (last.fu) { last.fu = ''; f.classList.remove('on'); } return; } const s = t.toFixed(1); if (last.fu !== s) { last.fu = s; f.textContent = s; f.classList.add('on'); } };
@@ -173,7 +175,7 @@
       if (!off && !radio && !quiet) hs.vis += dt;
       if (hs.vis >= 2.5 && !hs.counted) { hs.counted = true; seen[h.id] = Math.max(seen[h.id] || 0, 1); MO.store(); }
       if (h.did && d[h.did] && hs.doneAt < 0) hs.doneAt = hs.vis;
-      const end = off || radio || hs.vis >= hs.dur || (hs.doneAt >= 0 && hs.vis - hs.doneAt > 1);
+      const end = off || radio || (h.id === 'melee' && MO.touch && !c.near) || hs.vis >= hs.dur || (hs.doneAt >= 0 && hs.vis - hs.doneAt > 1);
       hintEl.classList.toggle('on', !end && !quiet);
       if (end) { hs.cur = null; hs.gap = 2.5; }
       return;

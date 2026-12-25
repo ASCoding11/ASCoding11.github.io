@@ -2050,3 +2050,9 @@ are clamped to the map and pushed out of solid boxes too (not ramps: each player
 those), so a corner cut between two updates, or a late update carried on, never draws (or lets you shoot) someone
 inside a wall. Shots are rays tested against every solid, ramp surface, the floor and the ceiling before players, so
 they can't pass through walls or builds.
+
+**Small phones (24 December 2026).** The low-screen HUD rules need `orientation:landscape`: the smallest phones held upright are as low. Upright, Hold
+sits under Aim: it lay under Nade, so planting a charge could throw a grenade. The map's words are scaled with the map and
+skipped where two would lie over each other.
+Switching language changes the words on the screen at once, in a versus game too (`MP.relang`). `tests/phone.js buttons`
+looks at the buttons on ten phone shapes in both languages, and at the size of the map's words.
