@@ -4,7 +4,7 @@
 
 Arjun's plan (December 2026) to give every game with computer-controlled characters bots that decide well: a behavior
 tree outside, utility scoring inside (the `ai-behavior-trees-utility-ai` skill), as Hunger Trials gets first. Each game
-is its own project with its own team of ten agents (the `agent-team` skill) and its own pull request.
+is its own project with its own team (the `agent-team` skill, which says how big) and its own pull request.
 
 **What every game's bots should do:** pick sensible targets, know only what a player in their place could know, choose
 between the few things that make sense in that game (press or hold back, attack or defend, risk or safety) and stay
