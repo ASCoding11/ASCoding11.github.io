@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Trivium opens faster on slow phones",
+  "tags": [
+    "Trivium"
+  ],
+  "items": [
+    "The menu shows right away on a slow connection instead of a blank screen",
+    "Tap Play today's ten while it loads and it starts as soon as it's ready"
+  ],
+  "es": {
+    "Trivium opens faster on slow phones": "Trivium se abre antes en móviles lentos",
+    "Trivium": "Trivium",
+    "The menu shows right away on a slow connection instead of a blank screen": "El menú aparece enseguida con mala conexión, en vez de una pantalla en blanco",
+    "Tap Play today's ten while it loads and it starts as soon as it's ready": "Toca Jugar las diez de hoy mientras carga y empieza en cuanto esté listo"
+  }
+}
