@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Tower Defense: a bigger island on sideways phones": "Tower Defense: una isla más grande en horizontal",
+    "Tower Defense": "Tower Defense",
+    "The card about the tower you picked no longer covers the tiles you build on.": "La tarjeta de la torre elegida ya no tapa las casillas donde construyes.",
+    "On small phones the island is about twice as big, so its tiles are easier to tap.": "En móviles pequeños la isla es casi el doble de grande, así que es más fácil tocar sus casillas.",
+    "Rimshot: the menus by controller too": "Rimshot: también los menús con el control",
+    "Rimshot": "Rimshot",
+    "The tips and How to play name the buttons on your own Xbox, PlayStation or Nintendo controller": "Las pistas y Cómo se juega nombran los botones de tu propio control de Xbox, PlayStation o Nintendo",
+    "The menus work with a controller too, and unplugging it pauses": "Los menús también se manejan con el control, y si se desconecta, el juego se pausa",
+    "On phones, a thumb that lands just beside the stick still moves you": "En el móvil, un pulgar que cae justo al lado de la palanca también te mueve",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Glidepuck: the menus by controller too": "Glidepuck: también los menús con el control",
     "Glidepuck": "Glidepuck",
     "On phones with a notch, the score no longer covers the top of the table, and the table stays clear of the home bar": "En móviles con muesca, el marcador ya no tapa la parte de arriba de la mesa, y la mesa no llega a la barra de inicio",

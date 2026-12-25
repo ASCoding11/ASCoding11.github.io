@@ -117,6 +117,16 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.210.1', title: 'Tower Defense: a bigger island on sideways phones', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The card about the tower you picked no longer covers the tiles you build on.',
+      'On small phones the island is about twice as big, so its tiles are easier to tap.']},
+    {date: '2026-12-24', version: '2.210', title: 'Rimshot: the menus by controller too', kind: 'feature',
+     tags: ['Rimshot'], items: [
+      'The tips and How to play name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'The menus work with a controller too, and unplugging it pauses',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
     {date: '2026-12-24', version: '2.209', title: 'Glidepuck: the menus by controller too', kind: 'feature',
      tags: ['Glidepuck'], items: [
       'On phones with a notch, the score no longer covers the top of the table, and the table stays clear of the home bar',
