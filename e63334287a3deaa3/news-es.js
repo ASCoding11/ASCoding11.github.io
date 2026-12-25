@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Turbo Trail: your best full run, in Spanish too": "Turbo Trail: tu mejor carrera completa, también en español",
+    "With the game in Spanish, the best time under Full run on the start screen now reads in Spanish.": "Con el juego en español, el mejor tiempo de la carrera completa en la pantalla de inicio ahora se lee en español.",
+    "Geometry Run: Spanish label for screen readers": "Geometry Run: etiqueta en español para lectores de pantalla",
+    "In Spanish, screen readers now name the Geometry Run stage in Spanish.": "En español, los lectores de pantalla ahora nombran el escenario de Geometry Run en español.",
     "Boostball in Spanish: goals, saves and quick chat": "Boostball en español: goles, atajadas y chat rápido",
     "In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.": "En español, la tarjeta de gol, los avisos del partido y el chat rápido ahora te hablan en español, aunque no hayas elegido un nombre.",
     "The controls list and the car colour labels are in Spanish too.": "La lista de controles y las etiquetas de los colores del auto también están en español.",
