@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Dark Splash's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dark Splash</title>
 <meta name="robots" content="index,follow">
@@ -289,16 +291,16 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 <div id="dim"></div><div id="vig"></div>
 <div id="hud" hidden>
   <div id="obj" class="hcard"><div class="rm" id="objRoom">Pillar Hall</div><div class="tx" id="objText">Cross quietly.</div></div>
-  <div id="clock" class="hcard"><span id="clockT">0:00</span><span class="cn" id="clockC">0 coins</span><button id="menuBtn" type="button" aria-label="Menu" data-pad-name="menu" data-no-ad-refresh>Esc</button></div>
+  <div id="clock" class="hcard"><span id="clockT" data-noi18n>0:00</span><span class="cn" id="clockC" data-noi18n>0 coins</span><button id="menuBtn" type="button" aria-label="Menu" data-pad-name="menu" data-no-ad-refresh>Esc</button></div>
   <div id="snaps" aria-label="Numbers you've snapped"></div>
-  <div id="team"></div>
+  <div id="team" data-noi18n></div>
   <div id="noise" class="hcard"><div class="lb"><span>Noise</span><b id="noiseLb">Silent</b></div><div class="bar"><i id="noiseBar"></i></div><div class="st"><span id="stanceN">Walking</span><b id="stanceV" class="s">silent</b></div></div>
   <div id="hotbar" role="toolbar" aria-label="Items"></div>
   <div id="cross"></div>
   <div id="prompt" class="hcard" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="#2bb3a8" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><span id="promptTx"></span></div>
-  <div id="chatlog" aria-live="polite"></div>
-  <div id="spec" class="hcard" hidden><b id="specT">You're down</b><small id="specS">A teammate can hold E next to you.</small><div class="rv"><i id="specRv"></i></div></div>
-  <div id="banner" class="hcard" hidden><h2 id="bannerH"></h2><p id="bannerP"></p></div>
+  <div id="chatlog" data-noi18n aria-live="polite"></div>
+  <div id="spec" class="hcard" hidden><b id="specT" data-noi18n>You're down</b><small id="specS" data-noi18n>A teammate can hold E next to you.</small><div class="rv"><i id="specRv"></i></div></div>
+  <div id="banner" class="hcard" hidden><h2 id="bannerH" data-noi18n></h2><p id="bannerP" data-noi18n></p></div>
   <div id="toast"></div>
   <div id="teach" class="hcard" aria-live="polite"></div>
   <div id="alarm" aria-live="assertive"></div>
@@ -343,7 +345,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
     <h2 id="partyH">Your party</h2>
     <p class="sub" id="partySub">Pick a difficulty and get ready. The run starts when everyone is ready.</p>
     <div class="seg" id="diffSeg" role="radiogroup" aria-label="Difficulty"></div>
-    <div class="plist" id="plist"></div>
+    <div class="plist" id="plist" data-noi18n></div>
     <p class="code" id="partyCode"></p>
     <div class="row"><button class="btn primary wide" id="readyBtn" type="button">Ready</button><button class="btn" id="inviteBtn" type="button">Copy invite</button><button class="btn" id="partyClose" type="button">Close</button></div>
     <p class="msg" id="partyMsg"></p>
@@ -1668,7 +1670,8 @@ const CURRENT_TEX = (() => { const t = canvasTex(128, 128, (g, w) => { g.clearRe
 const PLANK_TEX = (() => { const t = canvasTex(64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#c9c5b2' : '#35607a'; g.fillRect(0, i * 32, w, 32); } g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 4, h); g.fillRect(w - 4, 0, 4, h); grime(g, w, h, 'plank', 0.8); }); t.wrapT = THREE.RepeatWrapping; return t; })();
 // the signs name keys; on a phone they name the buttons (only the picture changes, every browser still builds the same level)
 const TOUCH_SIGN = [['WASD move · SPACE jump|CTRL creep (silent) · SHIFT run (louder)', 'Left thumb: move · JUMP|CREEP is silent · RUN is louder'], ['(hold SHIFT)', '(hold RUN)'], [' · Tab opens it too', '']];
-let keySigns = [];   // the signs of this level that name a key: drawn again when the player picks up a controller (padSigns)
+let keySigns = [];   // the signs of this level: drawn again when the player picks up a controller or changes the language (padSigns)
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
 function signWords(text) {
   text = String(text);
   if (PADS.on) { const n = PADS.name; return text.replace(TOUCH_SIGN[0][0], 'Left stick move · ' + n('a') + ' jump|' + n('b') + ' creep (silent) · ' + n('ls') + ' run (louder)').replace('(hold SHIFT)', '(' + n('ls') + ' to run)').replace('· Tab opens', '· ' + n('view') + ' opens').replace(/(press|tap) E/, 'press ' + n('x')); }
@@ -1677,10 +1680,11 @@ function signWords(text) {
 }
 let PADS = { on: false };   // the controller, once the page has loaded (PAD)
 function padSigns() { dirty = true; keySigns.forEach(s => { s.draw(s.t.image.getContext('2d'), s.t.image.width, s.t.image.height); s.t.needsUpdate = true; }); }
+document.addEventListener('backroom:lang', () => { padSigns(); G.teamKey = ''; if (G.V) renderTeam(); });
 function signTex(text, o) {
   o = o || {};
   const draw = (g, w, h) => {
-    const lines = signWords(text).split('|');
+    const lines = signWords(text).split('|').map(w => LT(w));
     g.fillStyle = o.bg || '#cfc9b2'; g.fillRect(0, 0, w, h);
     g.strokeStyle = o.edge || '#3b5a50'; g.lineWidth = 14; g.strokeRect(10, 10, w - 20, h - 20);
     if (!o.clean) grime(g, w, h, text, 0.7);
@@ -1689,7 +1693,7 @@ function signTex(text, o) {
     g.fillText(lines[0], w / 2, lines.length > 1 ? 92 : h / 2, w - 60);
     if (lines[1]) { g.font = '600 40px "IBM Plex Mono", Menlo, monospace'; g.fillStyle = o.ink2 || '#2c3d37'; g.fillText(lines[1], w / 2, 178, w - 60); }
   };
-  const t = canvasTex(1024, 256, draw); if (/WASD|SHIFT|Tab|(press|tap) E/.test(text)) keySigns.push({ t, draw }); return t;
+  const t = canvasTex(1024, 256, draw); keySigns.push({ t, draw }); return t;
 }
 function digitTex(n, d) {
   return canvasTex(128, 256, (g, w, h) => {
@@ -2800,7 +2804,7 @@ function renderParty() {
   [...seg.querySelectorAll('button')].forEach(b => b.onclick = () => { if (!G.host) return; G.S.df = +b.dataset.d; sfx('click'); renderParty(); hostPublish(true); });
   const ppl = partyPeople();
   $('plist').innerHTML = ppl.map(p => { const P = V.pl && V.pl[p.u]; const st = inRun && P ? ['In', 'Held', 'Down', 'Out'][P.st] : !G.online ? 'Solo' : p.rd ? 'Ready' : 'Not ready';
-    return '<div><i style="background:' + p.c + '"></i>' + esc(p.n) + (p.me ? ' (you)' : '') + (p.u === G.hostUid ? ' · host' : '') + '<small class="' + (p.rd || (inRun && P && P.st === 0) ? 'ok' : '') + '">' + st + '</small></div>'; }).join('');
+    return '<div><i style="background:' + p.c + '"></i>' + esc(p.n) + (p.me ? ' ' + LT('(you)') : '') + (p.u === G.hostUid ? ' · ' + LT('host') : '') + '<small class="' + (p.rd || (inRun && P && P.st === 0) ? 'ok' : '') + '">' + LT(st) + '</small></div>'; }).join('');
   $('partyCode').innerHTML = G.online ? 'Room code <b>' + esc(G.room.replace(/^hp-/, '')) + '</b> · ' + ppl.length + '/' + MAX_ROOM : 'Solo run · play in a room code to bring friends (up to ' + MAX_ROOM + ')';
   $('readyBtn').hidden = inRun; $('inviteBtn').hidden = !G.online;
   $('readyBtn').textContent = !G.online ? 'Start run' : G.ready ? 'Not ready' : 'Ready';
@@ -2896,7 +2900,7 @@ function showResult() {
   $('resH').textContent = 'YOU ESCAPED';
   $('resSub').textContent = DIFFS[V.df].n + ' · seed ' + (V.seed % 100000) + (G.online ? ' · room ' + G.room.replace(/^hp-/, '') : '');
   $('resTime').textContent = fmtT(V.endT); $('resCoins').textContent = me.coins; $('resRooms').textContent = Math.min(9, V.cleared) + '/9';
-  $('resTeam').innerHTML = Object.keys(V.pl).filter(u => !V.pl[u].gone).map(u => { const P = V.pl[u]; return '<div><span style="color:' + (u === myUid() ? 'var(--teal)' : '#fff') + '">' + esc(P.n) + '</span><small>' + P.revives + ' rescue' + (P.revives === 1 ? '' : 's') + ' · down ' + P.downs + '× · ' + P.coins + ' coins</small></div>'; }).join('');
+  $('resTeam').innerHTML = Object.keys(V.pl).filter(u => !V.pl[u].gone).map(u => { const P = V.pl[u]; return '<div><span data-noi18n style="color:' + (u === myUid() ? 'var(--teal)' : '#fff') + '">' + esc(P.n) + '</span><small>' + P.revives + ' rescue' + (P.revives === 1 ? '' : 's') + ' · down ' + P.downs + '× · ' + P.coins + ' coins</small></div>'; }).join('');
   $('again').textContent = G.host ? 'Play again' : 'Play again (host)'; $('toLobby').textContent = G.host ? 'Return to lobby' : 'Lobby (host)';
   $('resMsg').textContent = V.df === 1 && !hardUnlocked(SAVE) ? 'Beat Normal ' + Math.min(2, SAVE.nw) + '/2 to open Hard.' : '';
 }
@@ -2930,8 +2934,8 @@ function renderHotbar() {
 function renderSnaps() { $('snaps').innerHTML = G.V.ph === 'run' && G.snaps.some(v => v != null) ? G.snaps.map((v, i) => '<div class="hcard"><small>#' + (i + 1) + '</small><b>' + (v == null ? '·' : v) + '</b></div>').join('') : ''; }
 function renderTeam() {
   const V = G.V; let h = '';
-  if (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') { for (const u in V.pl) { const P = V.pl[u]; if (P.gone) continue; h += '<div class="tm hcard' + (P.st === 2 || P.st === 1 ? ' dn' : P.st === 3 ? ' esc' : '') + '"><i style="background:' + (u === myUid() ? colorOf(myUid()) : (G.others.get(u) || {}).c || '#ccc') + '"></i>' + esc(P.n) + '<small>' + ['OK', 'HELD', 'DOWN', 'OUT'][P.st] + '</small></div>'; } }
-  else if (G.online) { for (const p of partyPeople()) h += '<div class="tm hcard"><i style="background:' + p.c + '"></i>' + esc(p.n) + '<small>' + (p.rd ? 'READY' : '') + '</small></div>'; }
+  if (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') { for (const u in V.pl) { const P = V.pl[u]; if (P.gone) continue; h += '<div class="tm hcard' + (P.st === 2 || P.st === 1 ? ' dn' : P.st === 3 ? ' esc' : '') + '"><i style="background:' + (u === myUid() ? colorOf(myUid()) : (G.others.get(u) || {}).c || '#ccc') + '"></i>' + esc(P.n) + '<small>' + LT(['OK', 'HELD', 'DOWN', 'OUT'][P.st]) + '</small></div>'; } }
+  else if (G.online) { for (const p of partyPeople()) h += '<div class="tm hcard"><i style="background:' + p.c + '"></i>' + esc(p.n) + '<small>' + (p.rd ? LT('READY') : '') + '</small></div>'; }
   if (G.teamKey !== h) { G.teamKey = h; $('team').innerHTML = h; }
 }
 // What made each noise, in words and a small icon. wet: a water noise (shown red); the rest go amber when loud.
@@ -2989,7 +2993,7 @@ function renderNoiseHelp() {
   // the numbers for the hall you're in (the first hall from the lobby): it hears a little farther each hall further in
   const hall = inRun && G.W ? Math.max(0, roomAt(G.W, G.body.z).i) : 0, hr = (l, src) => hearRadius(l, df, src, hall);
   const top = Math.max(hr(L.bottle), hr(L.wadeRun, 'wadeRun'));
-  const row = (ic, t, l, d, wet, src) => '<div class="r' + (l ? '' : ' s') + '">' + NIC[ic] + '<b>' + t + '</b><div class="m">' + (l ? '<i style="width:' + Math.min(100, Math.round(hr(l, src) / top * 100)) + '%;background:' + (wet ? 'var(--wet)' : l >= 0.4 ? 'var(--loud)' : '#b8a679') + '"></i>' : '') + '</div><small>' + d + (l ? (src === 'fall' ? ' Heard anywhere in the hall.' : ' Heard up to ' + Math.round(hr(l, src)) + ' m away.') : '') + '</small></div>';
+  const row = (ic, t, l, d, wet, src) => '<div class="r' + (l ? '' : ' s') + '">' + NIC[ic] + '<b>' + t + '</b><div class="m">' + (l ? '<i style="width:' + Math.min(100, Math.round(hr(l, src) / top * 100)) + '%;background:' + (wet ? 'var(--wet)' : l >= 0.4 ? 'var(--loud)' : '#b8a679') + '"></i>' : '') + '</div><small><span>' + d + '</span>' + (l ? ' <span>' + (src === 'fall' ? 'Heard anywhere in the hall.' : 'Heard up to ' + Math.round(hr(l, src)) + ' m away.') + '</span>' : '') + '</small></div>';
   const ramp = Math.round((hallK(df, ROOMS.length - 1) - 1) * 100), now = Math.round((hallK(df, hall) - 1) * 100);
   $('nhelpList').innerHTML = '<h3>What you do · ' + DIFFS[df].n + (inRun ? ' · hall ' + (hall + 1) + ' of ' + ROOMS.length : '') + '</h3>' +
     '<p class="sub" style="margin:0 0 4px">The water carries sound: wading is heard from much farther away than anything on the tiles. The same monster follows you into every hall, and each hall further in it hears farther, reacts faster and moves quicker (' + (now ? now + '% sharper here than in the first hall, ' : '') + 'up to ' + ramp + '% in the last).</p>' +
@@ -3010,17 +3014,17 @@ function renderNoiseHelp() {
 function objective() {
   const V = G.V, R = roomAt(G.W, G.body.z);
   if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : PAD.on ? 'Stalls for gear and upgrades. Press ' + PAD.name('x') + ' in the glowing ring to start a run.' : TOUCH ? (G.body.inW ? 'Out of the pool: push the stick at the edge and tap JUMP.' : 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.') : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
-  if (V.ph === 'wipe') return [R.name, 'Everyone is down. Back to the checkpoint…'];
+  if (V.ph === 'wipe') return [LT(R.name), 'Everyone is down. Back to the checkpoint…'];
   if (V.ph === 'won') return ['Out', 'You escaped.'];
   const last = R.i === G.W.rooms.length - 1, n = V.valves.filter(v => v >= 1).length;
   const tips = ['Cross quietly. Step from tile to tile.', 'Pick a way across: short hops on the ledges, or long run-ups on the wide tiles.', 'Dark-edged tiles hold. Light-edged ones sink.', 'Step on a plank when it lines up, then ride it round.', 'Jump when the tiles come close.', 'The arrows push you sideways. Don\'t stand still.', 'Watch which tiles light up, then step only on those.', 'Find the lane with no crushers (a green light).', ''];
-  if (last) { if (n < 2) return [R.name + ' · ' + (R.i + 1) + '/9', 'Open both red valves (' + n + '/2). It will hear the machinery.'];
-    if (!V.door) return [R.name + ' · 9/9', 'Stairs are up. Snap the four numbers (' + G.snaps.filter(v => v != null).length + '/4), then the keypad.'];
-    return [R.name + ' · 9/9', 'The door is open. Get out!']; }
+  if (last) { if (n < 2) return [LT(R.name) + ' · ' + (R.i + 1) + '/9', 'Open both red valves (' + n + '/2). It will hear the machinery.'];
+    if (!V.door) return [LT(R.name) + ' · 9/9', 'Stairs are up. Snap the four numbers (' + G.snaps.filter(v => v != null).length + '/4), then the keypad.'];
+    return [LT(R.name) + ' · 9/9', 'The door is open. Get out!']; }
   const z = G.body.z;
-  if (z < R.cz0 - 0.5) return [R.name + ' · ' + (R.i + 1) + '/9', 'Follow the stones into the mist.'];
-  if (z > R.cz1 - 1) return [R.name + ' · ' + (R.i + 1) + '/9', 'Three doors in the far wall. Only one is open. Find it.'];
-  return [R.name + ' · ' + (R.i + 1) + '/9', tips[R.i]];
+  if (z < R.cz0 - 0.5) return [LT(R.name) + ' · ' + (R.i + 1) + '/9', 'Follow the stones into the mist.'];
+  if (z > R.cz1 - 1) return [LT(R.name) + ' · ' + (R.i + 1) + '/9', 'Three doors in the far wall. Only one is open. Find it.'];
+  return [LT(R.name) + ' · ' + (R.i + 1) + '/9', tips[R.i]];
 }
 // walking up to a shut door says so (once per door)
 function doorCheck() {
@@ -3186,7 +3190,7 @@ function playStep(dt) {
     ensureWorld(V.df, V.seed); G.runG = V.g; G.snaps = [null, null, null, null]; renderSnaps(); G.lastNoise = Math.max(0, ...V.noise.map(e => e.id), 0) ; G.rings.length = 0;
     G.banked = { g: V.g, n: 0, rv: 0, cl: 0 }; G.sawWon = -1; G.lastValves = 0; G.lastDoor = 0; G.lastCp = 0;
     $('result').hidden = true; if (G.panel === 'result') G.panel = '';
-    toast(DIFFS[V.df].n + ' run · don\'t splash', 2.2);
+    toast(LT("{d} run · don't splash", { d: LT(DIFFS[V.df].n) }), 2.2);
   }
   if (G.packed.g !== V.g && me && (V.ph === 'run' || V.ph === 'wipe')) {
     const L = json(store.get('hushpools:last'));
@@ -3308,7 +3312,7 @@ function runEvents(dt) {
     if (me.revives > G.banked.rv) { const d = me.revives - G.banked.rv; G.banked.rv = me.revives; try { window.BackRoomStats && BackRoomStats.add('revives', d); } catch (e) {} }
     if (V.cleared > G.banked.cl) { const d = V.cleared - G.banked.cl; G.banked.cl = V.cleared; try { window.BackRoomStats && BackRoomStats.add('rooms', d); } catch (e) {} }
   }
-  if (V.cp > G.lastCp) { G.lastCp = V.cp; toast('Checkpoint · ' + W.rooms[V.cp].name + ' (+' + roomCoins(V.df) + ' coins)', 2); sfx('ok'); }
+  if (V.cp > G.lastCp) { G.lastCp = V.cp; toast(LT('Checkpoint · {r} (+{n} coins)', { r: LT(W.rooms[V.cp].name), n: roomCoins(V.df) }), 2); sfx('ok'); }
   const nv = V.valves.filter(v => v >= 1).length; if (nv > G.lastValves) { G.lastValves = nv; toast('Valve opened ' + nv + '/2', 2); if (nv === 2) setTimeout(() => toast('The water is rising. Stairs!', 2.4), 1800); }
   if (V.door && !G.lastDoor) { G.lastDoor = 1; sfx('door', W.keypad.x, W.keypad.y, W.keypad.z); toast('ACCESS GRANTED', 2); if (G.panel === 'keypad') closePanels(); }
   if (G.panel === 'keypad' && V.kpBad > G.lastKb) { G.lastKb = V.kpBad; kpWrong(); }
@@ -3617,8 +3621,8 @@ function drawHud(dt, it) {
   const V = G.V, me = myRec();
   doorCheck(); const [rm, tx] = objective(); if (G.objKey !== rm + tx) { G.objKey = rm + tx; $('objRoom').textContent = rm; $('objText').textContent = tx; }
   const t = V.ph === 'won' ? V.endT : V.ph === 'run' || V.ph === 'wipe' ? G.clock : 0;
-  $('clockT').textContent = V.ph === 'lobby' || V.ph === 'count' ? (G.online ? 'Room ' + G.room.replace(/^hp-/, '') : 'Solo') : fmtT(t);
-  $('clockC').textContent = (me && (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') ? '+' + me.coins + ' · ' : '') + SAVE.coins + ' coins';
+  $('clockT').textContent = V.ph === 'lobby' || V.ph === 'count' ? (G.online ? LT('Room {c}', { c: G.room.replace(/^hp-/, '') }) : LT('Solo')) : fmtT(t);
+  $('clockC').textContent = (me && (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') ? '+' + me.coins + ' · ' : '') + LT('{n} coins', { n: SAVE.coins });
   // noise meter: what you did last
   if (G.noiseHold > 0) G.noiseHold -= dt; else { G.noiseShow = Math.max(0, G.noiseShow - dt * 0.6); if (G.noiseShow <= 0.02) { G.noiseLbl = 'Silent'; G.noiseCls = ''; } }
   $('noiseBar').style.width = Math.round(G.noiseShow * 100) + '%';
@@ -3650,11 +3654,11 @@ function drawHud(dt, it) {
   else pr.hidden = true;
   // downed: who you're watching and how close you are to being pulled out
   const sp = $('spec');
-  if (me && me.st === 2 && (V.ph === 'run')) { sp.hidden = false; $('specT').textContent = "You're down" + (G.specName ? ' · watching ' + G.specName : ''); $('specS').textContent = Object.keys(V.pl).length > 1 ? 'A teammate can hold E next to you, or throw a rope. ' + (PAD.on ? 'Press ' + PAD.name('a') : TOUCH ? 'Tap' : 'Click') + ' to watch someone else.' : 'Back to the checkpoint in a moment…'; $('specRv').style.width = Math.round(me.rv * 100) + '%'; }
+  if (me && me.st === 2 && (V.ph === 'run')) { sp.hidden = false; $('specT').textContent = LT("You're down") + (G.specName ? ' · ' + LT('watching {n}', { n: G.specName }) : ''); $('specS').textContent = Object.keys(V.pl).length > 1 ? LT('A teammate can hold E next to you, or throw a rope. {k} to watch someone else.', { k: PAD.on ? LT('Press {k}', { k: PAD.name('a') }) : LT(TOUCH ? 'Tap' : 'Click') }) : LT('Back to the checkpoint in a moment…'); $('specRv').style.width = Math.round(me.rv * 100) + '%'; }
   else sp.hidden = true;
   const bn = $('banner');
-  if (V.ph === 'wipe') { bn.hidden = false; $('bannerH').textContent = 'EVERYONE IS DOWN'; $('bannerP').textContent = 'Back to the checkpoint…'; }
-  else if (V.ph === 'count') { bn.hidden = false; $('bannerH').textContent = 'STARTING IN ' + Math.ceil(V.count); $('bannerP').textContent = DIFFS[V.df].n; }
+  if (V.ph === 'wipe') { bn.hidden = false; $('bannerH').textContent = LT('EVERYONE IS DOWN'); $('bannerP').textContent = LT('Back to the checkpoint…'); }
+  else if (V.ph === 'count') { bn.hidden = false; $('bannerH').textContent = LT('STARTING IN {n}', { n: Math.ceil(V.count) }); $('bannerP').textContent = LT(DIFFS[V.df].n); }
   else bn.hidden = true;
   if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) $('toast').classList.remove('on'); }
   if (frameN % 10 === 0) { renderHotbar(); renderTeam(); if (!$('party').hidden) renderParty(); }
@@ -3663,7 +3667,7 @@ function drawHud(dt, it) {
   const live = new Set();
   const place = (key, x, y, z, html, cls) => {
     tmpV.set(x, y, z).project(camera); if (tmpV.z > 1 || tmpV.z < -1) return;
-    let el = tagEls.get(key); if (!el) { el = document.createElement('div'); $('tags').appendChild(el); tagEls.set(key, el); }
+    let el = tagEls.get(key); if (!el) { el = document.createElement('div'); if (key !== 'go') el.setAttribute('data-noi18n', ''); $('tags').appendChild(el); tagEls.set(key, el); }
     if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; } el.className = 'tg' + (cls ? ' ' + cls : '');
     const sx = (tmpV.x * 0.5 + 0.5) * innerWidth, sy = (-tmpV.y * 0.5 + 0.5) * innerHeight;
     el.style.transform = 'translate(' + (sx - el.offsetWidth / 2).toFixed(0) + 'px,' + (sy - el.offsetHeight).toFixed(0) + 'px)'; live.add(key);
@@ -3673,7 +3677,7 @@ function drawHud(dt, it) {
     if (!o.view || !o.view.g.visible) continue; const P = V.pl && V.pl[u], q = o.view.g.position;
     const dn = P && P.st === 2 && V.ph === 'run';
     const say = o.say && nowP - o.say.t < 6000 ? '<b>' + esc(o.say.text) + '</b>' : '';
-    place('n' + u, dn ? P.dx : q.x, (dn ? P.dy : q.y) + 2.05, dn ? P.dz : q.z, esc(o.n) + (dn ? ' · DOWN' : '') + say, dn ? 'dn' : '');
+    place('n' + u, dn ? P.dx : q.x, (dn ? P.dy : q.y) + 2.05, dn ? P.dz : q.z, esc(o.n) + (dn ? ' · ' + LT('DOWN') : '') + say, dn ? 'dn' : '');
   }
   if (G.say && nowP - G.say.t < 6000 && ME) place('me', ME.g.position.x, ME.g.position.y + 2.05, ME.g.position.z, '<b>' + esc(G.say.text) + '</b>');
   // phones: a marker over the start ring, which is on the far side of the pool, until you stand in it
