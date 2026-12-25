@@ -108,6 +108,19 @@ summary::after{content:'';width:9px;height:9px;border:solid;border-width:0 2.5px
 @media(max-width:860px){#write,#review,.two{grid-template-columns:minmax(0,1fr)}#write{gap:16px}#tools,#side{position:static}
 #tools summary{display:flex;align-items:center;min-height:44px;font-weight:600;cursor:pointer}#tools .in{grid-template-columns:1fr 1fr}.save{grid-template-columns:repeat(3,1fr)}.save .wide{grid-column:1/-1}h1{height:46px}.site{grid-row:1;grid-column:1/-1}.site a{padding:4px 0}}
 @media(prefers-reduced-motion:reduce){.caret{animation:none}}
+/* On paper: only the written pages, one to a sheet. The Letters tab prints in dark ink on white. */
+@page{margin:0}
+@media print{
+  :root:root:root{color-scheme:light; --bg:#FFFFFF}
+  html,body{background:#FFFFFF !important}
+  header,footer,#banner,#tools,#toast,.caret,#text{display:none !important}
+  main,#v-write,#write{padding:0 !important; margin:0 !important; max-width:none !important; width:auto !important; border:0; box-shadow:none}
+  #write,.pages{display:block !important}
+  .page{margin:0 !important; border-radius:0; box-shadow:none; break-after:page; break-inside:avoid}
+  .page:last-child{break-after:auto}
+  .page canvas{width:100%; max-height:100vh; object-fit:contain}
+  #v-letters{padding:14mm !important}
+}
 </style>
 </head>
 <body>

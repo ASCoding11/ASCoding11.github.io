@@ -163,3 +163,12 @@ footer{margin-top:64px;padding-top:22px}
 }
 
 @media (prefers-reduced-motion: reduce){.shot img,.nav a,.btn,.related a{transition:none}@media (hover:hover) and (pointer:fine){.shot:hover img{transform:none}}}
+
+/* On paper: dark ink on white whatever the theme, no menus or buttons, and nothing cut in half by a page break. */
+@media print{
+  :root:root:root:root{color-scheme:light; --ground:#FFFFFF; --panel:#FFFFFF; --panel-2:#F2F2EF; --ink:#101214; --ink-2:#43484E; --ink-3:#585E65; --line:#CFCFCA; --red:#A3121B; --orange-hi:#A34A00; --accent:#A34A00; --accent-ink:#101214; --up:#0B6B3B; --down:#B42318; --tape:#FFFFFF; --tape-ink:#101214; --lift:none; --glow-a:transparent; --glow-b:transparent;}
+  html:root body{background:#FFFFFF !important; color:var(--ink)}
+  .topbar,.btn,.toast,.skip{display:none !important}
+  h1,h2,h3,h4{break-after:avoid}
+  img,svg,figure,tr,blockquote{break-inside:avoid}
+}
