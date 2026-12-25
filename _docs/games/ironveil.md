@@ -1376,7 +1376,9 @@ or one death where there were two.
 (`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
 two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
 wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
-forward half a second later. Until then Fire did nothing at all while you ran. **Aim help** (`aimHelp`, `js/player.js`,
+forward half a second later. Until then Fire did nothing at all while you ran. Aim is a button you press once, so it is easily
+left on: since 25 December 2026 the left thumb pushed far forward for a quarter of a second puts it away and you run (`off` in
+`I.poll`, `js/input.js`); an Aim pressed while you already run stays on. **Aim help** (`aimHelp`, `js/player.js`,
 numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
 is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
 or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It
