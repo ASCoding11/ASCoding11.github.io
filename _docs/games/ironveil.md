@@ -1326,6 +1326,17 @@ together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when 
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
 
+**Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone
+(`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
+two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
+wanting to fire stops a run (`W.shooting`, read by `js/player.js`), which goes on by itself when the thumb is still pushed
+forward half a second later. Until then Fire did nothing at all while you ran. **Aim help** (`aimHelp`, `js/player.js`,
+numbers in `MO.TUNE.help`; Settings > Aim help, on to begin with, shown only on touch screens; saved as `help`): the look
+is half as fast while the middle of the view is on a man, not for a quick swipe; the view goes half the way with him as he
+or you move, only while a thumb is busy; and pressing Aim within about 6 degrees of him brings the sights to his edge. It
+never fires, needs a clear line to him (the same rays the soldiers see by: no help through walls or hedges) and stops at
+45 m. With a mouse nothing is different.
+
 **The M1's own sights (24 December 2026, the owner's wish; test: `tests/sights.js`).** Aimed, the M1 comes up to the
 eye (`line` in `GUNS`, `js/weapon.js`): the tip of its front post stands where the round goes, seen through the ring
 of the rear sight, which was made thin and wide for it (`ring`, `hole` in `buildRifle`), and the screen's own mark

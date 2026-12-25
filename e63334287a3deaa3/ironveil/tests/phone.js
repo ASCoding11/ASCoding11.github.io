@@ -1,7 +1,8 @@
 /* WWII: Frontline and Warzone by hand: real fingers (and a real mouse) on four kinds of machine. What a test that calls the page's own functions never notices.
-     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [leave] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures; CAMPAIGN=1 leaves Warzone's words out)
+     BASE=http://localhost:8765 node e63334287a3deaa3/ironveil/tests/phone.js [machines] [play] [thumbs] [leave] [words] [pages] [warzone]      (no word: all of it; SHOTS=<folder> takes pictures; CAMPAIGN=1 leaves Warzone's words out)
    machines  a phone, a tablet, a laptop with a touch screen, a plain computer: who gets the buttons and who gets the mouse, and changing over
    play      sideways: Duck while sprinting slides; Aim goes out when you leave the page
+   thumbs    shooting on glass: no press on Fire is lost, Fire stops a run, and the aim help does what it says and no more
    leave     another app, a call: the sound stops and comes back on every screen, and no thumb is left on the stick or on Fire (dying too)
    words     every line the game can put on the screen, English and Spanish, on three phones: whole, and over nothing
    pages     everything that opens is opened by a tap and shut again by a tap on something that is on the screen without scrolling. warzone: the same there */
@@ -20,7 +21,7 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
       if (db) { const auth = { currentUser: { uid: 'ua' }, onAuthStateChanged: (cb) => { setTimeout(cb, 0); return () => {}; }, signInAnonymously: () => Promise.resolve() }; window.firebase = { apps: [1], initializeApp: () => {}, auth: () => auth, database: () => (window.__db = window.__db || (0, eval)(db)) }; } }, [save, o.touchscreen || 0, o.lang || '', DB ? DB.script : '']);
     await p.route('**/netrelay-config.js', (r) => r.fulfill({ contentType: 'text/javascript', body: 'window.RELAY_ROOMS = () => false;' })); await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
     await p.goto(BASE + '/e63334287a3deaa3/' + (o.wz ? 'warzone/?map=crossroads' : 'ironveil/?q=low&unlock&nocine&m=railyard') + (o.q || '')); await p.waitForFunction(() => window.__ready, null, { timeout: 300000 });
-    const c = await p.context().newCDPSession(p); p.fingers = (type, L) => c.send('Input.dispatchTouchEvent', { type: type, touchPoints: L.map((q, i) => ({ x: q[0], y: q[1], id: i })) }); return p; };
+    const c = await p.context().newCDPSession(p); p.fingers = (type, L) => c.send('Input.dispatchTouchEvent', { type: type, touchPoints: L.map((q, i) => ({ x: q[0], y: q[1], id: i })) }); p.lift = (i, x, y) => c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [{ x, y, id: i }] }); return p; };      // (lift: one finger, the others stay)
   /* no picture is drawn from here on, so the game keeps real time */
   const blind = (p, on) => p.evaluate((on) => { const R = MO.R; R.real = R.real || R.render; R.render = on ? () => {} : R.real; }, on);
   const until = (p, f, ms, a) => p.waitForFunction(f, a, { timeout: ms || 15000, polling: 50 }).then(() => true, () => false);
@@ -56,6 +57,27 @@ const SIZES = [[390, 844], [844, 390], [568, 320]];
     await until(p, () => MO.player.slideT <= 0, 5000); await sleep(600); const low = await p.evaluate(() => MO.input.crouch); await tap(p, 't-crouch'); await sleep(400); check(await p.evaluate(() => MO.input.crouch) !== low, 'and standing still it crouches and stands up, as before');
     await tap(p, 't-aim'); await sleep(400); const a = await p.evaluate(() => [MO.input.aim, document.getElementById('t-aim').classList.contains('held')]); await p.evaluate(() => window.dispatchEvent(new Event('blur'))); await sleep(400); const b = await p.evaluate(() => [MO.input.aim, document.getElementById('t-aim').classList.contains('held')]);
     check(a[0] && a[1] && b[0] === b[1], 'you leave the page and come back: the Aim button says what is so', [a, b]); await tap(p, 't-aim'); await sleep(400); check(await p.evaluate(() => MO.input.aim), 'and the next tap aims'); await p.context().close(); }
+
+  if (want('thumbs')) { console.log('Shooting with your thumbs');
+    const p = await open({ ctx: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } }); await tap(p, 'b-deploy'); await play(p); await blind(p, true); await sleep(300);
+    /* the aim help, frame by frame: a soldier who stands still 14 m away in the open */
+    const h = await p.evaluate(() => { const P = MO.player, I = MO.input, S = MO.settings, los = MO.phys.los, out = {}; MO.enemies.clear(); P.pos.set(10, 0, -46); P.vel.set(0, 0, 0); I.crouch = false;
+      const s = MO.enemies.spawn('r', -4, -46, {}), k = 1 / 60; s.update(k); s.update = () => {}; out.sees = los(10, 1.66, -46, s.hx, s.hy, s.hz);
+      const mid = Math.atan2(P.pos.x - (s.x + s.cx) / 2, P.pos.z - (s.z + s.cz) / 2), frame = (n) => { for (let i = 0; i < n; i++) { P.pos.set(10, 0, -46); P.update(k); } }, off = () => Math.abs(MO.angDiff(mid, P.yaw));
+      const at = (o) => { I.lx = I.ly = 0; I.aim = I.fire = false; I.mx = I.my = 0; P.yaw = mid + 3; frame(40); P.yaw = mid + o; P.pitch = -0.03; frame(20); };
+      const swipe = (o, px) => { at(o); const y = P.yaw; I.lx = px * 2.2; frame(1); I.lx = 0; return Math.abs(P.yaw - y); }, aim = (o) => { at(o); I.aim = true; frame(25); return off(); };
+      const track = (busy) => { at(0); I.fire = busy; const y = P.yaw, x = s.z, c = s.cz, q = s.hz; for (let i = 0; i < 20; i++) { s.z += 0.04; s.cz += 0.04; s.hz += 0.04; frame(1); } const got = Math.abs(P.yaw - y); s.z = x; s.cz = c; s.hz = q; I.fire = false; return got / Math.atan2(0.8, 14); };
+      const all = () => [swipe(0, 4), swipe(0.5, 4), swipe(0, 40), aim(0.08), aim(0.25), track(true), track(false)];
+      out.on = all(); S.help = false; out.off = all(); S.help = true; MO.phys.los = () => false; out.wall = all(); MO.phys.los = los; MO.touch = false; out.mouse = all(); MO.touch = true; at(0); MO.enemies.clear(); return out; });
+    const plain = h.off, same = (a) => a.every((v, i) => Math.abs(v - plain[i]) < 1e-6); check(h.sees && h.on[0] < plain[0] * 0.6 && h.on[0] > plain[0] * 0.4, 'aim help: a slow look goes half as fast across a man', h); check(Math.abs(h.on[1] - plain[1]) < 1e-6 && h.on[2] > plain[2] * 0.95, 'not beside him, and not for a quick swipe', h);
+    check(h.on[3] < 0.03 && plain[3] > 0.07 && Math.abs(h.on[4] - plain[4]) < 1e-6, 'pressing Aim close to him brings the sights to him; far from him it does nothing', h); check(h.on[5] > 0.35 && h.on[5] < 0.6 && h.on[6] < 0.01, 'the view goes half the way with him while a thumb is busy, and not by itself', h);
+    check(same(h.wall), 'nothing through a wall', h); check(same(h.mouse), 'nothing with a mouse', h);
+    /* Fire, with the M1 (a round every 0.2 s, one a press) */
+    await p.evaluate(() => { MO.player.pos.set(10, 0, -46); MO.player.yaw = 1.57; MO.weapon.refill(); MO.input.swapP = true; }); await sleep(1500); check(await p.evaluate(() => /M1 RIFLE/i.test(document.getElementById('h-wn').textContent)), 'the M1 is in your hands'); const f = await spot(p, 't-fire'), shots = () => p.evaluate(() => MO.player.shots), quick = async () => { await p.fingers('touchStart', [[f.x, f.y]]); await p.fingers('touchEnd', []); };
+    let n = await shots(); await quick(); await sleep(70); await quick(); await sleep(900); let m = await shots(); check(m - n === 2, 'two quick presses, two rounds', m - n);
+    n = await shots(); const jam = p.evaluate(() => { const t = performance.now(); while (performance.now() - t < 400); }); await sleep(60); await quick(); await jam; await sleep(700); m = await shots(); check(m - n === 1, 'a press that comes and goes within one slow frame still fires', m - n);
+    await p.fingers('touchStart', [[150, 250]]); for (let y = 240; y >= 130; y -= 22) await p.fingers('touchMove', [[150, y]]); const ran = await until(p, () => MO.player.sprintK > 0.7, 9000); n = await shots();
+    await p.fingers('touchStart', [[150, 130], [f.x, f.y]]); await sleep(60); await p.lift(1, f.x, f.y); await sleep(300); m = await shots(); const again = await until(p, () => MO.player.sprintK > 0.7, 5000); check(ran && m - n === 1 && again, 'a tap on Fire while running: you fire, and run on', [ran, m - n, again]); await p.fingers('touchEnd', []); await p.context().close(); }
 
   if (want('leave')) { console.log('Leaving the game and coming back');
     const p = await open({ ctx: { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true } });
