@@ -42,3 +42,24 @@ entropy
 ectotherm
 epicenter
 electrolysis
+
+[drop]
+energy bars
+solid fuel tablets
+elephant power
+energy drink
+energy balls
+energy chews
+economic wave
+elliott wave
+enemy wave
+ethereal wave
+electro wave
+eye beam
+enlarging ray
+embiggening ray
+coffee machine
+treadmill
+tesla roadster
+nothing
+roof

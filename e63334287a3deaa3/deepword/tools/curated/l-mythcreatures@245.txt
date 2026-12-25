@@ -1,0 +1,44 @@
+prompt: 245 | Name a mythical creature
+
+[drop]
+nodens
+sulis
+nehalennia
+salacia
+cloacina
+boann
+sirona
+mama qucha
+coventina
+abnoba
+ancamna
+grannus
+dea matrona
+sequana
+huixtocihuatl
+opochtli
+amimitl
+atlahua
+atlacoya
+nabia
+borvo
+aveta
+ast ik
+tsovinar
+enbilulu
+fontus
+nethuns
+portunus
+volturnus
+tiberinus
+ahti
+potrimpo
+manawydan
+kkoktu
+phoroneus
+anzar
+leucothea
+melicertes
+eurybia
+anahita
+hoori

@@ -252,9 +252,7 @@ Comet probe
 Spacecraft lidar
 Lunar lander
 Moon lander
-Landing radar
 Helicopter obstacle sensor
-Airplane collision avoidance
 Wind lidar
 Weather lidar
 Cloud height sensor|ceilometer
@@ -338,7 +336,6 @@ Laser lithotripsy
 Dental laser
 Cavity detector
 Orthodontist
-Pulse oximeter
 Blood test machine
 Laser blood glucose meter
 DNA analyzer
@@ -390,11 +387,8 @@ Fruit picking robot
 Milking robot
 Golf GPS rangefinder
 Golf simulator
-Baseball pitch tracker
-Tennis line judge system|hawk-eye
 Running timing gate
 Sprint timer
-Photo finish camera
 Track and field measurement
 Javelin measurement
 Ski jump measurement
@@ -437,7 +431,6 @@ Head-up display
 Fighter pilot helmet
 Laser light sabre at a theme park
 Star Tours
-Space Mountain
 Haunted house
 Museum exhibit
 Escape room puzzle
@@ -466,7 +459,6 @@ Laserblast
 Tron
 Star Trek
 Phaser from Star Trek
-Doctor Who sonic screwdriver
 Dalek
 Cyberman
 Marvin the Martian
@@ -479,19 +471,14 @@ Samus Aran
 Mewtwo
 Laser cannon
 Ray gun
-Freeze ray
-Shrink ray
 Despicable Me
 Gru
 Real Genius
-Ghostbusters proton pack
 Battlestar Galactica
 Babylon 5
 Stargate
 Dune
-Avatar
 Guardians of the Galaxy
-Thor
 Vision
 Ultron
 Superman
@@ -566,16 +553,6 @@ Holographic storage
 Archival optical disc
 Laser-read vinyl turntable|laser turntable
 Laser microphone listening
-Smart speaker
-Hand dryer sensor
-Automatic tap
-Toilet flush sensor
-Soap dispenser
-Paper towel dispenser
-Vending machine
-ATM
-Coin counter
-Bill validator
 Self-service kiosk
 Movie theater
 Bowling alley lanes
@@ -596,7 +573,6 @@ Laser car wash
 Pothole detector
 Train speed sensor
 Subway platform door
-Airport runway lights
 Aircraft carrier landing system
 Laser landing aid
 Lighthouse laser
@@ -632,12 +608,9 @@ Turnstile
 Laser projector at a stadium
 Stadium light show
 Fireworks show
-Drone show
 Olympics opening ceremony
 Eurovision
 Las Vegas show
-Luxor Las Vegas
-Times Square billboard
 Laser graffiti
 Laser art installation
 Science museum
@@ -656,8 +629,6 @@ HELIOS
 Laser on a fighter jet
 Drone defense
 Border security
-Space telescope
-Hubble Space Telescope
 Adaptive optics
 Laser guide star
 Very Large Telescope
@@ -670,8 +641,6 @@ Satellite tracking station
 Laser propulsion
 Solar sail laser|breakthrough starshot
 Light sail
-Space elevator
-Moon base
 Laser hair trimmer
 Laser engraved pen
 Laser-cut stencil
@@ -753,3 +722,6 @@ Laser collimator
 Telescope collimator
 Laser goggles
 Laser safety glasses
+
+[drop]
+godzilla

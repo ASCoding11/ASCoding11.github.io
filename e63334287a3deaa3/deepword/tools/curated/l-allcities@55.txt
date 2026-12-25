@@ -75,10 +75,6 @@ biloxi
 batavia
 byzantium
 
-[lure]
-
-[deep]
-
 [gem]
 bishkek
 bandar seri begawan
@@ -88,6 +84,32 @@ birdsville
 broken hill
 berwick upon tweed
 
-[add]
-
 [drop]
+wuxi
+chaozhou
+wuhu
+fushun
+meishan
+mianyang
+mudanjiang
+wenchang
+seal beach
+kano
+oldenburg
+puebla
+guanajuato
+tacloban
+oaxaca
+olongapo
+capas
+norzagaray
+kalibo
+malapatan
+pagbilao
+lambayong
+surman
+pisco
+mauban
+wufeng
+pateros
+cavite city

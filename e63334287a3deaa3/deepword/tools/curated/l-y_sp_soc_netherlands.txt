@@ -44,3 +44,11 @@ Johan Neeskens
 Lieke Martens
 Rafael van der Vaart
 Jaap Stam
+
+[drop]
+bonaventure kalou
+daniel agyei
+dirk van der ven
+adil ramzi
+christian gyan
+tobias levels

@@ -45,3 +45,78 @@ pineal gland
 earworm
 stirrup bone
 uvula
+
+[drop]
+ear flap
+scapha
+intertragic notch
+triangular fossa
+darwins tubercle
+top of the ear
+back of the ear
+ear ridge
+ear fold
+cupids bow
+vermilion border
+tear trough
+waterline
+canthus
+medial canthus
+lateral canthus
+epicanthic fold
+glabella
+palpebral fissure
+philtral columns
+labial commissure
+oral commissure
+angle of the mouth
+nasolabial fold
+mentolabial sulcus
+white roll
+columella
+nasal dorsum
+soft triangle
+nasal sidewall
+nasofrontal angle
+nasolabial angle
+nasal hump
+side of the nose
+top of the nose
+base of the nose
+end of the nose
+tapetum lucidum
+pecten oculi
+harderian gland
+ommatidium
+facet
+rhabdom
+crystalline cone
+compound eye
+eyestalk
+eyespot
+scleral ring
+ear tuft
+henrys pocket
+operculum
+rhinarium
+proboscis
+radula
+labrum
+labium
+palps
+chelicerae
+baleen
+dental pad
+pharyngeal teeth
+forked tongue
+tongue barbs
+tomium
+cere
+egg tooth
+blowhole
+nasal pit
+barbels
+lateral nasal gland
+carnassial
+tusk
+ear slit

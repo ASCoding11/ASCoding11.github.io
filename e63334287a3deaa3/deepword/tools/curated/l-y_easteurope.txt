@@ -411,3 +411,6 @@ Pernikova chaloupka
 Karlovy Vary wafers
 Prague ham with horseradish
 Olomoucke tvaruzky
+
+[drop]
+pizza bagel

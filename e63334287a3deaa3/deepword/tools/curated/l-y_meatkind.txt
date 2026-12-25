@@ -45,3 +45,6 @@ pheasant
 kangaroo
 frog legs
 capicola
+
+[drop]
+mushroom pate

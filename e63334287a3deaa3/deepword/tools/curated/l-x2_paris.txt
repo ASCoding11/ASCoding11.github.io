@@ -74,9 +74,7 @@ Palais de Chaillot
 Musee Grevin|grevin museum|grevin wax museum
 Musee des Arts et Metiers|arts et metiers
 Musee de la Chasse et de la Nature
-Musee Picasso Paris
 Musee de l'Orangerie|orangerie
-Musee Rodin Paris
 Musee du Luxembourg
 Musee de la Musique
 Philharmonie de Paris|philharmonie
@@ -407,7 +405,7 @@ Statue de la Liberte Paris|statue of liberty paris|paris statue of liberty
 Lion of Belfort|lion de belfort
 Genie de la Bastille|spirit of freedom
 Monument to Balzac|balzac monument
-Mur des Je t'aime|wall of love|i love you wall
+Mur des Je t'aime|wall of love|i love you wall|le mur des je t'aime
 Les Deux Plateaux|colonnes de buren|buren columns
 Pyramide Inversee|inverted pyramid
 Carrousel du Louvre
@@ -459,7 +457,6 @@ Palais Bourbon|national assembly|assemblee nationale
 Senat|french senate
 Palais du Luxembourg|luxembourg palace
 Palais de Justice|palace of justice
-Conciergerie prison
 Palais Brongniart|bourse
 Palais Garnier|opera garnier palace|paris opera
 Opera Bastille|bastille opera
@@ -496,7 +493,6 @@ La Pagode cinema
 Max Linder Panorama
 Stade Jean-Bouin
 Stade Charlety
-Parc des Princes stadium
 Hippodrome de Longchamp|longchamp
 Hippodrome d'Auteuil|auteuil
 Hippodrome de Vincennes
@@ -614,12 +610,9 @@ Galerie de la Madeleine
 Cour du Commerce Saint-Andre
 Cour de Rohan
 Village Saint-Paul
-Le Bon Marche Rive Gauche
 La Grande Epicerie
-Printemps Haussmann
 BHV Marais|bhv
 La Samaritaine|samaritaine
-Galeries Lafayette Haussmann
 Galeries Lafayette rooftop
 Forum des Halles shopping
 Westfield Forum des Halles
@@ -684,7 +677,6 @@ Gare Saint-Lazare|saint lazare station
 Gare Montparnasse|montparnasse station
 Gare d'Austerlitz
 Gare de Bercy
-Gare du Nord station
 Gare d'Orsay
 Charles de Gaulle Airport|cdg|roissy
 Orly Airport|orly
@@ -702,13 +694,10 @@ Bastille metro station
 Porte Dauphine metro station
 Ghost stations|metro ghost stations
 Art Nouveau metro entrances|guimard metro entrances|hector guimard entrances
-RER
-Velib|velib bikes
 Montmartre Funicular|funiculaire de montmartre
 Petit Train de Montmartre|montmartre train
 Butte Montmartre|la butte
 Montmartre Vineyard|clos montmartre|vigne de montmartre
-Le Mur des Je T'aime
 Dali Paris|espace dali
 Halle Saint-Pierre
 Cite Internationale Universitaire|cite universitaire
@@ -744,7 +733,6 @@ Belleville
 Menilmontant
 Batignolles
 Bercy
-Pigalle district|so pi
 Chinatown Paris|quartier asiatique|chinatown
 Little India|passage brady india
 Goutte d'Or
@@ -782,11 +770,9 @@ Chateau de Maisons|maisons laffitte
 Chateau d'Ecouen
 Giverny|monets garden|monet's house giverny
 Auvers-sur-Oise|auvers sur oise
-Stade de France stadium
 Disneyland|euro disney|disneyland park paris
 Walt Disney Studios Park
 Disney Village
-Parc Asterix theme park
 France Miniature
 Mont Valerien
 Ile de la Jatte|ile de la grande jatte
@@ -799,15 +785,7 @@ Chateau de Breteuil
 Champs Elysees Christmas market
 Tuileries Ferris wheel|roue de paris|grande roue de paris|paris ferris wheel
 Fete des Loges
-Nuit Blanche
 Bastille Day parade|bastille day|14 juillet|fete nationale
-Paris Fashion Week|fashion week
-Tour de France finish|tour de france
-French Open|roland garros stadium|stade roland garros
-Paris Marathon
-Fete de la Musique
-Paris Air Show
-Paris Motor Show|mondial de l'auto
 Foire du Trone
 Paris Christmas markets
 Eiffel Tower light show|eiffel tower sparkle|eiffel tower lights
@@ -816,7 +794,6 @@ Carousel at Sacre-Coeur|sacre coeur carousel
 Trocadero Carousel
 Hotel de Ville carousel
 Le Marais Jewish quarter|pletzl
-Ile Saint-Louis ice cream
 Montmartre artists
 Painters of Place du Tertre
 Statue of Liberty Ile aux Cygnes
@@ -875,7 +852,6 @@ Hotel de la Marine
 Hotel de Toulouse
 Banque de France
 Palais Royal columns
-Cafe de Flore Saint Germain
 Le Bonaparte cafe
 Pont Neuf statue
 Notre-Dame spire|notre dame spire
@@ -891,7 +867,6 @@ Paris street art
 Space Invader mosaics|invader mosaics
 Le Mur de la Paix|wall for peace
 Arcades of Rue de Rivoli
-Madeleine church|eglise de la madeleine
 Opera Comique|salle favart
 Salle Gaveau
 Cirque d'Hiver
@@ -908,9 +883,7 @@ Le Duc des Lombards
 Le Caveau de la Huchette
 Sunset Sunside
 Baiser Sale
-L'Eglise Saint-Germain-des-Pres
-Abbaye de Saint-Germain-des-Pres
-Saint-Germain-des-Pres church
+Abbaye de Saint-Germain-des-Pres|saint-germain-des-pres church|eglise saint-germain-des-pres
 Eglise Saint-Pierre-du-Gros-Caillou
 Eglise Saint-Medard
 Couvent des Cordeliers
@@ -925,15 +898,9 @@ Institut Pasteur
 Assemblee Nationale building
 Ministere des Affaires Etrangeres
 Pont de Neuilly
-Neuilly-sur-Seine
-Boulogne-Billancourt
 Vincennes
 Saint-Ouen
-Montreuil
-Issy-les-Moulineaux
-Rueil-Malmaison
 Saint-Cloud
-Meudon
 Sevres
 Sevres porcelain museum|cite de la ceramique
 Great Sphinx of Tanis
@@ -1392,3 +1359,16 @@ Hotel Le Burgundy
 Hotel Madame Reve
 Kimpton St Honore
 Bulgari Hotel Paris
+Parc des Princes|parc des princes stadium
+Stade de France|stade de france stadium
+Gare du Nord|gare du nord station
+Picasso Museum|musee picasso paris
+Musee Rodin|musee rodin paris
+Parc Asterix|parc asterix theme park
+Cafe de Flore|cafe de flore saint germain
+Conciergerie|conciergerie prison
+Pigalle|pigalle district
+Le Bon Marche|le bon marche rive gauche
+Printemps|printemps haussmann
+Galeries Lafayette|galeries lafayette haussmann
+La Madeleine|madeleine church

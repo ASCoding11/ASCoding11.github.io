@@ -30,3 +30,9 @@ Goby
 Peccary
 Lamprey
 Booby
+
+[drop]
+phallic blenny
+horse
+chimpanzee
+coyote

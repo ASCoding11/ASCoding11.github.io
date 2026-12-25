@@ -71,10 +71,6 @@ st andrews
 stirling
 shepparton
 
-[lure]
-
-[deep]
-
 [gem]
 samarkand
 sucre
@@ -83,6 +79,27 @@ shiraz
 stellenbosch
 st asaph
 
-[add]
-
 [drop]
+tagbilaran city
+champaign
+cedar city
+celina
+citrus heights
+cedar park
+cedar hill
+city of sammamish
+central islip
+center point
+central point
+langarud
+castrop rauxel
+balanga
+tabaco
+nabadwip
+palmerston north
+resistencia
+marysville
+vinhomes smart city
+moorpark
+north miami beach
+north ogden

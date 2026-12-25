@@ -156,7 +156,6 @@ Kneecap
 Shins
 Thighs
 Hips
-Waist
 Shoulders
 Chest
 Back
@@ -206,7 +205,6 @@ Muscle fibers
 Scar tissue
 Keloid scar
 New skin
-Healing wound
 Callus on bone
 Fat cells
 Brown fat
@@ -304,7 +302,6 @@ Macrophages
 Mast cells
 Osteoblasts
 Bone cells
-Tissue repair
 Fingernail ridges
 Thick skin
 Hard skin
@@ -425,7 +422,6 @@ Capillaries
 Aorta
 Heart muscle
 Heart valves
-Blood supply
 Hip bone
 Collarbone|clavicle
 Shoulder blade|scapula
@@ -485,8 +481,6 @@ Subcutaneous fat
 Fatty liver
 Fat deposits
 Bigger feet
-Arm span
-Biceps peak
 Muscle knots
 Callused palms
 Calluses on feet
@@ -508,7 +502,6 @@ Stork bite
 Angel kiss
 Spider angioma
 Pyogenic granuloma
-Lichen
 Molluscum
 Granuloma
 Seborrheic wart
@@ -560,7 +553,6 @@ Bones in a child
 Child
 Daughter
 Son
-Fetal heartbeat
 Baby's hair
 Baby's teeth
 Bun in the oven
@@ -745,7 +737,6 @@ Callus on bone after a break
 Bone callus
 New bone
 Healing bone
-Healed fracture
 Bone growth plates
 Epiphysis
 Baby fat cells

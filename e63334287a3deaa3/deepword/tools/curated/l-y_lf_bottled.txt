@@ -55,3 +55,211 @@ Potion
 Ink
 Tabasco
 Vanilla extract
+
+[drop]
+egg coffee
+swedish egg coffee
+aeropress coffee
+siphon coffee
+chemex coffee
+cowboy coffee
+boiled coffee
+moka pot coffee
+percolator coffee
+kopi joss coffee
+kopi gu you coffee
+black eye coffee
+dead eye coffee
+magic coffee
+espresso con panna
+espresso romano
+cappuccino con panna
+dry cappuccino
+wet cappuccino
+bone dry cappuccino
+red cappuccino
+espressino coffee
+caffe misto latte
+kumbakonam degree coffee
+samovar tea
+blooming tea
+tuareg tea
+butter tea
+nespresso coffee
+keurig coffee
+chock full onuts coffee
+cafe du monde coffee
+cafe la llave coffee
+ghirardelli hot cocoa
+hersheys cocoa
+van houten cocoa
+droste cocoa
+yorkshire tea
+pg tips tea
+typhoo tea
+barrys tea
+lyons tea
+red rose tea
+celestial seasonings tea
+sleepytime tea
+constant comment tea
+stash tea
+yogi tea
+pukka tea
+tata tea
+red label tea
+taj mahal tea
+wagh bakri tea
+cafe pilon coffee
+jacobs coffee
+yerba santa tea
+mormon tea
+senna tea
+slippery elm tea
+mullein tea
+horsetail tea
+ajwain tea
+onion tea
+chanca piedra tea
+bedtime tea
+afternoon tea blend
+labrador tea
+hot canned coffee
+none
+croutons
+cottage cheese
+hummus
+pico de gallo
+cacik
+salt and pepper
+warm milk
+snow cone
+float
+dirty soda
+shamrock shake
+grimace shake
+frosty
+blizzard drink
+lime spider
+orange julius
+coolatta
+egg cream
+chocolate egg cream
+chocolate egg cream soda
+cola float
+creamsicle float
+cherry coke float
+cheerwine float
+bag juice
+affogato
+cortado
+red eye
+double double
+marocchino
+bicerin
+galao
+cafezinho
+babyccino
+long macchiato
+spanish hot chocolate
+viennese hot chocolate
+caramel hot chocolate
+hazelnut hot chocolate
+orange hot chocolate
+chili hot chocolate
+hot dr pepper
+hot yuzu
+hot coke with ginger
+hot lemon coke
+hot almond milk
+cadbury hot chocolate
+galaxy hot chocolate
+options hot chocolate
+carnation hot chocolate
+ibarra hot chocolate
+marmite hot drink
+hot orange squash
+hot raspberry
+mayan hot chocolate
+peanut butter hot chocolate
+lavender hot chocolate
+hot white chocolate
+ruby hot chocolate
+vegan hot chocolate
+malted hot chocolate
+hot carob
+peppermint hot chocolate
+white hot chocolate
+salted caramel hot chocolate
+mint hot chocolate
+spiced hot chocolate
+hot malted milk
+hot lemonade
+hot cranberry juice
+hot ginger water
+hot mocha
+hot oat milk
+hot vanilla milk
+hot honey lemon
+hot ribena
+hot vimto
+short black
+cafe bombon
+cafe touba
+avena caliente
+hot honey water
+hot apple juice
+oxo drink
+cafe con miel
+cuban colada
+breve
+cafe breve
+gibraltar
+antoccino
+hot buttered milk
+einspanner
+verlangerter
+kleiner brauner
+grosser brauner
+cafe solo
+leche manchada
+garoto
+meia de leite
+abatanado
+carioca
+lagrima
+guayoyo
+marron
+perico
+tetero
+cafe lechero
+cafe chorreado
+cafe pasado
+cafe noisette
+cafe allonge
+cafe viennois
+grand creme
+ataya
+carioca de limao
+hot jell o
+hot tang
+hot barley water
+ginger infusion
+hot nesquik
+cafe con hielo
+cafe del tiempo
+cola slushie
+cream slush
+coconut slush
+cotton candy slush
+cantaloupe slush
+calamansi slush
+cactus cooler slush
+cherry limeade slush
+cherry limeade slurpee
+lemonade iced slush
+slushie
+icee
+warm vinaigrette
+submarino
+cough drops

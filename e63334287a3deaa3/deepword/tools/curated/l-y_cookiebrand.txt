@@ -61,7 +61,6 @@ Grasshopper|grasshopper cookies
 Coconut Dreams
 Pecan Sandies|sandies
 Simply Made
-Club crackers
 Biscos
 Barnum's Animals|barnums animals
 Stauffer's|stauffers
@@ -88,7 +87,6 @@ Bonne Maman Cookies
 Delacre
 Jules Destrooper
 Lotus Biscoff|lotus speculoos
-Speculoos
 Kambly
 Wernli
 Hug|hug biscuits
@@ -147,9 +145,7 @@ Hit|hit cookies
 Prinzen Rolle|prinzenrolle
 Balisto
 Duo
-Tuc
 Wasa
-Barilla
 Mulino Bianco
 Pan di Stelle
 Abbracci
@@ -377,7 +373,6 @@ Kraft caramels|kraft
 Suzy Q's|suzy q
 Honey Bun|honey buns
 Fruit Pies|hostess fruit pie
-Coffee Cake|hostess coffee cake
 Mini Muffins
 Hostess Donettes
 Little Debbie Nutty Buddy
@@ -409,12 +404,7 @@ Kellogg's|kelloggs
 Rice Krispies
 Nutri-Grain bars
 Fiber One
-Cheez-It|cheez its|cheezit
-Ritz
-Ritz Bits
-Wheat Thins
 Graham crackers|honey maid grahams
-Golden Grahams
 Teddy Grahams Honey
 Mini Chips Ahoy
 Pepperidge Farm Chessmen|chessmen
@@ -434,8 +424,6 @@ Quest|quest cookies
 Munk Pack
 Partake Foods
 Tate's Bake Shop|tates bake shop
-Lady Fingers|ladyfingers
-Savoiardi
 Pirouette
 Pepperidge Farm Pirouette
 Stroopwafel|stroopwafels
@@ -478,7 +466,6 @@ Göteborgs Kex|goteborgs
 Ballerina|ballerina kakor
 Singoalla
 Brago
-Wasa crispbread
 Mariekex
 Delicato
 Kexchoklad|kex
@@ -526,7 +513,6 @@ Hanımeller|hanimeller
 Tutku
 Ozmo
 Parle|parle biscuits
-Parle Monaco|monaco
 Krackjack
 Hide & Seek|hide and seek biscuits
 Good Day|britannia good day
@@ -593,7 +579,6 @@ Tohato
 Haitai
 Nongshim
 Crown|crown confectionery
-Custard|lotte custard
 Margaret|lotte margaret
 Mon Cher|mon cher cake
 Choco Boy
@@ -607,20 +592,17 @@ Jacob's|jacobs crackers
 Julie's|julies
 Munchy's|munchys
 Hup Seng
-Tiger Balm
 Hwa Tai
 Lexus biscuits|lexus
 Oishi
 Rebisco
 Fita
-Skyflakes|sky flakes
 Hansel
 Cream-O|cream o
 Magic Flakes
 Choc Nut|choc nut
 Goya Chocolate
 Ricoa
-Tiger Bread
 Garuda
 Nissin|nissin biscuits
 Roma|roma biscuits
@@ -647,10 +629,6 @@ Orange Slice|orange slices
 Venetian
 Tiny Teddy Biscuits
 Hundreds and Thousands
-Saladas|salada
-Cruskits
-Sao
-Vita-Weat|vita weat
 Caramello
 Cherry Ripe
 Freddo Frog
@@ -720,12 +698,10 @@ Border Biscuits|border
 Tunnock's Teacakes|teacakes
 Tunnock's Caramel Wafer|caramel wafer
 Tunnock's Snowballs|snowballs
-Baxters
 Lees|lees macaroon
 Highland Toffee
 Irn-Bru Bars
 Cadbury Ireland
-Jacob's Cream Crackers|cream crackers
 Jacob's Mikado
 Kimberley
 Coconut Creams
@@ -735,14 +711,12 @@ Lyons
 Bolands
 Butler's|butlers
 Kerry|kerrygold
-Tayto
 Leibniz Butter Biscuits|butterkeks
 Choco Prince
 Oreo Golden
 Oreo Mini|mini oreos
 Chips Ahoy Thins
 Biscoff Spread
-Speculaas
 Bastogne
 Côte d'Or Mignonnette|mignonnette
 Bonbon|bonbons
@@ -860,11 +834,9 @@ Arcoiris
 Marías Gamesa
 Mamut
 Florentinas
-Saladitas
 Habaneras
 Triki Trakes
 Canelitas
-Polvorones
 Barritas|barritas marinela
 Marinela
 Gansito
@@ -895,7 +867,6 @@ Festival|festival cookies
 Ducales
 Colombina
 Noel|galletas noel
-Saltin Noel|saltin
 Jet|jet chocolate
 Bon Bon Bum
 Super Coco
@@ -930,7 +901,6 @@ Wafer Nik
 Frugelé|frugele
 Chocman
 Beso de Negra
-Tuyo
 Strike|strike chocolate
 Cadbury Lunch Bar|lunch bar
 Bakers biscuits
@@ -951,7 +921,6 @@ Tex|tex bar
 Peppermint Crisp
 Chappies Bubblegum
 Super C
-Steers
 Simba
 Tiffany|tiffany biscuits
 Edita
@@ -1028,21 +997,7 @@ Jammie
 Bourbon Creams
 Oatflakes
 Lotus
-Spekulatius
-Lebkuchen
-Pfeffernüsse|pfeffernusse
 Dominosteine
-Stollen
-Panettone
-Pandoro
-Turrón|turron
-Torrone
-Nougat|nougat de montelimar
-Halva|halvah
-Baklava
-Loukoum
-Mochi
-Daifuku
 Pocky Sticks
 Pretz Sticks
 Yan Yan Sticks
@@ -1050,5 +1005,32 @@ White Rabbit|white rabbit candy
 Haw Flakes|haw flakes
 Guanshengyuan
 Want Want Senbei|senbei
-Rice crackers
 Dodo Biscuits
+
+[drop]
+arnotts shapes
+better cheddars
+biscoff latte
+captains wafers
+cheese nips
+cream of wheat
+cupcakes
+dairylea
+deep fried oreo
+drakes supermarkets
+goldfish
+hostess potato chips
+in a biskit
+jatz
+nabisco 100 bran
+nabisco shredded wheat
+oreo boycott
+premium plus
+pringles
+ry krisp
+ryvita
+subway
+nabisco shredded wheat factory
+triscuit
+wasabrod
+wheatables

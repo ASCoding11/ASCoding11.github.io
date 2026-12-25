@@ -186,3 +186,183 @@ bloemfontein
 brno
 douglas
 beirut
+east lansing
+tarpon springs
+greater northdale
+northdale
+voronezh
+tetouan
+st joseph
+saguenay
+corinth
+revere
+champaign
+decatur
+new britain
+joplin
+danbury
+oita
+gulfport
+lake forest
+olive branch
+medford
+tupelo
+highland park
+marlborough
+johnson city
+winona
+des plaines
+newtown
+puchong
+waltham
+blois
+dekalb
+mankato
+amherst
+ferguson
+weymouth
+southaven
+cape girardeau
+alton
+rock island
+moline
+foxborough
+berwyn
+natchez
+carbondale
+eagan
+bemidji
+leogane
+pascagoula
+kati
+galesburg
+peabody
+holyoke
+northfield
+st louis park
+maple grove
+new ulm
+fitchburg
+leominster
+meriden
+capri
+ocean springs
+bukit timah
+west haven
+red wing
+dixon
+ulu tiram
+faribault
+albert lea
+melrose
+chaguanas
+ridgeland
+anoka
+wethersfield
+belvidere
+amesbury
+gardner
+somerset
+ansonia
+mochudi
+barnstable
+haltom city
+caledonia
+abinsk
+dedham
+skopin
+shimla
+benoni
+ibiza
+gadsden
+san leandro
+tula
+trondheim
+laval
+darmstadt
+tilburg
+belgorod
+crawley
+pau
+kuopio
+eastbourne
+pointe noire
+anyang
+sedan
+thebes
+frederiksberg
+woking
+marathon
+jaunpur
+bilaspur
+drama
+rotorua
+pyeongtaek
+salta
+parana
+rudrapur
+armavir
+whangarei
+albi
+asker
+kouvola
+kos
+bo
+ambikapur
+katerini
+baoshan
+kotka
+barinas
+manbij
+salavat
+kempten
+falmouth
+novomoskovsk
+philipsburg
+evry
+peristeri
+dimitrovgrad
+montepuez
+sandnes
+homburg
+menemen
+moulins
+belovo
+nikaia
+al bab
+arta
+oktyabrsky
+ecija
+valera
+nieuwegein
+kampen
+sandefjord
+ashford
+cubuk
+soma
+sarpsborg
+t nsberg
+taourirt
+culemborg
+skien
+zwijndrecht
+laren
+seaford
+redon
+herborn
+stapleford
+kalmar
+darlington
+grand forks
+lipetsk
+ciudad bolivar
+lae
+ambato
+seinajoki
+maidstone
+jalore
+waukesha
+kinshasa
+fremont
+siena
+davao

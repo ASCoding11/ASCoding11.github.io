@@ -309,6 +309,10 @@ Randal Kolo Muani|randal muani|kolo|colo muani
 Kingsley Coman|koman
 Leandro Paredes|parades leandro
 Lee Kang-in|lee kang|li kang in
+Moisés Matias de Andrade
+Youssef Haraoui
+Rodrigo Batata
+Christopher Oualembo
 
 [drop]
 bixente lizarazu

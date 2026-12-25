@@ -534,3 +534,6 @@ Caballa
 Jurel
 Chicharro
 Sardina
+
+[drop]
+ossau iraty

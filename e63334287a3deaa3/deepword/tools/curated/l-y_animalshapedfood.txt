@@ -45,3 +45,6 @@ foie gras
 escargot
 collagen
 kopi luwak
+
+[drop]
+fruit cheese

@@ -149,16 +149,10 @@ San Giorgio del Sannio
 Santo Stefano di Cadore
 Santa Maria da Feira
 Santa Comba Dao
-Sao Joao da Madeira
-Sao Pedro do Sul
-Sao Martinho do Porto
 Santa Cruz das Flores
-Sao Roque do Pico
 Santana de Parnaiba
 Santa Barbara d'Oeste
-Sao Luis do Maranhao
 Sao Joao del-Rei
-Sao Miguel das Missoes
 Sao Francisco do Sul
 San Andres Island
 Santa Ana de Coro|coro
@@ -254,3 +248,96 @@ San Zeno
 Santa Maria del Mar
 San Telmo
 San Mames
+
+[drop]
+sao tome and principe
+sao tome
+sao paulo
+sao bernardo do campo
+sao jose dos campos
+sao goncalo
+sao jorge castle
+sao bento station
+sao joaquim national park
+sao luis
+sao jose do rio preto
+sao joao de meriti
+sao jose dos pinhais
+sao vicente
+sao jose
+sao carlos
+sao jose de ribamar
+sao leopoldo
+sao caetano do sul
+sao mateus
+sao felix do xingu
+sao lourenco da mata
+sao goncalo do amarante
+sao pedro da aldeia
+sao cristovao
+sao sebastiao
+sao joao del rei
+sao joao da boa vista
+sao bento do sul
+sao roque
+sao sebastiao do paraiso
+sao miguel dos campos
+sao borja
+sao miguel do guama
+sao gabriel
+sao francisco
+sao jose do rio pardo
+sao francisco do sul
+sao gabriel da cachoeira
+sao lourenco
+sao bento do una
+sao joaquim da barra
+sao benedito
+sao francisco de itabapoana
+sao jose de mipibu
+sao domingos de rana
+sao mateus do sul
+sao bento
+sao sebastiao do passe
+sao miguel doeste
+sao lourenco do sul
+sao fidelis
+sao gotardo
+sao paulo de olivenca
+sao goncalo dos campos
+sao raimundo nonato
+sao mateus do maranhao
+sao francisco do conde
+sao joao da barra
+sao joao batista
+sao pedro
+sao manuel
+sao caitano
+sao jose do belmonte
+sao domingos do maranhao
+sao joaquim de bicas
+sao desiderio
+sao luis de montes belos
+sao luiz gonzaga
+sao lazaro
+sao gabriel da palha
+sao domingos do capim
+sao miguel arcanjo
+sao luis do quitunde
+sao jose do egito
+sao jose da tapera
+sao domingos
+sao filipe
+sao miguel
+sao salvador do mundo
+sao lourenco dos orgaos
+sao tome island
+sao miguel island
+sao jorge island
+sao nicolau
+sao luis island
+sao vicente island
+sao francisco ridge
+sao lourenco river
+sao mateus river
+sao bartolomeu river

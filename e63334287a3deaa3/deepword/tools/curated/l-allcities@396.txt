@@ -78,8 +78,6 @@ ciudad de mexico
 [lure]
 kalamazoo
 
-[deep]
-
 [gem]
 paramaribo
 valparaiso
@@ -87,11 +85,212 @@ orvieto
 kokomo
 pago pago
 
-[add]
-
 [drop]
 guangzhou
 fremantle
 bissau
 victoria
 vatican city
+mansfield
+macclesfield
+sutton in ashfield
+north tonawanda
+lake jackson
+cleckheaton
+market harborough
+fremont
+castle rock
+bowling green
+fort collins
+trinidad
+westminster
+las cruces
+twin falls
+centennial
+golden
+lakewood
+oshawa
+guelph
+conway
+oakville
+brunswick
+coeur dalene
+richmond hill
+greeley
+grand junction
+idaho falls
+sault ste marie
+mentor
+brantford
+machida
+eagle
+loveland
+clovis
+massillon
+longmont
+nampa
+hanfeng
+gallup
+sarnia
+broomfield
+lewiston
+cornwall
+thornton
+belleville
+parker
+euclid
+dengzhou
+lorain
+chengzhong
+donghai
+chatham kent
+littleton
+daliang
+bachuan
+caldwell
+mitaka
+englewood
+danshui
+huixing
+changyuan
+yangcheng
+pickering
+licheng
+north bay
+timmins
+tachikawa
+lizhi
+guangshui
+leadville
+longfeng
+honggang
+cleveland heights
+nanjin
+chillicothe
+farmington
+cortez
+xiayang
+shenglilu
+shaker heights
+xenia
+shajing
+lecheng
+montrose
+zanesville
+findlay
+lianhe
+rexburg
+tianfu
+elyria
+ouray
+canon city
+kettering
+tama
+taibai
+vail
+pailou
+glenwood springs
+ketchum
+yanjia
+kodaira
+orillia
+wooster
+breckenridge
+baianba
+ashtabula
+nandajie
+zhoujiaba
+barberton
+welland
+zhonggulou
+alamosa
+degan
+shiwan
+salida
+kokubunji
+gunnison
+blackfoot
+kusatsu
+brockville
+beichengqu
+caidian
+shiguai
+wapakoneta
+darab
+tsushima
+tangxiang
+xiaolingwei
+inuyama
+la junta
+kariya
+bumba
+mountain home
+kuna
+burley
+tokoname
+chiryu
+ammon
+chubbuck
+jiangyin
+baise
+waukesha
+phra nakhon si ayutthaya
+bishan
+cape girardeau
+qianjiang
+wellingborough
+wantagh
+americana
+st joseph
+santos
+campinas
+kirkwood
+joplin
+latina
+mitrovica
+hannibal
+resistencia
+tivoli
+sao vicente
+lees summit
+kotor
+santo andre
+ferguson
+akashi
+ofallon
+diadema
+manbij
+rolla
+palestrina
+tonala
+resende
+chitose
+itu
+aprilia
+sedalia
+marica
+sora
+kawanishi
+kaya
+ardea
+warrensburg
+timon
+mesquita
+assis
+taourirt
+igarassu
+balsas
+leme
+abreu e lima
+monbetsu
+garda
+sao luis
+crewe
+crowborough
+caguas
+aguadilla
+salamanca
+benidorm
+mansfield
+bergama
+ramsgate

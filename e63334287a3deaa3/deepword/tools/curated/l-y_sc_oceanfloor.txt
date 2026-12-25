@@ -161,7 +161,6 @@ Pom pom crab
 Boxer crab
 Decorator crab
 Sponge decorator crab
-Coconut crab
 Blue crab
 Dungeness crab
 Stone crab
@@ -170,8 +169,6 @@ Red crab
 Green crab
 Mud crab
 Sand crab|mole crab
-Ghost crab
-Fiddler crab
 Japanese spider crab
 Arrow crab
 Pea crab
@@ -180,7 +177,6 @@ Edible crab
 Kelp crab
 Snapping shrimp
 Spot prawn
-Dumbo octopus jr
 Blanket octopus
 Mimic octopus
 Blue ringed octopus
@@ -390,21 +386,17 @@ Silver coins
 Doubloons|pieces of eight
 Ancient coins
 Amphorae|amphora
-Antikythera mechanism
 Bronze statues
 Ancient shipwreck
 Roman shipwreck
 Greek shipwreck
 Uluburun shipwreck
-Mary Rose
-Vasa
 Endurance
 HMS Erebus
 HMS Terror
 USS Arizona
 Yamato
 Musashi
-Edmund Fitzgerald
 Britannic
 SS Thistlegorm
 Wilhelm Gustloff
@@ -498,7 +490,6 @@ Underwater cemetery
 Neptune Memorial Reef
 Yonaguni monument
 Dwarka
-Lion City
 Baiae
 Port Royal
 Thonis
@@ -533,3 +524,14 @@ R'lyeh|rlyeh
 Godzilla
 Gray whale
 Walrus
+
+[drop]
+asian clam
+arctic alpine pea clam
+caribbean hermit crab
+ecuadorian hermit crab
+strawberry hermit crab
+viola hermit crab
+blueberry hermit crab
+turtle barnacle
+whale barnacle

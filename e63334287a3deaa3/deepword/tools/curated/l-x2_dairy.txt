@@ -813,7 +813,6 @@ Fettuccine Alfredo
 Vodka sauce
 Cream sauce
 White sauce
-Veloute
 Cream of mushroom soup
 Clam chowder
 Chowder
@@ -1922,7 +1921,6 @@ Sambharam
 Chhach
 Lassi Punjabi
 Patiala lassi
-Bhang lassi
 Rose lassi
 Namkeen lassi
 Meethi lassi

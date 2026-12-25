@@ -254,3 +254,32 @@ Lukhmi
 Pathar ka gosht
 Irani samosa
 Chicken 65 roll
+
+[drop]
+theeyal
+mezhukkupuratti
+mutton curry
+matta rice
+kullakar rice
+kuzhambu
+rasam
+chingri malai curry
+malabar matthi curry
+koottukari
+thoran
+dalithoy
+panchratna dal
+shahi paneer
+palak paneer
+kadai paneer
+khoya paneer
+mattar paneer
+garam masala
+jeeravan masala
+kaala masala
+mango sticky rice
+roti jala
+tarkari
+sambar
+spiced rice
+chicken chettinad

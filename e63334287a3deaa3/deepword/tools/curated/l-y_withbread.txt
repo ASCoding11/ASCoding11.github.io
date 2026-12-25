@@ -37,3 +37,49 @@ croque monsieur
 ribollita
 strata
 summer pudding
+
+[drop]
+sushki
+brown bread
+club crackers
+banbury cake
+bulla cake
+coffee cake
+cornbread
+gingerbread
+fruitcake
+welsh cake
+amish friendship bread
+apple bread
+banana bread
+batter bread
+cardamom bread
+irish soda bread
+limpa bread
+portuguese sweet bread
+pumpkin bread
+quick bread
+raisin bread
+spoonbread
+zucchini bread
+soda bread
+sandwich bread
+po boy bread
+hoagie roll
+sub roll
+club roll
+sweet roll
+cinnamon roll
+lardy cake
+dripping cake
+shortcake
+teacake
+king cake
+krantz cake
+frybread
+fish sandwich roll
+chicken salad
+chicken salad sandwich filling
+firecake
+reuben egg roll
+peanut butter sandwich girl scout cookie

@@ -76,11 +76,6 @@ thyme
 mint
 brussels sprouts
 
-[lure]
-# The list's own lure that passes here is truffle.
-
-[deep]
-
 [gem]
 # Figs with cured ham, the Roman zucchini-flower pizza, sausage and bitter greens, grilled red chicory, the
 # Brazilian favourite from a palm tree, shaved fennel, and the fruit that stands in for pulled pork.
@@ -271,7 +266,6 @@ Celery root
 Water chestnuts
 Bamboo shoots
 Lotus root
-Seaweed salad
 Nori
 Kelp
 Sea beans
@@ -705,7 +699,6 @@ Mint chutney
 Coconut chutney
 Cranberry chutney
 Guava jelly
-Date syrup
 Date paste
 Tamarind paste
 Plum chutney
@@ -718,8 +711,6 @@ Cranberry beans
 Adzuki beans
 Soybeans
 Lupini beans
-Bean salad
-Three bean salad
 Charro beans
 Black salsify
 Yacon
@@ -760,7 +751,6 @@ Aloo matar
 Baingan bharta
 Bhindi masala
 Ratatouille vegetables
-Vegetable curry
 Vegetable ragu
 Vegetable stew
 Vegetable stir fry
@@ -770,12 +760,9 @@ Veggie supreme
 Garden salad
 House salad
 Chopped salad
-Waldorf salad
 Fattoush
 Panzanella
 Horiatiki
-Shopska salad
-Israeli salad
 Kachumber
 Som tam
 Fruit salad
@@ -871,3 +858,5 @@ Peanut butter chips
 Nutella and banana
 Peanut butter and jelly
 Pumpkin pie filling
+potato salad
+potato pancakes

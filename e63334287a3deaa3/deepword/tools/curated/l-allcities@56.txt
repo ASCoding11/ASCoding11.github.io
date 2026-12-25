@@ -70,10 +70,6 @@ moroni
 mbabane
 mukden
 
-[lure]
-
-[deep]
-
 [gem]
 mostar
 matera
@@ -82,8 +78,33 @@ mount isa
 mdina
 majuro
 
-[add]
-
 [drop]
 detroit
 nashville
+port said
+sidon
+axum
+tiberias
+rangpur
+lamia
+shinyanga
+chios
+kirkwood
+sinop
+naucalpan de juarez
+taian
+samut prakan
+chatham kent
+doboj
+sabratha
+skagway
+rondonopolis
+varzea grande
+talavera
+chacao
+abaetetuba
+el hatillo
+ibague
+fiumicino
+sheberghan
+west bloomfield township

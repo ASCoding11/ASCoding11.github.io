@@ -46,3 +46,17 @@ bear
 goat
 polar bear
 husky
+dolphin
+penguin
+jaguar
+sloth
+butterfly
+mosquito
+flamingo
+lemur
+okapi
+narwhal
+axolotl
+weasel
+albatross
+baboon

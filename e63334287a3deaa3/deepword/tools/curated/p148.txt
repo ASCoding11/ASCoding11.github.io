@@ -125,8 +125,6 @@ chocolate coin
 mozzarella ball
 peach rings
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 pizza|pizza pie|whole pizza|cheese pizza|pepperoni pizza|personal pizza|deep dish pizza|pizzetta|mini pizza
@@ -447,9 +445,7 @@ Froot loops|fruit loops|honey loops
 Apple jacks|apple jack
 Hula hoops|hula hoop
 Potato chip|chip|crisp|potato chips|crisps|pringle|pringles
-Corn nuts|corn nut
 Wasabi pea|wasabi peas|roasted chickpeas
-Peanut|coated peanut|coated peanuts|japanese peanuts
 Bagel bites|bagel bite|pizza bites|pizza rolls round
 Mini quiche|mini quiches
 Pretzel ring|pretzel rings|pretzel o
@@ -500,7 +496,6 @@ Yukon gold
 Purple potato
 Taro
 Eddo
-Malanga
 Kohlrabi bulb
 Fennel bulb
 Iceberg lettuce
@@ -508,9 +503,7 @@ Adzuki bean
 Pigeon pea
 Black bean
 Navy bean
-Corn kernel
 Jack o lantern pumpkin
-Ivy gourd
 Eggplant slice
 Heirloom tomato
 Cherry tomatoes on the vine
@@ -600,7 +593,6 @@ Bing
 Shaobing
 Xiaolongbao
 Sheng jian bao
-Har gow
 Wonton
 Khinkali
 Manti
@@ -683,7 +675,6 @@ Cereal ball
 Trix balls
 Captain Crunch berries
 Cookie Crisp
-Pistachios
 Edamame beans
 Boba
 Fregola
@@ -712,10 +703,8 @@ Hamburger steak
 Filet
 Tenderloin medallion
 Caviar pearls
-Oyster
 Sea urchin
 Uni
-Abalone
 Kiwi slice
 Orange wheel
 Zucchini slice
@@ -836,7 +825,6 @@ Lucuma
 Miracle berry
 Muntingia|jamaican cherry
 Nance
-Cashew apple
 Hog plum
 Ambarella
 Bignay
@@ -939,7 +927,6 @@ Spherification ball
 Molecular gastronomy pearl
 Fruit caviar
 Lime caviar|finger lime
-Jackfruit seed
 Lychee jelly
 Coconut jelly
 Agar ball

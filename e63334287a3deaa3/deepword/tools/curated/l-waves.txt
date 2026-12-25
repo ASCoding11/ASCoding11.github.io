@@ -105,8 +105,6 @@ cathode ray
 moonbeam
 cosmic microwave background
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 beach wave|beach waves
@@ -525,7 +523,6 @@ Neutron radiation
 Black body radiation
 Solar radiation
 Tractor beam
-Ray gun
 Plasma ray
 Stun ray
 X ray beam
@@ -552,8 +549,6 @@ Cell signal
 Broadcast wave
 Shortwave radio
 Longwave radio
-Ham radio
-Citizens band
 Radio pulse
 Gamma pulse
 Pulsar beam
@@ -631,8 +626,6 @@ Clean wave
 Mushy wave
 Hollow wave
 Slab
-Left
-Right
 A frame|a frame wave
 Wedge wave
 Bomb set|bomb
@@ -644,7 +637,6 @@ Double up
 Reform
 Inside wave
 Outer reef wave
-Big wave surfing
 Tow in wave
 Banzai Pipeline
 Jaws|Peahi
@@ -688,7 +680,6 @@ Queen wave|queens wave
 Pageant wave
 Parade wave
 Beauty queen wave
-Jazz hands
 Farewell wave
 Farmer wave|farmers wave
 Two finger wave
@@ -730,14 +721,10 @@ Wolfing waves
 Wave cap waves
 Pin wave
 Heat wave summer
-Hot spell
-Arctic blast
 Gravity wave cloud
 Wave cloud
-Lenticular cloud
 Kelvin Helmholtz cloud
 Undulatus cloud
-Asperitas
 African easterly wave
 Inertial wave
 Inertia gravity wave
@@ -816,11 +803,9 @@ Hertzian waves|hertzian wave
 Radiant heat
 Background radiation
 Nuclear radiation
-Radioactive decay
 Fission neutrons
 Fast neutron
 Thermal neutron
-Neutron flux
 Proton therapy beam
 Carbon ion beam
 Electron radiation
@@ -976,7 +961,6 @@ Millimetre wave scan
 Backscatter x ray
 CT scan x ray
 Mammogram x ray
-Fluoroscopy
 Radiotherapy beam
 Doppler ultrasound
 Shock wave therapy
@@ -1088,7 +1072,6 @@ Fifth wave
 Democratic wave
 Blue wave
 Red wave
-Pink tide
 Green wave
 Orange wave
 Rainbow wave
@@ -1097,8 +1080,6 @@ Wave of democratization
 Third wave of democracy
 Chinese wave
 Japanese wave
-British Invasion
-Second British Invasion
 New wave of British heavy metal|nwobhm
 New wave music
 Cold wave music
@@ -1139,22 +1120,16 @@ Third wave emo
 Fourth wave emo
 New wave of American heavy metal
 New wave of thrash metal
-Black metal second wave
 First wave black metal
 Second wave black metal
 Third wave black metal
 New wave of traditional heavy metal
-Punk wave
-Grunge wave
-Indie wave
-Britpop wave
 New Wave of New Wave
 Neue Deutsche Welle
 Nouvelle vague music
 Ethereal wave
 Minimal synth
 Electro wave
-Post wave
 Wave rock
 Tech wave
 Crypto wave
@@ -1180,13 +1155,11 @@ Wavicle
 Pilot wave theory
 Probability amplitude
 Quantum ripple
-Vacuum fluctuation
 Field wave
 Gravity ripple
 Spacetime ripple
 Gravitational lensing ray
 Null ray
-Light cone
 Ray tracing ray
 Ray casting ray
 Shadow ray
@@ -1209,7 +1182,6 @@ Atomic ray
 Disintegrator ray
 Death ray Tesla|teslas death ray
 Mind control ray
-Laser cannon
 Phaser
 Blaster beam
 Proton pack beam
@@ -1217,9 +1189,6 @@ Kamehameha
 Eye beam
 Optic blast
 Heat vision
-Freeze breath
-Ion cannon
-Particle cannon
 Gravity beam
 Repulsor ray
 Pull ray
@@ -1438,7 +1407,6 @@ Dwarf numbfish
 Onefin electric ray
 Sixgill stingray
 Deepwater stingray
-Fin ray fish|ray finned fish
 Ray fin
 Lepidotrichia
 Ray of a starfish|starfish ray
@@ -1459,7 +1427,3 @@ Angle ray
 Positive ray maths
 Bisecting ray
 Roker
-
-[drop]
-
-[show]

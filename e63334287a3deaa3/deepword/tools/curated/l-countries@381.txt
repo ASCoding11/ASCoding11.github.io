@@ -40,13 +40,6 @@ solomon islands
 marshall islands
 --- 30
 
-[lure]
-# Burkina Faso is the list's own lure: the two-word name that is fun to say pays 30 here.
-
-[deep]
-# Nothing to write: the Republic of the Congo, Saint Lucia, the Cook Islands, Sint Maarten and Northern Cyprus are
-# deep because no said line names them.
-
 [gem]
 # Eight two-word (and longer) countries almost nobody gets to: five in and off Africa, two "and" islands in the
 # Caribbean, and the eastern half of Timor.
@@ -59,6 +52,5 @@ antigua and barbuda
 saint vincent and the grenadines
 east timor
 
-[add]
-
 [drop]
+bangladesh

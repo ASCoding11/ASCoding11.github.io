@@ -32,3 +32,7 @@ Bloodworm
 Barbary sheep
 Salp
 Bristle worm
+
+[drop]
+antelope
+thrips

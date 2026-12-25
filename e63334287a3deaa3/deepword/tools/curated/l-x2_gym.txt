@@ -406,7 +406,6 @@ Floor routine
 Beam routine
 Bar routine
 Pommel
-Mushroom
 Rings final
 Vault final
 Beam final
@@ -428,49 +427,13 @@ Dance series
 Connection
 Combination
 Routine
-Exercise
 Element
 Skill
-Difficulty value
-D score
-E score
-Execution
-Start value
-Deduction
-Neutral deduction
-Out of bounds
 Step out
 Landing
 Salute
 Chalk up
-Grips
-Dowel grips
-Hand guards
-Tiger paws
-Leotard
-Unitard
-Singlet
 Spotting
-Spotter
-Spotting block
-Panel mat
-Crash mat
-Landing mat
-Springboard
-Vault table
-Vault horse
-Runway
-Reuther board
-Beam pad
-Mini trampoline
-Tumble track
-Air track
-Rod floor
-Spring floor
-Foam pit
-Loose foam pit
-Resi pit
-Strap bar
 Low bar
 High bar kip
 Bar transition
@@ -774,11 +737,6 @@ Half in half out triffis
 Full twisting double back
 Back somersault tucked
 Front somersault piked
-Time of flight
-Horizontal displacement
-Trampoline bed
-Trampoline frame
-Tumbling track
 Whip back series
 Rhythmic routine
 Rhythmic hoop
@@ -851,8 +809,6 @@ Men's group
 Balance routine
 Dynamic routine
 Combined routine
-Base
-Flyer
 Partner balance
 Hand to hand
 Hand to hand balance
@@ -881,19 +837,14 @@ Aerobic dance
 Gymnastics for all
 TeamGym
 Acro dance
-Floor music
 Beam choreography
-Choreography
-Artistry
 Dance element
 Leap series
 Leap pass
 Jump series
 Turn series
 Mixed series
-Composition
 Element group
-Code of points
 Compulsory routine
 Compulsories
 Optionals
@@ -946,5 +897,4 @@ Lunge to handstand
 Lever
 Hurdle
 Power hurdle
-Body shape
-Pointed toes
+Flip

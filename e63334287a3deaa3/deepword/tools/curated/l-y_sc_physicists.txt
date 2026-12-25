@@ -24,11 +24,11 @@ Archimedes
 Brian Cox
 James Clerk Maxwell
 Michio Kaku
-Sheldon Cooper
 Alessandro Volta
 Georg Ohm
 Heinrich Hertz
 Katherine Johnson
+Blaise Pascal
 
 [gem]
 Chien-Shiung Wu
@@ -38,3 +38,18 @@ Hans Geiger
 Christiaan Huygens
 Peter Higgs
 Andre-Marie Ampere
+
+[drop]
+eadweard muybridge
+zurab noghaideli
+denis petau
+lucio lara
+dipesh chakrabarty
+rimantas sadzius
+hossein nasr
+francesco algarotti
+diederik samsom
+bobby henderson
+jacob aall
+sheldon cooper
+leonard hofstadter

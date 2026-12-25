@@ -37,3 +37,157 @@ Turquoise-browed motmot
 Indian pitta
 Himalayan monal
 Paradise tanager
+
+[drop]
+saw billed hermit
+bronzy hermit
+reddish hermit
+planalto hermit
+broad tipped hermit
+rufous breasted hermit
+hermits
+tawny bellied hermit
+band tailed barbthroat
+scale throated hermit
+hook billed hermit
+little hermit
+long tailed hermit
+straight billed hermit
+long billed hermit
+minute hermit
+great billed hermit
+koepckes hermit
+needle billed hermit
+cinnamon throated hermit
+pale bellied hermit
+streak throated hermit
+buff bellied hermit
+stripe throated hermit
+pale tailed barbthroat
+mexican hermit
+barons hermit
+common bush tanager
+tiny tyrant manakin
+eastern chat tanager
+serra do mar tyrant manakin
+dwarf tyrant manakin
+saffron crested tyrant manakin
+yellow whiskered bush tanager
+tacarcuna bush tanager
+yellow throated bush tanager
+ashy throated bush tanager
+pale bellied tyrant manakin
+wieds tyrant manakin
+pirre bush tanager
+western chat tanager
+sulphur bellied tyrant manakin
+snow bunting
+reed bunting
+corn bunting
+lapland bunting
+lark bunting
+little bunting
+rustic bunting
+house bunting
+pine bunting
+rock bunting
+mckays bunting
+meadow bunting
+striolated bunting
+chestnut eared bunting
+cinereous bunting
+pallass reed bunting
+cape bunting
+cinnamon breasted bunting
+socotra bunting
+tristrams bunting
+godlewskis bunting
+ochre rumped bunting
+jankowskis bunting
+tibetan bunting
+goslings bunting
+vincents bunting
+long legged bunting
+indian grey hornbill
+malabar grey hornbill
+african grey hornbill
+sri lanka grey hornbill
+congo pied hornbill
+west african pied hornbill
+pied hornbill
+pale billed hornbill
+western dwarf hornbill
+eastern dwarf hornbill
+hemprichs hornbill
+bradfields hornbill
+monteiros hornbill
+tickells brown hornbill
+austens brown hornbill
+bushy crested hornbill
+western long tailed hornbill
+eastern long tailed hornbill
+piping hornbill
+little corella
+long billed corella
+tanimbar corella
+western corella
+solomons corella
+corella
+red vented cockatoo
+blue eyed cockatoo
+eleonora cockatoo
+triton cockatoo
+carnabys black cockatoo
+baudins black cockatoo
+canada jay
+iranian ground jay
+xinjiang ground jay
+mongolian ground jay
+turkestan ground jay
+ground jay
+sichuan jay
+crested jay
+sao tome oriole
+ashy minivet
+ryukyu minivet
+swinhoes minivet
+cinnamon manakin tyrant
+olive manakin
+jet manakin
+inaccessible island finch
+nightingale island finch
+gough finch
+wilkinss finch
+vasa parrot
+greater vasa parrot
+lesser vasa parrot
+comoro black parrot
+seychelles black parrot
+mascarene grey parakeet
+pied kingfisher
+crested kingfisher
+giant kingfisher
+bornean brown barbet
+malayan brown barbet
+sombre hummingbird
+palm tanager
+magpie tanager
+puerto rican tanager
+olive green tanager
+olive backed tanager
+cinnamon tanager
+red billed pied tanager
+slaty tanager
+cone billed tanager
+carmiols tanager
+snowy cotinga
+yellow billed cotinga
+olive sunbird
+mangrove sunbird
+giant sunbird
+socotra sunbird
+little green sunbird
+seychelles sunbird
+
+[add]
+Marvellous spatuletail|marvelous spatuletail

@@ -44,3 +44,51 @@ Old Los Angeles Zoo
 The Broad
 Magic Castle
 Museum of Jurassic Technology
+
+[drop]
+sherman way
+buena vista street
+hill street
+long beach boulevard
+coldwater canyon avenue
+centinela avenue
+century boulevard
+garvey avenue
+san fernando road
+warner boulevard
+flower street
+hope street
+olive street
+delongpre avenue
+leland way
+hawthorn avenue
+boyce avenue
+brunswick avenue
+lomita avenue
+glendon avenue
+gayley avenue
+tampa avenue
+vanowen street
+bill lambert way
+lindley avenue
+olive avenue
+louise avenue
+bel aire drive
+san fernando boulevard
+sunset canyon drive
+orange grove avenue
+bruno street
+palm avenue
+florence avenue
+north la brea avenue
+culver boulevard
+foothill boulevard
+vermont avenue
+at and t madison complex tandem office
+palisades charter elementary school
+long beach city college
+mta building
+atelier
+west ocean condominiums 2
+ucla student activities center
+lyon center

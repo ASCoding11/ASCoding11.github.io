@@ -46,3 +46,5 @@ ecuador
 germany
 georgia
 kuwait
+slovenia
+latvia

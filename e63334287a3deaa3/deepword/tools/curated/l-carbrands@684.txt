@@ -67,3 +67,6 @@ Stutz
 Praga
 Elva
 Zenvo
+
+[drop]
+nissan

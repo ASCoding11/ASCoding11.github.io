@@ -274,3 +274,6 @@ Swimrun
 Ice stock
 Tent pegging
 Buzkashi
+
+[drop]
+handcycling

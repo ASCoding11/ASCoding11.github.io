@@ -142,8 +142,6 @@ classics
 botany
 agriculture
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 bible study|bible studies
@@ -1700,7 +1698,6 @@ Pentathlon
 Decathlon
 Shot put
 Javelin
-Discus
 High jump
 Long jump
 Pole vault

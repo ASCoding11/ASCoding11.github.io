@@ -553,3 +553,16 @@ Snow trail
 Snowshoe path
 Sled run
 Toboggan run
+
+[drop]
+a brake pedal
+bike pedal
+gas pedal
+clutch
+piano pedal
+foot pump
+trash can pedal
+sewing machine pedal
+guitar pedal
+paddle boat pedal
+stirrup

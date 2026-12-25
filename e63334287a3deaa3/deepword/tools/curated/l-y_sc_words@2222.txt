@@ -47,3 +47,11 @@ constellation
 [add]
 conclusion
 hypertension
+
+[drop]
+wave of immigration
+wave of emotion
+wave election
+wave of democratization
+tea plantation
+barn

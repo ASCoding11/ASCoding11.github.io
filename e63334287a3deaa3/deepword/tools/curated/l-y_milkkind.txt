@@ -86,7 +86,6 @@ Gerber formula
 Bobbie formula
 Earth's Best formula
 Pediasure
-Ensure
 Boost
 Carnation Instant Breakfast
 Nido
@@ -114,11 +113,7 @@ Strawberry milkshake
 Vanilla milkshake
 Banana milkshake
 Malt|malted
-Frappe
-Milk punch
-Bourbon milk punch
 Thickshake
-Smoothie
 Lassi
 Mango lassi
 Sweet lassi
@@ -161,9 +156,6 @@ Double cream
 Single cream
 Pouring cream
 Thickened cream
-Spray cream|whipped cream
-Reddi wip
-Cool whip
 Coffee creamer
 Coffee mate
 International Delight
@@ -175,8 +167,6 @@ Half and half cream
 Light whipping cream
 Sweetened condensed milk
 Condensed milk tube
-Dulce de leche
-Cajeta
 Evaporated goat milk
 Carnation milk
 Pet milk
@@ -314,7 +304,6 @@ Alquería
 Lechera
 Leche
 Lait
-Latte
 Milch
 Gyunyu
 Doodh
@@ -428,32 +417,10 @@ Black soy milk|black bean milk
 Black sesame milk
 Red bean milk
 Green tea milk
-Matcha latte
-Chai latte
 Latte milk
-Cafe au lait
 Cafe con leche
-Cortado
-Flat white
-Cappuccino
-Latte macchiato
 Milk coffee
-Coffee milk syrup
-Dirty chai
-Teh tarik
-Masala chai
-Chai
-Doodh pati
-Kashmiri chai
-Noon chai
-Butter tea
-Hong Kong milk tea
-Thai iced tea
-Royal milk tea
-Bubble milk tea
-Taro milk tea
 Brown sugar boba milk
-Strawberry milk tea
 Banana milk drink
 Binggrae banana milk
 Melona milk
@@ -469,20 +436,12 @@ Peppermint milk
 Pumpkin spice milk
 Eggnog milk
 Holiday nog
-Coquito
-Rompope
-Ponche crema
-Sabajón
 Leche merengada
 Atole
-Champurrado
 Arroz con leche drink
 Horchata de arroz
 Horchata de chufa
 Kunu
-Sikhye
-Sujeonggwa
-Misutgaru latte
 Haldi doodh|turmeric milk
 Turmeric latte
 Badam doodh
@@ -490,24 +449,12 @@ Thandai
 Basundi
 Rabdi
 Kheer milk
-Payasam
-Sheer khurma
 Masala doodh
 Rose doodh
 Rooh Afza milk
-Falooda drink
-Milk sherbet
 Sahlab|salep
 Sachlav
-Boza
 Muscle Milk shake
-Protein shake
-Slim Fast
-Huel
-Soylent
-Meal replacement shake
-Weight gainer
-Mass gainer
 Kefir drink
 Lifeway kefir
 Biotiful kefir
@@ -521,7 +468,6 @@ Probiotic shot
 Vitagen
 Snow Brand
 Glico
-Kirin milk tea
 Bear Brand sterilized milk
 Milo drink
 Nesquik chocolate
@@ -541,8 +487,6 @@ Nesquik powder
 Quik powder
 Swiss Miss
 Chocolate syrup milk
-Bosco
-Fox's U-bet
 Hershey's syrup milk
 Farm fresh milk
 Fresh milk
@@ -551,7 +495,6 @@ Glass bottle milk
 Milk in a bag|bagged milk
 Carton milk
 Box milk|boxed milk
-Milk jug
 Gallon of milk
 Pint of milk
 School milk carton
@@ -621,12 +564,6 @@ Nutramigen
 Alimentum
 Elecare
 Hazelnut chocolate milk
-Oat milk latte
-Pistachio latte
-Almond latte
-Coconut latte
-Soy latte
-Macadamia latte
 Pea protein milk
 Dug
 Mighty pea milk
@@ -714,7 +651,6 @@ Illuma
 S-26
 Nan formula
 Lactogen
-Cerelac
 Pediasure grow and gain
 Enfagrow
 Similac Total Comfort
@@ -734,3 +670,27 @@ Alula
 A2 Platinum
 Bubs
 Oli6
+
+[drop]
+arabic clotted cream
+blue cheese buttermilk
+clotted cream
+cornish clotted cream
+cottage cheese
+egg cream
+fat content of milk
+gola with condensed milk
+gruyere cream
+honey and clotted cream
+lindt lindor milk
+lions milk
+milk of magnesia
+mongolian clotted cream
+okroshka on kefir
+rice in coconut milk
+ritter sport alpine milk
+scones and clotted cream
+tapioca with milk
+youtiao and soy milk
+banana in coconut milk
+iced coffee with milk

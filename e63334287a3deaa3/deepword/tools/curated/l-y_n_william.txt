@@ -467,12 +467,6 @@ Billie Myers
 Willa Holland
 Willa Fitzgerald
 Willa Ford
-Willard Scott
-Willard Boyle
-Willard Gibbs|josiah willard gibbs
-Willard Mitt Romney|mitt romney
-Willard Motley
-Willard Wigan
 Willem van Gogh
 Willem Kloos
 Willem Einthoven
@@ -495,7 +489,15 @@ Wilhelm Kempff
 Wilhelm Leibniz|gottfried wilhelm leibniz
 Wilhelm Maybach
 Willi Baumeister
-Willis Carrier
-Willis Lamb
-Willis McGahee
-Willis Haviland Carrier
+
+[drop]
+willow smith
+willow shields
+willard libby
+willard van orman quine
+willis reed
+willis h obrien
+willoughby hamilton
+willard rice
+willson contreras
+willard schmidt

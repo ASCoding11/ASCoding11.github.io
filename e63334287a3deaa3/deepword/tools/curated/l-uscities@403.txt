@@ -111,11 +111,6 @@ kissimmee
 wilkes barre
 fall river
 
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
 # Doubled letters with a story: the Wright brothers' town, the ghost-story village, a gold-rush town, two Florida
@@ -216,3 +211,154 @@ east lansing
 nantucket
 medford
 sturgis
+smiths station
+elba
+san leandro
+gadsden
+tarpon springs
+greater northdale
+northdale
+scenic oaks
+crescent springs
+smithsburg
+weyers cave
+meyersdale
+bayou gauche
+ault field
+laurys station
+country club
+decatur
+st joseph
+sandwich
+norwalk
+mankato
+meriden
+shirley
+hope
+brewer
+highland park
+danbury
+caribou
+springdale
+lake forest
+dekalb
+volcano
+revere
+des plaines
+new britain
+marlborough
+foxborough
+ferguson
+alton
+cape girardeau
+olive branch
+bemidji
+waltham
+rock island
+granite city
+carbondale
+indianola
+southaven
+moline
+gloucester
+pascagoula
+virginia
+alfred
+winona
+galesburg
+barnstable
+malden
+haltom city
+swansea
+new ulm
+ware
+holyoke
+berwyn
+dedham
+weymouth
+grand canyon
+fitchburg
+wilton
+new albany
+st louis park
+ocean springs
+brainerd
+peabody
+leominster
+north branford
+wales
+four seasons
+northlake
+clarkston
+eagan
+dixon
+monmouth
+west haven
+centralia
+ladue
+albert lea
+red wing
+china
+north adams
+maple grove
+faribault
+cos cob
+estes park
+mendon
+chardon
+anoka
+wethersfield
+cloquet
+houlton
+melrose
+hermon
+sansom park
+cheltenham
+waikoloa
+luverne
+northumberland
+edgartown
+uxbridge
+amesbury
+belvidere
+hiram
+gardner
+cornish
+worthington
+north falmouth
+lanesborough
+east douglas
+montevideo
+laurel park
+bernardston
+provincetown
+westworth
+bridgton
+grand marais
+milo
+roseau
+lunenburg
+pipestone
+chepachet
+rumney
+poultney
+new marlborough
+whitaker
+rosendale
+winterport
+hodgdon
+kenduskeag
+wauregan
+lake lure
+new preston
+prices fork
+center harbor
+punahou
+grand forks
+southside
+horseshoe bay
+waukesha
+thornton
+idaho springs
+canonsburg
+camp point

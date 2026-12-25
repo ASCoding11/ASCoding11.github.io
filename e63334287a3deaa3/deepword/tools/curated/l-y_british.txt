@@ -494,3 +494,6 @@ battenberg|battenberg cake
 victoria sponge|victoria sandwich|victoria sponge cake
 butterfly cakes|butterfly buns
 rock cakes|rock buns
+
+[drop]
+royal english breakfast latte

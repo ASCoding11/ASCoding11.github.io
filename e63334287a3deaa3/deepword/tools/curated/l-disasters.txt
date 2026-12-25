@@ -100,8 +100,6 @@ megatsunami
 tunguska event
 carrington event
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
@@ -867,8 +865,6 @@ Petrinja earthquake
 Basel earthquake
 Dover Strait earthquake
 Great Kanto fire
-Great Chicago Fire
-Great Fire of London
 Hinckley fire
 Matheson fire
 Cloquet fire
@@ -934,7 +930,6 @@ Bengal famine
 Great Chinese Famine
 Great Famine of 1315
 Russian famine
-Holodomor
 Somalia famine
 North Korean famine
 Biafra famine
@@ -947,7 +942,6 @@ Highland potato famine
 Year of the Great Frost
 Volcanic winter of 536
 Late Antique Little Ice Age
-Medieval Warm Period
 Snowball Earth
 Last Glacial Maximum
 Ordovician extinction
@@ -1140,8 +1134,6 @@ powder avalanche
 slab avalanche
 cornice collapse
 icefall
-ice storm warning
-hail storm damage
 funnel cloud
 multiple vortex tornado
 wedge tornado
@@ -1192,7 +1184,6 @@ sunny day flooding
 nuisance flooding
 high tide flood
 wave surge
-flood tide
 dune erosion
 river erosion
 gully erosion
@@ -1210,7 +1201,6 @@ harvest failure
 wet bulb event
 humidity wave
 cold air outbreak
-siberian high
 polar outbreak
 blue norther
 norther
@@ -1295,7 +1285,6 @@ cocoliztli epidemic
 third plague pandemic
 mpox outbreak
 foot and mouth outbreak
-mad cow disease
 chestnut blight
 dutch elm disease
 phylloxera
@@ -1700,7 +1689,3 @@ storm floris
 great storm of 1987 uk
 october storm
 burns night storm
-
-[drop]
-
-[show]

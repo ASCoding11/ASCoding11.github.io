@@ -79,3 +79,6 @@ flashlight fish
 flying snake
 fer de lance
 flying dragon
+
+[drop]
+pheasant

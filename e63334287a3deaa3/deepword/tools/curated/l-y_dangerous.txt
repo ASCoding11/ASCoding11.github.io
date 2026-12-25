@@ -45,3 +45,68 @@ Tsetse fly
 Blue-ringed octopus
 Stonefish
 Saltwater crocodile
+
+[drop]
+ladybug
+firefly
+milkweed bug
+pipevine swallowtail
+zebra longwing
+african monarch
+cairns birdwing
+lubber grasshopper
+pin tailed whydah
+shaft tailed whydah
+straw tailed whydah
+steel blue whydah
+togo paradise whydah
+chuck wills widow
+lucia widow
+yellow veined widow
+portia widow
+deceptive widow
+spring widow
+black brotula
+peacock spider
+jumping spider
+redback jumping spider
+zebra spider
+garden spider
+cellar spider
+grass spider
+giant house spider
+cross spider
+raft spider
+ogre faced spider
+bolas spider
+lynx spider
+bird dropping spider
+wasp spider
+spiny orb weaver
+arrowhead spider
+st andrews cross spider
+spitting spider
+purse web spider
+golden orb weaver
+black and yellow garden spider
+orb weaver
+crab spider
+ball python
+pygmy python
+anchietas dwarf python
+spotted python
+stimsons python
+calabar python
+woma python
+bismarck ringed python
+timor python
+mexican burrowing python
+rough scaled python
+ethiopian wolf
+maned wolf
+atlantic weasel shark
+stone centipede
+soil centipede
+pseudoscorpion
+remipede
+blue tiger

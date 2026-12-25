@@ -117,7 +117,6 @@ Fungicides
 Crop dusting|crop dusters
 Lawn fertilizer
 Algae blooms|algal bloom
-Overfishing
 Bottom trawling|trawlers
 Ghost nets
 Fish farms|fish farming
@@ -379,13 +378,11 @@ Dryers
 Air conditioning
 Refrigerators
 Freezers
-Heat pumps
 Water heaters
 Swimming pools
 Hot tubs
 Golf courses
 Lawns
-Sprinklers
 Leaves burning|leaf burning
 Yard waste
 Compost piles
@@ -438,7 +435,6 @@ Neighbors
 Dogs barking|barking dogs
 Roosters
 Bright lights
-Light pollution
 Neon signs
 Spotlights
 Stadium lights
@@ -531,11 +527,6 @@ Gas fumes
 Exhaust fumes
 Heat|thermal pollution
 Hot water from power plants
-Air pollution
-Water pollution
-Noise pollution
-Soil pollution
-Plastic pollution
 Nurdles
 Fishing line
 Fishing lures
@@ -543,8 +534,6 @@ Lead sinkers|fishing weights
 Shotgun shells
 Golf balls
 Tennis balls
-Footballs
-Balls
 Shopping carts
 Bikes in rivers
 Shopping malls
@@ -616,7 +605,6 @@ Ppe
 Test tubes
 Labs|laboratories
 Science experiments
-Chemistry sets
 Schools
 Offices
 Paper cups
@@ -624,7 +612,6 @@ Paper bags
 Cardboard boxes
 Styrofoam cups
 Foam trays
-Egg cartons
 Meat trays
 Plastic wrap on food
 Produce stickers|fruit stickers
@@ -660,7 +647,6 @@ Jet boats
 Hovercraft
 Airboats|airboat
 Seaplanes
-Blimps
 Hot air balloons|hot air balloon
 Drones
 Go karts|go kart
@@ -769,7 +755,6 @@ Aluminum cans
 Beer cans
 Beer bottles
 Wine bottles
-Corks
 Wine making
 Coffee grounds
 Coffee
@@ -805,10 +790,7 @@ Depleted uranium
 Nuclear subs|nuclear submarines
 Radioactive waste
 Nuclear accidents
-Medical x rays
-Mri machines
 Dental fillings|amalgam fillings
-Mercury in fish
 Thermostats with mercury
 Old batteries
 Button batteries
@@ -817,8 +799,6 @@ Disposable vapes
 Disposable cameras
 Disposable lighters
 Disposable chopsticks
-Bamboo forks
-Wooden toothpicks
 Disposable forks
 Plastic knives
 Plastic spoons
@@ -831,12 +811,8 @@ Stickers
 Sticky notes|post it notes
 Pens
 Markers
-Crayons
 Highlighters
-Erasers
-Pencil shavings
 Paper scraps
-Notebooks
 Printer paper
 Envelopes
 Packing tape
@@ -858,9 +834,7 @@ Fidget spinners
 Pool floats|pool toys
 Inflatables
 Bouncy castles
-Trampolines
 Fake grass|artificial turf
 Turf fields
 Rubber mulch
 Crumb rubber
-Playgrounds

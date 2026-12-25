@@ -55,3 +55,76 @@ The room
 Fortune cookie
 Braille
 Sheet music
+
+[drop]
+proto indo european language
+adamic language
+proto italic language
+common romanian
+proto oghuz
+proto austronesian
+proto polynesian
+proto algonquian
+proto uto aztecan
+proto mayan
+proto dravidian
+proto indo iranian
+proto iranian
+proto sino tibetan
+graeco armenian
+graeco aryan
+proto mongolian
+proto albanian
+proto malayo polynesian
+proto indo aryan
+proto armenian
+proto anatolian
+proto tocharian
+proto afroasiatic
+proto austroasiatic
+proto kartvelian
+proto athabaskan
+proto siouan
+proto iroquoian
+proto salishan
+proto wakashan
+proto yuman
+proto tupian
+proto arawakan
+proto cariban
+proto quechuan
+proto aymaran
+proto panoan
+proto chibchan
+proto otomanguean
+proto mixe zoquean
+proto totonacan
+proto muskogean
+proto caddoan
+proto tanoan
+proto tibeto burman
+proto pama nyungan
+proto northeast caucasian
+proto northwest caucasian
+proto yeniseian
+proto dene yeniseian
+proto chukotko kamchatkan
+proto nilo saharan
+proto micronesian
+proto eastern polynesian
+proto hurro urartian
+proto finnic
+proto uralic
+proto celtic
+proto slavic
+proto basque
+sentinelese
+arin language
+chuvan language
+omok language
+kaskian language
+pumpokol language
+carabayo language
+korubo language
+weyto language
+nasarian

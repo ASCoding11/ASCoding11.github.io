@@ -212,3 +212,6 @@ Scout rocket
 Vanguard rocket
 Juno I rocket
 Hubble servicing mission
+
+[drop]
+apollo 20

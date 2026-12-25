@@ -196,3 +196,6 @@ Sheepdog trials
 Barn hunt
 Scent work
 Disc dog
+
+[drop]
+color run

@@ -576,3 +576,6 @@ Duck fat pastry
 Duck fat chips
 Duck egg pasta
 Duck egg sponge cake
+
+[drop]
+lamb confit arabic

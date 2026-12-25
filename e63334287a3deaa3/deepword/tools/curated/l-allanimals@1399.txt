@@ -33,3 +33,7 @@ Lapwing
 doodlebug
 moor frog
 bushpig
+
+[drop]
+orangutan
+daddy longlegs

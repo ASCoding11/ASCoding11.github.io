@@ -45,3 +45,549 @@ Katydid
 Water strider
 Daddy longlegs
 Osprey
+
+[drop]
+howarths cave cricket
+kaumana cave cricket
+palpate cave cricket
+common cave cricket
+texas cave cricket
+kentucky cave cricket
+aghias andreas cave cricket
+muceddas cave cricket
+cretan cave cricket
+katafygi cave cricket
+limrock blowing cave cricket
+chiricahua cave cricket
+ozark cave cricket
+giglio cave cricket
+kefalari cave cricket
+lefkas cave cricket
+megalo spilio cave cricket
+naoussa cave cricket
+perama cave cricket
+koutouki cave cricket
+ithaka cave cricket
+kiriaki cave cricket
+makrykapa cave cricket
+matsakis cave cricket
+naxos cave cricket
+tawneys cave cricket
+mccluney cave cricket
+barrs cave cricket
+cumberland cave cricket
+tennessee cave cricket
+volcanoes cave cricket
+larissa cave cricket
+baccettis cave cricket
+capri cave cricket
+cassagnaus cave cricket
+petalas cave cricket
+cephalonia cave cricket
+pan cave cricket
+remys cave cricket
+corfu cave cricket
+thassos cave cricket
+orchomenos cave cricket
+lagos cave cricket
+san torini cave cricket
+spiny cave cricket
+kalymnos cave cricket
+giulianas cave cricket
+kalithea cave cricket
+white booted racket tail
+green racket tail
+blue headed racket tail
+racket tail
+booted racket tail
+blue winged racket tail
+blue crowned racket tail
+buru racket tail
+montane racket tail
+golden mantled racket tail
+yellow breasted racket tail
+mindanao racket tail
+mindoro racket tail
+peruvian racket tail
+rufous booted racket tail
+philippine spinetail
+black crowned palm tanager
+eastern chat tanager
+silver rumped spinetail
+western chat tanager
+black spinetail
+papuan spinetail
+grey crowned palm tanager
+orangeblack hawaiian damselfly
+crimson hawaiian damselfly
+oceanic hawaiian damselfly
+pacific hawaiian damselfly
+nigrohamatum damselfly
+flying earwig hawaiian damselfly
+maui upland damselfly
+oahu damselfly
+molokai damselfly
+kauai bog damselfly
+koele mountain damselfly
+adytum swamp damselfly
+cave katydid
+sword billed hummingbird
+southern giant hummingbird
+antillean crested hummingbird
+ruby topaz hummingbird
+bumblebee hummingbird
+fiery throated hummingbird
+rufous tailed hummingbird
+long tailed sylph
+vervain hummingbird
+violet sabrewing
+swallow tailed hummingbird
+violet tailed sylph
+green hermit
+rufous breasted hermit
+bahama woodstar
+saw billed hermit
+blue headed hummingbird
+volcano hummingbird
+long billed hermit
+chilean woodstar
+violet headed hummingbird
+amazilia hummingbird
+tooth billed hummingbird
+amethyst woodstar
+scintillant hummingbird
+buff tailed coronet
+velvet purple coronet
+cinnamon hummingbird
+santa marta sabrewing
+bronzy hermit
+emerald chinned hummingbird
+mangrove hummingbird
+amethyst throated sunangel
+white throated hummingbird
+oasis hummingbird
+long billed starthroat
+royal sunangel
+long tailed hermit
+little hermit
+scissor tailed hummingbird
+buffy hummingbird
+great billed hermit
+sabrewing
+violet bellied hummingbird
+blue tailed hummingbird
+koepckes hermit
+purple throated woodstar
+sapphire throated hummingbird
+tourmaline sunangel
+blue chested hummingbird
+stripe throated hermit
+reddish hermit
+little woodstar
+gilded sapphire
+azure crowned hummingbird
+green bellied hummingbird
+planalto hermit
+scaly breasted hummingbird
+broad tipped hermit
+tawny bellied hermit
+chestnut breasted coronet
+dusky throated hermit
+esmeraldas woodstar
+speckled hummingbird
+copper rumped hummingbird
+white bellied woodstar
+straight billed hermit
+white whiskered hermit
+hook billed hermit
+scale throated hermit
+white bearded hermit
+grey chinned hermit
+minute hermit
+black bellied hummingbird
+blue tufted starthroat
+sunangel
+rufous sabrewing
+orange throated sunangel
+garnet throated hummingbird
+violet capped hummingbird
+needle billed hermit
+geoffroys daggerbill
+grey breasted sabrewing
+dusky hummingbird
+buff bellied hermit
+white browed hermit
+gorgeted woodstar
+sooty capped hermit
+rufous shafted woodstar
+cinnamon throated hermit
+pale bellied hermit
+streak throated hermit
+glow throated hummingbird
+sombre hummingbird
+oaxaca hummingbird
+charming hummingbird
+stripe tailed hummingbird
+sparkling tailed woodstar
+black throated hermit
+white bellied hummingbird
+stripe breasted starthroat
+white tailed sabrewing
+purple chested hummingbird
+magenta throated woodstar
+sapphire bellied hummingbird
+gorgeted sunangel
+purple throated sunangel
+amethyst throated mountaingem
+shining green hummingbird
+white tailed hummingbird
+steely vented hummingbird
+venezuelan sylph
+beautiful sheartail
+curve winged sabrewing
+long tailed sabrewing
+slender tailed woodstar
+short tailed woodstar
+purple collared woodstar
+many spotted hummingbird
+violet chested hummingbird
+olive spotted hummingbird
+santa marta woodstar
+flame throated sunangel
+starthroat
+tumbes hummingbird
+lazuline sabrewing
+rufous breasted sabrewing
+napo sabrewing
+buff breasted sabrewing
+chestnut bellied hummingbird
+spot throated hummingbird
+green fronted hummingbird
+tapajos hermit
+pirre hummingbird
+wedge tailed sabrewing
+outcrop sabrewing
+diamantina sabrewing
+bogota sunangel
+indigo capped hummingbird
+mexican hermit
+longuemares sunangel
+blue vented hummingbird
+merida sunangel
+tres marias hummingbird
+cinnamon sided hummingbird
+inagua woodstar
+turquoise crowned hummingbird
+giant hummingbird
+talamanca hummingbird
+copper tailed hummingbird
+loja hummingbird
+northern giant hummingbird
+green headed tanager
+blue gray tanager
+paradise tanager
+sayaca tanager
+lacrimose mountain tanager
+turquoise tanager
+brazilian tanager
+swallow tanager
+palm tanager
+cherry throated tanager
+puerto rican tanager
+bay headed tanager
+blue necked tanager
+seven colored tanager
+golden hooded tanager
+magpie tanager
+golden tanager
+flame faced tanager
+azure rumped tanager
+blue yellow tanager
+silver beaked tanager
+silver throated tanager
+rosy thrush tanager
+multicoloured tanager
+crimson backed tanager
+red necked tanager
+scarlet rumped tanager
+emerald tanager
+hooded mountain tanager
+speckled tanager
+white capped tanager
+opal rumped tanager
+burnished buff tanager
+orange headed tanager
+hooded tanager
+white lined tanager
+glistening green tanager
+flame rumped tanager
+rufous cheeked tanager
+crimson collared tanager
+grass green tanager
+azure shouldered tanager
+saffron crowned tanager
+beryl spangled tanager
+orange eared tanager
+grey headed tanager
+golden chevroned tanager
+black goggled tanager
+masked crimson tanager
+fawn breasted tanager
+diademed tanager
+yellow winged tanager
+metallic green tanager
+olive green tanager
+glaucous tanager
+blue capped tanager
+golden naped tanager
+vermilion tanager
+blue backed tanager
+common bush tanager
+red crowned ant tanager
+chestnut backed tanager
+spotted tanager
+blue winged mountain tanager
+black backed tanager
+black capped tanager
+yellow backed tanager
+dusky faced tanager
+gold ringed tanager
+scarlet bellied mountain tanager
+guira tanager
+black cheeked ant tanager
+flame crested tanager
+red headed tanager
+white winged tanager
+white shouldered tanager
+fulvous crested tanager
+straw backed tanager
+brassy breasted tanager
+gilt edged tanager
+spangle cheeked tanager
+yellow throated tanager
+opal crowned tanager
+golden eared tanager
+grey hooded bush tanager
+rufous winged tanager
+white rumped tanager
+plain colored tanager
+blue browed tanager
+blue whiskered tanager
+lesser antillean tanager
+crested ant tanager
+golden crowned tanager
+black headed tanager
+green naped tanager
+buff banded mountain tanager
+brown tanager
+black backed bush tanager
+rufous headed tanager
+scarlet throated tanager
+scrub tanager
+white banded tanager
+ruby crowned tanager
+rufous crested tanager
+slaty tanager
+red billed pied tanager
+golden chested tanager
+red throated ant tanager
+cinnamon tanager
+rufous bellied mountain tanager
+dotted tanager
+rufous throated tanager
+golden collared tanager
+purplish mantled tanager
+moss backed tanager
+green capped tanager
+chestnut headed tanager
+black chested mountain tanager
+carmiols tanager
+yellow whiskered bush tanager
+santa marta mountain tanager
+sooty capped bush tanager
+black chinned mountain tanager
+silver backed tanager
+dusky bush tanager
+black faced tanager
+cone billed tanager
+brown flanked tanager
+orange throated tanager
+tawny crested tanager
+tacarcuna bush tanager
+scarlet browed tanager
+fulvous shrike tanager
+red hooded tanager
+yellow scarfed tanager
+chestnut bellied mountain tanager
+yellow throated bush tanager
+yellow green tanager
+masked mountain tanager
+masked tanager
+yellow bellied tanager
+ashy throated bush tanager
+black throated shrike tanager
+sooty ant tanager
+huallaga tanager
+sira tanager
+white winged shrike tanager
+rose throated tanager
+red shouldered tanager
+rufous chested tanager
+fulvous headed tanager
+pirre bush tanager
+sulphur rumped tanager
+ochre breasted tanager
+golden backed mountain tanager
+lemon spectacled tanager
+olive backed tanager
+buff bellied tanager
+lemon rumped tanager
+white throated shrike tanager
+yellow crested tanager
+inti tanager
+cherries tanager
+tooth billed tanager
+yellow lored tanager
+white bellied tanager
+streak crowned mountain tanager
+carrikers mountain tanager
+black hooded tanager
+maroon oriole
+yellow oriole
+orange oriole
+montserrat oriole
+isabela oriole
+yellow backed oriole
+philippine oriole
+black oriole
+jamaican oriole
+dark throated oriole
+yellow tailed oriole
+bahama oriole
+black vented oriole
+black cowled oriole
+green headed oriole
+slender billed oriole
+brown oriole
+western oriole
+silver oriole
+epaulet oriole
+white lored oriole
+martinique oriole
+hispaniolan oriole
+saint lucia oriole
+variable oriole
+sao tome oriole
+cuban oriole
+black winged oriole
+javan oriole
+timor oriole
+black eared oriole
+ethiopian oriole
+grey collared oriole
+white edged oriole
+orange crowned oriole
+dusky brown oriole
+mountain oriole
+puerto rican oriole
+tanimbar oriole
+ochre oriole
+moriche oriole
+wetar oriole
+asian palm swift
+great dusky swift
+white collared swift
+african palm swift
+cape verde swift
+antillean palm swift
+sicks swift
+white chinned swift
+short tailed swift
+white naped swift
+spot fronted swift
+chestnut collared swift
+bradfields swift
+scarce swift
+dark rumped swift
+tepui swift
+rothschilds swift
+fork tailed palm swift
+sooty swift
+forbes watsons swift
+white chested swift
+great swallow tailed swift
+andean swift
+chapmans swift
+batess swift
+white fronted swift
+biscutate swift
+lesser antillean swift
+grey rumped swift
+lesser swallow tailed swift
+band rumped swift
+palm swift
+nyanza swift
+white tipped swift
+pygmy palm swift
+blyths swift
+pale rumped swift
+malagasy black swift
+fernando po swift
+schoutedens swift
+salim alis swift
+costa rican swift
+cooks swift
+mato grosso swift
+ashy tailed swift
+malagasy palm swift
+giant swiftlet
+tahiti swallow
+red sea cliff swallow
+white tailed swallow
+forest swallow
+white thighed swallow
+pacific swallow
+hill swallow
+golden swallow
+mangrove swallow
+white winged swallow
+white banded swallow
+black collared swallow
+andean swallow
+pale footed swallow
+tumbes swallow
+sri lanka swallow
+brown bellied swallow
+white bibbed swallow
+black capped swallow
+rufous bellied swallow
+galapagos martin
+white eyed river martin
+african river martin
+mascarene martin
+madagascar martin
+congo martin
+brazzas martin
+ivory gull
+rosss gull
+huahine gull
+tahiti sandpiper
+christmas sandpiper
+polynesian sandpiper
+moorea sandpiper
+tuamotu sandpiper
+kerguelen tern
+short tailed nighthawk
+band tailed nighthawk
+least nighthawk
+rufous bellied nighthawk
+plain tailed nighthawk
+sand coloured nighthawk
+puerto rican nightjar
+turquoise dacnis
+white winged warbler
+crimson breasted finch
+jamaican spindalis
+grey crowned goldfinch
+campo troupial
+orange backed troupial

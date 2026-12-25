@@ -44,3 +44,125 @@ Didier Deschamps
 Raymond Kopa
 Robert Pires
 David Trezeguet
+
+[drop]
+thiago silva
+miralem pjanic
+david ospina
+roger milla
+vahid halilhodzic
+seydou keita
+piotr swierczewski
+abedi pele
+lorik cana
+lubomir moravcik
+pierre emile h jbjerg
+donald olivier sie
+marc vivien foe
+carlos sanchez
+azzedine ounahi
+rai
+stephane mbia
+musa al taamari
+papiss cisse
+rigobert song
+safet susic
+dan ndoye
+eran zahavi
+dado prso
+michel bastos
+jacek bak
+ryan mendes
+karlheinz forster
+diafra sakho
+charles kabore
+laszlo boloni
+aurelien chedjou
+jussie ferreira vieira
+landry nguemo
+eric djemba djemba
+abdul kader keita
+kossi agassa
+henryk kasperczak
+henri camara
+benjamin moukandjo
+cheikh ndoye
+salif diao
+bakari kone
+danijel ljuboja
+modeste mbami
+dudu aouate
+wilson oruma
+benjamin angoua
+georges mandjeck
+alberto costa
+bruno ecuele manga
+mamadou niang babacar ndiaye
+pascal feindouno
+gernot rohr
+alain traore
+ismael bangoura
+jacques songoo
+adolf scherer
+adekanmi olufade
+bartholomew ogbeche
+amdy faye
+brandao
+tony sylva
+delvin ndinga
+goran rubil
+milan bisevac
+ali boumnijel
+souleymane camara
+kanga akale
+patrick suffo
+titi camara
+francois omam biyik
+walter benitez
+jean paul abalo
+vitorino hilton
+joseph antoine bell
+adama coulibaly
+rafik saifi
+talal el karkouri
+andre kana biyik
+mustafa el hadaoui
+cacapa
+diagne fallou
+alexander ndoumbou
+amara traore
+sebastian dubarbier
+mohamed kone
+julio tavares
+pape diakhate
+blaise kouassi
+ibrahima bakayoko
+nisa saveljic
+alassane ndour
+mehdi cerbah
+kalifa coulibaly
+mohamed yattara
+jules bocande
+pius ndiefi
+lucien mettomo
+hassan kachloul
+alphonse tchami
+youssouf falikou fofana
+babacar gueye
+salah larbes
+christopher wreh
+joseph lopy
+faneva ima andriatsima
+japhet ndoram
+abdoul ba
+sotigui kouyate
+hacene lalmas
+alain masudi
+alain gouamene
+victor hugo montano
+lalaina nomenjanahary
+alexander vencel
+parviz ghelichkhani
+
+[add]
+Dimitri Payet

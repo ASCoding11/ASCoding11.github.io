@@ -101,3 +101,204 @@ singapore
 kuala lumpur
 kuwait city
 kabul
+zunyi
+shiyan
+goiania
+lijiang
+siauliai
+grand forks
+davao
+zamboanga
+parana
+san gimignano
+tacloban
+ormoc
+olongapo
+matola
+elko
+talisay
+nacala
+surigao
+san pedro de la paz
+dongola
+veszprem
+strongoli
+salamanca
+kuching
+sunnyvale
+reggio calabria
+bergamo
+queretaro
+homestead
+santa clarita
+potosi
+westminster
+kelowna
+tetouan
+roseville
+mcallen
+markham
+gillette
+monroe
+taguig
+puerto montt
+superior
+valdivia
+nakhon ratchasima
+frederiksberg
+david
+la crosse
+temuco
+milton
+parkland
+santiago del estero
+brantford
+los andes
+sokoto
+ibiza
+bobo dioulasso
+sitka
+guernica
+winona
+resistencia
+las pinas
+waukesha
+bradenton
+muntinlupa
+puno
+salta
+broomfield
+harlingen
+stillwater
+saint michel
+delray beach
+sihanoukville
+iligan city
+hopkins
+grand island
+lanus
+formosa
+oruro
+mankato
+prince albert
+brooklyn park
+poway
+janesville
+la rioja
+tarija
+langley
+porterville
+fond du lac
+doboj
+lampang
+farmington
+limon
+dawson city
+eagan
+wuyishan
+nakhon si thammarat
+woodbury
+northfield
+thon buri
+lauderhill
+plattsburgh
+himamaylan
+tayabas
+bayugan
+rio cuarto
+maple grove
+nago
+itu
+abbeville
+yilan
+rutland
+lloydminster
+dapitan
+owatonna
+tagbilaran city
+hibbing
+johns creek
+blaine
+red wing
+nakhon sawan
+paysandu
+gunnison
+shakopee
+faribault
+albert lea
+apple valley
+new hope
+quillacollo
+valle de santiago
+saraburi
+la carlota
+dolores hidalgo
+trang
+oakdale
+imperial beach
+anoka
+kanchanaburi
+nong khai
+samut sakhon
+eden prairie
+willmar
+songkhla
+santa fe springs
+lagrange
+kamphaeng phet
+uttaradit
+lop buri
+batac city
+melo
+ramsey
+suphan buri
+orly
+minnetonka
+edina
+andover
+juigalpa
+moorhead
+maplewood
+richfield
+inver grove heights
+brooklyn center
+fridley
+shoreview
+prior lake
+white bear lake
+elk river
+rosemount
+new brighton
+golden valley
+lino lakes
+south saint paul
+forest lake
+west saint paul
+sartell
+ham lake
+dalles
+surrey
+dhanbad
+greater sudbury
+kisumu
+bidar
+benoni
+stellenbosch
+st cloud
+elbasan
+saint peters
+gisenyi
+st louis park
+san leandro
+kasongo
+takoma park
+laconia
+huddersfield
+nakhon pathom
+hermosa beach
+hemel hempstead
+ratchaburi
+sakon nakhon
+hudson
+hacienda heights
+hatfield

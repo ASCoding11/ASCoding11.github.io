@@ -37,3 +37,20 @@ chicken kiev
 chicken marengo
 chicken cacciatore
 galinhada
+
+[drop]
+katsu dipping sauce
+menchi katsu sando
+almond pressed duck
+catfish nuggets
+ebi katsu sando
+fish katsu
+fish nuggets
+menchi katsu
+turkey drumstick
+katsu sauce
+orange chicken sauce
+general tso sauce
+yakitori sauce
+hainanese chicken rice chili sauce
+soupou kandja

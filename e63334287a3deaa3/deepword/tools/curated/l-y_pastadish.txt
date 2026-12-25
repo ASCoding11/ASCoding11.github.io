@@ -686,3 +686,6 @@ Slow cooker lasagna
 Instant Pot pasta
 One pan pasta
 Pasta e piselli napoletana
+
+[drop]
+spatini sauce

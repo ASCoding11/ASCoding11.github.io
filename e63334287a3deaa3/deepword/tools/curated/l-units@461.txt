@@ -140,7 +140,6 @@ Mayer
 Bohr magneton
 Nuclear magneton
 Siegbahn
-X unit
 Clark degree|degree clark
 Sabin
 Hounsfield unit
@@ -169,10 +168,8 @@ Haugh unit
 Pauling scale
 Bark scale
 Douglas sea scale
-Apgar score
 Degree Romer
 Degree Delisle
-Kardashev scale
 Torricelli
 Lenz
 Ampere
@@ -472,25 +469,7 @@ bloom
 mullen
 gurley second
 bekk second
-charriere
-karnofsky score
-braden scale
-ballard score
-bishop score
-gleason score
-fitzpatrick scale
-borg scale
-likert scale
-munsell value
-forel ule scale
-mulliken scale
-allred rochow scale
-snellen fraction
 jaeger
-rossi forel scale
-medvedev sponheuer karnik scale
-bortle scale
-sunspot number
 julian day
 julian century
 jeroboam
@@ -508,7 +487,6 @@ sturgeon
 benz
 carcel
 garn
-stubs wire gauge
 dba
 dbv
 dbu
@@ -524,8 +502,6 @@ btu per hour
 Zahn cup second|zahn second
 Ford cup second|ford cup
 Stormer viscosity|stormer
-Gardner color scale|gardner scale
-Saybolt color|saybolt furol second
 Hehner value|hehner number
 Reichert-Meissl value|reichert meissl value|reichert value
 Polenske value
@@ -859,3 +835,10 @@ degree celsius
 degree fahrenheit
 kelvin degrees
 cycles per second
+
+[drop]
+x unit
+french catheter scale
+lumen second
+foe
+nat

@@ -55,3 +55,6 @@ Hummer H2
 Jeep Renegade
 Toyota Land Cruiser
 Pontiac Aztek
+
+[drop]
+ford pilot

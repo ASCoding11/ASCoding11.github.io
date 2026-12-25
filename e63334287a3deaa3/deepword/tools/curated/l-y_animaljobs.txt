@@ -241,7 +241,6 @@ Deer manager
 Elk guide
 Waterfowl guide
 Fly fishing guide
-River guide
 Ice fishing guide
 Spearfisher
 Freediver
