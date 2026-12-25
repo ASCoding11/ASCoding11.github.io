@@ -42,6 +42,8 @@ export async function makeKeys(kid) {
 export function fakeFirestore() {
   const docs = new Map();   // path -> { fields, v }
   const txs = new Map(); let txn = 0;
+  // When a row last changed, as Firestore says it (the version stands in for the time).
+  const stamp = (v) => '2026-01-01T00:00:00.' + String(v).padStart(6, '0') + 'Z';
   const pathOf = (name) => decodeURIComponent(name.slice(DOCS.length + 1));
   const res = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
   function setPath(fields, dotted, value) {
@@ -79,10 +81,12 @@ export function fakeFirestore() {
           for (const [p, v] of reads) { const d = docs.get(p); if ((d ? d.v : 0) !== v) { api.aborts++; return res(409, { error: { status: 'ABORTED', message: 'contention' } }); } }
         }
         for (const w of body.writes) {
-          const p = pathOf(w.update.name);
-          if (w.currentDocument && w.currentDocument.exists === false && docs.has(p)) return res(400, { error: { status: 'FAILED_PRECONDITION', message: 'exists' } });
+          const p = pathOf(w.delete || w.update.name), c = w.currentDocument || {};
+          if (c.exists === false && docs.has(p)) return res(400, { error: { status: 'FAILED_PRECONDITION', message: 'exists' } });
+          if (c.updateTime && (!docs.has(p) || stamp(docs.get(p).v) !== c.updateTime)) return res(400, { error: { status: 'FAILED_PRECONDITION', message: 'changed' } });
         }
         for (const w of body.writes) {
+          if (w.delete) { docs.delete(pathOf(w.delete)); api.writes++; continue; }
           const p = pathOf(w.update.name), old = docs.get(p);
           let fields;
           if (w.updateMask) { fields = JSON.parse(JSON.stringify(old ? old.fields : {})); for (const fp of w.updateMask.fieldPaths) setPath(fields, fp, getPath(w.update.fields, fp)); }
@@ -93,7 +97,14 @@ export function fakeFirestore() {
       }
       if (u.pathname.endsWith(':batchGet')) {
         api.batchGets = (api.batchGets || 0) + 1;
-        return res(200, body.documents.map(n => { const d = docs.get(pathOf(n)); return d ? { found: { name: n, fields: JSON.parse(JSON.stringify(d.fields)) } } : { missing: n }; }));
+        return res(200, body.documents.map(n => { const d = docs.get(pathOf(n)); return d ? { found: { name: n, updateTime: stamp(d.v), fields: JSON.parse(JSON.stringify(d.fields)) } } : { missing: n }; }));
+      }
+      // A query on one field (EQUAL or IN) of a top-level collection. queries lists what was asked, for tests that count.
+      if (u.pathname.endsWith(':runQuery')) {
+        const q = body.structuredQuery, col = q.from[0].collectionId, f = q.where.fieldFilter, wanted = (f.op === 'IN' ? f.value.arrayValue.values : [f.value]).map(v => JSON.stringify(v));
+        (api.queries = api.queries || []).push(col + '.' + f.field.fieldPath);
+        const found = [...docs.entries()].filter(([k, d]) => k.startsWith(col + '/') && wanted.includes(JSON.stringify(getPath(d.fields, f.field.fieldPath)))).slice(0, q.limit || Infinity);
+        return res(200, found.length ? found.map(([k, d]) => ({ document: { name: DOCS + '/' + k, updateTime: stamp(d.v), fields: JSON.parse(JSON.stringify(d.fields)) } })) : [{ readTime: stamp(0) }]);
       }
       // Listing a top-level collection (documents.list), with orderBy '<field> desc' or '<field>' and pageSize.
       if (method === 'GET' && u.pathname.startsWith('/v1/' + DOCS + '/') && !decodeURIComponent(u.pathname.slice(('/v1/' + DOCS + '/').length)).includes('/')) {
@@ -111,7 +122,7 @@ export function fakeFirestore() {
         const d = docs.get(p);
         if (tx) { const reads = txs.get(tx); if (!reads) return res(400, { error: { status: 'INVALID_ARGUMENT' } }); reads.set(p, d ? d.v : 0); }
         if (!d) return res(404, { error: { code: 404, status: 'NOT_FOUND' } });
-        return res(200, { name: DOCS + '/' + p, fields: JSON.parse(JSON.stringify(d.fields)) });
+        return res(200, { name: DOCS + '/' + p, updateTime: stamp(d.v), fields: JSON.parse(JSON.stringify(d.fields)) });
       }
       return res(400, { error: { status: 'UNIMPLEMENTED', message: method + ' ' + url } });
     }
@@ -122,6 +133,9 @@ export function fakeFirestore() {
 // Stripe: prices by lookup key, and Checkout sessions (remembered, so tests can look at what was asked for).
 export function fakeStripe(prices) {
   const api = { prices, sessions: [], paid: [], calls: 0,
+    // For the Marketplace: charges by id (with their transfer), sellers' accounts by id, the reversals asked for, and
+    // sellerBroke: true makes a reversal fail the way it does when the seller has no money left.
+    charges: {}, accounts: {}, reversals: [], sellerBroke: false,
     async handle(url, opts) {
       api.calls++;
       const u = new URL(url), method = (opts && opts.method) || 'GET';
@@ -138,8 +152,21 @@ export function fakeStripe(prices) {
       }
       if (method === 'POST' && u.pathname === '/v1/checkout/sessions') {
         const p = new URLSearchParams(opts.body), o = {}; for (const [k, v] of p) o[k] = v;
-        const s = { id: 'cs_test_' + (api.sessions.length + 1), url: 'https://checkout.stripe.com/c/pay/cs_test_' + (api.sessions.length + 1), params: o };
+        const s = { id: 'cs_test_' + (api.sessions.length + 1), url: 'https://checkout.stripe.com/c/pay/cs_test_' + (api.sessions.length + 1), params: o, status: 'open' };
         api.sessions.push(s); return res(200, s);
+      }
+      const one = /^\/v1\/checkout\/sessions\/(\w+)(\/expire)?$/.exec(u.pathname), sess = one && api.sessions.find(s => s.id === one[1]);
+      if (sess) { if (one[2]) sess.status = 'expired'; return res(200, sess.status === 'open' ? sess : Object.assign({}, sess, { url: null })); }
+      const acct = /^\/v1\/accounts\/(\w+)$/.exec(u.pathname), ch = /^\/v1\/charges\/(\w+)$/.exec(u.pathname), rev = /^\/v1\/transfers\/(\w+)\/reversals$/.exec(u.pathname);
+      if (method === 'GET' && acct && api.accounts[acct[1]]) return res(200, api.accounts[acct[1]]);
+      if (method === 'GET' && ch && api.charges[ch[1]]) return res(200, api.charges[ch[1]]);
+      if (method === 'POST' && rev) {
+        const p = new URLSearchParams(opts.body), t = Object.values(api.charges).map(c => c.transfer).find(x => x.id === rev[1]), amount = Number(p.get('amount'));
+        if (api.sellerBroke) return res(400, { error: { message: 'Insufficient funds in Stripe account.' } });
+        if (amount > t.amount - t.amount_reversed) return res(400, { error: { message: 'more than is left' } });
+        const r = { id: 'trr_' + (api.reversals.length + 1), amount, metadata: { kind: p.get('metadata[kind]'), dispute: p.get('metadata[dispute]') }, fee: p.get('refund_application_fee'), key: opts.headers['Idempotency-Key'] };
+        t.amount_reversed += amount; t.reversals.data.push(r); api.reversals.push(r);
+        return res(200, r);
       }
       return res(404, { error: { message: 'not faked: ' + method + ' ' + url } });
     } };

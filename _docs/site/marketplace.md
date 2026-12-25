@@ -43,8 +43,34 @@ one that passes gets the list's version in its `chk`, and one that breaks the ru
 its open offers, stops serving its photos and leaves it visible only to its seller ("Taken down") and the admins. To
 add a word, put it in `_explicit.js` and add 1 to `RULES`, so everything already up is checked again. It only reads
 words, so an explicit photo under a clean title still needs a report or an owner to remove it. There is no email or
-push notice: people see new offers on the page (it refreshes every 20 s, and "My deals" shows a count). Refunds and
-disputes are done by hand in Stripe and don't change a deal's status here. Counted in analytics as `marketplace`.
+push notice: people see new offers on the page (it refreshes every 20 s on a listing and in My deals, once a minute
+elsewhere, and "My deals" shows a count). Counted in analytics as `marketplace`.
+
+**Refunds and disputes** (December 2026): the webhook hands them to `marketReversed`, which notes them on the deal
+(`money`), and both people see it: Payment disputed, Payment taken back, Refunded. The deal itself stays `paid`.
+- *Refunds* are made by hand in Stripe and are only noted here. Stripe pays a refund from the site's balance unless you
+  also choose to reverse the transfer, so do that whenever the seller should give the money back.
+- *Disputes* have to be answered in Stripe by an owner. Stripe takes a lost one (and its dispute fee) from the site,
+  although the seller has the money, so the seller's share is taken back from them automatically (`takeBack`: a transfer
+  reversal that also gives them back the fees they paid). If they have no money left, Stripe repeats the event for about
+  three days and it is tried again each time; until then the deal is flagged as owed.
+
+**Needs a look** (owners only, at the top of My deals, counted in its badge): deals with a `flag` (`dispute`, `owed`,
+`twice` for a second payment, `report` when the person who paid reports the listing) and listings hidden after
+reports, with what people wrote. "Dealt with" clears a flag, "Let it go" also stops trying to take the money back, and
+"Put it back up" shows a hidden listing again, after which it takes three new reports to hide it.
+
+**Test cards:** with a Stripe test key in Cloudflare only captains can pay (`mayPay`, the same check as the shop); to
+everyone else an agreed deal says that paying isn't open yet, and a test payment is written to `orders/` as unclaimed.
+Pressing Pay again goes back to the same Stripe page while it is open, so a deal can't be paid on two of them.
+
+**Limits:** calls a minute (`PER_MINUTE`, per person, or per address when signed out, which is set high because a school
+shares one), 20 new listings a day per person, and the size of what is sent. The list of what is for sale is kept in
+memory by each Cloudflare instance until `marketMeta/board` says a listing changed (every write to `marketListings`
+goes through `commit`, which updates it), so opening Browse costs one Firestore read instead of one per listing. After
+changing a listing by hand in the Firebase console, it can take ten minutes to show.
+
+Tests: `node e63334287a3deaa3/shop/tests/market.test.mjs` (Stripe, Firestore and Google are faked).
 
 **Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
 spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the
