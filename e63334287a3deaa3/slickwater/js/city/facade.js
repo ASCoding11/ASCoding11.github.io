@@ -190,7 +190,7 @@
     'flat varying vec2 vE; flat varying vec4 vA; flat varying vec4 vB; flat varying vec4 vC; flat varying vec4 vD; varying vec2 vU;'].join('\n');
   // position.x: 0 at the wall's start, 1 at its end; position.y: 0 foot, 1 top
   var VBASE = [
-    'float seg = aE.y > 3.5 ? 32.0 : 64.0; vec2 wd = (aSeg.zw - aSeg.xy) / seg; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
+    'float seg = aE.y > 7.5 ? 16.0 : aE.y > 3.5 ? 32.0 : 64.0; vec2 wd = (aSeg.zw - aSeg.xy) / seg; float wl = max(length(wd), 0.001); vec2 wt = -wd / wl;',   // wt: to the right, seen from outside
     'vec3 objectNormal = vec3(-wt.y, 0.0, wt.x);'].join('\n');
   var VPOS = [
     'float par = aE.x * 0.1, y0 = aY.x / 64.0, y1 = aY.y / 64.0 + par, run = max(aU.y / 64.0, wl);',
@@ -459,14 +459,15 @@
   function cells(c, ox, oz) {
     var Q = c.cells, i, ch = false; for (i = 0; i < Q.length; i++) { var q = Q[i]; if (!q) continue; var b = RP.Hidden.behind(ox + (q[0] + q[1]) / 2, oz + (q[2] + q[3]) / 2, Math.hypot(q[1] - q[0], q[3] - q[2]) / 2, q[4]) ? 1 : 0; if (b !== c.off[i]) { c.off[i] = b; ch = true; } } return ch;
   }
-  function runs(g, far) {
+  var unit = function (f) { return f > 7.5 ? 1 / 16 : f > 3.5 ? 1 / 32 : 1 / 64; };   // (what a wall's places count in, in metres: a tile, a far square, a block of far squares)
+  function runs(g, far) {   // far: how many cells of the skyline it has a side, 0 for a tile
     var A = g.attributes, i16 = A.aSeg.data.array, u16 = A.aY.data.array, u8 = A.aS.data.array, n = g.instanceCount, i, t = 0, P = new Float32Array(n * 4), src = new Uint32Array(n);
     for (i = 0; i < n; i++) {
-      var o = i * 16, q = i * 32, f = u8[q + 29] > 3.5 ? 1 / 32 : 1 / 64, x = i16[o] * f, z = i16[o + 1] * f, dx = i16[o + 2] * f - x, dz = i16[o + 3] * f - z, l = Math.hypot(dx, dz); if (l < 1e-4) continue;   // (an empty place)
+      var o = i * 16, q = i * 32, f = unit(u8[q + 29]), x = i16[o] * f, z = i16[o + 1] * f, dx = i16[o + 2] * f - x, dz = i16[o + 3] * f - z, l = Math.hypot(dx, dz); if (l < 1e-4) continue;   // (an empty place)
       P[t * 4] = dz / l; P[t * 4 + 1] = -dx / l; P[t * 4 + 2] = (dz * x - dx * z) / l - SLACK; P[t * 4 + 3] = u8[q + 28] ? u16[o + 5] / 64 - SLACK : 1e9; src[t++] = i;   // the way it looks, its plane, and the height from where its back can be seen
     }
     var c = { shop: A.aShop, ver: A.aSeg.data.version, n: t, P: P, src: src, i16: i16, u16: u16, u8: u8, sh: A.aShop ? A.aShop.array : null, v: null, x: 1e9, y: 0, z: 0, ord: new Uint32Array(t).fill(4294967295), nxt: new Uint32Array(t) }; if (!t) return c;
-    if (far) { c.cells = []; c.of = new Uint8Array(t); c.off = new Uint8Array(100); for (i = 0; i < t; i++) { o = src[i] * 16; f = u8[src[i] * 32 + 29] > 3.5 ? 1 / 32 : 1 / 64; x = i16[o] * f; z = i16[o + 1] * f; dx = i16[o + 2] * f; dz = i16[o + 3] * f; var k = Math.max(0, Math.min(9, Math.floor(x / CELL + 5))) * 10 + Math.max(0, Math.min(9, Math.floor(z / CELL + 5))), Q = c.cells[k] = c.cells[k] || [1e9, -1e9, 1e9, -1e9, 0]; Q[0] = Math.min(Q[0], x, dx); Q[1] = Math.max(Q[1], x, dx); Q[2] = Math.min(Q[2], z, dz); Q[3] = Math.max(Q[3], z, dz); Q[4] = Math.max(Q[4], u16[o + 5] / 64 + u8[src[i] * 32 + 28] * 0.1); c.of[i] = k; } }
+    if (far) { c.cells = []; c.of = new Uint16Array(t); c.off = new Uint8Array(far * far); for (i = 0; i < t; i++) { o = src[i] * 16; f = unit(u8[src[i] * 32 + 29]); x = i16[o] * f; z = i16[o + 1] * f; dx = i16[o + 2] * f; dz = i16[o + 3] * f; var k = Math.max(0, Math.min(far - 1, Math.floor(x / CELL + far / 2))) * far + Math.max(0, Math.min(far - 1, Math.floor(z / CELL + far / 2))), Q = c.cells[k] = c.cells[k] || [1e9, -1e9, 1e9, -1e9, 0]; Q[0] = Math.min(Q[0], x, dx); Q[1] = Math.max(Q[1], x, dx); Q[2] = Math.min(Q[2], z, dz); Q[3] = Math.max(Q[3], z, dz); Q[4] = Math.max(Q[4], u16[o + 5] / 64 + u8[src[i] * 32 + 28] * 0.1); c.of[i] = k; } }
     c.S = new T.InstancedInterleavedBuffer(new Int16Array(t * 4), 4); c.Y = new T.InstancedInterleavedBuffer(new Uint16Array(t * 6), 6); c.B = new T.InstancedInterleavedBuffer(new Uint8Array(t * 12), 12); c.H = c.sh && new T.InstancedInterleavedBuffer(new Float32Array(t * 2), 2);
     var v = c.v = new T.InstancedBufferGeometry(), at = function (n, d, k, e) { v.setAttribute(n, new T.InterleavedBufferAttribute(d, k, e)); }; v.index = F.quad.index; v.setAttribute('position', F.quad.attributes.position);
     at('aSeg', c.S, 4, 0); at('aY', c.Y, 4, 0); at('aU', c.Y, 2, 4); at('aS', c.B, 4, 0); at('aF', c.B, 4, 4); at('aE', c.B, 4, 8); if (c.H) at('aShop', c.H, 2, 0); v.boundingBox = g.boundingBox; v.boundingSphere = g.boundingSphere; v.wAll = t; return c;
@@ -491,8 +492,8 @@
     if (cam === R.camera && RP.Landmarks && RP.Landmarks.view) RP.Landmarks.view(cam);
     if (!F.facing) return; var p = cam.matrixWorld.elements, i, m, g, c, A, ahead = 4, look = hid && (!hid.valid || RP.CityLight.now) ? 999 : 10;
     for (i = 0; i < WALLS.length; i++) {
-      m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g, !m.first); } if (!c.n) continue;
-      var e = m.matrixWorld.elements, x = p[12] - e[12], y = p[13] - e[13], z = p[14] - e[14], d = Math.hypot(x - c.x, y - c.y, z - c.z); if (hid && c.cells && c.gen !== hid.gen && look-- > 0) { c.gen = hid.gen; if (cells(c, e[12], e[14])) d = 1e9; } if (d > SLACK - 0.1 || d > SLACK * 0.4 && ahead-- > 0) turn(c, x, y, z);   // (a few a frame before they have to be, so that they don't all come at once)
+      m = WALLS[i]; g = m.geometry; if (!m.parent || !m.visible || m.list || !g.instanceCount) continue; A = g.attributes; c = m.runs; if (!c || c.shop !== A.aShop || c.ver !== A.aSeg.data.version) { scrap(m); c = m.runs = runs(g, m.far); } if (!c.n) continue;
+      var e = m.matrixWorld.elements, x = p[12] - e[12], y = p[13] - e[13], z = p[14] - e[14], d = Math.hypot(x - c.x, y - c.y, z - c.z); if (hid && c.cells && c.gen !== hid.gen && look > 0) { look -= m.far > 10 ? 4 : 1; c.gen = hid.gen; if (cells(c, e[12], e[14])) d = 1e9; } if (d > SLACK - 0.1 || d > SLACK * 0.4 && ahead-- > 0) turn(c, x, y, z);   // (a few a frame before they have to be, so that they don't all come at once)
       c.v.instanceCount = c.v.wSome; m.list = g; m.geometry = c.v; if (m.first) { m.first.geometry = c.v; m.first.visible = c.v.wSome > 150; }   // (a tile with next to no walls of its own in view: the depth pass would cost a call and save nothing)
     }
   }
@@ -505,9 +506,9 @@
     g.setAttribute('aSeg', new T.InterleavedBufferAttribute(i16, 4, 0)); g.setAttribute('aY', new T.InterleavedBufferAttribute(u16, 4, 4)); g.setAttribute('aS', new T.InterleavedBufferAttribute(u8, 4, 16));
     g.setAttribute('aF', new T.InterleavedBufferAttribute(u8, 4, 20)); g.setAttribute('aU', new T.InterleavedBufferAttribute(u16, 2, 12)); g.setAttribute('aE', new T.InterleavedBufferAttribute(u8, 4, 28));
     g.boundingBox = box; g.boundingSphere = box.getBoundingSphere(new T.Sphere());
-    var m = new T.Mesh(g, F.mat); m.customDepthMaterial = F.depth; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'walls';
+    var m = new T.Mesh(g, F.mat); m.customDepthMaterial = F.depth; m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; m.name = 'walls'; m.far = box.max.x - box.min.x > 400 ? Math.round((box.max.x - box.min.x) / CELL) + 1 : 0;
     m.onBeforeShadow = all; m.onBeforeRender = some; WALLS.push(m); g.addEventListener('dispose', function () { gone(m); });
-    if (box.max.x - box.min.x > 400) return m;   // (the far-off city, far.js: behind the tiles near you, which have hidden it already)
+    if (m.far) return m;   // (the far-off city, far.js: behind the tiles near you, which have hidden it already)
     var f = new T.Mesh(g, F.first); f.matrixAutoUpdate = false; f.renderOrder = -5; f.name = 'walls first'; f.onBeforeRender = some; m.first = f; m.add(f);
     return m;
   };
