@@ -42,3 +42,10 @@ a browser without `@starting-style` just shows them.
 limit set for a group ("each", "choose one") and one-line questions. A line that has no limit of its own and doesn't ask
 anything is probably the page's menu or footer: it comes back with `on: false`, so the dialog lists it last, unchecked and
 without the group's limit. `on` and `likely` are only for the dialog and are never saved.
+
+**Typing a top 50 school by hand.** "Add any other school" checks the name against the library (`libMatch()`: short name,
+full name, id, or the start of only one full name) and, if it's there, offers its ready-made prompts. It never blocks the
+name, and it isn't shown when editing.
+
+**Keyboard place.** `render()` rebuilds the lists, so it puts the focus back on the same button (`keepPlace()`), or that
+school's Edit button, or the overview heading. New buttons inside the lists need `data-act` and `data-id` for this.

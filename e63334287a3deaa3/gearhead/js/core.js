@@ -67,7 +67,7 @@
     var S = fresh();
     if (!o || typeof o !== 'object') return S;
     ['cash', 'till', 'life', 'cycle', 'rep', 'fp', 'kits', 'washT', 'shipT', 'kitT', 'arriveT', 'buyT', 'time', 'lastSeen', 'cycleN'].forEach(function (k) { S[k] = num(o[k], S[k]); });
-    S.uidN = Math.max(10, num(o.uidN, 10)); S.obj = Math.min(D.OBJECTIVES.length, Math.floor(num(o.obj)));
+    S.uidN = Math.max(10, num(o.uidN, 10)); S.obj = Math.min(Math.max(D.OBJECTIVES.length, D.OBJ_WAS), Math.floor(num(o.obj)));
     // the third mechanic moved from place 17 to 29 (Dec 2026): a save that counted in the old order keeps its objective
     if (num(o.objV) < 2 && S.obj > 17 && S.obj <= 29) S.obj--;
     if (num(o.objV) < 3 && S.obj > 31 && S.obj <= 35) S.obj++;   // founding moved up from after the pavilion to after level 5
@@ -984,12 +984,30 @@
     D.OBJECTIVES.forEach(function (o, i) { if (i > LATE) OBJ[o.id] = o.k ? function () { return core.objCount(o) >= o.n; } : function () { return has(o.id) || S.cups > 0; }; });
     // a save that was past them when they came in meets the ones it has not won before the last goal, 12 cars
     core.objective = function () {
-      var o = D.OBJECTIVES[S.obj] || null, s = D.CAR_STEPS[S.steps];
+      var o = D.OBJECTIVES[S.obj] || endGoal(), s = D.CAR_STEPS[S.steps];
       return s && S.obj >= LATE && !S.gifts.aurora ? D.OBJECTIVES[STEP[s.n]] : o;
     };
+    // the goals after the list (data.js D.OBJ_END). END: each with n, the number it is on its way to; endOn: the one on show, which stays until
+    // it, or another one, is done. Then the nearest of the others: one you never do (the races) can't stand there for good
+    var END = D.OBJ_END.map(function (o) { return Object.assign({ cash: 1, end: 1, n: 0 }, o); }), endOn = null;
+    function endNext(o) { return (Math.floor(core.objCount(o) / o.step) + 1) * o.step; }
+    END.forEach(function (o) { o.n = endNext(o); });
+    function endGoal(but) {
+      if (!but && endOn && (!endOn.need || has(endOn.need))) return endOn;
+      var part = function (o) { return 1 - (o.n - core.objCount(o)) / o.step; };
+      return endOn = END.filter(function (o) { return o !== but && (!o.need || has(o.need)); }).reduce(function (a, o) { return !a || part(o) > part(a) ? o : a; }, null);
+    }
+    function stepEnd() {
+      END.forEach(function (o) {
+        var n = o.n, at = core.objCount(o); if (at < n && at >= n - o.step) return;
+        o.n = endNext(o); if (at < n || S.obj < D.OBJECTIVES.length) return;   // (not while the list still has goals)
+        var oc = core.objCash(o); S.cash += oc; if (offAcc) offAcc.goals += oc;
+        endGoal(endOn || o); emit({ t: 'obj', id: o.id, n: n, cash: oc });
+      });
+    }
     // what a goal pays: the figure in the list, or, from D.OBJ_FROM on, a few seconds of what the shop earns (two figures, so the words hold still)
     function two(v) { var p = v > 100 ? Math.pow(10, Math.floor(Math.log(v) / Math.LN10) - 1) : 1; return Math.round(v / p) * p; }
-    core.objCash = function (o) { if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; if (!o || !o.cash) return 0;
+    core.objCash = function (o) { if (o && o.end) return two(D.OBJ_LATE * core.steadyRate()); if (o && D.OBJECTIVES.indexOf(o) < OBJ_FROM) return o.cash || 0; if (!o || !o.cash) return 0;
       // (the late ones that count something can fall in the first minutes of a new company, one is even won by founding it: no least there, or $1M would buy the whole start of it)
       var late = D.OBJECTIVES.indexOf(o) > LATE; return Math.max(late && o.k ? 0 : o.cash, two((late ? D.OBJ_LATE : D.OBJ_SECS) * core.steadyRate())); };
     // the car the next step wins: the one it names, or the next dearer you don't have, or the best of the others
@@ -1074,7 +1092,7 @@
         var oc = core.objCash(o); if (oc) { S.cash += oc; if (offAcc) offAcc.goals += oc; }
         emit({ t: 'obj', id: o.id, cash: oc });
       }
-      while (stepCars()) guard++;
+      stepEnd(); while (stepCars()) guard++;
       D.ACHIEVEMENTS.forEach(function (a) { if (!S.ach[a.id] && ACH[a.id]()) { S.ach[a.id] = 1; emit({ t: 'ach', id: a.id }); } });
       // a Founder Point to spend for each award, for those won before there was one too (S.achP: how many have paid). From the second
       // company on, when there is a shop for them; and they add nothing to the income bonus (fpAll): with it the Estate opened 37% sooner

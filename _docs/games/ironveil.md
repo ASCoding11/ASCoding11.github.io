@@ -68,6 +68,8 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
+While he runs no goal is printed over his mark (`MO.jobs.mark`, read by `hud.js`; test: the end of `tests/jobs.js`): a goal behind it keeps only its
+diamond, or waits if that would be under the mark. The compass still shows it.
 
 **Rounds that miss, and grenades (25 December 2026; test: `tests/nerve.js`).** `js/nerve.js`, campaign only (index.html does not
 load it for Warzone; `enemy.js`, `weapon.js` and `actions.js` work without it); its numbers are `MO.nerve.N`. Until then a round past a man's
@@ -1624,6 +1626,14 @@ that is still held goes on repeating, and that takes it up again. Cmd and a lett
 nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is held back, as before, so it does not
 leave the page in a fight.
 Tested with sent key events, not on a real Mac. Shared with Warzone.
+
+**The browser's own keys (25 December 2026; test: `tests/keys.js`).** While you play (`I.active`), Tab, Space, the arrows
+and every letter pressed with Control are kept from the browser, in both layouts and for the repeats of a held key too:
+before, holding Tab for the map moved the browser's focus off the game, and crouching with Control in the Classic layout
+let Control+R load the page again and Control+F open the search bar. Control+W, which closes the tab on Windows and
+Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
+if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
+and in the menus every key is the browser's own again.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

@@ -18,7 +18,9 @@
   const N = JB.N = { every: [8, 5], rush: 5, heart: 30, daze: 4.5, wind: 1.0, again: 5, late: 45 };
   let n = { r: 0, s: 0 }, told = {}, run = null, el = null;
   const say = (k, text) => { if (told[k]) return; told[k] = 1; MO.hud.msg(T(text)); };
-  JB.reset = () => { n = { r: 0, s: 0 }; run = null; if (el) el.style.display = 'none'; };
+  /* the runner's mark: where it is on the HUD and how wide, or null, so that hud.js prints no goal over it */
+  JB.mark = null; const hide = () => { JB.mark = null; if (el) el.style.display = 'none'; };
+  JB.reset = () => { n = { r: 0, s: 0 }; run = null; hide(); };
   JB.fresh = () => { told = {}; JB.reset(); };
   const mix = () => { const d = MO.missions && MO.missions.current; return (d && MIX[d.id]) || {}; };
   const alive = (job) => MO.enemies.list.filter((s) => s.alive && s.job === job).length;
@@ -87,18 +89,19 @@
     best.job = 'runner'; best.nade = 0; best.runTo = { x: bg.x, z: bg.z }; best.path = null; best.cover = null; best.state = 'combat'; run = { s: best, then: then, t: 0 };
     MO.audio && MO.audio.play('whistle', { x: best.x, y: 1.6, z: best.z, vol: 0.8 }); MO.hud.msg(T('Stop the runner: he is going for help')); return true;
   };
-  function stopped() { run = null; if (el) el.style.display = 'none'; MO.hud.msg(T('Runner stopped: no help is coming')); }
+  function stopped() { run = null; hide(); MO.hud.msg(T('Runner stopped: no help is coming')); }
   const v = new THREE.Vector3();
   JB.update = (dt) => {
     if (!run) return; const s = run.s; run.t += dt;
-    if (!s.alive || MO.enemies.list.indexOf(s) < 0) { run = null; if (el) el.style.display = 'none'; return; }
+    if (!s.alive || MO.enemies.list.indexOf(s) < 0) { run = null; hide(); return; }
     if (s.downT >= 0) { s.runTo = null; s.job = ''; stopped(); return; }
-    if (Math.hypot(s.x - s.runTo.x, s.z - s.runTo.z) < 3 || run.t > N.late) { const f = run.then; run = null; s.runTo = null; s.job = ''; if (el) el.style.display = 'none'; f(); MO.hud.wave(T('Reinforcements')); return; }
+    if (Math.hypot(s.x - s.runTo.x, s.z - s.runTo.z) < 3 || run.t > N.late) { const f = run.then; run = null; s.runTo = null; s.job = ''; hide(); f(); MO.hud.wave(T('Reinforcements')); return; }
     if (!el) { el = document.createElement('div'); el.className = 'h-mark runner'; el.innerHTML = '<b></b><i></i>'; document.getElementById('h-ping').parentNode.appendChild(el); }
     const K = MO.uiK || 1;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
     v.set(s.x, s.y + 2.1, s.z).project(MO.R.camera);
-    if (v.z > 1 || Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02) { el.style.display = 'none'; return; }
-    el.style.display = ''; el.firstChild.textContent = T('Runner'); el.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * MO.R.vw / K).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * MO.R.vh / K - 30).toFixed(1) + 'px) translateX(-9px)';
+    if (v.z > 1 || Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02) { hide(); return; }
+    const w = T('Runner'), x = (v.x * 0.5 + 0.5) * MO.R.vw / K, y = (-v.y * 0.5 + 0.5) * MO.R.vh / K, tw = 21 + w.length * 9.5; el.style.display = ''; if (el.firstChild.textContent !== w) el.firstChild.textContent = w; el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (y - 30).toFixed(1) + 'px) translateX(-9px)';
+    JB.mark = { x: x - 9 + tw / 2, y: y - 21, w: tw };
   };
   JB.running = () => run && run.s;
 })();

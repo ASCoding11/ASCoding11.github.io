@@ -7,6 +7,22 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Aisles in Spanish": "Los Aisles, en español",
+    "Playing in Spanish? The Aisles window, invites and Aisle leaderboards are now all in Spanish too, down to the names of the colors and emblems.": "¿Jugás en español? La ventana de los Aisles, las invitaciones y las tablas de posiciones de los Aisles ahora también están en español, hasta los nombres de los colores y los emblemas.",
+    "Battle Royale: build on roofs, upstairs and through trees": "Battle Royale: construye en techos, pisos altos y entre los árboles",
+    "Battle Royale": "Battle Royale",
+    "Walls now go up on rooftops, upstairs and inside rooms. Before, the game refused nearly every wall you tried up there.": "Ahora puedes poner paredes en los techos, en los pisos altos y dentro de los cuartos. Antes el juego rechazaba casi todas.",
+    "Put a second storey on your build and the door you cut below stays open.": "Ponle un segundo piso a tu construcción y la puerta que abriste abajo sigue abierta.",
+    "Trees, posts, crates and roof edges no longer stop a wall or a ramp in the middle of a fight.": "Los árboles, postes, cajas y bordes de techo ya no frenan una pared o una rampa en plena pelea.",
+    "Prompted spots top 50 schools you type in": "Prompted reconoce las 50 mejores universidades al escribirlas",
+    "Prompted": "Prompted",
+    "Open Prompted": "Abrir Prompted",
+    "Type a top 50 school under Add any other school and Prompted offers its ready-made prompts and deadlines, so you don't have to paste them.": "Escribe una de las 50 mejores universidades en «Add any other school» y Prompted te ofrece sus preguntas y fechas límite ya listas, sin tener que pegarlas.",
+    "On a keyboard, saving or adding a school keeps your place in the list.": "Con el teclado, guardar o añadir una universidad mantiene tu lugar en la lista.",
+    "Open Canvas Wrapped": "Abrir Canvas Wrapped",
+    "Canvas Wrapped tells you when a paste is wrong": "Canvas Wrapped te avisa si pegas algo equivocado",
+    "Drop or type the wrong text into the Canvas Wrapped box and it now says what's missing instead of doing nothing.": "Si sueltas o escribes un texto equivocado en el cuadro de Canvas Wrapped, ahora te dice qué falta en vez de no hacer nada.",
+    "Close your story and the keyboard goes back to the button you started from.": "Al cerrar tu historia, el teclado vuelve al botón con el que empezaste.",
     "Prompted reads a college's essay page better": "Prompted lee mejor la página de ensayos de una universidad",
     "Paste a whole page into Prompted: it finds word limits written in words, limits set for a whole group, and lists of short questions": "Pega una página completa en Prompted: encuentra límites de palabras escritos con letras, límites para todo un grupo y listas de preguntas cortas",
     "Menus and page text go to the end of the list, unchecked, so only the real prompts get added": "Los menús y el texto de la página van al final de la lista, sin marcar, para que solo se agreguen las preguntas reales",

@@ -89,6 +89,9 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-
 .msg{margin-top:12px;font-size:14px;padding:10px 12px;border-radius:8px;background:var(--panel-2);border:1px solid var(--line)}
 .msg.warn{background:var(--warn-bg);border-color:var(--warn);color:var(--ink)}
 .msg:empty{display:none}
+#dsHint{margin-top:0}
+#dsHint .btn{display:block;margin-top:8px}
+#hOverview:focus{outline:0}
 .chip{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:1px 9px;color:var(--ink-2);white-space:nowrap}
 .chip.acc{color:var(--accent);border-color:var(--accent)}
 .chip.warn{color:var(--warn);border-color:var(--warn)}
@@ -282,7 +285,7 @@ dialog[open] .toast{bottom:84px}
 
   <div id="app">
     <section class="pr-sec hide" id="secOverview" aria-labelledby="hOverview">
-      <h2 id="hOverview">Overview <span class="sub" id="todayLine"></span></h2>
+      <h2 id="hOverview" tabindex="-1">Overview <span class="sub" id="todayLine"></span></h2>
       <div class="banner hide" id="exBanner"><span>You're looking at an <b>example</b>. Try things out, then clear it and add your own schools.</span><button class="btn sm" type="button" data-act="clear-example">Clear the example</button></div>
       <div class="stats" id="stats"></div>
       <div class="grid2">
@@ -332,6 +335,7 @@ dialog[open] .toast{bottom:84px}
     <div class="dlg-h"><h3 id="dsTitle">Add a school</h3><button class="x" type="button" data-close aria-label="Close">×</button></div>
     <div class="dlg-b">
       <label class="f">School name<input type="text" id="dsName" required autocomplete="off" placeholder="e.g. State University"></label>
+      <div class="msg hide" id="dsHint" role="status"></div>
       <div class="row">
         <label class="f">Application plan<select id="dsPlan"></select></label>
         <label class="f">Deadline<input type="date" id="dsDate"></label>
@@ -712,6 +716,7 @@ function essayRow(e, opts = {}){
 }
 
 function render(){
+  const was = document.activeElement, place = was && was !== document.body ? was.dataset : null;
   COUNTED = countedSet();
   const has = S.schools.length > 0;
   document.body.classList.toggle('in-use', has);
@@ -722,6 +727,14 @@ function render(){
   $('#howTo').classList.toggle('hide', has);
   $('#secData').classList.toggle('hide', !has);
   renderOverview(); renderSchools(); renderReuse();
+  if (place && !was.getClientRects().length) keepPlace(place, has);
+}
+/* Drawing the lists again removes the button that was just used, which would send the keyboard back to the top of the page.
+   Go to the same button in the new list, or that school's Edit button, or the nearest starting point. */
+function keepPlace(d, has){
+  const id = d.id && `[data-id="${CSS.escape(d.id)}"]`;
+  const to = (id && ($(`[data-act="${d.act}"]${id}`) || $(`[data-act="edit-school"]${id}`))) || (has ? $('#hOverview') : $('#heroActs button'));
+  if (to) to.focus({preventScroll: true});
 }
 
 function countedOf(sid){ return essaysOf(sid).filter(e => COUNTED.has(e.id)); }
@@ -844,8 +857,31 @@ function openSchool(id){
   $('#dsDelete').classList.toggle('hide', !editingSchool);
   $('#dsName').value = s.name; $('#dsPlan').value = s.plan; $('#dsDate').value = s.deadline || '';
   $('#dsUrl').value = s.url || ''; $('#dsNotes').value = s.notes || ''; $('#dsDone').checked = !!s.done;
-  $('#dlgSchool').showModal(); $('#dsName').focus();
+  dsHint(); $('#dlgSchool').showModal(); $('#dsName').focus();
 }
+/* A top 50 school typed in by hand would start with no prompts, so point to the ready-made one. */
+function libMatch(name){
+  const flat = s => s.toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim().replace(/^the /, '');
+  const q = flat(name); if (!LIB || q.length < 2) return null;
+  const same = LIB.schools.find(x => [x.name, x.full, x.id].some(n => flat(n) === q));
+  if (same || !q.includes(' ')) return same || null;
+  const l = LIB.schools.filter(x => flat(x.full).startsWith(q + ' '));   // "Rutgers University" is enough, "University of" isn't
+  return l.length === 1 ? l[0] : null;
+}
+let hintT = 0;
+function dsHint(){
+  clearTimeout(hintT);
+  const x = editingSchool ? null : libMatch($('#dsName').value), h = $('#dsHint');
+  h.classList.toggle('hide', !x);
+  h.innerHTML = !x ? '' : libAdded(x) ? `${esc(x.full)} is already on your list.`
+    : `${esc(x.full)} is in the top 50 list, so its prompts and deadlines can fill in for you. <button class="btn sm" type="button" data-lib="${esc(x.id)}">Get its prompts</button>`;
+}
+$('#dsName').addEventListener('input', () => { clearTimeout(hintT); hintT = setTimeout(dsHint, 350); });   // waits for a pause, so it doesn't flash by mid-word
+$('#dsHint').addEventListener('click', ev => {
+  const b = ev.target.closest('[data-lib]'); if (!b) return;
+  $('#dlgSchool').close(); openLibrary();
+  $('#libQ').value = libEntry(b.dataset.lib).full; renderLib();
+});
 $('#dsPlan').addEventListener('change', () => {
   const sp = editingSchool && editingSchool.lib && libSpecById(editingSchool.lib);
   const hit = sp && sp.plans.find(p => p[0] === $('#dsPlan').value);
@@ -861,6 +897,7 @@ $('#formSchool').addEventListener('submit', ev => {
   if (old) { if (vals.done !== old.done) delete old.shut; Object.assign(old, vals); }
   else { created = Object.assign({id: uid(), c: nextColor(), created: Date.now()}, vals); S.schools.push(created); }
   save(); $('#dlgSchool').close(); render();
+  if (created && document.activeElement === $('#hOverview')) { const b = $(`[data-act="paste"][data-id="${created.id}"]`); if (b) b.focus(); }
   if (created) { toast(`${created.name} added. Next, paste its supplement prompts.`, 'Paste prompts', () => openPaste(created.id)); }
 });
 $('#dsDelete').addEventListener('click', () => {
