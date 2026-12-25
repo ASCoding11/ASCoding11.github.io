@@ -97,6 +97,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   by its kind (`h.how`); a round ends with him thrown (`floored`: away from the blow, never over the ring's edge) and up again, not to
   be hit or aimed at while he is down; beaten, he stays down. The Fitting folds up and bursts into cloth (`crumble`). One against one
   the fight camera is closer (`H.duel`, `MODE.duel`), and low before the giant (`MODE.tall`).
+- **Up in the air, enemies** (December 2026; `tests/moves.js`): punched up (`launch`), one goes over on to his back with his limbs hanging
+  (`TL.Rag.carry`: the blows hold up the middle of him, not every joint) and lands lying; thrown at all, his limbs loosen (`LIMP`). One who
+  joins the fight comes over the edge in three shapes (`leapPose`), not in one long stride held still.
+- **Seeing the hero**: a treetop between the camera and him, or against the lens, draws itself in (vertex shader in `js/geo.js`, `uHero`; each
+  corner of a `blob` of kind leaf carries its distance from the middle in `sd` and `pp`, so those two mean nothing else there). His back to a wall
+  in a fight, the view swings along the wall by itself (`slip` in `js/cam.js`) once the mouse is left alone; he was not in the picture at all.
 - **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
