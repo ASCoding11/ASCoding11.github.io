@@ -85,7 +85,8 @@ Today (the last 16 hours) or everyone so far. Everything read from the database 
 (lengths, counts, text only) and names through `NameFilter`. If the database can't be reached, the maker gets a link
 with the questions packed inside instead (`#set=<base64>`): it works with no code, but has no Class board. In the
 browser: `quizstream:sets` (the maker's own sets, with `code` and `uid` once shared, so saving again keeps the same
-code), `quizstream:name`, `quizstream:room`.
+code), `quizstream:drafts` (what is typed in the editor, half questions included, when the page is closed or hidden, one for each set: Edit opens it, and
+the list says "not finished"), `quizstream:name`, `quizstream:room`.
 
 **Versions:** the race opens as `../slipstream/?quiz=1&v=<GAME_V>` and Slipstream loads `quiz.js?v=<QUIZ_V>`; bump
 both numbers (they match) with every Quizstream change, so no browser races on an old cached copy (GitHub Pages lets

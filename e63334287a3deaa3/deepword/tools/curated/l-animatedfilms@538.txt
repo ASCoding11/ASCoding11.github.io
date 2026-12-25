@@ -86,6 +86,9 @@ megamind 2
 kubo and the two strings
 pokemon the first movie
 one piece film red
+Despicable Me Two
+Cars Two
+Cars Three
 
 [lure]
 # The classic with a number that people are pleased to think of (101 Dalmatians is ranked by the list).
@@ -202,3 +205,11 @@ Incredibles Two
 How to Train Your Dragon Two
 Sing Two
 Minions Two
+
+[drop]
+shrek
+toy story
+trolls
+sing
+tangled before ever after
+tinker bell

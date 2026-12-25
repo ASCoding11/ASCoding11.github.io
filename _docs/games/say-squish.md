@@ -47,6 +47,8 @@ Plain scripts and one canvas: no three.js, no downloads, about 80 KB as sent, so
 - While you play, bodies stretch and squash up to 12% (`V.give` in `game.js`), but not in the last tenth of a second
   before a photo, nor in the photo: there the outline is exactly the one the rules use.
 - `sound.js` (`SQSound`): Web Audio, made in code. `album.js` (`SQAlbum`): the last page and the picture you can save.
+- **Computer keys:** arrows or WASD move, Space or Enter hops and also presses Ready or Carry on (not in a card's first half
+  second, when you may still be hopping), Escape stops the clock.
 - `qr.js` (`SQQr`): makes the room's QR code (own encoder, checked against a real decoder at 2 to 178 characters).
 - `net.js` (`SQNet`): friends. `game.js`: the page. `window.__sq` is there for the tests.
 
@@ -84,6 +86,6 @@ code). Nothing is saved online.
 
 - `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves`: no browser. Run it after any change to the
   rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone.
-- With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes` (the gate,
-  real touches, saving, every screen at nine sizes) and `tests/online.js play|late|away|again|full|direct|down` (real
+- With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|late|away|again|full|direct|down` (real
   browsers in a real room, up to eight). Each part takes under a minute; run two at a time.

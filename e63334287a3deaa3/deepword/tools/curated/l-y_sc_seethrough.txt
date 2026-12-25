@@ -56,6 +56,8 @@ Vodka
 car window
 Picture frame glass
 drinking glass
+lace
+mesh
 
 [gem]
 glass frog

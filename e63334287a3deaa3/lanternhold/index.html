@@ -33,7 +33,7 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#2a2152;color:var(--ink);font-family:var(--f-b);-webkit-font-smoothing:antialiased}
-body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;touch-action:none}   /* the page itself never scrolls or zooms; the menus scroll (.ov) */
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
@@ -46,6 +46,15 @@ button:disabled{cursor:default}
 /* ---------- HUD ---------- */
 .hud{position:fixed;inset:0;pointer-events:none}
 .hud .pe{pointer-events:auto}
+/* small buttons take taps a little outside their edge */
+#bSpeed,#bMenu,.send,.tm button,.sb.x{position:relative}
+#bSpeed::before,#bMenu::before{content:"";position:absolute;inset:-4px -3px}
+.send::before{content:"";position:absolute;inset:-7px -4px}
+.tm button::before{content:"";position:absolute;inset:-8px -6px}
+/* the name of the button on the player's own controller, on the button it presses */
+.pk{position:absolute;top:-7px;right:-5px;padding:1px 5px;border-radius:7px;background:var(--ink);color:#fff;font:900 11px/1.35 var(--f-b);font-style:normal;pointer-events:none}
+.pk.side{position:static;align-self:center;font-size:12px;padding:3px 6px}
+body.pad .tb .k{display:none}
 #top{position:absolute;top:calc(8px + env(safe-area-inset-top));left:calc(8px + env(safe-area-inset-left));right:calc(8px + env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
 .grp{display:flex;gap:6px;align-items:center}
 .pill{display:flex;align-items:center;gap:6px;height:40px;padding:0 12px;border-radius:14px;background:rgba(255,248,236,.95);box-shadow:0 3px 0 rgba(29,24,56,.16),0 8px 22px rgba(12,6,34,.28);font-weight:900;font-size:17px;white-space:nowrap}
@@ -103,7 +112,7 @@ button.pill:hover{background:#fff}
 #selStats{font-size:12.5px;font-weight:800;margin-top:4px;color:var(--ink);line-height:1.35}
 #selStats em{font-style:normal;color:#0f8a5b}
 .sbtns{display:flex;gap:6px;flex:none}
-.sb{height:62px;min-width:74px;padding:0 10px;border-radius:13px;background:#fff;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 2px 0 rgba(29,24,56,.12);line-height:1.1}
+.sb{position:relative;height:62px;min-width:74px;padding:0 10px;border-radius:13px;background:#fff;font-weight:900;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 2px 0 rgba(29,24,56,.12);line-height:1.1}
 .sb b{font-family:var(--f-d);font-weight:400;font-size:15px;color:#a35c00}
 .sb.up{background:var(--mint);color:#053a24;box-shadow:0 3px 0 #1d9c63}
 .sb.up b{color:#053a24}
@@ -119,10 +128,10 @@ button.pill:hover{background:#fff}
 #banner span{display:inline-block;margin-top:4px;font-weight:900;font-size:16px;color:#fff;background:rgba(29,24,56,.6);padding:4px 12px;border-radius:999px}
 #banner.boss b{color:#ffd77a;text-shadow:0 4px 0 #3b1d6e,0 0 34px rgba(160,90,255,.8)}
 .hint{position:absolute;left:50%;bottom:calc(var(--dk,96px) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(255,248,236,.95);border-radius:12px;padding:7px 12px;font-weight:800;font-size:13px;box-shadow:0 6px 18px rgba(12,6,34,.25);white-space:nowrap}
-body.touch .mouse-only,body:not(.touch) .touch-only{display:none}
+body.touch .mouse-only,body:not(.touch) .touch-only,body.pad .mouse-only,body.pad .touch-only,body:not(.pad) .pad-only{display:none}
 
 /* ---------- Overlays (menus) ---------- */
-.ov{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,rgba(30,20,70,.05),rgba(20,12,50,.55))}
+.ov{position:fixed;inset:0;display:flex;align-items:flex-start;justify-content:center;overflow:auto;touch-action:pan-y;padding:calc(16px + env(safe-area-inset-top)) 12px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(ellipse at 50% 40%,rgba(30,20,70,.05),rgba(20,12,50,.55))}
 .ov.dim{background:rgba(20,12,50,.55)}
 .card{width:100%;max-width:600px;margin:auto 0;background:var(--paper);border-radius:24px;padding:20px 20px 18px;box-shadow:0 6px 0 rgba(29,24,56,.2),0 24px 60px rgba(12,6,34,.45)}
 .card.sm{max-width:420px;text-align:center}
@@ -156,6 +165,7 @@ input[type=text]:focus{border-color:var(--violet);outline:none}
 .big:disabled{opacity:.55;filter:none}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .acts .big{flex:1;min-width:150px}
+#pGive{display:grid;gap:10px}#pGive:empty{display:none}
 #roomBox{margin-top:12px;padding:12px;border-radius:14px;background:var(--paper-2)}
 #room{flex:1;min-width:120px;text-transform:lowercase}
 .msg{font-size:13px;font-weight:800;color:var(--ink-2);margin-top:8px;min-height:1px}
@@ -221,7 +231,8 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
   .pill b{font-size:17px}
   .pill .lbl{display:none}
   button.pill{min-width:36px}
-  #waveBox{top:calc(6px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(330px,calc(100vw - 480px));min-width:220px;padding:4px 5px 4px 9px}
+  /* in the gap between the gold (five figures wide) and the speed button, whatever the notch takes */
+  #waveBox{top:calc(6px + env(safe-area-inset-top));left:calc(242px + env(safe-area-inset-left));right:calc(96px + env(safe-area-inset-right));transform:none;width:auto;max-width:330px;min-width:0;margin:0 auto;padding:4px 5px 4px 9px}
   #wRow{min-height:26px}
   #wStat{font-size:12.5px}
   #wStat small{font-size:11px}
@@ -246,7 +257,7 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
   body.touch #hint{left:calc(8px + env(safe-area-inset-left));right:auto;top:auto;bottom:calc(66px + env(safe-area-inset-bottom));transform:none;width:154px;max-width:154px;box-sizing:border-box;padding:8px 10px;text-align:left;font-size:12.5px;line-height:1.25}
 }
 @media (max-height:520px) and (orientation:landscape) and (max-width:700px){
-  #waveBox{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;top:calc(46px + env(safe-area-inset-top));width:148px;min-width:0;padding:6px 8px}   /* a narrow column beside the island (measureHud lets the island be tall there) */
+  #waveBox{left:auto;right:calc(8px + env(safe-area-inset-right));margin:0;top:calc(46px + env(safe-area-inset-top));width:148px;min-width:0;padding:6px 8px}   /* a narrow column beside the island (measureHud lets the island be tall there) */
   #wRow{flex-wrap:wrap}
   #wStat{flex:1 1 100%}
   .send{flex:1}
@@ -267,12 +278,12 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
       <div class="pill pe" id="pMoney" title="Your gold"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffc53d" stroke="#b86e00" stroke-width="2"/><path d="M12 7l3 5-3 5-3-5z" fill="#fff3c4"/></svg><b id="hMoney">0</b></div>
     </div>
     <div class="grp">
-      <button class="pill pe" id="bSpeed" aria-label="Game speed" title="Game speed (F)">1×</button>
+      <button class="pill pe" id="bSpeed" aria-label="Game speed" title="Game speed (F)"><span id="bSpeedT">1×</span><i class="pk" data-pad-key="lt" hidden></i></button>
       <button class="pill pe" id="bMenu" aria-label="Pause and menu" title="Menu (Esc)"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg></button>
     </div>
   </div>
   <div id="waveBox" class="pe">
-    <div id="wRow"><div id="wStat">Get ready</div><button class="send" id="bSend" type="button">Start wave ▶</button></div>
+    <div id="wRow"><div id="wStat">Get ready</div><button class="send" id="bSend" type="button"><span id="bSendT">Start wave ▶</span><i class="pk" data-pad-key="rt" hidden></i></button></div>
     <div id="wBar" hidden><i></i></div>
     <div id="wPrev"></div>
   </div>
@@ -283,10 +294,10 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
       <div id="selIc"></div>
       <div id="selInfo"><div id="selName"></div><div id="selOwn" data-noi18n></div><div id="selStats"></div></div>
       <div class="sbtns">
-        <button class="sb up" id="bUp" type="button">Upgrade<b id="bUpC"></b></button>
-        <button class="sb" id="bMode" type="button">Target<b id="bModeT">First</b></button>
-        <button class="sb sell" id="bSell" type="button">Sell<b id="bSellC"></b></button>
-        <button class="sb x" id="bSelX" type="button" aria-label="Close">×</button>
+        <button class="sb up" id="bUp" type="button">Upgrade<b id="bUpC"></b><i class="pk" data-pad-key="x" hidden></i></button>
+        <button class="sb" id="bMode" type="button">Target<b id="bModeT">First</b><i class="pk" data-pad-key="y" hidden></i></button>
+        <button class="sb sell" id="bSell" type="button">Sell<b id="bSellC"></b><i class="pk" data-pad-key="view" hidden></i></button>
+        <button class="sb x" id="bSelX" type="button" aria-label="Close">×<i class="pk" data-pad-key="b" hidden></i></button>
       </div>
     </div>
   </div>
@@ -326,13 +337,14 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
       <summary>How to play</summary>
       <ul>
         <li>The Gloom walks the road to your lantern. Each one that reaches it costs lives (big ones cost more, a boss costs 15).</li>
-        <li><span class="mouse-only">Pick a tower below (or press 1 to 6) and click a grass tile.</span><span class="touch-only">Pick a tower below, tap a grass tile to see it there, then tap it again to build.</span> Click or tap a tower to upgrade it twice, change what it aims at, or sell it for 70% back.</li>
+        <li><span class="mouse-only">Pick a tower below (or press 1 to 6) and click a grass tile.</span><span class="touch-only">Pick a tower below, tap a grass tile to see it there, then tap it again to build. Or drag it from its button straight onto the grass.</span><span class="pad-only">Pick a tower, move to a grass tile with the left stick or the D-pad, and build it there.</span> Click or tap a tower to upgrade it twice, change what it aims at, or sell it for 70% back.</li>
         <li>Flyers (Duskmoths) skip the road and fly straight at the lantern (on Whorl Garden, from their own pink gate). Thumpers can't hit them; Sky Lances only hit them.</li>
         <li>Shellbacks are armoured: small hits barely scratch them. Thumpers and Sun Lenses (which ignore armour) do the job.</li>
         <li>Every 10th wave brings the Gloomwarden. Survive 30 waves to win, then keep going in endless mode.</li>
-        <li>Send a wave early for bonus gold. <span class="mouse-only">Drag or right-drag to move the view, scroll to zoom. Space sends the wave, F changes speed.</span><span class="touch-only">Drag to move the view, pinch to zoom.</span></li>
+        <li>Send a wave early for bonus gold. <span class="mouse-only">Drag or right-drag to move the view, scroll to zoom. Space sends the wave, F changes speed. With a tower picked, U upgrades it and Delete sells it.</span><span class="touch-only">Drag to move the view, pinch to zoom.</span></li>
         <li>With friends, the team's gold is shared out evenly: every kill and wave bonus is split between everyone, and each player spends their own share. Give gold to a teammate from the team list.</li>
       </ul>
+      <div data-pad-list hidden></div>
     </details>
   </div>
 </div>
@@ -359,8 +371,10 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
   <div class="card sm">
     <h2 id="pauseH">Paused</h2>
     <div class="small" id="pauseNote"></div>
+    <div data-pad-list hidden></div>
     <div class="acts" style="flex-direction:column">
       <button class="big" id="pResume" type="button">Resume</button>
+      <div id="pGive" class="pad-only"></div>
       <button class="big ghost" id="pInvite" type="button">Copy invite link</button>
       <button class="big ghost" id="pRestart" type="button">Restart</button>
       <button class="big ghost" id="pQuit" type="button">Quit to menu</button>
@@ -384,6 +398,7 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
   </div>
 </div>
 
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
@@ -1040,7 +1055,7 @@ const cellOf=p=>({gx:Math.round(p.x/T+(GW-1)/2),gz:Math.round(p.z/T+(GH-1)/2)});
 //  Sound: a few blips made in the page (Web Audio)
 // =====================================================================
 let AC=null,master=null,sound=store.get('sound','1')!=='0';
-function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=matchMedia('(pointer:coarse)').matches?.95:.32;/* a phone speaker hardly plays .32 */master.connect(AC.destination)}catch(e){AC=null}}
+function initAudio(){if(AC){if(AC.state!=='running'&&AC.state!=='closed')AC.resume().catch(()=>{});return}try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=matchMedia('(pointer:coarse)').matches?.95:.32;/* a phone speaker hardly plays .32 */master.connect(AC.destination)}catch(e){AC=null}}
 function tone(f0,f1,dur,type,vol,dl){const t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
 let noiseBuf=null;
 function noise(dur,vol,fq,dl){if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -1353,6 +1368,7 @@ function buildDock(){
     b.title=D.n+' ('+(i+1)+'): '+D.d;b.setAttribute('aria-label',D.n+', '+D.c+' gold');
     b.innerHTML='<span class="k">'+(i+1)+'</span>'+towerPic(k,1)+'<span class="n">'+D.n+'</span><span class="c">'+COIN+D.c+'</span>';
     b.onclick=()=>{initAudio();startPlacing(G.placing===k?null:k)};row.appendChild(b)});
+  for(const [at,k] of [['afterbegin','lb'],['beforeend','rb']])row.insertAdjacentHTML(at,'<i class="pk side" data-pad-key="'+k+'" hidden></i>');
 }
 function myMoney(){const S=G.S;return S&&S.money?Math.floor(S.money.get(myUid())||0):0}
 let toastT=0;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),2200)}
@@ -1374,34 +1390,39 @@ function updateHud(){
     if(S.w+1<=CAMPAIGN||S.endless)prev=waveSummary(S.w+1,S.m);
   }else if(S.ph==='won')stat='Wave '+S.w+' held!';
   else if(S.ph==='lost')stat='The lantern went out';
+  renderTeam();   // every time: a teammate's gold changes when yours doesn't
   const key=[lv,S.w,S.endless,money,stat,btn,bar.toFixed(2),S.sp,prev?JSON.stringify(prev):'',G.mode,S.pl&&S.pl.join(),G.host].join('|');
   if(key!==hudKey){
     hudKey=key;
     $('hLives').textContent=lv;$('hWave').textContent=Math.max(S.w,S.ph==='build'?S.w+1:S.w)||1;$('hWaveOf').textContent=S.endless||S.w>CAMPAIGN?'· endless':'/ '+CAMPAIGN;
-    $('hMoney').textContent=money;$('wStat').innerHTML=stat;$('bSend').hidden=!btn;$('bSend').textContent=btn;
+    $('hMoney').textContent=money;$('wStat').innerHTML=stat;$('bSend').hidden=!btn;$('bSendT').textContent=btn;
     $('wBar').hidden=bar<0;if(bar>=0)$('wBar').firstChild.style.width=(bar*100).toFixed(0)+'%';
-    $('bSpeed').textContent=S.sp+'×';
+    $('bSpeedT').textContent=S.sp+'×';
     let h='';if(prev){h='<span class="nx">Next</span>';if(prev.boss)h+='<span class="chip boss">'+enemyPic('boss')+'Boss</span>';
       for(const k of EK){if(!prev.c[k])continue;h+='<span class="chip" title="'+esc(EN[k].n+': '+EN[k].d)+'">'+enemyPic(k)+'×'+prev.c[k]+'</span>'}
       if(prev.c.moth)h+='<span class="chip tag">flyers</span>';if(prev.c.shell||prev.boss)h+='<span class="chip tag">armour</span>'}
     $('wPrev').innerHTML=h;$('wPrev').hidden=!h;
-    for(const b of $('buildRow').children){const D=TW[b.dataset.k];b.classList.toggle('poor',money<D.c);b.classList.toggle('on',G.placing===b.dataset.k)}
-    renderTeam();
+    for(const b of $('buildRow').querySelectorAll('.tb')){const D=TW[b.dataset.k];b.classList.toggle('poor',money<D.c);b.classList.toggle('on',G.placing===b.dataset.k)}
     requestAnimationFrame(()=>{const t0=topPx,b0=botPx;measureHud();if(Math.abs(t0-topPx)>2||Math.abs(b0-botPx)>2)fitCam()});
   }
   renderSel();
   // keep the toast and the hint just above the dock, whatever its height (the tower panel is taller on an upright phone)
   const dk=$('dock').offsetHeight;if(dk&&dk!==dockH){dockH=dk;$('hud').style.setProperty('--dk',dk+'px')}
 }
-let dockH=0;
+let dockH=0,teamKey='';
 function renderTeam(){
   const S=G.S,el=$('team');
   if(G.mode!=='online'||!S||!S.pl||S.ph==='lobby'){el.hidden=true;return}
   el.hidden=false;
-  el.innerHTML=S.pl.map(u=>{const me=u===Net.uid,o=me?{n:myName||'You',c:myColor}:(Net.others.get(u)||{n:'Keeper',c:'#c9c2b5'});
+  // the rows are only made again when somebody comes, goes or changes name: gold changes all the time, and a button that is
+  // replaced between the press and the release never gets its click
+  const who=u=>u===Net.uid?{n:myName||'You',c:myColor}:(Net.others.get(u)||{n:'Keeper',c:'#c9c2b5'}),key=S.pl.map(u=>{const o=who(u);return[u,o.n,o.c,u===G.hostUid]}).join('|');
+  if(key===teamKey&&el.children.length===S.pl.length){S.pl.forEach((u,i)=>{const e=el.children[i].querySelector('.gd'),t=''+Math.floor(S.money.get(u)||0);if(e.textContent!==t)e.textContent=t});return}
+  teamKey=key;
+  el.innerHTML=S.pl.map(u=>{const me=u===Net.uid,o=who(u);
     return '<div class="tm"><i style="background:'+o.c+'"></i><span class="nm" data-noi18n>'+(me?LT('{n} (you)',{n:esc(o.n)}):esc(o.n))+'</span>'+(u===G.hostUid?'<span class="hs" title="Runs the game">host</span>':'')+'<span class="gd">'+Math.floor(S.money.get(u)||0)+'</span>'+(me?'':'<button type="button" data-give="'+esc(u)+'" title="Give 50 gold">+50</button>')+'</div>'}).join('');
 }
-$('team').addEventListener('click',e=>{const b=e.target.closest('[data-give]');if(!b)return;if(myMoney()<50){toast('Not enough gold');return}sendAct({k:'g',to:b.dataset.give});sfx('coin');toast('Sent 50 gold')});
+for(const id of ['team','pGive'])$(id).addEventListener('click',e=>{const b=e.target.closest('[data-give]');if(!b)return;if(myMoney()<50){toast('Not enough gold');return}sendAct({k:'g',to:b.dataset.give});sfx('coin');toast('Sent 50 gold')});
 let selKey='';
 function renderSel(){
   const S=G.S,t=G.sel!=null&&S?S.towers.get(G.sel):null;
@@ -1437,10 +1458,14 @@ $('bSpeed').onclick=()=>{initAudio();sendAct({k:'f'});sfx('click')};
 $('bMenu').onclick=()=>showPause();
 function startPlacing(k){
   G.placing=k;G.sel=null;G.ghostAt=null;setGhost(k);gridMesh.visible=!!k;
-  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · Esc or right-click to cancel';
-    // a phone has no room for names on the buttons and nothing to hover, so the note says what you picked before you pay for it
-    if(touchUI){const D=TW[k],n=document.createElement('b'),d=document.createElement('span');n.textContent=D.n;d.textContent=D.d;h.prepend(n,d)}}else h.hidden=true;
+  if(k)lastTower=k;placeHint();
   hudKey='';sfx('click');
+}
+let lastTower='';
+function placeHint(){
+  const k=G.placing,h=$('hint');if(k){h.hidden=false;h.textContent=PAD.on?LT('{a} builds it here · {b} cancels',{a:PAD.name('a'),b:PAD.name('b')}):touchUI?'Tap a grass tile, then tap it again to build. Or drag the tower there.':'Click a grass tile to build · Esc or right-click to cancel';
+    // a phone has no room for names on the buttons and nothing to hover, so the note says what you picked before you pay for it
+    if(touchUI||PAD.on){const D=TW[k],n=document.createElement('b'),d=document.createElement('span');n.textContent=D.n;d.textContent=D.d;h.prepend(n,d)}}else h.hidden=true;
 }
 function tapCell(p,isTouch){
   const S=G.S;if(!S||S.ph==='lobby')return;
@@ -1467,7 +1492,7 @@ const ptrs=new Map();let drag=null,pinch=null;
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
 canvas.addEventListener('pointerdown',e=>{
   initAudio();canvas.focus({preventScroll:true});
-  if(e.pointerType==='touch'&&!touchUI)setTouchUI(true);
+  if(e.pointerType==='touch'?!touchUI:e.pointerType==='mouse'&&touchUI)setTouchUI(e.pointerType==='touch');
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY,b:e.button,type:e.pointerType});
   try{canvas.setPointerCapture(e.pointerId)}catch(err){}
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),z:G.zoom,mx:(a.x+b.x)/2,my:(a.y+b.y)/2};drag=null}
@@ -1475,6 +1500,7 @@ canvas.addEventListener('pointerdown',e=>{
 });
 canvas.addEventListener('pointermove',e=>{
   const p=ptrs.get(e.pointerId);
+  if(e.pointerType==='mouse'&&touchUI)setTouchUI(false);   // a laptop with a touch screen: back to the mouse
   if(e.pointerType==='mouse'&&G.mode!=='menu'){const g=groundAt(e.clientX,e.clientY);if(g)setHover(g)}
   if(!p)return;
   const px=p.x,py=p.y;p.x=e.clientX;p.y=e.clientY;
@@ -1490,7 +1516,7 @@ canvas.addEventListener('pointermove',e=>{
 });
 function endPtr(e){
   const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);
-  if(pinch){if(ptrs.size<2)pinch=null;drag=null;return}
+  if(pinch){if(ptrs.size<2){pinch=null;const id=[...ptrs.keys()][0];drag=id==null?null:{id,moved:true,right:false}}return}   // (the finger that stays goes on moving the board)
   if(!p||!drag||drag.id!==e.pointerId)return;
   const d=drag;drag=null;
   if(e.type==='pointercancel'||d.moved||G.mode==='menu')return;
@@ -1507,17 +1533,95 @@ function setHover(g,snap){
 addEventListener('keydown',e=>{
   if(e.target&&(e.target.tagName==='INPUT'||e.target.isContentEditable))return;
   G.keyShift=e.shiftKey;
-  if(G.mode==='menu'||$('hud').hidden)return;
+  if(G.mode==='menu'||$('hud').hidden||e.ctrlKey||e.metaKey||e.altKey)return;   // (Ctrl+F is the browser's, not the game's)
   if(e.code==='Escape'){if(G.placing)startPlacing(null);else if(G.sel!=null)G.sel=null;else if(!$('pause').hidden)resume();else if($('end').hidden)showPause();e.preventDefault();return}
   if(!$('pause').hidden||!$('end').hidden)return;
-  const n=+e.key;if(n>=1&&n<=6){startPlacing(G.placing===TK[n-1]?null:TK[n-1]);return}
+  const n=+e.key||+(/^(?:Digit|Numpad)(\d)$/.exec(e.code)||[])[1];if(n>=1&&n<=6){   // (a French keyboard says & for 1)
+    if(e.repeat)return;startPlacing(G.placing===TK[n-1]?null:TK[n-1]);return}
   if(e.code==='Space'){e.preventDefault();$('bSend').hidden||$('bSend').click();return}
-  if(e.code==='KeyF'){$('bSpeed').click();return}
-  if(e.code==='KeyU'&&G.sel!=null){$('bUp').click();return}
+  if(e.repeat)return;
+  const ch=/^[a-z]$/i.test(e.key)?e.key.toLowerCase():{KeyF:'f',KeyU:'u'}[e.code];   // the letter printed on the key; its place where the letters aren't Latin
+  if(ch==='f'){$('bSpeed').click();return}
+  if(ch==='u'&&G.sel!=null){$('bUp').click();return}
   if((e.code==='Delete'||e.code==='Backspace')&&G.sel!=null){$('bSell').click();return}
 });
 addEventListener('keyup',e=>{G.keyShift=e.shiftKey});
-function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on)}
+function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);if(G.placing)placeHint()}
+
+// Fingers on the HUD. A browser only clicks for the first finger on the glass, so each finger presses its button here: a tower, the
+// speed and the aim the moment they are touched, the rest when the finger lifts (slide off to change your mind). A finger that slides
+// from a tower's button onto the board takes the tower with it, a little above the fingertip, and builds it where it lifts.
+const hudF=new Map(),hud=$('hud');let hudAt=-1e9;
+const NOWB=b=>b.classList.contains('tb')||b.id==='bSpeed'||b.id==='bMode',LIFT=46;
+function dragTower(f,e){
+  const k=f.b.dataset.k;if(!k||G.paused)return;
+  const out=e.clientY<$('dock').getBoundingClientRect().top-10;if(!f.drag&&!out)return;
+  if(!f.drag){f.drag=true;if(G.placing!==k)startPlacing(k)}
+  const g=out?groundAt(e.clientX,e.clientY-LIFT):null,c=g&&cellOf(g),on=c&&c.gx>=0&&c.gx<GW&&c.gz>=0&&c.gz<GH;
+  G.ghostAt=on?c:null;if(on)setHover(g,true);f.at=on?g:null;
+}
+hud.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='touch')return;hudAt=performance.now();const b=e.target.closest('button');if(!b)return;
+  if(!touchUI)setTouchUI(true);const now=NOWB(b);hudF.set(e.pointerId,{b,now});if(now&&!b.disabled)b.click();
+});
+hud.addEventListener('pointermove',e=>{const f=hudF.get(e.pointerId);if(f)dragTower(f,e)});
+hud.addEventListener('pointerup',e=>{
+  if(e.pointerType!=='touch')return;hudAt=performance.now();initAudio();const f=hudF.get(e.pointerId);hudF.delete(e.pointerId);if(!f)return;
+  dragTower(f,e);if(f.drag){if(f.at&&G.placing===f.b.dataset.k)tapCell(f.at,false);return}
+  if(f.now||f.b.disabled||!f.b.isConnected)return;const r=f.b.getBoundingClientRect(),x=e.clientX,y=e.clientY;
+  if(x>r.left-14&&x<r.right+14&&y>r.top-14&&y<r.bottom+14)f.b.click();
+});
+hud.addEventListener('pointercancel',e=>{const f=hudF.get(e.pointerId);hudF.delete(e.pointerId);if(f&&f.drag)G.ghostAt=null});
+hud.addEventListener('click',e=>{if(e.isTrusted&&performance.now()-hudAt<700){e.stopPropagation();e.preventDefault()}},true);   // the browser's own click for that finger
+addEventListener('pointerup',()=>{if(AC)initAudio()});   // a phone call stops the sound: the next tap brings it back
+Controls.letGo(()=>{G.keyShift=false;ptrs.clear();hudF.clear();drag=pinch=null});
+
+// =====================================================================
+//  Controller: a pointer that glides over the board with the left stick or steps with the D-pad (see ../controls.js)
+// =====================================================================
+const PC={x:0,y:0,step:null,t:0,glide:false};   // the stick, the D-pad step that is held and when it repeats
+const PLAYS=()=>G.mode!=='menu'&&!$('hud').hidden&&!!G.S&&G.S.ph!=='lobby'&&['menu','lobby','pause','end'].every(o=>$(o).hidden);
+function padAt(){if(!G.hover||G.hover.gx<0||G.hover.gx>=GW||G.hover.gz<0||G.hover.gz>=GH)setHover({x:wx(GW/2|0),z:wz(GH/2|0)},true);return G.hover}
+function padMove(dx,dz,snap){   // along the screen, whichever way the board is turned
+  const h=padAt(),c=Math.cos(G.yaw),s=Math.sin(G.yaw);
+  setHover({x:clamp(h.x+dx*c+dz*s,wx(0),wx(GW-1)),z:clamp(h.z-dx*s+dz*c,wz(0),wz(GH-1))},snap);
+}
+function padStep(dt){
+  if(!PAD.on||!PLAYS()){PC.step=null;return}
+  const m=Math.hypot(PC.x,PC.y);
+  if(m){const v=26*Math.pow(m,.7)*dt;padMove(PC.x*v,PC.y*v);PC.glide=true}
+  else if(PC.glide){PC.glide=false;padMove(0,0,true)}   // let go: it rests on the tile
+  if(PC.step&&(PC.t-=dt)<=0){PC.t=.085;padMove(PC.step[0]*T,PC.step[1]*T,true)}
+  if(PC.zoom)G.zoom=clamp(G.zoom*Math.exp(-PC.zoom*1.6*dt),.75,2.8);
+  if(m||PC.step||PC.zoom){const h=padAt(),lim=G.zoom>1?1-1/G.zoom:0,k=1-Math.exp(-7*dt);G.pan.x+=(h.x*lim-G.pan.x)*k;G.pan.z+=(h.z*lim-G.pan.z)*k}   // zoomed in: the view goes along
+  PC.zoom=0;
+}
+const DPAD={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
+function padPress(a,down){
+  if(DPAD[a]){if(down){PC.step=DPAD[a];PC.t=.3;padMove(PC.step[0]*T,PC.step[1]*T,true)}else if(PC.step===DPAD[a])PC.step=null;return}
+  if(!down)return;initAudio();const sel=G.sel!=null;
+  if(a==='act'){
+    const h=padAt(),S=G.S;
+    if(!G.placing&&!towerAt(S,h.gx,h.gz)&&cellFree(S,h.gx,h.gz))startPlacing(lastTower||TK[0]);   // on open grass: the tower you had last
+    else tapCell({x:wx(h.gx),z:wz(h.gz)},false);
+  }else if(a==='no'){if(G.placing)startPlacing(null);else if(sel){G.sel=null;sfx('click')}}
+  else if(a==='prev'||a==='next'){const i=TK.indexOf(G.placing||lastTower),d=a==='next'?1:-1;padAt();startPlacing(TK[G.placing||i<0?(i<0?(d>0?0:TK.length-1):(i+d+TK.length)%TK.length):i])}
+  else if(a==='upgrade'){if(sel)$('bUp').click()}
+  else if(a==='aim'){if(sel)$('bMode').click()}
+  else if(a==='sell'){if(sel)$('bSell').click()}
+  else if(a==='send')$('bSend').hidden||$('bSend').click();
+  else if(a==='speed')$('bSpeed').click();
+}
+const PAD=Controls.pad({
+  playing:PLAYS,
+  move:(x,y)=>{PC.x=x;PC.y=y},look:(x,y)=>{PC.zoom=y},
+  buttons:{a:'act',b:'no',x:'upgrade',y:'aim',view:'sell',lb:'prev',rb:'next',rt:'send',lt:'speed',up:'up',down:'down',left:'left',right:'right'},
+  press:padPress,
+  labels:{move:'Move over the board',look:'Zoom',act:'Build, or pick a tower',no:'Cancel',upgrade:'Upgrade',aim:'Target',sell:'Sell',prev:'Tower before',next:'Next tower',send:'Send the wave',speed:'Game speed'},
+  pause:()=>showPause(),resume:()=>{if(!$('pause').hidden)resume()},
+  first:'#lobStart, #lobLeave, #pResume, #eMain, #eQuit, #soloBtn',
+  change:on=>{PC.x=PC.y=0;PC.step=null;hudKey='';if(on){if(AC)initAudio();if(G.mode!=='menu')padAt()}if(G.placing){G.ghostAt=null;placeHint()}}
+});
 
 // =====================================================================
 //  Menus and flow
@@ -1582,7 +1686,7 @@ function startSolo(){
   initAudio();if(Net.refs)Net.leave();
   G.mode='solo';G.host=true;clearViews();buildWorld(menuMap);
   G.S=newGame(menuMap,menuDiff,['me'],false);G.statW=0;G.statBk=0;G.ended='';G.paused=false;
-  enterGame();toast(touchUI?'Pick a tower below, then tap the grass':'Pick a tower below (1-6), then click the grass');
+  enterGame();toast(PAD.on?LT('{l} and {r} pick a tower, {a} builds it',{l:PAD.name('lb'),r:PAD.name('rb'),a:PAD.name('a')}):touchUI?'Pick a tower below, then tap the grass':'Pick a tower below (1-6), then click the grass');
 }
 function recordBest(S){
   if(!S||S.attract||!S.cw)return;
@@ -1602,6 +1706,8 @@ function showPause(){
   $('pauseH').textContent=solo?'Paused':'Menu';
   $('pauseNote').textContent=solo?'':'The game keeps going while this is open. Room '+(Net.room||'').replace(/^lh-/,'')+'.';
   $('pInvite').hidden=solo;$('pRestart').hidden=!(solo||G.host);$('pResume').textContent=solo?'Resume':'Back to the game';
+  // a controller can't reach the team list during play, so its +50 stands here
+  $('pGive').innerHTML=solo||!G.S||!G.S.pl?'':G.S.pl.filter(u=>u!==Net.uid).map(u=>'<button class="big ghost" type="button" data-noi18n data-give="'+esc(u)+'">'+LT('Give {n} 50 gold',{n:esc((Net.others.get(u)||{n:'Keeper'}).n)})+'</button>').join('');
   showOnly('pause');renderMenu();
 }
 function resume(){G.paused=false;showOnly(null)}
@@ -1689,6 +1795,7 @@ const STEP=1/30;let last=performance.now(),hudT=0,lobT=0,netT=0;
 function frame(now){
   requestAnimationFrame(frame);
   let dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;
+  PAD.poll();padStep(dt);
   G.t+=dt;
   tick(dt);
   render(dt);
@@ -1717,7 +1824,7 @@ function render(dt){
 function updateGhost(){
   const S=G.S,h=G.hover,show=!!(G.placing&&ghost&&S&&G.mode!=='menu');
   let cell=null;
-  if(show){if(touchUI)cell=G.ghostAt;else if(h)cell={gx:h.gx,gz:h.gz}}
+  if(show){if(touchUI&&!PAD.on)cell=G.ghostAt;else if(h)cell={gx:h.gx,gz:h.gz}}
   const inside=cell&&cell.gx>=0&&cell.gx<GW&&cell.gz>=0&&cell.gz<GH;
   if(show&&inside){
     const ok=cellFree(S,cell.gx,cell.gz)&&myMoney()>=TW[G.placing].c;
@@ -1728,6 +1835,7 @@ function updateGhost(){
   }else{if(ghost)ghost.g.visible=false;
     const S2=G.S,t=G.sel!=null&&S2?S2.towers.get(G.sel):null;
     if(!G.placing&&h&&G.mode!=='menu'&&!touchUI&&h.gx>=0&&h.gx<GW&&h.gz>=0&&h.gz<GH&&S2&&towerAt(S2,h.gx,h.gz)){hoverTile.visible=true;hoverTile.position.x=wx(h.gx);hoverTile.position.z=wz(h.gz);hoverTile.material.color.set(0xffe08a)}
+    else if(PAD.on&&h&&S2&&PLAYS()){hoverTile.visible=true;hoverTile.position.x=wx(h.gx);hoverTile.position.z=wz(h.gz);hoverTile.material.color.set(towerAt(S2,h.gx,h.gz)?0xffe08a:0xffffff)}   // where the controller's pointer is
     else hoverTile.visible=false;
     if(!t)rangeG.visible=false;
   }

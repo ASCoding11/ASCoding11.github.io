@@ -117,6 +117,70 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230.1', title: 'Long Hunt: from the menu to the hide much faster', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'The menu opens in about a third of the time it took on a slow phone.',
+      'The valley for a hunt gets ready while you read about it, so Start gets you to the hide sooner.',
+      'The hunt runs at the same speed on slow phones as on fast computers.',
+      'Pausing or reading a page rests your phone instead of drawing the valley behind it.']},
+    {date: '2026-12-24', version: '2.230', title: 'Tower Defense: play with a controller', kind: 'feature',
+     tags: ['Tower Defense'], items: [
+      'Drag a tower from its button straight onto the grass',
+      'On phones, buttons work while your other thumb is on the board',
+      'Held sideways, the wave box no longer hides your gold',
+      'With friends, the +50 gold button always counts and everyone\'s gold is up to date',
+      'On laptops with a touch screen, the mouse shows where a tower goes again after a tap',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.229', title: 'Leaf Sweep: play with a controller', kind: 'feature',
+     tags: ['Leaf Sweep'], items: [
+      'On laptops with a touch screen, the mouse and keys work again after you tap the screen',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.228', title: 'Flood Crew: play with a controller', kind: 'feature',
+     tags: ['Flood Crew'], items: [
+      'On phones, slide the thumb that holds Use to aim while you rake or dig',
+      'On laptops with a touch screen, the keys work again after you tap the screen',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.227', title: 'Chromaflage: play with a controller', kind: 'feature',
+     tags: ['Chromaflage'], items: [
+      'Paint with a controller: move the dot with the left stick, hold the right trigger to paint and take colours with the left one',
+      'On phones, slide the thumb that holds Tag to aim while you fire',
+      'Fixed: on phones, pressing Done with a finger still on your body could leave the brush dead',
+      'Fixed: paint could stay unseen by other players after you zoomed with two fingers',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.226.3', title: 'Bed Battles: pause stops the match clock', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Bed Battles against bots: the match clock now waits while the game is paused, so you come back to the time you left and your bed is still there. Online matches still go on without you.']},
+    {date: '2026-12-24', version: '2.226.2', title: 'An old tab can\'t undo your progress', kind: 'fix',
+     items: [
+      'Left a game open in another tab? It can\'t save over what you\'ve earned since: come back to it and it picks up your newest progress.',
+      'Quizstream keeps the question set you\'re writing, half-finished questions too, even if you close the page.']},
+    {date: '2026-12-24', version: '2.226.1', title: 'Deepword: 15 tough questions swapped for fun ones', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '15 questions hardly anyone could answer, like chess openings and maths theorems, are now about things you know: a superhero\'s gear, a school gym, a science museum, a desert.',
+      'Each new question takes 230 to 480 answers, plus common misspellings.']},
+    {date: '2026-12-24', version: '2.226', title: 'Long Hunt: play with a controller', kind: 'feature',
+     tags: ['Long Hunt'], items: [
+      'Hold the left trigger to raise the scope, and push the left stick to zoom while you aim',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.225.2', title: 'Updraft: tap and climb, without the long wait', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'The game opens much sooner on phones: the tower builds itself from the street up while you start climbing.',
+      'No more long freeze while it loads.',
+      'Slow phones now climb at the same speed as everyone else.',
+      'Pausing rests your phone.']},
+    {date: '2026-12-24', version: '2.225.1', title: 'Boostball: head-on clashes keep the ball in play', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Meet a bot head on and the ball pops up between you instead of flying to the roof.']},
     {date: '2026-12-24', version: '2.225', title: 'Stringwatch: play with a controller', kind: 'feature',
      tags: ['Stringwatch'], items: [
       'The triggers light the two doorways and the bumpers drop their shutters',

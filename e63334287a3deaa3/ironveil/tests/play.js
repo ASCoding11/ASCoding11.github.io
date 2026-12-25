@@ -37,6 +37,7 @@
    three runs in five.)
    Once: the shooting numbers. The time-to-kill table from MO.TUNE; full-auto round counts at 20, 30, 60 and 144
    frames a second (must match the gun's rate within one round); aim sensitivity against the field-of-view ratio.
+   And the gap in the crosshair against where the rounds go, standing, crouched, walking and in the air (within 2 px).
    Once, when no mission is named: what you can see on Low, which is what phones and school laptops get. In the darkest
    mission (The Battery) men stand 30 m away along the route and each view is drawn with and without the man: the pixels
    he covers must differ from what is behind him by 40 (of 255) in the middle case and 28 in the worst (18 and 12 until
@@ -253,6 +254,12 @@ function numbers() {
   for (const g of T.guns) for (const k of ['r', 's', 'mg']) { const n = Math.ceil(T.enemy.hp[k] / g.dmg); out.ttk.push({ gun: g.name, target: k, hp: T.enemy.hp[k], shots: n, s: +((n - 1) / (g.rpm / 60)).toFixed(3), auto: g.auto }); }
   const g0 = T.guns[0], mag = g0.mag; g0.mag = 1e6;
   for (const fps of [20, 30, 60, 144]) { W.reset(); P.shots = 0; I.fire = true; I.aim = false; I.sprint = false; const dt = 1 / fps; for (let t = 0; t < 10 - 1e-9; t += dt) W.update(dt); I.fire = false; W.update(dt); out.rate.push({ fps: fps, rounds: P.shots, want: g0.rpm / 6 }); }
+  /* the crosshair against where the rounds go: 380 or so held down, in each stance. Its gap, as it is on the glass, must be the widest round's distance from the middle */
+  const cam = MO.R.camera, ray = MO.phys.ray, q = new THREE.Quaternion(), v = new THREE.Vector3(), leg = document.querySelector('#cross .d'); let shot = null; out.cross = []; P.aimK = 0; P.sprintK = 0;
+  for (const [how, crouch, air, sp] of [['still', 0, 0, 0], ['crouched', 1, 0, 0], ['walking', 0, 0, 3], ['in the air', 0, 1, 3]]) { W.reset(); let far = 0, gap = 0, n = 0; cam.updateMatrixWorld(); cam.getWorldQuaternion(q).invert(); MO.phys.ray = function (x, y, z, dx, dy, dz) { if (!shot) shot = [dx, dy, dz]; return ray.apply(this, arguments); };
+    for (let i = 0; i < 2000; i++) { P.aimK = 0; P.crouchK = crouch; P.grounded = !air; P.speed = sp; P.sprintK = 0; I.fire = true; shot = null; W.update(1 / 60); if (i > 60 && shot) { v.set(...shot).applyQuaternion(q); far = Math.max(far, Math.hypot(v.x, v.y) / -v.z / Math.tan(cam.fov * Math.PI / 360) * innerHeight / 2); gap += leg.getBoundingClientRect().top - innerHeight / 2; n++; } MO.hud.update(1 / 60); }
+    out.cross.push({ how: how, gap: +(gap / n).toFixed(1), far: +far.toFixed(1), rounds: n }); }
+  MO.phys.ray = ray; I.fire = false; P.crouchK = 0; P.grounded = true; P.speed = 0;
   g0.mag = mag; W.reset();
   const turn = (aim) => { P.aimK = aim; I.aim = !!aim; I.lx = 100; I.ly = 0; const y0 = P.yaw; P.update(1 / 60); I.lx = 0; return Math.abs(P.yaw - y0); }, f0 = S.fov;
   for (const fov of [60, 74, 95]) { S.fov = fov; const a = turn(0), b = turn(1), ads = fov - (fov - 50) * 0.72; out.ads.push({ fov: fov, ratio: +(b / a).toFixed(3), want: +(0.8 * Math.tan(ads * Math.PI / 360) / Math.tan(fov * Math.PI / 360)).toFixed(3) }); }
@@ -325,6 +332,7 @@ async function soundRun(DUR) {
     for (const r of n.ttk) { const line = r.gun + ' on ' + r.target + ' (' + r.hp + '): ' + r.shots + ' rounds, ' + r.s + ' s'; if (r.auto && (r.s < 0.2 || r.s > 0.5)) fail(line + ', outside 0.2 to 0.5 s'); else pass(line); }
     for (const r of n.rate) (Math.abs(r.rounds - r.want) <= 1 ? pass : fail)('full auto at ' + r.fps + ' frames a second: ' + r.rounds + ' rounds in 10 s (the gun fires ' + r.want.toFixed(1) + ')');
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
+    for (const r of n.cross) (Math.abs(r.gap - r.far) <= 2 ? pass : fail)('the crosshair, ' + r.how + ': its gap ' + r.gap + ' px, the widest of ' + r.rounds + ' rounds ' + r.far + ' px');
     if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
 
   /* a man outside your view warns you: his first shot goes past you and is marked at the edge of the picture, the next ones hit half as often until you have him in view */

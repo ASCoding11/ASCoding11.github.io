@@ -191,6 +191,16 @@ in `#touch`, with Alt (only for tools that have a second use), Do (when you face
 frame is caught up rather than played in slow motion: up to a quarter of a second, as up to eight water steps and
 the walking split into 40 ms pieces.
 
+**Controls.** Controllers go through [controls.js](../site/controls.md) (`PAD` in `game.js`, read at the top of every
+frame): the left stick walks and the right stick looks, RT uses the tool, LT is Alt, X is E, A jumps, B crouches, LS
+runs until the stick is let go, LB and RB change tool, up turns the sandbags, Y scans, View opens the journal. Tool tips
+and guide lines are written once for keys (`tip`, `t`) and once for touch (`ttip`, `tt`); with a controller the touch
+words are used and `padWords()` swaps Use and Alt for the player's own button names (`{rb}` in a line is the next-tool
+button; a guide step can also have its own `tp`). `api.touch` is true for both, so a story's own lines never name a key
+to someone without one. Held keys let go through `Controls.letGo`, and leaving the page pauses on computers. The thumb on
+Use can slide to look. `useTouch()` goes to the touch layout on any tap and back to the keys as soon as W, A, S or D is
+pressed. Test: `node _tests/controls.mjs ebbwork`.
+
 **Tests:** `window.__ew` (the world, the player, `start(id)`, `ff(seconds)` to run the water ahead, `use()`,
 `select()`) is for tests and tuning from the console. To check a changed map can still be finished, load `core.js`
 in node, build `new EW.World(map)` and call the tool functions and `step(1/30)` until `isDone()`; every job was

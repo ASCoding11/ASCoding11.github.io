@@ -116,7 +116,9 @@ export const CHECKS = [
   } },
   { kind: 'pad', name: 'controller: unplugged', sizes: ['computer'], needs: s => s.pad, run: async (t, s) => {
     await t.eval(() => __pad.plug('ps')); await pad(t, { b: 1 }); await t.run(60); await pad(t); await t.run(60); await s.begin(t, 'pad'); await t.until(s.playing, 8000); await t.run(s.pad.settle || 600);
-    const l = await t.eval(() => [...document.querySelectorAll('[data-pad-list]')].map(e => e.textContent).join(' ')); t.check(/R2|✕|△|○|□/.test(l) && !/\bRT\b/.test(l), 'the list of buttons does not use the names on a PlayStation controller: ' + l.slice(0, 80));
+    const words = () => [...document.querySelectorAll('[data-pad-list]')].map(e => e.textContent).join(' '), press = async k => { await pad(t, { [k]: 1 }); await t.run(60); await pad(t); await t.run(200); };
+    if (!(await t.eval(() => document.querySelector('[data-pad-list]')))) { await press('menu'); const l = await t.eval(words); t.check(/R2|✕|△|○|□/.test(l), 'no list of buttons in the pause menu'); }   // a menu the game writes when it opens
+    const l = await t.eval(words); t.check(/R2|✕|△|○|□/.test(l) && !/\bRT\b/.test(l), 'the list of buttons does not use the names on a PlayStation controller: ' + l.slice(0, 80)); if (await t.eval(s.pause.shown)) await s.resume(t);
     await pad(t, s.pad.go || { ly: -1 }); await t.run(300); await t.eval(() => __pad.unplug()); t.check(await t.until(s.pause.shown, 600), 'pulling the controller out does not pause'); await t.run(300);
     if (await t.eval(s.pause.shown)) await s.resume(t); await still(t, s, 'the stick was held when the controller was pulled out');
   } },

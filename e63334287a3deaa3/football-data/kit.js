@@ -196,7 +196,7 @@
   function unlimited(win) {
     var k = cfg.slug + ':unl', u = store.get(k, null) || { played: 0, wins: 0, streak: 0, best: 0 };
     if (win != null) { u.played++; if (win) { u.wins++; u.streak++; u.best = Math.max(u.best, u.streak); } else u.streak = 0; store.set(k, u); }
-    return u;
+    var n = {}; for (var i in u) n[i] = +u[i] || 0; return n;   // the pages show these as they are, so only numbers go out
   }
 
   // ---------- share and toast ----------
