@@ -9,7 +9,7 @@ is a preview it has no Back Room card, phone row, typed address, Games page, lea
 or What's new entry, and invite links open nothing: to play together, everyone opens it from the admin page and
 types the same room code. `new-games-launch.md` has the steps to open it), an original arcade skateboarding game:
 two-minute runs, free skate, a lesson, and battles against bots or up to 8 people online (three.js r187 from
-`/lib/three/r187/` with `../autores.js`, `../modelkit.js` and `../scenery.js`; Web Audio; Firebase only for stats.js
+`/lib/three/r187/` with `../autores.js` and `../modelkit.js`; Web Audio; Firebase only for stats.js
 and online rooms under the prefix `gr`). Its crew, spots, gap names, music and signature tricks are its own: no real
 skaters, brands or songs, and nothing from other skating games; ordinary skate words (kickflip, revert) are fine.
 Nothing is for sale.
@@ -34,10 +34,17 @@ Nothing is for sale.
   into the light: it gives any material the place's shadow, lamps, haze and, on Low, the film finish, so nothing is drawn
   with a plain material. The sky is painted once for each place and is also what the haze fades to and what shiny things
   reflect. The sun's shadow of a place is drawn once (`S.bake`, after everything still is in); only things marked
-  `userData.live` are in the small moving shadow round the skater. If the
-  graphics card drops the page, `webglcontextrestored` paints it all again into the same pictures: anything new that is painted
-  on the card has to be added there. High adds soft shade in corners, glow, a slight blur
+  `userData.live` are in the small moving shadow round the skater. If the graphics card drops the page,
+  `webglcontextrestored` paints it all again into the same pictures: anything new that is painted on the card has to be
+  added there. Loading is mostly the driver compiling programs, so surfaces share them: a number that differs from one
+  surface to the next goes in a uniform (`uGm`, the wall paint's `uTk`), never into the code, and `CG.surf`'s `prog`
+  names the code when several keys share it. Errors in programs are only asked about on a local address, because asking
+  makes loading wait. High adds soft shade in corners, glow, a slight blur
   at the edges at speed and film grain. Low has none of those and no bumps, but the same light and colours.
+- **The places** (`gfx.js`). `KINDS` are the materials, `PLACES` what lies beyond each fence, `PROPS` what stands inside
+  it. `Pile` gathers every still thing into one mesh for each material and part of the map (one part on Low), so a new
+  prop goes through it and not into a mesh of its own. `MK.at` takes its three sizes as separate numbers: an array gives
+  shapes that never draw. At most about 110 calls and 310,000 triangles on High, 75 and 135,000 on Low.
 - **Skating.** The world is triangles plus rails. Transitions (`kind 1`) have a coping rail; going over it straight
   up is "vert" air, which is held to the coping's line so you always come back down on the ramp, unless Up is held
   to cross it. Balance on rails, lips and manuals is an upside-down pendulum that gets harder with time. A combo is

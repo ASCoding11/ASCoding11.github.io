@@ -17,7 +17,7 @@ Curb Club (Back Room), an original arcade skateboarding game: two-minute runs wi
 
 ## What it uses
 
-- three.js r187 from `/lib/three/r187/`, `../autores.js`, `../modelkit.js`, `../scenery.js`
+- three.js r187 from `/lib/three/r187/`, `../autores.js`, `../modelkit.js`
 - `../netsmooth.js` and the game relay for rooms under `rooms/gr-<code>`; `../stats.js`, `../elo.js`, `../gamechat.js`
 - `../keybinds.js` rebindable controls (keep its `keybinds:skate` storage key and the action ids; the action `manual` is shown as "Long balance", and holding Down as you land is the easy one)
 - Easy for newcomers comes first (an owner's note): trick keys work from the ground and flips always fit the air. Read "Easy tricks" in its notes before changing scoring or landings
