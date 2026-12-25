@@ -64,6 +64,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Run again': 'Correr de nuevo', 'Menu': 'Menú', 'Next race in a few seconds…': 'La próxima carrera empieza en unos segundos…',
   'Faster than your old best by {t}': 'Mejoraste tu récord por {t}', 'Your best is {t} ({d})': 'Tu récord es {t} ({d})',
   'Your first full run. Now beat it.': 'Tu primera carrera completa. Ahora supérala.', 'All 25 cleared!': '¡Superaste los 25!',
+  '1 gold medal so far. Try a full run: every level on one clock.': '1 medalla de oro hasta ahora. Prueba una carrera completa: todos los niveles con un solo reloj.',
   '{n} gold medals so far. Try a full run: every level on one clock.': '{n} medallas de oro hasta ahora. Prueba una carrera completa: todos los niveles con un solo reloj.',
   'Race over': 'Carrera terminada', "Time's up!": '¡Se acabó el tiempo!', 'Nobody reached the last portal this time.': 'Esta vez nadie llegó al último portal.',
   '{a} of {b} finished · you were {p}': 'Llegaron {a} de {b} · quedaste {p}', '{a} of {b} finished': 'Llegaron {a} de {b}',
