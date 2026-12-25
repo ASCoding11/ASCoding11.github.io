@@ -2745,6 +2745,7 @@ function updTags() {
 
 // ------------------------------------------------------------------ shop UI
 function openShop() {
+  if (G.paused) return;   // the stall would cover the pause screen, and closing it would leave the match stopped
   if (!me || !me.alive || !nearStall(me)) { if (me && me.alive) hint('Walk up to your team\'s stall to shop'); return; }
   releasePointer(); hitHeld = placeHeld = false; renderShop(); showScreen('shop', true);
 }

@@ -55,6 +55,8 @@ the live game's screen can be drawn again under it; for the same reason the fina
 they change, and the click on Share my result is handled on `#stage` (`liveShare`). If the canvas can't draw, the
 sheet still shares and copies the text.
 
+**Spanish (December 2026):** `boxed/es.js`, loaded in the head after `lang.js`, holds every Spanish line; Boxed follows the site's language setting and has no switch of its own. `lang.js` translates the words on screen as they appear, matching the whole text of each piece (`{name}` patterns for the parts with numbers), so a new or reworded line needs its es.js entry, and a word that must be translated by itself (a topic name) needs its own element. `LT()` is only for the share card's canvas, the share text and the picture's label; the open share sheet is built again on `backroom:lang`. Never translated: player names, team names and game codes (`data-noi18n`), the problem text itself (the sheet gets `data-noi18n` while it holds it), contest names, the Boxed name, and the page's title (the analytics tracker sends it). Nothing translated is stored or sent to the database.
+
 **On a phone** (`pointer:coarse`; a computer keeps its own behaviour): Next problem opens at the top of the new
 problem (`toProblem()`; Practice starts at the sheet, below its chips), and the browser may not shift the page when
 the problem text arrives late (`overflow-anchor:none` on `#solo`). The AIME typing box sits at the bottom of the
