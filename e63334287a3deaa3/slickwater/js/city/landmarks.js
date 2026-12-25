@@ -136,11 +136,16 @@
   // the City's roof that a flat roof of ours stands on: the nearest one at about its height, among those of the buildings left out for us (worker.js, tops; for what stands
   // for good assets/city/seen.bin, which tools/city/seenbin.py writes): colour and cover, or null
   var BIG = null;
+  var SQ = null; function near64(x, z) {
+    if (!SQ) { SQ = {}; for (var i = 0; i < BIG.length; i += 8) { var r = 14.01 + 0.6 * Math.sqrt(BIG[i + 3]), a = Math.floor((BIG[i] - r) / 64), b = Math.floor((BIG[i] + r) / 64), c = Math.floor((BIG[i + 1] - r) / 64), e = Math.floor((BIG[i + 1] + r) / 64); for (var u = a; u <= b; u++) for (var v = c; v <= e; v++) (SQ[u + '_' + v] = SQ[u + '_' + v] || []).push(i); } }
+    return SQ[Math.floor(x / 64) + '_' + Math.floor(z / 64)] || [];
+  }
   function topAt(o, x, z, y) {
     var T = o.local ? o.cityRoofs : BIG, best = null, cost = 14, c = RP.City, i, j, k, d;
     if (!T && o.local) { T = []; for (i = -1; i <= 1; i++) for (j = -1; j <= 1; j++) if ((k = c.tiles[c.key(o.x + i * c.TILE, o.z + j * c.TILE)]) && k.tops) for (d = 0; d < k.tops.length; d += 8) if ((o.cut || []).some(function (q) { return Math.hypot(q[0] - k.tops[d], q[1] - k.tops[d + 1]) < 70; })) for (var n = 0; n < 8; n++) T.push(k.tops[d + n]); o.cityRoofs = T; }
     if (!T) { var b = c.seen && c.seen['127_127'] || new Uint8Array(0), V = new DataView(b.buffer, b.byteOffset, b.byteLength); T = BIG = []; for (i = 0; i + 11 < b.length; i += 12) T.push(V.getInt16(i, true) / 4, V.getInt16(i + 2, true) / 4, V.getUint16(i + 4, true) / 16, V.getUint16(i + 6, true), b[i + 8], b[i + 9], b[i + 10], b[i + 11]); }
-    for (i = 0; i < T.length; i += 8) { d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
+    // (of the whole island's only those whose reach comes into this square of 64 m: there are thousands, and each roof of ours asks)
+    var N = T === BIG ? near64(x, z) : null, n0 = N ? N.length : T.length / 8, h; for (h = 0; h < n0; h++) { i = N ? N[h] : h * 8; d = Math.max(0, Math.hypot(T[i] - x, T[i + 1] - z) - 0.6 * Math.sqrt(T[i + 3])) + 0.4 * Math.abs(T[i + 2] - y); if (d < cost) { cost = d; best = i; } }
     if (best == null) return null; var cr = T[best + 5], cg = T[best + 6], cb = T[best + 7];
     // (one roof in five was photographed in the shade of a tower, where only the blue sky lights it: a little blue is that, not paint, and goes back to grey; what is really blue is far bluer)
     if (cb > cr + 4 && cb < cr * 1.6) { d = (cr + cg + cb) / 3; cr = Math.round(d * 1.02); cg = Math.round(d); cb = Math.round(d * 0.95); } else if (cr > cg + 5 && cb > cg) cb = Math.round(cg * 0.94);   // (nor is a roof pink: that is red tile in the shade)

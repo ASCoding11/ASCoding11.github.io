@@ -17,21 +17,29 @@
   var KIND = { stone: [0, 4], metal: [4, 3], wood: [7, 2], glass: [9, 3], plaster: [12, 1], dirt: [13, 2], scorch: [15, 1] };   // first tile, how many
 
   // ------------------------------------------------------------------ the sixteen little pictures, with their relief
+  // (seconds of work on a phone, and nobody shoots on the title: a few rows with every picture from there on, all that is left at the first mark. todo: null once done)
+  var todo = null;
   function paint(low) {
-    var S = N * 4, D = new Uint8Array(S * S * 4), H = new Float32Array(N * N), Q = low ? null : new Uint8Array(S * S * 4), c = [0, 0, 0, 0, 0], t, i, j;
-    for (t = 0; t < 16; t++) {
+    var S = N * 4, D = new Uint8Array(S * S * 4), H = new Float32Array(N * N), Q = low ? null : new Uint8Array(S * S * 4), c = [0, 0, 0, 0, 0], t = 0, j = 0, L = [tex(D, true), Q && tex(Q)];
+    todo = function (ms) {
+      var t0 = performance.now(); do { row(); } while (todo && performance.now() - t0 < ms);
+    };
+    function row() {
+      var i;
       var kind = 'stone'; for (var k in KIND) if (t >= KIND[k][0] && t < KIND[k][0] + KIND[k][1]) kind = k; var ox = t % 4 * N, oy = (t >> 2) * N, f = DRAW[kind];
-      for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
+      for (i = 0; i < N; i++) {
         var u = (i + 0.5) / N * 2 - 1, v = (j + 0.5) / N * 2 - 1, r = Math.hypot(u, v); c[0] = c[1] = c[2] = 0.5; c[3] = c[4] = 0; if (r < 1) f(u, v, r, t * 7.3 + 3, c);
         var o = ((oy + j) * S + ox + i) * 4; D[o] = M.clamp(c[0], 0, 1) * 255; D[o + 1] = M.clamp(c[1], 0, 1) * 255; D[o + 2] = M.clamp(c[2], 0, 1) * 255; D[o + 3] = M.clamp(c[3], 0, 1) * M.clamp((1 - r) * 8, 0, 1) * 255; H[j * N + i] = c[4];
       }
+      if (++j < N) return; j = 0;
       if (Q) for (j = 0; j < N; j++) for (i = 0; i < N; i++) {
         var a = j * N + i, gx = (H[j * N + Math.max(0, i - 1)] - H[j * N + Math.min(N - 1, i + 1)]) * N * 0.12, gy = (H[Math.max(0, j - 1) * N + i] - H[Math.min(N - 1, j + 1) * N + i]) * N * 0.12, l = Math.sqrt(gx * gx + gy * gy + 1); o = ((oy + j) * S + ox + i) * 4;
         Q[o] = 128 + gx / l * 127; Q[o + 1] = 128 + gy / l * 127; Q[o + 2] = 128 + 127 / l; Q[o + 3] = 255;
       }
+      j = 0; if (++t === 16) { todo = null; L.forEach(function (x) { if (x) x.needsUpdate = true; }); }
     }
     function tex(d, srgb) { var x = new T.DataTexture(d, S, S, T.RGBAFormat); if (srgb) x.encoding = T.sRGBEncoding; x.minFilter = T.LinearMipmapLinearFilter; x.magFilter = T.LinearFilter; x.generateMipmaps = true; x.anisotropy = R.aniso || 4; x.needsUpdate = true; return x; }
-    return { map: tex(D, true), nrm: Q && tex(Q) };
+    return { map: L[0], nrm: L[1] };
   }
   function n2(x, y) { return M.fbm(x, y, 3) / 0.875; }
   function round(u, v, r, s, k) { r = r || 1e-4; return n2(u / r * k + s, v / r * k + s * 1.7) - 0.5; }     // a ragged edge: noise that only depends on the way out
@@ -87,7 +95,7 @@
     nb = BITS[R.qname] || 100; bits = K.bits = new T.InstancedMesh(bg, new T.MeshStandardMaterial({ color: RP.col('#a9c4bf'), roughness: 0.2, metalness: 0.25, transparent: true, opacity: 0.62, side: T.DoubleSide, depthWrite: false }), nb); bits.count = 0; bits.frustumCulled = false; bits.renderOrder = 2; bits.name = 'shards'; R.scene.add(bits);
   }
   function put(tile, alpha, gloss, deep, w, h, seed) {
-    var i = next; next = (next + 1) % cap; var o = L[i] || (L[i] = { i: i, m: new T.Matrix4(), h: null, key: null }); if (o.key && panes[o.key]) { var had = panes[o.key].at; delete panes[o.key]; if (had) tell(); } o.h = null; o.key = null; o.rm = o.rs = null; o.on = true;
+    if (todo) todo(1e9); var i = next; next = (next + 1) % cap; var o = L[i] || (L[i] = { i: i, m: new T.Matrix4(), h: null, key: null }); if (o.key && panes[o.key]) { var had = panes[o.key].at; delete panes[o.key]; if (had) tell(); } o.h = null; o.key = null; o.rm = o.rs = null; o.on = true;
     A.setXYZW(i, tile, alpha, gloss, deep); B.setXYZW(i, w, h, seed, 0); mesh.count = Math.max(mesh.count, i + 1); dirty = true; return o;
   }
   // flat against n at p, turned by a
@@ -268,7 +276,7 @@
   RP.sys.add('scars', { order: 59,
     init: build, step: function () { budget = 3; },
     frame: function (dt, sdt, on) {
-      if (strips.length) strike(); if (!mesh || !on) return; if (shops > 12 && tellAt.distanceToSquared(R.camera.position) > 9) tell(); if (sdt) fall(sdt);
+      if (todo && !RP.G.loading) todo(on ? 1 : 4); if (strips.length) strike(); if (!mesh || !on) return; if (shops > 12 && tellAt.distanceToSquared(R.camera.position) > 9) tell(); if (sdt) fall(sdt);
       for (var i = 0; i < L.length; i++) {
         var o = L[i], h = o.h; if (o.rm && o.rm.meshes !== o.rs) { mesh.setMatrixAt(i, OFF); o.on = false; o.rm = o.rs = null; dirty = true; } if (!h) continue; if (h.i !== o.hi) { o.h = null; mesh.setMatrixAt(i, OFF); dirty = true; continue; } if (o.was.equals(h.m)) continue; o.was.copy(h.m); _m.multiplyMatrices(h.m, o.at); mesh.setMatrixAt(i, _m); dirty = true;
       }
