@@ -111,7 +111,10 @@ Nothing is for sale.
 - **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
   skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
   `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is
-  turning. A fall is a real one: `Fall` turns the body into 17 loose points with bone lengths and joint limits that hit the
+  turning. `reachUp` lifts the hips when the board comes up under them (a grab, the top of an ollie), so a shoe is never
+  pushed down through the deck; in the Starfish (`pose: 'star'`) the feet leave the ends before the board swings up and wait
+  for it to come back down (`bo.y`). `letGo` clears the grab: it fades out on the ground when it was still held at touchdown,
+  and is gone when the skater gets up from a fall. A fall is a real one: `Fall` turns the body into 17 loose points with bone lengths and joint limits that hit the
   level itself (`S.B.w`), hands first, then a slide, and it gets up before the game puts the skater back; `Patch` is
   the ground near it and `Loose` the board going its own way. How long a fall lasts is still `core.js`'s business. It needs
   `MK.human`'s 17 bone names and the board's `userData.deck`, `trucks` (front, back) and `wheels`. `FAT` is how thick the
