@@ -429,9 +429,9 @@ function spec(o) {
 // Cloth out in the weather: a little greyer than it looks in a menu, and never so pale that the sun burns it out
 const worn = (c) => { c = rgb(c); const l = c[0] * 0.25 + c[1] * 0.65 + c[2] * 0.10, k = 1 / (1 + 0.95 * l); return [0, 1, 2].map((i) => lerp(c[i], l, 0.18) * k); };
 // q: how fine. detail 2 the player close up, 1 everyone else, 0 the Low setting
-const FINE = [0.38, 0.55, 0.95, 0.36, 0.2], made = {}; // the last two: people who only stand about
+const FINE = [0.38, 0.55, 0.95, 0.36, 0.2], made = new Map(), KEPT = 24; // the last two: people who only stand about
 function sculpt(o, detail) {
-  const key = detail + JSON.stringify(o); if (made[key]) return made[key]; const S = spec(o), F = fields(S), M = new Mesh(S, F), q = FINE[detail], C = tailor(S, F, M, q); C.trousers(); C.shirt(); C.bare(); C.hands(); C.shoes(); sculptHead(S, F, M, q); const g = M.done(), out = { g, J: S.J, H: S.H }; if (detail < 3) { g.keep = true; made[key] = out; } return out;
+  const key = detail + JSON.stringify(o), had = made.get(key); if (had) { made.delete(key); made.set(key, had); return had; } const S = spec(o), F = fields(S), M = new Mesh(S, F), q = FINE[detail], C = tailor(S, F, M, q); C.trousers(); C.shirt(); C.bare(); C.hands(); C.shoes(); sculptHead(S, F, M, q); const g = M.done(), out = { g, J: S.J, H: S.H }; if (detail < 3) { g.keep = true; made.set(key, out); if (made.size > KEPT) { const [k, old] = made.entries().next().value; made.delete(k); old.g.keep = false; old.g.dispose(); } } return out; // the one unused longest goes; if it is still worn it is simply sent to the card again
 }
 // the 17 bones, exactly where MK.human puts them, so MK.pose and MK.reach drive them
 const UP = { spine: 'hips', chest: 'spine', neck: 'chest', head: 'neck', shL: 'chest', elL: 'shL', haL: 'elL', shR: 'chest', elR: 'shR', haR: 'elR', thL: 'hips', knL: 'thL', ftL: 'knL', thR: 'hips', knR: 'thR', ftR: 'knR' };
