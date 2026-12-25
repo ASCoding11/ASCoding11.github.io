@@ -37,7 +37,8 @@
   var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: SET.q !== 'low', powerPreference: 'high-performance' });
   // THE LOOK: colours go to the screen exactly as written (no sRGB curve, no filmic tone mapping, which both washed
   // the candy palette out to pastel); toon materials (models.js) give the flat bright shading; light is a warm sun
-  // and a sky/grass hemisphere that tints the shadows blue-green instead of grey.
+  // and a sky/ground hemisphere: what bounces up is the rose of sunlit paving, so shaded yellow stays gold and a white
+  // ceiling stays white (grass green there made both a muddy olive).
   renderer.toneMapping = THREE.NoToneMapping;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // what the car paint, glass and chrome reflect: this sky, a bright strip of cloud and the forecourt
@@ -47,7 +48,7 @@
   T.skipHidden(scene);
   scene.background = new THREE.Color(SKY); scene.fog = new THREE.Fog(SKY, 160, 560);
   var camera = new THREE.PerspectiveCamera(62, 1, 0.3, 1600);
-  var hemi = new THREE.HemisphereLight(0xd8f0ff, 0x9ad07a, 0.55); scene.add(hemi);
+  var hemi = new THREE.HemisphereLight(0xd8f0ff, 0xe6c2d2, 0.55); scene.add(hemi);
   var sun = new THREE.DirectionalLight(0xfff0d2, 0.6); sun.position.set(60, 90, 40); scene.add(sun); scene.add(sun.target);
   sun.shadow.camera.left = sun.shadow.camera.bottom = -60; sun.shadow.camera.right = sun.shadow.camera.top = 60; sun.shadow.camera.near = 1; sun.shadow.camera.far = 260; sun.shadow.bias = -0.0008; sun.shadow.normalBias = 0.2;   // (less than this and low bonnets and sills throw comb-like streaks)
   (function sky() {
@@ -124,7 +125,7 @@
     CARX = { uid: c.uid, id: c.id, g: g, s: GH.Cars.newState(x, z, yaw), st: carStats(c.uid), key: JSON.stringify(c.c) };
     SET.car = c.uid; if (c.uid !== 9) SET.carWas = c.uid; place();
   }
-  function place() { var s = CARX.s; CARX.g.position.set(s.x, 0, s.z); CARX.g.rotation.y = s.yaw; }
+  function place(dt) { var s = CARX.s; CARX.g.position.set(s.x, world.stand(CARX, s.x, s.z, dt), s.z); CARX.g.rotation.y = s.yaw; }
   spawnCar(core.findCar(lastUid) ? lastUid : ownCar(), L.HOMECAR.x, L.HOMECAR.z, L.HOMECAR.yaw);
   function carCircles() { if (!CARX || P.mode === 'drive') return []; var s = CARX.s, fx = Math.sin(s.yaw), fz = Math.cos(s.yaw), h = CARX.st.len / 2 - 0.9; return [{ x: s.x + fx * h, z: s.z + fz * h, r: 1 }, { x: s.x, z: s.z, r: 1 }, { x: s.x - fx * h, z: s.z - fz * h, r: 1 }]; }
 
@@ -317,10 +318,11 @@
     var v = Math.hypot(vx, vz), amt = P.work ? 0 : Math.min(1, v / 9.5 + (v > 0.4 ? 0.36 : 0));
     P.amt = (P.amt || 0) + (amt - (P.amt || 0)) * Math.min(1, dt * 12);
     P.moving = m; P.ph += dt * (P.amt > 0.05 ? 4.5 + 6.5 * P.amt : P.work ? 8 : 2.4);
-    pg.position.set(P.x, P.y, P.z); pg.rotation.y = P.yaw;
+    pg.position.set(P.x, P.y + world.stand(P, P.x, P.z, dt), P.z); pg.rotation.y = P.yaw;
     // a jump stretches the body, landing squashes it for a moment
     var sq = 1; if (P.land > 0) { P.land -= dt; sq = 1 - Math.sin(Math.max(0, P.land) / 0.16 * Math.PI) * 0.16; } else if (P.y > 0.001) sq = 1 + Math.min(0.1, Math.abs(P.vy) * 0.014);
     pg.scale.set(1 / Math.sqrt(sq), sq, 1 / Math.sqrt(sq));
+    var shd = pg.userData.shade; if (shd) { shd.position.y = 0.04 - P.y / sq; shd.scale.setScalar(1.15 / (1 + P.y * 0.5)); }   // your shadow stays on the ground when you jump
     M.animatePerson(pg, P.ph, P.y > 0.001 ? Math.max(P.amt, 0.6) : P.amt, P.work);
   }
   function enterCar() {
@@ -367,7 +369,7 @@
     core.jobs.drove(dt, { uid: CARX.uid, x: s.x, z: s.z, speed: s.speed, slip: s.slip, impact: s.impact });
     if (s.impact > 4 && thud <= 0) { Au.sfx('thud', s.impact); shake = Math.max(shake, Math.min(1, 0.3 + s.impact * 0.05)); thud = 0.3; }
     thud -= dt;
-    place();
+    place(dt);
     var dist = Math.hypot(s.x - prev.x, s.z - prev.z) * (s.speed < 0 ? -1 : 1);
     M.animateCar(CARX.g, dist, s.steer, s.roll, s.pitch, s.braking);
     P.x = s.x; P.z = s.z;

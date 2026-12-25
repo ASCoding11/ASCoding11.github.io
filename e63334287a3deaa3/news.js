@@ -117,6 +117,28 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.16', title: 'Games tell you when your browser can\'t save', kind: 'fix',
+     items: [
+      'If your browser\'s storage is full or blocked, a short note at the top of the game says your progress isn\'t being saved, so you find out right away.']},
+    {date: '2026-12-25', version: '2.230.15', title: 'Battle Royale: the scrap count is clear in small windows', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Three-digit scrap no longer covers its picture when the game\'s window is small on a computer.']},
+    {date: '2026-12-25', version: '2.230.14', title: 'Golf Tour: tee off much sooner', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'On a slow phone the menu is up in about a third of the time, and you tee off about seven seconds sooner.',
+      'The next hole gets ready while you line up your shots, so walking to it no longer freezes the game.',
+      'Pausing rests your phone instead of drawing the course behind the menu.']},
+    {date: '2026-12-25', version: '2.230.13', title: 'Boostball: a clear view in the goal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The camera slides round the goalposts, so nothing hides your car when you defend.']},
+    {date: '2026-12-25', version: '2.230.12', title: 'Boostball: clearer to see, better to hear', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Name tags keep out of the ball\'s way and stop piling up.',
+      'A faraway ball gets a small marker, so you never lose it.',
+      'Sounds come from the side they happen on, and you can hear a rival driving up.',
+      'The crowd rises for shots and saves, and the last ten seconds tick down in red.',
+      'Change the volume from the pause menu on a computer.',
+      'Switching tabs pauses a match against bots and silences the engine.']},
     {date: '2026-12-24', version: '2.230.11', title: 'Boostball online: matches that survive a bad signal', kind: 'fix',
      tags: ['Boostball'], items: [
       'Everyone\'s clock now matches, so nobody gets away early at kickoff.',
