@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Spire: calmer with reduced motion": "Spire: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.": "Si tu dispositivo está configurado para reducir el movimiento, ya no hay líneas de velocidad y la vista no se estira cuando vas rápido.",
+    "Spire": "Spire",
+    "Leaderboards all in Spanish": "Tablas de posiciones completas en español",
+    "Leaderboards": "Tablas de posiciones",
+    "Leaderboards now read fully in Spanish: board names, units like races and wins, and the Top Cracker and Slipstream ace lines.": "Las tablas de posiciones ahora se leen completas en español: nombres, unidades como carreras y victorias, y las líneas de Top Cracker y del as de Slipstream.",
+    "Game and track names stay as they are.": "Los nombres de los juegos y de las pistas quedan como están.",
     "The Docket reads your own homework list": "El Docket lee tu propia lista de tareas",
     "Docket": "Docket",
     "Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.": "Escribe o pega tu propia lista de tareas en el Docket, una por línea, como “Math p. 112 due Friday”, y encuentra las fechas.",
