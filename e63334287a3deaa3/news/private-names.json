@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Your Google name stays private",
+  "tags": ["Privacy"],
+  "items": [
+    "The name on your Google account is now locked away with your email the next time you play: other players only get your player name.",
+    "The privacy policy now says exactly what the games save and who can see it."
+  ],
+  "es": {
+    "Your Google name stays private": "Tu nombre de Google queda en privado",
+    "Privacy": "Privacidad",
+    "The name on your Google account is now locked away with your email the next time you play: other players only get your player name.": "El nombre de tu cuenta de Google queda bajo llave junto con tu correo la próxima vez que juegues: los demás solo ven tu nombre de jugador.",
+    "The privacy policy now says exactly what the games save and who can see it.": "La política de privacidad ahora dice exactamente qué guardan los juegos y quién puede verlo."
+  }
+}
