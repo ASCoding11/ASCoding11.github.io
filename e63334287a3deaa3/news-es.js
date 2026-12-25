@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Prompted: bring your essays to a new computer": "Prompted: lleva tus ensayos a otra computadora",
+    "The start screen now has a Restore from backup button, so you can load your saved schools and drafts before adding anything.": "La pantalla de inicio ahora tiene un botón para restaurar una copia, así puedes cargar tus escuelas y borradores guardados antes de agregar nada.",
+    "Pick the wrong file and it tells you which one to look for.": "Si eliges el archivo equivocado, te dice cuál buscar.",
+    "Open Prompted": "Abrir Prompted",
+    "Prompted": "Prompted",
     "Blockstorm loadouts speak Spanish": "Los equipos de Blockstorm hablan español",
     "Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.": "¿Juegas en español? Tus cuatro equipos iniciales de Blockstorm ahora tienen nombre en español. Los nombres que escribiste tú quedan tal como los pusiste.",
     "The Light and Dark menu speaks Spanish": "El menú Claro y Oscuro ya está en español",

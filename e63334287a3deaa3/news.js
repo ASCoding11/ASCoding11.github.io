@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.83', title: 'Prompted: bring your essays to a new computer', kind: 'fix',
+     tags: ['Prompted'], link: {text: 'Open Prompted', href: '/prompted/'}, items: [
+      'The start screen now has a Restore from backup button, so you can load your saved schools and drafts before adding anything.',
+      'Pick the wrong file and it tells you which one to look for.']},
     {date: '2026-12-25', version: '2.233.82', title: 'Blockstorm loadouts speak Spanish', kind: 'fix',
      tags: ['Blockstorm', 'Español'], items: [
       'Playing in Spanish? Your four starting loadouts in Blockstorm now have Spanish names. Any name you typed yourself stays exactly as you wrote it.']},
