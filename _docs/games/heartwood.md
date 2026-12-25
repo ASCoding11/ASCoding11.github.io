@@ -48,8 +48,9 @@ at the top, so you always see your character.
   shape of its own named in `g.userData`), `models.js` (the shared part, `HW.Models`: toon colours, how people and
   pets move, zones and pads), `trees.js` (a tree per wood with its stump and sapling, and `M.wild`: flowers, bushes,
   rocks, ice, crystals, reeds and the far forest, each drawn many times over), `folk.js` (`M.person`: faces, hair,
-  beards, hats, plaid shirts, aprons, capes; people in the same clothes share their shapes, so call `M.refold(p)`
-  when one goes), `yard.js` (the buildings, forklift, benches, bridge, the Legacy tree, pets, and `M.item`: logs,
+  beards, hats, plaid shirts, aprons, capes; a person is one draw: the limbs are
+  bones and the shapes on them are joined into one skinned mesh, `whole`; people made of the same pieces share it and only
+  the colours are their own, so call `M.refold(p)` when one goes; your own axe head stays apart for the gold axe), `yard.js` (the buildings, forklift, benches, bridge, the Legacy tree, pets, and `M.item`: logs,
   planks and furniture in the wood they are made of; call `M.drop(g)` when a building or pet is replaced),
   `house.js` (the treehouse's rules, no DOM, loads in node), `treehouse.js` (the old maple and the drawing of every
   piece, `M.house`), `boat.js` (the river boat's rules, no DOM, loads in node), `river.js` (the giant trees' and the
@@ -57,7 +58,8 @@ at the top, so you always see your character.
   the rest, borrowing particles and sounds from `world.js`) and `gifts.js` (the boat, its landing and the 24
   presents, `M.gift(id)` → `{g, move(t, hit)}`), `HW.lite` (set as the page opens with Low graphics) gives all of
   them plainer shapes, `world.js` (the scene, a soft checker on the ground per area, rimmed paths, the group plazas
-  and their painted words (re-drawn on `backroom:lang`), item and coin flights, customers, the chop and fall
+  and their painted words (re-drawn on `backroom:lang`), item and coin flights (`take(kind, wood)` gives a place
+  for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
   animation, particles, rings and the three sizes of celebration (`W.celebrate(tier, x, z)`), the camera with its
   shake (`W.shake`), `W.setZoom(k)`, quality levels, and `tall(g)` / `ghost(p)`: wrap every new building or tree in
   `tall`, so you show as a blue outline while you are behind it), `audio.js` (sounds and music made in code) and
