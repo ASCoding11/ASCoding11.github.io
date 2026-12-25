@@ -34,13 +34,13 @@
       if (e.code === 'KeyQ') I.swapP = true;
       if (e.code === 'Digit1') I.slotP = 1; if (e.code === 'Digit2') I.slotP = 2;
       if (e.code === 'KeyP' || e.code === 'Escape') I.pauseP = true;
-      if (e.code === 'Enter') I.fire = true;
+      if (e.code === 'Enter') { I.fire = true; if (!e.repeat) I.fireP = true; }
       if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
     });
     addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
     addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); });      // (aimToggle: the Aim button goes out too)
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-      if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = true; else if (e.button === 2) mouseAim = true; });
+      if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     let wheelAt = 0; addEventListener('wheel', (e) => { if (I.active && I.locked && Math.abs(e.deltaY) > 20 && performance.now() - wheelAt > 350) { wheelAt = performance.now(); I.swapP = true; } }, { passive: true });

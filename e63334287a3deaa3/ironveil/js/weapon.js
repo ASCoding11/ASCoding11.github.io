@@ -44,9 +44,10 @@
   // its single-round reload, and the breath behind the scope
   let cyc = -1, cycOpen = false, cycS1 = false, cycS2 = false, cycShell = false, rl = null, breath = 1, gasp = 0, gaspLock = false, steadyK = 0, swayT = 0, scoped = false;
   let meleeT = 0, meleeCool = 0, shotI = 0;
-  /* Fire on a touch screen (not in Warzone). A thumb cannot feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
+  /* Fire, by thumb or by mouse (not in Warzone). Nobody can feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
      came between two rounds of the rifle, while the gun comes up from a run, or went down and up again within one slow frame (all three were
-     simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards. */
+     simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards
+     (sooner with a mouse: whoever holds Shift means it). */
   const TAP = 0.3; let tap = 0;
   // recentring: the pitch the burst began at and how much of its climb is still to come back (radians); and the barrel's
   // heat for its smoke (0-1) with the time to the next wisp
@@ -306,11 +307,11 @@
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
     cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
-    const thumb = MO.touch && !MO.mp; tap = !thumb || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = thumb && P.alive && (I.fire || tap > 0 || sinceShot < 0.45);
+    const solo = !MO.mp, thumb = MO.touch && solo; tap = !solo || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = solo && P.alive && (I.fire || tap > 0 || sinceShot < (thumb ? 0.45 : 0.2));
     if (P.alive && !MO.R.hideWeapon && !(W.stowK > 0.02)) {      // (not while the hands are on a grenade)
       if (I.slotP) W.swap(I.slotP - 1); else if (I.swapP && LO.length > 1) W.swap(1 - LO.indexOf(cur));
       if (I.reloadP) W.startReload();
-      if (G.bolt && rl && I.fire && !wasFire && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
+      if (G.bolt && rl && (I.fire && !wasFire || solo && I.fireP) && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
       if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee();
       if (meleeT > 0 && !melSwung && MEL.dur - meleeT >= 0.1) { melSwung = true; P.kickY += 0.032; P.kickR += 0.02; }      // the swing: the body turns into it
       if (meleeT > 0 && !melLanded) { if (MEL.dur - meleeT >= MEL.land) meleeLand();
