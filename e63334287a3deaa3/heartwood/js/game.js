@@ -1183,7 +1183,7 @@
   function closeSettings() { $('settings').hidden = true; $('sText').hidden = true; $('sImpRow').hidden = true; save(); }
   $('bSet').addEventListener('click', function () { A.init(); A.ui(); syncSettings(); $('settings').hidden = false; });
   $('sClose').addEventListener('click', closeSettings);
-  $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); syncSettings(); });
+  $('sQ').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.q = b.dataset.q; applyQuality(); T.warm(THREE, renderer, W.scene, W.camera); syncSettings(); });
   $('sNum').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; S().set.sci = b.dataset.n === '1'; T.sci = S().set.sci; cashKey = ''; goalKey = ''; labelKeys = {}; syncSettings(); });
   // one switch for all the sound: the speaker button (computers), M, or Settings (phones)
   function setMute(m) { S().set.mute = !!m; A.setMute(m); $('bMute').setAttribute('aria-pressed', m ? 'true' : 'false'); syncSettings(); save(); }
@@ -1300,5 +1300,6 @@
   }
   if (!firstVisit && S().tut > 0) startGame(true);
   T.labels();
+  T.warm(THREE, renderer, W.scene, W.camera);
   requestAnimationFrame(frame);
 })();
