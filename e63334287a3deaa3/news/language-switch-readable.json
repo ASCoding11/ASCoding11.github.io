@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "See both languages on the switch",
+  "tags": [
+    "Phones"
+  ],
+  "items": [
+    "In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn't be seen. Now it can."
+  ],
+  "es": {
+    "See both languages on the switch": "Se ven los dos idiomas",
+    "Phones": "Móviles",
+    "In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn't be seen. Now it can.": "En Asteroid Run, Sloped y Updraft el botón ES estaba ahí pero no se veía. Ahora sí."
+  }
+}
