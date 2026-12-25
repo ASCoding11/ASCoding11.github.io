@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Rimshot: know what your baller is good at",
+  "tags": ["Rimshot"],
+  "items": [
+    "Pick a baller and his two best skills show in words, on phones too.",
+    "On a computer the skill names on the cards are bigger, with a line that says what each one means.",
+    "On the smallest phones every baller fits on the screen."
+  ],
+  "es": {
+    "Rimshot: know what your baller is good at": "Rimshot: mira en qué destaca tu jugador",
+    "Rimshot": "Rimshot",
+    "Pick a baller and his two best skills show in words, on phones too.": "Elige a un jugador y verás en palabras sus dos mejores habilidades, también en el teléfono.",
+    "On a computer the skill names on the cards are bigger, with a line that says what each one means.": "En una computadora los nombres de las habilidades en las cartas son más grandes, con una línea que explica cada uno.",
+    "On the smallest phones every baller fits on the screen.": "En los teléfonos más pequeños todos los jugadores caben en la pantalla."
+  }
+}
