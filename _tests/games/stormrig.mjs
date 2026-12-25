@@ -81,6 +81,22 @@ export default {
       t.check(top.y > a.y + 0.8, 'it does not leave the ground'); t.check(top.knee < a.knee - 0.12, `its legs hang straight in the air: hip over knee ${a.knee.toFixed(2)} standing, ${top.knee.toFixed(2)} at the top`);
       t.check(Math.abs(top.dark - a.y) < 0.15, `its shadow went up with it, ${(top.dark - a.y).toFixed(2)} m`); t.check(last.sole < a.sole + 0.06, `it comes down with its boots ${((last.sole - a.sole) * 100).toFixed(0)} cm too high`);
     },
+    'a blow shows on the heavy suit and on Kit, from the side it came from, and makes them step': async t => {
+      for (const [kind, ch] of [['kettle', 4], ['foot', 1]]) {
+        await from(t, ch, 1); await skip(t, free, 15000, 'the scene cannot be skipped');
+        await t.eval(kind => { SR.stopScripts(); SR.G.level.step = () => {}; SR.G.cine = null; SR.G.player.dispose(); const P = SR.G.player = kind === 'foot' ? SR.Foot({ body: 'kit' }) : SR.Kettle({}); P.auto = { x: 0, y: 0 }; const v = new THREE.Vector3(), w = new THREE.Vector3();
+          // where the head and the hands are, seen from the hips: ahead, to the left, up
+          window.__pose = () => { const b = P.actor.bones, y = P.actor.root.rotation.y, at = []; b.pelvis.getWorldPosition(w); for (const n of [b.head || b.Head, b.hand_l, b.hand_r]) { n.getWorldPosition(v).sub(w); at.push(v.x * Math.sin(y) + v.z * Math.cos(y), v.x * Math.cos(y) - v.z * Math.sin(y), v.y); } return { at, x: P.pos.x, z: P.pos.z, yaw: y }; };
+          window.__blow = (x, z) => { P.god = false; P.safe = 0; P.hp = P.hpMax; P.hurt(16, { kind: 'blow', dir: new THREE.Vector3(x, 0, z), from: P.cpos.clone(), at: P.cpos.clone() }); P.hp = P.hpMax; P.god = true; }; window.__spot = kind === 'foot' ? [10, null, 56] : [436, null, 720]; P.place(...__spot, 0); SR.Cam.snap(0, 0); }, kind);
+        const seen = {}, off = (p, q) => Math.hypot(...p.map((v, i) => v - q[i]));
+        for (const [side, x, z] of [['front', 0, -1], ['behind', 0, 1], ['left', -1, 0], ['right', 1, 0]]) {
+          await t.eval(() => { SR.G.player.place(...__spot, 0); }); await t.run(1200); const a = await t.eval(() => __pose()); await t.eval(([x, z]) => __blow(x, z), [x, z]); await t.run(120); const b = await t.eval(() => __pose()); await t.run(1100); const c = await t.eval(() => __pose());
+          seen[side] = b.at.map((v, i) => +(v - a.at[i]).toFixed(2)); const went = (c.x - a.x) * x + (c.z - a.z) * z; t.check(went > 0.15 && went < 1.5, `${kind}, ${side}: pushed ${went.toFixed(2)} m`);
+          t.check(Math.hypot(...seen[side]) > 0.25, `${kind}, ${side}: head and hands hardly move, ${seen[side]}`); t.check(Math.abs(c.yaw - a.yaw) < 0.3, `${kind}, ${side}: it turned round by ${(c.yaw - a.yaw).toFixed(2)}`); t.check(off(c.at, a.at) < 0.15, `${kind}, ${side}: it does not come back to where it stood, ${off(c.at, a.at).toFixed(2)}`);
+        }
+        t.check(off(seen.front, seen.behind) > 0.3, `${kind}: a blow from in front looks like one from behind, ${JSON.stringify(seen)}`); t.check(kind === 'foot' || off(seen.left, seen.right) > 0.3, `${kind}: left looks like right, ${JSON.stringify(seen)}`);
+      }
+    },
     'Hard hurts more than Normal and Normal more than Easy, and it stays the way you set it': async t => {
       // what the same blow takes off the whole rig
       const blow = () => t.eval(() => { const P = SR.G.player; P.safe = 0; P.god = false; P.hp = P.hpMax; P.hurt(40, { kind: 'debris', dir: new THREE.Vector3(1, 0, 0), from: P.cpos.clone() }); const d = P.hpMax - P.hp; P.hp = P.hpMax; return Math.round(d); }), set = async w => { await paused(t); await tap(t, 'Settings'); await tap(t, w); await tap(t, 'Back'); await t.press('.pane .go'); await t.run(100); };
@@ -120,6 +136,8 @@ export default {
     { name: 'the wall pose stays when the flight stops short', file: 'js/bird.js', find: "S.wl.t < 0 && P.mode !== 'fly')) S.wl = null;", put: 'false)) S.wl = null;', test: 'boots catch a wall, let go of it again, and shoot off it where you look' },
     { name: 'every punch is the same', file: 'js/bird.js', find: 'S.fin = ', put: 'S.fin = false && ', test: 'three punches in a row: the last one hits harder and throws' },
     { name: 'the heavy suit stands to attention in the air', file: 'js/kettle.js', find: "show('hop', up ? ", put: "show('hop', false && up ? ", test: 'the heavy suit jumps with its whole body, lands on its boots, and its shadow stays on the ground' },
+    { name: 'a blow only rocks the heavy suit', file: 'js/kettle.js', find: 'var on = S.reT < .9 && ', put: 'var on = false && ', test: 'a blow shows on the heavy suit and on Kit, from the side it came from, and makes them step' },
+    { name: 'Kit turns to face the way of the push', file: 'js/foot.js', find: 'else if (sp > .25 && !(S.reel > 0))', put: 'else if (sp > .25)', test: 'a blow shows on the heavy suit and on Kit, from the side it came from, and makes them step' },
     { name: 'going down costs nothing', file: 'js/levels/coast.js', find: 'P.charge = Math.max(0, P.charge - 1); return false;', put: 'return false;', test: 'the rig goes down and gets back up, for one charge' },
     { name: 'pause does not stop the game', file: 'js/main.js', find: 'if (!G.paused && !page) { SR.Cam.turn(In.look, real); acc += dt;', put: '{ SR.Cam.turn(In.look, real); acc += G.paused ? real : dt;' },
     { name: 'the save is not written', file: 'js/core.js', find: 'localStorage.setItem(GKEY, JSON.stringify(SR.save));', put: '' },
