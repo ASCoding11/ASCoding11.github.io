@@ -39,8 +39,10 @@
   }); SR.on('begin', function () { }); 
 
   // ------------------------------------------------------------------ walking
-  MP.go = function (x, z, speed, near) { // a new way there (or the same one again, cheaply)
-    this.moveS = speed; this.nearD = near || .35; if (this.dest && Math.hypot(this.dest.x - x, this.dest.z - z) < .6 && this.path) return true; this.dest = { x: x, z: z }; this.path = W.nav ? W.path(this.pos.x, this.pos.z, x, z, 2600, this.pos.y) : [{ x: x, z: z }]; this.pi = 0; this.stuck = 0; if (!this.path) { this.path = null; this.dest = null; return false; } return true;
+  // a new way there (or the same one again, cheaply). It begins at the middle of the square he is standing on: he only goes there first when he is up
+  // against a wall, or he would turn back for a step every time the one he is after has moved
+  MP.go = function (x, z, speed, near) {
+    this.moveS = speed; this.nearD = near || .35; if (this.dest && Math.hypot(this.dest.x - x, this.dest.z - z) < .6 && this.path) return true; this.dest = { x: x, z: z }; this.path = W.nav ? W.path(this.pos.x, this.pos.z, x, z, 2600, this.pos.y) : [{ x: x, z: z }]; this.pi = this.path && this.path.length > 1 && !this.path.snapped ? 1 : 0; this.stuck = 0; if (!this.path) { this.path = null; this.dest = null; return false; } return true;
   };
   MP.stop = function () { this.path = null; this.dest = null; this.moveS = 0; };
   MP.arrived = function () { return !this.path; };
@@ -53,7 +55,7 @@
     }
     // keep out of each other's way
     var ox = 0, oz = 0; for (var i = 0; i < G.actors.length; i++) { var b = G.actors[i]; if (b === this || !b.pos || !b.a || b.rag || !b.alive) continue; var ex = this.pos.x - b.pos.x, ez = this.pos.z - b.pos.z, e = ex * ex + ez * ez; if (e < .8 && e > 1e-5 && Math.abs(this.pos.y - b.pos.y) < 1.2) { e = Math.sqrt(e); ox += ex / e * (.9 - e) * 2.4; oz += ez / e * (.9 - e) * 2.4; } }
-    this.spd = M.approach(this.spd, sp, sp > this.spd ? 9 : 13, dt); if (sp > 0) { this.mx = M.damp(this.mx || 0, v0.x, 9, dt); this.mz = M.damp(this.mz || 0, v0.z, 9, dt); } var L = Math.hypot(this.mx || 0, this.mz || 0) || 1, x = (this.mx || 0) / L * this.spd + ox, z = (this.mz || 0) / L * this.spd + oz, bx = this.pos.x, bz = this.pos.z;
+    var was = this.spd; this.spd = M.approach(this.spd, sp, sp > this.spd ? 9 : 13, dt); this.gain = M.damp(this.gain || 0, (this.spd - was) / dt, 12, dt); if (sp > 0) { this.mx = M.damp(this.mx || 0, v0.x, 9, dt); this.mz = M.damp(this.mz || 0, v0.z, 9, dt); } var L = Math.hypot(this.mx || 0, this.mz || 0) || 1, x = (this.mx || 0) / L * this.spd + ox, z = (this.mz || 0) / L * this.spd + oz, bx = this.pos.x, bz = this.pos.z;
     if (Math.abs(x) + Math.abs(z) > .01) { W.move(this.pos, x * dt, z * dt, .3, 1.7); if (this.path && Math.hypot(this.pos.x - bx, this.pos.z - bz) < this.spd * dt * .25) { this.stuck += dt; if (this.stuck > .8) { this.path = null; this.dest = null; } } else this.stuck = 0; }
     // the floor under the feet: step up and down, or fall
     var g = W.ground(this.pos.x, this.pos.z, this.pos.y, .5); if (this.pos.y > g.y + .55 || this.fall) { this.fall = (this.fall || 0) - 22 * dt; this.pos.y += this.fall * dt; if (this.pos.y <= g.y) { this.pos.y = g.y; if (this.fall < -9) this.throwBy(v1.set(0, 0, 0)); this.fall = 0; } } else this.pos.y = this.pos.y < g.y ? M.damp(this.pos.y, g.y, 18, dt) : Math.max(g.y, this.pos.y - 5 * dt);
@@ -127,7 +129,7 @@
     this.hp -= dmg; this.alarm = 1; if (this.onHurt) this.onHurt(dmg, h); if (this.line && this.hp > 0 && dmg > 4) { v1.copy(d).multiplyScalar(k * .7).setY(1); this.throwBy(v1, h.at); return; } if (h.tick && this.hp > 0) { this.stag = .2; return; }
     if (this.hp <= 0) { this.out(h); v1.copy(d).multiplyScalar(k).setY(Math.max(d.y * k, 0) + k * th[1]); this.throwBy(v1, h.at); return; }
     if (k * (h.blast ? h.force / 9 : 1) > 7) { v1.copy(d).multiplyScalar(k * .8).setY(k * th[1]); this.throwBy(v1, h.at); return; }
-    this.a.flinch(d.x, d.z, Math.min(1, .35 + dmg / 30)); if (dmg > 9 || Math.random() < .4) { this.stag = .3; this.aimT = 0; this.a.playFull('hit', { fade: .05, speed: 1.4 }); }
+    var j = Math.min(1, .45 + dmg / 30); if (dmg > 9 || Math.random() < .4) { this.stag = .3; this.aimT = 0; this.a.struck(d.x, d.z, j, k * (h.blast ? h.force / 9 : 1) > 5.5 || dmg > 16); } else this.a.flinch(d.x, d.z, j);
   };
   MP.out = function (h, quiet) { if (!this.alive) return; this.alive = false; this.hp = 0; drop(tokens, this); if (this.hatch) this.hatch.lose(v2.copy(h && h.dir || v2.set(0, 1, 0)).multiplyScalar(5).setY(3)); if (this.cone) { F.drop(this.cone); F.drop(this.halo); this.cone = null; } if (this.gun) { this.gun.getWorldPosition(v2); this.gun.getWorldQuaternion(q0); this.a.hold(null); SR.R.scene.add(this.gun); this.gun.position.copy(v2); this.gun.quaternion.copy(q0); E.toss(this.gun, v1.copy(h && h.dir || v1.set(0, 1, 0)).multiplyScalar(5).setY(4).add(this.vel), 14); this.gun = null; } if (this.a.rag) this.a.rag.alive = false; if (!quiet) snd('grunt', this.pos); SR.emit('ko', this, h); this.goneT = 26; bodies.push(this); if (bodies.length > (SR.R.q.small ? 8 : 14)) { var b = bodies.shift(); b.goneT = 0; } };
   var bodies = [];
@@ -139,8 +141,10 @@
     if (this.line && !a.root.visible) return; if (this.line || this.letGo > 0) this.holdOn(al, dt);
     if (this.o.hush && this.alive && !this.rag && !this.path && !this.friend && (this.seenN = (this.seenN || 0) + 1) > 4 && !inView(this.c)) return;   // standing about where nobody is looking: no need to work out how
     if (!this.rag && this.alive) {
-      a.root.position.lerpVectors(this.pp, this.pos, al); a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
-      a.drive({ speed: this.speed || 0, dir: M.wrap(mv - a.root.rotation.y), strafe: this.strafe ? 1 : 0, ready: this.armed > .3 ? 1 : 0, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: 0, accel: 0 });
+      var y0 = a.root.rotation.y; a.root.position.lerpVectors(this.pp, this.pos, al); a.root.rotation.y = M.dampAngle(a.root.rotation.y, this.yaw, 24, dt); if (this.upT > 0) a.root.rotation.y = this.yaw; var mv = this.speed > .25 ? Math.atan2(this.vel.x, this.vel.z) : this.yaw; this.crouch = M.damp(this.crouch, this.low ? 1 : this.hatch && this.armed > .3 ? .3 : 0, 7, dt);
+      // (he leans into a turn, forward as he sets off and back on his heels as he pulls up)
+      var way = M.wrap(mv - a.root.rotation.y); if (dt > 0) this.turn = M.damp(this.turn || 0, M.clamp(M.wrap(a.root.rotation.y - y0) / dt, -5, 5), 12, dt);
+      a.drive({ speed: this.speed || 0, dir: way, strafe: this.strafe ? 1 : 0, ready: this.armed > .3 ? 1 : 0, stealth: this.crouch, sprint: this.speed > 4 ? 1 : 0, turnRate: this.turn, accel: (this.gain || 0) * Math.cos(way) });
       if (this.ranged) { a.setUpper(this.aimT > 0 || this.burst > 0 || this.level ? 'aimRifle' : this.speed > 3.4 ? 'sprintRifle' : this.armed > .3 || this.wn === 'lance' ? 'holdRifle' : 'holdRifle', .22); } a.setAim(M.clamp(this.aimP, -.95, 1.0), M.clamp(this.aimYaw + M.wrap(this.yaw - a.root.rotation.y), -1.1, 1.1));   // (against the turn that is drawn, not the step's)
       if (this.hatch) this.hatch.draw(al, dt);
     } else if (this.a.rag && !this.a.rag.frozen) { /* the ragdoll poses it */ }
