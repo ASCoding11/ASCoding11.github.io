@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: easier to play on a phone": "Dark Splash: más fácil de jugar en el móvil",
+    "Dark Splash": "Dark Splash",
+    "The walking stick is always on screen, and you start facing the glowing ring.": "La palanca para caminar siempre está en pantalla y empiezas mirando al anillo brillante.",
+    "The final keypad fits a sideways phone and shows the numbers you collected.": "El teclado final cabe en horizontal y muestra los números que reuniste.",
+    "Signs name your buttons instead of keyboard keys.": "Los carteles nombran tus botones en vez de teclas.",
     "Backrooms 1v1–4v4: menus fit a sideways phone": "Backrooms 1v1–4v4: los menús caben con el móvil en horizontal",
     "Backrooms 1v1–4v4": "Backrooms 1v1–4v4",
     "Quick match and Practice are on the first screen when you hold your phone sideways.": "Partida rápida y Práctica están en la primera pantalla con el móvil en horizontal.",

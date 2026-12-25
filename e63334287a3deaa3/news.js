@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.26', title: 'Dark Splash: easier to play on a phone', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The walking stick is always on screen, and you start facing the glowing ring.',
+      'The final keypad fits a sideways phone and shows the numbers you collected.',
+      'Signs name your buttons instead of keyboard keys.']},
     {date: '2026-12-24', version: '2.188.25', title: 'Backrooms 1v1–4v4: menus fit a sideways phone', kind: 'fix',
      tags: ['Backrooms 1v1–4v4'], items: [
       'Quick match and Practice are on the first screen when you hold your phone sideways.',
