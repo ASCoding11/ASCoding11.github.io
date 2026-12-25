@@ -253,6 +253,9 @@ monster trucks|monster truck
 skateboarding|skate boarding
 snowboarding|snow boarding
 cornhole|corn hole|bean bag toss|bags
+hockey|hockie
+cornhole|kornhole
+football|futball
 
 [drop]
 zumba

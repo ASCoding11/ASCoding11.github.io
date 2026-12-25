@@ -501,6 +501,18 @@ Sins|your sins|sins away
 Boots|boot|muddy boots
 Makeup|makeup off|make up
 Recorder
+Face|fase|faec
+Hair|hiar|hari|hayr
+Body|boyd|bodie
+Dog|dogg
+Socks|soks
+Floor|flor
+Cups|cpus
+Teeth|teth
+Bike|biek|bkie|byke
+Baby|babey|bayb
+Truck|truk
+Lettuce|lettus
 
 [drop]
 barbie hair

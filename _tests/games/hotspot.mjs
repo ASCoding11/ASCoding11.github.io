@@ -40,6 +40,13 @@ export default {
     'a country that is not one, or one you had, costs nothing': async t => {
       const [n] = await away(t, 900, 9000), left = () => t.eval(() => __hs.st.guesses.length); await guess(t, n); await guess(t, n); t.same([await left(), await t.text('#toast')], [1, 'You already guessed ' + n], 'guesses after the same country twice'); await t.eval(() => { document.querySelector('.inrow input').value = ''; }); await guess(t, 'zzz'); t.same(await left(), 1, 'guesses after a word that is not a country');
     },
+    'the Leaderboard and the Ranked switch never lie over the game': async t => {
+      await t.run(9000); // they used to come back to the corner after 8 quiet seconds, over the colour key and the letters
+      t.same(await t.eval(() => { const box = e => e.getBoundingClientRect(), on = [...document.querySelectorAll('[id^="brlb"]')].map(box).filter(r => r.width); return [...document.querySelectorAll('.legend,.inrow input,.inrow .cta,.kb button')].filter(e => { const a = box(e); return on.some(b => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom); }).map(e => e.className || e.textContent || e.tagName); }), [], 'covered by the Leaderboard buttons');
+      await t.press('#lbBtn'); await t.needs(() => document.querySelector('.lbd-modal')?.getClientRects().length, 4000, 'the trophy did not open the Leaderboard'); await t.press('.lbd-modal .lbd-top > button:last-child');
+      const mode = () => t.eval(() => localStorage['ranked:v1'] || '{}'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(2)'); t.same(await mode(), '{"hotspot":0}', 'the choice after pressing Unranked in the statistics'); await t.press('.modal .x');
+      await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(1)'); t.same(await mode(), '{}', 'the choice after pressing Ranked the second time the statistics are open');
+    },
     'every day has a country of its own': async t => { const r = await t.eval(() => { const l = []; for (let i = 0, k = Geo.today(); i < 100; i++, k = Geo.addDays(k, 1)) l.push(Geo.answerFor('hotspot', k)); return [new Set(l.slice(0, 60)).size > 50, l.every((x, i) => Geo.byId[x] && Geo.rings(x).length && x !== l[i - 1])]; }); t.same(r, [true, true], 'more than 50 different countries in 60 days, every one drawn on the globe and none twice running'); },
   },
   breaks: [
@@ -49,6 +56,8 @@ export default {
     { name: 'giving up is never offered', find: 'st.guesses.length >= 10', put: 'st.guesses.length >= 100', test: 'giving up is offered after ten guesses, shows the country and ends the streak' },
     { name: 'the same country counts twice', file: '../geo-data/geo.js', find: 'if (o.used && o.used(c.id)) {', put: 'if (false) {', test: 'a country that is not one, or one you had, costs nothing' },
     { name: 'the same country day after day', file: '../geo-data/geo.js', find: 'c * L; if (c < 0) c = 0; return cycleOrder(name, ids, c)[(i + (off || 0)) % L]', put: 'c * L; if (c < 0) c = 0; return cycleOrder(name, ids, c)[(i >> 1) % L]', test: 'every day has a country of its own' },
+    { name: 'the Leaderboard buttons float in the corner', find: ' data-board-in="#lbHold"', put: '', test: 'the Leaderboard and the Ranked switch never lie over the game' },
+    { name: 'the Ranked switch is nowhere to be found', file: '../geo-data/geo.js', find: 'if (o.board) { body.appendChild(o.board); o.board.hidden = false; }', put: '', test: 'the Leaderboard and the Ranked switch never lie over the game' },
     { name: 'the game in progress is not kept', find: "function saveDaily() { if", put: 'function saveDaily() { return; if' },
     { name: 'the keys on the phone do nothing', file: '../geo-data/geo.js', find: 'else input.value += ch;', put: '', size: 'phone' },
   ],

@@ -29,6 +29,64 @@ olives
 turkey
 garlic
 chicken
+Vegetables
+Meat
+Ham and cheese
+black pepper
+mozzarella
+--- 30
+ketchup
+Monterey jack
+Pepper jack
+American cheese
+Parmesan
+chorizo
+steak
+shrimp
+zucchini
+kale
+Pepperoni
+beans
+rice
+cream
+sour cream
+Pico de gallo
+Seasoning
+herbs
+Parsley
+Basil
+cilantro
+Chili
+Hot dog
+Tuna
+Spam
+Garlic powder
+Paprika
+oil
+Cream cheese
+corn
+crab
+Lobster
+salmon
+Beef
+Ground beef
+turkey bacon
+Chili peppers
+Salt and pepper
+scallion
+Tater tots
+Sriracha
+guacamole
+Provolone
+Gouda
+Lettuce
+Prosciutto
+Salami
+Sun dried tomatoes
+red onion
+Carrot
+Cayenne
+mayonnaise
 
 [gem]
 smoked salmon
@@ -40,7 +98,6 @@ chervil
 [add]
 Cheddar
 Sharp cheddar
-Mild cheddar
 Swiss cheese|swiss
 Emmental
 Comte
@@ -55,11 +112,8 @@ Cambozola
 Gjetost
 Smoked gouda
 Smoked cheddar
-Smoked mozzarella
 Fresh mozzarella
 Pecorino romano
-Grana padano
-Parmigiano reggiano
 Cheshire cheese
 Red Leicester
 Double Gloucester
@@ -71,8 +125,6 @@ Cheese curds
 Labneh
 Quark
 Fromage frais
-Mexican cheese blend
-Italian cheese blend
 Queso blanco
 Queso chihuahua
 Panela
@@ -88,22 +140,15 @@ Scamorza
 Stracchino
 Robiola
 Chevre
-Herbed goat cheese
-Vegan feta
 Dairy free cheese
-Cheese sauce
+Cheese sauce|cheez whiz
 Nacho cheese
-Cheez Whiz
 Kraft singles
 Laughing Cow
 Egg whites
 Egg yolks
-Liquid eggs|egg beaters
 Duck eggs
 Quail eggs
-Half and half
-Heavy cream
-Whole milk
 Almond milk
 Oat milk
 Soy milk
@@ -112,11 +157,11 @@ Buttermilk
 Creme fraiche
 Greek yogurt
 Yogurt
-Mayonnaise|mayo
+Mayonnaise|mayo|kewpie mayo|japanese mayo
 Olive oil
 Avocado oil
 Coconut oil
-Ghee
+Ghee|clarified butter
 Bacon grease
 Lard
 Duck fat
@@ -124,8 +169,7 @@ Sesame oil
 Truffle oil
 Chili oil
 Chili crisp
-Soy sauce
-Tamari
+Soy sauce|tamari
 Oyster sauce
 Worcestershire sauce
 Tabasco
@@ -144,15 +188,12 @@ Hollandaise
 Bechamel
 Marinara
 Tomato sauce
-Barbecue sauce|bbq sauce
+Barbecue sauce|bbq sauce|barbeque sauce
 Buffalo sauce
-Ranch dressing
 Tzatziki
 Hummus
 Tahini
-Pesto genovese
-Sun dried tomato pesto
-Tapenade
+Tapenade|olive tapenade
 Bruschetta
 Relish
 Mustard
@@ -162,23 +203,19 @@ Wasabi
 Mirin
 Dashi
 Sake
-Sugar
+Sugar|powdered sugar
 Honey
-Maple syrup
-Jam
-Strawberry jam
-Apricot jam
+Maple syrup|syrup|pancake syrup
+Jam|strawberry jam|apricot jam|jelly
 Nutella
-Chocolate
+Chocolate|chocolate chips
 Bananas
 Apples
-Berries
+Berries|raspberries
 Strawberries
 Blueberries
-Raspberries
 Cinnamon
 Vanilla
-Powdered sugar
 Rum
 Brandy
 Lemon zest
@@ -186,15 +223,12 @@ Lemon juice
 Lime juice
 Orange zest
 Cherry tomatoes
-Heirloom tomatoes
 Sun dried tomatoes
-Canned tomatoes
-Diced tomatoes
 Tomato paste
 Green peppers|green bell pepper
 Bell pepper
 Anaheim pepper
-Hatch chiles
+Hatch chiles|green chiles
 Habanero
 Scotch bonnet
 Thai chili
@@ -207,22 +241,15 @@ Cubanelle
 Fresno chili
 Pickled jalapenos
 Cherry peppers
-Sweet peppers
-Mini peppers
 Yellow onion
-White onion
-Sweet onion|vidalia onion
 Pearl onions
 Green onions|spring onions
-Onion rings
-Fried onions
+Fried onions|crispy onions|fried shallots
 Ramps
 Wild garlic
 Garlic scapes
 Roasted garlic
 Black garlic
-Garlic chives
-White mushrooms|button mushrooms
 Cremini mushrooms|baby bella
 Oyster mushrooms
 Chanterelles
@@ -232,39 +259,26 @@ Enoki
 Maitake|hen of the woods
 King oyster mushroom
 Lion's mane
-Chestnut mushrooms
 Wild mushrooms
-Black truffle
-White truffle
 Baby spinach
-Frozen spinach
 Creamed spinach
 Sorrel
 Purslane
 Pea shoots
 Snow peas
 Sugar snap peas
-Frozen peas
 Sweetcorn
-Corn kernels
 Hash browns
 Tater tots
-Home fries
 Mashed potatoes
-Roasted potatoes
-Fingerling potatoes
-Red potatoes
-Leftover potatoes
 Potato chips
-Tortilla chips
+Tortilla chips|chips|doritos
 Croutons
 Bread crumbs|breadcrumbs
 Stuffing
-Leftover rice
 Fried rice
-Noodles
-Pasta
-Spaghetti
+Noodles|rice noodles
+Pasta|spaghetti
 Ramen
 Quinoa
 Couscous
@@ -279,17 +293,12 @@ Fava beans
 Pumpkin
 Acorn squash
 Spaghetti squash
-Yellow squash
 Courgette flowers|zucchini blossoms|squash blossoms
-Roasted vegetables
+Roasted vegetables|grilled vegetables|leftover vegetables
 Ratatouille
-Mixed vegetables
-Frozen vegetables
-Stir fry vegetables
-Leftover vegetables
+Mixed vegetables|frozen vegetables|stir fry vegetables
 Parsnip
 Turnip
-Rutabaga
 Celeriac
 Sweet corn
 Plantains
@@ -297,11 +306,10 @@ Green tomatoes
 Tomatillos
 Nopales|cactus
 Hominy
-Mango
 Pineapple
 Peaches
 Figs
-Dates
+Dates|date
 Raisins
 Cranberries
 Walnuts
@@ -318,73 +326,45 @@ Flax seeds
 Black sesame
 Nori
 Wakame
-Kombu
-Fish roe
-Ikura|salmon roe
-Tobiko
-Lumpfish caviar
+Fish roe|tobiko
+Ikura
 Smoked trout
 Smoked mackerel
 Mackerel
 Kipper|kippers
 Herring
-Smoked haddock
-Haddock
+Smoked haddock|haddock
 Lox
 Gravlax
 Crab meat|crabmeat
-Dungeness crab
-King crab
-Lump crab
 Lobster meat
 Langoustine
-Bay shrimp
-Rock shrimp
 Dried shrimp
 Squid
-Eel
-Unagi
+Eel|unagi
 Swordfish
-Tuna steak
-Ahi tuna
 Snapper
 Sea bass
-Monkfish
 Pollock
 Crayfish
-Surimi|crab sticks
-Fish balls
 Chicken breast
-Rotisserie chicken
-Chicken sausage
+Chicken sausage|chicken apple sausage
 Grilled chicken
 Buffalo chicken
-Chicken nuggets
 Chicken fajitas
 Turkey sausage
 Ground turkey
-Smoked turkey
-Deli turkey
-Deli ham
-Honey ham
-Black forest ham
-Smoked ham
-Country ham
-Serrano ham|jamon serrano
-Jamon iberico
+Serrano ham|jamon serrano|jamon iberico
 Parma ham
 Speck
 Bresaola
 Guanciale
 Lardons
-Thick cut bacon
 Peameal bacon
 Back bacon
 Streaky bacon
-Maple bacon
 Breakfast sausage
 Sausage links
-Chicken apple sausage
 Merguez
 Bockwurst
 Weisswurst
@@ -395,53 +375,43 @@ Blood sausage|black pudding
 White pudding
 Haggis
 Roast beef
-Ground lamb
 Lamb sausage
 Gyro meat
 Shawarma
-Pork sausage
 Ground pork
 Char siu
 Lap cheong|chinese sausage
 Bulgogi
-Spam musubi
 Luncheon meat
 Taylor ham|pork roll
 Scrapple
 Meatloaf
-Taco meat
+Taco meat|taco beef
 Chili con carne
-Philly cheesesteak
+Philly cheesesteak|philly steak|philly cheese steak
 Pot roast
-Beef jerky
+Beef jerky|jerky|dried beef
 Liver
 Chicken liver
 Foie gras
 Sweetbreads
 Kidney
 Duck confit
-Pheasant
 Rabbit
-Goat
+Goat|goat meat
 Elk
 Wild boar
 Alligator
-Veggie sausage
-Plant based sausage|impossible sausage
+Veggie sausage|plant based sausage|impossible sausage
 Beyond Meat
 Vegan bacon
 Tempeh bacon
 Soy chorizo
 Textured vegetable protein|tvp
-Silken tofu
-Firm tofu
 Smoked tofu
 Basil leaves|fresh basil
 Thai basil
-Cilantro leaves
 Flat leaf parsley|italian parsley
-Curly parsley
-Fresh herbs
 Dried herbs
 Fines herbes
 Italian seasoning
@@ -452,11 +422,8 @@ Epazote
 Curry leaves
 Fenugreek
 Kasuri methi
-Coriander seeds
-Ground coriander
+Coriander seeds|ground coriander
 Smoked paprika
-Hot paprika
-Sweet paprika
 Red pepper flakes
 Aleppo pepper
 Gochugaru
@@ -472,12 +439,8 @@ Garlic salt
 Smoked salt
 MSG
 Hondashi
-Chicken bouillon
-Knorr
-Maggi
+Maggi|knorr
 Adobo seasoning
-Sazon Goya
-Lawry's seasoned salt|lawrys
 Mrs Dash
 Montreal steak seasoning
 Tony Chachere's
@@ -485,111 +448,268 @@ Berbere
 Ras el hanout
 Baharat
 Dukkah
-Shichimi
 Chaat masala
-Turmeric powder
 Mustard powder
-Dried dill
 Dried oregano
-Dried basil
-Dried parsley
-Dried chives
 Celery seed
 Caraway seeds
 Poppy seeds
-Nigella seeds
-Black onion seeds
+Nigella seeds|black onion seeds
 Ajwain
 Asafoetida|hing
-Green chillies
+Green chillies|green chilli
 Red chillies
-Dried chillies
-Fried shallots
-Crispy onions
-Bacon crumbles
 Pork rinds
-Spring roll filling
-Bean curd
-Pickled onions
-Pickled red onions
+Pickled onions|pickled red onions
 Pickled peppers
 Sauerkraut
 Giardiniera
-Olive tapenade
-Castelvetrano olives
-Marinated artichokes
-Roasted peppers
-Roasted tomatoes
-Caramelized shallots
-Sauteed mushrooms
-Sauteed spinach
-Grilled vegetables
-Roasted zucchini
-Roasted eggplant
-Fried eggplant
-Steak bites
-Leftover turkey
-Leftover ham
-Leftover chicken
 Thanksgiving leftovers
-Mixed greens
-Spring mix
-Herb salad
-Watercress leaves
+Mixed greens|spring mix|herb salad
 Mache
 Frisee
 Chicory
 Escarole
 Beet greens
 Turnip greens
-Chard
-Rainbow chard
 Tatsoi
 Mizuna
 Choy sum
 Gai lan|chinese broccoli
 Bitter melon
 Chayote
-Taro
 Yam
-Cassava
-Lotus root
 Bean thread noodles
-Rice noodles
 Mung bean sprouts
 Soybean sprouts
 Garlic butter
 Herb butter
 Brown butter
-Clarified butter
-Salted butter
-Unsalted butter
-Vegan butter
-Plant butter
+Vegan butter|plant butter
 Pickled ginger
 Fresh ginger
 Ginger garlic paste
-Curry paste
-Red curry paste
-Green curry paste
+Curry paste|red curry paste|green curry paste
 Miso
 Natto
 Katsuobushi|bonito flakes
 Tenkasu
-Kewpie mayo
-Japanese mayo
 Okonomiyaki sauce
 Tonkatsu sauce
 Teriyaki sauce
 Hoisin sauce
 Ponzu
 XO sauce
-Nuoc cham
 Sweet chili sauce
 Demi-glace
 Gravy
 Sausage gravy
 Mushroom sauce
 Cheese crisps
-Parmesan crisps
-Ketchup rice
+Ketchup rice|ketchup and rice
+Vegetables|veggies|veg|vegetable|vegies|vegtables|veggie
+Meat|meats
+Ham and cheese|ham n cheese|cheese and ham|ham cheese
+Mushrooms and cheese|cheese and mushrooms|mushroom and cheese|cheese and mushroom
+Bacon and cheese|bacon cheese|cheese and bacon
+Spinach and feta|feta and spinach|spinach and cheese
+Peppers and onions|onions and peppers|onion and peppers
+Fajita vegetables|fajita veggies|fajitas
+Seafood
+Pork
+Salt and pepper|salt n pepper|pepper and salt
+Seasoning|seasonings|spices|spice
+Tortilla strips|tortilla|tortillas
+Chili peppers|hot peppers|chile peppers|hot pepper|chile|spicy peppers
+Alfredo sauce|alfredo
+Mexican blend cheese|mexican cheese|shredded mexican cheese
+Fruit
+eggs|liquid eggs|egg beaters|eggz|egs|scrambled eggs
+roasted red peppers|roasted peppers
+peppers|sweet peppers|mini peppers|red bell pepper|red bell peppers|green bell peppers|bellpepper|bell pepers|red peppers|pepers|green pepers
+chili flakes|dried chillies
+chives|dried chives|garlic chives|chieves|cheives|chive s|scallion greens
+Cilantro|cilantro leaves
+Parsley|curly parsley|dried parsley
+Basil|dried basil
+dill|dried dill
+herbs|fresh herbs
+Turmeric|turmeric powder
+Paprika|hot paprika|sweet paprika
+Seasoned salt|lawrys seasoned salt
+Bouillon|chicken bouillon
+artichoke|marinated artichokes
+olives|castelvetrano olives|black olives|green olives|kalamata olives|sliced olives
+spinach|frozen spinach|sauteed spinach|spinage|spinnich|spinish
+watercress|watercress leaves
+swiss chard|chard|rainbow chard
+mushrooms|sauteed mushrooms|white mushrooms|button mushrooms|chestnut mushrooms|mushrooms and onions|mushroms|mushooms|mushroons
+shallot|caramelized shallots
+onions|sweet onion|vidalia onion|white onion|oinions|onoins|diced onions|oniuns
+zucchini|roasted zucchini|zuchinni
+eggplant|roasted eggplant|fried eggplant
+squash|yellow squash
+peas|frozen peas
+corn|corn kernels
+potatoes|roasted potatoes|red potatoes|fingerling potatoes|leftover potatoes|home fries|hashbrowns|hash brown|diced potatoes|breakfast potatoes
+tomatoes|roma tomato|roma tomatoes|grape tomato|grape tomatoes|heirloom tomatoes|diced tomatoes|canned tomatoes|roasted tomatoes|tomatoe s|chopped tomatoes|tamatoes|tomatoes diced
+pesto|pesto genovese|sun dried tomato pesto
+rice|leftover rice
+ham|leftover ham|deli ham|smoked ham|honey ham|black forest ham|country ham|cooked ham|diced ham|hame
+turkey|leftover turkey|smoked turkey|deli turkey|turky|terkey
+chicken|leftover chicken|rotisserie chicken|shredded chicken|chicken thigh|chiken|chickin|cooked chicken
+sausage|pork sausage|sausge|sausauge|susage|sauseges|sasuage|sausages links
+bacon|thick cut bacon|maple bacon|bakon|bacin|cooked bacon
+bacon bits|bacon crumbles
+Lamb|ground lamb
+steak|steak bites|flank steak
+tofu|silken tofu|firm tofu|bean curd
+tuna|canned tuna|ahi tuna
+crab|dungeness crab|king crab|lump crab
+imitation crab|surimi
+shrimp|prawns|prawn|prawn mayo|king prawns|prawn mayonnaise|bay shrimp|rock shrimp
+caviar|lumpfish caviar
+milk|whole milk|mlik|milc
+cream|heavy cream|half and half
+butter|salted butter|unsalted butter
+ranch|ranch dressing
+cheese|shredded cheese|mild cheddar|mexican cheese blend|italian cheese blend|chese|cheeze|chedder|chedder cheese|cheddar chese|chees|sharp cheddar cheese
+parmesan|parmigiano reggiano|grana padano|parmesan crisps
+mozzarella|smoked mozzarella
+goat cheese|herbed goat cheese
+feta|vegan feta|fetta|fetta cheese|feta chesse
+Sazon|sazon goya
+Togarashi|shichimi
+salt|kosher salt|slat|table salt
+truffle|black truffle|white truffle
+salsa|sallsa
+avocado|avocados|avacados|guac|avacodo
+jalapenos|jalapinos|jalepenos|halapenos|jalapeno peppers|halapeno|jalopenos
+broccoli|broccolli florets|brocoli florets|broccoli florets
+garlic|minced garlic|garlics|chopped garlic
+Chipotle powder|chipotle
+ketchup|catsup|ketsup
+sour cream|sourcream
+black pepper|pepper
+curry powder|curry
+hot sauce|hotsauce|buffalo hot sauce
+sriracha|siracha|sriacha|srirachi
+asparagus|asparagras
+Cod|salt cod|codfish|cod fish
+
+[drop]
+ham|ham steak
+mushrooms|mushroom sauce
+tomatoes|tomato sauce
+salt|maldon
+jalapenos|habanero
+jalapenos|habenero
+jalapenos|habanero pepper
+jalapenos|habanero sauce
+feta|feta and olives
+feta|feta and tomatoes
+turkey|turkey sandwich
+turkey|turkey club
+turkey|turkey sando
+chicken|grilled chicken sandwich
+chicken|grilled chicken sub
+chicken|grilled chicken sandwhich
+chicken|grilled chicken breast sandwich
+hot dog|chili dog
+tuna|tuna sandwich
+shrimp|shrimp salad
+shrimp|popcorn shrimp
+corn|corn on the cob
+cream cheese|bagel spread
+parmesan|parmesan dressing
+parmesan|parmesan vinaigrette
+blue cheese|blue cheese dressing
+blue cheese|bleu cheese dressing
+queso|nachos
+bologna|bologna sandwich
+beef|roast beef sandwich
+beef|roast beef sub
+beef|pit beef
+crab|crab salad
+Lobster|lobster roll
+Lobster|lobster salad
+Lobster|lobster tempura
+clam|clam strips
+pulled pork|pulled pork sandwich
+pulled pork|pulled pork sando
+pulled pork|pulled pork sandwhich
+pastrami|pastrami on rye
+pastrami|pastrami on rye sandwich
+pastrami|pastrami on rye sando
+pastrami|pastrami sandwich
+corned beef|corned beef sandwich
+corned beef|corned beef sando
+corned beef|corned beef on rye
+Mortadella|mortadella sandwich
+Mortadella|mortadella sando
+Mortadella|pao com mortadela
+Mortadella|sanduiche de mortadela
+Capicola|capicola sandwich
+Capicola|capocollo sandwich
+Prosciutto|prosciutto sandwich
+Prosciutto|prosciutto and mozzarella sandwich
+meatballs|meatball sub
+meatballs|spaghetti and meatballs
+Ground beef|sloppy joe
+Sardines|sardines on toast
+Sardines|sardines and rice
+Sardines|sardine sandwich
+crawfish|crawfish boil
+Turmeric|golden milk
+saffron|saffron bread
+String cheese|cheese and crackers
+Carnitas|carnitas tacos
+Carnitas|tacos de carnitas
+Birria|birria tacos
+Birria|birria stew
+Soppressata|soppressata sandwich
+Soppressata|sopressata sandwich
+Barbacoa|barbacoa tacos
+brisket|brisket sandwich
+brisket|bbq brisket sandwich
+brisket|beef brisket sandwich
+al pastor|tacos de trompo
+al pastor|taco de trompo
+al pastor|pastor tacos
+lengua|tacos de lengua
+lengua|lengua tacos
+lengua|tongue tacos
+dill|dill dressing
+peppercorn|parmesan peppercorn
+peppercorn|creamy peppercorn
+peppercorn|black peppercorn dressing
+peppercorn|cracked pepper dressing
+BBQ chicken|bbq chicken sandwich
+BBQ chicken|barbecue chicken sandwich
+BBQ chicken|bbq chicken sub
+Zaatar|zaatar and bread
+Zaatar|zaatar w zeit
+rosemary|rosemary honey
+Short ribs|short rib stew
+canadian bacon|peameal bacon sandwich
+Everything bagel seasoning|everything bagel
+peppers|pepper
+prawns|prawn mayo
+prawns|prawn mayonnaise
+oyster|oyster sauce
+Mint|peppermint
+cooking spray
+bay leaf
+fried chicken
+kohlrabi
+jicama
+green chiles
+roma tomato
+grape tomato
+shredded chicken
+chicken thigh
+flank steak
+canned tuna
+prawns
+shredded cheese
+kosher salt

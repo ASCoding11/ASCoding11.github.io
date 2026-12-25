@@ -349,6 +349,10 @@ Maxwell's Silver Hammer|silver hammer|maxwells hammer
 Lucy in the Sky with Diamonds|lucy and the sky with diamonds
 Ob-La-Di, Ob-La-Da|obladi oblada life goes on|ooh bla di
 Everybody's Got Something to Hide Except Me and My Monkey|me and my monkey
+Come Together|coming together
+Help!|help me
+I Want to Hold Your Hand|want to hold your hand
+Can't Buy Me Love|money cant buy me love
 
 [drop]
 # Data copies of hand-written songs: their names are spellings above.

@@ -1,6 +1,6 @@
 list: x2_amcaps
 # Curated answers for the list "x2_amcaps" (bank file l-x2_amcaps.js), in our own words. How this file works is at the
-# top of tools/curate.js. Its prompt: Name a capital city in North, Central or South America
+# top of tools/curate.js. Its prompt: Name the capital of a country, state or province in North, Central or South America
 
 [said]
 Washington, D.C.
@@ -30,6 +30,39 @@ San Salvador
 Asuncion
 Managua
 Tegucigalpa
+Georgetown
+Port of Spain
+Bridgetown
+Nuuk
+Sacramento
+--- 30
+Austin
+Boston
+Albany
+Denver
+Phoenix
+Atlanta
+Honolulu
+Juneau
+Toronto
+Quebec City
+Tallahassee
+Rio de Janeiro
+Sao Paulo
+St. John's
+Cusco
+Hamilton
+Oklahoma City
+Nashville
+Richmond
+Columbus
+Salt Lake City
+Santa Fe
+Victoria
+Edmonton
+Winnipeg
+Guadalajara
+Medellin
 
 [gem]
 Paramaribo
@@ -43,22 +76,11 @@ El Porvenir
 Buabidi|Llano Tugri
 Union Choco
 Santo Domingo Este
-Port Royal
-Plaisance|Placentia
-Vincennes
-Louisville
-Opelousas
-Shreveport
-Velasco
-Galveston
 Okmulgee
 Ada
 Durant
 Wewoka
 Pawhuska
-New Echota
-Tishomingo
-Tuskahoma
 Mayapan
 Tula|Tollan
 Texcoco
@@ -68,19 +90,6 @@ Chan Chan
 Teotihuacan
 Calakmul
 Tiwanaku
-Ciudad Vieja
-Panama Viejo
-St. Augustine
-Pensacola
-Los Adaes
-San Antonio
-Monclova
-Arizpe
-Loreto
-Mobile
-Biloxi
-Petropolis
-Angostura
 Gouyave
 Grenville
 Sauteurs
@@ -90,8 +99,6 @@ Sisimiut
 Ilulissat
 Aasiaat
 Qaqortoq
-Port Louis
-Ensenada
 Charlotte Amalie
 Road Town
 The Valley
@@ -113,11 +120,11 @@ Montgomery
 Juneau
 Phoenix
 Little Rock
-Sacramento
+Sacramento|sacremento|sacramento california
 Denver
 Hartford
 Dover
-Tallahassee
+Tallahassee|tallahasee|talahassee
 Atlanta
 Honolulu
 Boise
@@ -572,83 +579,25 @@ Bartica
 Mahdia
 Lethem
 Linden
-Philadelphia
-New York City|new york
-Montreal
-Niagara-on-the-Lake
-New Westminster
-Battleford
-Dawson City
-Fort Smith
-Annapolis Royal
 Tenochtitlan
-Ouro Preto
-Oeiras
-Niteroi
-Sao Cristovao
-Williamsburg
-Jamestown
-Monterey
-Sitka
-Kaskaskia
-Vandalia
-Corydon
-Iowa City
-Detroit
-Milledgeville
-Tuscaloosa
-Cahaba
-Huntsville
-Washington-on-the-Brazos
-Houston
-Guthrie
-Wheeling
-New Orleans
-Benicia
-Vallejo
-Prescott
-Tucson
-Virginia City
-Bannack
-Yankton
-Lewiston
-Oregon City
-Omaha
-Lecompton
-Golden
-Lancaster
-York
-Newport
-New Haven
-Portsmouth
-Exeter
-New Castle
-St Charles|saint charles
-Chillicothe
-Zanesville
-Knoxville
-Murfreesboro
-Savannah
-St Marys City|saint marys city
-Perth Amboy
-New Bern
-Lahaina
-Natchez
-Arkansas Post
-Fillmore
-Portland
 Window Rock
 Tahlequah
-Louisbourg
-Donaldsonville
-Kailua-Kona
-Burlington
-Belmont
-San Felipe de Austin
-Columbia Texas|west columbia
-Poughkeepsie
-Princeton
-Baltimore
-Saint Stephens|st stephens
-Goias Velho|cidade de goias
-Vila Bela da Santissima Trindade
+Washington, D.C.|washington city
+Caracas|karakas
+Quito|kito
+Ottawa|otowa|ottowah|attawa|ottwah|ottowwa
+Lima|leema|lema
+Havana|havannah|habanna
+Bogota|bogada|bogataa
+Brasilia|brazila|brazilla
+Quito|kiyo|kitto
+San Jose|san hosay
+Santo Domingo|san dominigo
+San Juan|san wan
+Managua|manuga
+Tegucigalpa|tegus
+Belmopan|belmopon|belmapan|belmopam|bellmopan
+Georgetown|gorgetown|georgetwon
+Port of Spain|port spain|ports of spain|port of spane
+Bridgetown|bridgtown
+Nuuk|nuk|nuuc|nukk

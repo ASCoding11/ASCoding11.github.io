@@ -285,6 +285,15 @@ Bear crawl|bear
 Bunny hop|bunny
 Donkey kick|donkey
 Doggy paddle|dog paddle
+Crab walk|krab walk
+Cat-cow|kat cow
+Cow pose|kow pose
+Pigeon pose|pidgin pose
+The worm|werm
+Eagle pose|egal pose
+Snake|snak
+Camel pose|kamel pose
+Elephant walk|elefent walk
 
 [drop]
 dog paddle

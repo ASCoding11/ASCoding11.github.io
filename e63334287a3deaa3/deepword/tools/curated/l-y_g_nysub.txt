@@ -445,6 +445,29 @@ Dean Street|dean|dean st
 10th Avenue|10th|10th ave
 Eighth Avenue|8th avenue|8th ave
 Bedford Avenue|bedford|bedford ave
+Times Square|42nd street times square|42 street
+Grand Central|42nd street grand central
+Penn Station|pennsylvania station|34th st penn station
+Union Square|union square 14th street
+Coney Island|coney|connie island
+World Trade Center|wtc|world trade|oculus
+Columbus Circle|59 street
+Yankee Stadium|161 st yankee stadium
+Herald Square|herald sq
+Barclays Center|barkley center
+14th Street|14 street|fourteenth street|14 st|14street|14th street 8th ave|14th street station
+125th Street|125 st
+Astor Place|astor pl
+Flushing-Main Street|flushing queens
+86th Street|86 street|86 st|eighty sixth street|86th street station
+Jackson Heights|jackson heights queens
+South Ferry|staten island ferry|south ferry station|s ferry
+Brighton Beach|brighton
+Rockefeller Center|rockafella center|30 rock|rockefeller plaza
+Hudson Yards|hudson yards station
+96th Street|96 street|96 st|ninety sixth street
+Brooklyn Bridge|brooklyn bridge city hall chambers street
+Jamaica Center|jamaica station
 
 [drop]
 south ferry loops

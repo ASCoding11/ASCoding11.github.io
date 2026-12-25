@@ -413,6 +413,11 @@ ice palace|frozen castle|ice queens castle
 Winter Palace of ice|winter palace|empress annas ice palace
 Elsa's castle|arendelle ice palace|elsas ice castle
 snow slide|snow slide run
+igloo|iglo|eagloo
+iceberg|iceburgh
+icicle|icecicle|icecycle
+Antarctica|anartica
+popsicle|popsical
 
 [drop]
 frozen bubble

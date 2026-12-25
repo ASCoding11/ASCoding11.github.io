@@ -172,6 +172,24 @@ Kahuku|turtle bay
 Lanai City|lanai
 Hanalei|hanalai
 Princeville|princville
+Hilo|heelo|hylo
+Lahaina|laihana|lahaina maui
+Kailua-Kona|cona
+Waikiki|waikiki beach|wakiki beach
+Kihei|kehai|kihei maui
+Kailua|kailua beach
+Hana|road to hana|hana maui
+Haleiwa|haliewah
+Kahului|kahului maui
+Waimea|wymea|waimea bay|waimaya
+Wailuku|wailukoo
+Paia|paiya|paeia
+Poipu|poipoo|popu|poipu beach
+Waipahu|waipahoo
+Wailea|wailaya|wailea beach
+Laie|laiea|laei|laea
+Hanalei|hanalei bay
+Kapalua|kapalua bay|kapula
 
 [drop]
 hawaii volcanoes national park

@@ -124,8 +124,6 @@ aleph
 per mille
 element of
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 brace|braces
@@ -659,8 +657,6 @@ Iverson bracket
 Double square brackets
 Open interval
 Half-open interval|Half open interval
-Interval notation
-Set-builder notation|Set builder notation
 Ordered pair
 Tuple
 Cardinality
@@ -699,7 +695,6 @@ Lambda abstraction
 Converse implication
 Strict implication
 dx
-Lagrange notation
 Differential
 Infinitesimal
 Definite integral
@@ -725,15 +720,11 @@ Prime counting function
 Von Mangoldt function
 Riemann zeta function
 Beta function
-Bessel function
 Digamma
 Polygamma
 Error function
 erf
 erfc
-Logarithmic integral
-Exponential integral
-Gudermannian
 Lambert W
 s squared
 Standard deviation
@@ -805,7 +796,6 @@ Knuth arrow
 Conway chained arrow
 Gamma constant
 Catalan's constant|Catalans constant
-Apery's constant|Aperys constant
 Feigenbaum constant
 Pythagoras' constant|Pythagoras constant
 Silver ratio
@@ -877,7 +867,6 @@ Falling factorial
 Rising factorial
 Multinomial coefficient
 Gaussian binomial coefficient
-Hypergeometric function
 Jacobi theta
 Weierstrass sigma
 Dedekind eta
@@ -886,17 +875,12 @@ Hilbert symbol
 Soft O
 Theta notation
 Omega notation
-Tetration
-Pentation
-Hyperoperation
-Steinhaus-Moser notation|Steinhaus Moser notation
 Radix point
 Numero sign
 Breve
 White square
 Lozenge
 D operator
-Differential operator
 Nth derivative
 Total derivative
 Directional derivative
@@ -915,12 +899,6 @@ Measured right angle
 Omega constant
 Khinchin's constant
 Glaisher's constant
-Twin prime constant
-Brun's constant
-Conway's constant
-Champernowne constant
-Liouville's constant
-Gelfond's constant
 Golden angle
 Arcsecant
 Arccosecant
@@ -933,29 +911,16 @@ Havercosine
 Sigmoid function
 Heaviside step function
 Indicator function
-Ackermann function
-Round function
-Truncation function
-Partition function
 Dirichlet eta function
-Dirichlet L-function
-Elliptic integral
-Airy function
-Legendre polynomial
-Hermite polynomial
-Chebyshev polynomial
-Laguerre polynomial
 Sample mean
 Population mean
 Z score
-Degrees of freedom
 Pseudoinverse
 Orthogonal complement
 Direct product
 Augmented matrix bar
 Remainder sign
 E notation
-Scientific notation
 Not less than or equal to
 Not greater than or equal to
 Less than or greater than
@@ -969,7 +934,6 @@ Contains as normal subgroup
 Subgroup of
 Not a proper subset
 Not equivalent to
-Spherical excess
 Gradient symbol
 Del dot
 Del cross
@@ -981,7 +945,6 @@ Arc length element
 Kronecker sum
 Frobenius norm
 Euclidean norm
-Dual space
 Star operator
 Fourier transform
 Laplace transform
@@ -989,9 +952,4 @@ Inverse Laplace transform
 Z transform
 Hilbert transform
 Convolution sign
-Cross correlation
 Tilde notation
-
-[drop]
-
-[show]

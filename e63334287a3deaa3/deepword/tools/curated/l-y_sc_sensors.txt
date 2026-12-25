@@ -33,6 +33,48 @@ drone
 elevator
 self-checkout
 refrigerator
+street light
+--- 30
+metal detector
+carbon monoxide detector
+washing machine
+oven
+microwave
+dishwasher
+air conditioner
+tablet
+laptop
+Computer
+VR headset
+security camera
+game controller
+Nintendo Switch
+parking sensor
+backup camera
+airbag
+Tesla
+rocket
+Mars rover
+trash can
+escalator
+vending machine
+ATM
+barcode scanner
+fingerprint scanner
+Headphones
+AirPods
+radar
+Touchscreen
+Face ID
+fire alarm
+nose
+eyes
+printer
+speed camera
+electric toothbrush
+motion detector
+game console
+Gas pump
 
 [gem]
 seismograph
@@ -51,15 +93,15 @@ Android phone
 Apple Watch
 Smartwatch
 Garmin watch
-Oura ring
-Whoop band
+Oura ring|oura
+Whoop band|whoop
 iPad
 Kindle
 E-reader
 Smart TV
 Roku remote
-TV remote|remote control
-Nest thermostat
+TV remote|remote control|remote
+Nest thermostat|nest
 Ring doorbell
 Amazon Echo|alexa
 Google Home|google nest hub
@@ -73,7 +115,7 @@ Smart thermostat
 Smart doorbell
 Smart scale
 Smart mattress
-Smart bed
+Smart bed|bed
 Sleep tracker
 Smart glasses
 Meta Quest|oculus quest
@@ -104,7 +146,7 @@ ECG machine|ekg machine
 MRI machine
 CT scanner
 X-ray machine
-Ultrasound machine
+Ultrasound machine|ultrasound
 Hospital bed
 Infusion pump
 Ventilator
@@ -138,9 +180,9 @@ Smart basketball
 Smart soccer ball
 Tennis racket sensor
 Goal-line technology
-Hawk-Eye
+Hawk-Eye|tennis court
 VAR camera
-Photo finish camera
+Photo finish camera|finish line
 Starting blocks
 Fencing scoring system
 Taekwondo body protector
@@ -171,7 +213,6 @@ Soil moisture meter
 Hygrometer
 Barometer
 Anemometer
-Weather vane
 Lightning detector
 Air quality monitor
 Radon detector
@@ -185,13 +226,13 @@ Heat pump
 Dehumidifier
 Humidifier
 Air purifier
-Smart fan
+Smart fan|fan
 Range hood
 Induction cooktop
 Air fryer
 Rice cooker
 Instant Pot|pressure cooker
-Coffee maker
+Coffee maker|coffee machine
 Espresso machine
 Bread maker
 Kettle
@@ -200,7 +241,7 @@ Sous vide
 Ice maker
 Wine fridge
 Pool cleaner
-Robot lawn mower
+Robot lawn mower|robot mower
 Robot mop
 Window cleaning robot
 Pool robot
@@ -211,7 +252,7 @@ Automatic sliding door
 Revolving door
 Turnstile
 Subway gate
-Metal detector gate
+Metal detector gate|security gate
 Body scanner
 Baggage scanner
 Bomb-sniffing machine
@@ -259,10 +300,7 @@ Smart meter
 Electric meter
 Circuit breaker
 GFCI outlet
-Surge protector
 Battery charger
-Power bank
-Laptop charger
 Server
 Data center
 Hard drive
@@ -303,7 +341,7 @@ Bill validator
 Change machine
 Reverse vending machine
 Library book scanner
-Security tag
+Security tag|clothing tag
 Anti-theft gate
 Shopping cart
 Smart shopping cart
@@ -319,7 +357,7 @@ Smart crib
 Owlet sock
 Bottle warmer
 Pet camera
-Pet door
+Pet door|cat flap
 Dog collar
 GPS dog collar
 Electric fence
@@ -327,11 +365,11 @@ Invisible fence
 AirTag|tile tracker
 Bluetooth tracker
 Luggage tracker
-Toy robot
+Toy robot|toy|toys
 Furby
 Tamagotchi
 Talking doll
-Remote control car
+Remote control car|toy car
 Robot dog
 Sphero
 Lego Mindstorms
@@ -343,8 +381,8 @@ Smart water bottle
 Smart pillbox
 Pill dispenser
 Smart clothing
-Smart shoe
-Nike self-lacing shoe
+Smart shoe|shoes|shoe
+Nike self-lacing shoe|nike shoes
 Light-up shoes
 Smart helmet
 Spacesuit
@@ -353,7 +391,7 @@ Scuba gauge
 Altimeter
 Avalanche beacon
 Personal locator beacon
-Fitness bike
+Fitness bike|exercise bike|stationary bike
 Peloton
 Rowing machine
 Elliptical
@@ -391,13 +429,13 @@ Weather drone
 Hurricane hunter plane
 Storm chaser vehicle
 Bridge
-Smart building
+Smart building|building
 Smart city
 Smart grid
 Pipeline
 Oil rig
 Coal mine
-Spacecraft
+Spacecraft|spaceship
 Ion thruster
 Magnetometer
 Gyroscope
@@ -414,17 +452,16 @@ Odometer
 Tachometer
 Fuel gauge
 Thermostat valve
-Smart lightswitch|smart switch
-Dimmer switch
+Smart lightswitch|smart switch|light switch
 Occupancy sensor
-Smart shower
+Smart shower|shower
 Bidet
 Smart toilet
 Urinal
 Hand sanitizer dispenser
 Trash compactor
 Self-cleaning litter box
-Fish tank
+Fish tank|aquarium
 Terrarium
 Incubator
 Egg incubator
@@ -456,7 +493,7 @@ Pigeon
 Honeybee
 Cockroach
 Octopus
-Human body
+Human body|human|humans|body|people
 Eye
 Hand
 Lips
@@ -485,7 +522,6 @@ Mailbox sensor
 Smart mailbox
 Smart garden
 Plant sensor
-Grow light
 Hydroponic system
 Smart window
 Self-tinting glasses|transition lenses
@@ -523,3 +559,52 @@ Automatic pool cover
 Automatic car wash
 Automatic watering system
 Automatic transmission
+R2-D2|r2d2
+WALL-E
+Insect|ant|bug
+Landmine|land mine
+Bomb
+Golf simulator
+Game console|console|ps5|playstation
+Stud finder
+pH meter
+video doorbell|ring
+automatic door|door|store door|supermarket door
+automatic faucet|faucet|tap
+security system|alarm|house alarm
+garage door|garage
+elevator|lift
+automatic gate|gate|parking gate
+parking garage|parking lot
+tire|tyre pressure|tire pressure
+seat belt alarm|seat belt|seat
+game controller|controller|video game controller
+VR headset|vr|oculus
+smart speaker|speaker
+bathroom scale|scale|scales
+airport scanner|airport security
+self-checkout|checkout
+store alarm|store exit
+laser tag gun|laser tag
+touch lamp|lamp
+sprinkler system|sprinkler|sprinklers
+trash can|bin
+pet feeder|feeder
+dog nose|dog
+cat's whiskers|cat|cat whiskers
+smart home|house|home
+jewelry store|store|shop
+pool|swimming pool
+bowling lane|bowling alley
+copy machine|copier|photocopier
+phone|fone|phon
+automatic door|otomatic door
+light|lite
+automatic faucet|automatic fosset|otomatic faucet
+watch|wach
+airplane|airplain|areoplane
+traffic light|traffic lite
+Xbox Kinect|xbox connect
+drone|droan
+elevator|elavater
+street light|street lite

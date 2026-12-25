@@ -369,6 +369,16 @@ William Shepherd|bill shepherd|shep shepherd
 David M. Brown|david brown|dave brown
 Michael Foale|mike foale
 Mary Helen Johnston|mary johnston
+Buzz Aldrin|buzz aldridge
+John Glenn|jon glen
+Alan Shepard|allen shepherd
+Christa McAuliffe|krista mcauliffe
+Buzz Lightyear|buzz lite year
+Christina Koch|christina cook|kristina koch
+Jessica Meir|jessica mayer
+Gene Cernan|jean cernan
+Kalpana Chawla|calpana chawla
+Eileen Collins|ilene collins|aileen collins
 
 [drop]
 robert r gilruth

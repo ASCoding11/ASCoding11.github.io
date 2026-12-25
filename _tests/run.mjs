@@ -53,6 +53,7 @@ async function once(browser, site, j, name) {
   clearTimeout(timer); await t.close(); return t;
 }
 
+process.on('SIGTERM', () => process.exit(143));   // (stopped from outside: say nothing more. Playwright would only close the browser, and every test left would "fail")
 const sound = {};   // --prove: the unbroken game has to pass the same test first
 const times = +opt.times || 1, queue = [], results = [], plain = await serve(), T0 = Date.now();
 for (let i = 0; i < times; i++) for (const j of jobs) queue.push({ ...j, run: i });

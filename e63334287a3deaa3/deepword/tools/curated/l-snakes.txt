@@ -145,8 +145,6 @@ sunbeam snake
 elephant trunk snake
 rinkhals
 
-[deep]
-
 [add]
 gumprechts green pit viper
 kanburi pit viper
@@ -246,7 +244,7 @@ western bush viper
 horned bush viper
 acuminate bush viper
 matildas horned viper
-mangrove pit viper|shore pit viper
+mangrove pit viper|shore pit viper|mangrove viper
 sumatran pit viper
 chinese green tree viper|stejnegers pit viper
 brown spotted pit viper
@@ -456,7 +454,7 @@ False water cobra|brazilian smooth snake
 # ---- rattlesnakes
 Southern Pacific rattlesnake
 Great Basin rattlesnake
-Arizona black rattlesnake
+Arizona black rattlesnake|black rattlesnake
 Grand Canyon rattlesnake
 Hopi rattlesnake
 Baja California rattlesnake
@@ -671,6 +669,15 @@ Anery kenyan sand boa
 Albino kenyan sand boa
 Snow kenyan sand boa
 Paradox kenyan sand boa
+adder|european viper|ader
+boa constrictor|constrictor
+anaconda|anicondo
+reticulated python|retic python
+Western diamondback rattlesnake|texas rattlesnake
+diamondback|diamond back rattler
+rattlesnake|rattle snak
+king cobra|king cobera
+python|pyton
 
 [drop]
 # Not names of a kind of snake: a word for most of the snake family tree, and a science word for a group the

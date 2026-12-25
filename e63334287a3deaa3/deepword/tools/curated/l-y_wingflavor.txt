@@ -477,6 +477,15 @@ tikka masala|tikka|chicken tikka masala
 cola|coke|coca cola
 black pepper|pepper|cracked pepper|cracked black pepper
 triple x|xxx|3x hot
+bbq|bqq|bbg
+hot|hott
+mild|miled|milde
+spicy|spicie
+honey|hony|hunny|hunney|honie
+plain|plane
+ranch|rach|ranh|rnch
+cajun|cagen|cajon|kajun
+jerk|jirk|jurk|jerck|jrek
 
 [drop]
 carolina reaper|carolina gold

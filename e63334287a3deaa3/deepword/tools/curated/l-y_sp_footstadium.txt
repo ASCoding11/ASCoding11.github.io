@@ -318,6 +318,36 @@ Riverfront Stadium|riverfront
 Veterans Stadium|the vet
 Hubert H. Humphrey Metrodome|hubert humphrey
 Meadowlands Sports Complex|meadowlands|the meadowlands
+MetLife Stadium|metlife feild|metlife field|giants stadium new jersey|metlife stadium new jersey
+SoFi Stadium|sofi field
+Lambeau Field|lambeau stadium|frozen tundra
+Arrowhead Stadium|arrowhead field
+Allegiant Stadium|allegiant field
+Levi's Stadium|49ers stadium|levis field
+Mercedes-Benz Stadium|mercedes stadium|falcons stadium|benz stadium|atlanta falcons stadium|mercedez stadium
+Gillette Stadium|patriots stadium|foxborough stadium|gillette field
+Rose Bowl|rose bole
+Soldier Field|chicago bears stadium
+Lincoln Financial Field|eagles stadium|lincoln field|philadelphia eagles stadium|lincoln stadium
+Hard Rock Stadium|hard rock field|miami dolphins stadium
+Lumen Field|seahawks stadium|lumen stadium|luman stadium
+Caesars Superdome|new orleans superdome|saints stadium|caesars dome
+Raymond James Stadium|buccaneers stadium|bucs stadium|ray james stadium|raymond james field|tampa bay stadium
+U.S. Bank Stadium|vikings stadium|minnesota vikings stadium|us bank field
+Acrisure Stadium|heinz stadium|steelers stadium|acrisure field
+Ford Field|lions stadium|detroit lions stadium
+State Farm Stadium|arizona cardinals stadium|state farm arena|state farm field
+Lucas Oil Stadium|colts stadium|lucas stadium|lucas oil field|indianapolis colts stadium
+M&T Bank Stadium|m and t stadium|baltimore ravens stadium|m and t bank field
+Empower Field at Mile High|empower stadium|denver broncos stadium|mile high field|empower mile high
+NRG Stadium|texans stadium|energy stadium|nrg field|houston texans stadium
+Highmark Stadium|new highmark stadium|highmark field
+Bank of America Stadium|panthers stadium|bofa stadium|boa stadium|bank of america field|carolina panthers stadium
+Paycor Stadium|bengals stadium|cincinnati bengals stadium|paycor field
+Huntington Bank Field|huntington field|huntington stadium
+Northwest Stadium|commanders stadium|fedex stadium|washington commanders stadium|northwest field
+Nissan Stadium|titans stadium|nissan field|tennessee titans stadium
+Cotton Bowl|goodyear cotton bowl
 
 [drop]
 avista stadium

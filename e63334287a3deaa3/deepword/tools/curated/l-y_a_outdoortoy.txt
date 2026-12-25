@@ -33,6 +33,34 @@ baseball bat
 tag
 hide-and-seek
 monkey bars
+Soccer
+--- 30
+Squirt gun
+pool
+baseball
+Capture the flag
+kickball
+dodgeball
+volleyball
+tennis
+hopscotch
+yo-yo
+Nerf blaster
+four square
+red rover
+duck duck goose
+badminton
+catch
+wiffle ball
+manhunt
+red light green light
+marbles
+spikeball
+horseshoes
+croquet
+golf
+cricket
+remote-control car
 
 [gem]
 Skip-It
@@ -46,12 +74,12 @@ Capture the flag
 Cops and robbers
 Hot potato
 Spud
-Ring around the rosie
+Ring around the rosie|ring a ring o roses|ring around the rosy
 London Bridge
-What's the time Mr Wolf
-Grandmother's footsteps
-British bulldog
-Octopus tag
+What's the time Mr Wolf|what time is it mr wolf|mr wolf
+Grandmother's footsteps|grandmas footsteps
+British bulldog|bulldog|bulldogs|bullrush
+Octopus tag|octopus
 Sharks and minnows
 Fishy fishy cross my ocean
 Blob tag
@@ -71,7 +99,7 @@ Water balloon fight
 Snowball fight
 Squirt gun|water gun
 Water pistol
-Nerf blaster|nerf gun
+Nerf blaster|nerf gun|nerf
 Water blaster
 Bubble sword
 Bubble solution
@@ -143,7 +171,7 @@ Box ball
 Four square ball
 Chinese handball
 Butts up
-Pig basketball
+Pig basketball|pig
 Around the world
 21
 Dunk tank
@@ -211,7 +239,7 @@ Toy boat
 Sand pail|pail
 Sandcastle
 Beach toys
-Toy dump truck
+Toy dump truck|dump truck
 Toy excavator|digger
 Toy bulldozer
 Toy tractor
@@ -245,7 +273,7 @@ Wobble bridge
 Balance board
 Wobble board
 Stepping stumps
-Ninja warrior course
+Ninja warrior course|ninja course|ninja warrior
 Tightrope
 Spinning cup
 Spinner bowl
@@ -254,7 +282,7 @@ Tube slide
 Wave slide
 Spiral slide
 Backyard playset
-Tree climbing
+Tree climbing|tree
 Lemonade stand
 Fairy garden
 Daisy chain
@@ -303,7 +331,7 @@ Rubber band plane
 Styrofoam plane
 Monster truck toy
 Dune buggy
-Toy car
+Toy car|cars
 Matchbox cars
 Hot Wheels
 Hot Wheels track
@@ -312,7 +340,7 @@ Marble run
 Ball run
 Water wall
 Toy kitchen outdoor|outdoor kitchen
-Army men
+Army men|toy soldiers|green army men
 Push toy
 Scooter board
 Skateboard ramp
@@ -385,7 +413,7 @@ Cross-country skis
 Snowshoes
 Ice skating
 Orienteering
-Nature walk
+Nature walk|hiking|hike
 Bird watching
 Geode kit
 Water torpedo
@@ -397,3 +425,72 @@ Toy sailboat
 Toy stroller
 Remote control helicopter
 Stargazing
+Cricket
+Hockey
+Quad bike|four wheeler|atv|kids quad bike
+Waveboard|wave board|caster board
+PlasmaCar|plasma car|wiggle car
+Paintball
+Pokémon GO|pokemon go|pokemon
+I spy|eye spy
+Foot race|race|racing|running race|races|running
+Kerby|curby|kerb ball
+Clapping games|pat a cake|patty cake|clapping game
+The Farmer in the Dell|farmer in the dell
+Red hands
+Kabaddi
+Kho kho
+Gilli danda|gulli danda
+Lagori|seven stones|pitthu
+Patintero
+Tumbang preso
+Stick|sticks
+Toy lightsaber|lightsaber|light saber
+Fetch|playing fetch|fetch with dog
+9 square in the air|nine square
+Crack the whip
+TV tag
+Elbow tag
+jump rope|skipping rope|jumping rope|skip rope|skipping
+sandbox|sand pit|sandpit|sand
+Frisbee|frisby|freesbee
+scooter|kick scooter
+bike|bycicle|riding bikes
+bubbles|blowing bubbles
+slide|little tikes slide
+sidewalk chalk|chock
+pogo stick|pogo
+roller skates|rollerblading|rollerskating|skates|roller skating|roller blading
+bounce house|jumpy house|inflatable bouncy castle
+tag|tig|it|chase|playing tag
+baseball bat|bat
+T-ball set|t ball|tee ball|tball|teeball
+giant Jenga|jenga
+washer toss|washers
+archery set|archery
+fishing pole|fishing|fishing rod
+RipStik|ripstick|rip stick
+Hopper ball|hoppity hop
+Velcro catch|velcro ball|velcro paddles
+foam glider|toy plane|toy planes
+sled|sledding|sledge
+bucket|bucket and spade|shovel and pail|bucket and shovel
+laser tag|lazer tag|laser guns
+yard Twister|twister
+freeze tag|stuck in the mud|frozen tag
+hose|garden hose|water hose
+climbing dome|dome climber
+BMX bike|bmx
+basketball hoop|hoop|basketball goal
+soccer goal|goal|goals
+foam sword|sword|toy sword
+mud pie|mud|playing in the mud
+leaf pile|leaves
+Power Wheels|barbie car|barbie jeep|kids car
+Cozy Coupe|little tikes car|little tikes
+Vortex football|vortex|turbo football
+toy lawn mower|lawn mower
+playhouse|little tikes house
+climbing rope|rope
+kite|flying a kite
+binoculars|binoculers

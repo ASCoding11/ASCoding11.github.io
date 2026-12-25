@@ -1,5 +1,5 @@
 list: y_g_egypt
-# Name a city or town in Egypt
+# Name a city, town or district in Egypt
 
 [said]
 Cairo
@@ -25,6 +25,27 @@ Siwa
 Minya
 Marsa Alam
 Edfu
+El Alamein
+Abu Simbel
+Fayoum
+Beni Suef
+Sohag
+Qena
+New Cairo
+Heliopolis
+Nasr City
+--- 30
+Maadi
+Zamalek
+El Gouna
+El Arish
+Karnak
+6th of October City
+Helwan
+Taba
+Nuweiba
+Amarna
+Saint Catherine
 
 [gem]
 Mersa Matruh
@@ -36,7 +57,6 @@ Esna
 [add]
 Thebes
 Hermopolis|Hermopolis Magna|El Ashmunein|Ashmunein
-Heracleopolis|Herakleopolis|Herakleopolis Magna|Ihnasya el Medina
 Elephantine
 Naukratis|Naucratis
 Sais|Sa el Hagar
@@ -54,34 +74,23 @@ Heracleion|Thonis
 Athribis|Tell Atrib
 Busiris|Abusir Bana
 Xois|Sakha
-Lycopolis
-Panopolis
-Tentyris
-Latopolis
-Apollinopolis Magna
-Syene
-Crocodilopolis|Shedet
-Arsinoe
 Karanis|Kom Aushim
 Tebtunis|Umm el Breigat
 Philadelphia|Kom el Kharaba el Kebir
 Soknopaiou Nesos|Dimeh|Dime
 Narmouthis|Medinet Madi
-Akhetaten
 Itjtawy
 Lisht|El Lisht
 Meidum|Maidum
 Taposiris Magna|Abusir el Arab
 Marea
 Berenice|Berenike
-Myos Hormos
 Clysma
 Fustat|Al Fustat
 Al Qata'i
 Al Askar
-Pi-Ramesses|Per-Ramesses|Qantir
+Pi-Ramesses|Per-Ramesses|Qantir|pi ramses|ramses
 Pithom|Tell el Maskhuta
-Tell el Dab'a
 Deir el Medina
 El Lahun|Kahun|Lahun
 Hawara
@@ -123,7 +132,7 @@ Manshiyat Naser
 Katameya|Qattamiya
 Rehab City|El Rehab
 Madinaty
-El Obour|Obour City
+El Obour|Obour City|al ubur
 New Heliopolis
 Hadayek October
 Haram|El Haram
@@ -175,11 +184,10 @@ Amreya|El Amreya|Al Amiriyah
 King Mariout
 Sidi Kerir
 Maamoura|El Maamoura
-Mit Rahina
 Wardan
 Gamasa
 Burullus|El Burullus
-Motobas
+Motobas|mutubas
 Ras Sudr|Ras Sedr
 Abu Zenima
 Abu Rudeis
@@ -219,7 +227,7 @@ New Tiba|New Taiba
 New Aswan
 New Akhmim
 New Fayoum|New Faiyum
-New Nubariya
+New Nubariya|an nubariyah
 New Mansoura
 New Ismailia
 East Port Said
@@ -237,100 +245,96 @@ El Usayrat
 El Dahar
 Zawiyet el Aryan
 Zawyet Razin
-Shibin el Kom
-Kafr el Zayat
-Meet Ghamr
-Minuf
-Quesna
-El Shohada
-Berket el Sab
-El Bagour
-Sers el Lyan
-Itay el Barud
-El Delengat
-Kom Hamada
-Abu Hommos
-Hosh Eisa
-Edku
-Wadi el Natrun
-El Khanka
-El Qanater el Khayreya
-Shebin el Qanater
-Toukh
-El Khosous
-Belbeis
-Faqous
+Shibin el Kom|shibin al kawm
+Kafr el Zayat|kafr az zayyat
+Minuf|munuf
+Quesna|quwaysina
+El Shohada|ash shuhada
+Berket el Sab|birkat as sab
+El Bagour|al bajur
+Sers el Lyan|sirs al layyanah
+Itay el Barud|itay al barud
+El Delengat|ad dilinjat
+Kom Hamada|kawm hamadah
+Abu Hommos|abu hummus
+Hosh Eisa|hawsh isa
+Edku|idku
+Wadi el Natrun|madinat wadi an natrun
+El Khanka|al khankah
+El Qanater el Khayreya|al qanatir al khayriyah
+Shebin el Qanater|shibin al qanatir
+Toukh|tukh
+El Khosous|al khusus
+Faqous|faqus
 Hehia
-Abu Kebir
-El Husseiniya
-El Salheya|Salhia
+Abu Kebir|abu kabir
+El Husseiniya|al husayniyah
+El Salheya|Salhia|as salihiyah al jadidah
 Kafr Saqr
-Minya el Qamh
-Diyarb Negm
+Minya el Qamh|minya al qamh
+Diyarb Negm|diyarb najm
 Awlad Saqr
-El Wasta
-Ehnasia
-Fashn
-Somosta
-Sennuris
-Tamiya
+El Wasta|al wasitah
+Ehnasia|ihnasiyah|ihnasya al madinah|heracleopolis|herakleopolis|herakleopolis magna|ihnasya el medina
+Fashn|al fashn
+Somosta|sumusta al waqf
+Sennuris|sinnuris
+Tamiya|tamiyah
 Itsa
-Ibsheway
-Youssef el Seddik
+Ibsheway|ibshaway
+Youssef el Seddik|yusuf as siddiq
 Samalut
-Maghagha
-Beni Mazar
+Maghagha|maghaghah
+Beni Mazar|bani mazar
 Abu Qurqas
-Deir Mawas
-Dairut
-El Qusiya
+Deir Mawas|dayr mawas
+Dairut|dayrut
+El Qusiya|al qusiyah
 Manfalut
 Abnub
-Abu Tig
-El Badari
-El Ghanayem
-Sodfa
+Abu Tig|abu tij
+El Badari|al badari
+El Ghanayem|al ghanayim
+Sodfa|sidfa
 Akhmim
 Girga
 Tahta
 Tima
-Gohayna
-El Maragha
-El Balyana
-Saqulta
-El Monshah
+Gohayna|juhaynah
+El Maragha|al maraghah
+El Balyana|al balyana
+Saqulta|saqultah
+El Monshah|al minshah
 Nag Hammadi
 Qus
 Qift
-Deshna
+Deshna|dishna
 Farshut
-Abu Tesht
-Naqada
-El Waqf
-El Tod
-El Bayadiya
-El Zeiniya
+Abu Tesht|abu tisht
+Naqada|naqadah
+El Waqf|al waqf
+El Tod|tud
+El Bayadiya|al bayadiyah
+El Zeiniya|az zayniyah qibli
 Daraw
-El Quseir
+El Quseir|al qusayr|myos hormos
 Shalateen
 Halaib
 Ras Gharib
 El Dabaa
-Sidi Barrani
-Sallum
-El Hamam
-Marsa Matrouh
-Bawiti
+Sidi Barrani|sidi barani
+Sallum|as sallum
+El Hamam|al hammam
+Bawiti|al bawiti
 Mut
 Kharga
 Dakhla
 Farafra
-Bahariya Oasis
 Baris
 Hadayek el Maadi
 Zahraa el Maadi
 Shubra Masr
-El Sahel
+El Sahel|as sahil
 El Sharabiya
 Hadayek Helwan
 El Nozha
@@ -374,8 +378,6 @@ Kubbaniya|El Kubbaniya
 Ballana
 Qustul
 Adindan
-Nubt
-Tell Basta
 Ptolemais Hermiou
 Behbeit el Hagar
 Tell el Yahudiya
@@ -383,16 +385,12 @@ Abu Mena
 Kellia
 Diospolis Parva|Hiw
 Sebennytos
-Paraetonium
-Rhakotis
 Letopolis
 Tell Hebua|Tjaru
 Thmuis
-Iunu
-Nasser City
 Shakshouk
 Qasr Qarun|Dionysias
-El Edwa
+El Edwa|al idwah
 Port Ghalib
 Hamata
 Wadi el Gemal
@@ -403,7 +401,7 @@ Tarabin
 Serabit el Khadim
 Masaid
 El Gorah|Gora
-Negaila|El Negaila
+Negaila|El Negaila|an najaylah
 Fuka
 Aghurmi
 Shali
@@ -418,3 +416,170 @@ Al Manakh|El Manakh
 Mahallet Marhoum
 Shubra el Namla
 Burg Migheizil
+Asyut|assiut|lycopolis
+Mersa Matruh|marsa matrouh|paraetonium
+Fayoum|al fayyum|crocodilopolis|shedet|arsinoe
+Beni Suef|bani suwayf
+Qena|qina
+El Alamein|al alamayn
+Nuweiba|nuwaybia
+Helwan|halwan
+Nasr City|nasser city
+Shubra El Kheima|shubra al khaymah
+Kafr El Sheikh|kafr ash shaykh
+Ain Sokhna|al ayn as sukhnah|ain sukhna
+Kharga|al kharjah|al kharijah
+Desouk|disuq
+Mit Ghamr|meet ghamr
+Bilbeis|belbeis
+Shalateen|shalatin
+Siwa|siwah
+Mahalla|al mahallah al kubra
+10th of Ramadan City|al ashir min ramadan
+Bahariya|bahariya oasis
+Farafra|qasr al farafirah
+Saint Catherine|sant katrina|santkatrina
+Sadat City|madinat as sadat
+New Bani Sewif City|bani suwayf al jadidah
+Amarna|akhetaten
+Aswan|syene
+Esna|latopolis
+Akhmim|panopolis
+Edfu|apollinopolis magna
+Dendera|tentyris
+Kom Ombo|nubt
+Bubastis|tell basta
+Avaris|tell el daba
+Heliopolis|iunu
+Memphis|mit rahina
+Alexandria|rhakotis
+Alexandria|alexandra
+Giza|geeza|gyza
+Abu Simbel|abu simble
+Saqqara|sakkara
+Mansoura|el mansoura
+El Gouna|gouna
+Minya|al minya|el minya
+Siwa|siwa oasis
+Beni Suef|beni sweif
+Amarna|tel el amarna|tell el amarna
+New Administrative Capital|new capital|the new capital
+Ain Sokhna|sokhna
+El Alamein|al alamein|alamein
+Mersa Matruh|matruh
+6th of October City|6th october|6 october|october city
+Ash-Shaykh Zāyid|sheikh zayed|el sheikh zayed|sheikh zayed city
+Cairo|kairo
+Alexandria|alexandra egypt
+Giza|gizah|geza|giz|gisa|gieza|ghiza|guiza
+Sharm El Sheikh|sharm el shake|charm el sheikh
+Port Said|port syed|port sade|port sayeed
+Suez|suiz|suze|seuz|suaz|suez city
+Hurghada|hurgarda|hergada|hurgadah
+Dahab|dahb
+Damietta|damiata
+Ismailia|ismaliya|ismalya
+Asyut|asuit|assuit
+Siwa|sewa|seewa
+Minya|al menya
+Edfu|idfu|edfoo|edfou
+Saqqara|sakara|saquara|saqara|sacara|sakarra|saccara|saqqarah
+El Alamein|el alemein|alamain|el alamain|al alamain|el almein
+Abu Simbel|abu symbel|abu simpel|abu simbal
+Zagazig|zagzig|zagazeeg|zagazik
+Fayoum|fayum|faiyoum|fayyum|al fayoum|el fayoum
+Beni Suef|bani suef|beni suif|bani sweif|beni souef
+Sohag|suhag|souhag|sohaj
+Qena|kena|quena
+Kom Ombo|kom ambo|com ombo|kom omboo
+
+[drop]
+assiut
+al wasitah
+al fayyum
+bani suwayf
+qina
+al alamayn
+nuwaybia
+halwan
+shubra al khaymah
+kafr ash shaykh
+al ayn as sukhnah
+ain sukhna
+al kharjah
+al kharijah
+disuq
+al khusus
+shibin al kawm
+idku
+abu kabir
+al ubur
+ibshaway
+sinnuris
+munuf
+maghaghah
+faqus
+bani mazar
+al fashn
+abu tij
+dayrut
+tamiyah
+al qusiyah
+minya al qamh
+al minshah
+al qanatir al khayriyah
+kafr az zayyat
+hawsh isa
+al khankah
+diyarb najm
+sirs al layyanah
+itay al barud
+juhaynah
+ash shuhada
+shibin al qanatir
+al ghanayim
+ad dilinjat
+al balyana
+quwaysina
+dishna
+ihnasiyah
+ihnasya al madinah
+al bajur
+abu hummus
+dayr mawas
+al badari
+kawm hamadah
+al maraghah
+tukh
+birkat as sab
+al husayniyah
+mutubas
+sidi barani
+al waqf
+saqultah
+tud
+sidfa
+naqadah
+al qusayr
+yusuf as siddiq
+al bayadiyah
+an najaylah
+abu tisht
+as sallum
+al bawiti
+shalatin
+siwah
+al mahallah al kubra
+al ashir min ramadan
+qasr al farafirah
+sant katrina
+madinat as sadat
+az zayniyah qibli
+madinat wadi an natrun
+an nubariyah
+sumusta al waqf
+as salihiyah al jadidah
+al hammam
+bani suwayf al jadidah
+al idwah
+as sahil

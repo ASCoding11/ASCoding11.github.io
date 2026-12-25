@@ -1,5 +1,5 @@
 // Nobody may end up where the fight cannot reach them: a person thrown about on a roof gets up on it, or is out. (Once, somebody who came to rest on the very
-// edge got up inside the building, 28 m down, and chapter 1 could not be finished.)
+// edge got up inside the building, 28 m down, and chapter 1 could not be finished; and somebody behind a building walked into its wall for ever.)
 //   node tests/stuck.js [how many]        PORT=... for another copy of the site
 const { chromium } = require('playwright');
 (async () => {
@@ -18,6 +18,9 @@ const { chromium } = require('playwright');
   // really thrown, from everywhere to everywhere
   const n = +process.argv[2] || 60, r = await p.evaluate(n => { const o = [], c = { up: 0, out: 0 }; let s = 7; const rnd = (a, b) => { s = (s * 16807) % 2147483647; return a + (b - a) * s / 2147483647; }; for (let i = 0; i < n; i += 6) { const l = []; for (let k = 0; k < 6; k++) { const m = man(k % 3 ? 'hand' : 'heavy', rnd(ar.x0, ar.x1), rnd(ar.z0, ar.z1)), a = rnd(0, 6.3), v = rnd(4, 15); m.throwBy(new THREE.Vector3(Math.sin(a) * v, rnd(1, 7), Math.cos(a) * v)); l.push(m); } run(900); l.forEach(m => { const w = lost(m) || (m.alive && !m.gone && m.rag ? 'still falling after 15 s' : ''); if (w) o.push(w); if (m.alive && !m.gone) c.up++; else c.out++; m.gone = true; }); run(1); } return { o, c }; }, n);
   say(!r.o.length, `${r.c.up + r.c.out} people thrown across the roof: ${r.c.up} got up on it, ${r.c.out} went over the edge` + (r.o.length ? ', lost: ' + r.o.length + ', ' + r.o[0] : ''));
+  // a storey stands in the middle of the roof (chapters 4 and 5): whoever is behind it finds the way round to you
+  const far = await p.evaluate(() => { const B = TL.W.addBox({ x: ar.x, z: ar.z, y0: ar.y, y1: ar.y + 12, hx: (ar.x1 - ar.x0) / 2 - 2.6, hz: (ar.z1 - ar.z0) / 2 - 2.6, yaw: 0, mat: 'brick' }), P = TL.G.player, o = []; for (const s of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const px = ar.x + s[0] * (B.hx + 1.3), pz = ar.z + s[1] * (B.hz + 1.3); P.b.place(px, ar.y, pz, 0); const m = man('hand', 2 * ar.x - px, 2 * ar.z - pz); let t = 0; for (; t < 14 && Math.hypot(m.pos.x - P.b.c.x, m.pos.z - P.b.c.z) > 4; t += 1 / 60) run(1); if (t >= 14) o.push('from ' + s + ' still ' + Math.hypot(m.pos.x - P.b.c.x, m.pos.z - P.b.c.z).toFixed(1) + ' m away'); m.gone = true; run(1); } B.off = B.nocol = true; return o; });
+  say(!far.length, 'whoever is behind the building on the roof comes round it' + (far.length ? ': ' + far.length + ' of 4 do not, ' + far[0] : ''));
   // and if somebody gets down there some other way, he is out, and the count goes on
   const down = await p.evaluate(() => { let k = 0; const off = TL.on('ko', () => k++), m = man('hand', ar.x, ar.z); m.pos.y = m.pp.y = 0; run(30); off(); const l = !m.alive && k === 1; m.gone = true; run(1); return l; }); say(down, 'whoever is far below the roof is out, and counted');
   await b.close(); console.log(bad ? 'BAD: ' + bad : 'all ok'); process.exitCode = bad ? 1 : 0;

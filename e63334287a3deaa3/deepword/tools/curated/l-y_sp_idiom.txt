@@ -35,6 +35,29 @@ neck and neck
 full court press
 go for the gold
 --- 30
+Game over
+Nice try
+Go big or go home
+Goal
+Game on
+No sweat
+Hall of fame
+bullseye
+hole in one
+rookie
+level playing field
+head start
+hit the ground running
+knockout
+ballpark figure
+Go the extra mile
+hit it out of the park
+on the ropes
+take one for the team
+good sport
+game plan
+sink or swim
+you win some you lose some
 
 [gem]
 a whole new ball game
@@ -60,7 +83,7 @@ Blindside|blindsided
 Blow out|blowout
 Box out
 Cheap shot
-Clutch
+Clutch|in the clutch
 Come out swinging
 Comeback kid
 Cross the finish line
@@ -69,7 +92,7 @@ Doubleheader
 Down and out
 Down the stretch
 Easy out
-Even the score
+Even the score|settle the score
 First string
 Flag on the play
 Foul play
@@ -77,31 +100,30 @@ Free agent
 Front office
 Game face
 Game on
-Game time decision
+Game time decision|its game time|game time
 Get in the game
 Get off the bench
 Go long
-Go to bat for someone|go to bat
+Go to bat for someone|go to bat|go to bat for
 Grand slam
 Grandstanding
 Hang up your boots|hang up the boots
 Hang up your gloves|hang up the gloves
 Hang up your skates
-Head start
+Head start|get a head start
 Heavy lifting
-Hit it out of the park
+Hit it out of the park|knocked it out of the park|hit one out of the park
 Home base
 Home court advantage
 Hot dog
 Hot hand
-In the clutch
 In the hunt
 In the zone
 In the ballpark
-It ain't over till the fat lady sings
+It ain't over till the fat lady sings|its not over till the fat lady sings
 Jump ball
 Keep score
-Keep your head in the game
+Keep your head in the game|head in the game|get your head in the game
 Kickoff meeting
 Know the score
 Last lap
@@ -117,12 +139,12 @@ Minor league
 Move the chains
 Move the ball forward
 No contest
-Not in the same league
+Not in the same league|in the same league
 Odds on favorite
 Off the bench
 Off the mark
 Off the hook
-On target
+On target|right on target
 On the ball
 On the bench
 On the board
@@ -142,7 +164,7 @@ Power play
 Punch drunk
 Put up your dukes
 Quarterbacking
-Rebound
+Rebound|on the rebound
 Ride the bench
 Right out of the gate
 Rookie mistake
@@ -160,7 +182,7 @@ Spectator sport
 Stay in your lane
 Step up your game
 Stick the landing
-Stumble at the last hurdle
+Stumble at the last hurdle|the final hurdle|final hurdle
 Fall at the first hurdle
 Take a dive
 Take a knee
@@ -192,7 +214,7 @@ Swing for the bleachers
 Rally cap
 Seventh inning stretch
 Bottom of the ninth
-Late innings
+Late innings|final inning|ninth inning
 Bases loaded
 Walk off win
 Can of corn
@@ -223,7 +245,7 @@ Carry the ball
 Down field
 Go for it on fourth down
 Red zone
-End zone
+End zone|in the end zone
 Two minute drill
 Two minute warning
 Hurry up offense
@@ -243,7 +265,7 @@ Over the moon
 Sick as a parrot
 Keep a clean sheet|clean sheet
 Kick into the long grass
-Kick into touch
+Kick into touch|kick it into touch|kicked into touch
 Dead rubber
 Skate where the puck is going
 Penalty box
@@ -257,11 +279,10 @@ Alley oop
 Pick and roll
 Give and go
 Shot clock
-Beat the buzzer
 From downtown
 Throw up a brick
 Posterize
-Dunk on
+Dunk on|dunked on
 Courtside seats
 Sixth man
 Starting lineup
@@ -302,7 +323,7 @@ Shadow boxing
 Out for the count
 Count out
 Knock out blow|knockout blow
-Technical knockout
+Technical knockout|tko
 Punching bag
 Pack a punch
 Rope a dope
@@ -336,14 +357,13 @@ Big game
 Endgame
 Long game
 Game of inches
-Play fair
 Play dirty
 Cry foul
 Throw the flag
 Sportsmanship
 Rematch
 Grudge match
-Tie breaker|tiebreaker
+Tie breaker|tiebreaker|tie|its a tie
 Tie goes to the runner
 Instant replay
 Upon further review
@@ -358,7 +378,7 @@ Color commentary
 Highlight reel
 Record breaking
 Podium finish
-Take your best shot
+Take your best shot|best shot|give it your best shot|give it a shot|take a shot|give it my best shot
 Shoot your shot
 Call your shot
 Pool shark
@@ -373,9 +393,7 @@ Subpar
 Above par
 On par
 Your serve
-Backhanded compliment
 Bounce back
-On the rebound
 Plain sailing
 Clear sailing
 Swim against the tide
@@ -411,3 +429,129 @@ Put your game face on
 Choke under pressure
 Ice in your veins
 On the comeback trail
+Off to a flying start|flying start|get off to a flying start
+At the drop of a hat|drop of a hat
+Goal line stand
+Game over
+Stay the course
+Stymied|stymie
+Reel it in|reel in|reeled in
+Out of your depth|in over your head|in deep water|out of my depth
+First past the post
+At the top of your game|top of your game|at the top of my game
+Double play
+Come to grips with|come to grips|get to grips|get to grips with
+Gold medal|win gold
+You miss 100 percent of the shots you don't take|you miss all the shots you dont take|you miss every shot you dont take
+Float like a butterfly sting like a bee|float like a butterfly
+Cut and thrust
+Nice shot|good shot|great shot
+Nice try|good try
+Nice catch|good catch|great catch
+Goal|goals|score a goal|scored a goal
+Go team
+Foul|foul ball
+You're out|out|yer out
+Safe at home|safe
+Home plate
+Hall of fame
+Break a record|record breaker|break the record|broke the record
+Fourth and goal|fourth and long|fourth down
+First down
+Field goal
+Assist
+Swish|nothing but swish
+Take the shot|shoot
+Ball hog|hog the ball|puck hog
+Baller|ballin|balling
+Hot streak|on a hot streak
+Hot shot|hotshot
+In it to win it
+Go big or go home
+Leave it on the field
+Give 110 percent|give 110|110 percent|give it 110 percent
+Anyone's game|its anyones game
+Match|perfect match
+In a league of their own|in a league of his own|in a league of its own|league of your own|a league of their own
+Run for your money|run for the money|give someone a run for their money|a run for your money
+Race to the finish|race to the finish line
+Slow and steady wins the race
+Walk it off
+Rub some dirt on it
+Shake it off
+Take a breather|breather
+Break a sweat|without breaking a sweat
+No sweat|dont sweat it
+Go the extra mile|extra mile|the extra mile
+Ace it|aced it
+Birdie
+Uppercut
+On fire|hes on fire|shes on fire
+In good shape|in shape|get in shape|tip top shape
+Flex|flex your muscles
+Get pumped|pumped up|pumped
+Your move|its your move
+Playing chess not checkers|chess not checkers|playing chess while they play checkers
+Hit and miss|hit or miss
+Halftime|half time
+Fourth quarter|in the fourth quarter
+Winner|winners
+home run|out of the park|homerun|hit a homer
+strike out|struck out|striking out|strikeout
+three strikes and you're out|strike three|3 strikes|3 strikes youre out|three strikes you are out
+cover your bases|cover all the bases|covering your bases
+curveball|threw me a curveball|curve ball|threw a curveball
+out of left field|left field
+ballpark figure|ballpark|ball park|ballpark estimate
+bat a thousand|batting 1000
+keep your eye on the ball|eye on the ball|keep your eyes on the ball
+a whole new ball game|whole new ball game|whole new ballgame|a whole new ballgame
+hands down|win hands down
+race against time|racing against the clock
+pull no punches|pull punches
+below the belt|hit below the belt
+in your corner|in my corner
+punch above your weight|punching above your weight
+the gloves are off|gloves off
+move the goalposts|goalposts|moving the goalposts|moving the goal posts|move the goal posts
+punt|drop back and punt|punt it
+there's no i in team|no i in team
+bench|benched|sit on the bench|warm the bench
+sidelined|from the sidelines|sidelines
+it's not cricket|not cricket
+hit for six|knocked for six
+take the bait|bait
+take the wind out of your sails|wind out of your sails
+know the ropes|learn the ropes|show me the ropes|learning the ropes
+tread water|treading water
+dive right in|dive in
+in at the deep end|jump in at the deep end|thrown in at the deep end
+skate on thin ice|skating on thin ice|walking on thin ice
+on your mark get set go|on your marks|ready set go|on your marks get set go|ready steady go
+behind the eight ball|behind the 8 ball
+you win some you lose some|win some lose some
+it's how you play the game|its not whether you win or lose its how you play the game
+goat|greatest of all time
+overtime|in overtime
+get back in the saddle|back in the saddle
+free rein|give free rein
+it's not over till it's over|it aint over til its over|its not over until its over|it aint over till its over
+swing and a miss|swing and miss
+mvp|most valuable player
+knockout|ko|k o
+winning streak|on a winning streak
+all in the same boat|in the same boat
+in the home stretch|on the home stretch
+big league|in the big leagues
+hole in one|hole in 1
+team player|teamwork
+hail mary|hale mary
+home run|nock it out of the park
+roll with the punches|roll with the punchs
+sticky wicket|sticky wickit
+level playing field|level playing feild
+buzzer beater|beat the buzzer
+fair play|play fair
+
+[drop]
+right up your alley

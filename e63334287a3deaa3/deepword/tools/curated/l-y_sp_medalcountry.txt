@@ -67,3 +67,15 @@ taiwan|chinese taipei
 West Indies Federation|british west indies|west indies
 Russia|russian olympic committee|olympic athletes from russia
 Great Britain|gb|gbr|team gb
+United States|u s of a|merica|states
+China|chna
+Japan|japn|jpan
+Germany|jermany
+Russia|rusha
+Spain|spane
+South Korea|korea south
+Norway|norwegia
+Switzerland|swissland|swiss
+Cuba|cooba|kuba
+Ethiopia|ithiopia
+Croatia|kroatia

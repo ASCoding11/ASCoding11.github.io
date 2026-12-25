@@ -99,6 +99,7 @@ Brussels|Bruxelles|Brussel|City of Brussels|brusels|brussles|brussells
 Putrajaya|putrajya
 # Montenegro: the constitution names Cetinje its Old Royal Capital; Podgorica is the capital and far bigger.
 Cetinje|cetinye|cetine
+# Palestine: Ramallah is where its government sits, and Gaza City, Hebron and Nablus have more people.
 # Left out on purpose: The Hague (the seat of government, but famously not the capital), Sejong (South Korea's
 # courts ruled that Seoul stays the capital), Aden and Port Sudan (wartime seats of government), Nusantara and
 # Egypt's New Administrative Capital (not the official capital yet), Bonn and every other former capital, and state
@@ -127,6 +128,11 @@ Palikir|palikeer|palikar
 Astana|akmola|tselinograd
 Abu Dhabi|abu dabhi
 Ngerulmud|ngerulmad|ngurulmud
+Canberra|kanberra
+Ottawa|otowa
+Beijing|beging
+New Delhi|new dheli
+Hanoi|anoi
 
 [show]
 # A better name to show for an answer: answer|Shown Name

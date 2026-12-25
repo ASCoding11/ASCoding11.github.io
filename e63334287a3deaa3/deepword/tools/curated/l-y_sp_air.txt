@@ -215,6 +215,11 @@ parasailing|parascending|parakiting|parasail
 ziplining|zip wire|flying fox|zip line
 hot air ballooning|hot air balloon|balloon rides
 trampoline|trampolines
+high jump|hi jump
+pole vault|pole volt
+gymnastics|jimnastics
+quidditch|quidich
+parkour|parcore
 
 [drop]
 acrobatics|aerobatics

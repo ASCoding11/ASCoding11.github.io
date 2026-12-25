@@ -508,6 +508,16 @@ hiker|hiking
 laptop|computer
 phone|iphone|android phone|android
 tractor|farmer|farmers
+phone|fone|phon
+compass|compus
+Waze|ways|wayz
+airplane|airplain|areoplane
+Uber|oober
+drone|droan
+watch|wach
+satellite|satalite
+Siri|siry
+taxi|taxy
 
 [drop]
 bat

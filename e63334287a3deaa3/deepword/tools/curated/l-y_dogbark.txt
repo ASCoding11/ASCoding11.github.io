@@ -60,6 +60,37 @@ Other dogs barking
 Guarding its yard
 UPS truck
 communicating
+Someone outside
+Police
+Instinct
+Toy
+Family
+Hunting
+On command
+Leash
+Fire truck
+Police car
+Train
+Pickup truck
+Lawn mower
+Jealous
+Fire
+senses danger
+Dinner time
+frustration
+Bee
+Snake
+Skunk
+Deer
+Phone ringing
+TV
+Music
+Bone
+Tired
+Left alone
+Protective
+The moon
+Ambulance
 
 [gem]
 Vacuum cleaner
@@ -203,7 +234,7 @@ wants to chase
 herding instinct
 hunting instinct
 prey drive
-breed trait
+breed trait|breed
 learned behavior
 rewarded for barking
 dreaming
@@ -218,16 +249,16 @@ too much energy
 lack of exercise|not enough exercise
 under stimulated
 teething
-storm coming
-senses danger|danger|threat|threatened|feels threatened|enemy
+storm coming|tornado|hurricane
+senses danger|danger|threat|threatened|feels threatened|enemy|suspicious person
 gas leak
 sadness|sad
 grief
-missing its owner
+missing its owner|missing you|misses its owner|misses you
 confused
 disoriented
 blind
-startled
+startled|shocked
 surprised|surprise
 defensive
 dominance
@@ -236,8 +267,8 @@ greeting its owner
 saying hello
 saying goodbye
 talking back
-communicating|communicate|communication|to talk|talking|talk|to be heard
-asking for help|help
+communicating|communicate|communication|to talk|talking|talk|to be heard|to communicate
+asking for help|help|needs help|wants help
 owner in danger|someone in trouble|timmy fell down the well
 someone fell
 child in the pool
@@ -269,7 +300,7 @@ cone of shame|dog cone
 dog boots|booties
 sweater
 raincoat
-delivery driver
+delivery driver|delivery person
 food delivery|DoorDash driver
 gunshots|gunfire
 hunters
@@ -408,3 +439,73 @@ Fireworks|firework
 Excited|exited|excitement
 Lonely|loneliness
 Vacuum cleaner|robot vacuum|roomba
+Police|cops|police officer
+Someone outside|someone is there|somebody outside|someone in the yard
+Intruder|prowler|bad guy|bad person|criminal
+Talking to another dog|talking to other dogs|barking back
+Family|family member
+Instinct|natural instinct|its nature|being a dog
+Herding|herding sheep
+Hunting
+On command|doing a trick
+Squeaky toy|its toy|lost toy|squeaky ball
+Kennel mate
+Has puppies|protecting its puppies|pregnant
+Fence|dog behind the fence
+Trick-or-treaters|halloween night
+Party|birthday party
+New baby
+Scratching at the door
+Night time|night
+Clown
+Monster
+Wants love|affection|wants to be petted
+Salesman|door to door salesman
+Uber Eats|doordash
+Earthquake
+Chain
+Doorbell|doorbell rang|doorbell rings|door bell|bell
+Wants to go outside|needs to go to the bathroom|has to go potty|needs a bathroom break|pee|poop
+Car|car driving by
+Protecting its family|protecting its owner|to protect you|protect its owner|protect its family|protecting territory
+Guarding its yard|guarding the house|protect the house|watchdog
+Bird|sees a bird
+Loud noise|hears a noise|a noise|heard a noise|loud sound
+Its own reflection|its reflection
+Thirsty|wants water|empty bowl
+Leash|time for a walk
+Greeting|to say hello
+Ball|wants the ball|throw the ball
+Wants attention|to get attention|wants a belly rub
+A leaf|leaf blowing
+Wants a treat|for a treat|snack|wants a snack
+Food|sees food|smells food|steak|meat
+Guarding food|defending food|someone took its bone|someone near its food
+Tied up|chained up|on a leash
+In a crate|in a cage|in a kennel|cage
+Stranger|sees a stranger
+Someone at the door|friend at the door
+Someone walking by|dog walker|passerby|people walking past|pedestrian
+Dog park|wants to go to the park|park
+Thunder|scared of thunder
+Cat|chasing a cat|kat
+Mailman|mail lady|usps
+Squirrel|saw a squirrel|squirl|skwirl
+Wants to play|play with me|to play
+Garage door|door opening
+UPS truck|package delivered
+Jogger|jogging|running
+Itchy|itch
+Tired|sleepy
+Rabbit|wabbit
+Happy|hapy
+Too hot|hot outside|heat
+Too cold|cold outside
+Trick-or-treaters|trick or treat
+Intruder|someone breaking in
+You came home|its owner
+Pizza delivery|pizza delivery guy
+Scared|terrified|fearful|spooked
+Hurt|in distress|distress
+Angry|upset|grumpy
+Siren|tornado siren

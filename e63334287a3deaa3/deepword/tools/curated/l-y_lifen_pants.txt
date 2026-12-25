@@ -492,6 +492,8 @@ Palazzo pants|palazzo|palazzos
 Harem pants|harem
 Yoga pants|yoga
 Camo pants|camo
+Parachute pants|parachoot pants
+Chinos|cheenos
 
 [drop]
 suspender jeans

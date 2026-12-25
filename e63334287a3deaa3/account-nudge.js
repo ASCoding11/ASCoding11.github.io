@@ -509,7 +509,7 @@
   function myName() {
     var u = SY.user;
     return cleanName(store('ol:name')) || cleanName(store('party:name')) ||
-      cleanName(((u && (u.displayName || u.email)) || '').split(/[\s@]/)[0]) || 'Player';
+      cleanName(((u && u.displayName) || '').split(/[\s@]/)[0]) || 'Player';   // never the email: other players see it
   }
   // The node as it should be now: every whitelisted key with a value, within the size caps.
   function buildNode(c) {

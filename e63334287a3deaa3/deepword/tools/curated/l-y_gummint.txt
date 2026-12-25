@@ -353,6 +353,8 @@ pep-o-mint|pep o mint life savers
 airwaves|airwave
 Ludens honey licorice|ludens honey
 charms blow pop|charms
+extra|xtra|ekstra
+vicks|vix|viks
 
 [drop]
 big red|big red soda

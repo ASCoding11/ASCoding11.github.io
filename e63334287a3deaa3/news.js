@@ -117,6 +117,139 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.38', title: 'Thereabouts: How to play, all in Spanish', kind: 'fix',
+     tags: ['Thereabouts'], items: [
+      'One paragraph of How to play was still in English when the game was in Spanish.']},
+    {date: '2026-12-25', version: '2.230.37', title: 'Slipstream: the menu is up much sooner on phones', kind: 'fix',
+     tags: ['Slipstream'], items: [
+      'The menu shows in about half the time on a slow phone, and the circuit gets ready behind it while you pick your race.',
+      'Press Start early and the race begins by itself the moment the circuit is ready.',
+      'A slow phone now races at the same speed as everyone else instead of in slow motion.',
+      'A paused race no longer keeps your phone busy.']},
+    {date: '2026-12-25', version: '2.230.36', title: 'Melon Merge: how to drop, in full', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'On phones the first tip shows whole in Spanish: drag to aim, lift your finger to drop.']},
+    {date: '2026-12-25', version: '2.230.35', title: 'Boostball: the menu in Spanish fits', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Training, Free play and Tutorial show their whole name on every phone, in Spanish too.']},
+    {date: '2026-12-25', version: '2.230.34', title: 'Yardstick: tidier answers', kind: 'fix',
+     tags: ['Yardstick'], items: [
+      'Your size and the real size each get their own line in the results on a phone, with the unit beside the number.',
+      'The fact after each round no longer says the height twice.']},
+    {date: '2026-12-25', version: '2.230.33', title: 'Rimshot: know what your baller is good at', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'Pick a baller and his two best skills show in words, on phones too.',
+      'On a computer the skill names on the cards are bigger, with a line that says what each one means.',
+      'On the smallest phones every baller fits on the screen.']},
+    {date: '2026-12-25', version: '2.230.32', title: 'Deepword: wrong answers are out', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'We read 50,000 of the answers in 2,000 questions and took out what doesn\'t fit: bays under "an ocean or a sea", birds under "sharp teeth", plays under "a novel" and thousands more.',
+      'Letter questions are stricter: "elephant" no longer counts as an animal with exactly seven letters.',
+      'Everyday answers some questions still refused now count, like The Matrix, Kurt Cobain and a wolf at the zoo.',
+      'About 260 answers that showed up cut off or garbled have their right names back.']},
+    {date: '2026-12-25', version: '2.230.31', title: 'Sudoku: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Sudoku'], items: [
+      'Open Statistics to choose whether your puzzles count on the Leaderboards. The switch was hidden before.',
+      'In Spanish, the Statistics card is fully translated and fits small phones.']},
+    {date: '2026-12-25', version: '2.230.30', title: 'Leaderboards open faster', kind: 'fix',
+     tags: ['Leaderboards'], items: [
+      'The leaderboards now open right away when you\'ve looked at them in the last few minutes, in every game and in the Back Room, with your own scores always up to date.']},
+    {date: '2026-12-25', version: '2.230.29', title: 'Offline mode takes less space', kind: 'fix',
+     tags: ['Offline'], items: [
+      'Games you play are still saved to work without internet, but the site now keeps to 300 MB on your device and clears out the ones you haven\'t opened for the longest.']},
+    {date: '2026-12-25', version: '2.230.28', title: 'Poopdle: pick Ranked or Unranked', kind: 'fix',
+     tags: ['Poopdle'], items: [
+      'Open Statistics to choose whether your games count on the Leaderboards. The switch was hidden before.']},
+    {date: '2026-12-25', version: '2.230.27', title: 'Mainstream is easier to read', kind: 'fix',
+     tags: ['Mainstream'], items: [
+      'On a computer the prompt, the answer box and the board are bigger, and the whole board fits on the screen with the Next button.',
+      'The ×1, ×2 and ×3 labels are larger and no longer sit on top of the river.']},
+    {date: '2026-12-25', version: '2.230.26', title: 'Your Google name stays private', kind: 'fix',
+     tags: ['Privacy'], items: [
+      'The name on your Google account is now locked away with your email the next time you play: other players only get your player name.',
+      'The privacy policy now says exactly what the games save and who can see it.']},
+    {date: '2026-12-25', version: '2.230.25', title: 'Football puzzles start again for everyone', kind: 'fix',
+     tags: ['Daily football puzzles'], items: [
+      'If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.']},
+    {date: '2026-12-25', version: '2.230.24', title: 'Dark Splash: keep your eyes on the hall', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'With your back to a wall or a pillar you now see what\'s coming, not a close-up of your own swimmer.']},
+    {date: '2026-12-25', version: '2.230.23', title: 'Marketplace: see where your money is', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A refund or a bank dispute now shows on the deal, for the buyer and the seller.',
+      'Report something you paid for and it goes straight to the site\'s owners.',
+      'Pressing Pay twice can\'t charge you twice.']},
+    {date: '2026-12-25', version: '2.230.22', title: 'Gridpop: see your rank right after a game', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.',
+      'The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.']},
+    {date: '2026-12-25', version: '2.230.21', title: 'Hotspot: nothing covers your keys any more', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.',
+      'The Leaderboard is now the trophy at the top, and the Ranked switch is in Statistics.']},
+    {date: '2026-12-25', version: '2.230.20', title: 'Backrooms Escape: into the maze much faster', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The menu opens in a few seconds on a slow phone, and its buttons work straight away.',
+      'Press Enter early and the run starts by itself as soon as your maze is ready, without the long freeze.',
+      'The entity and everything else move at the same speed on slow phones as on fast computers.',
+      'Pausing rests your phone instead of drawing the rooms behind the menu.']},
+    {date: '2026-12-25', version: '2.230.19', title: 'Melon Merge: your best score never goes down', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'Press Start over in a great run and its score still counts as your best.',
+      'A lower score can no longer replace it.']},
+    {date: '2026-12-25', version: '2.230.18', title: 'Hype Cycle Exchange: play the Daily even when class games are down', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'The Daily Challenge now opens even when the class games can\'t be reached, such as on a school network that blocks them. Before, all you got was a message.',
+      'If the class games are slow to connect, the start screen shows after 3 seconds, so you can play the Daily while you wait.',
+      'Join and Host now say when they aren\'t connected yet, and a class game you were in still opens by itself once it can.']},
+    {date: '2026-12-25', version: '2.230.17', title: 'Shell Crackers: faster on phones', kind: 'fix',
+     tags: ['Phones'], items: [
+      'The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.',
+      'The map is set out bit by bit, so the menu keeps answering while it loads.',
+      'Less work for your phone in every picture, and none at all while practice is paused.',
+      'Switching between Pretty and Fast no longer stops the match while the map changes.']},
+    {date: '2026-12-25', version: '2.230.16', title: 'Games tell you when your browser can\'t save', kind: 'fix',
+     items: [
+      'If your browser\'s storage is full or blocked, a short note at the top of the game says your progress isn\'t being saved, so you find out right away.']},
+    {date: '2026-12-25', version: '2.230.15', title: 'Battle Royale: the scrap count is clear in small windows', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Three-digit scrap no longer covers its picture when the game\'s window is small on a computer.']},
+    {date: '2026-12-25', version: '2.230.14', title: 'Golf Tour: tee off much sooner', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'On a slow phone the menu is up in about a third of the time, and you tee off about seven seconds sooner.',
+      'The next hole gets ready while you line up your shots, so walking to it no longer freezes the game.',
+      'Pausing rests your phone instead of drawing the course behind the menu.']},
+    {date: '2026-12-25', version: '2.230.13', title: 'Boostball: a clear view in the goal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The camera slides round the goalposts, so nothing hides your car when you defend.']},
+    {date: '2026-12-25', version: '2.230.12', title: 'Boostball: clearer to see, better to hear', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Name tags keep out of the ball\'s way and stop piling up.',
+      'A faraway ball gets a small marker, so you never lose it.',
+      'Sounds come from the side they happen on, and you can hear a rival driving up.',
+      'The crowd rises for shots and saves, and the last ten seconds tick down in red.',
+      'Change the volume from the pause menu on a computer.',
+      'Switching tabs pauses a match against bots and silences the engine.']},
+    {date: '2026-12-24', version: '2.230.11', title: 'Boostball online: matches that survive a bad signal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Everyone\'s clock now matches, so nobody gets away early at kickoff.',
+      'Lost your signal for a moment? You come back to the right score, ball and car.',
+      'Friends who join at the same moment are split onto two teams.',
+      'If the player running the match leaves, the bots and the ball carry on.',
+      'Bots in online rooms play as smart as Pro bots in practice.',
+      'Head-on clashes keep the ball in play online too.']},
+    {date: '2026-12-24', version: '2.230.10', title: 'Battle Royale: weapon names fit in small windows too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Crowbar and Shotgun now show in full in the hotbar, even when the game\'s window is small on a computer.']},
+    {date: '2026-12-24', version: '2.230.9', title: 'Deepword: 5,000 more right answers', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.',
+      '"An animal with exactly nine letters" now counts letters only, so "polar bear" is right.',
+      '13 questions have clearer wording, like "Name a brand or company known for a red logo".']},
+    {date: '2026-12-24', version: '2.230.8', title: 'Battle Royale: see where a shot came from', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Get hit and a red mark by the crosshair points to where the shot was fired. Below it means behind you.',
+      'A harder hit makes a wider mark, and up to four show at once when a fight gets crowded.']},
     {date: '2026-12-24', version: '2.230.7', title: 'Stringwatch: the night starts much sooner', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'On a slow phone the night starts in about two thirds of the time, with no long freeze while it loads.',

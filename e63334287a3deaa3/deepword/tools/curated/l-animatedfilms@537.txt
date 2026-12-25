@@ -65,9 +65,6 @@ tekkonkinkreet
 troll in central park
 the three caballeros
 
-[add]
-A Turtle's Tale: Sammy's Adventures
-
 [drop]
 # Through the filter only on a subtitle or nickname: the film's own title starts with another letter.
 # The Princess and the Frog, DuckTales the Movie, Mickey's Twice Upon a Christmas, Hotel Transylvania: Transformania
@@ -81,3 +78,5 @@ land before time 3
 evangelion 3.0+1.0
 my hero academia two heroes
 secret of nimh 2
+A Turtle's Tale: Sammy's Adventures
+barbie in the twelve dancing princesses

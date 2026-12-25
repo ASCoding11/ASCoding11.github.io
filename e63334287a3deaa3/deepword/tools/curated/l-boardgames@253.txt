@@ -28,11 +28,10 @@ cascadia
 camel up
 careers
 chinese chess
-
-[lure]
-
-[deep]
-# Nothing to write: Cash Flow, Crossbows and Catapults and the rest are deep because no said line names them.
+Charades
+Castle Panic
+Civilization
+Citadels
 
 [gem]
 # The Canadian flicking board, the South Asian one, the dice game of pushing your luck, the train robbery, the
@@ -46,6 +45,24 @@ cosmic encounter
 cartographers
 castles of burgundy
 
-[add]
-
 [drop]
+canasta
+conquian
+cassino
+calypso
+canfield
+cheat
+clock patience
+clabber
+coinche
+cinch
+cuarenta
+continental rummy
+contract rummy
+contract bridge
+chase the ace
+chinese poker
+calculation
+crazy eights
+chinchon
+sherlock holmes consulting detective

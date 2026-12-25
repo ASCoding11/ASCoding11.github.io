@@ -44,3 +44,6 @@ toshikoshi soba
 lentils
 vasilopita
 pickled herring
+
+[drop]
+witch hat cookies

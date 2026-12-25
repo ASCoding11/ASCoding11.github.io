@@ -379,6 +379,11 @@ Gift shop worker|gift shop
 Firefighter|crash rescue firefighter|aircraft rescue firefighter|airplane firefighter
 Flight attendant|attendant
 Baggage handler|baggage guy|luggage guy|baggage man
+Flight attendant|flite attendant
+Baggage claim|luggage claim
+Cashier|cashear
+Captain|capten
+Restaurant worker|restraunt worker
 
 [drop]
 Pilot|maritime pilot

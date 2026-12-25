@@ -89,3 +89,5 @@ dover|dovar|dovor|dovre
 montpelier|montpeleir
 phoenix|pheniox
 pierre|pier
+austin|ostin
+nashville|nashvil

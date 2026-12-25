@@ -235,6 +235,18 @@ atlanta|atlanta georgia
 denver|denver colorado
 houston|houston texas
 boston|boston ma|boston mass
+chicago|shicago
+houston|huston
+detroit|detriod
+kansas city|cansas city
+las vegas|las vages
+pittsburgh|pitsburg
+phoenix|pheonex|phoniex
+tampa|tampa florida
+san diego|san diego california
+st louis|st lewis
+charlotte|charlot|sharlotte
+cincinnati|sincinnati
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

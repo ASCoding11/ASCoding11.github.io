@@ -482,6 +482,19 @@ hemp|hemp seed
 the hulk|smoothie king hulk
 frosty|wendys frosty|chocolate frosty
 golden milk|tumeric|turmeric smoothie
+chocolate|choclet|shocolate
+berry|bery
+pineapple|pinaple
+peach|pech|peche
+orange|orang
+oreo|orio|orea|oero|orieo
+kiwi|kewi|kiwie|keewee|kiwy|kwi
+acai|acia|akai
+coffee|koffee|cofe
+kale|kail|cale|kael|kaile|kayle
+avocado|avacodo
+caramel|karamel
+birthday cake|bday cake
 
 [drop]
 coconut|coconut pineapple

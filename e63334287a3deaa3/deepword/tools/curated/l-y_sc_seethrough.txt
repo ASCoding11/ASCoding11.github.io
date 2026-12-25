@@ -431,3 +431,11 @@ overhead transparency|overhead projector sheet
 car window|tinted windows|tinted window
 clear folder|plastic folder
 plastic tube|tube|tubes
+water|wotter
+ice|ise
+door|dor
+vase|vaze
+ghost|gost|goast
+lens|lense|lenz
+light bulb|lite bulb
+diamond|dimand

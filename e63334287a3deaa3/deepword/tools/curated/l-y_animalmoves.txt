@@ -35,6 +35,37 @@ Wiggle
 Soar
 Sneak
 --- 30
+Scamper
+Dart
+Scuttle
+Bound
+Charge
+Race
+Chase
+Float
+Flap
+Hover
+Roll
+Bounce
+Swoop
+Shuffle
+Dance
+March
+Strut
+Migrate
+Tiptoe
+Wander
+Roam
+Paddle
+Stroll
+Drag
+Speed
+Squirm
+Wriggle
+Inch
+Spring
+Stampede
+Jog
 
 [gem]
 Lope
@@ -48,28 +79,23 @@ Skitter
 
 [add]
 Leap
-Hop along
 Bunny hop
-Pronking|stotting
+Pronking|stotting|stot
 Stott
-Bounce along
 Gallumph|galumph
 Lollop
 Lumbering
 Shamble
-Shuffle along
-Toddle along
-Waddle along
 Mince
 Trip
 Tittup
-Caper
+Caper|caper about
 Curvet
 Capriole
 Levade
 Piaffe
 Passage
-Pirouette
+Pirouette|pirouette around
 Half-pass
 Pace (gait)|ambling gait
 Single-foot
@@ -82,8 +108,6 @@ Extended trot
 Collected canter
 Hand gallop
 Full gallop
-Run away
-Bolt off
 Shy
 Spook
 Balk
@@ -95,29 +119,26 @@ Loiter
 Lag
 Straggle
 Follow the leader
-Stream
+Stream|stream past
 Trek
 Journey
 Travel
 Hike
-Tramp along
 Trundle
 Lurch
 Reel
 Careen
 Career
-Skitter about
 Scuttle sideways
 Sidestep
 Crab
 Back up
 Reverse
-Turn
-Pivot
-Wheel around
-Spiral
+Turn|turn around
+Pivot|pivot around
+Spiral|spiral up
 Corkscrew
-Loop
+Loop|loop along inchworm|loop like an inchworm
 Loop the loop
 Barrel roll
 Stoop (falcon)
@@ -125,12 +146,11 @@ Power dive
 Nose-dive
 Free fall
 Plummet
-Drop
+Drop|drop down
 Fall
 Descend
 Ascend
 Rise
-Climb up
 Lift off
 Thermal|ride thermals
 Kite
@@ -138,23 +158,16 @@ Kiting
 Ride the wind
 Dynamic soaring
 Flap-glide
-Flutter about
 Wing it
 Beat wings
 Whirr
-Zip about
-Zoom around
-Dart about
 Hawk (catch insects)
 Sally
 Sally forth
 Hover-fly
 Hang in the air
-Spin around
 Fledge
-Glide down
 Volplane
-Parachute down
 Balloon (spider)|ballooning
 Drift on silk
 Rappel
@@ -168,35 +181,16 @@ Bipedal walk|walk on two legs
 Leapfrog
 Ricochet
 Saltate|saltation
-Jump around
-Skip along
 Flounce
-Prance about
-Strut about
-Swagger about
 Bustle
-Scramble up
 Shimmy
 Shin up
 Drag
-Stampede off
-Charge at
-Rush at
-Lunge at
-Spring at
 Leap at
 Ambush
 Stalk prey
-Slink away
-Sneak up
-Creep up
-Tiptoe along
 Pussyfoot
-Sidle up
 Edge
-Inch along
-Inch forward
-Loop along (inchworm)|loop like an inchworm
 Ripple
 Undulating
 Concertina|concertina movement
@@ -205,23 +199,17 @@ Lateral undulation
 Serpentine
 Sidewinding
 Squiggle
-Wiggle along
 Jiggle
-Wobble along
 Flick
 Flip-flop
 Flounder
 Flail
 Thrash
-Splash about
-Splash around
 Wallow
-Roll over
-Roll around
 Dust-bathe|dust bath
 Mud-bathe
 Ball up|roll into a ball
-Duck
+Duck|duck under
 Dodge
 Swerve
 Veer
@@ -242,7 +230,6 @@ Jet-propel|jet propulsion
 Scull
 Fin along
 Row
-Paddle along
 Doggy paddle|dog paddle
 Tread water
 Dabble
@@ -257,37 +244,20 @@ Clip-clop
 Stamp
 Thud
 Pound
-Gallop off
-Canter along
-Trot off
-Wander off
 Roam free
-Rove about
-Range over
 Patrol
-Prowl around
-Circle around
-Spiral up
 Soar high
-Glide over
 Sweep
 Swish
 Swoosh
 Whoosh
-Fly by
 Flyby
-Swing along
 Glissade
-Slide down
 Toboggan|tobogganing
 Belly-slide
 Skate
-Slither along
 Slip away
-Slip by
 Steal away
-Scamper off
-Scurry away
 Scutter
 Scuddle
 Skelter
@@ -295,17 +265,11 @@ Helter-skelter
 Rocket
 Hurry
 Hasten
-Fly off
 Take wing
 Take flight
 Take to the air
 Take to the water
 Emerge
-Crawl out
-Wriggle through
-Slither through
-Burrow down
-Tunnel through
 Bore
 Drill
 Gnaw through
@@ -313,19 +277,13 @@ Plough|plow
 Rootle
 Snuffle
 Sniff around
-Nose around
 Scrabble
 Scratch
 Claw
-Paw at
-Dance
+Dance|dancing
 Waggle dance
 Courtship dance
-Nod along
 Herd together
-Swarm around
-Stream past
-Migrate south
 Disperse
 Scatter off
 Spread out
@@ -334,7 +292,6 @@ Converge
 Close in
 Pursue prey
 Give chase
-Run down
 Outrun
 Outpace
 Overtake
@@ -342,7 +299,6 @@ Trail
 Tail
 Shadow
 Escape from
-Run off
 Make off
 Head off
 Clear off
@@ -354,129 +310,32 @@ Hotfoot
 Make tracks
 Pelt
 Tear
-Fly along
-Zip past
-Bound away
-Bounce away
-Hop away
-Hop off
 Hopscotch
 Kangaroo hop
 Frog leap
 Jackrabbit
 Gazelle leap
-Sprint off
-Gallop away
-Fly away
-Swim away
-Crawl away
-Slither away
-Waddle off
-Totter along
-Teeter along
-Mosey along
-Amble along
-Saunter off
-Stroll along
-Meander along
-Plod along
-Trudge along
-Slog along
-Lumber along
-Trot along
-Lope along
-Jog along
-Run along
-Race along
-Dash off
-Dart off
-Scoot off
-Skip off
-Prance around
-Frolic about
-Romp around
-Gambol about
-Caper about
-Cavort about
 Leap about
-Hop about
-Jump about
-Flit about
-Flutter by
-Float by
-Drift by
-Glide by
-Sail by
-Swoop down
-Dive down
 Dive-bomb
-Swoop in
-Fly in
-Fly over
-Fly south
-Flap away
-Hover over
-Circle overhead
-Soar above
-Wheel overhead
-Stoop down
-Pounce on
-Spring up
-Jump up
 Leap up
-Climb down
-Clamber up
-Scale up
-Shinny up
-Swing down
-Drop down
-Slide in
-Swim upstream
 Leap upstream
-Swim downstream
 Glide through water
 Cruise
 Patrol the reef
-Hover in place
 Hang upside down
 Walk upside down
 Climb walls
 Scale walls
 Crawl on ceilings
 Wall-run
-Stride along
-March along
-Parade along
 Promenade
-Strut along
-Sashay along
-Swagger along
-Bound along
 Bounce along on the tail
 Pogo
 Sproing
 Boing
-Spring along
-Squirm along
-Writhe along
-Wriggle along
-Worm along
-Snake along
-Ooze along
-Slime along
 Glide on slime
-Creep along
-Crawl along
-Inch along slowly
-Shuffle off
-Hobble along
-Limp along
-Stagger along
 Stumble
 Trip over
-Tumble down
-Roll down
-Somersault forward
 Cartwheel
 Handspring
 Backflip
@@ -484,21 +343,12 @@ Front flip
 Twist in the air
 Corkscrew roll
 Death roll
-Spin in place
-Whirl around
-Twirl around
-Pirouette around
-Pivot around
-Turn around
 About-face
 Double back
 Backtrack
 Retrace
 Wind
-Zigzag along
-Weave through
 Thread through
-Slip through
 Pass through
 Burst through
 Crash through
@@ -506,29 +356,14 @@ Plow through
 Bulldoze
 Barge
 Muscle through
-Stomp through
 Tromp
 Clump
 Clunk along
 Galumph along
-Gallop through
-Splash through
-Wade through
 Ford
 Cross
-Swim across
-Fly across
 Leap across
-Jump across
-Hurdle over
-Vault over
-Scale over
-Climb over
-Crawl under
-Duck under
 Squeeze under
-Slip under
-Dive under
 Surface for air
 Come up for air
 Breach the surface
@@ -543,5 +378,141 @@ Swim against the current
 Hitchhike
 Hitch a ride
 Ride piggyback
-Cling on
-Hang on
+Moonwalk
+Shake
+Ramble
+Run|running|run away|run down|run off|run along
+Walk|walking
+Crawl|crawling|army crawl|belly crawl|krawl|crawl out|crawl away|crawl along|crawl under
+Jump|jumping|leaping|jump around|jump about|jump up|jump across
+Fly|flying|fli|fly by|fly off|fly along|fly away|fly in|fly over|fly south|fly across
+Swim|swimming|swim away|swim upstream|swim downstream|swim across
+Hop|hopping|hop along|hop away|hop off|hop about
+Slither|slithering|slither along|slither through|slither away
+Gallop|galloping|gallop off|gallop away|gallop through
+Climb|climbing|climb up|climb down|climb over
+Trot|trotting|trot off|trot along
+Waddle|waddling|waddle along|waddle off
+Glide|gliding|glide down|glide over|glide by
+Prowl|prowling|prowl around
+Swing|swinging|swing along|swing down
+Skip|skipping|skip along|skip off
+Sprint|sprinting|sprint off
+Pounce|pouncing|pounce on
+Creep|creeping|creep up|creep along
+Stomp|stomping|stomp through
+Dive|diving|dive down|dive under
+Dash|dashing|dash off
+Slide|sliding|slide down|slide in
+Scurry|scurrying|scurry away
+Dig|digging
+Prance|prancing|prance about|prance around
+Stalk|stalking
+Wiggle|wiggling|wiggle along
+Soar|soaring|soar above
+Sneak|sneaking|sneak up
+Lope|loping|lope along
+Canter|cantering|canter along
+Burrow|burrowing|burrow down
+Flutter|fluttering|flutter about|flutter by
+Scamper|scampering|scamper off
+Dart|darting|dart about|dart off
+Scuttle|scuttling
+Bound|bounding|bound away|bound along
+Stampede|stampeding|stampede off
+Plod|plodding|plod along
+Trudge|trudging|trudge along
+Shuffle|shuffling|shuffle along|shuffle off
+Wade|wading|wade through
+Float|floating|float by
+Drift|drifting|drift by
+Paddle|paddling|paddle along
+Hover|hovering|hover over|hover in place
+Swoop|swooping|swoop down|swoop in
+Flap|flapping|flap away
+Migrate|migrating|migrate south
+Roll|rolling|roll over|roll around|roll down
+Tumble|tumbling|tumble down
+Spin|spinning|spin around|spin in place
+Squirm|squirming|squirm along
+Wriggle|wriggling|wriggle through|wriggle along
+Writhe|writhing|writhe along
+Lunge|lunging|lunge at
+Bounce|bouncing|bounce along|bounce away
+Scramble|scrambling|scramble up
+Strut|strutting|strut about|strut along
+March|marching|march along
+Stroll|strolling|stroll along
+Roam|roaming
+Wander|wandering|wander off
+Graze|grazing
+Jog|jogging|jog along
+Limp|limping|limp along
+Stagger|staggering|stagger along
+Wobble|wobbling|wobble along
+Sway|swaying
+Chase|chasing
+Charge|charging|charge at
+Race|racing|race along
+Swarm|swarming|swarm around
+Speed|speeding
+Rush|rushing|rush at
+Toddle|toddle along
+Bolt|bolt off
+Tramp|tramp along
+Skitter|skitter about
+Wheel|wheel around|wheel overhead
+Zip|zip about|zip past
+Zoom|zoom around
+Parachute|parachute down
+Swagger|swagger about|swagger along
+Spring|spring at|spring up|spring along
+Slink|slink away
+Tiptoe|tiptoe along
+Sidle|sidle up
+Inch|inch along|inch forward|inch along slowly
+Splash|splash about|splash around|splash through
+Rove|rove about
+Range|range over
+Circle|circle around|circle overhead
+Slip|slip by|slip through|slip under
+Tunnel|tunnel through
+Nose|nose around
+Paw|paw at
+Nod|nod along
+Totter|totter along
+Teeter|teeter along
+Mosey|mosey along
+Amble|amble along
+Saunter|saunter off
+Meander|meander along
+Slog|slog along
+Lumber|lumber along
+Scoot|scoot off
+Frolic|frolic about
+Romp|romp around
+Gambol|gambol about
+Cavort|cavort about
+Flit|flit about
+Sail|sail by
+Stoop|stoop down
+Clamber|clamber up
+Scale|scale up|scale over
+Shinny|shinny up
+Stride|stride along
+Parade|parade along
+Sashay|sashay along
+Worm|worm along
+Snake|snake along
+Ooze|ooze along
+Slime|slime along
+Hobble|hobble along
+Somersault|somersault forward
+Whirl|whirl around
+Twirl|twirl around
+Zigzag|zigzag along
+Weave|weave through
+Hurdle|hurdle over
+Vault|vault over
+Cling|cling on
+Hang|hang on

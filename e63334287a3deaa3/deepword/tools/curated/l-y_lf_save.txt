@@ -549,6 +549,7 @@ Go to happy hour specials for food|happy hour
 Sell stuff on eBay|ebay|shop on ebay
 Goodwill|shop at goodwill|salvation army
 Skip dessert|no dessert
+Walk|wlak|wakl
 
 [drop]
 pirate nothing and use free apps

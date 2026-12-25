@@ -798,7 +798,7 @@ Saving Bikini Bottom: The Sandy Cheeks Movie|saving bikini bottom|sandy cheeks m
 PAW Patrol: The Mighty Movie|paw patrol the mighty movie|the mighty movie|paw patrol 2|paw patrol mighty movie
 PAW Patrol: The Dino Movie|paw patrol the dino movie|the dino movie|paw patrol 3|paw patrol dino movie
 Teenage Mutant Ninja Turtles: Mutant Mayhem|mutant mayhem|tmnt mutant mayhem|teenage mutant ninja turtles mutant mayhem|ninja turtles mutant mayhem|teenage mutant ninja turtles
-TMNT|tmnt movie
+TMNT|tmnt movie|tmtn
 Rise of the Teenage Mutant Ninja Turtles: The Movie|rise of the teenage mutant ninja turtles the movie|rise of the tmnt movie|rise of the tmnt
 Batman vs. Teenage Mutant Ninja Turtles|batman vs teenage mutant ninja turtles|batman vs tmnt
 The Loud House Movie|loud house movie|the loud house
@@ -2554,6 +2554,15 @@ soul|soul movie
 sing|sing 1
 the smurfs|smurf movie
 snow white|the seven dwarfs|seven dwarfs|the 7 dwarfs|7 dwarfs|7 dwarves
+toy story|toystorie
+turning red|turn red
+sleeping beauty|sleeping buety
+soul|sole
+sinbad|sinbad the sailor|legend of the seven seas
+spies in disguise|spy in disguise
+zootopia 2|zutopia 2
+101 dalmatians|a hundred and one dalmatians
+incredibles 2|incredables 2
 
 [drop]
 # The data half of this list was a batch of live-action history films (and one live-action Sonic film) filed under

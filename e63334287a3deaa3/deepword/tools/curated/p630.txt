@@ -112,3 +112,17 @@ panthers|detroit panthers
 eagles|st louis eagles
 colts|chicago colts
 hawks|st louis hawks|milwaukee hawks
+eagles|eagals
+bulls|buls
+jaguars|jacksonville jags
+bengals|bangles|bengles
+cubs|cubz|chicago cubbies
+cardinals|st louis cards
+rams|rames
+colts|indiana colts
+penguins|pittsburgh pens
+raptors|raptors toronto
+bucks|bux
+orioles|orielos|orioals|oriels|orielles
+diamondbacks|az diamondbacks
+rays|raes

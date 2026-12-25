@@ -90,3 +90,18 @@ test('Prompted: a tab that still has everything never saves a nearly empty plan 
   assert.deepEqual(JSON.parse(ls.o['prompted:v1']).essays.map(e => e.text), ['One more.', 'Two.', 'Three.']); assert.equal(ls.o['prompted:v1:unread'], '{"v":1,"essays":[{"id"');
 });
 test('Prompted: erase everything also erases a copy that could not be read', () => assert.match(src(P), /case 'erase':[\s\S]{0,260}removeItem\(KEY \+ ':unread'\)/));
+
+test('Quarry: a world that can not be read stays closed and untouched, and a list that can not be read is kept', () => {
+  const page = src('quarry/index.html'), a = page.indexOf('const store={'), cut = page.slice(a, page.indexOf('\n};', a) + 3), mem = new Map();
+  const localStorage = { getItem: k => (mem.has(k) ? mem.get(k) : null), setItem: (k, v) => { mem.set(k, String(v)); }, removeItem: k => { mem.delete(k); } };
+  const store = new Function('localStorage', cut + ';return store')(localStorage), good = '{"e":{},"p":[1,2,3,0,0],"hp":20}';
+  mem.set('quarry:w:ok', good); assert.equal(store.broken('w:ok'), false); assert.equal(store.broken('w:new'), false);   // a new world has nothing saved yet
+  for (const v of [good.slice(0, 20), '', '[]', '7', '"x"', 'null']) { mem.set('quarry:w:bad', v); assert.equal(store.broken('w:bad'), true, v); assert.equal(mem.get('quarry:w:bad'), v); }
+  mem.set('quarry:worlds', '[{"id":"a"'); assert.deepEqual(store.get('worlds', []), []); store.set('worlds', [{ id: 'b' }]);
+  assert.equal(mem.get('quarry:worlds:bak'), '[{"id":"a"'); assert.deepEqual(store.get('worlds', []), [{ id: 'b' }]);
+  mem.set('quarry:worlds', '[{'); store.get('worlds', []); assert.equal(mem.get('quarry:worlds:bak'), '[{"id":"a"');   // the first copy is the one worth having
+  const blocked = new Function('localStorage', cut + ';return store')({ getItem() { throw new Error('SecurityError'); }, setItem() { throw new Error('SecurityError'); } });
+  assert.equal(blocked.broken('w:ok'), false); assert.deepEqual(blocked.get('worlds', []), []);   // storage is off: a new world still opens
+  // the check comes before anything of the world is opened
+  const start = page.slice(page.indexOf('function startLocal(w){')); assert.ok(start.indexOf("store.broken('w:'+w.id)") > 0 && start.indexOf("store.broken('w:'+w.id)") < start.indexOf('beginWorld('));
+});

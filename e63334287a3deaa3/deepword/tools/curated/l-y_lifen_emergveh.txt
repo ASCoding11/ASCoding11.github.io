@@ -367,6 +367,10 @@ Police ATV|police quad
 Bike ambulance|ambulance bike
 Snowplow|snow plow truck
 Helicopter|chopper
+Boat|baot|bote
+Fire boat|fire bote
+Life flight|life flite
+Truck|truk
 
 [drop]
 unmarked police car

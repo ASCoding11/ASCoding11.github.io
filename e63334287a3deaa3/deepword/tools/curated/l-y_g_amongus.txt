@@ -275,3 +275,10 @@ bow tie|bow
 Dropship|rocket
 cheese|cheese hat
 emergency meeting|call a meeting|called meeting
+crewmate|crew member
+Electrical|electrical room
+sabotage|sabotauge|sabatoge|sabotoge
+ghost|goast
+Cyan|sian
+Admin|admin room
+security camera|security cams

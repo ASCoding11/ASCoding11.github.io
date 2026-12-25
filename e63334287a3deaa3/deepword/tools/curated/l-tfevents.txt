@@ -295,3 +295,4 @@ heptathlon|hepthalon|heptathalon
 200 meters|two hundred meters
 400 meters|four hundred meters
 800 meters|eight hundred meters
+high jump|hi jump

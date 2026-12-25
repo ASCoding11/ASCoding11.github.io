@@ -366,6 +366,15 @@ Shoebox|boxes of shoes
 Trash can|bins|dustbins
 Cheese slices|cheeses
 Acrobats|circus people
+Blocks|bloks
+Books|boks
+Cups|cpus
+Money|mony
+Wood|wodo|wod
+Rocks|roks
+Clothes|cloths
+Toys|tosy|tyos
+Cans|casn
 
 [drop]
 mailbox

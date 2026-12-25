@@ -370,6 +370,11 @@ jelly mould|jelly molds|jello pan
 stock pot|stock pots|big soup pot|stewpot
 soup pot|soup pan
 chip pan|chip pot|deep fat pan
+pot|pott|potte
+pan|pann
+cake pan|kake pan
+wok|wokk
+grill|gril|grll
 
 [drop]
 Boiler|water heater

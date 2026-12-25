@@ -43,3 +43,126 @@ panna cotta
 scallops
 grits
 halloumi
+
+[drop]
+acai banana
+akafuku mochi
+alaea salt
+balsamic garlic
+barley sugar
+bears garlic
+beet horseradish
+beetroot horseradish
+blue milk
+bolo bao
+buffalo cauliflower
+buffalo tofu
+burnt sugar
+butter paneer
+chickpea flour
+chilli paneer
+chilli squid
+chilli tofu
+choco banana
+cinnamon sugar
+coca cola vanilla
+coconut sugar
+coke zero sugar
+colby monterey jack
+cyclic salt
+date sugar
+deep fried banana
+demerara sugar
+edamame mochi
+egg pita
+espada com banana
+evil prince tofu
+falafel pita
+fat content of milk
+forbidden rice pudding
+frijoles con queso fresco
+general tsos tofu
+gochujang mayo
+golden milk
+gyro pita
+gyros pita
+health effects of salt
+hersheys zero sugar
+hot toffee banana
+hunan tofu
+jerusalem mixed grill pita
+kadhai paneer
+kakuni bao
+kalamaki pita
+keema naan
+kesar milk
+kimchi mayo
+kit kat banana
+kit kat tokyo banana
+kofta pita
+kokuto sugar
+kung pao scallops
+kung pao squid
+kung pao tofu
+lamb pita
+lindt lindor milk
+lindt lindor sea salt
+lindt sea salt
+liu bao
+manhattan clam chowder
+maple sugar
+mapo tofu
+matzah brie
+matzo brie
+melon milk
+mentai mayo
+mentaiko mayo
+miso nikomi udon
+mountain dew zero sugar
+non centrifugal cane sugar
+olive oil sea salt
+palm sugar
+pandan coconut
+peanut butter banana
+peanut butter marshmallow
+pepsi zero sugar
+peri peri mayo
+pink milk
+polo bao
+ritter sport nougat
+rocky road marshmallow
+rose milk
+sabich pita
+sakura mochi
+salted egg squid
+schnitzel in pita
+shakshuka in pita
+shawarma pita
+sheftalia pita
+snickers marshmallow
+souvlaki pita
+spilling salt
+sprite zero sugar
+sweet chilli tofu
+szechuan tofu
+taiwanese three cup squid
+tandoori mayo
+tandoori paneer
+tawa paneer
+thai pink milk
+three cup squid
+three cup tofu
+toffee banana
+tokyo banana
+tuna pita
+ube coconut
+uguisu mochi
+wasabi mayo
+watermelon milk
+why the sea is salt
+yaki udon
+yomogi mochi
+zunda mochi
+
+[add]
+Cream

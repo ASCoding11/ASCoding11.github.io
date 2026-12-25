@@ -1,5 +1,5 @@
 list: y_g_metalplaces
-# Name a place with gold, silver, iron, diamond or another metal or gem in its name
+# Name a place with a metal or gem in its name, like Golden Gate or Pearl Harbor
 
 [said]
 Golden Gate Bridge
@@ -30,6 +30,20 @@ Silverado
 Golden Triangle
 Coral Sea
 Leadville
+golden temple
+The Crystal Palace
+Golden Gate Park
+Emerald City
+--- 30
+Black Diamond
+Silver Dollar City
+Pearl City
+Ruby Falls
+Pearl
+silverstone
+steel city
+ruby
+golden state
 
 [gem]
 Golden Hinde
@@ -45,7 +59,7 @@ Golden Sands
 Gold Bar
 Gold Run
 Golden Isles
-Golden Pavilion|kinkaku ji|kinkakuji
+Golden Pavilion|kinkaku ji|kinkakuji|golden pavillion
 Golden Rock|kyaiktiyo
 Golden Horseshoe
 Golden Ears
@@ -80,10 +94,10 @@ Gold Reef City
 Goldsmiths
 Golders Green
 Goldhawk Road
-Silverstone
+Silverstone|silverstone circuit
 Silvertown
 Silverwood
-Silver Falls
+Silver Falls|silver falls state park
 Silver Legacy
 Silverwood Lake
 Silver Island
@@ -112,7 +126,6 @@ Diamondville
 Diamond Fork
 Diamond Bay
 Diamond Coast
-Diamond Head State Monument
 Copperbelt
 Copper Country
 Coppermine|coppermine river
@@ -184,7 +197,6 @@ Beryl
 Beryl Junction
 Amethyst Lake
 Silver Lake State Park
-Silver Falls State Park
 Golden Gate Strait
 Ruby Range
 Silver Peak Range
@@ -210,3 +222,35 @@ Iron Mountain Road
 Copper King Mansion
 Gold King Mine
 Silver King Mine
+Bronzeville|bronzeville chicago
+Leadenhall Market|leadenhall
+Leadenhall Street
+Golden State|the golden state
+Goldeneye|goldeneye jamaica|golden eye jamaica
+Brasstown
+Tungsten
+Silver Springs State Park|silver springs florida|silver springs park
+Golden Gate Bridge|golden gate san francisco
+Ivory Coast|cote d ivoire|cote divoire
+Golden Spike National Historical Park|golden spike
+golden temple|golden temple amritsar|harmandir sahib
+Pearl Harbor|pearl harbor national memorial|perl harbor
+Diamond Head|diamond head state monument
+Iron Bridge|ironbridge telford
+Jasper National Park|jasper alberta
+Swarovski Crystal Worlds|swarovski
+Quartz Hill|quartz
+Crystal Bridges|crystal bridges museum
+The Crystal Palace|cristal palace
+Diamond Bar|dimond bar california
+Goldsboro|goldsborough
+Copper Mountain|copper mtn
+Iron Mountain|iron mtn
+golden temple|golden tempel
+Golden Gate Park|golden gait park
+Silver City|silver sity|sliver city
+
+[drop]
+coppell
+improvement district no 12
+pearl harbor national memorial

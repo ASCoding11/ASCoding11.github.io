@@ -328,6 +328,12 @@ ender dragon|end dragon|enderdragon boss
 elder guardian|big guardian
 mooshroom|mushroom
 creaking|creeking
+creeper|kreeper
+pig|piggy
+phantom|fantom
+axolotl|acsolotl
+witch|wich
+slime|slim
 
 [drop]
 # Folded into the mob they are a kind of (see [add]): villager jobs, tropical fish patterns, babies.

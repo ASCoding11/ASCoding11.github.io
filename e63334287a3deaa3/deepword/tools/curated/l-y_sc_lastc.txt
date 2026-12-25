@@ -33,6 +33,10 @@ William Coolidge
 Arthur Compton
 Emmett Chappelle
 Jewel Plummer Cobb
+Noam Chomsky
+--- 30
+Arthur C. Clarke
+Ben Carson
 
 [gem]
 John Conway
@@ -46,81 +50,269 @@ Ole Kirk Christiansen
 
 [add]
 Walter Cannon
-Hans Clevers
+Hans Clevers|clevers
 Bram Cohen
 Ward Cunningham
-John Carmack
+John Carmack|carmack
 Danny Cohen
 Steve Crocker
-Ed Catmull
+Ed Catmull|catmull
 Joan Clarke
 Robert Corey
-Alexander Crum Brown
-John Charnley
+Alexander Crum Brown|alexander crum
+John Charnley|charnley
 Denton Cooley
-William Coley
+William Coley|coley
 Victor Chang
-John Cade
-Mary Whiton Calkins|mary calkins
-Raymond Cattell
-James McKeen Cattell
-Robert Cialdini
-Mihaly Csikszentmihalyi
+John Cade|cade
+Mary Whiton Calkins|mary calkins|calkins
+Raymond Cattell|cattell
+James McKeen Cattell|james cattell
+Robert Cialdini|cialdini
+Mihaly Csikszentmihalyi|csikszentmihalyi
 Mamie Phipps Clark|mamie clark
-Kenneth B Clark
-Leda Cosmides
-Kenneth Craik
+Kenneth B Clark|kenneth clark
+Leda Cosmides|cosmides
+Kenneth Craik|craik
 Fergus Craik
-Hadley Cantril
+Hadley Cantril|cantril
 Eugenie Clark
 Anna Botsford Comstock|anna comstock
-John Henry Comstock
+John Henry Comstock|john comstock|comstock
 Jule Charney
 Pafnuty Chebyshev|chebyshev
 Henri Cartan
 Paul Cohen
 Alain Connes
-Shiing Shen Chern|chern
+Shiing Shen Chern|chern|shiing chern
 Alberto Calderon
 Lennart Carleson
-Luigi Cremona
-Ernesto Cesaro
-Guido Castelnuovo
-Constantin Caratheodory
+Luigi Cremona|cremona
+Ernesto Cesaro|cesaro
+Guido Castelnuovo|castelnuovo
+Constantin Caratheodory|caratheodory
 Harald Cramer
 David Chudnovsky
 Gregory Chudnovsky
 Chen Jingrun
 Paul Chu
-Min Chueh Chang
-Giuseppe Cocconi
+Min Chueh Chang|min chang
+Giuseppe Cocconi|cocconi
 Frank Close
-Santiago Calatrava
+Santiago Calatrava|calatrava
 Peter Cooper
 Henry Cort
-William Congreve
-Thomas Crapper
-Charles Cretors
-Godtfred Kirk Christiansen
-Joshua Lionel Cowen
-Peter Cooper Hewitt
+William Congreve|congreve
+Thomas Crapper|crapper
+Charles Cretors|cretors
+Godtfred Kirk Christiansen|godtfred christiansen
+Joshua Lionel Cowen|joshua cowen|cowen
 Georges Claude
 Margaret Cavendish
-Rita Colwell
+Rita Colwell|colwell
 Ctesibius
-Aulus Cornelius Celsus|celsus
+Aulus Cornelius Celsus|celsus|aulus celsus
 Cleomedes
 Conon of Samos
 Columella
-Cai Lun
+Cai Lun|cai
 Nicholas of Cusa|cusanus
-Andrea Cesalpino
-Realdo Colombo
-Domenico Cotugno
+Andrea Cesalpino|cesalpino
+Realdo Colombo|colombo
+Domenico Cotugno|cotugno
 Charaka
-Charles Cagniard de la Tour
+Charles Cagniard de la Tour|cagniard
 Cesar Francois Cassini de Thury
-Jean Chappe d Auteroche
-Sallie Chisholm|penny chisholm
-Robert Cornelius
-Antoine Claudet
+Jean Chappe d Auteroche|jean chappe
+Sallie Chisholm|penny chisholm|chisholm
+Robert Cornelius|cornelius
+Antoine Claudet|claudet
+James Collip|collip|james bertram collip
+Frank Colton|colton|frank b colton
+Arthur Compton|Arthur Holly Compton|compton
+Allan Cormack|Allan McLeod Cormack|cormack
+John Conway|John Horton Conway|conway
+William Coolidge|William David Coolidge|coolidge
+George Carruthers|George Robert Carruthers|carruthers
+Gustave-Gaspard Coriolis|Gaspard-Gustave de Coriolis|coriolis
+Francis Crick|watson and crick
+Ben Carson|carson ben
+Annie Jump Cannon|annie cannon
+Jewel Plummer Cobb|jewel cobb
+Ole Kirk Christiansen|ole christiansen
+Edward Drinker Cope|edward cope
+André Frédéric Cournand|andré cournand
+Benoît Paul Émile Clapeyron|benoît clapeyron
+Michel Eugène Chevreul|michel chevreul
+Donald J. Cram|donald cram
+Edgar F. Codd|edgar codd
+Luigi Luca Cavalli-Sforza|luigi cavalli-sforza
+Heber Doust Curtis|heber curtis
+Fernando J. Corbató|fernando corbató
+Elwin Bruno Christoffel|elwin christoffel
+Axel Fredrik Cronstedt|axel cronstedt
+James W. Christy|james christy
+Mary L. Cleave|mary cleave
+Nancy J. Currie-Gregg|nancy currie-gregg
+Richard Christopher Carrington|richard carrington
+Jérôme Eugène Coggia|jérôme coggia
+Louis Paul Cailletet|louis cailletet
+Harold Scott MacDonald Coxeter|harold coxeter
+Marie Alfred Cornu|marie cornu
+Rudolf Jakob Camerarius|rudolf camerarius
+Edward Daniel Clarke|edward clarke
+Antonio José Cavanilles|antonio cavanilles
+Carl Alexander Clerck|carl clerck
+Seth Carlo Chandler|seth chandler
+Mary Agnes Chase|mary chase
+Carl Vilhelm Ludvig Charlier|carl charlier
+Philipp Jakob Cretzschmar|philipp cretzschmar
+Paul G. Comba|paul comba
+John George Children|john children
+Samuel T. Cohen|samuel cohen
+Karl Taylor Compton|karl compton
+Esther M. Conwell|esther conwell
+Gertrude Mary Cox|gertrude cox
+John Walter Christie|john christie
+Andrew Ainslie Common|andrew common
+Johann Baptist Cysat|johann cysat
+Edwin Foster Coddington|edwin coddington
+Sun-Yung Alice Chang|sun-yung chang
+Thomas Frederic Cheeseman|thomas cheeseman
+Joseph Bienaimé Caventou|joseph caventou
+Rainer Ludwig Claisen|rainer claisen
+Theodore Edward Cantor|theodore cantor
+Giuliana Luigia Evelina Mameli Calvino|giuliana calvino
+Carlo Alberto Castigliano|carlo castigliano
+Edred John Henry Corner|edred corner
+Archibald Scott Couper|archibald couper
+Philip Herbert Cowell|philip cowell
+Frederick Gardner Cottrell|frederick cottrell
+William Benjamin Carpenter|william carpenter
+John Merle Coulter|john coulter
+Herbert William Conn|herbert conn
+Robert L. Carroll|robert carroll
+Robert Hippolyte Chodat|robert chodat
+Robin M. Canup|robin canup
+Charles Étienne Louis Camus|charles camus
+Carlos Ulrrico Cesco|carlos cesco
+Orso Mario Corbino|orso corbino
+Josiah Latimer Clark|josiah clark
+Louis Bertrand Castel|louis castel
+John Burton Cleland|john cleland
+Henry Boardman Conover|henry conover
+François Fulgis Chevallier|françois chevallier
+Wesley A. Clark|wesley clark
+Thomas H. Cormen|thomas cormen
+María Andresa Casamayor|maría casamayor
+Josh A. Cassada|josh cassada
+Antoine Alphonse Chassepot|antoine chassepot
+Charles Baron Clarke|charles clarke
+William Thomas Calman|william calman
+Georg Ludwig Carius|georg carius
+Auguste André Thomas Cahours|auguste cahours
+Oronzio Gabriele Costa|oronzio costa
+Ana María Cuervo|ana cuervo
+Timothy Abbott Conrad|timothy conrad
+Doris Mable Cochran|doris cochran
+Susana López Charreton|susana charreton
+Susan Fenimore Cooper|susan cooper
+Moses Ashley Curtis|moses curtis
+Vincenzo Silvano Casulli|vincenzo casulli
+Alastair G. W. Cameron|alastair cameron
+Robert F. Christy|robert christy
+Elizabeth C. Crosby|elizabeth crosby
+Robert Augustus Chesebrough|robert chesebrough
+Thomas Russell Crampton|thomas crampton
+Edward Alfred Cowper|edward cowper
+Frederick Nutter Chasen|frederick chasen
+Thomas George Cowling|thomas cowling
+David D. Clark|david clark
+Mary Strong Clemens|mary clemens
+Isabel Clifton Cookson|isabel cookson
+Guy Stewart Callendar|guy callendar
+Samuel Hunter Christie|samuel christie
+James Key Caird|james caird
+Thomas Lincoln Casey|thomas casey
+Manuel Cardona Castro|manuel castro
+George F. Carrier|george carrier
+Hans R. Camenzind|hans camenzind
+George Henry Corliss|george corliss
+Maria Cibrario Cinquini|maria cinquini
+Frederick G. Creed|frederick creed
+George Ashley Campbell|george campbell
+Hugo Brandt Corstius|hugo corstius
+A. Grace Cook|grace cook
+Ana María López Colomé|ana colomé
+Ekaterina Georgiewna Czerniakowska|ekaterina czerniakowska
+Diva Diniz Corrêa|diva corrêa
+Francisco Salva Campillo|francisco campillo
+Charles Gordon Curtis|charles curtis
+William Cumberland Cruikshank|william cruikshank
+Vivienne Cassie Cooper|vivienne cooper
+Carmen Lelia Cristóbal|carmen cristóbal
+Elizabeth Jill Cowley|elizabeth cowley
+Florence Meier Chase|florence chase
+Edith Katherine Cash|edith cash
+William Francis Channing|william channing
+Teresa Ciceri Castiglioni|teresa castiglioni
+Sir John Carden, 6th Baronet|sir carden|carden
+Antonio Benedetto Carpano|antonio carpano
+Theodore Willard Case|theodore case
+Jeffrey Chuan Chu|jeffrey chu
+James Ambrose Cutting|james cutting
+Wallace H. Coulter|wallace coulter
+Joseph Constantine Carpue|joseph carpue
+Charles L. Coffin|charles coffin
+Cyril P. Callister|cyril callister
+Willard Ray Custer|willard custer
+Rebecca Lee Crumpler|crumpler
+Brian Cox|cox
+George Crum|crum
+Kalpana Chawla|chawla
+Christopher Cockerell|cockerell
+Stanley Cohen|cohen
+Steven Chu|chu
+Bartolomeo Cristofori|cristofori
+Alphonse Chapanis|chapanis
+Erwin Chargaff|chargaff
+Noam Chomsky|chomsky
+Alexa Canady|canady
+Roy Clay|clay
+John Cockcroft|cockcroft
+Jean-Antoine-Nicolas de Caritat de Condorcet|condorcet
+John Cocke|cocke
+Andrew Claude de la Cherois Crommelin|crommelin
+Leonard Cockayne|cockayne
+Paul Cockshott|cockshott
+Alfred Y. Cho|cho
+Alistair Cockburn|cockburn
+Marie Curie|mary curry
+Jacques Cousteau|jack cousteau
+Charles Coulomb|coloumb
+Irène Joliot-Curie|irene curry|irene currie
+Vint Cerf|vint surf
+Emmett Chappelle|emmet chapel|emmit chappell
+
+[drop]
+wang chong
+wang chuanfu
+zu chongzhi
+li chunfeng
+song ci
+eudoxus of cnidus
+hippocrates of chios
+callippus of cyzicus
+diocles of carystus
+andronicus of cyrrhus
+john eatton le conte
+louis le chatelier
+henry louis le chatelier
+emmanuel drake del castillo
+luis e miramontes cardenas
+arthur holly compton
+allan mcleod cormack
+john horton conway
+william david coolidge
+george robert carruthers
+gaspard gustave de coriolis

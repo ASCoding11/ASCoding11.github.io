@@ -29,6 +29,32 @@ Pismo Beach
 Ormond Beach
 Deerfield Beach
 Orange Beach
+Fort Myers Beach
+Jacksonville Beach
+Atlantic Beach
+Fort Walton Beach
+St. Pete Beach
+--- 30
+Clearwater Beach
+Venice Beach
+South Beach
+North Myrtle Beach
+Brighton Beach
+Carolina Beach
+Wrightsville Beach
+Rockaway Beach
+Bondi Beach
+Palm Beach Gardens
+Riviera Beach
+New Smyrna Beach
+Hallandale Beach
+Old Orchard Beach
+Hampton Beach
+Sunny Isles Beach
+Folly Beach
+Bethany Beach
+Imperial Beach
+North Miami Beach
 
 [gem]
 Cannon Beach
@@ -140,3 +166,36 @@ Blythedale Beach
 Umdloti Beach
 Marina Beach
 East Beach
+Vilano Beach|villano beach
+Daytona Beach|daytona
+Delray Beach|delray
+Pompano Beach|pompano
+Boynton Beach|boynton
+Pismo Beach|pismo
+Vero Beach|vero
+Rehoboth Beach|rehoboth
+Ormond Beach|ormond
+Myrtle Beach|myrtle
+West Palm Beach|west palm
+Panama City Beach|panama beach
+St. Pete Beach|st petersburg beach
+Bethells Beach|te henga
+Virginia Beach|va beach|vabeach
+West Palm Beach|w palm beach
+Panama City Beach|pcb
+Pompano Beach|pampona beach
+Rehoboth Beach|rehobeth
+Cannon Beach|canon beach|cannan beach|canyon beach|cannon beech
+Fort Myers Beach|fort meyers beach|ft meyers beach|fort myer beach|fort mires beach
+Flagler Beach|flager beach|flaglar beach|flagger beach|flagler beech
+Seal Beach|seals beach|seel beach|seal beech|seale beach
+Jacksonville Beach|jax beach|jacksonvile beach|jackson beach|jacksonville beech|jacksonvill beach
+
+[drop]
+te henga
+makena beach and golf resort
+myrtle beach pavilion
+wells beach station
+waterbeach abbey
+downtown long beach
+villano beach

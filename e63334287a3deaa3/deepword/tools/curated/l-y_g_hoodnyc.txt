@@ -196,6 +196,22 @@ Throgs Neck|throgs
 Sheepshead Bay|sheephead bay|sheepshead
 Gowanus|gowannus
 Canarsie|carnarsie
+Williamsburg|billyburg|wburg
+Coney Island|connie island
+Astoria|astoria queens|estoria
+Bedford-Stuyvesant|bedford sty|bedford stuy|stuyvesant
+DUMBO|dumbo brooklyn|down under the manhattan bridge overpass
+Long Island City|long island
+Jamaica|jamaica queens|jamacia queens
+Brighton Beach|brighton
+Flatbush|flatbush brooklyn
+Riverdale|riverdale bronx
+Fort Greene|ft greene|ft green
+Sunset Park|sunset
+Fordham|fordham road|fordum|fordham bronx
+Far Rockaway|far rock
+Canarsie|canarsy
+Sunnyside|sunnyside queens
 
 [drop]
 brooklyn gowanus and red hook

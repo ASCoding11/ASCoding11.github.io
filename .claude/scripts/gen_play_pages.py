@@ -3,8 +3,8 @@
 
 Writes play/index.html (the Games hub), play/<slug>/index.html (one page per game with its write-up) and
 play/img/<slug>.jpg (a copy of the game's 560 x 350 phone thumbnail, so the public pages never name the Back Room
-folder) and play/img/<slug>-1280.webp (a copy of its preview-1280.webp, for the big picture on a computer). Each game's Play button goes to its typed address, /<slug> (see 404.html), which opens the game on the
-home page. Rerun after editing games.json:  python3 .claude/scripts/gen_play_pages.py
+folder) and play/img/<slug>-1280.webp (a copy of its preview-1280.webp, for the big picture on a computer). Each game's Play button goes to /#play=<word>, where 404.html sends the game's typed address, so the
+home page opens the game without a "not found" answer on the way. Rerun after editing games.json:  python3 .claude/scripts/gen_play_pages.py
 Then make sure every /play/ address is in sitemap.xml and _routes.json (the script prints the list).
 
 The hub's search box and tabs are play/find.js. Each card carries what the search needs: data-also (the game's other
@@ -133,6 +133,17 @@ def hub_card(g, find):
     return card(g).replace('<a class="pg-card"', f'<a class="pg-card" data-also="{e(also)}" data-words="{e(w["words"])}"', 1)
 
 
+def play_words(games):
+    """The word after /#play= for each game: its slug, or the one 404.html turns an old name into."""
+    src = open(os.path.join(ROOT, '404.html'), encoding='utf-8').read()
+    go = set(' '.join(re.findall(r"'([^']*)'", re.search(r'var GO = \((.*?)\)\.split', src, re.S).group(1))).split())
+    old = dict(re.findall(r"'?([a-z0-9-]+)'?: '([a-z0-9-]+)'", re.search(r'var OLD = \{(.*?)\}', src, re.S).group(1)))
+    words = {g['slug']: old.get(g['slug'], g['slug']) for g in games}
+    lost = [s for s, w in words.items() if w not in go]
+    assert not lost, f'not in the GO list in 404.html: {lost}'
+    return words
+
+
 def card(g):
     return (f'    <a class="pg-card" href="/play/{g["slug"]}/"><img src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} screenshot" '
             f'width="560" height="350" loading="lazy"><div><h3>{e(g["name"])}</h3><p>{e(g["tag"])}</p></div></a>\n')
@@ -142,6 +153,7 @@ def main():
     games = json.load(open(os.path.join(PLAY, 'games.json')))
     odd = [g['slug'] for g in games if g['cat'] not in CATS]
     assert not odd, f'no such type in CATS: {odd}'
+    words = play_words(games)
     os.makedirs(os.path.join(PLAY, 'img'), exist_ok=True)
     for g in games:
         shutil.copyfile(os.path.join(BR, 'm', 'thumbs', g['folder'] + '.jpg'), os.path.join(PLAY, 'img', g['slug'] + '.jpg'))
@@ -192,7 +204,7 @@ def main():
     <h1>{e(g["name"])}</h1>
     <p class="intro">{e(g["tag"])}</p>
     <p class="pg-meta">Players: {e(g["players"])} · Free · Runs in the browser</p>
-    <div class="pg-actions"><a class="btn primary" href="/{g["slug"]}">Play {e(g["name"])}</a><a class="btn" href="/play/">All games</a></div>
+    <div class="pg-actions"><a class="btn primary" href="/#play={words[g["slug"]]}">Play {e(g["name"])}</a><a class="btn" href="/play/">All games</a></div>
     <picture><source media="(min-width:700px) and (hover:hover)" type="image/webp" srcset="/play/img/{g["slug"]}-1280.webp"><img class="pg-hero" src="/play/img/{g["slug"]}.jpg" alt="{e(g["name"])} gameplay screenshot" width="560" height="350"></picture>
   </header>
   <article class="pg-body">
@@ -206,7 +218,7 @@ def main():
     <h2>Tips</h2>
     <ul>
 ''' + ''.join(f'      <li>{e(s)}</li>\n' for s in g['tips']) + f'''    </ul>
-    <div class="pg-actions"><a class="btn primary" href="/{g["slug"]}">Play {e(g["name"])}</a></div>
+    <div class="pg-actions"><a class="btn primary" href="/#play={words[g["slug"]]}">Play {e(g["name"])}</a></div>
   </article>
   <h2 class="pg-cat">More games like this</h2>
   <div class="pg-grid">

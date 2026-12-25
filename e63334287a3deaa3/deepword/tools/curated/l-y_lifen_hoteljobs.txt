@@ -35,6 +35,63 @@ Tour guide
 Deckhand
 Baker
 --- 30
+Maintenance worker
+Repairman
+Electrician
+Plumber
+Engineer
+Gardener
+Barista
+Event planner
+Accountant
+Greeter
+Luggage handler
+Shuttle driver
+Parking attendant
+Personal trainer
+Yoga instructor
+Hairdresser
+Babysitter
+Activities director
+Navigator
+Ship's doctor
+Nurse
+Cabin steward
+Band member
+Piano player
+Comedian
+DJ
+Actor
+Photographer
+Cashier
+Bartender
+Butler
+Sous chef
+Room attendant
+Cruise ship crew
+Human resources manager
+Casino dealer
+Floor supervisor
+Spa worker
+Dance instructor
+Fitness instructor
+Driver
+Launderer
+Assistant manager
+Chauffeur
+Guest services agent
+Hotel worker
+Tennis coach
+Room cleaner
+Pool attendant
+Mechanic
+Custodian
+General manager
+Head chef
+Taxi driver
+Swim instructor
+IT technician
+Makeup artist
 
 [lure]
 Masseuse
@@ -54,8 +111,8 @@ Stage manager
 
 [add]
 Housekeeper|housekeeping
-Bartender
-Sommelier
+Bartender|barman|barmaid|bar staff|bar tender|bar man
+Sommelier|wine sommelier|wine steward
 Line cook
 Executive chef
 Head chef
@@ -84,7 +141,7 @@ Valet parker
 Bell attendant
 Luggage porter
 Guest relations manager
-Guest services agent
+Guest services agent|guest services|guest relations|customer service
 Guest experience manager
 Front office manager
 Rooms division manager
@@ -99,7 +156,7 @@ Food and beverage director
 Restaurant manager
 Bar manager
 Beverage manager
-Catering manager
+Catering manager|caterer|catering
 Wedding planner
 Wedding coordinator
 Spa manager
@@ -128,7 +185,6 @@ Steward|stewardess
 Chief steward
 Head waiter
 Maitre d'|maitre d
-Wine steward
 Food runner
 Server assistant
 Hostess
@@ -159,9 +215,9 @@ Groundskeeper
 Landscaper
 Pool technician
 Golf pro
-Golf caddie|caddie
+Golf caddie|caddie|golf caddy
 Tennis pro
-Tennis coach
+Tennis coach|tennis instructor
 Ski instructor
 Scuba instructor|dive instructor
 Dive master
@@ -172,10 +228,9 @@ Fishing guide
 Boat driver
 Ferry operator
 Tender operator
-Bus driver
+Bus driver|driver of the bus
 Courier
 Driver
-Doorman supervisor
 Switchboard operator
 Telephone operator
 Call center agent
@@ -213,7 +268,7 @@ Chief officer
 Third officer
 Master|ship's master
 Commodore
-Pilot (harbor)|harbor pilot
+Pilot (harbor)|harbor pilot|pilot
 Environmental officer
 Medical officer
 Ship's nurse
@@ -224,7 +279,6 @@ Doctor
 Chaplain
 Priest
 Wedding officiant
-Ship's photographer
 Videographer
 Social media manager
 Marketing coordinator
@@ -238,7 +292,7 @@ Boutique manager
 Duty-free sales associate
 Retail associate|sales associate
 Perfume salesperson
-Casino dealer|croupier
+Casino dealer|croupier|dealer|card dealer|casino worker
 Blackjack dealer
 Poker dealer
 Pit boss
@@ -248,15 +302,14 @@ Casino cashier
 Cage cashier
 Bingo host
 Game show host
-Emcee|master of ceremonies
-Host of the evening
+Emcee|master of ceremonies|mc
 Activities coordinator
 Activities staff
 Youth counselor
 Teen counselor
 Camp counselor
 Nanny
-Childcare worker
+Childcare worker|child care|childcare
 Teacher
 Tutor
 Lecturer|guest lecturer
@@ -335,7 +388,6 @@ Fitness manager
 Wellness coach
 Nutritionist
 Meditation teacher
-Life coach
 Hotel inspector
 Quality assurance manager
 Mystery shopper
@@ -362,13 +414,11 @@ Bellboy
 Bellgirl
 Page boy
 Lift attendant
-Escalator attendant
-Night clerk
 Night auditor supervisor
 Night housekeeper
 Cleaner
 Custodian
-Pest control technician|exterminator
+Pest control technician|exterminator|pest control
 Window cleaner
 Carpet cleaner
 Upholsterer
@@ -380,10 +430,8 @@ Mixologist
 Barback
 Cocktail waitress|cocktail server
 Bar porter
-Wine sommelier
 Beer sommelier|cicerone
 Tea sommelier
-Coffee roaster
 Juice bar attendant
 Smoothie maker
 Crepe maker
@@ -406,8 +454,6 @@ Loyalty manager
 Club lounge attendant
 Executive lounge host
 VIP host
-Hotel owner
-Hotel developer
 Franchise owner
 Area manager
 Regional manager
@@ -441,12 +487,9 @@ Incinerator operator
 Plumbing technician
 Refrigeration technician
 Elevator technician
-Painter (ship)|ship painter
 Deck painter
-Carpenter (ship)|ship carpenter
-Upholsterer (ship)
 Hairstylist
-Shoe shiner|shoeshine
+Shoe shiner|shoeshine|shoe shine attendant
 Personal shopper
 Tour operator
 Excursion coordinator
@@ -458,7 +501,6 @@ Kitchen helper|kitchen assistant
 Galley steward
 Galley cook
 Crew cook
-Crew mess attendant
 Crew manager
 Crew purser
 Human resources director
@@ -466,7 +508,6 @@ Ship's security officer
 Master-at-arms
 Bridge officer
 Captain's assistant
-Hotel general counsel|lawyer
 Event staff
 Party planner
 Balloon artist
@@ -489,10 +530,7 @@ Library attendant
 Ship's librarian|librarian
 Gift wrapper
 Newsstand clerk
-Pharmacy assistant
 Medical receptionist
-Laboratory technician
-X-ray technician
 Physical therapist
 Chiropractor
 Personal chef
@@ -506,7 +544,6 @@ Night porter supervisor
 Luggage storage attendant
 Coat check attendant|coat check girl
 Restroom attendant|washroom attendant
-Shoe shine attendant
 Laundry valet
 Valet manager
 Garage attendant
@@ -516,7 +553,7 @@ Hotel shuttle dispatcher|dispatcher
 Airport representative|airport rep
 Holiday rep|resort rep
 Animator (resort)|resort animator
-Entertainment manager
+Entertainment manager|entertainment director
 Entertainment host
 Sports host
 Pool games host
@@ -535,33 +572,26 @@ Pastry cook
 Baker's assistant
 Breakfast chef
 Room attendant supervisor
-Floor supervisor
+Floor supervisor|supervisor
 Floor manager
 Linen room supervisor
 Uniform attendant
 Seamster
-Cobbler
-Mechanic
+Mechanic|ship mechanic
 Engine mechanic
 Marine engineer
-Naval architect
-Ship's electrician
-Ship's plumber
 Fire officer|firefighter
 Fire patrolman
 Rescue boat crew
 Lifeboat commander
 Mooring crew
-Deck hand supervisor
 Cargo officer
-Provisions master
 Provision master
 Food storekeeper
 Bar storekeeper
 Hotel storekeeper
 Hotel accountant
 Night cashier
-Cashier clerk
 Revenue analyst
 Sales coordinator
 Group sales manager
@@ -599,9 +629,6 @@ Pyrotechnician
 Special effects technician
 Fly operator
 Ship broadcast technician
-TV host
-Radio host
-Newsletter writer
 Photographer's assistant
 Photo lab technician
 Event photographer
@@ -624,7 +651,6 @@ Horse riding guide
 Safari guide
 Game ranger
 Tracker
-Boat captain
 Yacht crew
 Marina attendant
 Dock hand|dockhand
@@ -642,9 +668,6 @@ Ice cream scooper
 Candy shop clerk
 Wine bar host
 Wine cellar master|cellar master
-Cigar sommelier
-Cigar roller
-Humidor attendant
 Tea server
 Tea master
 Afternoon tea server
@@ -655,3 +678,67 @@ Room service chef
 Night cook
 Night chef
 Night baker
+Receptionist|front desk clerk|front desk agent|front desk person|front desk staff|front desk lady|reception
+Launderer|laundry|laundry person|laundry staff
+Captain|ship captain|skipper|cruise captain|ships captain|cruise ship captain|boat captain|captain of the ship
+Cruise ship crew|crew|crew member|crewman|ship crew|crewmate
+Chief engineer|ship engineer
+Deck officer|officer
+Cabin steward|cabin boy|cabin crew
+Band member|band|the band
+Entertainer|performer|entertainment
+Activities director|activity director|activities
+Tour guide|tour director
+Pool attendant|pool boy
+Esthetician|beautician|facialist
+Ship's doctor|ship doctor|medic
+Gift shop clerk|shop assistant|shop worker|gift shop
+Sales manager|sales
+Human resources manager|hr|human resources
+Event coordinator|event manager|events manager
+Reservation agent|reservations
+Kids' club counselor|kids club worker
+IT technician|it|it guy|tech support
+Dancer|ballroom dancer
+Character performer|mickey mouse
+Coat checker|coat check
+Buffet attendant|buffet server
+Kitchen porter|kitchen staff|kitchen worker
+Waiter|food server|wait staff
+Manager|boss
+Hotel worker|staff|worker|hotel staff
+Night manager|night clerk
+Electrician|ships electrician
+Plumber|ships plumber
+Photographer|ships photographer
+Owner|hotel owner
+Lifeguard|life guard|lifeguards
+Maid|maids|cleaning staff|cleaning person
+Chef|chefs
+Pool cleaner|pool guy
+Security guard|guard
+Masseuse|massage|massage person
+Gardener|gardening
+Bellhop|bell hop|luggage boy
+Navigator|navigation
+Repairman|repair man|repair guy
+Hairdresser|hair dresser
+Musician|musicians|music performer
+Sailor|sailors
+Singer|singers
+Luggage handler|luggage man|luggage carrier|bag carrier|baggage man
+Valet|valet driver
+Janitor|cleaners
+Personal trainer|gym trainer
+Maid|miad|mayd
+Chef|shef|chfe
+Captain|capten
+Owner|oner
+Host|hsot
+Cigar roller
+Cigar sommelier
+Humidor attendant
+
+[drop]
+ships captain
+cruise ship captain

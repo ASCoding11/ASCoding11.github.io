@@ -67,9 +67,6 @@ silat
 Chess boxing
 Oil wrestling
 
-[deep]
-# (every hand-written answer of weight 3 to 5 is on the said list)
-
 [add]
 brazilian jiu jitsu|bjj
 japanese jujutsu|jujitsu
@@ -648,7 +645,6 @@ Fut sao wing chun
 Bak hok pai
 White crane kung fu
 Shaolin five animals
-Tiger crane paired form
 Southern mantis
 Chow gar
 Chu gar

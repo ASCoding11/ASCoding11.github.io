@@ -35,6 +35,47 @@ Turf Moor
 The Oval
 Hill Dickinson Stadium
 --- 30
+Highbury
+Edgbaston
+Headingley
+Hillsborough Stadium
+Bramall Lane
+Loftus Road
+Carrow Road
+City Ground
+Brighton Community Stadium
+The Hawthorns
+Pride Park Stadium
+Riverside Stadium
+St Andrew's
+Dean Court
+Vicarage Road
+Tynecastle Park
+Easter Road
+Pittodrie
+Gtech Community Stadium
+Ashton Gate Stadium
+Fratton Park
+Liberty Stadium
+Britannia Stadium
+Boleyn Ground
+Centre Court
+DW Stadium
+The O2 Arena
+The Den
+Ewood Park
+All England Club
+Trent Bridge
+Cardiff Arms Park
+Stadium MK
+Toughsheet Community Stadium
+MKM Stadium
+Coventry Building Society Arena
+Home Park
+Maine Road
+Deepdale
+Rose Bowl
+Old Trafford Cricket Ground
 
 [gem]
 The New Lawn
@@ -47,9 +88,8 @@ Windsor Park
 Cardiff City Stadium
 
 [add]
-Cherry Red Records Stadium
 Rodney Parade
-DW Stadium|JJB Stadium|Brick Community Stadium
+DW Stadium|JJB Stadium|Brick Community Stadium|wigan stadium
 Totally Wicked Stadium|Langtree Park
 Mend-A-Hose Jungle|Wheldon Road
 Be Well Support Stadium
@@ -67,18 +107,17 @@ gayfield park|Gayfield
 ochilview park|Ochilview
 Central Park Cowdenbeath
 Westfield Stadium
-Scotstoun Stadium
+Scotstoun Stadium|scotstoun
 Kingspan Stadium|Ravenhill
 The Oval Belfast
 Ferney Park
 Brandywell Stadium|Ryan McBride Brandywell
-St Tiernach's Park
 Brewster Park
 Owenbeg
 Kingston Park
 Welford Road
 Franklin's Gardens
-Kingsholm
+Kingsholm|kingsholm stadium
 The Rec
 Gallagher Stadium
 StoneX Stadium|Allianz Park
@@ -109,7 +148,6 @@ Wilderspool
 Naughton Park
 Hilton Park Leigh
 Bower Fold
-The Dell Southampton
 EBB Stadium
 Borough Sports Ground
 Rose Lane
@@ -137,8 +175,6 @@ Grosvenor Vale
 Honeycroft
 Park View Road
 Cold Blow Lane
-Upton Park
-Crystal Palace Athletics Stadium
 Harringay Stadium
 Walthamstow Stadium
 Romford Greyhound Stadium
@@ -158,7 +194,7 @@ Foxhall Stadium
 Adrian Flux Arena
 East of England Arena
 Wimborne Road
-Blunsdon Stadium
+Blunsdon Stadium|abbey stadium swindon
 Arlington Stadium
 Rye House Stadium
 Armadale Stadium
@@ -179,7 +215,7 @@ Mannofield
 Titwood
 Stormont Cricket Ground
 Hove
-All England Club|All England Lawn Tennis Club
+All England Club|All England Lawn Tennis Club|wimbledon
 Centre Court
 No. 1 Court
 Devonshire Park
@@ -191,7 +227,6 @@ gateshead international stadium|Gateshead Stadium
 Cardiff International Sports Stadium
 Leckwith Stadium
 Grangemouth Stadium
-Scotstoun
 Christie Park
 Victory Park
 Mill Farm
@@ -200,12 +235,11 @@ Maes Tegid
 Deeside Stadium
 Bryntirion Park
 Cyncoed
-Bridge Meadow
+Bridge Meadow|bridge meadow stadium
 Pontypool Park
 Pandy Park
 Spytty Park
 Gay Meadow
-Croud Meadow
 New Bucks Head
 Fellows Park
 Highfield Road
@@ -224,7 +258,7 @@ Hartsdown Park
 Cheriton Road
 Kingsmead Stadium
 Iffley Road
-Gtech Community Stadium|Gtech
+Gtech Community Stadium|Gtech|brentford community stadium|brentford stadium
 oval|Kennington Oval
 abbey stadium|Cledara Abbey Stadium
 colchester community stadium|JobServe Community Stadium
@@ -328,7 +362,6 @@ Craik Park
 Hillheads Park
 Leicester Road Stadium
 Coles Park
-Abbey Stadium Swindon
 Riada Stadium
 Dixon Park
 Clandeboye Park
@@ -357,14 +390,10 @@ Somervell Park
 Glenafton Park
 Newlandsfield
 New Central Park
-Bridge Meadow Stadium
-Kingsholm Stadium
-Twickenham Stoop Stadium
-Stoop
+Stoop|twickenham stoop stadium|twickenham stoop
 Rectory Field
 Old Deer Park
 Richmond Athletic Ground
-Memorial Ground
 Coundon Road
 Goldington Road
 Heywood Road
@@ -432,3 +461,85 @@ Sealand Road
 The Nest
 Old Showground
 Boothferry Park
+Old Trafford Cricket Ground|emirates old trafford|lancashire cricket ground
+County Ground Bristol|bristol county ground
+Emirates Stadium|arsenal stadium|arsenals stadium
+Twickenham|twickenham stadium|twickers
+Ibrox Stadium|ibrox park|rangers stadium
+Pittodrie|pittodrie stadium
+Headingley|headingley cricket ground|headingley rugby stadium|headingley stadium
+Loftus Road|kiyan prince foundation stadium|qpr stadium
+Boleyn Ground|upton park
+New Meadow|croud meadow
+The Dell|the dell southampton
+King Power Stadium|leicester city stadium|leicester stadium|king power|walkers stadium
+Plough Lane|cherry red records stadium|afc wimbledon stadium
+Crystal Palace National Sports Centre|crystal palace athletics stadium
+Memorial Stadium|memorial ground
+Tottenham Hotspur Stadium|spurs stadium|tottenham stadium|new white hart lane
+Etihad Stadium|man city stadium|manchester city stadium
+Old Trafford|manchester united stadium|man united stadium|man utd stadium
+Hill Dickinson Stadium|hill dickinson|bramley moore dock|bramley moore dock stadium
+Celtic Park|parkhead
+Principality Stadium|principality|cardiff stadium
+London Stadium|london olympic stadium
+The Oval|kia oval|the kia oval
+The O2 Arena|o2|the o2
+Molineux|molinew|wolves stadium
+Brighton Community Stadium|amex|the amex|brighton stadium
+Pride Park Stadium|pride park|derby stadium
+St Mary's Stadium|st marys|southampton stadium
+Hillsborough Stadium|hillsborough
+Riverside Stadium|riverside|the riverside
+Craven Cottage|fulham stadium|fulhams stadium
+Dean Court|vitality|the vitality|bournemouth stadium
+Coventry Building Society Arena|coventry stadium
+Tynecastle Park|hearts stadium
+Racecourse Ground|racecourse|the racecourse|wrexham stadium
+Madejski Stadium|reading stadium
+Portman Road|ipswich stadium
+Stadium MK|mk dons stadium
+Britannia Stadium|stoke city stadium|stoke stadium
+Ashton Gate Stadium|bristol city stadium
+Highbury|highbury stadium|arsenal highbury|old arsenal stadium
+Loftus Road|loftus road stadium|queens park rangers stadium
+Headingley|emerald headingley
+Wembley Stadium|wemberly|new wembley
+Old Trafford|trafford
+Stamford Bridge|stamford|chelsea stadium
+Etihad Stadium|ithad stadium
+Tottenham Hotspur Stadium|totenham stadium|tottenam stadium|tottenham hotspur|spurs ground|tottenham hotspur arena
+St James' Park|saint james park|st james|newcastle stadium
+Villa Park|aston villa stadium|vila parc|aston villa park
+Twickenham|twickham
+Celtic Park|keltic park|celtic stadium|selltic park
+Ibrox Stadium|ibrocks|ibrocks stadium
+Racecourse Ground|race course|stok cae ras|wrexam stadium
+Elland Road|elland rd|leeds stadium|leeds united stadium
+Principality Stadium|principal stadium|millenium|millennium
+Craven Cottage|raven cottage
+Selhurst Park|crystal palace stadium
+King Power Stadium|kingpower|king power arena
+Lord's|lords cricket|lords stadium|lords cricket stadium
+Molineux|molinuix|molenix
+Stadium of Light|sunderland stadium|stadium of lite
+St Mary's Stadium|st marys park|saint marys|st marries stadium|st mary|saint marys stadium
+Turf Moor|turf more|burnley stadium
+The Oval|ovel|surrey oval|oval cricket ground
+Hill Dickinson Stadium|hill dickinson arena|everton new stadium|new everton stadium|hill dickenson|bramley moore stadium|bramly moore dock|everton ground
+
+[drop]
+raymond e guishard technical centre
+bermuda national stadium
+victoria stadium
+stanley park stadium
+lennoxtown training centre
+twickenham stadium
+ibrox park
+arsenal stadium
+pittodrie stadium
+headingley cricket ground
+headingley rugby stadium
+brentford community stadium
+kiyan prince foundation stadium
+leicester city stadium

@@ -323,6 +323,9 @@ Hot dog|hot dogs|hotdogs
 Moose Tracks|moose track ice cream
 Bear claw|bear claws|bearclaw|bear claw donut
 Gummy frogs|haribo frogs
+Bear claw|bare claw
+Elephant ears|elefent ears
+Cat cookies|kat cookies
 
 [drop]
 pepperidge farm goldfish

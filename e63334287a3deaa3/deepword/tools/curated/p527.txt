@@ -573,6 +573,10 @@ cake pop|cake pops on a stick
 meatball|meat ball
 hot dog|hot dogs on a stick|weiner|hotdog on a stick
 satay|satay stick|chicken satay skewers
+corn dog|korn dog|corn dawg
+candy floss|kandy floss
+cake pop|kake pop
+bacon|baken|bacn|bcon
 
 [drop]
 lolly ice|ring pop

@@ -132,3 +132,18 @@ Chimpanzee|ape
 Water flea|daphnia
 Tardigrade|moss piglet
 Snake|serpent
+Monkey|monkie
+Bear|bare
+Lion|lyon
+Mouse|mous
+Crab|krab
+Fish|fihs
+Goat|gote|gaot
+Cat|kat
+Horse|hors
+Rabbit|wabbit
+Frog|forg
+Snake|snak
+Swan|swon
+Eagle|egal|eagal|egle
+Wolf|wofl

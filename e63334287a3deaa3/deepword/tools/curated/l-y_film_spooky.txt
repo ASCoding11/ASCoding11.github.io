@@ -332,6 +332,11 @@ The House with a Clock in Its Walls|clock in its walls|house with the clock in i
 Halloweentown|halloween town movie
 Scooby-Doo|scooby doo movie|scooby
 Monster House|monster house movie
+The Nightmare Before Christmas|nightmare b4 christmas|nitemare before christmas
+Casper|kasper
+Scooby-Doo|scuby doo
+The Mummy|the mummie|the mumy
+Twilight|twilite
 
 [drop]
 house of the dead

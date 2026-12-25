@@ -49,7 +49,8 @@ webdriver (`st`, `start`, `type`, `go`, `next`, `lock`, `idsFor`, `shareText`, `
 
 **Spanish:** `es.js` has its words (lang.js): the page, the calculator, `core.js`'s messages (translated where they
 are shown, `core.js` unchanged), grades, categories and units; big numbers are written with Spanish number words
-(`NUM()`: "2.5 millones", "3 mil millones"). The questions, worked steps, notes and sources are English prose by
+(`NUM()`: "2.5 millones", "3 mil millones"). The last sentence under How to play (`FOOT`) has a date in it and comes
+already translated, so it sits in a span of its own: joined to the text before it, that text finds no Spanish. The questions, worked steps, notes and sources are English prose by
 design (`data-noi18n`, tagged "En inglés"), and typing a guess is unchanged in both languages (a dot for decimals,
 English number words, the thousand/million chips), so scores never change.
 

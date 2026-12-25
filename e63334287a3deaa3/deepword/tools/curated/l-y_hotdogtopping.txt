@@ -373,6 +373,19 @@ thousand island|special sauce|secret sauce
 celery salt|celery seed salt
 sport peppers|sport pepper
 pickle spear|pickle spears|dill spear
+chili|chilly|chille
+cheese|cheez|sheese
+bun|bunn|bnu
+sauerkraut|sourcrout
+mayo|maio|myo
+bacon|baken|bacn|bcon
+ranch|rach|ranh|rnch
+corn|corne|conr
+carrot|karrot
+egg|eg|eggg|egge
+pineapple|pinaple
+salt|sault|slat|satl
+butter|budder
 
 [drop]
 Turmeric|golden milk

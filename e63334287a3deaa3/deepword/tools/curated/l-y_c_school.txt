@@ -498,3 +498,9 @@ Super Hero High|super hero high school
 Smallville High School|smallville high
 Gotham High|gotham high school
 Baxter High|baxter high school
+East High|east side high
+Xavier's School for Gifted Youngsters|school for gifted youngsters
+Monsters University|monsters u|monster u
+Springfield Elementary|springfield
+Beauxbatons|bobatons|boxbatons|bow batons
+Abbott Elementary|abbot|abbott

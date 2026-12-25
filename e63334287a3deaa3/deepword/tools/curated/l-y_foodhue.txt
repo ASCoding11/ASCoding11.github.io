@@ -35,6 +35,67 @@ vanilla
 pumpkin
 mocha
 --- 30
+honey
+tomato
+Wine
+Burgundy
+mango
+banana
+apple red
+cranberry
+coconut
+ginger
+turmeric
+almond
+bubblegum
+cotton candy
+Champagne
+Merlot
+carrot
+green apple
+pineapple
+blackberry
+papaya
+milk
+cocoa
+espresso
+matcha
+cheddar
+corn
+eggshell
+maple
+wheat
+pear
+kiwi
+Rosé
+macaroni and cheese
+melon
+toffee
+pomegranate
+salt
+ketchup
+tea
+beet
+curry
+nutmeg
+butterscotch
+chili
+Grapefruit
+brown sugar
+Bordeaux
+dark chocolate
+latte
+oat
+pepper
+basil
+spinach
+pea green
+clementine
+blood orange
+cantaloupe
+pickle
+hazelnut
+red velvet
 
 [gem]
 saffron
@@ -47,16 +108,16 @@ chestnut
 cayenne
 
 [add]
-Wine
-Burgundy
+Wine|wine red|red wine color
+Burgundy|burgandy|burgendy
 Claret
-Champagne
-Bordeaux
-Chartreuse
+Champagne|champange|champaign|shampagne
+Bordeaux|bordeaux red|bordo
+Chartreuse|chartruse|chartreuce
 Sangria
-Merlot
+Merlot|merlow
 Cabernet
-Rosé|rose wine
+Rosé|rose wine|rose pink
 Port wine|port
 Sherry
 Brandy
@@ -77,15 +138,14 @@ Mulled wine
 Root beer
 Ginger ale
 Sarsaparilla
-Grapefruit
-Pink grapefruit
+Grapefruit|pink grapefruit
 Lychee
 Dragon fruit
 Passion fruit
 Acai
 Gooseberry
-Nectarine
-Satsuma
+Nectarine|nectarine orange
+Satsuma|satsuma orange
 Yuzu
 Lemongrass
 Kale
@@ -108,7 +168,6 @@ Squid ink
 Macchiato
 Cafe au lait|café au lait
 Cafe noir
-Hot cocoa
 Treacle
 Honeycomb
 Popcorn
@@ -127,7 +186,7 @@ Fondant
 Macaron
 Taro
 Ube
-Yam
+Yam|yam orange
 Beetroot
 Damson
 Greengage
@@ -135,13 +194,11 @@ Sloe
 Loganberry
 Bilberry
 Redcurrant
-Morello
-Bing cherry
+Bing cherry|morello
 Lemon yellow
 Lime green
 Cherry red
 Tomato red
-Wine red
 Plum purple
 Grape purple
 Olive green
@@ -160,16 +217,13 @@ Avocado green
 Sage green
 Lavender purple
 Eggplant purple
-Raspberry red
 Strawberry pink
 Blueberry blue
-Cream white
 Butter yellow
 Vanilla white
 Cinnamon brown
 Banana yellow
 Beet red
-Mustard green
 Bubblegum pink
 Blue curacao|blue curaçao
 Cassis
@@ -179,7 +233,7 @@ Cucumber
 Zucchini
 Pickle
 Guacamole
-Seaweed
+Seaweed|seaweed green
 Basil green
 Cumin
 Chili powder
@@ -187,3 +241,550 @@ Chili red
 Red velvet
 Candy apple red
 Sour apple
+Hibiscus|hibiscus tea|hibiscus red
+Marigold|marigolds
+Cherry blossom|cherry blossoms|sakura
+Honeysuckle
+Cilantro|coriander
+Amaretto
+Beer|beer brown
+Red wine
+Butternut|butternut squash
+lime|electric lime|lime yellow|light lime|dark lime|french lime|arctic lime|lime cream|lime punch|twist of lime|limes|lyme
+lavender|pale lavender|light lavender|lavender blue|lavender blush|lavenderblush|electric lavender|lavender gray|lavender indigo|lavender mist|lavender pink|lavender rose|dark lavender|medium lavender magenta|lavender violet|twilight lavender|pink lavender|lavender frost|lavender fog|lavender herb|lavender aura|lavender crystal|sweet lavender|lavendar purple
+strawberry|strawberry red|strawberry ice|strawberries|strawbery|strwberry
+chestnut|dark chestnut|liver chestnut|roasted chestnut|chesnut
+pistachio|pistachio green|pistachio colour|pistacio|pistacchio|pistachios|pistashio
+orange|light orange|pale orange|pastel orange|dark orange|darkorange|deep orange|neon orange|fluorescent orange|highlighter orange|electric orange|bright orange|orange brown|orange pink|dark orange red|medium orange|hot orange|safety orange|vivid orange|osha orange|blaze orange|hi vis orange|red orange|reddish orange|orange red|orangered|orangey red|yellow orange|orange yellow|yellowish orange|cadmium orange|cad orange|burnt orange|burntorange|international orange|golden gate orange|sunset orange|coral orange|rust orange|amber orange|orange peel|marigold orange|tawny orange|spanish orange|persian orange|hemi orange|tiger orange|tiger|copper orange|copper penny|orang|organge|orange color|oranges
+salmon|light salmon|lightsalmon|dark salmon|darksalmon|salmon rose|salmon pearl|salmon buff|smoked salmon|salmen|samon|salmon red
+carrot|neon carrot|carrot curl|carrots
+olive|dark olive green|darkolivegreen|dark olive|light olive|burnt olive|olive drab|olive leaf|olive branch|olive grove|olives|oliv|ollive
+apricot|mellow apricot|light apricot|apricot wash|apricot illusion|apricot tan|apricot buff|almost apricot|apricot ice|apricot cream|apricots|aprikot|apricott
+raspberry|raspberry rose|dark raspberry|raspberry red|french raspberry|raspberry glace|raspberry radiance|raspberry coulis|rasberry|raspberries|razberry|raspberry pink
+cheddar|cheddar orange
+whipped cream|whipped cream white
+cherry|cherry pink|cherry lacquer|cherry mahogany|wild cherry|cherries|chery|cherry blossom pink
+melon|melon pink|melon green
+clementine|clementine orange
+Kumquat|kumquat orange
+pear|pear yellow
+paprika|paprika orange|paprika red|smoked paprika|paprica
+cayenne|cayenne orange|cayenne red|cayanne|cayene
+sweet potato|sweet potato orange
+mustard|mustard brown|light mustard|mustard gold|mustard green|mustard seed|spicy mustard|dijon mustard|musterd|mustered|dijon
+Sweet pea|sweet pea pink
+peach|dark peach|light peach|neon peach|peach black|peach blush|georgia peach|peach bud|peach echo|peach bloom|peach whip|peach amber|peach quartz|peach pearl|honey peach|peach puff|peachpuff|peaches|peech|peech color|peache
+cream|dark cream|light cream|cream white|clotted cream|ivory cream|creamy|creem
+coffee|dark coffee|roast coffee|coffee bean|black coffee|iced coffee|coffee cream|cofee|coffe|cofffe|coffie|cofeee
+berry|berry pink|berry red|berry purple|berry blue|berry conserve|very berry|mixed berry|winter berry|winterberry|berries|wild berry
+lettuce|lettuce green
+grape|grape green|purple grape|black grape|red grape|concord grape|grape royale|glossy grape|grape nectar|grapes|graip
+cabbage|cabbage green
+parsley|parsley green
+thyme|thyme green
+bubblegum|bubblegum blue|bubble gum color
+cotton candy|cotton candy blue|cotten candy
+Lima bean|lima bean green
+mint|light mint|dark mint|neon mint|magic mint|frosted mint|mint frost|aqua mint|icy mint|fresh mint|mint leaf|mint cream|mintcream|mints
+sage|light sage|dark sage|sage leaf|saige|saje
+citron|dark citron
+pepper|pepper green|black pepper|peppercorn
+coconut|coconut white|toasted coconut
+Candy cane|candy cane red
+turmeric|turmeric yellow|tumeric|tumric
+persimmon|persimmon orange|persimon
+truffle|truffle brown|truffle black
+mushroom|mushroom brown|mushroom grey|mushroom beige|oyster mushroom
+hazelnut|hazelnut brown|hazel nut|hazel
+almond|almond brown|blanched almond|blanchedalmond|almond buff|almond oil|almond cream|sugared almond|toasted almond|burnt almond|almonds
+pecan|pecan brown
+toffee|toffee brown
+gingerbread|gingerbread brown
+biscuit|biscuit brown|biscuits
+wheat|wheat beige
+lobster|lobster pink
+butterscotch|butterscotch yellow|butter scotch
+date|date brown
+raisin|raisin brown
+Quince|quince yellow
+Rhubarb|rhubarb pink
+radish|radish red
+squash|squash yellow
+nutmeg|nutmeg brown
+salt|salt white|sea salt
+cola|cola brown|coke|coca cola
+caviar|caviar black
+tangerine|dark tangerine|tangerine dream|tangerine tango|atomic tangerine|tangarine|tangerines|tangerene
+vanilla|dark vanilla|vanilla ice|vanilla bean|french vanilla|vanila|vanilla color
+Salt and pepper|salt and pepper grey
+mandarin|mandarin red|mandarin pearl
+licorice|licorice red|red licorice|black licorice|licorish|liquorish
+cocoa|hot cocoa|cocoa powder|coco|coco brown
+plum|plum crazy|purple plum|persian plum|french plum|sugar plum|plumb|plums|plume
+mango|go mango|mangos|mangoes
+banana|top banana|banana crepe|bananas|bannana
+Grape jelly|grape jam|grape compote
+apple red|medium candy apple red|dark candy apple red|red apple|toffee apple red|spiced apple|apple|apples|red candy apple
+cinnamon|cinnamon satin|cinnamon stick|cinamon|cinnimon|cinammon
+lemon|lemon glacier|cadmium lemon|laser lemon|lemons|lemmon
+Key lime|key lime pearl
+mint chocolate|mint chocolate chip
+honey|honey blonde|honey amber|spiced honey|manuka honey|hunny
+chocolate|chocolate cosmos|chocolate fondant|chocolate plum|chocolate torte|chocolate truffle|bitter chocolate|chocolate chip|chocolates|chocolate color|chocalate|choco
+pumpkin|smashed pumpkin|spiced pumpkin|pumkin|pumpkins
+ginger|ginger root|wild ginger|candied ginger|pickled ginger
+artichoke|artichoke heart
+asparagus|asparagus tip
+basil|mulled basil
+tomato|tomato puree|tomato cream|sun dried tomato|tomatoes|tomatos
+papaya|papaya punch|papaya whip
+sherbet|pink sherbet|pink sherbert|orange sherbet|lime sherbet|apricot sherbet
+chai|chai tea
+latte|caffe latte
+tea|black tea
+corn|sweet corn yellow
+maple|maple syrup|maple sugar
+custard|vanilla custard
+honeydew|honeydew melon
+marshmallow|toasted marshmallow
+bread|bread crust
+pea green|pea pod
+egg yolk|egg yellow
+chili|green chili|green chile
+matcha|matcha latte|macha
+Icing sugar|sugar white
+caramel|burnt caramel|caramel cream|carmal|caramal|karamel
+rice|rice paddy green
+avocado|avacado|avocados
+watermelon|water melon|watermellon
+blueberry|blueberries|blue berry
+eggplant|egg plant|eggplants
+butter|buttery
+mocha|moca|mocka|mocca|mocah|moka
+saffron|safron|saffran
+aubergine|aubergene
+green apple|grean apple
+cranberry|cranberries|crandberry
+pomegranate|pomegranite|pomagranate
+Lemon lime|lemonlime
+macaroni and cheese|macaroni n cheese|mac n cheese|macaroni
+espresso|expresso
+Candy corn orange|candy corn
+
+[drop]
+hibiscus tea
+bright lime
+dusty lavender
+deep peach
+languid lavender
+old lavender
+rich lavender
+dusty orange
+dusty peach
+muted orange
+pastel lavender
+pastel peach
+deep plum
+deep lavender
+deep coffee
+pale peach
+pale cream
+pale lemon
+pale plum
+vivid raspberry
+soft orange
+soft peach
+soft lavender
+bright lavender
+royal orange
+pastel mint
+bright mint
+pale mint
+pale olive
+pale lime
+pale sage
+deep mint
+deep olive
+deep lime
+deep sage
+bright olive
+bright sage
+pastel olive
+pastel lime
+pastel sage
+dusty mint
+dusty olive
+dusty lime
+dusty sage
+muted mint
+muted olive
+muted lime
+muted sage
+soft mint
+soft olive
+soft lime
+soft sage
+vivid mint
+vivid olive
+vivid lime
+vivid sage
+vivid tangerine
+deep chestnut
+deep saffron
+pale chestnut
+robin egg
+orange flame
+princeton orange
+dutch orange
+outrageous orange
+alloy orange
+tart orange
+orioles orange
+portland orange
+cream cheese white
+tiger lily orange
+fire opal orange
+carnelian orange
+sunrise orange
+terracotta orange
+tea rose pink
+pinkish orange
+brownish orange
+pink orange
+traffic orange
+signal orange
+mars orange
+chrome orange
+permanent orange
+pyrrole orange
+lemon tonic
+orange rust
+orange ochre
+coral almond
+sugar coral
+plum kitten
+plum perfect
+holly berry
+cookie monster blue
+capulet olive
+jade cream
+jade lime
+online lime
+pistachio shell
+nasturtium orange
+walnut ink
+banana mania
+tea green
+onion skin
+almond peach
+candy pink
+mocha bisque
+cilantro lime
+honey ginger
+electric lime
+lime yellow
+light lime
+dark lime
+french lime
+arctic lime
+lime cream
+lime punch
+twist of lime
+pale lavender
+lavender blue
+lavender blush
+electric lavender
+lavender gray
+lavender indigo
+lavender mist
+lavender pink
+lavender rose
+dark lavender
+medium lavender magenta
+lavender violet
+twilight lavender
+pink lavender
+lavender frost
+lavender fog
+lavender herb
+lavender aura
+lavender crystal
+sweet lavender
+strawberry red
+strawberry ice
+dark chestnut
+roasted chestnut
+pistachio green
+robin egg blue
+light orange
+dark orange
+neon orange
+bright orange
+orange brown
+orange pink
+dark orange red
+medium orange
+hot orange
+safety orange
+red orange
+yellow orange
+cadmium orange
+burnt orange
+international orange
+sunset orange
+coral orange
+rust orange
+amber orange
+orange peel
+marigold orange
+tawny orange
+spanish orange
+persian orange
+hemi orange
+tiger orange
+copper orange
+light salmon
+dark salmon
+salmon rose
+salmon pearl
+salmon buff
+smoked salmon
+neon carrot
+carrot curl
+dark olive green
+light olive
+burnt olive
+olive drab
+olive leaf
+olive branch
+olive grove
+mellow apricot
+light apricot
+apricot wash
+apricot illusion
+apricot tan
+apricot buff
+almost apricot
+apricot ice
+apricot cream
+raspberry rose
+dark raspberry
+french raspberry
+raspberry glace
+raspberry radiance
+raspberry coulis
+cheddar orange
+whipped cream white
+cherry pink
+cherry lacquer
+cherry mahogany
+wild cherry
+melon pink
+melon green
+nectarine orange
+clementine orange
+satsuma orange
+kumquat orange
+pear yellow
+paprika orange
+paprika red
+smoked paprika
+cayenne orange
+cayenne red
+sweet potato orange
+yam orange
+mustard brown
+light mustard
+mustard gold
+mustard seed
+spicy mustard
+dijon mustard
+sweet pea pink
+dark peach
+light peach
+neon peach
+peach black
+peach blush
+georgia peach
+peach bud
+peach echo
+peach bloom
+peach whip
+peach amber
+peach quartz
+peach pearl
+honey peach
+peach puff
+dark cream
+light cream
+clotted cream
+ivory cream
+dark coffee
+roast coffee
+coffee bean
+black coffee
+iced coffee
+coffee cream
+berry pink
+berry red
+berry purple
+berry blue
+berry conserve
+very berry
+mixed berry
+winter berry
+lettuce green
+grape green
+purple grape
+black grape
+red grape
+concord grape
+grape royale
+glossy grape
+grape nectar
+cabbage green
+parsley green
+thyme green
+bubblegum blue
+cotton candy blue
+lima bean green
+light mint
+dark mint
+neon mint
+magic mint
+frosted mint
+mint frost
+aqua mint
+icy mint
+fresh mint
+mint leaf
+mint cream
+light sage
+dark sage
+sage leaf
+dark citron
+pepper green
+black pepper
+peppercorn
+coconut white
+toasted coconut
+candy cane red
+turmeric yellow
+persimmon orange
+truffle brown
+truffle black
+mushroom brown
+mushroom grey
+mushroom beige
+oyster mushroom
+hazelnut brown
+almond brown
+blanched almond
+almond buff
+almond oil
+almond cream
+sugared almond
+toasted almond
+burnt almond
+pecan brown
+toffee brown
+gingerbread brown
+biscuit brown
+wheat beige
+lobster pink
+butterscotch yellow
+date brown
+raisin brown
+quince yellow
+rhubarb pink
+radish red
+squash yellow
+nutmeg brown
+salt white
+sea salt
+cola brown
+caviar black
+dark tangerine
+tangerine dream
+tangerine tango
+atomic tangerine
+dark vanilla
+vanilla ice
+vanilla bean
+french vanilla
+salt and pepper grey
+mandarin red
+mandarin pearl
+licorice red
+red licorice
+black licorice
+cocoa powder
+plum crazy
+purple plum
+persian plum
+french plum
+sugar plum
+go mango
+top banana
+banana crepe
+grape jam
+grape compote
+medium candy apple red
+dark candy apple red
+red apple
+toffee apple red
+spiced apple
+cinnamon satin
+cinnamon stick
+lemon glacier
+cadmium lemon
+laser lemon
+key lime pearl
+mint chocolate chip
+honey blonde
+honey amber
+spiced honey
+manuka honey
+chocolate cosmos
+chocolate fondant
+chocolate plum
+chocolate torte
+chocolate truffle
+bitter chocolate
+chocolate chip
+smashed pumpkin
+spiced pumpkin
+ginger root
+wild ginger
+candied ginger
+pickled ginger
+artichoke heart
+asparagus tip
+mulled basil
+tomato puree
+tomato cream
+sun dried tomato
+papaya punch
+papaya whip
+pink sherbet
+orange sherbet
+lime sherbet
+apricot sherbet
+chai tea
+caffe latte
+black tea
+sweet corn yellow
+maple syrup
+maple sugar
+vanilla custard
+honeydew melon
+toasted marshmallow
+bread crust
+pea pod
+egg yellow
+green chili
+matcha latte
+sugar white
+burnt caramel
+caramel cream
+rice paddy green

@@ -1,0 +1,61 @@
+// Idle Garage Tycoon (preview: only with the admin page's flag)
+const S = (t, f, a) => t.eval(f, a), at = (t, x, z) => t.eval(([x, z]) => { const p = Gearhead.P; p.x = x; p.z = z; }, [x, z]), money = t => S(t, () => [+Gearhead.state.cash.toFixed(4), +Gearhead.state.till.toFixed(4)]);
+const BAY = [-27, -28.5], REG = [14, -21], TOOLS = [-31, -21], AWAY = [2, -5];
+const work = (t, ms) => (t.touch ? t.mid('#tAct').then(([x, y]) => t.drag(x, y, x, y, ms)) : t.key('e', ms));
+// onto a pad from a step beside it: it buys as you walk onto it
+const step = async (t, [x, z]) => { await at(t, x, z + 2.6); await t.run(150); await at(t, x, z); await t.run(250); };
+const panel = async (t, tab) => { await (t.touch ? t.press('#mAll') : t.key('b')); await t.press(`[data-tab=${tab}]`); };
+const reopened = async (t, go) => { await Promise.all([t.page.waitForEvent('load'), go()]); await t.needs(() => window.Gearhead && Gearhead.P, 9000, 'the garage never opened again'); await t.run(500); };
+const startOver = async t => { await panel(t, 'set'); await t.fits('settings'); await t.press('[data-do=reset]'); await t.run(700); await reopened(t, () => (t.touch ? t.page.tap('#dYes') : t.page.click('#dYes'))); };
+// closes the garage as it stands (or as it was in `from`) and opens it again this many hours later
+const away = async (t, hours, from) => { const was = await t.eval(([h, from]) => { if (!from) Gearhead.save(); const k = 'gearhead:v2', was = from || localStorage[k], s = JSON.parse(was); localStorage[k + ':tab'] = 'another tab'; Tycoon.stale = true; s.lastSeen = Date.now() - performance.now() - h * 3600e3; localStorage[k] = JSON.stringify(s); return was; }, [hours, from]); await t.load(true); return was; };
+
+export default {
+  flags: { 'tycoons:preview': '1' },
+  ready: () => window.Gearhead && Gearhead.P,
+  start: t => t.press('#play'),
+  playing: () => ['#title', '#dlg', '#panel'].every(s => document.querySelector(s).hidden), now: () => { const s = Gearhead.state, p = Gearhead.P; return [s.time.toFixed(2), p.x.toFixed(2), p.z.toFixed(2), s.stats.serve]; },
+  // it is an idle game: the garage never stops, so there is no pause
+  play: async t => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 30, y - 30, 700); } else { await t.key('w', 400); await t.key('d', 400); } await at(t, ...BAY); await t.run(200); await work(t, 1500); },
+  more: async t => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x, y + 35, 500); } else await t.key('s', 500); },
+  restart: async t => { await startOver(t); await t.press('#play'); }, fresh: () => { const s = Gearhead.state; return s.cash === 0 && s.life === 0 && s.stats.serve === 0 && !Object.keys(s.built).length; },
+  toSave: async t => { await t.eval(() => { Gearhead.state.cash = 50; }); await step(t, TOOLS); await t.eval(() => Gearhead.save()); },
+  saves: ['gearhead:v2'], saved: () => { const s = Gearhead.state; return [s.cash, Object.keys(s.built), s.life, s.stats.serve, s.cars.map(c => c.id)]; },
+
+  rules: {
+    'fixing a car by hand pays you, the mechanic’s work waits in the register': { sizes: ['computer', 'phone'], test: async t => {
+      await t.press('#play'); await at(t, ...BAY); await t.run(300); const j = await S(t, () => { const c = Gearhead.state.cust[0]; return GH.DATA.JOBS.find(j => j.id === c.job); }); await work(t, j.work * 1000 - 400); t.same(await S(t, () => Gearhead.state.stats.serve), 0, 'cars fixed just before the work is done'); await work(t, 700);
+      const goal = 10; t.same([await S(t, () => Gearhead.state.stats.serve), await money(t)], [1, [j.pay + goal, 0]], 'cars fixed, cash and register (the job, and 10 for the first goal)');
+      await t.eval(() => { const s = Gearhead.state; s.built.tools = s.built.bay2 = s.built.mech1 = 1; s.staff.mechanic = 1; s.obj = 60; }); await at(t, ...AWAY); await t.needs(() => Gearhead.state.stats.serve >= 2, 25000, 'the mechanic fixed nothing'); const [cash, till] = await money(t); t.same(cash, j.pay + goal, 'cash while the mechanic works'); t.check(till > 0, 'the mechanic’s work put nothing in the register');
+      await t.eval(() => { Gearhead.state.staff.mechanic = 0; }); await at(t, ...REG); await t.run(200); t.same(await money(t), [+(cash + till).toFixed(4), 0], 'cash and register after walking onto its pad');
+    } },
+    'a pad takes its price once, and stays built': { sizes: ['computer', 'phone'], test: async t => {
+      await t.press('#play'); await t.eval(() => { Gearhead.state.obj = 60; Gearhead.state.cash = 14; }); await step(t, TOOLS); t.same([await money(t), await S(t, () => Gearhead.core.padState('tools'))], [[14, 0], 'open'], 'a $15 pad with $14'); await at(t, ...AWAY); await t.run(200);
+      await t.eval(() => { Gearhead.state.cash = 55; }); await step(t, TOOLS); const now = () => S(t, () => [Gearhead.state.cash, ...['tools', 'bay2', 'mech1'].map(Gearhead.core.padState)]); t.same(await now(), [40, 'built', 'open', 'hidden'], 'cash and the first three pads after buying the tool rack'); await step(t, [-21, -21]); t.same((await now())[0], 40, 'cash after stepping on a $45 pad with $40');
+      await t.load(true); t.same(await now(), [40, 'built', 'open', 'hidden'], 'after opening the game again');
+    } },
+    'the crew earns while the game is closed, for three hours at most': async t => {
+      await t.press('#play'); await t.eval(() => { const s = Gearhead.state; s.built.tools = s.built.bay2 = s.built.mech1 = 1; s.staff.mechanic = 1; s.obj = 60; s.contracts.offer = []; s.cash = s.till = 0; });
+      let from; const pay = async h => { from = await away(t, h, from); await t.press('#play'); await t.run(1700); const got = await S(t, () => Gearhead.state.cash); t.same(await t.text('#wbN'), '+' + await S(t, n => '$' + Tycoon.fmt(n), got), 'the welcome-back card'); await t.press('#wbOk'); return got; };
+      const one = await pay(1), three = await pay(3), ten = await pay(10); t.check(one > 1000 && three > one * 2, `one hour paid ${one}, three ${three}`); t.same(ten, three, 'what ten hours paid'); await t.eval(() => { Gearhead.state.cash = 0; }); await t.load(true); await t.press('#play'); t.same(await t.eval(() => [document.querySelector('#dlg').hidden, Gearhead.state.cash]), [true, 0], 'the card and the cash when nobody was away');
+    },
+    'a new company trades everything but the cars for Founder Points': async t => {
+      await t.press('#play'); await t.eval(() => { const s = Gearhead.state; s.life = s.cycle = 1e6; s.cash = 5e5; s.obj = 60; s.built.tools = s.built.bay2 = 1; Gearhead.core.buyCar('sprig'); s.cash = 700; }); const cars = await S(t, () => Gearhead.state.cars.map(c => c.id)); t.check(cars.length > 1, `the car was not bought: ${cars}`); await panel(t, 'found'); await t.press('[data-do=prest]'); await t.fits('the question before a new company'); await t.press('#dNo'); t.same(await S(t, () => Gearhead.state.fp), 0, 'Founder Points after Cancel');
+      await t.press('[data-do=prest]'); await t.run(700); await t.press('#dYes'); await t.run(1500); await reopened(t, () => t.page.click('#fdGo')); const now = () => S(t, () => { const s = Gearhead.state; return [s.fpAll, s.fp - s.achP, s.stats.prestige, s.cash, Object.keys(s.built), s.cars.map(c => c.id), +Gearhead.core.legacyMult().toFixed(2)]; }), want = [10, 10, 1, 0, [], cars, 1.2]; t.same(await now(), want, 'points earned, points to spend without the awards’, companies, cash, buildings, cars, income times'); t.same(await t.eval(() => document.querySelector('#title').hidden), true, 'whether the new company opens straight away'); await t.load(true); t.same(await now(), want, 'after opening the game again');
+    },
+    'the garage from before starting over can be brought back': async t => {
+      await t.press('#play'); await t.eval(() => { const s = Gearhead.state; s.obj = 60; s.cash = 5000; s.life = 7000; s.built.tools = 1; Gearhead.save(); }); await startOver(t); t.same(await S(t, () => [Gearhead.state.cash, Gearhead.state.built]), [0, {}], 'cash and buildings after starting over');
+      await t.press('#play'); await panel(t, 'set'); await reopened(t, () => t.page.click('[data-old]')); t.same(await S(t, () => [Gearhead.state.cash, Gearhead.state.built]), [5000, { tools: 1 }], 'cash and buildings after bringing the old garage back');
+    },
+  },
+  breaks: [
+    { name: 'your own work goes to the register', file: 'js/core.js', find: "earn(pay, 'service', byMe ? 'hand' : 'till');", put: "earn(pay, 'service', 'till');", test: 'fixing a car by hand pays you, the mechanic’s work waits in the register' },
+    { name: 'the Use button is dead', file: 'js/game.js', find: "if (id === 'tAct') { ePressed = true; eHeld = true; }", put: '', test: 'fixing a car by hand pays you, the mechanic’s work waits in the register', size: 'phone' },
+    { name: 'pads are free', file: 'js/core.js', find: 'S.cash -= c; return true; }', put: 'return true; }', test: 'a pad takes its price once, and stays built' },
+    { name: 'time away has no end', file: 'js/data.js', find: 'cap: 3 * 3600,', put: 'cap: 30 * 3600,', test: 'the crew earns while the game is closed, for three hours at most' },
+    { name: 'a new company loses the cars', file: 'js/core.js', find: 'for (k in keep) S[k] = keep[k];', put: "for (k in keep) if (k !== 'cars') S[k] = keep[k];", test: 'a new company trades everything but the cars for Founder Points' },
+    { name: 'the old garage is not kept', file: 'js/core.js', find: 'store.shelve(core.S.life); api.done = true; store.wipe();', put: 'api.done = true; store.wipe();', test: 'the garage from before starting over can be brought back' },
+    { name: 'nothing is saved', file: 'js/game.js', find: 'function save() { S.set = SET; saver.save(); }', put: 'function save() { S.set = SET; }' },
+    { name: 'the stick does nothing', file: 'js/game.js', find: 'stick.x = dx / m; stick.y = dy / m;', put: '', size: 'phone' },
+  ],
+};

@@ -523,3 +523,11 @@ Whiteboard
 Families|family
 Caregiver|carer
 Coughing person|person coughing
+Toys|tosy|tyos
+Books|boks
+Clock|clok
+Kids|kisd
+Phone|fone|phoan
+Pens|pnes
+Door|doro|dor
+Lamp|lapm|lmap

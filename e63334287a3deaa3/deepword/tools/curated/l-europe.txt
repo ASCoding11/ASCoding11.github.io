@@ -135,6 +135,17 @@ Montenegro|montinegro|montenagro
 Kosovo|kossovo
 Serbia|srbija
 Belarus|white russia
+France|frans
+Germany|jermany
+Italy|itly
+Spain|spane
+Greece|grees
+Portugal|portagul
+Ukraine|youkraine
+Austria|ostria
+Iceland|iseland
+Hungary|ungary
+Croatia|kroatia
 
 [drop]
 # No answer is dropped; one stray spelling from the data.

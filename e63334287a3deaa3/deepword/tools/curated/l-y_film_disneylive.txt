@@ -35,6 +35,14 @@ Zombies
 Haunted Mansion
 Pete's Dragon
 --- 30
+101 dalmatians
+the santa clause
+holes
+the mighty ducks
+cool runnings
+halloweentown
+Moana (2026)
+air bud
 
 [gem]
 Tuck Everlasting
@@ -50,9 +58,9 @@ Pirates of the Caribbean: At World's End|At World's End
 Pirates of the Caribbean: On Stranger Tides|On Stranger Tides
 Pirates of the Caribbean: Dead Men Tell No Tales|Dead Men Tell No Tales
 Pirates of the Caribbean|Pirates of the Caribbean movie
-National Treasure: Book of Secrets|National Treasure 2
+National Treasure: Book of Secrets|National Treasure 2|book of secrets
 Maleficent: Mistress of Evil|Maleficent 2
-The Chronicles of Narnia: The Voyage of the Dawn Treader|Voyage of the Dawn Treader
+The Chronicles of Narnia: The Voyage of the Dawn Treader|Voyage of the Dawn Treader|narnia 3|dawn treader|narnia voyage of the dawn treader
 Alice Through the Looking Glass
 Herbie Rides Again
 Herbie Goes Bananas
@@ -174,7 +182,7 @@ Geek Charming
 Girl vs. Monster|Girl vs Monster
 How to Build a Better Boy
 Invisible Sister
-Kim Possible
+Kim Possible|kim possible live action|kim possible movie|live action kim possible
 Hannah Montana & Miley Cyrus: Best of Both Worlds Concert
 Rip Girls
 Quints
@@ -258,10 +266,10 @@ Angels in the Endzone
 Angels in the Infield
 The Garbage Picking Field Goal Kicking Philadelphia Phenomenon
 Ruby Bridges
-Rodgers & Hammerstein's Cinderella|Cinderella (1997)
-Annie (1999)
+Rodgers & Hammerstein's Cinderella|Cinderella (1997)|cinderella rodgers and hammerstein|brandy cinderella|cinderella with brandy
+Annie (1999)|annie
 Geppetto
-The Music Man (2003)
+The Music Man (2003)|the music man|music man
 Eloise at the Plaza
 Eloise at Christmastime
 Child Star: The Shirley Temple Story
@@ -343,3 +351,57 @@ Yellowstone Cubs
 Islands of the Sea
 Mysteries of the Deep
 Expedition China
+Moana (2026)|moana|moana live action|live action moana|moana 2026
+Camp Rock 3
+Descendants: Wicked Wonderland|wicked wonderland
+Home Sweet Home Alone
+Alexander and the Terrible, Horrible, No Good, Very Bad Road Trip
+Who Framed Roger Rabbit|roger rabbit|who framed rodger rabbit
+Good Luck Charlie, It's Christmas!|good luck charlie its christmas|good luck charlie christmas movie|good luck charlie
+Bad Hair Day
+The Color of Friendship
+The Slumber Party
+The Naughty Nine
+The Swap
+Santa Buddies
+Space Buddies
+George of the Jungle 2
+Once Upon a Mattress
+The Crimson Wing: Mystery of the Flamingos|the crimson wing
+Pirates of the Caribbean: The Curse of the Black Pearl|curse of the black pearl|the black pearl|pirates of the carribian|pirates of caribbean|jack sparrow movie
+D3 The Mighty Ducks|d3|mighty ducks 3|the mighty ducks 3
+D2 The Mighty Ducks|d2|mighty ducks 2|the mighty ducks 2
+Escape to Witch Mountain|witch mountain
+Herbie Fully Loaded|herbie|herby fully loaded|herbie movie
+Homeward Bound II Lost in San Francisco|homeward bound 2
+Prince of Persia: The Sands of Time|prince of persia|sands of time
+Hannah Montana: The Movie|hannah montana|hannah montana movie|hanna montana the movie
+Jonas Brothers The 3D Concert Experience|jonas brothers concert|jonas brothers movie
+Davy Crockett, King of the Wild Frontier|davy crockett|davey crockett
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|chronicles of narnia|the chronicles of narnia|narnia|the lion the witch and the wardrobe|lion witch and wardrobe|narnia 1
+The Chronicles of Narnia Prince Caspian|prince caspian|narnia 2|narnia prince caspian
+The Search for Santa Paws|santa paws
+Cinderella|cinderella 2015|cinderella live action|live action cinderella|sinderella|cinderela live action
+The Little Mermaid|little mermaid live action|the little mermaid 2023|live action little mermaid|the little mermaid live action
+Beauty and the Beast|beauty and the beast 2017|beauty and the beast live action|live action beauty and the beast|buety and the beast
+The Lion King|the lion king 2019|lion king live action|the lion king live action|live action lion king
+Aladdin|aladdin 2019|aladdin live action|live action aladdin|aladin live action
+Mulan|mulan 2020|mulan live action|live action mulan|moolan
+The Jungle Book|the jungle book 2016|jungle book live action|the jungle book live action
+Lilo & Stitch|lilo and stitch live action|lilo and stitch 2025|live action lilo and stitch
+Snow White|snow white 2025|snow white live action|live action snow white
+Dumbo|dumbo 2019|dumbo live action|live action dumbo
+Pinocchio|pinocchio live action|pinnochio|live action pinocchio|pinochio 2022
+Lady and the Tramp|lady and the tramp 2019|lady and the tramp live action
+Alice in Wonderland|alice in wonderland 2010|tim burton alice in wonderland
+Freaky Friday|freaky friday 2003|freaky friday 1976
+The Shaggy Dog|the shaggy dog 2006|the shaggy dog 1959
+The Parent Trap|the parent trap 1961|the parent trap 1998|parent trap lindsay lohan
+High School Musical|hsm
+High School Musical 2|hsm 2|hsm2
+Jungle Cruise|jungle cruz|jungle crews
+Cruella|kruella|cruella de vil
+Teen Beach Movie|teen beach
+Zombies|zombys
+Haunted Mansion|haunted mansion 2023|haunted mansion 2003
+Pete's Dragon|petes dragon 2016

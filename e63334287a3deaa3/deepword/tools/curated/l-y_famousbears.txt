@@ -369,6 +369,10 @@ Bear from We're Going on a Bear Hunt|were going on a bear hunt|bear hunt|going o
 Mishka|misha|olympic misha|misha the bear|olympic bear|moscow olympics bear
 Winnie the Pooh|winnie
 Winnipeg|winnipeg the bear|winnipeg bear
+Yogi Bear|yogi bare
+Three Bears|3 bears
+Baby Bear|baby bare
+Ice Bear|ice bare
 
 [drop]
 pooh

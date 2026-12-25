@@ -33,6 +33,23 @@ Monkey
 Congo
 Mankey
 Planet of the Apes
+Cranky Kong
+--- 30
+Ivan
+Koba
+Maurice
+Punch
+Five Little Monkeys
+Bigfoot
+Donkey Kong Jr.
+Jack
+Hear no evil
+Flying monkey
+Sock Monkey
+Infernape
+Chimchar
+Nilsson
+Bored Ape
 
 [gem]
 Grape Ape
@@ -46,16 +63,14 @@ Ishmael
 
 [add]
 Bonzo|Bonzo the Ape|Bonzo the chimp|Bonzo from Bedtime for Bonzo
-Clyde|Clyde the orangutan|Clyde from Every Which Way But Loose
+Clyde|Clyde the orangutan|Clyde from Every Which Way But Loose|every which way but loose
 Judy
-Crystal|Crystal the capuchin|Crystal from Hangover
-Dexter|Dexter the monkey|Dexter the capuchin
+Crystal|Crystal the capuchin|Crystal from Hangover|hangover monkey
+Dexter|Dexter the monkey|Dexter the capuchin|dexter night at the museum
 Bobo|Bobo the chimp|Bobo the monkey
-Mr Moon|Mr Moon the orangutan
-Son Goku|Son Goku the Monkey King
+Mr Moon|Mr Moon the orangutan|mister moon
 Oozaru
 Great Ape
-Michael Jackson's chimp
 Cheetah
 Bingo|Bingo the gorilla
 Zippy|Zippy the chimp
@@ -64,18 +79,12 @@ Pericles|Pericles the chimp|Pericles from Planet of the Apes
 Kokomo
 Kokomo Jr
 Peggy|Peggy the chimp
-Darwin|Darwin the Ikea monkey
-Ikea monkey
+Darwin|Darwin the Ikea monkey|ikea monkey
 Louie
-Terkina
 Mangani
 Akut
 Mr Nilsson
-Herr Nilsson
-Pippi's monkey
-Kong Skull Island
 Mechani-Kong
-King Kong Lives
 Son of Kong
 Konga
 Albert II
@@ -87,17 +96,6 @@ Dodger|Dodger from Monkey Trouble
 Monkey Fist|Monkey Fist from Kim Possible
 Mojo|Mojo from Simpsons
 Diddy
-Dixie
-Kiddy
-Chunky
-Lanky
-Wrinkly
-Funky Kong surfer
-Cranky
-Candy
-Tiny
-Swanky
-Bluster
 DK
 Manky Kong
 Doctor
@@ -110,41 +108,26 @@ Monkey King
 Wukong
 Black Myth Wukong
 Destined One
-Liu Er Mihou
-Anjaneya
-Bajrangbali
-Maruti
-Sugreeva
-Vaali
 Angada
 Nala
 Nila
 Kesari
-Hanumanji
-Lord Hanuman
 Mono Grande
 Ameranthropoides loysi
-Bigfoot
-Sasquatch
+Bigfoot|sasquatch
 Yeti
 Orang Pendek
 Yowie
 Skunk ape
 Yeren
-George the monkey|George the gorilla|George from Rampage
-Rampage George
-Magilla
-Mr Peebles the shopkeeper
+George the monkey|George the gorilla|George from Rampage|rampage|george rampage|rampage george
 Lancelot Link
 Lance Link
 Mata Hairi
 Baron von Butcher
 Manis|Manis the orangutan
-Mister Moon
 Virgil|Virgil the chimp
-Copito de Nieve
 Ndume
-Nim
 Viki|Viki the chimp
 Ai the chimp
 Ayumu|Ayumu the chimp
@@ -197,7 +180,7 @@ Kwitonda
 Agashya
 Guy the gorilla from London Zoo
 Alfred the gorilla
-Massa the gorilla
+Massa the gorilla|massa
 Bushman the gorilla
 John Daniel the gorilla
 Toto the gorilla
@@ -216,8 +199,8 @@ Matata
 Kuni the bonobo
 Kakowet
 Teco
-Oliver the chimp|Oliver the humanzee
-Travis the chimp
+Oliver the chimp|Oliver the humanzee|oliver
+Travis the chimp|travis
 Moe the chimp
 Tonka the chimp
 Mr Jiggs
@@ -244,16 +227,13 @@ Selam
 Taung Child
 Proconsul
 Raka|Raka the orangutan
-Baboon from Cow and Chicken
-I.M. Weasel
-I R Baboon|I.R. Baboon
+I R Baboon|I.R. Baboon|baboon from cow and chicken
 Captain Simian
 Spider-Monkey
 Spider Monkey Ben 10
 Ben 10 Spidermonkey
 Monkey ninjas
 Professor Monkey-For-A-Head
-Agent Honeydew
 Dial M for Monkey
 Gorilla Man|Gorilla-Man
 Ken Hale
@@ -263,8 +243,6 @@ Peotor
 Super Apes
 Gorilla Boss
 Ape X
-Hangover monkey
-Dexter Night at the Museum
 Ham III
 Luna
 Titan Space Chimps
@@ -274,7 +252,6 @@ Dart Monkey
 Monkey Ace
 Super Monkey
 Ninja Monkey
-Monkey Village
 Boomerang Monkey
 Sniper Monkey
 Wizard Monkey
@@ -321,15 +298,12 @@ Louie Animal Crossing
 Violet
 Rocket|Rocket the chimp
 Boyd
-The Man in the Yellow Hat's monkey
 King Julien
 Penguins of Madagascar chimps
 Dada Zarude
 Bandar-log
 Skar King
 Suko
-Mighty Joe
-Joe Young
 Cornelius
 Lucius|Lucius the chimp
 Julius Planet of the Apes
@@ -342,19 +316,16 @@ Winter
 Luca
 Grey
 Lake
-Proximus Caesar
 Anaya
 Soona
 Sylva
 Attar|Attar the gorilla
-Thade
+Thade|general thade
 Limbo
 Karubi
 Krull
 Ari the chimp
 Semos
-Ursus|Ursus the gorilla
-General Thade
 Urko
 Zaius
 Dr Milo
@@ -362,15 +333,13 @@ Mandemus
 Betsy
 Ella the monkey
 Link
-Paul Frank monkey
+Paul Frank monkey|paul frank
 Sock Monkey
 Bobby Jack
 Bobby Jack monkey
-Bathing Ape
-Bape
+Bathing Ape|bape
 Baby Milo
-Bored Ape
-Bored Ape Yacht Club
+Bored Ape|bored ape yacht club
 Three wise monkeys
 Mizaru
 Kikazaru
@@ -383,8 +352,7 @@ Monkey Ball Baby
 Mauro|Mauro the marmoset
 Jumanji monkeys
 Barrel of Monkeys
-Kubo's Monkey
-Monkey King Hanuman
+Kubo's Monkey|kubo monkey
 Void Kong
 Coconuts
 Mynci
@@ -392,20 +360,19 @@ Zephir|Zephir the monkey
 Evil Monkey|Evil Monkey from Family Guy
 Sallah's monkey
 Moonwatcher|Moon-Watcher
-Flying monkey|Flying monkeys|Flying monkeys from Oz
+Flying monkey|Flying monkeys|Flying monkeys from Oz|wizard of oz flying monkeys|wizard of oz monkey
 Winged monkeys
 Nikko|Nikko the flying monkey
 Chistery|Chistery the monkey
 Spike the monkey from Ace Ventura
 Chee-Chee|Chee Chee|Chee-Chee the monkey
 Bear the chimp
-Ed the chimp
+Ed the chimp|ed
 Rue Morgue orangutan
 ITV Digital monkey
 PG Tips chimps
 Mr Shifter
-Cadbury gorilla
-Drumming gorilla
+Cadbury gorilla|drumming gorilla
 CareerBuilder monkeys
 Wukong League of Legends
 Monkey King Dota
@@ -443,7 +410,7 @@ Sushena
 Hun Batz
 Hun Chuen
 Babi
-Monchhichi
+Monchhichi|monkichi
 Fingerlings
 Jolly Chimp|Cymbal-banging monkey
 Bolgani
@@ -459,3 +426,67 @@ Stone
 Spear
 Koro
 Mighty Kong
+Captain Gutt|gutt|monkey from ice age
+An Ape Named Ape|ape|george of the jungle ape
+Goodnight Gorilla|good night gorilla
+Furious George
+Curious George|george|curius george|man in the yellow hats monkey
+Rafiki|rafiki the baboon|monkey from the lion king|lion king monkey|rafeeki
+Winston|winston overwatch
+Boots|boots the monkey|dora monkey|dora the explorer monkey
+Bubbles|michael jacksons monkey|bubbles michael jacksons chimp|michael jacksons chimp
+Kala|tarzans mom|tarzans mother
+Marcel|marcel friends|ross's monkey
+Ivan|the one and only ivan|ivan the gorilla
+Jack|jack the baboon|pirates of the caribbean monkey|mvp|most valuable primate
+Phil|phil and mason
+Aiai|super monkey ball
+Mr. Teeny|krustys monkey
+Suzanne|suzanne blender
+PG Tips Monkey|monkey pg tips
+Johnny|johnny from sing|johnny sing|gorilla from sing
+King Louie|ape from the jungle book|orangutan from the jungle book|jungle book monkey|king louis
+Coco Monkey|coco pops monkey
+Five Little Monkeys|five little monkeys jumping on the bed|5 little monkeys
+Hear no evil|see no evil hear no evil speak no evil|hear no evil see no evil speak no evil
+Dunston|dunston checks in
+Amy|amy congo
+Terk|turk|turk from tarzan|terk from tarzan|terkina
+Guenter|gunther|guenther|futurama gunther
+Abu|aladdins monkey|monkey from aladdin|aboo
+Planet of the Apes|ape from planet of the apes
+Harambe|harambay
+Caesar|ceaser
+Grodd|grod
+Monkey|kung fu panda monkey|munkey|monkie
+Diddy Kong|didy kong|didy
+King Kong|kingkong|kong skull island|king kong lives
+Dixie Kong|dixie
+Kiddy Kong|kiddy
+Chunky Kong|chunky
+Lanky Kong|lanky
+Wrinkly Kong|wrinkly
+Cranky Kong|cranky
+Candy Kong|candy
+Tiny Kong|tiny
+Swanky Kong|swanky
+Bluster Kong|bluster
+Funky Kong|funky
+Sun Wukong|son goku|son goku the monkey king
+Six-Eared Macaque|liu er mihou
+Hanuman|anjaneya|bajrangbali|maruti|hanumanji|lord hanuman|monkey king hanuman
+Sugriva|sugreeva
+Vali|vaali
+Snowflake|copito de nieve
+Nim Chimpsky|nim
+Magilla Gorilla|magilla
+Mighty Joe Young|mighty joe|joe young
+Nilsson|herr nilsson|pippis monkey
+Proximus|proximus caesar
+General Ursus|ursus|ursus the gorilla
+Punch|punch kun|punch the monkey
+
+[drop]
+funky
+punch kun
+king julien xiii

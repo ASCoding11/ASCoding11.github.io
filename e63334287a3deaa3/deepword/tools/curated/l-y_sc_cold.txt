@@ -32,6 +32,50 @@ snowball
 Arctic
 feet
 polar bear
+iceberg
+glacier
+--- 30
+icicle
+Greenland
+Iceland
+Russia
+hail
+blizzard
+snowflake
+snowstorm
+avalanche
+ice rink
+ice hockey
+skiing
+swimming pool
+cold shower
+ice bath
+ice pack
+water bottle
+iced tea
+iced coffee
+smoothie
+juice
+lemonade
+Coke
+frozen yogurt
+yogurt
+wind
+rain
+fan
+hands
+Elsa
+Frozen
+Olaf
+frost
+night
+tile floor
+Beer
+frozen pizza
+Mars
+snake
+Cold drinks
+husky nose
 
 [gem]
 liquid nitrogen
@@ -88,7 +132,7 @@ Arctic Circle
 Ice hotel
 Ice cave
 Lambeau Field
-Mountain stream
+Mountain stream|river|stream
 Spring water
 Well water
 Creek
@@ -182,7 +226,7 @@ Iced latte
 Frappe
 Ice water
 Beer
-White wine
+White wine|wine
 Champagne
 Mojito
 Chocolate milk
@@ -247,15 +291,15 @@ Chest freezer|deep freeze
 Water cooler
 Water fountain|drinking fountain
 Cold compress
-Cold side of the pillow
-Bed sheets
-Leather seats in winter
-Window in winter
+Cold side of the pillow|other side of the pillow|pillow
+Bed sheets|sheets|bed
+Leather seats in winter|leather seat|car seat|leather seats
+Window in winter|window
 Windshield
 Metal bench
-Stone
+Stone|rock|rocks
 Granite countertop
-Concrete floor
+Concrete floor|concrete
 Bathroom floor
 Porcelain
 Glass
@@ -265,8 +309,8 @@ Silverware
 Frosted mug
 Ceiling fan
 Swamp cooler
-Cold water tap
-Freezer aisle
+Cold water tap|tap water|cold water|cold tap
+Freezer aisle|frozen aisle|frozen section
 Meat locker
 Wine cellar
 Root cellar
@@ -275,7 +319,7 @@ Icebox
 Morgue
 Cold storage
 Cryotherapy
-Cryogenic chamber
+Cryogenic chamber|cryo chamber|cryogenics
 Cooler bag
 # Science.
 Liquid hydrogen
@@ -312,19 +356,8 @@ Polar plunge
 Cold plunge
 Ice swimming
 # Animals.
-Arctic fox
-Snowy owl
-Musk ox
-Reindeer|caribou
-Narwhal
-Beluga
-Snow leopard
-Yak
-Arctic hare
 Icefish
-Woolly mammoth
 Ice worm
-Krill
 Greenland shark
 Lizard
 Turtle
@@ -351,8 +384,8 @@ Kyurem
 Snowpiercer
 The Day After Tomorrow
 # Feelings and the body.
-Cold shoulder
-Cold heart
+Cold shoulder|shoulder
+Cold heart|heart
 Cold sweat
 Cold stare
 Ice queen
@@ -361,7 +394,7 @@ Frostbite
 Hypothermia
 Nose
 Fingers
-Corpse|dead body
+Corpse|dead body|dead people
 Vampire
 Ghost
 # More cold things.
@@ -468,20 +501,7 @@ Chukotka
 Sakhalin
 Kola Peninsula
 Arctic char
-Emperor penguin
-King penguin
-Adelie penguin
-Harp seal
-Sea otter
-Arctic wolf
-Snow goose
-Ptarmigan
-Lemming
-Arctic tern
-Wood frog
 Antarctic toothfish
-Snow flea
-Winter moth
 Frost giant
 Ice giant
 Ice dragon
@@ -497,3 +517,60 @@ Beyond the Wall
 Jotunheim
 Niflheim
 Starkiller Base
+Christmas
+Sandwich
+Grocery store|supermarket
+Cold drinks|cold drink|drink|drinks
+My ex|ex|your ex|ex girlfriend|ex boyfriend
+Frozen food|frozen foods
+Leftovers
+Office
+Garage
+New York|nyc
+Boston
+England|uk|britain|united kingdom
+Aloe vera|aloe
+Wet clothes|wet socks
+Martini|cocktail
+Fall|autumn
+leftover pizza|pizza
+swimming pool|swimming
+ocean|sea
+cold shower|shower
+dark side of the Moon|moon
+tile floor|floor|tile|tiles
+toilet seat|toilet
+hands|my hands|doctors hands
+feet|my feet
+mountain top|mountain
+liquid nitrogen|nitrogen
+cereal milk|cereal
+movie theater|cinema
+classroom|school
+walk-in freezer|walk in fridge
+car in winter|car|car in the morning
+steering wheel in winter|steering wheel
+lunch meat|cold cuts
+husky nose|husky
+Italian ice|water ice
+ice hockey|hockey
+slushie|slushy
+air conditioner|air con
+ice skates|ice skating
+snowboard|snowboarding
+ice|ise
+snow|sno
+Antarctica|anartica
+water|wotter
+popsicle|popsical
+milk|melk|mlik
+igloo|iglu|iglo|eagloo
+ocean|oshun|oshen
+metal|metle|mettle
+Arctic|artick
+feet|feat
+iceberg|iceburgh
+
+[drop]
+snow boots
+elf on the shelfs north pole

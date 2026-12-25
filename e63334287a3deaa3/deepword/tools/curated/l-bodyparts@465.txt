@@ -67,3 +67,12 @@ lens
 [drop]
 dna
 loop of henle
+elbow
+stomach
+teeth
+tongue
+eyelid
+thumb
+thigh
+heart
+skull

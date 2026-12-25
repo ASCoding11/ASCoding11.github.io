@@ -193,6 +193,31 @@ Neymar|naymar|neymer
 Sandro
 Ronaldo|cristiano
 Fagner
+Pelé|paley|peley|pele brazil|peleh|palay
+Neymar|niemar
+Ronaldinho|dinho
+Ronaldo|brazilian ronaldo
+Marta|marta vieira|marta brazil
+Kaká|kaka brazil|kakha
+Cafu|kafu|cafoo
+Marcelo|marsello|marcelo vieira
+Casemiro|casimero
+Rodri|rodree
+Pedri|pedree
+Gavi|gavy|gavie
+Raphinha|rafina|rafinia
+Fred|fred man united
+Ederson|ederson moraes
+Fabinho|fabhino
+Hulk|hulc|givanildo|hulk brazil
+Xavi|xavi hernandez|zavi|xavy
+Isco|isko|isco alarcon|ysco
+Deco|dekko|decko|deko
+Pepe|pepi|pepe portugal
+Nani|luis nani
+Antony|antony brazil|antonie
+Alisson|alisson becker|alisson beker
+Jorginho|jorghino|georginho
 
 [drop]
 ezequiel fernandez

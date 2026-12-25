@@ -108,6 +108,12 @@ one that is not in `HK.TITLES` is ignored (`phone-check.js titles`). Kept in `lo
 much faster than real time (`GAME=<folder>` measures another copy of the site, for before and after; `HZ=30` plays
 at 30 steps a second). Change the numbers in `HK.LEVELS` with it, not by feel.
 
+**When the host leaves,** the next page takes the bots over (`becomeHost` in `js/net.js`). It only hears that a bot
+climbs, not which tree, so `upTree` works that out: a bot on the branches stays there, one on the trunk or between the
+two climbs down, and one still on the ground thinks again. Before December 2026 the match froze if a bot was climbing.
+`node e63334287a3deaa3/hemlock/tests/handover-check.js [pair] [part]` plays a handover with two pages and a stand-in
+database (`GAME`, `GAME2`: the old and new copies of the site; the file's top lists the parts).
+
 **Sitting it out isn't the best plan:** bots look up into the trees now and then and go up after whoever sleeps
 there, sleep heals less the longer nobody has come within sight of you (`aloneT`), a place reached without doing
 anything is never your best (`M.tookPart`), and once three or fewer are left the fog hurries (`M.hurry` in

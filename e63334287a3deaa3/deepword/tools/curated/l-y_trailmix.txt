@@ -286,8 +286,8 @@ Turkey jerky
 Biltong
 Freeze dried cheese|cheese bites
 Orange zest
-Candy|sweets|candies|candy pieces
-Crackers|cracker|mini crackers|savory crackers
+Candy|sweets|candies|candy pieces|cany|kandy|candee|cady|cndy
+Crackers|cracker|mini crackers|savory crackers|krackers
 Berries|berry|dried berries|mixed berries
 Cookies|cookie|cookie pieces|cookie bits|biscuits
 Yogurt|yoghurt|yogurt bites|yogurt drops|yogurt clusters|yogurt melts|yogurt covered nuts
@@ -340,6 +340,12 @@ pistachios|pistashios|pistacios|pistaccio
 macadamia|macadamians|macadamia nuts pieces
 animal crackers|animal cookies
 nuts|nut
+m&ms|mms
+nuts|nutz|nust|nutes
+chex|cheks|checkx|chekx
+honey|hony|hunny|hunney|honie
+salt|sault|slat|satl
+dates|daits
 
 [drop]
 peanuts|satay

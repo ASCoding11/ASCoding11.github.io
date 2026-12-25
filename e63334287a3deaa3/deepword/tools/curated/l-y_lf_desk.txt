@@ -637,3 +637,6 @@ Metronome
 Tuning fork
 Harmonica
 Ukulele
+
+[drop]
+office chair

@@ -270,9 +270,6 @@ yen sid
 humphrey the bear
 morph
 
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is famous enough to stay on the said list.
-
 [add]
 Mozus Trein
 Madame Meow
@@ -2458,6 +2455,42 @@ Sashi Kobayashi|sashi
 Boone Wiseman|boone
 Rippen
 McSweats
+minnie mouse|minerva
+mulan|moolan
+maui|mowi|mawi|mowee
+mufasa|mustafa lion king|moofasa
+mushu|mushoo
+merida|mireda
+mike wazowski|mike from monsters inc
+mowgli|moglee
+mater|mater the tow truck
+Marlin|marlon nemo
+Mr. Potato Head|mr potato|mister potato head
+maximus|maximus the horse
+marie|mari
+miguel|megel
+meeko|meko|meko the raccoon|miko
+magic carpet|magic rug
+Mr. Manchas|manchas
+Ming Lee|ming
+Meilin Lee|meilin
+Miriam Mendelsohn|miriam
+Michael Darling|michael
+belle|bella
+genie|jeanie|jenie
+kuzco|cuzco|cusco
+simba|cimba
+goofy|gufey
+woody|woodie|wudy
+pumba|poomba
+mushu|moosh
+dopey|dopie|dopy
+bruno|broono
+baloo|ballu|balue
+daisy|dazie
+flynn|flin|flyn
+ralph|ralf|raulf
+happy|hapie|hapee
 
 [drop]
 # The same character twice under a longer name: the longer name is now a spelling of the short one (see [add]).

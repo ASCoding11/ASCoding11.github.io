@@ -3,7 +3,7 @@ list: ~471
 # top of tools/curate.js. Prompts that use the list:
 #   471 | Name a square number from 1 to 400
 # A closed set: 1 x 1 to 20 x 20, twenty numbers, all here. Nothing to add but spellings: the numbers in words, and
-# written as a square ("12 squared", "12x12", "12^2", which reads as "12 2"). It is a small set: only the squares
+# written as a square ("12 squared", "12x12", "12 to the power of 2"; not "12 2"). It is a small set: only the squares
 # of 14 and 16 to 19 are honestly rarely said, so exactly five answers score 90 and three of them are the gems.
 # Then: node tools/curate.js check ~471
 

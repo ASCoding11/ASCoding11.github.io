@@ -172,7 +172,9 @@
   // however long you stay away (`first` on the day the hills open for the first time); each is +`per` on every sale for
   // good, in every new camp too. body: the trunk. With the zip line up, `ride` is where you step on: up to the lookout and
   // down the wire to `land`, near the sawmill. A piece is only ever added at the end of `parts`.
-  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: [[13, 3], [19, 2], [22, 1]], first: 1, sec: 65, min: 10, max: 240, per: 0.01,
+  // Then the whole house once more, a piece a day (`over`): each is made anew by the job of the piece `shift` further on, is worth another
+  // `per` and `sec` seconds of income at once, and hangs a lantern in the tree (treehouse.js); after the last one the maple blooms.
+  D.HOUSE = { at: [-34.6, 5.0], body: [-35.2, -34.0, 4.4, 5.6], drop: [-29.4, 8.4], day: [[13, 3], [19, 2], [44, 1]], first: 1, over: { shift: 2, per: 0.02, sec: 600 }, sec: 65, min: 10, max: 240, per: 0.01,
     planks: 60, chairs: [4, 10], nails: 12, dabs: 8, blows: 3, dip: 0.5, spots: [[-32.1, 9.3], [-37.7, 8.4], [-31.4, 4.6], [-35.4, 9.6], [-38.2, 5.4]],
     ride: [-31.6, 6.3], top: [-33.0, 5.0, 5.0], land: [-2.6, 3.3, 4.5],
     pots: [[-29.9, 6.2], [-28.2, 7.4], [-28.2, 9.4], [-30.1, 10.5]], paints: [['cherry', 'Pink'], ['golden', 'Yellow'], ['frost', 'Sky blue'], ['star', 'Purple'], ['redwood', 'Red'], ['ember', 'Orange']],
@@ -186,7 +188,9 @@
   // more when they are all it asks for); chairs: how much of an armful, and the most; max: the most of anything. per: what
   // each present is on every sale. gifts: [id, name, where it stands, how near you make it move (1.7)], one for each shop in
   // turn, three times round; how they look: gifts.js. A present is only ever added at the end.
-  D.BOAT = { drop: [-13, 10.6], at: [-13.2, 14.2], trip: 660, per: 0.01, sec: 80, planks: 4, one: 1.5, chairs: [0.8, 24], max: 240,
+  // When all presents are there it goes on for cash (more): `sec` seconds of income a load, and a shop's flag on the mast at `mast`;
+  // when all eight are up, `per` more on every sale for good, and the next eight begin.
+  D.BOAT = { drop: [-13, 10.6], at: [-13.2, 14.2], trip: 660, per: 0.01, more: { sec: 240, per: 0.02, mast: [-15.9, 12.5], flags: ['#ff5a5f', '#ffd23f', '#3f8cff', '#39c06b', '#ff8fb4', '#ff9f1c', '#9b7bff', '#5fd3e8'] }, sec: 80, planks: 4, one: 1.5, chairs: [0.8, 24], max: 240,
     wish: [['plank', 'furn'], ['wood', 'wood'], ['wood', 'plank'], ['plank'], ['furn', 'wood'], ['plank', 'wood'], ['furn'], ['wood', 'wood']],
     gifts: [['hop', 'Hopscotch', [-3.6, 6.9]], ['oven', 'Bread oven', [-13.9, -2.9]], ['row', 'Rowing boat', [-5.6, 14.3], 3.4], ['hens', 'Three hens', [-15.4, -10]], ['fount', 'Fountain', [-21.2, 5.1]], ['bell', 'Fire bell', [14.4, -7.6]], ['books', 'Book box', [-4.6, -11]], ['drum', 'Big drum', [-16.2, -1.2]],
       ['pole', 'School flag', [-10.8, 0.5]], ['cookies', 'Cookie stall', [18, 0.7]], ['sail', 'Sailing boat', [10.4, 14.6], 3.6], ['sheep', 'Two sheep', [-19.6, -10.6]], ['lights', 'Party lights', [-5.6, 16.6], 5.6], ['sheet', 'Jumping sheet', [-16.2, 4.7]], ['nook', 'Reading corner', [-28, 3.5]], ['chimes', 'Wind chimes', [27, 11.2]],
@@ -295,6 +299,24 @@
   // paid when the work leads to something and for `max` seconds at most, so whoever works earns about 1.3 to 1.5 times what somebody does
   // who only stands there, in a grown camp too (measured: 1.07 to 1.23 without it)
   D.HAND = { share: 0.33, max: 20, rest: 40 };   // rest: standing at the counter counts for so long after your last step
+  // CAMP BADGES (js/badges.js): twelve things to count, each with levels without end: the first at the counts in `at`, then one every
+  // `step`. per: what a level adds to every sale for good; sec: seconds of income it pays at once, and `most` of them if many come at
+  // once; near: how far along the goal box starts to speak of it (never of the `late` ones, which go by the day or the camp).
+  D.BADGE = { per: 0.01, sec: 180, most: 5, near: 0.85 };
+  D.BADGES = [
+    { id: 'chop',  ico: '🪓', name: 'Timber!',         text: 'Trees you felled',             at: [50, 150, 300, 600, 1000, 1500], step: 600 },
+    { id: 'log',   ico: '🪵', name: 'Log hauler',      text: 'Logs you brought in', at: [100, 300, 600, 1200, 2000, 3000], step: 1200 },
+    { id: 'serve', ico: '🛎️', name: 'Good service',    text: 'Customers you served',         at: [50, 150, 300, 600, 1000, 1500, 2200], step: 1200 },
+    { id: 'order', ico: '📦', name: 'Big orders',      text: 'Big orders finished',          at: [5, 15, 30, 50, 75], step: 30 },
+    { id: 'wake',  ico: '⏰', name: 'Rise and shine',  text: 'Helpers you woke up',          at: [5, 15, 30, 50, 80], step: 40 },
+    { id: 'job',   ico: '📋', name: 'Job well done',   text: "Today's jobs done",            at: [3, 9, 18, 30], step: 12, late: 1 },
+    { id: 'house', ico: '🏠', name: 'House builder',   text: 'Treehouse pieces built',       at: [3, 8, 13, 22, 28, 33, 38, 44], step: 1e9, late: 1 },
+    { id: 'boat',  ico: '⛵', name: 'All aboard',      text: 'Boats you loaded',             at: [2, 6, 12, 24], step: 12 },
+    { id: 'giant', ico: '🌳', name: 'Giant feller',    text: 'Giant trees cut',              at: [3, 10, 25, 50], step: 30 },
+    { id: 'catch', ico: '🌊', name: 'River catcher',   text: 'Logs caught in the river',     at: [30, 100, 250, 500, 900, 1400], step: 600 },
+    { id: 'camp',  ico: '⭐', name: 'Fresh start',     text: 'New camps started',            at: [1, 3, 6, 10, 15], step: 5, late: 1 },
+    { id: 'lodge', ico: '🏨', name: 'Lodge keeper',    text: 'Great Lodge parts built',      at: [1, 6, 12, 18, 24], step: 6, late: 1 }
+  ];
   D.INC = 300;            // S.inc, the average income: over how many seconds of play
   D.BAL = 3;              // the price list saves are stamped with (core.js oldPrices)
 

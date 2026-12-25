@@ -35,6 +35,49 @@ Turkey
 Bear
 Monkey
 --- 30
+Raven
+Owl
+Chipmunk
+Hedgehog
+Badger
+Dove
+Blue jay
+Cardinal
+Bee
+Butterfly
+Mosquito
+Worm
+Beetle
+Lizard
+Frog
+Toad
+Swan
+Moose
+Groundhog
+Eagle
+Falcon
+Vulture
+Hummingbird
+Woodpecker
+Magpie
+Blackbird
+Bobcat
+Mountain lion
+Alligator
+Turtle
+Parrot
+Snail
+Slug
+Wasp
+Moth
+Fish
+Insect
+Chicken
+Parakeet
+Peacock
+Wild boar
+Feral horse
+Feral pig
 
 [gem]
 Peregrine falcon
@@ -125,11 +168,11 @@ Sika deer
 Muntjac
 Axis deer|chital
 Javelina|collared peccary
-Feral pig
+Feral pig|pig
 Wild pig
 Warthog
 Bighorn sheep
-Feral goat
+Feral goat|goat
 Black bear
 American black bear
 Brown bear
@@ -491,7 +534,7 @@ Goshawk
 Buzzard
 Common buzzard
 Red kite
-Black kite
+Black kite|kite
 Mississippi kite
 Osprey
 Merlin
@@ -521,7 +564,7 @@ Jungle crow
 Large billed crow
 Japanese crow
 Indian peafowl
-Feral horse|mustang
+Feral horse|mustang|horse
 European hamster
 Porcupine
 Crested porcupine
@@ -545,3 +588,67 @@ Meerkat
 Camel cricket
 Mole cricket
 Wild parrot
+Insect|bug|bugs
+Gopher
+Marten
+Pigeon|pidgin|pigin|sidewalk pigeon
+Squirrel|squirl|skwirl|squirell
+Cockroach|roach|roaches
+Rat|sewer rat|city rat|subway rat|pizza rat
+Goose|geese|goos
+Rabbit|bunny|wabbit
+House finch|finch
+Leopard|panther
+Mouse|mous
+Cat|kat
+Dog|dawg
+Bird|brid|burd
+Crow|cro
+Fox|foks
+Snake|snak
+Duck|duk|duc
+Hawk|hauk
+Deer|dear|dere
+Bear|bare
+Monkey|monkie|munkey
+Fly|fli
+Owl|oul
+
+[drop]
+cozumel raccoon
+barbados raccoon
+guadeloupe raccoon
+tres marias raccoon
+andaman wood pigeon
+bonin wood pigeon
+black wood pigeon
+nilgiri wood pigeon
+ryukyu wood pigeon
+silvery pigeon
+sri lanka wood pigeon
+speckled wood pigeon
+ashy wood pigeon
+mauritian wood pigeon
+madeiran wood pigeon
+white quilled rock pigeon
+chestnut quilled rock pigeon
+mindoro black rat
+minahasa masked owl
+taliabu masked owl
+desert owl
+northern white faced owl
+guadeloupe big brown bat
+sierra nevada red fox
+cascade red fox
+himalayan red fox
+alaska red fox
+con song long tailed macaque
+kemujan long tailed macaque
+dark crowned long tailed macaque
+lasia long tailed macaque
+maratua long tailed macaque
+simeulue long tailed macaque
+mariana mallard
+desroches cockroach
+gerlachs cockroach
+broad keys cockroach

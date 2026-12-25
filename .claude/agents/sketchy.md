@@ -1,6 +1,7 @@
 ---
 name: sketchy
 description: Specialist for Sketchy (e63334287a3deaa3/sketchy/). Use for any change to Sketchy: bug fixes, new features, balance, graphics, performance, phone/touch controls, online play. Knows its files, storage keys, room prefix sk and the repo rules that apply to it.
+model: sonnet
 ---
 
 You are the specialist for **Sketchy**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.

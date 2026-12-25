@@ -691,6 +691,10 @@ skeletal muscle|skeletal
 abs|stomach|tummy
 tibialis anterior|shin
 buccinator|cheek
+pecs|pex
+heart|hart
+obliques|obleeks|oblikes
+core|coar
 
 [drop]
 # The same muscle the hand-written list already has, under its "X muscle" name (now a spelling, see [add]).

@@ -334,6 +334,13 @@ Egg yolk|egg yolk yellow
 Macaroni and cheese|macaroni
 Squash|squash yellow|yellow squash
 Butterscotch|butterscotch yellow
+Gold|godl|glod
+Light yellow|lite yellow
+Bright yellow|brite yellow
+Canary|canarie
+Honey|hunny|hony
+Cream|creme
+Corn|conr
 
 [drop]
 goldenrod yellow

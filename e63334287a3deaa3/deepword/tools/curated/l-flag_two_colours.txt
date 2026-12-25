@@ -59,7 +59,7 @@ kyrgyzstan
 [add]
 # England and Scotland are countries with their own two-colour flags (the red cross on white, the white saltire
 # on blue), and UK players will type them. Wales has three colours and stays out.
-England
+England|ingland
 Scotland
 # Other names people use, and a misspelling the typo rule does not catch.
 monaco|monoco|principality of monaco
@@ -91,3 +91,11 @@ palau|pelau|pallau|belau
 bahrain|bahrane
 kyrgyzstan|krygystan|kyrgastan|krgyzstan|kirgizia
 singapore|singapur
+japan|japn
+canada|kanada
+china|chyna|shina
+ukraine|youkraine
+greece|grees
+austria|ostria
+singapore|cingapore
+georgia|jeorgia

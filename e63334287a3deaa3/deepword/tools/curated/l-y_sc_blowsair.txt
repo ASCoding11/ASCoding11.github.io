@@ -35,6 +35,39 @@ bellows
 trumpet
 sneeze
 --- 30
+Person
+truck
+train
+rocket
+propeller
+drone
+Jet
+Wind turbine
+blizzard
+thunderstorm
+breeze
+dragon
+Bird
+eagle
+elephant
+flute
+saxophone
+tuba
+trombone
+harmonica
+bagpipes
+Air horn
+straw
+Fart
+Burp
+Cough
+Computer
+air compressor
+desk fan
+door
+Window
+Mother Nature
+Hand
 
 [gem]
 Dyson
@@ -126,20 +159,13 @@ Ehecatl
 Feng Bo
 Pazuzu
 Hurakan
-Kamikaze|divine wind
 Air bender|airbender
 Red Tornado
 Whirlwind
 Wind Waker
 Pidgeot
 Tornadus
-Paper airplane
-Pinwheel
-Wind chime
-Windsock
-Weather vane
-Wind turbine
-Wind farm
+Wind turbine|turbine
 Electric fan
 Oscillating fan
 Pedestal fan
@@ -152,7 +178,6 @@ Battery fan
 Hand fan|folding fan
 Ceremonial fan
 Palm leaf fan
-Fan palm
 Church fan
 Japanese fan|sensu|uchiwa
 Peacock feather fan
@@ -170,7 +195,6 @@ Duct fan
 Centrifugal fan
 Axial fan
 Squirrel cage fan|blower fan
-Radiator
 Cooling tower
 Wind generator
 Air handler
@@ -186,7 +210,7 @@ Car vent
 Blower motor
 Turbocharger|turbo
 Supercharger
-Exhaust pipe|tailpipe
+Exhaust pipe|tailpipe|exhaust
 Muffler
 Leaf vacuum
 Backpack blower
@@ -194,16 +218,13 @@ Snowblower
 Air blower
 Air gun|air nozzle
 Blow gun
-Air horn
+Air horn|horn
 Compressed air
 Air duster
 Air brush|airbrush
 Spray gun
 Paint sprayer
 Sandblaster
-Pressure washer
-Pneumatic drill
-Jackhammer
 Air tank
 Air bag|airbag
 Whoopee cushion
@@ -215,7 +236,7 @@ Balloon pump
 Helium tank
 Inflator
 Tire inflator
-Bounce house
+Bounce house|bouncy castle
 Inflatable slide
 Air dancer
 Parade balloon
@@ -228,7 +249,6 @@ Jet
 Jet ski
 Fighter jet
 Passenger jet
-Glider
 Biplane
 Seaplane
 Propeller plane
@@ -238,7 +258,6 @@ Tiltrotor
 Quadcopter
 Rocket engine
 Space shuttle
-Fireworks
 Bomb
 Blast
 Shock wave
@@ -252,9 +271,6 @@ Jet dryer
 Steam
 Steam engine
 Steam train
-Kettle
-Pressure cooker
-Whistling kettle
 Geyser
 Blowhole
 Sea cave blowhole
@@ -267,10 +283,9 @@ Skyscraper|tall building
 Subway train
 Semi truck
 Motorbike
-Speedboat
+Speedboat|boat
 Snowmobile
 Open window
-Slamming door
 Air curtain
 Chimney
 Fireplace draft
@@ -285,7 +300,6 @@ Blowpipe
 Blowgun|blow dart
 Peashooter
 Spitball straw
-Bubble wand
 Bubble blower
 Bubble gun
 Party blower|noisemaker
@@ -371,7 +385,6 @@ Burp
 Huff and puff
 Raspberry
 Bubble blowing
-Baby
 Dog
 Cat hissing
 Snake hissing
@@ -386,7 +399,6 @@ Blue whale
 Sperm whale
 Orca|killer whale
 Manatee
-Pufferfish|blowfish
 Bird
 Owl
 Pelican
@@ -398,40 +410,30 @@ Falcon
 Crow
 Pigeon
 Seagull
-Ostrich
-Peacock
-Moth
-Fly
 Wasp
 Hornet
-Locust swarm
-Mosquito
 Bat wings
-Flying squirrel
 Pterodactyl
 Phoenix
 Griffin
 Pegasus
 Thunderbird
 Wyvern
-Fairy
-Angel
 Horse snorting
 Lion roar
 Lawn mower
-Generator
 Engine
 Car engine
 Oven fan
 Microwave fan
-Fridge fan
+Fridge fan|fridge
 Freezer fan
 Laptop fan
 Graphics card fan|gpu fan
 CPU fan|cpu cooler
 Server fan
-PlayStation fan
-Xbox fan
+PlayStation fan|ps5|ps4|playstation
+Xbox fan|xbox
 Projector fan
 Power supply fan
 Printer fan
@@ -439,19 +441,16 @@ Fan heater
 Dyson Airblade
 Air purifier fan
 Air freshener
-Diffuser
 Humidifier mist
 Fog machine
 Snow machine
 Confetti cannon
 T-shirt cannon
-Leaf shredder
 Grain blower
 Insulation blower
-Cotton candy machine
 Popcorn machine fan
-Wind instrument
-Brass instrument
+Wind instrument|instrument|musical instrument
+Brass instrument|brass band
 Woodwind
 Dust collector
 Fume hood
@@ -476,9 +475,8 @@ Air line
 Hand-cranked fan
 Solar fan
 Radiator fan
-Truck air brakes
-Air brakes
-Vertical wind tunnel
+Air brakes|truck air brakes
+Vertical wind tunnel|indoor skydiving
 Air cannon
 Vortex cannon
 Smoke ring
@@ -498,3 +496,66 @@ Jupiter
 Saturn
 Mars dust storm
 Great Red Spot
+Person|people|human|humans|man|woman|kid|kids|girl|boy
+Computer|laptop|pc
+Fart|farting|farts|bum|butt
+Hand|hands
+Magazine
+Newspaper
+Mother Nature|nature
+Window
+Subway
+air conditioner|air con
+Big Bad Wolf|wolf
+Dyson|dyson fan
+jet engine|airplane engine|plane engine
+wings|bird wings
+Aang|avatar
+computer fan|pc fan|cooling fan
+convection oven|oven
+bathroom fan|extractor fan
+air compressor|compressor
+canned air|can of air|keyboard cleaner
+CPAP machine|cpap
+air hockey table|air hockey
+handheld fan|portable fan|mini fan
+leaf blower|blower
+swamp cooler|air cooler
+elephant|elephant trunk
+door|slamming door
+ocean|sea
+fan|fan blades
+paper|piece of paper
+hurricane|huracane
+balloon|bloon
+vacuum|vacume
+ceiling fan|sealing fan
+whistle|wissle
+airplane|airplain|areoplane
+vent|vint
+jet engine|jet enjin
+nose|noze
+tornado|dorothys tornado
+
+[drop]
+sail
+kite
+flag waving
+umbrella opening
+calm air
+doldrums
+languor
+mountain
+canyon
+valley
+desert
+beach
+prairie
+chicago
+antarctica
+tree
+hair salon
+nintendo cartridge
+dorothys tornado
+towel
+blanket

@@ -252,6 +252,9 @@ Somnus
 Aegis|minervas moon aegis
 Gorgoneion
 Nunam
+europa|yuropa
+charon|sharon
+rhea|rhia
 
 [drop]
 # Not a moon: an old Chinese word for the Moon itself that the data listed as if it were a separate satellite.

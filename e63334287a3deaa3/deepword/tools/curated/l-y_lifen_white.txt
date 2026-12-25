@@ -403,6 +403,18 @@ Bright white|brilliant
 Pure white|pure
 Plaster|plaster white
 Stone white|stone
+Snow|snwo|sonw
+Pearl|perl
+Bone|boen|bnoe
+Beige|beig
+Bright white|brite white
+Milk|mikl|mlik|mik
+Light gray|lite gray
+Cotton|coton
+Chalk|chak|chok
+Porcelain|porselin
+Rice|riec|rcie
+Lace|laec
 
 [drop]
 clear

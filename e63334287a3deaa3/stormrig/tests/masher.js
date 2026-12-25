@@ -45,7 +45,7 @@ const mash = async ({ seed, secs }) => {
     if (r < .52) { kind = 'keys'; KEYS.forEach(k => { if (rnd() < .27) fake[k] = 1; }); fake.stick = [rnd() * 2 - 1, rnd() * 2 - 1]; fake.look = [(rnd() - .5) * .12, (rnd() - .5) * .07]; until = 60 * (.3 + rnd() * 2.6) | 0; say('keys ' + Object.keys(fake).filter(k => fake[k] === 1).join('+')); return; }
     if (r < .66) { kind = 'tap'; const k = pick(KEYS); fake[k] = 1; until = 60 + rnd() * 90 | 0; say('tap ' + k); return; }
     if (r < .72) { kind = 'none'; until = 60 * (2 + rnd() * 6) | 0; say('nothing'); return; }
-    if (r < .82) { kind = 'skip'; fake.jump = 1; until = 60; say('skip' + (SR.scene ? ' (a scene)' : '')); return; }
+    if (r < .82) { kind = 'tap'; fake.jump = 1; until = 60; say('skip' + (SR.scene ? ' (a scene)' : '')); return; }
     if (r < .85) { kind = 'size'; until = 30; return; }
     if (r < .91 && P && P.hurt && !G.cine && !P.dead && !P.god && !P.frozen && (P.kind === 'bird' || P.kind === 'kettle')) { say('down'); try { P.hp = Math.min(P.hp, 5); P.hurt(500, { kind: 'blast', dir: new THREE.Vector3(0, 0, 1), at: P.cpos.clone(), force: 3, from: P.cpos.clone() }); } catch (e) { bad('thrown: ' + (e.stack || e).slice(0, 700)); } kind = 'bot'; until = 30; return; }
     kind = 'pause'; fake.pause = 1; until = 2; say('pause');

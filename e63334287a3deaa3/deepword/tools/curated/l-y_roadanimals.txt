@@ -45,3 +45,96 @@ Caribou
 Cassowary
 Camel
 Desert tortoise
+
+[drop]
+irish elk
+bluebuck
+giant bison
+steppe bison
+schomburgks deer
+schomburgk deer
+eohippus
+hagerman horse
+dawsons caribou
+harringtons mountain goat
+yukon horse
+bison latifrons
+bison antiquus
+stag moose
+libralces
+myotragus
+giant long horned bison
+sardinian dwarf deer
+equus lambei
+haringtonhippus
+straight tusked elephant
+asian straight tusked elephant
+falkland islands wolf
+short faced kangaroo
+syrian elephant
+north african elephant
+king island emu
+kangaroo island emu
+tasmanian emu
+toolache wallaby
+desert rat kangaroo
+crescent nail tail wallaby
+lake mackay hare wallaby
+eastern hare wallaby
+arabian ostrich
+eastern elk
+merriams elk
+mexican grizzly bear
+california grizzly bear
+syrian camel
+mascarene crow
+new zealand raven
+chatham raven
+high billed crow
+barbados raccoon
+relict raven
+bush antlered deer
+knifehorn deer
+chunyi
+biak threespot crow
+sulawesi striped blue crow
+spartan crow
+schauss crow
+cordelias crow
+nicobar crow
+pagenstechers crow
+seychelles crow
+weymers crow
+swainsons crow
+biak dark crow
+toblers crow
+sulawesi pied crow
+javan crow
+seram crow
+sumatran crow
+murphys crow
+andaman crow
+bismark crow
+oriental magpie crow
+indian common crow
+bengal striped blue crow
+bornean striped blue crow
+bengal long branded blue crow
+cachar double branded blue crow
+brown king crow
+blue king crow
+assam blue spotted crow
+clouded magpie
+flier
+marlo
+siamese algae eater
+brown meagre
+zebra duiker
+royal antelope
+bates pygmy antelope
+water chevrotain
+indian spotted chevrotain
+yellow striped chevrotain
+malabar raven
+himalayan common raven
+patkai common raven

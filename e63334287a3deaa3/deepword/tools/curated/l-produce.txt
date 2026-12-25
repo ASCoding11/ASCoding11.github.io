@@ -527,7 +527,7 @@ Pandan
 Thai basil
 Holy basil|tulsi
 Rosemary
-Thyme
+Thyme|tyme|thym
 Sage
 Oregano
 Marjoram
@@ -2673,3 +2673,22 @@ Yuzus
 Sloes
 Okras
 luffa|loofa
+apple|appl|apel
+grape|grap|graip|grpe
+lemon|leman
+peach|pech|peche
+onion|unyun
+olive|oliv
+guava|quava
+berry|berrie|bery
+prune|prun
+dates|daits
+beets|bete|biet|beettes
+leeks|leeck|leks
+basil|basle
+gourd|gord
+caper|kapers|capors|capars|kaper
+pears|paer|perr
+plums|plm|pulm
+limes|liem|lyme|lme
+kiwis|kewi|keewee|kiwy|kwi

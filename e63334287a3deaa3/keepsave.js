@@ -8,7 +8,41 @@
  *
  * stats.js loads it in every game; Flood Crew and Quizstream, which don't have stats.js, load it themselves. It only acts in the games in OWN:
  * the folder, and how the names of that game's storage keys start (Warzone and Ironveil share one save, so they count as one game). See _docs/site/keepsave.md. Tests: _tests/keepsave.test.js.
+ *
+ * It also says so when progress isn't being saved (the browser's storage is full, or blocked), in every game that loads it: games carry on
+ * without a word when a save fails, and the player only found out the next day.
  */
+(function () {
+  'use strict';
+  if (window.BackRoomSaveNote) return;
+  var T = {
+    "Your progress isn't being saved: this browser's storage is full.": 'Tu progreso no se está guardando: el almacenamiento de este navegador está lleno.',
+    "Your progress isn't being saved: this browser is blocking storage.": 'Tu progreso no se está guardando: este navegador bloquea el almacenamiento.'
+  }, SAYS = Object.keys(T), EXTRA = /ghost|cache|replay|preview|:(bak|old|unread|seen|tab)(:|$)/i;   // EXTRA: no progress in it, and a game does without when there's no room
+  // SITE: what the site's own scripts keep (names, pictures, chat, lists they looked up), which a game's page writes too. Only a game's own save counts.
+  var SITE = /^(ais|aisle|ascoding11-\w+|autores|avatar|backroom|badges|br|bra|br-perks|brtabs|cosmetics|crown|elo|event|fbk|firebase|flex|gameshop|keybinds|lang|layout|lb|lbs|look|m|nametile|ol|party|ranked|replay|sb|school|season|sv|theme|tycoon|tycoonads|tycoonlooks|tycoons|tycoonshop|wallet)(:|$)/;
+  var me = window.BackRoomSaveNote = { said: '' }, L = null, P, get, set, lost = {};              // lost: what didn't go in, by key, until something does
+  function say(s) {                                           // once for each page, over the game, and it never takes a tap
+    if (me.said) return; me.said = s;
+    try { window.BackRoomLang.add(T); s = window.BackRoomLang.t(s); } catch (e) {}
+    try {
+      var el = document.createElement('div'); el.id = 'savenote'; el.setAttribute('role', 'status'); el.textContent = s;
+      el.style.cssText = 'position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:2147483000;width:max-content;max-width:min(92vw,460px);' +
+        'box-sizing:border-box;padding:10px 16px;border-radius:14px;background:rgba(10,14,28,.94);color:#fff;font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;' +
+        'text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.35);border:1px solid rgba(255,214,107,.7);pointer-events:none';
+      (document.body || document.documentElement).appendChild(el); setTimeout(function () { el.remove(); }, 8000);
+    } catch (e) {}
+  }
+  try { L = window.localStorage; P = Storage.prototype; get = P.getItem; set = P.setItem; } catch (e) {}
+  if (!L) return say(SAYS[1]);
+  P.setItem = function (k, v) {
+    try { set.apply(this, arguments); if (this === L) delete lost[k]; } catch (e) {
+      // a game may make room and try again, so look a moment later whether anything went in after all (one look for each key, however often the game tries)
+      if (this === L && !EXTRA.test(k) && !SITE.test(k)) try { var first = !(k in lost); lost[k] = String(v); if (first) setTimeout(function () { if (k in lost && get.call(L, k) !== lost[k]) say(SAYS[0]); delete lost[k]; }, 1500); } catch (e2) {}
+      throw e;                                                // the game finds out just as before
+    }
+  };
+})();
 (function () {
   'use strict';
   if (window.BackRoomKeep) return;

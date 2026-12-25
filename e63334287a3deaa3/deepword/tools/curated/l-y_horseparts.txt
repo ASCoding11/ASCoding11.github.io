@@ -244,3 +244,13 @@ Coronet|coronary band
 Skeleton
 Cheekbone|cheek bone
 Torso|body
+Mane|maine
+Tail|tale
+Head|hed
+Mouth|mouf
+Neck|nek
+Hair|hare
+Heart|hart
+Belly|bely
+Knee|nee
+Brain|brane

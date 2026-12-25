@@ -35,6 +35,31 @@ Khéphren Thuram
 Carlos Tevez
 Pavel Nedvěd
 --- 30
+Claudio Marchisio
+Alex Sandro
+Danilo
+Manuel Locatelli
+Teun Koopmeiners
+Francisco Conceição
+Jonathan David
+fabio cannavaro
+Lilian Thuram
+Didier Deschamps
+Filippo Inzaghi
+Gianluca Zambrotta
+Patrick Vieira
+Paolo Rossi
+Douglas Luiz
+Miralem Pjanić
+Sami Khedira
+Blaise Matuidi
+Antonio Conte
+Randal Kolo Muani
+andrea cambiaso
+Bremer
+Fernando Llorente
+Michele Di Gregorio
+Andrea Barzagli
 
 [gem]
 Michel Platini
@@ -47,64 +72,246 @@ David Trezeguet
 Gianluca Vialli
 
 [add]
-martina lenzini
+martina lenzini|lenzini
 thomas ha ler|thomas hassler|thomas hassler
 bremer|gleison bremer
 khephren thuram|khephren thuram ndoye
-fabio cannavaro
-dani alves
-nicklas bendtner
-andrea cambiaso
-matias soule
-nicolo rovella
-gianluca frabotta
-luca pellegrini
-enzo barrenechea
-vasilije adzic
-juan cabal
-renato veiga
+fabio cannavaro|cannavaro
+dani alves|daniel alves|alves
+nicklas bendtner|bendtner
+andrea cambiaso|cambiaso
+matias soule|soule
+nicolo rovella|rovella
+gianluca frabotta|frabotta
+luca pellegrini|pellegrini
+enzo barrenechea|barrenechea
+vasilije adzic|adzic
+juan cabal|cabal
+renato veiga|veiga
 alberto costa
-edon zhegrova
-hans nicolussi caviglia
-marley ake
-felix correia
-hamza rafia
-alessandro di pardo
-carlo parola
-marino magrin
-cristiana girelli
-barbara bonansea
-sara gama
-lina hurtig
-arianna caruso
-valentina cernoia
-martina rosucci
-laura giuliani
-pauline peyraud magnin
-lisa boattin
-cecilia salvai
-sofie junge pedersen
-lineth beerensteyn
+edon zhegrova|zhegrova
+hans nicolussi caviglia|caviglia
+marley ake|ake
+felix correia|correia
+hamza rafia|rafia
+alessandro di pardo|di pardo
+carlo parola|parola
+marino magrin|magrin
+cristiana girelli|girelli
+barbara bonansea|bonansea
+sara gama|gama
+lina hurtig|hurtig
+arianna caruso|caruso
+valentina cernoia|cernoia
+martina rosucci|rosucci
+laura giuliani|giuliani
+pauline peyraud magnin|magnin
+lisa boattin|boattin
+cecilia salvai|salvai
+sofie junge pedersen|pedersen
+lineth beerensteyn|beerensteyn
 julia grosso
-sofia cantore
-valentina bergamaschi
-aurora galli
-eniola aluko
-andrea staskova
-alisha lehmann
-agnese bonfantini
-benedetta glionna
-amanda nilden
-sara bjork gunnarsdottir
-linda sembrant
-estelle cascarino
-viola calligaris
+sofia cantore|cantore
+valentina bergamaschi|bergamaschi
+aurora galli|galli
+eniola aluko|aluko
+andrea staskova|staskova
+alisha lehmann|lehmann
+agnese bonfantini|bonfantini
+benedetta glionna|glionna
+amanda nilden|nilden
+sara bjork gunnarsdottir|gunnarsdottir
+linda sembrant|sembrant
+estelle cascarino|cascarino
+viola calligaris|calligaris
 tatiana bonetti
-doris bacic
-chiara beccari
-amalie vangsgaard
-paulina krumbiegel
-eva schatzer
-roberta aprile
-tuija hyyrynen
-annahita zamanian
+doris bacic|bacic
+chiara beccari|beccari
+amalie vangsgaard|vangsgaard
+paulina krumbiegel|krumbiegel
+eva schatzer|schatzer
+roberta aprile|aprile
+tuija hyyrynen|hyyrynen
+annahita zamanian|zamanian
+Augusto Owusu|owusu
+Stefano Turco|turco
+Cinesinho
+Pietro Magni|magni
+Osvaldo Novo|novo
+Guglielmo Oppezzo|oppezzo
+Giuseppe Giriodi|giriodi
+Cesare Nay|nay
+Guido Gianfardoni|gianfardoni
+Francesco Capocasale|capocasale
+Francesco Cergoli|cergoli
+Giuseppe Torriani|torriani
+Giuseppe Monticone|monticone
+Lodovico De Filippis|de filippis
+Stefano Angeleri|angeleri
+Gianluca Luppi|luppi
+Gareth Salisbury|salisbury
+Alexander Manninger|manninger
+Filippo Cavalli|cavalli
+Mihály Kincses|kincses
+Oscarre Vicich|vicich
+Alfredo Travia|travia
+Araldo Caprili|caprili
+Manu Shlomovich|shlomovich
+Vincenzo Traspedini|traspedini
+Johnny Jordan|jordan
+Luigi Pasetti|pasetti
+Roberto Tavola|tavola
+Lelio Antoniotti|antoniotti
+Giorgio Bartolini|bartolini
+Antonio Dalmonte|dalmonte
+Roberto Soldà|solda
+Ettore Mannucci|mannucci
+Piero Gibellino|gibellino
+Umberto Pinardi|pinardi
+Marco Pacione|pacione
+Giovanni Koetting|koetting
+Secondo Donino|donino
+Luigi Fuin|fuin
+Giorgio Mastropasqua|mastropasqua
+Elio Angelini|angelini
+Stefano Francescon|francescon
+Guido Del Grosso|del grosso
+Massimo Storgato|storgato
+Massimiliano Notari|notari
+Giuseppe Romano
+Dario Venitucci|venitucci
+Fausto Landini|landini
+Lino Cauzzo|cauzzo
+Carlo Volpi|volpi
+César Pellegrín|pellegrin
+Gianni Rossi
+Luigi Bosco|bosco
+Renato Caocci|caocci
+Carlo Lenci|lenci
+Gianluca Francesconi|francesconi
+Giuseppe Gaspari|gaspari
+Guido Macor|macor
+Ermanno Scaramuzzi|scaramuzzi
+Luigi Raffin|raffin
+Francesco Baldini|baldini
+Fabio Bonci|bonci
+Domenico Casati|casati
+Guido Onor|onor
+Antonio Barengo|barengo
+Pietro Fioravanti|fioravanti
+Francesco Stacchino|stacchino
+Alberto Libertazzi|libertazzi
+Salvatore Avallone|avallone
+Adriano Bonaiuti|bonaiuti
+Benjamin Onwuachi|onwuachi
+Marco Bruzzano|bruzzano
+Salvatore Jacolino|jacolino
+Davide Falcioni|falcioni
+Fabio Marchioro|marchioro
+Fabio Marangon
+Ivano Trotta|trotta
+Nicola Zanini|zanini
+Roberto Montorsi|montorsi
+Alessandro Bettega
+Massimiliano Giacobbo|giacobbo
+Romano Voltolina|voltolina
+Guerrino Rossi
+Niccolò Giannetti|giannetti
+Karl Aage Præst|Karl Aage Praest
+Gianpietro Marchetti|Giampietro Marchetti
+Gianluigi Buffon|gigi
+Alessandro Del Piero|del piero|ale del piero
+Paulo Dybala|la joya
+Giorgio Chiellini|chiello
+Leonardo Bonucci|leo bonucci
+Andrea Pirlo|il maestro
+Paul Pogba|pogboom
+Zinedine Zidane|zizou
+David Trezeguet|trezegol
+Zlatan Ibrahimović|ibra|zlatan
+Dušan Vlahović|dv9
+Kenan Yıldız|yildiz
+Michel Platini|le roi
+Roberto Baggio|il divin codino|roby baggio
+Carlos Tevez|carlitos tevez|apache
+Arturo Vidal|king arturo
+Claudio Marchisio|il principino
+Gonzalo Higuaín|pipita
+Mario Mandžukić|mandzo
+Ángel Di María|di maria|fideo
+Arthur Melo|arthur
+Wojciech Szczęsny|tek
+Khéphren Thuram|thuram junior|k thuram
+Manuel Locatelli|loca
+Michele Di Gregorio|di gregorio
+Francisco Conceição|chico conceicao
+Randal Kolo Muani|kolo muani
+Edgar Davids|pitbull
+Didier Deschamps|dede
+Fabrizio Ravanelli|the white feather
+Paolo Rossi|pablito
+John Charles|il gigante buono
+Omar Sívori|enrique omar sivori
+Emerson|emerson ferreira
+Sebastian Giovinco|formica atomica
+Fernando Llorente|il re leone
+Stephan Lichtsteiner|swiss express
+Edwin van der Sar|van der sar|vds
+Thierry Henry|titi
+Zbigniew Boniek|zibi boniek
+Emre Can|can
+Mattia De Sciglio|de sciglio
+Morgan De Sanctis|de sanctis
+Thomas Häßler|hassler
+Diego Ribas da Cunha|da cunha
+Paolo Di Canio|di canio
+Marco Di Vaio|di vaio
+Angelo Di Livio|di livio
+Paolo De Ceglie|de ceglie
+Luis del Sol|del sol
+Frederik Sørensen|sorensen
+Koni De Winter|de winter
+Luigi De Agostini|de agostini
+Dino da Costa|da costa
+Claudio Olinto de Carvalho|de carvalho
+Dario Del Fabro|del fabro
+Johannes Pløger|ploger
+Gabriele Pin|pin
+Virginio De Paoli|de paoli
+Zoran Ban|ban
+Marco De Marchi|de marchi
+Jérémie Boga|boga
+Filippo Pagnucco|pagnucco
+Justin Oboavwoduo|oboavwoduo
+Lilian Thuram|thuram
+Weston McKennie|mckenny|mckenney
+Alessandro Del Piero|del pierro|delpiero|del pero|dell piero
+Giorgio Chiellini|kiellini|chelini
+Timothy Weah|wea
+Gonzalo Higuaín|iguain
+Matthijs de Ligt|matthew de ligt
+Ángel Di María|dimaria|de maria|di mara
+Adrien Rabiot|rabbio
+Moise Kean|keane
+Wojciech Szczęsny|chesney|szesny|chezny|shezney|scezny|schezny|szcezny
+Thierry Henry|henri
+Zlatan Ibrahimović|zlatin|zlaton
+Juan Cuadrado|quadrado|quadrada
+Kenan Yıldız|yildez|yildis|yilditz|yilidz
+Carlos Tevez|tevas
+
+[drop]
+roberto crivello
+nico hidalgo
+andrea luci
+francesco scardina
+massimo paci
+joaquin correa
+mauricio pinilla
+enzo zidane
+marcelo djalo
+giuseppe materazzi
+giuseppe pillon
+franco varrella
+raman chibsah
+Khéphren Thuram|thuram

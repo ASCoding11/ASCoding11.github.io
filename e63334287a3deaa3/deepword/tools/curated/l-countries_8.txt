@@ -3,7 +3,8 @@ list: countries_8
 # top of tools/curate.js. Prompts that use the list:
 #   373 | Name a country with exactly eight letters
 # A closed set: the 25 sovereign states whose usual English name has eight letters (Sri Lanka counts its letters,
-# not its space), plus Scotland and Aotearoa (see [add]). Players count the letters of the countries that come to
+# not its space), plus Scotland and the eight-letter names people also use for a country (Aotearoa, Trinidad,
+# Hrvatska, Hayastan; see [add]). Players count the letters of the countries that come to
 # mind first, so the order is how soon a country comes to mind.
 # Then: node tools/curate.js check countries_8
 
@@ -65,3 +66,12 @@ Trinidad
 Hrvatska
 Hayastan
 cambodia|kambodia
+thailand|tylend
+portugal|portagul
+colombia|kolombia
+malaysia|maylasia
+honduras|onduras|hondorus
+zimbabwe|simbabwe
+paraguay|paragwai
+slovenia|slovania
+cameroon|kameroon

@@ -2,9 +2,10 @@ list: countries_6
 # Curated answers for the list "countries_6" (bank file l-countries_6.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   371 | Name a country with exactly six letters
-# A closed set: the 32 countries whose English name has six letters. A spelling added here must be a plain
-# misspelling of that six-letter name, never another name of a different length ("Türkiye" has seven letters and
-# stays refused). Short forms of longer names ("Bosnia") and former names ("Persia", "Ceylon") stay out.
+# A closed set of 42: the 32 countries whose English name has six letters, and ten other six-letter names people
+# really use for a country: Bosnia, Persia, Ceylon, Naoero (Nauru's name since 2026), Italia, Espana, Polska,
+# Hellas, Nippon and Bharat. A spelling added here must be a plain misspelling of a six-letter name, never another
+# name of a different length ("Türkiye" has seven letters and stays refused).
 # Then: node tools/curate.js check countries_6
 
 [said]
@@ -68,3 +69,17 @@ Polska
 Hellas
 Nippon
 Bharat
+canada|kanada
+mexico|meksico
+france|frans
+russia|rusha
+greece|grees
+turkey|turkie
+taiwan|tywan
+cyprus|syprus
+kuwait|cuwait|kuwate|quwait
+uganda|yuganda
+belize|baleze
+kosovo|cosovo
+zambia|sambia
+bhutan|bootan

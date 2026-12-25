@@ -388,6 +388,15 @@ Mushroom fried rice|fried rice
 mushroom pierogi|pierogi|pierogies|perogies
 philly cheesesteak|cheesesteak|cheese steak|philly
 gravy|brown gravy with mushrooms
+pizza|piza|peeza|pzza|pizz
+mushroom soup|mushrooms soup
+stuffed mushrooms|stuft mushrooms
+stir fry|stir frie
+omelette|omlete|omlett
+salad|salled
+gravy|gravie
+quiche|keesh|quish|kiche|keish
+pho|pha|phoo|poh|fuh|phoe
 
 [drop]
 raspberry truffle

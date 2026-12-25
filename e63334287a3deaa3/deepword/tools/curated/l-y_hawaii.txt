@@ -450,6 +450,16 @@ mango|mangoes|mangos|fresh mango
 chi chi dango|chichi dango
 musubi|musubis|rice ball
 Hawaiian ham|ham
+poke|pokay|pokie|pokey
+spam|spamb|spma
+pork|porc|prok|porke
+fish|fihs|fsih
+rice|ryce|rcie|riec
+tuna|toona
+loco moco|loko moko
+poi|pooi|poii
+guava|quava
+lychee|lychi|leechee|litchi|lichi
 
 [drop]
 shrimp|garlic shrimp

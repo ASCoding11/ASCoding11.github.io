@@ -114,3 +114,6 @@ duras grape
 nasco grape
 misty
 cesar grape
+garlic
+turnip
+taro

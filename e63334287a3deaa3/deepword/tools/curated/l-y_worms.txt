@@ -258,6 +258,7 @@ Superworm|giant mealworm beetle|king mealworm|superworm beetles|king worm|morio 
 Tent caterpillar|western tent caterpillar|eastern tent caterpillar|pacific tent caterpillar|sonoran tent caterpillar
 Hawaiian beet webworm|beet webworm moth
 Eri silkworm|eri silkmoth
+Tube worm|toob worm
 
 [drop]
 common slow worm

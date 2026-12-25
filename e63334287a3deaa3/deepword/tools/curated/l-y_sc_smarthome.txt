@@ -491,3 +491,10 @@ diffuser|oil diffuser|scent diffuser|essential oil diffuser
 plant pot|smart garden
 EV charger|tesla charger
 sprinklers|sprinkler
+lights|lites
+Alexa|alexia|elexa
+vacuum|vacume
+phone|fone|phon
+oven|ovan
+watch|wach
+Christmas lights|christmas lites

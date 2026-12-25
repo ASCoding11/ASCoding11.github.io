@@ -390,7 +390,6 @@ Search and rescue
 Sniffing out drugs
 Bomb detection
 Mine detection
-Hunting
 Truffle hunting
 Cormorant fishing
 Falconry

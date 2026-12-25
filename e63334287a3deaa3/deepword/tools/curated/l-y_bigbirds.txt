@@ -30,6 +30,20 @@ Big Bird
 Shoebill
 Toucan
 Macaw
+Canada goose
+Dodo
+Turkey vulture
+Raven
+--- 30
+Secretary bird
+Wild turkey
+Moa
+King penguin
+Snowy owl
+Great horned owl
+Osprey
+Buzzard
+Hornbill
 
 [gem]
 Kori bustard
@@ -48,7 +62,7 @@ Andean condor
 California condor
 Bald eagle
 Eastern imperial eagle
-Black and chestnut eagle
+Black and chestnut eagle|isidors eagle
 New Guinea harpy eagle
 Blakiston's fish owl|blakistons fish owl
 Powerful owl
@@ -121,7 +135,7 @@ Magnificent frigatebird
 Great frigatebird
 Great black backed gull
 Yellow billed loon
-Common loon
+Common loon|loon|great northern diver
 Southern screamer
 Horned screamer
 Thick billed raven
@@ -135,7 +149,6 @@ Woolly necked stork
 Phorusrhacos
 Kelenken
 Titanis
-Diatryma
 Genyornis
 Aepyornis
 Vorombe
@@ -244,7 +257,6 @@ Albert's lyrebird|alberts lyrebird
 Victoria crowned pigeon
 Southern crowned pigeon
 Western crowned pigeon
-Great northern diver
 Hesperornis
 Spectacled cormorant
 Moa-nalo|moa nalo
@@ -255,7 +267,6 @@ Mullerornis
 Pelagornis sandersi
 Dinornis robustus
 Turkey buzzard
-White heron
 Great white egret
 Tibetan snowcock
 Himalayan snowcock
@@ -272,3 +283,27 @@ Black curassow
 Bare faced curassow
 Red billed curassow
 Yellow knobbed curassow
+Buzzard
+Hornbill
+Ostrich|ostrige|ostridge|austrich
+Emu|emoo|eemu
+canada goose|canada geese
+Jersey Giant chicken|jersey giant
+moa|giant moa
+Eagle|egal|egle
+Swan|swon
+Goose|goos
+Hawk|hauk
+Owl|oul|owel
+Crane|crain
+Rhea|rea
+Toucan|tukan
+Cassowary|casuary
+Gastornis|diatryma
+great egret|white heron
+
+[drop]
+isidors eagle
+little bustard
+chimango caracara
+buff crested bustard

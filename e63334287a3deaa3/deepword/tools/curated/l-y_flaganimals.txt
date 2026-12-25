@@ -218,3 +218,23 @@ Whale|blue whale
 Dove|turtle dove
 Griffin|griffon
 Dog|doge|shiba inu
+Eagle|egal|eagal|egle
+Lion|lyon
+Bear|bare
+Snake|snak
+Horse|hors
+Elephant|elefent
+Tiger|tigr
+Bird|brid|berd|burd
+Fish|fihs
+Kangaroo|kangaru
+Deer|dear|dere
+Owl|oul|owel
+Leopard|lepord|leapord|lepperd
+Wolf|wofl
+Cow|kow
+Loon|lune
+Cat|kat
+Rooster|ruster
+Goat|gote|gaot
+Hawk|hauk

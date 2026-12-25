@@ -975,6 +975,13 @@ marge dursley|aunt marge dursley
 Hector Fawley|fawley
 lily|lilly
 charlie weasley|charley|charley weasley
+remus lupin|loopin
+alastor moody|moodie
+dobby|doby
+ginny weasley|jinny weasley
+cedric diggory|sedric diggory
+winky|winkie
+fluffy|fluffie
 
 [drop]
 # The same character twice: the second name is now a spelling of the first (see [add]).

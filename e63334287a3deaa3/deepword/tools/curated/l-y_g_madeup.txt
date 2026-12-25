@@ -405,14 +405,12 @@ Hidden Village
 Magnolia
 Fairy Tail guild
 Fiore
-Hunter Association
 York New City
 Orario
 Aincrad
 Alfheim Online
 Underworld
 Death City
-Ikebukuro
 Academy City
 Tokyo-3
 NERV headquarters
@@ -427,3 +425,10 @@ Kingsbury
 Valley of the Wind
 Ingary
 
+[drop]
+galaxy
+discworld mud
+alderson disk
+dark star
+shuttlecraft
+viper

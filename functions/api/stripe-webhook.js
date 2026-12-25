@@ -11,7 +11,7 @@
 // one from the other mode is written to orders/{session id} as 'unclaimed' and credits nobody. So is a test-mode payment
 // by anyone but a captain (mayPay in functions/_wallet.js): test cards are free, and what they bought would be kept.
 import { json, stripeEvent, readBody } from '../_lib.js';
-import { marketPaid } from '../_market.js';
+import { marketPaid, marketReversed } from '../_market.js';
 import { CATALOG, creditEmeralds, creditItem, recordUnclaimed, reversePayment, testMode } from '../_wallet.js';
 
 const BODY_MAX = 512 * 1024;
@@ -31,7 +31,10 @@ export async function onRequestPost({ request, env }) {
 
   if (reverse) {
     if (!modeOk) return json({ ok: true, ignored: 'mode' });
-    try { return json(Object.assign({ ok: true }, await reversePayment(env, ev, at))); }
+    try {
+      const r = await reversePayment(env, ev, at);
+      return json(Object.assign({ ok: true }, r.market ? await marketReversed(env, ev, r.market, at) : r));
+    }
     catch (e) { return json({ error: 'could not record the refund' }, 500); }   // Stripe retries
   }
 
@@ -43,9 +46,8 @@ export async function onRequestPost({ request, env }) {
   } catch (e) { return json({ error: 'could not record the payment' }, 500); }
   // A Marketplace sale (functions/_market.js): marks the deal paid, which shows the buyer and seller each other's details.
   if (s.metadata && s.metadata.kind === 'market') {
-    try { await marketPaid(env, s, at); }
+    try { return json(Object.assign({ ok: true }, await marketPaid(env, s, at))); }
     catch (e) { return json({ error: 'could not record the sale' }, 500); }   // Stripe retries
-    return json({ ok: true });
   }
   // An emerald pack (functions/_wallet.js): credits wallets/{uid} once per Checkout session, only when the amount and
   // currency paid match the pack. A mismatch is recorded in orders/{session id} with nothing credited, and not retried.

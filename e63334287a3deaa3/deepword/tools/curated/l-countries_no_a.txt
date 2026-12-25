@@ -2,8 +2,9 @@ list: countries_no_a
 # Curated answers for the list "countries_no_a" (bank file l-countries_no_a.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   370 | Name a country with no letter A in its name
-# A closed set: the 31 countries whose everyday English name has no A, and four more whose other standard name
-# has none (Côte d'Ivoire, Timor-Leste, the Kyrgyz Republic, the Holy See). A spelling added here must itself be
+# A closed set: the 32 countries whose everyday English name has no A (Niue is one), four more whose other standard
+# name has none (Côte d'Ivoire, Timor-Leste, the Kyrgyz Republic, the Holy See), and the countries whose own name
+# for themselves has none (the last block below). A spelling added here must itself be
 # free of the letter A unless it is a plain misspelling: "Britain", "Ivory Coast" and "Czechia" are other names
 # WITH an A and must stay refused.
 # Then: node tools/curate.js check countries_no_a
@@ -95,3 +96,13 @@ lesotho|losotho|lesotto
 benin|beneen
 comoros|komoros|camoros|comoras
 seychelles|seychels
+mexico|meksico
+egypt|egpt
+greece|grees
+chile|chilly|chillie|shile
+fiji|figi|feeji
+cyprus|syprus
+congo|kongo
+kosovo|cosovo
+belize|baleze
+seychelles|seshells

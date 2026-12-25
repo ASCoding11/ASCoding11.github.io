@@ -376,6 +376,15 @@ Port Talbot Town|port talbot
 Cwmbrân Town|cwmbran
 Warrenpoint Town|warrenpoint
 Bognor Regis Town|bognor regis
+Manchester City|man c
+New York City FC|new york fc|new york city football club|nyc football club|ny city fc
+Leicester City|lester city|lester|leister|lestor city
+Sporting Kansas City|kansas city sporting
+Norwich City|norridge city
+St. Louis City SC|saint louis city|saint louis city sc
+Lincoln City|lincoln imps
+Bradford City|bradfield city
+Cheltenham Town|cheltnam
 
 [drop]
 fc halifax town

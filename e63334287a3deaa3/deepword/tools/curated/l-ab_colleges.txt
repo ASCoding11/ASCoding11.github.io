@@ -533,13 +533,13 @@ Cincinnati|university of cincinnati|uc cincinnati|u of cincinnati|cincy
 Louisville|university of louisville|uofl|u of l|u of louisville
 UCF|university of central florida|central florida|u c f
 West Virginia|west virginia university|wvu|university of west virginia|w v u
-Oregon State|oregon state university|oregon st|osu corvallis|osu oregon
-Washington State|washington state university|wsu|wazzu|washington st|wsu pullman|wash state
-Colorado State|colorado state university|colorado st|csu fort collins
+Oregon State|oregon state university|oregon st|osu corvallis|osu oregon|oregon state beavers
+Washington State|washington state university|wsu|wazzu|washington st|wsu pullman|wash state|state of washington
+Colorado State|colorado state university|colorado st|csu fort collins|colo state
 San Diego State|san diego state university|sdsu|san diego st|sd state california
-Fresno State|fresno state university|california state university fresno|cal state fresno|csu fresno|fresno
+Fresno State|fresno state university|california state university fresno|cal state fresno|csu fresno|fresno|fresno st|california state fresno
 San Jose State|san jose state university|sjsu|san jose st|san josé state
-Texas State|texas state university|txst|texas state san marcos|southwest texas state
+Texas State|texas state university|txst|texas state san marcos|southwest texas state|texas st|tx state
 Nevada|university of nevada|unr|university of nevada reno|nevada reno
 Memphis|university of memphis|u of memphis|memphis state|memphis state university
 South Florida|university of south florida|usf tampa|u of south florida|south florida university
@@ -547,7 +547,7 @@ Charlotte|unc charlotte|university of north carolina at charlotte|uncc|universit
 East Carolina|east carolina university|ecu|e c u
 North Texas|university of north texas|unt|u of north texas
 UAB|university of alabama at birmingham|alabama birmingham|university of alabama birmingham
-Appalachian State|appalachian state university|app state|appstate|appalachian|asu boone|appalachain state|appalacian state
+Appalachian State|appalachian state university|app state|appstate|appalachian|asu boone|appalachain state|appalacian state|appalachian st
 Coastal Carolina|coastal carolina university|ccu|coastal
 Georgia Southern|georgia southern university|ga southern
 Georgia State|georgia state university|gsu|georgia st|ga state
@@ -590,7 +590,7 @@ Portland|university of portland|u of portland|up portland
 Pacific|university of the pacific|uop|pacific university stockton|u of the pacific
 Belmont|belmont university|belmont u
 Evansville|university of evansville|u of evansville
-Indiana State|indiana state university|indiana st|isu terre haute
+Indiana State|indiana state university|indiana st|isu terre haute|indiana state sycamores
 Murray State|murray state university|murray st
 Northern Iowa|university of northern iowa|uni|u of northern iowa
 Southern Illinois|southern illinois university|siu|siu carbondale|southern illinois carbondale|siuc
@@ -625,7 +625,7 @@ Eastern Washington|eastern washington university|ewu
 Idaho State|idaho state university|idaho st
 Northern Arizona|northern arizona university|nau|n a u
 Northern Colorado|university of northern colorado|unco|unc greeley
-Sacramento State|sac state|california state university sacramento|cal state sacramento|sacramento state university|csu sacramento
+Sacramento State|sac state|california state university sacramento|cal state sacramento|sacramento state university|csu sacramento|sacramento st
 Weber State|weber state university|weber st
 Cal State Bakersfield|csu bakersfield|csub|california state university bakersfield|bakersfield
 Cal State Fullerton|csuf|california state university fullerton|fullerton|csu fullerton|cal state fullerton university
@@ -669,7 +669,7 @@ Texas Southern|texas southern university|tsu
 Coppin State|coppin state university|coppin
 Delaware State|delaware state university|del state|dsu
 Maryland Eastern Shore|university of maryland eastern shore|umes
-Morgan State|morgan state university|morgan
+Morgan State|morgan state university|morgan|morgan st
 Norfolk State|norfolk state university|nsu
 North Carolina Central|north carolina central university|nccu|nc central
 South Carolina State|south carolina state university|sc state|scsu
@@ -2451,6 +2451,20 @@ San Francisco State University|san fran state
 SUNY|new york state university|new york state
 Mississippi State|missisippi state|mississipi state
 Grambling|grambeling state
+Ohio State|ohio state buckeyes|buckeyes
+Penn State|nittany lions
+Michigan State University|mich state|michigan state spartans
+Florida State|seminoles|florida state seminoles
+Arizona State|sun devils|arizona state sun devils|az state
+LSU|louisiana st
+Iowa State|iowa state cyclones
+Oklahoma State|oklahoma state cowboys
+NC State|north carolina st|nc st
+Utah State University|utah state aggies
+Ball State University|ball state cardinals
+Wichita State|wichita state shockers
+Montana State|montana state bobcats
+Illinois State University|ill state
 
 [drop]
 # The data lists these beside the hand-written answer for the same school, so one scored 90 and the other 30.

@@ -28,6 +28,17 @@ Altamonte Springs
 Rock Springs
 Spring Lake
 Springville
+Santa Fe Springs
+Siloam Springs
+Ocean Springs
+Desert Hot Springs
+Warm Springs
+Springdale
+--- 30
+Crystal Springs
+Manitou Springs
+Miami Springs
+Winter Springs
 
 [gem]
 Soda Springs
@@ -63,7 +74,7 @@ Valley View Hot Springs
 Waunita Hot Springs
 Iron Mountain Hot Springs
 Indian Hot Springs
-Wilbur Hot Springs
+Wilbur Hot Springs|wilbur springs
 Sycamore Mineral Springs
 Tecopa Hot Springs
 Travertine Hot Springs
@@ -136,7 +147,7 @@ Spring Hill College
 Colorado Springs Airport
 Springfield-Branson Airport
 Springettsbury
-Ojo Caliente Mineral Springs
+Ojo Caliente Mineral Springs|ojo caliente
 Sunbeam Hot Springs
 Boiling Springs Lake
 Umpqua Hot Springs
@@ -168,3 +179,27 @@ Springfield College
 Spring Arbor University
 Spring Hill Battlefield
 Spring Garden Street
+Silver Springs State Park|silver springs florida|silver springs fl
+Blue Spring State Park
+Palm Springs International Airport|palm springs airport
+Kelly Park Rock Springs
+Harbin Hot Springs|harbin springs|harbin springs annex
+Weeki Wachee Springs|weeki wachee|weekie wachee
+Berkeley Springs|berkley springs
+Saratoga Springs|saratoga
+Steamboat Springs|steamboat
+Glenwood Springs|glenwood
+Dripping Springs|drip springs
+Alice Springs|ellis springs
+Altamonte Springs|altamonte
+Santa Fe Springs|sante fe springs
+Eureka Springs|eurika springs|ureka springs|eureeka springs|yureka springs
+Siloam Springs|silome springs|salome springs|siloem springs
+Ocean Springs|oceans springs
+Pagosa Springs|pagoda springs|pagosa|pegosa springs
+Desert Hot Springs|dessert hot springs
+
+[drop]
+harbin springs
+harbin springs annex
+wilbur springs

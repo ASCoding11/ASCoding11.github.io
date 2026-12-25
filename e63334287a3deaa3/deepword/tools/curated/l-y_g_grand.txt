@@ -93,7 +93,7 @@ Grand Duchy of Lithuania
 Grand Duchy of Finland
 Grand Duchy of Baden
 Grand Duchy of Moscow
-Grand Hyatt
+Grand Hyatt|grand hyatt hotel|hyatt grand
 Grand Hotel Tremezzo
 Grand Floridian|disney's grand floridian resort|disney grand floridian|disneys grand floridian
 Grand Californian|disney's grand californian hotel|grand californian hotel|disneys grand californian
@@ -132,7 +132,7 @@ Grand Canyon of the Tuolumne
 Grand Canyon du Verdon|verdon gorge
 Little Grand Canyon
 Grand Canyon-Parashant National Monument
-Grand Canyon National Park
+Grand Canyon National Park|grand canyon np
 Grand Canyon Railway
 Grand Canyon Caverns
 Grand Canyon Lodge
@@ -247,6 +247,15 @@ Grand Bazaar|grand bazaar istanbul|istanbul grand bazaar
 Grand Palace|grand palace bangkok|bangkok grand palace
 Grand Canal|grand canal venice|venice grand canal
 Grand Avenue|grand ave mall
+Grand Teton|grand tetons national park|grand tenton national park
+Grand Prairie|grand prarie texas
+Casa Grande|casa grande ruins
+Grand Bazaar|grand bizzare
+Grand Palace|grand palis
+Grand Turk|grand turk and caicos
+MGM Grand|mgm|mgm grand casino|grand mgm|mgm grand vegas
+Grand Hotel Mackinac|mackinac grand hotel
+Grand Avenue|grand avenue chicago
 
 [drop]
 grand turk island tci

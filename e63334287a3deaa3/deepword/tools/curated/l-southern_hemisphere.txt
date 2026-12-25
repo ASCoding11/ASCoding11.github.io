@@ -2,8 +2,8 @@ list: southern_hemisphere
 # Curated answers for the list "southern_hemisphere" (bank file l-southern_hemisphere.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   364 | Name a country that lies mostly south of the Equator
-# A closed set: the forty sovereign countries with most of their land south of the line (8 in South America, 20 in
-# Africa, Indonesia and East Timor, 10 in Oceania). Left out on purpose because most of their land is north of it:
+# A closed set of 42: the countries with most of their land south of the line (8 in South America, 20 in Africa,
+# Indonesia and East Timor, 12 in Oceania with the Cook Islands and Niue). Left out on purpose because most of their land is north of it:
 # Kenya, Uganda, Somalia, Colombia, the Maldives, Sao Tome and Principe, Kiribati. Territories (Tahiti, New
 # Caledonia, the Falklands) and Antarctica are not countries.
 # Then: node tools/curate.js check southern_hemisphere
@@ -98,6 +98,13 @@ republic of the congo|congo brazaville
 DR Congo|belgian congo
 madagascar|malagasy republic
 gabon|gaboon
+australia|ostralia|austrila
+chile|chilly|chillie|shile
+fiji|feeji
+paraguay|paragwai
+zambia|sambia
+DR Congo|kongo
+seychelles|seshells
 
 [show]
 # Two Congos are right here; say which one the plain word was read as.

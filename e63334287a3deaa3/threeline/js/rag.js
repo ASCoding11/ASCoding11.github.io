@@ -21,6 +21,7 @@
   var MINL = [['hiL', 'ftL', 0.32], ['hiR', 'ftR', 0.32], ['shL', 'haL', 0.2], ['shR', 'haR', 0.2], ['head', 'pelvis', 0.45], ['knL', 'knR', 0.12], ['ftL', 'ftR', 0.1],
     // the body can't fold shut at the waist (chest on the thighs, head between the knees)
     ['chest', 'knL', 0.42], ['chest', 'knR', 0.42], ['head', 'knL', 0.5], ['head', 'knR', 0.5], ['head', 'ftL', 0.55], ['head', 'ftR', 0.55]];
+  var SLACK = [['hiL', 'ftL', 0.74], ['hiR', 'ftR', 0.7], ['chest', 'knL', 0.72], ['chest', 'knR', 0.76], ['head', 'pelvis', 0.56]];
   // how far each joint sits inside the body: a body lies ON the ground, not half in it. The spine runs nearer the
   // back than the chest, so the two torso joints rest lower face up than face down (step() adds that).
   var RAD = { pelvis: 0.105, chest: 0.12, head: 0.1, shL: 0.07, elL: 0.045, haL: 0.035, shR: 0.07, elR: 0.045, haR: 0.035,
@@ -28,6 +29,8 @@
   // bone -> [joint at its origin, joint it points to]
   var SWING = [['upperarm_l', 'shL', 'elL'], ['lowerarm_l', 'elL', 'haL'], ['upperarm_r', 'shR', 'elR'], ['lowerarm_r', 'elR', 'haR'],
     ['thigh_l', 'hiL', 'knL'], ['calf_l', 'knL', 'ftL'], ['foot_l', 'ftL', 'toL'], ['thigh_r', 'hiR', 'knR'], ['calf_r', 'knR', 'ftR'], ['foot_r', 'ftR', 'toR'], ['neck_01', 'chest', 'head']];
+  // sent flying by a blow, the middle of the body goes first and the head, hands and feet are left behind it, so it folds round the blow
+  var FOLD = { pelvis: 1.22, chest: 1.12, head: .9, shL: 1.06, elL: .84, haL: .68, shR: 1.06, elR: .84, haR: .68, hiL: 1.16, knL: .92, ftL: .72, toL: .68, hiR: 1.16, knR: .92, ftR: .72, toR: .68 };
   var _v = new T.Vector3(), _v2 = new T.Vector3(), _v3 = new T.Vector3(), _q = new T.Quaternion(), _q2 = new T.Quaternion(), _m = new T.Matrix4();
   // scratch for pose() and collide(): they run for every falling body, every frame and every step
   var _a = new T.Vector3(), _d0 = new T.Vector3(), _fP = new T.Quaternion(), _fC = new T.Quaternion(), _rotP = new T.Quaternion(), _rotC = new T.Quaternion(),
@@ -58,17 +61,18 @@
     rag.root0 = actor.root.position.clone();
     actor.rag = rag;
     actor.resetAnim();
-    Rg.push(actor, impulse, at);
+    Rg.push(actor, impulse, opts && opts.fold ? null : at, opts && opts.fold);
     Rg.list.push(rag);
     rag.pose = function (a) { pose(rag, a); };
     return rag;
   };
   // add velocity (m/s) to the joints, most near the point `at`
-  Rg.push = function (actor, imp, at) {
+  Rg.push = function (actor, imp, at, fold) {
     var rag = actor.rag; if (!rag || !imp) return;
     if (rag.frozen) { rag.frozen = false; rag.posed = false; rag.still = 0; rag.t = Math.min(rag.t, 9); }   // a body at rest moves again when shot or caught in a blast
+    var odd = Math.random() < .5 ? 'L' : 'R';
     J.forEach(function (j) {
-      var k = at ? Math.max(0.25, 1 - rag.p[j].distanceTo(at) / 1.2) : 1;
+      var k = fold ? FOLD[j] * (/^(kn|ft|to|el|ha)/.test(j) && j.slice(-1) === odd ? .8 : 1) : at ? Math.max(0.25, 1 - rag.p[j].distanceTo(at) / 1.2) : 1;
       rag.o[j].addScaledVector(imp, -k / 60);
     });
   };
@@ -113,6 +117,9 @@
     }
     // which way the chest faces (1 up at the sky, -1 down at the ground)
     var P = rag.p, faceY = _v.subVectors(P.shL, P.shR).cross(_v2.subVectors(P.chest, P.pelvis)).normalize().y || 0;
+    // lying down, the legs and the middle slacken and slide out straight: nobody comes to rest folded up with their knees in the air
+    var low = P.pelvis.y - W.ground(P.pelvis.x, P.pelvis.z, P.pelvis.y + 0.3, 0.6).y < 0.3; rag.lie = low ? (rag.lie || 0) + dt : 0; var give = Math.min(1, rag.lie * 2.5) * Math.max(0, 1 - Math.max(0, rag.lie - 0.75) * 5);
+    if (give > 0) for (i = 0; i < SLACK.length; i++) { p = P[SLACK[i][0]]; o = P[SLACK[i][1]]; _v.subVectors(o, p); vx = _v.length() || 1e-4; if (vx < SLACK[i][2]) { vy = Math.min(0.012, SLACK[i][2] - vx) * give * 0.5 / vx; p.addScaledVector(_v, -vy); o.addScaledVector(_v, vy); } }
     for (var it = 0; it < 6; it++) {
       for (i = 0; i < LINKS.length; i++) {
         var a = rag.p[LINKS[i][0]], b = rag.p[LINKS[i][1]], L0 = rag.len[i];
@@ -128,6 +135,7 @@
       for (i = 0; i < J.length; i++) { k = J[i]; collide(rag.p[k], rag.o[k], k === 'chest' ? RAD.chest - 0.035 * faceY : k === 'pelvis' ? RAD.pelvis - 0.02 * faceY : RAD[k]); }
     }
     rag.still = moving < 1e-6 * J.length ? rag.still + dt : 0;
+    rag.calm = moving < 9e-6 * J.length ? (rag.calm || 0) + dt : 0;   // (near enough at rest for somebody who is only getting his breath: a foot still sliding does not keep him down)
   }
   function setWorldQuat(bone, q) {
     var pq = bone.parent.getWorldQuaternion(_q2);
@@ -201,5 +209,5 @@
       if (r.t > 12 && !r.alive) r.frozen = true;
     }
   };
-  Rg.settled = function (actor) { return actor.rag && (actor.rag.still > 0.5 || actor.rag.t > 3.5) && actor.rag.t > 0.8; };
+  Rg.settled = function (actor) { return actor.rag && (actor.rag.still > 0.5 || actor.rag.alive && actor.rag.calm > 0.4 || actor.rag.t > 3.5) && actor.rag.t > 0.8; };
 })();

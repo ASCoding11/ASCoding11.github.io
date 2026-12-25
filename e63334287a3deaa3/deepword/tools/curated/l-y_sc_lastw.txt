@@ -35,6 +35,9 @@ Warren Washington
 Robert Watson-Watt
 John Walker
 --- 30
+Christopher Wren
+Wilhelm Wundt
+Johannes van der Waals
 
 [gem]
 Paul Winchell
@@ -47,134 +50,276 @@ John Watson
 Charles Wilson
 
 [add]
-Ian Wilmut
+Ian Wilmut|wilmut
 Gilbert White
-William Whewell
-Thomas Willis
+William Whewell|whewell
+Thomas Willis|willis
 Mortimer Wheeler
-Leonard Woolley
+Leonard Woolley|woolley
 Tim White
 Allan Wilson
 J. Tuzo Wilson|Tuzo Wilson|John Tuzo Wilson
 Thomas Wedgwood
 George Hoyt Whipple|George Whipple
-Otto Wichterle
+Otto Wichterle|wichterle
 John Wilkins
-Robert Whytt
-Thomas Wharton
-Carl Weigert
-Kevin Warwick
+Robert Whytt|whytt
+Thomas Wharton|wharton
+Carl Weigert|weigert
+Kevin Warwick|warwick
 Abraham Wald
-Alan Walsh
+Alan Walsh|walsh
 Alexander Wood
-Nathan Wolfe
+Nathan Wolfe|wolfe
 Lowell Wood
 Daniel Wegner
-Henry Wellcome
+Henry Wellcome|wellcome
 Max Wolf
-Thomas Wakley
+Thomas Wakley|wakley
 Augustus Waller
 Augustus Volney Waller
-Horace Wells
+Horace Wells|wells
 Spencer Wells
-Robert R. Williams
-Roger J. Williams
+Robert R. Williams|robert williams
+Roger J. Williams|roger williams
 Cicely Williams
-Anna Wessels Williams
+Anna Wessels Williams|anna williams
 Julius Wolff
-Andre Weil|André Weil
-Alfred North Whitehead
+Andre Weil|André Weil|weil
+Alfred North Whitehead|alfred whitehead
 Jozef Maria Hoene-Wronski|Hoene-Wronski|Wronski
-Joseph Wolstenholme
+Joseph Wolstenholme|wolstenholme
 Hassler Whitney
 Julius Wagner-Jauregg|Wagner-Jauregg
 Aleksander Wolszczan|Wolszczan
-George Wallerstein
-Ray Weymann
-Adriaan Wesselink
-Hans Wolter
+George Wallerstein|wallerstein
+Ray Weymann|weymann
+Adriaan Wesselink|wesselink
+Hans Wolter|wolter
 Bernhard Walther
 William Wales
-Carl Friedrich Wenzel
-Ludwig Wilhelmy
+Carl Friedrich Wenzel|carl wenzel|wenzel
+Ludwig Wilhelmy|wilhelmy
 Ludwig Wolff
 Georg Wagner
-Paul Wender
-Frank C. Whitmore|Frank Whitmore
+Paul Wender|wender
+Frank C. Whitmore|Frank Whitmore|whitmore
 Kenneth Wiberg
 Harvey Washington Wiley|Harvey Wiley
-Frank Westheimer
-Arthur Donald Walsh
-John Rex Whinfield|John Whinfield
-Wilhelm von Waldeyer-Hartz|Waldeyer
-Vincent Wigglesworth
+Frank Westheimer|westheimer
+Arthur Donald Walsh|arthur walsh
+John Rex Whinfield|John Whinfield|rex whinfield|whinfield
+Wilhelm von Waldeyer-Hartz|Waldeyer|waldeyer hartz
+Vincent Wigglesworth|wigglesworth
 Almroth Wright
 Max Wilms
 Georges-Fernand Widal|Widal
 Adolf Weil
-Samuel Kinnier Wilson
+Samuel Kinnier Wilson|samuel wilson
 Erik von Willebrand|Willebrand
-Carl Westphal
-Karel Frederik Wenckebach|Wenckebach
+Carl Westphal|westphal
+Karel Frederik Wenckebach|Wenckebach|karel wenckebach
 Louis Wolff
-Paul Dudley White
-Alfred Wiskott
-Aldred Scott Warthin
-Jan Waldenstrom|Jan Waldenström
+Paul Dudley White|paul white
+Alfred Wiskott|wiskott
+Aldred Scott Warthin|aldred warthin|warthin
+Jan Waldenstrom|Jan Waldenström|waldenstrom
 Allen Whipple
-Owen Wangensteen
-Maxwell Wintrobe
+Owen Wangensteen|wangensteen
+Maxwell Wintrobe|wintrobe
 Wilhelm Weinberg
 Alexander S. Wiener|Alexander Wiener
 Alan Walker
 Bernard Wood
-Richard Wrangham
-V. C. Wynne-Edwards|Vero Wynne-Edwards
-Michael Wigler
+Richard Wrangham|wrangham
+V. C. Wynne-Edwards|Vero Wynne-Edwards|wynne edwards
+Michael Wigler|wigler
 Eckard Wimmer
-Flossie Wong-Staal
-Gregory Wannier
-Ernest Wollan
+Flossie Wong-Staal|wong staal
+Gregory Wannier|wannier
+Ernest Wollan|wollan
 Ivar Waller
 Otto Wiener
-Arthur Wehnelt
-Abraham Gottlob Werner
-Kiyoo Wadati
-Lawrence Wager
+Arthur Wehnelt|wehnelt
+Abraham Gottlob Werner|abraham werner
+Kiyoo Wadati|wadati
+Lawrence Wager|wager
 Bailey Willis
 John Wilkinson
-Richard Whitcomb
+Richard Whitcomb|whitcomb
 Waldo Waterman
 Joseph Winters
-Ezra Warner
-Daniel B. Wesson|Daniel Wesson
+Ezra Warner|warner
+Daniel B. Wesson|Daniel Wesson|wesson
 David Wheeler
 William Wulf
-Bernard Widrow
+Bernard Widrow|widrow
 Jerome Wiesner
 Jack Wolf
-John Wozencraft
-Max Wertheimer
-Lightner Witmer
-Robert S. Woodworth|Robert Woodworth
-Margaret Floy Washburn
-David Wechsler
-Donald Winnicott
-Joseph Wolpe
+John Wozencraft|wozencraft
+Max Wertheimer|wertheimer
+Lightner Witmer|witmer
+Robert S. Woodworth|Robert Woodworth|woodworth
+Margaret Floy Washburn|margaret washburn|washburn
+David Wechsler|wechsler
+Donald Winnicott|winnicott
+Joseph Wolpe|wolpe
 Peter Wason
-Pierre Wantzel
-Helmut Wielandt
-Wilhelm Wirtinger
-Anders Wiman
+Pierre Wantzel|wantzel
+Helmut Wielandt|wielandt
+Wilhelm Wirtinger|wirtinger
+Anders Wiman|wiman
 Samuel S. Wilks|Samuel Wilks
-Frank Wilcoxon
-Bernard Lewis Welch
-John Wishart
-Hugh Woodin
-Samuel Wagstaff
+Frank Wilcoxon|wilcoxon
+Bernard Lewis Welch|bernard welch
+John Wishart|wishart
+Hugh Woodin|woodin
+Samuel Wagstaff|wagstaff
 Ernst Witt
-Gordon Whyburn
-Raymond Louis Wilder
-Willem Abraham Wythoff|Wythoff
+Gordon Whyburn|whyburn
+Raymond Louis Wilder|raymond wilder|wilder
+Willem Abraham Wythoff|Wythoff|willem wythoff
 August Wohler|August Wöhler
-Egide Walschaerts
+Egide Walschaerts|walschaerts
+Wang Zhenyi
+Wang Chong
+Wang Chuanfu
+Johannes van der Waals|Johannes Diderik van der Waals
+Eugene Wigner|Eugene Paul Wigner|wigner
+Selman Waksman|Selman Abraham Waksman|waksman
+Charles Wilson|Charles Thomson Rees Wilson
+John Wheeler|John Archibald Wheeler|wheeler
+William Wollaston|William Hyde Wollaston|wollaston
+Granville T. Woods|Granville Tailer Woods
+Karl Weierstrass|Karl Weierstraß|weierstrass
+Robert Woodrow Wilson|Robert Wilson
+E. O. Wilson|Edward O. Wilson|wilson
+Orville Wright|wright brothers|the wright brothers
+James Watson|watson and crick
+Madam C. J. Walker|cj walker|madam walker
+An Wang|wang an
+Robert Whittaker|whitaker
+A. Baldwin Wood|baldwin wood
+William Grey Walter|grey walter|william walter
+Daniel Hale Williams|daniel williams
+Jane Cooke Wright|jane wright
+David J. Wineland|david wineland
+Kenneth G. Wilson|kenneth wilson
+Robert Burns Woodward|robert woodward
+M. Stanley Whittingham|stanley whittingham
+Eric F. Wieschaus|eric wieschaus
+Ernst Heinrich Weber|ernst weber
+Charles Adolphe Wurtz|charles wurtz
+Carl Ludwig Willdenow|carl willdenow
+George Robert Waterhouse|george waterhouse
+Caspar Friedrich Wolff|caspar wolff
+Eric W. Weisstein|eric weisstein
+Alexander William Williamson|alexander williamson
+Friedrich August Theodor Winnecke|friedrich winnecke
+Gustav Heinrich Wiedemann|gustav wiedemann
+John Obadiah Westwood|john westwood
+Carl Gustav Witt|carl witt
+Richard Martin West|richard west
+Sarah Frances Whiting|sarah whiting
+Arthur Smith Woodward|arthur woodward
+Lester Frank Ward|lester ward
+Edmund Beecher Wilson|edmund wilson
+Charles Athanase Walckenaer|charles walckenaer
+Carl A. Wirtanen|carl wirtanen
+Albert George Wilson|albert wilson
+Harry Edwin Wood|harry wood
+Wilhelm Gerhard Walpers|wilhelm walpers
+Johann Julius Walbaum|johann walbaum
+Arno Arthur Wachmann|arno wachmann
+Sven Gustaf Wingqvist|sven wingqvist
+Philip Barker Webb|philip webb
+Christian Ehrenfried Weigel|christian weigel
+Willis Rodney Whitney|willis whitney
+Johan Gottschalk Wallerius|johan wallerius
+Samuel Wendell Williston|samuel williston
+Johann Christoph Wendland|johann wendland
+Hugh Algernon Weddell|hugh weddell
+Ernest Henry Wilson|ernest wilson
+Arend Friedrich August Wiegmann|arend wiegmann
+Peter D. Ward|peter ward
+Anna Johnson Pell Wheeler|anna wheeler
+Walter Frank Raphael Weldon|walter weldon
+Samuel Wells Williams|samuel williams
+Dean Conant Worcester|dean worcester
+William Morton Wheeler|william wheeler
+Elizabeth Langdon Williams|elizabeth williams
+Gian Carlo Wick|gian wick
+Joséphine Guidy Wandja|joséphine wandja
+Edward Craven Walker|edward walker
+George Charles Wallich|george wallich
+Elsie Maud Wakefield|elsie wakefield
+David Sloan Wilson|david wilson
+Tiberius Cornelis Winkler|tiberius winkler
+Karl Friedrich Wilhelm Wallroth|karl wallroth
+Mary Allen Wilkes|mary wilkes
+Johann Georg Wirsung|johann wirsung
+Heinrich Friedrich Weber|heinrich weber
+Rochelle P. Walensky|rochelle walensky
+Samuel Washington Woodhouse|samuel woodhouse
+Georg Heinrich Weber|georg weber
+Johann Anton Weinmann|johann weinmann
+R. Gordon Wasson|gordon wasson
+Olin Chaddock Wilson|olin wilson
+Robert M. Wald|robert wald
+Peter J. Weinberger|peter weinberger
+Pehr Wilhelm Wargentin|pehr wargentin
+Sau Lan Wu|sau wu
+Francis Herbert Wenham|francis wenham
+Mary Lee Woods|mary woods
+Thomas Vernon Wollaston|thomas wollaston
+William Crawford Williamson|william williamson
+Margaret H. Wright|margaret wright
+John Paul Wild|john wild
+Frederic Calland Williams|frederic williams
+Elizabeth A. Widjaja|elizabeth widjaja
+Dietrich Nikolaus Winkel|dietrich winkel
+Catherine G. Wolf|catherine wolf
+Mary Jane West-Eberhard|mary west-eberhard
+Elizabeth Coleman White|elizabeth white
+Laura Annie Willson|laura willson
+Muriel Kennett Wales|muriel wales
+Martha Annie Whiteley|martha whiteley
+Anna Maria Walker|anna walker
+Walter Gordon Wilson|walter wilson
+Sam B. Williams|sam williams
+John Lloyd Wright|john wright
+David Theodore Nelson Williamson|david williamson
+Susan Wojcicki|wojcicki
+Chien-Shiung Wu|wu
+Peggy Whitson|whitson
+Warren Washington|washington
+Paul Winchell|winchell
+Josiah Wedgwood|wedgwood
+Carl Woese|woese
+Torsten Wiesel|wiesel
+Christopher Wren|wren
+Karl Weissenberg|weissenberg
+Ludwig Wittgenstein|wittgenstein
+Caspar Wistar|wistar
+Émile Auguste Joseph De Wildeman|wildeman
+Orville Wright|orval wright
+Ruth Wakefield|wakefeild
+Maurice Wilkins|morris wilkins
+
+[drop]
+gotthelf fischer von waldheim
+carl brunner von wattenwyl
+wilhelm lenk von wolfsberg
+pei wenzhong
+christian whitehead
+ken williams
+johannes diderik van der waals
+eugene paul wigner
+selman abraham waksman
+charles thomson rees wilson
+john archibald wheeler
+william hyde wollaston
+granville tailer woods
+karl weierstra
+robert wilson
+edward o wilson

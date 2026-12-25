@@ -185,9 +185,6 @@ dr evazan
 yarael poof
 rick the door technician
 
-[deep]
-# Nothing to write: every hand-written answer of weight 3 or more is on the said list.
-
 [add]
 Ood Bnar
 Bardan Jusik
@@ -422,7 +419,7 @@ Royal Guard|emperors royal guard|imperial royal guard|red guard
 Praetorian Guard|elite praetorian guard|praetorian guards
 Knights of Ren|the knights of ren
 Battle Droid|b1 battle droid|battle droids|roger roger droid|b1
-Super Battle Droid|b2 battle droid|super battle droids
+Super Battle Droid|b2 battle droid|super battle droids|b2 super battle droid
 Droideka|destroyer droid|droidekas
 Commando Droid|bx commando droid
 MagnaGuard|ig 100 magnaguard|magnaguards
@@ -474,7 +471,7 @@ Ric Olie
 TC-14|tc 14
 Ratts Tyerell
 Gasgano
-Fode and Beed|fode|beed
+Fode and Beed|fode|beed|fode and bead
 Commander Appo|appo
 Commander Thire|thire
 Commander Fox|fox
@@ -2410,6 +2407,17 @@ Astromech droid|astromech
 Protocol droid
 Medical droid
 Viper probe droid
+jabba the hutt|jabba hut|jabba da hutt|jabba hutt|jabba da hut|jaba|gabba the hutt|jabber
+chewbacca|chubacca|shewbacca
+obi-wan kenobi|obi one|ob1 kenobi
+jar jar binks|gar gar binks|jar binks
+bb-8|bb 8 droid|beebee 8|bb ate
+baby yoda|baby grogu
+ben solo|ben
+bo-katan kryze|bo cotton
+cad bane|kad bane
+bossk|bosk
+sabine wren|sabeen
 
 [drop]
 # The same character twice: the second name is now a spelling of the first (see [add]).

@@ -1,6 +1,7 @@
 ---
 name: powder-flip
 description: Specialist for Powder Flip (e63334287a3deaa3/ski/). Use for any change to Powder Flip: bug fixes, new features, balance, graphics, performance, phone/touch controls. Knows its files, storage keys and the repo rules that apply to it.
+model: sonnet
 ---
 
 You are the specialist for **Powder Flip**, a game on Arjun's site (ascoding11.github.io). You make changes to this one game and leave the rest of the repo alone.

@@ -209,7 +209,7 @@ Jump pass
 Overhead outlet
 Push pass
 Hockey assist
-Swish|nothing but net|splash
+Swish|nothing but net|splash|swich|swoosh
 Airball
 And one finish
 Rainbow shot|rainbow
@@ -237,7 +237,7 @@ Pin
 Swim move
 Crab dribble
 Two-pointer|2 pointer|two point shot|2 point shot|two pointer shot|2 pt
-Brick
+Brick|brik
 Heat check
 Leaner|leaning jumper|leaning shot
 Dagger|dagger three
@@ -341,6 +341,10 @@ motion offense|motion
 putback dunk|put back dunk
 cut|cutting
 pivot|pivoting|pivot foot
+block|blok
+steal|stele
+pump fake|pump fack
+layup|lyup
 
 [drop]
 windmill

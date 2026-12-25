@@ -299,6 +299,22 @@ sneezes|achoo
 muscle|muscle tissue
 antibodies|antibody
 earwax|wax|ear cheese
+blood|blud
+sweat|swet
+tears|teres
+hair|hiar
+earwax|earwacks
+energy|inergy
+heat|heet
+cells|sells|cels
+oil|oyl
+bile|byle
+insulin|insolen
+nails|nales
+stomach acid|stumick acid
+noise|nois
+drool|drule
+adrenaline|adrenlin
 
 [drop]
 memories of smells

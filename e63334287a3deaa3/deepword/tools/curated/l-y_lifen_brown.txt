@@ -35,6 +35,67 @@ Golden brown
 Espresso
 Sienna
 --- 30
+Dark chocolate
+Hot chocolate
+Fudge
+Brownie
+Cookie
+Gingerbread
+Toffee
+Butterscotch
+Peanut
+Peanut butter
+Almond
+Pecan
+Hazelnut
+Acorn
+Nutmeg
+Maple
+Honey
+Molasses
+Root beer
+Cola
+Tea
+Cappuccino
+Toast
+Biscuit
+Bread
+Camel
+Bear
+Deer
+Oak
+Cedar
+Redwood
+Driftwood
+Bark
+Cardboard
+Leather
+Clay
+Terracotta
+Desert
+Earth
+Soil
+Medium brown
+Pale brown
+Ochre
+brown
+Brown sugar
+Mushroom
+Penny
+Amber
+Brick
+Pretzel
+Cork
+Log
+Football brown
+Paper bag
+Ginger
+Teddy bear brown
+Gravy
+Tobacco
+Pine
+coconut
+tortilla
 
 [lure]
 Latte
@@ -67,7 +128,6 @@ Burnt ochre
 Transparent oxide brown
 Brown pink
 Asphaltum|bitumen
-Payne's brown
 Sap brown
 Prussian brown
 Bismarck brown
@@ -77,118 +137,56 @@ Military brown
 Desert tan
 Flat dark earth
 Coyote tan
-Khaki brown
 Olive brown
 Moss brown
 Army brown
 Saddle brown
 Saddle tan
-Cognac
-Brandy
-Whiskey|whisky
-Bourbon
-Rum
-Sherry
-Port
-Amber
+Cognac|cognac brown
+Brandy|brandy brown
+Whiskey|whisky|whiskey brown
+Bourbon|bourbon brown
+Amber|amber brown
 Topaz
 Smoky quartz
 Tiger's eye
-Jasper
-Agate
-Petrified wood
-Pinecone
+Pinecone|pine cone
 Pine bark
-Bark brown
-Hickory brown
 Chestnut brown
-Auburn brown
-Copper brown
-Rust brown
-Burnt orange brown
 Terra cotta brown
-Brick brown
-Brick
-Red brick
+Brick|brick brown|red brick
 Clay brown
-Adobe brown
 Mud
 Muddy brown
 Swamp brown
 Bog brown
-Peat brown
-Loam brown
-Compost
-Topsoil
 Potting soil
 Coffee grounds
 Espresso brown
 Americano
-Mochaccino
-Flat white
 Macchiato
-Cortado
-Frappuccino
 Iced coffee
-Cold brew
 Turkish coffee
-Instant coffee
 Black coffee
-Coffee with cream
 Cocoa bean
 Cacao
-Cacao nib
 Chocolate brown
 Semisweet chocolate|semi sweet chocolate
 Bittersweet chocolate
-Baking chocolate
-Dutch cocoa
-German chocolate
 Swiss chocolate
-Belgian chocolate
-Hot fudge
-Chocolate syrup
-Chocolate cake
-Devil's food
-Brownie batter
-Cookie dough
-Oatmeal cookie
-Snickerdoodle
-Molasses cookie
 Ginger snap|gingersnap
-Shortbread
-Digestive biscuit
 Graham
-Pretzel
-Pretzel brown
-Crouton
+Pretzel|pretzel brown
 Burnt toast
 Toasted bread
-Rye
 Pumpernickel
-Whole wheat
 Bran
 Oatmeal
-Granola
-Cornflake
-Brown rice
-Wild rice
-Coffee bean brown
-Peanut shell
 Walnut brown
 Macadamia
-Brazil nut
-Pistachio shell
-Chestnut shell
-Coconut brown|coconut shell
-Coconut husk
-Hazelnut cream
 Praline
 Nougat
 Marzipan
-Butter toffee
-Dulce de leche
-Cajeta
 Caramel sauce
 Burnt sugar
 Demerara
@@ -196,51 +194,20 @@ Muscovado
 Turbinado
 Jaggery
 Treacle
-Golden syrup
 Maple brown
 Maple sugar
 Honey gold
-Honeycomb
-Buckwheat honey
-Gravy
+Gravy|gravy brown
 Soy sauce
-Teriyaki
 Barbecue sauce
-Worcestershire
-Balsamic
 Coffee liqueur
-Root beer float
-Dr Pepper
-Iced tea
-Black tea
-Earl grey
-Rooibos
-Masala chai
-Kombucha
-Cinnamon bark
-Paprika brown
-Hash brown
-Gingerbread man
-Pie crust
-Pumpkin pie
-Pecan pralines
-Mushroom
-Prune
-Coconut
+Mushroom|mushroom brown
+Coconut|coconut brown
 Cinnamon brown
-Cocoa butter
-Shea
 Bark mulch|mulch
 Sawdust
-Woodchip|wood chips
-Plywood
-Particleboard
-Balsa
-Birch
-Ash wood
 Elm
 Beech
-Chestnut wood
 Black walnut
 English walnut
 Mahogany red
@@ -252,176 +219,68 @@ Weathered oak
 Smoked oak
 Fumed oak
 Ebony
-Zebrawood
-Padauk
-Bubinga
-Sapele
-Iroko
-Jatoba
-Ipe
-Acacia
 Bamboo
 Rattan
 Wicker
-Cane
 Jute
 Hemp
-Sisal
 Raffia
-Twine
 Rope
-Hessian
 Kraft paper
-Brown paper
-Paper bag
-Grocery bag
-Shoebox
+Paper bag|grocery bag|brown bag|brown paper bag
 Parchment
-Papyrus
 Vintage brown
 Retro brown
-Seventies brown|70s brown
 Rust orange
-Ginger
-Ginger brown
-Chestnut hair
+Ginger|ginger brown
 Mousy brown|mousy
 Bronde
-Brunet
 Light brunette
 Dark brunette
 Golden brunette
 Chocolate cherry
-Cherry cola
-Mahogany hair
-Hazel eyes
-Brown eyes
-Amber eyes
 Tanned
 Suntan
-Bronzed
-Bronzer
-Earth tone|earth tones
-Rustic
-Log cabin
 Leather brown
 Cowhide
 Saddle leather
-Tan leather
-Nubuck
 Oxblood
 Burgundy brown
-Merlot
-Wine brown
 Plum brown
-Aubergine brown
-Eggplant brown
-Raisin purple
-Cocoa rose
-Rose brown
-Rosewood brown
-Dusty rose brown
-Mauve brown
 Pinkish brown
-Peach brown
-Salmon brown
-Copper penny
-Penny
-Old penny
-Brass
+Penny|pennies|old penny
 Antique gold
 Gold brown
 Golden tan
 Ochre yellow
-Butterscotch brown
-Honey blonde
-Caramel blonde
 Biscuit beige
 Greige
 Pebble
-Slate brown
 Taupe grey|taupe gray
 Charcoal brown
 Espresso black
-Black coffee brown
-Licorice brown
-Tobacco
-Pipe tobacco
+Tobacco|tobacco brown|pipe tobacco
 Cigar
-Havana
-Havana brown
+Havana|havana brown
 Snuff
 Tortoiseshell
-Bamboo brown
-Rattan brown
 Iron oxide
 Oxide
 Rust red
-Corten
-Liver brown
-Mud cake
-Mudslide
-Chocolate mousse
 Mocha mousse
-Mocha cream
-Coffee and cream
-Cream soda
-Coca cola
-Sarsaparilla
-Butterbeer
-Eggnog
 Irish cream
-Baileys
-Kahlua
-Amaretto
-Cognac brown
-Brandy brown
-Bourbon brown
-Scotch
-Cider
-Apple cider
-Beer brown
-Stout
-Porter beer
-Brown ale
-Wheat brown
-Straw
+Straw|straw brown
 Hay
-Haystack
-Thatch
-Dry grass
 Dead leaf|dead leaves
-Autumn leaf|fall leaves
-Fallen leaves
+Autumn leaf|fall leaves|fallen leaves|brown leaves
 Oak leaf
-Driftwood grey
-Coral brown
-Shell
-Seashell
-Sand dollar
-Beach sand
 Dune sand
-Desert rose
-Saharan
-Savanna|savannah
-Fieldstone
 Cobblestone
-Gravel brown
 Pebble brown
-Granite brown
-Marble brown
 Travertine
-Limestone
-Mudstone
-Ironstone
-Laterite
-Grizzly brown
-Brown bear brown
 Bear brown
 Moose brown
 Elk brown
-Deer brown
-Fawn brown
 Doe brown
 Camel brown
 Bison brown
@@ -434,35 +293,15 @@ Dark bay
 Grullo
 Palomino
 Brindle
-Sable brown
-Mink brown
-Fox brown
-Mouse brown
+Mouse brown|mouse
 Sparrow brown
 Owl brown
 Turkey brown
 Eagle brown
-Beetle brown
-Moth brown
-Toad brown
-Teddy bear brown|teddy bear
-Bear fur
+Teddy bear brown|teddy bear|teddy bears
 Chocolate lab
 Dachshund
-Brown cow
-Jersey cow
 Camel hair
-Cashmere
-Mohair
-Tweed
-Corduroy
-Flannel
-Wool
-Felt
-Velvet brown
-Chocolate velvet
-Mocha velvet
-Brown velvet
 Chamoisee
 Royal brown
 Wood brown
@@ -475,33 +314,20 @@ Pennywise
 Cavern clay
 Tanbark
 Hopsack
-Pottery urn
 Rookwood brown
 Kilim beige
 Accessible beige
 Balanced beige
 Mega greige
 Tony taupe
-Turkish coffee brown
 Black fox
-Bear creek
-Grizzly bear brown
 Cafe mocha|café mocha
-Hot cocoa
-Cocoa nib
 Brown butter|browned butter
-Caramelized onion
-Coffee stain
-Tea stain
 Sepia tone
 Kraft
 Chocolate leather
 Cognac leather
-Whiskey brown
-Tobacco brown
-Cigar brown
 Havana tan
-Bronze gold
 Burnished bronze
 Oil rubbed bronze
 Antique copper
@@ -517,74 +343,163 @@ English chestnut
 Red mahogany
 Golden pecan
 Cherry stain
-Dark oak
-Light oak
+Dark oak|dark wood
+Light oak|light wood
 Natural oak
 Honey oak
 Puritan pine
 Knotty pine
-Ebony stain
 Kona
-Java
-Java brown
-Sumatra
-Colombian coffee
-Arabica
-Robusta
+Java|java brown
 Coffee brown
-Fudge brown
 Ganache
-Cocoa nibs brown
 Brownstone
 Sandalwood
-Teakwood
-Cedarwood
-Applewood
-Mesquite
-Burl
-Walnut burl
 Rich brown
-Dark chocolate brown
 Light chocolate
 Medium ash brown
 Light ash brown
 Dark ash brown
 Golden chestnut
-Caramel highlights
 Cinnamon hair
 Chocolate mahogany
 Mocha brown hair|mochachino
-Toffee latte
 Sand beige
-Sandy beige
 Camel tan
-Fawn beige
-Taupe brown
-Mink taupe
-Mole
-Mole brown
-Elephant
-Dove taupe
+Mole|mole brown
 Putty
 Mushroom taupe
-Oyster
 Biscotti
-Brioche
-Croissant brown
-Waffle
-Pancake
-Crème brûlée|creme brulee
-Flan
-Churro
+Pancake|pancakes
 Cinnamon roll
-Sticky toffee
-Banoffee
-Tiramisu brown
-Coffee cake
-Carrot cake
-Spice cake
 Rum raisin
-Mince pie
-Christmas pudding
-Fruitcake
+Bark|tree bark|bark brown|tree|tree trunk|trees
+Hickory|hickory brown
+Auburn|auburn brown
+Copper|copper brown|copper penny
+Rust|rust brown|rusty
+Adobe|adobe brown
+Peat|peat brown
+Loam|loam brown
+Coffee bean|coffee bean brown|coffee beans|roasted coffee
+Rosewood|rosewood brown
+Butterscotch|butterscotch brown
+Liver|liver brown
+Wheat|wheat brown
+Deer|deer brown
+Fawn|fawn brown
+Sable|sable brown
+Mink|mink brown
+Dark chocolate|dark chocolate brown|bitter chocolate
+Taupe|taupe brown
+Honey|honey brown
+Mocha|mocha brown|mochaccino
+Mahogany|mahogany brown|mahogany hair
+Earth|earth brown|earthy|earth tones
+Cocoa|cocoa brown|cocoa powder
+Coyote|coyote brown
+Beige|beige brown
+Russet|russet brown
+Caramel|caramel brown
+Bistre|bistre brown
+Bronze|bronze brown
+Sienna|sienna brown
+Burnt umber|umber brown
+Hazelnut|hazelnut brown
+Almond|almond brown
+Pecan|pecan brown
+Toffee|toffee brown
+Gingerbread|gingerbread brown
+Biscuit|biscuit brown
+Nutmeg|nutmeg brown
+Raisin|raisin brown
+Date|date brown
+Cola|cola brown|coke|coca cola|coke brown
+Fudge|fudge brown
+Brunette|brunet|brown hair|hair
+Leather|tan leather
+Bear|brown bear|grizzly bear|grizzly|grizzly bear brown|grizzly brown
+Kraft brown|brown paper
+Chestnut|chestnut hair
+Khaki|khaki brown
+Hot chocolate|hot cocoa
+Dark brown|blackish brown|brown black|black brown|deep dark brown
+Mustard brown|mustard
+Milk chocolate|hershey|hersheys|hershey brown|chocolate bar
+Football brown|football
+Cherrywood|cherry
+brown|natural brown|crayola brown|plain brown|regular brown|normal brown
+Teak|teakwood
+Cedar|cedarwood
+Wood|wooden|brown wood|timber
+Dirt|dirty
+Chocolate|choclate brown|chocolate color
+Coffee|cofee
+Mud brown|muddy
+Peanut butter|pb
+Log|logs
+Acorn|acorns
+Cookie|cookies
+Brownie|brownies
+Cardboard|cardboard box
+Peanut|peanuts
+Hazel|hazel eyes
+Red brown|brownish red
+Truffle|truffle brown
+Nut brown|nut|nutty|nutty brown
+Tan|tann
+Light brown|lite brown
+Beige|beig
+Mocha|moca
+Wood|wodo|wod
+Maroon|marune
+Auburn|abrun
+Sand|snad|sadn
+Dirt|drit|ditr
+Cocoa|coco
+Milk chocolate brown
 
+[drop]
+date brown
+raisin brown
+barbecue brown
+creme caramel
+caramel apple
+caramel latte
+caramel macchiato
+cinnamon toast
+cinnamon spice
+cinnamon sugar
+cocoa creme
+pecan pie
+timber
+hazelwood
+honey brown
+mocha brown
+mahogany brown
+earth brown
+cocoa brown
+coyote brown
+beige brown
+russet brown
+caramel brown
+bistre brown
+gravy brown
+bronze brown
+sienna brown
+umber brown
+amber brown
+mushroom brown
+hazelnut brown
+almond brown
+pecan brown
+toffee brown
+gingerbread brown
+biscuit brown
+nutmeg brown
+cola brown
+tree bark
+cocoa powder
+truffle brown
+black brown
+bitter chocolate

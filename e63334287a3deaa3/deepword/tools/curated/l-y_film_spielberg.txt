@@ -57,7 +57,7 @@ The Fabelmans
 
 [add]
 Schindler's List|schindlers list|schindlers|schindler
-Saving Private Ryan|private ryan
+Saving Private Ryan|private ryan|save private ryan
 A.I. Artificial Intelligence|ai artificial intelligence|a.i.|artificial intelligence
 Munich
 Poltergeist
@@ -128,3 +128,8 @@ Harry and the Hendersons|bigfoot and the hendersons
 Tucker: The Man and His Dream|tucker
 Ready Player One|ready player 1
 Gremlins 2: The New Batch|gremlins 2
+E.T.|extra terrestrial
+Back to the Future|back to future
+The Goonies|the goonys|gooneys
+Hook|captain hook
+Men in Black|man in black

@@ -24,6 +24,14 @@ once with internet instead of opening it. A page that isn't saved shows `offline
 the browser's own error. A game's practice/bot modes then work as normal; its online modes just can't connect until
 the internet is back. Bump `VERSION` in `sw.js` only to wipe every device's saved files.
 
+**How much it keeps:** up to 300 MB on a device (`LIMIT`). When a page with `offline.js` finds more than that in use, whole
+folders are dropped (a game, an Explore place, a section), the longest unopened first, until it's down to 220 MB (`TARGET`).
+It does this at most once a day, and never while the device is offline. Anything opened in the last day stays, and so do the shared files that sit outside a folder. When each folder was last used is
+in a small cache of its own (`offline-used`), written at most once an hour for each folder. A folder a game only borrows from
+(`sem-data/`) counts as opened whenever a game loads something from it. The site's own files are saved without what follows
+the `?`, so a script asked for as `?v=12` and later `?v=13` is one copy, not two. `_tests/offline-storage.test.js` checks all
+of this with a pretend browser.
+
 **On the study tools** the script tag has `data-note="Offline · …"`, that tool's own words for the note, and the note fades
 after 6 seconds, because it sits where Docket and Prompted show their own messages (Undo). Before these pages had the
 script, someone who only ever opened Docket got the browser's error page with no signal. Docket and Prompted keep

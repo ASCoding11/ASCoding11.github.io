@@ -230,7 +230,7 @@ instep|top of the foot|bridge of the foot
 uvula|uvala|dangly thing in the throat
 chin|chins
 # ---- head and face
-Face|the face
+Face|the face|fase
 Crown|crown of the head|top of the head|pate|top of head
 Nape|nape of the neck|back of the neck|scruff|scruff of the neck
 Hairline|hair line
@@ -243,7 +243,7 @@ Lens|eye lens|lens of the eye
 White of the eye|sclera|whites of the eyes|white of your eye
 Optic nerve
 Bridge of the nose|bridge of nose
-Septum|nasal septum
+Septum|nasal septum|ceptum
 Sinuses|sinus|sinus cavity
 Eardrum|ear drum|tympanic membrane|drum|tympanum
 Ear canal|ear hole
@@ -255,8 +255,8 @@ Taste buds|taste bud|tastebuds
 Jowls|jowl
 Voice box|larynx|voicebox
 Vocal cords|vocal chords|vocal cord|vocal folds
-Windpipe|trachea|wind pipe
-Esophagus|oesophagus|food pipe|esophogus|esofagus|esophegus
+Windpipe|trachea|wind pipe|trakea|trakia
+Esophagus|oesophagus|food pipe|esophogus|esofagus|esophegus|isophagus
 Epiglottis
 Adenoids|adenoid
 Salivary glands|salivary gland|saliva glands
@@ -269,7 +269,7 @@ Small of the back|lower back|small of your back|small of back
 Flank|side|flanks|sides
 Groin
 Pelvis|pelvic bone|pelvic girdle|pelvic area
-Tailbone|coccyx|tail bone
+Tailbone|coccyx|tail bone|talebone
 Solar plexus
 Loin|loins
 Diaphragm|diaphram
@@ -292,7 +292,7 @@ Fingerprint|fingerprints|finger print
 Back of the hand|back of hand
 Lunula|half moon|nail moon
 Nail bed|nailbed
-Humerus|upper arm bone
+Humerus|upper arm bone|humorous
 Radius
 Ulna
 Carpals|wrist bones|carpal bones
@@ -301,10 +301,10 @@ Phalanges|finger bones|toe bones|phalanx
 Back of the knee|kneepit|knee pit|hollow of the knee|popliteal fossa
 Quads|quadriceps|quad|quadricep|thigh muscle|thigh muscles
 Hip flexors|hip flexor
-Femur|thigh bone|thighbone|femer|femure
+Femur|thigh bone|thighbone|femer|femure|thibone|thybone|feemer
 Tibia|shin bone|shinbone
 Fibula|calf bone
-Toenail|toe nail|toenails|toe nails
+Toenail|toe nail|toenails|toe nails|tonail
 Little toe|pinky toe|baby toe|pinkie toe|small toe
 Ball of the foot|ball of foot|balls of the feet
 Meniscus
@@ -321,7 +321,7 @@ Ovaries|ovary
 Prostate|prostate gland
 Colon
 Rectum
-Veins|vein|jugular|jugular vein
+Veins|vein|jugular|jugular vein|vain|vane|vien
 Arteries|artery|aorta
 Blood vessels|blood vessel|capillaries|capillary
 Nerves|nerve
@@ -718,7 +718,7 @@ Adipose tissue|body fat|fat
 Subcutaneous fat
 Visceral fat
 Muscle fibers
-Tissue
+Tissue|tishu
 Cells|cell
 Organs
 Hypodermis
@@ -2212,3 +2212,26 @@ Fringe
 elbow|elbo
 heel|heal
 heart|hart
+head|hed|haed
+nose|noze
+foot|fut
+knee|nee|kne
+neck|nek|nekc
+hair|hiar
+eyes|eys
+ears|eers
+palm|paum|pawm
+calf|caff
+tongue|tung
+teeth|teth
+thumb|thum
+thigh|thi|thie
+throat|throte
+tonsils|tonsles
+tummy|tumy|tummie
+skull|skul
+eyebrow|ibrow|eyebrough
+eyelash|ilash
+eyelid|ilid
+forearm|fourarm
+freckle|freckal

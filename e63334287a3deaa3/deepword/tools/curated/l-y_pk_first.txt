@@ -165,3 +165,21 @@ Onix|onyx
 Kabutops|kabutop
 Hitmonlee|hitmanlee|hit mon lee
 Hitmonchan|hitmanchan|hit mon chan
+Pikachu|peekachu
+Charizard|sharizard
+Squirtle|skwirtle
+Charmander|sharmander
+Mewtwo|muetwo
+Mew|mue
+Eevee|evie
+Snorlax|snorlacks
+Gengar|jengar
+Jigglypuff|gigglypuff
+Meowth|miauth
+Gyarados|gyradose
+Vaporeon|vaperon
+Onix|onics
+Raichu|rychu
+Lapras|lapross
+Charmeleon|charmillion|charmilian
+Venusaur|venusor

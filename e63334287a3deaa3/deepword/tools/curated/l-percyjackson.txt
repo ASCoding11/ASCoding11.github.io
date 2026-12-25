@@ -85,6 +85,10 @@ argus
 the furies
 the fates
 chimera
+Cyclopes
+Hydra
+Michael Yew
+Lee Fletcher
 
 [lure]
 # The picks that feel clever but that every fan makes: the pegasus, the hellhound, the bronze dragon, the friendly
@@ -111,13 +115,11 @@ katie gardner
 buford
 rainbow
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 hundred handed one|hundred handed ones
 ella|ella the harpy
-Rainbow|rainbow the hippocampus
+Rainbow|rainbow the hippocampus|the rainbow hippocampus
 Gale|gale the polecat
 Hecuba
 # ---- short names and spellings for answers the list has
@@ -186,108 +188,104 @@ nero|emperor nero|the beast
 magnus chase|magnus
 sadie kane|sadie
 carter kane|carter
-blitzen|blitz
-samirah al-abbas|sam al abbas|samirah|samira al abbas
-zia rashid|zia
-walt stone|walt
 octavian|octavius
 lupa|lupa the wolf
 hylla|queen hylla|hylla twice kill
 echidna|mother of monsters
 typhon|typhoon
 # ---- Percy Jackson and the Olympians
-Blackjack|black jack|blackjack the pegasus
+Blackjack|black jack|blackjack the pegasus|percy's horse|percy's pegasus|the black pegasus
 Hestia|vesta|lady hestia
-Nancy Bobofit|nancy
-Estelle Blofis|estelle|percys sister|percys baby sister
-Cerberus|cerebus|cerberous
+Nancy Bobofit|nancy|Bobofit
+Estelle Blofis|estelle|percys sister|percys baby sister|estelle jackson
+Cerberus|cerebus|cerberous|three headed dog|3 headed dog|serberus|hades dog
 Charon|charon the ferryman|the ferryman
 The Furies|furies|the kindly ones|the three furies|kindly ones
 The Fates|fates|the three fates|three old ladies
 Chimera|the chimera|chimaera
 Maria di Angelo
-May Castellan|lukes mom
-Frederick Chase|dr chase|annabeths dad|professor chase
+May Castellan|lukes mom|may|luke's mother|luke's mother may
+Frederick Chase|dr chase|annabeths dad|professor chase|Frederick|Uncle Frederick|mr chase|annabeth's father
 Mrs Chase|annabeths stepmom|annabeths stepmother
 Bobby and Matthew Chase|bobby chase|matthew chase
 Tantalus|mr tantalus
 Blackbeard|edward teach|blackbeard the pirate
 The Gray Sisters|gray sisters|grey sisters|the grey sisters|tempest anger and wasp|the taxi sisters
-Scylla
-Charybdis
-The Sirens|sirens
-Matt Sloan|sloan
+Scylla|Scylla the monster
+Charybdis|Charybdis whirlpool
+The Sirens|sirens|Sirens of the sea
+Matt Sloan|sloan|Matt|matthew sloan|mat sloan
 Bessie|bessie the ophiotaurus|ophiotaurus|the ophiotaurus
 Dr Thorn|doctor thorn|the manticore|manticore|thorn
 Ladon|ladon the dragon
-The Hesperides|hesperides
-Phoebe|phoebe the hunter
-Talos
+The Hesperides|hesperides|Hesperides sisters
+Phoebe|phoebe the hunter|Phoebe the titan
+Talos|Talos the automaton
 The Nemean Lion|nemean lion
 Erymanthian Boar|the erymanthian boar
 Nereus|old man of the sea
-Briares|briareus|the hundred handed one|hundred handed one
-Kampe|kampê|campe
+Briares|briareus|the hundred handed one|hundred handed one|Briares the hundred-handed one
+Kampe|kampê|campe|Kampe the jailer
 Icarus
 Perdix
-King Minos|minos
-Pasiphae
-Ariadne
-Janus
-Geryon
-Eurytion
-Orthus|orthrus
-Antaeus
+King Minos|minos|Minos the ghost king
+Pasiphae|Pasiphae the sorceress
+Ariadne|Ariadne the wife of Dionysus
+Janus|Janus two-faced god
+Geryon|Geryon three-bodied rancher
+Eurytion|Eurytion the cowherd
+Orthus|orthrus|Orthus the two-headed dog
+Antaeus|Antaeus the giant|Antaeus giant
 Kelli|kelli the empousa
-Tammi
-The Sphinx|sphinx
-Leneus
-Silenus
-Maron
-Lee Fletcher
-Michael Yew
-Castor
-Pollux
-Katie Gardner
-Miranda Gardiner|miranda gardner
-Jake Mason
+Tammi|Tammi the empousa
+The Sphinx|sphinx|Sphinx monster
+Leneus|Leneus the satyr
+Silenus|Silenus the satyr
+Maron|Maron the satyr
+Lee Fletcher|Lee
+Michael Yew|Michael
+Castor|Castor the twin
+Pollux|Pollux the twin
+Katie Gardner|Katie
+Miranda Gardiner|miranda gardner|Miranda
+Jake Mason|Jake
 Nyssa|nyssa barrera
-Harley
+Harley|Harley the kid
 Malcolm Pace|malcolm
 Drew Tanaka|drew
 Mitchell
 Lacy
 Butch|butch walker
-Clovis
+Clovis|Clovis the sleepy kid
 Lou Ellen|lou ellen blackstone
 Austin Lake|austin
 Kayla Knowles|kayla
 Sherman Yang|sherman
 Chris Rodriguez|chris
 Peleus|peleus the dragon
-Hyperion
-Krios|crius
-Oceanus
-Prometheus
-Morpheus
-Hecate
-Nemesis
-Iris|iris the rainbow goddess
-Hypnos|somnus
-Nike|victoria
-Hebe
-Tyche
-Rhea|queen rhea
+Hyperion|Hyperion the titan
+Krios|crius|Krios the ram
+Oceanus|Oceanus the titan
+Prometheus|Prometheus the titan
+Morpheus|Morpheus god of dreams
+Hecate|Hecate goddess of magic
+Nemesis|Nemesis goddess of revenge|Nemesis the goddess
+Iris|iris the rainbow goddess|Iris goddess of the rainbow
+Hypnos|somnus|Hypnos god of sleep
+Nike|victoria|Nike goddess of victory
+Hebe|Hebe goddess of youth
+Tyche|Tyche goddess of luck
+Rhea|queen rhea|Rhea the titan
 Amphitrite
 Triton
 George and Martha|george|martha
 Pegasus
-Thanatos|letus
-Uncle Ferdinand|ferdinand
-Lycaon
+Thanatos|letus|Thanatos god of death|Thanatos the god
+Uncle Ferdinand|ferdinand|grover's uncle ferdinand
+Lycaon|Lycaon the werewolf king
 Mr Nicoll
 Eddie|eddie the super
-Beryl Grace|thalias mom
+Beryl Grace|thalias mom|Beryl
 The Lotus Eaters|lotus eaters
 Hippocampi|hippocampus
 Agrius and Oreius|agrius|oreius|the bear twins
@@ -301,117 +299,117 @@ Stymphalian Birds|the stymphalian birds
 Clazmonian Sow|the clazmonian sow|flying pig
 Telekhines|telkhines|the telekhines
 Hunters of Artemis|hunters|the hunters of artemis
-Porkpie
-Guido
+Porkpie|Porkpie the pegasus
+Guido|Guido the pegasus
 Tisiphone
 Megaera
-Phobos
-Deimos
+Phobos|Phobos the god
+Deimos|Deimos the god
 Cacus
 Alabaster Torrington|alabaster
-Lamia
+Lamia|Lamia monster
 Dr Claymore|howard claymore
 Halcyon Green|hal green|hal
 # ---- The Heroes of Olympus
-Mellie|mellie hedge
+Mellie|mellie hedge|Mellie the cloud nymph|Mellie the aura
 Chuck Hedge|chuck|baby chuck
-Tristan McLean|pipers dad
+Tristan McLean|pipers dad|Tristan
 Esperanza Valdez|leos mom|esperanza
-Aeolus
-Boreas
-Khione|chione
-Zethes
-Calais|cal
-Medea
-King Midas|midas
-Lityerses|lit
-Enceladus
-Porphyrion
+Aeolus|Aeolus keeper of the winds
+Boreas|Boreas god of the north wind
+Khione|chione|Khione goddess of snow
+Zethes|Zethes the boread
+Calais|cal|Calais the boread
+Medea|Medea the sorceress
+King Midas|midas|Midas king
+Lityerses|lit|Lityerses the cornhusker
+Enceladus|Enceladus the giant
+Porphyrion|Porphyrion the giant king
 Alcyoneus
-Ephialtes and Otis|ephialtes|otis
-Clytius
-Mimas
+Ephialtes and Otis|ephialtes|otis|Otis the goat|otis and ephialtes|the twin giants
+Clytius|Clytius the giant
+Mimas|Mimas the giant
 Hippolytus
-Thoon
+Thoon|Thoon the giant
 Periboia
-Damasen
+Damasen|Damasen the giant
 Arachne
-Akhlys
-Nyx
-Tartarus
+Akhlys|Akhlys goddess of misery
+Nyx|Nyx goddess of night
+Tartarus|Tartarus the pit
 Phineas
 Stheno
 Euryale
-Terminus
-Vitellius
-Dakota
-Gwen|gwendolyn
+Terminus|Terminus god of boundaries
+Vitellius|Vitellius the ghost
+Dakota|Dakota the Kool-Aid drinker
+Gwen|gwendolyn|Gwen the centurion
 Hannibal|hannibal the elephant
 Aurum and Argentum|aurum|argentum
-Scipio|skippy
+Scipio|skippy|Scipio the pegasus
 Arion|arion the horse
 Marie Levesque|queen marie|hazels mom
 Sammy Valdez|sammy
 Emily Zhang|franks mom
 Grandmother Zhang|franks grandmother|grandma zhang
-Bellona
-Otrera
-Kinzie
-Ma Gasket
+Bellona|Bellona the goddess
+Otrera|Otrera queen
+Kinzie|Kinzie the amazon
+Ma Gasket|Ma Gasket the cyclops
 Narcissus
 Echo
 Chrysaor
-Hercules|heracles
-Achelous
-Tiberinus
+Hercules|heracles|Hercules the hero
+Achelous|Achelous the river god|Akheloios
+Tiberinus|Tiberinus river god
 Rhea Silvia
 Aphros
 Bythos
-Kymopoleia|kym
-Keto
-Phorcys
-Sciron
+Kymopoleia|kym|Kymopoleia goddess of storms
+Keto|Keto the sea goddess
+Phorcys|Phorcys the sea god
+Sciron|Sciron the bandit
 Cupid|eros
-Favonius|zephyros|zephyr
-Notus|auster
-Asclepius
-Orion
-Michael Kahale|mike kahale
+Favonius|zephyros|zephyr|Favonius god of the west wind
+Notus|auster|Notus god of the south wind
+Asclepius|Asclepius the healer
+Orion|Orion the hunter
+Michael Kahale|mike kahale|Michael Kahale the giant
 Leila
-Bryce Lawrence
-Kekrops
+Bryce Lawrence|Bryce
+Kekrops|Kekrops the snake king
 Buford|buford the table
-Tempest|tempest the storm horse
-Fleecy
+Tempest|tempest the storm horse|Tempest the venti
+Fleecy|Fleecy the nymph
 Don the Faun|don
 # ---- The Trials of Apollo and the Nico books
 Peaches|peaches the karpos
-Commodus|emperor commodus
-Caligula|emperor caligula
-Python
+Commodus|emperor commodus|Commodus emperor
+Caligula|emperor caligula|Caligula emperor
+Python|Python the serpent|Python serpent
 Emmie|hemithea
-Josephine|jo
+Josephine|jo|Josephine the hunter
 Georgina
-Britomartis
-Agamethus
-Trophonius
-Crest
-Incitatus
+Britomartis|Britomartis goddess of nets
+Agamethus|Agamethus spirit
+Trophonius|Trophonius god
+Crest|Crest the pandos
+Incitatus|Caligula's horse|Incitatus horse
 Helios
-Herophile|the erythraean sibyl|sibyl
+Herophile|the erythraean sibyl|sibyl|Herophile the sibyl
 Aloe Vera
 Joshua
 Lavinia Asimov|lavinia
-Tarquin|tarquinius superbus
+Tarquin|tarquinius superbus|Tarquin the zombie king
 Harpocrates
 Luguselwa|lu
 Paolo Montes|paolo
 Chiara Benvenuti|chiara
 Damien White|damien
-Billie Ng
+Billie Ng|Billie
 Cecil Markowitz|cecil
 Olujime|jamie
-Valentina Diaz
+Valentina Diaz|Valentina
 Hunter Kowalski
 Screech-Bling|screech bling
 The Arrow of Dodona|arrow of dodona
@@ -422,37 +420,18 @@ Epiales
 Gorgyra
 Menoetes
 Amphithemis
-Pirithous
+Pirithous|Pirithous the ghost
 Quinoa
 Johan
 # ---- The Chalice of the Gods, Wrath of the Triple Goddess, The Wild Zone
-Ganymede
+Ganymede|Ganymede cupbearer
 Geras
-Elisson
+Elisson|elison|ellison
 Eudora
 Nope|nope the hellhound
 Katie Kim
 # ---- Magnus Chase and the Kane Chronicles (the crossover families)
-Hearthstone|hearth
-Alex Fierro|alex
-Jack the Sword|jack|sumarbrander|sword of summer
-Halfborn Gunderson|halfborn
-Mallory Keen|mallory
-T.J.|thomas jefferson jr|tj
-Randolph Chase|uncle randolph|randolph
-Loki
-Thor
-Odin
-Amos Kane|uncle amos|amos
-Julius Kane
-Bast
-Anubis
-Horus
-Isis
-Set
 Setne
-Khufu|khufu the baboon
-Apophis
 Percy|Perseus Jackson
 Grover
 Luke
@@ -462,22 +441,13 @@ Clarisse
 Dionysus
 Seymour
 Hellhound
-Guido the pegasus
-Porkpie the pegasus
 Hazel
 Frank
 Leo
 Piper
 Jason
-Hylla Ramirez-Arellano
-Octavian the augur
 Gleeson Hedge
-Mellie the cloud nymph
-Nike goddess of victory
 Meg
-Nero Claudius
-Commodus emperor
-Caligula emperor
 Triumvirate
 Gabe
 Smelly Gabe
@@ -485,138 +455,60 @@ Alecto
 Clotho
 Lachesis
 Atropos
-Hyperion the titan
 Iapetus
 Bob
-Small Bob the cat
 Koios
-Phoebe the titan
 Leto
 Epimetheus
-Calypso the nymph
 Zoë Nightshade
 Bianca
 Artemis's wolves
-Cerberus the dog
-Medusa's head
-Echidna the mother of monsters
-Chimera dog
-Minotaur bull
-Crusty the waterbed salesman
-Hermes the messenger god
-Iris goddess of the rainbow
-Fleecy the nymph
-Clovis the sleepy kid
-Dakota the Kool-Aid drinker
 Bobby
 Hank
 Larry
 Michael Varus
-Hylla Two-Knives
-Kinzie the amazon
-Otrera queen
-Tyche goddess of luck
-Nemesis goddess of revenge
-Hypnos god of sleep
-Morpheus god of dreams
-Thanatos god of death
-Lycaon the werewolf king
-Cyclopes
-Ma Gasket the cyclops
+Cyclopes|cyclops|a cyclops
 Torque
 Sump
 Sumper
-Briares the hundred-handed one
 Cottus
 Gyges
 # (merged into hundred handed one)
-Typhon the storm giant
 Gaia|Earth Mother
 Ouranos
-Tartarus the pit
-Nyx goddess of night
-Akhlys goddess of misery
-Kymopoleia goddess of storms
 Delphyne
-Python the serpent
-Hesperides sisters
 Aegle
 Erytheia
 Hesperia
 Arethusa
-Sphinx monster
-Antaeus the giant
-Tammi the empousa
 Serena the empousa
 Empousai|empousa
 Telchines
 Dracaenae|scythian dracaenae
-Bobofit
-Matt
 Pegasi
-Leneus the satyr
-Maron the satyr
-Silenus the satyr
-Grover's uncle Ferdinand
 Nature spirits
 Naiads
 Dryads
 Nereids
 Hamadryads
 Melinoe
-Hecate goddess of magic
-Hecuba the dog
-Hebe goddess of youth
-Ganymede cupbearer
-Janus two-faced god
-Terminus god of boundaries
 Julia the girl
-Vitellius the ghost
 Lares
 Wasp
 Anger
 Stheno and Euryale
 Gorgons
-Phorcys the sea god
-Keto the sea goddess
-Medea the sorceress
-Hylla queen of the amazons
 Mr. Dare
 Helen Chase
-Natalie Chase
-Frederick
 Shen Lun
-Tristan
-Beryl
 Jane
-Tempest the venti
 Dylan the venti
 Ventus
 Venti
 Boreads
-Boreas god of the north wind
-Zethes the boread
-Calais the boread
-Khione goddess of snow
-Notus god of the south wind
-Favonius god of the west wind
-Aeolus keeper of the winds
-Mellie the aura
-Sciron the bandit
-Midas king
-Lityerses the cornhusker
-Porphyrion the giant king
-Polybotes the giant
-Clytius the giant
-Enceladus the giant
-Mimas the giant
-Thoon the giant
-Damasen the giant
 Hippolytos
 Gration
 Leon
-Orion the hunter
-Nemesis the goddess
 Arae
 Kakia
 Arai
@@ -629,137 +521,24 @@ Katobleps
 Myrmekes
 Cynocephali
 Pandai|pandos
-Crest the pandos
 Blemmyae
 Strix|striges
-Lamia monster
 Eurynomos
 Keres
-Scylla the monster
-Charybdis whirlpool
-Sirens of the sea
 Quintus
-Mrs. O'Leary the hellhound
-Kampe the jailer
-Geryon three-bodied rancher
-Eurytion the cowherd
-Orthus the two-headed dog
-Antaeus giant
-Luke's mother May
-Valentina
-Ellis Wakefield
+Ellis Wakefield|Ellis
 Hunter|hunters
-Jake
-Harley the kid
-Lee
-Michael
 Beckendorf
-Pollux the twin
-Castor the twin
-Katie
-Miranda
-Billie
 Mark
 Holly Victor
 Laurel Victor
-Ellis
-Bryce
-Gwen the centurion
-Scipio the pegasus
-Talos the automaton
 Delphic Oracle
-Trophonius god
-Agamethus spirit
-Herophile the sibyl
-Caligula's horse
-Incitatus horse
-Python serpent
-Dodona grove
-Grove of Dodona
-Britomartis goddess of nets
-Josephine the hunter
-Calypso the girl
-Aphrodite goddess
-Bellona the goddess
+Grove of Dodona|Dodona grove
 Fortuna
-Tarquin the zombie king
-Michael Kahale the giant
-Kronos the titan lord
-Krios the ram
-Prometheus the titan
-Atlas the titan
-Rhea the titan
-Oceanus the titan
-Iapetus the titan
-Phobos the god
-Deimos the god
-Asclepius the healer
-Hercules the hero
-Achelous the river god
-Tiberinus river god
-Akheloios
-Minos the ghost king
-Thanatos the god
-Achilles
-Achilles's ghost
-Pasiphae the sorceress
-Ariadne the wife of Dionysus
-Pirithous the ghost
+Achilles|Achilles's ghost|akilles|achillies
 Elpis|hope spirit
-Kekrops the snake king
 Gleeson
-Julius
-Ruby Kane
-Bast the cat goddess
-Freak the griffin
 Sobek
-Ra
-Thoth
-Osiris
-Nephthys
-Shu
-Tefnut
-Geb
-Nut
-Sekhmet
-Bes
-Serqet
-Michel Desjardins
-Iskandar
-Kwai
-Leonid
-Jaz
-Felix
-Cleo
-Alyssa
-Julian
-Shelby
-Philip of Macedonia the albino crocodile
-Mimir
-Frey
-Freya
-Heimdall
-Sif
-Ran
-Aegir
-Sigyn
-Hel
-Fenris Wolf
-Surt
-Utgard-Loki
-Thrym
-Hrungnir
-Njord
-Valkyries
-Gunilla
-Helgi
-Hunding
-Amir Fadlan
-Marshmallow the goat
-Otis the goat
-Tanngrisnir
-Stanley the eight-legged horse
-Sleipnir
 Hydra
 Spartoi|skeleton warriors
 Rosa Valdez|tia rosa
@@ -813,34 +592,7 @@ Theia
 Uranus
 Asteria
 Dione
-Vlad Menshikov
-Sarah Jacobi
-Tawaret
-Khonsu
-Neith
 Nekhbet
-Babi
-Ammit|ammit the devourer
-Shezmu
-Bloodstained Blade
-Doughboy
-X the half troll|x
-Skadi
-Kvasir
-Harald
-Jormungandr
-Nidhogg
-Ratatosk
-Eitri Junior|junior
-Alderman
-Andiron
-Inge
-Geirrod
-Gjalp
-Greip
-Jid
-Bibi
-Uncle Frederick
 Meliai
 Mrs. Kerr
 Jacob
@@ -857,12 +609,6 @@ Kerkopes
 Akmon
 Passalos
 Troglodytes
-Thrynga
-Hapi
-Mrs. Faust|grandma faust
-Mr. Faust|grandpa faust
-Liz
-Emma
 Benthesikyme
 Muses
 Calliope
@@ -915,13 +661,64 @@ Athamas
 Ino
 Lyssa
 Eris
-Blodughadda
-Caroline Chase
-Aubrey Chase
-Frigg
 Phillip McCaffrey|mr mccaffrey
+hylla|Hylla Ramirez-Arellano|Hylla Two-Knives|Hylla queen of the amazons
+octavian|Octavian the augur
+nero|Nero Claudius
+calypso|Calypso the nymph|Calypso the girl|leo's girlfriend
+medusa|Medusa's head|snake hair lady
+echidna|Echidna the mother of monsters
+the minotaur|Minotaur bull|the minator|the bull|minatour|minitour|minotor|minatar|bull man
+hermes|Hermes the messenger god|luke's dad|messenger god
+typhon|Typhon the storm giant
+polybotes|Polybotes the giant
+mrs oleary|Mrs. O'Leary the hellhound|percy's dog
+aphrodite|Aphrodite goddess|godess of love
+kronos|Kronos the titan lord
+atlas|Atlas the titan
+bob the titan|Iapetus the titan
+reyna|Reyna Avila Ramírez-Arellano|raina|reyna arellano
+small bob|bob the cat|small bob the cat
+procrustes|crusty the waterbed salesman|crusty the water bed guy
+percy jackson|percy jackson the demigod|son of poseidon|percy jackson son of poseidon
+annabeth chase|annabelle chase|daughter of athena|annabeth jackson
+grover underwood|grover the goat|grover the goat boy
+luke castellan|luke castle|luke son of hermes
+poseidon|posiden|percy's father|posidan|poside
+zeus|zues|zuse|zuess
+chiron|chyron|chron|centaur teacher
+nico di angelo|niko|son of hades
+thalia grace|talia|thalia tree|thalia the tree|zeus's daughter|daughter of zeus
+tyson|tyson cyclops|percy's brother|percy's half brother
+clarisse la rue|clarrise|daughter of ares
+athena|annabeth's mom
+ares|aries|ares god of war|airis|aires|aris
+leo valdez|son of hephaestus
+jason grace|thalia's brother
+piper mclean|daughter of aphrodite
+sally jackson|percy's mother
+hazel levesque|hazel levesk|daughter of pluto
+frank zhang|son of mars
+artemis|artimus|artemis the hunter
+rachel elizabeth dare|dare
+bianca di angelo|nico's sister
+mrs dodds|dodds|math teacher|percy's math teacher|mrs dobbs
+hephaestus|leo's dad
+gabe ugliano|percy's stepdad|ugly gabe|stinky gabe|percy's step dad|gabe the stepdad
+charles beckendorf|charlie
+silena beauregard|silena boregard|selina
+travis stoll|stoll twins
+juniper|grover's girlfriend
+coach hedge|the satyr coach
+festus|leo's dragon|the bronze dragon
+will solace|nico's boyfriend|will solus
 
 [drop]
+reyna avila ramirez arellano
+blitzen
+samirah al abbas
+zia rashid
+walt stone
 
 [show]
 mr d|Mr. D (Dionysus)

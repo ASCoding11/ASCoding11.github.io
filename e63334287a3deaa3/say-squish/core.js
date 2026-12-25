@@ -12,6 +12,10 @@
  *   hide    the camera sees the whole stage: hide your face behind people and cardboard cutouts. A hop knocks a cutout over.
  *   orders  the photographer shouts an order a few seconds before the flash (ORDERS). 100 for doing it, up to 50 more for being seen doing it.
  *   selfie  the frame follows whoever has the phone. Bump them hard to take it, or photobomb.
+ *   cake    Grandma naps by her cake. Carry slices to a basket. No countdown: one eye opens, and whoever still moves at the flash loses that nap's cake.
+ *   stools  stools drop out of the ceiling, fewer every time. Be on one at the flash. A hop knocks somebody off theirs, and it's yours if you're quick.
+ *   pile    climb on each other: a hop lands on a head and stays there. The higher you stand, the more you get; whoever carries people gets a little too.
+ * S.hold: who has the phone (selfie), or three bits for everybody (slot()): cake has a slice (1) and slices in the basket (2, 4); stools sits; pile how high up.
  * tw: a twist on a round, ice or moon. dbl: the last round of a show counts double.
  * pack() and unpack() turn a whole round into one short line of text and back: that is what the phone running a match sends the others, and all that
  * the next phone needs to carry on if it leaves (net.js). solo() moves one person only, for the others' own thumbs while they wait for the answer.
@@ -60,7 +64,7 @@
         d = DOTS[n]; x = f.x + d[0] * f.rx; y = f.y + d[1] * f.ry;
         if (!inFrame(frame, x, y)) { out++; continue; }
         hid = -1; for (k = 0; k < ps.length; k++) if (k !== i && ps[k].z < p.z && !ps[k].off && inBody(os[k], x, y)) { hid = k; break; }
-        if (hid < 0 && cs) for (k = 0; k < cs.length; k++) if (!props[k].down && props[k].z < p.z && inBody(cs[k], x, y)) { hid = 100 + k; break; }
+        if (hid < 0 && cs) for (k = 0; k < cs.length; k++) if (!props[k].down && props[k].k < 3 && props[k].z < p.z && inBody(cs[k], x, y)) { hid = 100 + k; break; }
         if (hid < 0) see++; else by[hid] = (by[hid] || 0) + 1;
       }
       var top = -1; for (k in by) if (top < 0 || by[k] > by[top]) top = +k;
@@ -68,21 +72,25 @@
   }
 
   // ------------------------------------------------------------------ a round
-  var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
+  var KINDS = { class: { shots: 6, show: 3.6 }, hide: { shots: 5, show: 3.6 }, orders: { shots: 7, show: 2.8 }, selfie: { shots: 7, show: 3 }, cake: { shots: 5, show: 3.2 }, stools: { shots: 5, show: 3 }, pile: { shots: 5, show: 3.4 } }, NAMES = Object.keys(KINDS), STAR = 0.62;
   var ORDERS = ['jump', 'left', 'right', 'front', 'back', 'huddle', 'spread', 'nosmile', 'grin', 'freeze', 'star'], TWISTS = ['', 'ice', 'moon'], PHASES = ['ready', 'go', 'show', 'over'];
   function halfFor(n) { return 1.45 + 0.11 * n; }
   function stats() { return { hops: 0, flats: 0, got: 0, falls: 0, best: 0, none: 0, star: 0, off: 0 }; }
-  function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null }; }
-  function feel(tw) { var f = {}; for (var k in F) f[k] = F[k]; if (tw === 'ice') { f.grip = 2.6; f.stop = 1.1; f.run = 4; f.still = 1.6; } else if (tw === 'moon') { f.fall = 9; f.hop = 5.6; f.lunge = 3.4; f.wait = 0.6; } return f; }
+  function body(i, x, z) { return { i: i, x: x, y: 0, z: z, vx: 0, vy: 0, vz: 0, mx: 0, mz: 0, hop: false, cd: 0, held: 0, calm: 0, safe: 0, used: false, flat: 0, down: 0, side: 1, off: 0, smile: 0, ouch: 0, air: false, face: 1, sum: 0, st: stats(), ai: null, g: 0, on: -1, ox: 0, oz: 0, sit: false, lock: 0, push: 0, claim: -1, mine: 0, snug: 0 }; }
+  function feel(tw, kind) { var f = {}; for (var k in F) f[k] = F[k]; f.glide = f.run; if (kind === 'pile') { f.hop = 8.3; f.lunge = 1.6; f.glide = 2; f.wait = 0.35; } if (tw === 'ice') { f.grip = 2.6; f.stop = 1.1; f.run = 4; f.still = 1.6; } else if (tw === 'moon') { f.fall = 9; f.hop = 5.6; f.lunge = 3.4; f.wait = 0.6; } return f; }
   // o: { kind, n, seed, bots: [skill, or null for a person], shots, tw, dbl, sums }
   function newRound(o) {
     var a, i, k, seat = [], rand = rng(o.seed), n = o.n, kind = KINDS[o.kind] ? o.kind : 'class';
-    var S = { kind: kind, n: n, seed: o.seed >>> 0, rand: rand, tick: 0, ph: 'ready', t: 1.6, len: 6, shot: 0, shots: o.shots || KINDS[kind].shots, ps: [], ev: [], pics: [], bots: o.bots || [], half: halfFor(n), tw: o.tw || '', f: feel(o.tw), dbl: o.dbl ? 2 : 1, frame: null, to: null, star: null, props: [], order: '', said: [], hold: -1, held: 0, phone: null };
+    var S = { kind: kind, n: n, seed: o.seed >>> 0, rand: rand, tick: 0, ph: 'ready', t: 1.6, len: 6, shot: 0, shots: o.shots || KINDS[kind].shots, ps: [], ev: [], pics: [], bots: o.bots || [], half: halfFor(n), tw: o.tw || '', f: feel(o.tw, kind), dbl: o.dbl ? 2 : 1, frame: null, to: null, star: null, props: [], order: '', said: [], hold: BITS[kind] ? 0 : -1, held: 0, phone: null };
     for (i = 0; i < n; i++) seat.push(i); for (i = n - 1; i > 0; i--) { k = Math.floor(rand() * (i + 1)); a = seat[i]; seat[i] = seat[k]; seat[k] = a; }      // places are drawn, not given
     for (i = 0; i < n; i++) { a = body(i, (seat[i] - (n - 1) / 2) * (S.half * 1.7 / n), 0.8 + (seat[i] % 3) * 1.1); a.sum = o.sums ? o.sums[i] | 0 : 0; S.ps.push(a); }
     aim(S); return S;
   }
-  function whole(S) { return { x: 0, y: 1.72, w: S.half * 2 + 1, h: 3.5 }; }
+  function whole(S) { var h = S.kind === 'cake' ? 4.3 : 3.5; return { x: 0, y: h / 2 - 0.03, w: S.half * 2 + 1, h: h }; }
+  // three bits for everybody, in S.hold
+  var BITS = { cake: 1, stools: 1, pile: 1 };
+  function slot(S, i) { return S.hold > 0 ? S.hold >> 3 * i & 7 : 0; }
+  function put(S, i, v) { S.hold = S.hold & ~(7 << 3 * i) | v << 3 * i; }
   function copyF(f) { return { x: f.x, y: f.y, w: f.w, h: f.h }; }
   // the photographer never stays put: what the next picture will be
   function aim(S) {
@@ -96,18 +104,36 @@
     } else if (S.kind === 'selfie') {
       S.len = 4.6 + rand() * 1.6; S.to = { x: 0, y: 1.4, w: 1.65 + 0.07 * n, h: 2 }; if (!was) S.frame = copyF(S.to); if (S.hold < 0 && !S.phone) S.phone = { x: 0, z: 1.8 };
     } else {
-      S.to = whole(S); S.frame = whole(S);
+      S.to = whole(S); if (!was || S.kind !== 'pile') S.frame = whole(S); if (BITS[S.kind]) S.hold = 0;
       if (S.kind === 'hide') {
         S.len = 6 + rand() * 1.6; var m = Math.max(1, Math.round(n * 0.36)); S.props = []; for (i = 0; i < m; i++) { q = 0; do { x = (rand() * 2 - 1) * (S.half - 0.7); q++; } while (q < 30 && S.props.some(function (b) { return Math.abs(b.x - x) < 1.05; })); S.props.push({ x: x, z: 0.9 + rand() * (DEEP - 2.1), k: Math.floor(rand() * 3), down: 0 }); }
+      } else if (S.kind === 'cake') {
+        S.len = 3.6 + rand() * 4; S.props = [{ x: 0, z: 3, k: 3, down: 0 }, { x: 0.7 - S.half, z: 0.8, k: 4, down: 0 }, { x: S.half - 0.7, z: 0.8, k: 4, down: 0 }];
+      } else if (S.kind === 'stools') {       // fewer every time, down to one
+        var c = clamp(Math.round(n * [0.75, 0.6, 0.5, 0.35, 0][Math.round(S.shot * 4 / Math.max(1, S.shots - 1))] || 0), 1, 6); S.props = []; S.ps.forEach(function (p) { p.g = 0; p.sit = false; p.lock = 0; });
+        for (i = 0; i < c; i++) { q = 0; do { x = (rand() * 2 - 1) * (S.half - 0.6); w = 0.4 + rand() * (DEEP - 0.8); q++; } while (q < 40 && S.props.some(function (b) { return Math.hypot(b.x - x, b.z - w) < 1.25; })); S.props.push({ x: x, z: w, k: 5, down: 0 }); }
+        S.len = lands(c - 1) + 2.4 + rand() * 0.8;
+      } else if (S.kind === 'pile') {         // and everybody off, all over the place
+        S.len = 7 + rand() * 1.2; S.ps.forEach(function (p) { if (p.on >= 0) { p.on = -1; p.air = p.used = true; p.vy = 2 + rand() * 2; p.vx = (rand() * 2 - 1) * 3; p.vz = (rand() * 2 - 1) * 2; } });
       } else {
         S.len = 4.7 + rand() * 0.8; do S.order = ORDERS[Math.floor(rand() * ORDERS.length)]; while (S.said.indexOf(S.order) >= 0 || (S.order === 'huddle' && n < 3)); S.said.push(S.order); if (S.said.length > 8) S.said.shift(); if (S.order === 'star') S.star = { x: (rand() * 2 - 1) * (S.half - 0.8), z: 0.5 + rand() * (DEEP - 1) };
       }
     }
   }
+  // ---- Grandma. Everything about her comes from the clock and the seed, so every phone sees the same. eye: how far open, wake: she is about to look, stir: a false alarm
+  var WAKE = 0.95;
+  function nap(S) {
+    if (S.ph === 'show' || S.ph === 'over') return { eye: 1, wake: true, stir: false }; if (S.ph !== 'go') return { eye: 0, wake: false, stir: false }; if (S.t < WAKE) return { eye: clamp((WAKE - S.t) / 0.25, 0, 1) * (S.t < 0.12 ? 1 : 0.55), wake: true, stir: false };
+    var rand = rng(S.seed + S.shot * 97 + 5), a = rand(), at = WAKE + 1.3 + rand() * Math.max(0, S.len - WAKE - 3), d = at - S.t, on = a < 0.6 && S.len > 5 && d >= 0 && d < 0.6; return { eye: on ? 0.4 * Math.min(1, d / 0.15, (0.6 - d) / 0.15) : 0, wake: false, stir: on };
+  }
+  // ---- stools. When number j hits the floor (seconds into the shot), and how high up it is now (99: not to be seen yet; its shadow is, 0.8 s before)
+  var SEAT = 0.44; function lands(j) { return 0.95 + j * 0.42; }
+  function above(S, j) { if (S.ph === 'show' || S.ph === 'over') return 0; if (S.ph !== 'go') return 99; var d = lands(j) - (S.len - S.t); return d <= 0 ? 0 : d > 0.42 ? 99 : 12 * d + 14 * d * d; }
   function told(S) { return S.kind === 'orders' && S.ph === 'go' && S.len - S.t > 0.8; }
   function pan(S) {
     var f = S.frame, t = S.to, k = Math.min(1, 3.2 * DT), v = 2.6, q;
     if (S.kind === 'selfie') { q = S.hold >= 0 ? S.ps[S.hold] : S.phone; if (q) { var o = project(q.x, 0, q.z); t.x = clamp(o.x, -S.half, S.half); t.y = Math.max(t.h / 2, o.y + (FACE + 0.12) * o.s); } k = Math.min(1, 6 * DT); v = 5; }
+    if (S.kind === 'pile') { q = 0; S.ps.forEach(function (p) { if (!p.off && !p.air) q = Math.max(q, project(0, p.y + TALL, p.z).y); }); t.h = clamp(q + 0.55, 3.5, 6.5); t.y = t.h / 2 - 0.03; k = Math.min(1, 5 * DT); }
     f.x += clamp((t.x - f.x) * k, -v * DT, v * DT); f.w += (t.w - f.w) * k; f.h += (t.h - f.h) * k; f.y += (t.y - f.y) * k;
   }
   function onStar(S, r) { var b = null, bd = r || STAR; if (!S.star) return -1; S.ps.forEach(function (p) { if (p.off) return; var d = Math.hypot(p.x - S.star.x, p.z - S.star.z); if (d < bd) { bd = d; b = p; } }); return b ? b.i : -1; }
@@ -121,7 +147,7 @@
     for (i = 0; i < S.n; i++) { p = S.ps[i]; a = S.bots[i] != null ? think(S, p, S.bots[i]) : inputs && inputs[i]; thumb(p, a); }
     for (i = 0; i < S.n; i++) move(S, S.ps[i]);
     for (k = 0; k < 2; k++) for (i = 0; i < S.n; i++) { a = S.flip ? S.n - 1 - i : i; for (j = a + 1; j < S.n; j++) touch(S, S.ps[a], S.ps[j], k); } S.flip = !S.flip;
-    for (i = 0; i < S.n; i++) { p = S.ps[i]; boards(S, p); edges(S, p); smile(S, p); }
+    for (i = 0; i < S.n; i++) { p = S.ps[i]; boards(S, p); edges(S, p); smile(S, p); } if (S.kind === 'cake') S.ps.forEach(function (p) { cake(S, p); }); else if (S.kind === 'stools') stools(S); else if (S.kind === 'pile') pile(S);
     if (S.phone) for (i = 0; i < S.n; i++) { p = S.ps[(i + S.tick) % S.n]; if (!p.off && p.down <= 0 && Math.hypot(p.x - S.phone.x, p.z - S.phone.z) < 0.75) { give(S, p); break; } }
     if (S.ph === 'go' && S.t <= 0) snap(S);
   }
@@ -130,23 +156,32 @@
   function move(S, p) {
     var F = S.f; p.cd = Math.max(0, p.cd - DT); p.flat = Math.max(0, p.flat - DT); p.down = Math.max(0, p.down - DT); p.ouch = Math.max(0, p.ouch - DT); p.safe = Math.max(0, p.safe - DT);
     if (p.off > 0) { p.off -= DT; if (p.off <= 0) { p.off = 0; p.y = 0; p.x = clamp((S.rand() * 2 - 1) * S.half, -S.half + 0.6, S.half - 0.6); p.z = DEEP; p.vx = p.vz = p.vy = 0; p.air = false; S.ev.push({ k: 'back', p: p.i }); } return; }
-    var m = Math.hypot(p.mx, p.mz), mx = p.mx, mz = p.mz, slow = p.flat > 0 ? 0.5 : 1; if (m > 1) { mx /= m; mz /= m; m = 1; } if (m < 0.12 || p.down > 0) mx = mz = m = 0;
+    var m = Math.hypot(p.mx, p.mz), mx = p.mx, mz = p.mz, slow = p.flat > 0 ? 0.5 : p.on >= 0 ? (p.push < 0 ? 0.06 : 0.45) : p.load ? (S.kind === 'cake' ? 0.62 : 0.75) : 1; p.lock = Math.max(0, p.lock - DT); p.mine = Math.max(0, p.mine - DT); p.snug = Math.max(0, p.snug - DT); if (m > 1) { mx /= m; mz /= m; m = 1; } if (m < 0.12 || p.down > 0) mx = mz = m = 0;
     if (!p.air) {
+      if (p.on < 0 && p.y !== p.g) p.y = p.y > p.g ? Math.max(p.g, p.y - 5 * DT) : Math.min(p.g, p.y + 5 * DT);
       var g = m ? F.grip : p.down > 0 ? Math.min(4, F.stop) : F.stop, tx = mx * F.run * slow, tz = mz * F.run * slow, k = Math.min(1, g * DT); p.vx += (tx - p.vx) * k; p.vz += (tz - p.vz) * k;
-      if (p.hop && !p.cd && p.down <= 0) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { p.vx = mx * F.lunge; p.vz = mz * F.lunge; } p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
-    } else { p.vx += (mx * F.run - p.vx) * Math.min(1, 2 * DT); p.vz += (mz * F.run - p.vz) * Math.min(1, 2 * DT); p.vy -= F.fall * DT; p.y += p.vy * DT; if (p.y <= 0) { p.y = 0; p.air = false; p.cd = F.wait; S.ev.push({ k: 'land', p: p.i }); } }
+      if (p.hop && !p.cd && p.down <= 0) { p.air = true; p.used = false; p.cd = F.wait + 0.6; p.vy = F.hop * (p.flat > 0 ? 0.6 : 1); if (m) { p.vx = mx * F.lunge; p.vz = mz * F.lunge; } p.on = -1; p.g = 0; p.st.hops++; S.ev.push({ k: 'hop', p: p.i }); }
+    } else { p.vx += (mx * F.glide - p.vx) * Math.min(1, 2 * DT); p.vz += (mz * F.glide - p.vz) * Math.min(1, 2 * DT); p.vy -= F.fall * DT; p.y += p.vy * DT; if (p.y <= 0) { p.y = 0; p.air = false; p.cd = F.wait; S.ev.push({ k: 'land', p: p.i }); } }
     p.x += p.vx * DT; p.z += p.vz * DT; if (Math.abs(p.vx) > 0.4) p.face = p.vx < 0 ? -1 : 1;
   }
-  function mass(p) { return p.down > 0 || p.flat > 0 ? 0.6 : p.air ? 1 : Math.hypot(p.mx, p.mz) < 0.12 ? F.heavy : 1; }
+  function mass(p) { return p.sit ? 8 : p.down > 0 || p.flat > 0 ? 0.6 : p.air ? 1 : Math.hypot(p.mx, p.mz) < 0.12 ? F.heavy : 1; }
   function high(p) { return TALL * (p.flat > 0 ? 0.5 : p.down > 0 ? 0.6 : 1); }
   function hurt(p, v) { if (v > 1.7) { p.smile *= v > 3 ? 0 : 0.35; p.ouch = Math.max(p.ouch, clamp(v * 0.12, 0.2, 0.6)); } }
   function fell(S, p, dx) { if (p.down > 0.3) return; p.down = F.down; p.side = dx < 0 ? 1 : -1; p.smile = 0; p.st.falls++; S.ev.push({ k: 'fell', p: p.i }); }
-  function rob(S, p, by) { if (S.hold === p.i && !S.held) give(S, by); }
+  function rob(S, p, by) {
+    if (S.kind === 'selfie') { if (S.hold === p.i && !S.held) give(S, by); }
+    else if (S.kind === 'cake') { var v = slot(S, p.i), w = slot(S, by.i); if (v & 1) { put(S, p.i, v & 6); if (!(w & 1) && w < 6) { put(S, by.i, w | 1); S.ev.push({ k: 'slice', p: by.i }); } else S.ev.push({ k: 'splat', p: p.i }); } }
+    else if (S.kind === 'stools' && p.sit) { by.claim = p.seat; by.mine = 0.7; by.lock = 0; off(S, p, 0.9); }       // whoever knocks you off has first go at your stool
+  }
+  // just sat down: for half a second whoever jumps at you only bounces off, or the last stool would be empty half the time
+  var SNUG = 0.5; function snug(p) { return p.sit && p.snug > 0; }
   function touch(S, a, b, again) {
     if (a.off || b.off) return; var dx = b.x - a.x, dz = b.z - a.z, d = Math.hypot(dx, dz), min = R * 2 * 0.96; if (d >= min) return;
     var up = a.y > b.y ? a : b, lo = up === a ? b : a; if (up.y > lo.y + high(lo)) return;
+    if (S.kind === 'pile' && (up.air && up.vy > 0 || up.y - lo.y > 0.8)) return;     // on the way up, or standing on them
     // a hop from close by is a barge (below). From further off you are already over their head, and come down on it
-    if (up.air && !lo.air && up.y > 0.45) {
+    if (up.air && !lo.air && up.y > 0.45 && S.kind !== 'pile') {
+      if (up.vy < 0 && up.y < 1 && !again && !up.used && snug(lo)) { up.used = true; up.vy = 3.8; S.ev.push({ k: 'bonk', p: lo.i, by: up.i, v: 0.5 }); return; }
       if (up.vy < 0 && up.y < 1 && !again && !lo.safe && !up.used) { lo.flat = F.flat; lo.safe = 2.4; lo.smile = 0; lo.ouch = 0.5; lo.vx *= 0.2; lo.vz *= 0.2; lo.st.flats++; up.st.got++; up.used = true; up.vy = 3.8; S.ev.push({ k: 'flat', p: lo.i, by: up.i }); rob(S, lo, up); return; }
       if (up.vy > 0) return;
     }
@@ -157,21 +192,62 @@
     var ba = a.air && !b.air && !a.used, bb = b.air && !a.air && !b.used, j;
     if ((ba || bb) && !again && rv > 1.8) {
       var who = ba ? a : b, hit = ba ? b : a, sx = ba ? nx : -nx, sz = ba ? nz : -nz, f = clamp(rv / F.lunge, 0.4, 1.3); hit.vx += sx * F.knock * f; hit.vz += sz * F.knock * f; who.vx *= 0.35; who.vz *= 0.35; who.used = true;
-      hurt(hit, 5); if (f > 0.85 && !hit.safe) { fell(S, hit, sx); hit.safe = 2.4; } who.st.got++; S.ev.push({ k: 'bonk', p: hit.i, by: who.i, v: f }); rob(S, hit, who); return;
+      if (snug(hit)) { hit.vx = hit.vz = 0; who.vx = -sx * 2; who.vz = -sz * 2; S.ev.push({ k: 'bonk', p: hit.i, by: who.i, v: 0.5 }); return; } hurt(hit, 5); if (f > 0.85 && !hit.safe) { fell(S, hit, sx); hit.safe = 2.4; } who.st.got++; S.ev.push({ k: 'bonk', p: hit.i, by: who.i, v: f }); rob(S, hit, who); return;
     }
     j = rv * F.push; a.vx -= nx * j * wa * 1.2; a.vz -= nz * j * wa * 1.2; b.vx += nx * j * wb * 1.2; b.vz += nz * j * wb * 1.2; hurt(a, rv * wa); hurt(b, rv * wb);
     if (rv > 2.2 && !again) S.ev.push({ k: 'bump', p: a.i, by: b.i, v: rv });
   }
   // cardboard cutouts: they stand in the way, and a hop into one knocks it over
-  function boards(S, p) { if (!p.off) for (var i = 0; i < S.props.length; i++) { var b = S.props[i], dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz) || 0.01, min = R + CUT.r; if (b.down || d >= min) continue; if (p.air && p.y > 0.3) { b.down = dx > 0 ? -1 : 1; S.ev.push({ k: 'board', b: i, p: p.i }); continue; } p.x += dx / d * (min - d); p.z += dz / d * (min - d); } }
+  // Grandma's table (k 3) and the baskets (4) stay where they are, and a stool (5) is never in the way
+  var ROOM = [CUT.r, CUT.r, CUT.r, 0.42, 0.26];
+  function boards(S, p) { if (!p.off) for (var i = 0; i < S.props.length; i++) { var b = S.props[i], dx = p.x - b.x, dz = p.z - b.z, d = Math.hypot(dx, dz) || 0.01, min = R + ROOM[b.k]; if (b.k > 4 || b.down || d >= min) continue; if (b.k < 3 && p.air && p.y > 0.3) { b.down = dx > 0 ? -1 : 1; S.ev.push({ k: 'board', b: i, p: p.i }); continue; } p.x += dx / d * (min - d); p.z += dz / d * (min - d); } }
+  function gap(p, b) { return Math.hypot(p.x - b.x, p.z - b.z); }
+  // ---- Grandma's Cake: a slice at the table if your hands are empty, into the basket if they aren't. Three a nap is all a basket holds
+  // How much cake is left. A slice that was dropped or confiscated is back on the plate
+  function cakeLeft(S) { var n = Math.round(S.n * 1.4) + 1; for (var i = 0, v; i < S.n; i++) { v = slot(S, i); n -= (v >> 1) + (v & 1); } return Math.max(0, n); }
+  function cake(S, p) {
+    var v = slot(S, p.i), b = S.props; p.load = v & 1; if (p.off || p.down > 0 || p.flat > 0) { if (v & 1) { put(S, p.i, v & 6); S.ev.push({ k: 'splat', p: p.i }); } return; } if (S.ph !== 'go' || p.air) return;
+    if (!(v & 1)) { if (v < 6 && gap(p, b[0]) < 1.12 && cakeLeft(S)) { put(S, p.i, v | 1); S.ev.push({ k: 'slice', p: p.i }); } } else if (gap(p, b[1]) < 0.98 || gap(p, b[2]) < 0.98) { put(S, p.i, (v & 6) + 2); S.ev.push({ k: 'bank', p: p.i }); }
+  }
+  // still enough for Grandma? Lying on the floor is.
+  function froze(p) { return p.off > 0 || p.down > 0 || p.flat > 0 || !p.air && p.calm > 0.05; }
+  // You arrive on a stool or a head with the stick still held, so that doesn't count as leaving until you have let go once, or for GRIP seconds. p.push: below 0 while it doesn't count
+  var GRIP = 0.7; function pushing(p) { p.push = Math.hypot(p.mx, p.mz) > 0.3 ? p.push + DT : 0; return p.push > 0.14; }
+  // ---- Take a Seat
+  function off(S, p, t) { if (!p.sit) return; p.sit = false; p.g = 0; p.lock = t; p.push = 0; put(S, p.i, 0); }
+  function stools(S) {
+    S.props.forEach(function (b, j) {
+      if (above(S, j)) return; if (S.ph === 'go' && lands(j) > S.len - S.t - DT * 1.5) S.ps.forEach(function (p) { if (!p.off && !p.safe && gap(p, b) < 0.55 && p.y < 1) { p.flat = F.flat; p.safe = 2.4; p.smile = 0; p.ouch = 0.5; p.vx = p.vz = 0; p.st.flats++; S.ev.push({ k: 'flat', p: p.i, by: -1 }); } });
+      var on = null, i, p, d, top = 0.62, owner = -1; for (i = 0; i < S.n; i++) { p = S.ps[i]; if (p.sit && p.seat === j) on = p; if (p.mine > 0 && p.claim === j && p.down <= 0 && !p.off) owner = i; }
+      if (!on) { for (i = 0; i < S.n; i++) { p = S.ps[i]; d = gap(p, b) * (i === owner ? 0.5 : 1); if (owner >= 0 && i !== owner) continue; if (d < top && !p.sit && !p.lock && !p.off && p.down <= 0 && p.flat <= 0 && (!p.air || p.vy < 0 && p.y < 1)) { top = d; on = p; } } if (!on) return; on.sit = true; on.seat = j; on.air = false; on.vy = 0; on.push = -GRIP; on.snug = SNUG; put(S, on.i, 1); S.ev.push({ k: 'sat', p: on.i }); }
+      p = on; if (p.off || p.down > 0 || p.flat > 0) return off(S, p, 0.7); if (p.air) return off(S, p, 0.5); if (pushing(p)) return off(S, p, 0.45); sit(p, b);
+    });
+  }
+  function sit(p, b) { p.g = SEAT; p.x += (b.x - p.x) * 0.25; p.z += (b.z - p.z) * 0.25; p.vx = p.vz = 0; }
+  // ---- Pile Up: standing on somebody's head goes by where everybody is, so there is nothing to keep in step between phones but how high up you are
+  var HEAD = TALL * 0.93; function head(q) { return q.flat > 0 ? HEAD * 0.5 : HEAD; }
+  function under(S, p, free) { var b = null, d = 0.6; S.ps.forEach(function (q) { if (q === p || q.off || q.down > 0 || q.y >= p.y || free && q.air) return; var e = p.y - q.y - head(q), g = Math.hypot(q.x - p.x, q.z - p.z); if (g < d && e < 0.05 && e > -0.45 && !(free && S.ps.some(function (o) { return o !== p && o.on === q.i; }))) { d = g; b = q; } }); return b; }
+  function ride(S, p) {
+    if (p.off || p.down > 0) { p.on = -1; if (p.y > 0 && !p.off && !p.air) { p.air = p.used = true; p.vy = 0; } return; } var q;
+    if (p.air) {
+      if (p.vy > 0) return; if (!p.used) S.ps.forEach(function (o) { if (o !== p && !o.off && !o.air && o.down <= 0 && p.y > o.y + 0.7 && Math.hypot(o.x - p.x, o.z - p.z) < 0.85) { p.x += (o.x - p.x) * 2.5 * DT; p.z += (o.z - p.z) * 2.5 * DT; } });       // a little help to land in the middle
+      q = under(S, p, true); if (q) { p.air = false; p.vy = 0; p.vx *= 0.2; p.vz *= 0.2; p.cd = S.f.wait; p.push = -GRIP; p.on = q.i; p.ox = q.x; p.oz = q.z; p.y = q.y + head(q); S.ev.push({ k: 'up', p: p.i, by: q.i }); } return;
+    }
+    if (p.on < 0) { if (p.y < 0.3) return; q = under(S, p); if (q) { p.on = q.i; p.ox = q.x; p.oz = q.z; } } else q = S.ps[p.on];
+    if (!q || q.off || q.down > 0 || q.air || Math.hypot(q.x - p.x, q.z - p.z) > 0.66) { p.on = -1; p.air = p.used = true; p.vy = q && q.air ? 3.5 : 0.5; if (q && q.air) { p.vx = (S.rand() < 0.5 ? -1 : 1) * (2.2 + S.rand() * 1.4); p.vz = (S.rand() * 2 - 1) * 1.5; } return; }       // the one below hopped: everybody above goes flying
+    pushing(p); p.x += q.x - p.ox; p.z = clamp(p.z + q.z - p.oz, 0, DEEP); p.ox = q.x; p.oz = q.z; p.y = q.y + head(q);
+  }
+  function high2(S, p) { var n = 0; while (p.on >= 0 && n < 7) { n++; p = S.ps[p.on]; } return n; }
+  function load(S, p) { var n = 0; S.ps.forEach(function (o) { var k = 0; while (o.on >= 0 && k++ < 8) { if (o.on === p.i) { n++; break; } o = S.ps[o.on]; } }); return n; }
+  function pile(S) { S.ps.slice().sort(function (a, b) { return a.y - b.y || a.i - b.i; }).forEach(function (p) { ride(S, p); }); S.ps.forEach(function (p) { p.load = load(S, p); put(S, p.i, p.air || p.off ? 0 : high2(S, p)); }); }
   function edges(S, p) {
     if (p.off) return; if (p.z < 0) { p.z = 0; if (p.vz < 0) p.vz *= -0.2; } if (p.z > DEEP) { p.z = DEEP; if (p.vz > 0) p.vz *= -0.2; }
-    if (Math.abs(p.x) > S.half + 0.25) { p.off = 1.5; p.smile = 0; p.flat = p.down = 0; p.side = p.x < 0 ? -1 : 1; p.st.off++; S.ev.push({ k: 'off', p: p.i, s: p.side }); if (S.hold === p.i) { S.hold = -1; S.phone = { x: clamp(p.x, -S.half + 0.9, S.half - 0.9), z: clamp(p.z, 0.6, DEEP - 0.6) }; } }
+    if (Math.abs(p.x) > S.half + 0.25) { p.off = 1.5; p.smile = 0; p.flat = p.down = 0; p.side = p.x < 0 ? -1 : 1; p.st.off++; p.on = -1; p.g = 0; S.ev.push({ k: 'off', p: p.i, s: p.side }); if (S.kind === 'selfie' && S.hold === p.i) { S.hold = -1; S.phone = { x: clamp(p.x, -S.half + 0.9, S.half - 0.9), z: clamp(p.z, 0.6, DEEP - 0.6) }; } }
   }
   function smile(S, p) {
     var v = Math.hypot(p.vx, p.vz), still = Math.hypot(p.mx, p.mz) < 0.12 && v < S.f.still; p.calm = still && !p.air && !p.off && p.down <= 0 ? p.calm + DT : 0;
-    if (S.kind === 'hide') { p.smile = 0; return; } if (p.off || p.down > 0 || p.flat > 0 || p.ouch > 0 || p.air) { p.smile = Math.max(0, p.smile - DT * (p.air ? 1 : 4)); return; }
-    if (still) { if (p.smile > 0.98) p.held += DT; if (p.held > F.tired) p.smile = Math.max(0.2, p.smile - DT * 1.2); else p.smile = Math.min(1, p.smile + DT / F.grin); } else { p.smile = Math.max(0, p.smile - DT * 3.5); if (v > 0.6) p.held = Math.max(0, p.held - DT * 12); }
+    if (S.kind === 'hide' || S.kind === 'cake') { p.smile = 0; return; } if (p.off || p.down > 0 || p.flat > 0 || p.ouch > 0 || p.air) { p.smile = Math.max(0, p.smile - DT * (p.air ? 1 : 4)); return; }
+    if (still) { if (p.smile > 0.98 && !BITS[S.kind]) p.held += DT; if (p.held > F.tired) p.smile = Math.max(0.2, p.smile - DT * 1.2); else p.smile = Math.min(1, p.smile + DT / F.grin); } else { p.smile = Math.max(0, p.smile - DT * 3.5); if (v > 0.6) p.held = Math.max(0, p.held - DT * 12); }
   }
   // did they do as they were told?
   function near(S, p, r) { var n = 0; S.ps.forEach(function (q) { if (q !== p && !q.off && Math.hypot(q.x - p.x, q.z - p.z) < r) n++; }); return n; }
@@ -183,11 +259,14 @@
     } return false;
   }
   function snap(S) {
-    var j = judge(S.ps, S.frame, S.props), star = S.kind === 'class' ? onStar(S) : -1, bombs = 0, rows = S.ps.map(function (p, i) {
+    var j = judge(S.ps, S.frame, S.props), star = S.kind === 'class' ? onStar(S) : -1, tall = 0; if (S.kind === 'pile') S.ps.forEach(function (p) { tall = Math.max(tall, slot(S, p.i)); }); var rows = S.ps.map(function (p, i) {
       var v = j[i].see < 0.1 ? 0 : j[i].see, pts = 0, st = false, q = v * (0.5 + 0.5 * p.smile);
       if (S.kind === 'hide') { st = !p.off && v < 0.2; pts = p.off || v > 0.8 ? 0 : st ? 100 : Math.round(90 * (1 - v)); }
       else if (S.kind === 'orders') { st = obeyed(S, p); pts = st ? 100 + Math.round(50 * v) : 0; }
       else if (S.kind === 'selfie') { st = S.hold === i; pts = Math.round((st ? 150 : 70) * q); }
+      else if (S.kind === 'cake') { j[i].by = froze(p) ? -1 : 99; q = slot(S, i); st = j[i].by < 0 && q > 1; pts = j[i].by < 0 ? (q >> 1) * 50 + (q & 1) * 20 : 0; }           // by 99: caught
+      else if (S.kind === 'stools') { st = p.sit; j[i].by = -1; pts = st ? 100 + Math.round(100 * S.shot / Math.max(1, S.shots - 1)) : 0; }
+      else if (S.kind === 'pile') { q = slot(S, i); st = q > 0 && q === tall; j[i].by = p.load; pts = q * 60 + p.load * 25 + (st ? 40 : 0); }                                            // by: how many they carry
       else { st = i === star && v > 0; pts = Math.round(100 * q) * (st ? 2 : 1); }
       pts *= S.dbl; p.sum += pts; p.st.best = Math.max(p.st.best, pts); if (!pts) p.st.none++; if (st) p.st.star++; return { see: v, out: j[i].out, by: j[i].by, smile: p.smile, star: st, pts: pts };
     });
@@ -203,7 +282,7 @@
   function think(S, p, skill) {
     var A = p.ai; if (!A) A = p.ai = { t: S.rand() * 0.4, x: p.x, z: p.z, hop: 0, bold: S.rand(), late: 0.45 + S.rand() * 0.6, shot: -1 };
     var left = S.ph === 'go' ? S.t : 9, i, q, a, ex, e; A.t -= DT; A.hop = Math.max(0, A.hop - DT);
-    if (S.kind === 'orders') return obey(S, p, skill, A, left);
+    if (S.kind === 'orders') return obey(S, p, skill, A, left); if (S.kind === 'cake') return thief(S, p, skill, A); if (S.kind === 'stools') return sitter(S, p, skill, A, left); if (S.kind === 'pile') return climber(S, p, skill, A, left);
     // the less skill, the more often they daydream: they wander about and only notice the camera when it is nearly too late, or not at all
     if (A.shot !== S.shot) { A.shot = S.shot; A.dream = S.rand() < 0.62 - 0.75 * skill ? S.rand() * 2.6 - 0.6 : 9; A.wx = (S.rand() * 2 - 1) * (S.half - 0.6); A.wz = 0.4 + S.rand() * (DEEP - 0.8); }
     if (left > A.dream) return Math.hypot(A.wx - p.x, A.wz - p.z) > 0.25 && S.tick % 90 < 55 ? go(p, A.wx, A.wz) : STAY;
@@ -257,6 +336,31 @@
     bx = h.x + (p.i % 2 ? 0.8 : -0.8) * (0.7 + 0.5 * (p.i % 3) / 2); bz = clamp(h.z + (p.i % 3 - 1) * 0.6, 0, DEEP); return left < 0.8 && d < 1.7 || Math.hypot(bx - p.x, bz - p.z) < 0.2 ? STAY : go(p, bx, bz);
   }
 
+  // they don't know when she wakes: they see the eye, and it takes them a moment
+  function thief(S, p, skill, A) {
+    if (A.shot !== S.shot) { A.shot = S.shot; A.seen = 0; A.react = 0.2 + 0.3 * (1 - skill) + S.rand() * 0.2 + (S.rand() < 0.42 - 0.4 * skill ? 0.45 : 0); A.side = S.rand() < 0.5 ? 1 : 2; A.lazy = S.rand() * (1.6 - skill); A.r = S.rand() * 2 - 1; }
+    var n = nap(S), v = slot(S, p.i), b, i, q, d; A.seen = n.eye > 0 ? A.seen + DT : 0; if (S.ph !== 'go' || A.seen > A.react || S.len - S.t < A.lazy || v >= 6) return STAY;
+    if (v & 1) { b = S.props[gap(p, S.props[1]) + (A.side === 2 ? 0.8 : 0) < gap(p, S.props[2]) + (A.side === 1 ? 0.8 : 0) ? 1 : 2]; return go(p, b.x, b.z); }
+    if (A.bold > 0.45 && !p.cd && !A.hop) for (i = 0; i < S.n; i++) { q = S.ps[i]; d = Math.hypot(q.x - p.x, q.z - p.z); if (q !== p && slot(S, i) & 1 && !q.off && !q.safe && d < 1.8 && d > 0.9 && S.rand() < 0.05 * A.bold) { A.hop = 2.5; return go(p, q.x + q.vx * 0.25, q.z + q.vz * 0.25, true); } }
+    if (!cakeLeft(S) && S.rand() < 0.97) return A.bold > 0.45 ? go(p, A.r * 1.5, 1.4) : STAY; b = S.props[0]; d = gap(p, b); return go(p, b.x + (d > 1.6 ? A.r * 0.9 : 0), b.z - (d > 1.6 ? 0.4 : 0));
+  }
+  function sitter(S, p, skill, A, left) {
+    if (A.shot !== S.shot) { A.shot = S.shot; A.wait = 0.15 + S.rand() * (1 - 0.7 * skill); A.x = p.x * 0.5; A.z = DEEP / 2 + (S.rand() - 0.5) * 2; A.goal = -1; A.t = 0; A.late = 0.72 + 0.16 * S.rand() + (1 - skill) * S.rand() * 4; }
+    if (p.sit) return STAY; if (S.ph !== 'go' || S.len - S.t < A.wait) return STAY;
+    if (A.t <= 0) { A.t = 0.25 + S.rand() * 0.4 * (1.2 - skill); A.goal = -1; var best = 9, j, i, b, d, o; for (j = 0; j < S.props.length; j++) { b = S.props[j]; if (S.len - S.t < lands(j) - 0.7) continue; o = null; for (i = 0; i < S.n; i++) if (S.ps[i].sit && S.ps[i].seat === j) o = S.ps[i]; d = gap(p, b) + (o ? 1.4 - A.bold : 0) + S.rand() * (1 - skill) + (o && o.safe ? 2 : 0); if (d < best) { best = d; A.goal = j; A.foe = o; } } }
+    if (A.goal < 0 || !S.props[A.goal]) return Math.hypot(A.x - p.x, A.z - p.z) > 0.3 ? go(p, A.x, A.z) : STAY; b = S.props[A.goal]; d = gap(p, b); if (above(S, A.goal) && d < 0.95) return d < 0.75 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY;   // not under it
+    // a taken stool: get close, and jump at them late, when there is no time to get it back
+    if (A.foe && A.foe.sit) { if (left > A.late) return d > 1.5 ? go(p, b.x, b.z) : d < 1.1 ? go(p, 2 * p.x - b.x, 2 * p.z - b.z) : STAY; if (d < 1.9 && d > 0.7 && !p.cd && !A.foe.safe && A.foe.snug < 0.12 + 0.4 * (1 - skill) && S.rand() < 0.1 + 0.3 * skill) return go(p, b.x, b.z, true); } return go(p, b.x, b.z);
+  }
+  function climber(S, p, skill, A, left) {
+    if (A.shot !== S.shot) { A.shot = S.shot; A.base = S.n === 2 ? (S.shot + S.seed + p.i) % 2 > 0 : S.rand() < 0.3; A.wait = S.rand() * (1.4 - skill); A.quit = S.rand() < 0.2 ? 0.4 + S.rand() * 1.6 : 0; A.r = S.rand() < 0.5 ? -1 : 1; }
+    if (S.ph !== 'go' || S.len - S.t < A.wait || p.air) return p.air && A.up ? go(p, A.up.x, A.up.z) : STAY; var me = slot(S, p.i), i, q, d, best = null, top = 9;
+    if (p.load) return left < A.quit && !me ? { mx: A.r, mz: 0, hop: false } : STAY; if (A.base && !me && (left > 2.5 || S.n === 2)) return Math.abs(p.x) > S.half - 0.8 ? go(p, 0, p.z) : STAY; if (left < 1 && (me || left < 0.75)) return STAY;
+    if (A.t <= 0 || !A.up) { A.t = 0.5 + S.rand() * 0.5; for (i = 0; i < S.n; i++) { q = S.ps[i]; if (q === p || q.off || q.air || q.down > 0 || q.on === p.i || Math.abs(q.y - p.y) > 0.4 || q.load) continue; d = Math.hypot(q.x - p.x, q.z - p.z) + S.rand() * (1 - skill) * 1.5; if (me && d > 1.5) continue; if (d < top) { top = d; best = q; } } A.up = best; }
+    q = A.up; if (!q || q.off || q.down > 0 || q.load || Math.abs(q.y - p.y) > 0.4) { A.up = null; return STAY; } d = Math.hypot(q.x - p.x, q.z - p.z);
+    if (me && d > 1.5) return STAY; if (d < 1.35 && d > 0.6) return p.cd ? STAY : go(p, q.x, q.z, true); return go(p, q.x, q.z);
+  }
+
   // ------------------------------------------------------------------ one line of text for the others
   function n36(v) { return Math.round(v).toString(36); }
   function f36(s) { var v = parseInt(s, 36); return v > -1e10 && v < 1e10 ? v : 0; }
@@ -270,24 +374,31 @@
   function unpack(s) {
     var a = String(s || '').split('|'); if (a.length !== 3) return null; var h = a[0].split(',').map(f36), l = a[1].split(';'); if (h.length !== 25 || !NAMES[h[0]] || !PHASES[h[3]] || h[8] < 2 || h[8] > 8 || l.length !== h[8]) return null;
     function lim(v, m) { return clamp(v, -m, m) / 100; } function box(i) { return { x: lim(h[i], 900), y: lim(h[i + 1], 900), w: clamp(h[i + 2] / 100, 0.5, 9), h: clamp(h[i + 3] / 100, 0.5, 9) }; }
-    var S = { kind: NAMES[h[0]], seed: h[1] >>> 0, tick: h[2], ph: PHASES[h[3]], t: clamp(h[4] / 100, -1, 30), len: clamp(h[5] / 100, 0, 30), shot: clamp(h[6], 0, 20), shots: clamp(h[7], 1, 20), n: h[8], tw: TWISTS[h[9]] || '', dbl: h[10] === 2 ? 2 : 1, frame: box(11), to: box(15), star: h[20] < 0 ? null : { x: lim(h[19], 900), z: lim(h[20], 900) }, order: ORDERS[h[21]] || '', hold: h[22] >= 0 && h[22] < h[8] ? h[22] : -1, phone: h[24] < 0 ? null : { x: lim(h[23], 900), z: lim(h[24], 900) }, ps: [], ev: [], pics: [], bots: [], half: halfFor(h[8]), said: [], held: 0, props: [] };
-    S.f = feel(S.tw); S.rand = rng(S.seed + S.tick);
+    var q, S = { kind: NAMES[h[0]], seed: h[1] >>> 0, tick: h[2], ph: PHASES[h[3]], t: clamp(h[4] / 100, -1, 30), len: clamp(h[5] / 100, 0, 30), shot: clamp(h[6], 0, 20), shots: clamp(h[7], 1, 20), n: h[8], tw: TWISTS[h[9]] || '', dbl: h[10] === 2 ? 2 : 1, frame: box(11), to: box(15), star: h[20] < 0 ? null : { x: lim(h[19], 900), z: lim(h[20], 900) }, order: ORDERS[h[21]] || '', hold: BITS[NAMES[h[0]]] ? clamp(h[22], 0, Math.pow(8, h[8]) - 1) : h[22] >= 0 && h[22] < h[8] ? h[22] : -1, phone: h[24] < 0 ? null : { x: lim(h[23], 900), z: lim(h[24], 900) }, ps: [], ev: [], pics: [], bots: [], half: halfFor(h[8]), said: [], held: 0, props: [] };
+    S.f = feel(S.tw, S.kind); S.rand = rng(S.seed + S.tick);
     l.forEach(function (q, i) { var v = (q + ',0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0').split(',').map(f36), p = body(i, lim(v[0], 900), lim(v[2], 900)), b = v[13] | 0; p.y = clamp(v[1] / 100, 0, 9); p.vx = clamp(v[3] / 20, -20, 20); p.vy = clamp(v[4] / 20, -20, 20); p.vz = clamp(v[5] / 20, -20, 20); p.flat = clamp(v[6] / 100, 0, 9); p.down = clamp(v[7] / 100, 0, 9); p.side = v[8] < 0 ? -1 : 1; p.off = clamp(v[9] / 100, 0, 9); p.smile = clamp(v[10] / 50, 0, 1); p.held = clamp(v[11] / 20, 0, 99); p.ouch = clamp(v[12] / 50, 0, 9); p.air = !!(b & 1); p.used = !!(b & 2); p.mx = b & 4 ? 0 : 1; p.face = b & 8 ? 1 : -1; p.cd = clamp(v[14] / 50, 0, 9); p.safe = clamp(v[15] / 20, 0, 9); p.sum = v[16] | 0; p.calm = (v[17] | 0) / 20; S.ps.push(p); });
-    if (a[2]) a[2].split(';').slice(0, 6).forEach(function (q) { var v = q.split(',').map(f36); S.props.push({ x: lim(v[0], 900), z: lim(v[1], 900), k: clamp(v[2], 0, 2), down: clamp(v[3], -1, 1) }); }); return S;
+    if (a[2]) a[2].split(';').slice(0, 6).forEach(function (q) { var v = q.split(',').map(f36); S.props.push({ x: lim(v[0], 900), z: lim(v[1], 900), k: clamp(v[2], 0, 5), down: clamp(v[3], -1, 1) }); });
+    if (S.kind === 'cake' && (S.props.length !== 3 || S.props[0].k !== 3)) return null; if (S.kind === 'stools') S.ps.forEach(function (p) { if (slot(S, p.i)) S.props.forEach(function (b, j) { if (!p.sit && gap(p, b) < 0.5) { p.sit = true; p.seat = j; p.g = SEAT; p.push = -GRIP; } }); });
+    if (S.kind === 'pile') S.ps.forEach(function (p) { if (slot(S, p.i) && !p.air) { q = under(S, p); if (q) { p.on = q.i; p.ox = q.x; p.oz = q.z; p.push = -GRIP; } } }); return S;
   }
   // one person's own thumb, on their own phone, among the others as this phone draws them. Nobody else is changed: what happens to them is for the phone running the match to say
   function solo(S, i, input) {
     var p = S.ps[i], k, q, b; S.ev.length = 0; if (p.off) { p.off = Math.max(0.02, p.off - DT); return; } thumb(p, input); move(S, p); // off the stage: only the runner says when you are back, and where
     for (k = 0; k < S.n; k++) {
-      q = S.ps[k]; if (q === p || q.off) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.y > q.y + high(q) || q.y > p.y + high(p)) continue;
-      if (p.air && !q.air && p.y > 0.45) { if (p.vy > 0) continue; if (p.y < 1 && !p.used && !q.safe) { p.used = true; p.vy = 3.8; continue; } } if (q.air && q.y > 0.45) continue;
+      q = S.ps[k]; if (q === p || q.off) continue; var dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 0.01, min = R * 2 * 0.96; if (d >= min || p.y > q.y + high(q) || q.y > p.y + high(p)) continue; q.sit = S.kind === 'stools' && slot(S, k) > 0; if (S.kind === 'pile' && (p.air && p.vy > 0 || q.air && q.vy > 0 || Math.abs(p.y - q.y) > 0.8)) continue;
+      if (p.air && !q.air && p.y > 0.45 && S.kind !== 'pile') { if (p.vy > 0) continue; if (p.y < 1 && !p.used && !q.safe) { p.used = true; p.vy = 3.8; continue; } } if (q.air && q.y > 0.45) continue;
       var nx = dx / d, nz = dz / d, w = mass(q) / (mass(p) + mass(q)), rv = p.vx * nx + p.vz * nz - q.vx * nx - q.vz * nz; p.x -= nx * (min - d) * w * 0.8; p.z -= nz * (min - d) * w * 0.8; if (rv <= 0) continue;
       if (p.air && !p.used && rv > 1.8) { p.used = true; p.vx *= 0.35; p.vz *= 0.35; } else { p.vx -= nx * rv * F.push * w * 1.2; p.vz -= nz * rv * F.push * w * 1.2; }
     }
-    for (k = 0; k < S.props.length; k++) { b = S.props[k]; dx = p.x - b.x; dz = p.z - b.z; d = Math.hypot(dx, dz) || 0.01; min = R + CUT.r; if (!b.down && d < min && !(p.air && p.y > 0.3)) { p.x += dx / d * (min - d); p.z += dz / d * (min - d); } }
-    p.z = clamp(p.z, 0, DEEP); smile(S, p);
+    for (k = 0; k < S.props.length; k++) { b = S.props[k]; dx = p.x - b.x; dz = p.z - b.z; d = Math.hypot(dx, dz) || 0.01; min = R + ROOM[b.k]; if (b.k < 5 && !b.down && d < min && !(b.k < 3 && p.air && p.y > 0.3)) { p.x += dx / d * (min - d); p.z += dz / d * (min - d); } }
+    p.z = clamp(p.z, 0, DEEP); smile(S, p); w = slot(S, i);
+    // on a stool, or up on somebody: this phone's guess is good for a third of a second, then it is what the runner says
+    if (S.kind === 'cake') p.load = w & 1; else if (S.kind === 'stools') { if (w && !p.was) p.push = -GRIP; p.was = w; p.sit = w > 0 && !p.air && p.down <= 0 && p.flat <= 0 && !pushing(p); p.g = 0; if (p.sit) S.props.forEach(function (b) { if (gap(p, b) < 0.7) sit(p, b); }); }
+    else if (S.kind === 'pile') {
+      for (k = 0; k < S.n; k++) if (k !== i) S.ps[k].on = -1; ride(S, p); p.load = S.ps.some(function (q) { return q !== p && !q.off && !q.air && slot(S, q.i) > w && q.y > p.y + 0.6 && Math.hypot(q.x - p.x, q.z - p.z) < 0.66; }) ? 1 : 0; p.lie = !p.air && p.on >= 0 !== w > 0 ? (p.lie || 0) + DT : 0; if (p.lie > 0.35) { p.lie = 0; if (!w) { p.on = -1; p.air = p.used = true; p.vy = 0; } else { b = null; min = 1.5; for (k = 0; k < S.n; k++) { q = S.ps[k]; d = Math.hypot(q.x - p.x, q.z - p.z); if (k !== i && !q.off && !q.air && slot(S, k) === w - 1 && d < min) { min = d; b = q; } } if (b) { p.on = b.i; p.x = p.ox = b.x; p.z = p.oz = b.z; p.y = b.y + head(b); } } }
+    }
   }
 
-  G.SQ = { HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
+  G.SQ = { HZ: HZ, DT: DT, R: R, DEEP: DEEP, RISE: RISE, F: F, TALL: TALL, WIDE: WIDE, PEAR: PEAR, FACE: FACE, CUT: CUT, STAR: STAR, SEAT: SEAT, HEAD: HEAD, WAKE: WAKE, BITS: BITS, slot: slot, nap: nap, above: above, lands: lands, froze: froze, cakeLeft: cakeLeft, KINDS: KINDS, NAMES: NAMES, ORDERS: ORDERS, TWISTS: TWISTS, clamp: clamp, rng: rng, project: project, scaleAt: scaleAt, outline: outline, faceAt: faceAt, inBody: inBody, cutout: cutout, judge: judge, look: look, newRound: newRound, step: step, think: think, told: told, obeyed: obeyed, onStar: onStar, snap: snap, stats: stats, pack: pack, unpack: unpack, solo: solo };
   if (typeof module === 'object' && module.exports) module.exports = G.SQ;
 })(typeof window === 'object' ? window : globalThis);

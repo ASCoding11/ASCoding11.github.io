@@ -36,6 +36,35 @@ Sam the Eagle
 Julia
 Dr. Teeth
 --- 30
+Walter
+Janice
+Baby Bear
+Mr. Noodle
+Elmo's goldfish Dorothy
+Robin the Frog
+Camilla the Chicken
+Mahna Mahna
+Gordon
+Maria
+Two-Headed Monster
+Yip Yips
+Guy Smiley
+Slimey
+Floyd Pepper
+Rubber Duckie
+Sweetums
+Luis
+Zoot
+The Newsman
+Bob
+Barkley
+Constantine
+Herry Monster
+Murray Monster
+Electric Mayhem
+Susan
+Crazy Harry
+Mr. Hooper
 
 [gem]
 Lew Zealand
@@ -49,13 +78,13 @@ Don Music
 Frazzle
 Little Bird
 Betty Lou
-Benny Rabbit
+Benny Rabbit|benny|benny bunny
 Bip Bippadotta
 Captain Vegetable
 Countess von Backwards
 Countess Dahling von Dahling
 Goldilocks
-Papa Bear
+Papa Bear|daddy bear
 Mama Bear
 Granny Bird
 Mr. Chatterly|Chatterly
@@ -79,7 +108,6 @@ Granny Grouch|Grandma Grouch
 Mama Grouch|Mommy Grouch
 Fluffy the Elephant|Oscar's elephant
 Irvine|Irvine the Grouch
-Grouches
 Miss Noodle
 Emily Bear|Fozzie's mom|Fozzie's mother
 Pops
@@ -93,7 +121,6 @@ Gawky Birds
 Whatnots|Whatnot
 Afghan Hound
 Old Tom
-Pigs in Space
 Nigel|Nigel the conductor
 Dr. Bob|Doctor Bob
 Nurse Piggy
@@ -101,7 +128,7 @@ Nurse Janice
 Louis Kazagger
 Fleet Scribbler
 Astoria|Waldorf's wife
-Electric Mayhem|The Electric Mayhem
+Electric Mayhem|The Electric Mayhem|dr teeth and the electric mayhem|electric mayham
 Lubbock Lou|Lubbock Lou and his Jughuggers
 Bubba the Rat|Bubba
 Mo Frackle|Frackles|Frackle
@@ -127,7 +154,7 @@ Rentro
 Skeeter
 Summer Penguin
 Nanny|Nanny from Muppet Babies
-Baby Kermit
+Baby Kermit|baby kermit the frog
 Baby Piggy
 Baby Fozzie
 Baby Gonzo
@@ -257,7 +284,7 @@ Octavia
 Colambo
 Pat Playjacks
 Homer Honker
-Buster the Horse
+Buster the Horse|buster
 Clementine
 Farley
 Hard Head Henry Harris
@@ -620,3 +647,69 @@ Yancy Woodchuck
 Doc Bullfrog
 Gonzorella
 Mr Noodle's brother|mr noodles brother
+Elmo|elmo monster|red elmo|tickle me elmo|elmoe|almo|elmow|helmo|the red monster|elmo the monster|elmo from sesame street
+Kermit the Frog|kermit frog|mr kermit|curmit|cermit the frog|green frog
+Big Bird|big bird the bird|big yellow bird|yellow bird
+Cookie Monster|cookie|the blue monster
+Miss Piggy|ms piggy|mrs piggy|mspiggy|piggie|mrs piggie
+Oscar the Grouch|oscar grouch|grouchy|the grouch|oscar the grouch monster|trash can monster|oscar the grump|garbage can guy
+Bert|burt|bert and ernie|ernie and bert|burt and ernie|birt|ernie and burt|bert and erny|bert n ernie
+Ernie|erny|ernie sesame street|ernny|erney|irnie|urnie
+Grover|grover monster
+Fozzie Bear|fozzy|fozzy the bear|fozi|fuzzy bear|fozy bear|fonzy bear|fozzie the bare
+Count von Count|count dracula sesame street|the counting vampire|sesame street vampire|count von|von count
+Gonzo|gonzo the great|gonzo muppet
+Animal|animal the drummer|aminal|animle|anamel|animal muppet
+Abby Cadabby|abby the fairy|abby kadabra|abbey cadabra|abbie|abbey
+Snuffleupagus|snuffalufagus|snuffaluffagus|aloysius snuffleupagus|snufalufagus|mr snuffy|snuffluffagus|snuffaluphagus|snuffy the elephant|snuffaluffogus|snufflelufficus|mr snuffaluffagus|snuffie|snuffles
+Swedish Chef|the chef|the swedish cook
+Beaker|beeker the scientist
+Zoe|zoey|zoe the monster|zoie|zowie|zoee|zooey|orange monster|zoe monster|zoi
+Rowlf|rolf|ralph the dog|ralph|rowf|rolph|rolph the dog|ralf
+Statler and Waldorf|two old men|the old men|the old guys|two old guys|the grumpy old men|the old men in the balcony|the hecklers|waldorf and statler|the balcony guys
+Rosita|rosetta|rosita the monster|roseeta
+Telly|tellie|tely
+Scooter|scooter muppet
+Rizzo the Rat|rizzo rat|rizo|risso|rizzo the mouse
+Dr. Bunsen Honeydew|dr bunsen|doctor bunsen|doctor bunsen honeydew|dr honeydew|honeydew|professor honeydew|doctor honeydew|dr bunson|bunsen and beaker|professor bunsen|beaker and bunsen
+Prairie Dawn|dawn|prairie
+Pepe the King Prawn|pepe the prawn|pepe the shrimp|king prawn|pepe the king shrimp|pepe prawn|pepi the prawn|peppi
+Sam the Eagle|the eagle|sam the american eagle|the bald eagle|american eagle|sam the bald eagle
+Julia|julia the autistic muppet
+Dr. Teeth|doctor teeth|dr tooth|dr teef|doc teeth
+Herry Monster|harry monster|hairy monster
+Elmo's goldfish Dorothy|dorothy the goldfish|dorothy goldfish|elmo's fish|dorothy the fish|elmo's goldfish|elmo's pet fish|dorthy|dorthy the goldfish
+Mr. Noodle|mister noodle|noodle|mister noodles
+Yip Yips|yip yip aliens|aliens|yep yep aliens|yep yeps
+Alice Snuffleupagus|alice|baby alice
+Andy and Randy Pig|andy pig|randy pig|andy and randy
+Natasha|baby natasha
+Rubber Duckie|rubber duck|rubber ducky|ernie's duck|ernies rubber duck|ernie's rubber duckie|rubber duckey
+Slimey|slimy|slimy the worm|slimie|oscar's worm|oscars pet worm
+Janice|janis|janice the guitarist|janiss
+Floyd Pepper|flloyd|sgt floyd pepper|sergeant floyd pepper
+Mahna Mahna|mana mana|manamana|manah manah|menamena|mahna|mananana|ma na ma na
+Bobo the Bear|bobo bear
+Robin the Frog|kermit's nephew|robin frog
+Camilla the Chicken|camila|camila the chicken|gonzo's girlfriend
+Constantine|evil kermit|bad kermit|fake kermit|constantine the frog
+Walter|walter the muppet|walter muppet
+Guy Smiley|guy smily
+Two-Headed Monster|2 headed monster|two head monster
+Barkley|barkly
+Hoots the Owl|hoot the owl
+Murray Monster|murry monster|murry
+Zoot|zoot the saxophonist|zute
+Sweetums|sweetems|sweatums
+The Newsman|the news guy|muppet newsman
+Lips|lips the trumpet player
+Crazy Harry|crazy hairy|crazy harry the bomber
+Beauregard|beauregard the janitor|the janitor|bouregard
+Marjory the Trash Heap|trash heap
+Fraggles|fraggle rock|fragles
+The Snowths|snouths
+Mr. Hooper|mister hooper|hooper
+Super Grover|grover super hero
+Link Hogthrob|link|hogthrob
+Grundgetta|grungetta|oscar's girlfriend
+Oscar the Grouch|grouches|the grouches|a grouch

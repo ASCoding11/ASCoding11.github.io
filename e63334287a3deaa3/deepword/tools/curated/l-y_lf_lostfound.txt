@@ -55,3 +55,171 @@ Crutches
 Library book
 Stuffed animal
 A permission slip
+
+[drop]
+body bag
+biohazard bag
+air bag
+iv bag
+blood bag
+urine bag
+oxygen bag
+ambu bag
+barf bag
+vomit bag
+vacuum cleaner bag
+vacuum dust bag
+shop vac bag
+contractor bag
+coal sack
+coal bag
+rubble sack
+skip bag
+boil in bag
+oven bag
+sous vide bag
+bouquet garni bag
+coffee filter bag
+tea bag pyramid
+root ball bag
+fertilizer bag
+fertiliser bag
+cement bag
+cement sack
+bulk bag
+woven polypropylene bag
+valve bag
+gusset bag
+retort pouch
+bladder bag
+boxed wine bladder
+moisture barrier bag
+silica gel bag
+header bag
+specimen bag
+sterilization pouch
+douglas bag
+catheter bag
+drainage bag
+feeding bag
+cocoa sack
+ballast bag
+grass catcher bag
+fuel bladder
+maize bag
+teardrop bag
+wall bag
+wrecking ball bag
+body opponent bag
+dunnage bag
+mooring bag
+bilge bag
+lifting bag
+jumping bag
+feed sack bag
+hay sack
+chaff bag
+wool sack
+cotton bale bag
+cotton picking sack
+coffee jute sack
+cocoa bean sack
+grain sack
+corn sack
+oat sack
+barley sack
+malt sack
+lime bag
+gravel bag
+plaster bag
+grout bag
+mortar bag
+ton bag
+dumpy bag
+builders bag
+hippo bag
+asbestos bag
+clinical waste bag
+sharps bag
+cat litter bag liner
+bile bag
+tpn bag
+saline bag
+plasma bag
+platelet bag
+transfusion bag
+dialysis bag
+oxygen reservoir bag
+rebreather bag
+anesthesia bag
+resuscitation bag
+endo bag
+brining bag
+marinade bag
+turkey bag
+slow cooker liner
+sprouting bag
+hop bag
+pinch bottom bag
+sos bag
+satchel bottom bag
+block bottom bag
+side gusset bag
+three side seal pouch
+quad seal bag
+wicketed bag
+bag on a roll
+layflat bag
+tubing bag
+shrink bag
+barrier bag
+chamber pouch
+retort bag
+aseptic bag
+bulk liner
+drum liner
+box liner
+gaylord liner
+pallet bag
+mattress bag
+sofa bag
+furniture bag
+potato grow bag
+tomato grow bag
+grow bag
+compost sack
+mulch bag
+soil sack
+peat bag
+bark bag
+garden waste sack
+hippo garden bag
+suet bag
+peanut feeder bag
+nesting bag
+chicken feed bag
+horse feed bag
+cattle feed bag
+mineral bag
+salt lick bag
+silage bag
+grain storage bag
+haylage bag
+bale bag
+seed corn bag
+chum bag
+kibble bag
+seed sack
+frozen pea bag
+onion sack
+citrus bag
+salt sack
+boxing bag
+punching bag
+double end bag
+uppercut bag
+bean bag chair
+sack back gown
+sea anchor bag
+drogue bag
+under deck bag

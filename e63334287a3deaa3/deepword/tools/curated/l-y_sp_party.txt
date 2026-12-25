@@ -35,6 +35,27 @@ telephone
 tug of war
 minute to win it
 --- 30
+musical bumps
+Freeze tag
+relay race
+water balloon fight
+trivia
+uno
+capture the flag
+Spin the bottle
+cake walk
+Bounce house
+Board games
+video games
+minecraft
+red rover
+sharks and minnows
+would you rather
+ring toss
+cornhole
+three legged race
+pictionary
+mafia
 
 [gem]
 sleeping lions
@@ -49,7 +70,6 @@ Musical statues
 Pass the pigs
 Sleeping bunnies
 Grandmother's footsteps|grandma's footsteps
-What's the time Mr Wolf
 Cat and mouse
 Fox and hounds
 Cops and robbers
@@ -57,8 +77,7 @@ Kick the can
 Freeze tag
 Tunnel tag
 Shadow tag
-Stuck in the mud tag
-Octopus tag
+Octopus tag|octopus
 Zombie tag
 British bulldog
 Bulldog
@@ -68,12 +87,11 @@ In and out the dusty bluebells
 The grand old Duke of York
 Head shoulders knees and toes
 If you're happy and you know it
-Musical game
 Pass the bomb
 Hot and cold
 I spy
 Hangman relay
-Twenty questions
+Twenty questions|20 questions|20 question
 Who am I
 Celebrity
 Taboo
@@ -83,7 +101,7 @@ Apples to Apples
 Catchphrase
 Articulate
 Cranium
-Headbanz
+Headbanz|headbands|head bands
 Spot it|Dobble
 Pie face
 Don't break the ice
@@ -121,24 +139,16 @@ Watermelon eating contest
 Apple on a string
 Cookie face
 Bobbing for donuts
-Pass the hula hoop
-Hula hoop pass
+Pass the hula hoop|hula hoop pass
 Hula hoop race
-Limbo dance
 Dance off
-Freeze frame
 Floor is lava
 Balloon tennis
 Balloon darts
-Balloon animals
-Balloon race relay
 Balloon between the knees race
-Pop the balloon
-Balloon burst
+Pop the balloon|balloon popping|balloons|balloon game
 Balloon sit pop
 Keep the balloon up
-Pinata smash
-Candy pinata
 Treasure chest hunt
 Pirate treasure hunt
 Easter egg hunt
@@ -149,7 +159,7 @@ Murder mystery
 Murder in the dark
 Detective game
 Spin the bottle
-Never have I ever
+Never have I ever|never have i
 Two truths
 Most likely to
 Truth or dare jenga
@@ -181,7 +191,7 @@ Hopscotch
 Jump rope
 Double dutch
 Skipping
-Elastics
+Elastics|elastic skipping|elastic jumping
 Chinese jump rope
 Marbles
 Jacks
@@ -202,7 +212,6 @@ Potato sack race
 Shoe scramble
 Shoe kick
 Blindfold game
-Blind man's buff
 Pin the hat on the witch
 Pin the patch on the pirate
 Pin the nose on Rudolph
@@ -211,12 +220,9 @@ Pin the tail on the dinosaur
 Pin the heart
 Pin the eye on the monster
 Stick the tail
-Musical chairs dance
-Dance freeze
 Glow stick dance party
 Disco
 Silent disco
-Karaoke contest
 Sing along
 Guess the song
 Musical bingo
@@ -237,7 +243,7 @@ Blind drawing
 Copycat
 Mirror game
 Follow my leader
-Captain's coming
+Captain's coming|pirate ship
 Port and starboard
 Shipwreck
 Sharks and islands
@@ -263,21 +269,19 @@ Roblox
 Rocket League
 Mario Kart
 Super Smash Bros
-Just Dance Kids
 Guitar Hero
 Rock Band
 Dance Dance Revolution
 SingStar
 Wii bowling
-Nintendo Switch games
-Xbox games
-PlayStation games
+Nintendo Switch games|nintendo|switch|nintendo games
+Xbox games|xbox
+PlayStation games|playstation
 VR games
 Laser maze
 Bumper cars
 Bumper boats
-Go karts
-Trampolining
+Trampolining|trampolines|trampoline|trampoline jumping
 Trampoline park
 Soft play
 Climbing wall
@@ -287,17 +291,12 @@ Archery
 Archery tag
 Axe throwing
 Darts
-Pool
-Billiards
+Pool|billiards
 Snooker
 Table football|foosball
 Air hockey
-Ping pong
-Table tennis
+Ping pong|table tennis
 Mini bowling
-Ten pin bowling
-Crazy golf
-Putt putt
 Golf
 Tennis
 Badminton
@@ -305,46 +304,29 @@ Swingball
 Skittles
 Quoits
 Hook a duck
-Splat the rat
-Bash the rat
+Splat the rat|bash the rat
 Tin can knock down
 Fishing game
 Magnetic fishing
 Duck pond
 Lucky dip box
 Card tricks
-Magic show
-Puppet show
 Treasure dig
 Sandbox dig
 Dinosaur dig
 Gold panning
-Bubble party
-Foam party
-Glitter tattoos
-Nail painting
-Makeup party
-Spa party
-Slime making
 Cookie decorating
-Pizza making
-Bead making
-Bracelet making
-Craft station
 Colouring contest
 Sticker hunt
-Pass the present
-Pass the package
 Pass the pillow
 Hot cake
-Hot balloon
+Hot balloon|hot potato with a balloon
 Ball pass
 Over under relay
 Cup pong
 Flip cup
 Stack attack
 Cup tower
-Minute to win it games
 Junk in the trunk
 Nose dive
 Face the cookie
@@ -360,7 +342,6 @@ Cotton nose
 Chopstick challenge
 Spoon balance
 Book balance
-Egg on a spoon
 Egg drop
 Raw egg roulette
 Egg roulette
@@ -374,19 +355,15 @@ Feely bag
 Kim's game
 Memory game
 Pairs
-Snap cards
 Happy families
 Musical cards
 Pin the bow
 Mummy race
 Toilet paper race
-Toilet roll mummy
-Wrap the mummy
 Pinata game
-Smash the pinata
 Water fight
 Water balloon dodgeball
-Sponge race
+Sponge race|sponge toss
 Sponge relay
 Bucket relay
 Fill the bucket
@@ -411,21 +388,15 @@ Bike race
 Scooter race
 Roller disco
 Skateboarding
-Ice skating party
-Bowling party
-Laser quest
-Paintball party
 Airsoft
 Nerf battle
 Nerf tag
 Water gun tag
 Glow in the dark tag
 Torch tag
-Hide the thimble
-Hunt the thimble
+Hide the thimble|hunt the thimble
 Hide the object
 Find the hidden toy
-Tug of peace
 Parachute
 Parachute popcorn
 Cat and mouse parachute
@@ -435,20 +406,15 @@ Here we go round the mulberry bush
 Bean bag race
 Bean bag balance
 Bean bag throw
-Balloon pass
 Balloon on a spoon
 Balloon head race
-Balloon popping race
-Teddy bear's picnic
+Balloon popping race|balloon burst
 Musical teddies
 Pass the teddy
-Simon says dance
 Doctor doctor
-Pirates
-Pirate ship
-Treasure island
+Pirates|pirate game|playing pirates
 Walk the plank
-Superhero training
+Superhero training|superhero training camp|superhero obstacle course
 Ninja training
 Ninja warrior course
 Spy mission
@@ -462,7 +428,6 @@ Monster hunt
 Zombie apocalypse
 Haunted house
 Ghost stories
-Story time
 Mad libs
 Fill in the blank
 Quiz
@@ -496,10 +461,99 @@ Smile and you're out
 Poker face
 Silent ball
 Heads down thumbs up
-Seven up
+Seven up|heads up seven up|heads down seven up
 Hide the sweets
 Sweet hunt
 Chocolate hunt
 Present hunt
 Card hunt
 Coin hunt
+Card games|cards|playing cards
+Board games|a board game
+Bounce house|jumping castle|bouncy house|jumpy house
+Tic tac toe|noughts and crosses
+Gaga ball
+Swimming|swim|pool party|pool games
+Crack the whip
+Stop the bus
+Ddakji
+Guess how many jelly beans|jelly bean jar|guess how many|how many jelly beans in the jar
+pass the parcel|pass the present|pass the package
+snap|snap cards
+ping pong ball toss|ping pong toss
+blind man's bluff|blind mans buff
+mini golf|crazy golf|putt putt|minigolf|miniature golf
+minute to win it|minute to win it games|minute to win it challenge
+freeze dance|frozen statues|freeze frame|dance freeze|freeze
+simon says|simon says freeze|simon dice|simon says dance|simon
+egg and spoon race|egg on a spoon|egg race
+pinata|pinata smash|smash the pinata|candy pinata|hit the pinata|break the pinata
+toilet paper mummy|toilet roll mummy
+mummy wrap|wrap the mummy
+four corners|four corners game
+limbo|limbo dance
+bowling|ten pin bowling|bowling party
+laser tag|laser quest|lazer tag
+paintball|paintball party
+ice skating|ice skating party
+telephone|broken telephone
+just dance|just dance kids
+what time is it mr wolf|whats the time mr wolf|what time is it mr fox
+karaoke|karaoke contest|singing contest
+red light green light|red light
+pin the tail on the donkey|pin the tail|pin the donkey|pin the tale on the donkey|pin the tail on the donky|donkey tail
+pictionary|pictionery|drawing game
+Balloon keepy uppy|balloon keep up|dont let the balloon drop
+dress up relay|dress up race
+water gun fight|water guns|squirt gun fight|water gun
+Baseball
+Bozo buckets
+Ladder toss|ladder golf|ladder ball
+Manhunt
+Mannequin challenge
+Squid Game
+Puzzles|puzzle|jigsaw puzzle|puzzle race
+Running race|races|race|racing
+Catch|ball|play catch|ball game
+memory tray game|memory
+pin the tail on the donkey|pin the tail on donkey|donkey|tail on the donkey
+water balloon fight|water balloon|water balloons
+dance party|dancing|dance
+bean bag toss|bean bags
+wii sports|wii
+bobbing for apples|apples|bob for apples
+egg and spoon race|spoon and egg race
+three-legged race|three leg race|3 legged race|3 leg race
+sack race|potato sack
+tag|tag your it
+telephone|whispers|pass it on
+treasure hunt|treasure
+candy hunt|candy
+eating contest|cake eating contest|hot dog eating contest|pizza eating contest|ice cream eating contest
+truth or dare|truth and dare|dare|dares
+two truths and a lie|two truths one lie
+musical chairs|musical chair|music chairs
+charades|charade
+charades|sharades
+pinata|pinada
+twister|twistar
+karaoke|kareoke|karoke|karioke
+limbo|lymbo
+tug of war|tug a war
+go-karting|go karts
+stuck in the mud|stuck in the mud tag
+Balloon relay|balloon race relay
+pass the balloon|balloon pass
+musical spots|musical dots
+
+[drop]
+face painting
+tie dye
+frozen statues
+simon says freeze
+simon dice
+musical chairs tag
+statues charades
+corners tag
+four corners game
+broken telephone

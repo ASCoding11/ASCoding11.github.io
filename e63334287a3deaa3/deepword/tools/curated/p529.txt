@@ -639,6 +639,14 @@ sour cream|sower cream|sour creme
 raspberry|rasberry
 salt and vinegar crisps|salt and vinegar potato chips
 lemon water|lemon lime|lemon and lime|lemon lime drink
+lemon|leman
+lime|liem|lyme|lme
+lemonade|lemonaid
+cranberry|kranberry
+orange|orang
+kiwi|kewi|keewee|kiwy|kwi
+pineapple|pinaple
+plum|plm|pulm
 
 [drop]
 sourdough starter|yeast

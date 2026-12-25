@@ -259,6 +259,8 @@ Clarence|clarence the cross eyed lion
 Machli|machali|t 16|lady of the lakes|machhli
 Goleo|goleo vi
 Daniel Tiger|daniel striped tiger
+Mufasa|moofasa
+Chester Cheetah|chester cheeta
 
 [drop]
 clarence the cross eyed lion

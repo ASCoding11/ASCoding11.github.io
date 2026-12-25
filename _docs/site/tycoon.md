@@ -19,6 +19,15 @@ and disabled buttons into what is already there (false when the rows themselves 
 keeps the scroll and the keyboard's place, and `held()` is true while a finger or the mouse is down on it, when a
 game should wait.
 
+**One mixer for all three games.** `T.mix(ctx, { sfx, music, amb })` is what every sound goes through: buses for effects,
+music and ambience, squared sliders, a mute over everything, a dip in the music under big moments (`duck`), and a limiter
+at the end. `again(name, gap, thin)` is asked before a sound that comes often: each is quieter the faster they come (down
+to 0.3) and a little different in pitch, so forty workers don't add up to a wall. The three numbers are how much louder a
+game's own sounds have to be made. They were measured (December 2026): a recording of what reaches the speakers through
+ffmpeg's `ebur128`, sliders where they start. Music alone about -33 LUFS, effects alone about -27, the game about -25 to
+-31, and every big sound at once with both sliders full peaks at -1.3 dB. Before, the Mine and the Garage were at -35 and
+-38 with music nobody could hear (-55 and -46). After adding or changing a sound, measure again.
+
 **Phones, the same in all three games.** `T.sound({ctx, start, quiet})` owns when a game's sound runs: it starts with the
 first tap, stops while the page is hidden, an ad plays or another tab took over, and comes back by itself afterwards,
 also from an iPhone's `interrupted` (a call, Siri, another app) and from a sound that says it runs while its clock

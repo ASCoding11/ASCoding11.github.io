@@ -453,6 +453,14 @@ safety pins|bandage pins
 wet wipes|moist wipes
 candle|candles
 roller bandage|bandage roll|rolled bandage|roll of bandage
+gauze|gawz
+scissors|sizzors|scizzors|sisors
+tweezers|twizers
+medicine|medisin|medecin
+gloves|gluvs
+aspirin|aspren
+EpiPen|eppypen
+flashlight|flashlite
 
 [drop]
 poultice|plaster

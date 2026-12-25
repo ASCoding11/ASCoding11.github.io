@@ -198,6 +198,11 @@ White|white coat
 White markings|white marking|white patch|white spot
 Rose gray|rose
 Flea-bitten gray|speckled gray
+Black|blak
+White|wite
+Roan|rone
+Red roan|red rone
+Blue roan|blue rone
 
 [drop]
 ermine marks

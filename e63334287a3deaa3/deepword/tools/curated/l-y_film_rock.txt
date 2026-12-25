@@ -104,6 +104,10 @@ The Scorpion King|the scorpian king|scorpian king
 Moana|moana 1
 Hercules|hercules the rock
 Fast Five|fast and the furious|the fast and the furious
+Jumanji: Welcome to the Jungle|jumanji 1|gumanji
+School of Rock|rock school
+Jungle Cruise|jungle crews
+The Super Mario Bros. Movie|super mario movie
 
 [drop]
 kingsman the blue blood

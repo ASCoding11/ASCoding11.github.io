@@ -180,3 +180,16 @@ Swedish Grand Prix|swedish gp|swedish
 Tuscan Grand Prix|tuscan gp|tuscan
 Circuit of the Americas|circuit of america
 Circuit de Barcelona-Catalunya|barcelona catalunya grand prix|barcelona grand prix|barcelona gp
+Miami Grand Prix|miami grand prix florida
+Las Vegas Grand Prix|vegas grand prix
+Italian Grand Prix|italy gp
+Japanese Grand Prix|japan gp|japan grand prix
+United States Grand Prix|texas
+Canadian Grand Prix|canada gp
+Spanish Grand Prix|spain gp
+Belgian Grand Prix|spa francochamps
+Dutch Grand Prix|zandfort
+French Grand Prix|france gp
+German Grand Prix|nurburing|nuremburgring
+Turkish Grand Prix|turkey gp
+Malaysian Grand Prix|maylasia

@@ -33,6 +33,12 @@ Felix Hoffmann
 Beulah Henry
 James Hansen
 Jack Horner
+Hippocrates
+--- 30
+Thomas Huxley
+Hypatia
+Geoffrey Hinton
+Demis Hassabis
 
 [gem]
 David Hilbert
@@ -53,134 +59,297 @@ Hypatia
 Heraclides Ponticus|heraclides
 Hippasus
 Ibn al-Haytham|alhazen|ibn al haytham
-Hans Hellmann
-Jim Hartle|james hartle
+Hans Hellmann|hellmann
+Jim Hartle|james hartle|hartle
 John Hubbard
-Charles Hermite
+Charles Hermite|hermite
 Otto Holder|otto hölder
 Heinz Hopf
-Paul Halmos
+Paul Halmos|halmos
 Richard Hamilton
-Jacques Hadamard
-Heisuke Hironaka
-Friedrich Hirzebruch
-Adolf Hurwitz
-Otto Hesse
-Erich Hecke
+Jacques Hadamard|hadamard
+Heisuke Hironaka|hironaka
+Friedrich Hirzebruch|hirzebruch
+Adolf Hurwitz|hurwitz
+Otto Hesse|hesse
+Erich Hecke|hecke
 Kurt Hensel
-Martin Hellman
-Sepp Hochreiter
-Donald Hebb
+Martin Hellman|hellman
+Sepp Hochreiter|hochreiter
+Donald Hebb|hebb
 Stefan Hell
-Walter Rudolf Hess
+Walter Rudolf Hess|walter hess
 Michael Houghton
-Sarah Blaffer Hrdy|sarah hrdy
-Leonard Hayflick
-Jakob Henle
+Sarah Blaffer Hrdy|sarah hrdy|hrdy
+Leonard Hayflick|hayflick
+Jakob Henle|henle
 Wilhelm His
 Viktor Hamburger
 Ross Granville Harrison|ross harrison
-Harald Hirschsprung
-Johann Friedrich Horner
-George Huntington
-Hakaru Hashimoto
-Gerhard Armauer Hansen|armauer hansen
-William Heberden
+Harald Hirschsprung|hirschsprung
+Johann Friedrich Horner|johann horner
+George Huntington|huntington
+Hakaru Hashimoto|hashimoto
+Gerhard Armauer Hansen|armauer hansen|gerhard hansen
+William Heberden|heberden
 Jonathan Hutchinson
-Gertrud Hurler
-Dwight Harken
-Charles Hufnagel
-John Hopps
+Gertrud Hurler|hurler
+Dwight Harken|harken
+Charles Hufnagel|hufnagel
+John Hopps|hopps
 Alan Hale
-James Stanley Hey|stanley hey
-Robert Hanbury Brown|hanbury brown
+James Stanley Hey|stanley hey|james hey
+Robert Hanbury Brown|hanbury brown|robert hanbury
 Cyril Hazard
 Heinz Haber
 Laurens Hammond
-Frank Hornby
-Daniel Halladay
-Ernest Hamwi
-John Harington
-Randy Hetrick
-Clarence Hickman
+Frank Hornby|hornby
+Daniel Halladay|halladay
+Ernest Hamwi|hamwi
+John Harington|harington
+Randy Hetrick|hetrick
+Clarence Hickman|hickman
 Andrew Higgins
 Julian Hill
-Stanley Hiller
+Stanley Hiller|hiller
 John Philip Holland
-Oliver Wendell Holmes Sr|oliver wendell holmes
-William Horlick
+Oliver Wendell Holmes Sr|oliver wendell holmes|oliver holmes
+William Horlick|horlick
 Alfred Charles Hobbs|alfred hobbs
 Clark Hull
-Fritz Heider
-G Stanley Hall|granville stanley hall
-Richard Herrnstein
-Ernest Hilgard
-M King Hubbert|king hubbert
-Filip Hjulstrom|filip hjulström
-Rene Just Hauy|rené just haüy|hauy
+Fritz Heider|heider
+G Stanley Hall|granville stanley hall|stanley hall
+Richard Herrnstein|herrnstein
+Ernest Hilgard|hilgard
+M King Hubbert|king hubbert|hubbert
+Filip Hjulstrom|filip hjulström|hjulstrom
+Rene Just Hauy|rené just haüy|hauy|rene hauy
 Albert Heim
-Garrett Hardin
-C S Holling|crawford holling
-Stephen Hubbell
-Arthur Hasler
-George Hitchings
-Hua Tuo
+Garrett Hardin|hardin
+C S Holling|crawford holling|holling
+Stephen Hubbell|hubbell
+Arthur Hasler|hasler
+George Hitchings|hitchings
+Hua Tuo|hua
 He Chengtian
-Hou Debang
-Huang Kun
+Hou Debang|hou
+Huang Kun|huang
 Ibn Hawqal
-Fritz Houtermans
-Peter Hirsch
-David Hestenes
+Fritz Houtermans|houtermans
+Peter Hirsch|hirsch
+David Hestenes|hestenes
 Hermann Haus
-Rolf Hagedorn
-Joseph Hafele
+Rolf Hagedorn|hagedorn
+Joseph Hafele|hafele
 Carl Magnus von Hell
-Heinz Hunsdiecker
+Heinz Hunsdiecker|hunsdiecker
 Leopold Horner
-Akira Hosomi
-Tamejiro Hiyama
+Akira Hosomi|hosomi
+Tamejiro Hiyama|hiyama
 John Hartwig
-Joel Henry Hildebrand|joel hildebrand
+Joel Henry Hildebrand|joel hildebrand|hildebrand
 Franz Hofmeister
 Lawrence Joseph Henderson|lawrence henderson
-Karl Albert Hasselbalch|karl hasselbalch
-Bert Holldobler|bert hölldobler
+Karl Albert Hasselbalch|karl hasselbalch|hasselbalch
+Bert Holldobler|bert hölldobler|holldobler
 Leroy Hood
 Nancy Hopkins
-Michael Hunkapiller
-David Hogness
-Ira Herskowitz
+Michael Hunkapiller|hunkapiller
+David Hogness|hogness
+Ira Herskowitz|herskowitz
 Norman Horowitz
-Maurice Hilleman
-Victor Horsley
-Rich Hickey
-Paul Hudak
+Maurice Hilleman|hilleman
+Victor Horsley|horsley
+Rich Hickey|hickey
+Paul Hudak|hudak
 John Hughes
 Carl Hewitt
-Joseph Hellerstein
+Joseph Hellerstein|hellerstein
 Mark Horowitz
 Ralph Hartley
-Harold Hazen
-Jean Hoerni
-John Heathcoat
+Harold Hazen|hazen
+Jean Hoerni|hoerni
+John Heathcoat|heathcoat
 Rowland Hill
-Charles Howard Hinton
-Eaton Hodgkinson
-Jonathan Hornblower
+Charles Howard Hinton|charles hinton
+Eaton Hodgkinson|hodgkinson
+Jonathan Hornblower|hornblower
 William Horrocks
-James Franklin Hyde
-William Hedley
-Timothy Hackworth
+James Franklin Hyde|james hyde
+William Hedley|hedley
+Timothy Hackworth|hackworth
 Jonathan Hulls
-Karl Heun
+Karl Heun|heun
 Hans Hahn
 Marshall Hall
-Frank Harary
+Frank Harary|harary
 Eduard Heine
-Jacques Herbrand
-Arend Heyting
-Einar Hille
-Lars Hormander|lars hörmander
-Witold Hurewicz
+Jacques Herbrand|herbrand
+Arend Heyting|heyting
+Einar Hille|hille
+Lars Hormander|lars hörmander|hormander
+Witold Hurewicz|hurewicz
 Harish-Chandra|harish chandra
+Soichiro Honda
+Mahlon Hoagland|hoagland
+Thomas Huxley|Thomas Henry Huxley|huxley
+John Herschel|John Frederick William Herschel
+Victor Hess|Victor Francis Hess|hess
+David Hubel|David H. Hubel|hubel
+Robert Holley|Robert W. Holley|holley
+James Hansen|James E. Hansen|hansen
+Libbie Hyman|Libbie Henrietta Hyman|hyman
+Walter Haworth|Norman Haworth|haworth
+John Henry Holland|John Holland
+Hero|heron|hero of alexandria|heron of alexandria
+David Edward Hughes|david hughes
+Harry Hammond Hess|harry hess
+William S. Harley|william harley
+William Rowan Hamilton|rowan hamilton
+William Henry Hoover|william hoover
+Gerard 't Hooft|gerard hooft
+Theodor W. Hänsch|theodor hänsch
+Jules A. Hoffmann|jules hoffmann
+Herbert A. Hauptman|herbert hauptman
+Karl Ludwig Harding|karl harding
+Karl Ludwig Hencke|karl hencke
+Brian Houghton Hodgson|brian hodgson
+J. Allen Hynek|allen hynek
+Giovan Battista Hodierna|giovan hodierna
+Germain Henri Hess|germain hess
+Peter Andreas Hansen|peter hansen
+John Scott Haldane|john haldane
+Margaret Lindsay Huggins|margaret huggins
+Johannes Franz Hartmann|johannes hartmann
+Michael H. Hart|michael hart
+Darleane C. Hoffman|darleane hoffman
+Johann Jakob Heckel|johann heckel
+Johann Friedrich Wilhelm Herbst|johann herbst
+Julie Vinter Hansen|julie hansen
+John Wesley Hyatt|john hyatt
+G. Evelyn Hutchinson|evelyn hutchinson
+Georg Franz Hoffmann|georg hoffmann
+William George Horner|william horner
+Shyamala Gopalan Harris|shyamala harris
+Edward S. Holden|edward holden
+William Daniel Hillis|william hillis
+Helia Bravo Hollis|helia hollis
+Henry E. Holt|henry holt
+David A. Huffman|david huffman
+Erna Schneider Hoover|erna hoover
+Emil Christian Hansen|emil hansen
+Karl Gordon Henize|karl henize
+Anna J. Harrison|anna harrison
+Peter Jacob Hjelm|peter hjelm
+Carl Eduard Hellmayr|carl hellmayr
+Albert William Herre|albert herre
+Anthony R. Hunter|anthony hunter
+Jacques Bernard Hombron|jacques hombron
+Johann Centurius Hoffmannsegg|johann hoffmannsegg
+Adrian Hardy Haworth|adrian haworth
+Justus Carl Hasskarl|justus hasskarl
+Georg Ernst Ludwig Hampe|georg hampe
+George Prideaux Robert Harris|george harris
+Clara H. Hasse|clara hasse
+George H. Heilmeier|george heilmeier
+Henry Fletcher Hance|henry hance
+Christian Ferdinand Friedrich Hochstetter|christian hochstetter
+Per Brinch Hansen|per hansen
+Bruce Charles Heezen|bruce heezen
+Peter Cooper Hewitt|peter hewitt
+Benjamin B. Hotchkiss|benjamin hotchkiss
+William Chapman Hewitson|william hewitson
+Louis Plack Hammett|louis hammett
+Heinrich Carl Haussknecht|heinrich haussknecht
+Oliver Perry Hay|oliver hay
+David Heinrich Hoppe|david hoppe
+Jens Wilken Hornemann|jens hornemann
+Albert Spear Hitchcock|albert hitchcock
+Paulo R. Holvorcem|paulo holvorcem
+Johannes Phocylides Holwarda|johannes holwarda
+Watts S. Humphrey|watts humphrey
+William Francis Hillebrand|william hillebrand|hillebrand
+Wilhelm Heinrich Heintz|wilhelm heintz
+Gustavus Detlef Hinrichs|gustavus hinrichs
+Georg Friedrich Hildebrandt|georg hildebrandt
+Grethe Rytter Hasle|grethe hasle
+William Samuel Henson|william henson
+Thomas Charles Hope|thomas hope
+Ernest William Hobson|ernest hobson
+Percy John Heawood|percy heawood
+Christian August Hausen|christian hausen
+Julia Wilmotte Henshaw|julia henshaw
+William K. Hartmann|william hartmann
+Aleksey Pavlovitch Hansky|aleksey hansky
+George S. Hammond|george hammond
+Priyambada Mohanty Hejmadi|priyambada hejmadi
+Alma Levant Hayden|alma hayden
+William Joseph Hammer|william hammer
+Ferdinand Augustin Hallerstein|ferdinand hallerstein
+Johann Matthias Hase|johann hase
+Robert G. Harrington|robert harrington
+Edward Robert Harrison|edward harrison
+Anna Galvis Hotz|anna hotz
+Isobel Wylie Hutchison|isobel hutchison
+Susan Carter Holmes|susan holmes
+Eliza Amy Hodgson|eliza hodgson
+J. Paul Hogan|paul hogan
+Ivan M. Havel|ivan havel
+Carlotta Case Hall|carlotta hall
+Orra White Hitchcock|orra hitchcock
+Mary Elliott Hill|mary hill
+Alexander Lyman Holley|alexander holley
+Mary Lea Heger|mary heger
+Tasneem Zehra Husain|tasneem husain
+Jane Hamilton Hall|jane hall
+Mary Klett Gibson Henry|mary henry
+Patricia Kern Holmgren|patricia holmgren
+Romeyn Beck Hough|romeyn hough
+Charles H. Henry|charles henry
+Chester Moore Hall|chester hall
+Miller Reese Hutchison|miller hutchison
+Johann Jakob Huber|johann huber
+Royal Earl House|royal house
+Paul R. Heyl|paul heyl
+Stephen Hawking|hawking
+Werner Heisenberg|heisenberg
+Ruth Handler|handler
+Mark Humayun|humayun
+Chris Hadfield|hadfield
+Reed Hastings|hastings
+Demis Hassabis|hassabis
+Philip Hench|hench
+Harry Harlow|harlow
+Bernardo Houssay|houssay
+Dorothy Horstmann|horstmann
+Freeman Hrabowski|hrabowski
+Hendrik C. van de Hulst|hulst
+David Ho|ho
+Feng-hsiung Hsu|hsu
+Stephen Hawking|steven hawkings|steven hawkin
+Caroline Herschel|carolyn hershel
+Alexander von Humboldt|alexander humbolt
+
+[drop]
+karoline luise of hesse darmstadt
+zhang heng
+liu hui
+yang hui
+ding huan
+tao hongjing
+nagaoka hantaro
+tanaka hisashige
+park jin hyok
+gustaf von paykull till valloxsaby och hasselby
+gloria suzanne koenigsberger horowitz
+lazar the hilandarian
+callinicus of heliopolis
+thomas henry huxley
+john frederick william herschel
+victor francis hess
+david h hubel
+robert w holley
+james e hansen
+libbie henrietta hyman
+norman haworth
+john holland

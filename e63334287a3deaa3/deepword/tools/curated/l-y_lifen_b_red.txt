@@ -1,5 +1,5 @@
 list: y_lifen_b_red
-# Name a brand or company with red in its logo
+# Name a brand or company known for a red logo
 
 [said]
 Target
@@ -35,6 +35,156 @@ Kmart
 Five Guys
 Popeyes
 --- 30
+Pepsi
+Uniqlo
+H&M
+Panda Express
+Doritos
+Staples
+Burger King
+Papa Johns
+Jack in the Box
+Sonic
+Raising Cane's
+In-N-Out
+Jollibee
+Tim Hortons
+Red Lobster
+Chili's
+TGI Fridays
+Applebee's
+Denny's
+Krispy Kreme
+Nestlé KitKat
+Skittles
+Twizzlers
+Nerds
+Lay's
+Ruffles
+Cheez-It
+Ritz
+Pringles
+Lucky Charms
+Froot Loops
+Special K
+Oscar Mayer
+Tyson
+Old Spice
+Band-Aid
+Johnson & Johnson
+Huggies
+Fisher-Price
+Mattel
+Hot Wheels
+Monopoly
+UNO
+Nissan
+Mitsubishi
+Suzuki
+Kia
+Dodge
+Tesla
+Fiat
+Porsche
+Exxon
+Mobil
+7-Eleven
+Circle K
+Wawa
+Sheetz
+Shell
+Bridgestone
+Firestone
+AutoZone
+GameStop
+Macy's
+JCPenney
+H-E-B
+Safeway
+Trader Joe's
+Petco
+PetSmart
+Michaels
+Verizon
+Vodafone
+Virgin
+LG
+Toshiba
+Adobe
+Yelp
+DoorDash
+Gmail
+Google
+Chrome
+Instagram
+TikTok
+Airbnb
+Tinder
+Delta
+Southwest
+American Airlines
+Emirates
+US Bank
+Bank of America
+Mastercard
+Capital One
+HSBC
+Santander
+Puma
+Reebok
+New Balance
+Fila
+Vans
+Converse
+Nike
+Air Jordan
+Tommy Hilfiger
+Time
+Economist
+BBC News
+Fox News
+NBA
+MLB
+NFL
+WWE
+UFC
+Formula 1
+Atari
+Nintendo Switch
+Haribo
+Nutella
+Huawei
+Microsoft
+Walgreens
+Tesco
+Aldi
+Lidl
+Kodak
+Dhl
+Chevron
+Kraft
+Mars
+The North Face
+eBay
+USPS
+Chicago Bulls
+Manchester United
+Liverpool FC
+Lenovo
+Milwaukee
+Pop-Tarts
+Chipotle
+Ihop
+Beats
+Diet Coke
+Virgin Atlantic
+Outback Steakhouse
+Toys R Us
+Snickers
+Crest
+office depot
+budweiser
+champion
 
 [lure]
 Red Robin
@@ -66,7 +216,7 @@ Nabisco
 Chips ahoy
 Maltesers
 Wrigley
-Tabasco
+Tabasco|tabasco sauce
 Franks redhot
 Old el paso
 Chipotle
@@ -75,12 +225,12 @@ El pollo loco
 Ihop
 Bob evans
 Freddys
-Noodles and company
+Noodles and company|noodles
 Pei wei
 Marcos pizza
 Pizza inn
 Nandos
-Costa coffee
+Costa coffee|costa
 Wimpy
 Wagamama
 Telepizza
@@ -161,7 +311,7 @@ Travelers
 Axa
 Generali
 Mapfre
-Walgreens
+Walgreens|walgreen
 Rite aid
 Tractor supply
 Harbor freight
@@ -203,7 +353,6 @@ Digicel
 China unicom
 Ntt docomo
 Virgin media
-Taylormade
 Evian
 San pellegrino
 Diesel
@@ -241,7 +390,7 @@ Coke zero
 Illy
 Segafredo
 Walls ice cream
-Beats|beats by dre
+Beats|beats by dre|beats headphones
 Swatch
 Tissot
 Tag heuer
@@ -281,7 +430,7 @@ Daily mirror
 Daily star
 Daily express
 Showtime
-Amc theatres
+Amc theatres|amc
 Angry birds
 Valorant
 Kodak
@@ -326,7 +475,7 @@ Darty
 Sfr
 British airways
 Wilko
-Iceland foods
+Iceland foods|iceland
 Tk maxx
 Walkers
 Mcvities
@@ -349,3 +498,105 @@ Oxxo
 Banorte
 Tecate
 Sabritas
+Raising Cane's|canes
+7-Eleven|711|seven eleven|7 11
+CVS|cvs pharmacy
+Southwest|southwest airlines
+Milwaukee|milwaukee tool|milwaukee tools
+TGI Fridays|tgif|fridays
+Cold Stone Creamery|cold stone
+Time|time magazine
+Panda Express|panda
+Huy Fong|sriracha
+Swiss|swiss air|swiss airlines|swiss airline
+Ace Hardware|ace
+State Farm|state farm insurance
+Toyota|toyota racing
+Honda|honda power equipment|honda racing
+Virgin|virgin mobile|virgin america
+Big Red|big red soda
+Marvel|marvel studios|marvel comics
+McDonald's|mcds|maccas
+Coca-Cola|coca cola company
+Target|target store
+Levi's|levi strauss
+Red Bull|redbull
+Kmart|k mart
+KFC|kentucky fried chicken
+Lay's|lays chips
+Nestlé KitKat|kit kat bar
+Exxon|exxon gas
+American Airlines|american airline
+Bank of America|bofa
+Wells Fargo|wells fargo bank
+Capital One|capital one bank
+Band-Aid|bandaid|band aids
+UNO|uno cards
+Chick-fil-A|chickfila
+Heinz|heinz ketchup
+Safeway|safeway store
+Verizon|verizon wireless
+Popeyes|popeyes chicken
+Kraft|kraft foods
+Mars|mars bar
+Snickers|snickers bar
+Crest|crest toothpaste
+eBay|e bay
+The North Face|north face|northface
+OnePlus|one plus
+Citroën|citroen
+USPS|post office|us postal service|us post office|united states postal service|us mail
+Outback Steakhouse|outback
+Hoover|hoover vacuum
+Toys R Us|toysrus
+Texas Instruments|ti calculators
+Twilio
+AARP
+Royal Canin
+Redbubble|red bubble
+Manchester United|man united|man utd|man u
+Liverpool FC|liverpool
+Arsenal|arsenal fc
+Chicago Bulls|bulls|the bulls
+Boston Red Sox|red sox
+Kansas City Chiefs|chiefs|kc chiefs
+Cincinnati Reds|the reds
+St. Louis Cardinals|cardinals|st louis cardinals
+Detroit Red Wings|red wings
+YouTube|utube|u tube
+Netflix|netflicks
+McDonald's|mickey d's|mickey ds|micky ds
+Wendy's|wendies
+LEGO|leog|legoe
+ESPN|epsn|esnp
+Kellogg's|kellog
+Supreme|supream
+Arby's|arbies
+Costco|cosco
+Domino's|dominos pizza
+Five Guys|5 guys
+Honeywell
+PlayStation|playstation|play station|ps1
+H&M|hm|h m
+
+[drop]
+gatorade
+rockstar
+budget
+budget rent a car
+under armour
+epson
+burton
+revlon
+mello yello
+elizabeth arden
+ace
+state farm insurance
+toyota racing
+honda power equipment
+big red soda
+redlaser
+lean cuisine
+marvel studios
+virgin mobile
+virgin america

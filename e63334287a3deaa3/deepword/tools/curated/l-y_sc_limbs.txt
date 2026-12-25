@@ -240,6 +240,14 @@ biceps femoris|biceps of the thigh
 peroneus|fibular muscle
 Dorsal interossei of the foot|dorsal interossei of foot
 hip flexors|hip flexer
+quad|kwad
+kneecap|neecap|neekap
+wrist|rist
+forearm|fourarm
+elbow|elbo
+knuckles|nuckles|nuckels|nukles
+thigh|thi|thie|thy
+tarsals|tarsles
 
 [drop]
 quadratus lumborum

@@ -267,6 +267,20 @@ radon|radon 222|radon gas
 thorium|thorium 232
 americium|americium 241
 californium|californium 252
+dysprosium|dyprosium
+oxygen|oksygen
+helium|elium
+chlorine|klorine
+silicon|cilicon
+zinc|sinc
+lead|leed
+silver|cilver
+copper|kopper
+uranium|euranium
+californium|kalifornium
+curium|kurium
+germanium|jermanium
+chromium|kromium
 
 [drop]
 # Spellings that came with the data and are not names of the element.

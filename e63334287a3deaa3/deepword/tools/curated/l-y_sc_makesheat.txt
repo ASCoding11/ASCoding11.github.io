@@ -32,6 +32,45 @@ campfire
 furnace
 lighter
 sauna
+radiator
+engine
+--- 30
+truck
+motorcycle
+lawn mower
+washing machine
+dishwasher
+frying pan
+bathtub
+toaster oven
+waffle iron
+slow cooker
+rice cooker
+pressure cooker
+deep fryer
+space heater
+heating pad
+electric blanket
+game console
+laser printer
+battery
+projector
+flashlight
+headlight
+lava lamp
+Christmas lights
+fire pit
+bonfire
+Fire
+match
+blowtorch
+Bunsen burner
+chainsaw
+Power drill
+vacuum
+blender
+brakes
+Hot water tap
 
 [gem]
 soldering iron
@@ -43,7 +82,7 @@ pottery kiln
 drill bit
 
 [add]
-Desktop computer
+Desktop computer|pc
 Gaming pc
 Nintendo switch
 Gaming laptop
@@ -64,7 +103,7 @@ E reader
 Smartwatch
 Earbuds case
 Power bank
-Laptop charger
+Laptop charger|adapter|power adapter
 Usb charger
 Extension cord
 Light fixture
@@ -78,10 +117,9 @@ Tanning bed
 Infrared lamp
 Hot comb
 Curling wand
-Wax warmer
+Wax warmer|wax melter|wax melts
 Candle warmer
 Electric kettle
-Stovetop
 Gas stove
 Electric stove
 Induction cooktop
@@ -100,7 +138,7 @@ Quesadilla maker
 Pancake griddle
 Electric skillet
 Sous vide
-Food dehydrator
+Food dehydrator|dehydrator
 Egg cooker
 Popcorn popper
 Hot air popper
@@ -128,7 +166,6 @@ Ramekin
 Tagine
 Clay pot
 Comal
-Tortilla press
 Pizza pan
 Broiler
 Salamander broiler
@@ -140,7 +177,7 @@ Dish dryer
 Plate warmer
 Hand dryer
 Heated towel rail
-Heated floor|radiant floor heating
+Heated floor|radiant floor heating|floor heating|underfloor heating
 Heated seat|seat warmer
 Heated steering wheel
 Heated blanket
@@ -158,12 +195,10 @@ Heated massager
 Steam inhaler
 Humidifier
 Vaporizer
-Diffuser
 Dehumidifier
-Air purifier
 Refrigerator coils
 Freezer compressor
-Air conditioner compressor
+Air conditioner compressor|air conditioner
 Heat pump
 Baseboard heater
 Oil heater
@@ -183,7 +218,7 @@ Electric fireplace
 Gas fireplace
 Chiminea
 Outdoor fireplace
-Camp stove
+Camp stove|camping stove
 Portable stove
 Backpacking stove
 Jetboil
@@ -203,7 +238,7 @@ Car battery
 Brake rotor
 Brake pad
 Disc brake
-Car hood
+Car hood|hood of a car
 Dashboard
 Steering wheel
 Seatbelt buckle
@@ -211,7 +246,7 @@ Car exhaust
 Tailpipe
 Bus engine
 Train brakes
-Locomotive
+Locomotive|train
 Diesel engine
 Outboard motor
 Boat engine
@@ -226,7 +261,7 @@ Electric bike
 Go kart
 Tractor
 Bulldozer
-Airplane engine
+Airplane engine|airplane|plane
 Helicopter engine
 Space shuttle
 Rocket engine
@@ -291,7 +326,7 @@ Jacuzzi
 Spa
 Heated pool
 Electric heater
-Hot water dispenser
+Hot water dispenser|water dispenser
 Water boiler
 Coffee pot
 Kettle grill
@@ -307,7 +342,7 @@ Stovepipe
 Fire poker
 Fire tongs
 Fire starter
-Matchstick
+Matchstick|match head
 Flare
 Road flare
 Signal flare
@@ -344,7 +379,6 @@ Ct scanner
 Sterilizer
 Bottle sterilizer
 Baby food maker
-Breast pump
 Studio lights
 Ring light
 Softbox light
@@ -363,7 +397,6 @@ Bench grinder
 Electric pencil sharpener
 Paper shredder
 Inkjet printer
-Photocopier
 Fax machine
 Scanner
 Overhead projector
@@ -416,18 +449,14 @@ Incense stick
 Cigarette lighter
 Zippo
 Car cigarette lighter
-Match head
 Torch lighter
 Hot water pipe
 Faucet
-Hot water tap
+Hot water tap|hot water|tap
 Shower head
 Tea pot
 Mug
 Treadmill motor
-Exercise bike
-Elliptical
-Rowing machine
 Brakes on a bike
 Sandpaper
 Nail file
@@ -435,7 +464,6 @@ Saw blade
 Knife sharpener
 Grindstone
 Whetstone
-Hand crank flashlight
 Engine oil
 Coolant
 Pressure cooker valve
@@ -450,11 +478,8 @@ Microwave plate
 Outlet
 Plug
 Usb cable
-Tv screen
 Plasma tv
 Crt tv
-Flat screen
-Television
 Smart tv
 Projector bulb
 Arcade machine
@@ -464,7 +489,6 @@ Slot machine
 Vending machine
 Air fryer basket
 Microwave bowl
-Hood of a car
 Tanning lamp
 Sun lamp
 Uv lamp
@@ -586,3 +610,38 @@ Campfire grill
 Dutch oven over coals
 Hot coals
 Lava rocks
+Mug warmer|coffee warmer|cup warmer
+Heated toilet seat|bidet
+Power tools|power tool
+Sewing machine
+Motherboard
+Bus
+Gun|gun barrel
+Flamethrower|flame thrower
+Ceramic hob|electric hob
+curling iron|straightener
+stove|stovetop|hob
+light bulb|light|lights
+game console|console|ps5|ps4
+bathtub|bath
+frying pan|pan
+laser printer|printer
+electric guitar amp|amp
+graphics card|gpu
+towel warmer|towel rack
+hair rollers|hair curlers
+hair crimper|crimper
+baby bottle warmer|bottle warmer
+copy machine|copier|photocopier
+bread machine|bread maker
+TV|television|tv screen|flat screen
+stove|stov
+oven|ovan
+iron|iorn
+phone|fone|phon
+light bulb|lite bulb
+grill|gril
+furnace|furnis
+lighter|liter
+sauna|sona
+engine|enjin

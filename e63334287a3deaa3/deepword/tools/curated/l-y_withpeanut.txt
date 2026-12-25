@@ -30,6 +30,51 @@ reese's puffs
 payday
 kung pao chicken
 nutter butter
+peanut butter
+peanuts
+peanut butter cake
+peanut butter smoothie
+--- 30
+peanut butter brownies
+peanut butter pretzels
+chicken satay
+honey roasted peanuts
+apple and peanut butter
+ants on a log
+peanut butter oatmeal
+nutty buddy
+peanut butter bars
+peanut noodles
+take 5
+mr goodbar
+baby ruth
+puppy chow
+peanut butter oreos
+roasted peanuts
+peanut butter captain crunch
+peanut butter protein bar
+peanut oil
+peanut butter burger
+chocolate covered peanuts
+moose tracks
+boiled peanuts
+tagalongs
+Peanut butter donut
+Peanut butter pancakes
+Peanut butter waffles
+peanut butter blossoms
+peanut soup
+planters
+Drumstick ice cream cone
+Peanut butter protein shake
+Peanut butter granola
+Peanut butter muffin
+No-bake cookies
+Peanut butter cheerios
+peanut butter cheesecake
+peanut butter kit kat
+whatchamacallit
+Peanut butter dog treats
 
 [gem]
 buckeyes
@@ -39,8 +84,8 @@ fluffernutter
 dragon's beard candy
 
 [add]
-Kare-kare
-Rojak
+Kare-kare|filipino peanut stew
+Rojak|rujak cingur
 Pecel
 Nasi pecel
 Ketoprak
@@ -49,7 +94,6 @@ Lotek
 Siomay
 Tahu tek
 Tahu gimbal
-Rujak cingur
 Kupat tahu
 Rempeyek kacang|peanut rempeyek
 Kacang telur
@@ -70,7 +114,7 @@ Bun bo Nam Bo
 Bun thit nuong
 Goi ga
 Banh trang tron
-Som tam
+Som tam|papaya salad|green papaya salad|thai papaya salad
 Miang kham
 Panang curry
 Nasi lemak
@@ -79,21 +123,17 @@ Sabudana khichdi
 Poha
 Bhel puri
 Chivda
-Peanut ladoo
+Peanut ladoo|peanut laddu
 Shengdana chutney
 Peanut sundal
 Puliyogare|tamarind rice
 Lemon rice
-Peanut curry
 Moongphali chaat
 Sabudana vada
 Bombay mix
 Peanut barfi
-Peanut gajak
-Mole poblano
-Palanqueta
+Mole poblano|peanut mole|chicken in peanut sauce|encacahuatado|mole|mole sauce|chicken mole
 Cacahuates enchilados
-Encacahuatado
 Salsa macha
 Sopa de mani|bolivian peanut soup
 Llapingachos
@@ -102,13 +142,10 @@ Viche
 Ocopa
 Carapulcra
 Dulce de mani
-Mani confitado
-Garrapinadas
 Turron de mani
 Mantecol
 Groundnut stew
 Groundnut soup
-Nkate nkwan
 Kuli-kuli
 Suya
 Yaji
@@ -118,38 +155,32 @@ Matapa
 Kanya
 Dakuwa
 Domoda
-Senegalese peanut soup
 Salata dakwa
 Peanut drops
 Mamba|haitian peanut butter
 Tablet pistach
-Virginia peanut soup
 Goober pie
-Fool's gold loaf
 Peanut butter waffles
 Peanut butter pancakes
 Peanut butter French toast
 Peanut butter granola
-Peanut butter energy balls|energy bites
 Peanut butter overnight oats
 Peanut butter chia pudding
 Peanut butter popcorn
-Peanut butter Rice Krispie treats
+Peanut butter Rice Krispie treats|peanut butter rice krispies|peanut butter rice krispy treats|peanut butter krispies
 Special K bars
 Monster cookies
-No-bake cookies
+No-bake cookies|peanut butter no bake|no bake cookie|chocolate oatmeal no bakes|no bakes
 Avalanche bark
 Peanut butter haystacks
-Peanut butter and jelly bars
-PB and J smoothie
+Peanut butter and jelly bars|peanut butter jelly bars|pb and j bars
 Peanut butter frosting
 Peanut butter buttercream
 Peanut butter syrup
 Peanut butter hummus
 Peanut butter yogurt
 Peanut butter stuffed dates
-Celery with peanut butter
-Peanut butter crepe
+Peanut butter crepe|chocolate peanut butter crepes
 Peanut butter s'mores
 Goober Grape
 Peanut Butter Toast Crunch
@@ -158,17 +189,16 @@ Peanut Butter Puffins
 Zagnut
 Abba-Zaba
 Squirrel Nut Zippers
-Planters Peanut Bar
 Munch bar
-Salted Nut Roll|pearson's nut roll
+Salted Nut Roll|pearson's nut roll|nut roll|salted nut rolls
 Bun bar
 Cherry Mash
 Big Hunk
 Twin Bing
 Boston Baked Beans
 Sky Bar
-Marathon bar
-Picnic bar
+Marathon bar|marathon|marathon bars|snickers marathon
+Picnic bar|picnic
 Star Bar
 Wunderbar
 Sweet Marie
@@ -181,14 +211,10 @@ Peanut senbei
 Peanut nougat
 Peanut halva
 Erdnussflips|peanut flips
-Pindakaas
-Pindasaus
 Patatje oorlog
 Pindarotsjes
 Borrelnootjes
-Dry roasted peanuts
 Salted peanuts
-Chilli peanuts
 KP Nuts
 Manimoto
 Jimami tofu
@@ -215,83 +241,473 @@ Sanitarium peanut butter
 Bega peanut butter
 Sun-Pat
 PB2
-PBfit
 Lance crackers|toast chee
-Austin peanut butter crackers
 Ritz Bits peanut butter
-Nekot
-Peanut butter filled pretzels
 Crunch 'n Munch
-Nutty Buddy|nutty bars
+Nutty Buddy|nutty bars|nutty buddy bars|little debbie nutty bars|nutty bar
 Peanut butter Kandy Kakes
-RXBAR peanut butter
-Nature Valley sweet and salty
-Kind peanut butter bar
-Drumstick ice cream cone
+RXBAR peanut butter|peanut butter rxbar
+Nature Valley sweet and salty|nature valley peanut butter|sweet and salty bar|sweet and salty bars
+Kind peanut butter bar|peanut butter kind bar
+Drumstick ice cream cone|drumstick|nutty buddy cone|drumsticks
 Choco Taco
 Snickers ice cream bar
-Butterfinger Blizzard
-Reese's Blizzard
+Butterfinger Blizzard|reeses blizzard|peanut butter blizzard
 Peanut Buster Parfait
 Buster Bar
 Tin roof sundae
-Peanut butter cup brownies
-Peanut butter blondies
+Peanut butter blondies|chocolate peanut butter blondies
 Peanut butter divinity
 Potato candy|peanut butter pinwheels
-Peanut butter pudding
+Peanut butter pudding|chocolate peanut butter pudding|chocolate peanut butter custard|chocolate peanut butter panna cotta|chocolate peanut butter parfait|chocolate peanut butter trifle|chocolate peanut butter flan|chocolate peanut butter creme brulee|chocolate peanut butter souffle|chocolate peanut butter bread pudding|chocolate peanut butter rice pudding
 Peanut butter mochi
-Peanut butter chicken
-Thai peanut curry
+Thai peanut curry|peanut curry|satay chicken curry
 Peanut tofu
 Peanut tempeh
-Peanut butter noodles
-Kenyan peanut stew
-Peanut lime chicken
-Sate ayam
-Sate kambing
 Thai chicken pizza
 Peanut brittle ice cream
-Peanut butter cookie ice cream
-Peanut butter swirl brownies
 Peanut butter cup cookies
-Peanut butter thumbprint cookies
-Peanut butter sandies
-Peanut butter crispy rice bars
 Peanut butter cornflake cookies
-Peanut butter oat bars
-Peanut butter protein balls
+Peanut butter protein balls|peanut butter energy balls|energy bites
 Peanut butter protein shake
-Peanut butter banana smoothie
 Peanut butter jelly oatmeal
-Peanut butter toast with banana
-Peanut butter roll-up
-Peanut butter wrap
+Peanut butter wrap|peanut butter roll up
 Peanut butter quesadilla
-Peanut butter dumplings
-Peanut butter ramen
-Peanut stew with sweet potato
 Peanut chili crisp
 Satay fried rice
 Satay tofu
 Satay vegetables
-Satay chicken curry
-Indonesian satay
-Malaysian satay
-Thai satay
-Sate babi
-Sate kerang
-Peanut candy bar
+Peanut candy bar|planters peanut bar|peanut candy
 Chocolate peanut clusters
-Peanut butter cream eggs
-Peanut butter truffles
-Peanut butter bonbons
-Peanut butter Easter eggs
-Peanut butter caramel corn
-Caramel peanut popcorn
-Beer nuts
+Peanut butter Easter eggs|russell stover peanut butter eggs|peanut butter cream eggs
+Peanut butter caramel corn|caramel peanut popcorn
+Beer nuts|beer nut
 Spanish peanuts
 Cajun peanuts
-Peanut butter brittle
 Peanut log
-Peanut pie bars
+Peanut butter sundae|chocolate peanut butter sundae
+Peanut butter macarons|peanut butter macaron|chocolate peanut butter macarons
+Peanut butter whoopie pies|peanut butter whoopie pie|chocolate peanut butter whoopie pies
+Peanut butter cinnamon rolls|peanut butter cinnamon roll|chocolate peanut butter cinnamon rolls
+Peanut butter bark|chocolate peanut butter bark
+Peanut butter ice cream cake|reeses ice cream cake|chocolate peanut butter ice cream cake
+Peanut butter cupcakes|peanut butter cupcake|reeses cupcakes|chocolate peanut butter cupcakes
+Reese's McFlurry|reeses mcflurry
+Tiger butter
+Peanut butter dog treats|kong peanut butter
+peanut butter|peanut butter banana bread
+Peanut butter Pop-Tarts|peanut butter pop tarts|pop tarts peanut butter|frosted peanut butter pop tarts
+Feastables peanut butter|mr beast bar|mrbeast bar
+Perfect Bar|perfect bars
+Quest bar peanut butter|peanut butter quest bar
+Larabar peanut butter cookie
+Panda Puffs|peanut butter panda puffs
+Peanut butter bagel|bagel with peanut butter|bagel and peanut butter
+Hot honey peanuts|honey peanuts
+Cocktail peanuts|bar peanuts|bar nuts|party peanuts
+Mixed nuts|nut mix|planters mixed nuts|deluxe mixed nuts
+Fiddle Faddle|poppycock
+Yogurt covered peanuts|yogurt peanuts
+Five Guys fries|five guys french fries|fries cooked in peanut oil
+Chick-fil-A sandwich|chick fil a|chick fil a chicken|chick fil a nuggets
+Plumpy'Nut|plumpy nut|plumpynut
+peanut butter cake|chocolate peanut butter cake pops|reeses cake|peanut butter cup cake|butterfinger cake|chocolate peanut butter cake|chocolate peanut butter bundt cake|chocolate peanut butter pound cake|chocolate peanut butter sheet cake|chocolate peanut butter layer cake|chocolate peanut butter loaf cake|chocolate peanut butter chiffon cake|chocolate peanut butter crumb cake|chocolate peanut butter mug cake|chocolate peanut butter poke cake|chocolate peanut butter swiss roll|chocolate peanut butter sponge cake|chocolate peanut butter cake roll|chocolate peanut butter icebox cake|chocolate peanut butter lava cake|chocolate peanut butter pudding cake|chocolate peanut butter coffee cake|peanut butter bundt cake|peanut butter pound cake|peanut butter sheet cake|peanut butter layer cake|peanut butter loaf cake|snickers cake
+peanut butter and jelly|jam and peanut butter|pb j|pbjs|pbandj|peanut butter and grape jelly|peanut butter and strawberry jelly|peanut butter n jelly|peanutbutter and jelly|pb jelly
+reese's|reeses thins|reeses white|reeses hearts|reeses trees|reeses christmas tree|reeses eggs|reeses egg|reeses peanut butter eggs|reeses pumpkins|reeses crunchy|reeses caramel big cup|reeses unwrapped|reeses miniatures|reeses dark chocolate cups|reeses dark|reeses stuffed with pieces|reeses ultimate peanut butter lovers cup|reeses ghosts|reeses bats|reeses footballs|reeses snowman|reeses bunny|reeses big cup with pretzels|reeses big cup with potato chips|reeses caramel cups|reeses thins white|reeses crunchy cookie cups|reeses white pumpkin|reeses thins dark|justins peanut butter cups|chocolate peanut butter|chocolate peanut butter spread|peanut butter cup swirl|chocolate peanut butter cup|reese|reeses peanut butter|recees|reeces|reeces cups|reeses pieces cups|peanut butter chocolate cups|mini reeses
+reese's pieces|reeses pieces eggs|reeses pieces minis|reeses pieces peanut butter cups
+snickers|snickers crisper|snickers dark|snickers dark chocolate|snickers hi protein|snickers fudge|snickers xtreme|snickers duo|snickers white|snickers bites|snickers salted caramel|snickers minis|snickers fun size|snickers rockin nut road|snickers cruncher|snickers marshmallow|snickers peanut brownie|snickers 2 to go|snickers pretzel|snickers egg|snickers pecan|snickers candy|snickers bars|sneakers|snickers candy bar
+Snickers Peanut Butter|snickers creamy peanut butter|peanut butter snickers
+take 5|reeses take 5|take five|take 5 bar
+Reese's Nutrageous|reeses outrageous|nutrageous
+peanut butter twix|twix peanut butter|twix pb
+peanut butter kit kat|kit kat peanut butter|kit kat chunky peanut butter
+butterfinger|butterfinger bites|butter finger|butterfingers|butter fingers
+baby ruth|baby ruth bites
+nutter butter|nutter butter bites|nutterbutters|nutter butter cookies
+mary jane candy|mary jane peanut butter kisses|mary jane|mary janes
+tagalongs|peanut butter patties|peanut butter patty
+do-si-dos|peanut butter sandwich girl scout cookie
+peanut butter cookies|flourless peanut butter cookie|three ingredient peanut butter cookie|crunchy peanut butter cookie|peanut butter thumbprint cookies|peanut butter sandies|peanut butter chocolate chip cookies|chocolate peanut butter cookies|chocolate peanut butter cookie|reeses cookie|peanut butter cup cookies|reeses cookies|butterfinger cookie|snickers cookie|chocolate peanut butter shortbread|chocolate peanut butter biscotti|peanutbutter cookies|peanut butter cookie recipe
+Peanut cookies|chinese peanut cookies|kuih kacang|cny peanut cookies|salted peanut cookie
+peanut butter oatmeal cookie|oatmeal peanut butter cookie
+peanut butter blossoms|peanut butter blossom cookie|peanut blossoms|kiss cookies|hershey kiss cookies|peanut butter kiss|peanut butter kisses|peanut butter kiss cookies
+peanut butter sandwich cookie|julies peanut butter sandwich
+buckeyes|peanut butter balls|peanut butter truffles|peanut butter bonbons|chocolate peanut butter truffles|peanut butter truffle|buck eyes
+peanut butter cheesecake|chocolate peanut butter cheesecake
+peanut butter pie|chocolate peanut butter pie|chocolate peanut butter tart|chocolate peanut butter cream pie|peanut butter tart
+Peanut pie|peanut pie bars
+peanut butter brownies|chocolate peanut butter brownies|peanut butter cup brownies|peanut butter swirl brownies
+peanut butter fudge|chocolate peanut butter fudge
+peanut butter mousse|chocolate peanut butter mousse|chocolate peanut butter semifreddo|chocolate peanut butter pots de creme
+peanut butter ice cream|chocolate peanut butter ice cream|chocolate peanut butter gelato|chocolate peanut butter frozen yogurt|strawberry and peanut butter ice cream|peanut butter cookie ice cream|peanut butter half baked|peanut butter n chocolate|salted peanut butter with chocolate flecks|peanut butter chocolate chip|peanut butter caramel|peanut butter pretzel swirl|peanut butter marshmallow
+peanut butter cup ice cream|peanut butter cup explosion
+peanut butter milkshake|chocolate peanut butter milkshake|chocolate peanut butter shake|peanut butter shake|reeses milkshake|reeses shake
+peanut butter smoothie|chocolate peanut butter smoothie|peanut butter banana smoothie|pb and j smoothie
+Peanut butter donut|peanut butter doughnut|chocolate peanut butter donuts|chocolate peanut butter donut|peanut donut|snickers donut|reeses donut|butterfinger donut|fluffernutter donut|peanut butter filled donut|peanut butter glazed donut|peanut butter frosted donut|peanut butter cake donut|peanut butter sprinkle donut|chocolate peanut butter glazed donut|chocolate peanut butter frosted donut|chocolate peanut butter filled donut|chocolate peanut butter cake donut|chocolate peanut butter sprinkle donut|peanut butter and jelly glazed donut|peanut butter and jelly frosted donut|peanut butter and jelly filled donut|peanut butter and jelly cake donut|peanut butter and jelly sprinkle donut
+Peanut butter muffin|chocolate peanut butter muffins
+chocolate covered peanuts|chocolate coated peanut
+peanut butter bars|peanut butter oat bars|peanut butter crispy rice bars
+peanut brittle|peanut butter brittle|palanqueta|peanutbrittle
+puppy chow|peanut butter puppy chow
+sugared peanuts|garrapinadas|mani confitado
+roasted peanuts|hot roasted peanuts|dry roasted peanuts|peanuts in the shell
+boiled peanuts|boiled peanuts cajun|braised peanuts
+peanut butter|natural peanut butter|peanut butter spread|groundnut paste|peanut paste|pindakaas|crunchy peanut butter|creamy peanut butter|peanutbutter|chunky peanut butter|smooth peanut butter|pb|peter pan
+Chocolate peanut spread|peanut butter and chocolate
+honey roasted peanut butter|maple peanut butter|cinnamon raisin peanut butter|white chocolate peanut butter|salted caramel peanut butter
+peanut butter toast|peanut butter toast with banana|toast with peanut butter|toast and peanut butter
+peanut butter and banana sandwich|peanut butter and banana|peanut butter banana|peanut butter banana sandwich|pb and banana|pb and banana sandwich|banana and peanut butter|bananas and peanut butter|banana with peanut butter
+Peanut butter and honey|pb and honey sandwich
+peanut butter and pickle sandwich|peanut butter and pickle|peanut butter pickle|peanut butter pickle sandwich|pb and pickle|peanut butter and pickles
+elvis sandwich|fools gold loaf|peanut butter banana and bacon sandwich|peanut butter banana bacon|peanut butter banana and bacon|peanut butter bacon banana|elvis
+fluffernutter|peanut butter and fluff|peanut butter and marshmallow|peanut butter fluff
+apple and peanut butter|peanut butter and apple|peanut butter apple slices|apple slices with peanut butter|peanut butter with apples|apple slices and peanut butter
+ants on a log|celery with peanut butter|celery and peanut butter|peanut butter and celery|peanut butter celery|ant on a log
+Fried PB&J|deep fried pb and j
+deep fried reeses|deep fried peanut butter
+snickers salad|apple snickers salad
+peanut sauce|peanut dipping sauce|peanut sauce dip|hoisin peanut sauce|vietnamese peanut sauce|nuoc leo|gado gado sauce|indonesian peanut sauces|pindasaus|peanut satay sauce|peanut butter sauce
+satay sauce|satay peanut sauce|satay dressing
+Peanut vinaigrette|peanut butter dressing|ginger peanut dressing|coconut peanut dressing|peanut coconut dressing
+Peanut butter dip|peanut butter fruit dip|peanut butter yogurt dip
+peanut noodles|spicy peanut noodles|peanut sauce noodles|peanut butter noodles|satay noodles|peanut butter ramen
+pad thai|pad thai noodles|pad thai vegetarian|chicken pad thai|pad thai chicken|pad thai shrimp|shrimp pad thai|tofu pad thai|pad thi|pad thais
+kung pao chicken|kung pao squid|kung pao scallops|kung pao frog|kung pao noodles|kung pao tofu|kungpow chicken|kung pow chicken|king pao chicken|kung pow
+Kung pao shrimp|kung pao prawns
+chicken satay|satay skewers|chicken satay skewers|satay chicken|thai peanut chicken|sate ayam|madura satay|ambal satay|ambalian satay|ambalese satay|taichan satay|padang satay|maranggi satay|bandeng satay|klatak satay|matang satay|bulayak satay|tegal satay|tegal goat satay|indonesian satay|malaysian satay|thai satay|satay tuna|satay prawns|sate kerang|satay celup
+pork satay|sate babi
+beef satay|satay beef
+lamb satay|satay lamb|sate kambing
+Satay sandwich|chicken satay sandwich|satay chicken sandwich
+gado gado|gado gado dressing
+mafe|african peanut stew|mafe with rice|peanut stew with sweet potato|kenyan peanut stew|groundnut chop|nkate nkwan
+peanut soup|senegalese peanut soup|virginia peanut soup
+Peanut chicken|peanut butter chicken|peanut lime chicken
+peanut slaw|peanut and cabbage salad
+chicken satay salad|peanut chicken salad
+masala peanuts|masala peanut salad|peanut masala
+chikki|peanut chikki|peanut gajak
+pacoca|peanut pacoca
+Japanese style peanuts|japanese peanuts|peanuts with chile
+fried peanuts|spicy peanuts|chilli peanuts
+peanut dumplings|peanut butter dumplings
+Peanut avocado|peanut avocado roll
+Powdered peanut butter|pbfit
+peanut butter captain crunch|peanut butter crunch|cap n crunch peanut butter|captain crunch peanut butter
+peanut butter crackers|austin peanut butter crackers|nekot|ritz peanut butter|ritz bits|peanut butter ritz crackers|crackers and peanut butter
+peanut butter pretzels|peanut butter filled pretzels|reeses dipped pretzels
+cracker jack|craker jack
+trail mix|gorp|trailmix|trail mix with peanuts|trial mix
+peanuts|cacahuates|peanut nuts|roasted salted peanuts|bag of peanuts|cashews and peanuts
+peanut m&ms|m and m peanut|peanut mms|peanut m m s|m&ms peanut
+Goldenberg's Peanut Chews|peanut chews
+massaman curry|massaman
+summer rolls with peanut sauce|summer rolls
+peanut butter puffs|peanut butter cereal|reeses cereal
+payday|payday bar|pay days
+uncrustables|uncrustable sandwich|smuckers uncrustables|crustables
+bamba|bamba snack|peanut puffs
+peanut butter burger|burger with peanut butter
+goobers|goober
+clark bar|clark
+
+[drop]
+chocolate peanut butter cupcakes
+chocolate peanut butter ice cream cake
+chocolate peanut butter sundae
+chocolate peanut butter macarons
+chocolate peanut butter whoopie pies
+chocolate peanut butter cinnamon rolls
+chocolate peanut butter bark
+nutter butter|nabisco
+nutter butter|bis
+peanut noodles|cold sesame noodles
+Deep fried Snickers|fried milky way
+uncrustables|pbj sandwich
+peanuts|nuts
+dirt bombs
+peanut free butter
+armenian snickers
+peanut butter platform
+peanut butter test
+peanut agglutinin
+georgian snickers
+circus peanuts
+peanut ginger
+peanut sesame
+sesame peanut
+peanut butter sesame
+snickers hazelnut
+quail egg satay
+raw gado gado
+satay noodles xiamen
+satay beef noodles
+peanut soy dressing
+peanut miso dressing
+peanut hoisin dressing
+peanut chili dressing
+lime peanut dressing
+chocolate peanut butter cake pops
+jam and peanut butter
+reeses thins
+reeses white
+reeses hearts
+reeses trees
+reeses eggs
+reeses peanut butter eggs
+reeses pumpkins
+reeses crunchy
+reeses caramel big cup
+reeses unwrapped
+reeses miniatures
+reeses dark chocolate cups
+reeses stuffed with pieces
+reeses ultimate peanut butter lovers cup
+reeses ghosts
+reeses bats
+reeses footballs
+reeses snowman
+reeses bunny
+reeses big cup with pretzels
+reeses big cup with potato chips
+reeses caramel cups
+reeses thins white
+reeses crunchy cookie cups
+reeses white pumpkin
+reeses thins dark
+justins peanut butter cups
+chocolate peanut butter
+reeses pieces eggs
+reeses pieces minis
+reeses pieces peanut butter cups
+snickers crisper
+snickers dark
+snickers hi protein
+snickers fudge
+snickers xtreme
+snickers duo
+snickers white
+snickers bites
+snickers salted caramel
+snickers minis
+snickers fun size
+snickers rockin nut road
+snickers cruncher
+snickers marshmallow
+snickers peanut brownie
+snickers 2 to go
+snickers pretzel
+snickers egg
+snickers pecan
+snickers creamy peanut butter
+reeses take 5
+reeses outrageous
+twix peanut butter
+kit kat peanut butter
+kit kat chunky peanut butter
+butterfinger bites
+baby ruth bites
+nutter butter bites
+mary jane peanut butter kisses
+peanut butter patties
+peanut butter sandwich girl scout cookie
+flourless peanut butter cookie
+three ingredient peanut butter cookie
+crunchy peanut butter cookie
+peanut butter chocolate chip cookies
+chocolate peanut butter cookies
+butterfinger cookie
+snickers cookie
+chocolate peanut butter shortbread
+chocolate peanut butter biscotti
+chinese peanut cookies
+salted peanut cookie
+oatmeal peanut butter cookie
+peanut butter blossom cookie
+peanut butter kiss
+peanut butter no bake
+julies peanut butter sandwich
+peanut butter balls
+chocolate peanut butter truffles
+reeses cake
+peanut butter cup cake
+butterfinger cake
+chocolate peanut butter cake
+chocolate peanut butter bundt cake
+chocolate peanut butter pound cake
+chocolate peanut butter sheet cake
+chocolate peanut butter layer cake
+chocolate peanut butter loaf cake
+chocolate peanut butter chiffon cake
+chocolate peanut butter crumb cake
+chocolate peanut butter mug cake
+chocolate peanut butter poke cake
+chocolate peanut butter swiss roll
+chocolate peanut butter sponge cake
+chocolate peanut butter cake roll
+chocolate peanut butter icebox cake
+chocolate peanut butter lava cake
+chocolate peanut butter pudding cake
+chocolate peanut butter coffee cake
+peanut butter bundt cake
+peanut butter pound cake
+peanut butter sheet cake
+peanut butter layer cake
+peanut butter loaf cake
+snickers cake
+chocolate peanut butter cheesecake
+chocolate peanut butter pie
+chocolate peanut butter tart
+chocolate peanut butter cream pie
+peanut butter tart
+chocolate peanut butter brownies
+chocolate peanut butter blondies
+chocolate peanut butter fudge
+chocolate peanut butter mousse
+chocolate peanut butter semifreddo
+chocolate peanut butter pots de creme
+chocolate peanut butter pudding
+chocolate peanut butter custard
+chocolate peanut butter panna cotta
+chocolate peanut butter parfait
+chocolate peanut butter trifle
+chocolate peanut butter flan
+chocolate peanut butter creme brulee
+chocolate peanut butter souffle
+chocolate peanut butter bread pudding
+chocolate peanut butter rice pudding
+chocolate peanut butter ice cream
+chocolate peanut butter gelato
+chocolate peanut butter frozen yogurt
+strawberry and peanut butter ice cream
+peanut butter half baked
+peanut butter n chocolate
+salted peanut butter with chocolate flecks
+peanut butter chocolate chip
+peanut butter caramel
+peanut butter pretzel swirl
+peanut butter marshmallow
+peanut butter cup explosion
+chocolate peanut butter milkshake
+chocolate peanut butter shake
+chocolate peanut butter smoothie
+chocolate peanut butter crepes
+peanut butter doughnut
+chocolate peanut butter donuts
+peanut donut
+snickers donut
+reeses donut
+butterfinger donut
+fluffernutter donut
+peanut butter filled donut
+peanut butter glazed donut
+peanut butter frosted donut
+peanut butter cake donut
+peanut butter sprinkle donut
+chocolate peanut butter glazed donut
+chocolate peanut butter frosted donut
+chocolate peanut butter filled donut
+chocolate peanut butter cake donut
+chocolate peanut butter sprinkle donut
+peanut butter and jelly glazed donut
+peanut butter and jelly frosted donut
+peanut butter and jelly filled donut
+peanut butter and jelly cake donut
+peanut butter and jelly sprinkle donut
+chocolate peanut butter muffins
+chocolate coated peanut
+peanut butter puppy chow
+hot roasted peanuts
+peanuts in the shell
+boiled peanuts cajun
+braised peanuts
+natural peanut butter
+peanut butter spread
+groundnut paste
+peanut paste
+peanut butter and chocolate
+maple peanut butter
+cinnamon raisin peanut butter
+white chocolate peanut butter
+salted caramel peanut butter
+peanut butter and banana
+pb and banana sandwich
+banana and peanut butter
+pb and honey sandwich
+peanut butter and pickle
+peanut butter banana and bacon sandwich
+peanut butter and fluff
+peanut butter and marshmallow
+peanut butter fluff
+peanut butter and apple
+peanut butter apple slices
+deep fried pb and j
+deep fried peanut butter
+apple snickers salad
+peanut dipping sauce
+peanut sauce dip
+hoisin peanut sauce
+gado gado sauce
+indonesian peanut sauces
+satay peanut sauce
+satay dressing
+peanut butter dressing
+ginger peanut dressing
+coconut peanut dressing
+peanut coconut dressing
+peanut butter fruit dip
+spicy peanut noodles
+peanut sauce noodles
+satay noodles
+pad thai noodles
+pad thai vegetarian
+chicken pad thai
+pad thai chicken
+pad thai shrimp
+shrimp pad thai
+tofu pad thai
+kung pao squid
+kung pao scallops
+kung pao frog
+kung pao noodles
+kung pao tofu
+kung pao prawns
+satay skewers
+chicken satay skewers
+satay chicken
+madura satay
+ambal satay
+taichan satay
+padang satay
+maranggi satay
+bandeng satay
+klatak satay
+matang satay
+bulayak satay
+tegal satay
+satay tuna
+satay prawns
+satay celup
+satay beef
+satay lamb
+chicken satay sandwich
+satay chicken sandwich
+gado gado dressing
+african peanut stew
+mafe with rice
+groundnut chop
+peanut and cabbage salad
+peanut chicken salad
+masala peanut salad
+peanut masala
+peanut chikki
+peanut pacoca
+japanese peanuts
+spicy peanuts
+filipino peanut stew
+peanut avocado roll
+peanut mole
+peanut butter crunch
+reeses dipped pretzels
+peanut candy
+russell stover peanut butter eggs

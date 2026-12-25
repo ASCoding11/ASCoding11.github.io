@@ -30,6 +30,27 @@ Mini Lop
 Lola Bunny
 Lionhead
 Snowball
+Peter Cottontail
+Rabbit (Winnie the Pooh)
+Rex rabbit
+Nesquik Bunny
+--- 30
+Buster Baxter
+Ruby
+Max
+Vorpal Bunny
+Mini Rex
+French Lop
+English Lop
+Wild rabbit
+Domestic rabbit
+Jackalope
+Chocolate bunny
+Flopsy
+Bunnicula
+Big Chungus
+Cadbury Bunny
+Br'er Rabbit
 
 [gem]
 Velveteen Lop
@@ -72,7 +93,6 @@ Zwergwidder
 Mini Cashmere Lop
 Chinchilla Giganta
 Deilenaar
-Hotot
 Sable Marten
 Smoke Pearl
 Squirrel rabbit
@@ -128,7 +148,7 @@ Ricochet Rabbit
 The Hare|hare and the tortoise
 Rabbids|raving rabbids
 Bun-Bun|bun bun
-Frank|frank the rabbit
+Frank|frank the rabbit|frank from donnie darko
 Cadbury Bunny|caramel bunny
 Buneary
 Lopunny
@@ -156,7 +176,7 @@ Toby
 Hutch
 Were-Rabbit|were rabbit
 Big Nutbrown Hare
-Little Nutbrown Hare
+Little Nutbrown Hare|guess how much i love you hare
 The Runaway Bunny|runaway bunny
 Goodnight Moon bunny
 Pat the Bunny
@@ -176,7 +196,6 @@ Oolong
 Bini the Bunny|bini
 Jazz Jackrabbit
 Minecraft rabbit
-Killer Bunny
 Bunnykins
 Melanie
 Hare from Nu, Pogodi|zayats|nu pogodi hare
@@ -202,7 +221,6 @@ Sylvanian rabbit|sylvanian families rabbit
 Chocolate Rabbit family
 Calico Critters rabbit
 Okunoshima rabbits|rabbit island
-Wabbit
 Lop-eared rabbit|lop eared
 Meat rabbit
 Show rabbit
@@ -241,7 +259,7 @@ Spring Bonnie
 Shadow Bonnie
 Bing|bing bunny
 Charlie|charlie from bing
-E.B.|eb from hop
+E.B.|eb from hop|hop
 Bunnymund|e aster bunnymund
 Bunny from Toy Story 4|ducky and bunny
 Ringo|ringo touhou
@@ -264,3 +282,55 @@ Antylamon
 MIPS|mips the rabbit
 Binky
 Bongo
+Lop|lop ear|floppy eared rabbit|floppy ear bunny|lop rabbit|conill belier
+New Zealand white rabbit|new zealand white
+Rabbit (Winnie the Pooh)|rabbit from winnie the pooh
+Max|max and ruby
+Flopsy|flopsy mopsy and cottontail|flopsy rabbit
+Hare|tortoise and the hare|tortoise and hare|hare from the tortoise and the hare|hair
+Snowshoe hare|snow bunny|snow hare|snow rabbit|snowshoe hair
+Velveteen Rabbit|velveteen
+Miyamoto Usagi|usagi
+Flemish Giant|giant rabbit|giant flemish
+Continental Giant rabbit|continental giant
+British Giant rabbit|british giant
+Rhinelander rabbit|rhinelander
+Kit|baby bunny|baby rabbit
+Little Bunny Foo Foo|bunny foo foo|little rabbit foo foo|foo foo
+Peter Rabbit|peter
+Bunny|buny|bunney|rabit|wabbit
+Trix Rabbit|tricks rabbit
+White Rabbit|alice in wonderland rabbit
+Judy Hopps|zootopia bunny
+Easter Bunny|easter rabbit
+Jackrabbit|jack rabbit
+Cottontail|cottontail rabbit
+Satin rabbit|satin
+Havana rabbit|havana
+Mini Lop|miniature lop
+Mopsy|mopsy rabbit
+Vorpal Bunny|rabbit of caerbannog|killer bunny
+Blanc de Hotot|hotot
+Dwarf rabbit|dutch dwarf rabbit
+Nesquik Bunny|quicky|groquik
+Snowball|snowball the bunny
+
+[drop]
+cottontail rabbit
+satin
+havana
+miniature lop
+flopsy rabbit
+mopsy rabbit
+rabbit of caerbannog
+lop rabbit
+dutch dwarf rabbit
+quicky
+groquik
+snowball the bunny
+rock hyrax
+patagonian mara
+chacoan mara
+south african spring hare
+east african spring hare
+jessica rabbit

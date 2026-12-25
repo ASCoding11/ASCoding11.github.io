@@ -74,7 +74,7 @@ Emma Jackson
 Emma Wiggs
 emma darwin|Emma Wedgwood
 emma willard|Emma Hart Willard
-Emily Ratajkowski|Emrata|emily ratajowski|emily ratakowski
+Emily Ratajkowski|Emrata|emily ratajowski|emily ratakowski|emily ratajkowsky|emily ratikowski|emily rata
 Emily Skinner
 Emily Meade
 Emily Weiss
@@ -177,6 +177,7 @@ Emma Watkins|yellow wiggle|the yellow wiggle|emma wiggle|emma memma|emma the wig
 Emma of Waldeck and Pyrmont|emma of waldeck
 Emilia Clarke|amelia clarke
 Emma Hamilton|lady hamilton|lady emma hamilton
+Emily Osment|emily osmond|emily osmet
 
 [drop]
 emmanuel jal

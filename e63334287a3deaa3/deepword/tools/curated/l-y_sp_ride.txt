@@ -413,6 +413,11 @@ snow tube|tube|snow tubes
 balance bike|toddler bike
 big wheel|big wheels|big wheel bike
 kiteboard|kite board
+bobsled|bobsleding
+scooter|scuter
+tricycle|trycicle
+atv|4 wheeler
+wagon|waggon
 
 [drop]
 ripstick

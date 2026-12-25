@@ -457,6 +457,12 @@ newman's own|newmans own pizza|newmans
 amy's|amys pizza|amys kitchen
 joe's pizza|joes pizza nyc
 jet's|jets pizza place|jet pizza
+totino's|toteenos
+cicis|ceecees|sicis
+california pizza kitchen|cali pizza kitchen
+costco|cosco|kostco
+jet's|jetz
+casey's|casies|kaseys
 
 [drop]
 pizza hut|pizza hut mobile app

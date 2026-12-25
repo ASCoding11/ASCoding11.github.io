@@ -386,6 +386,10 @@ quesadilla maker|taco maker
 crepe maker|crepe machine|crepe pan electric
 Soup maker|soup machine
 food dehydrator|jerky maker|food dryer
+oven|ovin|ovan|ovne|uven
+stove|stov
+mixer|mixr
+grill|gril|grll
 
 [drop]
 beehive oven|coke oven

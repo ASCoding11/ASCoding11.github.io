@@ -30,6 +30,11 @@ export default {
   saves: ['rimshot:save'], saved: () => JSON.parse(localStorage['rimshot:save']),
 
   rules: {
+    'picking a baller says in words what each one is good at': async t => {
+      await t.press('#botPlay'); const pick = async n => { await t.eval(n => { const s = document.querySelector('#slot1'); s.click(); [...document.querySelectorAll('#grid .card')].find(c => c.querySelector('.nm').textContent === n).click(); }, n); return t.text('#st1'); };
+      t.same(await pick('Jax'), 'Jet · Speed 5/5, Handles 4/5', 'the words under Jax'); t.same(await pick('Bo'), 'Bulldozer · Physicality 5/5, Speed 4/5', 'the words under Bo'); t.check((await pick('Voltrex')).startsWith('Overdrive · '), 'a hero no longer says what his power does');
+      const [key, bars] = await t.eval(() => ['#statKey', '#grid .bars'].map(q => document.querySelector(q).getClientRects().length > 0)); t.same(key, bars, 'the key to SPD, JMP and the rest is there when the cards have bars'); if (bars) t.same(await t.text('#statKey'), 'SPD speed · JMP jumping · SHT shooting · HND handles · DEF defence · PHY physicality', 'the key');
+    },
     'inside the arc is 2, behind it 3, and the other player gets the ball': async t => {
       await alone(t, 9); await shoot(t); t.same(await score(t), [2, 0], 'after a jump shot from inside the arc'); await next(t); t.same(await t.eval(() => __rs.G.S.poss), 1, 'who has the ball after the basket');
       await put(t, 6); await shoot(t); t.same(await score(t), [5, 0], 'after one from behind the arc');
@@ -68,6 +73,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'a baller is only a nickname', find: "(ch.hero ? TX(POWD[ch.pw]) : bestAt(ch))", put: "(ch.hero ? TX(POWD[ch.pw]) : '')", test: 'picking a baller says in words what each one is good at' },
     { name: 'every basket is worth 2', find: 'S.score[p.i] += pts; p.pts += pts;', put: 'S.score[p.i] += Math.min(pts, 2); p.pts += pts;', test: 'inside the arc is 2, behind it 3, and the other player gets the ball' },
     { name: 'losses are counted as wins', find: 'r[won ? 0 : 1]++; store();', put: 'r[0]++; store();', test: 'the buzzer ends it, and wins and losses are kept' },
     { name: 'the record is not saved', find: 'r[won ? 0 : 1]++; store();', put: 'r[won ? 0 : 1]++;', test: 'the buzzer ends it, and wins and losses are kept' },

@@ -61,9 +61,16 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       phone, coffee, lean), props and canvas labels. `M.animatePerson` walks them with an eased stride, a bob, a
       lean into the step, a shoulder twist, idle breathing and looking around, and a two-handed work pose.
       `M.bake(root)` merges a model's plain toon parts into one vertex-coloured mesh (other materials merge per
-      material; parts that do and don't receive shadows stay apart), which is what keeps a busy lot near 1,800 draw
-      calls instead of 3,500: a person is about 16 meshes (limbs stay separate so they can swing), a car about 14,
-      and the town's static scenery is baked once. Mark a mesh `userData.keep` to leave it out.
+      material; parts that do and don't receive shadows stay apart), which is what keeps a busy lot near 450 draw
+      calls: a person is one mesh (see Look), a car up close about 14, and the town's static scenery is baked once. Mark a mesh `userData.keep` to leave it out.
+    - `lot.js`: what stands on the open ground of the lot, which used to be bare paving from the first day to the last.
+      `LAWNS` with kerbs lie wherever no car drives, and the paving left between them is the way to walk. On them stand
+      trees, hedges, flower beds, benches and picnic tables, and by the old garage tires, drums and pallets. `PLOTS`
+      are the buildings still to come: bare earth, four stakes, a rope and a board with the pad's name, so a new player
+      sees what the lot will be. `lot.sync` (from `W.sync`) takes a plot away when its building comes, and lays a
+      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. All of it is looks: nothing is saved
+      or pays. It costs about 8 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
+      that nothing in `lot.js` stands in the way. The flat sheets lie by depth offset, over the paving and under `M.blob`.
     - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its
       colliders, the Ridge Circuit oval, sea, houses (gable roofs) and trees, and Motor Valley, a second district
       south-west of the main road (x < -110, z > 84) with its arch, toll road and six big buildings. The garage lot
@@ -93,7 +100,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     - `race.js`: checkpoint time trials with a countdown, gates and a ghost of your best lap.
     - `audio.js`: engine, sound effects (including a coin that rises in pitch with the combo, a fanfare, gift and
       lucky jingles) and the music, all made in code: three short loops written as note lists (`A.LOOPS`), two that
-      take turns in the garage and a quicker one while you drive (`A.drive`), changing over only on a bar line.
+      take turns in the garage and a quicker one while you drive (`A.drive`), changing over only on a bar line. It all goes through the shared mixer
+      (`T.mix`, `_docs/site/tycoon.md`).
     - `looks.js`: the 14 looks (5 outfits, 5 pets, 4 garage colours), the items of `../shop/catalog/gearhead.js`,
       not on sale yet. Ridge Finisher Garage means "finished the Ridge Circuit", so it is in no drop (`hid`) and
       shows only to a player who had earned it. Fetched only for a player who may see them (Looks under Tycoon
@@ -127,7 +135,36 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     Both had washed the palette out to pastel.
   - Most surfaces use `MeshToonMaterial` with a 3-step gradient (`M.toon`/`M.std`). Metal, glass and car paint stay
     standard materials, with a little emissive so paint pops.
-  - Lighting is a warm sun plus a sky/grass hemisphere. The sky runs deep blue to cyan to a warm horizon.
+  - Lighting is a warm sun plus a sky/ground hemisphere. The ground half is a rose (`0xe6c2d2`), the light off sunlit
+    paving: with grass green there, shaded yellow walls and white ceilings went a muddy olive. The sky runs deep blue
+    to cyan to a warm horizon.
+  - Everything touches the ground (25 December 2026). `M.blob` is the soft plum shadow under people and cars (`long`: the
+    shape of a car). Lot paint, roads and floors lie over the height it is drawn at, so its depth counts as 25 cm nearer
+    (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
+    per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
+    darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - The business's own buildings: `walls()` puts up the walls and `dress()` gives each a stone foot, a band along the top, posts
+    and framed windows, in a paler shade of its own colour; `roofPlane()` makes a flat roof with a raised edge and vents. Give
+    `walls` the sides to leave out (`'s'`, `'ew'`) rather than removing walls afterwards: their trim would stay behind.
+  - A person is one draw (`whole` in `models.js`). The torso, head and limbs in `userData.parts` are posed as ever, but they are
+    bones: the shapes under them are folded into one skinned mesh at the end of `M.person`, with each part's colour and glow
+    painted on its points, so everything a person wears must be added before that. Anything added later (cup, phone) hangs from a
+    limb's `children[0]`. People who look alike share the shape. Take one away with `M.drop`, never just `remove`, or its shape
+    and bones stay on the graphics card. In the late game this took the busiest view from about 1,000 draw calls to 450.
+  - Houses (`house()` in `world.js`) get their depth from parts that stand out from the wall or sit in it: stone foot, corner
+    boards, eaves, gable boards, framed windows with sills and shutters, a door with a step and a small roof. Mark parts too
+    small to need a shadow of their own `userData.fine`; `M.bake` keeps them in one mesh that throws none, so all the houses
+    together are still a handful of draw calls. Their doorsteps are in `W.floors`. A tree's top is one shape with its shades of green painted
+    on (`crown`); if you make it bigger, make its ball in `crowns` bigger too, or the camera goes through the leaves.
+  - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
+    The lot's sheet (`lotPaint` in `world.js`) is drawn as masks, not colours: red is white paint, green yellow paint, both
+    together the dark of a hazard stripe, blue the asphalt (a little less blue is an oil stain). Draw new paint with
+    `put('lighter', WHITE)` or `YELLOW`.
+  - Shadows: the sun's shadow map covers 48 m each way, 24 m ahead of the camera, and moves in whole dots (`sunOver`), or
+    shadow edges crawl as you walk. `M.toon` does not ask it about faces turned away from the sun: that made stripes.
+  - Floors: `slab(g, w, d, y, ...)` takes the height of its TOP and lists it in `W.floors`. `W.floorAt(x, z)` is the
+    height you stand at (0 outside), `W.stand(o, x, z, dt)` the same eased over a step. People, customers' cars, your
+    car and the cars on show all use it, so a new floor made with `slab` needs nothing else.
   - The lot is peach tiles with a plum asphalt forecourt and parking court painted over the garage's working area.
     Roads are plum with yellow dashes. Both use `polygonOffset`, so they never flicker into the grass beneath on a
     coarse depth buffer. Buildings, houses, trees (some pink blossom), signs and cars use a saturated candy palette.
@@ -280,15 +317,18 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
 - **Easy start and the HUD.**
   - A glowing chevron trail on the ground and the arrow chip (`#guide`, inside the box, on the line it is about)
     lead to whatever the objective needs. The arrow only goes to a pad you can pay for (`padPlace`): when the rest
-    of the money lies in the register it goes there, in the first minutes to a car you can fix ("Waiting area, $650:
-    fix cars, $280 to go"), and otherwise nowhere. For selling it goes to the buyer waiting at a car, not to the
+    of the money lies in the register it goes there (🪙), in the first minutes to a car you can fix (🔧;
+    `fixBay`: the one you stand at, else one you began, else the nearest), and otherwise
+    nowhere. For selling it goes to the buyer waiting at a car, not to the
     dealer desk (`sellPlace`).
 
     **The words and the arrow never name two different things**: when the objective is about a place, both do;
-    otherwise `core.aim()` picks the pad for both, and the box's second line says why it is that one: "Costs $45K,
-    $33K to go", "First: Waiting area, $650" (something on the way to the goal's pad has to stand first, the
+    otherwise `core.aim()` picks the pad for both, and the box's second line says why it is that one: "Costs $45K",
+    "First: Waiting area, $650" (something on the way to the goal's pad has to stand first, the
     cheapest open one), "Needs reputation level 5. Meanwhile: ..." or, for goals with no pad, "Next: Glass luxury
-    showroom, $900K, ready in 12 min": the next build (`core.nextBuild`: the first you can pay for, else the
+    showroom, $900K". Those words stay the same while you save up; at the right end of the line are the few that change
+    (`nextWords`: "$33K to go", "ready in 12 min" once a mechanic earns it without you, "empty the register", "step on its
+    pad"). It was one sentence that changed its shape every few steps, and wrapped. The next build (`core.nextBuild`: the first you can pay for, else the
     cheapest open one, else the next that waits for a reputation level, else the next Grand Cup) is always named
     with its price, and while you save for it with the time that takes at the present income (`core.timeTo`). The
     arrow goes there once you can pay. A race is only a suggestion: it has the arrow while there is no pad you can
@@ -537,6 +577,11 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     set.
   - Upright, the opening camera sits further back (14.5 m) so the first pad's price card is in view, and the race
     clock sits below the Register chip.
+  - **Pictures and text on a computer.** The little pictures are drawn (`../tycoon-icons.js`, notes in
+    `_docs/site/tycoon-icons.md`): the texts hold emoji and `pic()` in `game.js` swaps them. With a mouse and 1100 × 600 or
+    more, the HUD text is 16 px (the menu buttons from 1400 px wide; the marks on the ad button are smaller), the cards are
+    a fifth larger (`zoom`), and the goal box leaves the middle for a wider place when the menu buttons leave it under 440 px.
+    "+$" at one place adds up while the last one is still low (`pay`); all pops have a dark edge and stay on the screen.
   - Checked upright from 412 x 785 down to 320 x 460 (what Safari leaves of an iPhone SE) and sideways from 932 x 382
     down to 568 x 268 with nothing overlapping, on foot and driving (the Reset button sits a little higher so it
     clears Gas). "Sideways" is wider than high and at most 500 px high, never the height alone. The panel's tabs wrap

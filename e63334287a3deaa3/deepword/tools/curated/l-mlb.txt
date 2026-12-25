@@ -287,6 +287,15 @@ cubs|chicago
 orioles|oriels
 St. Louis Browns|browns
 athletics|las vegas
+cubs|cubz
+braves|braves atlanta|atl braves
+phillies|philly phillies
+padres|padras san diego
+orioles|orioals|orielles
+twins|mn twins
+royals|royles
+brewers|bruers
+rays|raes
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)

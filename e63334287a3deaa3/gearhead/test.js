@@ -884,7 +884,26 @@ test('next step: the arrow only leads to the goal\'s own pad or one on the way t
   c = mk(); buildAll(c, 'staff'); c.S.obj = at('ridge'); assert.strictEqual(c.aim().why, 'first');
   c.S.obj = at('train'); c.S.cash = 0; let a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === false && a0.pad === 'valet', JSON.stringify(a0)); c.S.cash = 1e5; a0 = c.aim(); assert.ok(a0.why === 'next' && a0.ready === true);
   c.S.obj = at('aurora'); c.S.cash = 1e9; assert.strictEqual(c.aim().pad, c.nextGoal().id, 'the pad the bar names');
-  ['Costs {m}: step on its pad', 'Costs {m}, ready in {t}', 'Costs {m}, {l} to go', 'First: {p}, {m}', 'First: {p}, {m}, ready in {t}', 'Next: {p}, {m}', 'Next: {p}, {m}, ready in {t}', 'Next: {p}, {m}, {l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+  ['Costs {m}', 'First: {p}, {m}', 'Next: {p}, {m}', 'step on its pad', 'empty the register', 'ready in {t}', '{l} to go', 'Next: {p}, {m}, at reputation level {n}', 'Needs reputation level {n}, then {m}'].forEach(k => { assert.ok(src('js/game.js').includes("'" + k + "'"), k); assert.ok(spanish[k], 'no Spanish: ' + k); });
+});
+
+test('goal box: the name and price of the next building stay put while you save up; only the few words at the end change', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function nextWords() {'), code = g.slice(i, g.indexOf('  function goalBox(goal) {', i)), PAD = Object.fromEntries(D.PADS.map(p => [p.id, p]));
+  const tr = (t, v) => t.replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? v[k] : m)), c = mk(); let aim = c.aim();
+  const soon = g.split('\n').find(l => l.startsWith('  function soon(s)')), say = new Function('core', 'S', 'PAD', 'D', 'tr', 'money', 'box', 'var aim = box.aim;' + soon + code + 'return nextWords();'), w = () => say(c, c.S, PAD, D, tr, n => '$' + Math.round(n), { aim });
+  const id = aim.pad, cost = c.padCost(id), seen = new Set(), st = [];
+  for (const [cash, till] of [[0, 0], [cost / 2, 0], [cost / 2, cost], [cost, 0]]) { c.S.cash = cash; c.S.till = till; const q = w(); seen.add(q.tx); st.push(q.st); assert.ok(q.st.length <= 20, 'too long for the end of the line: ' + q.st); assert.strictEqual(!!q.can, cash >= cost); }
+  assert.strictEqual(seen.size, 1, [...seen].join(' / ')); assert.deepStrictEqual(st, ['$' + cost + ' to go', '$' + Math.round(cost / 2) + ' to go', 'empty the register', 'step on its pad']);
+  c.S.cash = 0; c.S.till = 0; c.S.staff.mechanic = 1; c.timeTo = () => 50; assert.strictEqual(w().st, 'ready in 50 s', 'with a mechanic it comes in by itself: say when'); c.timeTo = () => Infinity; assert.strictEqual(w().st, '$' + cost + ' to go');
+  aim = null; assert.strictEqual(w().pct, 1);
+});
+
+test('goal box: the tick goes on the goal you finished, not on the race that was only suggested', () => {
+  const g = src('js/game.js'), i = g.indexOf('  function drawObjectives(won) {'), code = g.slice(i, g.indexOf('\n  }\n', i) + 4), el = { objList: {}, obj: {} };
+  const draw = new Function('core', 'D', 'S', '$', 'money', 'carsOf', 'esc', 'goalText', 'tr', code + 'return drawObjectives;');
+  const c = mk(); buildAll(c, 'expand'); c.S.obj = D.OBJECTIVES.findIndex(o => o.id === 'sprint'); c.ev = []; for (let k = 0; k < 15; k++) c.step(0.1); const e = c.ev.filter(q => q.t === 'obj')[0]; assert.strictEqual(e && e.id, 'expand');
+  draw(c, D, c.S, id => el[id], n => '$' + n, () => '', x => x, o => o.text, x => x)(e); assert.ok(el.objList.innerHTML.includes('Build the garage expansion') && el.objList.innerHTML.includes('+$' + e.cash), el.objList.innerHTML);
+  assert.ok(/function objDone\(e\) \{\s*drawObjectives\(e\);/.test(g));
 });
 
 test('a new company is worth it at x2, or at x1.5 once the next building is hours away; it does not come and go with every sale', () => {
@@ -1371,9 +1390,9 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     w.window = w.self = w; vm.createContext(w);
     ['../../lib/three/r187/three.min.js', '../modelkit.js', '../carkit.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     w.GH = { DATA: D, money: n => '$' + n };
-    ['js/wrecks.js', 'js/models.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
+    ['js/wrecks.js', 'js/models.js', 'js/lot.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     const world = w.GH.World(new w.THREE.Scene(), quality || 'medium');
-    return { W: world, L: world.L, GH: w.GH };
+    return { W: world, L: world.L, GH: w.GH, THREE: w.THREE };
   }
   // a new business with the pads up to (not including) `id` built, the town drawn for it
   const next = (c, id) => { const p = D.PADS.concat(D.CUP).find(q => q.id === id); c.S.cash = c.padCost(id) * 2; if (p.lvl) c.S.rep = Math.max(c.S.rep, D.REP_LEVELS[p.lvl - 1]); return c.buy(id); };
@@ -1397,6 +1416,51 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     return out;
   }
   const JOBS_DROPS = require('./js/jobs.js').DROPS;
+  // ---- the lot (js/lot.js): lawns, trees, beds, junk, and the staked plots of what is still to come
+  const inBox = (x, z, b, r) => x > b[0] - r && x < b[2] + r && z > b[1] - r && z < b[3] + r;
+  test('lot: everything on it is clear of pads, gift boxes, cars and the places helpers stand', () => {
+    const t = town(), { L } = t, G = t.GH.LotPlan, c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c);
+    const solid = G.TREES.map(q => [q[0] - 0.4, q[1] - 0.4, q[0] + 0.4, q[1] + 0.4]).concat(G.HEDGES, G.BENCHES.map(q => [q[0] - 1, q[1] - 1, q[0] + 1, q[1] + 1]), G.TABLES.map(q => [q[0] - 1.1, q[1] - 1, q[0] + 1.1, q[1] + 1]),
+      [].concat(G.JUNK.tires, G.JUNK.drums, G.JUNK.pallets, G.JUNK.crates).map(q => [q[0] - 0.65, q[1] - 0.65, q[0] + 0.65, q[1] + 0.65])), beds = G.BEDS.map(b => [b[0] - b[2] / 2, b[1] - b[3] / 2, b[0] + b[2] / 2, b[1] + b[3] / 2]);
+    const spots = Object.values(L.PADPOS).map(p => [p[0], p[1], 2.2]).concat(L.GIFTS.map(p => [p.x, p.z, 1.6]), L.QUEUE.concat(L.BAYS, L.DISP.slice(0, 10), L.EXIT, L.ENTRY, [L.HOMECAR, L.SPAWN, L.REGPAD]).map(p => [p.x, p.z, 2.6]), places(c, t).filter(p => Math.abs(p.x) < 72 && p.z > -48 && p.z < 38).map(p => [p.x, p.z, 1.2]));
+    for (const s of spots) for (const b of solid) assert.ok(!inBox(s[0], s[1], b, s[2]), 'something stands on ' + s.slice(0, 2) + ': ' + b.map(v => +v.toFixed(1)));
+    for (const s of spots.slice(0, Object.keys(L.PADPOS).length)) for (const b of beds) assert.ok(!inBox(s[0], s[1], b, 1.5), 'a flower bed on the pad at ' + s);
+    // no tree, hedge, bench or bed inside a building, on the asphalt or off the lot
+    const built = G.PLOTS.map(p => p.slice(1, 5));
+    for (const b of solid.concat(beds)) { for (const p of built) assert.ok(b[2] <= p[0] || b[0] >= p[2] || b[3] <= p[1] || b[1] >= p[3], 'in the way of a building: ' + b); assert.ok(b[0] > -68 && b[2] < 68 && b[1] > -44 && b[3] < 34, 'off the lot: ' + b); }
+    const asphalt = [[-34.75, -24.55, 33.25, -13.15], [15.75, -14.5, 31.75, 38], [-30.65, -12.45, 17, 12.45]];
+    for (const b of G.LAWNS.concat(solid, beds)) for (const a of asphalt) assert.ok(b[2] <= a[0] || b[0] >= a[2] || b[3] <= a[1] || b[1] >= a[3], 'on the asphalt: ' + b);
+  });
+  test('lot: a plot with its name waits for each building, and goes when the building comes', () => {
+    const t = town(), G = t.GH.LotPlan, c = mk(); t.W.sync(c); const first = G.PLOTS.filter(p => !p[6]).map(p => p[0]);
+    assert.strictEqual(t.W.lot.plots().join(), first.join()); G.PLOTS.forEach(p => assert.ok(D.PADS.some(q => q.id === p[0]), p[0]));
+    for (const p of D.PADS) { next(c, p.id); t.W.sync(c); assert.ok(!t.W.lot.plots().includes(p.id), p.id); if (p.id === 'show') assert.ok(t.W.lot.plots().includes('glass')); }
+    assert.strictEqual(t.W.lot.plots().length, 0);
+    assert.strictEqual(t.W.lot.floors().sort().join(), Object.keys(G.FLOORS).filter(k => k !== 'show').sort().join());   // no building on a lawn has grass for a floor (the glass hall stands over the small showroom)
+    for (const k in G.FLOORS) { const f = G.FLOORS[k], w = new RegExp('walls\\(g, A\\.' + k + '\\[0\\], A\\.' + k + '\\[1\\], (\\d+), (\\d+)').exec(src('js/world.js')); assert.strictEqual([f[2] - f[0], f[3] - f[1]].join('x'), w[1] + 'x' + w[2], 'the floor of ' + k + ' is not the size of its walls'); }
+    const old = mk(); for (const p of D.PADS) next(old, p.id); const t2 = town(); t2.W.sync(old); assert.strictEqual(t2.W.lot.plots().length, 0);   // a finished save opens with none
+  });
+  test('balloons: one the camera is right at does not fill the view', () => {
+    const { W } = town(), c = mk(), b = W.balloons[6].g; W.sync(c);
+    W.update(0.016, c, { x: b.position.x + 1, y: 4, z: b.position.z }); assert.strictEqual(b.visible, false);
+    W.update(0.016, c, { x: b.position.x + 9, y: 4, z: b.position.z }); assert.strictEqual(b.visible, true);
+  });
+  test('lot: no lamp post stands on a road or in the driveway', () => {
+    const { W, L } = town(); W.solids().circles.filter(q => q.r === 0.25).forEach(q => assert.ok(!W.isRoad(q.x, q.z), 'lamp at ' + q.x + ',' + q.z));
+    for (let z = 30; z <= 44; z += 0.5) for (const x of [18, 20, 22, 24, 26, 28, 30]) assert.ok(!W.collide(x, z, 1.3).hit, 'the driveway is blocked at ' + x + ',' + z); void L;
+  });
+  // The arrow used to say "go to the first bay" also while you stood at the car in the second one, half done
+  test('arrow: with a car to fix it stays with the one you are at, then the one you began, then the nearest', () => {
+    const src = read('js/game.js'), f = src.match(/  function fixBay\(ok\) \{[\s\S]*?\n  \}/)[0], L = town().L, P = { x: 0, z: 0 }; let here = '', bays = [];
+    const fix = new Function('mine', 'L', 'P', 'core', f + '; return fixBay;')(() => here, L, P, { bayList: () => bays.map((b, i) => Object.assign({ i }, b)) });
+    const go = (at, list, ok) => { P.x = L.BAYS[at].x; P.z = L.BAYS[at].z + 3; bays = list; const b = fix(ok || (() => true)); return b ? b.i : -1; };
+    here = 'bay:1'; assert.strictEqual(go(1, [{ cust: { me: 5 } }, { cust: {} }]), 1);               // the one you stand at
+    here = ''; assert.strictEqual(go(2, [{ cust: {} }, { cust: { me: 1 } }, { cust: {} }]), 1);        // the one you began
+    assert.strictEqual(go(2, [{ cust: {} }, { cust: {} }, { cust: {} }]), 2);                          // the nearest
+    assert.strictEqual(go(0, [{ cust: {}, staffed: true }, { cust: null }, { cust: {} }], b => !b.staffed), 2);   // not a mechanic's, not an empty one
+    assert.strictEqual(go(0, [{ cust: null }]), -1);
+    assert.ok(!/bayList\(\)\.filter\(function \(x\) \{ return x\.cust/.test(src));
+  });
   test('cars: the desk of the showroom is solid, in the small one and the big one', () => { for (const last of ['show', 'glass']) { const t = town(), c = mk(); for (const p of D.PADS) { next(c, p.id); if (p.id === last) break; } t.W.sync(c); assert.ok(t.W.collide(t.L.DESK.x, t.L.DESK.z, t.L.BODY).hit, last); assert.ok(!t.W.collide(t.L.DESK.x, t.L.DESK.z + 1.5, t.L.BODY).hit); } });
   test('cars: a car you call stands clear from bumper to bumper, with room to drive off and for the camera behind it', () => {
     const t = town(), { W, L } = t, c = mk(); W.sync(c); const bad = []; let n = 0, far = 0;
@@ -1445,6 +1509,44 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     const t = town(), c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c); assert.strictEqual(c.builtCount(), D.PADS.length);
     // the estate: its pad stands clear of the rock, on the road that ends there, with the lift's doors in front of it
     const e = L.PADPOS.estate, k = L.CLIFF; assert.ok(Math.hypot(e[0] - k.x, e[1] - k.z) > k.r + 4); assert.ok(t.W.isRoad(e[0], e[1])); assert.ok(!t.W.collide(e[0], e[1], 2).hit);
+  });
+
+  test('floors: you, the helpers and the cars stand on every floor, not in it, and on the ground everywhere else', () => {
+    const t = town(), { W, L } = t, c = mk(); W.sync(c);
+    assert.strictEqual(W.floorAt(L.SPAWN.x, L.SPAWN.z), 0); assert.strictEqual(W.floorAt(L.BAYS[0].x, L.BAYS[0].z), 0.1); assert.strictEqual(W.floorAt(44, -6), 0, 'no floor in a showroom that is not built');
+    assert.strictEqual(W.floorAt(L.BAYS[5].x, L.BAYS[5].z), 0, 'nor in a bay that is not');
+    D.PADS.forEach(p => next(c, p.id)); W.sync(c);
+    [[L.DISP[0], 0.12], [L.DISP[9], 0.12], [L.RESTO, 0.12], [L.STUDIO, 0.12], [L.BREAK, 0.1], [L.BAYS[5], 0.1], [{ x: -52, z: 12 }, 0.12], [{ x: 195, z: 12 }, 0.145], [L.SPAWN, 0], [{ x: 0, z: 48 }, 0]].forEach(([p, y]) => assert.ok(Math.abs(W.floorAt(p.x, p.z) - y) < 1e-9, JSON.stringify(p) + ' ' + W.floorAt(p.x, p.z)));
+    // the top of each listed floor is where its shape's top is
+    const V = new t.THREE.Vector3(), ray = new t.THREE.Raycaster(), ms = []; W.scene.updateMatrixWorld(true); W.scene.traverse(o => { if (o.isMesh && !o.userData.blob) ms.push(o); });
+    [L.DISP[0], L.RESTO, { x: -52, z: 12 }].forEach(p => { ray.set(V.set(p.x + 1.3, 1, p.z + 1.7), new t.THREE.Vector3(0, -1, 0)); const h = ray.intersectObjects(ms, false)[0]; assert.ok(h && Math.abs(h.point.y - 0.12) < 0.005, JSON.stringify(p) + ' ' + (h && h.point.y)); });
+    const o = {}; W.stand(o, 0, 48); assert.strictEqual(o.floor, 0); W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(o.floor > 0 && o.floor < 0.06, 'a step up, not a jump'); for (let i = 0; i < 40; i++) W.stand(o, L.DISP[0].x, L.DISP[0].z, 1 / 60); assert.ok(Math.abs(o.floor - 0.12) < 0.001);
+  });
+
+  test('buildings: no tree or planter stands in one, the wash stays open at both ends, and trim throws no shadow', () => {
+    const { W, L, THREE: T } = town(), c = mk(); W.sync(c); D.PADS.concat(D.CUP).forEach(p => next(c, p.id)); W.sync(c); for (let i = 0; i < 80; i++) W.update(0.05, c); W.scene.updateMatrixWorld(true);
+    const roofs = W.roofs.map(r => [r, new T.Box3().setFromObject(r)]); assert.ok(roofs.length >= 8);
+    W.leaves().forEach(([x, , z]) => roofs.forEach(([, b]) => assert.ok(!(x > b.min.x && x < b.max.x && z > b.min.z && z < b.max.z), 'a tree at ' + [x, z].map(Math.round) + ' stands in a building')));
+    // a car's width through the middle of the wash, from end to end, brushes aside
+    const ray = new T.Raycaster(new T.Vector3(24, 3.9, -35), new T.Vector3(1, 0, 0), 0, 28), wash = []; W.structs.wash.g.traverse(o => { if (o.isMesh && !W.brushes.includes(o) && o !== W.washCar && !W.roofs.includes(o)) wash.push(o); });
+    [-36.4, -35, -33.6].forEach(z => { ray.ray.origin.z = z; assert.strictEqual(ray.intersectObjects(wash, false).length, 0, 'something in the way at z ' + z); });
+    let trim = 0; W.scene.traverse(o => { if (o.userData.fine) { trim++; assert.ok(!o.castShadow); } }); assert.ok(trim < 60, 'loose trim that was not folded: ' + trim);
+  });
+  test('people: each is one shape that follows its own parts, whatever they wear, and it is freed after they go', () => {
+    const { GH: G, THREE: T } = town(), M = G.models, V = new T.Vector3();
+    const solid = g => { const l = []; g.traverse(o => { if (o.isMesh && !o.userData.blob && !o.userData.ghost) l.push(o); }); return l; };
+    ['player', 'mechanic', 'sales', 'restorer', 'factory', 'buyer', 'visitor', 'cashier', 'valet', 'detailer', 'foreman'].forEach(k => {
+      const g = M.person(k, 7), sk = g.userData.whole, a = sk.geometry.attributes; assert.strictEqual(solid(g).length, 1, k + ' is drawn in more than one piece');
+      assert.ok(sk.geometry.index.count / 3 < 6000, k); Object.keys(a).forEach(n => assert.strictEqual(a[n].count, a.position.count, n));
+      // raise the left leg: its points move with it, the head's stay
+      const at = b => { g.updateMatrixWorld(true); const y = []; for (let i = 0; i < a.position.count; i++) if (a.skinIndex.getX(i) === b) y.push(V.fromBufferAttribute(a.position, i).applyMatrix4(sk.skeleton.bones[b].matrixWorld).z); return Math.max(...y); };
+      const leg = at(3), head = at(2); g.userData.parts.ll.rotation.x = -1.45; assert.ok(at(3) > leg + 0.4, k + ': the leg stays down'); assert.ok(Math.abs(at(2) - head) < 1e-6);
+      ['sit', 'nap', 'phone', 'coffee', 'lean', null].forEach(p => { M.animatePerson(g, 1, 1, false); M.posePerson(g, p, 1); });   // (a cup and a phone still have a hand to hang from)
+    });
+    const a = M.person('visitor', 3), b = M.person('visitor', 3), geo = a.userData.whole.geometry; assert.strictEqual(b.userData.whole.geometry, geo, 'two alike share a shape');
+    let gone = 0; geo.addEventListener('dispose', () => gone++); M.drop(a); M.drop(a); assert.strictEqual(gone, 0, 'still worn by the other'); M.drop(b);
+    for (let i = 0; i < 60; i++) M.drop(M.person('buyer', i)); assert.strictEqual(gone, 1, 'freed once, when newer ones need the room');
+    assert.ok(/M\.drop\(q\.g\)/.test(src('js/cars.js')), 'someone who leaves the lot is freed');
   });
 
   // ---------- the arrow
@@ -1640,6 +1742,16 @@ test('sideways means wider than high; the smallest phones get one line of tabs a
   assert.ok(/@media \(orientation:landscape\) and \(max-height:300px\)\{\s*#panel:not\(\.look\) #tabs\{flex-wrap:nowrap/.test(h));
   assert.ok(/#title \.hero\{[^}]*overflow:hidden;flex:none/.test(h), 'a card taller than the screen scrolls: it must not squeeze the words out of its banner');
   assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
+});
+
+test('every little picture in the texts is one of the drawn set; money at one place adds up while the last of it is still low', () => {
+  const fs = require('fs'), T = require('../tycoon-icons.js'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/barnview.js', 'js/jobs.js', 'js/race.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = [...new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)))];
+  assert.ok(used.length > 10, used.length + ' found'); assert.deepStrictEqual(used.filter(e => !T.has(e)), []);
+  const m = g.match(/\n  function pay\(amt[\s\S]*?\n  \}\n/)[0], floats = [];
+  const pay = new Function('floats', 'money', 'pic', 'esc', 'floatText', m + 'return pay;')(floats, n => '$' + n, x => x, x => x, (tx, x, y, z) => floats.push({ el: { innerHTML: tx }, x, z, t: 0 }));
+  pay(5, 1, 2, 3, true); floats[0].t = 0.5; pay(7, 1, 2, 3, true); pay(1, 9, 2, 3, true); assert.strictEqual(floats.length, 2); assert.strictEqual(floats[0].el.innerHTML, '+$12'); assert.ok(floats[0].t < 0.2);
+  floats[0].t = 0.9; pay(3, 1, 2, 3, true); assert.strictEqual(floats.length, 3); assert.strictEqual(floats[2].el.innerHTML, '+$3', 'the first has risen: a new one');
 });
 
 console.log(pass + ' passed, ' + fail + ' failed');

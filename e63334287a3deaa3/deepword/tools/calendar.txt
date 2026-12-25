@@ -835,7 +835,7 @@
   2378 science | Name a museum about science, nature, space or technology, or a place to look at the stars
   893 animals | Name a kind of deer or antelope
   1939 pop | Name a comic book or graphic novel
-  1508 food | Name a food or treat made with cookies, brownies or cookie dough
+  1508 food | Name a treat with pieces of cookie, brownie or cookie dough in it
   2769 life | Name somewhere a school might go on a field trip
 
 2027-01-24 Sun
@@ -1042,7 +1042,7 @@
   529 food | Name a sour food or drink
   2605 sports | Name a stadium in the United States where football or soccer is played
   2176 science | Name something cold
-  1030 geo | Name a place with gold, silver, iron, diamond or another metal or gem in its name
+  1030 geo | Name a place with a metal or gem in its name, like Golden Gate or Pearl Harbor
   1950 pop | Name an author who writes books for kids or teenagers
   2879 life | Name something you tie
   104 animals | Name a bird that starts with P
@@ -1059,7 +1059,7 @@
   1633* food | Name a chocolate or candy you'd find in a Valentine's box
 
 2027-02-15 Mon | Presidents' Day
-  1170 geo | Name a city or town in South Korea
+  1170 geo | Name a city, town or district in South Korea
   799 words | Name a word that starts with PR
   2342 science | Name something people use to stick or hold two things together
   1397 animals | Name an animal whose name ends in L
@@ -1354,7 +1354,7 @@
   2331 science | Name a powder, or something that comes as a powder
   1132 geo | Name a Native American tribe or nation
   307 life | Name a school subject
-  1496 food | Name a place famous for burgers or fried chicken
+  1496 food | Name a restaurant known for burgers or fried chicken
   1799 words | Name a word with a double N (like FUNNY)
   618 sports | Name a club that has played in Spain's La Liga
 
@@ -2034,7 +2034,7 @@
   1624 food | Name a comfort food
   2891 life | Name something people forget to do or bring
   494 animals | Name a fish
-  866 geo | Name a country or territory in Oceania
+  866 geo | Name a country, territory or island in Oceania
   1940 pop | Name a comic strip from the newspaper
   450 science | Name a part of the body you have exactly two of
 
@@ -2081,7 +2081,7 @@
 2027-05-28 Fri
   1719 food | Name a fruit with a big pit or stone in the middle
   2683 sports | Name a game of tag, or a chasing game
-  1963 pop | Name a movie with "night" or "day" in its title
+  1963 pop | Name a movie with "night", "day" or another time word in its title (like tomorrow or midnight)
   180 words | Name a word with a double E
   438 animals | Name a crustacean (crabs, shrimps and their relatives)
   334 geo | Name a city in Japan
@@ -2269,7 +2269,7 @@
   2247 science | Name something with gears
 
 2027-06-16 Wed
-  2329 science | Name a rock, gem or mineral that ends in -STONE or has a color in its name
+  2329 science | Name a rock or gem that ends in -STONE, or is named after a color
   1493 food | Name a brand of ketchup, sauce, spread or dressing
   282 sports | Name an NBA team
   547 pop | Name a famous movie with a number in its title
@@ -2562,7 +2562,7 @@
   2784 life | Name something you'd see on a theater stage
   2461 sports | Name an NFL running back
   1367 animals | Name an animal with whiskers
-  1175 geo | Name a city or town in Egypt
+  1175 geo | Name a city, town or district in Egypt
   1662 food | Name something you eat that has seeds, pips or a pit
   2096 pop | Name a cartoon character whose name starts with P (not counting The)
   959 science | Name a houseplant or a succulent
@@ -3263,7 +3263,7 @@
   890 animals | Name an animal that flies or glides but is not a bird
   2654 sports | Name a sports team, from any league or school, named after a cat (lions and tigers count)
   584 pop | Name a type (genre) of video game
-  3000 life | Name a brand or company with red in its logo
+  3000 life | Name a brand or company known for a red logo
   1547* food | Name something made with pumpkin or squash
   726 words | Name a word with END hiding inside it (like frIEND)
   2290* science | Name a sign of fall in nature: something that changes, falls, grows or happens in autumn
@@ -3452,7 +3452,7 @@
   761 words | Name a word that ends in -ward
   2035 pop | Name a rock or metal band
   13 geo | Name a city in Texas
-  2612 sports | Name a marathon or road race
+  2612 sports | Name a marathon or another running race
   1267 animals | Name a prehistoric creature that swam or flew
   2390 science | Name a Black scientist, inventor, doctor, engineer, pilot or astronaut
   2968 life | Name a Spanish or Latin American last name (like Garcia)
@@ -3712,7 +3712,7 @@
   1342 animals | Name an animal that uses camouflage to hide
   670 life | Name a job that ends in -er
   393 geo | Name a city that starts with L
-  2593 sports | Name a football team that is not an NFL team or a college team
+  2593 sports | Name an American or Canadian football team that isn't in the NFL or at a college
   1601 food | Name a flavor of chips
   1747 words | Name a word with CAR hiding inside it (like sCARf)
   2266 science | Name a part of a phone, or something on its screen
@@ -3830,7 +3830,7 @@
 
 2027-11-19 Fri
   1023 geo | Name a town or city with "Beach" in its name
-  2005 pop | Name a song with "dance", "party" or "music" in its title
+  2005 pop | Name a song with a music or dancing word in its title (like dance, party, rock or song)
   1435 animals | Name an animal that can hold its breath for a long time
   985 life | Name something that spins
   147 food | Name a food that is yellow
@@ -3873,7 +3873,7 @@
   2025 pop | Name a famous album
   755 words | Name a word that ends in -ive
   1556 food | Name a food or dish made with tomatoes
-  868 geo | Name a capital city in North, Central or South America
+  868 geo | Name the capital of a country, state or province in North, Central or South America
   2220 science | Name a science word that starts with S
   2848 life | Name something you'd see at a concert
   1421 animals | Name an animal with "dog" or "cat" in its name

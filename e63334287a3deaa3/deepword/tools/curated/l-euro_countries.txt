@@ -76,3 +76,12 @@ croatia|hrvatska
 finland|suomi
 estonia|eesti
 lithuania|lietuva
+france|frans
+italy|itly
+spain|spane
+greece|grees
+portugal|portagul
+austria|ostria
+croatia|kroatia
+cyprus|syprus
+slovenia|slovania

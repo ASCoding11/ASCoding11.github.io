@@ -1,5 +1,5 @@
 list: y_film_nightday
-# Name a movie with "night" or "day" in its title
+# Name a movie with "night", "day" or another time word in its title (like tomorrow or midnight)
 
 [said]
 Night at the Museum
@@ -27,6 +27,20 @@ A Hard Day's Night
 Daddy Day Care
 Midnight in Paris
 Roman Holiday
+Saturday Night Fever
+Training Day
+Date Night
+Night of the Living Dead
+The Dark Knight
+Friday the 13th
+Happy Death Day
+--- 30
+Game Night
+500 Days of Summer
+Friday
+tomorrowland
+mothers day
+fright night
 
 [gem]
 It Happened One Night
@@ -42,7 +56,7 @@ Day of the Dead
 30 Days of Night
 Training Day
 End of Days
-Terminator 2: Judgment Day|judgment day|t2 judgment day
+Terminator 2: Judgment Day|judgment day|t2 judgment day|terminator 2|terminator judgment day
 Dog Day Afternoon
 Days of Wine and Roses
 Daylight
@@ -133,7 +147,7 @@ Starry Starry Night
 Night Fishing
 Prom Night
 Hell Night
-A Nightmare on Elm Street|nightmare on elm street
+A Nightmare on Elm Street|nightmare on elm street|nightmare on elm st|nightmare on elms street
 A Nightmare on Elm Street 2: Freddy's Revenge|freddys revenge
 A Nightmare on Elm Street 3: Dream Warriors|dream warriors
 A Nightmare on Elm Street 4: The Dream Master|the dream master
@@ -147,13 +161,13 @@ Midnight Mary
 Midnight in the Switchgrass
 Midnight Family
 A Knight's Tale|knights tale
-The Dark Knight|dark knight
-The Dark Knight Rises|dark knight rises
+The Dark Knight|dark knight|batman the dark knight|dark night|the dark night|batman dark knight
+The Dark Knight Rises|dark knight rises|dark night rises|batman the dark knight rises
 Batman: The Dark Knight Returns|the dark knight returns
 First Knight
 Black Knight
 The Green Knight|green knight
-Transformers: The Last Knight|the last knight
+Transformers: The Last Knight|the last knight|transformers last knight|transformers 5
 Knightriders
 Knight Moves
 Knights of the Round Table
@@ -179,3 +193,49 @@ Tuesdays with Morrie
 Wednesday's Child|wednesdays child
 Holiday in Handcuffs
 Tonight You're Mine|tonight youre mine
+Violent Night
+Silent Night, Deadly Night
+The Night House
+It Comes at Night
+The Night Comes for Us
+The Night Eats the World
+Midnight Meat Train
+Moms' Night Out
+Nightwatching
+Nights and Weekends
+The Day Shall Come
+The Daydreamer|daydreamer
+The Nightingale|nightingale
+Batman: Gotham Knight|gotham knight
+Dawn of the Dead
+From Dusk Till Dawn|dusk till dawn|from dusk to dawn
+Good Morning, Vietnam
+The Chronicles of Narnia: The Voyage of the Dawn Treader|voyage of the dawn treader|dawn treader
+New Year's Eve
+The Twilight Saga Eclipse|twilight eclipse|eclipse
+The Twilight Saga Breaking Dawn – Part 1|breaking dawn|twilight breaking dawn|breaking dawn part 1|twilight breaking dawn part 1
+The 6th Day|the sixth day
+The Twilight Saga New Moon|twilight new moon|new moon
+Happy Death Day 2U|happy death day 2
+How to Lose a Guy in 10 Days|how to lose a guy in ten days
+Alexander and the Terrible, Horrible, No Good, Very Bad Day|alexander and the terrible|terrible horrible no good very bad day|very bad day|alexander and the horrible day|alexander movie
+Thirteen Days|13 days
+Night at the Museum|night at museum
+The Nightmare Before Christmas|nitemare before christmas|the nightmare b4 christmas|nightmare on christmas
+Five Nights at Freddy's|5 nights at freddys
+Five Nights at Freddy's 2|5 nights at freddys 2
+Around the World in 80 Days|around the world in eighty days
+Knight and Day|night and day tom cruise
+Valentine's Day|valentines
+Diary of a Wimpy Kid: Dog Days|wimpy kid dog days
+Twilight|twilite|twightlight
+Spider-Man Brand New Day|brand new day
+Avengers Doomsday|doomsday avengers
+Dawn of the Planet of the Apes|dawn of the apes
+It's Such a Beautiful Day|its a beautiful day
+
+[drop]
+twilight eclipse
+breaking dawn part 1
+breaking dawn
+sixth day

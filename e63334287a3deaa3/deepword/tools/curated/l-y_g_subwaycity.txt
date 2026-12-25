@@ -284,3 +284,18 @@ Riyadh|riyad|riyadth
 Algiers|algeirs
 Santo Domingo|santa domingo
 Honolulu|honalulu
+Washington, D.C.|district|district of columbia
+Chicago|shicago
+Moscow|moskva
+Rome|rom
+Seoul|soul|seol|soel
+Beijing|peking|bayjing|bejeng
+Shanghai|shangi
+Hong Kong|hk
+Mexico City|mexico|ciudad de mexico
+Montreal|montriel
+Athens|ethens
+Singapore|singapur
+Milan|millan|millano|meelan
+Vienna|wien
+Prague|prag|praha

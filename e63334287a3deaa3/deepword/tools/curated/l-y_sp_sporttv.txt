@@ -35,6 +35,41 @@ The League
 Receiver
 Big Shot
 --- 30
+Ninja Warrior
+The Ultimate Fighter
+All or Nothing
+College GameDay
+Good Morning Football
+Pardon the Interruption
+Around the Horn
+30 for 30
+The Pat McAfee Show
+Thursday Night Football
+NFL RedZone
+Beckham
+Ballers
+Untold
+Stick
+America's Sweethearts: Dallas Cowboys Cheerleaders
+All American: Homecoming
+Heated Rivalry
+Chad Powers
+Starting 5
+American Gladiators
+Dude Perfect
+Blue Lock
+Haikyu!!
+The Game
+Match of the Day
+UFC Fight Night
+AEW Dynamite
+Necessary Roughness
+Eastbound and Down
+Undisputed
+Baseball Tonight
+The Herd
+Hockey Night in Canada
+A League of Their Own
 
 [gem]
 Wipeout
@@ -55,7 +90,7 @@ The Prince of Tennis|Prince of Tennis
 Yuri!!! on Ice|Yuri on Ice
 Free!|Free Iwatobi Swim Club
 Blue Lock
-Hajime no Ippo
+Hajime no Ippo|ippo|fighting spirit
 Eyeshield 21
 Major
 Ace of Diamond|Diamond no Ace
@@ -84,7 +119,6 @@ Kickers
 Whistle!
 Giant Killing
 Hungry Heart
-Ippo
 Tiger Mask
 Star of the Giants|Kyojin no Hoshi
 Attack No. 1
@@ -92,23 +126,20 @@ Aim for the Ace
 Dear Boys
 Harukana Receive
 Keppeki Danshi Aoyama-kun
-The Other Guys
 Brockmire
-The Bernie Mac Show
 Eastbound and Down|Eastbound & Down
 The Mighty Ducks
-Kick Buttowski
+Kick Buttowski|kick buttowski suburban daredevil
 Game Shakers
 Clipped
 Friday Night Tykes
-Hard Knocks: In Season
+Hard Knocks: In Season|hard knocks in season with the miami dolphins
 QB1: Beyond the Lights
 Last Chance U: Basketball
 Cheer Squad
 Two-a-Days
 UFC Countdown
-24/7
-HBO 24/7
+24/7|hbo 24 7
 The Jump
 NBA on TNT
 NBA Inside Stuff
@@ -126,8 +157,8 @@ Sunday NFL Countdown
 Pro Football Talk
 The Rich Eisen Show
 The Dan Patrick Show
-The Pat McAfee Show
-Mike and Mike|Mike & Mike
+The Pat McAfee Show|pat mcafee
+Mike and Mike|Mike & Mike|mike and mike in the morning
 Highly Questionable
 Jalen and Jacoby
 Sports Reporters|The Sports Reporters
@@ -136,9 +167,7 @@ Numbers Never Lie
 His and Hers
 SC6
 Speak for Yourself
-Skip and Shannon: Undisputed
 First Things First
-The Herd with Colin Cowherd
 Fox NFL Kickoff
 MLB Tonight
 Quick Pitch
@@ -150,39 +179,36 @@ Hockey Central
 Coach's Corner
 Hockey Wives
 Battle of the Blades
-Road to the NHL Winter Classic
+Road to the NHL Winter Classic|road to the winter classic
 Quest for the Stanley Cup
 Behind the B
 Tennis Channel Live
 Inside the PGA Tour
 Golf Central
-Feherty
+Feherty|feherty live
 The Big Break
 Live from the Masters
 Grand Prix|F1 Grand Prix
 NASCAR Race Hub
 NASCAR Full Speed
 NASCAR RaceDay
-Wind Tunnel
+Wind Tunnel|wind tunnel with dave despain
 Trackside
-WWE NXT
-NXT
-WWE Main Event
+WWE NXT|nxt
+WWE Main Event|main event
 WWE Superstars
 WWE Saturday Night's Main Event|Saturday Night's Main Event
 Monday Night Raw
 WCW Monday Nitro|Nitro
 WCW Thunder
 ECW
-AEW Dynamite
+AEW Dynamite|aew
 AEW Rampage
 AEW Collision
-Impact Wrestling
-TNA Impact
-Ring of Honor Wrestling
+Impact Wrestling|impact|tna impact|tna
 Total Divas
 Total Bellas
-Tough Enough
+Tough Enough|wwe tough enough
 Lucha Underground
 Gorgeous Ladies of Wrestling
 Guts
@@ -217,7 +243,6 @@ Inside Borussia Dortmund
 Captains of the World
 The English Game
 Letterkenny
-Mystery, Alaska
 Club de Cuervos
 Puerta 7
 Maradona: Blessed Dream
@@ -237,7 +262,6 @@ Dallas Cowboys Cheerleaders: Making the Team
 The Kicks
 Free Rein
 Heartland
-Kick Buttowski: Suburban Daredevil
 Speed Racer
 Moto GP
 MotoGP Unlimited
@@ -245,7 +269,6 @@ F1 Academy
 Driven to Win
 IndyCar: 100 Days to Indy|100 Days to Indy
 Hard Knocks: Offseason
-Hard Knocks: In Season with the Miami Dolphins
 All American: Homecoming
 Kingdom
 Warrior
@@ -255,14 +278,12 @@ Football Focus
 Final Score
 World of Sport
 Saint and Greavsie
-Gillette Soccer Saturday
 Super Sunday
 They Think It's All Over
 Fantasy Football League
 Goals on Sunday
 The Premier League Show
-Football Italia
-Gazzetta Football Italia
+Football Italia|gazzetta football italia
 Footballers' Wives
 The Footy Show
 The Front Bar
@@ -289,15 +310,12 @@ College Basketball Live
 SEC Nation
 Marty & McGee
 The Paul Finebaum Show
-GameDay
 UFC Embedded
 UFC Unfiltered
 Dana White's Contender Series
 Bellator MMA Live
 WWE SmackDown
-WWE Legends' House
-Legends' House
-WWE Tough Enough
+WWE Legends' House|legends house
 WWE 24
 WWE Untold
 Ruthless Aggression
@@ -314,18 +332,14 @@ Love All Play
 Prison Playbook
 Kick a Goal
 Exatlón Estados Unidos
-Dude Perfect
+Dude Perfect|dude perfect show|the dude perfect show
 The Strongest Man in History|Strongest Man in History
 Total Wipeout
 Sasuke Vietnam
 Untold: Malice at the Palace
 Untold: Deal with the Devil
 Untold: The Girlfriend Who Didn't Exist
-Quarterback 2
-NFL Hard Knocks
-Hard Knocks: Training Camp
-Friday Night Fights
-ESPN Friday Night Fights
+Friday Night Fights|espn friday night fights
 Tuesday Night Fights
 Showtime Championship Boxing
 HBO World Championship Boxing
@@ -335,7 +349,7 @@ Top Rank Boxing
 The Contender Asia
 The Ultimate Fighter Brazil
 UFC Tonight
-UFC Fight Night
+UFC Fight Night|ufc|the ufc
 UFC on Fox
 Strikeforce Challengers
 Bellator
@@ -356,7 +370,6 @@ Diamond Demos
 This Week in Baseball
 NFL Films
 NFL Top 100
-NFL Network Total Access
 Gameday Prime
 Path to the Draft
 NFL Honors
@@ -379,33 +392,25 @@ Hard Knocks: The NFC North
 Saturday Night Football
 College Football Final
 College Football Scoreboard
-SportsCenter AM
-SportsCenter with SVP
-SportsCenter with Scott Van Pelt
-Football Night
 Tim and Sid|Tim & Sid
 Off the Record
 Prime Time Sports
 That's Hockey
 After Hours
-Hometown Hockey
-Rogers Hometown Hockey
+Hometown Hockey|rogers hometown hockey
 Hockey Day in Canada
 NHL on NBC
 NHL on ESPN
 NHL on Sportsnet
-Road to the Winter Classic
 Morning Drive
 Golf Channel Academy
 The Golf Fix
 School of Golf
 Golf in America
-Feherty Live
 NASCAR Tonight
 NASCAR Now
 NASCAR America
 Speed Center
-Wind Tunnel with Dave Despain
 SpeedWeek
 IndyCar 36
 Le Mans: Racing Is Everything
@@ -445,7 +450,6 @@ El Chiringuito de Jugones|El Chiringuito
 Telefoot
 Canal Football Club
 Stade 2
-Tutto il calcio minuto per minuto
 90º Minuto|90 Minuto
 Domenica Sportiva|La Domenica Sportiva
 Sportschau
@@ -466,8 +470,7 @@ Galactik Football
 The Jersey
 Mighty Ducks: The Animated Series
 Wacky Races
-Laff-A-Lympics
-Scooby's All-Star Laff-A-Lympics
+Laff-A-Lympics|scoobys all star laff a lympics
 Fender Bender 500
 Monster Jam
 Roller Jam
@@ -484,13 +487,11 @@ Tuesday Night Titans
 WWF Livewire
 WWF Shotgun Saturday Night
 WWE Velocity
-WWE Heat
-Sunday Night Heat
+WWE Heat|sunday night heat
 WWE Experience
 WWE Bottom Line
 WWE Afterburn
 WWE Tribute to the Troops
-Main Event
 NWA Powerrr
 NWA Pro Wrestling
 New Japan Pro-Wrestling World
@@ -498,15 +499,106 @@ NJPW Strong
 AEW Dark
 AEW Elevation
 Being The Elite
-Impact!
-Xplosion
-TNA Xplosion
+TNA Xplosion|xplosion
 MLW Fusion
 Major League Wrestling
-Ring of Honor
-ROH Wrestling
+Ring of Honor|ring of honor wrestling|roh wrestling|roh
 ECW on Sci Fi
 ECW Hardcore TV
 Miz & Mrs
 WWE Breaking Ground
 WWE Evolve
+Heated Rivalry|heated rivalry show|heated rivals
+Off Campus
+Chad Powers
+America's Sweethearts: Dallas Cowboys Cheerleaders|dcc making the team
+Court of Gold
+SEC Football: Any Given Saturday|any given saturday
+Race: Bubba Wallace|bubba wallace
+Race for the Championship
+Untold: Swamp Kings|swamp kings
+America's Team: The Gambler and His Cowboys|americas team
+The Dynasty: New England Patriots|the dynasty|the patriots dynasty
+Mr. McMahon|mr mcmahon|vince mcmahon documentary
+ManningCast|the manningcast|manning cast
+Peyton's Places
+Eli's Places
+Aaron Rodgers: Enigma|aaron rodgers enigma
+The Stephen A. Smith Show|stephen a smith show
+Undrafted
+NBA on NBC
+Sunday Night Basketball
+Pros vs. Joes|pros versus joes
+MXC|most extreme elimination challenge
+Takeshi's Castle
+Nitro Circus
+SlamBall
+The Bassmasters
+Street Outlaws
+Pinks|pinks all out
+The Crew
+Dare Me
+Tiger
+Hogan Knows Best|hulk hogan knows best
+WAGS|wags la|wags miami
+Basketball Wives
+The Bronx Is Burning
+Ultimate Muscle|kinnikuman
+Baki|baki the grappler|baki hanma
+Birdie Wing
+Umamusume: Pretty Derby|uma musume
+Blue Box
+Medalist
+Hanebado!
+All Out!!
+SportsCenter|espn sportscenter|sportscenter am|sportscenter with scott van pelt|sportscenter with svp
+Quarterback|quarterback 2|quarterback season 2
+Hard Knocks|nfl hard knocks|hard knocks training camp
+Undisputed|skip and shannon undisputed|skip and shannon
+College GameDay|gameday|espn college gameday|cfb gameday
+NFL Total Access|nfl network total access
+The Herd|the herd with colin cowherd
+Football Night in America|football night
+Soccer Saturday|gillette soccer saturday
+Hot Stove League|stove league
+Drive to Survive|formula 1|f1|f1 drive to survive
+WWE Raw|wwe|wrestling
+Hockey Night in Canada|hockey night|saturday night hockey
+First Take|espn first take
+The Last Dance|michael jordan the last dance|the jordan documentary
+Welcome to Wrexham|wrexham
+30 for 30|thirty for thirty|espn 30 for 30
+Beckham|david beckham
+Around the Horn|ath
+Good Morning Football|gmfb
+Sunday Night Football|snf
+Monday Night Football|mnf
+Friday Night Lights|fnl
+Arli$$|arliss
+Starting 5|starting five
+The Mighty Ducks: Game Changers|game changers
+Ted Lasso|lasso
+Friday Night Lights|friday nite lights|friday night lites|friday night life|fri night lights|friday lights
+Cobra Kai|cobra ky|cobra k|cobra kye
+Quarterback|qb
+Drive to Survive|drive and survive|dts|formula one
+The Last Dance|last dance jordan|jordan last dance
+Hard Knocks|hard knox|hard noks
+American Ninja Warrior|american ninja|anw
+Monday Night Football|monday nite football|monday football|mon night football
+Sunday Night Football|sunday nite football|sunday football
+Full Swing|full swing golf
+Last Chance U|last chance university|last chance u football
+First Take|1st take
+Welcome to Wrexham|wrexam
+WWE Raw|raw is war|wwf|wwe monday night raw
+SmackDown|friday night smackdown|friday night smack down|thursday night smackdown
+Inside the NBA|inside nba|inside the nba tnt
+One Tree Hill|1 tree hill
+Cheer|cheer netflix
+Blue Mountain State|blue mountain|bms
+Receiver|reciever netflix
+
+[drop]
+dude perfect show
+stove league

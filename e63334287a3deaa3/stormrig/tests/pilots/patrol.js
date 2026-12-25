@@ -3,7 +3,7 @@
 ['stormCatch','playerDown','beamStart','volley','mastFall','bwUp','bwLast','bwTied','bwDown'].forEach(function(n){SR.on(n,function(a,b){Pil.ev.push(n+'@'+SR.G.time.toFixed(1)+(a&&a.kind?':'+a.kind:'')+(typeof b==='number'?':'+b:''));});});
 var hurtBy={};SR.on('hurt',function(x,h){var k=h&&h.kind||'?';hurtBy[k]=Math.round((hurtBy[k]||0)+x);});Pil.hurt=hurtBy;
 window.__bot=function(dt){dt=dt||Z;var P=SR.G.player,G=SR.G,f={};var g=SR.Hud.goalText||'';if(g!==Pil.g){Pil.g=g;Pil.log.push(G.time.toFixed(1)+' '+g);}
- if(Pil.skip&&G.cine)f.jump=1;if(!P||P.kind!=='bird'||P.dead||G.cine||P.frozen){SR.In.fake=f;return;}
+ Bot.next(f,Pil.skip);if(!P||P.kind!=='bird'||P.dead||G.cine||P.frozen){SR.In.fake=f;return;}
  var X=G.level.peek?G.level.peek():{},m=SR.Hud.marks.goal,p=m?(typeof m.pos==='function'?m.pos():m.pos):null;
  function look(p,k){v.subVectors(p,P.cpos);var L=v.length();SR.Cam.yaw=M.dampAngle(SR.Cam.yaw,Math.atan2(v.x,v.z),k||6,dt);SR.Cam.pitch=M.damp(SR.Cam.pitch,Math.asin(M.clamp(v.y/L,-1,1)),k||6,dt);return L;}
  if(X.gates&&!X.gates.off&&!X.gates.done){var gt=X.gates,a=gt.list[gt.i],n=gt.list[gt.i+1],d=a.c.distanceTo(P.cpos);q.copy(a.c);if(n&&d<60)q.lerp(n.c,M.sat(1-d/60)*.16);if(d>190)q.y=Math.max(q.y,86);look(q,Pil.turn||5);if(d>190&&P.cpos.y<60&&P.mode!=='fly')f.jump=1;var e=v.normalize().dot(P.dir);f.stick=[0,1];f.sprint=1;SR.In.fake=f;Pil.v=P.spd;return;}

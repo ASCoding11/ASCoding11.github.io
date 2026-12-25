@@ -35,6 +35,72 @@ Washers
 Safety glasses
 Crowbar
 --- 30
+Axe
+Hatchet
+Mallet
+Sledgehammer
+File
+Adjustable wrench
+Pipe wrench
+Wire stripper
+Bolt cutters
+Putty knife
+Hacksaw
+Clamp
+Pocketknife
+Screwdriver set
+Paintbrush
+Soldering iron
+Tweezers
+Magnet
+Electrical tape
+Masking tape
+Wood glue
+Rope
+Chain
+Bungee cord
+Tacks
+Staples
+Springs
+Hook
+Hinge
+Padlock
+Batteries
+Light bulb
+Extension cord
+Safety goggles
+Ear protection
+Rags
+Marker
+Pen
+Stapler
+Socket
+Wrench set
+Screwdriver bits
+Oil
+First aid kit
+Dremel
+Cordless drill
+Nail gun
+Shovel
+Square
+Spare parts
+Matches
+Lighter
+Instruction manual
+Paint
+Vise
+Dust mask
+Plunger
+Caulk
+Spare key
+Dirt
+Anchors
+Claw hammer
+Glue gun
+Notebook
+Calculator
+Notepad
 
 [lure]
 Needle-nose pliers
@@ -54,7 +120,7 @@ Wood screws
 [add]
 Phillips screwdriver|Phillips head screwdriver
 Flathead screwdriver|Flat head screwdriver|slotted screwdriver
-Torx screwdriver|Torx bits
+Torx screwdriver|Torx bits|torx
 Robertson screwdriver|square drive bits
 Precision screwdriver|jeweler's screwdriver
 Offset screwdriver
@@ -83,13 +149,9 @@ Lug wrench|tire iron
 Hex key|hex keys|Allen key
 Torx key
 Locking pliers
-Channellock pliers|Channel locks
-Groove joint pliers
 Diagonal pliers|diagonal cutters|dikes
-Side cutters
 End nippers|end cutting pliers
 Bent nose pliers
-Long nose pliers
 Fencing pliers
 Hog ring pliers
 Battery pliers
@@ -100,8 +162,7 @@ Non-contact voltage tester
 Outlet tester
 Test light
 Wire connectors
-Heat shrink tubing
-Shrink tubing
+Shrink tubing|heat shrink tubing
 Solder
 Flux
 Soldering gun
@@ -114,9 +175,7 @@ Gaffer tape
 Painter's tape
 Double-sided tape
 Plumber's tape
-Thread seal tape
 Measuring tape
-Steel rule
 Yardstick
 Speed square
 Combination square
@@ -126,7 +185,6 @@ T-square
 Bevel gauge|sliding bevel
 Torpedo level
 Line level
-Plumb line
 Chalk
 Carpenter's pencil
 Scribe|scriber
@@ -137,8 +195,6 @@ Vernier caliper
 Micrometer
 Depth gauge
 Box cutter
-Stanley knife
-Retractable knife
 Spare blades
 Hobby knife|X-Acto knife
 Multi-tool|multitool
@@ -150,7 +206,6 @@ Brick chisel
 Punch set
 Pin punch
 Drift punch
-Nail punch
 Hand saw
 Crosscut saw
 Rip saw
@@ -229,12 +284,11 @@ Magnetic bit holder
 Magnetic pickup tool
 Telescoping magnet
 Inspection mirror
-Penlight
+Penlight|pen light
 Headlamp
 Work light
 Utility light
 Spare batteries
-Extension lead
 Power strip
 Tool roll
 Tool bag
@@ -274,8 +328,8 @@ R-clips
 Circlips
 Snap rings
 Roll pins
-Shims
-Brads
+Shims|wedge|wedges
+Brads|brad nails
 Finishing nails
 Roofing nails
 Common nails
@@ -315,7 +369,6 @@ Switch plate
 Junction box
 Pliers wrench
 Pipe threader
-Tubing cutter
 Pipe reamer
 Plumber's putty
 Pipe dope
@@ -327,7 +380,6 @@ Compression fittings
 Hose washers
 Rubber washers
 Gaskets
-Silicone sealant
 Silicone
 Construction adhesive
 Epoxy putty
@@ -349,7 +401,7 @@ Mini roller
 Drop cloth
 Tack cloth
 Shop towels
-Cloth
+Cloth|cloths
 Hand cleaner
 Lubricant
 Silicone spray
@@ -372,7 +424,6 @@ Band-Aids
 Pencil sharpener
 Sharpie
 Paint marker
-Chalk line reel
 Laser measure
 Distance measurer
 Moisture meter
@@ -393,8 +444,7 @@ Chain tool
 Spoke wrench
 Pedal wrench
 Cone wrench
-Air pump
-Bicycle pump
+Air pump|bicycle pump|bike pump
 Inflation needle
 Patch kit
 Tire patches
@@ -406,11 +456,8 @@ Tie-down straps
 Magnetic tray
 Parts tray
 Funnel set
-Oil drain pan
 Drain plug
 Pliers set
-Tool kit
-Spare screws
 Keys
 Padlock key
 Combination lock
@@ -419,7 +466,6 @@ Rubber bands
 Paper clips
 Binder clips
 Notebook
-Graph paper
 Instructions
 Warranty card
 Receipt
@@ -443,7 +489,6 @@ Jointer
 Mason's line
 Line blocks
 Mixing paddle
-Stud sensor
 Wire tracer
 Hammer holder
 Belt clip
@@ -464,7 +509,7 @@ Blow gun
 Compressor fittings
 Quick couplers
 Sanding sponge
-Orbital sander
+Orbital sander|sander|electric sander
 Belt sander
 Detail sander
 Angle grinder
@@ -504,12 +549,8 @@ Tack puller
 Staple remover
 Nail apron
 Nail pouch
-Hammer loop
-Laser line
 Plumb laser
 Water level
-Bubble level
-Box level
 I-beam level
 Post level
 Angle finder
@@ -557,7 +598,6 @@ Grommet tool
 Snap fastener kit
 Eyelet pliers
 Leather punch
-Tin shears
 Aviation snips
 Sheet metal shears
 Nibbler
@@ -567,7 +607,7 @@ Cable puller
 Torch|blowtorch
 Propane torch
 Butane torch
-Lighter
+Lighter|lighters
 Matches
 Flint striker
 Welding gloves
@@ -575,22 +615,80 @@ Welding magnet
 Welding rod
 Chipping hammer
 Clamp pliers
-Sockets metric
 SAE sockets
 Metric wrenches
 SAE wrenches
 Wrench organizer
 Tape gun
 Tape dispenser
-Box of nails
-Box of screws
-Bag of bolts
+Box of nails|box of screws
 Jar of screws
-Tin of nails
-Coffee can of nails
-Old toothbrush
+Old toothbrush|toothbrush
 Paper towels
 Hand sanitizer
 Bandages
-Candle
 Matchbox
+Screwdriver|phillips|flathead|phillips head|flat head|screw driver|screw drivers
+Drill|electric drill
+Bolts|nuts and bolts|bag of bolts
+Utility knife|exacto knife|knife|stanley knife|retractable knife|knives
+Wire cutters|snips|side cutters
+Vise|vice
+Dust mask|mask
+Wall anchor|wall plug|rawl plug|wall plugs|rawl plugs
+Screwdriver bits|bit set
+Caulk|sealant|silicone sealant
+Allen wrench|ikea allen key|allen keys|hex wrench
+Tape measure|tape rule|measure tape|tape measures
+Snap-ring pliers|circlip pliers
+Linesman pliers|lineman pliers
+Center punch|punch
+Hammer|hammers|hammer and nails
+Nail set|nail punch
+Pipe cutter|tubing cutter
+Ruler|steel rule|metal ruler
+Plumb bob|plumb line
+Spirit level|bubble level|box level
+Needle-nose pliers|long nose pliers|needle nose|needlenose pliers
+Stud finder|stud sensor
+Chalk line|chalk line reel
+Laser level|laser line
+Tin snips|tin shears
+Teflon tape|thread seal tape|ptfe tape
+Tongue and groove pliers|channellock pliers|groove joint pliers
+Socket|sockets metric|socket wrench set
+Washers|washers assortment
+Nails in a jar|tin of nails|coffee can of nails
+Extension cord|extension lead
+Spare parts|spare screws|spares|odds and ends
+Wrench|wrenches and spanners
+Tool belt|toolbelt
+Tacks|tack
+First aid kit|plasters
+Pencil|pencils
+Staple gun|staple guns
+Tape|gorilla tape
+Flashlight|torch light
+Ear protection|ear defenders
+Paintbrush|paint brushes
+Saw|saws
+Sharpening stone|sharpener
+Spare key|house key
+Square|set square
+Rope|ropes
+Chain|chains
+String|strings
+Mallet|wooden mallet
+Magnifying glass|magnifier
+Wrench|rench
+Drill|dril
+Tape|taep|tpae
+Nuts|nust
+Flashlight|flashlite
+Glue|gleu|gloo|glew
+Wire|wier|wrie
+Scissors|scizzors|siccors
+
+[drop]
+washers assortment
+tape measure case

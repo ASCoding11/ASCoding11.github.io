@@ -330,6 +330,10 @@ flower bouquet|bouquet of flowers
 cypress|cypress tree
 fang|vampire teeth|vampire tooth
 ice cream cone|ice cream|icecream
+volcano|vulcano
+candy corn|kandy corn
+carrot|karrot
+rocket|rokit
 
 [drop]
 drain

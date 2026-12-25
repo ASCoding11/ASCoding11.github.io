@@ -364,6 +364,8 @@ skimboarding|skimboard
 wakeboarding|wakeboard
 high diving|high dive
 Big air|big air snowboarding
+gymnastics|jimnastics
+karate|carate
 
 [drop]
 dog showing

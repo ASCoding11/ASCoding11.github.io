@@ -55,3 +55,6 @@ Iqaluit|iqualuit|ikaluit|iqaliut|iqalut|iqaluet|frobisher bay
 Fredericton|frederickton|fredricton|fredrickton|fredericktown
 Charlottetown|charlottown|charlotteton|charlotetown|charlettetown
 Yellowknife|yellownife
+Ontario|antario
+Alberta|elberta
+Yukon|ukon

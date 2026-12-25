@@ -45,7 +45,8 @@ chat. Clicking a player offers **Mute** (only for you) and **Vote to kick** (out
 and at least 2, vote; the host of a private room can kick straight away); a kicked player is sent to the menu and
 can't rejoin that room from the same tab for 15 minutes.
 
-**Chat filter:** every line is cleaned before it is sent and again when it arrives (`Censor` in the page): rude
+**Chat filter:** every line is cleaned before it is sent and again when it arrives (`Censor` in the page), and an
+artist's word that doesn't pass it is not used (`pickOf`; one is picked for them when the 15 s are up): rude
 words are starred out using the name filter's list plus chat words (ROT13, like `namefilter.js`; WORST words found
 anywhere in a word or spelled out a letter at a time, WORDS at the start of a word, EXACT only as a whole word, with
 a SAFE list for ordinary words such as grape, peacock and spicy), and links, emails and phone numbers are replaced;

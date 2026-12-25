@@ -45,3 +45,4 @@ carrom
 coasteering
 
 [drop]
+karate

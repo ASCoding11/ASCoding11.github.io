@@ -6,14 +6,15 @@ H
 O
 He
 --- 3
+Au
 C
 N
 Fe
 Na
 K
 Ag
-Cu
 --- 10
+Cu
 Ca
 Cl
 Mg
@@ -33,8 +34,14 @@ Hg
 Ar
 U
 Ti
-Sn
 --- 30
+Sn
+I
+Co
+Cr
+Pt
+Br
+Mn
 
 [gem]
 W
@@ -47,3 +54,6 @@ Bk
 
 [add]
 Au
+Cs
+Os
+Hs

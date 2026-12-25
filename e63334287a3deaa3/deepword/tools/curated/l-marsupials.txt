@@ -78,8 +78,6 @@ monito del monte
 diprotodon
 thylacoleo
 
-[deep]
-
 [add]
 eastern grey kangaroo
 forester kangaroo
@@ -94,7 +92,6 @@ southern greater glider
 gray kangaroo
 red legged wallaby
 black footed rock wallaby
-tammar
 thylogale
 tasmanian tiger
 tasmanian wolf
@@ -129,7 +126,6 @@ green possum
 daintree ringtail
 lemur like ringtail
 herbert river ringtail
-western ringtail
 spotted cuscus
 grey cuscus
 musky rat kangaroo
@@ -145,19 +141,15 @@ northern dibbler
 red tailed wambenger
 tuan
 brush tailed tuan
-virginia possum
 southern opossum
 black eared opossum
 common mouse opossum
-murine opossum
-water possum
 yapok
 lutrine opossum
 thick tailed opossum
 little water opossum
 laboratory opossum
 colocolo opossum
-monito
 chilean shrew opossum
 thylacinid
 sthenurus
@@ -224,7 +216,7 @@ monito del monte|colocolo|little mountain monkey|little monkey of the mountain
 short faced kangaroo|procoptodon|giant short faced kangaroo|giant kangaroo
 diprotodon|giant wombat
 # ---- answers the data missed
-Joey|joeys|baby kangaroo
+Joey|joeys|baby kangaroo|baby roo
 flier|flyer
 Marsupial mouse|marsupial mice
 Macropod|macropods
@@ -235,7 +227,7 @@ Slender opossum
 Gracile opossum
 Krefft's glider|kreffts glider
 Savanna glider|savannah glider
-Zygomaturus
+Zygomaturus|zygomaturus trilobus
 Palorchestes|marsupial tapir
 Phascolonus
 Ramsayia
@@ -244,7 +236,7 @@ Euowenia
 Euryzygoma
 Neohelos
 Silvabestius
-Hulitherium
+Hulitherium|hulitherium tomasettii
 Maokopia
 Kolopsis
 Nototherium
@@ -271,8 +263,6 @@ Lesser glider
 Great glider
 Koomal
 Mainland dusky antechinus
-Swainson's antechinus|Swainsons antechinus
-Stuart's antechinus|Stuarts antechinus
 Archer's dunnart|Archers dunnart
 Carpentarian false antechinus
 Shark Bay bandicoot
@@ -285,14 +275,10 @@ Macropus
 Petaurus
 Dasyurus
 Didelphis
-Phascolarctos
-Vombatus
-Sarcophilus
 Trichosurus
 Pseudocheirus
 Sminthopsis
 Petrogale
-Wallabia
 Onychogalea
 Lagorchestes
 Dendrolagus
@@ -300,29 +286,22 @@ Potorous
 Bettongia
 Isoodon
 Perameles
-Macrotis
 Spilocuscus
 Ailurops
 Strigocuscus
 Cercartetus
 Acrobates
-Tarsipes
 Dactylopsila
-Gymnobelideus
 Petauroides
 Hemibelideus
 Petropseudes
 Pseudochirops
 Pseudochirulus
-Setonix
 Lagostrophus
 Dorcopsulus
 Aepyprymnus
 Caloprymnus
 Hypsiprymnodon
-Myrmecobius
-Notoryctes
-Thylacinus
 Dasycercus
 Dasyuroides
 Parantechinus
@@ -339,14 +318,12 @@ Chaeropus
 Caenolestes
 Lestoros
 Rhyncholestes
-Dromiciops
 Monodelphis
 Thylamys
 Gracilinanus
 Marmosops
 Caluromys
 Caluromysiops
-Chironectes
 Lutreolina
 Philander
 Metachirus
@@ -358,39 +335,20 @@ Hyladelphys
 Tlacuatzin
 Osphranter
 Notamacropus
-Western grey
 Kangaroo Island western grey kangaroo
-Lumholtz
-Brushtail
-Ringtail
 Glider possum
 Ringtailed possum
 Pouched cat
-Western native cat
 Spotted native cat
 Eastern grey kangaroo
 Northern wallaroo
 White wallaby
-Nabarlek wallaby
 Little rock wallaby
-Monjon wallaby
-Merrnine
 Short tailed scrub wallaby
-Nail tailed wallaby
 Desert bettong
-Tungoo
-Ifola
-Diprotodon optatum
-Thylacoleo carnifex
-Thylacine wolf
-Zebra wolf
-Spot tailed quoll
 Tasman peninsula antechinus
-Marsupial jerboa
 Spiny bandicoot
 Fluffy glider
-Native bear
-Phascolarctos cinereus
 Red sided opossum
 Three striped opossum
 Patagonian weasel opossum
@@ -426,7 +384,6 @@ Microbiotheriidae
 Thylacoleonidae
 Diprotodontidae
 Palorchestidae
-Procoptodon goliah
 Sthenurine kangaroo
 Macropus titan
 Giant wallaby
@@ -435,14 +392,12 @@ Borungaboodie
 Giant rat kangaroo
 Palorchestes azael
 Marsupial rhinoceros
-Zygomaturus trilobus
 Giant marsupial lion
 Thylacinus potens
 Nimbacinus dicksoni
 Powerful thylacine
 Giant tree kangaroo
 Bohra paulae
-Hulitherium tomasettii
 Giant koala
 Phascolarctos stirtoni
 Litokoala
@@ -461,8 +416,43 @@ Ilariidae
 Euowenia grata
 Simosthenurus occidentalis
 Sthenurus stirlingi
-
-[drop]
+tasmanian devil|taz|sarcophilus
+koala|kola|coala|qualla|quala|phascolarctos|phascolarctos cinereus|native bear
+quokka|kwokka|quokah|quaka|setonix
+bandicoot|crash bandicoot
+kangaroo|kangroo|kangeru
+opossum|opposum|virginia possum
+numbat|myrmecobius
+honey possum|tarsipes
+thylacine|thylacinus|thylacine wolf|zebra wolf
+monito del monte|dromiciops|monito
+water opossum|chironectes|water possum
+swamp wallaby|wallabia
+common wombat|vombatus
+bilby|macrotis
+marsupial mole|notoryctes
+brushtail possum|brushtail
+ringtail possum|ringtail
+Western quoll|western native cat
+western grey kangaroo|western grey
+tiger quoll|spot tailed quoll
+Dusky antechinus|swainsons antechinus
+Brown antechinus|stuarts antechinus
+Nabarlek|nabarlek wallaby
+Monjon|monjon wallaby
+tammar wallaby|tammar
+Western ringtail possum|western ringtail
+Linnaeus's mouse opossum|murine opossum
+Lumholtz's tree-kangaroo|lumholtz
+Kultarr|marsupial jerboa
+thylacoleo|thylacoleo carnifex
+diprotodon|diprotodon optatum
+Ifola Tree Kangaroo|ifola
+short-faced kangaroo|procoptodon goliah
+Banded hare-wallaby|merrnine
+Boodie|tungoo
+nailtail wallaby|nail tailed wallaby
+leadbeaters possum|gymnobelideus
 
 [show]
 flying phalangers|Glider

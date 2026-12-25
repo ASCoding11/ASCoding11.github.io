@@ -238,7 +238,7 @@ strawberry fizz
 strawberry cosmopolitan
 strawberry spritz
 strawberry mocktail
-strawberry sherbet
+strawberry sherbet|strawberry serbet
 strawberry ice cream cake
 strawberry ice cream cone
 strawberry hard seltzer

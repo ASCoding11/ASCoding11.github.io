@@ -35,6 +35,33 @@ motion sensor
 windows locked
 garage door
 --- 30
+lights
+padlock
+neighborhood watch
+backup
+updates
+fire alarm
+baseball bat
+wall
+password manager
+Norton
+insurance
+parents
+screen lock
+keypad
+Find My iPhone
+OtterBox
+curtains
+brick
+chain lock
+cat
+CCTV
+Home security system
+PIN code
+mouse trap
+smart lock
+Gun
+Security software
 
 [gem]
 two-factor authentication
@@ -52,7 +79,7 @@ SimpliSafe
 Vivint
 Brinks Home Security
 Arlo camera
-Nest camera|Google Nest Cam
+Nest camera|Google Nest Cam|nest
 Wyze camera
 Blink camera
 Eufy camera
@@ -195,7 +222,7 @@ Password protection
 Passphrase
 PIN code|PIN
 Face unlock
-Iris scanner
+Iris scanner|eye scan|eye scanner
 Biometrics
 Security key|YubiKey
 Multi factor authentication|MFA
@@ -225,7 +252,7 @@ SIM PIN
 Carrier lock
 Phone insurance
 Samsung Care+
-Phone tracker
+Phone tracker|tracker
 Tile tracker
 AirTag
 Phone lanyard
@@ -253,12 +280,10 @@ Privacy screen protector
 Privacy screen
 Laptop privacy filter
 Laptop lock|Kensington lock
-Laptop bag
+Laptop bag|bag
 Laptop backpack
 Hard shell laptop case
 Keyboard protector
-Screen cleaning cloth
-Laptop stand
 Laptop cooling pad
 Webcam shutter
 Microphone blocker
@@ -297,7 +322,7 @@ App updates
 Patches
 uBlock Origin
 Location off
-Incognito mode
+Incognito mode|incognito
 Private browsing
 Cookie blocker
 Tracker blocker
@@ -325,7 +350,7 @@ Google Drive backup
 OneDrive
 Dropbox
 Time Machine
-USB flash drive
+USB flash drive|usb|usb stick
 Offline backup
 System restore
 Restore point
@@ -336,12 +361,11 @@ Virtual machine
 Spam blocker
 Call blocker
 Robocall blocker
-Do not disturb
 Not answering unknown calls
 Caller ID
 Scam awareness
 Not downloading strange apps
-Official app store
+Official app store|app store
 App permissions
 Locking your doors
 Closing the windows
@@ -360,10 +384,6 @@ Package lockbox
 Shredder
 Identity theft protection
 LifeLock
-Credit freeze
-Credit monitoring
-Fraud alert
-Bank alerts
 Secure mail
 Screen door latch
 Window film
@@ -379,8 +399,6 @@ Infrared sensor
 Laser tripwire
 Pressure mat
 Panic alarm
-Medical alert
-Life Alert
 Personal alarm
 Pepper spray
 Home security app
@@ -431,8 +449,6 @@ Chimney cap
 Chimney sweep
 Dryer vent cleaning
 Radon mitigation
-Air purifier
-Water filter
 Mold inspection
 Lead paint test
 Asbestos removal
@@ -440,7 +456,7 @@ Home inspection
 Home inspector
 Building codes
 Smart home hub
-Alexa Guard
+Alexa Guard|alexa
 Google Home
 Smart smoke detector
 Nest Protect
@@ -477,13 +493,12 @@ Door stopper alarm
 Hinge pins
 Reinforced hinges
 Steel frame
-Concrete walls
+Concrete walls|concrete
 Thick walls
 Castle walls
 Guard tower
 Barricade
 Bollards
-Speed bumps
 Security booth
 Guardhouse
 Turnstile
@@ -502,7 +517,7 @@ Scarecrow
 Gargoyle
 Guardian angel
 Prayer
-Horseshoe over the door
+Horseshoe over the door|horseshoe
 Dreamcatcher
 Evil eye
 Mezuzah
@@ -517,3 +532,48 @@ Fake rock key holder
 Diversion safe
 Book safe
 Hidden compartment
+Husband|wife
+Gun
+Security software|software
+Homeowner|owner
+Pitbull|pit bull
+Common sense|being careful|be careful
+IT guy|it department|tech support
+Chair under the door|chair under door
+Turning it off|turn it off|shutting down
+Cactus|cacti
+Taser
+baseball bat|bat
+antivirus|virus protection
+phone case|cover|phone cover
+police|cops
+security guard|security
+Ring doorbell|ring camera
+motion sensor|motion detector|sensor|sensors
+deadbolt|bolt
+chain lock|chain
+Beware of Dog sign|sign|warning sign
+Home Alone traps|traps|trap
+pattern lock|pattern
+two-factor authentication|2fa
+authenticator app|authenticator
+verification code|security code
+iCloud|cloud
+webcam cover|tape over camera|tape on the camera
+laptop sleeve|sleeve
+Find My iPhone|find my phone
+Face ID|face recognition
+private Wi-Fi|wifi|wi fi
+Windows Defender|microsoft defender
+bag of rice|rice
+cooling fan|fan
+doorstop|door stopper
+thorny bushes|bushes|thorns
+private account|account
+lock|lok
+fence|fents
+key|kee
+door|dor
+gate|gait
+police|poleece
+safe|saif

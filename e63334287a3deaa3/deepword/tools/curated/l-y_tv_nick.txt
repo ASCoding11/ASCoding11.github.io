@@ -206,6 +206,9 @@ Nella the Princess Knight|nella
 Rusty Rivets|rusty
 Jimmy Neutron|the adventures of jimmy neutron
 Rubble & Crew|rubble
+iCarly|eye carly
+Drake & Josh|jake and josh
+Hey Arnold!|hey arnie
 
 [drop]
 ripping friends

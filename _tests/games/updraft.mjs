@@ -10,6 +10,8 @@ const thumbs = (t, follow) => t.eval(async follow => {
   let seen = 0, n = 0, away = 0; for (let i = 0; i < 250; i++) { await __clk.run(100); S.camera.updateMatrixWorld(); const c = S.PATH[Math.min(S.PATH.length - 1, B.i)], v = new V(c.x, c.y1, c.z).project(S.camera); n++; seen += v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1; away += Math.abs(Math.atan2(Math.sin(Math.atan2(c.x - S.me.x, c.z - S.me.z) - S.camYaw), Math.cos(Math.atan2(c.x - S.me.x, c.z - S.me.z) - S.camYaw))); }
   return [seen / n, B.i - from, away / n];
 }, follow);
+// onto a summit from just above it
+const summit = (t, n, dy = 3) => t.eval(([n, dy]) => { const i = __up.PATH.findIndex(c => c.summit === n); const me = __up.teleport(i, dy); me.x += 6; return i; }, [n, dy]);
 export default {
   ready: () => window.__up && document.querySelector('#play') && __up.G.mode !== 'play',
   start: climb,
@@ -75,10 +77,32 @@ export default {
       await t.eval(() => { const s = { r: localStorage['updraft:run'], b: localStorage['updraft:best'] }; addEventListener('pagehide', () => { localStorage['updraft:run'] = s.r; localStorage['updraft:best'] = s.b; }); }); await t.load(true); await climb(t);
       const n = await t.eval(() => [__up.me.y, __up.run.t, __up.run.falls, __up.run.jumps, __up.run.maxY, __up.best.h, __up.best.time, __up.best.wins]); t.check(Math.abs(n[0] - old[0].y) < 0.2 && n[1] >= 754.3 && n[1] < 757, `it carried on at ${n[0].toFixed(1)} m and ${n[1].toFixed(1)} s, saved at ${old[0].y.toFixed(1)} m and 754.3 s`); t.same(n.slice(2), [6, 321, old[0].maxY, 1432.5, 1240.2, 2], 'falls, jumps, highest and records');
     } },
+    'the Crown ends the climb and keeps the best time': async t => {
+      await t.press('#play'); await t.run(500); await t.eval(() => { __up.run.t = 4000; }); await summit(t, 2); await t.needs(() => !document.querySelector('#win').hidden, 4000, 'no finish screen at the Crown');
+      t.same(await t.text('#winTitle'), 'You reached the Crown', 'the title'); const b = await t.eval(() => JSON.parse(localStorage['updraft:best'])); t.check(b.t2 >= 4000 && b.t2 < 4002, `the climb took 4000 s, the best saved is ${b.t2}`); t.same([b.w2, Math.floor(b.h / 10)], [1, 300], 'climbs and best height saved');
+      await t.press('#winNew'); await t.run(500); await t.eval(() => { __up.run.t = 5000; }); await summit(t, 2); await t.needs(() => !document.querySelector('#win').hidden, 4000, 'no finish screen the second time'); t.same(await t.eval(() => { const b = JSON.parse(localStorage['updraft:best']); return [b.t2, b.w2]; }), [b.t2, 2], 'the best after a slower climb');
+      await t.load(true); t.check(await t.seen('#gateRun'), 'whoever reached the Crown can start at its gate, but the button is not on the menu');
+    },
+    'a long fall counts, a hop does not': async t => {
+      await t.press('#play'); await t.run(300); await t.key(' ', 100); await t.run(1000); t.same(await t.eval(() => [__up.run.jumps, __up.run.falls]), [1, 0], 'jumps and falls after a hop');
+      const y = await t.eval(() => { const i = __up.PATH.findIndex(c => c.y1 > 30 && !c.dyn), m = __up.teleport(i, 0); m.x = m.z = -60; m.gnd = null; return m.y; }); await t.needs(() => __up.me.gnd, 6000, 'it never landed');
+      t.same(await t.eval(() => [__up.run.falls, __up.me.y < 1]), [1, true], 'falls, and back on the street'); t.same(await t.text('#toast b'), `Fell ${Math.round(y)} m`, 'the words after the fall');
+    },
+    'the course can be climbed by its own jumps': async t => {
+      await t.press('#play'); const r = await t.eval(() => { __up.bot(true, 0); for (let i = 0; i < 26 && __up.me.y < 168; i++) __up.advance(10); return [__up.me.y, __up.run.falls]; }); t.check(r[0] >= 168 && r[1] === 0, `the climbing bot got to ${Math.round(r[0])} m of the first 168 with ${r[1]} falls`);
+    },
+    'a climb goes on where it was left': async t => {
+      await t.press('#play'); await t.eval(() => { __up.teleport(40, 0); __up.run.t = 321; __up.me.falls = __up.run.falls = 3; }); await t.run(600); const at = await t.eval(() => [__up.me.x, __up.me.y, __up.me.z].map(Math.round)); await t.load(true);
+      t.same(await t.text('#play'), `Keep climbing · ${at[1]} m`, 'the button on the menu'); await t.press('#play'); await t.run(300); t.same(await t.eval(() => [__up.me.x, __up.me.y, __up.me.z].map(Math.round)), at, 'the place'); const [clock, falls] = await t.eval(() => [__up.run.t, __up.run.falls]); t.check(clock >= 321 && clock < 323 && falls === 3, `left at 321 s and 3 falls, and it came back with ${clock} s and ${falls}`);
+    },
   },
   online: {
     join: async (t, room) => { await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __up.G.mode === 'play' && !!__up.Net.refs, 15000, 'could not get into the room'); },
     players: () => 1 + [...__up.others.values()].filter(o => o.live()).length,
+    // somebody up on the course is drawn there in the other window
+    then: async (a, b, both) => {
+      const at = await a.eval(() => { const m = __up.teleport(30, 0); return [m.x, m.y, m.z]; }); await both(2000); const seen = await b.eval(id => { const e = __up.others.get(id).ent; return [e.x, e.y, e.z]; }, a.uid); a.check(Math.hypot(...at.map((v, i) => v - seen[i])) < 1.5, `one climber stands at ${at.map(Math.round)}, the other window draws them at ${seen.map(Math.round)}`);
+    },
   },
   breaks: [
     { name: 'the camera never comes round', find: 'if(!followOn||!isTouch||', put: 'if(1||!followOn||!isTouch||', test: 'the stick and Jump are enough on a phone: the camera comes round by itself', size: 'phone' },
@@ -91,5 +115,12 @@ export default {
     { name: 'moves snap from one to the next', file: 'moves.js', find: 'if (M.fade < 1) {', put: 'if (0) {', test: 'a run turns into a leap, a landing and a run again without a jerk' },
     { name: 'computers get the phone camera', find: 'if(!followOn||!isTouch||', put: 'if(!followOn||', test: 'computers keep their camera' },
     { name: 'a saved climb is thrown away', find: "const s=store.get('run',null);", put: 'const s=null;', test: 'a saved climb carries on, with every record' },
+    { name: 'the Crown is not noticed', find: 'run.fin=Math.max(.1,run.t);onSummit()', put: '', test: 'the Crown ends the climb and keeps the best time' },
+    { name: 'a slower climb replaces the best', find: 'pbT=!best.t2||run.fin<best.t2', put: 'pbT=true', test: 'the Crown ends the climb and keeps the best time' },
+    { name: 'falls are not counted', find: 'if(fell>10){p.falls++;', put: 'if(fell>10){', test: 'a long fall counts, a hop does not' },
+    { name: 'jumps are weaker', find: 'p.vy=C.JUMP+Math.max(0,pv[1]);', put: 'p.vy=C.JUMP*.7+Math.max(0,pv[1]);', test: 'the course can be climbed by its own jumps' },
+    { name: 'the climb is not saved', find: "store.set('run',o)", put: '', test: 'a climb goes on where it was left' },
+    { name: 'the pause does not stop the climber', find: "G.paused=true;G.pauseAt=performance.now()", put: 'G.pauseAt=performance.now()' },
+    { name: 'nobody else is drawn in a room', find: "this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);", put: '', test: 'online' },
   ],
 };

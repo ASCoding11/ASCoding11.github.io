@@ -459,6 +459,15 @@ Magenta|magenta red
 Cardinal|red cardinal
 Pink|light pink|dark pink|baby pink
 Coca-Cola red|coca cola|coke
+Maroon|marune
+Ruby|rubie
+Light red|lite red
+Rose|rsoe|roze
+Wine|wien
+Bright red|brite red
+Rust|rsut
+Auburn|abrun
+Raspberry|razberry
 
 [drop]
 red salsa

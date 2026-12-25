@@ -31,11 +31,20 @@ Hotel for Dogs
 Paul Blart: Mall Cop
 Miss Peregrine's Home for Peculiar Children
 Animal Farm
+the lighthouse
+the lake house
+the cabin in the woods
+--- 30
+road house
+house party
+animal house
+house of wax
+barnyard
+panic room
 
 [gem]
 The House with a Clock in Its Walls
 Mr. Blandings Builds His Dream House
-The Secret Garden
 The Shop Around the Corner
 
 [add]
@@ -43,7 +52,7 @@ Animal House|National Lampoon's Animal House
 House of Wax
 House on Haunted Hill|The House on Haunted Hill
 The House of the Devil
-House of 1000 Corpses
+House of 1000 Corpses|house of a thousand corpses|a thousand corpses
 The Last House on the Left
 The House That Jack Built
 The Little House
@@ -58,7 +67,7 @@ Northanger Abbey
 Housesitter
 The Funhouse|Fun House
 Duplex
-Home Alone: The Holiday Heist
+Home Alone: The Holiday Heist|home alone 5|holiday heist
 Homeward Bound: The Incredible Journey|Homeward Bound
 Home Sweet Hell
 Home for the Holidays
@@ -116,7 +125,7 @@ Vampire Academy
 Monsters University
 Cabin Fever
 The Cabin in the Woods|Cabin in the Woods
-Uncle Tom's Cabin
+Uncle Tom's Cabin|toms cabin
 Knock at the Cabin
 The Shack
 Treehouse
@@ -152,7 +161,7 @@ Dorm Daze
 Frat House
 Sorority House
 Firehouse
-Assault on Precinct 13
+Assault on Precinct 13|precinct 13
 The Mill on the Floss|Mill on the Floss
 The Windmill
 Four Rooms
@@ -161,7 +170,7 @@ The Castle of Fu Manchu
 The Haunted Hotel
 The Hotel New Hampshire
 Room 237
-A Room with a View
+A Room with a View|room with a view
 Panic Room
 Escape Room
 War Room
@@ -232,7 +241,7 @@ Hotel
 The House on Sorority Row|House on Sorority Row
 Death House
 Hell House LLC
-The Legend of Hell House
+The Legend of Hell House|hell house
 The Homecoming: A Christmas Story
 Homebodies
 Ghost House
@@ -253,3 +262,88 @@ Grindhouse
 Madhouse
 Glasshouse
 Strictly Ballroom
+The Hunchback of Notre Dame|hunchback of notredame|the hunchback of notre dam
+Escape from Alcatraz
+Harold & Kumar Go to White Castle|harold and kumar|white castle
+Welcome to the Dollhouse
+Barnyard
+Moulin Rouge!
+Casino Royale
+Casino
+Mr. Magorium's Wonder Emporium|magoriums wonder emporium
+Secret Headquarters
+Harry Potter and the Chamber of Secrets|chamber of secrets|harry potter 2
+Slaughterhouse-Five|slaughterhouse 5
+Bad Times at the El Royale
+Madea Goes to Jail
+Ernest Goes to Jail
+Ernest Goes to School
+Fast Times at Ridgemont High|ridgemont high
+Brawl in Cell Block 99
+Wuthering Heights
+Howards End
+Mansfield Park
+Heartbreak Hotel
+Guest House Paradiso
+Return to House on Haunted Hill
+The House of Tomorrow
+House of Darkness
+House of Spoils
+The Open House
+Black Cat Mansion
+The Cottage
+The Church
+The Loft
+The Phantom Tollbooth
+Pawn Shop Chronicles
+Welcome Home
+The Man on the Eiffel Tower
+Spider-Man: Far From Home|far from home
+Charlie and the Chocolate Factory|the chocolate factory|chocolate factory|charlie and the choclit factory|sharlie and the chocolate factory
+28 Years Later: The Bone Temple|bone temple
+Miss Peregrine's Home for Peculiar Children|miss peregrine|miss peregrines|peregrines home for peculiar children
+Howl's Moving Castle|moving castle|howls castle
+The House of the Spirits|house of spirits
+the two towers|lord of the rings two towers|lotr two towers|lotr 2|lord of the rings 2
+Sherlock Holmes and the House of Fear|sherlock holmes house of fear
+Scooby-Doo and the Ghoul School|ghoul school
+Casper's Scare School|scare school
+The Mummy Tomb of the Dragon Emperor|tomb of the dragon emperor|the mummy 3|mummy 3
+Middle School The Worst Years of My Life|middle school|worst years of my life
+Barbie: Princess Charm School|charm school
+Castle in the Sky|kastle in the sky
+Home|hom|hoem
+Hotel Transylvania|hotel transvalia
+The Grand Budapest Hotel|the grand budapest|grand budapest|budapest hotel
+The Best Exotic Marigold Hotel|marigold hotel
+A Haunted House|marlon wayans haunted house
+Home Alone 2: Lost in New York|lost in new york
+Night at the Museum: Secret of the Tomb|secret of the tomb
+Night at the Museum: Battle of the Smithsonian|battle of the smithsonian
+Hotel Transylvania 3: Summer Vacation|hotel transylvania summer vacation
+The Swan Princess: Escape from Castle Mountain|escape from castle mountain
+The Towering Inferno|towering infernal
+Daddy's Home 2|daddys home two
+Demon Slayer Infinity Castle|demon slayer movie|demon slayer castle
+Big Momma's House|big mommas
+Paul Blart: Mall Cop|paul blart|mall cop movie
+Indiana Jones and the Temple of Doom|indiana jones 2
+
+[drop]
+secret garden
+garden of allah
+garden of evil
+death in the garden
+chalk garden
+garden of the finzi continis
+i never promised you a rose garden
+death in a french garden
+midnight in the garden of good and evil
+garden
+cement garden
+fireflies in the garden
+garden of words
+tall tales from the magical garden of antoon krings
+garden of sinners
+pleasure garden
+le diner de cons

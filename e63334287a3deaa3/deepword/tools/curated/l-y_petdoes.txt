@@ -35,6 +35,53 @@ Whine
 Shake
 Chase cats
 --- 30
+Howl
+Drool
+Sniff
+Swim
+Climb
+Hide
+Fly
+Sing
+Talk
+Stay
+Play dead
+Lie down
+High five
+Give kisses
+Love you
+Lick your face
+Vomit
+Snore
+Yawn
+Stretch
+Escape
+Chase squirrels
+Chase mice
+Chase birds
+Knock things over
+Use the litter box
+Protect you
+Guard the house
+Groom itself
+Bury bones
+Catch a frisbee
+Do tricks
+Speak
+Heel
+Whimper
+Fart
+Sneeze
+Make a mess
+Follow you around
+Wake you up
+Scratch the furniture
+Chew shoes
+Play with toys
+Cry
+Sit on your lap
+Come when called
+Chase things
 
 [gem]
 Knead
@@ -53,13 +100,13 @@ Roll on its back|belly up
 Ask for belly rubs|belly rubs
 Lean on you
 Bring its bowl
-Bring you its toy|bring a toy
+Bring you its toy|bring a toy|carry toys
 Drop it
 Leave it
 Wait
 Go to bed|go to its bed
 Ring the doorbell
-Open the door
+Open the door|open doors
 Close the door
 Turn off the lights
 Bark at the vacuum
@@ -85,7 +132,7 @@ Toss a toy
 Play keep away
 Play chase
 Play fetch
-Play with a ball
+Play with a ball|play ball
 Play in the snow
 Play in the sprinkler
 Splash in puddles
@@ -178,14 +225,13 @@ Go for a run
 Pull a cart
 Carry a backpack
 Guide the blind|guide dog
-Sniff out drugs
 Find people
 Rescue people
 Do agility
 Jump through hoops
 Weave through poles
 Walk on a treadmill
-Catch a ball
+Catch a ball|catch
 Bounce a ball
 Push a ball with its nose
 Fetch slippers
@@ -215,7 +261,7 @@ Get groomed
 Get brushed
 Get its nails trimmed
 Get a bath
-Get a treat
+Get a treat|eat treats
 Get spoiled
 Get dressed up
 Get a belly rub
@@ -280,7 +326,6 @@ Chase its tail
 Chase a toy mouse
 Play with catnip
 Roll in catnip
-Get high on catnip
 Chew plants
 Eat plants
 Eat a bug
@@ -331,7 +376,6 @@ Get stuck in a tree
 Get stuck in a box
 Cough
 Throw up on the rug
-Hairball
 Spray
 Yowl at other cats
 Fight other cats
@@ -341,7 +385,7 @@ Open drawers
 Ride the vacuum robot
 Ride a roomba
 # ---- small pets, birds, fish, reptiles
-Run on its wheel
+Run on its wheel|run in a wheel
 Run in a ball|hamster ball
 Fill its cheeks
 Stash food
@@ -356,7 +400,6 @@ Hibernate
 Stand on hind legs
 Wash its face
 Clean its whiskers
-Popcorning
 Purr like a guinea pig|rumble
 Wheek for veggies
 Zoom around
@@ -375,7 +418,7 @@ Dook|dooking
 War dance
 Weasel war dance
 Steal shiny things
-Roll in the dust|dust bath
+Roll in the dust|dust bath|dust bathe
 Talk like a person
 Copy words
 Say hello
@@ -487,7 +530,6 @@ Faint
 Scream like a goat
 Scratch for bugs
 Peck
-Dust bathe
 Roost
 Waddle
 Paddle
@@ -499,3 +541,75 @@ Wallow in mud
 Root around
 Sniff for truffles
 Lie in the sun
+Chase things|chase
+Poop on the floor
+Lie on you|lay on you|lay on your lap
+Keep you company|be your friend|be a friend
+Jump on the bed
+Jump on the furniture|jump on furniture|jump on the couch
+Fight
+Look cute|be cute
+Breathe
+Go outside
+Destroy things|break things|ruin things|break stuff
+Trip you
+Wag its tail|wag their tail|tail wag|tail wagging|wag|wagging|wag tale
+Shake|shake paw|shak
+Chase its tail|chase tail|chase their tail
+Chew shoes|chew on shoes
+Eat your homework|eat homework|eat my homework
+Chew furniture|tear up furniture|destroy furniture|ruin furniture
+Scratch the furniture|scratch furniture
+Use the litter box|litter box
+Pee on the carpet|pee on the floor|have accidents
+Vomit|puke
+Shed fur|shed hair|lose hair
+Spin|spin in circles
+Run|run around|running
+Lie down|lay down
+Sit on your lap|sit on lap
+Love you|love|loves you
+Give kisses|kiss|kisses
+Comfort you|comfort
+Protect you|protect
+Guard the house|guard|guard house
+Greet you at the door|greet
+Wake you up|wake up
+Play tug of war|tug|tug of war
+Catch a frisbee|play frisbee
+Do tricks|tricks
+Come when called|come
+Groom itself|groom
+Take a bath|bathe
+Roll in the grass|roll in grass
+Roll over|roll around
+Stare at you|stare
+Follow you around|follow you
+Listen to you|listen
+Cuddle|hug
+Give birth|have babies
+Rub against your legs|rub against you
+Sleep|sleeping|slep
+Eat|eating
+Play|playing|paly|pley
+Poop|go potty|potty|go to the bathroom
+Stick its head out the window|stick head out the window
+Chase birds|scare birds
+Chase mice|kill mice
+Bring you a dead mouse|bring you dead mice
+Fetch the paper|get the newspaper|get newspaper
+Fetch|fetch ball|fetch the ball|fetch stick|fech
+Purr|pur
+Bite|byte
+Lick|lik|licking
+Dig|digging
+Jump|jumping|jmup
+Walk|walking|wak
+Bark|barck
+Growl|groul
+Popcorn|popcorning
+Cough up a hairball|hairball
+Beg|beg for treats|beg for food|ask for food|begging
+
+[drop]
+Steal food|beg for food

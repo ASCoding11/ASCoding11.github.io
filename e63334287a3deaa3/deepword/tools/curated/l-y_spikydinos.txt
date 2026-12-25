@@ -109,6 +109,7 @@ Microceratus|microceratops
 Dilophosaurus|frilled dinosaur
 Stygimoloch|stigimoloch
 Styracosaurus|stiracosaurus
+Ankylosaurus|anklosaurus
 
 [drop]
 pachycephalosaurus spinifer

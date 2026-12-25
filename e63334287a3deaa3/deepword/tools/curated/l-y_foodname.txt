@@ -135,7 +135,7 @@ Myrtle
 Rowan
 Bramble
 Lolly
-Chip
+Chip|chpi|chipe
 Spud
 Bran
 Ambrosia
@@ -291,6 +291,24 @@ ginger|ginger ale|ginger beer
 caesar|cesar salad|caesar salad
 benedict|eggs benny
 alfredo|fettuccine alfredo
+basil|basle
+olive|oliv
+ginger|jinger
+cherry|cherrie|chrry|cerry
+apple|appl|apel
+candy|cany|kandy|candee|cady|cndy
+honey|hony|hunny|hunney|honie
+sage|saje|saeg
+pepper|pepar
+brie|brei|brea
+kale|kail|cale|kael|kaile|kayle
+colby|colbie
+patty|pattie|paty
+sugar|sugre|shuger|sugr|sgar
+charlotte|sharlotte|charlet|charlot
+berry|berrie|bery
+mint|mnit|mynt|minte
+dill|dil|dille
 
 [drop]
 kit kat|kit

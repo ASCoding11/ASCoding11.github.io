@@ -29,14 +29,13 @@ Galveston Bay
 Cape Cod Bay
 Massachusetts Bay
 Biscayne Bay
-Puget Sound
 Gulf of St. Lawrence
 Delaware Bay
 Baffin Bay
 James Bay
 Bay of Naples
---- 30
 Table Bay
+--- 30
 Gulf of Guinea
 Great Australian Bight
 Gulf of Finland
@@ -71,22 +70,18 @@ Irondequoit Bay
 Sodus Bay
 Quinte Bay|bay of quinte
 Nottawasaga Bay
-Owen Sound
 Matchedash Bay
-Severn Sound
 Black Bay
 Nipigon Bay
 Mississagi Bay
 Batchawana Bay
 Goulais Bay
 Long Point Bay
-Hamilton Harbour
 Toronto Bay
 Burlington Bay
 Mallets Bay
 Missisquoi Bay
 Bay of Exploits
-Hamilton Inlet
 Sandwich Bay
 Hopedale Bay
 Nain Bay
@@ -100,10 +95,7 @@ Hare Bay
 Aspy Bay
 St Ann's Bay
 Mira Bay
-Sydney Harbour Nova Scotia
-Annapolis Basin
 St Mary's Bay Nova Scotia
-Shelburne Harbour
 Lunenburg Bay
 Bedford Basin
 Shediac Bay
@@ -122,49 +114,23 @@ Togiak Bay
 Goodnews Bay
 Hooper Bay
 Golovnin Bay
-Port Clarence
-Grantley Harbor
 Kotzebue Bay
 Camden Bay
 Harrison Bay
 Smith Bay
 Peard Bay
-Taku Inlet
-Frederick Sound
-Sitka Sound
 Silver Bay
 Kasaan Bay
 Thorne Bay
 Kendrick Bay
-Barkley Sound
-Clayoquot Sound
-Nootka Sound
-Kyuquot Sound
-Quatsino Sound
-Saanich Inlet
 Cowichan Bay
-Ladysmith Harbour
 Nanoose Bay
-Baynes Sound
-Desolation Sound
-Jervis Inlet
-Knight Inlet
-Bute Inlet
-Prince Rupert Harbour
-Chatham Sound
 Discovery Bay
 Sequim Bay
 Port Townsend Bay
 Dabob Bay
-Budd Inlet
-Henderson Inlet
-Carr Inlet
-Case Inlet
-Totten Inlet
-Eld Inlet
 Alamitos Bay
 Anaheim Bay
-Dana Point Harbor
 Shelter Cove
 Trinidad Bay
 Arcata Bay
@@ -205,36 +171,17 @@ Crystal Bay
 Old Tampa Bay
 Boca Ciega Bay
 Lemon Bay
-Gasparilla Sound
-Pine Island Sound
 San Carlos Bay
 Naples Bay
 Rookery Bay
 Chokoloskee Bay
 Whitewater Bay
-Card Sound
-Barnes Sound
-Blackwater Sound
-Nassau Sound
-Cumberland Sound Georgia
-St Andrew Sound
-Altamaha Sound
-Sapelo Sound
-St Catherines Sound
-Ossabaw Sound
-Wassaw Sound
-Calibogue Sound
-Charleston Harbor
 Bulls Bay
-Murrells Inlet
 Onslow Bay
 Raleigh Bay
 Long Bay
-Croatan Sound
-Roanoke Sound
 Back Bay Virginia
 Lynnhaven Bay
-Hampton Roads
 Chincoteague Bay
 Sinepuxent Bay
 Assawoman Bay
@@ -242,7 +189,6 @@ Isle of Wight Bay
 Rehoboth Bay
 Indian River Bay
 Great Egg Harbor Bay
-Little Egg Harbor
 Manahawkin Bay
 Great Bay New Jersey
 Newark Bay
@@ -254,26 +200,20 @@ South Oyster Bay
 Moriches Bay
 Shinnecock Bay
 Napeague Bay
-Fishers Island Sound
 Niantic Bay
-New Haven Harbor
 Greenwich Bay
 Waquoit Bay
 Pleasant Bay
-Wellfleet Harbor
 Duxbury Bay
 Plymouth Bay
 Quincy Bay
 Dorchester Bay
-Salem Harbor
-Gloucester Harbor
 Saco Bay
 Wells Bay
 Muscongus Bay
 Blue Hill Bay
 Englishman Bay
 Machias Bay
-Somes Sound
 Saronic Gulf
 Gulf of Trieste
 Gulf of Salerno
@@ -372,8 +312,6 @@ Daya Bay
 Mirs Bay
 Deep Bay
 Repulse Bay
-Victoria Harbour
-Tolo Harbour
 Sagami Bay
 Suruga Bay
 Ise Bay
@@ -449,7 +387,6 @@ Arugam Bay
 Mirissa Bay
 Gulf of Salwa
 Bay of Kuwait|kuwait bay
-Khor Abdullah
 Doha Bay
 Gulf of Masirah
 Gulf of Tadjoura
@@ -493,7 +430,6 @@ St Francis Bay
 Richards Bay
 Sodwana Bay
 Lüderitz Bay|luderitz bay
-Sandwich Harbour
 Benguela Bay
 Luanda Bay
 Lobito Bay
@@ -519,7 +455,6 @@ Antofagasta Bay
 Bay of Valparaiso
 Concepcion Bay
 Arauco Gulf
-Reloncavi Sound
 Gulf of Ancud
 Gulf of Corcovado
 Gulf of Penas
@@ -542,9 +477,6 @@ Botafogo Bay
 Atchafalaya Bay
 Terrebonne Bay
 Barataria Bay
-Breton Sound
-Chandeleur Sound
-Mississippi Sound
 Perdido Bay
 Pensacola Bay
 Choctawhatchee Bay
@@ -554,14 +486,7 @@ Apalachicola Bay
 Sarasota Bay
 Charlotte Harbor
 Estero Bay
-St Helena Sound
-Port Royal Sound
 Winyah Bay
-Bogue Sound
-Core Sound
-Currituck Sound
-Tangier Sound
-Pocomoke Sound
 Mobjack Bay
 Barnegat Bay
 Raritan Bay
@@ -574,19 +499,13 @@ Peconic Bay
 Gardiners Bay
 Little Peconic Bay
 Oyster Bay
-Block Island Sound
 Mount Hope Bay
-Vineyard Sound
-Nantucket Sound
-Boston Harbor
 Ipswich Bay
 Frenchman Bay
 Cobscook Bay
-Minas Basin
 Chignecto Bay
 Mahone Bay
 St Margarets Bay
-Halifax Harbour
 Chedabucto Bay
 Chaleur Bay|baie des chaleurs
 Gaspé Bay|gaspe bay
@@ -599,12 +518,7 @@ Fortune Bay
 White Bay
 Notre Dame Bay
 Frobisher Bay
-Cumberland Sound
-Foxe Basin
-Chesterfield Inlet
-Rankin Inlet
 Repulse Bay Nunavut
-Bathurst Inlet
 Queen Maud Gulf
 Coronation Gulf
 Amundsen Gulf
@@ -612,27 +526,18 @@ Mackenzie Bay
 Liverpool Bay
 Franklin Bay
 Darnley Bay
-Kotzebue Sound
-Norton Sound
 Kuskokwim Bay
-Cook Inlet
-Prince William Sound
 Resurrection Bay
 Yakutat Bay
 Icy Bay
-Lynn Canal
 Auke Bay
-Queen Charlotte Sound
-Burrard Inlet
 English Bay
 Boundary Bay
-Howe Sound
 Elliott Bay
 Commencement Bay
 Bellingham Bay
 Padilla Bay
 Skagit Bay
-Hood Canal
 Tillamook Bay
 Yaquina Bay
 Bodega Bay
@@ -662,8 +567,6 @@ Matanzas Bay
 Cardenas Bay
 Nipe Bay
 Bay of Santiago de Cuba
-Kingston Harbour
-Port Royal Harbour
 Bay of Samaná|samana bay
 Ocoa Bay
 Gulf of Gonâve|gulf of gonave
@@ -689,15 +592,12 @@ King Sound
 Roebuck Bay
 Exmouth Gulf
 Geographe Bay
-Cockburn Sound
 Spencer Gulf
 Gulf St Vincent
 Encounter Bay
 Western Port
 Twofold Bay
-Port Jackson|sydney harbour
 Broken Bay
-Port Stephens
 Hervey Bay
 Keppel Bay
 Repulse Bay Queensland
@@ -718,11 +618,6 @@ Canterbury Bight
 Hauraki Gulf
 Doubtless Bay
 Poverty Bay
-Wellington Harbour
-Milford Sound
-Doubtful Sound
-Akaroa Harbour
-Otago Harbour
 Te Waewae Bay
 Rangaunu Bay
 Huon Gulf
@@ -734,7 +629,6 @@ Hanalei Bay
 Kaneohe Bay
 Hanauma Bay
 Maunalua Bay
-Pearl Harbor
 Kealakekua Bay
 Hilo Bay
 Maalaea Bay
@@ -795,29 +689,12 @@ Neva Bay
 Luga Bay
 Bay of Gdańsk|bay of gdansk
 Bay of Kiel
-Flensburg Firth
 Eckernförde Bay
 Jade Bight
 Dollart
 Zuiderzee
-Oslofjord
-Trondheimsfjord
-Sognefjord
-Hardangerfjord
-Geirangerfjord
-Lysefjord
-Vestfjorden
-Varangerfjord
-Porsangerfjord
 Botnviken|bothnian bay
 Bay of Kalmar
-Firth of Clyde
-Firth of Lorn
-Firth of Tay
-Cromarty Firth
-Dornoch Firth
-Beauly Firth
-Solway Firth
 Carmarthen Bay
 Swansea Bay
 Bridgwater Bay
@@ -825,8 +702,6 @@ Tor Bay|torbay
 Start Bay
 St Ives Bay
 Whitsand Bay
-Plymouth Sound
-Poole Harbour
 Weymouth Bay
 Studland Bay
 Christchurch Bay
@@ -837,11 +712,6 @@ Filey Bay
 Scarborough Bay
 Tees Bay
 Druridge Bay
-Belfast Lough
-Carlingford Lough
-Strangford Lough
-Lough Foyle
-Lough Swilly
 Sligo Bay
 Killala Bay
 Clew Bay
@@ -850,26 +720,19 @@ Tralee Bay
 Kenmare Bay
 Dunmanus Bay
 Roaringwater Bay
-Cork Harbour
 Youghal Bay
-Dungarvan Harbour
 Tramore Bay
-Waterford Harbour
-Wexford Harbour
 Killiney Bay
 Dundalk Bay
 Drogheda Bay
 Faxaflói|faxafloi
 Breiðafjörður|breidafjordur
-Eyjafjörður|eyjafjordur
 Skjálfandi|skjalfandi
 Disko Bay
 Melville Bay
-Scoresby Sound
 Bay of Whales
 Prydz Bay
 Marguerite Bay
-Paradise Harbour
 Wilhelmina Bay
 Hope Bay
 Gulf of Boothia
@@ -1030,11 +893,6 @@ Gulf of Sagone
 Gulf of Lava
 Gulf of Saint-Florent
 Ria de Vigo|vigo bay
-Ria de Arousa
-Ria de Pontevedra
-Ria de Muros
-Ria de Ferrol
-Ria de Betanzos
 Bay of A Coruna
 Bay of Pasaia
 Bay of Fornells
@@ -1046,7 +904,6 @@ Bay of Cascais
 Setubal Bay
 Bay of Sao Martinho do Porto
 Bay of Lagos
-Scapa Flow
 St Brides Bay
 Tremadog Bay
 Caernarfon Bay
@@ -1095,7 +952,6 @@ Bay of Firth
 Bay of Kirkwall
 Bay of Skaill
 Brandon Bay
-Smerwick Harbour
 Ballinskelligs Bay
 Courtmacsherry Bay
 Clonakilty Bay
@@ -1113,41 +969,10 @@ Mal Bay
 Aarhus Bay
 Koge Bay
 Jammer Bay|jammerbugt
-Vejle Fjord
-Naeroyfjord
-Aurlandsfjord
-Hjorundfjord
-Nordfjord
-Storfjord
-Romsdalsfjord
-Lyngenfjord
-Altafjord
-Tysfjord
-Ofotfjord
-Malangen
-Ullsfjord
-Saltfjord
-Ranfjord
-Vefsnfjord
-Boknafjord
-Bjornafjord
-Sorfjord
-Sunndalsfjord
-Fjaerlandsfjord
-Lustrafjord
 Hunafloi
-Skagafjordur
-Isafjardardjup
-Axarfjordur
-Vopnafjordur
-Reydarfjordur
-Seydisfjordur
-Hvalfjordur
-Borgarfjordur
 Hano Bay
 Laholm Bay
 Skalderviken
-Gullmarsfjord
 Braviken
 Matsalu Bay
 Kunda Bay
@@ -1179,7 +1004,6 @@ Gulf of Bahrain
 Chabahar Bay
 Gwadar Bay
 Sonmiani Bay
-Kilindini Harbour
 Tanga Bay
 Msasani Bay
 Fernao Veloso Bay
@@ -1235,14 +1059,12 @@ Grajagan Bay
 San Pedro Bay Leyte
 Sogod Bay
 Ulugan Bay
-Malampaya Sound
 Imuruan Bay
 Coron Bay
 Pagadian Bay
 Dumanquilas Bay
 Sarangani Bay
 Baler Bay
-Casiguran Sound
 Dingalan Bay
 Lamon Bay
 Sorsogon Bay
@@ -1305,8 +1127,6 @@ Bahia de Tongoy
 Bahia de Quintero
 Bahia de San Vicente
 Corral Bay
-Seno Otway
-Seno Skyring
 Bahia Lapataia
 Bahia Aguirre
 Bahia Grande
@@ -1366,8 +1186,6 @@ Friar's Bay
 Baie de Saint-Jean
 Colombier Bay
 Dickenson Bay
-Falmouth Harbour
-English Harbour
 Paynes Bay
 Mullins Bay
 Morne Rouge Bay
@@ -1386,13 +1204,9 @@ Mount Irvine Bay
 Bight of Acklins
 Bight of Abaco
 Horseshoe Bay
-Harrington Sound
-Great Sound
-Castle Harbour
 Tobacco Bay
 Church Bay
 Warwick Long Bay
-North Sound
 Anaehoomalu Bay
 Kahului Bay
 Honolua Bay
@@ -1418,8 +1232,6 @@ Prony Bay
 Big Bay
 Tumon Bay
 Agana Bay
-Apra Harbor
-Pago Pago Harbor
 Oro Bay
 Hansa Bay
 Kimbe Bay
@@ -1427,25 +1239,19 @@ Jacquinot Bay
 Open Bay
 Wide Bay
 Bootless Bay
-Fairfax Harbour
 Orangerie Bay
 Goodenough Bay
 Batemans Bay
 Wreck Bay
 Disaster Bay
-Port Hacking
-Pittwater
-Port Curtis
 Halifax Bay
 Rockingham Bay
 Edgecumbe Bay
 Upstart Bay
 Bowling Green Bay
 Shoalwater Bay
-Broad Sound
 Albatross Bay
 Van Diemen Gulf
-Darwin Harbour
 Fog Bay
 Anson Bay
 Arnhem Bay
@@ -1462,9 +1268,6 @@ Bay of Rest
 Gantheaume Bay
 Champion Bay
 Jurien Bay
-King George Sound
-Princess Royal Harbour
-Oyster Harbour
 Esperance Bay
 Israelite Bay
 Fowlers Bay
@@ -1481,54 +1284,29 @@ Lady Bay
 Apollo Bay
 Corio Bay
 Waratah Bay
-Macquarie Harbour
-Port Davey
 Recherche Bay
 Adventure Bay
 Norfolk Bay
 Georges Bay
 Ansons Bay
 Emu Bay
-Manukau Harbour
-Kaipara Harbour
-Hokianga Harbour
-Whangarei Harbour
-Tauranga Harbour
 Mercury Bay
 Tolaga Bay
-Whangaroa Harbour
 Matauri Bay
 Oriental Bay
 Lyall Bay
 Palliser Bay
-Pelorus Sound
-Kenepuru Sound
 Clifford Bay
-Lyttelton Harbour
 Blueskin Bay
 Tautuku Bay
 Porpoise Bay
-Bluff Harbour
 Jackson Bay
 Bruce Bay
-Dusky Sound
-Breaksea Sound
-Dagg Sound
-Chalky Inlet
-Preservation Inlet
-George Sound
-Caswell Sound
-Charles Sound
-Thompson Sound
-Bligh Sound
 Mason Bay
 Spirits Bay
 Tom Bowling Bay
 Great Exhibition Bay
 Ahipara Bay
-Kawhia Harbour
-Raglan Harbour
-Aotea Harbour
 North Taranaki Bight
 South Taranaki Bight
 Merrymeeting Bay
@@ -1616,13 +1394,7 @@ Birch Bay
 Lummi Bay
 Fidalgo Bay
 Penn Cove
-Port Susan
-Possession Sound
-Port Gardner
 Liberty Bay
-Dyes Inlet
-Sinclair Inlet
-Quartermaster Harbor
 Oakland Bay
 Dungeness Bay
 Freshwater Bay
@@ -1632,41 +1404,15 @@ Baker Bay
 Youngs Bay
 Depoe Bay
 Departure Bay
-Esquimalt Harbour
-Sooke Basin
 Pedder Bay
 Becher Bay
 Mill Bay
-Tod Inlet
 Brentwood Bay
 Semiahmoo Bay
 Mud Bay
-Sechelt Inlet
-Malaspina Inlet
-Toba Inlet
-Loughborough Inlet
-Kingcome Inlet
-Seymour Inlet
-Belize Inlet
-Rivers Inlet
-Portland Inlet
-Observatory Inlet
-Masset Inlet
-Naden Harbour
-Skidegate Inlet
-Cumshewa Inlet
-Alberni Inlet
-Esperanza Inlet
-Holberg Inlet
-Behm Canal
-Tenakee Inlet
 Lituya Bay
 Disenchantment Bay
 Controller Bay
-Orca Inlet
-Port Valdez
-College Fjord
-Harriman Fjord
 Aialik Bay
 Kukak Bay
 Uyak Bay
@@ -1681,16 +1427,9 @@ Captains Bay
 Nazan Bay
 Kuluk Bay
 Massacre Bay
-Hotham Inlet
-Admiralty Inlet
-Eclipse Sound
-Pond Inlet
-Prince Regent Inlet
 Wager Bay
 Committee Bay
 Pelly Bay
-Chantrey Inlet
-Elu Inlet
 Hannah Bay
 Rupert Bay
 Richmond Gulf
@@ -1698,14 +1437,10 @@ Hopes Advance Bay
 Diana Bay
 Wakeham Bay
 Saglek Bay
-Hebron Fjord
-Nachvak Fjord
 Okak Bay
 Kaipokok Bay
 Groswater Bay
-Saguenay Fjord
 Baie des Ha! Ha!|baie des ha ha
-Cumberland Basin
 Shepody Bay
 Cobequid Bay
 Hermitage Bay
@@ -1724,23 +1459,11 @@ Cascumpec Bay
 Nepisiguit Bay
 Penetang Bay
 Midland Bay
-Parry Sound
 Frenchman's Bay
 Wellers Bay
 Prince Edward Bay
 Hay Bay
-Kongsfjord
-Isfjord
-Van Mijenfjord
-Wijdefjord
-Hornsund
-Nuup Kangerlua|godthabsfjord
-Kangerlussuaq Fjord
-Ilulissat Icefjord
-Uummannaq Fjord
 Inglefield Bredning
-Kong Oscar Fjord
-McMurdo Sound
 Commonwealth Bay
 Andvord Bay
 Whalers Bay
@@ -1761,8 +1484,6 @@ Stromness Bay
 Fortuna Bay
 Possession Bay
 Royal Bay
-Berkeley Sound
-Choiseul Sound
 Bay of Harbours
 Suvla Bay
 Anzac Cove

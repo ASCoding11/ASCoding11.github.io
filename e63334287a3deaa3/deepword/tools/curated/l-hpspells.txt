@@ -454,3 +454,9 @@ sectumsempra|sectem sempra
 crucio|crusio|croosio
 imperio|empirio
 obliviate|oblivious|memory spell
+avada kedavra|abra kedavra
+accio|akio
+stupefy|stupefie
+nox|nocks
+incendio|encendio
+protego|protaygo

@@ -35,6 +35,100 @@ Dad
 Gloves
 Waders
 --- 30
+Phone
+First aid kit
+Bandages
+Tent
+Blanket
+Truck
+Measuring tape
+Canoe
+Kayak
+Motor
+Gas
+Dock rope
+Depth map
+Compass
+GPS
+Radio
+Fly rod
+Flies
+Spear
+Shrimp
+Bread
+Hot dogs
+Cheese
+Filet knife
+Scissors
+Pocketknife
+Medicine
+Hand sanitizer
+Wet wipes
+Paper towels
+Toilet paper
+Trash bag
+Water bottle
+Juice
+Soda
+Coffee
+Chips
+Beef jerky
+Trail mix
+Granola bars
+Fruit
+Cookies
+Candy
+Frying pan
+Camping stove
+Matches
+Firewood
+Lantern
+Batteries
+Sleeping bag
+Fishing hat
+Fishing vest
+Sweatshirt
+Jacket
+Pants
+Shorts
+Swimsuit
+Socks
+Sandals
+Sneakers
+Backpack
+Lip balm
+Watch
+Bluetooth speaker
+Music
+Book
+Cards
+Money
+Wallet
+Keys
+Brother
+Uncle
+Kids
+Son
+Mom
+Dog
+Guide
+Luck
+Beer
+Family
+Car
+Folding table
+Raft
+Time
+Grill
+Bait bucket
+Canopy
+Night crawlers
+Long-sleeve shirt
+Fish food
+Duct tape
+Jokes
+Good weather
+Whistle
 
 [lure]
 Camera
@@ -115,8 +209,7 @@ Little Cleo
 Crawfish|crayfish
 Hellgrammites
 Mealworms
-Waxworms
-Wax worms|waxies
+Waxworms|wax worms
 Red wigglers
 Canadian nightcrawlers
 Bloodworms
@@ -143,7 +236,6 @@ Stink bait
 Blood bait
 Hot dog chunks
 Spam
-Canned corn
 Peas
 Pasta
 Bread balls
@@ -189,13 +281,9 @@ Fish ruler
 Lip gripper
 Dehooker
 Jaw spreader
-Fishing gloves
 Fillet gloves
 Fish scaler
 Fish cleaning table
-Cooler of ice
-Ice chest
-Coolers with drinks
 Fish bag
 Kill bag
 Zip lock bags|ziploc bags
@@ -225,9 +313,8 @@ Propane
 Bucket seat
 Five gallon bucket
 Tackle bucket
-Seat cushion
 Boat seat
-Boat cushion
+Boat cushion|cushion|seat cushion
 Throwable cushion
 PFD
 Paddle|paddles
@@ -252,9 +339,7 @@ Flasher
 Outriggers
 Fighting belt
 Harness
-Fishing chair
 Rod belt
-Tag
 Tide chart
 Tide table
 Weather forecast
@@ -300,8 +385,6 @@ Bucket hat
 Boonie hat
 Sun gloves
 Sun shirt
-Sunblock
-Insect repellent
 Itch cream
 Antihistamine
 Allergy medicine
@@ -313,9 +396,7 @@ Gauze
 Antiseptic
 Hand soap
 Biodegradable soap
-Change of clothes
 Spare socks
-Fishing buddy
 Grandpa
 Fishing guide
 Captain
@@ -324,14 +405,12 @@ Fishing rod rental
 Snacks
 Lunch
 Picnic
-Packed lunch
 Peanut butter sandwiches
-Sandwiches in a cooler
 Apples
 Bananas
 Oranges
 Grapes
-Pretzels
+Pretzels|pretzel
 Crackers
 Cheese and crackers
 Doughnuts|donuts
@@ -343,7 +422,6 @@ Iced tea
 Hot chocolate
 Tea
 Soup
-Hot dogs for lunch
 Hamburgers
 Grill
 Charcoal
@@ -352,7 +430,6 @@ Fire starter
 Grill grate
 Tongs
 Spatula
-Skillet
 Cast iron pan
 Pot
 Paper plates
@@ -365,7 +442,6 @@ Hot sauce
 Butter
 Flour
 Breadcrumbs
-Camp chairs
 Ground tarp
 Tarp
 Shade umbrella
@@ -384,7 +460,6 @@ Jumper cables
 Trailer hitch
 Car keys
 Boat keys
-Cash for bait
 Credit card
 Parking pass
 Trout stamp
@@ -406,7 +481,6 @@ Sonar
 Portable charger|power bank
 Spare batteries
 Walkie talkies
-Radio for music
 Podcasts
 Novel
 Magazine
@@ -415,17 +489,13 @@ Board game
 Frisbee
 Ball
 Fishing magazine
-Beer
+Beer|beers
 Root beer
-Whiskey
-Flask
 Bottle opener
 Can opener
 Cooler bag
 Lunch box
 Positive attitude
-Sense of humor
-Early alarm
 Alarm clock
 Coffee maker
 Percolator
@@ -456,7 +526,6 @@ Corn kernels
 Mini marshmallows
 Tuna
 Liver
-Blood
 Garlic
 Anise oil
 Vanilla
@@ -467,9 +536,8 @@ Hat clip
 Cap with a flap
 Rain hat
 Mosquito net
-Hand towel
+Hand towel|rag for wiping hands|rag
 Bath towel
-Rag for wiping hands
 Wet bag
 Tackle organizer
 Hook box
@@ -503,10 +571,8 @@ Windbreaker
 Vest
 Down jacket
 Earmuffs
-Hand warmer packets
 Foot warmers
 Thermos of soup
-Hot coffee
 Cocoa
 Breakfast burritos
 Egg sandwiches
@@ -523,3 +589,91 @@ Brownies
 Chocolate bars
 Licorice
 Gummy worms
+Extra line|spare line|extra fishing line
+Fishing line|string|fishing string
+Net|fishing net|net with a long handle|fish net
+Tackle box|tackle|fishing tackle|tackles
+Life jacket|life preserver|floatation vest|life vests
+Cooler|esky|ice chest|cool box|ice box|cooler of ice
+Hat|cap
+Sunscreen|sun cream|suncream|sunblock|sun block|suntan lotion
+Bug spray|mosquito repellent|insect repellent|mosquito spray|repellent
+Chair|lawn chair|camping chair|stool|camp chair|camp chairs|fishing chair|a chair
+Boots|wellies|wellington boots
+Jacket|coat
+Clothes|extra clothes|warm clothes|change of clothes
+Long-sleeve shirt|shirt
+Sneakers|shoes
+Measuring tape|tape measure
+Fishing license|license|licence|fishing permit
+Bluetooth speaker|speaker
+Dad|father|grandfather|your dad|granddad|a dad
+Friends|buddy|fishing buddy|buddies|a friend
+Flashlight|torch
+Frying pan|pan|skillet
+Camping stove|stove
+Wet wipes|wipes|baby wipes
+Backpack|bag
+Boat trailer|trailer
+Leaders|leader line
+Bells|fishing bell
+Ice auger|auger
+Extra hooks|spare hooks
+Swimsuit|bathing suit|swimming trunks
+Folding table|table
+Canopy|shade
+Aloe vera|aloe|aftersun
+Lip balm|chapstick
+Pliers|fishing pliers
+Hot dogs|hot dogs for lunch
+Sandwich|sandwiches in a cooler|packed lunch
+Blanket|blanket for sitting
+Nap|nap time|a nap
+Radio|radio for music
+Shovel|shovel for digging worms
+Money|cash for bait|cash
+Plastic worms|rubber worms
+Corn|canned corn|sweetcorn
+Coffee|hot coffee
+Hand warmers|hand warmer packets
+Bandages|bandaids|plasters
+Bobber|bobbers and sinkers
+Gloves|fishing gloves
+Food|snack
+Water|drink|bottled water|bottles of water
+Fishing pole|fishing poles|fishing rods|poles
+Truck|pickup
+Pickup truck|pick up truck
+Night crawlers|nightcrawler|night crawler
+Bait|live fish bait
+Matches|lighters
+Kids|children|my kids
+Phone|mobile phone
+Mom|mum|mother
+Soda|pop|soft drinks|coke
+Minnows|minnow
+Fish finder|sonar fish finder
+Motor|boat motor
+Family|your family|my family
+Car|van|the car
+Bait|bayt|biat
+Hooks|hoks
+Boat|baot|bote
+Cooler|kooler
+Food|fod|fodo
+Hat|hatt
+Reel|rele
+Knife|nife|knif
+Ice|ise|icce
+Fish|fihs|fsih
+Sandwich|samwich|sammich
+Whiskey
+Flask
+
+[drop]
+blanket for sitting
+nap time
+shovel for digging worms
+towel for fish slime
+net with a long handle
+rubber worms

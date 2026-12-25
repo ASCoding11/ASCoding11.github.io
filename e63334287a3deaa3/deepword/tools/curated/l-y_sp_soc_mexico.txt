@@ -35,6 +35,14 @@ Roberto Alvarado
 Miguel Layún
 Héctor Moreno
 --- 30
+Uriel Antuna
+Jesús Gallardo
+Luis Romo
+Carlos Salcedo
+Marco Fabián
+Omar Bravo
+José Raul Rangel
+Obed Vargas
 
 [gem]
 Luis Hernández
@@ -46,20 +54,20 @@ Pável Pardo
 Francisco Palencia
 
 [add]
-Jorge Torres Nilo
-Alfredo Talavera
+Jorge Torres Nilo|nilo
+Alfredo Talavera|talavera
 Jesus Orozco Chiquete|Jesus Orozco|Chiquete
 Ramon Juarez
-Alan Mozo
+Alan Mozo|mozo
 Luis Rodriguez|El Chaka Rodriguez
-Ricardo Marin
-Efrain Orona
-Santiago Naveda
+Ricardo Marin|marin
+Efrain Orona|orona
+Santiago Naveda|naveda
 Emilio Lara
 Fernando Gonzalez
-Isaias Violante
-Kevin Castaneda
-Sergio Santana
+Isaias Violante|violante
+Kevin Castaneda|castaneda
+Sergio Santana|santana
 Rafael Medina
 Octavio Valdez
 Carlos Moreno
@@ -67,86 +75,532 @@ Oscar Jimenez
 Alfonso Blanco
 Antonio Rodriguez
 Cristian Calderon
-Joao Maleck
+Joao Maleck|maleck
 Ali Avila
-Pablo Monroy
+Pablo Monroy|monroy
 Alexis Pena
 Carlos Guzman
-Alberto Onofre
+Alberto Onofre|onofre
 Alicia Cervantes
 Katty Martinez
 Rebeca Bernal
 Greta Espinoza
-Diana Ordonez
-Scarlett Camberos
+Diana Ordonez|ordonez
+Scarlett Camberos|camberos
 Alison Gonzalez
-Carolina Jaramillo
-Christina Burkenroad
-Mayra Pelayo
+Carolina Jaramillo|jaramillo
+Christina Burkenroad|burkenroad
+Mayra Pelayo|pelayo
 Daniela Espinosa
-Desiree Monsivais
+Desiree Monsivais|monsivais
 Arianna Romero
 Jimena Lopez
 Liliana Mercado
 Dinora Garza
-Teresa Noyola
-Anisa Guajardo
+Teresa Noyola|noyola
+Anisa Guajardo|guajardo
 Renae Cuellar
-Fabiola Ibarra
-Monica Vergara
-Joseline Montoya
+Fabiola Ibarra|ibarra
+Monica Vergara|vergara
+Joseline Montoya|montoya
 Monica Flores
-Bianca Henninger
+Bianca Henninger|henninger
 Emily Alvarado
-Nancy Antonio
-Karla Nieto
-Lizbeth Angeles
-Natalia Mauleon
+Nancy Antonio|antonio
+Karla Nieto|nieto
+Lizbeth Angeles|angeles
+Natalia Mauleon|mauleon
 Ana Lucia Martinez
-Montserrat Saldivar
-Myra Delgadillo
+Montserrat Saldivar|saldivar
+Myra Delgadillo|delgadillo
 Nicolette Hernandez
 Maricarmen Reyes
 Rodrigo Lopez
 Edgar Zaldivar
-Antonio Pedroza
+Antonio Pedroza|pedroza
 Jesus Padilla
 Jair Diaz
 Brian Garcia
 Hugo Camberos
 Raul Martinez
-Santiago Trigos
+Santiago Trigos|trigos
 Eduardo Lopez
 Alan Medina
-Juan Pablo Vigon
+Juan Pablo Vigon|vigon
 Carlos Cisneros
-Jaime Gomez Valencia
+Jaime Gomez Valencia|valencia
 Victor Velazquez
-Francisco Venegas
-Andres Montano
+Francisco Venegas|venegas
+Andres Montano|montano
 Victor Rios
 Jorge Ruvalcaba
 Ernesto Vega
-Juan Brigido
+Juan Brigido|brigido
 Diego Abella
-Mauricio Isais
+Mauricio Isais|isais
 Nestor Calderon
 Ivan Estrada
 Abraham Darwin Carreno
 Alberto Herrera
-Abraham Coronado
+Abraham Coronado|coronado
 Arturo Ortiz
-Armando Leon
+Armando Leon|leon
 Zahid Munoz
 Gilberto Garcia
 Juan Jose Purata
-Diego Campillo
+Diego Campillo|campillo
 Marco Antonio Ruiz
 Isaac Romo
 Ismael Govea
-Ramiro Arciga
+Ramiro Arciga|arciga
 Juan Pablo Dominguez
-Saul Zamora
-Daniel Parra
-Andres Iniestra
+Saul Zamora|zamora
+Daniel Parra|parra
+Andres Iniestra|iniestra
 Ian Torres
+Antonio Ríos
+Juan Hernández Ramírez
+Diego Martínez
+Juan Carlos Cacho Gutiérrez
+Isaac Acuña|acuna
+Tania Morales
+Cesáreo Victorino|victorino
+José Luis Trejo
+Roberto Ruiz Esparza
+César Villaluz|villaluz
+Alina Garciamendez|garciamendez
+Erubey Cabuto|cabuto
+Sergio Pérez Moya|moya
+Joaquín Beltrán
+Sergio Bernal
+Omar Briceño|briceno
+Christian Martínez
+Manuel Viniegra|viniegra
+Heriberto Morales
+Nicolás Navarro
+Javier Sánchez
+Guillermo Muñoz
+Ignacio Hierro|hierro
+Aarón Padilla
+Abraham Nava
+Antonio Sancho|sancho
+Daniel Arreola|arreola
+David Patiño|patino
+Pedro Pineda
+Ricardo Cadena|cadena
+Rogelio Chávez
+Lucas Ayala
+Alfonso Sosa|sosa
+Evelyn López
+Marco Garcés|garces
+Roberto Medina
+Luis Gerardo Venegas
+Alejandro García
+Raul Arias
+Fernando Salazar
+Gerardo Esquivel
+Francisco Javier Torres
+Eduardo de la Torre
+Hugo Chávez
+Jesús Mendoza
+Fernando Bustos|bustos
+Antonio López Ojedo|ojedo
+Carlos Lara
+Omar Arellano Nuño|nuno
+Juan Manuel Álvarez Álvarez
+Luis Alonso Sandoval
+Armando Romero Manrique|manrique
+José Antonio Noriega
+Adrian García Arias
+Guadalupe Worbis|worbis
+Eduardo Rergis|rergis
+Miguel Fuentes
+Edgar Nicolás Ramírez
+Alberto Macías|macias
+Emmanuel Cerda|cerda
+Patricia Pérez
+Jackie Acevedo
+Rubén Anguiano|anguiano
+Cristina Ferral|ferral
+Álvaro Ortiz
+Gilberto Adame|adame
+Gilberto Jiménez
+Mónica González
+Jennifer Ruiz
+Jorge Castañeda
+Octavio Mora
+Guillermo Vázquez
+Ignacio Vázquez
+Jorge Dávalos|davalos
+José Antonio Olvera|olvera
+Carlos Turrubiates|turrubiates
+Erik Espinosa
+Sergio Lira
+Sergio Lugo
+Eustacio Rizo|rizo
+Efraín Herrera
+Fernando Morales
+Mónica Gerardo|gerardo
+Carlos Albert Llorente|llorente
+José Eduardo Pavez|pavez
+Albino Morales
+Francisco Barba|barba
+Christina Murillo|murillo
+Katie Johnson|johnson
+Blanca Félix|felix
+Silviano Delgado|delgado
+Hugo Pineda
+Mónica Alvarado
+Alberto Ramírez Torres
+Iris Mora
+Jair García
+Jesús Rico|rico
+José Alberto Guadarrama
+Manuel Manzo
+Ismael Valadéz|valadez
+Javier Saavedra|saavedra
+Joaquín Hernández
+Manuel Pérez Flores
+Marlene Sandoval
+Marylin Diaz
+Paul Rene Moreno
+Mario Ruíz
+Sergio Orduña|orduna
+Jesús Olalde|olalde
+Juan Antonio Luna
+Mariano Trujillo
+Guadalupe Castañeda
+Rafael Puente|puente
+José Joel González
+Markus López
+Guillermo Cantú|cantu
+Edoardo Isella|isella
+Flavio Davino
+Carlos Barra|barra
+Guillermo Huerta
+Valeria Miranda|miranda
+Elizabeth Gómez
+Nancy Gutiérrez
+Dioselina Valderrama|valderrama
+Marcelo Michel Leaño|leano
+Ángel Lemus|lemus
+Javier Lozano Chavira|chavira
+Víctor Manuel Aguado|aguado
+Eduardo Rergis Borja
+Amanda Perez
+Luis Omar Hernández
+Reyna Reyes
+Anette Vázquez
+Julio Estrada
+Gina Oceguera|oceguera
+Mauricio Gallaga Valdez
+Víctor Gutiérrez
+Jennifer Molina
+Manuel Martínez
+José Luis González China|china
+Noe Zárate|zarate
+Gustavo Napoles|napoles
+Arturo Álvarez
+Eduardo González Pálmer|palmer
+Octavio Becerril|becerril
+Octavio Muciño|mucino
+Pedro Pablo Osorio
+Christian Ramírez
+Sindey Balderas|balderas
+Luis Francisco García
+Tanya Samarzich|samarzich
+Laura Carina Maravillas|maravillas
+Lucero Cuevas|cuevas
+Janelly Farías|farias
+Viridiana Salazar
+Miriam García
+Christian Patiño
+Silvana Flores
+Francisco Rotllán|rotllan
+Kendyl Michner|michner
+Laurie Hill|hill
+Martha Moore|moore
+Irving Rubirosa|rubirosa
+Susana Mora
+José Alberto Hernández
+Luz Saucedo
+María de Jesús Castillo Nicacio|nicacio
+Natalie Garcia
+Natalie Vinti|vinti
+Omar Avilán|avilan
+Óscar Mascorro|mascorro
+Gonzalo Farfán
+José María Higareda|higareda
+Sergio Anaya|anaya
+Erika Venegas
+Andrea Rodebaugh|rodebaugh
+Alicia Vargas
+Denise Ireta|ireta
+Agustín Manzo
+Aarón Gamal|gamal
+Luz Duarte|duarte
+Anjuli Ladrón|ladron
+Santiago Fernández
+Carlos Briones Guerrero
+Agustín García Rodríguez
+Rafael Gutiérrez Aldaco|aldaco
+Ricardo Martínez Quiroz|quiroz
+Karen Itzayana Gómez
+Lisa Náñez|nanez
+Natalia Gómez Junco|junco
+Roberto Gómez Funko|funko
+Francisco Avilán
+Pedro Herrada|herrada
+Jaime Pajarito|pajarito
+Omar Blanco
+Rodolfo Montoya
+José Enrique Vaca|vaca
+Mario Diaz
+Adrián Sánchez
+Marco Sánchez
+Carlos Cariño|carino
+Luis Fernando Soto
+Amado Palacios
+Juan Manuel Borbolla
+René Trujillo
+Leonel Urbina|urbina
+Adrián Camacho
+José de Jesús Aceves|aceves
+Juan Manuel Medina
+Daniel Montes de Oca|de oca
+Linnea Quinones
+Pepe Delgado
+Esthefanny Barreras
+Ricardo Chavarín|chavarin
+Edson Astivia|astivia
+Héctor Manuel López
+José Alejandro Nava
+Jaidy Gutiérrez
+Nicole Pérez
+Melany Aylin Villeda Medina
+Denise Castro Ruvalcaba
+Jorge Santillana|santillana
+Luis Ignacio González
+Tánima Rubalcaba|rubalcaba
+Sergio Pacheco
+Ángel Segura|segura
+Eduardo Fernández de la Garza|de la garza
+Florentino Quintanar|quintanar
+Luis García Cortina|cortina
+Eduardo Moses|moses
+Víctor Mendoza Orozco
+Celestino Morales
+Joel Andrade
+Ernesto Cervantes
+Azul Álvarez
+Cornelio Cuevas
+Antonio González Hernández
+Roberto Andrade
+Ximena Ríos
+Aylín Avilez|avilez
+Máximo Vázquez
+Héctor Esparza
+Fernando Dávalos
+Héctor del Ángel|del angel
+Baltazar Izaguirre|izaguirre
+Julián Durán|duran
+Raúl Landeros|landeros
+Salvador Arizméndi|arizmendi
+Alejandro Ramírez Monroy
+Jesús Romero Reyes
+Luis Argüelles|arguelles
+Manuel Alonso Pría|pria
+Pedro Arnauda|arnauda
+Hugo Alejandro Pineda Constantino|constantino
+Mariel Gutiérrez
+Jesús Mendizábal
+Martín Castañeda
+Brissa Rangel
+Antonio Alcántara|alcantara
+Sergio Díaz Mora
+Sergio Díaz
+Vanessa Buso|buso
+Hilario Díaz
+Pedro López Ramos
+Marcos Nava
+Édson Rivera|rivera
+Raúl Enríquez
+Francisco Gamboa|gamboa
+Marco Iván Pérez
+Oscar Dautt|dautt
+Martín Galván|galvan
+Víctor Hugo Hernández
+Juan Carlos Núñez
+Aníbal Zurdo|zurdo
+Miguel Tapias|tapias
+Edson Torres
+José Iván Rodríguez
+Daniel López
+Salvador Reyes Chávez
+Alexis Francisco Peña
+José Luis Caballero
+Aldo Cruz
+Luis Manuel García
+Fernando Madrigal
+José Martínez González
+Alfredo Saldívar
+Pablo César López
+Michelle Benítez|benitez
+Francisco Javier Sánchez
+Bernardo Hernández de León|de leon
+Sergio Nápoles
+Antonio de Jesús López
+Yago César|cesar
+Daniel Lajud
+Alan Torres
+Omar Israel Mendoza
+Rodrigo Javier Noya|noya
+Pablo González Díaz
+Richard Ruiz
+Iván Ochoa
+Luis Fernando Quintana|quintana
+Denzell García
+Rafael Figueroa|figueroa
+Arturo Ledesma|ledesma
+Juan Ignacio González Ibarra
+Juan de Dios Castillo
+David Izazola|izazola
+Marcelo Alatorre|alatorre
+Brayan Garnica|garnica
+Fernanda González
+Diego Chávez Collins|collins
+David Alfredo Andrade
+Rodolfo Vilchis|vilchis
+Ulises Rivas
+Dieter Villalpando López
+Manuel Rosas Arreola
+Hedgardo Marín
+Hugo Cid|cid
+Jose Madueña Lopez
+Fernando Álvarez
+Jeremy Márquez
+Juan Ángel Seguro|seguro
+Kevin Escamilla|escamilla
+Darío Carreño
+David Estrada
+Benji Joya|joya
+Alfonso Blanco Antúnez|antunez
+Heriberto Jurado
+Nathan Ordaz|ordaz
+Óscar Ricardo Rojas
+Francisco Acuña
+Félix Araujo
+Armando Zamorano|zamorano
+Guillermo Allison|allison
+Elio Castro
+Giovani Hernández
+Horacio Cervantes
+Héctor Acosta|acosta
+Juan Basulto|basulto
+Javier Hernández|chicha|ch14
+Guillermo Ochoa|memo|paco memo
+Jesús Corona|tecatito corona|tecate
+Rafael Márquez|el kaiser
+Cuauhtémoc Blanco|cuauhtemoc|cuau|temo blanco
+Santiago Giménez|bebote
+Edson Álvarez|el machin
+Hugo Sánchez|pentapichichi|hugol
+Jorge Campos|el brody
+Carlos Vela|bombardero
+Giovani dos Santos|gio|dos santos
+Jared Borgetti|zorro del desierto
+Andrés Guardado|principito|el principito
+Oribe Peralta|cepillo peralta
+Héctor Herrera|hh|zorro herrera
+Orbelín Pineda|orbelin
+César Montes|cachorro montes
+Alexis Vega|gru
+Henry Martín|la bomba
+Gilberto Mora|morita
+Luis García Postigo|luis garcia|doctor garcia
+Luis Hernández|matador hernandez
+Claudio Suárez|el emperador
+Alberto García Aspe|beto garcia aspe|garcia aspe
+Pável Pardo|pavel
+Oswaldo Sánchez|san oswaldo
+Ramón Ramírez|ramoncito
+Francisco Palencia|gatillero
+Adolfo Bautista|bofo
+Carlos Salcedo|titan salcedo
+Jonathan dos Santos|jona dos santos
+Antonio Carbajal|la tota|tota carbajal
+José Raul Rangel|tala rangel|tala
+Uriel Antuna|brujo antuna|el brujo
+Erick Gutiérrez|guti
+Roberto Alvarado|piojo alvarado
+Miguel Herrera|piojo herrera
+Erick Torres|cubo torres
+Tomás Boy|jefe boy|boy
+Benjamín Galindo|maestro galindo
+Luis Roberto Alves|zaguinho
+Obed Vargas|obed
+Enrique Borja|cyrano
+Jesús del Muro|del muro
+Aldo de Nigris|de nigris
+Alfredo del Águila|del aguila
+Francisco Gabriel de Anda|de anda
+Luis Gil|gil
+José Manuel de la Torre|de la torre
+Juan de Dios Ramírez Perales|perales
+Antonio de la Torre Villalpando|villalpando
+Javier Orozco|orozco
+Joaquín del Olmo|del olmo
+Carlos Calderón de la Barca|de la barca
+Roberto de la Rosa|de la rosa
+Mario de Luna|de luna
+Luis de la Fuente|de la fuente
+Josecarlos van Rankin|van rankin
+Manuel Sol|sol
+Diego De Buen|de buen
+Osvaldo Rodríguez del Portal|del portal
+Johan Vásquez|johan vazquez
+Jorge Sánchez|jorge sanchez ramos
+José Juan Vázquez|vazquez
+Rodolfo Pizarro|pizarro
+Carlos Gómez|gomez
+Eduardo Ramos|ramos
+Daniel Armando Ríos|rios
+Luis Olivas|olivas
+Javier Hernández|xavier hernandez
+Guillermo Ochoa|ocha
+Hirving Lozano|irving lozano
+Raúl Jiménez|himenez
+Hugo Sánchez|ugo sanchez|sanches
+Andrés Guardado|guadardo
+Cuauhtémoc Blanco|temoc blanco|guatemoc blanco
+Jorge Campos|george campos
+Oribe Peralta|parelta
+Giovani dos Santos|dos santoz
+Jorge Sánchez|george sanchez
+Johan Vásquez|yohan vasquez
+
+[drop]
+alfredito olivas
+egidio arevalo rios
+bora milutinovic
+jose cardozo
+guido pizarro
+carlos reinoso
+ricardo ferretti
+juan luque de serrallonga
+gregorio blasco
+arturo brizio carter
+pablo cesar aguilar el capi azulado
+rubens sambueza
+darwin ceren
+sebastian vegas
+cade cowell
+herculez gomez
+walter ormeno
+lucas lobos
+lucas barrios
+luis regueiro
+chiquilin
+jorge torres de marfil
+johan vazquez
+jorge sanchez ramos

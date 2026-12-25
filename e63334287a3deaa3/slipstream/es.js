@@ -177,7 +177,7 @@
     'tyre: Hard': 'Duro', 'tyre: Medium': 'Medio', 'tyre: Soft': 'Blando', 'tyre: H': 'D', 'tyre: M': 'M', 'tyre: S': 'B',   // 'Hard' alone is the bots' level, 'S' alone a key
     'PIT LANE': 'CALLE DE BOXES', 'Your crew has the car until the pit exit': 'Tu equipo lleva el auto hasta la salida de boxes',
     'Pit stop {t} s · {c} tyres on': 'Parada de {t} s · neumático {c} puesto', 'Back on the track: the car is yours': 'De vuelta en la pista: el auto es tuyo',
-    'Getting the session ready…': 'Preparando la sesión…',
+    'Getting the session ready…': 'Preparando la sesión…', 'Getting the circuit ready…': 'Preparando el circuito…',
     'JUMP START': 'SALIDA EN FALSO', '+{n} s: wait for the lights to go out': '+{n} s: espera a que se apaguen las luces', 'Reaction {t} s': 'Reacción: {t} s',
     'Last chance to stop: boxing at the end of this lap': 'Última oportunidad de parar: entras a boxes al final de esta vuelta',
     '+{n} s: no pit stop for a second kind of tyre': '+{n} s: no paraste a poner otro tipo de neumático',

@@ -116,10 +116,6 @@ flensburg
 wilhelmshaven
 cuxhaven
 
-[lure]
-# None: no German city is the "clever" pick that crowds of players reach for. Baden-Baden and Heidelberg come
-# closest and are ranked above.
-
 [gem]
 # 2 to 8 real, deep, fun answers that a few players would actually get. One is the day's Seafloor find (100).
 # Pied Piper town; Luther's theses; the Diet of Worms; the castle prison camp; porcelain; the bridge on the Rhine;
@@ -132,10 +128,6 @@ meissen
 remagen
 bayreuth
 jena
-
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
 
 [add]
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
@@ -389,6 +381,7 @@ hamm|hamas
 konstanz|constanta
 # Frankfurt (Oder) is a different city from Frankfurt: it has its own answer now
 frankfurt|francfort del oder|francfort del odra|frankfurt brandenburg|frankfurt on the oder|frankfurt a d oder
+nauener vorstadt
 
 [show]
 # A better name to show for an answer: answer|Shown Name

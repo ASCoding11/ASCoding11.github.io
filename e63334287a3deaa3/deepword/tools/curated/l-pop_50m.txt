@@ -44,18 +44,11 @@ kenya
 # Over a hundred million people, but only players who have studied the table think of it.
 congo
 
-[lure]
-# None: a closed set, so the clever picks (Indonesia, Bangladesh, Nigeria) sit where they really fall above.
-
 [gem]
 # Two big countries hardly anyone counts: one has more people than Italy or South Africa, the other more than
 # Spain or Canada.
 tanzania
 myanmar
-
-[deep]
-# Nothing to write: Sudan and Uganda are weight 1, so they are deep (90) without a line. Both sit right at the
-# fifty-million line, which is why they are not gems.
 
 [add]
 # Nicknames, short forms, and the names countries call themselves.
@@ -79,8 +72,19 @@ tanzania|tanzanya|tansania|tanzina|tanzannia|tanzaina
 myanmar|mynamar|myanamar|mianmar|myanmer|mynmar|myanmar burma|burma myanmar
 sudan|north sudan|soudan
 uganda|ugunda|ughanda|uganada
-
-[drop]
+china|chyna|shina
+india|endia
+russia|rusha
+japan|japn
+mexico|meksico
+germany|jermany
+france|frans
+italy|itly
+egypt|egpt
+thailand|tylend
+colombia|kolombia
+kenya|cenya
+DR Congo|kongo
 
 [show]
 # Only the big Congo has this many people; show it by a name that cannot be mistaken for its small neighbour.

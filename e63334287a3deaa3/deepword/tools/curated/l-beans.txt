@@ -89,8 +89,6 @@ gigante beans
 beluga lentils
 tonka bean
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 Little Marvel peas
@@ -294,7 +292,6 @@ Canned peas
 Tinned peas
 Wasabi green peas
 Roasted chickpeas
-Aquafaba
 Socca
 Panisse
 Dhokla
@@ -975,8 +972,6 @@ Merlin navy
 Medalist navy
 Sanilac navy
 Seaway navy
-
-[drop]
 
 [show]
 # A better name to show for an answer: answer|Shown Name

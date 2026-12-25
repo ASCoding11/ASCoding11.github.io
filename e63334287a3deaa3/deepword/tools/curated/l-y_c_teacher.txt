@@ -35,6 +35,50 @@ Mr. Crocker
 Coach Carter
 Ava Coleman
 --- 30
+Professor Lockhart
+Professor Flitwick
+Professor Sprout
+Professor Trelawney
+Professor Moody
+Gregory Eddie
+Barbara Howard
+Coach Taylor
+John Keating
+Indiana Jones
+Ross Geller
+All Might
+Satoru Gojo
+Coach Bolton
+Miss Wormwood
+Ms. Norbury
+walter white
+Obi-Wan Kenobi
+Professor Plum
+Chiron
+Coach Boone
+Gordon Bombay
+Coach Sylvester
+mr garrison
+Superintendent Chalmers
+Mrs. Jewls
+Mr. Krupp
+Johnny Lawrence
+Jess Day
+Professor Slughorn
+Mr. Ray
+Miss Finster
+Master Roshi
+Eraser Head
+Mary Poppins
+Professor Utonium
+Baldi
+Professor Moriarty
+Sensei Wu
+Nate Shelley
+Professor Farnsworth
+Mr. Vernon
+mr mackey
+Professor Quirrell
 
 [gem]
 Miss Nelson
@@ -46,28 +90,21 @@ The Nutty Professor
 
 [add]
 PC Principal
-Mrs. Puff's boating school
 Professor Membrane
 Mr. Elliot
-Mr. Shue
-Emma Pillsbury
-Holly Holliday
-Mr. Schue
-Mr. Feeny's class
-Mr. Strickland
+Emma Pillsbury|ms pillsbury|miss pillsbury|mrs pillsbury
+Holly Holliday|holly holiday|gwyneth paltrow glee
+Mr. Strickland|principal strickland|strickland|back to the future principal
 Professor Hinkle
-Professor Calculus|cuthbert calculus
+Professor Calculus|cuthbert calculus|calculus|tintin professor
 Professor Quatermass
 Professor Abronsius
-Wilhelmina Grubbly-Plank
 Eulalie Hicks
-Professor Van Helsing|van helsing
-Hank McCoy
-Ororo Munroe
+Professor Van Helsing|van helsing|dr van helsing|abraham van helsing
 Harold Hill
-Coach Gary Gaines
+Coach Gary Gaines|coach gaines|gary gaines
 Tami Taylor
-Daniel LaRusso
+Daniel LaRusso|daniel larusso sensei|daniel san|mr larusso
 Terry Silver
 Pai Mei
 Tigress
@@ -91,7 +128,7 @@ Gyro Gearloose
 Mr. Mazzara
 Coach Kleats
 Coach Clayton
-Louis the yard teacher
+Louis the yard teacher|louis
 Miss Zarves
 Mr. Fyde
 Mr. Rected
@@ -150,8 +187,6 @@ Coach Tanaka
 Ittetsu Takeda
 Coach Nekomata
 Coach Washijo
-Toshinori Yagi
-Hizashi Yamada
 Nemuri Kayama|midnight
 Ectoplasm
 Cementoss
@@ -163,24 +198,20 @@ Hound Dog
 Recovery Girl
 Principal Nezu|nezu
 Gran Torino
-Might Gai
 Yamato
 Ebisu
 Third Hokage
 Orochimaru
-Minato Namikaze
+Minato Namikaze|minato|minato sensei|4th hokage|fourth hokage
 Killer Bee
-Masamichi Yaga
-Kento Nanami
+Masamichi Yaga|yaga|principal yaga
+Kento Nanami|nanami|nanamin|nanami sensei
 Yoshinobu Gakuganji
 Utahime Iori
 Kumiko Yamaguchi|yankumi
-Minamo Kurosawa
-Nyamo
-Sawako Yamanaka
-Miss Sawa-chan|sawa-chan
+Minamo Kurosawa|nyamo|kurosawa sensei
+Sawako Yamanaka|miss sawa chan|sawa chan
 Yoruichi Shihouin
-Jiraiya-sensei
 Goku
 Glynda Goodwitch
 Miss Tick
@@ -190,8 +221,8 @@ Mr. Brunner
 Ms. Bellum
 Ms. Mellon
 mr hand|Mr. Hand
-mr garrison|Mr. Garrison|herbert garrison
-mr mackey|Mr. Mackey
+mr garrison|Mr. Garrison|herbert garrison|mr garison|garrison|south park teacher|mr garisson
+mr mackey|Mr. Mackey|mr macky|mackey|mr mackie
 principal victoria|Principal Victoria
 ms choksondik|miss choksondik
 ms bitters|miss bitters
@@ -200,9 +231,9 @@ mrs krabappel|edna krabappel
 principal skinner|seymour skinner
 mr largo|dewey largo
 mr bergstrom|Mr. Bergstrom
-professor moriarty|Professor Moriarty
+professor moriarty|Professor Moriarty|moriarty|james moriarty|professor moriarity|proffesor moriarty
 henry higgins|professor higgins|professor henry higgins
-walter white|mr white
+walter white|mr white|walt white|heisenberg|breaking bad teacher|walt|mr white breaking bad
 fred rogers|mister rogers|mr rogers
 professor aronnax|pierre aronnax
 professor x|charles xavier|professor xavier
@@ -212,8 +243,8 @@ coach carter|ken carter
 coach boone|herman boone
 coach taylor|eric taylor|coach eric taylor
 obi wan kenobi|ben kenobi|obi-wan
-li shang|captain li shang|shang
-professor porter|archimedes q porter
+li shang|captain li shang|shang|captain shang|mulan captain
+professor porter|archimedes q porter|archimedes porter|jane's dad
 professor callaghan|robert callaghan|dr callaghan
 ms jenn|miss jenn
 principal weatherbee|waldo weatherbee|mr weatherbee
@@ -231,7 +262,6 @@ professor kingsfield|charles kingsfield
 mr kotter|gabe kotter
 ms norbury|sharon norbury
 mr vernon|richard vernon
-principal ed rooney|ed rooney
 indiana jones|henry jones jr|dr jones|professor jones
 robert langdon|professor langdon
 professor gerald lambeau|gerald lambeau|professor lambeau
@@ -267,16 +297,15 @@ doctor oobleck|bartholomew oobleck
 mustrum ridcully|archchancellor ridcully
 coach hedge|gleeson hedge
 principal haney|mr haney
-glinda|glinda the good witch
 dr bunsen honeydew|bunsen honeydew
 professor wernstrom|ogden wernstrom
-mr peabody|Mr. Peabody
+mr peabody|Mr. Peabody|mister peabody
 mrs tingle|eve tingle
 professor slater|michelle slater
 dean pelton|craig pelton
 herb brooks|coach herb brooks
 tony d'amato|coach tony d'amato
-roy kent|coach roy kent
+roy kent|coach roy kent|coach kent|roy
 rocky balboa|Rocky Balboa
 frankie dunn|Frankie Dunn
 superintendent chalmers|gary chalmers
@@ -299,13 +328,13 @@ Miss Binney
 Mrs. Griggs
 Miss Slovak
 Ms. Jacobson
-Mr. DeMartino
-Ms. Li|angela li
+Mr. DeMartino|demartino
+Ms. Li|angela li|principal li
 Mr. O'Neill
 Ms. Barch
 Ms. Defoe
-Mr. Van Driessen
-Coach Buzzcut
+Mr. Van Driessen|van driessen
+Coach Buzzcut|buzzcut|buzz cut
 Principal McVicker
 Headmaster Charleston
 Headmistress Queller
@@ -353,7 +382,7 @@ William Hundert
 Miss Lippy
 Veronica Vaughn
 Paul Hunham
-Hayden Fox
+Hayden Fox|coach hayden fox|coach fox
 Coach Orion|ted orion
 Don Haskins
 Coach Bud Kilmer|bud kilmer
@@ -361,7 +390,7 @@ Coach Red Beaulieu
 Doc Hudson
 Miss Othmar
 Professor Marvel
-The Professor|roy hinkley
+The Professor|roy hinkley|gilligan's island professor|the professor from gilligans island|professor gilligans island
 Ian Chesterton
 Barbara Wright
 Ms. Kawakami|sadayo kawakami
@@ -427,7 +456,7 @@ Steven Harper
 Harry Senate
 Miss Brooks|connie brooks
 Mr. Novak
-Mr. Shorofsky
+Mr. Shorofsky|shorofsky
 Mr. Raditch|principal raditch
 Mr. Simpson
 Ms. Hatzilakos
@@ -472,10 +501,10 @@ Professor Jennings
 Dean Pritchard
 Professor Brand
 Curt Connors
-Gobber
+Gobber|gobber the belch
 Sensei Garmadon
 Joe Gardner
-Mr. Spittle
+Mr. Spittle|principal spittle
 Professor Crumbs
 Principal Hackett
 Professor Rotwood
@@ -490,7 +519,7 @@ Mrs. Pommelhorst
 Coach Steve
 Principal Petersen
 Dr. Sturgis
-Whitey Durham
+Whitey Durham|coach whitey|whitey
 Ezra Fitz
 Coach Billy Baker
 Chidi Anagonye
@@ -537,10 +566,10 @@ Coach Conrad
 Sister Sarah Joan
 Bill Anderson|mr anderson
 Dr. Larabee|joshua larabee
-Irv Blitzer
+Irv Blitzer|irv|coach irv|cool runnings coach
 Jack Lengyel
 Ben Schwartzwalder
-Jimmy McGinty
+Jimmy McGinty|coach mcginty|mcginty
 Ed Gennero
 Pete Bell
 Master Po
@@ -576,3 +605,169 @@ Frank Tassone
 Principal Morita
 Ms. Warren
 Cyclops
+Professor Ratigan|ratigan
+Professor Coldheart
+Professor Wiseman
+Mr. Monroe
+Vice Principal Crubbs|mr crubbs|principal crubbs
+Mr. Rosso
+Principal Wood
+Coach Z
+Coach McGuirk|coach mcgurk|mcguirk
+Patches O'Houlihan|patches|patches o houlihan
+Mrs. McClusky|mrs mccluskey
+Mr. Iglesias|gabe iglesias
+Mr. Frond|phillip frond
+Ms. LaBonz
+Principal Spoors
+Bernie Kropp|incredibles teacher
+Dan Devine|coach dan devine|coach devine
+Ara Parseghian|coach parseghian
+Principal Waxelplax
+Albus Dumbledore|prof dumbledore|headmaster dumbledore
+Severus Snape|prof snape|snap|servus snape
+Minerva McGonagall|mcgonagall|mcgonagal|mcgonagle|prof mcgonagall|mcgonnagal|magonagall|mcgonigal|mcgonnagall|mcgonagol|mcgonigle|professor mcgoogle
+Miss Honey|ms honey|mrs honey|jenny honey|matilda's teacher|teacher from matilda
+Miss Frizzle|ms frizz|the frizz|frizzle|magic school bus teacher|mrs frizz|the teacher from magic school bus
+Miss Trunchbull|principal trunchbull|headmistress trunchbull|principal from matilda
+Mrs. Puff|miss puff|spongebob's teacher|mrs. pufferfish|mrs puff spongebob|mrs pough|mrs. poof
+Mr. Feeny|feeny|mr feenie|mr finny|feeney|boy meets world teacher|mr phiny
+Professor X|xavier|prof x|professor charles xavier
+Principal Skinner|skinner|mr skinner|principal seymour skinner|skiner|principle skiner|simpsons principal
+Hagrid|professor hagrid|haggred
+Mr. Miyagi|miyagi|sensei miyagi|mister miyagi|miagi|mr miaggi|karate kid teacher
+Professor Oak|prof oak|oak
+Yoda|master yoda|yota
+Mr. Ratburn|ratburn|nigel ratburn|arthur's teacher|mr rat
+Janine Teagues|janine|ms teagues|miss teagues|janine abbott elementary|abbott elementary teacher|miss janine
+Ted Lasso|coach lasso|coach ted|coach ted lasso
+Dewey Finn|ned schneebly|mr schneebly|dewey|mr finn|school of rock teacher|mr s school of rock|jack black school of rock|mr sneebly|mr schneebley
+Professor Lupin|lupin|lupen|remus|professor remus lupin
+Mrs. Krabappel|krabappel|bart's teacher|ms crabapple|miss crabapple
+Master Splinter|sensei splinter|ninja turtles teacher
+Mr. Belding|belding|principal belding|principle belding
+Principal Rooney|mr rooney|rooney|ed rooney|dean rooney|principal ed rooney|ferris bueller principal
+Master Shifu|kung fu panda teacher|sifu
+Kakashi Hatake|kakashi sensei|sensei kakashi
+Will Schuester|glee teacher|mr schu|mr schue|mr shue|mr shoe glee|mr shu
+Dolores Umbridge|umbridge|umbrige|umbrage|delores umbrage|ombridge
+Mr. Crocker|crocker|timmy turner's teacher|fairly oddparents teacher
+Ava Coleman|ava|principal ava|ava abbott elementary|abbott elementary principal|principle ava|eva coleman
+Professor Lockhart|lockhart|gilderoy|professor lockheart|lockheart|gilderoy lockheart|professor lock heart
+Professor Sprout|sprout|proffesor sprout
+Professor Flitwick|flitwick|professor flitwik|professor flickwick|flickwick
+Professor Trelawney|trelawney|professor trelawny|trelawny|professor trelauney
+Professor Slughorn|slughorn|slug horn
+Professor Quirrell|quirrell|professor quirrel|professor quirell|quirrel|quirell|professor squirrel|professor quirel
+Professor Moody|moody|mad eye
+Madam Hooch|hooch|madame hooch|mrs hooch
+Igor Karkaroff|karkaroff|karkarov|igor karkarof
+Armando Dippet|headmaster dippet|professor dippet|dippet
+Phineas Nigellus Black|professor black|headmaster black|phineas nigellus
+Coach Sylvester|sue|coach sue|sylvester|coach sue sylvester|sue silvester
+Coach Bolton|coach jack bolton|troy's dad|bolton|troy boltons dad|coach boltan
+Ms. Darbus|miss darbus|mrs darbus|darbus|ms darbis|miss darbis
+Coach Taylor|friday night lights coach|coach tailor
+Coach Boone|coach herman boone|coach boon|remember the titans coach|coach bone
+Bill Yoast|coach yoast|yoast
+Gordon Bombay|coach gordon bombay|mighty ducks coach|bombay|gordon bombey
+Norman Dale|coach norman dale
+Mickey Goldmill|mickey|mick|coach goldmill|rocky's coach|mickey from rocky|mickey rocky
+Morris Buttermaker|coach buttermaker|buttermaker|bad news bears coach
+Coach Klein|waterboy coach
+Coach Ernie Pantusso|coach pantusso|coach from cheers
+Jimmy Dugan|coach dugan|a league of their own coach
+Coach Beard|willis beard
+Nate Shelley|nate|coach nate|nathan shelley|nate the great ted lasso
+Principal Prickly|principal prickley|prickly|recess principal|principle prickly
+Miss Grotke|ms grotke|mrs grotke
+Miss Finster|ms finster|mrs finster|finster
+Mrs. Jewls|mrs jewels|mrs jules|miss jewls|ms jewls|wayside school teacher|mrs jewel
+Mrs. Gorf|ms gorf|miss gorf|gorf
+John Keating|professor keating|keating|dead poets society teacher|robin williams dead poets society
+Ms. Norbury|mrs norbury|miss norbury|norbury|mean girls teacher|tina fey mean girls
+Principal Duvall|ron duvall|duvall|mean girls principal|mr duvall
+Economics teacher from Ferris Bueller|bueller bueller teacher|ferris bueller teacher|bueller teacher
+Professor Utonium|powerpuff girls professor|utonium|professor powerpuff girls|proffesor utonium|powerpuff professor|powerpuff girls dad
+Professor Farnsworth|farnsworth|prof farnsworth|professor farnswerth|futurama professor
+Ross Geller|ross|dr geller|professor geller|mr geller|ross from friends|dr ross geller|ross gellar|doctor geller
+Ted Mosby|professor mosby|mosby|ted from how i met your mother|ted mosbey
+Jess Day|jessica day|miss day|jess|jess from new girl|new girl teacher|ms day
+Gregory Eddie|gregory|mr eddie|gregory abbott elementary|greg eddie
+Barbara Howard|barbara|ms howard
+Melissa Schemmenti|melissa|ms schemmenti|miss schemmenti
+Jacob Hill|jacob|mr hill|jacob abbott elementary
+Jeff Winger|professor winger
+Ben Chang|chang
+Dean Pelton|the dean|dean from community
+Eraser Head|aizawa sensei|shouta aizawa
+All Might|toshinori yagi|toshinori|almight|toshinori all might
+Present Mic|hizashi yamada|present mike
+Iruka Umino|iruka sensei
+Might Guy|might gai|guy sensei|gai sensei|mighty guy
+Satoru Gojo|gojo sensei|gojo satoru|gojo satoro|satoru goju
+Asuma Sarutobi|asuma|asuma sensei
+Kurenai Yuhi|kurenai|kurenai sensei
+Jiraiya|jiraiya sensei|jiraya|pervy sage|jiriya
+Master Roshi|roshi|master rochi|master roshy|turtle hermit
+Koro-sensei|koro sense|coro sensei
+Miss Wormwood|ms wormwood|mrs wormwood|calvin's teacher|calvin and hobbes teacher
+Charlie Brown's teacher|mrs othmar|peanuts teacher|the teacher from charlie brown|wah wah teacher|charlie brown teacher|charlie brown's teacher wah wah
+Principal Weatherbee|weatherbee|archie's principal
+Miss Grundy|ms grundy|mrs grundy|grundy
+Ichabod Crane|ichabod|icabod crane|ickabod crane|icabod|ichabod craine|itchabod crane|sleepy hollow teacher
+Miss Stacy|ms stacy|miss stacey|mrs stacy
+Mr. Chips|mr chipping|goodbye mr chips
+Miss Viola Swamp|miss viola|miss swamp|mrs swamp
+Miss Nelson|ms nelson|mrs nelson|miss nelson is missing|miss nelsen
+Mr. Krupp|benjamin krupp|krupp|captain underpants principal|mr krup|mr crupp
+Ms. Ribble|miss ribble|mrs ribble
+Mr. Tushman|principal tushman|tushman|wonder principal
+Miss Hoover|mrs hoover|ms hoover|lisa's teacher|lisa simpson's teacher
+Superintendent Chalmers|chalmers|super nintendo chalmers|superintendant chalmers
+Robert Langdon|langdon|da vinci code professor
+Professor Kirke|professor kirk|digory|the professor from narnia|narnia professor
+Professor Layton|layton|professor hershel layton|hershel|professor leighton
+Professor E. Gadd|e gadd|professor gadd|elvin gadd|professor egad|egadd
+Professor Frink|frink|professor john frink|john frink
+The Nutty Professor|julius kelp|buddy love|nuty professor
+Mr. Barkin|barkin
+Mr. Simmons|hey arnold teacher|robert simmons
+Mr. Vernon|vernon|principal vernon|assistant principal vernon|breakfast club principal
+Principal Snyder|snyder|buffy principal
+Rupert Giles|giles|rupert|mr giles|buffy librarian
+Principal Brown|principal nigel brown|gumball principal
+Miss Simian|ms simian|mrs simian
+Bobby Finstock|finstock|teen wolf coach
+Ms. Keane|miss keane|mrs keane|keane|ms keen
+Marilyn Thornhill|miss thornhill|thornhill
+Weems|wednesday principal|nevermore principal
+Principal Figgins|figgins|glee principal
+Phil|phil from hercules|hercules trainer|phil hercules|hercules's trainer
+Mr. Ray|finding nemo teacher|nemo's teacher|mister ray|mr ray finding nemo|finding nemo stingray
+Dean Hardscrabble|hardscrabble|monsters university dean
+Indiana Jones|doctor jones|dr indiana jones|indianna jones|indy jones|doctor indiana jones
+Dr. Henry Jones Sr.|henry jones|professor henry jones|henry jones sr|indiana jones dad
+Fraulein Maria|maria von trapp|maria sound of music|sound of music teacher|frauline maria|maria from sound of music
+Storm|ororo munroe|ororo
+Beast|hank mccoy|dr mccoy|beast x men
+Professor Grubbly-Plank|wilhelmina grubbly-plank|grubbly plank
+Obi-Wan Kenobi|obi one kenobi|obi wan kenobe|obi wan canobi
+Luke Skywalker|master luke
+Baldi|baldy|baldi's basics|baldis basics teacher
+Johnny Lawrence|sensei lawrence|sensei johnny lawrence|sensei johnny
+John Kreese|kreese|sensei kreese|john creese|sensei creese
+Professor Plum|plum clue|prof plum|proffesor plum
+Mary Poppins|marry poppins
+Miss Clavel|ms clavel|madeline teacher|miss clavell|madeline's teacher|mrs clavel
+Merlin|merlin the wizard|merlyn
+Mr. Kotter|kotter|welcome back kotter
+Uncle Iroh|iroh
+Sensei Wu|sensei woo|ninjago sensei|ninjago teacher
+Bruce Banner|professor banner hulk
+Coach John|coach john big nate
+Annie Sullivan|anne sullivan|helen keller's teacher
+
+[drop]
+principal ed rooney
+maria von trapp

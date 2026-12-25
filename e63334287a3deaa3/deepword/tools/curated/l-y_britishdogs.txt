@@ -116,6 +116,8 @@ Sealyham terrier|sealyham
 Skye terrier|skye
 Sussex spaniel|sussex
 Scottish terrier|scotty
+Collie|colly|coli
+Westie|westy
 
 [drop]
 jack russell

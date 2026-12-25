@@ -369,6 +369,11 @@ mint julep mocktail|mint julep|mint juleps
 mint pea soup|mint and pea soup
 Fannie May Mint Meltaways|fannie may mints
 Toblerone Mint|mint toblerone
+junior mints|jr mints
+york peppermint patty|york patty|york patties
+mentos|mintos
+cough drops|coff drops|cauf drops
+starlight mints|starlite mints
 
 [drop]
 mint glazed donut

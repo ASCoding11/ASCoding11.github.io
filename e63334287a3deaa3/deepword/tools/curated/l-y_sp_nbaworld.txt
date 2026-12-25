@@ -71,7 +71,7 @@ Josh Giddey|giddey
 Josh Green|green
 Jock Landale|landale
 Jonah Bolden|bolden
-Kyrie Irving|kyrie|irving
+Kyrie Irving|kyrie|irving|uncle drew|kyri
 Xavier Cooks|cooks
 Duop Reath|reath
 Jack White|white
@@ -341,6 +341,21 @@ Ndudi Ebi|ebi
 Pape Sow|sow
 Deng Gai|gai
 Sergio de Larrea|de larrea
+Giannis Antetokounmpo|giannis adetokunbo
+Luka Doncic|luka don
+Nikola Jokic|yokich|nik jokic|yokic
+Yao Ming|yow ming
+Victor Wembanyama|victor wemby
+Dirk Nowitzki|novitski
+Shai Gilgeous-Alexander|shai gilgis alexander
+Rudy Gobert|rudy gobair
+Steve Nash|stephen nash
+Hakeem Olajuwon|hakeem the dream
+Kristaps Porzingis|kristaps|christaps porzingis
+Pau Gasol|pow gasol
+Dikembe Mutombo|motumbo|matumbo
+Ben Simmons|benjamin simmons
+Arvydas Sabonis|big sabonis
 
 [drop]
 ettore messina

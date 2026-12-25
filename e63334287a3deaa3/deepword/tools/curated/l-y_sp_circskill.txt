@@ -64,8 +64,8 @@ chinese pole
 
 [add]
 Knife throwing|axe throwing|throwing knives|knife thrower
-Sword swallowing|sword swallower|swallowing swords
-Lion taming|tiger taming|lion tamer|taming lions|lion tricks|lions|lion|lion act|tigers|tiger
+Sword swallowing|sword swallower|swallowing swords|sword swalowing
+Lion taming|tiger taming|lion tamer|taming lions|lion tricks|lions|lion|lion act|tigers|tiger|lion tameing
 Elephant act|elephant riding|elephants|elephant tricks
 Horse riding act|equestrian act|trick riding|horse riding|horse tricks|horse acts|horses|horse|pony riding
 Bareback riding
@@ -394,6 +394,9 @@ aerial silks|ribbons|ribbon dancing
 puppetry|puppeteer
 tap dancing|tap dance|tap dancer
 dog tricks|dogs|dog
+gymnastics|jimnastics
+tightrope|titerope
+balloon animals|ballons
 
 [drop]
 skateboarding tricks

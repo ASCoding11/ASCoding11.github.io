@@ -66,8 +66,6 @@ kumquat
 starfruit
 guava
 
-[deep]
-
 [gem]
 # Real trees with fruit or nuts you can eat that few people think of: the custard-like pawpaw of the eastern US, the
 # medlar and loquat, the jujube (red date), carob pods, the monkey puzzle's big seeds, the strawberry tree, and the
@@ -562,7 +560,6 @@ Davidson's plum
 Illawarra plum
 Burdekin plum
 Lemon aspen
-Bush tomato
 Macadamia integrifolia
 Wild orange
 Native cherry
@@ -596,7 +593,6 @@ Moreton Bay chestnut
 Malabar chestnut
 Guiana chestnut|Money tree
 Pachira
-Water chestnut tree
 Horse plum
 Indian jujube|Ber
 Chinese jujube|Chinese date|Red date
@@ -644,7 +640,6 @@ Nipa palm
 Chilean wine palm|Coquito palm
 Coco de mer
 areca palm
-Sago palm
 Oil palm
 Babassu palm
 Tucuma
@@ -654,8 +649,6 @@ Mangaba
 Coffee tree
 Allspice tree|Pimento tree
 Clove tree
-Mace
-Bay laurel
 Cinnamon tree
 Curry tree
 Neem tree
@@ -676,12 +669,10 @@ Hog plum tree
 Spondias
 Pulasan tree
 Snake fruit tree
-Pepino tree
 Naranjilla
 Carambola tree
 Mountain papaya
 Babaco
-Banana passionfruit
 Kiwi tree
 Mountain apple tree
 Wampee
@@ -718,7 +709,6 @@ Tanoak
 Mastic tree
 Terebinth
 Atlantic pistachio
-Tung tree
 Pili tree
 Canarium
 Kenari nut
@@ -954,7 +944,6 @@ Fukushu kumquat
 Australian finger lime tree
 Blood lime
 Round lime
-Sweet granadilla
 Grafted avocado
 Hass avocado tree
 Brogdon avocado
@@ -1867,7 +1856,6 @@ Pacay
 Guaba
 Monkey apple
 Wild custard apple
-Llama
 Bullocks heart tree
 Annona
 Atemoya tree
@@ -2008,9 +1996,6 @@ Theobroma
 Arabica coffee
 Robusta coffee
 Liberica coffee
-Guarana
-Mate
-Tea tree camellia|tea plant
 Cashew apple
 Wild cashew
 Monkey cashew
@@ -2029,3 +2014,6 @@ Shagbark hickory nut
 Hican tree
 
 [drop]
+mate
+sweet bay
+sago palm

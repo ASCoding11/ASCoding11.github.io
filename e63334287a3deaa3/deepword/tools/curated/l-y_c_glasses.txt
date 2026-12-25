@@ -338,6 +338,16 @@ Mr. Magoo|magoo
 Hermes Conrad|hermes
 Priya Mangal|priya
 Arnold Perlstein|arnold from the magic school bus
+Clark Kent|clarke kent|clarkent
+Arthur Read|author|arthur the aardvark
+Carl Fredricksen|karl from up|karl fredricksen
+Mr. Magoo|mister magoo|mr magu
+Mirabel Madrigal|maribel
+Marcie|marcy
+Steve Urkel|erkel
+Simon|simon chipmunk
+Mr. Peabody|mister peabody
+Dilbert|dillbert
 
 [drop]
 baljeet

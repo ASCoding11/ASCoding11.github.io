@@ -439,6 +439,12 @@ Ticket inspector|train guard
 Farmer|farm worker
 Dishwasher|dish washer
 Lineman|electrical lineman
+Chef|shef|chfe
+Flight attendant|flite attendant
+Cashier|cashear
+Marine|marin
+Astronaut|astronot
+Maid|miad|mayd
 
 [drop]
 professor

@@ -36,3 +36,11 @@ Ouranosaurus
 Einiosaurus
 Amargasaurus
 Euoplocephalus
+
+[drop]
+spheroolithus
+guegoolithus
+paraspheroolithus
+megaloolithus
+cairanoolithus
+dendroolithus

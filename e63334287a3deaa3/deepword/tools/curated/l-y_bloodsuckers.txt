@@ -247,6 +247,11 @@ jigger|chigoe flea|jigger flea|sand flea
 Dust mite|house dust mite
 Varroa mite|honey bee mite|honeybee mite
 Horsefly|horse fly|horse flies|horseflies
+Tick|tik
+Flea|flee
+Worm|werm
+Midge|mige
+Gnat|nat|knat
 
 [drop]
 bed bugs

@@ -35,6 +35,123 @@ Sugar
 Tablet
 Ducks
 --- 30
+People
+Paintbrush
+Macaroni
+Ramen noodles
+Coffee
+Hot chocolate mix
+Lemonade mix
+Drink mix
+Protein powder
+Electrolytes
+Mint
+Cucumber slices
+Lime
+Strawberries
+Honey
+Oatmeal
+Corn
+Carrots
+Broccoli
+Vegetables
+Beans
+Crab
+Shrimp
+Chicken
+Jello
+Baking soda
+Vinegar
+Oil
+Flour
+Lettuce
+Apples
+Watermelon
+Soda cans
+Pots and pans
+Silverware
+Cup
+Plates
+Dirty laundry
+Laundry detergent
+Bleach
+Mop
+Rag
+Towel
+Bath salts
+Epsom salt
+Essential oils
+Shampoo
+Hair
+Baby
+Dog
+Toes
+Finger
+Face
+Goldfish
+Turtle
+Frog
+Coral
+Seaweed
+Fish food
+Coins
+Rocks
+Sticks
+Leaves
+Paper boat
+Pool noodle
+Inner tube
+Raft
+Beach ball
+Surfboard
+Kayak
+Jet ski
+Ship
+Buoy
+Oar
+Fishing line
+Fishing lure
+Hook
+Fishing net
+Diver
+Snorkel
+Seeds
+Roses
+Plant food
+Christmas tree
+Dye
+Easter eggs
+Paint
+Medicine
+Candles
+Flower petals
+Glitter
+Dry ice
+Straw
+Pool toys
+Sand
+Dirt
+Trash
+Fruit
+Orange slices
+Bread
+Dish soap
+Juice
+Water gun
+Life jacket
+Swim goggles
+Fishing rod
+Worms
+Cat
+Legs
+Arms
+Yacht
+Jewelry
+Ice pack
+Pool chemicals
+Vitamin C tablet
+swimmers
+bottle
 
 [lure]
 Potatoes
@@ -101,9 +218,7 @@ Jasmine rice
 Basmati rice
 Oats
 Steel cut oats
-Hard boiled eggs
 Poached eggs
-Soft boiled eggs
 Crab legs
 Crawfish
 Mussels
@@ -117,8 +232,6 @@ Bones
 Soup bones
 Beef bones
 Chicken bones
-Stock cube
-Bouillon
 Broth concentrate
 Soup base
 Miso paste
@@ -158,9 +271,9 @@ Instant coffee
 Coffee grounds
 Coffee beans
 Cold brew bag
-Cocoa
+Cocoa|cocoa powder
 Hot cocoa
-Drink mix
+Drink mix|flavoring|flavouring|powder|flavor|flavor drops
 Crystal Light
 Tang
 Water enhancer
@@ -192,7 +305,6 @@ Sea salt
 Pink salt|Himalayan salt
 Kosher salt
 Rock salt
-Salt water
 Ice cubes
 Crushed ice
 Ice chips
@@ -210,7 +322,7 @@ Cleaning tablet
 Dishwasher tablet
 Dishwasher pod
 Laundry pod
-Dish soap
+Dish soap|washing up liquid
 Detergent
 Fabric softener
 OxiClean
@@ -228,27 +340,22 @@ Body wash
 Bubble solution
 Bath toys
 Squirt toys
-Boat toy|toy boat
-Toy fish
-Toy shark
-Toy whale
-Bath books
 Foam letters
 Water balloons
 Water gun
 Squirt gun
 Super Soaker
-Swim goggles
+Swim goggles|swimming goggles
 Swim cap
 Water wings|floaties
-Life jacket
+Life jacket|life vest
 Arm floats
 Swim ring
-Diving sticks
-Diving toys
+Diving sticks|dive sticks
+Diving toys|dive toys
 Pool torpedo
 Pool vacuum
-Pool chemicals
+Pool chemicals|chemicals|chemical
 Chlorine tablets
 Shock
 Algaecide
@@ -289,8 +396,7 @@ Bait
 Worms
 Fishing bobber|bobber
 Sinker
-Fishing pole
-Fishing rod
+Fishing rod|fishing pole
 Fly
 Crab pot
 Minnow trap
@@ -320,7 +426,7 @@ Paddle
 Rudder
 Propeller
 Outboard motor
-Water pump
+Water pump|pump
 Steamer basket
 Sous vide bag|sous vide
 Vacuum sealed bag
@@ -356,7 +462,7 @@ Agar
 Cornstarch
 Arrowroot
 Bread
-Stale bread
+Stale bread|bread for ducks
 Dough
 Bread dough
 Pizza dough
@@ -404,9 +510,7 @@ Cut flowers
 Wildflowers
 Floating candles
 Floating flowers
-Lucky coins
 Pennies
-Wishing well coins
 Bottle
 Glass bottle
 Soda bottle
@@ -418,7 +522,6 @@ Gel pack
 Cold compress
 Hot compress
 Washrag
-Flannel
 Loofah
 Pumice stone
 Bath sponge
@@ -452,7 +555,7 @@ Turmeric
 Beet juice
 Tea strainer
 Tea ball|tea infuser
-Water filter
+Water filter|filter|purifier
 Brita filter
 Filter cartridge
 Charcoal stick
@@ -464,7 +567,6 @@ Citric acid
 CLR
 Bleach tablets
 Toilet bowl cleaner
-Drain cleaner
 Septic treatment
 Enzyme cleaner
 Plant fertilizer
@@ -487,11 +589,10 @@ Vanilla extract
 Almond extract
 Peppermint extract
 Peppermint oil
-Eucalyptus oil
+Eucalyptus oil|eucalyptus
 Tea tree oil
 Lavender oil
-Bath milk
-Oatmeal bath
+Bath milk|milk bath
 Colloidal oatmeal
 Magnesium flakes
 Dead Sea salt
@@ -518,13 +619,10 @@ Pipette
 Salt crystals
 Crystal growing kit
 Borax crystals
-Sugar crystals
 Pipe cleaners
 Cartesian diver
 Potassium
 Calcium
-Magnesium
-Zinc
 Lithium
 Liquid nitrogen
 Hot rock
@@ -548,7 +646,7 @@ Ivory soap
 Bar of soap
 Artificial reef
 Concrete
-Cement
+Cement|concrete mix
 Mortar
 Plaster
 Plaster of Paris
@@ -557,21 +655,13 @@ Papier-mache
 Oobleck
 Instant snow
 Snowballs
-Carbon dioxide
-CO2
+Carbon dioxide|co2|carbonation
 Bubbles from a SodaStream|SodaStream
-Fruit infusion
-Detox water
-Cucumber water
-Lemon water
-Mint water
-Sugar water
 Hummingbird nectar
 Pets
 Cat
 Swimmers
 Kids
-Children
 Surfers
 Legs
 Arms
@@ -579,9 +669,7 @@ Wrists
 Ankles
 Knees
 Sprained ankle
-Bruise
 Burn
-Wound
 Cut finger
 Splinter
 Nose rinse|neti pot
@@ -590,3 +678,79 @@ Paper lanterns
 Diyas
 Flower garlands
 Wreath
+Lemonade mix|lemonade powder|lemonade
+Orange slices|orange|oranges
+Vitamin C tablet|vitamin c|vitamin tablet
+Dishes|dirty dishes
+Oatmeal|porridge
+Hot chocolate mix|hot chocolate|hot cocoa powder
+Jell-O mix|jelly|jello powder|jelly cubes
+Fishing lure|lure|lures
+Fishing net|net|nets
+Pool float|float|floats
+People|person|a person|children|humans
+Yourself|me|myself|my body
+Feet|foot|your foot|sore feet|my feet
+Face|head|your head|your face|my face
+Cut stems|roots|stems
+Dentures|teeth|false teeth|fake teeth
+Waterproof camera|camera|waterproof phone
+Oil|olive oil
+Sponge capsules|sponge animals|grow toys
+Grow dinosaur|dinosaur egg toy
+Iodine tablet|iodine
+Toy submarine|submarine toy
+Fins|flippers|swim fins
+Diving rings|rings
+Bridge pillars|bridge
+Dock|pier|jetty
+Copper pipe|pipe|pipes
+Frozen meat|meat
+Vegetables|veggies|vegetables to boil|veg
+Pots and pans|pot|pan|pots|pans
+Fish food|duck food
+Trash|litter|garbage|pollution|rubbish
+Laundry detergent|stain remover|washing powder|laundry soap
+Food coloring|blue dye
+Lobster trap|lobster pot
+Paper boat|origami boat
+Bath oil|bath oils
+Eggs|hard boiled eggs|soft boiled eggs|boiled eggs
+Bouillon cube|stock cube|bouillon|oxo cube|stock cubes
+Coins|lucky coins|wishing well coins
+Toys|toy fish|toy shark|toy whale|boat toy
+Swimsuit|bathing suit|bikini
+Bath bomb|lush bath bomb
+Paintbrush|dirty paintbrush
+Ramen noodles|instant ramen|noodle
+Dog|my dog
+Hair|your hair|my hair
+Baby|a baby|babies
+Submarine|submarines
+Tablet|tablets|dissolving tablet
+Flowers|flower|fresh flowers
+Ship|ships
+Seeds|seed
+Washcloth|flannel|face cloth
+Strawberries|strawberry
+Potatoes|potato
+Lettuce|salad
+Fruit|fruits|sliced fruit
+Grapes|grape
+Bucket|pail
+Toilet paper|loo roll|toilet roll
+Fish|fihs|fsih
+Boat|baot|bote
+Ice|ise|icce
+Soap|saop|sope
+Toys|tosy|tyos
+Salt|satl
+Eggs|egs|eggz
+Rice|riec|rcie
+Ducks|duks
+
+[drop]
+stains
+sore feet
+false teeth
+seaweed snacks

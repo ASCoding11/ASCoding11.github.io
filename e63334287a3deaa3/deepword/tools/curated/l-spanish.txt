@@ -53,3 +53,11 @@ uruguay|urugay|uruguai|urguay
 honduras|hondorus
 uruguay|urugway|uroguay
 paraguay|paragway
+mexico|meksico
+spain|spane
+colombia|kolombia
+cuba|kuba
+chile|chilly|chillie|shile
+costa rica|kosta rica
+el salvador|al salvador
+honduras|onduras

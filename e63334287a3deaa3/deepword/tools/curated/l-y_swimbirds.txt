@@ -30,6 +30,26 @@ Chinstrap penguin
 Wood duck
 Coot
 Duckling
+common loon
+brown pelican
+blue footed booby
+booby
+--- 30
+grebe
+snow goose
+Trumpeter Swan
+gannet
+Eurasian Teal
+moorhen
+pintail
+Flamingo
+Mandarin Duck
+mergansers
+Muscovy Duck
+Common Eider
+pekin duck
+white pelican
+petrel
 
 [gem]
 Galapagos penguin
@@ -122,10 +142,10 @@ Jaeger
 Sungrebe
 Southern screamer
 Northern screamer
-Purple swamphen
+Purple swamphen|swamphen
 Pukeko
 Western swamphen
-Water rail
+Water rail|rail
 Flamingo
 Greater flamingo
 Lesser flamingo
@@ -134,7 +154,7 @@ Speckled teal
 Pacific eider
 Eider
 Teal
-Wigeon
+Wigeon|widgeon|wigeons
 Goldeneye
 Shoveler
 Pochard
@@ -213,3 +233,17 @@ Pekin goose
 Buff goose
 Grey Landes goose|landes goose
 Danish Landrace goose
+American dipper|water ouzel
+African finfoot|finfoot
+Duck|duk|drake|duc
+Swan|swon
+Loon|lune
+Duckling|baby duck
+Goose|goos
+Gentoo penguin|gentu penguin
+Cormorant|cormarant
+
+[drop]
+ensis
+magnificent frigatebird
+wigeons

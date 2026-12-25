@@ -513,3 +513,17 @@ Prairie
 Tulip
 Fisher
 Greenberg
+Hill|hil|hille
+Stone|ston
+Woods|wods
+Rock|rok|rokc
+Forest|froest
+Snow|snwo|sonw
+Rose|rsoe|roze
+Lake|laek
+Frost|forst
+Star|satr
+Flowers|floers
+Leaf|laef|leef
+Rain|rian|rayn
+Cliff|clif

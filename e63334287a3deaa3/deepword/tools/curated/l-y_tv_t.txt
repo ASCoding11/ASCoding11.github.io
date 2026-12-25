@@ -29,6 +29,35 @@ Touched by an Angel
 Taskmaster
 Timeless
 Taxi
+Two and a Half Men
+True Blood
+True Detective
+The Traitors
+The Twilight Zone
+--- 30
+The Tonight Show
+Trailer Park Boys
+Three's Company
+Twin Peaks
+The Thundermans
+ThunderCats
+Today
+Tulsa King
+Third Rock from the Sun
+Tokyo Ghoul
+Two Broke Girls
+Thirty Rock
+Twenty Four
+Thirteen Reasons Why
+Toddlers and Tiaras
+Tipping Point
+Tracy Beaker
+Too Hot to Handle
+Teen Mom
+Trollhunters: Tales of Arcadia
+The Three Stooges
+Titans
+The Talk
 
 [gem]
 Thunderbirds
@@ -40,30 +69,30 @@ To Tell the Truth
 [add]
 The Tudors
 The Treehouse Detectives
-Two and a Half Men
+Two and a Half Men|two and half men|two and a half man|two and a half|2 and a half men|2 and half men|two in a half men|to and a half men|two an a half men|two and a haft men
 Twin Peaks: The Return
-True Blood
-True Detective
-Tales from the Crypt
+True Blood|true blud
+True Detective|true detektive|true dectective
+Tales from the Crypt|tales of the crypt|tales from the cript|tales from the cryptkeeper|tales from the crypt keeper
 That Mitchell and Webb Look
 Top Boy
-The Traitors
+The Traitors|traitors us|traitors uk|traiters|traters|celebrity traitors
 Taskmaster NZ
-Tipping Point
+Tipping Point|tiping point
 Total Wipeout
 Top of the Pops|totp
-Tracy Beaker|the story of tracy beaker
+Tracy Beaker|the story of tracy beaker|tracey beaker|tracy beeker
 Tracy Beaker Returns
 The Tracy Beaker Show
-Teen Mom
+Teen Mom|teenage mom|teen mum|teen mother
 Teen Mom 2
-Toddlers and Tiaras
-Tiny House Nation
+Toddlers and Tiaras|toddler and tiaras|toddlers in tiaras|toddlers and tierras
+Tiny House Nation|tiny houses|tiny house
 Tiny House Hunters
-Too Hot to Handle
+Too Hot to Handle|to hot to handle|too hot too handle|2 hot 2 handle
 Temptation Island
 The Talk
-Tosh.0
+Tosh.0|tosh|tosh point o|tosh point oh|tosh o|tosh point 0
 Tim and Eric Nite Live
 The Today Show
 Top Chef Junior
@@ -72,25 +101,22 @@ Tabatha Takes Over
 Tanked
 Tattoo Fixers
 Tattoo Nightmares
-The Terminator Sarah Connor
-Third Rock from the Sun|3rd rock from the sun
+Third Rock from the Sun|3rd rock from the sun|3rd rock|third rock|3rd rock from sun|third rock from sun
 The Tony Danza Show
 The Tom Green Show
 Tonight with Trevor McDonald
-Trailer Park Boys
+Trailer Park Boys|trailor park boys
 Travel Man
-Trigger Happy TV
-Two Pints of Lager and a Packet of Crisps
+Trigger Happy TV|trigger happy
+Two Pints of Lager and a Packet of Crisps|two pints of lager|two pints
 Two Doors Down
 The Two Ronnies
 The Tube
 Tiswas
-Thomas the Tank Engine and Friends
 Tots TV
 Tikkabilla
 Tinpo
 Toot the Tiny Tugboat
-Twirlywoos show
 The Twisted Whiskers Show
 The Tom and Jerry Comedy Show
 Thunderbirds 2086
@@ -98,14 +124,14 @@ Tom Clancy's Jack Ryan|jack ryan
 Treadstone
 The Test
 The Twelve
-The Tiger King|tiger king
+The Tiger King|tiger king|joe exotic
 The Trials of Gabriel Fernandez
 Twenty Twelve
 Toast of London
 Toast of Tinseltown
 The Trip
 The Tunnel
-Tru Calling
+Tru Calling|true calling
 Tin Star
 Tacoma FD
 Tarzan and Jane
@@ -117,16 +143,16 @@ Tickety Toc
 Tiny Planets
 Trucktown
 The Toy Box
-Trash Truck
+Trash Truck|garbage truck show
 Twelve Forever
 Tucker
 Thomas and Friends Big World Big Adventures
 Tractor Tom
 Toopy and Binoo
-Topsy and Tim
+Topsy and Tim|topsey and tim
 Turbo Dogs
 Twelve Kingdoms
-Tokyo Ghoul
+Tokyo Ghoul|tokyo gould|tokyo goul|tokio ghoul|tokyo gool
 Tokyo Revengers
 Tsukigakirei
 Tsurune
@@ -136,7 +162,7 @@ Tiger Mask
 Trigun Stampede
 Takt Op
 To Your Eternity
-That Time I Got Reincarnated as a Slime
+That Time I Got Reincarnated as a Slime|the time i got reincarnated as a slime|slime anime|reincarnated as a slime|tensura
 Tower of God
 Tomodachi Game
 Tonikawa
@@ -165,12 +191,12 @@ Tyler Perry's Meet the Browns|meet the browns
 Tyler Perry's Ruthless
 Tyler Perry's The Paynes
 Things You Should Have Done
-Thirteen Reasons Why|13 reasons why
+Thirteen Reasons Why|13 reasons why|thirteen reason why|13 reasons|13 reason why|thirteen reasons
 Tell Me You Love Me
 Ten Percent
-Two Broke Girls|2 broke girls
+Two Broke Girls|2 broke girls|to broke girls|two brok girls
 Tim Gunn's Guide to Style
-Teen Mom OG
+Teen Mom OG|teen mom original girls
 Teen Mom UK
 Trial & Retribution
 The Trial of Christine Keeler
@@ -266,9 +292,7 @@ Tough Love
 Threads
 Three-Body Problem|3 body problem
 The Tattooist of Auschwitz
-Tom Kitten
 The Tribe
-The Thief Lord
 The Third Eye
 The Tripods
 Tucker's Luck
@@ -278,10 +302,8 @@ Tutankhamun
 The Trials of Jimmy Rose
 The Troubleshooters
 Tiger Bay
-Theodore
 Tom Corbett, Space Cadet
 Twelve Monkeys|12 monkeys
-Treehouse of Horror
 Turks
 Temple Houston
 The Time of Our Lives
@@ -316,3 +338,105 @@ Tribe Nine
 Tierra Amarga
 Tierra de Reyes
 Triunfo del Amor
+Twenty Four|24|24 the tv show
+Twenty Twenty|20/20|twenty twenty news
+Twenty One Jump Street|21 jump street
+Thirty Rock|30 rock
+Two Twenty Seven|227
+Twenty Four Hours in A&E|24 hours in a&e
+Tenable
+Teacup Travels
+Turning Point
+Terry and June
+Trust
+Transparent
+Tia and Tamera|tia and tamara
+That Was the Week That Was|tw3
+The Three Stooges|3 stooges
+True Life
+The Taste
+Talking Tom and Friends|talking tom
+Talking Dead
+Terrahawks
+Tabitha
+That's My Mama
+Two Sentence Horror Stories
+The Thirteen Ghosts of Scooby-Doo|13 ghosts of scooby doo
+The Thing About Pam
+Tires
+TFI Friday
+This Time with Alan Partridge
+This Is England|this is england 86
+This Country
+This Farming Life
+There She Goes
+Time Gentlemen Please
+Three Girls
+Trisha
+Talking Heads
+Tee and Mo
+Tish Tash
+Tobot
+The Tatami Galaxy
+Terror in Resonance
+Tucker Carlson Tonight|tucker carlson
+Tremors
+Training Day
+Twisted
+Tiny Beautiful Things
+Twirlywoos|twirlywoos show
+Tom and Jerry Kids|tom and jerry kids show
+Teen Titans Go!|titans go
+That's So Raven|so raven|thats so raven show
+Tom and Jerry|tom jerry|jerry and tom
+That '70s Show|that seventy show|the seventies show
+Teletubbies|teletubys|tubbies
+Thomas & Friends|thomas the tank engine and friends|thomas|thomas the train|thomas train|thomas tank engine|thomas the tank|tomas the train|thomas and his friends|thomas tank|thomas the train engine
+Total Drama Island|tdi
+Teenage Mutant Ninja Turtles|teenage ninja turtles|teen mutant ninja turtles|teenage mutant turtles|teenage mutant ninja|teenage turtles
+Teen Wolf|teenage wolf|teen werewolf
+This Is Us|this us|this is about us
+Totally Spies!|totaly spys
+Top Gear|top gere
+Team Umizoomi|umi zumi|umizumi|team zoomi
+Tangled: The Series|tangled|tangled show|tangled series|rapunzel's tangled adventure|tangled the show|tangled adventures
+T.U.F.F. Puppy|tough puppy
+That '90s Show|that nineties show|the 90s show|that ninetys show
+Touched by an Angel|touched by angels
+Taxi|taxie|taksi|taxy
+Thunderbirds|thunderburds
+TaleSpin|tail spin|tailspin|talespinn
+Tiny Toon Adventures|tiny tunes|tiny tune adventures|tiny toons adventures
+The Tonight Show|tonight|tonite show|johnny carson show|jimmy fallon show
+Terminator The Sarah Connor Chronicles|terminator|sarah connor chronicles|terminator sarah connor
+Twin Peaks|twin peeks|twin pikes
+Timon and Pumbaa|timon and pumba|timone and pumba|timon pumba
+This Is Going to Hurt|this is gonna hurt
+The Tracey Ullman Show|tracey ullman|tracy ullman show|tracy ullman
+Theodore Tugboat|theodore
+The Twilight Zone|twighlight zone|the twilite zone|twilit zone
+The Thundermans|the thundermen|thundermands|thundermens
+ThunderCats|thunderkats|thunder kats
+Three's Company|three company|three is company
+Today|today's show
+Tulsa King|king of tulsa
+Trolls The Beat Goes On!|trolls tv show
+Titans|dc titans
+Tidying Up with Marie Kondo|marie kondo|tidying up|tidying up with mary kondo
+Tomb Raider The Legend of Lara Croft|tomb raider|toomb raider
+Tehran|teheran
+Tayo the Little Bus|tayo bus|tayo the bus|tayo little bus
+T.O.T.S.|tiny ones transport service
+Tamagotchi|tomagotchi|tamogotchi|tamagatchi
+Taz-Mania|taz|tasmania|tasmanian devil show
+Tuca & Bertie|tuka and bertie|tuca and birdie
+Third Watch|3rd watch
+Till Death Us Do Part|til death us do part|till death do us part
+True and the Rainbow Kingdom|true and rainbow kingdom|true rainbow kingdom|true and the rainbow
+Takeshi's Castle|takeshi castle|takeshies castle
+Total DramaRama|drama rama
+Tyler Perry's House of Payne|tyler perry house of pain
+
+[drop]
+teen titans go to the movies
+tom and jerry kids show

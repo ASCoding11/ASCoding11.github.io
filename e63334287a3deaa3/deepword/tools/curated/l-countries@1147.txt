@@ -102,10 +102,12 @@ republic of palau
 federated states of micronesia
 marshall island
 curocao
-republic of somaliland
 cook group
 nieu
 sint martin
 scottland
 cymru
 n ireland
+
+[drop]
+somaliland

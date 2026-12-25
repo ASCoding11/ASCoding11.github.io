@@ -234,7 +234,7 @@ Sopa de tomate e cebola
 Sandes mista
 Portuguese pastries|portuguese pastry
 Coelho a cacador|rabbit stew|rabbit|coelho
-Wine|portuguese wine|red wine|white wine
+Wine|portuguese wine|red wine|white wine|wyne
 Sangria|portuguese sangria
 Petiscos|portuguese tapas|tapas
 Tinned fish|canned fish|conservas|tinned seafood|fish in a tin|canned seafood
@@ -307,6 +307,17 @@ chestnuts|chestnut|castanhas
 cheese|portuguese cheese|goats cheese|goat cheese
 broa|cornbread|portuguese cornbread|portuguese corn bread
 egg tarts|tart|tarts
+cod|codd
+sardines|sardeens
+rice|ryce|rcie|riec
+soup|soop|suop|soupe|suup
+octopus|octapuss
+fish|fihs|fsih
+clams|clms
+cheese|cheez|sheese
+custard|custered
+chicken|chikin
+tuna|toona
 
 [drop]
 egg tarts|flans patissier

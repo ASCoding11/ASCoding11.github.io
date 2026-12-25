@@ -265,3 +265,10 @@ raspberry|rassberry|raspberrie|rasperry
 pomegranate|pomegranit|pommegranate|pomogranate
 beet|beatroot|beetrot
 cayenne|cayanne pepper|cayenne chile
+apple|appl|apel
+cranberry|kranberry|cranberrie
+beet|bete|biet
+grape|grap|graip|grpe
+plum|plm|pulm
+peach|pech|peche
+jalapeno|halapeno

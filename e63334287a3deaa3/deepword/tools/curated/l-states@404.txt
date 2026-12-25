@@ -30,5 +30,5 @@ iowa
 west virginia
 south dakota
 
-[deep]
-# Nothing to write: North Dakota is deep here because no said line names it.
+[drop]
+utah

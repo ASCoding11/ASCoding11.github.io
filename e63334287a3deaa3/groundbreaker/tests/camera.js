@@ -1,10 +1,10 @@
-// The camera: never inside a wall, never looking into or through one, never lost, never filled by her own head.
+// The camera: never inside a wall, never looking into or through one, never lost, never filled by his own head.
 //   node tests/camera.js [chapters, e.g. 1,2,5] [walls|bot]        PORT=... for another copy of the site
-// walls: she is stood with her back, her side and her face to buildings of the chapter's town, on the ground, on roofs and in the air, and the view is swung all the way round.
+// walls: he is stood with his back, his side and his face to buildings of the chapter's town, on the ground, on roofs and in the air, and the view is swung all the way round.
 // bot: a bot plays the chapter and every drawn frame outside a scene is checked. It plays by chance, so a few frames in ten thousand are allowed (a corner passed at full speed).
 const { chromium } = require('playwright'), bot = require('./bot.js'), CH = (process.argv[2] || '1,2,3,4,5').split(','), ONLY = process.argv[3], NS = process.env.NS || 'GB', DIR = process.env.GAME || 'groundbreaker';
 // the most frames in ten thousand that may be wrong
-const MAY = { 'inside a wall': 6, 'looks into a wall': 25, 'a wall between': 25, 'her head fills it': 40, 'she is out of it': 140 }, SWING = { 'inside a wall': 0, 'looks into a wall': 30, 'a wall between': 60, 'her head fills it': 30, 'she is out of it': 300 };
+const MAY = { 'inside a wall': 6, 'looks into a wall': 25, 'a wall between': 25, 'his head fills it': 40, 'he is out of it': 140 }, SWING = { 'inside a wall': 0, 'looks into a wall': 30, 'a wall between': 60, 'his head fills it': 30, 'he is out of it': 300 };
 (async () => {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'] }); let bad = 0;
   const one = async (ch, kind) => {
@@ -15,7 +15,7 @@ const MAY = { 'inside a wall': 6, 'looks into a wall': 25, 'a wall between': 25,
       const look = at => {
         const P = X.G.player, add = k => { T[k] = (T[k] || 0) + 1; first[k] = first[k] || at + ' ' + C.mode + ' ' + P.mode + ' at ' + P.cpos.toArray().map(v => v.toFixed(1)); }, c = cam.position, h = cam.near * Math.tan(cam.fov * Math.PI / 360), w = h * cam.aspect; n++;
         if (W.touch(c, .12, t).n) add('inside a wall'); let clip = 0; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(s => { d.set(s[0] * w, s[1] * h, -cam.near).applyQuaternion(cam.quaternion); const L = d.length(); d.divideScalar(L); if (W.ray(c.x, c.y, c.z, d.x, d.y, d.z, L)) clip = 1; }); if (clip) add('looks into a wall');
-        d.subVectors(P.cpos, c); const L = d.length(); d.divideScalar(L); let hid = L > .5 && !!W.ray(c.x, c.y, c.z, d.x, d.y, d.z, L - .35); if (hid) { d.copy(P.cpos).setY(P.cpos.y + .6).sub(c); const l = d.length(); d.divideScalar(l); hid = !!W.ray(c.x, c.y, c.z, d.x, d.y, d.z, l - .35); d.subVectors(P.cpos, c); } if (hid) add('a wall between'); /* (a kerb that hides her legs is not one) */ const seen = P.actor.root.visible; if (L < 1 && seen) add('her head fills it'); d.copy(P.cpos).project(cam); if (seen && (Math.abs(d.x) > 1 || Math.abs(d.y) > 1 || d.z > 1)) add('she is out of it');
+        d.subVectors(P.cpos, c); const L = d.length(); d.divideScalar(L); let hid = L > .5 && !!W.ray(c.x, c.y, c.z, d.x, d.y, d.z, L - .35); if (hid) { d.copy(P.cpos).setY(P.cpos.y + .6).sub(c); const l = d.length(); d.divideScalar(l); hid = !!W.ray(c.x, c.y, c.z, d.x, d.y, d.z, l - .35); d.subVectors(P.cpos, c); } if (hid) add('a wall between'); /* (a kerb that hides his legs is not one) */ const seen = P.actor.root.visible; if (L < 1 && seen) add('his head fills it'); d.copy(P.cpos).project(cam); if (seen && (Math.abs(d.x) > 1 || Math.abs(d.y) > 1 || d.z > 1)) add('he is out of it');
       };
       if (kind === 'bot') { for (let i = 0; i < 1200 * 60 && X.Menu.at !== 'end'; i++) { window.__bot(1 / 60); X.In.update(1 / 60); M.tick(1 / 60); if (X.G.player && !C.cine && !X.G.cine) look(X.G.time.toFixed(1) + 's'); } return { n, T, first, end: X.Menu.at === 'end' }; }
       // nobody else about, and the chapter stands still

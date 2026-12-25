@@ -122,3 +122,5 @@ cymbeline|cymbolene|cimbeline
 pericles|pericules|perecles
 timon of athens|timmon of athens
 coriolanus|corialanus|coriolanos
+a midsummer nights dream|midsummer dream
+julius caesar|julius seizer

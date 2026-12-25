@@ -138,7 +138,7 @@ Rocket League
 Beer pong
 Hyrox|hyrox doubles
 Soccer tennis|futnet|football tennis
-2-on-2 basketball|2 on 2 basketball|2v2 basketball|two on two basketball|basketball|street basketball|doubles basketball
+2-on-2 basketball|2 on 2 basketball|2v2 basketball|two on two basketball|basketball|street basketball|doubles basketball|2 on 2|basketball 2v2
 beach volleyball|volleyball|2 on 2 volleyball|2v2 volleyball
 beach tennis|beach tennis doubles
 spikeball|spikeball roundnet
@@ -174,6 +174,28 @@ ladder golf|ladder toss|ladder ball
 curling|curling mixed doubles|mixed curling
 madison cycling|cycling madison
 team roping|roping
+beach volleyball|beach volley|sand volleyball
+badminton doubles|batmitten
+table tennis doubles|ping pong doubles
+bobsled|2 man bobsled
+rowing|roing|rowing pairs|rowing boat
+synchronized diving|sync diving
+luge|luging|louge
+padel|paddle
+cornhole|cornhole doubles|corn hole toss
+squash|skwash
+canoeing|canoe
+kayaking|kayak|kiaking
+sailing|yachting|sail boat racing|sail
+bocce|bocce ball|bocci ball|botchi ball|bochi ball|botchy ball|boche ball
+ballroom dancing|ballroom dance
+golf|golf pairs|golfing|alternate shot
+darts|darts pairs
+curling|doubles curling
+bridge|bridge cards|bridge card game|card game bridge|contract bridge
+beach tennis|tennis on the beach
+foosball|fuseball|fussball|table soccer
+horseshoes|horseshoe pitching
 
 [drop]
 bobsleigh

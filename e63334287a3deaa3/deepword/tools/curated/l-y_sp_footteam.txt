@@ -1,5 +1,5 @@
 list: y_sp_footteam
-# Name a football team that is not an NFL team or a college team
+# Name an American or Canadian football team that isn't in the NFL or at a college
 
 [said]
 St. Louis Battlehawks
@@ -35,6 +35,33 @@ Barcelona Dragons
 Permian Panthers
 Miami Sharks
 --- 30
+Orlando Storm
+Louisville Kings
+Columbus Aviators
+Houston Gamblers
+Pittsburgh Maulers
+New York Guardians
+Orlando Predators
+Arizona Rattlers
+Tampa Bay Storm
+Iowa Barnstormers
+San Jose SaberCats
+Dillon Panthers
+East Dillon Lions
+Memphis Maniax
+Los Angeles Xtreme
+NY/NJ Hitmen
+Baltimore Stallions
+LA Wildcats
+Mean Machine
+Little Giants
+Washington Sentinels
+T.C. Williams Titans
+Mater Dei Monarchs
+IMG Academy Ascenders
+West Canaan Coyotes
+London Monarchs
+Vegas Vipers
 
 [gem]
 Frankford Yellow Jackets
@@ -50,7 +77,7 @@ New Orleans Breakers
 [add]
 Paris Musketeers
 Madrid Bravos
-Arizona Rattlers
+Arizona Rattlers|rattlers
 Tampa Bay Storm
 Orlando Predators
 Chicago Rush
@@ -67,7 +94,7 @@ Columbus Destroyers
 Austin Wranglers
 Las Vegas Gladiators
 Detroit Drive
-Iowa Barnstormers
+Iowa Barnstormers|barnstormers
 Cleveland Gladiators
 Spokane Shock
 Jacksonville Sharks
@@ -115,7 +142,7 @@ Boston Breakers
 Chicago Blitz
 Denver Gold
 Oakland Invaders
-Pittsburgh Maulers
+Pittsburgh Maulers|maulers
 Portland Breakers
 Washington Federals
 Baltimore Stars
@@ -145,17 +172,15 @@ Salt Lake Stallions
 San Antonio Commanders
 Birmingham Thunderbolts
 Chicago Enforcers
-Los Angeles Xtreme
-NY/NJ Hitmen|new york new jersey hitmen
+Los Angeles Xtreme|la xtreme|xtreme
+NY/NJ Hitmen|new york new jersey hitmen|hitmen
 San Francisco Demons
 LA Wildcats|los angeles wildcats
 New York Guardians
-Seattle Dragons
 Vegas Vipers
 Amsterdam Admirals
 Scottish Claymores
-London Monarchs
-England Monarchs
+London Monarchs|england monarchs
 Birmingham Fire
 Montreal Machine
 New York/New Jersey Knights|new york knights
@@ -204,7 +229,6 @@ Berlin Adler
 Berlin Rebels
 Cologne Crocodiles
 Munich Cowboys
-Kiel Hurricanes
 Potsdam Royals
 Saarland Hurricanes
 Bonn Gamecocks
@@ -212,11 +236,9 @@ Hanau Hornets
 Prague Panthers
 Seahawks Gdynia
 Tychy Falcons
-Milano Rhinos
 Coventry Jets
 Seoul Vikings
 Western Sydney Pirates
-Gallos Negros
 Sao Paulo Storm
 Flamengo Imperadores
 Vasco da Gama Patriotas
@@ -256,7 +278,6 @@ Sarnia Imperials
 Toronto RCAF Hurricanes
 Ottawa RCAF Flyers
 Winnipeg 'Pegs|winnipeg pegs
-Regina Roughriders
 Southwest Kansas Storm
 Washington Wolfpack
 Wichita Regulators
@@ -320,3 +341,94 @@ Harrisburg Stampede
 Albany Panthers
 Jacksonville Generals
 Mönchengladbach Mavericks|monchengladbach mavericks
+Rhode Island Breakers
+Colorado Stampede
+Washington Sentinels|the sentinels
+Mean Machine|the mean machine
+Little Giants|the little giants
+T.C. Williams Titans|tc williams titans|the remember the titans team
+Mater Dei Monarchs|mater dei
+St. John Bosco Braves|st john bosco
+IMG Academy Ascenders|img academy
+Bishop Gorman Gaels|bishop gorman
+De La Salle Spartans|de la salle
+St. Thomas Aquinas Raiders|st thomas aquinas
+Duncanville Panthers|duncanville
+North Shore Mustangs
+Southlake Carroll Dragons|southlake carroll
+Allen Eagles
+Katy Tigers
+Westlake Chaparrals
+Aledo Bearcats
+Buford Wolves
+Grayson Rams
+Valdosta Wildcats
+Hoover Buccaneers
+Thompson Warriors
+Massillon Tigers
+Rhinos Milano|milano rhinos
+Kiel Baltic Hurricanes|kiel hurricanes
+Gallos Negros de Querétaro|gallos negros
+Seattle Sea Dragons|seattle dragons|sea dragons
+Arlington Renegades|dallas renegades|renegades
+Saskatchewan Roughriders|regina roughriders|roughriders|riders
+Toronto Argonauts|argonauts|argos
+Calgary Stampeders|stampeders
+Hamilton Tiger-Cats|tiger cats|ticats
+Winnipeg Blue Bombers|blue bombers
+Ottawa Redblacks|redblacks
+Edmonton Elks|edmonton eskimos
+Montreal Alouettes|alouettes
+Birmingham Stallions|stallions
+Houston Roughnecks|roughnecks
+Houston Gamblers|gamblers
+San Antonio Brahmas|brahmas
+New Jersey Generals|nj generals
+Memphis Showboats|showboats
+Philadelphia Soul|soul
+San Jose SaberCats|sabercats
+St. Louis Battlehawks|saint louis battlehawk|kaw is the law
+Birmingham Stallions|stalions
+DC Defenders|washington defenders|washington dc defenders
+Houston Roughnecks|rough necks|houston ruffnecks|ruffnecks
+Arlington Renegades|texas renegades|renagades|dallas renagades
+San Antonio Brahmas|bramas|brahamas
+Michigan Panthers|detroit panthers ufl
+Memphis Showboats|show boats
+Philadelphia Soul|philly soul|philly souls
+Toronto Argonauts|toronto argos|argonaughts|argonots
+Calgary Stampeders|stamps|stampeeders
+Edmonton Elks|elks
+Montreal Alouettes|allouettes|alouttes|als|montreal als
+New Jersey Generals|nj general|generals
+Seattle Sea Dragons|seadragons|seatle dragons
+BC Lions|british columbia lions|vancouver lions
+Tampa Bay Vipers|tampa vipers|vipers
+Winnipeg Blue Bombers|winnipeg bombers|blue bomber|winnepeg bombers|bombers
+Saskatchewan Roughriders|rough riders|sask roughriders|saskatchewan ruffriders|saskatoon roughriders|ruff riders|roughrider|saskatchewan riders
+Las Vegas Outlaws|vegas outlaws
+Hamilton Tiger-Cats|hamilton ticats|tiger cat|tigercats
+Ottawa Redblacks|red blacks
+Philadelphia Stars|philly stars
+Rhein Fire|rhine fires
+Barcelona Dragons|barca dragons
+Permian Panthers|odessa permian|permian high school|permian
+Canton Bulldogs|canten bulldogs
+Orlando Storm|orlanda storm
+
+[drop]
+oklahoma city ufl team
+utah ufl team
+colorado ufl team
+rhode island ufl team
+battle for the rag
+autenticos tigres uanl
+waterloo warriors
+aguilas blancas
+itu hornets
+metu falcons
+yeditepe eagles
+bogazici sultans
+hacettepe red deers
+gazi warriors
+dallas renegades

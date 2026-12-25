@@ -408,6 +408,18 @@ Tetris block|tetris
 eraser|rubber
 milk carton|carton
 tissue box|kleenex|box of tissues
+dice|dise|dyce
+Rubik's Cube|rubex cube
+house|hous
+block|blok
+crate|krate
+oven|ovan
+brick|brik
+caramel|carmal
+cereal box|serial box
+bouillon cube|bullion cube
+safe|saif
+butter|budder
 
 [drop]
 stock pot

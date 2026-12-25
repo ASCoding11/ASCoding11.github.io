@@ -33,6 +33,20 @@ three-prong plug
 telephone cord
 speaker wire
 guitar cable
+adapter plug
+--- 30
+electrical cable
+3.5mm audio jack
+printer cable
+USB hub
+AC adapter
+battery charger
+earplug
+spark plug
+Wi-Fi adapter
+mouse cord
+Cat 5
+card reader
 
 [gem]
 Thunderbolt
@@ -46,25 +60,23 @@ SD card slot
 
 [add]
 # Plugs and sockets around the world.
-Euro plug|europlug
-Type A plug
+Euro plug|europlug|european plug|eu plug
+Type A plug|type a|us plug|american plug
 Type C plug
-Australian plug|type i plug
-Schuko
+Australian plug|type i plug|type i
+Schuko|type f
 NEMA 5-15
 NEMA 14-50
 Twist lock plug
-Figure 8 cord
+Figure 8 cord|figure 8|figure 8 cable|figure 8 lead
 Cloverleaf plug|mickey mouse plug
-Kettle lead|kettle plug
+Kettle lead|kettle plug|kettle cord
 Shaver plug
 Shaver socket
 Cheater plug|grounding adapter
 Multi plug|outlet splitter
 Cube tap
 Surge protector
-Power conditioner
-UPS|uninterruptible power supply
 Cord reel
 Pigtail
 Romex
@@ -79,9 +91,8 @@ Pop-up outlet
 Outdoor outlet
 Duplex receptacle|receptacle
 Power point
-Wall socket
 Voltage converter
-Step-down transformer
+Step-down transformer|transformer
 Wall wart
 Power inverter|inverter
 # Cars and EVs.
@@ -111,7 +122,6 @@ Ribbon cable
 Pin header
 GPIO
 Barrel jack|dc barrel connector
-Breadboard
 # Audio, video and stage.
 XLR
 TRS
@@ -192,7 +202,7 @@ PC Card|pcmcia
 ExpressCard
 AGP
 ISA slot
-PCIe slot
+PCIe slot|pcie
 M.2 slot
 RAM slot|dimm slot
 CPU socket
@@ -201,7 +211,7 @@ Controller port
 Link cable|game link cable
 Surface Connect
 KVM switch
-USB charger|usb wall charger
+USB charger|usb wall charger|charging block|charging brick
 GaN charger
 Fast charger
 Charging dock
@@ -235,24 +245,16 @@ Wire rope
 Aircraft cable
 Arresting cable
 Winch cable
-Cable car
 Transatlantic telegraph cable|telegraph cable
 Catenary|overhead line
 Transmission line
 Heating cable|heat tape
-Cable machine|cable crossover
-Cable railing
 Armored cable
 Triax
 Coiled cable
 Retractable cable
 Braided cable
 Magnetic cable
-Cable clip
-Cable tray
-Conduit
-Raceway
-Cable box|set top box
 # Medicine and space.
 Chemo port|port a cath
 IV port
@@ -275,7 +277,7 @@ Fireplug|fire plug
 Nose plug|noseplug
 Plugboard
 # More cables, plugs, ports and adapters.
-Lightning to USB cable
+Lightning to USB cable|lightning to usb
 USB-C to USB-C cable|usb c to usb c
 USB-C to Lightning cable|usb c to lightning
 USB-A to USB-C cable|usb a to usb c
@@ -284,7 +286,7 @@ USB-C dock
 Thunderbolt dock
 Thunderbolt to Ethernet adapter
 HDMI to DVI adapter
-HDMI to VGA adapter
+HDMI to VGA adapter|hdmi to vga
 DisplayPort to HDMI adapter
 USB-C to HDMI adapter
 USB-C to headphone jack adapter
@@ -304,8 +306,6 @@ Phono cable
 MIDI to USB cable
 XLR to quarter inch cable
 Lavalier cable
-Mini HDMI cable
-Micro HDMI cable
 Dummy battery
 Ethernet extension cable
 Flat ethernet cable
@@ -361,7 +361,7 @@ Submarine communications cable
 Elevator rope
 Hoist cable
 # Plugs of the world.
-Type B plug
+Type B plug|type b
 Type D plug|indian plug
 Type E plug|french plug
 Type H plug|israeli plug
@@ -390,10 +390,8 @@ AC inlet
 Power jack
 # Ports and headers.
 HDMI port
-USB-A port
 AUX port
 Antenna port
-Headphone port
 Fan header
 RGB header
 Front audio header
@@ -410,8 +408,8 @@ MHL adapter
 SlimPort
 RF cable|antenna lead
 Chromecast
-Fire TV Stick
-Roku Streaming Stick
+Fire TV Stick|fire stick|firestick
+Roku Streaming Stick|roku|roku stick
 Miracast adapter
 Wireless HDMI
 Fibre Channel
@@ -420,8 +418,7 @@ USB 3.0 Micro-B
 USB-PD charger
 MagSafe charger
 Garmin charging cable
-Joy-Con charging grip
-Switch dock
+Switch dock|nintendo switch dock
 Xbox Play and Charge Kit
 AV Multi Out
 RF switch
@@ -448,10 +445,121 @@ Edge connector
 Test lead|multimeter leads
 Oscilloscope probe
 Banana jack
-Antistatic wrist strap|grounding strap
 # Mechanical cables and rigging.
 Steering cable
 Control cable
 Push-pull cable
 Forestay
 Backstay
+USB|usb cable|usb port|usb cord
+USB-C|usb c port|usb c cable|usb c charger|type c
+HDMI|hdmi cord
+micro USB|micro usb port|micro usb cable|micro usb b port
+mini USB|mini usb port|mini usb cable
+USB-A|usb a port
+USB-B|usb b port
+VGA|vga port|vga cable
+DVI|dvi port|dvi cable
+Thunderbolt|thunderbolt port|thunderbolt cable
+FireWire|firewire port|firewire cable
+S-video|s video port|s video cable
+MIDI|midi port|midi cable
+RCA cables|rca|rca jack|rca cable|av cable|red white and yellow|red yellow white
+RJ45|rj45 jack
+RJ11|rj11 jack
+Molex|molex connector
+Cat 5|cat5e cable
+Cat 6|cat6 cable
+Lightning cable|lightning port
+Ethernet|ethernet cord
+aux cord|aux cable
+extension cord|extension lead|extension cable
+outlet|wall socket|socket|plug socket
+phone charger|android charger|charging cable|charging cord|charger cord|charger cable|phone charging cord|phone charging cable
+laptop charger|macbook charger
+telephone cord|phone cord|telephone cable|telephone line|landline|phone cable
+speaker wire|speaker cable
+guitar cable|guitar lead|amp cable|instrument cable
+coaxial cable|coaxial
+fiber-optic cable|fiber optic|fibre optic
+composite cable|composite
+component cable|component
+3.5mm audio jack|3.5mm|headphone port|audio port
+quarter-inch jack|quarter inch
+card reader|sd card reader|usb card reader
+SD card slot|sd card
+jumper cables|jump leads|jumper leads
+12-volt outlet|cigarette lighter socket|cigarette lighter
+EV charger plug|ev charger|tesla charger
+three-prong plug|three prong|3 pin plug|three pin plug|3 prong
+two-prong plug|two prong|two pin plug|2 pin plug|2 prong
+British plug|uk plug|type g
+USB 3.0 port|usb 3.0|usb 3
+USB 2.0 port|usb 2.0|usb 2
+headphone splitter|splitter
+headphones|earphones|earbuds
+electrical cable|wire|wires|electric wire
+bike cable lock|bike lock|cable lock
+docking station|dock|docking connector
+IEC power connector|iec
+AC adapter|dc adapter|ac
+adapter plug|adapter|adaptor|plug adapter
+USB hub|hub
+power brick|power supply
+HDMI 2.1 port|hdmi 2.1
+micro HDMI port|micro hdmi|micro hdmi cable
+mini HDMI|mini hdmi port|mini hdmi cable
+GFCI outlet|gfci
+OTG adapter|otg
+mouse cord|mouse cable
+keyboard cable|keyboard cord
+power cord|power cable|power lead
+USB|ubs
+HDMI|hmdi|hdim
+Lightning cable|litening cable
+aux cord|ox cord|awks cord
+
+[drop]
+tampax
+power line|power cable
+power line|power lead
+power line|kettle lead
+cable ties
+cable sleeve
+port cover
+cable combs
+fuse
+switch
+dimmer
+m2 sata ssd
+usb microphone
+usb fan
+usb floppy drive
+extension cable
+usb cable
+usb port
+usb c port
+usb b port
+usb c charger
+micro usb port
+micro usb b port
+mini usb port
+lightning port
+vga port
+dvi port
+thunderbolt port
+firewire port
+s video port
+midi port
+rca jack
+rj45 jack
+rj11 jack
+molex connector
+cat6 cable
+cat5e cable
+telephone cable
+mouse cable
+usb card reader
+cable lock
+mini hdmi port
+docking connector

@@ -35,6 +35,20 @@ save
 curve
 diving header
 --- 30
+Kick
+Goal
+Finishing
+Catch
+Ball control
+Defending
+back heel
+tiki-taka
+half volley
+goal kick
+through ball
+sprinting
+hat trick
+chest trap
 
 [gem]
 cruyff turn
@@ -112,14 +126,14 @@ Tackle
 Counter press|counterpress
 Gegenpress|gegenpressing
 High press
-Man marking
+Man marking|man to man marking
 Zonal marking
 Tracking back
 Feint
 Shoulder drop
 Shimmy
 Change of pace
-Knock and run
+Knock and run|knock on|kick and run|push and run
 Diving save
 Reflex save
 Fingertip save
@@ -156,11 +170,11 @@ Hook turn
 Drag turn
 Spin turn
 Reverse pass
-Backheel pass
+Backheel pass|heel pass|pass with the heel
 Flick pass
 Rabona pass
 Trivela pass
-Outside of the boot pass
+Outside of the boot pass|pass with the outside
 Lay off
 Knock down
 Hold up play
@@ -232,7 +246,7 @@ Head juggle
 Shoulder juggle
 Chest juggle
 Heel juggle
-Knee juggle
+Knee juggle|knee
 Head stall
 Toe stall
 Shoulder stall
@@ -284,15 +298,12 @@ Outside chop
 Push pass
 Wall
 Penalty
-Scissors kick
 Toe flick
-Heel kick
-Heel pass
+Heel kick|heel|back kick|backwards kick
 Outside of the foot shot
 Curling shot
 Chip shot
 Lob shot
-Bicycle
 Upper body feint
 Stepover feint
 Inside outside
@@ -302,7 +313,7 @@ Double touch
 Sole drag
 Sole pull
 Sole push
-V move
+V move|v turn
 Fake and go
 Hesitation
 Pause and go
@@ -316,13 +327,11 @@ Overhead pass
 Chested pass
 Chest down
 Kneed volley
-One touch pass
+One touch pass|one touch
 Two touch
 Pass and move
 Switch
-Long pass
 Short pass
-Through pass
 Lob pass
 Cross shot
 Low shot
@@ -334,14 +343,12 @@ Volleyed pass
 Overlapping run
 Underlapping run
 Throw in trick
-Somersault throw|front flip throw
-Goal celebration slide|knee slide
+Goal celebration slide|knee slide|celebration|celebrations|goal celebration
 Penalty run up
 Stutter penalty
-Spot kick
 Corner flag routine
 Dead ball
-Set piece
+Set piece|set play
 Wall jump
 Goalkeeper punt
 Side volley kick
@@ -349,9 +356,6 @@ Sweeper keeping|sweeper keeper
 Footwork
 Ladder drill
 Cone weave
-Shuttle run
-Shadow play
-Small sided game
 Shooting drill
 Passing drill
 Heading drill
@@ -369,7 +373,7 @@ Akka clip
 Body swerve
 Jink
 Swerve
-Turn
+Turn|u turn|turning|turns
 Shield
 Hold off
 Hustle
@@ -377,9 +381,7 @@ Track
 Mark
 Cover
 Close down
-Hunt
 Block shot
-Stand up
 Jockey
 Slide
 Clear
@@ -395,7 +397,6 @@ Trivela cross
 Outside foot cross
 Sole flick
 Toe bounce
-Rainbow kick
 Heel lob
 Scoop
 Dink
@@ -451,7 +452,6 @@ Short goal kick
 Playing out from the back
 Build up play
 Third man combination
-Tiki taka passing
 Positional play
 Wing play
 Inverted winger run
@@ -469,9 +469,7 @@ Driven corner
 Corner routine
 Free kick routine
 Throw in routine
-Set play
 Zonal defending
-Man to man marking
 Pressing trap
 Gegenpressing trap
 Low block
@@ -492,7 +490,7 @@ Toe poke tackle
 Last man tackle
 Clean tackle
 Ball recovery
-Steal
+Steal|stealing|take the ball|steals
 Pickpocket
 Pass interception
 Header clearance
@@ -500,8 +498,7 @@ Volley clearance
 Hoof|hoofing it
 Long kick
 Booming clearance
-Over the top ball
-Ball over the top
+Over the top ball|ball over the top
 Chip over the defense
 Lofted through ball
 Driven through ball
@@ -509,10 +506,90 @@ Slide rule pass
 Defense splitting pass
 Disguised pass
 Fake pass and turn
-Pass with the outside
 Pass with the sole
-Pass with the heel
 Pass with the head
 Chest pass
 Thigh pass
 Kneed pass
+Finishing|finish|finisher|finishes
+Ball control|control|controlling the ball|ball handling|ball skills
+Goal|score|scoring|score a goal
+Own goal
+Ankle breaker|ankle breakers
+Flick|flicks|fancy flick
+Slip pass
+Kick|kicking|kick the ball|kicks
+Long shot|long shots
+Catch|catching|catch the ball
+Throw|throwing|throw the ball
+Defending|defend|defense|defence
+Attacking|attack
+Strike|striking
+Running with the ball|run with the ball
+Backflip|backflip celebration
+Assist|assists
+Jump|jumping|jumping header
+Balance the ball|balancing the ball
+Goalkeeping
+Sweep|sweeping
+bicycle kick|bicycle|bycicle|upside down kick|flip kick|back flip kick|overhead bicycle kick
+scissor kick|scissors kick
+penalty kick|spot kick|pk|penalties|penalty shot|penaltys
+flip throw-in|somersault throw|flip throw
+through ball|through pass
+long ball|long pass
+maradona|maradona turn|roulette spin
+zidane turn|360 turn
+spin move|spin|360|spinning|ball spin
+chip|chipping|chips
+knuckleball|knuckleball free kick|knuckle ball
+corner kick|corner|corners|corner shot
+cross|crossing|cross the ball|crosses
+shoot|shot|shots|shooting the ball
+curve|curl|bend|curling|bending|curve ball|curveball|bending it
+low drive|drive
+toe poke|toe punt|toe kick
+trivela|outside of the boot|outside of the foot
+instep drive|instep|instep kick
+chest trap|chest
+drag back|drag|drag the ball
+roll over|roll
+fake shot|fake|fake out|fakes
+la croqueta|croqueta
+ronaldo chop|cr7 chop
+cut-in|cut inside
+akka|aka
+press|pressing
+sprinting|sprint|run|running
+crab roll|crab
+first touch|touch
+switch of play|switch play|switching play
+dive|diving|flopping
+bell touches|bell taps
+toe taps|tippy taps|tippy tap|tap
+stop and turn|stop turn
+step-on turn|step on
+sole roll|sole
+foot stall|stall|catch ball on foot
+goal kick|goalie kick
+juggling|juggle the ball|kickups|keepy ups|juggles
+header|head the ball|heading the ball|headers
+back pass|pass back|passing back
+slide tackle|sliding|slide kick|tackling|tackles
+block|blocking|block a shot|blocks
+save|goalie save|saves|saving
+shoulder charge|shoulder barge|shoulder
+one-two|1 2
+overlap|overlap run|overlapping
+clearing|clear the ball|boot it|hoof it
+side foot|sidefoot|inside kick|inside of the foot
+power shot|hard kick|hard shot
+volley|volley kick|volleys|volleying
+throw-in|throw it in|throw ins
+nutmeg|through the legs|nutmegs
+scissors|sizzors
+elastico|alastico
+curve|kurve
+juggling|guggling
+tiki-taka|tiki taka passing
+rainbow flick|rainbow kick

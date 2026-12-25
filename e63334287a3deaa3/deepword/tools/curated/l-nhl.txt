@@ -131,6 +131,14 @@ Detroit Falcons
 Toronto Arenas|arenas
 Toronto St. Patricks|toronto st pats|st pats|st patricks|toronto saint patricks
 rangers|new york|ny
+bruins|bruns
+flyers|fliers
+lightning|tampa lightning|litening|lighting
+kraken|cracken|craken
+devils|divels
+blues|blus
+sabres|sabors
+Utah Mammoth|mamouth
 
 [show]
 # A better name to show for an answer: answer|Shown Name

@@ -552,6 +552,11 @@ Water server|water boy|water filler|water girl|water pourer
 Tea maker
 Master chef
 Bathroom attendant|restroom cleaner
+Cigar sommelier
+Chef|shef|chfe
+Host|hsot
+Cashier|cashear
+Owner|oner
 
 [drop]
 truck driver

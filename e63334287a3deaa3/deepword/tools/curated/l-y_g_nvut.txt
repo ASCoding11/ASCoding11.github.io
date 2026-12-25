@@ -29,6 +29,30 @@ Cedar City
 Laughlin
 Draper
 Lake Tahoe
+Pahrump
+West Jordan
+South Jordan
+American Fork
+Bountiful
+--- 30
+Tooele
+Ely
+Virginia City
+Murray
+Springville
+Spanish Fork
+Hurricane
+Kanab
+Vernal
+Wendover
+Summerlin
+Fallon
+Fernley
+Riverton
+Taylorsville
+Herriman
+Price
+Primm
 
 [gem]
 Winnemucca
@@ -152,3 +176,33 @@ Highland Boy
 Dividend
 Abraham
 Sugarville
+Black Rock City|black rock|burning man
+East Carbon City|east carbon
+Lake Tahoe|tahoe
+Carson City|carson
+Bryce Canyon City|bryce canyon
+Las Vegas|los vagas|los vegus|las vages
+Reno|rino|renoe
+Carson City|karson city
+Moab|mohab|moeab
+Ogden|agden
+Orem|oram|orum|orim
+Lehi|lehigh|le high|lehai|leahi
+North Las Vegas|north vegas|n las vegas
+Sandy|sandie
+Elko|elco|elkoe
+Sparks|sparx
+Layton|leighton
+Mesquite|meskite|meskeet
+Cedar City|cedar|seder city
+Laughlin|laflin|loflin|lauflin
+Lake Tahoe|tahoo
+Pahrump|parump|pahrum|parhump|pahrumpp|pa rump
+West Jordan|west jordon|west jorden
+South Jordan|south jordon|south jorden
+American Fork|amercan fork
+Bountiful|bountifull|bountyful|bontiful
+
+[drop]
+crownpoint
+east carbon

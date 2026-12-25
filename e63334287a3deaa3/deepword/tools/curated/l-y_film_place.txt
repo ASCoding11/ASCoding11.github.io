@@ -26,6 +26,21 @@ Oklahoma!
 The Muppets Take Manhattan
 Sweet Home Alabama
 Indiana Jones and the Last Crusade
+Pirates of the Caribbean
+Once Upon a Time in Hollywood
+the texas chainsaw massacre
+philadelphia
+fargo
+wolf of wall street
+viva las vegas
+australia
+--- 30
+detroit
+brooklyn
+The Fast and the Furious Tokyo Drift
+la la land
+manhattan
+gangs of new york
 
 [gem]
 Passport to Paris
@@ -43,7 +58,7 @@ Texas Chainsaw Massacre|the texas chainsaw massacre
 Leaving Las Vegas
 Fear and Loathing in Las Vegas
 Escape from New York
-Escape from L.A.
+Escape from L.A.|escape from los angeles
 Gangs of New York
 New York New York
 Manhattan Murder Mystery
@@ -88,7 +103,7 @@ Udta Punjab
 Patiala House
 Namastey London
 London Dreams
-An American Werewolf in London
+An American Werewolf in London|american werewolf in london
 London Has Fallen
 London Fields
 London Road
@@ -161,7 +176,7 @@ Born in East L.A.
 Miami Vice
 Moon over Miami
 Key Largo
-The Florida Project
+The Florida Project|florida project movie
 Selma
 Memphis
 Nebraska
@@ -176,7 +191,7 @@ Buffalo 66
 Woodstock
 Taking Woodstock
 Sleepy Hollow
-The Amityville Horror|amityville horror
+The Amityville Horror|amityville horror|amityville
 Saratoga
 Saratoga Trunk
 Chattanooga Choo Choo
@@ -244,3 +259,72 @@ Palermo or Wolfsburg
 Palermo Shooting
 Tokyo Trial
 Berlin Babylon
+Pirates of the Caribbean|pirates of the carribean|pirates of the caribbean the curse of the black pearl|pirates of the caribbean dead mans chest
+Pearl Harbor|pearl harbour
+Paddington in Peru|paddington 3
+Once Upon a Time in Hollywood|once upon a time in hollywood tarantino
+The Great Wall
+King of New York
+Death on the Nile
+The Jewel of the Nile
+The Darjeeling Limited
+Malibu's Most Wanted
+California Suite
+Reno 911!: Miami|reno 911
+The Alamo
+Letters from Iwo Jima
+Sands of Iwo Jima
+The Trial of the Chicago 7|trial of the chicago seven
+The Haunting in Connecticut
+Midway|battle of midway
+Three Billboards Outside Ebbing, Missouri|three billboards|3 billboards
+Wind River
+Mystic River
+The Oxford Murders
+A Yank at Oxford
+Friday the 13th Part VIII: Jason Takes Manhattan|jason takes manhattan
+Escape from Alcatraz|alcatraz
+Harold & Kumar Escape from Guantanamo Bay|harold and kumar 2|escape from guantanamo bay
+Borat|borat cultural learnings of america
+Chinatown
+Elizabethtown
+Cape Fear
+Hollywoodland
+Sahara
+The Wolf of Wall Street|wolf of wall street
+Wall Street
+Sunset Boulevard|sunset blvd
+Mulholland Drive|mulholland dr
+Miracle on 34th Street
+Home Alone 2: Lost in New York|lost in new york
+The Fast and the Furious Tokyo Drift|fast and furious tokyo drift|fast and furious 3
+Battle Los Angeles|battle la
+San Andreas|san andres|san andreas fault
+Casablanca|kasablanca
+Madagascar|madascar
+Madagascar 3 Europe's Most Wanted|madagascar europes most wanted
+Pompeii|pompay|pompeii movie
+Rio|rio 1|reo
+Beverly Hills Chihuahua|beverly hills chiwawa
+Dunkirk|dunkerque
+Notting Hill|knotting hill
+Chicago|chicago the musical|shicago
+The Umbrellas of Cherbourg|umbrellas of sherbourg
+The Muppets Take Manhattan|muppets manhattan
+Captain America Civil War|captain america 3 civil war
+La La Land|lalaland|la la lands
+
+[drop]
+holiday in the sun
+queens corgi
+snow queens revenge
+king and four queens
+nine queens
+atlantis the lost empire
+atlantis 2
+atlantis
+warlords of atlantis
+hercules and the conquest of atlantis
+justice league throne of atlantis
+spongebobs atlantis squarepantis
+hearts in atlantis

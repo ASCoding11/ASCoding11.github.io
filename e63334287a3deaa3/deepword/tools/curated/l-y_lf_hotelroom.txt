@@ -492,6 +492,18 @@ Tissues|tissue|kleenex box|box of tissues
 Coffee|tea and coffee|coffee packets
 Kettle|tea kettle|electric kettle
 Comb|combs
+Bed|bedd
+Towel|towl
+Soap|saop|sope
+Phone|fone|phoan
+Bible|bibl
+Lamp|lapm|lmap
+Desk|deks|dsek
+Sheets|sheats
+Clock|clok
+Key|kye
+Air conditioner|ac unit|air condishner
+Iron|iorn|irno
 
 [drop]
 adjoining door

@@ -324,23 +324,13 @@ Boule
 Daraba
 Muufo
 Fatira
-Buffalo wings
-Barbecue ribs
-Clam chowder
-Gumbo
-Jambalaya
 Fried chicken
 Meatloaf
-Cornbread
-Grits
 Biscuits and gravy
 Chili con carne
 Cheeseburger
 Thanksgiving turkey
 Pumpkin pie
-Lobster roll
-Philly cheesesteak
-Reuben sandwich
 Nanaimo bars
 Montreal smoked meat
 Peameal bacon
@@ -486,7 +476,6 @@ Tuluk
 Kelaguen
 Red rice
 Kalua pig
-Spam musubi
 Haupia
 Coconut crab
 Bwabwa
@@ -506,7 +495,6 @@ Cullen skink
 Cranachan
 Neeps and tatties
 Stovies
-Arbroath smokie
 Welsh rarebit
 Laverbread
 Bara brith
@@ -537,7 +525,6 @@ Carbonnade flamande
 Waterzooi
 Stoemp
 Liège waffles
-Speculoos
 Bouchée à la reine
 Kniddelen
 Gromperekichelcher
@@ -580,7 +567,6 @@ Ossobuco
 Arancini
 Pasta alla Norma
 Cacio e pepe
-Gelato
 Tiramisu
 Bistecca alla fiorentina
 Saltimbocca
@@ -774,3 +760,19 @@ Kebab
 Kokoretsi
 Mageiritsa
 Bacalhau
+
+[drop]
+bondiola sandwich
+chicken wing rice roll
+chistorra
+hibiscus tea
+loco moco
+macaron
+pumpkin rice vermicelli
+roast goose
+salmon
+steak diane
+succotash
+empire christmas pudding
+breakfast roll
+chicken fillet roll

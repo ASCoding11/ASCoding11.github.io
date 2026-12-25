@@ -1262,6 +1262,7 @@ oak|quercus
 Autumn Blaze maple|autumn blaze
 October Glory maple|october glory
 red maple|scarlet maple
+oak|oke|oack
 
 [drop]
 # The same tree twice (the plain name now has the "tree" spelling), a keyboard smash, and two entries whose first

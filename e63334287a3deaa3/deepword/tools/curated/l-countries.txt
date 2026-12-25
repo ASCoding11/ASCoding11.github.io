@@ -429,6 +429,63 @@ liechtenstein|lichtenstien|liechtenstien|leichenstein|lechtenstein|liechtenstine
 aruba|arruba|auruba
 curacao|curasao|curaco
 Bosnia and Herzegovina|herzegovina
+China|chyna|shina
+Japan|japn
+India|endia
+Italy|itly|italie
+Spain|spane
+Egypt|egpt
+Chile|chilly|chillie|shile
+Kenya|cenya
+korea|south corea|south koria
+Sudan|soodan
+burma|mianmar|myanmarr
+Taiwan|tywan
+britain|unitedkingdom
+Kazakhstan|cazakhstan
+Cameroon|kameroon
+vatican|vaticin city
+Mexico|meksico
+Iraq|iraqu
+Zimbabwe|simbabwe
+Zambia|sambia
+Fiji|feeji
+Cuba|kuba
+Colombia|kolombia
+Costa Rica|kosta rica
+Croatia|kroatia
+Cambodia|kambodia
+Chad|tchad
+Cyprus|syprus
+cote divoire|ivery coast
+Australia|ostralia|austrila
+america|untied states
+Austria|ostria
+Belize|baleze
+Singapore|cingapore
+Senegal|cenegal
+Seychelles|seshells
+Russia|rusha
+El Salvador|al salvador
+Georgia|jeorgia
+Ukraine|youkraine
+Uganda|yuganda
+Chile|chilli
+United Arab Emirates|united arab emerits
+Kuwait|cuwait|quwait
+Bahamas|bahamma
+Ghana|ganna
+Portugal|portagul
+France|frans
+Belgium|beljum
+Honduras|onduras|hondorus
+Uruguay|uragway
+Greece|grees
+Thailand|tylend
+Germany|jermany
+Hungary|ungary|hungrey
+republic of ireland|irelend
+russian federation|rusia|russa|russha
 
 [drop]
 # No answer is dropped. These are spellings that came with the data and are not a name of the country (see the

@@ -98,10 +98,7 @@
     'Digs for you, even while you’re away. No more tapping!': 'Cava por ti, incluso cuando no estás. ¡Ya no hace falta tocar!',
     'Runs the lift for you, even while you’re away. No more tapping!': 'Maneja el ascensor por ti, incluso cuando no estás. ¡Basta de tocar!',
     'Drives the minecart for you, even while you’re away. No more tapping!': 'Conduce la vagoneta por ti, incluso cuando no estás. ¡Basta de tocar!',
-    'No operator yet: the lift only makes a trip when you tap it.': 'Todavía sin operador: el ascensor solo hace un viaje cuando lo tocas.',
-    'No driver yet: the minecart only makes a run when you tap it.': 'Todavía sin conductor: la vagoneta solo hace un viaje cuando la tocas.', 'Hire': 'Contratar',
-    'On: {s}': 'Activo: {s}', 'Rest: {s}': 'Descanso: {s}', 'Ready!': '¡Listo!', '{p}: double speed for 30 s.': '{p}: el doble de rápido durante 30 s.',
-    'No manager yet: the miners only dig when you tap them.': 'Todavía sin gerente: los mineros solo cavan cuando los tocas.',
+    'Hire': 'Contratar', 'On: {s}': 'Activo: {s}', 'Rest: {s}': 'Descanso: {s}', 'Ready!': '¡Listo!', '{p}: double speed for 30 s.': '{p}: el doble de rápido durante 30 s.',
     'The shafts are the slowest part of this mine: upgrading them earns more right away.': 'Los pozos son lo más lento de esta mina: mejorarlos da más dinero enseguida.',
     'This is the slowest part of the mine: upgrade it first!': 'Esto es lo más lento de la mina: ¡mejóralo primero!',
     // mines

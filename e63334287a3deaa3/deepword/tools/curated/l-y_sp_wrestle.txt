@@ -35,6 +35,12 @@ swanton bomb
 pedigree
 sharpshooter
 --- 30
+powerslam
+boston crab
+619
+ankle lock
+crossface
+frog splash
 
 [gem]
 hurricanrana
@@ -49,7 +55,7 @@ Phenomenal Forearm
 Coup de Grace
 Tiger Driver
 Tiger Driver 91
-Emerald Flowsion
+Emerald Flowsion|emerald fusion
 Ganso Bomb
 Avalanche powerbomb
 Electric chair drop
@@ -60,17 +66,14 @@ Package piledriver
 Jumping piledriver
 Kneeling piledriver
 Michinoku Driver
-Brainbuster suplex
 Vertical drop brainbuster
 Falcon Arrow
 Snow plow
 Spiral tap
 Corkscrew moonsault
-Moonsault press
 Standing moonsault
 Split-legged moonsault
 Lionsault
-Shooting star
 Red arrow
 Imploding 450
 Corkscrew 450
@@ -90,19 +93,14 @@ Ace Crusher|ace cutter
 Stunner
 People's Elbow
 Five Knuckle Shuffle
-STFU
 FU
 Gore
-Jackhammer suplex
 Batista Bomb
-Batista Bomb sitout
-Last Ride powerbomb
 Old School
 Sweet Chin Music
 Sister Abigail
-Socko
 Tree of Woe kick
-Atomic Leg Drop
+Atomic Leg Drop|hulk hogan leg drop
 Claymore Kick
 Celtic Cross
 Kinshasa
@@ -131,7 +129,6 @@ Pumphandle driver
 Electric chair
 Electric chair facebuster
 Alabama Slam
-Emerald Fusion
 Orange Crush
 Spike piledriver
 Death Rider
@@ -148,17 +145,13 @@ Python DDT
 Diamond Dust
 Sliced Bread
 Shiranui
-Rock Bottom Suplex
 Muscle buster
 Kinniku Buster
 Kinniku Driver
 Thunder Fire Powerbomb
-Death Valley Bomb
 Uranage
-Spinebuster slam
 Bossman Slam
 Bubba Bomb
-3D Dudley Death Drop
 Wassup Headbutt
 Poetry in Motion
 Conchairto|con-chair-to
@@ -183,7 +176,7 @@ Low kick
 Leg kick
 Chop block
 Dragon screw
-Dragon screw leg whip
+Dragon screw leg whip|leg whip
 Figure four leglock
 Ring post figure four
 Texas Cloverleaf
@@ -255,7 +248,6 @@ Bulldog
 One-handed bulldog
 Hangman's neckbreaker
 Stun Gun
-Flapjack Neckbreaker
 Jawbreaker
 Rocker Dropper
 Faceplant|face plant
@@ -266,7 +258,7 @@ Avalanche splash
 Bronco buster
 Tree slam
 Running knee strike
-Knee strike
+Knee strike|knee strikes
 Kitchen sink
 Knee lift
 Jumping knee
@@ -281,8 +273,7 @@ Hip attack
 Running hip attack
 Cross Rhodes
 Royal Rhodes
-Bionic Elbow
-Bionic elbow drop
+Bionic Elbow|bionic elbow drop
 Worm
 Stone Cold Stomp|mudhole stomp
 Axe Bomber|ax bomber
@@ -290,7 +281,6 @@ KO Punch
 Knockout punch
 WMD
 Final Cut
-Lionsault Jericho
 Judas Effect
 Iconoclasm
 Garvin Stomp
@@ -315,9 +305,7 @@ Backslide pin
 Tiger feint kick
 West Coast Pop
 Droppin' da Dime
-Seated senton splash
 Corkscrew splash
-Moonsault splash
 Double foot stomp
 Coffin Drop
 Bookend|book end
@@ -329,23 +317,20 @@ Standing dropkick
 Shotgun dropkick
 Coast to Coast dropkick
 Tornado kick
-Enzuigiri kick
 Rolling Koppu kick|koppu kick
 Mongolian chop
 Stiff chop
 Overhand chop
 Backhand chop
 Hammer throw
-Whip
 Irish whip reversal
 Leapfrog
 Drop toe hold
-Fireman's carry takedown|fireman's takedown
 Double leg takedown
 Single leg takedown
 Sweep single
 Low single
-Knee pick
+Knee pick|kneepick
 Arm spin
 Hip heist
 Chicken wing ride
@@ -368,14 +353,10 @@ Back arch|lift and return
 Pancake
 Lat drop
 Headlock throw
-Lateral drop takedown
-Suplex throw
 Tilt ride
 Navy ride
 Wrist ride
 Sit out turn in
-Hip toss takedown
-Lockup|collar and elbow tie up|collar and elbow
 Test of strength
 Arm wringer
 Wristlock reversal
@@ -385,7 +366,7 @@ Flying armbar
 Cross armbreaker|juji gatame
 Fujiwara armbar
 Armbreaker|arm breaker
-Shoulderbreaker|shoulder breaker
+Shoulderbreaker|shoulder breaker|shoulder breaker slam
 Backstabber
 Neckbreaker slam
 Blockbuster
@@ -413,11 +394,9 @@ Code Blue
 Dominator
 Last Shot
 Moment of Silence
-Pillmanizer
-Pillmanize
+Pillmanizer|pillmanize|pillmanizing
 Flying elbow drop|flying elbow|savage elbow
 Spinning wheel kick
-Superman spear
 Running spear
 Hurricane DDT
 Trouble in Paradise
@@ -434,19 +413,15 @@ Banzai splash
 Diving splash
 Body press
 Thesz press|lou thesz press
-Cross body block
 Shoulder block
 Shoulder tackle
-Clothesline tackle
 Running shoulder block
 Battering ram
 Running headbutt
 Flying headbutt
-Atomic drop reverse
 Manhattan drop
 Uppercut
 Forearm
-Rolling elbow strike
 Running elbow
 Corner elbow
 Running forearm
@@ -455,11 +430,10 @@ Overhead kick
 Tornado clutch
 Stepover toehold facelock|stf lock
 STS
-Crossface STF
 Heel trap
 Bridge
 Wrestler's bridge
-Leg sweep
+Leg sweep|leg sweap
 Fallaway slam|fall away slam
 Overhead toss
 Spinning backbreaker
@@ -467,7 +441,6 @@ Pendulum backbreaker
 Gorilla press
 Gorilla press drop
 Gorilla press slam
-Shoulder breaker slam
 Snake Eyes
 Chokebomb
 Dead Man's Choke
@@ -494,7 +467,6 @@ Figure-four armbar
 Hammerlock suplex
 Tiger Bomb
 Kawada kick
-Gamengiri kick
 Running elbow smash
 Kobashi Lariat
 Kobashi chop
@@ -502,5 +474,80 @@ Machine gun chops
 Burning Sword
 Shotei
 Palm strike
-Sumo slap
 Harite
+One Winged Angel
+Black Mass
+Head and arm|head and arm choke
+Leg lock|leglock
+Chicken wing|chickenwing
+Tackle|tackling
+Trip|leg trip|tripping
+Double team|tag team|tag team move
+Chair shot|steel chair|chair
+3d|3d dudley death drop|dudley boyz 3d
+mandible claw|socko
+stf|stfu
+shooting star press|shooting star
+rock bottom|rock bottom suplex
+jackhammer|jackhammer suplex
+Brainbuster|brainbuster suplex
+spinebuster|spinebuster slam
+fireman's carry|fireman carry|firemans carry takedown
+crossbody|cross body block
+last ride|last ride powerbomb
+irish whip|whip
+collar tie|lockup|lock up|collar and elbow tie up
+hip toss|hip toss takedown
+lateral drop|lateral drop takedown
+german suplex|german
+enzuigiri|enzuigiri kick
+eye rake|eye poke
+pin|pinning|pinned|pin fall
+takedown|takedowns|take down
+Backflip|back flip|flip|front flip
+Punch|punching
+Kick|kicking|flying kick
+Slap
+Knee to the face|knee
+Elbow|elbow strike|the elbow
+Leg hold|leg trap
+Grapevine|leg grapevine
+Shoulder throw|arm throw
+Belly flop|bellyflop
+Grapple|grappling|grappling hold
+Dive off the top rope|off the top rope|top rope|jump off the ropes|jumping off the ropes|flying dive
+body slam|slam|slamming|throw
+arm bar|arm lock|armlock|arm hold
+wrist lock|arm twist|wristlock
+ankle lock|foot lock
+drop kick|double drop kick
+clothesline|flying clothesline
+headscissors|leg scissors|scissor hold|scissors hold|head scissors
+headlock|neck hold|neck lock
+choke hold|choke|choke out|choking
+submission|tapping out|tap
+suplex|double suplex|suplay|suplex slam|soupleks
+tombstone|undertaker tombstone
+spear|goldberg spear
+figure four|figure 4 leg lock
+knife edge chop|chop to the chest|chest chop
+swanton bomb|swanton
+airplane spin|helicopter spin|spin
+pin|hold down
+suplex|suplecks
+clothesline|closeline|close line|closelining
+bear hug|bare hug
+choke hold|sleeper
+boston crab|boston crabb
+spear|spere
+cradle|cradel
+hurricanrana|hurricanranna|huricanrana
+neckbreaker|neck braker
+backbreaker|back braker
+swinging neckbreaker|swing neck breaker
+death valley driver|death valley bomb
+moonsault|moonsault press
+
+[drop]
+professional wrestling hold
+fireman carry

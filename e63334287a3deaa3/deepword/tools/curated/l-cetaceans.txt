@@ -63,6 +63,10 @@ pygmy blue whale
 maui dolphin
 right whale dolphin
 snubfin dolphin
+Moby Dick
+Shamu
+Flipper
+Willy
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -84,8 +88,6 @@ hourglass dolphin
 tucuxi
 wholphin
 spade toothed whale
-
-[deep]
 
 [add]
 # ---- old, local and whalers' names for answers the list already has
@@ -158,7 +160,6 @@ Chilean Blue Whale
 Northern Indian Ocean Blue Whale
 Gulf of California Harbour Porpoise
 Taiwanese Humpback Dolphin
-Sousa
 Lagenorhynchus
 Mesoplodon
 Ichthyolestes
@@ -305,45 +306,19 @@ Andrewsiphius
 Dalanistes
 Rayanistes
 Archaeocete
-Mysticete
-Odontocete
 Great whale
 Sotalia
 Inia
-Pontoporia
 Phocoena
-Neophocaena
-Phocoenoides
 Cephalorhynchus
-Delphinus
 Stenella
-Tursiops
-Steno
-Lagenodelphis
-Lissodelphis
-Feresa
-Peponocephala
-Pseudorca
-Globicephala
 Orcaella
-Orcinus
-Delphinapterus
-Monodon
-Physeter
 Kogia
-Ziphius
 Berardius
 Hyperoodon
-Indopacetus
-Tasmacetus
 Platanista
-Lipotes
-Balaena
 Eubalaena
-Caperea
 Balaenoptera
-Megaptera
-Eschrichtius
 Sagmatias
 Aethalodelphis
 Leucopleurus
@@ -514,7 +489,7 @@ Phoenix
 Kshamenk
 Moby Dick
 Monstro
-Willy
+Willy|free willy
 Flipper
 Bailey
 Baby beluga
@@ -559,6 +534,37 @@ Nakai
 Hope the blue whale|hope
 Pinky the pink dolphin|pinky
 Benny the beluga|benny
+orca|orka|orcha|killer|orcinus
+porpoise|porpus|porpise
+Whale|wale|whal
+blue whale|blue|blue wale
+gray whale|gray|grey|gray wale|eschrichtius
+pilot whale|pilot|globicephala
+Antarctic minke whale|antarctic minke
+narwhal|narwhal whale|monodon
+humpback whale|humpback wale|megaptera
+sperm whale|physeter
+beluga|delphinapterus
+bowhead whale|balaena
+pygmy right whale|caperea
+baiji|lipotes
+false killer whale|pseudorca
+pygmy killer whale|feresa
+melon headed whale|peponocephala
+rough toothed dolphin|steno
+frasers dolphin|lagenodelphis
+la plata dolphin|pontoporia
+dalls porpoise|phocoenoides
+finless porpoise|neophocaena
+humpback dolphin|sousa
+common dolphin|delphinus
+dolphin|tursiops
+beaked whale|ziphius
+right whale dolphin|lissodelphis
+Shepherd's beaked whale|tasmacetus
+Tropical bottlenose whale|indopacetus
+Baleen whale|mysticete
+Toothed whale|odontocete
 
 [drop]
 # Doubles of hand-written answers (porpoise, baiji, Ganges river dolphin), and a word-for-word translation of
@@ -567,5 +573,3 @@ common porpoises
 chinese river dolphin
 ganges dolphin
 king lizard
-
-[show]

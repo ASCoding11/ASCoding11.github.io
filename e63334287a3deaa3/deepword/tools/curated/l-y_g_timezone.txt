@@ -203,3 +203,20 @@ China Standard Time|china
 Korea Standard Time|korea|south korea time
 Japan Standard Time|japan
 Australian Eastern Time|australian eastern
+Greenwich Mean Time|greenwich time|greenich time
+Atlantic Time|atlantic time zone
+Coordinated Universal Time|coordinated time|universal coordinated time
+Central European Time|euro time
+British Summer Time|british standard time|england time|british
+Japan Standard Time|japanese standard time
+Indian Standard Time|indian
+Australian Eastern Time|eastern australian time
+Eastern European Time|east european time
+Newfoundland Time|newfinland time
+China Standard Time|chinese standard time
+Western European Time|west european time
+New Zealand Time|nzt|nz time
+Samoa Time|american samoa time
+Korea Standard Time|seoul time
+Australian Central Time|central australia time
+Australian Western Time|western australia time|west australia time

@@ -124,3 +124,11 @@ Charizard|charzard
 Pit|kid icarus
 Greninja|greninga
 Mewtwo|mew two|mew 2
+Link|linc|lynk
+Kirby|kerby|kirbee|curby
+Pikachu|pikachoo|peekachu
+Yoshi|yosi
+Luigi|luigee|lugi
+Jigglypuff|gigglypuff
+Captain Falcon|falcon captain
+King Dedede|king dede

@@ -35,6 +35,21 @@ pegs
 stickers
 license plate
 --- 30
+Front tire
+Back tire
+Front brake
+Back brake
+Water
+Rider
+Phone
+Air
+Dog
+Child
+rim
+mirror
+flag
+speaker
+crossbar
 
 [gem]
 derailleur
@@ -48,8 +63,7 @@ fork
 
 [add]
 Tire|tyre
-Wheel rim tape|rim tape
-Rim strip
+Rim strip|wheel rim tape|rim tape
 Tubeless tire
 Tubeless valve
 Tire sealant|sealant
@@ -57,7 +71,6 @@ Presta valve
 Schrader valve
 Dunlop valve
 Valve stem
-Spoke wrench
 Spoke reflector
 Pedal reflector
 Rear reflector
@@ -74,8 +87,6 @@ Heart rate monitor
 Power meter
 Speed sensor
 Bike mount|handlebar mount
-Phone mount
-Smartphone holder
 Handlebar bag
 Frame bag
 Top tube bag
@@ -87,7 +98,7 @@ Bike crate|crate
 Wicker basket
 Front basket
 Rear basket
-Bike bag
+Bike bag|bag|bags|school bag|book bag
 Bikepacking bag
 Fender|fenders|mudguard
 Mud flap
@@ -106,7 +117,7 @@ Fixed gear
 Flip flop hub
 Freehub
 Freehub body
-Hub gear|internal gear hub
+Hub gear|internal gear hub|gear hub
 Sturmey Archer hub
 Front hub
 Rear hub
@@ -114,7 +125,6 @@ Hub flange
 Hub shell
 Thru axle
 Skewer|skewers
-Quick release skewer
 Wheel nuts|axle nuts
 Locknut
 Cone nut|cones
@@ -151,27 +161,22 @@ Comfort saddle
 Banana seat
 Sissy bar
 Seat pad
-Seat cushion
+Seat cushion|cushion|pillow
 Seat cover
 Seat bag mount
-Child carrier|baby seat
-Kid seat
 Trail-a-bike|trailer bike
 Tag-along
 Cargo box
 Cargo bed
 Bike trailer|child trailer
 Dog trailer
-Pet carrier
+Pet carrier|dog carrier|dog seat
 Tow hitch|hitch
 Kickstand plate
 Double kickstand|center stand
 Side stand
-Handlebar grips|bar grips
 Foam grips
 Ergonomic grips
-Handlebar tassels|tassels
-Handlebar streamers
 Handlebar end plugs|bar end plugs|bar plugs
 Handlebar mirror
 Helmet mirror
@@ -188,7 +193,6 @@ Quill stem
 Threadless stem
 Handlebar pad|crossbar pad
 Stem cap
-Brake handle
 Hand brake
 Rim brakes
 V-brakes|v brake
@@ -201,7 +205,6 @@ Mechanical disc brakes
 Drum brake
 Roller brake
 Back pedal brake|foot brake
-Brake rotor|disc rotor
 Brake caliper
 Brake shoes
 Brake blocks
@@ -257,13 +260,13 @@ Disc wheel
 Carbon wheels
 Deep section rims
 Aero wheels
-Fat tires
+Fat tires|fat bike tires
 Knobby tires
 Slick tires
 Road tires
 Gravel tires
 Mountain bike tires
-Studded tires|snow tires
+Studded tires|snow tires|spike tires|spiked tires|spiked tyres
 Puncture resistant tires
 Tire liner
 Tire patch
@@ -272,28 +275,24 @@ Glueless patches
 Tire valve
 Valve adapter
 Hand pump|mini pump
-Floor pump|track pump
 CO2 inflator|co2 cartridge
 Pressure gauge
 Frame pump
 Pump clip|pump holder
 Water bottle holder|bottle holder
 Bottle cage bolts
-Hydration pack
 Coffee cup holder
-Bike horn|air horn
-Bicycle bell|ding dong bell
 Bulb horn
 Squeeze horn
 Electric horn
 Kazoo
-Playing cards|baseball cards
+Playing cards|baseball cards|cards|playing card
 Clothespin
 Wheel spinners
 Spoke lights|spoke led
 Valve cap lights
 Neon lights
-LED strips|led light strip
+LED strips|led light strip|led lights|led light|led
 Fairy lights
 Light mount
 Reflective tape
@@ -323,14 +322,12 @@ Rack mounts
 Water bottle bosses|bosses
 Frame number|frame serial
 Head badge
-Bike brand logo|logo
-Frame size
+Bike brand logo|logo|brand name|sign|badge
 Frame stickers
 Kickstand mount
 Chain stay
 Horizontal dropouts
 Track ends
-Rear wheel
 Front light bracket
 Lock holder
 Lock bracket
@@ -347,13 +344,10 @@ GPS tracker
 Tracker
 Tile
 Bike cover
-Bike seat cover
 Saddle rain cover
 Tire chains
 Snow chains
-Fat bike tires
 Training wheel brackets
-Stabiliser wheels
 Push handle|parent handle
 Tow rope
 Tow strap
@@ -361,17 +355,12 @@ Bike leash
 Handlebar basket
 Handlebar bag mount
 Map holder|map case
-Number plate|race number
 Race number holder
 Frame pad
 Bumper
 Spoke clackers|spoke clicker
 Motor noise maker
-Cards in the spokes
 Wheel cover
-Wheel skirt
-Coat guard|dress guard
-Skirt protector
 Chain guard ring
 Handlebar ribbon|ribbons
 Bow
@@ -382,8 +371,6 @@ Bungee cord|bungee cords
 Cargo net
 Straps
 Velcro straps
-Pant clip|trouser clip
-Ankle strap
 Bell ringer
 Stem bag
 Feed bag
@@ -406,11 +393,10 @@ Ignition
 Gas tank
 Engine kit|motor kit
 Muffler
-Exhaust
+Exhaust|exhaust pipe
 Sprocket guard
 Jackshaft
-Belt drive
-Drive belt|belt
+Belt drive|drive belt
 Gates belt
 Chain wheel
 Drive train|drivetrain
@@ -418,7 +404,6 @@ Groupset
 Shimano
 SRAM
 Campagnolo
-Gear hub
 Tandem seat
 Stoker bars
 Back seat
@@ -432,47 +417,24 @@ Freestyle pegs
 Hub guards
 Chain tool|chain breaker
 Allen keys|allen wrench|hex keys
-Wrench|spanner
-Screwdriver
-Torque wrench
 Grease
 Lubricant|lube
 Wax
 Degreaser
-Rag
-Cleaning brush
-Repair stand
-Bike stand
-Wall hook
-Bike hook
 Bike rack mount
-Roof rack
-Hitch rack
-Trunk rack
-Kick scooter
-Trainer|turbo trainer|indoor trainer
-Rollers
-Smart trainer
-Bike fit
-Bike shorts
-Cycling gloves|gloves
-Cycling glasses|sunglasses
 Gopro|action camera
 Camera mount
 Dash cam
 Rear radar|radar
 Bike bell sticker
 Name sticker
-Bike sticker
 Nameplate
 Vanity plate
 Novelty plate
 Spoke clips
 Spoke straws
-Fabric streamers
 Pom poms
 Unicorn horn
-Bike flag
 Flagpole
 Dog leash attachment
 Dog basket mount
@@ -480,7 +442,6 @@ Umbrella holder|umbrella
 Sun canopy|canopy
 Windshield|windscreen
 Fairing
-Rain poncho
 Handlebar muffs|pogies|bar mitts
 Heated grips
 Cup
@@ -503,7 +464,7 @@ Phone charger
 USB charger
 Power bank
 Solar panel
-Hub dynamo
+Hub dynamo|dynohub
 Bottle dynamo
 Generator light
 Battery light
@@ -513,7 +474,7 @@ Laser light
 Projector light
 Strobe light
 Flashing light
-Bike number
+Bike number|number
 Chain ring bolts
 Crank cap
 Dust cap|dust caps
@@ -521,7 +482,116 @@ Bearings
 Seals
 Bushings
 Headset bearings
-Steering column
-Steerer
-Pedal wrench
-Tire pressure
+Phone|mobile phone|cell phone|iphone
+Front tire|front tyre
+Back tire|back tyre|rear tire|rear tyre
+Front brake|front brakes
+Back brake|rear brake|back brakes|rear brakes
+Tire tread|tread|tyre tread
+Air
+Washers|washer
+Brake hoods|hoods
+Basket liner
+Doll seat|doll carrier|teddy seat
+Duct tape|tape|electrical tape
+Fishing rod holder
+Rider|person|cyclist
+Child|kid|kids
+Baby|toddler
+Dog|puppy
+Cat|kitten
+Teddy bear|teddy|toy|doll|stuffed animal
+Tinsel
+Christmas lights
+Glitter
+Back rest|backrest
+Seat belt|seatbelt
+Springs|spring|seat springs
+Flashlight|torch
+Lamp|bike lamp
+Water|drink|drinks
+Lunch box|lunchbox|lunch
+Purse|handbag
+Jacket|coat
+Siren
+Tablet
+Clock|watch
+Compass
+Map
+Name tag|name badge|name
+Spare tire|spare tyre|spare tube
+Wires|wire|wiring
+Gearbox|gear box
+Teeth
+Wagon|trolley
+Bucket
+Skis
+Snowboard
+Skateboard
+Kayak|canoe|kayak rack
+Tent|camping gear
+Sleeping bag
+First aid kit|emergency kit
+Rug|sheepskin
+Bumper sticker
+kickstand|stand|bike stand
+speedometer|computer|speedo
+spoke beads|spokey dokeys|spokey dokes|spokie dokies
+nuts and bolts|nuts|nut
+motor|electric motor|engine
+handlebars|handle|handles|steering wheel|steering|bike handles|handlebar|bars|bar|bike handlebars|bicycle handlebars
+rotor|brake rotor|brake disc|disc rotor
+shifters|gear stick|gear lever|gear shift|gear changer|gears shifter
+seat|bike seat|bicycle seat
+pedals|peddle|peddles|bike pedals|bicycle pedals|foot pedals|bike pedal
+brakes|break|breaks|bike brakes
+derailleur|deraileur|derailer|derailler
+chain|bike chain|bicycle chain
+frame|bike frame|bicycle frame|body|metal frame
+lights|bike light|bike lights|bicycle light|bicycle lights
+bell|bicycle bell|bike bell|handlebar bell|ringer|ringing bell
+horn|bike horn|honker|honk|hooter
+basket|bike basket|bicycle basket|carrier
+pump|air pump|bicycle pump|tyre pump
+tail light|red light
+wheels|bike wheel|bike wheels|bicycle wheels
+tires|bike tire|bike tires|bicycle tires|bicycle tire
+spokes|wheel spokes|bike spokes
+rim|wheel rim|tire rim|tyre rim
+inner tube|tire tube|inner tire|innertube|tyre tube|inner tyre
+grips|handlebar grips|handle grip|handle grips|handlebar cover
+streamers|handlebar tassels|handlebar streamers|fabric streamers
+phone holder|phone mount|smartphone holder|cell phone holder|cellphone holder|mobile phone holder
+back wheel|rear wheel
+saddle cover|bike seat cover
+skirt guard|skirt protector|coat guard|wheel skirt
+quick release|quick release skewer
+brake levers|brake handle|brake handles
+brake cables|brake wire|brake wires|brake cable
+steerer tube|steerer|steering column
+training wheels|stabiliser wheels|stabilisers|stabilizers|extra wheels|side wheels
+license plate|number plate|plate|licence plate
+child seat|kid seat|child carrier
+flag|bike flag|flags
+stickers|bike sticker|bike stickers
+mirror|side mirror|wing mirror|rear mirror|rear view mirror|mirrors
+water bottle|bottle|flask|drink bottle|water bottles
+bottle cage|water holder|drinks holder|water bottle cage
+hubcap|wheel cap|hub cap
+tire levers|tyre lever|tire lever
+speaker|music|bike speaker
+crank arm|pedal crank
+mud guard|splash guard|mud guards
+seat|seet|siet
+pedals|pedles
+chain|chane|cain
+spokes|spoaks
+gears|geer|gere|gares
+frame|fram
+horn|horne
+lights|lites
+lock|lok
+spoke cards|cards in the spokes
+
+[drop]
+stabilizers

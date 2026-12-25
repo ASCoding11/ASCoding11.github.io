@@ -569,6 +569,16 @@ Sequin|sequence
 Turtleneck|turtle neck
 Hook and eye|hook and eyes|hooks and eyes
 Size tag|size
+Hood|hodo
+Cuff|cuf
+Tag|tagg
+Seam|saem
+Lace|laec
+Neck|nek|nekc
+Belt|betl
+Sole|soal
+Heel|hele
+Logo|lgoo
 
 [drop]
 selvage

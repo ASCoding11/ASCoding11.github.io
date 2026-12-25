@@ -23,6 +23,11 @@ thing back, so an old tab that was only closed used to put its old copy over eve
   `hushpools:packed`, and gives it back the next time it opens.
 - **A new game** gets a line in `OWN`: its folder, and how the names of its storage keys start. Only keys that start that way are guarded.
   Two folders with one save (Warzone and Ironveil) get the same start, and count as one game.
+- **When a save doesn't go through** the same file says so, once for each page, at the top of the screen: "Your progress isn't being saved: this
+  browser's storage is full" (or "is blocking storage"). It works in every game that loads the file, not only those in `OWN`. It looks again 1.5 s
+  after a failed write, so a game that makes room and tries again shows nothing, and it leaves out extras a game does without (ghosts, caches,
+  replays, backup copies, `EXTRA`) and what the
+  site's own scripts keep (`SITE`): only a game's own save counts. A new shared script that stores something gets its name in `SITE`. The game still gets the error, as before.
 - The tycoons have their own version (`oneTab` in `tycoon.js`).
 - Where storage is blocked, or too full to note which tab is in use, every tab saves as it did before.
 

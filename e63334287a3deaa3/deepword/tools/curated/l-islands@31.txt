@@ -47,6 +47,16 @@ vieques
 culebra
 isla margarita
 british virgin islands
+Grand Turk Island
+Little Cayman
+Cayman Brac
+trinidad and tobago
+saint kitts and nevis
+antigua and barbuda
+great exuma
+CocoCay
+Castaway Cay
+Isla Holbox
 
 [lure]
 # The pirate island of the films: lots of people reach for it.
@@ -94,7 +104,6 @@ Cayo Caguama
 Cayo Cinco Balas
 Cayo Grande
 Pelican Cayes
-Cayo Hueso
 st thomas
 st croix
 saint martin
@@ -139,13 +148,10 @@ isla de pinos|isle of youth
 hispaniola island
 jamaica island
 puerto rico island
-isla saona
 isla catalina
-isla beata
 cayo arena
 cayo levantado island
 isla cabra
-ile de la tortue
 great exuma
 little exuma
 little abaco
@@ -165,13 +171,11 @@ current island
 man o war cay
 great guana cay
 treasure cay
-bimini islands|north bimini|south bimini
 gun cay
 chub cay
 whale cay
 little whale cay
 compass cay
-big majors cay|big major cay
 warderick wells
 hawksbill cay
 shroud cay
@@ -179,7 +183,6 @@ little farmers cay
 great harbour cay island
 cayo coco island
 cayo romano
-cayo largo
 cayo santa maria island
 cayo las brujas
 cayo ensenachos
@@ -195,11 +198,9 @@ cayo largo del sur island
 providencia
 santa catalina colombia
 san andres island
-isla fuerte
 isla mucura
 isla tintipan
 isla grande colombia
-islas del rosario
 isla baru colombia
 cayo bolivar
 johnny cay
@@ -210,13 +211,10 @@ miskito cays
 bay islands
 utila island
 guanaja
-cayos cochinos islands
 swan islands
 caye caulker island
 ambergris caye island
 turneffe islands
-lighthouse reef atoll
-glovers reef atoll
 south water caye
 tobacco caye
 laughing bird caye island
@@ -228,26 +226,18 @@ cayo centro
 isla de cozumel
 bocas del toro
 isla colon
-isla bastimentos
 isla solarte
-isla carenero
 isla popa
 escudo de veraguas
 san blas
 guna yala islands
 isla coche
-isla cubagua
-los roques
 la tortuga venezuela
 la orchila
 la blanquilla
 los testigos
-los frailes
 isla de aves venezuela
-los monjes
-las aves
 gran roque island
-isla de patos
 aruba island
 curacao island
 klein curacao
@@ -262,22 +252,16 @@ grenada island
 carriacou island
 petite martinique island
 ronde island grenada
-isle de ronde
 mustique island
 canouan island
 mayreau island
-union island svg
 palm islands
-petit st vincent
-tobago cays islands
 young island
-balliceaux
 barbados island
 pigeon island st lucia
 martinique island
 rocher du diamant
 guadeloupe island
-grande terre
 basse terre
 marie galante island
 les saintes
@@ -290,35 +274,23 @@ antigua island
 sombrero island
 scrub island anguilla
 dog island anguilla
-prickly pear cays anguilla
 st barths
 saint barts island
 ile fourchue island
 anegada island
-norman island bvi
 peter island
-cooper island bvi
-salt island bvi
-ginger island bvi
-beef island bvi
 great camanoe island
 marina cay
-guana island bvi
-necker island bvi
-mosquito island bvi
 great tobago
 little thatch
 great thatch island
 sandy cay
 sandy spit
-saint croix island
 water island usvi
-hassel island usvi
-buck island usvi
 lovango cay
 thatch cay
 great saint james island
-little saint james island
+little saint james island|little st james|little saint james
 mona islands
 desecheo
 caja de muertos
@@ -340,7 +312,6 @@ west caicos island
 pine cay island
 parrot cay island
 salt cay island
-grand turk island tci
 little water cay
 french cay
 Great Abaco
@@ -367,7 +338,6 @@ Blue Lagoon Island
 Frazers Hog Cay
 Hoffmans Cay
 Royal Island
-Castle Island
 Little Ragged Island
 Great Isaac Cay
 Lynyard Cay
@@ -427,7 +397,6 @@ Petit Rameau
 Jamesby
 Baradal
 Petit Tabac
-Prune Island
 Hog Island
 Calivigny Island
 Glover Island
@@ -494,7 +463,7 @@ Sandbore Caye
 Sergeants Caye
 Caye Bokel
 Isla Pasion
-Isla Cancun
+Isla Cancun|cancun|cancun island
 Owen Island
 Antilles
 West Indies
@@ -543,3 +512,7 @@ bermuda
 # (curate.js can now drop names a data feed adds to this prompt)
 isle of man
 caribbean
+new caledonia
+saint croix island
+fremont island
+key west

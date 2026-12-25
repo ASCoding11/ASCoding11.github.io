@@ -487,6 +487,11 @@ Mess|broken confetti|garbage|litter
 Costume|costumes
 Disco ball|disco lights|disco|mirror ball
 Candy|sweets
+Food|fod|fodo
+Clock|clok
+Kiss|ksis
+Cake|caek|ckae
+Pizza|piza
 
 [drop]
 ten nine eight

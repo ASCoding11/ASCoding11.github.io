@@ -44,7 +44,7 @@ Hi and Lois
 Rhymes with Orange
 
 [add]
-Dilbert
+Dilbert|dillbert|dilburt
 Li'l Abner|lil abner
 Archie
 The Boondocks|boondocks
@@ -274,3 +274,11 @@ Inside Woody Allen|inside woody
 Get Fuzzy|fuzzy
 Big Nate|big nate comics
 Doonesbury|doonsberry
+Calvin and Hobbes|kalvin and hobbes
+Zits|zitz
+Blondie|blondy
+Popeye|popeye the sailor
+Dennis the Menace|dennis|dennis the menis
+Hi and Lois|hi and louis|high and lois
+Mutts|muts
+The Far Side|far side comics

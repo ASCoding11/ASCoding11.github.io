@@ -20,6 +20,10 @@ export default {
   saved: () => [__nf.st.lv, __nf.st.v.join(''), document.querySelector('#board').textContent.replace(/\s/g, ''), localStorage['daily:ninefold'], localStorage['ninefold:levels']],
 
   rules: {
+    'the Ranked switch is in the statistics, and stays there': async t => {
+      const mode = () => t.eval(() => localStorage['ranked:v1'] || '{}'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(2)'); t.same(await mode(), '{"ninefold":0}', 'the choice after pressing Unranked in the statistics'); await t.press('.modal .x');
+      t.check(!await t.seen('#brlb-open'), 'the Leaderboard row stayed on the screen after the statistics closed'); await t.press('#statsBtn'); await t.press('.modal #brlb-ranked button:nth-child(1)'); t.same(await mode(), '{}', 'the choice after pressing Ranked the second time the statistics are open');
+    },
     'the last right number wins, and the day counts once': async t => {
       await t.eval(() => { localStorage['daily:ninefold'] = JSON.stringify({ v: 1, days: { 20261219: { done: true, win: true, score: 1, lv: { easy: 300 } } }, played: 4, wins: 4, streak: 4, maxStreak: 6, last: '20261219', dist: { 1: 4 } }); }); await t.load(true); await t.run(3000);
       await solve(t); t.check(/^Solved in 0:0[3-9]!$/.test(await t.text('#endBox h2')), 'the finish card says ' + await t.text('#endBox h2')); t.same(await day(t), { played: 5, wins: 5, streak: 5, max: 6, levels: ['easy'] }, 'the record after one puzzle');
@@ -48,6 +52,8 @@ export default {
     },
   },
   breaks: [
+    { name: 'the Ranked switch is nowhere to be found', find: 'body.appendChild(lb); lb.hidden = false;', put: '', test: 'the Ranked switch is in the statistics, and stays there' },
+    { name: 'the switch is lost once the statistics close', find: 'lb.hidden = true; document.body.appendChild(lb);', put: 'lb.hidden = true;', test: 'the Ranked switch is in the statistics, and stays there' },
     { name: 'tapping a note does not pick its cell', find: "}, true);   // before the cell's own listener", put: "});   // before the cell's own listener", test: 'a cell with a lit note can still be picked' },
     { name: 'the streak starts again every day', find: 'o.streak > 0 && (o.last === addDays(k, -1) || o.last === k)) ? o.streak + 1 : 1;', put: 'false) ? o.streak + 1 : 1;', test: 'the last right number wins, and the day counts once' },
     { name: 'every level of a day is a win', find: 'if (!d.done) {', put: '{', test: 'the last right number wins, and the day counts once' },

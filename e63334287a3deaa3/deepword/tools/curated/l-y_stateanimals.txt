@@ -262,6 +262,11 @@ Sailfish|atlantic sailfish
 Cod|atlantic cod
 Salmon|king salmon
 Basilosaurus|zeuglodon
+Bald eagle|bald egal
+Horse|hors
+Alligator|aligater
+Panther|pantha|panter
+Orca|orka|orcha
 
 [drop]
 king salmon

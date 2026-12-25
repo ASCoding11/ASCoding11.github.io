@@ -577,6 +577,14 @@ Hospital
 Quotation marks|quotes|quote
 Parentheses|parenthesis
 Sleeping bag|sleeping bag zipper
+Door|doro
+Book|bok|boko
+Eyes|eyse|eys
+Box|bxo|boxx
+Gate|gaet
+Cabinet|cabinate
+Suitcase|sutecase
+Oven|ovne
 
 [drop]
 nose

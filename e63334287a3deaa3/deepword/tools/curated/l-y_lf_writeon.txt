@@ -477,6 +477,15 @@ Money|dollar|bank note
 Letter|love letter
 Sidewalk|side walk
 Construction paper|colored paper|coloured paper|card paper
+Wall|wal
+Book|bok|boko
+Desk|deks|dsek
+Hand|hnad|hadn
+Skin|sikn|skni
+Phone|fone|phoan
+Card|crad|cadr
+Wood|wodo|wod
+Cast|csat
 
 [drop]
 rolling paper roll

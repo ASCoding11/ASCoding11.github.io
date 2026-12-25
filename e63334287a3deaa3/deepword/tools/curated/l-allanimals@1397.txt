@@ -37,3 +37,10 @@ ringed seal
 weddell seal
 sewellel
 american kestrel
+
+[drop]
+wolf
+eagle
+gazelle
+crocodile
+bald eagle

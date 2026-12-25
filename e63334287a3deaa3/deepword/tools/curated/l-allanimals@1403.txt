@@ -37,3 +37,6 @@ Blue-and-gold macaw
 Kit fox
 Cornish Rex
 Bat-eared fox
+
+[drop]
+armadillo

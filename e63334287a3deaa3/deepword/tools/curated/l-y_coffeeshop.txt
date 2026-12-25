@@ -436,6 +436,26 @@ breakfast sandwich|bacon egg cheese|egg and cheese sandwich|breakfast sandwhich
 grilled cheese|grilled cheese sandwich
 sandwich|sandwiches|deli sandwich
 donut|doughnut
+coffee|coffy|koffee|cofe
+latte|late|lattay|latay|laté
+hot chocolate|hot choco
+croissant|cruasant
+frappuccino|frapachino|frapicino
+bagel|begal|beigel
+tea|tae
+cookie|cookee|kookie
+cappuccino|capachino
+water|watr
+matcha|macha
+cake pop|kake pop
+mocha|moca|mokka|moka
+chai|chay|shai
+pastry|pastree
+cold brew|cold brue|cold bru|cold broo
+scone|scon
+lemonade|lemonaid
+smoothie|smoothy|smothy
+milk|mlik|melk|mikl|mlk
 
 [drop]
 health effects of tea

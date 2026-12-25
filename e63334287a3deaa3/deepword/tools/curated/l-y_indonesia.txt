@@ -538,3 +538,6 @@ Tempe Malang
 Apel Malang
 Nasi pecel Blitar
 Tahu Kediri
+
+[drop]
+ba mee kiew

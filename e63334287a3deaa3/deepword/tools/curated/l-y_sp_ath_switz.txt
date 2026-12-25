@@ -43,3 +43,10 @@ Bernhard Langer
 Fabian Cancellara
 Nino Schurter
 Timo Boll
+
+[drop]
+jean frederic chapuis
+andy soucek
+cory schneider
+zarley zalapski
+julius tocek

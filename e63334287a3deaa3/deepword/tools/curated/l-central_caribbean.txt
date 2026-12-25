@@ -1,13 +1,14 @@
 list: central_caribbean
 # Curated answers for the list "central_caribbean" (bank file l-central_caribbean.js), in our own words. How this
 # file works is at the top of tools/curate.js. Prompts that use the list:
-#   362 | Name a country in Central America or the Caribbean
+#   362 | Name a country or territory in Central America or the Caribbean
 # A closed set: the seven countries of Central America (Belize and Guatemala down to Panama) and the thirteen
 # island countries of the Caribbean, plus the three Dutch Caribbean islands that are countries within the Kingdom
-# of the Netherlands (Aruba, Curacao, Sint Maarten), as the list "americas" has them.
-# Left out on purpose: Puerto Rico (a US territory, and the wrong answer people will type most), Mexico (North
-# America), Guyana, Suriname, Colombia and Venezuela (South America), Bermuda, the Cayman Islands, the Virgin
-# Islands, Turks and Caicos, Martinique, Guadeloupe, Saint Martin and the other territories that are not countries.
+# of the Netherlands (Aruba, Curacao, Sint Maarten), as the list "americas" has them, and the 13 territories of the
+# Caribbean (Puerto Rico and the Cayman Islands are the two people say). "Saint Martin" is read as Sint Maarten: the
+# two share one island.
+# Left out on purpose: Mexico (North America), Guyana, Suriname, French Guiana, Colombia and Venezuela (South
+# America), Bermuda (out in the Atlantic, far north of the Caribbean).
 # Then: node tools/curate.js check central_caribbean
 
 [said]
@@ -75,3 +76,8 @@ panama|panamá|republic of panama
 costa rica|costarica republic
 haiti|hatie
 belize|beleez
+cuba|kuba
+costa rica|kosta rica
+honduras|onduras
+el salvador|al salvador
+belize|baleze

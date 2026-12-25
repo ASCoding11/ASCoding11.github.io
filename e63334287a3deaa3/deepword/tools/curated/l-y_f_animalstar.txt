@@ -35,6 +35,25 @@ Black Beauty
 Stuart Little
 Garfield
 --- 30
+scooby doo
+alvin and the chipmunks
+planet of the apes
+the bad guys
+jurassic park
+Sonic the Hedgehog
+the secret life of pets
+peter rabbit
+chicken run
+cats and dogs
+the meg
+bolt
+open season
+over the hedge
+the wild robot
+the fox and the hound
+hop
+cats
+the aristocats
 
 [gem]
 Dolphin Tale
@@ -66,7 +85,7 @@ Balto III Wings of Change|balto 3
 All Dogs Christmas Carol
 Happy Feet Two|happy feet 2
 Surf's Up 2 WaveMania|surfs up 2
-Angry Birds Movie 2
+Angry Birds Movie 2|angry birds 2
 Alvin and the Chipmunks Chipwrecked
 Alvin and the Chipmunks The Road Chip
 Chipmunk Adventure
@@ -116,7 +135,7 @@ Heathcliff The Movie
 Rover Dangerfield
 Pound Puppies and the Legend of Big Paw
 Gay Purr-ee|gay purree
-Felix the Cat The Movie
+Felix the Cat The Movie|felix the cat
 Tom and Jerry The Movie
 Tom and Jerry|tom & jerry
 Hey There It's Yogi Bear|hey there its yogi bear
@@ -176,7 +195,7 @@ Biscuit Eater
 Nikki Wild Dog of the North
 Air Bud Seventh Inning Fetch
 Air Bud Spikes Back
-Search for Santa Paws
+Search for Santa Paws|santa paws
 Santa Paws 2 The Santa Pups
 Pup Star
 Thin Man|the thin man
@@ -456,3 +475,63 @@ Shrek the Third|shrek 3
 Shrek Forever After|shrek 4
 How to Train Your Dragon 2
 How to Train Your Dragon The Hidden World|how to train your dragon 3
+The Chronicles of Narnia: The Lion, the Witch and the Wardrobe|narnia|chronicles of narnia|the lion the witch and the wardrobe
+The Golden Compass
+The Emperor's New Groove|emperors new groove
+Guardians of the Galaxy
+I Am Legend
+The Artist
+Dances with Wolves
+George of the Jungle
+Rudolph the Red-Nosed Reindeer: The Movie|rudolph|rudolph the red nosed reindeer
+Prancer
+Harvey
+Finding Rin Tin Tin|rin tin tin
+EO
+Au Hasard Balthazar
+First Cow
+Lamb
+White God
+Amores Perros
+A Dog Named Christmas
+The Dog Who Saved Christmas
+The Tiger Who Came to Tea
+The Magician's Elephant
+Goat|goat 2026
+Hoppers
+Swapped
+The Sheep Detectives|sheep detectives
+Lean on Pete
+The Rider
+Ruffian
+Wolf Totem
+The Legend of Tarzan
+A Boy and His Dog
+Alice in Wonderland
+Chicken Run: Dawn of the Nugget|chicken run 2|dawn of the nugget
+Shaun the Sheep Movie|shaun the sheep|shawn the sheep|sean the sheep
+Dr. Dolittle 2|doctor dolittle 2
+Mufasa: The Lion King|mufasa
+The Lion King II: Simba's Pride|lion king 2|simbas pride
+Legend of the Guardians: The Owls of Ga'Hoole|legend of the guardians|owls of gahoole
+Sonic the Hedgehog|sonic|sonic movie
+Clifford the Big Red Dog|clifford
+Who Framed Roger Rabbit|roger rabbit
+Space Jam|looney tunes
+Free Willy|willy
+Finding Nemo|find nemo
+Babe|babe the pig|babe pig
+101 Dalmatians|101 dalmashons|dalmatians|dalmations
+Homeward Bound: The Incredible Journey|homebound
+Lassie Come Home|lassy|lassie movie
+Paddington|paddington bear
+Zootopia|zutopia
+Jaws|jause
+Charlotte's Web|sharlottes web|charlets web
+Ratatouille|ratatoui|ratatui
+Kung Fu Panda|cung fu panda
+Balto|balto the wolf
+Seabiscuit|seabisket
+Black Beauty|black buety
+Stuart Little|steward little
+Hachi: A Dog's Tale|hatchi|hachi a dogs tail|hachiko a dogs story

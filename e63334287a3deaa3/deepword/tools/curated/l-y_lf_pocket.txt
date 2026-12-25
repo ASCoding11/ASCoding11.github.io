@@ -601,6 +601,17 @@ Hairbrush|brush|hair brush
 Fork
 One Ring|the one ring|my precious|precious
 Money|paper money
+Phone|phoan
+Money|mony
+Keys|kesy|kyes
+Gum|gumm
+Hand|hnad|hadn
+Lint|lnit
+Rock|rok|rokc
+Lego|leog|legoe
+Snack|snak
+Watch|wach
+Kleenex|cleenex
 
 [drop]
 baby kangaroo

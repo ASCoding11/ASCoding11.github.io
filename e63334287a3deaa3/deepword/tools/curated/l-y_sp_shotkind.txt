@@ -35,6 +35,19 @@ bump
 dig
 topspin
 --- 30
+Ball
+Strike
+Driver
+Swing
+Base hit
+Backspin
+Wild pitch
+grand slam
+double
+triple
+single
+fly ball
+ground ball
 
 [gem]
 gyroball
@@ -59,15 +72,13 @@ Slow ball
 Riding fastball
 Cross-seam fastball
 Tailing fastball
-Sinkerball
-Splitty
 Hard slider
 Bullet slider
 Knuckle slider
-Sidearm pitch
+Sidearm pitch|sidearm|side arm
 Sidearm fastball
-Underhand pitch
-Overhand pitch
+Underhand pitch|underhand|underarm|under arm
+Overhand pitch|overhand|overarm|over arm
 Folly floater
 Bugs Bunny changeup
 Airbender
@@ -76,8 +87,6 @@ Shine ball
 Mud ball
 Scuffball|scuffed ball
 Greaseball
-Spitter
-Knuckler
 Junk ball
 Hesitation pitch
 Bat dodger
@@ -85,7 +94,6 @@ Trouble ball
 Fadeaway
 Inshoot
 Outshoot
-Riser
 Jumpball
 Back-up slider|backup slider
 Hanging slider
@@ -128,7 +136,7 @@ Stop volley
 Drive volley
 Angled volley
 Short angle
-Inside-in forehand
+Inside-in forehand|inside in
 Inside-out backhand
 Running forehand
 SABR|sneak attack by roger
@@ -161,8 +169,7 @@ Topspin drive
 Flat backhand
 Defensive slice
 Slice lob
-Underspin
-Backspin
+Backspin|underspin
 Sidespin
 Roundhouse serve
 Short serve
@@ -174,15 +181,13 @@ Bic
 31 set|thirty-one
 Second-ball attack|second ball attack
 Down ball
-Overhead pass
-Platform pass
 Sprawl
 Dive
 Pancake dig
 Kong block
 Soft block
 Swing block
-Pokey
+Pokey|poke|pokey shot
 Rainbow shot
 Line hit
 Off-speed shot
@@ -255,15 +260,10 @@ Low punch
 High lob
 Hold-off fade
 Cut
-Hook shot
-Slice shot
-Fade shot
-Draw shot
-Stinger shot
 Approach putt
 Eagle chip
 Birdie chip
-Bunker blast
+Bunker blast|blast
 Bloop single
 Seeing-eye single
 Infield single
@@ -286,12 +286,12 @@ Walk-off
 Bunt single
 Baltimore chop
 Can of corn
-Foul ball
+Foul ball|foul|fouls
 Foul tip
 Nubber
 Bloop
 Duck snort
-Sac fly
+Sac fly|sacrifice
 Extra-base hit
 RBI single
 Slap hit
@@ -312,7 +312,6 @@ Check shot
 Spinner
 Low spinner
 Skip shot
-Double eagle
 Pin-seeker
 Dart
 Breakfast ball
@@ -346,7 +345,6 @@ Bowling ball sinker
 Smoke
 High cheese
 Sidearm curve
-Split-finger
 Grand Willy
 Short slice
 Overhand floater
@@ -364,3 +362,91 @@ Backhand drive
 Forehand drive
 Backhand topspin
 Forehand topspin
+Strike|strikes|called strike
+Ball
+Wild pitch
+Full swing
+Flick|flick shot
+Fast pitch|fastpitch
+Slow pitch|slowpitch
+Hit by pitch|hbp
+Intentional walk|walk
+Base hit|basehit
+Fly out|flyout
+Line out|lineout
+Pop out
+Swing|swinging
+Outside pitch|outside|wide pitch
+High pitch|high ball
+Low pitch|low ball
+Driver|driving
+Iron
+Wedge|wedges
+Sand wedge
+Fast serve|hard serve|power serve
+Soft serve|slow serve|easy serve
+Topspin shot|spin shot|spin
+Power shot|hard hit|power hit
+Short shot
+Long shot
+four-seam fastball|4 seam|4 seam fastball|four seam
+two-seam fastball|2 seam|2 seam fastball|two seam
+split-finger fastball|split finger|splitfinger
+splitter|splitty
+sinker|sinkerball|sinking ball
+spitball|spitter
+knuckleball|knuckler|knuckle|knuckle pitch
+rise ball|riser
+submarine pitch|submarine
+vulcan changeup|vulcan change
+12-6 curveball|twelve six curve|twelve six curveball
+changeup|changing up|change
+slice|slice shot|slicing
+fade|fade shot
+draw|draw shot
+hook|hook shot
+stinger|stinger shot
+lag putt|lag
+albatross|double eagle
+underhand serve|underarm serve|under hand serve
+overhand serve|overarm serve|overhead serve
+pipe attack|back row pipe|pipe
+overhand pass|overhead pass
+forearm pass|platform pass|pass|bump pass|passing
+jump float serve|jump float
+serve|volleyball serve|tennis serve|serving|serves
+ace|ace serve|ace shot|aces
+par putt|par
+bogey putt|bogey
+sacrifice bunt|sac bunt
+grand slam|bases loaded home run|slam
+drive|drive shot|tee off|teeing off
+putt|putting|putts
+chip|chipping|chips
+swinging volley|swing volley
+spike|spiking|spikes
+set|setting
+drop shot|drop|dropper
+lob|lobb|lobs
+two-handed backhand|two hander|two handed
+one-handed backhand|one hander|one handed
+inside pitch|inside
+twist serve|twist
+three wood|wood|3 wood
+iron shot|nine iron|7 iron
+fly ball|fly
+curveball|kurveball
+knuckleball|nuckle ball|nuckleball
+serve|serv|srve
+spike|spik
+bump|bumb
+drive|driv
+dink|dinck
+changeup|tchangeup
+cobra shot|cobra
+
+[drop]
+lag
+underarm serve
+poke
+back row pipe

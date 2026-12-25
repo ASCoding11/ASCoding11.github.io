@@ -522,6 +522,9 @@ saw tooth|saw
 ramp|skateboard ramp|slide
 bandana|handkerchief
 mouse cursor|mouse pointer
+sail|sale
+Illuminati|eluminati
+pennant|pendent
 
 [drop]
 math problem

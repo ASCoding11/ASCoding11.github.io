@@ -540,6 +540,14 @@ Blinky|the fish with three eyes
 Bernice Hibbert|dr hibberts wife
 hans moleman|mr moleman
 Mrs. Pommelhorst|ms pommelhorst
+lisa simpson|leesa
+marge simpson|margie
+maggie simpson|maggy
+mr burns|mr byrnes
+smithers|smithers waylon
+sideshow bob|side show
+itchy|ichy
+comic book guy|comic guy
 
 [drop]
 # Real people who only appear as themselves, and a religious figure.

@@ -35,6 +35,49 @@ Oleksandr Zinchenko
 Tony Adams
 Leah Williamson
 --- 30
+Ben White
+Gabriel Magalhães
+Jurriën Timber
+Riccardo Calafiori
+Martín Zubimendi
+Mikel Merino
+Myles Lewis-Skelly
+Ethan Nwaneri
+Noni Madueke
+Eddie Nketiah
+Theo Walcott
+Santi Cazorla
+Per Mertesacker
+Héctor Bellerín
+Laurent Koscielny
+Sol Campbell
+Robert Pires
+Ashley Cole
+Emmanuel Adebayor
+Mikel Arteta
+Takehiro Tomiyasu
+Thomas Partey
+Nicolas Pépé
+Alex Iwobi
+Petr Čech
+Bernd Leno
+Kolo Touré
+Samir Nasri
+Bacary Sagna
+Nicolas Anelka
+Emiliano Martínez
+Piero Hincapié
+Max Dowman
+Cristhian Mosquera
+Alessia Russo
+Beth Mead
+Gilberto Silva
+Alex Oxlade-Chamberlain
+Lukas Podolski
+Nicklas Bendtner
+Willian
+Raheem Sterling
+Danny Welbeck
 
 [gem]
 Ian Wright
@@ -47,105 +90,440 @@ Jens Lehmann
 Kieran Tierney
 
 [add]
-Nicklas Bendtner
-Thomas Partey
-Christian Nørgaard|Christian Norgaard
-Tyreece John-Jules
-Alex Manninger
-Alberto Méndez|Alberto Mendez
-Tommy Black
-Nico Yennaris
+Nicklas Bendtner|lord bendtner|bendtner
+Thomas Partey|partey
+Christian Nørgaard|Christian Norgaard|norgaard
+Alex Manninger|manninger
+Alberto Méndez|Alberto Mendez|mendez
+Tommy Black|black
+Nico Yennaris|yennaris|li ke
 Steve Williams
 Raphael Meade
-David Price
-Peter Marinello
-Terry Mancini
-Trevor Ross
-Richie Powling
-Wilf Rostron
-Paul Vaessen
-Tommy Caton
-Colin Hill
-Ian Selley
-Neil Heaney
-Scott Marshall
+David Price|price
+Peter Marinello|marinello
+Terry Mancini|mancini
+Trevor Ross|ross
+Richie Powling|powling
+Wilf Rostron|rostron
+Paul Vaessen|vaessen
+Tommy Caton|caton
+Colin Hill|hill
+Ian Selley|selley
+Neil Heaney|heaney
+Scott Marshall|marshall
 Jimmy Carter
-Adrian Clarke
-Lee Harper
-Vince Bartram
-Matthew Rose
-Gavin McGowan
-Isaiah Rankin
-Jim Standen
-Jimmy Logie
+Adrian Clarke|clarke
+Lee Harper|harper
+Vince Bartram|bartram
+Matthew Rose|rose
+Gavin McGowan|mcgowan
+Isaiah Rankin|rankin
+Jim Standen|standen
+Jimmy Logie|logie
 Leslie Jones
-Alf Kirchen
-Sid Hoar
-Ralph Birkett
-Rhys Wilmot
-Paul Barron
-Vivianne Miedema
-Beth Mead
-Katie McCabe
-Lotte Wubben-Moy
-Alessia Russo
-Stina Blackstenius
-Frida Maanum
-Lia Wälti|Lia Walti
-Caitlin Foord
-Steph Catley
-Laia Codina
-Amanda Ilestedt
-Manuela Zinsberger
-Sabrina D'Angelo
-Daphne van Domselaar
-Mariona Caldentey
-Emily Fox
-Victoria Pelova
-Kyra Cooney-Cross
-Rosa Kafaji
+Alf Kirchen|kirchen
+Sid Hoar|Syd Hoar
+Ralph Birkett|birkett
+Rhys Wilmot|wilmot
+Paul Barron|barron
+Vivianne Miedema|miedema
+Beth Mead|mead
+Katie McCabe|mccabe
+Lotte Wubben-Moy|wubben moy
+Alessia Russo|russo
+Stina Blackstenius|blackstenius
+Frida Maanum|maanum
+Lia Wälti|Lia Walti|walti
+Caitlin Foord|foord
+Steph Catley|catley
+Laia Codina|codina
+Amanda Ilestedt|ilestedt
+Manuela Zinsberger|zinsberger
+Sabrina D'Angelo|dangelo
+Daphne van Domselaar|van domselaar
+Mariona Caldentey|caldentey
+Emily Fox|fox
+Victoria Pelova|pelova
+Kyra Cooney-Cross|cooney cross
+Rosa Kafaji|kafaji
 Olivia Smith
-Smilla Holmberg
-Danielle van de Donk
+Smilla Holmberg|holmberg
+Danielle van de Donk|van de donk
 Lisa Evans
-Jill Roord
-Jennifer Beattie|Jen Beattie
+Jill Roord|roord
+Jennifer Beattie|Jen Beattie|beattie
 Louise Quinn
-Dominique Janssen|Dominique Bloodworth
-Anna Patten
-Pauline Peyraud-Magnin
+Dominique Janssen|Dominique Bloodworth|janssen
+Anna Patten|patten
+Pauline Peyraud-Magnin|peyraud magnin
 Lydia Williams
-Tobin Heath
-Nikita Parris
-Mana Iwabuchi
-Malin Gut
-Noelle Maritz
-Leonie Maier
-Teyah Goldie
-Gio Queiroz
-Cloé Lacasse|Cloe Lacasse
-Kathrine Møller Kühl|Kathrine Kuhl
-Laura Wienroither
-Viktoria Schnaderbeck
+Tobin Heath|heath
+Nikita Parris|parris
+Mana Iwabuchi|iwabuchi
+Malin Gut|gut
+Noelle Maritz|maritz
+Leonie Maier|maier
+Teyah Goldie|goldie
+Gio Queiroz|queiroz
+Cloé Lacasse|Cloe Lacasse|lacasse
+Kathrine Møller Kühl|Kathrine Kuhl|Kathrine Moller Kühl|kuhl
+Laura Wienroither|wienroither
+Viktoria Schnaderbeck|schnaderbeck
 Emma Mitchell
-Heather O'Reilly
-Sari van Veenendaal
+Heather O'Reilly|oreilly
+Sari van Veenendaal|van veenendaal
 Faye White
-Emma Byrne
+Emma Byrne|byrne
 Katie Chapman
 Fara Williams
 Ellen White
-Gilly Flaherty
-Steph Houghton
-Marieanne Spacey
-Clare Wheatley
-Yvonne Tracy
-Niamh Fahey
-Casey Stoney
-Vicky Losada
-Natalia Pablos
-Marta Corredera
-Asisat Oshoala
+Gilly Flaherty|flaherty
+Steph Houghton|houghton
+Marieanne Spacey|spacey
+Clare Wheatley|wheatley
+Yvonne Tracy|tracy
+Niamh Fahey|fahey
+Casey Stoney|stoney
+Vicky Losada|losada
+Natalia Pablos|pablos
+Marta Corredera|corredera
+Asisat Oshoala|oshoala
 Jodie Taylor
-Jessica Samuelsson
-Lina Hurtig
+Jessica Samuelsson|samuelsson
+Lina Hurtig|hurtig
+Fred Davis
+Duncan McNicol|mcnicol
+Tommy Briercliffe|briercliffe
+Bill Gooing|gooing
+David Neave|neave
+Charlie Satterthwaite|satterthwaite
+Jimmy Sharp|sharp
+Hugh McDonald|mcdonald
+Charles Lewis
+David Greenaway|greenaway
+Pat Flanagan|flanagan
+Alex Graham
+Arthur Hutchins|hutchins
+Henry White
+Joe Toner|toner
+Ernest Williamson
+Alec Mackie|mackie
+Andy Kennedy
+Len Wills|wills
+Eddie Magill|magill
+Laurie Brown|brown
+Johnny MacLeod|macleod
+David Howat|howat
+Joe Powell|powell
+James Boyle|boyle
+Jock Caldwell|caldwell
+Patrick O'Brien|obrien
+Adam Haywood|haywood
+James Brock|brock
+Roger Ord|ord
+Fergus Hunt
+David Hannah|hannah
+James Tennant|tennant
+Ralph Gaudie|gaudie
+Sandy Main|main
+Freddie Coles
+Thomas Fitchie|fitchie
+Billy Linward|linward
+James Bigden|bigden
+Peter Kyle|kyle
+Matthew Thomson|thomson
+Jackie Chalmers|chalmers
+Tom Winship|winship
+Jack Peart|peart
+George Grant
+Frederick Groves
+Joe Lievesley|lievesley
+Chris Buckley|buckley
+Jimmy Paterson|paterson
+Reg Boreham|boreham
+Bob Turnbull|turnbull
+Andrew Young
+Harry Woods
+Sam Haden|haden
+James Ramsay|ramsay
+Andrew Neil|neil
+Bill Harper
+Bill Seddon|seddon
+Horace Cope|cope
+Harry Peel|peel
+Frank Hill
+Alex Wilson
+Bobby Davidson|davidson
+Jackie Milne
+Paddy Sloan|sloan
+Ted Platt
+Ben Marden|marden
+Gerry Ward
+William Dickson|dickson
+Con Sullivan|sullivan
+Jim Fotheringham|fotheringham
+Mike Tiddy|tiddy
+John Petts|petts
+John Snedden|snedden
+Jack McClelland|mcclelland
+Ian McKechnie|mckechnie
+Fred Clarke
+Tony Burns|burns
+David Jenkins|jenkins
+George Johnston|johnston
+Jimmy Robertson|robertson
+Brian Hornsby|hornsby
+John Matthews|matthews
+Steve Walford|walford
+Colin Pates|pates
+Kevin O'Flanagan|oflanagan
+Les Henley|henley
+Harry Waller|waller
+Cyril Hodges|hodges
+Cyril Grant
+Stan Morgan|morgan
+Tommy Rudkin|rudkin
+Alf Calverley|calverley
+Thomas Vallance|vallance
+Noel Kelly
+John Chenhall|chenhall
+James Robertson
+Don Oakes|oakes
+Peter Tilley|tilley
+Brian Walsh|walsh
+Ralph Guthrie|guthrie
+Jack Wilkinson|wilkinson
+Ray Swallow|swallow
+Daniel Le Roux|le roux
+Tony Biggs|biggs
+Len Julians|julians
+Peter Goy|goy
+Roy Goulden|goulden
+Denis Clapton
+Mike Everitt|everitt
+Peter Kane|kane
+Allan Young
+Frank O'Neill|oneill
+Rodney Smithson|smithson
+Gordon Ferry|ferry
+Brian Tawse|tawse
+Tom Walley|walley
+Gordon Neilson|neilson
+Roy Pack|pack
+Tommy Coakley|coakley
+Alan Tyrer|tyrer
+Micky Boot|boot
+John Woodward|woodward
+Roger Davidson
+Malcolm Webster|webster
+Paul Davies|davies
+Brendon Batson|batson
+Brian Chambers
+Pat Howard|howard
+Mark Heeley|heeley
+Jim Harvey|harvey
+Kevin Stead|stead
+Steve Brignall|brignall
+John Hawley|hawley
+Ray Hankin|hankin
+Paul Gorman|gorman
+Danny O'Shea|oshea
+John Kay|kay
+David Madden|madden
+Brian Sparrow|sparrow
+Kwame Ampadu|ampadu
+Michael Black
+Stefan Malz|malz
+Brian McGovern|mcgovern
+Lee Canoville|canoville
+Carlin Itonga|itonga
+John Spicer|spicer
+Danny Karbassiyoon|karbassiyoon
+Anthony Stokes|stokes
+Paul Rodgers|rodgers
+Zech Medley|medley
+Ben Cottrell|cottrell
+Karl Hein|hein
+Charles Sagoe Jr.|sagoe
+Jack Porter|porter
+Josh Nichols|nichols
+Maldini Kacurri|kacurri
+Ismeal Kabia|kabia
+Tommy Setford|setford
+Nathan Butler-Oyedeji|butler oyedeji
+Andre Harriman-Annous|harriman annous
+Marli Salmon|salmon
+Ife Ibrahim|ibrahim
+Brando Bailey-Joseph|bailey joseph
+Jaden Dixon
+Theo Julienne|julienne
+Illan Meslier|meslier
+Ceadach O'Neill
+Bill Dodgin, Jr.|Bill Dodgin
+Bert Freeman|Bertie Freeman
+Eduardo da Silva|Eduardo|dudu
+Gabriel Paulista|Gabriel
+Juan Maldonado Jaimez|Juan
+Denílson Pereira Neves|Denílson
+Alan Ball Jr.|Alan Ball
+Ömer Rıza|Omer Riza|Ömer Riza
+Bukayo Saka|starboy|bukayo
+Martin Ødegaard|odegard
+Pierre-Emerick Aubameyang|auba
+Gabriel Martinelli|gabi martinelli
+Gabriel Magalhães|big gabi
+Robin van Persie|rvp
+Alexandre Lacazette|laca
+Emile Smith Rowe|esr|smith rowe
+Oleksandr Zinchenko|zinny
+Eberechi Eze|eze
+Cesc Fàbregas|cesc
+Ian Wright|wrighty
+Tony Adams|mr arsenal
+Freddie Ljungberg|freddie
+Per Mertesacker|bfg
+Alex Oxlade-Chamberlain|ox|the ox
+Theo Walcott|theo
+Santi Cazorla|santi
+Myles Lewis-Skelly|mls|skelly
+Kai Havertz|kai
+Declan Rice|dec
+Martín Zubimendi|zubi
+Thierry Henry|titi|king henry
+Dennis Bergkamp|iceman
+Sokratis Papastathopoulos|sokratis
+Laurent Koscielny|kos
+Giovanni van Bronckhorst|gio|van bronckhorst
+Gilberto Silva|gilberto
+Aliaksandr Hleb|alex hleb
+Kolo Touré|kolo
+Patrick Vieira|paddy vieira
+Emmanuel Petit|manu petit
+Charlie Nicholas|champagne charlie
+Paul Merson|merse
+Ray Parlour|romford pele
+Cliff Bastin|boy bastin
+Noni Madueke|noni
+Takehiro Tomiyasu|tomi
+Ben White|benny white
+Bruno Guimarães|bruno g|bruno
+George Armstrong|geordie armstrong
+Łukasz Fabiański|Lukasz Fabiański
+Paul Dickov|dickov
+Albert Guðmundsson|gudmundsson
+Graham Rix|rix
+Ian Ure|ure
+Dan Lewis|lewis
+Bernard Joy|joy
+Freddie Cox|cox
+Jessica Naz|naz
+Alex Oxlade-Chamberlain|chamberlain
+Stephen Hughes|hughes
+Frank Bradshaw|bradshaw
+Bukayo Saka|sacka
+Thierry Henry|henri
+Martin Ødegaard|odagard
+Declan Rice|declan reese
+Mesut Özil|ozel
+Pierre-Emerick Aubameyang|pierre aubameyang|obameyang|obamayang|aubama
+Viktor Gyökeres|yokeres
+Alexis Sánchez|sanches
+Aaron Ramsdale|ramsdel|aaron ramsdel|ramsdell
+Robin van Persie|van percy|robin van percy
+Leandro Trossard|leonardo trossard
+David Raya|raia
+Alexandre Lacazette|lacazet
+Emile Smith Rowe|smith row|smithrowe|smith roe
+Jorginho|jorghino
+Olivier Giroud|jiroud|giraud
+Granit Xhaka|xaka|zhaka|shaka
+Eberechi Eze|ebere eze|ezze
+Oleksandr Zinchenko|alexander zinchenko|alex zinchenko
+Ben White|ben whyte
+Gabriel Magalhães|magalhais|gabriel magalhais|magalaes|gabriel magalaes
+Stan Mortensen|stanley mortensen
+
+[drop]
+jay bothroyd
+hal robson kanu
+steve sidwell
+guy demel
+leon britton
+stan mortensen
+faiq bolkiah
+semi ajayi
+luke ayling
+li ke
+daniel ballard
+omar rekik
+stephy mavididi
+jamie ohara
+yassin fortune
+joao virginia
+keith fahey
+luke freeman
+dean shiels
+jon toral
+giorgos efrem
+kelechi nwakali
+samuel galindo
+neil kilkenny
+daniel crowley
+paulo nagamura
+jamie ashdown
+rhys murphy
+sean mcdermott
+joseph dines
+stefan gislason
+tommie hoban
+george allison
+dejan iliev
+kyle ebecilio
+nicky maynard
+len shackleton
+gustavo costas
+ingi h jsted
+lee johnson
+phil kelso
+richard hughes
+thomas mitchell
+brooke norton cuffy
+bobby beale
+lennard sowah
+sead hajrovic
+jordi osei tutu
+cohen bramall
+marc bola
+george morrell
+james harper
+sam hollis
+ian gould
+niccolo galli
+harry bradshaw
+anthony jeffrey
+tafari moore
+brandon ormonde ottewill
+eric obinna chukwunyelu
+stephen bradley
+brian close
+joe ocearuill
+mark howard
+andy marriott
+harry brophy
+james shea
+reice charles cook
+kenny dyer
+bobby arber
+pat scully
+abu ogogo
+anton blackwood
+valur gislason
+ray bloomfield
+keith amos
+vincent van den berg
+gary goodchild
+adam birchall
+david noble
+jamie day
+gaston rodriguez maeso
+Siobhan Chamberlain|chamberlain

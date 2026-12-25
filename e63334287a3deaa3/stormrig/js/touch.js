@@ -33,7 +33,7 @@
     foot: [
       ['crouch', 'duck', 'Duck', 62, 66, 76, { label: function (P) { return P.crouch ? 'Stand' : 'Duck'; } }], ['fire', 'toss', 'Throw', 146, 48, 62, { show: function (P) { return P.canThrow && !P.carrying; } }], ['jump', 'roll', 'Roll', 60, 146, 56, { show: function (P) { return !P.carrying; } }], ['use', 'use', 'Use', 134, 124, 74, { show: near, hot: near }] ],
     job: [ ['fire', 'press', 'Press', 84, 88, 112, { show: function () { var k = SR.Build.cur.kind; return k !== 'wind' && k !== 'lens'; } }] ],
-    cine: [ ['jump', 'skip', 'Skip', 54, 46, 64, { k: function () { return SR.In.held('jump') / .7; } }] ]
+    cine: [ ['jump', 'skip', 'Skip', 54, 46, 64, {}] ]
   };
   var TOP = [ ['pause', 'pause', '', 34, 34, 46, {}], ['objective', 'flag', '', 90, 34, 46, { show: function () { return !!SR.Hud.marks.goal; } }] ];
   function button(d, top) {
@@ -56,7 +56,7 @@
     SR.on('lang', function () { for (var s in sets) sets[s].forEach(function (b) { b.el.setAttribute('aria-label', SR.t(b.d[2] || (b.d[0] === 'pause' ? 'Pause' : 'Show the way'))); if (b.text) b.text.textContent = SR.t(b.lab); }); });
     place(); window.addEventListener('resize', place); window.addEventListener('orientationchange', function () { setTimeout(place, 250); });
   };
-  function want(P) { if (!P) return ''; if (SR.Build && SR.Build.cur) return 'job'; if (G.cine) return N.skip === false ? '' : 'cine'; if (P.dead) return ''; return SETS[P.kind] ? P.kind : ''; }
+  function want(P) { if (!P) return ''; if (SR.Build && SR.Build.cur) return 'job'; if (G.cine) return SR.scene && SR.scene.open && !SR.sliding ? 'cine' : ''; if (P.dead) return ''; return SETS[P.kind] ? P.kind : ''; }
   N.frame = function () {
     if (!host || !sets.top) return; var P = G.player, s = G.paused || SR.Hud.gone ? '' : want(P); N.set = s; host.classList.toggle('ghost', SR.In.dev === 'pad'); host.classList.toggle('still', s === 'cine' || s === 'job' || !s);
     for (var n in sets) for (var i = 0, l = sets[n]; i < l.length; i++) {

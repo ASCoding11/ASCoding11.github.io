@@ -197,6 +197,8 @@ Tornjak|bosnian tornjak
 Scotch Collie|scottish collie
 Airedale terrier|airedale|king of terriers|bingley terrier
 Belgian Sheepdog|belgian shepherd|belgian shepherd dog
+Cane Corso|kane corso
+Collie|colly|coli
 
 [drop]
 swiss white shepherd

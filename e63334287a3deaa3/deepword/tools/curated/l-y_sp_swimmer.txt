@@ -31,10 +31,8 @@ Nathan Adrian
 Emma McKeon
 Cullen Jones
 Lydia Jacoby
-Tom Daley
 Pan Zhanle
 Diana Nyad
---- 30
 
 [gem]
 Johnny Weissmuller
@@ -45,3 +43,157 @@ Inge de Bruijn
 Janet Evans
 Dawn Fraser
 Kosuke Kitajima
+
+[drop]
+maggie steffens
+brenda villa
+elizabeth armstrong
+ashleigh johnson
+kami craig
+jessica steffens
+heather petri
+courtney mathewson
+melissa seidemann
+madeline musselman
+rachel fattal
+makenzie fischer
+aria fischer
+lauren wenger
+kelly rulon
+elsie windes
+kaleigh gilchrist
+stephania haralabidis
+filip filipovic
+milan aleksic
+marta bach
+denes varga
+norbert hosnyanszky
+anni espar
+roser tarrago
+maica garcia godoy
+pili pena
+luka loncar
+beatriz ortiz munoz
+rita keszthelyi
+jozsef vertesy
+irene gonzalez
+zdravko hebel
+marko bijac
+sava ran elovic
+nikola jaksic
+viktor nagy
+zoltan domotor
+paula leiton
+clara espar
+dejan savic
+vyacheslav kurennoy
+judith forca
+ona meseguer
+mait riisman
+francesco di fulvio
+an elo setka
+or e lazic
+elena ruiz
+maria elena sanchez
+gail miller
+edina gangl
+david boudia
+mark lenzi
+troy dumais
+patsy elsener
+michael hixon
+david browning
+sarah bacon
+velma dunn
+laura wilkinson
+steele johnson
+krysta palmer
+kim su ji
+alejandra orozco
+german sanchez
+rommel pacheco
+ivan garcia
+gabriela agundez
+ingrid oliveira
+jesus mena
+yahel castillo
+fernando platas
+jahir ocampo
+tom daley
+wu minxia
+chen ruolin
+cao yuan
+pandelela rinong
+shi tingmao
+ilya zakharov
+chen yuxi
+quan hongchan
+jack laugher
+patrick hausding
+xie siyi
+wang zongyuan
+tania cagnotto
+ingrid gulbin
+fu mingxia
+chen aisen
+lin yue
+jennifer abel
+daniel goodfellow
+melissa wu
+evgeny kuznetsov
+matty lee
+meaghan benfeito
+francesca dallape
+maddison keeney
+gao min
+roseline filion
+lian junjie
+noah williams
+victor minibaev
+si yajie
+liu huixia
+ren qian
+zhang jiaqi
+oleksii sereda
+martina jaschke
+zhou jihong
+marina janicke
+elena vaytsekhovskaya
+irina kalinina
+vera ilyina
+briony cole
+aleksandr bondar
+nur dhabitah sabri
+yang jian
+anthony harding
+kristina alexejewna iljinych
+melissa citrini beaulieu
+lorenzo marsaglia
+lars rudiger
+heike fischer
+ditte kotzian
+annika walter
+grace reid
+pamela ware
+gustav schafer
+ivo stefanoni
+gianluca farina
+piero poli
+pat mccormick
+george sheldon
+kelci bryant
+phil boggs
+paola espinosa
+tatiana ortiz
+klaus dibiasi
+he zi
+greta johansson
+qin kai
+chris mears
+falk hoffmann
+laura marino
+kurt behrens
+babe didrikson zaharias
+marco pigossi
+ralf moeller
+lyubov tolkalina

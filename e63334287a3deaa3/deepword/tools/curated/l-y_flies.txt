@@ -29,6 +29,13 @@ Drain fly
 Cluster fly
 Drone fly
 Horn fly
+Dragonfly
+Firefly
+Mayfly
+Fly
+Dung fly
+--- 30
+No-see-um
 
 [gem]
 Stalk-eyed fly
@@ -40,38 +47,33 @@ Warble fly
 Soldier fly
 
 [add]
-Anopheles mosquito|Anopheles
+Anopheles mosquito|Anopheles|malaria mosquito
 Culex mosquito|Culex
 Aedes mosquito|Aedes
-Aedes aegypti
-Aedes albopictus
 Anopheles gambiae
-Culex pipiens
 Asian bush mosquito
 Cattail mosquito
 Snow pool mosquito
-Inland floodwater mosquito
-Vexans mosquito
+Inland floodwater mosquito|vexans mosquito
 Pitcher plant mosquito
 Polynesian tiger mosquito
 Banded house mosquito
 Mansonia mosquito
 Haemagogus mosquito
 Gallinipper
-Common house mosquito
+Common house mosquito|house mosquito|common mosquito|culex pipiens|northern house mosquito
 Fruit gnat
 Gall gnat
-Sciarid fly
+Sciarid fly|dark winged fungus gnat
 Black gnat
 Turkey gnat
-Sand gnat
 Biting gnat
 Shore fly
-Leaf miner fly|leafminer
+Leaf miner fly|leafminer|leaf mining fly
 Frit fly
 Stem fly
 Onion fly
-Cabbage root fly
+Cabbage root fly|cabbage fly
 Cabbage maggot
 Seedcorn maggot
 Bean seed fly
@@ -104,7 +106,6 @@ Black dump fly
 False stable fly
 Secondary screwworm
 Old World screwworm
-Screwworm fly
 Australian sheep blowfly
 Copper bottle fly
 Bronze bottle fly
@@ -112,9 +113,8 @@ Tumbu fly|mango fly
 Congo floor maggot fly
 Red tailed flesh fly
 Ant decapitating fly
-Humpbacked fly
 Bee louse
-Sheep ked
+Sheep ked|ked
 Forest fly
 Swallow louse fly
 Small headed fly|spider fly
@@ -130,8 +130,7 @@ Natal fruit fly
 Brine fly
 Alkali fly
 Beach fly
-Marsh fly
-Snail killing fly
+Marsh fly|snail killing fly
 Grass fly
 Bee killer
 Giant robber fly
@@ -146,8 +145,6 @@ Fever fly
 Simulium
 Phlebotomus
 Lutzomyia
-Owl midge
-Daddy longlegs fly
 European crane fly
 Marsh crane fly
 Winter crane fly
@@ -170,7 +167,7 @@ Feather legged fly
 Tachina fly
 Horse bot fly
 Sheep bot fly|sheep nose bot fly
-Human botfly
+Human botfly|torsalo|dermatobia
 Cattle grub
 Ox warble fly
 Black scavenger fly
@@ -179,11 +176,8 @@ Lesser dung fly
 Ensign fly|sepsid fly
 Balloon fly
 Big headed fly
-Seaweed fly
-Cheese skipper
-Ham skipper
+Seaweed fly|kelp flies
 Flutter fly
-Leaf mining fly
 Wingless fly
 Dragonfly
 Damselfly
@@ -210,29 +204,68 @@ Haematopota
 Megaselia
 Wheat midge
 Rice gall midge
-Olive fly
 Spinach leafminer
 Asparagus fly
 Raspberry cane midge
-Sewer fly
-Bathroom fly
-Moth gnat
-Sink fly
-Honeymoon fly
 Bibionid
 Glacier midge
 Snow fly
 Snow crane fly
-Pomace fly
-Banana fly
 Mushroom fly
 Root maggot fly
 Sheep head fly
 Deer nose bot fly
 Rodent bot fly
-Torsalo|dermatobia
 Camel bot fly
 Elephant bot fly
 Rhinoceros bot fly
 Zebra bot fly
 Glossina
+Window fly
+Tree hole mosquito
+Salt marsh mosquito
+Gall midge
+Lanternfly|lantern fly|spotted lanternfly
+Mosquito|skeeter|skeeters|mozzie|mozzies|mosqueeto|musquito
+Gnat|nat|knat
+Horsefly|hors fly|tabanid
+Housefly|common house fly|hous fly
+Tsetse fly|setsi fly|tzetze|tetsi fly
+Highland midge|scottish midge
+Dance fly|dagger fly
+Midge|mige
+Crane fly|crain fly|daddy longlegs fly
+Hoverfly|huver fly
+Fruit fly|pomace fly|vinegar fly|vinegar flies|banana fly
+Drain fly|sewer fly|bathroom fly|filter fly|sink fly|sewage fly|moth fly|moth gnat|owl midge
+Phorid fly|humpbacked fly
+Bluebottle|bluebottle blow fly
+greenbottle|common green bottle fly|sheep blow fly
+Olive fruit fly|olive fly
+Yellow fever mosquito|aedes aegypti|dengue fever mosquito
+Tiger mosquito|aedes albopictus
+Cheese fly|cheese skipper|ham skipper
+Lovebug|honeymoon fly
+New World screwworm fly|screwworm fly
+No-see-um|biting midge|sand gnat
+Bluebottle|common bluebottle
+Drain fly|drane fly
+Crane fly|skeeter eater|daddy long legs
+
+[drop]
+vinegar fly
+filter fly
+sewage fly
+moth fly
+bluebottle blow fly
+common green bottle fly
+dengue fever mosquito
+northern house mosquito
+malaria mosquito
+kelp flies
+biting midge
+graphium sarpedon
+oriental common bluebottle
+himalayan glassy bluebottle
+dark winged fungus amungus
+mayfly|daddy long legs

@@ -315,6 +315,24 @@ Ahyi|ahyi seamount
 West Maui|west maui volcano
 Waianae|waianae range
 Cold Bay Volcano|frosty peak volcano
+Mount St. Helens|mt saint helen
+Kilauea|killawaya
+Yellowstone|yellowstone national park
+Mount Hood|mount hud|mt hud|hood mountain
+Mount Shasta|shasta mountain
+Diamond Head|diamond head crater
+Lassen Peak|lassen volcano|lassen volcanic
+Mount Adams|adams mountain
+Sunset Crater|sunset crater volcano
+Three Sisters|3 sisters
+Mount Bachelor|bachelor butte|bachelor mountain
+Glacier Peak|mount glacier|glacier|glacier mountain
+Long Valley Caldera|long valley|long valley crater
+Mount Jefferson|mt jefferson|jefferson|mt jeferson
+Newberry|newbury
+Kohala|cohala
+Mount Katmai|katmai volcano
+Craters of the Moon|craters of moon|moon crater|craters of the moon national monument
 
 [drop]
 augustine volcano

@@ -1,5 +1,5 @@
 list: y_sc_stonename
-# Name a rock, gem or mineral that ends in -STONE or has a color in its name
+# Name a rock or gem that ends in -STONE, or is named after a color
 
 [said]
 limestone
@@ -35,6 +35,27 @@ sunstone
 red jasper
 yellow topaz
 --- 30
+Turquoise
+Gold
+Amber
+Emerald
+Ruby
+Silver
+Jade
+Sapphire
+black diamond
+yellow diamond
+black pearl
+Infinity Stone
+Philosopher's Stone
+Rosetta Stone
+headstone
+gravestone
+kidney stone
+stepping stone
+milestone
+Redstone
+Fool's gold
 
 [gem]
 smoky quartz
@@ -111,7 +132,7 @@ Stone of Scone|stone of destiny
 Black Stone|kaaba black stone
 Bladder stone
 Tonsil stone
-Redstone
+Redstone|minecraft redstone
 Glowstone
 End stone
 Blackstone
@@ -308,11 +329,89 @@ Sky Blue diamond
 Red Shield diamond
 Green tiger's eye
 Red tiger iron
-Blue opal Peruvian|peruvian blue opal
-Pink opal Peruvian|peruvian pink opal
-Black pearl Tahitian|tahitian black pearl
 Golden South Sea pearl
 White South Sea pearl
 Pink conch pearl
 Black tourmalinated quartz
 Green rutilated quartz
+Olivine
+Turquoise
+Gold|yellow gold
+Silver
+Amber
+Emerald
+Ruby
+Sapphire
+Jade
+Aquamarine
+Coral
+Copper
+Fool's gold
+Tinstone
+Black star sapphire
+Black Prince's Ruby|black prince
+gemstone|jemstone
+blue sapphire|blue safire|blue saffire
+blue topaz|blue topaz stone
+Blue chalcedony|blue chalcedony stone
+pink tourmaline|pink tourmaline rubellite
+Blue John|blue john fluorite
+Green amber|green amber stone
+
+[drop]
+kyanite blue
+tanzanite blue
+smithsonite blue
+hemimorphite blue
+cavansite blue
+tugtupite red
+lapis lazuli stone
+afghanite blue
+lazurite stone
+sapphirine blue
+painite red
+jeremejevite blue
+grandidierite blue
+kornerupine green
+sinhalite brown
+ekanite green
+poudretteite pink
+euclase blue
+brazilianite yellow
+amblygonite yellow
+lazulite blue
+howlite blue
+danburite pink
+datolite green
+axinite brown
+cassiterite brown
+scheelite orange
+wulfenite orange
+vanadinite red
+crocoite orange
+rhodolite red
+rhodochrosite rose
+hope diamond blue
+pietersite blue
+red coral bead
+green amber stone
+blue topaz stone
+blue chalcedony stone
+charoite purple
+tiffany stone purple
+lilac stone
+purpurite stone
+infinite stone
+hematite stone
+alabaster stone
+pink tourmaline rubellite
+eilat stone malachite
+orthoclase moonstone
+iolite sunstone
+blue john fluorite
+moonstone cats eye
+albite moonstone
+dark blue aquamarine
+keystoneite
+black prince
+red cross diamond

@@ -158,6 +158,18 @@ monza|monza ac
 atalanta|atlanta
 brescia|union brescia
 ancona|ssc ancona
+ac milan|millan
+lazio|latsio
+bologna|bolonia|boloney|baloney|bolonya
+genoa|jenoa
+udinese|udinezi|odinese
+palermo|us palermo
+cagliari|calgari|caligari
+pisa|peesa|piza
+lecce|lece
+empoli|impoli
+brescia|bresha
+bari|bary
 
 [show]
 # A better name to show for an answer: answer|Shown Name

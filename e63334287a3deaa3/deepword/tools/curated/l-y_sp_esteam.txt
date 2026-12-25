@@ -259,6 +259,30 @@ Weibo Gaming|weibo
 ahq eSports Club|ahq
 Misfits|msf|team misfits
 Complexity|col
+FaZe Clan|phase clan
+100 Thieves|one hundred thieves
+T1|t one|t1 esports
+Cloud9|cloud9 esports
+OpTic Gaming|optic esports
+G2 Esports|g two|g2 gaming
+Team Liquid|tl|liquid esports
+Evil Geniuses|evil genious|evil geniuses esports|evil genuis
+Natus Vincere|na vi esports
+Ghost Gaming|ghost esports
+Gen.G|jen g
+Luminosity Gaming|lg|luminosity esports
+XSET|xset esports|xset gaming
+DRX|drx esports
+LOUD|loud esports|loud gg|lowd|team loud
+Astralis|astralis esports
+Complexity|complexity esports|complexity stars
+Atlanta FaZe|atl faze|atlanta phase|atlanta faze clan
+Spacestation Gaming|space station esports|spacestation esports
+Counter Logic Gaming|counter logic|counterlogic
+Ninjas in Pyjamas|ninjas in pjs
+Edward Gaming|edward esports
+Team Spirit|spirit
+Virtus.pro|vp|virtus
 
 [drop]
 team solomid

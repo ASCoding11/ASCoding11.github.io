@@ -3,7 +3,8 @@ list: countries_7
 # top of tools/curate.js. Prompts that use the list:
 #   372 | Name a country with exactly seven letters
 # A closed set: the 41 sovereign states whose usual English name has seven letters, plus the seven-letter names
-# people really use for a country (see [add]). Players count letters of the countries that come to mind first, so
+# people really use for a country (see [add]; Antigua, St Lucia and DR Congo among them, counted by their letters).
+# Players count letters of the countries that come to mind first, so
 # the order is "how soon does this country come to mind", not how well its name is known as a seven-letter word.
 # Then: node tools/curate.js check countries_7
 
@@ -66,7 +67,7 @@ czechia
 # who has just had "England" or "Holland" counted on another question must not be refused here.
 # England is a country in its own right; America, Britain and Holland are the everyday names of the United States,
 # the United Kingdom and the Netherlands.
-England
+England|ingland
 America
 Britain
 Holland
@@ -93,3 +94,12 @@ lesotho|losotho|leshoto|lesotto
 comoros|camoros|comoras|komoros
 burundi|burandi|burundy
 bahrain|bahrane
+germany|jermany
+ukraine|youkraine
+iceland|iseland
+belgium|beljum
+austria|ostria
+hungary|ungary|hungrey
+croatia|kroatia
+bahamas|bahamma
+georgia|jeorgia

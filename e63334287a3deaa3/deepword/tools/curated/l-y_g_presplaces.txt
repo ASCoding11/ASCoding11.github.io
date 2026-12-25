@@ -443,6 +443,22 @@ Ford Presidential Museum|ford museum
 Kennedy Center|trump kennedy center
 JFK Airport|kennedy airport|john f kennedy international airport|john f kennedy airport|kennedy international airport|jfk international airport|jfk international
 Obama Presidential Center|obama presidential library
+Washington, D.C.|district of columbia
+Washington State|washington st|wash state|wa|washinton|state of washington
+Jackson|jackson hole|jaxon
+Jacksonville|jax
+Lincoln Memorial|lincoln monument|abraham lincoln memorial|lincoln statue
+Washington Monument|washington memorial|washington obelisk
+Kennedy Space Center|space center|john f kennedy space center|kennedy space station|kennedy space port
+Lincoln Park|lincoln park chicago
+Jefferson Memorial|jefferson monument|thomas jefferson memorial
+George Washington Bridge|gw bridge|gwb|g w bridge
+Madison Square Garden|msg|madison sq garden
+Mount Washington|mt washinton|washington mountain
+Reagan National Airport|dca|ronald reagan airport|ronald reagan national airport|regan national|ronald regan airport
+Lake Washington|lake washington seattle
+Theodore Roosevelt National Park|roosevelt national park|teddy roosevelt national park|theodore roosevelt park|teddy roosevelt park|theodore roosevelt np
+Washington Heights|washington hts|wash heights
 
 [drop]
 jefferson davis county

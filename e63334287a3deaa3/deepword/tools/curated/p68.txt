@@ -66,6 +66,7 @@ mackerel sharks
 tawny nurse shark
 river shark
 oceanic whitetip
+Catshark
 
 [lure]
 # The "weird shark" answers that every shark fan gives.
@@ -87,8 +88,6 @@ dwarf lanternshark
 ninja lanternshark
 puffadder shyshark
 nervous shark
-
-[deep]
 
 [add]
 # ---- the name typed without "shark", and other everyday spellings
@@ -179,7 +178,24 @@ Symmorium
 Thrinacodus
 Doliodus
 Lissodus
+dogfish|dog shark|dogfish shark
+hammerhead|hammer shark
+lantern shark|glow in the dark shark
+Broadnose sevengill shark|broadnose sevengill
+basking shark|elephant shark
+whale shark|wale shark|wale
+mako|maco
+thresher shark|thrasher|thrasher shark|thresh shark
+leopard shark|leapord|lepord
+tiger shark|tigr shark
+Catshark|cat shark
+Slender bamboo shark|ridgebacked bamboo shark|ridgeback catshark
 
 [drop]
-
-[show]
+dogfish shark
+nurse shark|catshark
+nurse shark|slender bamboo shark
+nurse shark|ridge back shark
+nurse shark|ridgeback catshark
+nurse shark|ridgebacked bamboo shark
+phallic catshark

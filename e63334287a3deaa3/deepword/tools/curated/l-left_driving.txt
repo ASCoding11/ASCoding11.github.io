@@ -2,12 +2,12 @@ list: left_driving
 # Curated answers for the list "left_driving" (bank file l-left_driving.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   358 | Name a country where cars drive on the left
-# A closed set: the 54 countries that drive on the left. Places that do but are not countries (Hong Kong, Macau,
+# A closed set: the 56 countries that drive on the left. Places that do but are not countries (Hong Kong, Macau,
 # Bermuda, the US Virgin Islands, the Isle of Man) are left out on purpose; Scotland, Wales and Northern Ireland
 # count as the United Kingdom, as England already did.
-# The deep end is eleven countries, about a fifth of the set: the three gems and eight that were hand-written as
+# The deep end is thirteen countries, about a quarter of the set: the three gems, eight that were hand-written as
 # rare and are left off the said list (Nauru, Tuvalu, Kiribati, East Timor, Eswatini, Dominica, Saint Kitts and
-# Nevis, Saint Vincent and the Grenadines).
+# Nevis, Saint Vincent and the Grenadines), and the Cook Islands and Niue.
 # Then: node tools/curate.js check left_driving
 
 [said]
@@ -126,3 +126,13 @@ bhutan|bhutaan
 east timor|east tymor|timor lest|east timore
 new zealand|n zealand
 singapore|singapur
+australia|ostralia|austrila
+japan|japn
+india|endia
+thailand|tylend
+singapore|cingapore
+kenya|cenya
+cyprus|syprus
+fiji|figi|feeji
+uganda|yuganda
+zambia|sambia

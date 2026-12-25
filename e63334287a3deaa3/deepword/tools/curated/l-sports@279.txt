@@ -55,6 +55,8 @@ beach soccer
 gaga ball
 wallball
 stickball
+paintball
+Beer pong
 
 [lure]
 sepak takraw
@@ -133,7 +135,6 @@ wallball
 gaelic handball
 american handball
 fives
-rackets
 real tennis
 soft tennis
 beach tennis
@@ -208,7 +209,6 @@ Vintage Base Ball
 Brännboll
 Baseball5
 Fastpitch Softball
-Slowpitch Softball
 Over the Line
 Corkball
 Cricket Sixes
@@ -275,7 +275,6 @@ SUP polo
 Cowboy polo
 Treibball
 Roller basketball
-Rink bandy
 Ice cricket
 Snow soccer
 Seven a side football
@@ -568,3 +567,13 @@ corfball
 crocket
 padel tennis
 paddle
+paintball
+Beer pong
+Knockout basketball
+Carpetball
+rhythmic gymnastics
+Catch
+Juggling
+
+[drop]
+rackets

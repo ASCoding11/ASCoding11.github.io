@@ -156,8 +156,6 @@ oneirology
 nephology
 taphonomy
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 biology|biologie|the study of life|life biology|bilogy
@@ -316,7 +314,7 @@ audiology|hearing science
 cytology|cell science
 serology|study of blood serum
 # ---- the physical sciences
-Mechanics|classical mechanics|newtonian mechanics|classical physics
+Mechanics|classical mechanics|newtonian mechanics|classical physics|mechanix
 Electromagnetism|electricity and magnetism|electrodynamics|electromagnetics|electricity
 Relativity|general relativity|special relativity|theory of relativity
 Fluid dynamics|fluid mechanics|hydrodynamics|hydraulics
@@ -329,10 +327,10 @@ Experimental physics
 Applied physics|engineering physics
 Mathematical physics
 Medical physics
-Biophysics
+Biophysics|biofisics
 Chemical physics
 Kinematics
-Dynamics
+Dynamics|dynamix
 Statics
 Ballistics
 Photonics
@@ -499,7 +497,7 @@ Paleoentomology
 Paleoichthyology
 Paleornithology|paleoornithology
 # ---- the social sciences and the study of the human past
-Political science|politics|political sciences|poli sci|government
+Political science|politics|political sciences|poli sci|government|politix
 Demography|population studies
 Ethnography
 Social psychology
@@ -2609,6 +2607,16 @@ Silicon photonics
 Integrated photonics
 Microwave photonics
 Organic photonics
+analytics
+apologetics
+geopolitics
+medical ethics
+global politics|world politics
+genetics|jenetics|genetix
+robotics|robotix
+astrophysics|astrofisics
+optics|optix
+quantum physics|kwantum physics|quantum fisics
 
 [drop]
 # Not a branch of science: a way of signing letters on the fingers, a technology, and a catch-all page title.

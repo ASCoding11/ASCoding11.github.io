@@ -90,6 +90,10 @@ textarea.mk-in{min-height:120px;resize:vertical}
 @media (hover:hover) and (pointer:fine){.deal:hover{border-color:var(--accent)}}
 .deal .mk-pic{width:72px;border-radius:8px}
 .deal .mk-pic .none{font:500 10px/1.2 var(--body);letter-spacing:0;text-transform:none;padding:2px}
+.look{grid-template-columns:minmax(0,1fr) auto}
+.look .ttl,.look .meta{display:block;overflow-wrap:anywhere}
+.look .end{justify-content:flex-end}
+@media (max-width:760px){.deal.look{grid-template-columns:minmax(0,1fr)}.deal.look .end{grid-column:1;justify-content:flex-start}}
 .deals{display:flex;flex-direction:column;gap:8px;margin-bottom:28px}
 @media (max-width:520px){.deal{grid-template-columns:56px minmax(0,1fr)}.deal .mk-pic{width:56px}.deal .end{grid-column:2}}
 #toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;max-width:min(560px,calc(100vw - 32px));width:max-content;background:var(--tape);color:var(--tape-ink);border-radius:10px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
@@ -134,7 +138,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
     <p id="feeLine">Listing is free and the marketplace takes no cut of your sale. Stripe's card processing fee (2.9% + 30¢) comes out of the seller's payout.</p>
     <p>Sell only things that are yours and legal for anyone to buy. No weapons, alcohol, vapes, drugs or medicine, no tickets, accounts, schoolwork or answers, and nothing stolen or counterfeit. Listings that get reported are hidden and can be removed.</p>
     <p><b>Nothing explicit.</b> No sexual or adult items, services, pictures or language, in listings or in offers. Explicit listings are refused, and any that are already up are taken down. If you see one, press “Report this listing”.</p>
-    <p>Keep phone numbers, emails, links and usernames out of listings and offers: you get each other's details when the item is paid for. Meet in a public place, bring someone with you, and check the item before you leave. If you're under 18, ask a parent or guardian before buying or selling, and have them set up payouts with you. Sales are between the buyer and the seller; if an item never turns up, use the report button so the listing can be looked at.</p>
+    <p>Keep phone numbers, emails, links and usernames out of listings and offers: you get each other's details when the item is paid for. Meet in a public place, bring someone with you, and check the item before you leave. If you're under 18, ask a parent or guardian before buying or selling, and have them set up payouts with you. Sales are between the buyer and the seller; if an item never turns up, use the report button on its page, which tells the site's owners.</p>
+    <p>If the buyer's bank takes a payment back after a dispute, the seller's share of it comes back out of their Stripe balance. When you sell something, keep your messages and take a photo of the handover.</p>
   </details>
 
   <footer>© 2026 ASCoding · <a href="../about/">About</a> · <a href="../outreach/">Outreach</a> · <a href="../contact/">Contact</a> · <a href="../privacy.html">Privacy policy</a> · <a href="../terms/">Terms</a></footer>
@@ -199,6 +204,22 @@ textarea.mk-in{min-height:120px;resize:vertical}
       active: ['For sale', 'go'], pending: ['Sale pending', ''], sold: ['Sold', 'go'], hidden: ['Hidden after reports', 'no'], banned: ['Taken down', 'no'] }[s] || [s, ''];
     return '<span class="chip ' + m[1] + '">' + esc(l || m[0]) + '</span>';
   }
+  // A paid deal's chip, which changes when the money goes back (o.money: refunded in cents, dispute open | won | lost).
+  function dealChip(o) {
+    var m = o.money; if (o.status !== 'paid' || !m) return statusChip(o.status);
+    if (m.dispute === 'open') return '<span class="chip no">Payment disputed</span>';
+    if (m.dispute === 'lost') return '<span class="chip no">Payment taken back</span>';
+    return m.refunded ? '<span class="chip no">' + (m.refunded >= o.amount ? 'Refunded' : 'Partly refunded') + '</span>' : statusChip(o.status);
+  }
+  function moneyNote(o) {
+    var m = o.money, buyer = o.role === 'buyer', h = ''; if (!m) return h;
+    if (m.refunded) h += '<p>' + (buyer ? usd(m.refunded) + ' was refunded to your card. It can take up to 10 days to show up.' : usd(m.refunded) + ' of this was refunded to the buyer.') + '</p>';
+    if (m.dispute === 'open') h += '<p>' + (buyer ? 'You asked your bank to take this payment back. The bank decides, which can take a couple of months.' :
+      'The buyer asked their bank to take this payment back. The bank decides, which can take a couple of months. Keep anything that shows you handed the item over, like messages or a photo. If the bank sides with the buyer, your share comes back out of your Stripe balance.') + '</p>';
+    if (m.dispute === 'lost') h += '<p>' + (buyer ? 'Your bank gave you this payment back.' : 'The buyer’s bank took this payment back' + (m.back ? ', so your share of it came back out of your Stripe balance.' : '.')) + '</p>';
+    if (m.dispute === 'won') h += '<p>' + (buyer ? 'Your dispute was closed, and the payment stands.' : 'The buyer’s dispute was closed in your favor. The money stays yours.') + '</p>';
+    return h;
+  }
 
   // ---------- browse ----------
   function showBrowse() {
@@ -253,26 +274,27 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   // The buyer's side of their own thread.
   function buyerBox(o, l) {
-    var h = '<div class="box' + (o.status === 'accepted' || o.status === 'paid' ? ' hi' : '') + '"><h3>Your offer ' + statusChip(o.status) + '</h3>' + histList(o);
+    var h = '<div class="box' + (o.status === 'accepted' || o.status === 'paid' ? ' hi' : '') + '"><h3>Your offer ' + dealChip(o) + '</h3>' + histList(o);
     if (o.status === 'open' && o.by === 'buyer') h += '<p>Waiting for the seller to answer your ' + usd(o.amount) + '.</p><div class="row">' + priceForm('offer', l.id, 'Change my offer') + '<button class="btn danger" type="button" data-act="withdraw" data-id="' + o.id + '">Withdraw</button></div>';
     else if (o.status === 'open') h += '<p>The seller came back with <b>' + usd(o.amount) + '</b>.</p><div class="row"><button class="btn primary" type="button" data-act="accept" data-id="' + o.id + '">Accept ' + usd(o.amount) + '</button>' +
       '<button class="btn danger" type="button" data-act="withdraw" data-id="' + o.id + '">Walk away</button>' + priceForm('offer', l.id, 'Counter') + '</div>';
+    else if (o.status === 'accepted' && cfg.paying === false) h += '<p>You agreed on <b>' + usd(o.amount) + '</b>. Paying by card isn’t open here yet, so there’s nothing to pay for now.</p><div class="row"><button class="btn danger" type="button" data-act="withdraw" data-id="' + o.id + '">Back out</button></div>';
     else if (o.status === 'accepted') h += '<p>You agreed on <b>' + usd(o.amount) + '</b>. Pay by card and you’ll get the seller’s name and contact details straight away; the seller gets your name and email.</p>' +
       '<div class="row"><button class="btn primary" type="button" data-act="pay" data-id="' + o.id + '">Pay ' + usd(o.amount) + '</button><button class="btn danger" type="button" data-act="withdraw" data-id="' + o.id + '">Back out</button></div>';
-    else if (o.status === 'paid') h += whoBox(o, 'Paid. Here’s who you bought it from; get in touch to arrange the handover:');
+    else if (o.status === 'paid') h += whoBox(o, 'Paid. Here’s who you bought it from; get in touch to arrange the handover:') + moneyNote(o);
     else if (o.status === 'closed') h += '<p>This one went to someone else or was taken down.</p>';
     else if (l.status === 'active') h += '<p>' + (o.status === 'declined' ? 'The seller turned that down.' : 'You withdrew your offer.') + ' You can try another price.</p><div class="row">' + priceForm('offer', l.id, 'Send offer') + '</div>';
     return h + '</div>';
   }
   // One buyer's thread, as the seller sees it.
   function sellerBox(o, l) {
-    var mine = usd(net(o.amount, l.feePct || 0)), h = '<div class="box' + (o.status === 'accepted' || o.status === 'paid' ? ' hi' : '') + '"><h3>' + esc(o.label) + ' ' + statusChip(o.status) + '</h3>' + histList(o);
+    var mine = usd(net(o.amount, l.feePct || 0)), h = '<div class="box' + (o.status === 'accepted' || o.status === 'paid' ? ' hi' : '') + '"><h3>' + esc(o.label) + ' ' + dealChip(o) + '</h3>' + histList(o);
     if (o.status === 'open' && o.by === 'buyer') h += '<p>' + esc(o.label) + ' offers <b>' + usd(o.amount) + '</b>. You’d be paid ' + mine + ' after fees.</p><div class="row"><button class="btn primary" type="button" data-act="accept" data-id="' + o.id + '">Accept ' + usd(o.amount) + '</button>' +
       '<button class="btn danger" type="button" data-act="decline" data-id="' + o.id + '">Decline</button>' + priceForm('counter', o.id, 'Counter') + '</div>';
     else if (o.status === 'open') h += '<p>Waiting for ' + esc(o.label) + ' to answer your ' + usd(o.amount) + '.</p><div class="row">' + priceForm('counter', o.id, 'Change my price') + '<button class="btn danger" type="button" data-act="decline" data-id="' + o.id + '">End this one</button></div>';
     else if (o.status === 'accepted') h += '<p>Deal at <b>' + usd(o.amount) + '</b>: you’ll be paid ' + mine + '. ' + (o.paying ? esc(o.label) + ' is paying right now.' : 'Waiting for ' + esc(o.label) + ' to pay; you’ll see who they are as soon as they do.') + '</p>' +
       '<div class="row"><button class="btn danger" type="button" data-act="cancel" data-id="' + o.id + '">Call off the deal</button></div>';
-    else if (o.status === 'paid') h += whoBox(o, 'Paid ' + usd(o.amount) + ' (' + mine + ' to you). Here’s your buyer; they have your contact details too:');
+    else if (o.status === 'paid') h += whoBox(o, 'Paid ' + usd(o.amount) + ' (' + mine + ' to you). Here’s your buyer; they have your contact details too:') + moneyNote(o);
     return h + '</div>';
   }
   function payoutBox(s) {
@@ -319,6 +341,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     if (mineData) {
       mineData.buying.forEach(function (o) { if ((o.status === 'open' && o.by === 'seller') || o.status === 'accepted') n++; });
       mineData.incoming.forEach(function (o) { if (o.status === 'open' && o.by === 'buyer') n++; });
+      if (mineData.look) n += mineData.look.deals.length + mineData.look.hidden.length;
     }
     b.hidden = !n; b.textContent = n;
   }
@@ -327,14 +350,30 @@ textarea.mk-in{min-height:120px;resize:vertical}
     if (mineData) drawDeals(); else view.innerHTML = '<p class="note">Loading…</p>';
     loadMine().then(function () { if (route.now === 'deals' && mineData) drawDeals(); }, function (e) { if (!mineData) view.innerHTML = '<div class="empty"><h3>Not open right now</h3><p>' + esc(e.message) + '</p></div>'; });
   }
+  // Only the site's owners get this (look): deals with a dispute or a payment problem, and listings hidden after reports.
+  function lookBox(k) {
+    if (!k || !(k.deals.length + k.hidden.length)) return '';
+    var say = { dispute: 'The buyer disputed this payment. Answer it in Stripe before its deadline.',
+      owed: 'The buyer won the dispute, but the seller’s share couldn’t be taken back from them yet. It’s tried again for three days.',
+      twice: 'This was paid for twice. Refund one payment in Stripe, and reverse its transfer to the seller too.',
+      report: 'The buyer reported this after paying.' };
+    return '<h2>Needs a look <span class="chip">Owners only</span></h2><div class="deals">' + k.deals.map(function (o) {
+      return '<div class="deal look"><span><span class="ttl">' + esc(o.title) + ' · ' + usd(o.amount) + '</span><span class="meta">' + say[o.flag] + (o.why ? ' “' + esc(o.why) + '”' : '') + '</span></span><span class="end row">' +
+        (o.pi ? '<a class="btn small" href="https://dashboard.stripe.com/payments/' + esc(o.pi) + '" target="_blank" rel="noopener">Open in Stripe</a>' : '') + '<a class="btn small" href="#item/' + o.listing + '">Listing</a>' +
+        '<button class="btn small" type="button" data-act="settled" data-id="' + o.id + '" data-flag="' + o.flag + '" data-key="' + esc(o.key) + '">' + (o.flag === 'owed' ? 'Let it go' : 'Dealt with') + '</button></span></div>';
+    }).join('') + k.hidden.map(function (l) {
+      return '<div class="deal look"><span><span class="ttl">' + esc(l.title) + ' · ' + usd(l.price) + '</span><span class="meta">Hidden after reports.' + l.why.map(function (w) { return ' “' + esc(w) + '”'; }).join('') + '</span></span><span class="end row">' +
+        '<a class="btn small" href="#item/' + l.id + '">Look at it</a><button class="btn small" type="button" data-act="restore" data-id="' + l.id + '">Put it back up</button></span></div>';
+    }).join('') + '</div>';
+  }
   function drawDeals() {
-    var d = mineData, h = payoutBox(d.selling.length ? d.seller : null);
+    var d = mineData, h = lookBox(d.look) + payoutBox(d.selling.length ? d.seller : null);
     h += '<h2 style="margin-top:' + (h ? '28px' : '0') + '">Buying</h2><div class="deals">' + (d.buying.length ? d.buying.map(function (o) {
-      var say = o.status === 'accepted' ? 'Agreed at ' + usd(o.amount) + ' · pay to get the seller’s details' : o.status === 'open' ? (o.by === 'seller' ? 'Seller countered ' + usd(o.amount) + ' · your turn' : 'You offered ' + usd(o.amount)) :
+      var say = o.status === 'accepted' ? 'Agreed at ' + usd(o.amount) + (cfg.paying === false ? ' · paying isn’t open here yet' : ' · pay to get the seller’s details') : o.status === 'open' ? (o.by === 'seller' ? 'Seller countered ' + usd(o.amount) + ' · your turn' : 'You offered ' + usd(o.amount)) :
         o.status === 'paid' ? 'Paid ' + usd(o.amount) + ' · ' + esc(o.other ? o.other.name : '') : 'Last price ' + usd(o.amount);
       var tag = o.item || o.status === 'paid' ? 'a' : 'div';
       return '<' + tag + ' class="deal"' + (tag === 'a' ? ' href="#item/' + o.listing + '"' : '') + '><span class="mk-pic">' + (o.item ? thumb(o.listing, o.item.photos, o.item.updated) : '<span class="none">Gone</span>') + '</span>' +
-        '<span><span class="ttl" style="display:block">' + esc(o.title) + '</span><span class="meta">' + say + '</span></span><span class="end">' + statusChip(o.status) + '</span></' + tag + '>';
+        '<span><span class="ttl" style="display:block">' + esc(o.title) + '</span><span class="meta">' + say + '</span></span><span class="end">' + dealChip(o) + '</span></' + tag + '>';
     }).join('') : '<p class="note">You haven’t made any offers yet. <a href="#">Have a look around.</a></p>') + '</div>';
     var need = {}; d.incoming.forEach(function (o) { if (o.status === 'open' && o.by === 'buyer') need[o.listing] = (need[o.listing] || 0) + 1; });
     h += '<h2>Selling</h2><div class="deals">' + (d.selling.length ? d.selling.map(function (l) {
@@ -342,7 +381,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
       var say = paid ? 'Sold for ' + usd(paid.amount) + ' to ' + esc(paid.other.name) : l.status === 'pending' ? 'Deal agreed · waiting for payment' :
         usd(l.price) + ' · ' + (l.offers ? l.offers + (l.offers === 1 ? ' open offer' : ' open offers') + (l.top ? ', best ' + usd(l.top) : '') : 'no offers yet');
       return '<a class="deal" href="#item/' + l.id + '"><span class="mk-pic">' + thumb(l.id, l.photos, l.updated, l.cat) + '</span><span><span class="ttl" style="display:block">' + esc(l.title) + '</span><span class="meta">' + say + '</span></span>' +
-        '<span class="end">' + (need[l.id] ? '<span class="chip go">' + need[l.id] + ' to answer</span> ' : '') + statusChip(l.status) + '</span></a>';
+        '<span class="end">' + (need[l.id] ? '<span class="chip go">' + need[l.id] + ' to answer</span> ' : '') + (paid && paid.money ? dealChip(paid) : statusChip(l.status)) + '</span></a>';
     }).join('') : '<p class="note">You aren’t selling anything yet. <a href="#sell">Post your first item.</a></p>') + '</div>';
     view.innerHTML = h;
   }
@@ -411,6 +450,10 @@ textarea.mk-in{min-height:120px;resize:vertical}
     busy(el, true);
     return p.then(function () { return Promise.all([showItem(route.id, true), loadMine().catch(function () {})]); }).catch(function (e) { toast(e.message); if (route.now === 'item') showItem(route.id, true); }).then(function () { busy(el, false); });
   }
+  function owner(p, el, done) {
+    busy(el, true);
+    p.then(function () { list = null; toast(done); }, function (e) { toast(e.message); busy(el, false); }).then(showDeals);
+  }
   function goStripe(p, el) {
     busy(el, true);
     p.then(function (d) { if (d.url) location.href = d.url; else { busy(el, false); toast('You’re all set: payouts are ready.'); route(); } }, function (e) { busy(el, false); toast(e.message); });
@@ -432,6 +475,8 @@ textarea.mk-in{min-height:120px;resize:vertical}
     cancel: function (el) { if (confirm('Call off this deal? The item goes back up for sale.')) after(call('respond', { offer: el.dataset.id, action: 'cancel' }), el); },
     pay: function (el) { goStripe(call('pay', { offer: el.dataset.id, back: here() }), el); },
     payouts: function (el) { goStripe(call('payouts', { back: here() }), el); },
+    restore: function (el) { owner(call('restore', { id: el.dataset.id }), el, 'It’s back up.'); },
+    settled: function (el) { if (el.dataset.flag !== 'owed' || confirm('Stop trying to take this back from the seller? The site keeps the loss.')) owner(call('settled', { offer: el.dataset.id, flag: el.dataset.flag, key: el.dataset.key }), el, 'Taken off the list.'); },
     remove: function (el) {
       if (!confirm('Take this listing down? Any open offers on it are closed.')) return;
       busy(el, true);
@@ -507,8 +552,10 @@ textarea.mk-in{min-height:120px;resize:vertical}
   }
   window.addEventListener('hashchange', route);
   // Offers arrive while the page is open: keep the listing and the badge fresh, but never while someone is typing.
+  var ticks = 0;
   setInterval(function () {
     if (document.hidden) return;
+    if (route.now !== 'item' && route.now !== 'deals' && ++ticks % 3) return;   // elsewhere only the badge changes: once a minute
     var a = document.activeElement, typing = a && view.contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName);
     if (route.now === 'item' && item && !typing) showItem(route.id, true);
     if (me) loadMine().then(function () { if (route.now === 'deals' && !typing) drawDeals(); }, function () {});

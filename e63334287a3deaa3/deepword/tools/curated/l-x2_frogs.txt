@@ -42,7 +42,6 @@ Olm
 Coqui
 Purple frog
 Hairy frog
-Caecilian
 Paradoxical frog
 
 [add]
@@ -780,15 +779,6 @@ Leucistic axolotl
 Golden albino axolotl
 Melanoid axolotl
 Mud eel
-Ringed caecilian
-Mexican burrowing caecilian
-Sagalla caecilian
-Rubber eel|rubber caecilian
-Typhlonectes
-Ichthyophis
-Siphonops
-Seychelles caecilian
-Kenyan caecilian
 Bufo
 Anaxyrus
 Incilius
@@ -1065,32 +1055,6 @@ Stereochilus
 Pachytriton
 Laotriton
 Hypselotriton
-Gymnopis
-Dermophis
-Caecilia
-Oscaecilia
-Microcaecilia
-Rhinatrema
-Epicrionops
-Scolecomorphus
-Boulengerula
-Herpele
-Geotrypetes
-Schistometopum
-Hypogeophis
-Grandisonia
-Praslinia
-Gegeneophis
-Indotyphlus
-Uraeotyphlus
-Chikila
-Atretochoana
-Potomotyphlus
-Nectocaecilia
-Chthonerpeton
-Gaboon caecilian
-Cayenne caecilian
-Banded caecilian
 Northern spadefoot
 Trilling frog
 Shoemaker frog
@@ -1486,10 +1450,8 @@ Hyperoliidae
 Pipidae
 Megophryidae
 Myobatrachidae
-Caeciliidae
 Anura
 Caudata|urodela
-Gymnophiona
 Eft
 Froglet
 Toadlet

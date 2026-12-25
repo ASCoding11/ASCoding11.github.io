@@ -33,3 +33,11 @@ Mudskipper
 Dipper
 Whippoorwill
 Barrelfish
+
+[drop]
+leopard
+giraffe
+gorilla
+capybara
+cassowary
+slow loris

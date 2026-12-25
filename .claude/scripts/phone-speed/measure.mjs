@@ -30,7 +30,7 @@ export async function open(g, port, { net = true, cpu = PHONE.cpu, seen = {} } =
     '--no-proxy-server', '--ignore-certificate-errors', `--host-resolver-rules=MAP * 127.0.0.1:${port}`, '--disable-renderer-backgrounding', '--disable-background-timer-throttling'] });
   const v = PHONE.tall, ctx = await browser.newContext({ viewport: g.wide ? { width: v.height, height: v.width } : v, screen: g.wide ? { width: v.height, height: v.width } : v, isMobile: true, hasTouch: true, deviceScaleFactor: PHONE.dpr, serviceWorkers: 'block', ignoreHTTPSErrors: true,
     userAgent: 'Mozilla/5.0 (Linux; Android 13; SM-A047F) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Mobile Safari/537.36' });
-  await ctx.addInitScript(INPAGE);
+  await ctx.addInitScript(INPAGE.replace('CPU = 1', 'CPU = ' + cpu));
   if (Object.keys(seen).length) await ctx.addInitScript(s => { for (const k in s) if (localStorage.getItem(k) === null) localStorage.setItem(k, s[k]); }, seen);
   const page = await ctx.newPage(), cdp = await ctx.newCDPSession(page), errors = [], net_ = { bytes: 0, n: 0, files: {} };
   page.on('pageerror', e => errors.push(String(e.message || e).split('\n')[0].slice(0, 200))); page.on('dialog', d => d.accept().catch(() => {}));

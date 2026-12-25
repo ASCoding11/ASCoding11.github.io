@@ -32,7 +32,7 @@ const FADE=.05,CLIFF=.3;
 function setGrip(c){const y=c.ty,q=TY[y.c];c.tg=q.g*(1-FADE*Math.pow(Math.min(1,y.w),1.4)-Math.min(.22,CLIFF*Math.max(0,y.w-1)))}
 function fit(c,k){ // new tyres: the numbers, and the colour on the wheels
   c.ty.c=k;c.ty.w=0;c.ty.laps=0;c.ty.used.push(k);setGrip(c);
-  c.band=k;const m=c.mesh;if(m){m.band=k;m.wheels.forEach((w,i)=>{w.geometry=G.wheelGeo(i<2?1:0,k,i%2+1,m.far)})}
+  c.band=k;const m=c.mesh;if(m){m.band=k;if(!m.blank)m.wheels.forEach((w,i)=>{w.geometry=G.wheelGeo(i<2?1:0,k,i%2+1,m.far)})}
 }
 function wear(c,dt){
   if(c.v<1)return;const y=c.ty,q=TY[y.c],s=Math.abs(c.steer);
@@ -180,9 +180,10 @@ function simLap(skill){
 }
 const refs={};   // track and bot level -> the lap time at three skills
 function prepare(w,done){ // a slice at a time, so the page never hangs
-  G.setTrack(w.track);const key=w.track+w.diff,r=refs[key];if(r){done(r);return}
+  const my=sess;if(!G.onTrack(w.track)){G.onCircuit(w.track,()=>{if(my===sess)prepare(w,done)});return}   // the circuit is still being made
+  const key=w.track+w.diff,r=refs[key];if(r){done(r);return}
   const top=DIFF[w.diff],sk=[top*PACE[PACE.length-1]*.994,top*(1+PACE[PACE.length-1])/2,top*1.004],t=[];
-  const go=()=>{G.setTrack(w.track);t.push(simLap(sk[t.length]));if(t.length<3)setTimeout(go,16);else{
+  const go=()=>{if(my!==sess)return;G.setTrack(w.track);t.push(simLap(sk[t.length]));if(t.length<3)setTimeout(go,16);else{
     const est=G.track.L/62;for(let i=0;i<3;i++)if(!(t[i]>0))t[i]=t.find(x=>x>0)||est;done(refs[key]={sk,t})}};
   setTimeout(go,30);
 }

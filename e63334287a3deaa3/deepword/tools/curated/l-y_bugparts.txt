@@ -248,6 +248,13 @@ Hair|tiny hairs
 Palps|palpi
 Trachea|tracheal tubes
 Eyes|big eyes|multiple eyes
+Head|hed
+Mouth|mouf
+Shell|shel
+Hair|hare
+Tail|tale
+Brain|brane
+Heart|hart
 
 [drop]
 ganglia

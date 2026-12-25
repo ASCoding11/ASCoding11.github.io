@@ -5,8 +5,9 @@ list: ~467
 # Nearly a closed set: the four everyday states, the changes between them, and the exotic states physicists name
 # (superfluid, supersolid, quark-gluon plasma, time crystal). The list had 25; this adds the exotic states and the
 # changes it missed, and the words people actually type (vapour, defrosting, desublimation). Examples of a state
-# (ice, steam) are not states and are left out. Gel and colloid are hand-written and stay, but they are mixtures
-# rather than states, so they are ranked low instead of scoring as deep.
+# (ice, steam) are not states and are left out. Gel is hand-written and stays (half solid, half liquid), ranked low
+# instead of scoring as deep. Taken out: colloid (a mixture), supercooling and superheating (the change that does not
+# happen), efflorescence (drying out), nucleation (how a change starts) and "phase transition" (the question itself).
 # Then: node tools/curate.js check ~467
 
 [said]
@@ -28,7 +29,6 @@ vaporization
 solidification
 thawing
 gel
-colloid
 
 [lure]
 # The "fifth state" that everyone who knows one exotic state names.
@@ -44,8 +44,6 @@ supercritical fluid
 quark gluon plasma
 supersolid
 time crystal
-
-[deep]
 
 [add]
 # ---- spellings for answers the list has
@@ -73,20 +71,18 @@ supercritical fluid|supercritical|super critical fluid
 liquid crystal|liquid crystals
 # ---- states the list was missing
 Supersolid|super solid
-Quark gluon plasma|quark plasma|qgp|quark soup
+Quark gluon plasma|quark plasma|qgp|quark soup|quark gluon|quark-gluon soup
 Time crystal|time crystals
-Fermionic condensate|fermi condensate|fermion condensate
+Fermionic condensate|fermi condensate|fermion condensate|fermonic condensate
 Degenerate matter|neutron degenerate matter|electron degenerate matter|neutronium|neutron matter
 Quark matter|strange matter
 Rydberg matter
-Superconductor|superconducting state|superconductivity
-Amorphous solid|glass|glassy state|non crystalline solid
+Superconductor|superconducting state|superconductivity|superconducting|superconductors
+Amorphous solid|glass|glassy state|non crystalline solid|amorphous|amorphus solid
 Crystalline solid|crystal|crystalline
 # ---- changes the list was missing
 Vitrification|glass transition|vitrify
 Regelation
-Supercooling|supercooled liquid
-Superheating|superheated
 Photonic matter
 Quantum spin liquid
 Spin glass
@@ -106,14 +102,11 @@ Quasicrystal
 Paracrystal
 Devitrification
 Deliquescence
-Efflorescence
 Cavitation
 Flash boiling|flash evaporation
 Ebullition
-Phase transition|phase change
 Freeze drying|lyophilization
 Molten|molten state
-Nucleation
 Recrystallization
 Bose gas
 Cold plasma
@@ -123,7 +116,16 @@ Fermi liquid
 Luttinger liquid
 Color glass condensate
 Color superconductor
-
-[drop]
-
-[show]
+gel|semisolid|semi solid|gels
+liquefaction|liquefied|liquified|liquify|liquifies|liquidizing|liquidising
+vaporization|vaporing|vaporizes|gasification|gasify|gasifying
+superfluid|superflud|superfluids
+bose einstein condensate|bose einstien condensate|bose einstein state|boze einstein condensate
+ionization|ionized|ionised
+crystallization|crystalized|crystallized|crystalizing
+supercritical fluid|supercritical fluids|supercritcal fluid
+sublimation|sublimed|sublimes
+deposition|deposited|deposits
+evaporation|evaporashun
+condensation|kondensation
+sublimation|sublimashun

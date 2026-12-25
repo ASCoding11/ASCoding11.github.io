@@ -83,6 +83,12 @@ Chasing Pavements|chasing payments
 Blow Your Mind (Mwah)|mwah|blow your mind
 Un Día (One Day)|un dia|one day
 Hello|hello from the other side|hello its me
+Hello|helo
+Set Fire to the Rain|set fire to rain
+Dance the Night|dance the nite
+One Kiss|1 kiss
+Physical|physicle|fisical
+Turning Tables|turn tables
 
 [drop]
 blow your mind

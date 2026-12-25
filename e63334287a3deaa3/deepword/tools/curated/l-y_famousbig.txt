@@ -215,6 +215,11 @@ Hungry Hungry Hippos|hungry hippo
 Horton|horton the elephant
 Heffalump|lumpy the heffalump
 Thechikottukavu Ramachandran|thechikotukav ramachandran
+Moo Deng|mu deng|moodeng
+Harambe|harambay
+Mufasa|moofasa
+Rafiki|rafeeki
+Nellie the Elephant|nellie the elefent
 
 [drop]
 babar the elephant

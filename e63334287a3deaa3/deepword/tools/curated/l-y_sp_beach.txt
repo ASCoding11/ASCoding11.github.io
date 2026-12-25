@@ -220,3 +220,10 @@ wave jumping|jumping over waves|jumping in waves
 ladder toss|ladder ball
 sack race|potato sack race
 soccer|kickabout
+rugby|rugbie|rgby
+cricket|kricket
+bocce|bochi|botchy
+cornhole|kornhole
+tug of war|tug a war
+frisbee|frisby
+football|futball

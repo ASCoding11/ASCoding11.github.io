@@ -428,6 +428,26 @@ Buff
 Vermillion|vermilion
 Russett|russet
 Cardinal|cardinale
+Green|gren
+Black|blak
+Wolf|wofl|wlof
+Gray|grya|graye
+Bird|brid|bidr
+Blue|bleu|blu
+Bear|bera
+Hawk|hwak
+Gold|godl|glod
+Lamb|lambe|labm
+Fish|fihs|fsih|fishe
+Rose|rsoe|roze
+Swan|swna
+Hart|harte
+Buck|buk
+Bull|bul
+Pink|pikn|pnik
+Crow|corw|crwo
+Crane|crain
+Wren|wern
 
 [drop]
 blanchard

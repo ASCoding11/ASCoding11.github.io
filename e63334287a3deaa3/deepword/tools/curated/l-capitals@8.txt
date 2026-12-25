@@ -134,7 +134,6 @@ pristina
 funchal
 ponta delgada
 north nicosia
-episkopi cantonment
 tiraspol
 longyearbyen
 sukhumi

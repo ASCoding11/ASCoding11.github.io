@@ -1,0 +1,73 @@
+// Putt Putt: mini golf, nine or eighteen holes, a daily hole, pass and play and rooms
+// puts the ball on the floor at this spot, looking at (lx, lz)
+const put = async (t, x, z, lx, lz) => { await t.eval(([x, z, lx, lz]) => { const g = __qg, b = g.ball; Object.assign(b, { x, z, y: 9, vx: 0, vy: 0, vz: 0, ground: true, mode: 'roll', rest: true, restT: 1 }); const f = g.floorAt(g.hole, b) || { top: g.surfAt(g.hole, x, z), p: g.hole.P.find(p => x >= p.x0 && x <= p.x1 && z >= p.z0 && z <= p.z1) }; b.y = f.top + 0.1; b.piece = f.p; g.cam.yaw = g.cam.tyaw = g.cam.cy = Math.atan2(lx - x, lz - z); g.cam.userTurned = true; }, [x, z, lx, lz]); await t.run(900); };
+// a real putt: press on the ball, drag back, let go. power: 0 to 1
+const putt = async (t, power) => { const [x, y, m] = await t.eval(() => { const s = __qg.ballScreen(), r = document.querySelector('#view').getBoundingClientRect(); return [s.x, s.y, Math.min(r.width, r.height) * 0.38]; }); await t.drag(x, y, x, y + power * m, 150); };
+const still = (t, ms = 12000) => t.needs(() => __qg.G.state !== 'roll', ms, 'the ball never came to rest');
+const near = async t => { const [x, z, d] = await t.eval(() => { const c = __qg.hole.cup; return [c[0], c[1], __qg.G.from + __qg.G.holeIdx === 8 && __qg.G.mode !== 'daily' ? 'x' : 'z']; }); await (d === 'x' ? put(t, x - 0.7, z, x, z) : put(t, x, z - 0.7, x, z)); };
+const sink = async t => { await near(t); await putt(t, 0.24); await t.needs(() => __qg.G.state === 'done' || __qg.G.state === 'over', 6000, 'a straight tap from 70 cm did not drop'); };
+const lastHole = (t, card) => t.eval(card => { const g = __qg; g.G.card = card.concat(null); g.G.holeIdx = 8; g.loadHole(g.prepHole(g.COURSE[g.G.from + 8])); }, card);
+const over = t => t.needs(() => !document.querySelector('#cardScreen').hidden, 7000, 'no card after the last hole');
+
+export default {
+  ready: () => window.__qg && __qg.GARDEN, start: t => t.press('#solo'),
+  playing: () => __qg.G.mode === 'solo' && !document.querySelector('#hud').hidden && !__qg.G.cardOpen, now: () => [__qg.G.holeIdx, __qg.G.strokes, __qg.G.state, +__qg.ball.x.toFixed(2), +__qg.ball.z.toFixed(2)],
+  play: async t => { await putt(t, 0.4); await still(t); await sink(t); await t.needs(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim', 6000, 'the next hole never came'); },
+  pause: t => (t.touch ? t.press('#bCard') : t.key('Tab')), paused: () => __qg.G.cardOpen, resume: t => (t.touch ? t.press('#cardBtns button') : t.key('Tab')),
+  more: async t => { await putt(t, 0.35); await still(t); if (!t.touch) { await t.page.keyboard.down('Space'); await t.run(500); await t.page.keyboard.up('Space'); await still(t); } },
+  restart: async t => { await lastHole(t, [2, 3, 3, 3, 3, 3, 3, 3]); await sink(t); await over(t); await t.fits('results'); await t.press('#cardBtns button:nth-child(2)'); await t.run(400); },
+  fresh: () => __qg.G.holeIdx === 0 && __qg.G.strokes === 0 && __qg.G.card.every(v => v === null),
+  toSave: async t => { await t.press('#bMenu'); await t.page.fill('#name', 'Tester'); await t.press('#swatches button:nth-child(3)'); await t.press('#courseSeg [data-k="back"]'); },
+  saves: ['putterby:best', 'putterby:holeBest', 'putterby:name', 'putterby:course'], saved: () => [document.querySelector('#name').value, document.querySelector('#courseSeg').innerText, document.querySelector('#swatches .on').dataset.c, document.querySelector('#solo').textContent],
+
+  rules: {
+    'every putt counts, and the hole goes on the card': async t => {
+      await t.press('#solo'); await putt(t, 0.3); await still(t); await putt(t, 0.2); await still(t); t.same(await t.eval(() => [__qg.G.strokes, __qg.G.card[0]]), [2, null], 'putts so far, and the card'); await sink(t); t.same([await t.text('#bnBig'), await t.eval(() => __qg.G.card[0])], ['Bogey', 3], 'three putts on a par 2');
+      await t.needs(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim', 6000, 'the next hole never came'); await sink(t); t.same([await t.text('#bnBig'), await t.eval(() => JSON.parse(localStorage['putterby:holeBest'] || '[]').slice(0, 3))], ['Hole in one!', [3, 1, 0]], 'one putt on the next, and the fewest putts kept for each hole');
+      await t.needs(() => __qg.G.holeIdx === 2 && __qg.G.state === 'aim', 8000, 'the third hole never came'); await t.key('Tab'); t.same(await t.text('#cardNote'), 'After 2 holes: 4 (-1).', 'the card');
+    },
+    'water costs a stroke, and the sixth putt is the last': async t => {
+      await t.press('#solo'); await t.eval(() => { const g = __qg; g.G.holeIdx = 3; g.loadHole(g.prepHole(g.COURSE[3])); }); await put(t, 0.6, 1.6, 0.6, 5); await putt(t, 0.35); await still(t);
+      t.same([await t.text('#bnBig'), await t.eval(() => [__qg.G.strokes, __qg.G.state])], ['Splash!', [2, 'aim']], 'after a putt into the pond'); const z = await t.eval(() => __qg.ball.z); t.check(z > 2 && z < 3.1, 'the ball was not put back beside the pond, but at ' + z);
+      await put(t, -0.8, -0.5, -0.8, 5); for (let i = 3; i <= 6; i++) { t.same(await t.eval(() => __qg.G.state), 'aim', `before putt ${i}`); await putt(t, 0.08); await still(t); } t.same([await t.text('#bnBig'), await t.text('#bnSmall'), await t.eval(() => __qg.G.card[3])], ['Picked up', 'Picked up after 6 shots: 7', 7], 'after six strokes');
+    },
+    'the lowest round stays the best': async t => {
+      await t.press('#solo'); const round = async card => { await lastHole(t, card); await sink(t); await over(t); return [await t.text('#cardTitle'), await t.text('#cardNote')]; };
+      t.same(await round([2, 3, 3, 3, 3, 3, 3, 3]), ['Round complete: 24 (3 under par)', 'Your first full card on the front nine. That’s the one to beat.'], 'the first round'); await t.press('#cardBtns button:nth-child(2)');
+      t.same(await round([2, 3, 3, 3, 3, 3, 3, 6]), ['Round complete: 27 (even par)', 'Your best on the front nine: 24.'], 'a worse one'); await t.press('#cardBtns button:nth-child(2)'); t.same(await round([2, 2, 2, 3, 3, 3, 3, 3]), ['Round complete: 22 (5 under par)', 'Your best on the front nine yet: 2 better than before.'], 'a better one');
+      await t.load(true); t.same(await t.text('#courseSeg .on'), 'Front ninePar 27 · best 22', 'the best after opening the game again');
+    },
+    'the daily hole counts once, with its streak': async t => {
+      await t.eval(() => { localStorage['putterby:daily'] = '{"k":20261219,"first":3,"best":2,"n":4}'; }); await t.load(true); t.same(await t.text('#dailyLine'), 'A new daily hole is up. Keep your 4-day streak going.', 'the menu before'); await t.press('#dailyBtn'); await t.eval(() => { __qg.G.strokes = 2; });
+      await sink(t); await over(t); const row = () => t.eval(() => [...document.querySelectorAll('#scTable tr:last-child td')].slice(2).map(d => d.textContent)); t.same(await row(), ['3', '3', '5 days'], 'today, best and streak after three putts'); await t.press('#cardBtns button'); await sink(t); await over(t); t.same(await row(), ['3', '1', '5 days'], 'the same after another try in one'); await t.load(true); t.same(await t.text('#dailyLine'), 'Today’s hole: 3 (best 1) · streak 5 days', 'the menu afterwards');
+    },
+    'pass and play: each finishes the hole, and the lowest total wins': async t => {
+      await t.press('#localBtn'); await t.page.fill('#plRows input[data-i="0"]', 'Ann'); await t.page.fill('#plRows input[data-i="1"]', 'Ben'); await t.press('#localGo'); t.same(await t.text('#turnName'), 'Ann', 'who starts'); await t.press('#turnGo'); await putt(t, 0.1); await still(t); await sink(t);
+      await t.needs(() => !document.querySelector('#turnScreen').hidden, 6000, 'it never handed over'); t.same(await t.text('#turnName'), 'Ben', 'who is next'); await t.eval(() => { const G = __qg.G; G.holeIdx = 8; for (const p of G.pl) p.card = [2, 3, 3, 3, 3, 3, 3, 3, null]; G.pl[0].card[8] = 2; }); await t.press('#turnGo'); await t.eval(() => { __qg.G.card = __qg.G.pl[1].card; }); await near(t); await putt(t, 0.24); await t.needs(() => !document.querySelector('#cardScreen').hidden, 9000, 'no card at the end');
+      t.same([await t.text('#cardTitle'), await t.text('#cardNote')], ['Ben wins!', 'By 1 over Ann, with 24 (-3).'], 'the card at the end');
+    },
+  },
+  online: {
+    join: async (t, room) => { await t.page.fill('#name', t.uid.slice(0, 8)); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => !document.querySelector('#lobby').hidden, 9000, 'could not get into the room: ' + await t.text('#netMsg')); },
+    players: () => (__qg.Net.refs ? 1 + [...__qg.Net.others.keys()].filter(k => __qg.Net.live(k)).length : 0),
+    // both play the first hole, see each other's ball and score, and go on to the second together
+    then: async (a, b, both) => {
+      await a.press('#startRound'); a.need(await both(4000, async () => await a.eval(() => __qg.G.state === 'aim') && await b.eval(() => __qg.G.state === 'aim')), 'the round did not start in both windows');
+      await putt(a, 0.3); await both(3500); const at = await a.eval(() => [__qg.ball.x, __qg.ball.z]), seen = await b.eval(u => { const m = __qg.ents.get(u).mesh; return m.visible ? [m.position.x, m.position.z] : null; }, a.uid); a.check(at[1] > 1 && seen && Math.hypot(seen[0] - at[0], seen[1] - at[1]) < 0.1, `the first player's ball is at ${at}, the other window shows it at ${seen}`);
+      await sink(a); await both(600); a.check(/^tester01✓ 2$/.test(await b.text('#players')), 'the other window does not show that the hole took two: ' + await b.text('#players')); await sink(b); a.need(await both(6000, async () => !!await b.eval(() => __qg.G.cardOpen) && !!await a.eval(() => __qg.G.cardOpen)), 'no card after both finished the hole');
+      const rows = t => t.eval(() => [...document.querySelectorAll('#scTable tr')].slice(2).map(r => r.cells[0].textContent.replace(/^● /, '').replace(' (you)', '') + ' ' + r.cells[1].textContent)); a.same([await rows(a), await rows(b)], [['tester02 1', 'tester01 2'], ['tester02 1', 'tester01 2']], 'the card in the two windows');
+      a.need(await both(9000, async () => await a.eval(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim') && await b.eval(() => __qg.G.holeIdx === 1 && __qg.G.state === 'aim')), 'the second hole did not start in both windows');
+    },
+  },
+  breaks: [
+    { name: 'putts are not counted', find: 'ball.lip=false;G.strokes++;', put: 'ball.lip=false;', test: 'every putt counts, and the hole goes on the card' },
+    { name: 'the fewest putts are not kept', find: "store.set('holeBest',a);", put: '', test: 'every putt counts, and the hole goes on the card' },
+    { name: 'water is free', find: 'function penalty(kind){\n  G.strokes++;', put: 'function penalty(kind){\n  ', test: 'water costs a stroke, and the sixth putt is the last' },
+    { name: 'any round is the best', find: 'G.newBest=!best||tot<best;', put: 'G.newBest=true;', test: 'the lowest round stays the best' },
+    { name: 'a second try changes the day’s score', find: 'if(d.k!==k){first=true;', put: 'if(true){first=true;', test: 'the daily hole counts once, with its streak' },
+    { name: 'the highest total wins', find: 'const low=Math.min(...rows.map(r=>r.s))', put: 'const low=Math.max(...rows.map(r=>r.s))', test: 'pass and play: each finishes the hole, and the lowest total wins' },
+    { name: 'the score is not sent', find: 'Net.upd({sc:cardStr(),hd:G.hd,s:st})', put: '', test: 'online' },
+    { name: 'the ball can’t be putted', find: 'if(d.p>=0.04&&canAim())shoot(d.dx,d.dz,d.p)}\n  else', put: '}\n  else', size: 'phone' },
+    { name: 'the course is not remembered', find: "store.set('course',b.getAttribute('data-k'));", put: '' },
+  ],
+};

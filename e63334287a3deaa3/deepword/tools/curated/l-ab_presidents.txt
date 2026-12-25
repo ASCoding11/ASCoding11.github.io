@@ -109,6 +109,11 @@ Coolidge|coolage|cooliage
 McKinley|mckinlay|mackinly
 Eisenhower|eisenhover|dwight eisenhower ike
 Jefferson|thomas
+Lincoln|linkin
+Roosevelt|roosevelt teddy|ruzevelt
+Buchanan|bucannon|bucanan
+Kennedy|kennedie|kenedie
+Ford|frod
 
 [drop]
 # "jerry nixon" is not a name anyone uses for Gerald Ford.

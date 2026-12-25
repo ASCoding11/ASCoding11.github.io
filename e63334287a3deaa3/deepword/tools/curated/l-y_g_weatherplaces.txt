@@ -30,6 +30,28 @@ Sunshine Coast
 Foggy Bottom
 Winter Garden
 Sunland Park
+Palm Springs
+Springfield
+Colorado Springs
+Fall River
+--- 30
+Niagara Falls
+Windy City
+Sunderland
+Hot Springs
+Summerlin
+Spring Hill
+Silver Spring
+Coral Springs
+Sunset Beach
+Snowdon
+Sunset
+Alice Springs
+Spring Valley
+Spring
+Snowshoe
+Sundance
+Rainbow Falls
 
 [gem]
 Snowflake
@@ -154,7 +176,7 @@ Winterberg
 Winterbourne
 Winterton
 Winterswijk
-Springfield
+Springfield|springfeild|sprinfield
 Springdale
 Springville
 Springboro
@@ -170,8 +192,8 @@ Springburn
 Springwell
 Springbok
 Alice Springs
-Palm Springs
-Colorado Springs
+Palm Springs|palms springs
+Colorado Springs|colarado springs|collorado springs
 Saratoga Springs
 Coral Springs
 Desert Hot Springs
@@ -252,3 +274,29 @@ Sunrise Highway
 Rainbow Mountain Peru|vinicunca
 Ice Lake
 Big Thunder Mountain
+Blizzard Beach
+Typhoon Lagoon
+Zephyr Cove
+Zephyrhills|zephyr hills
+Cape of Storms
+Icehotel|ice hotel|ice hotel sweden
+Winterfell
+Monsoon Palace
+Sunset District
+Fall Creek Falls
+Frost Bank Tower
+Sunspot
+Gale Crater
+Wind Cave National Park|wind cave
+Snowdonia|snowdonia national park|eryri
+Iceland|iclend
+Sunset Boulevard|sunset blvd
+Mount Rainier|mount rainy
+Sunny Isles|sunny island
+Sunnyside|sunside
+Fall River|falls river
+
+[drop]
+electricity sector in iceland
+wind cave
+snowdonia national park

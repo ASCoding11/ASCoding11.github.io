@@ -75,7 +75,7 @@ Lady beetle|ladybird
 Hairy creature|bigfoot|sasquatch|yeti|big foot
 Microbe|germ|bacteria
 See no evil monkey|hear no evil monkey|speak no evil monkey
-Dinosaur|dino
+Dinosaur|dino|dinosore
 Conch|conch shell|spiral shell|seashell|sea shell|shell
 Water buffalo|buffalo
 Turtle|tortoise|sea turtle
@@ -107,6 +107,27 @@ Wolf|wolf face
 Monkey|monkey face
 Dragon|dragon face
 Whale|spouting whale|humpback whale|blue whale
+Cat|kat
+Monkey|monkie
+Cow|kow
+Bird|brid|berd|burd
+Lion|lyon
+Tiger|tigr
+Horse|hors
+Bear|bare
+Snake|snak
+Frog|forg
+Chicken|chikin
+Rabbit|wabbit
+Elephant|elefent
+Fish|fihs
+Whale|wale|whal
+Mouse|mous
+Koala|coala|kola
+Shark|shrak
+Owl|oul|owel
+Duck|duk|duc
+Wolf|wofl
 
 [drop]
 racehorse

@@ -6,7 +6,7 @@ list: arabic_countries
 # Then: node tools/curate.js check arabic_countries
 
 [said]
-# A closed set of 23. Saudi Arabia has the word in its name and is what most players type; then Egypt and the
+# A closed set of 25. Saudi Arabia has the word in its name and is what most players type; then Egypt and the
 # country of Dubai; then the Middle East of the news, then North Africa, then the Gulf's smaller states.
 saudi arabia
 egypt
@@ -38,7 +38,8 @@ chad
 mauritania
 
 [deep]
-# Arabic is official beside Somali, which very few players know. With the three gems that is 4 of the 23.
+# Arabic is official beside Somali, which very few players know. With the three gems, Eritrea (Arabic is one of its
+# working languages) and Western Sahara that is 6 of the 25.
 somalia
 
 [add]
@@ -71,3 +72,8 @@ qatar|state of qatar
 Eritrea|eritria|eretrea|erytrea|state of eritrea
 iraq|irac
 kuwait|kuwate|quwait
+egypt|egpt
+united arab emirates|united arab emerits
+iraq|iraqu
+kuwait|cuwait
+sudan|soodan

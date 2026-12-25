@@ -301,6 +301,13 @@ Suckers|suction cups
 Swim bladder|gas bladder|air bladder
 Mandibles|stag beetle mandibles
 Photophore|bioluminescent organs|glowing spots
+Tail|tale
+Beak|beek
+Gills|gils
+Scales|scails
+Mane|maine
+Shell|shel
+Udder|uder
 
 [drop]
 thorax

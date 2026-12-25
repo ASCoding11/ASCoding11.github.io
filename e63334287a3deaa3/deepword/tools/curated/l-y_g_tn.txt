@@ -28,6 +28,22 @@ Sevierville
 Cleveland
 Gallatin
 Smyrna
+Morristown
+Maryville
+Collierville
+Columbia
+Bartlett
+Spring Hill
+--- 30
+Mount Juliet
+Shelbyville
+Crossville
+Greeneville
+Dickson
+Springfield
+Athens
+Farragut
+La Vergne
 
 [gem]
 Bell Buckle
@@ -93,7 +109,6 @@ Southside
 Cunningham
 Port Royal
 Guthrie
-Keysburg
 Barren Plains
 Fountain Head
 Riddleton
@@ -140,7 +155,6 @@ Summitville
 Chapmansboro
 Cheap Hill
 Springville
-Hazel
 Como
 Pocahontas
 Bemis
@@ -201,3 +215,20 @@ Napier
 Five Points
 Lutts
 Cypress Inn
+Nashville|music city|nash
+Savannah|savanah
+Soddy-Daisy|sodie daisy
+Goodlettsville|goodlettsvile
+Nashville|nashvil
+Knoxville|noxville|knocksville|nocksville
+Chattanooga|chattooga|chatanuga
+Pigeon Forge|pidgin forge
+Murfreesboro|murphysboro|murfreesborough
+Jackson|jaxon
+Johnson City|johnson
+Gallatin|galitin
+Morristown|moristown|morristwon|morriston
+Maryville|marryville|murrayville|marysville
+Collierville|colierville|colliersville|collerville
+Columbia|colombia|columbea|colombea
+Bartlett|bartlet|barlett|bartlit

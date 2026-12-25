@@ -509,3 +509,9 @@ convenience store corner|convenience store|corner shop
 telescope|space telescope
 James Webb Space Telescope|james webb telescope
 mirror maze|maze
+bathroom|bafroom
+gym|jim|gim
+elevator|elavater
+bike|byke
+house|hous
+mall|maul

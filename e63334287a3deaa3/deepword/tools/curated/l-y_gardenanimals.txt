@@ -45,3 +45,125 @@ Lacewing
 Swallowtail caterpillar
 Pill bug
 Tomato hornworm
+
+[drop]
+white lipped peccary
+white lipped tamarin
+white lipped mud turtle
+white lipped slender toad
+white lipped snake
+white lipped python
+brown garden eel
+white lipped two line dragon
+white lipped bright eyed frog
+white lipped forest skink
+white lipped keelback
+yellow garden eel
+white lipped frog
+black garden eel
+white lipped chirping frog
+accra river frog
+american white lipped frog
+malabar caecilian
+black headed collared snake
+sunda island pitviper
+thorolds deer
+claras echymipera
+kona grosbeak
+rodrigues starling
+kosrae starling
+tasman starling
+mauke starling
+bonin wood pigeon
+ryukyu wood pigeon
+bonin grosbeak
+bermuda flicker
+bermuda towhee
+king kong grosbeak
+mauritian wood pigeon
+triass greenfinch
+slender billed greenfinch
+greater azores bullfinch
+raiatea starling
+reunion starling
+conquered lorikeet
+sinotos lorikeet
+slender billed grackle
+new caledonian lorikeet
+red throated lorikeet
+bahama nuthatch
+golden swallow
+socorro mockingbird
+floreana mockingbird
+espanola mockingbird
+stephens lorikeet
+st kitts bullfinch
+guadalupe junco
+sao tome grosbeak
+isabela oriole
+silver oriole
+bornean green magpie
+javan green magpie
+indochinese green magpie
+white winged magpie
+beautiful nuthatch
+giant nuthatch
+yunnan nuthatch
+white browed nuthatch
+algerian nuthatch
+western rock nuthatch
+eastern rock nuthatch
+yellow billed nuthatch
+red sea cliff swallow
+andaman wood pigeon
+nilgiri wood pigeon
+sri lanka wood pigeon
+silvery pigeon
+ashy wood pigeon
+black wood pigeon
+shovel billed kookaburra
+rufous bellied kookaburra
+white eared catbird
+black eared catbird
+ochre breasted catbird
+arfak catbird
+black capped catbird
+huon catbird
+tan capped catbird
+northern catbird
+colombian mountain grackle
+golden tufted mountain grackle
+red bellied grackle
+blue swallow
+scrubtit
+abbotts starling
+white eyed starling
+gran canaria blue chaffinch
+azores bullfinch
+puerto rican sharp shinned hawk
+volcano junco
+jamaican blackbird
+homerus swallowtail
+hessels hairstreak
+ludlows bhutan swallowtail
+arctic white
+labrador sulphur
+kivalliq sulphur
+hecla sulphur
+franklins bumblebee
+saint helena earwig
+bog hoverfly
+bog leafhopper
+waterlettuce leafhopper
+apo swallowtail
+luzon peacock swallowtail
+scarce haitian swallowtail
+mojave giant skipper
+rare skipper
+salt marsh skipper
+dukess skipper
+palatka skipper
+mountain starling
+
+[add]
+Honey bee|honeybee

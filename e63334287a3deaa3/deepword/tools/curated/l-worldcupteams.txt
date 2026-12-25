@@ -130,3 +130,26 @@ haiti|haity
 cape verde|cape verdi
 el salvador|el salvadore
 spain|espana
+united states|u s of a|merica|states
+qatar|katar|quater|quatre|qatr|catar|kwatar
+russia|rusha
+germany|jermany
+england|inglan|ingland
+canada|kanada
+spain|spane
+japan|japn|jpan
+south korea|korea south
+morocco|marroco|marocko
+portugal|portagul
+uruguay|uraguy
+croatia|kroatia|croashia
+serbia|cerbia
+austria|ostria
+czech republic|chekia
+hungary|hungrey
+switzerland|swissland
+senegal|sengel
+colombia|columbea
+china|chna
+australia|austraila|austrlia
+ghana|gana|ganna

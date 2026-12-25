@@ -233,6 +233,20 @@ Zach Norvell Jr.|norvell
 DJ Mbenga|didier mbenga|mbenga
 Lamar Odom|lamar
 Dennis Rodman|the worm
+Kobe Bryant|coby bryant|cobe bryant
+Shaquille O'Neal|shaq oneal|shaq o neil
+Kareem Abdul-Jabbar|kareem jabbar|kareem abdul|jabbar
+Luka Doncic|luka don
+Austin Reaves|reeves
+Russell Westbrook|russ westbrook
+Jerry West|gerry west
+Pau Gasol|pow gasol
+Bronny James|bronnie|lebron jr
+Dwight Howard|dwite howard
+Lonzo Ball|zo ball|alonzo ball
+Steve Nash|stephen nash
+Robert Horry|rob horry
+Marc Gasol|marc|big spain
 
 [drop]
 phil jackson

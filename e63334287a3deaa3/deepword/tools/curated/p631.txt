@@ -405,3 +405,24 @@ liberty|ny liberty
 orlando pride|pride orlando
 avalanche|avalance
 lightning|lightening
+jazz|jaz|jass|utah jass
+thunder|oklahoma thunder
+red sox|red socks|boston red socks|red sock|redsocks
+lightning|tampa lightning|litening|lighting|tampa bay bolts
+white sox|white socks|chicago white socks
+avalanche|colorado avs
+kraken|cracken|craken
+mammoth|mamouth
+sky|skye
+lafc|los angeles football club
+lynx|linx|lynks
+sun|conn sun|ct sun
+atlanta united|atl united
+nycfc|new york city football club
+dc united|washington dc united|washington united
+orlando city|orlando sc
+real salt lake|real salt lake city
+fc cincinnati|cincinnati fc|cincinatti fc|fc cincy
+fc dallas|dallas fc
+minnesota united|loons
+sporting kansas city|skc|kansas city sporting

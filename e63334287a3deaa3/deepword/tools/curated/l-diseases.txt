@@ -799,6 +799,9 @@ Glomerulitis
 Mesenteric adenitis|mesenteric lymphadenitis
 Cervical lymphadenitis
 Necrotizing ulcerative stomatitis
+encephalitis|ensefalitis
+Cellulitis|sellulitis
+Cystitis|sistitis
 
 [drop]
 # Wrong spellings in the hand-written answers: COPD is not the common cold, and hives are not HIV.

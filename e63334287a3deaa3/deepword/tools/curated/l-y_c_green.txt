@@ -35,6 +35,57 @@ Leonardo
 Piccolo
 Buttercup
 --- 30
+Godzilla
+Bowser
+Squidward
+Rango
+Marge Simpson
+Christmas Elf
+Duo
+Donatello
+Michelangelo
+Raphael
+Teenage Mutant Ninja Turtles
+Creeper
+She-Hulk
+Princess Tiana
+Frankenstein's monster
+Beast Boy
+Poison Ivy
+Perry the Platypus
+Baby Groot
+Groot
+Zombie
+Geico Gecko
+Green Ranger
+Tick-Tock the Crocodile
+Green M&M
+Statue of Liberty
+Shaggy
+Buddy the Elf
+Little Green Men
+Zim
+Gumby
+Disgust
+Riddler
+Deku
+Koopa Troopa
+Franklin the Turtle
+Very Hungry Caterpillar
+Roz
+Green alien
+Percy
+Merida
+Maleficent
+Doctor Doom
+Larry the Cucumber
+Beetlejuice
+Peashooter
+Crush
+pickle rick
+Roronoa Zoro
+rock lee
+the mask
 
 [gem]
 Slimer
@@ -54,15 +105,10 @@ Simon Baz
 Alan Scott
 Abin Sur
 Tomar Re
-Oliver Queen
 Connor Hawke
-Martian Manhunter J'onn J'onzz|jonn jonzz
-Garfield Logan
-Edward Nygma
 Green Hornet
 Hulkling
 Lizard Curt Connors|curt connors
-Norman Osborn
 Harry Osborn
 Jade
 Doozer
@@ -75,7 +121,6 @@ Troll
 Gremlin
 Stripe
 Wicked Witch of the West
-Hook's crocodile
 Merry Men
 Deku Scrub
 Deku Link
@@ -104,7 +149,6 @@ Kaptain K Rool
 Kremling Krew
 Scourge the Hedgehog
 Manic the Hedgehog
-Aliens Toy Story|toy story aliens
 Army men|green army men
 Heimlich
 Molt
@@ -121,13 +165,10 @@ Imperfect Cell
 Zarbon
 Guldo
 Saibaman
-Guy Sensei
 Metal Lee
-Froppy|tsuyu asui
-Sailor Jupiter Makoto|makoto kino
+Froppy|tsuyu asui|tsuyu|asui|frog girl
 Michiru Kaioh
 Sailor Pluto
-Plankton Spongebob
 Bubble Bass
 Kevin the Sea Cucumber
 Tak
@@ -179,7 +220,6 @@ Heap
 Lyra
 Kang the Conqueror
 Annihilus
-Victor von Doom
 Talos
 Veranke
 Teen Groot
@@ -247,7 +287,7 @@ Lalamon
 Goblimon
 Ogremon
 Tanemon
-Master Chief
+Master Chief|halo guy|halo master chief|john 117
 Gnorc
 Gnasty Gnorc
 Murfy
@@ -269,7 +309,7 @@ Gatling Pea
 Threepeater
 Squash
 Bonk Choy
-Pig|angry birds pigs
+Pig|angry birds pigs|the green pig|bad piggies|pigs from angry birds|green pigs|bad piggy
 King Pig
 Minion Pig
 Corporal Pig
@@ -285,13 +325,13 @@ Mondo Gecko
 Leatherhead
 Slash
 Venus de Milo
-Teenage Mutant Ninja Turtles|ninja turtles|tmnt
+Teenage Mutant Ninja Turtles|ninja turtles|tmnt|teenage ninja turtles|a ninja turtle|teenage mutant turtles
 Ariel
 Brutus and Nero
 Louis
 Fauna
 Sour Bill
-Vanellope von Schweetz|vanellope
+Vanellope von Schweetz|vanellope|venellope|vanelope|vanellope von sweets
 Te Fiti
 Valentino
 Clod
@@ -321,10 +361,10 @@ Starla
 Malachite
 Centipeetle|nephrite
 Emerald
-Numbuh 3|kuki sanban
+Numbuh 3|kuki sanban|numbuh three|number 3 knd|number three
 Technus
 Skulker
-Doug Funnie
+Doug Funnie|doug|doug funny
 Ed Bighead
 Bev Bighead
 King Goobot
@@ -343,7 +383,7 @@ Rogue
 Mesmero
 Ronan the Accuser
 Jackal
-Doctor Octopus
+Doctor Octopus|doc ock|dr octopus|doctor ock|doc oc|dr ock
 Medphyll
 G'nort|gnort
 Soranik Natu
@@ -365,20 +405,20 @@ Zelena
 Medusa
 Lucky the Leprechaun
 Saint Patrick|st patrick
-Sprout|little green sprout
-Mr. Yuk|mr yuk
+Sprout|little green sprout|little sprout
+Mr. Yuk|mr yuk|mr yuck
 Mr. Mucus|mr mucus
 Sparty
 Oregon Duck
 Stomper
-Very Hungry Caterpillar|the very hungry caterpillar
+Very Hungry Caterpillar|the very hungry caterpillar|hungry caterpillar|the hungry catapillar|the very hungry catapillar|very hungry catepillar|hungry catepillar|hungry hungry caterpillar
 Zak and Wheezie
 Treelo
 Brobee
 Rocky Paw Patrol
 Rex Paw Patrol
 Marjory the Trash Heap
-Hatsune Miku
+Hatsune Miku|miku|hatsuni miku|hatsune|hatsuna miku|hatsune meeku
 C.C.|cc code geass
 Mitsuri Kanroji
 Dimple
@@ -410,7 +450,7 @@ Greenie
 Wart
 Rolento
 Riptor
-Dorothy the Dinosaur
+Dorothy the Dinosaur|dorothy dinosaur|wiggles dinosaur|dorothy
 Tommy Oliver
 Adam Park
 Wallace
@@ -419,12 +459,12 @@ Salazar Slytherin
 Basilisk
 Grindylow
 Common Welsh Green
-Ned Flanders
+Ned Flanders|flanders|ned|flanders simpsons
 Krusty the Clown
 Kif Kroker|kif
 Hypnotoad
-Louise Belcher
-Kyle Broflovski
+Louise Belcher|louise|louise from bobs burgers
+Kyle Broflovski|kyle|kyle from south park|kyle south park|south park kyle
 Glootie
 Buff Frog
 Carapace
@@ -442,7 +482,7 @@ Lyra Heartstrings
 Granny Smith
 Good Luck Bear
 Lime Chiffon
-Lloyd Garmadon|green ninja
+Lloyd Garmadon|green ninja|lloyd|lloyd ninjago|loyd garmadon|green ninjago|lloyd from ninjago|loyd
 Lewa
 Green Man
 Kappa
@@ -451,8 +491,8 @@ Osiris
 Jenny Greenteeth
 Frog Prince
 Albert the Alligator
-Captain Planet
-Larry the Cucumber
+Captain Planet|captin planet|captain planit
+Larry the Cucumber|larry|larry cucumber|veggietales cucumber|larryboy|cucumber from veggietales
 Junior Asparagus
 Archibald Asparagus
 Drizella
@@ -470,8 +510,8 @@ Harpuia
 Green Dragon
 Bullywug
 Green Hag
-Buddy the Elf
-Statue of Liberty
+Buddy the Elf|buddy|will ferrell elf|buddy elf|buddie the elf|elf will ferrell
+Statue of Liberty|lady liberty|statue of libery|liberty statue|statue liberty
 Simisage
 Comfey
 Gossifleur
@@ -508,9 +548,8 @@ Vortigaunt
 Princess Fiona
 Swamp monster
 Lizard man
-Green alien
+Green alien|alien|aliens|an alien|martians
 Green fairy
-Green M&M Ms. Green|ms green
 Green Fury
 Plucky Duck
 Count Duckula
@@ -524,13 +563,139 @@ Cringer
 Kobra Khan
 Moss Man
 Slithe
-Theodore
-Beetlejuice
-Winifred Sanderson
-Blobby
+Theodore|theodore chipmunk|theodore from alvin and the chipmunks|chipmunk theodore|theo chipmunk
+Beetlejuice|beatlejuice|betelgeuse|beatle juice|bettlejuice
+Winifred Sanderson|winnie sanderson|winifred
 Frankie Stein
 Mr. Nosey|mr nosey
 Snufkin
 Roley
-Thunderbird 2
 Dhelmise
+Godzilla|godzila|gozilla|godzillah
+Bowser|king koopa|bouser|bowzer|browser from mario
+Squidward|squidward tentacles|squidwerd|squid ward|squidworth
+Rango|rango the chameleon
+Marge Simpson|marge|marge simson
+Christmas Elf|elf|elves|santa's elf|santa's helper|christmas elves|an elf|elfs|elf on the shelf
+Duo|duolingo owl|duolingo|duolingo bird|duo lingo owl|duo the owl
+Marvin the Martian|marvin|marvin martian
+Vision
+Hela
+Iron Fist
+Pidge
+Quasimodo|hunchback of notre dame|quazimodo
+Baldi
+Jumbo Josh
+Montgomery Gator|monty|monty gator
+Springtrap|spring trap
+Happy Frog
+Green Crewmate|green among us|among us green|green imposter
+Kapp'n
+Lyle Lyle Crocodile|lyle|lyle the crocodile
+Swampy
+Toxic Avenger|toxie
+Android Robot|android|android logo|bugdroid
+Isa|isa the iguana|dora's iguana
+Alex|minecraft alex|alex from minecraft
+Verne|vern the turtle
+Green M&M|green m&m ms. green|green mm|m&m green|ms green
+Shrek|shrk|shrech|the ogre shrek|shrek the ogre
+Hulk|the incredible hulk|bruce banner|hulc|the hulk smash|hulck|halk|inredible hulk|incredable hulk|doctor banner
+Yoda|yota|master yoda|yodah|yoder|yodo
+Kermit the Frog|kermit frog|cermit|curmit the frog
+Grinch|mr grinch|grinj
+Luigi|luigi mario|lugi|louigie|green mario|lugie|weejee|mario's brother
+Grogu|the child mandalorian
+Yoshi|yosi|yosh|yoshi the dinosaur|green yoshi|mario's dinosaur|yoshee
+Mike Wazowski|mike|mike from monsters inc|mike wisouski|mike monsters inc|wazowski|michael wazowski|mike wisoski
+Oscar the Grouch|oscar|oscar grouch|the grouch|trash can monster
+Buzz Lightyear|buzz|buzz lite year
+Elphaba|wicked witch|elphaba thropp|alphaba|elfeba|elphie|elphebah|wicked witch of west|green witch|elphaba from wicked|wiked witch|witch from wizard of oz|ephalba
+Link|link from zelda|link zelda|zelda link|linc|legend of zelda link|link from legend of zelda|the hero of time
+Green Goblin|goblin green|willem dafoe green goblin|norman osborn|norman osbourne
+Bulbasaur|bulbasor|bulbasore|bubblesaur
+Rex|rex from toy story|t rex toy story|toy story dinosaur|dinosaur from toy story|rex the dinosaur|toy story rex|rex toy story
+Robin Hood|robin hud
+Leprechaun|lucky charms leprechaun|lucky|lepricon|lepricorn|a leprechaun|leprican|lucky charms guy|leprecon|irish leprechaun
+Fiona|shrek's wife|ogre fiona|fiona from shrek
+Tinker Bell|tink
+Drax|drax the destroyer|dracks|draks
+Loki|lokey|lokie|loky|loci|lowkey|loki laufeyson
+Jolly Green Giant|jolly giant|sweetcorn giant
+Leonardo|leo|leonardo ninja turtle|leo ninja turtle|leonardo tmnt
+Donatello|donnie|donatelo|donny|don ninja turtle|donetello
+Michelangelo|mikey|mikey ninja turtle|micheal angelo|michelangelo ninja turtle
+Raphael|raph|raphael ninja turtle|rafael|raffael|raf
+Piccolo|pikolo|pickalo
+Buttercup|powerpuff buttercup|green powerpuff girl|powerpuff girl buttercup|buttercup powerpuff girls|buttercup from powerpuff girls
+She-Hulk|jennifer walters|jen walters|shee hulk|girl hulk|hulk girl
+Creeper|minecraft creeper|creeper minecraft|creaper|creeper from minecraft
+Zombie|minecraft zombie|a zombie|zombi
+Slime|minecraft slime|slime minecraft
+Tick-Tock the Crocodile|tick tock croc|captain hook's crocodile|crocodile|tick tock crocodile|crocodile from peter pan|peter pan crocodile|tic toc croc|tick tock|hook's crocodile
+Geico Gecko|gecko|geico|geico lizard|gieco gecko|geiko gecko|gico gecko
+Princess Tiana|tiana|princess and the frog|princess tianna|tianna|princess teana|princess tina
+Prince Naveen|naveen|prince navene|prince naveen frog
+Green Ranger|green power ranger|green power ranger tommy|power ranger green|green powerranger
+Zim|invader zim|zimm
+Franklin the Turtle|franklin|frankling the turtle|franklin turtle|franklyn
+Dipsy|green teletubby|dipsey|green teletubbie|dipsy teletubby|dipsie
+Deku|midoriya|izuku|deku from my hero academia|midorya|izuku midorya
+Tanjiro Kamado|tanjiro|tanjiro kamato|tangiro|tanjirou|tangero|tanjero
+Doctor Doom|dr doom|victor doom|doc doom|victor von doom
+Mantis from Kung Fu Panda|mantis|kung fu panda mantis
+King K. Rool|k rool|king k role|king k rule
+Koopa Troopa|koopa|koopas|koopa trooper|cooper trooper|turtle from mario|mario turtle|koopa turtle
+Vector the Crocodile|vector|vector the croc
+Jet the Hawk|jet
+Little Green Men|aliens from toy story|little green man|alien from toy story|green alien from toy story|pizza planet alien|pizza planet aliens|the claw aliens|little green aliens|three eyed aliens|aliens toy story
+Sarge|army man|toy soldiers|green army man|toy story army men|toy soldier|plastic army men|sargent toy story|toy story soldiers|green soldier|toy army men
+Jabba the Hutt|jabba|jaba the hut|jabba the hut|jabba the hot|java the hut|jaba the hutt|jabba hut
+Elliot|elliott|elliot the dragon|elliott the dragon
+Shaggy|norville|norville rogers|shagy|shaggy from scooby doo|shaggy scooby doo|shaggie
+Perry the Platypus|perry|agent p|perry platypus|parry the platypus|perry the platipus|perry the platapus|pery the platypus
+Kang|kang and kodos|simpsons aliens|simpsons alien
+Plankton|sheldon plankton|sheldon j plankton|planktin|plancton|planktun|plankten|sheldon|plankton from spongebob|plankton spongebob
+Slimer|ghostbusters slimer|ghostbusters ghost|slimmer|green ghost|slimer from ghostbusters|green ghost from ghostbusters
+Disgust|inside out disgust|disgust from inside out|disgusted|disgust inside out|discust
+Pascal|tangled chameleon|chameleon from tangled|pascal the chameleon|rapunzel's chameleon|pascal from tangled|paskal
+Percy|percy the train|percy the tank engine|percy the small engine|green thomas train|percy train|percey
+Crush|crush the turtle|turtle from finding nemo|crush from finding nemo|nemo turtle|finding nemo turtle|sea turtle from nemo
+Squirt|squirt the turtle|baby turtle from finding nemo
+Robin the Frog|kermits nephew|kermit's nephew robin
+Frankenstein's monster|frankenstien|frankenstine|frankinstein|frankenstein monster|frankinstine|frankenstin|frankestein|frankenstine's monster
+Mr. Green|mr green clue|mr green from clue|rev green
+Cosmo|cosmo from fairly odd parents|cosmo fairly oddparents|fairly odd parents cosmo|cosmo from the fairly oddparents|cosmo cosma|fairly odd parents
+Wally the Green Monster|green monster|wally green monster|red sox mascot
+The Phillie Phanatic|philly fanatic|phillies mascot|philly phanatic|phillie fanatic|phillies phanatic
+Poison Ivy|poisin ivy|posion ivy|poisen ivy|poison ivey
+Riddler|ridler|riddeler|edward nygma|edward nigma
+Beast Boy|beast boi|garfield logan
+Groot|i am groot|grout|groote|groot the tree
+Roz|roz from monsters inc|roz monsters inc
+Bruno|bruno from encanto|encanto bruno
+Gumby|gumbie|gumbi|gumby and pokey
+Reptar|repter|reptar from rugrats
+Merida|princess merida|marida|merida from brave
+Maleficent|malificent|malefisent|maleficient|melificent
+Oogie Boogie|oogie boogie man|boogie man|oogy boogy|boogey man
+Killer Croc|killer crock|killer crocodile
+Mr. Toad|toad of toad hall|mr. toad from wind in the willows
+Frog|frog and toad|a frog
+Puff the Magic Dragon|puff|puff magic dragon|puff the dragon
+Uncle Iroh|iroh|general iroh
+Toph Beifong|toff
+Steve Burns|steve blues clues|steve|blues clues guy|blue's clues steve
+Gollum|golum|gollem|golem lord of the rings|gollum lord of the rings
+Legolas|legolus|legolis|legalos
+Guile|gile
+Cammy|cami|cammy white
+Fin Fang Foom|fing fang foom
+Peridot|perridot|peridot steven universe
+Rock Lee|lee from naruto
+Roronoa Zoro|zorro one piece|zoro one piece|roranoa zoro
+Gon Freecss|gon freaks|gone hunter x hunter
+Sailor Jupiter|sailor jupiter makoto|makoto kino
+Martian Manhunter|j'onn j'onzz|martian manhunter j'onn j'onzz
+Might Guy|guy sensei|might gai|guy from naruto
+Green Arrow|oliver queen

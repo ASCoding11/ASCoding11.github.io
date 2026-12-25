@@ -228,6 +228,7 @@ equestrian|equestrianism
 team roping|cattle roping
 jousting|medieval jousting
 horse racing|derby racing|triple crown
+polo|polow
 
 [drop]
 cowboy action shooting

@@ -407,6 +407,23 @@ Urban
 Eden
 Talon
 Doc
+Hope|hoep|hoap
+Rose|rsoe|roze
+Lily|liyl
+Summer|sommer
+Mark|makr
+Will|wil|wlil
+Jack|jak|jakc
+Bill|bil|blil
+Ruby|rubie
+Ivy|ivie
+Olive|oliv
+Drew|drwe|dru
+Chase|chace
+Dawn|dwan
+Destiny|destney
+Sky|skie|skey
+Frank|franc
 
 [drop]
 daffodil

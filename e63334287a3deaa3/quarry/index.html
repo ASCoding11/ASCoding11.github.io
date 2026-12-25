@@ -505,7 +505,15 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const store={
-  get(k,d){try{const v=localStorage.getItem('quarry:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+  get(k,d){
+    let v=null;try{v=localStorage.getItem('quarry:'+k);return v==null?d:JSON.parse(v)}
+    catch(e){try{if(v!=null&&localStorage.getItem('quarry:'+k+':bak')==null)localStorage.setItem('quarry:'+k+':bak',v)}catch(e2){}return d}   // it can't be read: a copy stays before anything is saved over it
+  },
+  broken(k){
+    let v=null;try{v=localStorage.getItem('quarry:'+k)}catch(e){}
+    if(v==null)return false;   // nothing saved yet, or storage is blocked: play on, unsaved, as before
+    try{const o=JSON.parse(v);return!o||typeof o!=='object'||Array.isArray(o)}catch(e){return true}
+  },
   set(k,v){try{localStorage.setItem('quarry:'+k,JSON.stringify(v));return true}catch(e){return false}},
   del(k){try{localStorage.removeItem('quarry:'+k)}catch(e){}}
 };
@@ -6559,7 +6567,7 @@ function renderWorlds(){
     row.innerHTML='<div class="wn"><b>'+esc(w.name)+'</b><small>'+(w.mode==='creative'?'Creative':'Survival')+' · seed '+w.seed+' · '+ago(w.last||w.made)+'</small></div><button class="ghost small" type="button">Play</button><button class="del" type="button" aria-label="Delete '+esc(w.name)+'" title="Delete">×</button>';
     row.querySelector('.ghost').onclick=()=>startLocal(w);
     const del=row.querySelector('.del');
-    del.onclick=()=>{if(del.dataset.armed){worlds=worlds.filter(x=>x!==w);store.set('worlds',worlds);store.del('w:'+w.id);renderWorlds()}else{del.dataset.armed=1;del.textContent='Delete?';del.style.font='700 13px var(--f-u)';setTimeout(()=>{if(del.isConnected){delete del.dataset.armed;del.textContent='×';del.style.font=''}},3000)}};
+    del.onclick=()=>{if(del.dataset.armed){worlds=worlds.filter(x=>x!==w);store.set('worlds',worlds);store.del('w:'+w.id);store.del('w:'+w.id+':bak');renderWorlds()}else{del.dataset.armed=1;del.textContent='Delete?';del.style.font='700 13px var(--f-u)';setTimeout(()=>{if(del.isConnected){delete del.dataset.armed;del.textContent='×';del.style.font=''}},3000)}};
     el.appendChild(row);
   }
 }
@@ -6588,6 +6596,8 @@ function beginWorld(seed){
 }
 let loadInfo=null;
 function startLocal(w){
+  // opening it would start an empty world and save that over this one
+  if(store.broken('w:'+w.id)){setMsg('“'+w.name+'” can’t be read, so it stays closed and nothing in it was changed.',true);$('netMsg').scrollIntoView({block:'center'});return}
   saveProfile();Snd.init();
   session={kind:'local',meta:w};mode=w.mode;
   session.ajs=(store.get('w:'+w.id,null)||{}).aj;session.won=!!(store.get('w:'+w.id,null)||{}).won;{const l=(store.get('w:'+w.id,null)||{}).ln;session.links=l&&typeof l==='object'?l:{}}

@@ -88,6 +88,19 @@ dall sheep
 duck
 bison
 halibut
+Skua
+Petrel
+Salmon
+Beaver
+Human
+Shrimp
+Ringed seal
+Harbor seal
+Canada goose
+Arctic ground squirrel
+Snow crab
+Bald eagle
+Vole
 
 [lure]
 # The "rare" pick that many players reach for.
@@ -105,8 +118,6 @@ gyrfalcon
 ptarmigan
 icefish
 snow petrel
-
-[deep]
 
 [add]
 Caribou|barren-ground caribou|woodland caribou
@@ -130,7 +141,6 @@ Arctic walrus|atlantic walrus|pacific walrus
 Subantarctic fur seal
 Southern elephant seal
 Grey seal|gray seal
-Baikal seal|nerpa
 Beluga whale|white whale
 Pilot whale|long-finned pilot whale
 Killer whale
@@ -189,8 +199,8 @@ Slaty-backed gull
 Great black-backed gull
 Red-legged kittiwake
 Aleutian tern
-Antarctic shag|imperial shag|blue-eyed shag
-Pelagic cormorant
+Antarctic shag|imperial shag|blue-eyed shag|shag
+Pelagic cormorant|cormorant
 Pigeon guillemot
 Parakeet auklet
 Rhinoceros auklet
@@ -296,7 +306,7 @@ Plunderfish
 Lanternfish
 Bigeye grenadier|grenadier
 Pacific sleeper shark|sleeper shark
-Antarctic octopus
+Antarctic octopus|octopus
 Glacial squid
 Gonatus squid
 Clione
@@ -309,7 +319,7 @@ Salp
 Amphipod
 Antarctic amphipod
 Isopod|giant isopod
-Antarctic sea star|sea star
+Antarctic sea star|sea star|starfish
 Brittle star
 Basket star
 Sea urchin|green sea urchin
@@ -387,9 +397,9 @@ arctic tern|tern
 snow goose|goose
 ermine|weasel|short-tailed weasel
 # Catch-alls: true, so they count, and they are on the said list so they never pay like a find.
-Whale|arctic whale
-Fish
-Bird
+Whale|arctic whale|wale
+Fish|fihs
+Bird|brid|burd
 Seagull|gull|sea gull
 Duck
 # Land mammals
@@ -398,7 +408,7 @@ Red fox
 Lynx|canada lynx|eurasian lynx
 Snowshoe hare|snowshoe rabbit
 Mountain hare|snow hare|blue hare
-Arctic ground squirrel|ground squirrel|arctic squirrel|siksik
+Arctic ground squirrel|ground squirrel|arctic squirrel|siksik|squirrel
 Vole|tundra vole
 Alaskan malamute|malamute|alaskan malamute dog
 Samoyed
@@ -421,7 +431,7 @@ Sei whale
 Sperm whale
 Gray whale
 Right whale|southern right whale
-Hourglass dolphin
+Hourglass dolphin|dolphin
 # Penguins
 King penguin
 Adelie penguin|adelie
@@ -454,7 +464,7 @@ Guillemot|murre|common murre|thick-billed murre|brunnichs guillemot|black guille
 Razorbill
 Auklet|crested auklet|least auklet
 Loon|arctic loon|red-throated loon|yellow-billed loon|pacific loon|common loon|black-throated diver|red-throated diver|great northern diver|white-billed diver
-Tundra swan|whistling swan|bewicks swan
+Tundra swan|whistling swan|bewicks swan|swan
 Brant|brent goose|black brant
 Barnacle goose
 Long-tailed duck|oldsquaw
@@ -468,7 +478,7 @@ Sandhill crane
 Siberian crane
 Red knot
 Phalarope|red phalarope|grey phalarope|red-necked phalarope
-Golden plover|american golden plover|pacific golden plover|european golden plover
+Golden plover|american golden plover|pacific golden plover|european golden plover|plover
 Sandpiper
 Spoon-billed sandpiper
 Dunlin
@@ -477,7 +487,7 @@ Ruddy turnstone|turnstone
 # Fish
 Arctic char|char|arctic charr
 Arctic cod|polar cod|cod
-Greenland shark
+Greenland shark|shark
 Icefish|antarctic icefish|crocodile icefish
 Toothfish|antarctic toothfish|patagonian toothfish|chilean sea bass
 Halibut|greenland halibut|greenland turbot
@@ -486,16 +496,16 @@ Arctic grayling|grayling
 Sculpin
 Wolffish|arctic wolffish|atlantic wolffish
 # Sea animals without a backbone
-Colossal squid|collosal squid
+Colossal squid|collosal squid|squid
 Sea angel
 Sea spider|giant sea spider
-Lion's mane jellyfish|arctic jellyfish
+Lion's mane jellyfish|arctic jellyfish|jellyfish
 King crab|red king crab|alaskan king crab|alaska king crab
-Snow crab|opilio crab|queen crab
+Snow crab|opilio crab|queen crab|crab
 Copepod
 # Insects and other small land animals
 Mosquito
-Arctic bumblebee|polar bumblebee
+Arctic bumblebee|polar bumblebee|bumblebee|bee
 Antarctic midge|midge
 Springtail|snow flea
 Tardigrade|water bear
@@ -657,7 +667,7 @@ Porbeagle
 Antarctic giant isopod|glyptonotus
 Antarctic sea spider
 Antarctic scale worm
-Antarctic clam
+Antarctic clam|clam
 Antarctic sea anemone
 Antarctic brittle star
 Antarctic sea urchin
@@ -683,7 +693,7 @@ Booths sulphur
 Arctic wolf spider
 Arctic crane fly
 Arctic midge
-Ice worm
+Ice worm|worm
 Glacier flea
 Arctic sea star
 Arctic brittle star
@@ -806,7 +816,7 @@ Mackenzie River husky
 Seppala Siberian sleddog
 Buff-bellied pipit
 Pallas's bunting
-Bald eagle
+Bald eagle|eagle
 Muksun
 Peled
 Nelma
@@ -815,12 +825,9 @@ Siberian sturgeon
 Boreoatlantic armhook squid
 Greenland collared lemming
 Arctic ringed seal
-Saimaa ringed seal
-Ladoga ringed seal
 Willow grouse
 Arctic lemming
 Arctic wolf
-Northern elephant seal
 Whale louse
 Walrus louse
 Belgica antarctica
@@ -850,6 +857,21 @@ Red-faced cormorant
 Great cormorant
 European shag
 Antarctic heart urchin
-[drop]
-
-[show]
+Human|people|person
+Salmon
+Beaver
+polar bear|polar bare|white bear|arctic bear
+orca|orka|orcha
+sled dog|dog
+husky|snow dog|huskie
+arctic hare|rabbit|snow rabbit|snow bunny|arctic hair
+musk ox|ox
+reindeer|santas reindeer
+leopard seal|sea leopard
+dall sheep|sheep
+sea otter|otter
+gyrfalcon|falcon
+seal|seel
+wolf|wulf|wofl
+krill|kril
+moose|mooze

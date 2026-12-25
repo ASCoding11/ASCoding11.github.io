@@ -1613,6 +1613,11 @@ nanometer|nm
 light year|ly
 step|footstep|footsteps
 Span|hand span|handspan
+inch|intch
+mile|myle
+centimeter|sentimeter
+light year|lite year
+league|leag
 
 [drop]
 # Not units: scraps from the data.

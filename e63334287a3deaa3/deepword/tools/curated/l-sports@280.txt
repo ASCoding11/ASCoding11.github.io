@@ -80,4 +80,5 @@ ski mountaineering
 speed climbing
 sipa
 
-[drop]
+[add]
+billiards

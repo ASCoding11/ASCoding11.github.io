@@ -109,6 +109,9 @@ Aspin|askal|philippine street dog
 Shikoku|shikoku inu
 Indian spitz|indian husky
 Kombai dog|kombai
+Pug|pugg
+Shar Pei|char pei|shar pay
+Samoyed|samoid
 
 [drop]
 combai

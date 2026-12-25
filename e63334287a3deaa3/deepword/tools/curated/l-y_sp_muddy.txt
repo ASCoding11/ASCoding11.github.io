@@ -216,6 +216,12 @@ football|nfl|tackle football|gridiron
 running|jogging
 monster trucks|monster jam
 rugby|rugger
+golf|glof
+rugby|rugbie|rgby
+wrestling|restling
+cricket|kricket
+polo|polow
+football|futball
 
 [drop]
 javelin

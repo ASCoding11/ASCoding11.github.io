@@ -28,17 +28,15 @@ dopey
 bruno
 baloo
 daisy
-pumba
 flynn
 ralph
-sully
 mater
 kuzco
 happy
 wendy
---- 30
 tramp
 pongo
+--- 30
 marie
 luisa
 flash
@@ -83,12 +81,6 @@ peach
 pearl
 ducky
 bunny
-
-[lure]
-# Kronk is the list's own lure and pays 30 here too.
-
-[deep]
-# Nothing to write: Taran, Kenai, Gantu, Basil and the like are light hand-written answers, deep already.
 
 [gem]
 # The trading-post owner with the sauna in Frozen, Esmeralda's goat, the pink shape-shifter from Treasure Planet,
@@ -196,3 +188,9 @@ duffy the disney bear
 chloe the chihuahua
 
 [drop]
+maui
+miguel
+pumbaa
+eeyore
+stitch
+sulley

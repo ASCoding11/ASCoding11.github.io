@@ -216,6 +216,17 @@ tag|tig
 Boules
 show jumping|horse jumping
 lawn bowling|bowling on grass|bowling on the grass
+golf|glof
+rugby|rugbie|rgby
+field hockey|hockie
+archery|archerie
+croquet|crokwet|crokay
+cricket|kricket
+polo|polow
+bocce|bochi|botchy
+cornhole|kornhole
+ultimate frisbee|frisby
+football|futball
 
 [drop]
 steeplechase racing

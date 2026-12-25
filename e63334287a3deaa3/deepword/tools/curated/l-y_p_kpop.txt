@@ -33,6 +33,32 @@ SHINee
 Mamamoo
 NCT Dream
 2NE1
+Boynextdoor
+--- 30
+Kiss of Life
+Nmixx
+GFriend
+Day6
+The Boyz
+Treasure
+iKon
+Winner
+Astro
+Kep1er
+StayC
+Momoland
+Everglow
+Dreamcatcher
+Infinite
+TWS
+Cortis
+T-ara
+Sistar
+Oh My Girl
+IZ*ONE
+HUNTR/X
+Saja Boys
+Katseye
 
 [gem]
 Wonder Girls
@@ -110,7 +136,7 @@ MOBB
 Girls Next Door
 SSAK3
 MSG Wannabe
-VCHA
+VCHA|girlset|girl set
 Odd Eye Circle
 yyxy|loona yyxy
 Loona 1/3
@@ -126,7 +152,7 @@ SixBomb
 Chi Chi
 XODIAC
 Lu:Kus|lukus
-Saja Boys
+Saja Boys|sajah boys|soda boys|sasha boys
 EXP Edition
 Isegye Idol
 K/DA|kda
@@ -177,3 +203,61 @@ Unicus
 MAJORS
 Waker
 Mad Monster
+Katseye|kats eye|cats eye|catseye|katseyes|kat eye
+XG|xtraordinary girls
+Fantasy Boys
+BTS|bangtan|bangtan sonyeondan|bst|beyond the scene
+Blackpink|bp
+Stray Kids|astray kids
+NewJeans|nu jeans|new genes
+Seventeen|svt|17
+TXT|tubatu
+Enhypen|inhypen
+Aespa|espa|aspa|aesper
+Le Sserafim|la serrafim|seraphim|serafim
+Itzy|itsy|itzi|itzie|itsey
+Ateez|atiz|eighteez
+(G)I-dle|girls idle|g-idol|gidol
+IVE|ive kpop
+Illit|ilit|illit kpop
+Girls' Generation|girls gen
+GOT7|got seven
+Monsta X|monster x
+BabyMonster|babymon|baby mon
+Super Junior|super jr
+SHINee|shiny|shinee kpop|shinny
+2NE1|21|twenty one|two ne one|2en1|2n1
+Riize|rize|rise|riize kpop
+Boynextdoor|bnd|bonedo|boys next door
+Kep1er|kepler|kep one er|keplar|kepl1er
+Treasure|treasure 13|tresure
+Day6|day six|days6
+Everglow|everglo
+Xdinary Heroes|xdinary heros|extraordinary heroes
+Hearts2Hearts|hearts to hearts|heart2heart|heart to heart
+Izna|iznna|isna
+HUNTR/X|hunter x|hunters x|huntrixx|huntricks
+Kiss of Life|kiofi
+Nmixx|n mix|enmix|nmix|en mix
+StayC|stacy|stay see|staycee
+Loona|luna|loonatheworld|loona kpop
+Momoland|mamoland
+GFriend|girl friend
+Fifty Fifty|50 50
+ZeroBaseOne|zerobase1|zero base 1
+IZ*ONE|eyes one
+The Boyz|tbz
+TWS|tws kpop|twenty four seven with us
+Astro|astro kpop
+Kara|karah
+Cortis|kortis|cortice
+Meovv|meow|meov
+KiiiKiii|kiki
+AllDay Project|adp|allday
+Plave|playve|plaive
+Sistar|sister
+Apink|pink a
+
+[drop]
+kaj
+black eyed pilseung

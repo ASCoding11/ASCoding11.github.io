@@ -154,6 +154,11 @@ Seabiscuit|seabuiscuit|sea biscuit
 Closer to the Edge|tt closer to the edge
 Talladega Nights|ricky bobby|tallageda nights|taladega nights
 Gone in 60 Seconds|gone in 60
+Cars|carz
+Ford v Ferrari|ford versus ferrari
+Need for Speed|need 4 speed
+Herbie: Fully Loaded|herby
+Furious 7|furious seven
 
 [drop]
 ronin

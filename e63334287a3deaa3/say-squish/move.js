@@ -37,6 +37,10 @@
   function hand(p, o, s, m, t, ps, shot, e) {
     var w = o.w / o.s, h = o.h / o.s, ay = h * 0.18, k, r, vy = p.vy == null ? -5 : p.vy, v = m ? Math.hypot(m.vx, m.vz) : Math.abs(p.vx || 0), run = clamp(v / 3, 0, 1);
     if (p.holds && s > 0 && !(p.down > 0) && !(p.flat > 0)) return [w + 0.12, ay - 0.18, 0.08];
+    if (p.tray) return [s * 0.27, -h - 0.22, 0.2];                                     // a slice of cake, over your head where nobody can reach it
+    if (p.under && !(p.flat > 0)) return [s * 0.36, -h + 0.02, 0.3];                    // holding somebody up
+    if (p.sat) return [s * (w + 0.03), h * 0.8, 0.14];                                  // holding on to the seat
+    if (p.tops) return [s * (w + 0.32), ay - 0.16, 0.02];                               // arms out, for balance
     if (p.down > 0) { if (m && p.down < 0.22) return [s * (w + 0.06), ay + 0.3, 0.1]; return [s * (w + 0.2), ay - 0.02 - 0.26 * kick(t * 3.1 + (s > 0 ? 0.5 : 0)), 0.12]; }
     if (p.flat > 0 && o.f > 0.3) return [s * (w + 0.15), h * 0.55, 0.1];
     if (p.air) { k = clamp((2.5 - vy) / 5, 0, 1); return [s * (w + mix(0.14, 0.2, k)), ay + mix(0.2, -0.42, k), 0.08]; }
@@ -62,11 +66,11 @@
     q = out(o, 0, -o.h / o.s - 0.2); m.top = dot(q[0], q[1]); m.cap = { y: 0, v: 0, top: null }; return m;
   }
   function feet(p, o, m, dt, ice, on) {
-    var w = o.w / o.s, h = o.h / o.s, i, f, s, q, v = Math.hypot(m.vx, m.vz), hx, hz, dx, dz, d, T = mix(0.17, 0.12, clamp(v / 3.5, 0, 1)), stand = !p.air && !(p.down > 0), side = FOOT * w / 0.5, l;
+    var w = o.w / o.s, h = o.h / o.s, i, f, s, q, v = Math.hypot(m.vx, m.vz), hx, hz, dx, dz, d, T = mix(0.17, 0.12, clamp(v / 3.5, 0, 1)), stand = !p.air && !(p.down > 0) && !p.sat, side = FOOT * w / 0.5, l;
     for (i = 0; i < 2; i++) {
       f = m.F[i]; s = i ? 1 : -1; hx = p.x + s * side; hz = p.z;
       if (!stand) { // in the air or on your back: feet dangle
-        l = p.down > 0 ? [s * (FOOT + 0.05), h + 0.05 + (m.air && p.down < 0.2 ? 0 : 0.13 * kick(m.t * 3.4 + i * 0.5))] : [s * (FOOT - 0.01), h + (p.vy > 2 ? 0.13 : p.vy > -3 ? 0.03 : 0.1)]; q = out(o, l[0], l[1]); if (!m.air) { l = SQ.project(f.x, 0, f.z); f.d = dot(l.x, l.y + f.up * o.s); } swing(f.d, q[0], q[1], 330, 17, 0.75, dt); q = back(o, f.d.x, f.d.y); m.feet[i] = { x: clamp(q[0], -0.6, 0.6), y: clamp(q[1], h * 0.6, h + 0.26), r: s * 0.4 }; continue;
+        l = p.down > 0 ? [s * (FOOT + 0.05), h + 0.05 + (m.air && p.down < 0.2 ? 0 : 0.13 * kick(m.t * 3.4 + i * 0.5))] : p.sat ? [s * 0.2, h + 0.17] : [s * (FOOT - 0.01), h + (p.vy > 2 ? 0.13 : p.vy > -3 ? 0.03 : 0.1)]; q = out(o, l[0], l[1]); if (!m.air) { l = SQ.project(f.x, 0, f.z); f.d = dot(l.x, l.y + f.up * o.s); } swing(f.d, q[0], q[1], 330, 17, 0.75, dt); q = back(o, f.d.x, f.d.y); m.feet[i] = { x: clamp(q[0], -0.6, 0.6), y: clamp(q[1], h * 0.6, h + 0.26), r: p.sat ? 0 : s * 0.4 }; continue;
       }
       if (m.air) { f.x = clamp(f.d.x / o.s, hx - 0.15, hx + 0.15); f.z = hz; f.a = f.up = 0; }
       if (ice) { f.x += m.vx * 0.82 * dt - (p.mx || 0) * 1.5 * dt; f.z += m.vz * 0.82 * dt - (p.mz || 0) * 1.5 * dt; }
@@ -77,7 +81,7 @@
         if (d > (v > 0.4 ? 0.12 : 0.05) && !g.a && (d >= e || g.a)) { f.a = 0.001; f.T = T; f.fx = f.x; f.fz = f.z; }
       }
       dx = f.x - hx; dz = f.z - hz; d = Math.hypot(dx, dz); if (d > 0.42) { f.x = hx + dx * 0.42 / d; f.z = hz + dz * 0.42 / d; }           // knocked faster than anybody can step: dragged along
-      q = SQ.project(f.x, 0, f.z); q = back(o, q.x, q.y + f.up * o.s); m.feet[i] = { x: q[0], y: q[1] - 0.013, r: 0 };
+      q = SQ.project(f.x, p.y, f.z); q = back(o, q.x, q.y + f.up * o.s); m.feet[i] = { x: q[0], y: q[1] - 0.013, r: 0 };
       m.pump[i] = v > 0.3 ? clamp(((f.x - hx) * m.vx + (f.z - hz) * m.vz) / v / 0.2, -1, 1) : 0;
     }
     m.air = !stand;
@@ -87,10 +91,10 @@
     V.ps.forEach(function (p, n) {
       if (p.off) { p.m = null; return; } var o = SQ.outline(p), m = p.m || (p.m = fresh(p, o)), i, s, q, e, h = o.h / o.s, r = Math.min(1, dt * 25), jump = Math.hypot(p.x - m.X, p.z - m.Z) > 1.2; if (jump) { m = p.m = fresh(p, o); r = 0; }
       m.t += dt; m.vx += ((p.x - m.X) / dt - m.vx) * r; m.vz += ((p.z - m.Z) / dt - m.vz) * r; m.X = p.x; m.Z = p.z;
-      feet(p, o, m, dt, ice, function (v) { if (p.vj != null) p.vj += Math.min(2.6, v * 0.8); }); e = p.air || p.down > 0 || p.flat > 0 ? null : ears(p, V.ps, shot);
+      feet(p, o, m, dt, ice, function (v) { if (p.vj != null) p.vj += Math.min(2.6, v * 0.8); }); e = p.air || p.down > 0 || p.flat > 0 || p.tray || p.sat || p.tops || p.under ? null : ears(p, V.ps, shot);
       for (i = 0; i < 2; i++) {
         s = i ? 1 : -1; q = hand(p, o, s, m, m.t, V.ps, shot, e); var x = q[0], y = q[1], d = m.H[i], T = out(o, x, y); if (p.holds && s > 0) { d.x = d.tx = T[0]; d.y = d.ty = T[1]; d.vx = d.vy = 0; } else swing(d, T[0], T[1], 190, 13, 0.5, dt);
-        T = back(o, d.x, d.y); var ax = s * o.w / o.s * 0.9, ay = h * 0.18, l = Math.hypot(T[0] - ax, T[1] - ay), max = e && e.s === s ? 1.3 : 0.8; if (l > max) { T[0] = ax + (T[0] - ax) * max / l; T[1] = ay + (T[1] - ay) * max / l; q = out(o, T[0], T[1]); d.x = q[0]; d.y = q[1]; } m.hands[i] = { x: T[0], y: T[1], e: hand(p, o, s, m, m.t, V.ps, shot, e)[2], v: !!q[3] };
+        T = back(o, d.x, d.y); var ax = s * o.w / o.s * 0.9, ay = h * 0.18, l = Math.hypot(T[0] - ax, T[1] - ay), max = p.tray || p.under || e && e.s === s ? 1.3 : 0.8; if (l > max) { T[0] = ax + (T[0] - ax) * max / l; T[1] = ay + (T[1] - ay) * max / l; q = out(o, T[0], T[1]); d.x = q[0]; d.y = q[1]; } m.hands[i] = { x: T[0], y: T[1], e: hand(p, o, s, m, m.t, V.ps, shot, e)[2], v: !!q[3] };
       }
       // the head: hair and bows trail behind a point just above it; a hat has only its own weight
       q = out(o, 0, -h - 0.2); swing(m.top, q[0], q[1], 420, 15, 0.55, dt); q = back(o, m.top.x, m.top.y); m.hat.lean = clamp(q[0] * 3.4, -0.6, 0.6); m.hat.tall = 1 + clamp(-(q[1] + h + 0.2) * 3, -0.35, 0.6);
@@ -100,9 +104,9 @@
 
   // ------------------------------------------------------------------ one moment, from numbers alone
   function still(p, ps, shot) {
-    var o = SQ.outline(p), h = o.h / o.s, w = o.w / o.s, v = p.vx || 0, t = (p.i || 0) * 0.37 + (p.down || 0) * 1.7, m = { hands: [], feet: [], hat: { lift: 0, lean: clamp(-v * 0.09, -0.4, 0.4), tall: 1 } }, i, s, q, k, e = p.air || p.down > 0 || p.flat > 0 ? null : ears(p, ps, shot | 0), run = clamp(Math.abs(v) / 3, 0, 1);
+    var o = SQ.outline(p), h = o.h / o.s, w = o.w / o.s, v = p.vx || 0, t = (p.i || 0) * 0.37 + (p.down || 0) * 1.7, m = { hands: [], feet: [], hat: { lift: 0, lean: clamp(-v * 0.09, -0.4, 0.4), tall: 1 } }, i, s, q, k, e = p.air || p.down > 0 || p.flat > 0 || p.tray || p.sat || p.tops || p.under ? null : ears(p, ps, shot | 0), run = clamp(Math.abs(v) / 3, 0, 1);
     for (i = 0; i < 2; i++) { s = i ? 1 : -1; q = hand(p, o, s, null, t, ps, shot | 0, e); m.hands.push({ x: q[0] - (p.cheer ? 0 : clamp(v * 0.03, -0.1, 0.1)), y: q[1], e: q[2], v: !!q[3] });
-      if (p.air) m.feet.push({ x: s * FOOT, y: h + 0.08, r: s * 0.4 }); else if (p.down > 0) m.feet.push({ x: s * (FOOT + 0.05), y: h + 0.05 + 0.13 * kick(t * 3.4 + i * 0.5), r: s * 0.3 }); else { k = run * s * (v < 0 ? -1 : 1); m.feet.push({ x: s * FOOT * w / 0.5 + (v < 0 ? -1 : 1) * k * 0.2, y: h - 0.013 - (k < 0 ? 0.1 * -k : 0), r: 0 }); } }
+      if (p.air) m.feet.push({ x: s * FOOT, y: h + 0.08, r: s * 0.4 }); else if (p.sat) m.feet.push({ x: s * 0.2, y: h + 0.17, r: 0 }); else if (p.down > 0) m.feet.push({ x: s * (FOOT + 0.05), y: h + 0.05 + 0.13 * kick(t * 3.4 + i * 0.5), r: s * 0.3 }); else { k = run * s * (v < 0 ? -1 : 1); m.feet.push({ x: s * FOOT * w / 0.5 + (v < 0 ? -1 : 1) * k * 0.2, y: h - 0.013 - (k < 0 ? 0.1 * -k : 0), r: 0 }); } }
     // caught just after the head went away from under it
     k = SQ.F.flat - p.flat; if (p.flat > 0 && k < 0.42) { m.hat.lift = Math.max(0, 0.7 * Math.min(1, k / 0.08) - 5.5 * Math.max(0, k - 0.05) * Math.max(0, k - 0.05)); m.hat.lean = 0.2; m.hat.tall = 1.4; } if (p.air) { m.hat.lift = 0.09; m.hat.tall = 1.2; } if (p.lag) { m.hat.lift = Math.max(0, -p.lag * 0.1); m.hat.tall = 1 - p.lag * 0.15; } return m;
   }

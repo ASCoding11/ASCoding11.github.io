@@ -226,6 +226,14 @@ knee joint|leg joint
 hip joint|thigh joint
 spinal column|backbone|back bone
 ball and socket joint|socket joint
+knee|kne
+neck|nekc
+waist|waste|wast
+knuckles|nuckels|nukles
+thumb|thum
+foot|fut
+stomach|stumick|stomick
+eyelid|ilid
 
 [drop]
 chin to chest

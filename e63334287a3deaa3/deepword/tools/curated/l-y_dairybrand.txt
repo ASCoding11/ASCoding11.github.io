@@ -607,6 +607,15 @@ tropical cheese|tropical
 lactaid|lactade|lactaid milk|lactose free lactaid
 Coffee mate|coffeemate|coffee-mate|nestle coffee mate
 Fage|fage yogurt|fage greek yogurt
+chobani|chobonni|shobani
+yoplait|yoplate|yoplet
+kraft|kraf
+fairlife|farelife
+great value|great val
+oikos|oykus
+silk|silck|slik
+oatly|otly|oatlee|oaty
+daisy|daisie|dasy
 
 [drop]
 dairy queen

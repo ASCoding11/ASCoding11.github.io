@@ -122,3 +122,13 @@ gabon|gaboon|gabbon
 cameroon|kamerun
 bahamas|bahama islands
 gambia|gambya|gambai
+canada|kanada
+australia|ostralia|austrila
+india|endia
+kenya|cenya
+singapore|cingapore
+fiji|feeji
+uganda|yuganda
+cyprus|syprus
+zambia|sambia
+belize|baleze

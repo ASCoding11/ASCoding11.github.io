@@ -20,6 +20,13 @@ export default {
   toSave: async t => { await heap(t); await score(t, 7000); await end(t); }, saves: ['melon-merge:best'], saved: () => localStorage['melon-merge:best'],
 
   rules: {
+    'the line that says how to drop shows whole, in English and Spanish': async t => {
+      for (const lang of ['en', 'es']) {
+        await t.eval(l => localStorage.setItem('lang:v1', l), lang); await t.load(true); await t.press('#play'); await t.run(300);
+        const h = await t.eval(() => { const e = document.querySelector('#hint'), b = e.getBoundingClientRect(); return { text: e.textContent, cut: e.scrollWidth - e.clientWidth, off: Math.round(Math.max(-b.left, b.right - innerWidth)) }; });
+        t.check(/soltar$/.test(h.text) === (lang === 'es') && /drop$/.test(h.text) === (lang === 'en'), `the hint in “${lang}”: ${h.text}`); t.check(h.cut <= 0 && h.off <= 0, `“${h.text}” is cut off by ${h.cut} px, ${h.off} px past the screen`);
+      }
+    },
     'two alike join into the next one, and score': async t => {
       await t.press('#play'); await drop(t, 200, 1); await t.run(1500); await drop(t, 200, 2); await t.run(1500); t.same(await t.eval(() => [__mm.G.sim.score, __mm.G.sim.count()]), [0, 2], 'score and fruit after two that differ');
       await drop(t, 60, 1); await t.run(1200); await t.eval(() => { const S = __mm.G.sim, [a, b] = S.bodies; a.x = 100; b.x = 420; a.vx = b.vx = S.bodies[2].vx = 0; S.bodies[2].x = 134.5; }); await t.run(1000);
@@ -38,16 +45,21 @@ export default {
     'the best is still there after Start over': async t => {
       await t.press('#play'); await drop(t, 200); await score(t, 500); await t.eval(() => __clk.away(true)); await t.run(500); await t.eval(() => __clk.away(false)); await t.run(200); t.same(await t.eval(() => localStorage['melon-merge:best']), '500', 'the best saved when the player leaves the app at 500');
       await t.press('#resume'); await t.press('#bRestart'); await t.press('#confirmYes'); await heap(t); await score(t, 20); await end(t); await t.load(true); t.same(await t.text('#bestStart'), '500', 'the best after a game of 500 and one of 20');
+      await t.press('#play'); await drop(t, 200); await score(t, 900); await t.eval(() => { const S = window.BackRoomStats || (window.BackRoomStats = {}); window.__sent = []; S.max = (k, v) => __sent.push([k, v]); }); await t.press('#bRestart'); await t.press('#confirmYes'); t.same(await t.eval(() => __sent), [['score', 900]], 'what the leaderboard gets from starting over at 900');
+      await heap(t); await score(t, 70); await end(t); await t.eval(() => __clk.away(true)); await t.run(300); await t.eval(() => __clk.away(false)); await t.run(100); await t.press('#again'); t.same(await t.eval(() => __sent.slice(1)), [['score', 70]], 'what it gets from a game that ended, then a look away and a new one'); await t.load(true); t.same(await t.text('#bestStart'), '900', 'the best after starting over at 900 without leaving the app');
     },
   },
-  known: [{ test: 'the best is still there after Start over', has: 'the best after a game of 500 and one of 20', bug: 'Start over forgets the best of the game it ends, and the next game writes a lower one over it' }],
   breaks: [
+    { name: 'the hint is held to one line', find: 'text-align:center;text-wrap:balance;pointer-events:none;', put: 'white-space:nowrap;overflow:hidden;pointer-events:none;', test: 'the line that says how to drop shows whole, in English and Spanish', size: 'phone' },
     { name: 'joining gives nothing', find: 'S.score+=SCORES[k+1];', put: '', test: 'two alike join into the next one, and score' },
     { name: 'any two fruit join', find: 'if(S.noMerge||A.stage!==B.stage)continue;', put: '', test: 'two alike join into the next one, and score' },
     { name: 'watermelons do not burst', find: 'if(k>=11){', put: 'if(k>=11)return null;if(k>=12){', test: 'two watermelons burst for 200' },
     { name: 'the red line does nothing', find: 'if(mo>=OVER_LIMIT-1e-9&&!S.over)', put: 'if(false)', test: 'a heap over the red line ends it, and only a better score is kept' },
     { name: 'over the line for a moment ends it', find: 'OVER_LIMIT=1.5', put: 'OVER_LIMIT=.3', test: 'a heap over the red line ends it, and only a better score is kept' },
-    { name: 'a worse score is written as the best', find: 'if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}store', put: '{G.best=G.sim.score;G.newBest=true}store', test: 'a heap over the red line ends it, and only a better score is kept' },
+    { name: 'a worse score is written as the best', find: 'if(G.sim.score>G.best){G.best=G.sim.score;G.newBest=true}if(G.best>kept)store', put: '{G.best=G.sim.score;G.newBest=true}store', test: 'a heap over the red line ends it, and only a better score is kept' },
+    { name: 'the leaderboard never hears of it', find: "BackRoomStats.max('score',G.sim.score)", put: '0', test: 'the best is still there after Start over' },
+    { name: 'a finished score is sent again', find: 'if(G.sim.score>G.sent)', put: 'if(G.sim.score>0)', test: 'the best is still there after Start over' },
+    { name: 'Start over forgets the best', find: 'saveBest();   // Start over ends a jar too', put: '', test: 'the best is still there after Start over' },
     { name: 'the pause does not stop the fruit', find: "if(G.state==='active')setState('paused');\n", put: "if(G.state==='active'){setState('paused');const go=setInterval(()=>G.state==='paused'?G.sim.step():clearInterval(go),8)}\n" },
     { name: 'letting go drops nothing', find: "if(G.state!=='active')return;\n  G.aimX=clampAim(toWorldX(e.clientX),G.cur||1);\n  tryDrop();", put: '', size: 'phone' },
   ],

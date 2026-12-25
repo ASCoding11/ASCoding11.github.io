@@ -22,7 +22,6 @@ cricket
 flag football
 netball
 handball
-NASCAR
 cycling
 motocross
 triathlon
@@ -34,7 +33,11 @@ australian rules football
 beach volleyball
 ultimate frisbee
 bmx racing
+Alpine skiing
 --- 30
+dodgeball
+rugby union
+MotoGP
 
 [gem]
 hurling
@@ -59,7 +62,6 @@ Wiffle ball
 Stickball
 Kickball
 Punchball
-Vigoro cricket
 Test cricket
 Odi cricket
 Rugby football
@@ -73,25 +75,16 @@ Street hockey
 Ball hockey
 Inline hockey
 Pond hockey
-Bandy hockey
-Ice sledge hockey
 Para ice hockey
 Rink hockey
-Roller derby jammer
-Quad hockey
+Quad hockey|quad roller hockey
 Polo
-Water polo junior
-Bicycle polo
-Bike polo
+Bicycle polo|bike polo
 Elephant polo
-Canoe polo junior
 Polocrosse
 Barrel racing
-Motorcycle speedway
-Motocross racing
 Enduro
 Bmx freestyle
-Bmx
 Mountain bike racing
 Gravel racing
 Gravel cycling
@@ -104,15 +97,13 @@ Scratch race
 Omnium
 Elimination race
 Marathon
-Ironman
-Ironman triathlon
+Ironman|ironman triathlon
 Half ironman
 Aquathlon
 Aquabike
 Modern pentathlon
 Pentathlon
 Decathlon
-Heptathlon junior
 Shot put
 Racewalking|race walking
 Sprinting
@@ -132,7 +123,7 @@ Hyrox
 Crossfit games
 Ski jumping
 Nordic combined
-Alpine skiing
+Alpine skiing|ski racing
 Downhill skiing
 Freestyle skiing
 Moguls
@@ -152,9 +143,7 @@ Throwball
 Lacrosse sixes
 Intercrosse
 Gaelic games
-Hurling camogie
 Ladies football
-Rounders gaelic
 Aussie rules
 Afl
 Indoor soccer
@@ -166,8 +155,6 @@ Walking basketball
 Walking rugby
 Seniors softball
 Mixed netball
-Fastnet
-Fast5
 Wheelchair netball
 Wheelchair volleyball
 Wheelchair hockey
@@ -180,13 +167,11 @@ Para alpine skiing
 Para snowboard
 Para nordic skiing
 Para canoe
-Ringette junior
 Underwater polo
 Octopush
-Kayak polo
 Paddle racing
 Stand up paddle racing
-Sled dog racing
+Sled dog racing|dog sledding
 Mushing
 Skijoring
 Bikejoring
@@ -194,25 +179,19 @@ Canicross
 Endurance riding
 Rodeo
 Bull riding
-Bronc riding
+Bronc riding|saddle bronc
 Roping
 Calf roping
 Team roping
 Steer wrestling
 Goat tying
 Bareback riding
-Saddle bronc
 Ultimate
-Bossaball beach
-Pesapallo finnish baseball
 Cricket sevens
 Sixes cricket
-Hundred cricket
-The hundred
+The hundred|hundred cricket
 Quadball
-Muggle quidditch
 Hockey nines
-Indoor field hockey
 Hockey5s
 Roller skiing
 Skateboarding
@@ -220,7 +199,6 @@ Speed climbing
 Sport climbing
 Bouldering
 Lead climbing
-Gymnastics team
 Athletics
 Track and field
 Indoor track
@@ -295,7 +273,6 @@ Speed skating team pursuit
 Short track 500 metres
 Road race
 Road racing
-Individual time trial
 Team time trial
 Gran fondo
 Sportive
@@ -312,11 +289,10 @@ Endurocross
 Atv racing|quad racing
 Snocross
 Snowmobile racing
-Motocross des nations
-Canoe sprint
-Kayak sprint
+Canoe sprint|canoeing
+Kayak sprint|kayaking
 Wildwater canoeing
-Artistic gymnastics
+Artistic gymnastics|gymnastics|gymnastics team
 Gridiron football
 Association football
 Footy
@@ -325,14 +301,9 @@ Rugby league nines
 Sevens
 Seven a side rugby
 Fifteens rugby
-Women's rugby|womens rugby
 Women's soccer
-Women's basketball|womens basketball
 Women's hockey
-Women's volleyball
 Men's lacrosse
-Girls lacrosse
-Boys lacrosse
 College hockey
 Junior hockey
 Youth hockey
@@ -356,11 +327,7 @@ Varsity basketball
 Varsity soccer
 Jv basketball
 Unihockey
-Innebandy
 Baseball5
-Tee ball softball
-Fastpitch
-Slowpitch
 Co ed softball
 Church league softball
 Women's cricket
@@ -370,7 +337,6 @@ Odi
 Indoor soccer league
 Five a side
 Six a side
-Seven a side soccer
 Small sided football
 Mini soccer
 Mini basketball
@@ -378,17 +344,12 @@ Mini volleyball
 Kids soccer
 Kids basketball
 Ball hockey league
-Inline roller hockey
 Sledge hockey
 Wheelchair floorball
-Blind soccer
 Partially sighted football
 Deaf rugby
 Mixed ability rugby
-Touch tag
 Tag football
-Flag football women
-Netball nets
 Deaf netball
 Junior netball
 Ladies hurling
@@ -396,12 +357,84 @@ Wheelchair hurling
 Shinty hurling
 Hurling sevens
 Gaelic football sevens
-Water polo women
 Beach water polo
 Inner tube water polo
 Swim polo
 Inline speed skating
-Roller derby women
 Junior roller derby
 Speed skating marathon
-Ice speed skating
+Show jumping
+Paintball
+Table tennis|ping pong
+motocross|motocross racing|dirt bike racing
+canoe polo|kayak polo
+floorball|innebandy
+speedway|motorcycle speedway|speedway bikes
+Indoor hockey|indoor field hockey
+blind football|blind soccer
+Slowpitch Softball|slowpitch|slow pitch
+Fastpitch Softball|fastpitch|fast pitch
+obstacle course racing|obstacle racing|obstacle course
+Rink bandy|bandy rink
+sled hockey|ice sledge hockey
+quidditch|muggle quidditch
+speed skating|ice speed skating
+roller hockey|inline roller hockey
+Seven a side football|seven a side soccer
+flag football|womens flag football
+roller derby|womens roller derby
+water polo|womens water polo
+soccer|womens football|womens soccer|premier league|mls|footie
+hockey|womens ice hockey|womens hockey
+cricket|womens cricket
+rugby|womens rugby
+basketball|womens basketball|nba|wnba
+volleyball|womens volleyball
+lacrosse|girls lacrosse|boys lacrosse
+bmx racing|bmx
+Time Trial Cycling|individual time trial|time trial
+Fast5 Netball|fast5
+cycling|tour de france|bicycle racing
+football|nfl
+baseball|mlb
+5K Running|5k|5k run|5k race
+10K Running|10k|10k run|10k race
+gaelic football|gaelic|gaa
+track|sprints
+hockey|hockie
+rugby|rugbie
+track|trak
+futsal|futsle
+soccer|futball
+dodgeball|dogeball
+rugby|rgby
+cricket|kricket
+ultimate frisbee|frisby
+
+[drop]
+super gt
+eco marathon
+speedrunning
+flat racing
+harness racing
+mob football
+royal shrovetide football
+cornish hurling
+harrow football
+winchester college football
+trobriand cricket
+donkey basketball
+trampoline dodgeball
+ocean rowing
+venetian rowing
+whaleboat rowing
+snow surfing
+ice surfing
+land windsurfing
+salburun
+speedway bikes
+obstacle racing
+bandy rink
+womens football
+womens ice hockey
+womens cricket

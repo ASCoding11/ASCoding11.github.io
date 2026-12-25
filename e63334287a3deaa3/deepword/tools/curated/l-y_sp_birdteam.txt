@@ -263,3 +263,23 @@ New Haven Nighthawks|nighthawks
 Saint Louis Cardinals|stl cardinals
 Seattle Seahawks|sea hawks|seahawks seattle
 Newcastle Magpies|newcastle
+Philadelphia Eagles|eagals
+Toronto Blue Jays|jays
+Baltimore Orioles|orielos|orioals|oriels|orielles
+Pittsburgh Penguins|pens|pittsburgh pens
+Anaheim Ducks|anaheim mighty ducks
+New Orleans Pelicans|pels
+Oregon Ducks|university of oregon
+Kansas Jayhawks|ku jayhawks|university of kansas|rock chalk jayhawk
+Iowa Hawkeyes|iowa hawks|university of iowa
+Louisville Cardinals|louisville cards
+Boston College Eagles|bc eagles|boston eagles
+South Carolina Gamecocks|usc gamecocks|carolina gamecocks
+Temple Owls|temple university|temple university owls
+Rice Owls|rice university|rice university owls
+Florida Atlantic Owls|florida atlantic|florida atlantic university
+Georgia Southern Eagles|georgia southern|ga southern eagles|georgia southern university
+Air Force Falcons|air force academy|usaf falcons
+Delaware Fightin' Blue Hens|blue hens|fightin blue hens|fighting blue hens|bluehens|blue hen
+Brighton Seagulls|brighton and hove albion|brighton hove albion
+Norwich Canaries|canarys

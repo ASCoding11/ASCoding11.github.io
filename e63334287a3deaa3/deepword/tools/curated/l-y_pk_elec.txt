@@ -158,3 +158,12 @@ Metagross|metagros
 Magneton|magniton
 Jirachi|girachi
 Rotom|roto
+Pikachu|pikachoo|peekachu
+Raichu|rychu
+Gengar|jengar
+Mewtwo|muetwo
+Mew|mue
+Zapdos|sapdos
+Magnemite|magnemight
+Pichu|peachu|peechu
+Espeon|espian

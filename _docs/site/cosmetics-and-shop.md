@@ -538,12 +538,12 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   and `entitlements/{id}`, and there must be NO wide rule such as `match /{document=**} { allow read, write: if … }`
   or a test-mode `request.time < …` rule (Firestore allows a request when ANY rule allows it, so a wide rule opens
   these too: a player could then write their own balance). The same goes for the other collections only the server
-  uses: `prices`, `prices_log`, `marketListings`, `marketOffers`, `marketPhotos`, `marketReports` and
-  `marketSellers`. If there is a wide rule, adding `if false` blocks does nothing (checked in the Firestore
+  uses: `prices`, `prices_log`, `marketListings`, `marketOffers`, `marketPhotos`, `marketReports`,
+  `marketSellers` and `marketMeta`. If there is a wide rule, adding `if false` blocks does nothing (checked in the Firestore
   emulator); replace the wide rule itself with this, putting its old condition where it says OLD CONDITION, and
   every other collection keeps working as before: `function serverOnly(c) { return c in ['wallets', 'ledger',
   'orders', 'entitlements', 'prices', 'prices_log', 'marketListings', 'marketOffers', 'marketPhotos',
-  'marketReports', 'marketSellers']; } match /{col}/{rest=**} { allow read, write: if !serverOnly(col) && (OLD
+  'marketReports', 'marketSellers', 'marketMeta']; } match /{col}/{rest=**} { allow read, write: if !serverOnly(col) && (OLD
   CONDITION); }`. 3c. Cloudflare (optional, recommended): Security → WAF → Rate limiting rules, one rule for paths
   starting `/api/` (for example 60 requests per 10 seconds per IP, block for 10 seconds); the server's own limits
   are per player and per instance, and this one covers floods before they reach Firestore. 4. Check it worked:

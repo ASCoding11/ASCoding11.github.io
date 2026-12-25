@@ -35,6 +35,16 @@ sunburn
 broken toe
 broken foot
 --- 30
+dislocated finger
+head injury
+broken hand
+dehydration
+back strain
+torn muscle
+fracture
+stitches
+whiplash
+torn rotator cuff
 
 [gem]
 golfer's elbow
@@ -65,7 +75,7 @@ Broken kneecap|fractured kneecap|cracked kneecap|broken patella|fractured patell
 Broken shin bone|fractured shin bone|cracked shin bone|broken tibia|fractured tibia|cracked tibia|broken shin|fractured shin|cracked shin
 Broken fibula|fractured fibula|cracked fibula
 Broken ankle|fractured ankle|cracked ankle
-Broken heel|fractured heel|cracked heel
+Broken heel|fractured heel|cracked heel|calcaneal fracture
 Broken foot|fractured foot|cracked foot
 Broken toe|fractured toe|cracked toe
 Broken big toe|fractured big toe|cracked big toe
@@ -119,12 +129,12 @@ Pulled hamstring|hamstring strain|strained hamstring
 Pulled groin|strained groin
 Pulled calf|strained calf
 Pulled quad|quad strain|strained quad
-Pulled hip flexor|strained hip flexor
+Pulled hip flexor|strained hip flexor|hip flexor
 Pulled back|strained back
 Pulled lower back|lower back strain|strained lower back
 Pulled neck|strained neck
 Pulled shoulder|shoulder strain|strained shoulder
-Pulled abdominal muscle|abdominal muscle strain|strained abdominal muscle
+Pulled abdominal muscle|abdominal muscle strain|strained abdominal muscle|pulled abdominal|pulled ab
 Pulled oblique|oblique strain|strained oblique
 Pulled chest muscle|chest muscle strain|strained chest muscle
 Pulled pec|pec strain|strained pec
@@ -160,12 +170,12 @@ Torn pec|pec tear
 Torn tricep|tricep tear
 Torn quad|quad tear
 Torn calf|calf tear
-Torn groin muscle|groin muscle tear
+Torn groin muscle|groin muscle tear|groin tear
 Torn cartilage|cartilage tear
 Torn knee cartilage|knee cartilage tear
-Torn ankle ligament|ankle ligament tear
+Torn ankle ligament|ankle ligament tear|torn ankle
 Torn tendon|tendon tear
-Torn muscle|muscle tear
+Torn muscle|muscle tear|ripped muscle
 Torn plantar fascia|plantar fascia tear
 Torn patellar tendon|patellar tendon tear
 Torn quad tendon|quad tendon tear
@@ -182,11 +192,10 @@ Torn chest muscle|chest muscle tear
 Torn adductor|adductor tear
 Torn shoulder ligament|shoulder ligament tear
 Torn elbow ligament|elbow ligament tear
-Torn knee ligament|knee ligament tear
+Torn knee ligament|knee ligament tear|torn knee
 Torn ac joint|ac joint tear
 Torn calf muscle|calf muscle tear
 Torn shoulder capsule|shoulder capsule tear
-Ruptured achilles|achilles rupture
 Dislocated shoulder|shoulder dislocation
 Dislocated knee|knee dislocation
 Dislocated elbow|elbow dislocation
@@ -203,7 +212,6 @@ Dislocated rib|rib dislocation
 Dislocated pinky finger|pinky finger dislocation
 Dislocated big toe|big toe dislocation
 Dislocated ac joint|ac joint dislocation
-Dislocated patella|patella dislocation
 Dislocated knuckle|knuckle dislocation
 Dislocated sternoclavicular joint|sternoclavicular joint dislocation
 Bruised knee
@@ -234,7 +242,6 @@ Bruised collarbone
 Bruised cheekbone
 Bruised jaw
 Bruised spine
-Bruised hip bone
 Bruised kneecap
 Bruised toenail
 Bruised fingernail
@@ -298,7 +305,7 @@ Cut finger|gashed finger
 Cut knee|gashed knee
 Cut leg|gashed leg
 Cut shin|gashed shin
-Cut head|gashed head
+Cut head|gashed head|cut on the head
 Cut face|gashed face
 Cut ear|gashed ear
 Cut nose|gashed nose
@@ -325,7 +332,7 @@ Swollen ear
 Swollen nose
 Swollen cheek
 Swollen hip
-Twisted knee|tweaked knee
+Twisted knee|tweaked knee|twisted nee
 Twisted ankle|tweaked ankle
 Twisted back|tweaked back
 Twisted neck|tweaked neck
@@ -354,7 +361,6 @@ Trimalleolar fracture
 Bimalleolar fracture
 Scaphoid fracture
 Orbital fracture|orbital blowout fracture|blowout fracture
-Nasal fracture
 Skull fracture
 Depressed skull fracture
 Stress reaction
@@ -393,7 +399,6 @@ Water on the knee|knee effusion
 Housemaid's knee|prepatellar bursitis
 Unhappy triad
 Osteochondritis dissecans
-Medial tibial stress syndrome
 Exertional compartment syndrome
 Ankle impingement|footballer's ankle
 Os trigonum syndrome
@@ -420,7 +425,7 @@ Perforated eardrum|ruptured eardrum|burst eardrum
 Surfer's ear
 Detached retina|retinal detachment
 Hyphema
-Eye poke|poked eye
+Eye poke|poked eye|poked in the eye|finger in the eye
 Mat burn
 Heat exhaustion
 Heat cramps
@@ -437,8 +442,8 @@ Epidural hematoma
 Gash
 Laceration
 Fat lip
-Knocked out tooth|knocked-out tooth|lost tooth
-Broken tooth|cracked tooth
+Knocked out tooth|knocked-out tooth|lost tooth|missing tooth|losing a tooth|tooth knocked out|lost a tooth
+Broken tooth|cracked tooth|broken teeth
 TMJ injury|jaw joint injury
 Burner
 Spinal cord injury
@@ -493,7 +498,6 @@ Stingray sting
 Sea urchin sting
 Coral cut|reef cut
 Snake bite
-Ligament tear
 Tendon rupture|ruptured tendon
 Cartilage damage
 Back spasm
@@ -512,8 +516,6 @@ Breaststroker's knee|swimmer's knee
 Dancer's fracture
 Handlebar palsy|cyclist's palsy
 Surfer's myelopathy
-Baseball finger
-Wrestler's ear
 Rugby finger
 Skier's knee
 Biker's knee
@@ -524,24 +526,24 @@ Elbow tendonitis
 Shoulder tendonitis
 Knee tendonitis
 Wrist injury
-Neck injury
+Neck injury|hurt neck
 Back injury
-Shoulder injury
+Shoulder injury|hurt shoulder|shoulder|bad shoulder
 Hip injury
 Groin injury
 Hamstring injury
-Hand injury
-Finger injury
-Toe injury
+Hand injury|hurt hand
+Finger injury|hurt finger
+Toe injury|hurt toe
 Eye injury
-Face injury|facial injury
+Face injury|facial injury|nose injury|hurt nose
 Mouth injury
 Tooth injury|dental injury
 Chest injury
 Rib injury
 Spine injury|spinal injury
-Leg injury
-Arm injury
+Leg injury|hurt leg|leg
+Arm injury|hurt arm|arm
 Thumb injury
 Calf injury
 Thigh injury
@@ -557,9 +559,6 @@ Repetitive strain injury
 Knee bursitis
 Shoulder bursitis
 Heel bursitis
-Calcaneal fracture
-Lateral epicondylitis
-Medial epicondylitis
 Ulnar nerve injury
 Cubital tunnel syndrome
 Thoracic outlet syndrome
@@ -582,24 +581,20 @@ Sore neck
 Sore hamstring
 Delayed onset muscle soreness|doms
 Muscle fatigue
-Fainting|passed out
-Knocked out|knockout
+Fainting|passed out|passing out|blackout|dizziness|dizzy
+Knocked out|knockout|unconscious|getting knocked out
 Ringing ears
-Whiplash injury
 Bloody lip
-Cut on the head|head cut
 Busted lip
 Split eyebrow
 Cut over the eye
 Ripped toenail|torn toenail
 Lost toenail|toenail falling off
 Bone bruise|bruised bone
-Bone fracture
 Broken bone
 Ruptured bicep
 Ruptured patellar tendon
 Ruptured quad tendon
-Pulled abdominal
 Hand cramp
 Foot cramp
 Leg cramp
@@ -613,16 +608,75 @@ Foot blister
 Corn
 Fingernail injury
 Broken nail
-Torn hip flexor
-Hip flexor tear
+Torn hip flexor|hip flexor tear
 Avulsed tooth
 Bitten cheek
 Turf rash
 Clay burn
 Slide burn
-Elbow hyperextension
-Knee hyperextension
 Puck bruise
-Heat illness
+Heat illness|heat sickness
 Cold injury
 Trench foot
+Growing pains
+Burn|floor burn
+Scratch|scratches|scratched
+torn achilles|achilles tear|ruptured achilles|achilles rupture
+tommy john injury|tommy john
+wind knocked out|winded|wind knocked out of you
+dislocated knee|dislocated patella|kneecap
+broken collarbone|collarbone
+fracture|bone fracture|bone break|broken bones
+sore muscles|muscle soreness|sore
+ankle injury|hurt ankle|ankle|bad ankle
+knee injury|hurt knee|bad knee|knee
+foot injury|hurt foot
+head injury|hit in the head|hit on the head|ball to the head
+hyperextended elbow|elbow hyperextension
+hyperextended knee|knee hyperextension
+whiplash|whiplash injury
+tennis elbow|lateral epicondylitis
+golfer's elbow|medial epicondylitis
+shin splints|medial tibial stress syndrome
+mallet finger|baseball finger
+cauliflower ear|wrestlers ear
+broken nose|nasal fracture
+torn acl|ligament tear
+sever's disease|severs
+Sprain|a sprain|sprains|sprained joint|sprane
+Loose tooth|wobbly tooth
+Sprained hand
+Bone chip|bone chips
+Asthma attack
+Heart attack
+Bloody knee
+Scab|scabs
+wrist injury|hurt wrist|wrist|bad wrist
+back strain|hurt back|bad back|back
+broken finger|broken pinky|broken pinkie|finger fracture
+broken finger|stubbed finger
+pulled muscle|muscle pull|strained muscle|strain|a strain|muscle strains
+cramp|muscle cramp|muscle cramps
+bruise|bruising|black and blue|bumps and bruises
+scraped knee|deep cut|bleeding|blood|cuts and scrapes
+scraped knee|knee scrape
+pulled hamstring|hamstring pull|hamstring tear
+broken ankle|ankle fracture
+broken foot|foot fracture
+broken leg|leg fracture|leg break
+broken arm|arm fracture
+broken wrist|wrist fracture
+broken toe|toe fracture
+broken rib|rib fracture
+broken hip|hip fracture
+torn rotator cuff|torn shoulder
+dislocated shoulder|out of place shoulder|popped shoulder|shoulder out of socket|shoulder popped out
+dislocated knee|knee out|popped knee|knee popped out
+broken wrist|rolled wrist
+sprained ankle|ankle twist|sprained leg
+torn acl|acl tare
+stitches|stiches
+torn achilles|achillies tear
+bruised ribs|brusied rib
+torn rotator cuff|rotater cuff|rotary cup|torn rotary cup
+hip pointer|bruised hip bone

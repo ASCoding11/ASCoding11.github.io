@@ -43,3 +43,136 @@ Warwick Davis
 Dev Patel
 Audrey Hepburn
 Alec Guinness
+
+[drop]
+alfred hitchcock
+salman khan
+michael douglas
+david attenborough
+robbie williams
+brian may
+joe cocker
+john cale
+susan boyle
+john le carre
+alicia vikander
+jhumpa lahiri
+norman foster
+philip reeve
+alan parker
+chris rea
+post malone
+alsou
+karl malden
+jim clark
+mia
+irvine welsh
+simon cowell
+clive barker
+sandie shaw
+stella mccartney
+maya hawke
+peter greenaway
+tony richardson
+princess beatrice of york
+stephen frears
+anoushka shankar
+lennox lewis
+mike leigh
+sean lennon
+julian lennon
+elisabeth schwarzkopf
+lee child
+jonny greenwood
+jerry oconnell
+matthew vaughn
+uri geller
+zara tindall
+david heyman
+jacqueline wilson
+adam clayton
+michael apted
+edgar wright
+thomas arne
+sharon osbourne
+tanita tikaram
+alessandro nivola
+oona oneill
+lita ford
+michael cacoyannis
+john collier
+michael anderson
+katie price
+george tabori
+j lee thompson
+boris grebenshchikov
+christopher hampton
+tiwa savage
+rob morrow
+jimmy white
+bryn terfel
+martin parr
+chris norman
+robert bolt
+alan lee
+alfred pennyworth
+david storey
+derek jarman
+midge ure
+paul young
+anthony asquith
+simon kinberg
+elinor glyn
+bob fitzsimmons
+michael radford
+eric ambler
+acker bilk
+declan galbraith
+mike figgis
+jack clayton
+alan white
+anohni
+lou doillon
+bianca jagger
+simon west
+robert stevenson
+len blavatnik
+rob delaney
+david wilkie
+ashly burch
+john farnham
+michael wood
+yasmine hamdan
+gary paffett
+colin ferguson
+charles jarrott
+jeremy wade
+gerald scarfe
+john dankworth
+andrew v mclaglen
+andy bell
+anthony dod mantle
+peter hall
+luna blaise
+martin bashir
+david hare
+america olivo
+cathy dennis
+nicola roberts
+kenneth tynan
+stephen kinnock
+fortune gordien
+andrew davies
+kenneth macmillan
+kelly jones
+michael caton jones
+robert w paul
+kamaliya
+carl mayer
+gwyneth jones
+asif kapadia
+bisola aiyeola
+keean johnson
+
+[add]
+Theo James
