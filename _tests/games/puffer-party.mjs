@@ -78,10 +78,11 @@ export default {
       a.need(await both(20000, async () => await a.eval(() => __pf.G.scene === 'over') && await b.eval(() => __pf.G.scene === 'over')), 'the match did not end with one left'); a.same([await a.text('#oTitle'), await b.text('#oTitle'), await a.eval(() => localStorage['pufferparty:wins'])], ['You win!', 'tester01 wins!', '1'], 'the results in the two windows, and the win saved');
     },
   },
-  known: [{ test: 'alone, How to play stops the fuse', has: 'the fuse burns on', bug: 'alone against bots there is no pause: the fuse burns on while How to play is open' }],
   breaks: [
     { name: 'the same answer counts again', find: 'o.used.push(e.n);', put: '', test: 'a new answer that fits passes the puffer on, others do not' },
     { name: 'answers are not counted', find: "store.set('answers',", put: "store.set('answerz',", test: 'a new answer that fits passes the puffer on, others do not' },
+    { name: 'How to play does not stop the fuse', find: "if(Net.solo&&G.scene==='game'){holdAt=Net.now();", put: "if(false){", test: 'alone, How to play stops the fuse' },
+    { name: 'the fuse loses the time How to play was open', find: 'holdAt=0;shiftSolo(Net.now()-from)', put: 'holdAt=0', test: 'alone, How to play stops the fuse' },
     { name: 'the fuse never gets shorter', find: 'start-FUSE_STEP*rs.ra', put: 'start', test: 'the time gets shorter with every answer' },
     { name: 'a pop costs nothing', find: 'o.lv[u]=left?0:Math.max(0,(o.lv[u]|0)-1);', put: '', test: 'out of time costs a life, and the last life loses' },
     { name: 'the winner is not found', find: 'if(alive.length===1)win=alive[0];', put: 'if(alive.length===1)win=null;', test: 'the last one left wins' },

@@ -60,6 +60,9 @@ export default {
     },
     'undo in the builder takes back a change of the look too': async t => {
       const look = () => t.eval(() => __rl.ED.track.theme | 0); await own(t); await t.press('#mineList .btn:nth-of-type(2)'); const was = await look(); await t.page.selectOption('#edTheme', '1'); t.same(await look(), 1, 'the look after picking another one'); await t.press('#edUndo'); t.same(await look(), was, 'the look of the track after one undo');
+      const all = () => t.eval(() => [__rl.ED.track.theme | 0, __rl.ED.track.pieces.length, +document.querySelector('#edTheme').value]), first = await all();
+      await t.press('#edRedo'); t.same(await all(), [1, first[1], 1], 'look, pieces and the picked look after redo');
+      await t.press('#edUndo'); t.same(await all(), first, 'look, pieces and the picked look after a second undo');
     },
     'the car, its paint and your settings are kept': async t => {
       const now = () => t.eval(() => [JSON.parse(localStorage['rampline:garage'] || '{}'), JSON.parse(localStorage['rampline:set'] || '{}')]).then(([g, s]) => [g.car, g.col, g.pat, g.name, s.cam, s.ghost]), on = () => t.eval(() => ['#cars', '#swatches', '#garageBox .seg', '#camSeg', '#ghostSeg'].map(q => [...document.querySelectorAll(q + ' button')].slice(0, 8).findIndex(b => b.getAttribute('aria-pressed') === 'true')));
@@ -67,7 +70,6 @@ export default {
       t.same(await now(), [2, 4, 1, 'Zed', 1, 0], 'car, paint, pattern, name, camera and ghost that are kept'); t.same(await on(), [2, 4, 1, 1, 1], 'what is picked on the menu'); t.same(await t.eval(() => document.querySelector('#garageBox .nm').value), 'Zed', 'the name in the garage');
     },
   },
-  known: [{ test: 'undo in the builder takes back a change of the look too', has: 'the look of the track after one undo', bug: 'undo in the builder does nothing after you change the look of a track' }],
   breaks: [
     { name: 'the best is not saved', find: 'save.pb[key]=e;saveNow();', put: 'save.pb[key]=e;', test: 'a clean finish gives its time and the medals it earned' },
     { name: 'every medal is given', find: "if(best<=tt)div.className='got'", put: "div.className='got'", test: 'a clean finish gives its time and the medals it earned' },

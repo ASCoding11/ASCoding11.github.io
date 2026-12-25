@@ -117,6 +117,21 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.75', title: 'Puffer Party: How to play stops the fuse', kind: 'fix',
+     tags: ['Puffer Party'], items: [
+      'Playing the bots on your own? Open How to play in the middle of a turn and the fuse waits. Close it and you have just as much time left as before.']},
+    {date: '2026-12-25', version: '2.233.74', title: 'Lokop: How to play no longer freezes the duel', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.']},
+    {date: '2026-12-25', version: '2.233.73', title: 'Rampline: undo brings back the old look', kind: 'fix',
+     tags: ['Rampline'], items: [
+      'Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place']},
+    {date: '2026-12-25', version: '2.233.72', title: 'Putt Putt: no more stuck turns', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it\'s their turn']},
+    {date: '2026-12-25', version: '2.233.71', title: 'Golf Tour speaks Spanish', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.']},
     {date: '2026-12-25', version: '2.233.70', title: 'Deepword: 830 more everyday answers count', kind: 'fix',
      tags: ['Deepword'], items: [
       'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',

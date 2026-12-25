@@ -7,6 +7,17 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Puffer Party: How to play stops the fuse": "Puffer Party: Cómo jugar detiene la mecha",
+    "Playing the bots on your own? Open How to play in the middle of a turn and the fuse waits. Close it and you have just as much time left as before.": "¿Juegas tú solo contra los bots? Abre Cómo jugar en medio de un turno y la mecha espera. Ciérralo y te queda el mismo tiempo que antes.",
+    "Lokop: How to play no longer freezes the duel": "Lokop: Cómo jugar ya no congela el duelo",
+    "Open How to play in the middle of a duel, close it with Escape or P, and the fight carries on. If you had paused first, you go back to the pause screen.": "Abre Cómo jugar en medio de un duelo, ciérralo con Escape o P y la pelea sigue. Si habías pausado antes, vuelves a la pantalla de pausa.",
+    "Rampline: undo brings back the old look": "Rampline: deshacer recupera el aspecto anterior",
+    "Track builder: try Summer, Snow or Desert, then tap Undo once to get the old look back, with every piece still in place": "Constructor de pistas: prueba Verano, Nieve o Desierto y toca Deshacer una vez para recuperar el aspecto anterior, con todas las piezas en su lugar",
+    "Putt Putt: no more stuck turns": "Putt Putt: adiós a los turnos trabados",
+    "Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it's their turn": "Por turnos: mira la tarjeta justo después de embocar y el siguiente jugador igual podrá tirar cuando le toque",
+    "Golf Tour speaks Spanish": "Golf Tour ya habla español",
+    "Golf Tour": "Golf Tour",
+    "Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.": "Pon el sitio en español y Golf Tour también cambia: menús, cómo jugar, tu caddie, tarjetas y resultados.",
     "Deepword: 830 more everyday answers count": "Deepword: ya cuentan 830 respuestas normales más",
     "Deepword": "Deepword",
     "Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 20 000 respuestas normales y añadimos las justas que rechazaban.",
