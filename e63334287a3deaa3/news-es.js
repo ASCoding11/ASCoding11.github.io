@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Sumo Duel: calmer with reduced motion": "Sumo Duel: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the ring no longer shakes on big hits.": "Si tu dispositivo está configurado para reducir el movimiento, el ring ya no tiembla con los golpes fuertes.",
+    "Sumo Duel": "Sumo Duel",
     "Home page: move the wind tunnel shapes right up to the words": "Página de inicio: lleva las figuras del túnel de viento hasta las palabras",
     "The satellite, the car and the chart can now go into the open space beside the buttons and under the name. An invisible box used to stop them well short of it.": "El satélite, el coche y la gráfica ya pueden entrar en el espacio libre junto a los botones y bajo el nombre. Antes una caja invisible los frenaba mucho antes.",
     "Home page: the most played games and the newest ones, up front": "Página de inicio: los juegos más jugados y los más nuevos, en primer plano",
