@@ -1343,6 +1343,14 @@ together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when 
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
 
+**What the HUD costs (25 December 2026).** `H.update` was the dearest single function in the game's own code, in a fight with fourteen
+men. Two causes, both in `hud.js`: it asked the browser where the compass, the radar and the radio line
+stand every frame, which makes it work the whole layout out on the spot (now `layout()`: five times a second, and at once when
+a new line comes up or the screen changes size), and it drew the compass again every frame (now only when you have turned by
+0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
+still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
+the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
 **Shots from somebody you cannot see (25 December 2026; test: `play.js --numbers`).** A soldier outside your view used to hit
 as often as one in front of you. Now (`fromUnseen`, `js/enemy.js`; numbers in `T.unseen`) his first shot, or his whole first
 burst, goes past you and a pale arc round the middle of the picture points at him (`MO.emit('warn')`, drawn by `hud.js` with the
