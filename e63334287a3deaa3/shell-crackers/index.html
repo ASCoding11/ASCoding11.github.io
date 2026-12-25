@@ -3336,7 +3336,7 @@ async function loadLeaderboard(){
   try{
     await withTimeout(Net.init(),28000,'timeout');
     const s=await withTimeout(Net.db.ref('rooms/sc-ratings/players').once('value'),10000,'timeout');
-    const rows=[];s.forEach(c=>{const v=c.val();if(v&&isFinite(+v.r)&&(+v.g||0)>=1)rows.push({uid:c.key,n:cleanName(v.n),r:Math.round(clamp(+v.r,100,3000)),g:v.g|0})});
+    const rows=[];s.forEach(c=>{const v=c.val();if(v&&typeof v.r==='number'&&isFinite(v.r)&&typeof v.g==='number'&&v.g>=1)rows.push({uid:c.key,n:cleanName(v.n),r:Math.round(clamp(+v.r,100,3000)),g:v.g|0})});
     rows.sort((a,b)=>b.r-a.r||b.g-a.g);lbCache=rows;
     ol.textContent='';
     const mine=rows.findIndex(x=>x.uid===Net.uid);

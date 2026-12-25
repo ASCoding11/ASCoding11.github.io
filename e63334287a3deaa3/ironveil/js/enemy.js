@@ -44,6 +44,7 @@
     acc: { near: 0.62, perM: 0.012, min: 0.1, max: 0.56 },        // his chance to hit: near, less perM for each metre, kept between min and max (until December 2026 0.78, 0.013, 0.14, 0.72: a third more hits)
     accK: { r: 1, s: 0.55, mg: 0.4 },                       // how each weapon scales that chance
     first: 0.3,                                             // his first shot at you is this much less likely to hit: a deliberate early miss (0.45 until December 2026)
+    unseen: { hit: 0.5, vet: 0.8, edge: [0.6, 1.1], calm: 5 },      // a man you cannot see, because he is outside your view, warns you first: his first shot or burst goes past you, and until you have him in view the next ones hit this much less often (vet: on Veteran, and there without the warning). edge: how far off the middle of the view that starts, radians (the real edge of the picture, kept between these: a phone held upright shows very little to the sides). calm: seconds without a shot from him, or a look at him, after which he warns you again
     stagger: 0.35,                                          // seconds a hit that does not kill puts off his next shot
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
@@ -298,7 +299,7 @@
          head pitch, roll, turn; hips pitch, roll; weapon pitch, turn; hips dropped, in metres; spare); sv a shove (metres a second, the
          world's frame) that he steps with. Leg wounds (legD, health each leg took) make him limp (limp 0 to 1 toward the side limpS, +1
          his left) and then put him on the ground (downT: seconds since he went down, -1 standing). */
-      this.rx = new Float32Array(24); this.svx = 0; this.svz = 0; this.stagK = 0; this.hitT = -99; this.hitN = 0; this.wildT = 0; this.legD = [0, 0]; this.limp = 0; this.limpS = 1; this.clutch = 0; this.clutchT = 0; this.clutchN = 0; this.downT = -1; this.pooled = false;
+      this.rx = new Float32Array(24); this.svx = 0; this.svz = 0; this.stagK = 0; this.hitT = -99; this.hitN = 0; this.wildT = 0; this.warnT = -99; this.warnB = false; this.legD = [0, 0]; this.limp = 0; this.limpS = 1; this.clutch = 0; this.clutchT = 0; this.clutchN = 0; this.downT = -1; this.pooled = false;
       this.job = ''; this.dazeT = this.rushT = this.windT = 0; this.runTo = null; if (MO.jobs) MO.jobs.give(this, o);      // (jobs.js: the campaign's officers, grenadiers and runners)
       const body = makeBody(kind); this.group = body.group; this.b = body.b; if (MO.jobs) MO.jobs.given(this); this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
@@ -524,6 +525,7 @@
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45 - this.low(), mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
       let p = MO.clamp(T.acc.near - d * T.acc.perM, T.acc.min, T.acc.max) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? T.first : 1) * T.accK[wk(this)] * (MO.diffK || 1) * this.shaken(); this.first = false;
       if (this.sharp && (P.speed > 4.5 || P.speed < 1 && P.crouchK < 0.4 && P.proneK < 0.4 && Math.hypot(MO.level.exit.x - P.pos.x, MO.level.exit.z - P.pos.z) < 8)) p = Math.max(p, (this.kind === 's' ? 0.55 : 0.75) * (MO.diffK || 1));      // (sharp: a guard who is waiting for you, mission 3: running straight at him in the open makes you easy to hit, not hard, and so does standing upright at the way out while he shoots)
+      p *= this.fromUnseen() * (!MO.mp && (MO.diffK || 1) <= 1 && MO.missions.current.ease || 1);      // (ease: a mission's own share of that chance, below Veteran; only the first mission has one)
       // checked now, not when he last looked: the first part of you with a clear line from his gun, or (all of you behind cover) the round goes into it
       const open = firstClear(this.x, my, this.z, ROUND, AIMPT); if (!open) { AIMPT.x = P.pos.x; AIMPT.y = P.pos.y + P.eye - 0.35 * MO.lerp(1, 0.35, P.proneK); AIMPT.z = P.pos.z; }
       let hx = AIMPT.x, hy = AIMPT.y, hz = AIMPT.z; const good = open && Math.random() < p;
@@ -536,6 +538,15 @@
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
       MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
+    }
+    /* he fires from outside your view: what that leaves of his chance to hit (T.unseen), and the mark at the edge of the picture that says from where */
+    fromUnseen() {
+      const P = MO.player, U = T.unseen, C = MO.R.camera, vet = (MO.diffK || 1) > 1.2, off = Math.abs(MO.angDiff(P.yaw, Math.atan2(P.pos.x - this.x, P.pos.z - this.z))), side = Math.atan(Math.tan(C.fov * PI / 360) * C.aspect);
+      if (MO.mp || off < MO.clamp(side, U.edge[0], U.edge[1])) { this.warnT = -99; this.warnB = false; return 1; }
+      const since = MO.time - this.warnT; this.warnT = MO.time; if (vet) return U.vet;
+      if (this.warnB && since < 0.5) { this.warnB = this.burst > 1; return 0; }      // the rest of the burst that is his warning
+      this.warnB = since > U.calm && this.burst > 1; if (since <= U.calm) return U.hit;
+      MO.emit('warn', this.x, this.z); return 0;
     }
     /* how much lower his eyes and weapon are for sitting on the ground (metres) */
     low() { return this.downT >= 0 ? MO.smooth(0.18, 0.7, this.downT) * 0.62 : 0; }

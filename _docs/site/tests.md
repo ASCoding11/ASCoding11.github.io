@@ -2,8 +2,16 @@
 
 `_tests/` · [All notes](../../README.md)
 
-Automatic tests for the games, so a change can't quietly break an old one. They need Node and Playwright, nothing else. No page
-loads anything from `_tests/`; ascoding11.com does serve its files as plain text, like `_docs/`, so nothing private goes in it.
+Two kinds, and neither ever touches the live database:
+
+- **The games, played** (`run.mjs`, `games/`, `lib/`): opens a game in a browser and plays it, so a change can't quietly break an old one. Needs
+  Node and Playwright. The rest of this page is about these.
+- **Small checks of one function** (`*.test.js`, `lib.js`): plain Node, nothing to install. See [the end of this page](#small-checks-of-one-function).
+
+Some games also keep their own tests in a `tests/` folder next to the game. No page loads anything from `_tests/`; ascoding11.com does serve its
+files as plain text, like `_docs/`, so nothing private goes in it.
+
+## The games, played
 
 ```
 node _tests/run.mjs                 every game that has a test
@@ -66,3 +74,12 @@ On `t`: `press(selector)` waits for the button and really clicks or taps it, `ke
 A test that finds a real fault stays as it is and the fault goes on the list, [test-bugs.md](test-bugs.md), with `known: [{ size, test, has, bug }]` in the
 game's file, so that one fault doesn't hide the next: the run says "known" for it and fails only on something new. When the fault is
 fixed the run says so, and the line comes out.
+
+## Small checks of one function
+
+    node --test "_tests/*.test.js"
+
+- `_tests/lib.js` cuts a function (`fn`) or one line (`line`) out of a page or script and hands back its source, so a test
+  runs the site's real code, not a copy. If the code it looks for is renamed, the test says so: point it at the new name.
+- `_tests/boards.test.js`: the shared lists (leaderboards, Aisles, schools, Hot right now, Fastest climbing, and the boards in Shell
+  Crackers, Quizstream and Rampline) skip a record they can't read and still show everyone else.

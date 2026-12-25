@@ -119,7 +119,7 @@
     };
   }
   function parseAll(val) {
-    var nodes = {}, keys = Object.keys(isObj(val) ? val : {});
+    var nodes = Object.create(null), keys = Object.keys(isObj(val) ? val : {});
     for (var i = 0; i < keys.length && i < 5000; i++) { if (!okUid(keys[i])) continue; var p = parseNode(val[keys[i]]); if (p) nodes[keys[i]] = p; }
     return nodes;
   }

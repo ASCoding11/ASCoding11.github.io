@@ -15,7 +15,11 @@ like the Back Room's) and a tab per type above the games; without JavaScript eve
 the groups for the games found, best first, and Enter opens the first; a tab puts its type in the address
 (`/play/#sports`), where each game page's type link goes. The words it searches are in each card's `data-also` (the
 game's other names, such as Kerfuffle for Smash Dudes) and `data-words`, which the script reads from gamesearch.js's
-lists and the phone page's names, so rerun it after changing those. The pages never name the Back Room folder: each
+lists and the phone page's names, so rerun it after changing those. A row under the tabs (`.pg-more`, December 2026) says there are more games than
+the ones here and has a "See every game" button, which opens the whole Back Room at `/backroom`; before it, a search
+here for a game that is only there (sudoku, the daily puzzles) said no games match and led nowhere. It is a button
+made by the script, not a link, like the home page's, and names no other company's game. The pages never name the
+Back Room folder: each
 Play button goes to the game's typed address (`/<slug>`, which must be in the `GO` list in `404.html`). They load
 `pages.css`, are indexed, and every address is in `sitemap.xml` and `_routes.json` (so `functions/_middleware.js`
 points their canonical links at ascoding11.com and adds the AdSense site code). The Back Room itself is still

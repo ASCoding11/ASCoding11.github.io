@@ -1337,6 +1337,18 @@ together afterwards. `I.drop()` (`js/input.js`) lets go of everything held when 
 die, a pause) or you leave: a thumb on the stick or on Fire used to stay there when the phone never said it was lifted.
 A finger that is still down is taken up again at its next move, the stick where it was.
 
+**Shots from somebody you cannot see (25 December 2026; test: `play.js --numbers`).** A soldier outside your view used to hit
+as often as one in front of you. Now (`fromUnseen`, `js/enemy.js`; numbers in `T.unseen`) his first shot, or his whole first
+burst, goes past you and a pale arc round the middle of the picture points at him (`MO.emit('warn')`, drawn by `hud.js` with the
+red one of a hit); after that he hits half as often until you have him in view. Five seconds without a shot from him, or a
+look at him, and he warns you again. The edge of the view is the real one, kept between 34 and 63 degrees off the middle, so a
+phone held upright is treated kindly. On Veteran there is no warning and he hits four times in five of what he would. Both
+arcs keep pointing at the place while you turn (not in Warzone, where they are as they were). **The first mission is no longer
+the hardest:** the scripted beginner was hit by 35 bullets in Night Drop, and by 2 to 18 in each mission after it,
+because you are alone there until the first gun. Its soldiers now find you a quarter less often on Recruit and Regular
+(`ease: 0.75` in `js/maps/hamlet.js`; any mission may have one). With both changes: 12 and 19 bullets in two runs, and none
+or one death where there were two.
+
 **Shooting with your thumbs (24 December 2026; test: `phone.js thumbs`).** On a touch screen, and never in Warzone
 (`MO.mp`: people fight people there). A press on Fire is kept for 0.3 s (`TAP`, `js/weapon.js`), so one that comes between
 two rounds of the M1, while the gun is still coming up from a run, or down and up within one slow frame is not lost; and
