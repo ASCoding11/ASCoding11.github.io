@@ -1675,6 +1675,7 @@ body.touch.playing #touch{display:block}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function () {
 'use strict';
@@ -3240,7 +3241,7 @@ function netJoin(room) {
     });
   }).then(function () {
     var r = N.refs, joinT = nowMs();
-    r.me.onDisconnect().remove();
+    if (window.NetKeep) r.keep = NetKeep.hold(r.me); else r.me.onDisconnect().remove();
     var up = function (s) { if (s.key !== N.uid) onNode(s.key, s.val()); };
     r.players.on('child_added', up); r.players.on('child_changed', up);
     r.players.on('child_removed', function (s) { delete N.others[s.key]; });
@@ -3256,7 +3257,7 @@ function netJoin(room) {
 }
 function netLeave() {
   clearInterval(N.pubT); clearInterval(N.tickT);
-  if (N.refs) { var r = N.refs; try { r.players.off(); r.events.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+  if (N.refs) { var r = N.refs; try { if (r.keep) r.keep(); r.players.off(); r.events.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
   N.refs = null; N.room = null; N.on = false; N.amHost = false; N.host = null; N.hs = null; N.lastHs = null; N.others = {}; N.opp = null; N.mid = 0;
   G.online = false;
   try { if (/^#vb-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

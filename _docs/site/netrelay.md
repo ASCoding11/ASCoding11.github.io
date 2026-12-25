@@ -33,3 +33,20 @@ traffic has no per-gigabyte cost: Spire, Turbo Trail, Escapade, Chromaflage, Upd
 Kartwheel send 20 a second when `NetRelay.enabled` and 10 on Firebase (`NET_DT`, `SEND_MS` or `PUB_MS` in each),
 which cuts how far in the past `netsmooth.js` shows other players by about 50 ms. `netrelay.js` is a copy of
 `client/netrelay.js` in the game-server repo: change it there (its tests run against it) and copy it here.
+
+**When a connection drops (December 2026).** The server notices after about 15 seconds of silence, holds the seat for 15 more, then runs the
+on-disconnect writes: the player's entry is gone. `netrelay.js` then does this by itself, so games need nothing for it:
+
+- It keeps trying to get back in, about every 5 seconds at most, and starts a new connection when a write has waited 7 seconds with nothing heard
+  (3.5 just after the phone was unlocked): a dead connection can look open to the browser for a minute.
+- Back in as a new session, it puts the page's own entry back **whole** (the paths it had an on-disconnect removal for) before anything else and asks for the
+  removal again. Without this a game that only sends what changed came back with no name, colour or join time, and hosts were
+  chosen differently on every screen. It does the same when the entry goes while the player is there: their old session, which the server gave up on late.
+- Writes that waited go out in the order they were made, without the parts a later write has replaced (`mark`, `current`), so nobody replays a minute of old
+  positions and an old round never lands on top of the new one.
+- `netkeep.js` ([notes](netkeep.md)) shows "Connection lost. Reconnecting…"; `netrelay-config.js` loads it.
+- Closing the tab leaves the room at once (`pagehide`), not after 15 seconds.
+
+**4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
+a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any
+one field under about 3.5 KB. Tests: `.claude/scripts/online/tests/shared.mjs`.

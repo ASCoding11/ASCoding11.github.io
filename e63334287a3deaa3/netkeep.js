@@ -1,0 +1,135 @@
+/*
+ * netkeep.js: keeps a player in their online room through a bad connection, and tells them when it is gone.
+ *
+ * Two parts, for two kinds of game:
+ *
+ *   NetKeep.line(up)          The "Connection lost. Reconnecting…" notice. netrelay.js calls it for every game on the
+ *                             game relay (netrelay-config.js loads this file); hold() calls it for the others.
+ *   NetKeep.hold(me)          For games whose rooms are straight on Firebase (rooms/<prefix>-<code>/players/<uid>).
+ *                             Call it right after joining, instead of me.onDisconnect().remove(). It returns a function:
+ *                             call that when leaving the room, before me.remove().
+ *
+ * Why hold() is needed: when a connection drops, Firebase removes the player's entry (that is what onDisconnect does),
+ * and it does so only once per connection. A game that isn't told comes back without its name, colour and join time, or
+ * can't write at all, and is left behind as a ghost the next time it goes. So on every reconnect hold() asks for the
+ * removal again and puts the whole entry back; it does the same if the old connection is only noticed as dead later on.
+ * While there is no connection it keeps just the newest state instead of queueing hundreds of old positions.
+ *
+ * What is written is the same entry the game writes itself, so pages that are still open from before work with it.
+ */
+(function (G) {
+  'use strict';
+  if (G.NetKeep) return;
+
+  // ---------------- The notice ----------------
+  var SHOW_AFTER = 2500, el = null, showT = 0, hideT = 0, shown = false, isUp = true;
+  function text(up) {
+    var es = false;
+    try { es = !!G.BackRoomLang && G.BackRoomLang.get() === 'es'; } catch (e) {}
+    return up ? (es ? 'De nuevo en línea' : 'Back online') : (es ? 'Sin conexión. Reconectando…' : 'Connection lost. Reconnecting…');
+  }
+  function paint(up) {
+    var d = G.document;
+    if (!d || !d.body) return;
+    if (!el) {
+      el = d.createElement('div'); el.id = 'netKeep'; el.setAttribute('role', 'status'); el.setAttribute('translate', 'no');
+      el.style.cssText = 'position:fixed;left:16px;right:16px;top:calc(env(safe-area-inset-top,0px) + 10px);width:fit-content;margin:0 auto;z-index:2147483000;' +
+        'max-width:100%;box-sizing:border-box;padding:7px 14px;border-radius:8px;background:#1b1d21;color:#fff;' +
+        'font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;letter-spacing:0;text-transform:none;' +
+        'box-shadow:0 2px 10px rgba(0,0,0,.35);pointer-events:none;transition:opacity .2s;opacity:0';
+    }
+    // Inside whatever is full screen, or it would be hidden behind it.
+    var home = d.fullscreenElement || d.webkitFullscreenElement || d.body;
+    if (home.tagName === 'CANVAS' || home.tagName === 'VIDEO') home = d.body;
+    if (el.parentNode !== home) home.appendChild(el);
+    el.textContent = text(up); void el.offsetWidth; el.style.opacity = '1';
+  }
+  function hide() { if (el) { el.style.opacity = '0'; setTimeout(function () { if (!shown && el.parentNode && el.style.opacity === '0') el.parentNode.removeChild(el); }, 300); } }
+  // up: is this page connected to its room? Short blips (under 2.5 s) are never mentioned.
+  function line(up) {
+    up = !!up;
+    if (up === isUp) return;
+    isUp = up; clearTimeout(showT); clearTimeout(hideT);
+    if (!up) showT = setTimeout(function () { shown = true; paint(false); }, SHOW_AFTER);
+    else if (shown) { shown = false; paint(true); hideT = setTimeout(hide, 1600); }
+  }
+  // Left the room: nothing to reconnect to.
+  function quiet() { isUp = true; shown = false; clearTimeout(showT); clearTimeout(hideT); hide(); }
+
+  // ---------------- Firebase rooms ----------------
+  // What every entry has from the moment its player joins. One that lacks something it had is not the player's own any more.
+  var CORE = ['n', 'c', 'x', 'z', 'h', 'ts', 'j'];
+  var isObj = function (v) { return v !== null && typeof v === 'object'; };
+  function mix(a, b) { var o = {}, k; for (k in a) o[k] = a[k]; for (k in b) { if (b[k] === null || b[k] === undefined) delete o[k]; else o[k] = b[k]; } return o; }
+
+  function hold(me) {
+    // Firebase's own signal, asked for from me: a page with netrelay.js would get the game relay's from its database object.
+    var on = true, conn = me.root.child('.info/connected'), online = true, been = false;
+    var last = null;                 // the entry as it was when it was last whole
+    var wait = null;                 // writes made while there was no connection, as one
+    var backAt = 0, backT = 0, sent = 0, kicks = 0, kickAt = 0, watchT = 0, tickAt = Date.now();
+    var set = me.set, update = me.update;
+    function whole(v) { return isObj(v) && !!last && CORE.every(function (k) { return !(k in last) || (k in v); }); }
+    function stamp(v) { if ('ts' in v) v.ts = G.firebase.database.ServerValue.TIMESTAMP; return v; }
+
+    // Each write that is still waiting for Firebase's answer; none answered for a while means a dead connection.
+    function track(p) { if (!sent) sent = Date.now(); p.then(function () { sent = 0; kicks = 0; if (on && online) line(true); }, function () { sent = 0; }); return p; }
+    function put(v) { last = v; return track(set.call(me, stamp(mix(v, {})))); }
+    function later(v, whole) {
+      if (!wait) { wait = { v: last || {} }; wait.p = new Promise(function (res, rej) { wait.res = res; wait.rej = rej; }); wait.p.catch(function () {}); }
+      wait.v = whole ? mix(v, {}) : mix(wait.v, v);
+      return wait.p;
+    }
+    function answer(p, cb) { if (typeof cb === 'function') p.then(function () { cb(null); }, function (e) { cb(e); }); return p; }
+    me.set = function (v, cb) { if (on && online && isObj(v)) last = mix(v, {}); return !on || online || !isObj(v) ? track(set.call(me, v, cb)) : answer(later(v, true), cb); };
+    me.update = function (v, cb) { return !on || online || !isObj(v) ? track(update.call(me, v, cb)) : answer(later(v, false), cb); };
+
+    function back() {
+      if (!on || !last) return;
+      backAt = Date.now();
+      me.onDisconnect().remove();
+      var w = wait; wait = null;
+      var p = put(w ? w.v : last);
+      if (w) p.then(w.res, w.rej); else p.catch(function () {});
+    }
+    var seen = me.on('value', function (s) {
+      var v = s.val();
+      if (!on || !online) return;
+      if (!last ? isObj(v) : whole(v)) { last = v; return; }
+      // Our entry was taken away, or only bits of it came back: usually our own old connection, noticed late.
+      if (!last) return;
+      if (isObj(v)) last = mix(last, v);
+      clearTimeout(backT); backT = setTimeout(function () { if (on && online) back(); }, Math.max(0, backAt + 1000 - Date.now()));
+    });
+    var state = conn.on('value', function (s) {
+      var up = s.val() === true;
+      if (!on || up === online && been) return;
+      if (!been && !up) return;       // the first answer, before the connection is known
+      online = up; line(up);
+      if (up && been) { clearTimeout(backT); sent = 0; back(); }
+      been = true;
+    });
+    me.onDisconnect().remove();
+
+    // A connection can die without saying so, and a browser may take a minute to notice. Tell the player after a few
+    // seconds, and start a new connection when nothing has been answered for 12 (then 24, then 48, for a very slow line).
+    watchT = setInterval(function () {
+      var t = Date.now(), asleep = t - tickAt > 5000; tickAt = t;
+      if (asleep) { if (sent) sent = t; return; }
+      if (!online || !sent) return;
+      if (t - sent > 4000) line(false);
+      if (t - sent > 12000 * Math.pow(2, Math.min(2, kicks)) && t - kickAt > 12000) { kicks++; kickAt = t; sent = t; try { var db = G.firebase.database(); db.goOffline(); db.goOnline(); } catch (e) {} }
+    }, 1500);
+
+    return function stop() {
+      if (!on) return;
+      on = false; clearInterval(watchT); clearTimeout(backT);
+      me.off('value', seen); conn.off('value', state);
+      delete me.set; delete me.update;
+      if (wait) { wait.res(); wait = null; }
+      quiet();
+    };
+  }
+
+  G.NetKeep = { line: line, quiet: quiet, hold: hold };
+})(typeof window !== 'undefined' ? window : globalThis);

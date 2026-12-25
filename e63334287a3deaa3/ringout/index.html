@@ -1512,6 +1512,7 @@ html[lang="es"] #tBrace{font-size:12px;letter-spacing:.01em}
   root.ROCore = api;
 })(window);
 </script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function () {
 'use strict';
@@ -2969,7 +2970,7 @@ var NET = {
       });
     }).then(function () {
       var r = self.refs;
-      r.me.onDisconnect().remove();
+      if (window.NetKeep) r.keep = NetKeep.hold(r.me); else r.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       r.players.on('child_added', up); r.players.on('child_changed', up);
       r.players.on('child_removed', function (s) { if (self.opp && self.opp.uid === s.key) self.opp = null; });
@@ -2990,7 +2991,7 @@ var NET = {
   },
   leave: function () {
     clearInterval(this.pubT); clearInterval(this.tickT);
-    if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
     this.refs = null; this.room = null; this.on = false; this.opp = null; this.amHost = false; this.hs = null;
     try { if (/^#rg-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   }

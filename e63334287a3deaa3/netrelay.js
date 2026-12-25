@@ -117,8 +117,32 @@
     return id;
   }
 
+  // ---------------- Size ----------------
+  // The relay hangs up on a message of more than 4 KB, and sending it again gets the same answer: a player with one big
+  // write was cut off over and over. So a big write goes out in pieces, small fields first (a name before a map), and
+  // one that can't be cut up is refused here, where it only costs that write.
+  function weigh(v) {
+    if (typeof v === 'string') { for (var n = 5, i = 0; i < v.length; i++) n += v.charCodeAt(i) < 128 ? 1 : 3; return n; }
+    if (typeof v === 'number') return v % 1 || v > 4294967295 || v < -2147483648 ? 9 : 5;
+    if (!isObj(v)) return 1;
+    var sum = 5; for (var k in v) sum += (Array.isArray(v) ? 0 : k.length + 3) + weigh(v[k]);
+    return sum;
+  }
+  function pieces(op, max) {
+    max -= op.p.length + 40;
+    if (op.o === 'r' || !isObj(op.v) || Array.isArray(op.v) || '.sv' in op.v || weigh(op.v) <= max) return [op];
+    var ks = Object.keys(op.v).map(function (k) { return { k: k, w: weigh(op.v[k]) + k.length + 3 }; }), out = [], cur = null, room = 0;
+    if (ks.length < 2) return [op];
+    ks.sort(function (a, b) { return a.w - b.w; }).forEach(function (x) {
+      if (!cur || x.w > room) { out.push(cur = { o: out.length ? 'u' : op.o, p: op.p, v: {} }); room = max - 5; }
+      cur.v[x.k] = op.v[x.k]; room -= x.w;
+    });
+    return out;
+  }
+
   // ---------------- Settings, clock, connection ----------------
-  var cfg = { url: '', getToken: null, debug: false };
+  // maxMessage: the most bytes the relay takes in one message (its own limit is 4096).
+  var cfg = { url: '', getToken: null, debug: false, maxMessage: 4096 };
   var client = null, conns = {}, offset = 0, timeP = null, infoL = [], connected = false;
 
   function httpBase() { return cfg.url.replace(/^ws(s?):/, 'http$1:').replace(/\/+$/, ''); }
@@ -139,7 +163,12 @@
       l.last = v; l.cb(snapOf(v, l.what, null));
     });
   }
-  function setConnected(c) { if (c !== connected) { connected = c; fireInfo(); } }
+  function setConnected(c) {
+    if (c !== connected) { connected = c; fireInfo(); }
+    // The "Reconnecting…" notice (netkeep.js), while this page is in a room.
+    if (G.NetKeep) { var inRoom = false; for (var k in conns) if (hasAny(conns[k].od)) inRoom = true; G.NetKeep.line(c || !inRoom); }
+  }
+  function hasAny(o) { for (var k in o) return true; return false; }
 
   // The clock offset: three quick /time requests, keeping the one with the shortest round trip.
   function syncTime() {
@@ -173,21 +202,58 @@
   // ---------------- One relay room ----------------
   function Conn(key) {
     this.key = key; this.tree = null; this.room = null; this.joinP = null; this.loaded = false;
-    this.listeners = []; this.pending = []; this.od = {}; this.idleT = 0; this.seq = 0;
+    this.listeners = []; this.pending = []; this.idleT = 0; this.seq = 0; this.fresh = {}; this.openP = null;
+    this.od = {};                       // what the server does when we drop out: path -> {k, p, v}
+    this.had = false;                   // been in this room before (so a new session has to put our entries back)
+    this.fails = 0; this.retryAt = 0; this.againT = 0; this.backAt = 0; this.backT = 0;
+    this.heard = 0; this.woke = 0; this.watchT = 0; this.tickAt = 0;
   }
+  // The entries this page keeps for as long as it is in the room: the ones it asked the server to remove when it
+  // drops out (every game does that for its own players/<uid>). path -> value, as this page last had them.
+  Conn.prototype.mine = function () {
+    var out = {}, k, v;
+    for (k in this.od) if (this.od[k].k === 'r') { v = getAt(this.tree, split(k)); if (isObj(v)) out[k] = copy(v); }
+    return out;
+  };
+  // Puts back those of our entries that are gone. The server removes a player's entry when their connection has been
+  // away for half a minute; without this a player who comes back would only send what changes (a position), and
+  // everyone else would get an entry with no name, no colour and no join time: a stranger with no history.
+  Conn.prototype.putBack = function (mine) {
+    var self = this, k, lost = [];
+    for (k in mine) {
+      var now = getAt(this.tree, split(k)), whole = isObj(now);
+      if (whole) for (var f in mine[k]) if (!(f in now)) whole = false;
+      if (!whole) lost.push(k);
+    }
+    lost.forEach(function (k) {
+      var v = mine[k]; if (typeof v.ts === 'number') v.ts = Math.round(Date.now() + offset);
+      self.write({ o: 's', p: k, v: v }).catch(function () {});
+    });
+    return lost.length;
+  };
   Conn.prototype.join = function () {
     var self = this;
     if (this.joinP) return this.joinP;
-    clearTimeout(this.idleT);
+    // While there is no signal, try again now and then instead of on every position update.
+    if (Date.now() < this.retryAt) return Promise.reject(errOf('Lost the connection to the game server.'));
+    clearTimeout(this.idleT); clearTimeout(this.againT);
     this.joinP = token().then(function (tok) {
-      return getClient().joinOrCreate('relay', { room: self.key, token: tok });
+      // A request can hang for minutes on a dead line, so give up on it after 10 seconds and let the next try begin.
+      return new Promise(function (res, rej) {
+        var late = false, t = setTimeout(function () { late = true; rej(errOf('Lost the connection to the game server.')); }, 10000);
+        getClient().joinOrCreate('relay', { room: self.key, token: tok }).then(function (room) {
+          clearTimeout(t); if (late) room.leave(true).catch(function () {}); else res(room);
+        }, function (e) { clearTimeout(t); rej(e); });
+      });
     }).then(function (room) {
       self.room = room;
       // Reconnect after a Wi-Fi blip even in a room joined moments ago, and keep up to 200 writes made meanwhile.
       if (room.reconnection) { room.reconnection.minUptime = 0; room.reconnection.maxEnqueuedMessages = 200; }
       return new Promise(function (res) {
-        var done = false;
+        var done = false, again = self.had;
         var hello = function (m) {
+          if (self.room !== room) return;
+          var mine = self.mine(); self.heard = Date.now(); self.fails = 0; self.retryAt = 0; self.had = true;
           self.tree = m.tree || null;
           // A write the server never answered (lost in a long outage) shouldn't linger on screen forever.
           var old = Date.now() - 20000;
@@ -195,29 +261,66 @@
           // Our writes the server hasn't confirmed yet stay on top of what it sent.
           self.pending.forEach(function (p) { self.tree = applyOp(self.tree, p.op, Date.now() + offset); });
           self.loaded = true; setConnected(true);
-          self.refreshAll(null);
+          // Back in the room as a new session: our entry first, so nobody sees half of it, then what to do if we drop out again.
+          self.putBack(mine);
+          if (again) { again = false; Object.keys(self.od).forEach(function (k) { self.ask('od', self.od[k]).catch(function () {}); }); }
+          self.refreshAll(null); self.watch();
           if (!done) { done = true; res(self); }
         };
         room.onMessage('hello', hello);
-        room.onMessage('x', function (op) { self.incoming(op); });
-        room.onDrop(function () { setConnected(false); });
-        room.onReconnect(function () { setConnected(true); });
+        room.onMessage('x', function (op) { if (self.room !== room) return; self.heard = Date.now(); self.incoming(op); });
+        room.onDrop(function () { if (self.room === room) setConnected(false); });
+        room.onReconnect(function () { if (self.room === room) setConnected(true); });
         room.onLeave(function () {
           // The server closed the room on us (or reconnecting failed): start fresh on the next read or write.
-          if (self.room === room) { self.room = null; self.joinP = null; self.loaded = false; }
+          if (self.room === room) self.lost();
         });
         // In case 'hello' raced the handlers being attached.
         setTimeout(function () { if (!done) room.request('sync', {}).then(hello, function () {}); }, 1500);
       });
     }).catch(function (e) {
       self.joinP = null;
+      self.fails++; self.retryAt = Date.now() + Math.min(5000, 250 * Math.pow(2, self.fails));
+      self.rejoin();
       throw e;
     });
     return this.joinP;
   };
+  Conn.prototype.lost = function () { this.room = null; this.joinP = null; this.loaded = false; this.rejoin(); };
+  // Dropped out of a room this page is still using: keep trying until it is back in.
+  Conn.prototype.rejoin = function () {
+    var self = this, used = function () { return hasAny(self.od) || self.listeners.length > 0; };
+    if (!this.had || !used() || gone) return;
+    setConnected(false); clearTimeout(this.againT);
+    this.againT = setTimeout(function () { if (used()) self.join().catch(function () {}); }, Math.max(50, this.retryAt - Date.now() + 20));
+  };
+  // A connection can die without saying so (a dead spot, a phone changing networks), and the browser may take a minute
+  // to notice. If the server has answered nothing for 7 seconds while a write waits, start a new connection (without
+  // waiting for the old one to close, which can take a minute too).
+  Conn.prototype.watch = function () {
+    var self = this;
+    clearInterval(this.watchT); this.tickAt = Date.now();
+    this.watchT = setInterval(function () {
+      var t = Date.now(), late = t - self.tickAt > 4000; self.tickAt = t;
+      if (!self.room) return clearInterval(self.watchT);
+      if (late) { self.woke = t; return; }               // this page was asleep (a locked phone), not the server
+      // Just woken up, the old connection is most likely gone: don't give it the full 7 seconds.
+      var p = self.pending[0], c = self.room.connection, limit = t - self.woke < 15000 ? 3500 : 7000;
+      if (p && c && c.isOpen && t - Math.max(p.at, self.heard, self.woke) > limit) { self.room.reconnection.enabled = false; self.lost(); try { c.close(); } catch (e) {} }
+    }, 1500);
+  };
   Conn.prototype.incoming = function (op) {
+    var self = this, segs = split(op.p), mine = null, k;
+    // Has our own entry just gone? That is our old connection, which the server gave up on after we were back.
+    for (k in this.od) if (this.od[k].k === 'r' && !mine) {
+      var at = split(k);
+      if (expand(op).some(function (w) { return w[0].length <= at.length && overlaps(w[0], at) && !isObj(getAt(w[1], at.slice(w[0].length))); })) mine = this.mine();
+    }
     this.tree = applyOp(this.tree, op, Date.now() + offset);
-    var segs = split(op.p), self = this;
+    if (mine) {
+      var wait = Math.max(0, this.backAt + 1000 - Date.now()), go = function () { self.backAt = Date.now(); if (self.loaded) { for (var q in mine) if (!self.od[q]) delete mine[q]; self.putBack(mine); } };
+      if (!wait) go(); else { clearTimeout(this.backT); this.backT = setTimeout(go, wait); }
+    }
     // Our own unconfirmed writes to the same place win locally, as they will on the server.
     this.pending.forEach(function (p) { if (expand(p.op).some(function (w) { return overlaps(w[0], segs); })) self.tree = applyOp(self.tree, p.op, Date.now() + offset); });
     this.refreshAll(op);
@@ -280,35 +383,60 @@
     return this.join().then(function () {
       var room = self.room;
       if (room && room.connection && room.connection.isOpen) return room;
-      return new Promise(function (res, rej) {
-        var t0 = Date.now();
+      // One wait for everything that is waiting, so it all goes out in the order it was written.
+      if (self.openP) return self.openP;
+      self.openP = new Promise(function (res, rej) {
+        var t0 = Date.now(), end = function (fn, v) { self.openP = null; fn(v); };
         (function check() {
-          if (self.room !== room) return self.join().then(function () { res(self.room); }, rej);
-          if (room.connection && room.connection.isOpen) return res(room);
-          if (Date.now() - t0 > 20000) return rej(errOf('Lost the connection to the game server.'));
+          if (self.room !== room) return self.join().then(function () { end(res, self.room); }, function (e) { end(rej, e); });
+          if (room.connection && room.connection.isOpen) return end(res, room);
+          if (Date.now() - t0 > 20000) return end(rej, errOf('Lost the connection to the game server.'));
           setTimeout(check, 100);
         })();
       });
+      return self.openP;
     });
   };
   // Send a request and get the server's answer, resending it if the connection dropped on the way.
-  Conn.prototype.req = function (type, msg) {
+  Conn.prototype.req = function (type, msg, job) {
     var self = this, tries = 0;
     return (function go() {
-      return self.whenOpen().then(function (room) { return room.request(type, msg); }).catch(function (e) {
+      return self.whenOpen().then(function (room) { var m = job ? self.current(job) : msg; return m ? room.request(type, m) : { ok: 1 }; }).then(function (r) { self.heard = Date.now(); return r; }).catch(function (e) {
         if (++tries < 4 && /not open|closed|disconnect|timed out|left/i.test(String(e && e.message))) return go();
         throw e;
       });
     })();
   };
+  // Writes can wait (no signal) or go out twice (the answer got lost). Before one goes out, take away what a later write
+  // has replaced since: otherwise a player who comes back replays every step they took while away, and an old round or
+  // score can land on top of the new one. fresh: path -> the number of the last write to it.
+  Conn.prototype.mark = function (op, id) {
+    var self = this;
+    if (op.o === 'u' && isObj(op.v)) Object.keys(op.v).forEach(function (k) { self.fresh[split(op.p).concat(split(k)).join('/')] = id; });
+    else this.fresh[split(op.p).join('/')] = id;
+  };
+  Conn.prototype.current = function (job) {
+    var self = this, op = job.op;
+    function old(segs) { for (var n = 0; n <= segs.length; n++) if (self.fresh[segs.slice(0, n).join('/')] > job.id) return true; return false; }
+    if (hasSv(op.v)) return op;
+    if (op.o !== 'u' || !isObj(op.v)) return old(split(op.p)) ? null : op;
+    var v = {}, some = false, all = true;
+    Object.keys(op.v).forEach(function (k) { if (old(split(op.p).concat(split(k)))) all = false; else { v[k] = op.v[k]; some = true; } });
+    return all ? op : some ? { o: 'u', p: op.p, v: v } : null;
+  };
   Conn.prototype.write = function (op) {
-    var self = this, id = ++this.seq;
+    var self = this, cut = pieces(op, cfg.maxMessage);
+    if (cut.length > 1) return Promise.all(cut.map(function (o) { return self.write(o); })).then(function () {});
+    if (weigh(op.v) + op.p.length + 40 > cfg.maxMessage) { console.warn('netrelay: too big to send (' + op.p + ')'); return Promise.reject(errOf('Write too large')); }
+    var id = ++this.seq;
     var local = { o: op.o, p: op.p, v: op.v };
-    this.pending.push({ id: id, op: local, at: Date.now() });
-    if (this.loaded) { this.tree = applyOp(this.tree, local, Date.now() + offset); this.refreshAll(local); }
+    var job = { id: id, op: local, at: Date.now() };
+    if (!this.pending.length) this.fresh = {};
+    this.pending.push(job); this.mark(local, id);
+    if (this.loaded || this.had) { this.tree = applyOp(this.tree, local, Date.now() + offset); this.refreshAll(local); }
     this.touch();
     var drop = function () { self.pending = self.pending.filter(function (p) { return p.id !== id; }); };
-    return this.req('op', op).then(function (r) {
+    return this.req('op', op, job).then(function (r) {
       drop();
       if (r && r.ok) {
         if ('v' in r) { var fix = { o: op.o, p: op.p, v: r.v }; self.tree = applyOp(self.tree, fix, Date.now() + offset); self.refreshAll(fix); }
@@ -331,11 +459,19 @@
     clearTimeout(this.idleT);
     this.idleT = setTimeout(function () {
       if (self.listeners.length || Object.keys(self.od).length || self.pending.length || !self.room) return;
-      var r = self.room; self.room = null; self.joinP = null; self.loaded = false; self.tree = null;
+      var r = self.room; self.room = null; self.joinP = null; self.loaded = false; self.tree = null; self.had = false;
       r.leave(true).catch(function () {});
     }, 8000);
   };
   function conn(key) { return conns[key] || (conns[key] = new Conn(key)); }
+  // Closing the tab is leaving, not a dropped connection: say so, or the server keeps the player standing there for
+  // another 15 seconds (and a round without its host waits that long for a new one). A page the browser brings back
+  // with the back button joins again.
+  var gone = false;
+  if (G.addEventListener) {
+    G.addEventListener('pagehide', function () { gone = true; for (var k in conns) if (conns[k].room) try { conns[k].room.leave(true).catch(function () {}); } catch (e) {} });
+    G.addEventListener('pageshow', function () { if (!gone) return; gone = false; for (var k in conns) if (!conns[k].room || conns[k].room.leaving) conns[k].lost(); });
+  }
 
   // ---------------- Snapshots ----------------
   // A snapshot for a listener, made from the JSON text the listener already keeps: val() parses a fresh copy from
@@ -440,7 +576,7 @@
   };
   R.onDisconnect = function () {
     var c = this._c(), p = this._rel();
-    function od(k, v) { if (k === 'c') { Object.keys(c.od).forEach(function (x) { if (!p || x === p || x.indexOf(p + '/') === 0) delete c.od[x]; }); } else c.od[p] = 1; return c.ask('od', { k: k, p: p, v: v }).then(function () {}); }
+    function od(k, v) { if (k === 'c') { Object.keys(c.od).forEach(function (x) { if (!p || x === p || x.indexOf(p + '/') === 0) delete c.od[x]; }); if (G.NetKeep && !hasAny(c.od)) G.NetKeep.quiet(); } else c.od[p] = { k: k, p: p, v: v }; return c.ask('od', { k: k, p: p, v: v }).then(function () {}); }
     return {
       set: function (v, cb) { return done(od('s', v), cb); },
       update: function (v, cb) { return done(od('u', v), cb); },

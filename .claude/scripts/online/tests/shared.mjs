@@ -1,0 +1,46 @@
+// The shared fixes: netrelay.js (games on the game relay) and netkeep.js (games straight on Firebase, and the notice).
+import { test, sleep, until, view, says } from '../test.mjs';
+
+// Spire sends only what changes, so a player whose entry was removed used to come back without a name.
+for (const [game, on] of [['spire', 'relay'], ['puffer-party', 'Firebase']]) {
+  test(`${on}: away for 40 seconds, then back whole, and told about it`, { game, players: 2 }, async ({ ps: [a, b], ok, nodes }) => {
+    const was = (await nodes())[b.uid]; b.line.cut(); await sleep(5000);
+    ok((await says(b)).some(s => /Connection lost/.test(s)), 'no notice after 5 seconds without a connection: ' + (await says(b)).join(' / '));
+    await sleep(35000); ok(!((await nodes())[b.uid]), 'the server never noticed that Ben was gone'); b.line.restore();
+    const back = await until(async () => { const v = (await nodes())[b.uid]; return v && v.n === was.n && v.j === was.j && 'x' in v && v; }, 15000, 200);
+    ok(back, 'Ben did not come back whole: ' + JSON.stringify((await nodes())[b.uid] || null));
+    ok(await until(async () => (await view(a)).who[b.uid] === 'Ben', 5000), 'Ann does not see Ben by name again');
+    await sleep(3000); ok(!(await says(b)).some(s => /Connection lost/.test(s)), 'the notice stayed up');
+    await b.leave(); ok(await until(async () => !((await nodes())[b.uid]), 8000), 'after coming back and leaving, Ben is still standing there');
+  });
+  test(`${on}: a dead spot that nothing announces`, { game, players: 2 }, async ({ ps: [a, b], ok, nodes }) => {
+    const was = (await nodes())[b.uid]; b.line.stall(); await sleep(50000); b.line.restore();
+    ok(await until(async () => { const v = (await nodes())[b.uid]; return v && v.n === was.n && v.j === was.j; }, 25000, 200), 'Ben did not come back whole');
+    await sleep(8000); const v = (await nodes())[b.uid]; ok(v && v.n === was.n, 'the old connection took Ben out again'); ok((await view(a)).who[b.uid] === 'Ben', 'Ann does not see Ben');
+  });
+  test(`${on}: coming back sends the newest state, not every step since`, { game, players: 2 }, async ({ ps: [, b], ok }) => {
+    await b.eval(g => { const N = window[g].Net; window.__n = 0; window.__walk = setInterval(() => N.upd({ x: ++window.__n / 100 }), 100); }, game === 'spire' ? '__tw' : '__pf');
+    await sleep(2000); b.line.cut(); await sleep(12000); const m = b.line.bytes.up; b.line.restore(); await sleep(4000);
+    const kb = (b.line.bytes.up - m) / 1024; ok(kb < 30, `sent ${kb.toFixed(0)} KB in the first 4 seconds back`);
+  });
+}
+test('relay: an entry too big for one message arrives in pieces, and nobody is cut off', { game: 'spire', players: 2 }, async ({ ps: [a, b], ok, nodes }) => {
+  await b.eval(() => { const N = __tw.Net, o = N.base(); for (let i = 0; i < 6; i++) o['big' + i] = 'x'.repeat(1500); window.__drops = 0; const r = Object.values(NetRelay._conns)[0].room; r.onDrop(() => window.__drops++); return N.refs.me.set(o).then(() => 1, e => String(e)); });
+  await sleep(3000); const v = (await nodes())[b.uid]; ok(v && v.n === 'Ben' && v.big0 && v.big5 && v.big5.length === 1500, 'it did not all arrive'); ok(!await b.eval(() => window.__drops), 'the relay hung up'); ok((await view(a)).who[b.uid] === 'Ben', 'Ann lost Ben');
+  const one = await b.eval(() => __tw.Net.refs.me.update({ huge: 'x'.repeat(9000) }).then(() => 'sent', e => e.message)); await sleep(2000);
+  ok(one !== 'sent' && !await b.eval(() => window.__drops), 'one huge field: ' + one); ok(((await nodes())[b.uid] || {}).n === 'Ben', 'Ben was lost with it');
+});
+test('relay: closing the tab is leaving, at once', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok, nodes }) => {
+  await b.leave(); ok(await until(async () => !((await nodes())[b.uid]), 4000, 100), 'still in the room 4 seconds after the tab closed'); ok(await until(async () => !(b.uid in (await view(a)).who), 4000), 'Ann still sees Ben');
+});
+test('relay: an entry that goes while its player is there is put back', { game: 'spire', players: 2 }, async ({ lab, room, ps: [a, b], ok, nodes }) => {
+  const s = lab.stranger('relay', room); await s.remove('players/' + b.uid);
+  ok(await until(async () => { const v = (await nodes())[b.uid]; return v && v.n === 'Ben'; }, 5000, 100), 'Ben stayed out'); ok(await until(async () => (await view(a)).who[b.uid] === 'Ben', 5000), 'Ann lost Ben'); await s.close();
+});
+// Somebody still has the page open from before the fix: the two must go on playing together. (Only the new page drops out
+// here. When an old page does, it comes back the old way, until it is reloaded.)
+for (const game of ['spire', 'puffer-party', 'glidepuck']) test(`${game}: an old page with a new one that drops out and comes back`, { game, players: 2, roots: ['old', 'new'] }, async ({ ps: [a, b], ok, nodes }) => {
+  const both = async () => (await view(a)).who[b.uid] === 'Ben' && (await view(b)).who[a.uid] === 'Ann'; ok(await until(both, 8000), 'they never saw each other');
+  b.line.cut(); await sleep(6000); b.line.restore(); ok(await until(both, 15000), 'they no longer see each other after a drop'); b.line.stall(); await sleep(15000); b.line.restore(); await sleep(5000);
+  ok(await until(both, 15000), 'they no longer see each other after a dead spot'); await b.leave(); ok(await until(async () => !((await nodes())[b.uid]) && !(b.uid in (await view(a)).who), 12000), 'the old page still shows a player who left');
+});

@@ -332,6 +332,7 @@ body.touch .keys .tt{order:-1}
 
 <script src="../keybinds.js"></script>
 <script src="../netsmooth.js"></script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -2712,7 +2713,7 @@ const Net={
     this.j=this.now();online=true;matchId=0;
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/kf-… the same way they allow Rumble Karts rooms.')}
-    this.refs.me.onDisconnect().remove();
+    if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const joinT=this.now(),r=this.refs;
     const up=s=>{if(s.key!==this.uid)onPlayerNode(s.key,s.val())};
     r.players.on('child_added',up);r.players.on('child_changed',up);
@@ -2748,7 +2749,7 @@ const Net={
   },
   leave(){
     clearInterval(this.pubTimer);clearInterval(this.tickTimer);
-    if(this.refs){const r=this.refs;try{r.players.off();r.events.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.events.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
     this.refs=null;this.room=null;online=false;this.amHost=false;this.host=null;this.myHs=null;this.lastHs=null;this.others.clear();
     try{if(/^#kf-/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   }

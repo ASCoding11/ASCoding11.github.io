@@ -1133,6 +1133,7 @@ body.nopicks #tUse{display:none}
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function () {
 'use strict';
@@ -2153,7 +2154,7 @@ var Net = {
       });
     }).then(function () {
       var R2 = self.refs;
-      R2.me.onDisconnect().remove();
+      if (window.NetKeep) R2.keep = NetKeep.hold(R2.me); else R2.me.onDisconnect().remove();
       var up = function (s) { if (s.key !== self.uid) onNode(s.key, s.val()); };
       R2.players.on('child_added', up); R2.players.on('child_changed', up);
       R2.players.on('child_removed', function (s) { delete self.others[s.key]; });
@@ -2177,7 +2178,7 @@ var Net = {
   },
   leave: function () {
     clearInterval(this.pubT); clearInterval(this.tickT);
-    if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
     this.refs = null; this.others = {};
     ON.on = false; ON.room = ''; ON.mid = 0; ON.m = null; ON.opp = ''; ON.host = false; ON.hostUid = '';
     try { if (/^#td-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

@@ -990,6 +990,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
   root.GPCore = api;
 })(typeof window !== 'undefined' ? window : this);
 </script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function () {
 'use strict';
@@ -1806,7 +1807,7 @@ var Net = {
     this.j = Math.round(this.now()); ON.on = true; ON.mid = 0; ON.rd = 0;
     try { await withTimeout(this.refs.me.set(this.stateOf()), 10000, NET_BLOCKED); }
     catch (e) { ON.on = false; this.refs = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : TX('The database rules blocked the game ({e}).', { e: e.code || e.message })); }
-    this.refs.me.onDisconnect().remove();
+    if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     var self = this, up = function (sn) { if (sn.key !== self.uid) onNode(sn.key, sn.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', function (sn) { delete self.others[sn.key]; });
@@ -1842,7 +1843,7 @@ var Net = {
   tick: function () { if (ON.on && this.refs) roomTick(); },
   leave: function () {
     clearInterval(this.pubT); clearInterval(this.tickT);
-    if (this.refs) { var r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { var r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
     this.refs = null; this.room = ''; this.others = {}; this.claim = null;
     ON.on = false; ON.mid = 0; ON.rd = 0; ON.oppUid = ''; ON.ox = ON.oy = 0; ON.ser = null;
     try { if (/^#gk-/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

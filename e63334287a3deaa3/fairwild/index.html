@@ -580,6 +580,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../netkeep.js" defer></script>
 <script>
 window.GolfLooks = {};   // what a player has won in this game's drops: locker.js fills it in, only for someone who may see it (gameshop.js)
 /*
@@ -6503,7 +6504,7 @@ const Net = {
     this.j = Math.round(this.now());
     try { await withTimeout(this.refs.me.set(myNode()), 10000, NET_BLOCKED); }
     catch (e) { this.refs = null; this.room = null; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'permission denied') + '). They need to allow rooms/gt-… the same way they allow the other games\' rooms.'); }
-    this.refs.me.onDisconnect().remove();
+    if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up = (s) => { if (s.key !== this.uid) onNode(s.key, s.val()); };
     this.refs.players.on('child_added', up); this.refs.players.on('child_changed', up);
     this.refs.players.on('child_removed', (s) => { if (s.key !== this.uid) { this.others.delete(s.key); netChanged(); } });
@@ -6513,7 +6514,7 @@ const Net = {
   live(uid) { const o = this.others.get(uid); return !!o && this.now() - o.ts < LIVE_MS; },
   elect() { let best = this.uid, bj = this.j; for (const [k, v] of this.others) { if (!this.live(k)) continue; if (v.j < bj || (v.j === bj && k < best)) { best = k; bj = v.j; } } return best; },
   leave() {
-    if (this.refs) { const r = this.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
+    if (this.refs) { const r = this.refs; try { if (r.keep) r.keep(); r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) {} }
     this.refs = null; this.room = null; this.others.clear();
     MP.hostUid = ''; MP.cfg = null; MP.mStr = ''; clearInterval(MP.hb); MP.hb = 0;
     try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}

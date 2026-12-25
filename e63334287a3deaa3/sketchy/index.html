@@ -358,6 +358,7 @@ body.land .lob .grid{grid-template-columns:1fr 1fr}   /* four across cuts the ch
 <div id="toast" role="status"></div>
 
 <script src="words.js"></script>
+<script src="../netkeep.js" defer></script>
 <script>
 (function(){
 'use strict';
@@ -820,7 +821,7 @@ const Net={
     this.j=Math.round(this.now());
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database turned the game down ('+(e.code||e.message||'permission denied')+').')}
-    this.refs.me.onDisconnect().remove();
+    if (window.NetKeep) this.refs.keep = NetKeep.hold(this.refs.me); else this.refs.me.onDisconnect().remove();
     const up=s=>{if(s.key!==this.uid&&isId(s.key))onNode(s.key,s.val())};
     this.refs.players.on('child_added',up);this.refs.players.on('child_changed',up);
     this.refs.players.on('child_removed',s=>{if(s.key!==this.uid)onNodeGone(s.key)});
@@ -828,7 +829,7 @@ const Net={
   },
   upd(o){if(!this.refs)return;o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).catch(()=>{})},
   leave(){
-    if(this.refs){const r=this.refs;try{r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
+    if(this.refs){const r=this.refs;try{if(r.keep)r.keep();r.players.off();r.me.onDisconnect().cancel();r.me.remove()}catch(e){}}
     this.refs=null;this.nodes.clear();this.loaded=false;
   }
 };
