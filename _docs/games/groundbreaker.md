@@ -53,6 +53,17 @@ why) before changing it.
   its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
   not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
   has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+- **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
+  looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
+  a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
+  their wind-up meets their blow and beats it (`meet` in `js/foe.js`). Thrown at a building he goes through it
+  (`knockV`). Somebody already beaten is finished by the next blow, wherever they are: they used to be punched on out
+  of the town. A body hit gives way from the side the blow came from (`HITS`, `AP.flinch`).
+- **He can always be seen**: dust and light between the camera and him, or whoever he is after, is cut away in the
+  shader (`F.clr`, `gapAt` in `js/fx.js`). The biggest blows are drawn in two inks for a frame (`F.ink`): once a second
+  at most, never with flashes off.
+- **A tap of Jump is a jump** even once he can fly: up and down again (`S.hop`). Jump again in the air, a blow or the
+  edge of a roof, and he stays up. It used to leave him hanging 3 m over the street.
 - **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
   again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
   the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).

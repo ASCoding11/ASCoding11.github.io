@@ -245,7 +245,7 @@
     // one over the distance is a straight line across any flat face, so wherever it bends there is an edge or a crease: that is where the pen goes
     P.fin = pass([
       'uniform sampler2D tA; uniform sampler2D tB; uniform highp sampler2D tD; uniform vec2 uPx; uniform float uAA; uniform float uExp; uniform float uSat; uniform float uVig; uniform float uBloom; uniform vec3 uPaper; uniform vec3 uInk; uniform vec4 uLine;',
-      'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime; uniform vec3 uSpeed; uniform vec4 uBurst; uniform float uFade; uniform float uCharge; uniform float uBeat; uniform vec2 uNF; uniform float uAsp;',
+      'uniform vec3 uFlash; uniform float uHurt; uniform float uLow; uniform float uTime; uniform vec3 uSpeed; uniform vec4 uBurst; uniform float uFade; uniform float uCharge; uniform float uBeat; uniform vec2 uNF; uniform float uAsp; uniform float uInked;',
       'float luma(vec3 c){ return dot(c, vec3(0.2126, 0.7152, 0.0722)); }', 'float hash(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }',
       'float iz(vec2 uv){ float d = texture2D(tD, uv).r; return (uNF.y - d * (uNF.y - uNF.x)) / (uNF.x * uNF.y); }',
       'float inkAt(vec2 uv){ float c = iz(uv), far = 1.0 / max(c, 1e-6); if (far > uLine.y) { vec2 o = uPx * uLine.x; float m = max(max(iz(uv + vec2(o.x, 0.0)), iz(uv - vec2(o.x, 0.0))), max(iz(uv + vec2(0.0, o.y)), iz(uv - vec2(0.0, o.y)))); return 0.0; }',
@@ -259,6 +259,7 @@
       'void main(){ vec2 d = vUv - 0.5; float r2 = dot(d, d); vec3 c = scene(vUv); float ink = inkAt(vUv);',
       '  float sk = uSpeed.z * smoothstep(0.03, 0.42, r2 * 1.5);', '  if (sk > 0.004) { vec2 sv = (vUv - uSpeed.xy) * sk; vec3 acc = c; for (int i = 1; i < 6; i++) acc += texture2D(tA, vUv - sv * (float(i) + hash(vUv + uTime) - 0.5) * 0.02).rgb; c = acc / 6.0; ink *= 1.0 - sk * 0.7; }',
       '  c = mix(c, uInk, ink * uLine.z); c += texture2D(tB, vUv).rgb * uBloom + uFlash; c *= uExp;',
+      '  if (uInked > 0.5) c = mix(vec3(0.02, 0.012, 0.03), vec3(1.42, 1.28, 0.98), smoothstep(0.30, 0.34, luma(c)));',
       // at full speed the edges of the page are scratched with white strokes that run from where you are going
       // where a blow lands: a drawn burst of long uneven spikes, hollow in the middle so you still see the two of them
       '  if (uBurst.z > 0.01) { vec2 q = vUv - uBurst.xy; q.x *= uAsp; float r = length(q), a = atan(q.y, q.x) / 6.28318 * 15.0, id = floor(a), da = (fract(a) - 0.5) / 15.0 * 6.28318, h = hash(vec2(mod(id + 15.0, 15.0), uBurst.w)), len = uBurst.z * (0.075 + 0.20 * h * h), in0 = uBurst.z * 0.034, t = (r - in0) / (len - in0), w0 = uBurst.z * 0.0125 * (0.6 + h); float d = abs(r * sin(da + (h - 0.5) * 0.12)) - w0 * (1.0 - t); if (t > 0.0 && t < 1.12) c = d < 0.0 ? vec3(1.6, 1.42, 1.08) : d < uBurst.z * 0.0045 ? vec3(0.02, 0.012, 0.03) : c; }',
@@ -267,7 +268,7 @@
       '  c = mix(c, vec3(luma(c)) * vec3(1.0, 0.93, 0.9), uLow * 0.62); c = mix(c, vec3(0.62, 0.05, 0.05), max(uHurt * 0.75, uLow * (0.35 + 0.2 * uBeat)) * smoothstep(0.12, 0.62, r2 * 1.6));',
       '  c = pow(max(c, 0.0), vec3(1.0 / 2.2)); c *= 1.0 - uVig * smoothstep(0.25, 0.95, sqrt(r2) * 1.2); gl_FragColor = vec4(c * (1.0 - uFade), 1.0); }'].join('\n'), {
       tA: { value: null }, tB: { value: null }, tD: { value: P.hdr.depthTexture }, uPx: { value: new T.Vector2() }, uAA: { value: 1 }, uExp: { value: 1 }, uSat: { value: 1 }, uVig: { value: .1 }, uBloom: { value: 0 }, uPaper: { value: new T.Vector3(1, 1, 1) }, uInk: { value: new T.Color(0, 0, 0) }, uLine: { value: new T.Vector4(1.2, 900, 1, 0) },
-      uFlash: { value: R.flash }, uHurt: { value: 0 }, uLow: { value: 0 }, uTime: { value: 0 }, uSpeed: { value: new T.Vector3(0.5, 0.5, 0) }, uBurst: { value: R.burst = new T.Vector4(0.5, 0.5, 0, 1) }, uFade: { value: 0 }, uCharge: { value: 0 }, uBeat: { value: 0 }, uNF: { value: new T.Vector2(.2, 3000) }, uAsp: { value: 1.6 } });
+      uFlash: { value: R.flash }, uHurt: { value: 0 }, uLow: { value: 0 }, uTime: { value: 0 }, uSpeed: { value: new T.Vector3(0.5, 0.5, 0) }, uBurst: { value: R.burst = new T.Vector4(0.5, 0.5, 0, 1) }, uFade: { value: 0 }, uCharge: { value: 0 }, uBeat: { value: 0 }, uNF: { value: new T.Vector2(.2, 3000) }, uAsp: { value: 1.6 }, uInked: R.inked = { value: 0 } });
     P.look = function (L) { var u = P.fin.uniforms; u.uExp.value = L.exp; u.uSat.value = L.sat; u.uVig.value = L.vig; u.uBloom.value = R.q.bloom ? L.bloom : 0; u.uPaper.value.fromArray(L.paper); u.uInk.value.copy(GB.col(L.ink)); u.uLine.value.z = L.line; P.pre.uniforms.uGlow.value = L.glow; };
     P.size = function (w, h) {
       P.hdr.setSize(w, h); var bw = w, bh = h; for (var i = 0; i < LEVELS; i++) { bw = Math.max(2, bw >> 1); bh = Math.max(2, bh >> 1); P.bl[i].setSize(bw, bh); } P.w = w; P.h = h; P.fin.uniforms.uPx.value.set(1 / w, 1 / h);

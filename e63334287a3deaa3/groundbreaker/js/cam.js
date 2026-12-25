@@ -10,8 +10,8 @@
   // side: over the right shoulder · up · back · fov · lead: how far it looks along the way of travel
   var MODE = C.MODE = {
     foot:   { side: .50, up: .30, back: 3.1, fov: 60, h: 1.45 }, close: { side: .55, up: .22, back: 2.0, fov: 50, h: 1.45 }, coil: { side: .35, up: .1, back: 3.9, fov: 56, h: 1.0 },
-    hover:  { side: .55, up: .55, back: 5.4, fov: 64, h: 1.25 }, fight: { side: .85, up: .75, back: 6.0, fov: 64, h: 1.25 }, carry: { side: .9, up: 1.5, back: 7.4, fov: 66, h: 1.5 },
-    fly:    { side: 0, up: 1.25, back: 5.6, fov: 70, h: .95 }, boost: { side: 0, up: 1.0, back: 5.0, fov: 92, h: .95 }, chase: { side: .3, up: .9, back: 6.5, fov: 84, h: .95 },
+    hover:  { side: .55, up: .55, back: 5.4, fov: 64, h: 1.25 }, fight: { side: .85, up: .60, back: 4.9, fov: 64, h: 1.25 }, carry: { side: .9, up: 1.5, back: 7.4, fov: 66, h: 1.5 },
+    fly:    { side: 0, up: 1.25, back: 5.6, fov: 70, h: .95 }, boost: { side: 0, up: 1.0, back: 5.0, fov: 92, h: .95 }, chase: { side: .3, up: .75, back: 5.3, fov: 84, h: .95 },
     slam:   { side: .2, up: 1.4, back: 7.0, fov: 80, h: .9 }, down: { side: .7, up: -.15, back: 2.6, fov: 46, h: .55 }
   };
   C.mode = 'foot'; var cur = Object.assign({}, MODE.foot), lag = { x: { x: 0, v: 0 }, y: { x: 0, v: 0 }, z: { x: 0, v: 0 } }, kp = { x: 0, v: 0 }, ky = { x: 0, v: 0 }, kf = { x: 0, v: 0 }, kz = { x: 0, v: 0 }, roll = 0, noiseT = 0, dNow = 4, shut = 0, near = 1, tc = new V3(), _t = {}, thin = false, eul = new T.Euler(0, 0, 0, 'YXZ'), hold = 0;
