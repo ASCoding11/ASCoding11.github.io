@@ -49,7 +49,7 @@
     via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
     // wheel ruts in the snow (ground.js: snowField): down the road, through the gate to the lorry that burnt and the one parked
     ruts: [[[12, 77], [10.2, 60], [5.05, 45], [0.72, 30], [0, 18], [0, 13], [-2.2, 8.6], [-0.6, 3.6], [2.6, 0.6]], [[0, 13], [3.6, 11.4], [7.4, 11.6], [11.8, 6.6], [13.2, 4.8]]],
-    mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -34, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
+    mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -37.5, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
     build: (b, L, rnd) => {
       // --- the fence, with the gate gap, the ditch gap and the collapsed stretch
       PR.wireFence(b, FX0, FZ1, -3.2, FZ1, { out: 1 }); PR.wireFence(b, 3.2, FZ1, FX1, FZ1, { out: 1 });
