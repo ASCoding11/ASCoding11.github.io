@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Docket reads your own homework list": "El Docket lee tu propia lista de tareas",
+    "Docket": "Docket",
+    "Type or paste your own homework list in the Docket, one per line, like “Math p. 112 due Friday”, and it finds the dates.": "Escribe o pega tu propia lista de tareas en el Docket, una por línea, como “Math p. 112 due Friday”, y encuentra las fechas.",
+    "It reads today, tomorrow, weekday names and dates like 1/12 at 11:59pm.": "Entiende hoy, mañana, los días de la semana y fechas como 1/12 a las 11:59pm, escritas en inglés.",
+    "A line with no date is pointed out instead of going missing.": "Si una línea no tiene fecha, te lo dice en vez de perderla.",
     "Rampline: calmer with reduced motion": "Rampline: más calma con movimiento reducido",
     "If your device is set to reduce motion, Speed effects now start switched off and the finish flash is gone.": "Si tu dispositivo está configurado para reducir el movimiento, los efectos de velocidad ahora empiezan desactivados y ya no hay destello en la meta.",
     "You can still turn Speed effects on in settings.": "Aún puedes activar los efectos de velocidad en los ajustes.",
