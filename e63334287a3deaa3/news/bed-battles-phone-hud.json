@@ -1,0 +1,23 @@
+{
+  "kind": "fix",
+  "title": "Bed Battles has a clear aim on phones",
+  "tags": [
+    "Bed Battles"
+  ],
+  "items": [
+    "Carry as many items as you like: the item bar and health no longer cover the crosshair.",
+    "News lines, your resources and the big messages no longer cover each other.",
+    "Hold your phone sideways and Play vs bots is right there on the start card.",
+    "How to play starts with the touch controls.",
+    "The stick and buttons can be seen against clouds too."
+  ],
+  "es": {
+    "Bed Battles has a clear aim on phones": "Bed Battles deja la mira libre en el móvil",
+    "Bed Battles": "Bed Battles",
+    "Carry as many items as you like: the item bar and health no longer cover the crosshair.": "Lleva todos los objetos que quieras: la barra de objetos y la vida ya no tapan la mira.",
+    "News lines, your resources and the big messages no longer cover each other.": "Las noticias, tus recursos y los mensajes grandes ya no se tapan entre sí.",
+    "Hold your phone sideways and Play vs bots is right there on the start card.": "Con el móvil en horizontal, el botón Play vs bots ya se ve en la tarjeta de inicio.",
+    "How to play starts with the touch controls.": "How to play empieza con los controles táctiles.",
+    "The stick and buttons can be seen against clouds too.": "El mando y los botones se ven también delante de las nubes."
+  }
+}
