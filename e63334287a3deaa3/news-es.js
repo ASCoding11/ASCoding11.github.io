@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Shell Crackers: a clearer screen on phones": "Shell Crackers: una pantalla más clara en el móvil",
+    "Shell Crackers": "Shell Crackers",
+    "The Controls list now shows your touch buttons instead of keyboard keys.": "La lista de controles ahora muestra tus botones táctiles en vez de teclas.",
+    "Held sideways, the kill feed stays clear of Reload and Bomb, and Play again is in view after a match.": "En horizontal, los avisos ya no tapan Recargar ni Bomba, y Jugar otra vez queda a la vista tras la partida.",
     "Rumble Karts: a tidier screen on phones": "Rumble Karts: una pantalla más ordenada en el móvil",
     "Rumble Karts": "Rumble Karts",
     "The round-over card now fits a phone held either way, with nothing on top of it, and you can leave from it.": "La tarjeta de fin de ronda ya cabe con el móvil en vertical o en horizontal, sin nada encima, y puedes salir desde ella.",

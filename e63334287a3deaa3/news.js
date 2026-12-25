@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.61', title: 'Shell Crackers: a clearer screen on phones', kind: 'fix',
+     tags: ['Shell Crackers'], items: [
+      'The Controls list now shows your touch buttons instead of keyboard keys.',
+      'Held sideways, the kill feed stays clear of Reload and Bomb, and Play again is in view after a match.']},
     {date: '2026-12-24', version: '2.188.60', title: 'Rumble Karts: a tidier screen on phones', kind: 'fix',
      tags: ['Rumble Karts'], items: [
       'The round-over card now fits a phone held either way, with nothing on top of it, and you can leave from it.',
