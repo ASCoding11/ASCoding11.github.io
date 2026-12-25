@@ -16,8 +16,9 @@
  *                             amount (the price on the table), by (who named it), status (open | accepted | declined |
  *                             withdrawn | paid | closed), hist [{ by, amount, note, at }], payStarted, checkout (the
  *                             Stripe page the buyer was sent to), paidAt, session and pi (the payment that counted),
- *                             paid, money (refunds and disputes, see marketReversed), flag (why an owner should look at
- *                             it: dispute | owed | twice | report), flagPi (the payment to open in Stripe) and flagWhy
+ *                             paid (cents), money { charged, refunded } and disputes { <id>: { status, at, pi, main, seen,
+ *                             back } } (see marketReversed), twice (a second payment, to be refunded), report { why } (from
+ *                             the buyer, after paying), look (true while an owner should look at it, see issues)
  *   marketSellers/{uid}       acct (the seller's Stripe Connect account), ready (it can be paid)
  *   marketReports/{id}_{uid}  listing, uid, reason, at
  *   marketMeta/board          rev: changes with every write to marketListings, so a copy of the list can be reused
@@ -34,7 +35,7 @@
  * and the admins, its photos are no longer served to anyone, and its open offers are closed.
  */
 import { DOCS, FS, googleToken, googleUser, stripe, json, cors, allowedOrigin, readBody, underLimit } from './_lib.js';
-import { DISPUTE_FREE, mayPay, noteReversal, recordUnclaimed } from './_wallet.js';
+import { DISPUTE_FREE, mayPay, recordUnclaimed } from './_wallet.js';
 import { OWNERS } from './_captains.js';
 import { isExplicit, RULES } from './_explicit.js';
 
@@ -134,14 +135,21 @@ function del(coll, id) { return { delete: DOCS + '/' + coll + '/' + id }; }
 // False when a row changed under us (someone else got there first); the caller says "try again".
 async function commit(env, writes) {
   if (writes.some(w => (w.update ? w.update.name : w.delete).startsWith(DOCS + '/marketListings/'))) writes = writes.concat([put('marketMeta', 'board', { rev: newId() })]);
-  const r = await fsCall(env, ':commit', { writes });
-  if (r.ok) return true;
-  if (r.status === 409 || r.status === 404 || r.status === 400) {
+  for (let i = 0; ; i++) {
+    const r = await fsCall(env, ':commit', { writes });
+    if (r.ok) return true;
     const t = await r.text();
+    // Somebody else was writing one of these rows at that very moment (marketMeta/board is in most writes): not a change of
+    // ours that went stale, so try again shortly.
+    if (r.status === 409 && /ABORTED/.test(t)) {
+      if (i >= 4) throw new Err(503, 'The Marketplace is busy. Try again in a moment.');
+      await new Promise(ok => setTimeout(ok, 40 + Math.random() * 120 * (i + 1)));
+      continue;
+    }
+    if (r.status !== 409 && r.status !== 404 && r.status !== 400) throw new Error('Firestore error ' + r.status);
     if (r.status !== 400 || /FAILED_PRECONDITION/.test(t)) return false;
     throw new Error('Firestore error 400 ' + t.slice(0, 200));
   }
-  throw new Error('Firestore error ' + r.status);
 }
 async function save(env, writes) { if (!(await commit(env, writes))) throw new Err(409, 'That just changed. Refresh and try again.'); }
 
@@ -225,12 +233,27 @@ function offerView(d, uid, listing) {
 // What happened to a payment afterwards: refunded and back (taken back from the seller) in cents of the sale, dispute open,
 // lost (the buyer's bank gave them the money back) or won. Null when nothing did.
 function moneyView(o) {
-  const m = o.money;
-  if (!m) return null;
+  const m = o.money || {}, all = Object.values(o.disputes || {}).filter(x => x.main);
   const refunded = m.charged > 0 ? Math.round((o.paid || o.amount) * Math.min(1, (m.refunded || 0) / m.charged)) : 0;
-  const dispute = !m.dispute ? '' : m.dispute === 'lost' ? 'lost' : DISPUTE_FREE.includes(m.dispute) ? 'won' : 'open';
-  return refunded || dispute ? { refunded, dispute, back: m.back || 0 } : null;
+  const dispute = !all.length ? '' : all.some(isOpen) ? 'open' : all.some(x => x.status === 'lost') ? 'lost' : 'won';
+  return refunded || dispute ? { refunded, dispute, back: all.reduce((n, x) => n + (x.back || 0), 0) } : null;
 }
+function isOpen(x) { return x.status !== 'lost' && !DISPUTE_FREE.includes(x.status); }
+// What an owner should look at on a deal: { flag, key (which one, for settled), pi (the payment to open in Stripe), why }.
+//   dispute  a dispute to answer in Stripe      owed    one that was lost, with the seller's share not taken back yet
+//   twice    a second payment to refund         report  the buyer reported it after paying
+function issues(o) {
+  const out = [];
+  for (const [key, x] of Object.entries(o.disputes || {})) {
+    if (x.status === 'lost' && x.back === undefined) out.push({ flag: 'owed', key, pi: x.pi });
+    else if (isOpen(x) && !x.seen) out.push({ flag: 'dispute', key, pi: x.pi });
+  }
+  if (o.twice) out.push({ flag: 'twice', key: 'twice', pi: o.twice });
+  if (o.report) out.push({ flag: 'report', key: 'report', pi: o.pi || '', why: o.report.why || '' });
+  return out;
+}
+// Writes fields on a deal, if it hasn't changed since d was read, and works out again whether an owner should look at it.
+function noteDeal(d, f) { return put('marketOffers', d.id, Object.assign({}, f, { look: issues(Object.assign({}, d.data, f)).length > 0 }), { merge: true, at: d.at }); }
 // Keeps the "3 offers · best $25" line on a listing's card up to date.
 async function recount(env, listing) {
   const open = (await find(env, 'marketOffers', 'listing', listing)).filter(d => d.data.status === 'open');
@@ -340,22 +363,22 @@ async function report(env, user, body) {
   if (fresh) {
     const n = (d.data.reports || 0) + 1, f = { reports: n };
     if (n - (d.data.okReports || 0) >= HIDE_AT_REPORTS && d.data.status === 'active') f.status = 'hidden';
-    const w = [put('marketListings', d.id, f, { merge: true })];
-    // The person who bought it: something went wrong with the sale, so the owners hear about that straight away.
-    const oid = await offerId(d.id, user.uid), o = d.data.deal === oid ? await getDoc(env, 'marketOffers', oid) : null;
-    if (o && o.data.status === 'paid' && !o.data.flag) w.push(put('marketOffers', oid, { flag: 'report', flagPi: o.data.pi || '', flagWhy: text(body.reason, 300) }, { merge: true }));
-    await commit(env, w);
+    await commit(env, [put('marketListings', d.id, f, { merge: true })]);
   }
+  // From the person who bought it, something went wrong with the sale: the owners hear about that straight away, also
+  // when they had reported the listing before they bought it.
+  const oid = await offerId(d.id, user.uid), o = d.data.deal === oid ? await getDoc(env, 'marketOffers', oid) : null;
+  if (o && o.data.status === 'paid') await save(env, [noteDeal(o, { report: { why: text(body.reason, 300) } })]);
   return { ok: true };
 }
 
 // ---------- for the owners: what needs a look ----------
-// Listings hidden after reports, and deals with a flag. Shown at the top of an owner's My deals.
+// Listings hidden after reports, and deals with something on them (issues). Shown at the top of an owner's My deals.
 async function needsLook(env) {
-  const [deals, hidden] = await Promise.all([find(env, 'marketOffers', 'flag', ['dispute', 'owed', 'twice', 'report'], 50), find(env, 'marketListings', 'status', 'hidden', 30)]);
+  const [deals, hidden] = await Promise.all([find(env, 'marketOffers', 'look', true, 50), find(env, 'marketListings', 'status', 'hidden', 30)]);
   const said = hidden.length ? await find(env, 'marketReports', 'listing', hidden.map(d => d.id), 300) : [];
   return {
-    deals: deals.map(d => ({ id: d.id, listing: d.data.listing, title: d.data.title, amount: d.data.paid || d.data.amount, flag: d.data.flag, pi: d.data.flagPi || '', why: d.data.flagWhy || '' })),
+    deals: deals.flatMap(d => issues(d.data).map(x => Object.assign({ id: d.id, listing: d.data.listing, title: d.data.title, amount: d.data.paid || d.data.amount }, x))),
     hidden: hidden.map(d => ({ id: d.id, title: d.data.title, price: d.data.price, photos: d.data.photos || 0, updated: d.data.updated,
       why: said.filter(r => r.data.listing === d.id && r.data.reason).map(r => r.data.reason) }))
   };
@@ -368,14 +391,15 @@ async function restore(env, user, body) {
   await save(env, [put('marketListings', d.id, { status: 'active', okReports: d.data.reports || 0, updated: Date.now() }, { merge: true, at: d.at })]);
   return { ok: true };
 }
-// An owner has dealt with a flagged deal. Money still owed by the seller is let go: Stripe's retries stop asking for it.
+// An owner has dealt with one of a deal's issues, named by body.flag and body.key as their page showed it. Money still owed by
+// the seller is let go: Stripe's retries stop asking for it.
 async function settled(env, user, body) {
   if (!isAdmin(env, user)) throw new Err(403, 'Only the site’s owners can do that.');
   const d = OFFER_RE.test(String(body.offer || '')) ? await getDoc(env, 'marketOffers', body.offer) : null;
-  if (!d || !d.data.flag) throw new Err(404, 'That one is already dealt with.');
-  const f = { flag: '' };
-  if (d.data.flag === 'owed') f.money = Object.assign({ back: 0 }, d.data.money);
-  await save(env, [put('marketOffers', d.id, f, { merge: true, at: d.at })]);
+  const x = d && issues(d.data).find(i => i.key === body.key && i.flag === body.flag);
+  if (!x) throw new Err(409, 'That one has changed. Have another look.');
+  const dispute = (f) => ({ disputes: Object.assign({}, d.data.disputes, { [x.key]: Object.assign({}, d.data.disputes[x.key], f) }) });
+  await save(env, [noteDeal(d, x.flag === 'owed' ? dispute({ back: 0 }) : x.flag === 'dispute' ? dispute({ seen: true }) : x.flag === 'twice' ? { twice: '' } : { report: null })]);
   return { ok: true };
 }
 
@@ -539,8 +563,9 @@ async function pay(env, user, body) {
   const s = await sellerState(env, o.seller);
   if (!s.ready) throw new Err(409, 'The seller can’t be paid yet. Try again later.');
   // Pressed Pay before: go back to that page while it's open, so the same deal can't be paid on two of them.
-  const was = o.checkout ? await stripe(env, 'GET', 'checkout/sessions/' + o.checkout).catch(() => null) : null;
-  if (was && was.status === 'complete') throw new Err(409, 'You’ve already paid for this. It can take a minute to show up here.');
+  // (If Stripe can't say how that page stands, stop here: opening another could charge the buyer twice.)
+  const was = o.checkout ? await stripe(env, 'GET', 'checkout/sessions/' + o.checkout).catch(e => { if (e.status === 404) return null; throw e; }) : null;
+  if (was && was.status === 'complete' && !(await payFailed(env, was))) throw new Err(409, 'You’ve already paid for this. It can take a minute to show up here, or a few days from a bank account.');
   if (was && was.status === 'open' && was.url) return { url: was.url };
   const back = backUrl(body.back, env), fee = split(o.amount, l.data.feePct || 0).fee;
   const ret = k => { const u = new URL(back); u.searchParams.set(k, oid); return u.toString(); };
@@ -560,6 +585,12 @@ async function pay(env, user, body) {
   return { url: session.url };
 }
 
+// A finished Stripe page whose payment didn't come through after all (from a bank account, that can take days to show).
+async function payFailed(env, s) {
+  if (s.payment_status !== 'unpaid' || !s.payment_intent) return false;
+  return ['requires_payment_method', 'canceled'].includes((await stripe(env, 'GET', 'payment_intents/' + s.payment_intent)).status);
+}
+
 // Called by the Stripe webhook (functions/api/stripe-webhook.js) when a marketplace payment has gone through. This is
 // the only thing that marks a deal paid, which is what lets the two people see each other. Safe to run twice. A payment
 // that can't count (a test card, a deal that is already paid) is written to orders/ as unclaimed.
@@ -572,12 +603,12 @@ export async function marketPaid(env, session, at) {
   if (o.status === 'paid') {
     if (o.session === session.id) return {};
     await recordUnclaimed(env, session, at, 'paid twice');
-    if (!(await commit(env, [put('marketOffers', oid, { flag: 'twice', flagPi: pi }, { merge: true, at: d.at })]))) throw new Error('could not flag the second payment');
+    if (!(await commit(env, [noteDeal(d, { twice: pi })]))) throw new Error('could not flag the second payment');
     return { unclaimed: 'paid twice' };
   }
   const gone = !!l && l.data.status === 'sold' && l.data.deal !== oid;   // someone else has bought it already
-  const w = [put('marketOffers', oid, Object.assign({ status: 'paid', paidAt: at, session: session.id, pi, paid: session.amount_total || o.amount, updated: at,
-    hist: push(o, { by: 'buyer', amount: o.amount, at, kind: 'paid' }) }, gone ? { flag: 'twice', flagPi: pi } : {}), { merge: true, at: d.at })];
+  const w = [noteDeal(d, Object.assign({ status: 'paid', paidAt: at, session: session.id, pi, paid: session.amount_total || o.amount, updated: at,
+    hist: push(o, { by: 'buyer', amount: o.amount, at, kind: 'paid' }) }, gone ? { twice: pi } : {}))];
   if (!gone) {
     w.push(put('marketListings', o.listing, { status: 'sold', deal: oid, updated: at, offers: 0, top: 0 }, { merge: true }));
     for (const x of await find(env, 'marketOffers', 'listing', o.listing))
@@ -588,29 +619,32 @@ export async function marketPaid(env, session, at) {
 }
 
 // A refund or a dispute of a marketplace payment (from the webhook, which found its Checkout session s). It is noted on the
-// deal as money { amount, charged, refunded, dispute (Stripe's word for how it stands), disputeAt, back }, which both people
-// see; the deal stays paid. A dispute is flagged for the owners, who have to answer it in Stripe. Stripe takes a lost one
-// from the site's balance although the seller has the money, so what the seller was paid is taken back from them (back, in
-// cents). If they haven't got it any more that fails, and so does this: Stripe sends the event again for three days, and
-// the deal is flagged as owed until it works or an owner lets it go.
+// deal, which stays paid, and both people see it. A refund only counts for the payment that counted; a dispute is noted for
+// a second payment too, because that one also went to the seller. An open dispute shows up for the owners, who have to
+// answer it in Stripe. Stripe takes a lost one from the site's balance although the seller has the money, so what the seller
+// was paid is taken back from them (back, in cents, on that dispute). If they haven't got it any more that fails, and so does
+// this: Stripe sends the event again for about three days, and the owners see it until it works or they let it go.
 export async function marketReversed(env, ev, s, at) {
-  const o = ev.data.object, isDispute = /^charge\.dispute\./.test(ev.type), m = s.metadata || {}, oid = String(m.offer || '');
-  const d = OFFER_RE.test(oid) ? await getDoc(env, 'marketOffers', oid) : null;
-  if (!d || !mayPay(env, String(m.uid || ''))) return { skipped: 'no such deal' };
+  const o = ev.data.object, m = s.metadata || {}, oid = String(m.offer || ''), main = d => d.data.session === s.id;
+  const d = OFFER_RE.test(oid) && mayPay(env, String(m.uid || '')) ? await getDoc(env, 'marketOffers', oid) : null;
+  if (!d) return { skipped: 'no such deal' };
   if (d.data.status !== 'paid') throw new Error('the payment is not recorded yet');
-  if (d.data.session !== s.id) return { skipped: 'not the payment that counted' };
-  const old = d.data.money || {}, money = Object.assign({ amount: d.data.paid || d.data.amount }, old);
-  noteReversal(money, o, isDispute, Number.isSafeInteger(ev.created) ? ev.created * 1000 : at);
-  const lost = money.dispute === 'lost', owed = lost && money.back === undefined;
-  if (['refunded', 'charged', 'dispute', 'disputeAt'].some(k => money[k] !== old[k])) {
-    const f = { money, updated: at };
-    if (isDispute) Object.assign(f, { flag: owed ? 'owed' : lost || DISPUTE_FREE.includes(money.dispute) ? '' : 'dispute', flagPi: String(s.payment_intent || '') });
-    if (!(await commit(env, [put('marketOffers', oid, f, { merge: true, at: d.at })]))) throw new Error('could not note it');
+  const note = async f => { if (!(await commit(env, [noteDeal(d, Object.assign(f, { updated: at }))]))) throw new Error('could not note it'); };
+  if (ev.type === 'charge.refunded') {
+    if (!main(d)) return { skipped: 'not the payment that counted' };
+    const old = d.data.money || {}, refunded = Math.max(old.refunded || 0, o.amount_refunded || 0);
+    if (refunded !== old.refunded) await note({ money: { charged: o.amount, refunded } });
+    return { refunded };
   }
-  if (!isDispute || !owed) return { noted: money.dispute || 'refund' };
-  money.back = await takeBack(env, o);
-  if (!(await commit(env, [put('marketOffers', oid, { money, flag: '' }, { merge: true })]))) throw new Error('could not note what was taken back');
-  return { back: money.back };
+  const id = String(o.id || ''), all = d.data.disputes || {}, old = all[id] || { at: 0 }, evAt = Number.isSafeInteger(ev.created) ? ev.created * 1000 : at;
+  if (!/^\w{1,100}$/.test(id)) return { skipped: 'no dispute' };
+  const now = evAt < old.at ? old : Object.assign({}, old, { status: String(o.status || 'needs_response').slice(0, 30), at: evAt, pi: String(s.payment_intent || ''), main: main(d) });
+  if (now.status !== old.status) await note({ disputes: Object.assign({}, all, { [id]: now }) });
+  if (now.status !== 'lost' || now.back !== undefined) return { dispute: now.status };
+  now.back = await takeBack(env, o);
+  const d2 = await getDoc(env, 'marketOffers', oid);   // noted above, so it has changed
+  if (!(await commit(env, [noteDeal(d2, { disputes: Object.assign({}, d2.data.disputes, { [id]: now }) })]))) throw new Error('could not note what was taken back');
+  return { back: now.back };
 }
 // Takes the seller's share of a lost dispute back from their Stripe account, and gives them back the fees that came out of
 // it. Returns the cents reversed. The dispute's id goes on the reversal, so asking again never takes it twice.

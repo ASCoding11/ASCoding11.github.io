@@ -521,7 +521,7 @@ export const DISPUTE_FREE = ['won', 'warning_closed'];
 // Puts a refund or dispute event into the order: refunded (the most seen, so late events change nothing), charged (the
 // charge's own total, in the currency of amount_refunded: a player abroad may have paid in theirs, see creditEmeralds), and
 // the newest dispute status. -> { disputed, amt (what was charged; 0: not known), refunded (at most amt) }
-export function noteReversal(order, o, isDispute, evAt) {
+function noteReversal(order, o, isDispute, evAt) {
   if (!isDispute) {
     order.refunded = Math.max(int(order.refunded) ? order.refunded : 0, int(o.amount_refunded) ? o.amount_refunded : 0);
     if (int(o.amount) && o.amount > 0) order.charged = o.amount;

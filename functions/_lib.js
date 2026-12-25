@@ -120,7 +120,7 @@ export async function stripe(env, method, path, params, fetchFn, once) {
   const r = await fetchFn(url, { method, headers: Object.assign({ Authorization: 'Bearer ' + env.STRIPE_SECRET_KEY,
     'Content-Type': 'application/x-www-form-urlencoded' }, once ? { 'Idempotency-Key': once } : {}), body: method === 'GET' ? undefined : form(params || {}) });
   const data = await r.json();
-  if (!r.ok) throw new Error((data.error && data.error.message) || 'Stripe error ' + r.status);
+  if (!r.ok) throw Object.assign(new Error((data.error && data.error.message) || 'Stripe error ' + r.status), { status: r.status });
   return data;
 }
 // Checks the Stripe-Signature header against the raw body. Returns the parsed event, or null.

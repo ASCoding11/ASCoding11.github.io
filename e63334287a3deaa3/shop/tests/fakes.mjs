@@ -58,6 +58,7 @@ export function fakeFirestore() {
   function getPath(fields, dotted) { let f = { mapValue: { fields } }; for (const p of dotted.split('.')) { f = f && f.mapValue && f.mapValue.fields && f.mapValue.fields[p]; } return f; }
   const api = {
     docs, writes: 0, commits: 0, aborts: 0,
+    busy: 0,   // this many of the next commits outside a transaction are refused as contention
     // gate: n > 0 holds transaction commits until n of them have arrived (or 2 s pass), so a test of a race is a real
     // race every run and not only when the requests happen to overlap. It resets itself to 0 when it opens.
     gate: 0, held: [],
@@ -70,6 +71,7 @@ export function fakeFirestore() {
       if (u.pathname.endsWith(':rollback')) { txs.delete(body.transaction); return res(200, {}); }
       if (u.pathname.endsWith(':commit')) {
         api.commits++;
+        if (api.busy > 0 && !body.transaction) { api.busy--; return res(409, { error: { status: 'ABORTED', message: 'too much contention' } }); }
         await tick();
         if (api.gate > 0 && body.transaction) {
           await new Promise(ok => { api.held.push(ok); if (api.held.length >= api.gate) api.open(); else setTimeout(() => { if (api.held.includes(ok)) api.open(); }, 2000); });
@@ -135,7 +137,7 @@ export function fakeStripe(prices) {
   const api = { prices, sessions: [], paid: [], calls: 0,
     // For the Marketplace: charges by id (with their transfer), sellers' accounts by id, the reversals asked for, and
     // sellerBroke: true makes a reversal fail the way it does when the seller has no money left.
-    charges: {}, accounts: {}, reversals: [], sellerBroke: false,
+    charges: {}, accounts: {}, intents: {}, reversals: [], sellerBroke: false, down: false,
     async handle(url, opts) {
       api.calls++;
       const u = new URL(url), method = (opts && opts.method) || 'GET';
@@ -156,6 +158,9 @@ export function fakeStripe(prices) {
         api.sessions.push(s); return res(200, s);
       }
       const one = /^\/v1\/checkout\/sessions\/(\w+)(\/expire)?$/.exec(u.pathname), sess = one && api.sessions.find(s => s.id === one[1]);
+      if (api.down) return res(500, { error: { message: 'Stripe is down' } });
+      const intent = /^\/v1\/payment_intents\/(\w+)$/.exec(u.pathname);
+      if (intent && api.intents[intent[1]]) return res(200, api.intents[intent[1]]);
       if (sess) { if (one[2]) sess.status = 'expired'; return res(200, sess.status === 'open' ? sess : Object.assign({}, sess, { url: null })); }
       const acct = /^\/v1\/accounts\/(\w+)$/.exec(u.pathname), ch = /^\/v1\/charges\/(\w+)$/.exec(u.pathname), rev = /^\/v1\/transfers\/(\w+)\/reversals$/.exec(u.pathname);
       if (method === 'GET' && acct && api.accounts[acct[1]]) return res(200, api.accounts[acct[1]]);

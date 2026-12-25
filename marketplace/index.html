@@ -360,7 +360,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     return '<h2>Needs a look <span class="chip">Owners only</span></h2><div class="deals">' + k.deals.map(function (o) {
       return '<div class="deal look"><span><span class="ttl">' + esc(o.title) + ' · ' + usd(o.amount) + '</span><span class="meta">' + say[o.flag] + (o.why ? ' “' + esc(o.why) + '”' : '') + '</span></span><span class="end row">' +
         (o.pi ? '<a class="btn small" href="https://dashboard.stripe.com/payments/' + esc(o.pi) + '" target="_blank" rel="noopener">Open in Stripe</a>' : '') + '<a class="btn small" href="#item/' + o.listing + '">Listing</a>' +
-        '<button class="btn small" type="button" data-act="settled" data-id="' + o.id + '"' + (o.flag === 'owed' ? ' data-ask="1"' : '') + '>' + (o.flag === 'owed' ? 'Let it go' : 'Dealt with') + '</button></span></div>';
+        '<button class="btn small" type="button" data-act="settled" data-id="' + o.id + '" data-flag="' + o.flag + '" data-key="' + esc(o.key) + '">' + (o.flag === 'owed' ? 'Let it go' : 'Dealt with') + '</button></span></div>';
     }).join('') + k.hidden.map(function (l) {
       return '<div class="deal look"><span><span class="ttl">' + esc(l.title) + ' · ' + usd(l.price) + '</span><span class="meta">Hidden after reports.' + l.why.map(function (w) { return ' “' + esc(w) + '”'; }).join('') + '</span></span><span class="end row">' +
         '<a class="btn small" href="#item/' + l.id + '">Look at it</a><button class="btn small" type="button" data-act="restore" data-id="' + l.id + '">Put it back up</button></span></div>';
@@ -476,7 +476,7 @@ textarea.mk-in{min-height:120px;resize:vertical}
     pay: function (el) { goStripe(call('pay', { offer: el.dataset.id, back: here() }), el); },
     payouts: function (el) { goStripe(call('payouts', { back: here() }), el); },
     restore: function (el) { owner(call('restore', { id: el.dataset.id }), el, 'It’s back up.'); },
-    settled: function (el) { if (!el.dataset.ask || confirm('Stop trying to take this back from the seller? The site keeps the loss.')) owner(call('settled', { offer: el.dataset.id }), el, 'Taken off the list.'); },
+    settled: function (el) { if (el.dataset.flag !== 'owed' || confirm('Stop trying to take this back from the seller? The site keeps the loss.')) owner(call('settled', { offer: el.dataset.id, flag: el.dataset.flag, key: el.dataset.key }), el, 'Taken off the list.'); },
     remove: function (el) {
       if (!confirm('Take this listing down? Any open offers on it are closed.')) return;
       busy(el, true);

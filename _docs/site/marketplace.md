@@ -19,7 +19,7 @@ as the shop) with the Google sign-in from `account.js`, and the server reads and
 account, so **no security rules are needed** and the rules should not open these collections: `marketListings/{id}`,
 `marketPhotos/{id}_{n}` (JPEG bytes, shrunk in the browser to under 400 KB, which also drops location data),
 `marketOffers/{listing}_{hash of buyer}` (one thread per buyer per listing), `marketSellers/{uid}` (the seller's
-Stripe account) and `marketReports/{listing}_{uid}`. Queries filter on a single field, so no Firestore indexes need
+Stripe account), `marketReports/{listing}_{uid}` and `marketMeta/board` (see Limits). Queries filter on a single field, so no Firestore indexes need
 creating.
 
 **Money:** sellers are paid through Stripe Connect (Express accounts, set up from the page's "Set up payouts"
@@ -53,11 +53,12 @@ elsewhere, and "My deals" shows a count). Counted in analytics as `marketplace`.
 - *Disputes* have to be answered in Stripe by an owner. Stripe takes a lost one (and its dispute fee) from the site,
   although the seller has the money, so the seller's share is taken back from them automatically (`takeBack`: a transfer
   reversal that also gives them back the fees they paid). If they have no money left, Stripe repeats the event for about
-  three days and it is tried again each time; until then the deal is flagged as owed.
+  three days and it is tried again each time; until then the owners see it as owed. Each dispute is kept by its Stripe id
+  (`disputes`), so a second one, or one on a second payment, is handled by itself.
 
-**Needs a look** (owners only, at the top of My deals, counted in its badge): deals with a `flag` (`dispute`, `owed`,
-`twice` for a second payment, `report` when the person who paid reports the listing) and listings hidden after
-reports, with what people wrote. "Dealt with" clears a flag, "Let it go" also stops trying to take the money back, and
+**Needs a look** (owners only, at the top of My deals, counted in its badge): everything `issues` finds on a deal
+(`dispute`, `owed`, `twice` for a second payment, `report` when the person who paid reports the listing; `look` is true
+while there is any) and listings hidden after reports, with what people wrote. "Dealt with" clears one, "Let it go" also stops trying to take the money back, and
 "Put it back up" shows a hidden listing again, after which it takes three new reports to hide it.
 
 **Test cards:** with a Stripe test key in Cloudflare only captains can pay (`mayPay`, the same check as the shop); to

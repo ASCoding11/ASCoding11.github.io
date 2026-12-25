@@ -154,7 +154,7 @@ test('a dispute: flagged while it is open, and what the seller was paid is taken
   assert.equal((await ok(call('mine', OWNER))).look.deals.length, 0);
   // Events again, late and out of order.
   await hook('charge.dispute.closed', dispute('lost'), 2000); await hook('charge.dispute.created', dispute('needs_response'), 1000);
-  assert.equal(st.reversals.length, 1); assert.equal(row('marketOffers/' + offer).money.dispute, 'lost');
+  assert.equal(st.reversals.length, 1); assert.equal(row('marketOffers/' + offer).disputes.dp_1.status, 'lost');
 });
 
 test('a dispute that is won, or was only a question from the bank, takes nothing', async () => {
@@ -176,7 +176,7 @@ test('a seller with no money left: Stripe is asked to try again, the owners see 
   assert.equal((await hook('charge.dispute.closed', dispute('lost'), 2000)).data.back, 2000);
   assert.equal((await ok(call('mine', OWNER))).look.deals.length, 0);
   // Taken, but noting it failed: the next try finds the reversal by the dispute's id.
-  const d = fs.docs.get('marketOffers/' + offer), m = plain(d.fields).money; delete m.back; d.fields.money = encFields({ m }).m;
+  const d = fs.docs.get('marketOffers/' + offer), m = plain(d.fields).disputes; delete m.dp_1.back; d.fields.disputes = encFields({ m }).m;
   assert.equal((await hook('charge.dispute.closed', dispute('lost'), 2000)).data.back, 2000);
   assert.equal(st.reversals.length, 1);
 });
@@ -185,11 +185,81 @@ test('an owner can let it go, and then the retries stop', async () => {
   const { offer } = await sale();
   st.sellerBroke = true;
   await hook('charge.dispute.closed', dispute('lost'), 2000);
-  assert.equal((await call('settled', SELLER, { offer })).status, 403);
-  await ok(call('settled', OWNER, { offer }));
+  const owed = { offer, flag: 'owed', key: 'dp_1' };
+  assert.equal((await call('settled', SELLER, owed)).status, 403);
+  assert.equal((await call('settled', OWNER, Object.assign({}, owed, { flag: 'dispute' }))).status, 409);   // their page still showed it as open
+  await ok(call('settled', OWNER, owed));
   st.sellerBroke = false;
   assert.equal((await hook('charge.dispute.closed', dispute('lost'), 2000)).status, 200);
-  assert.equal(st.reversals.length, 0); assert.equal((await call('settled', OWNER, { offer })).status, 404);
+  assert.equal(st.reversals.length, 0); assert.equal((await call('settled', OWNER, owed)).status, 409);
+});
+
+test('two disputes on one payment are each taken back', async () => {
+  await sale();
+  await hook('charge.dispute.closed', dispute('lost', 800, 'dp_1'), 2000);
+  assert.equal((await hook('charge.dispute.closed', dispute('lost', 1200, 'dp_2'), 3000)).data.back, 1200);
+  assert.equal((await ok(call('mine', SELLER))).incoming[0].money.back, 2000);
+});
+
+test('a lost dispute on the second payment for a deal is taken back too', async () => {
+  const { offer } = await sale();
+  const again = { id: 'cs_two', mode: 'payment', payment_status: 'paid', payment_intent: 'pi_2', amount_total: 2000, metadata: { kind: 'market', offer, uid: BUYER } };
+  st.paid.push(again); st.charges.ch_2 = { id: 'ch_2', amount: 2000, transfer: { id: 'tr_2', amount: 2000, amount_reversed: 0, reversals: { data: [] } } };
+  await hook('checkout.session.completed', again);
+  const dp = s => ({ id: 'dp_2', charge: 'ch_2', payment_intent: 'pi_2', amount: 2000, status: s });
+  await hook('charge.dispute.created', dp('needs_response'), 1000);
+  assert.deepEqual((await ok(call('mine', OWNER))).look.deals.map(d => [d.flag, d.pi]), [['dispute', 'pi_2'], ['twice', 'pi_2']]);
+  assert.equal((await hook('charge.dispute.closed', dp('lost'), 2000)).data.back, 2000);
+  assert.equal(st.charges.ch_2.transfer.amount_reversed, 2000);
+  assert.equal((await ok(call('mine', BUYER))).buying[0].money, null);   // the payment that counted still stands
+});
+
+test('one thing to look at never hides another', async () => {
+  const { id, offer } = await sale();
+  await hook('checkout.session.completed', { id: 'cs_two', mode: 'payment', payment_status: 'paid', payment_intent: 'pi_2', amount_total: 2000, metadata: { kind: 'market', offer, uid: BUYER } });
+  await ok(call('report', BUYER, { id, reason: 'Broken' }));
+  await hook('charge.dispute.created', dispute('needs_response'), 1000);
+  const flags = async () => (await ok(call('mine', OWNER))).look.deals.map(d => d.flag);
+  assert.deepEqual(await flags(), ['dispute', 'twice', 'report']);
+  await hook('charge.dispute.closed', dispute('won'), 2000);
+  assert.deepEqual(await flags(), ['twice', 'report']);
+  await ok(call('settled', OWNER, { offer, flag: 'report', key: 'report' })); await ok(call('settled', OWNER, { offer, flag: 'twice', key: 'twice' }));
+  assert.deepEqual(await flags(), []); assert.equal(row('marketOffers/' + offer).look, false);
+});
+
+test('a dispute that was dealt with comes back up only if it is lost and the money is still owed', async () => {
+  const { offer } = await sale(), flags = async () => (await ok(call('mine', OWNER))).look.deals.map(d => d.flag);
+  await hook('charge.dispute.created', dispute('needs_response'), 1000);
+  await ok(call('settled', OWNER, { offer, flag: 'dispute', key: 'dp_1' }));
+  assert.deepEqual(await flags(), []);
+  st.sellerBroke = true; await hook('charge.dispute.closed', dispute('lost'), 2000);
+  assert.deepEqual(await flags(), ['owed']);
+});
+
+test('if Stripe can’t say how the first payment page stands, no second one is opened', async () => {
+  const { offer } = await deal();
+  await ok(call('pay', BUYER, { offer, back: BACK }));
+  st.down = true; assert.equal((await call('pay', BUYER, { offer, back: BACK })).status, 502);
+  st.down = false; assert.equal(st.sessions.length, 1);
+  st.sessions.length = 0;   // a page Stripe has never heard of (its key was swapped for another account's)
+  await ok(call('pay', BUYER, { offer, back: BACK })); assert.equal(st.sessions.length, 1);
+});
+
+test('a bank payment that failed later can be tried again, one that is on its way can’t', async () => {
+  const { offer } = await deal();
+  await ok(call('pay', BUYER, { offer, back: BACK }));
+  Object.assign(st.sessions[0], { status: 'complete', payment_status: 'unpaid', payment_intent: 'pi_1' });
+  st.intents.pi_1 = { status: 'processing' };
+  assert.equal((await call('pay', BUYER, { offer, back: BACK })).status, 409);
+  st.intents.pi_1.status = 'requires_payment_method';
+  await ok(call('pay', BUYER, { offer, back: BACK })); assert.equal(st.sessions.length, 2);
+});
+
+test('people writing at the same moment: tried again, and never reported as a change', async () => {
+  fs.busy = 3;
+  await ok(call('create', SELLER, ITEM));
+  fs.busy = 9;
+  assert.equal((await call('create', SELLER, ITEM)).status, 503);
 });
 
 test('only what is left with the seller is taken: part of it disputed, or reversed by hand before', async () => {
@@ -231,7 +301,10 @@ test('reports: three hide a listing, an owner sees why and can put it back, and 
 });
 
 test('a buyer who reports what they paid for reaches the owners straight away', async () => {
-  const { id } = await sale();
+  const { id, offer } = await deal();
+  await ok(call('report', BUYER, { id, reason: 'Is this real?' }));   // before paying: only a report
+  await ok(call('pay', BUYER, { offer, back: BACK }));
+  await hook('checkout.session.completed', finish(st.sessions[0], 1));
   await ok(call('report', OTHER, { id, reason: 'nosy' }));
   assert.equal((await ok(call('mine', OWNER))).look.deals.length, 0);
   await ok(call('report', BUYER, { id, reason: 'It never came' }));
