@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Battle Royale: the scrap count is clear in small windows",
+  "tags": [
+    "Battle Royale"
+  ],
+  "items": [
+    "Three-digit scrap no longer covers its picture when the game's window is small on a computer."
+  ],
+  "es": {
+    "Battle Royale: the scrap count is clear in small windows": "Battle Royale: la cuenta de chatarra se lee bien en ventanas pequeñas",
+    "Battle Royale": "Battle Royale",
+    "Three-digit scrap no longer covers its picture when the game's window is small on a computer.": "Una cuenta de chatarra de tres cifras ya no tapa su dibujo cuando la ventana del juego es pequeña en la computadora."
+  }
+}
