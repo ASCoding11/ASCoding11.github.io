@@ -77,9 +77,20 @@
      toon parts (no texture, no glow, not see-through) become ONE mesh with the colours painted on its vertices;
      everything else is merged with the other parts that share its material, which it keeps (so a tail light can
      still be brightened). Parts that move on their own must not be under root when it is baked: bake each rigid
-     piece (a limb, a head, a wheel, a car body) by itself. Sprites, instanced meshes and textured parts are left. */
-  var bakedMat = null, bkM = new THREE.Matrix4(), bkN = new THREE.Matrix3(), bkV = new THREE.Vector3(), bkC = new THREE.Color(), bkI = new THREE.Matrix4();
-  M.bake = function (root) {
+     piece (a limb, a head, a wheel, a car body) by itself. Sprites, instanced meshes and textured parts are left.
+     stands = true for buildings and scenery: their walls then go a little darker and cooler towards the ground (below). */
+  var bakedMat = null, footMat = null, bkM = new THREE.Matrix4(), bkN = new THREE.Matrix3(), bkV = new THREE.Vector3(), bkC = new THREE.Color(), bkI = new THREE.Matrix4();
+  /* A wall that is one flat colour down to the grass looks pasted on. This material shades upright faces by their height
+     over the ground: darkest where they meet it, gone by a metre up, then very slightly lighter to the top. It is worked
+     out in the shader, so it costs no shapes and no texture. */
+  M.footShade = function (m) {
+    m.onBeforeCompile = function (s) {
+      s.vertexShader = 'varying vec2 vFoot;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vFoot = vec2((modelMatrix * vec4(transformed, 1.0)).y, abs(normalize(mat3(modelMatrix) * objectNormal).y));');
+      s.fragmentShader = 'varying vec2 vFoot;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float fUp = smoothstep(0.35, 0.8, vFoot.y);\n diffuseColor.rgb *= mix(vec3(0.66, 0.66, 0.82), vec3(1.0), max(fUp, smoothstep(-0.15, 1.0, vFoot.x))) * mix(0.94, 1.03, max(fUp, smoothstep(0.0, 7.0, vFoot.x)));');
+    };
+    return m;
+  };
+  M.bake = function (root, stands) {
     root.updateMatrixWorld(true); bkI.copy(root.matrixWorld).invert();
     var list = [];
     root.traverse(function (o) {
@@ -114,7 +125,7 @@
       var G = groups[key], geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(G.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(G.nor, 3));
       if (G.plain) geo.setAttribute('color', new THREE.Float32BufferAttribute(G.col, 3));
-      var mt = G.plain ? (bakedMat || (bakedMat = M.toon({ vertexColors: true }))) : G.mat;
+      var mt = !G.plain ? G.mat : stands ? footMat || (footMat = M.footShade(M.toon({ vertexColors: true }))) : bakedMat || (bakedMat = M.toon({ vertexColors: true }));
       if (root.isMesh && gone[root.uuid] && first) { root.geometry = geo; root.material = mt; root.castShadow = G.cast; root.receiveShadow = G.recv; first = false; return; }
       var o = new THREE.Mesh(geo, mt); o.castShadow = G.cast; o.receiveShadow = G.recv; root.add(o);
     });
@@ -279,7 +290,7 @@
     root.userData.wheels = wheels; root.userData.body = body; root.userData.def = b; root.userData.car = car;
     if (!ghostM) { root.userData.far = function () { return farShape(car, b, looks, col, wstyle); }; cars.push(root); }
     // a soft blob shadow under the car (always; real shadows add to it on higher settings)
-    if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.6, b.L + 0.6));
+    if (!opts.ghost && !opts.noBlob) root.add(M.blob(b.W + 0.8, b.L + 0.8, true));
     return root;
   };
   // per-frame: spin wheels by distance, steer the front ones, roll and pitch the body, brake lights
@@ -290,18 +301,45 @@
     if (u.tail) u.tail.emissiveIntensity = braking ? 2.2 : 0.35;
   };
 
-  // ---------- blob shadow
-  var blobTex = null;
-  M.blob = function (w, d) {
-    if (!blobTex) {
-      var cv = document.createElement('canvas'); cv.width = cv.height = 64; var x = cv.getContext('2d');
-      var gr = x.createRadialGradient(32, 32, 4, 32, 32, 32); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      x.fillStyle = gr; x.fillRect(0, 0, 64, 64); blobTex = new THREE.CanvasTexture(cv);
+  /* ---------- the soft shadow where something meets the ground: round, or the shape of a car (long). Plum, not black, like the
+     shade on everything else. Paint, roads and floors lie up to 12 cm over the height it is drawn at and used to hide it, so
+     cars and people floated: its depth counts as a quarter of a metre nearer than it is (nearer), its place on the screen stays. */
+  var blobM = {}, SHADE = [30, 20, 66];
+  function nearer(m) {
+    m.onBeforeCompile = function (s) { s.vertexShader = s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vec4 gNear = projectionMatrix * vec4(mvPosition.xyz * (1.0 - 0.25 / max(1.0, length(mvPosition.xyz))), 1.0);\n gl_Position.z = gNear.z / gNear.w * gl_Position.w;'); };
+    return m;
+  }
+  function blobMat(long) {
+    var k = long ? 'long' : 'round'; if (blobM[k]) return blobM[k];
+    var W = 32, H = long ? 64 : 32, d = new Uint8Array(W * H * 4), i = 0;
+    for (var y = 0; y < H; y++) for (var x = 0; x < W; x++, i += 4) {
+      // how far out this dot is, 0 (under the thing) to 1 (the edge)
+      var u = Math.abs((x + 0.5) / W * 2 - 1), v = Math.abs((y + 0.5) / H * 2 - 1), o = long ? Math.hypot(Math.max(0, u - 0.52) / 0.48, Math.max(0, v - 0.72) / 0.28) : Math.max(0, Math.hypot(u, v) - 0.15) / 0.85, a = 1 - Math.min(1, o);
+      d[i] = SHADE[0]; d[i + 1] = SHADE[1]; d[i + 2] = SHADE[2]; d[i + 3] = 255 * (long ? 0.66 : 0.55) * a * a * (3 - 2 * a);
     }
-    var m = mat('blob', function () { return new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }); });
-    var p = new THREE.Mesh(geoC.plane || (geoC.plane = new THREE.PlaneGeometry(1, 1)), m);
-    p.rotation.x = -Math.PI / 2; p.scale.set(w, d, 1); p.position.y = 0.03; p.renderOrder = 1; p.userData.blob = true;
+    var t = new THREE.DataTexture(d, W, H, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true;
+    return (blobM[k] = nearer(new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false })));
+  }
+  M.blob = function (w, d, long) {
+    var p = new THREE.Mesh(geoC.plane || (geoC.plane = new THREE.PlaneGeometry(1, 1)), blobMat(long));
+    p.rotation.x = -Math.PI / 2; p.scale.set(w, d, 1); p.position.y = 0.04; p.renderOrder = 2; p.userData.blob = true;
     return p;
+  };
+  /* the same shade along the foot of walls: a strip OUT metres wide round each rectangle [x0, z0, x1, z1], one mesh for all */
+  var skirtM = null;
+  M.skirt = function (rects, out) {
+    var pos = [], col = [], e = out || 1.1;
+    rects.forEach(function (r) {
+      var X = [r[0] - e, r[0], r[2], r[2] + e], Z = [r[1] - e, r[1], r[3], r[3] + e];
+      for (var i = 0; i < 3; i++) for (var j = 0; j < 3; j++) {
+        if (i === 1 && j === 1) continue;   // the middle is inside the building
+        var q = [[i, j], [i, j + 1], [i + 1, j + 1], [i + 1, j]], flip = (i === 0 && j === 2) || (i === 2 && j === 0);   // a corner's two triangles meet across it, so the shade is cut round it and not squared off
+        (flip ? [0, 1, 2, 0, 2, 3] : [1, 2, 3, 1, 3, 0]).forEach(function (n) { var a = q[n][0], b = q[n][1]; pos.push(X[a], 0, Z[b]); col.push(SHADE[0] / 255, SHADE[1] / 255, SHADE[2] / 255, (a === 1 || a === 2) && (b === 1 || b === 2) ? 0.5 : 0); });
+      }
+    });
+    var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+    skirtM = skirtM || new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -8 });
+    var m = new THREE.Mesh(g, skirtM); m.position.y = 0.06; m.renderOrder = 1.5; m.userData.keep = m.userData.blob = true; return m;
   };
 
   // ---------- people: toy-like (our own design: round head, mitten hands, a cap or hair)
@@ -425,7 +463,7 @@
     // fold each rigid part (hips and belt, torso, head, the four limbs) into a mesh or two: see M.bake
     var still = new THREE.Group(); g.children.filter(function (c) { return c.isMesh; }).forEach(function (c) { still.add(c); }); g.add(still); M.bake(still);
     [P.ll, P.rl, P.la, P.ra].forEach(function (l) { M.bake(l.children[0]); }); M.bake(P.torso); M.bake(P.head);
-    g.add(M.blob(0.9, 0.9));
+    g.add(g.userData.shade = M.blob(1.15, 1.15));
     return g;
   };
   /* The body's animation. phase is the walk cycle in radians, amt how much the person is moving (0 standing .. 1 a
