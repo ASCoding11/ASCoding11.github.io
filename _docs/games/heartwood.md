@@ -58,7 +58,9 @@ at the top, so you always see your character.
   log run's rules, the same), `badges.js` (the camp badges' rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
   the rest, borrowing particles and sounds from `world.js`) and `gifts.js` (the boat, its landing and the 24
   presents, `M.gift(id)` → `{g, move(t, hit)}`), `HW.lite` (set as the page opens with Low graphics) gives all of
-  them plainer shapes, `world.js` (the scene, a soft checker on the ground per area, rimmed paths, the group plazas
+  them plainer shapes, `world.js` (the scene, the ground of each area: an 8 m tile painted once by `groundMat`, soft patches with blades of grass, snow or
+  small stones; rimmed paths with round ends, all in two draws; flowers in drifts, `BLOOMS`, never on a path or a pad;
+  the group plazas
   and their painted words (re-drawn on `backroom:lang`), item and coin flights (`take(kind, wood)` gives a place
   for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
   animation, particles, rings and the three sizes of celebration (`W.celebrate(tier, x, z)`), the camera with its
