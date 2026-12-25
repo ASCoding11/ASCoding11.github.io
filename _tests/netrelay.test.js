@@ -10,7 +10,7 @@ const SRC = fs.readFileSync(path.join(__dirname, '../e63334287a3deaa3/netrelay.j
 function start(t) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval', 'Date'], now: 1e12 });
   const S = { tree: null, mode: 'up', rooms: [], got: [] }, split = p => String(p || '').split('/').filter(Boolean);
-  const put = (segs, v) => { let o = S.tree = S.tree || {}; segs.slice(0, -1).forEach(k => { o = o[k] = o[k] || {}; }); if (v === null) delete o[segs.at(-1)]; else o[segs.at(-1)] = v; };
+  const put = (segs, v) => { if (!segs.length) { S.tree = v; return; } let o = S.tree = S.tree || {}; segs.slice(0, -1).forEach(k => { o = o[k] = o[k] || {}; }); if (v === null) delete o[segs.at(-1)]; else o[segs.at(-1)] = v; };
   const run = op => { S.got.push(op); const at = split(op.p); if (op.o === 'r') put(at, null); else if (op.o === 's') put(at, structuredClone(op.v)); else for (const k in op.v) put(at.concat(split(k)), structuredClone(op.v[k])); };
   class Room {
     constructor() { this.on = {}; this.connection = { isOpen: true, close: () => { this.connection.isOpen = false; } }; this.reconnection = {}; S.rooms.push(this); }
@@ -29,7 +29,7 @@ function start(t) {
   const was = globalThis.fetch; globalThis.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ now: Date.now() }) }); t.after(() => { globalThis.fetch = was; });
   S.page = {}; S.joinTakes = 0;
   const win = { addEventListener: (k, f) => { S.page[k] = f; }, Colyseus: { Client: class { async joinOrCreate() { if (S.joinTakes) await new Promise(r => setTimeout(r, S.joinTakes)); if (S.mode === 'refuse') throw new Error('no signal'); return new Room(); } } } };
-  new Function('window', SRC)(win); win.NetRelay.config({ url: 'ws://relay.test', getToken: () => S.token ? S.token() : 'x' });
+  new Function('window', 'performance', SRC)(win, { now: () => Date.now() }); S.keepUp = win.NetRelay.keepUp; win.NetRelay.config({ url: 'ws://relay.test', getToken: () => S.token ? S.token() : 'x' });
   S.db = win.NetRelay.database(null, () => true); S.conn = () => win.NetRelay._conns.r1;
   const settle = () => new Promise(r => setImmediate(r)); S.wait = async ms => { for (let i = 0; i <= ms; i += 50) { await settle(); t.mock.timers.tick(50); } await settle(); };
   // the server gives up on the seat, as it does after 15 seconds; whether it also takes the entry out is up to the test
@@ -167,6 +167,60 @@ test('the answer to an older write does not bring back its value', async t => {
 for (const first of [true, false]) test('put away and shown again in the middle of ' + (first ? 'the first join' : 'getting back in') + ': in the room once', async t => {
   const S = start(t); if (!first) { await S.enter(); S.kick(); } S.joinTakes = 2000; if (first) S.me.set({ n: 'Ben', x: 1 }).catch(() => {}); S.me.onDisconnect().remove().catch(() => {}); await S.wait(1000);
   S.page.pagehide(); await S.wait(200); S.page.pageshow(); await S.wait(9000); assert.strictEqual(S.rooms.filter(r => r.connection.isOpen).length, 1); assert.strictEqual(S.tree.players.me.n, 'Ben');
+});
+test('what others did to the entry while its player was away stays done', async t => {
+  const S = start(t); await S.enter(); S.me.update({ hp: 10, buff: 1 }).catch(() => {}); await S.wait(300); S.kick(); S.tree.players.me.hp = 3; delete S.tree.players.me.buff; await S.wait(8000);
+  assert.strictEqual(S.tree.players.me.hp, 3); assert.ok(!('buff' in S.tree.players.me));
+  // taken out, and somebody wrote one thing into it since: the rest comes back
+  S.kick(); S.tree.players.me = { hp: 2 }; await S.wait(8000); assert.deepStrictEqual({ ...S.tree.players.me, ts: 0 }, { n: 'Ben', x: 1, f: '', hp: 2, ts: 0 });
+});
+test('a map too big for one message comes back with its entry, and can be written with it', async t => {
+  const S = start(t), big = c => c.repeat(1500), map = { b0: big('0'), b1: big('1'), b2: big('2') }; await S.enter(); for (const k in map) S.me.child('map/' + k).set(map[k]).catch(() => {}); await S.wait(300);
+  S.kick(); delete S.tree.players.me; await S.wait(8000); assert.strictEqual(S.tree.players.me.n, 'Ben'); assert.ok(JSON.stringify(S.tree.players.me.map) === JSON.stringify(map), 'the map is gone');
+  await Promise.all([S.me.set({ map: { a: big('a') + big('a'), b: big('b') + big('b') } }), S.wait(300)]); assert.deepStrictEqual(Object.keys(S.tree.players.me), ['map']); assert.deepStrictEqual(Object.keys(S.tree.players.me.map).sort(), ['a', 'b']);
+  S.got.forEach(o => assert.ok(JSON.stringify(o).length < 4096));
+});
+test('a hit written as the line dies without a word still arrives', async t => {
+  const S = start(t); await S.enter(); S.mode = 'mute'; S.db.ref('rooms/r1/events/e1').set({ hit: 3 }).catch(() => {}); await S.wait(3000); S.mode = 'up'; await S.wait(12000);
+  assert.deepStrictEqual(S.tree.events, { e1: { hit: 3 } });
+});
+test('a sign-in check that hangs does not keep the page out', async t => {
+  const S = start(t); await S.enter(); S.token = () => new Promise(() => {}); S.kick(); await S.wait(2000); S.token = null; S.me.update({ x: 5 }).catch(() => {}); await S.wait(15000); assert.strictEqual(S.tree.players.me.x, 5);
+});
+test('one entry taken out does not turn back another', async t => {
+  const S = start(t); await S.enter(); const bag = S.db.ref('rooms/r1/bags/me'); bag.set({ hp: 10 }).catch(() => {}); bag.onDisconnect().remove().catch(() => {}); await S.wait(300);
+  S.others({ o: 'r', p: 'players/me' }); await S.wait(100); S.others({ o: 'r', p: 'players/me' }); await S.wait(100); S.others({ o: 'u', p: 'bags/me', v: { hp: 3 } }); await S.wait(3000);
+  assert.strictEqual(S.tree.bags.me.hp, 3); assert.strictEqual(S.tree.players.me.n, 'Ben');
+});
+test('writing the whole room wins over an old value that never got out', async t => {
+  const S = start(t); await S.enter(); S.mode = 'refuse'; S.kick(); await S.wait(3000); S.me.update({ f: 'old' }).catch(() => {}); await S.wait(25000);
+  S.db.ref('rooms/r1').set({ players: { me: { n: 'Ben', x: 1, f: 'new', ts: 1 } } }).catch(() => {}); S.mode = 'up'; await S.wait(8000); assert.strictEqual(S.tree.players.me.f, 'new');
+});
+test('a write is not lost because the server refuses the next one', async t => {
+  const S = start(t); await S.enter(); const r = S.rooms.at(-1), ask = r.request.bind(r); r.request = (k, m) => m.v && m.v.score > 9 ? Promise.resolve({ err: 'permission_denied', cur: structuredClone(S.tree.players.me) }) : ask(k, m);
+  S.me.update({ score: 5 }).catch(() => {}); S.me.update({ score: 99 }).catch(() => {}); await S.wait(300); assert.strictEqual(S.tree.players.me.score, 5);
+});
+test('a round too big to change in one message is refused here, not sent again and again', async t => {
+  const S = start(t); await S.enter(); const round = S.db.ref('rooms/r1/round'); round.set({ id: 0, big: 'x'.repeat(2500) }).catch(() => {}); await S.wait(300); const r = S.rooms.at(-1), ask = r.request.bind(r); let asked = 0, said = '';
+  r.request = (k, m) => { if (k === 'cas') asked++; return ask(k, m); }; round.transaction(v => ({ ...v, id: 1 })).catch(e => { said = e.message; }); await S.wait(500); assert.deepStrictEqual([asked, said], [0, 'Write too large']);
+});
+test('somebody who never got in can try again at once, and hears the real reason', async t => {
+  const S = start(t); S.mode = 'refuse'; for (let i = 0; i < 6; i++) { S.me.set({ n: 'Ben' }).catch(() => {}); await S.wait(i < 5 ? 3000 : 300); }
+  let said = ''; S.token = () => Promise.reject(new Error('Sign in before joining a room.')); await Promise.all([S.me.set({ n: 'Ben' }).catch(e => { said = e.message; }), S.wait(100)]); assert.match(said, /^Sign in/);
+  S.token = null; S.mode = 'up'; S.me.set({ n: 'Ben' }).catch(() => {}); await S.wait(500); assert.strictEqual(S.tree.players.me.n, 'Ben');
+});
+test('a point added while the entry is on its way back is added to the score', async t => {
+  const S = start(t); await S.enter(); S.me.update({ score: 5 }).catch(() => {}); await S.wait(300); for (let i = 0; i < 2; i++) { S.others({ o: 'r', p: 'players/me' }); await S.wait(100); }
+  S.me.update({ score: { '.sv': { increment: 1 } } }).catch(() => {}); await S.wait(3000); assert.strictEqual(S.tree.players.me.score, 6);
+});
+test('reading once while the page is on its way back in waits for the line', async t => {
+  const S = start(t); await S.enter(); S.joinTakes = 1000; S.mode = 'refuse'; S.kick(); await S.wait(500); let got = ''; S.db.ref('rooms/r1/players').once('value').then(v => { got = v.val(); }, e => { got = e.message; });
+  await S.wait(1500); S.mode = 'up'; await S.wait(8000); assert.strictEqual(got && got.me && got.me.n, 'Ben');
+});
+test('keepUp: after a second outage it waits for the others again, and a clock that was put right does not switch it off', async t => {
+  const S = start(t); const N = { now: () => Date.now() }; S.keepUp(N); const t0 = N.ok; await S.wait(10000); N.heard(Date.now()); assert.strictEqual(N.ok, t0); await S.wait(60000); N.heard(Date.now()); assert.strictEqual(N.ok, t0, 'it trusts itself at once');
+  for (let i = 0; i < 20; i++) { await S.wait(100); N.heard(Date.now()); } assert.ok(Date.now() - N.ok < 200);
+  let off = 60000; const M = { now: () => Date.now() + off }; S.keepUp(M); off = 0; for (let i = 0; i < 20; i++) { await S.wait(100); M.heard(M.now()); } const was = M.asOf(); await S.wait(20000); assert.ok(M.asOf() - was <= 2600, 'it runs on for ' + (M.asOf() - was));
 });
 // Random writes on a line that keeps breaking in every way there is. Once it is up again, the server has exactly what the
 // player's own page last wrote, whatever got lost, came twice or arrived late. SEEDS=2000 tries more of them.

@@ -47,7 +47,10 @@ on-disconnect writes: the player's entry is gone. `netrelay.js` then does this b
 - While there is no way in, writes wait in one line and go out in order (`wait`): 20 seconds for the page's own entry and for a remove, 10 for anything else
   (an old hit or round should not land on what the others did since). One that a later write has replaced is refused at once. What of the own entry never
   got out (a finish line) is kept field by field (`keep`, `unsent`) and goes out once the page is back.
-- A join that gets no hello within 10 seconds is given up and tried again.
+- A page that is back puts its own entry back whole only if it was taken out (`gone`, or most of it missing). Otherwise it sends just what never got out:
+  what others did to the entry meanwhile (a hit, a power-up taken) stays done.
+- When a connection is given up, the requests still out on it end at once and go out on the next one (`flying`).
+- A join (the sign-in check included) that gets no hello within 10 seconds is given up and tried again.
 - A write that isn't confirmed yet is shown on top of what the server has, without the parts a later one has replaced (`lay`).
 - `netkeep.js` ([notes](netkeep.md)) shows "Connection lost. Reconnecting…"; `netrelay-config.js` loads it.
 - Closing the tab leaves the room at once (`pagehide`), not after 15 seconds, and a page the browser brings back (Back, or a restored tab) joins again by
