@@ -240,8 +240,31 @@ part the Space Helmet replaces). To keep the busy first 700 m light, each stretc
 above or below the camera (80 on High, 55 otherwise). Triangles in view: about 160,000 on High and 110,000 on a
 phone, up from 64,000. The heat vents' columns of fire are a small shader (`ventFx`).
 
-**Big messages on an upright phone** (`#toast`) sit at 28% of the screen, so a second line ends above the climber's head
-and below the room's list of climbers.
+**The camera on a touch screen** (`followCam`, December 2026): one thumb has to jump and look, and the route turns at
+nearly every platform, so there the camera helps. While you run it comes round behind you (at most 1.5 rad/s, nothing
+within 10° of straight ahead, nothing when you run towards it); it never turns in the air, where the stick is read
+through the camera and a jump would bend, and it waits 0.7 s after your own drag. In a fall faster than 11 m/s it looks
+down, and goes back to the angle you had once you've landed. A drag that starts on Jump or Slow looks round too, past
+14 px, without letting go of the button. "Camera follows you" in Settings turns the helping off (`updraft:follow`, on
+by default; only shown on touch screens). It does nothing on computers, with a controller, in first person, in rides or
+while watching. Measured with a player who only uses the stick and Jump, upright: the next platform was on the screen
+37–78% of the time before and 88–100% now.
+
+**How the climber moves** (picture only; `UpCore` never sees it): `poseAvatar` has a jump in three parts (off the back
+foot, gathered at the top, legs reaching for the landing). `st.lean` and `st.bank` tip the whole body as you speed up,
+stop and turn; other climbers bank from how fast they turn, worked out here, so nothing new is sent. In the air your
+shadow has a pale ring (`myRim`): it is how you judge a landing, and a dark spot couldn't be seen on the far side's dark
+stone. The view widens a little as a fall gets fast (not with reduced motion), and a phone buzzes on a hard landing, a
+knock and a cannon. The gold ↑ number by the zone's name is how far its end is.
+
+**What sits where on a phone** (`#toast`, `#board`, `#feed`, `#runStats`): upright, big messages are at 28% of the
+screen, under the room's list and above the climber's head; on short phones the list shows four climbers and small
+messages keep to a column on the left. Sideways, big messages are at the top between the chips (a column) and the list.
+`_tests/games/updraft.mjs` checks nine sizes with a full room and the longest zone message.
+
+**The far hills** fade into the haze at their feet (`hm.onBeforeCompile`); they used to end in a hard straight line.
+
+**Tests:** `node _tests/run.mjs updraft` (add `--prove`) and `node _tests/controls.mjs updraft`.
 
 **Spanish:** it loads `../lang.js` and its own words (and Gear's) in `updraft/es.js`; zone names, signs and Gear are
 translated. Text drawn on canvases or built in code uses `TX()` (`T` is the textures here); signs in the world are

@@ -57,8 +57,8 @@ if (window.BackRoomLang) BackRoomLang.add({
     "Hay un solo camino, y mide seis mil metros. Trepa un depósito de chatarra, una montaña de cosas perdidas gigantes y las nubes hasta el borde del espacio; después sigue por la aurora, una tormenta, un pueblo en el cielo y la órbita hasta la Corona. Su puerta se abre a otro mundo: sal de un pozo junto a un río negro y sube por un cielo de hechizos hasta la Estrella Guía. Si fallas un salto, te caes.",
   'Start climbing': 'Empezar a subir', 'Back to the top': 'Volver arriba', 'Keep climbing · {h} m': 'Seguir subiendo · {h} m', 'New run from the bottom': 'Nueva partida desde abajo',
   'Best height': 'Altura récord',
-  "On a phone: left stick to move, drag anywhere else to look. Hold Slow while you're in the air to steer in slow motion. The eye button switches to first person. Turn it sideways for the best view.":
-    'En el celular: el joystick izquierdo para moverte, arrastra en cualquier otro lado para mirar. Mantén Lento en el aire para dirigirte en cámara lenta. El botón del ojo cambia a primera persona. Ponlo de costado para ver mejor.',
+  "On a phone: left stick to move, and the camera follows you. Drag anywhere else to look, even with the thumb that's on Jump. Hold Slow in the air to steer in slow motion. The eye button switches to first person.":
+    'En el teléfono: el control de la izquierda te mueve y la cámara te sigue. Desliza en cualquier otra parte para mirar, incluso con el pulgar que está en Saltar. Mantén Lento en el aire para dirigir en cámara lenta. El botón del ojo cambia a primera persona.',
   'Climb with friends': 'Escala con amigos', 'Climber': 'Escalador', 'any code': 'cualquier código', 'Play in room': 'Jugar en la sala', 'Quick match': 'Partida rápida',
   "Up to 12 climbers in a room. Everyone climbs their own run; you see each other and a live board of who's highest. Your own run comes with you.":
     'Hasta 12 escaladores por sala. Cada uno sube su propia partida; se ven entre todos y hay una tabla en vivo de quién va más alto. Tu partida viene contigo.',
@@ -73,7 +73,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Public room · the others keep climbing. Your run is saved where you stand.': 'Sala pública · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'Room {r} · the others keep climbing. Your run is saved where you stand.': 'Sala {r} · los demás siguen subiendo. Tu partida se guarda donde estás.',
   'The clock is stopped. Your run is saved where you stand.': 'El reloj está detenido. Tu partida se guarda donde estás.',
-  'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Owner perks': 'Ventajas de dueño', 'Off': 'No', 'On': 'Sí',
+  'Look speed': 'Velocidad de la cámara', 'Quality': 'Calidad', 'Fast': 'Rápida', 'Pretty': 'Linda', 'Invert look': 'Invertir cámara', 'Camera follows you': 'La cámara te sigue', 'Owner perks': 'Ventajas de dueño', 'Off': 'No', 'On': 'Sí',
   'Screen': 'Pantalla', 'Full screen': 'Pantalla completa', 'Leave full screen': 'Salir de pantalla completa', 'Language': 'Idioma',
   'Start over?': '¿Empezar de nuevo?', "You'll go back to the street with the clock at zero. Your best height and best time stay.": 'Vas a volver a la calle con el reloj en cero. Tu altura récord y tu mejor tiempo se mantienen.',
   'Yes, from the bottom': 'Sí, desde abajo',
