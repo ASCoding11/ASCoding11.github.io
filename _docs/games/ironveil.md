@@ -186,6 +186,12 @@ long telling is still on the Story screen. Dunning's first radio line in each mi
 it is gone: the radio opens with what to do. A new mission needs its slide and the Spanish;
 `tests/play.js --films` checks both.
 
+**Men in the films look like men (25 December 2026).** Two helps for telling men apart in a fight spoiled the films. The
+squad's pale blue arm bands grow with distance, and in a film nothing sized them for the squad, so they were glaring
+plates: `Stage.step` in `js/cine.js` does it now, and `EN.bandSize` goes by how far off a man looks, so a film's long lens or
+a scope counts. And on Low the light that picks out men past 24 m (`uFar`, `js/sky.js`) made them white: it is 2.5 at most
+while a film runs, and back as it was for the mission (`strike` in `cine.js`).
+
 **Mission 1, Night Drop** (`js/maps/hamlet.js`; reworked in December 2026 to play as a fight through dug-in
 positions, longer and harder, instead of a quick run across open ground): a Norman hamlet at night in the rain; you
 start in a quiet field beside the crashed glider, out of sight. The three flak guns are spiked in order (farmyard,

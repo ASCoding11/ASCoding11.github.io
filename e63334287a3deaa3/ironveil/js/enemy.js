@@ -740,12 +740,13 @@
   EN.dress = (kind, ki) => rig(kind, ki);      // make a kit's figure ahead of time (Warzone's lobby, so nobody waits for it in the match)
   /* TELLING YOUR OWN MEN FROM THEIRS without the name tags: in the campaign every one of yours wears a pale blue band of cloth round each upper arm, the colour your side wears in Warzone (the
      other side wears nothing there). Its own plain colour, not lit, or at night on Low it would be as dark as the sleeve; how bright goes by
-     the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). */
+     the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). The distance is the one he looks to be at:
+     a scope or a film's long lens brings him nearer, and a band sized for 25 m was a glaring plate on his arm there. */
   let bandGeo = null; const BAND = { night: 0.6, day: 0.8, near: 0.14 };      // near: how much of that within 4 m (in full from 20 m)
   EN.band = (s) => { if (!bandGeo) bandGeo = new THREE.CylinderGeometry(0.084, 0.079, 0.13, 12, 1, true);
     const mat = new THREE.MeshBasicMaterial();
     s.bands = ['lUp', 'rUp'].map((k) => { const m = new THREE.Mesh(bandGeo, mat); m.position.set(0, -0.15, 0); m.castShadow = false; m.name = 'band'; s.b[k].add(m); return m; }); EN.bandSize(s); };
-  EN.bandSize = (s) => { if (!s.bands) return; const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
+  EN.bandSize = (s) => { if (!s.bands) return; const cam = MO.R.camera, c = cam.position, d = Math.hypot(s.x - c.x, s.z - c.z) * Math.min(1, Math.tan(cam.fov * Math.PI / 360) / 0.7536), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
     for (const m of s.bands) m.scale.set(1 + (k - 1) * 0.5, k, 1 + (k - 1) * 0.5);
     s.bands[0].material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
   EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, { actor: true }); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
