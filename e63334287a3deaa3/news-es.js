@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Blitzline: see your receivers on a sideways phone": "Blitzline: ve a tus receptores con el móvil en horizontal",
+    "Blitzline": "Blitzline",
+    "The passing tip moved to the bottom edge, so you can see who is open.": "El consejo de pase pasó al borde inferior, así ves quién está libre.",
+    "Play again is in view as soon as the game ends.": "Jugar otra vez queda a la vista en cuanto termina el partido.",
+    "The home page uses less data": "La página de inicio gasta menos datos",
+    "Project pictures load when you scroll to them, so tapping straight through to the games no longer downloads all of them first.": "Las imágenes de los proyectos cargan cuando llegas a ellas, así que ir directo a los juegos ya no las descarga todas antes.",
     "Slipstream: a clear view of your car on phones": "Slipstream: ve bien tu auto en el móvil",
     "Slipstream": "Slipstream",
     "The speed panel no longer sits on top of your car when you play upright.": "El panel de velocidad ya no tapa tu auto en vertical.",

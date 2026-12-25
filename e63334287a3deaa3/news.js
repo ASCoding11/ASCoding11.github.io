@@ -117,6 +117,13 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.48', title: 'Blitzline: see your receivers on a sideways phone', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'The passing tip moved to the bottom edge, so you can see who is open.',
+      'Play again is in view as soon as the game ends.']},
+    {date: '2026-12-24', version: '2.188.47', title: 'The home page uses less data', kind: 'fix',
+     items: [
+      'Project pictures load when you scroll to them, so tapping straight through to the games no longer downloads all of them first.']},
     {date: '2026-12-24', version: '2.188.46', title: 'Slipstream: a clear view of your car on phones', kind: 'fix',
      tags: ['Slipstream'], items: [
       'The speed panel no longer sits on top of your car when you play upright.',
