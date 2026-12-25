@@ -116,6 +116,16 @@ championship under way stay in the browser under `ss:` keys. Offline, the finish
 first and only then compares race times (`order`, `finK`), and a lapped car's gap reads "+1 lap"; online it still
 goes by time, as every page in the room must agree.
 
+**Who is right about a result online.** The page that drives a car is right about its finish time, best lap and
+penalty: `applySnap` takes them as they come, even over a time this page already had, and `recount` works out the
+winner's time and the fastest lap again. This matters after a lost connection: a page that is cut off drives everyone
+else's cars on by itself and makes up times for them, which the real ones then replace, on the results table too
+(`resultRows` draws only the table; `showResults` around it reports the result, so call that once). While it is cut off
+from people who were still there it doesn't end the race by itself (`Net.away`, two minutes at most). Someone who has
+already finished and then drops out keeps their car, name and time (`adoptOrphans` passes them over). A car taken over
+part way round a lap gets no time for that lap (`c.part`), since nobody on the new page saw it start, and a car that
+has been quiet for over 1.5 s can be driven through, by bots too.
+
 **Track building (`buildTrack`, `buildWorld`):** every circuit is flat and built from its points: `roundCorners`
 eases any bend tighter than `MIN_R` (14 m) and runs until none is left (Monaco's hairpin needs about 2,000 passes;
 with the old 400-pass limit it kept a 2.5 m cusp where the inside kerb folded onto the road and bots stuck, so

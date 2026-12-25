@@ -131,10 +131,33 @@ for (const [game, get] of Object.entries(START)) test(`${game}: on a slow, uneve
   ok(await until(async () => { r = await Promise.all([a, b, c].map(p => p.eval(get).catch(() => null))); return r.every(x => x && x[0] === r[0][0] && x[1] === r[0][1]); }, 12000), 'different starts: ' + JSON.stringify(r)); if (!r.every(Boolean)) return;
   const off = [r[0][2], r[1][2] + (game === 'tumble-trials' ? 0 : 40000), r[2][2]]; if (game !== 'tumble-trials') ok(Math.max(...off) - Math.min(...off) < 250, 'the clocks are apart by ' + (Math.max(...off) - Math.min(...off)) + ' ms: ' + off.map(Math.round));
 });
+// the finishing order and every car's time, once all of them are in
+const end = p => p.eval(() => { const r = __ss.race; return r && r.cars.every(c => c.fin) ? __ss.order().map(c => c.seat + '=' + __ss.raceTime(c).toFixed(3)).join(' ') : ''; });
+const oneLap = async (ps, ok) => { await until(async () => await runs(ps) === ps[0].name, 8000); await ps[0].eval(() => __ss.Net.refs.round.update({ laps: 1 })); await sleep(1500); await inRace(ps, ok); };
 test('slipstream: on a slow, uneven signal both screens end the race in the same order', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok }) => {
-  for (const p of [a, b]) p.line.slow(...LINE); await until(async () => await runs([a, b]) === 'Ann', 8000); await a.eval(() => __ss.Net.refs.round.update({ laps: 1 })); await sleep(1500); await inRace([a, b], ok);
-  const end = p => p.eval(() => { const r = __ss.race; return r && r.cars.every(c => c.fin) ? __ss.order().map(c => c.seat + '=' + __ss.raceTime(c).toFixed(3)).join(' ') : ''; }); let x, y;   // (three decimals: what is sent, and what players see)
+  for (const p of [a, b]) p.line.slow(...LINE); await oneLap([a, b], ok);
+  let x, y;   // (three decimals: what is sent, and what players see)
   ok(await until(async () => (x ||= await end(a)) && (y ||= await end(b)), 240000, 500), 'the race never ended on both screens'); if (x && y) ok(x === y, `Ann: ${x}\n        Ben: ${y}`);
+});
+// what the results table says, a line for each car: place, name, time or gap
+const table = p => p.eval(() => [...document.querySelectorAll('#resTable tbody tr')].map(r => [...r.cells].map(c => c.textContent.trim()).join(' ').replace(/ \(you\)| · online/g, '')));
+for (const [who, i] of [['the first driver', 0], ['a later driver', 1]]) test(`slipstream: ${who} loses the signal across the finish, and both screens still show one result`, { game: 'slipstream', players: 2 }, async ({ ps, ok }) => {
+  await oneLap(ps, ok); const [away, here] = [ps[i], ps[1 - i]];
+  ok(await until(() => away.eval(() => __ss.race.me.P > __ss.track.L * .8), 200000, 200), away.name + ' never got near the line'); away.line.cut(); const t = Date.now();
+  ok(await until(() => away.eval(() => !!__ss.race.me.fin), 60000, 200), away.name + ' never finished'); await sleep(Math.max(3000, 20000 - (Date.now() - t))); away.line.restore();
+  let x, y; const same = async () => { x = await end(ps[0]); y = await end(ps[1]); return x && x === y; }; await until(async () => await end(here), 150000, 500); ok(await until(same, 15000, 500), `Ann: ${x}\n        Ben: ${y}`);
+  let m, n; ok(await until(async () => { m = (await table(ps[0])).map(r => r.replace(/\s+/g, ' ')); n = (await table(ps[1])).map(r => r.replace(/\s+/g, ' ')); return m.length && m.join('|') === n.join('|'); }, 12000, 500), `the tables differ\n        Ann: ${m.join(' | ')}\n        Ben: ${n.join(' | ')}`);
+  // one lap was driven, so nobody's best lap can be much shorter than their race (a car taken over part way round used to get one)
+  for (const p of ps) { const odd = await p.eval(() => __ss.race.cars.filter(c => c.best && c.best < c.fin * .8).map(c => `${c.name} ${c.best.toFixed(3)} of ${c.fin.toFixed(3)}`)); ok(!odd.length, `${p.name} shows laps nobody drove: ${odd.join(', ')}`); }
+});
+test('slipstream: a driver who has finished and then loses the signal keeps their name and their result', { game: 'slipstream', players: 2 }, async ({ ps: [a, b], ok }) => {
+  await oneLap([a, b], ok); await sleep(6000); await a.eval(() => { __ss.auto = false; });   // (Ann stands still, so the race waits for her)
+  const ben = p => p.eval(u => { const c = __ss.race.cars.find(q => q.seat === __ss.race.uidSeat.get(u)); return { n: c.name, bot: !!c.bot, t: +__ss.raceTime(c).toFixed(3) }; }, b.uid);
+  // (Ben starts right behind her and can get wedged in the queue; he presses R then, as a player would)
+  const home = async () => { if (await b.eval(() => !!__ss.race && !!__ss.race.me && __ss.race.me.stuck > 2.5)) await b.page.keyboard.press('r'); return (await ben(a)).t > 0; };
+  ok(await until(home, 200000, 200), 'Ben never finished'); const was = await ben(a); b.line.cut(); await sleep(14000);
+  const seen = await ben(a); ok(seen.n === 'Ben' && !seen.bot && seen.t === was.t, `Ann sees ${JSON.stringify(seen)} where Ben was ${JSON.stringify(was)}`); b.line.restore(); await sleep(5000);
+  ok(await b.eval(() => !!__ss.race.me && __ss.race.me.ctrl === 'me'), 'Ben has no car any more'); const [p, q] = [await ben(a), await ben(b)]; ok(p.t === was.t && q.t === was.t && p.n === 'Ben' && !p.bot, `Ann: ${JSON.stringify(p)}, Ben: ${JSON.stringify(q)}, before: ${JSON.stringify(was)}`);
 });
 for (const [game, wait] of [['spire', 14000], ['turbo-trail', 36000]]) test(`${game}: a finish counts only when it could have happened, and then on every screen`, { game, players: 2 }, async ({ lab, room, ps: [a, b], ok }) => {
   const now = await together(ok, [a, b], 'never in the same round'); if (!now) return; const s = lab.stranger('relay', room), t = () => a.eval(h => window[h].Net.now() - window[h].G.rs.t0, HOOK[game]), fin = p => p.eval(h => (window[h].G.rs.fin || []).map(f => f[0] + '=' + f[1]).join(), HOOK[game]);
