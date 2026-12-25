@@ -3875,7 +3875,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.lastPos='';this.lead='';
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
-    this.ok=this.j;this.backAt=0;
+    if(NetRelay.keepUp)NetRelay.keepUp(this);
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/er-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
@@ -3896,16 +3896,8 @@ const Net={
     const a=me.dead||G.respawnAt?5:animCode(me),s=[r2(me.x),r2(me.y),r2(me.z),r3(me.yaw),a].join(',');
     if(s!==this.lastPos||performance.now()-this.hbT>2000){this.lastPos=s;this.upd({x:r2(me.x),y:r2(me.y),z:r2(me.z),h:r3(me.yaw),a})}
   },
-  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
-  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
-  // then, not by the clock.
-  ok:0,backAt:0,
-  heard(t){
-    // back after a gap: wait until everyone's news has come in too
-    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
-    this.backAt=0;if(t>this.ok)this.ok=t;
-  },
-  asOf(){return Math.min(this.now(),this.ok+2500)},
+  // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+  ok:Infinity,heard(){},asOf(){return this.now()},
   live(uid){const o=this.others.get(uid);return !!o&&this.asOf()-o.ts<LIVE_MS},
   // the live player who joined first leads (ties: the smaller uid)
   leader(){let best=this.uid,bj=this.j;for(const [k,v] of this.others){if(!this.live(k))continue;if(v.j<bj||(v.j===bj&&k<best)){best=k;bj=v.j}}return best},

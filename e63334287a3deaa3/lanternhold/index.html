@@ -1103,7 +1103,7 @@ const Net={
     this.room=room;this.others.clear();
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
-    this.ok=this.j;this.backAt=0;
+    if(NetRelay.keepUp)NetRelay.keepUp(this);
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database refused the room ('+(e.code||e.message||'permission denied')+').')}
     this.refs.me.onDisconnect().remove();
@@ -1114,16 +1114,8 @@ const Net={
     try{history.replaceState(null,'','#'+room)}catch(e){}
   },
   upd(o){if(!this.refs)return;const at=o.ts=Math.round(this.now());this.hbT=performance.now();this.refs.me.update(o).then(()=>this.heard(at)).catch(()=>{})},
-  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
-  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
-  // then. Otherwise it would take the game over by itself and come back with its own copy, for everyone.
-  ok:0,backAt:0,
-  heard(t){
-    // back after a gap: wait until everyone's news has come in too
-    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
-    this.backAt=0;if(t>this.ok)this.ok=t;
-  },
-  asOf(){return Math.min(this.now(),this.ok+2500)},
+  // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+  ok:Infinity,heard(){},asOf(){return this.now()},
   live(uid){const o=this.others.get(uid);return !!o&&this.asOf()-o.ts<LIVE_MS},
   elect(){
     let best=this.uid,bh=G.host?G.he:0,bj=this.j;

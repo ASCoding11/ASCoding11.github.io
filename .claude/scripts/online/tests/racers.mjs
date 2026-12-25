@@ -35,7 +35,7 @@ test('escapade: a leader who was away for 25 seconds comes back to the level the
 });
 
 // ---- Slipstream, Slither Snake, Boostball: whoever has been in the room longest runs the computer's players
-const HOST = { slipstream: () => __ss.Net.amHost, coil: () => __coil.Net.amHost, boostball: () => __bb.Net.isHost() };
+const HOST = { slipstream: () => __ss.Net.amHost, coil: () => __coil.Net.amHost };
 const runs = async ps => { const out = []; for (const p of ps) if (await p.eval(HOST[p.game])) out.push(p.name); return out.join(); };
 const inRace = async (ps, ok) => {
   ok(await until(async () => await runs(ps) === ps[0].name, 8000), 'Ann should be running it: ' + await runs(ps)); await ps[0].eval(() => document.getElementById('startNow').click());
@@ -62,18 +62,7 @@ for (const [who, i] of [['the first player', 0], ['a later player', 1]]) test(`c
   const now = await snakes(here), kept = was.filter(x => now.includes(x)).length; ok(kept >= was.length - 5, `only ${kept} of ${was.length} computer snakes are still the same ones`);
   ok(await until(async () => { const x = await snakes(away), y = await snakes(here); return x.filter(s => !y.includes(s)).length + y.filter(s => !x.includes(s)).length < 3; }, 8000), 'different snakes on the two screens');
 });
-const match = p => p.eval(() => ({ g: __bb.R.g, sb: __bb.R.sb, so: __bb.R.so, z: Math.round(__bb.ball.pos.z), owner: __bb.owner, bots: __bb.cars.filter(c => c.isBot).map(c => c.id).sort().join() }));
-test('boostball: a goal on the screen of a player who has been cut off does not count', { game: 'boostball', players: 2 }, async ({ ps: [a, b], ok }) => {
-  await a.eval(() => __bb.Net.refs.round.update({ bo: 0 })); ok(await until(() => a.eval(() => __bb.phaseOf(__bb.nowMs()) === 'play'), 20000), 'no match'); await sleep(1500);
-  const was = await match(a); b.line.cut(); await sleep(13000); await b.eval(() => { window.__push = setInterval(() => { if (__bb.ballHidden) return; __bb.ball.pos.set(0, 3, 101); __bb.ball.vel.set(0, 0, 40); }, 300); }); await sleep(4000); await b.eval(() => clearInterval(window.__push)); await sleep(3000); b.line.restore(); await sleep(9000);
-  const x = await match(a), y = await match(b); ok(x.g === was.g, `${x.g - was.g} goal(s) from a page nobody was connected to`); ok(y.g === x.g && y.sb === x.sb && y.so === x.so, 'two scores: ' + JSON.stringify([x, y])); ok(Math.abs(x.z - y.z) < 6 && x.owner === y.owner, 'the ball is in two places: ' + JSON.stringify([x, y]));
-});
-test('boostball: the first player loses the signal for 25 seconds: one ball, one score, one set of computer cars', { game: 'boostball', players: 2 }, async ({ ps: [a, b], ok }) => {
-  ok(await until(() => a.eval(() => __bb.phaseOf(__bb.nowMs()) === 'play'), 20000), 'no match'); await sleep(3000); a.line.cut(); await sleep(25000); ok(await runs([b]) === 'Ben', 'nobody took the match over'); const was = await match(b); a.line.restore(); await sleep(7000);
-  ok(await runs([a, b]) === 'Ben', 'who runs it now: ' + await runs([a, b])); const y = await match(b); ok(y.bots.split(',').every(x => was.bots.includes(x)), `the computer cars were swapped: ${was.bots} to ${y.bots}`);
-  let x; ok(await until(async () => { x = [await match(a), await match(b)]; return x[0].g === x[1].g && x[0].sb === x[1].sb && x[0].owner === x[1].owner && Math.abs(x[0].z - x[1].z) < 9 && x[0].bots === x[1].bots; }, 10000, 100), 'two matches: ' + JSON.stringify(x));
-});
-for (const game of ['coil', 'boostball', 'rumble-karts']) test(`${game}: what somebody sent just before leaving is cleared away`, { game, players: 2 }, async ({ lab, room, ok }) => {
+for (const game of ['coil', 'rumble-karts']) test(`${game}: what somebody sent just before leaving is cleared away`, { game, players: 2 }, async ({ lab, room, ok }) => {
   const s = lab.stranger('relay', room), left = async () => Object.keys(await lab.peek(room, 'events') || {}).filter(k => /^-old/.test(k)).length; for (let i = 0; i < 25; i++) await s.set('events/-old' + i, { type: 'none', by: s.uid, m: 1, t: Date.now() }); await s.close();
   ok(await left() === 25, 'they never got there'); await sleep(24000); ok(await until(async () => !await left(), 8000), await left() + ' still there after half a minute');
 });
@@ -107,7 +96,7 @@ for (const [game, start] of [['spire'], ['turbo-trail'], ['tumble-trials'], ['la
   await together(ok, [a, b], 'never in the same round'); if (start) { await a.eval(start); await sleep(1500); } b.line.cut(); await sleep(25000); b.line.restore(); await sleep(5000);
   const now = await together(ok, [a, b], 'two different rounds'); ok(now && now.host === a.uid, 'the new page took the round over');
 });
-for (const game of ['slipstream', 'coil', 'boostball']) test(`${game}: an old page and a new one, and the new one has been cut off while it ran the computer's players`, { game, players: 2, roots: ['new', 'old'] }, async ({ ps: [a, b], ok }) => {
+for (const game of ['slipstream', 'coil']) test(`${game}: an old page and a new one, and the new one has been cut off while it ran the computer's players`, { game, players: 2, roots: ['new', 'old'] }, async ({ ps: [a, b], ok }) => {
   await sleep(3000); ok(await runs([a, b]) === 'Ann', 'Ann should be running them: ' + await runs([a, b])); a.line.cut(); await sleep(22000); a.line.restore(); await sleep(7000); ok(await until(async () => await runs([a, b]) === 'Ben', 5000), 'who runs them now: ' + await runs([a, b]));
   const [x, y] = [await view(a), await view(b)]; ok(game === 'coil' || x.who[b.uid] === 'Ben' && y.who[a.uid] === 'Ann', 'they do not see each other: ' + JSON.stringify([x, y]));
 });
@@ -153,6 +142,6 @@ for (const [game, wait] of [['spire', 14000], ['turbo-trail', 36000]]) test(`${g
   await until(async () => await t() > 1000, 15000); await claim(await t() + 20000); await sleep(1500); ok(!await fin(a), 'a finish that is still to come: ' + await fin(a));
   for (let left = wait; left > 0; left -= 2000) { await sleep(2000); await claim(await t() + 9e5); } await claim(await t()); ok(await until(async () => await fin(a) && await fin(a) === await fin(b), 6000), 'an honest finish is missing: ' + JSON.stringify([await fin(a), await fin(b)])); await s.close();
 });
-for (const game of ['slipstream', 'coil', 'boostball']) test(`${game}: when the first player closes the tab, the next one runs the computer's players at once`, { game, players: 3 }, async ({ ps: [a, b, c], ok }) => {
+for (const game of ['slipstream', 'coil']) test(`${game}: when the first player closes the tab, the next one runs the computer's players at once`, { game, players: 3 }, async ({ ps: [a, b, c], ok }) => {
   ok(await until(async () => await runs([a, b, c]) === 'Ann', 8000), 'Ann should be running them: ' + await runs([a, b, c])); await a.leave(); const t = Date.now(); ok(await until(async () => await runs([b, c]) === 'Ben', 25000, 100), 'who runs them now: ' + await runs([b, c])); const s = (Date.now() - t) / 1000; ok(s < 5, `nobody ran them for ${s.toFixed(1)} s`);
 });

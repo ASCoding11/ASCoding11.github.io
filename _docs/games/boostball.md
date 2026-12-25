@@ -530,11 +530,7 @@ sends each bot's name as its position in `BOT_NAMES` (in its `bh` row), so add n
 reorder or remove any. The game loop runs from animation frames; when they stall (the tab is hidden) a 250 ms timer
 keeps `step` ticking in 100 ms slices without drawing, so a hidden host's bots, ball and node keep going (browsers
 run that timer about once a second in a hidden tab, so others then get its updates once a second) instead of
-freezing until the room picks a new host. A page that is itself cut off (no signal, or the phone locked) can tell: `Net.ok` is
-the send time of its last write the server answered, and everyone else is judged as of then (`Net.asOf`), so it
-doesn't take the others for gone, and nobody is counted as having left the match. After more than 8 s away (`Net.out`, `lapse`) its own touches and
-goals don't count until it is back, and it comes back as the newest one (a new `j`), taking the ball, score and bots
-from whoever runs them now. The host also clears events that are over 20 s old, left by somebody who closed the page.
+freezing until the room picks a new host.
 
 **Smoothness:** the physics runs in fixed 1/120 s ticks and each frame is drawn part-way between the last two ticks
 (`tweenMark` / `tweenIn` / `tweenOut` around `stepVisuals`, by `acc/H_STEP`), because a frame is rarely a whole

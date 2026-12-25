@@ -2898,7 +2898,7 @@ const Net={
     this.room=room;this.isPublic=!!isPublic;this.others.clear();this.lastPos='';this.rsStr='';this.last={};
     this.refs={players:roomRef.child('players'),me:roomRef.child('players/'+this.uid)};
     this.j=Math.round(this.now());
-    this.ok=performance.now();this.backAt=0;
+    if(NetRelay.keepUp)NetRelay.keepUp(this,{clock:()=>performance.now(),slack:1500});
     try{await withTimeout(this.refs.me.set(this.base()),10000,NET_BLOCKED)}
     catch(e){this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/ko-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
@@ -2933,16 +2933,8 @@ const Net={
   flushRS(){if(this.rsPend&&this.refs&&G.host&&G.mode==='online'&&performance.now()-this.rsT>=250)this.pubRS(this.rsPend)},
   // live: heard from in the last few seconds by this browser's own clock (browsers' server-time estimates can disagree),
   // and not a leftover node from long ago
-  // ok: how far this page knows the room: the moment it sent the last write the server answered. When this page is the one
-  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
-  // then. Otherwise it would take the show over by itself and come back with its own copy, for everyone.
-  ok:0,backAt:0,
-  heard(t){
-    // back after a gap: wait until everyone's news has come in too
-    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
-    this.backAt=0;if(t>this.ok)this.ok=t;
-  },
-  asOf(){return Math.min(performance.now(),this.ok+1500)},
+  // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+  ok:Infinity,heard(){},asOf(){return performance.now()},
   linked(){return !this.others.size||performance.now()-this.ok<HOST_QUIET_MS},
   live(uid){const o=this.others.get(uid);return !!o&&o.fresh&&this.asOf()-o.hr<LIVE_MS},
   elect(){

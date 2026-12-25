@@ -45,7 +45,14 @@ on-disconnect writes: the player's entry is gone. `netrelay.js` then does this b
 - Writes that waited go out in the order they were made, without the parts a later write has replaced (`mark`, `current`), so nobody replays a minute of old
   positions and an old round never lands on top of the new one.
 - `netkeep.js` ([notes](netkeep.md)) shows "Connection lost. Reconnecting…"; `netrelay-config.js` loads it.
-- Closing the tab leaves the room at once (`pagehide`), not after 15 seconds.
+- Closing the tab leaves the room at once (`pagehide`), not after 15 seconds, and a page the browser brings back (Back, or a restored tab) joins again by
+  itself (`pageshow`). So a game on the relay must not leave the room itself on `pagehide`: it would come back to a dead room.
+- A game that removes something it wrote a moment ago should wait for the write: a write still waiting to go out is dropped when a remove of the same path follows.
+
+**Who went quiet, them or me?** A page without a signal hears nobody, so everybody looks gone to it, and it would take the round over by itself. Games that
+pick a host in the browser call `NetRelay.keepUp(Net)` on every join and judge the others by `Net.asOf()` instead of the clock (`Net.ok`, `Net.heard(t)`; the
+comment above `keepUp` says how). Spire, Turbo Trail, Tumble Trials, Tower Defense, Escapade, Slipstream and Slither Snake use it. They also work
+without it, with an older copy of `netrelay.js`.
 
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any

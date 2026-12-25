@@ -1150,16 +1150,8 @@ const Net={
     this.db.ref('.info/serverTimeOffset').on('value',s=>{this.offset=s.val()||0});
     this.ready=true;
   },
-  // ok: how far this page knows the room: the send time of its last write the server answered. When this page is the one
-  // that lost its signal (or slept with the phone locked), everybody else looks quiet to it, so they are judged as of
-  // then, not by the clock.
-  ok:0,backAt:0,
-  heard(t){
-    // back after a gap: wait until everyone's news has come in too
-    if(t-this.ok>3500){const n=performance.now();if(!this.backAt)this.backAt=n;if(n-this.backAt<1500)return}
-    this.backAt=0;if(t>this.ok)this.ok=t;
-  },
-  asOf(){return Math.min(this.now(),this.ok+2500)},
+  // ok, heard, asOf: tell a page that lost its own signal from others who left (NetRelay.keepUp in netrelay.js fills them in on every join)
+  ok:Infinity,heard(){},asOf(){return this.now()},
   humans(){let n=0;const t=this.asOf();for(const v of this.others.values())if(t-v.ts<8000)n++;return n},
   stateOf(){
     const p=player,alive=!!(p&&p.alive);
@@ -1186,7 +1178,7 @@ const Net={
     const roomRef=this.db.ref('rooms/'+room);
     this.room=room;this.isPublic=!!isPublic;this.seen.clear();this.others.clear();this.amHost=false;this.hostT=1.5;
     this.refs={room:roomRef,players:roomRef.child('players'),events:roomRef.child('events'),me:roomRef.child('players/'+this.uid)};
-    this.j=this.now();this.ok=this.j;this.backAt=0;online=true;mode='online';
+    this.j=this.now();if(NetRelay.keepUp)NetRelay.keepUp(this);online=true;mode='online';
     try{await withTimeout(this.refs.me.set(this.stateOf()),10000,NET_BLOCKED)}
     catch(e){online=false;this.refs=null;throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game. They need to allow rooms/cl-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();

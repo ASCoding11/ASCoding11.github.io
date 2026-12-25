@@ -684,6 +684,25 @@
       return new Wrapped(fbDb, test);
     },
     now: function () { return Date.now() + offset; },
+    // Who went quiet, the others or this page? A page without a signal (or asleep) hears nobody, so everybody looks gone to it,
+    // and it would take the round over by itself and come back with its own old copy for everyone. Call keepUp(Net) on every
+    // join. It gives Net three things:
+    //   ok       how far this page knows the room: when it sent its last write that the server answered
+    //   heard(t) call it with that time when a write is answered
+    //   asOf()   "now" for judging how long somebody has been quiet. While this page is cut off it stands still.
+    // o.clock: which clock those times are from (Net.now by default); o.slack: how much later than ok asOf may be. A game
+    // must still work without it, for a browser with an older copy of this file: give Net  ok: Infinity, heard() {}, asOf() { return its own clock }  to begin with.
+    keepUp: function (net, o) {
+      o = o || {};
+      var clock = o.clock || function () { return net.now(); }, slack = o.slack || 2500, backAt = 0;
+      net.ok = Math.ceil(clock());
+      net.heard = function (t) {
+        // back after a gap: wait until everyone's news has come in too
+        if (t - net.ok > 3500) { var n = performance.now(); if (!backAt) backAt = n; if (n - backAt < 1500) return; }
+        backAt = 0; if (t > net.ok) net.ok = t;
+      };
+      net.asOf = function () { return Math.min(clock(), net.ok + slack); };
+    },
     _conns: conns
   };
   G.NetRelay = NetRelay;
