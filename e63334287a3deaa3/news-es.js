@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Boostball: the menu in Spanish fits": "Boostball: el menú en español cabe entero",
+    "Boostball": "Boostball",
+    "Training, Free play and Tutorial show their whole name on every phone, in Spanish too.": "Entrenamiento, Juego libre y Tutorial muestran su nombre completo en cualquier teléfono, también en español.",
     "Yardstick: tidier answers": "Yardstick: respuestas más claras",
     "Yardstick": "Yardstick",
     "Your size and the real size each get their own line in the results on a phone, with the unit beside the number.": "En el teléfono, tu tamaño y el tamaño real tienen cada uno su propia línea en los resultados, con la unidad junto al número.",

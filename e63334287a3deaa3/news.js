@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.35', title: 'Boostball: the menu in Spanish fits', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Training, Free play and Tutorial show their whole name on every phone, in Spanish too.']},
     {date: '2026-12-25', version: '2.230.34', title: 'Yardstick: tidier answers', kind: 'fix',
      tags: ['Yardstick'], items: [
       'Your size and the real size each get their own line in the results on a phone, with the unit beside the number.',
