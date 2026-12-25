@@ -67,7 +67,8 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 ## Saved on this phone
 
 `saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
-ticks), `saysquish:mute`, `saysquish:room` (the last code). Nothing is saved online.
+ticks), `saysquish:mute`, `saysquish:moved` (has moved once, so the "Drag to move" hint stays away), `saysquish:room` (the last
+code). Nothing is saved online.
 
 ## Tests
 

@@ -2,7 +2,7 @@
  * Say Squish!: the page. Reads the thumbs, runs or follows a show (show.js, net.js), draws the stage (draw.js) and turns the cards over.
  * mode: '' (menu or lobby), 'solo' (this phone runs everything) or 'net'. M is the show, M.S the round, V what the drawing needs, me your seat (-1: watching).
  * The cards follow M.ph wherever it comes from, so the phone running a show and the phones following it go through the same code.
- * Saved on this phone: saysquish:name, :look, :solo (ticks of the solo jobs, one number each, bits 1 2 4), :mute, :room (the last code).
+ * Saved on this phone: saysquish:name, :moved (you know how to move), :look, :solo (ticks of the solo jobs, one number each, bits 1 2 4), :mute, :room (the last code).
  */
 (function () {
   'use strict';
@@ -117,8 +117,10 @@
   function seated() { $('me').hidden = $('hop').hidden = me < 0; chips(); }
   function round() {
     var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: S.tw || S.kind, tw: S.tw, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.step = p.jig = p.vj = 0; });
-    fx = []; view.x = 0; asked = false; counted = 0; lineAt = -1; acc = 0; chips(); go(''); say('Photographer', me < 0 ? 'You\'re in the next round.' : W.LINES[S.kind][0]); $('me').hidden = $('hop').hidden = me < 0; Snd.quiet = mode === 'net' && !Net.host; Snd.music(S.tw || S.kind);
+    fx = []; view.x = 0; asked = false; counted = 0; lineAt = -1; acc = 0; chips(); go(''); say('Photographer', me < 0 ? 'You\'re in the next round.' : W.LINES[S.kind][0]); $('me').hidden = $('hop').hidden = me < 0; hint(me >= 0 && !store.get('moved')); Snd.quiet = mode === 'net' && !Net.host; Snd.music(S.tw || S.kind);
   }
+  function hint(on) { $('hint').hidden = !on; if (!on) return; var k = !matchMedia('(any-pointer:coarse)').matches; $('hint').classList.toggle('keys', k); $('hintTxt').textContent = k ? 'Arrow keys to move, Space to hop' : 'Drag to move'; moved = 0; }
+  var moved = 0;
   function finish(was) {
     if (over) return; over = true; var r = Sh.ranks(M), top = r.filter(function (q) { return q.rank === 1; }), mine = r.filter(function (q) { return q.i === me; })[0], won = mine && mine.rank === 1; V = null; crowd([{ look: M.seats[r[0].i].look }]);
     $('endT').textContent = won ? top.length > 1 ? 'You share first place!' : 'You win!' : Al.headline(M); $('endAims').hidden = job == null;
@@ -164,7 +166,7 @@
       $('say').hidden = false; var n = S.ph === 'go' ? Math.ceil(S.t) : 9, told = SQ.told(S); if (n <= 3 && n > 0 && n !== counted) { counted = n; put($('count'), String(n)); again($('count'), 'hit'); Snd.play(n === 1 ? 'one' : 'three'); } if (n > 3) { counted = 0; put($('count'), ''); }
       if (told) { if (!asked) { asked = true; Snd.play('order'); Snd.shake(20); } say('Photographer', W.SAY[S.order][0], W.SAY[S.order][1]); } else if (S.t < 1.15 && S.ph === 'go' && S.kind !== 'orders') say('Photographer', 'Say SQUISH!'); else say('Photographer', me < 0 ? 'You\'re in the next round.' : S.shot === S.shots - 1 && S.shot ? 'Last one. Make it count!' : W.LINES[S.kind][S.shot % 5]);
     } else counted = 0; Snd.music(S.ph === 'over' ? '' : S.tw || S.kind, S.ph === 'go' && S.t < 3.05);
-    liveT -= dt; if (liveT <= 0) { liveT = 0.12; live(S); }
+    if (!$('hint').hidden) { var th = input(); if (th.mx || th.mz) moved += dt; if (moved > 0.6) { hint(false); store.set('moved', 1); } } liveT -= dt; if (liveT <= 0) { liveT = 0.12; live(S); }
   }
   function live(S) {
     if (me < 0 || S.ph === 'show' || S.ph === 'over') return; var p = S.ps[me], os = S.ps.map(SQ.outline), k = S.kind, r = SQ.look(S.ps, os, me, S.frame, S.props, S.props.map(SQ.cutout)), t, cls = 'ok', sc = r.see * (0.5 + 0.5 * p.smile), by = r.by >= 100 ? 'a cutout' : r.by >= 0 ? V.names[r.by] : '';

@@ -18,6 +18,8 @@ const until = async (p, f, name, ms, a) => { const t = Date.now(); try { await p
       const W = window.WebSocket, hold = f => { if (cut) late.push(f); else f(); }, on = Object.getOwnPropertyDescriptor(W.prototype, 'onmessage'); window.__cut = v => { cut = v; if (!v) late.splice(0).forEach(f => f()); };
       window.WebSocket = class extends W { send(d) { hold(() => super.send(d)); } set onmessage(f) { on.set.call(this, f && (e => hold(() => f.call(this, e)))); } get onmessage() { return on.get.call(this); } addEventListener(k, f, o) { super.addEventListener(k, k === 'message' ? e => hold(() => f.call(this, e)) : f, o); } };
     }, !!o.light);
+    // on the real site (BASE=https://ascoding11.com) the first phone has the preview flag, and its friends have nothing but the link
+    if (!/localhost|127\.0/.test(BASE) && !o.room) await x.addInitScript(() => { try { localStorage.setItem('saysquish:preview', '1'); } catch (e) {} });
     const p = await x.newPage(); p.setDefaultTimeout(20000); if (o.down) { await p.routeWebSocket(/colyseus\.cloud/, ws => ws.close()); await p.route(/colyseus\.cloud/, r => r.abort()); } if (o.off) await p.route(/netrelay-config\.js/, r => r.fulfill({ contentType: 'text/javascript', body: 'NetRelay.config({ url: "" });' })); p.on('pageerror', e => errs.push(name + ': ' + e.stack.slice(0, 300))); p.who = name; await p.goto(URL_ + (o.room ? '#sq-' + o.room : '')); await p.waitForFunction(() => window.__sq); await p.fill('#name', name); await p.evaluate(() => { __sq.sound.muted = true; });
     if (o.light) await p.evaluate(() => { SQDraw.scene = () => ({ X: x => x, Y: y => y }); }); return p;
   }
