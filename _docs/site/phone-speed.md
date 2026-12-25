@@ -29,6 +29,8 @@ game goes through the same steps:
 - **Download:** everything that has arrived by then, squeezed as it travels.
 - **Frame, busiest:** two made-up thumbs play for 23 seconds; this is the average time between pictures in the three
   worst seconds in a row. The drawing itself is skipped here, because the test machine has no graphics card and that would decide the number.
+  These numbers are a little too high for 3D games, before and after alike: until 25 December 2026 the first picture counted
+  was one the test machine had still drawn. Go by *Work a frame* instead.
 - **Work a frame:** everything the page's main thread does for one picture (script, layout, painting the buttons on top).
 - **Worst freeze:** the longest the page could not answer a finger during that play.
 - **Drawing:** how long the software graphics card takes to draw one whole picture at full resolution. Only for
