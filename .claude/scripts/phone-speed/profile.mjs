@@ -17,7 +17,7 @@ function table(p, frames) {
 }
 if (what === 'load') await cdp.send('Profiler.start');
 await page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit' }); await page.waitForFunction(() => window.__phone && document.body);
-const st = await steps(page, g.play), pl = await playing(page, g.play.at(-1));
+const st = await steps(page, g), pl = await playing(page, g);
 if (what === 'load') {
   const { profile } = await cdp.send('Profiler.stop'); console.log(name, 'menu', st.at, 'playing', pl.at, 'KB', Math.round(s.net.bytes / 1024));
   const t = await page.evaluate(() => performance.getEntriesByType('resource').map(r => [Math.round(r.startTime), Math.round(r.responseEnd), Math.round(r.encodedBodySize / 1024), r.initiatorType, r.renderBlockingStatus, r.name.replace(/^https:\/\/[^/]*github\.io/, '')]));

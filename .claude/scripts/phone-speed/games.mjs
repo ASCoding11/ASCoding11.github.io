@@ -2,6 +2,7 @@
 //   play     from the page opening to being in the game        pause    opens the pause menu        restart  from play back to a fresh start (after pause)
 //   again    tapped whenever it shows, so ten minutes of play carry on after a game is over
 //   thumbs   how to play: { left:false } no stick, { swipe:true }, { tapOnly:true }, { only:'selector' } what may be tapped
+//   stays    the last button is still on the page once you are playing
 //   wide     played with the phone on its side      loadOnly  needs other people online, so only the time to its first button is measured
 // Boostball and the previews on the admin page are not here on purpose (other people's work, December 2026).
 const BR = 'e63334287a3deaa3/', one = { left: false, tapOnly: true }, keys = { left: false, tapOnly: true };
@@ -10,14 +11,14 @@ export const GAMES = {
   'rampline': { play: ['#playBtn'], pause: '#hPause', restart: ['#pRestart'], wide: true },
   'flipline': { play: ['#mEndless'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#resBtns .btn'], thumbs: one, wide: true },
   'rumble-karts': { play: ['#bBots'], pause: '#bLeave', restart: ['#bBots'], wide: true },
-  'quizstream': { play: ['.cta', '#together'], loadOnly: true },
+  'quizstream': { play: ['.cta'], loadOnly: true },
   'shell-crackers': { play: ['#practice'], pause: '#tPause', restart: ['#leave', '#practice'], again: ['#again'], wide: true },
   'backrooms-1v1': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
   'drop-zone': { play: ['#play'], pause: '#tPause', restart: ['#leave', '#play'], again: ['#again'], wide: true },
   'blockstorm': { play: ['#btnSolo'], pause: '#tPause', restart: ['#btnQuit', '#btnSolo'], again: ['#btnAgain'], wide: true },
   'sky-duel': { play: ['#solo'], pause: '#tMenu', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
   'longhunt': { play: ['[data-go="hunts"]', '[data-go^="brief:"]', '[data-go^="start:"]'], pause: '#pauseb', restart: ['[data-go="again"]'], again: ['[data-go="again"]', '[data-go^="start:"]'], wide: true },
-  'updraft': { play: ['#play'], pause: '#tMenu', restart: ['#restartBtn', '#confirmYes'], wide: true },
+  'updraft': { play: ['#play'], pause: '#tMenu', restart: ['#restartBtn', '#confirmYes'], wide: true, clock: '__up.run.t' },
   'tumble-trials': { play: ['#solo'], pause: '#tMenu', restart: ['#leave', '#solo'], wide: true },
   'turbo-trail': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartRunBtn'], again: ['#resAgain'], wide: true },
   'spire': { play: ['#playBtn'], pause: '#tPause', restart: ['#resetBtn'], again: ['#resAgain'], wide: true },
@@ -48,7 +49,7 @@ export const GAMES = {
   'ringout': { play: ['#botGo', '#selGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'], wide: true },
   'coil': { play: ['#practice'], pause: null, restart: ['#leave', '#practice'], again: ['#again'], wide: true },
   'beatvault': { play: ['.acts .btn'], pause: '#pauseBtn', restart: ['#restartBtn'], again: ['#resAgain'], thumbs: one, wide: true },
-  'halfsky': { play: ['button'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
+  'halfsky': { play: ['button'], stays: true, pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
   'lanternhold': { play: ['#soloBtn'], pause: '#bMenu', restart: ['#pRestart'], again: ['#eMain'], wide: true },
   'windrow': { play: ['#playBtn'], pause: '#tPause', restart: ['#pTitle', '#playBtn'], wide: true },
   'ebbwork': { play: ['#bStart'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain'], wide: true },
@@ -57,15 +58,15 @@ export const GAMES = {
   'backrooms-escape': { play: ['#play'], pause: '#tPause', restart: ['#restart'], again: ['#again'], wide: true },
   'trivium': { play: ['#quickGo'], pause: null, restart: ['#soloQuit', '#quickGo'], again: ['#againBtn'], thumbs: keys },
   'deepword': { play: ['#practice'], pause: null, restart: ['#quit', '#practice'], again: ['#rAgain'], thumbs: keys },
-  'mainstream': { play: ['button.pill', '#go'], thumbs: keys },
-  'hunch': { play: ['.x', '#mFree'], thumbs: { left: false, taps: 1, only: '.k' } },
-  'nearword': { play: ['button.pill', 'input'], thumbs: keys },
-  'yardstick': { play: ['button.pill'], thumbs: keys },
-  'forkful': { play: ['button.pill'], thumbs: { left: false, taps: 0, tapOnly: true, area: [.05, .2, .95, .7] } },
+  'mainstream': { play: ['button.pill.x', '#go'], thumbs: keys },
+  'hunch': { play: ['.x', '#mFree'], stays: true, thumbs: { left: false, taps: 1, only: '.k' } },
+  'nearword': { play: ['button.pill.x', 'input'], thumbs: keys },
+  'yardstick': { play: ['button.pill.x'], thumbs: keys },
+  'forkful': { play: ['button.pill.x'], thumbs: { left: false, taps: 0, tapOnly: true, area: [.05, .2, .95, .7] } },
   'ninefold': { play: ['[role=dialog] .ico'], thumbs: { left: false, taps: .5, tapOnly: true, area: [.05, .2, .95, .7] } },
-  'thereabouts': { play: ['button.pill'], thumbs: keys },
-  'poopdle': { play: ['button.pill'], thumbs: keys },
-  'hotspot': { play: ['button.pill'], thumbs: keys },
+  'thereabouts': { play: ['button.pill.x'], thumbs: keys },
+  'poopdle': { play: ['button.pill.x'], thumbs: keys },
+  'hotspot': { play: ['button.pill.x'], thumbs: keys },
   'boxed': { path: 'boxed/', play: ['#dailyGo'], thumbs: keys },
   'hype-cycle-exchange': { path: 'hype-cycle-exchange/', play: ['h1'], loadOnly: true },
 };

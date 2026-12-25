@@ -25,8 +25,8 @@ export async function weigh(g, port) {
   const thumbs = on => page.evaluate(([on, th, again]) => { const P = __phone; if (on) { Object.assign(P.thumbs, th || {}); P.each = again || null; P.bot = true; requestAnimationFrame(() => {}); } else { P.bot = false; P.lift(); } }, [on, g.thumbs, g.again]);
   try {
     await page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await page.waitForFunction(() => window.__phone && document.body);
-    const st = await steps(page, g.play); if (st.stuck) throw new Error(`could not start it: ${st.stuck} never showed or never worked`);
-    await playing(page, g.play.at(-1)); out.kb = Math.round(net.bytes / 1024); out.requests = net.n;
+    const st = await steps(page, g); if (st.stuck) throw new Error(`could not start it: ${st.stuck} never showed or never worked`);
+    await playing(page, g); out.kb = Math.round(net.bytes / 1024); out.requests = net.n;
     const used = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])).ScriptDuration * 1000, sum = await page.evaluate(SUM); out.opening = r2(used / sum);
     if (g.loadOnly) return out;
     await thumbs(true); await sleep(1500); await page.evaluate(() => { __phone.noDraw = true; }); await fast(15); const first = (await memory(page, cdp)).total;
@@ -41,14 +41,14 @@ export async function weigh(g, port) {
   // paused and hidden need the real clock
   const q = await open(g, port, { net: false, cpu: 1 });
   try {
-    await q.page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await q.page.waitForFunction(() => window.__phone && document.body); await steps(q.page, g.play); await playing(q.page, g.play.at(-1)); await q.page.evaluate(() => { __phone.noDraw = true; }); await sleep(2500);
+    await q.page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await q.page.waitForFunction(() => window.__phone && document.body); await steps(q.page, g); await playing(q.page, g); await q.page.evaluate(() => { __phone.noDraw = true; }); await sleep(2500);
     if (g.pause && await q.page.evaluate(x => __phone.tap(x), g.pause)) { await sleep(1500); out.paused = (await idle(q.page, 2000)).drawnPerSec; }
     await q.page.evaluate(() => __phone.hide(true)); await sleep(1500); const h = await idle(q.page, 2000); out.hidden = h.drawnPerSec; out.timersHidden = h.timersPerSec;
   } finally { await q.browser.close().catch(() => {}); }
   // the game's own clock over ten seconds, on a screen of 12, 30, 60 and 144 pictures a second
   if (g.clock) for (const fps of [12, 30, 60, 144]) {
     const c = await open(g, port, { net: false, cpu: 1 });
-    try { await c.page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await c.page.waitForFunction(() => window.__phone && document.body); await steps(c.page, g.play); await playing(c.page, g.play.at(-1));
+    try { await c.page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await c.page.waitForFunction(() => window.__phone && document.body); await steps(c.page, g); await playing(c.page, g);
       (out.clock ||= {})[fps] = await c.page.evaluate(async ([ex, fps, wait]) => { const f = new Function('return (' + ex + ')'); __phone.noDraw = true; await __phone.fast(wait, null, fps); const a = f(); await __phone.fast(10, null, fps); return +((f() - a) / 10).toFixed(3); }, [g.clock, fps, g.clockWait || 6]); } finally { await c.browser.close().catch(() => {}); }
   }
   return out;

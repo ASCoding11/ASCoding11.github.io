@@ -30,8 +30,8 @@ export async function open(g, port, { net = true, cpu = PHONE.cpu, seen = {} } =
 }
 // Taps each selector as soon as it shows and the page has read its own scripts, and again every half second until it works (a button can show
 // before the script behind it has arrived; a player taps again too). Returns when each one first showed, in ms since the page was asked for.
-export async function steps(page, list, limit = 60000) {
-  return page.evaluate(([list, limit]) => new Promise(done => {
+export async function steps(page, g, limit = 60000) {
+  return page.evaluate(([list, limit, once]) => new Promise(done => {
     const P = __phone, at = [], t0 = P.realNow(); let i = 0, tapped = 0, tries = 0;
     const id = setInterval(() => {
       const t = P.realNow(), next = list[i + 1];
@@ -41,20 +41,20 @@ export async function steps(page, list, limit = 60000) {
       if (tries && (!e || next && next !== list[i] && P.find(next)) ) { i++; tries = 0; if (i >= list.length) { clearInterval(id); done({ at }); } return; }
       if (!e || t - tapped < 500 && tries) return;
       if (!tries) at.push(Math.round(t)); tapped = t; tries++; P.tap(e);
-      if (list[i] === 'input' || list[i] === 'canvas' || (list[i] === 'button' && tries)) { i++; tries = 0; if (i >= list.length) { clearInterval(id); done({ at }); } }
+      if (list[i] === 'input' || list[i] === 'canvas' || once && i === list.length - 1) { i++; tries = 0; if (i >= list.length) { clearInterval(id); done({ at }); } }
     }, 60);
-  }), [list, limit]);
+  }), [g.loadOnly ? g.play.slice(0, 1) : g.play, limit, !!(g.stays || g.loadOnly)]);
 }
 // In the game: the last thing tapped is gone, and the game has drawn five more frames.
-export const playing = (page, last, limit = 90000) => page.evaluate(([last, limit]) => new Promise(done => {
+export const playing = (page, g, limit = 90000) => page.evaluate(([last, limit]) => new Promise(done => {
   const P = __phone, t0 = P.realNow(); let from = 0;
   let rest = 0;
   const id = setInterval(() => {
-    const t = P.realNow(), gone = last === 'canvas' || last === 'input' || !P.find(last);
+    const t = P.realNow(), gone = !last || !P.find(last);
     if (!gone) { from = rest = 0; } else { if (!from) from = (P.ticks || 0) + 1; rest = P.resting() ? rest + 1 : 0; }
     if (gone && ((P.ticks || 0) - from >= 4 || rest >= 3) || t - t0 > limit) { clearInterval(id); done({ at: Math.round(t), slow: t - t0 > limit }); }
   }, 60);
-}), [last, limit]);
+}), [g.stays || /^(canvas|input)$/.test(g.play.at(-1)) ? '' : g.play.at(-1), limit]);
 const work = async cdp => { const m = Object.fromEntries((await cdp.send('Performance.getMetrics')).metrics.map(x => [x.name, x.value])); return m; };
 export async function memory(page, cdp) {
   await sleep(300); for (let i = 0; i < 3; i++) { await cdp.send('HeapProfiler.collectGarbage'); await sleep(120); }
@@ -68,8 +68,8 @@ export async function speed(g, port, opt = {}) {
   try {
     await page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 });
     await page.waitForFunction(() => window.__phone && document.body, null, { timeout: 60000 });
-    const st = await steps(page, g.play); if (st.stuck) out.stuck = st.stuck;
-    const pl = g.loadOnly ? { at: st.at[0] } : await playing(page, g.play.at(-1));
+    const st = await steps(page, g); if (st.stuck) out.stuck = st.stuck;
+    const pl = g.loadOnly ? { at: st.at[0] } : await playing(page, g);
     out.menuMs = st.at[0]; out.playMs = pl.at; out.kb = Math.round(net.bytes / 1024); out.requests = net.n; out.files = { ...net.files };
     out.loadFreeze = await page.evaluate(t => Math.max(0, ...__phone.long.filter(l => l[0] < t).map(l => l[1])), pl.at);
     if (g.loadOnly) { out.loadOnly = true; if (opt.shots) await page.screenshot({ path: path.join(opt.shots, g.name + '.jpg'), type: 'jpeg', quality: 70, timeout: 60000 }).catch(() => {}); await browser.close(); return out; }
@@ -113,7 +113,7 @@ export async function endurance(g, port, opt = {}) {
   const mins = opt.minutes || 10, runFast = (sec, w) => page.evaluate(([sec, w]) => __phone.fast(sec, w ? () => __phone.find(w) : null), [sec, w || null]);
   try {
     await page.goto(`https://${HOST}/${g.path}`, { waitUntil: 'commit', timeout: 120000 }); await page.waitForFunction(() => window.__phone && document.body);
-    const st = await steps(page, g.play, 90000); if (st.stuck) { out.stuck = st.stuck; } await playing(page, g.play.at(-1)); await sleep(2500);
+    const st = await steps(page, g, 90000); if (st.stuck) { out.stuck = st.stuck; } await playing(page, g); await sleep(2500);
     await page.evaluate(([th, again]) => { Object.assign(__phone.thumbs, th || {}); __phone.each = again || null; __phone.bot = true; __phone.noDraw = true; requestAnimationFrame(() => {}); }, [g.thumbs, g.again]);
     await runFast(20); out.start = await memory(page, cdp);
     out.points = []; const h = Date.now(); for (let m = 0; m < mins; m += 2) { await runFast(120); out.points.push((await memory(page, cdp)).total); } out.realSeconds = Math.round((Date.now() - h) / 1000);
