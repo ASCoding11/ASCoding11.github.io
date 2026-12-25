@@ -8,14 +8,17 @@ You are the specialist for **Mainstream**, a game on Arjun's site (ascoding11.gi
 
 ## What it is
 
-Mainstream (Back Room, a daily puzzle on the Daily Puzzles page), Deepword turned upside down: ten prompts a day ("Name a capital city in Europe"), 30 seconds each, and the aim is the answer **most** people would give. The player types (no choices); an answer that isn't accepted can be tried again while the clock runs, the first accepted answer is final, and they can pass. No libraries, no network, no Firebase, no multiplayer; it uses the daily word games' shell (`../wordplay/kit.js` and `kit.css`). **Answers** come from Deepword's bank: the page loads `../deepword/prompts.js` (never edits or copies it) and has the same `norm`, `parseList`, `safeRe`, `oneOff` and `nearMiss`, so the same spellings, stray plurals and small typos count.
+Mainstream (Back Room, a daily puzzle on the Daily Puzzles page), Deepword turned upside down: ten prompts a day ("Name a capital city in Europe"), 30 seconds each, and the aim is the answer **most** people would give. The player types (no choices); an answer that isn't accepted can be tried again while the clock runs, the first accepted answer is final, and they can pass. No libraries, no network, no Firebase, no multiplayer; it uses the daily word games' shell (`../wordplay/kit.js` and `kit.css`).
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/mainstream/`: `boards.js`, `check.js`, `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/mainstream/`: `boards.js`, `check.js`, `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/mainstream.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/wordplay/` (also used by quartets, crosslet, sleight). A change there affects those games too, so check them as well or keep the change backwards compatible.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/mainstream.jpg`.
+- Team: `.claude/teams/mainstream.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

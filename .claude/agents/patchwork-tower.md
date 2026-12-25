@@ -14,10 +14,13 @@ You are the specialist for **Patchwork Tower**, a game on Arjun's site (ascoding
 
 Patchwork Tower (Back Room; archived on 10 Dec 2026, folder kept), a one-screen fix-it arcade game in pixel art for one player (one file, one canvas, Web Audio, no libraries, no Firebase except stats.js). It took the place of Hivefix; `e63334287a3deaa3/hivefix/index.html` is now only a redirect to it, so old links and bookmarks still work (`m/thumbs/hivefix.jpg` stays for the old What's new entry). Rivet, a repair bot with a wrench, hops between the windows of a brick tower at night (5 across, 4 down) and fixes each broken one until it glows; cracked windows take one fix, dark ones two, and fixing roots the bot to the spot. A gargoyle walks along the roof, stops over a column (more often than not the bot's), winds up (eyes red, a red arrow under the roof ledge on every column about to be hit) and kicks a brick straight down it.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/patchwork-tower/`: `es.js`, `index.html`, `preview.jpg`, `wardrobe.js`
+- Folder: `e63334287a3deaa3/patchwork-tower/`: `es.js`, `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `wardrobe.js`
 - Docs: `_docs/games/patchwork-tower.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
+- Team: `.claude/teams/patchwork-tower.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

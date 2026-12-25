@@ -117,6 +117,43 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.11', title: 'Melon Merge: calmer with reduced motion', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'If your device is set to reduce motion, the box no longer shakes or flashes on big merges.']},
+    {date: '2026-12-25', version: '2.233.10', title: 'Tower Defense: quicker to start', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The menu now answers while the island is still being built behind it.',
+      'Play solo on the map shown behind the menu starts without building the island a second time.',
+      'A paused solo game stops redrawing the board, so your computer can rest.']},
+    {date: '2026-12-25', version: '2.233.9', title: 'Handwriting Typewriter keeps your accents and symbols', kind: 'fix',
+     tags: ['Handwriting Typewriter'], items: [
+      'Accents show up now, so café and résumé look right.',
+      'Math and symbols work too: x², ½, ×, ÷, brackets and arrows, drawn to match your handwriting.',
+      'Typing stays quick in long essays.',
+      'If a character can\'t be drawn, the page tells you which one.',
+      'You can add your own $ % + = / * and # under My letters.']},
+    {date: '2026-12-25', version: '2.233.8', title: 'Lokop: calmer with reduced motion', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.']},
+    {date: '2026-12-25', version: '2.233.7', title: 'Sandspike: calmer with reduced motion', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.']},
+    {date: '2026-12-25', version: '2.233.6', title: 'Blitzline speaks Spanish', kind: 'fix',
+     tags: ['Blitzline'], items: [
+      'Play the whole match in Spanish: every play, penalty, hint and final score.',
+      'Pick ES in Game setup, or EN to go back to English.']},
+    {date: '2026-12-25', version: '2.233.5', title: 'About and the Terms now say who runs the site', kind: 'fix',
+     items: [
+      'The About page and the Terms of use name the two students behind ASCoding, Arjun and Nico.']},
+    {date: '2026-12-25', version: '2.233.4', title: 'Sumo Duel: calmer with reduced motion', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'If your device is set to reduce motion, the ring no longer shakes on big hits.']},
+    {date: '2026-12-25', version: '2.233.3', title: 'Home page: move the wind tunnel shapes right up to the words', kind: 'fix',
+     items: [
+      'The satellite, the car and the chart can now go into the open space beside the buttons and under the name. An invisible box used to stop them well short of it.']},
+    {date: '2026-12-25', version: '2.233.2', title: 'Home page: the most played games and the newest ones, up front', kind: 'fix',
+     items: [
+      'The six games on the home page are now the four most played (Slipstream, Shell Crackers, Updraft and Chromaflage) and the two newest (Long Hunt and Blitzline).']},
     {date: '2026-12-25', version: '2.233.1', title: 'Rimshot: calmer with reduced motion', kind: 'fix',
      tags: ['Rimshot'], items: [
       'If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.']},

@@ -8,19 +8,23 @@ You are the specialist for **Hotspot**, a game on Arjun's site (ascoding11.githu
 
 ## What it is
 
-Hotspot (Back Room), a daily "find the mystery country" game like Globle: every guess is coloured on the globe from cream (far) to deep red (next door) by the distance between the nearest points of the two borders, the list keeps the nearest at the top, and guesses are unlimited (give up is offered after 10). Small countries get a ring on the globe; tapping a guessed one or its row shows it. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily win. **Spanish:** `es.js` (loaded between `countries.js` and `geo.js`) has its words and, with Spanish on, swaps each shown country name for the browser's Spanish name (`Intl.DisplayNames`), keeping the English name as an alias so both can be typed; guesses are still saved by id. The names follow the language the page was opened in.
+Hotspot (Back Room), a daily "find the mystery country" game like Globle: every guess is coloured on the globe from cream (far) to deep red (next door) by the distance between the nearest points of the two borders, the list keeps the nearest at the top, and guesses are unlimited (give up is offered after 10). Small countries get a ring on the globe; tapping a guessed one or its row shows it. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily win.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/hotspot/`: `es.js`, `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/hotspot/`: `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: `_docs/games/hotspot.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Shared files: `e63334287a3deaa3/geo-data/` (also used by outline, unfurl, overland). A change there affects those games too, so check them as well or keep the change backwards compatible.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/hotspot.jpg`.
+- Team: `.claude/teams/hotspot.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
 - Canvas 2D / plain DOM, no 3D library
 - `../stats.js` for play time / Leaderboards
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

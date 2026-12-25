@@ -59,7 +59,18 @@
     clapShut: { back: [26, 0, 0], head: [-20, 0, 0], arm: arm([.34, -.14, .93], [-.36, .02, .93], [-.1, .3, .95], [-.99, 0, .1], 10), l: leg([.24, -.88, .40], [.06, -.93, -.35], [.18, -.1, .98]), r: leg([-.24, -.96, -.14], [-.06, -.84, -.54], [-.24, -.1, .97]) },
     // the slam: both fists over the head, then down with everything behind them (the body falls feet up)
     slamUp: { back: [-26, 0, 0], head: [-4, 0, 0], arm: arm([.26, .90, .20], [-.30, .74, -.60], [-.3, .7, -.6], [-.9, 0, .1], 26), l: leg([.20, -.80, -.56], [.06, -.36, -.93], [.1, -.8, -.6]), r: leg([-.20, -.80, -.56], [-.06, -.36, -.93], [-.1, -.8, -.6]) },
-    slamFall: { back: [6, 0, 0], head: [-34, 0, 0], arm: arm([.20, .96, .18], [-.18, .98, .10], [-.1, .99, .1], [-.95, 0, .1], 26), l: leg([.10, -.985, -.12], [.03, -.86, -.50], [.05, -.95, -.3]), r: leg([-.10, -.97, .20], [-.03, -.80, -.60], [-.05, -.95, -.3]) },
+    slamFall: { back: [-22, 0, 0], head: [26, 0, 0], arm: arm([.46, .84, -.28], [-.26, .20, -.94], [-.2, .1, -.95], [-.95, 0, .1], 26), l: leg([.14, -.80, -.58], [.04, -.22, -.97], [.06, -.6, -.8]), r: leg([-.14, -.18, .97], [-.05, -.86, -.51], [-.08, -.7, .5]) },
+    slamFallB: { back: [-4, 12, 4], head: [12, -10, 0], armL: arm([.74, .66, .12], [.16, .86, -.48], [.1, .9, -.4], [-.95, 0, .1], 22), armR: arm([-.40, .90, .16], [.10, .62, -.78], [.1, .7, -.7], [-.95, 0, .1], 22), l: leg([.16, -.76, .63], [.05, -.70, -.71], [.06, -.9, .3]), r: leg([-.18, -.86, .47], [-.05, -.60, -.80], [-.06, -.8, -.5]) },
+    // a jump from standing: arms driven up, knees up at the top, legs reaching for the ground
+    // the arms of a running jump (the right leg leads): driven like a runner's, opened out over the top, and swapped for the next stride
+    runRise: { armL: arm([.22, .06, .97], [-.16, .90, .40], [-.20, .92, .33], [-.90, -.20, .10], 14), armR: arm([-.34, -.56, -.75], [-.22, -.80, .55], [-.20, -.70, .68], [.90, -.30, 0]) },
+    runTop: { armL: arm([.46, -.26, .85], [.10, .34, .93], [.06, .30, .95], [-.95, -.10, .10], 6), armR: arm([-.62, -.46, -.63], [-.66, -.66, .36], [-.60, -.60, .52], [.70, -.70, 0], 6) },
+    runDown: { armL: arm([.46, -.84, -.28], [.34, -.62, .70], [.30, -.50, .81], [-.90, -.40, 0]), armR: arm([-.40, -.82, .40], [-.10, -.20, .97], [-.08, -.10, .99], [.95, -.20, 0]) },
+    hopRise: { back: [-10, 0, 0], head: [-10, 0, 0], arm: arm([.26, .22, .94], [.04, .80, .60], [.18, .86, .47], [-.05, -.45, .89], 14), l: leg([.10, -.99, -.06], [.03, -.94, -.34], [.05, -.80, .60]), r: leg([-.10, -.97, .20], [-.03, -.92, -.38], [-.05, -.80, .60]) },
+    hopTop: { back: [14, 0, 0], head: [-14, 0, 0], arm: arm([.66, -.58, .48], [.40, -.10, .91], [.34, -.05, .94], [-.93, 0, .34], 12), l: leg([.16, -.30, .94], [.04, -.93, -.36], [.06, -.50, .86]), r: leg([-.16, -.78, .60], [-.04, -.66, -.75], [-.06, -.85, .52]) },
+    hopDown: { back: [4, 0, 0], head: [8, 0, 0], arm: arm([.72, -.66, -.20], [.62, -.60, .50], [.55, -.55, .63], [-.70, -.70, 0], 8), l: leg([.16, -.88, .45], [.04, -.99, .06], [.06, -.30, .95]), r: leg([-.14, -.96, .22], [-.03, -.98, -.18], [-.06, -.35, .94]) },
+    tuck: { back: [40, 0, 0], head: [-14, 0, 0], arm: arm([.34, -.72, .60], [-.24, .16, .96], [-.2, .5, .8], [-.9, 0, .4], -4), l: leg([.14, .10, .98], [.04, -.90, -.43], [.08, -.5, .86]), r: leg([-.16, -.24, .96], [-.05, -.95, -.30], [-.08, -.6, .8]) },
+    knockB: { back: [-16, 10, -12], head: [30, -14, 0], armL: arm([.90, .36, .24], [.72, .66, .20], [.6, .7, .2], [0, -.9, .3], 14), armR: arm([-.52, -.36, .77], [-.20, .10, .97], [-.1, .3, .9], [0, -.9, .3], 6), l: leg([.22, -.90, .36], [.08, -.98, -.16], [.1, -.7, .7]), r: leg([-.24, -.26, .93], [-.08, -.92, .38], [-.1, -.4, .9]) },
     slamDown: { back: [64, 0, 0], head: [-46, 0, 0], p: [0, -.42, .02], arm: arm([.16, -.86, .48], [-.10, -.97, .20], [-.05, -.98, .2], [-.9, 0, -.2], -4), l: leg([.40, -.10, .91], [.08, -.90, -.42], [.24, 0, .97]), r: leg([-.40, -.10, .91], [-.08, -.90, -.42], [-.24, 0, .97]) },
     // holding something far too big over his head (the hands are put on it by actor.handAt)
     hoist: { back: [-10, 0, 0], head: [-10, 0, 0], arm: arm([.52, .74, .42], [.10, .98, .16], [.05, .3, -.95], [0, .98, .1], 24), l: leg([.24, -.95, .20], [.08, -.96, -.26], [.24, 0, .97]), r: leg([-.24, -.95, .20], [-.08, -.96, -.26], [-.24, 0, .97]) },
@@ -92,6 +103,8 @@
   // a blow between two of them. w: wound up, h: the mark, u: 0 to 1 from one to the other, after: seconds since it got there. The hips and back
   // turn in first and the arms come after them; past: how far the whole body carries on beyond the mark before it settles; arm: how much of that the arms do (0: a hand that stops dead, for a push)
   var ARM = /arm|hand|clav|thumb|index|middle|ring|pinky/;
+  // what the wind does to somebody: 0 to 1 and back, never the same twice, n changes of mind a second
+  S.gust = function (t, n) { t *= n; var i = Math.floor(t), r = function (j) { var x = Math.sin(j * 12.9898 + 4.1) * 43758.5453; x -= Math.floor(x); return j & 1 ? .55 + .45 * x : .45 * x; }; return M.lerp(r(i), r(i + 1), M.smooth(t - i)); };
   S.strike = function (out, w, h, u, after, past, arm) {
     var A = GB.Anim; if (!S.ARMS) { S.ARMS = A.mask(function (n) { return ARM.test(n) ? 1 : 0; }); S.REST = A.mask(function (n) { return ARM.test(n) ? 0 : 1; }); }
     var x = Math.max(0, after) / .05, k = past * x * Math.exp(1 - x); A.copy(out, h); A.past(out, w, h, u < 1 ? M.smooth(Math.min(1, u * 1.5)) : 1 + k, S.REST); A.past(out, w, h, u < 1 ? M.smooth(Math.max(0, (u - .3) / .7)) : 1 + k * (arm == null ? .8 : arm), S.ARMS); return out;

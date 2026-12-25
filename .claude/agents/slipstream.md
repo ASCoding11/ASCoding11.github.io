@@ -10,12 +10,16 @@ You are the specialist for **Slipstream**, a game on Arjun's site (ascoding11.gi
 
 Slipstream (Back Room), a 3D open-wheel racer with a 22-car grid (Three.js, Firebase Realtime Database rooms under `rooms/ss-…`, same project and rules as Rumble Karts; invite links go through the home page as `#ss-<code>`). Bots fill every free seat; in a party launch (party.js's room `p` + 6 characters, `isPartyRoom`/`partyRoom`) only the people's cars race (`newRace` with `party`: they line up from the front of the grid, `race.seatCar` holds the car in each seat and `race.cars` only the racing ones), nobody's car is handed to a bot when they leave (it leaves the race with them), and the lobby line says "No bots in party games" in place of how many cars bots drive; the round in the database is unchanged, so older pages in the room still read it; the host's browser drives them.
 
+Its notes have more detailed points on single areas; read them before touching those areas.
+
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/slipstream/`: `es.js`, `garage.js`, `index.html`, `places.js` (each circuit's city, landmarks, hills and water), `preview.jpg`, `scenery.js` (the toolkit `places.js` is built with)
+- Folder: `e63334287a3deaa3/slipstream/`: `es.js`, `garage.js`, `index.html`, `places.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `scenery.js`, `weekend.js`
 - Docs: `_docs/games/slipstream.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/slipstream/"` with `data-invite="ss"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/slipstream.jpg`.
+- Team: `.claude/teams/slipstream.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses (detected from the code)
 
@@ -49,6 +53,6 @@ Slipstream (Back Room), a 3D open-wheel racer with a 22-car grid (Three.js, Fire
 
 ## Skills to use
 
-Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `physics-tuning`, `camera-systems`, `game-ai`. General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
+Load the ones that fit the task with the Skill tool: `game-graphics` (looks), `game-performance` (frame rate, load time), `threejs-materials-lighting` and `threejs-scene-setup` (they target r187 ES modules: translate to this game's r128 global build), `physics-tuning`, `camera-systems`, `game-ai`, `ai-behavior-trees-utility-ai` (its bots). General skills often show Godot or Unity code; translate the idea to plain JavaScript, and where they disagree with `CLAUDE.md` or the repo's own skills, those win.
 
 When you finish, report what you changed (files and why), how you tested it, and anything you could not do or that Arjun needs to decide.

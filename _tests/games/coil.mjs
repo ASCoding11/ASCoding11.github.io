@@ -28,7 +28,7 @@ export default {
     },
     'a snake that runs into you is out, and it counts': async t => {
       await t.press('#practice'); await t.run(1500);
-      await t.eval(() => { const p = __coil.player, l = __coil.bots; for (const b of l.splice(1)) __coil.snakes.delete(b.id); const b = l[0], i = Math.floor(p.n / 2), h = p.h + Math.PI / 2, dx = p.sx[i] - Math.cos(h) * 40 - b.x, dy = p.sy[i] - Math.sin(h) * 40 - b.y; b.x += dx; b.y += dy; b.h = h; for (let k = 0; k < b.n; k++) { b.sx[k] += dx; b.sy[k] += dy; } b.brain = { ...b.brain, think: 99 }; window.__b = b; });
+      await t.eval(() => { const p = __coil.player, l = __coil.bots; for (const b of l.splice(1)) __coil.snakes.delete(b.id); const b = l[0], i = Math.floor(p.n / 2), h = p.h + Math.PI / 2, dx = p.sx[i] - Math.cos(h) * 40 - b.x, dy = p.sy[i] - Math.sin(h) * 40 - b.y; b.x += dx; b.y += dy; b.h = h; b.px = []; b.py = []; for (let k = 900; k >= 0; k -= 6) { b.px.push(b.x - Math.cos(h) * k); b.py.push(b.y - Math.sin(h) * k); } b.think = 99; b.th = h; b.born = -9; window.__b = b; });
       await t.until(() => !__b.alive || !__coil.player.alive, 1500); t.check(await t.eval(() => !__b.alive && __coil.player.alive), 'the other snake drove into the side of yours and lived'); await t.run(300); t.same(await t.text('#sKills'), '1', 'cut-offs on screen');
     },
     'the level you choose decides how many are against you, and stays chosen': async t => {
@@ -37,7 +37,7 @@ export default {
       await t.load(true); t.same(await t.eval(() => [...document.querySelectorAll('#diffSeg [aria-checked=true]')].map(b => b.dataset.d)), ['hard'], 'the level chosen after opening the game again'); t.same(await rivals(), hard, 'snakes against you then');
     },
     'boosting is faster and costs length, and a short snake cannot': async t => {
-      await t.press('#practice'); await alone(t); await t.run(1300); const place = n => t.eval(n => { const p = __coil.player; for (let i = 0; i < p.px.length; i++) { p.px[i] -= p.x; p.py[i] -= p.y; } p.x = p.y = 0; p.score = p.peak = n; __coil.input.aim = p.h; }, n);
+      await t.press('#practice'); await alone(t); await t.run(1300); const place = async n => { await alone(t); await t.eval(n => { const p = __coil.player; clearInterval(window.__keep); if (n < 14) window.__keep = setInterval(() => { p.score = n; }, 16); for (let i = 0; i < p.px.length; i++) { p.px[i] -= p.x; p.py[i] -= p.y; } p.x = p.y = 0; p.score = p.peak = n; __coil.input.aim = p.h; }, n); };
       const ride = async (n, held, ms) => { await place(n); if (held) await t.page.keyboard.down(' '); await t.run(ms); const r = await t.eval(() => { const p = __coil.player; return { far: Math.hypot(p.x, p.y), score: p.score, boost: p.boost }; }); if (held) await t.page.keyboard.up(' '); await t.run(50); return r; };
       const slow = await ride(80, false, 1000), fast = await ride(80, true, 1000), long = await ride(80, true, 4000), short = await ride(10, true, 1000);
       t.check(fast.far > slow.far * 1.6, `a second of boost took you ${Math.round(fast.far)}, a second without ${Math.round(slow.far)}`); t.check(long.score < 75, `four seconds of boost from 80 left ${long.score.toFixed(1)}`);

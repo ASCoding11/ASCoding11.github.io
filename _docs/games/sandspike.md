@@ -191,3 +191,5 @@ if you wear none. `window.SandLooks` lends the game's drawing to the Locker; cal
 that is baked into the backdrop changes. A test hook (`window.__ss`: `start(cfg)`, `G`, `V`, `layout()` and more)
 exists only when `navigator.webdriver` is set. It has Spanish: its words are in `sandspike/es.js` (lang.js); the
 players' names stay as they are.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the court doesn't shake and the full-screen white flash is off (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

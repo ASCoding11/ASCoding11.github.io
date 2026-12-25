@@ -35,6 +35,12 @@ export default {
       await start(t); await time(t, 14, 10); await end(); t.same([await t.text('#oT'), await t.eval(() => __bl.G.over)], ['YOU WIN', true], 'the results'); await t.press('#oAgain'); await t.run(200); await time(t, 7, 10); await end(); t.same(await t.text('#oT'), 'FINAL', 'the results after a loss'); await t.load(true); t.same(await t.eval(() => __bl.SAVE.rec.pro), [1, 1], 'the record once the game is opened again'); t.check((await t.text('#tRec')).includes('1–1'), 'the title shows the record as “' + await t.text('#tRec') + '”');
     },
     'level after four quarters goes to overtime': async t => { await start(t); await time(t, 10, 10); t.same(await t.eval(() => [__bl.G.over, __bl.G.q]), [false, 5], 'over, and the quarter'); await t.needs(() => __bl.G.mode === 'kick' || __bl.G.mode === 'live', 5000, 'nobody kicked off in overtime'); },
+    'in Spanish every word you meet in a game is Spanish, and EN brings the English back': async t => {
+      await t.eval(() => localStorage.setItem('lang:v1', 'es')); await t.load(true); t.same([await t.text('#tPlay'), await t.text('#tHelp')], ['Jugar', 'Cómo jugar'], 'the title');
+      await start(t); await ball(t, 40); await t.run(50); t.same([await t.text('#dd'), await t.text('#tabs button')], ['1.º Y 10 · PROPIA 40', 'Entrenador'], 'the play caller');
+      await time(t, 14, 10); await t.needs(() => !document.querySelector('#over').hidden, 3000, 'no results'); t.same([await t.text('#oT'), await t.text('#oAgain')], ['GANASTE', 'Jugar otra vez'], 'the results');
+      await t.eval(() => BackRoomLang.set('en')); await t.run(50); t.same([await t.text('#oT'), await t.text('#oAgain')], ['YOU WIN', 'Play again'], 'the results after choosing EN');
+    },
   },
   breaks: [
     { name: 'a touchdown is worth seven', find: 'const n = G.tryFor ? 2 : 6; G.score[team] += n;', put: 'const n = G.tryFor ? 2 : 7; G.score[team] += n;', test: 'a touchdown is six, and the kick after it one' },
@@ -43,5 +49,6 @@ export default {
     { name: 'the record is not saved', find: 'rec[win ? 0 : 1]++; persist();', put: 'rec[win ? 0 : 1]++;', test: 'the one ahead after four quarters wins, and the record is kept' },
     { name: 'a level game just ends', find: 'if (G.q === 4 && G.score[0] !== G.score[1]) return endGame();', put: 'if (G.q === 4) return endGame();', test: 'level after four quarters goes to overtime' },
     { name: 'the pause does not stop the match', find: 'if (!G.paused && !G.freeze) {', put: 'if (!G.freeze) {' },
+    { name: 'the Spanish is not loaded', find: '<script src="es.js"></script>', put: '', test: 'in Spanish every word you meet in a game is Spanish, and EN brings the English back' },
   ],
 };

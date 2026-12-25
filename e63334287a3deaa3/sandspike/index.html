@@ -1870,6 +1870,8 @@ function X(x, z) { return (x - V.x0) * V.s + (z || 0) * KX * V.s + V.sx; }
 function Y(y, z) { return V.fy - y * V.s - (z || 0) * KY * V.s + V.sy; }
 function isTouch() { return document.body.classList.contains('touch'); }
 V.sx = 0; V.sy = 0;
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+var CALM = !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 function layout() {
   V.dpr = Math.min(window.devicePixelRatio || 1, V.low ? 1 : 2);
@@ -2311,7 +2313,7 @@ function render(dt) {
     V.x0 = V.cx - V.vw / 2;
   }
   V.shake = Math.max(0, V.shake - dt * 2.6);
-  var sk = V.shake * V.shake * s * 0.12; V.sx = (Math.random() - 0.5) * sk; V.sy = (Math.random() - 0.5) * sk;
+  var sk = CALM ? 0 : V.shake * V.shake * s * 0.12; V.sx = (Math.random() - 0.5) * sk; V.sy = (Math.random() - 0.5) * sk;
   c.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
   c.drawImage(BG.c, 0, 0, V.W, V.H);
   // waves along the shore
@@ -2395,7 +2397,7 @@ function renderEnd(c, B) {
   drawPops(c);
   if (B.tint) { c.fillStyle = B.tint; c.fillRect(0, 0, V.W, V.H); }
   if (G.slow > 0) { c.fillStyle = 'rgba(255,255,255,' + (0.08 * Math.min(1, G.slow * 4)).toFixed(3) + ')'; c.fillRect(0, 0, V.W, V.H); }
-  if (G.flash > 0) { c.fillStyle = 'rgba(255,255,255,' + (G.flash * 0.5).toFixed(3) + ')'; c.fillRect(0, 0, V.W, V.H); }
+  if (G.flash > 0 && !CALM) { c.fillStyle = 'rgba(255,255,255,' + (G.flash * 0.5).toFixed(3) + ')'; c.fillRect(0, 0, V.W, V.H); }
 }
 // The ring a player should stand in for the ball that is theirs, and a second one closing on it: when they meet, hit it
 // (or, for a spike, jump).

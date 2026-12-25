@@ -40,6 +40,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 button:focus-visible,input:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
 button:disabled{cursor:default}
 #tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#loading span{padding:9px 18px;border-radius:999px;background:rgba(29,24,56,.72);color:#fff;font-weight:900;font-size:16px}
 #tags div{position:absolute;left:0;top:0;padding:2px 8px 2px 6px;border-radius:999px;background:rgba(29,24,56,.78);color:#fff;font:800 12px/1.3 var(--f-b);white-space:nowrap;display:flex;align-items:center;gap:5px;will-change:transform}
 #tags i{width:9px;height:9px;border-radius:50%;display:inline-block}
 
@@ -269,6 +271,7 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
 <body>
 <canvas id="view" tabindex="0" aria-label="Game board"></canvas>
 <div id="tags" data-noi18n></div>
+<div id="loading" hidden><span>Building the island…</span></div>
 
 <div id="hud" class="hud" hidden>
   <div id="top">
@@ -532,7 +535,7 @@ function compileMap(mi){
 // =====================================================================
 const G={mode:'menu',S:null,W:null,host:false,he:0,hostUid:null,maxHe:0,lastRS:null,rsSeen:'',seenShot:0,
   placing:null,sel:null,hover:null,ghostAt:null,zoom:1,pan:{x:0,z:0},yaw:0,pitch:.98,fitDist:60,paused:false,
-  t:0,acc:0,shake:0,statW:0,statBk:null,ended:'',myActs:[],actI:0,lastSend:0};
+  t:0,acc:0,simT:0,shake:0,statW:0,statBk:null,ended:'',myActs:[],actI:0,lastSend:0};
 let myName=cleanName(store.get('name',''));
 const COLORS=['#ff6461','#ffb43d','#35cf8b','#22b5a5','#5ec8ff','#7a5cff','#e46bd8','#f5f0e6'];
 let myColor=COLORS.indexOf(store.get('color',''))>=0?store.get('color',''):COLORS[Math.floor(Math.random()*6)];
@@ -700,6 +703,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'h
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.debug.checkShaderErrors=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // asking after every shader makes the page wait for it
 const scene=new THREE.Scene();
 const FOV=36;
 const camera=new THREE.PerspectiveCamera(FOV,1,.5,600);
@@ -751,11 +755,51 @@ function gridTexture(){
 }
 const gridMesh=new THREE.Mesh(new THREE.PlaneGeometry(GW*T,GH*T),new THREE.MeshBasicMaterial({map:gridTexture(),transparent:true,opacity:.35,depthWrite:false}));
 gridMesh.rotation.x=-Math.PI/2;gridMesh.position.y=.04;gridMesh.visible=false;gridMesh.renderOrder=2;scene.add(gridMesh);
+// The island is made by one generator (making): all at once for a change of map (buildWorld), or a little each frame behind the
+// menu when the page opens (startWorld). Nothing moves and only plain sea colour is drawn until it stands (makeStep, in the main loop).
+let coming=null;   // {mi, gen, play: Play solo is waiting for it}
+function* making(W){
+  const w=yield* L.building(W);
+  if(WD)WD.lantern(w.core);   // the Wardrobe's lantern (wardrobe.js) may swap the shape of core.body, on this screen only
+  world=w;scene.add(w.g);
+}
+function noWorld(){if(coming){coming=null;$('loading').hidden=true;if(window.AutoRes)AutoRes.hold(false)}if(world){scene.remove(world.g);L.free(world);world=null}}
 function buildWorld(mi){
-  if(world){scene.remove(world.g);L.free(world)}
-  const W=compileMap(mi);G.W=W;world=L.build(W);
-  if(WD)WD.lantern(world.core);   // the Wardrobe's lantern (wardrobe.js) may swap the shape of core.body, on this screen only
-  scene.add(world.g);return W;
+  noWorld();const W=compileMap(mi);G.W=W;
+  const g=making(W);while(!g.next().done);
+  return W;
+}
+// the shaders, one asked for in each step (three.js waits for each as it asks): the first picture of the island has them all ready
+function* warming(){
+  const seen=new Set(),list=[];
+  scene.traverse(o=>{if(o.material&&!Array.isArray(o.material)){const k=o.material.uuid+(o.isInstancedMesh?'i':'')+(o.isSprite?'s':'')+(o.receiveShadow?'r':'');if(!seen.has(k)){seen.add(k);list.push(o)}}});
+  for(const o of list){yield;renderer.compile({traverseVisible:f=>scene.traverseVisible(f),traverse:f=>f(o)},camera)}
+}
+function startWorld(mi){
+  noWorld();const W=compileMap(mi);G.W=W;
+  coming={mi,play:false,gen:(function*(){yield* making(W);yield* warming()})()};
+  redraw=true;if(window.AutoRes)AutoRes.hold(true);
+}
+function runWorld(ms){   // carries on with it for about so long; true once it stands
+  const c=coming,end=performance.now()+ms;
+  do{if(c.gen.next().done){coming=null;$('loading').hidden=true;if(window.AutoRes)AutoRes.hold(false);return true}}while(performance.now()<end);
+  return false;
+}
+// one frame of the wait; true while the game must not go on
+function makeStep(){
+  if(!coming)return false;
+  const play=coming.play;
+  if(G.mode!=='menu'){runWorld(Infinity);return false}   // a room was joined meanwhile: all of it now
+  if(redraw){redraw=false;const was=renderer.getClearColor(new THREE.Color()).getHex();renderer.setClearColor(0x22588f);renderer.clear();renderer.setClearColor(was,renderer.getClearAlpha())}   // plain sea: no shader to wait for
+  if(runWorld(play?45:14)&&play)startSolo();
+  return true;
+}
+// the island already standing is used again when the map is the same one (the menu's demo and the game on it), so Play doesn't build it twice
+function needWorld(mi){
+  if(coming&&coming.mi===mi)runWorld(Infinity);
+  if(coming||!world||world.W.mi!==mi)return buildWorld(mi);
+  if(world.core)world.core.hit=0;
+  if(WD)WD.lantern(world.core);
 }
 
 // =====================================================================
@@ -1014,7 +1058,7 @@ function drawWorld(dt){
 //  Camera: fits the board between the top HUD and the dock; drag to pan, wheel/pinch to zoom
 // =====================================================================
 const ray=new THREE.Raycaster(),ndc=new THREE.Vector2(),ground=new THREE.Plane(new THREE.Vector3(0,1,0),0);
-let topPx=0,botPx=0,vw=1,vh=1;
+let topPx=0,botPx=0,vw=1,vh=1,redraw=false;
 function measureHud(){
   const hud=$('hud');if(hud.hidden){topPx=0;botPx=0;return}
   // on an upright phone the team list is a row under the wave box; elsewhere it sits at the left and the board may go under it
@@ -1036,6 +1080,7 @@ function fitCam(){
   G.fitDist=Math.max(needV,needH);
   camera.setViewOffset(vw,vh,0,(botPx-topPx)/2,vw,vh);camera.updateProjectionMatrix();
   pMat.uniforms.px.value=renderer.getDrawingBufferSize(new THREE.Vector2()).y/(2*Math.tan(vf/2));L.px(pMat.uniforms.px.value);
+  redraw=true;   // setSize wiped the picture: a paused game draws it again
 }
 function placeCam(){
   const d=G.fitDist/G.zoom,p=G.pitch,y=G.yaw;
@@ -1684,7 +1729,7 @@ for(const id of ['sndSeg','sndSeg2'])$(id).onclick=e=>{const b=e.target.closest(
 function applyGfx(){
   const hi=gfx==='high';renderer.shadowMap.enabled=hi;sun.castShadow=hi;pBudget=hi?1:.55;
   if(K.low===hi){   // Fast has its own, plainer models: make everything again
-    K.low=!hi;buildSwarms();for(const v of towerViews.values())scene.remove(v.m.g);towerViews.clear();if(world)buildWorld(world.W.mi);if(G.S)syncTowers(G.S);if(G.placing)setGhost(G.placing);
+    K.low=!hi;buildSwarms();for(const v of towerViews.values())scene.remove(v.m.g);towerViews.clear();if(coming)startWorld(coming.mi);else if(world)buildWorld(world.W.mi);if(G.S)syncTowers(G.S);if(G.placing)setGhost(G.placing);
   }
   scene.traverse(o=>{if(o.material){const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>m.needsUpdate=true)}});
   fitCam();
@@ -1699,9 +1744,9 @@ function enterGame(){
   requestAnimationFrame(fitCam);fitCam();
 }
 function clearViews(){for(const v of towerViews.values()){scene.remove(v.m.g)}towerViews.clear();FX.orbs.length=0;FX.beams.length=0;FX.rings.length=0;parts.length=0;ghosts.clear()}
-function startAttract(){
+function startAttract(later){   // later: when the page opens, the island comes up behind the menu
   if(G.mode==='online')return;
-  G.mode='menu';clearViews();buildWorld(menuMap);
+  G.mode='menu';clearViews();(later===true?startWorld:needWorld)(menuMap);
   const S=newGame(menuMap,0,['me'],true);S.money.set('me',1e9);G.S=S;
   // a few towers along the road so the menu shows the game being played
   const W=G.W,r=rng(menuMap+5),kinds=['bolt','cannon','frost','spark','lens','bolt','lance','cannon','bolt'];let n=0;
@@ -1710,7 +1755,8 @@ function startAttract(){
 }
 function startSolo(){
   initAudio();if(Net.refs)Net.leave();
-  G.mode='solo';G.host=true;clearViews();buildWorld(menuMap);
+  if(coming&&coming.mi===menuMap){coming.play=true;showOnly(null);$('loading').hidden=false;return}   // the island first: makeStep starts the game
+  G.mode='solo';G.host=true;clearViews();needWorld(menuMap);
   G.S=newGame(menuMap,menuDiff,['me'],false);G.statW=0;G.statBk=0;G.ended='';G.paused=false;
   enterGame();toast(PAD.on?LT('{l} and {r} pick a tower, {a} builds it',{l:PAD.name('lb'),r:PAD.name('rb'),a:PAD.name('a')}):touchUI?'Pick a tower below, then tap the grass':'Pick a tower below (1-6), then click the grass');
 }
@@ -1822,15 +1868,26 @@ function frame(now){
   requestAnimationFrame(frame);
   let dt=Math.min(.1,(now-last)/1000);last=now;if(document.hidden)return;
   PAD.poll();padStep(dt);
-  G.t+=dt;
-  tick(dt);
-  render(dt);
+  if(makeStep())return;
+  if(!resting())G.t+=dt;
+  tick(dt);   // (G.paused stops the Gloom in here)
+  if(!holdStill())render(dt);
 }
+// A paused solo game keeps its last picture: nothing moves, so nothing is drawn until fitCam wipes it (redraw).
+let still=false;
+const resting=()=>G.mode==='solo'&&G.paused;
+function holdStill(){
+  const on=resting();
+  if(on!==still){still=on;redraw=false;if(window.AutoRes)AutoRes.hold(on)}
+  if(on){updateHud();if(redraw){redraw=false;render(0)}}   // (no time passes: it only puts everything where it stands, for new Graphics too)
+  return on;
+}
+canvas.addEventListener('webglcontextrestored',()=>{redraw=true});
 function tick(dt){
   const S=G.S;
   if(S&&S.ph!=='lobby'){
     if(G.mode==='solo'||G.mode==='menu'||(G.mode==='online'&&G.host)){
-      if(!G.paused){G.acc+=dt*(S.sp||1);let n=0;while(G.acc>=STEP&&n<12){simStep(S,STEP);G.acc-=STEP;n++}if(n>=12)G.acc=0}
+      if(!G.paused){G.acc+=dt*(S.sp||1);let n=0;while(G.acc>=STEP&&n<12){simStep(S,STEP);G.acc-=STEP;G.simT+=STEP;n++}if(n>=12)G.acc=0}
       for(const e of S.en.values())e.dd=null;
     }else clientStep(S,dt);
   }
@@ -1878,11 +1935,11 @@ const inv=/^#lh-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv){$('roomBox').hidden=false;$('room').value=inv[1];setMsg('You were invited to room '+inv[1]+'. Press Join room.')}
 try{if(location.hash&&!inv)history.replaceState(null,'',location.pathname+location.search)}catch(e){}
 setTouchUI(touchUI);
-buildDock();renderMenu();applyGfx();startAttract();
+buildDock();renderMenu();applyGfx();startAttract(true);
 requestAnimationFrame(t=>{last=t;frame(t)});
 
 // Test hook (automated browsers only)
-if(navigator.webdriver)window.__lh={K,L,get pics(){EK.forEach(enemyPic);return pics},get WD(){return WD},wardOn,wdLoad,wearOf,towerViews,towerMesh,wx,wz,get world(){return world},G,TW,EN,MAPS,DIFFS,Net,act,sendAct,simStep,waveDef,startSolo,startAttract,toMenu,fitCam,camera,renderer,scene,
+if(navigator.webdriver)window.__lh={K,L,get pics(){EK.forEach(enemyPic);return pics},get WD(){return WD},wardOn,wdLoad,wearOf,towerViews,towerMesh,wx,wz,get world(){return world},get coming(){return !!coming},settle(){if(coming)runWorld(Infinity)},G,TW,EN,MAPS,DIFFS,Net,act,sendAct,simStep,waveDef,startSolo(){this.settle();startSolo()},startAttract,toMenu,fitCam,camera,renderer,scene,
   get S(){return G.S},
   give(n){const S=G.S;S.money.set(myUid(),(S.money.get(myUid())||0)+n)},
   build(k,x,z){return act(G.S,myUid(),{k:'b',t:k,x,z})},

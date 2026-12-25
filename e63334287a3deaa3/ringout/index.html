@@ -2132,6 +2132,8 @@ function drawPops() {
     g.globalAlpha = 1;
   }
 }
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+var CALM = !!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function shake(n) { V.shake = Math.min(1, V.shake + n); }
 
 // ---------------------------------------------------------------- drawing a frame
@@ -2141,7 +2143,7 @@ function render(dt) {
   var S = G.S, s = V.s;
   g.setTransform(V.dpr, 0, 0, V.dpr, 0, 0);
   V.shake = Math.max(0, V.shake - dt * 1.8);
-  var q = V.shake * V.shake * 12; V.ox = (Math.random() - 0.5) * q; V.oy = (Math.random() - 0.5) * q;
+  var q = CALM ? 0 : V.shake * V.shake * 12; V.ox = (Math.random() - 0.5) * q; V.oy = (Math.random() - 0.5) * q;
   buildBg();
   var ri = BG.ring, look = (LOOKS.ringLine && LOOKS.ringLine(ri)) || LOOK[ri], rg = RINGS[ri];
   g.fillStyle = look.bg; g.fillRect(0, 0, V.W, V.H);

@@ -8,17 +8,20 @@ You are the specialist for **Hype Cycle Exchange**, a game on Arjun's site (asco
 
 ## What it is
 
-Hype Cycle Exchange, a live classroom stock-market game (Firebase)
+Hype Cycle Exchange, a live classroom stock-market game (Firebase). **Look:** the grey look of the home page's project pages (`pages.css`), with the values copied into the game's own CSS variables at the top of its `<style>`, since the game doesn't load `site.css` or `pages.css`: charcoal grey (`--ground` #1B1D21, panels #23262B), Inter Tight headings in sentence case, small IBM Plex Mono labels in capitals, IBM Plex Sans for reading, white main buttons (near-black in Light), orange as the one accent (`--accent`: focus rings, the active tab, the round you're on) and a little maroon (the NEWS tag on the news crawl, the glow on the Daily Challenge card). Green and red only mean up and down (gains, losses, Buy and Sell). Prices, money and the clock use tabular figures, so they don't shift sideways as they change.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `hype-cycle-exchange/`: `daily.js`, `guide/`, `index.html`, `preview.png`
+- Folder: `hype-cycle-exchange/`: `daily.js`, `guide/`, `index.html`, `preview-1280.webp`, `preview-1920.webp`, `preview.png`, `teachers/`
 - Docs: `_docs/games/hype-cycle-exchange.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Public game: full card in `projects/index.html` and an entry in `sitemap.xml`; it also has a tile on the phone page.
+- Team: `.claude/teams/hype-cycle-exchange.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
-- plain DOM, no canvas engine
+- Canvas 2D / plain DOM, no 3D library
 - Firebase (project `rumblekarts`), Firestore `games` collection
 
 ## Must stay true

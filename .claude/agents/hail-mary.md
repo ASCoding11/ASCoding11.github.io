@@ -16,8 +16,9 @@ Hail Mary: pixel American football for two, four 3-minute quarters, calling play
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/hail-mary/`: `index.html`, `preview.jpg`
+- Folder: `e63334287a3deaa3/hail-mary/`: `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: there are no notes of its own; see `_docs/games/archived-games.md`, then the code itself.
+- Team: `.claude/teams/hail-mary.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

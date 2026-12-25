@@ -8,17 +8,21 @@ You are the specialist for **Thereabouts**, a game on Arjun's site (ascoding11.g
 
 ## What it is
 
-Thereabouts (Back Room), a daily estimation game: three questions a day whose answers are numbers nobody knows off by heart (heartbeats in a lifetime, tennis balls to fill a pool, trees on Earth), to be worked out roughly from smaller guesses. Each question has a number box with its unit and a built-in calculator; one guess, locked on Lock in. **Scoring:** the miss as a multiple, `max(guess ÷ answer, answer ÷ guess)`: 1× is exact, double and half are both 2×, lower is better; the day's score is the plain average of the three. Zero and negative guesses are refused with a reason; `2,500,000`, `2.5 million`, `40k`, `3e6`, `1.2 x 10^9` and a trailing unit are all read, and a line under the box shows how the number was read before it is locked.
+Thereabouts (Back Room), a daily estimation game: three questions a day whose answers are numbers nobody knows off by heart (heartbeats in a lifetime, tennis balls to fill a pool, trees on Earth), to be worked out roughly from smaller guesses. Each question has a number box with its unit and a built-in calculator; one guess, locked on Lock in.
+
+Its notes have more detailed points on single areas; read them before touching those areas.
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/thereabouts/`: `check.js`, `core.js`, `es.js`, `index.html`, `preview.jpg`, `questions.js`
+- Folder: `e63334287a3deaa3/thereabouts/`: `check.js`, `core.js`, `es.js`, `index.html`, `locker.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `questions.js`
 - Docs: `_docs/games/thereabouts.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/thereabouts.jpg`.
+- Team: `.claude/teams/thereabouts.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 
 - plain DOM, no canvas engine
+- daily result stored as `daily:<slug>` for the Daily Puzzles page
 
 ## Must stay true
 

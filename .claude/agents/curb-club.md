@@ -15,6 +15,8 @@ Curb Club (Back Room), an original arcade skateboarding game: two-minute runs wi
 - Folder: `e63334287a3deaa3/skate/`: `index.html`, `core.js` (physics and scoring, no drawing), `levels.js`, `bots.js`, `look.js` (light, surfaces, sky, picture), `gfx.js` (the places), `crew.js` and `body.js` (skaters, clothes, boards), `rider.js` (movement and falls), `art.js` (paint, wear, signs, people), `audio.js`, `main.js`, `es.js`, `tests/`, `preview.jpg`
 - Docs: `_docs/games/skate.md`. Read it in full before changing anything, and update it when behaviour, storage or file layout changes.
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/skate.jpg`.
+- Team: `.claude/teams/curb-club.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
+- Bots: its computer-controlled characters are on the smart bots plan, `_docs/site/smart-bots.md` (what every game's bots should do, the order the games go in, and what must stay as it is). Read it before changing how they decide.
 
 ## What it uses
 

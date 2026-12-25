@@ -12,4 +12,5 @@ When a tool changes in a way the guide describes (rules, limits, modes), update 
 
 About's "What this site is" list names every kind of thing on the site (the Games pages, the classroom games, the
 study tools, Explore, the engineering projects) and links the Marketplace; when a new kind of page is added, add it
-there too (it had fallen behind by December 2026).
+there too (it had fallen behind by December 2026). "Who makes it" names the two owners by first name only, Arjun and
+Nico (Arjun's decision, 25 Dec 2026), and the Terms say the same.

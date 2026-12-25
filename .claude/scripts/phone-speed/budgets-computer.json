@@ -6,5 +6,6 @@
  "ebbwork": {"kb":669,"requests":31,"opening":255.47,"stall":124.37,"frame":0.45,"calls":52,"tris":384306,"c2d":15,"gradients":2,"uploads":6743,"garbage":46.66,"paused":2,"hidden":0,"timersHidden":5,"memory":118,"grows":7,"restarts":8},
  "windrow": {"kb":762,"requests":39,"opening":522.4,"stall":327.1,"frame":0.26,"calls":79,"tris":439562,"c2d":15,"gradients":2,"uploads":63925,"garbage":105.26,"paused":2,"hidden":0,"timersHidden":8,"memory":237,"grows":7,"restarts":7},
  "pitchside": {"kb":481,"requests":22,"opening":139.13,"stall":75.19,"frame":0.77,"calls":60,"tris":170012,"c2d":77,"gradients":2,"uploads":7535,"garbage":122.33,"paused":2,"hidden":0,"timersHidden":9,"memory":250,"grows":7,"restarts":7},
- "putterby": {"kb":539,"requests":29,"opening":354.55,"stall":45.82,"frame":0.07,"calls":40,"tris":220770,"c2d":15,"gradients":2,"uploads":5000,"garbage":20.24,"paused":33,"hidden":0,"timersHidden":11,"memory":54,"grows":7,"restarts":7}
+ "putterby": {"kb":539,"requests":29,"opening":354.55,"stall":45.82,"frame":0.07,"calls":40,"tris":220770,"c2d":15,"gradients":2,"uploads":5000,"garbage":20.24,"paused":33,"hidden":0,"timersHidden":11,"memory":54,"grows":7,"restarts":7},
+ "lanternhold": {"kb":550,"requests":32,"opening":354.14,"stall":130.51,"frame":0.34,"calls":45,"tris":239329,"c2d":15,"gradients":2,"uploads":5000,"garbage":49.24,"paused":2,"hidden":0,"timersHidden":11,"memory":95,"grows":7,"restarts":7}
 }

@@ -104,6 +104,18 @@ shots (`shine`) are one Points draw. Automated browsers get a test hook, `window
 tower names and descriptions are in `lanternhold/es.js` (lang.js), with a Language switch on the menu and the pause
 screen; map names and the Gloom's names stay English, and nothing translated is sent to the room.
 
+**Speed (computers).** When the page opens, the island is made behind the menu in small steps (`startWorld`: the
+generator `L.building` in `island.js`, then `warming`, one shader at a time), which the main loop runs a slice a frame
+(`makeStep`). Until it stands, only plain sea colour is drawn and nothing moves (no `tick`); Play solo pressed
+meanwhile shows "Building the island…" and starts the game when it is done. A room joined, a map change or a Graphics
+change during a game finishes or remakes it at once with the same generator (`needWorld`, `buildWorld`), so there is one
+builder. Keep its random numbers in one order, and never `yield` inside a `collect()`. The island is used again for the
+game on the same map, so anything a game changes on it has to be put back in `needWorld`. A paused solo game draws
+nothing until `fitCam` wipes the picture (`holdStill`, with `AutoRes.hold`); `tick` still runs, and `G.paused` in it is
+the one thing that stops the Gloom. Online never pauses. The sea is drawn after
+everything solid. Off localhost three.js doesn't check each shader for errors. `__lh.G.simT` counts simulated seconds,
+for the speed check; `__lh.settle()` finishes the island at once.
+
 **Wardrobe (hidden: captains only for now).** `LH_PUBLIC = false` and `wardOn()` (captains.js's
 `may(false, 'wardrobe', 'lh-wardrobe')`; `?wardrobe=1` for tests on localhost or in an automated browser) decide
 whether the menu shows a Wardrobe button under the colour swatches; for everyone else `lanternhold/wardrobe.js` is
