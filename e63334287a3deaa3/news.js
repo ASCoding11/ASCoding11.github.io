@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.95', title: 'Battle Royale: practice bots play fair on fast screens', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen.']},
     {date: '2026-12-25', version: '2.233.94', title: 'Seven games now mend a damaged save', kind: 'fix',
      tags: ['Fixes'], items: [
       'Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.',

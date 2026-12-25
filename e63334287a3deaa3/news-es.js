@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: practice bots play fair on fast screens": "Battle Royale: los bots de práctica juegan limpio en pantallas rápidas",
+    "Battle Royale": "Battle Royale",
+    "On screens that refresh 120 times a second, like newer phones, hurt practice bots threw up walls twice as readily. Now they build at the same pace on every screen.": "En pantallas que se actualizan 120 veces por segundo, como las de los teléfonos más nuevos, los bots de práctica heridos levantaban muros con el doble de facilidad. Ahora construyen al mismo ritmo en cualquier pantalla.",
     "Seven games now mend a damaged save": "Siete juegos ya reparan una partida guardada dañada",
     "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt and Leaf Sweep now open even if part of your save is damaged.": "Blitzline, Fastbreak, Pitchside, Blockstorm, Flood Crew, Long Hunt y Leaf Sweep ahora se abren aunque una parte de tu partida guardada esté dañada.",
     "Only the damaged part starts again. Your other records, coins and gear stay.": "Solo la parte dañada empieza de nuevo. Tus demás récords, monedas y equipo se quedan.",
