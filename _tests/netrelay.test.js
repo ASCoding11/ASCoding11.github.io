@@ -21,17 +21,20 @@ function start(t) {
       const late = new Promise((_, rej) => { if (S.mode === 'mute' || S.mode === 'deaf') setTimeout(() => rej(new Error(`request "${k}" timed out after 10000ms.`)), 10000); });   // as colyseus.js does
       if (S.mode === 'mute') return late;
       if (k === 'op') run(m);
+      if (k === 'cas') { const cur = split(m.p).reduce((o, x) => o && o[x], S.tree) ?? null; if (JSON.stringify(cur) !== JSON.stringify(m.expect ?? null)) return Promise.resolve({ err: 'conflict', cur }); run({ o: 's', p: m.p, v: m.v }); return Promise.resolve({ ok: 1, v: m.v }); }
       return S.mode === 'deaf' ? late : Promise.resolve({ ok: 1 });
     }
     leave() { this.connection.isOpen = false; return Promise.resolve(); }
   }
   const was = globalThis.fetch; globalThis.fetch = () => Promise.resolve({ ok: true, json: () => Promise.resolve({ now: Date.now() }) }); t.after(() => { globalThis.fetch = was; });
-  const win = { Colyseus: { Client: class { joinOrCreate() { return S.mode === 'refuse' ? Promise.reject(new Error('no signal')) : Promise.resolve(new Room()); } } } };
+  S.page = {}; S.joinTakes = 0;
+  const win = { addEventListener: (k, f) => { S.page[k] = f; }, Colyseus: { Client: class { async joinOrCreate() { if (S.joinTakes) await new Promise(r => setTimeout(r, S.joinTakes)); if (S.mode === 'refuse') throw new Error('no signal'); return new Room(); } } } };
   new Function('window', SRC)(win); win.NetRelay.config({ url: 'ws://relay.test', getToken: () => S.token ? S.token() : 'x' });
   S.db = win.NetRelay.database(null, () => true); S.conn = () => win.NetRelay._conns.r1;
   const settle = () => new Promise(r => setImmediate(r)); S.wait = async ms => { for (let i = 0; i <= ms; i += 50) { await settle(); t.mock.timers.tick(50); } await settle(); };
   // the server gives up on the seat, as it does after 15 seconds; whether it also takes the entry out is up to the test
   S.kick = () => { const r = S.rooms.at(-1); r.connection.isOpen = false; r.drop(); r.left(); };
+  S.others = op => { run(op); S.rooms.at(-1).on.x(structuredClone(op)); };      // somebody else writes
   S.me = S.db.ref('rooms/r1/players/me');
   S.enter = async () => { S.me.set({ n: 'Ben', x: 1, f: '', ts: 1 }).catch(() => {}); S.me.onDisconnect().remove().catch(() => {}); await S.wait(500); assert.strictEqual(S.tree.players.me.n, 'Ben'); };
   return S;
@@ -103,6 +106,12 @@ test('a whole entry that never got out does not undo what was written after it',
 test('a field taken out while away stays out', async t => {
   const S = start(t); await S.enter(); S.mode = 'refuse'; S.kick(); await S.wait(3000); S.me.set({ n: 'Ben', x: 1, ts: 5 }).catch(() => {}); await S.wait(26000); S.mode = 'up'; await S.wait(8000); assert.ok(!('f' in S.tree.players.me));
 });
+test('a map replaced long before there is a way in: nothing of the old one stays, also when it has grown too big for one message', async t => {
+  const S = start(t); await S.enter(); S.me.update({ map: { old: 1, a: 1 } }).catch(() => {}); await S.wait(200); S.mode = 'refuse'; S.kick(); await S.wait(3000);
+  S.me.update({ map: { a: 2 } }).catch(() => {}); await S.wait(28000); S.mode = 'up'; await S.wait(8000); assert.deepStrictEqual(S.tree.players.me.map, { a: 2 });
+  const big = 'x'.repeat(1500), all = { p: 1, b0: big, b1: big, b2: big }; S.mode = 'refuse'; S.kick(); await S.wait(3000); S.me.update({ map: { p: 1 } }).catch(() => {}); for (let i = 0; i < 3; i++) S.me.child('map/b' + i).set(big).catch(() => {});
+  await S.wait(28000); S.mode = 'up'; await S.wait(8000); for (const k in all) assert.ok(S.tree.players.me.map[k] === all[k], k + ' is gone');
+});
 test('a big entry sent late keeps every part of a map that one part of was changed since', async t => {
   const S = start(t); await S.enter(); S.mode = 'refuse'; S.kick(); await S.wait(3000);
   S.me.set({ n: 'Ben', x: 1, f: '', ts: 5, map: { a: 'a', b: 'b' }, big: 'x'.repeat(3400) }).catch(() => {}); S.me.child('map/a').set('y'.repeat(900)).catch(() => {}); S.mode = 'up'; await S.wait(8000);
@@ -118,6 +127,47 @@ test('leaving without a line: gone from the room once there is one, and the conn
   off.off(); S.me.onDisconnect().cancel().catch(() => {}); S.me.remove().catch(() => {}); await S.wait(3000); S.mode = 'up'; await S.wait(20000);
   assert.ok(!S.tree.players || !S.tree.players.me, 'still standing there'); assert.ok(S.rooms.every(r => !r.connection.isOpen), 'still connected');
 });
+test('"I quit", with the server time, still goes out when the entry is taken out right after it', async t => {
+  const S = start(t); await S.enter(); S.me.onDisconnect().cancel().catch(() => {}); S.me.update({ q: { '.sv': 'timestamp' } }).catch(() => {}); S.me.remove().catch(() => {}); await S.wait(500);
+  assert.deepStrictEqual(S.got.slice(-2).map(o => o.o + (o.v && 'q' in o.v ? ' quit' : '')), ['u quit', 'r']);
+});
+test('taken out by several others at once, the entry comes back whole', async t => {
+  const S = start(t); await S.enter(); S.me.update({ hat: 'red' }).catch(() => {}); await S.wait(300);
+  for (let i = 0; i < 3; i++) { S.others({ o: 'r', p: 'players/me' }); await S.wait(50); if (i === 1) S.me.update({ x: 9 }).catch(() => {}); }
+  await S.wait(3000); assert.deepStrictEqual({ ...S.tree.players.me, ts: 0 }, { n: 'Ben', x: 9, f: '', hat: 'red', ts: 0 });
+});
+test('a line that is back after ten seconds is kept', async t => {
+  const S = start(t); await S.enter(); const r = S.rooms.at(-1), ask = r.request.bind(r); r.connection.isOpen = false; r.drop(); S.me.update({ x: 2 }).catch(() => {}); await S.wait(10000);
+  r.request = (k, m) => new Promise(res => setTimeout(() => res(ask(k, m)), 2500)); r.connection.isOpen = true; r.back(); await S.wait(6000);
+  assert.strictEqual(S.rooms.length, 1, 'it was given up on'); assert.strictEqual(S.tree.players.me.x, 2);
+});
+test('an update that goes out twice does not undo a change inside one of its parts', async t => {
+  const S = start(t); await S.enter(); const r = S.rooms.at(-1), ask = r.request.bind(r), room = S.db.ref('rooms/r1'); let lost = null;
+  r.request = (k, m) => k === 'op' && m.o === 'u' && !lost ? (ask(k, m), new Promise((_, rej) => { lost = rej; })) : ask(k, m);
+  room.update({ state: { phase: 1, n: 0 } }).catch(() => {}); await S.wait(200); room.child('state/phase').set(2).catch(() => {}); await S.wait(200); lost(new Error('connection closed')); await S.wait(500);
+  assert.strictEqual(S.got.filter(o => o.o === 'u').length, 2, 'it did not go out twice'); assert.deepStrictEqual(S.tree.state, { phase: 2, n: 0 });
+});
+test('a big new round written without a line replaces all of the old one, and so does taking it out', async t => {
+  const S = start(t); await S.enter(); const round = S.db.ref('rooms/r1/round'); await Promise.all([round.set({ id: 1, winner: 'Ann', map: { a: 1 } }), S.wait(300)]); S.mode = 'refuse'; S.kick(); await S.wait(2000);
+  const next = { id: 2, ...Object.fromEntries([0, 1, 2, 3].map(i => ['big' + i, 'x'.repeat(1500)])) }; round.set(next).catch(() => {}); S.mode = 'up'; await S.wait(8000); assert.deepStrictEqual(S.tree.round, next);
+  S.mode = 'refuse'; S.kick(); await S.wait(2000); round.remove().catch(() => {}); round.update({ id: 3 }).catch(() => {}); S.mode = 'up'; await S.wait(8000); assert.deepStrictEqual(S.tree.round, { id: 3 });
+  S.got.forEach(o => assert.ok(JSON.stringify(o).length < 4096));
+});
+test('a round started while the page is on its way back in waits for the line', async t => {
+  const S = start(t); await S.enter(); S.mode = 'refuse'; S.kick(); await S.wait(9000); S.tree.round = { id: 4 }; S.mode = 'up';
+  let said = null; S.db.ref('rooms/r1/round').transaction(r => ({ id: (r ? r.id : 0) + 1 })).then(r => { said = r.committed; }, e => { said = String(e.message); }); await S.wait(8000);
+  assert.strictEqual(said, true); assert.deepStrictEqual(S.tree.round, { id: 5 });
+});
+test('the answer to an older write does not bring back its value', async t => {
+  const S = start(t); await S.enter(); const r = S.rooms.at(-1), ask = r.request.bind(r);
+  r.request = (k, m) => ask(k, m).then(async a => { if (!(k === 'op' && m.v && m.v.at)) return a; await new Promise(f => setTimeout(f, 200)); return { ok: 1, v: { ...m.v, at: 5 } }; });
+  S.me.update({ at: { '.sv': 'timestamp' }, score: 4 }).catch(() => {}); await S.wait(50); S.me.update({ score: 5 }).catch(() => {}); await S.wait(400); let shown = null; S.me.on('value', v => { shown = v.val(); }); await S.wait(100);
+  assert.deepStrictEqual([shown.at, shown.score], [5, 5]);
+});
+for (const first of [true, false]) test('put away and shown again in the middle of ' + (first ? 'the first join' : 'getting back in') + ': in the room once', async t => {
+  const S = start(t); if (!first) { await S.enter(); S.kick(); } S.joinTakes = 2000; if (first) S.me.set({ n: 'Ben', x: 1 }).catch(() => {}); S.me.onDisconnect().remove().catch(() => {}); await S.wait(1000);
+  S.page.pagehide(); await S.wait(200); S.page.pageshow(); await S.wait(9000); assert.strictEqual(S.rooms.filter(r => r.connection.isOpen).length, 1); assert.strictEqual(S.tree.players.me.n, 'Ben');
+});
 // Random writes on a line that keeps breaking in every way there is. Once it is up again, the server has exactly what the
 // player's own page last wrote, whatever got lost, came twice or arrived late. SEEDS=2000 tries more of them.
 test('whatever the line does, the server ends up with what the player last wrote', async t => {
@@ -128,11 +178,12 @@ test('whatever the line does, the server ends up with what the player last wrote
     const val = () => rnd(12) ? ++n : 'x'.repeat(rnd(1500)) + ++n;
     for (let i = 0; i < 25; i++) {
       const what = rnd(10); let u;
-      if (what < 5) { u = {}; for (let k = 0; k <= rnd(3); k++) u['abcx'[rnd(4)]] = rnd(5) ? val() : null; me.update(u).catch(() => {}); for (const k in u) if (u[k] === null) delete is[k]; else is[k] = u[k]; log.push(['u', u]); }
+      if (what < 5) { u = {}; for (let k = 0; k <= rnd(3); k++) u['abcx'[rnd(4)]] = rnd(5) ? val() : null; if (!rnd(6)) u.map = { p: val(), q: val() }; for (const k in u) if (u[k] === null) delete is[k]; else is[k] = structuredClone(u[k]); me.update(structuredClone(u)).catch(() => {}); log.push(['u', u]); }
       else if (what < 7) { const k = 'pq'[rnd(2)], v = val(); me.child('map/' + k).set(v).catch(() => {}); is.map = { ...is.map, [k]: v }; log.push(['map/' + k, v]); }
       else if (what < 8) { is = { n: 'Ben', x: val(), ts: 1, a: val(), map: { p: val(), r: val() } }; me.set(structuredClone(is)).catch(() => {}); log.push(['s', { ...is }]); }
       else if (what < 9) { S.mode = ['up', 'up', 'refuse', 'mute', 'deaf'][rnd(5)]; log.push(['line ' + S.mode]); }
       else { const r = S.rooms.at(-1); if (r.connection.isOpen) { S.kick(); if (rnd(2) && S.tree && S.tree.players) { delete S.tree.players.me; log.push(['taken out']); } log.push(['kick']); } }
+      if (!rnd(9) && S.mode === 'up') for (let j = rnd(4); j--;) { const r = S.rooms.at(-1); if (r.connection.isOpen && r.on.x) { S.others({ o: 'r', p: 'players/me' }); log.push(['others take it out']); } await S.wait(50); }
       await S.wait([50, 50, 200, 1000, 4000, 12000, 26000][rnd(7)]); log.push(['+', Date.now() - 1e12]);
     }
     S.mode = 'up'; await S.wait(45000); const got = S.tree && S.tree.players && S.tree.players.me, cut = o => JSON.stringify(o, (k, v) => typeof v === 'string' && v.length > 20 ? '…' + v.slice(-4) : v);

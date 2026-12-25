@@ -223,8 +223,8 @@
   function Conn(key) {
     this.key = key; this.tree = null; this.room = null; this.joinP = null; this.loaded = false;
     this.listeners = []; this.pending = []; this.idleT = 0; this.seq = 0; this.fresh = {}; this.openP = null;
-    this.unsent = {}; this.redo = {};   // what of our own entries never got out: field -> value, and entries that were to be written whole (see keep)
-    this.jobs = 0; this.keepT = 0;
+    this.unsent = {}; this.redo = {};   // what of our own entries never got out: field -> value, and what was to be written whole (see keep)
+    this.jobs = 0; this.keepT = 0; this.gone = {};      // gone: our entries that were taken out and are to be put back
     this.waiting = [];                  // writes that wait until we are back in, see wait
     this.od = {};                       // what the server does when we drop out: path -> {k, p, v}
     this.had = false;                   // been in this room before (so a new session has to put our entries back)
@@ -235,7 +235,7 @@
   // drops out (every game does that for its own players/<uid>). path -> value, as this page last had them.
   Conn.prototype.mine = function () {
     var out = {}, k, v;
-    for (k in this.od) if (this.od[k].k === 'r') { v = getAt(this.tree, split(k)); if (isObj(v)) out[k] = copy(v); }
+    for (k in this.od) if (this.od[k].k === 'r') { v = this.gone[k] || getAt(this.tree, split(k)); if (isObj(v)) out[k] = copy(v); }
     return out;
   };
   // Puts back those of our entries that are gone. The server removes a player's entry when their connection has been
@@ -244,11 +244,18 @@
   // An entry that is still there gets what was written while there was no way to send it (a finish line, a score).
   // there: what the server has (not what we show: our own unconfirmed writes are in that).
   Conn.prototype.putBack = function (mine, there) {
-    var self = this, late = this.unsent, redo = this.redo; this.unsent = {}; this.redo = {};
+    var self = this, late = this.unsent, redo = this.redo; this.unsent = {}; this.redo = {}; this.gone = {}; clearTimeout(this.backT);
     Object.keys(mine).forEach(function (k) {
       var now = getAt(there, split(k)), v = mine[k], whole = isObj(now) && !redo[k], some = {};
       if (whole) for (var f in v) if (!(f in now)) whole = false;
       for (var p in late) if (p.indexOf(k + '/') === 0) some[p.slice(k.length + 1)] = late[p];
+      // A map that was replaced as a whole goes out as a whole (if it fits in one message), or what was only in the old one stays.
+      for (p in redo) if (p.indexOf(k + '/') === 0) {
+        var at = p.slice(k.length + 1), m = getAt(v, split(at));
+        if (weigh(m) + k.length + at.length + 60 > cfg.maxMessage) continue;
+        for (f in some) if (f.indexOf(at + '/') === 0) delete some[f];
+        some[at] = m === undefined ? null : copy(m);
+      }
       if (whole && !hasAny(some)) return;
       if (typeof v.ts === 'number') some.ts = Math.round(Date.now() + offset);
       if (!whole) for (p in some) v = setAt(v, split(p), copy(some[p]));
@@ -261,7 +268,7 @@
     var self = this;
     if (this.had) expand(job.op).forEach(function (w) {
       var p = w[0].join('/'), all = leaves(w[1]), k = self.own(p); if (k === null) return;
-      if (p === k && !self.newer(w[0], job.id)) { self.redo[k] = true; if (!isObj(w[1])) return; }
+      if ((p === k || isObj(w[1])) && !self.newer(w[0], job.id)) { self.redo[p] = true; if (!isObj(w[1])) return; }
       for (var q in all) { var segs = w[0].concat(split(q)); if (!self.newer(segs, job.id) && !self.inside(segs, job.id).length) self.unsent[segs.join('/')] = all[q]; }
     });
     // back in already, or never out as far as we know: once more in a second
@@ -282,6 +289,8 @@
         }, function (e) { clearTimeout(t); rej(e); });
       });
     }).then(function (room) {
+      // given up on meanwhile (the page was put away and shown again): the next try has it
+      if (self.joinP !== joinP) { room.leave(true).catch(function () {}); throw noLine(); }
       self.room = room;
       // Reconnect after a Wi-Fi blip even in a room joined moments ago, and keep up to 200 writes made meanwhile.
       if (room.reconnection) { room.reconnection.minUptime = 0; room.reconnection.maxEnqueuedMessages = 200; }
@@ -317,7 +326,7 @@
           // The server keeps a dropped player's seat for 15 seconds. After that there is nothing to reconnect to: join anew.
           self.seatT = setTimeout(function () { if (self.room === room && !(room.connection && room.connection.isOpen)) self.cutLoose(room); }, 16000);
         });
-        room.onReconnect(function () { if (self.room === room) setConnected(true); });
+        room.onReconnect(function () { if (self.room !== room) return; clearTimeout(self.seatT); setConnected(true); });
         room.onLeave(function () {
           // The server closed the room on us (or reconnecting failed): start fresh on the next read or write.
           if (self.room !== room) return;
@@ -360,6 +369,7 @@
       if (late) { self.woke = t; return; }               // this page was asleep (a locked phone), not the server
       // Just woken up, the old connection is most likely gone: don't give it the full 7 seconds.
       var p = self.pending[0], c = self.room.connection, limit = t - self.woke < 15000 ? 3500 : 7000;
+      if (c && !c.isOpen) { self.heard = t; return; }     // being closed is not silence: count from when it is open again
       if (p && c && c.isOpen && t - Math.max(p.at, self.heard, self.woke) > limit) self.cutLoose(self.room);
     }, 1500);
   };
@@ -372,11 +382,9 @@
     }
     this.tree = applyOp(this.tree, op, Date.now() + offset);
     if (mine) {
-      var wait = Math.max(0, this.backAt + 1000 - Date.now()), go = function () { self.backAt = Date.now(); if (!self.loaded) return;
-        // as it was when it went, with what we wrote since
-        for (var q in mine) { if (!self.od[q]) { delete mine[q]; continue; } var since = leaves(getAt(self.tree, split(q)) || {}); for (var f in since) if (f) mine[q] = setAt(mine[q], split(f), copy(since[f])); }
-        self.putBack(mine, null); };
-      if (!wait) go(); else { clearTimeout(this.backT); this.backT = setTimeout(go, wait); }
+      for (k in mine) this.gone[k] = mine[k];
+      var wait = Math.max(0, this.backAt + 1000 - Date.now()), go = function () { self.backAt = Date.now(); if (self.loaded) self.putBack(self.mine(), null); };
+      clearTimeout(this.backT); if (!wait) go(); else this.backT = setTimeout(go, wait);
     }
     // Our own unconfirmed writes to the same place win locally, as they will on the server.
     this.pending.forEach(function (p) { if (expand(p.op).some(function (w) { return overlaps(w[0], segs); })) self.lay(p); });
@@ -458,16 +466,22 @@
   // Send a request and get the server's answer, resending it if the connection dropped on the way.
   Conn.prototype.req = function (type, msg, job) {
     var self = this, tries = 0;
+    if (!job) job = { id: ++this.seq, ask: true, at: Date.now() };
     return (function go() {
-      return (job && self.had && !self.loaded ? self.wait(job) : self.whenOpen()).then(function (room) { return room || self.whenOpen(); }).then(function (room) { var m = job ? self.current(job) : msg; if (job) job.again = true; return m ? room.request(type, m) : { ok: 1 }; }).then(function (r) { self.heard = Date.now(); return r; }).catch(function (e) {
-        if (e && !e.over && ++tries < (job ? 20 : 4) && (!job || Date.now() < self.until(job)) && (e.noLine ? self.had : /not open|closed|disconnect|timed out|left/i.test(String(e.message)))) return go();
+      return (self.had && !self.loaded ? self.wait(job) : self.whenOpen()).then(function (room) { return room || self.whenOpen(); }).then(function (room) {
+        var m = job.ask ? msg : self.current(job);
+        job.again = job.out = true;
+        return m ? room.request(type, m) : { ok: 1 };
+      }).then(function (r) { self.heard = Date.now(); return r; }).catch(function (e) {
+        job.out = false;
+        if (e && !e.over && ++tries < 20 && Date.now() < self.until(job) && (e.noLine ? self.had : /not open|closed|disconnect|timed out|left/i.test(String(e.message)))) return go();
         throw e;
       });
     })();
   };
   // How long a write is tried: 20 seconds for our own entry (after that, keep has it) and to take something away, others 10: a hit
   // or a round from longer ago should not land on what the others did since.
-  Conn.prototype.until = function (job) { return job.at + (this.own(job.op.p) === null && job.op.o !== 'r' ? 10000 : 20000); };
+  Conn.prototype.until = function (job) { return job.at + (!job.ask && job.op.o !== 'r' && this.own(job.op.p) === null ? 10000 : 20000); };
   // While there is no way in, writes wait in one line and go out in order once we are back. One that a later write has replaced
   // doesn't wait.
   Conn.prototype.wait = function (job) {
@@ -475,7 +489,7 @@
     return new Promise(function (res, rej) {
       var t = 0, w = { job: job, go: function () { clearTimeout(t); res(null); }, no: function () { clearTimeout(t); self.waiting = self.waiting.filter(function (x) { return x !== w; }); var e = noLine(); e.over = true; rej(e); } };
       job.again = true; self.waiting.push(w);
-      if (self.replaced(job)) return w.no();
+      if (!job.ask && self.replaced(job)) return w.no();
       t = setTimeout(w.no, Math.max(0, self.until(job) - Date.now()));
       if (!self.joinP && !self.againT) self.rejoin();
     });
@@ -495,35 +509,42 @@
       later.forEach(function (l) { self.tree = setAt(self.tree, l[0], l[1]); });
     });
   };
-  Conn.prototype.replaced = function (job) { var self = this; return !adds(job.op.v) && expand(job.op).every(function (w) { return self.newer(w[0], job.id); }); };
+  // Not to be left out for a later write: one that adds to what is there, and, unless it is late anyway, one with a server time
+  // (games say "I quit" with one, right before they take their entry out).
+  Conn.prototype.must = function (job) { return job.again ? adds(job.op.v) : hasSv(job.op.v); };
+  Conn.prototype.replaced = function (job) { var self = this; return !this.must(job) && expand(job.op).every(function (w) { return self.newer(w[0], job.id); }); };
   Conn.prototype.mark = function (op, id) {
     var self = this;
     expand(op).forEach(function (w) {
       var p = w[0].join('/'); self.fresh[p] = id;
       for (var q in self.unsent) if (q === p || q.indexOf(p + '/') === 0 || p.indexOf(q + '/') === 0) delete self.unsent[q];
-      delete self.redo[p];
+      for (var d in self.redo) if (d === p || d.indexOf(p + '/') === 0) delete self.redo[d];
+      for (var k in self.gone) {
+        if (k === p || k.indexOf(p + '/') === 0 || p === '') delete self.gone[k];
+        else if (p.indexOf(k + '/') === 0) self.gone[k] = setAt(self.gone[k], split(p).slice(split(k).length), hasSv(w[1]) ? resolveSv(copy(w[1]), Date.now() + offset, null) : copy(w[1])) || {};
+      }
     });
-    this.waiting.slice().forEach(function (w) { if (self.replaced(w.job)) w.no(); });
+    this.waiting.slice().forEach(function (w) { if (!w.job.ask && self.replaced(w.job)) w.no(); });
   };
   Conn.prototype.current = function (job) {
-    var self = this, op = job.op, base = split(op.p), v;
+    var self = this, op = job.op, base = split(op.p), v = op.v, o = op.o;
     if (this.replaced(job)) return null;
-    if (op.o === 'u') {
-      if (!isObj(op.v) || adds(op.v)) return op;
-      v = {}; Object.keys(op.v).forEach(function (k) { if (!self.newer(base.concat(split(k)), job.id)) v[k] = op.v[k]; });
-      return { o: 'u', p: op.p, v: v };
-    }
-    // A whole entry going out again (its answer got lost), or late, replaces everything inside it, also what was sent since: those go along.
-    var newer = job.again ? this.inside(base, job.id) : [];
-    if (!newer.length) return op;
-    v = isObj(op.v) ? copy(op.v) : null;
-    newer.forEach(function (p) { v = setAt(v, split(p).slice(base.length), copy(getAt(self.tree, split(p)))); });
-    if (weigh(v) + op.p.length + 40 <= cfg.maxMessage) return { o: 's', p: op.p, v: v };
-    // Too much for one message: then as a write of its own, in pieces, of only those fields that nothing has touched since.
-    var all = isObj(op.v) ? leaves(op.v) : {}, some = {};
-    Object.keys(all).forEach(function (q) { var segs = base.concat(split(q)); if (!self.newer(segs, job.id) && !self.inside(segs, job.id).length) some[q] = all[q]; });
-    if (hasAny(some)) this.write({ o: 'u', p: op.p, v: some }).catch(function () {});
-    return null;
+    if (o === 'u' && isObj(v) && !this.must(job)) { v = {}; Object.keys(op.v).forEach(function (k) { if (!self.newer(base.concat(split(k)), job.id)) v[k] = op.v[k]; }); }
+    // Going out again (its answer got lost), or late, it replaces everything inside it, also what we sent since: that goes along.
+    // (What we wrote since and still have to send comes after it anyway.)
+    var later = !job.again ? [] : (o === 'u' ? Object.keys(isObj(v) ? v : {}) : ['']).reduce(function (all, k) { return all.concat(self.inside(base.concat(split(k)), job.id)); }, []);
+    later = later.filter(function (p) { return !self.pending.some(function (j) { return j.id === self.fresh[p] && !j.out; }); });
+    if (!later.length) return o === 'r' ? op : { o: o, p: op.p, v: v };
+    var whole = o === 'r' ? null : copy(v), add = {};
+    later.forEach(function (p) {
+      var segs = split(p).slice(base.length), now = copy(getAt(self.tree, split(p))); add[segs.join('/')] = now;
+      if (o !== 'u') whole = setAt(whole, segs, now);
+      else for (var k in whole) { var ks = split(k); if (ks.length < segs.length && overlaps(ks, segs)) whole[k] = setAt(whole[k], segs.slice(ks.length), now); }
+    });
+    if (weigh(whole) + op.p.length + 40 <= cfg.maxMessage) return { o: o === 'u' ? 'u' : 's', p: op.p, v: whole };
+    // too much for one message: as it was, and what came since right after it
+    this.write({ o: 'u', p: op.p, v: add }).catch(function () {});
+    return o === 'r' ? op : { o: o, p: op.p, v: v };
   };
   Conn.prototype.write = function (op) {
     var self = this, cut = pieces(op, cfg.maxMessage);
@@ -540,11 +561,11 @@
     return this.req('op', op, job).then(function (r) {
       drop();
       if (r && r.ok) {
-        if ('v' in r) { var fix = { o: op.o, p: op.p, v: r.v }; self.tree = applyOp(self.tree, fix, Date.now() + offset); self.refreshAll(fix); }
+        if ('v' in r) { var fix = { o: op.o, p: op.p, v: r.v }; self.lay({ id: id, op: fix }); self.refreshAll(fix); }
         return;
       }
       // Put back what the server has, so this page doesn't show a write that didn't happen.
-      if (r && 'cur' in r) { var back = { o: 's', p: op.p, v: r.cur }; self.tree = applyOp(self.tree, back, 0); self.refreshAll(back); }
+      if (r && 'cur' in r) { var back = { o: 's', p: op.p, v: r.cur }; self.lay({ id: id, op: back }); self.refreshAll(back); }
       throw errOf(r && r.err);
     }, function (e) { drop(); self.keep(job); throw e; });
   };
@@ -571,7 +592,7 @@
   var gone = false;
   if (G.addEventListener) {
     G.addEventListener('pagehide', function () { gone = true; for (var k in conns) if (conns[k].room) try { conns[k].room.leave(true).catch(function () {}); } catch (e) {} });
-    var again = function () { if (!gone || G.document && G.document.hidden) return; gone = false; for (var k in conns) if (!conns[k].room || conns[k].room.leaving) conns[k].lost(); };
+    var again = function () { if (!gone || G.document && G.document.hidden) return; gone = false; for (var k in conns) if (conns[k].room ? conns[k].room.leaving : !conns[k].joinP) conns[k].lost(); };
     G.addEventListener('pageshow', again); if (G.document) G.document.addEventListener('visibilitychange', again);
   }
 
@@ -692,7 +713,7 @@
   // and try again with the newer value if something did (up to 25 times, like Firebase).
   R.transaction = function (fn, onComplete, applyLocally) {
     var self = this, c = this._c(), p = this._rel(), segs = split(p);
-    var run = c.join().then(function () {
+    var run = (c.had && !c.loaded ? c.wait({ id: ++c.seq, ask: true, at: Date.now() }) : c.join()).then(function () {
       var tries = 0;
       return (function attempt() {
         var cur = copy(getAt(c.tree, segs)), nv = fn(copy(cur));
