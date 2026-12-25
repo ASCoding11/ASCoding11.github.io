@@ -117,6 +117,29 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.60', title: 'Map rotation in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'In Spanish, the "Rotate" map choice in Props vs Hunters\' match settings now says "Rotar", like the maps next to it.']},
+    {date: '2026-12-25', version: '2.233.59', title: 'Key hints in Spanish', kind: 'fix',
+     tags: ['Props vs Hunters', 'Sandspike', 'Gridpop', 'Melon Merge'], items: [
+      'In Spanish, key hints that list more than one key now read all the way through: "CLIC IZQ. · E" in Props vs Hunters, "Espacio · E" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.']},
+    {date: '2026-12-25', version: '2.233.58', title: 'Hotspot: screen readers name the globe in Spanish', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'With the site in Spanish, a screen reader now calls the globe "Globo terráqueo" instead of "Globe".']},
+    {date: '2026-12-25', version: '2.233.57', title: 'Dark Splash: quicker to open.', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The menu works sooner, and the pool halls are built behind it.',
+      'Playing alone on a slow computer no longer runs in slow motion.',
+      'Pausing on your own now stops the drawing and the hum of the halls.']},
+    {date: '2026-12-25', version: '2.233.56', title: 'Leaderboards: the title inside each game is in Spanish', kind: 'fix',
+     items: [
+      'With the site in Spanish, the leaderboard you open inside a game now has its title in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.55', title: 'Chromaflage: the map menu is fully in Spanish', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'With the game in Spanish, the first choice in the map menu now reads "Rotación diaria" instead of "Daily rotation".']},
+    {date: '2026-12-25', version: '2.233.54', title: 'Ranked games: your new rating is described in Spanish', kind: 'fix',
+     tags: ['Battle Royale', 'Props vs Hunters'], items: [
+      'With the site in Spanish, the note on your rating after a ranked match now reads "Puntaje con ranking" instead of "Ranked rating".']},
     {date: '2026-12-25', version: '2.233.53', title: 'Tower Defense: the tower buttons are described in Spanish', kind: 'fix',
      tags: ['Tower Defense'], items: [
       'With the site in Spanish, screen readers now read each tower\'s name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.']},

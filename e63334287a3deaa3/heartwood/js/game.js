@@ -80,6 +80,7 @@
     if (shopIsOpen()) return;   // the shop panel has the keys
     if (adOpen()) return;       // so does a rewarded ad (tycoon-ads.js)
     if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (T.combo(e)) return;     // Cmd+C is the browser's, not the crew's
     var k = KEYMAP[e.code];
     if (k) { keys[k] = true; e.preventDefault(); }
     if (e.code === 'Escape') { if (!$('wipe').hidden) askWipe(false); else if (!$('settings').hidden) closeSettings(); else if (!$('legacy').hidden) { if ($('lgAsk').hidden) $('legacy').hidden = true; else askCamp(false); } else if (!$('hall').hidden) $('hall').hidden = true; else if (!$('crew').hidden) closeCrew(); else if (!$('badges').hidden) closeBadges(); else if (!$('jobs').hidden) closeJobs(); }
@@ -96,6 +97,7 @@
   addEventListener('keyup', function (e) { var k = KEYMAP[e.code]; if (k) keys[k] = false; });
   function letGo() { keys = {}; stick = null; mouse = null; $('joy').hidden = true; }
   addEventListener('blur', letGo);
+  T.cmdKey(function () { keys = {}; });
   document.addEventListener('tycoon:shop', function () { keys = {}; stick = null; mouse = null; $('joy').hidden = true; });
   // a rewarded ad (tycoon-ads.js) pauses the camp and its sound while it plays
   document.addEventListener('tycoon:ad', function (e) {

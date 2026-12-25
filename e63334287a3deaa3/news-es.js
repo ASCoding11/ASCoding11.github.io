@@ -7,6 +7,23 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Map rotation in Spanish": "Rotación de mapas en español",
+    "In Spanish, the \"Rotate\" map choice in Props vs Hunters' match settings now says \"Rotar\", like the maps next to it.": "En español, la opción de mapa \"Rotate\" de los ajustes de partida de Props vs Hunters ahora dice \"Rotar\", como los mapas de al lado.",
+    "Key hints in Spanish": "Teclas en español",
+    "In Spanish, key hints that list more than one key now read all the way through: \"CLIC IZQ. · E\" in Props vs Hunters, \"Espacio · E\" in Sandspike, and the same in Gridpop, Melon Merge and Rimshot.": "En español, las indicaciones con más de una tecla ya se leen enteras: \"CLIC IZQ. · E\" en Props vs Hunters, \"Espacio · E\" en Sandspike, y lo mismo en Gridpop, Melon Merge y Rimshot.",
+    "Hotspot: screen readers name the globe in Spanish": "Hotspot: los lectores de pantalla nombran el globo en español",
+    "With the site in Spanish, a screen reader now calls the globe \"Globo terráqueo\" instead of \"Globe\".": "Con el sitio en español, un lector de pantalla ahora dice \"Globo terráqueo\" en vez de \"Globe\".",
+    "Dark Splash: quicker to open.": "Dark Splash: se abre más rápido.",
+    "Dark Splash": "Dark Splash",
+    "The menu works sooner, and the pool halls are built behind it.": "El menú responde antes, y las salas de piscinas se construyen detrás.",
+    "Playing alone on a slow computer no longer runs in slow motion.": "Jugar solo en un ordenador lento ya no va a cámara lenta.",
+    "Pausing on your own now stops the drawing and the hum of the halls.": "Si pausas jugando solo, ahora se detienen el dibujo y el zumbido de las salas.",
+    "Leaderboards: the title inside each game is in Spanish": "Tablas de posiciones: el título dentro de cada juego está en español",
+    "With the site in Spanish, the leaderboard you open inside a game now has its title in Spanish too.": "Con el sitio en español, la tabla de posiciones que abres dentro de un juego ahora también tiene el título en español.",
+    "Chromaflage: the map menu is fully in Spanish": "Chromaflage: el menú de mapas está todo en español",
+    "With the game in Spanish, the first choice in the map menu now reads \"Rotación diaria\" instead of \"Daily rotation\".": "Con el juego en español, la primera opción del menú de mapas ahora dice \"Rotación diaria\" en vez de \"Daily rotation\".",
+    "Ranked games: your new rating is described in Spanish": "Juegos con ranking: tu nuevo puntaje se describe en español",
+    "With the site in Spanish, the note on your rating after a ranked match now reads \"Puntaje con ranking\" instead of \"Ranked rating\".": "Con el sitio en español, la nota sobre tu puntaje después de una partida con ranking ahora dice \"Puntaje con ranking\" en vez de \"Ranked rating\".",
     "Tower Defense: the tower buttons are described in Spanish": "Tower Defense: los botones de las torres se describen en español",
     "With the site in Spanish, screen readers now read each tower's name and price in Spanish, and resting the mouse on a tower explains it in Spanish too.": "Con el sitio en español, los lectores de pantalla ahora leen el nombre y el precio de cada torre en español, y al dejar el ratón sobre una torre también se explica en español.",
     "Geometry Run: the level code box is named in Spanish": "Geometry Run: el cuadro del código se nombra en español",
