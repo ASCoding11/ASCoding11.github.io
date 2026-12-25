@@ -12,7 +12,7 @@
   const UI = '"Oswald", "Arial Narrow", sans-serif', SMALL = '"Barlow Condensed", "Arial Narrow", sans-serif';      // (canvas text: the HUD's own faces)
   H.init = () => {
     ['hud', 'h-obj', 'h-objl', 'h-objt', 'h-objs', 'compass', 'h-alert', 'h-wave', 'h-fuse', 'cross', 'hitm', 'h-prompt', 'h-pt', 'h-pb', 'h-msg', 'h-hp', 'h-hpb', 'h-hpc', 'h-am', 'h-ar', 'h-pips', 'h-wn', 'marks', 'radio', 'r-who', 'r-txt', 'touch', 't-hit', 't-nade', 't-use', 'scope', 'sc-hint', 'sc-br', 't-steady', 'h-radar'].forEach((k) => { el[k] = $(k); });
-    cctx = el.compass.getContext('2d'); radarInit();
+    cctx = el.compass.getContext('2d'); radarInit(); if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => { cHead = -99; });      // (a typeface that comes late: the compass is drawn again in it)
     for (let i = 0; i < 30; i++) { const p = document.createElement('i'); el['h-pips'].appendChild(p); pips.push(p); }
     el.dmg = [].slice.call(document.querySelectorAll('.h-dmg i')); el.ct = [].slice.call(document.querySelectorAll('#cross i'));
     MO.on('hit', (head, killed) => { const h = el.hitm; h.className = ''; void h.offsetWidth; h.className = 'on' + (killed ? ' kill' : '');
@@ -206,7 +206,7 @@
   }
   function rpt(x, z, P, k, R, cs, sn) { const dx = x - P.pos.x, dz = z - P.pos.z; PT.x = R + (dx * cs - dz * sn) * k; PT.y = R + (dx * sn + dz * cs) * k; PT.d = Math.hypot(PT.x - R, PT.y - R); return PT; }      // (world to radar: turned by your yaw, so the way you face is up)
   function radarDraw() {
-    const c = el['h-radar'], g = rd.g, P = MO.player, cam = MO.R.camera, sz = c.clientWidth; if (!sz || !g) return;
+    const c = el['h-radar'], g = rd.g, P = MO.player, cam = MO.R.camera, sz = lay.rad; if (!sz || !g) return;
     const pr = Math.min(2.5, (devicePixelRatio || 1) * (MO.touch ? 1 : MO.uiK || 1)), W = Math.round(sz * pr); if (rd.W !== W) { rd.W = c.width = c.height = W; rd.bg = null; }
     const R = W / 2, k = (R - 3 * pr) / RR, cs = Math.cos(P.yaw), sn = Math.sin(P.yaw), now = MO.time;
     if (!rd.bg) { rd.bg = g.createRadialGradient(R, R, 0, R, R, R); rd.bg.addColorStop(0, 'rgba(16,19,21,.48)'); rd.bg.addColorStop(1, 'rgba(8,10,12,.8)'); }
@@ -237,8 +237,19 @@
     if ((rd.t -= dt) <= 0) { rd.t = 1 / 15; radarDraw(); }
   }
 
+  /* Where things are on the screen, measured now and then instead of every frame (asking makes the browser work the whole
+     layout out on the spot): the compass, the radar's width, and on a touch screen the line on the radio or the hint that is up (bb). At once
+     when another line comes up (H.update's radio sets lay.t to 0) or the screen changes size, and five times a second anyway. */
+  const lay = { w: 0, h: 0, top: 0, left: 0, rad: 0, bb: null, box: null, t: 0, vw: 0, vh: 0, k: 0 };
+  function layout(dt) {
+    const box = MO.touch ? (el.radio.classList.contains('on') ? el.radio : hintEl && hintEl.classList.contains('on') ? hintEl : null) : null, R = MO.R;
+    if ((lay.t -= dt) > 0 && box === lay.box && lay.vw === R.vw && lay.vh === R.vh && lay.k === MO.uiK && lay.w) return;
+    const c = el.compass; lay.t = 0.2; lay.box = box; lay.vw = R.vw; lay.vh = R.vh; lay.k = MO.uiK; lay.w = c.clientWidth; lay.rad = el['h-radar'].clientWidth; lay.h = c.clientHeight; lay.top = c.offsetTop; lay.left = c.offsetLeft; lay.bb = box && box.getBoundingClientRect();
+  }
+  const SPAN = 110, cm = []; let cHead = -99, cLast = -1, cpr = 0;      // the compass: degrees across; its markers, and the heading and how many of them it was last drawn with
+
   H.update = (dt) => {
-    const P = MO.player, W = MO.weapon, cam = MO.R.camera;
+    const P = MO.player, W = MO.weapon, cam = MO.R.camera; layout(dt);
     // ammunition
     set('am', el['h-am'], String(W.ammo)); set('ar', el['h-ar'], '/ ' + W.reserve); el['h-am'].classList.toggle('low', W.ammo <= Math.min(6, Math.ceil(W.mag / 4)));
     const pk = W.ammo + '/' + W.mag; if (last.pp !== pk) { last.pp = pk; for (let i = 0; i < 30; i++) pips[i].className = i >= W.mag ? 'none' : i < W.ammo ? '' : 'off'; el['h-pips'].classList.toggle('big', W.mag <= 10); }
@@ -262,29 +273,30 @@
     if (last.al !== st) { last.al = st; a.className = 'h-alert' + (st ? ' on' : '') + (hot ? ' hot' : ''); a.firstChild.textContent = hot ? MO.T('Under fire') : MO.T('Seen'); }
     if (st) a.lastChild.firstChild.style.width = (hot ? 100 : Math.min(100, aw * 100)).toFixed(0) + '%';
     if (!MO.mp) for (const d of el.dmg) if (d.till > MO.time) point(d);
-    // compass
-    const c = el.compass, w = c.clientWidth, h = c.clientHeight, pr = Math.min(2, devicePixelRatio || 1);
-    if (cw !== w || ch !== h) { cw = w; ch = h; c.width = w * pr; c.height = h * pr; }
-    cctx.setTransform(pr, 0, 0, pr, 0, 0); cctx.clearRect(0, 0, w, h);
-    const heading = (-P.yaw * 180 / Math.PI % 360 + 360) % 360, span = 110, px = w / span;
-    cctx.textAlign = 'center'; cctx.shadowColor = 'rgba(0,0,0,.8)'; cctx.shadowBlur = 3;
-    for (let d = Math.ceil((heading - span / 2) / 5) * 5; d < heading + span / 2; d += 5) { const x = w / 2 + (d - heading) * px, dd = (d % 360 + 360) % 360, edge = Math.min(1, (span / 2 - Math.abs(d - heading)) / 14);
-      cctx.globalAlpha = edge * (dd % 45 === 0 ? 0.95 : 0.4); cctx.fillStyle = '#e4dcc6'; cctx.fillRect(x - 0.5, 0, 1, dd % 15 === 0 ? 7 : 4);
-      if (dd % 45 === 0) { cctx.font = (dd % 90 === 0 ? '600 13px ' : '500 10px ') + UI; cctx.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], x, 21); } }
-    cctx.globalAlpha = 1; cctx.fillStyle = '#d9ad4e'; cctx.fillRect(w / 2 - 0.75, 0, 1.5, 10);
-    // objective markers: on the compass and as diamonds in the world
+    // compass, with the objective markers on it: drawn again only when you have turned or a marker has changed
+    const w = lay.w, h = lay.h, pr = Math.min(2, devicePixelRatio || 1);
+    const heading = (-P.yaw * 180 / Math.PI % 360 + 360) % 360, span = SPAN, px = w / span;
     const K = MO.uiK || 1, vw = MO.R.vw / K, vh = MO.R.vh / K;      // (the HUD is scaled as a whole: its own pixels are K screen pixels)
-    const cm = [];
+    let cn = 0, stale = cw !== w || ch !== h || cpr !== pr || Math.abs(heading - cHead) > 0.03;
     for (const k of marks) { const m = k.m; if (m.hide) continue; const dx = m.x - P.pos.x, dz = m.z - P.pos.z, brg = (Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360; let rel = brg - heading; if (rel > 180) rel -= 360; if (rel < -180) rel += 360;
-      cm.push({ x: w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, t: m.label + ' ' + Math.round(Math.hypot(dx, dz)) + 'm', col: m.col }); }
-    cm.sort((a, b) => a.x - b.x); cctx.fillStyle = '#d9ad4e'; cctx.font = '600 11px ' + SMALL;
-    const ends = [-1e9, -1e9]; for (const c of cm) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
-      const tw = cctx.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, row = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
-      cctx.fillStyle = c.col || '#d9ad4e'; cctx.save(); cctx.translate(c.x, 31); cctx.rotate(Math.PI / 4); cctx.fillRect(-3, -3, 6, 6); cctx.restore(); if (row >= 0) { ends[row] = tx + tw / 2; cctx.fillText(c.t, tx, 43 + row * 12); } }
+      const q = cm[cn] || (cm[cn] = {}), x = w / 2 + MO.clamp(rel, -span / 2 + 4, span / 2 - 4) * px, dist = Math.round(Math.hypot(dx, dz)); cn++;
+      if (q.m !== m || q.dist !== dist || q.col !== m.col || q.lb !== m.label) { q.m = m; q.dist = dist; q.col = m.col; q.lb = m.label; q.t = m.label + ' ' + dist + 'm'; stale = true; }
+      if (!(Math.abs(q.x - x) < 0.1)) { q.x = x; stale = true; } }
+    if (cn !== cLast) { cLast = cn; stale = true; }
+    if (stale && w > 0) { const g = cctx; cHead = heading; if (cw !== w || ch !== h || cpr !== pr) { cw = w; ch = h; cpr = pr; el.compass.width = w * pr; el.compass.height = h * pr; }
+      g.setTransform(pr, 0, 0, pr, 0, 0); g.clearRect(0, 0, w, h); g.textAlign = 'center'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 3;
+      for (let d = Math.ceil((heading - span / 2) / 5) * 5; d < heading + span / 2; d += 5) { const x = w / 2 + (d - heading) * px, dd = (d % 360 + 360) % 360, edge = Math.min(1, (span / 2 - Math.abs(d - heading)) / 14);
+        g.globalAlpha = edge * (dd % 45 === 0 ? 0.95 : 0.4); g.fillStyle = '#e4dcc6'; g.fillRect(x - 0.5, 0, 1, dd % 15 === 0 ? 7 : 4);
+        if (dd % 45 === 0) { g.font = (dd % 90 === 0 ? '600 13px ' : '500 10px ') + UI; g.fillText(['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][dd / 45], x, 21); } }
+      g.globalAlpha = 1; g.fillStyle = '#d9ad4e'; g.fillRect(w / 2 - 0.75, 0, 1.5, 10);
+      g.font = '600 11px ' + SMALL;
+      const row = cm.slice(0, cn).sort((a, b) => a.x - b.x), ends = [-1e9, -1e9]; for (const c of row) {      // each label on the first of two rows it fits on, kept inside the strip; one that fits on neither keeps only its diamond
+        const tw = g.measureText(c.t).width, tx = MO.clamp(c.x, tw / 2 + 1, w - tw / 2 - 1), l = tx - tw / 2, r = ends[0] + 5 <= l ? 0 : ends[1] + 5 <= l ? 1 : -1;
+        g.fillStyle = c.col || '#d9ad4e'; g.save(); g.translate(c.x, 31); g.rotate(Math.PI / 4); g.fillRect(-3, -3, 6, 6); g.restore(); if (r >= 0) { ends[r] = tx + tw / 2; g.fillText(c.t, tx, 43 + r * 12); } } }
+    // the objective markers as diamonds in the world
     /* touch screens: a line on the radio (or a hint) is in the band where far places stand; a marker it would lie over stands just under it while it is up, or just over it where under it is the crosshair.
        Nor does one stand on the compass, whose own labels are at the same height on a phone held sideways: it comes down under it, or, with no room between it and the radio, waits (the compass has it) */
-    const cb = MO.touch && !MO.mp ? c.offsetTop + h : -1e9, cl = c.offsetLeft - w / 2, cr = cl + w;
-    const box = MO.touch && (el.radio.classList.contains('on') ? el.radio : hintEl && hintEl.classList.contains('on') ? hintEl : null), bb = box && box.getBoundingClientRect();
+    const cb = MO.touch && !MO.mp ? lay.top + h : -1e9, cl = lay.left - w / 2, cr = cl + w, bb = lay.bb;
     const seen = []; for (const k of marks) { const m = k.m; if (m.hide) { k.d.style.display = 'none'; continue; }
       const dx = m.x - P.pos.x, dz = m.z - P.pos.z, dist = Math.hypot(dx, dz);
       v.set(m.x, m.y || 1.6, m.z).project(cam); const behind = v.z > 1;
@@ -325,7 +337,7 @@
     hints(dt, P, W, zk);
     // radio
     if (radioT > 0) { radioT -= dt; if (radioT <= 0) el.radio.classList.remove('on'); }
-    else if (radioQ.length) { const r = radioQ.shift(); short(r); el['r-who'].textContent = r.who; el['r-txt'].textContent = r.text; el.radio.classList.add('on'); radioT = r.dur; if (!r.more && MO.audio) MO.audio.play('radio', { vol: 0.5 }); }
+    else if (radioQ.length) { const r = radioQ.shift(); short(r); lay.t = 0; el['r-who'].textContent = r.who; el['r-txt'].textContent = r.text; el.radio.classList.add('on'); radioT = r.dur; if (!r.more && MO.audio) MO.audio.play('radio', { vol: 0.5 }); }
     void msgT;
   };
 })();
