@@ -1,0 +1,16 @@
+// node tests/wave.test.js [address]: is the water you see the water you ride? Runs the shader's own copy of the wave on the graphics card for thousands of
+// points and compares each with core.js. Needs Playwright and the repo folder being served (python3 -m http.server 8970).
+const { chromium } = require('playwright'), AT = process.argv[2] || 'http://localhost:8970';
+(async () => {
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text().slice(0, 300)); });
+  await p.route('**/wave-test', (r) => r.fulfill({ contentType: 'text/html', body: '<!doctype html><link rel="icon" href="data:,"><body>' + ['/lib/three/r187/three.min.js', '/e63334287a3deaa3/surf/js/core.js', '/e63334287a3deaa3/surf/js/look.js', '/e63334287a3deaa3/surf/js/ocean.js'].map((s) => `<script src="${s}"></script>`).join('') })); await p.goto(AT + '/wave-test');
+  const r = await p.evaluate(() => {
+    const T = THREE, W0 = 256, H0 = 64, R = new T.WebGLRenderer(), scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), rt = new T.WebGLRenderTarget(W0, H0, { type: T.FloatType, minFilter: T.NearestFilter, magFilter: T.NearestFilter }), out = { n: 0, worst: 0, at: null, sum: 0, stages: {} };
+    const ocean = new SF.Ocean(new T.Scene(), 0), u = ocean.u; u.uX0 = { value: 0 };
+    const mat = new T.ShaderMaterial({ uniforms: u, vertexShader: 'void main(){ gl_Position = vec4(position.xy, 0.0, 1.0); }', fragmentShader: SF.WAVE_GLSL + `uniform float uX0; void main() { float x = uX0 + (gl_FragCoord.x - 0.5) * 0.37, v = (gl_FragCoord.y - 0.5) / ${H0 - 1}.0; vec4 d = datAt(x); float b = stageAt(uWT - d.x, d.y, opAt(x)); vec4 p = profAt(v, b, d.z); gl_FragColor = vec4(p.x * d.y + d.w, p.y * d.y, b, p.w); }` });
+    scene.add(new T.Mesh(new T.PlaneGeometry(2, 2), mat)); const px = new Float32Array(W0 * H0 * 4), o = [0, 0, 0, 0];
+    for (let k = 0; k < 40; k++) { const W = new SF.Wave(k * 131 + 7, k % 9, { place: k % 5 }); ocean.wave(W); const t = 4 + k * 1.7, x0 = W.curl(t) - 45; u.uWT.value = t; u.uX0.value = x0; R.setRenderTarget(rt); R.render(scene, cam); R.readRenderTargetPixels(rt, 0, 0, W0, H0, px);
+      for (let j = 0; j < H0; j++) for (let i = 0; i < W0; i++) { const x = x0 + i * 0.37, v = j / (H0 - 1); if (x < -SF.X0 + 1 || x > W.N - SF.X0 - 3) continue; const b1 = W.b(t, x), H = W.at(W.H, x); SF.prof(v, b1, W.at(W.hol, x), o); const q = (j * W0 + i) * 4, e = Math.hypot(px[q] - (o[0] * H + W.at(W.off, x)), px[q + 1] - o[1] * H); out.n++; out.sum += e; out.stages[Math.floor(b1)] = 1; if (!(e <= out.worst)) { out.worst = e; out.at = { wave: k, x, v, b: b1, bGpu: px[q + 2] }; } } }
+    out.sum /= out.n; out.stages = Object.keys(out.stages).join(' '); return out; });
+  await b.close(); const ok = r.worst < 0.001 && r.n > 3e5 && !errs.length; console.log((ok ? 'ok    ' : 'WRONG ') + `${r.n} points on 40 waves, stages ${r.stages}: the drawn water is ${(r.sum * 1000).toFixed(3)} mm from the ridden water on average, ${(r.worst * 1000).toFixed(2)} mm at worst`, ok ? '' : JSON.stringify(r.at), errs.join(' | ')); process.exit(ok ? 0 : 1);
+})();
