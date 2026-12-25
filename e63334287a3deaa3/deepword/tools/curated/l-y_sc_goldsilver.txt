@@ -35,6 +35,8 @@ goblet
 belt buckle
 tiara
 --- 30
+tinsel
+Christmas bauble
 
 [gem]
 leprechaun's pot of gold
@@ -417,7 +419,7 @@ Daguerreotype
 Silver gelatin print
 Thermos lining
 Silverware drawer
-Cutlery
+Cutlery|knife and fork
 Flatware
 Gold flatware
 Gold cutlery
@@ -788,3 +790,5 @@ Silver christening set
 Silver spoon of a baby
 Apostle spoon
 Souvenir spoon
+Christmas bauble|bauble
+tinsel

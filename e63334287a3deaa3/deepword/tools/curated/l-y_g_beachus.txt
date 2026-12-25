@@ -31,6 +31,11 @@ Hampton Beach
 Cannon Beach
 Coney Island
 Folly Beach
+Cape Cod
+Destin Beach
+The Hamptons
+--- 30
+Outer Banks
 
 [gem]
 Glass Beach
@@ -39,3 +44,22 @@ Ruby Beach
 Old Orchard Beach
 Punaluu Black Sand Beach
 Rockaway Beach
+
+[add]
+Destin Beach|Destin
+Pensacola Beach|Pensacola
+Cape Cod
+Nantucket
+Martha's Vineyard
+The Hamptons|Hamptons
+Hilton Head Island|Hilton Head
+Galveston Beach|Galveston
+Outer Banks
+South Padre Island|South Padre
+Hanauma Bay
+Clearwater Beach|Clearwater
+Fort Lauderdale Beach|Fort Lauderdale
+Carmel Beach|Carmel
+Lanikai Beach|Lanikai
+Rehoboth Beach|Rehoboth
+La Jolla Beach|La Jolla

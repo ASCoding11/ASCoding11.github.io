@@ -368,7 +368,7 @@ black smoker
 solfatara
 mofette
 mud pot
-boiling mud
+boiling mud|mud|hot mud
 sulfur dioxide
 hydrogen sulfide
 volcanic gas
@@ -1061,3 +1061,9 @@ Mount Michael
 Zavodovski Island
 Montagu Island
 Candlemas Island
+Geologist
+tectonic plates|plates
+Mount Etna|etna
+Mount St. Helens|Mount Saint Helens
+evacuation|evacuate
+baking soda and vinegar|bicarbonate of soda and vinegar

@@ -35,6 +35,7 @@ no coffee
 traffic
 thinking too hard
 --- 30
+parents
 
 [gem]
 cold ice cream
@@ -59,7 +60,7 @@ Crying baby
 Lack of sleep|not enough sleep
 Too much sleep
 Too much screen time|screen time
-Staring at a screen
+Staring at a screen|computer screen
 Squinting
 Tight headband
 Tight hat
@@ -79,7 +80,7 @@ Flashing lights
 Neon lights
 Camera flash
 Glare
-Fumes
+Fumes|petrol fumes
 Perfume
 Cologne
 Body spray
@@ -132,7 +133,7 @@ Nitrites
 Citrus fruit
 Pickles
 Smoked fish
-Missing a meal|skipped meals
+Missing a meal|skipped meals|skipping meals
 Fasting
 Low blood sugar
 Not eating
@@ -1092,3 +1093,8 @@ Exercise headache
 Hypnic headache
 Hunger headache
 Thunderclap headache
+parents
+kids|children
+no sleep|tiredness
+weather change|weather|the weather
+loud music|music

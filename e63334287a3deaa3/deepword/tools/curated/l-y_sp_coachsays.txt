@@ -35,6 +35,7 @@ there's no i in team
 nice shot
 start warming up
 --- 30
+Concentrate
 
 [gem]
 walk it off
@@ -761,7 +762,7 @@ Picture it
 Belief
 Dream big
 Go big or go home
-Leave it all out there
+Leave it all out there|Leave it all on the pitch
 No regrets
 Make your mark
 Make history
@@ -883,3 +884,12 @@ Trust your stuff
 Let your defense work
 Throw it hard
 Rock and fire
+Concentrate|Focus and concentrate
+You're off|you're coming off
+pass the ball|Pass it
+defense|Defend
+good job|Great work
+move|Move it
+shoot|Shoot it
+one more time|One more
+give it one hundred percent|110 percent|give it 110 percent

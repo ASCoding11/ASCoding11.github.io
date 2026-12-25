@@ -166,3 +166,9 @@ alan ruiz
 paulo victor vidotti
 michel garbini pereira
 luciano valente
+
+[add]
+Roberto Di Matteo
+Sandro Mazzola
+Alessandro Del Piero|Del Piero
+Paolo Di Canio|Di Canio

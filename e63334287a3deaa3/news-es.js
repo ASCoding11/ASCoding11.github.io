@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: practice bots find the stairs": "Battle Royale: los bots de práctica encuentran las escaleras",
+    "Battle Royale": "Battle Royale",
+    "Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.": "Los bots de práctica ahora usan escaleras, puertas y balcones para llegar al botín y salir, en vez de quedarse atascados contra una pared.",
+    "They pick up more guns that way, so practice matches put up a better fight.": "Así recogen más armas, y las partidas de práctica son más reñidas.",
+    "Deepword: 690 more everyday answers count": "Deepword: ya cuentan 690 respuestas normales más",
+    "Deepword": "Deepword",
+    "Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.": "Otras 340 de las preguntas más grandes pasaron la misma revisión: escribimos 20 000 respuestas normales y añadimos las justas que rechazaban.",
+    "New ones include The Greatest Showman for a family movie, Luke Littler for a young star and Sausage and mash for a school lunch.": "Entre las nuevas están The Greatest Showman como película familiar, Luke Littler como estrella joven y Sausage and mash como comida del colegio.",
+    "More British words count too, like a car's bonnet, a glove box, suncream and a programme at a game.": "También cuentan más palabras británicas, como el bonnet de un coche, glove box, suncream y el programme de un partido.",
     "Map rotation in Spanish": "Rotación de mapas en español",
     "In Spanish, the \"Rotate\" map choice in Props vs Hunters' match settings now says \"Rotar\", like the maps next to it.": "En español, la opción de mapa \"Rotate\" de los ajustes de partida de Props vs Hunters ahora dice \"Rotar\", como los mapas de al lado.",
     "Key hints in Spanish": "Teclas en español",

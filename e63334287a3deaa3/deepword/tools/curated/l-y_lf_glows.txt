@@ -35,6 +35,7 @@ LED lights
 Streetlight
 Lantern
 --- 30
+Clock
 
 [lure]
 Disco ball
@@ -389,7 +390,7 @@ Reflective tape
 Cat's eye reflector|cats eyes
 Road studs
 Safety vest
-High visibility jacket
+High visibility jacket|high vis
 Bike reflector
 Fog lights
 High beams
@@ -609,3 +610,7 @@ New Year's Eve fireworks
 Ball drop
 Glow in the dark skeleton
 Glow in the dark ghost
+Clock
+Neon sign|sign
+Glow-in-the-dark stickers|stickers
+Stove burner|cooker hob|hob

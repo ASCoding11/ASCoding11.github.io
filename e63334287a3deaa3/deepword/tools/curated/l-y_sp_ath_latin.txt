@@ -33,6 +33,8 @@ Egan Bernal
 Alex Pereira
 Charles Oliveira
 Gabriel Bortoleto
+David Ortiz
+--- 30
 
 [gem]
 Emerson Fittipaldi
@@ -60,3 +62,13 @@ carlos bezos
 kenny florian
 yutaka niida
 yuki satoshi
+
+[add]
+Javier Sotomayor|Sotomayor
+Teofilo Stevenson
+Roberto Clemente|Clemente
+David Ortiz|Big Papi
+Sammy Sosa
+Pedro Martinez
+Felix Sanchez
+Ivan Pedroso

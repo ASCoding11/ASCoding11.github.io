@@ -32,6 +32,10 @@ dollhouse
 piano
 suitcase
 barn
+car door
+lid
+--- 30
+car trunk
 
 [gem]
 advent calendar
@@ -136,7 +140,7 @@ Garage door
 Carport shed
 Barn stall
 Horse stall
-Stable
+Stable|stable door
 Kennel
 Doghouse
 Cat flap
@@ -929,3 +933,13 @@ Fly box
 Lunch tote
 Bait cooler
 Cooler box
+car door
+lid
+car hood|bonnet|car bonnet
+glove compartment|glove box
+oven|oven door
+saloon|saloon doors
+clothes dryer|tumble dryer
+car trunk|car boot|boot of a car
+trash can|bin|dustbin
+treasure chest|chest

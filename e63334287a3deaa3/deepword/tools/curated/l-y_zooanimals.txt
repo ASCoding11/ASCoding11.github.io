@@ -35,6 +35,9 @@ Lemur
 Ostrich
 Orangutan
 --- 30
+Lizard
+Spider
+Fish
 
 [gem]
 Okapi
@@ -137,3 +140,8 @@ jamaican ibis
 arabian ostrich
 red throated lorikeet
 eastern cougar
+
+[add]
+Lizard
+Spider
+Fish

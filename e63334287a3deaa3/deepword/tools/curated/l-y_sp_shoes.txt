@@ -274,6 +274,8 @@ Swimrun
 Ice stock
 Tent pegging
 Buzkashi
+football|football boots
+hiking|walking
 
 [drop]
 handcycling

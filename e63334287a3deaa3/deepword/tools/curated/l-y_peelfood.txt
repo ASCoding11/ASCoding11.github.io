@@ -35,6 +35,7 @@ fortune cookies
 clams
 pomegranate
 --- 30
+Easter egg
 
 [gem]
 lychee
@@ -44,3 +45,7 @@ chestnuts
 pomelo
 pull and peel twizzlers
 mangosteen
+
+[add]
+Easter egg
+cashew nut|cashew

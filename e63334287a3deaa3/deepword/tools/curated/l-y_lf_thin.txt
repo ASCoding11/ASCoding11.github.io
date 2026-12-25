@@ -35,6 +35,7 @@ Celery
 Carrot
 Nail
 --- 30
+Sausage
 
 [lure]
 Eel
@@ -602,3 +603,10 @@ tulip stem
 rose stem
 sunflower stalk
 corn silk
+Runner bean
+Sausage
+Hose|Hosepipe
+Baguette|French stick
+Green bean|bean
+Shoelace|Bootlace
+Jump rope|skipping rope

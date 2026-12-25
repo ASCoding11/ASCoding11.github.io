@@ -35,6 +35,7 @@ Michael Pittman Jr
 Michael Cooper
 Mike Schmidt
 --- 30
+Mike Tyson
 
 [gem]
 Michael Chang
@@ -45,3 +46,14 @@ Mickey Rivers
 Mike Weir
 Mike Bossy
 Michael Essien
+
+[add]
+Mike Tyson
+Mike Atherton|Michael Atherton
+Mike Gatting
+Mike Brearley
+Michael Vick
+Michael Dunlop
+Mickey Thomas
+Michael Hussey|Mike Hussey
+Mick Doohan|Michael Doohan

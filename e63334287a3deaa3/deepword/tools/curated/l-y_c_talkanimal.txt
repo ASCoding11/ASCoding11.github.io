@@ -118,3 +118,6 @@ Brian Griffin
 Kermit the Frog|kermit
 Splinter|master splinter
 Donkey|shrek donkey
+Jemima Puddle-Duck
+Basil Brush
+Roland Rat

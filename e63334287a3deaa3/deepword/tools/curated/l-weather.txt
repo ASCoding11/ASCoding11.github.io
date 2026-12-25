@@ -108,8 +108,6 @@ hoarfrost
 moonbow
 ball lightning
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 monsoon rain|monsoon rains
@@ -1040,7 +1038,4 @@ Glazed frost
 Frozen dew
 Frost dew
 Freezing dew
-
-[drop]
-
-[show]
+downpour|pouring down
