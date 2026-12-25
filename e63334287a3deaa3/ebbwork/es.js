@@ -1,6 +1,6 @@
 /* Flood Crew (first built as Ebbwork; the folder and save key keep that name) in Spanish: this game's own words
    for lang.js (see the comment at the top of ../lang.js). The game's name and the place names (Marlow Row, Pell Street...)
-   stay in English as names; the signs painted on walls inside the jobs stay in English too. Everything else is translated. */
+   stay in English as names. The signs on walls and over the shops are painted when a job is built. */
 if (window.BackRoomLang) BackRoomLang.add({
   'How to play': 'Cómo jugar',
   'Settings': 'Ajustes',
@@ -12,6 +12,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Not yet': 'Todavía no',
   'Drive to the job': 'Ir al trabajo',
   'Paused': 'En pausa',
+  'Getting the site ready': 'Preparando el lugar',
   'Back to work': 'Volver al trabajo',
   'Journal': 'Diario',
   'Start this job again': 'Empezar este trabajo de nuevo',
@@ -51,6 +52,17 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Do': 'Hacer',
   'Hold Do': 'Mantén Hacer',
   'Hold E': 'Mantén E',
+  'Hold {k}': 'Mantén {k}',
+  'turn': 'girar',
+  'Run': 'Correr',
+  'Crouch': 'Agacharse',
+  'Turn the sandbags': 'Girar los sacos de arena',
+  'Scan (after the first job)': 'Escanear (después del primer trabajo)',
+  'Pick up, or put soil back': 'Levantar, o devolver la tierra',
+  'Walk up to the job board, then press {k}': 'Acércate al tablero de trabajos y pulsa {k}',
+  'Left stick walks. Right stick looks.': 'La palanca izquierda camina. La derecha mira.',
+  'Something is still dripping. Wrench: {rb}': 'Algo sigue goteando. Llave inglesa: {rb}',
+  'One puddle has no way out. Bucket: {rb}': 'Hay un charco sin salida. Balde: {rb}',
   'Hold Use': 'Mantén Usar',
   'Hold click': 'Mantén el clic',
   'tighten the joint': 'apretar la unión',
@@ -211,13 +223,15 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Use: lay a row · Alt: pick up': 'Usar: poner una fila · Alt: levantar',
   'Click: put it down, then click where the hose empties · Right click: pick up': 'Clic: colocarla y luego clic donde vacía la manguera · Clic derecho: levantar',
   'Click: put it down somewhere dry · Right click: pick up': 'Clic: colocarlo en un lugar seco · Clic derecho: levantar',
-  'Move with W A S D. Look with the mouse.': 'Muévete con W A S D. Mira con el mouse.',
+  'Move with WASD. Look with the mouse.': 'Muévete con WASD. Mira con el mouse.',
   'Rake the leaves off the drain': 'Quita con el rastrillo las hojas del desagüe',
   'Water is still coming in. Shut it off at the tap': 'Sigue entrando agua. Ciérrala en la llave',
   'Something is still dripping. Wrench: key 2': 'Algo sigue goteando. Llave inglesa: tecla 2',
   'Something is still dripping. Use the wrench': 'Algo sigue goteando. Usa la llave inglesa',
   'One puddle has no way out. Bucket: key 3': 'Hay un charco sin salida. Cubo: tecla 3',
   'One puddle has no way out. Use the bucket': 'Hay un charco sin salida. Usa el cubo',
+  'The bucket is full. Tip it out by the drain': 'El cubo está lleno. Vacíalo junto al desagüe',
+  'Walk up to the job board, then tap Do': 'Acércate al tablero de trabajos y toca Hacer',
   'The water has stopped going down. Find where it stands in your trench and dig the high part deeper': 'El agua ha dejado de bajar. Busca dónde se queda en tu canal y cava más hondo la parte alta',
   'Left thumb walks. Drag to look.': 'El pulgar izquierdo camina. Arrastra para mirar.',
   'Still filling': 'Sigue entrando',
@@ -246,5 +260,17 @@ if (window.BackRoomLang) BackRoomLang.add({
   '{p} has burst!': '{p}: ¡se rompió!',
   'A pipe has burst!': '¡Se rompió un caño!',
   'It needs the {t}.': 'Hace falta: {t}.',
-  'Plugged in, but that socket is dead. Its power is off somewhere.': 'Enchufada, pero ese tomacorriente no tiene corriente. Está cortada en algún lado.'
+  'Plugged in, but that socket is dead. Its power is off somewhere.': 'Enchufada, pero ese tomacorriente no tiene corriente. Está cortada en algún lado.',
+  // the pipes named when one bursts
+  'Standpipe': 'Toma de agua', 'Water main': 'Red de agua', 'Garden tap pipe': 'Caño del jardín', 'Dripping joint': 'Unión que gotea',
+  // signs on the walls and over the shops
+  'STOP TAP': 'LLAVE DE PASO', 'STANDPIPE': 'TOMA DE AGUA', 'WATER MAIN': 'RED DE AGUA', 'POWER': 'CORRIENTE', 'JOB BOARD': 'TRABAJOS', 'LOAD THE VAN': 'CARGAR', 
+    'SALTMOUTH HARBOUR': 'PUERTO SALTMOUTH', 'TIDE MILL': 'MOLINO DE MAREA', 'LIFEBOAT STATION': 'BOTE SALVAVIDAS', 'HOLLOWAY FELL CHAPEL': 'CAPILLA HOLLOWAY', 'HOLLOWAY FELL SCHOOL': 'ESCUELA HOLLOWAY',
+    'BOILER ROOM': 'SALA DE CALDERAS', 'KITCHEN': 'COCINA', 'HALL': 'SALÓN', 'CLASS 1': 'AULA 1', 'CLASS 2': 'AULA 2',
+    'TOILETS': 'BAÑOS', 'CELLAR MAIN': 'CAÑO DEL SÓTANO', 'BARN WATER': 'AGUA DEL GRANERO', 'INN': 'POSADA', 'THE RIVER WALK': 'PASEO DEL RÍO',
+    'OPEN LATE ON FRIDAYS': 'VIERNES HASTA TARDE', 'ARCH 10  BIKE REPAIRS': 'ARCO 10  TALLER DE BICIS', 'LAUNDERETTE': 'LAVANDERÍA', 'HOT FOOD': 'COMIDA CALIENTE', 'RAMP SOCKETS': 'ENCHUFES: RAMPA',
+    'CORNER SHOP': 'TIENDA DE BARRIO', 'ALL NIGHT PHARMACY': 'FARMACIA DE NOCHE', 'ALL NIGHT CAFE': 'CAFÉ DE NOCHE', 'CAR PARK  ·  LEVEL -1': 'ESTACIONAMIENTO · NIVEL -1', 'LEVEL  -1': 'NIVEL  -1',
+    'FUSE BOARD': 'TABLERO', 'PUMP CONTROL': 'CONTROL DE BOMBAS', 'DANGER · 415 VOLTS': 'PELIGRO · 415 VOLTIOS', 'STANDBY GENERATOR': 'GENERADOR DE RESERVA', 'CULVERT': 'ALCANTARILLA',
+  'PUMP OUT OF ORDER': 'BOMBA AVERIADA', 'SUMP PUMP: BROKEN': 'BOMBA: AVERIADA',
+  'BAKERY': 'PANADERÍA', 'HARDWARE': 'FERRETERÍA', 'BOOKS': 'LIBROS', 'GREENGROCER': 'VERDULERÍA', 'CAFE': 'CAFÉ', 'CLEANERS': 'TINTORERÍA'
 });

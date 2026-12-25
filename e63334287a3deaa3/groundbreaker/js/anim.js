@@ -59,7 +59,7 @@
       for (f = 0; f < n; f++) for (i = 0; i < c.a.length; i++) { rotation(); q.set(R, (f * NB + c.a[i]) * 4); }
       for (i = 0; i < n * 3; i++, off += 2) p[i] = dv.getInt16(off, true) * ps;
       A.clips[name] = { name: name, n: n, dur: c.dur, loop: !!c.loop, q: q, p: p, speed: c.speed || 0, stride: c.stride ? Math.hypot(c.stride[0], c.stride[1]) : 0,
-        strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
+        strideV: c.stride || null, contacts: c.contacts || null, rm: c.rm || null, hit: c.hit, go: c.go, head: c.head || null, lie: c.lie || null, path: c.path || null, src: c.src };
     });
     // which way the hips face in each frame (rad, + to the character's left): the strikes turn the hips into the blow
     var pi = A.idx.pelvis; if (pi == null) return;
@@ -139,6 +139,17 @@
     var up = mask ? w * mask[A.idx.pelvis] : w; if (up > 1) up = 1;
     if (up > 0) { d.p[0] += (s.p[0] - d.p[0]) * up; d.p[1] += (s.p[1] - d.p[1]) * up; d.p[2] += (s.p[2] - d.p[2]) * up; }
     return d;
+  };
+  // out = from a to b by k, which may go past 1 (a body carries on after a blow): over the joints of mask when given
+  A.past = function (out, a, b, k, mask) {
+    var o = out.q, p = a.q, r = b.q, i, j;
+    for (j = 0, i = 0; j < NB; j++, i += 4) {
+      if (mask && !mask[j]) continue;
+      var s = p[i] * r[i] + p[i + 1] * r[i + 1] + p[i + 2] * r[i + 2] + p[i + 3] * r[i + 3] < 0 ? -1 : 1, x = p[i] + (r[i] * s - p[i]) * k, y = p[i + 1] + (r[i + 1] * s - p[i + 1]) * k, z = p[i + 2] + (r[i + 2] * s - p[i + 2]) * k, w = p[i + 3] + (r[i + 3] * s - p[i + 3]) * k, l = 1 / (Math.sqrt(x * x + y * y + z * z + w * w) || 1);
+      o[i] = x * l; o[i + 1] = y * l; o[i + 2] = z * l; o[i + 3] = w * l;
+    }
+    if (!mask || mask[A.idx.pelvis]) for (j = 0; j < 3; j++) out.p[j] = a.p[j] + (b.p[j] - a.p[j]) * k;
+    return out;
   };
   // per-joint weights from a function of the joint's name
   A.mask = function (fn) { var m = new Float32Array(NB); A.bones.forEach(function (n, i) { m[i] = fn(n); }); return m; };

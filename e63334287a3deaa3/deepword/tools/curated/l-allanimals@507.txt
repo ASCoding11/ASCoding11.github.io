@@ -92,3 +92,8 @@ sitatunga
 oncilla
 humuhumunukunukuapuaa
 chuckwalla
+
+[drop]
+panther
+cheetah
+manatee

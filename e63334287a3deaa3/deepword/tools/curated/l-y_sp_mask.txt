@@ -32,6 +32,10 @@ dirt biking
 dog sledding
 free diving
 car racing
+Pro wrestling
+Shooting
+--- 30
+Karting
 
 [gem]
 goalball
@@ -39,3 +43,368 @@ skeleton
 naginata
 blind football
 underwater hockey
+
+[add]
+Basketball
+Soccer
+Hurling
+Camogie
+Shinty
+Polo
+Bull riding
+Bronc riding
+Karting|go-kart racing|kart racing|go karting|go karts
+Drag racing|nhra drag racing
+NASCAR
+Stock car racing
+Sprint car racing
+Monster truck racing|monster trucks|monster truck
+Demolition derby
+Figure 8 racing
+Late model racing
+Endurance racing
+Sports car racing
+Touring car racing
+GT racing
+Truck racing
+Land speed racing
+Autocross
+Time attack
+Drifting
+Mud racing|mud bogging
+Lawn mower racing
+Soapbox derby
+Motorcycle racing
+MotoGP
+Superbike racing
+Supermoto
+Hare scrambles
+Desert racing
+Flat track racing
+Grass track racing
+Sand drag racing
+ATV racing
+Powerboat racing
+Hydroplane racing
+Aquabike racing
+Snowkiting
+Splitboarding
+Backcountry skiing
+Big mountain skiing
+Alpine skiing
+Downhill skiing
+Slalom
+Giant slalom
+Super-G
+Alpine combined
+Parallel slalom
+Nordic combined
+Aerials
+Moguls|mogul skiing
+Dual moguls
+Ski ballet
+Banked slalom
+Para ice hockey
+Inline hockey
+Broomball
+Ball hockey|street hockey
+Floorball|unihockey
+Pesapallo
+Tee ball
+Little League baseball
+Kayak polo|canoe polo
+Lifesaving sport
+Channel swimming
+Marathon swimming
+Ice mile swimming
+Front crawl
+Sprint freestyle
+Open water marathon
+Kumdo
+Arnis|eskrima
+Canne de combat
+Singlestick
+Jousting
+Armored combat
+HEMA
+Lightsaber dueling
+Kudo
+Bogu karate
+Karate
+Taekwondo
+Gel blasting
+Speedball
+Woodsball
+Scenario paintball
+Archery tag
+BASE jumping
+Paramotoring
+Canopy piloting|swooping
+Speed riding
+Land sailing|land yachting|sand yachting
+Ice yachting
+Kite buggying
+Street luge
+Downhill skateboarding
+Gravity racing
+Four-cross
+Dual slalom
+Pump track racing
+Trials motorcycling
+Motoball
+Snow polo
+Ice racing
+Snow bike racing
+Fat biking
+Winter cycling
+Mountaineering|mountain climbing
+Ice climbing
+High altitude climbing
+Glacier trekking
+Sandboarding
+Dune buggy racing
+Rock crawling
+Off-road truck racing
+Trophy truck racing
+Monster jam
+WRC|World Rally Championship
+Group B rally
+Hillclimb motorcycle
+Speedway sidecar
+Sidecar racing
+Sidecarcross
+Snowmobile freestyle
+Snowmobile drag racing
+Watercross
+Personal watercraft racing
+Offshore powerboat racing
+F1 powerboat racing
+Jet boat racing
+Air racing
+Hot rod racing
+Vintage racing
+Historic motor racing
+Formula Vee
+Formula Mazda
+Formula Renault
+Formula Regional
+Formula Atlantic
+Champ Car
+Top Fuel drag racing
+Funny car racing
+Pro stock racing
+Bracket racing
+Bonneville speed racing
+Salt flat racing
+Shifter karting
+Superkart racing
+Electric karting
+Underwater basketball
+Underwater archery
+Free immersion apnea
+Surf lifesaving
+Lake swimming
+River swimming
+Winter swimming
+Relay triathlon
+Ironman
+Half Ironman
+70.3 triathlon
+Xterra triathlon
+Aquabike
+Swim-bike
+Swim-run
+Paratriathlon
+Kids triathlon
+Pool triathlon
+Formula 5000
+Formula Junior
+DTM
+British Touring Car Championship|BTCC
+Supercars|V8 Supercars
+Super GT
+World Endurance Championship|WEC
+IMSA
+AMA Motocross
+Motocross des Nations
+WorldSBK
+Moto2
+Moto3
+MotoE
+Extreme E
+Nitro Rallycross
+NASCAR Cup Series
+Xfinity Series
+NASCAR Truck Series
+ARCA
+Trans-Am
+Can-Am
+Stadium Super Trucks
+Global Rallycross
+Speedway Grand Prix
+Freeride World Tour
+Youth hockey
+College hockey
+Minor hockey
+Junior hockey
+NHL
+Youth baseball
+College baseball
+MLB
+NFL
+College football
+Youth football
+Pop Warner football
+Canadian football
+Arena football
+Indoor football
+Sprint football
+Sports chanbara
+50 meter freestyle
+100 meter freestyle
+200 meter freestyle
+400 meter freestyle
+800 meter freestyle
+1500 meter freestyle
+200 IM
+400 IM
+100 meter backstroke
+100 meter breaststroke
+100 meter butterfly
+Open water 10K
+Olympic marathon swim
+Short course swimming
+Long course swimming
+Swim meet
+Deaf swimming
+Special Olympics swimming
+Rebreather diving
+Sidemount diving
+Night diving
+Reef diving
+Shark diving
+Cage diving
+Altitude diving
+Muck diving
+Deep diving
+Nitrox diving
+Trimix diving
+Rail jam
+Jibbing
+Park skiing
+Terrain park snowboarding
+Night skiing
+Glacier skiing
+Couloir skiing
+Backcountry snowboarding
+Pit bike racing
+Minibike racing
+Mini moto racing
+Scrambling
+Trail riding
+Dual sport riding
+Adventure riding
+Gravity enduro
+E-MTB racing
+Wing walking
+Biplane racing
+Skysurfing
+HALO jumping
+Freefly skydiving
+Tandem skydiving
+Canopy formation
+Vertical formation skydiving
+Polocrosse
+Rodeo
+Sled dog racing|mushing
+Blind skiing
+Visually impaired swimming
+Para alpine racing
+Deaflympics skiing
+Formula Kite
+Snow kite racing
+Downhill longboarding
+Bobsleigh
+Monobob
+Toboggan racing
+Parallel giant slalom
+Super combined
+Speed skating relay
+Ice speedway sidecar
+Moto trials
+Arenacross
+Hillclimbing|hill climb racing|speed hill climb|hill climb
+Ultra4 racing
+Formula Off-road
+Snowmobile oval racing
+Vintage snowmobile racing
+Wingsuit proximity flying
+Speedskiing
+Kilometre lance
+Blokart racing
+Bike park riding
+Handball
+Rugby
+Shooting|target shooting|gun shooting|shooting range|skeet shooting|clay shooting|trap shooting
+Hunting
+Nerf war|nerf|nerf battle
+Sledding|sled|tobogganing|snow tubing
+ski racing|downhill ski racing
+skeleton|skeleton racing
+Supercross|supercross racing
+luge|luge racing
+Quad racing|quad bike racing|atv riding|quad biking
+Long distance swimming|distance swimming
+Sea swimming|ocean swimming
+Finswimming|swimming with fins
+Spearfishing|spearfishing tournament
+Snocross|snowcross racing|snowmobile cross
+Ski cross|ski cross racing
+downhill mountain biking|mountain bike downhill racing|downhill mountain bike racing|downhill biking
+free diving|freediving competition|apnea
+snowboard cross|boardercross
+Slowpitch Softball|softball slowpitch
+steeplechase|steeplechasing|steeplechase racing
+speedway|speedway bikes
+sled hockey|ice sledge hockey
+rallying|rally racing
+Rally Raid|rally raid racing
+Short course off road racing|short course racing
+bobsled|womens bobsled
+hockey|goalie|goaltender|womens ice hockey|goaltending
+cricket|womens cricket|wicket keeping|wicketkeeper
+indycar|indycar series|cart racing
+Epee|fencing epee
+Alpine snowboarding|snowboard alpine
+baseball|catcher|catching
+scuba diving|diving|scuba dive|deep sea diving
+Pro wrestling|wrestling|wwe
+swimming|swim team|swimmer
+horse racing|jockey
+wingsuit flying|wingsuit
+Ski halfpipe|halfpipe|half pipe
+dog sledding|iditarod
+skydiving|skydive|sky dive
+snorkeling|snorkle|snorkel|snorkle diving
+hockey|hockie
+squash|skwash
+scuba diving|scooba
+Pro wrestling|restling
+cricket|kricket
+football|futball
+Ice speedway|ice speedway racing
+Speed Flying|speed flying racing
+
+[drop]
+lucha canaria
+lucha leonesa
+dakar rally
+baja 1000
+apnea
+mogul skiing
+softball slowpitch
+steeplechasing
+steeplechase racing
+speedway bikes
+womens ice hockey
+womens cricket

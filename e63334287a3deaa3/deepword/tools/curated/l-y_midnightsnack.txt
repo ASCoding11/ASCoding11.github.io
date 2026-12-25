@@ -42,3 +42,292 @@ olives
 peanut butter on a spoon
 cold fried chicken
 warm milk
+
+[add]
+Totino's pizza
+DiGiorno
+Stouffer's
+Eggo waffles|eggo
+Toaster Strudel
+Lean Cuisine
+Banquet meal
+Marie Callender's
+Taquitos
+White Castle sliders
+Mozzarella sticks
+Jalapeno poppers
+Onion rings
+Tater tots
+Curly fries
+Potato wedges
+Hash browns
+Cheese fries
+Loaded fries
+Poutine
+Maruchan
+Shin Ramyun
+Buldak ramen|buldak
+Indomie
+Mi goreng
+Top Ramen
+Mug cake
+Instant oatmeal
+Cup of soup
+Easy Mac
+Cheese toastie
+Egg sandwich
+Avocado toast
+Peanut butter toast
+French toast
+Fried egg
+Omelette
+Bacon
+Sausage
+Breakfast burrito
+Cereal bar
+Nutri-Grain bar
+Clif bar
+Kind bar
+RXBAR
+Quest bar
+Larabar
+Fiber One bar
+Cottage cheese
+Cheese and crackers
+Celery and peanut butter
+Apple slices and peanut butter
+Ants on a log
+Edamame
+Roasted chickpeas
+Walnuts
+Pecans
+Macadamia nuts
+Honey roasted peanuts
+Dark chocolate
+Milk chocolate
+White chocolate
+Brownie batter
+Frosting from the can
+Spoonful of Nutella
+Marshmallow fluff
+Fluffernutter
+Banana with peanut butter
+Peanut butter banana sandwich
+Honey toast
+Jam toast
+Buttered toast
+Garlic bread
+Cheesy bread
+Breadsticks
+Pigs in a blanket
+Sausage roll
+Meat pie
+Pasty
+Samosa
+Spring rolls
+Potstickers
+Bao buns
+Onigiri
+Instant noodles
+Pho
+Udon
+Yakisoba
+Kimchi fried rice
+Tteokbokki
+Fish balls
+Takoyaki
+Pocky
+Hello Panda
+Koala's March
+Shrimp crackers
+Yan Yan
+Calbee chips
+Jagabee
+Choco pie
+Honey butter chips
+Shin cup
+Pepero
+Wasabi nuts
+Daifuku
+Taiyaki
+Melon pan
+Doner kebab
+Shawarma
+Halal cart chicken and rice
+Chopped cheese
+Bacon egg and cheese
+Sausage McMuffin
+McDonald's fries
+Big Mac
+McChicken
+Crunchwrap Supreme
+Doritos Locos taco
+Taco Bell
+Jack in the Box tacos
+Waffle House
+Denny's
+IHOP pancakes
+Krispy Kreme
+Insomnia Cookies
+Crumbl cookie
+Late night pizza
+Chinese takeout
+Buffalo wings
+Boneless wings
+Mozzarella bites
+Cheese curds
+Fried pickles
+Pickle chips
+Pickle spears
+Olive oil and bread
+Bruschetta
+Charcuterie
+Salami
+Pepperoni
+Prosciutto
+Deli turkey
+Roast beef
+Leftover pasta
+Leftover rice
+Leftover turkey
+Leftover cake
+Leftover pie
+Leftover Halloween candy|halloween candy
+Christmas cookies
+Fruitcake
+Candy cane
+Hot cross bun
+Croissant
+Pain au chocolat
+Danish
+Muffin
+Blueberry muffin
+Banana bread
+Zucchini bread
+Scone
+English muffin
+Crumpet
+Biscuits and gravy
+Cornbread
+Pretzel bites
+Soft pretzel
+Auntie Anne's
+Cinnabon
+Churro bites
+Sopapilla
+Elote
+Esquites
+Tamales
+Pupusa
+Arepa
+Empanada
+Tostada
+Chilaquiles
+Queso dip
+Spinach dip
+Seven layer dip
+French onion dip
+Guacamole
+Salsa con queso
+Bean dip
+Ranch dip
+Buffalo chicken dip
+Cheese dip
+Hot Cheetos Puffs
+Flamin Hot Doritos
+Cool Ranch Doritos
+Nacho Cheese Doritos
+Salt and vinegar chips
+Sour cream and onion chips
+Barbecue chips
+Dill pickle chips
+Jalapeno chips
+Lay's Classic
+Ruffles Cheddar and Sour Cream
+Doritos Dinamita
+Takis Fuego
+Cheetos Puffs
+Chester's Puffcorn|puffcorn
+Smartfood White Cheddar
+Boom Chicka Pop
+Orville Redenbacher
+Act II popcorn
+Pop Secret
+Terra chips
+Hippeas
+Harvest Snaps
+Goldfish Colors
+Cheddar Bunnies
+Cheez-It Grooves
+Ritz Bits
+Nabs
+Toast Chee
+Lance crackers
+Nutty Bars
+Star Crunch
+Fudge Rounds
+Devil Dogs
+Yodels
+Tastykake
+Krimpets
+Butterscotch Krimpets
+Hostess Fruit Pie
+Suzy Q
+Snoballs
+Mini muffins
+Entenmann's donuts
+Powdered donuts
+Donut holes|munchkins
+Timbits
+Bear claw
+Apple fritter
+Glazed donut
+Boston cream donut
+Jelly donut
+Cruller
+Kolache
+Pastelito
+Guava pastry
+Conchas
+Pan dulce
+Polvorones
+Alfajores
+Brigadeiro
+Pao de queijo
+Coxinha
+Pastel de nata
+Stroopwafel
+Speculoos
+Digestive biscuits
+Hobnobs
+Jaffa Cakes
+Custard creams
+Bourbon biscuits
+Rich Tea
+Penguin bar
+Tim Tams
+Caramel slice
+Lamington
+Anzac biscuits
+Vegemite toast
+Fairy bread
+Weetabix
+Crisps
+Monster Munch
+Wotsits
+Hula Hoops
+Quavers
+Twiglets
+Walkers crisps
+Skips
+Frazzles
+Mini Cheddars
+Chip butty
+Cheese on toast
+Beans on toast
+Toastie
+Bacon sandwich
+Pot Noodle
+Super Noodles
+Cheesy chips
+Kebab and chips

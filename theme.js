@@ -19,6 +19,10 @@
  * CSS sets --theme-auto on :root. The home page, the pages that load pages.css, Boxed and Hype Cycle Exchange are dark
  * unless Light is picked, so they set --theme-auto: dark and the note says "dark on this page" instead.
  *
+ * Two small things for phones: where the page's CSS sets --theme-bar on :root (pages.css does), the browser's own bar
+ * (<meta name="theme-color">) follows that colour when the theme changes; and an empty touch listener, without which an
+ * iPhone doesn't show :active, the pages' look for "a finger is on this".
+ *
  * The choice is localStorage `theme` ('light' or 'dark'; removed for Auto), so it carries to every page on the site,
  * and pages already open (other tabs, and pages inside frames, like the home page's phone-version frame) follow a
  * change straight away through the storage event. A change fires a `site-theme` event on window (seasons.js
@@ -41,6 +45,15 @@
     try { if (v === 'auto') localStorage.removeItem(KEY); else localStorage.setItem(KEY, v); } catch (e) {}
     apply(v);
   }
+  // the phone browser's own bar: the page's --theme-bar colour, where it has one
+  function tint() {
+    var m = document.querySelector('meta[name="theme-color"]'), c = '';
+    try { c = getComputedStyle(root).getPropertyValue('--theme-bar').trim(); } catch (e) {}
+    if (m && c && m.content !== c) m.content = c;
+  }
+  window.addEventListener('site-theme', tint);
+  document.addEventListener('touchstart', function () {}, { passive: true });
+
   apply(read());
   // another tab or frame changed it; a page brought back by Back/Forward reads it again
   window.addEventListener('storage', function (e) { if (e.key === KEY || e.key === null) apply(read()); });
@@ -70,12 +83,13 @@
     css.textContent =
       '.theme-sw{position:relative;display:flex;align-items:center;flex:none}' +
       '.theme-sw .tsw-b{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink-2);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-      '.theme-sw .tsw-b:hover,.theme-sw .tsw-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-2)}' +
+      '.theme-sw .tsw-b[aria-expanded="true"]{color:var(--ink);border-color:var(--ink-2)}' +
+      '@media (hover:hover) and (pointer:fine){.theme-sw .tsw-b:hover{color:var(--ink);border-color:var(--ink-2)}.theme-sw .tsw-m button:hover{background:var(--panel-2,var(--line))}}' +
       '.theme-sw svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}' +
       '.theme-sw .tsw-m{position:absolute;right:0;top:calc(100% + 6px);z-index:60;width:max-content;min-width:150px;margin:0;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}' +
       '.theme-sw .tsw-m[hidden]{display:none}' +
       '.theme-sw .tsw-m button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;font-family:var(--body,var(--f-b,inherit));font-size:14px;line-height:1.2;text-align:left;white-space:nowrap;cursor:pointer}' +
-      '.theme-sw .tsw-m button:hover,.theme-sw .tsw-m button:focus-visible{background:var(--panel-2,var(--line))}' +
+      '.theme-sw .tsw-m button:focus-visible{background:var(--panel-2,var(--line))}' +
       '.theme-sw .tsw-m button[aria-checked="true"]{color:var(--accent);font-weight:600}' +
       '.theme-sw .tsw-m small{margin-left:auto;padding-left:8px;font-size:12px;font-weight:400;color:var(--ink-2)}' +
       // in the top bar: right after Sign in, also when the two wrap onto a second line (the nav's margin-left:auto
@@ -150,9 +164,16 @@
     var all = document.querySelectorAll('[data-theme-switch]');
     for (var i = 0; i < all.length; i++) wire(all[i]);
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', wireAll); else wireAll();
+  if (document.readyState === 'loading') {
+    // a switch that's already in the page's markup is drawn as soon as the page has been read, not after every deferred
+    // script has come in (seconds later on a slow phone); the rest (a top bar with none) waits for them, as before
+    document.addEventListener('readystatechange', function () {
+      if (document.readyState === 'interactive') document.querySelectorAll('[data-theme-switch]').forEach(wire);
+    });
+    document.addEventListener('DOMContentLoaded', wireAll);
+  } else wireAll();
   // every stylesheet has loaded by now: bring the button's label up to date with the page's --theme-auto
-  window.addEventListener('load', function () { switches.forEach(function (el) { label(el, read()); }); });
+  window.addEventListener('load', function () { switches.forEach(function (el) { label(el, read()); }); tint(); });
 
   window.SiteTheme = { get: read, set: set, wire: wire };
 })();

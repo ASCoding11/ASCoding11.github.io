@@ -45,3 +45,706 @@ animal tracks
 car stuck in a ditch
 mailbox buried in snow
 penguin
+
+[add]
+Snowfall|falling snow
+Snowstorm
+Blizzard
+Flurries|snow flurries
+Sleet
+Hail
+Freezing rain
+Hoarfrost
+Rime ice
+Frozen lake
+Frozen river
+Frozen waterfall
+Frozen fountain
+Ice on the road
+Icy sidewalk
+Ice patch
+Snow drifts on the road
+Snow on the roof
+Snow on branches
+Snow covered trees
+Snow capped mountains
+Snow covered fields
+Snowy hill
+Sledding hill
+Plowed road
+Plow truck
+Grader
+Front loader
+Snow cat|snowcat
+Grooming machine
+Salt spreader
+Sand spreader
+Gritter|grit truck
+Road salt
+Rock salt
+Brine truck
+Sanded road
+Shoveled driveway
+Shoveled path
+Snow piles|snow pile
+Snow mountain
+Snow wall
+Snow castle
+Snow sculpture
+Ice sculpture
+Snow lantern
+Snow woman
+Snow family
+Snow dog
+Snow bunny
+Snowball
+Snowball maker
+Snow saucer|saucer sled
+Flexible Flyer
+Inner tube
+Sled dog|sled dogs
+Dog sled|dogsled
+Husky
+Malamute
+Saint Bernard
+Snowshoes|snowshoe
+Snowshoeing
+Cross country skiing
+Cross country skis
+Skis
+Ski poles
+Ski lift|chairlift
+Ski lodge
+Snowboard
+Snowboarding
+Ice hockey
+Pond hockey
+Hockey sticks
+Hockey puck
+Ice skates
+Figure skaters
+Curling
+Ice fishing
+Ice fishing shack|ice shanty
+Ice auger
+Snowmobile trail
+ATV with a plow
+Pickup truck with a plow
+Jeep
+Four wheel drive
+Snow tires
+Car covered in snow
+Car with snow on the roof
+Cars spinning out
+Car in a snowbank
+Fender bender
+Stuck car
+People pushing a car
+Jumper cables
+Brush and scraper|snow brush
+Frosted windshield
+Foggy windows
+Windshield wipers up
+Parking chair|dibs chair
+Traffic jam
+Slow traffic
+Empty streets
+Closed roads
+Road closed sign
+Flashing lights
+Police car
+Ambulance
+Fire truck
+Delivery truck
+Mail truck
+Garbage truck
+Bus stop
+City bus
+Taxi
+Bicycle in the snow
+Fat bike
+Neighbors shoveling
+Man shoveling
+Kids sledding
+Kids building a snowman
+Kids catching snowflakes on their tongues
+Kids making snow angels
+Kids throwing snowballs
+Family walking
+Couples holding hands
+Joggers
+Dog walkers
+Dogs playing in the snow
+Dog rolling in snow
+Yellow snow
+Paw prints
+Bird tracks
+Fox tracks
+Squirrel tracks
+Sled tracks
+Ski tracks
+Boot prints
+Snowmobile tracks
+Bunny
+Snowshoe hare
+Arctic fox
+Red fox
+White tailed deer
+Bison
+Snow bunting
+Junco|dark eyed junco
+Sparrow
+Finch
+Nuthatch
+Titmouse|tufted titmouse
+Starling
+Pigeon
+Magpie
+Raven
+Hawk
+Eagle
+Bald eagle
+Ducks
+Swans
+Canada geese
+Mallard
+Gulls|seagull
+Chipmunk
+Vole
+Ermine|stoat
+Weasel
+Mink
+Otter
+Beaver
+Raccoon
+Skunk
+Lynx
+Bobcat
+Polar bear
+Mountain goat
+Caribou
+Musk ox
+Yak
+Cows
+Sheep
+Goats
+Chickens
+Barn
+Farmhouse
+Haystack|hay bales
+Tractor
+Fence posts
+Split rail fence
+Stone wall
+Gate
+Covered bridge
+Bridge
+Creek
+Stream
+Pond
+Lake
+Waterfall
+Woods|forest
+Pine cones
+Spruce trees
+Fir trees
+Birch trees
+Oak tree
+Maple tree
+Dead leaves
+Holly berries
+Red berries
+Frozen berries
+Bushes
+Hedges
+Garden
+Frozen garden
+Flower pots
+Bird bath
+Bird house
+Suet feeder
+Bird seed
+Doghouse
+Shed
+Garage
+Greenhouse
+Treehouse
+Playground
+Slide
+Swings
+Jungle gym
+Picnic table
+Bench
+Park bench
+Lamp post
+Street sign
+Traffic light
+Parking meter
+Parked cars
+Parking lot
+Gas station
+Church
+Steeple
+Town square
+Gazebo
+Clock tower
+Statue covered in snow
+Fountain
+School
+Empty school
+School closed sign
+Store
+Grocery store
+Coffee shop
+Cafe
+Restaurant
+Shop windows
+Christmas decorations
+Holiday lights
+String lights
+Inflatable decorations
+Light up reindeer
+Nativity scene
+Menorah
+Candles in the window
+Garland
+Christmas wreath
+Bows
+Santa Claus
+Elves
+Carolers
+Christmas carolers
+Christmas market
+Snowy Christmas tree lot
+Tree lot
+Sleigh bells
+Horse drawn sleigh
+Horse and carriage
+Snow globe
+Smoke from chimneys
+Warm lights in windows
+Icy steps
+Icy porch
+Doormat
+Welcome mat
+Boots by the door
+Wet boots
+Mittens|mitten
+Wool hat|winter hat
+Pom pom hat|bobble hat|toque
+Balaclava
+Neck warmer|neck gaiter
+Winter coat
+Parka
+Puffer jacket|puffy coat
+Down jacket
+Ski jacket
+Ski pants
+Wool socks
+Snow boots
+Rain boots
+Galoshes
+Hood
+Fleece
+Hoodie
+Turtleneck
+Cardigan
+Gloves on the ground
+Lost glove
+Umbrella
+Hot cocoa|hot chocolate
+Coffee cup
+Steaming mug
+Marshmallows
+Maple taffy|sugar on snow
+Icicle hanging from the roof
+Icicles on the gutters
+Ice dams
+Frozen gutters
+Frozen hose
+Frozen car door
+Frozen lock
+Snow on power lines
+Downed trees
+Fallen tree
+Broken branches
+Power company truck
+Utility workers
+Downed power lines
+Generator
+Snow covered sign
+Snow covered mailbox
+Snow covered grill
+Snow covered patio furniture
+Snow covered car windows
+Snow covered bikes
+Snow covered roads
+Snow covered rooftops
+Snow covered hills
+Snow covered bushes
+Frost on windows
+Frost on the grass
+Frozen grass
+Frozen ground
+Mud
+Brown slush
+Puddles
+Melting snow
+Dripping icicles
+Water dripping
+Snowmelt
+Gray snow
+Dirty snow
+White out|whiteout
+Snow squall
+Snow showers
+Snow dust
+Powder|powder snow
+Fresh powder
+Packed snow
+Crusty snow
+Snow crust
+Deep snow
+Knee deep snow
+Snow up to the windows
+Snowed in house
+Snow banks by the road
+Snow fence
+Avalanche
+Snow slide
+Cornice
+Glacier
+Ice crystals
+Ice fog
+Freezing fog
+Diamond dust
+Sun dogs|sundog
+Halo around the sun
+Rainbow
+Northern lights|aurora
+Stars
+Snow clouds
+Overcast sky
+White sky
+Pink sky
+Sunset
+Sunrise
+Long shadows
+Snow sparkle
+Glittering snow
+Blue shadows on the snow
+Bright sunshine
+Sunglasses
+Goggles
+Plastic shovel
+Snow pusher
+Snow rake
+Roof rake
+Ice pick
+Ice chipper
+Salt bag
+Kitty litter
+Sand bucket
+Bags of salt
+Snowblower tracks
+Plow piles
+Mailman in boots
+UPS truck
+Delivery driver
+Pizza delivery
+Snowplow driver
+Crossing guard
+Police officer
+Firefighter
+Old man shoveling
+Kids in snowsuits
+Toddler in a snowsuit
+Baby in a stroller
+Stroller
+Sledding kids
+Skiers
+Cross country skier
+Snowshoer
+Ice climber
+Hiker
+Winter hiker
+Hunter
+Ice fisherman
+Hockey players
+Snowmobiler
+Sled racer
+Dog sledder|musher
+Plow guy
+Snow angel imprints
+Snowman with a scarf
+Melting snowman
+Snowman with a carrot nose
+Stick arms
+Button eyes
+Snow fort walls
+Snowball pile
+Ice slide
+Ice rink in the backyard
+Frozen swimming pool
+Pool cover with snow
+Frozen birdbath
+Frozen trampoline
+Basketball hoop
+Soccer goal
+Football field covered in snow
+Baseball diamond covered in snow
+Tennis court covered in snow
+Golf course covered in snow
+Cemetery
+Tombstones
+Scarecrow
+Pumpkin
+Garden gnome
+Lawn ornaments
+Flamingo lawn ornament
+Flag on a flagpole
+American flag
+Christmas inflatable
+Frozen car
+Iced over car
+Snow on a car hood
+Hood ornament
+Exhaust smoke
+Car headlights
+Tail lights
+Truck
+Semi truck
+Train
+Freight train
+Snowy train tracks
+Airplane
+Helicopter
+Ferry
+Boat
+Docked boats
+Frozen harbor
+Frozen dock
+Ice floes
+Ice chunks
+Pack ice
+Steam rising from the lake
+Sea smoke
+Ocean
+Beach in the snow
+Snowy beach
+Waves
+Lighthouse
+Cabin
+Log cabin
+Chalet
+Ski resort
+Ski slope
+Ski run
+Bunny hill
+Moguls
+Terrain park
+Half pipe
+Gondola
+Ski patrol
+Snow cannon|snow gun|snowmaking machine
+Lift line
+Hot tub
+Steam from a hot tub
+Ice hotel
+Ice castle
+Snow maze
+Snow village
+Winter carnival
+Ice festival
+Christmas parade
+Parade
+Bonfire
+Fire pit
+Campfire
+Firewood
+Woodpile
+Woodstove smoke
+Axe
+Chopping wood
+Logs
+Wheelbarrow
+Cardboard sled
+Trash can lids
+Recycling bins
+Trash cans
+Dumpster
+Construction site
+Crane
+Construction cones
+Traffic cones
+Barricades
+Detour sign
+Speed limit sign
+Yield sign
+Mile marker
+Highway
+Interstate
+Overpass
+Tunnel
+Railroad crossing
+Train station
+Airport
+De icing truck
+De icing planes
+Snow emergency signs
+Emergency vehicles
+Salt stains on cars
+Salt on boots
+Salt on sidewalks
+Slippery sign
+Caution sign
+Wet floor sign
+Snow plow blade
+Plow lights
+Amber flashing lights
+Salt dome
+Sand pile
+Gravel
+Cinders
+Ice melt
+Snow stakes
+Driveway markers
+Snow poles
+Reflector poles
+Snow chains
+Studded tires
+Spinning tires
+Car exhaust steam
+Frozen windshield wipers
+Icy windshield
+Frozen side mirror
+Snow on a windshield
+Snowy parking lot
+Unplowed street
+Plowed in car
+Buried car
+Snowed in car
+Neighbors snowblower
+Teenager shoveling for money
+Kids with sleds
+Kids walking to school
+Kids at the bus stop
+School crossing guard
+Plastic sled
+Wooden sled
+Toboggan run
+Sledding ramp
+Snow ramp
+Snowboard jump
+Ski jump
+Ski trail
+Groomed trail
+Snowmobile bridge
+Trail signs
+Frozen marsh
+Cattails in the snow
+Frozen reeds
+Dried grass sticking out of snow
+Weeds in the snow
+Snow on fence posts
+Snow on a mailbox
+Snow on a picnic table
+Snow on a birdhouse
+Snow on a doghouse
+Snow on a car
+Snow on a lamp post
+Snow on power lines falling
+Snow sliding off a roof
+Snow falling off a tree
+Clumps of snow
+Snow bombs
+Snow plumes
+Blowing snow
+Drifting snow
+Snow devils
+Snow rollers
+Snow donuts
+Snow cornice
+Snow crystals
+Frost flowers
+Frost feathers
+Frozen spider web
+Icicle fringe
+Ice covered branches
+Ice storm damage
+Glazed trees
+Silver thaw
+Freezing drizzle
+Graupel
+Ice pellets
+Wet snow
+Heavy snow
+Light snow
+Big fluffy snowflakes
+Tiny snowflakes
+Lake effect snow
+Thundersnow
+Snow squall line
+Snow bank wall
+Plow ridge
+Windrow
+Snow berm
+Hockey net
+Hockey rink boards
+Zamboni
+Skate rental
+Warming hut
+Ski hut
+Sauna
+Polar plunge
+Ice swimmers
+Ice hole
+Ice road
+Ice bridge
+Snow covered boat
+Shrink wrapped boats
+Frozen dock lines
+Ice fishing tip ups
+Snowmobile sled
+Kick sled
+Pulk
+Skijoring
+Ski bike
+Snow bike
+Fat tire bike
+Snow scooter
+Snowshoe trail
+Snow tracks from a plow
+Dog prints in the snow
+Cat prints in the snow
+Deer bedding spots
+Snowy owl perched
+Pheasant in the snow
+Wild turkey
+Grouse
+Ptarmigan
+Snow geese
+Redpoll
+Pine siskin
+Cedar waxwing
+Evening grosbeak
+Mourning dove
+House sparrow
+Northern cardinal
+Downy woodpecker
+Pileated woodpecker
+Squirrels digging
+Squirrel nest
+Rabbit burrow
+Mouse holes in the snow
+Fox hunting
+Coyote howling
+Elk herd
+Bison in the snow
+Mountain lion
+Wolverine
+Snow leopard
+Arctic hare
+Lemming
+Harp seal
+Walrus

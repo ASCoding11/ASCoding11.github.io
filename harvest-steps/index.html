@@ -3,19 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#06141a">
 <title>Harvest Steps · Footstep Power Workbench</title>
-<meta name="description" content="Harvest Steps: a kinetic floor mat for the Union Square Greenmarket that turns footsteps into electricity. Interactive 3D workbench with a step-by-step animation, an exploded blueprint, live energy physics, a market layout and a bench prototype you can build.">
+<meta name="description" content="A floor mat that turns footsteps into electricity, in an interactive 3D workbench: watch each step, pull the tile apart and see how much power it makes.">
 <link rel="canonical" href="https://ascoding11.github.io/harvest-steps/">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="Harvest Steps · Footstep Power Workbench">
-<meta property="og:description" content="Harvest Steps: a kinetic floor mat for the Union Square Greenmarket that turns footsteps into electricity. Interactive 3D workbench with a step-by-step animation, an exploded blueprint, live energy physics, a market layout and a bench prototype you can build.">
+<meta property="og:description" content="A floor mat that turns footsteps into electricity, in an interactive 3D workbench: watch each step, pull the tile apart and see how much power it makes.">
 <meta property="og:url" content="https://ascoding11.github.io/harvest-steps/">
 <meta property="og:image" content="https://ascoding11.github.io/harvest-steps/preview.jpg">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1200">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="script" href="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous" fetchpriority="low">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
@@ -34,12 +36,12 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--holo);outline-offset:2px}
 
 .top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:14px 28px;border-bottom:1px solid var(--line)}
-.brand b{display:block;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
+.brand h1{margin:0;font-family:var(--sans);font-weight:600;letter-spacing:.14em;font-size:17px}
 .brand span{display:block;font-family:var(--mono);color:var(--holo);font-size:11px;letter-spacing:.32em}
 .brand small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-2);margin-top:2px}
 .crumb{justify-self:center;font-family:var(--mono);font-size:13px;letter-spacing:.08em;color:var(--ink-2);text-align:center}
 .crumb a{color:var(--holo);text-decoration:none;margin-right:14px}
-.crumb a:hover{text-decoration:underline}
+@media (hover:hover) and (pointer:fine){.crumb a:hover{text-decoration:underline}}
 .crumb b{color:var(--ink);font-weight:500}
 .rev{font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:var(--holo);white-space:nowrap}
 .rev span{color:var(--ink-2);margin-left:18px}
@@ -49,7 +51,7 @@ button,select,input{font:inherit;color:inherit}
 .tab{background:none;border:0;border-bottom:2px solid transparent;padding:14px 12px 12px;cursor:pointer;white-space:nowrap;color:var(--ink-2);font-size:15px}
 .tab i{font-style:normal;font-family:var(--mono);font-size:12.5px;margin-right:8px}
 .tab[aria-selected="true"]{color:var(--holo);border-bottom-color:var(--holo)}
-.tab:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.tab:hover{color:var(--ink)}}
 .tabs .spec{margin-left:auto;align-self:center;font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--ink-2);white-space:nowrap;padding-left:20px}
 
 main{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:0}
@@ -62,7 +64,7 @@ main{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:0}
 
 .seq{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .seq button{display:grid;grid-template-columns:62px 1fr;width:100%;text-align:left;background:none;border:0;border-left:2px solid transparent;padding:7px 8px;cursor:pointer;border-radius:0 6px 6px 0}
-.seq button:hover{background:var(--bg-2)}
+@media (hover:hover) and (pointer:fine){.seq button:hover{background:var(--bg-2)}}
 .seq code{font-family:var(--mono);font-size:11.5px;color:var(--ink-2);padding-top:2px}
 .seq b{font-weight:400;font-size:15px}
 .seq small{grid-column:2;display:none;color:var(--ink-2);font-size:13px;line-height:1.5;margin-top:4px}
@@ -78,7 +80,7 @@ main{display:grid;grid-template-columns:320px minmax(0,1fr);min-height:0}
 
 .parts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 .parts button{display:flex;justify-content:space-between;gap:10px;width:100%;background:none;border:0;padding:7px 10px;border-radius:6px;cursor:pointer;text-align:left;font-size:14.5px}
-.parts button:hover{background:var(--bg-2)}
+@media (hover:hover) and (pointer:fine){.parts button:hover{background:var(--bg-2)}}
 .parts button span{font-family:var(--mono);font-size:12px;color:var(--ink-2)}
 .parts .on button{background:var(--bg-2);color:var(--amber)}
 .sheet{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:8px;margin-top:auto}
@@ -161,7 +163,7 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
 
 .toc{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:2px;border-top:1px solid var(--line);padding-top:12px}
 .toc button{background:none;border:0;width:100%;text-align:left;padding:6px 8px;border-radius:6px;cursor:pointer;font-size:14px;color:var(--ink-2)}
-.toc button:hover{background:var(--bg-2);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.toc button:hover{background:var(--bg-2);color:var(--ink)}}
 .cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;max-width:900px}
 .ticks{list-style:none;margin:0;padding:14px 16px;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;gap:6px}
 .ticks li{font-size:14px;color:var(--ink-2);padding-left:18px;position:relative}
@@ -211,15 +213,24 @@ pre{background:#030d11;border:1px solid var(--line);border-radius:8px;padding:14
   .hint{display:none}
 }
 @media (prefers-reduced-motion: reduce){ .tab,.seq button{transition:none} }
+/* 16px, so an iPhone doesn't zoom the page when you tap a menu */
+@media (pointer:coarse){select{font-size:16px!important}.scrub{height:38px;margin-block:-4px}.crumb a{padding-block:11px}}  /* and room for a finger on the sliders and the way back */
+/* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse */
+@media (pointer:coarse){
+  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  :where(a,button,summary,[role="button"]):active{opacity:.65}
+}
+/* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <link rel="icon" href="/icons/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="icon" href="/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 </head>
-<body>
+<body ontouchstart="">
 <header class="top">
-  <div class="brand"><b>HARVEST STEPS</b><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
+  <div class="brand"><h1>HARVEST STEPS</h1><span>FOOTSTEP POWER</span><small>CONCEPT ENGINEERING</small></div>
   <div class="crumb"><a href="../engineering/">← Engineering projects</a><b>HARVEST MAT</b> / KINETIC FLOOR TILE FOR THE UNION SQUARE GREENMARKET</div>
   <div class="rev">● CONCEPT STUDY <span>REV 01</span></div>
 </header>
@@ -611,13 +622,20 @@ void loop() {
   <span>CONCEPT DESIGN · NOT FIELD-TESTED</span>
 </footer>
 
+<!-- After the page's text and panels, so a slow phone shows them while the 3D library is still on its way (fetched early by the preload in the head). -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script>
 (function(){
 'use strict';
 const $ = id => document.getElementById(id);
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const ease = x => { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
-const fmt = (v, d = 0) => v.toLocaleString('en-US', {minimumFractionDigits: d, maximumFractionDigits: d});
+// One formatter per number of decimals, kept: making a new one for every number, on every frame, was the page's slowest part.
+const fmts = {};
+const fmt = (v, d = 0) => (fmts[d] || (fmts[d] = new Intl.NumberFormat('en-US', {minimumFractionDigits: d, maximumFractionDigits: d}))).format(v);
+// For readouts written on every frame: only touches the page when the words change.
+const said = {};
+const say = (id, t) => { if (said[id] !== t) { said[id] = t; $(id).textContent = t; } };
 
 /* ---------------- Physics model (shared by every tab) ---------------- */
 const P = {mass: 70, travel: 6, eDrive: 0.85, eGen: 0.75, eElec: 0.85, visitors: 60000, spv: 60, price: 0.29};
@@ -855,20 +873,20 @@ function updateSequence(t) {
   const contact = t >= 1.0 && t < 4.6;
   let force = 0; if (contact) { const k = (t - 1.0) / 3.6; force = P.mass * 9.81 * (k < 0.15 ? 1.15 * ease(k / 0.15) : k < 0.85 ? 1.0 + 0.15 * Math.max(0, 1 - (k - 0.15) / 0.1) : 1 - ease((k - 0.85) / 0.15)); }
   const eFrac = lookup(cumW, t) / cumW[N_SAMP];
-  $('tTravel').textContent = (P.travel * p).toFixed(1) + ' mm';
-  $('tForce').textContent = fmt(force) + ' N';
-  $('tRpm').textContent = fmt(o * 760) + ' rpm';
-  $('tClutch').textContent = (t >= 1.0 && t < 3.2) ? 'DRIVING' : 'FREE';
-  $('tEnergy').textContent = (m.elec * eFrac).toFixed(2) + ' J';
-  $('tBus').textContent = t > 5.2 && t < 6.6 ? '24.0 V ▲' : '24.0 V';
-  $('tWalker').textContent = P.mass + ' kg';
+  say('tTravel', (P.travel * p).toFixed(1) + ' mm');
+  say('tForce', fmt(force) + ' N');
+  say('tRpm', fmt(o * 760) + ' rpm');
+  say('tClutch', (t >= 1.0 && t < 3.2) ? 'DRIVING' : 'FREE');
+  say('tEnergy', (m.elec * eFrac).toFixed(2) + ' J');
+  say('tBus', t > 5.2 && t < 6.6 ? '24.0 V ▲' : '24.0 V');
+  say('tWalker', P.mass + ' kg');
   let cur = 0; SEQ.forEach((s, i) => { if (t >= s.t) cur = i; });
   [...seqEl.children].forEach((li, i) => li.classList.toggle('on', i === cur));
   setCaption('T+' + t.toFixed(1), SEQ[cur].name, SEQ[cur].d);
-  $('clock').textContent = t.toFixed(1) + ' / ' + DUR.toFixed(1) + ' s';
+  say('clock', t.toFixed(1) + ' / ' + DUR.toFixed(1) + ' s');
   $('scrub').value = Math.round(t / DUR * 1000);
 }
-function setCaption(code, title, text) { $('capCode').textContent = code; $('capTitle').textContent = title; $('capText').textContent = text; }
+function setCaption(code, title, text) { say('capCode', code); say('capTitle', title); say('capText', text); }
 
 /* ---------------- Blueprint ---------------- */
 let explode = 0.65, selected = null;
@@ -1024,9 +1042,9 @@ function updateMarketCounters() {
   const h = mT / M_DUR * 10, frac = arrived(h), m = model(), vis = P.visitors * frac, steps = vis * P.spv, kwh = steps * m.elec / 3.6e6;
   const hh = 8 + Math.floor(h), mm = Math.floor((h % 1) * 60);
   const clockTxt = (hh > 12 ? hh - 12 : hh) + ':' + String(mm).padStart(2, '0') + (hh >= 12 ? ' pm' : ' am');
-  $('mTime').textContent = clockTxt; $('mShoppers').textContent = fmt(vis); $('mSteps').textContent = fmt(steps);
-  $('mEnergy').textContent = kwh.toFixed(2) + ' kWh'; $('mPhones').textContent = fmt(kwh * 1000 / PHONE_WH); $('mValue').textContent = '$' + (kwh * P.price).toFixed(2);
-  $('mClock').textContent = clockTxt + ' / 6:00 pm'; $('mScrub').value = Math.round(mT / M_DUR * 1000);
+  say('mTime', clockTxt); say('mShoppers', fmt(vis)); say('mSteps', fmt(steps));
+  say('mEnergy', kwh.toFixed(2) + ' kWh'); say('mPhones', fmt(kwh * 1000 / PHONE_WH)); say('mValue', '$' + (kwh * P.price).toFixed(2));
+  say('mClock', clockTxt + ' / 6:00 pm'); $('mScrub').value = Math.round(mT / M_DUR * 1000);
   if (tab === 'market') setCaption('MARKET DAY · ' + clockTxt.toUpperCase(), 'Scenario ' + ({6: 'A', 60: 'B', 400: 'C'})[P.spv] + ': ' + kwh.toFixed(2) + ' kWh so far', 'Schematic, not to scale. Mat positions to be set by a day of hand counts.');
 }
 
@@ -1111,6 +1129,9 @@ function resize() {
   if (tab === 'physics') drawChart();
 }
 window.addEventListener('resize', resize);
+// Scrolled past the 3D view (a phone's panels sit under it): the clock and readouts carry on, the drawing waits.
+let stageSeen = true;
+if (window.IntersectionObserver) new IntersectionObserver(es => { stageSeen = es[es.length - 1].isIntersecting; }).observe(stage);
 let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1124,7 +1145,7 @@ function frame(now) {
     if (mPlaying) { mT += dt * mSpeed; if (mT >= M_DUR) mT = 0; }
     updateMarket(mT, dt);
   }
-  if (tab === 'sequence' || tab === 'blueprint' || tab === 'market') { applyCam(dt); renderer.render(scene, camera); }
+  if (tab === 'sequence' || tab === 'blueprint' || tab === 'market') { applyCam(dt); if (stageSeen) renderer.render(scene, camera); }
   requestAnimationFrame(frame);
 }
 buildMats(); refreshPhysics(); select(null);
@@ -1289,5 +1310,6 @@ document.querySelectorAll('#toc button').forEach(b => b.addEventListener('click'
 window.__hs = {seek(t) { seqT = t; seqPlaying = false; $('play').textContent = '▶ Play'; }, setTab, setMode, P, model, select: k => select(parts.find(p => p.key === k) || null), showStep};
 })();
 </script>
+<script src="/offline.js" data-note="Offline · this page still works" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 </body>
 </html>

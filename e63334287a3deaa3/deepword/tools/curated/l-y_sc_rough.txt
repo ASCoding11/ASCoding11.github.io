@@ -45,3 +45,482 @@ corduroy
 popcorn ceiling
 pumice stone
 toad skin
+
+[add]
+Cobblestones
+Cobblestone street
+Dirt road
+Gravel road
+Washboard road
+Rumble strips
+Speed hump
+Speed table
+Bumpy ride
+Off-road trail
+Mountain bike trail
+Rocky path
+Rocky beach
+Pebble beach
+Pebbles
+Boulders
+Scree
+Lava field
+Lava flow
+Pahoehoe
+A'a lava
+Coral reef
+Oyster bed
+Mussel shells
+Scallop shell
+Conch shell
+Snail shell
+Abalone shell
+Pine cone scales
+Tree bark
+Oak bark
+Palm tree trunk
+Coconut husk
+Coir doormat
+Coir
+Sisal rug
+Jute rug
+Jute
+Hemp rope
+Rope
+Sisal rope
+Hessian|hessian sack
+Potato sack
+Feed sack
+Wool sweater
+Wool blanket
+Scratchy wool
+Itchy sweater
+Mohair
+Tweed jacket
+Wool socks
+Wool scarf
+Itchy tag|clothing tag
+Clothing label
+New jeans
+Stiff jeans
+Starched shirt
+Lace collar
+Tulle
+Netting
+Crinoline
+Mesh
+Fishnet
+Sequin dress
+Beaded dress
+Glitter
+Glitter glue
+Rhinestones
+Corduroy pants
+Terry cloth
+Old towel
+Line-dried towel
+Emery board
+Sanding block
+Sanding sponge
+Grit
+Grinding wheel
+Whetstone
+Sharpening stone
+Wire brush
+Scouring pad
+Brillo pad
+Scrubber
+Scrub brush
+Toilet brush
+Pot scrubber
+Dish brush
+Hair brush
+Bristle brush
+Boar bristle brush
+Toothbrush bristles
+Stiff broom
+Push broom
+Doormat bristles
+Welcome mat
+Rubber mat
+Anti-slip mat
+Shower mat
+Non-slip tape
+Grip tape
+Traction tape
+Stair treads
+Diamond plate
+Checker plate
+Tread plate
+Knurled handle
+Knurling
+Bike pedals
+Mountain bike tire
+Knobby tires
+Tractor tire
+Snow tires
+Tire tread
+Tread
+Hiking boot sole
+Cleats
+Soccer cleats
+Golf shoes
+Crampons
+Snow chains
+Frost
+Frozen ground
+Frozen puddle
+Hail
+Sleet
+Slush
+Snow crust
+Sand dunes
+Wet sand
+Sandy towel
+Sand in your shoes
+Sandy swimsuit
+Rocky road ice cream
+Peanut brittle
+Granola
+Crunchy cereal
+Shredded wheat
+Grape-Nuts
+Oatcake
+Crispbread
+Matzo
+Hardtack
+Pork rinds
+Panko
+Crusty bread
+Seeded bread
+Sesame bagel
+Everything bagel
+English muffin
+Crumpet
+Waffle cone
+Sugar cone
+Ridged chips
+Ruffles
+Crinkle fries
+Waffle fries
+Peanuts in shell
+Brazil nuts
+Rice cakes
+Rock salt
+Coarse salt
+Peppercorns
+Coffee grounds
+Lumpy gravy
+Lumpy oatmeal
+Bitter melon
+Horned melon|kiwano
+Rambutan
+Soursop
+Custard apple
+Sugar apple
+Cherimoya
+Breadfruit
+Osage orange|hedge apple
+Sweetgum ball
+Chestnut burr
+Horse chestnut
+Conker
+Teasel
+Burdock
+Cocklebur
+Goathead|puncture vine
+Sandbur
+Thistle head
+Nettle
+Stinging nettle
+Holly leaves
+Rose stems
+Rose thorns
+Blackberry bush
+Bramble
+Hawthorn
+Gorse
+Briar
+Prickly pear
+Barrel cactus
+Saguaro
+Agave
+Aloe plant
+Yucca
+Pineapple skin
+Pineapple top
+Cucumber skin
+Horned lizard
+Gila monster
+Bearded dragon
+Chameleon
+Crocodile
+Caiman
+Gharial
+Frog skin
+Cane toad
+Warty toad
+Sea cucumber
+Sea star
+Crown-of-thorns starfish
+Pufferfish
+Blowfish
+Stonefish
+Lionfish
+Lobster shell
+Crayfish
+Shrimp shell
+Spiny lobster
+Hermit crab shell
+Tortoise shell
+Snapping turtle
+Pangolin
+Echidna
+Rhinoceros
+Warthog
+Wild boar
+Shar Pei
+Walrus
+Elephant seal
+Manatee skin
+Whale skin
+Gray whale
+Humpback whale
+Dog's nose
+Lion's tongue
+Cow's tongue
+Giraffe tongue
+Bird feet
+Chicken skin
+Turkey neck
+Rooster comb
+Vulture head
+Wild turkey
+Cassowary feet
+Bark mulch
+Wood chips
+Mulch
+Gravel driveway
+Pea gravel
+Crushed stone
+Rubble
+Broken glass
+Cinder block
+Cinderblock wall
+Stucco
+Popcorn ceiling texture
+Textured wall
+Orange peel texture
+Knockdown texture
+Rough plaster
+Brick pavers
+Paving stones
+Flagstone
+Slate
+Shale
+Tile grout
+Grout
+Terracotta
+Clay pot
+Unglazed pottery
+Cast iron skillet
+Rusty nail
+Rust
+Corroded metal
+Old paint
+Peeling paint
+Chipped paint
+Weathered wood
+Barn wood
+Driftwood
+Unfinished wood
+Raw lumber
+Plywood
+Particle board
+OSB|oriented strand board
+Pallet
+Wooden crate
+Wicker basket
+Wicker chair
+Rattan
+Straw hat
+Hay bale
+Straw bale
+Thatched roof
+Roof shingles
+Asphalt shingles
+Tar paper
+Corrugated iron|corrugated metal
+Corrugated cardboard
+Egg carton
+Paper mache
+Crumpled paper
+Wrinkled paper
+Brown paper bag
+Construction paper
+Watercolor paper
+Sketch paper
+Recycled paper
+Scratchy blanket
+Army blanket
+Horse blanket
+Saddle blanket
+Burlap sack
+Gunny sack
+Coarse fabric
+Canvas bag
+Canvas sneakers
+Velcro strap
+Zipper
+Zip tie
+Chain link fence
+Wire fence
+Chicken wire
+Barbed wire fence
+Razor wire
+Rebar
+Metal grate
+Grill grate
+Cheese grater blades
+Microplane
+Zester
+Nutmeg grater
+Meat tenderizer
+Washboard abs
+Six-pack abs
+Wrinkles
+Elbows
+Cracked heels
+Dry skin
+Rough hands
+Calloused hands
+Stubble
+Five o'clock shadow
+Whiskers
+Mustache
+Sideburns
+Leg stubble
+Frizzy hair
+Warts
+Bug bites
+Poison ivy rash
+Acne
+Blackheads
+Chapped hands
+Peeling skin
+Scabbed knee
+Scraped knee
+Road rash
+Rug burn
+Sore throat
+Scratchy throat
+Hoarse voice
+Raspy voice
+Gravelly voice
+Croaky voice
+Rough sea
+Choppy water
+Whitecaps
+Rapids
+Turbulence
+Turbulent flight
+Bumpy flight
+Rough landing
+Choppy ferry ride
+Speedboat ride
+Jet ski ride
+Wagon ride
+Stagecoach
+Horse-drawn carriage
+Back of the bus
+Rollercoaster
+Wooden roller coaster
+Bumper cars
+Go-karts
+Dirt bike
+ATV|quad bike
+Four-wheeler
+Dune buggy
+Jeep
+Elephant ride
+Donkey ride
+Mule ride
+Pony ride
+Bull riding
+Sledding hill
+Snow tubing
+Rolling hills
+Foothills
+Mountain range
+Rocky Mountains
+Himalayas
+Alps
+Grand Canyon
+Badlands
+Hoodoos
+Glacier
+Iceberg
+Lunar surface
+Moon rocks
+Meteorite
+Mars surface
+Golf course rough
+Sand trap
+Tennis ball
+Tennis ball fuzz
+Football laces
+Rugby ball
+Koosh ball
+Sensory ball
+Spiky ball
+Fidget toy
+Pop tube
+Sensory mat
+Textured blocks
+Duplo
+Bristle blocks
+Braille book
+Embossed paper
+Raised letters
+Engraved sign
+Embossed card
+Credit card numbers
+Coin edge
+Reeded coin
+Quarter edge
+Key teeth
+Saw blade
+Serrated knife
+Bolt threads
+Screw threads
+Bike chain
+Zipper teeth
+Scrunchie
+Pipe cleaner
+Chenille stem
+Pom-pom
+Felt
+Yarn ball
+Twine ball
+Steel wool pad
+SOS pad
+Loofah sponge
+Natural sponge
+Sea sponge
+Exfoliating glove
+Body scrub
+Sugar scrub
+Salt scrub
+Face scrub
+Foot file
+Callus remover
+Nail buffer
+Tongue scraper
+Cat brush
+Dog brush
+Slicker brush
+Curry comb
+Horse brush
+Antlers
+Horns
+Ram horns

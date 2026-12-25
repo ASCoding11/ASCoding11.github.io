@@ -35,6 +35,108 @@ Shadow
 Pepper
 Marker
 --- 30
+Skunk
+Zebra stripes
+Orca
+Gorilla
+Beetle
+Fly
+Blackbird
+Black beans
+Blackberries
+Soy sauce
+Oreo
+Dark chocolate
+Coke
+Burnt food
+Tar
+Oil
+Charcoal
+Soot
+Onyx
+Obsidian
+Soil
+Cave
+Midnight
+Darkness
+Space
+Pupil
+Eyelashes
+Eyebrows
+Mascara
+Eyeliner
+Black eye
+Mustache
+Beard
+Nail polish
+Pencil lead
+Printer
+Camera
+Speaker
+Headphones
+Microphone
+Xbox
+PlayStation
+Game controller
+Charger
+Monitor
+Mouse
+Microwave
+Stove
+Frying pan
+Grill
+Trash bag
+Trash can
+Umbrella
+Briefcase
+Suitcase
+Backpack
+Wallet
+Purse
+Watch
+Dress shoes
+High heels
+Socks
+Leggings
+Pants
+Dress
+T-shirt
+Hoodie
+Coat
+Gloves
+Beanie
+Top hat
+Bow tie
+Judge's robe
+Graduation gown
+Ninja
+Cape
+Darth Vader
+Limousine
+Hearse
+Steering wheel
+Motorcycle
+Parking lot
+Bike tires
+Storm cloud
+Smoke
+Barcode
+Text
+Funeral clothes
+Black belt
+Mickey mouse
+Converse
+Grim reaper
+Black sheep
+Seaweed
+Guitar
+Tarantula
+Scorpion
+Skid marks
+Goth clothes
+Vampire cape
+Mold
+vulture
 
 [lure]
 Penguin
@@ -54,3 +156,565 @@ Batman
 Hockey puck
 Blackout
 Panther
+
+[add]
+Raven
+Snoopy ears|snoopys ears
+Jackdaw
+Rook
+Cormorant
+Black swan
+Crow feathers
+Black cat
+Bombay cat
+Black panther
+Black bear
+Black lab|black labrador
+Newfoundland dog
+Doberman
+Schipperke
+Scottish terrier|scottie dog
+Black horse|black stallion|stallion
+Friesian horse
+Black angus|angus cow
+Black sheep|sheep
+Black pig
+Black chicken|silkie chicken
+Ayam cemani
+Water buffalo
+Black rat snake
+Black racer
+Black garden ant
+Carpenter ant
+Dung beetle
+Stag beetle
+Ground beetle
+Black fly
+Black swallowtail
+Mourning cloak
+Black molly
+Black moor goldfish
+Black tetra
+Black sea bass
+Blackfish
+Pilot whale
+Leech
+Sea urchin
+Black coral
+Black truffle|truffle|truffles
+Black garlic
+Black rice
+Forbidden rice
+Black lentils
+Black olives
+Kalamata olives
+Black cardamom
+Nigella seeds|black cumin
+Black sesame seeds
+Chia seeds
+Blackcurrants
+Elderberries
+Black grapes
+Concord grapes
+Black cherries
+Prunes
+Black mission figs
+Black plums
+Espresso
+Black coffee
+Cola
+Pepsi
+Root beer
+Guinness|stout
+Porter beer
+Liquorice allsorts
+Black jelly beans
+Dark chocolate bar
+Oreo cookie
+Hydrox
+Squid ink pasta
+Black bean sauce
+Black vinegar
+Black pudding
+Blood sausage
+Century egg
+Nori
+Charcoal bread
+Black bun
+Pumpernickel
+Burnt popcorn
+Blackened chicken
+Blackened fish
+Burnt pan
+Cast iron pan
+Wok
+Oven inside
+Stovetop burner
+Air fryer
+Laptop
+Hdmi cable
+Usb cable
+Wifi router
+Modem
+Cable box
+Desktop tower
+Keyboard keys
+Computer mouse
+Mouse pad
+Gaming chair
+Office chair
+Calculator
+Graphing calculator|ti 84
+Gaming headset
+Webcam
+Dvd player
+Blu ray player
+Cassette tape
+Vhs tape
+Film camera
+Dslr camera
+Tripod
+Gopro
+Tire inner tube
+Wheel well
+Windshield wipers
+Car mats|floor mats
+Steering column
+Gear shift
+Car keys
+Key fob
+Asphalt
+Railroad ties
+Coal car
+Steam locomotive
+Wood stove
+Charcoal briquettes
+Burnt wood
+Lava rock
+Basalt
+Hematite
+Jet stone|jet
+Black tourmaline|tourmaline
+Black diamond
+Black pearl
+Black opal
+Graphite
+Ink
+India ink
+Printer ink
+Squid ink
+Octopus ink
+Calligraphy ink
+Sharpie
+Permanent marker
+Expo marker
+Blackboard
+Grand piano
+Speakers
+Subwoofer
+Record player|turntable
+Microphone stand
+Tuxedo
+Dinner jacket
+Little black dress
+Funeral clothes|funeral|funeral dress|funeral outfit|clothes for a funeral
+Mourning clothes
+Widows veil|veil
+Priest robe
+Priests collar shirt
+Cassock
+Graduation hat|mortarboard
+Police uniform
+Swat uniform|swat|swat team
+Security guard uniform
+Waiter uniform
+Stagehand clothes
+Goth clothes|goth|gothic clothes|emo clothes
+Emo hair
+Black lipstick
+Black eyeshadow
+Black nail polish
+Eyeliner pencil
+Kohl
+False eyelashes
+Hair band
+Black jeans
+Yoga pants
+Converse
+Vans
+Dress socks
+Leather belt
+Leather boots
+Riding boots
+Motorcycle jacket
+Motorcycle helmet
+Biker jacket
+Ski mask|mask
+Balaclava
+Bowler hat
+Fedora
+Witch costume
+Black cat costume
+Ninja mask
+Grim reaper|death|grim reapers robe
+Dracula
+Bats wings
+Spider decorations
+Coffin
+Wrought iron
+Fire poker
+Fireplace grate
+Pirate hat
+Jolly roger|skull and crossbones flag
+Black beard|blackbeard
+Stormtrooper visor
+Batmobile
+Batman suit|batsuit|batman costume
+Bat cave
+Black panther suit
+Black widow suit|black widow marvel
+Wednesday addams
+Morticia addams
+Maleficent
+Kuromi
+Badtz maru
+Jiji
+Toothless the dragon
+Sylvester the cat
+Daffy duck
+Pepe le pew
+Mickey mouse|mickey mouses ears|mickey mouse ears
+Minnie mouse
+Batgirl
+Black canary
+Venom symbiote
+Sonic shadow|shadow the hedgehog
+Oil spill
+Crude oil
+Motor oil
+Grease|axle grease
+Roof shingles|asphalt shingles
+Tar paper
+Rubber mat
+Gym floor mat
+Weight plates
+Dumbbells
+Kettlebell
+Barbell
+Punching bag
+Hockey stick tape
+Hockey skates
+Skateboard grip tape|grip tape
+Snowboard boots
+Ski poles
+Chess board black squares
+Ace of spades
+Dartboard
+Piano bench
+Sheet music notes
+Treble clef
+Bass clef
+Typewriter keys
+Typewriter ribbon
+Ink pad
+Stamp ink
+Binder clips
+Mouse cord
+Negative battery terminal
+Car battery|battery|batteries
+Solar panel
+Solar cells
+Night sky
+Outer space
+Void
+Shadow puppets
+Eclipse|solar eclipse
+New moon
+Deep ocean
+Abyss
+Mine shaft
+Tunnel
+Dark room
+Blackout curtains
+Window tint
+Sunglass lenses
+Welding mask
+Shuriken|ninja stars|throwing stars
+Katana handle
+Gun
+Rifle
+Pistol
+Bomb
+Cartoon bomb
+Burnt match
+Candle wick
+Burnt paper
+Scorch marks
+Skid marks
+Shoe scuff
+Shoe polish
+Black shoe laces
+Car seat straps
+Stroller wheels
+Wheelbarrow wheel
+Lawn mower wheels
+Lamp post
+Traffic light housing
+Power lines
+Antenna
+Radio
+Walkie talkie
+Police radio
+Flashlight
+Headlamp
+Gaffer tape
+Gorilla tape
+Drain plug
+Drain hole
+Rotten banana
+Rotten fruit
+Burnt pizza
+Charred steak
+Bbq crust
+Grill marks
+Blackberry jam|blackberries jam
+Black sesame ice cream
+Charcoal ice cream
+Black cocoa
+Black bean burger
+Black bean soup
+Refried black beans
+Tapenade|black olive tapenade
+Squid
+Octopus
+Eel sushi
+Unagi sauce
+Hijiki
+Black fungus|wood ear mushroom
+Black trumpet mushroom
+Black chanterelle
+Black lava salt
+Activated charcoal
+Charcoal toothpaste
+Charcoal face mask
+Black soap
+Black henna
+Tattoo ink
+Tattoo|black ink tattoo|tattoos
+Eyebrow pencil
+Mascara wand
+Beauty mark
+Gangrene
+Tar pit
+La brea tar pits
+Pitch
+Coal mine
+Chimney sweep
+Chimney sweep brush
+Volcano smoke
+Volcanic ash
+Black sand beach
+Black stone
+Slate
+Slate roof
+Chalk slate
+Chalk board
+Blackboard eraser
+Black paper|construction paper black|black cardstock
+Scratch art paper
+Black envelope
+Black notebook
+Moleskine notebook
+Fountain pen
+Ballpoint ink
+Quill ink
+Ink well
+Ink blot
+Rorschach test
+Book print
+Printer toner
+Toner cartridge
+Projector screen frame
+Blackout poetry
+Black card
+Black widow
+Black hawk helicopter
+Stealth fighter
+Sr 71 blackbird
+Black suv|secret service suv
+London cab|black cab|taxi|cab|london taxi|black taxi
+Model t ford|ford model t
+Old phone|rotary phone
+Flip phone
+Blackberry phone
+Kindle e reader
+Tv remote
+Game console
+Sega genesis
+Xbox one
+Ps4
+Joystick
+Arcade joystick
+Boombox
+Stereo
+Car stereo
+Speaker grill
+Amp cabinet
+Guitar strap
+Drum throne
+Conductor suit
+Orchestra clothes
+Concert black
+Stage floor
+Black box theater
+Puppeteer clothes
+Mime clothes
+Mime
+Magician hat
+Magician cape
+Magic wand
+Priest
+Nun
+Pallbearer
+Undertaker
+Funeral director
+Chauffeur uniform
+Butler uniform
+Maid uniform
+Waiter vest
+Bartender vest
+Suit jacket
+Leather gloves
+Leather wallet
+Leather shoes
+Patent leather shoes
+Oxfords
+Tap shoes
+Cleats
+Spider|black widow spider
+Black mamba|black mamba snake
+Seaweed|seaweed snack
+Grill|barbecue grill|bbq|grill grates
+TV|television|television screen|flat screen tv
+Monitor|computer monitor|computer screen|screen|blank screen
+Remote|remote control|universal remote
+Game controller|controller|xbox controller
+Tire|car tires|truck tires|tire tread|car tyre
+Road|blacktop|tarmac|road surface|highway|street|streets
+Smoke|smokestack smoke|exhaust smoke|fire smoke|black smoke
+Soot|chimney soot
+Pencil lead|pencil tip|lead
+Vinyl record|vinyl
+Pen|pen ink
+Piano|black piano keys|piano keys black
+Charger|power cord|electric cord|headphone cord
+Bow tie|black tie
+Suit|black suit|suit and tie
+Judge's robe|court robe
+Text|words|letters|words in a book|letters in a book|print|typing|words on a page|book text|writing|newspaper print|font
+Guitar case|violin case|cello case|saxophone case
+Domino|domino tiles|dominoes
+Checkers|black checkers|checkers piece
+Chess piece|black chess pieces|black chess piece
+Soccer ball spots|soccer ball pattern
+Blackhead|blackheads on nose|clogged pores|clogged pore
+Black eye|black eye bruise
+Obsidian|obsidian glass
+Oil|used motor oil
+Tar|road tar|roofing tar|tar on roads
+Pupil|pupils of eyes|pupil of an eye
+Phone|cell phone|smartphone|iphone|phone screen|mobile phone|mobile
+Witch's hat|witch hat|witches hat
+Vampire cape|draculas cape
+Cape|cloak|black cloak
+Zorro|zorros mask
+Ninja suit|ninja costume
+Eye patch|pirate patch
+Pirate flag|black flag
+Hair dye|hair dye black|black hair dye
+Hair|my hair|jet black hair
+Black belt|karate belt
+Amp|amplifier|guitar amp
+Mold|black mold
+Pepper|black pepper|peppercorns
+Licorice|black licorice|liquorice
+Wetsuit|scuba suit
+Blackbird|common blackbird
+Barcode|barcode lines
+Leather jacket|leather
+Microphone|mic|mike
+Trash bag|bin bag|bin bags|bin liner
+Trash can|bin
+Darkness|the dark|dark
+Tights|stockings
+Hockey puck|puck
+Bike tires|bicycle tire|bicycle tires
+Tire rubber|rubber
+Frying pan|cast iron|cast iron skillet|cooking pot|pot|pots and pans
+Soil|dirt|mud
+Night|night time|nighttime
+Iron gate|gate
+Watch band|watch strap
+Car seat|seats|car interior|car seats
+Storm cloud|thundercloud|thunder cloud
+Binder|ring binder|folder
+Electrical tape|tape
+Roulette squares|roulette|roulette wheel
+Skunk|skunks
+Zebra stripes|zebra|zebras
+Ant|ants
+Penguin|penguins
+Boots|boot
+Panther|panthers
+Beetle|beetles|black beetle
+Charcoal|coals
+Caviar|caviar on toast
+Referee shirt|referee|ref|referee stripes|referee shirt stripes
+All Blacks|the all blacks|all blacks jersey|all blacks shirt
+Las Vegas Raiders|raiders|raiders jersey|oakland raiders
+Brooklyn Nets|nets|nets jersey
+Bulletproof vest|bullet proof vest|body armor|body armour
+Hair dryer|hairdryer|blow dryer
+Trampoline|trampolines
+Dementor|dementors
+Condor|california condor
+Magnetic strip|magnetic stripe|strip on a credit card|credit card strip
+Tire|tyre|tir|trie
+Crow|corw|crwo
+Hair|hiar|hari|hayr
+Pen|pne
+Cat|catt
+Phone|fone|phoan
+Coal|caol|coale
+Suit|siut|sute
+Bear|baer|bera
+Road|raod
+Kettle|a kettle|tea kettle
+Suit|tux
+
+[drop]
+jaguar
+jeans
+computer screen
+words in a book
+letters in a book
+checkers piece
+soccer ball pattern
+spider web decoration
+road tar
+pupil of an eye
+iphone
+mickey mouses ears
+mickey mouse ears
+witch hat
+draculas cape
+zorros mask
+ninja costume
+pirate patch
+jet black hair
+karate belt
+amplifier
+garbage
+scuba suit
+movie theater
+barcode lines

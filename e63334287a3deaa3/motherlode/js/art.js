@@ -16,7 +16,7 @@
  *                              t: seconds (walk cycle), swing: 0..1 (dig), ore: ore colour carried, gold: gold helmet, tint }
  * MLArt.operator / carrier / manager(ctx, x, y, o)   the same idea
  * MLArt.ore(ctx, i, x, y, size)                       an ore icon centred at (x, y)
- * MLArt.rockTile(pal)                                 a 256 px canvas of a mine's rock, for createPattern
+ * MLArt.rockTile(pal, id)                             a 512 px canvas of a mine's rock, for createPattern (js/deep.js buries things in it)
  * plus the buildings, lift, crate, truck, clouds and UI shapes used by game.js.
  *
  * MLArt.look = { worker, cart, theme, pet }: what the player is wearing (looks.js sets it; null is the game's own look).
@@ -383,25 +383,27 @@
   };
 
   // ---------------------------------------------------------------- rock and scenery
-  var tiles = {};
+  // One tile of a mine's rock, repeated over the whole screen: big quiet patches and a few pebbles, so it reads as rock and not as a pattern.
+  // Everything is drawn nine times, once for each neighbour, so nothing is cut at the edge.
+  var tiles = {}, TILE = 512;
   A.rockTile = function (pal, id) {
     if (tiles[id]) return tiles[id];
-    var cv = document.createElement('canvas'); cv.width = cv.height = 256;
+    var cv = document.createElement('canvas'); cv.width = cv.height = TILE;
     var c = cv.getContext('2d'), R = rnd(id.length * 977 + 13);
-    c.fillStyle = pal.rock[0]; c.fillRect(0, 0, 256, 256);
-    // big soft blobs in the other layer colours, drawn wrapped so the tile repeats without seams
-    function wrap(fn) { for (var dx = -256; dx <= 256; dx += 256) for (var dy = -256; dy <= 256; dy += 256) fn(dx, dy); }
-    for (var i = 0; i < 26; i++) {
-      var x = R() * 256, y = R() * 256, r = 14 + R() * 34, col = pal.rock[1 + Math.floor(R() * 3)];
-      wrap(function (dx, dy) { c.fillStyle = col; c.beginPath(); c.ellipse(x + dx, y + dy, r * 1.4, r, R() * 0.4, 0, Math.PI * 2); c.fill(); });
+    c.fillStyle = pal.rock[0]; c.fillRect(0, 0, TILE, TILE);
+    function wrap(fn) { for (var dx = -TILE; dx <= TILE; dx += TILE) for (var dy = -TILE; dy <= TILE; dy += TILE) fn(dx, dy); }
+    function lump(x, y, r, a, col) { c.fillStyle = col; wrap(function (dx, dy) { c.beginPath(); c.ellipse(x + dx, y + dy, r * 1.5, r, a, 0, Math.PI * 2); c.fill(); }); }
+    var x, y, r, a, i, soft = mix(pal.rock[0], pal.rock[1], 0.55), deep = mix(pal.rock[0], pal.rock[1], 0.95);
+    for (i = 0; i < 20; i++) lump(R() * TILE, R() * TILE, 26 + R() * 44, R() * 0.5 - 0.25, i % 3 ? soft : deep);
+    // stones: a dark edge under, a light one on top
+    for (i = 0; i < 15; i++) {
+      x = R() * TILE; y = R() * TILE; r = 7 + R() * 11; a = R() * 0.7 - 0.35;
+      lump(x, y + 2.5, r + 1, a, pal.rock[2]); lump(x, y, r, a, pal.rock[1]); lump(x - r * 0.25, y - r * 0.35, r * 0.5, a, mix(pal.rock[0], pal.rock[1], 0.3));
     }
-    for (i = 0; i < 60; i++) {
-      var px = R() * 256, py = R() * 256, pr = 2 + R() * 6, pc = R() < 0.5 ? shade(pal.rock[0], 0.25) : shade(pal.rock[3], -0.15);
-      wrap(function (dx, dy) {
-        c.fillStyle = pc; c.beginPath(); c.ellipse(px + dx, py + dy, pr * 1.3, pr, 0, 0, Math.PI * 2); c.fill();
-        c.strokeStyle = 'rgba(42,24,64,.35)'; c.lineWidth = 1.5; c.stroke();
-      });
-    }
+    for (i = 0; i < 34; i++) lump(R() * TILE, R() * TILE, 1.6 + R() * 2.6, 0, R() < 0.5 ? shade(pal.rock[0], 0.2) : pal.rock[2]);
+    // a few cracks
+    c.strokeStyle = pal.rock[2]; c.lineWidth = 2.5; c.lineCap = c.lineJoin = 'round';
+    for (i = 0; i < 6; i++) { x = R() * TILE; y = R() * TILE; var p = [[0, 0]]; for (var j = 0; j < 3; j++) p.push([p[j][0] + 10 + R() * 14, p[j][1] + R() * 22 - 11]); wrap(function (dx, dy) { c.beginPath(); p.forEach(function (q) { c.lineTo(x + dx + q[0], y + dy + q[1]); }); c.stroke(); }); }
     tiles[id] = cv;
     return cv;
   };
@@ -458,13 +460,15 @@
   };
   // The Golden Headframe, standing on the ground at (cx, y): its floors (up to six drawn, each narrower than the last), a wheel on
   // top, and a flag that says how many floors there are.
+  var TOWER = [['#ffc93c', '#ffb21f'], ['#ff7a8a', '#f45a70'], ['#5fdc8c', '#38c270'], ['#6cb8ff', '#3f98f2'], ['#b98cff', '#9a66f0'], ['#c9f6ff', '#93e4f5']];   // gold, ruby, emerald, sapphire, amethyst, diamond, and gold again
   A.tower = function (c, cx, y, floors, t) {
     if (!(floors > 0)) return;
-    var n = Math.min(6, floors), fh = 21, i, k;
+    // each new floor paints one storey, from the bottom up; the fifth one, the big one, finishes the colour
+    var n = Math.min(6, floors), fh = 21, i, k, cyc = Math.floor((floors - 1) / 5), did = floors - cyc * 5;
     rr(c, cx - 43, y - 8, 86, 9, 3); fs(c, '#8a5cff', 3);
     for (i = 0; i < n; i++) {
       var w = 72 - i * 8, b = y - 8 - i * fh, wn = w > 50 ? 3 : 2;
-      rr(c, cx - w / 2 + 3, b - fh + 3, w - 6, fh - 2, 3); fs(c, i % 2 ? '#ffb21f' : '#ffc93c', 3);
+      rr(c, cx - w / 2 + 3, b - fh + 3, w - 6, fh - 2, 3); fs(c, TOWER[(i < did || did === 5 ? cyc : cyc - 1) % TOWER.length][i % 2], 3);
       for (k = 0; k < wn; k++) { rr(c, cx + (k - (wn - 1) / 2) * 16 - 4, b - 15, 8, 9, 2); fs(c, '#fff8d8', 1.8); }
       rr(c, cx - w / 2, b - fh, w, 6, 3); fs(c, '#ffe27a', 2.5);
     }
@@ -618,8 +622,16 @@
     c.fillStyle = 'rgba(255,255,255,.45)'; rr(c, x + 8, y + dy + 4, w - 16, h * 0.28, h * 0.14); c.fill();
     return b[2];
   };
+  // an emoji in the text is drawn (../tycoon-icons.js), a little larger than the letters
+  var ICO = typeof window !== 'undefined' && window.TycoonIcons;
   A.text = function (c, s, x, y, size, fill, align, weight) {
     c.font = (weight || 700) + ' ' + size + 'px Fredoka,ui-rounded,system-ui,sans-serif';
+    var bits = ICO && ICO.split(String(s)), is = size * 1.3;
+    if (bits) {
+      var w = bits.map(function (b) { return b[1] ? is : c.measureText(b[0]).width; }), all = w.reduce(function (a, b) { return a + b; }, 0), at = align === 'left' ? x : align === 'right' ? x - all : x - all / 2;
+      bits.forEach(function (b, i) { if (b[1]) ICO.draw(c, b[0], at + is / 2, y - size * 0.06, is, INK); else A.text(c, b[0], at, y, size, fill, 'left', weight); at += w[i]; });
+      return;
+    }
     c.textAlign = align || 'center'; c.textBaseline = 'middle';
     c.lineJoin = 'round'; c.lineWidth = Math.max(3, size / 5); c.strokeStyle = INK; c.strokeText(s, x, y);
     c.fillStyle = fill || '#fff'; c.fillText(s, x, y);

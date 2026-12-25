@@ -20,65 +20,76 @@ aircraft, briefing, loadout: {bombs, rockets}, build(M, data), setup(M, cp, data
 shape as WWII: Frontline'; `sky` lays a mission's own changes over its mood, `aircraft: 'jet'` puts you in the
 Whistler, and `step` is an optional hook run every simulation step): 0 **Flight School** (training: catapult launch
 from the carrier Resolute, five ring gates on a course that bends back towards the ship, four target drones, a
-practice raft to bomb, land back aboard: drones and raft are put down near where the ship is by then, so the way
-home is never more than 1.5 km), 1 **Dawn Strike** (carrier strike: sink two destroyers of a flotilla steaming east,
-a cruiser for the bonus, fighters overhead; it does not wait for somebody who stays on the deck: the radio asks
-after 60 s and again after 150, and after four minutes the attack has gone in without you), 2 **Hold the Atoll**
-(base defence: scramble from Kestrel Field and break up three raids of level and dive bombers with escorts, which
-come in at 1,000 to 1,400 m because that is as high as a Kestrel can be by the time they are near: she needs about
-90 s from the runway to 1,000 m and 135 s to 1,900 m; on Recruit and Regular the first raid is three bombers from
-14.1 km out, on Veteran four from 12, which is 25 s less (`FIRST`, `RAIDS`), and Regular's fighters there have an
-aim of their own (`regular`), set so that a scripted pilot who aims like a person holds the field about eight tries
-in ten and mostly breaks up one raid or two; a scout circles the field first, and shot down in time he takes 40% off
-what the first raid costs; the last escort of each raid flies ahead of it to meet you (`sent`; on Regular one more
-than the escort in the third), so that the minute a raid takes to come is not empty; the base is lost under 35%
-integrity), 3 **Long Reach** (bomber escort: four of our Heron bombers go from Kestrel Field for the stores on Tern
-Rock; fighters come for them twice on the way in, the second time in two halves and sooner if the first lot is
-beaten early, and meet them head on on the way out, and flak waits over the target; fewer than two Herons bombing
-fails the strike, and so does reaching the end without having fired once since this start, "You left it to your
-wingmen.", with a word from Hale on the way), 4 **Fleet Shield** (fleet defence: torpedo bombers low from the east,
-dive bombers out of the clouds in the west, then both; between two attacks a scout goes round the ship, two and a
-half kilometres or so from you and as far as that allows over to the side the next attack comes from: shot down in
-time he takes 40% off what it costs, as in Hold the Atoll (`M.scout`, for both); keep the Resolute afloat; on
-Regular the last attack has one fighter more, each of them a little less good, set so that a scripted pilot who aims
-like a person wins between six and seven and a half tries in ten: 10 of 16), 5 **Fire on Kalder Reef** (base attack
-at sunset: fuel tanks, radar mast and heavy flak, fighters scrambling from the runway, a first sight of the enemy's
-Wraith jets, which look and leave, then home to land), 6 **Black Water** (night strike: find two blacked-out fleet
-tankers and their destroyers by moonlight and sink both; a burning tanker brings night fighters), 7 **Thunderhead**
-(escorting the jets: four unarmed Whistler jets are ferried to Kestrel Field under a line of thunderstorms, about
-three minutes of flying, through three attacks set by the clock, the last with Wraiths in it, and past one or two
-fighters waiting over the runway; an attack has one fighter less below Veteran; two of the four must land, then you
-do), 8 **The Narrows** (flown in the Whistler: up the fjord that cuts Skarn Island, under a 430 m radar ceiling, to
-destroy two radar masts; more than about 2.5 s above the ceiling wakes the guns on the rim, scrambles the Wraiths
-early and shows the order to stay under it as failed; then out past them, one of the Wraiths coming head on; the
-height on the dial is the height above the sea there, with the ceiling beside it, `M.ceil`), 9 **Last Light** (the
-finale, in the Whistler: clear the enemy carrier Hadrun's fighters ahead of six Herons, sink her before dark, land
-on the Resolute). A mission's `id` is what saves key on and never changes; `num` only orders the list (Fleet Shield
-and Kalder Reef moved from 3 and 4 to 4 and 5 when the campaign grew from five missions to ten). The script API is
-`M.obj/done/lose/isDone/when/after/say/checkpoint/fail/complete`; `M.ship()` and `M.structure()` spawn things that
-stay destroyed when a checkpoint is restored (each has a `uid`, and the checkpoint keeps the list of uids destroyed
-so far); `M.bandits({n, pos, toward, kind, tag, hunt, skill})` spawns a flight of enemy fighters or jets,
-`M.ward(list, title)` puts the aircraft you must keep alive on the HUD with a pip each, `M.alert` shows a mission's
-own warning (the radar ceiling), and a radio line said during `setup` is held and said when play begins
-(`M.opening`), so a film can come first; `M.behind(say)` is for a mission with something to escort: when what you
-escort has flown on without you and nobody is near, one of the fighters round it comes back to meet you,
-`M.lull(fit, rest, fn)` is the pause before the next attack (short if you are sound and have rounds, longer if not),
-`M.site` puts what you defend on the HUD (`{title, short, left(), floor, parts}`: how much is left of it, where it
-is lost, and a pip for each building), `plus: {text, ok}` is one more way to a bronze, `verdict()` gives the results
-screen its own closing words, and `again()` is where a mission begins after you failed it; three medal goals give
-gold, silver or bronze. To add a mission, copy one in `js/missions/`, give it the next `num`, add its `<script>`
-line to the loader list at the bottom of `index.html`, and give it a chapter in `js/story.js` and a film in
-`js/films.js`.
+practice raft to bomb, land back aboard: the rings are set out from the ship as she is at take-off (`GATES`), drones
+and raft near where she is by then, so the way home is never more than 1.5 km), 1 **Dawn Strike** (carrier strike:
+sink two destroyers of a flotilla steaming east, a cruiser for the bonus, fighters overhead; it does not wait for
+somebody who stays on the deck: the radio asks after 60 s and again after 150, and after four minutes the attack has
+gone in without you), 2 **Hold the Atoll** (base defence: scramble from Kestrel Field and break up three raids of
+level and dive bombers with escorts, which come in at 1,000 to 1,400 m because that is as high as a Kestrel can be
+by the time they are near: she needs about 90 s from the runway to 1,000 m and 135 s to 1,900 m; on Recruit and
+Regular the first raid is three bombers from 14.1 km out, on Veteran four from 12, which is 25 s less (`FIRST`,
+`RAIDS`), and Regular's fighters there have an aim of their own (`regular`), set so that a scripted pilot who aims
+like a person holds the field about eight tries in ten and mostly breaks up one raid or two; a scout circles the
+field first, and shot down in time he takes 40% off what the first raid costs; the last escort of each raid flies
+ahead of it to meet you (`sent`; on Regular one more than the escort in the third), so that the minute a raid takes
+to come is not empty; the base is lost under 35% integrity), 3 **Long Reach** (bomber escort: four of our Heron
+bombers go from Kestrel Field for the stores on Tern Rock; fighters come for them twice on the way in, the second
+time in two halves and sooner if the first lot is beaten early, and meet them head on on the way out, and flak waits
+over the target; fewer than two Herons bombing fails the strike, and so does reaching the end without having fired
+once since this start, "You left it to your wingmen.", with a word from Hale on the way; the results say how many of
+the four came home, and three are enough for the goal), 4 **Fleet Shield** (fleet defence: torpedo bombers low from
+the east, dive bombers out of the clouds in the west, then both; between two attacks a scout goes round the ship,
+two and a half kilometres or so from you and as far as that allows over to the side the next attack comes from: shot
+down in time he takes 40% off what it costs, as in Hold the Atoll (`M.scout`, for both); keep the Resolute afloat;
+on Regular the last attack has one fighter more, each of them a little less good, set so that a scripted pilot who
+aims like a person wins between six and seven and a half tries in ten: 10 of 16), 5 **Fire on Kalder Reef** (base
+attack at sunset: fuel tanks, radar mast and heavy flak, fighters scrambling from the runway, a first sight of the
+enemy's Wraith jets, which look and leave, then home to land), 6 **Black Water** (night strike: find two blacked-out
+fleet tankers and their destroyers by moonlight and sink both; a burning tanker brings night fighters), 7
+**Thunderhead** (escorting the jets: four unarmed Whistler jets are ferried to Kestrel Field under a line of
+thunderstorms, about three minutes of flying, through three attacks set by the clock, the last with Wraiths in it,
+and past one or two fighters waiting over the runway; an attack has one fighter less below Veteran; two of the four
+must land, then you do; the list says so from the start, each one lost is told with what that leaves, and more than
+2.6 km from them the screen says BACK TO THE JETS), 8 **The Narrows** (flown in the Whistler: up the fjord that cuts
+Skarn Island, under a 430 m radar ceiling, to destroy two radar masts; more than about 2.5 s above the ceiling wakes
+the guns on the rim, scrambles the Wraiths early and shows the order to stay under it as failed; a first pass that
+leaves a mast standing is followed on the radio by how to come round for the next, and from there on the failed
+screen's tip for flying into the ground is about that dive (`ridge` in `js/debrief.js`); then out past them, one of
+the Wraiths coming head on; the height on the dial is the height above the sea there, with the ceiling beside it,
+`M.ceil`), 9 **Last Light** (the finale, in the Whistler: clear the enemy carrier Hadrun's fighters ahead of six
+Herons, sink her before dark, land on the Resolute). A mission's `id` is what saves key on and never changes; `num`
+only orders the list (Fleet Shield and Kalder Reef moved from 3 and 4 to 4 and 5 when the campaign grew from five
+missions to ten). The script API is `M.obj/done/lose/isDone/when/after/say/checkpoint/fail/complete`; **PULL UP** on
+the screen is `P.pullUp()` in `js/flight.js`: the path a hand that starts 1.6 s from now and pulls with 60% of the
+wing would fly, against the sea and the land ahead (level, only a hillside in the way counts), so it comes early
+enough to be saved by it from a dive at 600 to 1,000 km/h among the mountains (`tests/play.js helper`); `M.ship()`
+and `M.structure()` spawn things that stay destroyed when a checkpoint is restored (each has a `uid`, and the
+checkpoint keeps the list of uids destroyed so far); `M.bandits({n, pos, toward, kind, tag, hunt, skill})` spawns a
+flight of enemy fighters or jets, `M.ward(list, title, need)` puts the aircraft you must keep alive on the HUD, each
+with what is left of it (on a phone a pip that empties; it blinks red while he is being hit) and under them how many
+it takes (`need`), `M.alert` shows a mission's own warning (the radar ceiling), and a radio line said during `setup`
+is held and said when play begins (`M.opening`), so a film can come first; `M.behind(say)` is for a mission with
+something to escort: when what you escort has flown on without you and nobody is near, one of the fighters round it
+comes back to meet you, `M.lull(fit, rest, fn)` is the pause before the next attack (short if you are sound and have
+rounds, longer if not), `M.site` puts what you defend on the HUD (`{title, short, left(), floor, parts}`: how much
+is left of it, where it is lost, and a pip for each building), `plus: {text, ok}` is one more way to a bronze,
+`verdict()` gives the results screen its own closing words, and `again()` is where a mission begins after you failed
+it; three medal goals give gold, silver or bronze. To add a mission, copy one in `js/missions/`, give it the next
+`num`, add its `<script>` line to the loader list at the bottom of `index.html`, and give it a chapter in
+`js/story.js` and a film in `js/films.js`.
 
 **Campaign** (the progression is WWII: Frontline'): one connected story. A mission opens when the one before it is
 done (`IW.unlocked` in `js/core.js`: Flight School and Dawn Strike are open from the start, a finished mission stays
 open, `?unlock` opens everything). The title screen shows the mission you are on with ten pips and one main button
 (Deploy, Continue from a checkpoint, or Flight plan once everything is flown; `IW.missions.pick()` chooses the
-checkpoint's mission, else the one last started if it is still to do, else the one after the furthest finished); the
-flight plan lists every mission as Done with its medal and your best score at the difficulty chosen, Next, Ready or
-Locked, with Scramble at the foot, and each of the three difficulty buttons says in one line what it changes; the
-results screen shows the score, the story's next paragraph and leads to the next briefing (after the finale, to the
-story).
+checkpoint's mission, else the one last started if it is still to do, else the one after the furthest finished), and
+under the pips one total: "17 of 30 medal goals" (bronze 1, silver 2, gold 3 for each mission's best medal, so
+nothing new is saved) with the name you go by, which rises with it from Cadet to Ace of the Kalder Sea (`RANKS`,
+`UI.goals()` in `js/menus.js`; words only: nothing is unlocked or sold by it), also on the results, which say when
+it changes. Back in a mission's orders goes to where you came from, the title or the flight plan; the flight plan
+lists every mission as Done with its medal and your best score at the difficulty chosen, Next, Ready or Locked, with
+Scramble at the foot, and each of the three difficulty buttons says in one line what it changes; the results screen
+shows the score, the story's next paragraph and leads to the next briefing (after the finale, to the story).
 
 **The end screens** (`js/debrief.js`): a failed mission says what brought you down (`IW.debrief.hit` keeps who hit
 you in the last 25 seconds: a fighter, a Wraith, a bomber's gunner, a ship's or a ground gun's flak or light guns;
@@ -106,7 +117,8 @@ keeps the best wave and score (500 a wave, 250 more if nothing touched the ship,
 **The story so far** (`js/story.js`: a prologue and, for each mission, a `before` and an `after` paragraph) shows
 the prologue, both paragraphs of every finished mission and the `before` of the current one; its **Reset the story**
 button takes two presses (the first lights it for four seconds) and erases progress, the films seen and the
-checkpoint, keeping settings and difficulty (`IW.resetStory`).
+checkpoint, keeping settings and difficulty (`IW.resetStory`). Launch, Watch the film and Restart leave the checkpoint
+you had alone: it goes when the mission is won, when that flight reaches one of its own, or with Reset the story.
 
 **Films** (`js/cine.js` plays them, `js/films.js` holds one per mission): a mission opens with a short film the
 first time it is started from its beginning, and again from the briefing's Watch the film button: a chart of the
@@ -116,8 +128,10 @@ mission's own world between two black bars with the narrator's lines under it, t
 own camera behind your aircraft, so play begins without a cut. During a film the world is alive but the mission's
 clock and script wait (`filmStep` in `js/main.js` steps aircraft, ships and effects but not `M.step`; under the
 chart nothing is stepped or drawn), and your aircraft holds its deck or flies itself straight and level (`P.hold` in
-`js/flight.js`). Skip with the Skip button, or with Space, Enter or Esc twice (the first press only lights the
-button). `?cine` plays the film on every start and `?nocine` never; under `?test` films are off unless `?cine` is
+`js/flight.js`). A film is about 14 seconds with one line a shot (owner's wish, December 2026: less story, and one key
+to skip it). **Skip** with the button, or one press of Space, Enter or Esc (not in the first half second): the film goes to
+one dark slide with the chart's heading, the chart's line and one more shot's line (the second shot, or the one the film's
+`say` names); the same press, or a few seconds, begins play. `tests/play.js skip` checks it. `?cine` plays the film on every start and `?nocine` never; under `?test` films are off unless `?cine` is
 given. A shot is data (`at`, `cam`, `look`, `fov`, `slug`, `cap`, `chart`, `toPlayer`; the comment at the top of
 `js/cine.js` describes each).
 
@@ -137,14 +151,20 @@ Settings can switch to direct (mouse moves the stick). With the mouse still for 
 move the aim instead of the stick (`steer()`), so the game can be flown from a keyboard. On a touch screen the stick
 **asks for a turn** (mode `turn`, `askTurn()`, `TUNING.touch`) and the same instructor flies it: sideways banks her
 that far and she comes round holding her height, past 85% of the way she turns as hard as a mouse can make her, down
-climbs and up dives (up to 45 and 60 degrees), and let go she is level on the heading she has reached. A thumb a
-little off the straight line still turns level. A dive goes the way the thumb points (`bankAsk`): nearly straight
-up, straight down with the wings level; further to the side she comes round while the nose goes down (`slant`, 3 to
-12 degrees a second), banked as far as that takes, which in the steepest is a little past upright on her side, and
-never on her back as the instructor's own way down would be. She flattens a dive out by herself over the sea and
-pulls up before a hillside, however the thumb is held; pushed right up (past `touch.deep`) she does it later, for a
-dive attack, but she always does it. The setting **Full stick control** (`settings.fullStick`, optional, off, shown
-on touch screens only) gives the plain stick back, for loops and rolls: there the sea is yours to miss.
+climbs and up dives (up to 45 and 60 degrees), and let go she is level on the heading she has reached. The stick is
+fine in the middle (`TC.curve` in `js/touch.js`: a quarter of the way is a tenth; further out as it was, or a
+turning dive would hardly turn), a small push counts for half with an enemy aircraft close in front (`P.thumb()`),
+and while the thumb is on it the nose is drawn a little to where the guns must point for the enemy aircraft nearest
+to it (`drawn()`, `touch.draw`, by Aim assist and the difficulty; 0 turns it off), but not when the thumb pushes away
+from him (`away`): on Recruit a scripted thumb then brings down 24 of 32 fighters in a minute each (none with the
+help off), and goes over from one enemy to the one beside him in 2 s, where the pull used to hold it for 4.6. A thumb
+a little off the straight line still turns level. A dive goes the way the thumb points (`bankAsk`): nearly straight up, straight down with the wings
+level; further to the side she comes round while the nose goes down (`slant`, 3 to 12 degrees a second), banked as
+far as that takes, which in the steepest is a little past upright on her side, and never on her back as the
+instructor's own way down would be. She flattens a dive out by herself over the sea and pulls up before a hillside,
+however the thumb is held; pushed right up (past `touch.deep`) she does it later, for a dive attack, but she always
+does it. The setting **Full stick control** (`settings.fullStick`, optional, off, shown on touch screens only) gives
+the plain stick back, for loops and rolls: there the sea is yours to miss.
 
 **Decks and runways** come from `IW.units.decks()` (a carrier's deck moves with the ship): touching down with the
 gear down, sinking slower than `crashVy`, wings within `crashRoll` and slower than `maxRel` over the deck is a
@@ -359,6 +379,10 @@ shadow under this mission's sun) and the sea's depth round its shore all read th
 you see. Trees are palms, broadleaf trees and a bush from the model files, instanced in 900 m chunks at a distance;
 round the camera every wooded spot gets a tree, thousands of them in one draw, each three flat cards cut from
 pictures of the same models, placed from a fixed 14 m grid so the same tree always stands in the same place.
+Rock (`iwRock` in the ground's shader) is laid on from above where it is flat and from the side where it is a cliff,
+only from the sides that show, with layers of uneven thickness that dip a little and moss on what faces up below a
+snow line. From above only, with evenly spaced layers, the mountains of The Narrows looked like sackcloth. It is
+looked up with `textureLod`: by gradients (`textureGrad`) the same picture took a third to a half longer to draw.
 
 **Weather** (`js/weather.js`): rain streaks that live on the graphics card, as hard as the weather map says under
 the camera, and lightning that lights the cloud from inside, forks to the sea about half the time, is followed by
@@ -388,31 +412,41 @@ your own aircraft (`edge()`, `taken()`), a wingman's name is left out where the 
 a thin line shows where the horizon is (`level()`). The radio line, the toast and the flashing warnings never lie
 over each other: each keeps its own place unless the one above reaches into it, and then sits just under it
 (`keepClear`, worked out when one of them changes, not every frame). A menu that goes on below its edge shows a
-"More below" button until you reach the end (`UI.see` in `js/menus.js`). The prompt (what to press now) runs along
-the bottom edge: between the two panels on a computer (`--pn`), in the strip under the controls on a phone, one
-line, never on your aircraft. On a touch screen the two panels fit between the throttle and the bomb button, moved
-over or squeezed on a narrow phone (`dash`). With a bomb or a rocket left and an enemy ship or building ahead within
-`cam.clear` (1,800 m), your own aircraft is drawn at `cam.faint` of its strength (`IW.art.seeThrough`:
-constant-alpha blending set just around its own draw calls, so nothing else is touched) so that the ring and the
-target show through it. What is drawn in gold (your objectives, the bomb ring, the rocket mark) has a dark edge
-(`inked`), so it reads against a sunset. What you defend has a panel of its own (`site()`, fed by `M.site`): how
-much is left, where it is lost and a pip a building; on a phone one line and a bar. Marks and fading words count by
-time, never by drawn frame (`frames` in the tests). An aircraft on its way home from a raid that is over (or called
-off, `quit`) gets no bracket and is never picked as your target (`fled`); it stays on the radar.
+"More below" button under its text until you reach the end (`UI.see` in `js/menus.js`). The prompt (what to press
+now) runs along the bottom edge: between the two panels on a computer (`--pn`), in the strip under the controls on a
+phone, one line, never on your aircraft. On a touch screen there is one small panel (`strip()`, placed by `dash()`:
+speed, height, rounds, airframe, wheels) between the throttle and the bomb button, and Bomb and Rkt carry the number
+left; your own aircraft stands further off and lower than on a computer (`cam.side`, `cam.tall`), so that what is
+ahead is in view; and a mark that would lie under the stick or a button is an arrow beside it (`pressed()`). With a
+bomb or a rocket left and an enemy ship or building ahead within `cam.clear` (1,800 m), your own aircraft is drawn
+at `cam.faint` of its strength (`IW.art.seeThrough`: constant-alpha blending set just around its own draw calls, so
+nothing else is touched) so that the ring and the target show through it. What is drawn in gold (your objectives,
+the bomb ring, the rocket mark) has a dark edge (`inked`), so it reads against a sunset. What you defend has a panel
+of its own (`site()`, fed by `M.site`): how much is left, where it is lost and a pip a building; on a phone one line
+and a bar. Marks and fading words count by time, never by drawn frame (`frames` in the tests). An aircraft on its
+way home from a raid that is over (or called off, `quit`) gets no bracket and is never picked as your target
+(`fled`); it stays on the radar.
 
 **Difficulty** is one table, `IW.TUNING.diff` (Recruit, Regular, Veteran), with what each number does beside it:
 enemy aim and turning, how many fighters attack you at once (`onYou`; the rest take wingmen or circle), what your
 rounds and your wingmen's do to a fighter, damage taken and aim help. On Regular enemy fighters also come for you
 before your wingmen (`seek`) and break away sooner with you on their tail (`react`); a mission can have its own
-numbers there (`regular`): Flight School, Dawn Strike and The Narrows keep the gentler `IW.GENTLE`. On Recruit and
-Regular the guns of all their fighters together take no more than a third of your full health in any four seconds
-(`ai.burst`, `ai.burstT`), so there is always time to turn away; flak, ships and tail gunners are not counted.
-Veteran has no such limit and is hard by a third fighter on you, wingmen who neither cover you nor leave you the
-finish, less aim help and more fighters late in some missions; its enemies aim, turn and hit only a little better
-than Regular's, with numbers of its own in most missions (`veteran`), set so that a scripted pilot wins about three
-in ten of its first tries (43 of 144 over the nine missions, 18 of 72 on the seeds it was tuned on and 25 of 72 on
-new ones; before, with aim 1.05 and damage 1.45, 6 of 144). Going by single missions means little: with eight tries
-each, one that wins 5 one time wins 1 the next. `IW.diff()` (`js/core.js`) is the row in force.
+numbers there (`regular`): Flight School, Dawn Strike, The Narrows and Last Light keep the gentler `IW.GENTLE` (Dawn
+Strike and Last Light with a little more damage taken), Thunderhead and Black Water have rows of their own, and Long
+Reach's Herons and Thunderhead's jets stand more below Veteran, and the masts of The Narrows fall sooner there, with
+shots close beside them counting (`hp`, `wide`; so do the mast and the heavy flak of Kalder Reef
+below Veteran: without it on Regular he was still flying after 25 minutes in 14 tries of 16).
+Measured with `tests/pilot.js`, first tries won on Regular of 16: Dawn Strike 13, Hold the Atoll 12, Long Reach 13,
+Fleet Shield 12, Kalder Reef 14 (in 15 minutes, the middle of them), Black Water 11 (22 of 32), Thunderhead 11, The Narrows 11 (22 of 32), Last Light
+10. On Recruit he wins 7 or 8 of 8 in each (Fleet Shield 21 of 24). Sixteen tries still swing by two or three either
+way. On Recruit and Regular the guns of all their fighters together take no more than a third of your full health in
+any four seconds (`ai.burst`, `ai.burstT`), so there is always time to turn away; flak, ships and tail gunners are
+not counted. Veteran has no such limit and is hard by a third fighter on you, wingmen who neither cover you nor
+leave you the finish, less aim help and more fighters late in some missions; its enemies aim, turn and hit only a
+little better than Regular's, with numbers of its own in most missions (`veteran`), set so that a scripted pilot
+wins about three in ten of its first tries (43 of 144 over the nine missions, 18 of 72 on the seeds it was tuned on
+and 25 of 72 on new ones; before, with aim 1.05 and damage 1.45, 6 of 144). Going by single missions means little:
+with eight tries each, one that wins 5 one time wins 1 the next. `IW.diff()` (`js/core.js`) is the row in force.
 
 **The finish is yours** on Recruit and Regular (`damage()` in `js/units.js`): nobody else's hits take an enemy
 aircraft below `ai.lame` of its health. It is `lame` then: out of the fight, slow, sinking and ignored by your side,
@@ -502,14 +536,14 @@ the terrain's own shader, so it takes the same light, hill shadow and haze as th
 the middle of a mission): the game always holds English. `lang.js` turns over whole texts on the page by itself;
 anything put together from parts or drawn on a canvas asks with `IW.t('... {n} ...', {n})` (`js/core.js`; `T` in
 `js/hud.js` and `js/menus.js`), and the parts of the HUD that do so are marked `data-noi18n`. Saves, ids and tests
-keep the English. A new or changed text needs its line in `js/es.js`, or the `spanish` test fails. Tests:
-`node e63334287a3deaa3/ironwing/tests/play.js` flies the game (landing, `deck`: the camera, the first prompts, the
-flaps and the speed panel at a launch, the mouse helper, `bombs`: a bomb lands where its ring was, on a moving ship
-too, `marks`: the words and distances at your targets, rockets, the keyboard, the target drones, going home, the
-finish, the fighters, pausing as a mission ends, `ground`: everything on the ground is drawn from 1,000 m, `low`:
-Low's light copies fit the models and keep the triangles down, `touch`: a phone is never told to press a key,
-`music`: when it plays, that off means off, and how loud it is, `laptop`: the letters on a computer's flying screen
-are large enough and clear of each other, and 25 km from everything the game says to return to the fight (`M.far` in
+keep the English. A new or changed text needs its line in `js/es.js`, or the `spanish` test fails. Tests: `node
+e63334287a3deaa3/ironwing/tests/play.js` flies the game (landing, `deck`: the camera, the first prompts, the flaps
+and the speed panel at a launch, the mouse helper, `bombs`: a bomb lands where its ring was, on a moving ship too,
+`marks`: the words and distances at your targets, rockets, the keyboard, the target drones, going home, the finish,
+the fighters, pausing as a mission ends, `ground`: everything on the ground is drawn from 1,000 m, `low`: Low's
+light copies fit the models and keep the triangles down, `touch`: a phone is never told to press a key, `music`:
+when it plays, that off means off, and how loud it is, `laptop`: the letters on a computer's flying screen are large
+enough and clear of each other, and 25 km from everything the game says to return to the fight (`M.far` in
 `js/mission.js`), `menus`: the title, Settings and Controls fit small screens, P resumes, damaged saves and a
 graphics reset do no harm, `layout`: nothing overlapping or off the screen on a phone at eight sizes in both
 languages, `spanish`: every text has its Spanish and every screen, film chart, HUD state and message shows only
@@ -529,24 +563,27 @@ sea, and Full stick control, `homing`: when auto-land takes over with fighters b
 does not, `words`: after an attack, on the way home and in the medals it says what really happened, `late`: Dawn
 Strike is lost if nobody leaves the deck, `quiet`: how long nobody is near in six missions, flown by a plain hand,
 `sight`: the arrows clear of every panel, the words 4.5 to 1 on pure white, the height in The Narrows and the
-horizon inside a cloud, `taps`: everything that opens on a phone, by real taps, and the thing that shuts it in view;
-one part by name), `node e63334287a3deaa3/ironwing/tests/parked.js` (every mission on all three difficulties with
-nothing pressed, also from every checkpoint, from the air as after a failure, circling over the two without firing,
-and the daily sorties of nine days: none may win itself; run it after any change to raids, guns or wingmen) and
-`node e63334287a3deaa3/ironwing/tests/locker.mjs` (needs Playwright; it serves the repo itself, checks every look on
-both aircraft, and fails if those two disagree).
+horizon inside a cloud, `taps`: everything that opens on a phone, by real taps, and the thing that shuts it in view,
+`phone`: the view, the marks and the finer stick by touch, `total`: the medals' total, Back, and what the escorts
+and their results say; one part by name), `node e63334287a3deaa3/ironwing/tests/pilot.js` (no check but a measure of
+how hard the missions are: a scripted pilot who sees late, aims badly and obeys the radio flies each one several
+times; what he wins on Regular stands with `IW.TUNING.diff`), `node e63334287a3deaa3/ironwing/tests/parked.js`
+(every mission on all three difficulties with nothing pressed, also from every checkpoint, from the air as after a
+failure, circling over the two without firing, and the daily sorties of nine days: none may win itself; run it after
+any change to raids, guns or wingmen) and `node e63334287a3deaa3/ironwing/tests/locker.mjs` (needs Playwright; it
+serves the repo itself, checks every look on both aircraft, and fails if those two disagree).
 
 **Test hooks:** `?test` exposes `window.__IW__` (`start(id, cp)`, `pauseLoop(on)`, `step(n)`, `render`,
-`press(action, on)`, `stick`, `aim`, `teleport`, `god`, `kill(tag)` for enemies, `snapshot`, `info`, and
-`film: {step(n), render(dt), shot()}` to play a film by hand), and under it `IW.persist()` does nothing, so a test
-never writes the save; `?q=0|1|2` forces a quality, `?unlock` opens every mission, `?m=<id>` makes the title offer
-that mission, `?cine` and `?nocine` force the films on or off, `?standin` uses the code-built models and `?noclouds`
+`press(action, on)`, `stick`, `aim`, `teleport`, `god`, `kill(tag)` for enemies, `snapshot`, `info`, and `film:
+{step(n), render(dt), shot()}` to play a film by hand), and under it `IW.persist()` does nothing, so a test never
+writes the save; `?q=0|1|2` forces a quality, `?unlock` opens every mission, `?m=<id>` makes the title offer that
+mission, `?cine` and `?nocine` force the films on or off, `?standin` uses the code-built models and `?noclouds`
 drops the cloud layer. On touch screens the page adds `touch` to `body`; the stick, throttle bar and buttons are in
 `js/touch.js` (with Full stick control a thumb at the middle of the stick, or off it, levels the wings, and with
 nobody pulling she eases out of a dive by herself), played sideways (an upright phone gets a "turn your phone" card
 that pauses the flight). "Play upright anyway" on that card has a layout of its own: the `(orientation:portrait)`
 block in the page's styles places the buttons, `keepClear()` in `js/hud.js` stacks the words under the objectives
-and the radar, `dash()` puts the panels between the buttons, and the camera looks 7 degrees lower so the aircraft
+and the radar, `dash()` puts the panel between the buttons, and the camera looks 7 degrees lower so the aircraft
 stays clear of them. The radio line, messages and warnings never lie on the gun sight where it rests in level flight
 (0.51 of the way down sideways, 0.41 upright). Upright, what doesn't fit above it goes on just below (`past()` in
 `js/hud.js`); sideways, the message makes way for the warnings and then DAMAGED does, which the airframe bar shows
@@ -558,3 +595,11 @@ part of the aircraft. The "turn your phone" card is up during flight only. A lin
 `IW.byTouch('... (G)', '... tap Gear ...')`, and whatever shows it asks `IW.words(line)`; on the page, `.nt` shows
 only with keys and a mouse and `.ot` only by touch (Controls has a list for each). There is no blood: aircraft are
 shot down and ships sunk, and their crews are gone from the model the moment that happens.
+
+**Phones and interruptions (24 December 2026).** Sound comes back at the next touch whatever the phone calls the pause (an
+iPhone says `interrupted` after a call). Pause lets go of both thumbs (`IW.touchUI.reset()`), and the throttle lets go when
+the phone takes a touch away. When the graphics are lost the mission waits, Resume is off until they are back (`W.lost`),
+and the message has a Reload button. The radar's place is worked out from where the Pause button really is (`pauseX`), so a
+notch moves both. No text on the canvas goes under 11 px. On Low by touch the canvas is drawn at 1.5 with no blurred
+shadows. The daily flight's clock cannot fail it after it is won. How to brake is said by touch too: pull the throttle bar
+all the way down. `tests/play.js away` checks this.

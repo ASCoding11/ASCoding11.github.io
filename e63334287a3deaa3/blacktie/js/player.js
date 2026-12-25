@@ -652,7 +652,7 @@
   var _td = new T.Vector3();
   function startTakedown(p, g) {
     setState(p, 'takedown');
-    p.takedown = { g: g };
+    p.takedown = { g: g }; p.tdTarget = null;   // (or its button and prompt stay up while it plays)
     p.yaw = g.yaw; p.tdFrom = p.pos.clone(); p.tdFwd = fwdOf(g.yaw);
     // the clip says how far behind him the agent stands as it goes (he steps back to lay him down): less far with a wall there
     p.tdPath = RP.Anim.clips.takedown.path; p.tdBack = 0.6;
@@ -841,7 +841,7 @@
     // soft lock: turn to the nearest enemy in front, and step in so that the blow lands. He closes whatever is left beyond
     // arm's length (up to 2 m) while the arm comes round, and the blow waits for the step rather than hit the air
     // (towards whoever the stick is pushed at, or, standing, whoever you look at; with nobody there, straight ahead)
-    var pushed = Math.hypot(I.move.x, I.move.y) > 0.3 && !p.aiming, way = pushed ? (wishDir(_v), Math.atan2(_v.x, _v.z)) : camYaw(), stand = move === 'kick' ? 1.05 : d.unarmed || withGun ? 0.82 : Math.max(0.85, reach * 0.7);
+    var pushed = Math.hypot(I.move.x, I.move.y) > 0.3 && !p.aiming, way = pushed ? (wishDir(_v), Math.atan2(_v.x, _v.z)) : camYaw(), stand = move === 'kick' ? 1.05 : d.unarmed ? 0.76 : withGun ? 0.82 : Math.max(0.85, reach * 0.7);
     var ctr = p.countered && p.counterT > 0 && p.slip && p.slip.alive && !p.slip.down ? p.slip : null;
     var tgt = move === 'stomp' ? down : ctr && ctr.pos.distanceTo(p.pos) < stand + 3 ? ctr : foeFor(p, stand + 2, way, 1.9), gap = tgt ? Math.hypot(tgt.pos.x - p.pos.x, tgt.pos.z - p.pos.z) - stand : 9;
     if (tgt && gap > 0 && md.hit) speed = Math.max(speed * 0.5, Math.min(speed, md.hit[0] / (gap / 8.5)));
@@ -864,19 +864,19 @@
   }
   function stepMelee(p, dt) {
     var m = p.melee; m.t += dt * m.speed;
-    var hw = m.def.hit;
+    var hw = m.def.hit, at = hw && RP.Chars.contactT(m.def);   // at: when the fist is on him
     // where the blow should land: the victim's head for punches (chest for a body shot), tracked while it flies
     if (m.tgt && m.tgt.actor && (m.move === 'stomp' || !m.tgt.actor.rag)) { p.actor.strikeAt = (p.actor.strikeAt || new T.Vector3()); (m.move === 'hook' || m.move === 'kick' || m.move === 'stab' || m.move === 'stomp' ? m.tgt.actor.chest(p.actor.strikeAt) : m.tgt.actor.head(p.actor.strikeAt)); }
     else p.actor.strikeAt = null;
-    if (hw && m.t < hw[0] && p.state === 'move') {
-      var g = m.tgt, left = (hw[0] - m.t) / m.speed;
+    if (hw && m.t < at && p.state === 'move') {
+      var g = m.tgt, left = (at - m.t) / m.speed;
       if (g && g.alive) {   // the step in, after him if he moves
         var gx = g.pos.x - p.pos.x, gz = g.pos.z - p.pos.z, gd = Math.hypot(gx, gz) || 1, far = gd - m.stand; m.face = Math.atan2(gx, gz);
         if (far > 0.01) { var v = Math.min(9, far / Math.max(left, dt)); W.move(p.pos, gx / gd * v * dt, gz / gd * v * dt, p.radius, 1.7); }
       } else if (m.move === 'runPunch') W.move(p.pos, Math.sin(p.yaw) * 5 * dt, Math.cos(p.yaw) * 5 * dt, p.radius, 1.7);
       m.turn = Math.max(9, Math.abs(M.wrap(m.face - p.yaw)) / Math.max(dt, left * 0.6));   // round to him before it lands, however far round he is
     }
-    if (hw && !m.hit && m.t >= hw[0] && m.t <= hw[1] + 0.02) {
+    if (hw && !m.hit && m.t >= at && m.t <= hw[1] + 0.02) {
       var bonus = p.counterT > 0 && p.countered ? 2 : 1;
       var e = RP.Combat.melee(p, m.reach, 100, m.dmg * bonus, { knock: m.knock * bonus, blade: m.blade, quiet: m.weapon.quiet, weapon: m.weapon });
       if (e) {
@@ -1096,6 +1096,7 @@
       sprint: p.sprinting ? 1 : 0, turnRate: p.turnRate || 0, accel: p.accel || 0 });
     // aim offsets: pitch from the camera, yaw from the gap between body and crosshair
     if (aimingPose || fighting) a.setAim(RP.Cam.pitch + (p.recoilP || 0) * 0.5, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -0.9, 0.9) * (aimingPose ? 1 : 0.3));
+    else if (RP.Cine.on) a.setAim(0, p.gaze || 0);   // (a film says where to look)
     else a.setAim(RP.Cam.pitch * 0.35, M.clamp(M.wrap(RP.Cam.yaw - p.yaw), -1, 1) * 0.35);   // head follows the camera a little
     a.update(dt);
     if (p.cover && p.state === 'cover' && (cb > 0 || p._covOff > 0.002)) coverClear(p, a); else p._covMax = null;

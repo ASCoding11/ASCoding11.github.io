@@ -41,3 +41,374 @@ Blinky
 Kiki
 Strega Nona
 Grendel
+
+[add]
+Xenomorph|alien
+Predator
+Pennywise|it
+Chucky
+Freddy Krueger
+Jason Voorhees
+Pinhead
+Samara Morgan|samara
+Kayako
+Toshio
+Annabelle
+Valak|the nun
+Bughuul
+The Babadook|babadook
+Pale Man
+Slender Man|slenderman
+Siren Head
+Cartoon Cat
+The Rake
+The Wolf Man|wolfman|larry talbot
+Swamp Thing
+Man-Thing|man thing
+Hulk
+Abomination
+Venom
+Carnage
+Doomsday
+Clayface
+Killer Croc
+Solomon Grundy
+Imhotep
+Cloverfield monster|clover
+Graboid
+Shai-Hulud|shai hulud
+Jaws
+B.O.B.|bob the blob
+The Missing Link
+Insectosaurus
+Ginormica
+Dr. Cockroach|doctor cockroach
+Henry J. Waternoose|waternoose
+George Sanderson
+Needleman and Smitty
+Terri and Terry
+Don Carlton
+Johnny Worthington
+Carol|carol wild thing
+KW
+Shrek
+Fiona
+Ludo
+Sweetums
+Uncle Deadly
+Stripe
+Critters
+Mini-Pufts|mini pufts
+Eleanor Twitty|library ghost
+Samhain
+Kitty
+Thomas Thorne
+Pat Butcher
+Lady Fanny Button
+Humphrey
+Hetty
+Isaac Higgintoot|isaac
+Thorfinn
+Trevor
+Flower
+Sasappis
+Alberta
+Big Boo
+Lady Bow|bow
+Boolossus
+Chauncey
+Bogmire
+Polterpup
+Hellen Gravely
+Poe
+ReDead|redead
+Ganon
+Moblin
+Lynel
+Zombie
+Skeleton
+Witch
+Blaze
+Guardian
+Piglin
+Hoglin
+Vex
+Evoker
+Ravager
+Shulker
+Slime
+Magma Cube
+Drowned
+Husk
+Stray
+Creaking
+Vampire
+Ghoul
+Goblin
+Troll
+Ogre
+Wraith
+Poltergeist
+Specter|spectre
+Lich
+Sea serpent
+Dragon
+Wendigo
+Kappa
+Oni
+Golem
+Gargoyle
+Harpy
+Siren
+Duskull
+Dusknoir
+Shuppet
+Drifloon
+Drifblim
+Mismagius
+Spiritomb
+Rotom
+Froslass
+Giratina
+Litwick
+Lampent
+Chandelure
+Yamask
+Cofagrigus
+Golett
+Golurk
+Phantump
+Trevenant
+Pumpkaboo
+Gourgeist
+Aegislash
+Sandygast
+Palossand
+Dhelmise
+Marshadow
+Lunala
+Sinistea
+Polteageist
+Dreepy
+Dragapult
+Cursola
+Runerigus
+Spectrier
+Houndstone
+Gholdengo
+Ceruledge
+Flutter Mane
+Sableye
+Bayonetta
+Mother Gothel
+The Witch (Into the Woods)|witch from into the woods
+Witchiepoo|witchypoo
+Granny Weatherwax
+Tiffany Aching
+Magrat Garlick
+Dolores Umbridge|umbridge
+Rita Skeeter
+Sybill Trelawney|trelawney
+Pomona Sprout
+Madam Hooch
+Poppy Pomfrey
+Fleur Delacour
+Cho Chang
+Nymphadora Tonks|tonks
+Narcissa Malfoy
+Lily Potter
+Helga Hufflepuff
+Rowena Ravenclaw
+Boggart
+Grindylow
+Inferi|inferius
+Hungarian Horntail
+Remus Lupin|lupin
+Fenrir Greyback
+Queen Grimhilde
+Aggie Cromwell
+Marnie Piper
+Kalabar
+Sally Owens
+Gillian Owens
+Nancy Downs
+Hilda Spellman
+Zelda Spellman
+Akko Kagari
+Diana Cavendish
+Frida
+Morgana
+Morgause
+Nimue
+Sycorax
+Weird Sisters|three witches
+Medea
+Witch of Endor
+Yennefer
+Triss Merigold
+Witch-king of Angmar|witch king
+Leshen
+Striga
+Stretch
+Stinkie
+Fatso
+Ghostly Trio
+Emily|corpse bride
+Sam Wheat
+Grady twins
+Delbert Grady
+Lipstick-Face Demon|lipstick face demon
+Bathsheba
+The Crooked Man|crooked man
+Paimon
+Murray
+Griffin
+Wanda
+Dennis
+Ghost Clown
+Snow Ghost
+Redbeard's ghost|ghost of redbeard
+Sarah Ravencroft
+Witch Doctor
+Pyramid Head
+Nemesis
+Mr. X|mr x|tyrant
+Lady Dimitrescu
+Licker
+Chica
+Bonnie
+Springtrap
+Golden Freddy
+Circus Baby
+Ballora
+Kissy Missy
+Mommy Long Legs
+CatNap|catnap
+Boxy Boo
+Bendy
+Seek
+Figure
+Rush
+Flood
+Cacodemon
+Cyberdemon
+Imp
+Revenant
+Death
+Alucard
+Smaug
+Barrow-wight|barrow wight
+Curly the Skeleton
+Gruffalo's Child|gruffalos child
+Zoe
+Rosita
+Frazzle
+Two-Headed Monster
+Whisper
+Jibanyan
+Kitaro
+Totoro
+Radish Spirit
+Morbius
+Werewolf by Night
+Enchantress
+Hellboy
+Abe Sapien
+Skulker
+Technus
+Desiree
+Johnny 13
+Youngblood
+Spectra
+Walker
+Pariah Dark
+Dark Danny
+Klemper
+Lunch Lady Ghost|lunch lady
+Bill Cipher
+Gobblewonker
+Multi-Bear
+The Beast
+Ghostfreak
+Grim
+The Woman in Black|woman in black
+Bloody Mary
+Peter Quint
+Miss Jessel
+Bent-Neck Lady|bent neck lady
+Lady in the Lake
+Angel
+Drusilla
+The Gentlemen
+The Master
+Bill Compton
+Eric Northman
+Lestat
+Louis de Pointe du Lac
+Carmilla
+Blacula
+Count Duckula
+Vampirella
+Selene
+Nandor
+Laszlo
+Nadja
+Colin Robinson
+Viago
+Vladislav
+Petyr
+Scott Howard|teen wolf
+Scott McCall
+Sea Witch
+Bunnicula
+Morticia
+Ghost Rider
+Ghostface
+Leprechaun
+Pumpkinhead
+Shedinja
+Frillish
+Jellicent
+Hoopa
+Blacephalon
+Decidueye
+Greavard
+Bramblin
+Brambleghast
+Gimmighoul
+Poltchageist
+Sinistcha
+Annihilape
+Skeledirge
+Drakloak
+Basculegion
+Honedge
+Doublade
+Pecharunt
+Gigan
+Hedorah
+Biollante
+Destoroyah
+Megalon
+Kumonga
+Anguirus
+Titanosaurus
+Battra
+Skullcrawler
+Knifehead
+Otachi
+Leatherback
+Rathalos
+Beholder
+Owlbear
+Tarrasque
+Gelatinous cube
+Mimic
+Displacer beast
+Fenrir
+Jormungandr
+Behemoth
+Leviathan
+Wampa
+Rancor
+Sarlacc

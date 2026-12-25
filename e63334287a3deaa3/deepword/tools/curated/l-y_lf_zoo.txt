@@ -52,3 +52,811 @@ Red panda
 Meerkat
 Komodo dragon
 Tapir
+
+[drop]
+javan tiger
+bali tiger
+caspian tiger
+formosan clouded leopard
+dinofelis
+machairodus
+megantereon
+xenosmilus
+metailurus
+proailurus
+pseudaelurus
+dinofelis barlowi
+miracinonyx inexpectatus
+nimravides
+rhizosmilodon
+dinobastis
+adelphailurus
+stenailurus
+pontosmilus
+yoshi
+tchadailurus
+taowu
+hemimachairodus
+longchuansmilus
+diamantofelis
+namafelis
+sivaelurus
+hyperailurictis
+katifelis
+leptofelis
+pristifelis
+lynx thomasi
+felis rexroadensis
+leopardus vorohuensis
+machairodus aphanistus
+amphimachairodus giganteus
+megantereon cultridens
+megantereon whitei
+xenosmilus hodsonae
+machairodus horribilis
+amphimachairodus coloradensis
+amphimachairodus kabir
+homotherium venezuelensis
+dinofelis cristata
+panthera balamoides
+panthera principialis
+panthera crassidens
+machairodontinae
+panthera tigris sondaica
+panthera tigris virgata
+panthera tigris balica
+neofelis nebulosa brachyura
+jamaican monkey
+large sloth lemur
+ardipithecus
+gigantopithecus
+proconsul
+archaeoindris
+palaeopropithecus
+archaeolemur
+pachylemur
+mesopropithecus
+aegyptopithecus
+dryopithecus
+sivapithecus
+oreopithecus
+pierolapithecus
+ouranopithecus
+kenyapithecus
+chororapithecus
+sahelanthropus
+orrorin
+paranthropus boisei
+paranthropus robustus
+paranthropus aethiopicus
+australopithecus africanus
+australopithecus sediba
+australopithecus anamensis
+australopithecus garhi
+australopithecus bahrelghazali
+australopithecus deyiremeda
+notharctus
+adapis
+plesiadapis
+purgatorius
+archicebus
+teilhardina
+eosimias
+apidium
+parapithecus
+propliopithecus
+victoriapithecus
+mesopithecus
+theropithecus oswaldi
+dinopithecus
+paradolichopithecus
+protopithecus
+branisella
+homunculus
+pliopithecus
+griphopithecus
+morotopithecus
+afropithecus
+equatorius
+nacholapithecus
+ekembo
+rukwapithecus
+lufengpithecus
+khoratpithecus
+graecopithecus
+yuanmoupithecus
+saadanius
+necrolemur
+microchoerus
+smilodectes
+cantius
+omomys
+altiatlasius
+biretia
+catopithecus
+oligopithecus
+carpolestes
+ignacius
+dryomomys
+godinotia
+europolemur
+afrotarsius
+xenopithecus
+limnopithecus
+micropithecus
+kamoyapithecus
+proconsul africanus
+heliopithecus
+hispanopithecus
+ardipithecus kadabba
+meganthropus
+zinjanthropus
+plesianthropus
+leptadapis
+cercamonius
+pronycticebus
+protoadapis
+caenopithecus
+anchomomys
+djebelemur
+azibius
+afradapis
+aframonius
+wadilemur
+saharagalago
+karanisia
+plesiopithecus
+mioeuoticus
+progalago
+komba
+nycticeboides
+sivaladapis
+indraloris
+hoanghonius
+rencunius
+guangxilemur
+pelycodus
+copelemur
+hesperolemur
+marcgodinotius
+asiadapis
+ekgmowechashala
+rooneyia
+hemiacodon
+uintanius
+absarokius
+anemorhysis
+trogolemur
+macrotarsius
+ourayia
+pseudoloris
+nannopithex
+pondaungia
+siamopithecus
+bahinia
+phenacopithecus
+ganlea
+myanmarpithecus
+afrasia
+algeripithecus
+proteopithecus
+arsinoea
+qatrania
+serapia
+talahpithecus
+perupithecus
+ucayalipithecus
+dolichocebus
+tremacebus
+chilecebus
+soriacebus
+carlocebus
+neosaimiri
+mohanamico
+paralouatta
+insulacebus
+lagonimico
+killikaike
+nuciruptor
+acrecebus
+solimoea
+nsungwepithecus
+mabokopithecus
+nyanzapithecus
+rangwapithecus
+turkanapithecus
+kalepithecus
+lomorupithecus
+krishnapithecus
+dionysopithecus
+platodontopithecus
+barberapithecus
+pliobates
+prohylobates
+noropithecus
+zaltanpithecus
+microcolobus
+cercopithecoides
+libypithecus
+rhinocolobus
+paracolobus
+kuseracolobus
+dolichopithecus
+parapresbytis
+procynocephalus
+gorgopithecus
+parapapio
+pliopapio
+soromandrillus
+procercocebus
+indopithecus
+bodvapithecus
+praeanthropus
+altanius
+adapoides
+agerinia
+periconodon
+micromomys
+paromomys
+phenacolemur
+picrodus
+saxonella
+chiromyoides
+nannodectes
+pronothodectes
+torrejonia
+palaechthon
+elphidotarsius
+carpodaptes
+chronolestes
+navajovius
+microsyops
+niptomomys
+uintasorex
+anaptomorphus
+utahia
+stockia
+tatmanius
+ugandapithecus
+kapi
+bunopithecus
+junzi
+buronius
+chipetaia
+walshina
+microadapis
+mescalerolemur
+phileosimias
+anthrasimias
+tinimomys
+acidomomys
+arctotherium
+arctodus
+agriotherium
+indarctos
+ursavus
+plionarctos
+kretzoiarctos
+ailuropoda baconi
+agriarctos
+huracan
+protursus
+aurorarctos
+parictis
+lesser bilby
+toolache wallaby
+desert rat kangaroo
+thylacine
+broad faced potoroo
+desert bandicoot
+southern pig footed bandicoot
+crescent nail tail wallaby
+lake mackay hare wallaby
+eastern hare wallaby
+red bellied gracile opossum
+nullarbor dwarf bettong
+northern pig footed bandicoot
+zygomaturus
+palorchestes
+phascolonus
+ramsayia
+warendja
+euowenia
+euryzygoma
+neohelos
+silvabestius
+hulitherium
+maokopia
+kolopsis
+nototherium
+priscileo
+microleo
+lekaneleo
+nambaroo
+ganguroo
+hadronomas
+troposodon
+bohra
+congruus
+nimbacinus
+badjcinus
+ngamalacinus
+wabulacinus
+mutpuracinus
+djarthia
+malleodectes
+thylacinus
+chaeropus
+heudes pig
+elasmotherium
+pyrenean ibex
+bluebuck
+western black rhinoceros
+schomburgks deer
+quagga
+saudi gazelle
+madagascan dwarf hippopotamus
+bubal hartebeest
+queen of shebas gazelle
+roberts lechwe
+kenya oribi
+paraceratherium
+eohippus
+brontotherium
+macrauchenia
+toxodon
+sivatherium
+megaloceros giganteus
+hipparion
+merychippus
+mesohippus
+miohippus
+pliohippus
+equus scotti
+coelodonta
+moropus
+andrewsarchus
+archaeotherium
+synthetoceras
+protoceras
+cranioceras
+stephanorhinus
+teleoceras
+aceratherium
+hyracodon
+metamynodon
+arsinoitherium
+uintatherium
+embolotherium
+bison latifrons
+bison antiquus
+camelops
+titanotylopus
+aepycamelus
+procamelus
+hemiauchenia
+palaeolama
+libralces
+eucladoceros
+candiacervus
+myotragus
+bubalus murrensis
+pelorovis
+syncerus antiquus
+megalotragus
+rusingoryx
+dinohippus
+hippidion
+bison priscus
+samotherium
+palaeotragus
+climacoceras
+bohlinia
+giraffokeryx
+shansitherium
+entelodon
+amynodon
+thoatherium
+diadiaphorus
+astrapotherium
+pyrotherium
+homalodotherium
+syndyoceras
+kyptoceras
+leptomeryx
+hypertragulus
+agriochoerus
+promerycochoerus
+poebrotherium
+megacamelus
+gigantocamelus
+paracamelus
+ramoceros
+merycodus
+capromeryx
+hayoceros
+stockoceros
+tetrameryx
+ilingoceros
+soergelia
+bison occidentalis
+platygonus
+mylohyus
+kubanochoerus
+listriodon
+hippopotamus antiquus
+hippopotamus gorgops
+hoplitomeryx
+leptobos
+bos acutifrons
+eotragus
+protragocerus
+pachyportax
+tragoportax
+miotragocerus
+gazella borbonica
+antidorcas recki
+equus stenonis
+equus ovodovi
+equus lambei
+equus conversidens
+hippidion saldiasi
+notohippus
+litopterna
+notoungulata
+phenacodus
+hyopsodus
+golden toad
+tree snail
+pinta island tortoise
+gigarcanum
+floreana giant tortoise
+round island burrowing boa
+saddle backed mauritius giant tortoise
+rodrigues giant day gecko
+domed rodrigues giant tortoise
+reunion giant tortoise
+saddle backed rodrigues giant tortoise
+domed mauritius giant tortoise
+seychelles black terrapin
+great auk
+kairuku
+kumimanu
+anthropornis
+palaeeudyptes
+icadyptes
+inkayacu
+pachydyptes
+huia
+laughing owl
+piopio
+new zealand quail
+tristan moorhen
+amsterdam wigeon
+auckland island merganser
+chatham island rail
+dieffenbachs rail
+hawkinss rail
+chatham island bellbird
+bush wren
+lyalls wren
+north island piopio
+south island piopio
+new zealand bittern
+finschs duck
+north island takahe
+south island snipe
+north island snipe
+waimanu
+palaeospheniscus
+paraptenodytes
+platydyptes
+perudyptes
+archaeospheniscus
+delphinornis
+marambiornis
+mesetaornis
+kupoupou
+sequiwaimanu
+muriwaimanu
+marplesornis
+madrynornis
+eretiscus
+duntroonornis
+tereingaornis
+nucleornis
+inguza
+anthropodyptes
+pseudaptenodytes
+tonniornis
+wimanornis
+aprosdokitos
+pakudyptes
+dodo
+kangaroo island emu
+rodrigues solitaire
+wake island rail
+laysan rail
+hawaiian rail
+red rail
+rodrigues rail
+ascension crake
+white swamphen
+atitlan grebe
+gastornis
+dromornis
+bullockornis
+hesperornis
+sylviornis
+mancalla
+chendytes
+bar winged rail
+mullerornis
+dinornis
+pachyornis
+anomalopteryx
+megalapteryx
+brontornis
+paraphysornis
+andalgalornis
+devincenzia
+mesembriornis
+psilopterus
+patagornis
+llallawavis
+physornis
+bathornis
+ilbandornis
+barawertornis
+gargantuavis
+garganornis
+thambetochen
+shiriyanetta
+annakacygna
+plotopterum
+copepteryx
+tonsala
+hokkaidornis
+phocavis
+klallamornis
+olympidytes
+miomancalla
+praemancalla
+baptornis
+parahesperornis
+canadaga
+asiahesperornis
+fumicollis
+patagopteryx
+remiornis
+eremopezus
+diogenornis
+emuarius
+pachystruthio
+opisthodactylus
+heterorhea
+reunion rail
+tahiti rail
+kosrae crake
+marquesas swamphen
+saint helena hoopoe
+reunion ibis
+spectacled cormorant
+rodrigues night heron
+mauritius night heron
+reunion night heron
+bermuda night heron
+cuban macaw
+paradise parrot
+broad billed parrot
+mascarene parrot
+rodrigues parrot
+guadeloupe amazon
+martinique amazon
+oceanic eclectus parrot
+bermuda saw whet owl
+american cheetah
+giant cheetah
+european jaguar
+mosbach lion
+beringian cave lion
+longdan tiger
+ngandong tiger
+dinofelis piveteaui
+ischyrosmilus
+adeilosmilus
+puma pumoides
+dinofelis diastemata
+panthera tigris soloensis
+panthera tigris acutidens
+panthera tigris trinilensis
+hadropithecus
+babakotia
+ramapithecus
+nakalipithecus
+kenyanthropus
+lucy
+taung child
+darwinius
+caipora
+epipliopithecus
+danuvius
+rudapithecus
+ankarapithecus
+anoiapithecus
+samburupithecus
+shoshonius
+tetonius
+mahgarita
+dendropithecus
+simiolus
+otavipithecus
+toumai
+little foot
+turkana boy
+selam
+washakius
+steinius
+arapahovius
+chumashius
+dyseolemur
+vectipithex
+xanthorhysis
+amphipithecus
+moeripithecus
+stirtonia
+cebupithecia
+antillothrix
+cartelles
+laccopithecus
+anapithecus
+plesiopliopithecus
+crouzelia
+udabnopithecus
+donrussellia
+plesiolestes
+loveina
+strigorhysis
+jemezius
+mytonius
+pseudotetonius
+alophia
+penghu man
+atlanthropus
+nesher ramla homo
+xuchang man
+hualongdong people
+yaquius
+sphacorhysis
+platychoerops
+picromomys
+karabo
+neo the hominin
+millennium man
+deningers bear
+auvergne bear
+florida cave bear
+etruscan bear
+lesser short faced bear
+small cave bear
+gamssulzen cave bear
+kudaro cave bear
+tyrant polar bear
+gran dolina bear
+pygmy giant panda
+ailurarctos
+protarctos
+ballusia
+miomaci
+entelodont
+yukon horse
+chalicothere
+shrub ox
+helmeted muskox
+stag moose
+megatapirus
+sardinian deer
+schomburgk deer
+steppe wisent
+giant long horned bison
+oreodont
+cretan dwarf hippo
+cyprus dwarf hippo
+sardinian dwarf deer
+hipparion mediterraneum
+haringtonhippus
+condylarth
+waitaha penguin
+chatham penguin
+moa
+giant moa
+haasts eagle
+adzebill
+snares fernbird
+chatham island fernbird
+chatham island merganser
+chatham duck
+chatham island kaka
+chatham coot
+chatham raven
+long billed wren
+stout legged wren
+new zealand raven
+eyless harrier
+new zealand owlet nightjar
+south island goose
+north island goose
+new zealand musk duck
+crossvallia
+petradyptes
+ridgens penguin
+arthrodytes
+hunter island penguin
+colossus penguin
+saint helena crake
+moa nalo
+jamaican ibis
+hawaiian flightless ibis
+terror bird
+genyornis
+cuban giant owl
+viti levu giant pigeon
+new zealand goose
+hodgsons waterhen
+north island adzebill
+south island adzebill
+procariama
+giant maltese swan
+kauai mole duck
+turtle jawed moa nalo
+small billed moa nalo
+cayaoa
+bermuda flightless duck
+giant hawaii goose
+wilsons little penguin
+east asian ostrich
+pygmy cassowary
+viti levu rail
+niue rail
+mangaia rail
+eua rail
+sabertooth
+cave lion
+american lion
+smilodon fatalis
+smilodon populator
+smilodon gracilis
+neanderthal
+denisovan
+robust australopithecines
+australopithecine
+cave bear
+short faced bear
+short faced kangaroo
+diprotodon
+thylacoleo
+thylacinid
+diprotodontid
+woolly rhinoceros
+irish elk
+woolly rhino
+upland moa
+bush moa
+heavy footed moa
+eastern moa
+coastal moa
+crested moa
+mantells moa
+stout legged moa
+south island giant moa
+north island giant moa
+elephant bird
+lesser moa
+broad billed moa
+
+[add]
+Wolf|gray wolf|grey wolf
+Sea lion|sealion
+Fox
+Shark
+Dolphin

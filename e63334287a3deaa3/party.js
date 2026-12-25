@@ -116,7 +116,7 @@
       '{n} hasn’t picked a game yet. This party is private: invite only.': '{n} todavía no eligió un juego. Este grupo es privado: solo con invitación.',
       'Join them in {g}': 'Unirte en {g}', 'Type your name first, so your party knows who you are.': 'Primero escribe tu nombre, así tu grupo sabe quién eres.',
       'Type the party code your friend sent you.': 'Escribe el código de grupo que te mandó tu amigo.',
-      'Invite link copied. Friends open it, enter the Back Room code, and join the party.': 'Enlace copiado. Tus amigos lo abren, ponen el código de The Back Room y se unen al grupo.',
+      'Invite link copied. Friends open it to join the party.': 'Enlace copiado. Tus amigos lo abren y se unen al grupo.',
       'Invite link: {u}': 'Enlace de invitación: {u}',
       'Search games': 'Buscar juegos', 'solo': 'individual', 'host': 'con anfitrión', 'No game matches “{q}”.': 'Ningún juego coincide con “{q}”.',
       'Opening {g} for everyone…': 'Abriendo {g} para todos…', '{n} opened {g} for the party.': '{n} abrió {g} para el grupo.', 'Open {g}': 'Abrir {g}',
@@ -178,7 +178,6 @@
     { k: 'gt', n: 'Golf Tour', d: 'fairwild', max: 8, nk: 'fairwild:name', ids: { name: 'name', room: 'room', join: 'onGo' } },
     // Games whose rooms get their code from the host's screen: everyone opens the game, one of you hosts and shares
     // the code (Party chat). host: 1, so the panel says so.
-    { k: 'qz', n: 'Quizstream', d: 'quizstream', solo: 1, host: 1 },
     { k: 'tv', n: 'Trivium', d: 'trivium', solo: 1, host: 1 },
     // Games with no online rooms: Play together opens the game for everyone, each playing their own (solo: 1). Their
     // keys only name them here (never a room prefix), so they stay clear of the two-letter prefixes above.
@@ -261,7 +260,7 @@
   // name a game saved. The same order as social.js's guessName.
   function guessName() {
     var A = site(), u = A && A.user && A.user();
-    if (u && (u.displayName || u.email)) return cleanName((u.displayName || u.email).split(/[\s@]/)[0]);
+    if (u && u.displayName) return cleanName(u.displayName.split(/[\s@]/)[0]);   // never the email: other players see this
     var s = store('party:name'); if (s) return cleanName(s);
     var keys = ['coil:name', 'ss:name', 'sd:name', 'spire:name', 'updraft:name', 'boostball-name', 'shellcr-name', 'br1v1-name', 'rk_name', 'chroma-name', 'oddone-name', 'tumble-name', 'kw:name', 'quarry:name'];
     for (var i = 0; i < keys.length; i++) {
@@ -400,13 +399,14 @@
     return booting;
   }
 
+  function n0(v) { return typeof v === 'number' && isFinite(v) ? v : 0; }
   function live(val) {
     var out = [], t = now();
     Object.keys(val || {}).forEach(function (k) {
       var v = val[k];
-      if (!v || typeof v !== 'object' || t - (+v.ts || 0) > STALE) return;
+      if (!v || typeof v !== 'object' || t - n0(v.ts) > STALE) return;
       if (k !== uid) { learnAv(k, v.av); learnNt(k, v.nt); }
-      out.push({ uid: k, n: cleanName(v.n) || 'Player', c: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#4A5751', j: +v.j || +v.ts || 0, pk: typeof v.pk === 'string' ? v.pk : '', go: v.go && typeof v.go === 'object' ? v.go : null, kick: kickList(v.kick, t), pub: v.pub === 1 });
+      out.push({ uid: k, n: cleanName(v.n) || 'Player', c: /^#[0-9a-f]{6}$/i.test(v.c) ? v.c : '#4A5751', j: n0(v.j) || n0(v.ts), pk: typeof v.pk === 'string' ? v.pk : '', go: v.go && typeof v.go === 'object' ? v.go : null, kick: kickList(v.kick, t), pub: v.pub === 1 });
       voteRead(out[out.length - 1], v, t);
     });
     out.sort(function (a, b) { return a.j - b.j || (a.uid < b.uid ? -1 : 1); });
@@ -417,7 +417,7 @@
     var a = Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.keys(v).map(function (k) { return v[k]; }) : []), out = [];
     for (var i = 0; i < a.length && i < 16 && out.length < MAX; i++) {
       var e = a[i]; if (!e || typeof e !== 'object' || typeof e.u !== 'string' || !/^[A-Za-z0-9_-]{6,64}$/.test(e.u)) continue;
-      var kt = +e.t || 0; if (kt > t - KICK_TTL && kt < t + 30000) out.push({ u: e.u, t: kt });
+      var kt = n0(e.t); if (kt > t - KICK_TTL && kt < t + 30000) out.push({ u: e.u, t: kt });
     }
     return out;
   }
@@ -585,7 +585,7 @@
     // A new launch from the leader that happened while we were in the party: go there too.
     if (L && L.uid !== uid && L.go && okRoom(L.go.r)) {
       var key = L.uid + ':' + L.go.id + ':' + L.go.t;
-      if (!handled[key] && (+L.go.t || 0) >= myJ - 2000 && now() - (+L.go.t || 0) < 120000) {
+      if (!handled[key] && n0(L.go.t) >= myJ - 2000 && now() - n0(L.go.t) < 120000) {
         handled[key] = 1;
         var g = byKey(L.go.g);
         if (g) { say(g.solo ? T('{n} opened {g} for the party.', { n: L.n, g: g.n }) : L.n + ' started ' + g.n + '. Joining room ' + L.go.r + '…'); launch(g, L.go.r); }
@@ -682,7 +682,13 @@
   }
 
   // Direct visits to the Back Room page have no home-page layer, so games open in this one.
-  var own = null;
+  // Like the home page's layer, the address bar shows the game's own address while it's open (ascoding11.com/<its name in
+  // lower case with dashes>, see 404.html) and the tab its name; Back brings this page's own back.
+  var own = null, ownTitle = '';
+  function ownAddress(path) {
+    var p = path.split(/[?#]/)[0], g = GAMES.filter(function (x) { return p === BASE + x.d + '/' || p === BASE + x.d + '/index.html'; })[0];
+    return g ? '/' + g.n.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') + location.search : location.href;
+  }
   function ownOverlay(path, name) {
     if (own) return null;
     own = document.createElement('div');
@@ -699,10 +705,16 @@
     fr.style.cssText = 'flex:1;width:100%;border:0;display:block;background:#000';
     fr.addEventListener('load', function () { try { fr.contentWindow.focus(); } catch (e) {} });
     own.append(bar, fr); document.body.appendChild(own); document.body.style.overflow = 'hidden';
-    history.pushState({ pty: 1 }, '', location.href);
+    document.documentElement.classList.add('game-open');   // the page underneath stops moving while the game is open (games.css)
+    ownTitle = document.title;
+    history.pushState({ pty: 1 }, '', ownAddress(path));
+    if (name) document.title = name + ' – ASCoding';
     return fr;
   }
-  if (!BR) addEventListener('popstate', function () { if (own) { own.remove(); own = null; document.body.style.overflow = ''; } });
+  if (!BR) addEventListener('popstate', function (e) {
+    if (own) { own.remove(); own = null; document.title = ownTitle; document.body.style.overflow = ''; document.documentElement.classList.remove('game-open'); }
+    else if (e.state && e.state.pty) location.reload();   // Forward to a closed game: its address opens it again
+  });
   // On the Back Room page itself, the Play links of the games above open in this layer too (not in place of the page), so
   // the Online and Playing now panels keep running: you stay online, and people can join the game you're in (social.js).
   // A click with a modifier key (new tab or window) still follows the link.
@@ -752,12 +764,12 @@
   function voteRead(m, v, t) {
     var a = v.vt, b = v.vv, w = v.vw;
     if (a && typeof a === 'object' && Array.isArray(a.o)) {
-      var st = +a.t || 0, en = +a.e || 0;
+      var st = n0(a.t), en = n0(a.e);
       var o = a.o.filter(function (k, i) { return typeof k === 'string' && (k === 'rnd' || byKey(k)) && a.o.indexOf(k) === i; });
       if (o.length >= 3 && o.length <= 5 && o.length === a.o.length && en - st >= 5000 && en - st <= 30000 && st < t + 30000 && en > t - 60000) m.vt = { t: st, e: en, o: o };
     }
     if (b && typeof b === 'object' && typeof b.v === 'string' && b.v.length <= 80 && typeof b.c === 'string' && b.c.length <= 4) m.vv = { v: b.v, c: b.c };
-    if (w && typeof w === 'object' && typeof w.v === 'string' && w.v.length <= 80 && byKey(w.w)) m.vw = { v: w.v, w: w.w, n: Math.max(0, Math.min(MAX, +w.n || 0)), tie: w.tie === 1, r: w.r === 1 };
+    if (w && typeof w === 'object' && typeof w.v === 'string' && w.v.length <= 80 && byKey(w.w)) m.vw = { v: w.v, w: w.w, n: Math.max(0, Math.min(MAX, n0(w.n))), tie: w.tie === 1, r: w.r === 1 };
   }
   function voteState(s) { if (vote.mine) s.vt = vote.mine; if (vote.ballot) s.vv = vote.ballot; if (vote.won) s.vw = vote.won; }
   function voteReset() { vote.mine = vote.ballot = vote.won = vote.setup = null; vote.sig = ''; voteTimer(false); }
@@ -1050,7 +1062,7 @@
     else if (a === 'chat') { if (window.BackRoomChat) window.BackRoomChat.open(); }
     else if (a === 'copy') {
       var url = location.origin + '/#pt-' + code;
-      var done = function (ok) { say(ok ? 'Invite link copied. Friends open it, enter the Back Room code, and join the party.' : 'Invite link: ' + url); };
+      var done = function (ok) { say(ok ? 'Invite link copied. Friends open it to join the party.' : 'Invite link: ' + url); };
       try { navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(false); }); } catch (err) { done(false); }
     } else if (a === 'play') playTogether();
     else if (a === 'pub') {

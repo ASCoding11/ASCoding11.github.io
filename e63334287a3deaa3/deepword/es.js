@@ -96,7 +96,7 @@
     'Waiting for the host to start.': 'Esperando a que el anfitrión empiece.', '{p} wins!': '¡Ganó {p}!', 'Everyone popped!': '¡Explotaron todos!', 'last one swimming': 'el último nadando',
     'popped in round {n}': 'explotó en la ronda {n}', 'Rematch': 'Revancha', 'Ask for a rematch': 'Pedir revancha', 'The next match starts in a moment.': 'La próxima partida empieza en un momento.',
     'Asked the host for a rematch…': 'Le pediste la revancha al anfitrión…', 'Finding a room…': 'Buscando una sala…', 'Joining {r}…': 'Entrando a {r}…',
-    'Invite link copied. Friends open it and enter the code to join.': 'Enlace copiado. Tus amigos lo abren y entran con el código.',
+    'Invite link copied. Friends open it to join.': 'Enlace copiado. Tus amigos lo abren y entran.',
     'You were invited to room {r}. Press Play in room to join.': 'Te invitaron a la sala {r}. Toca Jugar en la sala para entrar.',
     'Offline: playing without the divers count': 'Sin conexión: juegas sin la cuenta de buzos',
     'All public rooms are full right now. Try a room code.': 'Todas las salas públicas están llenas ahora. Prueba con un código de sala.',

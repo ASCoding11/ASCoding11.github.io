@@ -39,7 +39,7 @@
   };
   // characters for the playground and for a first try in a game: a body, a style and a recipe for each job
   MK.CHARACTERS = [
-    { id: 'default', name: 'Everyday', body: 'hero', style: 'real', roles: {} },
+    { id: 'default', name: 'Everyday', body: 'dummy', style: 'real', roles: {} },
     { id: 'brawler', name: 'Brawler', body: 'brute', style: 'brute', roles: { idle: 'guard', walk: 'walkHeavy', heavy: 'smash', light: ['haymaker', 'dumbPunch'], emote: 'walkBeatChest' } },
     { id: 'toon', name: 'Toon', body: 'cartoon', style: 'cartoon', roles: { walk: 'doubleBounce', run: 'runKnees', sprint: 'scramble', jump: 'cartoonJump', heavy: 'dumbPunch', throw: 'bigThrow', emote: 'danceSilly' } },
     { id: 'ninja', name: 'Ninja', body: 'runner', style: 'snappy', roles: { idle: 'guard', walk: 'sneak', run: 'sneakRun', light: ['jab', 'cross', 'uppercut'], kick: 'spinKick', heavy: 'risingUppercut' } },
@@ -88,7 +88,7 @@
   var ROLE = { punches: 'light', punch: 'light', light: 'light', 'big punch': 'heavy', heavy: 'heavy', standing: 'idle', idle: 'idle', celebrate: 'emote', emote: 'emote', dodge: 'roll', roll: 'roll', 'running jump': 'runJump', 'get hit': 'hurt', 'knocked out': 'ko', 'get up': 'getUp', walk: 'walk', run: 'run', sprint: 'sprint', jump: 'jump', kick: 'kick', throw: 'throw', 'all moves': 'all', all: 'all' }, NAME = { light: 'punches', heavy: 'big punch', idle: 'standing', emote: 'celebrate', roll: 'dodge', runJump: 'running jump', hurt: 'get hit', ko: 'knocked out', getUp: 'get up', all: 'all moves' };
   MK.character = {
     write: function (c) {
-      var o = ['character: ' + (c.name || 'Untitled')], b = 'body: ' + (c.body || 'hero'), k; for (k in c.props || {}) if (Math.round(c.props[k]) !== 50) b += ' ' + k + '=' + Math.round(c.props[k]); for (k in c.looks || {}) b += ' ' + k + '=#' + ('000000' + c.looks[k].toString(16)).slice(-6); o.push(b);
+      var o = ['character: ' + (c.name || 'Untitled')], b = 'body: ' + (c.body || 'dummy'), k; for (k in c.props || {}) if (Math.round(c.props[k]) !== 50) b += ' ' + k + '=' + Math.round(c.props[k]); for (k in c.looks || {}) b += ' ' + k + '=#' + ('000000' + c.looks[k].toString(16)).slice(-6); o.push(b);
       // what every move shares goes on one line, and each move's own line only says where it differs
       var list = [], same = {}, kit = {}, id, need = function (x) { x = typeof x === 'string' ? MK.recipe.read(x) : x; var s = {}, a = c.kit.all || {}; for (id in a) s[id] = a[id]; for (id in x.sliders || {}) s[id] = x.sliders[id]; x = { move: x.move, sliders: s }; list.push(x); return x; };
       for (k in c.kit) if (k !== 'all') kit[k] = Array.isArray(c.kit[k]) ? c.kit[k].map(need) : need(c.kit[k]);
@@ -98,7 +98,7 @@
       if (Object.keys(same).length) o.push('all moves: ' + MK.recipe.write('', same).trim()); for (k in kit) o.push((NAME[k] || k) + ': ' + (Array.isArray(kit[k]) ? kit[k].map(one).join(' | ') : one(kit[k]))); return o.join('\n');
     },
     read: function (txt) {
-      var c = { name: '', body: 'hero', props: {}, looks: {}, kit: {} }, any = false, under = {}, over = null, i; String(txt || '').split(/\n/).forEach(function (l) {
+      var c = { name: '', body: 'dummy', props: {}, looks: {}, kit: {} }, any = false, under = {}, over = null, i; String(txt || '').split(/\n/).forEach(function (l) {
         var m = /^\s*([a-z ]+?)\s*:\s*(.+?)\s*$/i.exec(l); if (!m) return; var k = m[1].toLowerCase(), v = m[2]; if (k === 'character' || k === 'name') { c.name = v.slice(0, 40); return; }
         if (k === 'body') { any = true; v.split(/\s+/).forEach(function (w, i) { var n = /^(\w+)=(#?)([\w.]+)$/.exec(w); if (!n) { if (!i && /^\w+$/.test(w)) c.body = w; } else if (n[2]) { if (/^[0-9a-f]{6}$/i.test(n[3])) c.looks[n[1]] = parseInt(n[3], 16); } else if (!isNaN(+n[3])) c.props[n[1]] = clampN(+n[3]); }); return; }
         if (k === 'style') { m = /^(\w+)(?:\s+(\d+)%?)?$/.exec(v.toLowerCase()); if (m && MK.STYLES[m[1]]) { any = true; under = MK.mix(m[1], m[2] === undefined ? 1 : clampN(+m[2]) / 100); } return; }

@@ -19,7 +19,9 @@
   const MO = window.MO, PR = MO.props, PI = Math.PI;
   const WHO = 'Cpl. Dunning', DRV = 'Lucien';
   const T = { x: 0, z: -11.8 }, RISE = 0.25, TREAD = 4 / 12, BELL = 13, SILL = 13.85, ARCH = 16.6, TOP = 17.6, O = 3.8, I = 3.2;
-  const TRUCK = { x: 46, z: -62 }, BAKERY = { x: 22, z: -38.5 }, SUP = { x: 23.4, z: -41.7 };
+  const TRUCK = { x: 46, z: -62 }, BAKERY = { x: 22, z: -38.5 }, SUP = { x: 23.4, z: -41.7 },
+    STAIR = { x: -1.8, z: -14.4 },      // where the stairs leave the belfry floor
+    BOX = { x: 2.7, z: -9.1 };      // the ammunition box in the belfry's corner, behind where you stand to shoot
   const SH = ['paint_blue', 'paint_red', 'paint_olive', 'paint_grey', 'planks_dark', 'paint_blue'];
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
   const PUDDLES = [[-6, 12, 1.8], [10, 5, 1.5], [-15, 19, 1.4], [-40, -2.5, 2.0], [25, -5, 1.8], [44, -2, 1.6], [-20, -29.5, 1.8], [12, -31, 2.0], [40, -28, 1.6],
@@ -146,6 +148,8 @@
       for (const q of [-1, 1]) b.box('planks_dark', 0.16, 2.3, 0.16, s * 1.35, BELL + 0.95, q * 0.5, { ch: 0.02, rx: -q * 0.42, col: 0.55 });
       b.box('planks_dark', 0.26, 0.2, 2.0, s * 1.35, BELL + 0.1, 0, { ch: 0.02, col: 0.55 }); b.col(s * 1.35, BELL + 1.5, 0, 0.26, 3.0, 1.9, 'wood'); }
     b.box('planks_dark', 3.0, 0.3, 0.3, 0, BELL + 3.0, 0, { ch: 0.02, col: 0.6 }); b.col(0, BELL + 1.9, 0, 1.5, 1.1, 1.5, 'metal');
+    PR.crate(b, BOX.x - T.x, BELL, BOX.z - T.z, 0.12, 0.62, 'paint_olive'); b.box('canvas', 0.4, 0.05, 0.2, BOX.x - T.x, BELL + 0.4, BOX.z - T.z, { ch: 0.02, ry: 0.4 });      // (with a bandolier and loose clips on its lid)
+    for (let i = 0; i < 5; i++) b.box('brass', 0.07, 0.03, 0.075, BOX.x - T.x - 0.16 + i * 0.08, BELL + 0.44, BOX.z - T.z + 0.05 - i * 0.03, { ch: 0.006, ry: 0.4 + (i % 2) * 0.5 });
     // lamps: the ground floor and two landings
     for (const q of [[I - 0.08, 2.4, -0.5, -PI / 2], [I - 0.08, 26 * RISE + 2.0, 2.6, -PI / 2], [I - 0.08, 39 * RISE + 2.0, -2.6, -PI / 2], [I - 0.08, 2.6, 2.4, -PI / 2]]) {
       b.box('paint_dark', 0.12, 0.2, 0.12, q[0], q[1] + 0.12, q[2], { ch: 0.01 }); b.sph('glow_warm', 0.06, q[0] - 0.12, q[1], q[2], { seg: 6, seg2: 4 }); b.cyl('paint_dark', 0.12, 0.05, 0.08, q[0] - 0.12, q[1] + 0.08, q[2], { seg: 8 });
@@ -285,10 +289,35 @@
     const P = MO.player, A = MO.audio, L = MO.level;
     MO.fx.explosion(q.x, q.y, q.z, q.kind ? 1.25 : 0.9); A.play('explosion', { x: q.x, y: q.y + 1, z: q.z, vol: 1 });
     if (q.kind) { bellT = 0; bellA = q.kind === 'roof' ? 0.32 : 0.5; A.play('bell', { x: T.x, y: BELL + 2, z: T.z, vol: 1, pitch: q.kind === 'roof' ? 1 : 0.97 }); MO.fx.jolt(0.6); }
-    if (q.kind === 'roof') { if (P.pos.y > BELL - 1) P.damage(40, q.x, q.z); }      // the roof: anyone still in the belfry is knocked about
+    if (q.kind === 'roof') { if (P.pos.y > BELL - 1) P.damage(40, q.x, q.z, 'mortar'); }      // the roof: anyone still in the belfry is knocked about
     else if (q.kind === 'direct') { if (P.pos.y > 9) M.fail('The belfry took a direct hit.'); }
-    else { const d = Math.hypot(q.x - P.pos.x, q.y - P.pos.y, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, q.y + 0.5, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(50 * (1 - d / 6.5), q.x, q.z); }
+    else { const d = Math.hypot(q.x - P.pos.x, q.y - P.pos.y, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, q.y + 0.5, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(50 * (1 - d / 6.5), q.x, q.z, 'mortar'); }
     void L;
+  }
+  /* the belfry is not out of reach: whoever is after you comes up the stairs, one man at a time (25 December 2026: until then they ran round the
+     foot of the tower for as long as you stayed up there). He is called out as he steps onto the first flight, seven to twelve seconds before he fires on
+     you, and nobody is sent while Marcel is under fire or badly hurt: it fills the gaps between those after him, and never makes you choose.
+     Leave the belfry and he turns round. enemy.js's `climb` walks him where the path grid has nothing, as at The Battery. WAY: the foot, the three
+     landings, the belfry floor, then round the bell till he sees you */
+  const WAY = [[-2.6, -14.4, 0], [-2.6, -9.2, 3.25], [2.6, -9.2, 6.5], [2.6, -14.4, 9.75], [-2.6, -14.4, BELL], [-2.5, -12.4, BELL], [-2.5, -9.4, BELL], [2.3, -9.4, BELL], [2.4, -13.0, BELL]], UPT = { first: 4, next: 9, pace: 0.62, from: 45, hp: 55 };
+  function comeUp(M, st, dt) {
+    const P = MO.player, EN = MO.enemies, up = st.phase === 'watch' && P.alive && P.pos.y > BELL - 1, to = (q, l) => { q.path = l.map((a) => ({ x: a[0], z: a[1] })); q.pi = 0; }; let on = false;
+    for (const q of EN.list) { if (!q.alive || !q.climb) continue; on = true;
+      if (up && !q.told && q.y > 0.4) { q.told = true; if (!st.stair) { st.stair = true; M.say(WHO, 'They are coming up the stair!', 3); } else MO.hud.msg(MO.T('One on the stair')); }
+      if (up) { q.state = 'combat'; q.seen.x = P.pos.x; q.seen.z = P.pos.z; q.seen.t = MO.time; }      // (he knows where you are)
+      if (up !== q.up) { q.up = up; q.path = null; }
+      if (up && q.los && q.y > BELL - 0.2) { q.path = null; continue; }      // he has you: he stands and fights
+      if (q.path) continue; const flat = q.y > BELL - 0.2; let k = 0;      // the rest of the way, round the bell till he sees you, or back down. k: the last of WAY he has passed
+      if (flat) { let bd = 1e9; for (let i = 4; i < WAY.length; i++) { const d = Math.hypot(q.x - WAY[i][0], q.z - WAY[i][1]); if (d < bd) { bd = d; k = i; } } } else for (let i = 1; i < 4; i++) if (q.y > WAY[i][2] - 0.2) k = i;
+      if (up && q.y < 0.2) { const w = MO.phys.path(q.x, q.z, WAY[0][0], WAY[0][1]); if (w) { to(q, WAY); q.path = w.concat(q.path); } else { q.climb = false; q.perch = undefined; q.quick = 1; } }
+      else if (up) to(q, k < WAY.length - 1 ? WAY.slice(k + 1) : WAY.slice(5, 8).reverse());
+      else if (q.y > 0.2) to(q, WAY.slice(0, k + 1).reverse()); else { q.climb = false; q.perch = undefined; q.quick = 1; q.told = false; } }
+    if (on) { st.upT = UPT.next / (MO.diffK || 1); return; }
+    if (!up) return;
+    st.upT = (st.upT === undefined ? UPT.first : st.upT) - dt; if (st.upT > 0 || CR.hp < UPT.hp || EN.list.some((e) => e.alive && e.focus === CR && e.fLos)) return; st.upT = 1;
+    const off = (q) => Math.hypot(q.x - WAY[0][0], q.z - WAY[0][1]), q = EN.list.filter((q) => q.alive && (q.state === 'combat' || q.state === 'alert') && !q.mg && !q.actor && !(q.focus && q.focus.live) && q.perch === undefined && !(q.downT >= 0) && q.y < 0.5 && off(q) < UPT.from).sort((a, c) => off(a) - off(c))[0];
+    const way = q && MO.phys.path(q.x, q.z, WAY[0][0], WAY[0][1]); if (!way) return;
+    q.climb = true; q.up = true; q.perch = BELL; q.nade = 0; q.cover = null; q.quick = UPT.pace; q.path = way.concat(WAY.map((a) => ({ x: a[0], z: a[1] }))); q.pi = 0;
   }
   /* ---- the phases */
   function watch(M, st) {
@@ -321,7 +350,7 @@
     courier: CR,      // (for the tests)
     id: 'clocktower', num: 4, seed: 8521, title: 'The Clocktower', place: 'Normandy, 8 June 1944', stamp: 'Normandy, France. 8 June 1944, 21:40',
     line: 'Marcel has the plans of the coast batteries and has to cross the square. Get up the clock tower and keep him alive with the rifle.',
-    mood: 'dusk', edge: 64, guns: [2, 0],
+    mood: 'dusk', edge: 64, guns: [2, 0], figures: ['c'],      // (figures: who else the loading screen must make: Marcel, main.js)
     views: [[7, 1.7, 17, 0, 9, -11.8], [0.2, 14.7, -9.3, -4, 3, 12], [-30, 1.7, -30.5, 0, 4, -27]],
     paint: paint, flow: [0, 0], exitLabel: 'Truck', exitTitle: 'Get to the truck in the orchard lane', exitHold: true, par: [480, 720],
     via: [[-40, -38], [-40, -46], [-36, -30], [36, -30], [-36, -4], [36, -4], [0, -24], [0, -6], [-13, 26], [13, 26], [19, -46], [22, -32]],
@@ -414,17 +443,19 @@
       L.bell = new THREE.Group(); fb.build(L.bell, { dynamic: false }); L.bell.position.set(T.x, BELL + 2.85, T.z); S.add(L.bell);
       const n = { x: 37.2, z: -29.6, face: -PI / 2 }, g = PR.mgGun(); g.position.set(n.x + Math.sin(n.face) * 0.85, 0.77, n.z + Math.cos(n.face) * 0.85); g.rotation.y = n.face; S.add(g); L.mg = { g: g, s: null, x: n.x, z: n.z };
     },
+    bombs: () => shells,
     objective: (M) => { const p = M.state_().phase; return { title: p === 'climb' ? 'Climb to the belfry' : p === 'watch' ? 'Keep Marcel alive across the square' : p === 'shelled' ? 'Get down from the tower' : 'Get into the clock tower' }; },
     exitWhen: (M) => M.state_().phase === 'escape',
     marks: (M) => [
       { x: 0, z: -16.4, y: 2.4, label: MO.T('Tower'), get hide() { return M.state_().phase !== 'in'; } },
       { x: 0, z: -11.8, y: BELL + 1.7, label: MO.T('Belfry'), get hide() { return M.state_().phase !== 'climb'; } },
+      { x: STAIR.x, z: STAIR.z, y: BELL + 1.2, label: MO.T('Stairs'), get hide() { return M.state_().phase !== 'shelled' || MO.player.pos.y < BELL - 0.6; } },      // (under the mortars, with 17 seconds to leave and the square in front of you: the stairs are behind)
       { get x() { return CR.x; }, get z() { return CR.z; }, get y() { return CR.y + 2.3; }, label: MO.T('Marcel'), get hide() { return M.state_().phase !== 'watch' || !CR.live || CR.gone; } },
+      { x: BOX.x, z: BOX.z, y: BELL + 1, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'watch' || !M.state_().low; } },
       { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
     ],
-    skipPost: (p, st) => (p.part === 'in' && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),
-    intro: (M) => { M.say(WHO, 'Marcel crosses the square at twenty to ten with the plans of the coast batteries in his coat. Every way over it is watched.', 6);
-      M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street he has to use.', 6); },
+    skipPost: (p, st) => (p.part === 'in' && !!st.phase && st.phase !== 'in' && st.phase !== 'climb') || (!!p.wave && ((st.wave || 0) >= p.wave || st.phase === 'shelled' || st.phase === 'escape')),      // (from the top there is no phase yet when the men are posted: until 25 December 2026 that left out all six on the way in, the lookout too)
+    intro: (M) => { M.say(WHO, 'Get into the clock tower from the courtyard behind it, and up to the belfry. From there you can see every street Marcel has to use.', 6); },
     onBegin: (M, st) => {
       const L = MO.level, P = MO.player; shells.length = 0; bellT = -1; smokeT = 0; L.bell.rotation.set(0, 0, 0); L.mg.s = null; CR.s = null; CR.live = false; CR.x = CR.z = 0;
       if (godByMe) { P.god = false; godByMe = false; }
@@ -438,9 +469,17 @@
       const g = L.mg.s; if (g && g.alive && g.mg) { L.mg.g.rotation.y = g.h; if (!st.mgSaid && g.state === 'combat') { st.mgSaid = true; M.say(WHO, 'Machine gun at the east end of the back street! Keep to the carts and get across to the bakery.', 4.5); } }
       // --- in at the north door, up the stairs, the man in the belfry
       if (st.phase === 'in' && inT && P.pos.y < 2) { st.phase = 'climb'; M.checkpoint({ x: -2.6, z: -14.4, yaw: PI }); M.objective(); M.say(WHO, 'Up the stairs. There is a lookout in the belfry: he watches the square, not the stairs.', 4.5); }
-      if (st.phase === 'climb' && P.pos.y > BELL - 0.6 && Math.abs(P.pos.x - T.x) < O && Math.abs(P.pos.z - T.z) < O && !EN.list.some((s) => s.alive && s.perch !== undefined)) watch(M, st);      // (in the belfry, arches included)
+      if (st.phase === 'climb' && P.pos.y > BELL - 0.6 && Math.abs(P.pos.x - T.x) < O && Math.abs(P.pos.z - T.z) < O && !EN.list.some((s) => s.alive && s.perch !== undefined && !s.climb)) watch(M, st);      // (in the belfry, arches included)
       // --- the watch: Marcel, and the men sent after him
       if (CR.s) courier(M, dt, st);
+      if (st.phase !== 'in' && st.phase !== 'climb') comeUp(M, st, dt);
+      /* the rifle has 30 rounds and no man falls near enough to leave you any: until 25 December 2026 whoever missed a lot stood up
+         there with a submachine gun, 40 m from the men after Marcel. The marker is there only while the rifle is nearly out */
+      if ((st.phase === 'climb' || st.phase === 'watch') && P.alive && P.pos.y > BELL - 0.6) {
+        if (MO.weapon.scope) st.low = MO.weapon.ammo + MO.weapon.reserve <= 10;
+        if (st.low && !st.lowSaid && st.phase === 'watch') { st.lowSaid = true; M.say(WHO, 'Low on rounds? There is a box of ammunition in the corner of the belfry.', 4); }
+        if (Math.hypot(BOX.x - P.pos.x, BOX.z - P.pos.z) < 1.5 && MO.weapon.restock()) { st.low = false; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
+      }
       if (st.phase === 'watch' && st.through) { st.shellIn -= dt; if (st.shellIn <= 0) shelled(M, st); }
       // --- the shells: in front of the tower, then the roof, then the belfry itself
       if (st.phase === 'shelled') {

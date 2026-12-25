@@ -26,3 +26,47 @@ the game's card, in the home page's preview window and on its phone tile
 home page, Web Development Projects, the showcase and the game and its guide, so retake it if the look changes (and
 make its WebP copies, `preview-1280.webp` and `preview-1920.webp`, again: the home page shows those, see
 `index.html`).
+
+**On a phone:** a refused trade (not enough cash, a short that is too big, no number typed) says why right under the
+button that was tapped as well as in the message box below the list, because the box is 500 to 1,000 px off the
+screen there. `why(btn, text)` in `index.html` draws it, the Daily Challenge uses the same one through
+`window.HCE.why`, and it goes away on the next trade, when the number changes and when the round changes. It is
+hidden on a computer (`.why`, shown only for `pointer:coarse`). Joining a class game on a phone starts at the top of
+the game, not where the Join form was, and the floating "Bought 10 SNAK" stays on the screen.
+
+**When the server can't be reached:** only the class games (Join and Host) need Firebase. The Daily Challenge is played
+and saved in the browser, so the start screen with its card opens anyway: at once when Firebase's files didn't load
+(some school networks block them), as soon as the first sign-in fails, or after 3 seconds when nothing answers. The
+notice above it says the class games are out and the Daily still works (`cantReach` in `index.html`, the reason is kept
+in `apart`), it stays off the screen while the Daily is open, and Join and Host say they aren't connected yet. The page
+keeps trying, and a player who was in a class game goes back into it by themselves once it answers (`resume`), or when
+they close the Daily if they were playing that, but not once they have started typing in Join or Host. Their saved game
+code (`hce.code`) is dropped only when the server says the game is gone; when the lookup fails it is tried again.
+`_tests/games/hype-cycle-exchange.mjs` checks this.
+
+**The notch:** the page's side padding is at least the phone's own side margins (`safe-area-inset-left/right`).
+
+**Spanish (December 2026):** the page's words are in `es.js` (loaded in the head after `lang.js`); text built in code goes through `LT()`, and `backroom:lang` redraws the charts and the share sheet. Player names and class codes are `data-noi18n`, and so is round text that comes from a rounds file or the database, which shows as written. The game's name, company names, the page title and `guide/` stay in English. A new line of text needs its entry in `es.js`.
+
+**Share cards:** "Share my result" (the Daily's final screen, not practice markets; and on the podium once the reveal
+has ended, for a player with a place, never the host) opens a sheet with a picture of that player's own result and
+three buttons: Share (the device's share sheet, with the picture where it takes files, else the text; hidden where
+there is none), Save picture (a PNG) and Copy text (on failure the text shows in a box to select). The Daily card has
+the day's number, the return, the gap to the Daily 500, the five rounds as squares, a two-line chart from `S.history`
+and the streak from 2 days up; the class card has the place, the number of players, the final value and return and the
+edition's name. A card carries no names at all, not even the player's own team, and nothing is sent anywhere: it is
+drawn in the browser on a 1080 × 1350 canvas, always in the dark look (`CARD` in `index.html`). The code is in
+`index.html`: `shareOpenSheet` / `shareClose` (the sheet, `#shareOv`), `makeCard`, `drawDailyCard`, `drawClassCard`
+and `sharePodium`; `daily.js` reaches it through `window.HCE.share` from `shareResult`. Esc closes the sheet before
+the podium, and a podium that is replayed or closed takes its sheet with it. The texts end with a link on the site's
+main address: `https://ascoding11.com/hype-cycle-exchange/?mode=daily` for the Daily (`?mode=daily` opens it, last
+line of `daily.js`) and `https://ascoding11.com/hype-cycle-exchange/` for a class game. No saved data, Firebase path
+or score changed.
+
+**One-page teacher guide:** `hype-cycle-exchange/teachers/` is "Hype Cycle Exchange in one class period", a short
+version of the guide (`guide/`) for a teacher to print and run a class from, linked from the top of the guide and from
+the Host a game panel. It has to fit ONE printed page, US Letter or A4 (its `@media print` rules: black on white, no
+top bar, buttons or footer, two columns of small type, the address at the bottom), so when a line is added another has
+to go. Its facts must stay in step with the game and the guide: $10,000 to start, seven rounds in the AI Hype edition,
+trading windows of 1, 2, 3, 5, 8 or 10 minutes (5 to start), tax of 30% and 15%, shorts no bigger than the whole
+account, and the buttons the host presses in order. It is in `sitemap.xml` and `_routes.json` like the guide.

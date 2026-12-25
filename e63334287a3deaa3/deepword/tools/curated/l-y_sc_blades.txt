@@ -40,3 +40,525 @@ snow blower
 ice hockey skate
 beanie with a propeller
 Swiss Army knife
+
+[add]
+Propeller plane
+Cessna
+Piper Cub
+Turboprop
+Gyrocopter|autogyro
+Tiltrotor|V-22 Osprey
+Quadcopter
+Paramotor
+Ultralight
+Zeppelin
+Speedboat
+Fishing boat
+Pontoon boat
+Trawler
+Frigate
+Trolling motor
+Torpedo
+Bass boat
+Water taxi
+Chinook
+Black Hawk
+Apache helicopter
+Huey
+Spitfire
+P-51 Mustang
+Wright Flyer
+C-130 Hercules
+Dash 8
+ATR 72
+Twin Otter
+King Air
+Crop duster
+Floatplane
+Bush plane
+Turbofan
+Turbojet
+RC plane
+Tower fan
+Pedestal fan
+Window fan
+Attic fan
+Whole house fan
+CPU fan
+Graphics card
+Power supply
+Gaming PC
+Radiator fan
+Turbocharger
+Supercharger
+Alternator
+Water pump
+Heat pump
+Swamp cooler
+Wind tunnel
+Pool pump
+Aquarium filter
+Food chopper
+Vegetable chopper
+Spiralizer
+Vitamix
+NutriBullet
+Ninja blender
+Magic Bullet
+Bread machine
+Ice cream maker
+Ice shaver
+Spice grinder
+Apple slicer
+Mezzaluna
+Ulu
+Nakiri
+Usuba
+Deba
+Gyuto
+Yanagiba
+Tomato knife
+Bagel knife
+Electric knife
+Grapefruit knife
+Razor blade
+Straight razor
+Safety razor
+Disposable razor
+Eyebrow razor
+Craft knife
+Rotary cutter
+Seam ripper
+Microtome
+Guillotine
+Rapier
+Saber
+Broadsword
+Longsword
+Claymore
+Scimitar
+Cutlass
+Gladius
+Epee
+Zweihander
+Falchion
+Dao
+Jian
+Kukri
+Dagger
+Stiletto
+Dirk
+Bayonet
+Sgian dubh
+Karambit
+Butterfly knife|balisong
+Switchblade
+Throwing knife
+Tanto
+Wakizashi
+Bolo knife
+Parang
+Kris|keris
+Khopesh
+Halberd
+Glaive
+Naginata
+Spear
+Battle axe
+Throwing axe
+Lightsaber
+Speed skates
+Ice axe
+Ice scraper
+Motor grader
+Snow groomer
+Reel mower
+Push mower
+Riding mower
+Zero turn mower
+Robot mower
+Brush cutter
+Lawn edger
+Log splitter
+Wood chipper
+Mulcher
+Stump grinder
+Cultivator
+Hoe
+Shovel
+Spade
+Trowel
+Hedge shears
+Swather
+Disc mower
+Sickle bar mower
+Forage harvester
+Disc harrow
+Moldboard plow
+Bush hog
+Sugar cane harvester
+Wind pump
+Tidal turbine
+Steam turbine
+Gas turbine
+Pelton wheel
+Microplane
+Julienne peeler
+Meat grinder
+Paper trimmer
+Beard trimmer
+Nose hair trimmer
+Lint shaver|fabric shaver
+Dermatome
+Panel saw
+Planer
+Jointer
+Router
+Hand plane
+Spokeshave
+Angle grinder
+Tile saw
+Oscillating tool
+Leatherman
+Canoe paddle
+Paddleboard paddle
+Ping pong paddle
+Cricket bat
+Golf club
+Wiper blade
+Squeegee
+Hand fan
+Folding fan
+Paper fan
+Whirligig
+Shoulder blade
+USB fan
+Neck fan
+Bladeless fan
+Roomba
+Shop vac
+Handheld vacuum
+Heat gun
+Hand dryer
+Fan heater
+Convection oven
+Wine fridge
+Mini fridge
+Humidifier
+Truck
+Bus
+Tractor
+Rocket engine
+Nuclear submarine
+Underwater drone
+Sea scooter
+Efoil
+Airliner
+Boeing 747
+Fighter jet
+Stealth bomber
+Air Force One
+Rubber band plane
+Hand blender
+Mixer
+Cake knife
+Pie server
+Plastic knife
+Lawn mower blade
+Snowmobile
+Jet boat
+Wind farm
+Cessna 172
+Beechcraft Bonanza
+Piper Cherokee
+Mooney
+Cirrus SR22
+DC-3
+Ford Trimotor
+Lockheed Constellation
+B-17
+B-29
+Lancaster bomber
+Mosquito plane
+Hurricane fighter
+Zero fighter
+Messerschmitt
+Sopwith Camel
+Fokker triplane
+A400M
+Tu-95
+Antonov An-2
+Q400
+Pilatus PC-12
+Cessna Caravan
+JetRanger|Bell 206
+Robinson R44
+Sikorsky
+Air ambulance
+Medevac helicopter
+News helicopter
+Police helicopter
+Coast Guard helicopter
+Seahawk helicopter
+Ingenuity Mars helicopter
+Dragonfly lander
+DJI drone
+FPV drone
+Racing drone
+Camera drone
+Delivery drone
+Agricultural drone
+MQ-9 Reaper|Predator drone
+Boeing 737
+Boeing 787
+Airbus A320
+Airbus A380
+Concorde
+F-16
+F-35
+F-22
+F-15
+SR-71
+Harrier
+Learjet
+Gulfstream
+Private jet
+Cargo plane
+Water bomber
+Fireboat
+Coast Guard cutter
+Patrol boat
+PT boat
+Landing craft
+Hydrofoil
+Houseboat
+Cabin cruiser
+Center console boat
+Ski boat
+Zodiac|inflatable boat
+RIB
+Lobster boat
+Shrimp boat
+Crab boat
+Dredger
+Research vessel
+Ocean liner
+Superyacht
+U-boat
+Mini sub
+Submersible
+WaveRunner
+Sea-Doo
+Case fan
+Laptop cooling pad
+Ventilation fan
+Industrial fan
+Barn fan
+Greenhouse fan
+Drum fan
+Wall fan
+Clip fan
+Battery fan
+Stroller fan
+Fan hat
+Car air conditioning
+Car heater
+HVAC
+Central air
+Window AC unit
+Portable air conditioner
+Mini split
+Chiller
+Cooling tower
+Data center
+Inflatable bounce house blower|bounce house blower
+Air mattress pump
+Inflatable lawn decorations
+Snow machine
+Bubble machine
+Leaf vacuum
+Dust collector
+Generator
+Air hockey table
+Ice auger
+Auger
+Dethatcher
+Scarifier
+Egg slicer
+Avocado slicer
+Herb mincer
+Garlic slicer
+Pastry blender
+Bench scraper
+Cake leveler
+Blade grinder
+Personal blender
+Bread slicer
+Eyebrow trimmer
+Cuticle nippers
+Toenail clippers
+Cricut
+Hobby knife
+Embroidery scissors
+Thread snips
+Viking axe
+Bearded axe
+Francisca
+Pollaxe
+Bardiche
+Partisan
+Spontoon
+Cavalry saber
+Kilij
+Shamshir
+Talwar
+Yatagan
+Messer
+Seax
+Kopis
+Xiphos
+Falcata
+Spatha
+Estoc
+Arming sword
+Executioners sword
+Nodachi
+Tachi
+Ninjato
+Butterfly swords
+Guan dao
+Hook swords
+Kampilan
+Barong
+Panga
+Golok
+KA-BAR|combat knife
+Trench knife
+Push dagger
+Boot knife
+Kiridashi
+Higonokami
+Opinel
+Laguiole
+Victorinox
+Buck knife
+Arkansas toothpick
+Rondel dagger
+Main gauche
+Misericorde
+Kirpan
+Puukko
+Mora knife
+Leuku
+Neck knife
+Diving knife
+Rescue knife
+Gut hook knife
+Skinning knife
+Caping knife
+Sculls
+Dragon boat paddle
+Blade putter
+Blade irons
+Kelp
+Bamboo copter|bamboo dragonfly
+Toy sword
+Foam sword
+Wooden sword
+Toy drone
+Petty knife
+Bunka
+Kiritsuke
+Honesuki
+Sujihiki
+Takobiki
+Chinese cleaver
+Tourne knife|birds beak knife
+Ham knife
+Salmon slicer
+Parmesan knife
+Pizza rocker
+Clam knife
+Chainsaw mill
+Sawmill
+Lumber mill
+Block plane
+Jack plane
+Smoothing plane
+Rabbet plane
+Cabinet scraper
+Paint scraper
+Putty knife
+Taping knife
+Window scraper
+Floor scraper
+Razor scraper
+Roofing knife
+Hook blade knife
+Pipe cutter
+Tubing cutter
+Tile cutter
+Bolt cutters
+Cable cutters
+Wire strippers
+Nibbler
+Sod cutter|turf cutter
+Half moon edger
+Swing blade|grass whip
+Bush axe
+Kama
+Hori hori
+Chaff cutter
+Cane knife
+Rice harvester
+Snow thrower
+Ice edger
+Wheel tractor scraper
+Industrial shredder
+Car shredder
+Mulching mower
+Mini fan
+Oscillating fan
+Inline duct fan
+Booster fan
+Radon fan
+Pellet grill
+Food dehydrator
+Egg incubator
+Fireplace blower
+Pellet stove
+Stove fan
+Electric fireplace
+Upright vacuum
+Canister vacuum
+Stick vacuum
+Dyson vacuum
+Central vacuum
+Car vacuum
+Backpack blower
+Hoverbike
+Flying car
+Air taxi|eVTOL
+Jetson ONE
+Powered hang glider
+Nintendo Switch
+Steam Deck
+Mac Pro
+iMac
+3D printer
+Network switch
+Phone cooler
+Gyroplane
+Aerial firefighting helicopter
+Skycrane|Erickson Air-Crane
+Kamov helicopter
+Mi-24|Hind helicopter
+Comanche helicopter
+Little Bird helicopter
+Huey Cobra|AH-1 Cobra
+Tiger helicopter
+Lynx helicopter
+Merlin helicopter
+Puma helicopter
+Dauphin helicopter
+Ecureuil|AStar

@@ -35,6 +35,7 @@ Lady A
 Thomas Rhett
 Kacey Musgraves
 --- 30
+Kenny Rogers
 
 [gem]
 Patsy Cline
@@ -43,3 +44,12 @@ Conway Twitty
 Tanya Tucker
 The Judds
 Charley Pride
+
+[drop]
+johnny rebel
+
+[add]
+Hank Williams
+The Shires
+Ward Thomas
+The Mavericks

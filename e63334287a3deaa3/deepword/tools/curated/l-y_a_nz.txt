@@ -45,3 +45,384 @@ Maui's dolphin
 Kaka
 Kereru
 Giant weta
+
+[add]
+Morepork|ruru
+Kotare|sacred kingfisher
+Piwakawaka
+Karearea
+Tieke
+Hihi
+Toutouwai
+Pateke
+Whio
+Kaki
+Putangitangi
+Kuaka|bar-tailed godwit
+Red knot
+Royal spoonbill|kotuku ngutupapa
+White heron|kotuku
+White-faced heron
+Reef heron
+Pied stilt|poaka
+Banded dotterel|pohowera
+Spur-winged plover|masked lapwing
+Welcome swallow
+Starling
+Blackbird
+Song thrush
+House sparrow
+Chaffinch
+Goldfinch
+Greenfinch
+Yellowhammer
+Redpoll
+Dunnock|hedge sparrow
+Skylark
+Myna|common myna
+Eastern rosella
+Crimson rosella
+Sulphur-crested cockatoo
+Kookaburra|laughing kookaburra
+Rook
+Spotted dove
+Rock pigeon|feral pigeon
+Cattle egret
+Pheasant|ring-necked pheasant
+California quail
+Brown quail
+Chukar
+Wild turkey
+Peafowl|peacock
+Canada goose
+Greylag goose
+Mallard
+Grey duck|parera
+Australasian shoveler|kuruwhengi
+Grey teal|tete
+Mute swan
+Spotless crake|puweto
+Marsh crake
+Banded rail|moho pererū
+Fernbird|matata
+Little penguin|korora|blue penguin
+Little blue penguin
+Yellow-eyed penguin
+Rockhopper penguin
+Eastern rockhopper penguin
+Sooty shearwater|titi|muttonbird
+Buller's shearwater
+Flesh-footed shearwater
+Grey-faced petrel|oi
+White-chinned petrel
+Cape petrel
+Giant petrel
+Northern giant petrel
+Southern giant petrel
+Fairy prion
+Broad-billed prion
+Diving petrel|common diving petrel
+White-faced storm petrel
+Grey petrel
+Gibson's albatross
+Antipodean albatross
+Wandering albatross
+Southern royal albatross
+Buller's albatross|Buller's mollymawk
+White-capped albatross|shy albatross
+Black-browed albatross
+Grey-headed albatross
+Light-mantled albatross
+Mollymawk
+Australasian gannet|takapu
+Little shag|kawaupaka
+Pied shag|karuhiruhi
+Black shag|kawau
+Spotted shag|parekareka
+Little black shag
+Red-billed gull|tarapunga
+Black-backed gull|karoro
+White-fronted tern|tara
+Fairy tern|tara iti
+Brown skua
+Arctic skua
+Australasian harrier|kahu
+Swamp harrier
+Black-fronted dotterel
+Northern New Zealand dotterel|tuturiwhatu
+Red-necked stint
+Turnstone|ruddy turnstone
+Pacific golden plover
+Shining cuckoo|pipiwharauroa
+Long-tailed koel|koekoea
+Grey warbler|riroriro
+Antipodes parakeet
+North Island kaka
+South Island kaka
+Southern right whale|tohora
+Sperm whale|paraoa
+Blue whale
+Pygmy blue whale
+Fin whale
+Sei whale
+Minke whale
+Antarctic minke whale
+Bryde's whale
+Pilot whale|long-finned pilot whale
+Short-finned pilot whale
+False killer whale
+Pygmy sperm whale
+Southern bottlenose whale
+Gray's beaked whale
+Shepherd's beaked whale
+Arnoux's beaked whale
+Cuvier's beaked whale
+Strap-toothed whale
+Bottlenose dolphin
+Common dolphin
+Dusky dolphin
+Hector's dolphin
+Southern right whale dolphin
+Risso's dolphin
+Hourglass dolphin
+Spectacled porpoise
+New Zealand fur seal|kekeno
+Southern elephant seal
+Subantarctic fur seal
+Huhu beetle
+Puriri moth
+Monarch butterfly
+Yellow admiral
+Red admiral
+Cabbage white butterfly
+Common blue butterfly
+Southern blue butterfly
+German wasp
+Common wasp
+Asian paper wasp
+Bumblebee
+Mosquito
+Katydid
+Praying mantis|mantis
+Stick insect
+Cave weta
+Tree weta
+Ground weta
+Tusked weta
+Giant weta wetapunga|wetapunga
+Peripatus
+White-tailed spider
+Redback spider
+Vagrant spider
+Black house spider
+Daddy longlegs spider
+Avondale spider
+Sheetweb spider
+Orb weaver spider
+Jumping spider
+Wolf spider
+Trapdoor spider
+Tunnelweb spider
+Harvestman
+Slater|woodlouse
+Earthworm
+Giant earthworm
+Glow-worm|titiwai
+Mayfly
+Stonefly
+Caddisfly
+Dragonfly
+Damselfly
+Ladybird|ladybug
+Bronze beetle|manuka beetle
+Grass grub
+Porina moth
+Kauri snail
+Brown trout
+Rainbow trout
+Chinook salmon|quinnat salmon
+Perch
+Tench
+Koi carp
+Goldfish
+Brown bullhead catfish|catfish
+Rudd
+Gambusia|mosquitofish
+Whitebait
+Inanga
+Koaro
+Lamprey|piharau
+Shortfin eel
+Smelt
+Torrentfish
+Bluegill bully
+Kahawai
+Tarakihi
+Gurnard
+Red gurnard
+John dory
+Hoki
+Orange roughy
+Kingfish|yellowtail kingfish
+Trevally
+Hapuku|groper
+Bass groper
+Blue moki
+Butterfish|greenbone
+Blue maomao
+Parore
+Red moki
+Leatherjacket
+Porcupinefish
+Spotty
+Banded wrasse
+Scarlet wrasse
+Red pigfish
+Ling
+Hake
+Southern blue whiting
+Jack mackerel
+Flounder
+Sole
+Stargazer
+Monkfish
+Elephant fish
+Ghost shark
+Rattail
+Orange perch
+Barracouta
+Gemfish
+Warehou
+Trumpeter
+Bluenose
+Albacore tuna
+Southern bluefin tuna
+Skipjack tuna
+Swordfish
+Striped marlin
+Blue marlin
+Sunfish|ocean sunfish
+Moray eel
+Conger eel
+Seahorse|pot-bellied seahorse
+Great white shark|white pointer
+Mako shark|shortfin mako
+Blue shark
+School shark|tope
+Rig|spotted dogfish
+Spiny dogfish
+Sevengill shark|broadnose sevengill shark
+Carpet shark
+Hammerhead shark|smooth hammerhead
+Bronze whaler
+Thresher shark
+Basking shark
+Porbeagle shark
+Sleeper shark
+Short-tail stingray
+Long-tail stingray
+Eagle ray
+Electric ray
+Tuatua
+Pipi
+Toheroa
+Cockle|tuangi
+Green-lipped mussel
+Blue mussel
+Scallop
+Bluff oyster
+Pacific oyster
+Kina
+Rock lobster|koura
+Freshwater crayfish|koura wai
+Paddle crab
+Hermit crab
+Spider crab
+Mud crab
+Cat's eye snail|pupu
+Sea star|starfish
+Cushion star
+Brittle star
+Sea cucumber
+Sea anemone
+Jellyfish
+Bluebottle
+Moon jellyfish
+Squid
+Arrow squid
+Giant squid
+Colossal squid
+Cuttlefish
+Argonaut|paper nautilus
+Sponge
+Bryozoan
+Krill
+Salp
+Brushtail possum
+Weasel
+Feral cat
+Ship rat
+Norway rat
+Kiore|Polynesian rat
+House mouse
+Wild pig|feral pig
+Fallow deer
+Sika deer
+Sambar deer
+Rusa deer
+White-tailed deer
+Wapiti|elk
+Himalayan tahr
+Bennett's wallaby
+Dama wallaby
+Parma wallaby
+Brush-tailed rock wallaby
+Kaimanawa horse
+Feral goat
+Arapawa goat
+Enderby Island cattle
+Auckland Islands pig
+Dairy cow
+Beef cattle
+Hereford cattle
+Angus cattle
+Friesian
+Jersey cow
+Romney sheep
+Merino sheep
+Corriedale
+Perendale
+Drysdale sheep
+Coopworth
+Angora goat
+Ostrich
+Emu
+Donkey
+Goose
+Turkey
+Pony
+Clydesdale
+Thoroughbred
+Standardbred
+Huntaway
+Heading dog
+New Zealand rabbit
+Guinea pig
+Budgie
+Cockatiel
+Canary
+Common gecko
+Pacific gecko
+Raukawa gecko
+Shore skink
+Plague skink|rainbow skink
+Yellow-bellied sea snake
+Banded sea krait
+Leatherback turtle
+Green sea turtle
+Loggerhead turtle
+Hawksbill turtle
+Brown tree frog|whistling frog
+Green and golden bell frog
+Southern bell frog|growling grass frog
+Archey's frog

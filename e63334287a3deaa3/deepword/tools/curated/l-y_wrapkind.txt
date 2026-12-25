@@ -44,3 +44,571 @@ falafel
 eggplant parmesan
 jersey mike's
 hummus and veggie
+
+[add]
+Chicken bacon wrap
+Chicken bacon sub
+Turkey bacon wrap
+Turkey bacon sub
+Ham and salami wrap
+Ham and salami sub
+Turkey and ham wrap
+Turkey and ham sub
+Roast beef and swiss wrap
+Roast beef and swiss sub
+Turkey and provolone wrap
+Turkey and provolone sub
+Steak and onion wrap
+Steak and onion sub
+Steak and pepper wrap
+Steak and pepper sub
+Chicken and pepper wrap
+Chicken and pepper sub
+Sausage and egg sub
+Bacon and cheese wrap
+Bacon and cheese sub
+Chicken and cheese wrap
+Chicken and cheese sub
+Veggie and cheese wrap
+Veggie and cheese sub
+Spinach and feta sub
+Mushroom and swiss wrap
+Mushroom and swiss sub
+Hot pastrami wrap
+Hot pastrami sub
+Smoked ham wrap
+Smoked ham sub
+Honey ham wrap
+Grilled steak wrap
+Grilled steak sub
+Lemon chicken wrap
+Lemon chicken sub
+Garlic chicken wrap
+Garlic chicken sub
+Ranch chicken sub
+Chipotle steak wrap
+Chipotle steak sub
+Southwest steak wrap
+Southwest steak sub
+Southwest turkey wrap
+Southwest turkey sub
+Bbq brisket wrap
+Bbq brisket sub
+Pork belly wrap
+Pork belly sub
+Roast pork wrap
+Roast pork sub
+Roast turkey wrap
+Roast turkey sub
+Smoked turkey wrap
+Spicy tuna sub
+Salmon sub
+Avocado turkey wrap
+Avocado turkey sub
+Chicken caesar hoagie
+Chicken caesar hero
+Chicken caesar grinder
+Chicken caesar wrap
+Chicken bacon ranch hoagie
+Chicken bacon ranch hero
+Chicken bacon ranch grinder
+Chicken bacon ranch melt
+Buffalo chicken hoagie
+Buffalo chicken hero
+Buffalo chicken grinder
+Buffalo chicken melt
+Chicken parm hoagie
+Chicken parm hero
+Chicken parm grinder
+Chicken parm melt
+Meatball parm hoagie
+Meatball parm hero
+Meatball parm grinder
+Meatball parm wrap
+Meatball parm sub
+Meatball parm melt
+Eggplant parm hoagie
+Eggplant parm hero
+Eggplant parm grinder
+Eggplant parm wrap
+Eggplant parm melt
+Italian combo hoagie
+Italian combo grinder
+Italian combo wrap
+Italian combo sub
+Italian combo melt
+Cold cut hoagie
+Cold cut hero
+Cold cut grinder
+Cold cut wrap
+Cold cut melt
+Roast beef hoagie
+Roast beef grinder
+Roast beef melt
+Pastrami hoagie
+Pastrami hero
+Pastrami grinder
+Pastrami melt
+Corned beef hoagie
+Corned beef hero
+Corned beef grinder
+Corned beef melt
+Steak and cheese hoagie
+Steak and cheese hero
+Steak and cheese wrap
+Steak and cheese sub
+Steak and cheese melt
+Chicken cutlet hero
+Chicken cutlet grinder
+Chicken cutlet wrap
+Chicken cutlet sub
+Chicken cutlet melt
+Grilled chicken hoagie
+Grilled chicken hero
+Grilled chicken grinder
+Grilled chicken melt
+Crispy chicken hoagie
+Crispy chicken hero
+Crispy chicken grinder
+Crispy chicken sub
+Crispy chicken melt
+Fried chicken hoagie
+Fried chicken hero
+Fried chicken grinder
+Fried chicken wrap
+Fried chicken melt
+Chicken salad hoagie
+Chicken salad hero
+Chicken salad grinder
+Chicken salad sub
+Chicken salad melt
+Tuna salad hoagie
+Tuna salad hero
+Tuna salad grinder
+Tuna salad sub
+Tuna salad melt
+Egg salad hoagie
+Egg salad hero
+Egg salad grinder
+Ham and cheese hoagie
+Ham and cheese hero
+Ham and cheese grinder
+Ham and cheese melt
+Turkey and cheese hoagie
+Turkey and cheese grinder
+Turkey and cheese sub
+Turkey and cheese melt
+Turkey club hoagie
+Turkey club hero
+Turkey club grinder
+Turkey club melt
+BLT hoagie
+BLT hero
+BLT grinder
+BLT melt
+Veggie hoagie
+Veggie hero
+Veggie melt
+Pepperoni hoagie
+Pepperoni hero
+Pepperoni grinder
+Pepperoni wrap
+Pepperoni melt
+Salami hoagie
+Salami hero
+Salami grinder
+Salami wrap
+Salami melt
+Capicola hoagie
+Capicola hero
+Capicola grinder
+Capicola wrap
+Capicola melt
+Prosciutto hoagie
+Prosciutto hero
+Prosciutto grinder
+Prosciutto wrap
+Prosciutto sub
+Prosciutto melt
+Sausage and pepper hoagie
+Sausage and pepper grinder
+Sausage and pepper wrap
+Sausage and pepper sub
+Sausage and pepper melt
+Pulled pork hoagie
+Pulled pork hero
+Pulled pork grinder
+Pulled pork melt
+Brisket hoagie
+Brisket hero
+Brisket grinder
+Brisket sub
+Brisket melt
+Cheeseburger hoagie
+Cheeseburger hero
+Cheeseburger grinder
+Cheeseburger melt
+Shrimp hoagie
+Shrimp grinder
+Shrimp sub
+Fried fish hoagie
+Fried fish hero
+Fried fish grinder
+Fried fish wrap
+Hummus sub
+Caprese hoagie
+Caprese hero
+Caprese grinder
+Caprese melt
+Pesto chicken hoagie
+Pesto chicken hero
+Pesto chicken grinder
+Pesto chicken sub
+Teriyaki chicken hoagie
+Teriyaki chicken hero
+Teriyaki chicken grinder
+Teriyaki chicken wrap
+Teriyaki chicken sub
+Gyro sub
+Shawarma sub
+Bacon egg and cheese hoagie
+Bacon egg and cheese hero
+Bacon egg and cheese grinder
+Bacon egg and cheese wrap
+Pizza hero
+Pizza grinder
+Pizza wrap
+Chicken teriyaki hoagie
+Chicken teriyaki hero
+Chicken teriyaki grinder
+Jerk chicken sub
+Steak hoagie
+Steak grinder
+Steak melt
+Turkey melt
+Ham sub
+Ham melt
+Tuna melt
+Meatball hoagie
+Meatball hero
+Meatball grinder
+Meatball sub
+Meatball melt
+Italian hero
+Italian grinder
+Italian sub
+Italian melt
+B.M.T.|bmt|italian bmt
+Subway Club
+Sweet Onion Chicken Teriyaki
+Chicken and Bacon Ranch Melt
+Steak and Cheese
+Rotisserie Chicken
+Oven Roasted Chicken
+Black Forest Ham
+Veggie Delite
+Meatball Marinara
+Turkey Breast
+Spicy Italian Melt
+The Philly
+The Boss
+The Monster
+The Beast
+The Champ
+The Outlaw
+Ultimate B.M.T.
+Hotshot Italiano
+Garlic Roast Beef
+The Great Garlic
+The Mexicali
+Titan Turkey
+Supreme Meats
+All-American Club
+Original Italian
+Chipotle Cheese Steak
+Club Supreme
+Mike's Famous Philly
+Jersey Shore Favorite
+Super Sub
+Club Sub
+Chicken Philly
+Vito
+Turkey Tom
+Pepe
+Big John
+Totally Tuna
+Gargantuan
+Beach Club
+Bootlegger Club
+Country Club
+Hunter's Club
+Billy Club
+Italian Night Club
+Ultimate Porker
+Club Tuna
+Club Lulu
+Smoked Ham Club
+Hook and Ladder
+Smokehouse Beef and Cheddar Brisket
+Engineer
+Firehouse Meatball
+Steamer
+New York Steamer
+Club on a Sub
+Turkey Bacon Ranch
+A Wreck|wreck
+Pizza Melt
+Shorti
+Gobbler
+Chicken Carbonara
+Prime Rib Cheesesteak
+McWrap|chicken mcwrap
+Cool Wrap|chick-fil-a cool wrap
+Kati roll|kathi roll
+Frankie
+Chapati roll
+Rolex
+Piadina
+Kebab roll
+Shawarma roll
+Paratha roll
+Chicken roll
+Paneer tikka roll
+Mutton roll
+Seekh kebab roll
+Breakfast wrap
+Rice paper wrap|rice paper roll
+Summer roll
+Chicken salad wrap
+Tuna wrap
+Turkey wrap
+Ham wrap
+Club wrap
+BLT wrap
+Buffalo chicken wrap
+Greek chicken wrap
+Falafel wrap
+Southwest wrap
+Chipotle chicken wrap
+Spicy chicken wrap
+Crispy chicken wrap
+Grilled chicken wrap
+Chicken tikka wrap
+Tandoori chicken wrap
+Thai wrap
+Asian chicken wrap
+Sesame chicken wrap
+Chicken fajita wrap
+Steak fajita wrap
+Philly cheesesteak wrap
+Cheeseburger wrap
+Bacon cheeseburger wrap
+Spinach tortilla wrap
+Tomato basil wrap
+Whole wheat wrap
+Flour tortilla wrap
+Gluten-free wrap
+Low-carb wrap
+Sun-dried tomato wrap
+Jalapeño cheddar wrap|jalapeno cheddar wrap
+Italian cold cut sub
+Ham and cheese sub
+Ham and Swiss sub
+Turkey and Swiss sub
+Turkey bacon avocado
+Smoked turkey sub
+Honey turkey sub
+Honey ham sub
+Black forest ham sub
+Prosciutto and mozzarella sub
+Caprese sub
+Chicken pesto sub
+Chicken caesar sub
+Cheesesteak sub
+Pastrami sub
+Reuben sub
+Corned beef sub
+Roast beef and cheddar
+Italian sausage sub
+Hot sausage sub
+Kielbasa sub
+Bratwurst sub
+Shrimp salad sub
+Crab salad sub
+Lobster sub
+Tuna melt sub
+Rotisserie chicken sub
+Chicken tikka sub
+Spicy chicken sub
+Nashville hot chicken sub
+Fried chicken sub
+Chicken finger sub
+BLT sub
+Club sub sandwich
+Turkey club sub
+Garden veggie sub
+Portobello sub
+Falafel sub
+Breakfast sub
+Egg and cheese sub
+Bacon egg and cheese sub
+Steak egg and cheese sub
+Sausage egg and cheese sub
+Pepperoni and cheese sub
+Salami and provolone sub
+Capicola sub
+Mortadella sub
+Bologna sub
+Cuban sandwich|cuban sub|cubano
+Medianoche
+Wedge
+Torpedo
+Submarine sandwich|submarine
+Zeppelin
+Spuckie
+Bomber
+Jambon-beurre
+Bocadillo
+Choripán|choripan
+Sabich
+Souvlaki wrap|souvlaki pita
+Doner wrap|doner kebab wrap
+Subway
+Jimmy John's
+Firehouse Subs
+Potbelly
+Quiznos
+Blimpie
+Wawa hoagie
+Which Wich
+Penn Station
+Capriotti's
+Primo Hoagies
+Charleys Philly Steaks
+Cousins Subs
+Mr. Goodcents
+Larry's Giant Subs
+Jersey Mike's Club Supreme
+Cheese steak wrap
+Chicken shawarma sub
+Steak and egg wrap
+Huevos rancheros wrap
+Chorizo wrap
+Breakfast burrito wrap
+Chicken pesto wrap
+Caprese wrap
+Turkey pesto wrap
+Turkey avocado wrap
+Chicken avocado wrap
+Turkey ranch wrap
+Spicy tuna wrap
+Smoked salmon wrap
+Lox wrap
+Crab wrap
+Lobster wrap
+Fish taco wrap
+Chicken bacon ranch wrap
+Chicken club wrap
+Chicken parm wrap
+Meatball wrap
+Italian wrap
+Ham and cheese wrap
+Ham and Swiss wrap
+Turkey and cheese wrap
+Roast beef wrap
+Pastrami wrap
+Corned beef wrap
+Reuben wrap
+Chicken teriyaki wrap
+Orange chicken wrap
+General Tso's wrap
+Sweet chili chicken wrap
+Honey garlic chicken wrap
+Lemon pepper chicken wrap
+Chicken souvlaki wrap
+Gyro wrap sandwich
+Lamb kofta wrap
+Spiced lamb wrap
+Pulled chicken wrap
+Smoked brisket sub
+Barbecue beef sub
+Barbecue pork sub
+Pulled pork sub
+Carnitas sub
+Chicken tender sub
+Popcorn chicken wrap
+Chicken nugget wrap
+Fish finger wrap
+Fish stick sub
+Tuna salad wrap
+Avocado chicken salad wrap
+Buffalo cauliflower wrap
+Sweet potato wrap
+Quinoa wrap
+Lentil wrap
+Rice and bean wrap
+Grilled halloumi wrap
+Feta and spinach wrap
+Goat cheese wrap
+Egg white wrap
+Veggie egg wrap
+Tofu scramble wrap
+Seitan wrap
+Beyond Meat sub
+Impossible sub
+Vegan meatball sub
+Vegan cheesesteak
+Tempeh wrap
+Banh mi wrap
+Korean chicken wrap
+Kimchi sub
+Bulgogi sub
+Teriyaki beef wrap
+Thai peanut wrap
+Satay chicken wrap
+Curry chicken wrap
+Butter chicken wrap
+Chicken 65 roll
+Egg roll|kolkata egg roll
+Aloo tikki wrap
+Chana wrap
+Masala dosa wrap
+Jerk pork wrap
+Plantain wrap
+Cuban wrap
+Chimichurri steak sub
+Steak bomb sub
+Chicken bomb
+Tuna and egg sub
+Antipasto sub
+Godfather sub
+Muffuletta sub
+Turkey cranberry wrap
+Turkey stuffing sub
+Leftover Thanksgiving sub
+Hot ham and cheese sub
+Ham and egg sub
+Spam wrap
+Spam musubi
+Pork roll sub|taylor ham sub
+Scrapple sub
+Chicken cheesesteak sub
+Buffalo chicken cheesesteak
+Pizza steak
+Cheese steak hoagie
+Italian hoagie
+Turkey hoagie
+Tuna hoagie
+Ham hoagie
+Roast pork Italian|roast pork sandwich
+Roast pork with broccoli rabe
+Veal sub
+Fried bologna sub
+Liverwurst sub
+Smoked sausage sub
+Andouille sub
+Hot dog sub
+Lobster roll
+Shrimp roll
+Clam roll
+Crab roll

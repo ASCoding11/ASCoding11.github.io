@@ -55,3 +55,584 @@ Go lie down in your bed
 Does this look like your toy
 How did you get out
 You stink
+
+[add]
+Good girl
+Who's a good girl|whos a good girl
+Good dog
+Good puppy
+Good pup
+Bad girl
+Naughty dog
+Naughty
+Silly dog
+Silly goose
+Goofball
+Goober
+Doofus
+Buddy
+Pal
+Bud
+Boy
+Girl
+Doggo
+Pupper
+Doggie
+Pupperoni
+Fur baby
+Furball
+Fluffball
+Floof
+Fluffy
+Cutie
+Cutie pie
+Sweetheart
+Sweet pea
+Honey
+Love
+Lovebug
+Angel
+Princess
+Prince
+Little guy
+Little man
+Big guy
+Big boy
+Chunky monkey
+Monkey
+Bubba
+Sugar
+Pumpkin
+Peanut
+Nugget
+Munchkin
+Bean
+Baby girl
+Baby boy
+Mama's boy
+Daddy's girl
+Snuggle bug
+Stinker
+Stinky
+Little stinker
+Rascal
+Troublemaker
+Trouble
+Mister
+Missy
+Pooch smooch
+Puppy dog eyes
+Puppy love
+Give me a kiss
+Give me paw|paw
+Other paw
+Shake hands
+Gimme five
+Gimme paw
+Down
+Lie down
+Drop
+Leave
+Out
+Release
+Free
+Okay
+Break
+OK go
+Let go
+Spit it out
+Drop the ball
+Get the ball
+Go get the ball
+Where's the ball|wheres the ball
+Throw
+Ball
+Want the ball
+Toy
+Wanna go for a walk
+Want to go for a walk
+Walkies
+Let's go for a walk|lets go for a walk
+Who wants to go for a walk
+Who wants to go outside
+Go outside
+Out you go
+In
+Inside
+Come here
+Here
+Here boy
+Here girl
+Come on
+C'mon
+Come on boy
+Over here
+This way
+Follow me
+With me
+Let's go home buddy
+Slow down
+Easy boy
+Steady
+Careful
+Watch out
+Behave
+Manners
+Say please
+Ask nicely
+Wait for it
+Okay take it
+Leave it alone
+Not yours
+Mine
+Hands off
+Paws off
+Get down
+Off the couch
+Off the bed
+Off the table
+No barking
+Quiet
+Enough barking
+Who's at the door|whos at the door
+Who is it
+Someone's here|someones here
+Go see
+Go check
+Go look
+What do you hear
+What do you smell
+What is it
+What is it boy
+Is Timmy in the well|timmys in the well
+Go get help
+Go get mom
+Go get dad
+Get the paper
+Get the remote
+Fetch the stick
+Stick
+Frisbee
+Squeaky toy
+Where's your squeaky|wheres your squeaky
+Where's your bone|wheres your bone
+Bone
+Chew toy
+Rope toy
+Kong
+Bully stick
+Peanut butter
+Want some peanut butter
+Want a treat
+Treat time
+Snack
+Snacky
+Want a snack
+Num nums
+Yum yum
+Yummy
+Is it good
+Is that good
+Good
+That's enough food|thats enough
+Food
+Hungry boy
+Are you hungry
+Are you thirsty
+Water
+Drink
+Drink some water
+Bowl
+Eat your food
+Eat
+Finish your food
+Slow down eating
+Bedtime
+Go to bed
+Bed
+Crate
+Kennel up
+Load up
+Car ride
+Wanna go for a ride
+Ride in the car
+Go to the vet
+Vet
+Groomer
+Doggy daycare
+Bath
+Bathtime
+Shake it off
+Brush
+Brushing time
+Nail trim
+Medicine
+Pill time
+Collar
+Harness
+Leash on
+Put your leash on
+Let's get your harness on
+Hold still for me
+Almost done
+All done
+Done
+Finished
+That's it|thats it
+Nope
+No no no
+Uh uh
+Ah ah
+Eh eh
+Hey hey hey
+Hey you
+Hey there
+Hi
+Hello
+Hi buddy
+Hello there
+Hey pup
+Hi baby
+Hello sweetie
+Who's this|whos this
+Who are you
+What's your name|whats your name
+Can I pet your dog|can i pet him
+Aren't you cute|arent you cute
+Aren't you a good boy|arent you a good boy
+Look at you
+Look at that face
+Look at those eyes
+Look at those ears
+You're so handsome|youre so handsome
+You're so beautiful|youre so beautiful
+You're so sweet|youre so sweet
+You're a goofball|youre a goofball
+You're the best|youre the best
+You're the best boy|best boy
+Best girl
+Best dog ever
+Bestest boy
+Good boy yes you are
+Yes you are
+Who's my good boy|whos my good boy
+Who's my good girl|whos my good girl
+Who's my baby|whos mommy's baby
+Mommy loves you
+Daddy loves you
+I love you too
+Love you
+Love you buddy
+Love you so much
+Kisses for mommy
+Give kisses
+No kisses
+Snuggle
+Cuddle
+Come cuddle
+Come snuggle
+Belly rubs
+Scratches
+Ear scratches
+Pets
+Want pets
+Good pets
+Tummy rubs
+Tummy
+Feet
+Wipe your paws
+Wipe your feet
+Muddy paws
+You're dirty|youre dirty
+You're all wet|youre all wet
+You're stinky|youre stinky
+You smell bad
+Bath time buddy
+Stay put
+Stay there
+Stay right there
+Don't move|dont move
+Hold
+Hold it
+Sit stay
+Down stay
+Wait here
+Wait your turn
+Patience
+Easy does it
+Nice
+Nice and easy
+Gently
+Soft mouth
+Take it nice
+Leave it buddy
+Drop it now
+No bite
+Ouch
+Ow
+That hurt
+Too rough
+Play nice
+Be gentle
+Make friends
+Say hi
+Go play
+Go on
+Go on then
+Go away now
+Shoo
+Scoot
+Scoot over
+Move over
+Make room
+Excuse me
+Pardon me
+Bless you buddy
+Gesundheit
+You're ok|you're okay buddy
+You're safe|youre safe
+It's just thunder|its just thunder
+It's just fireworks|its just fireworks
+Don't be scared|dont be scared
+Don't worry|dont worry
+I'm here|im here
+I'm right here
+Mommy's here|mommys here
+Daddy's here
+Who's home|whos home
+I'm home buddy
+Welcome home
+Did you have a good day
+How was your day
+How are you
+How's my boy|hows my boy
+How's my girl|hows my girl
+Are you happy
+Are you excited
+Are you ready
+Ready to go
+Let's do this|lets do this
+Let's roll|lets roll
+Up up
+Jump up
+Hop
+Over
+Under
+Through
+Tunnel
+Weave poles
+Table
+Target
+Jump through the hoop
+Hoop
+Agility
+Climb
+Paws up on the table
+Chin
+Chin rest
+Head down
+Settle in
+Go to your mat
+Mat
+Go to place
+Go to your spot
+Spot
+Your spot
+Go to your bed
+Leave the squirrel
+Squirrel squirrel
+Get the squirrel
+Bird
+Kitty
+Where's the kitty|wheres the kitty
+Where's the cat|wheres the cat
+Get the mouse
+Rabbit
+Bunny
+Bunny bunny
+Get the bunny
+Find the treat
+Find mommy
+Find daddy
+Hide and seek
+Where's the toy|wheres the toy
+Find your toy
+Nose work
+Track
+Sniff it
+Who's that|whos that
+Who's outside|whos outside
+Bark bark
+Speak up
+Say I love you
+Say hello
+Say please buddy
+Howl
+Sing
+Sing for me
+Sing a song
+Talk
+Use your words
+Tell me
+What are you saying
+Are you talking to me
+I know
+I know buddy
+I hear you
+I see you
+I'm coming
+Coming
+Hang on
+One second
+Just a minute
+In a minute
+Later
+Not now
+Maybe later
+Soon
+Mama's coming
+Be back soon
+I'll be back|ill be back
+Be good while I'm gone
+Guard the house
+Watch the house
+Protect
+Take care of the house
+Good night buddy
+Sweet dreams
+Night night
+Sleep tight
+Go night night
+Morning sunshine
+Rise and shine
+Wakey wakey
+Wake up
+Get up
+Up you get
+Time to get up
+Breakfast time
+Lunch time
+Snack time
+Walk time
+Play time|playtime
+Potty time
+Go pee pee
+Go potty outside
+Go do your business
+Do your thing
+Go make
+Get busy
+Busy busy
+Hurry
+Quickly
+Good potty
+Good pee
+Good poop
+Not in the house
+Outside potty
+Bad
+Shame on you
+Shame
+Guilty
+You know what you did
+Look what you did
+Who did that
+Was it you
+What happened here
+What happened
+What's going on|whats going on
+What's up|whats up
+Sup dog
+Yo
+Wassup dog
+Who let the dogs out
+Release the hounds
+Crazy dog
+Zoomies
+You've got the zoomies|zoomies again
+Calm
+Chill
+Chill out
+Take it easy
+Breathe
+Shh shh
+Quiet please
+Indoor voice
+Inside voice
+Not so loud
+Too loud
+Pipe down
+Whisper
+Gentle bark
+Good quiet
+Thank you for telling me
+Thanks buddy
+Good alert
+Good watch
+Good stay
+Good wait
+Good down
+Good come
+Good heel
+Good leave it
+Good drop
+Good catch
+Nice catch
+Great catch
+Good fetch
+Good try
+Almost
+Nice try
+Try again
+One more time
+Again
+Do it again
+Show me
+Show off
+Show me your trick
+Trick
+Do a trick
+Party trick
+Roll
+Spin around
+Turn around
+Twirl
+Circle
+Figure eight
+Sit up
+Stand tall
+Beg nicely
+Bang bang
+Play dead bang
+Dead dog
+Rollover
+Belly up
+Shake paw
+High ten
+Fist bump
+Hi five
+Low five
+Peekaboo
+Cover your eyes
+Shame cover
+Hide your face
+Bow down
+Take a bow
+Curtsy
+Wave bye bye
+Bye bye
+Say bye bye
+See you soon
+Goodbye
+Later gator
+Ciao
+Adios
+Sayonara
+Sit boy
+Sit down boy
+Stay boy
+Come boy
+Down boy
+Fetch boy
+Speak boy
+Heel boy

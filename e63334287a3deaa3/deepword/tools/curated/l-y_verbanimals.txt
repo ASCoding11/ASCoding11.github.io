@@ -35,6 +35,7 @@ Worm
 Clam
 Hound
 --- 30
+Catfish
 
 [gem]
 Buffalo
@@ -45,3 +46,62 @@ Skate
 Perch
 Grouse
 Beaver
+
+[add]
+Beetle
+Raven
+Eagle
+Peacock
+Stint
+Pout
+Spot
+Scallop
+Winkle|periwinkle
+Lobster
+Crayfish
+Earwig
+Butterfly
+Yak
+Turtle
+Fowl
+Hinny
+Monitor|monitor lizard
+Pike
+Cod
+Tope
+Kit
+Cub
+Pug
+Poodle
+Plug
+Fluke
+Chum|chum salmon
+Nanny|nanny goat
+Chow|chow chow
+Chamois
+Pen
+Mount
+Catfish
+Porpoise
+Snail
+Bunny|bunny hop
+Shepherd
+Cockle
+Leech|leach
+Frog|leapfrog
+Pig|piggyback
+Duck|duk|duc
+Bear|bare
+Seal|seel
+Fish|fihs
+Monkey|monkie
+Horse|hors
+Bug|bugg
+Crane|crain
+Squirrel|squirl|skwirl
+Chicken|chikin
+Wolf|wofl
+Weasel|weezel|wiesel
+Snake|snak
+Hawk|hauk
+Worm|werm

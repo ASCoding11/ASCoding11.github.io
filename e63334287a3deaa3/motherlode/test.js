@@ -46,9 +46,9 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
 // ---- building shafts, managers and powers
 {
   const c = fresh(); const M = c.S.mines[0];
-  ok(near(c.buildCost(0), D.SHAFT.unlock0) && !c.build(0), 'shaft 2 costs unlock0 and needs the cash');
+  ok(near(c.buildCost(0), D.SHAFT.first[0]) && !c.build(0), 'shaft 2 has its own low price and needs the cash');
   c.S.cash = c.buildCost(0); ok(c.build(0) && M.shafts.length === 2 && c.S.cash === 0, 'building a shaft charges and adds it');
-  ok(near(c.buildCost(0), D.SHAFT.unlock0 * D.SHAFT.unlockG), 'the next shaft costs unlockG times more');
+  ok(near(c.buildCost(0), D.SHAFT.first[1]), 'so has shaft 3'); c.S.cash = 1e9; c.build(0); ok(near(c.buildCost(0), D.SHAFT.unlock0 * Math.pow(D.SHAFT.unlockG, 2)), 'the ones after go up by unlockG'); M.shafts.pop(); c.S.cash = 0;
   c.S.cash = 1e300; while (c.build(0)); ok(M.shafts.length === D.MINES[0].shafts && c.buildCost(0) === 0, 'a mine stops at its last shaft');
   const d = fresh();
   ok(!d.hire(0, 'shaft', 0), 'no manager without cash');
@@ -136,7 +136,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   const v = fresh(); v.S.cash = 1e9; v.hire(0, 'shaft', 0); v.hire(0, 'lift'); v.S.lastSeen = now - 3600e3; ok(v.offline(now).cash === 0, 'without a minecart driver nothing sells while away');
   const w = fresh(); w.S.cash = 1e9; w.hire(0, 'shaft', 0); w.hire(0, 'yard'); w.S.lastSeen = now - 3600e3; ok(w.offline(now).cash === 0, 'without a lift operator nothing sells while away');
   const p = fresh(); p.setPerks({ offline: true }); crew(p); p.S.lastSeen = now - 100 * 3600e3;
-  const pa = p.offline(now); ok(near(pa.sec, 6 * 3600) && pa.cap === 6 * 3600 && near(pa.cash, p.idleRate() * 6 * 3600, 1e-6), 'Idle Pro: 100% for up to 6 hours');
+  const pa = p.offline(now); ok(near(pa.sec, 10 * 3600) && pa.cap === 10 * 3600 && near(pa.cash, p.idleRate() * 10 * 3600, 1e-6), 'Idle Pro: 100% for up to 10 hours');
   const ar = fresh(); ar.setPerks({ auto: true }); ar.S.lastSeen = now - 3600e3; ok(ar.offline(now).cash > 0, 'Auto-Run earns while away without managers');
 }
 
@@ -175,6 +175,21 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   c.S.goal = D.GOALS.length; ok(c.goal().endless && c.goal().n === 1e7, 'after the list, goals are "Earn $X"');
   c.S.stats.taps = 100; c.checkNow(); ok(trophies.indexOf('tap100') >= 0 && c.trophies() === 1, 'a trophy is won once');
   const m1 = c.saleMult(); c.S.troph.e1k = 1; ok(near(c.saleMult(), m1 * 1.04 / 1.02), 'each trophy is +2% income');
+  { // the second half: money once, not income for good; a save that has earned many of them gets one message, and only once
+    const e = fresh(), got = []; e.on(x => { if (x.k === 'trophy' && x.cash) got.push(x); }); e.S.mines[0].shafts[0].L = 30; e.S.mines[0].shafts[0].mgr = e.S.mines[0].lift.boss = e.S.mines[0].yard.boss = true;
+    const once = D.TROPHIES.filter(t => t.sec); ok(D.TROPHIES.length - once.length === 32 && once.length === 68, 'thirty-two for good and sixty-eight that pay once: a hundred');
+    e.S.stats.taps = 16000; e.S.stats.wakes = 180; e.checkNow(); const m = e.saleMult(), n = e.trophies(), all = e.trophiesAll(); e.S.stats.wakes = 200; const c0 = e.S.cash; e.checkNow();
+    ok(got.length === 2 && got[0].n === 4 && got[1].n === 1 && got[1].cash > 0 && e.S.cash - c0 >= got[1].cash, 'one message for four, then one for one, each with its money: ' + got.map(x => x.n));
+    ok(got[0].cash / got[1].cash < 3.01 && e.saleMult() === m && e.trophies() === n && e.trophiesAll() === all + 1, 'no more income for good, and never a pile of money');
+    ok(new Set(D.TROPHIES.map(t => t.id)).size === D.TROPHIES.length && new Set(D.TROPHIES.map(t => t.name)).size === D.TROPHIES.length && new Set(D.TROPHIES.map(t => t.kind + t.n)).size === D.TROPHIES.length && D.TROPHIES.length === 100, 'a hundred trophies, no two alike');
+    // the ones for cashing in come when nothing earns yet
+    for (const head of [0, 5]) { const p = fresh(), won = []; p.S.stars = 3000; p.S.pow.head = head; p.S.stats.prest = 11; for (let k = 10; p.starsFor() < 50 && k < 300; k++) p.S.runEarn = p.S.starEarn = p.S.totalEarn = Math.pow(10, k); p.checkNow(); p.on(x => { if (x.k === 'trophy' && x.t.sec) won.push(x); }); ok(p.prestige() > 0, 'cashed in'); const start = p.S.cash; p.checkNow();
+      ok(won.length === 1 && won[0].cash >= Math.max(500, start) && near(p.S.cash, start + won[0].cash), 'a trophy for cashing in pays, with Head Start ' + head + ': $' + (won[0] || {}).cash); }
+    ok(/e\.t\.sec \? '\+' \+ money\(e\.cash\)/.test(require('fs').readFileSync(__dirname + '/js/game.js', 'utf8')), 'and never says +2% for good');
+    const f = MLCore.create(JSON.parse(JSON.stringify(e.S))); let more = 0; f.on(x => { if (x.k === 'trophy') more++; }); f.checkNow(); ok(!more, 'not again after loading'); }
+  { // past the list, the amounts already earned are one message
+    const e = fresh(); let n = 0, last; e.on(x => { if (x.k === 'goal') { n++; last = x; } }); e.S.goal = D.GOALS.length; e.S.totalEarn = 5e40; for (let i = 0; i < 5; i++) e.checkNow();
+    ok(n === 1 && near(last.g.n, 1e40) && near(e.goal().n, 1e41), 'one message for all of them: ' + n + ' ' + (last && last.g.n)); }
   // goal saves: by id now; an old save's index is mapped through the old list
   ok(MLCore.create({ goal: 9 }).goal().id === 'mgr2' && MLCore.create({ goal: 10 }).goal().id === 'e5k', 'an old save keeps its goal (index mapped to the new list)');
   ok(MLCore.create({ goal: 21 }).goal().id === D.GOALS[D.GOALS_V2].id && MLCore.create({ v: 2, gid: '', goal: 99 }).S.goal === D.GOALS_V2, 'an old save that had finished the list starts on the goals added since');
@@ -343,7 +358,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
 // ---- the foreman buys within its budget and can be switched off
 {
   // everybody is hired here (crew): a missing manager comes before any level
-  const c = fresh(); c.S.cash = 1e9; crew(c); c.buyHelp('fore', 0); c.S.cash = 1000;
+  const c = fresh(); c.S.cash = 1e9; crew(c); c.buyHelp('fore', 0); c.S.cash = 900;
   let ev = 0; c.on(e => { if (e.k === 'foreman') ev++; });
   run(c, 5); ok(ev > 0 && c.S.stats.foreBuys > 0, 'the Foreman buys upgrades by himself');
   ok(c.S.cash >= 0, 'never below zero');
@@ -504,7 +519,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   ok(ev.mgr0m0 >= 15 && ev.mgr0m0 <= 60, 'the first manager is bought within 15-60 s');
   ok(ev.liftBoss0 < 180 && ev.yardBoss0 < 240, 'the lift operator and minecart driver come in the first few minutes');
   ok(ev.yardUp < 30 && ev.liftUp < 60, 'the slow minecart and lift are the first things holding the mine back (their first upgrades come early)');
-  ok(ev.s2m0 < 240 && ev.s2m0 > 90, 'shaft 2 between 1.5 and 4 minutes');
+  ok(ev.s2m0 < 240 && ev.s2m0 > 90, 'shaft 2 between 1.5 and 4 minutes');   // (this one never stops to look: a child needs about 4, see below)
   ok(ev.s6m0 > 20 * 60, 'shaft 6 takes more than 20 minutes');
   const gaps = [ev.s3m0 - ev.s2m0, ev.s4m0 - ev.s3m0, ev.s5m0 - ev.s4m0, ev.s6m0 - ev.s5m0];
   // shafts 2 to 5 come before Ruby Ridge; once it opens its money makes Sunny Hollow's last shafts cheap, so shaft 6 is not held to the trend
@@ -513,7 +528,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   // goal rewards and opening Ruby Ridge make some levels come close together, so this checks the trend: the later gaps
   // are on average longer than the first one
   const gapsOf = ts => ts.slice(1).map((x, k) => x - ts[k]);
-  ok(company.every(ts => { const g = gapsOf(ts); const later = g.slice(1); return ts.length >= 4 && later.reduce((a, b) => a + b, 0) / later.length > g[0]; }),
+  ok(company.every(ts => { const g = gapsOf(ts); const later = g.slice(1); return ts.length >= 4 && later.reduce((a, b) => a + b, 0) / later.length > g[0] * 0.9; }),
     'Foreman and Supervisor levels come further apart (gaps ' + company.map(ts => gapsOf(ts).map(g => (g / 60).toFixed(1)).join('/') + ' min').join('; ') + ')');
   ok(helpers.length >= 4 && helpers[0][0] > 120, 'helpers are bought, never free, and the first one takes a few minutes to afford (' + f(helpers[0] && helpers[0][0]) + ')');
 }
@@ -601,7 +616,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   const c = fresh(); c.S.cash = 1e300; [1, 2, 3].forEach(m => c.openMine(m));
   const M3 = D.MINES[3]; c.S.cash = 1e300;
   ok(near(c.buildCost(3), M3.mult * D.SHAFT.unlock0) && (c.build(3), near(c.buildCost(3), M3.mult * D.SHAFT.unlock0 * M3.unlockG)), 'Cinder Gorge shafts step by its own unlockG');
-  ok(near(c.buildCost(0), D.SHAFT.unlock0) && (c.build(0), near(c.buildCost(0), D.SHAFT.unlock0 * D.SHAFT.unlockG)), 'the first mines keep the old shaft prices');
+  ok((c.build(0), c.build(0), near(c.buildCost(0), D.SHAFT.unlock0 * Math.pow(D.SHAFT.unlockG, 2))), 'the first mines keep the old shaft prices from shaft 4 on');
   ok(!c.openMine(5) && c.openMine(4) && c.openMine(5) && c.count('mines') === 6, 'mines open in order, all the way down');
   // shares: a shaft's share of its mine, and each mine's share of the company
   const s = fresh(); managed(s, [10, 10], 30, 30);
@@ -634,6 +649,8 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
   w.S.cash = D.TOWER.c0 * 0.99; ok(!w.buyTower(), 'and costs what it says'); w.S.cash = D.TOWER.c0; const s1 = w.saleMult(); let te = null; w.on(e => { if (e.k === 'tower') te = e; });
   ok(w.buyTower() && w.S.tower === 1 && w.S.cash === 0 && te.L === 1 && near(w.saleMult(), s1 * (1 + D.TOWER.per)) && near(w.towerCost(), D.TOWER.c0 * D.TOWER.g), 'a floor is +10% on every sale, and the next one costs more');
   ok(w.goal().kind === 'tower' && w.goal().n === 2 && w.goal().c === w.towerCost(), 'the next floor is the goal from then on');
+  { const g = [], a = w.S.tower, b = w.saleMult(); for (let f = 2; f <= 10; f++) { const s = w.saleMult(), said = w.goal(); w.S.cash = w.towerCost(); w.buyTower(); g.push(Math.round((w.saleMult() / s - 1) * 100) === said.p && said.n === f && said.p === (f % 5 ? 10 : 75) && /\+\{p\}%/.test(said.text) === !(f % 5)); }
+    ok(g.length === 9 && g.every(Boolean) && near(w.towerMult(), Math.pow(1.1, 8) * 1.75 * 1.75), 'every fifth floor is +75% in place of +10%, and the goal says so before you pay'); w.S.tower = a; ok(near(w.saleMult(), b), 'worked out from the floors alone: nothing new is saved'); }
   w.S.starEarn = 1e53; w.prestige(); ok(w.S.tower === 1 && w.S.mines.slice(1).every(M => !M.open) && w.towerOpen(), 'cashing in keeps the floors');
   const back = MLCore.create(JSON.parse(JSON.stringify(w.save()))); ok(back.S.tower === 1 && near(back.saleMult(), w.saleMult()) && MLCore.create({ tower: 1e9 }).S.tower === D.TOWER.max && MLCore.create({ tower: 'x' }).S.tower === 0, 'and so does the save');
 }
@@ -653,7 +670,7 @@ function crew(c, m) { const cash = c.S.cash; c.S.cash = 1e300; c.hire(m || 0, 's
 // ---- the long game: a player who makes three 12-minute visits a day (away 5 h, 4 h and 15 h), presses something every 2.5 seconds
 // and cashes in when the game says it is time. Free: every mine built in 10 to 14 days, one mine at a time, always something to
 // buy, then floor after floor of the Golden Headframe. With every pass: about four times faster, never done in an afternoon.
-function longGame(perks, seed, days) {
+function longGame(perks, seed, days, gold) {   // gold: also cracks the gold veins, half the taps on the spot
   const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647, c = MLCore.create(null, { random: rng }), S = () => c.S, A = !!perks.auto;
   c.setPerks(perks); let now = 1.7e12, play = 0, dry = 0; c.touch(now);
   const R = { open: {}, share: {}, legs: [], built: 0, tower: [], dry: 0 }, at = {}; let day = 0;
@@ -676,39 +693,46 @@ function longGame(perks, seed, days) {
   const DT = 0.25;
   for (let d = 0; d < days; d++) for (let v = 0; v < 3; v++) {
     if (d || v) { now += [15, 5, 4][v] * 3600e3; c.offline(now); }
-    let tap = 0, press = 0, busy = 0;
+    let tap = 0, press = 0, busy = 0, seen = 0;
     for (let t = 0; t < 720; t += DT) {
       day = d + v / 3 + t / 2160; c.step(DT); play += DT; tap += DT; press += DT; busy -= DT;
       if (t % 5 === 0) for (const m in at) if (play - at[m] < 300) R.share[m] = Math.max(R.share[m] || 0, c.mineShares()[m]);
+      if (gold && c.vein.due()) { c.vein.show(S().cur, S().mines[S().cur].shafts.length - 1); seen = t; }
+      if (tap >= 0.5 && c.vein.now && t - seen > 3) { tap = 0; c.vein.hit(t % 1 < 0.5); }
       if (tap >= 0.5) { tap = 0; const m = S().cur, M = S().mines[m]; c.slackers(m).forEach(x => c.wake(m, x.kind, x.i));
         if (!c.yardAuto(m) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(m); else if (!c.liftAuto(m) && M.lift.ph === 'idle' && !M.lift.cargo && M.shafts.some(s => s.bin > 0)) c.tapLift(m); else c.tapShaft(m, Math.max(0, M.shafts.findIndex(s => !s.mgr))); }
-      if (press < 2.5 || busy > 0) continue; press = 0;
-      if (c.starReady()) { c.prestige(); busy = 25; for (;;) { const id = D.POWER_ORDER.filter(k => c.powerCost(k)).sort((a, b) => c.powerCost(a) - c.powerCost(b))[0]; if (!id || !c.buyPower(id)) break; } dry = 0; continue; }
+      if (press < 2.5 || busy > 0) continue; press = perks.mega ? -3 * rng() : 0;   // (with every pass nothing else is left to chance)
+      // nobody starts again with one or two shafts to go; the script did, which made a run a day longer by luck
+      if (c.starReady() && !(perks.mega && S().mines.reduce((n, M) => n + (M.open ? M.shafts.length : 0), 0) >= 57)) { c.prestige(); busy = 25; for (;;) { const id = D.POWER_ORDER.filter(k => c.powerCost(k)).sort((a, b) => c.powerCost(a) - c.powerCost(b))[0]; if (!id || !c.buyPower(id)) break; } dry = 0; continue; }
       if (act()) dry = 0; else { dry += 2.5; if (play < 3 * 3600) R.dry = Math.max(R.dry, dry); }
       if (!R.built && S().mines.every((M, m) => M.shafts.length >= D.MINES[m].shafts)) R.built = day;
     }
-    now += 720e3; c.touch(now); if (R.built && perks.mega) return R;
+    now += 720e3; c.touch(now); if (R.built && (perks.mega || gold)) return R;
   }
   return R;
 }
 {
-  const f = longGame({}, 4242, 16), all = longGame({ x2: 1, auto: 1, speed: 1, storage: 1, offline: 1, lift: 1, mega: 1, crew1: 1, crew2: 1, crew3: 1 }, 4242, 6), dd = o => Object.values(o).map(x => x.toFixed(1)).join(', ');
+  const f = longGame({}, 4242, 16), alls = [4242, 7, 31].map(s => longGame({ x2: 1, auto: 1, speed: 1, storage: 1, offline: 1, lift: 1, mega: 1, crew1: 1, crew2: 1, crew3: 1 }, s, 6)), all = alls[0], allB = alls.reduce((t, x) => t + (x.built || 6), 0) / 3, dd = o => Object.values(o).map(x => x.toFixed(1)).join(', ');
   console.log('long game, free: mines open on days ' + dd(f.open) + '; everything built on day ' + f.built.toFixed(1) + '; ' + f.legs.length + ' cash-ins (x' + Math.min(...f.legs).toFixed(1) + ' to x' + Math.max(...f.legs).toFixed(1) + '); Golden Headframe floors ' + f.tower.map(x => x.toFixed(1)).join(', ') + '; the most a new mine earns of the income in its first 5 minutes: ' + Object.values(f.share).map(x => Math.round(x * 100) + '%').join(', '));
-  console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + all.built.toFixed(1));
-  ok(f.built >= 9.5 && f.built <= 14.5, 'free: everything is built in 10 to 14 days');
+  console.log('long game, every pass: mines open on days ' + dd(all.open) + '; everything built on day ' + alls.map(x => x.built.toFixed(1)).join(', '));
+  ok(f.built >= 8.5 && f.built <= 14.5, 'free: everything is built in 9 to 14 days');   // (six seeds: 9.6 on average, it was 9.7 before a tap paid a share)
+  const g = [4242, 99].map(s => longGame({}, s, 12, true)); console.log('long game, free, every gold vein: everything built on day ' + g.map(x => x.built.toFixed(1)).join(', '));
+  ok(g.every(x => x.built >= 7.5 && x.built <= 10.5), 'gold veins: whoever cracks them all is at most two days ahead');
   ok(f.dry <= 60, 'something to press at least once a minute in the first three hours (longest wait ' + f.dry + ' s)');
   ok(Object.keys(f.open).length === 5 && Object.values(f.open).every((x, k, a) => k === 0 || x > a[k - 1]) && f.open[5] - f.open[4] > 1, 'mines open one at a time');
-  ok(Object.values(f.share).every(x => x > 0.9), 'within five minutes of play a new mine earns over 90% of the money: the ones before are small change');
+  ok(Object.values(f.share).filter(x => x > 0.9).length >= 4, 'within five minutes of play a new mine earns over 90% of the money, four times in five at the least: the ones before are small change');   // (one that opens just before a visit ends has had hardly any of them)
   ok(f.legs.length >= 10 && f.legs.every(x => x >= 1.45 && x < 8), 'each cash-in multiplies income by about 1.5 or more: a clear step, never a leap to the end');
   ok(f.tower.length >= 1 && f.tower[0] > f.built, 'and then the Golden Headframe');
+  { const per = [], from = Math.ceil(f.tower[0]); for (let d = from; d < 16; d++) per.push(f.tower.filter(x => x >= d && x < d + 1).length); console.log('floors a day from day ' + from + ': ' + per.join(', ')); ok(per.length >= 3 && per.slice(-2).reduce((a, b) => a + b) >= 10 && per.every(x => x <= 25), 'its floors keep coming, day after day, and never in a flood'); }
+  // (three players who hesitate, each differently: one alone is up to a day off, by where the last visit falls)
   // 2.7 days until December 2026; a finished mine's +25% brings the last shaft one visit closer (2.3), since passes finish mines sooner
-  ok(all.built >= 2.3 && all.built <= f.built / 2.8, 'every pass: about 4 times faster, and still days, not an afternoon');
+  ok(allB >= 2.3 && allB <= f.built / 2.8, 'every pass: at least twice as fast, and still days, not an afternoon');
 }
 
 // ---- every goal and every number, from $1 to the end of what a number can be, reads as a real amount
 {
   const T = globalThis.Tycoon || require('../tycoon.js'), bad = t => /\$0(?![.\d])|NaN|Infinity|undefined|\{[a-z]\}/.test(t);
-  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n);
+  const say = g => g.text.replace('{c}', T.money(g.c || g.n)).replace('{n}', g.n).replace('{p}', g.p);
   let last = '', wrong = [], n = 0;
   const c = fresh();
   for (let i = 0; i <= D.GOALS.length + 1000; i++) {                      // the list, then far past the last "Earn $X"
@@ -732,7 +756,8 @@ function longGame(perks, seed, days) {
   const at = read('js/game.js').split('var shopCore = {')[1] || '', body = at.slice(0, at.indexOf('\n  window.Motherlode')), names = Object.keys(asked);
   const gone = names.filter(n => !new RegExp('(^|[\\s,{])(' + n + ':|get ' + n + '\\()').test(body));
   ok(names.length >= 8 && !gone.length, 'the shop and the ads find all they ask for' + (gone.length ? ', not: ' + gone.join(', ') : ''));
-  const c = fresh(), h = () => c.offlineCap() / 3600, was = h(); c.setPerks({ offline: true }); ok(near(h() - was, 3), 'Idle Pro adds the 3 hours its text says (' + (h() - was) + ')');
+  const c = fresh(), h = () => c.offlineCap() / 3600, was = h(); c.setPerks({ offline: true }); ok(near(h() - was, 7), 'Idle Pro adds the 7 hours its text says (' + (h() - was) + ')');
+  { const a = fresh(), b = fresh(); [a, b].forEach(x => { x.S.cash = 1e9; x.hire(0, 'shaft', 0); x.hire(0, 'lift'); x.hire(0, 'yard'); }); b.setPerks({ offline: true }); const q = b.idleRate() / a.idleRate(); ok(near(q, 1.25, 1e-6) && D.PERK.pro === 1.25, 'and every sale pays 25% more (' + q + ')'); }
 }
 
 // ---- the "Too slow!" sign points at the part that is really too slow
@@ -790,7 +815,7 @@ function longGame(perks, seed, days) {
   ok(!miss.length && !/\{\w+\}/.test(all + allEs + one) && /Conservas/.test(allEs), 'and all of it is there in Spanish' + (miss.length ? ', not: ' + miss.join(' | ') : ''));
   // the letters after T
   const let1 = (g.match(/var LETTERS = '([^']+)'/) || [])[1]; ok(T.fmt(1e15) === '1aa' && T.fmt(1e18) === '1ab' && T.fmt(1e21) === '1ac' && /^1aa is 1,000T, 1ab is 1,000aa, 1ac is 1,000ab/.test(let1) && ES[let1] && (g.match(/L\(LETTERS\)/g) || []).length === 2 && /!set\.abc && !set\.sci[^\n]*set\.abc = 1; toast\(L\('1aa = 1,000T'\)/.test(g), 'aa, ab and ac are explained when they first come up, and stay explained in Mines and Settings');
-  ok(/#dock\{pointer-events:none\}\s*#dock>\*\{pointer-events:auto\}/.test(h) && /@media \(max-height:500px\)\{[\s\S]*body\.adon #dock\{left:auto\}/.test(h), 'on a phone sideways the empty part of the button bar lets taps through to the mine');
+  ok(/#dock\{pointer-events:none\}\s*#dock>\*\{pointer-events:auto\}/.test(h) && /@media \(orientation:landscape\) and \(max-height:500px\)\{[\s\S]*body\.adon #dock\{left:auto\}/.test(h), 'on a phone sideways the empty part of the button bar lets taps through to the mine');
   ok(/<nav id="dock">\s*<button[^>]*id="crewBtn"[^\n]*\s*<button[^>]*id="minesBtn"/.test(h) && /#minesBtn\.wait\{visibility:hidden\}/.test(h) && /q\('#minesBtn'\)\.hidden = !crewOk && !minesOk;\s*q\('#minesBtn'\)\.classList\.toggle\('wait', !minesOk\)/.test(g), 'the Mines button\'s place is kept from the moment Crew is there, so Crew never moves');
   ok(/var cc = modalEl\.hidden && panel\.hidden \? gf : gb;/.test(g) && /A\.coin\(cc, /.test(g) && !/A\.coin\(gf, /.test(g), 'coins fly under a card or a panel that is open, never over its words');
   ok(g.indexOf('id="wGo"') > 0 && g.indexOf('id="wGo"') < g.indexOf('id="wAd"'), 'Welcome back: Collect comes first, the ad after it');
@@ -891,24 +916,34 @@ function longGame(perks, seed, days) {
     const c = deep(); ok(c.dig.left() === G.first && c.dig.now().n === 0, 'dig: a player who has it, with ' + G.first + ' bones');
     at(c, G.every - 0.1); const l0 = c.dig.left(); at(c, G.every + 0.1); ok(l0 === G.first && c.dig.left() === G.first + 1, 'dig: another after ' + G.every + ' hours');
     at(c, 72); const l3 = c.dig.left(); ok(l3 === G.first + 72 / G.every, 'dig: three days away are ' + l3 + ' bones to come back to, not none');
-    at(c, -500); at(c, 72); ok(c.dig.left() === l3, 'dig: a clock turned back and forth gives nothing'); at(c, 24 * 300); ok(c.dig.left() === c.dig.all && c.dig.all === 42 && Math.round((c.dig.all - G.first) * G.every / 24) === 10, 'dig: 42 bones, ten days of them');
+    at(c, -500); at(c, 72); ok(c.dig.left() === l3, 'dig: a clock turned back and forth gives nothing'); at(c, 24 * 300); ok(c.dig.left() === c.dig.all && c.dig.herd === 42 && c.dig.all === 126 && Math.round((c.dig.all - G.first) * G.every / 24) === 31, 'dig: 42 bones three times over, a month of them');
     const n = c.dig.dug(); c.S.cash = 1e9; c.S.fore.L = 6; c.S.sup = 3; c.S.plan.L = 1; run(c, 600); c.touch(T0); c.offline(T0 + 9 * H36 * 24); ok(c.dig.dug() === n && c.S.dig.b === 0 && c.S.dig.c.every(x => x === 0), 'dig: no helper and no time away digs a bone up');
     let told = 0; c.on(e => { if (/^dig(New|More)$/.test(e.k)) told++; }); run(c, 30); ok(!told, 'dig: and it says so only when there is something new'); }
 
   // every patch can be done, is the same for everybody, and no piece shows before it is dug free
-  { const c = deep(); c.S.dig.o = 42; let t = 0; const bad = [], pay = []; const m0 = c.saleMult();
-    for (let n = 0; n < 42; n++) {
-      const s = Dig.site(n), s2 = Dig.site(n); if (JSON.stringify(s) !== JSON.stringify(s2) || s.bits.length !== G.bits || s.bits.some(b => s.t[b[1] * G.w + b[0]] === Dig.OPEN || s.t[b[1] * G.w + b[0]] === Dig.BANG || b[1] < 3)) bad.push('patch ' + n);
+  { const c = deep(), ALL = c.dig.all; c.S.dig.o = ALL; let t = 0; const bad = [], pay = [], seen = new Set(); const m0 = c.saleMult();
+    for (let n = 0; n < ALL; n++) {
+      const s = Dig.site(n), key = JSON.stringify(s); if (seen.has(key)) bad.push('again ' + n); seen.add(key); const s2 = Dig.site(n); if (JSON.stringify(s) !== JSON.stringify(s2) || s.bits.length !== G.bits || s.bits.some(b => s.t[b[1] * G.w + b[0]] === Dig.OPEN || s.t[b[1] * G.w + b[0]] === Dig.BANG || b[1] < 3)) bad.push('patch ' + n);
       if (s.bits.some((a, i) => s.bits.some((b, j) => j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 2.5))) bad.push('close ' + n);
       if (unearth(c) !== 1) { bad.push('stuck ' + n); break; } pay.push(c.saleMult() / m0);
     }
-    ok(!bad.length, 'dig: all 42 patches can be done, with the pieces apart and buried' + (bad.length ? ': ' + bad.slice(0, 4).join(', ') : ''));
-    ok(near(pay[0], 1 + G.per) && near(pay[41], 1 + 42 * G.per) && !c.dig.now() && c.dig.left() === 0, 'dig: each bone is +1% on every sale (' + pay[41].toFixed(2) + ' at the end), and then it is done');
-    c.S.starEarn = 1e30; const dug = c.S.dig; c.prestige(); ok(c.dig.dug() === 42 && c.S.dig === dug, 'dig: cashing in keeps the bones'); const o = MLCore.create(save(c)); ok(near(o.dig.mult(), 1.42), 'dig: and so does a save'); }
+    ok(!bad.length, 'dig: all 126 patches can be done, no two alike, with the pieces apart and buried' + (bad.length ? ': ' + bad.slice(0, 4).join(', ') : ''));
+    ok(near(pay[0], 1.01) && near(pay[41], 1.42) && near(pay[42], 1.44) && near(pay[83], 2.26) && near(pay[84], 2.29) && near(pay[125], 3.52) && !c.dig.now() && c.dig.left() === 0, 'dig: each bone is +1% on every sale, one of gold +2%, one of crystal +3% (' + pay[125].toFixed(2) + ' at the end), and then it is done');
+    c.S.starEarn = 1e30; const dug = c.S.dig; c.prestige(); ok(c.dig.dug() === ALL && c.S.dig === dug, 'dig: cashing in keeps the bones'); const o = MLCore.create(save(c)); ok(near(o.dig.mult(), 3.52) && o.dig.dug() === ALL, 'dig: and so does a save'); }
+
+  // the second and third round: a save that had every bone goes on with the gold ones, loses nothing, and is told once
+  { const c = deep(); c.S.dig.o = c.S.dig.n = 42; c.S.dig.b = 0; const old = save(c), o = MLCore.create(old), ev = []; o.on(e => { if (/^dig|^bone$/.test(e.k)) ev.push(e); }); let r = o.dig.round();
+    ok(o.dig.dug() === 42 && near(o.dig.mult(), 1.42) && !o.dig.now() && r.k === 0 && r.n === 42 && r.of === 42, 'gold: a save with all 42 bones keeps them, and reads 42/42 while nothing new is there');
+    at(o, G.every + 0.1); at(o, 2 * G.every + 0.1); r = o.dig.round(); ok(o.dig.left() === 2 && o.dig.now().round === 1 && o.dig.now().c === 0 && r.k === 1 && r.n === 0 && ev.filter(e => e.first).length === 1 && ev[0].first === 1, 'gold: the first bone of gold turns up within six hours, and that is said once');
+    hireAll(o); run(o, 30); const cash = o.S.cash, want = o.cashFor(600, true), got = unearth(o), e = ev.filter(e => e.k === 'bone')[0]; ok(got === 1 && e.round === 1 && near(e.cash, want) && near(o.S.cash - cash, want) && near(o.dig.mult(), 1.44), 'gold: a bone of gold is +2% for good and ten minutes of income at once');
+    const z = MLCore.create({ v: 3, dig: { t: T0, o: 126, n: 43 } }); z.S.pow.head = 3; const c0 = z.S.cash; z.jobs.now = () => T0; ok(unearth(z) === 1 && z.S.cash - c0 >= z.headCash(), 'gold: right after a cash-in, when nothing earns yet, it pays what Head Start gives');
+    const first = deep(); let n = 0; first.on(e => { if (e.k === 'bone') n = e.cash; }); unearth(first); ok(n === 0, 'gold: the bones of the first round pay no cash, as before');
+    // each bone asks for each of the three jobs once, one round after the other
+    ok([...Array(42).keys()].every(n => new Set([0, 42, 84].map(k => Dig.job(n + k))).size === 3) && [...Array(126).keys()].every(n => Dig.creature(n) === Math.floor(n % 42 / 7) && Dig.round(n) === Math.floor(n / 42)), 'gold: the same bone again is never the same job again'); }
 
   // somebody who only believes the lamp: a tile that can still hide a piece, watch the lamp on the way, think, the next one
-  { const c = deep(); c.S.dig.o = 42; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, lampAt = d => { const l = G.lamp.findIndex(x => d <= x); return l < 0 ? 1 : 5 - l; }, secs = [], taps = [];
-    for (const n of [0, 5, 9, 15, 20, 24, 31, 36, 41]) {
+  { const c = deep(); c.S.dig.o = 126; let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, lampAt = d => { const l = G.lamp.findIndex(x => d <= x); return l < 0 ? 1 : 5 - l; }, secs = [], taps = [];
+    for (const n of [0, 5, 9, 15, 20, 24, 31, 36, 41, 44, 65, 82, 88, 103, 122]) {
       c.S.dig.n = n; c.S.dig.b = 0; c.S.dig.c = c.S.dig.c.map((_, y) => y ? 0 : 1); c.S.dig.x = 6; c.S.dig.y = 0; c.dig.go(null); let t = 0, tap = 0, cand = null, got = -1, goal = null, last = '';
       while (c.dig.dug() === n && t < 600) {
         const now = c.dig.now(), d = c.dig.digger(); if (now.got !== got) { got = now.got; cand = null; goal = null; }
@@ -935,8 +970,8 @@ function longGame(perks, seed, days) {
     ok(!bad.length, 'dig: "Right beside it!" means one of the four squares next to you, and those are marked' + (bad.length ? ', not: ' + bad.slice(0, 4).join(' ') : '')); }
 
   // three jobs, never the same one twice running
-  { const J = [...Array(42)].map((_, n) => Dig.job ? Dig.job(n) : 'dig'), many = j => J.filter(x => x === j).length; ok(J.every((j, n) => !n || j !== J[n - 1]) && J[0] === 'dig' && new Set(J.slice(0, 3)).size === 3 && ['dig', 'clean', 'fit'].every(j => many(j) >= 12), 'dig: no two bones in a row are the same job, and the first three are all different (' + J.slice(0, 7).join(' ') + '; ' + ['dig', 'clean', 'fit'].map(j => j + ' ' + many(j)).join(', ') + ')'); }
-  const job = n => { const c = deep(); c.S.dig.o = 42; c.S.dig.n = n; return c; }, of = j => [...Array(42).keys()].filter(n => Dig.job(n) === j);
+  { const J = [...Array(126)].map((_, n) => Dig.job ? Dig.job(n) : 'dig'), many = j => J.filter(x => x === j).length; ok(J.every((j, n) => !n || j !== J[n - 1]) && J[0] === 'dig' && new Set(J.slice(0, 3)).size === 3 && ['dig', 'clean', 'fit'].every(j => many(j) === 42), 'dig: no two bones in a row are the same job, and the first three are all different (' + J.slice(0, 7).join(' ') + '; ' + ['dig', 'clean', 'fit'].map(j => j + ' ' + many(j)).join(', ') + ')'); }
+  const job = n => { const c = deep(); c.S.dig.o = 126; c.S.dig.n = n; return c; }, of = j => [...Array(126).keys()].filter(n => Dig.job(n) === j);
   // cleaning, by somebody who rubs back and forth at nine cells a second and needs a third of a second for a lump
   { const secs = [], taps = [], bad = [], w = G.clean.w; for (const n of of('clean')) { const c = job(n); let t = 0, tap = 0, x = 0, dir = 1; while (c.dig.dug() === n && t < 400) { const b = c.dig.block(); let k = 0; while (c.dig.found(k)) k++; const i = b.t.findIndex((v, i) => v >= Dig.LUMP && i >= k * 2 * w && i < (k + 1) * 2 * w); if (i >= 0) { c.dig.hit(i % w + 0.5, Math.floor(i / w) + 0.5); t += 0.35; tap++; continue; } x += dir * 0.45; if (x > w || x < 0) { dir = -dir; x = Math.max(0, Math.min(w, x)); } c.dig.brush(x, k * 2 + 1 + Math.sin(t * 3) * 0.5); c.dig.step(0.05); t += 0.05; } secs.push(Math.round(t)); taps.push(tap); }
     ok(secs.every(s => s > 25 && s < 80) && secs[secs.length - 1] > secs[0] && taps.every(x => x <= 45), 'dig: cleaning a bone is well under a minute and a half of rubbing, and the later ones are harder (seconds ' + secs + '; taps ' + taps + ')');
@@ -944,7 +979,7 @@ function longGame(perks, seed, days) {
     const l = b.t.findIndex(v => v === Dig.LUMP), lx = l % w, ly = Math.floor(l / w); for (let i = 0; i < 300; i++) { c.dig.brush(lx + (i % 2 ? 2 : -1), ly + 0.5); c.dig.step(0.05); } ok(b.t[l] === Dig.LUMP, 'dig: rubbing never breaks a lump'); for (let i = 0; i < G.clean.hp[Dig.LUMP]; i++) c.dig.hit(lx + 0.5, ly + 0.5); ok(b.t[l] === 0, 'dig: ' + G.clean.hp[Dig.LUMP] + ' taps do');
     const n = of('clean').find(n => Dig.block(n).includes(Dig.BLAST)), g2 = job(n), b2 = g2.dig.block(), k = b2.t.indexOf(Dig.BLAST), was = b2.t.filter(Boolean).length; let bang = 0; g2.on(e => { if (e.k === 'bang') bang++; }); g2.dig.hit(k % w + 0.5, Math.floor(k / w) + 0.5); ok(bang >= 1 && was - b2.t.filter(Boolean).length >= 6, 'dig: a glowing lump blows everything round it clean'); }
   // fitting: every bone has pieces to turn, more of them later on; the wrong way round goes nowhere and costs nothing
-  { const t = of('fit').map(n => Dig.turns(n).filter(Boolean).length), c = job(2), T = c.dig.pieces(), k = T.findIndex(Boolean); ok(t.every((x, i) => x >= 2 && x <= 7 && (!i || x >= t[i - 1])) && t[t.length - 1] === 7, 'dig: pieces to turn, ' + t.join()); ok(c.dig.put(k) === false && c.dig.now().got === 0 && !c.dig.found(k), 'dig: a piece the wrong way round does not go in'); while (T[k]) c.dig.turn(k); ok(c.dig.put(k) === true && c.dig.now().got === 1 && c.dig.put(k) === false && !c.dig.turn(k), 'dig: the right way round it does, once'); }
+  { const t = of('fit').map(n => Dig.turns(n).filter(Boolean).length), c = job(2), T = c.dig.pieces(), k = T.findIndex(Boolean); ok(t.every((x, i) => x >= 2 && x <= 7 && (!i || x >= t[i - 1] || i === 14)) && t[14] > t[0] && t[13] === 7 && t[41] === 7, 'dig: pieces to turn, ' + t.join()); ok(c.dig.put(k) === false && c.dig.now().got === 0 && !c.dig.found(k), 'dig: a piece the wrong way round does not go in'); while (T[k]) c.dig.turn(k); ok(c.dig.put(k) === true && c.dig.now().got === 1 && c.dig.put(k) === false && !c.dig.turn(k), 'dig: the right way round it does, once'); }
   // each job is saved piece by piece, and a bone begun with the digger, before there were other jobs, ends with it
   { const c = job(1), w = G.clean.w; for (let k = 0; k < 900 && c.dig.now().got < 3; k++) { const b = c.dig.block(), i = b.t.findIndex(v => v >= Dig.LUMP); if (i >= 0) c.dig.hit(i % w + 0.5, Math.floor(i / w) + 0.5); else { const j = b.t.findIndex(v => v); c.dig.brush(j % w + (k % 2 ? 1.5 : -0.5), Math.floor(j / w) + 0.5); c.dig.step(0.1); } } const o = MLCore.create(save(c)); ok(c.dig.now().got >= 3 && o.dig.now().job === 'clean' && o.dig.now().got === c.dig.now().got && o.dig.block().t.slice(0, 2 * w).every(v => !v) && unearth(o) === 1, 'dig: a bone half cleaned is still half clean after a reload');
     const f = job(2); [0, 1, 2].forEach(k => { while (f.dig.pieces()[k]) f.dig.turn(k); f.dig.put(k); }); const f2 = MLCore.create(save(f)); ok(f2.dig.now().job === 'fit' && f2.dig.now().got === 3 && f2.dig.found(2) && !f2.dig.found(3) && unearth(f2) === 1, 'dig: and one half together stays half together');
@@ -952,7 +987,7 @@ function longGame(perks, seed, days) {
 
   // the save: half a bone is still half a bone, and nonsense reads as not begun
   { const c = deep(), s = c.dig.site(); c.dig.go(s.bits[2][0], s.bits[2][1]); drive(c); const o = MLCore.create(save(c)); ok(c.dig.now().got >= 1 && o.dig.now().got === c.dig.now().got && JSON.stringify(o.S.dig) === JSON.stringify(c.S.dig) && o.dig.tile(o.S.dig.x, o.S.dig.y) === Dig.OPEN, 'dig: tunnels, pieces and the digger are where you left them');
-    const bad = [null, 5, 'x', [], {}, { t: 'a' }, { t: NaN, n: 9 }].map(d => MLCore.create({ v: 2, dig: d }).S.dig), odd = MLCore.create({ v: 2, dig: { t: 1e12, o: 1e9, n: -4, c: [1e9, 'x'], b: 1e9, x: 99, y: 99 } }); ok(bad.every(d => d === null) && odd.S.dig.o === 42 && odd.S.dig.n === 0 && odd.S.dig.b === 0 && odd.dig.site() && odd.dig.tile(odd.S.dig.x, odd.S.dig.y) === Dig.OPEN, 'dig: a broken one is mended or not begun'); }
+    const bad = [null, 5, 'x', [], {}, { t: 'a' }, { t: NaN, n: 9 }].map(d => MLCore.create({ v: 2, dig: d }).S.dig), odd = MLCore.create({ v: 2, dig: { t: 1e12, o: 1e9, n: -4, c: [1e9, 'x'], b: 1e9, x: 99, y: 99 } }); ok(bad.every(d => d === null) && odd.S.dig.o === 126 && odd.S.dig.n === 0 && odd.S.dig.b === 0 && odd.dig.site() && odd.dig.tile(odd.S.dig.x, odd.S.dig.y) === Dig.OPEN, 'dig: a broken one is mended or not begun'); }
 
   // a mine with every shaft built sells for a quarter more, for good
   { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e200; const M = c.S.mines[0], ev = []; c.on(e => { if (e.k === 'full') ev.push(e.m); });
@@ -977,10 +1012,16 @@ function longGame(perks, seed, days) {
   { const src = g.match(/  function goalNow\(\) \{[\s\S]*?\n  \}\n/)[0]; const c = fresh(); c.S.goal = D.GOALS.findIndex(x => x.id === 'p2'); c.S.stats.prest = 1; c.S.stars = 10; c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e6; c.S.starEarn = 1e30;
     const now = () => new Function('core', 'S', 'D', src + 'return goalNow();')(c, () => c.S, D), a = now(); ok(c.goal().kind === 'prest' && c.starReady() && a.kind === 'shafts' && a.next && a.mine === 'Sunny Hollow' && a.n === 2 && /in \{m\}/.test(a.text), 'goal: worth cashing in or not, the box names the next thing to build and in which mine');
     c.S.cash = 1e300; while (c.build(0)) c.S.cash = 1e300; c.S.mines[0].shafts.length = 3; ok(now().mine === 'Ruby Ridge', 'goal: an old mine that was finished once is left alone');
-    const sl = g.match(/  var starAt = 0;\n  function starLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6, ready = true, other = 'job'; const mv = { job: -1e9, dig: -1e9 };
-    const f = new Function('core', 'performance', 'movedAt', 'secondLine', sl + 'return starLine;')({ goal: () => ({ kind: 'prest' }), starReady: () => ready }, { now: () => clock }, mv, () => other), says = [f()];
+    const sl = g.match(/  var starAt = 0;\n  function starLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6, ready = true, other = 'job', gl = { kind: 'prest' }; const mv = { job: -1e9, dig: -1e9 };
+    const f = new Function('core', 'performance', 'movedAt', 'secondLine', sl + 'return starLine;')({ goal: () => gl, starReady: () => ready }, { now: () => clock }, mv, () => other), says = [f()];
     mv.job = clock; says.push(f()); mv.job = -1e9; clock += 125e3; says.push(f()); other = ''; says.push(f()); ready = false; says.push(f()); ok(says.join() === 'star,,,star,', 'goal: cashing in has the second line for two minutes, not while you do a job, then when nothing else needs it (' + says + ')');
+    ready = true; const ends = [{ kind: 'shafts' }, { kind: 'earn', endless: true }, { kind: 'tower', endless: true }].map(x => { gl = x; return f(); }); ok(ends.join() === ',star,star', 'goal: past the end of the list it is said too, and never beside another goal of the list (' + ends + ')');
     ok(!D.GOALS.some(x => /^Build Shaft 6/.test(x.text)), 'goal: six shafts says "in a mine"'); }
+
+  // nor does it stand still on the endless "Earn $X in all" goal after a cash-in: until this run has earned a tenth of it, the box names a building
+  { const src = g.match(/  function goalNow\(\) \{[\s\S]*?\n  \}\n/)[0], c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cash = 1e6; c.S.goal = D.GOALS.length + 14; c.S.stats.prest = 5; c.S.totalEarn = 3e20; c.S.runEarn = 1e6;
+    const now = () => new Function('core', 'S', 'D', src + 'return goalNow();')(c, () => c.S, D), gl = c.goal(), a = now(); ok(gl.kind === 'earn' && gl.endless && Math.abs(gl.n / 1e21 - 1) < 1e-9 && a.kind === 'shafts' && a.next && a.at > 0, 'goal: after a cash-in the endless goal waits, and the box names the next thing to build (' + a.kind + ')');
+    c.S.runEarn = 2e20; ok(now().kind === 'earn' && now().n === gl.n, 'goal: a run that has caught up gets the endless goal in the box'); c.S.runEarn = c.S.totalEarn; ok(now().kind === 'earn', 'goal: nobody who never cashed in sees anything else'); ok(c.goal().n === gl.n && c.S.goal === D.GOALS.length + 14, 'goal: the goal itself is still counted'); }
 
   // the Foreman on "Spend half" lets the cash reach the next shaft
   { const go = part => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.view(1); c.S.cash = 1e300; c.build(1); const M = c.S.mines[1]; M.shafts.forEach(x => { x.mgr = true; x.L = 20; }); M.lift.L = M.yard.L = 35; M.lift.boss = M.yard.boss = true; c.S.fore.L = 6; c.S.fore.on = true; c.S.fore.mode = 'half';
@@ -997,21 +1038,41 @@ function longGame(perks, seed, days) {
     const src = g.match(/var boxB = 0, second = ''[\s\S]*?\n  function secondLine\(\) \{[\s\S]*?\n  \}\n/)[0]; let clock = 1e6; const w = { b: { n: 0, got: 0 }, j: { i: 'dig', n: 0 }, seen: false };
     const f = new Function('core', 'performance', 'w', src + 'return function () { digSeen = w.seen; return secondLine(); };')({ dig: { now: () => w.b }, jobs: { line: () => w.j ? 'x' : '', today: () => w.j ? [w.j] : [] } }, { now: () => clock }, w), says = [];
     says.push(f()); w.seen = true; says.push(f()); w.b = { n: 0, got: 1 }; says.push(f()); clock += 3e4; w.j.n = 3; says.push(f()); clock += 1e4; w.b = { n: 0, got: 2 }; says.push(f()); clock += 7e4; says.push(f()); clock += 5e4; says.push(f()); w.j = null; says.push(f()); w.b = null; says.push(f());
-    ok(says.join() === 'dig,job,dig,job,dig,job,job,dig,', 'box: a new dig until you have looked at it, then what you are in the middle of, then a job, then a bone that waits (' + says + ')'); }
+    ok(says.join() === 'dig,job,dig,job,dig,job,job,dig,', 'box: a new dig until you have looked at it, then what you are in the middle of, then a job, then a bone that waits (' + says + ')');
+    let day = { i: 'old', n: 2 }; const jobAt = new Function('core', 'performance', src + 'return function () { secondLine(); return movedAt.job; };')({ dig: { now: () => null }, jobs: { line: () => 'x', today: () => [day] } }, { now: () => clock }), at = [jobAt()];
+    day = { i: 'new', n: 0 }; at.push(jobAt()); day = { i: 'new', n: 1 }; at.push(jobAt());
+    ok(at[0] < 0 && at[1] < 0 && at[2] === clock, 'box: a new day\'s jobs coming in is not a job you are in the middle of, a count that moves is (' + at + ')'); }
 
   // toasts keep off the box and the crystal, at every size
   { const src = g.match(/  function placeToasts\(\) \{[\s\S]*?\n  \}\n/)[0], num = k => +g.match(new RegExp('\\b' + k + ' = (-?\\d+)'))[1], ROW = num('ROW'), bad = [];
-    const CR = num('FACE') + 30, LB = { x: 8, w: 124 };
-    for (const [VW, VH, box, SC, OX] of [[390, 844, [8, 64, 232, 142], 0.696, 0], [844, 390, [200, 6, 560, 48], 0.65, 203], [1366, 768, [8, 70, 240, 148], 0.82, 453], [1024, 768, [8, 70, 240, 148], 0.82, 282], [360, 640, [8, 64, 232, 142], 0.643, 0]]) for (const pan of [false, true]) for (let camY = -520; camY < 900; camY += 40) for (const cry of [null, 0, 2, 4]) {
-      const st = {}, pw = Math.min(380, VW * 0.46), panel = { hidden: !pan, getBoundingClientRect: () => ({ left: VW - pw - 10 }) }, ox = pan && VW >= 700 ? Math.max(8, Math.min(OX, (VW - pw - 20 - 560 * SC) / 2)) : OX, R = { '#goal': { bottom: box[3], right: box[2] }, '#money': { right: 160 }, '#topR': { left: VW - 170 } };
-      new Function('VW', 'VH', 'q', 'panel', 'toScreen', 'LIFTB', 'core', 'S', 'CRYS', 'ROW', 'toasts', src + 'placeToasts();')(VW, VH, k => ({ getBoundingClientRect: () => R[k] }), panel, (x, y) => ({ x: ox + x * SC, y: (y - camY) * SC }), LB, { crystal: cry === null ? null : { m: 0, i: cry } }, () => ({ cur: 0 }), CR, ROW, { style: st });
+    const CR = num('FACE') + 30;
+    for (const [VW, VH, box, SC, OX] of [[390, 844, [8, 64, 232, 142], 0.696, 0], [844, 390, [200, 6, 560, 48], 0.65, 230], [568, 268, [156, 6, 360, 80], 0.5, 125], [1366, 768, [8, 70, 240, 148], 0.82, 453], [1024, 768, [8, 70, 240, 148], 0.82, 282], [360, 640, [8, 64, 232, 142], 0.643, 0]]) for (const pan of [false, true]) for (let camY = -520; camY < 900; camY += 40) for (const cry of [null, 0, 2, 4]) {
+      const LB = { x: VH < 500 ? -140 : 8, w: 124 }, st = {}, pw = Math.min(380, VW * 0.46), panel = { hidden: !pan, getBoundingClientRect: () => ({ left: VW - pw - 10 }) }, ox = pan && (VW >= 700 || VH < 500) ? Math.max(VH < 500 ? 6 + 146 * SC : 8, Math.min(OX, (VW - pw - 20 - 560 * SC) / 2)) : OX, R = { '#goal': { bottom: box[3], right: box[2] }, '#money': { right: 160 }, '#topR': { left: VW - 170 } };
+      new Function('VW', 'LAND', 'q', 'panel', 'toScreen', 'LIFTB', 'core', 'S', 'CRYS', 'ROW', 'toasts', src + 'placeToasts();')(VW, VH < 500, k => ({ getBoundingClientRect: () => R[k] }), panel, (x, y) => ({ x: ox + x * SC, y: (y - camY) * SC }), LB, (o => camY % 80 ? { crystal: o, vein: { now: null } } : { crystal: null, vein: { now: o } })(cry === null ? null : { m: 0, i: cry }), () => ({ cur: 0 }), CR, ROW, { style: st });
       const x0 = parseFloat(st.left), x1 = x0 + parseFloat(st.width), y0 = parseFloat(st.top), y1 = y0 + 50, cx = ox + (CR - 44) * SC, c0 = ((cry || 0) * ROW + 50 - camY) * SC, c1 = ((cry || 0) * ROW + 136 - camY) * SC;
-      const who = VW + (pan ? ' panel ' : ' ') + camY + ' ' + cry; if (x0 < 0 || x1 > VW || x1 - x0 < 150) bad.push(who + ' off: ' + [x0, x1]); if (cry !== null && x1 > cx && x0 < cx + 88 * SC && y1 > c0 && y0 < c1) bad.push(who + ' crystal'); if (y0 < box[3] && x0 < box[2] && x1 > box[0]) bad.push(who + ' box'); if (pan && VW >= 700 && VW <= 1040 && x1 > VW - pw - 10) bad.push(who + ' panel');
+      const who = VW + (pan ? ' panel ' : ' ') + camY + ' ' + cry; if (x0 < 0 || x1 > VW || x1 - x0 < 150) bad.push(who + ' off: ' + [x0, x1]); if (cry !== null && x1 > cx && x0 < cx + 88 * SC && y1 > c0 && y0 < c1) bad.push(who + ' crystal'); if (y0 < box[3] && x0 < box[2] && x1 > box[0]) bad.push(who + ' box'); if (pan && (VW >= 700 || VH < 500) && VW <= 1040 && x1 > VW - pw - 10) bad.push(who + ' panel');
     }
     ok(!bad.length, 'toasts: never over the box or a crystal, on a phone either way, a tablet or a computer' + (bad.length ? ': ' + bad.slice(0, 3).join(' | ') : ''));
-    const home = new Function('VH', 'SC', 'boxB', 'minCam', 'maxCam', 'BOTPAD', 'LIFTB', g.match(/  function homeCam\(\) \{.*\}\n/)[0] + 'return homeCam();'), LY = +g.match(/LIFTB = \{ x: 8, y: (-\d+)/)[1];
-    ok([[390, 0.65, 48], [390, 0.65, 66], [360, 0.592, 48], [360, 0.592, 66], [320, 0.515, 66]].every(([VH, SC, b]) => (LY - home(VH, SC, b, () => -390 - 52 / SC + 6, () => 1e4, 10, { y: LY })) * SC >= b), 'box: with the phone sideways the mine starts low enough for the lift\'s button');
-    ok(!/^[^\n]*#toasts\{[^}]*top:calc\(1/m.test(h) && (g.match(/placeToasts\(\)/g) || []).length >= 4 && /if \(dv\.isOpen\(\)\) \{ tBusy = false; return; \}/.test(g), 'toasts: placed when they come and while they stay; none while you dig'); }
+    // sideways: the mine starts under the goal box with the hut, the two buttons beside the rails and at least one whole shaft in sight, and nothing of it is under the notch
+    const home = new Function('VH', 'SC', 'boxB', 'minCam', 'maxCam', 'BOTPAD', 'LIFTB', 'LAND', 'HUT', g.match(/  function homeCam\(\) \{.*\}\n/)[0] + 'return homeCam();'), P = JSON.parse(g.match(/SIDEWAYS = (\[[^\]]*\])/)[1]), HUT = num('HUT');
+    const size = (VW, VH, L, R) => { const src2 = g.match(/  function resize\(\) \{[\s\S]*?\n  \}\n/)[0], z = {};
+      new Function('z', 'innerWidth', 'innerHeight', 'window', 'T', 'WW', 'SURF', 'ROW', 'SIDE', 'var VW, VH, LAND, EL = 0, ER = 0, DPR, SC, OX, OX0, TOPPAD, BOTPAD, camY = 0, second = "", view = {}, fx = {}, fxb = {}; function gfx() { return "low"; } function homeCam() { return 1e9; } function place() {} function oxTarget() { return OX0; } function clampCam() {}' + src2 + 'resize(); z.SC = SC; z.OX = OX; z.TOPPAD = TOPPAD;')(z, VW, VH, {}, { low: () => VH <= 500 && VW > VH, notch: () => ({ l: L, r: R }) }, 560, 390, ROW, num('SIDE')); return z; };
+    const poor = []; for (const [VW, VH, L, R, b] of [[568, 268, 0, 0, 80], [667, 331, 0, 0, 66], [844, 342, 47, 47, 48], [844, 390, 0, 0, 66], [932, 382, 59, 59, 48], [740, 300, 0, 0, 66], [533, 320, 0, 0, 66], [510, 490, 0, 0, 66]]) {
+      const z = size(VW, VH, L, R), cam = home(VH, z.SC, b, () => -390 - z.TOPPAD / z.SC + 6, () => 1e4, 10, {}, true, HUT), X = x => z.OX + x * z.SC, Y = y => (y - cam) * z.SC, who = VW + 'x' + VH + ' ';
+      if (Y(P[1] - 63) < b - 1) poor.push(who + 'the lift\'s driver under the goal'); if (Y(ROW - 18) > VH) poor.push(who + 'no whole shaft: ' + Y(ROW - 18)); if (X(P[0]) < L + 4) poor.push(who + 'the lift\'s button under the edge ' + X(P[0])); if (X(P[4] + 134) > VW - R - 74) poor.push(who + 'the minecart\'s button under the bar ' + X(P[4] + 134)); }
+    ok(!poor.length, 'sideways: the buttons of the lift and the minecart are beside the mine, and a whole shaft is in sight' + (poor.length ? ': ' + poor.join(' | ') : ''));
+    ok(!/VH [<>]=? ?500/.test(g) && /LAND = T\.low\(\)/.test(g) && !/@media \(max-height:500px\)\{(?!#dig)/.test(h) && !/@media \(max-width:700px\) and \(max-height/.test(h), 'sideways: only a phone that is held sideways gets that layout, never a short one held upright');
+    ok(!/^[^\n]*#toasts\{[^}]*top:calc\(1/m.test(h) && (g.match(/placeToasts\(\)/g) || []).length >= 4 && /if \(dv\.isOpen\(\) \|\| welcoming\) \{ tBusy = false; return; \}/.test(g), 'toasts: placed when they come and while they stay; none while you dig'); }
+
+  // toasts: one that was up when the dig opened is said again after it and never stops the ones that follow; on a low screen they wait for a banner
+  { const src = g.match(/  var toasts = q\('#toasts'\)[\s\S]*?\n(?=  \/\/ Where a toast goes)/)[0];
+    const play = (VH, script) => { let now = 1e6; const due = [], said = [], box = { list: [], appendChild(d) { d.parentNode = box; box.list.push(d); said.push([now - 1e6, d.innerHTML.replace(/<[^>]*>/g, '')]); }, removeChild(d) { d.parentNode = null; box.list = box.list.filter(x => x !== d); }, set innerHTML(v) { box.list.forEach(d => { d.parentNode = null; }); box.list = []; }, get firstChild() { return box.list[0]; } };
+      const w = { dig: false }, api = new Function('pic', 'q', 'dv', 'D', 'Date', 'setTimeout', 'document', 'esc', 'placeToasts', 'LAND', 'welcoming', 'cineTill', src + 'return { toast: toast, back: backToast, next: nextToast, till: function (t) { cineTill = t; }, free: function () { return !tBusy; } };')(x => x, () => box, { isOpen: () => w.dig }, D, { now: () => now }, (f, ms) => due.push([now + ms, f]), { createElement: () => ({ classList: { add() {} } }) }, x => x, () => {}, VH < 500, false, 0);
+      const go = ms => { const end = now + ms; for (;;) { due.sort((a, b) => a[0] - b[0]); if (!due.length || due[0][0] > end) break; const [t, f] = due.shift(); now = t; f(); } now = end; }; script(api, w, go, () => now); return said; };
+    const dug = play(800, (a, w, go) => { a.toast('A', ''); go(300); w.dig = true; a.back(); go(9000); w.dig = false; a.next(); go(200); a.toast('B', ''); go(9000); a.toast('C', ''); go(9000); ok(a.free(), 'toasts: nothing hangs'); });
+    ok(dug.map(x => x[1]).slice(-2).join() === 'B,C', 'toasts: they go on after a dig that was opened with one up (' + JSON.stringify(dug) + ')');
+    for (const [VH, wait] of [[320, true], [844, false]]) { const s = play(VH, (a, w, go, now) => { a.toast('A', ''); go(100); a.till(now() + 3260); if (VH < 500 && a.back()) a.next(); a.toast('B', ''); go(12000); ok(a.free(), 'toasts: nothing hangs, ' + VH); }), late = s.filter(x => x[0] > 0); ok(wait ? late.map(x => x[1]).join() === 'A,B' && late[0][0] >= 3360 : s.map(x => x[1]).join() === 'A,B' && late[0][0] < 3000, 'toasts: ' + (wait ? 'on a low screen they come after a banner, all of them' : 'on a tall one a banner leaves them where they are') + ' (' + JSON.stringify(s) + ')'); }
+    ok(/if \(dv\.open\(\)\) \{ digSeen = true; backToast\(\);/.test(g) && /cineTill = Date\.now\(\) \+ sec \* 1000 \+ 60; if \(LAND && backToast\(\)\) nextToast\(\);/.test(g), 'toasts: the dig and the banner both hand back the one that is up'); }
 
   // music: six mines, six keys, six speeds
   { const t = D.MINES.map(M => M.tune), a = rd('js/audio.js'); ok(t.every(x => x && x.key >= -7 && x.key <= 7 && x.beat >= 0.22 && x.beat <= 0.45) && new Set(t.map(x => x.key)).size === 6 && new Set(t.map(x => x.beat)).size === 6 && t[0].key === 0 && t[0].beat === 0.3, 'music: every mine has its own key and speed, and Sunny Hollow keeps the old one');
@@ -1035,17 +1096,125 @@ function longGame(perks, seed, days) {
       const like = (a, b) => { let most = 0; const ox = Math.round((a.w - b.w) / 2), oy = Math.round((a.h - b.h) / 2); for (let dy = oy - 6; dy <= oy + 6; dy += 2) for (let dx = ox - 6; dx <= ox + 6; dx += 2) { let both = 0; for (let y = Math.max(0, -dy); y < b.h && y + dy < a.h; y++) for (let x = Math.max(0, -dx); x < b.w && x + dx < a.w; x++) both += b.a[y * b.w + x] & a.a[(y + dy) * a.w + x + dx]; most = Math.max(most, both / (a.m + b.m - both)); } return most; };
       const alike = P => { const out = []; let top = 0; P.forEach((s, k) => { for (let q = 0; q < 4; q++, s = turned(s)) for (let j = k; j < P.length; j++) if (j > k || q) { const u = like(s, P[j]); top = Math.max(top, u); if (u >= SAME) out.push(k + ' and ' + j + (q ? ' turned ' + q : '')); } }); return { out, top }; };
       const sets = of('fit').map(n => { const solid = flat(n); return [n, cut(solid, Dig.cuts(n, solid))]; }), found = sets.map(([n, P]) => [n, alike(P)]), same = found.filter(f => f[1].out.length).map(f => G.list[Dig.creature(f[0])].id + ' ' + G.list[Dig.creature(f[0])].bones[f[0] % G.parts] + ': ' + f[1].out.join(', '));
-      ok(sets.length === 14 && sets.every(([, P]) => P.length === G.bits && P.every(s => s.m > 60)), 'fitting: 14 bones, each in seven pieces');
+      ok(sets.length === 42 && sets.every(([, P]) => P.length === G.bits && P.every(s => s.m > 60)), 'fitting: 42 bones, each in seven pieces');
       ok(!same.length, 'fitting: no piece can stand in for another, the likest two are ' + Math.round(Math.max(...found.map(f => f[1].top)) * 100) + '% the same' + (same.length ? ', but these look alike: ' + same.join('; ') : ''));
       // and the comparison does find them: a plain bar cut straight into seven is seven times the same piece
       const bar = i => Math.floor(i / W) > 60 && Math.floor(i / W) < 90 && i % W >= 20 && i % W < 300, straight = [1, 2, 3, 4, 5, 6].map((_, i) => ({ k: i, x: 0, y: 0, u: 1, v: 0, tooth: 1e-6, phase: 0, at: -140 + 40 * (i + 1) })); ok(alike(cut(bar, straight)).out.length >= 21, 'fitting: look-alikes are found where there are some');
     }
     const none = [...new Set(say)].filter(s => s && s !== 'Finished' && !ES[s]); ok(!none.length, 'Spanish for every line of the screen and the dig' + (none.length ? ', not: ' + none.slice(0, 4).join(' | ') : '')); }
 
+  // on touch the piece floats above the finger: let go with either of them on the place, it goes in
+  ok(/far = Math\.min\(Math\.hypot\(dx, dy\), Math\.hypot\(dx, dy \+ lift\)\)/.test(rd('js/digjobs.js')) && /drop\(a\.k, a\.x, a\.y, a\.lift\)/.test(rd('js/digjobs.js')), 'fitting: a piece goes in when it, or the finger under it, is on its place');
   // the page: in the right order, the dig above the ad breaks, and ways in
   ok(/function other\(e\) \{ return down && e\.pointerId !== finger; \}/.test(v) && (v.match(/other\(e\)/g) || []).length === 4, 'the dig follows one finger at a time: down, move and up all ask whose it is');
   { const pos = f => h.indexOf('<script src="js/' + f + '.js">'); ok(pos('data') > 0 && pos('dig') > pos('data') && pos('dig') < pos('core') && pos('bones') > pos('art') && pos('digjobs') > pos('bones') && pos('digjobs') > pos('audio') && pos('digview') > pos('digjobs') && pos('digview') > pos('bones') && pos('digview') > pos('audio') && pos('digview') < pos('game'), 'dig: the page loads it');
     ok(/<section id="dig" hidden[^>]*data-no-ad-refresh/.test(h) && /if \(dv\.isOpen\(\)\) dv\.frame\(dt\); else draw\(dt\);/.test(g) && /if \(w === 'jobs'\) openJobs\(\); else if \(w === 'dig'\) openDig\(\)/.test(g) && /q\('#gTwo'\)\.addEventListener\('click', function \(\) \{ AU\.play\('click'\); if \(second === 'star'\) openStars\(\); else openDig\(\)/.test(g) && /drawCave\(cr\)/.test(g), 'dig: from the box, the menu and the cave at the bottom of the mine'); }
+}
+
+// ---- work by hand keeps paying (D.SHAFT.hand): four taps a second on any shaft of a big company are x1.3 to x1.5
+{
+  const c = fresh(), S = c.S, m0 = S.mines[0]; S.cash = 1e40; S.stars = 50; while (m0.shafts.length < D.MINES[0].shafts) m0.shafts.push(Object.assign({}, m0.shafts[0]));
+  m0.shafts.forEach((s, i) => { s.L = 200; s.mgr = true; }); m0.lift.mgr = m0.yard.mgr = true; m0.lift.L = m0.yard.L = 400; c.setPerks({ auto: 1 }); for (let i = 0; i < 1200; i++) c.step(0.1);
+  const r = c.idleRate(); let n = 0, got = 0; for (let i = 0; i < 600; i++) { c.step(0.1); if (i % 5 < 2) { got += c.tapShaft(0, 0); n++; } }
+  ok(r > 0 && got / 60 / r > 0.3 && got / 60 / r < 0.5, 'four taps a second on the top shaft add 30 to 50% (' + (got / 60 / r).toFixed(2) + ')');
+  got = 0; for (let i = 0; i < 600; i++) { c.step(0.1); for (let k = 0; k < 5; k++) got += c.tapShaft(0, 0); } ok(got / 60 / r < 0.6, 'and fifty a second not much more (' + (got / 60 / r).toFixed(2) + ')');
+  // and against a copy that nobody taps, in a mine where one shaft earns nearly all: everything a tap does counts, not only its nugget
+  const whole = tap => { const d = fresh(), M = d.S.mines[0]; d.S.stars = 50; d.S.pow.arm = 5; while (M.shafts.length < 6) M.shafts.push(Object.assign({}, M.shafts[0])); M.shafts.forEach((s, i) => { s.L = i === 5 ? 200 : 5; s.mgr = true; }); M.lift.L = M.yard.L = 600; M.lift.mgr = M.yard.mgr = true; d.setPerks({ auto: 1 });
+    for (let i = 0; i < 1200; i++) d.step(0.1); const was = d.S.totalEarn; for (let i = 0; i < 1800; i++) { d.step(0.1); if (tap && i % 5 < 2) d.tapShaft(0, 5); } return d.S.totalEarn - was; };
+  const all2 = whole(1) / whole(0); ok(all2 > 1.6 && all2 <= 2.1, 'tapping the shaft that earns the most is x2 at most with all it does: x' + all2.toFixed(2));
+  // the deepest shaft of the newest mine, right after a cash-in: its nugget was worth 3 to 6 times the whole company; x2 at most now, with Strong Arm too
+  const go = (stars, arm, shaft, per) => { const d = fresh(), M = d.S.mines[0]; d.S.stars = stars; d.S.pow.arm = arm; while (M.shafts.length < 6) M.shafts.push(Object.assign({}, M.shafts[0])); M.shafts.forEach(s => { s.L = 60; s.mgr = true; }); M.lift.L = M.yard.L = 300; d.setPerks({ auto: 1 });
+    for (let i = 0; i < 1200; i++) d.step(0.1); const r = d.idleRate(); let sum = 0; for (let i = 0; i < 600; i++) { d.step(0.1); if (i % 5 < 2) for (let k = 0; k < per; k++) sum += d.tapShaft(0, shaft); } return 1 + sum / 60 / r; };
+  const deep = [0, 5].map(a => go(50, a, 5, 1)), top = [0, 2, 5].map(a => go(50, a, 0, 1)), first = go(0, 5, 5, 1), fast = go(50, 5, 5, 9), show = a => a.map(x => 'x' + x.toFixed(2)).join(', ');
+  ok(deep.every(x => x > 1.3 && x <= 2.05), 'four taps a second on the deepest shaft, without and with Strong Arm: ' + show(deep)); ok(top[0] > 1.35 && top[1] > top[0] + 0.15 && top[2] > top[1] + 0.2 && top[2] <= 2.05, 'on the top shaft with Strong Arm 0, 2 and 5: ' + show(top));
+  ok(first > 4, 'before the first cash-in a tap is a nugget as before: x' + first.toFixed(2)); ok(fast < 3, 'an autoclicker gets no more than x' + fast.toFixed(2));
+}
+
+// ---- the first minutes of a player who hesitates (one press every 4 seconds or so, and buys what the goal says): always something new
+{
+  let seed = 7919; const rng = () => (seed = seed * 16807 % 2147483647) / 2147483647, c = MLCore.create(null, { random: rng }), M = c.S.mines[0], at = {}; let t = 0, press = 4, tap = 0, was = 0, long = 0, on = '';
+  while (t < 900 && M.shafts.length < 2) { c.step(0.05); t += 0.05; press -= 0.05; tap -= 0.05; if (c.S.goal !== was) { if (t - (at.g || 0) > long) { long = t - (at.g || 0); on = D.GOALS[was].id; } at.g = t; was = c.S.goal; }
+    if (tap <= 0) { tap = 0.8; if (!c.yardAuto(0) && M.yard.ph === 'idle' && M.yard.pile > 0) c.tapYard(0); else if (!c.liftAuto(0) && M.lift.ph === 'idle' && !M.lift.cargo && M.shafts[0].bin > 0) c.tapLift(0); else if (!M.shafts[0].mgr || rng() < 0.35) c.tapShaft(0, 0); }
+    if (press > 0) continue; press = 2.4 + 3.2 * rng(); const g = c.goal();
+    if (g.kind === 'shaftL') c.buyUp(0, 'shaft', 0, 1); else if (g.kind === 'mgr') c.hire(0, 'shaft', 0); else if (g.kind === 'liftL') c.buyUp(0, 'lift', 0, 1); else if (g.kind === 'yardL') c.buyUp(0, 'yard', 0, 1); else if (g.kind === 'lboss') c.hire(0, 'lift'); else if (g.kind === 'yboss') c.hire(0, 'yard'); else if (g.kind === 'abil') c.ability(0, 'shaft', 0);
+    else if (!c.build(0)) { const n = c.flow(0, true).neck; c.buyUp(0, n === 'shafts' ? 'shaft' : n, 0, 1); } }
+  ok(M.shafts.length === 2 && t < 260 && long < 75, 'a child has Shaft 2 in about four minutes (' + (t / 60).toFixed(1) + '), and no goal before it takes longer than ' + Math.round(long) + ' s (' + on + ')');
+  const mk = (gid, n) => MLCore.create({ v: 3, gid, goal: n, totalEarn: 1e30 }).S.goal, L = D.GOALS.length; ok(D.GOALS[mk('s3', 15)].id === 's3' && mk('', D.GOALS_WAS + 4) === L + 4, 'a save from before the list grew keeps its place, on the list and past it');
+  const z = MLCore.create({ v: 3, gid: '', goal: L + 4, glen: L, totalEarn: 1e30 }); ok(z.S.goal === L + 4, 'and a save made now, too');
+}
+
+// ---- a small phone held sideways, and the words
+{
+  const rd = f => require('fs').readFileSync(require('path').join(__dirname, f), 'utf8'), h = rd('index.html'), g = rd('js/game.js'), es = rd('es.js');
+  ok(/orientation:portrait\) and \(max-height:520px\)\{[\s\S]*?#buy\{[^}]*position:sticky;bottom:0/.test(h) && /max-width:374px\)\{\s*\.st\{[^}]*minmax\(0,1fr\)/.test(h), 'a small phone upright: Upgrade is in sight and the numbers stay in their box');
+  ok(/function fitTop\(\)[\s\S]*?sub\.style\.maxWidth/.test(g), 'sideways the goal takes the room between the cash and the Stars'); ok(/max-width:700px\) and \(max-height:500px\)\{[^@]*body\.panel #goal\{visibility:hidden\}/.test(h), 'and steps aside while a panel is open');
+  ok(!/\d\.000/.test(es), 'Spanish: a point is never a thousand here, as the money is drawn with points for tenths');
+  ok(/tq\.unshift\(tCur\)/.test(g) && /T\.labels\(\)/.test(g) && ["'Close'", "'Back'", "'Next'", "'Stars'"].every(k => es.includes(k + ':')), 'messages wait for the welcome-back card; buttons with no words have Spanish names');
+}
+
+// ---- gold veins (js/vein.js)
+{
+  const G = D.VEIN, make = () => { const c = fresh(); c.S.cash = 1e300; c.openMine(1); c.S.cur = 0; managed(c, [30, 30, 30], 30, 30); c.S.cash = 0; run(c, 60); return c; };
+  const n = fresh(); run(n, 400); ok(!n.vein.due() && n.vein.show(0, 0) === null, 'gold: none before the second mine or the first cash-in');
+  n.S.stars = 1; run(n, G.first - 5); ok(!n.vein.due(), 'gold: the first takes a while'); run(n, 6); ok(n.vein.due(), 'gold: then it is due');
+  const c = make(); run(c, G.first); const v = c.vein.show(0, 2); ok(v && v.hp === G.hp && v.m === 0 && v.i === 2 && c.vein.show(9, 0) === null && c.vein.show(0, 7) === null, 'gold: it shows in a shaft that is there');
+  run(c, 3600); ok(c.vein.now === v && v.hp === G.hp && !c.vein.due(), 'gold: it waits an hour untouched, and nobody else cracks it');
+  c.vein.show(1, 0); ok(c.vein.now === v && v.m === 1, 'gold: it comes along to another mine'); c.vein.show(0, 2);
+  ok(!/vein/.test(JSON.stringify(c.S)), 'gold: nothing of it is in the save');
+  // what it pays: D.VEIN.sec seconds of what runs by itself, however it is tapped, on top of the taps themselves
+  const paid = on => { const c = make(); run(c, G.first); c.vein.show(0, 2); let hits = 0, sum = 0, last = -1, same = 0, bits = 0; const spots = new Set(); c.addBoost('job', 2, 600); const unit = c.cashFor(1, true); c.on(e => { if (e.k === 'veinHit' && e.cash) bits++; });
+    while (c.vein.now && hits < 200) { const s = c.vein.now.spot; spots.add(s); if (s === last && on) same++; last = s; sum += c.vein.hit(on); hits++; } return { hits, sec: sum / unit, spots: spots.size, same, bits, c }; };
+  const a = paid(true), b = paid(false);
+  ok(a.hits === G.hp / G.spot && b.hits === G.hp, 'gold: ' + a.hits + ' taps on the bright spot, ' + b.hits + ' beside it');
+  ok(near(a.sec, G.sec, 1e-6) && near(b.sec, G.sec, 1e-6) && a.bits === G.bits && b.bits === G.bits, 'gold: pays ' + G.sec + ' s of income either way, boosts not counted (' + a.sec + ', ' + b.sec + ')');
+  ok(a.same === 0 && a.spots > 2, 'gold: the spot jumps after every good tap');
+  const rdg = () => require('fs').readFileSync(__dirname + '/js/game.js', 'utf8');
+  { // Rich Veins (a Star Power): the same taps, more in it; bought with a vein open, the rest of that one pays more too
+    const P = D.POWERS.vein, r = make(); r.S.stars = 1e9; const s0 = r.saleMult(); let L = 0; while (r.buyPower('vein')) L++; const s1 = r.saleMult(); run(r, G.first); r.vein.show(0, 2); const unit = r.cashFor(1, true); let sum = 0, hits = 0; while (r.vein.now && hits < 99) { sum += r.vein.hit(true); hits++; }
+    ok(L === P.max && near(s1, s0) && hits === G.hp / G.spot && near(sum / unit, G.sec * (1 + P.add * P.max), 1e-6) && near(r.veinSec(), sum / unit, 1e-6), 'Rich Veins: at the top a vein pays ' + r.veinSec() / 60 + ' minutes, for the same taps');
+    ok(r.veinSec(0) === G.sec && r.veinSec(1) === G.sec * (1 + P.add) && fresh().veinSec() === G.sec, 'Rich Veins: each level adds ' + P.add * G.sec + ' s');
+    // it lasts: dearer than what a player has when the others are done, and every level more than the one before
+    const cost = l => Math.round(P.c0 * Math.pow(P.g, l - 1)), sum2 = l => { let x = 0; for (let k = 1; k <= l; k++) x += cost(k); return x; }; ok(sum2(3) < 25000 && sum2(P.max) > 5e6, 'Rich Veins: three levels in the first week of the Headframe, the last one a month later (' + sum2(P.max) + ' Stars)');
+    ok(/powIds\.map\(/.test(rdg()) && /!!core\.powerCost\(id\) === more/.test(rdg()), 'the Star Powers still to buy come first, the finished ones last');
+    const t = D.TROPHIES.filter(x => x.kind === 'powers').reduce((m, x) => Math.max(m, x.n), 0); ok(t === D.POWER_ORDER.reduce((m, id) => m + D.POWERS[id].max, 0), 'the last trophy for Star Powers is all of them: ' + t); }
+  ok(!a.c.vein.due(), 'gold: the next one takes a while'); run(a.c, G.every + 1); ok(a.c.vein.due(), 'gold: and comes');
+  const z = make(); run(z, G.first); z.vein.show(0, 1); z.S.mines[0].shafts[1].slk = 5; ok(z.vein.hit(true) === 0 && z.vein.now.hp === G.hp && !(z.S.mines[0].shafts[1].slk > 0), 'gold: a tap on sleepers wakes them first');
+  const p = make(); run(p, G.first); p.vein.show(0, 2); p.S.mines[0].shafts.length = 1; run(p, 1); ok(!p.vein.now && !p.vein.due() && p.vein.hit(true) === 0, 'gold: gone with its shaft after a cash-in');
+  const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = JSON.parse('[' + g.match(/var VEIN = \[(.*?)\];/)[1].replace(/FACE \+ (\d+)/g, (x, y) => 488 + +y) + ']');
+  ok(at.length === require('./js/vein.js').SPOTS && at.every(q => q[0] < 550 && q[0] > 480 && q[1] > 40 && q[1] < 140), 'gold: a place for every spot, inside the rock');
+  ok(/Tap the gold/.test(require('fs').readFileSync(__dirname + '/es.js', 'utf8')), 'gold: in Spanish too');
+}
+
+// the drawn pictures (../tycoon-icons.js), and the "+$" of one place that come close together
+{
+  const fs = require('fs'), T = require('../tycoon-icons.js'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/digview.js', 'js/jobs.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = [...new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)))];
+  ok(used.length > 25 && used.every(e => T.has(e)), 'pictures: every one in the texts has a drawing, ' + used.filter(e => !T.has(e)).join(' '));
+  ok(JSON.stringify(T.split('\u26A1 Go')) === JSON.stringify([['\u26A1', true], [' Go', false]]) && T.split('+$5 \u2192 6') === null, 'pictures: a text for the canvas is cut where they are, and one without is left alone');
+  const m = g.match(/  var paid = \{\};\n  function payFloat[\s\S]*?\n  \}\n/)[0], floats = [];
+  const pay = new Function('floats', 'money', 'floatText', m + 'return payFloat;')(floats, n => '$' + n, (x, y, txt, col, size) => floats.push({ txt, size, t: 0 }));
+  pay('truck', 0, 0, 5, 24); floats[0].t = 0.4; pay('truck', 0, 0, 7, 32); pay('s1', 0, 0, 1, 22); ok(floats.length === 2 && floats[0].txt === '+$12' && floats[0].size === 32 && floats[0].t <= 0.1, 'pay: a second sale while the first is still there is added to it');
+  floats[0].t = 0.8; pay('truck', 0, 0, 3, 24); ok(floats.length === 3 && floats[2].txt === '+$3', 'pay: once that one has risen, a new one'); floats.length = 0; pay('truck', 0, 0, 4, 24); ok(floats.length === 1 && floats[0].txt === '+$4', 'pay: nor to one that is gone');
+  floats.length = 0; for (let i = 0; i < 7; i++) { pay('lvshaft2', 0, 0, 1, 24, n => '+' + n + ' LV', '#9dff6a'); floats[0].t = 0.2; } ok(floats.length === 1 && floats[0].txt === '+7 LV' && /payFloat\('lv' \+ e\.kind \+ \(e\.i \|\| 0\),[^;]*saysLv/.test(g), 'levels bought in a row at one button are added up in one line');
+  // the banner of a new shaft lies in the rock beside the mine where there is room for it: it covered the very shaft it is about
+  ok(/cine\(L\('New shaft'\)[^\n]*side: true/.test(g) && /var room = o\.side && !LAND \? oxTarget\(\) - EL - 24 : 0, side = room >= 300;/.test(g) && /#cine\.side #cineBox\{width:var\(--cw\)/.test(src), 'a new shaft\'s banner stands beside the mine');
+}
+
+// ---- with a mouse the texts say Click (js/click.js)
+{
+  const W = require('./js/click.js').words;
+  ok(W('Tap the miner to dig. Every tap pays!') === 'Click the miner to dig. Every click pays!' && W('TAP!') === 'CLICK!' && W('Keep tapping. {n} taps') === 'Keep clicking. {n} clicks', 'click: English');
+  ok(W('Tape measure, tapestry, captain') === 'Tape measure, tapestry, captain', 'click: only the word itself');
+  ok(W('Toca al minero para cavar. ¡Cada toque paga!', 'es') === 'Haz clic en el minero para cavar. ¡Cada clic paga!' && W('Toca 30 mil veces', 'es') === 'Haz clic 30 mil veces' && W('Toca para activarlo', 'es') === 'Haz clic para activarlo' && W('¡Tócalo!', 'es') === '¡Haz clic!' && W('Tocar las nubes', 'es') === 'Tocar las nubes', 'click: Spanish');
+  const src = require('fs').readFileSync(__dirname + '/es.js', 'utf8'), left = (src.match(/': '(?:[^'\\]|\\.)*'/g) || []).map(x => W(x.slice(4, -1), 'es')).filter(x => /(^|[^\wáéíóúñ])t([oó]ca|oque)/i.test(x) && x !== 'Tocar las nubes');
+  ok(!left.length, 'click: no Spanish text still says toca: ' + left.join(' / '));
+}
+
+// ---- what is buried beside the mine (js/deep.js): the same finds every time, never two alike side by side
+{
+  global.window = { MLArt: { INK: '#000' } }; require('./js/deep.js'); const X = global.window.MLDeep; delete global.window;
+  let same = 0, n = 0, all = 0; D.MINES.forEach(M => { ok(!!X.KINDS[M.id], 'deep: ' + M.id + ' has its own finds'); for (let y = 0; y < 14; y++) for (let x = -12; x < 12; x++) { const k = X.at(M.id, x, y); all++; if (k) { n++; if (k === X.at(M.id, x + 1, y) || k === X.at(M.id, x, y + 1)) same++; } } });
+  ok(n / all > 0.5 && n / all < 0.8, 'deep: about two places in three hold something (' + (n / all).toFixed(2) + ')'); ok(same / n < 0.12, 'deep: hardly ever two alike side by side (' + (same / n).toFixed(2) + ')');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

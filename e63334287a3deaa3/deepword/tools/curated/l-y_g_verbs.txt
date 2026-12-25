@@ -43,3 +43,764 @@ double jump
 speedrun
 camp
 button-mash
+
+[add]
+Triple jump
+Long jump
+High jump
+Wall run
+Wall climb
+Ledge grab
+Hang from a ledge
+Mantle
+Vault
+Parkour
+Grapple
+Use a grappling hook
+Zipline
+Rappel
+Wingsuit
+Skydive
+Parachute
+Paraglide
+Hang glide
+Dive
+Snorkel
+Hold your breath
+Tread water
+Paddle
+Row a boat
+Fly a helicopter
+Pilot a spaceship
+Drive a tank
+Ride a motorcycle
+Ride a bike
+Ride a dragon
+Ride a dinosaur
+Ride a mech
+Ride a minecart
+Ride a train
+Mount up
+Dismount
+Hijack a car
+Steal a car
+Do a wheelie
+Do a backflip
+Do a frontflip
+Do a kickflip
+Grind a rail
+Do a trick
+Do a combo
+Land a combo
+Pull off a special move
+Use a finishing move
+Do a fatality
+Execute a combo
+Combo
+Juggle enemies
+Counter
+Counterattack
+Riposte
+Backstab
+Assassinate
+Stealth kill
+Headshot
+Snipe
+Scope in
+Reload
+Switch weapons
+Dual wield
+Throw a grenade
+Plant a bomb
+Defuse a bomb
+Set a trap
+Lay mines
+Call in an airstrike
+Use a killstreak
+Get a killstreak
+Take cover
+Peek around corners
+Lean
+Go prone
+Blind fire
+Suppress
+Flank
+Ambush
+Rush
+Push the objective
+Capture the flag
+Capture a point
+Hold the point
+Escort the payload
+Defend the objective
+Plant the spike
+Rotate positions
+Call out enemies
+Ping a location
+Use voice chat
+Type in chat
+Send an emote
+Do an emote
+Spam emotes
+Spectate a friend
+Revive a teammate
+Carry a teammate
+Share loot
+Drop loot
+Split loot
+Loot a body
+Search a crate
+Open a supply drop
+Pick up a weapon
+Swap loadouts
+Choose a loadout
+Pick a class
+Pick a hero
+Pick a champion
+Ban a champion
+Draft
+Last hit minions
+Farm minions
+Push a lane
+Gank
+Jungle
+Take a tower
+Destroy the nexus
+Build a base
+Raid a base
+Defend a base
+Build a wall
+Edit a build
+Box up
+Crank 90s
+Land at a hot drop
+Drop from the battle bus
+Stay in the circle
+Outrun the storm
+Get the victory royale
+Win a chicken dinner
+Get eliminated
+Get a kill
+Get a double kill
+Get an assist
+Carry the team
+Clutch
+Ace
+MVP
+Climb the ranks
+Rank up
+Play ranked
+Queue up
+Matchmake
+Join a lobby
+Ready up
+Make a clan
+Join a guild
+Raid a dungeon
+Run a dungeon
+Clear a dungeon
+Tank
+Heal the party
+Buff allies
+Debuff enemies
+Pull aggro
+Kite enemies
+Crowd control
+Stun
+Silence
+Root
+Knock back
+Knock down
+Grapple an enemy
+Throw an enemy
+Suplex
+Body slam
+Pin an opponent
+Uppercut
+Hadouken
+Shoryuken
+Charge an attack
+Charge up
+Power slide
+Spin attack
+Sword slash
+Swing a sword
+Shoot arrows
+Draw a bow
+Cast fireball
+Summon a creature
+Summon allies
+Transform
+Shapeshift
+Morph
+Use magic
+Use mana
+Drink a health potion
+Eat food to heal
+Rest at a bonfire
+Sit at a campfire
+Meditate
+Pray
+Light a bonfire
+Save at a save point
+Quicksave
+Quickload
+Load a checkpoint
+Hit a checkpoint
+Reach a checkpoint
+Retry
+Continue from a checkpoint
+Start a new game
+New game plus
+Pick a difficulty
+Change settings
+Adjust the volume
+Change the controls
+Remap buttons
+Turn on subtitles
+Change the camera
+Switch to first person
+Switch to third person
+Photo mode
+Take a screenshot
+Record a clip
+Share a replay
+Watch a replay
+Watch a highlight
+Livestream
+Read lore
+Read a book
+Read notes
+Listen to audio logs
+Collect collectibles
+Find easter eggs
+Find hidden items
+Find a secret level
+Unlock a secret character
+Use a cheat code
+Enter a cheat
+Use a mod
+Install mods
+Exploit a glitch
+Clip through walls
+Sequence break
+Skip a level
+Warp zone
+Use a warp pipe
+Go down a pipe
+Break a crate
+Smash pots
+Cut grass
+Burn bushes
+Bomb a wall
+Blow up a wall
+Push a block
+Slide a block
+Solve a riddle
+Crack a code
+Pick a lock
+Hack a computer
+Hack a terminal
+Disable cameras
+Distract guards
+Knock out guards
+Hide bodies
+Hide in a locker
+Hide in a bush
+Hide in the shadows
+Disguise yourself
+Wear a disguise
+Blend into a crowd
+Climb a tower
+Synchronize a viewpoint
+Leap of faith
+Scout an area
+Mark enemies
+Use binoculars
+Use night vision
+Use x-ray vision
+Track footprints
+Hunt animals
+Skin animals
+Go fishing
+Cast a line
+Reel in a fish
+Catch bugs
+Collect shells
+Pick flowers
+Gather herbs
+Gather wood
+Mine ore
+Smith weapons
+Forge armor
+Repair gear
+Sharpen a sword
+Upgrade weapons
+Upgrade armor
+Craft potions
+Cook a meal
+Bake a cake
+Make a sandwich
+Run a restaurant
+Serve customers
+Wash dishes
+Clean the house
+Do chores
+Do laundry
+Go to school
+Go to work
+Get a job
+Get married
+Have a baby
+Adopt a pet
+Buy a house
+Decorate a house
+Build a house
+Remodel a house
+Design a room
+Place furniture
+Landscape a yard
+Plant trees
+Grow crops
+Water crops
+Milk cows
+Shear sheep
+Collect eggs
+Ride a tractor
+Sell crops
+Sell items
+Haggle
+Barter
+Auction items
+Invest
+Buy stocks
+Gamble
+Play cards
+Play poker
+Play blackjack
+Spin a slot machine
+Play a minigame
+Play an arcade game in the game
+Bowl
+Golf
+Play tennis
+Play soccer
+Play basketball
+Play baseball
+Play football
+Play hockey
+Box
+Wrestle
+Skateboard
+Snowboard
+Bobsled
+Race horses
+Race cars
+Race karts
+Throw a shell
+Throw a banana peel
+Use an item box
+Draft behind a car
+Use nitro
+Take a shortcut
+Lap someone
+Do a burnout
+Tune a car
+Paint a car
+Customize a car
+Wash a car
+Fill up gas
+Pay a toll
+Get pulled over
+Escape the police
+Lose your wanted level
+Rob a bank
+Do a heist
+Run from cops
+Go to jail
+Bust out of jail
+Bribe someone
+Hire a crew
+Recruit allies
+Recruit party members
+Romance a character
+Go on a date
+Give a gift
+Make friends
+Make enemies
+Choose dialogue
+Pick a dialogue option
+Make a choice
+Make moral choices
+Change the ending
+Get a good ending
+Get a bad ending
+Get the true ending
+Watch the credits
+Beat the game
+Finish the game
+Complete the game 100 percent
+Get every achievement
+Get a platinum trophy
+Earn a trophy
+Unlock an achievement
+Earn XP
+Gain experience
+Spend skill points
+Unlock a skill
+Use a skill tree
+Allocate stats
+Respec
+Reroll
+Gacha pull
+Open loot boxes
+Buy a battle pass
+Complete daily challenges
+Log in daily
+Claim rewards
+Collect free rewards
+Buy skins
+Buy cosmetics
+Buy in-game currency
+Earn gems
+Earn V-Bucks|vbucks
+Spend coins
+Collect stars
+Collect power stars
+Collect moons
+Collect gold
+Collect gems
+Collect hearts
+Collect keys
+Find a key
+Open a door
+Unlock a door
+Open a gate
+Enter a portal
+Go through a portal
+Travel between worlds
+Change dimensions
+Time travel
+Rewind time
+Slow down time
+Stop time
+Bullet time
+Freeze time
+Go into slow motion
+Fly a jet
+Fly a dragon
+Barrel roll
+Do a loop
+Land a plane
+Dock a ship
+Fire cannons
+Board a ship
+Sink a ship
+Sail the seas
+Find treasure
+Dig for treasure
+Follow a treasure map
+Explore caves
+Explore dungeons
+Explore space
+Explore the ocean
+Explore an island
+Map the world
+Discover new lands
+Name a planet
+Land on a planet
+Mine asteroids
+Build a spaceship
+Build a city
+Build a theme park
+Build a zoo
+Build a railroad
+Build roads
+Lay track
+Zone land
+Manage money
+Set taxes
+Run a city
+Rule a kingdom
+Lead an army
+Command troops
+Conquer territory
+Declare war
+Make peace
+Form an alliance
+Trade resources
+Research technology
+Win by culture
+Win by science
+Win a war
+Defend a castle
+Lay siege
+Build a castle
+Build a tower
+Build defenses
+Place towers
+Upgrade towers
+Survive waves
+Survive the night
+Survive zombies
+Kill zombies
+Board up windows
+Fight off zombies
+Light a fire
+Build a shelter
+Find food
+Find water
+Stay warm
+Manage hunger
+Manage thirst
+Sleep in a bed
+Skip the night
+Set your spawn point
+Die
+Get killed
+Get a game over
+Continue after game over
+Insert coin
+Enter initials
+Set a record
+Beat a record
+Beat your best time
+Race a ghost
+Get a gold medal
+Get three stars
+Get an S rank
+Perfect a level
+Go for a no hit run
+Play on hard mode
+Play on easy mode
+Play co-op
+Play split screen
+Play online
+Play offline
+Play local multiplayer
+Play solo
+Play duos
+Play squads
+Make a party
+Party up
+Leave a party
+Kick a player
+Report a player
+Block a player
+Add a friend
+Send a friend request
+Gift an item
+Trade items
+Trade Pokemon
+Battle a friend
+Duel
+Challenge a gym leader
+Earn badges
+Catch them all
+Fill the Pokedex
+Evolve Pokemon
+Shiny hunt
+Breed Pokemon
+Teach a move
+Learn a new move
+Train a pet
+Ride a pet
+Name a pet
+Dress a pet
+Feed your character
+Bathe your character
+Style hair
+Change outfits
+Try on clothes
+Shop for clothes
+Put on makeup
+Do a fashion show
+Take a selfie
+Make music
+Play guitar
+Play drums
+Hit notes
+Play a rhythm game
+Dance battle
+Strike a pose
+Rap
+Draw pictures
+Guess the drawing
+Spell words
+Type words
+Do math
+Answer trivia
+Guess the word
+Find the imposter
+Do tasks
+Call a meeting
+Vote someone out
+Lie
+Bluff
+Betray someone
+Sabotage
+Vent
+Hide and seek
+Play tag
+Be the seeker
+Escape the killer
+Repair generators
+Escape a room
+Find clues
+Interview suspects
+Solve a mystery
+Accuse someone
+Investigate
+Cross-examine
+Object|objection
+Present evidence
+Make a deal
+Run a shop
+Run a farm
+Run a zoo
+Run a hospital
+Treat patients
+Perform surgery
+Fight fires
+Deliver packages
+Deliver pizza
+Drive a taxi
+Drive a bus
+Drive a truck
+Fly passengers
+Run a train
+Conduct a train
+Operate a crane
+Mow the lawn
+Wash with a power washer
+Clean up
+Recycle
+Shovel snow
+Build a snowman
+Throw snowballs
+Have a snowball fight
+Make sand castles
+Swing on a swing
+Go down a slide
+Bounce on a trampoline
+Pop balloons
+Burst bubbles
+Pop a wheelie
+Blow bubbles
+Light fireworks
+Set off fireworks
+Celebrate
+Taunt
+Show off
+Flex
+Bow
+Salute
+Clap
+Cheer
+Point
+Sit
+Lie down
+Stretch
+Wave hello
+Hug
+High five
+Shake hands
+Whistle
+Hum
+Shout
+Talk
+Listen
+Look up
+Look down
+Turn around
+Strafe
+Backpedal
+Sidestep
+Bunny hop
+Slide cancel
+Animation cancel
+Frame perfect input
+Input a code
+Konami code
+Pause the game
+Open the menu
+Open the inventory
+Check your inventory
+Manage your inventory
+Sort your inventory
+Read the map
+Set a waypoint
+Follow a waypoint
+Follow a quest marker
+Accept a quest
+Turn in a quest
+Do a side quest
+Do a fetch quest
+Escort an NPC
+Talk to an NPC
+Ask for directions
+Read a sign
+Read the tutorial
+Skip the tutorial
+Do the tutorial
+Learn the controls
+Practice combos
+Use training mode
+Fight a sparring partner
+Fight a mini boss
+Fight a final boss
+Fight a rival
+Defeat the dragon
+Slay a dragon
+Slay monsters
+Kill bosses
+Kill enemies
+Destroy things
+Smash things
+Break things
+Blow things up
+Burn things down
+Freeze water
+Melt ice
+Move platforms
+Ride a platform
+Ride an elevator
+Climb a ladder
+Climb a rope
+Climb a vine
+Swing on a rope
+Swing across gaps
+Jump across gaps
+Jump on enemies
+Bop enemies
+Spin jump
+Long jump with a slide
+Wall kick
+Backflip jump
+Use a cape
+Fly with a cape
+Use a mushroom
+Eat a mushroom
+Grab a star
+Become invincible
+Shoot fireballs
+Throw a hammer
+Throw a boomerang
+Use a hookshot
+Play an ocarina
+Ride Epona
+Ride Yoshi
+Eat enemies
+Inhale enemies
+Copy abilities
+Steal abilities
+Absorb powers
+Collect power-ups
+Collect bananas
+Roll in a ball
+Spin dash
+Run fast
+Run through loops
+Grind on rails
+Collect chaos emeralds
+Become Super Sonic

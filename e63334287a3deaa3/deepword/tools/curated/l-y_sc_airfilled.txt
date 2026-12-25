@@ -42,3 +42,940 @@ Macy's Thanksgiving Day Parade balloon
 paddleboard
 Nike Air Max
 diving bell
+
+[add]
+Car tire|car tyre
+Tyre
+Bicycle tire|bicycle tyre
+Mountain bike tire
+Road bike tire
+Fat bike tire
+BMX tire
+Scooter tire
+Moped tire
+ATV tire
+Golf cart tire
+Lawn mower tire
+Airplane tire|aircraft tire
+Bus tire
+Semi truck tire
+Forklift tire
+Trailer tire
+Spare tire
+Racing slick
+Snow tire
+Tubeless tire
+Inner tube for a bike
+Tire inner tube
+Water bottle rocket
+Air rifle
+BB gun
+Pellet gun
+Airsoft gun
+Potato cannon|spud gun
+Air cannon
+Confetti cannon
+Air gun
+Blowgun|blowpipe
+Pea shooter
+Super Soaker
+Water rocket
+Stomp rocket
+Air rocket
+Pneumatic drill
+Pneumatic wrench|impact wrench
+Air ratchet
+Staple gun pneumatic
+Brad nailer
+Framing nailer
+Sandblaster
+Spray gun|paint sprayer
+Airbrush
+Air duster|compressed air can|canned air
+Leaf blower
+Snow blower
+Air brakes
+Air suspension
+Airbag suspension
+Turbocharger
+Supercharger
+Pneumatic tire
+Bouncy castle
+Jumping castle
+Moon bounce
+Inflatable obstacle course
+Inflatable water park
+Inflatable pool
+Paddling pool
+Inflatable hot tub
+Inflatable couch
+Inflatable chair
+Blow-up chair
+Inflatable sofa
+Bean bag air chair
+Lazy bag|air lounger
+Inflatable tent
+Air tent
+Inflatable boat dinghy|dinghy
+Rubber dinghy
+Zodiac boat|zodiac
+Rigid inflatable boat|rib boat
+Life raft
+Inflatable life raft
+Packraft
+Inflatable canoe
+Inflatable stand-up paddleboard|isup
+Inflatable surfboard
+Body board inflatable
+Pool noodle
+Pool lounger
+Pool ring
+Inflatable flamingo|flamingo float
+Unicorn float
+Donut float|donut pool float
+Pizza slice float
+Inflatable swan
+Inflatable island
+Lilo
+Blow-up mattress
+Inflatable sleeping pad|sleeping pad
+Self-inflating mattress
+Inflatable pillow
+Travel pillow
+Inflatable neck pillow
+Inflatable dinosaur costume
+T-rex costume
+Inflatable costume
+Sumo wrestler costume
+Bubble soccer ball|bubble football|bubble ball
+Human hamster ball
+Hamster ball
+Water walking ball
+Zorbing
+Inflatable globe
+Inflatable snowman
+Inflatable reindeer
+Inflatable pumpkin
+Inflatable ghost
+Inflatable Christmas decoration
+Halloween inflatable
+Yard inflatable
+Inflatable arch
+Inflatable movie screen
+Air dancer|wacky waving inflatable tube man|inflatable tube man
+Sky dancer
+Advertising balloon
+Inflatable gorilla
+Inflatable rat|scabby the rat
+Parade balloon
+Inflatable alligator
+Inflatable shark
+Arm floaties|floaties
+Arm bands
+Swim vest
+Swimming ring
+Life preserver
+Life ring
+Inflatable life vest
+Inflatable PFD
+Avalanche airbag
+Motorcycle airbag vest
+Airbag jacket
+Bike helmet airbag|hovding
+Side airbag
+Curtain airbag
+Knee airbag
+Stunt airbag
+Crash mat
+Air mat
+Air track
+Gymnastics air track
+Inflatable crash pad
+Ball pit balloon
+Balloon bouquet
+Balloon garland
+Balloon dog
+Twisting balloon
+Water balloon
+Helium balloon
+Latex balloon
+Punch balloon
+Bobo doll|punching bag clown
+Inflatable punching bag
+Bop bag
+Space hopper|hoppity hop|hippity hop
+Yoga ball
+Stability ball|swiss ball|birthing ball
+Pilates ball
+Bosu ball
+Gym ball
+Physio ball
+Peanut ball
+Balance cushion
+Wobble cushion
+Football bladder
+Soccer ball bladder
+Netball ball
+Basketball ball
+Volleyball ball
+Futsal ball
+Beach football
+Mini soccer ball
+Water polo
+Kickball ball
+Four square ball
+Playground ball
+Red rubber ball
+Gaga ball
+Tennis ball can|pressurized tennis ball
+Racquetball
+Squash ball
+Spikeball ball
+Roundnet ball
+Teqball ball
+Sepak takraw ball
+Korfball
+Cageball
+Earthball
+Pushball
+Australian rules football|aussie rules ball|sherrin
+Canadian football
+Arena football
+Flag football
+Touch football
+Nerf football
+Mini football
+Junior basketball
+Women's basketball
+Street basketball
+Spalding basketball
+Wilson basketball
+Molten basketball
+Molten volleyball
+Mikasa volleyball
+Wilson football|the duke
+Adidas soccer ball
+Nike soccer ball
+Brazuca
+Jabulani
+Telstar
+Al Rihla
+Tango ball
+Fevernova
+Teamgeist
+Mitre football
+Gaelic ball
+Rugby sevens ball
+Medicine ball inflatable
+Handball ball
+Cushion
+Whoopie cushion
+Fart cushion
+Donut cushion
+Inflatable seat cushion
+Air pillow
+Packing air pillow
+Air bubble packaging
+Inflatable packaging
+Bag of chips|potato chip bag|crisp packet
+Bag of popcorn
+Snack bag
+Air-filled shoe
+Air Jordan
+Nike Air Force 1|air force ones
+Nike Air VaporMax|vapormax
+Reebok Pump
+Air cushion shoe
+Air insole
+Bladder|human bladder
+Swim bladder
+Air sac
+Bird air sac
+Frog vocal sac
+Throat pouch
+Frigatebird pouch
+Gular sac
+Porcupinefish
+Hooded seal nose
+Elephant seal nose
+Alveolus|alveoli
+Human lungs
+Bronchi
+Trachea|windpipe
+Voice box|larynx
+Vocal cords
+Iron lung
+CPAP machine|cpap
+BiPAP
+Breathing machine
+Respirator
+Ambu bag|bag valve mask|resuscitator bag
+Oxygen mask
+Nebulizer
+Peak flow meter
+Spirometer
+Breathalyzer
+Blood pressure monitor
+Sphygmomanometer
+Tourniquet cuff
+Air cast
+Air splint
+Compression boots
+Inflatable splint
+Pressure garment
+Alternating pressure mattress|air mattress for hospital
+Air fluidized bed
+Inflatable leg pump
+Balloon catheter
+Gastric balloon
+Angioplasty balloon
+Diving cylinder
+Scuba diving tank
+Air tank
+Aqualung
+Rebreather
+Snorkel
+Diving helmet
+Diving suit
+Dry suit
+Buoyancy compensator|bcd
+Lift bag
+Pontoon
+Inflatable pontoon
+Float tube
+Belly boat
+Buoy
+Marker buoy
+Boat fender
+Inflatable fender
+Inflatable dam
+Inflatable kayak packraft
+Hovercraft skirt
+Air cushion vehicle
+Zeppelin
+Airship
+Dirigible
+Hindenburg
+Barrage balloon
+Observation balloon
+Hot-air balloon envelope
+Sky lantern|chinese lantern
+Weather balloon radiosonde
+Stratospheric balloon
+Project Loon balloon
+Spy balloon
+Montgolfier balloon
+Paraglider wing
+Ram-air parachute
+Kite surfing kite|kiteboarding kite
+Inflatable kite
+Wingsuit
+Bellows
+Fireplace bellows
+Blacksmith bellows
+Forge
+Pump organ|harmonium
+Pipe organ
+Church organ
+Reed organ
+Concertina
+Melodica|pianica
+Bandoneon
+Squeezebox
+Uilleann pipes
+Highland bagpipes
+Musette
+Trumpet
+Trombone
+French horn
+Tuba
+Sousaphone
+Euphonium
+Baritone horn
+Flugelhorn
+Cornet
+Bugle
+Mellophone
+Alto horn
+Alphorn
+Conch shell
+Shofar
+Didgeridoo
+Flute
+Piccolo
+Fife
+Pan flute|panpipes
+Tin whistle|penny whistle
+Ocarina
+Slide whistle
+Clarinet
+Bass clarinet
+Oboe
+English horn|cor anglais
+Bassoon
+Contrabassoon
+Saxophone|sax
+Alto saxophone
+Tenor saxophone
+Soprano saxophone
+Baritone saxophone
+Bagpipe chanter
+Shakuhachi
+Bansuri
+Duduk
+Zurna
+Shawm
+Crumhorn
+Sheng
+Hulusi
+Suona
+Khene
+Jug
+Blues harp
+Train whistle
+Steam whistle
+Dog whistle
+Referee whistle
+Bird call
+Duck call
+Party blower
+Noisemaker|party noisemaker
+Blowout
+Air horn can
+Fog horn
+Bicycle horn
+Bulb horn|clown horn
+Klaxon
+Air raid siren
+Car horn
+Truck horn
+Train horn
+Ship horn
+Tuba horn
+Balloon pump
+Hand pump
+Foot pump
+Floor pump
+Ball pump
+Electric air pump
+Tire inflator
+Bike pump CO2|co2 inflator
+Air compressor tank
+Shop vac|wet vac
+Vacuum
+Dyson
+Roomba
+Hand dryer
+Dyson Airblade
+Blow dryer
+Hot air gun|heat gun
+Pneumatic tube system
+Cash carrier
+Mail tube
+Air hockey
+Air hockey puck
+Air table
+Air bearing
+Air spring
+Air shock
+Air ride seat
+Air ride suspension
+Airlock
+Space capsule
+International Space Station
+Space helmet
+Pressure suit
+Spacesuit helmet
+Submarine ballast tank
+Bathysphere
+Diving chamber
+Hyperbaric chamber
+Decompression chamber
+Pressurized cabin
+Airplane
+Jet engine
+Combustion engine
+Car engine cylinder
+Fire
+Campfire|fire needs oxygen
+Candle
+Bunsen burner
+Fireplace fire
+Bubble machine
+Bubble wand
+Bubble blower
+Bubble gum
+Hubba Bubba
+Soap suds
+Foam
+Whipped cream canister|whipped cream can
+Souffle
+Meringue
+Marshmallow
+Aero bar|aero chocolate
+Inflatable bounce slide
+Slip and slide
+Banana boat
+Towable tube
+Water trampoline
+Inflatable iceberg
+Inflatable climbing wall
+Inflatable rock wall
+Bungee run
+Gladiator joust inflatable
+Inflatable boxing ring
+Bouncy boxing gloves
+Inflatable hammer
+Inflatable guitar
+Inflatable sword
+Inflatable bat
+Blow up bat
+Clapper sticks|thunder sticks
+Inflatable thundersticks
+Inflatable crown
+Inflatable alien costume
+Inflatable horse costume
+Inflatable mattress topper
+Air mattress pump
+Inflatable bed for kids
+Inflatable toddler bed
+Inflatable bathtub
+Baby bath inflatable
+Inflatable splash pad
+Sprinkler mat
+Inflatable sandbox
+Inflatable ball pit
+Inflatable car seat
+Inflatable booster seat
+Inflatable lounge
+Air lounger hammock
+Inflatable kayak seat
+Inflatable stadium
+Air dome
+Sports dome
+Air-supported structure
+Bubble dome
+Inflatable building
+Inflatable church
+Inflatable planetarium
+Bubble tent
+Inflatable igloo
+Blow-up pool
+Above-ground pool ring
+Easy set pool
+Bestway pool
+Intex pool
+Inflatable SUP board
+Inflatable surf mat
+Surf mat
+Boogie board
+Inflatable sled
+Snow tube sled
+Inflatable snow tube
+Tube slide
+River tube
+Lazy river tube
+Inner tubing
+Tubing
+Rafting raft
+Whitewater raft
+Bumper ball
+Bumper car tube
+Bubble wrap suit
+Body zorb
+Inflatable fat suit
+Inflatable boxing bag
+Inflatable mascot
+Inflatable advertising
+Blimp camera
+Goodyear tire
+Michelin tire
+Bridgestone tire
+Pirelli tire
+Continental tire
+Firestone tire
+Monster truck tire
+Wheelchair tire
+Unicycle tire
+Go-kart tire
+F1 tire
+NASCAR tire
+Rally tire
+Off-road tire
+Aircraft landing gear
+Rubber glove balloon
+Rubber duck
+Squeaky toy
+Dog squeaky toy
+Rubber chicken
+Squeeze toy
+Bath toy
+Turkey baster
+Bulb syringe|nasal aspirator
+Perfume atomizer
+Atomizer
+Football helmet bladder
+Riddell helmet
+Ski boot liner
+Inflatable boot
+Pump sneaker
+Hammock air
+Fish tank air pump
+Aquarium bubbler|air stone
+Aquarium filter
+Aerator
+Pond aerator
+Pitot tube
+Organ pipe
+Tuning pipe
+Pitch pipe
+Hot air balloon basket
+Nitrogen tire
+Hydrogen balloon
+Rubber raft
+Bouncy house
+Bassoon reed
+Recorder flute
+Kazoo whistle
+Harmonica blues
+Accordion button
+Piano accordion
+Chromatic harmonica
+Xaphoon
+Saxophone mouthpiece
+Hunting horn
+Post horn
+Vuvuzela horn
+Lur
+Natural trumpet
+Sackbut
+Serpent
+Ophicleide
+Wagner tuba
+Helicon
+Piccolo trumpet
+Bass trombone
+Valve trombone
+Tenor horn
+Contrabass tuba
+Bass flute
+Alto flute
+Irish flute
+Native American flute
+Nose flute
+Quena
+Siku
+Dizi
+Ney
+Kaval
+Fujara
+Bawu
+Pinkillo
+Tabor pipe
+Gemshorn
+Flageolet
+Chalumeau
+Basset horn
+Heckelphone
+Sarrusophone
+Rackett
+Dulcian
+Cornamuse
+Bombard
+Gaida
+Gaita
+Zampogna
+Northumbrian smallpipes
+Border pipes
+Biniou
+Dudy
+Duda
+Tsambouna
+Mizmar
+Nadaswaram
+Shehnai
+Hichiriki
+Piri
+Taepyeongso
+Kèn
+Sho
+Saenggwang
+Melodeon
+Button accordion
+Bayan
+Garmon
+Harmonetta
+Calliope
+Steam calliope
+Fairground organ
+Barrel organ
+Hydraulis
+Theatre organ
+Wurlitzer organ
+Tracker organ
+Positive organ
+Portative organ
+Regal organ
+Harmonium pump
+Indian harmonium
+Shruti box
+Foot bellows
+Hand bellows
+Accordion bellows
+Air bag for cars
+Driver airbag
+Passenger airbag
+Seatbelt airbag
+Inflatable seatbelt
+Airbag helmet
+Air hose
+Air line
+Air chuck
+Pneumatic cylinder
+Pneumatic actuator
+Pneumatic piston
+Pneumatic press
+Pneumatic hammer
+Rivet gun
+Air chisel
+Air hammer
+Die grinder
+Air sander
+Air drill
+Pneumatic stapler
+Pneumatic screwdriver
+Pneumatic robot
+Soft robot
+Pneumatic muscle
+Air muscle
+Air knife
+Air jet loom
+Air conveyor
+Pneumatic conveyor
+Glassblowing pipe
+Blowpipe for glass
+Party balloon pump
+Balloon rocket
+Balloon car
+Balloon powered car
+Balloon hovercraft
+Air-powered car
+Compressed air car
+Air engine
+Air motor
+Pneumatic motor
+Air-powered rocket
+Bottle rocket launcher
+Foam rocket launcher
+Nerf blaster
+Nerf rival
+Airsoft rifle
+Air pistol
+Paintball marker
+Pneumatic dart gun
+Dart blowgun
+Spitball straw
+Blow dart
+Blow pen
+Blow painting straw
+Balloon sculpture
+Balloon flowers
+Balloon sword
+Balloon hat
+Giant balloon
+Number balloon
+Letter balloon
+Bubble balloon
+Confetti balloon
+Orbz balloon
+Heart balloon
+Birthday balloon
+Graduation balloon
+Balloon wall
+Balloon column
+Balloon drop
+Balloon release
+Balloon glow
+Water balloon launcher
+Bunch O Balloons
+Inflatable water slide
+Inflatable bounce house slide
+Inflatable jumping pillow
+Jumping pillow
+Air pillow trampoline
+Inflatable trampoline
+Bouncy pillow
+Inflatable jousting
+Inflatable twister
+Inflatable bowling
+Inflatable darts
+Inflatable basketball hoop
+Inflatable goal
+Inflatable football goal
+Inflatable soccer darts
+Inflatable golf
+Inflatable maze
+Inflatable laser tag arena
+Inflatable bunkers
+Paintball bunker
+Inflatable boat seat
+Inflatable fishing boat
+Inflatable catamaran
+Inflatable sailboat
+Inflatable jet ski dock
+Inflatable dock
+Inflatable swim platform
+Inflatable swim ring for babies
+Baby float
+Neck float|baby neck float
+Inflatable lifebuoy
+Inflatable life jacket for dogs
+Pool float lounger
+Floating chair
+Floating mat
+Lily pad float
+Inflatable cooler
+Drink float
+Cup holder float
+Inflatable bar
+Inflatable beer pong table
+Inflatable picnic table
+Inflatable furniture
+Inflatable ottoman
+Inflatable footrest
+Inflatable leg rest
+Inflatable foot rest for flights
+Inflatable back support
+Inflatable lumbar support
+Inflatable wheelchair cushion
+Air cell cushion
+Roho cushion
+Inflatable bedpan
+Inflatable shampoo basin
+Inflatable hair washing basin
+Inflatable bathtub for adults
+Inflatable bath pillow
+Inflatable spa
+Lay-Z-Spa
+Inflatable sauna
+Inflatable greenhouse
+Inflatable shelter
+Inflatable emergency shelter
+Inflatable hospital
+Inflatable church tent
+Inflatable stage
+Inflatable car wash
+Inflatable car cover
+Inflatable garage
+Inflatable hangar
+Inflatable kayak tandem
+Inflatable surf kite
+Inflatable wing foil|wing foil
+Wing surfing wing
+Inflatable windsurf board
+Inflatable rescue sled
+Inflatable ladder
+Inflatable rescue boat
+Inflatable evacuation chute
+Aircraft evacuation slide
+Escape slide
+Inflatable jumping cushion
+Fire rescue air cushion
+Life net air cushion
+Inflatable lifting bag
+Rescue air bag
+Lifting airbag
+Car jack air bag
+Air jack
+Inflatable bladder tank
+Inflatable water tank
+Inflatable hot tub cover
+Inflatable pool cover pillow
+Pool pillow
+Inflatable antenna
+Inflatable satellite
+Echo satellite
+Bigelow module
+Inflatable space habitat
+BEAM module
+Inflatable heat shield
+Ballute
+Airbag landing
+Mars Pathfinder airbags
+Inflatable decoy tank
+Inflatable tank decoy
+Inflatable decoy
+Duck decoy inflatable
+Ghost Army decoys
+Inflatable target
+Inflatable mannequin
+Inflatable crash test dummy
+Inflatable dummy
+Blow-up Santa
+Inflatable Grinch
+Inflatable nativity
+Inflatable Frosty
+Inflatable penguin
+Inflatable turkey
+Inflatable Easter bunny
+Inflatable spider
+Inflatable skeleton
+Inflatable dragon
+Inflatable unicorn
+Inflatable T-rex
+Inflatable giraffe
+Inflatable cow
+Inflatable pig
+Inflatable dolphin
+Inflatable whale
+Inflatable crocodile
+Inflatable banana
+Inflatable palm tree
+Inflatable cactus
+Inflatable beer bottle
+Inflatable Oscar
+Inflatable duck
+Giant rubber duck
+Rubber Duck by Florentijn Hofman
+Balloon dog sculpture
+Koons balloon dog
+Inflatable art
+Inflatable sculpture
+Inflatable pig Pink Floyd|pink floyd pig
+Algie the pig
+Snoopy balloon
+SpongeBob balloon
+Pikachu balloon
+Garfield balloon
+Underdog balloon
+Mickey Mouse balloon
+Bullwinkle balloon
+Ronald McDonald balloon
+Kermit balloon
+Clifford balloon
+Hello Kitty balloon
+Felix the Cat balloon
+Balloonicle
+Blimp Goodyear Wingfoot
+Hindenburg airship
+Graf Zeppelin
+USS Akron
+USS Macon
+R101
+Airlander 10
+Pathfinder 1
+MetLife blimp
+Fuji blimp
+Spirit of Goodyear
+Aerostat
+Tethered aerostat
+Kite balloon
+Rozière balloon
+Breitling Orbiter
+Double Eagle II
+Solar balloon
+Pilot balloon
+Ceiling balloon
+Ozone sonde
+Super pressure balloon
+Zero pressure balloon

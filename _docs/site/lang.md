@@ -37,3 +37,6 @@ order follows the language, and what people type is never translated. Game names
 Business Class, First Class, Private Jet, Captain), award names and track names stay in English; the word puzzles
 and Puffer Party get an "En inglés" tag on the Back Room page, the phone page and the Daily Puzzles hub.
 cosmetics.js (switched off for now) and its catalogue aren't translated yet.
+
+**Readable everywhere:** the switch takes its colours from the page (`--ink` on `--panel`). Where those two are too close (dark on
+dark in Asteroid Run and Sloped, white on white in Updraft) `readable()` in `lang.js` gives the switch a light or dark ink of its own.

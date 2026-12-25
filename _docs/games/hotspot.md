@@ -8,6 +8,11 @@ the nearest at the top, and guesses are unlimited (give up is offered after 10).
 globe; tapping a guessed one or its row shows it. Hooks: `add('wins')`, `max('streak')`, `min('guesses')` on a daily
 win.
 
+**The Leaderboard** is the trophy in the top bar: stats.js puts its row in the hidden `#lbHold` (`data-board-in`) and the
+trophy presses its button. The row itself, with the Ranked | Unranked switch, shows at the end of the statistics
+(`Geo.shell`'s `board` option moves it there and back). It used to float in the bottom left corner, over the colour key
+on a computer and over the letter keys on a phone, so don't put it back there.
+
 **Spanish:** `es.js` (loaded between `countries.js` and `geo.js`) has its words and, with Spanish on, swaps each
 shown country name for the browser's Spanish name (`Intl.DisplayNames`), keeping the English name as an alias so
 both can be typed; guesses are still saved by id. The names follow the language the page was opened in.

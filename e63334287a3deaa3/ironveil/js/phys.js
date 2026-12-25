@@ -112,7 +112,7 @@
   // ---- path grid: 1 m cells, 8-way A*, then straight-line shortcuts
   const NS = 1, NH = 96, NN = NH * 2 / NS;
   P.buildNav = () => {
-    const nav = P.nav = new Uint8Array(NN * NN);
+    const nav = P.nav = new Uint8Array(NN * NN); area = null;
     for (const b of boxes) { if (b.maxY < 0.45 || b.minY > 1.7 || b.dead) continue; const r = 0.42;
       const i0 = Math.max(0, Math.floor((b.minX - r + NH) / NS)), i1 = Math.min(NN - 1, Math.floor((b.maxX + r + NH) / NS)), j0 = Math.max(0, Math.floor((b.minZ - r + NH) / NS)), j1 = Math.min(NN - 1, Math.floor((b.maxZ + r + NH) / NS));
       if (b.ob) {      /* a turned box: the cells whose centres are within r of it in its own frame; a thin one counts at least
@@ -131,6 +131,15 @@
       if (wz + 2 * r < NS * 1.02 && wx >= NS) { const j = nc((b.minZ + b.maxZ) / 2); for (let i = i0; i <= i1; i++) { const cx = (i + 0.5) * NS - NH; if (cx > b.minX - r && cx < b.maxX + r) nav[j * NN + i] = 1; } } }
   };
   const nc = (v) => MO.clamp(Math.floor((v + NH) / NS), 0, NN - 1);
+  /* which cells hang together: every free cell gets the number of its own area, once for each grid (about a millisecond, at the first route asked for). The
+     search only crosses a corner when both cells beside it are free, so what it can reach is what four-way steps reach, and two places with
+     different numbers have no way between them. Until 25 December 2026 the search found that out by filling the map, 9000 cells at a time
+     and again through every P.via: 5 to 28 ms, and with you in such a place somebody asked in every picture. */
+  let area = null; const heap = new Int32Array(NN * NN);
+  function areas() { const nav = P.nav; area = new Uint16Array(NN * NN); let k = 0;
+    for (let q = 0; q < NN * NN; q++) { if (nav[q] || area[q]) continue; k++; let n = 0; heap[n++] = q; area[q] = k;
+      while (n) { const c = heap[--n], i = c % NN; if (i > 0 && !nav[c - 1] && !area[c - 1]) { area[c - 1] = k; heap[n++] = c - 1; } if (i < NN - 1 && !nav[c + 1] && !area[c + 1]) { area[c + 1] = k; heap[n++] = c + 1; }
+        if (c >= NN && !nav[c - NN] && !area[c - NN]) { area[c - NN] = k; heap[n++] = c - NN; } if (c < NN * (NN - 1) && !nav[c + NN] && !area[c + NN]) { area[c + NN] = k; heap[n++] = c + NN; } } } }
   P.walkable = (x, z) => P.nav && !P.nav[nc(z) * NN + nc(x)];
   /* the free cell to start or end a path from when (x, z) is in a blocked one (a man pressed against a wall): the one
      nearest the real position in the first ring that has any, so a path never starts on the far side of a thin wall */
@@ -161,6 +170,7 @@
      map has a long way round (a river with one bridge) the level names the crossing in P.via ([[x, z], ...]) and a
      failed search is tried again in two halves through the nearest of those points. */
   P.path = (ax, az, bx, bz) => {
+    if (!P.nav) return null; if (!area) areas(); { const s = nearestFree(nc(ax), nc(az), ax, az), g = nearestFree(nc(bx), nc(bz), bx, bz); if (s < 0 || g < 0 || area[s] !== area[g]) return null; }      // no way there: said at once
     const p = search(ax, az, bx, bz); if (p || !P.via) return p;
     const vs = P.via.slice().sort((u, v) => (Math.hypot(u[0] - ax, u[1] - az) + Math.hypot(u[0] - bx, u[1] - bz)) - (Math.hypot(v[0] - ax, v[1] - az) + Math.hypot(v[0] - bx, v[1] - bz)));
     for (const v of vs) { const p1 = search(ax, az, v[0], v[1]); if (!p1) continue; const p2 = search(v[0], v[1], bx, bz); if (p2) return p1.concat(p2); }

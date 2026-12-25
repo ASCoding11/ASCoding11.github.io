@@ -15,6 +15,8 @@
 <script src="/e63334287a3deaa3/stats.js" data-game="fairwild" data-board-in="#title .tw" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="fairwild" data-name="Golf Tour" data-looks="locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names for online matches -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Golf Tour's Spanish words -->
 <script src="/e63334287a3deaa3/captains.js"></script> <!-- the site's owners play with every upgrade maxed (see captainMax) -->
 <style>
 /* Golf Tour. A full-screen WebGL view (#view) with the HUD around the edges: the hole card top left, wind and the
@@ -58,7 +60,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #mini{width:150px;height:220px;border-radius:10px;border:1px solid var(--line);background:#1d3b2a;display:block;cursor:crosshair}
 #bottom{position:absolute;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:center;gap:12px}
 #clubbox{display:flex;align-items:center;gap:4px;padding:6px;min-width:200px}
-#clubbox .cb{width:34px;height:44px;border-radius:8px;font-size:22px;font-weight:700;display:grid;place-items:center}
+#clubbox .cb{width:40px;height:44px;border-radius:8px;font-size:22px;font-weight:700;display:grid;place-items:center}
 #clubbox .cb:hover{background:rgba(255,255,255,.08)}
 #clubbox .cn{flex:1;text-align:center;line-height:1.15}
 #clubbox .cn b{display:block;font-size:17px}
@@ -95,7 +97,6 @@ body.touch #swingBtn{display:grid}
 .ab{width:52px;height:52px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);font-size:24px;font-weight:700;display:grid;place-items:center;touch-action:none}
 #swingBtn{width:84px;height:84px;border-radius:50%;place-items:center;background:radial-gradient(circle at 40% 35%,#f4cf6d,#d69e2a);color:var(--ink);font-weight:800;font-size:17px;letter-spacing:.04em;box-shadow:0 6px 20px rgba(0,0,0,.4),inset 0 -3px 0 rgba(0,0,0,.15);touch-action:none}
 #swingBtn:active{transform:scale(.96)}
-body.pad button:focus{outline:3px solid var(--gold);outline-offset:2px}
 #banner{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s}
 #banner.show{opacity:1}
 #banner b{display:block;font-family:var(--f-d);font-weight:800;font-size:clamp(34px,7vw,64px);text-shadow:0 4px 24px rgba(0,0,0,.55);line-height:1.05}
@@ -230,13 +231,19 @@ table.sc.stand td:nth-child(2),table.sc.stand th:nth-child(2){text-align:left}
 #loading{position:fixed;inset:0;display:grid;place-items:center;font-family:var(--f-d);font-weight:800;font-size:28px;background:var(--bg)}
 /* touch and small screens */
 body.touch #hint{display:none}
+body.touch #readout.step{color:var(--gold);font-size:17px}
+.tc{display:none}body.touch .tc{display:inline}body.touch li.tc{display:list-item}body.touch .kb,body.touch li.kb{display:none}
+/* a long screen keeps its buttons in sight at the bottom while the rest scrolls */
+body.touch #setup .card>.row,body.touch #prac .card>.row,body.touch #end .card>.row{position:sticky;bottom:-16px;z-index:1;margin:14px -16px -16px;padding:10px 16px 14px;background:#14291f;box-shadow:0 -10px 14px rgba(12,30,22,.7)}
+body.touch #setup .card,body.touch #prac .card,body.touch #end .card{padding:18px 16px 16px;scroll-padding-bottom:90px}
+body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #end .card>.row>.btn{flex:1 1 120px}
+@media (orientation:portrait){body.touch #banner{top:46%}}
 @media (max-width:760px){
   #hinfo{min-width:0;padding:7px 11px 8px}
   #hinfo .h1{font-size:18px}
   #hinfo .h2{font-size:13px}
   #hinfo .h3{font-size:12px}
   #mini{width:104px;height:150px}
-  .ib{width:36px;height:36px}
   #wind{padding:4px 8px 4px 6px;font-size:13px}
   #wind svg{width:24px;height:24px}
   #bottom{flex-wrap:wrap;gap:8px}
@@ -246,7 +253,7 @@ body.touch #hint{display:none}
   table.sc th,table.sc td{padding:5px 2px}
   table.sc td:first-child{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #clubbox{min-width:0;flex:1 1 auto;padding:4px}
-  #clubbox .cb{width:30px;height:40px}
+  #clubbox .cb{width:40px;height:44px}
   #clubbox .cn b{font-size:15px}
   #spinBall{width:44px;height:44px}
   #shotinfo{top:calc(100px + env(safe-area-inset-top))}
@@ -255,6 +262,7 @@ body.touch #hint{display:none}
 }
 @media (max-width:760px) and (orientation:portrait){
   #shotinfo{max-width:calc(100vw - 148px)}
+  #hinfo{max-width:min(56vw,calc(100vw - 172px))}
   #clubbox{flex:1 1 140px}
   #bottom{bottom:calc(10px + env(safe-area-inset-bottom))}
 }
@@ -266,7 +274,6 @@ body.touch #hint{display:none}
   #tr{flex-direction:row;align-items:flex-start}
   #bDrop{order:-1}
   #tools{flex-direction:column}
-  .ib{width:34px;height:34px}
   #mini{width:96px;height:132px}
   #wind{padding:4px 8px;font-size:12px}
   #wind svg{width:22px;height:22px}
@@ -288,6 +295,16 @@ body.touch #hint{display:none}
   #title{padding-bottom:14px}
   #title .tag{margin:4px 0 10px;font-size:15px}
   #logo{font-size:56px}
+  body.touch #banner{top:55%}
+  body.touch #readout.step{font-size:14px;white-space:nowrap}
+  /* the title fits a phone held sideways, and scrolls from its top if it ever can't */
+  body.touch #title{align-items:flex-start;padding-top:8px;padding-bottom:8px}
+  body.touch #title .tw{margin-top:auto;width:min(700px,100%)}
+  body.touch #logo{font-size:40px}
+  body.touch #title .tag{margin:2px 0 6px;font-size:14px}
+  body.touch #title .row{gap:8px;margin-top:8px}
+  body.touch #title .row>.btn{flex:1 1 108px;min-height:42px;padding:6px 8px;font-size:15px}
+  body.touch #title #resumeInfo{margin-top:4px}body.touch #title #xpInfo{margin-top:4px}
 }
 @media (prefers-reduced-motion:reduce){#banner,#toast,#shotinfo{transition:none}}
 </style>
@@ -299,12 +316,12 @@ body.touch #hint{display:none}
 
 <div id="hud" hidden>
   <div id="hinfo" class="plate">
-    <div class="h1"><span id="hNum">Hole 1</span><small id="hPar">Par 4 · 365 m</small></div>
-    <div class="h2"><span id="hStroke">Shot 1</span><span id="hTotal" class="tp">E</span><span id="hPin">To pin 352 m</span></div>
-    <div class="h3"><span id="hLie">Tee</span><span id="hElev"></span></div>
+    <div class="h1"><span id="hNum" data-noi18n>Hole 1</span><small id="hPar" data-noi18n>Par 4 · 365 m</small></div>
+    <div class="h2"><span id="hStroke" data-noi18n>Shot 1</span><span id="hTotal" data-noi18n class="tp">E</span><span id="hPin" data-noi18n>To pin 352 m</span></div>
+    <div class="h3"><span id="hLie" data-noi18n>Tee</span><span id="hElev" data-noi18n></span></div>
   </div>
   <div id="lb" class="plate" hidden></div>
-  <div id="shotinfo" class="plate"></div>
+  <div id="shotinfo" data-noi18n class="plate"></div>
   <div id="tr">
     <div id="tools">
       <button class="ib pe" id="bView" aria-label="Look at the target (T)" title="Look at the target (T)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button>
@@ -316,24 +333,24 @@ body.touch #hint{display:none}
     <canvas id="mini" class="pe" width="300" height="440" aria-label="Hole map. Tap to aim there."></canvas>
     <button class="ib pe" id="bDrop" aria-label="Take a drop: your ball is unplayable (U)" title="Unplayable lie (U)" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M12 12v6M9 15.5l3 3 3-3M4 21h16"/></svg><span id="bDropT">Drop</span></button>
   </div>
-  <div id="banner"><b id="bnT"></b><span id="bnS"></span></div>
-  <div id="toast"></div>
-  <div id="fly" hidden><b id="flyT"></b><span id="flyS"></span><em id="flyE">Click, tap or press Space to skip</em></div>
+  <div id="banner"><b id="bnT" data-noi18n></b><span id="bnS" data-noi18n></span></div>
+  <div id="toast" data-noi18n></div>
+  <div id="fly" hidden><b id="flyT" data-noi18n></b><span id="flyS" data-noi18n></span><em id="flyE">Click, tap or press Space to skip</em></div>
   <div id="bottom">
     <div id="clubbox" class="plate pe">
       <button class="cb" id="cPrev" aria-label="Previous club (Q)">‹</button>
-      <div class="cn"><b id="cName">Driver</b><span id="cDist">230 m</span></div>
+      <div class="cn"><b id="cName">Driver</b><span id="cDist" data-noi18n>230 m</span></div>
       <button class="cb" id="cNext" aria-label="Next club (E)">›</button>
     </div>
     <div id="meterWrap">
       <button id="caddie" class="plate pe" title="Line the shot up the way your caddie says (V)" hidden></button>
-      <div id="readout"></div>
+      <div id="readout" data-noi18n></div>
       <div id="meter" aria-hidden="true"><div id="mFill"></div><div id="mZone"></div><div id="mHund"></div><div id="mZero"></div><div id="mTip"></div><div id="mSet"></div><div id="mMark"></div></div>
-      <div id="hint">Space or click to start the swing · A/D aim · Q/E club · W/S spin</div>
+      <div id="hint" data-noi18n>Space or click to start the swing · A/D aim · Q/E club · W/S spin</div>
     </div>
     <div id="spinbox" class="plate pe" title="Where you strike the ball: top for less spin and more roll, bottom for more backspin, sides to curve it"><div id="spinBall" aria-label="Spin"><i id="spinDot"></i></div><small>Spin</small></div>
     <div id="aimbox" class="pe"><button class="ab" id="aL" aria-label="Aim left">◀</button><button class="ab" id="aR" aria-label="Aim right">▶</button></div>
-    <button id="swingBtn" class="pe" aria-label="Swing">SWING</button>
+    <button id="swingBtn" data-noi18n class="pe" aria-label="Swing">SWING</button>
   </div>
 </div>
 
@@ -399,7 +416,7 @@ body.touch #hint{display:none}
     </div>
     <div id="onLobby" hidden>
       <div class="lbl">Invite friends</div>
-      <div class="invite"><code id="inviteLink"></code><button class="btn" id="copyInvite">Copy</button></div>
+      <div class="invite"><code id="inviteLink" data-noi18n></code><button class="btn" id="copyInvite">Copy</button></div>
       <div class="lbl">In this room</div>
       <div class="plist" id="plist"></div>
       <div id="hostSet">
@@ -482,6 +499,7 @@ body.touch #hint{display:none}
   <div class="card">
     <h2>Paused</h2>
     <p id="pInfo" class="sub"></p>
+    <div data-pad-list hidden></div>
     <div class="row"><button class="btn pri" id="pResume">Keep playing</button><button class="btn" id="pCard">Scorecard</button></div>
     <div class="row"><button class="btn" id="pHelp">How to play</button><button class="btn" id="pSet">Settings</button></div>
     <div class="row"><button class="btn" id="pQuit">Save and leave</button><button class="btn" id="pAbandon">Give up the round</button></div>
@@ -521,20 +539,21 @@ body.touch #hint{display:none}
   <div class="card">
     <h2>How to play</h2>
     <ul class="help">
-      <li><b>Your caddie</b> works out the club, how hard to hit it and where to aim, with the wind and the slope in it. The gold mark on the meter is the power to stop at. Press <kbd>V</kbd> (or tap the caddie's line) to line up the way it says; on Amateur it does that for you. Settings has the switch.</li>
-      <li><b>Aim</b> with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys (hold <kbd>Shift</kbd> to aim finely), by dragging the view, or by tapping the hole map. The ring shows where the ball would land with no wind.</li>
-      <li><b>Pick a club</b> with <kbd>Q</kbd> <kbd>E</kbd> or the mouse wheel. Every club has its own full distance, and a bad lie takes distance off it.</li>
-      <li><b>Swing</b> in three presses of <kbd>Space</kbd> (or clicks, or the Swing button): once to start, once to set the power as the marker runs left, and once as it comes back through the white line. Early pulls and hooks the ball left, late pushes and slices it right. The green band is your margin, and it gets smaller in the rough, in the sand and when you swing past 100%.</li>
-      <li><b>Spin:</b> click the ball (or <kbd>W</kbd> <kbd>S</kbd> <kbd>Z</kbd> <kbd>C</kbd>) to hit it high or low on the face: low for backspin that stops it on the green, high for a low, running shot, the sides to curve it.</li>
+      <li><b>Your caddie</b> works out the club, how hard to hit it and where to aim, with the wind and the slope in it. The gold mark on the meter is the power to stop at. <span class="kb">Press <kbd>V</kbd> (or tap the caddie's line) to line up the way it says;</span><span class="tc">Tap the caddie's line to line up the way it says;</span> on Amateur it does that for you. Settings has the switch.</li>
+      <li><b>Aim</b> <span class="kb">with <kbd>A</kbd> <kbd>D</kbd> or the arrow keys (hold <kbd>Shift</kbd> to aim finely), by dragging the view, or by tapping the hole map.</span><span class="tc">by dragging the view, with the ◀ ▶ buttons, or by tapping the hole map.</span> The ring shows where the ball would land with no wind.</li>
+      <li><b>Pick a club</b> <span class="kb">with <kbd>Q</kbd> <kbd>E</kbd> or the mouse wheel.</span><span class="tc">with the ‹ › beside its name.</span> Every club has its own full distance, and a bad lie takes distance off it.</li>
+      <li><b>Swing</b> <span class="kb">in three presses of <kbd>Space</kbd> (or clicks, or the Swing button): once to start,</span><span class="tc">in three taps of the big gold button: once to start,</span> once to set the power as the marker runs left, and once as it comes back through the white line. Early pulls and hooks the ball left, late pushes and slices it right. The green band is your margin, and it gets smaller in the rough, in the sand and when you swing past 100%.</li>
+      <li><b>Spin:</b> <span class="kb">click the ball (or <kbd>W</kbd> <kbd>S</kbd> <kbd>Z</kbd> <kbd>C</kbd>) to hit it high or low on the face:</span><span class="tc">tap or drag on the white Spin ball to hit it high or low on the face:</span> low for backspin that stops it on the green, high for a low, running shot, the sides to curve it.</li>
       <li><b>Wind</b> moves the ball more the higher it flies. The mountain course's thin air carries the ball farther.</li>
-      <li><b>Putting:</b> the grid on the green shows its slope (the dots flow downhill). Power sets how far the putt would roll on flat ground; <kbd>R</kbd> changes the putter's range and <kbd>G</kbd> hides the grid. The caddie reads the break and the pace; how much it tells you is in Settings (Putting read).</li>
-      <li><b>Penalties:</b> out of bounds (white stakes) costs a stroke and you play again from where you were. In the water costs a stroke, and you choose: drop beside where it crossed, drop farther back on the line to the pin, or play again from where you were. If a lie is hopeless, press <kbd>U</kbd> to call it unplayable: one stroke and the same three choices. A hole stops at par + 5.</li>
+      <li><b>Putting:</b> the grid on the green shows its slope (the dots flow downhill). Power sets how far the putt would roll on flat ground; <span class="kb"><kbd>R</kbd> changes the putter's range and <kbd>G</kbd> hides the grid.</span><span class="tc">the game sets the putter's range to suit the distance.</span> The caddie reads the break and the pace; how much it tells you is in Settings (Putting read).</li>
+      <li><b>Penalties:</b> out of bounds (white stakes) costs a stroke and you play again from where you were. In the water costs a stroke, and you choose: drop beside where it crossed, drop farther back on the line to the pin, or play again from where you were. If a lie is hopeless, <span class="kb">press <kbd>U</kbd> to call it unplayable:</span><span class="tc">tap Drop to call it unplayable:</span> one stroke and the same three choices. A hole stops at par + 5.</li>
       <li><b>Formats:</b> stroke play counts every shot. Stableford gives points for each hole (bogey 1, par 2, birdie 3, eagle 4), and you pick up when you can't score. Match play is hole by hole: win more holes than are left and it's over, so 3 &amp; 2 means three up with two to play. Dormie is as many up as there are holes left. Short putts are conceded.</li>
       <li><b>Tournaments:</b> 39 computer golfers play the same course on the same day, and the leaderboard moves as they do. Four-round events cut the field to the top 20 and ties after two rounds. A tie for first goes to sudden death.</li>
       <li><b>XP and upgrades:</b> every hole you finish earns XP (more for birdies, full rounds, harder difficulty and online matches). Spend it in Upgrades on power, accuracy, spin, recovery and better clubs. Each one you own makes the rest cost more.</li>
       <li><b>Online:</b> everyone in a room plays the same holes and wind at their own pace. The host chooses Own stats (upgrades count) or Even field (upgrades off for everyone).</li>
-      <li><kbd>T</kbd> looks at the target, <kbd>Tab</kbd> shows the scorecard, <kbd>Esc</kbd> pauses, hold <kbd>F</kbd> or press <kbd>Space</kbd> to speed up a shot.</li>
-      <li><b>Controller:</b> A swings, the left stick aims (hold LT to aim finely), LB and RB change club, the right stick sets the spin, X lines up with the caddie, Y looks at the target, B takes a drop, RT speeds the shot up, View shows the scorecard and Menu pauses.</li>
+      <li class="kb"><kbd>T</kbd> looks at the target, <kbd>Tab</kbd> shows the scorecard, <kbd>Esc</kbd> pauses, hold <kbd>F</kbd> or press <kbd>Space</kbd> to speed up a shot.</li>
+      <li class="tc">The eye button looks at the target, the card button shows the scorecard and the two bars pause. Tap FASTER to speed up a shot.</li>
+      <li id="padHelp"><b>Controller:</b> <kbd>A</kbd> swings, the left stick aims (hold <kbd>LT</kbd> to aim finely), <kbd>LB</kbd> and <kbd>RB</kbd> change club, the right stick sets the spin, <kbd>X</kbd> lines up with the caddie, <kbd>Y</kbd> looks at the target, <kbd>B</kbd> takes a drop, <kbd>RT</kbd> speeds the shot up, <kbd>View</kbd> shows the scorecard and <kbd>Menu</kbd> pauses.</li>
     </ul>
     <div class="row"><button class="btn pri" id="helpDone">Got it</button></div>
   </div>
@@ -562,6 +581,7 @@ body.touch #hint{display:none}
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 window.GolfLooks = {};   // what a player has won in this game's drops: locker.js fills it in, only for someone who may see it (gameshop.js)
 /*
@@ -581,8 +601,9 @@ window.GolfLooks = {};   // what a player has won in this game's drops: locker.j
  *    out from the same shapes, so what is drawn and what the ball feels agree.
  *  - buildHole(): the 3D hole (terrain with a painted surface texture, instanced plants, grass tufts, water), the sky,
  *    the far country (mountains, mesas, headlands or wooded hills), and the hole map.
+ *    It is laid ahead of time in small steps (layHole, layAhead), so the menu and the next hole don't have to wait.
  *  - plants: every tree, bush, cactus and rock is built in code (MODELS) and drawn with one material whose leaf
- *    texture is painted on a canvas at load (leafAtlas). FLORA says which models grow on which course.
+ *    texture is painted on a canvas at load (paintLeaves). FLORA says which models grow on which course.
  *  - the golfer: a jointed figure posed in code for any point of the swing (golferPose).
  *  - the round: the three-press swing meter, lies, penalties, the scorecard, saving (localStorage fairwild:*).
  * World units are metres; each hole starts with the tee at the origin and plays roughly along +Z.
@@ -594,7 +615,24 @@ const SHOT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? QS.get('shot
 const TEST = !!navigator.webdriver || !!SHOT;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (TOUCH) document.body.classList.add('touch');
+if (TOUCH) document.getElementById('flyE').textContent = 'Tap to skip';
 const $ = (id) => document.getElementById(id);
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
+// Spanish: lang.js translates fixed text by itself. Text put together here is translated only as it is shown (never what
+// is saved, sent or compared); say() writes it and writes it again when the language changes.
+const say = (el, fn, html) => { if (typeof el === 'string') el = $(el); el.setAttribute('data-say', ''); (el._say = () => { el[html ? 'innerHTML' : 'textContent'] = fn(); })(); };
+const ES = () => !!window.BackRoomLang && BackRoomLang.get() === 'es';
+const ordShow = (n) => ES() ? n + '.º' : ordinal(n);
+const LTpts = (n) => LT(n === 1 ? '{n} point' : '{n} points', { n });
+const LTstrokes = (n) => LT(n === 1 ? '{n} stroke' : '{n} strokes', { n });
+const LTmode = (m, c) => m === '18' ? LT('18 holes') : m === 'f9' ? LT('Front nine') : m === 'b9' ? LT('Back nine') : LT('Quick 3 (holes {list})', { list: c.quick.join(', ') });
+function LTmatch(s) { // matchTxt() stays English, because the code trims and compares it
+  if (!ES()) return s;
+  let m;
+  if ((m = /^(won |lost )?at the (\d+)\w\w$/.exec(s))) return LT(m[1] === 'won ' ? 'won at the {n}th' : m[1] ? 'lost at the {n}th' : 'at the {n}th', { n: m[2] });
+  if ((m = /^(\d+) (up|down)(, dormie)?$/.exec(s))) return `${m[1]} ${m[2] === 'up' ? LT('up') : LT('down')}${m[3] ? LT(', dormie') : ''}`;
+  return LT(s);
+}
 
 // ---------- helpers ----------
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
@@ -1350,6 +1388,7 @@ const canvas = $('view');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !TOUCH, stencil: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.5 : 1.5));
 renderer.shadowMap.enabled = true;
+renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); // (reading the answer stops the game while a shader is made)
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.shadowMap.autoUpdate = false;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; // bright sky and sunlit sand roll off instead of clipping
@@ -1546,10 +1585,17 @@ sea.rotation.x = -Math.PI / 2; sea.visible = false;
 scene.add(sea);
 
 // ---------- small textures ----------
-function detailTex() {
-  const c = document.createElement('canvas'); c.width = c.height = 256;
-  const x = c.getContext('2d'), im = x.createImageData(256, 256);
-  for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) {
+// Five pictures, painted in code while the menu is already up. Painting them takes seconds on a slow phone, so three
+// workers do it side by side (paintAll) while this thread lays the hole; nothing 3D is drawn until all five are in. Each
+// painter is a generator that stops at every yield and returns [pixels, width, height], so where a browser has no
+// workers that can paint, the first frames work through them bit by bit instead (PAINT). They run on their own: only
+// what is listed in paintAll, no THREE and nothing from the page.
+const PAINT = [], ownCtx = (c) => c.getContext('2d', { willReadFrequently: true });
+const cnv = (w, h) => { const c = typeof document === 'undefined' ? new OffscreenCanvas(w, h) : document.createElement('canvas'); c.width = w; c.height = h; return c; };
+const runAll = (it) => { let r; do r = it.next(); while (!r.done); return r.value; };
+function* paintDetail() {
+  const im = { data: new Uint8ClampedArray(256 * 256 * 4) };
+  for (let j = 0; j < 256; j++) { if (j % 8 === 0) yield; for (let i = 0; i < 256; i++) {
     const tile = (f, o) => { // tileable value noise
       let s = 0, a = 0.5, n = 0;
       for (let k = 0; k < 4; k++) { const p = f * (1 << k); const u = i / 256 * p, v = j / 256 * p; const ix = Math.floor(u), iz = Math.floor(v), fx = u - ix, fz = v - iz; const hh = (a2, b2) => PERM[(PERM[(a2 % p + o) & 255] + (b2 % p)) & 255] / 255; const sx = fx * fx * (3 - 2 * fx), sz = fz * fz * (3 - 2 * fz); s += a * lerp(lerp(hh(ix, iz), hh(ix + 1, iz), sx), lerp(hh(ix, iz + 1), hh(ix + 1, iz + 1), sx), sz); n += a; a *= 0.5; }
@@ -1557,60 +1603,55 @@ function detailTex() {
     };
     const o = (j * 256 + i) * 4;
     im.data[o] = tile(8, 0) * 255; im.data[o + 1] = tile(16, 77) * 255; im.data[o + 2] = (Math.random() * 0.5 + 0.25) * 255; im.data[o + 3] = 255;
-  }
-  x.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
-  return t;
+  } }
+  return [im.data, 256, 256];
 }
-const DETAIL = detailTex();
 // Close-up ground. Two tiling textures painted once at load and laid over the ground near the camera by the ground shader:
 // GRASS is a mat of grass blades seen from above (red/green: which way the surface leans, for the light; blue: how
 // bright), GRAIN holds three bare surfaces, one per channel (red: raked and wind-rippled sand, green: gravel and
 // pebbles, blue: fallen pine needles). Each wraps without a seam, and each channel averages mid-grey so it only adds detail.
-function tileCanvas(n, fill) { const c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'); x.fillStyle = fill; x.fillRect(0, 0, n, n); return [c, x]; }
-// draw something that may hang over an edge four times, so the picture wraps
-const wrap4 = (n, px, py, fn) => { for (const ox of [0, -n]) for (const oy of [0, -n]) fn(px + ox, py + oy); };
+function tileCanvas(n, fill) { const c = cnv(n, n), x = ownCtx(c); x.fillStyle = fill; x.fillRect(0, 0, n, n); return [c, x]; }
+// draw something that may hang over an edge again on the far side, so the picture wraps; x0..y1 is the box it stays
+// inside, seen from (px, py), so the copies that would miss the picture altogether are left out
+const wrap4 = (n, px, py, x0, y0, x1, y1, fn) => { for (const ox of [0, -n]) for (const oy of [0, -n]) { const X = px + ox, Y = py + oy; fn(X, Y, X + x1 > 0 && Y + y1 > 0 && X + x0 < n && Y + y0 < n); } };
 function levelChannel(d, ch) { let m = 0; const n = d.length / 4; for (let i = 0; i < n; i++) m += d[i * 4 + ch]; m /= n; for (let i = 0; i < n; i++) d[i * 4 + ch] = clamp((d[i * 4 + ch] - m) * 1.0 + 128, 0, 255); }
-function grassTex() {
-  const N = 512, [c, x] = tileCanvas(N, 'rgb(58,58,58)'), R = rng(7717); x.lineCap = 'round';
+function* paintGrass() {
+  const N = 512, [, x] = tileCanvas(N, 'rgb(58,58,58)'), R = rng(7717); x.lineCap = 'round';
   for (let k = 0; k < 15000; k++) {
+    if (k % 100 === 0) yield;
     const px = R() * N, py = R() * N, a = R() * 6.283, L = 5 + R() * R() * 16, w = 0.9 + R() * 1.1, t = k / 15000, v0 = 40 + 70 * t + R() * 30, v1 = 120 + 135 * t * (0.5 + R() * 0.5);
     const bend = (R() - 0.5) * 0.9, mx = Math.cos(a + bend) * L * 0.55, my = Math.sin(a + bend) * L * 0.55, ex = Math.cos(a) * L, ey = Math.sin(a) * L;
-    wrap4(N, px, py, (X, Y) => { const g = x.createLinearGradient(X, Y, X + ex, Y + ey); g.addColorStop(0, 'rgb(' + (v0 | 0) + ',' + (v0 | 0) + ',' + (v0 | 0) + ')'); g.addColorStop(1, 'rgb(' + (v1 | 0) + ',' + (v1 | 0) + ',' + (v1 | 0) + ')'); x.strokeStyle = g; x.lineWidth = w; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + mx, Y + my, X + ex, Y + ey); x.stroke(); });
+    wrap4(N, px, py, Math.min(0, mx, ex) - 3, Math.min(0, my, ey) - 3, Math.max(0, mx, ex) + 3, Math.max(0, my, ey) + 3, (X, Y, on) => { if (!on) return; const g = x.createLinearGradient(X, Y, X + ex, Y + ey); g.addColorStop(0, 'rgb(' + (v0 | 0) + ',' + (v0 | 0) + ',' + (v0 | 0) + ')'); g.addColorStop(1, 'rgb(' + (v1 | 0) + ',' + (v1 | 0) + ',' + (v1 | 0) + ')'); x.strokeStyle = g; x.lineWidth = w; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + mx, Y + my, X + ex, Y + ey); x.stroke(); });
   }
-  const im = x.getImageData(0, 0, N, N), d = im.data, hgt = new Float32Array(N * N);
-  levelChannel(d, 0);
+  yield; const im = x.getImageData(0, 0, N, N), d = im.data, hgt = new Float32Array(N * N);
+  levelChannel(d, 0); yield;
   for (let i = 0; i < N * N; i++) hgt[i] = d[i * 4] / 255;
   const at = (i, j) => hgt[((j + N) % N) * N + ((i + N) % N)];
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  for (let j = 0; j < N; j++) { if (j % 32 === 0) yield; for (let i = 0; i < N; i++) {
     const o = (j * N + i) * 4, dx = (at(i + 1, j) - at(i - 1, j)) + 0.5 * (at(i + 2, j) - at(i - 2, j)), dy = (at(i, j + 1) - at(i, j - 1)) + 0.5 * (at(i, j + 2) - at(i, j - 2));
     d[o + 2] = d[o]; d[o] = clamp(128 - dx * 150, 0, 255); d[o + 1] = clamp(128 - dy * 150, 0, 255); d[o + 3] = 255;
-  }
-  x.putImageData(im, 0, 0);
-  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t;
+  } }
+  return [d, N, N];
 }
-function grainTex() {
-  const N = 512, R = rng(9931), out = document.createElement('canvas'); out.width = out.height = N; const ox = out.getContext('2d'), res = ox.createImageData(N, N);
+function* paintGrain() {
+  const N = 512, R = rng(9931), res = { data: new Uint8ClampedArray(N * N * 4) };
   const g = (v) => { v = clamp(v, 0, 255) | 0; return 'rgb(' + v + ',' + v + ',' + v + ')'; };
   // sand: grains, then soft ripples and a few rake lines worked in by hand below
-  { const [c, x] = tileCanvas(N, g(128)); for (let k = 0; k < 26000; k++) { x.fillStyle = g(128 + (R() - 0.5) * 150); x.fillRect(R() * N, R() * N, 1 + R() * 1.6, 1 + R() * 1.6); }
-    const d = x.getImageData(0, 0, N, N).data; for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const u = i / N * 6.283, v = j / N * 6.283, rip = Math.sin(v * 9 + Math.sin(u * 2) * 1.6 + Math.sin(u * 5 + v) * 0.5); res.data[(j * N + i) * 4] = clamp(d[(j * N + i) * 4] + rip * 34, 0, 255); } }
+  { const [c, x] = tileCanvas(N, g(128)); for (let k = 0; k < 26000; k++) { if (k % 1000 === 0) yield; x.fillStyle = g(128 + (R() - 0.5) * 150); x.fillRect(R() * N, R() * N, 1 + R() * 1.6, 1 + R() * 1.6); }
+    const d = x.getImageData(0, 0, N, N).data; for (let j = 0; j < N; j++) { if (j % 32 === 0) yield; for (let i = 0; i < N; i++) { const u = i / N * 6.283, v = j / N * 6.283, rip = Math.sin(v * 9 + Math.sin(u * 2) * 1.6 + Math.sin(u * 5 + v) * 0.5); res.data[(j * N + i) * 4] = clamp(d[(j * N + i) * 4] + rip * 34, 0, 255); } } }
   // gravel: stones of every size, each lit from one side with a dark crack round it
   { const [c, x] = tileCanvas(N, g(92));
-    for (let k = 0; k < 5200; k++) { const t = k / 5200, r = (1 - t) * (1 - t) * 9 + 1.2 + R() * 1.5, px = R() * N, py = R() * N, v = 110 + R() * 110, sq = 0.6 + R() * 0.4, a = R() * 3.14;
-      wrap4(N, px, py, (X, Y) => { x.fillStyle = g(40); x.beginPath(); x.ellipse(X + r * 0.18, Y + r * 0.22, r * 1.08, r * sq * 1.08, a, 0, 7); x.fill(); const gr = x.createRadialGradient(X - r * 0.35, Y - r * 0.35, r * 0.1, X, Y, r * 1.1); gr.addColorStop(0, g(v + 45)); gr.addColorStop(1, g(v - 45)); x.fillStyle = gr; x.beginPath(); x.ellipse(X, Y, r, r * sq, a, 0, 7); x.fill(); }); }
+    for (let k = 0; k < 5200; k++) { if (k % 60 === 0) yield; const t = k / 5200, r = (1 - t) * (1 - t) * 9 + 1.2 + R() * 1.5, px = R() * N, py = R() * N, v = 110 + R() * 110, sq = 0.6 + R() * 0.4, a = R() * 3.14;
+      wrap4(N, px, py, -r * 1.4 - 2, -r * 1.4 - 2, r * 1.4 + 2, r * 1.4 + 2, (X, Y, on) => { if (!on) return; x.fillStyle = g(40); x.beginPath(); x.ellipse(X + r * 0.18, Y + r * 0.22, r * 1.08, r * sq * 1.08, a, 0, 7); x.fill(); const gr = x.createRadialGradient(X - r * 0.35, Y - r * 0.35, r * 0.1, X, Y, r * 1.1); gr.addColorStop(0, g(v + 45)); gr.addColorStop(1, g(v - 45)); x.fillStyle = gr; x.beginPath(); x.ellipse(X, Y, r, r * sq, a, 0, 7); x.fill(); }); }
     const d = x.getImageData(0, 0, N, N).data; for (let i = 0; i < N * N; i++) res.data[i * 4 + 1] = d[i * 4]; }
   // pine straw: long dry needles lying every way, pale ones on top
   { const [c, x] = tileCanvas(N, g(70)); x.lineCap = 'round';
-    for (let k = 0; k < 7000; k++) { const t = k / 7000, px = R() * N, py = R() * N, a = R() * 6.283, L = 18 + R() * 30, v = 70 + 150 * t * (0.45 + R() * 0.55), bend = (R() - 0.5) * 14;
-      wrap4(N, px, py, (X, Y) => { x.strokeStyle = g(v); x.lineWidth = 0.9 + R() * 0.7; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + Math.cos(a) * L * 0.5 - Math.sin(a) * bend, Y + Math.sin(a) * L * 0.5 + Math.cos(a) * bend, X + Math.cos(a) * L, Y + Math.sin(a) * L); x.stroke(); }); }
+    for (let k = 0; k < 7000; k++) { if (k % 100 === 0) yield; const t = k / 7000, px = R() * N, py = R() * N, a = R() * 6.283, L = 18 + R() * 30, v = 70 + 150 * t * (0.45 + R() * 0.55), bend = (R() - 0.5) * 14;
+      wrap4(N, px, py, -L - 10, -L - 10, L + 10, L + 10, (X, Y, on) => { const w = 0.9 + R() * 0.7; if (!on) return; x.strokeStyle = g(v); x.lineWidth = w; x.beginPath(); x.moveTo(X, Y); x.quadraticCurveTo(X + Math.cos(a) * L * 0.5 - Math.sin(a) * bend, Y + Math.sin(a) * L * 0.5 + Math.cos(a) * bend, X + Math.cos(a) * L, Y + Math.sin(a) * L); x.stroke(); }); }
     const d = x.getImageData(0, 0, N, N).data; for (let i = 0; i < N * N; i++) { res.data[i * 4 + 2] = d[i * 4]; res.data[i * 4 + 3] = 255; } }
-  levelChannel(res.data, 0); levelChannel(res.data, 1); levelChannel(res.data, 2);
-  ox.putImageData(res, 0, 0);
-  const t = new THREE.CanvasTexture(out); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t;
+  for (let ch = 0; ch < 3; ch++) { yield; levelChannel(res.data, ch); }
+  return [res.data, N, N];
 }
-const GRASS = grassTex(), GRAIN = grainTex();
-waterU.uDetail.value = DETAIL;
 
 // ---------- geometry helpers ----------
 function mergeColored(parts, plant) {
@@ -1657,18 +1698,18 @@ const hash1 = (x, y, z) => { const v = Math.sin(x * 12.9898 + y * 78.233 + z * 3
 // Leaves are drawn, not modelled: every tree and bush is a dark, leafy heart on real limbs, wrapped in small flat cards,
 // each showing a spray of leaves, needles, twigs or blossom from one shared picture (the leaf atlas, painted here at
 // start-up). The cards are shaded as if they lay on one rounded crown, so a tree lights as a soft mass with a ragged,
-// leafy outline. Wood, rock, cactus skin and the hearts take their grain from a second small picture (barkTex).
+// leafy outline. Wood, rock, cactus skin and the hearts take their grain from a second small picture (paintBark).
 // Cells of the atlas, 512 px each, 4 across and 2 down: 0 broad leaves, 1 long pine needles, 2 twigs with small leaves,
 // 3 cypress sprays, 4 a fir bough from the trunk (left) to its tip (right), 5 blossom, 6 lobed oak leaves; the last
 // cell is shared by 7 a fern frond (its top half), 8 a grass plume and 9 one open flower.
 const TAU = 6.2832;
 const CELL = (i) => i < 7 ? [(i % 4) / 4, (i >> 2) / 2, (i % 4 + 1) / 4, ((i >> 2) + 1) / 2] : i === 7 ? [0.75, 0.5, 1, 0.75] : i === 8 ? [0.75, 0.75, 0.875, 1] : [0.875, 0.75, 1, 1];
-function leafAtlas() {
-  const C = 512, W = C * 4, HH = C * 2, cv = document.createElement('canvas'); cv.width = W; cv.height = HH;
-  const x = cv.getContext('2d', { willReadFrequently: true }), R = rng(4242);
+function* paintLeaves() {
+  const C = 512, W = C * 4, HH = C * 2, cv = cnv(W, HH);
+  const x = ownCtx(cv), R = rng(4242);
   // grey, a touch warm (w > 0) or cool: the plant's own colour is multiplied in, the picture only carries light and shade
   const tone = (v, w, a) => { w = w || 0; return 'rgba(' + (clamp(v * (1 + 0.05 * w), 0, 255) | 0) + ',' + (clamp(v, 0, 255) | 0) + ',' + (clamp(v * (0.93 - 0.1 * w), 0, 255) | 0) + ',' + (a == null ? 1 : a) + ')'; };
-  const cell = (cx, cy, w, h, fn) => { x.save(); x.translate(cx, cy); x.beginPath(); x.rect(0, 0, w, h); x.clip(); x.lineCap = 'round'; fn(); x.restore(); };
+  const cell = function* (cx, cy, w, h, fn) { yield; x.save(); x.translate(cx, cy); x.beginPath(); x.rect(0, 0, w, h); x.clip(); x.lineCap = 'round'; const it = fn(); if (it && it.next) yield* it; x.restore(); };
   // one leaf from its stalk: kind 0 a pointed oval, 1 lobed (oak), 2 narrow
   const leafPath = (L, Wd, kind) => {
     x.beginPath(); x.moveTo(0, 0);
@@ -1693,10 +1734,11 @@ function leafAtlas() {
   };
   // a spray: twigs out from the middle of the cell with leaves along them, laid down in layers from the dark back to
   // the bright front, so the depth of a real branch end is in the picture
-  const spray = (o) => {
+  const spray = function* (o) {
     for (let lay = 0; lay < o.layers; lay++) {
       const v0 = lerp(o.v0, o.v1, o.layers > 1 ? lay / (o.layers - 1) : 1);
       for (let k = 0; k < o.twigs; k++) {
+        yield;
         const a0 = (k + R()) / o.twigs * TAU + lay * 1.3, len = o.len * (0.82 + R() * 0.18), bend = (R() - 0.5) * 1.1, tv = v0 * (0.86 + R() * 0.24), tw = (R() - 0.5) * 2;
         const hx = 256 + (R() - 0.5) * 44, hy = 256 + (R() - 0.5) * 44, at = (s) => { const a = a0 + bend * s; return [hx + Math.cos(a) * len * s, hy + Math.sin(a) * len * s, a + bend * 0.6]; };
         x.strokeStyle = tone(o.twig || 78, 1.2); x.lineWidth = o.tw || 3; x.beginPath(); for (let i = 0; i <= 10; i++) { const q = at(i / 10); if (i) x.lineTo(q[0], q[1]); else x.moveTo(q[0], q[1]); } x.stroke();
@@ -1710,8 +1752,8 @@ function leafAtlas() {
       }
     }
   };
-  cell(0, 0, C, C, () => spray({ layers: 3, twigs: 8, len: 178, leaves: 14, L: 50, wd: 0.27, splay: 0.9, kind: 0, v0: 150, v1: 246 }));
-  cell(C, 0, C, C, () => { // long pine needles: a round tuft at the end of every twig and two more along it
+  yield* cell(0, 0, C, C, () => spray({ layers: 3, twigs: 8, len: 178, leaves: 14, L: 50, wd: 0.27, splay: 0.9, kind: 0, v0: 150, v1: 246 }));
+  yield* cell(C, 0, C, C, function* () { // long pine needles: a round tuft at the end of every twig and two more along it
     const tuft = (px, py, a, v, w) => {
       const L = 46 + R() * 20;
       x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(0,0,0,0.3)'; x.beginPath(); x.arc(px + 4, py + 6, L * 0.8, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over';
@@ -1723,14 +1765,15 @@ function leafAtlas() {
       }
     };
     for (let lay = 0; lay < 3; lay++) for (let k = 0; k < 7; k++) {
+      yield;
       const a = (k + R()) / 7 * TAU + lay, len = 120 + R() * 66, v = lerp(150, 244, lay / 2) * (0.88 + R() * 0.22), w = (R() - 0.5) * 1.6, bend = (R() - 0.5) * 0.8, at = (s) => [256 + Math.cos(a + bend * s) * len * s, 256 + Math.sin(a + bend * s) * len * s];
       x.strokeStyle = tone(74, 1.4); x.lineWidth = 4.5; x.beginPath(); x.moveTo(256, 256); for (let i = 1; i <= 6; i++) { const q = at(i / 6); x.lineTo(q[0], q[1]); } x.stroke();
       for (const s of [0.42, 0.72]) { const q = at(s), sa = a + bend * s + (R() < 0.5 ? 1 : -1) * (0.8 + R() * 0.5), sl = 30 + R() * 22; x.beginPath(); x.moveTo(q[0], q[1]); x.lineTo(q[0] + Math.cos(sa) * sl, q[1] + Math.sin(sa) * sl); x.stroke(); tuft(q[0] + Math.cos(sa) * sl, q[1] + Math.sin(sa) * sl, sa, v * 0.94, w); }
       const e = at(1); tuft(e[0], e[1], a + bend, v, w);
     }
   });
-  cell(2 * C, 0, C, C, () => spray({ layers: 3, twigs: 8, len: 190, leaves: 20, L: 20, wd: 0.3, splay: 0.8, kind: 0, v0: 158, v1: 246, tw: 2.6, twig: 96, sub: 4, subLeaves: 7 }));
-  cell(3 * C, 0, C, C, () => { // cypress: flat sprays of scaly cords
+  yield* cell(2 * C, 0, C, C, () => spray({ layers: 3, twigs: 8, len: 190, leaves: 20, L: 20, wd: 0.3, splay: 0.8, kind: 0, v0: 158, v1: 246, tw: 2.6, twig: 96, sub: 4, subLeaves: 7 }));
+  yield* cell(3 * C, 0, C, C, function* () { // cypress: flat sprays of scaly cords
     const frond = (px, py, a, len, v, w) => {
       const big = [], small = [];
       big.push([px, py, px + Math.cos(a) * len, py + Math.sin(a) * len]);
@@ -1742,9 +1785,9 @@ function leafAtlas() {
       const draw = (list, wd, vv) => { x.strokeStyle = tone(vv, w); x.lineWidth = wd; x.beginPath(); for (const q of list) { x.moveTo(q[0], q[1]); x.lineTo(q[2], q[3]); } x.stroke(); };
       draw(small, 7, v * 0.58); draw(big, 8.5, v * 0.58); draw(small, 4, v * 0.92); draw(big, 5, v); draw(big, 1.6, v * 1.15);
     };
-    for (let lay = 0; lay < 3; lay++) for (let k = 0; k < 15; k++) { const a = R() * TAU, d = Math.sqrt(R()) * 150, len = 70 + R() * 40; frond(256 + Math.cos(a) * d, 256 + Math.sin(a) * d, a + (R() - 0.5) * 1.6, Math.min(len, 240 - d), lerp(150, 242, lay / 2) * (0.88 + R() * 0.22), (R() - 0.5) * 1.4); }
+    for (let lay = 0; lay < 3; lay++) for (let k = 0; k < 15; k++) { yield; const a = R() * TAU, d = Math.sqrt(R()) * 150, len = 70 + R() * 40; frond(256 + Math.cos(a) * d, 256 + Math.sin(a) * d, a + (R() - 0.5) * 1.6, Math.min(len, 240 - d), lerp(150, 242, lay / 2) * (0.88 + R() * 0.22), (R() - 0.5) * 1.4); }
   });
-  cell(0, C, C, C, () => { // a fir bough: a stem with side shoots angled forward, every one a bottle brush of short needles
+  yield* cell(0, C, C, C, function* () { // a fir bough: a stem with side shoots angled forward, every one a bottle brush of short needles
     const shoot = (px, py, a, len, v, dep) => {
       const ex = px + Math.cos(a) * len, ey = py + Math.sin(a) * len, w = R() - 0.3;
       x.strokeStyle = tone(v * 0.5, 0.3); x.lineWidth = 11; x.beginPath(); x.moveTo(px, py); x.lineTo(ex, ey); x.stroke(); // solid and dark under the needles
@@ -1756,13 +1799,14 @@ function leafAtlas() {
       if (dep) for (let s = 0.3, i = 0; s < 0.88; s += 40 / len, i++) { const sd = i % 2 ? 1 : -1; shoot(lerp(px, ex, s), lerp(py, ey, s), a + sd * (0.6 + R() * 0.3), len * (0.4 - 0.2 * s) + 10, v * (1.02 + 0.1 * s), 0); }
     };
     for (let lay = 0; lay < 2; lay++) for (let s = 0.05 + lay * 0.04, i = 0; s < 0.93; s += 0.08, i++) for (const sd of [-1, 1]) {
+      yield;
       const px = 8 + (s + (sd > 0 ? 0.03 : 0)) * 490, len = (28 + 236 * Math.pow(1 - s, 0.85) * sstep(-0.08, 0.2, s)) * (0.8 + R() * 0.3);
       shoot(px, 256, sd * (0.82 + R() * 0.3), Math.min(len, (492 - px) / 0.62, 268), lerp(160, 236, lay) * (0.88 + R() * 0.2), 1);
     }
     shoot(400, 256, 0, 98, 240, 0);
     x.strokeStyle = tone(88, 1.6); x.lineWidth = 6; x.beginPath(); x.moveTo(4, 256); x.lineTo(430, 256); x.stroke();
   });
-  cell(C, C, C, C, () => { // blossom: flowers in bunches with gaps between, so the leaves under them show
+  yield* cell(C, C, C, C, function* () { // blossom: flowers in bunches with gaps between, so the leaves under them show
     const flower = (px, py, r, v) => {
       const a0 = R() * TAU;
       x.globalCompositeOperation = 'source-atop'; x.fillStyle = 'rgba(0,0,0,0.3)'; x.beginPath(); x.arc(px + 3, py + 4, r * 1.12, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over';
@@ -1776,19 +1820,21 @@ function leafAtlas() {
       x.fillStyle = tone(95, 3); for (let j = 0; j < 5; j++) { const a = a0 + j * 1.2566 + 0.6; x.beginPath(); x.arc(px + Math.cos(a) * r * 0.2, py + Math.sin(a) * r * 0.2, 1.8, 0, 7); x.fill(); }
     };
     for (let k = 0; k < 9; k++) {
+      yield;
       const a = k / 8 * TAU + R() * 0.5, d = k === 8 ? 0 : 118 + R() * 62, cx = 256 + Math.cos(a) * d, cy = 256 + Math.sin(a) * d, n = 6 + Math.floor(R() * 4);
       for (let j = 0; j < n; j++) { const fa = R() * TAU, fd = Math.sqrt(R()) * 52; flower(cx + Math.cos(fa) * fd, cy + Math.sin(fa) * fd, 23 + R() * 9, 232 + R() * 23); }
     }
   });
-  cell(2 * C, C, C, C, () => spray({ layers: 3, twigs: 7, len: 166, leaves: 11, L: 60, wd: 0.33, splay: 0.95, kind: 1, v0: 150, v1: 246 }));
-  cell(3 * C, C, C, C / 2, () => { // a fern frond: leaflets in pairs, longest a third of the way along
-    for (let s = 0.03; s < 0.985; s += 0.026) for (const sd of [-1, 1]) {
+  yield* cell(2 * C, C, C, C, () => spray({ layers: 3, twigs: 7, len: 166, leaves: 11, L: 60, wd: 0.33, splay: 0.95, kind: 1, v0: 150, v1: 246 }));
+  yield* cell(3 * C, C, C, C / 2, function* () { // a fern frond: leaflets in pairs, longest a third of the way along
+    for (let s = 0.03, n = 0; s < 0.985; s += 0.026) for (const sd of [-1, 1]) {
+      if (n++ % 10 === 0) yield;
       const px = 6 + s * 498, L = 12 + 104 * Math.sin(Math.PI * Math.pow(s, 0.5)) * (1 - 0.35 * s);
       leaf(px, 128, L, L * 0.13 + 2.5, sd * (1.18 - 0.3 * s), 205 + R() * 45, R() - 0.5, 2);
     }
     x.strokeStyle = tone(150, 1.5); x.lineWidth = 4; x.beginPath(); x.moveTo(2, 128); x.lineTo(500, 128); x.stroke();
   });
-  cell(3 * C, C * 1.5, C / 2, C / 2, () => { // a plume of pampas grass, its stalk at the bottom
+  yield* cell(3 * C, C * 1.5, C / 2, C / 2, () => { // a plume of pampas grass, its stalk at the bottom
     x.fillStyle = tone(205, 1); x.beginPath(); x.ellipse(128, 118, 26, 104, 0, 0, 7); x.fill();
     for (let g = 0; g < 4; g++) {
       x.strokeStyle = tone(200 + g * 18, 1 - g * 0.3); x.lineWidth = 2.4; x.beginPath();
@@ -1797,7 +1843,7 @@ function leafAtlas() {
     }
     x.strokeStyle = tone(170, 2); x.lineWidth = 4; x.beginPath(); x.moveTo(128, 254); x.lineTo(128, 150); x.stroke();
   });
-  cell(3.5 * C, C * 1.5, C / 2, C / 2, () => { // one open flower seen from above
+  yield* cell(3.5 * C, C * 1.5, C / 2, C / 2, () => { // one open flower seen from above
     for (let ring = 0; ring < 2; ring++) for (let j = 0; j < 9; j++) {
       const a = (j + ring * 0.5) / 9 * TAU + R() * 0.2, l = 104 - ring * 14 + R() * 10, v = 228 + ring * 18 + R() * 9;
       x.save(); x.translate(128, 128); x.rotate(a);
@@ -1812,19 +1858,16 @@ function leafAtlas() {
   });
   // Empty pixels are given a leaf's colour (a canvas leaves them black, which would darken every edge as the picture
   // shrinks with distance), so the texture is made from the pixels themselves, not from the canvas.
-  const img = x.getImageData(0, 0, W, HH), d = new Uint8Array(img.data.buffer);
-  for (let j = 0, o = 0; j < HH; j++) for (let i = 0; i < W; i++, o += 4) if (d[o + 3] === 0) { const fl = j >= C && (i >= 3 * C ? j >= C * 1.5 : i >= C && i < 2 * C); d[o] = fl ? 244 : 190; d[o + 1] = fl ? 242 : 202; d[o + 2] = fl ? 236 : 170; }
+  yield; const img = x.getImageData(0, 0, W, HH), d = new Uint8Array(img.data.buffer); cv.width = cv.height = 1;
+  for (let j = 0, o = 0; j < HH; j++) { if (j % 32 === 0) yield; for (let i = 0; i < W; i++, o += 4) if (d[o + 3] === 0) { const fl = j >= C && (i >= 3 * C ? j >= C * 1.5 : i >= C && i < 2 * C); d[o] = fl ? 244 : 190; d[o + 1] = fl ? 242 : 202; d[o + 2] = fl ? 236 : 170; } }
   // solid parts carry uv (-1, -1); the shadow pass reads that as this corner texel, so it has to be opaque
   for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) d.fill(255, (j * W + i) * 4, (j * W + i) * 4 + 4);
-  const t = new THREE.DataTexture(d, W, HH, THREE.RGBAFormat); t.colorSpace = THREE.SRGBColorSpace; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-  t.anisotropy = 4; t.needsUpdate = true; cv.width = cv.height = 1;
-  return t;
+  return [d, W, HH];
 }
-const LEAF = leafAtlas();
 // The grain of solid things, four grey pictures in one small tiling texture: red is furrowed bark (flat ridges, dark
 // cracks running up the trunk), green the plates of pine bark, blue smooth pale bark with dark lenticels and eyes
 // (aspen), alpha a mass of leaves. Rock reads the furrows sideways as its bedding.
-function barkTex() {
+function* paintBark() {
   const N = 256, d = new Uint8Array(N * N * 4), R = rng(977), G = new Float32Array(4096); for (let i = 0; i < 4096; i++) G[i] = R();
   // value noise that repeats every px by py cells, so the picture tiles
   const pn = (x, y, px, py) => {
@@ -1841,7 +1884,7 @@ function barkTex() {
     }
     vo[0] = d1; vo[1] = d2; vo[2] = id; return vo;
   };
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
+  for (let j = 0; j < N; j++) { if (j % 4 === 0) yield; for (let i = 0; i < N; i++) {
     const u = (i + 0.5) / N, v = (j + 0.5) / N, o = (j * N + i) * 4, fine = fb(u, v, 32, 32, 2);
     const wr = fb(u, v, 3, 2, 3) - 0.5, s1 = 0.5 + 0.5 * Math.sin(TAU * (u * 9 + wr * 2.6)), g2 = Math.abs(2 * pn(u * 20 + wr * 4 + 7.7, v * 5 + 1.1, 20, 5) - 1);
     d[o] = 255 * (0.28 + 0.72 * sstep(0.02, 0.4, s1) * (0.6 + 0.4 * sstep(0, 0.22, g2))) * (0.78 + 0.22 * fine);
@@ -1859,12 +1902,34 @@ function barkTex() {
     d[o + 2] = 255 * b;
     q = vor(u, v, 13, 13); const l1 = clamp(1 - q[0] * 1.25, 0, 1), id = q[2]; q = vor(u + 0.37, v + 0.21, 27, 27);
     d[o + 3] = 255 * (0.2 + 0.8 * l1 * (0.5 + 0.5 * clamp(1 - q[0] * 1.2, 0, 1))) * (0.7 + 0.3 * id);
-  }
-  const t = new THREE.DataTexture(d, N, N, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter;
-  t.anisotropy = 4; t.needsUpdate = true;
-  return t;
+  } }
+  return [d, N, N];
 }
-const BARK = barkTex();
+let toPaint = 0, paintHere; // how many are still being painted; paintHere: finish them now, on this thread
+const [DETAIL, GRASS, GRAIN, LEAF, BARK] = (() => {
+  const most = Math.min(8, renderer.capabilities.getMaxAnisotropy()), jobs = {};
+  const pic = (key, gen, o) => {
+    const t = new THREE.DataTexture(null, 1, 1, THREE.RGBAFormat); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 4;
+    if (key !== 'leaves') t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    toPaint++; const j = jobs[key] = { gen, set(p) { if (j.ok) return; j.ok = 1; toPaint--; t.image = { data: p[0], width: p[1], height: p[2] }; t.needsUpdate = true; } };
+    return Object.assign(t, o);
+  };
+  const out = [pic('detail', paintDetail, { flipY: true }), pic('grass', paintGrass, { flipY: true, anisotropy: most }), pic('grain', paintGrain, { flipY: true, anisotropy: most }), pic('leaves', paintLeaves, { colorSpace: THREE.SRGBColorSpace }), pic('bark', paintBark)];
+  waterU.uDetail.value = out[0];
+  const here = (keys) => { for (const k of keys) if (!jobs[k].ok) PAINT.push((function* () { if (!jobs[k].ok) jobs[k].set(yield* jobs[k].gen()); })()); };
+  paintHere = () => { here(Object.keys(jobs)); while (PAINT.length) runAll(PAINT.shift()); };
+  const src = () => [`const PERM=new Uint8Array([${PERM}]),TAU=${TAU};`, ...Object.entries({ clamp, lerp, sstep, ownCtx, cnv, runAll, wrap4 }).map(([k, f]) => `const ${k}=${f};`), ...[rng, tileCanvas, levelChannel, ...Object.values(jobs).map((j) => j.gen)],
+    `onmessage=(e)=>{for(const [k,f] of e.data){const p=runAll(self[f]());postMessage([k,p],[p[0].buffer]);}close();}`].join('\n');
+  try {
+    if (!new OffscreenCanvas(1, 1).getContext('2d')) throw 0;
+    const url = URL.createObjectURL(new Blob([src()], { type: 'text/javascript' }));
+    for (const keys of [['leaves'], ['grass', 'detail'], ['grain', 'bark']]) {
+      const w = new Worker(url); w.onmessage = (e) => jobs[e.data[0]].set(e.data[1]); w.onerror = (e) => { e.preventDefault(); w.terminate(); here(keys); };
+      w.postMessage(keys.map((k) => [k, jobs[k].gen.name]));
+    }
+  } catch (e) { here(Object.keys(jobs)); }
+  return out;
+})();
 // One material for every plant. Leaf cards are cut out by the atlas, lit the same on both faces, with a little light
 // through the leaf from behind, and kept from thinning away as the picture shrinks with distance. Solid parts say what
 // they are made of in the `bk` attribute (grain coordinates, then the kind: 0 plain, 1 furrowed bark, 2 pine plates,
@@ -2411,17 +2476,18 @@ const TUFT = tuftGeo();
 const holeGroup = new THREE.Group(); scene.add(holeGroup);
 let terrainMat = null, tuftMat = null, tuftShader = null, flagGeo = null;
 function disposeGroup(g) {
-  g.traverse((o) => { if (o.geometry && !Object.values(geoCache).includes(o.geometry) && o.geometry !== TUFT) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m.userData.keep) return; if (m.map) m.map.dispose(); if (m.userData.mask) m.userData.mask.dispose(); if (m.userData.mask2) m.userData.mask2.dispose(); if (m !== terrainMatShared) m.dispose(); }); } });
+  g.traverse((o) => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !Object.values(geoCache).includes(o.geometry) && o.geometry !== TUFT) o.geometry.dispose(); if (o.material) { (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => { if (m.userData.keep) return; if (m.map) m.map.dispose(); if (m.userData.mask) m.userData.mask.dispose(); if (m.userData.mask2) m.userData.mask2.dispose(); if (m !== terrainMatShared) m.dispose(); }); } });
   while (g.children.length) g.remove(g.children[0]);
 }
 const terrainMatShared = null;
 
-function paintSurface(H, look, size) {
+function* paintSurface(H, look, size) {
   const b = H.box, W = b.x1 - b.x0, L = b.z1 - b.z0;
   const k = Math.min(size / W, size / L);
   const c = document.createElement('canvas'); c.width = Math.ceil(W * k); c.height = Math.ceil(L * k);
-  let x = c.getContext('2d');
+  let x = ownCtx(c);
   x.setTransform(k, 0, 0, k, -b.x0 * k, -b.z0 * k); // draw in world metres
+  const ink = () => { x.getImageData(0, 0, 1, 1); }; // the browser only notes what is drawn and paints it all when it is read, which froze the game for seconds: reading one dot now and then has it paint as we go
   const R = rng(H.num * 31 + 7);
   const P = H.P, N = H.N, S = H.S;
   const nrm = (i) => { const a = Math.max(0, i - 1), bb = Math.min(N - 1, i + 1); const tx = P[2 * bb] - P[2 * a], tz = P[2 * bb + 1] - P[2 * a + 1], l = Math.hypot(tx, tz) || 1; return [-tz / l, tx / l]; };
@@ -2435,13 +2501,13 @@ function paintSurface(H, look, size) {
   }
   // soft-edged patches of colour: each fades out to nothing, so the ground mottles instead of showing dots
   const fadeOf = {}, fade = (col) => fadeOf[col] || (fadeOf[col] = (() => { const g = x.createRadialGradient(0, 0, 0, 0, 0, 1), base = col.slice(0, 7), a = col.length > 7 ? col.slice(7) : 'ff'; g.addColorStop(0, base + a); g.addColorStop(0.45, base + a); g.addColorStop(1, base + '00'); return g; })());
-  const blotch = (n, cols, rmin, rmax, alpha) => { for (let i = 0; i < n; i++) { x.globalAlpha = alpha * (0.4 + R() * 0.6); x.save(); x.translate(b.x0 + R() * W, b.z0 + R() * L); const rx = (rmin + R() * (rmax - rmin)) * 1.3, rz = (rmin + R() * (rmax - rmin)) * 1.3; x.rotate(R() * 3); x.scale(rx, rz); x.fillStyle = fade(cols[i % cols.length]); x.fillRect(-1, -1, 2, 2); x.restore(); } x.globalAlpha = 1; };
+  const blotch = function* (n, cols, rmin, rmax, alpha) { for (let i = 0; i < n; i++) { if (i % 60 === 59) { ink(); yield; } x.globalAlpha = alpha * (0.4 + R() * 0.6); x.save(); x.translate(b.x0 + R() * W, b.z0 + R() * L); const rx = (rmin + R() * (rmax - rmin)) * 1.3, rz = (rmin + R() * (rmax - rmin)) * 1.3; x.rotate(R() * 3); x.scale(rx, rz); x.fillStyle = fade(cols[i % cols.length]); x.fillRect(-1, -1, 2, 2); x.restore(); } x.globalAlpha = 1; };
   // ground
   x.fillStyle = look.deep; x.fillRect(b.x0, b.z0, W, L);
-  blotch(Math.min(5000, W * L / 60), [look.deep2, look.rough, '#00000022'], 1, 6, 0.35);
-  blotch(Math.min(1400, W * L / 220), look.flower, 0.8, 3.2, 0.3); // heather, ferns and flowers, or darker rock in the desert
+  yield* blotch(Math.min(5000, W * L / 60), [look.deep2, look.rough, '#00000022'], 1, 6, 0.35);
+  yield* blotch(Math.min(1400, W * L / 220), look.flower, 0.8, 3.2, 0.3); // heather, ferns and flowers, or darker rock in the desert
   if (H.style === 'desert') { // pale dry washes winding across the flats, and darker gravel between
-    blotch(Math.min(900, W * L / 300), ['#e0cdb4', '#8f6a50', '#d6bfa2'], 5, 16, 0.3);
+    yield* blotch(Math.min(900, W * L / 300), ['#e0cdb4', '#8f6a50', '#d6bfa2'], 5, 16, 0.3);
     x.lineCap = 'round';
     for (let i = 0; i < 26; i++) { let px = b.x0 + R() * W, pz = b.z0 + R() * L, a = R() * 6.28; x.strokeStyle = i % 3 ? '#e3d2ba' : '#9a7658'; x.globalAlpha = 0.22; x.lineWidth = 1.5 + R() * 4; x.beginPath(); x.moveTo(px, pz); for (let j = 0; j < 14; j++) { a += (R() - 0.5) * 0.9; px += Math.cos(a) * 14; pz += Math.sin(a) * 14; x.lineTo(px, pz); } x.stroke(); }
     x.globalAlpha = 1;
@@ -2451,21 +2517,21 @@ function paintSurface(H, look, size) {
     x.fillStyle = look.sand; x.fill();
   }
   if (H.style === 'coast') { // ice plant and darker scrub crowding the cliff top
-    if (band(-200, H.len + 200, (s, sg) => sg === H.seaSide ? H.seaSide * (H.seaD + 30) : H.seaSide * (H.seaD - 26))) { x.save(); x.clip(); blotch(1500, ['#5a7a48', '#a85a86', '#6f8a4a', '#b0608a', '#4f6a3c', '#5f7f4a'], 1, 4.5, 0.5); x.restore(); }
+    if (band(-200, H.len + 200, (s, sg) => sg === H.seaSide ? H.seaSide * (H.seaD + 30) : H.seaSide * (H.seaD - 26))) { x.save(); x.clip(); yield* blotch(1500, ['#5a7a48', '#a85a86', '#6f8a4a', '#b0608a', '#4f6a3c', '#5f7f4a'], 1, 4.5, 0.5); x.restore(); }
   }
-  if (H.style === 'park') { blotch(Math.min(1600, W * L / 200), ['#b08a56', '#6a5236', '#a37c48'], 2, 9, 0.32); blotch(Math.min(1100, W * L / 300), ['#4c8436', '#3f7532', '#5a8e3c'], 4, 15, 0.4); } // drifts of fresh and old pine straw
+  if (H.style === 'park') { yield* blotch(Math.min(1600, W * L / 200), ['#b08a56', '#6a5236', '#a37c48'], 2, 9, 0.32); yield* blotch(Math.min(1100, W * L / 300), ['#4c8436', '#3f7532', '#5a8e3c'], 4, 15, 0.4); } // drifts of fresh and old pine straw
   // rough
-  if (band(4, H.len + H.ga + 16, (s, sg) => H.off(s) + sg * H.roughHW(s, sg))) { x.save(); x.fillStyle = look.rough; x.fill(); x.clip(); blotch(1800, [look.fair2, '#0000001a', look.deep2], 0.6, 3, 0.25); x.restore(); }
+  if (band(4, H.len + H.ga + 16, (s, sg) => H.off(s) + sg * H.roughHW(s, sg))) { x.save(); x.fillStyle = look.rough; x.fill(); x.clip(); yield* blotch(1800, [look.fair2, '#0000001a', look.deep2], 0.6, 3, 0.25); x.restore(); }
   // and on round the back of the green (surf()'s collar), so the rough does not end in a straight cut behind it
-  { x.save(); x.fillStyle = look.rough; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.grA, H.grW, Math.atan2(H.app.z, H.app.x), 0, 7); x.fill(); x.clip(); blotch(260, [look.fair2, '#0000001a', look.deep2], 0.6, 3, 0.25); x.restore(); }
+  { x.save(); x.fillStyle = look.rough; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.grA, H.grW, Math.atan2(H.app.z, H.app.x), 0, 7); x.fill(); x.clip(); yield* blotch(260, [look.fair2, '#0000001a', look.deep2], 0.6, 3, 0.25); x.restore(); }
   if (H.wash) { band(H.wash.s - H.wash.w * 0.6, H.wash.s + H.wash.w * 0.6, (s, sg) => sg * 130); x.fillStyle = look.sand; x.fill(); }
   // fairway, with a lighter first cut round it (the mowing pattern itself is drawn by the ground shader from the mask)
   const fairLat = (s, sg) => H.off(s) + sg * H.fairHW(s, sg);
   if (band(H.fs0 - 2, H.fsEnd + 8, fairLat)) {
     x.save(); x.lineJoin = 'round'; x.lineWidth = 4.5; x.strokeStyle = look.cut; x.globalAlpha = 0.8; x.stroke(); x.globalAlpha = 1;
     x.fillStyle = look.fair; x.fill(); x.clip();
-    blotch(700, ['#ffffff10', '#00000012', look.fair2], 0.6, 2.6, 0.8);
-    blotch(Math.min(1200, W * L / 380), ['#ffffff16', '#00000018', look.fair2, look.cut], 6, 22, 0.55); // broad drifts of lighter and darker turf
+    yield* blotch(700, ['#ffffff10', '#00000012', look.fair2], 0.6, 2.6, 0.8);
+    yield* blotch(Math.min(1200, W * L / 380), ['#ffffff16', '#00000018', look.fair2, look.cut], 6, 22, 0.55); // broad drifts of lighter and darker turf
     x.restore();
   }
   // green and fringe
@@ -2479,7 +2545,7 @@ function paintSurface(H, look, size) {
     const rr = (x0, y0, w, h, r) => { x.beginPath(); x.moveTo(x0 + r, y0); x.arcTo(x0 + w, y0, x0 + w, y0 + h, r); x.arcTo(x0 + w, y0 + h, x0, y0 + h, r); x.arcTo(x0, y0 + h, x0, y0, r); x.arcTo(x0, y0, x0 + w, y0, r); x.closePath(); };
     x.save(); x.rotate(H.teeRot);
     x.fillStyle = look.rough; rr(-14.5, -9, 25, 18, 7); x.fill();
-    x.save(); x.clip(); blotch(160, [look.fair2, '#0000001a', look.deep2], 0.5, 2, 0.2); x.restore();
+    x.save(); x.clip(); yield* blotch(160, [look.fair2, '#0000001a', look.deep2], 0.5, 2, 0.2); x.restore();
     x.fillStyle = look.cut; rr(-11.4, -6.4, 18.8, 12.8, 2.6); x.fill();
     x.strokeStyle = 'rgba(20,40,14,.35)'; x.lineWidth = 0.35; rr(-10.15, -5.15, 16.3, 10.3, 1.4); x.stroke();
     x.fillStyle = look.tee; rr(-10, -5, 16, 10, 1.2); x.fill();
@@ -2493,7 +2559,7 @@ function paintSurface(H, look, size) {
   for (const l of H.lobes) { x.save(); x.beginPath(); x.ellipse(l.x, l.z, l.rx, l.rz, l.rot, 0, 7); x.clip(); x.globalAlpha = 0.25; x.fillStyle = look.sand2; for (let i = 0; i < l.rx * l.rz * 0.6; i++) { x.beginPath(); x.arc(l.x + (R() - 0.5) * 2 * l.rx, l.z + (R() - 0.5) * 2 * l.rz, 0.15 + R() * 0.5, 0, 7); x.fill(); } x.restore(); }
   if (H.lobes.length) {
     // the part of the sand that lies within a step of the edge, looking towards the sun (shade) or away from it (light)
-    const sd = skyU.uSunDir.value, sl = Math.hypot(sd.x, sd.z) || 1, bx = -sd.x / sl, bz = -sd.z / sl;
+    const sd = H.sun, sl = Math.hypot(sd.x, sd.z) || 1, bx = -sd.x / sl, bz = -sd.z / sl;
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (const l of H.lobes) { const r = Math.max(l.rx, l.rz) + 4; x0 = Math.min(x0, l.x - r); x1 = Math.max(x1, l.x + r); z0 = Math.min(z0, l.z - r); z1 = Math.max(z1, l.z + r); }
     const tc = document.createElement('canvas'); tc.width = Math.max(2, Math.ceil((x1 - x0) * k)); tc.height = Math.max(2, Math.ceil((z1 - z0) * k));
@@ -2508,18 +2574,21 @@ function paintSurface(H, look, size) {
     for (const d of [0.5, 1, 1.6, 2.3, 3.1]) rim(d, '#4a3a22', 0.11);
     for (const d of [-0.6, -1.3, -2.1]) rim(d, '#fffdf2', 0.14);
   }
+  ink(); yield;
   // under the water
   x.fillStyle = look.mud;
   for (const p of H.ponds) for (const l of p.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx * 1.04, l.rz * 1.04, l.rot, 0, 7); x.fill(); }
   if (H.creek) { x.strokeStyle = look.mud; x.lineWidth = H.creek.w + 1; x.lineCap = 'round'; x.beginPath(); for (let i = 0; i < H.creek.n; i++) x[i ? 'lineTo' : 'moveTo'](H.creek.p[2 * i], H.creek.p[2 * i + 1]); x.stroke(); }
   // broad light and shade
-  for (let i = 0; i < 40; i++) { const cx = b.x0 + R() * W, cz = b.z0 + R() * L, r = 20 + R() * 60; const g = x.createRadialGradient(cx, cz, 0, cx, cz, r); const d = R() < 0.5; g.addColorStop(0, d ? 'rgba(0,0,0,.07)' : 'rgba(255,255,230,.06)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx - r, cz - r, 2 * r, 2 * r); }
+  for (let i = 0; i < 40; i++) { if (i % 5 === 0) { ink(); yield; } const cx = b.x0 + R() * W, cz = b.z0 + R() * L, r = 20 + R() * 60; const g = x.createRadialGradient(cx, cz, 0, cx, cz, r); const d = R() < 0.5; g.addColorStop(0, d ? 'rgba(0,0,0,.07)' : 'rgba(255,255,230,.06)'); g.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = g; x.fillRect(cx - r, cz - r, 2 * r, 2 * r); }
   // shade under the trees and bushes. With real shadows off (Low graphics) the long shadows are painted here instead.
   {
-    const sd = skyU.uSunDir.value, sl = Math.hypot(sd.x, sd.z) || 1, dx = -sd.x / sl, dz = -sd.z / sl, long = GFX() !== 'high';
+    const sd = H.sun, sl = Math.hypot(sd.x, sd.z) || 1, dx = -sd.x / sl, dz = -sd.z / sl, long = GFX() !== 'high';
     const rot = Math.atan2(dz, dx), reach = Math.min(3.2, sl / Math.max(0.1, sd.y));
     x.fillStyle = '#0a1408';
+    let nth = 0;
     for (const t of H.trees) {
+      if (++nth % 50 === 0) { ink(); yield; }
       if (t.x < b.x0 || t.x > b.x1 || t.z < b.z0 || t.z > b.z1) continue;
       const tc = TREE_COL[t.type], r = (tc.cr || tc.tr * 2.2) * t.sc, tall = tc.tall || 1;
       x.globalAlpha = tc.tall && !tc.thin ? 0.2 : 0.26;
@@ -2528,9 +2597,10 @@ function paintSurface(H, look, size) {
     }
     x.globalAlpha = 1;
   }
+  ink(); yield;
   // the mowing mask at half size: red fairway, green putting surface, blue tee, nothing where there is sand or water
   const mc = document.createElement('canvas'); mc.width = Math.ceil(c.width / 2); mc.height = Math.ceil(c.height / 2);
-  x = mc.getContext('2d'); x.setTransform(k / 2, 0, 0, k / 2, -b.x0 * k / 2, -b.z0 * k / 2);
+  x = ownCtx(mc); x.setTransform(k / 2, 0, 0, k / 2, -b.x0 * k / 2, -b.z0 * k / 2);
   x.fillStyle = '#000'; x.fillRect(b.x0, b.z0, W, L);
   if (band(H.fs0 - 2, H.fsEnd + 8, fairLat)) { x.fillStyle = '#f00'; x.fill(); }
   x.fillStyle = '#000'; x.beginPath(); x.ellipse(H.green.x, H.green.z, H.ga + 1.8, H.gb + 1.8, gr, 0, 7); x.fill();
@@ -2541,9 +2611,10 @@ function paintSurface(H, look, size) {
   for (const p of H.ponds) for (const l of p.lobes) { x.beginPath(); x.ellipse(l.x, l.z, l.rx * 1.04, l.rz * 1.04, l.rot, 0, 7); x.fill(); }
   if (H.creek) { x.strokeStyle = '#000'; x.lineWidth = H.creek.w + 1; x.lineCap = 'round'; x.beginPath(); for (let i = 0; i < H.creek.n; i++) x[i ? 'lineTo' : 'moveTo'](H.creek.p[2 * i], H.creek.p[2 * i + 1]); x.stroke(); }
   c.mask = mc;
+  yield;
   // a second mask for the close-up ground: red sand (bunkers, washes, the beach), green the mown rough
   const m2 = document.createElement('canvas'); m2.width = mc.width; m2.height = mc.height;
-  x = m2.getContext('2d'); x.setTransform(k / 2, 0, 0, k / 2, -b.x0 * k / 2, -b.z0 * k / 2);
+  x = ownCtx(m2); x.setTransform(k / 2, 0, 0, k / 2, -b.x0 * k / 2, -b.z0 * k / 2);
   x.fillStyle = '#000'; x.fillRect(b.x0, b.z0, W, L);
   if (H.style === 'links') { band(-200, H.len + 200, (s, sg) => sg === H.seaSide ? H.seaSide * (H.seaD + 200) : H.seaSide * (H.seaD - 22)); x.fillStyle = '#f00'; x.fill(); }
   if (band(4, H.len + H.ga + 16, (s, sg) => H.off(s) + sg * H.roughHW(s, sg))) { x.fillStyle = '#0f0'; x.fill(); }
@@ -2611,7 +2682,7 @@ function farColor0(H, look, x, z, y, ny) {
 // layered sandstone for cliff faces: bands of red, orange and cream by height (light values, for the shaders)
 const STRATA = 'vec3 strata(float y,float n){float t=y*.075+n*.2;float s1=.5+.5*sin(t*6.283),s2=.5+.5*sin(t*2.31+1.3),s3=smoothstep(.7,.95,.5+.5*sin(t*15.+2.));vec3 c=mix(vec3(.36,.075,.03),vec3(.58,.17,.055),s1);c=mix(c,vec3(.72,.38,.17),s2*.5);return c*(1.-.3*s3);}\n';
 
-function buildTerrain(H, look, tex) {
+function* buildTerrain(H, look, tex) {
   const b = H.box, hi = GFX() === 'high';
   const fine = hi ? 2.4 : 3.4;
   const cx = (b.x0 + b.x1) / 2, cz = (b.z0 + b.z1) / 2, ext = 1500;
@@ -2621,12 +2692,12 @@ function buildTerrain(H, look, tex) {
   const nx = xs.length, nz = zs.length, n = nx * nz;
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), uv = new Float32Array(n * 2), nor = new Float32Array(n * 3);
   const W = b.x1 - b.x0, L = b.z1 - b.z0;
-  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+  for (let j = 0; j < nz; j++) { if (j % 4 === 0) yield; for (let i = 0; i < nx; i++) {
     const k = j * nx + i, x = xs[i], z = zs[j], y = H.h(x, z);
     pos[k * 3] = x; pos[k * 3 + 1] = y; pos[k * 3 + 2] = z;
     uv[k * 2] = (x - b.x0) / W; uv[k * 2 + 1] = (z - b.z0) / L;
-  }
-  for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) {
+  } }
+  for (let j = 0; j < nz; j++) { if (j % 4 === 0) yield; for (let i = 0; i < nx; i++) {
     const k = j * nx + i;
     const i0 = Math.max(0, i - 1), i1 = Math.min(nx - 1, i + 1), j0 = Math.max(0, j - 1), j1 = Math.min(nz - 1, j + 1);
     const dx = (pos[(j * nx + i1) * 3 + 1] - pos[(j * nx + i0) * 3 + 1]) / (xs[i1] - xs[i0]);
@@ -2635,7 +2706,8 @@ function buildTerrain(H, look, tex) {
     nor[k * 3] = -dx / l; nor[k * 3 + 1] = 1 / l; nor[k * 3 + 2] = -dz / l;
     const c = farColor(H, look, xs[i], zs[j], pos[k * 3 + 1], 1 / l);
     col[k * 3] = Math.pow(c[0], 2.2); col[k * 3 + 1] = Math.pow(c[1], 2.2); col[k * 3 + 2] = Math.pow(c[2], 2.2);
-  }
+  } }
+  yield;
   const idx = new Uint32Array((nx - 1) * (nz - 1) * 6); let o = 0;
   for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, bb = a + 1, c = a + nx, d = c + 1; idx[o++] = a; idx[o++] = c; idx[o++] = bb; idx[o++] = bb; idx[o++] = c; idx[o++] = d; }
   const g = new THREE.BufferGeometry();
@@ -2644,7 +2716,7 @@ function buildTerrain(H, look, tex) {
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
   g.setIndex(new THREE.BufferAttribute(idx, 1));
-  g.computeBoundingSphere();
+  g.computeBoundingSphere(); yield;
   const t = new THREE.CanvasTexture(tex); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
   const mk = new THREE.CanvasTexture(tex.mask); mk.flipY = false; mk.wrapS = mk.wrapT = THREE.ClampToEdgeWrapping;
   const m = new THREE.MeshLambertMaterial({ map: t, vertexColors: true });
@@ -2721,7 +2793,7 @@ function buildTerrain(H, look, tex) {
   return mesh;
 }
 
-function buildRing(H, look) {
+function* buildRing(H, look) {
   // The far country all round the hole, as one mesh: ranges of snow peaks behind forested foothills at Pinecrown, mesas
   // and buttes at Redrock, low farmland hills behind Saltmere (and open sea on its seaward side). The haze does the rest.
   const cx = (H.box.x0 + H.box.x1) / 2, cz = (H.box.z0 + H.box.z1) / 2, st = H.style;
@@ -2733,7 +2805,7 @@ function buildRing(H, look) {
   const pos = new Float32Array(n * 3), col = new Float32Array(n * 3), idx = [];
   const sx = (H.course.seed % 97) * 31.7, sz = (H.num * 53.3) % 400;
   const seaAng = H.seaSide ? Math.atan2(0, -H.seaSide) : 0; // the sea lies to the side the hole's sea is on
-  for (let r = 0; r < nr; r++) for (let i = 0; i <= seg; i++) {
+  for (let r = 0; r < nr; r++) { if (r % 2 === 0) yield; for (let i = 0; i <= seg; i++) {
     const a = (i % seg) / seg * Math.PI * 2, rr = rows[r], x = cx + Math.cos(a) * rr, z = cz + Math.sin(a) * rr, u = (rr - 1500) / (R1 - 1500);
     const X = x + sx * 100, Z = z + sz * 100, edge = u < 0.08 ? H.h(x, z) : 0;
     let y;
@@ -2759,14 +2831,15 @@ function buildRing(H, look) {
       y = r === 0 ? edge : lerp(-14, hills, land * sstep(0, 0.12, u));
     }
     const k = (r * (seg + 1) + i) * 3; pos[k] = x; pos[k + 1] = y; pos[k + 2] = z;
-  }
+  } }
   for (let r = 0; r < nr - 1; r++) for (let i = 0; i < seg; i++) { const a = r * (seg + 1) + i, b = a + 1, c = a + seg + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  g.setIndex(idx); g.computeVertexNormals();
+  yield; g.setIndex(idx); g.computeVertexNormals(); yield;
   // colours from height and steepness
   const nor = g.attributes.normal.array, L = (c) => Math.pow(c, 2.2);
   for (let k = 0; k < n; k++) {
+    if (k % 600 === 599) yield;
     const x = pos[k * 3], y = pos[k * 3 + 1], z = pos[k * 3 + 2], ny = nor[k * 3 + 1], nn = fbm(x * 0.004 + 3, z * 0.004, 3) * 0.5 + 0.5;
     let c;
     if (st === 'mountain') {
@@ -2815,6 +2888,7 @@ function buildRing(H, look) {
     }
     atmo(sh);
   };
+  mat.customProgramCacheKey = () => 'ring' + st; // the shader depends on the course, and two holes can be loaded at once
   const m = new THREE.Mesh(g, mat);
   if (st !== 'links' && st !== 'coast') return m;
   // a few rocky islands out to sea; at Saltmere one of them carries a lighthouse
@@ -2877,7 +2951,7 @@ function lodPlants() {
   }
 }
 { const before = scene.onBeforeRender; scene.onBeforeRender = function (r, s, cam, rt) { before.call(this, r, s, cam, rt); if (cam === camera) lodPlants(); }; }
-function buildTrees(H) {
+function* buildTrees(H) {
   // Which model a plant gets comes from where it stands, so each kind gathers in drifts and the same hole always
   // looks the same. How finely it is drawn is decided frame by frame from the camera (see lodPlants): the distances
   // below, in metres, are where a plant steps down a level, for trees, for bushes and rocks, and for ground cover.
@@ -2893,19 +2967,22 @@ function buildTrees(H) {
   // (the plants are still sorted the way the old near and far models were, only so each one draws the same random
   // turn and tint it always has)
   const sorted = {}, nearD = hi ? 64 : 36;
-  H.trees.forEach((t) => {
-    const list = flora[t.type], patch = vnoise((t.x + H.ox) * 0.022, (t.z + H.oz) * 0.022) * 0.5 + 0.5, hs = hash1(t.x * 0.37, 1.7, t.z * 0.37), c = TREE_COL[t.type];
+  yield;
+  for (let i = 0; i < H.trees.length; i++) {
+    if (i % 100 === 99) yield;
+    const t = H.trees[i], list = flora[t.type], patch = vnoise((t.x + H.ox) * 0.022, (t.z + H.oz) * 0.022) * 0.5 + 0.5, hs = hash1(t.x * 0.37, 1.7, t.z * 0.37), c = TREE_COL[t.type];
     const key = list[Math.floor(((patch * 2.6 + hs * 0.55) % 1) * list.length) % list.length] + (H.cl(t.x, t.z).dist < nearD * (c.bush || c.rock ? 0.55 : c.tall > 15 ? 0.62 : 1) ? ':n' : ':f');
     (sorted[key] = sorted[key] || []).push(t);
-  });
+  }
   const ground = groundOf(H); // the drawn ground (coarse far out), so plants out there stand on it, not above or in it
   for (const key in sorted) {
     const name = key.slice(0, -2);
-    sorted[key].forEach((t) => {
+    let n = 0; yield; for (const t of sorted[key]) {
+      if (++n % 100 === 0) yield;
       // each plant gets its own shade and a lean of hue, from a drier yellow-green to a lusher blue-green
       const c = TREE_COL[t.type], rot = WINDSWEPT[name] ? wind + (R() - 0.5) * 0.7 : R() * 6.28, v = 0.86 + R() * 0.28, w = R();
       put(name, c.bush || c.rock ? 1 : 0, !!c.cast, c.tall || 1, t.x, Math.min(t.y, ground(t.x, t.z)) - 0.08, t.z, rot, t.sc, v * (0.9 + w * 0.22), v * (0.99 + w * 0.03), v * (1.08 - w * 0.2));
-    });
+    }
   }
   // The country round the hole: more of the course's own trees, scrub and rocks out past the painted ground, thinning
   // with distance and gathered in stands with clearings between, so a hole sits in a landscape instead of a bare
@@ -2916,6 +2993,7 @@ function buildTrees(H) {
     const want = (hi ? 1 : 0.42) * ({ mountain: 1500, park: 1400, coast: 520, links: 480, desert: 760 }[st] || 600);
     const b = H.box, M = 320, R3 = rng(H.num * 7717 + H.course.seed * 3 + 11), dense = st === 'mountain' || st === 'park';
     for (let k = 0, got = 0; k < want * 8 && got < want; k++) {
+      if (k % 100 === 0) yield;
       const x = b.x0 - M + R3() * (b.x1 - b.x0 + 2 * M), z = b.z0 - M + R3() * (b.z1 - b.z0 + 2 * M);
       const e = Math.hypot(Math.max(b.x0 - x, 0, x - b.x1), Math.max(b.z0 - z, 0, z - b.z1)), r0 = R3(), r1 = R3(), r2 = R3();
       if (e < 6 || r0 > (dense ? 1.05 - e / (M * 1.25) : 0.9 - e / (M * 1.4))) continue;
@@ -2935,6 +3013,7 @@ function buildTrees(H) {
   {
     const dec = DECOR[H.style], tot = dec.reduce((a, d) => a + d[1], 0), want = hi ? 2600 : 1000, lists = {};
     for (let k = 0, got = 0; k < want * 4 && got < want; k++) {
+      if (k % 100 === 0) yield;
       const s = R() * (H.len + H.ga + 50) - 20, side = R() < 0.5 ? -1 : 1, p = H.pointAt(clamp(s, 0, H.len)), i = Math.min(p.i, H.N - 2);
       const tx = H.P[2 * i + 2] - H.P[2 * i], tz = H.P[2 * i + 3] - H.P[2 * i + 1], L = Math.hypot(tx, tz) || 1, al = s > H.len ? s - H.len : s < 0 ? s : 0;
       const lat = H.off(clamp(s, 0, H.len)) + side * (H.fairHW(s, side) * 0.9 + R() * R() * 85), x = p.x + (-tz / L) * lat + (tx / L) * al, z = p.z + (tx / L) * lat + (tz / L) * al;
@@ -2945,26 +3024,28 @@ function buildTrees(H) {
     }
     for (const name in lists) lists[name].forEach(([x, z, sc]) => { const rot = R() * 6.28, v = 0.8 + R() * 0.4; put(name, 2, false, 0.5, x, H.h(x, z) - 0.03, z, rot, sc, v, v, v * (0.92 + R() * 0.16)); });
   }
-  if (PLANTS) for (const G of PLANTS.groups) for (const M of G.mesh) if (M) M.dispose(); // the last hole's instance buffers
   // every level of every model is made now, while the hole loads: making one in the middle of a shot, the first time
   // the camera came near enough to need it, was a hitch you could see
-  PLANTS = { root, groups: Object.values(by).map((G) => {
+  for (const k in by) for (let L = 0; L < 4; L++) { lodGeo(by[k].name, L); yield; }
+  H.plants = { root, groups: Object.values(by).map((G) => {
     G.n = G.k.length; G.mat = new Float32Array(G.mat); G.col = new Float32Array(G.col); G.pos = new Float32Array(G.pos); G.rad = new Float32Array(G.rad); G.lod = new Int8Array(G.n).fill(-1); G.vis = new Uint8Array(G.n);
     for (let L = 0; L < 4; L++) { const M = G.mesh[L] = new THREE.InstancedMesh(lodGeo(G.name, L), plantMat, G.n); M.instanceColor = new THREE.InstancedBufferAttribute(new Float32Array(G.n * 3), 3); M.name = G.name + ':' + LODK[L]; M.castShadow = G.cast; M.receiveShadow = false; M.frustumCulled = false; M.count = 0; M.visible = false; root.add(M); }
     return G; }) };
+  yield;
   // collision grid (10 m cells)
   H.tgrid = new Map();
   H.trees.forEach((t, i) => { const c = TREE_COL[t.type], r = Math.max(c.cr || 0, c.tr || 0) * t.sc; for (let gx = Math.floor((t.x - r) / 10); gx <= Math.floor((t.x + r) / 10); gx++) for (let gz = Math.floor((t.z - r) / 10); gz <= Math.floor((t.z + r) / 10); gz++) { const k = gx * 100003 + gz; if (!H.tgrid.has(k)) H.tgrid.set(k, []); H.tgrid.get(k).push(i); } });
   return [root];
 }
 
-function buildTufts(H, look) {
+function* buildTufts(H, look) {
   const hi = GFX() === 'high', max = hi ? 9000 : 3500;
   const R = rng(H.num * 577 + 3);
   const list = [];
   const dc = new THREE.Color({ links: 0xdcbf6a, mountain: 0x5f8a34, coast: 0xd6bf72 }[H.style] || 0xc9ae70), tallG = H.style === 'links' || H.style === 'coast', bare = H.style === 'desert' || H.style === 'park';
   const rc = new THREE.Color(look.rough);
   for (let k = 0; k < max * 4 && list.length < max; k++) {
+    if (k % 200 === 0) yield;
     const s0 = R() * (H.len + H.ga + 30) - 15, side = R() < 0.5 ? -1 : 1;
     const p = H.pointAt(clamp(s0, 0, H.len)), i = Math.min(p.i, H.N - 2), s = H.S[p.i] + (s0 > H.len ? s0 - H.len : s0 < 0 ? s0 : 0) + (R() - 0.5) * 2;
     const tx = H.P[2 * i + 2] - H.P[2 * i], tz = H.P[2 * i + 3] - H.P[2 * i + 1], L = Math.hypot(tx, tz) || 1;
@@ -3120,7 +3201,8 @@ function fitNormal(hgt, n, m, k, wrapV) {
 // The tiling textures (made once, the first time a hole needs them): planed wood, cedar shingles in courses, and
 // coursed stone. Each is a grey tone that the part's vertex colour tints, with a normal map from the same height
 // field, so one shingle texture is both the lodge's walls and its roofs.
-function fitTex(kind) {
+const fitTex = (kind) => runAll(paintFit(kind));
+function* paintFit(kind) {
   if (FIT.tex[kind]) return FIT.tex[kind];
   const n = kind === 'wood' ? 256 : 512, hgt = new Float32Array(n * n), d = new Uint8Array(n * n * 4);
   const hh = (x, y) => { let v = (Math.imul(x | 0, 374761393) + Math.imul(y | 0, 668265263)) | 0; v = Math.imul(v ^ (v >>> 13), 1274126177); return ((v ^ (v >>> 16)) >>> 0) / 4294967296; };
@@ -3129,7 +3211,7 @@ function fitTex(kind) {
   // courses: each row's joints (positions across the tile), found once
   const rows = kind === 'shingle' ? 13 : 6, rowH = kind === 'shingle' ? null : [0.19, 0.14, 0.18, 0.15, 0.2, 0.14], cuts = [];
   for (let r = 0; r < rows; r++) { const L = []; let x = hh(r, 91) * 0.06; const w0 = kind === 'shingle' ? 0.04 : 0.12, w1 = kind === 'shingle' ? 0.055 : 0.14; while (x < 1 - w0 * 0.7) { L.push(x); x += w0 + hh(L.length, r * 7 + 3) * w1; } cuts.push(L); }
-  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+  for (let j = 0; j < n; j++) { if (j % 16 === 15) yield; for (let i = 0; i < n; i++) {
     const u = i / n, v = j / n, o = j * n + i; let tone, h;
     if (kind === 'wood') { // grain along v
       const wp = u + 0.035 * (fb(u, v, 3, 2, 2) - 0.5), g = fb(wp, v, 26, 2, 3), f = pn(wp * 120, v * 6, 120, 6), cr = sstep(0.78, 0.9, pn(wp * 34 + 5, v * 2, 34, 2));
@@ -3150,7 +3232,8 @@ function fitTex(kind) {
       }
     }
     hgt[o] = h; const t8 = 255 * Math.pow(clamp(tone, 0, 1), 1 / 2.2); d[o * 4] = d[o * 4 + 1] = d[o * 4 + 2] = t8; d[o * 4 + 3] = 255;
-  }
+  } }
+  yield;
   const map = new THREE.DataTexture(d, n, n); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.magFilter = THREE.LinearFilter; map.minFilter = THREE.LinearMipmapLinearFilter; map.generateMipmaps = true; map.anisotropy = 4; map.colorSpace = THREE.SRGBColorSpace; map.needsUpdate = true;
   return (FIT.tex[kind] = { map, nor: fitNormal(hgt, n, n, kind === 'wood' ? 2.2 : 3.2, true) });
 }
@@ -3179,7 +3262,7 @@ const fitMeshes = (K, cast) => Object.keys(K.b).map((k) => { const m = new THREE
 // Cedar-shingle walls on a stone base under steep shingle roofs with bargeboards and dormers, stone chimneys with
 // pots, framed and shuttered windows (most of them lit), two verandas and a gabled porch, a parapet with lanterns
 // and a flagpole. It is the same building on every hole, so it is put together once.
-function buildLodge(H) {
+function* buildLodge(H) {
   if (!FIT.lodge) {
     const K = new Kit(), R = rng(77), T = 2, PI = Math.PI;
     const wallC = hex3(0xe2cfac), wall2 = hex3(0xd3bf9f), roofC = hex3(0x666c78), stoneC = hex3(0xb3aa97), cope = hex3(0xcfc7b4), trim = hex3(0xece6d6), shut = hex3(0x2c4a55), dark = [0.035, 0.04, 0.045], deck = hex3(0x8a7458), gut = hex3(0x2a3a36), pot = hex3(0xa5552f), door = hex3(0x4a2c18);
@@ -3233,7 +3316,7 @@ function buildLodge(H) {
         const sc = mul3(shut, 0.85 + R() * 0.3); for (const e of [-1, 1]) K.add('plain', new THREE.BoxGeometry(0.46, h + 0.06, 0.07), at(e * (w / 2 + 0.34), h / 2, 0.05), sc);
       } else K.add('plain', new THREE.BoxGeometry(w + 0.3, 0.1, 0.26), at(0, -0.09, 0.11), trim);
     };
-    const windows = (x0, x1, n, z, floors, y0, dir, full, skip) => { for (let f = 0; f < floors; f++) for (let i = 0; i < n; i++) { if (skip && skip(i, f)) continue; const t = lerp(x0, x1, n > 1 ? i / (n - 1) : 0.5); if (dir % 2) win(z, y0 + f * 4, t, 1.5, 2.2, dir, full); else win(t, y0 + f * 4, z, 1.5, 2.2, dir, full); } };
+    const windows = function* (x0, x1, n, z, floors, y0, dir, full, skip) { for (let f = 0; f < floors; f++, yield) for (let i = 0; i < n; i++) { if (skip && skip(i, f)) continue; const t = lerp(x0, x1, n > 1 ? i / (n - 1) : 0.5); if (dir % 2) win(z, y0 + f * 4, t, 1.5, 2.2, dir, full); else win(t, y0 + f * 4, z, 1.5, 2.2, dir, full); } };
     const lantern = (x, y, z, s) => { tb(0.3 * s, 0.34 * s, 0.3 * s, x, y, z, lamp, 'glow'); tb(0.38 * s, 0.05 * s, 0.38 * s, x, y - 0.05 * s, z, dark); K.add('plain', pyramid(0.44 * s, 0.2 * s), fxf(x, y + 0.34 * s, z), dark); for (const e of [-1, 1]) for (const f of [-1, 1]) tb(0.03 * s, 0.34 * s, 0.03 * s, x + e * 0.15 * s, y, z + f * 0.15 * s, dark); };
     const chimney = (w, h, x, y, z) => { block('stone', w, h, w, x, y, z, stoneC); bb('stone', w + 0.5, 0.45, w + 0.5, x, y + h, z, cope, 0.1); bb('stone', w + 0.2, 0.3, w + 0.2, x, y + h - 0.9, z, cope, 0.08); for (const e of [-1, 1]) K.cyl('plain', 0.26, 0.33, 0.95, x + e * w * 0.24, y + h + 0.9, z, pot, { seg: 8 }); };
 
@@ -3245,25 +3328,26 @@ function buildLodge(H) {
       for (const px of [3.7, 14, 24.4, 35, 45.6]) { block('stone', 0.9, 1.4, 0.9, e * px, 2, 18.6, stoneC); bb('stone', 1.12, 0.18, 1.12, e * px, 3.4, 18.6, cope, 0.05); lantern(e * px, 3.63, 18.6, 1.25); }
       for (const pz of [-18.5, -6, 6.4]) { block('stone', 0.9, 1.4, 0.9, e * 45.6, 2, pz, stoneC); bb('stone', 1.12, 0.18, 1.12, e * 45.6, 3.4, pz, cope, 0.05); }
     }
+    yield;
     block('stone', 91, 0.9, 0.5, 0, 2, -18.7, stoneC); bb('stone', 91.4, 0.16, 0.7, 0, 2.9, -18.7, cope, 0.05);
     for (let i = 0; i < 4; i++) bb('stone', 6.6, 1.8 - 0.4 * i, 0.46, 0, -0.2, 19.2 + 0.44 * i, cope, 0.04);
 
     // the main block, its wings and the centre pavilion: a stone base, shingle walls, a frieze under the eaves
     const body = (w, h, d, x, z, c) => { block('stone', w + 0.4, 1.3, d + 0.4, x, 2, z, stoneC); bb('stone', w + 0.56, 0.14, d + 0.56, x, 3.26, z, cope, 0.05); block('shingle', w, h, d, x, 2, z, c, true); tb(w + 0.24, 0.5, d + 0.24, x, 2 + h - 0.5, z, trim); for (const e of [-1, 1]) for (const f of [-1, 1]) tb(0.36, h - 1.4, 0.36, x + e * w / 2, 3.4, z + f * d / 2, trim); };
     body(62, 13, 15, 0, 0, wallC); roof(64, 17.5, 8, 0, 15, 0, false, 1, wallC);
-    windows(-27, 27, 13, 7.5, 3, 3.6, 0, true, (i) => i === 6); windows(-27, 27, 13, -7.5, 3, 3.6, 2, false);
+    yield* windows(-27, 27, 13, 7.5, 3, 3.6, 0, true, (i) => i === 6); yield* windows(-27, 27, 13, -7.5, 3, 3.6, 2, false);
     for (const sx of [-31, 31]) {
       const e = Math.sign(sx);
       body(16, 15, 27, sx, 2, wall2); roof(29, 18, 9, sx, 17, 2, true, 1, wall2);
-      windows(sx - 4.5, sx + 4.5, 3, 15.5, 3, 3.8, 0, true); windows(sx - 4.5, sx + 4.5, 3, -11.5, 3, 3.8, 2, false);
-      windows(-8, 12, 5, sx + e * 8, 3, 3.8, e > 0 ? 1 : 3, false); windows(11.5, 11.5, 1, sx - e * 8, 3, 3.8, e > 0 ? 3 : 1, false);
+      yield* windows(sx - 4.5, sx + 4.5, 3, 15.5, 3, 3.8, 0, true); yield* windows(sx - 4.5, sx + 4.5, 3, -11.5, 3, 3.8, 2, false);
+      yield* windows(-8, 12, 5, sx + e * 8, 3, 3.8, e > 0 ? 1 : 3, false); yield* windows(11.5, 11.5, 1, sx - e * 8, 3, 3.8, e > 0 ? 3 : 1, false);
       win(sx, 19.2, 15.5, 1.3, 1.9, 0, true);
       chimney(2.4, 10.5, sx * 0.55, 18.5, -2);
       // a veranda between the pavilion and the wing: a deck, posts on blocks, a rail, a lean-to shingle roof, lanterns
       const xc = e * 15.25;
       K.add('wood', new THREE.BoxGeometry(15.5, 0.3, 5.5), fxf(xc, 2.15, 10.25), shade(deck, 2.3), { world: 1, uv: 1.2, grain: 0 });
       for (let i = 0; i < 5; i++) {
-        const px = e * (8.5 + 3.52 * i);
+        const px = e * (8.5 + 3.52 * i); yield;
         K.add('plain', bevelBox(0.4, 4.3, 0.4, 0.05), fxf(px, 4.45, 12.6), shade(trim, 2.3, 6.6)); bb('plain', 0.62, 0.5, 0.62, px, 2.3, 12.6, trim, 0.06); bb('plain', 0.62, 0.2, 0.62, px, 6.3, 12.6, trim, 0.05);
         if (i < 4) { const mx = px + e * 1.76; tb(3.1, 0.1, 0.14, mx, 3.28, 12.6, trim); tb(3.1, 0.08, 0.1, mx, 2.48, 12.6, trim); for (let k = 0; k < 8; k++) tb(0.07, 0.74, 0.07, mx + (k - 3.5) * 0.38, 2.55, 12.6, trim); }
         if (i % 2 === 1) { lantern(px, 5.55, 12.6, 0.9); tb(0.03, 0.4, 0.03, px, 5.95, 12.6, dark); }
@@ -3278,16 +3362,18 @@ function buildLodge(H) {
       tb(14.4, 0.2, 0.2, e * 15.4, 14.74, 8.82, gut); K.cyl('plain', 0.09, 0.09, 6.9, e * 22.75, 11.4, 7.72, gut, { seg: 6 });
     }
     body(15, 17, 20, 0, 3, wall2); roof(22, 17, 9, 0, 19, 3, true, 1, wall2);
-    windows(-4.5, 4.5, 3, 13, 4, 3.8, 0, true, (i, f) => i === 1 && f === 0); windows(-4.5, 4.5, 3, -7, 4, 3.8, 2, false);
+    yield* windows(-4.5, 4.5, 3, 13, 4, 3.8, 0, true, (i, f) => i === 1 && f === 0); yield* windows(-4.5, 4.5, 3, -7, 4, 3.8, 2, false);
     win(0, 21.2, 13, 1.5, 2.2, 0, true);
     chimney(3, 14.5, 8.5, 20.5, -1);
     for (const dx of [-21, -12.5, 12.5, 21]) { block('shingle', 3.2, 3.2, 3, dx, 16.4, 5.4, wallC, true); roof(7, 3.9, 1.8, dx, 19.6, 4.4, true, 1, wallC, true); win(dx, 17.5, 6.9, 1.25, 1.55, 0, false); for (const e of [-1, 1]) tb(0.2, 2.4, 0.2, dx + e * 1.6, 17.2, 6.9, trim); }
+    yield;
     // the front door, under its own gabled porch
     bb('stone', 7.4, 0.32, 3.4, 0, 2, 14.7, cope, 0.05);
     for (const e of [-1, 1]) { for (const pz of [13.3, 16]) { K.add('plain', bevelBox(0.42, 4.2, 0.42, 0.05), fxf(e * 3.2, 4.4, pz), shade(trim, 2.3, 6.5)); bb('plain', 0.64, 0.5, 0.64, e * 3.2, 2.3, pz, trim, 0.06); } tb(0.42, 0.4, 3.2, e * 3.2, 6.4, 14.65, trim); lantern(e * 2.35, 4.7, 13.3, 1); tb(0.5, 2.7, 0.06, e * 1.85, 2.4, 13.05, [1.5, 1.05, 0.48], 'glow'); tb(0.74, 2.94, 0.1, e * 1.85, 2.28, 13.02, trim); }
     tb(6.8, 0.4, 0.42, 0, 6.4, 16, trim); roof(4.6, 7.8, 2.3, 0, 6.8, 14.9, true, 0.35, trim);
     tb(2.5, 3.3, 0.12, 0, 2.3, 13.06, door); tb(0.08, 3.3, 0.14, 0, 2.3, 13.07, mul3(door, 0.5)); tb(2.9, 0.2, 0.2, 0, 5.6, 13.06, trim); for (const e of [-1, 1]) { tb(0.2, 3.5, 0.2, e * 1.35, 2.3, 13.06, trim); tb(0.06, 0.5, 0.08, e * 0.22, 3.8, 13.14, [0.9, 0.7, 0.3]); }
     tb(2.5, 0.62, 0.06, 0, 5.8, 13.05, [1.7, 1.2, 0.55], 'glow'); tb(2.9, 0.14, 0.2, 0, 6.42, 13.06, trim);
+    yield;
     // the flagpole on the terrace
     bb('stone', 1.2, 0.7, 1.2, -41, 2, 14.5, cope, 0.08); K.cyl('plain', 0.07, 0.12, 15, -41, 10.2, 14.5, trim, { seg: 8 }); K.add('plain', new THREE.SphereGeometry(0.17, 8, 6), fxf(-41, 17.8, 14.5), [0.9, 0.7, 0.25]);
     for (let r = 0; r < 3; r++) { // its flag, three stripes, caught mid-ripple
@@ -3295,9 +3381,8 @@ function buildLodge(H) {
       const g2 = g.clone(), ix = g2.index.array; for (let i = 0; i < ix.length; i += 3) { const t = ix[i + 1]; ix[i + 1] = ix[i + 2]; ix[i + 2] = t; }
       for (const q of [g, g2]) { q.computeVertexNormals(); K.add('plain', q, fxf(-39.2, 16.9 - r * 0.7, 14.5), r === 1 ? [0.92, 0.9, 0.84] : hex3(0x1f4a78)); }
     }
-    FIT.lodge = K;
-    FIT.lodgeGeo = {}; for (const k in K.b) FIT.lodgeGeo[k] = K.geo(k);
-    K.b = null;
+    const geo = {}; for (const k in K.b) { yield; geo[k] = K.geo(k); }
+    FIT.lodge = K; FIT.lodgeGeo = geo; K.b = null;
   }
   const g = new THREE.Group();
   for (const k in FIT.lodgeGeo) { const m = new THREE.Mesh(FIT.lodgeGeo[k], fitMat(k)); m.castShadow = k !== 'glow'; m.receiveShadow = k !== 'glow'; g.add(m); }
@@ -3341,7 +3426,7 @@ function buildWater(H) {
 // the ground as it is drawn (the terrain mesh's own triangles), so a thing set down between two of its corners
 // neither floats nor sinks; falls back to the height function if the mesh is not the grid it expects
 function groundOf(H) {
-  const t = holeGroup.children[0], p = t && t.geometry && t.geometry.index && t.geometry.attributes.position, a = p && p.array;
+  const t = H.group.children[0], p = t && t.geometry && t.geometry.index && t.geometry.attributes.position, a = p && p.array;
   let nx = 1; if (a) while (nx < p.count && a[nx * 3] > a[nx * 3 - 3]) nx++;
   const nz = a ? p.count / nx : 0;
   if (!a || nx < 2 || nz < 2 || nz % 1) return H.h;
@@ -3481,7 +3566,7 @@ function paintSign(H, c) {
   x.strokeStyle = '#000'; x.globalAlpha = 0.09; for (let i = 0; i < 70; i++) { const y = R() * T; x.lineWidth = 0.6 + R() * 1.6; x.beginPath(); x.moveTo(0, y); x.bezierCurveTo(170, y + (R() - 0.5) * 9, 340, y + (R() - 0.5) * 9, W, y + (R() - 0.5) * 7); x.stroke(); } x.globalAlpha = 1;
   x.strokeStyle = c.ink; x.fillStyle = c.ink; x.lineWidth = 5; x.strokeRect(12.5, 12.5, W - 25, T - 25); x.lineWidth = 1.5; x.strokeRect(21, 21, W - 42, T - 42);
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  x.font = '700 27px ' + sans; x.fillText('H O L E', 112, 66); x.font = '800 168px ' + serif; x.fillText(String(H.num), 112, 216);
+  x.font = '700 27px ' + sans; x.fillText(LT('H O L E'), 112, 66); x.font = '800 168px ' + serif; x.fillText(String(H.num), 112, 216);
   x.fillRect(205, 42, 2.5, 196); x.fillRect(372, 42, 2.5, 196);
   x.font = '700 27px ' + sans; x.fillText('P A R', 290, 66); x.font = '800 100px ' + serif; x.fillText(String(H.par), 290, 160); x.font = '700 40px ' + sans; x.fillText(fmtD(H.len), 290, 222);
   x.fillRect(36, 250, W - 72, 2); x.font = '600 25px ' + sans; x.fillText(H.course.name.toUpperCase().split('').join('\u200a'), W / 2, 286);
@@ -3520,12 +3605,12 @@ function paintFlag(H, c) {
 // the line of play, and nothing here is in the simulation.
 function buildFittings(H) {
   const st = FITC[H.style] ? H.style : 'links', c = FITC[st], pr = fitProtos(st), K = new Kit(), g = groundOf(H), grp = new THREE.Group(), R = rng(H.course.seed * 53 + H.num * 977);
-  const sd = skyU.uSunDir.value, sl = Math.hypot(sd.x, sd.z) || 1, shx = -sd.x / sl, shz = -sd.z / sl, shk = Math.min(4.5, sl / Math.max(sd.y, 0.08)), shP = [], shU = [];
+  const sd = H.sun, sl = Math.hypot(sd.x, sd.z) || 1, shx = -sd.x / sl, shz = -sd.z / sl, shk = Math.min(4.5, sl / Math.max(sd.y, 0.08)), shP = [], shU = [];
   const dry = (x, z) => { const s = H.surf(x, z); return s === S_ROUGH || s === S_DEEP; };
   grp.userData.rakes = []; grp.userData.posts = []; // where they went (for the screenshot tools)
   // what already stands on the hole (trees, bushes, ground cover: every instanced thing but the grass), to keep clear of
   const obs = [], M4 = new THREE.Matrix4(), me = M4.elements;
-  holeGroup.traverse((o) => { if (!o.isInstancedMesh || o.geometry === TUFT || o.geometry === FIT.stake) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const br = o.geometry.boundingSphere.radius * 0.55; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); obs.push(me[12], me[14], Math.min(1.8, br * Math.hypot(me[0], me[1], me[2]))); } });
+  H.group.traverse((o) => { if (!o.isInstancedMesh || o.geometry === TUFT || o.geometry === FIT.stake) return; if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); const br = o.geometry.boundingSphere.radius * 0.55; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, M4); obs.push(me[12], me[14], Math.min(1.8, br * Math.hypot(me[0], me[1], me[2]))); } });
   const room = (x, z) => { let m = 9; for (let i = 0; i < obs.length; i += 3) { const dx = obs[i] - x, dz = obs[i + 1] - z; if (dx > 12 || dx < -12 || dz > 12 || dz < -12) continue; m = Math.min(m, Math.hypot(dx, dz) - obs[i + 2]); } return m; };
   // a soft shadow drawn out along the ground away from the sun (the hole's one shadow map is far too coarse for a post)
   const shadow = (x, z, r, hgt) => {
@@ -3572,8 +3657,6 @@ function buildFittings(H) {
   });
   fitMeshes(K).forEach((m) => grp.add(m));
   if (shP.length) { const sg = new THREE.BufferGeometry(); sg.setAttribute('position', new THREE.Float32BufferAttribute(shP, 3)); sg.setAttribute('uv', new THREE.Float32BufferAttribute(shU, 2)); const sm = new THREE.Mesh(sg, fitMat('shade')); sm.renderOrder = 1; grp.add(sm); }
-  paintSign(H, c); paintFlag(H, c);
-  teeMarks.geometry = fitMark(st); teeMarks.boundingSphere = null;
   return grp;
 }
 
@@ -3658,7 +3741,7 @@ scene.add(teeMarks);
 // ---------- hole map ----------
 const mini = $('mini'), mctx = mini.getContext('2d');
 let miniBase = null, miniT = null;
-function buildMini(H, tex) {
+function buildMini(H, tex) { // H.mini: the picture, and how metres turn into its pixels
   const w = mini.width, hgt = mini.height;
   const tee = { x: 0, z: 0 }, gr = H.green;
   let vx = gr.x - tee.x, vz = gr.z - tee.z; const vl = Math.hypot(vx, vz); vx /= vl; vz /= vl;
@@ -3668,7 +3751,7 @@ function buildMini(H, tex) {
   minX -= 45; maxX += 45; minY -= 30; maxY += 25;
   const sc = Math.min(w / (maxX - minX), hgt / (maxY - minY));
   const ox = w / 2 - sc * (minX + maxX) / 2, oy = hgt / 2 - sc * (minY + maxY) / 2;
-  miniT = { a: -vz * sc, c: vx * sc, b: -vx * sc, d: -vz * sc, e: ox, f: oy, sc };
+  const miniT = { a: -vz * sc, c: vx * sc, b: -vx * sc, d: -vz * sc, e: ox, f: oy, sc };
   const c = document.createElement('canvas'); c.width = w; c.height = hgt;
   const x = c.getContext('2d');
   x.fillStyle = '#1d3b2a'; x.fillRect(0, 0, w, hgt);
@@ -3686,7 +3769,7 @@ function buildMini(H, tex) {
   // fade the edges
   const gd = x.createLinearGradient(0, 0, 0, hgt); gd.addColorStop(0, 'rgba(15,42,31,.5)'); gd.addColorStop(0.12, 'rgba(15,42,31,0)'); gd.addColorStop(0.9, 'rgba(15,42,31,0)'); gd.addColorStop(1, 'rgba(15,42,31,.5)');
   x.fillStyle = gd; x.fillRect(0, 0, w, hgt);
-  miniBase = c;
+  H.mini = [c, miniT];
 }
 const toMini = (x, z) => [miniT.a * x + miniT.c * z + miniT.e, miniT.b * x + miniT.d * z + miniT.f];
 const fromMini = (px, py) => { const det = miniT.a * miniT.d - miniT.b * miniT.c; const X = px - miniT.e, Y = py - miniT.f; return [(miniT.d * X - miniT.c * Y) / det, (-miniT.b * X + miniT.a * Y) / det]; };
@@ -4460,7 +4543,7 @@ function dressGolfer(lpCol) {
   golferOutfit(shirt, o.trou, o.hatC); golferWear(o.hat, o.top, topC);
 }
 function openWard() {
-  if (!H) return;
+  if (!H) { soon(...wanted(), () => { titleScene(); openWard(); }); return; }
   const t = H.pointAt(0); golfer.position.set(t.x, H.h(t.x, t.z), t.z); golfer.rotation.y = Math.atan2(-H.teeDir.x, -H.teeDir.z);
   GS.follow = 0; golferPose(0, 'iron'); golfer.visible = true;
   GS.mode = 'ward'; GS.titleT = Math.atan2(H.teeDir.z, H.teeDir.x) + 0.9; snapCam = true;
@@ -4483,7 +4566,7 @@ function wardUI() {
   const set = (k, v) => { if (WARD.fit !== 'custom') Object.assign(WARD, wardLook(), { fit: 'custom' }); delete WARD.id; delete WARD.n; WARD[k] = v; if (GolfLooks.plain) GolfLooks.plain(); wardUI(); dressGolfer(); };
   seg($('wHat'), WARD_HATS, o.hat, (v) => set('hat', v));
   seg($('wTop'), WARD_TOPS, o.top, (v) => set('top', v));
-  const sw = (el, key, cur) => { el.innerHTML = ''; for (const [c, n] of WARD_COL[key]) { const b = document.createElement('button'); b.style.background = '#' + c.toString(16).padStart(6, '0'); b.title = n; b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', String(c === cur)); b.onclick = () => set(key, c); el.appendChild(b); } };
+  const sw = (el, key, cur) => { el.innerHTML = ''; for (const [c, n] of WARD_COL[key]) { const b = document.createElement('button'); b.style.background = '#' + c.toString(16).padStart(6, '0'); say(b, () => { const t = n === 'Green' && ES() ? 'Verde' : n; b.title = t; b.setAttribute('aria-label', t); }); b.setAttribute('aria-pressed', String(c === cur)); b.onclick = () => set(key, c); el.appendChild(b); } };
   sw($('wHatC'), 'hatC', o.hatC); $('wHatC').hidden = o.hat === 'none';
   sw($('wTopC'), 'topC', o.topC); $('wTopC').hidden = o.top === 'polo';
   sw($('wShirt'), 'shirt', o.shirt); $('wShirtL').textContent = o.top === 'polo' ? 'Polo' : 'Shirt underneath';
@@ -4774,7 +4857,7 @@ function shotResult() {
   }
   GS.ball.y = H.h(GS.ball.x, GS.ball.z) + BR;
   if (s.plug && !pen) { GS.plugLie = true; msg = 'Plugged in the sand'; }
-  if (!c.putter) showShotInfo(`${c.name}: carry ${fmtD(carry)} · total ${fmtD(total)}${pen ? '' : ' · ' + lieName(H.surf(GS.ball.x, GS.ball.z))}${GS.strikeTxt ? ' · ' + GS.strikeTxt : ''}`);
+  if (!c.putter) showShotInfo(LT('{club}: carry {c} · total {t}', { club: LT(c.name), c: fmtD(carry), t: fmtD(total) }) + (pen ? '' : ' · ' + LT(lieName(H.surf(GS.ball.x, GS.ball.z)))) + (GS.strikeTxt ? ' · ' + LT(GS.strikeTxt) : ''));
   if (pen) { toast(pen); sfx('bad'); }
   else if (msg) toast(msg);
   if (GS.strokes >= maxStrokes()) { GS.strokes = maxStrokes(); return holeOut(true); }
@@ -4787,13 +4870,13 @@ function nextShot() {
   const r = GS.round;
   if (given()) {
     if (++GS.strokes > maxStrokes()) { GS.strokes = maxStrokes(); return holeOut(true); }
-    r.gim = 1; toast(r.fmt === 'match' ? `${fmtShort(distPin())}: that's good, putt conceded` : `${fmtShort(distPin())}: given. One putt added`);
+    r.gim = 1; toast(LT(r.fmt === 'match' ? "{d}: that's good, putt conceded" : '{d}: given. One putt added', { d: fmtShort(distPin()) }));
     return holeOut(false, true);
   }
   if (r.local) return lpTurn();
   if (r.opp) {
     oppPlays();
-    if (r.opp.k === r.opp.h && GS.strokes + 1 > r.opp.h) { toast(`${shortName(r.opp.n)} is in for ${r.opp.h}: the hole is lost`); return holeOut(true); }
+    if (r.opp.k === r.opp.h && GS.strokes + 1 > r.opp.h) { toast(LT('{name} is in for {n}: the hole is lost', { name: shortName(r.opp.n), n: r.opp.h })); return holeOut(true); }
   }
   prepareShot();
 }
@@ -4828,7 +4911,7 @@ function dropLine(p, sand) { // back on the line: the first good lie in the next
 function nearTrunk(x, z) { const L = H.tgrid && H.tgrid.get(Math.floor(x / 10) * 100003 + Math.floor(z / 10)); return !!L && L.some((i) => { const t = H.trees[i], c = TREE_COL[t.type]; return Math.hypot(t.x - x, t.z - z) < ((c.tr || c.cr || 0) * t.sc) + 0.8; }); }
 function reliefList(kind, spot) {
   const r = GS.round, prev = r.prev || { x: 0, z: 0 }, sand = kind === 'lie' && GS.lie === S_SAND, out = [];
-  const where = (p) => `${lieName(H.surf(p.x, p.z))} · ${fmtShort(Math.hypot(GS.pin.x - p.x, GS.pin.z - p.z))} to the pin`;
+  const where = (p) => LT('{lie} · {d} to the pin', { lie: LT(lieName(H.surf(p.x, p.z))), d: fmtShort(Math.hypot(GS.pin.x - p.x, GS.pin.z - p.z)) });
   const side = kind === 'water' ? { x: GS.ball.x, z: GS.ball.z } : dropSide(spot, sand), line = dropLine(spot, sand), far = sand && dropLine(spot, false), pen = kind === 'water' ? 0 : 1;
   if (side) out.push([kind === 'water' ? 'Drop beside the water' : 'Drop within two club-lengths', where(side), side, pen]);
   if (line && Math.hypot(line.x - spot.x, line.z - spot.z) > 3) out.push([`Drop ${fmtShort(Math.hypot(line.x - spot.x, line.z - spot.z))} back on the line`, where(line), line, pen]);
@@ -4841,7 +4924,7 @@ function openRelief(kind, spot) {
   const r = GS.round, m = r.fmt === 'match', L = GS.lie === S_GREEN && kind === 'lie' ? [] : reliefList(kind, spot || GS.ball), box = $('rlList'); box.innerHTML = '';
   $('rlT').textContent = kind === 'water' ? 'In the water' : L.length ? 'Unplayable lie' : 'Concede';
   $('rlS').textContent = kind === 'water' ? 'One penalty stroke. Where do you want to play from?' : L.length ? 'Any ball but one in the water can be called unplayable, for one penalty stroke.' : 'Give the hole and go to the next.';
-  const add = (t, s, fn, pri) => { const b = document.createElement('button'); b.className = 'btn' + (pri ? ' pri' : ''); b.innerHTML = `<span>${esc(t)}</span><small>${esc(s)}</small>`; b.onclick = () => { GS.paused = false; showScreen(null); fn(); }; box.appendChild(b); };
+  const add = (t, s, fn, pri) => { const b = document.createElement('button'); b.className = 'btn' + (pri ? ' pri' : ''); b.innerHTML = `<span>${esc(LT(t))}</span><small>${esc(LT(s))}</small>`; b.onclick = () => { GS.paused = false; showScreen(null); fn(); }; box.appendChild(b); };
   L.forEach(([t, s, p, pen], i) => add(t, s, () => {
     GS.strokes += pen; GS.plugLie = false; GS.ball.x = p.x; GS.ball.z = p.z; snapCam = true;
     if (GS.strokes >= maxStrokes()) { GS.strokes = maxStrokes(); return holeOut(true); }
@@ -4913,12 +4996,12 @@ function caddieDone() {
   let t;
   if (CAD.far) {
     const q = CAD.best; if (!q) return;
-    t = { club: q.club, p: 1, yaw: q.yaw, plays: `leaves ${fmtD(q.left)}`, side: side(q.yaw) };
+    t = { club: q.club, p: 1, yaw: q.yaw, plays: () => LT('leaves {d}', { d: fmtD(q.left) }), side: side(q.yaw) };
   } else {
     // the same shot in still air shows what the wind is worth; uphill plays about a metre longer for every metre of climb
     const calm = lookAhead(CAD.club, CAD.yaw, CAD.p, true), up = GS.pin.y - b.y, R0 = (calm.end.x - b.x) * Math.sin(CAD.toPin) + (calm.end.z - b.z) * Math.cos(CAD.toPin), wind = clamp(R0 - (CAD.dp - CAD.err), -90, 90), W = Math.round(wind), U = Math.round(up), sg = (n) => (n > 0 ? '+' : '−') + fmtD(Math.abs(n)).replace(/ .*/, ''), bits = [];
-    if (Math.abs(W) >= 2) bits.push(`wind ${sg(W)}`); if (Math.abs(U) >= 2) bits.push(`${U > 0 ? 'uphill' : 'downhill'} ${sg(U)}`);
-    t = { club: CAD.club, p: CAD.p, yaw: CAD.yaw, plays: CAD.dp < 30 || !bits.length ? '' : `plays ${fmtD(CAD.dp + W + U)} (${bits.join(', ')})`, side: side(CAD.yaw), short: CAD.err > CAD.dp * 0.05 ? CAD.err : 0 };
+    if (Math.abs(W) >= 2) bits.push(['wind {x}', sg(W)]); if (Math.abs(U) >= 2) bits.push([U > 0 ? 'uphill {x}' : 'downhill {x}', sg(U)]);
+    t = { club: CAD.club, p: CAD.p, yaw: CAD.yaw, plays: CAD.dp < 30 || !bits.length ? null : ((d) => () => LT('plays {d} ({bits})', { d, bits: bits.map(([k, x]) => LT(k, { x })).join(', ') }))(fmtD(CAD.dp + W + U)), side: side(CAD.yaw), short: CAD.err > CAD.dp * 0.05 ? CAD.err : 0 };
   }
   CAD.tip = t;
   if (!CAD.fixed && !GS.touched) { GS.club = t.club; if (CADDIE() === 'full') GS.yaw = t.yaw; placeGolfer(); hud(); }
@@ -4927,9 +5010,9 @@ function caddieDone() {
 }
 function caddieLine() {
   const el = $('caddie'), t = CAD.tip; el.hidden = !t || (GS.mode !== 'aim' && GS.mode !== 'swing'); if (el.hidden) return;
-  if (t.putt) { el.innerHTML = t.putt + (READ() !== 'grid' && !linedUp() ? ' <u>Line it up <kbd>V</kbd></u>' : ''); return; }
-  const c = CLUBS[t.club], a = Math.abs(t.side), aim = a < Math.max(0.8, CAD.dp * 0.004) ? '' : `${linedUp() ? 'lined up' : 'aim'} ${fmtShort(a)} ${t.side > 0 ? 'left' : 'right'}${CAD.far ? '' : ' of the pin'}`;
-  el.innerHTML = `<b>${c.name}${t.p >= 0.985 ? ', full swing' : ` at ${Math.round(t.p * 100)}%`}</b>${['', t.plays, t.short ? `${fmtD(t.short)} short` : '', aim].filter((q, i) => !i || q).join(' · ')}` + (linedUp() ? '' : ' <u>Line it up <kbd>V</kbd></u>');
+  if (t.putt) { el.innerHTML = t.putt() + (READ() !== 'grid' && !linedUp() ? ` <u>${LT('Line it up')} <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>` : ''); return; }
+  const c = CLUBS[t.club], a = Math.abs(t.side), aim = a < Math.max(0.8, CAD.dp * 0.004) ? '' : LT((linedUp() ? 'lined up' : 'aim') + ' {d} ' + (t.side > 0 ? 'left' : 'right') + (CAD.far ? '' : ' of the pin'), { d: fmtShort(a) });
+  el.innerHTML = `<b>${LT(c.name)}${t.p >= 0.985 ? LT(', full swing') : LT(' at {n}%', { n: Math.round(t.p * 100) })}</b>${['', t.plays ? t.plays() : '', t.short ? `${fmtD(t.short)} ${LT('short')}` : '', aim].filter((q, i) => !i || q).join(' · ')}` + (linedUp() ? '' : ` <u>${LT('Line it up')} <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>`);
 }
 const linedUp = () => { const t = CAD.tip; return !t || (GS.club === t.club && Math.abs(Math.sin(GS.yaw - t.yaw)) < 0.004 && (t.rng == null || t.rng === GS.putt)); };
 function caddieTake() { // do as the caddie says
@@ -4975,10 +5058,10 @@ function puttRead() {
   }
   const rngI = Dm <= PUTT_RANGES[0] * 0.96 ? 0 : Dm <= PUTT_RANGES[1] * 0.96 ? 1 : 2, off = Math.sin(yaw - to) * d, a = Math.abs(off), up = (GS.pin.y - GS.ball.y) / Math.max(d, 1);
   const slope = up > 0.006 ? 'Uphill' : up < -0.006 ? 'Downhill' : 'Level', brk = a < 0.03 ? 'straight' : `breaks ${off > 0 ? 'right' : 'left'}`;
-  const len = (m) => SET.units === 'yd' ? Math.round(m * 39.37) + ' in' : Math.round(m * 100) + ' cm';
+  const len = (m) => SET.units === 'yd' ? Math.round(m * 39.37) + ' ' + LT('in') : Math.round(m * 100) + ' cm';
   CAD.dp = d; CAD.far = 0;
   if (!GS.rng) GS.putt = rngI;
-  CAD.tip = { club: PUTTER, yaw, rng: rngI, D: Dm, ok, putt: rd === 'grid' ? `<b>${slope}</b>, ${brk}` : `<b>${slope}, ${brk}</b> · ${a < 0.03 ? 'aim at the hole' : `aim ${len(a)} ${off > 0 ? 'left' : 'right'} of the hole`} · pace for ${fmtShort(Dm)}` };
+  CAD.tip = { club: PUTTER, yaw, rng: rngI, D: Dm, ok, putt: () => rd === 'grid' ? `<b>${LT(slope)}</b>, ${LT(brk)}` : `<b>${LT(slope)}, ${LT(brk)}</b> · ${a < 0.03 ? LT('aim at the hole') : LT(off > 0 ? 'aim {d} left of the hole' : 'aim {d} right of the hole', { d: len(a) })} · ${LT('pace for {d}', { d: fmtShort(Dm) })}` };
   if (rd === 'line' && !GS.aimed && CADDIE() !== 'off') { GS.yaw = yaw; placeGolfer(); }
   hud(); caddieLine();
 }
@@ -5079,6 +5162,15 @@ function makeRound(courseId, mode, diff, opt) {
 function saveRound() { netPub(); if (GS.round && (GS.round.match || GS.round.prac)) return; if (!TEST || QS.get('save')) store.set('round', GS.round ? Object.assign({}, GS.round, { strokes: GS.strokes, ball: GS.strokes ? { x: GS.ball.x, z: GS.ball.z } : null, plug: GS.plugLie ? 1 : 0 }) : null); }
 const modeName = (m, c) => m === '18' ? '18 holes' : m === 'f9' ? 'Front nine' : m === 'b9' ? 'Back nine' : 'Quick 3 (holes ' + c.quick.join(', ') + ')';
 
+function sunOver(course, H) {
+  const L = LOOK[course.style];
+  // The sun sits low and off to one side of the line of play (ahead and to the side, or behind a shoulder), so
+  // shadows rake across the fairway and the glow is in the picture without being straight in your eyes.
+  const sr = rng(course.seed * 17 + H.num * 101), side = sr() < 0.5 ? -1 : 1;
+  let az = Math.atan2(H.green.z, H.green.x) + side * (0.45 + sr() * 1.5); const el = L.elev * (0.9 + sr() * 0.25);
+  if (course.style === 'coast') az = Math.atan2(H.green.z, H.green.x) + H.seaSide * (0.55 + sr() * 0.75); // at Gullcrest the sun stands over the sea
+  return new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+}
 function setCourseLook(course, H2) {
   COURSE = course; LOOKc = LOOK[course.style];
   const L = LOOKc;
@@ -5089,12 +5181,7 @@ function setCourseLook(course, H2) {
   sun.color.set(L.sun); sun.intensity = L.sunI;
   const hi0 = GFX() === 'high';
   if (!!sky.material.defines.HI !== hi0) { if (hi0) sky.material.defines.HI = 1; else delete sky.material.defines.HI; sky.material.needsUpdate = true; }
-  // The sun sits low and off to one side of the line of play (ahead and to the side, or behind a shoulder), so
-  // shadows rake across the fairway and the glow is in the picture without being straight in your eyes.
-  const sr = rng(course.seed * 17 + H2.num * 101), side = sr() < 0.5 ? -1 : 1;
-  let az = Math.atan2(H2.green.z, H2.green.x) + side * (0.45 + sr() * 1.5); const el = L.elev * (0.9 + sr() * 0.25);
-  if (course.style === 'coast') az = Math.atan2(H2.green.z, H2.green.x) + H2.seaSide * (0.55 + sr() * 0.75); // at Gullcrest the sun stands over the sea
-  const sd = new THREE.Vector3(Math.cos(az) * Math.cos(el), Math.sin(el), Math.sin(az) * Math.cos(el));
+  const sd = H2.sun;
   skyU.uSunDir.value.copy(sd);
   const cx = (H2.box.x0 + H2.box.x1) / 2, cz = (H2.box.z0 + H2.box.z1) / 2;
   sun.position.set(cx + sd.x * 1500, sd.y * 1500, cz + sd.z * 1500); sun.target.position.set(cx, 0, cz);
@@ -5109,29 +5196,92 @@ function setCourseLook(course, H2) {
   if (sea.visible) { sea.position.set(cx, 0, cz); sea.material.uniforms.uDeep.value.set(L.sea || 0x14505e); }
 }
 
-function buildHole(course, num) {
-  disposeGroup(holeGroup);
-  H = genHole(course, num);
-  setCourseLook(course, H);
-  const look = LOOK[course.style];
-  const tex = paintSurface(H, look, GFX() === 'high' ? 2048 : 1280);
-  holeGroup.add(buildTerrain(H, look, tex));
-  holeGroup.add(buildRing(H, look));
-  buildTrees(H).forEach((m) => holeGroup.add(m));
-  holeGroup.add(buildTufts(H, look));
-  buildWater(H).forEach((m) => holeGroup.add(m));
-  holeGroup.add(buildStakes(H));
-  if (H.lodge) holeGroup.add(buildLodge(H));
-  holeGroup.add(buildFittings(H));
+// One hole, laid a bit at a time: nothing here touches the hole on the screen, so the next one is laid while you play
+// this one and is there the moment you walk on (see layAhead). It only reads the course, never GS.
+function* layHole(course, num, job) {
+  const H = genHole(course, num), look = LOOK[course.style], g = job.group = H.group = new THREE.Group(), add = (m) => { g.add(m); };
+  H.key = job.key; H.sun = sunOver(course, H); yield;
+  const tex = yield* paintSurface(H, look, GFX() === 'high' ? 2048 : 1280); yield;
+  add(yield* buildTerrain(H, look, tex)); add(yield* buildRing(H, look)); (yield* buildTrees(H)).forEach(add); yield;
+  add(yield* buildTufts(H, look)); yield;
+  buildWater(H).forEach(add); yield;
+  add(buildStakes(H)); yield;
+  for (const k of H.lodge ? ['wood', 'shingle', 'stone'] : ['wood']) yield* paintFit(k);
+  if (H.lodge) { add(yield* buildLodge(H)); yield; }
+  add(buildFittings(H)); yield;
+  buildGreenGrid(H); yield;
+  buildMini(H, tex); job.whole = H; yield;
+  // hand the pictures to the graphics card one at a time, and have the shaders made in the background, so the first
+  // picture of the hole doesn't have to stop for them
+  while (toPaint) yield 'wait';
+  const tm = g.children[0].material;
+  for (const t of [DETAIL, GRASS, GRAIN, LEAF, BARK, tm.map, tm.userData.mask, tm.userData.mask2]) { renderer.initTexture(t); yield; }
+  sun.castShadow = GFX() === 'high'; let made = false; const done = () => { made = true; };
+  Promise.all([renderer.compileAsync(g, camera, scene), holeGroup.children.length ? 0 : renderer.compileAsync(scene, camera)]).then(done, done);
+  for (const t0 = performance.now(); !made && performance.now() - t0 < 5000;) yield 'wait';
+  return H;
+}
+const holeKey = (c, num) => c.id + num + GFX() + SET.units;
+let laying = null; // the hole being laid: { key, it, H once it is whole }
+function lay(course, num) {
+  const key = holeKey(course, num);
+  if (!laying || laying.key !== key) {
+    if (laying && laying.group) disposeGroup(laying.group);
+    laying = { key, H: null }; laying.it = layHole(course, num, laying);
+  }
+  return laying;
+}
+// one small step: the pictures first, then the hole. False when there is nothing to do right now
+function layStep() {
+  if (PAINT.length) { if (PAINT[0].next().done) PAINT.shift(); return true; }
+  if (!laying || laying.H) return false;
+  const r = laying.it.next(); if (r.done) laying.H = r.value; return r.value !== 'wait';
+}
+const laid = (course, num) => { const key = holeKey(course, num); return !toPaint && (!!H && H.key === key || !!laying && laying.key === key && !!laying.H); };
+function buildHole(course, num) { // put a hole on the screen, laying whatever of it is still missing
+  if (toPaint) paintHere();
+  if (!H || H.key !== holeKey(course, num)) {
+    const l = lay(course, num); while (!l.H) if (!layStep()) { l.H = l.whole; } laying = null;
+    const was = PLANTS, h = l.H;
+    H = h; PLANTS = h.plants; setCourseLook(course, H);
+    // (the new hole has its shaders by now, so the ones both use are not thrown away and made again)
+    disposeGroup(holeGroup); if (was) for (const G of was.groups) for (const M of G.mesh) if (M) M.dispose();
+    for (const m of h.group.children.slice()) holeGroup.add(m);
+    if (gridLines) { scene.remove(gridLines); gridLines.geometry.dispose(); gridLines.material.dispose(); }
+    gridLines = H.grid; scene.add(gridLines); [miniBase, miniT] = H.mini;
+  } else setCourseLook(course, H);
+  gridLines.visible = false; dotLife.fill(0);
+  const st = FITC[H.style] ? H.style : 'links'; paintSign(H, FITC[st]); paintFlag(H, FITC[st]); teeMarks.geometry = fitMark(st); teeMarks.boundingSphere = null;
   // tee markers
   const d = new THREE.Object3D(), tc = Math.cos(H.teeRot), ts = Math.sin(H.teeRot);
   [-3.2, 3.2].forEach((w, i) => { const x = 2 * tc - w * ts, z = 2 * ts + w * tc; d.position.set(x, H.h(x, z) + 0.06, z); d.updateMatrix(); teeMarks.setMatrixAt(i, d.matrix); });
   teeMarks.instanceMatrix.needsUpdate = true;
   teeMarks.material.color.set({ links: 0xf4f1e6, mountain: 0x3a6fb0, coast: 0x1f4a78, park: 0xf2c230 }[course.style] || 0xc0392b);
-  buildGreenGrid();
-  buildMini(H, tex);
   renderer.shadowMap.needsUpdate = true;
 }
+// ---- laying ahead ----
+// The hole you will most likely want next: the one picked in the menus, or the one after this in a round.
+const firstOf = (c, mode) => mode === 'b9' ? 10 : mode === 'q3' ? c.quick[0] : 1;
+let resumeAt = null, soonest = null, lastYaw = 0; // resumeAt: where the round in progress stands; soonest: something waiting for a hole { c, num, fn }
+function wanted() {
+  if (soonest) return [soonest.c, soonest.num];
+  const r = GS.round, at = (id, mode) => { const c = COURSE_BY[id]; return c ? [c, firstOf(c, mode)] : null; };
+  if (!r) return !$('setup').hidden ? at(pick.course, pick.mode) : !$('online').hidden && MP.cfg ? at(MP.cfg.course, MP.cfg.mode) : resumeAt || at(SET.course, SET.mode);
+  if (r.prac) return null;
+  const c = COURSE_BY[r.course], n = r.holes[r.i];
+  return !n ? [c, r.holes[0]] : H.course !== c || H.num !== n ? [c, n] : r.holes[r.i + 1] ? [c, r.holes[r.i + 1]] : null;
+}
+function layAhead() { // called once a frame: some milliseconds of the work that is waiting. In a round only while nothing moves: you stand at the ball and touch nothing
+  const m = GS.mode, busy = !H || soonest, still = m === 'aim' && !CAD.on && GS.yaw === lastYaw && performance.now() > drawUntil; lastYaw = GS.yaw;
+  const ms = busy ? 40 : still ? 4 : GS.paused || m === 'title' || m === 'done' || m === 'end' ? 8 : 0;
+  if (window.AutoRes) AutoRes.hold(!!busy || GS.paused); // (these frames say nothing about how fast the picture is drawn)
+  if (!ms) return;
+  const w = wanted(); if (!w || H && H.key === holeKey(w[0], w[1])) { if (!soonest) return; } else if (lay(w[0], w[1]).H && !busy) return;
+  const t0 = performance.now(); while (layStep() && performance.now() - t0 < ms);
+  if (soonest && laid(soonest.c, soonest.num)) { const fn = soonest.fn; soonest = null; $('loading').hidden = true; fn(); } else if (!H && laying && laying.H) titleScene();
+}
+// do something that needs a hole: at once if it is there, or else behind the loading screen as soon as it is
+function soon(c, num, fn) { if (laid(c, num)) { fn(); return; } soonest = { c, num, fn }; $('loading').hidden = false; }
 function setPin(p) {
   GS.pin.x = p.x; GS.pin.z = p.z; GS.pin.y = H.h(p.x, p.z);
   flag.position.set(p.x, GS.pin.y, p.z);
@@ -5163,8 +5313,8 @@ function startHole(fresh) {
 function startFlyover() {
   GS.mode = 'fly'; GS.flyT = 0; GS.flyDur = clamp(H.len / 85, 3.6, 6.8) * (REDUCED ? 0.6 : 1);
   $('fly').hidden = false;
-  $('flyT').textContent = `Hole ${H.num}`;
-  $('flyS').textContent = `Par ${H.par} · ${fmtD(H.len)} · ${COURSE.name}`;
+  $('flyT').textContent = LT('Hole {n}', { n: H.num });
+  $('flyS').textContent = `${LT('Par {n}', { n: H.par })} · ${fmtD(H.len)} · ${COURSE.name}`;
   ring.visible = ringDot.visible = false;
 }
 function endFlyover() { $('fly').hidden = true; GS.mode = 'aim'; ring.visible = ringDot.visible = true; snapCam = true; if (GS.round && GS.round.local) lpAnnounce(); }
@@ -5177,15 +5327,15 @@ function holeOut(pickedUp, conceded) {
   r.scores[r.i] = GS.strokes;
   GS.mode = 'done'; GS.holeDone = 3.2;
   let term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d), line = '';
-  if (r.fmt === 'sf') { const p = sfPts(GS.strokes, H.par); line = `${plural(p, 'point')} · ${sfTotal(r)} for the round`; if (pickedUp) term = 'No points: picked up'; }
+  if (r.fmt === 'sf') { const p = sfPts(GS.strokes, H.par); line = LTpts(p) + ' · ' + LT('{n} for the round', { n: sfTotal(r) }); if (pickedUp) term = 'No points: picked up'; }
   if (o) {
     o.sc[r.i] = o.h; o.k = o.h; const w = Math.sign(o.h - GS.strokes); r.mr.push(w); if (w) o.hon = w < 0 ? 1 : 0;
     const m = matchState(r); if (m.over && !roundOver({ holes: r.holes, i: r.i + 1 })) r.fin = 1;
-    term = w > 0 ? 'Hole won' : w < 0 ? 'Hole lost' : 'Hole halved'; line = `${GS.strokes} to ${o.h} · ` + (m.over ? (m.up ? `You ${m.up > 0 ? 'win' : 'lose'}, ${matchTxt(r).replace(/^(won|lost) /, '')}` : 'The match is halved') : matchTxt(r));
+    term = w > 0 ? 'Hole won' : w < 0 ? 'Hole lost' : 'Hole halved'; line = `${GS.strokes} ${LT('to')} ${o.h}` + ' · ' + (m.over ? (m.up ? LT(m.up > 0 ? 'You win, {r}' : 'You lose, {r}', { r: LTmatch(matchTxt(r).replace(/^(won|lost) /, '')) }) : LT('The match is halved')) : LTmatch(matchTxt(r)));
   }
   const hx = addXp(holeXp(GS.strokes, H.par, pickedUp)); r.xp = (r.xp || 0) + hx;
   if (r.po) line = playoffHole();
-  banner(term, (line || `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round`) + (hx ? ' · +' + hx + ' XP' : ''));
+  banner(term, (line || LTstrokes(GS.strokes) + ' · ' + LT('{n} for the round', { n: toParStr(totalToPar()) })) + (hx ? ' · +' + hx + ' XP' : ''));
   sfx(pickedUp ? 'bad' : d < 0 ? 'cheer' : 'cupdrop');
   if (!pickedUp && !conceded) { ball.visible = false; }
   if (!TEST && window.BackRoomStats) try { if (d < 0 && !pickedUp) BackRoomStats.add('birdies', 1); } catch (e) {}
@@ -5209,8 +5359,8 @@ function finishRound() {
 }
 function showEnd() {
   const r = GS.round, c = COURSE_BY[r.course], e = GS.endInfo;
-  $('endT').textContent = e.local ? (e.local.length > 1 && e.local[1].tot === e.local[0].tot ? 'A tie at the top' : `${e.local[0].n} wins`) + ` · ${e.strokes} strokes` : `${toParStr(e.tp)} · ${e.strokes} strokes`;
-  $('endS').textContent = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. ` + (e.local ? `${e.local.length} players on one device.` : r.match ? (r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? `A new best, beating ${e.prev.s}.` : 'Your first round here, so it is your best so far.') : e.prev ? `Your best here is ${e.prev.s} (${toParStr(e.prev.tp)}).` : '') + ` You earned ${r.xp || 0} XP.`;
+  say('endT', () => (e.local ? (e.local.length > 1 && e.local[1].tot === e.local[0].tot ? LT('A tie at the top') : `${e.local[0].n} ${LT('wins')}`) : toParStr(e.tp)) + ' · ' + LTstrokes(e.strokes));
+  say('endS', () => `${c.name}, ${LTmode(r.mode, c).toLowerCase()} ${LT('on')} ${LT(DIFFS[r.diff].n)}. ` + (e.local ? LT('{n} players on one device.', { n: e.local.length }) : r.match ? LT(r.even ? 'Even field match.' : 'Own stats match.') : e.isBest ? (e.prev ? LT('A new best, beating {s}.', { s: e.prev.s }) : LT('Your first round here, so it is your best so far.')) : e.prev ? LT('Your best here is {s} ({p}).', { s: e.prev.s, p: toParStr(e.prev.tp) }) : '') + LT(' You earned {n} XP.', { n: r.xp || 0 }));
   $('endTables').innerHTML = cardHTML(r);
   $('endXp').textContent = `Balance: ${xpTxt()} XP.`;
   $('endMatch').innerHTML = e.local ? `<table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>${r.fmt === 'sf' ? 'Points' : 'To par'}</th></tr>${e.local.map((p, i) => `<tr${i === 0 ? ' class="tot"' : ''}><td>${i + 1}</td><td><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${p.c};margin-right:6px"></span>${esc(p.n)}</td><td>${p.tot}</td><td>${r.fmt === 'sf' ? p.pts : toParStr(p.tp)}</td></tr>`).join('')}</table>` : '';
@@ -5225,35 +5375,35 @@ function showEnd() {
   if (!TEST && !r.po && window.BackRoomStats) try { BackRoomStats.add('rounds', 1); } catch (e2) {}
 }
 function showFmtEnd(r, e) {
-  const c = COURSE_BY[r.course], what = `${c.name}, ${modeName(r.mode, c).toLowerCase()} on ${DIFFS[r.diff].n}. `, xp = ` You earned ${r.xp || 0} XP.`;
+  const c = COURSE_BY[r.course], what = () => `${c.name}, ${LTmode(r.mode, c).toLowerCase()} ${LT('on')} ${LT(DIFFS[r.diff].n)}. `, xp = () => LT(' You earned {n} XP.', { n: r.xp || 0 });
   if (r.fmt === 'sf') {
-    if (e.local) { const top = e.local.filter((p) => p.pts === e.local[0].pts); $('endT').textContent = top.length > 1 ? `A tie on ${top[0].pts} points` : `${e.local[0].n} wins · ${plural(e.local[0].pts, 'point')}`; }
-    else $('endT').textContent = `${plural(sfTotal(r), 'Stableford point')}`;
-    $('endS').textContent = what + `Two points a hole, ${r.holes.length * 2} here, is level par.` + xp;
+    if (e.local) { const top = e.local.filter((p) => p.pts === e.local[0].pts); say('endT', () => top.length > 1 ? LT('A tie on {n} points', { n: top[0].pts }) : `${e.local[0].n} ${LT('wins')} · ` + LTpts(e.local[0].pts)); }
+    else say('endT', () => LT(sfTotal(r) === 1 ? '{n} Stableford point' : '{n} Stableford points', { n: sfTotal(r) }));
+    say('endS', () => what() + LT('Two points a hole, {n} here, is level par.', { n: r.holes.length * 2 }) + xp());
     return;
   }
   const m = matchState(r), t = matchTxt(r, Math.sign(m.up) || 1).replace(/^won /, '');
-  $('endT').textContent = !m.up ? 'Match halved' : r.opp ? `You ${m.up > 0 ? 'win' : 'lose'} ${m.up < 0 ? t.replace(/^(\d+) up$/, '$1 down') : t}` : `${r.local.ps[m.up > 0 ? 0 : 1].n} wins ${t}`;
-  $('endS').textContent = what + (r.opp ? `Match play against ${r.opp.n} (${FIELDS[r.opp.lv].one.toLowerCase()}).` : 'Match play.') + xp + (e.prize ? ` ${e.prize} of it was for winning.` : '');
+  say('endT', () => !m.up ? LT('Match halved') : r.opp ? LT(m.up > 0 ? 'You win {r}' : 'You lose {r}', { r: LTmatch(m.up < 0 ? t.replace(/^(\d+) up$/, '$1 down') : t) }) : `${r.local.ps[m.up > 0 ? 0 : 1].n} ${LT('wins')} ${LTmatch(t)}`);
+  say('endS', () => what() + (r.opp ? LT('Match play against {name} ({kind}).', { name: r.opp.n, kind: LT(FIELDS[r.opp.lv].one).toLowerCase() }) : LT('Match play.')) + xp() + (e.prize ? LT(' {n} of it was for winning.', { n: e.prize }) : ''));
   $('endMatch').innerHTML = '';
   $('endExtra').hidden = !!m.up; $('endExtra').textContent = 'Play extra holes';
 }
 function showTourEnd(r, e) {
-  const T = r.tour, c = COURSE_BY[r.course], rows = tourRows(r), me = rows.find((q) => q.me), rd = e.tp, P = r.po ? '' : `Round ${T.me.length}: ${e.strokes} (${toParStr(rd)}). `;
-  const place = `${me.pos.replace('T', 'tied ')}`.replace(/\d+/, (d) => ordinal(+d));
+  const T = r.tour, c = COURSE_BY[r.course], rows = tourRows(r), me = rows.find((q) => q.me), rd = e.tp, P = () => r.po ? '' : LT('Round {r}: {s} ({p}). ', { r: T.me.length, s: e.strokes, p: toParStr(rd) });
+  const place = () => `${me.pos.replace('T', LT('tied '))}`.replace(/\d+/, (d) => ordShow(+d));
   $('endAgain').textContent = 'New tournament';
   if (T.win != null) {
     const w = T.win === -1 ? null : T.f[T.win];
-    $('endT').textContent = T.out ? 'Missed the cut' : !w ? 'You win the tournament!' : `You finished ${place}`;
-    $('endS').textContent = `${c.name}, ${T.rounds === 1 ? 'one round' : T.rounds + ' rounds'} against a ${FIELDS[T.lv].n.toLowerCase()} field. ${P}` + (T.out ? `The cut fell at ${toParStr(T.cutAt)}. ` : '') + (w ? `${w.n} won at ${toParStr(rows[0].tp)}${T.wonPo ? ' in a play-off' : ''}. ` : T.wonPo ? 'Won in a play-off. ' : '') + (e.prize ? `Prize: ${e.prize} XP. ` : '') + `You earned ${r.xp || 0} XP in all.`;
+    say('endT', () => T.out ? LT('Missed the cut') : !w ? LT('You win the tournament!') : LT('You finished {place}', { place: place() }));
+    say('endS', () => LT('{c}, {n} against a {f} field. ', { c: c.name, n: T.rounds === 1 ? LT('one round') : LT('{n} rounds', { n: T.rounds }), f: LT(FIELDS[T.lv].n).toLowerCase() }) + P() + (T.out ? LT('The cut fell at {p}. ', { p: toParStr(T.cutAt) }) : '') + (w ? LT(T.wonPo ? '{name} won at {p} in a play-off. ' : '{name} won at {p}. ', { name: w.n, p: toParStr(rows[0].tp) }) : T.wonPo ? LT('Won in a play-off. ') : '') + (e.prize ? LT('Prize: {n} XP. ', { n: e.prize }) : '') + LT('You earned {n} XP in all.', { n: r.xp || 0 }));
     if (!TEST || QS.get('save')) store.set('round', null);
   } else if (e.po) {
-    $('endT').textContent = 'Tied for first';
-    $('endS').textContent = `${P}You${e.po.map((j, i) => (i === e.po.length - 1 ? ' and ' : ', ') + T.f[j].n).join('')} are level at ${toParStr(me.tp)}. Sudden death: play the last hole again until somebody wins it.`;
+    say('endT', () => LT('Tied for first'));
+    say('endS', () => P() + LT('You{others} are level at {p}. Sudden death: play the last hole again until somebody wins it.', { others: e.po.map((j, i) => (i === e.po.length - 1 ? LT(' and ') : ', ') + T.f[j].n).join(''), p: toParStr(me.tp) }));
     $('endAgain').textContent = 'Play-off';
   } else {
-    $('endT').textContent = `Round ${T.rd} of ${T.rounds} done · ${place}`;
-    $('endS').textContent = `${P}You are ${toParStr(me.tp)}, ${me.p === 1 ? 'in the lead' : `${me.tp - rows[0].tp} behind ${rows[0].n}`}. ` + (T.rd === 2 && T.rounds === 4 ? `You made the cut (${toParStr(T.cutAt)}). ` : '') + 'Everything is saved, so you can come back for the next round.';
+    say('endT', () => LT('Round {r} of {n} done · {place}', { r: T.rd, n: T.rounds, place: place() }));
+    say('endS', () => P() + LT('You are {p}, {where}. ', { p: toParStr(me.tp), where: me.p === 1 ? LT('in the lead') : LT('{n} behind {name}', { n: me.tp - rows[0].tp, name: rows[0].n }) }) + (T.rd === 2 && T.rounds === 4 ? LT('You made the cut ({p}). ', { p: toParStr(T.cutAt) }) : '') + LT('Everything is saved, so you can come back for the next round.'));
     $('endAgain').textContent = `Start round ${T.rd + 1}`;
   }
   $('endMatch').innerHTML = tourTable(r, 20);
@@ -5264,7 +5414,7 @@ function nextHole() {
   ball.visible = true;
   if (r.local && r.local.next) { r.local.next = 0; lpLoad(lpNext()); prepareShot(); snapCam = true; lpAnnounce(); return; }
   if (roundOver(r)) { GS.mode = 'end'; showEnd(); return; }
-  startHole(!r.po || r.i < 1);
+  soon(COURSE_BY[r.course], r.holes[r.i], () => startHole(!r.po || r.i < 1));
 }
 
 // ---------- skill model ----------
@@ -5352,7 +5502,7 @@ function oppPlays() {
   if (!o.k) o.k = 1;
   while (o.k < o.h && o.st[o.k - 1][0] > distPin()) o.k++;
 }
-const oppTxt = () => { const o = GS.round.opp; if (!o || !o.st) return ''; if (!o.k) return 'on the tee'; const q = o.st[o.k - 1]; return q[0] ? `${plural(o.k, 'shot')}, ${q[1]}, ${fmtShort(q[0])}` : `in for ${o.h}`; };
+const oppTxt = () => { const o = GS.round.opp; if (!o || !o.st) return ''; if (!o.k) return 'on the tee'; const q = o.st[o.k - 1]; return q[0] ? `${LT(o.k === 1 ? '{n} shot' : '{n} shots', { n: o.k })}, ${LT(q[1])}, ${fmtShort(q[0])}` : LT('in for {n}', { n: o.h }); };
 // Tournaments. GS.round.tour = { v, lv (field), rounds, rd (rounds finished), n / par (holes in a round and their par), f: [{ n name, a standard, r: ['454…', …] (a
 // digit a hole, one string a round), out }], me: [[your scores], …], out, cutAt }. The field's cards for a round are drawn
 // when the round starts (from the round's winds, so a windy day is hard for everyone) and shown hole by hole, each golfer
@@ -5408,10 +5558,10 @@ function playoffHole() {
   const r = GS.round, T = r.tour, c = COURSE_BY[r.course], i = r.scores.length - 1, h = holesOf(r)[i], R = rng((r.started & 0xffffff) + i * 733 + 1), mine = r.scores[i];
   const sc = r.po.ids.map((j) => [j, cpuHole(R, T.f[j].a, h.par, h.len, h.wind, 0)]), low = Math.min(mine, ...sc.map((q) => q[1])), left = sc.filter((q) => q[1] === low).map((q) => q[0]);
   r.po.last = sc.map((q) => `${shortName(T.f[q[0]].n)} ${q[1]}`).join(', ');
-  if (mine > low) { T.win = left.length === 1 ? left[0] : left[Math.floor(R() * left.length)]; T.wonPo = 1; return `${r.po.last}. You're out of the play-off`; }
-  if (!left.length) { T.win = -1; T.wonPo = 1; return `${r.po.last}. You win the play-off!`; }
+  if (mine > low) { T.win = left.length === 1 ? left[0] : left[Math.floor(R() * left.length)]; T.wonPo = 1; return `${r.po.last}. ${LT("You're out of the play-off")}`; }
+  if (!left.length) { T.win = -1; T.wonPo = 1; return `${r.po.last}. ${LT('You win the play-off!')}`; }
   r.po.ids = left; r.holes.push(r.holes[i]); r.winds.push(r.winds[i]); r.pins.push((r.pins[i] + 1) % 4);
-  return `${r.po.last}. On to another hole`;
+  return `${r.po.last}. ${LT('On to another hole')}`;
 }
 const TOUR_XP = (p) => p === 1 ? 120 : p <= 3 ? 70 : p <= 10 ? 35 : p <= 20 ? 15 : 0;
 function tourDone(r) {
@@ -5425,7 +5575,7 @@ function tourTable(r, max) {
   const show = rows.filter((q, i) => i < max || q.me);
   const cutRow = T.rounds === 4 && T.rd < 2 && !over ? rows[CUT_TOP - 1] : null, nr = Math.max(...rows.map((q) => q.rs.length));
   return `<table class="sc stand"><tr><th>#</th><th>Player</th><th>To par</th>${live ? '<th>Thru</th>' : ''}${[...Array(live ? T.rd : nr)].map((_, i) => `<th>R${i + 1}</th>`).join('')}</tr>` +
-    show.map((q) => `<tr class="${q.me ? 'tot' : ''}${q.out ? ' cut' : ''}${q === cutRow ? ' line' : ''}"><td>${q.pos}</td><td>${esc(q.n)}</td><td>${toParStr(q.tp)}</td>${live ? `<td>${q.thru >= n ? 'F' : q.thru || '–'}</td>` : ''}${[...Array(live ? T.rd : nr)].map((_, i) => `<td>${q.rs[i] || ''}</td>`).join('')}</tr>`).join('') + '</table>' +
+    show.map((q) => `<tr class="${q.me ? 'tot' : ''}${q.out ? ' cut' : ''}${q === cutRow ? ' line' : ''}"><td>${q.pos}</td><td${q.me ? '' : ' data-noi18n'}>${esc(q.n)}</td><td>${toParStr(q.tp)}</td>${live ? `<td>${q.thru >= n ? 'F' : q.thru || '–'}</td>` : ''}${[...Array(live ? T.rd : nr)].map((_, i) => `<td>${q.rs[i] || ''}</td>`).join('')}</tr>`).join('') + '</table>' +
     (cutRow ? '<p class="sub">The top 20 and ties go on after round 2.</p>' : '');
 }
 
@@ -5458,7 +5608,7 @@ function lpNext() {
   return best;
 }
 function lpDress() { const L = GS.round.local; dressGolfer(new THREE.Color(L.ps[L.cur].c).getHex()); }
-function lpAnnounce() { const L = GS.round.local, p = L.ps[L.cur]; banner(p.n + ' to play', p.st ? `Shot ${p.st + 1} · ${fmtShort(distPin())} to the pin` : `Hole ${H.num} · tee shot`); hud(); }
+function lpAnnounce() { const L = GS.round.local, p = L.ps[L.cur]; banner(LT('{name} to play', { name: p.n }), p.st ? LT('Shot {n} · {d} to the pin', { n: p.st + 1, d: fmtShort(distPin()) }) : LT('Hole {n} · tee shot', { n: H.num })); hud(); }
 function lpTurn() {
   lpSave();
   const L = GS.round.local, n = lpNext(), was = L.cur;
@@ -5479,7 +5629,7 @@ function lpHoleOut(pickedUp, conceded) {
   const r = GS.round, L = r.local, p = L.ps[L.cur], d = GS.strokes - H.par;
   p.sc[r.i] = GS.strokes; p.done = 1; p.st = GS.strokes; p.b = null;
   GS.mode = 'done'; GS.holeDone = 2.8;
-  let term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d), line = r.fmt === 'sf' ? `${plural(sfPts(GS.strokes, H.par), 'point')} · ${sfTotal(r, p.sc)} for the round` : '';
+  let term = pickedUp ? 'Picked up' : GS.strokes === 1 ? 'Hole in one!' : TERMS[d] || ('+' + d), line = r.fmt === 'sf' ? LTpts(sfPts(GS.strokes, H.par)) + ' · ' + LT('{n} for the round', { n: sfTotal(r, p.sc) }) : '';
   if (r.fmt === 'match') {
     // the hole is over as soon as the other player can no longer halve it
     const q = L.ps[1 - L.cur];
@@ -5488,13 +5638,13 @@ function lpHoleOut(pickedUp, conceded) {
     if (q.done) {
       const w = Math.sign(L.ps[1].sc[r.i] - L.ps[0].sc[r.i]); r.mr.push(w);
       const m = matchState(r); if (m.over && r.i + 1 < r.holes.length) r.fin = 1;
-      term = w ? `${L.ps[w > 0 ? 0 : 1].n} wins the hole` : 'Hole halved';
-      line = m.over ? (m.up ? `${L.ps[m.up > 0 ? 0 : 1].n} wins the match, ${matchTxt(r, Math.sign(m.up)).replace(/^won /, '')}` : 'The match is halved') : m.up ? `${L.ps[m.up > 0 ? 0 : 1].n} is ${matchTxt(r, Math.sign(m.up))}` : 'All square';
+      term = w ? LT('{name} wins the hole', { name: L.ps[w > 0 ? 0 : 1].n }) : 'Hole halved';
+      line = m.over ? (m.up ? LT('{name} wins the match, {r}', { name: L.ps[m.up > 0 ? 0 : 1].n, r: LTmatch(matchTxt(r, Math.sign(m.up)).replace(/^won /, '')) }) : LT('The match is halved')) : m.up ? `${L.ps[m.up > 0 ? 0 : 1].n} ${LT('is')} ${LTmatch(matchTxt(r, Math.sign(m.up)))}` : LT('All square');
     } else line = `In for ${GS.strokes}`;
   }
   // XP is the device owner's, so only player 1's holes earn it
   const hx = L.cur === 0 ? addXp(holeXp(GS.strokes, H.par, pickedUp)) : 0; r.xp = (r.xp || 0) + hx;
-  banner(r.fmt === 'match' && L.ps.every((q) => q.done) ? term : `${p.n}: ${term}`, (line || `${GS.strokes} ${GS.strokes === 1 ? 'stroke' : 'strokes'} · ${toParStr(totalToPar())} for the round`) + (hx ? ' · +' + hx + ' XP' : ''));
+  banner(r.fmt === 'match' && L.ps.every((q) => q.done) ? term : `${p.n}: ${LT(term)}`, (line || LTstrokes(GS.strokes) + ' · ' + LT('{n} for the round', { n: toParStr(totalToPar()) })) + (hx ? ' · +' + hx + ' XP' : ''));
   sfx(pickedUp ? 'bad' : d < 0 ? 'cheer' : 'cupdrop');
   if (!pickedUp && !conceded) ball.visible = false;
   if (!TEST && L.cur === 0 && window.BackRoomStats) try { if (d < 0 && !pickedUp) BackRoomStats.add('birdies', 1); } catch (e) {}
@@ -5545,6 +5695,7 @@ function addressCam() {
   const L = c.putter ? Math.min(9, distPin() + 1.5) : 45;
   const lx = b.x + d.x * L, lz = b.z + d.z * L;
   tLook.set(lx - d.z * rt * 0.5, (c.putter ? b.y : lerp(b.y, H.h(lx, lz), 0.5)) + (c.putter ? -0.1 : port ? -7 : -2.2), lz + d.x * rt * 0.5);
+  if (port && document.body.classList.contains('touch')) tLook.y -= Math.hypot(tLook.x - x, tLook.z - z) * (clamp((780 - innerHeight) / 1040, 0.03, 0.22) + (c.putter ? 0.09 : 0));   // an upright phone's bottom bar is about 300 px whatever the screen: tip the view down so the ball stands clear above it
 }
 function targetCam() {
   const d = aimDir(), p = ring.position;
@@ -5612,8 +5763,7 @@ function updateCam(dt) {
 }
 
 // ---------- green grid ----------
-function buildGreenGrid() {
-  if (gridLines) { scene.remove(gridLines); gridLines.geometry.dispose(); }
+function buildGreenGrid(H) {
   const pos = [], ga = H.ga + 2.5, gb = H.gb + 2.5, ax = H.app.x, az = H.app.z, gx = H.green.x, gz = H.green.z;
   const inG = (x, z) => { const [u, w] = H.gLocal(x, z); return (u / ga) ** 2 + (w / gb) ** 2 < 1; };
   const R = Math.max(ga, gb) + 1;
@@ -5628,9 +5778,8 @@ function buildGreenGrid() {
     }
   }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  gridLines = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }));
-  gridLines.visible = false; scene.add(gridLines);
-  dotLife.fill(0);
+  H.grid = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, depthWrite: false }));
+  H.grid.visible = false;
 }
 function updateDots(dt) {
   if (!dots.visible) return;
@@ -5651,23 +5800,23 @@ function updateDots(dt) {
 }
 
 // ---------- HUD ----------
-function banner(t, s) { $('bnT').textContent = t; $('bnS').textContent = s || ''; $('bnS').hidden = !s; $('banner').classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => $('banner').classList.remove('show'), 2900); }
-function toast(t) { $('toast').textContent = t; $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 3200); }
+function banner(t, s) { $('bnT').textContent = LT(t); $('bnS').textContent = s ? LT(s) : ''; $('bnS').hidden = !s; $('banner').classList.add('show'); clearTimeout(banner.t); banner.t = setTimeout(() => $('banner').classList.remove('show'), 2900); }
+function toast(t) { $('toast').textContent = LT(t); $('toast').classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').classList.remove('show'), 3200); }
 function showShotInfo(t) { $('shotinfo').textContent = t; $('shotinfo').classList.add('show'); clearTimeout(showShotInfo.t); showShotInfo.t = setTimeout(() => $('shotinfo').classList.remove('show'), 4500); }
 function hud() {
   if (!H || !GS.round) return;
   const r = GS.round, c = clubObj();
-  $('hNum').textContent = `Hole ${H.num}`;
-  $('hPar').textContent = `Par ${H.par} · ${fmtD(H.len)}`;
-  $('hStroke').textContent = (r.local ? r.local.ps[r.local.cur].n + ' · ' : '') + (r.prac ? 'Free play' : GS.mode === 'done' ? `${GS.strokes} strokes` : `Shot ${GS.strokes + 1}`);
-  $('hTotal').textContent = r.prac ? 'Practice' : r.fmt === 'sf' ? plural(sfTotal(r), 'point') : r.fmt === 'match' ? (r.local ? (matchState(r).up ? `${r.local.ps[matchState(r).up > 0 ? 0 : 1].n} ${matchTxt(r, Math.sign(matchState(r).up))}` : 'All square') : matchTxt(r)) : r.po ? 'Play-off' : r.tour ? (() => { const me = tourRows(r).find((q) => q.me); return `${me.pos} · ${toParStr(me.tp)}${r.tour.rounds > 1 && innerWidth > 760 ? ` (today ${toParStr(totalToPar())})` : ''}`; })() : 'Round ' + toParStr(totalToPar());
+  $('hNum').textContent = LT('Hole {n}', { n: H.num });
+  $('hPar').textContent = LT('Par {n}', { n: H.par }) + ' · ' + fmtD(H.len);
+  $('hStroke').textContent = (r.local ? r.local.ps[r.local.cur].n + ' · ' : '') + (r.prac ? LT('Free play') : GS.mode === 'done' ? LT('{n} strokes', { n: GS.strokes }) : LT('Shot {n}', { n: GS.strokes + 1 }));
+  $('hTotal').textContent = r.prac ? LT('Practice') : r.fmt === 'sf' ? LTpts(sfTotal(r)) : r.fmt === 'match' ? (r.local ? (matchState(r).up ? `${r.local.ps[matchState(r).up > 0 ? 0 : 1].n} ${LTmatch(matchTxt(r, Math.sign(matchState(r).up)))}` : LT('All square')) : LTmatch(matchTxt(r))) : r.po ? LT('Play-off') : r.tour ? (() => { const me = tourRows(r).find((q) => q.me); return `${me.pos} · ${toParStr(me.tp)}${r.tour.rounds > 1 && innerWidth > 760 ? ' ' + LT('(today {n})', { n: toParStr(totalToPar()) }) : ''}`; })() : LT('Round {n}', { n: toParStr(totalToPar()) });
   const dp = distPin();
-  $('hPin').textContent = 'To pin ' + fmtShort(dp);
-  $('hLie').textContent = 'Lie: ' + (GS.plugLie ? 'Plugged' : lieName(GS.lie));
+  $('hPin').textContent = LT('To pin {d}', { d: fmtShort(dp) });
+  $('hLie').textContent = LT('Lie: {lie}', { lie: LT(GS.plugLie ? 'Plugged' : lieName(GS.lie)) });
   const de = GS.pin.y - GS.ball.y;
-  $('hElev').textContent = Math.abs(de) >= 1 ? ` · Pin ${de > 0 ? '↑' : '↓'} ${fmtShort(Math.abs(de))}` : '';
+  $('hElev').textContent = Math.abs(de) >= 1 ? ` · ${LT('Pin')} ${de > 0 ? '↑' : '↓'} ${fmtShort(Math.abs(de))}` : '';
   $('cName').textContent = c.name;
-  $('cDist').textContent = c.putter ? 'Range ' + fmtShort(PUTT_RANGES[GS.putt]) : fmtD(effCarry(c, GS.lie)) + (liePow(c, GS.lie) < 0.99 ? ' from this lie' : '');
+  $('cDist').textContent = c.putter ? LT('Range {d}', { d: fmtShort(PUTT_RANGES[GS.putt]) }) : fmtD(effCarry(c, GS.lie)) + (liePow(c, GS.lie) < 0.99 ? LT(' from this lie') : '');
   const kmh = GS.wind.s * 3.6;
   $('wSpd').textContent = SET.units === 'yd' ? Math.round(kmh / 1.609) + ' mph' : Math.round(kmh) + ' km/h';
   $('spinbox').style.visibility = c.putter ? 'hidden' : '';
@@ -5693,13 +5842,16 @@ function meterUI() {
   let ro = '';
   const p = GS.ph === 'back' ? GS.p : GS.ph === 'down' ? GS.power : 0;
   if (GS.mode === 'aim' || GS.mode === 'swing') {
-    if (c.putter) ro = GS.ph ? `${Math.round(p * 100)}% · rolls ${fmtShort(p * PUTT_RANGES[GS.putt])} on flat` : `Putt: ${fmtShort(distPin())} to the hole`;
-    else ro = GS.ph ? `${Math.round(p * 100)}% · carries about ${fmtD(effCarry(c, GS.lie) * (p <= 1 ? p : 1 + (p - 1) * 0.6))}` : `Full swing carries ${fmtD(effCarry(c, GS.lie))}`;
+    if (c.putter) ro = GS.ph ? LT('{n}% · rolls {d} on flat', { n: Math.round(p * 100), d: fmtShort(p * PUTT_RANGES[GS.putt]) }) : LT('Putt: {d} to the hole', { d: fmtShort(distPin()) });
+    else ro = GS.ph ? LT('{n}% · carries about {d}', { n: Math.round(p * 100), d: fmtD(effCarry(c, GS.lie) * (p <= 1 ? p : 1 + (p - 1) * 0.6)) }) : LT('Full swing carries {d}', { d: fmtD(effCarry(c, GS.lie)) });
   }
-  $('readout').textContent = ro;
-  $('hint').textContent = PAD.seen && GS.mode === 'aim' ? (c.putter ? 'A to putt · left stick aims · D-pad up: putter range · X line it up' : 'A to swing · left stick aims · LB / RB club · right stick spin · X line it up' + (canDrop() ? ' · B drop' : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? (tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? 'Press as the marker crosses the white line' : GS.mode === 'aim' ? (c.putter ? 'Space or click to putt · A/D aim · R putter range · G grid' : 'Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target' + (canDrop() ? ' · U drop' : '')) : GS.mode === 'flight' ? 'Hold F or press Space to speed up' : '';
+  // the line under the meter names keys, so on a phone this one over it says what to tap at each step
+  const how = document.body.classList.contains('touch') && !PAD.on && (GS.mode === 'aim' || GS.mode === 'swing'), step = how && GS.mode === 'swing' && GS.ph;
+  if (how) ro = GS.ph === 'back' ? LT(tp ? '{n}% · tap POWER at the gold mark' : '{n}% · tap POWER to set how hard', { n: Math.round(p * 100) }) : GS.ph === 'down' ? LT('{n}% · tap STRIKE on the white line', { n: Math.round(p * 100) }) : LT(c.putter ? 'Putt in 3 taps: start, power, strike' : 'Swing in 3 taps: start, power, strike');
+  $('readout').textContent = ro; $('readout').classList.toggle('step', !!step);
+  $('hint').textContent = PAD.on && GS.mode === 'aim' ? (c.putter ? LT('{a} to putt · left stick aims · D-pad up: putter range · {x} line it up', { a: PAD.name('a'), x: PAD.name('x') }) : LT('{a} to swing · left stick aims · {lb} / {rb} club · right stick spin · {x} line it up', { a: PAD.name('a'), lb: PAD.name('lb'), rb: PAD.name('rb'), x: PAD.name('x') }) + (canDrop() ? ' · ' + `${PAD.name('b')} ${LT('drop')}` : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? LT(tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? LT('Press as the marker crosses the white line') : GS.mode === 'aim' ? (c.putter ? LT('Space or click to putt · A/D aim · R putter range · G grid') : LT('Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target') + (canDrop() ? ' · ' + LT('U drop') : '')) : GS.mode === 'flight' ? LT('Hold F or press Space to speed up') : '';
   const sl = GS.mode === 'fly' || GS.mode === 'done' ? 'SKIP' : GS.mode === 'flight' ? 'FASTER' : GS.ph === 'back' ? 'POWER' : GS.ph === 'down' ? 'STRIKE' : clubObj().putter ? 'PUTT' : 'SWING';
-  if (sl !== meterUI.sl) { meterUI.sl = sl; $('swingBtn').textContent = sl; }
+  if (sl !== meterUI.sl) { meterUI.sl = sl; $('swingBtn').textContent = LT(sl); }
 }
 function spinUI() { $('spinDot').style.left = (50 + GS.spin.x * 40) + '%'; $('spinDot').style.top = (50 - GS.spin.y * 40) + '%'; }
 function drawMini() {
@@ -5742,7 +5894,7 @@ function cardHTML(r) {
     const extra = [];
     if (r.fmt === 'sf' && !r.local) extra.push(`<tr><td>Points</td>${ch.map(([h, i]) => `<td>${r.scores[i] == null ? '' : sfPts(r.scores[i], c.holes[h - 1][0])}</td>`).join('')}<td>${sfTotal(r, r.scores.map((s, i) => (i >= ch[0][1] && i <= ch[ch.length - 1][1] ? s : null)))}</td></tr>`);
     if (r.opp) extra.push(`<tr class="tot"><td>${esc(shortName(r.opp.n))}</td>${ch.map(([h, i]) => `<td>${cell(r.opp.sc[i], c.holes[h - 1][0])}</td>`).join('')}<td>${ch.some(([, i]) => r.opp.sc[i] != null) ? ch.reduce((t, [, i]) => t + (r.opp.sc[i] || 0), 0) : ''}</td></tr>`);
-    if (r.mr) { const nm = r.opp ? ['You', shortName(r.opp.n)] : r.local.ps.map((p) => p.n); extra.push(`<tr><td>Match</td>${ch.map(([, i]) => { if (i >= r.mr.length) return '<td></td>'; const up = r.mr.slice(0, i + 1).reduce((a, b) => a + b, 0); return `<td class="sub" title="${esc(up ? nm[up > 0 ? 0 : 1] + ' up' : 'All square')}">${up ? (up > 0 ? '+' : '−') + Math.abs(up) : 'AS'}</td>`; }).join('')}<td></td></tr>`); }
+    if (r.mr) { const nm = r.opp ? ['You', shortName(r.opp.n)] : r.local.ps.map((p) => p.n); extra.push(`<tr><td>Match</td>${ch.map(([, i]) => { if (i >= r.mr.length) return '<td></td>'; const up = r.mr.slice(0, i + 1).reduce((a, b) => a + b, 0); return `<td class="sub" title="${esc(up ? `${LT(nm[up > 0 ? 0 : 1])} ${LT('up')}` : LT('All square'))}">${up ? (up > 0 ? '+' : '−') + Math.abs(up) : 'AS'}</td>`; }).join('')}<td></td></tr>`); }
     return `<table class="sc"><tr><th>Hole</th>${head}<th>Tot</th></tr><tr><td class="sub">${SET.units === 'yd' ? 'Yards' : 'Metres'}</td>${lens}<td></td></tr><tr><td>Par</td>${pars}<td>${parT}</td></tr>${rows}${extra.join('')}</table>`;
   }).join('');
 }
@@ -5751,7 +5903,7 @@ function showCard() {
   const c = COURSE_BY[r.course];
   $('cardT').textContent = c.name;
   if (r.prac) return;
-  $('cardS').textContent = `${modeName(r.mode, c)} · ${DIFFS[r.diff].n} · ${r.fmt === 'sf' ? plural(sfTotal(r), 'point') : r.fmt === 'match' && !r.local ? matchTxt(r) : toParStr(totalToPar())} after ${r.scores.filter((s) => s != null).length} ${r.scores.length === 1 ? 'hole' : 'holes'}`;
+  say('cardS', () => `${LTmode(r.mode, c)} · ${LT(DIFFS[r.diff].n)} · ` + LT(r.scores.length === 1 ? '{s} after {n} hole' : '{s} after {n} holes', { s: r.fmt === 'sf' ? LTpts(sfTotal(r)) : r.fmt === 'match' && !r.local ? LTmatch(matchTxt(r)) : toParStr(totalToPar()), n: r.scores.filter((s) => s != null).length }));
   $('cardTables').innerHTML = cardHTML(r) + (r.tour ? `<div class="lbl">Leaderboard</div>${tourTable(r, 99)}` : '');
   showScreen('card');
 }
@@ -5772,13 +5924,13 @@ let pick = { course: SET.course, mode: SET.mode, diff: SET.diff, players: clamp(
 function openSetup(kind) {
   const tour = kind === 'tour'; pick.kind = tour ? 'tour' : '';
   $('sT').textContent = tour ? 'Tournament' : 'New round'; $('sNote').hidden = !tour; $('sGo').textContent = tour ? 'Enter' : 'Tee off'; $('roundSet').hidden = tour; $('tourSet').hidden = !tour;
-  if (tour) { const t = store.get('tours', null); $('sNote').textContent = `You against ${FIELD_N} computer golfers, everyone's score live as you play. A tie for first goes to sudden death.` + (t && t.played ? ` Played ${t.played}, won ${t.wins}${t.best ? `, best finish ${ordinal(t.best)}` : ''}.` : ''); }
+  if (tour) { const t = store.get('tours', null); say('sNote', () => LT("You against {n} computer golfers, everyone's score live as you play. A tie for first goes to sudden death.", { n: FIELD_N }) + (t && t.played ? ' ' + LT('Played {p}, won {w}', { p: t.played, w: t.wins }) + (t.best ? ', ' + LT('best finish {place}', { place: ordShow(t.best) }) : '') + '.' : '')); }
   const best = store.get('best', {});
   const list = $('courseList'); list.innerHTML = '';
   COURSES.forEach((c) => {
     const b = document.createElement('button'); b.className = 'course'; b.setAttribute('aria-pressed', String(c.id === pick.course));
-    const bs = ['18', 'f9', 'b9', 'q3'].map((m) => best[c.id + ':' + m] ? `${m === '18' ? '18' : m === 'f9' ? 'Front' : m === 'b9' ? 'Back' : 'Quick'} ${best[c.id + ':' + m].s} (${toParStr(best[c.id + ':' + m].tp)})` : '').filter(Boolean).join(' · ');
-    b.innerHTML = `<div class="sw" style="background:${c.sw}"></div><div><b>${c.name}</b><span>${c.blurb}</span><em>Par ${c.par} · ${fmtD(c.len)}${bs ? ' · Best: ' + bs : ''}</em></div>`;
+    const bs = () => ['18', 'f9', 'b9', 'q3'].map((m) => best[c.id + ':' + m] ? `${m === '18' ? '18' : LT(m === 'f9' ? 'Front' : m === 'b9' ? 'Back' : 'Quick')} ${best[c.id + ':' + m].s} (${toParStr(best[c.id + ':' + m].tp)})` : '').filter(Boolean).join(' · ');
+    b.innerHTML = `<div class="sw" style="background:${c.sw}"></div><div><b>${c.name}</b><span>${c.blurb}</span><em></em></div>`; say(b.querySelector('em'), () => LT('Par {n}', { n: c.par }) + ' · ' + fmtD(c.len) + (bs() ? ' · ' + LT('Best: {list}', { list: bs() }) : ''));
     b.onclick = () => { pick.course = c.id; [...list.children].forEach((x) => x.setAttribute('aria-pressed', String(x === b))); seg($('segHoles'), holesItems(), pick.mode, (v) => { pick.mode = v; }); };
     list.appendChild(b);
   });
@@ -5829,11 +5981,12 @@ function openTitle() {
   GS.mode = 'title'; $('hud').hidden = true; golfer.visible = false;
   const saved = store.get('round', null);
   const ok = saved && saved.v === 1 && COURSE_BY[saved.course] && saved.i < saved.holes.length;
+  resumeAt = ok ? [COURSE_BY[saved.course], saved.holes[saved.i]] : null;
   $('tResume').hidden = !ok;
   $('tNew').classList.toggle('pri', !ok);
   xpLine();
-  if (ok) { const c = COURSE_BY[saved.course]; let tp = 0; saved.scores.forEach((s, i) => { if (s != null) tp += s - c.holes[saved.holes[i] - 1][0]; }); $('resumeInfo').textContent = `${c.name} · ${modeName(saved.mode, c)} · Hole ${saved.holes[saved.i]}${saved.strokes ? ', shot ' + (saved.strokes + 1) : ''}${saved.fmt === 'match' ? ' · ' + (saved.opp ? 'match against ' + saved.opp.n + ', ' + matchTxt(saved).toLowerCase() : 'match play') : saved.po ? ' · tournament play-off' : saved.tour ? ` · tournament${saved.tour.rounds > 1 ? `, round ${saved.tour.rd + 1} of ${saved.tour.rounds}` : ''}` : saved.scores.length ? ' · ' + (saved.fmt === 'sf' ? plural(sfTotal(saved), 'point') : toParStr(tp)) : ''}`; }
-  else $('resumeInfo').textContent = '';
+  if (ok) { const c = COURSE_BY[saved.course]; let tp = 0; saved.scores.forEach((s, i) => { if (s != null) tp += s - c.holes[saved.holes[i] - 1][0]; }); say('resumeInfo', () => `${c.name} · ${LTmode(saved.mode, c)} · ${LT('Hole {n}', { n: saved.holes[saved.i] })}${saved.strokes ? ', ' + LT('shot {n}', { n: saved.strokes + 1 }) : ''}${saved.fmt === 'match' ? ' · ' + (saved.opp ? LT('match against {name}, {r}', { name: saved.opp.n, r: LTmatch(matchTxt(saved)).toLowerCase() }) : LT('match play')) : saved.po ? ' · ' + LT('tournament play-off') : saved.tour ? ' · ' + LT('tournament') + (saved.tour.rounds > 1 ? ', ' + LT('round {r} of {n}', { r: saved.tour.rd + 1, n: saved.tour.rounds }) : '') : saved.scores.length ? ' · ' + (saved.fmt === 'sf' ? LTpts(sfTotal(saved)) : toParStr(tp)) : ''}`); }
+  else say('resumeInfo', () => '');
   showScreen('title');
 }
 function pause() {
@@ -5841,7 +5994,7 @@ function pause() {
   if (GS.mode === 'swing') cancelSwing();
   const c = COURSE_BY[GS.round.course];
   const pr = GS.round.prac; $('pCard').hidden = !!pr; $('pSave').hidden = !!pr || !!GS.round.match;
-  $('pInfo').textContent = `${c.name} · Hole ${H.num} · ${pr ? PRAC[pr].n : GS.round.fmt === 'sf' ? plural(sfTotal(GS.round), 'point') : GS.round.fmt === 'match' ? matchTxt(GS.round) : toParStr(totalToPar())}` + (GS.round.match ? ' · The match keeps going while you are paused.' : '');
+  say('pInfo', () => !GS.round ? '' : `${c.name} · ${LT('Hole {n}', { n: H.num })} · ${pr ? LT(PRAC[pr].n) : GS.round.fmt === 'sf' ? LTpts(sfTotal(GS.round)) : GS.round.fmt === 'match' ? LTmatch(matchTxt(GS.round)) : toParStr(totalToPar())}` + (GS.round.match ? ' · ' + LT('The match keeps going while you are paused.') : ''));
   $('pQuit').textContent = GS.round.match ? 'Leave the match' : pr ? 'Back to the clubhouse' : 'Save and leave'; $('pAbandon').hidden = !!GS.round.match; $('pAbandon').textContent = pr ? 'Practise something else' : GS.round.tour ? 'Withdraw from the tournament' : 'Give up the round';
   GS.paused = true; showScreen('pause');
 }
@@ -5872,7 +6025,7 @@ function updateSwing(dt) {
   } else if (GS.ph === 'down') {
     GS.m -= dt * downSpeed();
     golferPose(-Math.max(0, GS.m) / GS.power * Math.min(1.05, GS.power) * (c.putter ? 0.55 : 2.35), clubKind(c));
-    if (GS.m < -0.34) doStrike(0.34 / downSpeed() * 1000 + 40);
+    if (GS.m < -0.34) { if (document.body.classList.contains('touch') && !PAD.on) toast('Too late: tap STRIKE on the white line'); doStrike(0.34 / downSpeed() * 1000 + 40); }
   }
 }
 
@@ -5907,7 +6060,7 @@ window.addEventListener('keydown', (e) => {
   else if (code === 'KeyG') { GS.gridOff = !GS.gridOff; }
 });
 window.addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyF' && GS.mode === 'flight') GS.playSpd = SET.speed === 'quick' ? 2.5 : 1; });
-window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+Controls.letGo(() => { for (const k in keys) keys[k] = false; });
 function clubStep(d) {
   if (GS.mode !== 'aim') return;
   let i = GS.club + d;
@@ -5966,7 +6119,7 @@ $('tTour').onclick = () => { ensureAudio(); openSetup('tour'); };
 $('tPrac').onclick = () => { ensureAudio(); openPrac(); };
 $('caddie').onclick = () => caddieTake();
 $('bDrop').onclick = () => { if (canDrop() && !GS.paused) openRelief('lie'); };
-$('tResume').onclick = () => { ensureAudio(); const s = store.get('round', null); if (!s) return; GS.round = s; if (s.local) s.scores = s.local.ps[s.local.cur].sc; SET.course = s.course; startHole(!s.strokes); };
+$('tResume').onclick = () => { ensureAudio(); const s = store.get('round', null); if (!s) return; GS.round = s; if (s.local) s.scores = s.local.ps[s.local.cur].sc; SET.course = s.course; soon(COURSE_BY[s.course], s.holes[s.i], () => startHole(!s.strokes)); };
 $('tHelp').onclick = () => showScreen('help', 'title');
 $('tShop').onclick = () => openShop('title');
 $('tWard').onclick = () => openWard();
@@ -5976,27 +6129,32 @@ $('endShop').onclick = () => openShop('end');
 $('tSet').onclick = () => openSettings('title');
 $('sBack').onclick = () => showScreen('title');
 $('sGo').onclick = () => {
+  ensureAudio();
   const old = store.get('round', null);
-  if (old && old.v === 1 && (old.tour || (old.scores && old.scores.length > 2)) && !confirm(old.tour ? 'You have a tournament in progress. Start this and give that one up?' : 'You have a round in progress. Start this and give that one up?')) return;
+  if (old && old.v === 1 && (old.tour || (old.scores && old.scores.length > 2)) && !confirm(old.tour ? LT('You have a tournament in progress. Start this and give that one up?') : LT('You have a round in progress. Start this and give that one up?'))) return;
+  const c = COURSE_BY[pick.course]; soon(c, firstOf(c, pick.mode), teeOff);
+};
+function teeOff() {
   if (pick.kind === 'tour') {
     Object.assign(SET, { rounds: pick.rounds, field: pick.field }); const lv = pick.field || FIELD_FOR[pick.diff], seed = Math.floor(Math.random() * 4294967296);
     newRound(pick.course, pick.mode, pick.diff, { tour: { v: 1, lv, rounds: pick.rounds, rd: 0, f: makeField(seed, lv, FIELD_N), me: [], out: 0 } }); return;
   }
   Object.assign(SET, { fmt: pick.fmt, opp: pick.opp });
   lpStoreNames(); newRound(pick.course, pick.mode, pick.diff, { local: pick.players > 1 ? lpNames().slice(0, pick.players) : null, fmt: pick.fmt, opp: pick.opp || FIELD_FOR[pick.diff] });
-};
+}
 $('pResume').onclick = unpause;
 $('pCard').onclick = () => { showCard(); screenBack = 'pause'; };
 $('pHelp').onclick = () => showScreen('help', 'pause');
 $('pSet').onclick = () => openSettings('pause');
 $('pQuit').onclick = () => { if (GS.round && GS.round.match) { Net.leave(); GS.paused = false; GS.round = null; titleScene(); return; } if (GS.round && GS.round.prac) { GS.paused = false; GS.round = null; titleScene(); return; } saveRound(); GS.paused = false; GS.round = null; titleScene(); };
-$('pAbandon').onclick = () => { if (GS.round && GS.round.prac) { GS.paused = false; GS.round = null; titleScene(); openPrac(); return; } if (!confirm('Give up this round? It will not be saved.')) return; store.set('round', null); GS.paused = false; GS.round = null; titleScene(); };
+$('pAbandon').onclick = () => { if (GS.round && GS.round.prac) { GS.paused = false; GS.round = null; titleScene(); openPrac(); return; } if (!confirm(LT('Give up this round? It will not be saved.'))) return; store.set('round', null); GS.paused = false; GS.round = null; titleScene(); };
 function closeScreen() { if (screenBack === 'pause') showScreen('pause'); else if (screenBack === 'title') { showScreen('title'); xpLine(); } else if (screenBack === 'end') { showScreen('end'); $('endXp').textContent = `Balance: ${xpTxt()} XP.`; } else { showScreen(null); GS.paused = false; } }
 $('setDone').onclick = closeScreen;
 $('helpDone').onclick = closeScreen;
 $('cardDone').onclick = closeScreen;
 $('endMenu').onclick = () => { const m = GS.round && GS.round.match; GS.round = null; titleScene(); if (m && Net.refs) openOnline(); };
-$('endAgain').onclick = () => { const r = GS.round; if (r.match) { Net.leave(); GS.round = null; titleScene(); return; } if (r.tour) { const e = GS.endInfo; if (e.next || e.po) { GS.round = e.next || playoffRound(r, e.po); startHole(true); } else { GS.round = null; titleScene(); openSetup('tour'); } return; }
+$('endAgain').onclick = () => { const r = GS.round; if (r.match) again(); else soon(COURSE_BY[r.course], r.holes[0], again); };
+const again = () => { const r = GS.round; if (r.match) { Net.leave(); GS.round = null; titleScene(); return; } if (r.tour) { const e = GS.endInfo; if (e.next || e.po) { GS.round = e.next || playoffRound(r, e.po); startHole(true); } else { GS.round = null; titleScene(); openSetup('tour'); } return; }
   newRound(r.course, r.mode, r.diff, { local: r.local ? r.local.ps.map((p) => p.n) : null, fmt: r.fmt, opp: r.opp && r.opp.lv }); };
 $('endExtra').onclick = extraHole;
 
@@ -6027,7 +6185,7 @@ function startPrac(kind) {
   GS.round = { v: 1, prac: kind, course: c.id, mode: '18', diff: pick.diff, holes: [num], i: 0, scores: [], strokes: 0, ball: null, prev: null, winds: [{ a: R() * 6.283, s }], pins: [Math.floor(R() * 4)], started: Date.now() };
   GS.pr = { n: 0, list: [], made: 0 };
   startHole(false); pracSpot(true);
-  banner(PRAC[kind].n, kind === 'range' ? c.name : `${c.name} · around the ${ordinal(num)} green`);
+  banner(PRAC[kind].n, kind === 'range' ? c.name : `${c.name} · ` + LT('around the {nth} green', { nth: ordShow(num) }));
 }
 function pracSpot(fresh) {
   const k = GS.round && GS.round.prac; if (!k || GS.mode === 'flight' || GS.mode === 'swing') return;
@@ -6059,57 +6217,42 @@ function pracResult(carry, total) {
 }
 function pracHTML() {
   const P = GS.pr || { list: [] }, k = GS.round.prac, l = P.list[P.list.length - 1], avg = (a) => a.reduce((t, v) => t + v, 0) / a.length;
-  let h = `<div class="lt">${PRAC[k].n}${P.n ? ` · ${plural(P.n, 'ball')}` : ''}</div>`;
+  let h = `<div class="lt">${LT(PRAC[k].n)}${P.n ? ' · ' + LT(P.n === 1 ? '{n} ball' : '{n} balls', { n: P.n }) : ''}</div>`;
   if (!l) return h + '<div class="ln">Hit away: every shot is measured.</div>';
-  const side = Math.abs(l.side) < 1 ? 'dead straight' : `${fmtShort(Math.abs(l.side))} ${l.side > 0 ? 'right' : 'left'}`;
-  if (k === 'putt') return h + `<div class="ln">Made <b>${P.made}</b> of ${P.n}</div><div class="ln">Last: ${l.left ? fmtShort(l.left) + ' away' : 'holed'}</div>`;
-  h += `<div class="ln"><b>${l.name}</b>${l.wet ? ` · ${l.wet}` : ''}<br>carry <b>${fmtD(l.carry)}</b>, total ${fmtD(l.total)}<br>${side} · ${fmtD(l.high)} high<br>${l.rpm.toLocaleString()} rpm</div>`;
-  if (k === 'range') { const a = P.list.filter((q) => q.c === l.c); if (a.length > 1) h += `<div class="ln">Average of ${a.length}: carry ${fmtD(avg(a.map((q) => q.carry)))}</div>`; }
-  else h += `<div class="ln">${l.left ? `<b>${fmtShort(l.left)}</b> from the hole` : '<b>Holed!</b>'} · average ${fmtShort(avg(P.list.map((q) => q.left)))}</div>`;
+  const side = Math.abs(l.side) < 1 ? LT('dead straight') : `${fmtShort(Math.abs(l.side))} ${l.side > 0 ? LT('right') : LT('left')}`;
+  if (k === 'putt') return h + `<div class="ln">${LT('Made {m} of {n}', { m: `<b>${P.made}</b>`, n: P.n })}</div><div class="ln">${LT('Last: {x}', { x: l.left ? `${fmtShort(l.left)} ${LT('away')}` : LT('holed') })}</div>`;
+  h += `<div class="ln"><b>${LT(l.name)}</b>${l.wet ? ' · ' + LT(l.wet) : ''}<br>${LT('carry {c}, total {t}', { c: `<b>${fmtD(l.carry)}</b>`, t: fmtD(l.total) })}<br>${side} · ${`${fmtD(l.high)} ${LT('high')}`}<br>${l.rpm.toLocaleString()} rpm</div>`;
+  if (k === 'range') { const a = P.list.filter((q) => q.c === l.c); if (a.length > 1) h += `<div class="ln">${LT('Average of {n}: carry {d}', { n: a.length, d: fmtD(avg(a.map((q) => q.carry))) })}</div>`; }
+  else h += `<div class="ln">${l.left ? LT('{d} from the hole', { d: `<b>${fmtShort(l.left)}</b>` }) : `<b>${LT('Holed!')}</b>`} · ${LT('average {d}', { d: fmtShort(avg(P.list.map((q) => q.left))) })}</div>`;
   return h;
 }
 
-// ---------- controller ----------
-// A standard gamepad, read once a frame: A swings (three presses, like Space), left stick aims, LB / RB club, right stick
-// spin, X the caddie's line, Y the target view, B a drop (or cancels a swing), RT faster, View the scorecard, Menu pause.
-// In menus the stick or the d-pad moves between buttons, A presses and B goes back.
-let padAim = 0; const PAD = { b: [], t: 0, seen: 0, rt: 0 };
-function padMove(dx, dy) {
-  const id = SCREENS.find((s) => !$(s).hidden); if (!id) return;
-  const els = [...$(id).querySelectorAll('button:not([disabled]),input')].filter((e) => e.offsetParent), cur = els.includes(document.activeElement) ? document.activeElement : null;
-  if (!els.length) return;
-  let best = null, bs = 1e9; const c = cur && cur.getBoundingClientRect(), cx = c ? c.left + c.width / 2 : 0, cy = c ? c.top + c.height / 2 : 0;
-  if (cur) for (const e of els) {
-    if (e === cur) continue; const q = e.getBoundingClientRect(), X = q.left + q.width / 2 - cx, Y = q.top + q.height / 2 - cy, f = X * dx + Y * dy, s = Math.abs(X * dy) + Math.abs(Y * dx);
-    if (f < 6) continue; const v = f + s * (dy ? 0.6 : 3); if (v < bs) { bs = v; best = e; }
-  } else best = els.find((e) => e.matches('.btn.pri')) || els[0];
-  if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); }
-}
+// ---------- controller (../controls.js) ----------
+// A swings (three presses, like Space), left stick aims, LT fine aim, LB / RB club, right stick spin, X the caddie's line, Y the
+// target view, B a drop (or cancels a swing), RT faster, View the scorecard, Menu pause. The shared script does the menus.
+let padAim = 0, padRt = false;
+const PAD = Controls.pad({
+  playing: () => !!GS.round && !SCREENS.some((s) => !$(s).hidden),
+  labels: { move: 'Aim', look: 'Spin' }, table: '#padHelp kbd',
+  words: { a: 'Swing', lt: 'Aim finely', lb: 'Club down', rb: 'Club up', x: 'Line it up', y: 'Look at the target', b: 'Take a drop', rt: 'Faster', view: 'Scorecard' },
+  pause, resume: () => { if (!$('pause').hidden) unpause(); },
+  back: () => false,        // as Escape does it
+  first: '.screen .btn.pri',
+  change: (on) => { if (on) ensureAudio(); if (GS.round) { meterUI(); caddieLine(); } }
+});
 function padRead(dt) {
-  padAim = 0; const list = navigator.getGamepads ? navigator.getGamepads() : []; let p = null; for (const g of list) if (g && g.connected && g.mapping === 'standard') { p = g; break; }
-  if (!p) return;
-  const on = (i) => !!(p.buttons[i] && p.buttons[i].pressed), hit = (i) => on(i) && !PAD.b[i], dz = (v) => Math.abs(v) < 0.18 ? 0 : v, x = dz(p.axes[0] || 0), y = dz(p.axes[1] || 0), rx = dz(p.axes[2] || 0), ry = dz(p.axes[3] || 0);
-  if (x || y || p.buttons.some((b) => b.pressed)) { if (!PAD.seen) { PAD.seen = 1; document.body.classList.add('pad'); } }
-  const scr = SCREENS.find((s) => !$(s).hidden); PAD.t -= dt;
-  if (scr) {
-    const mx = on(15) || x > 0.5 ? 1 : on(14) || x < -0.5 ? -1 : 0, my = on(13) || y > 0.5 ? 1 : on(12) || y < -0.5 ? -1 : 0;
-    if (mx || my) { if (PAD.t <= 0) { padMove(my ? 0 : mx, my); PAD.t = 0.2; } } else PAD.t = 0;
-    if (hit(0)) { ensureAudio(); const a = document.activeElement; if (a && a.offsetParent && $(scr).contains(a) && a.click) a.click(); else padMove(0, 1); }
-    else if (hit(1) || (hit(9) && scr === 'pause')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
-  } else if (GS.round) {
-    if (hit(0)) swingPress();
-    else if (hit(9)) pause();
-    else if (hit(8)) { if (!GS.round.prac) showCard(); }
-    else if (GS.mode === 'aim') {
-      padAim = Math.sign(x) * x * x + (on(15) ? 0.3 : on(14) ? -0.3 : 0); keys.PadFine = on(6);
-      if (hit(4)) clubStep(-1); if (hit(5)) clubStep(1); if (hit(2)) caddieTake(); if (hit(3)) $('bView').click();
-      if (hit(1)) { if (GS.view === 'target') $('bView').click(); else if (canDrop()) openRelief('lie'); }
-      if (hit(12) || hit(13)) { if (clubObj().putter) { GS.putt = (GS.putt + (hit(12) ? 1 : 2)) % 3; GS.rng = 1; hud(); caddieLine(); } }
-      if ((rx || ry) && !clubObj().putter) spinStep(rx * dt * 1.6, -ry * dt * 1.6);
-    } else if (GS.mode === 'swing' && hit(1)) cancelSwing();
-    const rt = on(7) ? 1 : 0; if (GS.mode === 'flight' && rt !== PAD.rt) GS.playSpd = rt ? 6 : SET.speed === 'quick' ? 2.5 : 1; PAD.rt = rt;
-  }
-  for (let i = 0; i < p.buttons.length; i++) PAD.b[i] = p.buttons[i].pressed;
+  PAD.poll(); const q = PAD.me; padAim = 0; keys.PadFine = !!q && !!q.is.lt; if (!q) { padRt = false; return; }
+  const { hit, is } = q;
+  if (hit.a) swingPress();
+  else if (hit.view) { if (!GS.round.prac) showCard(); }
+  else if (GS.mode === 'aim') {
+    padAim = Math.sign(q.x) * q.x * q.x + (is.right ? 0.3 : is.left ? -0.3 : 0);
+    if (hit.lb) clubStep(-1); if (hit.rb) clubStep(1); if (hit.x) caddieTake(); if (hit.y) $('bView').click();
+    if (hit.b) { if (GS.view === 'target') $('bView').click(); else if (canDrop()) openRelief('lie'); }
+    if ((hit.up || hit.down) && clubObj().putter) { GS.putt = (GS.putt + (hit.up ? 1 : 2)) % 3; GS.rng = 1; hud(); caddieLine(); }
+    if ((q.rx || q.ry) && !clubObj().putter) spinStep(q.rx * dt * 1.6, -q.ry * dt * 1.6);
+  } else if (GS.mode === 'swing' && hit.b) cancelSwing();
+  const rt = !!is.rt; if (GS.mode === 'flight' && rt !== padRt) GS.playSpd = rt ? 6 : SET.speed === 'quick' ? 2.5 : 1; padRt = rt;
 }
 
 // ---------- sound (all made here with Web Audio) ----------
@@ -6177,6 +6320,8 @@ let last = performance.now(), frameMs = 16;
 // already dropped the resolution as far as it goes is moved to Low graphics and stays there: the finishing pass stops
 // at once, and the next hole is built light (fewer plants, no shadow map, plainer ground).
 let slowFor = 0;
+// while the game is paused the picture is only drawn again for a moment after a touch, a key or a turn of the screen
+let drawUntil = 0; for (const e of ['resize', 'pointerdown', 'pointerup', 'keydown', 'input', 'change']) addEventListener(e, () => { drawUntil = performance.now() + 500; }, true);
 function watchSpeed(dt) {
   if (SET.gfx !== 'auto' || SET.slow || TOUCH || TEST || !H || GS.paused || !(GS.mode === 'aim' || GS.mode === 'flight' || GS.mode === 'swing')) { slowFor = 0; return; }
   const resDown = !window.AutoRes || AutoRes.scale <= 0.6;
@@ -6188,6 +6333,7 @@ function frame(now) {
   let dt = (now - last) / 1000; last = now; frameMs += ((dt * 1000) - frameMs) * 0.05;
   if (dt > 0.1) dt = 0.1;
   if (document.hidden) return;
+  layAhead();
   watchSpeed(dt);
   skyU.uTime.value += dt;
   if (!H) return;
@@ -6208,7 +6354,7 @@ function frame(now) {
     if (GS.follow > 0) { GS.follow += dt; const c = GS.sim ? GS.sim.club : clubObj(); golferPose(Math.min(1, GS.follow / (c.putter ? 0.35 : 0.42)) * (c.putter ? 0.5 : 2.5), clubKind(c)); if (GS.follow > 2.2) { GS.follow = 0; if (GS.mode === 'aim') placeGolfer(); } }
     if (m === 'flight') playback(dt);
     if (m === 'done') { GS.holeDone -= dt; if (GS.holeDone <= 0) { GS.mode = 'between'; nextHole(); } }
-  }
+  } else if (now > drawUntil) { updateAmb(); return; } // paused: the picture stands still
   if (partT > 0) {
     partT -= dt; const p = partGeo.attributes.position.array;
     for (let i = 0; i < PN; i++) { if (PV[i * 3 + 1] < -90) { p[i * 3 + 1] = -999; continue; } PV[i * 3 + 1] -= G * dt; p[i * 3] += PV[i * 3] * dt; p[i * 3 + 1] += PV[i * 3 + 1] * dt; p[i * 3 + 2] += PV[i * 3 + 2] * dt; }
@@ -6306,10 +6452,10 @@ function playback(dt) {
 // a few upgrades come quickly and maxing everything takes a long career (about 20,000 XP; a Pro 18 earns about 300).
 // Saved as fairwild:career { v: 1, xp, earned, lv: { pow, acc, spin, rec, woods, irons, wedges, putter } }.
 const UPG = [
-  { id: 'pow', n: 'Power', max: 10, base: 40, d: 'Every full swing carries farther, with every club.', fx: (l) => `Carry +${+(1.5 * l).toFixed(1)}%` },
-  { id: 'acc', n: 'Accuracy', max: 10, base: 40, d: 'The swing meter runs slower and the green sweet spot gets wider, so mistimed shots curve less.', fx: (l) => `Meter ${Math.round(2.5 * l)}% slower · sweet spot +${4 * l}%` },
-  { id: 'spin', n: 'Spin control', max: 6, base: 35, d: 'Striking the ball high, low or to the side does more: more backspin to stop it, more curve to shape it.', fx: (l) => `Spin effect +${6 * l}%` },
-  { id: 'rec', n: 'Recovery', max: 6, base: 35, d: 'The rough, deep rough and sand take less off your distance and accuracy.', fx: (l) => `Lie penalties -${7 * l}%` }
+  { id: 'pow', n: 'Power', max: 10, base: 40, d: 'Every full swing carries farther, with every club.', fx: (l) => LT('Carry +{n}%', { n: +(1.5 * l).toFixed(1) }) },
+  { id: 'acc', n: 'Accuracy', max: 10, base: 40, d: 'The swing meter runs slower and the green sweet spot gets wider, so mistimed shots curve less.', fx: (l) => LT('Meter {a}% slower · sweet spot +{b}%', { a: Math.round(2.5 * l), b: 4 * l }) },
+  { id: 'spin', n: 'Spin control', max: 6, base: 35, d: 'Striking the ball high, low or to the side does more: more backspin to stop it, more curve to shape it.', fx: (l) => LT('Spin effect +{n}%', { n: 6 * l }) },
+  { id: 'rec', n: 'Recovery', max: 6, base: 35, d: 'The rough, deep rough and sand take less off your distance and accuracy.', fx: (l) => LT('Lie penalties -{n}%', { n: 7 * l }) }
 ];
 const SETS = [
   { id: 'woods', n: 'Woods', from: 0, to: 2, max: 5, base: 70, d: 'Driver, 3 wood and 5 wood.' },
@@ -6317,7 +6463,7 @@ const SETS = [
   { id: 'wedges', n: 'Wedges', from: 9, to: 12, max: 5, base: 70, d: 'Pitching, gap, sand and lob wedges.' },
   { id: 'putter', n: 'Putter', from: 13, to: 13, max: 5, base: 70, d: 'Your putter.' }
 ];
-SETS.forEach((s) => { s.fx = s.id === 'putter' ? (l) => `Sweet spot +${8 * l}% · putt meter ${4 * l}% slower` : (l) => `Carry +${l}% · sweet spot +${7 * l}%`; });
+SETS.forEach((s) => { s.fx = s.id === 'putter' ? (l) => LT('Sweet spot +{a}% · putt meter {b}% slower', { a: 8 * l, b: 4 * l }) : (l) => LT('Carry +{a}% · sweet spot +{b}%', { a: l, b: 7 * l }); });
 const TIERS = ['Stock', 'Forged', 'Pro', 'Tour', 'Elite', 'Legend'];
 const UPG_ALL = UPG.concat(SETS), UPG_STEP = 1.4, UPG_TAX = 0.03;
 const XP_HOLE = 5, XP_SCORE = { '-1': 15, '0': 5 }, XP_EAGLE = 40, XP_ACE = 100;
@@ -6376,15 +6522,15 @@ function setLevel(id, l) {
   l = clamp(l, 0, u.max); if (l === CAR.lv[id]) return;
   CAR.lv[id] = l; saveCareer(); sfx('cupdrop'); openShop(); xpLine();
 }
-function xpLine() { const n = owned(); $('xpInfo').innerHTML = `<span class="xpchip">${xpTxt()} XP${n ? ' · ' + n + ' upgrade' + (n === 1 ? '' : 's') : ''}</span>`; }
+function xpLine() { const n = owned(); say('xpInfo', () => `<span class="xpchip">${xpTxt()} XP${n ? ' · ' + LT(n === 1 ? '{n} upgrade' : '{n} upgrades', { n }) : ''}</span>`, true); }
 function pipsHTML(l, max) { let h = '<div class="pips">'; for (let i = 0; i < max; i++) h += `<i class="${i < l ? 'on' : ''}"></i>`; return h + '</div>'; }
 function upHTML(u, tier) {
   const l = CAR.lv[u.id], cost = upCost(u), maxed = l >= u.max;
   const pick = isCaptain();
-  return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier">${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
-    (pick ? `<div class="lvpick"><button class="btn" data-lv="${u.id}" data-d="-1" aria-label="Lower ${u.n}"${l <= 0 ? ' disabled' : ''}>−</button><span>${l} / ${u.max}</span><button class="btn" data-lv="${u.id}" data-d="1" aria-label="Raise ${u.n}"${maxed ? ' disabled' : ''}>+</button></div>` :
+  return `<div class="up"><div><b>${u.n}</b>${tier ? `<span class="tier" data-noi18n>${TIERS[l]}</span>` : ''}${pipsHTML(l, u.max)}</div>` +
+    (pick ? `<div class="lvpick"><button class="btn" data-lv="${u.id}" data-d="-1" aria-label="${LT('Lower {x}', { x: LT(u.n) })}"${l <= 0 ? ' disabled' : ''}>−</button><span>${l} / ${u.max}</span><button class="btn" data-lv="${u.id}" data-d="1" aria-label="${LT('Raise {x}', { x: LT(u.n) })}"${maxed ? ' disabled' : ''}>+</button></div>` :
     `<button class="btn${!maxed && canPay(cost) ? ' pri' : ''}" data-up="${u.id}"${maxed || !canPay(cost) ? ' disabled' : ''}>${maxed ? 'Maxed' : (tier ? TIERS[l + 1] + ' · ' : 'Upgrade · ') + cost.toLocaleString() + ' XP'}</button>`) +
-    `<p>${u.d} <span class="fx">${l ? 'Now: ' + u.fx(l) : 'Not upgraded'}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
+    `<p>${u.d} <span class="fx">${l ? LT('Now: {x}', { x: u.fx(l) }) : LT('Not upgraded')}${maxed ? '' : ' → ' + u.fx(l + 1)}</span></p></div>`;
 }
 function openShop(back) {
   $('shopXp').textContent = xpTxt() + ' XP';
@@ -6562,20 +6708,20 @@ function lbPlace(lb) {
 }
 function oppHTML() {
   const r = GS.round, o = r.opp, m = matchState(r);
-  return `<div class="lt">Match · ${m.over ? 'over' : matchTxt(r)}${m.over ? '' : ` · ${m.left} to play`}</div><div class="ln"><b>${esc(shortName(o.n))}</b> ${oppTxt()}</div>`;
+  return `<div class="lt">${LT('Match · {x}', { x: m.over ? LT('over') : LTmatch(matchTxt(r)) })}${m.over ? '' : ' · ' + LT('{n} to play', { n: m.left })}</div><div class="ln"><b data-noi18n>${esc(shortName(o.n))}</b> ${oppTxt()}</div>`;
 }
 function tourHTML() {
   const r = GS.round, T = r.tour, n = T.n, rows = tourRows(r);
   if (r.po) return `<div class="lt">Sudden death</div><div class="ln">${r.po.ids.map((j) => esc(shortName(T.f[j].n))).join(', ')}${r.po.last ? `<br>${esc(r.po.last)}` : ''}</div>`;
   const show = rows.slice(0, 4), me = rows.findIndex((q) => q.me); if (me > 3) show[3] = rows[me];
-  return `<div class="lt">${FIELDS[T.lv].n} field${T.rounds > 1 ? ` · round ${Math.min(T.rd + 1, T.rounds)} of ${T.rounds}` : ''}</div>` + show.map((q) => `<div class="lr${q.me ? ' me' : ''}"><u>${q.pos}</u><b>${esc(q.me ? 'You' : shortName(q.n))}</b><em>${toParStr(q.tp)}</em><small>${q.thru >= n ? 'F' : q.thru ? 'Thru ' + q.thru : '–'}</small></div>`).join('') +
+  return `<div class="lt">${(ES() ? `${LT('Field')} ${LT(FIELDS[T.lv].n)}` : `${FIELDS[T.lv].n} field`)}${T.rounds > 1 ? ' · ' + LT('round {r} of {n}', { r: Math.min(T.rd + 1, T.rounds), n: T.rounds }) : ''}</div>` + show.map((q) => `<div class="lr${q.me ? ' me' : ''}"><u>${q.pos}</u><b${q.me ? '' : ' data-noi18n'}>${esc(q.me ? LT('You') : shortName(q.n))}</b><em>${toParStr(q.tp)}</em><small>${q.thru >= n ? 'F' : q.thru ? 'Thru ' + q.thru : '–'}</small></div>`).join('') +
     (T.rounds === 4 && T.rd < 2 && rows.length >= CUT_TOP ? `<div class="more">Cut ${toParStr(rows[CUT_TOP - 1].tp)}</div>` : '');
 }
 function renderLB() {
   const lb = $('lb');
   if (GS.round && GS.round.local && !$('hud').hidden) {
     const r = GS.round, L = r.local, t = lpTotals().sort((a, b) => r.fmt === 'match' ? a.i - b.i : b.pts - a.pts || a.tp - b.tp || a.i - b.i), ms = r.fmt === 'match' ? matchState(r) : null;
-    lb.innerHTML = `<div class="lt">${ms ? (ms.up ? `${esc(L.ps[ms.up > 0 ? 0 : 1].n)} ${ms.over ? '' : matchTxt(r, Math.sign(ms.up))}` : 'All square') : `${L.ps.length} players · hole ${H.num}`}</div>` + t.map((p) => `<div class="lr${p.i === L.cur ? ' me' : ''}"><i style="background:${p.c}"></i><b>${esc(p.n)}</b><em>${r.fmt === 'sf' ? p.pts : r.fmt === 'match' ? '' : toParStr(p.tp)}</em><small>${p.done ? 'In' : p.st ? p.st + (p.st === 1 ? ' shot' : ' shots') : 'Tee'}</small></div>`).join('');
+    lb.innerHTML = `<div class="lt">${ms ? (ms.up ? `${esc(L.ps[ms.up > 0 ? 0 : 1].n)} ${ms.over ? '' : LTmatch(matchTxt(r, Math.sign(ms.up)))}` : LT('All square')) : LT('{n} players · hole {h}', { n: L.ps.length, h: H.num })}</div>` + t.map((p) => `<div class="lr${p.i === L.cur ? ' me' : ''}"><i style="background:${p.c}"></i><b data-noi18n>${esc(p.n)}</b><em>${r.fmt === 'sf' ? p.pts : r.fmt === 'match' ? '' : toParStr(p.tp)}</em><small>${p.done ? 'In' : p.st ? p.st + (p.st === 1 ? ' shot' : ' shots') : 'Tee'}</small></div>`).join('');
     lbPlace(lb);
     return;
   }
@@ -6598,7 +6744,7 @@ function renderLobby() {
   const ps = [{ me: 1, n: MP.name || 'You', c: MP.color, lv: lvStr(), mi: 0, hi: 0, uid: Net.uid }];
   for (const [k, o] of Net.others) if (Net.live(k)) ps.push(Object.assign({ uid: k }, o));
   const cfg = MP.cfg;
-  $('plist').innerHTML = ps.map((p) => `<div class="pl"><i style="background:${p.c}"></i><b>${esc(p.n)}${p.me ? ' (you)' : ''}${p.uid === MP.hostUid ? ' · host' : ''}</b><span>${lvSum(p.lv)} upgrade levels${!p.me && p.mi ? ' · ' + (cfg && p.mi === cfg.id ? 'playing, thru ' + p.hi : 'in a match') : ''}</span></div>`).join('');
+  $('plist').innerHTML = ps.map((p) => `<div class="pl"><i style="background:${p.c}"></i><b data-noi18n>${esc(p.n)}${p.me ? LT(' (you)') : ''}${p.uid === MP.hostUid ? ' · ' + LT('host') : ''}</b><span>${LT('{n} upgrade levels', { n: lvSum(p.lv) })}${!p.me && p.mi ? ' · ' + (cfg && p.mi === cfg.id ? LT('playing, thru {n}', { n: p.hi }) : LT('in a match')) : ''}</span></div>`).join('');
   const host = amHost();
   $('hostSet').hidden = !host;
   if (host) {
@@ -6660,20 +6806,30 @@ function renderMatchEnd() {
     MP.paid = 1;
     const me = ps.find((p) => p.me), beat = ps.filter((p) => !p.me && p.tot > me.tot).length, first = ps.every((p) => p.tot >= me.tot), n = ps.filter((p) => p.tot === me.tot).length;
     // a tie for first is nobody's win: the players level at the top split the win bonus
-    const x = addXp(beat * XP_BEAT + (first ? XP_WIN / n : 0)), forBeat = beat ? ` for beating ${beat} ${beat === 1 ? 'player' : 'players'}` : '';
-    MP.bonus = first && n > 1 ? `You tied for first! +${x} XP${forBeat ? forBeat + ' and' : ' for'} your share of the win bonus.` : x ? `${first ? 'You won! ' : ''}+${x} XP${forBeat}.` : 'No bonus this time.';
+    const x = addXp(beat * XP_BEAT + (first ? XP_WIN / n : 0)), forBeat = () => beat ? LT(beat === 1 ? ' for beating {n} player' : ' for beating {n} players', { n: beat }) : '';
+    MP.bonus = () => first && n > 1 ? LT('You tied for first! +{x} XP{why} your share of the win bonus.', { x, why: beat ? forBeat() + LT(' and') : LT(' for') }) : x ? `${first ? LT('You won! ') : ''}+${x} XP${forBeat()}.` : LT('No bonus this time.');
   }
-  if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus;
-  $('endMatch').innerHTML = `<p>${all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.'}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
+  if (MP.bonus && MP.paid) bonus = ' ' + MP.bonus();
+  $('endMatch').innerHTML = `<p>${LT(all ? (ps.length > 1 ? 'Final standings.' : 'Nobody else finished this match.') : 'Waiting for the others to finish. Stay here to collect the win bonus.')}${bonus}</p><table class="sc stand"><tr><th>#</th><th>Player</th><th>Strokes</th><th>To par</th><th></th></tr>${rows}</table>`;
   $('endXp').textContent = `Balance: ${xpTxt()} XP.`;
 }
 
+// the language changed (lang.js): everything this file wrote or painted is written again
+document.addEventListener('backroom:lang', () => {
+  meterUI.sl = null;
+  $('swingBtn').setAttribute('aria-label', LT('Swing'));
+  if (H) { const st = FITC[H.style] ? H.style : 'links'; paintSign(H, FITC[st]); }
+  if (GS.round && H) { hud(); caddieLine(); }
+  if (!$('shop').hidden) openShop();
+  document.querySelectorAll('[data-say]').forEach((el) => el._say());
+});
+if (ES()) $('swingBtn').setAttribute('aria-label', LT('Swing'));
+
 // ---------- start ----------
 function titleScene() {
-  const c = COURSE_BY[SET.course] || COURSES[0];
-  GS.round = null;
-  const num = c.quick[0];
-  buildHole(c, num); setPin(H.pins[0]);
+  GS.round = null; // the title circles the green of whatever hole is there: the one you just left, or the one you will play next
+  if (!H) buildHole(...wanted()); else buildHole(H.course, H.num);
+  setPin(H.pins[0]);
   GS.ball.x = 0; GS.ball.z = 0; GS.ball.y = H.h(0, 0);
   ball.visible = false; peg.visible = false; ring.visible = ringDot.visible = false; aimDots.count = 0; trailGeo.setDrawRange(0, 0);
   GS.titleT = Math.random() * 6; snapCam = true;
@@ -6682,7 +6838,7 @@ function titleScene() {
 function boot() {
   $('loading').hidden = true;
   if (SHOT) return shotSetup(SHOT);
-  titleScene();
+  openTitle(); // the menu works at once; the hole behind it comes in when it is laid
   // an invite opens this page with #gt-<code>: fill in the room and point at the join button
   const inv = /^#gt-([a-z0-9-]{1,17})$/.exec(location.hash);
   if (inv) { openOnline(); $('room').value = inv[1]; setMsg('You were invited to room ' + inv[1] + '. Type your name and join.'); }
@@ -6691,7 +6847,7 @@ function boot() {
 function shotSetup(kind) {
   const cid = QS.get('c') || 'pinecrown', num = +(QS.get('h') || 3);
   const c = COURSE_BY[cid];
-  if (kind === 'title') { SET.course = cid; titleScene(); return; }
+  if (kind === 'title') { SET.course = cid; buildHole(c, c.quick[0]); titleScene(); return; }
   GS.round = { v: 1, course: cid, mode: '18', diff: QS.get('d') || 'pro', holes: [...Array(18)].map((_, i) => i + 1), i: num - 1, scores: [4, 5, 3, 4, 4, 3, 5, 4, 4, 4, 5, 3, 4, 4, 3, 5, 4, 4].slice(0, num - 1), strokes: 0, ball: null, winds: [...Array(18)].map(() => ({ a: 2.2, s: 4.5 })), pins: [...Array(18)].map(() => 1) };
   startHole(false);
   if (kind === 'green') { const p = GS.pin; const a = Math.atan2(H.app.x, H.app.z) + 0.6; GS.ball.x = p.x - Math.sin(a) * 7; GS.ball.z = p.z - Math.cos(a) * 7; GS.strokes = 2; prepareShot(); }

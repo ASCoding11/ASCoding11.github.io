@@ -40,3 +40,678 @@ Ploughshare tortoise
 Darwin's bark spider
 Comet moth
 Brookesia
+
+[add]
+Ring tailed lemur
+Diademed sifaka
+Crowned sifaka
+Decken's sifaka|Deckens sifaka
+Tattersall's sifaka|Tattersalls sifaka
+Grey bamboo lemur
+Alaotran gentle lemur
+Lac Alaotra bamboo lemur
+Southern lesser bamboo lemur
+Rufous brown lemur
+Red fronted lemur
+White headed lemur
+Grey headed lemur
+Sanford's lemur
+Sclater's lemur|Sclaters lemur
+Blue eyed lemur
+Eastern woolly lemur
+Western woolly lemur
+Bemaraha woolly lemur
+Cleese's woolly lemur|Cleeses woolly lemur
+Fat tailed dwarf lemur
+Furry eared dwarf lemur
+Crossley's dwarf lemur|Crossleys dwarf lemur
+Sibree's dwarf lemur|Sibrees dwarf lemur
+Lavasoa dwarf lemur
+Coquerel's giant mouse lemur|Coquerels giant mouse lemur
+Giant mouse lemur
+Northern giant mouse lemur
+Pygmy mouse lemur
+Brown mouse lemur
+Golden mouse lemur
+Rufous mouse lemur
+Fork marked lemur
+Amber Mountain fork marked lemur
+Pale fork marked lemur
+Pariente's fork marked lemur
+Weasel sportive lemur
+Milne Edwards's sportive lemur|Milne Edwards sportive lemur
+Red tailed sportive lemur
+Grey backed sportive lemur
+Nosy Be sportive lemur
+Northern sportive lemur
+Ankarana sportive lemur
+Hawks' sportive lemur
+Indri indri
+Babakoto
+Giant lemur
+Koala lemur
+Sloth lemur
+Archaeoindris
+Megaladapis
+Palaeopropithecus
+Archaeolemur
+Hadropithecus
+Babakotia
+Mesopropithecus
+Pachylemur
+Daubentonia robusta
+Malagasy hippopotamus
+Madagascar hippo
+Voay
+Madagascar horned crocodile
+Elephant bird egg
+Aepyornis
+Vorombe
+Mullerornis
+Malagasy aardvark
+Plesiorycteropus
+Cryptoprocta spelea
+Madagascar giant tortoise
+Aldabrachelys
+Nile crocodile
+Fossa cat
+Malagasy striped civet
+Fanaloka
+Spotted fanaloka
+Malagasy ring tailed mongoose
+Broad striped mongoose
+Giant striped mongoose
+Grandidier's mongoose|Grandidiers mongoose
+Durrell's vontsira|Durrells vontsira
+Brown tailed vontsira
+Vontsira
+Small Indian civet
+Indian civet
+Streaked tenrec
+Common tenrec
+Tailless tenrec
+Greater hedgehog tenrec
+Aquatic tenrec
+Rice tenrec
+Shrew tenrec
+Long tailed tenrec
+Highland streaked tenrec
+Madagascan straw coloured fruit bat
+Straw coloured fruit bat
+Madagascar fruit bat
+Commerson's leaf nosed bat|Commersons leaf nosed bat
+Commerson's roundleaf bat
+Madagascan sucker footed bat
+Peters's sheath tailed bat
+Malagasy long fingered bat
+Madagascar trident bat
+Malagasy rousette
+Long tailed big footed mouse
+Votsotsa
+Western tufted tailed rat
+Eastern tufted tailed rat
+Tufted tailed rat
+Madagascar mouse
+Eliurus
+Nesomys
+Red forest rat
+Malagasy white tailed rat
+Gymnuromys
+Brachytarsomys
+Macrotarsomys
+Big footed mouse
+Malagasy rat
+Black rat
+House mouse
+Brown rat
+Domestic pig
+Zebu cattle
+Cattle
+Cow
+Sheep
+Horse
+Donkey
+Rabbit
+Guinea fowl
+Helmeted guineafowl
+Muscovy duck
+Turkey
+Goose
+Pigeon
+Rock dove
+Madagascar fody
+Forest fody
+Nelicourvi weaver
+Madagascar munia
+Bronze mannikin
+Common myna
+House sparrow
+Pied crow
+Madagascar crow
+Madagascar bulbul
+Long billed bernieria
+Madagascar white eye
+Souimanga sunbird
+Madagascar green sunbird
+Madagascar paradise flycatcher
+Madagascar kestrel
+Madagascar harrier
+Henst's goshawk|Hensts goshawk
+Frances's sparrowhawk|Frances sparrowhawk
+Black kite
+Yellow billed kite
+Peregrine falcon
+Eleonora's falcon|Eleonoras falcon
+Sooty falcon
+Barn owl
+Madagascar long eared owl
+Madagascar red owl
+White browed hawk owl
+White browed owl
+Alpine swift
+African palm swift
+Madagascar bee eater
+Olive bee eater
+Broad billed roller
+Cuckoo roller
+Courol
+Pitta like ground roller
+Lesser cuckoo
+Giant coua
+Crested coua
+Blue coua
+Red capped coua
+Red fronted coua
+Running coua
+Coquerel's coua|Coquerels coua
+Verreaux's coua|Verreauxs coua
+Red breasted coua
+Snail eating coua
+Madagascar coucal
+Greater vasa parrot
+Grey headed lovebird
+Madagascar lovebird
+Madagascar turtle dove
+Namaqua dove
+Harlequin quail
+Common quail
+White throated rail
+Sakalava rail
+Madagascar crake
+Purple swamphen
+Allen's gallinule
+Common moorhen
+Red knobbed coot
+Greater painted snipe
+Crab plover
+Kittlitz's plover
+White fronted plover
+Three banded plover
+Black winged stilt
+Pied avocet
+Whimbrel
+Curlew
+Ruddy turnstone
+Sanderling
+Curlew sandpiper
+Common sandpiper
+Greenshank
+Grey plover
+Saunders's tern
+Lesser crested tern
+Greater crested tern
+Caspian tern
+Sooty tern
+Roseate tern
+Brown noddy
+Lesser noddy
+Kelp gull
+Grey headed gull
+White tailed tropicbird
+Red tailed tropicbird
+Great frigatebird
+Lesser frigatebird
+Red footed booby
+Masked booby
+Brown booby
+Wedge tailed shearwater
+Long tailed cormorant
+Reed cormorant
+African darter
+Madagascar crested ibis
+Sacred ibis
+Glossy ibis
+African spoonbill
+Greater flamingo
+Lesser flamingo
+Hamerkop
+Yellow billed stork
+Black heron
+Dimorphic egret
+Little egret
+Great egret
+Intermediate egret
+Cattle egret
+Squacco heron
+Madagascar pond heron
+Striated heron
+Black crowned night heron
+Purple heron
+Grey heron
+Little bittern
+Little grebe
+White faced whistling duck
+Fulvous whistling duck
+Comb duck
+Knob billed duck
+African pygmy goose
+Red billed teal
+Hottentot teal
+Madagascar teal
+White backed duck
+Rufous vanga
+Hook billed vanga
+Lafresnaye's vanga|Lafresnayes vanga
+Chabert vanga
+White headed vanga
+Blue vanga
+Nuthatch vanga
+Coral billed nuthatch vanga
+Crossley's vanga|Crossleys vanga
+Ward's flycatcher
+Red tailed newtonia
+Archbold's newtonia
+Dark newtonia
+Tylas
+Ashy cuckooshrike
+Schlegel's asity|Schlegels asity
+Common sunbird asity
+Yellow bellied sunbird asity
+Mascarene martin
+Brown throated martin
+Barn swallow
+Madagascar brush warbler
+Rand's warbler
+Thamnornis
+Subdesert brush warbler
+Spectacled tetraka
+White throated oxylabes
+Yellow browed oxylabes
+Crossley's babbler
+Long billed tetraka
+Wedge tailed jery
+Green jery
+Stripe throated jery
+Madagascar yellowbrow
+Forest rock thrush
+Benson's rock thrush
+Amber mountain rock thrush
+African stonechat
+Madagascar bush lark
+Pied kingfisher
+Malachite kingfisher
+Madagascar malachite kingfisher
+Ground boa
+Dumeril's boa|Dumerils boa
+Madagascar tree boa
+Madagascar ground boa
+Malagasy tree boa
+Leaf nosed vine snake
+Madagascar leaf nosed snake
+Langaha
+Giant hognose snake
+Madagascar giant hognose snake
+Malagasy cat eyed snake
+Madagascar cat snake
+Bernier's striped snake
+Madagascar blind snake
+Madagascar vine snake
+Mahafaly sand snake
+Madagascar sand snake
+Liophidium
+Lycodryas
+Compsophis
+Ithycyphus
+Sea snake
+Yellow bellied sea snake
+Oustalet's chameleon|Oustalets chameleon
+Giant chameleon
+Madagascar giant chameleon
+Jewelled chameleon
+Carpet chameleon
+Jeweled chameleon
+Labord's chameleon|Labords chameleon
+Elephant eared chameleon
+Big headed chameleon
+Horned leaf chameleon
+Brookesia micra
+Brookesia nana
+Brookesia superciliaris
+Stump tailed chameleon
+Leaf chameleon
+Spiny tailed iguana
+Madagascar iguana
+Collared iguanid
+Oplurus
+Madagascar swift
+Three eyed lizard
+Chalarodon
+Madagascar plated lizard
+Zonosaurus
+Plated lizard
+Skink
+Madagascar skink
+Trachylepis
+Gold dust day gecko
+Peacock day gecko
+Lined flat tail gecko
+Flat tailed gecko
+Mossy leaf tailed gecko
+Giant leaf tailed gecko
+Lined leaf tailed gecko
+Spearpoint leaf tailed gecko
+Phantasmal leaf tailed gecko
+Uroplatus
+Phelsuma
+Fish scale gecko
+Geckolepis
+Madagascar ground gecko
+Paroedura
+Big headed gecko
+Blaesodactylus
+House gecko
+Tropical house gecko
+Flat backed tortoise
+Pancake tortoise
+Angonoka
+Ploughshare
+Madagascar big headed turtle
+Erymnochelys
+African helmeted turtle
+Helmeted terrapin
+East african black mud turtle
+Yellow bellied mud turtle
+Green turtle
+Hawksbill turtle
+Hawksbill sea turtle
+Loggerhead turtle
+Olive ridley
+Leatherback turtle
+Madagascar tomato frog
+Painted mantella
+Green mantella
+Climbing mantella
+Brown mantella
+Harlequin mantella
+Splendid mantella
+Mantella aurantiaca
+Reed frog
+Boophis
+Rainbow frog
+Madagascar rainbow frog
+Scaphiophryne
+Marbled rain frog
+Giant madagascar frog
+Mascarene grass frog
+Mascarene ridged frog
+Asian common toad
+Guttural toad
+Heterixalus
+Gephyromantis
+Blommersia
+Platypelis
+Cophyla
+Stumpffia
+Anodonthyla
+Plethodontohyla
+Dyscophus
+Madagascar hissing roach
+Hissing roach
+Giraffe beetle
+Giraffe necked weevil
+Trachelophorus
+Madagascan moon moth
+Urania moth
+Madagascar sunset moth
+Chrysiridia
+Emperor moth
+Hawk moth
+Morgan's sphinx moth|Morgans sphinx moth
+Darwin's hawk moth|Darwins hawk moth
+Xanthopan
+Madagascar swallowtail
+Antenor swallowtail
+Giant swallowtail
+Pharmacophagus antenor
+Citrus swallowtail
+Christmas butterfly
+Monarch butterfly
+African monarch
+Blue pansy
+Madagascar pansy
+Painted lady
+Golden orb weaver
+Golden silk orb weaver
+Golden orb spider
+Madagascar golden orb weaver
+Nephila
+Caerostris darwini
+Jumping spider
+Wolf spider
+Tarantula
+Black widow
+Madagascar black widow
+Assassin spider
+Pelican spider
+Trapdoor spider
+Madagascar scorpion
+Grosphus
+Giant pill millipede
+Fire millipede
+Madagascar fire millipede
+Giant millipede
+Centipede
+Giant centipede
+Mantis
+Praying mantis
+Stick bug
+Grasshopper
+Locust
+Migratory locust
+Red locust
+Malagasy locust
+Painted grasshopper
+Lantern bug
+Lanternfly
+Madagascar lanternfly
+Zanna
+Flatid leaf bug
+Flatid bug
+Cicada
+Dung beetle
+Stag beetle
+Rhinoceros beetle
+Longhorn beetle
+Jewel beetle
+Tiger beetle
+Ladybug
+Firefly
+Termite
+Ant lion
+Honey bee
+Madagascar honey bee
+Carpenter bee
+Wasp
+Hornet
+Dragonfly
+Damselfly
+Fly
+Malaria mosquito
+Anopheles
+Flea
+Tick
+Leech
+Earthworm
+Snail
+Giant African land snail
+Land snail
+Freshwater crab
+Mangrove crab
+Fiddler crab
+Ghost crab
+Hermit crab
+Malagasy crayfish
+Astacoides
+Shrimp
+Tiger prawn
+Lobster
+Spiny lobster
+Octopus
+Squid
+Cuttlefish
+Sea urchin
+Sea cucumber
+Starfish
+Coral
+Sea anemone
+Clownfish
+Jellyfish
+Portuguese man o war
+Sea slug
+Nudibranch
+Giant clam
+Oyster
+Mussel
+Conch
+Cone snail
+Cowrie
+Sponge
+Humpback whale
+Blue whale
+Sperm whale
+Minke whale
+Bryde's whale|Brydes whale
+Omura's whale|Omuras whale
+Pilot whale
+False killer whale
+Killer whale
+Orca
+Spinner dolphin
+Bottlenose dolphin
+Indo pacific bottlenose dolphin
+Humpback dolphin
+Indian ocean humpback dolphin
+Pantropical spotted dolphin
+Risso's dolphin|Rissos dolphin
+Fraser's dolphin|Frasers dolphin
+Melon headed whale
+Dugong
+Sea cow
+Manta ray
+Reef manta
+Oceanic manta
+Eagle ray
+Spotted eagle ray
+Stingray
+Blue spotted stingray
+Guitarfish
+Sawfish
+Tiger shark
+Bull shark
+Great white shark
+Hammerhead shark
+Scalloped hammerhead
+Grey reef shark
+Blacktip reef shark
+Whitetip reef shark
+Silky shark
+Oceanic whitetip shark
+Mako shark
+Thresher shark
+Zebra shark
+Leopard shark
+Nurse shark
+Tawny nurse shark
+Guitar shark
+Latimeria
+Bluefin trevally
+Giant trevally
+Barracuda
+Grouper
+Giant grouper
+Napoleon wrasse
+Humphead wrasse
+Parrotfish
+Surgeonfish
+Unicornfish
+Butterflyfish
+Angelfish
+Emperor angelfish
+Moorish idol
+Lionfish
+Stonefish
+Scorpionfish
+Moray eel
+Giant moray
+Pufferfish
+Boxfish
+Triggerfish
+Picasso triggerfish
+Sailfish
+Marlin
+Blue marlin
+Black marlin
+Swordfish
+Yellowfin tuna
+Skipjack tuna
+Bonito
+Mackerel
+Sardine
+Anchovy
+Mullet
+Grey mullet
+Milkfish
+Snapper
+Red snapper
+Emperor fish
+Sweetlips
+Goatfish
+Damselfish
+Sergeant major fish
+Mudskipper
+Mangrove fish
+Goby
+Blind cave fish
+Madagascar blind cave fish
+Typhleotris
+Madagascar rainbowfish
+Bedotia
+Red tailed rainbowfish
+Paretroplus
+Damba
+Ptychochromis
+Marakely
+Pinstripe damba
+Kotsovato
+Joba
+Fony
+Tilapia
+Nile tilapia
+Common carp
+Carp
+Goldfish
+Gambusia
+Mosquito fish
+Snakehead
+Eel
+Giant mottled eel
+African longfin eel
+Marbled eel
+Freshwater eel
+Catfish
+Madagascar catfish
+Killifish
+Pachypanchax
+Rheocles
+Malagasy rainbowfish
+Malagasy killifish

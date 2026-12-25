@@ -43,3 +43,600 @@ grommet
 duck dive
 a-frame
 party wave
+
+[add]
+Surfing|surf
+Bodyboard|bodyboarding|boogie boarding
+Kneeboard|kneeboarding
+Skimboard|skimboarding
+Mat surfing|surf mat
+Paipo
+Alaia
+Olo
+Hot dogging|hotdogger
+Hollow
+Pitted|getting pitted
+Spitting barrel|spit
+Slab
+Bomb
+Sneaker set
+Clean up set
+Rogue wave
+Freak wave
+Rideable
+Peeling|peeler
+Point
+Left|lefthander
+Right|righthander
+Closeout set
+Mush burger
+Dumper
+Backwash
+Wedge
+Section
+Fast section
+Inside section
+End section
+Racetrack
+Bowl
+Ledge
+Boil
+Step
+Chandelier
+Foam ball
+Spray
+Offshore wind|offshores
+Onshore wind
+Glass off|glassing off
+Corduroy|lines to the horizon
+Groomed
+Firing|pumping|cranking
+Overhead
+Triple overhead
+Shin high
+Chest high
+Shoulder high
+Knee slapper
+Waist to chest
+Shacked|shack
+Kegged|keg
+Tubed
+Slotted
+Stand up barrel
+Getting covered
+Doggy door
+Air drop in
+Frontside air
+Backside air
+Alley oop air
+Rodeo flip|rodeo
+Kerrupt flip
+Superman air
+Full rotation
+Sushi roll
+Oop
+Reverse
+Fin first
+Fins free|fins out
+Tail throw|tail high
+Hack
+Gouge
+Slash
+Smack the lip
+Re-entry
+Vertical
+Rail game
+Power carve
+Laydown
+Head dip
+Soul arch
+Cheater 5
+Hang heels|hang heel
+Drop knee
+Coffin
+Quasimodo
+Spinner
+Headstand
+Tandem surfing
+Walking the board|walk the board
+Kick out
+Pull out
+Straighten out
+Prone out
+Pop up
+Paddle out
+Paddle battle
+Paddling in
+Catch a wave|catching waves
+Turtle
+Eskimo roll
+Duck diving
+Over the falls|washing machine
+Rinse cycle
+Wipe out
+Pounded|pounding
+Eat it
+Got worked|worked
+Axed
+Caught in the impact zone
+Rag dolled|rag doll
+Held under
+Mullered
+Snaked|snake
+Dropped in on|drop in on
+Burn
+Back paddle|back paddling
+Party wave etiquette
+Right of way
+Lineup etiquette
+Inside position
+Sitting on the shoulder
+Set up|setup
+Takeoff zone
+Channel paddle
+Rip current
+Sweep
+Longshore drift
+Swell period
+Swell direction
+Swell height
+Wave height
+Wave period
+Fetch
+Buoy reading
+Surfline
+Magicseaweed
+Swell chart
+Tide chart
+King tide
+Spring tide
+Neap tide
+Incoming tide
+Outgoing tide
+Mid tide
+Tide push
+Groundswell season
+South swell
+North swell
+West swell
+Winter swell
+Summer swell
+Cyclone swell
+Typhoon swell
+Nor'easter|noreaster
+Trade winds
+Santa Ana winds
+Kona winds
+Sea breeze
+Dead calm
+Morning glass
+Dawnie|dawny
+Sesh|session
+Surf sesh
+Surf check|checking the surf
+Surf cam
+Surf mission
+Surf safari
+Strike mission
+Boat trip|surf charter
+Secret spot
+Point break spot
+Reef pass
+Outer reef
+Outer bar
+Sandbank
+Jetty break
+Pier break|shooting the pier
+Rivermouth
+Cobblestone point
+Wave of the day|wave of the winter
+Perfect ten|perfect 10
+Heat sheet
+Priority buoy
+Interference
+Paddle interference
+Wildcard
+Trials
+Championship Tour|ct
+Challenger Series|qs
+Qualifying Series
+World Title|world champion
+Eddie Aikau|the eddie
+Big wave award|xxl
+Pipe Masters
+Vans Triple Crown
+Rip Curl Pro
+Quiksilver Pro
+Billabong Pro
+Hurley Pro
+Olympic surfing|olympics
+Surf Ranch
+Kelly Slater Wave Co
+Wavegarden
+Artificial wave|artificial reef
+Standing wave|eisbach
+Tidal bore|bore riding
+Severn bore
+Pororoca
+Lake surfing
+Great Lakes surfing
+Cold water surfing
+Ice surfing
+Tow surfing|tow-in surfing
+Hydrofoil|foiling|foil surfing
+Wing foil|wingfoiling
+Kitesurfing|kite surfing|kiteboarding
+Windsurfing|windsurf
+SUP|stand up paddle
+Wake surfing|wakesurf
+Bodysurfing handplane|handplane
+Swim fins|flippers
+Dakine
+O'Neill|oneill
+Quiksilver
+Billabong
+Rip Curl
+Hurley
+Roxy
+Volcom
+Firewire
+Channel Islands
+Lost surfboards
+JS Industries
+Pyzel
+Al Merrick
+Sticky Bumps
+Tropical wax
+Cold water wax
+Warm water wax
+Basecoat
+Wax bump|wax bumps
+Deck grip|tail pad
+Fin box
+FCS
+Futures fins
+Fin key
+Fin screw
+Fin plug
+Center fin
+Side fins
+Keel fin
+Trailer fin
+Glass on fins
+Bonzer
+Tri fin
+Five fin|5 fin
+Twin keel
+Gun board|big wave gun
+Step up
+Rhino chaser
+Hull
+Log
+Noserider
+Pintail
+Round tail
+Squash
+Diamond tail
+Bat tail
+Asymmetrical board|asym
+Volume
+Liters|litres
+Outline
+Bottom contour
+Vee|v bottom
+Channel bottom
+Flat rocker
+Nose rocker
+Tail rocker
+Kick
+Wide point
+Soft top|softboard
+Pop out
+Custom board
+Shaping bay
+Planer
+Glasser|glassing
+Hot coat
+Gloss coat
+Lamination
+Foam blank|eps foam
+Carbon fiber|carbon
+Wooden surfboard|wood board
+Balsa
+Redwood plank
+Hollow wooden board
+Leash string|rail saver
+Ankle leash|calf leash
+Coiled leash
+Board sock
+Day bag
+Coffin bag|travel bag
+Soft racks
+Surf rack
+Wetsuit boots|reef booties
+Wetsuit gloves
+Wetsuit hood
+Fullsuit|full suit
+Short john
+Long john
+Shorty
+Chest zip
+Back zip
+Zipperless
+Neoprene
+Sealed seams
+Changing robe|surf poncho
+Change towel
+Surf hat|bucket hat
+Zinc|zinc oxide
+Surfers ear|exostosis
+Earplugs
+Reef rash
+Surfers knots
+Surfers eye|pterygium
+Coral cut
+Sea urchin
+Stingray shuffle
+Bluebottle|portuguese man o war
+Great white
+Tiger shark
+Bull shark
+Shark spotter
+Shark shield
+Nipper|nippers
+Junior lifeguard
+Rescue board
+Rescue tube
+Water patrol
+Jet ski rescue
+Red flag
+Yellow flag
+Flags|swim between the flags
+Surf lifesaving
+Surf club
+Surf skate|surfskate
+Carver
+Longboard skateboard
+Sidewalk surfing
+Sand surfing|sandboarding
+Surfari
+Surf rock
+Jan and Dean
+Surfin USA
+Surfin Safari
+Gidget
+Blue Crush
+Big Wednesday
+Chasing Mavericks
+Riding Giants
+North Shore movie
+Surf's Up movie
+Lords of Dogtown
+Morning of the Earth
+Step into Liquid
+Five Summer Stories
+John John Florence
+Stephanie Gilmore
+Carissa Moore
+Gabriel Medina
+Italo Ferreira
+Filipe Toledo
+Mick Fanning
+Andy Irons
+Layne Beachley
+Lisa Andersen
+Tom Curren
+Mark Occhilupo|occy
+Garrett McNamara
+Shane Dorian
+Greg Noll
+Gerry Lopez
+Tom Carroll
+Rabbit Bartholomew
+Shaun Tomson
+Phil Edwards
+Miki Dora
+Joel Parkinson
+Taj Burrow
+Rob Machado
+Jack Robinson
+Ethan Ewing
+Griffin Colapinto
+Caroline Marks
+Tyler Wright
+Sally Fitzgibbons
+Rell Sunn
+Margo Oberg
+Keala Kennelly
+Maya Gabeira
+Kai Lenny
+Koa Rothman
+Jamie O'Brien
+Ian Walsh
+Nathan Florence
+Leonardo Fioravanti
+Tom Morey
+Hobie Alter
+Jack O'Neill
+Bob McTavish
+George Greenough
+Tom Blake
+George Freeth
+Bruce Brown
+Hawaiian surf|he'e nalu|heenalu
+Kahuna
+Haole
+Da kine
+Brah|bruddah
+Howzit
+Akaw
+Shaka sign|hang loose
+Rad
+Righteous
+Surfer dude
+Surf bum|beach bum
+Surf rat
+Surf bunny|beach bunny
+Wahine
+Wax head|waxhead
+Hodad
+Gremmie|grem
+Shubie
+Goob|gumby
+Clydesdale
+Kook cord
+Kook box
+Kook slam
+Dropper
+Hodaddy
+Cooked
+Amped
+Frothing|froth|frothy
+Stoke
+Pumped
+Shralp|shralping
+Rip|ripped
+Slayed|slay
+Torched
+Charger
+Hellman
+Big wave charger
+Pro surfer
+Free surfer
+Soul surfer
+Weekend warrior
+Surf instructor
+Surf coach
+Surf photographer
+Surf filmmaker
+Water photographer
+Surf mag|surf magazine
+Surfer magazine
+Surfing magazine
+Tracks magazine
+Surf forecast app
+Swell model
+Swell window
+Swell shadow
+Refraction
+Wave train
+Groundswell lines
+Whitewash
+Reform|reforming wave
+Inside reform
+Shorebreak barrel
+Wave count
+Seventh wave
+Bombie
+Outer bombie
+Lagoon pass
+Banzai Pipeline|banzai pipe|pipe
+Backdoor
+Off the Wall
+Sunset Beach
+Waimea Bay|waimea
+Haleiwa
+Rocky Point
+Velzyland
+Log Cabins
+Peahi
+Honolua Bay
+Hookipa
+Cloudbreak
+Trestles|lower trestles
+Rincon
+Steamer Lane
+Ocean Beach
+Blacks Beach|blacks
+Swamis
+Windansea
+Malibu Point|first point
+Huntington Pier
+Sebastian Inlet
+Cocoa Beach
+Outer Banks
+Montauk
+Ditch Plains
+Rockaway
+Long Beach NY
+Ocean City
+Jersey Shore
+Puerto Escondido
+Pascuales
+Sayulita
+Todos Santos
+Baja
+Salina Cruz
+Pavones
+Playa Hermosa
+Santa Teresa
+Tamarindo
+Witch's Rock
+Bocas del Toro
+Montanita
+Chicama
+Punta de Lobos
+Arica
+Florianopolis
+Saquarema
+Fernando de Noronha
+Hossegor
+Biarritz
+Lacanau
+La Graviere
+Ericeira
+Peniche
+Supertubos
+Coxos
+Sagres
+Thurso East
+Bundoran
+Mullaghmore
+Fistral Beach|fistral
+Newquay
+Cornwall
+Croyde
+Taghazout
+Anchor Point
+Skeleton Bay
+Dungeons
+Muizenberg
+Durban
+Supertubes
+Cape St Francis
+Kirra
+Burleigh Heads|burleigh
+Duranbah
+Noosa
+Byron Bay
+Angourie
+Lennox Head
+Manly
+Cronulla
+Margaret River
+The Box
+Shipstern Bluff|shippies
+Raglan
+Piha
+Mentawais|mentawai islands
+Lance's Right|hollow trees
+Macaronis
+G-Land|grajagan
+Padang Padang
+Keramas
+Canggu
+Desert Point|deserts
+Lakey Peak
+Siargao
+Cloud 9
+Arugam Bay
+Maldives
+Hokkaido
+Chiba
+Shonan
+Fiji
+Tavarua
+Samoa
+Tonga
+Lofoten
+Unstad

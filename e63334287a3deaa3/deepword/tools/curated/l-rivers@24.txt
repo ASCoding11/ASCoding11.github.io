@@ -100,6 +100,39 @@ pripyat
 somme
 drina
 acheron
+thames river
+danube river
+rhine river
+seine river
+volga river
+loire river
+rhone river
+po river
+tiber river
+elbe river
+oder river
+vistula river
+dnieper river
+don river
+shannon river
+severn river
+trent river
+liffey river
+tagus river
+ebro river
+douro river
+ural river
+neva river
+moskva river
+ruhr river
+main river
+maas
+scheldt river
+garonne river
+dordogne river
+arno river
+adige river
+guadalquivir river
 
 [drop]
 # The data feed lets in the Rio Grande, which players mean as the US-Mexico river.

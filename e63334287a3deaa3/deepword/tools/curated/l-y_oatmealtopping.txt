@@ -37,3 +37,824 @@ cacao nibs
 hemp seeds
 goji berries
 pomegranate seeds
+
+[add]
+Dried cranberries
+Dried cherries
+Dried blueberries
+Dried apricots
+Dried figs
+Dried mango
+Dried pineapple
+Dried apple
+Dried banana
+Dried strawberries
+Dried goji berries
+Dried mulberries
+Dried coconut
+Freeze-dried strawberries
+Freeze-dried raspberries
+Freeze-dried blueberries
+Freeze-dried mango
+Freeze-dried banana
+Freeze-dried fruit
+Deglet Noor dates
+Chopped dates
+Golden raisins
+Zante currants
+Black currants
+Red currants
+White currants
+Mixed berries
+Frozen berries
+Frozen blueberries
+Wild blueberries
+Strawberry slices
+Sliced banana
+Mashed banana
+Caramelized banana
+Bruleed banana
+Banana bread crumbles
+Apple slices
+Diced apple
+Grated apple
+Stewed apples
+Baked apple
+Apple pie filling
+Cinnamon apples
+Caramel apples
+Granny Smith apple
+Honeycrisp apple
+Gala apple
+Fuji apple
+Pink Lady apple
+Poached pear
+Roasted pear
+Bosc pear
+Asian pear
+Grilled peaches
+Canned peaches
+Peach cobbler
+Peach preserves
+Sliced peaches
+Stewed plums
+Stewed rhubarb
+Rhubarb compote
+Berry compote
+Blueberry compote
+Cherry compote
+Fruit compote
+Apple compote
+Plum compote
+Fig jam
+Strawberry jam
+Raspberry jam
+Blackberry jam
+Apricot jam
+Cherry jam
+Grape jelly
+Orange marmalade
+Marmalade
+Lingonberry jam
+Chia jam
+Fruit spread
+Fruit puree
+Berry puree
+Mango puree
+Sweet potato
+Sweet potato puree
+Butternut squash
+Carrot cake topping
+Grated carrot
+Spinach
+Kale
+Fried egg
+Poached egg
+Soft-boiled egg
+Jammy egg
+Scrambled egg
+Egg whites
+Shredded cheese
+Cheddar cheese
+Parmesan
+Feta
+Goat cheese
+Cottage cheese
+Ricotta
+Mascarpone
+Cream cheese
+Sour cream
+Greek yogurt
+Skyr
+Kefir
+Quark
+Labneh
+Coconut yogurt
+Heavy cream
+Half and half
+Evaporated milk
+Whole milk
+Skim milk
+Soy milk
+Cashew milk
+Rice milk
+Hemp milk
+Macadamia milk
+Pea milk
+Chocolate milk
+Strawberry milk
+Coffee creamer
+Coffee mate
+International Delight creamer
+Eggnog
+Buttermilk
+Ghee
+Brown butter
+Salted butter
+Coconut oil
+MCT oil
+Flaxseed oil
+Chili oil
+Chili crisp
+Sesame oil
+Tahini
+Hot sauce
+Sriracha
+Furikake
+Everything bagel seasoning
+Za'atar
+Black pepper
+Scallions|green onions
+Chives
+Kimchi
+Miso
+Sesame
+Black sesame
+Black sesame paste
+Sunflower seed butter|sunbutter
+Cashew butter
+Pecan butter
+Walnut butter
+Pistachio butter
+Hazelnut butter
+Macadamia nut butter
+Coconut butter
+Cookie butter
+Speculoos spread
+Biscoff spread
+Chocolate hazelnut spread
+Chocolate spread
+Peanut butter powder|pb2
+Powdered peanut butter
+Crunchy peanut butter
+Smooth peanut butter
+Jif
+Skippy
+Justin's almond butter
+Collagen powder
+Collagen peptides
+Whey protein
+Vanilla protein powder
+Chocolate protein powder
+Plant protein
+Pea protein
+Egg white powder
+Greens powder
+Spirulina
+Chlorella
+Moringa
+Maca powder
+Lucuma
+Mesquite powder
+Carob powder
+Carob chips
+Ashwagandha
+Turmeric
+Golden milk spice
+Ginger
+Ground ginger
+Crystallized ginger|candied ginger
+Allspice
+Cloves
+Ground cloves
+Star anise
+Pumpkin pie spice
+Apple pie spice
+Chai spice
+Gingerbread spice
+Mixed spice
+Mace
+Saffron
+Rose water
+Orange blossom water
+Orange zest
+Lemon zest
+Lime zest
+Lemon juice
+Vanilla extract
+Vanilla bean
+Almond extract
+Maple extract
+Coconut extract
+Peppermint extract
+Rum extract
+Instant coffee
+Cold brew
+Espresso powder
+Cocoa nibs
+Dark chocolate
+Milk chocolate
+Dark chocolate chips
+Mini chocolate chips
+White chocolate chips
+Butterscotch chips
+Cinnamon chips
+Caramel chips
+Toffee chips
+Heath bar
+Grated chocolate
+Hot fudge
+Hershey's syrup
+Chocolate hummus
+Raw cacao
+Cacao powder
+Dutch cocoa
+Hot cocoa mix
+Ovaltine
+Milo
+Nesquik
+Malted milk powder
+Horlicks
+Bournvita
+Golden syrup
+Treacle
+Black treacle
+Corn syrup
+Light corn syrup
+Pancake syrup
+Aunt Jemima syrup|pearl milling company syrup
+Mrs. Butterworth's
+Log Cabin syrup
+Blueberry syrup
+Raspberry syrup
+Butter pecan syrup
+Coconut syrup
+Brown rice syrup
+Barley malt syrup
+Yacon syrup
+Monk fruit|monk fruit sweetener
+Erythritol
+Allulose
+Splenda
+Sweet'N Low
+Equal
+Xylitol
+Honey crystals
+Raw honey
+Manuka honey
+Clover honey
+Wildflower honey
+Orange blossom honey
+Hot honey
+Creamed honey
+Honeycomb
+Agave syrup
+Coconut sugar
+Muscovado sugar
+Demerara sugar
+Turbinado sugar|raw sugar
+Sugar in the raw
+Cane sugar
+Palm sugar
+Jaggery
+Panela
+Piloncillo
+Sucanat
+Date sugar
+Maple sugar
+Maple flakes
+Maple butter|maple cream
+Cinnamon sugar
+Vanilla sugar
+Sprinkle of salt
+Flaky salt|maldon salt
+Pink Himalayan salt
+Toasted coconut
+Coconut chips
+Shredded coconut
+Desiccated coconut
+Coconut cream
+Coconut whipped cream
+Cool Whip
+Reddi-wip
+Whipped topping
+Clotted cream
+Creme fraiche
+Double cream
+Single cream
+Vanilla ice cream
+Ice cream
+Frozen yogurt
+Gelato
+Custard sauce|creme anglaise
+Pudding
+Chocolate pudding
+Vanilla pudding
+Banana pudding
+Rice pudding
+Lemon pudding
+Cheesecake bites
+Pie crust crumbles
+Cookie crumbs
+Oreo crumbs
+Graham cracker crumbs
+Biscuit crumbs
+Digestive biscuits
+Shortbread crumbs
+Biscotti
+Amaretti
+Ginger snaps
+Gingerbread
+Snickerdoodle
+Chocolate chip cookie
+Oatmeal cookie
+Sugar cookie dough
+Cookie dough
+Edible cookie dough
+Brownie bites
+Brownie
+Blondie
+Cake crumbs
+Muffin crumbs
+Streusel
+Crumble topping
+Oat crumble
+Granola clusters
+Nut clusters
+Chocolate granola
+Peanut butter granola
+Honey almond granola
+Maple pecan granola
+Coconut granola
+Keto granola
+Grain-free granola
+Nature Valley granola
+Kind granola
+Quaker granola
+Jordans granola
+Dorset cereals
+Bircher muesli
+Swiss muesli
+Alpen
+Familia muesli
+Puffed quinoa
+Puffed amaranth
+Amaranth
+Millet
+Buckwheat groats|kasha
+Toasted buckwheat
+Teff
+Rolled oats
+Steel cut oats
+Oat bran
+Wheat bran
+All-Bran
+Bran flakes
+Grape-Nuts
+Cheerios
+Honey Nut Cheerios
+Corn flakes
+Frosted Flakes
+Special K
+Kashi Go
+Rice Krispies cereal
+Cocoa Puffs
+Cocoa Krispies
+Froot Loops
+Lucky Charms
+Lucky Charms marshmallows
+Cinnamon Toast Crunch
+Golden Grahams
+Honey Bunches of Oats
+Raisin Bran
+Fruity pebbles cereal
+Cocoa Pebbles
+Reese's Puffs
+Cap'n Crunch Berries|crunch berries
+Kix
+Trix
+Corn Pops
+Apple Jacks
+Chex
+Shredded wheat
+Weetabix
+Crunchy Nut
+Clusters cereal
+Puffins cereal
+Peanut butter puffs
+Cereal crunch
+Crushed pretzels
+Pretzel pieces
+Crushed cornflakes
+Rice crispies|crisped rice
+Puffed wheat
+Puffed rice cereal
+Popped sorghum
+Popcorn
+Caramel popcorn
+Kettle corn
+Toffee popcorn
+Candied pecans
+Candied almonds
+Praline pecans
+Pralines
+Maple walnuts
+Spiced nuts
+Honey roasted almonds
+Smoked almonds
+Marcona almonds
+Slivered almonds
+Sliced almonds
+Toasted almonds
+Chopped walnuts
+Toasted pecans
+Chopped hazelnuts|filberts
+Roasted peanuts
+Salted peanuts
+Spanish peanuts
+Mixed nuts
+Toasted pine nuts
+Tiger nuts
+Cacao butter
+Pili nuts
+Baru nuts
+Sacha inchi
+Watermelon seeds
+Hemp hearts
+Ground flaxseed|flax meal
+Golden flaxseed
+Basil seeds|sabja
+Psyllium husk
+Sprouted seeds
+Toasted seeds
+Seed mix
+Trail mix with M&Ms
+Chocolate covered almonds
+Chocolate covered raisins|raisinets
+Chocolate covered blueberries
+Chocolate covered cranberries
+Chocolate covered espresso beans
+Yogurt covered raisins
+Yogurt chips
+Carob covered raisins
+Gummy bears
+Gummy worms
+Swedish Fish
+Jelly beans
+Skittles
+Mini M&Ms
+Reese's Cups|peanut butter cups
+Peanut butter cup pieces
+Snickers
+Twix
+Milky Way
+Butterfinger
+Crunch bar
+Rolo
+Hershey's Kisses
+Kisses
+Smarties
+Maltesers
+Malt balls|whoppers
+Mini Oreos
+Golden Oreos
+Chips Ahoy
+Nilla wafers|vanilla wafers
+Teddy Grahams honey
+Goldfish crackers
+Pop-Tarts
+Toaster pastry crumbles
+Waffle pieces
+Pancake bites
+Churro bits
+Cinnamon roll pieces
+Donut crumbles
+Cheerio clusters
+Mochi bits
+Boba pearls|tapioca pearls
+Jelly cubes
+Grass jelly
+Nata de coco
+Aloe vera cubes
+Red bean paste|anko
+Sweet red beans
+Bacon bits
+Nutritional yeast
+Paprika
+Smoked paprika
+Garam masala
+Chili flakes|red pepper flakes
+Cayenne
+Chili powder
+Tajin
+Chamoy
+Lime
+Lemon
+Grapefruit segments
+Orange segments
+Satsuma
+Cara cara orange
+Navel orange
+Yuzu
+Key lime
+Finger lime
+Pomelo
+Ugli fruit
+Tangelo
+Minneola
+Cherimoya custard apple|custard apple
+Sugar apple
+Soursop
+Rambutan
+Longan
+Mangosteen
+Durian
+Salak|snake fruit
+Feijoa
+Tamarillo
+Kiwano|horned melon
+Pepino melon
+Physalis|cape gooseberry
+Ground cherry
+Loquat
+Jujube
+Medlar
+Sapodilla
+Mamey|mamey sapote
+Black sapote
+White sapote
+Canistel
+Ackee
+Breadfruit
+Jabuticaba
+Acerola
+Camu camu
+Pitanga|surinam cherry
+Cupuacu
+Baobab
+Baobab powder
+Sea buckthorn
+Aronia berries|chokeberry
+Chokecherry
+Serviceberry|saskatoon berries
+Salmonberry
+Thimbleberry
+Cloudberry
+Wineberry
+Dewberry
+Tayberry
+Loganberry
+Olallieberry
+Youngberry
+Bilberry
+Whortleberry
+Cranberry sauce
+Sour cherries
+Morello cherries
+Black cherries
+Amarena cherries
+Cocktail cherries
+Luxardo cherries
+Candied cherries
+Glace cherries
+Candied orange peel
+Candied fruit
+Mixed peel
+Fruitcake pieces
+Cotton candy grapes
+Black grapes
+Muscat grapes
+Raisins soaked
+Rum raisins
+Prunes stewed
+Dried plums
+Dried peaches
+Dried pears
+Dried kiwi
+Dried papaya
+Dried cantaloupe
+Banana chips crunchy
+Apple chips
+Coconut flakes toasted
+Mango chunks
+Pineapple chunks
+Crushed pineapple
+Fruit cocktail
+Canned pears
+Canned mandarins
+Canned cherries
+Cherry pie filling
+Blueberry pie filling
+Lemon pie filling
+Pumpkin pie filling
+Pecan pie filling
+Key lime pie filling
+Dulce de leche
+Cajeta
+Butterscotch sauce
+Caramel sauce
+Salted caramel
+Date caramel
+Toffee sauce
+Sticky toffee sauce
+Fudge sauce
+Raspberry coulis
+Strawberry sauce
+Mango coulis
+Passion fruit curd
+Lime curd
+Orange curd
+Grapefruit curd
+Berry jam
+Rose petal jam
+Rose petals
+Lavender
+Lavender honey
+Edible flowers
+Matcha powder
+Hojicha
+Chai concentrate
+Cocoa butter
+Cacao paste
+Chocolate ganache
+Chocolate curls
+Chocolate drizzle
+Chocolate hazelnut
+Chocolate peanut butter
+Chocolate almond butter
+Nutella and banana
+PB and J
+Peanut butter and banana
+Apple and cinnamon
+Banana and honey
+Berries and cream
+Strawberries and cream
+Peaches and cream
+Maple and brown sugar
+Cinnamon roll icing
+Cream cheese frosting
+Buttercream
+Frosting
+Icing
+Glaze
+Sprinkles rainbow|rainbow sprinkles
+Chocolate sprinkles|jimmies
+Hagelslag
+Nonpareils
+Sanding sugar
+Pearl sugar
+Edible gold
+Marshmallow creme
+Marshmallow cream
+Fluff
+S'mores
+Incan berries
+Mulberries white
+Barberries
+Zereshk
+Elderberry syrup
+Rosehip
+Hawthorn berries
+Schisandra berries
+Juniper berries
+Lingonberries
+Cranberries fresh
+Dates chopped
+Figs fresh
+Fig preserves
+Pomegranate molasses
+Pomegranate arils
+Persimmon slices
+Fuyu persimmon
+Hachiya persimmon
+Kiwi berries
+Gold kiwi
+Plantain
+Fried plantains
+Plantain chips
+Avocado slices
+Cucumber slices
+Pumpkin butter
+Pear butter
+Plum butter
+Cashew cream
+Almond cream
+Oat cream
+Soy yogurt
+Almond yogurt
+Oat yogurt
+Probiotic powder
+Fiber powder
+Benefiber
+Metamucil
+Inulin
+Oat fiber
+Wheat germ toasted
+Brewers yeast
+Lecithin
+Bee bread
+Royal jelly
+Propolis
+Mushroom powder
+Reishi
+Lion's mane
+Chaga
+Cordyceps
+Cocoa butter chips
+Puffed millet
+Puffed buckwheat
+Crispy rice
+Rice puffs
+Corn puffs
+Kamut puffs
+Sorghum
+Fonio
+Spelt flakes
+Rye flakes
+Barley flakes
+Quinoa flakes
+Toasted oats
+Oat clusters
+Chia pudding
+Peanut butter swirl
+Jam swirl
+Banana slices with honey
+Candied bacon
+Maple bacon
+Halva
+Halvah
+Nougat
+Turkish delight
+Baklava pieces
+Pistachio cream
+Kunafa
+Brittle
+Peanut brittle
+Almond brittle
+Sesame brittle
+Chikki
+Ghee roasted nuts
+Cashew nuts
+Pine nuts roasted
+Cardamom pods
+Saffron threads
+Rose syrup
+Gulkand
+Kesar
+Dry fruits
+Kaju
+Badam
+Kishmish
+Akhrot
+Anjeer
+Khajur
+Makhana|fox nuts|lotus seeds
+Lotus seed paste
+Ube
+Ube halaya|ube jam
+Pandan
+Kaya
+Coconut jam
+Macapuno
+Jackfruit chips
+Dried jackfruit
+Sweetened condensed milk|condensed milk sweetened
+Milk powder
+Powdered milk
+Coffee whitener
+Cereal milk
+Peppermint
+Peppermint bark
+Crushed candy canes
+Mint chocolate chips
+Andes mints
+Thin mints
+Girl Scout cookies
+Samoas
+Tagalongs
+Thin Mint crumbs
+Lemon cookies
+Fig Newtons
+Animal cracker crumbs
+Pirouline
+Wafer rolls
+Rolled wafers
+Ice cream cone pieces
+Waffle cone pieces
+Sugar cone
+Fruit leather
+Fruit roll-ups
+Fruit snacks
+Gummies
+Craisins orange
+Craisins cherry

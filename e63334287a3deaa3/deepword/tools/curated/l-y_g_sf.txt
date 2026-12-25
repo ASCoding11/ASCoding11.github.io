@@ -35,6 +35,28 @@ Muir Woods
 Embarcadero
 Ocean Beach
 --- 30
+SFMOMA
+de Young Museum
+North Beach
+Baker Beach
+Angel Island
+Dolores Park
+Sausalito
+Japantown
+San Francisco Zoo
+Legion of Honor
+Lands End
+Crissy Field
+Sea Lions at Pier 39
+City Hall
+Russian Hill
+Candlestick Park
+Treasure Island
+Alamo Square
+Marina District
+Market Street
+Conservatory of Flowers
+Tenderloin
 
 [gem]
 Sutro Baths
@@ -44,3 +66,275 @@ Mission Dolores
 Seward Street Slides
 16th Avenue Tiled Steps
 Japanese Tea Garden
+
+[add]
+Pier 33
+Pier 45
+Pier 7
+Boudin Bakery|boudin
+Ripley's Believe It or Not San Francisco
+Madame Tussauds San Francisco|madame tussauds
+Cartoon Art Museum
+San Francisco Maritime Museum|maritime museum
+SS Jeremiah O'Brien|jeremiah obrien
+Balclutha
+Vermont Street
+Filbert Steps
+Greenwich Steps
+Lyon Street Steps
+Hidden Garden Steps
+Vallejo Street Steps
+Ina Coolbrith Park
+Huntington Park
+Powell and Market cable car turnaround|cable car turnaround
+Hallidie Plaza
+Westfield San Francisco Centre|westfield mall|westfield
+Maiden Lane
+Ferry Plaza Farmers Market
+Rincon Center
+Salesforce Park
+Salesforce Transit Center
+Mission Bay
+Dogpatch
+Bayview
+Hunters Point
+India Basin
+Heron's Head Park
+Pier 70
+Hayes Valley
+Patricia's Green
+Lower Haight
+Cole Valley
+Inner Sunset
+Outer Sunset
+Richmond District
+Inner Richmond
+Outer Richmond
+Sea Cliff
+Presidio Heights
+Pacific Heights
+Cow Hollow
+Lower Pacific Heights
+Western Addition
+Tenderloin
+Polk Gulch
+Civic Center
+Financial District
+Jackson Square
+Barbary Coast Trail
+Rincon Hill
+South Beach
+Excelsior
+Glen Park
+Noe Valley
+Diamond Heights
+West Portal
+Forest Hill
+St. Francis Wood
+Ingleside
+Visitacion Valley
+Parkmerced
+Stonestown Galleria
+Lake Merced
+Fort Funston
+Olympic Club
+Harding Park
+Presidio Golf Course
+Lincoln Park Golf Course
+Camera Obscura
+Seal Rocks
+Mile Rock Beach
+Eagle's Point
+Lands End Labyrinth
+Battery Chamberlin
+Batteries to Bluffs Trail
+Marshall's Beach
+Presidio Officers' Club
+Letterman Digital Arts Center
+Goldsworthy Spire
+Wood Line
+Inspiration Point
+Lovers' Lane
+El Polin Spring
+Golden Gate Yacht Club
+St. Francis Yacht Club
+Chestnut Street
+Off the Grid
+Music Concourse
+Spreckels Temple of Music|bandshell
+Hippie Hill
+Shakespeare Garden
+Golden Gate Park Rose Garden|rose garden
+Dutch Windmill|murphy windmill
+Queen Wilhelmina Tulip Garden
+Strawberry Hill
+Huntington Falls
+Spreckels Lake
+Lloyd Lake
+Portals of the Past
+Beach Chalet
+Golden Gate Park Carousel
+Koret Children's Quarter
+National AIDS Memorial Grove|aids memorial grove
+Golden Gate Angler's Lodge
+SkyStar Wheel
+Hamon Observation Tower
+Morrison Planetarium
+Osher Rainforest
+Valencia Street
+24th Street
+Precita Eyes Murals
+Women's Building
+Tartine Bakery
+La Taqueria
+Bi-Rite Creamery
+Roxie Theater
+Alamo Drafthouse New Mission
+826 Valencia
+GLBT Historical Society Museum
+Rainbow Honor Walk
+Amoeba Music
+Grateful Dead House
+Red Victorian
+Peace Pagoda
+Japan Center
+Kinokuniya
+Golden Gate Fortune Cookie Factory
+Tin How Temple
+Waverly Place
+Chinese Historical Society of America
+Ross Alley
+Stockton Street
+Vesuvio Cafe
+Caffe Trieste
+Tosca Cafe
+Molinari Delicatessen
+Moscone Center
+Metreon
+Museum of the African Diaspora
+LeRoy King Carousel
+Golden Gate Bridge Welcome Center
+Vista Point
+Great American Music Hall
+The Masonic
+Regency Ballroom
+Bimbo's 365 Club
+SFJAZZ Center
+Herbst Theatre
+Wells Fargo History Museum
+Society of California Pioneers
+Museum of Ice Cream
+Tenderloin Museum
+Museum of Craft and Design
+Presidio Visitor Center
+Yerba Buena Island
+Farallon Islands
+Historic streetcars|f line
+BART
+Muni
+Golden Gate Ferry
+Powell-Hyde cable car|powell hyde line
+California Street cable car
+Anchor Brewing
+Swan Oyster Depot
+House of Prime Rib
+Tadich Grill
+Zuni Cafe
+Buena Vista Cafe
+Mitchell's Ice Cream
+Swensen's Ice Cream
+Golden Boy Pizza
+House of Nanking
+Hog Island Oyster Company
+Lone Mountain
+Jefferson Square Park
+Mission Creek Park
+Rincon Park
+Interior Greenbelt
+Cathedral of Saint Mary of the Assumption|st marys cathedral
+Old St. Mary's Cathedral
+Temple Emanu-El
+Holy Virgin Cathedral
+Millennium Tower
+Hallidie Building
+Hearst Building
+Chronicle Building
+Top of the Mark
+San Francisco Public Library|main library
+Columbus Tower|sentinel building
+Market Street
+Columbus Avenue
+Polk Street
+Hayes Street
+Divisadero Street
+Irving Street
+Clement Street
+Geary Boulevard
+Van Ness Avenue
+19th Avenue
+Sunset Boulevard
+Macy's Union Square
+Gump's
+Green Apple Books
+Hyde Street
+Powell Street
+Lands End Lookout
+Golden Gate National Recreation Area
+Presidio Main Post
+San Francisco Bay|sf bay
+Full House house|the full house house|the tanner house
+Mrs. Doubtfire house|mrs doubtfire house|the doubtfire house
+Twitter building|twitter hq|twitter headquarters
+Baker Beach|barker beach
+Presidio|presidio of san francisco
+Asian Art Museum|asian art museum of san francisco
+Fort Point|fort point national historic site
+Alcatraz|alcatraz main cellhouse
+Lombard Street|lombard st|crooked street|the crooked street|crookedest street
+Sea Lions at Pier 39|sea lions|the sea lions
+Ghirardelli Square|ghirardelli|ghiradelli|giradelli square
+Transamerica Pyramid|transamerica|transamerica building|the pyramid
+Salesforce Tower|salesforce
+Cable Cars|trolley|trolleys|trolley cars|street cars
+Oracle Park|att park|giants stadium|giants ballpark
+Chase Center|warriors stadium|warriors arena
+Dolores Park|delores park
+Fisherman's Wharf|the wharf
+San Francisco Zoo|the zoo
+SFMOMA|moma|museum of modern art
+Japanese Tea Garden|tea garden
+San Francisco Botanical Garden|botanical gardens
+Bay Bridge|oakland bay bridge|san francisco oakland bay bridge
+Crissy Field|chrissy field
+Candlestick Park|candlestick
+Aquarium of the Bay|aquarium
+Golden Gate Bridge|golden bridge|gg bridge
+Alcatraz|alkatras
+Lombard Street|lumbard st|curvy street|zig zag street|windy street|lombard|winding street
+Pier 39|pier thirty nine
+Chinatown|chinese town
+Bay Bridge|bay area bridge
+Oracle Park|oracle field|oracle stadium|giants park|oracle arena park
+Painted Ladies|painted lady houses|painted houses
+Ghirardelli Square|giradelli|ghiardelli|gerardelli|girardelli|jiradelli square|ghirardeli|ghirardelli chocolate
+Transamerica Pyramid|trans america building|pyramid building|trans american building|transamerica tower
+Union Square|union sq
+Palace of Fine Arts|fine arts palace|palace of arts|palace of the arts
+Coit Tower|quoit tower|koit tower
+Haight-Ashbury|hate ashbury|height and ashbury|haight and ashbury|hate street
+Ferry Building|ferry terminal|ferry plaza
+Twin Peaks|twin peek
+Chase Center|chase arena|chase stadium
+California Academy of Sciences|science museum|california science academy|cal academy of sciences
+Cable Cars|cabel car|cabelcar|cable car ride
+Salesforce Tower|sales force|salesforce building|sales force building
+Castro|castro district|kastro
+Nob Hill|knob hill|knobhill
+Muir Woods|muir forest|muir redwoods
+
+[drop]
+barker beach
+presidio of san francisco
+asian art museum of san francisco
+alcatraz main cellhouse
+lydia

@@ -35,6 +35,7 @@ lunges
 hula hooping
 mowing the lawn
 --- 30
+Housework
 
 [gem]
 raking leaves
@@ -42,3 +43,17 @@ shoveling snow
 tai chi
 geocaching
 litter picking
+
+[drop]
+ten ball
+
+[add]
+Housework|Chores|household chores
+Treadmill
+Playing with the kids|Playing with kids
+Joe Wicks workout|Joe Wicks
+biking|bike ride
+push-ups|press ups
+workout video|home workout|youtube workout
+weightlifting|weights
+vacuuming|hoovering|hoover

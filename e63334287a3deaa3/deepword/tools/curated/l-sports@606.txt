@@ -28,22 +28,17 @@ slalom
 pelota
 hammer
 sprint
-gaming
 boccia
 motogp
 enduro
-hurdle
-tenpin
---- 30
 rugger
 luging
 inline
+--- 30
 bungee
 sevens
-
-[lure]
-
-[deep]
+kungfu
+gokart
 
 [gem]
 shinty
@@ -55,6 +50,14 @@ shinny
 roping
 aikido
 
-[add]
-
 [drop]
+croquet
+padel
+parkour
+ultimate frisbee
+billiards
+bowling
+esports
+kabaddi
+hurdles
+relay

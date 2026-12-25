@@ -1096,7 +1096,6 @@ Panning
 Pull taffy
 Boil to soft ball|soft ball
 Boil to hard crack|hard crack
-Thread stage
 Beat fudge
 Barrel age
 Fortify
@@ -1395,7 +1394,6 @@ Debone a chicken|bone a chicken
 Bone a fish
 Bone a leg of lamb
 Butterfly a leg of lamb
-Roll a joint
 Tie a roast|tie a joint
 Stuff a chicken|stuff a turkey|stuff a bird
 Stuff peppers

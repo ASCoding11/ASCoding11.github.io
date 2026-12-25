@@ -86,12 +86,13 @@ megamind 2
 kubo and the two strings
 pokemon the first movie
 one piece film red
+Despicable Me Two
+Cars Two
+Cars Three
 
 [lure]
 # The classic with a number that people are pleased to think of (101 Dalmatians is ranked by the list).
 snow white and the 7 dwarfs
-
-[deep]
 
 [gem]
 # A rag doll called 9, Disney's concert sequel, Timon and Pumbaa's half-film, Shinkai's cherry blossoms, a planet of
@@ -120,5 +121,95 @@ no game no life zero
 # "First" is a counting word too: lenient, and a nice find.
 pokemon the first movie
 the first slam dunk
+tales of vesperia the first strike
+dragon ball z broly second coming
+kaguya sama love is war the first kiss that never ends
+codename kids next door operation zero
+seven days war
+secret of the third planet
+seventh brother
+sofia the first once upon a princess
+to me the one who loved you
+three robbers
+detective conan zero the enforcer
+batman vs two face
+justice league vs the fatal five
+green lantern first flight
+recess christmas miracle on third street
+hercules zero to hero
+yogis first christmas
+elcano and magellan the first voyage around the world
+fearless four
+yobi the five tailed fox
+red shoes and the seven dwarfs
+one piece baron omatsuri and the secret island
+one piece the movie
+one piece clockwork island adventure
+one piece dead end adventure
+one piece the cursed holy sword
+one piece episode of alabasta
+one piece episode of chopper plus
+first squad
+detective conan the million dollar pentagram
+detective conan one eyed flashback
+little prince and the eight headed dragon
+lino an adventure of nine lives
+Kung Fu Panda Secrets of the Furious Five
+Captain Underpants The First Epic Movie
+Macross Zero
+Detective Conan The Eleventh Striker
+Three Heroes and the Princess of Egypt
+Three Heroes and the Sea King
+Three Heroes Knights Move
+Three Heroes and the Horse on the Throne
+Snow White and the Seven Dwarfs
+One Hundred and One Dalmatians
+Eight Crazy Nights
+Frozen II
+Big Hero Six
+Happy Feet Two
+Transformers One
+The Three Caballeros
+The Three Musketeers
+Two by Two
+Nine
+The Seven Deadly Sins the Movie: Prisoners of the Sky
+Jujutsu Kaisen Zero
+The Twelve Tasks of Asterix
+Barbie in the Twelve Dancing Princesses|the twelve dancing princesses|twelve dancing princesses
+Five Centimeters per Second
+Apollo Ten and a Half
+Planet Fifty One|planet fifty-one
+One Piece
+Tarzan II
+Bambi II
+Mulan II
+Lady and the Tramp II
+Toy Story Two
+Toy Story Three
+Toy Story Four
+Toy Story Five
+Shrek Two
+Inside Out Two
+Moana Two
+Zootopia Two
+Despicable Me Two
+Despicable Me Three
+Despicable Me Four
+Kung Fu Panda Two
+Kung Fu Panda Three
+Kung Fu Panda Four
+Cars Two
+Cars Three
+Incredibles Two
+How to Train Your Dragon Two
+Sing Two
+Minions Two
 
 [drop]
+shrek
+toy story
+trolls
+sing
+tangled before ever after
+tinker bell

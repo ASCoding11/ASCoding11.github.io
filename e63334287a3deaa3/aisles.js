@@ -47,15 +47,201 @@
   var PATH = 'rooms/xj-all/players', BAN_PATH = 'rooms/xj-ban/players';
   var MAX = 6, INV_TTL = 7 * 86400000, NAME_MAX = 24, NODE_MAX = 20000, L_MAX = 6, KX_MAX = 30, AD_MAX = 10;
   var K_RE = /^[0-9a-z]{8}$/, CODE_RE = /^[a-hjkmnp-z2-9]{8}$/, TAG_RE = /^[A-Z0-9]{2,4}$/, HEX16 = /^[0-9a-f]{16}$/;
-  // The Aisle colours: [background, text]. Only an index is stored, so nothing anyone writes becomes a style.
-  var COLS = [['#1F3A5F', '#FFFFFF', 'Navy'], ['#1D6A4B', '#FFFFFF', 'Forest'], ['#B42318', '#FFFFFF', 'Red'], ['#B4501F', '#FFFFFF', 'Orange'],
-    ['#8A5A00', '#FFFFFF', 'Gold'], ['#1E7676', '#FFFFFF', 'Teal'], ['#5B3A99', '#FFFFFF', 'Purple'], ['#8E2F84', '#FFFFFF', 'Magenta'],
-    ['#2F6FB0', '#FFFFFF', 'Sky'], ['#4F5E22', '#FFFFFF', 'Olive'], ['#4A5751', '#FFFFFF', 'Slate'], ['#16201B', '#FFFFFF', 'Black']];
+  // The Aisle colours: [background, text, name, name in Spanish]. Only an index is stored, so nothing anyone writes becomes a style.
+  var COLS = [['#1F3A5F', '#FFFFFF', 'Navy', 'Azul marino'], ['#1D6A4B', '#FFFFFF', 'Forest', 'Verde bosque'], ['#B42318', '#FFFFFF', 'Red', 'Rojo'], ['#B4501F', '#FFFFFF', 'Orange', 'Naranja'],
+    ['#8A5A00', '#FFFFFF', 'Gold', 'Dorado'], ['#1E7676', '#FFFFFF', 'Teal', 'Verde azulado'], ['#5B3A99', '#FFFFFF', 'Purple', 'Violeta'], ['#8E2F84', '#FFFFFF', 'Magenta', 'Magenta'],
+    ['#2F6FB0', '#FFFFFF', 'Sky', 'Celeste'], ['#4F5E22', '#FFFFFF', 'Olive', 'Oliva'], ['#4A5751', '#FFFFFF', 'Slate', 'Pizarra'], ['#16201B', '#FFFFFF', 'Black', 'Negro']];
   // Emblems an Aisle can put in its tag, before the letters. Like the colours only an index is stored. Add new ones at
-  // the end (never reorder or remove: the index is what's saved). [symbol, name]; 0 is none.
-  var EMB = [['', 'None'], ['✈', 'Plane'], ['★', 'Star'], ['⚡', 'Bolt'], ['♛', 'Crown'], ['♥', 'Heart'], ['☀', 'Sun'], ['☾', 'Moon'],
-    ['❄', 'Snowflake'], ['⚓', 'Anchor'], ['♞', 'Knight'], ['☘', 'Clover'], ['✦', 'Spark'], ['◆', 'Diamond'], ['☂', 'Umbrella'], ['♪', 'Note']];
+  // the end (never reorder or remove: the index is what's saved). [symbol, name, name in Spanish]; 0 is none.
+  var EMB = [['', 'None', 'Ninguno'], ['✈', 'Plane', 'Avión'], ['★', 'Star', 'Estrella'], ['⚡', 'Bolt', 'Rayo'], ['♛', 'Crown', 'Corona'], ['♥', 'Heart', 'Corazón'], ['☀', 'Sun', 'Sol'], ['☾', 'Moon', 'Luna'],
+    ['❄', 'Snowflake', 'Copo de nieve'], ['⚓', 'Anchor', 'Ancla'], ['♞', 'Knight', 'Caballo'], ['☘', 'Clover', 'Trébol'], ['✦', 'Spark', 'Destello'], ['◆', 'Diamond', 'Diamante'], ['☂', 'Umbrella', 'Paraguas'], ['♪', 'Note', 'Nota']];
   var MOTTO_MAX = 48;
+
+  // ---------------- Spanish ----------------
+  // Every line of this file a player can read, for lang.js (Settings, Language). lang.js matches one piece of text at a
+  // time, whole, so new text needs its own line here. The admin page's table stays in English.
+  // "Yours" is written where it is used, because the school boards say it differently (la tuya).
+  (function es(n) {
+    if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
+    var L = {
+      // Boards
+      'Sort: Total': 'Orden: Total',
+      'Sort: Average': 'Orden: Promedio',
+      'Leading this week': 'Va ganando esta semana',
+      'Total {n} · {r} rated': 'Total {n} · {r} con Elo',
+      'Average {n} · {r} rated': 'Promedio {n} · {r} con Elo',
+      '{n} mi all time': '{n} mi en total',
+      'Average {n} mi a member': 'Promedio {n} mi por miembro',
+      '· {n} seat': '· {n} asiento',
+      '· {n} seats': '· {n} asientos',
+      'Open the Aisle {x}': 'Abrir el Aisle {x}',
+      'Loading the leaderboards…': 'Cargando las tablas de posiciones…',
+      'Aisle Miles: every member’s all-time miles (the number behind their tier badge) added up. Average = Total ÷ members.': 'Millas de Aisles: la suma de las millas históricas de cada miembro (el número detrás de su insignia de nivel). Promedio = Total ÷ miembros.',
+      'No Aisles yet. Open Aisles in the Online panel to start one.': 'Todavía no hay Aisles. Abrí Aisles en el panel En línea para crear uno.',
+      'No Aisle has flown any miles this week yet.': 'Ningún Aisle voló millas esta semana todavía.',
+      'No Aisle has a rated member yet.': 'Ningún Aisle tiene un miembro con Elo todavía.',
+      'No Aisle has any miles yet.': 'Ningún Aisle tiene millas todavía.',
+      '{n} Aisle. Yours is #{r}.': '{n} Aisle. El tuyo es el #{r}.',
+      '{n} Aisles. Yours is #{r}.': '{n} Aisles. El tuyo es el #{r}.',
+      '{n} Aisle. Yours isn’t on this board yet.': '{n} Aisle. El tuyo todavía no está en esta tabla.',
+      '{n} Aisles. Yours isn’t on this board yet.': '{n} Aisles. El tuyo todavía no está en esta tabla.',
+      // Messages when something can’t be done
+      'You’re in {x}.': 'Estás en {x}.',
+      'The Aisles need the Party panel, which didn’t load.': 'Los Aisles necesitan el panel Grupo, que no se cargó.',
+      'Your Aisle was disbanded.': 'Tu Aisle se disolvió.',
+      'Your Aisle is gone.': 'Tu Aisle ya no existe.',
+      'You were removed from {x}.': 'Te sacaron de {x}.',
+      'Give your Aisle a name of at least 3 characters.': 'Ponele a tu Aisle un nombre de al menos 3 caracteres.',
+      'The tag is 2 to 4 letters or digits.': 'La etiqueta lleva de 2 a 4 letras o números.',
+      'Please pick another name for your Aisle.': 'Elegí otro nombre para tu Aisle.',
+      'Please pick another tag.': 'Elegí otra etiqueta.',
+      'Please pick another motto.': 'Elegí otro lema.',
+      'You’re already in an Aisle. Leave it first.': 'Ya estás en un Aisle. Salí de ese primero.',
+      'You’ve started too many Aisles.': 'Ya creaste demasiados Aisles.',
+      'Only the leader can invite.': 'Solo el líder puede invitar.',
+      'Pick someone else.': 'Elegí a otra persona.',
+      'They’re already in your Aisle.': 'Ya está en tu Aisle.',
+      'Your Aisle is full ({n} seats, invites included).': 'Tu Aisle está lleno ({n} asientos, con las invitaciones).',
+      'Only the leader can change the Aisle.': 'Solo el líder puede cambiar el Aisle.',
+      'Nothing has changed yet.': 'Todavía no cambiaste nada.',
+      'That invite has gone.': 'Esa invitación ya no existe.',
+      'You lead {x}. Hand it to someone else before you join another Aisle.': 'Sos líder de {x}. Pasáselo a otra persona antes de entrar a otro Aisle.',
+      'That Aisle is full.': 'Ese Aisle está lleno.',
+      'Aisle {x} is full.': 'El Aisle {x} está lleno.',
+      'That isn’t an Aisle invite code. It’s 16 letters and digits, or the whole link.': 'Ese no es un código de invitación de Aisle. Son 16 letras y números, o el enlace completo.',
+      'No Aisle has that code. It may have been disbanded.': 'Ningún Aisle tiene ese código. Quizás se disolvió.',
+      'You were removed from {x}, so its code doesn’t work for you. Ask the leader for an invite.': 'Te sacaron de {x}, así que su código no te sirve. Pedile una invitación al líder.',
+      'Hand the Aisle to someone else first, or disband it.': 'Primero pasale el Aisle a otra persona, o disolvelo.',
+      'That didn’t work. Try again.': 'No funcionó. Probá de nuevo.',
+      'Couldn’t reach the game database.': 'No se pudo conectar con la base de datos del juego.',
+      // An Aisle’s window
+      '{x} (you)': '{x} (vos)',
+      'Elo {n} (avg of {g})': 'Elo {n} (promedio de {g})',
+      'Make leader': 'Hacer líder',
+      'Tap again: make leader': 'Tocá otra vez: hacer líder',
+      'You handed the Aisle to {x}.': 'Le pasaste el Aisle a {x}.',
+      'Remove': 'Sacar',
+      'Tap again: remove': 'Tocá otra vez: sacar',
+      'Remove {x} from the Aisle': 'Sacar a {x} del Aisle',
+      'Removed {x}.': 'Sacaste a {x}.',
+      'Average {n} a member': 'Promedio {n} por miembro',
+      'Average {n} a member · #{r} of {t} Aisles': 'Promedio {n} por miembro · #{r} de {t} Aisles',
+      'Average {n} ({r} rated)': 'Promedio {n} ({r} con Elo)',
+      'Average {n} ({r} rated) · #{p} of {t} Aisles': 'Promedio {n} ({r} con Elo) · #{p} de {t} Aisles',
+      'This week (weekly contest)': 'Esta semana (competencia semanal)',
+      'Loading miles and Elo from the Leaderboards…': 'Cargando millas y Elo de las Tablas de posiciones…',
+      'Members': 'Miembros',
+      'Invite people': 'Invitar gente',
+      'Tap someone in the Online panel and press Invite to Aisle, or send this link or code. Someone who uses the code is let in by your browser the next time you have the Back Room open.': 'Tocá a alguien en el panel En línea y apretá Invitar al Aisle, o mandá este enlace o código. A quien use el código lo deja entrar tu navegador la próxima vez que tengas abierto The Back Room.',
+      'New code': 'Código nuevo',
+      'Tap again: old code stops working': 'Tocá otra vez: el código viejo deja de servir',
+      'Invite link copied.': 'Enlace de invitación copiado.',
+      'Copy the link above by hand.': 'Copiá a mano el enlace de arriba.',
+      'New invite code made. The old one no longer works.': 'Código de invitación nuevo listo. El viejo ya no sirve.',
+      'Code: {x}': 'Código: {x}',
+      'Make an invite link': 'Crear un enlace de invitación',
+      'Invite link ready.': 'Enlace de invitación listo.',
+      'This browser doesn’t have the Aisle’s current code (it stays with the browser that made it).': 'Este navegador no tiene el código actual del Aisle (queda en el navegador que lo creó).',
+      'Invited:': 'Invitados:',
+      'Cancel the invite to {x}': 'Cancelar la invitación a {x}',
+      'Invite cancelled.': 'Invitación cancelada.',
+      '{n} person is waiting with an invite code this browser can’t check (an older code).': '{n} persona espera con un código de invitación que este navegador no puede revisar (un código viejo).',
+      '{n} people are waiting with an invite code this browser can’t check (an older code).': '{n} personas esperan con un código de invitación que este navegador no puede revisar (un código viejo).',
+      'Disband': 'Disolver',
+      'Tap again to disband': 'Tocá otra vez para disolver',
+      'The Aisle was disbanded.': 'El Aisle se disolvió.',
+      'To leave, make someone else leader first.': 'Para salir, primero hacé líder a otra persona.',
+      'Tap again: leave and disband': 'Tocá otra vez: salir y disolver',
+      'You left, and the empty Aisle was disbanded.': 'Saliste, y el Aisle vacío se disolvió.',
+      'Leave Aisle': 'Salir del Aisle',
+      'Tap again to leave': 'Tocá otra vez para salir',
+      'You left the Aisle.': 'Saliste del Aisle.',
+      'Aisles are invite only: ask {x} for an invite or the code.': 'A los Aisles se entra solo con invitación: pedile a {x} una invitación o el código.',
+      // Invites
+      '{x} invited you to': '{x} te invitó a',
+      '{x} ({n} seat).': '{x} ({n} asiento).',
+      '{x} ({n} seats).': '{x} ({n} asientos).',
+      'Accept': 'Aceptar',
+      'Decline': 'Rechazar',
+      'Look first': 'Mirar primero',
+      'Welcome aboard {x}.': 'Te damos la bienvenida a bordo de {x}.',
+      'Invite declined.': 'Invitación rechazada.',
+      '{x} invited you to their Aisle': '{x} te invitó a su Aisle',
+      'View': 'Ver',
+      'Later': 'Después',
+      'In your Aisle': 'En tu Aisle',
+      'Aisle invite sent': 'Invitación al Aisle enviada',
+      'Invite to Aisle': 'Invitar al Aisle',
+      'Couldn’t invite': 'No se pudo invitar',
+      'You have an invite code for {x}. Press Join to use it.': 'Tenés un código de invitación para {x}. Apretá Unirse para usarlo.',
+      'That invite’s Aisle has gone.': 'El Aisle de esa invitación ya no existe.',
+      // Name and look
+      'Name (3–{n})': 'Nombre (3–{n})',
+      'Tag (2–4)': 'Etiqueta (2–4)',
+      'Motto (optional, up to {n})': 'Lema (opcional, hasta {n})',
+      'Window Seat Society': 'Sociedad de la Ventanilla',
+      'Always by the window': 'Siempre junto a la ventanilla',
+      'Colour': 'Color',
+      'Emblem': 'Emblema',
+      'Tag preview': 'Vista previa de la etiqueta',
+      'Name and look': 'Nombre y aspecto',
+      'Customize': 'Personalizar',
+      'Rename your Aisle, or change its tag, colour, emblem and motto. Everyone sees the change straight away.': 'Cambiale el nombre a tu Aisle, o la etiqueta, el color, el emblema y el lema. Todos ven el cambio enseguida.',
+      'Customize your Aisle': 'Personalizá tu Aisle',
+      'Save changes': 'Guardar cambios',
+      'Saved. Your Aisle has its new look.': 'Guardado. Tu Aisle ya tiene su nuevo aspecto.',
+      // Start or join one
+      'An Aisle is a crew of up to {n} seats. Its tag shows by every member’s name, and Aisles rank by miles and Elo on the Leaderboards. One Aisle at a time, invite only.': 'Un Aisle es un equipo de hasta {n} asientos. Su etiqueta se ve junto al nombre de cada miembro, y los Aisles compiten por millas y Elo en las Tablas de posiciones. Un Aisle a la vez, solo con invitación.',
+      'Leave it for good': 'Salir para siempre',
+      'Tap again: leave it': 'Tocá otra vez: salir',
+      'Your Aisle was removed by the Captains, so its tag and boards are hidden. If they put it back, you’re still in it. You can also start or join another Aisle.': 'Los Capitanes quitaron tu Aisle, así que su etiqueta y sus tablas están ocultas. Si lo reponen, seguís adentro. También podés crear otro Aisle o entrar a otro.',
+      'Your Aisle, {x}, was removed by the Captains, so its tag and boards are hidden. If they put it back, you’re still in it. You can also start or join another Aisle.': 'Los Capitanes quitaron tu Aisle, {x}, así que su etiqueta y sus tablas están ocultas. Si lo reponen, seguís adentro. También podés crear otro Aisle o entrar a otro.',
+      'You left it.': 'Saliste.',
+      'Waiting to be let into': 'Esperando que te dejen entrar a',
+      '{x}. {n}’s browser lets you in with your code the next time they have the Back Room open.': '{x}. El navegador de {n} te deja entrar con tu código la próxima vez que tenga abierto The Back Room.',
+      'Cancelled.': 'Cancelado.',
+      'Start an Aisle': 'Creá un Aisle',
+      'Create Aisle': 'Crear Aisle',
+      'Your Aisle is ready. Invite people from the Online panel or with the link.': 'Tu Aisle está listo. Invitá gente desde el panel En línea o con el enlace.',
+      'Have an invite code?': '¿Tenés un código de invitación?',
+      'Code or link': 'Código o enlace',
+      'Invite code': 'Código de invitación',
+      'Join': 'Unirse',
+      'Code sent. You’re in once the leader’s browser checks it.': 'Código enviado. Entrás cuando el navegador del líder lo revise.',
+      'That Aisle has gone.': 'Ese Aisle ya no existe.',
+      'Back to my Aisle': 'Volver a mi Aisle',
+      // The row in the Online panel
+      'Aisle · {n} invite': 'Aisle · {n} invitación',
+      'Aisle · {n} invites': 'Aisle · {n} invitaciones',
+      'Your Aisle, {x}': 'Tu Aisle, {x}',
+      'Aisles: start or join one': 'Aisles: creá uno o entrá a uno',
+      'Aisles: start or join one, {n} invites': 'Aisles: creá uno o entrá a uno, {n} invitaciones',
+      'Aisles: start or join one, 1 invite': 'Aisles: creá uno o entrá a uno, 1 invitación'
+    };
+    // The notes above the boards: the same first part with a different ending.
+    var ELO = 'Aisle Elo: each member’s Elo is averaged over the rated games they have played (games they haven’t played don’t count). Total = those member averages added up; Average = Total ÷ members with a rating.';
+    var ELO_ES = 'Elo de Aisles: el Elo de cada miembro es el promedio de los juegos con Elo que jugó (los que no jugó no cuentan). Total = la suma de esos promedios; Promedio = Total ÷ miembros con Elo.';
+    L[ELO + ' Sorted by Average.'] = ELO_ES + ' Ordenado por promedio.';
+    L[ELO + ' Sorted by Total.'] = ELO_ES + ' Ordenado por total.';
+    var WK = 'Weekly contest: the Aisle whose members fly the most miles this week wins it. Miles come from time spent playing since Monday, and each member’s only count from the day they joined the Aisle. A new week starts at midnight on Sunday night.';
+    var WK_ES = 'Competencia semanal: gana el Aisle cuyos miembros vuelen más millas esta semana. Las millas salen del tiempo de juego desde el lunes, y las de cada miembro cuentan solo desde el día en que entró al Aisle. La semana nueva empieza a la medianoche del domingo.';
+    L[WK] = WK_ES;
+    L[WK + ' Last week’s winner: {a} with {m} mi.'] = WK_ES + ' Ganador de la semana pasada: {a} con {m} mi.';
+    L[WK + ' Last week’s winners (a tie): {a} with {m} mi, {b} with {k} mi.'] = WK_ES + ' Ganadores de la semana pasada (empate): {a} con {m} mi, {b} con {k} mi.';
+    L[WK + ' Nobody flew any miles last week.'] = WK_ES + ' Nadie voló millas la semana pasada.';
+    // "3 seats of 6 · led by Ana (you)", and "#2 of 9 · last week 40 mi, the winner".
+    [['', ''], [' (you)', ' (vos)'], [' (taking over)', ' (tomando el mando)'], [' (you) (taking over)', ' (vos) (tomando el mando)']].forEach(function (e) {
+      L['{n} seat of {m} · led by {x}' + e[0]] = '{n} asiento de {m} · líder: {x}' + e[1];
+      L['{n} seats of {m} · led by {x}' + e[0]] = '{n} asientos de {m} · líder: {x}' + e[1];
+    });
+    [['Leading', 'En primer lugar'], ['#{r} of {t}', '#{r} de {t}'], ['No miles yet', 'Sin millas todavía']].forEach(function (e) {
+      L[e[0] + ' · last week {n} mi'] = e[1] + ' · semana pasada {n} mi';
+      L[e[0] + ' · last week {n} mi, the winner'] = e[1] + ' · semana pasada {n} mi, ganador';
+    });
+    window.BackRoomLang.add(L);
+    document.addEventListener('backroom:lang', function () { drawDlg(); });
+  })(0);
+  function inEs() { try { return !!window.BackRoomLang && window.BackRoomLang.get() === 'es'; } catch (e) { return false; } }
 
   // ---------------- Small helpers ----------------
   function num(v) { return typeof v === 'number' && isFinite(v) ? v : NaN; }
@@ -66,7 +252,7 @@
   function ss(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
   function btn(text, cls) { var b = el('button', 'ais-b' + (cls ? ' ' + cls : ''), text); b.type = 'button'; return b; }
-  function fmtN(v) { try { return Math.round(v).toLocaleString('en-US'); } catch (e) { return String(Math.round(v)); } }
+  function fmtN(v) { try { return window.BackRoomLang ? window.BackRoomLang.num(Math.round(v)) : Math.round(v).toLocaleString('en-US'); } catch (e) { return String(Math.round(v)); } }
   function byFilter(v) { return window.NameFilter ? window.NameFilter.clean(v) : v; }
   function strip(s, max) { return String(s == null ? '' : s).replace(/[<>\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim().slice(0, max); }
   function cleanAisleName(s) { return byFilter(strip(s, NAME_MAX)); }
@@ -119,7 +305,7 @@
     };
   }
   function parseAll(val) {
-    var nodes = {}, keys = Object.keys(isObj(val) ? val : {});
+    var nodes = Object.create(null), keys = Object.keys(isObj(val) ? val : {});
     for (var i = 0; i < keys.length && i < 5000; i++) { if (!okUid(keys[i])) continue; var p = parseNode(val[keys[i]]); if (p) nodes[keys[i]] = p; }
     return nodes;
   }
@@ -444,7 +630,7 @@
       li.setAttribute('data-k', A.K); li.tabIndex = 0; li.setAttribute('role', 'button'); li.setAttribute('aria-label', 'Open the Aisle ' + A.nm);
       var who = el('span', 'lbd-who'), nm = el('span', 'lbd-nm', A.nm + ' '), ex = el('span', 'lbd-ex');
       nm.append(el('small', '', '· ' + s.n + (s.n === 1 ? ' seat' : ' seats')));
-      if (A.K === myK) nm.append(el('b', 'lbd-you', 'Yours'));
+      if (A.K === myK) nm.append(el('b', 'lbd-you', inEs() ? 'El tuyo' : 'Yours'));
       if (wkB && s.rank === 1) nm.append(el('b', 'lbd-you', 'Leading this week'));
       ex.append(elo ? (eloSort === 'avg' ? 'Total ' + fmtN(s.elo) : 'Average ' + fmtN(s.eloAvg)) + ' · ' + s.rated + ' rated' : wkB ? fmtN(s.miles) + ' mi all time' : 'Average ' + fmtN(s.milesAvg) + ' mi a member');
       who.append(nm, ex);
@@ -466,7 +652,7 @@
   // ---------------- Writing our own node ----------------
   function myName() {
     var n = cleanName(ls('ol:name') || ls('party:name') || '');
-    if (!n) { var u = window.SiteAccount && SiteAccount.user && SiteAccount.user(); if (u && (u.displayName || u.email)) n = cleanName((u.displayName || u.email).split(/[\s@]/)[0]); }
+    if (!n) { var u = window.SiteAccount && SiteAccount.user && SiteAccount.user(); if (u && u.displayName) n = cleanName(u.displayName.split(/[\s@]/)[0]); }   // never the email
     return n || 'Player';
   }
   function clone(o) { return JSON.parse(JSON.stringify(o == null ? null : o)); }
@@ -655,7 +841,7 @@
     var A = aisles[c.K]; if (!A) throw new Error('No Aisle has that code. It may have been disbanded.');
     if (A.members.indexOf(uid) >= 0) return A;
     if (A.rec.kx[uid]) throw new Error('You were removed from ' + A.nm + ', so its code doesn’t work for you. Ask the leader for an invite.');
-    if (A.members.length + A.inv.length >= MAX) throw new Error(A.nm + ' is full.');
+    if (A.members.length + A.inv.length >= MAX) throw new Error('Aisle ' + A.nm + ' is full.');
     var cur = mine();
     if (cur && cur.K !== c.K) {
       if (isLeader(cur) && cur.members.length > 1) throw new Error('You lead ' + cur.nm + '. Hand it to someone else before you join another Aisle.');
@@ -860,13 +1046,13 @@
     }
     var sw = el('div', 'ais-sw'); sw.setAttribute('role', 'radiogroup'); sw.setAttribute('aria-label', 'Colour');
     COLS.forEach(function (c, i) {
-      var b = el('button'); b.type = 'button'; b.style.background = c[0]; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', c[2]); b.setAttribute('aria-checked', String(st.cl === i));
+      var b = el('button'); b.type = 'button'; b.style.background = c[0]; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', inEs() ? c[3] : c[2]); b.setAttribute('aria-checked', String(st.cl === i));
       b.addEventListener('click', function () { st.cl = i; [].forEach.call(sw.children, function (x, j) { x.setAttribute('aria-checked', String(j === i)); }); paintPrev(); });
       sw.append(b);
     });
     var es = el('div', 'ais-sw ais-em'); es.setAttribute('role', 'radiogroup'); es.setAttribute('aria-label', 'Emblem');
     EMB.forEach(function (e, i) {
-      var b = el('button', '', e[0] || '–'); b.type = 'button'; b.title = e[1]; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', e[1]); b.setAttribute('aria-checked', String((st.em || 0) === i));
+      var b = el('button', '', e[0] || '–'); b.type = 'button'; b.title = inEs() ? e[2] : e[1]; b.setAttribute('role', 'radio'); b.setAttribute('aria-label', b.title); b.setAttribute('aria-checked', String((st.em || 0) === i));
       b.addEventListener('click', function () { st.em = i; [].forEach.call(es.children, function (x, j) { x.setAttribute('aria-checked', String(j === i)); }); paintPrev(); });
       es.append(b);
     });
@@ -962,7 +1148,7 @@
     obtn.setAttribute('data-s', sig); obtn.textContent = '';
     if (A && A.members.indexOf(uid) >= 0) obtn.append(tagEl(A));
     obtn.append('Aisle' + (inv ? ' · ' + inv + ' invite' + (inv === 1 ? '' : 's') : ''));
-    obtn.setAttribute('aria-label', A ? 'Your Aisle, ' + A.nm : 'Aisles: start or join one' + (inv ? ', ' + inv + ' invites' : ''));
+    obtn.setAttribute('aria-label', A ? 'Your Aisle, ' + A.nm : 'Aisles: start or join one' + (inv ? ', ' + inv + ' invite' + (inv === 1 ? '' : 's') : ''));
   }
   var toast = null;
   function toastInvites() {

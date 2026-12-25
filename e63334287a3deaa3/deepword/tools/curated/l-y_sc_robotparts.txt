@@ -45,3 +45,573 @@ capacitor
 gyroscope
 Raspberry Pi
 laser
+
+[add]
+Actuator
+Linear actuator
+Pneumatic cylinder
+Hydraulic cylinder
+Air compressor
+Compressor
+Encoder
+Rotary encoder
+Optical encoder
+Potentiometer
+Rheostat
+Thermistor
+Thermocouple
+Strain gauge
+Load cell
+Pressure sensor
+Barometer
+Humidity sensor
+Gas sensor
+Smoke sensor
+Ultrasonic sensor
+Time-of-flight sensor
+Depth camera
+Stereo camera
+Thermal camera
+Infrared camera
+Image sensor|cmos sensor|ccd sensor
+Gimbal
+Flight controller
+Electronic speed controller|esc
+Motor driver
+H-bridge
+Voltage regulator
+Buck converter
+Boost converter
+DC-DC converter
+Inverter
+Rectifier
+Bridge rectifier
+Oscillator
+Crystal oscillator|quartz crystal
+Clock crystal
+Logic gate
+Integrated circuit|ic
+Chip
+Microprocessor
+FPGA
+ASIC
+EEPROM
+Flash memory
+ROM
+BIOS chip|bios
+Firmware
+Software
+Program
+Algorithm
+Neural network
+Machine learning model
+Bootloader
+Kernel
+Driver software
+Cache
+Register
+Bus
+Data bus
+CAN bus
+I2C bus
+SPI bus
+UART
+Serial port
+USB-C port
+HDMI port
+Ethernet port
+Headphone jack
+Charging port
+SIM card
+eSIM
+Receiver
+Transmitter
+Transceiver
+Radio receiver
+Telemetry radio
+Video transmitter|vtx
+FPV camera
+Antenna array
+Signal booster
+Amplifier
+Op amp|operational amplifier
+Microcontroller board
+Breadboard
+Jumper wires
+Header pins
+Connector
+Terminal block
+Crimp connector
+Wire harness
+Ribbon cable
+Shielded cable
+Copper wire
+Insulation
+Heat shrink
+Electrical tape
+Solder joint
+Printed circuit board|pcb
+Trace
+Via
+Ground plane
+Ground wire
+Live wire
+Neutral wire
+Circuit breaker
+Surge protector
+Contactor
+Reed switch
+Limit switch
+Microswitch
+Toggle switch
+Push button
+Rocker switch
+Dip switch
+Emergency stop button|e-stop
+Status light
+LED
+RGB LED
+LED strip
+Seven-segment display
+LCD screen
+OLED screen
+E-ink display
+Touchscreen
+Indicator lamp
+Bulb
+Neon tube
+Vacuum tube
+Cathode ray tube
+Electron gun
+Piezo buzzer
+Piezo crystal
+Tweeter
+Woofer
+Subwoofer
+Voice coil
+Microphone array
+Speaker cone
+Lithium polymer battery|lipo battery
+Nickel metal hydride battery|nimh battery
+Lead acid battery
+Alkaline battery
+Button cell|coin cell
+AA battery
+AAA battery
+9-volt battery
+Battery pack
+Battery cell
+Supercapacitor
+Fuel cell
+Solar panel
+Charging coil
+Wireless charging coil
+Power bank
+Power cord
+Plug socket
+Extension lead
+Mains transformer
+Step-down transformer
+Ballast
+Electromagnet
+Permanent magnet
+Neodymium magnet
+Rotor
+Stator
+Armature
+Commutator
+Carbon brushes
+Field coil
+Winding
+Bearing housing
+Bushing
+Roller bearing
+Needle bearing
+Thrust bearing
+Sleeve bearing
+Spur gear
+Helical gear
+Bevel gear
+Worm gear
+Planetary gear
+Rack and pinion
+Gearbox
+Transmission
+Differential
+Clutch
+Torque converter
+Drive shaft
+Camshaft
+Cam
+Crank
+Connecting rod
+Universal joint
+Ball joint
+Coupling
+Spline
+Keyway
+Timing belt
+V-belt
+Fan belt
+Conveyor belt
+Chain drive
+Idler pulley
+Tensioner
+Ratchet
+Pawl
+Escapement
+Balance wheel
+Mainspring
+Hairspring
+Leaf spring
+Coil spring
+Torsion spring
+Compression spring
+Shock absorber
+Damper
+Suspension
+Spring damper
+Cog wheel
+Flywheel housing
+Governor
+Throttle
+Carburettor|carburetor
+Fuel injector
+Fuel tank
+Fuel line
+Fuel filter
+Air filter
+Oil filter
+Oil pump
+Water pump
+Radiator hose
+Thermostat valve
+Exhaust pipe
+Muffler|silencer
+Catalytic converter
+Turbocharger
+Supercharger
+Intercooler
+Spark plug wire
+Ignition coil
+Distributor
+Alternator
+Dynamo
+Starter
+Glow plug
+Cylinder head
+Engine block
+Head gasket
+Valve spring
+Rocker arm
+Pushrod
+Timing chain
+Sump
+Dipstick
+Oil pan
+Piston ring
+Crankcase
+Combustion chamber
+Exhaust valve
+Intake valve
+Intake manifold
+Exhaust manifold
+Jet engine
+Turbofan
+Propeller blade
+Rotor blade
+Prop guard
+Landing gear
+Skids
+Airframe
+Fuselage
+Wing
+Aileron
+Rudder
+Elevator
+Flap
+Tail
+Boom
+Payload bay
+Gimbal camera
+Release mechanism
+Drop mechanism
+Winch
+Cable reel
+Tether
+Hook arm
+Gripper
+End effector
+Robot hand
+Fingers
+Suction cup
+Vacuum gripper
+Magnetic gripper
+Wrist joint
+Shoulder joint
+Hip joint
+Ankle joint
+Torso
+Chassis
+Body panel
+Casing
+Enclosure
+Housing
+Bracket
+Mounting plate
+Standoffs
+Spacers
+Screws and bolts
+Hex nut
+Wing nut
+Lock nut
+Lock washer
+Spring washer
+Set screw
+Machine screw
+Self-tapping screw
+Allen key|hex key
+Cotter pin
+Dowel pin
+Circlip
+Clevis pin
+Shoulder bolt
+Threaded rod
+Lead screw
+Ball screw
+Linear rail
+Linear bearing
+Slider
+Carriage
+Track wheel
+Caterpillar tracks
+Omni wheel
+Mecanum wheel
+Caster wheel
+Tyre|tire
+Inner tube
+Hub
+Spokes
+Rim
+Brake pad
+Brake disc
+Brake caliper
+Brake drum
+Brake cable
+Brake fluid
+Hydraulic hose
+Hydraulic pump
+Hydraulic valve
+Solenoid valve
+Check valve
+Relief valve
+Ball valve
+Gate valve
+Butterfly valve
+Needle valve
+Pressure regulator
+Pressure gauge
+Manometer
+Flow meter
+Fuel gauge
+Speedometer
+Odometer
+Tachometer
+Dial
+Gauge
+Pointer needle
+Counter
+Clockwork
+Cogs and gears
+Cam follower
+Linkage
+Four-bar linkage
+Piston pump
+Diaphragm
+Bellows
+Impeller
+Rotor fan
+Turbine blade
+Nozzle
+Jet
+Thruster
+Ion thruster
+Rocket motor
+Reaction wheel
+Momentum wheel
+Star tracker
+Sun sensor
+Magnetometer
+Inertial measurement unit|imu
+Gyro sensor
+Tilt sensor
+Level sensor
+Float switch
+Moisture sensor
+Soil sensor
+Colour sensor|color sensor
+Line sensor
+Bump sensor
+Cliff sensor
+Edge sensor
+Hall sensor
+Current sensor
+Voltmeter
+Ammeter
+Multimeter
+Oscilloscope
+Logic analyser
+Fuse box
+Junction box
+Control panel
+Control board
+Mainboard
+Logic board
+Power board
+Driver board
+Sensor board
+Expansion card
+Heat pipe
+Thermal paste
+Thermal pad
+Water block
+Liquid cooling
+Coolant pump
+Peltier cooler
+Vapour chamber
+Air duct
+Vent
+Exhaust fan
+Intake fan
+Dust filter
+Grille
+Lubricant
+Machine oil
+WD-40
+Lithium grease
+Graphite
+Silicone
+Epoxy
+Foam padding
+Rubber feet
+O-ring
+Seal
+Gaskets and seals
+Grommet
+Cable tie
+Cable chain|drag chain
+Conduit
+Cable gland
+Wire nut
+Lugs
+Bus bar
+Copper coil
+Inductor coil
+Choke
+Ferrite bead
+Ferrite core
+Toroid
+Varistor
+Thyristor
+Triac
+MOSFET
+IGBT
+Optocoupler
+Photoresistor|ldr
+Phototransistor
+Infrared LED
+Laser module
+Lens assembly
+Prism
+Beam splitter
+Optical fibre
+Shutter
+Aperture
+Autofocus motor
+Image stabilizer
+Viewfinder
+Projector bulb
+Hologram projector
+Memory chip slot
+SSD
+NVMe drive
+Hard disk platter
+Read/write head
+Spindle
+Floppy drive
+Cassette tape
+Tape head
+Stylus
+Needle
+Tone arm
+Platter
+Drum
+Toner
+Print head
+Nozzle plate
+Paper tray
+Roller
+Feed roller
+Pinch roller
+Fuser
+Scanner bar
+Scanning head
+Glass plate
+Card reader
+Magnetic stripe reader
+Chip reader
+Barcode scanner
+QR scanner
+Coin mechanism
+Coin slot
+Bill acceptor
+Change dispenser
+Ticket printer
+Receipt printer
+Vending spiral
+Dispenser
+Hopper
+Chute
+Funnel
+Auger
+Blade
+Cutting blade
+Saw blade
+Drill bit
+Chuck
+Collet
+Spindle motor
+Tool changer
+Nozzle head
+Extruder
+Hot end
+Print bed
+Heated bed
+Filament
+Stepper driver
+Endstop
+Belt tensioner
+Cooling duct
+Water tank
+Water reservoir
+Drip tray
+Heating coil
+Boiler
+Pressure vessel
+Steam valve
+Safety valve
+Pilot light
+Burner
+Igniter
+Flame sensor
+Thermal fuse
+Timer switch
+Control knob
+Dial knob
+Lever arm
+Pedal
+Foot switch
+Handle
+Trigger
+Grip
+Kickstand

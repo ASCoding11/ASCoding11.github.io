@@ -35,6 +35,91 @@ Jeans
 Truck
 Lettuce
 --- 30
+Glass
+Fork
+Spoon
+Knife
+Bowl
+Mug
+Pot
+Pan
+Silverware
+Counters
+Kitchen sink
+Shower
+Grapes
+Tomatoes
+Potatoes
+Carrots
+Arms
+Legs
+Armpits
+Back
+Neck
+Ears
+Butt
+Nails
+Fingers
+Toes
+Eyes
+Boxers
+Bra
+Dress
+Sweater
+Hoodie
+Jacket
+Coat
+Hat
+Gloves
+Shorts
+Pajamas
+Pillows
+Pillowcase
+Curtain
+Carpet
+Mirror
+Doors
+House
+Boat
+Bus
+Motorcycle
+Toys
+Doll
+Cat
+Horse
+Cow
+Pet
+Kids
+Water bottle
+Baby bottle
+Pots and pans
+Rags
+Sponge
+Tablecloth
+Napkin
+Oven
+Stove
+Refrigerator
+Microwave
+Bedding
+Uniform
+Swimsuit
+Washcloth
+Backpack
+Bag
+Makeup brushes
+Hairbrush
+Toothbrush
+Rice
+Chicken
+Contacts
+Skin
+Eggs
+Wound
+bathroom
+windshield
+mouth
+bottles
 
 [lure]
 Shoes
@@ -50,3 +135,393 @@ Paintbrushes
 Dentures
 Money
 Elephant
+
+[add]
+Elbows
+Knees
+Chin
+Forehead
+Cheeks
+Scalp
+Beard
+Eyebrows
+Lips
+Heels
+Ankles
+Wrists
+Shoulders
+Chest
+Thighs
+Mustache
+Rabbit
+Guinea pig
+Ferret
+Parrot
+Sheep
+Goat
+Pony
+Llama
+Engine
+Floor mats|mats|car mats
+Dashboard
+Hood
+Bumper
+Side mirrors
+Windshield wipers
+License plate
+Seat covers
+Steering wheel
+RV|camper
+Tractor
+Golf cart
+ATV
+Jet ski
+Canoe
+Kayak
+Trailer
+Semi truck
+Taxi
+Ambulance
+Police car
+Limo
+Helicopter
+Garbage bins
+Recycling bin
+Dog crate
+Bird cage
+Rabbit hutch
+Chicken coop
+Windowsills
+Window screens
+Blinds
+Ceiling fan|fan
+Doorknobs|door knobs
+Cabinets
+Drawers
+Shelves
+Table
+Chairs
+Bench
+Stairs
+Railings
+Tile
+Grout
+Kitchen floor
+Hardwood floor
+Rug
+Doormat
+Bathroom sink
+Faucet
+Toilet seat
+Toothbrush holder
+Soap dish
+Shower head
+Hot tub
+Dishwasher
+Washing machine|washer
+Freezer
+Coffee maker
+Air fryer
+Instant Pot
+Slow cooker|crock pot
+Food processor
+Stand mixer
+Juicer
+Rice cooker
+Waffle iron
+Range hood
+Stovetop
+Oven racks
+Grill grates
+Thermos
+Travel mug
+Tumbler
+Wine glass
+Champagne flute
+Mason jars
+Ice cube trays
+Popsicle molds
+Cat bowl
+Underwear
+Leotard
+Tutu
+Ballet shoes
+Cleats
+Sneakers
+Slippers
+Flip flops
+Rain boots
+Snow pants
+Mittens
+Beanie
+Gym bag
+Lunch bag
+Tote bag
+Reusable grocery bags
+Purse
+Duvet cover
+Mattress pad
+Crib sheet
+Bed skirt
+Throw pillows
+Slipcover
+Dog leash
+Dog collar
+Horse blanket
+Saddle pad
+Saddle
+Quinoa
+Lentils
+Kale
+Raspberries
+Blackberries
+Plums
+Nectarines
+Melons
+Cantaloupe
+Zucchini
+Squash
+Green beans
+Asparagus
+Cauliflower
+Brussels sprouts
+Cabbage
+Herbs
+Parsley
+Cilantro
+Basil
+Mint
+Leeks
+Green onions
+Radishes
+Beets
+Turnips
+Sweet potatoes
+Corn
+Clams
+Mussels
+Oysters
+Shrimp
+Fish
+Palette
+Paint tray
+Bucket
+Mop bucket
+Broom
+Dustpan
+Garden hose
+Watering can
+Shovel
+Rake
+Wheelbarrow
+Lawn mower
+Jewelry|necklace|jewellery|bracelet
+Rings|wedding ring|ring|engagement ring
+Watch band
+Earrings
+Hair ties
+Scrunchies
+Makeup sponge|beauty blender
+Face mask|mask|masks
+Razor
+Night guard
+Invisalign
+Teething toys
+Play mat
+Changing pad
+Crib
+Bassinet
+Playpen
+Baby bath
+Football uniform
+Soccer ball
+Basketball
+Volleyball
+Golf balls
+Golf clubs
+Hockey gear
+Helmet
+Swim goggles
+Swim cap
+Kneepads
+Ski goggles
+Fence
+Porch
+Steps
+Garage door
+Solar panels
+Pool deck
+Trampoline
+Playground equipment
+Swing set
+Slide
+Sandbox toys
+Bird feeder
+Flower pots
+Planters
+Fountain
+Boat hull
+Dock
+Buildings
+Subway cars
+Ship deck
+Bridges
+Bus stop
+Coins
+Wool
+Fleece
+Feathers
+Bones
+Sand
+Gravel
+Crystals
+Gemstones
+Pebbles
+Coffee beans
+Seeds
+Beakers
+Petri dishes
+Microscope slides
+Scrubs
+Lab coat
+Hair extensions|extensions|weave
+Wig
+Mouth
+Lunch tray
+Gym floor
+Locker room
+Kitchen towels
+Oven mitts
+Pot holders
+Dish brush
+Sink strainer
+Garbage disposal
+Lunch containers
+Bento box
+Straws
+Reusable straws
+Baby food jars
+Cat litter scoop
+Fish bowl
+Turtle tank
+Aquarium gravel
+Lizard
+Snake tank
+Puppy
+Kitten
+Calf
+Show cow
+Show pig
+Hooves
+Paws
+Muddy paws
+Tail
+Mane
+Doll|barbie hair|barbie|barbies
+Graffiti|graffiti off a wall
+Shower|shower walls
+Refrigerator|fridge|fridge shelves|crisper drawer
+Silverware|cutlery|utensils|flatware|eating utensils
+Feet|foot|feet of jesus|my feet
+Butt|bum|bottom|buttocks|behind|bootie
+Body|myself|my body|your self|ones self
+Clothes|clothing|dirty clothes|dirty laundry|load of laundry|my clothes|close|cloths
+Dishes|dirty dishes|dishs|dishware|dishwear
+Comforter|duvet|doona
+Pet|animals|animal|pets
+Vegetables|veggies|veg|veggie|vegtables|vegitables
+Fruit|froot
+Stuffed animals|teddy bear|teddy|plush toys|plushies|soft toys
+Grill|bbq|barbecue|barbeque
+Trash can|bin|bins|dustbin|wheelie bin
+Fish tank|aquarium
+Cushions|couch cushions|sofa cushions
+Couch|sofa
+Garage floor|garage
+Pool|swimming pool
+Chalkboard|blackboard
+Patio furniture|lawn furniture|outdoor furniture|garden furniture
+Swimsuit|bathing suit|swimming costume|swimwear
+Hands|dirty hands|hands before dinner|my hands|hand|handes
+Dishcloth|dish rag|dishrag
+Dish towel|tea towel
+Pacifier|dummy
+Surgical tools|medical instruments|scalpel|surgical instruments
+Sheets|bed linen|hospital sheets|hotel sheets|linens|linen|bed clothes
+Dog|your dog|my dog
+Hair|my hair|hairs
+Car|my car|your car|automobile|vehicle|vehicles
+Face|my face
+Baby|your baby|infant
+Teeth|tooth|my teeth
+Toothbrush|toothbrushes
+Shoes|trainers|shoe|dirty shoes|tennis shoes
+Walls|wall
+Pants|trousers
+Boxers|underpants|undies|panties|knickers|briefs
+Truck|trucks|lorry
+Bike|bikes|dirt bike
+Motorcycle|motorbike
+Legs|leg
+Arms|arm
+Toes|toe
+Fingers|finger
+Nails|fingernails|toenails
+Ears|ear
+Eyes|eye
+Armpits|armpit|pits
+Sweater|jumper|sweaters
+Pots and pans|cookware
+Bottles|bottle
+Chicken|raw chicken
+Beans|bean
+Tomatoes|tomato
+Potatoes|potato|spuds
+Carrots|carrot
+Grapes|grape
+Strawberries|strawberry
+Peaches|peach
+Pears|pear
+Cucumbers|cucumber
+Mushrooms|mushroom
+Peppers|pepper|bell pepper
+Skin
+Bedding|bed covers|bed stuff
+Car windows|car window
+Bathroom|the bathroom
+Kitchen|the kitchen
+Kids|children|child|kid|your kids
+Meat
+Food
+Filter|air filter|vacuum filter|filters
+Piercings|piercing|new piercing|ear piercing
+Tattoo|new tattoo|tattoos
+Dreadlocks|dreads|braids
+Sins|your sins|sins away
+Boots|boot|muddy boots
+Makeup|makeup off|make up
+Recorder
+Face|fase|faec
+Hair|hiar|hari|hayr
+Body|boyd|bodie
+Dog|dogg
+Socks|soks
+Floor|flor
+Cups|cpus
+Teeth|teth
+Bike|biek|bkie|byke
+Baby|babey|bayb
+Truck|truk
+Lettuce|lettus
+
+[drop]
+barbie hair
+graffiti off a wall
+shower walls
+elevator
+paper towel holder
+knife sharpener
+nutcracker
+makeup off
+knife block
+spice rack

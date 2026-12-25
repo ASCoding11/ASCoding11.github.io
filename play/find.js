@@ -9,6 +9,10 @@
  * Typing shows the games found, best first, in one grid in place of the groups; Enter opens the first one, Esc or ×
  * clears it, "/" jumps to the box. A tab shows one type and puts it in the address (/play/#sports), which is also where
  * each game page's "Sports game" link goes. Nothing is saved or sent.
+ *
+ * This page has only some of the games (see _docs/site/play.md), so a row under the tabs says what else there is, with
+ * a button that opens the full list at its typed address. It's a button and not a link, like the home page's, and it
+ * names no other company's game.
  */
 (function () {
   'use strict';
@@ -52,7 +56,11 @@
 
   var msg = el('p', 'pg-msg'), found = el('div', 'pg-grid'); msg.setAttribute('aria-live', 'polite'); msg.hidden = true;
   found.classList.add('pg-off');
-  host.append(box, tabs, msg);
+  // ---- The way to the rest of the games ----
+  var more = el('div', 'pg-more'), moreText = el('p', ''), all = el('button', 'btn', 'See every game');
+  all.type = 'button'; all.addEventListener('click', function () { location.href = '/backroom'; });
+  more.append(moreText, all);
+  host.append(box, tabs, msg, more);
   host.parentNode.insertBefore(found, host.nextSibling);
 
   function groupsShown(which) {   // '' every type, a type's id, or null for none (while searching)
@@ -62,14 +70,15 @@
       if (on && tabs.scrollWidth > tabs.clientWidth) tabs.scrollLeft = b.offsetLeft - (tabs.clientWidth - b.offsetWidth) / 2;
     });
   }
-  function show(id) { open = id; hits = []; x.hidden = true; msg.hidden = true; found.textContent = ''; found.classList.add('pg-off'); groupsShown(id); }
+  function moreSays(searching) { moreText.textContent = searching ? 'Not here? The full list has more games.' : 'There’s more: daily puzzles, word games and number games.'; }
+  function show(id) { moreSays(false); open = id; hits = []; x.hidden = true; msg.hidden = true; found.textContent = ''; found.classList.add('pg-off'); groupsShown(id); }
   function run() {
     var text = q.value.trim(); if (!GameFind.norm(text)) { show(open); x.hidden = !q.value; return; }
     var r = GameFind.search(index, text), n; hits = r.hits; n = hits.length; x.hidden = false;
-    groupsShown(null);
+    groupsShown(null); moreSays(true);
     found.textContent = ''; found.classList.toggle('pg-off', !n);
     hits.forEach(function (h) { found.appendChild(h.item.card.cloneNode(true)); });
-    msg.textContent = !n ? 'No games match “' + text + '”. Try another word, or pick a type above.'
+    msg.textContent = !n ? 'No games on this page match “' + text + '”.'
       : (r.fixed ? 'Showing results for “' + r.fixed + '”. ' : r.loose ? 'No game has all of those words. The closest: ' : '') + (n === 1 ? '1 game.' : n + ' games.');
     msg.hidden = false;
   }

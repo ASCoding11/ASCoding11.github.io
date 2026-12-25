@@ -40,3 +40,254 @@ Valkyrie
 Black Canary
 She-Ra
 Batwoman
+
+[add]
+Kamala Khan
+Spider-Gwen|ghost-spider
+Domino
+Siryn
+Boom-Boom|boomer|meltdown
+Husk
+Rachel Summers|rachel grey
+Hope Summers
+Armor|hisako ichiki
+Blink
+Monet St. Croix
+Dust
+Mirage|danielle moonstar|dani moonstar
+Wolfsbane|rahne sinclair
+Magma|amara aquilla
+Surge
+Honey Badger|gabby kinney
+Sage|tessa
+Callisto
+Marrow
+Feral
+Lady Deathstrike
+Madame Hydra|viper
+Typhoid Mary
+Mockingbird|bobbi morse
+Julia Carpenter
+Jessica Drew
+Photon
+Binary
+Warbird
+Betsy Braddock
+Meggan
+Kwannon
+Phoenix
+Dark Phoenix
+Marvel Girl
+Ororo Munroe
+White Queen
+Lorna Dane
+Doreen Green
+Tippy-Toe
+Janet van Dyne
+Stature|cassie lang
+Lunella Lafayette
+Riri Williams
+Araña|arana
+Ava Ayala
+Aneka
+Ayo
+Brunnhilde
+Amora
+Lorelei
+Frigga
+Wanda Maximoff
+Natasha Romanoff
+Melina Vostokoff
+Moonstone|karla sofen
+Aurora|jeanne-marie beaubier
+Diamond Lil
+Karma|xi'an coy manh
+Stepford Cuckoos
+Madelyne Pryor|goblin queen
+Laura Kinney
+Spiral
+Mistress Death
+Scorpia
+Dagger|tandy bowen
+Jennifer Walters
+Red She-Hulk
+Sue Storm|susan storm
+Katie Power
+Julie Power|lightspeed
+Namorita
+Hazmat
+Veil
+Singularity
+Viv Vision
+Faiza Hussain
+Diana Prince
+Cassie Sandsmark
+Phillipus
+Silver Swan
+Veronica Cale
+Kara Zor-El
+Superwoman
+Ursa
+Selina Kyle
+Harleen Quinzel
+Pamela Isley
+Helena Bertinelli
+Orca
+Flamebird
+Jesse Quick
+Tula
+Kole
+Ravager
+Empress
+Liberty Belle
+Phantom Lady
+Shrinking Violet
+White Witch
+Sally Jupiter|silk spectre
+Laurie Juspeczyk
+Lady Blackhawk
+Female Furies
+Mary Bromfield
+Darla Dudley
+Swift
+Witchblade|sara pezzini
+Avengelyne
+Fathom|aspen matthews
+Lady Death
+Vampirella
+Purgatori
+Dejah Thoris
+Monster Girl
+Shrinking Rae
+Dupli-Kate
+Debbie Grayson
+Amber Bennett
+Alana
+Hazel
+Michonne
+Alpha
+Queen Maeve
+Stormfront
+Kimiko
+Gail
+Vanya Hargreeves|the white violin
+Allison Hargreeves|the rumor
+Ms. Tree
+Midge Klump
+Ethel Muggs|big ethel
+Valerie Brown
+Melody Valentine
+Little Audrey
+Little Lotta
+Eudora
+Ma Beagle
+Webby Vanderquack|webby
+April, May and June
+Mafalda
+Bianca Castafiore
+Mrs. Geriatrix
+Smurfette
+Sassette
+Laureline
+Yoko Tsuno
+Natacha
+Seccotine
+Ivy the Terrible
+Judge Anderson
+Halo Jones
+Modesty Blaise
+Blondie Bumstead|blondie
+Brenda Starr
+Little Orphan Annie
+Wilma Deering
+Lady Luck
+Miss Fury
+Mary Worth
+Cathy
+Luann
+Sally Forth
+Arlene
+Liz Wilson
+Susie Derkins
+Miss Wormwood
+Rosalyn
+Daisy Mae
+Moonbeam McSwine
+Tess Trueheart
+Breathless Mahoney
+Sailor Mercury
+Sailor Mars
+Sailor Jupiter
+Sailor Venus
+Sailor Chibi Moon
+Nami
+Nico Robin
+Boa Hancock
+Mikasa Ackerman
+Bulma
+Videl
+Android 18
+Chi-Chi
+Nezuko
+Sakura Haruno
+Hinata Hyuga
+Tsunade
+Ochaco Uraraka
+Tsuyu Asui|froppy
+Momo Yaoyorozu
+Himiko Toga
+Misa Amane
+Motoko Kusanagi
+Lucy Heartfilia
+Erza Scarlet
+Nobara Kugisaki
+Maki Zenin
+Makima
+Yor Forger
+Anya Forger
+Winry Rockbell
+Riza Hawkeye
+Kagome Higurashi
+Akane Tendo
+Sango
+Usagi Tsukino
+Tohru Honda
+Yotsuba
+Valentina
+Kim Possible
+Shego
+Dani Phantom
+Gwen Tennyson
+Nya
+Queen Bee
+Owlette
+Voyd
+Edna Mode
+Evelyn Deavor
+Roxanne Ritchi
+Elisa Maza
+Demona
+Bloom
+Stella
+Flora
+Musa
+Tecna
+Aisha
+Adora
+Entrapta
+Perfuma
+Mermista
+Frosta
+Shadow Weaver
+Korra
+Asami Sato
+Lin Beifong
+Star Butterfly
+Garnet
+Pearl
+Lapis Lazuli
+Peridot
+Atomic Betty
+Jem
+Linka
+Mary Jane

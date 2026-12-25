@@ -37,3 +37,30 @@ chicken kiev
 chicken marengo
 chicken cacciatore
 galinhada
+
+[drop]
+katsu dipping sauce
+menchi katsu sando
+almond pressed duck
+catfish nuggets
+ebi katsu sando
+fish katsu
+fish nuggets
+menchi katsu
+turkey drumstick
+katsu sauce
+orange chicken sauce
+general tso sauce
+yakitori sauce
+hainanese chicken rice chili sauce
+soupou kandja
+
+[add]
+chicken korma|korma
+chicken jalfrezi|jalfrezi
+chicken tenders|goujons|dippers
+chicken pot pie|pot pie
+chicken lasagna|chicken lasagne
+chicken kiev|kiev
+chicken casserole|casserole
+Fried chicken basket|chicken in a basket

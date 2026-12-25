@@ -9,6 +9,7 @@
 <script src="/e63334287a3deaa3/gameshop.js" data-game="blockstorm" data-name="Blockstorm" data-items="bs-outfit bs-hat bs-gun" data-locker="#kitOpen" data-gate="locker"></script> <!-- the shop in this game (gameshop.js) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Blockstorm</title>
+<meta name="description" content="Blockstorm: A blocky shooter on sky towers in a storm. Win the free-for-all or capture the flag. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/blockstorm/">
 <meta name="referrer" content="no-referrer">
@@ -52,6 +53,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 /* ---------- menu ---------- */
 #menu{position:fixed;inset:0;display:flex;flex-direction:column;z-index:20;
   background:linear-gradient(180deg,#0b1024cc 0%,#0b102455 40%,#0b1024dd 100%);}
+#menu.wait{background:linear-gradient(180deg,#0b1024cc 0%,#0b102455 40%,#0b1024dd 100%),#0b1024 url(load.webp) 76% 50%/cover}   /* the arena behind it isn't built yet (a touch screen) */
 #topbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));}
 #logo{font-family:var(--f-display);font-size:22px;color:var(--sun);text-shadow:3px 3px 0 #c2368a, 6px 6px 0 #0008;margin-right:auto;letter-spacing:.02em}
 #logo small{display:block;font-size:9px;color:var(--ink);text-shadow:2px 2px 0 #000;margin-top:6px;letter-spacing:.2em}
@@ -60,6 +62,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .navbtn .badge{position:absolute;top:-9px;right:-8px;background:var(--red);color:#fff;font-size:10px;padding:2px 5px;border-radius:4px;font-family:var(--f-display)}
 .screen{flex:1;min-height:0;overflow:auto;padding:8px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
 .panel{background:#141a3aee;border:3px solid var(--line);border-radius:8px;padding:16px;box-shadow:0 6px 0 #0006}
+*{font-variant-ligatures:none!important}   /* Pixelify Sans joins fl and fi into something like an A: "Capture the Aag" */
 h2{font-family:var(--f-display);font-size:16px;margin:0 0 14px;color:var(--ink);letter-spacing:.04em;text-wrap:balance}
 h3{font-family:var(--f-display);font-size:11px;margin:0 0 10px;color:var(--mute);letter-spacing:.08em}
 .muted{color:var(--mute)}
@@ -265,8 +268,11 @@ body.touch .ctlpanel .controls-list{display:none}
    and timer readouts move up to the top so nothing sits under a thumb, upright or sideways. */
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-display)}
 body.touch #touch{display:block}
+/* the sniper's black scope is drawn over the HUD: while it's up, the buttons, the bars and the gun slots stay on top of it */
+body.touch #hud.scoped #touch,body.touch #hud.scoped #vitals,body.touch #hud.scoped #weapon{z-index:1}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(22px + env(safe-area-inset-left,0px));bottom:calc(22px + env(safe-area-inset-bottom,0px));width:128px;height:128px;border-radius:50%;background:#0b102466;border:3px solid #ffffffaa;pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:10px;background:var(--sun);border:3px solid #fff;box-shadow:inset 0 -5px 0 #c99a00}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:56px;height:56px;border-radius:10px;border:3px solid #fff;background:#141a3acc;color:#fff;font:8px/1.2 var(--f-display);padding:0;-webkit-user-select:none;user-select:none;box-shadow:inset 0 -5px 0 #0008;text-shadow:0 2px 0 #000a}
 .tb.on{background:var(--sun);color:#221a00;text-shadow:none}
@@ -280,7 +286,7 @@ body.touch #touch{display:block}
 #tPause,#tBoard{top:calc(10px + env(safe-area-inset-top,0px));width:44px;height:44px;font-size:9px}
 #tPause{left:calc(10px + env(safe-area-inset-left,0px))}
 #tBoard{left:calc(60px + env(safe-area-inset-left,0px))}
-body.touch #hint,body.touch #board{display:none}
+body.touch #hint,body.touch #board,body.pad #hint{display:none}
 body.touch #minimap{left:calc(10px + env(safe-area-inset-left,0px));top:calc(62px + env(safe-area-inset-top,0px));width:84px;height:84px;border-width:2px}
 body.touch #vitals{left:calc(112px + env(safe-area-inset-left,0px));bottom:auto;top:calc(10px + env(safe-area-inset-top,0px));width:240px;transform:scale(.72);transform-origin:left top}
 body.touch #weapon{right:calc(10px + env(safe-area-inset-right,0px));bottom:auto;top:calc(8px + env(safe-area-inset-top,0px));transform:scale(.66);transform-origin:right top}
@@ -294,6 +300,17 @@ body.touch #feed .k:nth-child(n+4){display:none}
 body.touch #spawnProt,body.touch #lowhp{bottom:auto;top:40%;white-space:nowrap}
 body.touch #centerMsg{top:24%;font-size:13px;white-space:normal;width:min(92vw,520px)}
 body.touch #tabboard{max-height:calc(100% - 20px);overflow:auto}
+/* short screens (a phone held sideways): the way into a match comes first, and the result keeps its buttons in view */
+@media (max-height:480px){
+  .hero .tag,.hero h1,.hero p{display:none} #playBox{gap:8px} #playBox .field{flex-direction:row;align-items:center}
+  #endScreen{padding:6px 16px} #endScreen .panel{padding-top:10px} #endScreen h2{margin-bottom:6px} #endScreen #podium{display:none}
+  #endScreen .row{position:sticky;bottom:-16px;background:#141a3a;margin:6px -16px -16px;padding:8px 16px 12px}
+  #endScreen .sbt,#tabboard .sbt{font-size:14px} #endScreen .sbt td,#endScreen .sbt th,#tabboard .sbt td,#tabboard .sbt th{padding:3px 6px}
+  #tabboard{padding:6px 12px} #tabboard h2,#tabboard h3{margin:0 0 4px}
+}
+@media (max-width:760px) and (min-height:481px){.hero p{font-size:16px;margin-bottom:14px} .hero .tag{display:none}}
+@media (orientation:landscape){body.touch #ctfBar{top:calc(92px + env(safe-area-inset-top,0px))}}
+@media (orientation:landscape) and (max-width:700px){body.touch #vitals{width:200px}}
 body.touch #death h2{font-size:16px}
 body.touch #death p{font-size:15px;text-align:center;padding:0 16px}
 /* upright phones: the gun block goes under the health bars, the clock under both, and Swap above the stick's corner */
@@ -305,6 +322,7 @@ body.touch #death p{font-size:15px;text-align:center;padding:0 16px}
   body.touch #feed{top:calc(250px + env(safe-area-inset-top,0px));max-width:70vw}
   #tSwap{right:calc(188px + env(safe-area-inset-right,0px));bottom:calc(160px + env(safe-area-inset-bottom,0px))}
 }
+@media (pointer:coarse){#pauseLink,#inviteLink{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="blockstorm" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
@@ -342,7 +360,7 @@ LoadScreen.open({
     <button class="tb" id="tSwap" type="button">SWAP</button>
     <button class="tb" id="tShove" type="button">SHOVE</button>
     <button class="tb" id="tPause" type="button" aria-label="Pause">❚❚</button>
-    <button class="tb" id="tBoard" type="button" aria-label="Scoreboard">TAB</button>
+    <button class="tb" id="tBoard" type="button" aria-label="Scoreboard"><svg width="22" height="20" viewBox="0 0 11 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v10H4zM0 4h3v6H0zM8 6h3v4H8z"/></svg></button>
   </div>
   <canvas id="minimap" width="150" height="150"></canvas>
   <div id="timer">5:00</div>
@@ -396,6 +414,7 @@ LoadScreen.open({
       <button class="btn green big" id="btnResume">Resume</button>
       <button class="btn gray" id="btnQuit">Leave match</button>
     </div>
+    <div data-pad-list hidden></div>
     <div data-lang-toggle style="margin-top:14px"></div>
   </div>
 </div>
@@ -419,7 +438,7 @@ LoadScreen.open({
     <p class="muted" id="lobbyStatus"></p>
     <div id="lobbyInvite" hidden>
       <div class="invite"><input id="inviteLink" readonly aria-label="Invite link"><button class="btn small" data-copy="#inviteLink">Copy link</button></div>
-      <p class="muted" style="font-size:14px">Send this link to your friends. After the Back Room code it opens Blockstorm in this room, even after the match has started.</p>
+      <p class="muted" style="font-size:14px">Send this link to your friends. It opens Blockstorm in this room, even after the match has started.</p>
     </div>
     <div class="field" id="lobbyBotsWrap" hidden style="text-align:left;margin-top:12px"><label for="lobbyMode">Game mode</label>
       <select id="lobbyMode"><option value="ffa">Free-for-all: most kills wins</option><option value="ctf">Capture the flag: Blue vs Red</option></select>
@@ -455,6 +474,7 @@ LoadScreen.open({
 <!-- three.js r160 as an ES module, from cdnjs like the other 3D games' three.js. It is put on window.THREE as a plain
      object so autores.js (a classic script, run next because module and deferred scripts run in page order) can wrap
      THREE.WebGLRenderer the way it does for the games that load three.min.js; the game script below then uses it. -->
+<script type="importmap">{"integrity":{"https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js":"sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv"}}</script>
 <script type="module">
 import * as T from 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.module.min.js';
 window.THREE = Object.assign({}, T);
@@ -464,6 +484,7 @@ window.THREE = Object.assign({}, T);
 <script src="fighters.js" defer></script>    <!-- fighters, guns, flags and the storm core -->
 <script src="skyline.js" defer></script>     <!-- the roofs, the bridges, the city and the storm -->
 <script src="../netsmooth.js" defer></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -486,6 +507,8 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem('blockstorm_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('blockstorm_' + k, JSON.stringify(v)); } catch (e) { } }
 };
+// A loadout nobody has renamed is shown in the page's language; the saved name stays as it is.
+const loLabel = l => /^(Starter|Loadout( [234])?)$/.test(l.name) ? TX(l.name) : l.name;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove('on'), 1600); }
 function hsl(h, s, l) { return new THREE.Color().setHSL(h, s, l); }
 
@@ -768,8 +791,10 @@ function makeTag(name, isMe, owner, team = -1) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.minFilter = THREE.LinearFilter;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: true, fog: false, transparent: true }));
   sp.scale.set(1.9, 0.6, 1); sp.position.y = 2.75; sp.renderOrder = 5;
-  const draw = (hp, sh) => {
-    g.clearRect(0, 0, 128, 40);
+  // painted only when it is about to be seen: a hit on someone behind a wall, or ten new fighters at once, costs nothing here
+  let hp = 100, sh = 100, stale = true;
+  sp.onBeforeRender = () => {
+    if (!stale) return; stale = false; g.clearRect(0, 0, 128, 40);
     g.font = 'bold 15px "Pixelify Sans", sans-serif'; g.textAlign = 'center';
     g.fillStyle = '#000a'; g.fillText(name, 65, 15); g.fillStyle = team === 0 ? '#5aa9ff' : team === 1 ? '#ff5470' : owner ? '#ffb31a' : isMe ? '#ffd21f' : '#ffffff'; g.fillText(name, 64, 14);
     if (team >= 0) { g.fillStyle = team ? '#ff3355' : '#2f8bff'; g.fillRect(4, 22, 7, 14); g.fillRect(117, 22, 7, 14); }
@@ -778,19 +803,55 @@ function makeTag(name, isMe, owner, team = -1) {
     g.fillStyle = '#3ddc5a'; g.fillRect(15, 31, 98 * hp / 100, 6);
     t.needsUpdate = true;
   };
-  draw(100, 100);
-  return { sprite: sp, draw };
+  return { sprite: sp, draw: (a, b) => { if (a !== hp || b !== sh) { hp = a; sh = b; stale = true; } }, free: () => { t.dispose(); sp.material.dispose(); } };
 }
 
 /* gun thumbnails for the shop/loadout UI */
+// Made one at a time once the arena stands, so a screen full of guns opens at once and its pictures fill in: thumbSrc gives an <img> its
+// picture, or an empty one of the same shape until it is ready (the <img> says which gun it is in data-gun).
 let thumbR = null, thumbScene, thumbCam;
-const thumbCache = {};
+const thumbCache = {}, thumbWait = new Map(), NO_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='150'/%3E";
+// (always this many dots: ../autores.js makes every renderer's picture smaller on a slow computer, which left the face in a corner of its box)
+const thumbSize = (w, h) => { const c = thumbR.domElement; if (c.width !== w || c.height !== h) thumbR.setDrawingBufferSize(w, h, 1); };
+let thumbBusy = null, faceWait = false;
+// the guns of a match's first minutes, pictures and shapes, made one at a time while the menu is up, so few have to be made in the middle of one
+const SOON = { list: null, busy: false };
+async function soonRun() {
+  if (SOON.busy || !SOON.list) return; SOON.busy = true;
+  while (SOON.list.length && G.state !== 'play') { const { def } = SOON.list.shift(); thumbSrc(def); await thumbRun(); makeGunModel(def); await turn(); }
+  SOON.busy = false;
+}
+function thumbSrc(def) {
+  if (!def) return ''; if (thumbCache[def.id]) return thumbCache[def.id];
+  thumbWait.set(def.id, def); thumbRun(); return NO_THUMB;
+}
+// what to make next: in a match only the pictures of the guns this player has, and not while fighters are still being made (frame() asks again then)
+function thumbNext() {
+  if (ARENA.first) return ARENA.first.find(id => thumbWait.has(id)) || '';
+  if (G.state !== 'play') return faceWait ? 'face' : thumbWait.size ? thumbWait.keys().next().value : '';
+  if (thumbWait.size && !LOOP.more) for (const im of $('#slots').querySelectorAll('img[data-gun]')) if (thumbWait.has(im.dataset.gun)) return im.dataset.gun;
+  return '';
+}
+function thumbRun() { if (ARENA.up && !thumbBusy && thumbNext()) thumbBusy = thumbWork().catch(e => console.error(e)).finally(() => { thumbBusy = null; thumbRun(); }); return thumbBusy; }
+async function thumbWork() {
+  await turn();
+  if (!thumbR) {
+    thumbInit(); await turn();
+    if (thumbR.compileAsync) { const m = makeGunModel(gunDef('block_ar'), 0, true); thumbScene.add(m); const w = thumbR.compileAsync(thumbScene, thumbCam); thumbScene.remove(m); await w; await turn(); }
+  }
+  for (let id; (id = thumbNext());) {
+    if (id === 'face') { faceWait = false; paintFace(); await turn(); continue; }
+    const def = thumbWait.get(id); thumbWait.delete(id);
+    const url = gunThumb(def); for (const im of document.querySelectorAll('img[data-gun]')) if (im.dataset.gun === id && im.src !== url) im.src = url;
+    await turn();
+  }
+}
 // what shines in the metal of the shop's and the Locker's little pictures
 const shopEnv = R => window.MK.env(R, { sky: '#8a96c8', horizon: '#dfe6ff', ground: '#2a2440', lights: [[-20, 30, -26, 14, '#fff4e0', 5], [34, 16, 6, 10, '#9fc4ff', 4]] });
 function thumbInit() {
   if (!thumbR) {
     const cv = makeCanvas(250, 150);
-    thumbR = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true });
+    thumbR = new THREE.WebGLRenderer({ canvas: cv, alpha: true, antialias: true, preserveDrawingBuffer: true }); quietShaders(thumbR);
     thumbR.outputColorSpace = THREE.SRGBColorSpace;
     thumbScene = new THREE.Scene(); thumbScene.environment = shopEnv(thumbR);
     thumbScene.add(new THREE.HemisphereLight(0xdde8ff, 0x445066, 1.1));
@@ -798,10 +859,10 @@ function thumbInit() {
     thumbCam = new THREE.PerspectiveCamera(28, 250 / 150, 0.1, 50);
   }
 }
-function gunThumb(def) {
-  if (!def) return '';
-  if (thumbCache[def.id]) return thumbCache[def.id];
-  thumbInit(); thumbR.setSize(250, 150, false); thumbCam.fov = 28; thumbCam.aspect = 250 / 150; thumbCam.updateProjectionMatrix();
+// a gun's picture right away (the game's own screens use thumbSrc)
+function gunThumb(def) { if (!def) return ''; if (!thumbCache[def.id]) { drawThumb(def); thumbCache[def.id] = thumbR.domElement.toDataURL(); } return thumbCache[def.id]; }
+function drawThumb(def) {
+  thumbInit(); thumbSize(250, 150); thumbCam.fov = 28; thumbCam.aspect = 250 / 150; thumbCam.updateProjectionMatrix();
   const m = makeGunModel(def, 0, true);
   const box = new THREE.Box3().setFromObject(m); const ctr = box.getCenter(new THREE.Vector3()); const sz = box.getSize(new THREE.Vector3());
   m.position.sub(ctr);
@@ -814,9 +875,7 @@ function gunThumb(def) {
     if (k < 2) dist = Math.max(0.6, dist * most / 0.86);
   }
   thumbR.render(thumbScene, thumbCam);
-  const url = thumbR.domElement.toDataURL();
   thumbScene.remove(holder);
-  thumbCache[def.id] = url; return url;
 }
 
 
@@ -845,24 +904,25 @@ function colAdd(cx, cz, w, d, yaw, y0, y1, kind = 'wall') {
   col.bs = Math.hypot(col.br, (y1 - y0) / 2);
   COL.push(col); return col;
 }
-function toLocal(c, x, z) { const dx = x - c.cx, dz = z - c.cz; return [dx * c.c - dz * c.s, dx * c.s + dz * c.c]; }
-function toWorldDir(c, lx, lz) { return [lx * c.c + lz * c.s, -lx * c.s + lz * c.c]; }
 
 /* bridge local frame: lz along length from A, lx across */
-function bridgeLocal(b, x, z) { const dx = x - b.ax, dz = z - b.az; return [dx * b.c - dz * b.s, dx * b.s + dz * b.c]; }
 function bridgeWorld(b, lx, lz) { return [b.ax + lx * b.c + lz * b.s, b.az - lx * b.s + lz * b.c]; }
 function inBridge(x, z, margin = 0) {
-  for (const b of BRIDGES) { const [lx, lz] = bridgeLocal(b, x, z); if (Math.abs(lx) <= BRIDGE_W / 2 + margin && lz >= -margin && lz <= b.L + margin) return b; }
+  for (let i = 0; i < BRIDGES.length; i++) {
+    const b = BRIDGES[i], dx = x - b.ax, dz = z - b.az, lx = dx * b.c - dz * b.s, lz = dx * b.s + dz * b.c;
+    if (Math.abs(lx) <= BRIDGE_W / 2 + margin && lz >= -margin && lz <= b.L + margin) return b;
+  }
   return null;
 }
-function towerAt(x, z, margin = 0) { for (const t of TOWERS) if (Math.abs(x - t.x) <= t.h + margin && Math.abs(z - t.z) <= t.h + margin) return t; return null; }
+function towerAt(x, z, margin = 0) { for (let i = 0; i < TOWERS.length; i++) { const t = TOWERS[i]; if (Math.abs(x - t.x) <= t.h + margin && Math.abs(z - t.z) <= t.h + margin) return t; } return null; }
 function onFloor(x, z) { return !!(towerAt(x, z) || inBridge(x, z, 0.3)); }
 
 function blockedAt(x, z, r, yLo = 0.3, yHi = 1.7) {
-  for (const c of COL) {
+  for (let i = 0; i < COL.length; i++) {
+    const c = COL[i];
     if (c.y1 < yLo || c.y0 > yHi) continue;
     const dx = x - c.cx, dz = z - c.cz; if (dx * dx + dz * dz > (c.br + r) * (c.br + r)) continue;
-    const [lx, lz] = toLocal(c, x, z);
+    const lx = dx * c.c - dz * c.s, lz = dx * c.s + dz * c.c;
     const qx = clamp(lx, -c.hx, c.hx), qz = clamp(lz, -c.hz, c.hz);
     if ((lx - qx) ** 2 + (lz - qz) ** 2 < r * r) return true;
   }
@@ -870,32 +930,33 @@ function blockedAt(x, z, r, yLo = 0.3, yHi = 1.7) {
 }
 /* ray vs everything solid. returns distance or Infinity */
 function rayWorld(o, d, maxT, hitInfo) {
+  const ox = o.x, oy = o.y, oz = o.z, vx = d.x, vy = d.y, vz = d.z;
   let best = maxT, bestCol = null;
-  for (const c of COL) {
+  for (let i = 0; i < COL.length; i++) {
     // sphere reject
-    const px = c.cx - o.x, py = c.cy - o.y, pz = c.cz - o.z;
-    const tc = px * d.x + py * d.y + pz * d.z;
-    if (tc < -c.bs || tc - c.bs > best) continue;
-    const dd = px * px + py * py + pz * pz - tc * tc; if (dd > c.bs * c.bs) continue;
-    const [lox, loz] = toLocal(c, o.x, o.z);
-    const ldx = d.x * c.c - d.z * c.s, ldz = d.x * c.s + d.z * c.c;
-    let t0 = 0, t1 = best;
-    const slab = (oo, dd2, lo, hi) => {
-      if (Math.abs(dd2) < 1e-9) return oo >= lo && oo <= hi;
-      let a = (lo - oo) / dd2, b = (hi - oo) / dd2; if (a > b) { const t = a; a = b; b = t; }
-      if (a > t0) t0 = a; if (b < t1) t1 = b; return t0 <= t1;
-    };
-    if (!slab(lox, ldx, -c.hx, c.hx)) continue;
-    if (!slab(o.y, d.y, c.y0, c.y1)) continue;
-    if (!slab(loz, ldz, -c.hz, c.hz)) continue;
+    const c = COL[i], bs = c.bs, px = c.cx - ox, py = c.cy - oy, pz = c.cz - oz;
+    const tc = px * vx + py * vy + pz * vz;
+    if (tc < -bs || tc - bs > best) continue;
+    const dd = px * px + py * py + pz * pz - tc * tc; if (dd > bs * bs) continue;
+    // then the box, a pair of sides at a time
+    const dx = ox - c.cx, dz = oz - c.cz, lox = dx * c.c - dz * c.s, loz = dx * c.s + dz * c.c;
+    const ldx = vx * c.c - vz * c.s, ldz = vx * c.s + vz * c.c;
+    let t0 = 0, t1 = best, a, b;
+    if (Math.abs(ldx) < 1e-9) { if (!(lox >= -c.hx && lox <= c.hx)) continue; }
+    else { a = (-c.hx - lox) / ldx; b = (c.hx - lox) / ldx; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (!(t0 <= t1)) continue; }
+    if (Math.abs(vy) < 1e-9) { if (!(oy >= c.y0 && oy <= c.y1)) continue; }
+    else { a = (c.y0 - oy) / vy; b = (c.y1 - oy) / vy; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (!(t0 <= t1)) continue; }
+    if (Math.abs(ldz) < 1e-9) { if (!(loz >= -c.hz && loz <= c.hz)) continue; }
+    else { a = (-c.hz - loz) / ldz; b = (c.hz - loz) / ldz; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (!(t0 <= t1)) continue; }
     if (t0 < best) { best = t0; bestCol = c; }
   }
   if (d.y < -1e-6) { const t = -o.y / d.y; if (t > 0 && t < best) { const x = o.x + d.x * t, z = o.z + d.z * t; if (onFloor(x, z)) { best = t; bestCol = 'floor'; } } }
   if (hitInfo) hitInfo.col = bestCol;
   return bestCol ? best : Infinity;
 }
+const _los = new THREE.Vector3();
 function losClear(a, b) {
-  const d = new THREE.Vector3().subVectors(b, a); const L = d.length(); d.divideScalar(L);
+  const d = _los.subVectors(b, a); const L = d.length(); d.divideScalar(L);
   return rayWorld(a, d, L - 0.05) === Infinity;
 }
 
@@ -948,9 +1009,9 @@ function genMaze(N, M, rng) {
 
 /* ---------- build everything ---------- */
 // What stands where, and what blocks a person or a shot, is decided here and nowhere else; skyline.js (SKY) only draws it.
-// The random numbers must be drawn in this order, or everyone's map changes.
+// The random numbers must be drawn in this order, or everyone's map changes. Each `yield` is a place where the page may draw and answer a tap (see boot).
 const LIGHT = { hemi: 0.95, moon: 0.7 };
-function buildWorld(scene, renderer) {
+function* buildWorld(scene) {
   const rng = mulberry32(777);
   scene.background = new THREE.Color(0x05060f);
   scene.fog = new THREE.FogExp2(0x10142a, 0.0068);
@@ -1003,6 +1064,7 @@ function buildWorld(scene, renderer) {
         const lx = -W / 2 + (j + 1) * b.csx, lz = (i + 0.5) * b.csz, [x, z] = at(lx, lz);
         colAdd(x, z, T, b.csz + T, b.yaw, 0, BRIDGE_H); SKY.mazeWall(b, at, lx, lz, b.csz + T, false, BRIDGE_H, T);
       }
+      yield;
     }
   }
 
@@ -1031,14 +1093,14 @@ function buildWorld(scene, renderer) {
       let x, z, w, d;
       if (side < 2) { x = t.x + mid; z = t.z + (side === 0 ? -h + 0.2 : h - 0.2); w = len; d = 0.4; }
       else { z = t.z + mid; x = t.x + (side === 2 ? -h + 0.2 : h - 0.2); w = 0.4; d = len; }
-      colAdd(x, z, w, d, 0, 0, 0.6, 'border'); SKY.parapet(x, z, w, d, t.color);
+      colAdd(x, z, w, d, 0, 0, 0.6, 'border'); SKY.parapet(x, z, w, d, t.color); yield;
     }
     // lamps around the edge
     const lampSpots = [];
     for (let k = -h + 2; k <= h - 2; k += 7) { lampSpots.push([t.x + k, t.z - h + 0.9], [t.x + k, t.z + h - 0.9], [t.x - h + 0.9, t.z + k], [t.x + h - 0.9, t.z + k]); }
     for (const [lx, lz] of lampSpots) {
       if (inBridge(lx, lz, 2)) continue;
-      colAdd(lx, lz, 0.18, 0.18, 0, 0, 3.4, 'post'); SKY.lamp(lx, lz);
+      colAdd(lx, lz, 0.18, 0.18, 0, 0, 3.4, 'post'); SKY.lamp(lx, lz); yield;
     }
     // spawn pads on corner towers (outer side, away from the middle)
     const pads = [];
@@ -1083,7 +1145,7 @@ function buildWorld(scene, renderer) {
       if (flagSpot && Math.hypot(flagSpot.x - px, flagSpot.z - pz) < 5) continue;
       if (placed.some(p => Math.hypot(p[0] - px, p[1] - pz) < 3.6)) continue;
       if (t.center && Math.hypot(px - t.x, pz - t.z) < 3.5) continue;
-      placed.push([px, pz]);
+      placed.push([px, pz]); yield;
       const kind = trng();
       const rot = trng() < 0.5 ? 0 : Math.PI / 2;
       if (kind < 0.34) { // crates
@@ -1113,25 +1175,27 @@ function buildWorld(scene, renderer) {
     }
     // DC CODE sign on every face of every main tower
     for (const [fx, fz, ry] of FACES) SKY.billboard(t.x + fx * h, -17, t.z + fz * h, h * 1.3, h * 0.33, ry, 'DC CODE', '#33e1ff', true);
+    yield;
     // giant billboards on the tower faces
     for (const [fx, fz, ry] of FACES) {
       if (trng() < 0.35 && !t.center) continue;
       const word = signWords[signI++ % signWords.length], col = pick(['#33e1ff', '#ff4fd8', '#ffe14d', '#6dff4d', '#ff7a2b', '#b47cff'], trng);
-      SKY.billboard(t.x + fx * h, -5 - trng() * 6, t.z + fz * h, h * 1.4, h * 0.35, ry, word, col, true);
+      SKY.billboard(t.x + fx * h, -5 - trng() * 6, t.z + fz * h, h * 1.4, h * 0.35, ry, word, col, true); yield;
     }
   }
 
-  buildCity(scene, rng);
+  yield* buildCity(scene, rng);
   lightningGroup = new THREE.Group(); lightningGroup.visible = false; scene.add(lightningGroup);
-  SKY.finish(scene);
-  buildRain(scene);
-  buildNav();
+  yield* SKY.finish(scene);
+  buildRain(scene); yield;
+  yield* buildNav();
 }
 
 /* ----- endless city below ----- */
-function buildCity(scene, rng) {
+function* buildCity(scene, rng) {
   const list = [], beacons = [];
   for (let gx = -420; gx <= 420; gx += 24) for (let gz = -420; gz <= 420; gz += 24) {
+    if (gz === -420) yield;
     const x = gx + (rng() - 0.5) * 8, z = gz + (rng() - 0.5) * 8;
     const w = 9 + rng() * 9, d = 9 + rng() * 9;
     if (TOWERS.some(t => Math.abs(x - t.x) < t.h + w / 2 + 4 && Math.abs(z - t.z) < t.h + d / 2 + 4)) continue;
@@ -1151,7 +1215,7 @@ function buildCity(scene, rng) {
     }
     if (rng() < 0.4) beacons.push(x + (rng() - 0.5) * w * 0.6, top + 0.6, z + (rng() - 0.5) * d * 0.6);
   }
-  SKY.city(list);
+  yield; SKY.city(list); yield;
   const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(beacons, 3));
   beaconMat = new THREE.PointsMaterial({ color: 0xff3040, size: 3.2, map: TEX.glow, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
   scene.add(new THREE.Points(bg, beaconMat));
@@ -1175,34 +1239,35 @@ function makeBolt() {
 
 /* ----- rain ----- */
 const RAIN_N = 4200, RAIN_BOX = 70, RAIN_H = 46;
+// The drops fall in the vertex shader: each has a place, a speed and a time, and where it is now follows from those, so a frame of rain
+// is a few numbers instead of 4200 drops worked out and sent to the graphics chip. A drop that has fallen out of the bottom starts
+// again at the top somewhere else. None is drawn inside the closed bridges or under the rooftops.
+const RAIN = { t: { value: 0 }, cam: { value: new THREE.Vector3() }, hop: 0.7548776662 };
 function buildRain(scene) {
-  const pos = new Float32Array(RAIN_N * 6);
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const m = new THREE.LineBasicMaterial({ color: 0xa8c4ff, transparent: true, opacity: 0.42, fog: true });
-  rainObj = new THREE.LineSegments(g, m); rainObj.frustumCulled = false; scene.add(rainObj);
-  rainObj.userData.drops = Array.from({ length: RAIN_N }, () => ({ x: (Math.random() - 0.5) * RAIN_BOX, y: Math.random() * RAIN_H - 20, z: (Math.random() - 0.5) * RAIN_BOX, v: 34 + Math.random() * 12 }));
+  const d = new Float32Array(RAIN_N * 8), p = new Float32Array(RAIN_N * 6), g = new THREE.BufferGeometry();
+  for (let i = 0; i < RAIN_N; i++) { const o = i * 8, x = (Math.random() - 0.5) * RAIN_BOX, y = Math.random() * RAIN_H - 20, z = (Math.random() - 0.5) * RAIN_BOX, v = 34 + Math.random() * 12; d[o] = d[o + 4] = x / RAIN_BOX + 0.5; d[o + 1] = d[o + 5] = y + 24; d[o + 2] = d[o + 6] = z / RAIN_BOX + 0.5; d[o + 3] = d[o + 7] = v; p[i * 6 + 3] = 1; }
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('drop', new THREE.BufferAttribute(d, 4));
+  const f = v => v.toFixed(5), m = new THREE.LineBasicMaterial({ color: 0xa8c4ff, transparent: true, opacity: 0.42, fog: true });
+  m.onBeforeCompile = sh => {
+    sh.uniforms.uT = RAIN.t; sh.uniforms.uCam = RAIN.cam;
+    sh.vertexShader = 'uniform float uT; uniform vec3 uCam; attribute vec4 drop; float dry;\n' +
+      'bool under(vec3 w) {\n' +
+      `  if (w.y > -0.6 && w.y < ${f(BRIDGE_H + 0.5)}) {\n` + BRIDGES.map(b => `    { vec2 d = w.xz - vec2(${f(b.ax)}, ${f(b.az)}); float a = d.x * ${f(b.c)} - d.y * ${f(b.s)}, l = d.x * ${f(b.s)} + d.y * ${f(b.c)}; if (abs(a) <= ${f(BRIDGE_W / 2 + 0.6)} && l >= -0.6 && l <= ${f(b.L + 0.6)}) return true; }\n`).join('') + '  }\n' +
+      '  if (w.y < 0.0) {\n' + TOWERS.map(t => `    if (abs(w.x - ${f(t.x)}) <= ${f(t.h)} && abs(w.z - ${f(t.z)}) <= ${f(t.h)}) return true;\n`).join('') + '  }\n  return false;\n}\n' +
+      sh.vertexShader.replace('#include <begin_vertex>', `float fall = drop.y - drop.w * uT, turn = floor(fall / ${f(RAIN_H)}), y = fall - turn * ${f(RAIN_H)};
+        vec3 at = uCam + vec3((fract(drop.x + turn * ${RAIN.hop} + (${f(RAIN_H)} - y) / drop.w * ${f(5 / RAIN_BOX)}) - 0.5) * ${f(RAIN_BOX)}, y - 24.0, (fract(drop.z + turn * 0.5698402910) - 0.5) * ${f(RAIN_BOX)});
+        dry = under(at) ? 1.0 : 0.0;
+        vec3 transformed = at + position.x * vec3(-0.15, 0.9, 0.0);`).replace('#include <fog_vertex>', '#include <fog_vertex>\n  if (dry > 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
+  };
+  rainObj = new THREE.LineSegments(g, m); rainObj.frustumCulled = false; rainObj.matrixAutoUpdate = false; scene.add(rainObj);
 }
 function updateRain(dt, cam, density) {
-  const drops = rainObj.userData.drops; const arr = rainObj.geometry.attributes.position.array;
-  const wind = 5.0, n = Math.floor(RAIN_N * density);
-  for (let i = 0; i < RAIN_N; i++) {
-    const d = drops[i]; const o = i * 6;
-    if (i >= n) { arr[o] = arr[o + 3] = 0; arr[o + 1] = arr[o + 4] = -999; arr[o + 2] = arr[o + 5] = 0; continue; }
-    d.y -= d.v * dt; d.x += wind * dt;
-    let wx = cam.position.x + d.x, wz = cam.position.z + d.z;
-    if (d.y < -24) { d.y += RAIN_H; d.x = (Math.random() - 0.5) * RAIN_BOX; d.z = (Math.random() - 0.5) * RAIN_BOX; }
-    if (d.x > RAIN_BOX / 2) d.x -= RAIN_BOX;
-    wx = cam.position.x + d.x; wz = cam.position.z + d.z;
-    const wy = cam.position.y + d.y;
-    // no rain inside the enclosed bridges or under rooftops
-    let hide = false;
-    if (wy > -0.6 && wy < BRIDGE_H + 0.5 && inBridge(wx, wz, 0.6)) hide = true;
-    else if (wy < 0 && towerAt(wx, wz)) hide = true;
-    if (hide) { arr[o + 1] = arr[o + 4] = -999; continue; }
-    arr[o] = wx; arr[o + 1] = wy; arr[o + 2] = wz;
-    arr[o + 3] = wx - wind * 0.03; arr[o + 4] = wy + 0.9; arr[o + 5] = wz;
+  RAIN.t.value += dt; RAIN.cam.value.copy(cam.position); rainObj.geometry.setDrawRange(0, Math.floor(RAIN_N * density) * 2);
+  if (RAIN.t.value > 400) {   // a graphics chip's numbers get coarse when they grow, so every few minutes each drop takes where it is now as its new start
+    const at = rainObj.geometry.attributes.drop, d = at.array, fr = v => v - Math.floor(v);
+    for (let o = 0; o < d.length; o += 4) { const fall = d[o + 1] - d[o + 3] * RAIN.t.value, turn = Math.floor(fall / RAIN_H); d[o] = fr(d[o] + turn * RAIN.hop); d[o + 1] = fall - turn * RAIN_H; d[o + 2] = fr(d[o + 2] + turn * 0.5698402910); }
+    at.needsUpdate = true; RAIN.t.value = 0;
   }
-  rainObj.geometry.attributes.position.needsUpdate = true;
 }
 
 /* ================= navigation graph for bots ================= */
@@ -1213,7 +1278,7 @@ function segClear(x1, z1, x2, z2, r = 0.38) {
   for (let i = 0; i <= steps; i++) { const t = i / steps, x = x1 + (x2 - x1) * t, z = z1 + (z2 - z1) * t; if (!onFloor(x, z) || blockedAt(x, z, r)) return false; }
   return true;
 }
-function buildNav() {
+function* buildNav() {
   const towerGrids = [];
   for (const [ti, t] of TOWERS.entries()) {
     const grid = {};
@@ -1231,7 +1296,7 @@ function buildNav() {
         link(n, m);
       }
     }
-    towerGrids.push(Object.values(grid));
+    towerGrids.push(Object.values(grid)); yield;
   }
   for (const b of BRIDGES) {
     const cells = [];
@@ -1240,7 +1305,7 @@ function buildNav() {
       if (i < b.N - 1 && !b.maze.wA[i][j]) link(cells[i][j], cells[i + 1][j]);
       if (j < b.M - 1 && !b.maze.wB[i][j]) link(cells[i][j], cells[i][j + 1]);
     }
-    b.cells = cells;
+    b.cells = cells; yield;
     for (const [row, ti] of [[0, b.t1], [b.N - 1, b.t2]]) {
       for (const n of cells[row]) for (const m of towerGrids[ti]) {
         if (Math.hypot(n.x - m.x, n.z - m.z) < 4.6 && segClear(n.x, n.z, m.x, m.z, 0.3)) link(n, m);
@@ -1248,21 +1313,22 @@ function buildNav() {
     }
   }
 }
-function nearestNode(x, z) { let best = null, bd = 1e9; for (const n of NODES) { const d = (n.x - x) ** 2 + (n.z - z) ** 2; if (d < bd) { bd = d; best = n; } } return best; }
+function nearestNode(x, z) { let best = null, bd = 1e9; for (let i = 0; i < NODES.length; i++) { const n = NODES[i], d = (n.x - x) ** 2 + (n.z - z) ** 2; if (d < bd) { bd = d; best = n; } } return best; }
+const PF = { n: 0, at: 0 };   // one set of number lists for every search, told apart by a stamp
 function findPath(a, b) {
   if (!a || !b) return null;
-  const g = new Map(), from = new Map(), open = [[0, a]]; g.set(a, 0);
-  const hfn = n => Math.hypot(n.x - b.x, n.z - b.z);
-  const closed = new Set();
-  while (open.length) {
-    // small binary heap
-    let bi = 0; for (let i = 1; i < open.length; i++) if (open[i][0] < open[bi][0]) bi = i;
-    const [, cur] = open[bi]; open[bi] = open[open.length - 1]; open.pop();
-    if (cur === b) { const path = [cur]; let c = cur; while (from.has(c)) { c = from.get(c); path.push(c); } return path.reverse(); }
-    if (closed.has(cur)) continue; closed.add(cur);
-    for (const nb of cur.nb) {
-      const ng = g.get(cur) + Math.hypot(nb.x - cur.x, nb.z - cur.z);
-      if (ng < (g.has(nb) ? g.get(nb) : 1e9)) { g.set(nb, ng); from.set(nb, cur); open.push([ng + hfn(nb), nb]); }
+  if (PF.n !== NODES.length) { const n = PF.n = NODES.length; PF.at = 0; PF.g = new Float64Array(n); PF.seen = new Uint32Array(n); PF.shut = new Uint32Array(n); PF.from = new Int32Array(n); PF.of = []; PF.on = []; for (const c of NODES) c.nd = c.nb.map(q => Math.hypot(q.x - c.x, q.z - c.z)); }
+  const { g, seen, shut, from, of, on } = PF, at = ++PF.at; let open = 1;
+  g[a.id] = 0; seen[a.id] = at; from[a.id] = -1; of[0] = 0; on[0] = a;
+  while (open) {
+    let bi = 0; for (let i = 1; i < open; i++) if (of[i] < of[bi]) bi = i;
+    const cur = on[bi]; open--; of[bi] = of[open]; on[bi] = on[open];
+    if (cur === b) { const path = [cur]; let c = from[cur.id]; while (c >= 0) { path.push(NODES[c]); c = from[c]; } return path.reverse(); }
+    if (shut[cur.id] === at) continue; shut[cur.id] = at;
+    const nb = cur.nb, nd = cur.nd, gc = g[cur.id];
+    for (let k = 0; k < nb.length; k++) {
+      const q = nb[k], ng = gc + nd[k];
+      if (ng < (seen[q.id] === at ? g[q.id] : 1e9)) { g[q.id] = ng; seen[q.id] = at; from[q.id] = cur.id; of[open] = ng + Math.hypot(q.x - b.x, q.z - b.z); on[open++] = q; }
     }
   }
   return null;
@@ -1295,14 +1361,17 @@ function setIndoors(inside) {
   AU.rainG.gain.setTargetAtTime(inside ? 0.11 : 0.16, t, 0.15);
   AU.windG.gain.setTargetAtTime(inside ? 0.08 : 0.22, t, 0.3);
 }
+const EAR = { x: NaN, qx: NaN, f: new THREE.Vector3(), u: new THREE.Vector3() };
 function updateListener(cam) {
-  if (!AU.ctx) return; const L = AU.ctx.listener, t = AU.ctx.currentTime;
-  const f = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), u = new THREE.Vector3(0, 1, 0).applyQuaternion(cam.quaternion);
+  if (!AU.ctx) return; const L = AU.ctx.listener, t = AU.ctx.currentTime, p = cam.position, q = cam.quaternion, { f, u } = EAR;
+  if (EAR.ctx === AU.ctx && EAR.x === p.x && EAR.y === p.y && EAR.z === p.z && EAR.qx === q.x && EAR.qy === q.y && EAR.qz === q.z && EAR.qw === q.w) return;   // standing still
+  const at = !(EAR.ctx === AU.ctx && EAR.x === p.x && EAR.y === p.y && EAR.z === p.z), face = !(EAR.ctx === AU.ctx && EAR.qx === q.x && EAR.qy === q.y && EAR.qz === q.z && EAR.qw === q.w);
+  EAR.ctx = AU.ctx; EAR.x = p.x; EAR.y = p.y; EAR.z = p.z; EAR.qx = q.x; EAR.qy = q.y; EAR.qz = q.z; EAR.qw = q.w;
+  if (face) { f.set(0, 0, -1).applyQuaternion(q); u.set(0, 1, 0).applyQuaternion(q); }
   if (L.positionX) {
-    L.positionX.setValueAtTime(cam.position.x, t); L.positionY.setValueAtTime(cam.position.y, t); L.positionZ.setValueAtTime(cam.position.z, t);
-    L.forwardX.setValueAtTime(f.x, t); L.forwardY.setValueAtTime(f.y, t); L.forwardZ.setValueAtTime(f.z, t);
-    L.upX.setValueAtTime(u.x, t); L.upY.setValueAtTime(u.y, t); L.upZ.setValueAtTime(u.z, t);
-  } else { L.setPosition(cam.position.x, cam.position.y, cam.position.z); L.setOrientation(f.x, f.y, f.z, u.x, u.y, u.z); }
+    if (at) { L.positionX.setValueAtTime(p.x, t); L.positionY.setValueAtTime(p.y, t); L.positionZ.setValueAtTime(p.z, t); }
+    if (face) { L.forwardX.setValueAtTime(f.x, t); L.forwardY.setValueAtTime(f.y, t); L.forwardZ.setValueAtTime(f.z, t); L.upX.setValueAtTime(u.x, t); L.upY.setValueAtTime(u.y, t); L.upZ.setValueAtTime(u.z, t); }
+  } else { if (at) L.setPosition(p.x, p.y, p.z); if (face) L.setOrientation(f.x, f.y, f.z, u.x, u.y, u.z); }
 }
 let _listenerPos = new THREE.Vector3();
 function outNode(pos) {
@@ -1313,7 +1382,7 @@ function outNode(pos) {
 }
 function tooFar(pos, max = 110) { return pos && _listenerPos.distanceTo(pos) > max; }
 function nz(out, { dur = 0.1, type = 'bandpass', f = 1500, f2 = null, q = 1, gain = 0.5, delay = 0, buf = null, attack = 0.002 }) {
-  const ctx = AU.ctx, t = ctx.currentTime + delay;
+  const ctx = out.context, t = ctx.currentTime + delay;
   const s = ctx.createBufferSource(); s.buffer = buf || AU.noise; s.loop = true; s.playbackRate.value = 0.8 + Math.random() * 0.4;
   const fl = ctx.createBiquadFilter(); fl.type = type; fl.frequency.setValueAtTime(f, t); fl.Q.value = q;
   if (f2) fl.frequency.exponentialRampToValueAtTime(f2, t + dur);
@@ -1321,14 +1390,32 @@ function nz(out, { dur = 0.1, type = 'bandpass', f = 1500, f2 = null, q = 1, gai
   s.connect(fl).connect(g).connect(out); s.start(t, Math.random() * 1.5); s.stop(t + dur + 0.05);
 }
 function osc(out, { type = 'sine', f = 200, f2 = null, dur = 0.1, gain = 0.4, delay = 0 }) {
-  const ctx = AU.ctx, t = ctx.currentTime + delay;
+  const ctx = out.context, t = ctx.currentTime + delay;
   const o = ctx.createOscillator(); o.type = type; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
   const g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g).connect(out); o.start(t); o.stop(t + dur + 0.05);
 }
-function sGun(type, pos, rarity = 0) {
-  if (!AU.ctx || tooFar(pos)) return; const out = outNode(pos);
-  const v = pos ? 1 : 0.75;
+// The sounds that never stop in a match (shots and steps) are mixed down once: up to four takes of each, made off to the side by the
+// browser (OfflineAudioContext) the first time it is wanted, then played back as one sound instead of six or nine parts every time.
+// Until a take is ready, and in a browser that can't, the parts play as they always did.
+const TAKES = new Map(), OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+function play(key, secs, pos, v, make) {
+  let k = TAKES.get(key); if (!k) TAKES.set(key, k = { list: [], busy: !OAC, i: 0 });
+  if (!k.busy && k.list.length < 4) {
+    k.busy = true;
+    try {
+      const oc = new OAC(1, Math.ceil(secs * AU.ctx.sampleRate), AU.ctx.sampleRate); make(oc.destination, 1);
+      oc.oncomplete = e => { k.list.push(e.renderedBuffer); k.busy = false; };
+      const r = oc.startRendering(); if (r && r.catch) r.catch(() => { });
+    } catch (e) { }   // (it stays busy, so it isn't tried again)
+  }
+  let out = outNode(pos); if (!k.list.length) return make(out, v);
+  if (v !== 1) { const g = AU.ctx.createGain(); g.gain.value = v; g.connect(out); out = g; }
+  const s = AU.ctx.createBufferSource(); s.buffer = k.list[k.i++ % k.list.length]; s.connect(out); s.start();
+}
+const GUN_SECS = { shotgun: 0.45, sniper: 0.77, launcher: 0.52, rail: 0.57 };
+function sGun(type, pos, rarity = 0) { if (!AU.ctx || tooFar(pos)) return; play(type, GUN_SECS[type] || 0.24, pos, pos ? 1 : 0.75, (out, v) => gunSound(out, v, type)); }
+function gunSound(out, v, type) {
   switch (type) {
     case 'pistol': nz(out, { f: 1900, q: 0.8, dur: 0.13, gain: 0.7 * v }); osc(out, { f: 160, f2: 55, dur: 0.09, gain: 0.6 * v }); break;
     case 'ar': nz(out, { f: 1400, q: 0.9, dur: 0.11, gain: 0.6 * v }); osc(out, { f: 120, f2: 50, dur: 0.08, gain: 0.55 * v }); break;
@@ -1351,10 +1438,11 @@ function sThunder(delay, near) {
   nz(out, { type: 'lowpass', f: 260, f2: 50, dur: 3.5, gain: 0.8, delay: delay + 0.4, buf: AU.brown, attack: 0.3 });
 }
 function sStep(surface, pos) {
-  if (!AU.ctx || tooFar(pos, 40)) return; const out = outNode(pos); const v = pos ? 1.3 : 0.5;
-  if (surface === 'glass') { osc(out, { type: 'triangle', f: 2600 + Math.random() * 900, f2: 1800, dur: 0.07, gain: 0.12 * v }); nz(out, { type: 'highpass', f: 4000, dur: 0.04, gain: 0.1 * v }); osc(out, { type: 'sine', f: 5200 + Math.random() * 600, dur: 0.05, gain: 0.04 * v, delay: 0.01 }); }
-  else { nz(out, { type: 'lowpass', f: 520, dur: 0.07, gain: 0.32 * v }); nz(out, { type: 'bandpass', f: 2600, q: 2, dur: 0.05, gain: 0.07 * v }); }
+  if (!AU.ctx || tooFar(pos, 40)) return;
+  play(surface === 'glass' ? 'glass' : 'floor', 0.13, pos, pos ? 1.3 : 0.5, surface === 'glass' ? glassStep : floorStep);
 }
+function glassStep(out, v) { osc(out, { type: 'triangle', f: 2600 + Math.random() * 900, f2: 1800, dur: 0.07, gain: 0.12 * v }); nz(out, { type: 'highpass', f: 4000, dur: 0.04, gain: 0.1 * v }); osc(out, { type: 'sine', f: 5200 + Math.random() * 600, dur: 0.05, gain: 0.04 * v, delay: 0.01 }); }
+function floorStep(out, v) { nz(out, { type: 'lowpass', f: 520, dur: 0.07, gain: 0.32 * v }); nz(out, { type: 'bandpass', f: 2600, q: 2, dur: 0.05, gain: 0.07 * v }); }
 function sHit(kill, head) { if (!AU.ctx) return; if (kill) { osc(AU.sfx, { type: 'square', f: 880, dur: 0.09, gain: 0.18 }); osc(AU.sfx, { type: 'square', f: 1320, dur: 0.16, gain: 0.18, delay: 0.08 }); } else osc(AU.sfx, { type: 'square', f: head ? 1800 : 1200, dur: 0.04, gain: 0.1 }); }
 function sShield(pos) {
   if (!AU.ctx || tooFar(pos, 60)) return; const out = outNode(pos);
@@ -1416,8 +1504,14 @@ function cleanName(n) {
 }
 function withTimeout(p, ms, msg) { let t; return Promise.race([p, new Promise((_, rej) => { t = setTimeout(() => rej(new Error(msg)), ms); })]).finally(() => clearTimeout(t)); }
 const NET_BLOCKED = "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play Solo vs bots.";
+// Scripts added while the page runs are for online play and signing in (Firebase brings in one of Google's own too). The loading screen takes
+// any script that fails for a broken game unless it says defer, so they are marked that way: a match against bots can do without them
+new MutationObserver(l => { for (const m of l) for (const s of m.addedNodes) if (s.tagName === 'SCRIPT') s.defer = true; }).observe(document.head, { childList: true });
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Could not load ' + src)); document.head.appendChild(s); }); }
-function setNetMsg(t, err) { const m = $('#netMsg'); if (!m) return; m.textContent = t || ''; m.classList.toggle('bad', !!err); }
+function setNetMsg(t, err) {
+  const m = $('#netMsg'); if (!m) return; const was = m.textContent; m.textContent = t || ''; m.classList.toggle('bad', !!err);
+  if (t && (!was || err) && document.body.classList.contains('touch') && m.getBoundingClientRect().bottom > innerHeight - 60) m.scrollIntoView({ block: 'center', behavior: 'smooth' });   // phones: it may be below the screen
+}
 const r2 = v => Math.round(v * 100) / 100;
 const r3 = v => Math.round(v * 1000) / 1000;
 let _myColor = null;
@@ -1514,11 +1608,11 @@ async function netJoin(room, isPublic) {
   NET.room = room; NET.code = room.slice(ROOM_PREFIX.length); NET.isPublic = !!isPublic;
   NET.refs = { room: roomRef, players: roomRef.child('players'), me: roomRef.child('players/' + NET.uid) };
   NET.others.clear(); NET.lastEv.clear(); NET.lastSent = {}; NET.evOut = []; NET.pendHits.clear(); NET.pendHurt.clear();
-  NET.rs = null; NET.host = null; NET.hostUid = null; NET.loaded = false; NET.mode = 'client';
+  NET.rs = null; NET.host = null; NET.hostUid = null; NET.loaded = false; NET.mode = 'client'; hiddenClock();
   NET.j = Math.round(netNow()); NET.evSeq = NET.j; NET.joinedAt = performance.now(); NET.lastTick = 0;
   const s0 = netState();
   try { await withTimeout(NET.refs.me.set(s0), 10000, NET_BLOCKED); }
-  catch (e) { NET.refs = null; NET.mode = 'off'; throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'denied') + ').'); }
+  catch (e) { NET.refs = null; NET.mode = 'off'; hiddenClock(); throw new Error(e.message === NET_BLOCKED ? NET_BLOCKED : 'The database rules blocked the game (' + (e.code || e.message || 'denied') + ').'); }
   for (const k in s0) if (k !== 'ts') NET.lastSent[k] = JSON.stringify(s0[k]);
   NET.refs.me.onDisconnect().remove();
   const r = NET.refs;
@@ -1539,7 +1633,7 @@ async function netCount(room) {
 function netLeave() {
   clearInterval(NET.pubTimer); clearInterval(NET.tickTimer);
   if (NET.refs) { const r = NET.refs; try { r.players.off(); r.me.onDisconnect().cancel(); r.me.remove(); } catch (e) { } }
-  NET.refs = null; NET.room = null; NET.code = ''; NET.mode = 'off'; NET.others.clear(); NET.hostUid = null; NET.rs = null; NET.host = null; NET.isPublic = false;
+  NET.refs = null; NET.room = null; NET.code = ''; NET.mode = 'off'; hiddenClock(); NET.others.clear(); NET.hostUid = null; NET.rs = null; NET.host = null; NET.isPublic = false;
   NET.evOut = []; NET.pendHits.clear(); NET.pendHurt.clear();
 }
 function netClose() { netLeave(); }
@@ -1681,7 +1775,7 @@ function applyHostState(v) {
   if (!NET.rs || NET.rs.id !== G.matchId || !Array.isArray(v.ch)) return;
   const bm = v.bm && typeof v.bm === 'object' ? v.bm : {};
   const ids = new Set();
-  for (const row of v.ch) {
+  for (const row of v.ch.slice(0, MAX_PLAYERS * 2)) {
     if (!Array.isArray(row) || typeof row[0] !== 'string') continue;
     const id = row[0]; ids.add(id);
     const [, alive, hp, sh, kills, deaths, prot, best, team, tier, boost, life, sx, sz, syaw] = row;
@@ -1745,7 +1839,7 @@ function netTick250() {
   const t = performance.now(), gap = t - (NET.lastTick || t); NET.lastTick = t;
   // a tab that was frozen (hidden on a phone, a sleeping laptop) goes to the back of the line, so it doesn't take the
   // host's job back with an old copy of the match
-  if (gap > 5000 && liveOthers().length) { NET.j = Math.round(netNow()); NET.soon = true; if (NET.mode === 'host') { NET.mode = 'client'; NET.hostUid = null; } }
+  if (gap > 5000 && liveOthers().length) { NET.j = Math.round(netNow()); NET.soon = true; if (NET.mode === 'host') { NET.mode = 'client'; hiddenClock(); NET.hostUid = null; } }
   for (const [k, o] of NET.others) if (netNow() - o.ts > LIVE_MS * 3) onNodeGone(k);
   if (NET.loaded && t - NET.joinedAt > 1500) {
     const h = netElect();
@@ -1753,7 +1847,7 @@ function netTick250() {
       const was = NET.hostUid; NET.hostUid = h;
       if (h === NET.uid) becomeHost(was);
       else {
-        NET.mode = 'client';
+        NET.mode = 'client'; hiddenClock();
         const o = NET.others.get(h); if (o) { NET.host = o.v; if (o.v.rs && typeof o.v.rs === 'object') NET.rs = o.v.rs; NET.lastEv.set(h, Math.max(NET.lastEv.get(h) || 0, maxEv(o.v.ev))); }
         if (was) addFeedNote(cleanName(o ? o.v.n : '') + ' is the host now');
         clientFollow();
@@ -1766,7 +1860,7 @@ function netTick250() {
   if (lobbyDirty) { lobbyDirty = false; renderLobby(); }
 }
 function becomeHost(was) {
-  NET.mode = 'host';
+  NET.mode = 'host'; hiddenClock();
   const rs = NET.rs && typeof NET.rs.id === 'number' ? Object.assign({}, NET.rs) : null;
   if (!rs) NET.rs = { id: 0, st: 'lobby', md: roomMode(), bl: botLevelSetting(), nb: NET.isPublic ? PUB_BOTS : profile.settings.bots, t0: 0, len: 0, et: 0 };
   else NET.rs = rs;
@@ -1887,6 +1981,7 @@ async function enterRoom(room, isPublic) {
   finally { setBusy(false); }
 }
 async function joinRoomCode(code) {
+  if (!ARENA.up) { audioInit(); await arenaUp(); }
   code = sanitizeRoom(code) || randomRoom();
   const inp = $('#room'); if (inp) inp.value = code; store.set('room', code);
   // a public lobby's code joins it as the public lobby it is
@@ -1894,7 +1989,7 @@ async function joinRoomCode(code) {
   await enterRoom(ROOM_PREFIX + code, pub);
 }
 async function quickMatch() {
-  audioInit(); setBusy(true); setNetMsg('Finding a lobby…');
+  audioInit(); if (!ARENA.up) await arenaUp(); setBusy(true); setNetMsg('Finding a lobby…');
   try {
     await netInit();
     const rooms = (curMode() === 'ctf' ? PUB_ROOMS.ctf : PUB_ROOMS.ffa).map(r => ROOM_PREFIX + r);
@@ -1909,7 +2004,7 @@ async function quickMatch() {
 // the public lobbies on the menu, with how many people are in each
 let _pubT = 0, _pubBusy = false;
 async function refreshPublic(force) {
-  const el = $('#pubList'); if (!el || $('#menu').hidden || netActive() || _pubBusy) return;
+  const el = $('#pubList'); if (!el || $('#menu').hidden || netActive() || _pubBusy || (document.hidden && !force)) return;
   if (!force && performance.now() - _pubT < 8000) return;
   _pubBusy = true; _pubT = performance.now();
   try {
@@ -1926,7 +2021,7 @@ async function refreshPublic(force) {
 }
 setInterval(() => refreshPublic(false), 2000);
 // English / Español switched (lang.js): redraw the menu screen (its countdown and lists) and the HUD line built here
-document.addEventListener('backroom:lang', () => { if (!$('#menu').hidden) showScreen(curScreen); if (G.state === 'play') hudBoard(); });
+document.addEventListener('backroom:lang', () => { _html.clear(); if (!$('#menu').hidden) showScreen(curScreen); if (G.state === 'play') hudBoard(); });
 
 /* clicks: copy links, join a public lobby */
 document.addEventListener('click', e => {
@@ -1940,7 +2035,7 @@ function addFeedNote(text) {
   const d = document.createElement('div'); d.className = 'k'; d.innerHTML = `<span style="color:var(--sun)">${esc(text)}</span>`;
   const f = $('#feed'); f.prepend(d); while (f.children.length > 7) f.lastChild.remove(); setTimeout(() => d.remove(), 5000);
 }
-function retag(ch) { ch.model.root.remove(ch.tag.sprite); const t = makeTag(ch.name, ch.isPlayer, false, ch.team ?? -1); ch.model.root.add(t.sprite); t.draw(Math.max(0, ch.hp), ch.sh); return t; }
+function retag(ch) { ch.model.root.remove(ch.tag.sprite); ch.tag.free(); const t = makeTag(ch.name, ch.isPlayer, false, ch.team ?? -1); ch.model.root.add(t.sprite); t.draw(Math.max(0, ch.hp), ch.sh); return t; }
 
 
 /* ================= engine + match ================= */
@@ -1964,12 +2059,14 @@ function botLevel() { return netActive() && NET.rs ? clamp(NET.rs.bl | 0, 0, 3) 
 function botDiff() { return DIFF[Math.max(1, botLevel()) - 1]; }
 // "No bots" applies to online lobbies; a solo match always gets bots (medium)
 function wantedBots(humans) {
-  if (netActive()) { const rs = NET.rs || {}; return (rs.bl | 0) === 0 || partyRoom() ? 0 : Math.max(0, (rs.nb || profile.settings.bots) - humans); }
+  if (netActive()) { const rs = NET.rs || {}; return (rs.bl | 0) === 0 || partyRoom() ? 0 : Math.max(0, clamp((rs.nb || profile.settings.bots) | 0, 0, MAX_PLAYERS) - humans); }
   return Math.max(0, profile.settings.bots - humans);
 }
 
+// asking after every shader whether it is all right makes the browser wait for each in turn, so only a page on this computer asks
+function quietShaders(r) { r.debug.checkShaderErrors = location.hostname === 'localhost' || location.hostname === '127.0.0.1'; }
 function initRenderer() {
-  renderer = new THREE.WebGLRenderer({ canvas: $('#game'), antialias: HI, powerPreference: 'high-performance' });
+  renderer = new THREE.WebGLRenderer({ canvas: $('#game'), antialias: HI, powerPreference: 'high-performance' }); quietShaders(renderer);
   applyQuality();
   renderer.autoClear = false;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -1982,34 +2079,36 @@ function initRenderer() {
   vmFlashLight = new THREE.PointLight(0xffd080, 0, 4, 1); vmFlashLight.position.set(0.3, -0.1, -1); vmScene.add(vmFlashLight);
   vmFlash = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.flash, color: 0xffe08a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true }));
   vmFlash.visible = false; vmScene.add(vmFlash);
-  addEventListener('resize', onResize);
+  addEventListener('resize', onResize); $('#game').addEventListener('webglcontextrestored', () => { LOOP.still = false; });
 }
 function applyQuality() {
+  if (!renderer) return; LOOP.still = false;
   const q = profile.settings.quality;
   renderer.setPixelRatio(Math.min(devicePixelRatio, q === 2 ? 2 : q === 1 ? 1.25 : 0.7));
   renderer.setSize(innerWidth, innerHeight);
 }
-function onResize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = vmCam.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); vmCam.updateProjectionMatrix(); }
+function onResize() { LOOP.still = false; renderer.setSize(innerWidth, innerHeight); camera.aspect = vmCam.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); vmCam.updateProjectionMatrix(); }
 
 /* ---------- effects ---------- */
 const FX = { tracers: [], pData: [], parts: null, flashes: [], dmgNums: [] };
-const P_MAX = 700;
+const P_MAX = 700, FX_AXIS = new THREE.Vector3(1, 1, 0).normalize();
 function initFX() {
   for (let i = 0; i < 48; i++) {
     const m = new THREE.Mesh(_unitBox, new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    m.visible = false; m.frustumCulled = false; scene.add(m); FX.tracers.push({ m, life: 0, max: 1 });
+    m.visible = false; m.frustumCulled = false; m.matrixAutoUpdate = false; scene.add(m); FX.tracers.push({ m, life: 0, max: 1 });
   }
   FX.parts = new THREE.InstancedMesh(_unitBox, new THREE.MeshBasicMaterial({ color: 0xffffff, fog: false }), P_MAX);
-  FX.parts.frustumCulled = false; scene.add(FX.parts);
+  FX.parts.frustumCulled = false; FX.parts.visible = false; scene.add(FX.parts);
   const z = new THREE.Matrix4().makeScale(0, 0, 0), w = new THREE.Color(1, 1, 1);
   for (let i = 0; i < P_MAX; i++) { FX.parts.setMatrixAt(i, z); FX.parts.setColorAt(i, w); FX.pData.push({ life: 0 }); }
   FX.pi = 0;
-  for (let i = 0; i < 16; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.visible = false; scene.add(s); FX.flashes.push({ s, life: 0, max: 1, sc: 1 }); }
+  for (let i = 0; i < 16; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX.glow, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false })); s.visible = false; s.matrixAutoUpdate = false; scene.add(s); FX.flashes.push({ s, life: 0, max: 1, sc: 1 }); }
 }
 function tracer(a, b, color, width = 0.035, life = 0.07) {
   const t = FX.tracers.find(x => x.life <= 0) || FX.tracers[0];
   const L = a.distanceTo(b); if (L < 0.05) return;
-  t.m.position.copy(a).add(b).multiplyScalar(0.5); t.m.scale.set(width, width, L); t.m.lookAt(b);
+  t.m.position.copy(a).add(b).multiplyScalar(0.5); t.m.scale.set(width, width, L);
+  t.m.updateMatrix(); t.m.lookAt(b); t.m.updateMatrix();   // (lookAt looks from where the matrix says it is, and nothing updates that by itself here)
   t.m.material.color.set(color); t.m.material.opacity = 1; t.m.visible = true; t.life = t.max = life;
 }
 const _c = new THREE.Color(), _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _s = new THREE.Vector3(), _p = new THREE.Vector3();
@@ -2026,11 +2125,11 @@ function burst(pos, color, n = 8, speed = 4, size = 0.12, life = 0.6, grav = 1) 
 }
 function flashAt(pos, color, scale = 3, life = 0.12) {
   const f = FX.flashes.find(x => x.life <= 0) || FX.flashes[0];
-  f.s.position.copy(pos); f.s.material.color.set(color); f.s.visible = true; f.life = f.max = life; f.sc = scale;
+  f.s.position.copy(pos); f.s.updateMatrix(); f.s.material.color.set(color); f.s.visible = true; f.life = f.max = life; f.sc = scale;
 }
 function updateFX(dt) {
   for (const t of FX.tracers) if (t.life > 0) { t.life -= dt; t.m.material.opacity = Math.max(0, t.life / t.max); if (t.life <= 0) t.m.visible = false; }
-  for (const f of FX.flashes) if (f.life > 0) { f.life -= dt; const k = f.life / f.max; f.s.scale.setScalar(f.sc * (1.2 - k * 0.4)); f.s.material.opacity = k; if (f.life <= 0) f.s.visible = false; }
+  for (const f of FX.flashes) if (f.life > 0) { f.life -= dt; const k = f.life / f.max; f.s.scale.setScalar(f.sc * (1.2 - k * 0.4)); f.s.updateMatrix(); f.s.material.opacity = k; if (f.life <= 0) f.s.visible = false; }
   let dirty = false;
   for (let i = 0; i < P_MAX; i++) {
     const p = FX.pData[i]; if (p.life <= 0) continue;
@@ -2040,10 +2139,11 @@ function updateFX(dt) {
     if (p.y < 0.05 && p.y > -0.5 && onFloor(p.x, p.z)) { p.y = 0.05; p.vy *= -0.3; p.vx *= 0.7; p.vz *= 0.7; }
     p.r += dt * 8;
     const s = p.s * Math.min(1, p.life / p.max * 2);
-    _q.setFromAxisAngle(_s.set(1, 1, 0).normalize(), p.r);
+    _q.setFromAxisAngle(FX_AXIS, p.r);
     FX.parts.setMatrixAt(i, _m4.compose(_p.set(p.x, p.y, p.z), _q, _s.set(s, s, s)));
   }
   if (dirty) FX.parts.instanceMatrix.needsUpdate = true;
+  FX.parts.visible = dirty;   // nothing flying about: 700 boxes of no size needn't be drawn
 }
 
 /* ---------- characters ---------- */
@@ -2062,47 +2162,66 @@ class Char {
     this.cur = this.weapons.findIndex(w => w); this.switchT = 0; this.lastDmgT = -99; this.lastAttacker = null; this.lastAttackerT = -99;
     this.respawnT = 0; this.onGround = true; this.stepDist = 0; this.protT = 0; this.shoveCD = 0; this.knockT = 0; this.lastShotT = -99;
     this.walk = 0; this.shoveAnim = 0; this.beamT = 0; this.surface = 'concrete';
-    const m = FIG.fighter(this.look); this.model = m; scene.add(m.root);
+    const m = FIG.fighter(this.look, null, false, true); this.model = m; scene.add(m.root);   // (its body and clothes come later: buildNext)
     this.tag = makeTag(name, isPlayer); m.root.add(this.tag.sprite);
     this.tpGuns = this.weapons.map(w => { if (!w) return null; const g = makeGunModel(w.def); g.scale.setScalar(GUN_SCALE); return g; });
     this.setGunModel();
-    if (isPlayer) m.root.visible = false;
+    if (isPlayer) m.root.visible = m.root.matrixWorldAutoUpdate = false;
     if (KIT) KIT.dress(this);   // what this fighter wears from the Locker (locker.js)
   }
   get w() { return this.weapons[this.cur]; }
   setGunModel() { const h = this.model.gunHolder; h.clear(); const g = this.tpGuns[this.cur]; if (g) { h.add(g); this.model.hold(this.weapons[this.cur].def.type); } }
   eye(out = new THREE.Vector3()) { return out.set(this.pos.x, this.pos.y + EYE, this.pos.z); }
-  dispose() { scene.remove(this.model.root); this.model.free(); if (this.beam) scene.remove(this.beam); }
+  dispose() { scene.remove(this.model.root); this.tag.free(); this.model.free(); if (this.beam) scene.remove(this.beam); }
+}
+// What a match can start without is made while it runs, a quarter of each frame's time: the other fighters' bodies, nearest first and a part at
+// a time, then the guns this player isn't holding. (All ten at once held the page for a second.) A fighter isn't drawn until its body is whole,
+// and nobody may be hurt by a fighter they can't see: one who shoots, or whose spawn protection has run out, is finished there and then, whatever it takes. This
+// player's own body is never seen, so it is never made. gone: how long the last frame took, in seconds. True while there is more to do
+let _half = null;
+function buildNext(gone) {
+  const t = performance.now(), p = G.player, ms = clamp(gone * 250, 6, 60);
+  for (const c of G.chars) if (!c.isPlayer && c.alive && (c.protT <= 0 || G.time - c.lastShotT < 1)) while (!c.model.built) c.model.step();
+  do {
+    if (!_half || _half.model.built || !_half.alive || !G.chars.includes(_half)) {
+      _half = null; let bd = Infinity;
+      for (const c of G.chars) if (!c.isPlayer && c.alive && !c.model.built) { const d = c.pos.distanceToSquared(camera.position); if (d < bd) { bd = d; _half = c; } }
+    }
+    if (_half) _half.model.step(); else { const w = p && p.weapons.find(w => w && !w.vm); if (!w) return false; makeVm(p, w); }
+  } while (performance.now() - t < ms);
+  return true;
 }
 
 /* ---------- collision & movement ---------- */
 function groundHeight(x, z, feet) {
   let h = -Infinity;
   if (feet > -0.35 && onFloor(x, z)) h = 0;
-  for (const c of COL) {
+  for (let i = 0; i < COL.length; i++) {
+    const c = COL[i];
     if (c.y1 > feet + 0.5 || c.y1 < h || c.kind === 'roof') continue;
     const dx = x - c.cx, dz = z - c.cz; if (dx * dx + dz * dz > (c.br + 0.3) ** 2) continue;
-    const [lx, lz] = toLocal(c, x, z);
-    if (Math.abs(lx) < c.hx + 0.22 && Math.abs(lz) < c.hz + 0.22) h = Math.max(h, c.y1);
+    if (Math.abs(dx * c.c - dz * c.s) < c.hx + 0.22 && Math.abs(dx * c.s + dz * c.c) < c.hz + 0.22) h = Math.max(h, c.y1);
   }
   return h;
 }
 const _n = new THREE.Vector3();
 function resolveCollisions(ch) {
-  const feet = ch.pos.y, top = feet + 2.2;
+  const pos = ch.pos, feet = pos.y, top = feet + 2.2;
   for (let it = 0; it < 2; it++) {
-    for (const c of COL) {
+    for (let i = 0; i < COL.length; i++) {
+      const c = COL[i];
       if (c.y1 <= feet + 0.45 || c.y0 >= top) continue;
-      const dx = ch.pos.x - c.cx, dz = ch.pos.z - c.cz; if (dx * dx + dz * dz > (c.br + RAD) ** 2) continue;
-      const [lx, lz] = toLocal(c, ch.pos.x, ch.pos.z);
+      const dx = pos.x - c.cx, dz = pos.z - c.cz; if (dx * dx + dz * dz > (c.br + RAD) ** 2) continue;
+      const lx = dx * c.c - dz * c.s, lz = dx * c.s + dz * c.c;
       const qx = clamp(lx, -c.hx, c.hx), qz = clamp(lz, -c.hz, c.hz);
-      let ex = lx - qx, ez = lz - qz; let d = Math.hypot(ex, ez);
+      let ex = lx - qx, ez = lz - qz; if (ex > RAD || ex < -RAD || ez > RAD || ez < -RAD) continue;
+      const d = Math.hypot(ex, ez);
       if (d >= RAD) continue;
       let px, pz;
       if (d > 1e-5) { px = ex / d * (RAD - d); pz = ez / d * (RAD - d); ex /= d; ez /= d; }
       else { const ox = c.hx - Math.abs(lx), oz = c.hz - Math.abs(lz); if (ox < oz) { ex = Math.sign(lx) || 1; ez = 0; px = ex * (ox + RAD); pz = 0; } else { ez = Math.sign(lz) || 1; ex = 0; pz = ez * (oz + RAD); px = 0; } }
-      const [wx, wz] = toWorldDir(c, px, pz); ch.pos.x += wx; ch.pos.z += wz;
-      const [nx, nz2] = toWorldDir(c, ex, ez); const vn = ch.vel.x * nx + ch.vel.z * nz2;
+      pos.x += px * c.c + pz * c.s; pos.z += -px * c.s + pz * c.c;
+      const nx = ex * c.c + ez * c.s, nz2 = -ex * c.s + ez * c.c, vn = ch.vel.x * nx + ch.vel.z * nz2;
       if (vn < 0) { ch.vel.x -= nx * vn; ch.vel.z -= nz2 * vn; }
     }
   }
@@ -2140,12 +2259,13 @@ function moveChar(ch, wx, wz, sprint, jump, dt) {
 /* ---------- shooting ---------- */
 const _ray = { o: new THREE.Vector3(), d: new THREE.Vector3() };
 function rayBox(o, d, x0, y0, z0, x1, y1, z1, maxT) {
-  let t0 = 0, t1 = maxT;
-  for (const [oo, dd, lo, hi] of [[o.x, d.x, x0, x1], [o.y, d.y, y0, y1], [o.z, d.z, z0, z1]]) {
-    if (Math.abs(dd) < 1e-9) { if (oo < lo || oo > hi) return Infinity; continue; }
-    let a = (lo - oo) / dd, b = (hi - oo) / dd; if (a > b) { const t = a; a = b; b = t; }
-    if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return Infinity;
-  }
+  let t0 = 0, t1 = maxT, a, b;
+  if (Math.abs(d.x) < 1e-9) { if (o.x < x0 || o.x > x1) return Infinity; }
+  else { a = (x0 - o.x) / d.x; b = (x1 - o.x) / d.x; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return Infinity; }
+  if (Math.abs(d.y) < 1e-9) { if (o.y < y0 || o.y > y1) return Infinity; }
+  else { a = (y0 - o.y) / d.y; b = (y1 - o.y) / d.y; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return Infinity; }
+  if (Math.abs(d.z) < 1e-9) { if (o.z < z0 || o.z > z1) return Infinity; }
+  else { a = (z0 - o.z) / d.z; b = (z1 - o.z) / d.z; if (a > b) { const t = a; a = b; b = t; } if (a > t0) t0 = a; if (b < t1) t1 = b; if (t0 > t1) return Infinity; }
   return t0;
 }
 function rayChars(o, d, maxT, shooter) {
@@ -2169,6 +2289,7 @@ function spreadDir(d, spread, out) {
 }
 function muzzleWorld(ch, out = new THREE.Vector3()) {
   if (ch.isPlayer) {
+    if (ch.w && !ch.w.vm) makeVm(ch, ch.w);
     const vm = ch.w && ch.w.vm; if (!vm) return out.copy(camera.position);
     const m = vm.userData.gun.userData.muzzle; out.copy(m); vm.userData.gun.localToWorld(out); // in vm-camera space
     out.multiplyScalar(1); out.z *= 1; return camera.localToWorld(out.set(out.x, out.y, out.z));
@@ -2406,7 +2527,7 @@ function spawnChar(ch, at) {
   ch.yaw = s.yaw; ch.pitch = 0; ch.hp = 100; ch.sh = 100; ch.alive = true; ch.joining = false; ch.protT = 2.2; ch.onGround = true; ch.knockT = 0;
   for (const w of ch.weapons) if (w) { w.ammo = w.st.mag; w.reloadT = 0; w.cd = 0; w.spin = 0; }
   ch.cur = ch.weapons.findIndex(w => w); ch.setGunModel();
-  ch.model.root.visible = !ch.isPlayer; ch.tag.draw(100, 100);
+  ch.model.root.visible = !ch.isPlayer && ch.model.built; ch.tag.draw(100, 100);
   if (ch.ai) { ch.ai.path = null; ch.ai.target = null; ch.ai.goal = null; }
   if (ch.isPlayer) { hudVitals(); hudWeapon(); $('#death').style.display = 'none'; }
 }
@@ -2558,7 +2679,7 @@ function updateBot(b, dt) {
 }
 function safeStep(b, wx, wz) {
   if (!wx && !wz) return true;
-  for (const k of [0.8, 1.6]) { const x = b.pos.x + wx * k, z = b.pos.z + wz * k; if (!onFloor(x, z)) return false; }
+  if (!onFloor(b.pos.x + wx * 0.8, b.pos.z + wz * 0.8) || !onFloor(b.pos.x + wx * 1.6, b.pos.z + wz * 1.6)) return false;
   // stay off the very edge of rooftops
   const t = towerAt(b.pos.x + wx * 1.2, b.pos.z + wz * 1.2);
   if (t && !inBridge(b.pos.x + wx, b.pos.z + wz, 0.5) && (Math.abs(b.pos.x + wx * 1.2 - t.x) > t.h - 0.9 || Math.abs(b.pos.z + wz * 1.2 - t.z) > t.h - 0.9)) return false;
@@ -2592,22 +2713,22 @@ function onPlayerShot(st, shots) {
   if (st.scope && G.ads > 0.5) G.adsHold = 0.25;
   G.shake = Math.max(G.shake, st.type === 'shotgun' || st.type === 'sniper' || st.type === 'rail' || st.type === 'launcher' ? 0.12 : 0.03);
 }
-function buildViewmodels(p) {
-  for (const w of p.weapons) {
-    if (!w) continue;
-    const grp = new THREE.Group();
-    const gun = makeGunModel(w.def, KIT ? KIT.mySkin() : 0, true); gun.scale.setScalar(0.5); grp.add(gun); grp.userData.gun = gun;
-    grp.add(FIG.hands(p.look, w.def.type, KIT ? KIT.wearOf(p) : null));
-    grp.visible = false; vmScene.add(grp); w.vm = grp;
-  }
+// the player's own guns and hands: the one in use now, the others in the next frames (buildNext)
+function buildViewmodels(p) { for (const w of p.weapons) if (w) w.vm = null; if (p.w) makeVm(p, p.w); }
+function makeVm(p, w) {
+  const grp = new THREE.Group();
+  const gun = makeGunModel(w.def, KIT ? KIT.mySkin() : 0, true); gun.scale.setScalar(0.5); grp.add(gun); grp.userData.gun = gun;
+  const hands = FIG.hands(p.look, w.def.type, KIT ? KIT.wearOf(p) : null); grp.add(hands); grp.userData.hands = hands;
+  grp.visible = false; vmScene.add(grp); w.vm = grp;
 }
-const VM_BASE = new THREE.Vector3(0.26, -0.26, -0.62), VM_ADS = new THREE.Vector3(0, -0.115, -0.5);
+function dropVm(w) { if (!w || !w.vm) return; vmScene.remove(w.vm); if (w.vm.userData.hands.geometry) w.vm.userData.hands.geometry.dispose(); w.vm = null; }   // (the hands are this gun's own; the gun's shape is shared)
+const VM_BASE = new THREE.Vector3(0.26, -0.26, -0.62), VM_ADS = new THREE.Vector3(0, -0.115, -0.5), _vmAt = new THREE.Vector3();
 function updateViewmodel(dt) {
   const p = G.player;
   for (const w of p.weapons) if (w && w.vm) w.vm.visible = false;
   vmFlash.visible = false;
   if (!p.alive || !p.w) return;
-  const w = p.w, vm = w.vm; const st = w.st;
+  const w = p.w; if (!w.vm) makeVm(p, w); const vm = w.vm, st = w.st;
   const scoped = st.scope && G.ads > 0.85;
   vm.visible = !scoped;
   const at = SKY.lightAt(p.pos.x, p.pos.z), lit = (k, m) => k + at[m] * 2.2 + G.flash * 2;
@@ -2615,7 +2736,7 @@ function updateViewmodel(dt) {
   G.vmKick = Math.max(0, (G.vmKick || 0) - dt * 9);
   const sp = Math.hypot(p.vel.x, p.vel.z) / SPEED;
   const bob = p.onGround ? Math.sin(p.walk * 2.2) * 0.018 * sp : 0, bobx = p.onGround ? Math.cos(p.walk * 1.1) * 0.014 * sp : 0;
-  const base = VM_BASE.clone().lerp(VM_ADS, G.ads);
+  const base = _vmAt.copy(VM_BASE).lerp(VM_ADS, G.ads);
   vm.position.set(base.x + bobx + (G.swayX || 0), base.y + bob - (G.swayY || 0) * 0.5, base.z + G.vmKick * 0.07);
   let rx = G.vmKick * 0.12, ry = -0.04 * (1 - G.ads), rz = 0;
   if (w.reloadT > 0) { const k = 1 - w.reloadT / st.reload; const s = Math.sin(k * Math.PI); vm.position.y -= s * 0.22; rx -= s * 0.6; rz = s * 0.5; }
@@ -2624,14 +2745,15 @@ function updateViewmodel(dt) {
   vm.rotation.set(rx, ry, rz);
   if (G.vmFlashT > 0) {
     G.vmFlashT -= dt; vmFlash.visible = !scoped;
-    const m = vm.userData.gun.userData.muzzle; const mp = m.clone(); vm.userData.gun.localToWorld(mp); vmFlash.position.copy(mp);
+    const m = vm.userData.gun.userData.muzzle; vm.userData.gun.localToWorld(vmFlash.position.copy(m));
     vmFlash.scale.setScalar(0.22 + Math.random() * 0.12); vmFlash.material.rotation = Math.random() * 3;
   } else vmFlashLight.intensity = 0;
 }
+const _pe = new THREE.Vector3(), _po = new THREE.Vector3();
 function updatePlayer(dt) {
   const p = G.player;
   if (!p.alive) {
-    p.respawnT -= dt; $('#deathCd').textContent = p.joining ? '' : Math.max(1, Math.ceil(p.respawnT));
+    p.respawnT -= dt; setText($('#deathCd'), p.joining ? '' : String(Math.max(1, Math.ceil(p.respawnT))));
     // camera drifts up and watches the killer
     camera.position.y += dt * 0.8;
     const k = p.killer && p.killer.alive ? p.killer : null;
@@ -2655,7 +2777,7 @@ function updatePlayer(dt) {
   // camera
   G.recoilVis = Math.max(0, (G.recoilVis || 0) - dt * 2.5);
   G.shake = Math.max(0, G.shake - dt * 1.6);
-  const eye = p.eye();
+  const eye = p.eye(_pe);
   const bob = p.onGround ? Math.sin(p.walk * 2.2) * 0.04 * Math.min(1, Math.hypot(p.vel.x, p.vel.z) / SPEED) : 0;
   camera.position.set(eye.x + (Math.random() - 0.5) * G.shake * 0.3, eye.y + bob + (Math.random() - 0.5) * G.shake * 0.3, eye.z);
   camera.rotation.set(p.pitch + G.recoilVis * 0.08, p.yaw, 0);
@@ -2666,12 +2788,12 @@ function updatePlayer(dt) {
   if (G.wheel) { const n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + (G.wheel > 0 ? 1 : -1) + n) % n; if (p.weapons[i]) break; } switchWeapon(p, i); G.wheel = 0; }
   const aim = dirFrom(p.yaw, p.pitch, _aim);
   camera.updateMatrixWorld();
-  const origin = camera.position.clone();
+  const origin = _po.copy(camera.position);
   G.pressBuf = (G.pressBuf || 0) - dt;
   const shots = updateWeapon(p, G.mouse.l || tAct.fire || G.pressBuf > 0, G.pressBuf > 0, aim, origin, dt);
   if (shots) G.pressBuf = 0;
   if (p.protT > 0) { p.protT -= dt; if (G.mouse.l || tAct.fire) p.protT = 0; }
-  $('#spawnProt').style.display = p.protT > 0 ? 'block' : 'none';
+  setStyle($('#spawnProt'), 'display', p.protT > 0 ? 'block' : 'none');
   if (p.shoveAnim > 0) p.shoveAnim -= dt;
   setIndoors(!!inBridge(p.pos.x, p.pos.z) && p.pos.y < BRIDGE_H);
 }
@@ -2680,7 +2802,7 @@ function playerDied(killer, def, fell) {
   $('#death').style.display = 'flex'; $('#death h2').textContent = 'ELIMINATED';
   $('#deathBy').innerHTML = killer ? `${fell ? 'Knocked off the tower by' : 'Taken down by'} <b style="color:var(--sun)">${esc(killer.name)}</b>${def && !fell ? ` · <span style="color:${RARITIES[def.r].color}">${esc(def.name)}</span>` : ''}` : (fell ? 'You fell off the tower' : 'Eliminated');
   G.ads = 0; camera.fov = profile.settings.fov; camera.updateProjectionMatrix();
-  $('#scope').style.display = 'none';
+  $('#scope').style.display = 'none'; $('#hud').classList.remove('scoped');
 }
 function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
@@ -2703,7 +2825,7 @@ function animChar(ch, dt) {
   m.arms[0].rotation.x = Math.PI / 2 + ch.pitch * 0.85 + push * 0.3;   // both hands are on the gun, so both arms turn as one
   m.torso.rotation.y = Math.sin(ch.walk * 2.2) * 0.05 * sp;
   // spawn shield shimmer
-  m.root.visible = !ch.isPlayer && (ch.protT <= 0 || Math.floor(G.time * 12) % 2 === 0);
+  m.root.visible = !ch.isPlayer && m.built && (ch.protT <= 0 || Math.floor(G.time * 12) % 2 === 0);
   if (!ch.isPlayer && ch.protT > 0) ch.protT -= dt;
 }
 
@@ -2731,7 +2853,7 @@ function makePuppet(id, name, look, guns) {
 function clearMatch() {
   for (const c of G.chars) c.dispose();
   for (const p of G.proj) scene.remove(p.m);
-  for (const w of (G.player ? G.player.weapons : [])) if (w && w.vm) vmScene.remove(w.vm);
+  for (const w of (G.player ? G.player.weapons : [])) dropVm(w);
   G.chars = []; G.proj = []; G.noise = []; G.player = null; G.forceEnd = false;
   for (const s of FLAG_SPOTS) { s.mesh.visible = false; s.ring.visible = false; }
   $('#ctfBar').hidden = true; if (CORE.mesh) CORE.mesh.visible = true;
@@ -2749,7 +2871,7 @@ function startMatch() {
   const p = new Char(cleanName(profile.name) || 'You', profile.look, true, tierGuns(0), online ? NET.uid : 'me');
   p.tier = 0;
   G.player = p; G.chars.push(p); buildViewmodels(p);
-  G.time = 0; G.lastSec = -1; G.state = 'play'; G.paused = false;
+  G.time = 0; G.lastSec = -1; G.state = 'play'; G.paused = false; LOOP.more = true;
   G.nextBolt = 3; G.ads = 0; G.hintT = 9;
   $('#menu').hidden = true; $('#endScreen').hidden = true; $('#pause').hidden = true; $('#lobby').hidden = true; $('#hud').hidden = false;
   $('#feed').innerHTML = ''; $('#hint').style.opacity = 1;
@@ -2817,19 +2939,21 @@ function quitToMenu() {
   showScreen('main');
 }
 function lockPointer() {
-  if (touchUI) { G.noLock = true; return; }
+  if (touchUI || PAD.on) { G.noLock = true; return; }
   const cv = $('#game');
   try {
     const r = cv.requestPointerLock && cv.requestPointerLock();
     if (r && r.catch) r.catch(() => { G.noLock = true; });
   } catch (e) { G.noLock = true; }
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!netActive() && !G.paused)setPaused(true)});
 function setPaused(v) {
   if (G.state !== 'play') return;
   G.paused = v; $('#pause').hidden = !v;
   G.mouse.l = G.mouse.r = false; G.keys = {}; for (const k in tAct) tAct[k] = false;
   $('#pauseInvite').hidden = !netActive() || NET.isPublic;
-  $('#pauseNote').textContent = netActive() ? 'The match keeps going while you are paused.' : touchUI ? 'Tap Resume to carry on.' : 'Click Resume to grab the mouse again.';
+  $('#pauseNote').textContent = netActive() ? 'The match keeps going while you are paused.' : touchUI || PAD.on ? 'Tap Resume to carry on.' : 'Click Resume to grab the mouse again.';
   if (netActive()) $('#pauseLink').value = inviteLink();
 }
 
@@ -2853,13 +2977,16 @@ function updateWeather(dt) {
 }
 
 /* ================= HUD ================= */
+// Everything here runs every frame or close to it, so nothing is written to the page unless it is different from what is there.
+const setText = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+const setStyle = (el, k, v) => { if (el.style[k] !== v) el.style[k] = v; };
+let _bars = null;
 function hudVitals() {
   const p = G.player; if (!p) return;
   const sh = Math.max(0, p.sh), hp = Math.max(0, p.hp);
-  const sb = $('#shieldBar'), hb = $('#healthBar');
-  sb.querySelector('.f').style.width = sh + '%'; sb.querySelector('.ghost').style.width = sh + '%'; sb.querySelector('b').textContent = Math.ceil(sh);
-  hb.querySelector('.f').style.width = hp + '%'; hb.querySelector('.ghost').style.width = hp + '%'; hb.querySelector('b').textContent = Math.ceil(hp);
-  $('#lowhp').style.display = hp < 35 && p.alive ? 'block' : 'none';
+  if (!_bars) _bars = ['#shieldBar', '#healthBar'].map(id => { const e = $(id); return { f: e.querySelector('.f'), g: e.querySelector('.ghost'), b: e.querySelector('b'), v: -1 }; });
+  for (let i = 0; i < 2; i++) { const B = _bars[i], v = Math.round((i ? hp : sh) * 5) / 5, n = String(Math.ceil(i ? hp : sh)); if (v !== B.v) { B.v = v; B.f.style.width = B.g.style.width = v + '%'; } setText(B.b, n); }
+  setStyle($('#lowhp'), 'display', hp < 35 && p.alive ? 'block' : 'none');
 }
 function hudWeapon() {
   const p = G.player; const w = p.w;
@@ -2869,37 +2996,37 @@ function hudWeapon() {
   hudAmmo(); buildCrosshair();
 }
 function hudAmmo() {
-  const w = G.player.w; if (!w) { $('#ammo').textContent = ''; return; }
-  $('#ammo').innerHTML = `${w.ammo}<small> / ${w.st.mag}</small>`;
-  $('#ammo').style.color = w.ammo <= Math.ceil(w.st.mag * 0.2) ? 'var(--red)' : '';
+  const w = G.player.w, el = $('#ammo'); if (!w) { el.textContent = ''; return; }
+  if (el.children.length !== 1) el.innerHTML = '0<small></small>';
+  setText(el.firstChild, String(w.ammo)); setText(el.lastChild, ` / ${w.st.mag}`);
+  setStyle(el, 'color', w.ammo <= Math.ceil(w.st.mag * 0.2) ? 'var(--red)' : '');
 }
 function buildSlotsHud() {
-  $('#slots').innerHTML = G.player.weapons.map((w, i) => `<div class="s ${w ? '' : 'empty'}" style="${w ? 'border-color:' + RARITIES[w.def.r].color + '88' : ''}"><b>${i + 1}</b>${w ? `<img alt="" src="${gunThumb(w.def)}">` : ''}</div>`).join('');
+  $('#slots').innerHTML = G.player.weapons.map((w, i) => `<div class="s ${w ? '' : 'empty'}" style="${w ? 'border-color:' + RARITIES[w.def.r].color + '88' : ''}"><b>${i + 1}</b>${w ? `<img alt="" data-gun="${esc(w.def.id)}" src="${thumbSrc(w.def)}">` : ''}</div>`).join('');
 }
+let _cross = null;
 function buildCrosshair() {
   const w = G.player && G.player.w; const ch = $('#crosshair');
   const type = w ? w.st.type : 'ar';
-  ch.dataset.type = type;
-  ch.innerHTML = '<i class="dot"></i><i></i><i></i><i></i><i></i>';
+  if (ch.dataset.type !== type) ch.dataset.type = type;
+  if (!_cross) { ch.innerHTML = '<i class="dot"></i><i></i><i></i><i></i><i></i>'; _cross = { ch, lines: [...ch.querySelectorAll('i:not(.dot)')], px: -1, len: -1 }; }
 }
 function updateCrosshair() {
-  const p = G.player; const w = p.w; const ch = $('#crosshair');
-  const scoped = w && w.st.scope && G.ads > 0.85 && p.alive;
-  $('#scope').style.display = scoped ? 'block' : 'none';
-  ch.style.display = scoped || !p.alive ? 'none' : 'block';
+  const p = G.player, w = p.w, C = _cross;
+  const scoped = !!(w && w.st.scope && G.ads > 0.85 && p.alive);
+  setStyle($('#scope'), 'display', scoped ? 'block' : 'none'); if ($('#hud').classList.contains('scoped') !== scoped) $('#hud').classList.toggle('scoped', scoped);
+  setStyle(C.ch, 'display', scoped || !p.alive ? 'none' : 'block');
   if (!w) return;
   let sp = w.st.spread * (G.ads > 0.5 ? (w.st.scope ? 0.2 : 0.45) : 1) + Math.hypot(p.vel.x, p.vel.z) / SPEED * 0.012 + (p.onGround ? 0 : 0.025) + (G.recoilVis || 0) * 0.04;
-  const px = 5 + sp / Math.tan(camera.fov * Math.PI / 360) * innerHeight * 0.5;
-  const lines = ch.querySelectorAll('i:not(.dot)'); const len = w.st.type === 'shotgun' ? 6 : 9;
-  const pos = [[0, -1], [0, 1], [-1, 0], [1, 0]];
-  lines.forEach((l, i) => {
-    const [x, y] = pos[i];
-    if (x === 0) { l.style.width = '3px'; l.style.height = len + 'px'; l.style.left = '-1.5px'; l.style.top = (y < 0 ? -px - len : px) + 'px'; }
-    else { l.style.height = '3px'; l.style.width = len + 'px'; l.style.top = '-1.5px'; l.style.left = (x < 0 ? -px - len : px) + 'px'; }
-  });
+  const px = 5 + sp / Math.tan(camera.fov * Math.PI / 360) * innerHeight * 0.5, len = w.st.type === 'shotgun' ? 6 : 9;
+  if (C.len !== len) {
+    C.len = len; C.px = -1;
+    C.lines.forEach((l, i) => { const up = i < 2; l.style[up ? 'width' : 'height'] = '3px'; l.style[up ? 'height' : 'width'] = len + 'px'; l.style[up ? 'left' : 'top'] = '-1.5px'; });
+  }
+  if (!scoped && Math.abs(C.px - px) > 0.2) { C.px = px; const L = C.lines; L[0].style.top = L[2].style.left = -px - len + 'px'; L[1].style.top = L[3].style.left = px + 'px'; }
   const rl = $('#reloadbar');
-  if (w.reloadT > 0) { rl.style.display = 'block'; rl.firstElementChild.style.width = (1 - w.reloadT / w.st.reload) * 100 + '%'; }
-  else rl.style.display = 'none';
+  if (w.reloadT > 0) { setStyle(rl, 'display', 'block'); rl.firstElementChild.style.width = (1 - w.reloadT / w.st.reload) * 100 + '%'; }
+  else setStyle(rl, 'display', 'none');
 }
 function hitMarker(kill, head) {
   const h = $('#hitmark'); h.classList.toggle('kill', !!kill);
@@ -2931,22 +3058,30 @@ function addFeed(killer, victim, def, head, wname, fell) {
   f.prepend(d); while (f.children.length > 6) f.lastChild.remove();
   setTimeout(() => d.remove(), 7000);
 }
+const _html = new Map();   // what was last put in each part, so the same thing isn't built again
+function setHTML(el, h) { if (_html.get(el) !== h) { _html.set(el, h); el.innerHTML = h; } }
 function hudBoard() {
   const sorted = G.chars.slice().sort((a, b) => b.kills - a.kills || a.deaths - b.deaths);
   const top = sorted.slice(0, 8); if (!top.includes(G.player)) top[7] = G.player;
-  $('#board').innerHTML = top.map(c => `<div class="r ${c.isPlayer ? 'me' : ''}"><span>${sorted.indexOf(c) + 1}</span><span class="n" style="${c.team >= 0 && !c.isPlayer ? 'color:' + (c.team ? '#ff7088' : '#7cbcff') : ''}">${esc(c.name)}</span><b>${c.kills}</b></div>`).join('');
-  $('#mykills').textContent = (isCTF() && G.player.team >= 0 ? TX(TEAM_NAMES[G.player.team] + ' TEAM · ') : '') + TX('GUNS: {r} · ', { r: TX(RARITIES[G.player.tier || 0].name.toUpperCase()) }) + (netActive() ? (NET.isPublic ? TX('PUBLIC LOBBY · ') : TX('ROOM {c} · ', { c: NET.room.toUpperCase() })) : '') + TX('{k} KILLS · LEADER {l}', { k: G.player.kills, l: sorted[0].kills });
+  setHTML($('#board'), top.map(c => `<div class="r ${c.isPlayer ? 'me' : ''}"><span>${sorted.indexOf(c) + 1}</span><span class="n" style="${c.team >= 0 && !c.isPlayer ? 'color:' + (c.team ? '#ff7088' : '#7cbcff') : ''}">${esc(c.name)}</span><b>${c.kills}</b></div>`).join(''));
+  setText($('#mykills'), (isCTF() && G.player.team >= 0 ? TX(TEAM_NAMES[G.player.team] + ' TEAM · ') : '') + TX('GUNS: {r} · ', { r: TX(RARITIES[G.player.tier || 0].name.toUpperCase()) }) + (netActive() ? (NET.isPublic ? TX('PUBLIC LOBBY · ') : TX('ROOM {c} · ', { c: NET.room.toUpperCase() })) : '') + TX('{k} KILLS · LEADER {l}', { k: G.player.kills, l: sorted[0].kills }));
   if ($('#tabboard').style.display === 'block') $('#tabTable').innerHTML = scoreTable(sorted);
 }
-function drawMinimap() {
-  const cv = $('#minimap'), g = cv.getContext('2d'), S = 150, sc = S / 92;
-  const X = x => S / 2 + x * sc, Z = z => S / 2 + z * sc;
-  g.clearRect(0, 0, S, S);
+let _mapBase = null;   // the towers and bridges never move, so they are drawn once
+function mapBase(S, sc, X, Z) {
+  const c = makeCanvas(S, S), g = c.getContext('2d');
   for (const b of BRIDGES) {
     g.save(); g.translate(X(b.ax), Z(b.az)); g.rotate(-b.yaw);
     g.fillStyle = b.color + '55'; g.fillRect(-BRIDGE_W / 2 * sc, 0, BRIDGE_W * sc, b.L * sc); g.restore();
   }
   for (const t of TOWERS) { g.fillStyle = '#2a3260'; g.strokeStyle = t.color; g.lineWidth = 2; g.fillRect(X(t.x - t.h), Z(t.z - t.h), t.h * 2 * sc, t.h * 2 * sc); g.strokeRect(X(t.x - t.h), Z(t.z - t.h), t.h * 2 * sc, t.h * 2 * sc); }
+  return c;
+}
+function drawMinimap() {
+  const cv = $('#minimap'), g = cv.getContext('2d'), S = 150, sc = S / 92;
+  const X = x => S / 2 + x * sc, Z = z => S / 2 + z * sc;
+  if (!_mapBase) _mapBase = mapBase(S, sc, X, Z);
+  g.clearRect(0, 0, S, S); g.drawImage(_mapBase, 0, 0);
   if (isCTF()) for (const f of CTF.flags) { g.fillStyle = TEAM_COLORS[f.team]; g.strokeStyle = '#fff'; g.lineWidth = 1; g.fillRect(X(f.x) - 4, Z(f.z) - 4, 8, 8); if (f.state !== 'home') g.strokeRect(X(f.x) - 5, Z(f.z) - 5, 10, 10); }
   for (const c of G.chars) {
     if (c.isPlayer || !c.alive) continue;
@@ -3017,21 +3152,37 @@ function step(dt) {
   }
   updateProjectiles(dt);
   modeStep(dt);
-  G.noise = G.noise.filter(n => G.time - n.t < 4);
+  if (G.noise.some(n => !(G.time - n.t < 4))) G.noise = G.noise.filter(n => G.time - n.t < 4);
   if ((G.left <= 0 || G.forceEnd) && !isClient() && G.state === 'play') endMatch();
 }
-// a hidden host tab gets no animation frames, so keep the match running on a timer
-let _hiddenLast = performance.now();
-setInterval(() => {
+// A hidden host tab gets no animation frames, so keep the match running on a timer: everyone in the room plays the match this browser
+// runs. Only then: a hidden page with no online match has nothing to do and does nothing.
+let _hiddenLast = performance.now(), _hiddenT = 0;
+function hiddenClock() {
+  const on = document.hidden && netActive();
+  if (on && !_hiddenT) { if (performance.now() - _hiddenLast > 100) _hiddenLast = performance.now(); _hiddenT = setInterval(hiddenStep, 33); }
+  else if (!on && _hiddenT) { clearInterval(_hiddenT); _hiddenT = 0; }
+}
+function hiddenStep() {
   const now = performance.now(), dt = Math.min(0.1, (now - _hiddenLast) / 1000); _hiddenLast = now;
   if (document.hidden && netActive() && G.state === 'play') step(dt);
-}, 33);
+}
+document.addEventListener('visibilitychange', () => { LOOP.still = false; hiddenClock(); });
+// still: a solo match is paused and its picture is drawn, so there is nothing more to draw until something changes it (applyQuality, onResize
+// and coming back to the page set it false). more: fighters are still being made (buildNext). held: ../autores.js isn't judging how fast frames come, because these say nothing about drawing
+const LOOP = { still: false, held: true, more: false, gap: 0.12, part: 0.05 };
+function holdRes(v) { if (LOOP.held !== v) { LOOP.held = v; if (window.AutoRes && AutoRes.hold) AutoRes.hold(v); } }
 function frame() {
   requestAnimationFrame(frame);
-  let dt = Math.min(0.05, clock.getDelta());
+  PAD.poll();   // before the step, so a press counts in this very frame
+  if (ARENA.first) return;   // the loading screen is over everything, on the way to a match: nothing behind it to draw
+  const gone = clock.getDelta(), dt = Math.min(LOOP.gap, gone), stopped = G.state === 'play' && G.paused && !netActive();
   _hiddenLast = performance.now();
-  if (G.state === 'play' && (!G.paused || netActive())) {
-    step(dt);
+  if (!stopped) LOOP.still = false; else if (LOOP.still) return;
+  if (G.state === 'play' && !stopped) {
+    // a slow phone's long frame is played in parts no longer than a frame ever was, so the match runs at the same speed for everyone
+    for (let n = Math.max(1, Math.ceil(dt / LOOP.part - 1e-6)), h = dt / n; n > 0 && G.state === 'play'; n--) step(h);
+    const more = buildNext(gone); if (LOOP.more !== more) { LOOP.more = more; if (!more) thumbRun(); }
     modeVisual(dt);
     updateViewmodel(dt);
     updateHud(dt);
@@ -3041,11 +3192,14 @@ function frame() {
     const r = 78; camera.position.set(Math.cos(G.menuT) * r, 20 + Math.sin(G.menuT * 0.7) * 4, Math.sin(G.menuT) * r);
     camera.lookAt(0, -6, 0);
   }
-  if (G.state !== 'play' || !G.paused || netActive()) { updateWeather(dt); updateFX(dt); updateRain(dt, camera, profile.settings.quality === 0 ? 0.5 : 1); }
+  holdRes(stopped);
+  if (!stopped) { updateWeather(dt); updateFX(dt); updateRain(dt, camera, profile.settings.quality === 0 ? 0.5 : 1); }
   _listenerPos.copy(camera.position); updateListener(camera);
   renderer.clear(); renderer.render(scene, camera);
   if (G.state === 'play' && G.player) { renderer.clearDepth(); renderer.render(vmScene, vmCam); }
+  if (G.swayX || G.swayY) { const k = Math.pow(0.8, gone / 0.016); G.swayX = Math.abs(G.swayX * k) < 1e-5 ? 0 : G.swayX * k; G.swayY = Math.abs(G.swayY * k) < 1e-5 ? 0 : G.swayY * k; }   // the gun swings back
   if (KIT) KIT.update(dt);
+  LOOP.still = stopped;
 }
 // ---------- the Locker (locker.js; see BS_PUBLIC near the top) ----------
 let kitAsked = false;
@@ -3055,7 +3209,7 @@ function kitLoad() {
   (kitOn() && !window.BackRoomCosmetics ? loadScript('../cosmetics.js').catch(() => { }) : Promise.resolve()).then(() => loadScript('locker.js')).then(() => {
     KIT = window.BlockKit({ THREE, store, $, TX, makeGunModel, makeFighter: (look, wear) => FIG.fighter(look, wear, true), makeLook, tierGuns, env: shopEnv, sUI,
       get on() { return kitOn(); }, chars: () => G.chars, get player() { return G.player; }, get state() { return G.state; }, lookSeed: () => profile.look >>> 0,
-      vmRefresh() { const p = G.player; if (!p) return; for (const w of p.weapons) if (w && w.vm) vmScene.remove(w.vm); buildViewmodels(p); } });
+      vmRefresh() { const p = G.player; if (!p) return; for (const w of p.weapons) dropVm(w); buildViewmodels(p); LOOP.still = false; } });
     for (const [uid, ck] of kitSeen) KIT.heard(uid, ck);
     for (const c of G.chars) KIT.dress(c);
     KIT.access();
@@ -3071,6 +3225,7 @@ function bindInput() {
   addEventListener('keydown', e => {
     if (G.state !== 'play') return;
     if (e.code === 'Escape' && G.noLock) { setPaused(!G.paused); return; }
+    if (e.code === 'Escape' && !G.paused && document.pointerLockElement !== cv) { setPaused(true); return; }   // the mouse is not caught yet (after a controller)
     if (G.paused) return;
     G.keys[e.code] = true;
     const p = G.player;
@@ -3083,7 +3238,7 @@ function bindInput() {
     if (e.code === 'Space') e.preventDefault();
   });
   addEventListener('keyup', e => { G.keys[e.code] = false; if (e.code === 'Tab') $('#tabboard').style.display = 'none'; });
-  addEventListener('blur', () => { G.keys = {}; G.mouse.l = G.mouse.r = false; });
+  Controls.letGo(() => { G.keys = {}; G.mouse.l = G.mouse.r = false; $('#tabboard').style.display = 'none'; });
   cv.addEventListener('mousedown', e => {
     if (G.state !== 'play') return;
     if (G.paused) return;
@@ -3099,7 +3254,6 @@ function bindInput() {
     G.player.yaw -= e.movementX * s; G.player.pitch = clamp(G.player.pitch - e.movementY * s, -1.5, 1.5);
     G.swayX = clamp((G.swayX || 0) - e.movementX * 0.0003, -0.04, 0.04); G.swayY = clamp((G.swayY || 0) - e.movementY * 0.0003, -0.04, 0.04);
   });
-  setInterval(() => { G.swayX = (G.swayX || 0) * 0.8; G.swayY = (G.swayY || 0) * 0.8; }, 16);
   addEventListener('wheel', e => { if (G.state === 'play' && !G.paused) G.wheel = Math.sign(e.deltaY); }, { passive: true });
   document.addEventListener('pointerlockchange', () => {
     const locked = document.pointerLockElement === cv;
@@ -3127,6 +3281,30 @@ const tMove = { on: false, x: 0, y: 0 }, tAct = { fire: false, jump: false, aim:
 function setTouchUI(on) { touchUI = on; document.body.classList.toggle('touch', on); if (on) G.noLock = true; }
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touchUI) setTouchUI(true); }, true);
 const canAct = () => G.state === 'play' && !G.paused && G.player && G.player.alive;
+const swapNext = () => { if (!canAct()) return; const p = G.player, n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + 1) % n; if (p.weapons[i]) break; } switchWeapon(p, i); };
+const showBoard = on => { if (on && G.state !== 'play') return; $('#tabboard').style.display = on ? 'block' : 'none'; if (on) hudBoard(); };
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls
+const PAD = Controls.pad({
+  playing: () => G.state === 'play' && !G.paused,
+  move: (x, y) => { tMove.on = !!(x || y); tMove.x = x; tMove.y = y; },
+  look: (x, y, dt) => {
+    if (!canAct()) return;
+    const s = profile.settings.sens * dt * Math.pow(camera.fov / profile.settings.fov, 0.85);
+    G.player.yaw -= x * 3.4 * s; G.player.pitch = clamp(G.player.pitch - y * 2.3 * s, -1.5, 1.5);
+  },
+  buttons: { rt: 'fire', lt: 'aim', a: 'jump', x: 'reload', y: 'swap', b: 'shove', view: 'board' },
+  labels: { fire: 'Fire', aim: 'Aim / zoom', jump: 'Jump', reload: 'Reload', swap: 'Swap gun', shove: 'Shove', board: 'Scoreboard' },
+  press: (a, on) => {
+    if (a === 'board') return showBoard(on);
+    if (a in tAct) tAct[a] = on && !!canAct();
+    if (!on || !canAct()) return; audioInit();
+    if (a === 'fire') G.pressBuf = 0.18; else if (a === 'reload') startReload(G.player); else if (a === 'swap') swapNext(); else if (a === 'shove') tryShove(G.player);
+  },
+  pause: () => { G.noLock = true; setPaused(true); if (document.pointerLockElement) document.exitPointerLock(); },
+  resume: () => { if (G.state === 'play' && G.paused) setPaused(false); },
+  first: '#btnResume,#btnAgain,#btnLobbyStart,#btnSolo',
+  change: on => { if (on) { if (!document.pointerLockElement) G.noLock = true; } else if (!touchUI) G.noLock = false; }   // back to the mouse: the next click catches it
+});
 function bindTouch() {
   const look = (dx, dy) => {
     if (!canAct()) return;
@@ -3144,7 +3322,8 @@ function bindTouch() {
   {
     const stick = $('#tStick'), knob = stick.firstElementChild; let sid = null;
     const move = e => {
-      const r = stick.getBoundingClientRect(), R = r.width / 2; let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+      const r = stick.getBoundingClientRect(), R = r.width / 2; if (!R) return;   // (the match ended under the thumb: there is no stick to measure)
+      let x = (e.clientX - r.left - R) / R, y = (e.clientY - r.top - R) / R; const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
       tMove.x = Math.abs(x) < 0.12 ? 0 : x; tMove.y = Math.abs(y) < 0.12 ? 0 : y; knob.style.transform = 'translate(' + (x * R * 0.6) + 'px,' + (y * R * 0.6) + 'px)';
     };
     stick.addEventListener('pointerdown', e => { e.preventDefault(); sid = e.pointerId; tMove.on = true; try { stick.setPointerCapture(sid); } catch (_) { } move(e); });
@@ -3164,9 +3343,9 @@ function bindTouch() {
   tButton('#tJump', () => { if (canAct()) tAct.jump = true; }, () => { tAct.jump = false; });
   tButton('#tAim', () => { if (canAct()) tAct.aim = !tAct.aim; }, () => { $('#tAim').classList.toggle('on', !!tAct.aim); });
   tButton('#tReload', () => { if (canAct()) startReload(G.player); });
-  tButton('#tSwap', () => { if (!canAct()) return; const p = G.player, n = p.weapons.length; let i = p.cur; for (let k = 0; k < n; k++) { i = (i + 1) % n; if (p.weapons[i]) break; } switchWeapon(p, i); });
+  tButton('#tSwap', swapNext);
   tButton('#tShove', () => { if (canAct()) tryShove(G.player); });
-  tButton('#tBoard', () => { if (G.state === 'play') { $('#tabboard').style.display = 'block'; hudBoard(); } }, () => { $('#tabboard').style.display = 'none'; });
+  tButton('#tBoard', () => showBoard(true), () => showBoard(false));
   tButton('#tPause', () => { if (G.state === 'play' && !G.paused) setPaused(true); });
   // the gun slots in the HUD are buttons on a touch screen
   $('#slots').addEventListener('pointerdown', e => { const s = e.target.closest('.s'); if (!s || !touchUI || !canAct()) return; e.preventDefault(); switchWeapon(G.player, [...$('#slots').children].indexOf(s)); });
@@ -3194,7 +3373,7 @@ function applyTier(c, tier) {
   c.cur = c.weapons[cur] ? cur : 0; c.setGunModel();
   if (KIT) { c._gs = 0; KIT.dress(c); }   // a Locker gun skin on the new guns too
   if (c.isPlayer) {
-    for (const w of old) if (w && w.vm) vmScene.remove(w.vm);
+    for (const w of old) dropVm(w);
     buildViewmodels(c); buildSlotsHud(); hudWeapon();
     if (up) { const R = RARITIES[tier]; centerNote(`${R.name.toUpperCase()} GUNS UNLOCKED`, tier < 4 ? `Next upgrade at ${TIER_KILLS[tier + 1]} kills` : 'You have the best guns in the game', R.color); sCapture(true); }
   }
@@ -3341,7 +3520,7 @@ function showScreen(id) {
   curScreen = id;
   document.querySelectorAll('.navbtn').forEach(b => b.classList.toggle('on', b.dataset.scr === id));
   for (const s of ['main', 'loadouts', 'shop', 'settings']) $('#scr-' + s).hidden = s !== id;
-  ({ main: renderMain, loadouts: renderLoadouts, shop: renderShop, settings: renderSettings })[id]();
+  ({ main: renderMain, loadouts: renderLoadouts, shop: renderShop, settings: renderSettings })[id](); soonRun();
 }
 function rarityChip(def) { return `<span class="chip" style="--rc:${RARITIES[def.r].color}">${RARITIES[def.r].name.toUpperCase()}</span>`; }
 function levelPips(lv) { let s = '<div class="lvl">LV'; for (let i = 1; i <= MAX_LEVEL; i++) s += `<span class="${i <= lv ? 'on' : ''}"></span>`; return s + '</div>'; }
@@ -3358,7 +3537,7 @@ function gunCard(def, opts = {}) {
   if (opts.pick) { acts.length = 0; acts.push(`<button class="btn small" data-act="pick" data-id="${def.id}">Put in ${slot.name}</button>`); }
   return `<div class="gun" style="--rc:${RARITIES[def.r].color}">
     ${def.daily ? '<span class="new">TODAY</span>' : opts.feat ? '<span class="new">HOT</span>' : ''}
-    <img class="thumb" alt="${esc(def.name)}" src="${gunThumb(def)}">
+    <img class="thumb" alt="${esc(def.name)}" data-gun="${esc(def.id)}" src="${thumbSrc(def)}">
     ${rarityChip(def)}
     <div class="nm">${esc(def.name)}</div>
     <div class="meta"><span>${T.label}</span><span>${slot.name} slot</span></div>
@@ -3374,7 +3553,7 @@ function onGunAct(e) {
   const id = b.dataset.id, def = gunDef(id); sUI();
   if (b.dataset.act === 'get') { claimGun(id); toast(`${def.name} added to your guns`); }
   if (b.dataset.act === 'up') { const o = profile.owned[id]; if (o.level < MAX_LEVEL) { o.level++; saveProfile(); toast(`${def.name} upgraded to Lv${o.level}`); } }
-  if (b.dataset.act === 'equip') { profile.loadouts[profile.active].guns[TYPES[def.type].slot] = id; saveProfile(); toast(`Equipped in ${profile.loadouts[profile.active].name}`); }
+  if (b.dataset.act === 'equip') { profile.loadouts[profile.active].guns[TYPES[def.type].slot] = id; saveProfile(); toast(TX('Equipped in {l}', { l: loLabel(profile.loadouts[profile.active]) })); }
   if (b.dataset.act === 'pick') { profile.loadouts[loTab].guns[pickSlot] = id; saveProfile(); pickSlot = null; }
   if (b.dataset.act === 'set') {
     const set = DAILY.sets[+b.dataset.i];
@@ -3387,7 +3566,7 @@ function onGunAct(e) {
 
 function renderMain() {
   const lo = profile.loadouts[profile.active];
-  const feat = DAILY.guns.map(g => `<img alt="${esc(g.name)}" src="${gunThumb(g)}" title="${esc(g.name)}">`).join('');
+  const feat = DAILY.guns.map(g => `<img alt="${esc(g.name)}" data-gun="${esc(g.id)}" src="${thumbSrc(g)}" title="${esc(g.name)}">`).join('');
   const box = $('#playBox'); if (box.parentNode) box.remove();
   $('#scr-main').innerHTML = `
   <div class="hero">
@@ -3418,7 +3597,7 @@ function renderMain() {
       <h3>LOADOUT</h3>
       <div class="field"><label for="selLo">Your saved loadout</label>
       <select id="selLo">${profile.loadouts.map((l, i) => `<option value="${i}" ${i === profile.active ? 'selected' : ''}>${esc(l.name)}</option>`).join('')}</select></div>
-      <div class="daily-mini" style="margin-top:10px">${SLOTS.slice(0, 3).map(s => { const d = gunDef(lo.guns[s.id]); return d ? `<img alt="${esc(d.name)}" src="${gunThumb(d)}">` : ''; }).join('')}</div>
+      <div class="daily-mini" style="margin-top:10px">${SLOTS.slice(0, 3).map(s => { const d = gunDef(lo.guns[s.id]); return d ? `<img alt="${esc(d.name)}" data-gun="${esc(d.id)}" src="${thumbSrc(d)}">` : ''; }).join('')}</div>
     </div>
     <div class="panel">
       <h3>TODAY'S NEW GUNS</h3>
@@ -3452,15 +3631,16 @@ function bindPlayBox() {
   $('#joinRoom').onclick = () => { sUI(); joinRoomCode($('#room').value); };
   $('#room').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoomCode($('#room').value); });
   $('#btnCreate').onclick = () => { sUI(); joinRoomCode(randomRoom()); };
-  $('#btnSolo').onclick = () => { sUI(); netClose(); setNetMsg(''); startMatch(); };
+  $('#btnSolo').onclick = () => { sUI(); netClose(); setNetMsg(''); if (ARENA.up) startMatch(); else { audioInit(); arenaUp().then(startMatch); } };
 }
 // the fighter on the main menu: head and shoulders, drawn by the shop's little renderer
 let _pt = null;
-function drawFace() {
+function drawFace() { faceWait = true; thumbRun(); }
+function paintFace() {
   const c = $('#facePrev'); if (!c) return; thumbInit();
   if (!_pt) { _pt = { rim: new THREE.DirectionalLight(0x6fa8ff, 2), key: new THREE.DirectionalLight(0xfff0dc, 1.4) }; _pt.rim.position.set(3, 3, 4); _pt.key.position.set(-2, 3, -4); }
   const m = FIG.fighter(makeLook(profile.look), null, true); m.root.rotation.y = 0.42; m.root.position.y = -1.72; thumbScene.add(m.root, _pt.rim, _pt.key);
-  m.rest(); thumbR.setSize(192, 192, false); thumbCam.fov = 24; thumbCam.aspect = 1; thumbCam.position.set(0, 0.35, -3.6); thumbCam.lookAt(0, 0.12, 0); thumbCam.updateProjectionMatrix();
+  m.rest(); thumbSize(192, 192); thumbCam.fov = 24; thumbCam.aspect = 1; thumbCam.position.set(0, 0.35, -3.6); thumbCam.lookAt(0, 0.12, 0); thumbCam.updateProjectionMatrix();
   thumbR.render(thumbScene, thumbCam); const g = c.getContext('2d'); g.clearRect(0, 0, 192, 192); g.drawImage(thumbR.domElement, 0, 0);
   thumbScene.remove(m.root, _pt.rim, _pt.key); m.free();
 }
@@ -3471,14 +3651,14 @@ function renderLoadouts() {
   <div class="lo-tabs">${profile.loadouts.map((l, i) => `<button data-lo="${i}" class="${i === loTab ? 'on' : ''}">${esc(l.name)}${i === profile.active ? '<span class="act">ACTIVE</span>' : ''}</button>`).join('')}</div>
   <div class="panel">
     <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:14px">
-      <div class="field" style="min-width:0;flex:1 1 200px"><label for="loName">Loadout name</label><input id="loName" maxlength="18" value="${esc(lo.name)}"></div>
+      <div class="field" style="min-width:0;flex:1 1 200px"><label for="loName">Loadout name</label><input id="loName" maxlength="18" value="${esc(loLabel(lo))}"></div>
       ${loTab === profile.active ? '<button class="btn gray" disabled>Active</button>' : '<button class="btn green" id="loActive">Use this loadout</button>'}
     </div>
     <div class="slots">${SLOTS.map(s => {
       const d = gunDef(lo.guns[s.id]);
       return `<button class="slot ${d ? 'filled' : ''}" data-slot="${s.id}" style="${d ? '--rc:' + RARITIES[d.r].color : ''}">
         <span class="k">${s.key} · ${s.name.toUpperCase()}</span>
-        ${d ? `<img alt="" src="${gunThumb(d)}"><b>${esc(d.name)}</b><span class="muted">${RARITIES[d.r].name} · Lv${(profile.owned[d.id] || { level: 1 }).level}</span>` : `<span class="muted">Empty. Tap to pick a gun.</span><span class="muted" style="font-size:12px">${s.hint}</span>`}
+        ${d ? `<img alt="" data-gun="${esc(d.id)}" src="${thumbSrc(d)}"><b>${esc(d.name)}</b><span class="muted">${RARITIES[d.r].name} · Lv${(profile.owned[d.id] || { level: 1 }).level}</span>` : `<span class="muted">Empty. Tap to pick a gun.</span><span class="muted" style="font-size:12px">${s.hint}</span>`}
       </button>`; }).join('')}</div>
   </div>`;
   if (pickSlot) {
@@ -3492,7 +3672,7 @@ function renderLoadouts() {
   document.querySelectorAll('[data-lo]').forEach(b => b.onclick = () => { loTab = +b.dataset.lo; pickSlot = null; renderLoadouts(); });
   document.querySelectorAll('[data-slot]').forEach(b => b.onclick = () => { pickSlot = b.dataset.slot; renderLoadouts(); setTimeout(() => { const p = $('.picker'); if (p) p.scrollIntoView({ behavior: 'smooth' }); }, 30); });
   $('#loName').oninput = e => { lo.name = e.target.value.slice(0, 18) || 'Loadout'; saveProfile(); };
-  if ($('#loActive')) $('#loActive').onclick = () => { profile.active = loTab; saveProfile(); renderLoadouts(); toast(`${lo.name} is now active`); };
+  if ($('#loActive')) $('#loActive').onclick = () => { profile.active = loTab; saveProfile(); renderLoadouts(); toast(TX('{n} is now active', { n: loLabel(lo) })); };
   if ($('#pickGrid')) $('#pickGrid').onclick = onGunAct;
   if ($('#slotClear')) $('#slotClear').onclick = () => { lo.guns[pickSlot] = null; pickSlot = null; saveProfile(); renderLoadouts(); };
   if ($('#pickClose')) $('#pickClose').onclick = () => { pickSlot = null; renderLoadouts(); };
@@ -3518,7 +3698,7 @@ function renderShop() {
     body = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px"><h2 style="margin:0">DAILY LOADOUT SETS</h2><span class="countdown" id="cdown">NEW SETS IN ${timeToReset()}</span></div>
       <p class="muted" style="margin:0 0 14px">A full kit in one tap. Equipping a set gives you all four guns and puts them in your active loadout.</p>
       <div class="sets">${DAILY.sets.map((s, i) => `<div class="panel set"><h2 style="margin:0">${esc(s.name.toUpperCase())}</h2>
-        <div class="guns">${SLOTS.map(sl => { const d = gunDef(s.guns[sl.id]); return `<div><img alt="" src="${gunThumb(d)}" style="border-color:${RARITIES[d.r].color}"><span style="color:${RARITIES[d.r].color}">${esc(d.name)}</span></div>`; }).join('')}</div>
+        <div class="guns">${SLOTS.map(sl => { const d = gunDef(s.guns[sl.id]); return `<div><img alt="" data-gun="${d ? esc(d.id) : ''}" src="${thumbSrc(d)}" style="border-color:${RARITIES[d.r].color}"><span style="color:${RARITIES[d.r].color}">${esc(d.name)}</span></div>`; }).join('')}</div>
         <button class="btn yellow" data-act="set" data-i="${i}">Equip set · Free</button></div>`).join('')}</div>`;
   } else {
     const cats = [['all', 'All'], ['primary', 'Primary'], ['backup', 'Pistols'], ['sniper', 'Snipers'], ['special', 'Heavy']];
@@ -3552,7 +3732,7 @@ function renderSettings() {
   const S = profile.settings;
   const opt = (v, cur, label) => `<option value="${v}" ${v == cur ? 'selected' : ''}>${label}</option>`;
   $('#scr-settings').innerHTML = `<div class="panel" style="max-width:900px"><h2>SETTINGS</h2><div class="set-grid">
-    <div class="field"><label for="sSens">Mouse sensitivity · <span id="vSens">${S.sens.toFixed(2)}</span></label><input type="range" id="sSens" min="0.2" max="3" step="0.05" value="${S.sens}"></div>
+    <div class="field"><label for="sSens">${document.body.classList.contains('touch') ? 'Look' : 'Mouse'} sensitivity · <span id="vSens">${S.sens.toFixed(2)}</span></label><input type="range" id="sSens" min="0.2" max="3" step="0.05" value="${S.sens}"></div>
     <div class="field"><label for="sFov">Field of view · <span id="vFov">${S.fov}</span>°</label><input type="range" id="sFov" min="65" max="105" step="1" value="${S.fov}"></div>
     <div class="field"><label for="sVol">Volume · <span id="vVol">${Math.round(S.vol * 100)}</span>%</label><input type="range" id="sVol" min="0" max="1" step="0.05" value="${S.vol}"></div>
     <div class="field"><label for="sDiff">Bots in your matches</label><select id="sDiff">${BOT_LEVELS.map((n, i) => opt(i, S.botLevel, i ? n + ' bots' : 'No bots')).join('')}</select></div>
@@ -3577,35 +3757,95 @@ function renderSettings() {
 }
 
 /* ================= boot ================= */
-async function boot() {
-  try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch (e) { }
-  LoadScreen.step('Building the city'); await LoadScreen.painted();   // on screen before the build holds the page
+// The arena is built a few thousandths of a second at a time (building, and the `yield`s in buildWorld and skyline.js's finish), so the page
+// always answers. On a touch screen the menu comes first and the arena is built behind it; a match asked for before it stands
+// gets the loading screen back until it does (arenaUp). On a computer the loading screen stays up until everything is ready.
+const ARENA = { up: false, ms: 12, first: null };   // ms: how long to build before letting the page have a turn
+ARENA.done = new Promise((ok, no) => { ARENA.ok = ok; ARENA.no = no; }); ARENA.done.catch(() => { });
+const turn = () => new Promise(r => setTimeout(r, 0));
+async function arenaUp() {
+  if (ARENA.up) return; ARENA.ms = 45; await LoadScreen.again({ say: 'Building the city' });
+  ARENA.first = tierGuns(0).map(g => { thumbSrc(g.def); return g.def.id; });   // (the pictures a match opens with; the menu's can wait)
+  try { await ARENA.done; await thumbRun(); } catch (e) { LoadScreen.fail(); throw e; } finally { ARENA.first = null; }
+  LoadScreen.done(); thumbRun();
+}
+function* building() {
   HI = !touchUI && profile.settings.quality > 0;
   // a computer that had to drop to a blurry picture to keep up (../autores.js remembers) gets the plainer look from its next visit on,
   // which it can draw sharply. Choosing Graphics in Settings tries the full look again
   if (HI && window.AutoRes && AutoRes.scale <= 0.6) store.set('light', 1);
   if (store.get('light', 0)) HI = false;
-  buildTextures();
-  initRenderer();
+  buildTextures(); yield;
+  initRenderer(); yield;
   window.MK.linear = false;   // three.js r160 changes colours to linear light by itself
-  SKY = window.BSSkyline({ THREE, MK: window.MK, hi: HI, renderer });
-  FIG = window.BSFighters({ THREE, MK: window.MK, hi: HI, glow: TEX.glow, arena: SKY.arena });
-  buildWorld(scene, renderer);
-  initFX();
+  SKY = window.BSSkyline({ THREE, MK: window.MK, hi: HI, renderer }); yield;
+  FIG = window.BSFighters({ THREE, MK: window.MK, hi: HI, glow: TEX.glow, arena: SKY.arena }); yield;
+  yield* buildWorld(scene);
+  initFX(); yield;
+  scene.matrixAutoUpdate = vmScene.matrixAutoUpdate = false;   // (a scene that never moves: otherwise three.js works out where every single thing in it is, every frame)
+  // every shader a match needs is made ready now, side by side and without holding the page, not when the thing is first seen. The little
+  // stand-ins (FIG.warm) stay in the scenes unseen: three.js drops a shader when the last thing using it goes
+  const w = FIG.warm(); scene.add(w.group); vmScene.add(w.own); camera.fov = 70; camera.updateProjectionMatrix();
+  if (renderer.compileAsync) { yield renderer.compileAsync(scene, camera).catch(() => { }); yield renderer.compileAsync(vmScene, vmCam).catch(() => { }); }
+  for (const g of tierGuns(0)) if (g) { makeGunModel(g.def); yield; }   // what everyone starts with
+  yield* drawOnce(scene, camera); yield* drawOnce(vmScene, vmCam);
+  w.group.visible = w.own.visible = false; yield new Promise(r => setTimeout(r, 0));
+}
+// Everything in a scene is drawn once before a match, because a graphics chip leaves some of the work until then. All of it in one picture was a
+// freeze of over a second, so it goes a few things at a time onto a picture of 4 dots nobody sees, with a marker after each lot; the page has its
+// turns until the chip has reached the marker, and never waits for it. (isXRRenderTarget: three.js then uses the very shaders it uses for the screen.)
+function* drawOnce(sc, cam) {
+  const gl = renderer.getContext(), marks = [], list = [], c = cam.clone(); c.layers.set(1); c.position.set(78, 20, 0); c.lookAt(0, -6, 0);
+  const behind = n => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n; };
+  sc.traverseVisible(o => { if (o.isLight) o.layers.enable(1); else if (o.isMesh || o.isSprite || o.isPoints || o.isLine) list.push([o, o.frustumCulled]); });   // (the lights too, or it would be another shader)
+  const dot = new THREE.WebGLRenderTarget(4, 4); dot.isXRRenderTarget = true; dot.texture.colorSpace = renderer.outputColorSpace; dot.texture.internalFormat = gl.fenceSync ? 'RGBA8' : null;   // (the same kind of picture as the screen's)
+  while (list.length) {
+    while (behind(ARENA.first ? 4 : 1)) yield new Promise(r => setTimeout(r, 4));
+    const some = list.splice(0, 8); for (const [o] of some) { o.layers.enable(1); o.frustumCulled = false; }
+    renderer.setRenderTarget(dot);
+    try { renderer.render(sc, c); if (gl.fenceSync) marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); }
+    finally { renderer.setRenderTarget(null); for (const [o, f] of some) { o.layers.disable(1); o.frustumCulled = f; } }
+    yield;
+  }
+  while (behind(0)) yield new Promise(r => setTimeout(r, 4));
+  dot.dispose();
+}
+async function raise(fonts, menu) {
+  await fonts;   // the signs and name tags are painted with them
+  const it = building(); let t = performance.now();
+  for (let r = it.next(); !r.done; r = it.next()) {
+    if (r.value) { await r.value; t = performance.now(); }
+    else if (performance.now() - t > ARENA.ms) { await turn(); t = performance.now(); }
+  }
+  ARENA.up = true; $('#menu').classList.remove('wait');
+  if (menu) { menu(); await thumbRun(); }   // a computer: the menu with its pictures in it, before the arena starts to move behind it
+  clock.getDelta(); frame();
+  kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
+  thumbRun();
+  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, buildNext, LOOP, ARENA, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
+}
+async function boot() {
+  if (window.AutoRes && AutoRes.hold) AutoRes.hold(true);   // (until the arena stands: see holdRes)
+  const first = touchUI, fonts = Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]).catch(() => { });
+  await (first ? Promise.race([fonts, new Promise(r => setTimeout(r, 700))]) : fonts);
+  if (!first) { LoadScreen.step('Building the city'); await LoadScreen.painted(); ARENA.ms = 45; }
   bindInput();
-  document.querySelectorAll('.navbtn[data-scr]').forEach(b => b.onclick = () => { sUI(); showScreen(b.dataset.scr); });
+  document.querySelectorAll('.navbtn[data-scr]').forEach(b => b.onclick = () => { sUI(); const here = curScreen === b.dataset.scr; showScreen(b.dataset.scr); if (here && curScreen === 'main') $('#playBox').scrollIntoView({ block: 'center', behavior: 'smooth' }); });
   document.addEventListener('pointerdown', () => audioInit(), { once: true });
   bindPlayBox();
   if (touchUI) setTouchUI(true);
   // an invite (#bs-<code>, from the home page's invite link or party.js) fills in the room: press Play in room to join
   const inv = /^#bs-([a-z0-9-]{1,17})$/.exec(location.hash);
   if (inv) { invited = inv[1]; $('#room').value = inv[1]; }
-  $('#menu').hidden = false; camera.fov = 70; camera.updateProjectionMatrix();
-  showScreen('main'); updateBadge();
   addEventListener('pagehide', () => netLeave());
-  frame(); LoadScreen.done();
-  kitSync(); if (CAPTAINS) CAPTAINS.onChange(kitSync);
-  if (navigator.webdriver) window.__bs = { get KIT() { return KIT; }, kitOn, kitLoad, G, NET, startMatch, hostStartMatch, NODES, BRIDGES, COL, findPath, nearestNode, get renderer() { return renderer; }, get scene() { return scene; }, get camera() { return camera; }, updateBot, joinRoomCode, quickMatch, setTouchUI, charById, CTF, losClear, onFloor, TOWERS, SPAWNS, CATALOG, CORE, FLAG_SPOTS, SKY, FIG, TEX, makeLook, makeGunModel, spawnChar, step, updateWeather, updateRain, updateViewmodel, buildViewmodels, applyTier, animChar, drawFace, gunThumb, vm: () => [vmScene, vmCam] };
+  const menu = () => { $('#menu').hidden = false; showScreen('main'); updateBadge(); };
+  if (first) {
+    $('#menu').classList.add('wait'); menu(); await LoadScreen.done();
+    const pad = () => { if (!ARENA.up) { PAD.poll(); requestAnimationFrame(pad); } }; pad();   // (frame() does this once the arena stands)
+  }
+  raise(fonts, first ? null : menu).then(ARENA.ok, ARENA.no); await ARENA.done;
+  if (!first) LoadScreen.done();
+  SOON.list = [0, 1, 2].flatMap(tierGuns).filter(g => g && g.def); soonRun();
 }
 boot().catch(e => { console.error(e); LoadScreen.fail(); });
 

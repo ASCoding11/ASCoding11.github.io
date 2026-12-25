@@ -887,7 +887,7 @@ function showOver() {
   G.state = 'over'; G.overAt = performance.now();
   $('#oCause').textContent = G.mode === 'daily' ? `Daily run · ${G.cause === 'mine' ? 'Hit a mine' : 'Lost in space'}` : G.cause === 'mine' ? 'Hit a mine' : 'Lost in space';
   $('#oScore').textContent = run.score;
-  const best = G.mode === 'daily' ? save.daily.best : save.best;
+  const best = +(G.mode === 'daily' ? save.daily.best : save.best) || 0;
   $('#oBest').innerHTML = run.score > run.startBest && run.score > 0 ? '<span class="newbest">New best</span>' : `${G.mode === 'daily' ? 'Today’s best' : 'Best'} ${best}`;
   $('#oMini').innerHTML = `<span>Hops <b>${run.hops}</b></span><span>Perfects <b>${run.perfects}</b></span><span>Best streak <b>${run.maxCombo}</b></span><span>Shards <b>+${run.shards}</b></span>`;
   $('#oMissions').innerHTML = missionsHtml(true);
@@ -897,7 +897,7 @@ function showOver() {
   const canRevive = G.mode !== 'daily' && !run.revived && run.hops >= 3;
   rv.hidden = !canRevive;
   rv.disabled = save.shards < REVIVE_COST;
-  $('#oReviveCost').innerHTML = `${SHARD_SVG} ${REVIVE_COST}` + (save.shards < REVIVE_COST ? ` · you have ${save.shards}` : '');
+  $('#oReviveCost').innerHTML = `${SHARD_SVG} ${REVIVE_COST}` + (save.shards < REVIVE_COST ? ` · you have ${+save.shards || 0}` : '');
   $('#btnShare').textContent = G.mode === 'daily' ? 'Share daily' : 'Share';
   showScreen('over'); showAd('adOver');
 }

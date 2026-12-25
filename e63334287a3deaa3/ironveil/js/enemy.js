@@ -44,11 +44,12 @@
     acc: { near: 0.62, perM: 0.012, min: 0.1, max: 0.56 },        // his chance to hit: near, less perM for each metre, kept between min and max (until December 2026 0.78, 0.013, 0.14, 0.72: a third more hits)
     accK: { r: 1, s: 0.55, mg: 0.4 },                       // how each weapon scales that chance
     first: 0.3,                                             // his first shot at you is this much less likely to hit: a deliberate early miss (0.45 until December 2026)
+    unseen: { hit: 0.5, vet: 0.8, edge: [0.6, 1.1], calm: 5 },      // a man you cannot see, because he is outside your view, warns you first: his first shot or burst goes past you, and until you have him in view the next ones hit this much less often (vet: on Veteran, and there without the warning). edge: how far off the middle of the view that starts, radians (the real edge of the picture, kept between these: a phone held upright shows very little to the sides). calm: seconds without a shot from him, or a look at him, after which he warns you again
     stagger: 0.35,                                          // seconds a hit that does not kill puts off his next shot
     losHold: 0.35,                                          // seconds one glimpse of you keeps him on you in a fight (no gun raised and lowered at a corner)
     reacquire: 0.15,                                        // seconds, after losing you for longer, before his first shot once his aim is back on you
     tokens: 3,                                              // how many may be shooting at once (machine-gunners are not counted); the Difficulty setting's MO.diffTokens takes its place: 2, 2 and 3
-    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3] },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to)
+    mate: { range: 45, share: 0.4, near: 0.5, again: [3, 3], stop: [4, 3], go: [5, 3], sent: 3.5 },      // the squad (squad.js) as targets in a fight: how far he sees one of ours (metres); the share of his men who pick one of ours over you while both are in sight; one of ours nearer than this share of your distance is shot at first; seconds before he chooses again (at least, plus up to); on his way to you he stops for one of ours for so long, and then goes on for so long before he stops for another (the same); sent: a man whose turn it is to come in for you, or to go round (flank.js), stops for this many times less: long enough for a shot
     hunt: { notice: 20, range: 75, react: [0.6, 0.6] },     // a soldier sent after someone else (a `focus`, such as mission 5's courier): he notices you only this close (metres), sees his man this far, and takes this long (at least, plus up to) before his first shot each time he sees him again
     fall: { push: 12, base: 6, perDmg: 0.19, melee: 15, blast: [2.5, 5.5] },      // how hard the killing hit shoves the body (js/ragdoll.js, which reads 6 as a light round and 22 as a rifle round): a hit that says nothing more; a bullet: base + its damage * perDmg; a rifle butt; a blast: at its edge, plus up to this much more at its middle (metres a second)
     flinch: { k: 1, aim: 0.4, wild: 0.45, acc: 0.35, step: 0.6 },      // a hit that does not kill: how hard it moves him (1 as tuned), his aim knocked down to this (0 to 1, 0.8 to fire), for this many seconds his rounds go wild, at this much of his chance to hit; how fast it shoves him a step (metres a second, for a Thompson round)
@@ -60,9 +61,9 @@
      are straight, so every limb's rest direction is -y, which is what the two-bone solver in pose() assumes */
   const J = { hips: [0, 0.97, 0], spine: [0, 1.08, 0], chest: [0, 1.26, 0], head: [0, 1.53, 0],
     lUp: [0.2, 1.45, 0], lFo: [0.2, 1.15, 0], lHa: [0.2, 0.89, 0], rUp: [-0.2, 1.45, 0], rFo: [-0.2, 1.15, 0], rHa: [-0.2, 0.89, 0],
-    lTh: [0.105, 0.92, 0], lSh: [0.105, 0.495, 0], lFt: [0.105, 0.085, 0], rTh: [-0.105, 0.92, 0], rSh: [-0.105, 0.495, 0], rFt: [-0.105, 0.085, 0], gun: [-0.25, 1.0, 0.3] };
+    lTh: [0.105, 0.92, 0], lSh: [0.105, 0.495, 0], lFt: [0.105, 0.085, 0], rTh: [-0.105, 0.92, 0], rSh: [-0.105, 0.495, 0], rFt: [-0.105, 0.085, 0], gun: [-0.25, 1.0, 0.3], work: [-0.25, 1.0, 0.3] };      // (work: what moves on his weapon, the magazine or the bolt: arms.js, drill.js)
   const NAMES = Object.keys(J), PARENT = { hips: null, spine: 'hips', chest: 'spine', head: 'chest', lUp: 'chest', lFo: 'lUp', lHa: 'lFo', rUp: 'chest', rFo: 'rUp', rHa: 'rFo',
-    lTh: 'hips', lSh: 'lTh', lFt: 'lSh', rTh: 'hips', rSh: 'rTh', rFt: 'rSh', gun: 'chest' };
+    lTh: 'hips', lSh: 'lTh', lFt: 'lSh', rTh: 'hips', rSh: 'rTh', rFt: 'rSh', gun: 'chest', work: 'gun' };
   const BI = {}; NAMES.forEach((n, i) => { BI[n] = i; });
   const ARM = [0.3, 0.26], LEG = [0.425, 0.41];
   /* how each weapon is held, in the weapon's own frame (origin at the right hand's grip, +z towards the muzzle):
@@ -175,7 +176,7 @@
         on(n + 'Sh'); if (!lo) for (const [y, r] of [[0.2, 0.077], [0.26, 0.087], [0.32, 0.096], [0.38, 0.093], [0.43, 0.093]]) { b.add(new THREE.SphereGeometry(0.0065, 6, 4), HD, MO.xf(x + s * r, y, -0.004), MO.gear.col(HD, 0x3a342c)); raw(HD); BD.cord(b, HD, [[x + s * (r + 0.004), y, -0.004], [x + s * (r - 0.001), y + 0.018, -0.026]], 0.0022, MO.gear.col(HD, 0x2a2622), 4); } } }
     // --- weapon, built around its grip (the gun bone's origin). Its grips are dark bakelite and its sling webbing (the kit's
     //     hard and nylon materials, so the figure needs no leather of its own)
-    on('gun'); const g = J.gun, AC = { b: b, g: g, lo: lo }, SL = { mat: NY, col: MO.gear.col(NY, 0x2c2d29) };      // (what each looks like: arms.js)
+    on('gun'); const g = J.gun, AC = { b: b, g: g, lo: lo, part: (w) => on(w ? 'work' : 'gun') }, SL = { mat: NY, col: MO.gear.col(NY, 0x2c2d29) };      // (what each looks like: arms.js)
     if (kind === 's') MO.arms.smg(AC, { grip: { mat: HD, col: MO.gear.col(HD, 0x2a2420) } });
     else if (!C) { MO.arms.rifle(AC, { semi: kind === 'f', sling: SL });
       if (WK && K.side === 'e') for (const [z, y, l, w, h] of [[0.29, 0.018, 0.05, 0.026, 0.044], [0.5, 0.018, 0.07, 0.026, 0.044], [-0.2, -0.024, 0.08, 0.025, 0.053]])      // winter: white tape wound round the fore-end and the butt
@@ -188,7 +189,7 @@
     //     what gear.js marks raw (the head and its kit, built at their finished size). A bevelled box's plain stand-in for the
     //     shadow (S) is widened with it.
     const AX = { lHa: J.lUp[0], rHa: J.rUp[0] }, KX = { hips: 1.05, spine: 1.0, chest: 0.95, lHa: 1.12, rHa: 1.12 }, KZ = { hips: 1.17, spine: 1.18, chest: 1.2 };
-    for (const mat in b.b) for (const q of b.b[mat]) { const nm = NAMES[q.bone]; if (nm === 'gun' || q.raw) continue; const ax = AX[nm] || 0, trunk = nm === 'chest' || nm === 'spine';
+    for (const mat in b.b) for (const q of b.b[mat]) { const nm = NAMES[q.bone]; if (nm === 'gun' || nm === 'work' || q.raw) continue; const ax = AX[nm] || 0, trunk = nm === 'chest' || nm === 'spine';
       for (let i = 0; i < q.P.length; i += 3) { let fx = KX[nm] || 1, fz = KZ[nm] || fx; if (nm === 'head') { if (q.P[i + 1] > 1.615) continue; fx = fz = 1.17; }
         q.P[i] = ax + (q.P[i] - ax) * fx; q.P[i + 2] *= fz;
         const nx = q.N[i] / fx, nz = q.N[i + 2] / fz, l = Math.hypot(nx, q.N[i + 1], nz) || 1; q.N[i] = nx / l; q.N[i + 1] /= l; q.N[i + 2] = nz / l;
@@ -230,14 +231,14 @@
     NAMES.forEach((n) => { const bn = new THREE.Bone(); bn.name = n; bones[n] = bn; list.push(bn); });
     NAMES.forEach((n) => { const p = PARENT[n], j = J[n]; if (p) { bones[p].add(bones[n]); bones[n].position.set(j[0] - J[p][0], j[1] - J[p][1], j[2] - J[p][2]); } else { group.add(bones[n]); bones[n].position.set(j[0], j[1], j[2]); } });
     group.updateMatrixWorld(true); const sk = new THREE.Skeleton(list), kits = MO.gear.KITS[kind], ki = kits ? MO.gear.pick(kind) : 0;
-    const lo = MO.R.Q.name === 'low', add = (key, hide, far) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
-      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
+    const lo = MO.R.Q.name === 'low', add = (key, hide, far, spare) => { const geos = rigs[key], fg = rigs[far || key], tg = thinOf(far || key);
+      for (const mat in geos) { const m = new THREE.SkinnedMesh(geos[mat], MO.mat(mat)); m.userData.fine = geos[mat]; m.userData.plain = fg[mat] || geos[mat]; m.userData.thin = tg[mat] || m.userData.plain; if (spare) m.userData.spare = true; m.castShadow = false; m.receiveShadow = true; m.bind(sk, new THREE.Matrix4()); m.frustumCulled = true; if (hide) m.visible = false; group.add(m); }
       const sh = new THREE.SkinnedMesh(shadowGeo[key], shadowMat); sh.castShadow = true; sh.layers.set(2); sh.bind(sk, new THREE.Matrix4()); if (hide) sh.visible = false; group.add(sh); return sh; };
     const sh = add(rig(kind, ki), false, lo ? null : rig(kind, ki, true));
     // The first figure of a kind (the one the loading screen draws while the shaders are built: see main.js) also carries every
     // other loadout of his kind, hidden. The warm-up draws what is hidden too, so every loadout is on the graphics card before play
     // starts, and the first time a man in a new loadout comes round a corner nothing is sent to it.
-    if (kits && !dressed[kind + MO.gear.tag()]) { dressed[kind + MO.gear.tag()] = true; for (let i = 0; i < kits.length; i++) { if (i !== ki) add(rig(kind, i), true); if (!lo) add(rig(kind, i, true), true); } }      // (per season: a winter mission's are the winter ones)
+    if (kits && !dressed[kind + MO.gear.tag()]) { dressed[kind + MO.gear.tag()] = true; for (let i = 0; i < kits.length; i++) { if (i !== ki) add(rig(kind, i), true); if (!lo) add(rig(kind, i, true), true, null, true); } }      // (per season: a winter mission's are the winter ones)
     return { group: group, b: bones, shadow: sh, kit: ki };
   }
 
@@ -265,6 +266,28 @@
     return IK.qb;
   }
 
+  /* THE FEET (25 December 2026). A foot that is down stays where it landed, on the ground and not on him: he moves and turns over it until it
+     has to leave. Moving, the two take turns by a clock that runs with the ground he really covers (u: 0 it lands, b it leaves, 1 it
+     lands again), each step going to where he will be by then; standing, a foot steps only when he has turned, raised his weapon or knelt
+     so far that it is out of place, one after the other. The sole rolls: down on the heel, off the toe, the point it rolls on held still.
+     Until then the feet were hung on the body: they skated 47 cm when he turned on the spot and 55 when he stopped, and a crouched man
+     slid along on one knee without a step. Numbers in metres, seconds and radians; how far, how high and how long a foot is down at each speed
+     are as measured from people walking and running. */
+  const WALK = MO.TUNE.walk = {
+    stride: 1.1,                       // a full stride (two steps) is this times the root of his speed
+    down: [0.6, 0.36, 0.29],           // the share of a stride a foot is on the ground: walking, running (3.6 m/s), sprinting (5.6)
+    lift: [0.05, 0.25, 0.33],          // how high the ankle swings through, over and above its roll: the same three
+    bob: [0.016, -0.03, -0.034],       // the hips highest over the foot when he walks, lowest over it when he runs
+    step: 0.24, off: 0.13, turn: 0.55, // standing: seconds a step takes; how far out of place, and how far turned, before a foot moves
+    creep: 0.6                         // the height of the hips, crouched and moving (kneeling they are at 0.53)
+  };
+  const BL0 = (K, aim, st, c) => K.blade[0] * aim * st + 0.18 * aim * c;      // how far his hips are turned to his right behind his weapon
+  const BALL = [0.075, 0.13], HEEL = [0.082, -0.06], AT = [0, 0];      // the points the sole rolls on, below the ankle and along the foot
+  /* the ankle when the sole is turned p (toe down positive) about the ball or the heel: how far along the foot from where it is flat, and how high */
+  function rolled(p) { const s = Math.sin(p), c = Math.cos(p), y = p > 0 ? BALL[0] : HEEL[0], z = p > 0 ? BALL[1] : HEEL[1]; AT[0] = z + y * s - z * c; AT[1] = 0.085 - y + y * c + z * s; return AT; }
+  const newFoot = () => ({ down: true, x: 0, z: 0, yaw: 0, p: 0, q: 0, x0: 0, y0: 0, z0: 0, yaw0: 0, p0: 0, ax: 0, ay: 0.085, az: 0, dur: 0.24, h: 0.07 });
+  const newGait = () => ({ px: NaN, pz: 0, vx: 0, vz: 0, ox: 0, oz: 0, sx: 0, sz: 0, dx: 0, dz: 1, u: Math.random(), on: false, mv: 0, hip: 0, back: false, c: 0, a: 0, cT: 0, aT: 0, lag: 0, f: [newFoot(), newFoot()] });      // f: left, right
+
   const hit = {}, tmp = { x: 0, z: 0 }, HV = new THREE.Vector3(), HIT0 = {}, AIMPT = { x: 0, y: 0, z: 0 };
   /* the hit reactions' springs (Soldier.rx): stiffness and damping of each (trunk pitch, roll, turn; head pitch, roll, turn; hips
      pitch, roll; weapon pitch, turn; hips dropped). About a third of a second to settle, with a little overshoot. */
@@ -277,20 +300,28 @@
     const P = MO.player, px = P.pos.x, pz = P.pos.z, e = P.pos.y + P.eye, k = MO.lerp(1, 0.35, P.proneK);
     for (let i = 0; i < list.length; i++) { const ty = e - list[i] * k; if (MO.phys.los(x, y, z, px, ty, pz)) { if (out) { out.x = px; out.y = ty; out.z = pz; } return true; } }
     return false; };
-  const JO = { aim: false, run: false, face: 0, crouch: false };
+  const MZ = new THREE.Vector3(), MUZ = { r: [0.024, 0.81], s: [0.035, 0.42] };      // (how high over the grip and how far ahead of it each weapon's muzzle is: arms.js)
+  EN.muzzle = (s) => { const m = MUZ[s.kind === 's' ? 's' : 'r']; return MZ.set(0, m[0], m[1]).applyMatrix4(s.b.gun.matrixWorld); };
+  /* what you see of a shot: k its size (F.flash), n its smoke. Drawn once he is posed (the end of pose()), because the kick lifts the barrel at once
+     and the flash hung in the air under it */
+  EN.flash = (s, dx, dy, dz, k, n) => { s.shot = [dx, dy, dz, k, n]; };
+  const showShot = (s) => { const o = s.shot, d = _v[3].set(o[0], o[1], o[2]); s.shot = null; if (!s.mg) { s.group.updateMatrixWorld(true); d.set(0, 0, 1).transformDirection(s.b.gun.matrixWorld); }
+    const q = s.muzzle ? s.muzzle() : EN.muzzle(s); MO.fx.light(q.x + d.x * 0.15, q.y + d.y * 0.15, q.z + d.z * 0.15, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.flash(q.x, q.y, q.z, d.x, d.y, d.z, o[3], o[4]); };
+  const JO = { aim: false, run: false, face: 0, crouch: false }, FO = { aim: false, face: 0, crouch: false };
   class Soldier {
     constructor(kind, x, z, o) {
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = T.hp[kind] || T.hp.r; this.alive = true;
       this.mg = !!o.mg; this.hold = this.mg; this.arc = o.arc || 1.15; if (this.mg) this.hp = T.hp.mg;
       this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
-      this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0, drowsy: o.drowsy || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
-      this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
+      this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0, drowsy: o.drowsy || 0, part: o.part }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
+      this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.ph0 = Math.random() * 6; this.gt = null; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
       this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.sawT = -99; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
       this.y = o.perch !== undefined ? o.perch : MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
       /* perch: he stands on a floor the path grid knows nothing about (the belfry of mission 5) at that height, and stays there: he
          turns, looks and fights, but never walks. focus: someone else he is sent to kill (an object with x, y, z, ay (where to
          aim), live, hit(by, weapon) and shotAt(by), and optionally from(soldier): false where he may not shoot at it from): while it
          lives he hunts it, not you, unless you come close or hurt him. */
+      this.goT = 0; this.stopT = T.mate.stop[0] + Math.random() * T.mate.stop[1];      // (until goT he does not stop for one of ours either: he has done that for long enough)
       this.onto = 0;      // (until then he does not stop for one of ours: he is coming round something to get at you, mission 3)
       this.mk = null; this.mkT = 0; this.mkPick = false;      // one of ours he may shoot at instead of you (see the top of this file)
       this.perch = o.perch; this.focus = o.focus || null; this.fLos = false; this.hunting = false; if (o.perch !== undefined) this.nade = 0;
@@ -298,7 +329,7 @@
          head pitch, roll, turn; hips pitch, roll; weapon pitch, turn; hips dropped, in metres; spare); sv a shove (metres a second, the
          world's frame) that he steps with. Leg wounds (legD, health each leg took) make him limp (limp 0 to 1 toward the side limpS, +1
          his left) and then put him on the ground (downT: seconds since he went down, -1 standing). */
-      this.rx = new Float32Array(24); this.svx = 0; this.svz = 0; this.stagK = 0; this.hitT = -99; this.hitN = 0; this.wildT = 0; this.legD = [0, 0]; this.limp = 0; this.limpS = 1; this.clutch = 0; this.clutchT = 0; this.clutchN = 0; this.downT = -1; this.pooled = false;
+      this.rx = new Float32Array(24); this.svx = 0; this.svz = 0; this.stagK = 0; this.hitT = -99; this.hitN = 0; this.wildT = 0; this.warnT = -99; this.warnB = false; this.legD = [0, 0]; this.limp = 0; this.limpS = 1; this.clutch = 0; this.clutchT = 0; this.clutchN = 0; this.downT = -1; this.pooled = false;
       this.job = ''; this.dazeT = this.rushT = this.windT = 0; this.runTo = null; if (MO.jobs) MO.jobs.give(this, o);      // (jobs.js: the campaign's officers, grenadiers and runners)
       const body = makeBody(kind); this.group = body.group; this.b = body.b; if (MO.jobs) MO.jobs.given(this); this.sh = body.shadow; this.group.position.set(x, this.y, z); this.group.rotation.y = this.h; MO.R.scene.add(this.group);
       if (this.mg) this.b.gun.scale.setScalar(0.001);        // his hands are on the nest's gun, not a rifle of his own
@@ -316,7 +347,8 @@
     goTo(x, z) {
       if (MO.time < this.noPathT || this.perch !== undefined || this.downT >= 0) return;        // nowhere to go a moment ago: don't search again every frame (and a man on a perch, or on the ground with his legs shot, never walks)
       this.path = MO.phys.path(this.x, this.z, x, z); this.pi = 0; this.repath = 0.8 + Math.random() * 0.5; if (!this.path) this.noPathT = MO.time + 1 + Math.random(); }
-    alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = (T.react[0] + Math.random() * T.react[1]) * (this.sharp ? 0.6 : 1); this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
+    /* stay: he keeps his post, and stands ready there facing it (see `stays`, above EN.shout) */
+    alert(x, z, hard, stay) { if (!this.alive) return; this.stay = !!stay; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = (T.react[0] + Math.random() * T.react[1]) * (this.sharp ? 0.6 : 1); this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; if (stay) this.path = null; else this.goTo(x, z); this.searchT = 9; } }
     /* w (optional) says more about the hit: { x, y, z: where it landed, dy: the bullet's climb, f: how hard, kind: 'blast' or
        'melee', zone: the part struck, gun: 'rifle' or 'smg', fx: true when the caller (wounds.js) has already shown the blood and
        the wound }. Without a zone, wounds.js works it out from where it landed. */
@@ -328,7 +360,7 @@
       if (this.hp <= 0) { this.alive = false; this.state = 'dead'; this.deadT = 0; if (this.tok) { this.tok = false; EN.tokens--; }
         this.kill = { x: w.x === undefined ? this.x : w.x, y: w.y === undefined ? this.y + 1.2 : w.y, z: w.z === undefined ? this.z : w.z, dx: dx, dy: w.dy || 0, dz: dz, f: w.f || T.fall.push, kind: w.kind || 'shot', head: head, vx: this.vx, vz: this.vz, zone: zone, gun: w.gun || '', burst: this.hitN };
         EN.kills++; if (MO.jobs) MO.jobs.fell(this); MO.audio && MO.audio.play('enemy_down', { x: this.x, y: 1, z: this.z, vol: 0.9 }); MO.emit('kill', this, head);
-        if (Math.random() < 0.55) EN.drop(this.x, this.z); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
+        if (Math.random() < 0.55) EN.drop(this.x, this.z, this.perch !== undefined && Math.abs(this.y - P.pos.y) > 1.6 ? 0 : this.y); if (!silent) EN.shout(this.x, this.z, 22, P.pos.x, P.pos.z); return true; }
       this.react(zone, dx, dz, dmg, w);
       if (zone === 'legL' || zone === 'legR') this.legHit(zone === 'legL' ? 0 : 1, dmg);
       this.alert(P.pos.x, P.pos.z, true); this.fireT = Math.max(this.fireT, T.stagger); EN.shout(this.x, this.z, 26, P.pos.x, P.pos.z); return false;
@@ -360,13 +392,17 @@
       if (tot >= T.limp.at) this.clutchT = MO.time + 1.4 + Math.random() * 0.6;
       if (tot >= T.down.at && this.downT < 0 && !this.hold && this.perch === undefined) { this.downT = 0; this.path = null; this.cover = null; this.nade = 0; this.svx = this.svz = 0; MO.audio && MO.audio.play('cloth', { x: this.x, y: 0.5, z: this.z, vol: 1 }); }
     }
-    /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. True: he let it go */
+    /* a grenade at a place 9 to 26 m off where you still are, if nothing is in the way of the throw. It is thrown at the floor you stand on
+       (until 24 December 2026 at the ground under it, so on The Battery's roof none could ever reach you). True: he let it go */
     lob(tx, tz) {
-      const P = MO.player, td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
-      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
+      const P = MO.player; let td = Math.hypot(tx - this.x, tz - this.z); if (!(td > 9 && td < 26 && Math.hypot(P.pos.x - tx, P.pos.z - tz) < 4.5)) return false;
+      const a = Math.random() * 6.283, r = 1.5 * Math.sqrt(Math.random()), dx = tx - this.x, dz = tz - this.z;      // two metres long and not exact: a grenade rolls about two more, and you should be able to get away from it
+      tx += dx / td * 2 + Math.cos(a) * r; tz += dz / td * 2 + Math.sin(a) * r; td = Math.hypot(tx - this.x, tz - this.z);
+      const T = MO.clamp(td / 11, 1.0, 1.9), y0 = this.y + 1.6, vx = (tx - this.x) / T, vy = (MO.phys.floor(tx, P.pos.y, tz, 0.2) + 0.2 - y0) / T + 4.9 * T, vz = (tz - this.z) / T;
       let ax = this.x, ay = y0, az = this.z;        // (a house, a high wall): follow the arc in eight steps
       for (let k = 1; k <= 7; k++) { const t = T * k / 8, bx = this.x + vx * t, by = y0 + vy * t - 4.9 * t * t, bz = this.z + vz * t, l = Math.hypot(bx - ax, by - ay, bz - az);
         if (MO.phys.ray(ax, ay, az, (bx - ax) / l, (by - ay) / l, (bz - az) / l, l, hit, true)) { this.noLosT = 0.8; this.windT = 0; return false; } ax = bx; ay = by; az = bz; }        // try again in a moment, from wherever he is by then
+      if (MO.drill && MO.drill.busy(this)) return false;      // (both hands full: drill.js)
       if (MO.jobs && !MO.jobs.wind(this)) return false;        // he is holding it up (jobs.js)
       if (!MO.actions.launch(this.x, y0, this.z, vx, vy, vz, 3.4, true)) return false;
       this.nade--; EN.nadeAt = MO.time + (13 + Math.random() * 9) / (MO.diffK || 1); this.flinch = 0.6; MO.audio && MO.audio.play('cloth', { x: this.x, y: 1.5, z: this.z, vol: 1 }); return true;
@@ -386,12 +422,13 @@
           if (fl && !this.fLos) this.fireT = Math.max(this.fireT, T.hunt.react[0] + Math.random() * T.hunt.react[1]);
           this.fLos = fl; }
         else this.fLos = false;
-        let see = P.alive && inArc && !(!fight && d > 5 && MO.time < EN.glareT) && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
+        const dark = d > 9 && (this.state === 'patrol' || this.state === 'idle') && MO.missions.current.shade;      // (shade: a part of a mission's map where a man who isn't looking for you doesn't make you out: the woods before The Château)
+        let see = P.alive && inArc && !(!fight && d > 5 && MO.time < EN.glareT) && !(dark && dark(px, pz)) && d < (hunt ? Math.min(range, T.hunt.notice) : range) && (dot > (fight ? -0.3 : 0.25) || d < 2.5 && !(this.post && this.post.drowsy && !fight && dot < 0 && P.crouchK > 0.5)) && firstClear(this.x, this.y + 1.55 - this.crouch * 0.5 - this.duck * 0.4 - this.low(), this.z, SIGHT, null);
         if (see && (MO.mission.state === 'intro' || MO.mission.state === 'cine') && !fight) see = false;     // nobody notices you during the opening title (or the film before it: cine.js)
         if (see) this.sawT = MO.time;
         this.los = see || fight && MO.time - this.sawT < T.losHold;      // one glimpse holds him on you for a moment (see the top of this file)
         if (see) { this.seen.x = px; this.seen.z = pz; this.seen.t = MO.time;
-          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); EN.shout(this.x, this.z, 30, px, pz); MO.emit('spotted', this); } } }
+          if (this.state !== 'combat') { this.aware += (0.14 + 0.06) * (2.6 / Math.max(0.35, d / 9)) * (P.proneK > 0.5 ? 0.3 : P.crouchK > 0.5 ? 0.55 : 1) * (1 + P.noise) * (this.post && this.post.drowsy && (P.crouchK > 0.5 || P.proneK > 0.5) ? this.post.drowsy : 1); if (this.aware >= 1) { this.alert(px, pz, true); if (MO.tells) MO.tells.start(this, 1); if (EN.shout(this.x, this.z, 30, px, pz) && MO.tells && !this.sharp) MO.tells.point(this); MO.emit('spotted', this); } } }
         else if (this.state !== 'combat') this.aware = Math.max(0, this.aware - 0.05);
         if (this.state !== 'combat' && P.noise > 0.8 && d < 9 && P.alive) this.alert(px, pz, false);
         // --- his mark: the nearest of ours in his sight (and, for a man on a machine gun, in his arc), while he is in a fight
@@ -406,6 +443,7 @@
       // --- decide where to go
       let tx = this.x, tz = this.z, run = false, face = this.h, wantAim = false; this.wantCrouch = false; this.wantDuck = false;
       const Fo = this.focus, hunt = this.hunting = !!(Fo && Fo.live) && this.state !== 'combat', fd = hunt ? Math.hypot(Fo.x - this.x, Fo.z - this.z) : 0;
+      if (this.seek && (hunt || this.state !== 'alert')) MO.flank.found(this);
       if (hunt) { run = true; this.cover = null;
         if (this.fLos) { this.path = null; wantAim = true; face = Math.atan2(Fo.x - this.x, Fo.z - this.z); this.wantCrouch = this.kind !== 's' && fd > 12; }      // in sight: stop, aim (a rifleman kneels for a long shot)
         else { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(Fo.x, Fo.z); if (this.perch !== undefined) face = Math.atan2(Fo.x - this.x, Fo.z - this.z); } }      // out of sight: after him (he moves, so a new route every second or so)
@@ -418,7 +456,8 @@
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
       else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
-      else if (this.state === 'alert') { if (this.dash) run = true; if (this.perch !== undefined) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
+      else if (this.seek && (FO.face = face, FO.aim = false, MO.flank.look(this, dt, FO))) { face = FO.face; wantAim = FO.aim; }      // (flank.js: he looks for you)
+      else if (this.state === 'alert') { if (this.dash) run = true; if (this.perch !== undefined || this.stay) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && !this.stay && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
         const back = this.job === 'officer', near = back ? 16 : this.kind === 's' ? 7 : 13, far = back ? 26 : this.kind === 's' ? 15 : 30, cv = this.cover;
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
@@ -429,7 +468,7 @@
           if (Math.hypot(c.x - this.x, c.z - this.z) > 0.7) { if (!this.path) this.goTo(c.x, c.z); wantAim = this.los; }
           else { this.path = null; c.t -= dt; if (c.t <= 0) { c.up = !c.up; c.t = c.up ? 1.8 + Math.random() * 2.2 : 1.2 + Math.random() * 2; }
             this.wantCrouch = this.wantDuck = !c.up; wantAim = c.up; } }
-        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt;
+        else if (this.los) { wantAim = true; face = Math.atan2(dx, dz); this.strafeT -= dt; if (this.role) MO.flank.drop(this, true);
           if (d > far) { this.repath -= dt; if (!this.path || this.repath <= 0) this.goTo(px, pz); }
           else if (d < near * 0.5 && this.kind !== 's') { if (!this.path) { const a = Math.atan2(-dx, -dz) + (Math.random() - 0.5); this.goTo(this.x + Math.sin(a) * 6, this.z + Math.cos(a) * 6); } }
           else if (this.strafeT <= 0) { this.strafeT = 2.5 + Math.random() * 3.5;
@@ -439,7 +478,8 @@
           else if (d <= far && this.path && this.pi >= this.path.length) this.path = null;
           this.wantCrouch = !!this.crouchPick && !this.path && d > 6; }
         else { this.repath -= dt; const ld = Math.hypot(this.seen.x - this.x, this.seen.z - this.z);
-          if (MO.time - this.seen.t > 14 && ld < 4) { this.state = 'alert'; this.searchT = 7; this.path = null; this.aware = 0.5; }
+          if (MO.time - this.seen.t > 14 && ld < 4) { this.state = 'alert'; this.searchT = 7; this.path = null; this.aware = 0.5; if (MO.flank) MO.flank.lost(this); }
+          else if (MO.flank && (FO.face = face, FO.aim = FO.crouch = false, MO.flank.tick(this, dt, ld, FO))) { face = FO.face; wantAim = FO.aim; this.wantCrouch = FO.crouch; }      // (flank.js: one comes in, one goes round, the others watch)
           else if (!this.path || this.repath <= 0) this.goTo(this.seen.x + (Math.random() - 0.5) * 3, this.seen.z + (Math.random() - 0.5) * 3); } }
       else if (this.state === 'idle') { if (Math.hypot(this.post.x - this.x, this.post.z - this.z) < 0.9) { this.path = null; this.dash = false; face = this.post.face + Math.sin(MO.time * 0.25 + this.ph) * 0.5; } else { if (this.dash) run = true; if (!this.path) this.goTo(this.post.x, this.post.z); } }      // (dash: a mission sent him running, there and back to his post)
       // --- on the ground with his legs shot from under him: he stays there, turns to you and, once he is sitting up, fights on
@@ -447,16 +487,23 @@
         if (hunt || this.state === 'combat') { face = hunt ? Math.atan2(Fo.x - this.x, Fo.z - this.z) : Math.atan2(dx, dz); wantAim = (hunt ? this.fLos : this.los) && this.downT > 1.1; } else wantAim = false; }
       // --- his job, if it has something for him to do (jobs.js)
       if (MO.jobs) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.jobs.tick(this, dt, d, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = false; } }
+      // --- your rounds close by, or a grenade at his feet (nerve.js)
+      if (MO.nerve) { JO.aim = wantAim; JO.run = run; JO.face = face; JO.crouch = this.wantCrouch; if (MO.nerve.tick(this, dt, JO)) { wantAim = JO.aim; run = JO.run; face = JO.face; this.wantCrouch = JO.crouch; this.wantDuck = JO.duck; } }
       // --- one of ours to shoot at instead of you (his mark): he stands, turns to him and aims
       let mk = this.mk, md = 0;
-      if (mk && mk.alive && this.state === 'combat' && !(this.onto > MO.time && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
-      const stand = !!mk && !this.los;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards)
+      if (mk && mk.alive && this.state === 'combat' && !((this.onto > MO.time || this.goT > MO.time) && !this.los) && !this.wantDuck && !(this.downT >= 0 && this.downT <= 1.1)) { md = Math.hypot(mk.x - this.x, mk.z - this.z); if (this.los && P.alive && !this.mkPick && md >= d * T.mate.near) mk = null; } else mk = null;
+      const stand = !!mk && !this.los && !this.climb;       // (he was on his way to where he last saw you: he stops to fire, and keeps his route for afterwards; a man sent up a stair to you keeps going)
+      if (stand && this.path && (this.stopT -= dt * (this.role === 'in' || this.role === 'round' ? T.mate.sent : 1)) <= 0) { this.stopT = T.mate.stop[0] + Math.random() * T.mate.stop[1]; this.goT = MO.time + T.mate.go[0] + Math.random() * T.mate.go[1]; }      // (until 25 December 2026 he stood there for as long as he saw him: on The Crossroads two of them shot at each other for a minute and a half while you waited; and until that evening the one man sent in for you stood 4 to 7 s, out of your sight, and no other was sent while he did)
       if (mk) { wantAim = true; face = Math.atan2(mk.x - this.x, mk.z - this.z); }
+      const halt = !!MO.tells && MO.tells.hold(this); if (halt) wantAim = false;      // (he starts at the sight of you, or stands and points: tells.js)
+      // --- his magazine is empty: he reloads, on one knee if he is not on his way somewhere (drill.js)
+      if (MO.drill && MO.drill.tick(this)) { wantAim = false; if ((!this.path || stand) && this.perch === undefined && this.downT < 0) { this.wantCrouch = true; if (this.cover) this.wantDuck = true; } }
       // --- walk the path
       let sp = 0; const ox = this.x, oz = this.z;
-      if (stand) { /* stays where he is */ }
-      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
+      if (stand || halt) { /* stays where he is */ }
+      else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (this.quick || 1) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
+      if (MO.flank && !this.climb) { const g = MO.flank.steer(this, dt, sp, tx, tz, this.path, this.pi, wantAim); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !wantAim) face = g.h; sp = g.sp; } }      // (flank.js: how he takes a corner, sets off and stops)
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         /* the others: kept 0.7 m apart, and one in his way he goes round, on the side he is already nearer to (else to his right: two who
@@ -489,7 +536,7 @@
       if (this.downT >= 0) this.h += MO.clamp(MO.angDiff(this.h, face), -T.down.turn * dt, T.down.turn * dt);      // (sitting, he shuffles round)
       else this.h += MO.angDiff(this.h, face) * Math.min(1, dt * (wantAim ? 9 : 5));
       this.aim = MO.damp(this.aim, wantAim ? 1 : 0, 7, dt); this.crouch = MO.damp(this.crouch, this.wantCrouch ? 1 : 0, 7, dt); this.duck = MO.damp(this.duck, this.wantDuck ? 1 : 0, 8, dt);
-      this.pitch = MO.damp(this.pitch, !wantAim ? 0 : mk ? Math.atan2(mk.fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, md)) : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, d)), 8, dt);
+      this.pitch = MO.damp(this.pitch, !wantAim || MO.flank && !hunt && !mk && !this.los ? 0 : mk ? Math.atan2(mk.fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, md)) : hunt ? Math.atan2(Fo.ay - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, fd)) : Math.atan2((P.pos.y + P.eye - 0.3) - (this.y + 1.4 - this.crouch * 0.45 - this.low()), Math.max(1, d)), 8, dt);
       // --- shoot
       if (hunt) { if (this.tok) { this.tok = false; EN.tokens--; }
         if (this.fLos && this.aim > 0.8) { this.fireT -= dt;
@@ -517,23 +564,36 @@
       this.group.updateMatrixWorld(true); HV.set(0, 0.13, 0.02).applyMatrix4(this.b.head.matrixWorld); this.hx = HV.x; this.hy = HV.y; this.hz = HV.z;
       HV.set(0, 0, 0).applyMatrix4(this.b.chest.matrixWorld); this.cx = HV.x; this.cz = HV.z; this.ctop = Math.max(this.y + 0.9, this.hy - 0.2);
     }
+    /* where his weapon's muzzle is (as he was last posed), into MZ: for what you see of a shot, the flash, its light, the smoke and the tracer. Where the
+       round itself goes from is worked out in shoot(), as it always was. A nest's gun stands 0.85 m ahead of the post and turns with him (props.js, mgGun) */
+    muzzle() { if (this.mg) return MZ.set(this.x + Math.sin(this.post.face) * 0.85 + Math.sin(this.h) * 0.8, this.y + 1.07, this.z + Math.cos(this.post.face) * 0.85 + Math.cos(this.h) * 0.8); return EN.muzzle(this); }
     shoot(d) {
       EN.firedT = MO.time;      // (somebody fires at YOU: the HUD's 'Under fire')
       const P = MO.player, A = MO.audio, my = this.y + 1.42 - this.crouch * 0.45 - this.low(), mx = this.x + Math.sin(this.h) * 0.7, mz = this.z + Math.cos(this.h) * 0.7;
       let p = MO.clamp(T.acc.near - d * T.acc.perM, T.acc.min, T.acc.max) * (P.speed > 4.5 ? 0.55 : 1) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.8 : 1) * (this.first ? T.first : 1) * T.accK[wk(this)] * (MO.diffK || 1) * this.shaken(); this.first = false;
       if (this.sharp && (P.speed > 4.5 || P.speed < 1 && P.crouchK < 0.4 && P.proneK < 0.4 && Math.hypot(MO.level.exit.x - P.pos.x, MO.level.exit.z - P.pos.z) < 8)) p = Math.max(p, (this.kind === 's' ? 0.55 : 0.75) * (MO.diffK || 1));      // (sharp: a guard who is waiting for you, mission 3: running straight at him in the open makes you easy to hit, not hard, and so does standing upright at the way out while he shoots)
+      p *= this.fromUnseen() * (!MO.mp && (MO.diffK || 1) <= 1 && MO.missions.current.ease || 1);      // (ease: a mission's own share of that chance, below Veteran; only the first mission has one)
       // checked now, not when he last looked: the first part of you with a clear line from his gun, or (all of you behind cover) the round goes into it
       const open = firstClear(this.x, my, this.z, ROUND, AIMPT); if (!open) { AIMPT.x = P.pos.x; AIMPT.y = P.pos.y + P.eye - 0.35 * MO.lerp(1, 0.35, P.proneK); AIMPT.z = P.pos.z; }
       let hx = AIMPT.x, hy = AIMPT.y, hz = AIMPT.z; const good = open && Math.random() < p;
       if (open && !good) { const a = Math.random() * 6.28, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.3; hz += Math.sin(a) * r; }
       const ox = open ? mx : this.x, oz = open ? mz : this.z;      // into cover: traced from his body, so it stops on the cover even with the muzzle past a corner
       let dx = hx - ox, dy = hy - my, dz = hz - oz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z, wk(this)); }
-      else { const far = MO.phys.ray(ox, my, oz, dx, dy, dz, 120, hit, true) ? hit.t : 120; if (open || far > 0.9) MO.fx.tracer(mx, my, mz, ox + dx * far, my + dy * far, oz + dz * far, false);
+      const q = this.muzzle(); if (good) { MO.fx.tracer(q.x, q.y, q.z, hx, hy, hz, false); P.damage(T.dmg[wk(this)], this.x, this.z, wk(this)); }
+      else { const far = MO.phys.ray(ox, my, oz, dx, dy, dz, 120, hit, true) ? hit.t : 120; if (open || far > 0.9) MO.fx.tracer(q.x, q.y, q.z, ox + dx * far, my + dy * far, oz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); }
         if (far > l - 1) A && A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
+      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.75 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
+    }
+    /* he fires from outside your view: what that leaves of his chance to hit (T.unseen), and the mark at the edge of the picture that says from where */
+    fromUnseen() {
+      const P = MO.player, U = T.unseen, C = MO.R.camera, vet = (MO.diffK || 1) > 1.2, off = Math.abs(MO.angDiff(P.yaw, Math.atan2(P.pos.x - this.x, P.pos.z - this.z))), side = Math.atan(Math.tan(C.fov * PI / 360) * C.aspect);
+      if (MO.mp || off < MO.clamp(side, U.edge[0], U.edge[1])) { this.warnT = -99; this.warnB = false; return 1; }
+      const since = MO.time - this.warnT; this.warnT = MO.time; if (vet) return U.vet;
+      if (this.warnB && since < 0.5) { this.warnB = this.burst > 1; return 0; }      // the rest of the burst that is his warning
+      this.warnB = since > U.calm && this.burst > 1; if (since <= U.calm) return U.hit;
+      MO.emit('warn', this.x, this.z); return 0;
     }
     /* how much lower his eyes and weapon are for sitting on the ground (metres) */
     low() { return this.downT >= 0 ? MO.smooth(0.18, 0.7, this.downT) * 0.62 : 0; }
@@ -546,12 +606,12 @@
       let hx = F.x, hy = F.ay, hz = F.z; const open = MO.phys.los(mx, my, mz, hx, hy, hz) || MO.phys.los(mx, my, mz, hx, (hy += 0.4), hz), good = open && Math.random() < p;
       if (!good) { const a = Math.random() * 6.28, r = open ? 0.5 + Math.random() * 1.4 : 0; hx += Math.cos(a) * r; hy += open ? (Math.random() - 0.3) * 1.1 : 0; hz += Math.sin(a) * r; }
       let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-      if (good) { MO.fx.tracer(mx, my, mz, hx, hy, hz, false); F.hit(this, wk(this)); }
-      else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
+      const q = this.muzzle(); if (good) { MO.fx.tracer(q.x, q.y, q.z, hx, hy, hz, false); F.hit(this, wk(this)); }
+      else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 120, hit, true) ? hit.t : 120; MO.fx.tracer(q.x, q.y, q.z, mx + dx * far, my + dy * far, mz + dz * far, false);
         if (far < 120) { const tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind; MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag); A && A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: hit.x, y: hit.y, z: hit.z, vol: 0.6 }); } }
       if (F.shotAt) F.shotAt(this);
       A && A.play(this.mg || this.kind === 's' ? 'shot_smg_enemy' : 'shot_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: this.mg ? 0.8 : 1 });
-      MO.fx.light(mx, my, mz, [1, 0.62, 0.3], 7, 14, 0.07); MO.fx.add.add({ x: mx + dx * 0.25, y: my + dy * 0.25, z: mz + dz * 0.25, life: 0.05, size: 0.45, r: 6, g: 3.4, b: 1.2, a: 1 }); this.flinch = 0.35;
+      EN.flash(this, dx, dy, dz, this.mg ? 0.95 : this.kind === 's' ? 0.75 : 1, this.mg || this.kind === 's' ? 1 : 3); this.flinch = 0.35; if (MO.drill) MO.drill.fired(this);
     }
     /* which of his three figures is drawn: the plain one once he is small on the screen (figFine metres from the camera, further
        when it is zoomed in) and the thinned one beyond figThin, where a pixel covers more than its corners were moved, with a little between going and coming back so he never flickers from one to the other. close: always
@@ -560,43 +620,94 @@
       const C = MO.R.camera, d = Math.hypot(this.x - C.position.x, this.y + 1 - C.position.y, this.z - C.position.z) * Math.tan(C.fov * PI / 360) * 1.57, Q = MO.R.Q, was = this.far || 0, far = this.close ? 0 : d > Q.figThin * (was > 1 ? 0.88 : 1) ? 2 : d > (Q.figFine || 0) * (was ? 0.88 : 1) ? 1 : 0;
       if (far === was) return; this.far = far; for (const m of this.group.children) if (m.userData.fine) m.geometry = far > 1 ? m.userData.thin : far ? m.userData.plain : m.userData.fine;
     }
+    /* where each ankle is this frame (see THE FEET above): F.ax, ay, az, ayaw and the sole's turn F.p. Returns the highest his hips may be for
+       both legs to reach. */
+    feet(dt, o) {
+      const G = o.G, W = WALK, L = MO.lerp, sat = MO.sat, c = this.crouch, aim = this.aim, ch = o.ch, sh = o.sh; let low = 9;
+      // what he is on his way to (kneeling, aiming), so a foot goes there at once and not after his body
+      if (c > G.c + 1e-3) G.cT = 1; else if (c < G.c - 1e-3) G.cT = 0; if (aim > G.a + 1e-3) G.aT = 1; else if (aim < G.a - 1e-3) G.aT = 0; G.c = c; G.a = aim;
+      const px = this.svx / 7, pz = this.svz / 7, push = Math.hypot(px, pz) > 0.05; let lag = 0;      // (pushed by a hit: where that will leave him, so a foot goes there at once)
+      for (let k = 0; k < 2; k++) { const F = G.f[k], O = G.f[1 - k], s = k ? -1 : 1, hurt = o.lp > 0 && s === o.ls, u = (G.u + (k ? 0.5 : 0)) % 1, bl = hurt ? o.betaH : o.beta + 0.06 * o.lp;
+        // where it belongs: standing, a spot under him; moving, where he will be when it lands, and as far ahead again as he covers in half the time it is down
+        let tx, tz, tyaw, tp = 0;
+        if (G.on) { const rem = F.down ? 0 : u >= bl ? (1 - u) * o.Lc : (1 - Math.min(1, F.q)) * 0.09 * o.spd, r = (rem + bl * o.Lc * 0.5 - 0.05 * o.runK) * (1 - 0.75 * o.slow), bx = s * L(0.1, 0.055, o.runK) * (1 + 0.35 * c), bz = s * 0.07 * aim * (1 - o.runK);
+          tx = this.x + G.dx * r + bx * ch + bz * sh; tz = this.z + G.dz * r - bx * sh + bz * ch; tyaw = this.h + o.hipT * 0.7 + s * 0.1 * (1 - 0.6 * o.runK); tp = L(0.3, L(-0.3, -0.12, o.runK), o.fk) * (1 - 0.6 * c); }
+        else { const a = G.aT; let bx = a ? (k ? -0.14 : 0.12) : s * 0.115, bz = a ? s * 0.13 : k ? -0.03 : 0.06, by = a ? (k ? -0.55 : 0.05) : s * 0.16;
+          if (G.cT) { if (k) { bx = -0.12; bz = -0.57; by = -0.1; tp = 1.05; } else { bx = 0.14; bz = 0.27; by = 0.12; } }      // (kneeling: the right knee down, its foot up on the toes)
+          tx = this.x + px + bx * ch + bz * sh; tz = this.z + pz - bx * sh + bz * ch; tyaw = this.h + by; }
+        if (o.fresh) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; F.ay = 0.085; }
+        const off = Math.hypot(tx - F.x, tz - F.z), ty = MO.angDiff(F.yaw, tyaw);
+        if (F.down) { const far = Math.hypot(this.x - F.x, this.z - F.z);
+          const go = G.on ? u >= bl && u < 0.95 || far > 0.62 : (off > W.off || Math.abs(ty) > W.turn || off > 0.05 && Math.abs(F.p - tp) > 0.3) && (O.down || O.q > 0.6) && !(push && O.down && (F.x - O.x) * px + (F.z - O.z) * pz < 0);      // (one at a time; pushed, the foot on that side first)
+          if (go) { F.down = false; F.q = 0; F.x0 = F.ax; F.y0 = F.ay; F.z0 = F.az; F.yaw0 = F.ayaw; F.p0 = F.p; F.dur = MO.clamp(W.step - 0.08 * (Math.abs(ty) - W.turn) - 0.25 * (off - 0.2), 0.14, W.step); F.h = 0.045 + 0.16 * Math.min(0.4, off); } }
+        if (!F.down) {
+          F.q += G.on ? (u >= bl ? (1 - F.q) * Math.min(1, dt * o.spd / (Math.max(0, 0.985 - u) * o.Lc + dt * o.spd)) : dt / 0.09) : dt / F.dur;
+          if (F.q >= 0.985) { F.down = true; F.x = tx; F.z = tz; F.yaw = tyaw; F.p = tp; if (G.on && MO.tread) MO.tread(this, o.spd); } }      // (tread: what you hear of it, flank.js)
+        if (F.down) {      // on the ground: flat after the heel, then up on the toe as he goes over it
+          let p = tp; if (G.on) { const w = u < bl ? u / bl : 1; p = w < 0.18 ? tp * (1 - w / 0.18) : w > 0.5 ? L(0, L(0.62, 0.72, o.runK), o.fk) * (1 - 0.35 * c) * Math.pow((w - 0.5) / 0.5, 1.6) * (hurt ? 1 - 0.6 * o.lp : 1) : 0; }
+          F.p += (p - F.p) * (1 - Math.exp(-dt * (G.on ? 45 : 14))); const q = rolled(F.p); F.ax = F.x + Math.sin(F.yaw) * q[0]; F.az = F.z + Math.cos(F.yaw) * q[0]; F.ay = q[1]; F.ayaw = F.yaw; }
+        else { const q = F.q, e = q * q * (3 - 2 * q), r = rolled(tp), ex = tx + Math.sin(tyaw) * r[0], ez = tz + Math.cos(tyaw) * r[0], ey = r[1], n = 1 - q;
+          const h = G.on ? L(W.lift[0] * 7.3 * q * n * n * Math.sqrt(n), L(W.lift[1], W.lift[2], o.sprK) * 6.8 * Math.pow(q, 1.2) * Math.pow(n, 1.6), o.runK) * (0.4 + 0.6 * o.fk) * (1 - 0.35 * c) * (hurt ? 1 - 0.45 * o.lp : 1) + (0.012 + 0.03 * c) * 4 * q * n : F.h * 4 * q * n;
+          F.ax = L(F.x0, ex, e); F.az = L(F.z0, ez, e); F.ay = L(F.y0, ey, e) + h; F.ayaw = F.yaw0 + MO.angDiff(F.yaw0, tyaw) * e;
+          F.p = n * n * F.p0 + 2 * q * n * (G.on ? L(0.1, 1, o.runK) * o.fk : 0.2) + q * q * tp; }
+        lag += MO.angDiff(tyaw, F.ayaw) * 0.5;
+        // how high the hip may be for this leg to reach (a foot in the air only as it comes down)
+        if (F.down || F.q > 0.8) { const wx = (F.ax - this.x) / this.group.scale.x, wz = (F.az - this.z) / this.group.scale.x, jx = o.hX + s * 0.105 * Math.cos(o.hipT), jz = o.hZ - s * 0.105 * Math.sin(o.hipT), ex = wx * ch - wz * sh - jx, ez = wx * sh + wz * ch - jz;
+          low = Math.min(low, F.ay + 0.055 + Math.sqrt(Math.max(0.05, 0.6806 - ex * ex - ez * ez))); } }
+      G.lag = MO.damp(G.lag, G.on ? 0 : MO.clamp(lag * 0.6, -0.55, 0.55), 14, dt);      // (turning on the spot his hips wait for his feet; his shoulders and weapon go first)
+      return low;
+    }
     pose(dt, sp, d) {
       const b = this.b, g = this.group, PP = MO.player.pos; g.position.set(this.x, this.y, this.z);
       this.sh.visible = Math.abs(this.x - PP.x) < MO.R.Q.figShadow && Math.abs(this.z - PP.z) < MO.R.Q.figShadow;      // he casts a shadow only when near you
       this.detail();
-      if (!this.alive) { if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
+      if (!this.alive) { if (this.dr) MO.drill.end(this); if (!this.rag) this.rag = MO.rag.make(this, this.kill); MO.rag.update(this.rag, this, dt); return; }
       g.rotation.set(0, this.h, 0); dt = MO.clamp(dt || 0.016, 1e-4, 0.1);
+      const tl = MO.tells ? MO.tells.pose(this, dt) : null;      // (looking at you, or about him: tells.js)
+      const dr = this.dr ? MO.drill.step(this, dt) : null;      // (working his bolt, or reloading)
       const K = GS[this.kind] || GS.r, L = MO.lerp, sat = MO.sat, sm = MO.smooth, TAU = PI * 2, R = this.rx;
-      // --- gait: own stride phase (advanced from this.ph, so stride length suits the speed), direction from real motion (a hit's shove too)
-      if (this._gx === undefined) { this._gx = this.x; this._gz = this.z; this._gph = this.ph; this._gp = Math.random() * TAU; this._vx = 0; this._vz = 1; }
-      const mx = this.x - this._gx, mz = this.z - this._gz, dph = this.ph - this._gph; this._gx = this.x; this._gz = this.z; this._gph = this.ph;
-      const spd = Math.max(this.speed, this.stagK * 1.6), m = sat(spd / 0.6), runK = sat((spd - 1.8) / 1.8), c = this.crouch, dk = this.duck, aim = this.aim, f = this.flinch, st = (1 - c);
-      const ch = Math.cos(this.h), sh = Math.sin(this.h), lx = mx * ch - mz * sh, lz = mx * sh + mz * ch, ll = Math.hypot(lx, lz);
-      if (ll > 1e-4) { const k = 1 - Math.exp(-dt * 10); this._vx += (lx / ll - this._vx) * k; this._vz += (lz / ll - this._vz) * k; }
-      let dx = this._vx, dz = this._vz; const dl = Math.hypot(dx, dz) || 1; dx /= dl; dz /= dl;
-      const Lc = 0.85 + 0.3 * spd; if (dph > 0 && dph < 3) this._gp += dph / (this.state === 'combat' ? 2.3 : 3.0) * TAU / Lc;
-      const u0 = ((this._gp / TAU) % 1 + 1) % 1, beta = L(0.56, 0.4, runK), stride = beta * Lc * m * st, idle = (1 - m) * (1 - aim) * st;
-      const bob = Math.cos(2 * TAU * (u0 - beta / 2)), twist = Math.cos(TAU * u0) * m * st, sway = Math.sin(TAU * (u0 - beta / 2) + PI / 2) * m * (1 - runK) * st;
+      // --- how he really moves (a hit's shove too): his speed and its direction in his own frame, and the stride's clock
+      const G = this.gt || (this.gt = newGait()), W0 = WALK, ch = Math.cos(this.h), sh = Math.sin(this.h), fresh = !(Math.abs(this.x - G.px) + Math.abs(this.z - G.pz) < 1.2);      // (fresh: his first picture, or he was put somewhere else)
+      if (fresh) { G.vx = G.vz = G.sx = G.sz = G.ox = G.oz = 0; G.dx = sh; G.dz = ch; G.on = false; G.mv = 0; G.c = G.cT = this.crouch; G.a = G.aT = this.aim; }
+      else { const k = 1 - Math.exp(-dt * 14), k2 = 1 - Math.exp(-dt * 5); G.ox += (this.svx - G.ox) * k; G.oz += (this.svz - G.oz) * k; G.vx += ((this.x - G.px) / dt - G.vx) * k; G.vz += ((this.z - G.pz) / dt - G.vz) * k; G.sx += (G.vx - G.sx) * k2; G.sz += (G.vz - G.sz) * k2; }
+      G.px = this.x; G.pz = this.z;
+      const spd = Math.hypot(G.vx, G.vz), m = sat(spd / 0.6), runK = sat((spd - 1.8) / 1.8), sprK = sat((spd - 3.7) / 1.9), c = this.crouch, dk = this.duck, aim = this.aim, f = this.flinch, st = (1 - c);
+      if (spd > 0.15) { G.dx = G.vx / spd; G.dz = G.vz / spd; }
+      const dx = G.dx * ch - G.dz * sh, dz = G.dx * sh + G.dz * ch, fk = 0.5 + 0.5 * dz;      // (which way he goes, as he faces: dx to his left, dz ahead; fk 1 forward, 0 backward)
+      const Lc = Math.max(0.55, W0.stride * Math.sqrt(spd)) * (1 - 0.22 * c) * (0.76 + 0.24 * fk), beta = Math.min(0.68, L(L(W0.down[0], W0.down[1], runK), W0.down[2], sprK) + 0.08 * c);
+      const was = G.on, own = Math.hypot(G.vx - G.ox, G.vz - G.oz); G.on = this.downT < 0 && (was ? own > 0.2 : own > 0.32);      // (own: a shove does not set him walking. He catches himself with a step, below)
+      if (G.on && !was) { const a = G.f[0], b2 = G.f[1], back = (a.x - b2.x) * G.dx + (a.z - b2.z) * G.dz; G.u = a.down && (back < 0 || !b2.down) ? beta : (beta + 0.5) % 1; }      // off he goes: the foot that is behind first
+      G.u = (G.u + (G.on ? spd * dt / Lc : 0)) % 1; G.mv = MO.damp(G.mv, G.on ? 1 : 0, 9, dt);
+      const u0 = G.u, idle = (1 - m) * (1 - aim) * st, cm = c * G.mv;      // (cm: crouched and moving)
+      // his hips turn part of the way toward where he is going, or away from it when he backs off; and lean with what speeds him up or stops him
+      { let a = Math.atan2(dx, dz); G.back = Math.abs(a) > (G.back ? 1.5 : 1.8); if (G.back) a -= Math.sign(a) * PI; G.hip = MO.damp(G.hip, G.on ? MO.clamp(a * 0.6, -0.9, 0.9) : 0, 8, dt); }
+      const lax = G.vx - G.sx, laz = G.vz - G.sz, slow = sat(-(lax * G.dx + laz * G.dz) / Math.max(0.4, Math.hypot(G.sx, G.sz)) * 2.2), leanF = MO.clamp((lax * sh + laz * ch) * 0.055, -0.13, 0.13) * (1 - 0.5 * aim), leanS = MO.clamp((lax * ch - laz * sh) * 0.05, -0.11, 0.11) * (1 - 0.5 * aim);
+      const bob = Math.cos(2 * TAU * (u0 - beta / 2)), twist = Math.cos(TAU * u0) * m, sway = Math.sin(TAU * (u0 - beta / 2) + PI / 2) * m * (1 - runK);
       // --- wounded. The limp: the hurt leg's stance is short (betaH), and while it takes his weight (onH) he sinks and leans over it.
       //     Down: the leg gives (bk, to about a quarter of a second), then he is on the ground, sitting with his legs out (sit).
       const lp = this.limp * st, ls = this.limpS, uH = (u0 + (ls > 0 ? 0 : 0.5)) % 1, betaH = beta - 0.14 * lp, onH = lp > 0.01 && uH < betaH ? Math.sin(PI * uH / betaH) * lp * m : 0;
-      const dT = this.downT, bk = dT >= 0 ? sat(dT / 0.18) * (1 - sm(0.22, 0.55, dT)) : 0, sit = dT >= 0 ? sm(0.18, 0.7, dT) : 0;
+      const dT = this.downT, sit = dT >= 0 ? sm(0.18, 0.7, dT) : 0, bk = dT >= 0 ? sat(dT / 0.18) * (1 - sit) : 0;      // (down in one go: he used to come half up again before he sat)
       // --- pelvis and torso, as he holds them himself
-      const BL = K.blade; let hpP = 0.04 + 0.13 * runK + 0.06 * c - 0.08 * f, hpY = -BL[0] * aim * st - 0.18 * aim * c - 0.12 * twist, hpR = -0.05 * idle + 0.03 * sway - 0.07 * onH * ls;
-      let hX = -0.028 * idle + 0.02 * sway, hY = L(0.97 - 0.03 * m - 0.03 * runK + (0.02 - 0.03 * runK) * m * bob - 0.012 * aim, 0.53, c) - 0.17 * dk - 0.045 * onH, hZ = -0.04 * c - 0.05 * dk;
-      let spP = 0.03 + 0.06 * runK + 0.07 * c + 0.04 * aim - 0.1 * f + 0.5 * dk + 0.06 * lp, spY = -BL[1] * aim + 0.08 * twist, spR = 0.04 * idle - 0.02 * sway - 0.06 * onH * ls;
-      let chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph) * (1 - aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -BL[2] * aim + 0.04 * twist, chR = 0.02 * idle;
+      //     (his weight goes from one leg to the other now and then while he stands; crouched and moving he is bent over, his head no
+      //     higher than kneeling)
+      const wt = MO.clamp(1.7 * Math.sin(MO.time * 0.31 + this.ph0) + 0.5, -1, 1), tw = twist * (1 - 0.6 * c), hipT = MO.clamp(G.hip - BL0(K, aim, st, c), -0.95, 0.75) + G.lag;
+      const BL = K.blade; let hpP = 0.04 + 0.1 * runK + 0.07 * sprK + 0.06 * c + 0.14 * cm - 0.08 * f + leanF, hpY = hipT - 0.12 * tw, hpR = -0.05 * idle * wt + 0.03 * sway - 0.07 * onH * ls - leanS;
+      let hX = -0.028 * idle * wt + 0.02 * sway, hY = L(0.97 - 0.03 * m - 0.03 * runK + L(L(W0.bob[0], W0.bob[1], runK), W0.bob[2], sprK) * m * bob - 0.012 * aim, L(0.53, W0.creep + 0.01 * bob, G.mv), c) - 0.17 * dk * (1 - 0.5 * G.mv) - 0.045 * onH, hZ = -0.04 * c * (1 + G.mv) - 0.05 * dk;
+      let spP = 0.03 + 0.07 * runK + 0.03 * sprK + 0.07 * c + 0.15 * cm + 0.04 * aim - 0.1 * f + 0.5 * dk + 0.06 * lp + 0.4 * leanF, spY = -BL[1] * aim + 0.12 * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.6, spR = 0.04 * idle * wt - 0.02 * sway - 0.06 * onH * ls;
+      let chP = 0.015 * Math.sin(MO.time * 1.7 + this.ph0) * (1 - 0.7 * aim) + 0.05 * aim - 0.18 * f + 0.03 * runK + 0.4 * dk, chY = -BL[2] * aim + L(0.04, 0.1, runK) * tw + (BL0(K, aim, st, c) * -1 - hipT) * 0.4, chR = 0.02 * idle * wt;
+      if (tl) { chY += tl.cy; chP += tl.cp; }
       if (bk > 0 || sit > 0) {
         hpP = L(hpP + 0.25 * bk, -0.45, sit); hpY = L(hpY, 0, sit); hpR = L(hpR - 0.3 * ls * bk, 0, sit);
         spP = L(spP + 0.2 * bk, 0.22 + 0.08 * aim, sit); spY = L(spY, -0.05 * aim, sit); spR = L(spR, 0, sit);
         chP = L(chP + 0.25 * bk, 0.18 + 0.1 * aim, sit); chY = L(chY, -0.12 * aim, sit); chR = L(chR, 0, sit);
         hX = L(hX, 0, sit); hY = L(hY - 0.32 * bk, 0.2, sit); hZ = L(hZ, -0.06, sit); }
-      const look = Math.sin(MO.time * 0.6 + this.ph) * 0.35 * idle;
-      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk, hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim;
+      const look = tl ? tl.y : Math.sin(MO.time * 0.6 + this.ph0) * 0.35 * idle * (MO.tells ? 0.3 : 1);
+      const hdP = -(hpP + spP + chP) + 0.06 + 0.27 * aim - 0.08 * runK + 0.05 * f + 0.5 * dk + (dr ? 0.3 * dr.K.down * dr.env : 0) + (tl ? tl.p : 0), hdY = -(hpY + spY + chY) + look - 0.04 * aim, hdR = -(hpR + spR + chR) + 0.2 * aim + (tl ? tl.r : 0);
       // --- what a hit does (react()): the trunk knocked about, the head going with it and lagging, the hips dropped as a knee gives
       const rP = MO.clamp(R[0], -0.7, 0.8), rR = MO.clamp(R[1], -0.6, 0.6), rY = MO.clamp(R[2], -0.7, 0.7), drop = MO.clamp(R[10], -0.05, 0.3);
+      const low = this.feet(dt, { G: G, spd: spd, Lc: Lc, beta: beta, betaH: betaH, lp: lp, ls: ls, fk: fk, runK: runK, sprK: sprK, hipT: hpY, hX: hX, hZ: hZ, slow: slow, fresh: fresh || sit > 0, ch: ch, sh: sh }), hy = Math.min(hY - drop, L(low, 9, sit));
       qE(b.hips.quaternion, hpP + R[6], hpY + 0.3 * rY, hpR - R[7]);
-      b.hips.position.set(hX, hY - drop, hZ);
+      b.hips.position.set(hX, hy, hZ);
       qE(b.spine.quaternion, spP + 0.5 * rP, spY + 0.35 * rY, spR - 0.5 * rR); qE(b.chest.quaternion, chP + 0.5 * rP, chY + 0.35 * rY, chR - 0.5 * rR);
       qE(b.head.quaternion, hdP + R[3] - 0.3 * (rP + R[6]), hdY + R[5] - 0.3 * rY, hdR - R[4] + 0.3 * (rR + R[7]));
       b.hips.updateMatrix(); b.spine.updateMatrix(); b.chest.updateMatrix();
@@ -604,29 +715,24 @@
       const qcI = _q[0].setFromRotationMatrix(Mc).invert(), qhI = _q[1].copy(b.hips.quaternion).invert();
       // --- the weapon: low ready (walking) blending to port arms (running), then to the shoulder when aiming; sitting, across his lap
       const lw = K.low, rn = K.run, lr = K.lowR, rr = K.runR, gp = _v[0], gq = _q[2];
-      gp.set(L(lw[0], rn[0], runK) + 0.012 * sway, L(lw[1], rn[1], runK) + 0.015 * m * bob - 0.44 * c - 0.12 * dk + 0.006 * Math.sin(MO.time * 1.7 + this.ph) - 0.25 * bk, L(lw[2], rn[2], runK));
+      gp.set(L(lw[0], rn[0], runK) + 0.012 * sway + 0.03 * tw * runK, L(lw[1], rn[1], runK) + hy - L(0.97, 0.91, runK) + 0.006 * Math.sin(MO.time * 1.7 + this.ph0), L(lw[2], rn[2], runK) + 0.1 * cm + 0.25 * leanF);      // (it rides on his body: up and down with the hips, round with the shoulders)
       if (sit > 0) { gp.y = L(gp.y, 0.52, sit); gp.z = L(gp.z, 0.3, sit); }
-      qE(gq, L(lr[1], rr[1], runK) - 0.25 * f + R[8] + 0.4 * bk, L(lr[0], rr[0], runK) + 0.06 * twist + R[9], L(lr[2], rr[2], runK));
+      qE(gq, L(lr[1], rr[1], runK) - 0.25 * f + R[8] + 0.4 * bk, L(lr[0], rr[0], runK) + L(0.06, 0.13, runK) * tw + R[9], L(lr[2], rr[2], runK) + 0.05 * tw * runK);
       if (aim > 0.001) {
         const B = _v[1].fromArray(K.pocket).applyMatrix4(Mc), aq = qE(_q[3], -this.pitch - 0.2 * f + R[8], R[9], 0), ap = _v[2].fromArray(K.butt).applyQuaternion(aq);
         ap.subVectors(B, ap); gp.lerp(ap, aim); gq.slerp(aq, aim);
       }
+      if (dr) MO.drill.gun(dr, gp, gq, hy, this.duck);
       _m[3].compose(gp, gq, ONE); _m[4].multiplyMatrices(iMc, _m[3]).decompose(b.gun.position, b.gun.quaternion, _v[3]);
-      // --- legs: feet planted on the ground while in stance, lifted through the swing; one knee down when crouched. Limping, the
-      //     hurt leg is on the ground for less of the stride and barely lifts (it drags); sitting, the good leg is drawn up and the
+      // --- legs: to where feet() has put the ankles; the knee points between the foot and the hips. Sitting, the good leg is drawn up and the
       //     hurt one out straight, its toe up.
-      for (const s of [-1, 1]) {
-        const th = s > 0 ? b.lTh : b.rTh, sn = s > 0 ? b.lSh : b.rSh, ft = s > 0 ? b.lFt : b.rFt, u = ((u0 + (s > 0 ? 0 : 0.5)) % 1), hurt = s === ls, bl = hurt ? betaH : beta + 0.06 * lp;
-        let off, lift = 0, pitch = 0; const sl = stride * bl / beta;      // (each foot's step as long as the ground goes by while it is down, so neither slides)
-        if (u < bl) { const p = u / bl; off = sl * (0.5 - p); if (p > 0.72) { const k = (p - 0.72) / 0.28; pitch = 0.5 * k * k * m; } }
-        else { const q = (u - bl) / (1 - bl), e = q * q * (3 - 2 * q); off = sl * (e - 0.5); lift = Math.sin(PI * q) * (0.08 + 0.14 * runK) * m * st * (hurt ? 1 - 0.65 * lp : 1); pitch = (0.5 * (1 - q) * (1 - q) - 0.35 * Math.sin(PI * q) * q) * m * (hurt ? 1 - 0.5 * lp : 1); }
-        // stance spots: idle (weight on the right leg), aiming (left foot forward, bladed), kneeling (right knee down)
-        let fx = L(s * 0.115, s > 0 ? 0.12 : -0.14, aim), fz = L(s > 0 ? 0.06 : -0.03, s > 0 ? 0.13 : -0.13, aim), fy = 0.085, fyaw = L(s * 0.16, s > 0 ? 0.05 : -0.55, aim);
-        fx += dx * off * 0.85 + (s > 0 ? 0.01 : -0.01) * m; fz += dz * off; fy += lift + 0.11 * Math.sin(pitch) * (u < bl ? 1 : 0.4);
-        if (s > 0) { fx = L(fx, 0.14, c); fz = L(fz, 0.27, c); fyaw = L(fyaw, 0.12, c); }
-        else { fx = L(fx, -0.12, c); fy = L(fy, 0.15, c); fz = L(fz, -0.44, c); fyaw = L(fyaw, -0.1, c); pitch = L(pitch, 1.05, c); }
+      const SC = g.scale.x;
+      for (let k = 0; k < 2; k++) {
+        const s = k ? -1 : 1, F = G.f[k], th = k ? b.rTh : b.lTh, sn = k ? b.rSh : b.lSh, ft = k ? b.rFt : b.lFt, hurt = s === ls, wx = F.ax - this.x, wz = F.az - this.z;
+        let fx = (wx * ch - wz * sh) / SC, fz = (wx * sh + wz * ch) / SC, fy = F.ay, fyaw = MO.angDiff(this.h, F.ayaw), pitch = F.p;
+        const ky = (fyaw + hpY) * 0.5;
         if (sit > 0) { fx = L(fx, s * (hurt ? 0.13 : 0.17), sit); fy = L(fy, hurt ? 0.075 : 0.085, sit); fz = L(fz, hurt ? 0.72 : 0.36, sit); fyaw = L(fyaw, s * (hurt ? 0.2 : 0.35), sit); pitch = L(pitch, hurt ? -0.75 : -0.1, sit); }
-        const A = _v[7].set(fx, fy, fz).applyMatrix4(iMh), pole = _v[8].set(s * 0.12, 0.9 * sit, L(1, 0.5, sit)).applyQuaternion(qhI);
+        const A = _v[7].set(fx, fy, fz).applyMatrix4(iMh), pole = _v[8].set(L(Math.sin(ky) + s * 0.12, s * 0.12, sit), 0.9 * sit, L(Math.cos(ky), 0.5, sit)).applyQuaternion(qhI);
         const qb = ik(th, sn, A, LEG[0], LEG[1], pole, 1);
         ft.quaternion.copy(qb).invert().multiply(qhI).multiply(qE(_q[6], pitch, fyaw, 0));
       }
@@ -643,7 +749,8 @@
       else for (const s of [-1, 1]) {
         const up = s > 0 ? b.lUp : b.rUp, lo = s > 0 ? b.lFo : b.rFo, ha = s > 0 ? b.lHa : b.rHa, hold = s > 0 ? K.lh : K.rh, he = s > 0 ? K.lhE : K.rhE;
         const qh = _q[4].copy(gq).multiply(qE(_q[5], he[0], he[1], he[2], 'XYZ'));
-        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp).sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
+        const W = _v[4].fromArray(hold).applyQuaternion(gq).add(gp); if (dr) MO.drill.hand(this, dr, s, W, qh, gp, gq, Mh); else if (tl && s > 0) MO.tells.hand(this, tl, W, qh, Mc);
+        W.sub(_v[5].set(-s * HOLE[0], HOLE[1], HOLE[2]).applyQuaternion(qh)).applyMatrix4(iMc);
         const E = K.elb[s > 0 ? 0 : 1], pole = s > 0 ? _v[6].set(L(0.6, E[0], aim), L(-1, E[1], aim), L(-0.35, E[2], aim)) : _v[6].set(L(-0.7, E[0], aim), L(-1, E[1], aim), L(-0.5, E[2], aim));
         const cl = s === ls ? this.clutch * (1 - aim) : 0;
         if (cl > 0.001) { const th = s > 0 ? b.lTh : b.rTh;      // the front of the hurt thigh, a third of the way down: from the hips' frame to his own, then the chest's
@@ -652,6 +759,7 @@
         const qb = ik(up, lo, W, ARM[0], ARM[1], pole, -1);
         ha.quaternion.copy(qb).invert().multiply(qcI).multiply(qh);
       }
+      if (this.shot) showShot(this);
     }
     remove() { if (this.wd && MO.wounds) MO.wounds.forget(this); MO.R.scene.remove(this.group); this.sh.skeleton.dispose(); }      // (the skeleton owns a small texture of its bone matrices on the graphics card: without this, every retry left one behind per soldier)
   }
@@ -660,15 +768,17 @@
   /* figures on the same rig that are not the enemy (the squad): made here, kept out of the list, moved and posed by
      whoever owns them. drive: walk toward tx,tz at sp metres a second (0 stands), turn to face, raise the weapon, kneel. */
   EN.extra = [];      // actors a mission owns (mission 5's courier): taken away with the enemy at every start, retry and quit
+  EN.figures = () => Object.keys(rigs);        // every figure made so far (for the tests: play must not add one)
   EN.dress = (kind, ki) => rig(kind, ki);      // make a kit's figure ahead of time (Warzone's lobby, so nobody waits for it in the match)
   /* TELLING YOUR OWN MEN FROM THEIRS without the name tags: in the campaign every one of yours wears a pale blue band of cloth round each upper arm, the colour your side wears in Warzone (the
      other side wears nothing there). Its own plain colour, not lit, or at night on Low it would be as dark as the sleeve; how bright goes by
-     the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). */
+     the mood's light, so it is cloth and not a lamp. Past 15 m it grows with the distance, as Warzone's do (mp.js, which has its own). The distance is the one he looks to be at:
+     a scope or a film's long lens brings him nearer, and a band sized for 25 m was a glaring plate on his arm there. */
   let bandGeo = null; const BAND = { night: 0.6, day: 0.8, near: 0.14 };      // near: how much of that within 4 m (in full from 20 m)
   EN.band = (s) => { if (!bandGeo) bandGeo = new THREE.CylinderGeometry(0.084, 0.079, 0.13, 12, 1, true);
     const mat = new THREE.MeshBasicMaterial();
     s.bands = ['lUp', 'rUp'].map((k) => { const m = new THREE.Mesh(bandGeo, mat); m.position.set(0, -0.15, 0); m.castShadow = false; m.name = 'band'; s.b[k].add(m); return m; }); EN.bandSize(s); };
-  EN.bandSize = (s) => { if (!s.bands) return; const c = MO.R.camera.position, d = Math.hypot(s.x - c.x, s.z - c.z), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
+  EN.bandSize = (s) => { if (!s.bands) return; const cam = MO.R.camera, c = cam.position, d = Math.hypot(s.x - c.x, s.z - c.z) * Math.min(1, Math.tan(cam.fov * Math.PI / 360) / 0.7536), k = MO.clamp(d / 15, 1, 2.2), h = (MO.mood && MO.mood.hor) || [0, 0, 0];
     for (const m of s.bands) m.scale.set(1 + (k - 1) * 0.5, k, 1 + (k - 1) * 0.5);
     s.bands[0].material.color.setRGB(0.3, 0.66, 1).multiplyScalar(MO.lerp(BAND.night, BAND.day, MO.sat((h[1] - 0.07) / 0.08)) * MO.lerp(BAND.near, 1, MO.sat((d - 4) / 16))); };      // (the sky at the horizon: about 0.05 at night, 0.15 to 0.18 at dawn and dusk)
   EN.actor = (kind, x, z, temp) => { const s = new Soldier(kind, x, z, { actor: true }); if (kind === 'f' && !MO.mp && !window.IV_MP) EN.band(s); if (temp) EN.extra.push(s); return s; };
@@ -680,11 +790,17 @@
     s.pitch = MO.damp(s.pitch, pitch || 0, 8, dt); s.flinch = Math.max(0, s.flinch - dt * 4); s.pose(dt, sp, 0);
   };
   EN.gaveUp = 0;      // times a soldier stopped trying to walk somewhere (the tests read it: more than a few means a map has a way the path grid believes in and the world does not allow)
-  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  EN.clear = () => { if (MO.wounds) MO.wounds.clear(); EN.list.forEach((s) => s.remove()); EN.list.length = 0; EN.extra.forEach((s) => s.remove()); EN.extra.length = 0; EN.tokens = 0; EN.queue.length = 0; EN.kills = 0; EN.alerted = false; EN.nadeAt = 0; EN.glareT = 0; if (MO.jobs) MO.jobs.reset(); if (MO.flank) MO.flank.reset(); drops.forEach((d) => { d.mesh.visible = false; d.on = false; }); };
+  /* in the puddles' mirror the figures near you are drawn in their plainer shape (ground.js) */
+  MO.on('reflect', (on) => { for (const l of [EN.list, EN.extra, MO.squad.list]) for (const s of l) if (!s.far && !s.close) for (const m of s.group.children) if (m.userData.fine) m.geometry = on ? m.userData.plain : m.userData.fine; });
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
-  /* a shout: soldiers within r of x,z learn where the player was */
-  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; } EN.alerted = true; };
-  MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22); } });
+  /* a mission may keep some of its men at their posts: its stays(s, x, z) says whether this one stays although a call or a shot
+     from x,z has reached him. He then turns to it and stands ready, and joins in when he sees you himself, is hit, or hears
+     you close by (chateau.js: the men in the house) */
+  const stays = (s, x, z) => { const m = MO.missions.current; return !!(m && m.stays && m.stays(s, x, z)); };
+  /* a shout: soldiers within r of x,z learn where the player was. Gives back how many were told */
+  EN.shout = (x, z, r, px, pz) => { let told = 0; for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { if (stays(s, x, z)) { s.alert(px, pz, false, true); continue; } s.stay = false; s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; told++; if (MO.tells) MO.tells.start(s, 0.55); } EN.alerted = true; return told; };
+  MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) { const st = stays(s, x, z); s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22 && !st, st); } } });
   /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
      gates (a counter-attack from one side); otherwise the level's gates are used. */
   EN.wave = (rifles, smgs, gates) => { for (let i = 0; i < rifles; i++) EN.queue.push({ k: 'r', g: gates }); for (let i = 0; i < smgs; i++) EN.queue.push({ k: 's', g: gates }); };
@@ -715,18 +831,24 @@
       const cx = hx - ox, cy = hy - oy, cz = hz - oz, tc = cx * dx + cy * dy + cz * dz; if (tc > 0 && tc < best + 0.3) { const px = cx - dx * tc, py = cy - dy * tc, pz = cz - dz * tc, d2 = px * px + py * py + pz * pz; if (d2 < 0.0256) { const th = tc - Math.sqrt(0.0256 - d2); if (th < best + 0.25) { best = Math.min(best, th); be = s; head = true; } } } }
     if (!be) return null; res.e = be; res.t = best; res.head = head; return res;
   };
-  // ammunition pouches left by the fallen
+  /* ammunition pouches left by the fallen, on the floor he stood on (y; Warzone gives none: the ground, and so
+     does a man up at a window or in a loft you are not in yourself, whose pouch would be out of your reach). Eight at most: the ninth
+     takes the place of the one furthest from you (until 25 December 2026 there was no ninth, so past eight you had left lying
+     nobody dropped anything, and one from a man on a raised floor lay on the ground under it) */
   const drops = [];
-  EN.drop = (x, z) => { let d = drops.find((q) => !q.on);
-    if (!d) { if (drops.length >= 8) return; const b = new MO.Builder(); b.box('canvas', 0.2, 0.12, 0.13, 0, 0.07, 0, { ch: 0.03 }); b.box('leather_dark', 0.21, 0.03, 0.14, 0, 0.1, 0, { ch: 0.006 }); b.box('brass', 0.03, 0.03, 0.02, 0, 0.1, 0.07, { ch: 0.005 });
-      const g = new THREE.Group(); b.build(g, { ao: false, dynamic: true }); MO.R.scene.add(g); d = { mesh: g, on: false, x: 0, z: 0 }; drops.push(d); }
-    d.on = true; d.x = x + (Math.random() - 0.5); d.z = z + (Math.random() - 0.5); d.mesh.position.set(d.x, 0, d.z); d.mesh.rotation.y = Math.random() * 6; d.mesh.visible = true; };
+  const pouch = () => { const b = new MO.Builder(); b.box('canvas', 0.2, 0.12, 0.13, 0, 0.07, 0, { ch: 0.03 }); b.box('leather_dark', 0.21, 0.03, 0.14, 0, 0.1, 0, { ch: 0.006 }); b.box('brass', 0.03, 0.03, 0.02, 0, 0.1, 0.07, { ch: 0.005 });
+      const g = new THREE.Group(); b.build(g, { ao: false, dynamic: true }); MO.R.scene.add(g); const d = { mesh: g, on: false, x: 0, z: 0 }; g.visible = false; drops.push(d); return d; };
+  EN.prime = () => { if (!drops.length) pouch(); };      // (one, unseen, behind the loading screen: its shader and shapes are ready when the first man falls)
+  EN.drop = (x, z, y) => { let d = drops.find((q) => !q.on), P = MO.player.pos;
+    if (!d && drops.length >= 8) { if (MO.mp) return; for (const q of drops) if (!d || Math.hypot(q.x - P.x, q.z - P.z) > Math.hypot(d.x - P.x, d.z - P.z)) d = q; }
+    if (!d) d = pouch();
+    d.on = true; d.x = x + (Math.random() - 0.5); d.z = z + (Math.random() - 0.5); if (y > 0.05 && !(MO.phys.floor(d.x, y, d.z, 0.1) > y - 0.3)) { d.x = x; d.z = z; } d.y = y ? MO.phys.floor(d.x, y, d.z, 0.1) : 0; d.mesh.position.set(d.x, d.y, d.z); d.mesh.rotation.y = Math.random() * 6; d.mesh.visible = true; };
   EN.update = (dt) => {
     for (const s of EN.list) s.update(dt);
     if (MO.wounds) MO.wounds.update(dt);
     feed(dt); if (MO.jobs) MO.jobs.update(dt);
     let dead = 0; for (let i = EN.list.length - 1; i >= 0; i--) { const s = EN.list[i]; if (!s.alive && s.deadT > 2) { dead++; if (dead > 7 || s.deadT > 60) { s.remove(); EN.list.splice(i, 1); } } }
-    const P = MO.player; for (const d of drops) if (d.on && Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 1.1 && MO.weapon.needsAmmo()) { d.on = false; d.mesh.visible = false; MO.weapon.addAmmo(); MO.audio && MO.audio.play('mag_in', { vol: 0.5, pitch: 1.3 }); if (MO.weapon.nades < 3 && Math.random() < 0.35) { MO.weapon.nades++; MO.emit('msg', MO.T('Ammunition, +1 grenade')); } else MO.emit('msg', MO.T('Ammunition')); }
+    const P = MO.player; for (const d of drops) if (d.on && Math.hypot(d.x - P.pos.x, d.z - P.pos.z) < 1.1 && (MO.mp || Math.abs(d.y - P.pos.y) < 1.6) && MO.weapon.needsAmmo()) { d.on = false; d.mesh.visible = false; MO.weapon.addAmmo(); MO.audio && MO.audio.play('mag_in', { vol: 0.5, pitch: 1.3 }); if (MO.weapon.nades < 3 && Math.random() < 0.35) { MO.weapon.nades++; MO.emit('msg', MO.T('Ammunition, +1 grenade')); } else MO.emit('msg', MO.T('Ammunition')); }
     let c = 0, y = 0; for (const s of EN.list) if (s.alive) { if (s.state === 'combat') y++; else if (s.hunting) c++; } EN.inCombat = c + y; EN.onYou = y;      // (inCombat: a man hunting someone else is in the fight too; onYou: only the men fighting you, for the HUD)
   };
 })();

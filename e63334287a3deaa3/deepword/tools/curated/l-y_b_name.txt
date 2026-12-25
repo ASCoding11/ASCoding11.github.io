@@ -41,3 +41,472 @@ Robinson Crusoe
 Mrs. Frisby and the Rats of NIMH
 Ella Enchanted
 Mr. Popper's Penguins
+
+[add]
+# Classic novels
+Eugene Onegin
+Barnaby Rudge
+Little Dorrit
+Dombey and Son
+The Pickwick Papers|pickwick papers
+The Mystery of Edwin Drood|edwin drood
+Daniel Deronda
+Adam Bede
+Felix Holt the Radical|felix holt
+Romola
+Tristram Shandy|the life and opinions of tristram shandy
+Joseph Andrews
+Pamela
+Clarissa
+Sir Charles Grandison
+Moll Flanders
+Roxana
+Captain Singleton
+Roderick Random
+Peregrine Pickle
+Humphry Clinker|the expedition of humphry clinker
+Evelina
+Cecilia
+Camilla
+Shirley
+Agnes Grey
+Lady Susan
+Mary Barton
+Ruth
+Sylvias Lovers
+Cousin Phillis
+Lorna Doone
+Ivanhoe
+Rob Roy
+Waverley
+Guy Mannering
+Quentin Durward
+Kim
+Lord Jim
+Nostromo
+Almayers Folly
+Catriona
+Weir of Hermiston
+Stalky and Co
+Jude the Obscure
+The Luck of Barry Lyndon|barry lyndon
+Henry Esmond|the history of henry esmond
+Pendennis
+Phineas Finn
+Tom Browns Schooldays
+Little Lord Fauntleroy
+Pollyanna
+Pollyanna Grows Up
+Hans Brinker
+The Adventures of Pinocchio|pinocchio
+Baron Munchausen|the surprising adventures of baron munchausen
+The Merry Adventures of Robin Hood|robin hood
+Le Morte dArthur|le morte d arthur
+Beowulf
+The Epic of Gilgamesh|gilgamesh
+The Aeneid|aeneid
+Oedipus Rex|oedipus the king
+Antigone
+Medea
+Electra
+Agamemnon
+Lysistrata
+Bartleby the Scrivener|bartleby
+Rip Van Winkle
+Puddnhead Wilson|pudd nhead wilson
+A Connecticut Yankee in King Arthurs Court
+Personal Recollections of Joan of Arc
+Sister Carrie
+Jennie Gerhardt
+McTeague
+Babbitt
+Elmer Gantry
+Arrowsmith
+Dodsworth
+Candide
+Zadig
+Gil Blas
+Manon Lescaut
+Therese Raquin
+Nana
+Eugenie Grandet
+Pere Goriot|old goriot|le pere goriot
+Cousin Bette
+Cousin Pons
+Cesar Birotteau
+Salammbo
+Bouvard et Pecuchet|bouvard and pecuchet
+Emile
+Julie or the New Heloise
+Gigi
+Cheri
+Claudine at School
+Swanns Way
+Effi Briest
+The Sorrows of Young Werther|young werther
+Wilhelm Meisters Apprenticeship|wilhelm meister
+Faust
+Don Carlos
+Wallenstein
+Nathan the Wise
+Emilia Galotti
+Minna von Barnhelm
+Buddenbrooks
+Tonio Kroger
+Doctor Faustus
+Confessions of Felix Krull|felix krull
+Joseph and His Brothers
+Siddhartha
+Demian
+Narcissus and Goldmund
+Peter Camenzind
+Knulp
+Oblomov
+Rudin
+Taras Bulba
+Hadji Murat
+Father Sergius
+Doctor Zhivago
+Boris Godunov
+Lolita
+Pnin
+Ada or Ardor|ada
+Pedro Paramo
+Dona Barbara
+Dona Perfecta
+La Celestina
+Lazarillo de Tormes
+Don Juan Tenorio
+Platero and I
+Zenos Conscience
+The Late Mattia Pascal
+Gabriela Clove and Cinnamon
+Dona Flor and Her Two Husbands
+Eva Luna
+Paula
+Dom Casmurro
+Iracema
+Macunaima
+Zorba the Greek
+Kristin Lavransdatter
+Babettes Feast
+Lady Chatterleys Lover
+Zuleika Dobson
+Lucky Jim
+Billy Liar
+Billy Bathgate
+Ulysses
+Orlando
+Jacobs Room
+My Cousin Rachel
+Mary Anne
+Ripley Under Ground
+Ripleys Game
+Carol
+# Plays and poems
+Othello
+King Lear
+Antony and Cleopatra
+Coriolanus
+Titus Andronicus
+Timon of Athens
+Troilus and Cressida
+Pericles
+Cymbeline
+Richard II
+Richard III
+King John
+Henry VIII
+Tamburlaine
+Volpone
+Cyrano de Bergerac
+Tartuffe
+Phedre
+Andromache
+Peer Gynt
+Hedda Gabler
+John Gabriel Borkman
+Uncle Vanya
+Ivanov
+Woyzeck
+Mother Courage and Her Children|mother courage
+Major Barbara
+Saint Joan
+Candida
+Mrs Warrens Profession
+Pygmalion
+Educating Rita
+Shirley Valentine
+Driving Miss Daisy
+Ma Raineys Black Bottom
+Joe Turners Come and Gone
+Agnes of God
+Amadeus
+Salome
+Lady Windermeres Fan
+Don Juan
+Childe Harolds Pilgrimage
+Manfred
+Mazeppa
+Beppo
+Marmion
+The Song of Hiawatha|hiawatha
+Evangeline
+Paul Reveres Ride
+Casey at the Bat
+Annabel Lee
+Tam o Shanter|tam o shanter
+Aurora Leigh
+Enoch Arden
+Sohrab and Rustum
+Christabel
+Endymion
+Lamia
+Adonais
+Prometheus Unbound
+# Modern fiction
+Forrest Gump
+Bridget Joness Diary|bridget jones diary
+Bridget Jones The Edge of Reason
+Bridget Jones Mad About the Boy
+Herzog
+Henderson the Rain King
+The Adventures of Augie March|augie march
+Humboldts Gift
+Mr Sammlers Planet
+Ravelstein
+Portnoys Complaint
+Zuckerman Unbound
+Franny and Zooey
+A Prayer for Owen Meany|owen meany
+The World According to Garp
+Mrs Harris Goes to Paris|mrs arris goes to paris
+Miss Pettigrew Lives for a Day
+Olive Kitteridge
+Olive Again
+Eleanor Oliphant Is Completely Fine
+Daisy Jones and the Six
+Carrie
+Christine
+Dolores Claiborne
+Geralds Game
+Liseys Story
+Holly
+Mrs Bridge
+Mr Bridge
+Augustus
+Shuggie Bain
+A Man Called Ove
+Britt-Marie Was Here
+Klara and the Sun
+Hamnet
+My Name Is Lucy Barton
+Oh William
+Amy and Isabelle
+The Murder of Roger Ackroyd
+Hercule Poirots Christmas
+Poirot Investigates
+Lord Edgware Dies
+Why Didnt They Ask Evans
+Hannibal
+Hannibal Rising
+The Bourne Identity
+The Bourne Supremacy
+The Bourne Ultimatum
+Goldfinger
+Alex Crosss Trial
+Lincoln in the Bardo
+Abraham Lincoln Vampire Hunter
+Rosemarys Baby
+Jonathan Livingston Seagull
+Marley and Me
+# Biographies
+Steve Jobs
+Einstein His Life and Universe|einstein
+Leonardo da Vinci
+Benjamin Franklin An American Life
+Elon Musk
+Alexander Hamilton
+Washington A Life
+Grant
+John Adams
+Truman
+I Am Malala
+The Autobiography of Malcolm X
+Narrative of the Life of Frederick Douglass
+The Autobiography of Alice B Toklas
+The Life of Samuel Johnson|life of johnson
+The Life of Charlotte Bronte
+Napoleon A Life
+Catherine the Great
+Peter the Great
+Nicholas and Alexandra
+Cleopatra A Life
+Mao The Unknown Story
+Will
+# Children's and young adult
+Stig of the Dump
+Ozma of Oz
+Dorothy and the Wizard in Oz
+Glinda of Oz
+Jos Boys
+Rose in Bloom
+Anne of Windy Poplars
+Rilla of Ingleside
+Jane of Lantern Hill
+Pat of Silver Bush
+Kilmeny of the Orchard
+Emilys Quest
+Mary Poppins in the Park
+Black Beauty
+Bambi
+Lassie Come-Home|lassie come home
+Old Yeller
+Clifford the Big Red Dog
+Harry the Dirty Dog
+Lyle Lyle Crocodile
+Ira Sleeps Over
+Owen
+Chesters Way
+Wemberly Worried
+Sheila Rae the Brave
+Julius the Baby of the World
+Leo the Late Bloomer
+Tacky the Penguin
+Stellaluna
+Verdi
+Crictor
+Rosies Walk
+Tikki Tikki Tembo
+The Story of Ferdinand|ferdinand
+Petunia
+Blueberries for Sal
+Katy and the Big Snow
+Little Toot
+The Story About Ping
+Angus and the Ducks
+Andy and the Lion
+Lentil
+Corduroy
+Frederick
+Swimmy
+Alexander and the Wind-Up Mouse
+Brave Irene
+Amos and Boris
+Abels Island
+Shrek
+Petes a Pizza
+Gerald McBoing Boing
+Gertrude McFuzz
+Thidwick the Big-Hearted Moose
+Bartholomew and the Oobleck
+The 500 Hats of Bartholomew Cubbins
+Marvin K Mooney Will You Please Go Now
+How the Grinch Stole Christmas|the grinch
+The Lorax
+Leonardo the Terrible Monster
+Edwina the Dinosaur Who Didnt Know She Was Extinct
+Nanettes Baguette
+Pinkalicious
+Pinkerton Behave
+Officer Buckle and Gloria
+Big Anthony His Story
+Mufaros Beautiful Daughters
+Rapunzel
+Cinderella
+Rumpelstiltskin
+Hansel and Gretel
+Goldilocks and the Three Bears
+Thumbelina
+Aladdin and the Wonderful Lamp|aladdin
+Ali Baba and the Forty Thieves
+Sinbad the Sailor
+Peter and the Wolf
+Paul Bunyan
+Pecos Bill
+Thomas the Tank Engine
+Noddy Goes to Toyland
+Milly-Molly-Mandy|milly molly mandy
+Worzel Gummidge
+Orlando the Marmalade Cat
+Postman Pat
+Spot Goes to School|wheres spot
+Elmer
+Kipper
+Maisy Goes to School
+Peppa Pig
+Zog
+Tabby McTat
+Hairy Maclary from Donaldsons Dairy|hairy maclary
+Slinky Malinki
+Scarface Claw
+Captain Underpants
+Stink
+Superfudge
+Otherwise Known as Sheila the Great
+Are You There God Its Me Margaret
+Deenie
+Iggies House
+Brians Winter
+Julie of the Wolves
+Auggie and Me
+Because of Winn-Dixie|because of winn dixie
+Raymie Nightingale
+Louisianas Way Home
+Beverly Right Here
+Bink and Gollie
+Ms Bixbys Last Day
+Gooney Bird Greene
+Anastasia Krupnik
+Rufus M
+Ginger Pye
+Homer Price
+Henry Reed Inc
+Freddy the Detective
+Emil and the Detectives
+Emil of Lonneberga|emil and the great escape
+Ronia the Robbers Daughter
+Karlsson on the Roof
+The Wonderful Adventures of Nils|nils holgersson
+Mio My Son
+Momo
+Jim Button and Luke the Engine Driver
+Struwwelpeter|shock headed peter
+The Adventures of Tintin|tintin
+Asterix the Gaul|asterix
+Lucky Luke
+The Story of Tracy Beaker|tracy beaker
+Hetty Feather
+Lily Alone
+Jacky Daydream
+Ottoline and the Yellow Cat
+Odd and the Frost Giants
+Septimus Heap Magyk|septimus heap
+Isadora Moon
+Mirabelle
+Geronimo Stilton
+Thea Stilton
+Ricky Ricottas Mighty Robot
+Alvin Ho
+Amelias Notebook
+Amber Brown Is Not a Crayon
+Hank the Cowdog
+Dave at Night
+Leah on the Offbeat
+Aristotle and Dante Discover the Secrets of the Universe
+Will Grayson Will Grayson
+Looking for Alaska
+An Abundance of Katherines
+Me and Earl and the Dying Girl
+Stargirl
+Love Stargirl
+Patina
+Sunny
+Lu
+Merci Suarez Changes Gears
+Amal Unbound
+Elijah of Buxton
+The Mighty Miss Malone
+Clayton Byrd Goes Underground
+Wheres Waldo|wheres wally
+Pete the Cat I Love My White Shoes|pete the cat

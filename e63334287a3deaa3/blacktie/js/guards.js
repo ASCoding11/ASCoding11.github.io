@@ -60,7 +60,7 @@
       warn: { easy: 1.35, normal: 1, hard: 0.8 }, sure: 0.3,
       blows: {
         jab: { dmg: 7, knock: 0.8, wind: [0.4, 0.3], sp: 0.85, at: 0.8, reach: 1.15 }, cross: { dmg: 10, knock: 1, wind: [0.46, 0.3], sp: 0.85, at: 0.8, reach: 1.15 }, hook: { dmg: 13, knock: 1.4, wind: [0.5, 0.36], sp: 0.95, at: 0.78, reach: 1.1 },
-        kick: { dmg: 14, knock: 1.6, wind: [0.44, 0.38], sp: 0.85, at: 1, reach: 1.4 }, gunWhip: { dmg: 16, knock: 1.4, wind: [0.5, 0.4], sp: 0.85, at: 0.95, reach: 1.3 }
+        kick: { dmg: 14, knock: 1.6, wind: [0.44, 0.38], sp: 0.85, at: 1, reach: 1.4 }, gunWhip: { dmg: 16, knock: 1.4, wind: [0.5, 0.4], sp: 0.85, at: 0.86, reach: 1.3 }
       },
       combos: { bare: [['jab'], ['jab', 'cross'], ['cross'], ['hook'], ['jab', 'jab', 'cross'], ['jab', 'hook'], ['kick']], gun: [['gunWhip'], ['kick', 'gunWhip'], ['gunWhip', 'kick'], ['kick']] }
     }
@@ -512,7 +512,7 @@
       var h = SQ.heat * HEAT[g.type] * (0.7 + 0.3 * g.settle);
       if (h >= F.miss) pk = g.ty.acc * df.acc * M.lerp(F.from, 1, M.clamp((h - F.miss) / (1 - F.miss), 0, 1)) * atRange(gun, dP) * (pace > 5 ? F.sprint * (car ? M.clamp(8 / pace, 0.3, 1) : 1) : pace > 2.5 ? F.jog : pace > 0.6 ? F.walk : F.still)
         * (p.state === 'roll' || p.state === 'dodge' ? F.roll : p.state === 'ragdoll' || p.state === 'getup' ? F.down : 1) * behind(p) * (g.act === 'push' ? 0.7 : 1) * (g.supp > TN.supp.duck ? 0.5 : 1);
-      if (dP < F.near) pk = Math.max(pk, 0.5);
+      if (dP < F.near) pk = Math.max(pk, 0.5 * Math.min(1, df.acc * g.ty.acc / (AI.TYPES[g.type] || g.ty).acc));   // (right beside you even a poor shot hits; an easier man less often)
       if (Math.random() >= pk) {   // past him: beside, or over the head; never so far off that it doesn't count as a warning
         var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, off = (car ? rnd(1.3, 2.4) : rnd(0.5, 1.1)) * (Math.random() < 0.5 ? 1 : -1);   // (past the whole car, when he is in one)
         _to.x += sx / sl * off; _to.z += sz / sl * off; _to.y += rnd(-0.25, 0.55);
@@ -659,7 +659,7 @@
     glint(g, S.t < 0.8 ? 1 - S.t / 0.8 : 0);
     if (S.t > 0) return;
     // where you are when he fires, less sure the faster you go: stop and he has you, sprint or roll and he misses
-    parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 0.85 * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : p.state === 'ragdoll' || p.state === 'getup' ? TN.fire.down : 1) * (p.state === 'cover' ? behind(p) * 1.2 : 1);
+    parts(p); _to.copy(g.seesChest ? _ch : _hd); var hit = 1.06 * g.ty.acc * RP.diff().acc * (p.vehicle ? 0.4 : p.speed > 5 ? 0.35 : p.speed > 2.5 ? 0.6 : p.speed > 0.6 ? 0.8 : 1) * (p.state === 'roll' || p.state === 'dodge' ? 0 : p.state === 'ragdoll' || p.state === 'getup' ? TN.fire.down : 1) * (p.state === 'cover' ? behind(p) * 1.2 : 1);
     if (Math.random() >= hit) { var sx = p.pos.z - g.pos.z, sz = g.pos.x - p.pos.x, sl = Math.hypot(sx, sz) || 1, o = rnd(0.45, 0.9) * (Math.random() < 0.5 ? 1 : -1); _to.x += sx / sl * o; _to.z += sz / sl * o; _to.y += rnd(-0.1, 0.4); }
     var mz = muzzleOf(g).clone(), eye = shotFrom(g).clone(), dir = _to.clone().sub(eye).normalize(); g.mag--; S.t = 0.85; g.fireCd = rng(gunOf(g).pause) * TN.fire.pace[level()]; glint(g, 0);
     RP.Combat.fire(g, eye, dir, g.def, { spread: 0.05, dmgMul: gunOf(g).dmg || TN.fire.dmg, muzzle: mz }); RP.FX.muzzle(mz, dir, true); RP.Audio.shot(g.def.snd, mz.clone(), { by: g }); g.actor.playUpper('fire', { fade: 0.03, speed: 1.2 }); g.actor.playUpper('boltCycle', { fade: 0.1, speed: 1 });
@@ -845,7 +845,7 @@
       g.blows = lately(g) + 1; g.blowsT = now;
       if (g.blow && !g.blow.done && g.blow.k > TN.fist.sure && long < 0.5 && !(g.openT > 0)) return;       // his own is on its way: he takes this one and it comes all the same
       g.blow = null; g.actor.strikeAt = null; g.actor.endMove(/^(jab|cross|hook|kick|gunWhip|gunButt)$/); g.stagger = Math.max(g.stagger, long * (g.openT > 0 ? 1.4 : 1)); g.actor.playFull(long > 0.5 ? 'stagger' : mv === 'jab' ? 'hitHead' : 'hit', { fade: 0.05, speed: long > 0.5 ? 1.35 : 1.25 });
-      if (info.dir) g.kb = { x: info.dir.x, z: info.dir.z, t: 0.16, v: 1.3 + (info.force || 1) * 1.1 };
+      if (info.dir) g.kb = { x: info.dir.x, z: info.dir.z, t: 0.16, v: 1.3 + (info.force || 1) * 1.1, hold: !!info.melee };   // (hold: he stays put for the frame the blow lands in, so that the held picture has the fist on him)
       // his go is over; while you are busy with him the next man steps in
       if (SQ.turn === g) SQ.turn = null;
       if (!SQ.turn) SQ.turnGap = SQ.men.some(function (o) { return o !== g && o.alive && o.inFist && !o.down && !(o.stagger > 0); }) ? Math.min(SQ.turnGap, now + 0.12) : now + 0.5;
@@ -929,7 +929,8 @@
       if (g.callT > 0) { if (RP.Alert.level > 0) { g.callT = 0; g.react = Math.min(g.react, 0.4); } else if (!(g.stagger > 0) && p.alive && (g.callT -= dt) <= 0) { g.callT = 0; say(g, 'callin'); RP.Alert.spotted(g); g.shoutT = 0.25; } }
       // too long with the right to fire while others wait for it
       if (g.token && (g.state !== 'combat' || (now - g.tokT > TN.fire.hold && now - SQ.asked < 0.5 && g.burst <= 0))) dropToken(g);
-      if (g.kb) { W.move(g.pos, g.kb.x * g.kb.v * dt, g.kb.z * g.kb.v * dt, g.radius, 1.7); if ((g.kb.t -= dt) <= 0) g.kb = null; }
+      if (g.kb && g.kb.hold) g.kb.hold = false;
+      else if (g.kb) { W.move(g.pos, g.kb.x * g.kb.v * dt, g.kb.z * g.kb.v * dt, g.radius, 1.7); if ((g.kb.t -= dt) <= 0) g.kb = null; }
       if (g.stagger > 0 || g.dodgeT > 0) { g.speed = M.approach(g.speed, 0, 10, dt); continue; }
       if (g.fleeT > 0) { g.fleeT -= dt; g.running = true; g.crouch = 0; g.actor._up = 'sprintRifle'; if (walk(g, g.fleeX, g.fleeZ, TN.rush, dt) < 0.6) g.fleeT = 0; if (g.fleeT <= 0) { g.path = null; g.coverT = 0; } continue; }
       if (g.state === 'combat') combat(g, p, dt, dP);
@@ -957,7 +958,7 @@
       if (fist && !a.moveOf('guard')) a.move('guard', { stack: true, w: 1 }); else if (!fist && a.moveOf('guard')) a.endMove('guard');
       if (blind && !a.moveOf('blindFire')) a.move('blindFire', { stack: true }); else if (!blind && a.moveOf('blindFire')) a.endMove('blindFire');
       var faced = (hot && !g.running) || (g.state !== 'idle' && g.state !== 'patrol' && up === 'aimIdle'); aim = !fist && /^aim/.test(up);
-      a.setIdle(low ? 'hide' : null);
+      a.setIdle(low ? 'hide' : g.pose || null);
       a.drive({ speed: g.speed, dir: M.wrap(g.moveYaw - g.yaw), strafe: hot && !g.running ? 1 : 0, ready: faced ? 1 : 0, stealth: g.crouch || 0, sprint: g.running && g.speed > 4.9 ? 1 : 0, turnRate: 0 });
       if (hot && p) {
         a.chest(_fc); if (g.sees) p.actor.chest(_fp); else { _fp.copy(SQ.pos); _fp.y += 1.2; }
@@ -975,7 +976,7 @@
     var p = RP.G.player, at = wayIn(spot, p);
     var g = AI.spawnGuard(type, at || spot, opts); g.came = !!at; if (opts && opts.post) { g.post.x = spot.x; g.post.z = spot.z; }   // (post: he goes to his place first, whatever he sees on the way)
     if (at && spot.yaw == null) g.yaw = Math.atan2(p.pos.x - g.pos.x, p.pos.z - g.pos.z);
-    AI.alertGuard(g, p.pos, false); g.react = rnd(0.05, at ? 0.9 : 0.6); return g;
+    AI.alertGuard(g, p.pos, false); g.react = rnd(0.05, at ? 0.9 : 0.6) * RP.diff().react; return g;
   };
   function wayIn(spot, p) {
     var N = W.nav, cam = RP.R.camera.position, now = RP.G.time, y0 = spot.y != null ? spot.y : W.terrainH(spot.x, spot.z), list = [], c, y, i, k; if (!N) return null;

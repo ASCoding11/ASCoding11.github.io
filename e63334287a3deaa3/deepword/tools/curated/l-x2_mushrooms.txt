@@ -9,13 +9,12 @@ Shiitake
 --- 3
 Truffle
 Toadstool
-Magic mushroom
 Oyster mushroom
 Morel
 Chanterelle
 Cremini
---- 10
 Porcini
+--- 10
 Enoki
 Fly agaric
 Mold
@@ -35,7 +34,9 @@ Stinkhorn
 Bracket fungus
 Turkey tail
 Cordyceps
+Honey fungus
 --- 30
+Magic mushroom
 
 [gem]
 Bleeding tooth fungus

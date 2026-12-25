@@ -2065,6 +2065,7 @@ const Net={
     this.rid=s.r;S=null;const q=P.newMatch({shape:s.h,mode:s.m,calm:CALM,seed:1});V=mkView(q);V.left=180;V.A=q.grid.slice();me=null;over=null;this.pred=null;this.L=null;this.path=[];resetFx();$('end').hidden=true;run=null;
   },
   loadMap(m){
+    if(!Number.isSafeInteger(m.q))return;
     const base=P.maskOf(V.shape).grid,g=base.slice();if(!unpackMap(m.d,g,base))return;V.A.set(g);V.grid.set(g);P.recount(V);this.pred=null;this.seq=m.q;dirtyAll();miniDirty=true;
   },
   roster(s){

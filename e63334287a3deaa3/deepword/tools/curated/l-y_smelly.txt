@@ -45,3 +45,467 @@ Wolverine
 Stinkpot turtle
 Polecat
 Hagfish
+
+[add]
+Wet dog
+Billy goat|male goat
+Boar
+Tomcat
+Ram
+Rutting deer|rutting stag
+Boer goat
+Nubian goat|anglo nubian goat
+Alpine goat
+Saanen goat
+Toggenburg goat
+LaMancha goat|lamancha goat
+Pygmy goat
+Nigerian dwarf goat
+Angora goat
+Cashmere goat
+Kiko goat
+Oberhasli goat
+Potbellied pig|pot bellied pig
+Yorkshire pig
+Berkshire pig
+Duroc pig
+Hampshire pig
+Tamworth pig
+Large black pig
+Gloucestershire old spot
+Mangalica|mangalitsa
+Kunekune pig|kunekune
+Guinea hog
+Landrace pig
+Pietrain pig
+Hereford pig
+Bushpig
+Red river hog
+Giant forest hog
+Babirusa
+Bearded pig
+Visayan warty pig
+Basset hound
+Beagle
+Bloodhound
+Cocker spaniel
+English bulldog|bulldog
+Pug
+Shar pei
+Saint bernard
+Newfoundland dog|newfoundland
+Labrador retriever|labrador
+Golden retriever
+Boxer dog|boxer
+Boston terrier
+Pekingese
+Coonhound
+Bullmastiff
+Mastiff
+Old english sheepdog
+Irish setter
+Dachshund
+Springer spaniel
+Shih tzu
+Yorkshire terrier
+Chihuahua
+Great dane
+Rottweiler
+German shepherd
+Bernese mountain dog
+Least weasel
+Ermine|short tailed weasel
+Fisher
+Tayra
+Grison|greater grison
+Lesser grison
+Sable
+American badger
+European badger
+Hog badger
+Chinese ferret badger|ferret badger
+Burmese ferret badger
+Sea otter
+River otter|north american river otter
+Giant otter
+Eurasian otter
+Asian small clawed otter
+Smooth coated otter
+Civet|civet cat
+African palm civet
+Asian palm civet|toddy cat
+Masked palm civet
+Banded palm civet
+Common genet|genet
+Fossa
+Mongoose
+Banded mongoose
+Dwarf mongoose
+Indian grey mongoose
+Marsh mongoose
+Yellow mongoose
+Meerkat
+Red fox
+Silver fox
+Raccoon dog
+Bush dog
+Dhole
+African wild dog|painted dog
+Maned wolf|skunk wolf
+Gray wolf|grey wolf
+Red wolf
+Golden jackal|jackal
+Black backed jackal
+Dingo
+Mule deer
+White tailed deer
+Red deer
+Reindeer|caribou
+Water buffalo
+American bison|bison
+Wildebeest|gnu
+Ibex
+Markhor
+Himalayan tahr
+Musk shrew|asian house shrew
+Shrew
+Water shrew
+Short tailed shrew
+Solenodon
+Russian desman|desman
+Opossum|virginia opossum
+Brushtail possum
+Ringtail possum
+Sugar glider
+Flying fox
+Indian flying fox
+Grey headed flying fox
+Little red flying fox
+Black flying fox
+Fruit bat
+Egyptian fruit bat
+Mexican free tailed bat|free tailed bat
+Vampire bat
+Porcupine
+North american porcupine
+Packrat|woodrat
+Nutria|coypu
+Brown rat|norway rat
+Black rat|roof rat
+House mouse
+Deer mouse
+Garter snake
+Northern water snake|water snake
+Cottonmouth|water moccasin
+Hognose snake
+Rat snake
+King snake|kingsnake
+Milk snake
+Bull snake
+Gopher snake
+Ring necked snake
+Snapping turtle
+Alligator snapping turtle
+Mud turtle
+Caiman
+Nile crocodile
+Mink frog
+Pickerel frog
+Harbor seal|common seal
+Grey seal|gray seal
+Northern fur seal
+Antarctic fur seal
+Fur seal
+Leopard seal
+Sardine|sardines
+Anchovy|anchovies
+Herring
+Mackerel
+Catfish
+Carp
+Menhaden|bunker fish
+Dead fish
+Squid
+California condor
+Andean condor
+Condor
+Marabou stork
+Wood stork
+Storm petrel
+Leachs storm petrel
+Giant petrel
+Southern giant petrel
+Northern giant petrel
+Albatross
+Shearwater
+Green wood hoopoe|wood hoopoe
+Gannet
+Blue footed booby
+Guanay cormorant
+Emperor penguin
+King penguin
+Adelie penguin
+Chinstrap penguin
+Gentoo penguin
+Macaroni penguin
+Rockhopper penguin
+African penguin
+Magellanic penguin
+Humboldt penguin
+Ring tailed lemur
+Ruffed lemur
+Capuchin monkey|capuchin
+Squirrel monkey
+Baboon
+Mandrill
+Chimpanzee|chimp
+Orangutan
+Bonobo
+Silverback gorilla|silverback
+Mountain gorilla
+Western lowland gorilla
+Ringtail|ringtail cat
+White rhino
+Black rhino
+Indian rhino
+Sumatran rhino
+Pygmy hippo
+Guanaco
+American cockroach
+German cockroach
+Oriental cockroach
+Madagascar hissing cockroach
+Bed bug|bedbug
+Stink beetle|pinacate beetle
+Darkling beetle
+Earwig
+Squash bug
+Leaf footed bug
+Boxelder bug
+Kudzu bug
+Shield bug|shieldbug
+Hawthorn shieldbug
+Harlequin bug
+Spined soldier bug
+Western conifer seed bug
+Asian lady beetle|harlequin ladybird
+Odorous house ant
+Devils coach horse beetle|devils coach horse
+Swallowtail caterpillar
+Black swallowtail caterpillar
+Giant swallowtail caterpillar
+Two striped walkingstick
+Walking stick|stick insect
+Eastern lubber grasshopper|lubber grasshopper
+Harvestman|daddy longlegs
+Whip scorpion|vinegaroon
+House fly|housefly
+Blowfly|bluebottle
+Greenbottle
+Flesh fly
+Carrion beetle
+American giant millipede
+Giant african millipede
+Desert millipede
+Rusty millipede
+Garden millipede
+Cherry millipede
+Yellow spotted millipede
+Flat backed millipede
+Bumble bee millipede
+Shocking pink dragon millipede
+Scarlet millipede
+Portuguese millipede
+Black snake millipede
+Brown banded cockroach
+Smokybrown cockroach|smoky brown cockroach
+Australian cockroach
+Turkestan cockroach
+Dubia roach|dubia cockroach
+Death's head cockroach|deaths head cockroach
+Giant burrowing cockroach
+Surinam cockroach
+Wood cockroach
+Florida woods cockroach|palmetto bug
+Asian cockroach
+Field cockroach
+Brown cockroach
+Lobster roach
+Green banana cockroach
+Red shouldered bug
+Southern green stink bug nymph
+Rice bug
+Coreid bug
+Western leaf footed bug
+Eastern leaf footed bug
+Giant mesquite bug
+Large milkweed bug
+Small milkweed bug
+Red bug|cotton stainer
+Firebug
+Burrower bug
+Bordered plant bug
+Lygus bug
+Tarnished plant bug
+Chinch bug
+Sloe bug
+Birch shieldbug
+Parent bug
+Gorse shieldbug
+Bronze shieldbug
+Woundwort shieldbug
+Turtle bug
+Giant water bug
+Water scorpion
+Backswimmer
+Crushed ladybug
+Seven spot ladybird
+Convergent lady beetle
+Two spot ladybird
+Ground beetle
+Rove beetle
+Red breasted carrion beetle
+Hide beetle
+Larder beetle
+Skin beetle
+Mealworm beetle
+Flour beetle
+Lacewing|stinkfly
+Green lacewing
+Scorpionfly
+Cicada killer
+Stink ant
+Drain fly
+Horse fly
+Bot fly
+Sand fly
+Slug
+Banana slug
+Jellyfish washed up|dead jellyfish
+Dead whale
+Beached whale
+Sperm whale
+Gray whale
+Humpback whale
+Orca|killer whale
+Shark
+Hammerhead shark
+Bull shark
+Basking shark
+Ratfish
+Lamprey
+Eel
+Skate
+Cod
+Salmon
+Bluefish
+Mullet
+Bullhead catfish
+Channel catfish
+Blue catfish
+Flathead catfish
+Asian carp
+Common carp
+Grass carp
+Shad
+Alewife
+Sprat
+Pilchard
+Smelt
+Capelin
+Surströmming herring|surstromming
+Eulachon|candlefish
+Crayfish|crawfish
+Horseshoe crab
+Pacific hagfish
+Atlantic hagfish
+Armadillo
+Pangolin
+Hyrax|rock hyrax
+Giraffe bull
+Mule
+Mountain goat billy
+Bighorn sheep
+Dall sheep
+Mouflon
+Barbary sheep|aoudad
+Argali
+Urial
+Waterbuck
+Elk bull
+Moose bull
+Pere david's deer|pere davids deer
+Pampas deer
+Male lion
+Bobcat
+Feral cat
+Stray cat
+Stray dog
+Wet cat
+Sick dog
+Old dog
+Dirty dog
+Muddy pig
+Small toothed palm civet
+Golden palm civet
+Owstons palm civet
+Hoses palm civet
+Sulawesi palm civet
+Brown palm civet|jerdons palm civet
+Aquatic genet
+Cape genet
+Rusty spotted genet
+Servaline genet
+Small spotted genet
+Little penguin|fairy penguin
+Yellow eyed penguin
+Royal penguin
+Snares penguin
+Fiordland penguin
+Erect crested penguin
+Galapagos penguin
+Big brown bat
+Little brown bat
+Wrinkle lipped free tailed bat
+Hammer headed bat
+Spectacled flying fox
+Large flying fox
+Lyles flying fox
+Rodrigues flying fox
+Northern gannet
+Cape gannet
+Australasian gannet
+Common murre|guillemot
+Black legged kittiwake|kittiwake
+Brown pelican
+Great white pelican
+Double crested cormorant
+Great cormorant
+Snow petrel
+Cape petrel
+Wilsons storm petrel
+Eastern garter snake
+Common garter snake
+Plains garter snake
+Brown water snake
+Banded water snake
+Eastern hognose snake
+Western hognose snake
+Black rat snake
+Corn snake
+Eastern kingsnake
+Grass snake
+Dice snake
+Eastern mud turtle
+Yellow mud turtle
+Stripe necked musk turtle
+Black and tan coonhound
+Redbone coonhound
+Bluetick coonhound
+Treeing walker coonhound
+French bulldog
+Pacific herring
+Atlantic herring
+Atlantic mackerel
+European anchovy
+Pacific sardine

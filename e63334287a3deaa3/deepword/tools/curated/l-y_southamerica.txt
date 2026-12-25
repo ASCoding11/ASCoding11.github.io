@@ -36,3 +36,543 @@ salchipapas
 anticuchos
 hallaca
 milanesa
+
+[add]
+Pao de queijo
+Pastel
+Pastel de feira
+Esfiha
+Kibe
+Empadinha
+Empada
+Bolinho de bacalhau
+Bolinho de arroz
+Bolinho de mandioca
+Pao de batata
+Coxinha de frango
+Acai na tigela|acai bowl
+Moqueca baiana
+Moqueca capixaba
+Bobo de camarao
+Xinxim de galinha
+Abara
+Cuscuz paulista
+Cuscuz nordestino
+Tapioca crepe|tapioca
+Beiju
+Mandioca frita
+Aipim frito
+Polenta frita
+Pirao
+Arroz de carreteiro
+Arroz com pequi
+Pequi
+Cupuacu
+Bacuri
+Jabuticaba
+Pitanga
+Caju
+Cashew fruit
+Guarana
+Camu camu
+Acerola
+Graviola|soursop
+Maracuja
+Guarana soda
+Mate tea
+Chimarrao
+Mate cocido
+Brigadeiro de colher
+Bem casado
+Pe de moleque
+Cocadas
+Doce de leite
+Goiabada
+Goiabada cascao
+Romeu e julieta
+Canjica
+Pamonha doce
+Bolo de cenoura
+Bolo de milho
+Bolo de mandioca
+Pudim
+Pudim de leite
+Mousse de maracuja
+Sonho
+Churros brasileiro
+Pastel de nata brasileiro
+Acaraje com vatapa
+Feijoada completa
+Picadinho
+Frango com quiabo
+Galinhada mineira
+Tutu de feijao
+Feijao tropeiro mineiro
+Pao de queijo mineiro
+Queijo minas
+Requeijao cremoso
+Catupiry
+Coalho cheese on a stick|queijo coalho no espeto
+Espetinho
+Churrasco gaucho
+Linguica
+Coracao de galinha
+Fraldinha
+Alcatra
+Maminha
+Cupim
+Costela
+Pao de alho
+Vinagrete sauce
+Farofa de banana
+Couve a mineira
+Arroz e feijao
+Prato feito
+Misto quente
+Bauru sandwich
+X tudo
+X burguer
+Cachorro quente brasileiro
+Pastel de queijo
+Coxinha de jaca
+Tacaca do para
+Manicoba paraense
+Pato no tucupi paraense
+Jambu
+Tambaqui
+Pirarucu
+Peixe na telha
+Caldeirada
+Sarapatel
+Buchada de bode
+Carne de sol com mandioca
+Baiao de dois nordestino
+Mungunza
+Tapioca with coconut
+Cartola
+Bolo de rolo pernambucano
+Queijadinha brasileira
+Olho de sogra brasileiro
+Cajuzinho candy
+Paçoca|pacoca
+Amendoim torrado
+Pinhao
+Brazil nuts
+Cassava
+Manioc
+Tapioca flour
+Farinha de mandioca
+Tucuma
+Buriti
+Pupunha
+Peach palm
+Asado
+Asado de tira
+Vacio
+Entrana
+Bife de chorizo
+Ojo de bife
+Mollejas
+Chinchulines
+Morcilla argentina
+Chorizo criollo
+Provoleta asada
+Empanadas salteñas|empanadas saltenas
+Empanadas tucumanas
+Milanesa napolitana
+Milanesa a caballo
+Suprema de pollo
+Pizza argentina
+Pizza de cancha
+Faina argentina
+Fugazza con queso
+Sorrentinos
+Noquis del 29|gnocchi del 29
+Canelones
+Tallarines
+Ravioles
+Matambre arrollado
+Matambre a la pizza
+Vitel tone
+Ensalada rusa
+Tortilla argentina
+Choripan con chimichurri
+Bondiola
+Lomito completo
+Sandwich de miga
+Tostado
+Medialunas de manteca
+Bizcochitos de grasa
+Vigilantes
+Cañoncitos|canoncitos
+Bolas de fraile
+Pastafrola argentina
+Torta rogel
+Chocotorta argentina
+Flan con dulce de leche
+Panqueques con dulce de leche
+Helado de dulce de leche argentino
+Alfajores de maicena
+Havanna alfajor
+Rogel
+Budin de pan
+Arroz con leche argentino
+Mazamorra argentina
+Quesillo argentino
+Tamales argentinos
+Humita en chala
+Locro criollo
+Guiso de lentejas
+Pastel de papa argentino
+Carbonada criolla
+Puchero argentino
+Mate cocido argentino
+Yerba
+Mote con huesillos
+Sopaipillas pasadas
+Calzones rotos
+Chilenitos
+Torta de mil hojas
+Kuchen de murta
+Leche nevada
+Chilean empanada de pino
+Empanadas de mariscos
+Curanto en hoyo
+Chupe de jaiba
+Chupe de locos
+Paila marina
+Caldillo de congrio chileno
+Machas
+Locos
+Erizos
+Piure
+Centolla
+King crab
+Chilean salmon
+Merluza
+Corvina
+Pastel de jaiba chileno
+Porotos granados
+Charquican chileno
+Cazuela de vacuno
+Humitas chilenas
+Pastel de choclo chileno
+Choclo con mayo
+Completo italiano
+Barros luco chileno
+Chacarero chileno
+Churrasco italiano
+Lomo a lo pobre
+Pollo arvejado
+Valdiviano
+Chorrillana
+Papas fritas chilenas
+Sopaipilla con pebre
+Pan amasado
+Tortilla de rescoldo
+Milcao chilote
+Chapalele chilote
+Calafate
+Maqui berry
+Murta
+Pehuen
+Merken chileno
+Ceviche peruano
+Ceviche de pescado
+Ceviche mixto
+Tiradito peruano
+Leche de tigre peruana
+Arroz con pato
+Arroz con pollo peruano
+Seco de cordero
+Seco de res
+Carapulcra
+Sopa seca
+Aji de gallina peruano
+Papa a la huancaina peruana
+Ocopa arequipena
+Rocoto relleno arequipeno
+Chupe de camarones
+Adobo arequipeno
+Cuy chactado
+Pachamanca peruana
+Juane peruano
+Tacacho con cecina
+Cecina
+Inchicapi
+Patarashca
+Chicharron de cerdo
+Pan con chicharron
+Butifarra peruana
+Sanguche de chicharron
+Anticuchos de corazon
+Pancita
+Choncholi
+Rachi
+Salchipapa
+Pollo a la brasa peruano
+Chifa
+Arroz chaufa peruano
+Tallarin saltado peruano
+Wantan frito
+Lomo saltado peruano
+Tacu tacu peruano
+Causa limena
+Causa rellena
+Papa rellena peruana
+Yuca frita
+Choclo con queso
+Humitas peruanas
+Tamales peruanos
+Chicha morada peruana
+Emoliente
+Maca
+Kiwicha|amaranth
+Canihua
+Tarwi
+Oca
+Olluco
+Mashua
+Yacon
+Aguaymanto
+Camu camu juice
+Lucuma ice cream
+Helado de lucuma
+Picarones peruanos
+Turron de dona pepa
+King kong de manjar blanco
+Alfajores peruanos
+Suspiro a la limena
+Mazamorra morada peruana
+Arroz con leche peruano
+Arroz zambito peruano
+Champus
+Ranfañote|ranfanote
+Frejol colado
+Cocada peruana
+Tejas de ica
+Chocotejas
+Tucumanas bolivianas
+Pique a lo macho
+Silpancho boliviano
+Sajta de pollo
+Fricase paceno
+Chairo paceno
+Plato paceño|plato paceno
+Majadito
+Sopa de quinua
+Pasankalla
+Api morado
+Buñuelos bolivianos
+Cuñapé|cunape
+Sonso de yuca
+Masaco
+Locro carretero
+Pollo frito boliviano
+Charque
+Chuño phuti
+Tunta
+Thimpu
+Ají de fideo
+Somó
+Llajwa boliviana
+Bandeja paisa colombiana
+Ajiaco santafereño|ajiaco santafereno
+Sancocho trifasico
+Sancocho de gallina
+Mote de queso
+Arroz con coco
+Arroz atollado
+Lechona tolimense
+Tamal tolimense
+Tamal colombiano
+Empanadas colombianas
+Arepa boyacense
+Arepa de huevo
+Arepa paisa
+Pandeyuca|pan de yuca colombiano
+Buñuelos colombianos
+Pandebono colombiano
+Calentado
+Changua bogotana
+Huevos pericos
+Chocolate santafereño
+Aguapanela con queso
+Obleas con arequipe
+Arequipe colombiano
+Postre de natas
+Cocadas colombianas
+Bocadillo veleño
+Brevas con arequipe
+Salpicon de frutas
+Cholado caleño
+Lulada
+Champús colombiano
+Avena colombiana
+Colombiana soda
+Pony malta
+Postobon
+Pandequeso
+Patacon pisao
+Posta negra
+Viudo de pescado
+Cazuela de mariscos colombiana
+Mojarra frita
+Arroz con camarones
+Hormigas culonas
+Chunchullo colombiano
+Morcilla colombiana
+Chorizo santarrosano
+Pabellon criollo venezolano
+Arepa venezolana
+Arepa reina pepiada
+Arepa de pabellon
+Arepa catira
+Cachapa con queso de mano
+Tequeños venezolanos
+Hallacas venezolanas
+Pan de jamon venezolano
+Ensalada de gallina
+Pernil venezolano
+Pisca andina
+Mondongo venezolano
+Sancocho venezolano
+Empanadas venezolanas
+Pastelitos andinos
+Bollos pelones
+Patacon zuliano
+Tostones venezolanos
+Tizana
+Chicha venezolana
+Papelón con limón|papelon con limon
+Cocada venezolana
+Golfeados venezolanos
+Quesillo venezolano
+Bienmesabe venezolano
+Torta tres leches venezolana
+Majarete
+Dulce de lechosa
+Catalinas
+Polvorosas
+Encebollado ecuatoriano
+Ceviche ecuatoriano
+Ceviche de camaron
+Encocado
+Viche
+Bolón de verde ecuatoriano
+Tigrillo
+Corviche
+Patacones ecuatorianos
+Hornado ecuatoriano
+Fritada ecuatoriana
+Llapingachos ecuatorianos
+Locro de papa ecuatoriano
+Yaguarlocro
+Caldo de bolas
+Seco de pollo
+Guatita ecuatoriana
+Churrasco ecuatoriano
+Cuy asado
+Mote pillo ecuatoriano
+Humitas ecuatorianas
+Quimbolitos
+Tamales lojanos
+Empanadas de viento ecuatorianas
+Pan de yuca ecuatoriano
+Colada morada ecuatoriana
+Fanesca ecuatoriana
+Helado de paila
+Espumilla ecuatoriana
+Higos con queso
+Chivito uruguayo
+Asado uruguayo
+Pancho uruguayo
+Torta frita
+Tortas fritas
+Chaja
+Postre chaja uruguayo
+Martín fierro|martin fierro uruguayo
+Dulce de leche uruguayo
+Alfajor uruguayo
+Bizcochos uruguayos
+Ensaimada uruguaya
+Sopa paraguaya tradicional
+Chipa guazu
+Chipa paraguaya
+Mbeju paraguayo
+Vori vori paraguayo
+Bife koygua
+So'o yosopy|soyo
+Pira caldo
+Kiveve
+Payagua mascada
+Lampreado paraguayo
+Mandioca paraguaya
+Tereré paraguayo
+Kosereva paraguayo
+Dulce de mamon
+Pepperpot guyanese
+Cook up rice guyanese
+Metemgee
+Guyanese curry
+Roti and curry
+Dhal puri
+Pholourie
+Bake and saltfish
+Black cake
+Cassava bread
+Garlic pork
+Guyanese pine tart
+Cheese roll
+Chicken curry guyanese
+Pom surinamese
+Roti surinamese
+Bami
+Nasi goreng surinamese
+Saoto soup
+Pastei
+Bojo cake
+Moksi alesi
+Pinda soup
+Bakkeljauw
+Bara
+Fiadu
+Kwatta
+Blaff
+Bouillon d'awara
+Colombo
+Accras
+Fricassee guiane
+Coconut bread
+Cassareep
+Tostones
+Maduros
+Pan de bono
+Morocho
+Buñuelos de viento
+Torrejas
+Arroz con leche
+Dulce de leche con queso
+Alfajores rellenos
+Chirimoya alegre
+Pitahaya
+Granadilla
+Tomate de arbol|tree tomato
+Naranjilla juice|lulo juice
+Babaco
+Feijoa
+Mamey
+Zapote
+Chontaduro
+Borojo
+Arazá|araza
+Copoazu
+Achiote
+Annatto
+Aji panca
+Aji limo
+Rocoto
+Aji charapita
+Huacatay
+Culantro
+Chimichurri casero

@@ -29,6 +29,7 @@
   for (var r = 0; r < 2; r++) for (var k = 0; k < 9; k++) L.QUEUE.push({ x: -26 + k * 5.6, z: r ? 8 : -8 });
   L.DISP = [[39, -5.5], [49, -5.5], [37, 19], [44, 19], [51, 19], [58, 19], [59, -5.5], [39, 3.5], [49, 3.5], [59, 3.5], [180, 4], [190, 4], [200, 4], [210, 4]].map(function (p) { return { x: p[0], z: p[1] }; });
   L.GAL = [[-62, 26], [-55, 26], [-48, 26], [-62, 32.5], [-55, 32.5], [-48, 32.5], [224, -24], [226, -24], [228, -24], [224, -24], [226, -24], [228, -24]].map(function (p, i) { return { x: p[0], z: p[1], y: i >= 6 ? 6 + (i - 6) * 5 : 0 }; });
+  L.GALLERY = { x: -54, z: 29, w: 24, d: 14 };   // the gallery's room: its middle and its size
   // the tower's cars sit on its floors, round the glass cylinder
   for (var t = 6; t < 12; t++) { var a = (t - 6) / 6 * Math.PI * 2; L.GAL[t] = { x: 225 + Math.cos(a) * 3.6, z: -15 + Math.sin(a) * 3.6, y: 3 + (t - 6) * 5.5, yaw: -a }; }
 
@@ -69,7 +70,8 @@
     var root = new THREE.Group(); scene.add(root);
     var scen = new THREE.Group(); root.add(scen);   // scenery that never changes: folded into a few meshes at the end (M.bake)
     var hi = quality === 'high', lo = quality === 'low';
-    var boxes = [], circles = [], dynBoxes = {}, crowns = [];   // crowns: the round tops of the trees (x, y, z, radius), which only the camera minds
+    var boxes = [], circles = [], dynBoxes = {}, crowns = [], pots = [];   // crowns: the round tops of the trees (x, y, z, radius), which only the camera minds
+    function potted(k, kind) { var t = M.tree(k, kind); t.userData.k = k; pots.push(t); return t; }   // a tree that belongs to a building or a planter: the camera minds it too, while it stands
 
     // ---------- canvas textures
     function canvasTex(w, h, draw, rep) {
@@ -84,8 +86,16 @@
     }
     // mown grass: two greens in wide stripes, a little speckle
     var grassTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#4fc94a', 1400, 0.05); x.fillStyle = 'rgba(150,240,90,.22)'; x.fillRect(0, 0, w / 2, h); for (var i = 0; i < 30; i++) { x.fillStyle = 'rgba(30,140,60,.10)'; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 8 + Math.random() * 20, 0, 7); x.fill(); } }, [120, 120]);
-    // the lot: warm peach paving in big tiles with terracotta joints
-    var concTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#f6c592', 1600, 0.05); x.fillStyle = '#fbd3a6'; x.fillRect(8, 8, w - 16, h - 16); x.strokeStyle = 'rgba(236,150,96,.55)'; x.lineWidth = 5; x.strokeRect(0, 0, w, h); }, [36, 22]);
+    // the lot: warm peach paving stones, two metres long and laid like bricks, no two quite the same shade
+    var concTex = canvasTex(1024, 1024, function (x, w, h) {
+      noise(x, w, h, '#eeb98a', 1600, 0.04); var c = 256, r = 128, g = 5, n = 0;
+      for (var j = 0; j < h / r; j++) for (var i = -1; i < w / c; i++) {
+        var k = (n = (n * 37 + 11) % 97) / 97, X = i * c + (j % 2 ? c / 2 : 0); if (i < 0 && !(j % 2)) continue;
+        if (j % 2 && i === w / c - 1) k = j * 23 % 97 / 97; if (i < 0) k = j * 23 % 97 / 97;   // (a stone cut by the edge goes on at the other side)
+        x.fillStyle = 'rgb(' + Math.round(249 + k * 6) + ',' + Math.round(207 + k * 11) + ',' + Math.round(160 + k * 16) + ')'; M.rr(x, X + g, j * r + g, c - 2 * g, r - 2 * g, 12); x.fill();
+        x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(X + g + 10, j * r + g + 3, c - 2 * g - 20, 4);
+      }
+    }, [36, 22]);
     function roadTex(len, wide, dashed) {
       return canvasTex(128, 128, function (x, w, h) {
         noise(x, w, h, '#5a5270', 700, 0.06);
@@ -103,50 +113,55 @@
       var m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), M.toon({ map: tx, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.02, (l[1] + l[3]) / 2); m.receiveShadow = true; root.add(m);
     });
-    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the
-       parking court and every line, arrow and bay number on it (it was dozens of loose strips, and a bare plane). */
+    /* Paint on the garage lot: one see-through sheet over the paving with the asphalt forecourt, the driveway, the parking court
+       and every line, arrow and bay number on it. It is only as big as the painted part of the lot, and it is drawn as masks,
+       not colours (see M.paint): red for white paint, green for yellow, both for dark stripes, blue for asphalt. */
     (function lotPaint() {
-      var l = LOTS[0], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var l = [-35.2, -24.8, 33.8, 38.6], LW = l[2] - l[0], LD = l[3] - l[1], CW = lo ? 1024 : 2048, CH = Math.round(CW * LD / LW), k = CW / LW;
+      var WHITE = '#ff0000', YELLOW = '#00ff00', ADD = 'lighter', CUT = 'multiply';
       var tx = canvasTex(CW, CH, function (x) {
         function X(v) { return (v - l[0]) * k; } function Z(v) { return (v - l[1]) * k; }
+        function put(how, col) { x.globalCompositeOperation = how; x.fillStyle = x.strokeStyle = col; }
         function area(x0, z0, x1, z1, r) { M.rr(x, X(x0), Z(z0), (x1 - x0) * k, (z1 - z0) * k, (r || 1.2) * k); }
-        function line(x0, z0, x1, z1, w, col, dash) { x.strokeStyle = col; x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
-        function arrow(ax, az, dir) { x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.fillStyle = 'rgba(255,255,255,.92)'; x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
-        var asph = '#8f86ac', edge = 'rgba(255,255,255,.9)';
-        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court
-        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); x.fillStyle = edge; x.fill(); });
-        [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]].forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); x.fillStyle = asph; x.fill(); });
-        // a little grain, only where there is asphalt
-        x.globalCompositeOperation = 'source-atop';
-        for (var i = 0; i < 2600; i++) { x.fillStyle = 'rgba(' + (i % 2 ? '255,255,255' : '40,30,80') + ',' + (0.03 + (i % 7) * 0.008) + ')'; x.fillRect((i * 7919) % CW, (i * 104729) % CH, 3, 3); }
-        x.globalCompositeOperation = 'source-over';
+        function line(x0, z0, x1, z1, w, col, dash) { put(ADD, col); x.lineWidth = w * k; x.setLineDash(dash ? [dash * k, dash * k] : []); x.beginPath(); x.moveTo(X(x0), Z(z0)); x.lineTo(X(x1), Z(z1)); x.stroke(); x.setLineDash([]); }
+        function arrow(ax, az, dir) { put(ADD, WHITE); x.save(); x.translate(X(ax), Z(az)); x.rotate(dir); x.beginPath(); x.moveTo(0, -1.5 * k); x.lineTo(1.0 * k, 0.1 * k); x.lineTo(0.35 * k, 0.1 * k); x.lineTo(0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 1.5 * k); x.lineTo(-0.35 * k, 0.1 * k); x.lineTo(-1.0 * k, 0.1 * k); x.closePath(); x.fill(); x.restore(); }
+        function stain(ax, az, r) { var g = x.createRadialGradient(X(ax), Z(az), 0, X(ax), Z(az), r * k); g.addColorStop(0, 'rgb(255,255,188)'); g.addColorStop(0.55, 'rgb(255,255,206)'); g.addColorStop(1, '#ffffff'); put(CUT, g); x.fillRect(X(ax - r), Z(az - r), 2 * r * k, 2 * r * k); }
+        x.fillStyle = '#000000'; x.fillRect(0, 0, CW, CH);
+        // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court, with a white edge round all three
+        var A = [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 44], [-30.4, -12.2, 17, 12.2]];
+        A.forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); put('source-over', '#ff00ff'); x.fill(); });
+        A.forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); put('source-over', '#0000ff'); x.fill(); });
+        // oil where cars stand: a drop or two in most of the parking bays, more in front of the doors
+        L.QUEUE.forEach(function (q, i) { if (i % 5 !== 3) stain(q.x + (i * 37 % 10 - 5) * 0.12, q.z + (i * 53 % 10 - 5) * 0.16, 0.55 + (i * 29 % 7) * 0.09); });
+        L.BAYS.forEach(function (b, i) { stain(b.x + (i % 3 - 1) * 0.7, -17.2 - (i % 2) * 2.1, 0.7 + (i % 3) * 0.2); });
         // the lane past the bay doors and the driveway's two lanes
-        line(-33, -18.6, 15, -18.6, 0.18, 'rgba(255,255,255,.85)', 1.6);
-        line(23.8, -12, 23.8, 37, 0.2, '#ffd21f', 1.8);
-        line(16.4, 37.2, 31.1, 37.2, 0.45, edge);
+        line(-33, -18.6, 15, -18.6, 0.18, WHITE, 1.6);
+        line(23.8, -12, 23.8, 37, 0.2, YELLOW, 1.8);
+        line(16.4, 37.2, 31.1, 37.2, 0.45, WHITE);
         arrow(27.6, 26, 0); arrow(27.6, 6, 0); arrow(20, 14, Math.PI); arrow(20, 30, Math.PI); arrow(6, -16, -Math.PI / 2); arrow(-14, -16, -Math.PI / 2);
         // a hatched box and a number at each bay door
         x.textAlign = 'center'; x.textBaseline = 'middle';
         L.BAYS.forEach(function (b, n) {
-          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); x.fillStyle = '#ffd21f'; x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
-          x.strokeStyle = '#3a3358'; x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
+          x.save(); area(b.x - 2.7, -24.2, b.x + 2.7, -21.2, 0.3); x.clip(); put(ADD, YELLOW); x.fillRect(X(b.x - 2.7), Z(-24.2), 5.4 * k, 3 * k);
+          put(ADD, WHITE); x.lineWidth = 0.34 * k; for (var q = -6; q < 8; q++) { x.beginPath(); x.moveTo(X(b.x - 2.7 + q * 0.9), Z(-21.2)); x.lineTo(X(b.x - 2.7 + q * 0.9 + 3), Z(-24.2)); x.stroke(); }
           x.restore();
-          x.fillStyle = '#ffffff'; x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
+          put(ADD, WHITE); x.font = '900 ' + Math.round(1.7 * k) + 'px Nunito, system-ui, sans-serif'; x.fillText(String(n + 1), X(b.x), Z(-19.9));
         });
         // parking bays in two rows, nose to the kerb
-        L.QUEUE.forEach(function (q) {
-          var z0 = q.z - 2.5, z1 = q.z + 2.5;
-          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, edge); line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, edge);
-          var kz = q.z < 0 ? z0 : z1; line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, edge);
+        L.QUEUE.forEach(function (q, i) {
+          var z0 = q.z - 2.5, z1 = q.z + 2.5, kz = q.z < 0 ? z0 : z1;
+          line(q.x - 2.8, z0, q.x - 2.8, z1, 0.16, WHITE); if (i % 9 === 8) line(q.x + 2.8, z0, q.x + 2.8, z1, 0.16, WHITE);
+          line(q.x - 2.8, kz, q.x + 2.8, kz, 0.16, WHITE);
         });
-        line(-29, 0, 16, 0, 0.16, 'rgba(255,255,255,.7)', 1.4);
+        line(-29, 0, 16, 0, 0.16, WHITE, 1.4);
       });
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.toon({ map: tx, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -3 }));
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(LW, LD), M.paint(tx));
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.03, (l[1] + l[3]) / 2); m.receiveShadow = true; m.renderOrder = 1; root.add(m);
     })();
     ROADS.forEach(function (r, i) {
-      var w = r[2] - r[0], d = r[3] - r[1], along = w > d, len = Math.max(w, d), wide = Math.min(w, d);
-      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.toon({ map: roadTex(len, wide, i < 5), polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -4 }));
+      if (i === 5) r = [15.75, 38.2, 31.75, 42.2];   // the driveway: drawn as wide as the lot's own asphalt, from the hedge to the main road (you may drive on all of it, see ROADS)
+      var w = r[2] - r[0], d = r[3] - r[1], along = i !== 5 && w > d, len = along ? w : d, wide = along ? d : w;
+      var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.road(wide, i < 5));
       m.rotation.x = -Math.PI / 2; if (along) m.rotation.z = Math.PI / 2;
       m.position.set((r[0] + r[2]) / 2, 0.04 + i * 0.002, (r[1] + r[3]) / 2); m.receiveShadow = true; root.add(m);
     });
@@ -187,22 +202,49 @@
 
     // ---------- town: houses, trees, lamps, fences
     var HOUSE_COLS = [0xff8fb0, 0x7fd8ff, 0xffd86b, 0x8fe87a, 0xc8a2ff, 0xffb070, 0x6fe8d0, 0xfff1d6], ROOF_COLS = [0xff3d5e, 0x3d6bff, 0xff8a1f, 0x9a4dff, 0x1fb88a];
+    /* A house: flat colour on a box looked like a box, so what a wall has in real life stands out from it or sits in it. A stone
+       foot, white corner boards and eaves, windows set back in a frame with a sill, a door with a step and a small roof. The
+       fine parts throw no shadow of their own (fine: M.bake keeps them apart), and on low quality the sides and back get plain ones. */
+    var glassM = std(0x8fe0ff, 0.2, 0, { emissive: 0x2a6a9a }), stone = std(0xcfc6dc, 0.9), trimM = std(0xffffff, 0.8), step = std(0xe3dcea, 0.9);
+    var doorsteps = [];   // for W.floors, which is made further down
     function house(x, z, rot, i) {
-      var g = new THREE.Group(), w = 9 + (i % 3) * 2, d = 8, h = 4.2 + (i % 2) * 2.6;
-      g.add(mesh(box(w, h, d), std(HOUSE_COLS[i % HOUSE_COLS.length], 0.85), 0, h / 2, 0));
+      var g = new THREE.Group(), w = 9 + (i % 3) * 2, d = 8, two = i % 2, h = 4.2 + two * 2.6, wall = std(HOUSE_COLS[i % HOUSE_COLS.length], 0.85), roofM = std(ROOF_COLS[i % ROOF_COLS.length], 0.8), doorM = std(ROOF_COLS[(i + 2) % ROOF_COLS.length], 0.7);
+      function put(p, bw, bh, bd, m, bx, by, bz) { var o = mesh(box(bw, bh, bd), m, bx, by, bz, false); o.userData.fine = true; p.add(o); return o; }
+      g.add(mesh(box(w, h, d), wall, 0, h / 2, 0));
+      put(g, w + 0.24, 0.45, d + 0.24, stone, 0, 0.225, 0); put(g, w + 0.3, 0.26, d + 0.3, trimM, 0, h - 0.13, 0);
+      [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) { put(g, 0.3, h - 0.2, 0.3, trimM, sx * (w / 2 - 0.09), h / 2, sz * (d / 2 - 0.09)); }); });
       // a gable roof: a three-sided prism along the house, ridge up, flat faces (the old one was a pyramid on its side,
       // which read as a diamond stuck through the house from the road)
       var rr = (d / 2 + 0.5) / 0.866, rh = 2.3 + (i % 3) * 0.5, rsx = rh / (1.5 * rr);
       var rgeo = new THREE.CylinderGeometry(rr, rr, w + 0.9, 3, 1, false, Math.PI / 2).toNonIndexed(); rgeo.computeVertexNormals();
-      var roof = mesh(rgeo, std(ROOF_COLS[i % ROOF_COLS.length], 0.8), 0, h + 0.5 * rr * rsx - 0.02, 0);
+      var roof = mesh(rgeo, roofM, 0, h + 0.5 * rr * rsx - 0.02, 0);
       roof.rotation.z = Math.PI / 2; roof.scale.set(rsx, 1, 1); g.add(roof);
-      g.add(mesh(box(0.9, 1.6, 0.9), std(HOUSE_COLS[(i + 3) % HOUSE_COLS.length], 0.85), w * 0.28, h + rh * 0.55, -d * 0.18));
-      var win = std(0x8fe0ff, 0.2, 0, { emissive: 0x2a6a9a });
-      for (var k = -1; k <= 1; k += 2) { g.add(mesh(box(1.4, 1.2, 0.08), win, k * w * 0.25, h * 0.55, d / 2 + 0.02, false)); }
-      g.add(mesh(box(1.2, 2.1, 0.1), std(ROOF_COLS[(i + 2) % ROOF_COLS.length], 0.7), 0, 1.05, d / 2 + 0.03, false));
+      // boards along the gable ends, a cap on the ridge, a chimney with a lid
+      var sl = Math.hypot(d / 2 + 0.5, rh), sa = Math.atan2(rh, d / 2 + 0.5);
+      [-1, 1].forEach(function (sx) { [-1, 1].forEach(function (sz) { put(g, 0.16, 0.3, sl + 0.12, trimM, sx * (w / 2 + 0.47), h + rh / 2, sz * (d / 2 + 0.5) / 2).rotation.x = sz * sa; }); });
+      put(g, w + 1.0, 0.2, 0.42, roofM, 0, h + rh - 0.02, 0);
+      g.add(mesh(box(0.9, 1.6, 0.9), std(HOUSE_COLS[(i + 3) % HOUSE_COLS.length], 0.85), w * 0.28, h + rh * 0.55, -d * 0.18)); put(g, 1.12, 0.2, 1.12, stone, w * 0.28, h + rh * 0.55 + 0.85, -d * 0.18);
+      // a window on the side of the house that ry faces, a along that wall and y up it; best: the front ones, with a cross, a sill and shutters
+      function win(ry, off, a, y, best) {
+        var p = new THREE.Group(), ww = 1.3, wh = 1.3; p.rotation.y = ry; p.position.set(Math.sin(ry) * off + Math.cos(ry) * a, y, Math.cos(ry) * off - Math.sin(ry) * a); g.add(p);
+        if (!best) { put(p, ww + 0.36, wh + 0.36, 0.1, trimM, 0, 0, 0.05); put(p, ww, wh, 0.06, glassM, 0, 0, 0.09); return; }
+        put(p, ww, wh, 0.04, glassM, 0, 0, 0.03);
+        [-1, 1].forEach(function (q) { put(p, 0.2, wh + 0.4, 0.2, trimM, q * (ww / 2 + 0.1), 0, 0.1); put(p, 0.5, wh + 0.2, 0.1, doorM, q * (ww / 2 + 0.48), 0, 0.06); });
+        put(p, ww, 0.2, 0.2, trimM, 0, wh / 2 + 0.1, 0.1); put(p, 0.1, wh, 0.08, trimM, 0, 0, 0.07); put(p, ww, 0.1, 0.08, trimM, 0, 0.08, 0.07); put(p, ww + 0.7, 0.18, 0.4, trimM, 0, -wh / 2 - 0.09, 0.2);
+        if ((i + (a > 0 ? 1 : 0)) % 3 === 0 && y < 3) { put(p, ww + 0.3, 0.3, 0.36, std(0xa0623a, 0.9), 0, -wh / 2 - 0.02, 0.46); [-0.5, 0, 0.5].forEach(function (q, n) { put(p, 0.34, 0.3, 0.3, std([0xff5ad1, 0xffd21f, 0xff3d5e][n], 0.8), q, -wh / 2 + 0.26, 0.46); }); }
+      }
+      for (var f = 0; f <= two; f++) {
+        var y = 2.15 + f * 2.75;
+        for (var k = -1; k <= 1; k += 2) { win(0, d / 2, k * (w / 2 - 1.75), y, !lo); win(Math.PI, d / 2, k * w * 0.25, y); win(k * Math.PI / 2, w / 2, 0, y); }
+        if (f) win(0, d / 2, 0, y, !lo);
+      }
+      var fz = d / 2;
+      put(g, 1.66, 2.5, 0.14, trimM, 0, 1.25, fz + 0.07); put(g, 1.2, 2.2, 0.12, doorM, 0, 1.15, fz + 0.12); put(g, 0.7, 0.5, 0.06, glassM, 0, 1.75, fz + 0.18); put(g, 0.12, 0.12, 0.12, std(0xffd21f, 0.5), 0.42, 1.1, fz + 0.22);
+      put(g, 2.2, 0.22, 1.2, step, 0, 0.11, fz + 0.6); g.add(mesh(box(2.3, 0.16, 1.2), roofM, 0, 2.72, fz + 0.6)); g.children[g.children.length - 1].rotation.x = 0.16;
       g.position.set(x, 0, z); g.rotation.y = rot; scen.add(g);
       var hw = (Math.abs(Math.sin(rot)) > 0.5 ? d : w) / 2 + 0.3, hd = (Math.abs(Math.sin(rot)) > 0.5 ? w : d) / 2 + 0.3;
       boxes.push({ x0: x - hw, z0: z - hd, x1: x + hw, z1: z + hd, h: h + rh });
+      var turned = Math.abs(Math.sin(rot)) > 0.5; doorsteps.push({ g: { parent: scen, position: { x: x, z: z } }, x: Math.sin(rot) * (fz + 0.6), z: Math.cos(rot) * (fz + 0.6), w: turned ? 0.6 : 1.1, d: turned ? 1.1 : 0.6, y: 0.22 });
     }
     var hi2 = 0;
     for (var hx = -250; hx <= 120; hx += 19) { if (hx > -40 && hx < 60) continue; if (Math.abs(hx + 181) < 14) { hi2++; continue; } house(hx, 72 + (hi2 % 2) * 4, Math.PI, hi2++); }
@@ -223,22 +265,31 @@
     while (spots.length < nTrees && tries++ < 6000) { var x = -270 + rnd() * 560, z = -300 + rnd() * 450; if (x > 140 && z > 60) continue; if (freeSpot(x, z)) spots.push([x, z, 0.8 + rnd() * 0.7, rnd() < 0.35 ? 1 : 0]); }
     spots = spots.filter(function (s) { return (Math.abs(s[0] - BN[0]) > 14 || Math.abs(s[1] - BN[1]) > 12) && !(s[0] > -31 && s[0] < -4 && s[1] > -62 && s[1] < -46); });   // the old barn's place and the way out behind the garage (taken out here, so no other tree moves)
     (function () {
-      var trunkG = new THREE.CylinderGeometry(0.2, 0.3, 2.4, 6); trunkG.translate(0, 1.2, 0);
-      var crownG = new THREE.IcosahedronGeometry(1.7, 0); crownG.translate(0, 3.4, 0);
-      var pineG = new THREE.ConeGeometry(1.7, 4.2, 7); pineG.translate(0, 3.8, 0);
+      /* one shape for each kind of tree, its shades of green painted on: a round one is a big ball with smaller ones round it,
+         dark underneath and light on top; a pine is three skirts. Blossom is the round one in pinks. */
+      function crown(parts) { var g = new THREE.Group(); parts.forEach(function (p) { var geo = p[0] ? new THREE.ConeGeometry(p[4], p[0], 8) : new THREE.IcosahedronGeometry(p[4], 0), o = mesh(geo, std(p[5], 0.85), p[1], p[2], p[3]); o.rotation.y = p[2] * 5; g.add(o); }); M.bake(g); return g.children[0].geometry; }
+      function round3(low, mid, top) { var p = [[0, 0, 3.3, 0, 1.55, mid], [0, 0.95, 2.75, 0.45, 0.95, low], [0, -0.85, 2.85, -0.55, 0.9, low], [0, 0.3, 4.35, -0.25, 0.95, top]]; return crown(lo ? p.slice(0, 2) : p); }
+      var trunkG = new THREE.CylinderGeometry(0.2, 0.32, 2.4, 6); trunkG.translate(0, 1.2, 0);
+      var crownG = round3(0x2eae52, 0x3fcf5a, 0x6fe066), pinkG = round3(0xf070b0, 0xff8fc8, 0xffb8dc), pineG = crown([[2.2, 0, 2.6, 0, 1.75, 0x189a62], [1.9, 0, 3.8, 0, 1.4, 0x22b070], [1.6, 0, 4.95, 0, 1.0, 0x3cc886]]), leafM = M.toon({ vertexColors: true });
       var tm = new THREE.InstancedMesh(trunkG, std(0xa0623a, 0.9), spots.length);
       var round = spots.filter(function (s) { return !s[3]; }), pine = spots.filter(function (s) { return s[3]; });
       var pink = round.filter(function (s, i) { return i % 5 === 2; }); round = round.filter(function (s, i) { return i % 5 !== 2; });
-      var cm = new THREE.InstancedMesh(crownG, std(0x3fcf5a, 0.85), round.length), pm = new THREE.InstancedMesh(pineG, std(0x22b070, 0.85), pine.length);
-      var km = new THREE.InstancedMesh(crownG, std(0xff8fc8, 0.85), pink.length), ik = 0;
+      // the ones you can walk up to (near the lots) wear the full clumped top of M.tree; the rest keep the plain one (80 triangles for 653; a pine 48 for 112)
+      function closeBy(s) { return !lo && LOTS.some(function (l) { return s[0] > l[0] - NEAR && s[0] < l[2] + NEAR && s[1] > l[1] - NEAR && s[1] < l[3] + NEAR; }); }
+      var NEAR = 24, tops = [];
+      [[round, crownG, 0], [pine, pineG, 1], [pink, pinkG, 3]].forEach(function (k) {
+        var near = k[0].filter(closeBy), far = k[0].filter(function (s) { return near.indexOf(s) < 0; });
+        if (near.length) tops.push([near, new THREE.InstancedMesh(M.treeTop(k[2]), leafM, near.length)]);
+        if (far.length) tops.push([far, new THREE.InstancedMesh(k[1], leafM, far.length)]);
+      });
       var m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), ps = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
-      var ir = 0, ip = 0;
+      function stand(s) { q.setFromAxisAngle(up, s[0] * 13.1); sc.set(s[2], s[2], s[2]); ps.set(s[0], 0, s[1]); return m4.compose(ps, q, sc); }
+      tops.forEach(function (t) { t[0].forEach(function (s, i) { t[1].setMatrixAt(i, stand(s)); }); });
       spots.forEach(function (s, i) {
-        q.setFromAxisAngle(up, s[0] * 13.1); sc.set(s[2], s[2], s[2]); ps.set(s[0], 0, s[1]); m4.compose(ps, q, sc);
-        tm.setMatrixAt(i, m4); if (s[3]) pm.setMatrixAt(ip++, m4); else if (pink.indexOf(s) >= 0) km.setMatrixAt(ik++, m4); else cm.setMatrixAt(ir++, m4);
+        tm.setMatrixAt(i, stand(s));
         circles.push({ x: s[0], z: s[1], r: 0.5 * s[2] }); crowns.push([s[0], 3.6 * s[2], s[1], 1.9 * s[2] + 0.4]);
       });
-      [tm, cm, pm, km].forEach(function (m) { m.castShadow = true; m.receiveShadow = false; root.add(m); });
+      [tm].concat(tops.map(function (t) { return t[1]; })).forEach(function (m) { m.castShadow = true; m.receiveShadow = false; root.add(m); });
       // blob shadows under the trees
       var bg = new THREE.PlaneGeometry(1, 1); bg.rotateX(-Math.PI / 2);
       var bm = new THREE.InstancedMesh(bg, M.blob(1, 1).material, spots.length);
@@ -250,32 +301,36 @@
       var pts = [];
       for (var x = -260; x <= 290; x += 26) { pts.push([x, 40, 0]); pts.push([x + 13, 56, Math.PI]); }
       for (var z = -80; z <= 30; z += 26) { pts.push([102, z, -Math.PI / 2]); pts.push([-102, z, Math.PI / 2]); }
+      pts = pts.filter(function (p) { return !isRoad(p[0], p[1]); });   // (one stood in the middle of the driveway, and cars hit it)
       pts.forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = p[2] + Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
     // a low fence round the back of the lot with a way through to the headquarters and the track (L.BACKGATE), and hedges at the
     // front with gaps for the driveway. Knee-high, so a jump takes you over (low)
     (function () {
-      var fm = std(0xffffff, 0.7), hm = std(0x2fc25a, 0.9), G = L.BACKGATE;
+      var fm = std(0xffffff, 0.7), G = L.BACKGATE;
       [[-72, -48, G[0], -47.4], [G[1], -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.85, 0.3), fm, (f[0] + f[2]) / 2, 0.425, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3], h: 0.85, low: true }); });
       G.forEach(function (x) { scen.add(mesh(box(0.7, 1.5, 0.7), std(0xff3d5e, 0.6), x, 0.75, -47.7)); scen.add(mesh(new THREE.SphereGeometry(0.42, 10, 8), std(0xffd21f, 0.6), x, 1.75, -47.7)); boxes.push({ x0: x - 0.35, z0: -48.05, x1: x + 0.35, z1: -47.35, h: 2 }); });
       var path = mesh(box(G[1] - G[0] - 0.8, 0.1, 8), std(0xffc99a, 0.9), (G[0] + G[1]) / 2, 0.03, -52, false); path.receiveShadow = true; scen.add(path);
-      [[-72, 38, 18, 39], [34, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.75, 1.0), hm, (f[0] + f[2]) / 2, 0.375, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
+      [[-72, 38, 15.6, 39], [31.9, 38, 72, 39]].forEach(function (f) { var o = M.hedge(f[2] - f[0], 1, 0.75, lo ? 1.6 : 0.42); o.position.set((f[0] + f[2]) / 2, 0, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
     })();
 
     // the lot: a pale walkway round the edge, painted lanes, planters with trees and lamps
     (function () {
       var walk = std(0xffc99a, 0.9), lane = std(0xffffff, 0.7), yel = std(0xffd21f, 0.6), plant = std(0xff6a59, 0.85), soil = std(0x7a4a2a, 1);
-      [[-72, -48, 72, -44], [-72, 34, 18, 38], [34, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
+      [[-72, -48, 72, -44], [-72, 34, 15.7, 38], [31.8, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
       void lane; void yel;   // lanes, bays and arrows are painted on the lot (lotPaint below)
       // planters
-      [[-66, 30], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
+      [[-66, 18], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
         var g = new THREE.Group(); g.position.set(p[0], 0, p[1]); scen.add(g);
         g.add(mesh(box(4, 0.6, 4), plant, 0, 0.3, 0)); g.add(mesh(box(3.6, 0.1, 3.6), soil, 0, 0.62, 0, false));
-        var tr = M.tree(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
+        var tr = potted(0.8, i % 2); tr.position.y = 0.6; g.add(tr);
         boxes.push({ x0: p[0] - 2, z0: p[1] - 2, x1: p[0] + 2, z1: p[1] + 2, h: 0.7 });
       });
       [[-50, 34.5], [-10, 34.5], [46, 34.5], [-69, 0], [69, -20]].forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = -Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
+
+    // lawns, trees, flower beds, garage junk and the staked plots of what is still to come (js/lot.js)
+    var lot = W.lot = GH.Lot(W, { scen: scen, root: root, boxes: boxes, circles: circles, canvasTex: canvasTex, grass: grassTex, potted: potted, lo: lo });
 
     // ---------- helpers for buildings
     function sign(text, bg, fg, w, h, font) {
@@ -288,16 +343,30 @@
       return m;
     }
     // walls round a rectangle, with one side open (or a gap): returns the colliders. glass: the side you see through
+    /* What makes a wall more than a coloured board: a stone foot, a band along the top, posts, and between the posts windows in
+       frames (they go right through, so they are there from inside too). x, z the wall's middle in g, ww by dd its size, h its height;
+       post the colour of posts, band and frames (a paler wall if left out); wins false for no windows. Trim throws no shadow (fine). */
+    function dress(g, x, z, ww, dd, h, m, wins, post) {
+      var along = ww > dd, len = Math.max(ww, dd), t = Math.min(ww, dd), n = Math.max(1, Math.round(len / 4.4)), step = (len - 0.4) / n, i;
+      if (!post) { var c = m.color.clone(), pale = c.r + c.g + c.b > 2.7; post = std((pale ? c.multiply(new THREE.Color(0.86, 0.86, 0.95)) : c.lerp(new THREE.Color(1, 1, 1), 0.5)).getHex(), 0.8); }
+      function put(l, bh, b, mt, at, y) { var o = mesh(along ? box(l, bh, b) : box(b, bh, l), mt, along ? x + at : x, y, along ? z : z + at, false); o.userData.fine = true; g.add(o); }
+      if (len < 1.2) { put(len + 0.12, h, t + 0.12, post, 0, h / 2); return; }
+      put(len + 0.2, 0.42, t + 0.24, stone, 0, 0.21); put(len + 0.16, 0.3, t + 0.2, post, 0, h - 0.15);
+      for (i = 0; i <= n; i++) put(0.42, h, t + 0.14, post, -len / 2 + 0.2 + i * step, h / 2);
+      if (!wins || step < 2.6) return;
+      var wh = h > 7 ? 2.2 : h > 5.5 ? 1.5 : 1.1, y = h > 7 ? 3.6 : h * 0.56, wd = Math.min(2.6, step - 1.5);
+      for (i = 0; i < n; i++) { var at = -len / 2 + 0.2 + (i + 0.5) * step; put(wd + 0.36, wh + 0.36, t + 0.12, post, at, y); put(wd, wh, t + 0.18, glassM, at, y); put(0.1, wh, t + 0.24, post, at, y); put(wd + 0.6, 0.16, t + 0.4, post, at, y - wh / 2 - 0.2); }
+    }
     function walls(g, cx, cz, w, d, h, m, open, gap, glass) {
       var t = 0.3, out = [], hw = w / 2, hd = d / 2, side;
       function wall(x0, z0, x1, z1) {
         var ww = Math.max(t, x1 - x0), dd = Math.max(t, z1 - z0), gls = glass === side || m === glassW;
-        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o);
+        var o = mesh(box(ww, h, dd), gls ? glassW : m, (x0 + x1) / 2 - cx, h / 2, (z0 + z1) / 2 - cz); o.receiveShadow = true; g.add(o); if (!gls) dress(g, (x0 + x1) / 2 - cx, (z0 + z1) / 2 - cz, ww, dd, h, m, true);
         out.push({ x0: x0, z0: z0, x1: x1, z1: z1, h: h, glass: gls });
       }
       var sides = { n: [cx - hw, cz - hd, cx + hw, cz - hd + t], s: [cx - hw, cz + hd - t, cx + hw, cz + hd], w: [cx - hw, cz - hd, cx - hw + t, cz + hd], e: [cx + hw - t, cz - hd, cx + hw, cz + hd] };
       for (var k in sides) {
-        if (k === open) continue;
+        if (open && open.indexOf(k) >= 0) continue;   // (open: the sides without a wall, 's' or 'ew')
         var s = sides[k]; side = k;
         if (gap && gap.side === k) {   // a doorway in the middle
           if (k === 'n' || k === 's') { wall(s[0], s[1], cx + (gap.at || 0) - gap.w / 2, s[3]); wall(cx + (gap.at || 0) + gap.w / 2, s[1], s[2], s[3]); }
@@ -306,6 +375,23 @@
       }
       return out;
     }
+    // a beam from the ceiling and a pool of light for each spot. One shape, spot after spot, so lighting the first n is a matter of drawing that much of it
+    function lamps(spots) {
+      var pos = [], col = [], N = 24, C = [1, 0.93, 0.68];
+      function v(x, y, z, a) { pos.push(x, y, z); col.push(C[0], C[1], C[2], a); }
+      spots.forEach(function (p) {
+        for (var i = 0; i < N; i++) {
+          var a = i / N * Math.PI * 2, b = (i + 1) / N * Math.PI * 2, ax = Math.cos(a), az = Math.sin(a), bx = Math.cos(b), bz = Math.sin(b), t = 0.35, r = 2.3;
+          v(p[0] + ax * t, 5.85, p[1] + az * t, 0.42); v(p[0] + bx * r, 0.34, p[1] + bz * r, 0); v(p[0] + ax * r, 0.34, p[1] + az * r, 0);
+          v(p[0] + ax * t, 5.85, p[1] + az * t, 0.42); v(p[0] + bx * t, 5.85, p[1] + bz * t, 0.42); v(p[0] + bx * r, 0.34, p[1] + bz * r, 0);
+          v(p[0], 0.33, p[1], 0.75); v(p[0] + bx * r, 0.33, p[1] + bz * r, 0.1); v(p[0] + ax * r, 0.33, p[1] + az * r, 0.1);
+        }
+      });
+      var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 4));
+      var m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false }));
+      m.userData.keep = true; m.userData.each = N * 9; m.renderOrder = 2; return m;
+    }
+    W.galLight = function (n) { var m = W.galLamps; if (m && m.userData.n !== n) { m.userData.n = n; m.visible = n > 0; m.geometry.setDrawRange(0, n * m.userData.each); } };
     // a boat's hull: hw half its width, from -back to a point at +front, h tall, narrower at the waterline
     function hull(hw, back, front, h) {
       var out = [[-0.9, -back], [0.9, -back], [1, front * 0.35], [0.72, front * 0.7], [0, front], [-0.72, front * 0.7], [-1, front * 0.35]], n = out.length, pos = [];
@@ -313,8 +399,23 @@
       for (var i = 0; i < n; i++) { [p(i, 0), p(i, 1), p(i + 1, 1), p(i, 0), p(i + 1, 1), p(i + 1, 0)].forEach(function (v) { pos.push(v[0], v[1], v[2]); }); if (i > 1) [p(0, 1), p(i, 1), p(i - 1, 1)].forEach(function (v) { pos.push(v[0], v[1], v[2]); }); }
       var geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.computeVertexNormals(); return geo;
     }
-    function slab(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.25, d), m, x || 0, y, z || 0); o.receiveShadow = true; g.add(o); return o; }
-    function roofPlane(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0); g.add(o); W.roofs.push(o); return o; }
+    // a floor whose top is y high. The ones you can walk on are listed: whoever stands there is that much higher (floorAt)
+    W.floors = doorsteps;
+    function slab(g, w, d, y, m, x, z) { var o = mesh(box(w, 0.25, d), m, x || 0, y - 0.125, z || 0); o.receiveShadow = y < 1; g.add(o); if (y < 1) floor(g, w, d, y, x, z); return o; }   // (an upper floor takes no shadow: its underside showed stripes)
+    function floor(g, w, d, y, x, z) { W.floors.push({ g: g, x: x || 0, z: z || 0, w: w / 2, d: d / 2, y: y }); }
+    W.floorAt = function (x, z) {
+      for (var i = 0, y = 0; i < W.floors.length; i++) { var f = W.floors[i], p = f.g.position; if (f.g.parent && f.y > y && Math.abs(x - p.x - f.x) < f.w && Math.abs(z - p.z - f.z) < f.d) y = f.y; }
+      return y;
+    };
+    // the height to draw o at (a person, a car): the floor under it, reached in a tenth of a second so a doorstep is a step and not a jump
+    W.stand = function (o, x, z, dt) { var y = W.floorAt(x, z); return (o.floor = o.floor == null || dt == null ? y : o.floor + (y - o.floor) * Math.min(1, dt * 16)); };
+    // a flat roof with a raised edge and, on the bigger ones, two vents: one shape, as it goes see-through when you are under it
+    function roofPlane(g, w, d, y, m, x, z) {
+      var o = mesh(box(w, 0.35, d), m, x || 0, y, z || 0), R = 0.3; g.add(o); W.roofs.push(o);
+      [-1, 1].forEach(function (s) { o.add(mesh(box(w, 0.3, R), m, 0, 0.32, s * (d - R) / 2), mesh(box(R, 0.3, d - R * 2), m, s * (w - R) / 2, 0.32, 0)); });
+      if (w > 11 && d > 9) [[0.24, -0.2], [0.24, 0.12]].forEach(function (p) { o.add(mesh(box(1.7, 0.8, 1.2), std(0xd8d2e6, 0.8), p[0] * w, 0.55, p[1] * d), mesh(box(1.3, 0.06, 0.8), dark, p[0] * w, 0.97, p[1] * d, false)); });
+      M.bake(o); return o;
+    }
     var white = std(0xffffff, 0.6), cream = std(0xfff0cc, 0.8), red = std(0xff3d4e, 0.6), navy = std(0x2f5bff, 0.6), goldM = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x7a5200 });
     var rust = std(0xf08a3e, 0.95), oldRoof = std(0xd2493a, 0.8), concrete = std(0xeee4d2, 0.9), steel = M.pbr(0xc8d2e0, 0.35, 0.7, { emissive: 0x1a2030 }), glassW = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x1a5a7a, roughness: 0.05, metalness: 0.3, transparent: true, opacity: 0.4, depthWrite: false });
     var dark = M.dark;
@@ -351,7 +452,7 @@
       // the break room: a shaded bench, a coffee machine and a snack fridge. Slacking helpers come here instead of slacking on the job
       breakroom: function (g) {
         slab(g, 7, 4.6, 0.1, std(0xd08a4a, 0.7));
-        var b = M.bench(); b.position.set(-0.6, 0, 0.6); g.add(b);
+        var b = M.bench(); b.position.set(-0.6, 0.1, 0.6); g.add(b);
         g.add(mesh(cyl(0.07, 0.07, 3.2, 6), steel, 0.6, 1.6, 0.6)); var um = mesh(new THREE.ConeGeometry(2.4, 0.8, 8, 1, true), std(0xff5a1f, 0.7), 0.6, 3.3, 0.6); um.material.side = THREE.DoubleSide; g.add(um);
         var cm = mesh(box(0.9, 1.7, 0.7), std(0x2a2060, 0.4), -2.8, 0.85, -1.3); g.add(cm); g.add(mesh(box(0.5, 0.3, 0.05), new THREE.MeshBasicMaterial({ color: 0xffd21f }), -2.8, 1.3, -0.93, false));
         var fr = mesh(box(1, 1.9, 0.8), std(0x1fc8ff, 0.4), 2.9, 0.95, -1.3); g.add(fr); g.add(mesh(box(0.7, 1.2, 0.05), std(0xbfe4f2, 0.1), 2.9, 1.1, -0.88, false));
@@ -359,9 +460,7 @@
         return [{ x0: -50.3, z0: -26.7, x1: -49.3, z1: -25.9, h: 1.7 }, { x0: -44.6, z0: -26.7, x1: -43.6, z1: -25.9, h: 1.9 }];
       },
       wash: function (g) {
-        var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), null, null);
-        cl = cl.filter(function (c) { return c.z1 - c.z0 < 1; });   // only the long sides: cars drive through the ends
-        g.children.slice().forEach(function (o) { if (o.geometry && o.geometry.parameters && o.geometry.parameters.depth > 1) g.remove(o); });
+        var cl = walls(g, A.wash[0], A.wash[1], 20, 8, 4.4, std(0x7fd8ff, 0.6), 'ew');   // only the long sides: cars drive through the ends
         roofPlane(g, 20.6, 8.6, 4.5, std(0x1f6bff, 0.5));
         W.brushes = [];
         [-4, 0, 4].forEach(function (x) { [-2.2, 2.2].forEach(function (z) { var b = mesh(cyl(0.55, 0.55, 3.4, 10), std(0xff5ad1, 0.9), x, 1.9, z); g.add(b); W.brushes.push(b); }); });
@@ -416,8 +515,32 @@
       gallery: function (g) {
         var cl = walls(g, A.gallery[0], A.gallery[1], 24, 14, 6, std(0x3a3fb8, 0.4), null, { side: 'e', w: 4 }, 's');
         slab(g, 23.6, 13.6, 0.12, std(0x1f2460, 0.15)); roofPlane(g, 24.6, 14.6, 6.1, std(0x2a2f8a, 0.5));
-        L.GAL.slice(0, 6).forEach(function (p) { var d = mesh(cyl(2.4, 2.6, 0.3, 24), std(0xf6f4ee, 0.3, 0.2), p.x - A.gallery[0], 0.15, p.z - A.gallery[1]); g.add(d); });
-        var s = sign('COLLECTOR GALLERY', '#3a3fb8', '#ffd21f', 9, 1.1); s.position.set(0, 5.0, 7.1); g.add(s);
+        function trim(geo, m, x, y, z) { var o = mesh(geo, m, x, y, z, false); o.userData.fine = true; g.add(o); return o; }
+        // a white stand with a gold edge for each car, on a dark foot
+        var spots = L.GAL.slice(0, 6).map(function (p) { return [p.x - A.gallery[0], p.z - A.gallery[1]]; }), stand = std(0xf6f4ee, 0.3, 0.2), foot = std(0x14173f, 0.6);
+        spots.forEach(function (p) {
+          g.add(mesh(cyl(2.4, 2.4, 0.3, 28), stand, p[0], 0.15, p[1])); trim(cyl(2.52, 2.58, 0.2, 28), goldM, p[0], 0.13, p[1]); trim(cyl(2.8, 2.8, 0.03, 28), foot, p[0], 0.135, p[1]);
+        });
+        // the red carpet: in at the door and down the middle, between gold edges
+        var carpet = std(0xe0263c, 0.9);
+        trim(box(23.2, 0.04, 1.2), carpet, 0.2, 0.14, 0.25); [-0.4, 0.9].forEach(function (z) { trim(box(23.2, 0.05, 0.1), goldM, 0.2, 0.14, z); });
+        trim(box(3, 0.1, 2.4), carpet, 13.6, 0.05, 0); [-1.25, 1.25].forEach(function (z) { trim(box(3, 0.11, 0.1), goldM, 13.6, 0.05, z); });
+        // gold posts with a red rope each side of it, outside
+        [-1.9, 1.9].forEach(function (z) {
+          [12.6, 14.8].forEach(function (x) { trim(cyl(0.24, 0.28, 0.08, 12), goldM, x, 0.04, z); trim(cyl(0.06, 0.06, 1, 8), goldM, x, 0.54, z); trim(cyl(0.12, 0.12, 0.12, 10), goldM, x, 1.06, z); });
+          [[13.05, -0.34], [13.7, 0], [14.35, 0.34]].forEach(function (q) { var r = trim(box(0.76, 0.09, 0.09), carpet, q[0], q[1] ? 0.82 : 0.71, z); r.rotation.z = q[1]; });
+        });
+        // the front: white posts, a gold band along the roof and one under the glass
+        [-11.9, -4, 4, 11.9].forEach(function (x) { g.add(mesh(box(0.4, 6, 0.4), white, x, 3, 6.95)); });
+        g.add(mesh(box(24.8, 0.35, 0.35), goldM, 0, 6.4, 7.3)); g.add(mesh(box(23.6, 0.3, 0.34), goldM, 0, 0.15, 7)); g.add(mesh(box(0.35, 0.35, 14.8), goldM, 12.3, 6.4, 0));
+        // three paintings on the back wall, of cars of course
+        [[-8, 0xff3d4e], [-1, 0x22c8f0], [6, 0xffc21f]].forEach(function (p) {
+          trim(box(4.8, 2.7, 0.12), goldM, p[0], 3.5, -6.62); trim(box(4.4, 2.3, 0.14), cream, p[0], 3.5, -6.6);
+          trim(box(3.2, 0.6, 0.14), std(p[1], 0.6), p[0], 3.25, -6.55); trim(box(1.7, 0.5, 0.14), std(p[1], 0.6), p[0] - 0.15, 3.78, -6.55); trim(box(1.35, 0.3, 0.15), navy, p[0] - 0.15, 3.76, -6.54);
+          [-1, 1].forEach(function (k) { trim(cyl(0.36, 0.36, 0.16, 16), dark, p[0] + k, 2.95, -6.53).rotation.x = Math.PI / 2; });
+        });
+        var s = sign('COLLECTOR GALLERY', '#3a3fb8', '#ffd21f', 10.5, 1.3); s.position.set(0, 7.35, 7.2); g.add(s);   // (over the roof's edge: any lower and it fills the screen when the camera is outside looking in)
+        W.galLamps = lamps(spots); g.add(W.galLamps); W.galLight(0);
         return cl;
       },
       fountain: function (g) {
@@ -425,7 +548,7 @@
         var water = mesh(cyl(6.4, 6.4, 0.1, 32), std(0x5fc3e8, 0.1, 0.2), 0, 0.8, 0, false); g.add(water);
         g.add(mesh(cyl(0.8, 1.2, 2.6, 12), std(0xe8e2d4, 0.6), 0, 1.6, 0));
         var jet = mesh(cyl(0.2, 0.6, 3, 10), new THREE.MeshStandardMaterial({ color: 0xbfefff, transparent: true, opacity: 0.6 }), 0, 4.2, 0, false); g.add(jet); W.jet = jet;
-        for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2, p = mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5); g.add(p); }
+        for (var i = 0; i < 8; i++) { var a = i / 8 * Math.PI * 2; if (i !== 1) g.add(mesh(box(1.4, 0.5, 1.4), std(0xe0b8d8, 0.8), Math.cos(a) * 9.5, 0.25, Math.sin(a) * 9.5)); }   // (a planter stands where the second one would)
         return [{ x0: A.fountain[0] - 6.5, z0: A.fountain[1] - 6.5, x1: A.fountain[0] + 6.5, z1: A.fountain[1] + 6.5, h: 0.9 }];
       },
       coast: function (g) {
@@ -433,7 +556,7 @@
         [-7, 7].forEach(function (z) { g.add(mesh(box(0.6, 8, 0.6), white, 0, 4, z - 0)); }); g.add(mesh(box(0.8, 0.8, 15), white, 0, 8, 0));
         s.position.set(0.45, 7.0, 0); s.rotation.y = Math.PI / 2; var s2 = s.clone(); s2.rotation.y = -Math.PI / 2; s2.position.x = -0.45; g.add(s2);
         var lot = new THREE.Mesh(new THREE.PlaneGeometry(85, 70), std(0xe9e3d4, 0.8)); lot.rotation.x = -Math.PI / 2; lot.position.set(74, 0.025, -43); lot.receiveShadow = true; g.add(lot);
-        [[90, -60], [60, -10], [110, -5]].forEach(function (p) { var palm = M.tree(1.2, 2); palm.position.set(p[0], 0, p[1]); g.add(palm); });
+        [[90, -60], [60, -10], [110, -5]].forEach(function (p) { var palm = potted(1.2, 2); palm.position.set(p[0], 0, p[1]); g.add(palm); });
       },
       track: function (g) {
         var stand = new THREE.Group(); g.add(stand);
@@ -472,13 +595,13 @@
         g.add(mesh(box(4.4, 3.9, 0.3), goldM, 0, 1.95, 9.6)); [-0.95, 0.95].forEach(function (x) { g.add(mesh(box(1.75, 3.4, 0.3), gd, x, 1.75, 9.68, false)); g.add(mesh(box(0.1, 1.1, 0.12), goldM, x * 0.22, 1.6, 9.9, false)); });
         g.add(mesh(box(9, 0.4, 3.6), white, 0, 4.25, 11.2)); g.add(mesh(box(9.2, 0.2, 3.8), goldM, 0, 4.5, 11.2)); [-4, 4].forEach(function (x) { var rod = mesh(cyl(0.07, 0.07, 3.7, 6), goldM, x, 5.3, 11, false); rod.rotation.x = -1.05; g.add(rod); });
         var hs = sign('TYCOON HQ', '#2f5bff', '#ffffff', 7.6, 1.3, '900'); hs.position.set(0, 5.25, 13); g.add(hs); g.add(mesh(box(7.8, 1.5, 0.2), goldM, 0, 5.25, 12.88));
-        g.add(mesh(box(8, 0.12, 4.4), concrete, 0, 0.06, 11.7, false)); g.add(mesh(box(2.6, 0.06, 7), red, 0, 0.13, 13, false));
-        [-6.6, 6.6].forEach(function (x) { g.add(mesh(box(2, 0.8, 2), navy, x, 0.4, 11.4)); var tr = M.tree(0.55, 0); tr.position.set(x, 0.75, 11.4); g.add(tr); });
+        g.add(mesh(box(8, 0.12, 4.4), concrete, 0, 0.06, 11.7, false)); g.add(mesh(box(2.6, 0.06, 7), red, 0, 0.13, 13, false)); floor(g, 8, 4.4, 0.12, 0, 11.7); floor(g, 2.6, 7, 0.16, 0, 13);
+        [-6.6, 6.6].forEach(function (x) { g.add(mesh(box(2, 0.8, 2), navy, x, 0.4, 11.4)); var tr = potted(0.55, 0); tr.position.set(x, 0.75, 11.4); g.add(tr); });
         return [{ x0: A.hq[0] - 9.7, z0: A.hq[1] - 9.7, x1: A.hq[0] + 9.7, z1: A.hq[1] + 9.7, h: 46 }];
       },
       hypershow: function (g) {
         // a white shell that rises from the back and curves over the cars; the side facing the plaza is open
-        slab(g, 42, 22, 0.02, std(0x1f2460, 0.1));
+        slab(g, 42, 22, 0.145, std(0x1f2460, 0.1));
         var arch = new THREE.Mesh(new THREE.CylinderGeometry(11, 11, 42, 32, 1, true, 0.7, Math.PI - 0.7), M.toon({ color: 0xffffff, side: THREE.DoubleSide }));
         arch.rotation.z = Math.PI / 2; arch.scale.set(1, 1, 0.75); arch.receiveShadow = true; g.add(arch);
         g.add(mesh(box(42.4, 0.5, 0.5), goldM, 0, 7.1, 6.3)); g.add(mesh(box(42, 0.12, 0.4), goldM, 0, 0.16, 10.9));
@@ -500,7 +623,7 @@
         g.position.y = 10;
         g.add(mesh(box(20, 4, 12), white, 0, 2, 0)); g.add(mesh(box(14, 3.6, 10), std(0x2f6bff, 0.5), 3, 5.8, -1));
         g.add(mesh(box(20.4, 3.2, 0.1), glassW, 0, 2, 6.05, false)); g.add(mesh(box(12, 0.3, 6), std(0x5fc3e8, 0.1, 0.2), -4, 0.2, 10));
-        var p = M.tree(1.1, 2); p.position.set(8, 0, 9); g.add(p);
+        var p = potted(1.1, 2); p.position.set(8, 0, 9); g.add(p);
         // the way up: a glass lift against the rock where the road ends (its pad is in front of the doors), and a bridge to the garden
         var lx = L.CLIFF.x - L.CLIFF.r + 3.4 - A.estate[0], lz = 18, lm = M.pbr(0x9fe0ff, 0.12, 0.5, { emissive: 0x2a78a8 });
         g.add(mesh(box(5.4, 14, 5.4), white, lx + 0.4, -3, lz)); g.add(mesh(box(5, 9.2, 4.2), lm, lx - 0.05, -0.8, lz, false)); g.add(mesh(box(6, 0.5, 6), goldM, lx + 0.4, 4.1, lz));
@@ -611,10 +734,11 @@
     };
     var sphLow = new THREE.SphereGeometry(0.2, 7, 5);
     // a gold cup with two handles, s high
-    function trophy(s) {
-      var c = new THREE.Group(), m = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 });
-      c.add(mesh(box(0.56, 0.16, 0.56), dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), m, 0, 0.9, 0));
-      [-1, 1].forEach(function (x) { var h = mesh(handleG, m, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
+    // (a gold one, or the n-th Grand Cup in its own colour, with gold handles and a gold band; the second twelve on a gold foot)
+    function trophy(s, n) {
+      var c = new THREE.Group(), gold = M.pbr(0xffc21f, 0.3, 0.8, { emissive: 0x9a6a00 }), k = n && D.CUPS[(n - 1) % D.CUPS.length].c, m = k ? M.pbr(k, 0.3, 0.55, { emissive: new THREE.Color(k).multiplyScalar(0.45).getHex() }) : gold;
+      c.add(mesh(box(0.56, 0.16, 0.56), n > D.CUPS.length ? gold : dark, 0, 0.08, 0)); c.add(mesh(cyl(0.07, 0.17, 0.26, 10), m, 0, 0.28, 0)); c.add(mesh(cyl(0.32, 0.12, 0.5, 14), m, 0, 0.64, 0)); c.add(mesh(cyl(0.35, 0.35, 0.06, 14), gold, 0, 0.9, 0));
+      [-1, 1].forEach(function (x) { var h = mesh(handleG, gold, 0, 0.68, x * 0.32); h.rotation.y = Math.PI / 2; c.add(h); });
       c.scale.setScalar(s); return c;
     }
     var handleG = new THREE.TorusGeometry(0.15, 0.035, 6, 12);
@@ -622,7 +746,7 @@
     W.setCups = function (n) {
       if (!W.cupG || W.cupN === n) return; W.cupN = n;
       while (W.cupG.children.length) { var o = W.cupG.children[0]; W.cupG.remove(o); if (o.isMesh) o.geometry.dispose(); }
-      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q) { var c = trophy(q[3]); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
+      [[-1.1, 2.05, 0, 1.7], [-0.9, 1.35, 1.2, 1.35], [-0.9, 1.35, -1.2, 1.35], [-0.6, 0.75, 2, 1.1], [-0.6, 0.75, -2, 1.1], [0.2, 0.75, 1.1, 0.9], [0.2, 0.75, -1.1, 0.9]].slice(0, n).forEach(function (q, i) { var c = trophy(q[3], n - i); c.position.set(q[0], q[1], q[2]); W.cupG.add(c); });
       M.bake(W.cupG);
       var old = W.cupBoard, T = window.BackRoomLang ? BackRoomLang.t('GRAND CUPS: {n}', { n: n }) : 'GRAND CUPS: ' + n, nb = sign(T, '#16204a', '#ffd21f', 6.4, 1.2, '900');
       old.material.map.dispose(); old.material.dispose(); old.material = nb.material; nb.geometry.dispose();
@@ -676,7 +800,7 @@
       var slots = big ? (annex ? 6 : 4) : 2, x0 = L.BAYS[0].x - 3.4, x1 = L.BAYS[slots - 1].x + 3.4, z0 = -39, z1 = -24.5, h = big ? 6.2 : 4.4;
       var cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
       var wl = [[x0, z0, x1, z0 + 0.35], [x0, z0, x0 + 0.35, z1], [x1 - 0.35, z0, x1, z1]];
-      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
+      wl.forEach(function (w) { var o = mesh(box(w[2] - w[0], h, w[3] - w[1]), wallM, (w[0] + w[2]) / 2, h / 2, (w[1] + w[3]) / 2); o.receiveShadow = true; g.add(o); dress(g, (w[0] + w[2]) / 2, (w[1] + w[3]) / 2, w[2] - w[0], w[3] - w[1], h, wallM, painted || big || w[2] - w[0] < 1, painted || big ? null : std(0xb5652c, 0.9)); dynBoxes.garage.push({ x0: w[0], z0: w[1], x1: w[2], z1: w[3], h: h }); });
       // a front wall above the doors, posts between bays
       var fw = mesh(box(x1 - x0, h - 3.9, 0.35), wallM, cx, 3.9 + (h - 3.9) / 2, z1); g.add(fw);
       for (var i = 0; i <= slots; i++) { var px = L.BAYS[0].x - 3.2 + i * 6.4; g.add(mesh(box(0.5, 3.9, 0.5), trim, px, 1.95, z1)); dynBoxes.garage.push({ x0: px - 0.3, z0: z1 - 0.3, x1: px + 0.3, z1: z1 + 0.3, h: 3.9 }); }
@@ -685,6 +809,7 @@
       if (!big && !painted) { rf.rotation.z = 0.02; for (var j = 0; j < 6; j++) g.add(mesh(box(0.9, 0.6, 0.05), std(j % 2 ? 0x1fb8a0 : 0xffd21f, 0.95), x0 + 1 + j * 2.1, 1 + (j % 3) * 0.9, z0 + 0.4, false)); }
       // floor and the bay doors: open for bays you have, shutters for the rest
       var fl = mesh(box(x1 - x0, 0.1, z1 - z0), concrete, cx, 0.05, cz, false); fl.receiveShadow = true; g.add(fl);
+      W.floors = W.floors.filter(function (f) { return f.g !== g; }); floor(g, x1 - x0, z1 - z0, 0.1, cx, cz); g.add(M.skirt([[x0, z0, x1, z1]]));
       for (i = 0; i < slots; i++) {
         var bx = L.BAYS[i].x;
         if (i >= n) { var sh = mesh(box(5.8, 3.8, 0.2), shutterM, bx, 1.95, z1 - 0.1); g.add(sh); dynBoxes.garage.push({ x0: bx - 3, z0: z1 - 0.3, x1: bx + 3, z1: z1 + 0.1, h: 3.9 }); }
@@ -697,7 +822,7 @@
         [-2.6, 2.6].forEach(function (sx) { var po = mesh(box(0.14, 0.8, 0.14), std(0x7a5a3a, 0.9), cx + sx, h + 0.6, z1 + 0.22, false); g.add(po); W.garageTop.parts.push(po); });
       }
       if (theme) dressGarage(g, x0, x1, z1, h, slots);
-      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g); M.solid(g);
+      W.garageTop.parts.forEach(function (o) { o.userData.keep = true; }); M.bake(g, true); M.solid(g);
       return true;
     }
 
@@ -712,7 +837,7 @@
       g.add(mesh(cyl(0.06, 0.06, 2.4, 6), steel, 1.2, 1.2, 0));
       var s = sign('$', '#ffc21f', '#fff', 0.9, 0.9, '900'); s.position.set(1.2, 2.6, 0.02); g.add(s); var s2 = s.clone(); s2.rotation.y = Math.PI; s2.position.z = -0.02; g.add(s2);
       var pad = mesh(cyl(1.4, 1.5, 0.2, 28), new THREE.MeshStandardMaterial({ color: 0xffc21f, emissive: 0xff9a00, emissiveIntensity: 0.4, roughness: 0.4, metalness: 0.3 }), 0, 0.1, L.REGPAD.z - L.REG.z, false);   // (as thick as the pads: a thin one sank into the paint on the lot, which is drawn a little nearer than it is)
-      pad.userData.keep = true; g.add(pad); W.regPad = pad; M.bake(g);
+      pad.userData.keep = true; g.add(pad); W.regPad = pad; g.add(M.skirt([[-1.5, -0.6, 1.5, 0.6]], 0.6)); M.bake(g, true);
     }
     // the Kettle's spot, a dealer's desk is in the showroom, the start arches
     (function () {
@@ -806,24 +931,32 @@
     function ghostOf(g) {
       var gm = new THREE.MeshBasicMaterial({ color: 0x8fe0ff, transparent: true, opacity: 0.18, depthWrite: false });
       // (clone() copies userData through JSON, and a sign's holds its canvas: put it aside, nothing needs it here)
-      var ud = []; g.traverse(function (o) { ud.push([o, o.userData]); o.userData = {}; });
-      var c = g.clone(true); ud.forEach(function (x) { x[0].userData = x[1]; });
+      var ud = []; g.traverse(function (o) { ud.push([o, o.userData]); if (o.userData.blob) o.visible = false; o.userData = {}; });   // (no shade on the ground from a building that is not there)
+      var c = g.clone(true); ud.forEach(function (x) { x[0].userData = x[1]; if (x[1].blob) x[0].visible = true; });
       c.traverse(function (o) { if (o.isMesh || o.isSprite) { o.material = gm; o.renderOrder = 0; o.castShadow = false; o.receiveShadow = false; } });
       return c;
+    }
+    // where a building's walls meet the ground, for the shade along them: one rectangle round all its long walls, or each post and block on its own
+    function footOf(cl, a) {
+      var tall = cl.filter(function (c) { return !c.glass && c.h > 0.8; }), thin = cl.filter(function (c) { return Math.min(c.x1 - c.x0, c.z1 - c.z0) < 0.5 && Math.max(c.x1 - c.x0, c.z1 - c.z0) > 3; });
+      if (thin.length > 1) { tall = tall.filter(function (c) { return thin.indexOf(c) < 0; }); tall = [['x0', 'min'], ['z0', 'min'], ['x1', 'max'], ['z1', 'max']].reduce(function (r, k) { r[k[0]] = Math[k[1]].apply(Math, thin.map(function (c) { return c[k[0]]; })); return r; }, {}); tall = [tall]; }
+      return tall.map(function (c) { return [c.x0 - a[0], c.z0 - a[1], c.x1 - a[0], c.z1 - a[1]]; });
     }
     function buildStruct(id) {
       if (!STRUCT[id] || W.structs[id]) return W.structs[id];
       var g = new THREE.Group(), a = A[id] || [0, 0]; g.position.set(a[0], 0, a[1]);
       var cl = STRUCT[id](g) || [];
-      g.traverse(function (o) { if (o.isMesh && !o.material.transparent) { o.castShadow = true; } });
+      g.traverse(function (o) { if (o.isMesh && !o.material.transparent && !o.userData.fine) o.castShadow = true; });
+      var foot = footOf(cl, a); if (foot.length) g.add(M.skirt(foot));
       // fold the building into a few shapes; roofs that lift off and parts that move stay on their own
-      var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
-      own.forEach(function (o) { g.remove(o); }); M.bake(g); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
+      var own = [W.turntable, W.jet, W.truck, W.washCar, W.fan, W.yacht, W.galLamps].concat(W.brushes || [], W.flags || [], W.roofs, W.cupG || []).filter(function (o) { return o && o.parent === g; });
+      own.forEach(function (o) { g.remove(o); }); M.bake(g, true); own.forEach(function (o) { g.add(o); if (o === W.fan || o === W.yacht) M.bake(o); }); M.solid(g);
       W.structs[id] = { g: g, cl: cl };
       return W.structs[id];
     }
     W.sync = function (core, animate) {
       var changed = buildGarage(core);
+      lot.sync(core);
       D.PADS.concat(D.CUP).forEach(function (p) {
         var st = core.padState(p.id), pad = W.pads[p.id];
         // the building
@@ -922,9 +1055,9 @@
           var c = C[k++ % C.length]; col.push(c[0], c[1], c[2], c[0], c[1], c[2], c[0], c[1], c[2]);
         }
       }
-      [[-72, 38.6, 18, 38.6], [34, 38.6, 72, 38.6], [-72, -48.6, 72, -48.6]].forEach(function (r) {
+      [[-72, 38.6, 15, 38.6], [32.5, 38.6, 72, 38.6], [-72, -48.6, 72, -48.6]].forEach(function (r) {
         for (var x = r[0]; x < r[2] - 1; x += 15) { var x2 = Math.min(r[2], x + 15); string(x, r[1], x2, r[3], 4.4); }
-        for (x = r[0]; x <= r[2]; x += 15) { scen.add(mesh(cyl(0.09, 0.09, 4.6, 6), pole, x, 2.3, r[1])); }
+        for (x = r[0]; x < r[2] + 14; x += 15) { scen.add(mesh(cyl(0.09, 0.09, 4.6, 6), pole, Math.min(x, r[2]), 2.3, r[1])); }
       });
       var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
       root.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
@@ -932,7 +1065,7 @@
       W.balloons = [];
       var bg = new THREE.SphereGeometry(0.55, 14, 10); bg.scale(1, 1.2, 1);
       var strM = new THREE.LineBasicMaterial({ color: 0xffffff });
-      [[19, 40, 0], [20.5, 40.5, 1], [19.8, 41.2, 2], [33, 40, 3], [34.5, 40.6, 4], [33.6, 41.3, 5], [L.REG.x + 2, L.REG.z - 0.8, 1], [L.REG.x + 2.6, L.REG.z - 0.2, 3]].forEach(function (b, i) {
+      [[13.2, 40, 0], [14.7, 40.5, 1], [14, 41.2, 2], [33, 40, 3], [34.5, 40.6, 4], [33.6, 41.3, 5], [L.REG.x + 2, L.REG.z - 0.8, 1], [L.REG.x + 2.6, L.REG.z - 0.2, 3]].forEach(function (b, i) {
         var hgt = 3.4 + (i % 3) * 0.5, gb = new THREE.Group(); gb.position.set(b[0], 0, b[1]); root.add(gb);
         var cc = [0xff3d5e, 0xffd21f, 0x1fc8ff, 0x2fd17a, 0x9a4dff, 0xff7a1a][b[2]];
         var ball = new THREE.Mesh(bg, M.pbr(cc, 0.25, 0.1, { emissive: cc, emissiveIntensity: 0.3 })); ball.position.y = hgt; gb.add(ball);
@@ -1001,13 +1134,21 @@
         if (take(p)) { for (var k = 0; k < 4; k++) { var m = (was + p) / 2; if (free(m) >= want - 1e-6) p = m; else was = m; } out.pitch = p; out.d = free(p); break; }
       }
       // and not in the leaves of a tree: just in front of them (you show through a tree in outline)
-      for (var i = 0; i < crowns.length; i++) {
-        var q = crowns[i], cx = tx + Math.sin(yaw) * Math.cos(out.pitch) * out.d - q[0], cy = ty + Math.sin(out.pitch) * out.d - q[1], cz = tz + Math.cos(yaw) * Math.cos(out.pitch) * out.d - q[2];
-        if (cx * cx + cy * cy + cz * cz >= q[3] * q[3]) continue;
-        var ux = Math.sin(yaw) * Math.cos(out.pitch), uy = Math.sin(out.pitch), uz = Math.cos(yaw) * Math.cos(out.pitch), h = -(cx * ux + cy * uy + cz * uz), dd = cx * cx + cy * cy + cz * cz - h * h, back = Math.sqrt(q[3] * q[3] - dd) - h;
-        if (out.d - back > 2.2) out.d -= back;
+      // nor so close behind one that leaves fill the picture
+      var ux = Math.sin(yaw) * Math.cos(out.pitch), uy = Math.sin(out.pitch), uz = Math.cos(yaw) * Math.cos(out.pitch), hit = [];
+      function crown(q) {
+        var cx = q[0] - tx, cy = q[1] - ty, cz = q[2] - tz, m = cx * ux + cy * uy + cz * uz, k = q[3] * q[3] - (cx * cx + cy * cy + cz * cz - m * m);
+        if (k > 0) { k = Math.sqrt(k); hit.push([m - k, m + k]); }
       }
+      W.leaves().forEach(function (q) { if (Math.abs(q[0] - tx) + Math.abs(q[2] - tz) < d * 1.5 + 6) crown(q); });
+      hit.sort(function (a, b) { return b[0] - a[0]; }).forEach(function (h) { if (h[0] > 2.2 && out.d > h[0] && out.d < h[1] + LEAF) out.d = h[0]; });
       return out;
+    };
+    var potV = new THREE.Vector3(), LEAF = 1.6, leafN = -1, leafL = [];
+    W.leaves = function () {   // every tree's round top; looked up again when a building with trees comes or goes, and once more when it has sprung up
+      var on = pots.filter(inScene); if (on.length === leafN) return leafL;
+      leafN = on.length; leafL = crowns.concat(on.map(function (t) { var k = t.userData.k; t.getWorldPosition(potV); return [potV.x, potV.y + 3.2 * k, potV.z, 1.8 * k + 0.3]; }));
+      return leafL;
     };
     var TOP = 1.5;   // almost straight down
     /* Where a car you call (Cars menu, Drive) stands: the nearest spot to x, z, on a road or the lot if there is one, that is clear from
@@ -1138,11 +1279,12 @@
         var e = k <= 0 ? 0.001 : k >= 1 ? 1 : 1 - Math.pow(2, -9 * k) * Math.cos(k * Math.PI * 3.2);
         a.g.scale.set(Math.max(0.001, 0.4 + 0.6 * e), Math.max(0.001, e), Math.max(0.001, 0.4 + 0.6 * e));
         if (k > 0 && !a.burst) { a.burst = true; var b = new THREE.Box3().setFromObject(a.g), c = b.getCenter(new THREE.Vector3()), wdt = Math.min(14, Math.max(3, b.max.x - b.min.x)); W.puff(c.x, 0.5, c.z, 24, 0xffffff, wdt); W.confetti(c.x, 2, c.z, lo ? 50 : 110, wdt); W.sparkle(c.x, 2, c.z, 30, null, 1.6); }
+        if (k >= 1) leafN = -1;   // its trees stand where they stay now (W.leaves)
         return k < 1;
       });
       spark.forEach(function (p) { if (p.t >= p.life) return; p.t += dt; var k = p.t / p.life; p.vy -= p.g * dt; p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += p.vz * dt; p.s.scale.setScalar(p.sz * (1 - k * 0.6)); p.s.material.opacity = 1 - k * k; if (k >= 1) p.s.visible = false; });
       flakes.forEach(function (f) { if (f.t >= f.life) return; f.t += dt; var k = f.t / f.life; f.vy = Math.max(-2.2, f.vy - 14 * dt); f.vx *= 1 - dt * 1.5; f.vz *= 1 - dt * 1.5; f.m.position.x += f.vx * dt + Math.sin(f.t * 6 + f.rx) * dt; f.m.position.y = Math.max(0.05, f.m.position.y + f.vy * dt); f.m.position.z += f.vz * dt; f.m.rotation.x += f.rx * dt; f.m.rotation.z += f.rz * dt; if (k >= 1) f.m.visible = false; });
-      W.balloons.forEach(function (b) { b.g.position.y = Math.sin(t * 1.3 + b.ph) * 0.18; b.g.rotation.z = Math.sin(t * 0.9 + b.ph) * 0.06; });
+      W.balloons.forEach(function (b) { b.g.position.y = Math.sin(t * 1.3 + b.ph) * 0.18; b.g.rotation.z = Math.sin(t * 0.9 + b.ph) * 0.06; b.g.visible = !camPos || Math.hypot(b.g.position.x - camPos.x, b.g.position.z - camPos.z) > 3.2; });   // (gone while the camera is right at it: one filled the whole view)
       if (giftG.visible) { var gt2 = giftG.userData.t = (giftG.userData.t || 0) + dt, pop = Math.min(1, gt2 / 0.35); giftG.userData.box.position.y = 0.25 + Math.abs(Math.sin(t * 3)) * 0.35; giftG.userData.box.rotation.y = t * 1.6; giftG.userData.box.scale.setScalar(pop * (1 + Math.sin(t * 6) * 0.04)); giftG.userData.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.12); }
       // the register: coins pile up, and a tag shows what is waiting
       var till = core.S.till, nCoins = till > 0 ? Math.min(coinStacks.length, 2 + Math.floor(Math.log(1 + till) * 1.6)) : 0;
@@ -1202,7 +1344,8 @@
         if (!!n !== !!W.barnN) { dynBoxes.barn = n ? [{ x0: bx + 6.4, z0: bz + 3.8, x1: bx + 7.6, z1: bz + 7.3, h: 2 }] : []; rebuildColliders(); } W.barnN = n;
       };
     })();
-    M.bake(scen);
+    scen.add(M.skirt(boxes.filter(function (b) { return b.h > 1.6 && b.x1 - b.x0 < 40; }).map(function (b) { return [b.x0 + 0.3, b.z0 + 0.3, b.x1 - 0.3, b.z1 - 0.3]; }), 1.3));   // the houses, the barn, the stands
+    M.bake(scen, true);
     rebuildColliders();
     return W;
   };

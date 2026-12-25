@@ -54,3 +54,527 @@ Penske
 Megabus
 Coach USA
 Schwan's
+
+[add]
+American Airlines
+United Airlines
+Alaska Airlines
+JetBlue
+Frontier Airlines
+Allegiant Air
+Sun Country Airlines
+Hawaiian Airlines
+Breeze Airways
+Avelo Airlines
+SkyWest
+Republic Airways
+Envoy Air
+Endeavor Air
+Air Canada
+WestJet
+Porter Airlines
+Flair Airlines
+Air Transat
+Aeromexico
+Volaris
+VivaAerobus
+Copa Airlines
+Avianca
+LATAM
+Gol
+Azul
+Aerolineas Argentinas
+JetSMART
+Sky Airline
+British Airways
+Virgin Atlantic
+easyJet
+Ryanair
+Jet2
+TUI Airways
+Wizz Air
+Lufthansa
+Eurowings
+Condor
+Air France
+KLM
+Transavia
+Iberia
+Vueling
+Air Europa
+Volotea
+ITA Airways
+Alitalia
+Swiss International Air Lines
+Austrian Airlines
+Brussels Airlines
+SAS Scandinavian Airlines
+Norwegian Air
+Finnair
+Icelandair
+Aer Lingus
+TAP Air Portugal
+LOT Polish Airlines
+Aegean Airlines
+Turkish Airlines
+Pegasus Airlines
+Emirates
+Qatar Airways
+Etihad Airways
+flydubai
+Air Arabia
+Saudia
+flynas
+Oman Air
+Gulf Air
+Kuwait Airways
+Royal Jordanian
+Middle East Airlines
+El Al
+EgyptAir
+Ethiopian Airlines
+Kenya Airways
+South African Airways
+Royal Air Maroc
+RwandAir
+Air India
+IndiGo
+SpiceJet
+Vistara
+Akasa Air
+Singapore Airlines
+Cathay Pacific
+Air China
+China Eastern
+China Southern
+Hainan Airlines
+Japan Airlines
+All Nippon Airways|ANA
+Peach Aviation
+Korean Air
+Asiana Airlines
+Jeju Air
+Thai Airways
+AirAsia
+Malaysia Airlines
+Garuda Indonesia
+Lion Air
+Philippine Airlines
+Cebu Pacific
+Vietnam Airlines
+VietJet Air
+Qantas
+Jetstar
+Virgin Australia
+Air New Zealand
+Fiji Airways
+Aeroflot
+S7 Airlines
+Air Serbia
+Croatia Airlines
+airBaltic
+Uzbekistan Airways
+Air Astana
+Pakistan International Airlines
+Biman Bangladesh Airlines
+SriLankan Airlines
+EVA Air
+China Airlines
+Starlux Airlines
+Air Tahiti Nui
+Air Mauritius
+Pan Am
+TWA
+Eastern Air Lines
+Continental Airlines
+Northwest Airlines
+US Airways
+Virgin America
+AirTran Airways
+Eurostar
+Deutsche Bahn
+SNCF
+Trenitalia
+Italo
+Renfe
+SBB
+OBB
+NS Dutch Railways
+VIA Rail
+Japan Railways|JR
+JR East
+Korail
+Indian Railways
+Metro-North
+Long Island Rail Road|LIRR
+NJ Transit
+SEPTA
+MBTA
+Caltrain
+Metrolink
+MARTA
+BART
+CTA
+MTA
+Transport for London|TfL
+Avanti West Coast
+LNER
+Great Western Railway
+ScotRail
+Irish Rail
+Rocky Mountaineer
+Venice Simplon-Orient-Express
+Alaska Railroad
+Norwegian Cruise Line
+Princess Cruises
+Celebrity Cruises
+Disney Cruise Line
+Holland America Line
+MSC Cruises
+Cunard
+Viking Cruises
+Virgin Voyages
+Hurtigruten
+Stena Line
+P&O Ferries
+Brittany Ferries
+DFDS
+Washington State Ferries
+Staten Island Ferry
+BC Ferries
+Marine Atlantic
+Tallink
+Viking Line
+Irish Ferries
+Red Funnel
+Wightlink
+CalMac Ferries
+Steamship Authority
+Cape May-Lewes Ferry
+Alaska Marine Highway
+Star Ferry
+Addison Lee
+Free Now
+Heetch
+inDrive
+Rapido
+Meru Cabs
+Pathao
+99 app
+Beat
+Taxify
+Hailo
+Wheely
+GoCatch
+13cabs
+BluSmart
+Xanh SM
+Maxim
+Empower
+Arro
+Flywheel
+Sidecar
+Groome Transportation
+Carey limousine
+Talabat
+Jahez
+HungerStation
+Foodora
+Lieferando
+Thuisbezorgd
+Takeaway.com
+Delivery Hero
+PedidosYa
+DiDi Food
+GrabFood
+GoFood
+Baemin
+Coupang Eats
+Coupang
+Yogiyo
+Demae-can
+Blinkit
+Zepto
+BigBasket
+Dunzo
+Ocado
+Kroger
+Costco
+Whole Foods
+Safeway
+Tesco
+Sainsbury's
+Asda
+Waitrose
+Coles
+Woolworths
+Best Buy
+IKEA
+Wayfair
+Wingstop
+Insomnia Cookies
+Crumbl Cookies
+Donatos Pizza
+Pizza Pizza
+Telepizza
+Mountain Mike's Pizza
+Godfather's Pizza
+Rosati's Pizza
+Swiss Post
+Austrian Post
+Poste Italiane
+bpost
+PostNord
+Posti
+Posten Norge
+An Post
+CTT Correios de Portugal
+Poczta Polska
+Correios
+Correo Argentino
+Correos de Mexico
+Estafeta
+Korea Post
+China Post
+Pos Malaysia
+Pos Indonesia
+Thailand Post
+Singapore Post
+Hongkong Post
+NZ Post
+Emirates Post
+Israel Post
+Russian Post
+Ukrposhta
+Nova Poshta
+Evri
+InPost
+Packeta
+Colissimo
+Chronopost
+Mondial Relay
+CollectPlus
+APC Overnight
+CitySprint
+Gophr
+Stuart
+Veho
+Spee-Dee Delivery
+Lone Star Overnight|LSO
+Better Trucks
+AxleHire
+UniUni
+CDL Last Mile
+Canpar
+Loomis Express
+Intelcom
+Dragonfly Express
+StarTrack
+Toll Group
+CouriersPlease
+Sendle
+Fastway Couriers|Aramex Couriers
+J&T Express
+Ninja Van
+Kerry Express
+Flash Express
+Lalamove
+GoGoVan
+Shopee Express
+LBC Express
+JNE Express
+SiCepat
+Pos Laju
+ZTO Express
+YTO Express
+STO Express
+Yunda Express
+JD Logistics
+Best Express
+Ecom Express
+Xpressbees
+DTDC
+Shadowfax
+Gati
+Seino Transportation
+CJ Logistics
+Hanjin
+Jumia
+Sendy
+Mercado Envios
+Loggi
+Servientrega
+Coordinadora
+Chilexpress
+Starken
+Andreani
+OCA
+Olva Courier
+SMSA Express
+Ocean Network Express|ONE
+Yang Ming
+HMM
+ZIM
+Wan Hai Lines
+Kuehne+Nagel
+DB Schenker
+DSV
+Expeditors
+C.H. Robinson
+Nippon Express
+CEVA Logistics
+Geodis
+Flexport
+TForce Freight
+Southeastern Freight Lines
+AAA Cooper
+Central Transport
+Pitt Ohio
+Reddaway
+Ward Trucking
+Dayton Freight
+Forward Air
+Hub Group
+Marten Transport
+US Xpress
+Stevens Transport
+Hirschbach
+Western Express
+Dart Transit
+Melton Truck Lines
+Maverick Transportation
+PAM Transport
+Daseke
+Celadon
+Canadian National|CN Rail
+Canadian Pacific Kansas City|CPKC
+Kansas City Southern
+Florida East Coast Railway
+Polar Air Cargo
+ABX Air
+Western Global Airlines
+Cargojet
+Wheels Up
+VistaJet
+Flexjet
+XO
+Surf Air
+Bekins
+Wheaton
+Graebel
+Arpin
+Gentle Giant Moving
+U-Pack
+Zippy Shell
+Bellhop
+Pickfords
+Tier
+Voi
+Dott
+Veo
+Yulu
+Hellobike
+Nextbike
+Donkey Republic
+Bixi
+Ecobici
+Indego
+Bay Wheels
+Biketown
+Nice Ride
+Communauto
+Evo Car Share
+Modo
+Free2Move
+GoGet
+Flinkster
+Cambio
+Greenwheels
+Zity
+Ubeeqo
+Co-wheels
+Academy Bus
+Vamoose Bus
+OurBus
+Stagecoach
+Arriva
+FirstGroup|First Bus
+Go-Ahead
+Transdev
+Keolis
+Scottish Citylink
+Bus Eireann
+Dublin Bus
+Translink
+Lothian Buses
+ALSA
+ADO
+ETN Turistar
+Primera Plus
+Cruz del Sur
+Turbus
+Andesmar
+Ecolines
+Lux Express
+RegioJet
+Leo Express
+PKP Intercity
+Greyhound Australia
+Intercape
+Translux
+Baz Bus
+InterCity NZ
+Manna Drone Delivery
+Flytrex
+Serve Robotics
+Kiwibot
+Matternet
+Uber Freight
+Convoy
+Amazon Air
+Amazon Flex
+FedEx Ground
+FedEx Freight
+UPS Freight
+DHL Express
+Snapp
+Yassir
+Swvl
+Capital Metro
+King County Metro
+WMATA
+LA Metro
+RTD Denver
+TriMet
+Muni
+Sound Transit
+TTC
+STM
+OC Transpo
+GO Transit
+TransLink Vancouver
+Luxair
+Air Malta
+Tarom
+Bulgaria Air
+Ukraine International Airlines
+Azerbaijan Airlines
+Georgian Airways
+Air Algerie
+Tunisair
+Air Botswana
+Air Zimbabwe
+Air Tanzania
+Uganda Airlines
+Air Peace
+Arik Air
+Air Senegal
+Air Namibia
+Air Seychelles
+Royal Brunei Airlines
+Bangkok Airways
+Nok Air
+Thai Lion Air
+Batik Air
+Citilink
+Scoot Airlines

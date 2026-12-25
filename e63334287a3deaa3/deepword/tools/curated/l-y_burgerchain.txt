@@ -1,5 +1,5 @@
 list: y_burgerchain
-# Name a place famous for burgers or fried chicken
+# Name a restaurant known for burgers or fried chicken
 
 [said]
 mcdonald's
@@ -35,6 +35,29 @@ checkers
 a&w
 krystal
 --- 30
+nando's
+johnny rockets
+fuddruckers
+krusty krab
+freddy's
+bob's burgers
+chili's
+applebee's
+arby's
+bonchon
+Roscoe's House of Chicken and Waffles
+Hard Rock Cafe
+tgi fridays
+Publix
+royal farms
+habit burger
+jack's
+umami burger
+Dick's Drive In
+Hungry Jack's
+big boy
+good burger
+slim chickens
 
 [gem]
 braum's
@@ -45,3 +68,490 @@ jollibee
 lee's
 fatburger
 swensons
+
+[add]
+Rinderwahn
+Big Brother Burger
+Bun Meat Bun
+Holy Burger
+Holy Cow Switzerland|holy cow
+Burgermeester
+Lombardo
+Manhattn's
+Fat Phill's
+Burgerlijk
+Febo
+Kwalitaria
+Thunderbird Fried Chicken
+Wingmans
+Mac and Wild
+Bread Meats Bread
+Burger Meats Bun
+Ox Burger
+Ed's Easy Diner|eds easy diner
+Sibylla
+Frasses
+Flippin Burgers
+Bioburger
+Burger Fermier
+Ellis Gourmet Burger
+Burger Ranch Spain
+La Pepita Burger
+New York Burger Madrid
+Le Ruisseau
+Dumbo Paris
+Red Dog Saloon
+Wingers
+Chick'n
+Bob's Giant Burgers
+25 Degrees
+Rainbow Drive In
+Cheeseburger Waikiki
+Big Island Burger
+Square Burger
+Yeah Burger
+The Vortex
+Bocado Burger
+Grindhouse Killer Burgers
+Flip Burger|flip burger boutique
+Skyway Drive In
+Telway Hamburgers
+Bates Hamburgers
+Brown Bag Burgers
+Cozy Inn
+Miller's Bar
+Hunter House Hamburgers
+Holsten's
+Small Cheval
+Edzo's
+Redhot Ranch
+Top Notch Beefburgers
+Workingman's Friend
+Mickey's Diner
+Stub and Herbs
+Red Cow
+Burger Dive
+Carl's Drive In
+O'Connell's Pub
+Hodak's
+Sparky's
+Monroe's
+Caliburger|cali burger
+Plan Check
+Belcampo
+The Golden State
+Lucky Boy
+Burgers Never Say Die
+Love Hour
+Goldburger
+Joe's Cable Car
+Roam Artisan Burgers
+Red Mill Totem House
+Lil Woody's
+Two Bits
+Slim's Last Chance
+Arctic Circle|arctic circle restaurants
+Iceberg Drive Inn
+Hires Big H
+Spangles
+NuWay Cafe|nu way
+Bellaire Broiler Burger
+Stanton's City Bites
+Hubcap Grill
+Pappas Burger
+Keller's Drive In
+Maple and Motor
+Bobbie's Dairy Dip
+Bolton's Spicy Chicken|boltons spicy chicken and fish
+Jack Pirtle's Chicken|jack pirtles
+Chirping Chicken
+Daddy's Chicken Shack
+Brozers
+Golden Brown
+Munch's Burger Shack
+Baker Bounce
+Sasa Burger
+Mr Hero
+Hamburger Inn|hamburger inn diner
+Kahala Burger
+Del Taco|deltaco|del tacos
+Eat'n Park
+Le Burger Joint|burger joint new york|burger joint
+JG Melon
+Corner Bistro
+Peter Luger
+Minetta Tavern
+Au Cheval
+Kuma's Corner
+Billy Goat Tavern
+Miller's Pub
+Matt's Bar
+Kronnerburger
+Father's Office
+Apple Pan
+Pie 'n Burger
+Cassell's|cassells hamburgers
+Irv's Burgers
+Hinano Cafe
+Bill's Burgers|bills hamburgers
+Hodad's
+Rocky's Crown Pub
+Ruby's Diner
+Holeman and Finch
+Ann's Snack Bar
+Buckhorn Tavern
+Santa Fe Bite|bobcat bite
+Owl Bar|owl bar and cafe
+Dyer's Burgers
+Kincaid's|kincaids hamburgers
+Hut's Hamburgers
+Christian's Tailgate
+Lankford Grocery
+Becks Prime
+Twisted Root
+Kenny's Burger Joint
+Rodeo Goat
+Mighty Fine Burgers
+Casino El Camino
+Dirty Martin's
+Top Notch
+Burgatory
+Burger Republic
+Burger Up
+Gabby's Burgers
+Rotier's
+R.F. O'Sullivan's|r f osullivans
+Five Napkin Burger
+Paul's Da Burger Joint
+Prime Burger
+Raoul's
+Gotham Burger
+Superiority Burger
+Harlem Shake
+Hamburger America
+Ray's Hell Burger
+Good Stuff Eatery
+Duke's Grocery
+Kooper's Tavern
+Abbey Burger Bistro
+Ruby Tuesday|ruby tuesdays
+Applebee's|applebees restaurant|apple bees
+TGI Fridays|tgi fridays|fridays
+Chili's|chillis|chilis grill|chilies|chili
+Twin Peaks
+Dog Haus
+Dick's Drive In|dicks drive in
+Kidd Valley
+Killer Burger
+Stanich's
+Bun Boy|bun boy restaurant
+Juicy Lucy
+5-8 Club|5 8 club
+Blue Door Pub
+Kroll's|krolls west
+Burger Den
+Holsteins
+Bachi Burger
+Gordon Ramsay Burger
+Stripburger
+Fukuburger
+Kua Aina
+Super Duper Burgers|super duper
+Gott's Roadside
+Mr Charlie's
+Grill'd|grilld|grild
+Lord of the Fries
+Huxtaburger
+8bit Burgers
+Royal Stacks
+Mary's Burgers
+Bar Luca
+Burger Project
+Down N' Out
+Easey's
+Oporto
+Velvet Burger
+Patty and Bun
+MEATliquor|meat liquor
+Dirty Burger
+Black Bear Burger
+Burger and Beyond
+Haché
+Lucky Chip
+Mother Flipper
+Almost Famous
+Absurd Bird
+Chick 'n' Sours|chick n sours
+Butchies
+Mother Clucker
+Coqfighter
+Morley's|morleys|morleys chicken
+Perfect Fried Chicken|pfc
+Favourite Chicken
+Hollywood Fried Chicken
+Tennessee Fried Chicken
+Bluebird Hot Chicken
+400 Degrees Hot Chicken
+Party Fowl
+Pepperfire
+Willie Mae's Scotch House|willie maes|willie mae s
+Dooky Chase
+Mama Dip's
+Mary Mac's Tea Room
+Busy Bee Cafe
+Paschal's
+Arnold's Country Kitchen
+Sweetie Pie's
+Stroud's
+Charles' Country Pan Fried Chicken
+Mrs Wilkes Dining Room
+Price's Chicken Coop
+Martha Lou's Kitchen
+Bertha's Kitchen
+Grandy's
+Chick fil A Dwarf House|dwarf house
+Truett's Grill
+Colonel Sanders' Cafe|sanders cafe
+Chicken Kitchen
+Pollo Granjero
+Pollo Brujo
+Super Pollo
+Kokorikó
+Barcelos
+Steers
+Spur
+Hungry Lion
+Mr Biggs
+Al Baik|albaik
+Kudu
+Herfy
+Broasted Express
+Burgerizzr
+Max's Restaurant
+Andok's
+Goobne
+Kkanbu Chicken
+Mom's Touch
+First Kitchen
+Becker's
+Karayama
+Ji Guang
+Dicos
+Wallace|huashi
+Marrybrown
+Ayamas
+Richeese Factory
+D'Besto
+Sabana
+Hisana
+Ayam Goreng Fatmawati
+Ayam Goreng Suharti
+Ayam Penyet Ria
+Wat-A-Burger|wat a burger
+Biggies Burger
+Al Farooj
+Roadster Diner
+Salt|salt burger
+Black Bar n Burger
+Vitrina
+Phil's Burger
+Brödernas|brodernas
+Friends and Brgrs
+Goiko|goiko grill
+Bacoa
+Tommy Mel's
+Foster's Hollywood
+Quick
+Big Fernand
+Blend
+Paris New York
+Le Camion qui Fume
+Burger Lab
+Peter Pane
+Hans im Glück|hans im gluck
+Jim Block
+Burgermeister
+Big Kahuna Burger|big kahuna
+Paunch Burger
+Krusty Burger|krusty burgers
+Gino's Giant
+Sandy's
+Carrol's
+Wetson's
+Red Barn
+Little Tavern
+Royal Castle
+White Manna|white mana
+Hamburger Stand
+Town Topic
+Publix|publix chicken|publix fried chicken|publix deli
+Louisiana Famous Fried Chicken|louisiana fried chicken
+Starbird|starbird chicken
+Mary Brown's|mary browns|mary browns chicken
+Harvey's|harveys|harveys burgers
+White Spot|triple o s|triple os|triple o
+Hard Rock Cafe|hard rock|the hard rock cafe
+Shoney's|shoneys
+Friendly's|friendlys
+JCW's|jcws|jcws burgers
+Ed Debevic's|ed debevics
+Portillo's|portillos
+McDowell's|mcdowells
+Plan B Burger Bar|plan b|plan b burger
+Chum Bucket|the chum bucket
+Mondo Burger
+Pop's Diner|pops|pops chocklit shoppe|pop s
+Pal's|pals|pals sudden service
+Tastee Freez|tastee freeze|tasty freeze|tastee freeze burgers
+Stewart's|stewarts drive in|stewarts root beer
+Ollie's Trolley|ollies trolley
+Cluckin' Bell|cluckin bell
+Slater's 50/50|slaters 50 50|slaters
+Ford's Garage|fords garage
+Zinburger
+sonic|sonic drive in|sonics|sonic burger|sonik
+krystal|crystal|krystal burger|krystals|kristal|crystals|krystal s|crystal burger
+checkers|checkers drive in|rallys hamburgers|checkers burgers|checker s|chekers
+Byron Hamburgers|byron burger
+good times|good times burgers|good times burgers and frozen custard
+pelicana|pelicana chicken
+freddy's|freddys frozen custard and steakburgers|freddys llc|freddys frozen custard|freddys steakburgers|freddys custard|freddie s|freddies
+milo's|milos hamburgers
+lee's|lees famous recipe chicken|famous recipe|lees chicken|lee s chicken|lees fried chicken
+brown's chicken|browns chicken and pasta|browns|brown s fried chicken
+hattie b's|hattie bs hot chicken
+prince's|princes hot chicken shack
+gus's|guss world famous fried chicken|gus fried chicken|gus|gus s chicken|gus world famous fried chicken
+mrs. winner's|mrs winners chicken and biscuits|mrs winners chicken
+chester's|chesters international|chesters grill chicken|chesters grill
+kennedy fried chicken|kennedy chicken
+hurricane grill|hurricane grill and wings
+habit burger|habit burger and grill|habit burger grill|habbit burger
+islands|islands fine burgers and drinks|islands restaurant
+kopp's|kopps frozen custard
+solly's|sollys grille
+hopdoddy|hopdoddy burger bar
+swensons|swensons drive in
+Bobby's Burgers|bobby flay burger palace
+Max Hamburgers|max burgers
+Nene Chicken|nene
+Mexicana Chicken|mexicana
+pdq|pdq chicken
+bonchon|bonchon chicken
+bb.q chicken|bbq olive chicken|olive chicken
+dom dom hamburger|dom dom
+White Tower Hamburgers|white tower
+Henry's Hamburgers|henrys
+Kewpee|kewpee hamburgers
+Red Mill Burgers|red mill
+Meatheads Burgers & Fries|meatheads
+Babe's Chicken Dinner House|babes chicken
+Mel's Drive-In|mels diner
+Honest Burgers|honest
+five guys|five guys burgers|five guy|5 guy|five guys burger|five guys burgers and fries restaurant|5guys
+Minnie Pearl's Chicken|minnie pearls
+Teddy's Bigger Burgers|teddys burgers
+Five Star Chicken|five star chicken thailand
+Pickl|pickl dubai
+No Brand Burger|no brand
+mcdonald's|mickey d s|mickey ds|mickeyds|mickey dees|mc donald s|micky ds|macdonald s|mcdonalds restaurant|mcd|mcds|mcdonolds|mcdonlads|mcdonals|mickey d|golden arches|macdonald
+burger king|bk|b k|burger kings|berger king|burgar king|buger king
+wendy's|wendys hamburgers|wendies|windys|wendys burgers|wendey s
+kfc|kentucky|kentuky fried chicken|kentucky fry chicken|kentucy fried chicken|k f c|kentucky friend chicken|kfs
+popeyes|popeyes chicken|popeye|popeys|popeyes louisiana chicken|popeye s chicken|popeyes fried chicken|popyes|pop eyes|pop eye s
+chick-fil-a|chickfila|chic fil a|chik fil a|chick filet|chick fillet|chick fil lay|chickfilla|chick fil|chik fila|chick filla|chickfilet|cfa|chic filet
+in-n-out|in and out burgers|in an out|in n out burgers|inandout|in out burger|n out burger|in n outs
+raising cane's|raisin canes|cane s chicken|canes chicken|raising cains|raisen canes|cane chicken|rasing canes|rising canes|caines|cane s|rasing cane s
+shake shack|shack shake|shake shak|shakeshake|shake shacks
+whataburger|wataburger|watta burger|whata burger|water burger|what a burgers|waterburger
+wingstop|wingstops|wingstop wings
+zaxby's|zaxbees|zaxbies|zaxbys chicken|zacksbys|zaxbeys|zaxbeys chicken
+buffalo wild wings|bww|b wild wings|buffalo wings|buffalo wild wing|bdub|wild wings|b dub s|buffalo wild
+culver's|culvers burgers|culvers butterburgers|culver s butterburgers|culbers
+jack in the box|jack n the box|jackinthebox|jack in a box|jack and the box
+carl's jr|carls junior|carl s junior|carl jr|carls j r|karls jr|carls
+hardee's|hardys|hardies|hardeys|hardy s
+bojangles|bo jangles|bojangle|bojangles chicken|bo jangle s
+dairy queen|dq|dq grill and chill|diary queen|dairyqueen|dairy queens|d q
+white castle|whitecastles|white castles
+smashburger|smash burgers|smashburgers|smashed burger
+church's|church chicken|churches|churches chicken|church s fried chicken|churchs fried chicken
+steak 'n shake|steak n shakes|steak shake|steakn shake|steak and shakes
+red robin|red robins|red robbin|red robin burgers
+dave's hot chicken|dave s|daves|daves chicken|dave hot chicken|dave s chicken
+a&w|a w|a and w root beer|aw|a and w burgers|anw
+slim chickens|slims|slim chicken
+Roscoe's House of Chicken and Waffles|roscoes|roscoe s|roscoes chicken and waffles|roscoe s chicken and waffles|roscoes chicken
+Ezell's Chicken|ezells|ezell s|ezells famous chicken|ezell s fried chicken
+el pollo loco|el pollo
+Griff's Hamburgers|griffs|griff s
+Nation's Giant Hamburgers|nations|nation s|nations burgers
+wayback|jakes wayback burgers|jake s wayback burgers|way back burgers|wayback burger
+big boy|frischs big boy|frisch s big boy|bobs big boy burgers|bob s big boy
+jollibee|jollybee|jolibee|jollibees|jolly bee
+johnny rockets|johnny rocket|johnny rockets burgers|jonny rockets
+fuddruckers|fudruckers|fud ruckers|fuddrucker
+fatburger|fat burger|fatburgers
+nando's|nandos chicken|nando s peri peri
+bob's burgers|bob burgers|bobs burger
+krusty krab|crusty crab|krusty crab|crusty krab
+los pollos hermanos|pollos hermanos|los pollos
+arby's|arbies|arby s roast beef
+kyochon|kyo chon
+royal farms|royal farms chicken
+louis' lunch|louis lunch burger|louie s lunch|louies lunch
+Cheeburger Cheeburger|cheeseburger cheeseburger
+Burger 21|burger twenty one
+drive-in|drive in restaurant|drive in burger place
+
+[drop]
+bb.q chicken|bbq
+fried chicken restaurant
+carhop
+burger king israel
+joes crab shack
+bahama breeze
+shanes rib shack
+ma yu chings bucket chicken house
+tian tian hainanese chicken rice
+chicken rice shop
+mang inasal
+inasal chicken bacolod
+shawarma shack
+zankou chicken
+al tazaj
+boston market
+boston chicken
+kenny rogers roasters
+cluckers wood roasted chicken
+yayas flame broiled chicken
+galitos
+pardos chicken
+chicken salad chick
+cozy dog drive in
+scores
+sonic drive in
+crystal
+byron burger
+good times burgers
+good times burgers and frozen custard
+pelicana chicken
+freddys frozen custard and steakburgers
+milos hamburgers
+lees famous recipe chicken
+browns chicken and pasta
+hattie bs hot chicken
+princes hot chicken shack
+mrs winners chicken and biscuits
+mrs winners chicken
+chesters international
+chesters grill chicken
+kennedy chicken
+hurricane grill and wings
+habit burger and grill
+islands fine burgers and drinks
+arctic circle restaurants
+pdq chicken
+cassells hamburgers
+kincaids hamburgers
+flip burger boutique

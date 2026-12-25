@@ -26,12 +26,6 @@ cote d'ivoire
 # starts with C or D is its long formal name, which would be shown instead).
 ceylon
 
-[lure]
-# Djibouti is the list's own lure: the "clever" D pays 30 here.
-
-[deep]
-# Nothing to write: Curacao and the Cook Islands are deep because no said line names them.
-
 [gem]
 # Three African countries a class does not reach (islands in the Indian Ocean, islands in the Atlantic, and the
 # one in the very middle), and the Caribbean island that is not the Dominican Republic.
@@ -40,6 +34,9 @@ cape verde
 central african republic
 dominica
 
-[add]
-
 [drop]
+kenya
+singapore
+kazakhstan
+kuwait
+senegal

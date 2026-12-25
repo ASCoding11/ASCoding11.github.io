@@ -45,3 +45,770 @@ ranunculus
 witch hazel
 California poppy
 anthurium
+
+
+[add]
+Red rose
+Tiger lily
+Red tulip
+Yellow tulip
+Orange tulip
+Red poppy
+Corn poppy|field poppy
+Remembrance poppy
+Yellow daisy
+Red carnation
+Red hibiscus
+Yellow hibiscus
+Orange hibiscus
+Red geranium
+Zonal geranium|pelargonium
+Red begonia
+Yellow dahlia
+Orange dahlia
+Red amaryllis
+Red anemone
+Poppy anemone
+Red ranunculus
+Persian buttercup
+Red camellia
+Red azalea
+Red peony
+Yellow peony
+Itoh peony
+Tree peony
+Red chrysanthemum
+Yellow chrysanthemum
+Mum|garden mum
+Red gerbera
+Orange gerbera
+Red gladiolus
+Red salvia|scarlet sage
+Mexican sunflower|tithonia
+Red hot poker|kniphofia
+Crimson clover
+Scarlet runner
+Scarlet gilia
+Scarlet monkeyflower
+Monkeyflower
+Yellow monkeyflower
+Firecracker plant
+Firebush
+Firespike
+Flame vine
+Flame lily|gloriosa lily
+Gloriosa
+Flame of the forest
+Flamboyant|royal poinciana
+Coral tree
+Coral bells
+Coral honeysuckle
+Coral vine
+African tulip tree
+Golden shower tree
+Laburnum|golden chain tree
+Golden trumpet
+Allamanda
+Yellow trumpet bush|yellow elder
+Esperanza
+Yellow oleander
+Red oleander
+Mandevilla
+Red mandevilla
+Bleeding heart vine
+Clivia
+Bush lily
+Crown of thorns
+Jatropha
+Pagoda flower
+Pentas
+Red pentas
+Jungle geranium
+Shrimp plant
+Golden shrimp plant|lollipop plant
+Lobster claw
+Parrot flower
+Hot lips
+Torch ginger
+Red ginger
+Ginger lily
+Kahili ginger
+Ohia lehua
+Lehua
+Pohutukawa
+Rata
+Kowhai
+Waratah
+Kangaroo paw
+Grevillea
+Banksia
+Wattle|golden wattle
+Mimosa
+Silver wattle
+Sturt's desert pea
+Flame pea
+Bush pea
+Running postman
+Red pea
+Christmas bush
+Christmas bell
+Billy buttons
+Paper daisy
+Everlasting daisy
+Yellow buttons
+Strelitzia
+Crane flower
+Pincushion protea
+Leucospermum
+Leucadendron
+Oncidium|dancing lady orchid
+Yellow lady's slipper
+Masdevallia
+Fire star orchid
+Red orchid
+Yellow orchid
+Orange orchid
+Aloe flower
+Aloe vera flower
+Red aloe
+Echeveria flower
+Ice plant
+Stonecrop
+Golden stonecrop
+Biting stonecrop
+Purslane
+Moss rose
+Cactus flower
+Barrel cactus flower
+Claret cup cactus
+Ocotillo
+Desert globemallow|globe mallow
+Desert sunflower
+Brittlebush
+Desert gold
+Goldfields
+Tidy tips
+Fiddleneck
+Coreopsis lanceolata
+Lanceleaf coreopsis
+Tickseed
+Threadleaf coreopsis
+Blanket flower
+Indian blanket
+Firewheel
+Mexican hat
+Prairie coneflower
+Upright prairie coneflower
+Yellow coneflower
+Rudbeckia
+Gloriosa daisy
+Brown-eyed Susan
+Cutleaf coneflower
+Golden glow
+Helenium
+Heliopsis|oxeye sunflower
+Ox-eye
+Inula
+Elecampane
+Leopard's bane|doronicum
+Ragwort
+Groundsel
+Senecio
+Golden ragwort
+Arnica
+Celandine
+Lesser celandine
+Greater celandine
+Kingcup
+Globeflower
+Trollius
+Winter aconite
+Adonis
+Pheasant's eye
+Yellow loosestrife
+Creeping Jenny
+Moneywort
+Yellow archangel
+Bird's-foot trefoil
+Black medick
+Hop trefoil
+Yellow clover
+Sweet clover|yellow sweet clover
+Melilot
+Lady's bedstraw
+Agrimony
+Silverweed
+Cinquefoil
+Tormentil
+Potentilla
+Wood avens
+Herb Bennet
+Yellow flag iris
+Yellow flag
+Bog asphodel
+Yellow pimpernel
+Yellow toadflax|butter and eggs
+Toadflax
+Common toadflax
+Mullein
+Great mullein
+Yellow horned poppy
+Cowslip primrose
+Oxlip
+Polyanthus
+Yellow primrose
+Charlock
+Wild mustard
+Winter cress
+Yellow rocket
+Hawkweed
+Catsear
+Hawksbeard
+Sow thistle
+Nipplewort
+Goatsbeard
+Jack-go-to-bed-at-noon
+Common fleabane
+Ploughman's spikenard
+Tansy ragwort
+Corn marigold
+Yellow chamomile|golden marguerite
+Dyer's chamomile
+Santolina
+Cotton lavender
+Curry plant
+Helichrysum
+Achillea|golden yarrow
+Moonshine yarrow
+Fernleaf yarrow
+Coronation gold
+Sulphur cosmos
+Orange cosmos
+Bidens
+Beggarticks
+Tickseed sunflower
+Cup plant
+Compass plant
+Prairie dock
+Silphium
+Jerusalem artichoke
+Golden alexanders
+Wild parsnip
+Fennel flower
+Dill flower
+Yellow wood sorrel
+Sourgrass
+Bermuda buttercup
+Sundrops
+Gumbo lily
+Missouri primrose
+Mexican primrose
+Yellow jessamine
+Jessamine
+Trumpet honeysuckle
+Scarlet honeysuckle
+Cape honeysuckle
+Trumpet creeper
+Crossvine
+Cypress vine
+Cardinal climber
+Scarlet morning glory
+Red morning glory
+Black-eyed Susan vine
+Thunbergia
+Canary creeper
+Chilean glory flower
+Firecracker vine
+Spanish flag
+Mina lobata
+Red passionflower
+Red jade vine
+Coral pea
+Red sweet pea
+Red lupin
+Yellow broom
+Scotch broom
+Spanish broom
+Genista
+Dyer's greenweed
+Senna
+Cassia
+Partridge pea
+Yellow wild indigo
+Baptisia
+Hypericum
+Rose of Sharon|Aaron's beard
+Yellow hollyhock
+Red hollyhock
+Rose mallow
+Swamp rose mallow
+Texas star hibiscus
+Turk's cap
+Abutilon|flowering maple
+Chinese lantern
+Parlour maple
+Red flowering currant
+Flowering quince
+Japanese quince
+Chaenomeles
+Red buckeye
+Red horse chestnut
+Red maple flower
+Pomegranate flower
+Red camellia japonica
+Yellow rhododendron
+Red rhododendron
+Flame azalea
+Exbury azalea
+Mollis azalea
+Red heath
+Correa
+Hardy fuchsia
+Red fuchsia
+Cuphea
+Cigar plant
+Firecracker cuphea
+Bat-faced cuphea
+Salvia splendens
+Pineapple sage
+Autumn sage
+Cherry sage
+Hot lips sage
+Red bee balm
+Monarda
+Scarlet bee balm
+Oswego tea
+Red penstemon
+Firecracker penstemon
+Beardtongue
+Sunset hyssop
+Red hyssop
+Zauschneria|California fuchsia
+Hummingbird trumpet
+Ipomopsis
+Skyrocket
+Indian pink
+Fire pink
+Royal catchfly
+Maltese cross
+Jerusalem cross
+Sweet William
+Red dianthus
+Red verbena
+Lantana camara
+Red lantana
+Yellow lantana
+Ixora coccinea
+Jungle flame
+Calliandra|powder puff
+Red powderpuff
+Callistemon
+Red flowering gum
+Coral gum
+Chinese hibiscus
+Hibiscus rosa-sinensis
+Coral hibiscus
+Sleeping hibiscus
+Wax mallow
+Red hoya
+Guzmania
+Vriesea
+Flaming sword
+Anthurium andreanum
+Flamingo flower
+Painter's palette
+Red calla lily
+Yellow calla lily
+Orange calla lily
+Red canna
+Yellow canna
+Orange canna
+Sword lily
+Watsonia
+Montbretia
+Crocosmia lucifer
+Tritonia
+Sparaxis
+Harlequin flower
+Ixia
+Corn lily
+Red freesia
+Yellow freesia
+Tigridia|tiger flower
+Mexican shell flower
+Peacock flower
+Red spider lily
+Lycoris
+Hurricane lily
+Golden spider lily
+Nerine
+Guernsey lily
+Hippeastrum
+Scadoxus|blood lily
+Fireball lily
+Haemanthus
+Paintbrush lily
+Vallota|Scarborough lily
+Cyrtanthus
+Fire lily
+George lily
+Sternbergia
+Winter daffodil
+Yellow autumn crocus
+Cloth of gold crocus
+Golden crocus
+Narcissus
+Jonquil
+Tete-a-tete
+King Alfred daffodil
+Trumpet daffodil
+Hoop petticoat daffodil
+Tazetta
+Cyclamineus daffodil
+Wild daffodil|Lent lily
+Tenby daffodil
+Trout lily
+Glacier lily
+Fritillaria
+Yellow fritillary
+Lilium
+Asiatic lily
+Trumpet lily
+Turk's cap lily
+Leopard lily
+Canada lily
+Wood lily
+Michigan lily
+Columbia lily
+Lemon lily
+Daylily stella d'oro|Stella de Oro
+Hemerocallis
+Lemon daylily
+Ditch lily
+Tawny daylily
+Alstroemeria|Peruvian lily
+Lily of the Incas
+Bomarea
+Gloriosa superba
+Climbing lily
+Red ginger lily
+Kaffir lily
+Schizostylis
+Crimson flag
+Bulbine
+Bulbinella
+Asphodeline
+Eremurus|foxtail lily
+Desert candle
+Poker plant
+Tritoma
+Agave flower
+Century plant flower
+Red yucca
+Hesperaloe
+Kniphofia uvaria
+Treasure flower
+African daisy
+Arctotis
+Dimorphotheca
+Cape marigold
+Ursinia
+Venidium
+Namaqualand daisy
+Livingstone daisy
+Mesembryanthemum
+Delosperma
+Lampranthus
+Carpobrotus|Hottentot fig
+Sea fig
+Dorotheanthus
+Portulaca grandiflora
+Calandrinia
+Talinum
+Gaillardia aristata
+Gaillardia pulchella
+Rose campion
+Zinnia elegans
+Zinnia angustifolia
+Creeping zinnia
+Sanvitalia
+Marigold Tagetes|tagetes
+African marigold
+Signet marigold
+Mexican mint marigold
+Calendula officinalis
+English marigold
+Cosmos sulphureus
+Chocolate cosmos
+Tithonia rotundifolia
+Mexican flame vine
+Senecio confusus
+Orange glow vine
+Red cestrum
+Yellow cestrum
+Brugmansia|angel's trumpet
+Golden angel's trumpet
+Red angel's trumpet
+Red iochroma
+Streptosolen|marmalade bush
+Orange browallia
+Lion's tail|Leonotis
+Lion's ear
+Klip dagga
+Wild dagga
+Orange bulbine
+Red-hot cat's tail
+Chenille plant
+Acalypha
+Scarlet plume
+Christmas star
+Fire on the mountain
+Painted leaf
+Christmas cactus flower
+Easter cactus
+Thanksgiving cactus
+Orchid cactus|epiphyllum
+Red torch cactus
+Rebutia
+Parodia
+Red-flowered prickly pear
+Opuntia
+Golden barrel cactus
+Scarlet hedgehog cactus
+Fishhook barrel
+Paperflower
+Chocolate flower
+Damianita
+Engelmann daisy
+Plains coreopsis
+Bitterweed
+Snakeweed
+Broomweed
+Rabbitbrush
+Goldenbush
+Arrowleaf balsamroot
+Balsamroot
+Mule's ears
+Wyethia
+Gumweed
+Gumplant
+Camphorweed
+Golden aster
+Hairy golden aster
+Prairie golden aster
+Stiff goldenrod
+Showy goldenrod
+Seaside goldenrod
+Canada goldenrod
+Solidago
+Golden rod fireworks|Fireworks goldenrod
+Leopard plant|ligularia
+Packera
+Arnica montana
+Mountain arnica
+Yellow avens
+Scarlet avens
+Geum
+Red geum
+Orange geum
+Mrs Bradshaw
+Red potentilla
+Shrubby cinquefoil
+Red cinquefoil
+Orange hawkweed|fox and cubs
+Devil's paintbrush
+Mouse-ear hawkweed
+Yellow hawkweed
+Rough hawkbit
+Autumn hawkbit
+Common hawkweed
+Prickly lettuce
+Wild lettuce
+Tea rose
+Floribunda rose
+Hybrid tea rose
+Climbing rose
+Rambler rose
+Shrub rose
+Red rugosa
+Yellow rose of Texas
+Austrian copper rose
+Persian yellow rose
+Harison's yellow
+Lady Banks rose
+Banksia rose
+Peace rose
+Mister Lincoln rose
+Double Delight
+Knock Out rose
+Julia Child rose
+Graham Thomas rose
+Sunsprite rose
+Tropicana rose
+Just Joey
+Chrysler Imperial
+Oklahoma rose
+Black Baccara
+Freedom rose
+Red Naomi
+Papa Meilland
+Fragrant Cloud
+Ingrid Bergman rose
+Abraham Darby
+Lady of Shalott
+Crown Princess Margareta
+Charlotte rose
+Golden Celebration
+Molineux rose
+Darcey Bussell
+Munstead Wood
+L.D. Braithwaite
+Benjamin Britten rose
+Pat Austin
+Teasing Georgia
+Absolutely Fabulous rose
+Arthur Bell
+Amber Queen
+Masquerade rose
+Joseph's Coat rose
+Rainbow Knock Out
+Sunny Knock Out
+Blaze rose
+Don Juan rose
+Dublin Bay rose
+Altissimo
+Paul's Scarlet
+Danse du Feu
+Sympathie
+Golden Showers rose
+Gloire de Dijon
+Laura Ford
+Rosa moyesii
+Red tulip Apeldoorn|Apeldoorn
+Darwin tulip
+Triumph tulip
+Parrot tulip
+Fringed tulip
+Lily-flowered tulip
+Rembrandt tulip
+Greigii tulip
+Kaufmanniana tulip
+Fosteriana tulip
+Emperor tulip
+Red Emperor
+Orange Emperor
+Ballerina tulip
+Princess Irene tulip
+Strong Gold tulip
+Golden Apeldoorn
+Tulipa sylvestris|wild tulip
+Lady tulip
+Tulipa praestans
+Tulipa sprengeri
+Monsella tulip
+Abba tulip
+Dahlia Bishop of Llandaff|Bishop of Llandaff
+Cactus dahlia
+Pompon dahlia
+Ball dahlia
+Decorative dahlia
+Dinnerplate dahlia
+Collarette dahlia
+Waterlily dahlia
+Anemone dahlia
+Single dahlia
+Dahlia imperialis
+Chrysanthemum morifolium
+Spider mum
+Pompon chrysanthemum
+Football mum
+Spoon mum
+Anemone mum
+Korean chrysanthemum
+Gerbera jamesonii
+Transvaal daisy
+Barberton daisy
+Gerbera Garvinea
+Marguerite daisy|marguerite
+Yellow marguerite
+Argyranthemum
+Butter daisy
+Melampodium
+Crown daisy
+Chrysanthemum coronarium|garland chrysanthemum
+Shungiku
+Euryops
+Xerochrysum
+Bracteantha
+Immortelle
+Everlasting flower
+Golden everlasting
+Celosia cristata|cockscomb
+Plume celosia
+Wheat celosia
+Amaranth
+Love-lies-bleeding
+Joseph's coat
+Globe amaranth red
+Strawberry Fields gomphrena
+Prince's feather
+Red amaranth
+Red hot cattail
+Snapdragon Rocket
+Antirrhinum
+Linaria
+Nemesia
+Calceolaria
+Slipper flower
+Pocketbook plant
+Mimulus
+Monkey flower orange
+Bush monkey flower
+Sticky monkeyflower
+Musk flower
+Lobelia cardinalis
+Red lobelia
+Cardinal lobelia
+Scarlet lobelia
+Impatiens walleriana
+Busy Lizzie
+New Guinea impatiens
+Touch-me-not
+Jewelweed
+Orange jewelweed|spotted touch-me-not
+Yellow jewelweed
+Pale touch-me-not
+Petunia red
+Calibrachoa|million bells
+Superbells
+Supertunia
+Red nicotiana
+Salpiglossis
+Painted tongue
+Tuberous begonia
+Wax begonia
+Dragon wing begonia
+Rieger begonia
+Bolivian begonia
+Begonia boliviensis
+Regal pelargonium
+Ivy geranium
+Martha Washington geranium
+Geum coccineum
+Red valerian
+Orange echinacea
+Red echinacea
+Yellow echinacea
+Echinacea paradoxa
+Tomato Soup coneflower
+Hot Papaya coneflower
+Firebird coneflower
+Sombrero coneflower
+Moerheim Beauty
+Sahin's Early Flowerer
+Daylily Hyperion
+Pardon Me daylily
+Happy Returns daylily
+Ruby Spider daylily
+Primal Scream daylily
+Red Volunteer daylily

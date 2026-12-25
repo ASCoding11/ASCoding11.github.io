@@ -45,3 +45,350 @@ The Forum
 Houston Astrodome
 Boardwalk Hall
 Hinkle Fieldhouse
+
+[add]
+Carver Hawkeye Arena
+Galen Center
+Haas Pavilion
+Maples Pavilion
+Gill Coliseum
+Alaska Airlines Arena|Hec Edmundson Pavilion
+Kibbie Dome
+Dahlberg Arena
+Brick Breeden Fieldhouse
+Arena Auditorium
+Jenny Craig Pavilion
+Bren Events Center
+Thunderdome
+Lawlor Events Center
+Smith Spectrum
+Cassell Coliseum
+Petersen Events Center
+Littlejohn Coliseum
+Stegeman Coliseum
+Donald L Tucker Center|Tucker Center
+Addition Financial Arena
+Neville Arena|Auburn Arena
+Humphrey Coliseum
+Sandy and John Black Pavilion
+Mizzou Arena
+State Farm Center
+Welsh Ryan Arena
+Finneran Pavilion
+Carnesecca Arena
+Walsh Gymnasium
+McDonough Arena
+Wolstein Center
+Gampel Pavilion
+XL Center
+Ryan Center
+Agganis Arena
+Matthews Arena
+Jadwin Gymnasium
+Lavietes Pavilion
+Payne Whitney Gymnasium|John J Lee Amphitheater
+Newman Arena
+Pizzitola Center
+Levien Gymnasium
+Leede Arena
+Stuart C Siegel Center|Siegel Center
+Robins Center
+Kaplan Arena
+Atlantic Union Bank Center
+Chartway Arena
+EagleBank Arena
+Hagan Arena
+Tom Gola Arena
+Daskalakis Athletic Center
+Kirby Sports Center
+Stabler Arena
+Sojka Pavilion
+Bob Carpenter Center
+UD Arena|University of Dayton Arena
+Fifth Third Arena
+Millett Hall
+Savage Arena
+Stroh Center
+MAC Center
+James A Rhodes Arena
+Worthen Arena
+Alumni Arena
+CEFCU Arena
+Redbird Arena
+Carver Arena
+Peoria Civic Center
+Allen County War Memorial Coliseum
+Hulman Center
+Banterra Center
+Great Southern Bank Arena|JQH Arena
+Hammons Student Center
+Wells Fargo Arena
+Knapp Center
+Chaifetz Arena
+Ford Idaho Center
+Maverik Center
+Vivint Arena
+FleetCenter
+Chicago Stadium
+Philips Arena
+Summit
+Compaq Center
+Great Western Forum
+Hartford Civic Center
+Izod Center|Brendan Byrne Arena|Continental Airlines Arena
+Richfield Coliseum
+Gund Arena
+KeyArena|Seattle Center Coliseum
+CoreStates Center
+First Union Center
+America West Arena
+Talking Stick Resort Arena
+Gila River Arena
+BB&T Center|BankAtlantic Center
+FLA Live Arena
+Amerant Bank Arena
+Amalie Arena
+Benchmark International Arena
+Ice Palace
+Nationwide Arena
+Xcel Energy Center
+Grand Casino Arena
+PPG Paints Arena
+FedExForum
+Spectrum Center
+Time Warner Cable Arena
+PNC Arena
+Rexall Place
+PNE Agrodome
+Copps Coliseum|FirstOntario Centre
+Mattamy Athletic Centre
+Budweiser Gardens
+Avenir Centre
+Sandman Centre
+Save on Foods Memorial Centre
+Prospera Place
+South Okanagan Events Centre
+Abbotsford Centre
+Westerner Park Centrium|Peavey Mart Centrium
+Canalta Centre
+Co-op Place
+Mosaic Place
+Art Hauser Centre
+Keystone Centre
+Fort William Gardens
+GFL Memorial Gardens
+Memorial Gardens
+Leons Centre
+Centre Georges Vezina
+Colisee Videotron Trois Rivieres
+Credit Union Place
+Aitken Centre
+Harbour Station
+Mandalay Bay Events Center|Michelob Ultra Arena
+Tucson Arena|Tucson Convention Center
+Findlay Toyota Center
+Blaisdell Arena|Neal S Blaisdell Center
+Carlson Center
+Alaska Airlines Center
+Roberto Clemente Coliseum
+Coliseo Mario Morales
+Philadelphia Arena
+Uline Arena
+Civic Arena|Mellon Arena|the Igloo
+Miami Arena
+Cobo Arena
+Le Colisee
+Cow Palace
+Long Beach Arena
+Shrine Auditorium
+Save Mart Center
+Mechanics Bank Arena|Rabobank Arena
+Budweiser Events Center
+Ed Robson Arena|Broadmoor World Arena
+Wings Event Center
+Van Andel Arena
+DeltaPlex
+Huntington Center
+Hara Arena
+Covelli Centre
+Canton Memorial Civic Center
+Toledo Sports Arena
+Wings Stadium
+Kellogg Arena
+Dow Event Center
+Mayo Civic Center
+Alerus Center
+Scheels Arena
+Vibrant Arena|iWireless Center|TaxSlayer Center
+Five Flags Center
+Alliant Energy PowerHouse
+Xtream Arena
+Cable Dahmer Arena
+Hartman Arena
+Stormont Vail Events Center
+Mabee Center
+Cox Convention Center
+Simmons Bank Arena|Verizon Arena
+Barton Coliseum
+Knoxville Civic Coliseum
+McKenzie Arena
+Freedom Hall
+Curb Event Center
+Murphy Center
+Gentry Center
+Mitchell Center
+Cajundome
+Raising Canes River Center
+Brookshire Grocery Arena
+Monroe Civic Center
+Cadence Bank Arena
+Columbus Civic Center
+Savannah Civic Center
+Enmarket Arena
+Silver Spurs Arena
+Greensboro Coliseum
+TD Arena
+Florence Center
+Harrahs Cherokee Center
+Berglund Center
+Giant Center
+Santander Arena
+CURE Insurance Arena|Sun National Bank Center
+Times Union Center
+Adirondack Bank Center
+Cool Insuring Arena|Glens Falls Civic Center
+Harborcenter
+Tsongas Center
+Total Mortgage Arena|Webster Bank Arena
+Cross Insurance Arena
+Cross Insurance Center
+Whittemore Center
+Comerica Center
+Curtis Culwell Center
+HEB Center|Cedar Park Center
+Freeman Coliseum
+Sames Auto Arena|Laredo Energy Arena
+Silverstein Eye Centers Arena
+Ocean Bank Convocation Center
+Baxter Arena
+Frost Arena
+Scheels Center
+Sanford Coyote Sports Center
+Holmes Convocation Center
+Holt Arena
+Moby Arena
+Clune Arena
+Alex G Spanos Center|Spanos Center
+Leavey Center
+War Memorial Gymnasium
+Gersten Pavilion
+Firestone Fieldhouse
+Mott Athletics Center
+Icardo Center
+Matadome
+Hornets Nest
+Schollmaier Arena
+Hofheinz Pavilion
+Tudor Fieldhouse
+Health and PE Arena
+Johnson Coliseum
+Super Pit|UNT Coliseum
+Burton Coliseum
+Hobdy Assembly Center
+FG Clark Center
+Prather Coliseum
+Thomas Assembly Center
+Fant Ewing Coliseum
+Stopher Gym
+Reed Green Coliseum
+Lee E Williams Athletics and Assembly Center
+Davey Whitney Complex
+Pete Hanna Center
+Elmore Gymnasium
+Dunn Oliver Acadome
+GSU Convocation Center
+Hanner Fieldhouse
+KSU Convocation Center
+Hawkins Arena
+Edmunds Center
+Al Lawson Center
+Alico Arena
+EA Diddle Arena|Diddle Arena
+CFSB Center
+Alumni Coliseum
+Ellis Johnson Arena
+Beeghly Center
+Purcell Pavilion|Joyce Center
+McGuirk Arena
+University Arena|Read Fieldhouse
+ORena
+Western Hall
+Lantz Arena
+Credit Union 1 Arena
+McGrath Phillips Arena
+NIU Convocation Center
+Klotsche Center
+Kress Events Center
+UW Field House
+Amsoil Arena
+McLeod Center
+Show Me Center
+Hearnes Center
+Charles Koch Arena|Koch Arena
+Lee Arena
+Sapp Fieldhouse
+DJ Sokol Arena
+Reynolds Center
+Jack Stephens Center
+First National Bank Arena|Arkansas State Convocation Center
+Farris Center
+Hynes Athletic Center
+Draddy Gymnasium
+Emil and Patricia Jones Convocation Center
+Island Federal Arena|Stony Brook Arena
+David S Mack Sports and Exhibition Complex
+Generoso Pope Athletic Complex
+Spiro Sports Center
+Alumni Hall
+Hart Center
+Cotterell Court
+Christl Arena
+Cole Field House
+Ritchie Coliseum
+Hill Field House
+Coppin State Physical Education Complex
+Burr Gymnasium
+Hytche Athletic Center
+University Hall
+Echols Hall
+Liberty Arena|Vines Center
+Dedmon Center
+Carmichael Arena
+Halton Arena
+Belk Arena
+Kimmel Arena
+Fleming Gymnasium
+Corbett Sports Center
+Minges Coliseum
+Trask Coliseum
+Gore Arena|Pope Convocation Center
+Millis Athletic Convocation Center
+Schar Center
+Timmons Arena
+Jerry Richardson Indoor Stadium
+McAlister Field House
+SHM Memorial Center
+Ted Constant Convocation Center
+Rec Hall|Recreation Hall
+Jenison Fieldhouse
+Yost Arena|Yost Ice Arena
+Munn Ice Arena
+Compton Family Ice Arena
+Lynah Rink
+Bright Hockey Center
+Kelley Rink
+Walter Brown Arena
+Pegula Ice Arena
+Schottenstein Center
+Magness Arena
+Ritchie Center

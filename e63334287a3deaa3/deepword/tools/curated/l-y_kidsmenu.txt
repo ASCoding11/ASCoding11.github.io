@@ -42,3 +42,523 @@ shirley temple
 mickey mouse pancake
 crossword
 maze
+
+[add]
+Cheeseburger
+Mini corn dogs
+Pigs in a blanket
+Hot dog bites
+Pizza slice
+Personal pizza
+French bread pizza
+Flatbread pizza
+Pizza rolls
+Pizza sticks
+Cheese sticks
+Cheese quesadilla
+Chicken quesadilla
+Mini tacos
+Soft taco
+Hard taco
+Taquitos
+Cheese nachos
+Bean burrito
+Cheese enchilada
+Rice bowl
+Teriyaki bowl
+Chicken bowl
+Chicken fingers|chicken strips
+Chicken bites
+Popcorn chicken
+Chicken drumstick
+Boneless wings
+Grilled chicken strips
+Chicken skewers
+Chicken teriyaki
+Chicken fried rice
+Chicken noodle soup
+Chicken and noodles
+Chicken lo mein
+Orange chicken bowl
+Sesame chicken
+Honey chicken
+Chicken katsu
+Chicken nuggets and fries
+Fish nuggets
+Fish fingers
+Fish and fries
+Shrimp basket
+Coconut shrimp
+Grilled shrimp
+Salmon bites
+Grilled salmon
+Tilapia
+Sirloin
+Mini steak
+Steak bites
+Ribs and fries
+Mini ribs
+Pulled pork slider
+Cheeseburger sliders
+Chicken slider
+Hamburger
+Turkey burger
+Grilled cheese sandwich|grilled cheese and fries
+PB and J sandwich|peanut butter and jelly
+Uncrustables
+Peanut butter sandwich
+Nutella sandwich
+Turkey and cheese
+Cheese sandwich
+Egg sandwich
+Bagel and cream cheese
+Mini bagels
+Bagel bites
+Lunchables
+Pizza lunchable
+Crackers and cheese
+Cheese and crackers
+Goldfish crackers|goldfish
+Animal crackers
+Graham crackers
+Pretzels
+Soft pretzel
+Pretzel bites
+Chips
+Potato chips
+Veggie straws
+Cheetos
+Doritos
+Fritos
+Corn chips
+Tortilla chips and cheese
+Mac n cheese bites
+Mac and cheese bites
+Fried mac and cheese
+Kraft mac and cheese
+Shells and cheese
+Cheesy pasta
+Pasta with butter|butter noodles
+Pasta with red sauce|pasta marinara
+Spaghetti with butter
+Penne
+Rigatoni
+Fettuccine
+Bowtie pasta
+Alfredo pasta
+Mini ravioli
+Cheese ravioli
+Tortellini
+Baked mac
+Mini meatballs
+Swedish meatballs
+Meatball slider
+Chicken parm
+Pasta with meatballs
+Spaghetti bolognese
+Mini lasagna
+Garlic knots
+Cornbread muffin
+Biscuit
+Pancake stack
+Silver dollar pancakes
+Mini pancakes
+Chocolate chip pancakes
+Blueberry pancakes
+Funny face pancake
+Smiley face pancake
+Pancake on a stick
+Belgian waffle
+Waffle sticks
+French toast bites
+Cinnamon roll bites
+Eggs and bacon
+Bacon and eggs
+One egg
+Egg and toast
+Sausage and eggs
+Breakfast platter
+Oatmeal with raisins
+Cereal bowl
+Cheerios
+Froot Loops
+Yogurt parfait
+Yogurt cup
+Go-gurt|gogurt
+Yogurt tube
+String cheese
+Cheese cubes
+Cottage cheese cup
+Apple sauce pouch
+Fruit pouch
+Fruit snacks
+Gummy bears
+Gummy worms
+Fruit roll up
+Fruit by the foot
+Raisins
+Apple wedges
+Banana
+Orange slices
+Mandarin cup
+Peaches
+Pears
+Pineapple chunks
+Berries
+Mixed berries
+Fresh fruit
+Fruit skewers
+Fruit kabob
+Melon cup
+Watermelon slice
+Cantaloupe
+Cherries
+Mango
+Kiwi
+Baby carrots
+Carrot sticks
+Celery sticks
+Ants on a log
+Cucumber slices
+Veggie sticks
+Veggies and ranch
+Ranch dip
+Ranch
+Ketchup
+Honey mustard
+BBQ sauce
+Sweet and sour sauce
+Dipping sauce
+Cheese sauce
+Steamed broccoli
+Green peas
+Sweet corn
+Buttered corn
+Mashed potatoes and gravy
+Baked potato fries
+Smiley fries
+Crinkle fries
+Shoestring fries
+Seasoned fries
+Potato smiles
+Hash brown patty
+Tots
+Rice pilaf
+Brown rice
+Steamed rice
+Beans and rice
+Black beans and rice
+Side of fruit
+Side of veggies
+Side of fries
+Side of mac and cheese
+Applesauce cup
+Jello cup
+Pudding cup
+Chocolate milk
+White milk
+Low fat milk
+Strawberry milk carton
+Milk box
+Apple juice box
+Orange juice box
+Root beer
+Ginger ale
+Strawberry smoothie
+Banana smoothie
+Chocolate shake
+Vanilla shake
+Strawberry shake
+Oreo shake
+Hot fudge sundae
+Ice cream scoop
+Vanilla ice cream
+Chocolate ice cream
+Strawberry ice cream
+Soft serve
+Ice cream cup
+Sprinkles
+Cookie and milk
+Brownie sundae
+Mini cupcake
+Donut holes
+Chocolate cake slice
+Rainbow cake
+Birthday cake
+Lollipop
+Sucker
+Candy bar
+Gummies
+Kids meal
+Kids combo
+Kids box
+Kids bento box
+Bento box
+Kids plate
+Kids platter
+Kids cup
+Kids toy
+Coloring sheet
+Activity sheet
+Word search
+Connect the dots
+Dot to dot
+Puzzles
+Coloring book
+Kids menu game
+Spot the difference
+Hangman game
+Sticker
+Balloon
+Sippy cup
+Lid and straw
+Bendy straw
+Sticker sheet
+Kids paper hat
+Crown
+Dinosaur nuggets
+Shaped nuggets
+Star nuggets
+Smiley face fries
+Mini pizzas
+English muffin pizza
+Pita pizza
+Naan pizza
+Cheese bread sticks
+Cheese curds
+Fried cheese
+Quesadilla triangles
+Mini quesadilla
+Garden salad
+Cucumber roll
+California roll
+Avocado roll
+Inari
+Teriyaki salmon
+Udon
+Soba
+Miso soup
+Chicken nuggets meal
+Pho
+Butter chicken
+Naan
+Cheese naan
+Garlic naan
+Plain dosa
+Chicken satay
+Chicken souvlaki
+Pita and hummus
+Chicken shawarma
+Chicken wrap
+Turkey wrap
+Pinwheels
+Roll ups
+Ham roll up
+Tortilla roll up
+Cheese crisp
+Cheese pizza slice
+Pepperoni pizza slice
+Hawaiian pizza
+Sausage pizza
+Chicken nugget happy meal
+Cheeseburger happy meal
+Hamburger happy meal
+Kids club
+Mini corn dog bites
+Cheesy bread
+Cinnamon sticks
+Cinnamon sugar churros
+Mini churros
+Sopapilla
+Arroz con pollo
+Chicken soup
+Alphabet soup
+Chili cheese fries
+Chili dog
+Frito pie
+Walking taco
+Mini hot dogs
+Bratwurst
+Kielbasa
+Pierogi
+Fish sandwich
+Filet o fish
+Chicken burger
+Crispy chicken sandwich
+Chicken biscuit
+Chicken and fries
+Chicken nugget platter
+Chicken tender basket
+Grilled chicken bites
+Plain burger
+Plain hamburger
+Bacon strips
+Breakfast sausage
+Ham steak
+Cheese omelette
+Egg scramble
+Egg bites
+Hard boiled egg
+Breakfast taco
+Acai bowl
+Ice cream with sprinkles
+Corn dog nuggets
+Chicken nugget wrap
+Crispy chicken tacos
+Cheese tortellini
+Ziti
+Baked ziti bites
+Stuffed shells
+Mini calzone
+Pizza pocket
+Hot Pocket
+Corn dog bites
+Tater tot casserole
+Sweet potato tots
+Zucchini fries
+Avocado slices
+Guacamole
+Salsa
+Sour cream
+Mini muffins
+Banana muffin
+Chocolate muffin
+Fruit and yogurt
+Granola bar
+Cereal bar
+Rice cake
+Trail mix
+Popcorn
+Kettle corn
+Cheese puffs
+Pirate's Booty
+Mini sandwiches
+Finger sandwiches
+Tea sandwiches
+Crustless sandwich
+Grilled ham and cheese
+Grilled turkey and cheese
+Patty melt
+Cheesesteak
+Chicken cheesesteak
+Pulled chicken sandwich
+Fish fillet
+Fish nuggets meal
+Clam strips
+Crab cakes
+Lobster mac and cheese
+Shrimp pasta
+Butter pasta with parmesan
+Parmesan cheese
+Mini pizza bagels
+Pepperoni rolls
+Pizza fries
+Breadstick with marinara
+Marinara sauce
+Applesauce pouch
+Strawberry yogurt
+Vanilla yogurt
+Banana slices
+Grape cup
+Kiwi slices
+Strawberry slices
+Blueberry cup
+Raspberries
+Fruit salad cup
+Mixed fruit
+Veggie cup
+Snap peas
+Sugar snap peas
+Corn kernels
+Steamed carrots
+Glazed carrots
+Rice and gravy
+Mashed sweet potatoes
+Potato puffs
+Fries and ketchup
+Bacon cheeseburger
+Mini cheeseburgers
+Jr cheeseburger
+Junior burger
+Junior hot dog
+Junior pancakes
+Little pancakes
+Pancake bites
+Egg and cheese biscuit
+Egg muffin
+Sausage biscuit
+Pancake and sausage on a stick
+Breakfast bites
+Cinnamon toast crunch
+Kix
+Rice Krispies
+Toaster strudel
+Eggo waffles
+Fruit loops
+Lucky Charms
+Frosted Flakes
+Honey nut cheerios
+Mickey waffle
+Mickey pretzel
+Mickey ice cream bar
+Dole whip
+Shaved ice
+Sno ball
+Rainbow sherbet
+Push pop
+Fudgsicle
+Ice pop
+Freeze pop
+Otter pop
+Creamsicle
+Drumstick
+Ice cream sandwich cookie
+Chocolate chip cookie sandwich
+Rice krispie bar
+Chocolate pudding cup
+Vanilla pudding
+Banana pudding cup
+Oreo dirt cup
+Worms in dirt
+Gummy worms dessert
+Chocolate dipped strawberries
+Chocolate fondue
+Fruit dip
+Caramel dip
+Apple slices with caramel
+Apple slices with peanut butter
+Celery with peanut butter
+Honey butter
+Butter and syrup
+Whipped butter
+Chocolate syrup
+Strawberry syrup
+Blueberry syrup
+Powdered sugar
+Cinnamon sugar
+Nutella
+Chocolate chips
+Maraschino cherry
+Cherry on top
+Roy Rogers
+Kiddie cocktail
+Virgin strawberry daiquiri
+Mocktail
+Juice pouch
+Water bottle
+Bottled water
+Flavored water
+Sparkling apple juice
+Apple cider
+Hot cocoa
+Chocolate milkshake
+Vanilla milkshake
+Strawberry milkshake
+Kids coffee|babyccino
+Steamer
+Warm milk
+Chocolate milk box
+Organic milk
+Lactose free milk
+Soy milk
+Juice cup

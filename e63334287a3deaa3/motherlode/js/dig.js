@@ -3,6 +3,11 @@
  * bring up old bones, one after another, until six creatures stand in the cave (numbers and the list: data.js D.DIG; how it
  * looks and is steered: digview.js).
  *
+ * THREE ROUNDS (D.DIG.rounds, round()): once all six stand, the same bones turn up again, of gold, and after those of crystal, and each
+ * takes the place of the one before it on the skeleton. Nothing is asked twice the same way: in every round a bone asks for a job it has
+ * not asked for yet (dig, then clean, then fit, then dig), in a patch of its own, with the numbers of a creature further down the list
+ * (rules()). A bone of the later rounds pays more for good, and money on the spot (sec).
+ *
  * THREE JOBS, never the same one twice in a row (the letters `jobs` of each creature in D.DIG.list; job()):
  *   dig    find it: below. The first bone of all.
  *   clean  the bone sits in a block of sand and mud (block). A brush follows the finger, never faster than D.DIG.clean.speed,
@@ -18,7 +23,7 @@
  * does, from 1 (far from the nearest piece) to 5 (in one of the four squares beside the digger), so you drive, watch the lamp and work it out. Tap a spot, or
  * hold and pull, and the digger goes there, round boulders and the quickest way it knows: earth is quick, stone is slow, open
  * tunnels are fast, and a crackling rock blows a hole when the drill touches it. All the pieces found make the bone whole; it
- * goes on the skeleton and pays +D.DIG.per on every sale for good, whatever is cashed in.
+ * goes on the skeleton and pays its round's `per` on every sale for good, whatever is cashed in.
  *
  * WHEN. It opens with Frostfang Peak, the first time (its trophy says so, and trophies stay). Another bone turns up every
  * D.DIG.every hours, and they wait: three days away are nine bones to come back to. Nothing is lost, there is no streak, no
@@ -31,16 +36,19 @@
 (function (root) {
   'use strict';
   var D = root.MLData || (typeof require === 'function' ? require('./data.js') : null);
-  var G = D.DIG, W = G.w, H = G.h, PARTS = G.parts, ALL = G.list.length * PARTS;
+  var G = D.DIG, W = G.w, H = G.h, PARTS = G.parts, HERD = G.list.length * PARTS, ALL = HERD * G.rounds.length;
   var OPEN = 0, EARTH = 1, STONE = 2, BOULDER = 3, BANG = 4;
 
   function whole(v, max) { return typeof v === 'number' && isFinite(v) && v > 0 ? Math.min(max, Math.floor(v)) : 0; }
   function rnd(seed) { seed = seed * 48271 % 2147483647 || 1; return function () { seed = seed * 16807 % 2147483647; return seed / 2147483647; }; }
-  function creature(n) { return Math.min(G.list.length - 1, Math.floor(n / PARTS)); }
+  function round(n) { return Math.min(G.rounds.length - 1, Math.floor(n / HERD)); }
+  function creature(n) { return Math.min(G.list.length - 1, Math.floor((n - round(n) * HERD) / PARTS)); }
+  // whose numbers bone n goes by: its own creature's the first time, then one three further on, then the last one's
+  function rules(n) { return G.list[Math.min(G.list.length - 1, creature(n) + 3 * round(n))]; }
 
   // The patch bone n lies in: { t: what each tile is, bits: [[x, y] of each piece] }. The top row is open: the digger starts there.
   function site(n) {
-    var C = G.list[creature(n)], r = rnd(n * 7919 + 101), t = [], i, x, y, k;
+    var C = rules(n), r = rnd(n * 7919 + 101), t = [], i, x, y, k;
     for (i = 0; i < W * H; i++) t.push(i < W ? OPEN : EARTH);
     function blob(kind, many, size) {
       for (k = 0; k < many; k++) {
@@ -60,11 +68,11 @@
     return { t: t, bits: bits };
   }
   // The job of bone n: 'dig', 'clean' or 'fit'
-  function job(n) { return { d: 'dig', c: 'clean', f: 'fit' }[G.list[creature(n)].jobs[n % PARTS]]; }
+  function job(n) { return ['dig', 'clean', 'fit'][('dcf'.indexOf(G.list[creature(n)].jobs[n % PARTS]) + round(n)) % 3]; }
   // The block bone n sits in: what each of its cells is (SAND, MUD, LUMP, BLAST), C.w wide and two rows to a band
   var K = G.clean, KW = K.w, KH = K.h, BAND = KH / G.bits, SAND = 1, MUD = 2, LUMP = 3, BLAST = 4;
   function block(n) {
-    var C = G.list[creature(n)], r = rnd(n * 6151 + 77), t = [], i, k, x, y;
+    var C = rules(n), r = rnd(n * 6151 + 77), t = [], i, k, x, y;
     for (i = 0; i < KW * KH; i++) t.push(SAND);
     for (k = 0; k < C.mud; k++) { x = Math.floor(r() * KW); y = Math.floor(r() * KH); for (i = 0; i < 8; i++) { if (x >= 0 && x < KW && y >= 0 && y < KH) t[y * KW + x] = MUD; if (r() < 0.5) x += r() < 0.5 ? -1 : 1; else y += r() < 0.5 ? -1 : 1; } }
     function put(kind, many) { for (k = 0; k < many;) { x = Math.floor(r() * KW); y = Math.floor(r() * KH); if (t[y * KW + x] >= LUMP) continue; t[y * KW + x] = kind; k++; } }
@@ -72,7 +80,7 @@
   }
   // The pieces of bone n as they lie there: how many quarter turns each one still needs
   function turns(n) {
-    var C = G.list[creature(n)], r = rnd(n * 4409 + 31), t = [], i, j, x;
+    var C = rules(n), r = rnd(n * 4409 + 31), t = [], i, j, x;
     for (i = 0; i < G.bits; i++) t.push(i < C.turned ? 1 + Math.floor(r() * 3) : 0);
     for (i = G.bits - 1; i > 0; i--) { j = Math.floor(r() * (i + 1)); x = t[i]; t[i] = t[j]; t[j] = x; }
     return t;
@@ -105,16 +113,18 @@
   function near(i, fn) { var x = i % W; if (x > 0) fn(i - 1); if (x < W - 1) fn(i + 1); if (i >= W) fn(i - W); if (i < W * (H - 1)) fn(i + W); }
 
   function Dig(core, emit) {
-    var api = { all: ALL, w: W, h: H }, look = 0, S0 = null, forN = -1, grid = null, path = [], goal = -1, face = [0, 1];
+    var api = { all: ALL, herd: HERD, w: W, h: H }, look = 0, S0 = null, forN = -1, grid = null, path = [], goal = -1, face = [0, 1];
     var mv = { to: -1, p: 0 }, B0 = null, F0 = null;   // B0: the block being cleaned, F0: the pieces being fitted
     function st() { return core.S.dig; }
     function bit(s, i) { return (s.c[Math.floor(i / W)] >> (i % W)) & 1; }
     api.open = function () { return !!core.S.troph.m3 || !!st(); };
     api.dug = function () { var s = st(); return s ? s.n : 0; };
-    api.mult = function () { return 1 + G.per * api.dug(); };
+    api.mult = function () { return 1 + G.rounds.reduce(function (sum, r, k) { return sum + r.per * Math.max(0, Math.min(HERD, api.dug() - k * HERD)); }, 0); };
+    // the round being dug: { k: which, n: bones of it up, of }. A herd just finished stays the one spoken of until a bone of the next is there
+    api.round = function () { var n = api.dug(), k = round(n); if (k && n === k * HERD && !api.left()) k--; return { k: k, n: n - k * HERD, of: HERD }; };
     api.left = function () { var s = st(); return s ? Math.min(s.o, ALL) - s.n : 0; };
     // the bone in work now: { n, c: which creature, part, got: pieces done, of, job: 'dig', 'clean' or 'fit' }
-    api.now = function () { var s = st(); if (!s || s.n >= Math.min(s.o, ALL)) return null; return { n: s.n, c: creature(s.n), part: s.n % PARTS, got: count(s.b), of: G.bits, job: s.c.some(Boolean) ? 'dig' : job(s.n) }; };
+    api.now = function () { var s = st(); if (!s || s.n >= Math.min(s.o, ALL)) return null; return { n: s.n, round: round(s.n), c: creature(s.n), part: s.n % PARTS, got: count(s.b), of: G.bits, job: s.c.some(Boolean) ? 'dig' : job(s.n) }; };
     function is(j) { var b = api.now(); return !!b && b.job === j; }
     function count(b) { var k = 0; while (b) { k += b & 1; b >>= 1; } return k; }
     // the patch in work, with the tunnels dug so far; null when there is no bone to find
@@ -242,9 +252,9 @@
     function gain(s, k, x, y) {
       s.b |= 1 << k; emit({ k: 'bit', i: k, got: count(s.b), of: G.bits, x: x, y: y });
       if (count(s.b) < G.bits) return false;
-      var c = creature(s.n), part = s.n % PARTS;
+      var c = creature(s.n), part = s.n % PARTS, k = round(s.n), cash = G.rounds[k].sec ? core.earnBone(G.rounds[k].sec) : 0;
       s.n++; blank(s); path = []; goal = -1; forN = -1; B0 = F0 = null; face = [0, 1];
-      emit({ k: 'bone', c: c, part: part, n: s.n, left: api.left(), whole: s.n % PARTS === 0, all: s.n >= ALL });
+      emit({ k: 'bone', c: c, part: part, round: k, cash: cash, n: s.n, left: api.left(), whole: s.n % PARTS === 0, herd: s.n % HERD === 0, all: s.n >= ALL });
       return true;
     }
     function blank(s) { s.c = []; for (var y = 0; y < H; y++) s.c.push(0); s.b = 0; s.x = G.start % W; s.y = Math.floor(G.start / W); }
@@ -252,10 +262,10 @@
     api.tick = function (dt) {
       look -= dt; if (look > 0) return; look = 1;
       if (!api.open()) return;
-      var s = st(), now = core.jobs.now(), gap = G.every * 36e5, more;
+      var s = st(), now = core.jobs.now(), gap = G.every * 36e5, more, none;
       if (!s) { s = core.S.dig = { t: now, o: G.first, n: 0 }; blank(s); emit({ k: 'digNew' }); return; }
       more = Math.floor((now - s.t) / gap); if (!(more > 0)) return;
-      s.t += more * gap; more = Math.min(more, ALL - s.o); if (more > 0) { s.o += more; emit({ k: 'digMore', n: api.left() }); }
+      s.t += more * gap; more = Math.min(more, ALL - s.o); none = !api.left(); if (more > 0) { s.o += more; emit({ k: 'digMore', n: api.left(), first: none && s.n > 0 && s.n % HERD === 0 ? round(s.n) : 0 }); }   // first: the round that begins with it
     };
     return api;
   }
@@ -270,7 +280,7 @@
     if (s.b === (1 << G.bits) - 1) s.b = 0;
     return s;
   };
-  Dig.site = site; Dig.job = job; Dig.block = block; Dig.turns = turns; Dig.cuts = cuts; Dig.pieceAt = pieceAt; Dig.SAND = SAND; Dig.MUD = MUD; Dig.LUMP = LUMP; Dig.BLAST = BLAST; Dig.creature = creature; Dig.OPEN = OPEN; Dig.EARTH = EARTH; Dig.STONE = STONE; Dig.BOULDER = BOULDER; Dig.BANG = BANG;
+  Dig.site = site; Dig.job = job; Dig.block = block; Dig.turns = turns; Dig.cuts = cuts; Dig.pieceAt = pieceAt; Dig.SAND = SAND; Dig.MUD = MUD; Dig.LUMP = LUMP; Dig.BLAST = BLAST; Dig.creature = creature; Dig.round = round; Dig.rules = rules; Dig.OPEN = OPEN; Dig.EARTH = EARTH; Dig.STONE = STONE; Dig.BOULDER = BOULDER; Dig.BANG = BANG;
 
   if (typeof module !== 'undefined' && module.exports) module.exports = Dig;
   else root.MLDig = Dig;

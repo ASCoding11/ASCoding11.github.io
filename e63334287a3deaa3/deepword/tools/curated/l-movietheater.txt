@@ -92,6 +92,7 @@ couples
 signs
 spilled popcorn
 parking lot
+Ice lolly
 
 [lure]
 # The "clever" picks lots of people reach for.
@@ -116,8 +117,6 @@ flashlight
 popcorn seasoning
 projection booth
 milk duds
-
-[deep]
 
 [add]
 # plural spellings that belong to the singular answer
@@ -1228,7 +1227,6 @@ Couple holding hands
 Solo moviegoer
 Blogger
 Influencer
-Youtuber
 People cheering
 People crying
 People gasping
@@ -1613,3 +1611,8 @@ Overture
 Entr acte
 Exit music
 Opening crawl
+Ice lolly|ice lollies
+Kia Ora
+Poppets
+Tango Ice Blast|Ice Blast
+usher|usherette

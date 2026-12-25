@@ -38,6 +38,8 @@
     out.y = (bow + aft + l + r) / 4; out.pitch = Math.atan2(aft - bow, 2 * hl); out.roll = Math.atan2(l - r, 2 * hw); return out;
   };
 
+  S.repaint = function () { var u = S.mat && S.mat.uniforms.tWave; if (u) { u.value.dispose(); u.value = wavePicture(R.q.sea ? 512 : 256); } };   // (R.repaint)
+
   // the tiling picture of wind waves: sixty waves that all fit the tile a whole number of times, most of them running
   // with the wind, longer ones higher. red, green: slope along x and z; blue: slope squared; alpha: height (0..1)
   function wavePicture(N) {

@@ -7,9 +7,11 @@
   try { TL.R.init(cv); } catch (e) { fail(e, true); return; }
   document.body.classList.toggle('touch', TL.touch); TL.Touch.init($('touch')); TL.In.init(cv); TL.Hud.init($('hud')); TL.Menu.init($('screens'));
   function sound() { if (TL.Audio) TL.Audio.init(); } ['pointerdown', 'keydown', 'touchend'].forEach(function (e) { window.addEventListener(e, sound, { passive: true }); });
-  document.addEventListener('visibilitychange', function () { if (TL.Audio && TL.Audio.ok) TL.Audio.hold(document.hidden || TL.G.paused && TL.Menu.at === 'pause'); });
+  // a phone that is short of memory takes the graphics back, often while you are in another app. The game waits; mostly they are given back (three.js then
+  // makes everything again by itself). If not, a page opened afresh gets them, and it comes back to the save point: 'threeline:back', read once
+  cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); TL.R.lost = true; TL.Menu.lost(); }); cv.addEventListener('webglcontextrestored', function () { TL.R.lost = false; TL.R.back(); TL.Menu.found(); });
   window.addEventListener('error', function (e) { __tl.err = (e.error && e.error.stack) || e.message; });
   new Promise(function (ok, no) { new T3.TextureLoader().load('assets/fx/atlas.webp?v=' + TL.ASSET_V, ok, undefined, no); }).then(function (t) {
-    TL.FX.init(t); var ch = q.get('ch'); __tl.ready = true; if (ch && (TL.Levels[ch] || TL.Levels[+ch])) return TL.Menu.play(+ch || ch, +q.get('cp') || 0); TL.Menu.title();
+    TL.FX.init(t); var ch = q.get('ch'), b = null; __tl.ready = true; try { b = JSON.parse(sessionStorage.getItem('threeline:back')); sessionStorage.removeItem('threeline:back'); } catch (e) {} if (b && TL.Levels[b.id]) { if (b.free) TL.freeRun = b.free; return TL.Menu.play(b.id, b.cp); } if (ch && (TL.Levels[ch] || TL.Levels[+ch])) return TL.Menu.play(+ch || ch, +q.get('cp') || 0); TL.Menu.title();
   }).catch(fail);
 })();

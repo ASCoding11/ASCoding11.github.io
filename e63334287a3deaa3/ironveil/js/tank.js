@@ -152,7 +152,7 @@
       const pl = HW + r - lx, pr = lx + HW + r, pf = ZF + r - lz, pb = lz - ZB + r, mn = Math.min(pl, pr, pf, pb); let nx = lx, nz = lz;
       if (mn === pl) nx = HW + r; else if (mn === pr) nx = -HW - r; else if (mn === pf) nz = ZF + r; else nz = ZB - r;
       o.x = tk.x + nx * c + nz * s; o.z = tk.z - nx * s + nz * c; return mn === pf ? 1 : 2; };
-    if (P.alive) { const w = out(P.pos, 0.35); if (w === 1 && tk.v > 0.4) { tk.crushK += TK.crush * dt; if (tk.crushK >= 10) { tk.crushK -= 10; P.damage(10, tk.x, tk.z); } } }
+    if (P.alive) { const w = out(P.pos, 0.35); if (w === 1 && tk.v > 0.4) { tk.crushK += TK.crush * dt; if (tk.crushK >= 10) { tk.crushK -= 10; P.damage(10, tk.x, tk.z, 'crush'); } } }
     for (const e of MO.enemies.list) if (e.alive) out(e, 0.3);
   }
 
@@ -221,7 +221,7 @@
     MO.fx.explosion(s.x, s.y, s.z, 1.5); MO.audio.play('explosion', { x: s.x, y: s.y + 1, z: s.z, vol: 1, pitch: 0.85 });
     for (const e of MO.enemies.list) { if (!e.alive) continue; const ds = Math.hypot(e.x - s.x, e.z - s.z); if (ds < B[2]) e.hit(Math.round(60 + 300 * (1 - ds / B[2])), false, e.x - s.x, e.z - s.z, false, { x: s.x, y: s.y + 0.5, z: s.z, f: 5 + 5 * (1 - ds / B[2]), kind: 'blast' }); }
     const d = Math.hypot(P.pos.x - s.x, P.pos.y + 0.9 - s.y, P.pos.z - s.z);
-    if (d < B[0] && MO.phys.los(s.x, s.y + 0.6, s.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(B[1] * (1 - d / B[0]) * (1 - d / B[0]), s.x, s.z);
+    if (d < B[0] && MO.phys.los(s.x, s.y + 0.6, s.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(B[1] * (1 - d / B[0]) * (1 - d / B[0]), s.x, s.z, 'tank');
     else if (d < 22) MO.fx.jolt(0.25 * (1 - d / 22));
     if (MO.squad) MO.squad.blast(s.x, s.y, s.z, B[0], B[1]);      // and the squad
   }
@@ -249,12 +249,12 @@
     const good = open && Math.random() < p;
     if (!good) { const a = Math.random() * PI * 2, r = 0.6 + Math.random() * 1.6; hx += Math.cos(a) * r; hy += (Math.random() - 0.4) * 1.2; hz += Math.sin(a) * r; }
     let dx = hx - mx, dy = hy - my, dz = hz - mz; const l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l;
-    if (good) { F.tracer(mx, my, mz, hx, hy, hz, false); P.damage(TK.mg.dmg, mx, mz); }
+    if (good) { F.tracer(mx, my, mz, hx, hy, hz, false); P.damage(TK.mg.dmg, mx, mz, 'tankmg'); }
     else { const far = MO.phys.ray(mx, my, mz, dx, dy, dz, 140, HIT, true) ? HIT.t : 140; F.tracer(mx, my, mz, mx + dx * far, my + dy * far, mz + dz * far, false);
       if (far < 140) { const tag = HIT.box ? HIT.box.tag : MO.ground.at(HIT.x, HIT.z).kind; F.impact(HIT.x, HIT.y, HIT.z, HIT.nx, HIT.ny, HIT.nz, tag); A.play(tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : tag === 'stone' ? 'hit_stone' : 'hit_dirt', { x: HIT.x, y: HIT.y, z: HIT.z, vol: 0.6 }); }
       if (far > l - 1) A.play('whiz', { x: hx, y: hy, z: hz, vol: 0.8 }); }
     A.play('shot_smg_enemy', { x: mx, y: my, z: mz, vol: 1, pitch: 0.78 });
-    F.light(mx, my, mz, [1, 0.62, 0.3], 6, 12, 0.06); F.add.add({ x: mx + dx * 0.2, y: my + dy * 0.2, z: mz + dz * 0.2, life: 0.05, size: 0.4, r: 6, g: 3.4, b: 1.2, a: 1 });
+    F.light(mx, my, mz, [1, 0.62, 0.3], 6, 12, 0.06); F.flash(mx, my, mz, dx, dy, dz, 0.9, 1);
   }
 
   /* driving: along the route, slowing for the bends and halting for a shot; it parks at the last point */
@@ -262,13 +262,13 @@
     const R = tk.t.route, last = tk.ri >= R.length - 1;
     let tx = R[tk.ri][0], tz = R[tk.ri][1], d = Math.hypot(tx - tk.x, tz - tk.z);
     if (!last && d < 2.2) { tk.ri++; return drive(tk, dt); }
-    const want = Math.atan2(tx - tk.x, tz - tk.z), err = wrap(want - tk.h), h0 = tk.h;
+    const want = Math.atan2(tx - tk.x, tz - tk.z), err = wrap(want - tk.h), h0 = tk.h, V = tk.ri === 1 && tk.t.road || TK.speed;      // (road: how fast it comes down the first stretch of its route, when the mission says)
     // at the last point it turns on the spot to its heading there (t.face), one track forward and one back, instead of
     // jumping round to it when it parks
     const pivot = last && d < 0.3 && tk.t.face !== undefined, left = pivot ? wrap(tk.t.face - tk.h) : 0;
     if (pivot) tk.h += MO.clamp(left, -TK.turn * 0.7 * dt, TK.turn * 0.7 * dt);
     else if (d > 0.3) tk.h += MO.clamp(err, -TK.turn * dt, TK.turn * dt);
-    let sp = TK.speed * MO.clamp(1 - Math.abs(err) / 0.7, 0.1, 1);
+    let sp = V * MO.clamp(1 - Math.abs(err) / 0.7, 0.1, 1);
     if (last) sp = Math.min(sp, Math.sqrt(2 * TK.brake * 0.8 * Math.max(0, d - 0.15)));
     else { const n = R[tk.ri + 1], bend = Math.abs(wrap(Math.atan2(n[0] - tx, n[1] - tz) - want)), vb = TK.speed * MO.clamp(1 - bend / 1.7, 0.2, 1); sp = Math.min(sp, Math.sqrt(vb * vb + 2 * TK.brake * 0.8 * Math.max(0, d - 2.2))); }
     if (tk.halt > 0) { sp = 0; if (Math.abs(tk.v) < 0.15) tk.halt -= dt; }

@@ -39,3 +39,352 @@ Paysandu
 Ferroviária
 Íbis
 Santa Cruz
+
+[add]
+ABC|ABC Futebol Clube|ABC de Natal
+America de Natal|America-RN|América Futebol Clube (RN)
+CRB|Clube de Regatas Brasil
+CSA
+Botafogo-SP|Botafogo de Ribeirao Preto
+Botafogo-PB|Botafogo da Paraiba
+XV de Piracicaba
+XV de Jau
+Inter de Limeira|Internacional de Limeira
+Red Bull Brasil
+Gremio Prudente
+Gremio Osasco
+Portuguesa Santista
+Atibaia
+Batatais
+Barretos
+Lemense
+Comercial de Ribeirao Preto
+Atletico Sorocaba
+Portuguesa-RJ|Portuguesa Carioca
+Marica
+Barra Mansa
+Mesquita
+Sendas
+Perolas Negras
+Queimados
+Guarani-MG|Guarani de Divinopolis
+Funorte
+Tupynambas
+Aymores
+Brasil de Pelotas|Gremio Esportivo Brasil
+Esporte Clube Pelotas|Pelotas
+Santa Cruz-RS
+Veranopolis
+Cruzeiro-RS|Cruzeiro de Porto Alegre
+Inter de Santa Maria
+Riograndense
+Canoas
+Ulbra
+Sao Paulo-RS
+Ceramica
+Igrejinha
+Uniao Frederiquense
+Gremio Bage
+Rio Branco-PR|Rio Branco de Paranagua
+J. Malucelli|J Malucelli
+Prudentopolis
+Azuriz
+Andraus
+Nacional-PR
+Apucarana
+Juventus-SC|Juventus de Jaragua
+Atletico Tubarao
+Barra FC|Barra
+Prospera
+Caxias-SC
+Guarani de Palhoca
+Nacao
+Atletico Ibirama
+Kindermann
+Flamengo-PI
+Icasa
+Horizonte
+Tirol
+Maracana-CE
+Vitoria das Tabocas
+Porto de Caruaru
+Belo Jardim
+Serra Talhada
+Santa Cruz de Natal
+Forca e Luz
+CSE|Clube Sociedade Esportiva
+Barcelona de Ilheus
+Juventude Samas
+IAPE
+Sao Jose de Ribamar
+Sao Raimundo-PA
+Manaus FC
+Rio Negro
+Cliper
+Vasco-AC
+Genus
+Oratorio
+Sao Raimundo-RR
+Nautico-RR
+Gremio Anapolis
+Ipora
+Morrinhos
+Inhumas
+Trindade
+Brasiliense
+Capital-DF
+Brasilia FC
+Formosa
+Nova Mutum
+Primavera-MT
+Uniao Rondonopolis
+Pontaporanense
+Novoperario
+Vilavelhense
+Porto Vitoria
+Rio Branco VN
+Paulistano|CA Paulistano
+Germania
+Mackenzie College
+Fluminense de Teresina
+Comercial-PI
+4 de Julho de Piripiri
+Altos
+Ferroviario de Fortaleza
+Guarany de Sobral
+Crateus
+Pacajus
+Barbalha
+Uniclinic
+Atletico Pernambucano
+Central de Caruaru
+America-PE|America de Recife
+Ferroviario-PE
+Decisao
+Jaguar
+Flamengo de Arcoverde
+Sete de Setembro-PE
+Auto Esporte-PB
+Esporte de Patos
+Nacional de Patos
+Atletico de Cajazeiras
+Serrano-PB
+Perilima
+Potyguar Seridoense
+Santa Cruz-RN
+Assu
+Laguna-RN
+Itabaiana
+Dorense
+Frei Paulistano
+Boca Junior
+Falcon-SE
+Penedense
+Ipanema-AL
+Cruzeiro de Arapiraca
+Sete de Setembro-AL
+Atletico de Alagoinhas
+Jequie
+Juazeirense
+Unirb
+Doce Mel
+Vitória da Conquista
+Leonico
+Botafogo-BA
+Ypiranga-BA
+Bahia de Feira
+Atletico Itapemirim
+Desportiva Ferroviaria|Desportiva Capixaba
+Real Noroeste
+Uniao Mutum
+Democrata de Governador Valadares
+Democrata de Sete Lagoas
+North Esporte Clube
+Athletic Club (MG)
+Uberlandia
+Boa Esporte
+Betim
+Formiga
+Esporte Clube Siderurgica
+Usipa
+Sport Juiz de Fora
+America-SP|America de Rio Preto
+Elosport
+Manthiqueira
+Radium
+EC Sirio|Sirio
+Sao Paulo da Floresta
+Entrerriense
+Rio Cricket
+Pato Branco
+Ferroviario-PR|Clube Atletico Ferroviario
+Rio Grande
+Guarani-SC
+Inter de Lages
+Dom Bosco
+Jataiense
+CRAC|Catalano
+Rio Verde
+Gama
+Sport Atalaia
+Tocantins EC
+Real Ariquemes
+Ji-Parana
+Barcelona-RO
+Moto Club
+Imperatriz
+Sao Raimundo-AM
+Nacional-AM
+Fast Clube
+Manauara
+Iranduba
+Amazonas FC
+Parintins
+Atletico Roraima
+Ypiranga-AP
+Santos-AP
+Trem-AP
+Rio Branco-AC
+Vasco da Gama-AC
+Tuna Luso
+Bragantino-PA
+Tapajós|Tapajos
+Pinheirense
+Parauapebas
+Sao Gabriel
+Sapucaiense
+Caravaggio
+Imbituba
+Atletico Catarinense
+America de Joinville
+Brasil de Farroupilha
+Guarani de Venancio Aires
+Gremio Santanense
+Saad
+Gremio Mauaense
+Paraguacuense
+Jalesense
+Jose Bonifacio
+Tanabi
+Sfera
+Ska Brasil
+Santacruzense
+Itapirense
+Independente de Limeira
+Atletico Mogi
+Prudentina
+Corinthians de Presidente Prudente
+Rio Branco de Americana
+Hespanha
+Estudantes Paulista
+Andarai
+Engenho de Dentro
+Mavilis
+Carioca EC
+Heliopolis
+Nova Cidade
+Goncalense
+Teresopolis FC
+Sao Goncalo EC
+Cardoso Moreira
+Carapebus
+Paduano
+Rio Sao Paulo
+Agua Verde
+Engenheiro Beltrao
+Francisco Beltrao
+Palestra Italia-PR
+Legiao
+Planaltina
+Brazlandia
+Samambaia
+Botafogo-DF
+Chapadinha
+Santa Quiteria
+Libermorro
+Sul America-AM
+Capitao Poco
+Itupiranga
+Santa Rosa-PA
+Caete
+Sao Francisco-PA
+Canaa
+Amazonia Independente
+Carajas
+Gaviao Kyikateje
+Tupan
+Pimentense
+Porto Velho EC
+Araguaia
+Cuiaba Arsenal
+Itaberai
+Monte Cristo
+Zumbi
+CEO
+Jacioba
+Monte Roraima
+Real-RR|Real Esporte Clube
+Progresso-RR
+Independente-AP
+Sao Jose-AP
+Juventus-AC
+Comercial-MS
+Operario-MS
+Inter de Bebedouro
+Uniao Mogi
+Lencoense
+Flamengo de Guarulhos
+AD Guarulhos|Guarulhos
+Sao Vicente AC
+Guacuano
+Amparo AC
+Pirassununguense
+Pao de Acucar EC
+Sampaio Correa-RJ|Sampaio Correa de Saquarema
+Ituiutaba
+Nacional de Muriae
+Nacional de Uberaba
+Atletico Tres Coracoes
+Minas Boca
+Varginha EC
+Oeirense
+Amadense
+Almirante Barroso
+Centro Olimpico
+Clube Atletico Indiano
+Primeiro de Maio
+Abaete
+Riacho City
+Maguary
+Cabense
+Vera Cruz-PE
+Centro Limoeirense
+Ypiranga-PE
+Barreiros
+Maranguape
+Limoeiro
+Sport Lagoa Seca
+Queimadense
+Joseense
+Americano-RS
+Capixaba
+Sao Mateus
+Internacional de Curitiba
+Savoia
+Foz Cataratas
+Nacional Borbense
+Ferroviario-RO
+Sao Francisco-AC
+Atletico Ceilandense
+Quirinopolis
+Umuarama
+Luzitania
+Yale Atletico Clube
+Uniao Suzano
+Caicara
+Maruinense
+Atlantico
+Floriano
+Timon EC
+Sao Paulo Railway
+Americano-SP

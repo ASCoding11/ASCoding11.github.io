@@ -1883,6 +1883,301 @@ Cucumber kombucha
 Cayenne lemonade|Master cleanse lemonade
 Cayenne shot
 Cascara soda|Cascara fizz
+Cafe frappe
+Cafe glace
+Cafe liegeois
+Caramel ribbon crunch frappuccino
+Caramel cold brew
+Caramel cloud macchiato
+Caramel iced coffee
+Carob milk
+Chai frappuccino
+Charged lemonade
+Cherry Slurpee
+Cherry slushie
+Cherry Gatorade
+Cherry Powerade
+Chocolate Frosty|frosty
+Chocolate Frappuccino
+Chocolate cream cold brew
+Cha dam yen
+Cimarron
+Chicha
+Cinnamon horchata
+Coconut shake
+Coconut frappe
+Coconut matcha
+Coffee soda
+Coffee float
+Coffee cabinet
+Coffee Coolatta
+Cold brew latte
+Creamsicle soda
+Cucumber smoothie
+Cucumber tonic
+Cuban espresso
+Cacao latte
+Cacao smoothie
+Cactus pear juice
+Cantaloupe agua fresca
+Carrot cake latte
+Cookies and cream frappuccino
+Caramel brulee frappuccino
+Crush cream soda
+Cherry Mountain Dew
+Cucumber lime water
+Celery tonic
+Chamomile honey tea
+Coconut cold coffee
+Coconut iced coffee
+Cold milk
+Chocolate soy latte
+Cinnamon dolce frappuccino
+Caramel apple cider float
+Cranberry apple cider
+Caffe Nero coffee
+Costa coffee
+Coffee Bean and Tea Leaf
+Cafe Mocha frappe
+Choco banana shake
+Cherry blossom latte
+Dark hot chocolate
+Nutella hot chocolate
+Pumpkin hot chocolate
+Hot chocolate bomb
+Dark chocolate mocha
+Breve latte
+Red velvet latte
+Peppermint latte
+Irish cream latte
+Butter pecan latte
+Brown butter latte
+Honey oat latte
+Blonde latte
+Honey lavender latte
+Hot milk
+Hot soy milk|doujiang
+Marjoram tea
+Oregano tea
+Basil tea
+Black pepper tea
+Turmeric ginger tea
+Elderberry tea
+Blackberry tea
+Fig leaf tea
+Avocado leaf tea
+Mango leaf tea
+Papaya leaf tea
+Lemon leaf tea
+Orange blossom tea
+Bergamot tea
+Calendula tea
+Lemon myrtle tea
+Eucalyptus tea
+Neem tea
+Reishi tea
+Lion's mane coffee
+Cordyceps tea
+Turkey tail tea
+Mushroom tea
+Yaupon tea
+Sassafras tea
+Greek mountain tea|mountain tea|sideritis tea
+Hyssop tea
+Gotu kola tea
+Kaffir lime leaf tea
+Date seed coffee
+Lupin coffee
+Rye coffee
+Death Wish coffee
+Black Rifle coffee
+Folgers coffee
+Maxwell House coffee
+Pike Place roast coffee
+Atole de arroz
+Abuelita hot chocolate|abuelita
+Teeccino
+Dandy Blend
+Capri Sun Mountain Cooler
+Capri Sun Tropical Punch
+Capri Sun Orange
+Capri Sun Grape
+Capri Sun Lemonade
+Coca-Cola Le Freak
+Coca-Cola Happy Tears
+Coca-Cola K-Wave
+Coca-Cola Green Tea
+Crush Grape|grape crush
+Crush Strawberry|strawberry crush
+Canada Dry Tonic Water
+Canada Dry Club Soda
+Celsius Peach Vibe
+Celsius Arctic Vibe
+Celsius Galaxy Vibe
+Celsius Fantasy Vibe
+Celsius Oasis Vibe
+Celsius Tropical Vibe
+Celsius Sparkling Watermelon
+Celsius Green Apple Cherry
+Coffee lemonade
+Coffee kombucha
+Coffee smoothie
+Coffee granita
+Cold brew lemonade
+Cappuccino Blast
+Cafe Vienna
+Cafe Romano
+Chocolate milk tea
+Chocolate boba
+Chocolate Premier Protein
+Chocolate Boost
+Chocolate Ovaltine
+Chocolate eggnog
+Cherry Fresca
+Cherry Squirt
+Cherry Vimto
+Cherry Tango
+Cherry kefir
+Clementine soda
+Clementine lemonade
+Creamy soda
+Cran-Cherry
+Cran-Mango
+Chai milkshake
+Chamomile latte
+Cacao juice
+Cha nom
+Che
+Chanh day
+Ca phe den
+Caja juice
+Cheong
+Citron ade
+Cold water
+Chestnut milk
+Chickpea milk
+Cardamom lemonade
+Cotton candy lemonade
+Caraway tea
+Cornflower tea
+Coffee leaf tea
+Chinese green tea
+Cream Earl Grey
+Coconut chai
+Citrus tea
+Caramel milk tea
+Caramel steamer
+Chinese tea
+Ume tea|umecha
+Mecha tea
+Benifuuki tea
+Wakoucha tea|japanese black tea
+Shou mei tea
+Gong mei tea
+Lishan tea
+GABA tea
+Tie Luo Han tea
+Bai ji guan tea
+Ya bao tea
+Fu brick tea|fu cha tea
+Mengding ganlu tea
+Zhu ye qing tea
+Enshi yulu tea
+Lu shan yun wu tea
+Huo shan huang ya tea
+Ruby 18 tea|sun moon lake black tea
+Kesar chai|saffron chai
+Lebanese coffee
+Moroccan coffee
+Puerto Rican coffee
+Mexican coffee
+Brazilian coffee
+Java coffee
+Peruvian coffee
+Tanzanian peaberry coffee
+Geisha coffee|panama geisha coffee
+Black ivory coffee
+Pour over coffee
+Cezve coffee|ibrik coffee
+Phin coffee
+Batch brew coffee
+Blonde roast coffee
+Medium roast coffee
+French vanilla cappuccino
+Hazelnut cappuccino
+Mocha java
+Hazelnut mocha
+Cinnamon hot chocolate
+Marshmallow hot chocolate
+Belgian hot chocolate
+French hot chocolate|chocolat chaud
+Italian hot chocolate|cioccolata calda
+Peruvian hot chocolate
+Colombian hot chocolate
+Swiss hot chocolate
+Coconut hot chocolate
+Vegetable broth
+Hot Horlicks
+Hot Ovaltine
+Nestomalt
+Whittard hot chocolate
+Starbucks hot chocolate
+Land O Lakes cocoa
+Godiva hot chocolate
+Lindt hot chocolate
+Max Brenner hot chocolate
+Cambric tea
+Kaffeost
+Hyeonmi cha
+Nokcha
+Gyulpi cha
+Mokka
+Kleiner Schwarzer
+Shai
+Shaah
+Kahve
+Kahawa
+Saffron milk
+Cucumber lemon water
+Cherry cider
+Caramel hot cocoa
+Cinnamon cocoa
+Cookie dough latte
+Cookies and cream latte
+Cereal milk latte
+Caramel cream cold brew
+Chocolate cookie crumble frappuccino
+Cherry latte
+Cherry mocha
+Cranberry bliss latte
+Chestnut latte
+Chocolate hazelnut latte
+Caramel chai
+Caramel cappuccino
+Cinnamon cappuccino
+Coconut cappuccino
+Cherry lemon sundrop
+Cola Zero
+Coca-Cola Light Lemon
+Crystal Light Peach Tea
+Chocolate almond latte
+Coconut milk hot chocolate
+Cereal milkshake
+Candy cane milkshake
+Candy cane latte
+Candy cane hot chocolate
+Cinnamon apple tea
+Cinnamon orange tea
+Coconut water lemonade
+Cucumber watermelon juice
+Cantaloupe lemonade
+Carrot ginger shot
+Celery lemon juice
+Cherry beet juice
+Coconut pineapple water
+Cranberry orange spritzer
+Citrus spritzer
+Cold brew with milk
 
 [drop]
 # Not a drink: a company, and a description from a dictionary.

@@ -45,3 +45,421 @@ Coeur d'Alene
 Managua
 Marquette
 Puno
+
+[add]
+Hammond
+Whiting
+East Chicago
+Portage
+St Joseph Michigan|saint joseph michigan
+Benton Harbor
+South Haven
+Manistee
+Frankfort Michigan
+Harbor Springs
+Cheboygan
+St Ignace|saint ignace
+Escanaba
+Gladstone
+Menominee
+Marinette
+Sturgeon Bay
+Port Washington
+Cudahy
+South Milwaukee
+Zion
+Highland Park
+Lake Forest
+Winnetka
+Wilmette
+Glencoe
+North Chicago
+Houghton
+Hancock
+Munising
+Grand Marais
+Two Harbors
+Silver Bay
+Bayfield
+Washburn
+Harbor Beach
+Port Austin
+Monroe
+Bay Village
+Rocky River
+Euclid
+Willowick
+Eastlake
+Mentor
+Ashtabula
+Conneaut
+North East
+Silver Creek
+Lackawanna
+Sodus Point
+Olcott
+Stoney Creek
+Port Colborne
+Port Dover
+Port Stanley
+Leamington
+Kingsville
+Goderich
+Kincardine
+Port Elgin
+Southampton
+Owen Sound
+Collingwood
+Midland
+Penetanguishene
+Parry Sound
+Meaford
+Grand Bend
+Elliot Lake
+Marathon
+Nipigon
+Terrace Bay
+Picton
+Newport Vermont
+South Burlington
+St Albans|saint albans
+Geneva New York
+Watkins Glen
+Auburn
+Penn Yan
+Hammondsport
+Syracuse
+Jamestown
+Mayville
+Bolton Landing
+Ticonderoga
+Wolfeboro
+Meredith
+Gilford
+Rangeley
+Greenville
+Menasha
+Wayzata
+Excelsior
+White Bear Lake
+Detroit Lakes
+Alexandria
+Bemidji
+Walker
+Albert Lea
+Okoboji
+Clear Lake
+Storm Lake
+Lake Ozark
+Osage Beach
+Branson
+Lakeland
+Winter Haven
+Kissimmee
+Clermont
+Leesburg
+Tavares
+Mount Dora
+Eustis
+Sebring
+Okeechobee
+Clewiston
+Belle Glade
+Pahokee
+Winter Park
+Mandeville
+Slidell
+Rockwall
+Bellevue
+Kirkland
+Renton
+Mercer Island
+Kenmore
+Sandpoint
+Polson
+Bigfork
+Whitefish
+South Lake Tahoe
+Tahoe City
+Incline Village
+Kings Beach
+Lakeport
+Clearlake
+Big Bear Lake
+Lake Arrowhead
+Lake Havasu City
+Page
+Boulder City
+Provo
+Orem
+Saratoga Springs
+Lake Oswego
+Klamath Falls
+Summerland
+Peachland
+Yellowknife
+Hay River
+Gimli
+Kenora
+Fort Frances
+Sudbury|greater sudbury
+North Bay
+Huntsville
+Gravenhurst
+Kawartha Lakes
+La Ronge
+Lac La Biche
+Cold Lake
+Magog
+Lac-Megantic|lac megantic
+Alma
+Mont-Tremblant|mont tremblant
+Sainte-Agathe-des-Monts|sainte agathe des monts
+Chibougamau
+Chapala
+Ajijic
+Patzcuaro
+Valle de Bravo
+Catemaco
+Flores
+Panajachel
+San Pedro La Laguna
+Santiago Atitlan
+Moyogalpa
+San Carlos
+Maracay
+Pucon
+Villarrica
+San Martin de los Andes
+Villa La Angostura
+El Calafate
+Chascomus
+Villa Carlos Paz
+Miramar de Ansenuza
+Pelotas
+Brasilia
+Brienz
+Nyon
+Morges
+Rolle
+Kreuzlingen
+Romanshorn
+Arbon
+Rorschach
+Walenstadt
+Weesen
+St Moritz|saint moritz
+Silvaplana
+Brunnen
+Weggis
+Vitznau
+Fluelen
+Sempach
+Meersburg
+Uberlingen
+Radolfzell
+Langenargen
+Starnberg
+Tutzing
+Herrsching
+Plon
+Eutin
+Gmunden
+St Wolfgang|sankt wolfgang
+St Gilgen|sankt gilgen
+Zell am See
+Velden am Worthersee|velden
+Klagenfurt
+Portschach
+Mondsee
+Neusiedl am See
+Rust
+Podersdorf
+Menaggio
+Varenna
+Tremezzo
+Cernobbio
+Stresa
+Verbania
+Baveno
+Arona
+Luino
+Cannobio
+Orta San Giulio
+Sirmione
+Desenzano del Garda
+Salo
+Malcesine
+Limone sul Garda
+Bardolino
+Lazise
+Peschiera del Garda
+Gardone Riviera
+Iseo
+Lovere
+Passignano sul Trasimeno
+Castiglione del Lago
+Bolsena
+Bracciano
+Castel Gandolfo
+Mantua|mantova
+Evian-les-Bains|evian les bains|evian
+Thonon-les-Bains|thonon les bains
+Aix-les-Bains|aix les bains
+Gerardmer
+Enghien-les-Bains|enghien les bains
+Bohinj
+Siofok
+Balatonfured
+Keszthely
+Tihany
+Fonyod
+Balatonboglar
+Gizycko
+Mikolajki
+Elk
+Augustow
+Ostroda
+Trakai
+Zarasai
+Rostov Veliky
+Pereslavl-Zalessky|pereslavl zalessky
+Ostashkov
+Listvyanka
+Slyudyanka
+Severobaikalsk
+Baikalsk
+Braslaw
+Savonlinna
+Joensuu
+Hameenlinna
+Varkaus
+Heinola
+Mariestad
+Ostersund
+Vasteras
+Stockholm
+Sigtuna
+Strangnas
+Rattvik
+Mora
+Leksand
+Granna
+Askersund
+Vaxjo
+Amal
+Lillehammer
+Hamar
+Gjovik
+Silkeborg
+Viborg
+Bowness-on-Windermere|bowness on windermere
+Windermere
+Ambleside
+Keswick
+Coniston
+Bala
+Killarney
+Enniskillen
+Athlone
+Lelystad
+Enkhuizen
+Hoorn
+Edam
+Lemmer
+Harderwijk
+Struga
+Pogradec
+Shkoder|shkodra
+Virpazar
+Resen
+Varna
+Egirdir
+Beysehir
+Burdur
+Sapanca
+Tatvan
+Ahlat
+Aksehir
+Sevan
+Martuni
+Baku
+Makhachkala
+Turkmenbashi
+Derbent
+Lankaran
+Sumgait
+Tiberias
+Urmia
+Karakol
+Balykchy
+Balkhash
+Naivasha
+Nakuru
+Homa Bay
+Musoma
+Gisenyi|rubavu
+Kibuye|karongi
+Kalemie
+Uvira
+Rumonge
+Mpulungu
+Siavonga
+Kariba
+Mangochi
+Nkhata Bay
+Monkey Bay
+Karonga
+Nkhotakota
+Metangula
+Bahir Dar
+Hawassa|awasa
+Bishoftu|debre zeyit
+Bol
+Akosombo
+Ismailia
+Bizerte
+Suzhou
+Huzhou
+Kunming
+Wuhan
+Chaohu
+Yueyang
+Otsu
+Hikone
+Nagahama
+Kusatsu
+Moriyama
+Omihachiman
+Suwa
+Okaya
+Hakone
+Fujikawaguchiko
+Towada
+Inawashiro
+Chuncheon
+Talisay
+Calamba
+Binangonan
+Los Banos
+Marawi
+Parapat
+Balige
+Nyaungshwe
+Phayao
+Songkhla
+Hanoi
+Dalat|da lat
+Nainital
+Kodaikanal
+Pushkar
+Hyderabad
+Alappuzha
+Mount Abu
+Colombo
+Nuwara Eliya
+Te Anau
+Lake Tekapo|tekapo
+Canberra
+Ballarat
+Lake Macquarie

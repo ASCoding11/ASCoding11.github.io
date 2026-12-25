@@ -87,8 +87,10 @@ ghost or a rating (`counts()`, `ghostStep`); play time and Garage challenges cou
 qualifying. Not modelled: safety car, fuel, weather, a point for the fastest lap. In automated browsers
 `__ss.GP.test` has the parts.
 
-**Driving help** (`aid`, saved as `ss:aid`, all off to begin with; switches in the menu and on the pause screen, no
-effect in Quizstream): *Racing line*, a coloured line ahead of the car, green, yellow where to lift, red where to
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
+**Driving help** (`aid`, saved as `ss:aid`, all off to begin with, except the racing line on a first visit on a phone; switches in the menu and on the pause screen): *Racing line*, a coloured line ahead of the car, green, yellow where to lift, red where to
 brake (`aidLine`, one mesh); *Brake help* slows the car to the speed the next corners allow and *Steering help*
 pulls it toward the line (`aidInput`). The last two are for single player only and mark the car `aided`: its laps
 and races set no leaderboard times and leave no ghost.
@@ -130,7 +132,7 @@ fog is given the `fog` colour as it ends up on screen (`onScreen`). Shadows fall
 (`world.shadowDir`); each car's shadow has the car's shape and is moved the same way in `syncCarMeshes`.
 
 **Scenery** (December 2026; `scenery.js` is the toolkit, `places.js` the places, both loaded after `../carkit.js`):
-every circuit, Quizstream's speedway included, has its own surroundings: sky and light (`look`), hills or mountains
+every circuit has its own surroundings: sky and light (`look`), hills or mountains
 (`land`), sea, river or lake (`water`), a city, landmarks and trees. `buildWorld` makes the road, barriers, fence
 and masts, then calls `SlipstreamScenery.build`. In `places.js`, `mark(...)` is a landmark drawn in code (shapes in
 the spirit of a place, with no real names or logos) and `P[<track id>]` is a circuit; `K.ahead` puts things in view
@@ -146,6 +148,27 @@ dropped during a race if it falls to .6. Materials are kept from one track to th
 `disposeWorld` leaves alone) so the shaders are only built once. The TV cameras ask `world.scn.solid` and
 `world.scn.sees` for a spot with a clear view of the car.
 
+**Loading in slices (December 2026):** the menu used to wait for the first circuit, one long freeze on a phone. Now the menu
+shows first and everything of a circuit is made behind it, a few milliseconds a picture: `newCircuit` is a generator (the
+parts every circuit shares, `makeParts`; the track; the world; then `warm`) that `moreCircuit(ms)` runs from `frame()`.
+`buildTrack`, `buildWorld` and everything in `scenery.js` and `places.js` that takes long are generators too: when you add
+something slow there, `yield` after it, and paint canvases with `ink` before the `yield` (a canvas only notes what is drawn
+and paints it when it is read, so without it all of it lands in one later picture). Start or Go to qualifying pressed early
+says "Getting the circuit ready…" and the race starts by itself (`whenReady`, `onCircuit`); weekend.js waits with
+`G.onTrack` (the numbers) or `G.onCircuit` (the picture too). `setTrack` still does all of it at once, for whatever can't wait
+(online, joining a race that is running). While a circuit is being made the race code has no `T` to drive on: nothing may
+read the track before `whenReady` has run.
+*Warming up:* the first time a shape or a paint is drawn the browser sends it to the graphics chip and prepares its shader,
+which for a whole circuit was a freeze of seconds. `warm` draws each one once into the corner of the picture behind the menu, a
+few at a time, and asks between pictures (`fenceSync`, `behind`) whether the chip is done instead of waiting for it. The
+cars are warmed up beside the building (`warmCars`). In a hurry (`hurry`) it is left out.
+
+**Same speed on a slow screen (December 2026):** `frame()` used to count at most 0.05 s a picture, so a phone drawing fewer
+than 20 a second raced in slow motion, online too. Now it counts up to 0.25 s, still driven in steps of 1/120 s (`stepAll`);
+only after a gap of more than 0.6 s (a phone call, another tab) does it count one short step. Anything that eases a bit
+each step goes through `share(part,dt)`, which is exact at 1/120 s, so races are the same to the last digit as before. A
+paused race on your own is drawn once and then stands still, and a hidden page makes no sound.
+
 **Cars** (redesigned December 2026) come from `MK.racer` in `../carkit.js` (the page loads `../modelkit.js` and
 `../carkit.js` after `../autores.js`) and are built for few draw calls: the body is one mesh (`CAR_GEO.body`, about
 7,000 triangles, 2,850 on touch screens), painted through vertex colours by `paintGeo`, which makes one geometry per
@@ -153,10 +176,15 @@ team and car number that all share the same points and gives each part its own s
 matt); each wheel is one mesh; every body uses the one `MAT.paint` material and every wheel `MAT.wheel`. On
 computers both are `MK.mat` standard materials with soft reflections of the circuit's sky (`carEnv`, floodlights at
 night); on touch screens they stay the plain Phong and Lambert ones with no reflections. `lodCar` swaps a car more
-than about 45 m away (on touch screens every car but yours) to the simple body and wheels, except in Quizstream and
+than about 45 m away (on touch screens every car but yours) to the simple body and wheels, except
 for cars dressed by the Garage. The car's size on the road, its hitbox and its handling are unchanged. A car is
 about 10 draw calls (it was 21), so a full grid in view went from about 650 to about 420. The helmet, rear light,
 boost flame, DRS flap and steering wheel stay separate meshes because the game moves or recolours them.
+*On a phone* the other 21 cars are drawn together (December 2026; `packOn`, `makePack`, `packCars`): one instanced mesh for
+all the bodies, one for each corner's wheels, and so on, with each car's place and colours as numbers beside the shape. A
+grid is about 90 draw calls instead of 310 and looks the same. Such a car still has its own `c.mesh`, but only as places to
+read (`blank`: no shapes or paints of its own), so a new part of a car has to go into `packCars` as well as `makeCarMesh`.
+Your own car, a car dressed by the Garage (`single`) and every car on a computer still use a mesh for each car.
 
 **Dust, smoke and sparks** (`fxCar`, `fxStep`) are one pool of points in one draw call (520 on computers, 260 on
 touch screens): dust on grass and gravel, wheelspin smoke when pulling away, a wisp under heavy braking, sparks at
@@ -169,8 +197,8 @@ shared hat geometry and material from `events.js` (`tkHat`), one extra draw call
 Week switch on the Back Room page (see `events.js` below) once, when it loads (off means no hats are made); it has
 no button of its own.
 
-**Cosmetics (not public yet, `garage.js`):** the page loads `../captains.js`, `../cosmetics.js` and `../wallet.js`,
-and fetches `garage.js` (handing it the game's internals: `COS`; every hook in `index.html` is `if(COS)`) only when
+**Cosmetics (not public yet, `garage.js`):** the page loads `../captains.js` and `../wallet.js`, then `../cosmetics.js`
+once the page is up (`cosFetch`, so it doesn't hold up the menu), and fetches `garage.js` (handing it the game's internals: `COS`; every hook in `index.html` is `if(COS)`) only when
 something needs it: this player may see the Garage (`garageOn`: the cosmetics switch, see `cosmetics.js` below, or
 `?cosmetics=1` on localhost; or the account signed in is one of the site's captains, see `captains.js` below), or
 another driver in the room wears something, in which case the file only dresses that car (no Garage button, nothing
@@ -224,6 +252,34 @@ bots, the collisions or the timing. It has Spanish (`slipstream/es.js`, through 
 box and dash are marked `data-noi18n` and translated with `T()` in the page, and the menu and pause screen have the
 EN | ES switch).
 
-**Quizstream** (`../quizstream/`, the next entry) is this game opened with `?quiz=1`: only then it loads
-`../quizstream/quiz.js`, and the hooks for it (`QUIZ_ON`, `if(QUIZ)`, the car's `qb` in `physics`) do nothing
-otherwise.
+**Quiz mode is gone.** Quizstream, the class quiz version, was this game opened with `?quiz=1`; it was deleted in December 2026
+(see [Archived games](archived-games.md)). Its hooks (`if(QUIZ)`, `QUIZ_ON`, both constants that are never true) are still in
+`index.html` and do nothing; its track, its cars and its files are gone.
+
+**Controllers** (`PAD`, through [controls.js](../site/controls.md)): the left stick steers, RT and LT are throttle and brake as far as
+they are pressed (`PAD.value`), A boost, X or RB DRS, Y camera, View back onto the track, D-pad up the pit stop, D-pad sideways the next
+tyres (or, once you have finished, the next car to watch). `kn(id)` gives what to press on whatever the player is using, and the race
+hints use it (weekend.js too, as `G.kn`).
+
+**Phones (December 2026):** `#hud` is inset by the notch and the home bar, so everything in it is placed from the safe area; `--low` lets the
+touch buttons sit close above the home bar. The road has `touch-action: none`, so two fingers never zoom the page. Nothing sits in the middle of the screen in a race but the start lights and the notes. Upright, the
+speed panel is small and sits above the steering pad (it used to cover your own car) and the lights are beside the map.
+Sideways, the tower shows the first four and you, the ghost's time is under it, the map ends above BRAKE and the first hint is at the bottom edge. The controls lists have a
+touch copy (`.keys.tk`), and Start race (`#readyRow`) stays at the bottom of the practice lobby.
+
+**Upright phones and the brake light (December 2026):** an upright phone used to lose the road at every corner, and your own
+car took more than half the width. On touch screens taller than they are wide (`tallView`, 0 to 1) the driving cameras are
+wider and a little further back, and look round toward where the road goes (`bendAhead`). BRAKE on a touch screen has a yellow
+ring as a corner comes near and turns red when it is time (`cueBrake`, the same speeds as the racing line); a player who sees
+everything a quarter of a second late and only brakes on red gets round clean. Somebody's very first visit on a phone starts with
+the racing line switched on (no `ss:` key saved yet); everybody else keeps what they had. Notes sit in the sky (upright) or above the
+steering pad (sideways), never on your car, and the sideways speed panel is smaller. All of that CSS hangs on `body.own`, which
+is always on. Computers keep their camera and layout.
+
+**On every screen:** the car's body leans on its wheels (`carLean`, `mesh.sprung`: worked out from how speed and heading change, for
+every car, only the picture), an arrow by your position shows a place won or lost (`posNews`), and the results open at your own row.
+
+**Tests:** `node _tests/run.mjs slipstream` (`_tests/games/slipstream.mjs`), which also puts two players in a room.
+How fast it loads and runs on a slow phone, and the limits it has to stay under: [phone-speed.md](../site/phone-speed.md).
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the camera doesn't shake, its distance doesn't change with a slipstream boost, the view stays one width at any speed (72 degrees, before the cockpit and tall-screen extras) and the Grand Prix flag icon doesn't wave (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

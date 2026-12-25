@@ -54,3 +54,565 @@ Sunbeam
 Breville
 Kirby
 Oreck
+
+[add]
+Ariston
+Gorenje
+Atag
+Pelgrim
+Etna
+Smeg Fab
+De Dietrich
+Brandt
+Sauter
+Rosieres
+Scholtes
+Edesa
+Corberó|corbero
+Ufesa
+Taurus
+Cecotec
+Jata
+Orbegozo
+Solac
+Moulinex
+SEB
+Magimix
+Robot Coupe
+Thermomix|vorwerk thermomix
+Vorwerk
+Kobold
+Kärcher|karcher
+Nilfisk
+Sebo Felix
+Shark Navigator
+Shark Rotator
+Dyson V15
+Hoover WindTunnel
+Bissell CrossWave
+Braava
+Samsung Jet Bot
+Dreame
+Narwal
+Shark IQ
+Eureka Forbes
+Leifheit
+Vileda
+Polti
+McCulloch
+Hoover Constellation
+Electrolux Ergorapido
+Kirby Avalir
+Aerus
+Rexair
+Hyla
+Vorwerk Kobold
+Cirrus
+Windsor
+Clarke
+ProTeam
+Sanitaire
+Bosch Benchmark
+Fisher Paykel DishDrawer
+Grundig
+Blaupunkt
+Telefunken
+Zanker
+Privileg
+Bomann
+Clatronic
+Severin
+Graef
+Rommelsbacher
+WMF
+Melitta Caffeo
+Siemens EQ
+Saeco Xelsis
+Philips Senseo|senseo
+Dolce Gusto|nescafe dolce gusto
+Lavazza A Modo Mio
+Illy Iperespresso
+Breville Barista Express
+Gaggia Classic
+Rocket Espresso
+ECM
+Profitec
+Lelit
+La Pavoni
+Nuova Simonelli
+Victoria Arduino
+Slayer
+Synesso
+Elektra
+Faema
+Astoria
+La Spaziale
+Expobar
+Quick Mill
+Bezzera
+Ascaso
+Flair
+Cafelat
+Rok
+Wacaco
+Ratio
+Baratza
+Eureka grinders
+Mahlkönig|mahlkonig
+Ditting
+Fellow Ode
+Capresso
+Keurig K-Mini
+Hamilton Beach FlexBrew
+Primula
+Takeya
+OXO
+Zwilling
+Ninja Foodi
+Ninja Speedi
+Instant Vortex
+Philips Airfryer
+Tefal ActiFry|actifry
+Typhur
+Dreo
+Proscenic
+Ultrean
+Innsky
+Emeril Lagasse
+Wolfgang Puck
+Beautiful by Drew Barrymore|beautiful
+Our Place
+Hestan
+Brava
+June Oven
+Tovala
+Anova
+Joule
+Ooni|uuni
+Gozney
+Solo Stove
+Camp Chef
+Recteq
+Z Grills
+Green Mountain Grills
+Louisiana Grills
+Broil King
+Dyna-Glo
+Nexgrill
+Kenmore Elite
+Masterbuilt
+Smokey Mountain
+Oklahoma Joe's
+Lynx
+Alfresco
+Twin Eagles
+DCS
+Fire Magic
+Summerset
+Blaze
+Kalamazoo
+Hestan Outdoor
+Vitamix Ascent
+KitchenAid Artisan
+Wolf Gourmet
+Tribest
+Kuvings
+Breville Juice Fountain
+Nama
+Juicero
+Greenstar
+Norwalk
+Mueller Austria
+Aicok
+Ninja Thirsti
+Drinkmate
+Aarke
+Bevi
+Primo Water
+Avalon
+Frigidaire Gallery
+Frigidaire Professional
+Electrolux Icon
+Signature Kitchen Suite
+LG Studio
+LG Signature
+Samsung Bespoke|bespoke
+Whirlpool Duet
+Whirlpool Cabrio
+Maytag Bravos
+Maytag Centennial
+Huebsch
+Alliance Laundry
+Dexter Laundry
+Continental Girbau
+Electrolux Professional Laundry
+Wascomat
+Milnor
+UniMac
+IPSO
+Girbau
+Westinghouse Australia
+Euromaid
+Robinhood
+Glem Gas
+Ilve Majestic
+Falcon
+Stoves
+Leisure
+Lacanche
+Godin
+Rayburn
+Esse
+Everhot
+Verona
+Capital Cooking
+American Range
+Garland
+Vulcan
+Southbend
+Hobart
+Rational
+Merrychef
+TurboChef
+Alto-Shaam
+Manitowoc
+Hoshizaki
+Scotsman
+Ice-O-Matic
+Follett
+Euhomy
+Silonn
+Vremi
+Koolmore
+EdgeStar
+Avallon
+Summit
+Perlick
+Kegco
+Vinotemp
+Wine Enthusiast
+EuroCave
+Allavino
+Kalamera
+Ivation
+Antarctic Star
+Arctic King
+Commercial Cool
+Big Chill
+Elmira Stove Works
+Northstar
+Unique Appliances
+Heartland
+Bush
+Logik
+Delonghi Icona
+Balmuda
+Bonavita
+Yum Asia
+Tatung
+Buffalo
+Sharp Carousel
+Comfee
+Hermitlux
+Daan Tech
+SPT
+Koblenz
+Giantex
+Costway
+Equator
+Splendide
+LG WashTower
+Samsung FlexWash
+LG TwinWash
+Samsung FlexDry
+Bissell Little Green
+Rug Doctor
+Hoover PowerDash
+Bissell ProHeat
+Bissell Big Green
+Shark Steam Mop
+Swiffer WetJet|swiffer
+Dyson Ball
+Shark Vertex
+Shark Stratos
+Shark Rocket
+Shark WandVac
+Hoover Linx
+Dirt Devil Simpli-Stik
+Eureka Mighty Mite
+Bissell Pet Hair Eraser
+Bissell CleanView
+Bissell Featherweight
+Miele Complete C3
+Miele Triflex
+Oreck XL
+Kirby Sentria
+Prolux
+Shop-Vac
+Vacmaster
+Ridgid
+Metro Vacuum
+Vapamore
+Dupray
+Jiffy Steamer
+Oliso
+Reliable
+Elnapress
+Juki
+Babylock|baby lock
+Elna
+EverSewn
+Necchi
+Xiaomi|mijia
+Roidmi
+Viomi
+Gree
+TCL
+Changhong
+Meiling
+Little Swan
+Royalstar
+Skyworth
+Bear Electric
+Deerma
+Fotile
+Vatti
+Casarte
+Leader
+Iris Ohyama
+National
+Coway
+SK Magic
+Dimchae
+Winia
+Butterfly
+Preethi
+Sujata
+Usha
+Kent RO|kent
+Pigeon
+Inalsa
+Maharaja Whiteline
+Lloyd
+BPL
+Aquaguard
+Livpure
+Kenstar
+Wonderchef
+Hindware
+Elica
+Faber
+Glen
+Sunflame
+Orient Electric
+PEL
+Waves
+Gaba National
+Homage
+Super Asia
+Anex
+Westpoint
+Profilo
+Altus
+Regal
+Fakir
+Arzum
+Sinbo
+Karaca
+Nikai
+Geepas
+Olsenmark
+Krypton
+Snowa
+Entekhab
+Polaris
+Redmond
+Scarlett
+Vitek
+Biryusa
+Pozis
+Stinol
+Nord
+Saratov
+Amica
+Zelmer
+ETA
+Concept
+Cylinda
+Wilfa
+OBH Nordica
+Unold
+Steba
+Princess
+Inventum
+Bourgini
+Zerowatt
+Rex
+Zoppas
+Ariete
+Imetec
+Girmi
+Franke
+Foster
+Barazza
+Bompani
+Nardi
+Lofra
+Officine Gullo
+Thomson
+Calor
+Arthur Martin
+Vedette
+Laden
+Proline
+Essentiel B
+Listo
+Valberg
+Riviera & Bar|riviera et bar
+Cata
+Atma
+Drean
+Gafa
+Patrick
+Consul
+Brastemp
+Arno
+Britânia|britania
+Mondial
+Continental
+Esmaltec
+Dako
+Liliana
+Peabody
+Acros
+IEM
+Indurama
+Haceb
+Challenger
+Imusa
+Universal
+Samurai
+Recco
+Somela
+Fensa
+Mademsa
+Trotter
+Kambrook
+Bellini
+Esatto
+Baumatic
+Lemair
+Defy
+KIC
+Univa
+Bennett Read
+Mellerware
+Beaumark
+Moffat
+McClary
+Coldspot
+Chambers
+Wedgewood
+Modern Maid
+Gaffers & Sattler
+Lady Kenmore
+Hamilton
+Apex
+Landers Frary & Clark
+Lewyt
+Regina
+Scott Fetzer
+Health-Mor
+Curtis
+Fetco
+Grindmaster
+Lindhaus
+Ghibli
+Pullman
+Tennant
+Taski
+Pacvac
+Wertheim
+Thomas
+Sencor
+Beldray
+Ewbank
+Moosoo
+Dibea
+Inse
+Ilife
+Yeedi
+Lefant
+Trifo
+Matic
+Wyze
+Lydsto
+Ultenic
+Airrobo
+Laresar
+Kyvol
+Coredy
+Mamibot
+bObsweep|bobsweep
+Moneual
+Hobot
+Everybot
+Uwant
+Lubluelu
+Tikom
+Honiture
+Holstein Housewares
+Courant
+Brentwood
+Commercial Chef
+Toastess
+Nesco
+Excalibur
+Magic Mill
+Lakeland
+Salter
+Tower
+Igenix
+Cookworks
+Andrew James
+Judge
+Lello
+Musso
+Whirley Pop
+Great Northern Popcorn
+Breadman
+Welbilt
+Inkbird
+Wancle
+Mealthy
+Yedi
+Crock-Pot Express
+Power Pressure Cooker XL
+Kenwood Chef
+Bosch MUM
+Goldstar|lucky goldstar
+Radarange|amana radarange
+Litton
+Lagostina
+Bosch Styline
+Duronic
+Klarstein
+Aigostar
+Ambiano
+Silvercrest
+Medion
+Quigg
+Bestron
+Domo
+Trebs
+Fritel
+Solis
+Kitchen Craft
+Elite Platinum
+Maxi-Matic
+Sensio
+Bella Housewares
+Ninja Woodfire
+Weber Spirit
+Napoleon Grills
+Kitchen Living

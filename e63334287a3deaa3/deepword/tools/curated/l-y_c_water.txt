@@ -40,3 +40,471 @@ Rainbow Fish
 Ponyo
 Kwazii
 Tick-Tock the Crocodile
+
+[add]
+Oscar|oscar shark tale
+Lola
+Ernie and Bernie
+Crazy Joe
+Frankie
+Madison
+Aquamarine
+Lilo
+Nani
+David Kawena
+Sina
+Kakamora
+Captain Haddock
+Captain Birdseye
+Captain Pugwash
+Sea Captain|captain mccallister
+Bulstrode
+Salty
+Cranky
+Theodore Tugboat|theodore
+Emily|emily tugboat
+Foduck
+Bedford the buoy|bedford
+Ten Cents
+Sunshine|sunshine tugs
+Big Mac
+Zorran
+Captain Star
+Daffney
+Tooter
+Junior Wetworth
+Occy
+Vegimals
+Francois Turbot
+Splash|splash and bubbles
+Dunk
+Ripple
+Baba|puffin rock
+Mole
+Otter
+Mr Mallard|mrs mallard
+Sosuke
+Fujimoto
+Granmamare
+Haku
+Sokka
+Gran Gran
+Hakoda
+Yue
+Pakku
+Korra
+Unalaq
+Tonraq
+Hama
+Lo'ak|loak
+Tonowari
+Ronal
+Tsireya
+Aonung
+Payakan
+Kiri
+Moaning Myrtle
+Grindylow
+Giant Squid
+Merpeople
+Murcus
+Ramandu
+Santiago
+Manolin
+Bruce
+Quint
+Martin Brody
+Matt Hooper
+Starbuck
+Stubb
+Flask
+Tashtego
+Daggoo
+Pip
+Jim Hawkins
+Captain Flint
+Ben Gunn
+Billy Bones
+Mr Smee|smee
+Tiger Lily
+Tia Dalma
+Joshamee Gibbs|gibbs
+Pintel
+Ragetti
+Bootstrap Bill|bootstrap bill turner
+Syrena
+Blackbeard
+Angelica
+Philip Swift
+Salazar|armando salazar
+Henry Turner
+Carina Smyth
+Captain Teague
+Sao Feng
+Monkey D. Luffy|luffy
+Roronoa Zoro|zoro
+Nami
+Usopp
+Sanji
+Tony Tony Chopper|chopper
+Nico Robin
+Franky
+Brook
+Shanks
+Whitebeard
+Buggy
+Portgas D. Ace|ace
+Fisher Tiger
+Camie
+Pappag
+Hody Jones
+Fukaboshi
+Laboon
+Surume
+Ryuboshi
+Manboshi
+Otohime
+Kuroobi
+Suigetsu|suigetsu hojuki
+Lady Dorma
+Stingray
+Lagoon Boy
+Fisherman
+Starro
+Storm the seahorse|storm
+Tula
+Garth
+Arthur Curry
+Man-Thing|man thing
+Amphibian Man
+Elisa Esposito
+Gonzo the pirate|gonzo
+Niko
+Jabun
+Laruto
+Ralis
+Rutela
+Octorok
+Dorrie
+Plessie
+Noki
+Huckit Crab
+Lunge Fish
+Sushi
+Enguarde
+Glimmer
+Lockjaw
+Croctopus
+Squidge
+Puftup
+Clambo
+Kaptain K. Rool|kaptain k rool
+Acro
+Fatty Puffer
+Clanker
+Captain Blubber
+Snacker
+Jolly Roger
+Lord Woo Fak Fak
+Merrick
+Megalodon
+Reaper Leviathan
+Sea Emperor
+Peeper
+Cuddlefish
+Fishstick
+Triggerfish
+Drowned
+Guardian
+Elder Guardian
+Axolotl
+Glow Squid
+Rockhopper
+Guybrush Threepwood|guybrush
+Elaine Marley
+LeChuck
+Murray the skull|murray
+Big Daddy
+Little Sister
+Andrew Ryan
+Atlas|atlas bioshock
+Brigid Tenenbaum
+Sander Cohen
+Frank Fontaine
+Sailor Neptune|michiru kaioh
+Sailor Mercury|ami mizuno
+Lucia|lucia nanami
+Hanon
+Rina
+Misty
+Lana
+Nessa
+Wallace
+Juan
+Crasher Wake
+Marlon
+Archie|team aqua archie
+Shelly
+Matt|team aqua matt
+Daisy|daisy waterflower
+Lily|lily waterflower
+Violet|violet waterflower
+Siebold
+Master Roshi
+Umigame|turtle dragon ball
+Gomamon
+Seadramon
+MarineAngemon
+Mako Tsunami
+Haruka Nanase
+Porco Rosso
+Umi Matsuzaki
+Lombre
+Surskit
+Azurill
+Bibarel
+Panpour
+Simipour
+Palpitoad
+Seismitoad
+Carracosta
+Binacle
+Barbaracle
+Wimpod
+Golisopod
+Dewpider
+Slowking
+Overqwil
+Basculegion
+Cursola
+Eelektross
+Tynamo
+Stunfisk
+Inkay
+Malamar
+Mitch Buchannon
+C.J. Parker|cj parker
+Hobie
+Thurston Howell|mr howell
+Lovey Howell|mrs howell
+Ginger|ginger grant
+Mary Ann
+The Professor|professor hinkley
+Captain Stubing
+Julie McCoy
+Isaac Washington|isaac
+Gopher
+Zack Martin|zack
+Cody Martin|cody
+London Tipton|london
+Bailey Pickett
+Mr Moseby
+Milo|fish hooks milo
+Bea Goldfishberg
+Antaeus
+Ant Nekton
+Will Nekton
+Kaiko
+Fontaine Nekton|fontaine
+Old Man Jenkins
+Nat Peterson
+Fred|my leg
+Scooter
+Mama Krabs
+Betsy Krabs
+Harold SquarePants|harold squarepants
+Margaret SquarePants|margaret squarepants
+Grandma SquarePants
+Stanley SquarePants
+Flying Dutchman
+Potty the parrot|potty
+Princess Mindy
+DoodleBob
+Bubble Buddy
+Squidina Star
+Cecil Star
+Bunny Star
+GrandPat
+Painty the Pirate
+Sheldon|sheldon seahorse
+Peach|peach finding nemo
+Flo
+Charlie|charlie dory dad
+Jenny|jenny dory mom
+Becky
+Grimsby
+Max|max little mermaid
+Carlotta
+Chef Louis
+Vanessa
+Harold the seahorse
+Undertow
+Tip and Dash
+Evinrude
+Madame Medusa
+Brutus and Nero
+Ellie Mae
+Tiana
+Prince Naveen
+Ray|ray firefly
+Mama Odie
+Juju
+Grandmother Willow
+Cleo|cleo goldfish
+Little Toot
+Hyacinth Hippo
+Elliott
+Lampie
+Nora
+Kida
+King Kashekim|kashekim nedakh
+Giulia Marcovaldo|giulia
+Massimo Marcovaldo|massimo
+Ercole Visconti|ercole
+Daniela Paguro|daniela
+Lorenzo Paguro|lorenzo
+Grandma Paguro
+Uncle Ugo
+Wade Ripple
+Brook Ripple
+Alan Ripple
+Lake Ripple
+Eddie Ripple
+Harold Ripple
+Shrek
+Fiona|princess fiona
+Private
+Rico
+Gloria|gloria happy feet
+Ramon
+Memphis
+Norma Jean
+Erik
+Will the Krill
+Bill the Krill
+Sven
+Cody Maverick
+Lani|lani aliikai
+Chicken Joe
+Big Z
+Tank Evans
+Roddy
+Rita
+The Toad
+Le Frog
+Captain Gutt
+Shira
+Squint
+Flynn
+Raz
+Gupta
+Mr Fish
+Zac Blakely|zac
+Lyla
+Nixie
+Sirena
+Mimmi
+Ondina
+Weilan
+Sea Witch
+Rusalka
+Vodyanoy
+Nix|nixie
+Lorelei
+Kelpie
+Each-uisge|each uisge
+Blue Men of the Minch
+Nessie
+Finfolk
+Jenny Greenteeth
+Peg Powler
+Varuna
+Ganga
+Makara
+Dragon King|longwang
+Mazu
+Yemaya|yemoja
+Oshun
+Olokun
+Mami Wata
+Sedna
+Bunyip
+Rainbow Serpent
+Kanaloa
+Tangaroa
+Bakunawa
+Sobek
+Hapi
+Tiamat
+Enki
+Oannes
+Triton
+Thetis
+Galatea
+Oceanus
+Tethys
+Pontus
+Nereids
+Oceanids
+Glaucus
+Phorcys
+Ceto
+Doris
+Leucothea
+Aegir
+Ran
+Njord
+Manannan mac Lir|manannan
+Ryujin
+Otohime princess|otohime
+Urashima Taro
+Kappa
+Umibozu
+Nimue
+Grendel's mother|grendels mother
+Grendel
+Noah
+Calypso
+Circe
+Nausicaa
+Sirens
+Tom Sawyer
+Huckleberry Finn
+Steamboat Willie
+Captain Pete
+Olive Oyl
+Swee'Pea|sweepea|swee pea
+Sea Hag
+Alice the Goon
+Charlie the Tuna
+Gorton's Fisherman|gortons fisherman
+Mariner
+Pi Patel|pi
+Richard Parker
+Chuck Noland
+Wilson
+Jesse|jesse free willy
+Winter|winter the dolphin
+Shamu
+Seabert
+Sammy|sammy the turtle
+Rubber Duckie
+Dorothy the goldfish
+Pogo
+Albert Alligator
+Churchy LaFemme
+Mr Grinling
+Katie Morag
+Brunhilde
+Ned Land
+Professor Aronnax|pierre aronnax
+Conseil
+Ericka
+Captain Feathersword
+Paddle-to-the-Sea|paddle to the sea
+Hans Brinker
+Jack Aubrey
+Horatio Hornblower|hornblower
+Odysseus
+Jackson Hyde
+Sea-Monkeys|sea monkeys

@@ -84,3 +84,6 @@ cartographer
 croupier
 cobbler
 cellist
+
+[drop]
+demagogue

@@ -5,17 +5,21 @@
   'use strict';
   const MO = window.MO, L = MO.level = {}, PR = MO.props;
 
-  L.build = (def) => {
-    const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys;
+  L.build = (def) => { for (const f of L.steps(def)) f(); };
+  /* the same in pieces, to be run in this order: the campaign's menu is up while its world is built (main.js), and the page can answer between two of them */
+  L.steps = (def) => { const R = MO.R, S = R.scene, b = new MO.Builder(), P = MO.phys; return [() => {
     P.reset(); PR.lights.length = 0; PR.dry.length = 0; PR.fires.length = 0; PR.scorch.length = 0; PR.burning.length = 0; PR.wear.length = 0; PR.craters.length = 0; PR.seed(def.seed || 6644);
     MO.ground.build(def.paint, def.flow, def.sea);
+  }, () => {
     L.def = def; L.posts = []; L.gates = []; L.targets = [];
     MO.lightBoxes = R.Q.name === 'low';      // (see lightBox in geo.js)
     PR.winter = !!MO.mood.snow;      // a winter map: broadleaf trees bare (props.js)
     def.build(b, L, MO.rng((def.seed || 6644) + 33));
     PR.backdrop(b, def.backdrop || 118, def.backdropSkip);      // backdropSkip(x, z): no far hills there (the sea)
     MO.lightBoxes = false;
+  }, () => {
     L.meshes = b.build(S, { chunk: 40 });
+  }, () => {
     P.add(b.colliders);
     // the world's edge: you cannot leave the map
     const E = def.edge || 70;
@@ -42,7 +46,7 @@
     MO.wear.paint(PR.wear);
     if (MO.mood.snow && MO.ground.snowField) MO.ground.snowField(def, L, P.boxes);
     if (MO.weather) MO.weather.init(def);      // snow, ash, the fires of the wrecks (weather.js)
-  };
+  }]; };
 
   /* grass: thin blades in tufts wherever the mask says grass, as one mesh, each a clump leaning outward, dark at the root and paler to the tip. They
      lean in gusts (vertex shader). A mission with water can give reeds(x, z) (0 to 1): beds of tall straw-coloured reeds in
@@ -87,6 +91,7 @@
       m.onBeforeCompile = (sh, r) => { ob(sh, r); const f = sh.fragmentShader;
         if (f.indexOf(a) > 0 && f.indexOf(e) > f.indexOf(a)) sh.fragmentShader = f.replace(a, 'vec3 bS0 = reflectedLight.directSpecular;\n' + a).replace(e, 'reflectedLight.directSpecular = bS0 + (reflectedLight.directSpecular - bS0) * 0.2;\n' + e); }; }
     L.grass = new THREE.Group(); L.grass.matrixAutoUpdate = false; S.add(L.grass);
+    if (!reeds) MO.on('reflect', (on) => { L.grass.visible = !on; });      // (short grass is left out of the puddles' mirror; the reeds along a river are not)
     for (const key in cells) { const q = cells[key], ts = q.t, n = ts.length * T9, p = new Float32Array(n + q.p.length), nn = new Float32Array(p.length), u = new Float32Array(p.length / 3 * 2), c = new Float32Array(p.length);
       ts.forEach((t, i) => { p.set(P.subarray(t * T9, t * T9 + T9), i * T9); nn.set(N.subarray(t * T9, t * T9 + T9), i * T9); u.set(U.subarray(t * T6, t * T6 + T6), i * T6); c.set(C.subarray(t * T9, t * T9 + T9), i * T9); });
       p.set(q.p, n); nn.set(q.n, n); u.set(q.u, n / 3 * 2); c.set(q.c, n);

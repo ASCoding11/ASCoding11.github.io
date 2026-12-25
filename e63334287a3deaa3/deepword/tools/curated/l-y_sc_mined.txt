@@ -45,3 +45,8 @@ gypsum
 talc
 graphite
 phosphate
+
+[add]
+rocks|stone
+gems|jewels
+natural gas|gas

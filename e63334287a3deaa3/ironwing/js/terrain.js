@@ -235,7 +235,16 @@
      fixed numbers. */
   const TER_PARS = `
     uniform sampler2D tSplat, tMacro, tDetA, tDetB, tWorn; uniform vec4 uIslP, uTer, uWornP; uniform vec3 uSand, uGrass, uJungle, uRock, uDirt, uWorn;
-    vec3 iwNw; float iwAo, iwRough;`;
+    vec3 iwNw; float iwAo, iwRough;
+    // rock on one plane: .xy its slopes, .z how high it stands. A big tile for the breaks that show from afar and, close by, a small
+    // one (the big one is turned, so their repeats never line up). lod: how small to look it up, worked out once by the caller, so it
+    // can be asked for inside an if (looking it up by its gradients there cost half as much again as all the rest of the ground)
+    vec3 iwRock(vec2 p, float lod, float farK) {
+      vec2 q = vec2(p.x * 0.00477 - p.y * 0.00386, p.x * 0.00386 + p.y * 0.00477) + 0.31;      // (163 m)
+      vec3 r = vec3((textureLod(tDetB, q, lod - 2.1).ba - 0.5) * 1.25, textureLod(tDetA, q, lod - 2.1).a);
+      if (farK < 0.98) r.xy += (textureLod(tDetB, p / 37.0, lod).ba - 0.5) * 0.9 * (1.0 - farK);
+      return r;
+    }`;
   const TER_COLOR = `
     {
       vec2 iuv = (vIwW.xz - uIslP.xy) * uIslP.z + 0.5, wq = vIwW.xz;
@@ -244,24 +253,35 @@
       vec4 d1 = texture2D(tDetA, wq / 11.0), d2 = texture2D(tDetA, wq / 73.0), d3 = texture2D(tDetA, wq / 470.0);
       // the canopy: two layers of crowns at different sizes and angles, the taller showing, so the tile's repeats never line up
       vec2 cq = wq / 41.0 + (d2.gr - 0.5) * 0.1, cq2 = vec2(wq.x * 0.829 - wq.y * 0.559, wq.x * 0.559 + wq.y * 0.829) / 59.0 + 0.37;
-      vec4 cA = texture2D(tDetA, cq), cB = texture2D(tDetA, cq2);
-      // rock far away: a bigger copy of the tile, turned, takes over from the small one, so a distant face shows the
-      // rock's big breaks and never the small tile's repeats as a weave
-      vec2 wr = vec2(wq.x * 0.777 - wq.y * 0.629, wq.x * 0.629 + wq.y * 0.777); float farK = smoothstep(350.0, 1800.0, dist);
-      vec4 rN = mix(texture2D(tDetB, wq / 31.0), texture2D(tDetB, wr / 149.0 + 0.31), farK);
-      float rA = mix(d2.a, texture2D(tDetA, wr / 263.0 + 0.17).a, farK * 0.8);
-      float pick = step(cB.b * 0.92, cA.b); vec4 cN = mix(texture2D(tDetB, cq2), texture2D(tDetB, cq), pick);
+      vec4 cA = texture2D(tDetA, cq), cB = texture2D(tDetA, cq2), cN = mix(texture2D(tDetB, cq2), texture2D(tDetB, cq), step(cB.b * 0.92, cA.b));
+      vec3 nw = vec3(mc.r * 2.0 - 1.0, 0.0, mc.g * 2.0 - 1.0); nw.y = sqrt(max(0.04, 1.0 - dot(nw.xz, nw.xz)));
+      // rock: laid on from above where the ground is flat and from the side where it is a cliff (from above only, a steep face drew
+      // the picture out into long streaks, and the mountains of the Narrows looked woven). Only the planes that show are looked up
+      vec3 gx = dFdx(vIwW), gy = dFdy(vIwW); float lodR = 0.25 * log2(dot(gx, gx) * dot(gy, gy) + 1e-9) + 2.5;      // (a 37 m tile of 256 dots)
+      vec3 rB = vec3(0.0), rW = pow(abs(nw), vec3(6.0)); float rA = 0.35;
+      if (sp.a > 0.01) {
+        rW = max(rW / (rW.x + rW.y + rW.z) - 0.12, 0.0); rW /= rW.x + rW.y + rW.z; rA = 0.0; vec3 t; float farK = smoothstep(FAR0, FAR1, dist);
+        if (rW.y > 0.0) { t = iwRock(wq, lodR, farK) * rW.y; rB.xz += t.xy; rA += t.z; }
+        if (rW.x > 0.0) { t = iwRock(vIwW.zy, lodR, farK) * rW.x; rB.zy += t.xy; rA += t.z; }
+        if (rW.z > 0.0) { t = iwRock(vIwW.xy, lodR, farK) * rW.z; rB.xy += t.xy; rA += t.z; }
+        rA = rA * 0.6 + d3.a * 0.4;
+      }
       float dirtW = max(0.0, 1.0 - sp.r - sp.g - sp.b - sp.a), crown = max(cA.b, cB.b * 0.92) * (0.62 + 0.76 * d2.g);
       vec3 sand = uSand * (0.84 + 0.3 * (d1.r - 0.5) * nearK + 0.2 * (d3.g - 0.5));
       vec3 grass = mix(uGrass, uGrass * vec3(1.3, 1.14, 0.66), smoothstep(0.38, 0.72, d3.g)) * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 forest = mix(uJungle, uJungle * vec3(1.5, 1.3, 0.8), smoothstep(0.42, 0.7, d3.g) * 0.7) * (0.36 + 1.05 * crown) * (0.75 + 0.5 * d2.r);
-      // rock in layers, which fade out before they would be thinner than a pixel (or a far cliff turns to moire)
-      float sph = vIwW.y * 0.42 + d2.r * 5.0 + d3.a * 3.0, strata = 0.84 + 0.16 * sin(sph) * (1.0 - smoothstep(0.5, 1.6, fwidth(sph)));
-      vec3 rock = uRock * (0.6 + 0.6 * rA) * strata * (0.85 + 0.3 * (d1.a - 0.5) * nearK);
+      // in layers, tilted a little, thick ones and thin ones (evenly spaced lines read as cloth), each its own shade of the rock
+      float along = wq.x * 0.62 + wq.y * 0.78, lay = vIwW.y + along * 0.07 + (rA - 0.35) * 46.0;
+      float band = texture2D(tDetA, vec2(lay / 420.0, along / 5200.0)).g, strata = 0.44 + 0.76 * band;
+      #ifdef FINE
+      strata += 0.42 * (texture2D(tDetA, vec2(lay / 97.0 + 0.4, along / 1700.0)).g - 0.5) * (1.0 - smoothstep(900.0, 4000.0, dist));
+      #endif
+      vec3 rock = uRock * mix(vec3(0.9, 0.97, 1.05), vec3(1.03, 1.0, 0.94), smoothstep(0.35, 0.65, band)) * (0.32 + 1.45 * rA) * strata * (1.0 + 0.3 * (d1.a - 0.5) * nearK);
+      // grass and moss on what faces up, below the snow
+      rock = mix(rock, uGrass * (0.55 + 0.5 * d2.g), uTer.y * smoothstep(0.02, 0.3, rB.y + (d3.g - 0.5) * 0.5) * (1.0 - smoothstep(uTer.x * 0.35, uTer.x * 0.85, vIwW.y)));
       vec3 dirt = uDirt * (0.78 + 0.4 * d2.g + 0.3 * (d1.r - 0.5) * nearK);
       vec3 al = sand * sp.r + grass * sp.g + forest * sp.b + rock * sp.a + dirt * dirtW;
       al = mix(al, uWorn * (0.8 + 0.34 * d2.g + 0.3 * (d1.r - 0.5) * nearK), texture2D(tWorn, (wq - uWornP.xy) * uWornP.zw).r);      // trodden bare round the guns and stores (T.worn)
-      vec3 nw = vec3(mc.r * 2.0 - 1.0, 0.0, mc.g * 2.0 - 1.0); nw.y = sqrt(max(0.04, 1.0 - dot(nw.xz, nw.xz)));
       // snow above the line, where the ground is not too steep to hold it
       float snow = uTer.x > 0.0 ? smoothstep(uTer.x - 40.0, uTer.x + 60.0, vIwW.y + (d3.g - 0.5) * 160.0) * smoothstep(0.5, 0.78, nw.y + (d2.a - 0.5) * 0.25) : 0.0;
       al = mix(al, vec3(0.84, 0.88, 0.93), snow);
@@ -269,8 +289,8 @@
       float wet = (1.0 - smoothstep(0.3, 1.7, vIwW.y)) * sp.r;
       diffuseColor.rgb = al * (1.0 - 0.42 * wet);
       iwRough = mix(mix(0.95, 0.62, snow), 0.22, wet);
-      vec2 bump = ((cN.rg - 0.5) * 2.4 * sp.b + (rN.ba - 0.5) * 1.5 * sp.a * (1.0 - snow * 0.7)) * (1.0 - smoothstep(1800.0, 6000.0, dist));
-      iwNw = normalize(nw + vec3(bump.x, 0.0, bump.y));
+      vec2 bump = (cN.rg - 0.5) * 2.4 * sp.b;
+      iwNw = normalize(nw + (vec3(bump.x, 0.0, bump.y) + rB * 1.5 * sp.a * (1.0 - snow * 0.7)) * (1.0 - smoothstep(1800.0, 6000.0, dist)));
       iwAo = mix(1.0, mc.b, 0.9) * (1.0 - 0.4 * sp.b * (1.0 - crown));      // and the gaps between the crowns are dark
       iwSunK = mc.a * (1.0 - 0.5 * sp.b * (1.0 - smoothstep(0.1, 0.5, crown)));
     }`;
@@ -300,10 +320,10 @@
   T.material = function (I) {
     const spec = I.spec, D = detail(), type = spec.type || 'isle';
     const U = { tSplat: { value: I.splat }, tMacro: { value: I.macro }, tDetA: { value: D.a }, tDetB: { value: D.b }, uIslP: { value: new THREE.Vector4(I.x, I.z, 1 / I.size, 0) },
-      uTer: { value: new THREE.Vector4(spec.snow || 0, 0, 0, 0) }, tWorn: { value: none() }, uWornP: { value: new THREE.Vector4() }, uWorn: { value: lin(spec.worn || (type === 'volcano' ? '#9a8b74' : type === 'range' ? '#988c76' : '#b89f70')) },
+      uTer: { value: new THREE.Vector4(spec.snow || 0, spec.snow ? 0.6 : 0, 0, 0) }, tWorn: { value: none() }, uWornP: { value: new THREE.Vector4() }, uWorn: { value: lin(spec.worn || (type === 'volcano' ? '#9a8b74' : type === 'range' ? '#988c76' : '#b89f70')) },
       uSand: { value: lin(spec.sand || (type === 'volcano' ? '#57514a' : type === 'range' ? '#8d8878' : '#d8c9a2')) }, uGrass: { value: lin(spec.grass || (type === 'range' ? '#59683f' : '#58703c')) },
       uJungle: { value: lin(spec.jungle || (type === 'range' ? '#2c4530' : '#2f4b2a')) }, uRock: { value: lin(spec.rock || (type === 'volcano' ? '#4a4541' : '#77736a')) }, uDirt: { value: lin(spec.dirt || '#8b7a58') } };
-    I.U = U; const m = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0, envMapIntensity: 0.55 }); m.userData.linear = true;
+    I.U = U; const m = new THREE.MeshStandardMaterial({ roughness: 0.93, metalness: 0, envMapIntensity: 0.55 }); m.userData.linear = true; const fine = W.Q.name !== 'low'; m.defines = Object.assign({}, m.defines, fine ? { FINE: '', FAR0: '120.0', FAR1: '900.0' } : { FAR0: '60.0', FAR1: '420.0' });
     m.onBeforeCompile = function (sh) {
       THREE.Material.prototype.onBeforeCompile.call(this, sh); Object.assign(sh.uniforms, U);
       sh.fragmentShader = sh.fragmentShader.replace('#include <lights_pars_begin>', '#include <lights_pars_begin>\n' + TER_PARS)

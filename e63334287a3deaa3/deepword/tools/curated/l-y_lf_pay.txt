@@ -55,3 +55,6 @@ IOU
 Favor
 Wampum
 Traveler's check
+
+[drop]
+mark weight

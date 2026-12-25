@@ -87,8 +87,9 @@
       { aiAim: 0.78, dmgTaken: 0.7, aiTurn: 0.7, seek: 1, react: 0.35, onYou: 3, hitYou: 1.7, hitWing: 0.7, aaAim: 0.65, assist: 0.6 }
     ],
     cam: { dist: 17, up: 4.2, fov: 62, fovBoost: 6, lag: 7,  // m behind, m above, degrees, degrees at top speed, 1/s
+      side: [23, 7], tall: [30, 6.5],                          // by touch, the phone held sideways or upright: m behind and m above, so that your own aircraft is smaller and lower and what is ahead stays in view
       clear: 1800, faint: 0.42 },                              // m from a bomb or rocket target at which your own aircraft goes see-through, and how much of it is left
-    touch: { bank: 1.3, climb: 45 * Math.PI / 180, dive: 60 * Math.PI / 180, deep: 0.8 },      // the thumb's stick (flight.js, askTurn): rad of bank just before the tightest turn, the steepest climb and dive, and from where down is a dive held on purpose
+    touch: { bank: 1.3, climb: 45 * Math.PI / 180, dive: 60 * Math.PI / 180, deep: 0.8, near: 1100, cone: 9 * Math.PI / 180, slow: 0.5, draw: 0.7 },      // the thumb's stick (flight.js, askTurn): rad of bank just before the tightest turn, the steepest climb and dive, and from where down is a dive held on purpose; near, cone, slow: with an enemy this close (m) and this near the nose a small push turns by this much of itself, all the way over by all of it; draw: how much the nose is drawn to one that near
     autoland: { range: 9000, clear: 2200, home: 1500, tail: 800, drive: [1.5, 3, 6], speed: 52, cut: 900, again: 550 },   // m; m (no fighter that is after you nearer); m from the deck inside which only one behind you, nearer than tail and pointing at you, stops it (on Recruit nobody); s before the deck's guns drive him off there, by difficulty; m/s on finals; m from touchdown where the picture comes back (and after the first one of a mission)
     // the way back out after rearming on a strike mission (flight.js, wayBack): m short of the target, m from any enemy aircraft, m from heavy guns; and the height
     // and speed (the jet's too) you would have there after launching from the deck: higher and faster, the ships' guns hurt you more
@@ -108,7 +109,7 @@
     sit: 0                             // degrees nose-up on its wheels (a nose wheel sits level; the tail-wheel fighter: 6)
   });
   /* the numbers in force. A mission can have its own for some of them on Regular (`regular`) and on Veteran (`veteran`): GENTLE where
-     the better enemy pilots would be too much, in Flight School, Dawn Strike and The Narrows. Recruit is the same in every mission.
+     the better enemy pilots would be too much, in Flight School, Dawn Strike, The Narrows and Last Light. Recruit is the same in every mission.
      Scramble puts a row of its own in M.row, one for each wave. */
   IW.GENTLE = { aiAim: 0.52, aiTurn: 0.52, seek: 1, react: 0.35, aaAim: 0.55 };
   IW.diff = () => { const M = IW.mission, D = M.def, d = M.row || IW.TUNING.diff[M.diff]; if (M.row) return d; const own = D && (M.diff === 1 ? D.regular : M.diff === 2 ? D.veteran : null); if (!own) return d; const k = M.diff === 1 ? 'regRow' : 'vetRow'; return D[k] || (D[k] = Object.assign({}, d, own)); };

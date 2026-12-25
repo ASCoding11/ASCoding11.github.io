@@ -21,6 +21,8 @@ window.SK_PREVIEW_INVITES = true;
 })();
 </script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Scribble Live's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Scribble Live</title>
 <meta name="robots" content="index,follow">
@@ -206,6 +208,7 @@ body.tall .lob .grid{grid-template-columns:1fr 1fr}
 #log .g{color:#1e9a57}#log .b{color:#2f5be0}#log .o{color:#d07000}#log .r{color:#d42a3a}#log .p{color:#7c4ddb}
 #log .hid{background:#e8faef!important}
 #log .hid::before{content:"guessed only · ";font-size:11px;color:#1e9a57;font-weight:900}
+html[lang=es] #log .hid::before{content:"solo quienes adivinaron · "}
 #chatForm{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line)}
 #chatIn{flex:1;min-width:0;border:2px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;font-weight:700;outline:0;background:#f7f8fc}
 #chatIn:focus{border-color:var(--blu)}
@@ -213,6 +216,7 @@ body.tall .lob .grid{grid-template-columns:1fr 1fr}
 #rate{position:absolute;right:8px;top:8px;display:flex;gap:6px;z-index:2}
 #rate button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.2);font-size:18px}
 #rate button.on{background:var(--yel)}
+body.land.kb #stage.tiny #rate{display:none}   /* sideways with the keyboard open the picture is small: the thumbs come back when it closes */
 #toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);background:#111633;color:#fff;font-weight:800;padding:9px 16px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40;max-width:90vw;text-align:center}
 #toast.on{opacity:1}
 
@@ -250,7 +254,9 @@ body.land #wordHint{display:none}
 body.land .barBtns .lbl{display:none}
 body.land #main{grid-template-columns:128px var(--sw,auto) minmax(0,1fr);gap:6px;padding-top:0}
 body.land #stageBox{flex:1}
-body.land #pal{grid-template-columns:repeat(13,15px);grid-auto-rows:15px;gap:1px;padding:3px}
+body.land #pal{grid-template-columns:repeat(13,clamp(15px,2.9vw,24px));grid-auto-rows:clamp(15px,2.9vw,22px);gap:1px;padding:3px}
+@media (max-height:480px){.menuIn .logo{font-size:34px;margin:0}.menuIn .tag{display:none}#menu{padding-top:8px}}
+@media (max-height:480px) and (min-width:560px){.menuIn{width:min(700px,100%);max-width:none}.menuIn .btn.big{font-size:18px;padding:9px 10px}.menuIn .panel:first-of-type{width:100%;max-width:none;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;align-items:center}.menuIn .panel:first-of-type>*{margin:0}.menuIn .panel:first-of-type .avPick{grid-column:1;grid-row:2 / span 3}.menuIn .panel:first-of-type #name{grid-column:1;grid-row:1}.menuIn .panel:first-of-type #quick{grid-column:2;grid-row:1}.menuIn .panel:first-of-type #create{grid-column:2;grid-row:2}.menuIn .panel:first-of-type .joinRow{grid-column:2;grid-row:3}.menuIn .panel:first-of-type .msg{grid-column:2;grid-row:4}}
 body.land .tgrp{padding:3px}
 body.land .tb{width:30px;height:30px}
 body.land .tb svg{width:18px;height:18px}
@@ -314,7 +320,7 @@ body.land .lob .grid{grid-template-columns:1fr 1fr}   /* four across cuts the ch
   <header id="bar">
     <div class="chip" id="clockChip"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" stroke="#e6e8f3"/><circle id="clockRing" cx="18" cy="18" r="15" stroke="#3a6bff" stroke-dasharray="94.25" stroke-dashoffset="0" stroke-linecap="round"/></svg><span id="clock">–</span></div>
     <div class="chip" id="roundChip">Lobby</div>
-    <div class="chip" id="wordChip"><div id="wordHint">Waiting</div><div id="word"></div></div>
+    <div class="chip" id="wordChip"><div id="wordHint">Waiting</div><div id="word" data-noi18n></div></div>
     <div class="barBtns">
       <button id="sndBtn" type="button" title="Sound on/off" aria-label="Sound on/off"></button>
       <button id="inviteBtn" type="button" title="Copy the invite link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1"/><path d="M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span class="lbl">Invite</span></button>
@@ -398,6 +404,8 @@ const int=(v,a,b,d)=>finN(v)?clamp(Math.round(v),a,b):d;
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// words put together in code go through here for Spanish (es.js, lang.js)
+const LT=window.BackRoomLang?BackRoomLang.t:(s,v)=>s.replace(/\{(\w+)\}/g,(m,n)=>v&&v[n]!=null?v[n]:m);
 const store={get(k,d){try{const v=localStorage.getItem('sketchy:'+k);return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem('sketchy:'+k,v)}catch(e){}}};
 function rng(seed){let a=seed>>>0||1;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffled(arr,seed){const a=arr.slice(),r=rng(seed);for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -411,6 +419,9 @@ const TOPICS=window.SKETCHY_TOPICS||[];
 const TOPIC_KEYS=new Set(TOPICS.map(t=>t.k));
 // What a guess and a word are compared as: lower case, no accents, letters and digits only ("T-Rex!" -> "trex").
 function normW(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]/g,'')}
+// A word that came from another player: the room's own words have all passed the filter, so one that wouldn't is not used.
+const sentWord=(code,tn)=>{const w=deobf(code,tn);return w&&!Censor.bad(w)?w:''};
+const pickOf=(n,tn)=>{const i=n&&n.wp?n.wp.indexOf('|'):-1;return i>0&&+n.wp.slice(0,i)===tn?sentWord(n.wp.slice(i+1),tn):''};
 function parseCustom(text){
   const out=[],seen=new Set();
   for(let w of String(text||'').split(/[,\n]/)){
@@ -855,7 +866,7 @@ function cleanRS(o){
   const nmap=(m,a,b)=>{const r={};if(isObj(m))for(const k in m)if(isId(k)&&finN(m[k]))r[k]=clamp(Math.round(m[k]),a,b);return r};
   const num=v=>finN(v)?v:0;
   return{id:int(o.id,0,1e12,0),ph,pub:o.pub?1:0,set:cleanSet(o.set),sd:int(o.sd,1,2147483647,1),dk:int(o.dk,0,1e7,0),rn:int(o.rn,0,99,0),tn:int(o.tn,0,1e9,0),
-    dr:isId(o.dr)?o.dr:'',ord:ids(o.ord),oi:int(o.oi,-1,30,0),t0:num(o.t0),ends:num(o.ends),as:num(o.as),aw:str(o.aw,200),wr:str(o.wr,60),
+    dr:isId(o.dr)?o.dr:'',ord:ids(o.ord),oi:int(o.oi,-1,30,0),t0:num(o.t0),ends:num(o.ends),as:num(o.as),aw:str(o.aw,200),wr:Censor.clean(str(o.wr,60)),
     sc:nmap(o.sc,0,1e6),gd:nmap(o.gd,0,3e5),lt:nmap(o.lt,0,1e4),kk:ids(o.kk),msg:int(o.msg,0,9,0),hv:int(o.hv,0,1e6,0)};
 }
 function newLobby(pub){return{id:1,ph:'lobby',pub:pub?1:0,set:Object.assign({},DEF_SET,{tp:[]}),sd:1,dk:0,rn:0,tn:0,dr:'',ord:[],oi:0,t0:0,ends:0,as:0,aw:'',wr:'',sc:{},gd:{},lt:{},kk:[],msg:0,hv:0}}
@@ -897,8 +908,8 @@ function turnWord(rs){
   if(rs.ph==='reveal'&&rs.wr)return rs.wr;
   if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn)return G.myWord.w;
   const n=Net.nodes.get(rs.dr);
-  if(n&&n.wp){const i=n.wp.indexOf('|');if(+n.wp.slice(0,i)===rs.tn){const w=deobf(n.wp.slice(i+1),rs.tn);if(w){G.wordMemo={tn:rs.tn,w};return w}}}
-  if(rs.aw)return deobf(rs.aw,rs.tn);
+  const w=pickOf(n,rs.tn);if(w){G.wordMemo={tn:rs.tn,w};return w}
+  if(rs.aw)return sentWord(rs.aw,rs.tn);
   // the artist has gone (their node with it): the word as it was last read this turn
   return G.wordMemo&&G.wordMemo.tn===rs.tn?G.wordMemo.w:'';
 }
@@ -928,7 +939,7 @@ function hostTick(){
       if(live.length<2){toLobby(rs,1);ch=true;break}
       if(!liveSet.has(rs.dr)){nextTurn(rs,live,now);ch=true;break}
       const n=rs.dr===Net.uid?null:Net.nodes.get(rs.dr);
-      const picked=rs.dr===Net.uid?(G.myWord&&G.myWord.tn===rs.tn):(n&&n.wp&&+n.wp.split('|')[0]===rs.tn);
+      const picked=rs.dr===Net.uid?(G.myWord&&G.myWord.tn===rs.tn):!!pickOf(n,rs.tn);   // a word that isn't fit to show doesn't count: they get one picked for them
       if(picked||now>=rs.ends){
         if(!picked){const c=choicesFor(rs);rs.aw=obf(c[Math.floor(Math.random()*c.length)],rs.tn)}
         rs.ph='draw';rs.t0=now;rs.ends=now+rs.set.t*1000;rs.gd={};rs.hv=0;ch=true;
@@ -1124,8 +1135,8 @@ function addLine(html,cls){
   while(log.children.length>160)log.removeChild(log.firstChild);
   if(atEnd)log.scrollTop=log.scrollHeight;
 }
-function chatLine(uid,text,hid,note){addLine('<b>'+esc(nameOf(uid))+':</b> '+esc(text)+(note?' <span style="color:#9095b0;font-size:12px">'+esc(note)+'</span>':''),hid?'hid':'')}
-function sysLine(html,c){addLine('<span class="sys '+(c||'')+'">'+html+'</span>')}
+function chatLine(uid,text,hid,note){addLine('<span data-noi18n><b>'+esc(nameOf(uid))+':</b> '+esc(text)+'</span>'+(note?' <span style="color:#9095b0;font-size:12px">'+esc(note)+'</span>':''),hid?'hid':'')}
+function sysLine(html,c){addLine('<span class="sys '+(c||'')+'">'+html.replace(/<b>/g,'<b data-noi18n>')+'</span>')}
 
 // =====================================================================
 //  Screen
@@ -1148,7 +1159,7 @@ function drawPlayers(){
     row.innerHTML='<span class="rk">#'+ranks.get(p.uid)+'</span>';
     row.appendChild(avCanvas(p.av,80,p.uid));
     const mid=document.createElement('div');mid.className='mid';
-    mid.innerHTML='<span class="nm">'+esc(p.n)+(p.uid===Net.uid?' (You)':'')+'</span><span class="pt">'+scoreOf(p.uid)+' points</span>';
+    mid.innerHTML='<span class="nm" data-noi18n>'+esc(p.n)+(p.uid===Net.uid?' ('+LT('You')+')':'')+'</span><span class="pt">'+scoreOf(p.uid)+' points</span>';
     row.appendChild(mid);
     const tags=[];if(rs&&rs.dr===p.uid&&rs.ph!=='lobby'&&rs.ph!=='over')tags.push('✏️');if(p.uid===G.hostUid&&!(rs&&rs.pub))tags.push('👑');if(G.muted.has(p.uid))tags.push('🔇');
     if(tags.length){const t=document.createElement('span');t.className='tagI';t.textContent=tags.join('');row.appendChild(t)}
@@ -1164,7 +1175,7 @@ $('players').addEventListener('click',e=>{
 });
 function openPMenu(uid,x,y){
   const m=$('pmenu'),rs=G.rs;m.innerHTML='';
-  const t=document.createElement('div');t.className='t';t.appendChild(avCanvas(avOf(uid),64,uid));t.appendChild(document.createTextNode(nameOf(uid)));m.appendChild(t);
+  const t=document.createElement('div');t.className='t';t.dataset.noi18n='';t.appendChild(avCanvas(avOf(uid),64,uid));t.appendChild(document.createTextNode(nameOf(uid)));m.appendChild(t);
   const add=(label,fn,bad)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(bad)b.className='bad';b.onclick=()=>{m.hidden=true;fn()};m.appendChild(b)};
   add(G.muted.has(uid)?'Unmute':'Mute (hide their chat)',()=>{G.muted.has(uid)?G.muted.delete(uid):G.muted.add(uid);schedUI()});
   if(G.host&&rs&&!rs.pub)add('Kick from the room',()=>{if(G.rs.kk.indexOf(uid)<0){G.rs.kk.push(uid);if(G.rs.kk.length>20)G.rs.kk.shift();sysLine('<b>'+esc(nameOf(uid))+'</b> was kicked by the host','r');pubRS()}},true);
@@ -1197,9 +1208,9 @@ function drawBar(){
       return;
     }
   }else if(rs.ph==='reveal'){hint.textContent='The word was';wd.textContent=rs.wr}
-  else if(rs.ph==='choose'){hint.textContent=rs.dr===Net.uid?'Your turn':'Get ready';wd.textContent=rs.dr===Net.uid?'Pick a word':nameOf(rs.dr)+' is choosing'}
-  else if(rs.ph==='over'){hint.textContent='Thanks for playing';wd.textContent='Game over'}
-  else{hint.textContent=rs.pub?'Public room':'Private room';wd.textContent='Waiting to start'}
+  else if(rs.ph==='choose'){hint.textContent=rs.dr===Net.uid?'Your turn':'Get ready';wd.textContent=rs.dr===Net.uid?LT('Pick a word'):LT('{name} is choosing',{name:nameOf(rs.dr)})}
+  else if(rs.ph==='over'){hint.textContent='Thanks for playing';wd.textContent=LT('Game over')}
+  else{hint.textContent=rs.pub?'Public room':'Private room';wd.textContent=LT('Waiting to start')}
   wd.dataset.h='';fitWord();
 }
 // long words and phrases shrink to fit the bar instead of being cut off
@@ -1226,6 +1237,8 @@ function drawToolsVis(){
 }
 function rate(v){const rs=G.rs;if(!rs||rs.dr===Net.uid)return;const s=rs.tn+':'+v;if(G.myVt===s)return;G.myVt=s;Net.upd({vt:s});sysLine('You '+(v>0?'liked':'didn\'t like')+' the drawing',v>0?'g':'r');if(LOOK.react&&v>0)LOOK.react(Net.uid,'like');schedUI()}
 $('likeBtn').onclick=()=>rate(1);$('dislikeBtn').onclick=()=>rate(-1);
+// the language was switched: redraw the lines put together in code
+document.addEventListener('backroom:lang',()=>{$('players').dataset.k='';$('word').dataset.h='';ovKey='';drawUI()});
 
 // the panel over the picture
 let ovKey='';
@@ -1238,24 +1251,24 @@ function drawOverlay(force){
     case'choose':{
       const fresh=rs.oi===0&&now-rs.t0<2200;
       if(fresh&&G.roundShown!==rs.rn+':'+rs.tn){setOv('round'+rs.tn,'<div><h2 class="banner">Round '+rs.rn+'</h2><p class="sub">of '+rs.set.r+'</p></div>');setTimeout(()=>{G.roundShown=rs.rn+':'+rs.tn;drawOverlay()},Math.max(50,2200-(now-rs.t0)));return}
-      if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn){setOv('picked'+rs.tn,'<div><h2>'+esc(G.myWord.w)+'</h2><p class="sub">Get ready to draw!</p></div>');return}
+      if(rs.dr===Net.uid&&G.myWord&&G.myWord.tn===rs.tn){setOv('picked'+rs.tn,'<div><h2 data-noi18n>'+esc(G.myWord.w)+'</h2><p class="sub">Get ready to draw!</p></div>');return}
       if(rs.dr===Net.uid){
         const k='choose'+rs.tn;if(ovKey===k)return;
         const c=choicesFor(rs);
-        setOv(k,'<div><h2>Choose a word</h2><div class="choices">'+c.map((w,i)=>{const t=topicOf(w);return'<button type="button" data-i="'+i+'">'+esc(w)+(t?'<small>'+esc(t.e+' '+t.n)+'</small>':'<small>Custom</small>')+'</button>'}).join('')+'</div></div>');
+        setOv(k,'<div><h2>Choose a word</h2><div class="choices">'+c.map((w,i)=>{const t=topicOf(w);return'<button type="button" data-i="'+i+'"><span data-noi18n>'+esc(w)+'</span>'+(t?'<small>'+esc(t.e+' '+t.n)+'</small>':'<small>Custom</small>')+'</button>'}).join('')+'</div></div>');
         ov.querySelector('.choices').onclick=e=>{const b=e.target.closest('button');if(!b)return;pickWord(c[+b.dataset.i])};
       }else{
         const k='wait'+rs.tn;if(ovKey===k)return;
-        setOv(k,'<div><div id="ovAv"></div><h2>'+esc(nameOf(rs.dr))+' is choosing a word…</h2><p class="sub">Get ready to guess!</p></div>');
+        setOv(k,'<div><div id="ovAv"></div><h2 data-noi18n>'+LT('{name} is choosing a word…',{name:esc(nameOf(rs.dr))})+'</h2><p class="sub">Get ready to guess!</p></div>');
         $('ovAv').appendChild(avCanvas(avOf(rs.dr),160,rs.dr)).style.cssText='width:80px;height:80px';
       }
       return;}
     case'draw':setOv('',null);return;
     case'reveal':{
       const k='rev'+rs.tn+'|'+rs.msg+'|'+JSON.stringify(rs.lt);if(ovKey===k)return;
-      const rows=Object.keys(rs.lt).sort((a,b)=>rs.lt[b]-rs.lt[a]).map(u=>'<li><span>'+esc(nameOf(u))+(u===rs.dr?' ✏️':'')+'</span><b class="'+(rs.lt[u]?'':'z')+'">+'+rs.lt[u]+'</b></li>').join('');
-      const nobody=!Object.keys(rs.gd).length,gone=rs.msg===2?esc(nameOf(rs.dr))+' left, so the turn ended. ':'';
-      setOv(k,'<div class="reveal"><p class="sub">'+(gone||(nobody?'Nobody got it! ':''))+'The word was</p><div class="w">'+esc(rs.wr||'?')+'</div><ul class="pts">'+rows+'</ul></div>');
+      const rows=Object.keys(rs.lt).sort((a,b)=>rs.lt[b]-rs.lt[a]).map(u=>'<li><span data-noi18n>'+esc(nameOf(u))+(u===rs.dr?' ✏️':'')+'</span><b class="'+(rs.lt[u]?'':'z')+'">+'+rs.lt[u]+'</b></li>').join('');
+      const nobody=!Object.keys(rs.gd).length,gone=rs.msg===2?LT('{name} left, so the turn ended.',{name:esc(nameOf(rs.dr))})+' ':'';
+      setOv(k,'<div class="reveal"><p class="sub" data-noi18n>'+(gone||(nobody?LT('Nobody got it!')+' ':''))+LT('The word was')+'</p><div class="w" data-noi18n>'+esc(rs.wr||'?')+'</div><ul class="pts">'+rows+'</ul></div>');
       return;}
     case'over':{
       const k='over'+rs.tn+'|'+JSON.stringify(rs.sc);if(ovKey===k)return;
@@ -1265,8 +1278,8 @@ function drawOverlay(force){
       // equal scores share a place
       const rk=ranked.map(u=>1+Object.keys(rs.sc).filter(v=>rs.sc[v]>rs.sc[u]).length);
       const tie=ranked.length>1&&rk[1]===1;
-      let h='<div><h2>'+(tie?'It\'s a tie!':ranked[0]===Net.uid?'You win!':esc(nameOf(ranked[0]||''))+' wins!')+'</h2><div class="podium">';
-      for(const i of place){const r=rk[i]-1;h+='<div class="pl" data-u="'+esc(ranked[i])+'"><span class="nm">'+esc(nameOf(ranked[i]))+'</span><span class="sc">'+rs.sc[ranked[i]]+' pts</span><div class="blk" style="height:'+hs[r]*.6+'px;background:'+bg[r]+'">'+(r+1)+'</div></div>'}
+      let h='<div><h2 data-noi18n>'+(tie?LT('It\'s a tie!'):ranked[0]===Net.uid?LT('You win!'):LT('{name} wins!',{name:esc(nameOf(ranked[0]||''))}))+'</h2><div class="podium">';
+      for(const i of place){const r=rk[i]-1;h+='<div class="pl" data-u="'+esc(ranked[i])+'"><span class="nm" data-noi18n>'+esc(nameOf(ranked[i]))+'</span><span class="sc">'+rs.sc[ranked[i]]+' pts</span><div class="blk" style="height:'+hs[r]*.6+'px;background:'+bg[r]+'">'+(r+1)+'</div></div>'}
       h+='</div><p class="sub">'+(rs.pub?'A new game starts soon':'Back to the lobby in a moment')+'</p></div>';
       setOv(k,h);
       ov.querySelectorAll('.podium .pl').forEach(el=>{el.insertBefore(avCanvas(avOf(el.dataset.u),112,el.dataset.u),el.firstChild)});
@@ -1300,7 +1313,7 @@ function drawLobby(force){
           '<label class="f">Word choices'+sel('sWc',[1,2,3,4,5],rs.set.wc)+'</label>'+
           '<label class="f">Hints'+sel('sHn',[0,1,2,3,4,5],rs.set.hn,v=>v?v+(v>1?' letters':' letter'):'None')+'</label></div>'+
           '<div class="tl">Topics <span id="tpCount"></span></div><div class="topics" id="tpBox"></div>'+
-          '<div class="tl">Your own words <span>separate with commas</span></div><textarea id="sCw" maxlength="'+CW_MAX+'" placeholder="e.g. our teacher, pizza friday, the bus stop"'+(host?'':' disabled')+'></textarea>'+
+          '<div class="tl">Your own words <span>separate with commas</span></div><textarea id="sCw" maxlength="'+CW_MAX+'" placeholder="'+esc(LT('e.g. our teacher, pizza friday, the bus stop'))+'"'+(host?'':' disabled')+'></textarea>'+
           '<label class="ck"><input type="checkbox" id="sCo"'+(host?'':' disabled')+'> Use only our own words (needs at least 3)</label>';
       }else{
         h+='<p class="sub" style="color:var(--ink2)">Every topic, 80 seconds to draw, 3 rounds. Want to choose? Create a private room from the menu.</p>';
@@ -1358,9 +1371,20 @@ function copyInvite(){
 // =====================================================================
 //  Layout: the picture is always 4:3, as big as fits
 // =====================================================================
+// The phone's own keyboard: on Android it makes the page shorter (an upright phone then looks "sideways"), on an iPhone it only
+// covers it. Either way the game keeps its upright layout and fits into the part you can still see.
+let kbW=0,kbH=0;
+function seenBox(){
+  const vv=window.visualViewport,e=document.activeElement,typing=!!(e&&/^(INPUT|TEXTAREA)$/.test(e.tagName))&&matchMedia('(pointer: coarse)').matches;
+  if(!typing||innerWidth!==kbW){kbW=innerWidth;kbH=innerHeight}
+  const over=typing&&vv&&vv.height<innerHeight-60&&vv.scale<1.05,g=$('game').style;
+  g.height=over?Math.round(vv.height)+'px':'';g.top=over?Math.round(vv.offsetTop)+'px':'';g.bottom=over?'auto':'';
+  return{h:over?Math.round(vv.height):innerHeight,full:typing?Math.max(kbH,innerHeight):innerHeight};
+}
 function layout(){
-  const w=innerWidth,h=innerHeight;
-  const mode=w>=900&&h>=560?'wide':w>h?'land':'tall';
+  const w=innerWidth,{h,full}=seenBox();
+  const mode=w>=900&&h>=560?'wide':w>full?'land':'tall';
+  document.body.classList.toggle('kb',h<full-60);
   document.body.classList.toggle('tall',mode==='tall');document.body.classList.toggle('land',mode==='land');
   const st=$('stage'),box=$('stageBox');
   if(mode==='land'){
@@ -1368,7 +1392,8 @@ function layout(){
     const drw=!$('tools').hidden,bar=$('bar').offsetHeight,tools=drw?$('pal').parentNode.offsetHeight+6:0,tcol=drw?$('tUndo').parentNode.offsetWidth+6:0;
     const m=$('main'),cs=getComputedStyle(m),inner=(m.clientWidth||w)-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
     const ah=h-bar-tools-14,aw=inner-128-12-200-tcol;
-    const sw=Math.max(drw?Math.max(200,$('pal').parentNode.offsetWidth):200,Math.min(ah*4/3,aw));   // never narrower than the colours under it
+    const sw=Math.max(drw?Math.max(200,$('pal').parentNode.offsetWidth):100,Math.min(ah*4/3,aw));   // never narrower than the colours under it; when guessing it shrinks until all of it shows above the keyboard
+    st.classList.toggle('tiny',sw<190);
     document.body.style.setProperty('--sw',(Math.floor(sw)+tcol)+'px');
     st.style.width=Math.floor(sw)+'px';st.style.height=Math.floor(sw*.75)+'px';
   }else if(mode==='tall'){
@@ -1387,6 +1412,8 @@ function layout(){
   if(LOOK.layout)LOOK.layout(mode);
 }
 addEventListener('resize',()=>{layout();schedUI()});
+if(window.visualViewport)for(const n of ['resize','scroll'])visualViewport.addEventListener(n,()=>layout());
+$('chatIn').addEventListener('focus',()=>layout());$('chatIn').addEventListener('blur',()=>setTimeout(layout,60));
 if(window.ResizeObserver)new ResizeObserver(()=>layout()).observe($('stageBox'));
 
 // =====================================================================
@@ -1421,7 +1448,8 @@ requestAnimationFrame(frame);
 // =====================================================================
 //  Menu and rooms
 // =====================================================================
-function setMsg(t,err){const m=$('netMsg');m.textContent=t;m.classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t;m.classList.toggle('err',!!err);
+  if(t&&t!==was&&matchMedia('(pointer: coarse)').matches&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-8)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen
 function sanitizeRoom(s){return String(s||'').toLowerCase().replace(/^.*#/,'').replace(/^sk-/,'').replace(/[^a-z0-9-]/g,'').slice(0,17)}
 function randomRoom(){return pick(['doodle','crayon','sketch','pencil','marker','paint','brush','scribble'])+'-'+Math.floor(100+Math.random()*900)}
 function busy(on){for(const id of ['quick','create','joinRoom'])$(id).disabled=on}
@@ -1472,7 +1500,7 @@ $('room').addEventListener('keydown',e=>{if(e.key==='Enter')joinPrivate(false)})
 $('name').value=store.get('name','');
 $('name').addEventListener('change',saveName);$('name').addEventListener('blur',saveName);
 $('room').value=store.get('room','');
-$('leaveBtn').onclick=()=>{if(G.rs&&G.rs.ph!=='lobby'&&!confirm('Leave this game?'))return;leaveRoom()};
+$('leaveBtn').onclick=()=>{if(G.rs&&G.rs.ph!=='lobby'&&!confirm(LT('Leave this game?')))return;leaveRoom()};
 $('inviteBtn').onclick=copyInvite;
 $('sndBtn').onclick=()=>{soundOn=!soundOn;store.set('snd',soundOn?'1':'0');drawSnd();if(soundOn)SFX.pick()};
 drawSnd();

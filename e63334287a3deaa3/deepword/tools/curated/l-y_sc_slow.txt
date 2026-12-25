@@ -45,3 +45,169 @@ escalator
 minute hand
 hot air balloon
 sand in an hourglass
+
+[add]
+Hour hand
+Pitch drop experiment
+Cold honey
+Glue
+Gravy
+Pudding
+Mayonnaise
+Hot fudge
+Wet cement
+Asphalt paver|road paver
+Funeral procession|hearse
+Wedding procession
+Graduation line
+Thanksgiving Day parade balloon|parade balloon
+Slow lane
+Traffic jam
+Rush hour traffic
+Gridlock
+Construction zone traffic
+School zone
+Semi truck going uphill
+RV|motorhome
+House being moved
+Freight train
+Coal train
+Ox cart
+Oxen|ox
+Mule
+Basset hound
+Dial-up internet|dial up
+Loading screen
+Spinning wheel of death
+Progress bar
+Software update
+Old computer
+Dot matrix printer
+Postal service
+Bureaucracy
+Congress
+Customer service hold|on hold
+Emergency room wait
+Last day of school
+Last five minutes of class
+Clock at work
+Math class
+Road trip
+Roller coaster lift hill
+Ski lift|chairlift
+Gondola
+Funicular
+Cable car
+Moving walkway
+Lazy river
+Riverboat
+Paddle steamer
+Houseboat
+Narrowboat|canal boat
+Steamboat
+Inner tube
+Pool float
+Sea sponge
+Sea squirt
+Tube worm
+Amoeba
+Slime mold
+Tree roots
+Tree growing
+Ivy
+Bonsai
+Stalagmite
+Continental drift
+Mountains rising
+Canyon forming
+Iceberg
+Ice sheet
+Deep ocean current
+Pluto
+Saturn
+Constellations
+Sunrise
+Seasons
+Aging
+Weight loss
+Crawling baby
+Grandpa
+Grandma
+Senior citizen
+Person on crutches
+Kid doing homework
+Waiter
+Sunday driver
+Student driver
+Model T
+Steam locomotive
+Penny-farthing|penny farthing
+Mobility scooter
+Stroller
+Covered wagon
+Rickshaw
+Trolley
+Snowcat
+Tank
+Backhoe
+Dump truck
+Hay wagon
+Hayride
+Pony ride
+Carriage ride
+Camel caravan
+Cattle drive
+Hermit crab
+Sea pig
+Nudibranch
+Pufferfish
+Boxfish
+Ocean sunfish|mola mola|sunfish
+Frogfish
+Axolotl
+Hellbender
+Olm
+Tuatara
+Blue-tongued skink
+Slow worm
+Boa constrictor
+Puff adder
+Ball python
+Snapping turtle
+Alligator snapping turtle
+Painted turtle
+Mud turtle
+Musk turtle
+Red-eared slider
+Leatherback turtle
+Loggerhead turtle
+Green sea turtle
+Potto
+Angwantibo
+Opossum
+Pangolin
+Echidna
+Dugong
+Steller's sea cow
+Skunk
+Stick insect|walking stick
+Praying mantis
+Aphid
+Bagworm
+Maggot
+Grub
+Silkworm
+Woolly bear caterpillar
+Tardigrade|water bear
+Earthworm
+Flatworm
+Mealworm
+Cocoon
+Pupa
+Snail race
+Slowpoke Rodriguez
+Sid the Sloth
+Franklin the Turtle
+Morla
+Brian the Snail
+Turbo the snail

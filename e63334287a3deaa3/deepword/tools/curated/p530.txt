@@ -302,6 +302,676 @@ Crunchy peanut butter|chunky peanut butter|crunchy pb|extra crunchy peanut butte
 Freeze dried candy|freeze dried skittles|freeze dried sweets|freeze dried marshmallows|freeze dried gummies|astronaut ice cream|freeze dried ice cream
 Shaved ice|snow cone|sno cone|bingsu|kakigori|halo halo|ais kacang|ice gola|raspado|piragua|hawaiian shave ice|shave ice|granita
 Magnum|magnum ice cream|choc ice|chocolate coated ice cream|chocolate shell|magic shell|dipped cone|chocolate dipped cone|klondike|dilly bar|cornetto|nutty buddy|ice cream drumstick|chocolate covered ice cream|ice cream bar
+Sun Chips|sunchips
+Combos
+Wheat Crunchies
+Discos
+Walkers Squares
+Hot Fries
+Andy Capp's Hot Fries
+SkinnyPop
+Smartfood
+Walkers Sensations
+Pipers crisps
+Seabrook crisps
+Herr's
+Zapp's
+Wise chips
+Old Dutch chips
+Miss Vickie's
+Lentil chips
+Quinoa crisps
+Cassava crackers
+Town House crackers
+Breton crackers
+Carr's crackers
+Cheese Nips
+Better Cheddars
+Hi Ho crackers
+Zesta crackers
+Multigrain crackers
+Flax crackers
+Crunchmaster
+Mary's Gone Crackers
+English muffin
+Banh mi
+Ciabatta crust
+Bread rolls
+Pretzel bun
+Bagel toast
+Fried bread
+Langos
+Coffee Crisp
+Whatchamacallit
+5th Avenue bar
+Atomic Fireballs
+Lemon drops
+Sugar cubes
+Crispy Crunch
+Mr. Big
+Raffaello
+Snickers Crisper
+Kinder Happy Hippo
+Cookies 'n' Creme bar
+Rice crisps bar
+Peanut butter cookies
+Oatmeal raisin cookies
+Snickerdoodles
+Gingerbread
+Gingerbread men
+Mandelbrot
+Kichel
+Pepernoten
+Kruidnoten
+Pfeffernusse
+Springerle
+Sables
+Galettes bretonnes
+Petit Beurre
+Prince biscuits
+Leibniz biscuits
+Choco Leibniz
+McVitie's
+Viennese whirls
+Abernethy biscuits
+Bath Olivers
+Cornish fairings
+Fig biscuits
+Lemon thins
+Almond thins
+Shortbread fingers
+Millionaire's shortbread
+Peanut butter crackers
+Cheese crackers
+Lance crackers
+Pretzel crackers
+Asparagus
+Endive
+Radicchio
+Sunchoke|jerusalem artichoke
+Yacon
+Celtuce
+Raw zucchini
+Beetroot
+Parsnip chips
+Sugarcane|sugar cane
+Salak|snake fruit
+Cranberries
+Amla|indian gooseberry
+Barhi dates|khalal dates
+Crab apples
+Cucamelon
+Quince
+Asian pear|nashi
+Water spinach stems
+Bok choy stems
+Celery root
+Raw broccoli stems
+Pickles|dill pickles|pickle
+Sauerkraut
+Pickled cucumbers
+Pickled ginger
+Pickled jalapenos
+Olives stuffed with almonds
+Fafda
+Aloo tikki
+Poori|puri
+Appam
+Banana cue
+Camote cue
+Otap
+Plantain crisps
+Garri
+Bissli
+Shkedei marak|soup almonds
+Phoenix rolls|egg rolls cookies
+Taro puffs|wu gok
+Karaage|chicken karaage
+Tatsuta age
+Chicken nanban
+Ebi senbei|shrimp senbei
+Moo krob|crispy pork belly
+Dakgangjeong
+Bugak
+Fried fish sandwich
+Chicken parmesan
+Chicken cordon bleu
+Fried pork chops
+Pork tonkatsu sandwich
+Taco salad bowl
+Nacho fries
+Tater tot casserole
+Fried egg crispy edges|crispy fried egg
+Crispy hash
+Crispy rice cakes
+Crispy spring rolls
+Crispy calamari
+Fried artichokes|carciofi alla giudia
+Fried zucchini flowers
+Fried sage leaves
+Fried capers
+Crispy chickpeas
+Toasted pumpkin seeds
+Spiced nuts
+Candied walnuts
+Maple pecans
+Peanut butter pretzels
+Pretzel pieces
+Honey mustard pretzels
+Goldfish pretzels
+Hard tack candy
+Butter mints
+Chocolate wafers
+Wafer sticks
+Ice cream sandwich wafers
+Sugar wafers
+Ladyfinger biscuits
+Amaretti cookies
+Almond biscuits
+Anise cookies
+Biscochitos
+Linzer cookies
+Spritz cookies
+Pecan sandies
+Sandies
+Lorna Doone
+Keebler Fudge Stripes
+E.L. Fudge
+Pepperidge Farm cookies
+Milano cookies
+Chessmen
+Soft pretzel crust
+Pizza rolls
+Apple fritter
+Oat crunch
+Crunchy oat bar
+Pumpkin seed brittle
+Caramel crunch
+Puffed corn
+Popped sorghum
+Puffed quinoa
+Puffed amaranth
+Rice puffs cereal
+Weetabix
+Weetos
+Crispix
+Cracklin' Oat Bran
+Honey Smacks
+Golden Crisp
+Oreo O's
+Corn Chex
+Rice Chex
+Wheaties
+Total cereal
+Fiber One
+Kashi
+Puffins cereal
+Cinnamon crunch
+Corn Bran
+Basic 4
+Clusters cereal
+Count Chocula
+Boo Berry
+Franken Berry
+French Toast Crunch
+Peanut Butter Crunch
+Crunch Berries
+Crunchy Nut Clusters
+Nestle Fitness
+Crunchy granola clusters
+Bran buds
+Grape Nuts Flakes
+Yogurt covered raisins
+Chocolate covered coffee beans
+Coconut clusters
+Dried chickpeas
+Dried peas
+Roasted fava beans
+Fried tortilla strips
+Crunchy taco shells
+Tostada shells
+Wonton chips
+Fish crackers
+Squid chips
+Crab chips
+Fried shrimp chips
+Chicken chips
+Beef crisps
+Salami chips
+Pepperoni chips
+Crispy pepperoni
+Cheese crisps
+Fried cheese
+Crispy tofu skin|yuba chips
+Fried bean curd
+Fried peanuts
+Salted cashews
+Cashew nuts
+Peanuts in shell
+Pistachios in shell
+Sunflower seeds in shell
+Watermelon seeds roasted
+Pumpkin seeds roasted
+Squash seeds
+Hemp hearts
+Honey sesame sticks
+Mixed crackers
+Rice crackers mix
+Japanese rice cracker mix
+Furikake chips
+Nori chips
+Sea salt chips
+Truffle chips
+Vinegar chips
+Wasabi chips
+Prawn cocktail crisps
+Roast chicken crisps
+Smoky bacon crisps
+Beef and onion crisps
+Pickled onion crisps
+Ketchup crisps
+Cheese and chive crisps
+Sweet chilli crisps
+Paprika chips
+Lime chips
+Hot chips
+Spicy chips
+Flamin' Hot Fritos
+Fritos Scoops
+Doritos Cool Ranch
+Doritos Nacho Cheese
+Tortilla crisps
+Blue tortilla chips
+Multigrain chips
+Black bean chips
+Kale crisps
+Carrot crisps
+Sweet potato crisps
+Taro crisps
+Lotus root crisps
+Okra crisps
+Mushroom chips
+Pear chips
+Banana crisps
+Pineapple crisps
+Mango crisps
+Strawberry crisps
+Freeze dried peas
+Freeze dried corn
+Dried edamame
+Crunchy chickpea puffs
+Lentil puffs
+Pea puffs
+Corn puffs snack
+Veggie puffs
+Rice puffs snack
+Cheddar puffs
+Popcorn shrimp roll
+Crunch roll
+Tempura roll
+Crispy rice sushi
+Spicy tuna crispy rice
+Fried sushi
+Fried mantou
+Fried bread sticks
+Fried bread dough
+Fried puri
+Chaat papdi
+Khakhra chips
+Chana dal namkeen
+Moong dal namkeen
+Navratan mix
+Cornflakes mixture
+Diet chivda
+Poha chivda
+Banana wafers
+Potato wafers
+Jackfruit wafers
+Tapioca wafers
+Rice papad
+Sabudana papad
+Sago chips
+Kachri
+Fryums wheels
+Unniyappam
+Murukku rings
+Thattai crackers
+Seedai balls
+Kara sev
+Sabudana vada
+Batata vada
+Mini samosa
+Patti samosa
+Punjabi samosa
+Spring roll samosa
+Pyaz kachori
+Mirchi vada
+Prawn fry
+Chicken 65
+Gobi Manchurian
+Crispy corn
+Honey chilli potatoes
+Lotus stem fry
+Karela chips
+Bitter gourd chips
+Bhindi kurkure
+Aloo chips
+Finger chips
+Masala fries
+Peri peri fries
+Loaded fries
+Garlic fries
+Truffle fries
+Cajun fries
+Duck fat fries
+Steak fries
+Hand cut chips
+Chip shop chips
+Potato chips sandwich|crisp sandwich|chip butty
+Fish finger sandwich
+Bacon sandwich
+BLT
+Toasted cheese
+Cheese on toast
+Avocado toast
+Bruschetta al pomodoro
+Crispy flatbread
+Sicilian pizza edges
+Detroit style pizza|detroit pizza
+Tavern pizza
+Calzone crust
+Stromboli
+Garlic knots
+Brutti ma buoni
+Ossi dei morti
+Baci di dama
+Canestrelli
+Krumiri
+Brigidini
+Rosquillas
+Carquinyolis
+Tejas cookies
+Palets bretons
+Croquants
+Navettes
+Gavottes|crepes dentelle
+Biscuits roses de Reims
+Kletskoppen
+Jan Hagel cookies
+Bokkenpootjes
+Knack|swedish toffee
+Havreflarn|oat crisps
+Vaniljekranse
+Finska pinnar
+Sirupssnipper
+Goro
+Basler Lackerli
+Prince Polo
+Buncha Crunch
+General Tso's chicken
+Orange chicken
+Sesame chicken
+Sweet and sour pork
+Lemon chicken
+Honey walnut shrimp
+Crispy orange beef
+Buffalo cauliflower
+Fried cauliflower
+Nashville hot chicken
+Fried eggplant
+Eggplant fries
+Shrimp po' boy
+Oyster po' boy
+Baja fish tacos|fish tacos
+Fried green beans
+Crispy brussels sprouts
+Pommes Anna
+Collon
+Alfort
+Bourbon Lumonde
+Happy Turn
+Kancho
+Yangpa ring
+Poca chips
+Skyflakes
+Rebisco crackers
+Fita crackers
+Kerepek pisang
+Sabritas
+Churrumais
+Rancheritos
+Paketaxo
+Totis
+Hide and Seek biscuits
+Monaco biscuits
+Krackjack
+Good Day biscuits
+50-50 biscuits
+Bingo chips
+Uncle Chipps
+Pastizzi
+Pastel de nata|portuguese custard tart
+Scotch Finger biscuits
+Milk Arrowroot
+Aged Gouda
+Crushed peanuts
+Miang kham
+Lemonheads
+Red Hots
+Boston Baked Beans candy
+Dum Dums
+Tootsie Pops
+Ring Pop
+Spree
+Cocoa Pebbles
+Waffle Crisp
+Fruit 'n Fibre
+Curiously Cinnamon
+Cini Minis
+Lion cereal
+Nutri-Grain
+Start cereal
+Cookie Crunch
+Honey Graham Oh's
+Oatmeal Crisp
+Great Grains
+Raisin Nut Bran
+Puffa Puffa Rice
+Honey Loops
+Cheerios Protein
+Ritz Toasted Chips
+Triscuit Thin Crisps
+Wheat Thins Crunch Stix
+Cheez-It Grooves
+Goldfish Grahams
+Stacy's Pita Chips
+Late July chips
+Siete chips
+Juanita's chips
+Mission tortilla chips
+Garden of Eatin' chips
+Calbee Snapea Crisps|snapea crisps
+Harvest Snaps
+Hippeas
+Peatos
+Boom Chicka Pop
+Angie's Kettle Corn
+Orville Redenbacher popcorn
+Microwave popcorn
+Movie theater popcorn
+Cheese popcorn
+Chicago mix popcorn
+Gourmet popcorn
+Garrett popcorn
+Popcorn chicken bites
+Kettle-cooked pretzels
+Pretzel flats
+Rold Gold pretzels
+Utz pretzels
+Unique Pretzels
+Auntie Anne's pretzel crunch
+Sourdough crackers
+Crispy chickpea snack
+Crunchy lentils
+Roasted pumpkin seeds
+Roasted sunflower kernels
+Corn nuts ranch
+Cracker Barrel cheese crisps
+Utz cheese balls
+Jax cheese curls
+Wavy Lay's
+Lay's Kettle Cooked
+Lay's Poppables
+Ruffles Flamin' Hot
+Baked Cheetos
+Cheetos Crunchy
+Chester's Puffcorn
+Munchos
+Sun Chips Harvest Cheddar
+Tostitos Scoops
+Doritos Dinamita
+Doritos Flamin' Hot
+Takis Fuego
+Funyuns Flamin' Hot
+Grippos
+Ballreich's
+Middleswarth chips
+Martin's chips
+Route 11 chips
+Deep River chips
+Boulder Canyon chips
+Kettle Brand chips
+Cape Cod Waffle Cut
+Torres chips
+Bonilla a la Vista
+Lay's Max
+Mister Potato crisps
+Pringles Wavy
+Tyrrells Popchips
+Burts chips
+Fairfields Farm crisps
+Kent crisps
+Real crisps
+Brannigans crisps
+Golden Wonder Ringos
+Space Invaders crisps
+Chickatees
+Spicy Bikers
+Tangy Toms
+Wheat Crunchies Crispy Bacon
+Mini Cheddars Red Leicester
+Jacob's Twiglets
+Bacon Rashers snack
+Pickled Onion Monster Munch
+French Fries crisps
+Walkers French Fries
+Seabrook Lattice
+Sticky toffee crunch
+Butterscotch crunch
+Rocky Road
+Crunchy rocky road
+Chocolate crackles
+Honey joys
+White Christmas slice
+Hedgehog slice
+Anzac slice
+Peppermint crisp tart
+Peppermint Crisp
+Violet Crumble bar
+Polly Waffle
+Crunchie Rocks
+Kit Kat Chunky
+Kit Kat Matcha
+Wafer Kit Kat
+Balisto
+Duplo
+Hanuta wafer
+Kinder Country
+Bueno White
+Knoppers bar
+Lion Bar Peanut
+Timeout wafer
+Blue Riband wafer
+Tunnock's Teacake biscuit
+Club biscuit
+Breakaway bar
+Taxi biscuit
+Rocky biscuit
+Viscount biscuit
+Penguin biscuit
+Trio biscuit
+Drifter bar
+Tiffin
+Speculoos cookie
+Butterkeks
+Schoko-Leibniz
+Hit biscuits
+Prinzen Rolle
+Pick Up! bar
+Zwieback toast
+Knackebrot rye
+Pumpernickel crisps
+Rye chips
+Pumpernickel pretzel
+Everything bagel chips
+Bagel thins toasted
+Melba rounds
+Toast crisps
+Crostini rounds
+Garlic crostini
+Cheese crostini
+Bruschetta toast
+Panzanella croutons
+Garlic croutons
+Caesar croutons
+Herb croutons
+Rye croutons
+Pangrattato
+Crispy breadcrumbs
+Gremolata breadcrumbs
+Dukkah
+Crunchy granola topping
+Granola clusters snack
+Crispy quinoa
+Puffed millet
+Puffed buckwheat
+Buckwheat groats toasted|kasha
+Toasted oats snack
+Cocoa nib bar
+Chocolate crispy bar
+Krackel bar
+Nestle Crunch Pieces
+Crunchy chocolate balls
+Choco balls
+Chocolate rice balls
+Chocolate cornflakes
+Choco crispies
+Coco Rocks
+Chocolate wafer rolls
+Chocolate pretzel rods
+Chocolate dipped pretzels
+White chocolate pretzels
+Caramel pretzels
+Pretzel toffee
+Saltine toffee|christmas crack
+Graham cracker toffee
+Matzo toffee|matzo crack
+Cracker candy
+Puppy chow|muddy buddies
+Reindeer chow
+Scotcheroos
+Haystacks candy
+Chow mein noodle clusters
+Ting-a-lings
+Bird's nest cookies
+Pretzel hugs
+Chex party mix
+Bugles mix
+Oyster cracker snack mix
+Ranch oyster crackers
+Fire crackers saltines
+Alabama fire crackers
+
 
 [drop]
 

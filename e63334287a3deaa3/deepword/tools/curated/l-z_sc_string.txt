@@ -1,0 +1,375 @@
+list: z_sc_string
+# Name something with a string, a rope or a chain on it (like a kite)
+
+[said]
+Kite
+Yo-yo
+Guitar
+--- 3
+Swing
+Necklace
+Balloon
+Jump rope
+Bike
+Violin
+Boat
+--- 10
+Leash
+Hoodie
+Shoes
+Bow and arrow
+Puppet
+Flagpole
+Anchor
+Fishing rod
+Lamp
+Bell
+Tire swing
+Purse
+Harp
+Well
+Blinds
+Tent
+Ceiling fan
+Piano
+Sweatpants
+Key chain
+--- 30
+Tea bag
+Bracelet
+Wallet
+Handcuffs
+Chainsaw
+Cello
+Bass
+Ukulele
+Banjo
+Drawstring bag
+Hammock
+Tetherball
+Pocket watch
+Lawn mower
+Punching bag
+Tennis racket
+Motorcycle
+Curtains
+Swim trunks
+Pajama pants
+Shorts
+Light bulb
+Church bell
+Pinata
+Rope ladder
+Sled
+Dog tags
+Christmas ornament
+Toilet
+Bathtub plug
+Door
+Tow truck
+Crane
+Elevator
+Parachute
+Pirate ship
+Nunchucks
+Bike lock
+Whistle
+Mask
+Party hat
+Mop
+Electric guitar
+Porch swing
+Hot air balloon
+Gate
+Locket
+Mobile
+Wind chime
+Glasses
+Football
+Zip line
+Drawbridge
+Boots
+Apron
+Candle
+ID badge
+Garage door
+Bookmark
+Christmas lights
+Lasso
+Clothesline
+Boxing gloves
+Jewelry
+
+[lure]
+Ball and chain
+Pull toy
+Trapeze
+Roller coaster
+
+[gem]
+Tin can telephone
+Pen at the bank
+Newton's cradle
+
+[add]
+Tire swing|tyre swing|tier swing
+Purse|handbag|chain purse|chain bag|shoulder bag|crossbody bag|purs|perse
+Harp|harps
+Well|wishing well|water well|well bucket|bucket in a well|bucket
+Blinds|window blinds|venetian blinds|roller blind|window shade|window shades|blind
+Tent|tents|camping tent
+Ceiling fan|fan|ceiling fans|sealing fan|cieling fan
+Piano|grand piano|pianos|upright piano|paino|pianno
+Sweatpants|joggers|jogging bottoms|track pants|sweat pants|swetpants|sweatpant
+Key chain|keychain|keys|key ring|keyring|keychane|key chane
+Tea bag|teabag|tea bags|teabags
+Bracelet|charm bracelet|bracelets|chain bracelet|braclet|bracelett|braselet
+Wallet|chain wallet|biker wallet|wallet with a chain|walet|wollet
+Handcuffs|hand cuffs|cuffs|handcuff|handcufs
+Chainsaw|chain saw|chainsaws
+Cello|cellos|chello
+Bass|bass guitar|electric bass
+Ukulele|ukelele|uke
+Banjo|banjos
+Drawstring bag|drawstring backpack|string bag|drawstring|cinch bag|bag
+Hammock|hammocks|hamock|hammick
+Tetherball|tether ball|swingball|swing ball|teatherball
+Pocket watch|watch on a chain|pocketwatch|fob watch
+Lawn mower|lawnmower|mower|pull start mower|lawnmore|lawn more|lawnmowr
+Punching bag|boxing bag|heavy bag|punch bag
+Tennis racket|tennis racquet|racket|racquet|tennis rackets|tennis raket|tenis racket
+Motorcycle|motorbike|dirt bike|motor bike|motercycle|motorcicle|motercicle
+Curtains|curtain|drapes|curtins|curtens
+Swim trunks|swimming trunks|board shorts|swim shorts|bathing suit|swimsuit|swim suit
+Pajama pants|pyjamas|pajamas|pajama bottoms|pj pants|pjs|pajammas|pjamas|pajamas pants
+Shorts|gym shorts|basketball shorts
+Light bulb|closet light|pull string light|light with a pull chain|light switch|basement light
+Church bell|bell tower|church bells|bell rope
+Pinata|pinatas|pinyata|pinatta|pinada
+Rope ladder|ladder|treehouse ladder|tree house ladder
+Sled|sleigh|toboggan|sledge|snow sled
+Dog tags|dog tag|army tags|military tags
+Christmas ornament|ornament|ornaments|christmas ornaments|bauble|christmas bauble
+Toilet|old toilet|toilet flusher|toilet tank|toilet chain|toliet|toylet
+Bathtub plug|bath plug|sink plug|plug|bathtub|drain plug|tub stopper
+Door|door chain|front door|door lock|door chain lock
+Tow truck|towing truck|tow trucks
+Crane|cranes|construction crane|crane truck
+Elevator|lift|elevators|elavator|elivator
+Parachute|parachutes|parachute cord|parashoot|parashute
+Pirate ship|pirate boat|tall ship
+Nunchucks|nunchaku|nunchuck|numchucks|nunchuks|numbchucks|nun chucks
+Bike lock|bicycle lock|padlock and chain|chain lock|padlock
+Whistle|coach's whistle|gym teachers whistle|whistle on a lanyard
+Mask|party mask|halloween mask|masquerade mask|face mask
+Party hat|birthday hat|birthday party hat|cone hat
+Mop|string mop|mop head
+Electric guitar|electric guitars
+Porch swing|bench swing|garden swing
+Hot air balloon|hot air balloons
+Gate|chained gate|fence gate|gates
+Locket|lockets|heart locket
+Mobile|baby mobile|crib mobile|cot mobile
+Wind chime|wind chimes|windchime
+Glasses|reading glasses|glasses chain|glasses with a chain|granny glasses|sunglasses strap
+Football|american football|football laces
+Zip line|zipline|zip wire
+Drawbridge|draw bridge|castle drawbridge
+Boots|boot|hiking boots|combat boots
+Apron|aprons|cooking apron
+Candle|candles|candle wick
+ID badge|lanyard|badge on a lanyard|name badge|name tag|id card|badge
+Garage door|garage door opener|garage
+Bookmark|book mark|tassel bookmark
+Christmas lights|string lights|fairy lights|string of lights
+Lasso|lariat|cowboy rope|laso|lassoo
+Clothesline|clothes line|washing line|clothes lines
+Boxing gloves|boxing glove
+Jewelry|jewellery
+Ball and chain|prisoners ball and chain|ball and chains
+Pull toy|pull along toy|pull string toy|toy on a string|wooden duck on a string
+Trapeze|trapeze bar|circus trapeze|flying trapeze|trapeeze|trapese
+Roller coaster|rollercoaster|roller coasters
+Tin can telephone|tin can phone|cup phone|string phone|paper cup phone|can telephone|cups on a string
+Pen at the bank|bank pen|pen on a chain|chained pen|pen in a bank
+Newton's cradle|newtons balls|newton cradle|swinging metal balls
+Viola|violas
+Double bass|upright bass|string bass|stand up bass
+Mandolin|mandolins
+Lute|lutes
+Lyre|lyres
+Sitar|sitars
+Zither|zithers
+Autoharp|auto harp
+Dulcimer|hammered dulcimer|mountain dulcimer|appalachian dulcimer
+Harpsichord|harpsichords
+Clavichord
+Balalaika|balalaikas
+Bouzouki
+Oud
+Koto|japanese harp
+Shamisen|samisen
+Erhu|chinese violin
+Pipa|chinese lute
+Guzheng|chinese zither
+Kora|west african harp
+Berimbau
+Hurdy-gurdy
+Charango
+Cavaquinho
+Sarangi
+Tanpura|tambura
+Rebab|rebec
+Cimbalom
+Nyckelharpa
+Theorbo
+Washtub bass|gutbucket|tea chest bass
+Steel guitar|pedal steel guitar|slide guitar|lap steel
+Snare drum|snare
+Djembe|african drum|talking drum
+Triangle|triangle instrument
+Gong|gongs
+Spinning top|top|wooden top
+Diabolo|chinese yo-yo|chinese yoyo
+Kendama|cup and ball|ball and cup|ball in a cup
+Paddle ball|paddleball|bat and ball toy
+Woody|woody from toy story|sheriff woody|talking doll|pull string doll|toy story woody
+Cat toy|cat wand|cat toy on a string|feather toy
+Dog toy|rope toy|tug toy|dog rope toy
+Worm on a string|fuzzy worm|magic worm|squirmle
+Lacing cards|lacing beads|lace up toy
+Party popper|party poppers|confetti popper
+Toy boat|model ship|model boat
+Climbing net|cargo net|rope climbing frame|climbing frame|rope course
+Obstacle course|ropes course|ninja warrior course|assault course
+Rope swing|river swing|tree swing
+Baby swing|toddler swing
+Swing ride|chair swing ride|chairoplane|wave swinger|swing carousel
+Bungee jump|bungee jumper|bungee jumping gear|bungee harness
+Claw machine|arcade claw|grabber claw|claw game
+Badminton racket|badminton racquet|squash racket|badminton rackets
+Lacrosse stick|lacrosse net
+Crossbow|cross bow|crossbows
+Boxing ring|wrestling ring|wrestling ropes
+Disc golf basket|frisbee golf basket|disc golf goal|disc golf
+Basketball hoop|basketball net|basketball hoop with a chain net|chain basketball net|hoop
+Rowing machine|rower|row machine
+Exercise bike|spin bike|stationary bike|peloton
+BMX bike|bmx|mountain bike|racing bike|road bike
+Tandem bike|tandem bicycle|tandem
+Go-kart|gokart|go cart
+Ice skates|figure skates|skates|roller skates|hockey skates
+Climbing harness|climbing wall|rock climbing wall|rock climber|mountain climber|climbing gear
+Surfboard|surf board|surfboard leash
+Boogie board|bodyboard|body board
+Water skis|water ski handle|wakeboard|water skiing handle
+Kitesurfing kite|kiteboard|kite surfing kite|kitesurfer
+Paraglider|parasail|paragliding wing
+Swimming pool lane|lane rope|pool lane|swimming lane|swimming pool
+Stopwatch|stop watch|coachs stopwatch
+Dog sled|husky sled|dogsled
+Rodeo bull|bucking bull
+Cowboy saddle|saddle
+Circus tent|big top
+Chandelier|chandeliers|hanging light|pendant light|hanging lamp|chandeleer|chandalier|chandaleer
+Hanging plant|hanging basket|hanging flower pot|hanging planter|plant hanger
+Picture frame|picture|painting|hanging picture|photo frame
+Cuckoo clock|coo coo clock
+Grandfather clock|clock weights|pendulum clock
+Pendulum|pendulums|foucault pendulum
+Attic stairs|attic door|attic ladder|loft ladder|loft hatch
+Beaded curtain|bead curtain|beaded curtains
+Dreamcatcher|dream catcher|dreamcatchers
+Bird feeder|hanging bird feeder|birdhouse|bird house
+Chain fence|chain link fence|rope fence
+Pulley|pulleys|block and tackle
+Price tag|clothes tag|tag|gift tag|tags
+Luggage tag|suitcase tag|bag tag
+Parcel|package|wrapped parcel|package tied with string|present|gift
+Roast tied with string|roast beef|rolled roast|pot roast|tied roast
+Salami|hanging salami|sausage
+Candy necklace|sweet necklace|candy bracelet
+Garland|popcorn garland|christmas garland
+Party banner|birthday banner|bunting|happy birthday banner|banner
+Prayer flags|tibetan prayer flags
+Lei|hawaiian necklace|flower necklace|leis
+Firecracker|fire cracker|dynamite|firework
+Sewing needle|needle|needle and thread
+Dumbwaiter|dumb waiter
+String trimmer|strimmer|weedwhacker|line trimmer
+Leaf blower|pull start leaf blower
+Generator|gas generator|power generator
+Boat motor|outboard motor|motorboat engine|boat engine
+Snow blower|snowblower
+Plumb bob|plumb line|plumb weight
+Chalk line|chalk reel|chalk line reel
+Hanging sign|shop sign|open sign|door sign|do not disturb sign
+Soap on a rope|rope soap
+Loofah|shower puff|bath puff|shower loofah
+Bathroom pull cord|emergency pull cord|emergency cord|bathroom light
+Hanging chair|egg chair|swing chair|hammock chair
+Ear plugs|corded earplugs|earplugs
+Back brush|back scrubber|bath brush
+Jacket|raincoat|winter coat|coat|windbreaker|rain jacket|parka
+Winter hat|hat with strings|trapper hat|beanie with strings|ear flap hat|hat with ear flaps
+Cowboy hat|sun hat|safari hat|hat with a chin strap|straw hat
+Bonnet|baby bonnet|pioneer bonnet
+Mittens|mittens on a string|gloves on a string|kids mittens
+Monk's robe|monk|monk robe|monks habit|friar
+Hospital gown|surgical gown
+Cloak|cape|superhero cape
+Espadrilles|espadrille shoes|rope sandals
+Bolo tie|bootlace tie|cowboy tie
+Scrubs|scrub pants|nurse pants|doctor pants
+Sporran|kilt purse
+Monocle|monocles
+Graduation cap|graduation hat|mortarboard|grad cap
+Anklet|ankle bracelet
+Medallion|medal|medals|rapper chain
+Cross necklace|crucifix|cross|rosary|rosary beads
+Bead necklace|beads|pearl necklace|pearls
+Friendship bracelet|bead bracelet
+Jeans with a chain|jeans chain|pants chain
+Waist bag|sack|laundry bag|sleeping bag sack|gym sack
+Pouch|coin pouch|marble bag|jewelry pouch|dice bag
+Life ring|lifebuoy|life preserver|lifesaver ring|life saver
+Lobster trap|lobster pot|crab trap|crab pot
+Buoy|buoys
+Canoe|kayak|canoes
+Raft|rubber raft|white water raft|inflatable raft|dinghy|rafting boat
+Towable tube|inner tube|tubing tube|boat tube
+Fishing net|net
+Ship's mast|mast|sail|sails|ship sail
+Harpoon|harpoons|spear gun|harpoon gun
+Suspension bridge|rope bridge|bridge|bridges|footbridge
+Ski lift|chairlift|chair lift|ski tow
+Cable car|gondola|gondola lift
+Winch|windlass|truck winch|hoist|engine hoist
+Wrecking ball|wrecking balls|demolition ball
+Forklift|fork lift
+Trailer|trailer hitch|trailer chains
+Snow tires|snow chains|tire chains|tires with chains
+Bus|city bus|bus with a stop cord|bus stop cord|bus pull cord
+Train|train emergency cord|old train|steam train
+Velvet rope stand|velvet rope|rope barrier|stanchion|museum rope|red carpet rope
+Parking barrier|chain barrier|parking lot chain
+Stage curtain|theater curtain|theatre curtain|stage curtains
+Treehouse|tree house|tree fort
+Castle gate|portcullis|castle
+Catapult|trebuchet|catapults
+Flail|mace|spiked ball and chain|morning star|ball and chain weapon
+Grappling hook|grapple hook|grappling hooks
+Kusarigama|chain sickle|ninja chain
+Shackles|leg irons|manacles|ankle cuffs
+Prisoner|convict
+Dungeon|dungeon wall|jail cell
+Jacob Marley's ghost|jacob marley|marley's ghost|ghost with chains|ghost
+Astronaut|astronaut on a space walk|spacewalk|space tether|space walk
+Carrot on a stick|carrot on a string|carrot and stick
+Animal trap|snare trap|bear trap
+Horse halter|rope halter
+Dog on a leash|dog on a chain|guard dog
+Gift bag|paper bag|shopping bag|bag with rope handles|beach bag
+Wii remote|wii controller|wii remote strap|wiimote
+Sleeping bag
+Patio umbrella|parasol|umbrella|beach umbrella

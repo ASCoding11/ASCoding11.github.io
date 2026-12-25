@@ -12,6 +12,10 @@ like any other), the Turkey Week switch under the title during the event (`data-
 `'puzzles'`, `'sports'`, `'fighting'`, `'arcade'` or `'horror'`, with the rows of one mode kept together; Hype Cycle
 Exchange is under Arcade).
 
+**Games ↓ (December 2026):** the filled button in the header's `.hbtns` (`#toGames`) scrolls past the panels to the game
+search (`.gsearch`, or the tabs if it hasn't come). On an upright phone the first cover is about 2,300 px down, so keep
+the button near the top if the header changes.
+
 **Tabs (December 2026):** the bar above the lists (`<nav class="gnav gs-nav" role="tablist">`, built by the page's
 script from `MODES`, with the Back Room's icons, the type's name and its number of games) is `tabs.js`'s bar with
 `kit.css`'s look, the active tab a pill in the type's colour (Cars, Party and Sports maroon, Shooters, Puzzles and
@@ -60,3 +64,16 @@ the sitemap or linked from the public pages.
 game as a compact row; a row opens its game in the full-screen frame like a tile. While searching, the box shows
 with the matches (its heading hides like the others). (`#lists > h3` styles only the row headings, so the Archive's
 own type headings keep kit.css's look.)
+
+**Measuring without freezing (December 2026):** every script that adds a panel used to measure the page right after
+changing it, and each time the browser laid the whole page out again: about 420 more times than needed while the page
+opened, a third of a second frozen on a slow phone. So: read every size first, then change things (news.js's cover
+headlines, layout.js's Even rows, tabs.js's bubble); put off what can wait to `requestAnimationFrame`, which still runs
+before the next picture is drawn (Even rows after cards change, the margin social.js and playingnow.js copy from the
+Party panel); and don't set a style to the value it already has (gamesearch.js's `--gs-above`). While What's new builds,
+news.js looks each game's name up on the page once (`found`).
+
+**Presses (December 2026):** the browser's grey tap box is off here, so a line in the page's own style dims whatever is
+under the finger (`:active`); Daily Puzzles has the same line. Hover looks on both pages, in `games.css`, the What's new
+covers (`news.js`) and Online now (`social.js`) sit inside `@media (hover:hover) and (pointer:fine)`: a phone keeps a
+hover look on after a tap, which left a cover lifted after closing it.

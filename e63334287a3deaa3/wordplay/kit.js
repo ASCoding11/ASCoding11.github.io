@@ -182,6 +182,8 @@
       var t = o.shareText && o.shareText(); if (!t) return;
       copyText(t).then(function (ok) { toast(ok ? 'Copied! Paste it anywhere.' : 'Couldn\'t copy, sorry'); });
     }
+    // A click must not leave the focus on these: Enter, which the games use to submit, would press them again.
+    [$('helpBtn'), $('statsBtn')].forEach(function (b) { b.addEventListener('mousedown', function (e) { e.preventDefault(); }); });
     $('helpBtn').addEventListener('click', openHelp);
     $('statsBtn').addEventListener('click', function () { openStats(); });
     if (!store.get(o.slug + ':seen', 0)) setTimeout(openHelp, 250);
@@ -194,6 +196,7 @@
     var info = h('span', { class: 'info' });
     var bar = h('div', { class: 'mode' }, [h('div', { class: 'seg', role: 'group', 'aria-label': 'Mode' }, [bD, bU]), info]);
     function set(m, quiet) { bD.classList.toggle('on', m === 'daily'); bU.classList.toggle('on', m === 'free'); bD.setAttribute('aria-pressed', m === 'daily'); bU.setAttribute('aria-pressed', m === 'free'); if (!quiet) onChange(m); }
+    bar.addEventListener('mousedown', function (e) { e.preventDefault(); });   // (as above: Enter would start another puzzle)
     bD.onclick = function () { set('daily'); }; bU.onclick = function () { set('free'); };
     parent.appendChild(bar);
     return { set: set, info: info, el: bar };

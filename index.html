@@ -6,13 +6,13 @@
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASCoding – Free Browser Games, Web Apps &amp; Engineering</title>
-<meta name="description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta name="description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <link rel="canonical" href="https://ascoding11.github.io/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ASCoding">
 <meta property="og:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
-<meta property="og:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta property="og:description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <meta property="og:url" content="https://ascoding11.github.io/">
 <meta property="og:image" content="https://ascoding11.github.io/logo/share-card.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,7 +21,7 @@
 <meta property="og:image:alt" content="ASCoding: shots from its egg shooter, racing, basketball, party and car soccer games beside the Docket study planner, above the tiger and phoenix logo">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ASCoding – Free Browser Games, Web Apps &amp; Engineering">
-<meta name="twitter:description" content="ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.">
+<meta name="twitter:description" content="Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.">
 <meta name="twitter:image" content="https://ascoding11.github.io/logo/share-card.jpg">
 <meta name="twitter:image:alt" content="ASCoding: shots from its egg shooter, racing, basketball, party and car soccer games beside the Docket study planner, above the tiger and phoenix logo">
 <script type="application/ld+json">
@@ -30,7 +30,7 @@
  "@type": "WebSite",
  "name": "ASCoding",
  "url": "https://ascoding11.github.io/",
- "description": "ASCoding: 40 free browser games (shooters, racing, obbies, sports, party and puzzle games), plus web applications, productivity tools and engineering projects like the Joukowsky Dynamics flying car.",
+ "description": "Over 40 free browser games to play solo or with friends: shooters, racing, obbies, sports, party and puzzles. Plus study tools and engineering projects.",
  "publisher": { "@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/" },
  "hasPart": [
   { "@type": "CollectionPage", "name": "Web Development Projects", "url": "https://ascoding11.github.io/projects/" },
@@ -40,6 +40,7 @@
   { "@type": "WebApplication", "name": "Docket", "url": "https://ascoding11.github.io/docket/" },
   { "@type": "WebApplication", "name": "Prompted", "url": "https://ascoding11.github.io/prompted/" },
   { "@type": "WebApplication", "name": "Canvas Wrapped", "url": "https://ascoding11.github.io/canvas-wrapped/" },
+  { "@type": "WebApplication", "name": "Handwriting Typewriter", "url": "https://ascoding11.github.io/handwriting/" },
   { "@type": "CollectionPage", "name": "Explore real places in 3D", "url": "https://ascoding11.github.io/explore/" },
   { "@type": "CollectionPage", "name": "Engineering Projects", "url": "https://ascoding11.github.io/engineering/" },
   { "@type": "WebApplication", "name": "Joukowsky Dynamics", "url": "https://ascoding11.github.io/Joukowsky-Dynamics/" },
@@ -115,9 +116,9 @@
    behind the hero, script at the bottom). */
 :root:has(.hero){
   color-scheme:dark;
-  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#6C727A; --line:#22262C;
+  --ground:#08090B; --panel:#0F1114; --panel-2:#16191D; --ink:#F1F2F4; --ink-2:#A2A8B0; --ink-3:#787E86; --line:#22262C;
   --maroon:#800000; --orange:#E77500; --red:#E0353D; --orange-hi:#F58025;
-  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight",var(--body);
+  --accent:#F58025; --accent-ink:#0B0C0E; --head:"Inter Tight","Inter Tight Fallback",var(--body);
   --wind:#C4CAD3; --wind-slow:#D2242D; --wind-fast:#F58025; --wind-a:.66; --wind-w:1.15;   /* the smoke lines (read by the script) */
   --shape:#E9EBEE;                      /* the three shapes: one solid colour */
   --ease:cubic-bezier(.2,.7,.2,1);
@@ -127,13 +128,14 @@
 }
 :root[data-theme="light"]:has(.hero){
   color-scheme:light;
-  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#8A8F95; --line:#DEDED9;
+  --ground:#F4F4F1; --panel:#FFFFFF; --panel-2:#ECECE8; --ink:#101214; --ink-2:#565B62; --ink-3:#6A6F76; --line:#DEDED9;
   --red:#A3121B; --orange-hi:#D96C00;
   --accent:#B45309; --accent-ink:#FFFFFF;
   --wind:#60666F; --wind-slow:#8E0B12; --wind-fast:#E77500; --wind-a:.62; --wind-w:1.1;
   --shape:#15171A;
 }
-@media (max-width:700px){:root:has(.hero){--top-h:112px}}
+@media (max-width:1100px){:root:has(.hero){--top-h:117px}}
+@media (max-width:1100px) and (max-height:500px){:root:has(.hero){--top-h:95px}}
 body:has(.hero){background:var(--ground);-webkit-font-smoothing:antialiased}
 body:has(.hero) .wrap{max-width:1180px}
 body:has(.hero) .topbar{border-bottom:1px solid transparent;padding:16px 0}
@@ -142,21 +144,31 @@ body:has(.hero) .wordmark::before{content:"";flex:none;width:36px;height:28px;ma
 :root[data-theme="light"] body:has(.hero) .wordmark::before{background-image:url(logo/as-logo-light-mode.svg)}
 body:has(.hero) .nav{gap:2px}
 body:has(.hero) .nav a{font:500 14px/1 var(--body);text-transform:none;letter-spacing:0;color:var(--ink-2);border:0;border-radius:8px;padding:10px 12px;transition:color .16s,background-color .16s}
-body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}
+@media (hover:hover) and (pointer:fine){body:has(.hero) .nav a:hover{color:var(--ink);background:var(--panel-2)}}
 body:has(.hero) .nav a[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 -2px 0 var(--ink);border-radius:0}
-@media (max-width:700px){body:has(.hero) .nav{gap:0;margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
+/* too narrow for one row: the name, Sign in and the theme button on top, the links under them (as in pages.css) */
+@media (max-width:1100px){
+  body:has(.hero) .topbar .nav{order:2;flex-basis:100%;margin-left:-12px}
+  body:has(.hero) .topbar :is(#acct,[data-theme-switch]){order:1}
+  body:has(.hero) .topbar .nav + :is(#acct,[data-theme-switch]){margin-left:auto}
+}
+@media (max-width:1100px) and (max-height:500px){body:has(.hero) .topbar{padding:8px 0;row-gap:2px}}
+@media (max-width:740px){body:has(.hero) .nav{gap:0}body:has(.hero) .topbar .nav{margin-left:-6px}body:has(.hero) .nav a{padding:10px 6px;font-size:13.5px}}
 body:has(.hero) #acct button{font:500 14px/1.2 var(--body);text-transform:none;letter-spacing:0;border-radius:8px;color:var(--ink)}
 body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-top:22px}
+@media (pointer:coarse){body:has(.hero) footer a{display:inline-block;padding:13px 2px}}   /* tall enough to tap (as in pages.css) */
 
 .hm-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 20px;border-radius:12px;font:600 15px/1 var(--body);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);transition:background-color .16s,border-color .16s,transform .16s}
-.hm-btn:hover{border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.hm-btn:hover{border-color:var(--ink-3)}}
 .hm-btn:active{transform:translateY(1px)}
 .hm-btn.go{background:var(--ink);border-color:var(--ink);color:var(--ground)}
-.hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}
-.hm-btn .arr{transition:transform .16s var(--ease)}.hm-btn:hover .arr{transform:translateX(3px)}
+@media (hover:hover) and (pointer:fine){.hm-btn.go:hover{background:color-mix(in srgb,var(--ink) 86%,var(--ground))}}
+.hm-btn .arr{transition:transform .16s var(--ease)}@media (hover:hover) and (pointer:fine){.hm-btn:hover .arr{transform:translateX(3px)}}
 .hm-btn svg{width:17px;height:17px;flex:none}
 .hm-link{font:600 14px/1 var(--body);color:var(--ink);text-decoration:none;display:inline-flex;gap:6px;align-items:center;white-space:nowrap;border-bottom:1px solid var(--ink-3);padding-bottom:4px;transition:border-color .16s}
-.hm-link:hover{border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.hm-link:hover{border-color:var(--ink)}}
+/* touch: the logo and these links are one line tall, so their tap area reaches past them (nothing moves) */
+@media (pointer:coarse){.hm-link,.wordmark{position:relative}.hm-link::after,.wordmark::after{content:"";position:absolute;inset:-12px -6px}}
 :is(.hm-btn,.hm-link,.tabs button,.apps a,.bento a,.aero-ctl button):focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
 
 /* ---------- hero: the whole first screen ----------
@@ -164,7 +176,7 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
    edge to edge behind them. On narrow or tall screens the wind tunnel becomes a band under the text instead. */
 header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
   min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
-.hero-copy{position:relative;z-index:1;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
 .hero-title{font:700 clamp(84px,min(15.4vw,31vh),218px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink);
   display:flex;align-items:center;gap:.16em}
 /* The logo, beside the name (above it on narrow or tall screens): the white version on the dark page, the black one
@@ -179,7 +191,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .hero-sub b{font-weight:500;color:var(--ink)}
 .hero-app{position:relative;display:flex;align-items:center;gap:16px;margin-top:clamp(18px,3vh,32px);pointer-events:auto;width:fit-content;max-width:100%}
 #getapp{min-height:48px;flex:none}
-.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:33ch}
+.hero-app p{margin:0;font-size:14.5px;line-height:1.4;color:var(--ink-2);max-width:19.8em}
 .hero-app p b{color:var(--ink);font-weight:600}
 .hero-app .in-app{display:none}
 /* inside the installed app there is nothing to install */
@@ -190,7 +202,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .app-tip{position:absolute;z-index:6;left:0;top:calc(100% + 12px);width:min(360px,calc(100vw - 32px));padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);box-shadow:0 18px 44px rgba(0,0,0,.45);font-size:14.5px;line-height:1.45;color:var(--ink-2)}
 .app-tip b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
 .app-tip button{margin-top:12px;min-height:36px;padding:7px 14px;border-radius:9px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 13.5px/1 var(--body);cursor:pointer}
-.app-tip button:hover{border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.app-tip button:hover{border-color:var(--ink-3)}}
 
 .aero{position:absolute;z-index:0;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden;
   background:
@@ -202,7 +214,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .aero-shape{position:absolute;left:0;top:0;padding:0;border:0;background:none;color:inherit;cursor:grab;touch-action:none;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;will-change:transform;opacity:0;transition:opacity .6s ease-out}
 .aero.on .aero-shape{opacity:1}
 .aero-shape svg{display:block;width:100%;height:100%;overflow:visible;pointer-events:none;transition:transform .2s var(--ease),filter .2s}
-.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}
+@media (hover:hover) and (pointer:fine){.aero-shape:hover svg{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--ink) 26%,transparent))}}
 .aero-shape.drag{cursor:grabbing}
 .aero-shape.drag svg{transform:scale(1.04);filter:drop-shadow(0 10px 22px rgba(0,0,0,.55))}
 .aero-shape:focus-visible{outline:2px solid var(--orange-hi);outline-offset:6px;border-radius:8px}
@@ -215,7 +227,7 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
 .aero-bar .s{display:none}
 .aero-ctl{margin-left:auto;display:flex;gap:6px;pointer-events:auto}
 .aero-ctl button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);background:color-mix(in srgb,var(--ground) 70%,transparent);color:var(--ink-2);cursor:pointer;transition:color .16s,border-color .16s}
-.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}
+@media (hover:hover) and (pointer:fine){.aero-ctl button:hover{color:var(--ink);border-color:var(--ink-3)}}
 .aero-ctl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .aero-ctl [data-act="pause"] .i-play{display:none}
 .aero-ctl [data-act="pause"][aria-pressed="true"] .i-play{display:block}
@@ -227,12 +239,33 @@ header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;displa
   .hero-title{font-size:clamp(56px,min(22.6vw,38vh),200px);display:block}
   .hero-logo{height:.95em;margin:0 0 .12em .04em}
   .hero-sub{font-size:clamp(19px,5.4vw,34px)}
-  .hero-app{align-items:flex-start;flex-direction:column;gap:10px}
-  .hero-app p{max-width:38ch}
+  .hero-app{flex-wrap:wrap;gap:10px}
+  .hero-app p{flex:1 0 100%}
+  .hero-app p{max-width:22.8em}
   .aero{position:relative;top:auto;bottom:auto;left:auto;width:auto;flex:1 1 auto;min-height:clamp(300px,46vh,480px);margin:22px calc(50% - 50vw) 0}
   .aero-bar{position:absolute;left:0;right:0;bottom:0;padding-bottom:10px}
   .aero-bar .l{display:none}
   .aero-bar .s{display:inline}
+}
+
+/* the row of games along the bottom of the first screen; the wind tunnel stops above it (--play-h) */
+@media (min-width:861px) and (min-aspect-ratio:1/1){header.hero{--play-h:calc(min(1180px,100vw - 48px)/6*.625 + 18px)}.aero{bottom:var(--play-h)}}
+.hero-play{position:relative;z-index:1;order:1;padding-bottom:18px;box-sizing:border-box}
+.hp-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.hp-row a{position:relative;display:block;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:var(--panel);aspect-ratio:8/5;transition:border-color .16s,transform .16s}
+@media (hover:hover) and (pointer:fine){.hp-row a:hover{border-color:var(--ink-2);transform:translateY(-2px)}}
+.hp-row a:focus-visible{outline:2px solid var(--orange-hi);outline-offset:3px}
+.hp-row a[aria-busy]{opacity:.6}
+.hp-row img{display:block;width:100%;height:100%;object-fit:cover}
+.hp-row span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:26px 11px 9px;font:600 14px/1.2 var(--body);color:#fff;background:linear-gradient(transparent,rgba(4,5,7,.86))}
+.hp-row b{font-weight:600}.hp-row i{font:500 12px/1.2 var(--body);color:rgba(255,255,255,.8)}
+@media (max-width:1100px){.hp-row i{display:none}}
+@media (min-width:861px) and (max-height:720px){.aero-bar > i,.aero-bar > span{display:none}}   /* no room for the caption beside the shapes */
+@media (max-width:860px),(max-aspect-ratio:1/1){
+  .hero-play{order:0;margin:22px calc(50% - 50vw) 0;padding:0}
+  .hp-row{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding:3px max(16px,calc(50vw - 50%));scroll-padding:0 16px}
+  .hp-row::-webkit-scrollbar{display:none}
+  .hp-row a{flex:0 0 min(42vw,220px);scroll-snap-align:start}
 }
 
 /* hero entrance: the copy settles in once, in reading order */
@@ -247,7 +280,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .tabs[data-on="eng"]{--bub:var(--orange);--bub-ink:#0B0C0E}
 .tabs[data-on="fun"]{--bub:var(--ink);--bub-ink:var(--ground)}
 .tabs button{position:relative;z-index:1;height:100%;min-width:0;padding:0 8px;border:0;border-radius:999px;background:none;font:600 17px/1 var(--head);letter-spacing:-.012em;color:var(--ink-2);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .25s}
-.tabs button:hover{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.tabs button:hover{color:var(--ink)}}
 .tabs button[aria-selected="true"]{color:var(--bub-ink)}
 .tabs button .s{display:none}
 .tabs > i{width:1px;height:18px;background:var(--ink-3);opacity:.55;transition:opacity .2s}
@@ -273,9 +306,9 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .apps .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
 .apps .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);border:1px solid var(--line);border-radius:999px;padding:6px 9px}
 .apps .arr{color:var(--ink-3);transition:transform .25s var(--ease),color .2s}
-.apps a.on b,.apps a:hover b{color:var(--ink)}
+.apps a.on b{color:var(--ink)}@media (hover:hover) and (pointer:fine){.apps a:hover b{color:var(--ink)}}
 .apps a.on{padding-left:8px}
-.apps a.on .arr,.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}
+.apps a.on .arr{color:var(--ink);transform:translateX(3px)}@media (hover:hover) and (pointer:fine){.apps a:hover .arr{color:var(--ink);transform:translateX(3px)}}
 .apps a::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:linear-gradient(90deg,var(--red),var(--orange-hi))}
 .apps a.on::before{width:100%}
 .apps a.on.tick::before{animation:app-tick 5s linear both}
@@ -285,7 +318,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .web-stage::before{content:"";position:absolute;z-index:-1;inset:6% 2% 0 4%;filter:blur(46px);
   background:radial-gradient(58% 70% at 24% 62%,rgba(128,0,0,.62),transparent 70%),radial-gradient(58% 70% at 80% 36%,rgba(231,117,0,.36),transparent 70%)}
 .browser{border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#16191D;box-shadow:0 44px 90px -34px rgba(0,0,0,.85);transform:rotateY(-11deg) rotateX(4deg);transform-origin:64% 50%;transition:transform .8s var(--ease)}
-.web-stage:hover .browser{transform:none}
+@media (hover:hover) and (pointer:fine){.web-stage:hover .browser{transform:none}}
 .browser .bar{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;background:#1B1E23;border-bottom:1px solid rgba(255,255,255,.08)}
 .browser .bar i{flex:none;width:10px;height:10px;border-radius:50%;background:#3A3F47}
 .browser .url{flex:0 1 auto;min-width:0;margin:0 auto;padding:0 14px;height:22px;border-radius:999px;background:#0F1114;color:#A2A8B0;font:500 11.5px/22px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateX(-22px)}
@@ -309,12 +342,12 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 
 /* engineering: the renders as a mosaic; Applied Robotics is listed without its picture */
 .eng-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px 32px;margin-bottom:clamp(20px,2.4vw,30px)}
-.eng-head h2{max-width:20ch}
+.eng-head h2{max-width:12.6em}
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:clamp(260px,29vw,350px) clamp(176px,18vw,216px);gap:14px}
 .bento a{position:relative;isolation:isolate;display:block;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#070B10;color:#FFFFFF;text-decoration:none}
 .bento .b-jd{grid-column:span 4}.bento .b-td,.bento .b-hs,.bento .b-dd,.bento .b-ar{grid-column:span 2}
 .bento img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transition:transform .9s var(--ease)}
-.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}
+@media (hover:hover) and (pointer:fine){.bento a:hover img{transform:scale(calc(var(--z,1) + .045))}}
 /* Each picture is a screenshot of its project's page (1920 x 1200), menus and all. --w --h say how much of it to show
    and --cx --cy where that part's middle is, all as shares of the picture; the picture is then sized so that part
    always covers the tile, whatever the tile's shape, and nothing outside it can show. */
@@ -326,7 +359,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
   .bento a{container-type:size}
   .bento img{inset:auto;left:50%;top:50%;width:max(100cqw / var(--w),100cqh / var(--h) * 1.6);height:auto;aspect-ratio:1.6;max-width:none;object-fit:fill;
     transform-origin:calc(var(--cx) * 100%) calc(var(--cy) * 100%);transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
-  .bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}
+  @media (hover:hover) and (pointer:fine){.bento a:hover img{--zh:1.045;transform:translate(calc(var(--cx) * -100%),calc(var(--cy) * -100%)) scale(var(--zh,1))}}
 }
 @supports not (width:1cqw){      /* older browsers: a plain centred crop, zoomed past the menus */
   .bento .b-jd img{object-position:50% 44%;transform-origin:70% 50%;--z:1.3}
@@ -343,7 +376,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .bento .b-jd b{font-size:clamp(24px,2.6vw,32px)}
 .bento .cap > span:last-child{font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.76)}
 .bento .go{position:absolute;z-index:1;right:16px;top:16px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:rgba(8,9,11,.5);color:#FFFFFF;opacity:0;transform:translate(-4px,4px);transition:opacity .25s,transform .35s var(--ease)}
-.bento a:hover .go,.bento a:focus-visible .go{opacity:1;transform:none}
+.bento a:focus-visible .go{opacity:1;transform:none}@media (hover:hover) and (pointer:fine){.bento a:hover .go{opacity:1;transform:none}}
 .bento .b-ar{background:var(--panel);color:var(--ink)}
 .bento .b-ar::after{display:none}
 .bento .b-ar .tag{color:var(--ink);border-color:var(--line);background:var(--panel-2)}
@@ -373,15 +406,15 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 .sites-kicker i{width:8px;height:8px;border-radius:50%;background:#FF3324;box-shadow:0 0 10px rgba(255,51,36,.85);animation:sites-blink 1.8s steps(1,end) infinite}
 @keyframes sites-blink{0%,55%{opacity:1}56%,100%{opacity:.25}}
 .sites h2{font-size:clamp(30px,3.4vw,44px);color:#F1F2F4}
-.sites-text{max-width:40ch;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
+.sites-text{max-width:24em;margin:16px 0 0;color:#A2A8B0;text-wrap:balance}
 .sites-list{list-style:none;margin:clamp(20px,2.4vw,30px) 0 0;padding:0;border-bottom:1px solid #1D2025}
 .sites-list a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:4px 16px;padding:14px 2px;border-top:1px solid #1D2025;text-decoration:none;color:#A2A8B0;transition:padding .25s var(--ease)}
 .sites-list b{display:block;font:600 20px/1.15 var(--head);letter-spacing:-.02em;color:#F1F2F4}
 .sites-list .t > span{display:block;margin-top:4px;font-size:14.5px;line-height:1.35}
 .sites-list .k{font:500 11px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#A2A8B0;border:1px solid #2A2E35;border-radius:999px;padding:6px 9px}
 .sites-list .arr{color:#A2A8B0;transition:transform .25s var(--ease),color .2s}
-.sites-list a:hover,.sites-list a:focus-visible{padding-left:8px}
-.sites-list a:hover .arr,.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}
+.sites-list a:focus-visible{padding-left:8px}@media (hover:hover) and (pointer:fine){.sites-list a:hover{padding-left:8px}}
+.sites-list a:focus-visible .arr{color:#F1F2F4;transform:translate(2px,-2px)}@media (hover:hover) and (pointer:fine){.sites-list a:hover .arr{color:#F1F2F4;transform:translate(2px,-2px)}}
 .sites-globe{position:relative;justify-self:end;width:min(100%,460px);aspect-ratio:1}
 .sites-globe::before{content:"";position:absolute;inset:-9%;border-radius:50%;background:radial-gradient(closest-side,rgba(162,168,176,.13) 78%,transparent 100%)}
 .sites-globe canvas{position:relative;display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
@@ -399,7 +432,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
     radial-gradient(70% 150% at 100% 0%,color-mix(in srgb,var(--orange) 28%,transparent),transparent 62%),
     var(--panel)}
 .br-door h2{font:700 clamp(54px,9vw,112px)/.86 var(--head);letter-spacing:-.055em;text-transform:none;margin:0 0 0 -.04em}
-.br-door p{margin:14px 0 0;max-width:52ch;color:var(--ink-2);font-size:17px}
+.br-door p{margin:14px 0 0;max-width:31.2em;color:var(--ink-2);font-size:17px}
 .br-door .hm-btn{min-height:54px;padding:14px 24px;font-size:16px;border-radius:14px}
 /* #new (the old showcase page's link) adds three game pictures to the band (script at the bottom) */
 .br-door .br-art{flex:1 1 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
@@ -409,7 +442,7 @@ section#work{padding-top:clamp(36px,6vh,72px)}
 /* ---------- outreach: one slim band under the games, linking to outreach/. Gone once the Back Room opens here. ---------- */
 .hm-give{display:flex;flex-wrap:wrap;align-items:center;gap:14px clamp(20px,3vw,40px);margin-top:18px;padding:clamp(20px,2.6vw,30px) clamp(26px,4.4vw,56px);border-radius:24px;border:1px solid var(--line);background:var(--panel)}
 .hm-give .n{font:700 clamp(46px,5.4vw,68px)/.9 var(--head);letter-spacing:-.055em;color:var(--orange-hi)}
-.hm-give p{flex:1 1 320px;margin:0;max-width:60ch;color:var(--ink-2);font-size:17px}
+.hm-give p{flex:1 1 320px;margin:0;max-width:36em;color:var(--ink-2);font-size:17px}
 .hm-give p b{color:var(--ink);font-weight:600}
 @media (min-width:861px){.hm-give .hm-link{margin-left:auto}}
 body:not(:has(.hero)) .hm-give{display:none}
@@ -421,7 +454,7 @@ body:not(:has(.hero)) .hm-give{display:none}
 .hm-film .pic{position:relative;flex:none;width:clamp(128px,17vw,184px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#16191D}
 .hm-film .pic img{display:block;width:100%;height:100%;object-fit:cover}
 .hm-film .pic i{position:absolute;left:8px;bottom:8px;width:32px;height:32px;border-radius:50%;background:rgba(8,9,11,.72);color:#F1F2F4;display:grid;place-items:center;transition:background-color .16s}
-.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}
+@media (hover:hover) and (pointer:fine){.hm-film a:hover .pic i{background:rgba(8,9,11,.92)}}
 .hm-film .pic svg{width:14px;height:14px}
 .hm-film b{display:block;font-weight:600;font-size:17px;line-height:1.3}
 .hm-film .sub{display:block;margin-top:3px;font-size:14.5px;line-height:1.4;color:var(--ink-2)}
@@ -437,26 +470,47 @@ body:not(:has(.hero)) .hm-film{display:none}
   .aero canvas,.aero-shape,.aero-shape svg,.tabs.ready .tabs-bubble,.tabs button,.apps a,.apps .arr,.sites-list a,.sites-list .arr,.browser,.browser .view img,.bento img,.bento .go,.hm-btn,.hm-btn .arr{transition:none}
   .js-in .rise{opacity:1;transform:none;transition:none}
 }
+/* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse (as in pages.css) */
+@media (pointer:coarse){
+  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  :where(a,button,summary,[role="button"]):active{opacity:.65}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="topbar">
     <a class="wordmark" href="./">ASCoding</a>
-    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Development Projects</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a><a href="marketplace/">Marketplace</a></nav>
+    <nav class="nav" aria-label="Site"><a href="./" aria-current="page">Home</a><a href="play/">Games</a><a href="projects/">Web Apps</a><a href="productivity/">Productivity</a><a href="engineering/">Engineering Projects</a></nav>
   </div>
   <!-- The hero: the whole first screen. Opening the Back Room here swaps this <header> for the Back Room's own
        (reveal() in the last script below), so it must stay the page's first <header>. install.js wires up #getapp. -->
+  <main>
   <header class="hero">
     <div class="hero-copy">
       <h1 class="hero-title"><span class="hero-logo" aria-hidden="true"></span>ASCoding</h1>
       <!-- "experiments" is the name for the other sites that are on the way; change the word here and in the third tab. -->
       <p class="hero-sub"><b>Engineering</b>, <b>games</b>, <b>productivity</b> &amp; <b>experiments</b>.</p>
       <div class="hero-app">
-        <button type="button" class="hm-btn go" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
+        <a class="hm-btn go" href="/play/"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.6v10.8c0 .5.6.8 1 .5l8.3-5.4c.4-.2.4-.8 0-1L5 2.1c-.4-.3-1 0-1 .5Z"/></svg>Play games</a>
+        <button type="button" class="hm-btn" id="getapp"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.8 8 10.2l3.5-3.4M2.5 13.5h11"/></svg>Install app</button>
         <p><span class="in-browser"><b>For offline access, install the app.</b> Everything you've opened keeps working without internet.</span><span class="in-app"><b>You're in the app.</b> Everything you've opened keeps working without internet.</span></p>
       </div>
     </div>
+    <!-- Six games to start with: the most played game of each of the four most played types (the Back Room's order),
+         then the two newest games that one person can play straight away. A click plays the game right here (the last
+         script), and the link itself is its page in play/, for search engines, new tabs and browsers without scripts. -->
+    <nav class="hero-play" aria-label="Games to try">
+      <div class="hp-row">
+        <a href="/play/slipstream/" data-play="slipstream"><img src="/play/img/slipstream.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Slipstream</b><i>Racing</i></span></a>
+        <a href="/play/shell-crackers/" data-play="shell-crackers"><img src="/play/img/shell-crackers.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Shell Crackers</b><i>Shooter</i></span></a>
+        <a href="/play/updraft/" data-play="updraft"><img src="/play/img/updraft.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Updraft</b><i>Obby</i></span></a>
+        <a href="/play/chromaflage/" data-play="chromaflage"><img src="/play/img/chromaflage.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Chromaflage</b><i>Party</i></span></a>
+        <a href="/play/long-hunt/" data-play="longhunt"><img src="/play/img/long-hunt.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Long Hunt</b><i>Shooter</i></span></a>
+        <a href="/play/blitzline/" data-play="blitzline"><img src="/play/img/blitzline.jpg" width="560" height="350" alt="" fetchpriority="low"><span><b>Blitzline</b><i>Sports</i></span></a>
+      </div>
+    </nav>
     <!-- The wind tunnel: real airflow worked out by the script at the bottom, shown as smoke lines on the canvas. The
          three shapes are buttons, so they can be dragged (or moved with the arrow keys): an F1 car for the games, the
          Tideline satellite for engineering, and a stock chart for the web apps. Each is a plain silhouette in one
@@ -524,7 +578,8 @@ body:not(:has(.hero)) .hm-film{display:none}
               <li><a href="docket/" data-url="ascoding11.com/docket"><span class="n">03</span><span class="t"><b>Docket</b><span>Turns Canvas assignments into a study plan</span></span><span class="k">Planner</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="prompted/" data-url="ascoding11.com/prompted"><span class="n">04</span><span class="t"><b>Prompted</b><span>Keeps track of college supplemental essays</span></span><span class="k">Essays</span><span class="arr" aria-hidden="true">→</span></a></li>
               <li><a href="canvas-wrapped/" data-url="ascoding11.com/canvas-wrapped"><span class="n">05</span><span class="t"><b>Canvas Wrapped</b><span>Your school year in Canvas, played back as a story</span></span><span class="k">Recap</span><span class="arr" aria-hidden="true">→</span></a></li>
-              <li><a href="explore/" data-url="ascoding11.com/explore"><span class="n">06</span><span class="t"><b>Explore</b><span>Walk around campuses and monuments in 3D</span></span><span class="k">3D</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="handwriting/" data-url="ascoding11.com/handwriting"><span class="n">06</span><span class="t"><b>Handwriting Typewriter</b><span>Photograph your handwriting, then type in it</span></span><span class="k">Writing</span><span class="arr" aria-hidden="true">→</span></a></li>
+              <li><a href="explore/" data-url="ascoding11.com/explore"><span class="n">07</span><span class="t"><b>Explore</b><span>Walk around campuses and monuments in 3D</span></span><span class="k">3D</span><span class="arr" aria-hidden="true">→</span></a></li>
             </ol>
             <p class="web-more"><a class="hm-link" href="projects/">All web projects <span aria-hidden="true">→</span></a><a class="hm-link" href="productivity/">Productivity tools <span aria-hidden="true">→</span></a></p>
           </div>
@@ -540,6 +595,7 @@ body:not(:has(.hero)) .hm-film{display:none}
                 <picture><source type="image/webp" data-srcset="docket/preview-1280.webp 1280w, docket/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="docket/preview.jpg" alt="" style="object-position:center top"></picture>
                 <picture><source type="image/webp" data-srcset="prompted/preview-1280.webp 1280w, prompted/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="prompted/preview.jpg" alt=""></picture>
                 <picture><source type="image/webp" data-srcset="canvas-wrapped/preview-1280.webp 1280w, canvas-wrapped/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="canvas-wrapped/preview.jpg" alt=""></picture>
+                <picture><source type="image/webp" data-srcset="handwriting/preview-1280.webp 1280w, handwriting/preview-1920.webp 1920w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="handwriting/preview.jpg" alt=""></picture>
                 <picture><source type="image/webp" data-srcset="explore/princeton/preview-1280.webp 1280w" sizes="(max-width:900px) calc(100vw - 34px), (max-width:1185px) 54vw, 640px"><img data-src="explore/princeton/preview.jpg" alt=""></picture>
               </div>
             </div>
@@ -556,10 +612,10 @@ body:not(:has(.hero)) .hm-film{display:none}
           <a class="hm-link" href="engineering/">See all engineering <span aria-hidden="true">→</span></a>
         </div>
         <div class="bento">
-          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><picture><source type="image/webp" srcset="joukowsky-dynamics/preview-1280.webp 1280w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width:560px) 162vw, (max-width:900px) 150vw, (max-width:1210px) 92vw, 1120px"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
-          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><picture><source type="image/webp" srcset="tideline/preview-1280.webp 1280w, tideline/preview-1920.webp 1920w" sizes="(max-width:560px) 125vw, (max-width:900px) 70vw, (max-width:1220px) 63vw, 770px"><img src="tideline/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
-          <a class="b-hs" href="harvest-steps/"><picture><source type="image/webp" srcset="harvest-steps/preview-1280.webp 1280w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width:560px) 149vw, (max-width:900px) 83vw, (max-width:990px) 446px, (max-width:1200px) 46vw, 550px"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
-          <a class="b-dd" href="daedalus/"><picture><source type="image/webp" srcset="daedalus/preview-1280.webp 1280w, daedalus/preview-1920.webp 1920w" sizes="(max-width:560px) 145vw, (max-width:900px) 80vw, (max-width:990px) 432px, (max-width:1200px) 45vw, 535px"><img src="daedalus/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
+          <a class="b-jd" href="https://ascoding11.github.io/Joukowsky-Dynamics/"><picture><source type="image/webp" media="(max-width:560px)" srcset="joukowsky-dynamics/preview-1280.webp"><source type="image/webp" srcset="joukowsky-dynamics/preview-1280.webp 1280w, joukowsky-dynamics/preview-1920.webp 1920w" sizes="(max-width:560px) 162vw, (max-width:900px) 150vw, (max-width:1210px) 92vw, 1120px"><img src="joukowsky-dynamics/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Flying car</span><b>Joukowsky Dynamics</b><span>Wheels that swing up into ducted rotors</span></span></a>
+          <a class="b-td" href="https://ascoding11.github.io/Joukowsky-Dynamics/satellite/"><picture><source type="image/webp" media="(max-width:900px)" srcset="tideline/preview-1280.webp"><source type="image/webp" srcset="tideline/preview-1280.webp 1280w, tideline/preview-1920.webp 1920w" sizes="(max-width:560px) 125vw, (max-width:900px) 70vw, (max-width:1220px) 63vw, 770px"><img src="tideline/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Satellite</span><b>Tideline</b><span>Radar for ports and shipping lanes</span></span></a>
+          <a class="b-hs" href="harvest-steps/"><picture><source type="image/webp" media="(max-width:900px)" srcset="harvest-steps/preview-1280.webp"><source type="image/webp" srcset="harvest-steps/preview-1280.webp 1280w, harvest-steps/preview-1920.webp 1920w" sizes="(max-width:560px) 149vw, (max-width:900px) 83vw, (max-width:990px) 446px, (max-width:1200px) 46vw, 550px"><img src="harvest-steps/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Energy</span><b>Harvest Steps</b><span>Footstep-powered floor mat</span></span></a>
+          <a class="b-dd" href="daedalus/"><picture><source type="image/webp" media="(max-width:900px)" srcset="daedalus/preview-1280.webp"><source type="image/webp" srcset="daedalus/preview-1280.webp 1280w, daedalus/preview-1920.webp 1920w" sizes="(max-width:560px) 145vw, (max-width:900px) 80vw, (max-width:990px) 432px, (max-width:1200px) 45vw, 535px"><img src="daedalus/preview.jpg" alt="" loading="lazy"></picture><span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Hardware</span><b>Project Daedalus</b><span>One-stick Bluetooth controller</span></span></a>
           <a class="b-ar" href="https://ascoding11.github.io/applied-robotics/">
             <svg class="sch" viewBox="0 0 240 110" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 34V66M38 42V58M38 50H68M68 50L90 38M96 50H112l5-9 10 18 10-18 10 18 10-18 5 9H180M212 50H228V96H14V50H30"/><circle cx="196" cy="50" r="16"/><path d="M188 57V43l8 9 8-9V57"/><circle cx="68" cy="50" r="2.4" fill="currentColor"/><circle cx="96" cy="50" r="2.4" fill="currentColor"/><path d="M120 96v8M112 104h16M115 108h10"/></svg>
             <span class="go" aria-hidden="true">↗</span><span class="cap"><span class="tag">Robotics</span><b>Applied Robotics</b><span>Circuit sheets for a two-wheel rover</span></span></a>
@@ -594,7 +650,7 @@ body:not(:has(.hero)) .hm-film{display:none}
   <div class="br-door rise">
     <div>
       <h2>Games</h2>
-      <p>Looking for the games? They're through here. Or <a href="play/">browse all 43 games</a> with how to play, controls and tips for each.</p>
+      <p>Looking for the games? They're through here. Or <a href="play/">browse every game</a> with how to play, controls and tips for each.</p>
     </div>
     <button type="button" class="hm-btn go" id="brOpen">Take me to the games <span class="arr" aria-hidden="true">→</span></button>
   </div>
@@ -616,8 +672,9 @@ body:not(:has(.hero)) .hm-film{display:none}
     <p><b>We will donate 10% of our profits</b> to causes like climate change and cancer research, and to infrastructure projects in Indian villages.</p>
     <a class="hm-link" href="outreach/">ASCoding Outreach <span aria-hidden="true">→</span></a>
   </div>
+  </main>
 
-  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
+  <footer><span>©</span> 2026 ASCoding · <a href="about/">About</a> · <a href="outreach/">Outreach</a> · <a href="contact/">Contact</a> · <a href="marketplace/">Marketplace</a> · <a href="privacy.html">Privacy policy</a> · <a href="terms/">Terms</a> · <a href="intro/">Watch the trailer</a></footer>
 </div>
 <script>
 // ---------- Home page: small things ----------
@@ -673,10 +730,13 @@ body:not(:has(.hero)) .hm-film{display:none}
   /* ---------- shapes: each drawing's size (its viewBox), its width on a big screen, and its turn ---------- */
   // The outline the air sees is the drawing itself: every path marked data-air, each filled on its own (so pieces
   // that overlap simply join). Parts thinner than a grid cell, like the satellite's boom, don't stop the air.
+  // ins: how far the drawing itself sits inside that box (left, top, right, bottom, as shares of its width and
+  // height; the satellite, turned, leaves a fifth of its box empty above and below). clamp() goes by the drawing,
+  // so a shape stops where it is seen to touch, not where its empty box does.
   var DEFS={
-    car:{vw:240,vh:48,base:296,rot:0},
-    sat:{vw:220,vh:120,base:214,rot:-13},
-    box:{vw:110,vh:110,base:104,rot:0}
+    car:{vw:240,vh:48,base:296,rot:0,ins:[0.01,0.055,0.016,0.04]},
+    sat:{vw:220,vh:120,base:214,rot:-13,ins:[0.06,0.19,0.052,0.21]},
+    box:{vw:110,vh:110,base:104,rot:0,ins:[0.063,0.063,0.063,0.063]}
   };
   var shapes=[];
   [].forEach.call(root.querySelectorAll('[data-shape]'),function(el){
@@ -691,7 +751,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   var tau0=0.56,SMAG=0,WA=6/9,WD=6/36;
   var E=new Float32Array(9),T9=new Float32Array(9);     // the undisturbed wind, and a scratch cell
   var mcv=document.createElement('canvas'),mctx=null;
-  var keep=null;                                         // the text's rectangle, in px inside the tunnel (lines dim behind it)
+  var keep=null;                                         // the whole text block's rectangle, in px inside the tunnel (the starting layout goes by it)
+  var keeps=[],KR=new Float32Array(0);                   // one rectangle for each line of it (the name, the line under it, the buttons): lines dim behind them and shapes stay out
 
   function eq(out,rho,u,v){
     var u2=1.5*(u*u+v*v),a=rho/9,b=rho/36,p=u+v,m=u-v;
@@ -892,10 +953,9 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
   function bucket(sp){return sp<0.3?0:sp<0.55?1:sp<0.82?2:sp<1.13?3:sp<1.27?4:sp<1.42?5:6}
   function draw(){
-    var per=Math.floor(CAP/lines),j,k,c,o,x,y,px,py,bk,al,q,P,last,X=A.x,Y=A.y,AG=A.a,SP=A.s,BR=A.b,fade,kx0,ky0,kx1,ky1,d,e,ph,pj;
+    var per=Math.floor(CAP/lines),j,k,c,o,x,y,px,py,bk,al,q,P,last,X=A.x,Y=A.y,AG=A.a,SP=A.s,BR=A.b,fade,d,dd,ki,kn=KR.length,e,ph,pj;
     var fadeA=maxAge*0.78,fadeB=1/(maxAge*0.22),inL=1/46,inR=1/60,edge=1/26,itail=1/TAIL,pk=1-PBASE;
     for(q=0;q<NC*NA;q++)paths[q]=null;
-    if(keep){kx0=keep.x0;ky0=keep.y0;kx1=keep.x1;ky1=keep.y1}
     for(j=0;j<lines;j++){
       o=j*per;c=cnt[j];last=-1;pj=clock+phase[j];
       px=(X[o]-0.5)*s;py=(Y[o]-0.5)*s;
@@ -907,8 +967,9 @@ body:not(:has(.hero)) .hm-film{display:none}
         if(x<46)fade*=x*inL;if(x>W-60)fade*=(W-x)*inR;
         if(y<26)fade*=y*edge;else if(y>H-26)fade*=(H-y)*edge;
         e=AG[o+k];if(e>fadeA)fade*=1-(e-fadeA)*fadeB;
-        if(keep){
-          d=Math.max(kx0-x,x-kx1,ky0-y,y-ky1);                       // below 0 inside the text's box
+        if(kn){
+          d=1e9;
+          for(ki=0;ki<kn;ki+=4){dd=Math.max(KR[ki]-x,x-KR[ki+2],KR[ki+1]-y,y-KR[ki+3]);if(dd<d)d=dd}   // below 0 inside a line of the text
           if(d<0)fade*=KD;else if(d<70)fade*=KD+(1-KD)*(d/70);
         }
         ph=(pj-e)%PER;                                                 // the bright streaks ride along with the air
@@ -937,6 +998,13 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
 
   /* ---------- layout ---------- */
+  // the rectangle round what an element shows (its words and buttons), not round the element: a paragraph is as wide
+  // as the whole text block however short its line is
+  function inked(el){
+    var b=null;
+    try{var rg=document.createRange();rg.selectNodeContents(el);b=rg.getBoundingClientRect()}catch(e){}
+    return b&&b.width>1&&b.height>1?b:el.getBoundingClientRect();
+  }
   var ready=false,gone=false,steps=0,warm=0,pre=0,RATE=60,rate0=60,info={};
   root._aero=info;     // the numbers, for a look in the browser's console
   function layout(){
@@ -947,10 +1015,26 @@ body:not(:has(.hero)) .hm-film{display:none}
     nx=Math.ceil(W/s)+2;ny=Math.ceil(H/s)+2;
     alloc();
     tune();
-    // the text's box, when the wind runs behind it (wide screens): lines dim there and the shapes stay out of it
-    keep=null;
+    // the text, when the wind runs behind it (wide screens): lines dim behind it and the shapes stay out of it. Each
+    // line of the text has its own rectangle, as wide as its words: the name is far wider than the two lines under
+    // it, so one box round all three kept the shapes out of the empty space beside the buttons.
+    keep=null;keeps=[];
     var c=copy.getBoundingClientRect(),x0=c.left-r.left-22,y0=c.top-r.top-22,x1=c.right-r.left+26,y1=c.bottom-r.top+24;
-    if(x1>40&&y1>40&&x0<W-40&&y0<H-40)keep={x0:x0,y0:y0,x1:x1,y1:y1};
+    if(x1>40&&y1>40&&x0<W-40&&y0<H-40){
+      keep={x0:x0,y0:y0,x1:x1,y1:y1};
+      [].forEach.call(copy.children,function(el){
+        var b=inked(el),bot;
+        if(!b||b.width<2||b.height<2)return;
+        bot=b.bottom+24;
+        // the name: its letters are taller than its tight line, and the g hangs below it. What inked() measures is the
+        // font's full height, with room to spare under the g, so the shapes may come right up to that.
+        if(el.classList.contains('hero-title'))bot=Math.max(b.bottom,el.getBoundingClientRect().bottom+(parseFloat(getComputedStyle(el).fontSize)||0)*0.1)+4;
+        keeps.push({x0:Math.max(x0,b.left-r.left-22),y0:Math.max(y0,b.top-r.top-22),x1:Math.min(x1,b.right-r.left+26),y1:Math.min(y1,bot-r.top)});
+      });
+      if(!keeps.length)keeps.push(keep);
+    }
+    KR=new Float32Array(keeps.length*4);
+    keeps.forEach(function(k,i){KR[i*4]=k.x0;KR[i*4+1]=k.y0;KR[i*4+2]=k.x1;KR[i*4+3]=k.y1});
     place();
     // viscosity from the Reynolds number on a typical shape height
     var L=0;shapes.forEach(function(sh){L+=Math.min(sh.w,sh.h)*0.8});L=L/Math.max(1,shapes.length)/s;
@@ -996,20 +1080,28 @@ body:not(:has(.hero)) .hm-film{display:none}
       clamp(sh);sh.px=sh.x;sh.py=sh.y;sh.vx=sh.vy=0;sh.moved=true;show(sh);
     });
   }
+  // Keeps a shape in the tunnel and off the text. It goes by the drawing (DEFS ins), and by each line of the text
+  // (keeps): a shape on the text moves to the nearest free spot, which may be beside one line and under another.
   function clamp(sh){
-    var hw=sh.w/2,hh=sh.h/2,m=6;
-    sh.x=Math.max(hw+m,Math.min(W-hw-m,sh.x));sh.y=Math.max(hh+m,Math.min(H-hh-m,sh.y));
-    if(keep){       // out of the text's box, by the shortest way
-      var ox=Math.min(sh.x+hw-keep.x0,keep.x1-(sh.x-hw)),oy=Math.min(sh.y+hh-keep.y0,keep.y1-(sh.y-hh));
-      if(ox>0&&oy>0){
-        var right=keep.x1+hw,down=keep.y1+hh,left=keep.x0-hw,up=keep.y0-hh,best=Infinity,bx=sh.x,by=sh.y;
-        if(right<=W-hw-m&&right-sh.x<best){best=right-sh.x;bx=right;by=sh.y}
-        if(down<=H-hh-m&&down-sh.y<best){best=down-sh.y;bx=sh.x;by=down}
-        if(left>=hw+m&&sh.x-left<best){best=sh.x-left;bx=left;by=sh.y}
-        if(up>=hh+m&&sh.y-up<best){best=sh.y-up;bx=sh.x;by=up}
-        sh.x=bx;sh.y=by;
+    var hw=sh.w/2,hh=sh.h/2,m=6,g=sh.def.ins,L=hw-g[0]*sh.w,T=hh-g[1]*sh.h,R=hw-g[2]*sh.w,B=hh-g[3]*sh.h;
+    var xa=L+m,xb=W-R-m,ya=T+m,yb=H-B-m,i,j,k,e=0.01;
+    sh.x=Math.max(xa,Math.min(xb,sh.x));sh.y=Math.max(ya,Math.min(yb,sh.y));
+    function hit(x,y){
+      for(var q=0;q<keeps.length;q++){var t=keeps[q];if(x+R>t.x0+e&&x-L<t.x1-e&&y+B>t.y0+e&&y-T<t.y1-e)return true}
+      return false;
+    }
+    if(!keeps.length||!hit(sh.x,sh.y))return;
+    var xs=[sh.x],ys=[sh.y],best=Infinity,bx=sh.x,by=sh.y,dx,dy,dd;
+    for(i=0;i<keeps.length;i++){k=keeps[i];xs.push(k.x1+L,k.x0-R);ys.push(k.y1+T,k.y0-B)}
+    for(i=0;i<xs.length;i++){
+      if(xs[i]<xa-e||xs[i]>xb+e)continue;
+      for(j=0;j<ys.length;j++){
+        if(ys[j]<ya-e||ys[j]>yb+e||hit(xs[i],ys[j]))continue;
+        dx=xs[i]-sh.x;dy=ys[j]-sh.y;dd=dx*dx+dy*dy;
+        if(dd<best){best=dd;bx=xs[i];by=ys[j]}
       }
     }
+    sh.x=bx;sh.y=by;
   }
   function show(sh){
     sh.el.style.width=sh.w+'px';sh.el.style.height=sh.h+'px';
@@ -1241,9 +1333,10 @@ body:not(:has(.hero)) .hm-film{display:none}
   requestAnimationFrame(function(){requestAnimationFrame(function(){bar.classList.add('ready')})});   // the first placing doesn't slide
   window.addEventListener('resize',bubble);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(bubble,function(){});
-  // The pictures in the tabs that aren't open load once the page has finished loading and the browser has a quiet
-  // moment, so switching is instant but nothing on the first screen waits for them on a slow connection. Pointing
-  // at the tabs (or touching or tabbing to them) loads them straight away; an opened tab's pictures load anyway.
+  // The pictures in the tabs that aren't open load once the page has finished loading, this part of it is on screen
+  // and the browser has a quiet moment, so switching is instant but nothing on the first screen waits for them, and
+  // someone who goes straight to another page never downloads them. Pointing at the tabs (or touching or tabbing to
+  // them) loads them straight away; an opened tab's pictures load anyway.
   var woke=false;
   function wake(){
     if(woke||!wrap.isConnected)return;woke=true;   // (not if the Back Room has already opened in its place)
@@ -1251,7 +1344,11 @@ body:not(:has(.hero)) .hm-film{display:none}
   }
   ['pointerenter','touchstart','focusin'].forEach(function(ev){bar.addEventListener(ev,wake,{once:true,passive:true})});
   var idle=function(){if(window.requestIdleCallback)requestIdleCallback(wake,{timeout:2500});else setTimeout(wake,600)};
-  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+  function loaded(){
+    if(!window.IntersectionObserver){idle();return}
+    var io=new IntersectionObserver(function(es){if(es[es.length-1].isIntersecting){io.disconnect();idle()}});io.observe(wrap);
+  }
+  if(document.readyState==='complete')loaded();else window.addEventListener('load',loaded);
 })();
 
 // ---------- Web applications: the framed preview ----------
@@ -1262,7 +1359,8 @@ body:not(:has(.hero)) .hm-film{display:none}
   var rows=[].slice.call(list.querySelectorAll('a')),imgs=stage.querySelectorAll('.view img'),url=stage.querySelector('.url');
   var cur=0,timer=0,hold=false,vis=false,still=matchMedia('(prefers-reduced-motion: reduce)');
   // Only the first preview comes with the page. The others wait (their addresses in data-src, and their WebP copies'
-  // in data-srcset) until the page has finished loading, or until one is wanted, whichever is first.
+  // in data-srcset) until one is wanted: while the preview steps along on screen the next one loads ahead of its turn,
+  // and pointing at the list loads them all. Someone who goes straight to another page never downloads them.
   function wake(im){
     var s=im.previousElementSibling;   // the <source> in its <picture>
     if(s&&s.hasAttribute('data-srcset')){s.srcset=s.getAttribute('data-srcset');s.removeAttribute('data-srcset')}
@@ -1276,11 +1374,12 @@ body:not(:has(.hero)) .hm-film{display:none}
     if(im.complete&&im.naturalWidth)picture(i);
     else im.addEventListener('load',function(){if(cur===i)picture(i)},{once:true});   // the old one stays until it's in
     url.textContent=rows[i].getAttribute('data-url')||'';
-    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick')}
+    if(ticking){rows[i].offsetWidth;rows[i].classList.add('tick');ahead(imgs[(i+1)%rows.length])}
   }
-  var later=function(){if(stage.isConnected)[].forEach.call(imgs,wake)};
-  var idle=function(){if(window.requestIdleCallback)requestIdleCallback(later,{timeout:2500});else setTimeout(later,600)};
-  if(document.readyState==='complete')idle();else window.addEventListener('load',idle);
+  function ahead(im){   // once the page itself has loaded, so it never holds up the first screen
+    if(document.readyState==='complete')wake(im);else window.addEventListener('load',function(){wake(im)},{once:true});
+  }
+  list.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')[].forEach.call(imgs,wake)},{once:true});
   function arm(){
     clearTimeout(timer);timer=0;
     var auto=vis&&!hold&&!still.matches&&!document.hidden;
@@ -1422,8 +1521,8 @@ body:not(:has(.hero)) .hm-film{display:none}
 (function(){
   var f=document.querySelector('footer'),c=f&&f.querySelector('span');if(!c)return;
   var t=[],box=null,miss=0,shown=false,ov=null,base='',room='';
-  // An invite link (home page + #room) is held until the code is entered, and the address is tidied right away.
-  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, Quizstream class codes with qz-, Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
+  // An invite link (home page + #room) opens its game straight away (openInvite below), and the address is tidied right away.
+  // Backrooms 1v1 rooms start with br-, Shell Crackers rooms with sc-, Trivium contests with tv-, Hail Mary rooms with hm-, Coil rooms with cl-, Slipstream rooms with ss-, Boostball rooms with bb-, Quarry worlds with qy-, Kartwheel rooms with kw-, Showdown tables with sd-, Chromaflage rooms with cf-, Spire rooms with tw-, Updraft rooms with up-, Odd One Out rooms with ph-, Tumble Trials rooms with ko-, Deepword rooms with dw-, Turbo Trail races with sr-, Escapade rooms with er-, Puffer Party rooms with pf-, Driftfall rooms with dz-, Lokop rooms with gd-, the deleted Quizstream's class codes with qz- (they open nothing), Rimshot rooms with rs-, Patch Attack rooms with pa-; every other room code is a Rumble Karts room.
   // Party invites start with pt-: they don't open a game, they join the party in the Back Room's Party panel (party.js).
   // A typed game address (ascoding11.com/slipstream, or /backroom) arrives from 404.html as #play=<word>; see below.
   var play=/^#play=([a-z0-9-]{1,40})$/.exec(location.hash);
@@ -1458,33 +1557,93 @@ body:not(:has(.hero)) .hm-film{display:none}
     // visitors can send a note before opening the games. reveal() loads it again later; it only draws the bar once.
     var fbs=document.createElement('script');fbs.src='/e63334287a3deaa3/feedback.js';document.body.appendChild(fbs);
   }
-  // Typed addresses: /backroom (or /backrooms) opens the Back Room here; /<game> (the game's name in lower case with
-  // dashes, like /driftfall, or its folder, like /drop-zone) opens the Back Room and then that game in the game layer,
-  // as if its card were clicked (on a phone, inside the phone version). The typed address is put back in the address
-  // bar while that page or game is open; ← Back returns to the home page's address, and clicking never changes it.
-  if(play){
-    var pdir='/e63334287a3deaa3/',typed='/'+play;
-    var slug=function(s){return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
-    fetch(pdir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
-      if(!html||shown)return;
-      var hit=null;
-      if(play!=='backroom'&&play!=='backrooms'){
-        var d=new DOMParser().parseFromString(html,'text/html'),sec=d.querySelector('section');
-        (sec?sec.querySelectorAll('a[href]'):[]).forEach(function(a){
-          if(hit)return;
-          var p=new URL(a.getAttribute('href'),location.origin).pathname,f=p.indexOf(pdir)===0&&/^([a-z0-9-]+)\/$/.exec(p.slice(pdir.length));
-          if(!f)return;
-          var art=a.closest('article'),h=art&&art.querySelector('h3'),n=h?h.textContent.trim():'';
-          if(f[1]===play||(n&&slug(n)===play))hit={path:p,folder:f[1],name:n};
-        });
-      }
-      var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
-      if(hit&&phone)room='play='+hit.folder; // the phone version opens it (see m/index.html)
-      reveal(html,pdir);
-      if(hit&&!phone)openGame(hit.path,hit.name);
-      history.replaceState(history.state,'',typed);
-    }).catch(function(){});
+  // Every game has its own address: while one is open, the address bar shows ascoding11.com/<word> and the tab shows its
+  // name (openGame, or m/index.html on a phone), and ← Back puts this page's address back. The word is the name on the
+  // game's card in lower case with dashes (/battle-royale), or the folder's name for the Daily Puzzles page and the
+  // archived games, which have no card; 404.html must know it (its GO list). games: the Back Room's cards, by address.
+  var games={};
+  function slug(s){return s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')}
+  function readGames(d,dir){
+    var sec=d.querySelector('section');
+    (sec?sec.querySelectorAll('a[href]'):[]).forEach(function(a){
+      var p=new URL(a.getAttribute('href'),location.origin).pathname,f=p.indexOf(dir)===0&&/^([a-z0-9-]+)\/$/.exec(p.slice(dir.length));
+      if(!f||games[p])return;
+      var art=a.closest('article'),h=art&&art.querySelector('h3'),n=h?h.textContent.trim():'';
+      if(n||f[1]==='daily')games[p]={path:p,folder:f[1],name:n||'Daily Puzzles',word:n?slug(n):f[1]};
+    });
   }
+  function gameAt(path){
+    var p=path.split(/[?#]/)[0],g=games[p],old=!g&&window.BackRoomFeedback&&BackRoomFeedback.archived||[];
+    old.forEach(function(a){if(p===base+a[0]+'/')g={path:p,folder:a[0],name:a[1],word:a[0]}});
+    return g||null;
+  }
+  // A game's address opened by itself (typed, reloaded or sent by a friend): the Back Room opens here, and then that
+  // game in the game layer, as if its card were clicked (on a phone, inside the phone version). The folder's name works
+  // too (/drop-zone). /backroom (or /backrooms) opens just the Back Room, and stays in the address bar.
+  function openPlay(play,failed){
+    var pdir='/e63334287a3deaa3/';
+    fetch(pdir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
+      if(!html)throw 0;
+      if(shown)return;
+      var just=play==='backroom'||play==='backrooms',hit=null;
+      function go(){
+        if(shown)return;
+        var phone=matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches;
+        if(hit&&phone)room='play='+hit.folder; // the phone version opens it (see m/index.html)
+        reveal(html,pdir);
+        if(hit&&!phone)openGame(hit.path,hit.name,hit.word);
+        if(just)history.replaceState(history.state,'','/'+play);
+      }
+      if(just)return go();
+      readGames(new DOMParser().parseFromString(html,'text/html'),pdir);
+      Object.keys(games).forEach(function(k){var g=games[k];if(!hit&&(g.folder===play||g.word===play))hit=g});
+      if(hit)return go();
+      // an archived game has no card, but its folder is still there
+      return fetch(pdir+play+'/').then(function(r){if(r.ok)hit={path:pdir+play+'/',folder:play,name:'',word:play}},function(){}).then(go);
+    }).catch(function(){if(failed&&!shown)failed()});
+  }
+  if(play)openPlay(play);
+  // The game pictures in the hero play their game here, the same way. If that can't load, the link opens as usual.
+  document.querySelectorAll('.hp-row a[data-play]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+      e.preventDefault();
+      if(shown||a.hasAttribute('aria-busy'))return;
+      a.setAttribute('aria-busy','true');
+      openPlay(a.getAttribute('data-play'),function(){location.href=a.href});
+    });
+  });
+  // An invite: the friend sees that it is opening, then the game (or the party) itself. If the games can't be reached,
+  // the invite is kept, with a button to try again.
+  function openInvite(){
+    var dir='/e63334287a3deaa3/',party=/^pt-/.test(room),crew=/^xj-/.test(room),code=room;
+    var note=document.createElement('div'),p=document.createElement('p');
+    note.id='inviteNote';note.setAttribute('role','status');
+    note.style.cssText='position:fixed;inset:0;z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;padding:24px;text-align:center;background:var(--ground,#08090B);color:var(--ink,#F0F1F4)';
+    p.style.cssText='margin:0;font-size:20px;font-weight:600';
+    p.textContent=party?'Opening your friend\u2019s party\u2026':crew?'Opening your Aisle invite\u2026':'Opening your friend\u2019s game\u2026';
+    note.appendChild(p);document.body.appendChild(note);
+    fetch(dir,{cache:'no-store'}).then(function(r){return r.ok?r.text():null}).then(function(html){
+      if(!html)throw 0;
+      if(!shown)reveal(html,dir);
+      note.remove();
+    }).catch(function(){
+      if(shown)return note.remove();
+      p.textContent='The invite couldn\u2019t open. Check your internet connection.';
+      var row=document.createElement('div'),again=document.createElement('button'),home=document.createElement('button');
+      row.style.cssText='display:flex;flex-wrap:wrap;gap:12px;justify-content:center';
+      again.type=home.type='button';again.style.fontFamily=home.style.fontFamily='inherit';again.className='btn primary';home.className='btn';
+      again.textContent='Try again';home.textContent='Go to the home page';
+      again.onclick=function(){location.hash=code};   // the listener below loads the page again with the invite
+      home.onclick=function(){note.remove()};
+      row.append(again,home);note.appendChild(row);again.focus();
+    });
+  }
+  if(room)openInvite();
+  // An invite or a game's address pasted while this page is already open only changes the part after the #, so load it again.
+  window.addEventListener('hashchange',function(){
+    if(!ov&&(/^#play=[a-z0-9-]{1,40}$/.test(location.hash)||/^#[a-z0-9-]{1,20}$/.test(location.hash)))location.reload();
+  });
   // The button in the Games band above the footer opens the hidden page without the code (on a phone, the phone
   // version; with #new, the whole page on a phone too).
   var brBtn=document.getElementById('brOpen');
@@ -1512,19 +1671,20 @@ body:not(:has(.hero)) .hm-film{display:none}
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
   }
 
-  // Show the hidden page's games right here, without changing the address.
+  // Show the hidden page's games right here, without changing the address (a game that opens from it has its own).
   // full: show the whole hidden page even on a phone (the #new Games band), instead of the phone version.
   function reveal(html,dir,full){
     if(!full&&matchMedia('(pointer: coarse)').matches&&!matchMedia('(any-pointer: fine)').matches)return revealPhone(dir);
     var d=new DOMParser().parseFromString(html,'text/html');
     var hd=document.querySelector('header'),sec=document.querySelector('section[aria-label="Sections"]');
+    readGames(d,dir);
     hd.replaceWith(document.importNode(d.querySelector('header'),true));
     sec.replaceWith(document.importNode(d.querySelector('section'),true));
     document.querySelectorAll('.nav a[aria-current]').forEach(function(a){a.removeAttribute('aria-current')});
     shown=true;base=dir;history.pushState({br:1},'',location.href);window.scrollTo(0,0);
     try{window.dispatchEvent(new Event('home:gone'))}catch(e){}   // the home page's own scripts stop (the wind tunnel, the globe)
     var door=document.querySelector('.br-door');if(door)door.style.display='none';
-    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261223b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261223b';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
+    var lg=document.createElement('script');lg.src=dir+'lang.js';lg.onload=function(){function es(){if(window.__brEs)return;window.__brEs=1;var e=document.createElement('script');e.src=dir+'es.js';document.body.appendChild(e)}if(BackRoomLang.get()==='es')es();document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es')es()})};document.body.appendChild(lg);   /* English / Español (lang.js), then the Back Room page's Spanish words (es.js), only while Spanish is on */ var fv=document.createElement('script');fv.src=dir+'favorites.js';document.body.appendChild(fv);   /* the stars on the games and the Favorites tab (favorites.js) */ var nw=document.createElement('script');nw.src=dir+'newest.js';document.body.appendChild(nw);   /* the New tab: the ten newest games (newest.js) */ var ar=document.createElement('script');ar.src=dir+'archive.js';document.body.appendChild(ar);   /* the Archive tab: the archived games (archive.js) */ var ly=document.createElement('script');ly.src=dir+'layout.js?v=20261225b';document.body.appendChild(ly);var gq=document.createElement('script');gq.src=dir+'gamesearch.js?v=20261224a';document.body.appendChild(gq);   /* the game search box (gamesearch.js) */ try{var lw=localStorage.getItem('layout:v1')&&document.querySelector('.br-games');if(lw){lw=lw.parentNode;lw.style.visibility='hidden';setTimeout(function(){lw.style.visibility=''},2500)}}catch(e){} // Edit layout (layout.js): the player's own order of the Back Room's blocks; hidden until a saved order is applied
     var av=document.createElement('script');av.src=dir+'avatar.js';document.body.appendChild(av); // avatars and status tiers by names (avatar.js, miles.js)
     var mi=document.createElement('script');mi.src=dir+'miles.js';document.body.appendChild(mi);
     // The feedback box (a <script> in the Back Room page's <head>, which this page doesn't run) also lives in the Back Room folder.
@@ -1538,7 +1698,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     // The Leaderboards (a <script> in the Back Room page's <head>) go under the games and read through party.js.
     var lb=document.createElement('script');lb.src=dir+'leaderboard.js';document.body.appendChild(lb);
     // The Online panel (who else is here, messages, invites) sits under the Party panel and signs in through it.
-    var os=document.createElement('script');os.src=dir+'social.js?v=20261210';document.body.appendChild(os);
+    var os=document.createElement('script');os.src=dir+'social.js?v=20261225a';document.body.appendChild(os);
     // Aisles (aisles.js): crews of players, their tags by names and the Aisle boards. An Aisle invite (#xj-) waits for it.
     if(/^xj-[0-9a-z]{16}$/.test(room)){try{sessionStorage.setItem('aisle:inv',room.slice(3))}catch(e){}room=''}
     var ai=document.createElement('script');ai.src=dir+'aisles.js';document.body.appendChild(ai);
@@ -1547,7 +1707,7 @@ body:not(:has(.hero)) .hm-film{display:none}
     var ht=document.createElement('script');ht.src=dir+'hot.js';document.body.appendChild(ht); // Hot right now (hot.js)
     // The seasonal look (seasons.js) is only for the Back Room, so the home page loads it once the Back Room is open.
     // It waits for games.css (which brings the Back Room's colours, pages.css), since it works out its tint from the page's colours.
-    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261217a';
+    var se=document.createElement('script');se.src=dir+'seasons.js?v=20261225a';
     var gcss=document.querySelector('section.br-games link[rel="stylesheet"]'),seGo=function(){if(!se.isConnected)document.body.appendChild(se)};
     if(gcss&&!gcss.sheet){gcss.addEventListener('load',seGo);gcss.addEventListener('error',seGo);setTimeout(seGo,4000)}else seGo();
     // The Turkey Week switch (events.js) is a button in the Back Room's header, which was copied in above; this fills it in.
@@ -1557,13 +1717,20 @@ body:not(:has(.hero)) .hm-film{display:none}
     var inv=room&&document.querySelector('a[data-invite="'+(/^tv-/.test(room)?'tv':/^br-/.test(room)?'br':/^sc-/.test(room)?'sc':/^hm-/.test(room)?'hm':/^cl-/.test(room)?'cl':/^ss-/.test(room)?'ss':/^bb-/.test(room)?'bb':/^qy-/.test(room)?'qy':/^kw-/.test(room)?'kw':/^sd-/.test(room)?'sd':/^cf-/.test(room)?'cf':/^tw-/.test(room)?'tw':/^up-/.test(room)?'up':/^ph-/.test(room)?'ph':/^ko-/.test(room)?'ko':/^dw-/.test(room)?'dw':/^sr-/.test(room)?'sr':/^er-/.test(room)?'er':/^pf-/.test(room)?'pf':/^dz-/.test(room)?'dz':/^gd-/.test(room)?'gd':/^bs-/.test(room)?'bs':/^lh-/.test(room)?'lh':/^bf-/.test(room)?'bf':/^hp-/.test(room)?'hp':/^vq-/.test(room)?'vq':/^qg-/.test(room)?'qg':/^gt-/.test(room)?'gt':/^gr-/.test(room)?'gr':/^qz-/.test(room)?'qz':/^sk-/.test(room)?'sk':/^kf-/.test(room)?'kf':/^rs-/.test(room)?'rs':/^vb-/.test(room)?'vb':/^rg-/.test(room)?'rg':/^gk-/.test(room)?'gk':/^td-/.test(room)?'td':/^pa-/.test(room)?'pa':'')+'"]');
     if(inv){var u=new URL(inv.href,location.href);openGame(u.pathname+'#'+room,'');room=''}
     // The What's new strip (news.js, a <script> in the Back Room page's <head>) sits under the header, above the Party panel.
-    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261210b';document.body.appendChild(ns);
+    var ns=document.createElement('script');ns.src=dir+'news.js?v=20261225b';document.body.appendChild(ns);
     // The sign-in nudge and account save (account-nudge.js, a <script> in the Back Room page's <head>) sit under the What's new strip and need this page's sign-in.
     var an=document.createElement('script');an.src=dir+'account-nudge.js';document.body.appendChild(an);
   }
 
-  // Open a game in a full-screen layer over this page; the address bar stays the same.
-  function openGame(path,name){
+  // Open a game in a full-screen layer over this page, with the game's own address in the address bar and its name on
+  // the tab (word: the address, when the caller knows it; the shop and other pages that aren't games keep this page's).
+  var title=document.title,from='';
+  function showAddress(g){
+    if(!g)return;
+    if(g.word)history.replaceState(history.state,'','/'+g.word+location.search);
+    if(g.name)document.title=g.name+' – ASCoding';
+  }
+  function openGame(path,name,word){
     if(ov)return;
     ov=document.createElement('div');
     ov.style.cssText='position:fixed;inset:0;z-index:1000;display:flex;flex-direction:column;background:var(--ground)';
@@ -1582,8 +1749,9 @@ body:not(:has(.hero)) .hm-film{display:none}
         // The Daily Puzzles page (daily/) opens its games in the same layer; the Back Room page itself still closes it.
         var w=fr.contentWindow,gp=path.split(/[?#]/)[0],sc=gp===base+'daily/';
         var inside=function(p){return sc?p.indexOf(base)===0&&p!==base:p.indexOf(gp)===0};
-        if(!inside(w.location.pathname)){shut();return}
+        if(!inside(w.location.pathname)){history.replaceState(history.state,'',from);shut();return}
         if(!lbl.textContent)lbl.textContent=w.document.title.split(/\s[\u2013\u2014|-]\s/)[0];
+        showAddress(gameAt(w.location.pathname)||{name:word?lbl.textContent:''});   // a puzzle opened from the Daily Puzzles page has its own address too
         // Links that leave the game close this layer instead of loading inside it.
         w.document.addEventListener('click',function(e){
           var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank')return;
@@ -1597,10 +1765,13 @@ body:not(:has(.hero)) .hm-film{display:none}
       }catch(e){}
     });
     ov.append(bar,fr);document.body.appendChild(ov);document.body.style.overflow='hidden';
-    history.pushState({g:1},'',location.href);
+    document.documentElement.classList.add('game-open');   // the page underneath stops moving while the game is open (games.css)
+    from=location.href;
+    history.pushState({g:1},'',from);
+    showAddress(gameAt(path)||{word:word,name:word?name:''});
     return fr;
   }
-  function shut(){if(ov){ov.remove();ov=null;document.body.style.overflow=''}}
+  function shut(){if(ov){ov.remove();document.title=title;ov=null;document.body.style.overflow='';document.documentElement.classList.remove('game-open')}}
 
   window.addEventListener('popstate',function(){
     if(ov)return shut();

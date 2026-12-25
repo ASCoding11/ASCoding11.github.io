@@ -53,7 +53,7 @@
         flats: [{ x: HEAD.x, z: HEAD.z, hx: 340, hz: 300, rot: HEAD.rot, y: HEAD.y, blend: 150 }] });
       W.addIsland({ x: -7400, z: 3200, r: 900, h: 260, seed: 43, type: 'range', snow: 520 });
       W.addIsland({ x: 6800, z: 1500, r: 700, h: 180, seed: 47, type: 'range', snow: 520 });
-      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(HEAD.y, W.landAt(p.x, p.z)), yaw: HEAD.rot, tag, uid }); }
+      for (const [k, lx, lz, tag, uid] of SITES) { const p = L(lx, lz); M.structure({ kind: k, team: 'red', pos: p, y: Math.max(HEAD.y, W.landAt(p.x, p.z)), yaw: HEAD.rot, tag, uid, hp: k === 'radar' ? [40, 90][M.diff] || 0 : 0, wide: k === 'radar' ? [10, 5, 0][M.diff] : 0 }); }      // (a mast is thin: near ones count, most on Recruit)
       for (const [x, z] of RIM) { const g = M.structure({ kind: 'flak', team: 'red', pos: new V3(x, 0, z), y: Math.max(3, W.landAt(x, z)), tag: 'rim' }); g.asleep = !M.flags.seen; }
       M.ship({ kind: 'destroyer', team: 'red', pos: new V3(-3200, 0, 2600), heading: 1.5, speed: 6, zigzag: 50, tag: 'picket', uid: 'pk' });
     },
@@ -75,7 +75,7 @@
           M.done('out'); M.say('Resolute', left('wraith') ? 'You are clear, Whistler. Skarn is dark. Come home.' : 'Skarn is dark and their jets are in the sea. Come home, Whistler.'); M.after(4, () => M.complete());
         }));
       };
-      const there = () => { if (!M.flags.seen) M.flags.unseen = 1; M.done('run'); };      // the way in is over
+      const there = () => { if (!M.flags.seen) M.flags.unseen = 1; M.flags.head = 1; M.done('run'); };      // the way in is over (head: and what the failed screen says about flying into the ground is about the masts now, debrief.js)
       const way = () => { for (let i = 1; i < FJ.length; i++) if (P.pos.z < FJ[i][1] - 250) return pt(i).setY(120); return head.clone().setY(90); };
       M.obj('run', 'Fly up the Narrows below 430 m', { marker: way }); if (M.flags.seen) M.lose('run');
       // (once that order has failed, the fjord is still the way in: its next bend is marked along with the masts)
@@ -87,6 +87,10 @@
       else M.say('Hale', 'There is the mouth of the Narrows, dead ahead. Down on the water, Whistler. I am on your wing.');
       if (cp < 1) M.when(() => P.pos.z > FJ[2][1], () => M.checkpoint(1));
       M.when(() => P.pos.distanceTo(head) < 2600, () => { there(); if (M.flags.unseen) M.say('Hale', 'They never saw us. Masts dead ahead. Take them!'); });
+      // the first pass is over and a mast still stands: most who miss turn straight back into a steep dive, with the ridge behind it. Said as they fly past, before that dive
+      let near = 1e9; M.when(() => { const L = U.byTag('radar').filter(e => e.alive); if (!L.length) return true; const d = Math.min(...L.map(e => e.pos.distanceTo(P.pos))); near = Math.min(near, d); return near < 1500 && d > near + 250; }, () => {
+        const n = left('radar'); if (n) M.say('Hale', n > 1 ? 'Both still standing. Come round wide, two kilometres out, shallow and slow. And pull up early: the ridge behind them is high.' : 'One still standing. Come round wide, two kilometres out, shallow and slow. And pull up early: the ridge behind it is high.');
+      });
       // seen on the way in: their jets come early; the rim guns are already awake
       M.when(() => M.flags.seen && !M.flags.jets, () => { M.flags.jets = 1; M.after(8, () => { M.say('Resolute', 'Whistler, jets scrambling from the anchorage. They know where you are.'); wraiths(M.diff > 1 ? 4 : 3); }); });
       M.when(() => left('radar') === 1, () => M.say('Hale', 'One mast down!'));

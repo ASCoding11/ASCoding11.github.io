@@ -605,7 +605,7 @@ function damMesh(w,H,grp,opt){var THREE=root.THREE,f=w.fixtureById('dam'),S=w.S,
   H.bake(g);var mm=g.children[0];mm.material=new THREE.MeshPhongMaterial({vertexColors:true,shininess:55,specular:0x8aa3b5});if(opt.clip)mm.material.clippingPlanes=[opt.clip];mm.castShadow=true;mm.receiveShadow=true;grp.add(g);return g}
 // the inn's hanging sign: painted both sides, lit from below so you can read it at night
 function innSign(grp,opt,x,y,z){var THREE=root.THREE,tex=canvasTex(256,176,function(c,N,Hh){c.fillStyle='#21382c';c.fillRect(0,0,N,Hh);c.strokeStyle='#d9b45a';c.lineWidth=7;c.strokeRect(8,8,N-16,Hh-16);
-    c.fillStyle='#f1e2b4';c.textAlign='center';c.textBaseline='middle';c.font='700 40px "Barlow Condensed",Arial Narrow,sans-serif';c.fillText('THE DROVERS',N/2,58,224);c.font='700 54px "Barlow Condensed",Arial Narrow,sans-serif';c.fillText('INN',N/2,116,224);
+    c.fillStyle='#f1e2b4';c.textAlign='center';c.textBaseline='middle';c.font='700 40px "Barlow Condensed",Arial Narrow,sans-serif';c.fillText('THE DROVERS',N/2,58,224);c.font='700 54px "Barlow Condensed",Arial Narrow,sans-serif';c.fillText(opt.T('INN'),N/2,116,224);
     c.strokeStyle='#d9b45a';c.lineWidth=3;c.beginPath();c.moveTo(60,88);c.lineTo(196,88);c.stroke()});
   [Math.PI/2,-Math.PI/2].forEach(function(ry){var m=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.69),new THREE.MeshBasicMaterial({map:tex,color:0xd8d0c0}));m.position.set(x+(ry>0?0.012:-0.012),y,z);m.rotation.y=ry;if(opt.clip)m.material.clippingPlanes=[opt.clip];grp.add(m)})}
 
@@ -643,7 +643,7 @@ school.look=function(L,w,H,B,grp,opt){var THREE=root.THREE,X=lk(H),g0=0.62;
   B.plain.cyl(22.3,g0,3.5,0.5,1.75,0x3c5a48);B.plain.cyl(22.3,g0+1.75,3.5,0.1,1.0,0x2c3035);B.plain.box(22.05,g0+0.6,3.99,22.55,g0+0.92,4.03,0xe0b21c);
   TAPS.forEach(function(t){B.plain.rod(t[2],g0+1.3,0.6,t[2],g0+2.55,0.6,0.026,0xb87333)});B.plain.rod(19.3,g0+2.55,0.6,22.7,g0+2.55,0.6,0.034,0xb87333);B.plain.rod(19.3,g0+2.55,0.6,19.0,g0+2.55,0.6,0.034,0xb87333);
   B.wood.box(19.15,g0+0.62,0.5,22.85,g0+1.98,0.535,0x7a5b3a);
-  var lab=canvasTex(1024,80,function(c,N,Hh){c.fillStyle='#232a30';c.fillRect(0,0,N,Hh);c.fillStyle='#f1e7c8';c.font='700 46px "Barlow Condensed",Arial Narrow,sans-serif';c.textAlign='center';c.textBaseline='middle';TAPS.forEach(function(t){c.fillText(t[1],(t[2]-19.15)/3.7*N,Hh/2+2,176)})});
+  var lab=canvasTex(1024,80,function(c,N,Hh){c.fillStyle='#232a30';c.fillRect(0,0,N,Hh);c.fillStyle='#f1e7c8';c.font='700 46px "Barlow Condensed",Arial Narrow,sans-serif';c.textAlign='center';c.textBaseline='middle';TAPS.forEach(function(t){c.fillText(opt.T(t[1]),(t[2]-19.15)/3.7*N,Hh/2+2,176)})});
   // the names, painted on a strip screwed across the risers above the taps
   B.plain.box(19.15,g0+1.52,0.6,22.85,g0+1.84,0.63,0x232a30);
   var lm=new THREE.Mesh(new THREE.PlaneGeometry(3.7,0.29),new THREE.MeshBasicMaterial({map:lab}));lm.position.set(21.0,g0+1.68,0.633);if(opt.clip)lm.material.clippingPlanes=[opt.clip];grp.add(lm);

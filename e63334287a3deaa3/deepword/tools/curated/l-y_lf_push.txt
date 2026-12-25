@@ -51,3 +51,754 @@ Revolving door
 Boulder
 Piano
 Your luck
+
+[add]
+Push pin|pushpin
+Doorbell button
+Intercom button
+Buzzer
+Game show buzzer
+Big red button
+Easy button
+Like button
+Send button
+Enter key
+Space bar
+Keyboard keys
+Mouse button
+Touch screen
+Trackpad
+Power switch
+Light button
+Garage door button
+Garage door opener
+Car key fob
+Lock button
+Unlock button
+Horn button
+Hazard button
+Ignition button
+Window button
+Seat button
+Radio button
+Volume button
+Channel button
+Mute button
+Pause button
+Rewind button
+Record button
+Eject button
+Shutter button
+Self destruct button
+Nuclear button
+Call button
+Nurse call button
+Help button
+SOS button
+Fire alarm
+Alarm button
+Alarm clock button
+Timer button
+Stopwatch button
+Blender button
+Toaster lever
+Coffee maker button
+Espresso machine button
+Dishwasher button
+Washing machine button
+Dryer button
+Oven button
+Water dispenser lever
+Ice dispenser
+Drink fountain lever
+Soda machine button
+Hand dryer button
+Water fountain button
+Faucet push button
+Paper towel dispenser
+Soap pump
+Toothpaste tube
+Lotion pump
+Shampoo pump
+Perfume bottle
+Spray bottle
+Deodorant spray
+Whipped cream can
+Squeeze bottle
+Mustard bottle
+Gel pen
+Clicky pen|click pen
+Retractable pen
+Marker cap
+Pencil eraser
+Staple
+Paper clip
+Brad
+Tack into a corkboard
+Nail
+Screw
+Screwdriver
+Drill
+Hammer
+Chisel
+Plane
+Sandpaper
+Saw
+Hand truck
+Pallet jack
+Forklift
+Shopping trolley
+Baby carriage|pram
+Pushchair
+Buggy
+Jogging stroller
+Double stroller
+Doll stroller
+Rolling chair
+Office chair
+Rolling suitcase
+Rolling backpack
+Carry-on bag
+Baggage cart
+Hotel luggage cart
+Room service cart
+Housekeeping cart
+Janitor cart
+Mop bucket
+Hospital gurney|gurney
+Stretcher
+Crash cart
+Medicine cart
+Book cart
+Audio visual cart|AV cart
+Snack cart
+Drink cart
+Beverage cart
+Airline cart
+Hot dog cart
+Popcorn cart
+Coffee cart
+Flower cart
+Fruit cart
+Vegetable cart
+Garden cart
+Snow blower
+Snow shovel
+Pusher broom|push broom
+Dust mop
+Floor scrubber
+Zamboni
+Shopping cart return
+Hand cart
+Rickshaw
+Pedicab
+Trolley
+Mine cart
+Railroad handcar
+Hay wagon
+Cart
+Buggy board
+Pushcart
+Pinewood derby car
+Soapbox car
+Bobsled start
+Luge
+Push car
+Scooter kick
+Balance bike
+Kick scooter
+Skateboard
+Longboard
+Push toy
+Popper toy|push popper
+Corn popper toy
+Walker toy|baby walker
+Activity walker
+Toy stroller
+Toy shopping cart
+Toy vacuum
+Bubble mower
+Push along toy
+Pull toy
+Spinning top
+Wind-up toy
+Jack in the box
+Whoopee cushion
+Squishy
+Fidget toy
+Pop tube
+Slinky
+Rubber duck
+Squeeze ball
+Stress ball
+Modeling clay
+Playdough
+Slime
+Kinetic sand
+Sand
+Snow plow blade
+Puck
+Air hockey puck
+Shuffleboard disc
+Bocce ball
+Marble
+Toy boat
+Paper boat
+Swing set
+Rope swing
+Hammock
+Rocking chair
+Rocking horse
+Seesaw|teeter totter
+Spinner
+Carousel
+Wheel
+Paddle wheel
+Turnstile arm
+Revolving door panel
+Sliding door
+Barn door
+Screen door
+Storm door
+Patio door
+Pocket door
+Garage door
+Gate latch
+Fence gate
+Swinging door
+Kitchen door
+Pet door
+Cupboard
+Kitchen drawer
+Desk drawer
+Filing cabinet drawer
+Junk drawer
+Sock drawer
+Medicine cabinet
+Oven door
+Dishwasher rack
+Dryer door
+Freezer drawer
+Locker door
+Mailbox flag
+Mail slot
+Letter in a mailbox
+Coin slot
+Coins into a machine
+Card into a slot
+Credit card reader
+Chip reader
+Key into a lock
+Plunger on a toilet
+Toilet flush button
+Flush lever
+Urinal flush
+Light switch plate
+Dimmer
+Thermostat button
+Ceiling fan chain
+Lamp switch
+Lamp button
+Flashlight button
+Bike bell
+Bike horn
+Car horn
+Truck horn
+Train horn button
+Bus stop button|stop request button
+Bus bell
+Subway door button
+Train door button
+Elevator door
+Escalator emergency stop
+Emergency stop
+Kill switch
+Fire alarm pull
+Panic bar
+Push bar
+Crash bar
+Accessible door button|handicap door button
+Automatic door button
+Pedestrian button|walk button
+Parking meter button
+Ticket machine
+Kiosk screen
+Touchscreen menu
+Self checkout screen
+Card machine
+ATM keypad
+Keypad
+Combination lock
+Door code
+Safe keypad
+Phone buttons
+Phone keypad
+Dial pad
+Old phone buttons
+Cash register
+Cash register keys
+Typewriter
+Piano pedal
+Organ keys
+Accordion
+Trumpet valves
+Saxophone keys
+Clarinet keys
+Flute keys
+Drum pedal|bass drum pedal
+Hi-hat pedal
+Guitar pedal
+Effects pedal
+Synthesizer keys
+Keytar
+Launchpad
+DJ controller
+Mixer fader
+Fader
+Slider
+Joystick
+Throttle
+Control stick
+Thrust lever
+Gear lever
+Shifter
+Gas pedal
+Sewing machine pedal
+Bike pedals
+Pedal boat
+Paddle
+Oar
+Canoe paddle
+Kayak off the dock
+Boat off a sandbar
+Car out of the snow
+Car out of the mud
+Truck out of the mud
+Broken down car
+Bus
+Plane back from the gate|pushback
+Toy plane
+Toy tractor
+Tractor
+Fridge door
+Freezer door
+Car seat button
+Recliner lever
+Bed button
+Massage chair button
+Hospital bed button
+Dentist chair button
+Stapler top
+Three hole punch
+Paper cutter
+Laminator button
+Printer button
+Copier button
+Copy machine
+Fax machine button
+Computer power button
+Reset button on a router
+Router button
+Modem button
+TV remote
+TV power button
+Console button
+Game console power button
+Gamepad
+Joy-Con
+Arcade joystick
+Pinball flipper button
+Pinball plunger
+Claw machine button
+Coin pusher
+Prize button
+Slot machine button
+Jackpot button
+Quiz buzzer
+Hotel bell|service bell
+Desk bell
+Counter bell
+Tap bell
+Call bell
+Doorknob button
+Box across the floor
+Furniture across the room
+Couch against the wall
+Bed against the wall
+Desk against the wall
+Chairs together
+Tables together
+Desks together
+Bunk bed
+Mattress
+Moving boxes
+Fridge out of the way
+Car into the garage
+Bike up a hill
+Stroller up a hill
+Cart up a ramp
+Boulder up a hill
+Sisyphus rock
+Snowball down a hill
+Ball up a hill
+Swing higher|someone on a swing
+Merry go round faster
+Little brother
+Little sister
+Sibling
+Teammate
+Scrum
+Rugby scrum
+Tackling dummy
+Blocking dummy
+Punching bag
+Heavy bag
+Medicine ball
+Kettlebell
+Dumbbell
+Chest press
+Shoulder press
+Overhead press
+Push up|push-ups
+Wall push up
+Push press
+Leg sled
+Car push workout
+Tire flip
+Sled push
+Rowing machine handle
+Elliptical
+Stair climber
+Treadmill
+Bike in spin class
+Swimming wall
+Pool wall
+Starting block
+Diving board
+Trampoline
+Pogo stick
+Jack
+Car jack handle
+Pump handle
+Bike pump
+Air pump
+Balloon pump
+Hand pump
+Water pump handle
+Well pump
+Plunger in a coffee press|coffee plunger
+Juicer
+Citrus press
+Tortilla press
+Burger press
+Panini press
+Cookie press
+Pasta maker
+Rolling pin
+Dough into a pan
+Pie crust
+Pizza dough
+Bread dough
+Thumb in dough
+Ice cream scoop
+Melon baller
+Potato ricer
+Masher
+Cheese grater
+Mortar and pestle
+Pestle
+Stamp
+Rubber stamp
+Ink stamp
+Stamp pad
+Wax seal
+Sticker
+Stickers onto paper
+Push button lock
+Car door lock
+Childproof cap
+Pill bottle cap
+Medicine cap
+Bottle cap
+Pop top
+Sippy cup lid
+Tupperware lid
+Container lid
+Ziploc seal
+Snap button
+Shirt snap
+Jacket snap
+Press stud
+Velcro
+Buttons on a coat
+Buckle
+Seatbelt button
+Seat belt buckle
+Bag clip
+Contact lens
+Glasses up your nose
+Bangs aside
+Blanket off
+Covers off
+Pillow aside
+Book across the table
+Paper across the desk
+Plate across the table
+Salt shaker
+Food off the plate
+Toys aside
+Cat off the keyboard
+Cat off the bed
+Dog off the couch
+Dog away
+Cattle
+Sheep
+Herd
+Horse
+Pony
+Donkey cart
+Goat cart
+Sled dogs|mush
+Envelope|push the envelope
+Your buttons|someone's buttons
+Push to talk button
+Ideas
+Plans
+Policy
+Law
+Bill in congress
+Campaign
+Cause
+Candidate
+Team harder
+Kids to do better
+Athlete
+Runner
+Deadline back
+Meeting back
+Appointment back
+Vacation back
+Date back
+Wedding back
+Party back
+Bedtime back
+Lunch back
+Recess back
+Lawn roller
+Garden roller
+Paint roller
+Lint roller
+Rolling cart
+Utility cart
+Tool cart
+Craft cart
+Kitchen cart
+Bar cart
+Serving cart
+Dessert cart
+Dim sum cart
+Mail cart
+Shopping cart at Costco
+Wheelie bin|wheelie bins
+Recycling bin
+Compost bin
+Garbage can to the curb
+Snow off the car
+Water with a squeegee
+Squeegee
+Window squeegee
+Floor squeegee
+Bulldozer
+Barge
+Train engine
+Locomotive
+Railcar
+Cable car
+Trolley car
+Bumper car
+Go cart
+Pedal car
+Big wheel
+Radio flyer wagon|radio flyer
+Little Tikes car
+Cozy coupe
+Power wheels
+Hobby horse
+Ride-on car
+Baby swing
+Porch swing
+Swivel chair
+Lazy Susan
+Merry-go-round horse
+Hand brake lever
+Kickstand
+Bike up the stairs
+Motorcycle kickstart
+Kick starter
+Starter button
+Primer bulb
+Lawn mower primer
+Spray nozzle
+Hose nozzle trigger
+Squirt gun trigger
+Trigger
+Caulk gun
+Glue gun
+Grease gun
+Staple gun
+Nail gun
+Tape dispenser
+Label maker button
+Camera shutter
+Shutter release
+Flash button
+Zoom button
+Volume rocker
+Side button
+Home button
+Back button
+Action button
+Crown on a watch
+Watch button
+Fitness tracker button
+Doorbell camera
+Smart speaker button
+Alexa button
+Snooze bar
+Pump dispenser
+Ketchup pump
+Syrup pump
+Coffee pump
+Pump bottle
+Hand soap
+Push-pop|push pop
+Ice pop
+Popsicle out of the tube
+Freeze pop
+Toothpaste out of the tube
+Bubble wrap pop
+Pop it fidget
+Button on a jacket
+Jean button
+Clothes into a suitcase
+Laundry into the washer
+Clothes into a drawer
+Pillow into a pillowcase
+Cushion
+Couch cushions
+Sofa
+Futon
+Armchair
+Love seat
+Bookshelf
+Shelf
+Cabinet
+Wardrobe
+Armoire
+Chest of drawers
+Nightstand
+Coffee table
+Dining table
+Picnic table
+Kitchen table
+Card table
+Desk chair
+Stool
+Bean bag
+Rug across the floor
+Treasure chest
+Trunk lid
+Hood of the car
+Car hood
+Tailgate
+Hatchback
+Car window
+Sunroof button
+Seat back forward
+Shopping cart through the parking lot
+Grocery cart corral
+Pedal bin
+Step can|step trash can
+Trash compactor
+Garbage down in the bin
+Recycling down
+Snowball into a snowman
+Snowman ball
+Sand castle mold
+Castle bucket
+Kayak into the water
+Canoe into the lake
+Surfboard through the waves
+Paddle board
+Float into the pool
+Pool raft
+Ball across the pool
+Beach ball
+Cart at the zoo
+Wheelchair at the airport
+Mobility scooter
+Rollator
+Knee scooter
+Hospital wheelchair
+Bed on wheels
+Bassinet
+Cradle
+Rocking cradle
+Pram hood
+Wheelbarrow race
+Wheelbarrow walk partner
+Tug of war rope
+Sumo opponent
+Sumo wrestler
+Wrestler
+Boxer
+Lineman
+Offensive line
+Defensive line
+Blocker
+Hockey player
+Basketball player boxing out
+Box in a puzzle game|crate puzzle
+Block in Sokoban|sokoban
+Boulder in Zelda
+Piston
+Minecraft piston
+Sticky piston
+Pressure plate
+Lever in Minecraft
+First domino
+Line of dominoes
+Card tower
+Jenga block|Jenga
+Ship in a bottle
+Paper into the printer
+Letter under a door
+Note under the door
+Coin into a piggy bank
+Piggy bank
+Coin roll
+Tip jar
+Ballot into a box
+Ballot box
+Suggestion box
+Drop box
+Library book return
+Return slot
+Mail drop
+Vending slot
+Arcade token
+Ticket into a machine
+Parking ticket into the machine
+Gas pump nozzle
+Gas pump handle
+Gas pump button
+Car wash button
+Vacuum at a car wash
+Air machine
+Tire air hose
+Tire pressure gauge
+Valve stem
+Inflation needle
+Ball pump
+Basketball pump
+Football pump

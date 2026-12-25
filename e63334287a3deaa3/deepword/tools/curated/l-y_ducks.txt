@@ -28,6 +28,14 @@ Rubber duck
 Runner duck
 Tundra swan
 Egyptian goose
+Duck
+Goose
+Barnacle goose
+mergansers
+Tufted Duck
+Harlequin duck
+--- 30
+domestic duck
 
 [gem]
 Hawaiian goose
@@ -36,3 +44,144 @@ Smew
 Bar-headed goose
 Hooded merganser
 Torrent duck
+
+[add]
+Bewick's swan
+Jankowski's swan|jankowskis swan
+Polish swan
+Bean goose
+Blue goose
+Tule goose
+Giant Canada goose
+Dusky Canada goose
+Lesser Canada goose
+Atlantic brant
+Pale bellied brent goose
+Dark bellied brent goose
+Goosander
+White eyed duck
+Nene
+Speckled teal
+Hottentot teal
+Common teal
+white cheeked pintail|bahama pintail|bahama duck
+Kerguelen pintail
+Laysan teal
+Spectacled duck
+Maned duck
+Rosybill
+Argentine ruddy duck
+Wild duck
+Puddle duck
+Magpie duck
+Abacot Ranger
+Bali duck
+Dark Campbell
+White Campbell
+Black East Indian
+Crested duck domestic|crested domestic duck
+Moulard duck|mulard duck|mulard|moulard
+Cherry Valley duck
+Golden 300 Hybrid Layer
+Hookbill duck
+Indian Runner|indian runner duck
+Rouen Clair
+Overberg duck
+Tufted Buff goose
+Lion Head goose|lionhead goose
+Tula fighting goose
+Gorky goose
+Krasnozerskaya goose
+Lingxian goose
+Wild goose
+Bantam duck
+Muscovy duck|muscovy|muskovy duck|muscovey
+Whooper swan|whooping swan|whooper
+Northern Shoveler|spoony|spoonie|spoon bill duck|spoonbill duck
+Ring-necked Duck|ringneck|ring neck|ringneck duck
+Greater Scaup|bluebill|blue bill
+Harlequin duck|harlequin
+Ross's goose|ross goose
+greater white-fronted goose|specklebelly|speckle belly|speckle belly goose|speck|specklebelly goose
+Whistling Duck|tree duck
+Mute swan|white swan|mute
+Duck|drake|quacker
+Goose|gander|farm goose
+Mallard|greenhead|green head|green headed duck|greenhead duck|mallerd|malard
+Wood duck|woodie|woody
+Canada goose|honker|canada
+Pintail|pintail duck|pin tailed duck
+Teal|teal duck
+Canvasback|canvasback duck|canvas back duck
+Barnacle goose|barnacle geese
+Aylesbury duck|aylesbury
+Rouen Duck|rouen
+Toulouse goose|toulouse|dewlap toulouse
+Emden goose|emden|embden|embden goose
+Sebastopol Goose|sebastopol|sebastopol frizzle
+American Buff Goose|american buff|buff goose
+Swedish blue duck|blue swedish|swedish duck|black swedish duck
+Orpington Duck|buff duck
+Trumpeter swan|trumpeter
+Mandarin duck|mandarin
+Ruddy duck|ruddy
+Green-winged Teal|greenwing
+Blue-winged Teal|bluewing|blue wing teal
+Emperor Goose|emperor geese
+Rubber duck|rubber ducky|rubber duckie
+brent goose|brent|brant
+Greylag goose|grey lag
+Pomeranian goose|pomeranian
+Egyptian goose|egyptian
+Cayuga|cayuga duck
+Öland Goose|olandgans
+Marbled Teal|marbled duck
+Amsterdam wigeon|amsterdam duck
+Mascarene teal|mauritian duck
+Mauritius sheldgoose|mauritian shelduck
+Réunion sheldgoose|reunion shelduck
+Malagasy shelduck|malagasy sheldgoose
+Raja Shelduck|radjah shelduck
+Hawaiian duck|koloa
+domestic duck|barnyard duck|farm duck
+Common Shelduck|sheldrake
+mergansers|sawbill
+Grå og Gråbrogede Danske Gås|danish landrace goose
+Roman Tufted Goose|roman goose
+Landes goose|grey landes goose
+Call duck|white call duck
+Chinese goose|white chinese goose|brown chinese goose
+Black swan|australian black swan
+Yellow-billed Teal|sharp winged teal
+Silver Teal|versicolor teal
+Baikal Teal|formosan teal
+Pekin duck|american pekin|pekin|american pekin duck|long island duck|white pekin
+Whistling Swan|bewick swan|bewicks
+Snow goose|white goose|white geese
+Swan|swon
+Teal|teel
+Duck|duk|duc
+Goose|goos
+
+[drop]
+cayuga duck
+embden goose
+olandgans
+marbled duck
+amsterdam duck
+mauritian duck
+mauritian shelduck
+reunion shelduck
+malagasy sheldgoose
+radjah shelduck
+pin tailed duck
+brant
+swedish duck
+american pekin
+ensis
+jamaican petrel
+Duck|ducks geese and swans
+Duck|duck family
+Duck|ducks and geese
+grey goose|white goose
+grey goose|white geese

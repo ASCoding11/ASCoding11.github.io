@@ -47,6 +47,33 @@ your ball: `MAT.town`), grass and flowers a third, and only what moves is a mesh
 calls a frame with shadows. Phones get plainer shapes (`low`), and so does a computer that had to drop to a blurry
 picture to keep up (`putterby:light`, set from `AutoRes.scale` in `buildHole`).
 
+**Speed (December 2026).** The menu works as soon as the page's script has run; the garden behind it is made afterwards, a
+few milliseconds at a time. Everything in `garden.js` that takes long is a job, a generator that stops often:
+`prepare` (the light in the gloss, asking for the shaders, the pictures, the far hills), `hole` (one hole) and `first`
+(the first hole drawn once into a single dot, a few things at a time, so the graphics card has it all). `GARDEN.run(job,
+ms)` carries on with one, and `run(job, Infinity)` finishes it at once. In `index.html`, `getReady` runs them until
+`ready`; someone who presses Play before that sees "Setting out the garden…" (`#loading`) and can't putt yet
+(`canAim`). `ahead` makes the next hole early: on the menu the first one of the course picked, then the next one
+while a score is up. `buildHole` puts that one up, or makes the hole on the spot if it is another. What must not
+break:
+- the pictures share one list of random numbers (`rt`) and the far hills another, so keep their order; anything that
+  adds shapes between two `yield`s must leave `parts` as it found it;
+- a hole made early was made from its own copy of the hole's numbers, so `show` points its moving parts and bumpers
+  at the copy being played;
+- a new material for the course goes in `MAT` (or in `prepare`'s second argument), or its shader is only made when it
+  is first seen. The copies in `kept` stop three.js throwing shaders away between holes;
+- things are drawn front to back (`LATER`: the hole, the far hills, the lawn, then the sky, pushed to the very back),
+  and shadows are read from a depth picture, which the graphics card blends four dots at a time (`depthToo`; the same
+  soft edge as three.js makes with sixteen). Only one light may cast shadows, or it goes back to the old way;
+- behind the menu and the cards the garden is drawn about 30 times a second (`carded`);
+- the garden fades in with an animation (`#view.up`). A CSS `transition` on the canvas made the page stand still for almost
+  two seconds at the start in the test browser;
+- pressing Play the moment the page opens is not quicker than before (`computer-speed.md` even shows it a little slower, because the
+  speed tool leaves the old version's first picture out of its time). With real pictures drawn, both take about as long; what
+  changed is that the menu answers in half a second and nothing holds the page for seconds;
+- one picture may cover up to 0.15 s of play. It was 0.05, so below 20 pictures a second the ball rolled in slow motion
+  while the gates kept their speed.
+
 **Physics** (`simStep`, 240 steps a second, so a full-power putt moves less than half a ball per step): on the
 ground the ball follows the floor, slopes pull it downhill, rolling friction (`MU`: felt, sand much higher) and a
 little drag slow it; off a ledge or a ramp's lip it flies and lands with a bounce; walls, rails, bumpers (which kick
@@ -67,8 +94,9 @@ that crept into a loop could hang at the foot of it for good; now it always roll
 length against 38% of the screen's shorter side, direction from the drag projected onto the ground); drag anywhere
 else turns the camera, the wheel or a pinch zooms, V or View shows the whole hole, Tab, C or Card opens the
 scorecard, arrow keys or A/D/W/S turn and zoom. Holding Space fills the power bar up and down, and letting go putts
-the way the camera faces (`chargeStart`). A controller does the same with A (`tickPad`: left stick aims, right stick
-looks round, triggers zoom, Y is View, X the card, Start the menu; in menus the d-pad moves and A presses).
+the way the camera faces (`chargeStart`). A controller does the same with A, through
+[controls.js](../site/controls.md) (`PAD`, `tickPad`: left stick aims, right stick looks round, triggers zoom, Y is View, X or Menu the card,
+which then has a Leave button, because the browser's own "Leave this round?" box can't be pressed with a controller).
 
 **Aim line** (`putterby:aim`, on until switched off on the menu, on the scorecard or with L): while you aim,
 `tracePutt` rolls a ghost of the ball with the real physics, on a copy of the hole with its moving parts taken off
@@ -79,6 +107,7 @@ in the way. With it off you get the old arrow and seven dots.
 
 **Pass and play** (`G.mode` `local`): 2 to 4 players on one device; each finishes the hole, then hands over (`turn`,
 `takeTurn`), with one shared card between holes. It keeps no records and sends no stats.
+`turn` closes the card (`G.cardOpen`) as it puts up the next player's name: `canAim` refuses while a card is open.
 
 **A hole in one** gets its own banner, tune, three rounds of confetti and a turn round the flag; the end of a solo
 round counts birdies, pars and bogeys (`tally`). **Daily hole:** `dailyHole(YYYYMMDD)` builds a straight 2 m lane of
@@ -100,6 +129,11 @@ rooms start again after 30 s). Someone who joins during a round plays from the h
 they arrive between holes) and, missing the earlier holes, isn't ranked. Other balls are drawn from a short history
 of updates (`NetSmooth`), sent at most 10 times a second while the ball moves and every 2 s otherwise.
 
+**On phones:** under 420 px wide the score against par (`#hInfo i`) sits at the top right of the plate, beside the
+hole's name (`#holeBox.tot`), because at the end of the second line it ran under Card; check the longest name,
+Homeward Bound, at 360 px. The menu button asks before it drops a solo round with a putt played (touch screens only;
+pass and play and online ask everywhere). `setMsg` scrolls the menu to its line when that is below the screen.
+
 **Saved in this browser:** `putterby:name` (plain text, the key party.js puts back after a party launch),
 `putterby:color`, `putterby:room`, `putterby:best` (best solo card on the front nine), `putterby:bestBack` and
 `putterby:best18` (the same for the back nine and all eighteen), `putterby:holeBest` (18 numbers: the fewest putts
@@ -111,7 +145,8 @@ on each hole in solo and online rounds, 0 for none yet), `putterby:course` (the 
 round, solo or online; in stats.js's `LOWER`. Back nine and eighteen-hole cards aren't sent: they would need their
 own names in `LOWER` first), `wins` (online rounds with at least two players who played every hole, lowest total;
 ties all count) and `dstreak` (best daily streak). The test hook `window.__qg` (automated browsers only) can step
-the physics, putt, try ghost putts (`trial`) and play a hole by itself (`autoPutt`). To check a change to the holes
+the physics, putt, try ghost putts (`trial`), play a hole by itself (`autoPutt`) and finish the garden at once
+(`settle`; `ready` says whether it is up, `clock` how many seconds the garden has been moving). To check a change to the holes
 or the physics, load the block from `const R=0.1` to the drawing section into node and roll the same shots on the
 old and new page.
 
@@ -122,3 +157,7 @@ only a picture beside the ball while it is your turn (there is none without one)
 ball and the aim line; a flag keeps the hole's number. `locker.js` hooks in through `PuttLooks.LOOK` in
 `index.html`. Online, a ball and its trail travel as `lk` (24 characters at most) in your own player node, and are
 left out when nothing is worn; only someone who has the Locker draws other people's.
+
+**Spanish**: the page is in English and Spanish (`../lang.js`, words in `es.js`). Text built in code that the page
+translator can't match whole (the power text, the two `confirm()` boxes, "Player 2", "(you)") goes through `LT`, short for
+`BackRoomLang.t`. Player names carry `data-noi18n`. Hole names stay in English.

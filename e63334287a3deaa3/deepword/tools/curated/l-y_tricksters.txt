@@ -42,3 +42,291 @@ Dice snake
 Owl butterfly
 Milk snake
 Sea cucumber
+
+[add]
+Possum
+Fainting goat|myotonic goat
+Killdeer
+Piping plover
+Ringed plover
+Lapwing
+Nighthawk
+Nightjar
+Whip poor will
+Woodcock
+Avocet
+Burrowing owl
+Green heron
+Mockingbird
+Northern mockingbird
+Catbird
+Starling
+Blue jay
+Jay
+Raven
+Magpie
+Cowbird
+Honeyguide
+Ptarmigan
+Snowy owl
+Screech owl
+Eastern screech owl
+Arctic fox
+Red fox
+Snowshoe hare
+Arctic hare
+Stoat|ermine
+Weasel
+Hog nosed skunk
+Spotted skunk
+Striped skunk
+Chipmunk
+Capuchin monkey
+Vervet monkey
+Chimpanzee
+Crested rat
+Hedgehog
+Mimic octopus
+Wunderpus
+Coconut octopus
+Algae octopus
+Common octopus
+Day octopus
+Blanket octopus
+Bobtail squid
+Hawaiian bobtail squid
+Firefly squid
+Vampire squid
+Sea hare
+Leafy seadragon|leafy sea dragon
+Weedy seadragon|weedy sea dragon
+Seahorse
+Pygmy seahorse
+Pipefish
+Ghost pipefish
+Trumpetfish
+Flounder
+Peacock flounder
+Plaice
+Sole
+Halibut
+Scorpionfish
+Stargazer
+Lizardfish
+Crocodile fish
+Wobbegong
+Tasselled wobbegong
+Angel shark
+Swell shark
+Leaf fish|leaffish
+Amazon leaffish
+Comet fish|marine betta
+Mimic filefish
+Cowfish
+Boxfish
+Porcupine fish
+Sleeper cichlid
+Mimic poison frog
+Glass frog
+Mossy frog
+Vietnamese mossy frog
+Horned frog
+Malayan horned frog
+Four eyed frog
+False eyed frog
+Cuyaba dwarf frog
+Yellow bellied toad
+Leaf frog
+Tree frog
+Salamander
+Fire salamander
+Tiger salamander
+Newt
+Rough skinned newt
+Red eft
+Slow worm
+Anole
+Green anole
+Brown anole
+Five lined skink
+Blue tailed skink
+Alligator lizard
+Whiptail lizard
+Wall lizard
+Fence lizard
+Armadillo lizard
+Leaf tailed gecko|uroplatus
+Mossy leaf tailed gecko
+Ball python
+Rubber boa
+Sand boa
+Two headed snake
+Rinkhals|ringhals
+Spitting cobra
+Gopher snake
+Bull snake
+Pine snake
+Ring necked snake
+Hognose snake
+Death adder
+Spider tailed horned viper
+Copperhead
+Coral snake mimic
+Matamata
+Musk turtle|stinkpot
+Box turtle
+Snapping turtle
+Viceroy butterfly
+Queen butterfly
+Red spotted purple
+Black swallowtail
+Eastern tiger swallowtail
+Giant swallowtail
+Pipevine swallowtail
+Giant swallowtail caterpillar
+Bird dropping caterpillar
+Swallowtail caterpillar
+Hairstreak butterfly
+Comma butterfly
+Question mark butterfly
+Mourning cloak
+Peacock butterfly
+Buckeye butterfly
+Glasswing butterfly
+Blue morpho
+Owl butterfly
+Kallima
+Io moth
+Polyphemus moth
+Cecropia moth
+Luna moth
+Atlas moth
+Cobra moth
+Tiger moth
+Garden tiger moth
+Eyed hawk moth
+Peppered moth
+Lobster moth
+Puss moth
+Puss moth caterpillar
+Inchworm
+Geometer moth
+Lappet moth
+Dead leaf moth
+Underwing moth
+Wasp moth
+Clearwing moth
+Hornet moth
+Bee fly
+Drone fly
+Bumblebee hoverfly
+Wasp beetle
+Longhorn beetle
+Tortoise beetle
+Blister beetle
+Oil beetle
+Ladybird
+Pill bug|roly poly|pillbug
+Millipede
+Daddy longlegs
+Harvestman
+Wolf spider
+Crab spider
+Flower crab spider
+Bird dropping spider
+Bird dung crab spider
+Pirate spider
+Ant mimic spider
+Flower mantis
+Devil's flower mantis
+Dead leaf mantis
+Bark mantis
+Grass mantis
+Katydid
+Leaf katydid
+Peacock katydid
+Thorn bug
+Treehopper
+Planthopper
+Lanternfly
+Peanut headed lanternfly
+Walking stick
+Giant walking stick
+Leaf bug
+Firefly
+Femme fatale firefly
+Antlion
+Cuckoo bee
+Cuckoo wasp
+Cuckoo catfish
+Boxer crab
+Sponge crab
+Ghost crab
+Nudibranch
+Hornworm
+Tomato hornworm
+Caterpillar
+Moth
+Common nighthawk
+Pauraque
+Frogmouth
+Australian owlet nightjar
+Least bittern
+American bittern
+Snipe
+Willow ptarmigan
+Rock ptarmigan
+Ruffed grouse
+Plains hognose snake
+Mexican hognose snake
+Atlantic pygmy octopus
+Caribbean reef octopus
+Giant pacific octopus
+Larger pacific striped octopus
+Giant leaf insect
+Javanese leaf insect
+Phyllium
+Macleay's spectre
+Jungle nymph
+Vietnamese walking stick
+Lord howe island stick insect
+Spiny flower mantis
+Conehead mantis
+Twig mantis
+Lichen mantis
+Stick mantis
+Indian leafwing
+Orange oakleaf
+Sabretooth blenny
+Bluestriped fangblenny
+Fangblenny
+Mimic blenny
+Harlequin filefish
+Hairy frogfish
+Sargassum frogfish
+Rough green snake
+Vine snake
+Twig snake
+Gaboon viper
+Horned viper
+Thorny devil
+Shingleback|shingleback lizard
+Blue tongued skink
+Horned lizard|horny toad
+Regal horned lizard
+Coast horned lizard
+Gray squirrel|grey squirrel
+California ground squirrel
+Arctic ground squirrel
+Trashline orbweaver
+Snake caterpillar
+Hemeroplanes caterpillar
+Ant mimicking katydid
+Wasp mimicking katydid
+Underwing caterpillar
+Peacock spider
+Bolas
+Kingsnake
+Milksnake
+Hoverfly
+Lyre bird

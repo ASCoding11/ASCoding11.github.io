@@ -37,3 +37,265 @@ toum
 pissaladiere
 vichyssoise
 onion bhaji
+
+[add]
+Butter chicken
+Chicken tikka masala
+Biryani
+Dal|dal tadka
+Chana masala
+Rogan josh
+Korma
+Vindaloo
+Saag paneer|palak paneer
+Aloo gobi
+Pav bhaji
+Keema
+Jalfrezi
+Dopiaza|do pyaza
+Dhansak
+Sambar
+Rasam
+Onion pakora|pakora
+Kung pao chicken
+Mapo tofu
+General Tso's chicken
+Mongolian beef
+Beef and broccoli
+Fried rice
+Lo mein
+Chow mein
+Dan dan noodles
+Twice cooked pork
+Hot and sour soup
+Gyoza
+Ramen
+Japanese curry
+Sukiyaki
+Gyudon
+Okonomiyaki
+Takoyaki
+Yakisoba
+Bulgogi
+Galbi
+Japchae
+Bibimbap
+Kimchi jjigae
+Doenjang jjigae
+Pajeon|haemul pajeon
+Tteokbokki
+Dakgalbi
+Pad thai
+Pad kra pao
+Tom yum
+Thai green curry|green curry
+Thai red curry|red curry
+Massaman curry
+Larb
+Pad see ew
+Satay
+Tom kha gai
+Pho
+Banh mi
+Bun cha
+Bun bo hue
+Com tam
+Shaking beef|bo luc lac
+Sinigang
+Sisig
+Bistek tagalog
+Lumpia
+Pancit
+Tapsilog
+Longganisa
+Afritada
+Menudo
+Kaldereta|caldereta
+Nasi goreng
+Beef rendang|rendang
+Sambal
+Mee goreng
+Laksa
+Shawarma
+Falafel
+Kebab
+Kofta
+Shakshuka
+Mujadara
+Fattoush
+Baba ganoush
+Muhammara
+Ful medames
+Koshari
+Kibbeh
+Musakhan
+Maqluba
+Mansaf
+Dolma
+Tabbouleh
+Lahmacun
+Imam bayildi
+Menemen
+Manti
+Iskender kebab
+Bolognese|spaghetti bolognese
+Lasagna
+Ragu
+Osso buco
+Risotto
+Minestrone
+Gazpacho
+Paella
+Spanish tortilla|tortilla espanola
+Patatas bravas
+Sofrito
+Ratatouille
+Bouillabaisse
+Coq au vin
+Beef bourguignon
+Cassoulet
+Escargot|escargots
+Moules marinieres
+Goulash
+Chicken paprikash|paprikash
+Beef stroganoff
+Borscht
+Pierogi
+Kielbasa and onions
+Bigos
+Chicken Kiev
+Rouladen
+Kasespatzle
+Flammkuchen|tarte flambee
+Swedish meatballs
+Irish stew
+Shepherd's pie
+Cottage pie
+Bangers and mash
+Toad in the hole
+Lancashire hotpot
+Scouse
+Stovies
+Champ
+Bubble and squeak
+Ploughman's lunch
+Cawl
+Cornish pasty
+Chili con carne|chili
+Gumbo
+Jambalaya
+Etouffee|crawfish etouffee
+Red beans and rice
+Dirty rice
+Sloppy joe
+Meatloaf
+Pot roast
+Clam chowder
+Salisbury steak
+Tacos
+Enchiladas
+Burrito
+Carnitas
+Birria
+Pozole
+Chilaquiles
+Mole
+Tamales
+Salsa verde
+Carne asada
+Tacos al pastor|al pastor
+Ceviche
+Lomo saltado
+Ropa vieja
+Picadillo
+Arroz con pollo
+Feijoada
+Moqueca
+Jerk chicken
+Curry goat
+Ackee and saltfish
+Rice and peas
+Escovitch fish
+Brown stew chicken
+Jollof rice
+Egusi soup
+Suya
+Doro wat
+Tibs
+Shiro
+Misir wat
+Bobotie
+Chakalaka
+Bunny chow
+Tagine
+Harira
+Chicken yassa|yassa
+Mafe
+Piri piri chicken
+Thieboudienne
+Chicken soup
+Beef stew
+Chicken noodle soup
+Lentil soup
+Split pea soup
+Tomato soup
+Meatballs
+Stuffing
+Gravy
+Mirepoix
+Holy trinity
+Soffritto
+Gremolata
+Persillade
+Rouille
+Romesco
+Mojo
+Pistou
+Zhug
+Chermoula
+Nuoc cham
+XO sauce
+Chili crisp
+Black bean sauce
+French fried onions
+Garlic bagel chips
+Sausage rolls
+Bhuna
+Chicken korma
+Tandoori chicken
+Samosa
+Dahi vada
+Egg curry
+Chicken curry
+Beef curry
+Fish curry
+Prawn curry
+Chicken chow mein
+Egg fried rice
+Garlic chicken wings
+Spaghetti alle vongole|linguine alle vongole
+Puttanesca
+Amatriciana
+Cacciatore|chicken cacciatore
+Bruschetta
+Panzanella
+Caponata
+Garlic sauteed spinach
+Spinach artichoke dip
+Chili cheese fries
+Nachos
+Quesadilla
+Huevos rancheros
+Breakfast burrito
+Home fries
+Corned beef hash
+Pot stickers|potstickers
+Wonton soup
+Egg rolls
+Spring rolls
+Sweet and sour chicken
+Orange chicken
+Sesame chicken
+Teriyaki chicken
+Chicken adobo
+Pork adobo

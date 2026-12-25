@@ -51,3 +51,563 @@ Gradebook
 Document camera
 Seating chart
 Pointer
+
+[add]
+Sharpie
+Permanent marker
+Fine tip pens
+Grading pen
+Green pen
+Purple pen
+Gel pens
+Ballpoint pen
+Fountain pen
+Mechanical pencil
+Golf pencils
+Pencil grips
+Pencil box
+Pencil case
+Pencil pouch
+Electric pencil sharpener
+Crank pencil sharpener
+Pink eraser
+Pencil top erasers
+Eraser caps
+Kneaded eraser
+Masking tape
+Painter's tape|painters tape
+Duct tape
+Double sided tape
+Washi tape
+Magnetic tape
+Velcro
+Velcro dots
+Sticky tack|blu tack
+Poster putty
+Map pins
+Push pins in a corkboard|corkboard
+Cork board
+Pegboard
+Magnetic whiteboard
+Mini whiteboards
+Student whiteboards
+Lap boards
+Chalk eraser
+Chalk holder
+Colored chalk
+Sidewalk chalk
+Liquid chalk markers
+Overhead transparencies|transparencies
+Transparency markers
+Visualizer
+Promethean board
+Activboard
+SMART Board pen|smartboard pen
+Stylus
+Touchscreen
+TV cart
+AV cart
+Laptop cart
+Chromebook cart
+iPad cart
+Desktop computer
+MacBook
+iMac
+Surface tablet
+Extension cord
+Power strip
+HDMI cable
+Adapter
+Dongle
+Wi-Fi|wifi
+Internet
+Bluetooth speaker
+Speaker system
+Sound system
+Wireless microphone
+Lavalier microphone
+Headphones
+Earbuds
+Classroom headphones
+Remote control
+Slide remote
+Google Docs
+Google Forms
+Google Sheets
+Google Drive
+Gmail
+Google Meet
+Zoom
+Microsoft Teams
+Microsoft Word
+Excel
+OneNote
+Outlook
+Seesaw
+ClassDojo
+Remind
+Schoology
+Moodle
+Edmodo
+Nearpod
+Pear Deck
+Padlet
+Flipgrid
+Flip
+Edpuzzle
+Khan Academy
+IXL
+Prodigy
+BrainPOP
+Newsela
+Epic
+Raz-Kids|raz kids
+Lexia
+i-Ready|iready
+Zearn
+Freckle
+Delta Math
+Desmos
+GeoGebra
+Mathway
+Formative
+Socrative
+Plickers
+Mentimeter
+Wordwall
+Baamboozle
+Quizizz
+Kami
+Turnitin
+Grammarly
+PowerSchool
+Infinite Campus
+Skyward
+Synergy
+Aspen
+Class website
+Teacher website
+Learning management system
+Smartphone
+Cell phone
+Classroom phone
+Two way radio
+Pager
+Loudspeaker
+Megaphone
+Bullhorn
+Doorbell chime
+Wind chime
+Rain stick
+Call bell
+Desk bell
+Service bell
+Hand bell
+Chime
+Tingsha
+Countdown timer
+Visual timer
+Sand timer
+Hourglass
+Egg timer
+Kitchen timer
+Wall clock
+Analog clock
+Digital clock
+Wristwatch
+Smartwatch
+Fitness tracker
+Teacher planner
+Plan book
+Lesson plan book
+Attendance book
+Roll book
+Class list
+Class roster
+Student roster
+Seating plan
+Name cards
+Desk name plates
+Name tents
+Student cubbies
+Cubbies
+Mailboxes
+Student mailboxes
+Turn in tray
+Outbox
+Paper sorter
+Literature organizer
+Book bins
+Book baskets
+Classroom library
+Book cart
+Book stand
+Book display
+Bookends
+Book ends
+Bookmarks
+Leveled readers
+Decodable books
+Big books
+Chapter books
+Teacher guide
+Answer book
+Lab manual
+Atlas
+Thesaurus
+Almanac
+Magazines
+Newspapers
+Scholastic News
+Time for Kids
+Comic books
+Graphic novels
+Poetry books
+Anthology
+Classroom novel set
+Class set
+Copy paper
+Lined paper
+Notebook paper
+Loose leaf paper
+Printer paper
+Card stock|cardstock
+Butcher paper
+Bulletin board paper
+Border
+Bulletin board borders
+Fadeless paper
+Kraft paper
+Newsprint
+Manila paper
+Drawing paper
+Sketchbook
+Composition notebooks
+Spiral notebooks
+Journals
+Writing journals
+Interactive notebooks
+Science notebooks
+Math journals
+Exit tickets
+Do now
+Bell ringers
+Warm ups
+Agenda board
+Objectives board
+Learning targets
+Daily schedule
+Visual schedule
+Morning message
+Calendar board
+Weather chart
+Job chart
+Helper chart
+Sticker chart
+Point system
+Class points
+Table points
+Tickets
+Raffle tickets
+Rewards
+Prizes
+Treats
+Pencils as prizes
+Brag tags
+Positive notes
+Notes home
+Newsletters
+Parent letters
+Parent email
+Progress reports
+Interim reports
+Conference forms
+Report card comments
+Transcripts
+IEP
+504 plans
+Accommodations
+Data binder
+Data wall
+Assessment
+Benchmark tests
+Standardized tests
+Unit tests
+Chapter tests
+Final exam
+Midterms
+Exams
+Practice tests
+Running records
+Reading assessments
+Spelling tests
+Vocab quiz
+Scantron
+Scantron machine
+Bubble sheets
+Test booklets
+Privacy folders
+Desk dividers
+Testing signs
+Do not disturb sign
+Nurse pass
+Lanyard pass
+Late passes
+Tardy slips
+Referral forms
+Discipline referrals
+Incident reports
+Sign in sheet
+Sign out sheet
+Visitor log
+Bathroom log
+Parent contact log
+Substitute plans
+Emergency sub plans
+Emergency kit
+Emergency bag
+Fire drill map
+Evacuation map
+Lockdown kit
+Gloves
+Disposable gloves
+Thermometer
+Ice packs
+Kleenex
+Hand soap
+Lysol
+Lysol wipes
+Baby wipes
+Wet wipes
+Air freshener
+Spray bottle
+Paper towel dispenser
+Dustpan
+Vacuum
+Mini vacuum
+Lint roller
+Sewing kit
+Safety pins
+Extra clothes
+Spare pencils
+Lost and found
+Umbrella
+Coat
+Coat hooks
+Coat rack
+Lockers
+Backpack hooks
+Rolling cart
+Rolling bag
+Teacher cart
+Supply cart
+Supply closet
+Storage cabinet
+Cabinets
+Shelves
+Shelving
+Crates
+Milk crates
+Plastic tubs
+Rolling drawers
+Sterilite drawers
+Caddies
+Table caddies
+Supply caddy
+Baskets
+Buckets
+Cups for supplies|supply cups
+Jars
+Mason jars
+Teacher desk
+Teacher chair
+Student desks
+Kidney table
+Horseshoe table
+Small group table
+Round table
+Wobble stools
+Wobble chairs
+Yoga balls
+Stability balls
+Flexible seating
+Floor cushions
+Floor mats
+Carpet squares
+Reading nook
+Calm corner
+Calm down kit
+Fidgets
+Fidget toys
+Stress balls
+Fidget spinners
+Pop its
+Noise cancelling headphones
+Sensory toys
+Weighted lap pad
+Visual cues
+Brain breaks
+GoNoodle
+Music player
+Spotify
+Playlist
+CD player
+Record player
+Radio
+Boombox
+Guitar
+Ukulele
+Recorder
+Xylophone
+Drum
+Tambourine
+Triangle
+Maracas
+Keyboard piano
+Sheet music
+Music stand
+Metronome
+Baton
+Tuner
+Choir risers
+Stage
+Curtains
+Spotlight
+Props
+Scripts
+Costume box
+Puppet theater
+Finger puppets
+Felt board
+Flannel board
+Pocket chart
+Hundreds chart
+Number chart
+Calendar pocket chart
+Sentence strip holder
+Easel pad
+Flip chart
+Dry erase easel
+Big pad of paper
+Poster maker
+Die cut machine|die cutter
+Ellison machine
+Cricut
+White glue
+Elmer's glue|elmers glue
+Liquid glue
+Rubber cement
+Mod Podge
+Hot glue sticks
+Paper plates
+Paper cups
+Plastic cups
+Straws
+Cotton balls
+Q-tips|q tips
+Beads
+Buttons
+Pom poms
+Feathers
+Sequins
+Foam stickers
+Foam sheets
+Felt squares
+Fabric
+Ribbons
+Craft paper
+Origami paper
+Paper strips
+Paper bags
+Ziploc bags
+Gallon bags
+Sandwich bags
+Manila envelopes
+Mailing labels
+Address labels
+Name labels
+Return labels
+Teacher stamps
+Grading stamps
+Self-inking stamp|self inking stamp
+Stamp pad
+Smelly stickers
+Scratch and sniff stickers
+Reward stickers
+Sticker book
+Star stickers
+Hand stamps
+Hole reinforcements
+Sheet protectors
+Page protectors
+Dry erase pockets
+Plastic sleeves
+Report covers
+Pocket folders
+Two pocket folders
+Accordion folder
+Hanging folders
+Expanding file
+Portfolios
+Student portfolios
+Binders with dividers|dividers
+Tab dividers
+Three ring binder
+Binder rings
+Book rings
+Paper clips holder
+Binder clips holder
+Magnetic clips
+Clothespins
+Clothesline
+Clip
+Hooks
+Command hooks
+Command strips
+Adhesive hooks
+Zip ties
+Twist ties
+Rubber bands ball
+Elastic bands
+Stretch bands
+Hair ties
+Badge
+Badge reel
+Key card
+Key ring
+Keychain
+Teacher lanyard
+Tumbler
+Stanley cup
+Yeti
+Thermos
+Lunch bag
+Microwave
+Mini fridge
+Refrigerator
+Coffee maker
+Keurig
+Kettle
+Water cooler
+Water fountain
+Vending machine
+Copy room
+Risograph
+Ink
+Laminating sheets
+Laminating pouches
+Laminating film
+Guillotine paper cutter
+Single hole punch
+Craft punch
+Shape punches
+Electric stapler
+Long reach stapler
+Heavy duty stapler
+Staple gun
+Staple remover tool
+Paper fasteners brass|brass fasteners
+Grommets
+Spiral binding machine
+Binding machine
+Comb binding

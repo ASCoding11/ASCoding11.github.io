@@ -61,7 +61,8 @@
     maxHit: 200                 // no single hit takes more than this, whatever the message says
   };
   /* STRONGPOINTS (hold.js): three places to hold. */
-  const TH = MO.TUNE.hold = {
+  const TH = MO.TUNE.hold = { leave: 15,      // (seconds a place stands empty before somebody in a fight goes for it too: hold.js pull)
+   
     goal: 180, time: 540,       // points that win it, and the most seconds it lasts
     every: 4,                   // seconds between the points: one for each place a side holds
     r: 7,                       // metres: the ring
@@ -109,14 +110,33 @@
   const mapOf = (v) => (typeof v === 'string' && Object.prototype.hasOwnProperty.call(MAPS, v) ? v : ''), MAP = mapOf(MO.params.get('map')) || 'crossroads', saysMp = (v) => { if (v === undefined) return { m: 'hamlet', md: '' }; const q = String(v).split('+'), m = mapOf(q[0]); return m && (q.length === 1 || (q.length === 2 && q[1] === 'hold')) ? { m: m, md: q[1] || '' } : { m: '?', md: '' }; }, other = MAP === 'hamlet' ? 'crossroads' : 'hamlet';
   /* LEAVES BY DAY. The campaign's leaves are painted for the night (the mass inside a crown nearly black, so a tree is a shape against the sky);
      under a day's sky that made every crown a black boulder from below. On the day map they are lighter, and some of the light comes through them,
-     and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one). */
-  function dayLeaves() { for (const [n, k, thru] of [['leaves', 5, 1], ['hedge', 2, 0.5], ['leafcard', 1.4, 0.7]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
-    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';')
-      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.15;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+     and they do not glint (the wet shine that suits the moon made every leaf towards the sun a white one: 0.75 of the fifth that leaves keep, tex.js `shine`). */
+  /* The masses inside a crown and a hedge were smooth balls to look at, by day: now each is broken into clumps of leaves, dark deep between them, and in a
+     tree with gaps, so the sky and the leaves behind show through from below (25 December 2026). A hedge has no gaps: nobody sees through one, as before. */
+  const LEAFY = `{ float q1 = vn3(vWP * 4.3), q2 = vn3(vWP * 11.0 + 5.0), qh = q1 * 0.5 + q2 * 0.5; HOLES float qk = 1.0 - smoothstep(GAP - 0.3, GAP, qh);
+    diffuseColor.rgb *= (0.3 + 1.15 * qk) * mix(vec3(1.0), vec3(1.18, 1.02, 0.7), q2 * q2); }`;
+  function dayLeaves() { for (const [n, k, thru, gap] of [['leaves', 5, 1, 0.56], ['hedge', 2, 0.5, 0.66], ['leafcard', 1.4, 0.7, 0]]) { const m = MO.mat(n), was = m.onBeforeCompile, key = m.customProgramCacheKey;
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n diffuseColor.rgb *= ' + k.toFixed(2) + ';' + (gap ? LEAFY.replace('HOLES', n === 'leaves' ? 'if (qh > GAP) discard;' : '').replace(/GAP/g, gap.toFixed(2)) : ''))
+      .replace('vec3 totalDiffuse =', 'reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.95, 1.0, 0.55) * ' + thru.toFixed(2) + ';\n reflectedLight.directSpecular *= 0.75;\n vec3 totalDiffuse ='); }; m.customProgramCacheKey = () => key() + '-day-' + n; } }
+  /* GRASS BY DAY. The campaign's grass is one dark green, right for the night; under a day's sky it was a lawn. Here it is a grazed field: big patches greener and
+     drier, straw showing through, bare trodden spots, and at your feet the light and dark of the blades (fading out with distance, where they are finer than a pixel). */
+  const LIE = 'float a2 = vn3(vec3(g * 0.21, 3.0)), a3 = vn3(vec3(g * 0.9, 7.0)); alb *= 0.78 + 0.44 * (a2 * 0.6 + a3 * 0.4);';      // (the ground's own two noises, kept to be used again)
+  const FIELD = `if (gr > 0.01) { float a1 = vn2(g * 0.043 + 3.0), a4 = vn2(g * 3.1);
+      vec3 fg = alb * vec3(1.0, 0.92, 0.72); float fl = dot(fg, vec3(0.3, 0.6, 0.1)), dry = smoothstep(0.3, 0.75, a1 * 0.55 + a2 * 0.3 + a3 * 0.15);
+      fg = mix(fg, vec3(1.22, 1.07, 0.42) * fl, 0.12 + 0.55 * dry); fg *= 0.6 + 0.34 * a2 + 0.3 * a3 + 0.26 * a4;
+      fg = mix(fg, vec3(0.105, 0.085, 0.045), smoothstep(0.55, 0.85, a3 * 0.6 + a4 * 0.4) * 0.4 * dry);
+      fg = mix(fg, vec3(0.062, 0.049, 0.034), smoothstep(0.74, 0.86, a2 * 0.5 + a3 * 0.3 + a4 * 0.2) * 0.8);
+      if (dist < 26.0) fg *= mix(0.42 + 1.16 * (vn2(vec2(g.x * 31.0 + a4 * 5.0, g.y * 11.0)) * 0.55 + vn2(vec2(g.x * 13.0, g.y * 37.0 + a4 * 5.0)) * 0.45), 1.0, smoothstep(6.0, 26.0, dist));
+      alb = mix(alb, fg, gr); }`;
+  function dayGround() { const m = MO.ground.mesh.material, was = m.onBeforeCompile, key = m.customProgramCacheKey, at = 'alb *= 0.78 + 0.44 * (vn3(vec3(g * 0.21, 3.0)) * 0.6 + vn3(vec3(g * 0.9, 7.0)) * 0.4);';
+    m.onBeforeCompile = (sh, R) => { was(sh, R); sh.fragmentShader = sh.fragmentShader.replace(at, LIE + FIELD); }; m.customProgramCacheKey = () => key() + '-day'; }
+  /* THE GUN BY DAY. Its steel is painted a cold blue-black for moonlight, and a day's blue sky on top of that made it navy. By day the steel itself is a warm
+     near-black, so what you see is dark steel with the sky's blue in it. (A Locker camo has its own colours: gunmodel.js skinMat.) */
+  let steel = false; const dayGun = () => { if (!MO.matInfo('gun_blue').gun) return; steel = true; for (const [n, c] of [['gun_blue', 0x322d27], ['gun_dark', 0x2a2621]]) MO.mat(n).color.copy(MO.lin(c)); };      // (once the gun is built, which is after the map: MP.update)
   MP.def = () => {
     if (def) return def; const base = MO.missions.byId[MAPS[MAP].base];
     def = Object.assign({}, base, { id: 'versus', num: 0, title: 'WWII Frontline: Warzone', line: 'Team Deathmatch.', exitHold: true, mood: MAPS[MAP].mood || base.mood,
-      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') dayLeaves(); base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
+      build: (b, L, rnd) => { if (MAPS[MAP].mood === 'day') { dayLeaves(); dayGround(); } base.build(b, L, rnd); L.posts = []; L.gates = []; if (MAP === 'crossroads') L.targets = []; },      // the hamlet's guns and nests stay as cover; no soldiers, and no tanks at the crossroads
       objective: () => ({ title: round && round.md ? 'Strongpoints' : 'Team Deathmatch' }), marks: () => [], update: null, onBegin: null, onBlow: null, intro: null });
     return def;
   };
@@ -125,13 +145,16 @@
 
   /* where each side comes in: open ground at its end of the map that you can walk to the crossroads from (worked out once) */
   const SP = [[], []], NEAR = [[], []];      // (NEAR: 65 to 110 m apart, for a small match)
+  /* which way you look as you come in: along the way to the middle, at the furthest point of its first 14 m or so that you can see. Until 25 December 2026 it was straight at the
+     middle, whatever stood between: one start in eight by day, and nearly one in five at the hamlet, had a hedge or a wall within 10 m of your face, and in one in eleven leaves or a wall filled over half the picture */
+  function wayOut(x, z, path) { let at = null, len = 0, px = x, pz = z; for (const q of path) { len += Math.hypot(q.x - px, q.z - pz); px = q.x; pz = q.z; if (len > 3 && MO.phys.los(x, 1.6, z, q.x, 1.4, q.z)) at = q; if (len > 14 && at) break; } return at ? Math.atan2(x - at.x, z - at.z) : undefined; }
   function findSpawns() {
     const Ph = MO.phys, mid = MAPS[MAP].mid, zone = MAPS[MAP].zone;
     for (let i = 0; i < 4; i++) { const z = zone[i], to = i < 2 ? SP[i] : NEAR[i - 2];
       for (let x = z[0]; x <= z[1]; x += 4) for (let zz = z[2]; zz <= z[3]; zz += 4) {
         if (!Ph.walkable(x, zz) || Ph.blocked(x, 0, zz, 0.5, 1.8) || Ph.floor(x, 0, zz, 0.2) > 0.3) continue;
         const p = Ph.path(x, zz, mid[0], mid[1]), e = p && p[p.length - 1]; if (!e || Math.hypot(e.x - mid[0], e.z - mid[1]) > 3) continue;
-        to.push({ x: x, z: zz }); } }
+        const yaw = wayOut(x, zz, p); if (yaw !== undefined) to.push({ x: x, z: zz, yaw: yaw }); } }      // (so hemmed in that you can't see 3 m of the way: 9 places in 397 by day)
     // a start place that can see any start place of the other side is no use: at the start nobody knows where the others come in. The pairs
     // that see each other are broken up by dropping the place that sees most, one at a time (never below six a side).
     for (const S of [SP, NEAR]) { const sees = (p, q) => MO.phys.los(p.x, 1.65, p.z, q.x, 1.0, q.z) || MO.phys.los(q.x, 1.65, q.z, p.x, 1.0, p.z);
@@ -157,7 +180,7 @@
     return place(c[Math.floor(Math.random() * Math.min(3, c.length))].p);
   }
   function place(p) {
-    return { x: p.x + (Math.random() - 0.5), z: p.z + (Math.random() - 0.5), yaw: Math.atan2(p.x - MAPS[MAP].mid[0], p.z - MAPS[MAP].mid[1]) };
+    return { x: p.x + (Math.random() - 0.5), z: p.z + (Math.random() - 0.5), yaw: p.yaw !== undefined ? p.yaw : Math.atan2(p.x - MAPS[MAP].mid[0], p.z - MAPS[MAP].mid[1]) };
   }
 
   /* ------------------------------------------------------------------ the room (Firebase's API; the relay behind it) */
@@ -397,7 +420,9 @@
   MP.boom = (n, x, y, z) => { if (MP.state === 'match' && round && round.bt) MP.bots.boom(n.by || Net.uid, x, y, z); };
   /* actions.js asks, as a grenade goes off within reach of you: how hard does it hurt you (times the campaign's)? Yours and theirs do, your side's do not. */
   MP.blast = (n) => { const by = n.by || Net.uid; if (MP.state !== 'match' || protectT > 0) return 0; if (by !== Net.uid && teamOf(by) === me.tm) return 0; lastBy = { uid: by, how: 'grenade', t: MO.time }; return TV.blast; };
-  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state === 'match' && round) Net.ev({ k: 'g', r: round.id, x: r2(n.p.x), y: r2(n.p.y), z: r2(n.p.z), vx: r2(n.v.x), vy: r2(n.v.y), vz: r2(n.v.z) }); });
+  /* your grenade leaves your hand: the others are sent the throw, rounded, and each page flies it for itself, so yours flies the rounded one too */
+  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state !== 'match' || !round) return; const p = n.p, w = n.v; p.set(r2(p.x), r2(p.y), r2(p.z)); w.set(r2(w.x), r2(w.y), r2(w.z));
+    Net.ev({ k: 'g', r: round.id, x: p.x, y: p.y, z: p.z, vx: w.x, vy: w.y, vz: w.z }); });
 
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {
@@ -540,6 +565,7 @@
   MP.leaveMatch = () => { if (MP.hold) MP.hold.hide(); if (MP.bots) MP.bots.clear(); stopPrac(); clearPups(); $('intro').classList.remove('on'); MP.menu = false; respawnT = 0; protectT = 0; MO.player.god = false; $('mp-dead').classList.remove('on'); $('mp-board').classList.remove('on'); if (Net.refs) { MP.state = 'lobby'; Net.upd({ rid: '', s: null, e: null }); Net.evs = []; } else MP.state = 'join'; };
 
   MP.update = (dt) => {
+    if (!steel && MAPS[MAP].mood === 'day') dayGun();
     const P = MO.player, W = MO.weapon, now = performance.now(), rdt = clockT ? Math.min(1, (now - clockT) / 1000) : dt; clockT = now;
     if (MP.state !== 'match') { if (MP.state === 'lobby' && now - (MP.drawn || 0) > 1000) { lobby(); tailor(); } return; }
     // the others: each one in the match has a soldier here once the room has said where he is; yours are posed here, theirs by enemy.js
@@ -615,7 +641,7 @@
 
   /* ------------------------------------------------------------------ the lobby */
   const mine = ['mp-lobby', 'mp-over'];
-  function show(id) { mine.forEach((s) => $(s).classList.toggle('on', s === id)); }
+  function show(id) { mine.forEach((s) => { const e = $(s); if (e) e.classList.toggle('on', s === id); }); }      // (not built yet when the page can't start, no 3D graphics say: main.js still has to say so, not stop here)
   /* main.js tells us which of its screens is up; 'lobby' is ours (it stands where the campaign has its title) */
   let came = false, aloneNote = false;
   MP.screen = (name) => { if (name === 'lobby') { if (!came) { came = true; setTimeout(comeBack, 0); } if (MP.state === 'boot') MP.state = 'join'; if (MP.state === 'match' || MP.state === 'over') MP.state = Net.refs ? 'lobby' : 'join'; show('mp-lobby'); lobby(); } else if (name || MP.state !== 'over') show(''); };
@@ -724,7 +750,7 @@ svg.rk{width:18px;height:18px;flex:none;vertical-align:-4px;fill:none;stroke:var
 #mp-dead span{display:block;margin-top:6px;font-family:var(--f-ui);font-weight:500;font-size:16px;letter-spacing:.2em;text-transform:uppercase}
 #mp-dead em{display:block;margin-top:6px;font-style:normal;font-family:var(--f-text);font-weight:600;font-size:16px;color:var(--ink)}#mp-dead em:empty{display:none}#hud:has(#h-map.on) #mp-dead{opacity:0}
 @media (orientation:portrait){body.mp.touch #intro{align-items:flex-start;padding:calc(var(--gt) + 192px) var(--gr) 0 var(--gl)}}
-@media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}
+@media (max-height:460px){body.mp.touch #intro div{max-width:46vw}}@media (max-height:460px) and (max-width:700px) and (orientation:landscape){body.mp.touch #intro div{max-width:calc(96vw - var(--gl) - var(--gr) - 320px)}}
 #hud:has(#mp-dead.on) .h-dmg{display:none}body.mp-day #compass{background:linear-gradient(90deg,transparent,rgba(9,11,13,.5) 25%,rgba(9,11,13,.5) 75%,transparent) top/100% 28px no-repeat}body.mp-day #mp-score i{color:var(--ink);background:var(--plate);text-shadow:none}body.mp:not(.touch) #intro{padding-bottom:calc(var(--gb) + 200px)}
 #mp-safe{position:absolute;left:50%;top:calc(var(--gt) + 64px);transform:translateX(-50%);font-family:var(--f-ui);font-weight:500;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:#a9d6ff;opacity:0;transition:opacity .2s;white-space:nowrap}#mp-safe.on{opacity:1}
 #mp-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(620px,86vw);background:var(--solid);border:1px solid var(--line);padding:14px 16px 16px;display:none;text-shadow:none}#mp-board.on{display:block}
@@ -734,7 +760,7 @@ body.touch #mp-score{top:calc(var(--gt) + 28px);font-size:21px;gap:8px}body.touc
 .h-mark.f{color:#8cc8ff}.h-mark.f i{border-color:#8cc8ff;background:#2f6fb4}.h-mark.e{color:#ff9d86}.h-mark.e i{border-color:#ff9d86;background:#b5432c}
 #mp-net{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 112px);transform:translateX(-50%);z-index:60;background:var(--solid);border:1px solid var(--line);color:var(--brass-hot);font-family:var(--f-ui);font-size:14px;letter-spacing:.08em;padding:7px 14px;white-space:nowrap;display:none}#mp-net.on{display:block}
 #mp-note{color:var(--brass-hot);margin:0 0 10px}.mp-quick[hidden]{display:none!important}.mp-quick{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:12px 0 10px;font-family:var(--f-ui);font-size:13px;letter-spacing:.12em;color:var(--dim)}
-body:has(#mp-board.on) #intro{opacity:0}body.touch:has(#mp-board.on) #touch .tb:not(#t-board):not(#t-pause){opacity:.15}body.touch:has(#mp-board.on) #t-board{border-color:var(--brass);color:var(--brass)}      /* (the button that shuts the table again stays in sight) */
+body:has(#mp-board.on) #intro,body:not(.touch):has(#mp-board.on) #h-hint{opacity:0}body.touch:has(#mp-board.on) #touch .tb:not(#t-board):not(#t-pause){opacity:.15}body.touch:has(#mp-board.on) #t-board{border-color:var(--brass);color:var(--brass)}      /* (the button that shuts the table again stays in sight) */
 @media (max-width:560px){.mp-teams{grid-template-columns:1fr}#mp-lobby .card>h2:has(~ #mp-room:not([hidden]))+p,#mp-lobby .mp-r.open~.mp-r.open{display:none}#mp-lobby .mp-r.open[data-n]::after{content:attr(data-n);margin-left:6px}
 body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;top:calc(var(--gt) + 28px);font-size:20px;text-align:left}
 #mp-score,body.touch #mp-score{font-size:20px;gap:7px}#mp-feed,body.touch #mp-feed{right:var(--gr);top:calc(var(--gt) + 162px)}body.touch.mp #h-hint{top:calc(var(--gt) + 214px);left:var(--gl);transform:none;width:calc(100vw - 92px)}#mp-feed div{font-size:13px}#mp-feed div:nth-last-child(n+3){display:none}
@@ -753,6 +779,13 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
 @media (max-height:860px),(max-width:599px){#mp-room .t-btns{box-shadow:0 24px 0 #0b0d0f}}
 @media (max-height:460px){#mp-room .t-btns{bottom:-10px;margin:4px -4px -10px;padding:4px 4px 8px}#mp-lobby #mp-room .t-btns .btn{min-height:34px;padding:0 9px}}
 @media (max-height:299px),(max-width:329px){#mp-room .t-btns{position:static;box-shadow:none}}
+/* fingers (24 December 2026): the room's choices were 28 to 34 px high. And what goes under the row of buttons fades instead of being cut through */
+body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-code .btn{min-height:40px}body.touch #mp-lobby #mp-room .t-btns .btn{min-height:44px}
+@media (max-height:460px){body.touch #mp-lobby #mp-room .mp-size .btn,body.touch #mp-lobby #mp-room .mp-code .btn{min-height:40px}body.touch #mp-lobby #mp-room .t-btns .btn{min-height:40px}body.touch #mp-lobby #mp-room .mp-size{margin-bottom:4px}
+  body.touch #mp-lobby .card h2:has(~ #mp-room:not([hidden])){display:none}body.touch #mp-lobby #mp-room .mp-gun{top:0;margin:0}body.touch #mp-lobby #mp-room .mp-code{margin:0 0 4px}body.touch #mp-lobby #mp-room .mp-code .btn{letter-spacing:.02em;padding:0 10px}      /* (the room's own number stands where the game's name was: a row more for who is in it) */
+  body.touch #mp-lobby #mp-room .t-btns{flex-wrap:nowrap;gap:4px}body.touch #mp-lobby #mp-room .t-btns .btn{flex:0 1 auto;font-size:11.5px;letter-spacing:0;padding:0 8px}}
+@media (max-height:460px) and (max-width:700px){body.touch #mp-lobby #mp-room .mp-code{gap:8px}body.touch #mp-lobby #mp-room .mp-code>*{letter-spacing:0}body.touch #mp-lobby #mp-room .mp-code .btn{padding:0 7px;font-size:11.5px}body.touch #mp-lobby #mp-room .mp-code b{font-size:22px}}
+@media (max-height:860px) and (min-height:300px) and (min-width:330px){#mp-room .t-btns::before{content:'';position:absolute;left:0;right:0;bottom:100%;height:20px;background:linear-gradient(rgba(11,13,15,0),#0b0d0f);pointer-events:none}}
 @media (max-width:480px){#mp-bots span,#mp-room .mp-size:has(#mp-sz1) span{flex-basis:100%}#mp-bots .btn,#mp-room .mp-size:has(#mp-sz1) .btn{flex:1 1 auto;padding:0 6px}}
 /* the tables: a name is shown whole, and the words of the rank give way first */
 @media (min-width:800px){#mp-over .card{width:min(780px,100%)}#mp-board{width:min(760px,86vw)}}
@@ -813,6 +846,8 @@ body.mp .h-clock,body.touch.mp .h-clock{left:calc(var(--gl) + 196px);right:auto;
     addEventListener('pagehide', () => { Net.gone = true; try { if (Net.refs) Net.refs.me.remove(); } catch (e) {} }); addEventListener('pageshow', () => { if (Net.gone) { Net.gone = false; Net.back(); } });
     if (window.BackRoomLang && BackRoomLang.apply) { BackRoomLang.apply($('mp-lobby')); BackRoomLang.apply($('mp-over')); }
   }
+  /* the language was changed: what this file wrote itself is written again */
+  MP.relang = () => { MP.lk = ''; $('mp-safe').textContent = T('Protected'); $('mp-map').textContent = T('Change to: {m}', { m: T(MAPS[other].name) }); if (lkB) lkB.forEach((b) => { b.textContent = T('Locker'); }); if (MP.state !== 'match') lobby(); };
   /* the Locker's button, before Settings, on both faces of the lobby (locker.js calls this when it is allowed, and when it no longer is) */
   let lkB = null; MP.lockerBtn = (may, fn) => { if (!lkB && may) lkB = ['mp-set1', 'mp-set2'].map((id, i) => { const b = el('button', 'btn', T('Locker')); b.id = 'mp-lk' + (i + 1); b.setAttribute('data-noi18n', ''); b.addEventListener('click', fn); $(id).before(b); return b; }); if (lkB) lkB.forEach((b) => { b.hidden = !may; }); };
   // for the tests

@@ -45,3 +45,463 @@ spice drops
 nonpareils
 pirouettes
 sliced almonds
+
+[add]
+# ---- sprinkles, sugars and icings
+Jimmies
+Dragées|dragees|silver dragees
+Sugar pearls
+Confetti sprinkles
+Sugar crystals
+Rainbow sprinkles
+Chocolate sprinkles|chocolate jimmies
+Christmas sprinkles
+Snowflake sprinkles
+Star sprinkles
+Heart sprinkles
+Sugar snowflakes
+Sugar holly
+Sugar flowers
+Candy eyes|candy eyeballs
+Edible gold leaf|gold leaf
+Edible silver leaf
+Edible paint
+Luster dust
+Edible markers|food markers
+Wafer paper
+Edible paper
+Gelatin sheets
+Isomalt
+Colored sugar
+Coarse sugar
+Pearl sugar
+Sugar cubes
+Snow sugar
+Decorating gel|gel icing
+Writing icing
+Cookie icing
+Glaze
+Frosting
+Cream cheese frosting
+Ganache
+Melted chocolate
+Candy coating
+Almond bark
+Caramel sauce
+Corn syrup
+Honey
+Molasses
+Golden syrup
+Maple syrup
+Meringue
+Meringue kisses
+Meringue powder
+Modeling chocolate
+Gum paste
+Rolled fondant
+Sugar paste
+Pastillage
+Candy clay
+Melted lollipops
+Melted Jolly Ranchers
+Crushed hard candy
+Butterscotch discs
+Sugar glass
+# ---- candy
+Mini candy canes
+Candy sticks
+Mini M&Ms|m and m minis
+Peanut M&Ms
+Chocolate coins|gold coins
+Mini chocolate bars
+Fun size candy bars
+Chocolate eggs
+Chocolate truffles
+Chocolate stars
+Chocolate snowmen
+Chocolate wafers
+Chocolate covered almonds
+Chocolate covered raisins
+Chocolate covered coffee beans
+Chocolate covered cherries
+Chocolate fingers
+Cadbury Fingers
+Flake
+Twirl
+Maltesers
+Milkybar
+Matchmakers
+Mikado
+Pocky
+Pepero
+Yan Yan
+Hello Panda
+Smarties UK|uk smarties
+Buttons
+Jelly babies
+Jelly tots
+Wine gums
+Dolly mixtures
+Licorice allsorts|liquorice allsorts
+Fizzy cola bottles|cola bottles
+Haribo Starmix
+Jelly sweets
+Jelly Belly
+Gummy rings
+Gummy snowmen
+Gummy Santas
+Gummy Christmas trees
+Gummy dinosaurs
+Gummy sharks
+Gummy frogs
+Gummy stars
+Gummy hearts
+Fruit snacks
+Gushers
+Fruit leather
+Sour strips
+Rainbow belts
+Licorice laces|licorice strings
+Licorice wheels
+Red vines
+Shoestring licorice
+Pull n peel twizzlers
+Cherry sours
+Lemon drops
+Root beer barrels
+Cinnamon candy
+Cinnamon imperials
+Peppermint swirls
+Peppermint bark
+Candy cane pieces
+Christmas tree candy
+Holiday M&Ms
+Wrapped candies
+Toffee
+Brittle|peanut brittle
+English toffee
+Caramel chews
+Taffy
+Tootsie Roll midgees
+Mini Tootsie Rolls
+Mini Reese's
+Reese's Trees
+Kisses
+Candy rocks
+Gem candy|candy gems
+Sugar gems
+Sweet tarts ropes
+Candy dots|dot candy
+Spice drop trees
+Jelly candies
+Turkish delight
+Nougat
+Divinity
+Mint leaves|spearmint leaves
+Orange slices
+Lemon slices
+Fruit jellies
+Pate de fruit|pâte de fruits
+Marshmallow twists
+Marshmallow snowmen
+Marshmallow stars
+Large marshmallows
+Peppermint marshmallows
+Circus peanuts
+Candy necklace beads
+Pez
+Tic Tacs
+Mentos
+Altoids
+Certs
+Breath mints
+Wint-O-Green
+Gum sticks
+Bubble gum balls
+Gumdrop trees
+Cotton candy clouds
+# ---- cookies, crackers and cereal
+Pepperidge Farm Milano|milano cookies
+Pirouline
+Chips Ahoy
+Fig Newtons
+Shortbread
+Biscotti
+Fudge stripes
+Lorna Doone
+Mini Oreos
+Oreo Thins
+Golden Oreos
+Wafer rolls
+Sugar wafers
+Ladyfingers
+Gingersnaps
+Speculoos
+Pepparkakor
+Graham cracker squares
+Saltines
+Ritz crackers
+Club crackers
+Wheat Thins
+Triscuits
+Pretzel sticks
+Pretzel nuggets
+Mini pretzels
+Goldfish
+Cheez-Its|cheez its
+Breadsticks
+Waffle cookies
+Stroopwafels
+Ice cream wafers
+Sugar cones
+Waffle bowls
+Cocoa Puffs
+Kix
+Trix
+Apple Jacks
+Corn Pops
+Honeycomb cereal
+Cocoa Pebbles
+Chex Mix
+Crispix
+Corn flakes
+Frosted Flakes
+Life cereal
+Alpha-Bits|alpha bits
+Cap'n Crunch Berries|crunch berries
+Mini Wheats
+Mini Shredded Wheat
+Weetabix
+Bran flakes
+Cocoa Krispies
+Puffed rice
+Granola bars
+Rice cakes
+Mini rice cakes
+Pretzel crisps
+# ---- nuts, fruit and spices
+Pecans
+Hazelnuts
+Cashews
+Macadamia nuts
+Pine nuts
+Slivered almonds
+Whole almonds
+Candied pecans
+Candied walnuts
+Coconut flakes
+Shredded coconut
+Toasted coconut
+Dried apricots
+Dried mango
+Dates
+Dried figs
+Candied orange peel
+Candied cherries|glace cherries
+Candied ginger
+Candied fruit
+Citron
+Angelica
+Dried banana chips
+Dried apple rings
+Dried pineapple
+Freeze dried strawberries
+Freeze dried raspberries
+Goji berries
+Currants
+Golden raisins
+Craisins
+Cloves
+Bay leaves
+Dried orange slices
+Whole nutmeg
+Cardamom pods
+Coffee beans
+Sesame seeds
+Pumpkin seeds|pepitas
+Chia seeds
+Poppy seeds
+Oats
+Fresh rosemary sprigs|rosemary sprigs
+Thyme
+Mint leaves fresh
+Pomegranate seeds
+Fresh cranberries
+Blueberries
+Raspberries
+Strawberries
+# ---- other decorations
+Cotton balls
+Toothpicks
+Popsicle sticks
+Toy trees
+Mini figurines
+Tealight
+Battery tea light|battery candle
+Fairy lights
+Christmas lights mini
+Mini wreath
+Ribbon
+Doilies
+Cake board
+Cupcake liners
+Paper snowflakes
+Glitter
+Cake toppers
+Plastic snowman
+Tiny Santa
+Toy reindeer
+Toy train
+Dollhouse furniture
+Edible glitter stars
+Snow spray
+Fake snow
+Mini pine cones
+Twigs
+Pine needles
+Moss
+Sugar icicles
+Icicle icing
+Picket fence
+Wreath
+Door knocker
+Snowman
+Gingerbread girl
+Gingerbread family
+Gingerbread dog
+Sugar cookie snowflakes
+Cookie cutter shapes
+Christmas tree cookies
+Star cookies
+Snowflake cookies
+Stars
+Hearts
+Bows
+Holly
+Mistletoe
+Poinsettia
+Snowballs
+Frozen pond
+Ice skating rink
+Fence
+Bushes
+Flowers
+Mini marshmallow snow
+Marshmallow snow
+Sugar cube igloo|sugar cubes igloo
+Wafer shingles
+Cereal shingles
+Necco roof
+Licorice trim
+Pretzel fence
+Pretzel logs
+Candy cane fence
+Chocolate log
+Cinnamon stick logs
+Chocolate bar door
+Graham cracker door
+Gumdrop path
+Jelly bean path
+M&M path
+Rock candy icicles
+Twix logs
+Kit Kat fence
+Tootsie Roll logs
+Laffy Taffy
+Bubble Tape
+Big League Chew
+Dubble Bubble
+Bazooka gum
+Hubba Bubba
+Trident gum
+Juicy Fruit
+Doublemint
+Orbit gum
+Extra gum
+Chewing gum
+Bubblegum
+Gumballs mini
+Sixlets mini
+Milk chocolate chips
+Dark chocolate chips
+Butterscotch chips
+Mint chips
+Cinnamon chips
+Mini chocolate chips
+Chocolate curls
+Chocolate drizzle
+White chocolate drizzle
+Caramel drizzle
+Candy melt drizzle
+Candy wafers
+Chocolate discs
+Chocolate buttons
+Chocolate pretzels
+Yogurt pretzels
+Yogurt raisins
+Yogurt chips
+Carob chips
+Mini peanut butter cups
+Rolo minis
+Hershey's Hugs|hugs
+Hershey's Drops
+Hershey's Nuggets
+Ghirardelli squares
+Lindt balls|lindor truffles
+Quality Street
+Roses chocolates
+Celebrations
+Heroes
+Miniature Heroes
+Terry's Chocolate Orange
+Kinder chocolate
+Kinder eggs
+Ferrero Raffaello
+Mozartkugeln
+Baci
+Bounty
+Mars bar
+Galaxy chocolate
+Dairy Milk
+Wispa
+Double Decker
+Picnic
+Boost
+Lion bar
+Yorkie
+Toffee Crisp
+Caramac
+Fruit Pastilles
+Fruit Gums
+Fruitella
+Chewits
+Opal Fruits
+Refreshers
+Love Hearts
+Parma Violets
+Jelly Beans UK
+Rhubarb and custards
+Pear drops
+Sherbet lemons
+Humbugs
+Mint humbugs
+Rock
+Seaside rock
+Candy floss
+Edinburgh rock
+Barley sugar
+Fruit drops
+Murray Mints
+Polo Fruits
+Skittles Wild Berry
+Skittles Sour
+Starburst minis
+Starburst FaveREDs
+Twizzlers Bites
+Twizzlers Pull n Peel
+Swedish Fish minis
+Sour Patch Kids Extreme
+Trolli
+Trolli Sour Brite Crawlers
+Albanese gummies
+Gummy bears mini

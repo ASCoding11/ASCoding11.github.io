@@ -35,6 +35,7 @@ Raccoon
 Axolotl
 Cow
 --- 30
+Cockapoo
 
 [gem]
 Quokka
@@ -45,3 +46,14 @@ Harp seal
 Sea otter
 Pika
 Sugar glider
+
+[add]
+Cockapoo
+Seal|baby seal
+Fox|fox cub
+Bear|bear cub
+Elephant|baby elephant
+Ladybug|Ladybird
+Goat|baby goat
+Kangaroo|joey
+Deer|bambi

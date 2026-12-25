@@ -116,3 +116,6 @@ glassblower
 upholsterer
 bell ringer
 chocolatier
+
+[drop]
+lumberjack

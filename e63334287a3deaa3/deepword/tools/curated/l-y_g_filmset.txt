@@ -35,6 +35,10 @@ Forks
 Venice
 California
 --- 30
+Shetland
+Barry Island
+Essex
+Chelsea
 
 [gem]
 Casablanca
@@ -44,3 +48,28 @@ Kazakhstan
 Baker Street
 Marseille
 Martha's Vineyard
+
+[add]
+Dorset
+Port Isaac
+Holmfirth
+Barry Island|Barry
+Shetland|Shetland Islands
+Yorkshire Dales
+Whitby
+Essex
+Chelsea
+Chester
+Newcastle upon Tyne|Newcastle
+
+[drop]
+hogwarts
+hogsmeade
+smallville
+land of oz
+central perk
+batcave
+uss enterprise d
+deep space 9
+dc comics
+hanna barbera

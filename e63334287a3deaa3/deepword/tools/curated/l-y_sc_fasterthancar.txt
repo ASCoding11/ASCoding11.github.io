@@ -29,6 +29,8 @@ spaceship
 tornado
 internet
 Quicksilver
+Bullet
+Missile
 
 [gem]
 electricity
@@ -39,3 +41,10 @@ Bloodhound LSR
 radio wave
 Millennium Falcon
 solar wind
+
+[add]
+Bullet
+Missile
+Hypersonic jet|hypersonic plane
+motorcycle|motorbike
+International Space Station|space station

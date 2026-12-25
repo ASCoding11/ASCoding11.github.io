@@ -6,7 +6,7 @@ Groundbreaker (working title; **preview, admin page only**: `window.GB_PREVIEW` 
 "Not available yet" to anyone without the `groundbreaker:preview` flag, which the admin page's "Groundbreaker" card
 sets; localhost always opens; `noindex`, no Back Room card, phone row, typed address, sitemap or What's new entry
 until it opens), a single-player third-person story action game in five chapters (three.js r187 with
-`../autores.js`; no Firebase, no ads). Ines Castellan, 17, gets her grandmother's strength on a bus, learns to fly
+`../autores.js`; no Firebase, no ads). Rafa Castellan, 19, gets his grandmother's strength on a bus, learns to fly
 by crashing, and finds out what the city's best-loved hero has been paying to keep it safe.
 
 **It is an original story:** it was asked for as "like" a well-known superhero show, and only the feel is meant
@@ -15,16 +15,108 @@ style. No gore, swearing or sexual content. Read its `DESIGN.md` (story, powers,
 why) before changing it.
 
 - **Files:** `js/` has one file per system, all on `window.GB`, each with its use written at the top: `core.js` (all
-  the numbers in `GB.TUNING`), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
+  the numbers in `GB.TUNING`), `lead.js` (his body), `stand.js` (how he stands about and squares up), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
   (buildings that break cell by cell), `map.js`, `cam.js`, `ink.js` (the drawing style), `stage.js` and `chapter.js`
   (scenes, tasks and save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js`, and
   `js/levels/c1.js` to `c5.js`, one a chapter. The engine began as Agent 00X's and Stormrig's; the copies are its
   own, so a fix in one doesn't reach the others.
+- **The lead is built in code** (December 2026; `js/lead.js`, `tests/lead.js`): the owner wanted a comic-book hero in
+  the lead, so Rafa took over from Ines. No model file: a few dozen soft shapes, one for each muscle, are melted
+  together and a net is laid over them while the game loads (about half a second), in three levels of detail (fewer
+  triangles on a phone), on the same skeleton as everybody else, so every move fits. The suit, the crack, his face and the
+  T-shirt and jeans he starts in are drawn by the shader from where a point sits on the body at rest. `face1` in `hero.js`
+  drives his eyes, brows and mouth and lights up the crack. Change a shape there, then look with `tests/film.js`.
+- **Little talk** (December 2026): the owner asked for less story. About 200 short lines in all; when one is added,
+  take one out.
+- **Skipping** (December 2026; `S.begin(id)` in `js/stage.js`, `js/recaps.js`, `rush` in `js/main.js`, `tests/skip.js`): in
+  a scene, one press of Space (Use, Skip on a phone) leaves a slide with a title and two lines while the world waits; the
+  next press plays the rest behind it as fast as it will go, so everything a scene sets up still happens. A new
+  scene needs an id and a recap if anything in it matters later. A scene ends where he must act: `S.hold`, `S.play()` and
+  `S.end()` stop a skip. Fire goes on to the next line. A front page can be put away with the same press.
 - **Saved** in localStorage only: `groundbreaker:save` (chapter reached, save point, best times) and
   `groundbreaker:settings`. Both are this browser's; neither is in the account's list yet.
 - **Rules worth keeping:** down is not out (hold to get up, four times a save point on Normal, each a little
   stronger); Marisol never throws a punch; anything a player must land on or stand under is `tough: 9`, so it can't
   be broken (chapter 1's roofs once could, and there was no way on); Ctrl is never a control.
+- **Camera** (December 2026; `js/cam.js`, `tests/camera.js`): it sits behind him, out at the shoulder, and has the last
+  word on where it is every frame: off every wall, nothing between it and him (a lamp post may pass), under a bridge and not
+  on top of it. With a wall at his back there is no room behind him, so it goes to where his head is and he is not drawn
+  (`P.actor.root.visible`; a scene that hides him must use `actor.setVisible`, which the camera respects).
+- **How it handles** (December 2026; `TUNING.hero` in `js/core.js`, `js/hero.js`; `tests/feel.js` has a limit for each):
+  quick to answer, heavy to stop. Full pace in the air in under half a second, cruise in under a second, about 20 m to
+  stop from cruise. Jump, Dodge and Punch pressed while he is still landing or finishing a blow are kept until he can.
+- **How bodies move** (December 2026; `tests/moves.js` has a limit for each, `tests/film.js` makes strips to look at):
+  every blow winds up, lands with the hit, carries on past the mark and comes back to a guard. On the ground they are
+  captured moves taken from MotionKit by `tools/moves/bake.js` (`right`, `left`, `haymaker`, `lunge`, and the landings
+  `absorb` and `absorbRun`); in the air they are poses run by `Poses.strike`, hips and back first and the arm after them.
+  In `MOVES` (`js/chars.js`) `hit` is when the game deals the blow, `go` where the wind-up ends, `step` that the clip has
+  its own stride (nothing may hold the feet), `soft` that walking off ends it early. A move fades under the next one; do
+  not drop it. More than .6 m up the legs are left alone, or they kick at a street far below. Each blow of the Tally
+  has a wind-up of its own (`ACTS` in `js/foe.js`), so it can be told what is coming.
+  The long moves never hold one shape: the dive curls, throws open with both fists cocked behind the head and works
+  the arms and legs all the way down, tipping further over the faster it falls (`act.slamFall`). Anyone knocked away is
+  thrown about by it (`Poses.gust`, `knockB`), then folds up and swings the feet under before opening out (`catch` in
+  `js/hero.js`, `f.catchT` in `js/foe.js`; looks only, control comes back when it always did). In `js/foe.js` `f.flungT`
+  is the game's own countdown to getting up: never use it to time a look, `f.tossT` is for that.
+- **A small jump.** The captured hop barely moves the arms and legs, and the captured running jump holds both arms straight
+  out, so `actor.jumpShape` (`js/hero.js`) is laid over them by how far along the arc he is. From standing: arms thrown up, legs
+  folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
+  stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
+  drawn first and the moves cover them.
+- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
+  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+  change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
+  the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
+  swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
+  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. In a pose,
+  `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
+  The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
+  `tests/moves.js` now checks that each looks different from plain flight and the hover.
+- **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
+  `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
+  (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
+  keeps it there, looks about, and now and then does a habit (a captured clip, for which the top half of the stance makes way). A blow
+  takes the guard to nothing at once and it comes back after; in it he keeps his eyes on the enemy and looks about only when nobody is near; it is off in the air and at a run. Bosses have no `actor.stand`; the Tally have their own way (next line).
+  A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that.
+- **How the Tally hold themselves** (December 2026; `f.way` in `js/foe.js`, `tests/foes.js`, `tests/film.js` strips `foeAir`, `foeGround` and
+  `foeCome`, with `Clerk` or `Big` behind for the other two): each kind has five poses in `js/poses.js`, `<kind>Air`, `Air2`, `Street`, `Street2`
+  and `Fly`. It drifts between the first two (or the street pair) and never repeats, arms and legs on their own time, and leans into `Fly` by how
+  fast it comes at you, on a spring. The collector is upright and patient, the clerk thin and hunched over its sums, the assessor broad with its arms
+  out. A blow winds up from wherever that has got to; when the blow lands is not touched by any of it. Knocked away, they curl up and swing their feet under them. An enemy that starts on the street stays on it, also while it backs away from you; it takes off only to come up after you.
+- `P.place` puts him somewhere without `P.setMode`, so anything a jump switched on must be switched off there too (`S.hop`). Until
+  December 2026 a retry in the middle of a jump left the jump pose on for good.
+- **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
+  looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
+  a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of
+  their wind-up meets their blow and beats it (`meet` in `js/foe.js`). Thrown at a building he goes through it
+  (`knockV`). Somebody already beaten is finished by the next blow, wherever they are: they used to be punched on out
+  of the town. A body hit gives way from the side the blow came from (`HITS`, `AP.flinch`).
+- **He can always be seen**: dust and light between the camera and him, or whoever he is after, is cut away in the
+  shader (`F.clr`, `gapAt` in `js/fx.js`). The biggest blows are drawn in two inks for a frame (`F.ink`): once a second
+  at most, never with flashes off.
+- **A tap of Jump is a jump** even once he can fly: up and down again (`S.hop`). Jump again in the air, a blow or the
+  edge of a roof, and he stays up. It used to leave him hanging 3 m over the street.
+- **Fights are fair** (December 2026): a handful of chalk counts as one blow, somebody who has been thrown is not hit
+  again until half a second after they can move, foes far away come back faster the farther they are, and a foe out of
+  the picture has an arrow. When nobody is near, the nearest one left is marked with its distance (`foes` in `js/hud.js`).
+- **Speed** (December 2026; `tests/speed.js`): every shader is made while a chapter loads. Whatever a chapter makes
+  later (a foe, a sign, a ring) puts a tiny one of its own in `R.early`, or the game freezes for a moment when it first
+  appears (on a computer its shadow has a shader too: that is made with it). The ground, the sea and the sky are drawn last (`renderOrder` 4, 5, 6; the stars in chapter 4 are 7), so only
+  what shows of them is worked out. A foe's plates are cut once a kind and shared (`GB.wear`), and a person, sign or foe
+  that leaves lets go of its textures (`dispose`).
+- **Sharpness on a phone** (December 2026; `dots` in `js/render.js`): Low on a phone draws about 620,000 dots whatever the
+  screen (it was .85 of the page's points, 717 by 331 on its side, and looked it). `../autores.js` takes from that where it
+  is too much. Choosing another Graphics setting opens a fresh page and comes back to the save point (`Menu.keep`).
+- **On a phone** (December 2026; `tests/page.js` checks all of it on the real page): the sound stops while the page is
+  out of sight or a menu holds the game, and is asked for again when you come back and at every touch until it runs
+  (iPhones stop it by themselves for a call: `A.hold` and `back` in `audio.js`). If the phone takes the graphics back
+  the game stops and says so; mostly they are given back and it goes on where it was, else "Carry on" opens a fresh
+  page at the last save point (`N.lost` in `menu.js`; `groundbreaker:back` in sessionStorage, read once). A fault in
+  every step, or in a chapter's own script, brings up a page that leads back to the save point (`N.jammed`). On touch
+  screens `place()` in `hud.js` lays out the words at the top one under the other, clear of the notch, the pause
+  button and the thumbs; a new thing on the display goes in there too, or keeps to `Hud.safe` (the notch's sizes).
+  What the screen calls a button is what the button says (`Touch.says`).
+- **Where** (Tab, d-pad down, a button beside pause): shows the goal again and turns the view to it (`Hud.where`).
 - **Words:** voices are computer-made and in English only; Spanish has subtitles, menus and tips. After changing a
   line in `lines.js`, change `es.js`, run `node tests/es.js`, and make its voice again with `tools/audio/voices.py`.
 - **Tests** (`tests/README.md`): a bot plays each chapter from start to end card. Measured at Medium: up to 142 draw

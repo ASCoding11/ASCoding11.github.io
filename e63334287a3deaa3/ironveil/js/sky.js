@@ -112,7 +112,7 @@
     MO.R.exposure = Q.exp || 1; MO.R.lift = Q.lift || 1;
     K.moonDir.fromArray(Q.sun).normalize(); K.fogColor.fromArray(Q.fog);
     const mat = K.mat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, depthTest: false, fog: false,
-      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      vertexShader: 'varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); gl_Position.z = gl_Position.w; }',      // (as far away as anything can be: see the dome below)
       fragmentShader: FRAG, uniforms: { uMoon: { value: K.moonDir }, uTime: { value: 0 }, uFlash: { value: 0 }, uEnv: { value: 1 },
         uZen: v3(Q.zen), uHor: v3(Q.hor), uCloudA: v3(Q.cloudA), uCloudB: v3(Q.cloudB), uRim: v3(Q.rim), uHalo: v3(Q.halo), uBand: v3(Q.band), uBelow: v3(Q.below),
         uDisc: { value: Q.disc }, uFire: { value: Q.fire }, uCover: { value: Q.cover } } });
@@ -122,7 +122,9 @@
     const pm = new THREE.PMREMGenerator(MO.R.renderer); K.env = pm.fromScene(es, 0, 1, 900).texture; pm.dispose();
     S.environment = K.env; S.environmentIntensity = Q.env;
     mat.uniforms.uEnv.value = 0;
-    K.dome = new THREE.Mesh(geo, mat); K.dome.renderOrder = -10; K.dome.frustumCulled = false; S.add(K.dome);
+    // drawn after every solid thing, only where none of them is (December 2026: it was drawn first, over the whole screen, and
+    // then most of it was painted over; with the ground after the walls, that worked out 2.1 pixels for each one you saw, now 1.3)
+    mat.depthTest = true; K.dome = new THREE.Mesh(geo, mat); K.dome.renderOrder = 0.9; K.dome.frustumCulled = false; S.add(K.dome);
     // the puddles' reflection camera (ground.js) sees no farther than 260 m and the dome is 400 m out, so until December 2026
     // puddles and the river reflected black where the sky should be (pitch-black holes at dawn). For that pass the dome is
     // half the size and centred on the reflection camera; its colour depends only on direction, so the sky looks the same.

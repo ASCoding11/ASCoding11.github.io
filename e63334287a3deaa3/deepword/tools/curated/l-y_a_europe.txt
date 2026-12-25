@@ -45,3 +45,421 @@ Iberian lynx
 Wolverine
 Mouflon
 Olm
+
+[add]
+Red squirrel
+Grey squirrel|gray squirrel
+Red deer
+Sika deer
+Muntjac|reeves's muntjac
+Chinese water deer
+Elk
+Brown hare
+Field vole
+Bank vole
+Common vole
+Yellow-necked mouse|yellow necked mouse
+House mouse
+Brown rat
+Black rat
+Coypu|nutria
+Muskrat
+American mink
+Raccoon
+Chaffinch
+Greenfinch
+Linnet
+Yellowhammer
+Dunnock
+Song thrush
+Mistle thrush
+Fieldfare
+Redwing
+House martin
+Sand martin
+Wood pigeon|woodpigeon
+Stock dove
+Rock dove
+Grey heron
+Little egret
+Great egret
+Cormorant
+Gannet
+Fulmar
+Kittiwake
+Black-headed gull|black headed gull
+Lesser black-backed gull
+Great black-backed gull
+Common tern
+Arctic tern
+Sandwich tern
+Guillemot
+Razorbill
+Black guillemot
+Eider
+Mallard
+Pintail
+Shoveler
+Gadwall
+Pochard
+Tufted duck
+Goldeneye
+Goosander
+Red-breasted merganser
+Smew
+Mute swan
+Whooper swan
+Bewick's swan|bewicks swan
+Greylag goose
+Pink-footed goose
+Barnacle goose
+Brent goose
+White-fronted goose
+Canada goose
+Egyptian goose
+Moorhen
+Lapwing
+Ringed plover
+Dunlin
+Redshank
+Greenshank
+Snipe
+Avocet
+Black-tailed godwit
+Bar-tailed godwit
+Red knot
+Sanderling
+Turnstone
+Ruff
+Little grebe
+Great crested grebe
+Black-necked grebe
+Red-throated diver
+Black-throated diver
+Osprey
+Marsh harrier
+Hen harrier
+Merlin
+Red-footed falcon
+Lesser kestrel
+Saker falcon
+Gyrfalcon
+Short-eared owl
+Long-eared owl
+Ural owl
+Great grey owl
+Tengmalm's owl|tengmalms owl
+Black grouse
+Red grouse
+Ptarmigan
+Hazel grouse
+Grey partridge
+Red-legged partridge
+Great bustard
+Little bustard
+Corncrake
+Spotted crake
+Purple heron
+Night heron
+Squacco heron
+Glossy ibis
+Greater flamingo
+Dalmatian pelican
+Great white pelican
+Black woodpecker
+Great spotted woodpecker
+Lesser spotted woodpecker
+Middle spotted woodpecker
+Long-tailed tit
+Coal tit
+Marsh tit
+Willow tit
+Crested tit
+Bearded reedling
+Penduline tit
+Goldcrest
+Firecrest
+Chiffchaff
+Willow warbler
+Garden warbler
+Whitethroat
+Sedge warbler
+Wood warbler
+Dartford warbler
+Spotted flycatcher
+Redstart
+Black redstart
+Wheatear
+Whinchat
+Bluethroat
+Waxwing
+Grey wagtail
+White wagtail|pied wagtail
+Yellow wagtail
+Meadow pipit
+Tree pipit
+Woodlark
+Crested lark
+Shore lark
+Snow bunting
+Reed bunting
+Corn bunting
+Cirl bunting
+Ortolan bunting
+Brambling
+Redpoll
+Crossbill
+Hawfinch
+Twite
+House sparrow
+Red-backed shrike
+Great grey shrike
+Nutcracker
+Chough
+Hooded crow
+Carrion crow
+Rosy starling|rose coloured starling
+Pallid swift
+Collared flycatcher
+Egyptian vulture
+Black kite
+Short-toed eagle
+Booted eagle
+Bonelli's eagle|bonellis eagle
+Lesser spotted eagle
+Wasp
+Red admiral
+Peacock butterfly
+Small tortoiseshell
+Painted lady
+Brimstone
+Orange tip
+Large white|cabbage white
+Small white
+Common blue
+Holly blue
+Comma butterfly
+Speckled wood
+Meadow brown
+Ringlet
+Gatekeeper
+Marbled white
+Purple emperor
+White admiral
+Camberwell beauty
+Scarce swallowtail
+Apollo butterfly
+Clouded yellow
+Hummingbird hawk-moth|hummingbird hawk moth
+Death's-head hawkmoth|deaths head hawkmoth
+Elephant hawk-moth|elephant hawk moth
+Emperor moth
+Garden tiger moth
+Cinnabar moth
+Burnet moth
+Dragonfly
+Damselfly
+Emperor dragonfly
+Banded demoiselle
+Beautiful demoiselle
+Grasshopper
+House cricket
+Cockchafer|maybug
+Dor beetle
+Devil's coach horse|devils coach horse
+Glow-worm|glow worm
+Firefly
+Ground beetle
+Rose chafer
+Longhorn beetle
+Colorado beetle|colorado potato beetle
+Seven-spot ladybird|seven spot ladybird
+Harlequin ladybird
+Dung beetle
+Woodlouse
+Millipede
+Centipede
+Earthworm
+House spider
+Wolf spider
+Crab spider
+Money spider
+Harvestman
+Tick
+Mosquito
+Housefly
+Horsefly
+Crane fly|daddy longlegs
+Hoverfly
+Bluebottle
+Mayfly
+Caddisfly
+Stonefly
+Water boatman
+Pond skater
+Great diving beetle
+Whirligig beetle
+European scorpion
+Apulian tarantula
+Brown trout
+Rainbow trout
+Arctic char
+Atlantic salmon
+Zander
+Roach
+Rudd
+Bream
+Tench
+Barbel
+Gudgeon
+Stickleback
+Stone loach
+Burbot
+Wels catfish
+Sterlet
+Vendace
+Cod
+Haddock
+Saithe
+Ling
+Herring
+Sardine
+Bluefin tuna
+Swordfish
+Gilthead bream
+Red mullet
+John Dory
+Monkfish
+Turbot
+Brill
+Halibut
+Sole
+Dab
+Lemon sole
+Thornback ray
+Basking shark
+Porbeagle
+Blue shark
+Spurdog
+Lesser spotted dogfish
+Ballan wrasse
+Weever fish|weever
+Gurnard
+Sea scorpion
+Lumpsucker
+Garfish
+Sand eel
+Bottlenose dolphin
+Common dolphin
+Harbour porpoise|harbor porpoise
+Orca|killer whale
+Pilot whale
+Sperm whale
+Fin whale
+Minke whale
+Humpback whale
+Blue whale
+Northern bottlenose whale
+Narwhal
+Walrus
+Bearded seal
+Harp seal
+Hooded seal
+Sand lizard
+Viviparous lizard|common lizard
+Ocellated lizard
+Smooth snake
+Aesculapian snake
+Dice snake
+Asp viper
+Nose-horned viper|nose horned viper
+Meadow viper
+Montpellier snake
+Ladder snake
+Hermann's tortoise|hermanns tortoise
+Spur-thighed tortoise
+Marginated tortoise
+Loggerhead turtle
+Leatherback turtle
+Green turtle
+Moorish gecko
+Turkish gecko
+European glass lizard
+Smooth newt
+Great crested newt
+Palmate newt
+Marbled newt
+Natterjack toad
+Midwife toad
+Yellow-bellied toad
+Agile frog
+Moor frog
+Pool frog
+Edible frog
+Spectacled salamander
+Golden-striped salamander
+Roman snail
+Banded snail
+Cuttlefish
+Scallop
+Mussel
+Oyster
+Cockle
+Whelk
+Periwinkle
+Limpet
+Razor clam
+Noble crayfish
+Signal crayfish
+Langoustine|norway lobster
+Brown crab
+Spider crab
+Velvet crab
+Hermit crab
+Prawn
+Shrimp
+Krill
+Barnacle
+Jellyfish
+Moon jellyfish
+Lion's mane jellyfish
+Compass jellyfish
+Sea anemone
+Beadlet anemone
+Starfish
+Brittle star
+Sea urchin
+Sea cucumber
+Sponge
+Red coral
+Ferret
+Sable
+Stone marten|beech marten
+Caucasian tur
+Przewalski's horse|przewalskis horse
+Konik
+Camargue horse
+Exmoor pony
+Shetland pony
+Highland cattle
+Hazel dormouse
+Forest dormouse
+Striped field mouse
+Norway lemming
+Wood lemming
+Siberian chipmunk
+Bobak marmot
+Russian desman
+White-toothed shrew
+Etruscan shrew
+Pipistrelle
+Noctule
+Daubenton's bat
+Brown long-eared bat
+Greater horseshoe bat
+Lesser horseshoe bat
+Serotine
+Barbastelle
+Natterer's bat
+Greater mouse-eared bat
+Egyptian mongoose

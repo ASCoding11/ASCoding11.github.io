@@ -384,29 +384,38 @@
     });
     return { its: its, cuts: cuts };
   }
-  function evenGrid(grid) {
-    var C = evMax(grid); if (!C) return;
+  // What a grid needs (nothing on the page changes): evenAll asks every grid first and changes them all after, because
+  // one grid at a time made the browser work the page's styles out again for each (a quarter of a second on a slow phone).
+  function evenPlan(grid, C) {
+    if (!C) return null;
     var p = evParts(grid);
-    if (!p.its.length) return;   // nothing showing (a search hid it all): nothing to even
-    var r = evPlan(p.its.map(evWish), C, p.cuts), c = String(r.c);
+    if (!p.its.length) return null;   // nothing showing (a search hid it all): nothing to even
+    return { grid: grid, its: p.its, r: evPlan(p.its.map(evWish), C, p.cuts) };
+  }
+  function evenApply(o) {
+    var grid = o.grid, r = o.r, c = String(r.c);
     if (!grid.hasAttribute('data-ev')) grid.setAttribute('data-ev', '');
     if (grid.style.getPropertyValue('--ev-cols') !== c) grid.style.setProperty('--ev-cols', c);
-    p.its.forEach(function (e, i) {
+    o.its.forEach(function (e, i) {
       if (r.wide[i]) { if (!e.hasAttribute('data-ev-w')) e.setAttribute('data-ev-w', ''); }
       else if (e.hasAttribute('data-ev-w')) e.removeAttribute('data-ev-w');
     });
   }
-  var evSig = '', evObs = null;
-  function evSignature() {
+  var evSig = '', evObs = null, evRaf = 0;
+  // Once, just before the next picture is drawn, however many cards or panels arrive before then.
+  function evSoon() { if (!evRaf) evRaf = requestAnimationFrame(function () { evRaf = 0; evenAll(); }); }
+  function evSignature(maxes) {   // maxes: each grid's evMax, when it's already known
     var narrow = false; try { narrow = matchMedia('(max-width:560px)').matches; } catch (x) {}
-    return (narrow ? 'n' : 'w') + evGrids().map(evMax).join(',');
+    return (narrow ? 'n' : 'w') + (maxes || evGrids().map(evMax)).join(',');
   }
   function evenAll() {
-    evGrids().forEach(evenGrid);
-    evSig = evSignature();
+    if (evRaf) { cancelAnimationFrame(evRaf); evRaf = 0; }   // this does the waiting one's work
+    var gs = evGrids(), maxes = gs.map(evMax);
+    evSig = evSignature(maxes);
+    gs.map(function (g, i) { return evenPlan(g, maxes[i]); }).forEach(function (o) { if (o) evenApply(o); });
   }
   // Even again when a card is shown or hidden (the search), its size wish changes, or cards come and go. Only class
-  // changes and added or removed children are watched; evenGrid writes attributes and styles, never classes.
+  // changes and added or removed children are watched; evenApply writes attributes and styles, never classes.
   // A copy of a tab marked .gs-peek comes and goes and isn't part of the layout. (tabs.js now puts its swipe copy,
   // .gs-ghost, on <body>, outside everything watched here, so this is only a safety net.)
   function isPeek(n) { return n.nodeType === 1 && n.classList.contains('gs-peek'); }
@@ -422,7 +431,7 @@
       ms = ms.filter(function (m) { return !peekOnly(m); });
       for (var i = 0; i < ms.length; i++) {
         var t = ms[i].target, g = ms[i].type === 'childList' ? t : t.parentNode;
-        if (g && g.nodeType === 1 && (g.matches('.gc-grid, .pz-grid, .grid') || (ms[i].type === 'childList' && g.querySelector && g.querySelector('.gc-grid, .pz-grid, .grid')))) { evenAll(); return; }
+        if (g && g.nodeType === 1 && (g.matches('.gc-grid, .pz-grid, .grid') || (ms[i].type === 'childList' && g.querySelector && g.querySelector('.gc-grid, .pz-grid, .grid')))) { evSoon(); return; }
       }
     });
     evObs.observe(r, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
@@ -435,9 +444,13 @@
       s.cards.forEach(function (c) { var w = map[c.key] || ''; if (w || phone || c.e.hasAttribute('data-lay-sz')) setSize(c.e, w); });
     });
     sizeOn = any;
-    sizeSig = layoutSig();
+    if (any || editing) sizeSig = layoutSig();   // only read while there are sizes, or the editor is open (it sets its own)
     evenAll();
   }
+  // The same, once, just before the next picture is drawn: reading the page's styles the moment each panel arrives made
+  // the browser work them out again for every panel (five times while the page opens, 0.4 s on a slow phone).
+  var sizesRaf = 0;
+  function sizesSoon() { if (!sizesRaf) sizesRaf = requestAnimationFrame(function () { sizesRaf = 0; applySizes(readSize()); }); }
   // Only when a grid's number of columns (or the phone/computer card rules) changes: a phone's address bar
   // showing and hiding fires resize all the time.
   function layoutSig() {
@@ -626,7 +639,7 @@
     arrange(wrap, seq, lists);
   }
 
-  function sync() {
+  function sync(soon) {   // soon: the order now, the card sizes and even rows with the next picture
     if (!games && !lists) return;
     var saved = readSaved();
     if (saved || on) {
@@ -634,10 +647,10 @@
       apply(resolve(saved, presentIds(b)));
       if (editing) refreshEditor(b);
     }
-    applySizes(readSize());
+    if (soon) sizesSoon(); else applySizes(readSize());
   }
   function observe() {
-    if (!obs) obs = new MutationObserver(function (ms) { if (!ms.every(peekOnly)) sync(); });
+    if (!obs) obs = new MutationObserver(function (ms) { if (!ms.every(peekOnly)) sync(true); });
     obs.observe(wrap, { childList: true });
     obs.observe(phone ? lists : games, { childList: true });
   }
@@ -1025,7 +1038,7 @@
   function withTabs(fn) {
     if (window.BRTabs) { fn(); return; }
     // the home page's reveal() loads this file without tabs.js: fetch it from this file's own folder
-    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261217c';
+    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261225a';
     s.onload = function () { if (window.BRTabs) fn(); };
     doc.head.appendChild(s);
   }

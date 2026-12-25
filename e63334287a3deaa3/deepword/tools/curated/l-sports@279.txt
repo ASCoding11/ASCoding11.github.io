@@ -55,6 +55,8 @@ beach soccer
 gaga ball
 wallball
 stickball
+paintball
+Beer pong
 
 [lure]
 sepak takraw
@@ -65,8 +67,6 @@ spikeball
 teqball
 bossaball
 goalball
-
-[deep]
 
 [gem]
 korfball
@@ -135,7 +135,6 @@ wallball
 gaelic handball
 american handball
 fives
-rackets
 real tennis
 soft tennis
 beach tennis
@@ -207,10 +206,9 @@ Knur and Spell
 Trap Ball
 Town Ball
 Vintage Base Ball
-Brannbal
+Brännboll
 Baseball5
 Fastpitch Softball
-Slowpitch Softball
 Over the Line
 Corkball
 Cricket Sixes
@@ -232,9 +230,7 @@ Cuju
 Kemari
 Marn Grook
 International Rules Football
-Irish Road Bowling
 Jeu de Paume
-Court Tennis
 Lawn Tennis
 Hardball Squash
 Eton Fives
@@ -249,7 +245,6 @@ Snow Polo
 Yak Polo
 Segway Polo
 Camel Polo
-Cycle Polo
 Hardcourt Bike Polo
 Grass Volleyball
 Park Volleyball
@@ -280,7 +275,6 @@ SUP polo
 Cowboy polo
 Treibball
 Roller basketball
-Rink bandy
 Ice cricket
 Snow soccer
 Seven a side football
@@ -462,7 +456,6 @@ Tamboreu
 five a side football
 squash 57
 tenpin bowling
-kegeln
 Women's football
 Robot soccer
 Powerchair hockey
@@ -535,5 +528,52 @@ Boule de fort
 Boule bretonne
 Krulbol
 Cnapan
+hardcourt tennis
+jai alai
+womens cricket
+artistic billiards
+straight pool
+golf putting
+double ball
+sectorball
+footbag net
+freestyle footbag
+dek hockey
+rinkball
+flyball
+unicycle hockey
+basket ball
+base ball
+gridiron
+ruggers
+soft ball
+lacross
+ping pong
+team handball
+net ball
+pickle ball
+racketball
+squash rackets
+dodge ball
+kick ball
+aussie rules
+unihockey
+bocce ball
+roundnet
+gaelic
+hurley
+sepak
+corfball
+crocket
+padel tennis
+paddle
+paintball
+Beer pong
+Knockout basketball
+Carpetball
+rhythmic gymnastics
+Catch
+Juggling
 
 [drop]
+rackets

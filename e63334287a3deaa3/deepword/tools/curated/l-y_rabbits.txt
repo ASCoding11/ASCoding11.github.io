@@ -30,6 +30,27 @@ Mini Lop
 Lola Bunny
 Lionhead
 Snowball
+Peter Cottontail
+Rabbit (Winnie the Pooh)
+Rex rabbit
+Nesquik Bunny
+--- 30
+Buster Baxter
+Ruby
+Max
+Vorpal Bunny
+Mini Rex
+French Lop
+English Lop
+Wild rabbit
+Domestic rabbit
+Jackalope
+Chocolate bunny
+Flopsy
+Bunnicula
+Big Chungus
+Cadbury Bunny
+Br'er Rabbit
 
 [gem]
 Velveteen Lop
@@ -40,3 +61,276 @@ Lagomorph
 Checkered Giant
 English Spot
 Pygmy rabbit
+
+[add]
+Netherland Dwarf
+Holland Lop
+American Chinchilla
+Standard Chinchilla
+Champagne d'Argent|champagne dargent
+Creme d'Argent|creme dargent
+English Angora
+Giant Angora
+Satin Angora
+German Angora
+Chinese Angora
+Thrianta
+Mini Satin
+Dwarf Papillon
+Sussex rabbit|sussex
+Astrex
+Opossum Rex
+Velveteen Rex
+Lynx Rex
+Castor Rex
+Ermine Rex
+Dwarf Rex|rex dwarf
+Lionhead Lop|lion lop
+Mini Plush Lop
+Dwarf Lop
+Teddy Lop|teddywidder
+Zwergwidder
+Mini Cashmere Lop
+Chinchilla Giganta
+Deilenaar
+Sable Marten
+Smoke Pearl
+Squirrel rabbit
+Argente Bleu
+Argente Brun
+Argente Creme
+Argente Noir
+Separator rabbit
+Pointed Beveren
+Lynx rabbit
+Hermelin|ermine rabbit|polish hermelin
+Blauer Wiener|blue vienna
+Large Silver|grosssilber
+Kleinsilber|small silver
+Japanese White rabbit|japanese white
+Japanese Harlequin
+Pannon White
+Hyplus
+Zika rabbit
+Giant Papillon
+English Butterfly
+Magpie rabbit
+Blanc de Vendee
+Normand rabbit
+Nuttall's cottontail|nuttalls cottontail
+Andean tapeti
+Central American tapeti
+Santa Marta tapeti
+Irish hare
+Harvey
+General Woundwort
+Blackberry
+Dandelion
+Pipkin
+Silver
+Holly
+Bluebell
+Cowslip
+El-ahrairah|el ahrairah
+Black Rabbit of Inle
+Strawberry
+Hyzenthlay
+Clover
+Blackavar
+Campion
+Vervain
+Chervil
+Cotton-tail|cottontail rabbit peter
+Mrs Rabbit
+Old Mr Bouncer
+Crusader Rabbit
+Ricochet Rabbit
+The Hare|hare and the tortoise
+Rabbids|raving rabbids
+Bun-Bun|bun bun
+Frank|frank the rabbit|frank from donnie darko
+Cadbury Bunny|caramel bunny
+Buneary
+Lopunny
+Scorbunny
+Raboot
+Cinderace
+Lopmon
+Dotty
+Coco
+Gaston
+Genji
+Hopkins
+Bonbon
+Chrissy
+Francine
+Tiffany
+Doc
+Mira
+Pippy
+Claude
+Carmen
+Cole
+O'Hare|ohare
+Toby
+Hutch
+Were-Rabbit|were rabbit
+Big Nutbrown Hare
+Little Nutbrown Hare|guess how much i love you hare
+The Runaway Bunny|runaway bunny
+Goodnight Moon bunny
+Pat the Bunny
+Jade Rabbit|yutu
+Wenenut
+Nanabozho|manabozho|great hare
+Kalulu
+Zomo
+Sungura
+Jackalope
+Wolpertinger
+Skvader
+Al-mi'raj|almiraj
+Darius
+Ralph
+Oolong
+Bini the Bunny|bini
+Jazz Jackrabbit
+Minecraft rabbit
+Bunnykins
+Melanie
+Hare from Nu, Pogodi|zayats|nu pogodi hare
+Lepus
+Oryctolagus
+Sylvilagus
+Brachylagus
+Pentalagus
+Nesolagus
+Bunolagus
+Caprolagus
+Poelagus
+Pronolagus
+Romerolagus
+Leporid
+Leporidae
+Jill hare
+Coney|cony
+Chocolate bunny
+Lindt Gold Bunny|gold bunny
+Jellycat bunny|bashful bunny
+Sylvanian rabbit|sylvanian families rabbit
+Chocolate Rabbit family
+Calico Critters rabbit
+Okunoshima rabbits|rabbit island
+Lop-eared rabbit|lop eared
+Meat rabbit
+Show rabbit
+House rabbit
+Laboratory rabbit|lab rabbit
+Feral rabbit
+Grampy Rabbit
+Mummy Rabbit
+Rosie and Robbie Rabbit
+Gabi
+Bunnie
+Snake
+Giza White
+Soviet Chinchilla
+Soviet Marder
+Poltava Silver
+Grey Giant|seryi velikan
+White Giant|belyi velikan
+Spanish Giant|gigante de espana
+Leprino di Viterbo
+Moravian Blue
+Czech Albino|cesky albin
+Hungarian Giant|magyar orias
+Mellerud rabbit
+Swedish Fur rabbit|palskanin
+Kabyle rabbit
+Lower Keys marsh rabbit
+Riparian brush rabbit
+Columbia Basin pygmy rabbit
+Cuddles
+Toy Bonnie
+Withered Bonnie
+Glitchtrap
+Vanny
+Spring Bonnie
+Shadow Bonnie
+Bing|bing bunny
+Charlie|charlie from bing
+E.B.|eb from hop|hop
+Bunnymund|e aster bunnymund
+Bunny from Toy Story 4|ducky and bunny
+Ringo|ringo touhou
+Marron Cream
+Usamaru
+Usagyuuun
+Molang
+Mashimaro
+Tu'er Shen|rabbit god
+The Rabbit Listened
+Rabbit from Fantastic Mr Fox
+Captain Holly
+Siberian rabbit
+German Giant|deutscher riese
+German Giant Spotted|deutsche riesenschecke
+Kleinwidder
+Bunnelby
+Diggersby
+Antylamon
+MIPS|mips the rabbit
+Binky
+Bongo
+Lop|lop ear|floppy eared rabbit|floppy ear bunny|lop rabbit|conill belier
+New Zealand white rabbit|new zealand white
+Rabbit (Winnie the Pooh)|rabbit from winnie the pooh
+Max|max and ruby
+Flopsy|flopsy mopsy and cottontail|flopsy rabbit
+Hare|tortoise and the hare|tortoise and hare|hare from the tortoise and the hare|hair
+Snowshoe hare|snow bunny|snow hare|snow rabbit|snowshoe hair
+Velveteen Rabbit|velveteen
+Miyamoto Usagi|usagi
+Flemish Giant|giant rabbit|giant flemish
+Continental Giant rabbit|continental giant
+British Giant rabbit|british giant
+Rhinelander rabbit|rhinelander
+Kit|baby bunny|baby rabbit
+Little Bunny Foo Foo|bunny foo foo|little rabbit foo foo|foo foo
+Peter Rabbit|peter
+Bunny|buny|bunney|rabit|wabbit
+Trix Rabbit|tricks rabbit
+White Rabbit|alice in wonderland rabbit
+Judy Hopps|zootopia bunny
+Easter Bunny|easter rabbit
+Jackrabbit|jack rabbit
+Cottontail|cottontail rabbit
+Satin rabbit|satin
+Havana rabbit|havana
+Mini Lop|miniature lop
+Mopsy|mopsy rabbit
+Vorpal Bunny|rabbit of caerbannog|killer bunny
+Blanc de Hotot|hotot
+Dwarf rabbit|dutch dwarf rabbit
+Nesquik Bunny|quicky|groquik
+Snowball|snowball the bunny
+
+[drop]
+cottontail rabbit
+satin
+havana
+miniature lop
+flopsy rabbit
+mopsy rabbit
+rabbit of caerbannog
+lop rabbit
+dutch dwarf rabbit
+quicky
+groquik
+snowball the bunny
+rock hyrax
+patagonian mara
+chacoan mara
+south african spring hare
+east african spring hare
+jessica rabbit

@@ -8,7 +8,8 @@ sets `window.Kit`: localStorage wrapped in try/catch (`Kit.store`), the local da
 list, a new shuffle each time round and never the same puzzle twice across the seam; with `inOrder` the first time
 round follows the list as written), the `daily:<slug>` record the Daily hub reads (`Kit.Daily.load/finish`, which
 also calls `BackRoomStats.add('wins')` and `max('streak')`), and the page shell (top bar with Back to the Daily hub,
-How to play on the first visit, Stats with distribution and countdown, toast, share).
+How to play on the first visit, Stats with distribution and countdown, toast, share). A mouse click on How to play, Stats
+or the Daily / Unlimited switch doesn't take the focus: the games submit with Enter, which would press that button again.
 
 **`kit.css`** is the shared look (Deepword's and the geography games' colours, fonts, pills, modals, on-screen
 keyboard). Each game saves the day's progress in `<slug>:day` and whether How to play was seen in `<slug>:seen`. A

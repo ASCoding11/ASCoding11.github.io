@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script>
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pitchside</title>
+<meta name="description" content="Pitchside: Eleven-a-side soccer in 3D against the computer, seen like a TV broadcast. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/pitchside/">
 <meta name="referrer" content="no-referrer">
@@ -39,7 +42,9 @@ body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webki
 #view{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-#loading{position:fixed;inset:0;display:grid;place-items:center;font:56px var(--f-d);letter-spacing:.06em;color:var(--acc);background:var(--bg)}
+/* the dark green behind the menu until the stadium stands; with the name on it (say) while a match gets ready */
+#loading{position:fixed;inset:0;display:grid;place-items:center;font:56px var(--f-d);letter-spacing:.06em;color:transparent;background:var(--bg);transition:opacity .3s,visibility .3s}
+#loading.say{color:var(--acc);transition:none}#loading.off{opacity:0;visibility:hidden}
 #hud{position:fixed;inset:0;pointer-events:none}
 #hud .pe{pointer-events:auto}
 #back,#pauseB{position:fixed;top:calc(10px + env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:10px;background:var(--plate2);border:1px solid var(--line);color:var(--ink);text-decoration:none;z-index:30}
@@ -74,7 +79,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 #aim::after{content:'';position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:var(--acc)}
 #skip{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--plate);border-left:6px solid var(--gold);padding:8px 18px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap;min-height:44px}
 #skip b{font:26px/1 var(--f-d);letter-spacing:.06em;color:var(--ink);margin-right:12px;vertical-align:-4px}
-#hud.rep #touch,#hud.rep #hint,#hud.rep #note{display:none!important}#hud.menu #touch,#hud.menu #radar,#hud.menu #hint,#hud.menu #note,#hud.menu #me,#hud.menu #pens,#hud.menu #keys{display:none!important}
+#hud.rep #touch,#hud.rep #hint,#hud.rep #note{display:none!important}#hud.menu #touch,#hud.menu #radar,#hud.menu #hint,#hud.menu #note,#hud.menu #me,#hud.menu #pens,#hud.menu #keys{display:none!important}body.touch #hud.menu #banner{visibility:hidden}
 #me>u{position:absolute;left:-16px;top:-41px;width:32px;height:5px;padding:1px;border-radius:3px;background:rgba(9,20,14,.75);text-decoration:none}#me>u>u{display:block;height:3px;width:30px;border-radius:2px;background:var(--acc)}
 #power{position:absolute;left:0;top:0;width:96px;height:13px;border-radius:4px;background:rgba(9,20,14,.82);border:1px solid rgba(246,248,242,.6);overflow:hidden;display:none;box-shadow:0 2px 8px rgba(0,0,0,.4)}
 #power::after{content:'';position:absolute;left:66%;width:22%;top:0;bottom:0;background:rgba(255,255,255,.12);border-left:2px solid #fff;border-right:2px solid var(--bad)}
@@ -102,6 +107,7 @@ body.touch #keys{display:none}
 #radar{position:absolute;left:50%;bottom:calc(46px + env(safe-area-inset-bottom));transform:translateX(-50%);width:200px;height:128px;border-radius:6px;background:rgba(9,20,14,.55);border:1px solid var(--line)}
 #touch{position:absolute;inset:0;pointer-events:none;display:none}
 body.touch #touch{display:block}
+#stick::before{content:'';position:absolute;inset:-22px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #stick{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(9,20,14,.42);border:2px solid rgba(246,248,242,.25);pointer-events:auto;touch-action:none}
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(246,248,242,.35);border:2px solid rgba(246,248,242,.6)}
 #tb{position:absolute;right:calc(14px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,auto);gap:9px;justify-items:center;align-items:end;pointer-events:auto}
@@ -141,6 +147,8 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 .help p,.help li{font-size:15px;line-height:1.45;color:#e9f0ea}
 .help ul{padding-left:20px;margin:6px 0}
 .help kbd{font:700 13px var(--f-b);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;background:var(--bg2)}
+body:not(.touch) .help .tc,.help span.tc,body.touch .help .nt{display:none}
+@media (pointer:coarse){body.touch .help .kb{display:none}body.touch .help span.tc{display:inline}} /* phones read the buttons, computers the keys */
 .final{font:84px/1 var(--f-d);font-variant-numeric:tabular-nums;margin:10px 0 6px}
 .final small{font-size:30px;color:var(--ink2);letter-spacing:.05em}
 #oSub{color:var(--gold);font-size:16px;font-weight:700;margin:0 0 8px}#oSub:empty{display:none}
@@ -162,7 +170,7 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 @media (max-height:500px){#banner b{font-size:44px}body.touch #hint{top:auto;bottom:calc(10px + env(safe-area-inset-bottom))}.tbtn{width:54px;height:54px;font-size:17px}.tbtn.big{width:66px;height:66px}#stick{width:116px;height:116px}body.touch #radar{width:120px;height:77px}}
 @media (max-height:500px){#pause,#brk,#over{padding-top:calc(16px + env(safe-area-inset-top))}#pause .col{display:grid;grid-template-columns:1fr 1fr;justify-content:center}#pause .btn{min-width:0}#pause .btn:first-child{grid-column:1/-1}#brk,#over{padding-bottom:0}#brk .final,#over .final{font-size:52px;margin:0}#bT,#oT{font-size:40px!important}#hud.menu #sb{visibility:hidden}#brk .col.row,#over .col.row{position:sticky;bottom:0;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:#0a1610;border-radius:12px 12px 0 0;flex-wrap:nowrap}}
 @media (orientation:portrait) and (pointer:coarse){body.touch #banner{top:33%}body.touch #note{left:10px;transform:none;max-width:calc(100vw - 180px);white-space:normal;flex-wrap:wrap;gap:4px 10px}body.touch #pens{top:calc(104px + env(safe-area-inset-top))}body.touch #radar{top:calc(112px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}}
-@media (prefers-reduced-motion:reduce){#banner,.btn{transition:none}}
+@media (prefers-reduced-motion:reduce){#banner,.btn,#loading{transition:none}}
 </style>
 </head>
 <body>
@@ -193,7 +201,7 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
   <div id="touch"><div id="stick"><div id="knob"></div></div><div id="tb"></div></div>
 </div>
 
-<div id="title" class="screen" hidden>
+<div id="title" class="screen">
   <div class="tw">
     <div id="logo">PITCH<i>SIDE</i></div>
     <div class="tag">Eleven-a-side football on matchday. Pass, shoot, score.</div>
@@ -205,6 +213,14 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
     <div class="rec" id="tRec"></div>
   </div>
 </div>
+<script>
+// The menu is up while the game's scripts are still on their way, with what it says about you already right. A button pressed this
+// early is remembered, and pressed again at the end of the main script, when there is somebody to answer
+var early = '';
+function recordLine(r) { const n = (i) => r.amateur[i] + r.pro[i] + r.world[i]; return n(0) + n(1) + n(2) ? 'Your record: won ' + n(0) + ', drawn ' + n(1) + ', lost ' + n(2) : ''; }
+try { const s = JSON.parse(localStorage.getItem('pitchside:save')); if (s) { document.getElementById('tSound').textContent = 'Sound: ' + (s.mute ? 'off' : 'on'); if (s.rec) document.getElementById('tRec').textContent = recordLine(s.rec); } } catch (e) {}
+document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { early = b.id; }; });
+</script>
 <div id="setup" class="screen" hidden>
   <div class="panel">
     <h2>Match setup</h2>
@@ -219,13 +235,34 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
       <h4>Rules</h4><div class="seg" id="sOff"></div><div class="seg" id="sFoul"></div>
       <h4>Goal replays</h4><div class="seg" id="sRep"></div>
     </details>
+    <h4>Language</h4><div data-lang-toggle></div>
     <div class="prow"><button class="btn" id="sBack" data-back>Back</button><button class="btn pri" id="sGo">Kick off</button></div>
   </div>
 </div>
 <div id="help" class="screen" hidden>
   <div class="panel help">
     <h2>How to play</h2>
-    <p>Eleven a side, two halves. You always attack the goal on the right, and you control the player with the green ring and number (when he's off screen, the number waits at the edge pointing to him). The rest of your team moves on its own, and control jumps to the teammate nearest the ball when play runs away from you. On a computer, the box bottom left shows the keys for what you're doing; <kbd>H</kbd> hides it, and <kbd>C</kbd> switches between the close TV camera and a wide view. A controller works too: just press a button on it.</p>
+    <p>Eleven a side, two halves. You always attack the goal on the right, and you control the player with the green ring and number (when he's off screen, the number waits at the edge pointing to him). The rest of your team moves on its own, and control jumps to the teammate nearest the ball when play runs away from you. <span class="kb">On a computer, the box bottom left shows the keys for what you're doing; <kbd>H</kbd> hides it, and <kbd>C</kbd> switches between the close TV camera and a wide view.</span> A controller works too: just press a button on it.</p>
+    <div class="tc">
+    <h4>With the ball</h4>
+    <ul>
+      <li>The <b>stick</b> moves. Hold <b>SPRINT</b> to run (the ball runs further ahead of you). The bar over your player is his wind: empty, he slows down.</li>
+      <li><b>PASS</b> goes to the teammate you're pointing at (the white ring shows who; it turns red if he's offside). <b>THRU</b> plays it into the space ahead of them. <b>LOB</b> goes over the top, or crosses from out wide.</li>
+      <li>Hold <b>SHOOT</b> to power up a shot and let go in the marked zone on the bar; past it the shot sails over. Point up or down as you let go to pick a corner. Near your own goal the same button clears the ball.</li>
+      <li>Before you let go of SHOOT, slide your thumb up to chip a keeper who has come out, or left to curl the shot round him.</li>
+      <li>Tap PASS or SHOOT while the ball is still on its way to play it first time, or to head it.</li>
+      <li><b>SKILL</b> is a step-over going forward, a ball roll if you push sideways, a drag-back turn if you push back. It works best with a defender a step or two away.</li>
+    </ul>
+    <h4>Without the ball</h4>
+    <ul>
+      <li><b>TACKLE</b> when you're close. Hold it to close the ball carrier down.</li>
+      <li><b>SLIDE</b> wins the ball too, but you're on the grass for a moment if you miss.</li>
+      <li><b>SWITCH</b> changes to the player nearest the ball. Hold <b>HELP</b> to send a second man in. Hold <b>JOCKEY</b> to square up, shuffle, and tackle cleaner.</li>
+    </ul>
+    <h4>Set pieces</h4>
+    <p>At a kick-off, throw-in or corner your player waits for you: PASS or LOB (on a corner, LOB or SHOOT whips in a cross). Near their goal a free kick opens the aiming view: move the ring with the stick, tap CURL to bend the ball, and hold SHOOT. For a penalty, aim and hold SHOOT; when it's against you, hold the stick left or right to pick the way your keeper dives. Otherwise keepers play on their own.</p>
+    </div>
+    <div class="kb">
     <h4>With the ball</h4>
     <ul>
       <li>Move with <kbd>W A S D</kbd> or the arrows. Hold <kbd>Shift</kbd> to sprint (the ball runs further ahead of you). The bar over your player is his wind: empty, he slows down.</li>
@@ -245,18 +282,19 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
       <li><kbd>K</kbd> slide tackle: win the ball, but you're on the grass for a moment if you miss.</li>
       <li><kbd>Q</kbd> switches to the player nearest the ball. Hold <kbd>E</kbd> to send a second man in. Hold <kbd>F</kbd> to jockey: square up, shuffle, and tackle cleaner.</li>
     </ul>
+    </div>
     <h4>The rules</h4>
     <ul>
       <li><b>Offside:</b> a teammate past the ball and the second-last defender when you play it can't be the one to get it. Never from a throw-in, corner or goal kick, or in your own half.</li>
       <li><b>Fouls:</b> get the man before the ball, or go in from behind, and it's a free kick, or a penalty in the box. Reckless is a yellow card, dangerous or stopping a clear run at goal is a red, and so is a second yellow. The referee lets play go on when that's better for the side that was fouled.</li>
       <li><b>League</b> matches can end level. <b>Cup</b> matches go to extra time, then penalties. You can turn offside and fouls off under Rules and tactics.</li>
     </ul>
-    <h4>Set pieces</h4>
-    <p>At a kick-off, throw-in or corner your player waits for you: pass with <kbd>J</kbd> or <kbd>I</kbd> (on a corner, <kbd>I</kbd> or <kbd>K</kbd> whips in a cross). Near their goal a free kick opens the aiming view: move the ring, bend the ball with <kbd>Q</kbd> and <kbd>E</kbd>, and hold <kbd>K</kbd>. For a penalty, aim and shoot; when it's against you, hold <kbd>A</kbd> or <kbd>D</kbd> to pick the way your keeper dives. Otherwise keepers play on their own.</p>
+    <h4 class="kb">Set pieces</h4>
+    <p class="kb">At a kick-off, throw-in or corner your player waits for you: pass with <kbd>J</kbd> or <kbd>I</kbd> (on a corner, <kbd>I</kbd> or <kbd>K</kbd> whips in a cross). Near their goal a free kick opens the aiming view: move the ring, bend the ball with <kbd>Q</kbd> and <kbd>E</kbd>, and hold <kbd>K</kbd>. For a penalty, aim and shoot; when it's against you, hold <kbd>A</kbd> or <kbd>D</kbd> to pick the way your keeper dives. Otherwise keepers play on their own.</p>
     <h4>Your team</h4>
-    <p>Players tire, sprinters fastest. <kbd>T</kbd> (or Pause, then Team) opens the team sheet: five changes, five formations, and how bold to be. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch between defensive, balanced and attacking as you play.</p>
-    <h4>On a phone</h4>
-    <p>The stick moves. With the ball: PASS, THRU, LOB, SKILL and SHOOT (hold and let go; slide your thumb up first to chip it, or left to curl it); without it: TACKLE (hold to close down), SLIDE, JOCKEY, HELP and SWITCH. SPRINT is held.</p>
+    <p>Players tire, sprinters fastest. <span class="kb"><kbd>T</kbd> (or Pause, then Team) opens the team sheet: five changes, five formations, and how bold to be. <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> switch between defensive, balanced and attacking as you play.</span><span class="tc">Pause, then Team, opens the team sheet: five changes, five formations, and how bold to be.</span></p>
+    <h4 class="nt">On a phone</h4>
+    <p class="nt">The stick moves. With the ball: PASS, THRU, LOB, SKILL and SHOOT (hold and let go; slide your thumb up first to chip it, or left to curl it); without it: TACKLE (hold to close down), SLIDE, JOCKEY, HELP and SWITCH. SPRINT is held.</p>
     <div class="prow"><button class="btn pri" id="hBack" data-back>Got it</button></div>
   </div>
 </div>
@@ -274,6 +312,7 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 <div id="pause" class="screen" hidden>
   <div class="tw">
     <div style="font:64px/1 var(--f-d);letter-spacing:.05em">PAUSED</div>
+    <div data-pad-list hidden></div>
     <div class="col" style="margin-top:16px">
       <button class="btn pri" id="pResume" data-back>Resume</button>
       <button class="btn" id="pTeam">Team</button>
@@ -303,6 +342,7 @@ body.touch #radar{left:auto;right:calc(62px + env(safe-area-inset-right));top:ca
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../modelkit.js"></script>
 <script>
 /*
@@ -400,6 +440,9 @@ renderer.toneMappingExposure = 1.0;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, TOUCH ? 1.6 : 2));
 renderer.shadowMap.enabled = HIGH;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname); // asking after every shader makes the browser wait for each in turn
+// pictures drawn since the match was paused (see frame). stir(): something that shows has changed, so draw again
+let still = 0; const stir = () => { still = 0; };
 const ANISO = Math.min(8, renderer.capabilities.getMaxAnisotropy());
 const scene = new THREE.Scene();
 const SKY = 0xcfe3f0;
@@ -417,7 +460,7 @@ function resize() {
   renderer.setSize(w, h, false); camera.aspect = w / h;
   const tvc = SAVE.cam !== 'wide';
   camera.fov = w / h < 0.9 ? 58 : w / h < 1.4 ? (tvc ? 38 : 46) : (tvc ? 30 : 38);
-  camera.updateProjectionMatrix();
+  camera.updateProjectionMatrix(); stir();
 }
 addEventListener('resize', resize); resize();
 function ctex(w, h, draw) {
@@ -437,61 +480,67 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(330, 32, 16), new THREE.Mesh
   for (let x = 0; x < W; x += 3) { const r = 1.5 + Math.random() * 2.6; g.fillStyle = Math.random() < 0.5 ? '#83a596' : '#78998a'; g.beginPath(); g.arc(x, H * 0.503, r, 0, 7); g.fill(); }
   for (let i = 0; i < 260; i++) { const y = H * (0.52 + Math.random() * 0.2), k = (y / H - 0.5) * 5; g.fillStyle = ['rgba(92,128,82,.5)', 'rgba(150,176,132,.4)', 'rgba(176,184,178,.35)'][i % 3]; g.fillRect(Math.random() * W, y, 5 + k * 16 * Math.random(), 1 + k * 2); }
 }) }));
-sky.renderOrder = -1; scene.add(sky);
+// What is behind everything is drawn after everything: first the men, goals and stands, then the pitch, the ground around it and the sky,
+// each only where nothing has been drawn yet. The picture is the same, for a fifth less work
+sky.renderOrder = 3; scene.add(sky);
 
 // ---------- the pitch ----------
 const PM = 4; // grass margin past the lines, in metres
 // L: a stadium look's own way of mowing (locker.js). The lines are in the same places, in the same white, on every pitch.
-function drawPitch(home, L) {
-  // a computer gets 3072 x 2048 (about 28 px a metre), a phone 2048 x 1376
-  const PW = HIGH ? 3072 : 2048, PH = HIGH ? 2048 : 1376;
-  return ctex(PW, PH, (g, W, H) => {
-    const AW = L2 + PM, AH = W2 + PM, sx = W / (AW * 2), sz = H / (AH * 2);
-    const X = (x) => (x + AW) * sx, Z = (z) => (z + AH) * sz;
-    // mowed stripes across the pitch, a fainter cross-cut, soft patches and grain
-    const n = 18, sw = (L2 * 2) / n;
-    if (L) L.turf(g, W, H, X, Z, sx, sz); else {
+// a computer gets 3072 x 2048 (about 28 px a metre), a phone 2048 x 1376
+const GRASS = HIGH ? [3072, 2048] : [2048, 1376];
+const drawPitch = (home, L) => ctex(...GRASS, (g, W, H) => { for (const step of mow(g, W, H, home, L)); }); // all of it at once
+function* mow(g, W, H, home, L) { // in small steps
+  const AW = L2 + PM, AH = W2 + PM, sx = W / (AW * 2), sz = H / (AH * 2);
+  const X = (x) => (x + AW) * sx, Z = (z) => (z + AH) * sz;
+  // mowed stripes across the pitch, a fainter cross-cut, soft patches and grain
+  const n = 18, sw = (L2 * 2) / n;
+  if (L) L.turf(g, W, H, X, Z, sx, sz); else {
     g.fillStyle = '#2f7a2e'; g.fillRect(0, 0, W, H);
     for (let i = -1; i <= n; i++) { g.fillStyle = i % 2 ? '#368633' : '#2b6f2b'; g.fillRect(X(-L2 + i * sw), 0, sw * sx + 1, H); }
     for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? 'rgba(255,255,255,.022)' : 'rgba(0,0,0,.03)'; g.fillRect(0, Z(-W2 + i * W2 / 6), W, (W2 / 6) * sz + 1); }
+  }
+  yield;
+  for (let i = 0; i < 60; i++) { if (i % 10 === 9) yield; const x = Math.random() * W, y = Math.random() * H, r = rnd(40, 160) * sx / 19; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, Math.random() < 0.5 ? 'rgba(0,0,0,.07)' : 'rgba(190,220,120,.05)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); }
+  // worn grass in the goalmouths and the centre
+  const wear = (x, z, rx, rz, a) => { g.save(); g.translate(X(x), Z(z)); g.scale(rx * sx, rz * sz); const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1); rg.addColorStop(0, 'rgba(150,140,80,' + a + ')'); rg.addColorStop(1, 'rgba(150,140,80,0)'); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
+  for (const s of [-1, 1]) { wear(s * (L2 - 3), 0, 4, 4.5, 0.32); wear(s * (L2 - 11), 0, 2.5, 2.5, 0.16); }
+  wear(0, 0, 3, 3, 0.14);
+  for (let i = 0; i < W * H / 260; i++) { if (i % 1500 === 0) yield; g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.06)' : 'rgba(220,255,180,.04)'; g.fillRect(Math.random() * W, Math.random() * H, 2, 2 + Math.random() * 3); }
+  // the lines: 12 cm of white paint with a faint soft edge (drawn twice: wide and pale, then crisp)
+  const lines = () => {
+    g.strokeRect(X(-L2), Z(-W2), X(L2) - X(-L2), Z(W2) - Z(-W2));
+    g.beginPath(); g.moveTo(X(0), Z(-W2)); g.lineTo(X(0), Z(W2)); g.stroke();
+    g.beginPath(); g.ellipse(X(0), Z(0), 9.15 * sx, 9.15 * sz, 0, 0, 7); g.stroke();
+    g.beginPath(); g.ellipse(X(0), Z(0), 0.2 * sx, 0.2 * sz, 0, 0, 7); g.fill();
+    for (const s of [-1, 1]) {
+      const gx = s * L2;
+      // penalty box, six-yard box, spot and arc
+      g.strokeRect(Math.min(X(gx), X(gx - s * PB)), Z(-PBW), Math.abs(X(gx - s * PB) - X(gx)), Z(PBW) - Z(-PBW));
+      g.strokeRect(Math.min(X(gx), X(gx - s * 5.5)), Z(-9.16), Math.abs(X(gx - s * 5.5) - X(gx)), Z(9.16) - Z(-9.16));
+      g.beginPath(); g.ellipse(X(gx - s * 11), Z(0), 0.2 * sx, 0.2 * sz, 0, 0, 7); g.fill();
+      const a = Math.acos((PB - 11) / 9.15);
+      g.beginPath(); for (let t = -a; t <= a + 1e-3; t += a / 30) g.lineTo(X(gx - s * 11 - s * Math.cos(t) * 9.15), Z(Math.sin(t) * 9.15)); g.stroke();
+      // corner arcs
+      for (const zs of [-1, 1]) { g.beginPath(); for (let t = 0; t <= Math.PI / 2 + 1e-3; t += 0.1) g.lineTo(X(gx - s * Math.cos(t)), Z(zs * W2 - zs * Math.sin(t))); g.stroke(); }
     }
-    for (let i = 0; i < 60; i++) { const x = Math.random() * W, y = Math.random() * H, r = rnd(40, 160) * sx / 19; const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, Math.random() < 0.5 ? 'rgba(0,0,0,.07)' : 'rgba(190,220,120,.05)'); rg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); }
-    // worn grass in the goalmouths and the centre
-    const wear = (x, z, rx, rz, a) => { g.save(); g.translate(X(x), Z(z)); g.scale(rx * sx, rz * sz); const rg = g.createRadialGradient(0, 0, 0, 0, 0, 1); rg.addColorStop(0, 'rgba(150,140,80,' + a + ')'); rg.addColorStop(1, 'rgba(150,140,80,0)'); g.fillStyle = rg; g.beginPath(); g.arc(0, 0, 1, 0, 7); g.fill(); g.restore(); };
-    for (const s of [-1, 1]) { wear(s * (L2 - 3), 0, 4, 4.5, 0.32); wear(s * (L2 - 11), 0, 2.5, 2.5, 0.16); }
-    wear(0, 0, 3, 3, 0.14);
-    for (let i = 0; i < W * H / 260; i++) { g.fillStyle = Math.random() < 0.5 ? 'rgba(0,0,0,.06)' : 'rgba(220,255,180,.04)'; g.fillRect(Math.random() * W, Math.random() * H, 2, 2 + Math.random() * 3); }
-    // the lines: 12 cm of white paint with a faint soft edge (drawn twice: wide and pale, then crisp)
-    const lines = () => {
-      g.strokeRect(X(-L2), Z(-W2), X(L2) - X(-L2), Z(W2) - Z(-W2));
-      g.beginPath(); g.moveTo(X(0), Z(-W2)); g.lineTo(X(0), Z(W2)); g.stroke();
-      g.beginPath(); g.ellipse(X(0), Z(0), 9.15 * sx, 9.15 * sz, 0, 0, 7); g.stroke();
-      g.beginPath(); g.ellipse(X(0), Z(0), 0.2 * sx, 0.2 * sz, 0, 0, 7); g.fill();
-      for (const s of [-1, 1]) {
-        const gx = s * L2;
-        // penalty box, six-yard box, spot and arc
-        g.strokeRect(Math.min(X(gx), X(gx - s * PB)), Z(-PBW), Math.abs(X(gx - s * PB) - X(gx)), Z(PBW) - Z(-PBW));
-        g.strokeRect(Math.min(X(gx), X(gx - s * 5.5)), Z(-9.16), Math.abs(X(gx - s * 5.5) - X(gx)), Z(9.16) - Z(-9.16));
-        g.beginPath(); g.ellipse(X(gx - s * 11), Z(0), 0.2 * sx, 0.2 * sz, 0, 0, 7); g.fill();
-        const a = Math.acos((PB - 11) / 9.15);
-        g.beginPath(); for (let t = -a; t <= a + 1e-3; t += a / 30) g.lineTo(X(gx - s * 11 - s * Math.cos(t) * 9.15), Z(Math.sin(t) * 9.15)); g.stroke();
-        // corner arcs
-        for (const zs of [-1, 1]) { g.beginPath(); for (let t = 0; t <= Math.PI / 2 + 1e-3; t += 0.1) g.lineTo(X(gx - s * Math.cos(t)), Z(zs * W2 - zs * Math.sin(t))); g.stroke(); }
-      }
-    };
-    g.lineCap = 'round';
-    g.strokeStyle = 'rgba(250,252,246,.18)'; g.fillStyle = 'rgba(250,252,246,.18)'; g.lineWidth = 0.2 * sx; lines();
-    g.strokeStyle = 'rgba(250,252,246,.93)'; g.fillStyle = '#fafcf6'; g.lineWidth = 0.12 * sx; lines();
-    // the home club's short name mowed faintly into the grass either side of the halfway line
-    g.save(); g.translate(X(0), Z(0)); g.scale(1, sz / sx);
-    g.fillStyle = 'rgba(255,255,255,.07)'; g.font = (6 * sx) + 'px Teko, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(home.ab, 0, sx * 0.5);
-    g.restore();
-  });
+  };
+  g.lineCap = 'round';
+  g.strokeStyle = 'rgba(250,252,246,.18)'; g.fillStyle = 'rgba(250,252,246,.18)'; g.lineWidth = 0.2 * sx; lines();
+  g.strokeStyle = 'rgba(250,252,246,.93)'; g.fillStyle = '#fafcf6'; g.lineWidth = 0.12 * sx; lines();
+  // the home club's short name mowed faintly into the grass either side of the halfway line
+  g.save(); g.translate(X(0), Z(0)); g.scale(1, sz / sx);
+  g.fillStyle = 'rgba(255,255,255,.07)'; g.font = (6 * sx) + 'px Teko, Impact, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(home.ab, 0, sx * 0.5);
+  g.restore();
 }
-function setPitch() { if (pitch.material.map) pitch.material.map.dispose(); pitch.material.map = drawPitch(TEAMS[G.teams[0]], LKF.paint && LKF.paint()); pitch.material.needsUpdate = true; }
+// The grass is painted once for a home club and a look (a tenth of a second's work) and kept until one of them changes
+let grass = null; // what is down now: the home club, the look's own mowing, the picture
+const mowing = () => LKF.paint && LKF.paint() || null, cut = (t, L) => !!grass && grass.t === t && grass.turf === (L ? L.turf : null) && grass.map === pitch.material.map;
+function lay(t, L, map) { if (pitch.material.map) pitch.material.map.dispose(); pitch.material.map = send(map, !L); pitch.material.needsUpdate = true; grass = { t, turf: L ? L.turf : null, map }; stir(); }
+function setPitch() { const t = TEAMS[G.teams[0]], L = mowing(); if (STAGE.up && !cut(t, L)) lay(t, L, drawPitch(t, L)); }
 const pitch = new THREE.Mesh(new THREE.PlaneGeometry((L2 + PM) * 2, (W2 + PM) * 2), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0 }));
-pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; scene.add(pitch);
-const outer = new THREE.Mesh(new THREE.PlaneGeometry(220, 170), new THREE.MeshLambertMaterial({ color: 0x072407 })); outer.rotation.x = -Math.PI / 2; outer.position.y = -0.02; scene.add(outer);
+pitch.rotation.x = -Math.PI / 2; pitch.receiveShadow = true; pitch.renderOrder = 1; scene.add(pitch);
+const outer = new THREE.Mesh(new THREE.PlaneGeometry(220, 170), new THREE.MeshLambertMaterial({ color: 0x072407 })); outer.rotation.x = -Math.PI / 2; outer.position.y = -0.02; outer.renderOrder = 2; scene.add(outer);
 // stands: two tiers of steps behind the far touchline and both goals with an LED ribbon between them, roofs on posts,
 // and a floodlight mast at each corner. The fans are little pictures (MK.crowd, far): thousands of them in one draw call
 // a stand. A stand that is out of the picture is left out altogether (lighten)
@@ -551,7 +600,14 @@ function drawAds(g, W, H) {
 }
 const adTex = ctex(1024, 64, drawAds);
 adTex.wrapS = THREE.RepeatWrapping;
-if (document.fonts) document.fonts.load('52px Teko').then(() => { const c = adTex.image; drawAds(c.getContext('2d'), c.width, c.height); adTex.needsUpdate = true; const r = ribbonTex.image; drawRibbon(r.getContext('2d'), r.width, r.height); for (const k in kits) { kits[k].dispose(); delete kits[k]; } for (const p of G.pl) p.m.mesh.material.map = kitTex(...p.m.kit); for (const t of adClones) t.needsUpdate = true; if (G.teams) { setPitch(); } }).catch(() => {});
+// The lettering on shirts, boards and grass comes from the web. The men and the grass wait a moment for it (see building); if it is slower
+// than that, they are painted again when it comes. No answer at all, and what is painted is right as it is
+const letters = { in: !document.fonts, t: performance.now() };
+if (document.fonts) document.fonts.load('52px Teko').then((f) => {
+  letters.in = true; if (!f.length) return;
+  const c = adTex.image; drawAds(c.getContext('2d'), c.width, c.height); adTex.needsUpdate = true; const r = ribbonTex.image; drawRibbon(r.getContext('2d'), r.width, r.height); for (const t of adClones) t.needsUpdate = true;
+  repaint();
+}).catch(() => { letters.in = true; });
 function board(len, x, zs, rotY) { const t = adTex.clone(); t.needsUpdate = true; t.repeat.set(Math.round(len / 40) || 1, 1); adClones.push(t); scene.add(new THREE.Mesh(MK.join(zs.map((z) => MK.at(new THREE.BoxGeometry(len, 0.9, 0.15), x, 0.45, z, 0, rotY))), new THREE.MeshBasicMaterial({ map: t }))); }
 board(114, 0, [-37.4], 0); board(35, -57, [-20, 20], Math.PI / 2); board(35, 57, [-20, 20], -Math.PI / 2);
 // corner flags, one mesh
@@ -582,10 +638,15 @@ buildGoal(1); buildGoal(-1);
 const SKIN = ['#8d5a3b', '#c68a62', '#5e3a26', '#e0b08c', '#a86f4a', '#f0c8a4', '#6e452c'];
 const HAIRS = ['fade', 'short', 'side', 'buzz', 'afro', 'short', 'locs', 'flat', 'bun', 'fade', 'side', 'long', 'bald'], HAIRC = ['#17110d', '#2e1d12', '#17110d', '#5a3a20', '#b98d4f', '#17110d', '#7a4b26'];
 const kits = {};
-function kitTex(t, num, gk, name, D) { // D: what the team wears instead (locker.js)
-  const k = t.ab + num + (gk || '') + (D ? D.key : ''); if (kits[k]) return kits[k];
+// A big picture goes to the graphics chip as soon as it is painted, and then its canvas is emptied: 22 kits and the grass were 110 MB, held twice.
+// Whatever makes the chip forget (webglcontextrestored) has to call repaint(). solid: nothing in it is see-through, so it can go the way a
+// canvas is kept (premultiplied), in half the time. Not a look's: some of its shirts glow where the picture is see-through
+const send = (map, solid) => { map.premultiplyAlpha = solid; renderer.initTexture(map); map.image.width = map.image.height = 0; return map; };
+function repaint() { for (const k in kits) { kits[k].dispose(); delete kits[k]; } for (const m of spare.concat(G.pl.map((p) => p.m))) m.mesh.material.map = kitTex(...m.kit); if (grass) { grass = null; setPitch(); } stir(); }
+function kitTex(t, num, gk, name, D, fine) { // D: what the team wears instead (locker.js). fine: for the Locker, which has a renderer of its own, so that one keeps its canvas
+  const k = t.ab + num + (gk || '') + (D ? D.key : '') + (fine ? '+' : ''); if (kits[k]) return kits[k];
   const ti = TEAMS.indexOf(t), c = gk || t.c, c2 = gk ? '#1b1d24' : t.c2, sh = gk ? '#1b1d24' : t.sh;
-  return (kits[k] = MK.kit(HIGH ? 1024 : 512, (g, W, H, A) => {
+  kits[k] = MK.kit(HIGH ? 1024 : 512, (g, W, H, A) => {
     const S = A.shirt, L = A.legs, u = W / 1024; if (D && D.kit) return D.kit(g, W, S.h, u, L, num, name || t.ab, t);
     g.fillStyle = c; g.fillRect(0, 0, W, S.h); g.fillStyle = sh; g.fillRect(0, L.y - 60 * u, W, L.h + 90 * u);
     // each club's own cloth: hoops, stripes, a sash, thin hoops, halves or chevrons
@@ -610,7 +671,8 @@ function kitTex(t, num, gk, name, D) { // D: what the team wears instead (locker
     // shorts: a stripe down the outside of each leg, creases, the number on the left leg
     for (const x of [0, 0.5, 1]) { g.fillStyle = gk ? c : sh === t.c2 ? t.c : t.c2; g.fillRect(W * x - 22 * u, L.y - 20 * u, 44 * u, L.h * 1.1); }
     g.strokeStyle = 'rgba(0,0,0,.12)'; g.lineWidth = 11 * u; for (let q = 0; q < 14; q++) { const x = (40 + q * 73) * u; g.beginPath(); g.moveTo(x, L.y + 10 * u); g.lineTo(x + (q % 2 ? 16 : -16) * u, L.y + L.h * 0.9); g.stroke(); }
-  }, ANISO));
+  }, ANISO);
+  return fine ? kits[k] : send(kits[k], !D);
 }
 // Every body has a second list of triangles over the same points: the points of each part (a sleeve, a boot) pulled
 // together on a coarse grid, and the smallest parts (fingers, eyes) left out. It draws anyone who is small on the screen, and every
@@ -638,23 +700,24 @@ function buildMesh(t, team, k, gk, fine) { // fine: one man close up, for the Lo
   const h = gk ? 1.88 + R() * 0.06 : 1.72 + R() * 0.17, big = 0.96 + R() * 0.1, boot = pickR(['#15171b', '#15171b', '#f2f2ee', '#1f5fd6', '#d8ff3a', '#ff4fa0']);
   const o = {
     h, detail: fine ? 2 : HIGH ? 1 : 0, build: { chest: big, waist: big, arm: big, leg: 1.02 + R() * 0.07 }, skin: pickR(SKIN), hair: { style: HAIRS[(ti * 5 + k) % HAIRS.length], color: pickR(HAIRC) }, face: { beard: R() < 0.35 ? 0.4 + R() * 0.5 : 0 },
-    top: { kind: gk ? 'long' : 'tee', c: col, sleeve: ti === 1 && !gk ? t.c2 : col, trim: c2, cuff: ti === 1 && !gk ? t.c : c2, slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: gk ? '#1b1d24' : t.sh, len: 0.17, flare: 1.04 }, map: kitTex(t, num, gk ? col : '', name, D),
+    top: { kind: gk ? 'long' : 'tee', c: col, sleeve: ti === 1 && !gk ? t.c2 : col, trim: c2, cuff: ti === 1 && !gk ? t.c : c2, slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: gk ? '#1b1d24' : t.sh, len: 0.17, flare: 1.04 }, map: kitTex(t, num, gk ? col : '', name, D, fine),
     socks: { c: gk ? col : t.so, h: 0.86, trim: gk ? '#1b1d24' : t.so === t.c2 ? t.c : t.c2 }, shoes: { c: boot, sole: '#e6e8ea', trim: boot === '#15171b' ? '#ffffff' : '#15171b', high: 0.35 }, gloves: gk ? '#f4f4f0' : null, bands: [!gk && R() < 0.2 ? '#ffffff' : null, k === 4 ? '#ffd24a' : null],
     low: !HIGH && !fine, rim: 0.42, rimColor: '#e6f0ff', extra: gk ? (add, J) => { for (const s of [1, -1]) add(MK.paint(MK.at(MK.ball(0.019 * h, 0.036 * h, 0.034 * h, 8), s * J.shX, J.wrist - 0.046 * h, 0.003 * h), '#f4f4f0', { r: 0.8 }), s > 0 ? 'haL' : 'haR'); } : null
   };
   if (D) D.wear(o); const rig = MK.human(o); if (D) D.done(rig); if (fine) return rig;
-  rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name, D]; rig.cyc = R() * 6;
+  rig.mesh.castShadow = rig.mesh.receiveShadow = HIGH; rig.h = h; rig.P = {}; rig.kit = [t, num, gk ? col : '', name, D]; rig.who = [t, team, k]; rig.cyc = rig.cyc0 = R() * 6;
   scene.add(rig.g);
   return slim(rig);
 }
 // the referee and his two assistants, in black; an assistant's flag is part of his hand, so each is one draw call. They
 // only follow the play and signal: nothing in the simulation looks at them
-const officials = [0, 1, 2].map((i) => {
+const officials = [];
+function official(i) {
   const rig = MK.human({ h: 1.8 + i * 0.03, detail: 0, skin: SKIN[(i * 3 + 1) % SKIN.length], hair: { style: ['short', 'fade', 'side'][i], color: '#17110d' }, face: {}, top: { kind: 'tee', c: '#1c1e24', trim: '#c6ff3d', cuff: '#c6ff3d', slen: 0.098, tuck: false }, bottom: { kind: 'shorts', c: '#1c1e24', len: 0.17, flare: 1.04 }, socks: { c: '#1c1e24', h: 0.86, trim: '#c6ff3d' }, shoes: { c: '#15171b', sole: '#e6e8ea', trim: '#ffffff', high: 0.35 }, low: true, rim: 0.42, rimColor: '#e6f0ff',
     extra: i ? (add, J) => { const y = J.wrist - 0.08, x = -J.shX; add(MK.paint(MK.tube([[x, y + 0.06, 0.02], [x, y - 0.5, 0.02]], 0.012, 5), '#f4f4f0'), 'haR'); add(MK.paint(MK.at(new THREE.BoxGeometry(0.015, 0.3, 0.38).deleteAttribute('uv'), x, y - 0.34, 0.21), (px, py, pz) => (py < y - 0.34) === (pz < 0.21) ? '#ffd24a' : '#ff4d3a', { r: 0.8 }), 'haR'); } : null });
   rig.mesh.castShadow = HIGH && !i; rig.h = rig.H; rig.P = {}; rig.cyc = i; slim(rig); scene.add(rig.g);
   return { i: 22 + i, team: -1, k: i, role: 'REF', m: rig, x: 0, z: i ? (i === 1 ? -1 : 1) * (W2 + 1) : 8, vx: 0, vz: 0, face: 0, ph: 0, stun: 0, slide: 0, dive: 0, fall: 0, head: 0, reach: 0, kickT: 0, celebrate: 0, sig: 0, out: false, fPrev: null };
-});
+}
 const cardM = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.14, 0.012), new THREE.MeshBasicMaterial({ color: 0xffd400 })); cardM.visible = false; scene.add(cardM);
 const blobTex = ctex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.45)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
 const blobs = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }), 26);
@@ -729,21 +792,40 @@ function tune(p) {
 }
 // a team's colours on the scoreboard and the little map: its club's own, unless a look says otherwise
 const colours = (team) => LKF.side && LKF.side(team) || TEAMS[G.teams[team]];
+// Making a man takes several milliseconds, so the men stay for the next match: Kick off finds the two teams that play behind the menu
+// already dressed. A man fits again if he is the same one, for the same side, in the same look (when a look changes, remesh makes everyone anew)
+const spare = []; // made, and in nobody's team just now
+const fits = (m, t, team, k) => { if (m.who[0] !== t || m.who[1] !== team || m.who[2] !== k) return false; const a = LKF.dress ? LKF.dress(t, team, k === 0) : null, b = m.kit[4]; return a ? !!b && a.key === b.key && a.gk === b.gk : !b; };
+function manFor(t, team, k) {
+  const i = spare.findIndex((m) => fits(m, t, team, k)); if (i < 0) return buildMesh(t, team, k, k === 0);
+  const m = spare.splice(i, 1)[0]; m.P = {}; m.cur = {}; m.cyc = m.cyc0; m.lift = 0; m.small = false; m.root.position.set(0, 0, 0); m.root.rotation.set(0, 0, 0); m.g.rotation.set(0, 0, 0, 'XYZ'); return m; // as on the day he was made
+}
+// what a match between two clubs still has to make: how much of it, and then all of it, in small steps
+const starters = (teams, fn) => { for (let team = 0; team < 2; team++) for (let k = 0; k < 11; k++) if (!G.pl.some((p) => fits(p.m, TEAMS[teams[team]], team, k)) && !spare.some((m) => fits(m, TEAMS[teams[team]], team, k))) fn(TEAMS[teams[team]], team, k); };
+const toMake = (teams) => { let n = cut(TEAMS[teams[0]], mowing()) ? 0 : 12; starters(teams, () => n++); return n; };
+function* getReady(teams) {
+  const L = []; starters(teams, (t, team, k) => L.push([t, team, k]));
+  for (const [t, team, k] of L) { spare.push(buildMesh(t, team, k, k === 0)); yield; }
+  const t = TEAMS[teams[0]], l = mowing(); if (cut(t, l)) return;
+  const map = ctex(...GRASS, () => {}); yield* mow(map.image.getContext('2d'), ...GRASS, t, l); yield; lay(t, l, map); yield;
+}
 function newPlayers() {
-  for (const p of G.pl) { scene.remove(p.m.g); p.m.dispose(); }
+  for (const p of G.pl) spare.push(p.m);
   G.pl = [];
   G.sq = G.teams.map((ti) => squadOf(ti).map((c) => ({ c, fit: 1, wind: 1, yel: 0, red: 0, fouls: 0, used: false, off: false })));
   for (let team = 0; team < 2; team++) for (let k = 0; k < 11; k++) {
     const e = G.sq[team][k]; e.used = true;
-    const p = { i: G.pl.length, team, k, e, role: FORMS[G.tac[team].form].p[k][0], out: false, walk: 0, x: 0, z: 0, vx: 0, vz: 0, face: 0, spd: 1, sho: 0, pas: 0, tk: 0, dr: 0, m: buildMesh(TEAMS[G.teams[team]], team, e.c.k, k === 0), ph: Math.random() * 6,
+    const p = { i: G.pl.length, team, k, e, role: FORMS[G.tac[team].form].p[k][0], out: false, walk: 0, x: 0, z: 0, vx: 0, vz: 0, face: 0, spd: 1, sho: 0, pas: 0, tk: 0, dr: 0, m: manFor(TEAMS[G.teams[team]], team, e.c.k), ph: Math.random() * 6,
       gx: 0, gz: 0, want: 0, sprint: false, stun: 0, kickCd: 0, tackleCd: 0, slide: 0, slideDir: 0, slideCd: 0, dive: 0, diveZ: 0, lock: false, hands: false,
       think: 0, hold: 0, kickT: 0, reach: 0, runZ: 0, runT: 0, celebrate: 0, fall: 0, head: 0, fPrev: null, hT: 0, hx: 0, hz: 0, run: 0, runA: 0, lag: 0, give: 0, jock: 0, burst: 0, skT: 0, skK: '', skCd: 0, skX: 0, skZ: 0, card: 0 };
     tune(p); G.pl.push(p);
   }
+  for (const m of spare.splice(0)) { scene.remove(m.g); m.dispose(); } // nobody's: gone, with the pictures of the kits nobody wears (9 MB each)
+  const worn = new Set(G.pl.map((p) => p.m.mesh.material.map)); for (const k in kits) if (!worn.has(kits[k])) { kits[k].dispose(); delete kits[k]; }
   G.all = G.pl.concat(officials);
 }
 // a substitute, or a new pair of gloves: the same place in the team, another man
-function remesh(p) { scene.remove(p.m.g); p.m.dispose(); p.m = buildMesh(TEAMS[G.teams[p.team]], p.team, p.e.c.k, p.k === 0); }
+function remesh(p) { scene.remove(p.m.g); p.m.dispose(); p.m = buildMesh(TEAMS[G.teams[p.team]], p.team, p.e.c.k, p.k === 0); stir(); }
 function holder() { return G.ball.st === 'held' ? G.pl[G.ball.h] : null; }
 function teamOf(team) { return G.pl.filter((p) => p.team === team && !p.out); }
 function keeper(team) { return G.pl[team * 11]; }
@@ -790,6 +872,7 @@ const minute = () => { const n = BASE[G.half] + SPAN[G.half], m = Math.floor(BAS
 const minNow = () => BASE[G.half] + G.t / G.len * 45;
 function setForm(team, form) { G.tac[team].form = form; for (const p of G.pl) if (p.team === team && !p.out) { p.role = slot(p)[0]; p.hT = 0; } }
 function startGame() {
+  if (!STAGE.up) finish();
   G.teams = [SAVE.mine, SAVE.opp]; G.diff = SAVE.diff; G.len = SAVE.len; G.title = false; G.auto = false; G.btnMode = null; G.paused = false; G.charge = null; G.cele = null;
   G.cup = SAVE.type === 'cup'; G.rules = { off: SAVE.offside !== false, foul: SAVE.fouls !== false };
   G.tac = [{ form: FORMS[SAVE.form] ? SAVE.form : '442', ment: SAVE.ment || 0 }, { form: TEAMS[SAVE.opp].form, ment: 0 }];
@@ -1028,6 +1111,7 @@ const STEP = 1 / 120;
 const input = { x: 0, y: 0, sprint: false, shoot: false, press: false, jock: false, fin: false, touch: false };
 function moveTo(p, x, z, spd) { p.gx = x; p.gz = z; p.want = spd; }
 function sim(dt) {
+  G.simT = (G.simT || 0) + dt; // for the speed check: seconds played, whatever the match clock does
   if (G.mode === 'so') return shootoutStep(dt);
   if (G.mode === 'dead') {
     G.deadT += dt; const n = G.next;
@@ -1607,7 +1691,7 @@ function beginSP(kind, p, gx, so) {
     // a taker often shows which way he's going in his run-up: the better the side, the less he gives away
     S.tell = kind === 'pen' ? (Math.random() < [0.85, 0.7, 0.55][D().lvl - 1] ? Math.sign(c) : -Math.sign(c)) : 0;
   }
-  if (!G.auto) { G.charge = null; input.shoot = false; if (you) G.user = p.i; setHint(you ? kind === 'pen' ? 'Penalty: aim, then hold ' + btn('shoot') + ' and let go' : TOUCH ? 'Free kick: aim, CURL bends it, hold SHOOT' : 'Free kick: aim, ' + btn('curl') + ' to bend it, hold ' + btn('shoot') + ' to shoot, or ' + btn('pass') + ' to pass' : kind === 'pen' ? TOUCH ? 'Your keeper: hold the stick left or right to dive' : 'Your keeper: hold ' + (padOn ? 'the stick' : 'A or D') + ' the way you want to dive. Watch his run-up' : ''); G.hintT = 60; }
+  if (!G.auto) { G.charge = null; input.shoot = false; if (you) G.user = p.i; setHint(you ? kind === 'pen' ? 'Penalty: aim, then hold ' + btn('shoot') + ' and let go' : TOUCH && !PAD.on ? 'Free kick: aim, CURL bends it, hold SHOOT' : 'Free kick: aim, ' + btn('curl') + ' to bend it, hold ' + btn('shoot') + ' to shoot, or ' + btn('pass') + ' to pass' : kind === 'pen' ? TOUCH && !PAD.on ? 'Your keeper: hold the stick left or right to dive' : 'Your keeper: hold ' + (PAD.on ? 'the stick' : 'A or D') + ' the way you want to dive. Watch his run-up' : ''); G.hintT = 60; }
 }
 function stepSP(dt) {
   const S = G.sp, b = G.ball, p = S.p, k = S.k; S.t += dt;
@@ -2041,10 +2125,13 @@ function banner(t, s, cls) { $('bnT').textContent = t; $('bnS').textContent = s 
 // a small line under the scoreboard for things that don't stop you playing: advantage, changes, a new approach
 function note(html, team) { if (G.title) return; const n = $('note'); n.innerHTML = '<u style="background:' + colours(team).c + '"></u>' + html; n.className = 'on'; noteT = 3.2; }
 function setHint(t) { $('hint').textContent = t; $('hint').hidden = !t; G.hintT = 6; }
+document.addEventListener('backroom:lang', () => { if (!$('hint').hidden) setHint(''); });
 // the button for a job, by its name on whatever you're holding
-let padOn = false;
 const BTN = { pass: ['J', 'A', 'PASS'], through: ['L', 'Y', 'THRU'], lob: ['I', 'X', 'LOB'], shoot: ['K', 'B', 'SHOOT'], curl: ['Q or E', 'LB or RB', 'CURL'], skill: ['F', 'RS', 'SKILL'] };
-const btn = (n) => BTN[n][TOUCH ? 2 : padOn ? 1 : 0];
+const padSays = (t) => t.replace(/\b(A|B|X|Y|LB|RB|LT|RT|RS)\b/g, (m) => PAD.name(m.toLowerCase()));   // written with Xbox names, shown with the player's own
+// Names inside a hint go through WORDS so they match the translated buttons (es.js). Whole phrases are translated by lang.js on its own.
+const WORDS = window.BackRoomLang ? BackRoomLang.t : (s) => s;
+const btn = (n) => PAD.on ? padSays(WORDS(BTN[n][1])) : WORDS(BTN[n][TOUCH ? 2 : 0]);
 let hudKey = '';
 function updateHUD(force) {
   const m = minNow(), mm = Math.floor(m), ss = Math.floor((m - mm) * 60), s = G.stats;
@@ -2102,7 +2189,7 @@ function modUp(side) { if (side < 0) input.touch = false; else input.fin = G.hel
 function letGo() { for (const k in keys) keys[k] = false; keyAxis(); input.sprint = input.press = input.jock = input.fin = input.touch = G.help = false; }
 const playing = () => !G.paused && !G.title && (G.mode === 'live' || G.mode === 'dead' || G.mode === 'so');
 addEventListener('keydown', (e) => {
-  audio(); if (padOn) { padOn = false; keyMode = null; }
+  audio();
   if (G.rep) { if (!e.repeat) skipReplay(); e.preventDefault(); return; }
   if (e.code === 'Escape' || e.code === 'KeyP') { if (!e.repeat) { if (!$('squad').hidden) closeSquad(); else togglePause(); } return; }
   if (!playing()) return;
@@ -2133,7 +2220,7 @@ addEventListener('keyup', (e) => {
   if (e.code === 'KeyE') modUp(1);
   if (e.code === 'KeyF') input.jock = false;
 });
-addEventListener('blur', () => { letGo(); if (G.charge != null) shootUp(); });
+Controls.letGo(() => { letGo(); if (G.charge != null) shootUp(); });
 {
   const st = $('stick'), kn = $('knob'); let id = null, cx = 0, cy = 0;
   st.addEventListener('pointerdown', (e) => { e.preventDefault(); audio(); id = e.pointerId; st.setPointerCapture(id); const r = st.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; mv(e); });
@@ -2147,56 +2234,55 @@ $('skip').onclick = () => skipReplay();
 // a controller, with the layout the genre has settled on: A pass, B shoot, X lob, Y through ball; without the ball A closes
 // down, B tackles, X slides, Y calls a second man; LB and RB are Q and E, LT jockeys, RT sprints, the right stick does the
 // skill moves. In the menus the d-pad moves, A chooses and B goes back
-const PADB = {}; let padAx = false, padNav = 0;
-function readPad(dt) {
-  if (!navigator.getGamepads) return;
-  let g = null; for (const q of navigator.getGamepads()) if (q && q.connected && q.buttons.length > 11) { g = q; break; }
-  if (!g) return;
-  const on = (i) => { const b = g.buttons[i]; return !!b && (b.pressed || b.value > 0.4); }, down = {}, up = {};
-  for (let i = 0; i < 16; i++) { const v = on(i); down[i] = v && !PADB[i]; up[i] = !v && PADB[i]; PADB[i] = v; if (down[i] && !padOn) { padOn = true; keyMode = null; audio(); } }
-  let x = g.axes[0] || 0, y = -(g.axes[1] || 0); if (Math.hypot(x, y) < 0.22) x = y = 0;
-  x = clamp(x + (on(15) ? 1 : 0) - (on(14) ? 1 : 0), -1, 1); y = clamp(y + (on(12) ? 1 : 0) - (on(13) ? 1 : 0), -1, 1);
-  if ((x || y) && !padOn) { padOn = true; keyMode = null; }
-  if (G.rep) { if (down[0] || down[1] || down[9]) skipReplay(); return; }
-  if (down[9]) { if (!$('squad').hidden) closeSquad(); else togglePause(); return; }
-  if (!playing()) { // menus
-    const box = SCREENS.map($).find((s) => !s.hidden); if (!box || !padOn) return;
-    padNav -= dt; if (!x && !y) padNav = 0;
-    if ((x || y) && padNav <= 0) { padNav = 0.22; const L = [...box.querySelectorAll('button,summary')].filter((b) => b.offsetParent), a = document.activeElement, r = L.includes(a) ? a.getBoundingClientRect() : null; let best = r ? null : L[0], bd = 1e9; const vx = Math.abs(x) > Math.abs(y) ? Math.sign(x) : 0, vy = vx ? 0 : -Math.sign(y); if (r) for (const b of L) { if (b === a) continue; const q = b.getBoundingClientRect(), dx = q.left + q.width / 2 - r.left - r.width / 2, dy = q.top + q.height / 2 - r.top - r.height / 2, al = dx * vx + dy * vy, ac = Math.abs(dx * vy) + Math.abs(dy * vx); if (al < 6) continue; const d = al + ac * 2; if (d < bd) { bd = d; best = b; } } if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); } }
-    if (down[0] && document.activeElement && box.contains(document.activeElement)) document.activeElement.click();
-    if (down[1]) { const b = box.querySelector('[data-back]'); if (b) b.click(); }
-    return;
-  }
-  if (padOn && (x || y || padAx)) { input.x = x; input.y = y; padAx = !!(x || y); }
+// (../controls.js: it also moves through the menus, names the buttons and pauses when the controller is pulled out)
+const PAD = Controls.pad({
+  playing: () => !SCREENS.some((s) => !$(s).hidden),
+  labels: { look: 'Skill move' },
+  words: { a: 'Pass', y: 'Through ball', x: 'Lob, slide tackle', b: 'Shoot (hold), tackle', rt: 'Sprint', lt: 'Jockey', lb: 'Switch player', rb: 'Call a second man', view: 'Camera' },
+  pause: () => { if (G.rep) skipReplay(); togglePause(); },
+  resume: () => { if (!$('squad').hidden) closeSquad(); else if (G.paused) togglePause(); },
+  back: () => { const b = document.querySelector('.screen:not([hidden]) [data-back]'); if (b) b.click(); },
+  first: '.screen .btn.pri',
+  change: (on) => { keyMode = null; stir(); if (on) audio(); }
+});
+let padAx = false, padWas = false, padRs = false;
+function readPad() {
+  PAD.poll(); const q = PAD.me;
+  if (!q || !playing()) { if (padWas) { padWas = padAx = false; letGo(); if (G.charge != null) shootUp(); } return; }
+  padWas = true; const { hit, up, is } = q;
+  if (G.rep) { if (hit.a || hit.b) skipReplay(); return; }
+  const x = clamp(q.x + (is.right ? 1 : 0) - (is.left ? 1 : 0), -1, 1), y = clamp(-q.y + (is.up ? 1 : 0) - (is.down ? 1 : 0), -1, 1);
+  if (x || y || padAx) { input.x = x; input.y = y; padAx = !!(x || y); }
   const u = G.pl[G.user], has = !!u && holder() === u, d = !has && !G.sp && !coming(u);
-  if (down[7]) input.sprint = true; if (up[7]) input.sprint = false;
-  if (down[4]) modDown(-1); if (up[4]) modUp(-1); if (down[5]) modDown(1); if (up[5]) modUp(1);
-  if (down[6]) { if (!has) input.jock = true; } if (up[6]) input.jock = false;
+  if (hit.rt) input.sprint = true; if (up.rt) input.sprint = false;
+  if (hit.lb) modDown(-1); if (up.lb) modUp(-1); if (hit.rb) modDown(1); if (up.rb) modUp(1);
+  if (hit.lt) { if (!has) input.jock = true; } if (up.lt) input.jock = false;
   if (d) {
-    if (down[0]) input.press = true;
-    if (down[1]) { passDown('ground'); input.press = false; }
-    if (down[2]) shootDown();
-    if (down[3]) G.help = true;
+    if (hit.a) input.press = true;
+    if (hit.b) { passDown('ground'); input.press = false; }
+    if (hit.x) shootDown();
+    if (hit.y) G.help = true;
   } else {
-    if (down[0]) passDown('ground'); if (down[1]) shootDown(); if (down[2]) passDown('lob'); if (down[3]) passDown('through');
+    if (hit.a) passDown('ground'); if (hit.b) shootDown(); if (hit.x) passDown('lob'); if (hit.y) passDown('through');
   }
-  if (up[0]) input.press = false; if (up[1] || up[2] && G.charge != null && !on(1)) shootUp(); if (up[3] && !on(5)) G.help = false;
-  if (down[10] || down[11]) skillDown(); if (up[10] || up[11]) input.jock = on(6);
-  const rx = g.axes[2] || 0, ry = -(g.axes[3] || 0), rs = Math.hypot(rx, ry) > 0.65; if (rs && !PADB.rs && has && !u.lock) skillMove(u, rx, -ry); if (rs && !PADB.rs && !has) switchPlayer(); PADB.rs = rs;
-  if (down[8]) { SAVE.cam = SAVE.cam === 'wide' ? 'tv' : 'wide'; persist(); resize(); }
+  if (up.a) input.press = false; if (up.b || up.x && G.charge != null && !is.b) shootUp(); if (up.y && !is.rb) G.help = false;
+  if (hit.ls || hit.rs) skillDown(); if (up.ls || up.rs) input.jock = !!is.lt;
+  const rs = Math.hypot(q.rx, q.ry) > 0.62; if (rs && !padRs) { if (!has) switchPlayer(); else if (!u.lock) skillMove(u, q.rx, q.ry); } padRs = rs;
+  if (hit.view) { SAVE.cam = SAVE.cam === 'wide' ? 'tv' : 'wide'; persist(); resize(); }
 }
 
 // ---------- screens ----------
 const SCREENS = ['title', 'setup', 'help', 'squad', 'pause', 'brk', 'over'];
 function showScreen(id) { for (const s of SCREENS) $(s).hidden = s !== id; $('hud').classList.toggle('menu', !!id); if (id && !TOUCH) { const f = $(id).querySelector('.btn.pri'); if (f) setTimeout(() => f.focus({ preventScroll: true }), 30); } }
 let helpFrom = 'title';
-function openTitle() {
-  G.mode = 'title'; $('hud').hidden = true; G.paused = false;
-  const r = SAVE.rec, w = r.amateur[0] + r.pro[0] + r.world[0], d = r.amateur[1] + r.pro[1] + r.world[1], l = r.amateur[2] + r.pro[2] + r.world[2];
-  $('tRec').textContent = w + d + l ? 'Your record: won ' + w + ', drawn ' + d + ', lost ' + l : '';
-  soundLabels(); showScreen('title');
-  G.teams = [SAVE.mine, SAVE.opp]; G.cup = false; G.rules = { off: true, foul: true };
-  G.tac = [{ form: TEAMS[SAVE.mine].form, ment: 0 }, { form: TEAMS[SAVE.opp].form, ment: 0 }];
+function openTitle() { titleScreen(); if (STAGE.up) attract([SAVE.mine, SAVE.opp]); else finish(); }
+function titleScreen() {
+  G.mode = 'title'; G.title = true; $('hud').hidden = true; G.paused = false;
+  $('tRec').textContent = recordLine(SAVE.rec); soundLabels(); showScreen('title');
+}
+function attract(teams) {
+  G.mode = 'title'; G.teams = teams; G.cup = false; G.rules = { off: true, foul: true };
+  G.tac = teams.map((t) => ({ form: TEAMS[t].form, ment: 0 }));
   setPitch();
   G.stats = newStats();
   // behind the title the computer plays itself with no clock
@@ -2249,7 +2335,7 @@ $('tPlay').onclick = () => { audio(); buildSetup(); showScreen('setup'); };
 $('tHelp').onclick = () => { helpFrom = 'title'; showScreen('help'); };
 $('tSound').onclick = toggleSound; $('pSound').onclick = toggleSound;
 $('sBack').onclick = () => showScreen('title');
-$('sGo').onclick = () => { G.auto = false; startGame(); };
+$('sGo').onclick = kickOff;
 $('hBack').onclick = () => showScreen(helpFrom);
 $('pResume').onclick = togglePause;
 $('pTeam').onclick = () => openSquad('pause'); $('bTeam').onclick = () => openSquad('brk'); $('qBack').onclick = closeSquad;
@@ -2257,7 +2343,7 @@ $('bGo').onclick = () => { if (G.mode === 'break') nextHalf(); };
 $('pHelp').onclick = () => { helpFrom = 'pause'; showScreen('help'); };
 $('pQuit').onclick = () => { G.paused = false; if (AC) AC.resume(); openTitle(); };
 $('pauseB').onclick = () => { if (G.rep) skipReplay(); else togglePause(); };
-$('oAgain').onclick = () => { G.auto = false; startGame(); };
+$('oAgain').onclick = kickOff;
 $('oMenu').onclick = () => openTitle();
 document.addEventListener('visibilitychange', () => { if (document.hidden && !G.paused && !G.title && (G.mode === 'live' || G.mode === 'dead' || G.mode === 'so')) togglePause(); });
 
@@ -2420,25 +2506,25 @@ function markMe(u) {
 }
 // the controls for what you're doing right now, bottom left on a computer (H hides it): the basics, then the extras.
 // Each row is the job, the key and the controller button
-const MV = ['Move', 'W A S D', 'Left stick'], RN = ['Sprint', 'Shift', 'RT'];
+const MV = ['Move', 'WASD', 'Left stick'], RN = ['Sprint', 'Shift', 'RT'];
 const KEYS = {
   ball: ['With the ball', [MV, RN, ['Pass', 'J', 'A'], ['Through ball', 'L', 'Y'], ['Lob / cross', 'I', 'X'], ['Shoot (hold)', 'K / Space', 'B']], [['Skill move', 'F', 'Right stick'], ['Curled shot, driven pass', 'E +', 'RB +'], ['Chip, one-two', 'Q +', 'LB +']]],
   deep: ['With the ball', [MV, RN, ['Pass', 'J', 'A'], ['Through ball', 'L', 'Y'], ['Long ball', 'I', 'X'], ['Clear it (hold)', 'K / Space', 'B']], [['Skill move', 'F', 'Right stick'], ['Driven pass', 'E + J', 'RB + A'], ['One-two', 'Q + J', 'LB + A']]],
   air: ['Ball on its way', [['Shoot first time', 'K / Space', 'B'], ['Pass first time', 'J', 'A'], ['Head it on or in', 'J / K', 'A / B']], []],
-  restart: ['Restart', [['Aim', 'W A S D', 'Left stick'], ['Pass', 'J', 'A'], ['Long', 'I', 'X']], []],
+  restart: ['Restart', [['Aim', 'WASD', 'Left stick'], ['Pass', 'J', 'A'], ['Long', 'I', 'X']], []],
   corner: ['Corner', [['Near or far post', 'W / S', 'Left stick'], ['Cross', 'I', 'X'], ['Short pass', 'J', 'A']], []],
-  fk: ['Free kick', [['Aim', 'W A S D', 'Left stick'], ['Bend it', 'Q / E', 'LB / RB'], ['Shoot (hold)', 'K / Space', 'B'], ['Pass', 'J', 'A'], ['Cross', 'I', 'X']], []],
-  pen: ['Penalty', [['Aim', 'W A S D', 'Left stick'], ['Shoot (hold)', 'K / Space', 'B']], []],
+  fk: ['Free kick', [['Aim', 'WASD', 'Left stick'], ['Bend it', 'Q / E', 'LB / RB'], ['Shoot (hold)', 'K / Space', 'B'], ['Pass', 'J', 'A'], ['Cross', 'I', 'X']], []],
+  pen: ['Penalty', [['Aim', 'WASD', 'Left stick'], ['Shoot (hold)', 'K / Space', 'B']], []],
   save: ['Your keeper', [['Dive left or right', 'A / D', 'Left stick']], []],
   def: ['Defending', [MV, RN, ['Tackle (hold: close down)', 'J', 'B'], ['Slide tackle', 'K / Space', 'X'], ['Switch player', 'Q', 'LB']], [['Call a second man (hold)', 'E', 'RB'], ['Jockey (hold)', 'F', 'LT']]]
 };
 let keyMode = null;
 function keyGuide(mode) {
-  if (TOUCH || SAVE.keys === false) mode = '';
+  if (TOUCH && !PAD.on || SAVE.keys === false) mode = '';
   if (mode === keyMode) return; keyMode = mode;
   const el = $('keys'); el.hidden = !mode; if (!mode || !KEYS[mode]) { el.hidden = true; return; }
-  const [t, rows, more] = KEYS[mode], line = (c) => ([a, k, g]) => '<div class="' + c + '"><span>' + a + '</span><b>' + (padOn ? g : k).split(' / ').map((x) => '<kbd>' + x + '</kbd>').join('') + '</b></div>';
-  el.innerHTML = '<div class="ttl">' + t.toUpperCase() + '</div>' + rows.map(line('')).join('') + more.map(line('xt')).join('') + '<div class="foot">' + (padOn ? 'Start: pause and team' : 'T team · C camera · H hides this') + '</div>';
+  const [t, rows, more] = KEYS[mode], line = (c) => ([a, k, g]) => '<div class="' + c + '"><span>' + a + '</span><b>' + (PAD.on ? padSays(g) : k).split(' / ').map((x) => '<kbd>' + x + '</kbd>').join('') + '</b></div>';
+  el.innerHTML = '<div class="ttl">' + t.toUpperCase() + '</div>' + rows.map(line('')).join('') + more.map(line('xt')).join('') + '<div class="foot">' + (PAD.on ? PAD.name('menu') + ': pause and team' : 'T team · C camera · H hides this') + '</div>';
 }
 const rc = $('radar').getContext('2d');
 function drawRadar() {
@@ -2500,6 +2586,7 @@ function frame(now) {
   requestAnimationFrame(frame);
   let dt = (now - last) / 1000; last = now; if (dt > 0.1) dt = 0.1;
   frameMs = frameMs * 0.95 + dt * 50;
+  if (!STAGE.up || STAGE.busy) return readPad(); // nobody to draw yet: only the menus
   if (!LKF.hold) readPad(dt); // hold: the teams are lining up, or celebrating after a win
   if (G.rep && !G.paused) stepReplay(dt);
   if (!G.paused && !G.freeze && !G.rep && !LKF.hold) { acc += dt; while (acc >= STEP) { acc -= STEP; sim(STEP); if (input.shoot && G.charge != null) { G.charge = Math.min(1.08, G.charge + STEP * 0.95); if (G.charge >= 1.08) shootUp(); } } }
@@ -2509,6 +2596,9 @@ function frame(now) {
     if (G.mode === 'dead' && G.next && G.next.goal && G.deadT > 2.6 && !G.next.seen && !G.auto && !G.title && SAVE.replay !== false) { G.next.seen = true; startReplay(); }
     moveOfficials(dt);
   }
+  // paused, nothing moves: two more pictures, then none until something that shows changes (stir) or the match goes on
+  if (!G.paused) still = 0; else if (still++ > 1) return rest(true);
+  rest(false);
   animatePlayers(G.paused ? 0 : dt, now);
   const b = G.ball;
   const bs = Math.hypot(b.vx, b.vz); if (bs > 0.1) { ballMesh.rotation.x += b.vz / BR * dt; ballMesh.rotation.z -= b.vx / BR * dt; }
@@ -2538,13 +2628,75 @@ function frame(now) {
   if (G.hintT > 0 && !G.paused && G.mode !== 'dead') { G.hintT -= dt; if (G.hintT <= 0) $('hint').hidden = true; }
   updateCam(G.paused ? 0 : dt); if (LKF.step) LKF.step(G.paused ? 0 : dt); lighten();
   renderer.render(scene, camera);
+  if (curtain) { curtain = false; $('loading').className = 'off'; }
 }
+for (const e of ['click', 'keyup', 'pointerup']) addEventListener(e, stir, true); // (a look put on from the pause menu)
+document.addEventListener('visibilitychange', stir); canvas.addEventListener('webglcontextrestored', repaint);
 
 // ---------- start ----------
-function boot() { $('loading').hidden = true; openTitle(); }
+// The menu is there at once. The officials, the men and the grass are made behind it a few milliseconds at a time, their pictures sent to the
+// graphics chip one by one and every shader made ready, and only then does the match behind the menu start. Someone who presses Kick off
+// before that, or picks other clubs, waits behind the loading screen while the rest is made in bigger steps.
+// up: it all stands. busy: a match is getting ready. ms: how long to work before letting the page have a turn. rush: all at once (tests)
+const STAGE = { up: false, busy: false, ms: 10, rush: false, it: null, done: null };
+let curtain = true, resting = false; // the loading screen is in front; nothing is being drawn
+function rest(on) { if (on === resting) return; resting = on; if (window.AutoRes) AutoRes.hold(on); } // a page that draws nothing looks fast, one that is building looks slow: neither says how sharp the picture can be
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+async function run(it) { // works through a list of small steps
+  let t = performance.now();
+  for (let r = it.next(); !r.done; r = it.next()) { if (r.value) await r.value; else if (performance.now() - t > (document.hidden ? 200 : STAGE.ms)) await wait(0); else continue; t = performance.now(); }
+}
+function* building(teams) {
+  yield wait(0); // the page first
+  for (let i = 0; i < 3; i++) { officials.push(official(i)); yield; }
+  while (!letters.in && !STAGE.rush && performance.now() - letters.t < 1500) yield wait(16);
+  yield* getReady(teams);
+  if (!STAGE.rush) { yield* shaders(); yield* drawOnce(); }
+  yield* getReady(teams); // (whatever a look has changed meanwhile: locker.js comes in late)
+}
+// Every shader, one at a time: asked for, waited for without holding the page, and then read (a browser that can't make them side by side
+// holds the page at that moment, so it gets a turn after each)
+function* shaders() {
+  const L = []; scene.traverse((o) => { if (o.material) L.push(o); }); for (const o of L) { renderer.compile(o, camera, scene); yield; }
+  yield Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), wait(1000)]); // (no longer than that: from there on the page asks for them one by one)
+  for (const p of [...renderer.info.programs]) { p.getUniforms(); yield; }
+}
+// Everything is drawn once before it is needed, because a graphics chip leaves some of the work until then: a few things at a time, onto a
+// picture of 4 dots nobody sees, with a marker after each lot that the chip has to reach before the next goes in. The page never stands still for it, and
+// after about a second of waiting (a very slow chip, or one that never answers) the rest goes in without.
+// (isXRRenderTarget: three.js then uses the very shaders it uses for the screen)
+function* drawOnce() {
+  const gl = renderer.getContext(), marks = [], list = [], c = camera.clone(); c.layers.set(1); c.position.set(0, 22, 40); c.lookAt(0, 0, 0);
+  let waits = 200; const behind = (n) => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n && !STAGE.rush && waits-- > 0; };
+  scene.traverseVisible((o) => { if (o.isLight) o.layers.enable(1); else if (o.isMesh) list.push([o, o.frustumCulled]); });
+  list.sort((a, b) => b[0].castShadow - a[0].castShadow || a[0].isSkinnedMesh - b[0].isSkinnedMesh); // the first lot has both kinds of shadow in it, so the others can do without
+  const dot = new THREE.WebGLRenderTarget(4, 4); dot.isXRRenderTarget = true; dot.texture.colorSpace = renderer.outputColorSpace; dot.texture.internalFormat = 'RGBA8';
+  while (list.length && !STAGE.rush) {
+    while (behind(STAGE.busy ? 4 : 1)) yield wait(4);
+    const some = list.splice(0, STAGE.busy ? 16 : 6); for (const [o] of some) { o.layers.enable(1); o.frustumCulled = false; }
+    renderer.setRenderTarget(dot);
+    try { renderer.render(scene, c); marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); } finally { renderer.shadowMap.autoUpdate = false; renderer.setRenderTarget(null); for (const [o, f] of some) { o.layers.disable(1); o.frustumCulled = f; } }
+    yield;
+  }
+  renderer.shadowMap.autoUpdate = true; while (behind(0)) yield wait(4);
+  for (const m of marks) gl.deleteSync(m); dot.dispose();
+}
+function arrive() { if (STAGE.up) return; STAGE.up = true; attract(G.teams); }
+function finish() { STAGE.rush = true; while (!STAGE.it.next().done); arrive(); }
+// Kick off, and Play again: at once if the men and the grass are there (they are, for the two clubs behind the menu)
+async function kickOff() {
+  if (STAGE.busy) return; const teams = [SAVE.mine, SAVE.opp];
+  if (STAGE.up && toMake(teams) < 7) return startGame();
+  audio(); STAGE.busy = true; STAGE.ms = 40; $('hud').hidden = true; showScreen(null); $('loading').className = 'say'; curtain = true; rest(true);
+  try { await STAGE.done; G.teams = teams; await run(getReady(teams)); } catch (e) { console.error(e); } // (then startGame makes the rest itself)
+  STAGE.busy = false;
+  startGame();
+}
+rest(true); titleScreen(); G.teams = [SAVE.mine, SAVE.opp];
+STAGE.it = building(G.teams); STAGE.done = run(STAGE.it).catch((e) => console.error(e)).then(arrive); // (whatever it could not get ready, the match makes when it needs it)
+if (early) $(early).click();
 if (TEST) window.__ps = { SAVE, FORMS, squadOf, nextHalf, beginSP, foul, book, doSub, offside, startShootout, setForm, openSquad, stopPlay, endHalf, plan, homeSpot, skillDown, skillMove, readPad, REC, officials, minNow, goalX, anim: (dt, now) => { animatePlayers(dt, now); updateCam(dt); fans.tick(dt); }, G, sim, startGame, giveBall, goal, drawPitch: () => drawPitch(TEAMS[0]), openTitle, kickoff, shoot, doPass, tackle, slideTackle, switchPlayer, passDown, shootDown, shootUp, input, holder, keeper, camera, scene, renderer, drawRadar, info: () => renderer.info.render, frameMs: () => frameMs, showScreen };
 requestAnimationFrame(frame);
-setTimeout(boot, 30);
 </script>
 <script src="/analytics/tracker.js" data-site="pitchside" defer></script>
 </body>

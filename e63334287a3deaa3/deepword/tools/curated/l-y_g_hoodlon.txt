@@ -45,3 +45,126 @@ Muswell Hill
 Shepherd's Bush
 Crouch End
 Pimlico
+
+[add]
+Eltham
+Carshalton
+Carshalton Beeches
+Barbican
+Temple
+Strand|the strand
+Leicester Square
+Marble Arch
+Moorgate
+Aldgate
+Bishopsgate
+Smithfield
+Blackfriars
+London Bridge
+Old Street
+Westbourne Park
+Ladbroke Grove
+Kensal Rise
+Barons Court
+Ravenscourt Park
+Stamford Brook
+Turnham Green
+Heathrow
+Ealing Broadway
+Ealing Common
+Northfields
+South Ealing
+Little Ealing
+Cockfosters
+Alexandra Palace|ally pally
+Alexandra Park
+Hackney Downs
+Chipping Barnet
+Old Bexley|bexley village
+City of London|the city|square mile
+Regents Park
+Canada Water
+Greenwich Peninsula
+Queen Elizabeth Olympic Park|olympic park
+Royal Victoria Dock
+Royal Albert Dock
+Royal Arsenal|woolwich arsenal
+Paddington Basin
+Farnborough
+Downe
+Green Street Green
+Berrys Green
+Bensham Manor
+North Cheam
+Canbury
+Figges Marsh
+Maida Hill
+Cheapside
+Cornhill
+Fleet Street
+Ludgate Hill|ludgate
+St Pauls
+Monument
+Leadenhall
+Stepney Green
+Banglatown
+Dudden Hill
+Lower Edmonton
+Bush Hill Park
+Forty Hill
+Cann Hall
+Clayhall
+Mawneys
+Squirrels Heath
+Hacton
+Thames View
+Gallions Reach
+West Silvertown
+Green Street
+East Greenwich
+Lower Sydenham
+South Bermondsey
+Old Kent Road
+Champion Hill
+Goose Green
+Summerstown
+Lavender Hill
+Clapham Common
+Clapham Old Town
+Wandsworth Common
+Putney Heath
+Tooting Broadway
+Castelnau
+Hampton Court
+Wormholt
+Hurlingham
+Wormwood Scrubs
+Fulham Broadway
+Brompton
+Portobello|portobello road
+Golborne
+Olympia|kensington olympia
+Sloane Square
+The Boltons
+Northwood Hills
+Colham Green
+Hayes End
+Headstone
+Bruce Grove
+Noel Park
+White Hart Lane
+Brixton Hill
+Streatham Hill
+Streatham Common
+Peckham Rye
+Hounslow Heath
+Spring Grove
+Mudchute
+Island Gardens
+Lansbury
+Norwood
+South Lambeth
+Whitehall
+Brick Lane
+Battersea Power Station
+More London

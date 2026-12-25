@@ -43,3 +43,6 @@ risotto
 lobster bisque
 creme brulee
 mascarpone
+
+[drop]
+bhang lassi

@@ -40,3 +40,752 @@ clockwork level
 pirate ship
 train level
 ancient ruins
+
+[add]
+fire level|fire world
+snow level|snow world
+water world
+lava world
+ice world
+desert level|desert world
+forest level|forest world
+jungle level|jungle world
+cave level
+sky world|cloud world|cloud level
+space level|space world|outer space
+underwater level
+haunted level|ghost house|haunted mansion
+graveyard|cemetery level|cemetery
+crypt
+catacombs
+castle level
+bowser's castle
+final castle
+boss arena
+boss room
+mini boss level
+final level
+world 1-1
+overworld
+world map
+level select
+open world
+sandbox
+hub area
+safe room
+save room
+checkpoint room
+treasure room
+vault
+secret room
+hidden level
+secret world
+bonus stage
+bonus room
+challenge level
+challenge room
+trial level
+time trial
+speedrun level
+gauntlet
+arena
+battle arena
+coliseum level
+tournament
+gladiator pit
+colosseum arena
+grassland|plains
+meadow
+hills|rolling hills
+green hill
+prairie
+farmland
+countryside
+ranch
+barn level
+wheat field
+autumn level|fall level
+spring level
+summer level
+winter level|winter world
+snowy village
+frozen tundra|tundra
+arctic level|arctic
+antarctica
+ice cave
+ice palace|ice castle
+frozen castle
+ice temple
+snow fort
+ski resort
+snowy forest
+frozen waterfall
+ice rink level
+blizzard level
+north pole
+santa's workshop
+toy factory
+toy box world
+toy room
+bedroom level
+kitchen level
+giant kitchen
+bathroom level
+house level
+backyard
+garden level
+playground
+school level|high school
+classroom
+gym level
+office level|office building
+skyscraper
+penthouse
+elevator level
+apartment building
+hotel
+casino
+mall|shopping mall
+supermarket
+department store
+amusement park|theme park
+fairground
+funhouse
+house of mirrors
+roller coaster level
+ferris wheel
+water park
+zoo
+aquarium
+museum level
+art gallery|painting world
+painting level
+library level
+bookshelf world|book world
+storybook world
+fairy tale world
+nursery rhyme world
+dreamland
+cloud kingdom
+heaven|heaven level
+hell|hell level
+purgatory
+limbo
+afterlife
+spirit world
+ghost world
+astral plane
+void|the void
+nether|nether world
+the end
+abyss
+chaos realm
+dark realm
+light world
+twilight realm
+fairy world
+elf village
+dwarf mines
+goblin cave
+orc fortress
+dragon cave
+wizard's castle
+magic academy
+witch's hut
+witch forest
+mushroom forest
+giant mushroom level
+flower garden
+candy kingdom
+sweets world|sugar world
+cake world
+chocolate factory
+cookie world
+ice cream world
+gingerbread house
+cheese world
+fruit world
+vegetable world
+pastry world
+soda world
+bubble world
+balloon world
+paper world
+cardboard world
+lego world
+clay world
+pixel world
+8 bit world|retro world
+voxel world
+digital world|cyberspace
+virtual reality level
+matrix world
+internet world
+video game inside a video game
+arcade level
+pinball level
+board game world
+chess world
+card world
+dice world
+casino level
+puzzle world
+maze level|labyrinth
+mirror maze
+optical illusion level
+gravity level
+anti gravity level
+zero gravity level
+reverse gravity level
+upside down world
+tilting level
+rotating level
+moving platforms level
+falling platforms level
+disappearing platforms
+on off switch level
+switch palace
+key level
+lock and key level
+collectathon level
+hub world castle
+peach's castle
+lobby world
+tutorial island
+starting village|starting town
+home base
+base|headquarters
+camp|campsite
+outpost
+military base
+army base
+bunker
+trenches
+battlefield
+war zone
+no man's land
+beachhead|beach landing
+d day level
+city ruins
+post apocalyptic world|wasteland
+apocalypse level
+nuclear wasteland
+fallout shelter|vault level
+zombie city
+zombie level
+infected zone
+quarantine zone
+abandoned hospital
+asylum
+abandoned town
+ghost town
+abandoned mall
+abandoned factory
+abandoned mine|mine shaft
+mining level|mine cart level
+minecart ride
+rail level
+roller coaster ride
+train yard
+cargo ship
+container yard
+docks|docklands
+port|seaport
+pier
+boardwalk
+marina
+yacht
+cruise ship
+submarine level
+submarine
+underwater base
+underwater temple
+underwater ruins
+atlantis
+sunken city
+lost city
+el dorado
+shipwreck
+pirate cove
+pirate island
+treasure island
+skull island
+deserted island
+volcano level|volcano
+lava cave
+magma chamber
+fire temple
+fire castle
+hell castle
+lava lake
+lava fortress
+inside a volcano
+lava river
+sulfur pit
+geyser field
+hot springs
+crystal mines
+gem mine
+gold mine
+diamond mine
+coal mine
+quarry
+crystal palace
+glass world
+mirror palace
+ice crystal cave
+ancient temple
+aztec temple
+mayan temple
+jungle temple
+egyptian tomb
+egypt level
+pyramid level|inside the pyramid
+sphinx
+oasis
+mirage
+sandstorm level
+dunes|sand dunes
+badlands
+mesa
+red rock canyon
+grand canyon
+wild west|western town
+saloon
+frontier town
+mexico level
+mountain level
+mountain top|summit
+mountain pass
+cliffside
+cliff face
+climbing level
+waterfall level
+rapids
+rafting level
+river level
+lake level
+pond
+lagoon
+bay
+coast level|coastline
+seaside
+beach level
+surfing level
+tropical paradise
+rain forest level
+mangrove swamp
+bayou
+marsh|marshland
+bog
+murky swamp
+toxic swamp
+toxic waste level
+drain pipes
+pipe world
+pipe maze
+plumbing level
+factory level
+industrial level|industrial zone
+power plant
+nuclear plant|nuclear reactor
+reactor core
+refinery
+steel mill
+foundry
+assembly line
+robot factory
+clocktower|clock tower
+gear world
+steampunk city
+steampunk world
+airship level
+zeppelin
+biplane level
+sky fortress
+floating islands
+floating castle
+cloud city
+sky city
+sky temple
+sky islands
+star world
+stardust world
+galaxy level
+nebula
+black hole
+wormhole
+mars level|mars
+lunar base|moon base
+moon level
+space colony
+space ship level
+mothership
+alien mothership
+alien hive
+hive level
+insect world
+bug world
+ant hill|anthill
+spider cave|spider nest
+spider lair
+wasp nest
+beetle cave
+honey world
+tree level
+treetops|tree top village
+canopy
+giant beanstalk|beanstalk
+giant's castle
+giant land
+small world|tiny land
+shrink level
+microscopic world
+inside the body|body level
+stomach level
+blood vessels
+brain level
+heart level
+inside a computer
+circuit board level
+motherboard level
+server room
+data center
+hacking level|hacking minigame
+cyberpunk city
+neon district
+tokyo level
+chinatown
+japanese village
+feudal japan
+ninja village
+ninja castle
+samurai castle
+shrine|shinto shrine
+bamboo grove
+pagoda
+great wall
+chinese palace
+forbidden city
+dojo
+monastery
+mountain temple
+himalayas
+tibet level
+india level
+jungle ruins
+savannah level
+safari level
+african village
+arabian nights level|arabian city
+bazaar|market
+palace level
+sultan's palace
+throne room
+royal court
+ballroom
+dining hall
+great hall
+kitchen
+dungeon level
+prison|jail level
+prison break level
+cell block
+torture chamber
+sewers under the castle
+castle courtyard
+castle walls|ramparts
+drawbridge
+moat
+gatehouse
+keep
+tower level
+bell tower
+lighthouse level
+windmill
+watermill
+mill
+bakery
+blacksmith shop
+tavern|inn
+item shop|shop level
+merchant
+town square
+marketplace
+village level
+medieval town
+medieval castle
+viking village
+norse world|asgard
+valhalla
+olympus|mount olympus
+underworld level|hades
+greek temple
+roman city
+roman colosseum
+ancient greece level
+ancient rome level
+ancient egypt level
+ancient china level
+stone age level|caveman level
+dinosaur world|dino world
+jurassic level
+lost world
+prehistoric jungle
+ice age level
+fossil cave
+volcanic island
+mushroom kingdom level
+toad town
+koopa kingdom
+star road
+special world
+world 9
+dark land
+pipe land
+sky land
+water land
+ice land
+desert land
+cookie land
+moo moo farm
+luigi's mansion
+boo's mansion
+ghost ship level
+pirate ship level
+haunted ship
+ship graveyard
+ghost train
+moving train
+speeding train
+bullet train
+subway level|subway tunnels
+metro
+tram
+bus level
+car chase
+highway chase
+motorcycle level
+bike level
+skateboard level|skate park
+snowboard level
+ski level
+sledding level
+bobsled level
+kart track
+race course
+circuit
+speedway
+drift track
+rally stage
+off road track
+mud track
+dirt track
+motocross track
+drag strip
+street race
+night race
+city streets
+downtown
+suburbs
+neighborhood
+residential area
+cul de sac
+farm level
+pig farm
+chicken coop
+cornfield
+corn maze
+haunted corn maze
+pumpkin patch
+halloween town
+spooky level
+horror level
+nightmare level
+creepy forest
+cursed forest
+lost woods
+fairy forest
+glowing forest
+crystal forest
+petrified forest
+dead forest
+burning forest
+forest temple
+water temple
+shadow temple
+spirit temple
+light temple
+earth temple
+wind temple
+air temple
+thunder level
+lightning level
+electric level
+storm world
+tornado level
+hurricane level
+rain level
+snowstorm level
+sunset level
+sunrise level
+dark level
+blackout level|lights out level
+dark room
+shadow realm
+negative world
+glitch level
+corrupted world
+debug room
+minus world
+test level
+developer room
+easter egg level
+cow level|secret cow level
+credits level
+ending level
+epilogue
+prologue
+intro level
+opening level
+training level
+practice room
+sparring room
+shooting range
+firing range
+target range
+obstacle course
+assault course
+parkour level
+free running level
+climbing wall
+rooftop chase
+roof level
+balcony
+ledge level
+window washing level
+construction level
+crane level
+scaffolding
+demolition site
+scrapyard
+garbage dump|landfill
+recycling plant
+wastewater plant
+water treatment plant
+dam level
+reservoir
+hydro plant
+lighthouse island
+oil platform
+offshore rig
+arctic base
+research station
+science lab
+secret lab
+underground lab
+government facility
+area 51
+alien base
+ufo
+crash site
+meteor crater
+asteroid
+comet
+space debris
+space junk
+orbit
+satellite
+space elevator
+ring world|halo ring
+dyson sphere
+alien jungle
+alien desert
+alien ocean
+crystal planet
+ice planet
+lava planet
+gas giant
+desert planet
+water planet
+jungle planet
+forest moon
+toxic planet
+rogue planet
+death star
+star destroyer
+spaceport
+space bar
+space station level
+derelict ship
+abandoned spaceship
+escape pod
+airlock
+cargo hold
+engine room
+bridge level
+command center
+control room
+hangar
+launch pad
+silo|missile silo
+nuclear bunker
+underground city
+underground bunker
+underground tunnels
+tunnels
+catwalks
+ventilation shafts|vents
+elevator shaft
+stairwell
+basement
+attic
+cellar|wine cellar
+garage level
+parking garage
+parking lot level
+gas station
+diner
+motel
+truck stop
+desert highway
+route 66
+gas station level
+airport level
+plane level|airplane level
+cockpit
+falling plane
+skydiving level
+parachute level
+wing walking
+flying ship
+dragon riding level
+flying level on a dragon
+bird level
+bird's nest
+eagle's nest
+cliff nest
+mountain cave
+ice mountain
+snowy peak
+everest
+jungle river
+amazon
+nile
+african savanna
+outback
+australia level
+kangaroo level
+rainforest canopy
+coral reef level
+kelp forest
+ocean floor
+deep sea level|deep ocean
+abyssal plain
+ice sheet
+iceberg
+glacier level
+north pole level
+south pole level
+penguin level
+polar world

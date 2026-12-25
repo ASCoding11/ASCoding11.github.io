@@ -41,3 +41,299 @@ Lemmings
 Spyro
 Civilization
 Myst
+
+[add]
+Call of Duty|cod
+Grand Theft Auto|gta
+Halo
+God of War
+Assassin's Creed|assassins creed
+Battlefield
+Resident Evil|biohazard
+Silent Hill
+Metal Gear|metal gear solid
+Mortal Kombat
+Fallout
+Far Cry
+Gears of War|gears
+BioShock|bioshock
+Borderlands
+Mass Effect
+Dragon Age
+The Witcher|witcher
+Dark Souls
+Red Dead|red dead redemption
+Saints Row
+Just Cause
+Hitman
+Max Payne
+Doom
+Quake
+Wolfenstein
+Diablo
+Destiny
+Ghost Recon|tom clancy's ghost recon
+The Division|tom clancy's the division
+Yakuza|like a dragon
+Devil May Cry
+Bayonetta
+Nier
+The Last of Us|last of us
+Killzone
+Gravity Rush
+Dead Space
+Dead Rising
+Left 4 Dead
+Payday
+Sniper Elite
+Mafia
+Crysis
+Dying Light
+Dead Island
+State of Decay
+Dishonored
+Prey
+The Evil Within
+Metro
+S.T.A.L.K.E.R.|stalker
+Thief
+Duke Nukem
+Painkiller
+Medal of Honor
+Sniper Ghost Warrior
+Counter-Strike|counter strike
+Unreal Tournament
+Turok
+Red Steel
+Metroid Prime
+Star Wars Rogue Squadron|rogue squadron
+Star Wars X-Wing|x-wing
+Star Wars Jedi
+Outlast
+Amnesia
+The Dark Pictures Anthology|dark pictures
+Layers of Fear
+Alan Wake
+Poppy Playtime
+Granny
+Baldi's Basics|baldis basics
+Ice Scream
+Evil Nun
+Garten of Banban
+Dark Deception
+Ghost of Tsushima|ghost of yotei
+Death Stranding
+Kingdom Come Deliverance
+Batman Arkham|arkham
+Middle-earth Shadow of Mordor|shadow of mordor
+Lego Jurassic World
+Lego Lord of the Rings
+Lego City
+Lego Ninjago
+Lego Pirates of the Caribbean
+Lego Island
+Lego DC|lego dc super heroes
+Epic Mickey
+Cars video games|cars games
+Shrek games|shrek video games
+Ben 10 games|ben 10
+Scooby-Doo games
+Club Penguin
+Toy Story games
+Kingdom Rush
+Jetpack Joyride
+Doodle Jump
+Hill Climb Racing
+Real Racing
+Infinity Blade
+Alto|altos adventure
+Into the Dead
+Dumb Ways to Die
+Sago Mini
+Puzzle Quest
+Zuma
+Lumines
+Picross
+World of Goo
+Zoo Keeper
+Sam and Max|sam & max
+Life Is Strange
+Gabriel Knight
+Phantasmagoria
+Discworld
+Deponia
+Danganronpa
+The Longest Journey|dreamfall
+Moving Out
+Buzz!|buzz quiz
+Scene It
+Jeopardy
+Who Wants to Be a Millionaire
+Karaoke Revolution
+Lips
+Wii Fit
+Wii Play
+Wii Party
+Big Brain Academy
+1-2-Switch|1 2 switch
+PowerWash Simulator
+House Flipper
+Car Mechanic Simulator
+Surgeon Simulator
+Jurassic World Evolution
+Two Point|two point hospital
+Theme Hospital|theme park
+Railroad Tycoon
+Transport Tycoon
+Sid Meier's Pirates|pirates
+My Time at|my time at portia
+Barbie games|barbie video games
+Bratz games
+Dogz|catz
+Spore
+Black and White|black & white
+Cannon Fodder
+Sensible Soccer
+Don't Starve|dont starve
+Hades
+Risk of Rain
+Enter the Gungeon
+The Binding of Isaac|binding of isaac
+Spelunky
+Super Meat Boy
+Trine
+Psychonauts
+Yooka-Laylee|yooka laylee
+Pandemonium
+Jumping Flash
+Wonder Boy
+Adventure Island
+Beyond Good and Evil
+The Crew
+Rocksmith
+DJ Hero
+Dirt
+Project CARS|project cars
+Assetto Corsa
+Driver
+Sonic Riders
+Sonic Racing
+Excitebike|excite
+Wave Race
+1080
+Air Conflicts
+Steel Battalion
+Armored Core
+Mobile Suit Gundam games|gundam
+NFL Blitz
+FIFA|fifa games
+Def Jam
+WWF SmackDown|smackdown
+Snowboard Kids
+Cool Boarders
+Top Spin
+MVP Baseball
+R.B.I. Baseball|rbi baseball
+Ken Griffey Jr. Baseball
+Mutant League
+Pro Evolution Soccer|pes|efootball|winning eleven
+Tecmo Bowl
+Mario Sports
+Super Mario Galaxy
+Donkey Kong Country
+Mario vs. Donkey Kong|mario vs donkey kong
+Mario Baseball|super mario stadium
+Mario Hoops
+Mario + Rabbids|mario rabbids
+Hyrule Warriors
+Fire Emblem Warriors
+Pokemon Ranger|pokémon ranger
+Pokemon Stadium|pokémon stadium
+Pokemon Snap|pokémon snap
+Pokemon Rumble|pokémon rumble
+Pokemon Colosseum|pokémon colosseum
+Pokemon Pinball|pokémon pinball
+Detective Pikachu
+Dragon Quest Builders
+Bravely Default
+Octopath Traveler
+The Legend of Heroes|trails
+Breath of Fire
+Final Fantasy Tactics
+Tactics Ogre
+Neverwinter Nights
+Pillars of Eternity
+Pathfinder
+Wasteland
+Torchlight
+Path of Exile
+Dragon's Dogma|dragons dogma
+Dungeon Siege
+Eye of the Beholder
+Dungeon Master
+Might and Magic
+Heroes of Might and Magic
+Two Worlds
+Ragnarok Online
+MapleStory
+Okami
+Onimusha
+Strider
+Marvel vs. Capcom|marvel vs capcom
+Capcom vs. SNK|capcom vs snk
+Rival Schools
+Power Stone
+1942|19xx
+Killer Instinct
+Dead or Alive
+Tobal
+Primal Rage
+Clay Fighter
+Fighting Vipers
+Granblue Fantasy Versus
+Melty Blood
+Persona 4 Arena
+Dragon Ball Xenoverse
+One Piece Pirate Warriors
+Red Alert|command and conquer red alert
+Age of Mythology
+Rise of Nations
+Crusader Kings
+Frostpunk
+Homeworld
+Supreme Commander
+Dawn of War|warhammer 40000 dawn of war
+Halo Wars
+The Battle for Middle-earth|battle for middle earth
+Sudden Strike
+Lode Runner
+Dig Dug
+Galaxian|galaga
+Space Invaders
+Mario Bros.|mario bros
+Pitfall
+Joust
+Arkanoid
+Gauntlet
+Rampage
+Parodius
+TwinBee
+Ikari Warriors
+Teenage Mutant Ninja Turtles games|tmnt
+Shinobi
+DuckTales
+Wrecking Crew
+Battletoads
+Banjo
+Diddy Kong Racing
+R.C. Pro-Am|rc pro am
+Wizards and Warriors
+Elite Beat Agents|ouendan
+Theatrhythm
+Groove Coaster
+Cytus
+Deemo
+Math Blaster
+Mavis Beacon
+JumpStart
+Prince of Persia Sands of Time

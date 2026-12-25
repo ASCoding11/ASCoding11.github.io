@@ -49,7 +49,7 @@
   <section class="card"><ol class="slots" id="slots"></ol></section>
 </main>
 <script src="../football-data/players.js"></script>
-<script src="../football-data/kit.js"></script>
+<script src="../football-data/kit.js?v=20261225"></script>
 <script src="lists.js"></script>
 <script>
 (function(){
@@ -58,8 +58,10 @@ const K=window.FBK,$=K.$,esc=K.esc,norm=K.norm,SLUG='top-bins',SECS=180;
 const L=window.FB_TOPLISTS||[];
 const BYN={};K.PL.forEach(p=>BYN[p.name]=p);
 // Every entry's accepted spellings (its own, plus the player's from players.js when the name matches one there).
+// The last word of a name alone counts too, unless two names end in it (Leicester City, Manchester City).
+const lastWord=n=>norm(n).split(' ').pop(),only=(type,w)=>new Set(L.filter(l=>l.type===type).flatMap(l=>l.e.map(e=>e[1])).filter(n=>lastWord(n)===w)).size===1;
 L.forEach(l=>l.e.forEach(e=>{const p=BYN[e[1]];e.terms=[norm(e[1])].concat(String(e[2]||'').split('|').filter(Boolean).map(norm));if(p)p.terms.forEach(t=>{if(e.terms.indexOf(t)<0)e.terms.push(t)});
-  const w=norm(e[1]).split(' ');if(!p&&w.length>1&&e.terms.indexOf(w[w.length-1])<0)e.terms.push(w[w.length-1]);e.pid=p?p.id:null}));
+  const w=norm(e[1]).split(' ');if(!p&&w.length>1&&e.terms.indexOf(w[w.length-1])<0&&only(l.type,w[w.length-1]))e.terms.push(w[w.length-1]);e.pid=p?p.id:null}));
 // Suggestion lists by type: never just the answers, so the box doesn't give anything away.
 const ITEMS={player:K.playerItems.slice(),club:[],nation:[]};
 const seen={player:{},club:{},nation:{}};K.PL.forEach(p=>seen.player[p.name]=1);
@@ -68,13 +70,13 @@ Object.keys(K.F.NATIONS).map(c=>K.F.NATIONS[c][0]).concat(['Greece','Peru','Para
 L.forEach(l=>l.e.forEach(e=>{const t=l.type;if(seen[t][e[1]]){const it=ITEMS[t].find(x=>x.label===e[1]);if(it)e.terms.forEach(x=>{if(it.terms.indexOf(x)<0)it.terms.push(x)});return}seen[t][e[1]]=1;ITEMS[t].push({key:t+':'+e[1],label:e[1],terms:e.terms.slice()})}));
 K.setup({slug:SLUG,name:'Top Bins',kicker:'Name the whole list',distKeys:['0','1','2','3','4','5','6','7','8','9','10'],distLabel:'Entries found',
   how:'<ul><li>Each day there\'s one football list, like the <b>Premier League\'s all-time top scorers</b> or <b>every country that has won the Euros</b>.</li><li>Press <b>Start</b> and name as many entries as you can in <b>'+(SECS/60)+' minutes</b>. Order doesn\'t matter; each right answer drops into its slot.</li><li>Accents and spelling of well-known nicknames don\'t matter ("Mbappe" works). Wrong answers cost nothing.</li><li>Find at least <b>half</b> the list to count as a win and keep your streak.</li><li>Lists only use records that are settled, as of 2025. <b>Unlimited</b> replays random lists without touching your stats.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 let mode='daily',S=null,tick=0,picker=null,lastFound=-1;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+const dayKeyS=()=>SLUG+':day:'+K.day();
 const newState=i=>({i,f:[],t0:0,done:false,el:0});
 function load(){
   clearInterval(tick);
-  if(mode==='daily'){const i=K.dailyIndex(L.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i)}
+  if(mode==='daily'){K.openDay();const i=K.dailyIndex(L.length,SLUG),sv=K.store.get(dayKeyS(),null);S=sv&&sv.i===i?sv:newState(i)}
   else S=newState(Math.floor(Math.random()*L.length));
   const l=L[S.i];
   picker=K.picker($('pick'),{items:ITEMS[l.type],placeholder:l.type==='club'?'Name a club…':l.type==='nation'?'Name a country…':'Name a player…',button:'Go',onPick:it=>{guess(it);return true}});

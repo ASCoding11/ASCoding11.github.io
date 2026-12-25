@@ -43,3 +43,496 @@ ramune
 irn-bru
 cheerwine
 egg cream
+
+[add]
+Coca-Cola|coca cola|coke classic
+Champagne
+Prosecco
+Cava
+Sparkling wine
+Asti spumante|asti
+Lambrusco
+Moscato d'Asti
+Cremant
+Sekt
+Franciacorta
+Pet nat|petillant naturel
+Vinho verde
+Mimosa
+Bellini
+Kir royale
+French 75
+Aperol spritz|spritz
+Bucks fizz
+Gin fizz
+Ramos gin fizz
+Sloe gin fizz
+Tom Collins
+Mojito
+Paloma
+Moscow mule
+Dark and stormy
+Cuba libre
+Rum and coke
+Whiskey highball|highball
+Vodka soda
+Gin and tonic
+Tinto de verano
+Shandy
+Radler
+Snakebite
+Beer
+Lager
+Pilsner
+IPA
+Ale
+Stout
+Wheat beer|hefeweizen
+Sour beer
+Hard cider|cider
+Perry
+Hard seltzer
+White Claw
+Truly
+Bud Light Seltzer
+High Noon
+Hard kombucha
+Hard root beer
+Malt liquor
+Smirnoff Ice
+Mike's Hard Lemonade|mikes hard lemonade
+Twisted Tea
+Seltzer water|seltzer
+Soda water
+Mineral water|sparkling mineral water
+Fizzy water
+Carbonated water
+Gerolsteiner
+Badoit
+San Benedetto
+Ferrarelle
+Vichy Catalan
+Apollinaris
+Pellegrino
+Mountain Valley sparkling
+Saratoga sparkling
+Voss sparkling
+Evian sparkling|evian
+Volvic
+Schweppes soda water
+Canada Dry club soda
+Hal's New York seltzer
+Vintage seltzer
+Klarbrunn
+Aura Bora
+AHA sparkling
+Dasani sparkling
+Bubly bounce
+Sparkling Ice Plus
+Spindrift Spiked
+Polar seltzer'ade
+Clearly Canadian
+Ocean Spray sparkling
+Martinelli's|martinellis
+Welch's sparkling|welchs sparkling grape juice
+Appletiser
+Grapetiser
+Shloer
+Belvoir
+Fentimans
+Fever-Tree|fever tree
+Q Mixers|q tonic
+Bundaberg
+Bundaberg ginger beer
+Reed's ginger beer|reeds
+Gosling's ginger beer
+Fever-Tree ginger beer
+Old Jamaica ginger beer
+Crabbie's|crabbies
+Bruce Cost ginger ale
+Blenheim ginger ale
+Boylan|boylan bottling
+Sprecher
+Virgil's|virgils
+IBC root beer|ibc
+Dad's root beer|dads root beer
+Hires root beer|hires
+Frostie
+Stewart's|stewarts
+Henry Weinhard's|henry weinhards
+Abita root beer
+Bundaberg root beer
+Diet A&W|diet a and w
+Diet Dr Pepper
+Diet Sprite|sprite zero
+Diet 7up
+Fanta Zero
+Fanta orange
+Fanta grape
+Fanta strawberry
+Fanta pineapple
+Fanta lemon
+Fanta apple
+Fanta melon
+Fanta pink grapefruit
+Fanta blue
+Fanta Madness|fanta pina colada
+Fanta cassis
+Pepsi Max Cherry
+Pepsi Lime
+Diet Cherry Coke
+Coke Zero Cherry
+Coca-Cola Vanilla
+Coca-Cola Zero Sugar
+Coca-Cola Light|coke light
+Mountain Dew Live Wire
+Mountain Dew Major Melon
+Mountain Dew Spark
+Mountain Dew Pitch Black
+Mountain Dew Typhoon
+Mountain Dew Supernova
+Mountain Dew Whiteout
+Mountain Dew Frost Bite
+Mountain Dew Purple Thunder
+Mountain Dew Sweet Lightning
+Mountain Dew Ultra Violet
+Mountain Dew Distortion
+Mountain Dew Solar Flare
+Mtn Dew Kickstart|kickstart
+7 Up Cherry|cherry 7up
+7 Up Tropical
+Sierra Mist Cranberry
+Starry Zero
+Squirt Ruby Red
+Sunkist Grape
+Sunkist Strawberry
+Sun Drop
+Big Red Zero
+Red Rock ginger ale
+Schweppes Bitter Lemon|bitter lemon
+Schweppes ginger ale
+Schweppes tonic
+Indian tonic
+Lemon tonic
+Elderflower tonic
+Pink grapefruit soda
+Blood orange soda
+San Pellegrino Melograno
+San Pellegrino Pompelmo
+Aranciata Rossa
+Chinotto
+Sanbitter|sanbittèr
+Crodino
+Gazzosa
+Spuma
+Cedrata
+Oransoda
+Lurisia
+Galvanina
+Abbondio
+Brio|brio chinotto
+Orangina Rouge
+Pschitt
+Oasis
+Breizh Cola
+Gini
+Gazouz
+Hamoud Boualem
+Selecto
+Mirinda orange
+Teem
+Champion soda
+Mountain Dew Code Red
+Barr Irn-Bru|irn-bru
+Barr's
+Barr Cream Soda
+Red Kola
+American Cream Soda
+Tizer Red
+Ribena sparkling
+Lucozade
+Lucozade Energy
+Lucozade Sport
+Lucozade Orange
+Panda Pops|panda pop
+Cresta
+Corona soft drinks
+Dandelion & burdock
+Ben Shaw's|ben shaws
+Fentimans Rose Lemonade|rose lemonade
+Victorian lemonade
+Cloudy lemonade
+Sparkling lemonade
+R Whites
+Fanta Fruit Twist
+Sprite Zero
+Club Orange|club
+Club Lemon
+TK|tk lemonade
+Cidona
+Football Special
+Pepsi Max Raspberry
+Lift
+Kirks
+Kirks Pasito
+Passiona
+Sarsaparilla Bundaberg
+Lemon Squash
+Schweppes Lemonade
+Solo|solo lemon
+Kirin Lemon
+Mitsuya Cider
+Calpico Soda
+Ramune soda
+Oronamin C
+CC Lemon
+Match|match soda
+Melon Cream Soda
+Chilsung Cider
+Milkis soda
+Sac Sac
+Sikhye
+Arctic Ocean soda|bei bing yang
+Jianlibao
+Wong Lo Kat
+Sarsi
+Royal Tru-Orange|royal
+Pop Cola
+Cosmos
+Mug Root Beer
+F&N|f and n
+F&N Orange
+Kickapoo Joy Juice
+100 Plus|100plus
+Sinalco
+Bluna
+Afri-Cola
+Fritz-Kola|fritz kola
+Club-Mate|club mate
+Mate soda
+Bionade
+Almdudler
+Spezi
+Mezzo Mix
+Paulaner Spezi
+Apfelschorle|apple spritzer
+Rhabarberschorle|rhubarb spritzer
+Johannisbeerschorle
+Spritzer
+Wine spritzer
+Fanta Klementine
+Schweppes Wild Berry
+Vita Cola
+Pommac
+Trocadero
+Zingo
+Champis
+Loranga
+Sockerdricka
+Julmust
+Påskmust|paskmust
+Hartwall
+Jaffa Pomeranssi
+Frisco
+Villa Farris
+Faxe Kondi
+Cocio
+Tango Orange
+Tango Apple
+Tango Cherry
+Kofola
+Vinea
+Hellena
+Oranżada|oranzada
+Kvass
+Buratino
+Baikal
+Tarkhun|tarragon lemonade
+Duchesse
+Borjomi
+Nabeglavi
+Narzan
+Essentuki
+Jermuk
+Ayran
+Uludağ Gazoz|uludag gazoz
+Beypazarı|beypazari
+Freşa|fresa
+Çamlıca|camlica gazoz
+Pakola
+Gold Spot
+Mangola
+Appy Fizz
+Bovonto
+Kalimark
+Sosyo
+Jeera soda
+Banta
+Nimbooz
+7UP Nimbooz
+Red Bull Sugarfree|red bull sugar free
+Red Bull Zero
+Red Bull Red Edition
+Red Bull Blue Edition
+Red Bull Yellow Edition
+Monster Ultra|monster ultra white|white monster
+Monster Zero
+Monster Rehab
+Monster Juice|pipeline punch
+Java Monster
+Monster Mango Loco|mango loco
+Monster Khaos
+Monster Ripper
+Burn
+Relentless
+Prime Energy|prime
+Lucozade Alert
+Mother energy
+V Energy
+Boost energy
+Tiger
+Hell Energy
+Power Horse
+Black Energy
+Adrenaline Rush
+Gorilla energy
+Rockstar Punched
+Rockstar Recovery
+Bang Energy
+Reign Total Body Fuel
+C4 Energy
+3D Energy
+Monster Hydro
+Amp Energy|amp
+Venom
+NOS Energy
+Full Throttle energy
+Xyience
+Raze
+Bloom energy
+Celsius Sparkling
+Zoa
+Uptime
+Alani
+Red Thunder
+Shark
+Battery
+Hype Energy
+Bawls
+Jolt Cola
+Sobe Adrenaline Rush
+Coca-Cola Energy
+Rip It
+Rockstar Juiced
+Kombucha GT|gts kombucha|synergy
+Health-Ade
+Humm
+Brew Dr
+Remedy kombucha
+Water kefir
+Jun
+Tepache
+Shrub|drinking vinegar
+Switchel
+Probiotic soda
+Culture Pop soda
+Olipop Vintage Cola
+Poppi Strawberry Lemon
+Spindrift Lemon
+Health soda
+Prebiotic soda
+Zevia Cola
+Virgil's Zero
+Reed's Zero
+Hansen's|hansens
+Blue Sky soda
+R.W. Knudsen spritzer
+Izze Sparkling Blackberry
+Sanpellegrino Momenti
+Cherry phosphate
+Lime rickey
+Chocolate phosphate
+Egg cream soda
+Ice cream soda
+Coke float
+Brown cow
+Purple cow
+Black cow
+Boston cooler
+Vernors float
+Cherry Coke float
+Pepsi float
+Orange float
+Italian cream soda
+Cream soda float
+Sparkling apple cider
+Sparkling pear juice
+Sparkling cranberry juice
+Sparkling orange juice
+Sparkling peach
+Sparkling pomegranate
+Sparkling tea
+Sparkling coffee
+Sparkling yerba mate
+Sparkling matcha
+Sparkling hibiscus
+Sparkling sake
+Sparkling punch
+Fruit punch soda
+Party punch
+Ginger ale punch
+Sherbet punch
+Fizzy lemonade
+Fizzy orange
+Fizzy apple
+Fizzy cola
+Fizzy pop
+Pop|soda pop
+Soft drink|soft drinks
+Cola
+Diet cola
+Orange soda
+Lemon-lime soda
+Lime soda
+Root beer soda
+Vanilla cream soda
+Red cream soda
+Grape Crush
+Orange Crush
+Strawberry Crush
+Fanta Grape
+Nehi
+Nehi Grape
+Nehi Peach
+Grapette
+Orange Nehi
+Upper 10
+Bubble Up soda
+Kist
+Double Cola soda
+Royal Crown|royal crown cola
+Diet Rite
+Sun Crest
+Frostie Root Beer
+Cheerwine Diet
+Ale-8-One|ale 8 one|ale 8
+Blenheim
+Moxie Diet
+Polar Orange Dry
+Manhattan Special
+Foxon Park
+Avery's|averys
+Kutztown
+Boylan Black Cherry
+Dr Brown's|dr browns
+Dr Brown's Cel-Ray|cel ray
+Saranac soda
+Jackson Hole Huckleberry
+Sioux City
+Rocky Mountain Soda
+Bucks County
+Leninade
+Bubble Gum soda
+Pickle soda
+Ranch soda
+Buffalo wing soda

@@ -21,10 +21,10 @@
   'use strict';
   const MO = window.MO, W = MO.weapon = { reloading: false, nades: 2, stowK: 0, inspT: 0, spread: 0.03, flashOnGun: 0.3, scopeK: 0, swayP: 0, swayY: 0, breath: 1, holding: false, gasping: false };      // flashOnGun: fx.js F.forGun; scopeK: how far into the scope view (0-1); sway: the scope's drift, added to the view (player.js)
   /* kick: how hard a shot moves the view, vk: how hard it moves the gun in the hands (both 1.3 times what they were until
-     December 2026: the guns felt too tame); zoom: how many times nearer things look aimed (0: the usual, about 1.4 times
+     December 2026: the guns felt too tame), hk: the same in the campaign, where the gun has one (Warzone keeps vk); zoom: how many times nearer things look aimed (0: the usual, about 1.4 times
      at the default field of view; the M1 rifle is for distance, so it brings things twice as near) */
   const GUNS = [
-    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
+    { name: 'M1A1 THOMPSON', mag: 30, reserve: 150, cap: 210, rpm: 700, auto: true, dmg: 26, far: 0.75, hip: 0.028, ads: 0.0045, heatHip: 0.024, heatAds: 0.009, heat: 0.16, kick: 1.3, vk: 1.3, hk: 2.2, pitch: 1, rEmpty: 2.72, rFull: 2.1, pouch: 20, smoke: 0.045,
       pose: { p: [0.1, -0.065, -0.30], r: [0, 0.1, -0.05] } },      // held higher and closer, a little turned in, so the gun and hands fill the lower right (until December 2026: p [0.105, -0.082, -0.37], r [0.05, 0.07, -0.10])
     { name: 'M1 RIFLE', mag: 8, reserve: 48, cap: 96, rpm: 300, auto: false, dmg: 85, far: 1, hip: 0.02, ads: 0.0012, heatHip: 0.03, heatAds: 0.004, heat: 0.3, kick: 2.86, vk: 4.42, pitch: 1.04, rEmpty: 2.45, rFull: 2.45, pouch: 8, smoke: 0.11, clip: true, sound: 'shot_rifle', act: 'action', zoom: 2, line: true,      // line: aimed, you look through its own sights, the tip of the front post where the round goes (24 December 2026, the owner's wish; the others stand lower); (the same .30-06 round as the M1903, so the same report, and its action cycling; until December 2026 the Thompson's shot played lower)
       pose: { p: [0.1, -0.064, -0.25], r: [0, 0.1, -0.05] } },      // (until December 2026: p [0.108, -0.09, -0.3], r [0.05, 0.07, -0.10])
@@ -44,6 +44,17 @@
   // its single-round reload, and the breath behind the scope
   let cyc = -1, cycOpen = false, cycS1 = false, cycS2 = false, cycShell = false, rl = null, breath = 1, gasp = 0, gaspLock = false, steadyK = 0, swayT = 0, scoped = false;
   let meleeT = 0, meleeCool = 0, shotI = 0;
+  /* F, G and R pressed while the hands are busy (not in Warzone, where they are lost as before). W.asked is the newest such press ('f', 'g' or
+     'r'), kept for askT seconds and done as soon as the hands are free: after a swap, a swing, a throw or the bolt. F and G also leave a reload
+     off, at once: what has gone in stays in. A swing in the middle of the bolt's cycle leaves the bolt to be worked after it (owe). */
+  let askT = 0, owe = false, fade = 0;      // fade: 1 to 0 while the hands and the gun ease back from a reload (or the bolt) left off, from where they were (LP)
+  const FADE = 0.14, LP = { r: 0, p: 0, y: 0, d: 0, x: 0, z: 0, g: 0, rg: 0, mrx: 0, lift: 0, back: 0, out: false, hv: new THREE.Vector3() };
+  W.asked = '';
+  /* Fire, by thumb or by mouse (not in Warzone). Nobody can feel when the gun is ready, so a press is kept for TAP seconds: it still fires if it
+     came between two rounds of the rifle, while the gun comes up from a run, or went down and up again within one slow frame (all three were
+     simply lost). W.shooting: Fire is wanted or was used a moment ago, so the player stops running for it (player.js) and goes on afterwards
+     (sooner with a mouse: whoever holds Shift means it). */
+  const TAP = 0.3; let tap = 0;
   // recentring: the pitch the burst began at and how much of its climb is still to come back (radians); and the barrel's
   // heat for its smoke (0-1) with the time to the next wisp
   let p0 = 0, owed = 0, smokeH = 0, smokeT = 0;
@@ -58,7 +69,7 @@
   const RCL = MO.TUNE.recoil = { burst: 0.35, up: 0.25, walk: 0.5, side: 0.0009, jit: 0.0011 };
   let drift = 0, patK = 1;
   MO.TUNE.guns = GUNS;
-  let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0;
+  let flash, flashMat, cool = 0, rT = 0, rDur = 0, rEmpty = false, rStage = 0, flashT = 0, boltZ = 0, trig = 0, heat = 0, dryT = 0, noneT = 0;
   // the kick of a shot in the hands, in metres and radians: snapped back and up at once, then sprung home (vk per gun). Until
   // December 2026 a shot moved the gun under a millimetre, through the springs above, so firing hardly showed in the hands.
   const rc = { z: MO.spring(230, 21), p: MO.spring(190, 17), r: MO.spring(150, 13), y: MO.spring(170, 16) };
@@ -103,27 +114,38 @@
     ST[i].M = m; m.root.visible = false; MO.R.camera.add(m.root); ST[i].lBase = m.lhand.position.clone(); ST[i].rBase = m.rhand.position.clone(); ST[i].magBase = m.mag.position.clone(); m.id = i; if (MO.looks) MO.looks.dress();
   }
   /* the two guns this mission gives (indices into GUNS, the first in the hands) */
-  function loadout(lo) {
+  function pickTwo(lo) {
     const q = MO.params && MO.params.get('guns'); if (q) lo = q.split(',').map(Number);
-    lo = (lo || [0, 1]).filter((i, k, a) => GUNS[i] && a.indexOf(i) === k).slice(0, 2); if (!lo.length) lo = [0, 1];
-    LO = lo; LO.forEach(build);
+    lo = (lo || [0, 1]).filter((i, k, a) => GUNS[i] && a.indexOf(i) === k).slice(0, 2); return lo.length ? lo : [0, 1];
   }
+  function loadout(lo) { LO = pickTwo(lo); LO.forEach(build); }
   W.models = () => ST.map((s) => s.M).filter(Boolean);      // (the Locker: js/looks.js)
   const missionGuns = () => MO.missions && MO.missions.current && MO.missions.current.guns;
+  W.ahead = () => pickTwo(missionGuns()).map((i) => () => build(i));      // (the two models one at a time, for the start-up: init then finds them made)
   W.init = () => {
     loadout(missionGuns());
     // a faint fill that only the gun's camera sees, so the hands and receiver keep their form in the dark
     const fill = new THREE.PointLight(new THREE.Color(0.78, 0.8, 0.88), 1.25, 3, 1.2); fill.position.set(-0.25, 0.3, 0.15); fill.layers.set(1); MO.R.camera.add(fill);
-    // muzzle flash: crossed quads with a star drawn in the shader, a new seed every shot
-    flashMat = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uSeed: { value: 0 }, uA: { value: 0 } },
+    /* muzzle flash, new every shot (uSeed): tongues of burning gas of uneven length and width round a small white-hot core, facing you, and a
+       ragged flame thrown forward out of the muzzle, seen from the side. White-hot in the middle, orange at the ragged edges. (Until 25 December
+       2026 a round yellow glow, much the same for every shot, that covered what you shot at.) */
+    const U = { uSeed: { value: 0 }, uA: { value: 0 } }, burn = (main) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: U,
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
       fragmentShader: `precision highp float; varying vec2 vUv; uniform float uSeed, uA;
-        void main(){ vec2 q = vUv - 0.5; float d = length(q) * 2.0, an = atan(q.y, q.x);
-          float star = pow(abs(sin(an * 2.5 + uSeed * 6.0)), 3.0) * 0.6 + pow(abs(sin(an * 3.5 + uSeed * 17.0)), 6.0) * 0.5;
-          float a = pow(max(0.0, 1.0 - d), 1.4) * (0.35 + star) + pow(max(0.0, 1.0 - d * 2.4), 2.0) * 2.5;
-          gl_FragColor = vec4(vec3(5.0, 2.9, 1.0) * a * uA, 1.0); }` });
-    flash = new THREE.Group(); const fg = new THREE.PlaneGeometry(0.3, 0.3);
-    for (let i = 0; i < 3; i++) { const m = new THREE.Mesh(fg, flashMat); m.layers.set(1); m.renderOrder = 30; m.frustumCulled = false; if (i === 1) { m.rotation.y = Math.PI / 2; m.scale.set(1.5, 0.6, 1); m.position.z = -0.1; } if (i === 2) { m.rotation.x = Math.PI / 2; m.scale.set(0.6, 1.5, 1); m.position.z = -0.1; } flash.add(m); }
+        float h(float n){ return fract(sin(n * 91.7 + uSeed * 311.7) * 43758.5); }
+        float n1(float x){ float i = floor(x), f = fract(x); return mix(h(i), h(i + 1.0), f * f * (3.0 - 2.0 * f)); }
+        vec3 heat(float a){ return mix(vec3(2.6, 0.75, 0.12), vec3(6.0, 4.3, 2.1), smoothstep(0.25, 1.0, a)) * a; }
+        void main(){ float a = 0.0; ${main} gl_FragColor = vec4(heat(min(a, 1.4)) * uA, 1.0); }` });
+    flashMat = burn(`vec2 q = (vUv - 0.5) * 2.0; float d = length(q);
+          for (int i = 0; i < 6; i++) { float k = float(i), an = (k + 0.85 * h(k + 1.0)) * 1.0472, ln = 0.3 + 0.68 * h(k + 11.0) * h(k + 17.0) + 0.12 * h(k + 19.0), wd = 0.09 + 0.12 * h(k + 23.0);
+            vec2 e = vec2(cos(an), sin(an)); float x = dot(q, e) / ln, y = dot(q, vec2(-e.y, e.x)) + 0.05 * (n1(x * 7.0 + k * 9.0) - 0.5);
+            float w = wd * (0.35 + 1.5 * x) * (1.0 - x) + 1e-4; a += step(0.0, x) * step(x, 1.0) * smoothstep(w, w * 0.15, abs(y)) * (1.0 - x) * 0.95; }
+          a = a * smoothstep(1.0, 0.8, d) + 1.3 * exp(-d * d * 42.0) + 0.16 * exp(-d * d * 7.0) * smoothstep(1.0, 0.6, d);`);
+    const side = burn(`float x = vUv.x, y = (vUv.y - 0.5) * 2.0 + 0.5 * x * (n1(x * 9.0 + 40.0) - 0.5), ln = 0.45 + 0.55 * h(61.0); x /= ln;
+          float w = (0.16 + 1.5 * x) * (1.0 - x) * (0.75 + 0.5 * n1(vUv.x * 14.0 + 71.0)) + 1e-4;
+          a = step(x, 1.0) * smoothstep(w, w * 0.1, abs(y)) * pow(max(0.0, 1.0 - x), 0.8) * smoothstep(0.0, 0.04, x);`);
+    flash = new THREE.Group(); const fwd = new THREE.PlaneGeometry(0.34, 0.15).translate(0.17, 0, 0).rotateY(Math.PI / 2);      // (fwd: along the barrel, from the muzzle on)
+    [[new THREE.PlaneGeometry(0.3, 0.3), flashMat], [fwd, side], [fwd.clone().rotateZ(Math.PI / 2), side]].forEach((q) => { const m = new THREE.Mesh(q[0], q[1]); m.layers.set(1); m.renderOrder = 30; m.frustumCulled = false; flash.add(m); });
     flash.visible = false;
     // the scope's view (SCOPE_FS, below): a full-screen square drawn by the gun's camera, over the world and before the HUD
     scopeMat = new THREE.ShaderMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.DstColorFactor, blendDst: THREE.ZeroFactor,
@@ -165,7 +187,7 @@
   /* the start of a mission (or a checkpoint): the mission's two guns, full, the first in the hands */
   W.reset = (lo) => {
     loadout(lo || missionGuns());
-    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
+    W.nades = 2; W.stowK = 0; W.inspT = 0; meleeT = 0; tap = 0; W.asked = ''; askT = 0; owe = false; fade = 0; W.shooting = false; meleeCool = 0; melTgt = null; melLanded = true; for (const q in rc) rc[q].x = rc[q].v = 0; W.reloading = false; cool = 0; rT = 0; heat = 0; swT = 0; owed = 0; smokeH = 0; wasFire = false;
     cyc = -1; rl = null; breath = 1; gasp = 0; gaspLock = false; steadyK = 0; scoped = false; W.holding = false; W.gasping = false; W.breath = 1; W.scopeK = 0; W.swayP = W.swayY = 0;
     ST.forEach((s, i) => { s.ammo = GUNS[i].mag; s.reserve = GUNS[i].reserve; s.open = false;
       if (s.M) { s.M.mag.position.copy(s.magBase); s.M.mag.rotation.set(0, 0, 0); s.M.mag.visible = !GUNS[i].bolt; s.M.lhand.position.copy(s.lBase); s.M.lhand.quaternion.set(0, 0, 0, 1); s.M.rhand.position.copy(s.rBase); s.M.rhand.quaternion.set(0, 0, 0, 1); s.M.rhand.visible = true; if (s.M.bhand) s.M.bhand.visible = false; s.M.root.visible = false; } });
@@ -175,22 +197,35 @@
   W.addAmmo = () => { LO.forEach((i) => { ST[i].reserve = Math.min(GUNS[i].cap, ST[i].reserve + GUNS[i].pouch); }); };
   W.needsAmmo = () => LO.some((i) => ST[i].reserve < GUNS[i].cap);
   /* a supply point: both guns back to what you set out with, and two grenades; false if nothing was short */
+  W.ready = () => LO.every((i) => ST[i].ammo >= GUNS[i].mag * 0.6 && ST[i].reserve >= GUNS[i].reserve * 0.6);      // loaded, with most of what a restock gives (a mission's pause ends early for a man who needs no more of it: bridge.js)
   W.restock = () => { let did = false; LO.forEach((i) => { if (ST[i].reserve < GUNS[i].reserve) { ST[i].reserve = GUNS[i].reserve; did = true; } }); if (W.nades < 2) { W.nades = 2; did = true; } return did; };
   /* both guns full, and two grenades: what coming back in at a checkpoint gives (mission 3's, after the blast) */
   W.refill = () => { LO.forEach((i) => { const s = ST[i]; s.ammo = Math.max(s.ammo, GUNS[i].mag); s.reserve = Math.max(s.reserve, GUNS[i].reserve); s.open = false; }); W.nades = Math.max(W.nades, 2); if (W.reloading) { W.reloading = false; rl = null; } };
-  W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || S.ammo >= G.mag || S.reserve <= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
+  W.startReload = () => { if (W.reloading || swT > 0 || meleeT > 0 || cyc >= 0 || owe || S.ammo >= G.mag || S.reserve <= 0 || !MO.mp && MO.actions.throwT >= 0) return; W.reloading = true; rEmpty = S.ammo === 0; rDur = rEmpty ? G.rEmpty : G.rFull; rT = 0; rStage = 0;
     if (G.bolt) rl = { ph: S.open ? 'round' : 'open', t: 0, T: 0, s1: false, in: false, stop: false, p0: null }; };
+  /* the magazine is home: its rounds count from here (in Warzone only when the reload is over, as before) */
+  function load() { const n = Math.min(G.mag - S.ammo, S.reserve); S.ammo += n; S.reserve -= n; }
+  /* the hands leave the reload, or the end of the bolt's cycle, for something else: the bolt is shut on whatever is in */
+  W.leave = () => {
+    if (!W.reloading && cyc < 0) return;
+    if (cyc >= 0 && cycOpen) S.open = true;
+    if (S.open && S.ammo > 0) { S.open = false; MO.audio && MO.audio.play('bolt_down', { vol: 0.7 }); }
+    W.reloading = false; rl = null; cyc = -1; fade = 1;
+  };
+  const bolted = () => cyc < 0 || cycShell && (cycOpen || cyc >= 0.73);      // the case is out and the bolt is home (or stays back, on the last round): the rest of the cycle is only the hand going back
   /* swap to the gun in slot k (0 or 1): the one in the hands goes down, the other comes up */
   W.swap = (k) => { const i = LO[k]; if (i === undefined || i === cur || swT > 0 || !MO.player.alive) return;
-    if (cyc >= 0 && cycOpen) S.open = true; W.reloading = false; rl = null; cyc = -1; W.inspT = 0; swTo = i; swT = 0.56; MO.audio && MO.audio.play('cloth', { vol: 0.8 }); };
+    if (cyc >= 0 && cycOpen) S.open = true; if (!MO.mp) { if (W.reloading || cyc >= 0) fade = 1; owe = false; if (W.asked === 'r') W.asked = ''; } W.reloading = false; rl = null; cyc = -1; W.inspT = 0; swTo = i; swT = 0.56; MO.audio && MO.audio.play('cloth', { vol: 0.8 }); };
 
+  /* where a round can go: a cone that opens when moving, in the air and with sustained fire (h), and closes when aiming and crouched. The gap in the crosshair
+     is this same cone (hud.js): until 25 December 2026 it had a sum of its own, which left out crouching, being in the air and most of the gun's own heat */
+  const cone = (h) => { const P = MO.player; return (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + h * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2); };
   function fire() {
     const P = MO.player, cam = MO.R.camera, A = MO.audio;
     if (sinceShot > 0.35) { shotI = 0; p0 = P.pitch; owed = 0; drift = 0; patK = 1 + (Math.random() * 2 - 1) * RCL.burst; }
     const pat = (shotI < PAT.length ? PAT[shotI] : PAT[4 + (shotI - 4) % (PAT.length - 4)]) * patK; shotI++;      // where in the burst this round is (this burst's own scale of the path)
     S.ammo--; P.shots++; cool += 60 / G.rpm; heat = Math.min(1, heat + G.heat); sinceShot = 0;
-    // where the round goes: a cone that opens when moving and with sustained fire, and closes when aiming and crouched
-    const spread = (MO.lerp(G.hip, G.ads, P.aimK) + MO.sat(P.speed / 6) * 0.02 * (1 - 0.6 * P.aimK) + heat * MO.lerp(G.heatHip, G.heatAds, P.aimK)) * (P.crouchK > 0.5 ? 0.75 : 1) * (P.grounded ? 1 : 2.2);
+    const spread = cone(heat);
     const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * spread;
     cam.getWorldDirection(v1); v2.set(0, 1, 0).applyQuaternion(cam.quaternion); v3.crossVectors(v1, v2);
     v1.addScaledVector(v3, Math.cos(a) * r).addScaledVector(v2, Math.sin(a) * r).normalize();
@@ -205,22 +240,23 @@
     // his reaction and his fall), the blood and the marks, and takes a rifle round on through him into a man behind; through:
     // it came out of the last man it struck and goes on to the wall or the ground behind him (d)
     let through = false;
-    if (eh) { P.hits++; through = MO.wounds.bullet(eh, ox, oy, oz, v1.x, v1.y, v1.z, d, G); }
+    if (eh) { P.hits++; const man = eh.e, at = eh.t; through = MO.wounds.bullet(eh, ox, oy, oz, v1.x, v1.y, v1.z, d, G); if (MO.nerve) MO.nerve.crack(ox, oy, oz, v1, through ? d : at, man, G); }
+    else if (MO.nerve) MO.nerve.crack(ox, oy, oz, v1, d, null, G);      // (the men it passes close to: nerve.js)
     if (wh && (!eh || through)) { tag = hit.box ? hit.box.tag : MO.ground.at(hit.x, hit.z).kind;
       MO.fx.impact(hit.x, hit.y, hit.z, hit.nx, hit.ny, hit.nz, tag, v1);      // (v1: the way the round was going, so sparks and chips glance off the right way)
       const sn = tag === 'puddle' ? 'hit_water' : tag === 'metal' ? 'hit_metal' : tag === 'wood' ? 'hit_wood' : (tag === 'stone' ? 'hit_stone' : 'hit_dirt');
       A && A.play(sn, { x: hit.x, y: hit.y, z: hit.z, vol: 0.7 }); if (tag === 'stone' || tag === 'metal') { if (Math.random() < 0.18) A && A.play('ricochet', { x: hit.x, y: hit.y, z: hit.z, vol: 0.5 }); } }
     // feel: sound, flash, light, brass, recoil
     A && A.play(G.sound || 'shot', { vol: 1, pitch: G.pitch });
-    flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip || G.bolt ? 1.25 : 1));
+    flashT = 0.05; flashMat.uniforms.uSeed.value = Math.random(); flash.rotation.z = Math.random() * 6.28; flash.scale.setScalar((0.75 + Math.random() * 0.6) * (G.clip || G.bolt ? 1.25 : 1) * (MO.mp ? 1 : 1 - 0.3 * P.aimK));      // (aimed, a little smaller: it is in front of what you aim at)
     MO.fx.light(v2.x, v2.y, v2.z, [1, 0.62, 0.28], 9, 16, 0.07, W.flashOnGun); MO.R.mFinal.uniforms.uFlash.value = 0.012;      // (the gun and hands get only W.flashOnGun of it)
-    MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z);
+    MO.fx.muzzleSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z); MO.fx.shotSmoke(v2.x, v2.y, v2.z, v1.x, v1.y, v1.z, G.auto ? 2 : 5);
     v3.copy(M.eject).applyMatrix4(root.matrixWorld); const rx = Math.cos(P.yaw), rz = -Math.sin(P.yaw);
-    if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z);      // (a bolt gun's case comes out when the bolt is drawn)
-    if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z); }      // the empty clip goes with the last case
+    if (!G.bolt) MO.fx.shell(v3.x, v3.y, v3.z, rx * (1.6 + Math.random()) + P.vel.x, 1.4 + Math.random() * 0.8, rz * (1.6 + Math.random()) + P.vel.z, G.clip ? 1 : 0);      // (a bolt gun's case comes out when the bolt is drawn)
+    if (G.clip && S.ammo === 0) { A && A.play('ping', { vol: 0.9 }); MO.fx.shell(v3.x, v3.y, v3.z, rx * 0.6 + P.vel.x, 2.6, rz * 0.6 + P.vel.z, 2); }      // the empty clip goes with the last case
     const k = MO.lerp(1, 0.62, P.aimK) * (P.proneK > 0.5 ? 0.6 : P.crouchK > 0.5 ? 0.85 : 1) * G.kick;      // aimed, crouched and above all lying down, the gun is held steadier
     sp.kz.v += 1.5 * k; sp.kp.v += 1.1 * k; sp.ky.v += (Math.random() - 0.5) * 1.3 * k; sp.kr.v += (Math.random() - 0.5) * 1.6 * k;
-    const vk = G.vk || 1, ak = 1 - 0.4 * P.aimK, vr = 1 + (Math.random() * 2 - 1) * RCL.up;      // vr: this round's own strength (up and down)
+    const vk = (!MO.mp && G.hk) || G.vk || 1, ak = 1 - 0.4 * P.aimK, vr = 1 + (Math.random() * 2 - 1) * RCL.up;      // vr: this round's own strength (up and down)
     rc.z.x += 0.016 * vk * ak * (0.8 + 0.4 * Math.random()); rc.p.x += 0.026 * vk * ak * vr; rc.r.x += (Math.random() - 0.35) * 0.03 * vk; rc.y.x += (Math.random() - 0.5) * 0.018 * vk;
     if (G.act) A && A.play(G.act, { vol: 0.9, delay: 0.028 }); MO.buzz(G.auto ? 22 : 60, G.auto ? 0.5 : 1);
     /* the view: a kick up that comes back (kickP; a rifle's is bigger, being gone before the next shot), a climb (pitch: pull
@@ -283,7 +319,7 @@
     if (killed && (behind || unaware) && !(MO.enemies.inCombat > 0)) MO.emit('msg', MO.T('Silent takedown'));
   }
   /* a grenade needs both hands: not while they are busy with the gun (actions.js lowers it on its sling with W.stowK, 0 to 1) */
-  W.canThrow = () => !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl;
+  W.canThrow = () => MO.mp ? !W.reloading && swT <= 0 && meleeT <= 0 && cyc < 0 && W.scopeK < 0.3 && !rl : swT <= 0 && meleeT <= 0 && !owe && bolted();      // (a reload, and the scope, are left for it: W.leave)
   W.throwKick = () => { sp.dy.v -= 1.4; sp.kp.v -= 1.6; sp.kr.v += 1.2; };
   /* the bolt gun's moving parts: the bolt (lift and draw, 0 to 1), and the right hand, which leaves the grip for the knob.
      Off the grip the right hand is a second model, a fist closed round the knob (M.bhand, its origin the knob's centre), and
@@ -299,12 +335,25 @@
   function held(out) { return out.copy(ROUND).multiplyScalar(SC.handScale).applyEuler(bhE.fromArray(SC.boltHand)); }      // the cartridge in the fist, from the fist's origin
   W.update = (dt) => {
     const P = MO.player, I = MO.input, A = MO.audio;
-    cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
+    cool -= dt; heat = Math.max(0, heat - dt * 1.6); dryT -= dt; noneT -= dt; meleeT = Math.max(0, meleeT - dt); meleeCool -= dt; W.inspT = Math.max(0, W.inspT - dt); sinceShot += dt;
+    const solo = !MO.mp, thumb = MO.touch && solo; tap = !solo || !P.alive ? 0 : I.fireP ? TAP : Math.max(0, tap - dt); W.shooting = solo && P.alive && (I.fire || tap > 0 || sinceShot < (thumb ? 0.45 : 0.2));
+    const thr = solo && MO.actions.throwT >= 0;
+    if (solo) {
+      const k = I.meleeP ? 'f' : I.nadeP ? 'g' : I.reloadP ? 'r' : '';
+      if (k) { W.asked = k; askT = k === 'r' ? 1.15 : k === 'f' && meleeT > 0 || k === 'g' && thr ? 0.3 : 0.75; }      // (R long enough for the bolt; a second F or G only near the end of the first, so a double tap does it once)
+      else if (W.asked && (askT -= dt) <= 0) W.asked = '';
+      if (!P.alive || MO.R.hideWeapon) W.asked = '';
+    }
     if (P.alive && !MO.R.hideWeapon && !(W.stowK > 0.02)) {      // (not while the hands are on a grenade)
       if (I.slotP) W.swap(I.slotP - 1); else if (I.swapP && LO.length > 1) W.swap(1 - LO.indexOf(cur));
-      if (I.reloadP) W.startReload();
-      if (G.bolt && rl && I.fire && !wasFire && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
-      if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee();
+      if (owe && meleeT <= 0) { owe = false; cyc = 0; cycOpen = S.ammo === 0; cycS1 = cycS2 = cycShell = false; }
+      if (!solo) { if (I.reloadP) W.startReload(); }
+      else if (W.asked === 'r' && (W.reloading || swT <= 0 && meleeT <= 0 && cyc < 0 && !thr)) { W.asked = ''; W.startReload(); }
+      if (G.bolt && rl && (I.fire && !wasFire || solo && I.fireP) && S.ammo > 0) rl.stop = true;       // firing ends a round-by-round reload with what is in
+      if (!solo) { if (I.meleeP && meleeCool <= 0 && !W.reloading && swT <= 0 && cyc < 0) melee(); }
+      else if (W.asked === 'f' && meleeCool <= 0 && swT <= 0 && !thr && (bolted() || !cycShell)) { W.asked = '';
+        if (!bolted()) { owe = true; cyc = -1; fade = 1; } else W.leave();
+        melee(); }
       if (meleeT > 0 && !melSwung && MEL.dur - meleeT >= 0.1) { melSwung = true; P.kickY += 0.032; P.kickR += 0.02; }      // the swing: the body turns into it
       if (meleeT > 0 && !melLanded) { if (MEL.dur - meleeT >= MEL.land) meleeLand();
         else if (melTgt && melTgt.alive) { let dy = Math.atan2(P.pos.x - melTgt.x, P.pos.z - melTgt.z) - P.yaw; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); if (Math.abs(dy) < 0.5) P.yaw += dy * Math.min(1, dt * 10); } }      // turn toward him as you swing
@@ -313,11 +362,16 @@
       if (MO.settings.autoReload && S.ammo === 0 && S.reserve > 0 && !W.reloading && cool <= 0.05 && swT <= 0) W.startReload();     // automatic reload when the magazine runs dry
       const can = !W.reloading && P.sprintK < 0.35 && !(P.handsK > 0.3) && meleeT <= 0 && swT <= 0 && cyc < 0, ready = can && !(G.bolt && S.open);
       // the Thompson fires while the trigger is held; the rifles once a press (held on a touch screen, the M1 repeats slowly)
-      const pull = G.auto ? I.fire : (I.fire && (!wasFire || (MO.touch && sinceShot > 0.34)));
+      const pull = tap > 0 || (G.auto ? I.fire : (I.fire && (!wasFire || (MO.touch && sinceShot > 0.34))));
       // The gun fires on a clock: each round is due one interval after the last, and what is left of a frame carries over
       // while the trigger is held, so the rate is the same at 30 frames a second as at 144. Nothing is banked while idle.
-      if (pull && ready && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && cyc < 0 && n++ < (G.auto ? 4 : 1)) fire(); if (cool < -0.05) cool = 0; }
-      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload(); } }
+      if (pull && ready && S.ammo > 0) { let n = 0; while (cool <= 0 && S.ammo > 0 && cyc < 0 && n++ < (G.auto && I.fire ? 4 : 1)) { fire(); tap = 0; } if (cool < -0.05) cool = 0; }
+      else { if (cool < 0) cool = 0; if (pull && can && dryT <= 0 && S.ammo === 0) { dryT = 0.35; tap = 0; A && A.play('dry', { vol: 0.7 }); if (S.reserve > 0) W.startReload();
+        /* not a round left for it: the pull that clicks brings up the other gun, if that has any (with keys too since 25 December 2026:
+           Q in the middle of a fight, for a gun you did not know was empty, is what gets you shot). Nothing in either: say where more is.
+           Not in Warzone */
+        else if (solo && LO.length > 1) { const o = 1 - LO.indexOf(cur), q = ST[LO[o]]; if (q.ammo + q.reserve > 0) W.swap(o);
+          else if (noneT <= 0) { noneT = 3; MO.hud.msg(MO.T('Out of ammunition. The fallen leave some.')); } } } }
       trig = MO.damp(trig, I.fire && can ? 1 : 0, 30, dt);
     }
     wasFire = I.fire;
@@ -345,11 +399,13 @@
         if (!cycS1 && t > 0.2) { cycS1 = true; A && A.play('bolt_up', { vol: 0.85 }); }
         if (!cycShell && t > 0.43) { cycShell = true; sp.kz.v += 0.5;      // back against the stop: the empty case flies out to the right
           root.updateWorldMatrix(true, false); v3.copy(M.eject).applyMatrix4(root.matrixWorld); const ex = Math.cos(P.yaw), ez = -Math.sin(P.yaw);
-          MO.fx.shell(v3.x, v3.y, v3.z, ex * (1.2 + Math.random() * 0.6) + P.vel.x, 1.6 + Math.random() * 0.6, ez * (1.2 + Math.random() * 0.6) + P.vel.z); }
+          MO.fx.shell(v3.x, v3.y, v3.z, ex * (1.2 + Math.random() * 0.6) + P.vel.x, 1.6 + Math.random() * 0.6, ez * (1.2 + Math.random() * 0.6) + P.vel.z, 1); }
         if (!cycOpen && !cycS2 && t > 0.47) { cycS2 = true; A && A.play('bolt_down', { vol: 0.85 }); }
         if (!cycOpen && cycS2 && t > 0.6 && t - dt <= 0.6) { sp.kz.v -= 0.35; sp.kp.v += 0.3; }
         if (t >= end) { cyc = -1; if (cycOpen) S.open = true; }
         reach(hv, knob(kv, bLift, bBack), hand); out = hand > 0.02;
+      } else if (fade > 0 && !W.reloading) {                // left off: the fist back to the grip from wherever it was, and the bolt with it
+        const k = E(fade); bLift += (LP.lift - bLift) * k; bBack += (LP.back - bBack) * k; hv.copy(M.grip).lerp(LP.hv, k); out = LP.out && k > 0.04;
       } else if (W.reloading && rl) {
         rl.t += dt; rl.T += dt; const t = rl.t;
         let tk = E(rl.T / 0.3);
@@ -377,6 +433,7 @@
         }
         const q = SC.rlPose; tiltR = q.roll * tk; tiltP = q.pitch * tk; tiltY = q.yaw * tk; drop = -q.y * tk; rx = q.x * tk; rz = q.z * tk;
       }
+      if (cyc >= 0 || W.reloading) { LP.lift = bLift; LP.back = bBack; LP.out = out; LP.hv.copy(hv); }
       M.rhand.visible = !out; M.bhand.visible = out;
       if (out) { M.bhand.position.copy(hv); M.bhand.rotation.fromArray(SC.boltHand); M.bhand.scale.setScalar(SC.handScale); }
       M.bolt.rotation.z = bLift * LIFT; M.bolt.position.z = M.bore.z + bBack * DRAW;
@@ -394,7 +451,7 @@
         MP.copy(magBase).add(CLIP_LOW).lerp(v1.set(magBase.x, magBase.y + 0.085, magBase.z), p2).lerp(magBase, p3);
         magOn = t > 0.55; RH.copy(CLIP_HOLD).add(MP);
         if (rStage === 0 && t > 0.3) { rStage = 1; A && A.play('cloth', { vol: 0.6 }); }
-        if (rStage === 1 && t > 1.26) { rStage = 2; A && A.play('mag_in', { vol: 0.9, pitch: 1.15 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
+        if (rStage === 1 && t > 1.26) { rStage = 2; if (solo) load(); A && A.play('mag_in', { vol: 0.9, pitch: 1.15 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
         if (rStage === 2 && t > 1.85) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); boltZ = 0.045; sp.kz.v += 0.6; }
       } else {            // the Thompson: the gun tips up and in, its left side toward you; the left hand takes the magazine, pulls it
                           // down and away, brings a full one up into the well, pushes it home and goes back to the fore-end
@@ -404,14 +461,18 @@
         grab = E((t - 0.1) / 0.26) * (1 - E((t - 1.5) / 0.3));
         LH.copy(MAG_HOLD).applyAxisAngle(XA, mrx).add(MP);
         if (rStage === 0 && t > 0.46) { rStage = 1; A && A.play('mag_out', { vol: 0.8 }); }
-        if (rStage === 1 && t > 1.33) { rStage = 2; A && A.play('mag_in', { vol: 0.9 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
+        if (rStage === 1 && t > 1.33) { rStage = 2; if (solo) load(); A && A.play('mag_in', { vol: 0.9 }); sp.kp.v -= 0.5; sp.dy.v += 0.4; }
         if (rStage === 2 && rEmpty && t > 2.05) { rStage = 3; A && A.play('bolt', { vol: 0.9 }); boltZ = 0.045; sp.kz.v += 0.5; }
       }
-      if (t >= rDur) { const n = Math.min(G.mag - S.ammo, S.reserve); S.ammo += n; S.reserve -= n; W.reloading = false; }
+      if (t >= rDur) { load(); W.reloading = false; }
     } else if (G.clip) magOn = S.ammo > 0;       // an empty rifle shows an empty receiver
+    let mk = 0;      // how far a magazine still is from its place, when a reload has been left off
+    if (cyc >= 0 || W.reloading) { LP.r = tiltR; LP.p = tiltP; LP.y = tiltY; LP.d = drop; LP.x = rx; LP.z = rz; LP.g = grab; LP.rg = rgrab; LP.mrx = mrx; fade = 0; }
+    else if (fade > 0) { const k = MO.smoother(fade); fade -= dt / FADE;
+      tiltR = LP.r * k; tiltP = LP.p * k; tiltY = LP.y * k; drop = LP.d * k; rx = LP.x * k; rz = LP.z * k; grab = LP.g * k; rgrab = LP.rg * k; mrx = LP.mrx * k; if (!G.clip) mk = k; }
     if (!G.bolt) {
       M.mag.visible = magOn;
-      if (W.reloading) M.mag.position.copy(MP); else M.mag.position.copy(magBase);
+      if (W.reloading) M.mag.position.copy(MP); else { M.mag.position.copy(magBase); if (mk > 0) M.mag.position.lerp(MP, mk); }
       M.mag.rotation.x = G.clip ? 0 : mrx;
       boltZ = MO.damp(boltZ, S.ammo === 0 && !W.reloading ? 0.03 : 0, 40, dt); M.bolt.position.z = boltZ;
     }
@@ -425,7 +486,7 @@
     M.trigger.rotation.x = -trig * 0.28;
     // the scope: up when the gun is at the eye; the breath; the drift
     if (G.scope) {
-      const want = P.aimK > 0.86 && !W.reloading && cyc < 0 && swT <= 0 && P.alive && !MO.R.hideWeapon && meleeT <= 0;
+      const want = P.aimK > 0.86 && !W.reloading && !thr && cyc < 0 && swT <= 0 && P.alive && !MO.R.hideWeapon && meleeT <= 0;
       W.scopeK = MO.damp(W.scopeK, want ? 1 : 0, want ? 22 : 45, dt);
       if (want && !scoped) A && A.play('ads', { vol: 0.9 }); scoped = want;
       const key = I.sprint || I.steady, can = W.scopeK > 0.85 && breath > (gaspLock ? 0.6 : 0.03);
@@ -489,6 +550,6 @@
     root.visible = !MO.R.hideWeapon && W.scopeK < 0.55 && W.stowK < 0.97;      // behind the scope the gun is out of sight
     flashT -= dt; flash.visible = flashT > 0; flashMat.uniforms.uA.value = MO.sat(flashT / 0.05) * (MO.flashK || 1);
     const u = MO.R.mFinal.uniforms; u.uFlash.value = MO.damp(u.uFlash.value, 0, 40, dt);
-    W.spread = (MO.lerp(G.hip, G.ads, aim) + MO.sat(P.speed / 6) * 0.02 + heat * 0.02);
+    W.spread = cone(Math.min(1, heat + G.heat));      // (the next round's)
   };
 })();

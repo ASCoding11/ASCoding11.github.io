@@ -74,7 +74,8 @@ moves, then the puzzle's idea, its Lichess link and the countdown (`#after`).
 board shrinks a little once a puzzle is over, `SIDE_DONE`, so the result and the Leaderboard row stay in view and
 stats.js doesn't pin its copy over the panel); wide screens and phones held sideways put the board and a 340-pixel
 panel side by side, centred together, the board as tall as the screen (at most 760 pixels) and the panel the same
-height with the mode switch at its top. A daily already in `daily:forkful` is never counted again when the page
+height with the mode switch at its top. On a phone held sideways the Leaderboard button and the Ranked switch fit the
+panel's width; Spanish takes a second line, which the panel scrolls to. A daily already in `daily:forkful` is never counted again when the page
 opens (it used to add a second Spotless daily if `forkful:day` had been lost), and shows the slips saved there.
 Keys: H for a hint, Escape closes the promotion picker.
 

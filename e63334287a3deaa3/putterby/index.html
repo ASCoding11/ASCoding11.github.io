@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Putt Putt's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Putt Putt</title>
 <meta name="robots" content="index,follow">
@@ -39,6 +42,11 @@ body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:trans
 [hidden]{display:none!important}
 #app{position:fixed;inset:0;overflow:hidden}
 #view{display:block;width:100%;height:100%;touch-action:none}
+#view.making{opacity:0}
+#view.up{animation:wait .3s}
+#loading{position:absolute;inset:0;display:grid;place-items:center;background:#9fd6f0;font-weight:700;color:#24485a}
+#loading span{animation:wait .3s .4s both}
+@keyframes wait{from{opacity:0}}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
 
@@ -54,6 +62,7 @@ button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid
 #holeBox b{display:block;font-family:var(--f-d);font-weight:400;font-size:20px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #holeBox span{display:block;font-weight:800;font-size:13px;color:var(--ink-2);white-space:nowrap}
 #holeBox span em{font-style:normal;color:var(--ink)}
+#holeBox u{text-decoration:none}#holeBox i{font-style:normal}
 #clock{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:var(--f-d);font-size:18px;padding:6px 14px}
 #clock.low{color:#c2331f}
 #players{position:absolute;left:calc(12px + env(safe-area-inset-left,0px));top:calc(80px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;gap:4px;max-width:210px}
@@ -132,7 +141,6 @@ details.how li{margin:3px 0}
 #tally span{padding:4px 10px;border-radius:999px;background:var(--paper-2);font-weight:900;font-size:13px}
 #tally .g{background:#d9f3e2;color:#17693a}
 #tally .a{background:#ffe27a}
-.pf{outline:3px solid var(--plum)!important;outline-offset:2px}
 .daily{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px;font-weight:800;font-size:13px;color:var(--ink-2)}
 #lobbyList{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
 #lobbyList li{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--paper-2);font-weight:800}
@@ -161,8 +169,9 @@ table.sc td.tot{font-family:var(--f-d);font-weight:400;font-size:16px}
 body.touch .ib{height:46px;min-width:46px}
 body.touch #hint{font-size:13px}
 @media (max-width:420px){
-  #holeBox{max-width:calc(100% - 198px);padding:7px 11px}
+  #holeBox{max-width:calc(100% - 188px);padding:7px 11px}
   #holeBox b{font-size:17px}
+  #holeBox.tot b{padding-right:32px}#holeBox u{display:none}#holeBox i{position:absolute;right:11px;top:10px;color:var(--ink)}   /* the score goes beside the name: at the end of the line it ran under Card */
   #tr{gap:6px}
   .ib{padding:0 10px;font-size:13px}
   #clock{top:calc(66px + env(safe-area-inset-top,0px))}
@@ -171,6 +180,7 @@ body.touch #hint{font-size:13px}
   table.sc th,table.sc td{padding:6px 3px;font-size:13px}
   .card{padding:18px 14px 14px}
 }
+@media (max-width:375px){#holeBox b{font-size:15px}}
 @media (orientation:landscape) and (max-height:480px){
   #holeBox{padding:6px 12px}
   #holeBox b{font-size:17px}
@@ -202,6 +212,7 @@ body.touch #hint{font-size:13px}
 <body>
 <div id="app">
   <canvas id="view" aria-label="Putt Putt game view"></canvas>
+  <div id="loading" hidden><span>Setting out the garden…</span></div>
   <div id="tags"></div>
   <div id="hud" hidden>
     <div class="pill" id="holeBox"><b id="hName">Hole 1</b><span id="hInfo">Par 2 · Shot <em>1</em></span></div>
@@ -214,7 +225,7 @@ body.touch #hint{font-size:13px}
     </div>
     <div id="feed"></div>
     <div id="hint" hidden></div>
-    <div id="aimTxt" hidden></div>
+    <div id="aimTxt" data-noi18n hidden></div>
     <div id="power" hidden><i id="powerFill"></i><b id="cupMark" hidden></b></div>
   </div>
   <div id="banner"><b id="bnBig"></b><span id="bnSmall"></span></div>
@@ -258,7 +269,7 @@ body.touch #hint{font-size:13px}
           <li><b>Pass and play:</b> 2 to 4 players on one device. Each player finishes the hole, then hands over.</li>
           <li><b>Daily hole:</b> a new hole every day, the same for everyone. Your first finish of the day is your score; play it on more days in a row to build a streak.</li>
           <li><b>Online:</b> up to 8 in a room, everyone plays the same hole at once (balls pass through each other). The room's host starts the round.</li>
-          <li><b>Controller:</b> left stick aims, hold and let go of A (✕) to putt, right stick looks round, triggers zoom, Y (△) shows the whole hole, X (□) the card.</li>
+          <li id="howPad"><b>Controller:</b> left stick aims, hold and let go of <b>A</b> to putt, right stick looks round, <b>LT</b> and <b>RT</b> zoom, <b>Y</b> shows the whole hole, <b>X</b> the card.</li>
         </ul>
       </details>
     </div>
@@ -297,7 +308,7 @@ body.touch #hint{font-size:13px}
   <div class="screen" id="turnScreen" hidden>
     <div class="card">
       <div class="kicker"><span id="turnHole"></span><span id="turnPar"></span></div>
-      <h2 id="turnName"></h2>
+      <h2 id="turnName" data-noi18n></h2>
       <p class="lead" id="turnLead"></p>
       <div class="btns"><button class="btn cta" id="turnGo" type="button">Putt</button></div>
     </div>
@@ -307,6 +318,7 @@ body.touch #hint{font-size:13px}
     <div class="card wide">
       <div class="kicker"><span><b>●</b> Scorecard</span><span id="cardSub"></span></div>
       <h2 id="cardTitle">Scorecard</h2>
+      <div data-pad-list hidden></div>
       <div id="tally" hidden></div>
       <div class="sc-wrap"><table class="sc" id="scTable"></table></div>
       <p class="sc-note" id="cardNote"></p>
@@ -318,11 +330,12 @@ body.touch #hint{font-size:13px}
   </div>
 </div>
 
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../chromaflage/shapes.js"></script> <!-- the shape tools garden.js builds with -->
-<script src="garden.js?v=3"></script>
+<script src="garden.js?v=4"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
 <script src="../netrelay-config.js"></script>
@@ -340,6 +353,7 @@ const $=id=>document.getElementById(id);
 const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 const lerp=(a,b,t)=>a+(b-a)*t;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LT=window.BackRoomLang?BackRoomLang.t:(s,v)=>s.replace(/\{(\w+)\}/g,(m,n)=>v&&v[n]!=null?v[n]:m);   // names go in as {values}: never translated
 const r2=v=>Math.round(v*100)/100;
 const store={
   get(k,d){try{const v=localStorage.getItem('putterby:'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},
@@ -728,8 +742,9 @@ function safeSpot(H,b){
 // =====================================================================
 //  Drawing (three.js r128). The course, everything on it and the toy town
 //  round it are made in garden.js (GARDEN), which only draws: the sizes and
-//  heights it uses are the ones the physics above works with. Each hole is
-//  rebuilt when it starts. Shadows come from one sun light whose shadow box
+//  heights it uses are the ones the physics above works with. It is made a
+//  little at a time behind the menu, and each hole a little ahead of when it
+//  is played (see getReady and buildHole). Shadows come from one sun light whose shadow box
 //  is fitted to the hole. Colours are worked out in linear light, so a colour
 //  set on a material here needs convertSRGBToLinear().
 // =====================================================================
@@ -738,6 +753,7 @@ const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'h
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,touchUI?1.5:2));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.LinearToneMapping;renderer.toneMappingExposure=0.72;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.debug.checkShaderErrors=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // asking after errors makes the page wait for every shader
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(50,1,0.05,900);
 const hemi=new THREE.HemisphereLight(new THREE.Color('#cfe6ff').convertSRGBToLinear(),new THREE.Color('#a89f7c').convertSRGBToLinear(),0.52);scene.add(hemi);
@@ -748,16 +764,41 @@ scene.fog=new THREE.Fog(new THREE.Color(GARDEN.HORIZON).convertSRGBToLinear(),40
 // What the Locker's looks draw (locker.js, fetched only for someone who may see them), each a function while one is worn: hole(H,
 // number) a hole was built, putt(p) a putt was struck, cheer(x,y,z,ace) the ball went in, frame(dt), wire() for the room.
 const LOOK={hole:null,putt:null,cheer:null,frame:null,wire:null};
-let holeGroup=null,movers=[],bumpMeshes=[];
+let movers=[],bumpMeshes=[];
+// The hole being made, or made and kept for when it is played: {k: which hole, job}. GARDEN makes it a few milliseconds at a time (run)
+let coming=null,ready=false,prep=null,first=null;
+function order(H){
+  const k=(H.daily||'')+H.n;if(coming&&coming.k===k)return;
+  if(coming)GARDEN.stop(coming.job);coming={k,job:GARDEN.hole(H,H.daily?0:COURSE.findIndex(c=>c.n===H.n)+1)};
+}
 function buildHole(H){
-  if(!touchUI&&window.AutoRes&&AutoRes.scale<=0.6){store.set('light',1);GARDEN.light()}   // a computer that can't keep up gets plainer shapes, from here on
-  if(holeGroup){scene.remove(holeGroup);GARDEN.drop(holeGroup)}
-  const n=COURSE.findIndex(c=>c.n===H.n)+1,b=GARDEN.build(H,H.daily?0:n);
-  holeGroup=b.group;movers=b.movers;bumpMeshes=b.bumps;scene.add(holeGroup);if(LOOK.hole)LOOK.hole(H);
-  // fit the sun's shadow box around the hole
+  if(!touchUI&&window.AutoRes&&AutoRes.scale<=0.6&&!GARDEN.low){store.set('light',1);GARDEN.light();if(coming){GARDEN.stop(coming.job);coming=null}}   // a computer that can't keep up gets plainer shapes, from here on
+  order(H);if(ready)putUp();
+}
+function putUp(){   // hole H goes up, finished now if it wasn't yet
+  const H=hole,job=coming.job;GARDEN.run(job,Infinity);coming=null;const b=job.out;GARDEN.show(b,H);
+  movers=b.movers;bumpMeshes=b.bumps;if(LOOK.hole)LOOK.hole(H);fitSun(H);
+}
+function fitSun(H){   // the sun's shadow box, round the hole
   const span=Math.max(H.bx1-H.bx0,H.bz1-H.bz0)/2+3.6;
   sun.position.set(H.cx+9,14,H.cz-7);sun.target.position.set(H.cx,0,H.cz);
   const sc=sun.shadow.camera;sc.left=-span;sc.right=span;sc.top=span;sc.bottom=-span;sc.near=1;sc.far=50;sc.updateProjectionMatrix();
+}
+// The start: everything round the holes, then the hole that is wanted by then, then each thing in it to the graphics card. Until it is done the
+// page shows its plain sky blue; the menu works from the start. ms: how long it may take now (Infinity: finish it)
+function getReady(ms){
+  const end=performance.now()+ms;if(window.AutoRes)AutoRes.hold(true);
+  if(!GARDEN.run(prep,ms)||!GARDEN.run(coming.job,end-performance.now()))return;
+  if(!first||first.of!==coming.job){if(first)GARDEN.stop(first);fitSun(hole);first=GARDEN.first(coming.job.out);first.of=coming.job}
+  if(!GARDEN.run(first,end-performance.now()))return;
+  first=null;ready=true;putUp();$('loading').hidden=true;canvas.classList.replace('making','up');if(window.AutoRes)AutoRes.hold(false);
+}
+// Later holes are made ahead: on the menu the first one of the course picked there, in a round the next one while the score is up, and the
+// first one again once the round is over
+function ahead(){
+  const up=G.state==='done'||G.state==='over',next=G.mode==='daily'||!up?-1:G.holeIdx<G.len-1?G.holeIdx+1:G.state==='over'?0:-1,c=G.mode==='menu'?COURSE[COURSES[pickedCourse()].from]:next>=0?courseHole(next):null;
+  if(c&&(!coming||coming.k!==c.n))order(prepHole(c));
+  if(coming)GARDEN.run(coming.job,5);
 }
 // balls (mine and the others'), each with a soft shadow, turning as they roll
 function makeBallMesh(color){const m=GARDEN.ball(color);scene.add(m,m.userData.blob);return m}
@@ -809,7 +850,8 @@ function teeUp(){const H=hole;ball=newBall(H);ball.piece=floorAt(H,ball)?floorAt
 function holeLabel(){return G.mode==='daily'?'Daily hole':'Hole '+(G.from+G.holeIdx+1)+(innerWidth<=480?(G.from+G.len>9?'':'/'+G.len):' of '+(G.from+G.len))}   // short on phones so the box stays two lines
 function updateHud(){
   $('hName').textContent=hole.n;
-  $('hInfo').innerHTML=(G.mode==='daily'?'':esc(holeLabel())+' · ')+'Par '+hole.par+' · Shot <em>'+Math.min(G.strokes+(G.state==='aim'||G.state==='wait'?1:0),limit()[1])+'</em>'+(G.mode!=='daily'?' · '+relTotal():'')+(G.mode==='solo'&&innerWidth>640&&holeBests()[G.from+G.holeIdx]?' · Best '+holeBests()[G.from+G.holeIdx]:'');
+  $('hInfo').innerHTML=(G.mode==='daily'?'':esc(holeLabel())+' · ')+'Par '+hole.par+' · Shot <em>'+Math.min(G.strokes+(G.state==='aim'||G.state==='wait'?1:0),limit()[1])+'</em>'+(G.mode!=='daily'?'<u> · </u><i>'+relTotal()+'</i>':'')+(G.mode==='solo'&&innerWidth>640&&holeBests()[G.from+G.holeIdx]?' · Best '+holeBests()[G.from+G.holeIdx]:'');
+  $('holeBox').classList.toggle('tot',G.mode!=='daily');
   if(G.mode==='local')renderPlayers();
 }
 function relTotal(){let s=0,p=0;G.card.forEach((v,i)=>{if(v!=null){s+=v;p+=courseHole(i).par}});const d=s-p;return p?(d===0?'E':d>0?'+'+d:''+d):'E'}
@@ -824,7 +866,7 @@ function show(id){for(const s of ['menu','lobby','localScreen','turnScreen','car
 const offline=()=>G.mode==='solo'||G.mode==='daily'||G.mode==='local';
 // a line to start the hole with: how to putt for someone new, then what's special about this one
 const HOW=touchUI?'Drag back from your ball and let go to putt':'Drag back from your ball and let go to putt (or hold Space)';
-function startHint(){showHint(hintShown?hole.tip||'':HOW)}
+function startHint(){showHint(hintShown?hole.tip||'':PAD.on?'Left stick aims. Hold '+PAD.name('a')+' and let go to putt':HOW)}
 
 // ---- shooting ----
 function shoot(dirX,dirZ,p){
@@ -894,12 +936,12 @@ $('plRows').addEventListener('click',e=>{if(e.target.tagName!=='BUTTON')return;r
 function readLocal(){for(const el of $('plRows').querySelectorAll('input'))locals[+el.getAttribute('data-i')].n=cleanName(el.value);store.set('locals',locals)}
 function startLocal(){
   Net.leave();G.mode='local';setCourse(pickedCourse());const used=[];
-  G.pl=locals.slice(0,localN).map((p,i)=>{let c=p.c;while(used.indexOf(c)>=0)c=COLORS[(COLORS.indexOf(c)+1)%COLORS.length];used.push(c);return{n:p.n||'Player '+(i+1),c,card:Array(G.len).fill(null),done:false}});
+  G.pl=locals.slice(0,localN).map((p,i)=>{let c=p.c;while(used.indexOf(c)>=0)c=COLORS[(COLORS.indexOf(c)+1)%COLORS.length];used.push(c);return{n:p.n||LT('Player {n}',{n:i+1}),c,card:Array(G.len).fill(null),done:false}});
   startLocalHole();
 }
 function startLocalHole(){loadHole(prepHole(courseHole(G.holeIdx)));for(const p of G.pl)p.done=false;turn(0)}
 function turn(i){
-  const p=G.pl[i],q=totals(p.card);G.cur=i;G.card=p.card;GARDEN.paint(ballMesh,p.c);teeUp();G.state='wait';updateHud();showHint('');
+  const p=G.pl[i],q=totals(p.card);G.cur=i;G.card=p.card;GARDEN.paint(ballMesh,p.c);teeUp();G.state='wait';G.cardOpen=false;updateHud();showHint('');
   $('turnHole').textContent='Hole '+(G.from+G.holeIdx+1)+' · '+hole.n;$('turnPar').textContent='Par '+hole.par;
   $('turnName').innerHTML='<i style="background:'+p.c+'"></i>'+esc(p.n);
   $('turnLead').textContent=q.k?'Your putt. So far: '+q.s+' ('+rel(q.d)+').':'You’re up. Finish the hole, then hand over.';
@@ -933,7 +975,7 @@ function renderDaily(){const d=dailyState(),k=dayKey();let t;
 // ---- scorecard ----
 function cardRows(){
   if(G.mode==='local')return G.pl.map(p=>({n:p.n,c:p.c,card:p.card}));
-  const mine={n:myName?myName+' (you)':'You',c:myColor,card:G.card,me:1};
+  const mine={n:myName?LT('{name} (you)',{name:myName}):LT('You'),c:myColor,card:G.card,me:1};
   if(G.mode!=='online')return[mine];
   const rows=[mine];
   for(const [uid,o] of Net.others){if(o.r===G.rid&&G.rid&&Net.live(uid))rows.push({n:o.n,c:o.c,card:parseCard(o.sc)})}
@@ -952,7 +994,7 @@ function renderCardTable(){
     h+='<tr class="par"><td class="nm">Par</td>'+pars.map(v=>'<td>'+v+'</td>').join('')+(full?'<td>'+ps+'</td>':'')+'<td>'+(last?coursePar(COURSES[G.ck]):'')+'</td></tr>';
     if(bests&&bests.some((v,i)=>v&&i>=G.from&&i<G.from+G.len))h+='<tr class="par"><td class="nm">'+(innerWidth<=480&&full?'Best':'Your best')+'</td>'+cols.map(i=>'<td>'+(bests[G.from+i]||'–')+'</td>').join('')+(full?'<td></td>':'')+'<td></td></tr>';
     for(const r of rows){
-      h+='<tr><td class="nm"><span style="color:'+r.c+'">●</span> '+esc(r.n)+'</td>'+cols.map(i=>{const v=r.card[i],cur=(G.mode!=='menu')&&i===G.holeIdx&&G.state!=='over'?' cur':'';
+      h+='<tr><td class="nm" data-noi18n><span style="color:'+r.c+'">●</span> '+esc(r.n)+'</td>'+cols.map(i=>{const v=r.card[i],cur=(G.mode!=='menu')&&i===G.holeIdx&&G.state!=='over'?' cur':'';
         return'<td class="'+cur+'">'+(v==null?'–':'<span class="'+(v===1?'ace':v<par(i)?'u':v>par(i)?'o':'')+'">'+v+'</span>')+'</td>'}).join('');
       if(full)h+='<td>'+(sum(r.card,a,b)||'–')+'</td>';
       h+='<td class="tot">'+(!last?'':r.k?r.s+' <small class="'+(r.d<0?'u':r.d>0?'o':'')+'">('+rel(r.d)+')</small>':'–')+'</td></tr>';
@@ -972,15 +1014,16 @@ function showCard(final,o){
   if(G.mode==='daily'&&!o.daily)o=G.dailyRes||{daily:true,live:true};
   G.cardOpen=true;G.userCard=!!o.user;$('tally').hidden=true;$('cardAim').hidden=!!final;const btns=$('cardBtns');btns.innerHTML='';
   const mk=(t,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className='btn '+cls;b.textContent=t;b.onclick=fn;btns.appendChild(b);return b};
+  const back=()=>{mk('Back to the hole','cta',hideCard);if(PAD.on)mk('Leave','ghost',toMenu)};   // (a controller can't press the menu button at the top)
   if(o.daily&&o.live){
     const d=dailyState(),today=d.k===G.dkey;
     $('cardTitle').textContent='Daily hole';$('cardSub').textContent='Daily hole';
-    $('scTable').innerHTML='<tr><th class="nm">Daily hole</th><th>Par</th><th>Shots</th><th>Today</th><th>Streak</th></tr><tr><td class="nm">'+esc(hole.n)+'</td><td>'+hole.par+'</td><td class="tot">'+G.strokes+'</td><td>'+(today?d.first:'–')+'</td><td>'+(d.n|0)+' day'+((d.n|0)===1?'':'s')+'</td></tr>';
+    $('scTable').innerHTML='<tr><th class="nm">Daily hole</th><th>Par</th><th>Shots</th><th>Today</th><th>Streak</th></tr><tr><td class="nm">'+esc(hole.n)+'</td><td>'+hole.par+'</td><td class="tot">'+G.strokes+'</td><td>'+(today?+d.first||0:'–')+'</td><td>'+(d.n|0)+' day'+((d.n|0)===1?'':'s')+'</td></tr>';
     $('cardNote').textContent=today?'You’ve already finished today’s hole; this round is for practice.':'Your first finish of the day is your score.';
-    mk('Back to the hole','cta',hideCard);
+    back();
   }else if(o.daily){
     $('cardTitle').textContent=scoreName(o.st,hole.par);$('cardSub').textContent='Daily hole';
-    $('scTable').innerHTML='<tr><th class="nm">Daily hole</th><th>Par</th><th>Today</th><th>Best today</th><th>Streak</th></tr><tr><td class="nm">'+esc(hole.n)+'</td><td>'+hole.par+'</td><td class="tot">'+o.d.first+'</td><td>'+o.d.best+'</td><td>'+(o.d.n|0)+' day'+((o.d.n|0)===1?'':'s')+'</td></tr>';
+    $('scTable').innerHTML='<tr><th class="nm">Daily hole</th><th>Par</th><th>Today</th><th>Best today</th><th>Streak</th></tr><tr><td class="nm">'+esc(hole.n)+'</td><td>'+hole.par+'</td><td class="tot">'+(+o.d.first||0)+'</td><td>'+(+o.d.best||0)+'</td><td>'+(o.d.n|0)+' day'+((o.d.n|0)===1?'':'s')+'</td></tr>';
     $('cardNote').textContent=o.first?'Your first finish today counts. Come back tomorrow for a new hole.':'Only your first finish of the day counts; this one was for practice.';
     mk('Play it again','ghost',()=>{hideCard();startDaily()});mk('Menu','cta',toMenu);
   }else{
@@ -994,7 +1037,7 @@ function showCard(final,o){
       }else if(G.state==='over'){
         const nx=courseHole(G.holeIdx+1);$('cardTitle').textContent='After hole '+(G.from+G.holeIdx+1);
         $('cardNote').textContent='Next: '+nx.n+', par '+nx.par+'.';mk('Next hole','cta',nextLocalHole);
-      }else{$('cardTitle').textContent='Scorecard';$('cardNote').textContent='';mk('Back to the hole','cta',hideCard)}
+      }else{$('cardTitle').textContent='Scorecard';$('cardNote').textContent='';back()}
     }else if(final){
       const me=totals(G.card);$('tally').innerHTML=tally(G.card);$('tally').hidden=false;
       if(G.mode==='online'){
@@ -1013,7 +1056,7 @@ function showCard(final,o){
     }else{
       const q=totals(G.card);
       $('cardTitle').textContent='Scorecard';$('cardNote').textContent=G.mode!=='online'&&q.k?'After '+q.k+' hole'+(q.k===1?'':'s')+': '+q.s+' ('+rel(q.d)+').':G.mode==='online'?'Totals rank players who’ve played every hole so far first.':'';
-      mk('Back to the hole','cta',hideCard);
+      back();
     }
   }
   $('cardScreen').hidden=false;
@@ -1040,7 +1083,7 @@ function faceWay(){
   return Math.atan2(q[0]-ball.x,q[1]-ball.z);
 }
 const ptrs=new Map();let drag=null;   // drag: {aim} pulling back from the ball, {aim,key} holding Space or A, {cam} turning the camera, {pinch}
-function canAim(){return(offline()||(G.mode==='online'&&G.rs&&G.rs.ph==='play'))&&G.state==='aim'&&ball.rest&&!G.cardOpen}
+function canAim(){return ready&&(offline()||(G.mode==='online'&&G.rs&&G.rs.ph==='play'))&&G.state==='aim'&&ball.rest&&!G.cardOpen}
 canvas.addEventListener('pointerdown',e=>{
   canvas.setPointerCapture&&canvas.setPointerCapture(e.pointerId);
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(drag&&drag.key)return;
@@ -1074,10 +1117,10 @@ function startAim(){
 }
 function showAim(){
   const p=drag.p;$('powerFill').style.width=(p*100).toFixed(1)+'%';
-  let t=p<0.04?'Pull back for power':(p<0.18?'Tap':p<0.4?'Soft':p<0.64?'Medium':p<0.9?'Firm':'Full')+' · '+Math.round(p*100)+'%';
+  let t=p<0.04?LT('Pull back for power'):LT(p<0.18?'Tap':p<0.4?'Soft':p<0.64?'Medium':p<0.9?'Firm':'Full')+' · '+Math.round(p*100)+'%';
   drag.line=null;
   if(aimLine&&p>=0.04){const q=drag.line=tracePutt(drag.dx,drag.dz,p),m=q.d.toFixed(q.d<3?1:0)+' m';
-    t+={stop:' · rolls '+m,back:' · rolls back down',bounce:' · bounces after '+m,cup:' · cup pace',water:' · into the water',out:' · off the course',loop:' · clears the loop',slow:' · too slow for the loop',pipe:' · into the pipe'}[q.end]||''}
+    const e={stop:'rolls {m}',back:'rolls back down',bounce:'bounces after {m}',cup:'cup pace',water:'into the water',out:'off the course',loop:'clears the loop',slow:'too slow for the loop',pipe:'into the pipe'}[q.end];if(e)t+=' · '+LT(e,{m})}
   $('aimTxt').textContent=t;
 }
 // Roll a ghost of the ball with the real physics, on a copy of the hole with nothing moving on it, as far as its first bounce
@@ -1136,35 +1179,30 @@ addEventListener('keydown',e=>{
   else if((e.code==='Tab'||e.code==='KeyC')&&G.mode!=='menu'&&$('turnScreen').hidden){e.preventDefault();if(G.cardOpen&&G.state!=='over')hideCard();else if(!G.cardOpen)showCard(false,{user:1})}
 });
 addEventListener('keyup',e=>{keys[e.code]=false;if(e.code==='Space')chargeEnd()});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;if(drag&&drag.key)cancelAim()});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;if(drag&&drag.key)cancelAim()});
 function toggleView(){cam.over=!cam.over;$('bView').classList.toggle('on',cam.over);if(cam.over&&drag&&drag.aim)cancelAim()}
-function toggleMenuConfirm(){if(G.mode==='online'){if(confirm('Leave this room?'))toMenu()}else if(G.mode==='local'){if(confirm('Leave this round? The card won’t be kept.'))toMenu()}else toMenu()}
+function toggleMenuConfirm(){if(G.mode==='online'){if(confirm(LT('Leave this room?')))toMenu()}else if(G.mode==='local'||G.mode==='solo'&&document.body.classList.contains('touch')&&G.state!=='over'&&(G.strokes||G.card.some(v=>v!=null))){if(confirm(LT('Leave this round? The card won’t be kept.')))toMenu()}else toMenu()}
 $('bView').onclick=toggleView;$('bCard').onclick=()=>{if(G.cardOpen){if(G.state!=='over')hideCard()}else showCard(false,{user:1})};$('bMenu').onclick=toggleMenuConfirm;
 
-// ---- a controller (standard layout): the sticks turn, A held and let go putts; in menus the d-pad or left stick moves, A presses ----
-const pad={prev:[],nav:0,wait:0};
+// ---- a controller (../controls.js): the sticks turn, A held and let go putts, Menu opens the card; the shared script does the menus ----
+const PAD=Controls.pad({
+  playing:()=>G.mode!=='menu'&&!document.querySelector('.screen:not([hidden])'),
+  labels:{move:'Aim',look:'Look round',pause:'Scorecard'},words:{a:'Hold, let go to putt',lt:'Zoom out',rt:'Zoom in',y:'The whole hole'},table:'#howPad b',
+  pause:()=>{if(!G.cardOpen)showCard(false,{user:1})},
+  resume:()=>{if(G.cardOpen&&G.state!=='over')hideCard()},
+  back:()=>{if(G.cardOpen){if(G.state!=='over')hideCard()}else if(!$('localScreen').hidden)show('menu')},
+  first:'#turnGo,#cardBtns .cta,#startRound,#copyInvite,#localGo,#solo',
+  change:on=>{if(!on&&drag&&drag.key)cancelAim();if(!$('hint').hidden&&!hintShown)startHint()}
+});
 function tickPad(dt){
-  let gp=null;try{gp=[...(navigator.getGamepads?navigator.getGamepads():[])].find(g=>g&&g.connected&&g.buttons.length>=10)}catch(e){}
-  if(!gp)return;
-  const B=gp.buttons.map(b=>b.pressed||b.value>0.5),was=pad.prev,hit=i=>B[i]&&!was[i],ax=i=>{const v=gp.axes[i]||0;return Math.abs(v)<0.2?0:v};pad.prev=B;
-  if(B.some((v,i)=>hit(i)))pad.used=true;
-  const scr=[...document.querySelectorAll('.screen')].find(e=>!e.hidden);
-  if(scr){
-    const go=(B[13]||B[15]||ax(1)>0.6||ax(0)>0.6)?1:(B[12]||B[14]||ax(1)<-0.6||ax(0)<-0.6)?-1:0;pad.wait-=dt;
-    if(!go)pad.wait=0;else if(pad.wait<=0){pad.wait=pad.nav===go?0.18:0.35;const L=[...scr.querySelectorAll('button,input,summary')].filter(e=>!e.disabled&&e.offsetParent),i=L.indexOf(pad.el);padFocus(L[i<0?Math.max(0,L.findIndex(e=>e.classList.contains('cta'))):(i+go+L.length)%L.length])}
-    pad.nav=go;
-    if(hit(0)){const e=pad.el&&scr.contains(pad.el)&&pad.el.offsetParent?pad.el:scr.querySelector('.btn.cta:not([hidden]):not(:disabled)');padFocus(null);if(e)e.click()}
-    else if(hit(1)){if(G.cardOpen&&G.state!=='over')hideCard();else if(!$('localScreen').hidden)show('menu')}
-    return;
-  }
-  padFocus(null);const fine=drag&&drag.key?0.3:1,turn=Math.pow(ax(0),3)*1.6*fine+ax(2)*2.2*fine+((B[15]?1:0)-(B[14]?1:0))*0.3;
+  PAD.poll();const q=PAD.me;if(!q)return;const{hit,is}=q;
+  const fine=drag&&drag.key?0.3:1,turn=Math.pow(q.x,3)*1.6*fine+q.rx*2.2*fine+((is.right?1:0)-(is.left?1:0))*0.3;
   if(turn){cam.yaw-=turn*dt;cam.tyaw=cam.yaw;cam.userTurned=true}
-  if(ax(3)){cam.pitch=clamp(cam.pitch+ax(3)*1.1*dt,0.12,1.35)}
-  const z=((B[6]?1:0)-(B[7]?1:0));if(z)cam.dist=clamp(cam.dist+z*4*dt,1.6,14);
-  if(hit(0)){if(cam.over)toggleView();chargeStart()}else if(!B[0]&&was[0])chargeEnd();
-  if(hit(1))cancelAim();if(hit(3))toggleView();if(hit(2))showCard(false,{user:1});if(hit(9))toggleMenuConfirm();
+  if(q.ry)cam.pitch=clamp(cam.pitch+q.ry*1.1*dt,0.12,1.35);
+  const z=PAD.value('lt')-PAD.value('rt');if(z)cam.dist=clamp(cam.dist+z*4*dt,1.6,14);
+  if(hit.a){if(cam.over)toggleView();chargeStart()}else if(q.up.a)chargeEnd();
+  if(hit.b)cancelAim();if(hit.y)toggleView();if(hit.x)showCard(false,{user:1});
 }
-function padFocus(e){if(pad.el===e)return;if(pad.el)pad.el.classList.remove('pf');pad.el=e;if(e){e.classList.add('pf');e.scrollIntoView&&e.scrollIntoView({block:'nearest'})}}
 
 function updateCamera(dt){
   const kt=1.8*(drag&&drag.key?0.25:1);   // finer while the power's climbing
@@ -1236,7 +1274,8 @@ const PREFIX='qg',MAX_ROOM=8,LIVE_MS=12000,HOLE_MS=180000,INTER_MS=5000,OVER_MS=
 const NET_BLOCKED='Couldn\'t reach the game database. If you\'re on a school or work network it may be blocking it; try another network, or play on your own.';
 function withTimeout(p,ms,msg){let t;return Promise.race([p,new Promise((_,rej)=>{t=setTimeout(()=>rej(new Error(msg)),ms)})]).finally(()=>clearTimeout(t))}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error('Could not load '+src));document.head.appendChild(s)})}
-function setMsg(t,err){$('netMsg').textContent=t||'';$('netMsg').classList.toggle('err',!!err)}
+function setMsg(t,err){const m=$('netMsg'),was=m.textContent;m.textContent=t||'';m.classList.toggle('err',!!err);
+  if(t&&t!==was&&document.body.classList.contains('touch')&&!$('menu').hidden&&m.getBoundingClientRect().bottom>innerHeight-20)m.scrollIntoView({block:'center',behavior:'smooth'})}   // phones: it can be below the screen, and the button looked dead
 const Net={
   ready:false,uid:null,db:null,offset:0,room:null,refs:null,isPublic:false,j:0,others:new Map(),hbT:0,lastPos:'',rsStr:'',loaded:false,pubT:0,
   now(){return Date.now()+this.offset},
@@ -1359,7 +1398,7 @@ function applyRS(rs){
 }
 function renderLobby(){
   if(G.mode!=='online')return;
-  const list=[{n:myName||'You',c:myColor,me:1,uid:Net.uid}];for(const [k,o] of Net.others)if(Net.live(k))list.push({n:o.n,c:o.c,uid:k});
+  const list=[{n:myName||LT('You'),c:myColor,me:1,uid:Net.uid}];for(const [k,o] of Net.others)if(Net.live(k))list.push({n:o.n,c:o.c,uid:k});
   $('lobbyList').innerHTML=list.map(p=>'<li><i style="background:'+p.c+'"></i>'+esc(p.n)+(p.me?' (you)':'')+(p.uid===G.hostUid?'<small>host</small>':'')+'</li>').join('');
   $('lbRoom').textContent=(Net.room||'').replace(/^qg-/,'Room ');
   $('inviteLink').textContent=Net.isPublic?'Public room':location.origin+'/#'+(Net.room||'');$('copyInvite').hidden=Net.isPublic;
@@ -1369,9 +1408,9 @@ function renderLobby(){
   $('lobbyLead').textContent=G.host?(Net.isPublic&&rs&&rs.ne?'The round starts by itself in a few seconds, or start it now.':'You’re the host: start the round when everyone’s here.'):'The host starts the round. Everyone plays the same hole at the same time.';
 }
 function renderPlayers(){
-  if(G.mode==='local'){$('players').innerHTML=G.pl.map((p,i)=>'<div class="'+(p.done?'done':'')+'"><i style="background:'+p.c+'"></i><u>'+esc(p.n)+'</u><s>'+(p.done?'✓ '+p.card[G.holeIdx]+' · ':i===G.cur?'putting · ':'')+rel(totals(p.card).d)+'</s></div>').join('');return}
+  if(G.mode==='local'){$('players').innerHTML=G.pl.map((p,i)=>'<div class="'+(p.done?'done':'')+'"><i style="background:'+p.c+'"></i><u data-noi18n>'+esc(p.n)+'</u><s>'+(p.done?'✓ '+p.card[G.holeIdx]+' · ':i===G.cur?'putting · ':'')+rel(totals(p.card).d)+'</s></div>').join('');return}
   if(G.mode!=='online'||!G.rs||G.rs.ph==='lobby'){$('players').innerHTML='';if(G.mode==='online')renderLobby();return}
-  const rows=[];for(const [k,o] of Net.others){if(!Net.live(k)||o.r!==G.rid)continue;const done=o.hd>=G.holeIdx&&o.ho===G.holeIdx;const st=parseCard(o.sc)[G.holeIdx];rows.push('<div class="'+(done?'done':'')+'"><i style="background:'+o.c+'"></i><u>'+esc(o.n)+'</u><s>'+(done?'✓ '+(st||''):o.ho===G.holeIdx?'shot '+(o.s+1):'…')+'</s></div>')}
+  const rows=[];for(const [k,o] of Net.others){if(!Net.live(k)||o.r!==G.rid)continue;const done=o.hd>=G.holeIdx&&o.ho===G.holeIdx;const st=parseCard(o.sc)[G.holeIdx];rows.push('<div class="'+(done?'done':'')+'"><i style="background:'+o.c+'"></i><u data-noi18n>'+esc(o.n)+'</u><s>'+(done?'✓ '+(st||''):o.ho===G.holeIdx?'shot '+(o.s+1):'…')+'</s></div>')}
   $('players').innerHTML=rows.slice(0,7).join('');
 }
 
@@ -1400,11 +1439,14 @@ async function joinRoom(code,isPublic){
 let last=performance.now(),acc=0;
 function frame(t){
   requestAnimationFrame(frame);
-  const dt=Math.min(0.05,(t-last)/1000);last=t;
+  if(ready&&carded()&&t-last<26)return;   // behind the menu or a card, half as many pictures will do
+  const dt=Math.min(0.15,(t-last)/1000);last=t;   // (a slower computer than 7 pictures a second plays in slow motion)
   if(document.hidden)return;
   update(dt);
+  if(!ready){$('loading').hidden=G.mode==='menu';getReady(G.mode==='menu'?20:45);if(!ready)return}else ahead();
   if(!G.noRender)renderer.render(scene,camera);
 }
+const carded=()=>G.cardOpen||!$('menu').hidden||!$('lobby').hidden||!$('localScreen').hidden||!$('turnScreen').hidden;
 function update(dt){
   const ct=clockT();
   if(G.mode!=='menu'&&!(G.mode==='online'&&(!G.rs||G.rs.ph==='lobby'))){
@@ -1422,7 +1464,7 @@ function update(dt){
   GARDEN.tick(dt,ball,ballMesh.visible);
   ballMesh.visible=G.mode!=='menu'&&!(G.mode==='online'&&(!G.rs||G.rs.ph==='lobby'));
   placeBallMesh(ballMesh,ball.x,ball.y,ball.z,hole);
-  updateCamera(dt);updateAimMesh();updateOthers();if(LOOK.frame)LOOK.frame(dt);
+  updateCamera(dt);updateAimMesh();updateOthers();if(LOOK.frame)LOOK.frame(Math.min(0.05,dt));
 }
 function stepBall(ct){
   ball.event='';ball.hit=0;ball.bump=0;ball.rattle=0;
@@ -1471,7 +1513,7 @@ $('name').addEventListener('change',()=>{myName=cleanName($('name').value);saveN
 // the course, picked on the menu and on the pass and play screen
 function renderCourses(){
   const k=pickedCourse();
-  $('courseSeg').innerHTML=$('courseSeg2').innerHTML=Object.keys(COURSES).map(c=>{const o=COURSES[c],b=store.get(o.best,0);return'<button type="button" data-k="'+c+'" class="'+(c===k?'on':'')+'">'+o.n+'<small>Par '+coursePar(o)+(b?' · best '+b:'')+'</small></button>'}).join('');
+  $('courseSeg').innerHTML=$('courseSeg2').innerHTML=Object.keys(COURSES).map(c=>{const o=COURSES[c],b=+store.get(o.best,0)||0;return'<button type="button" data-k="'+c+'" class="'+(c===k?'on':'')+'">'+o.n+'<small>Par '+coursePar(o)+(b?' · best '+b:'')+'</small></button>'}).join('');
   $('solo').textContent='Play '+COURSES[k].len+' holes';
 }
 for(const id of ['courseSeg','courseSeg2'])$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;store.set('course',b.getAttribute('data-k'));renderCourses()});
@@ -1494,14 +1536,17 @@ G.attract=Math.floor(Math.random()*COURSE.length);loadHole(prepHole(COURSE[G.att
 const inv=/^#qg-([a-z0-9-]{1,17})$/.exec(location.hash);
 if(inv){$('room').value=inv[1];setMsg('You were invited to room '+inv[1]+'. Press Play in room to join.');$('joinRoom').classList.replace('ghost','cta');$('solo').classList.replace('cta','ghost')}
 show('menu');
+canvas.classList.add('making');prep=GARDEN.prepare(camera,[arrowMat,dots[0].material,[lineMat,true],ballMesh.material,ballMesh.userData.blob.material]);
 requestAnimationFrame(t=>{last=t;frame(t)});
 
 window.PuttLooks={LOOK,G,GARDEN,scene,cam,camera,ents,R,CUP_R,GROUND_Y,surfAt,COLORS,mesh:ballMesh,canAim,Net,get ball(){return ball},get hole(){return hole},get drag(){return drag},get color(){return myColor},number(){return COURSE.findIndex(c=>c.n===hole.n)+1},ui(){SFX.bump()}};   // for locker.js
 // Test hook (automated browsers only): step the physics without waiting for frames, aim and putt, inspect state.
-if(navigator.webdriver)window.__qg={G,Net,ents,COURSE,COURSES,cam,camera,renderer,scene,GARDEN,ballScreen,prepHole,dailyHole,simStep,floorAt,newBall,surfAt,startSolo,startDaily,startRound,joinRoom,toMenu,showCard,hideCard,shoot,loadHole,startLocal,takeTurn,faceWay,tracePutt,cupPace,setCourse,openLocal,safeSpot,
-  get ball(){return ball},get hole(){return hole},
+if(navigator.webdriver)window.__qg={G,Net,ents,COURSE,COURSES,cam,camera,renderer,scene,GARDEN,ballScreen,prepHole,dailyHole,simStep,floorAt,newBall,surfAt,startDaily,startRound,joinRoom,toMenu,showCard,hideCard,shoot,loadHole,startLocal,takeTurn,faceWay,tracePutt,cupPace,setCourse,openLocal,safeSpot,
+  get ball(){return ball},get hole(){return hole},get ready(){return ready},get clock(){return GARDEN.clock},
+  settle(){if(!ready)getReady(Infinity)},   // the garden and the hole at once
+  startSolo(k){this.settle();startSolo(k)},
   advance(s){G.noRender=true;try{const n=Math.round(s/DT);for(let i=0;i<n;i++){stepBall(clockT());if(G.state==='done'&&G.mode==='solo'&&i===n-1){}}}finally{G.noRender=false}},
-  frame(n){for(let i=0;i<(n||1);i++)update(1/60);renderer.render(scene,camera)},
+  frame(n){this.settle();for(let i=0;i<(n||1);i++)update(1/60);renderer.render(scene,camera)},
   // a ghost putt on a copy of the ball: where would it end up? (for checking holes can be played)
   trial(H,from,dir,p,secs){const t0=clockT(),b=newBall(H);Object.assign(b,from||{});const f=floorAt(H,b);if(f){b.piece=f.p;b.y=f.top+R}b.vx=Math.sin(dir)*VMAX*p;b.vz=Math.cos(dir)*VMAX*p;b.rest=false;b.restT=0;let ev='';
     for(let i=0;i<(secs||25)/DT;i++){b.event='';simStep(H,b,DT,t0+i*DT);if(b.event){ev=b.event;break}if(b.rest&&i>10)break}return{x:b.x,y:b.y,z:b.z,ev,mode:b.mode,rest:b.rest}},

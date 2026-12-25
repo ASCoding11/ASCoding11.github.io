@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Dark Splash's Spanish words -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dark Splash</title>
 <meta name="robots" content="index,follow">
@@ -31,9 +34,10 @@
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#070b0a;color:#f2fbfa;font-family:var(--f-d);-webkit-font-smoothing:antialiased}
-body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 #view{position:fixed;inset:0;display:block;width:100%;height:100%;touch-action:none;outline:none}
+#view.up{animation:viewUp .5s ease-out}@keyframes viewUp{from{opacity:0}}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 button:disabled{cursor:default;opacity:.45}
@@ -45,6 +49,7 @@ input,select{font:inherit}
 #tags .tg.dn{background:rgba(224,72,62,.85)}
 #tags .tg b{display:block;font:500 12px/1.3 var(--f-d);max-width:220px;white-space:normal;color:#e9fffc}
 #tags .pg{position:absolute;left:0;top:0;font:900 13px var(--f-d);letter-spacing:.06em;color:#0f2426;background:var(--amber);padding:3px 8px;border-radius:999px;box-shadow:0 0 0 3px rgba(242,193,78,.35)}
+#tags .tg.go{font:900 13px/1.25 var(--f-d);letter-spacing:.05em;color:#06211d;background:#46f0d8;padding:4px 10px;border-radius:999px;box-shadow:0 0 0 3px rgba(70,240,216,.3)}
 #tags .pg.danger{background:var(--warn);color:#fff;box-shadow:0 0 0 3px rgba(224,72,62,.35)}
 /* what made a noise, at the spot it happened: bigger and hotter the louder it was; quiet things are small and calm */
 #tags .nz{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;white-space:nowrap;font:800 13px/1 var(--f-d);letter-spacing:.02em;padding:5px 9px 5px 6px;border-radius:999px;transform-origin:50% 100%;will-change:transform,opacity}
@@ -65,6 +70,7 @@ input,select{font:inherit}
 #clock{position:absolute;right:calc(14px + env(safe-area-inset-right));top:calc(12px + env(safe-area-inset-top));padding:8px 12px;font:600 14px/1.2 var(--f-m);text-align:right;display:flex;gap:14px;align-items:center}
 #clock .cn{color:var(--amber)}
 #clock button{pointer-events:auto;font:600 12px var(--f-m);padding:5px 9px;border-radius:6px;background:rgba(255,255,255,.1)}
+@media (pointer:coarse){#clock button{position:relative}#clock button::after{content:'';position:absolute;inset:-12px -10px}}   /* a thumb needs 48 px; the button keeps its look */
 #team{position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(92px + env(safe-area-inset-top));display:grid;gap:6px}
 #team .tm{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 6px;font:700 13px var(--f-d);min-width:150px}
 #team .tm i{width:12px;height:12px;border-radius:50%;flex:0 0 12px}
@@ -130,7 +136,7 @@ input,select{font:inherit}
 #spec .rv{height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:8px;overflow:hidden}
 #spec .rv i{display:block;height:100%;width:0;background:var(--teal)}
 /* Panels */
-.scrim{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(4,8,7,.6);overflow:auto}
+.scrim{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(4,8,7,.6);overflow:auto;touch-action:pan-y}
 .panel{width:min(520px,100%);background:rgba(10,16,14,.95);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
 .panel h2{margin:0 0 4px;font:900 24px/1.1 var(--f-d);letter-spacing:.03em}
 .panel .sub{margin:0 0 16px;color:#b9c7c1;font:500 14px/1.45 var(--f-d)}
@@ -165,6 +171,7 @@ input,select{font:inherit}
 .rules{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:14px 0 16px;font:500 13px/1.4 var(--f-d);color:#cfe3e0}
 .rules b{font:600 11px/1.6 var(--f-m);color:var(--teal);letter-spacing:.06em}
 .rules-touch,body.touch .rules-keys{display:none}
+body.pad .rules-keys,body.pad .rules-touch,body.pad #touch{display:none!important}   /* a controller is in use: its own list of buttons, and no touch buttons */
 body.touch .rules-touch{display:grid}
 .rules span b{font:inherit;font-family:var(--f-m);font-size:11px}
 .seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
@@ -199,6 +206,11 @@ body.touch .rules-touch{display:grid}
 #kpScreen.bad{color:var(--warn)}
 #kpKeys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 #kpKeys button{min-height:56px;border-radius:10px;background:rgba(255,255,255,.08);font:700 22px var(--f-m)}
+#kpHave{margin:-4px 0 10px;font:600 15px var(--f-m);color:var(--ink-2,#cfe)}
+@media (max-height:460px){   /* a phone held sideways: the screen on the left, the keys on the right, all of it in view */
+  #keypad .panel{width:min(520px,100%);display:grid;grid-template-columns:1fr 1.25fr;gap:8px 16px;padding:12px 14px}
+  #kpScreen{align-self:end;margin:0} #kpHave{margin:0} #kpKeys{grid-column:2;grid-row:1 / span 3;gap:6px} #kpKeys button{min-height:48px} #keypad .row{margin-top:0!important;align-self:start}
+}
 #kpKeys button.e{background:var(--teal);color:#062022;font-size:15px}
 .set{display:grid;gap:12px}
 .set label{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font:600 13px var(--f-d)}
@@ -218,6 +230,7 @@ body.touch .rules-touch{display:grid}
 /* Touch controls (only on touch screens) */
 #touch{position:fixed;inset:0;pointer-events:none}
 #touch .tb{position:absolute;pointer-events:auto;width:64px;height:64px;border-radius:50%;background:rgba(10,36,38,.55);border:1px solid rgba(255,255,255,.3);font:900 13px var(--f-d);letter-spacing:.04em;color:#fff;display:grid;place-items:center;touch-action:none}
+#touch .tb::before{content:'';position:absolute;inset:-5px;border-radius:50%}
 #touch .tb.on{background:rgba(43,179,168,.75);color:#062022}
 #tJump{right:calc(22px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:78px!important;height:78px!important}
 #tUse{right:calc(110px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom))}
@@ -225,8 +238,10 @@ body.touch .rules-touch{display:grid}
 #tRun{right:calc(110px + env(safe-area-inset-right));bottom:calc(100px + env(safe-area-inset-bottom));width:54px!important;height:54px!important;font-size:11px!important}
 #tSneak{right:calc(176px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:54px!important;height:54px!important;font-size:11px!important}
 #tPing{right:calc(104px + env(safe-area-inset-right));bottom:calc(170px + env(safe-area-inset-bottom));width:48px!important;height:48px!important;font-size:11px!important}
-#stickZone{position:absolute;left:0;bottom:0;width:45%;height:60%;pointer-events:auto;touch-action:none}
-#stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,36,38,.3);display:none}
+#stickZone{position:absolute;left:0;bottom:0;width:min(45%,calc(100% - 236px - env(safe-area-inset-right)));height:60%;pointer-events:auto;touch-action:none}
+/* it rests in the corner so a new player can see how to walk, and jumps to the thumb */
+#stick{position:absolute;left:calc(84px + env(safe-area-inset-left));top:calc(100% - 84px - env(safe-area-inset-bottom));width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(10,36,38,.3);opacity:.7}
+#stick.held{opacity:1}
 #stick i{position:absolute;left:50%;top:50%;width:50px;height:50px;margin:-25px 0 0 -25px;border-radius:50%;background:rgba(255,255,255,.45)}
 body.touch #noise{bottom:auto;top:calc(92px + env(safe-area-inset-top));left:auto;right:calc(14px + env(safe-area-inset-right));width:150px;padding:7px 10px}
 body.touch #team{top:calc(84px + env(safe-area-inset-top))}
@@ -245,7 +260,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   body.touch #obj .tx{font-size:13px}
   body.touch #team{top:calc(146px + env(safe-area-inset-top))}
   body.touch #team .tm{font-size:12px;padding:4px 9px 4px 5px}
-  body.touch #noise{top:calc(146px + env(safe-area-inset-top));width:140px}
+  body.touch #noise{top:calc(146px + env(safe-area-inset-top));width:max-content;min-width:140px}
   body.touch #clock{top:calc(216px + env(safe-area-inset-top));bottom:auto;padding:5px 9px;font-size:12px;gap:9px}
   body.touch #snaps{top:calc(262px + env(safe-area-inset-top))}
   body.touch #teach{top:43%}
@@ -254,19 +269,20 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   .stats b{font-size:20px}
 }
 @media (max-height:460px){
-  body.touch #obj{top:calc(8px + env(safe-area-inset-top));max-width:32vw;padding:6px 10px}
+  body.touch #obj{top:calc(8px + env(safe-area-inset-top));max-width:min(32vw,calc(50vw - 148px - env(safe-area-inset-left)));padding:6px 10px}
   body.touch #obj .tx{font-size:13px}
   body.touch #team{top:calc(84px + env(safe-area-inset-top))}
   body.touch #hotbar{left:50%;right:auto;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top))}
   body.touch #noise{top:calc(8px + env(safe-area-inset-top));width:150px}
   body.touch #clock{top:calc(80px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));bottom:auto;padding:5px 8px;font-size:12px;gap:8px}
   body.touch #snaps{top:calc(120px + env(safe-area-inset-top))}
-  body.touch #toast{top:24%;font-size:18px}
+  body.touch #toast{top:38%;font-size:17px;width:max-content;max-width:50vw}
   body.touch #teach{top:calc(66px + env(safe-area-inset-top));max-width:min(300px,38vw);font-size:12px;padding:7px 10px 7px 8px}
   body.touch #noise .st{margin-top:4px}
   .panel{padding:16px}
 }
 @media (prefers-reduced-motion:reduce){#toast,#noise .bar i,#teach{transition:none}#alarm.on{animation-duration:.01s;opacity:1}}
+@media (pointer:coarse){#chatbox input,#sGfx{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>
@@ -275,16 +291,16 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 <div id="dim"></div><div id="vig"></div>
 <div id="hud" hidden>
   <div id="obj" class="hcard"><div class="rm" id="objRoom">Pillar Hall</div><div class="tx" id="objText">Cross quietly.</div></div>
-  <div id="clock" class="hcard"><span id="clockT">0:00</span><span class="cn" id="clockC">0 coins</span><button id="menuBtn" type="button" aria-label="Menu" data-no-ad-refresh>Esc</button></div>
+  <div id="clock" class="hcard"><span id="clockT" data-noi18n>0:00</span><span class="cn" id="clockC" data-noi18n>0 coins</span><button id="menuBtn" type="button" aria-label="Menu" data-pad-name="menu" data-no-ad-refresh>Esc</button></div>
   <div id="snaps" aria-label="Numbers you've snapped"></div>
-  <div id="team"></div>
+  <div id="team" data-noi18n></div>
   <div id="noise" class="hcard"><div class="lb"><span>Noise</span><b id="noiseLb">Silent</b></div><div class="bar"><i id="noiseBar"></i></div><div class="st"><span id="stanceN">Walking</span><b id="stanceV" class="s">silent</b></div></div>
   <div id="hotbar" role="toolbar" aria-label="Items"></div>
   <div id="cross"></div>
   <div id="prompt" class="hcard" hidden><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="4"/><circle id="ring" cx="18" cy="18" r="15" fill="none" stroke="#2bb3a8" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.25" stroke-dashoffset="94.25" transform="rotate(-90 18 18)"/></svg><span id="promptTx"></span></div>
-  <div id="chatlog" aria-live="polite"></div>
-  <div id="spec" class="hcard" hidden><b id="specT">You're down</b><small id="specS">A teammate can hold E next to you.</small><div class="rv"><i id="specRv"></i></div></div>
-  <div id="banner" class="hcard" hidden><h2 id="bannerH"></h2><p id="bannerP"></p></div>
+  <div id="chatlog" data-noi18n aria-live="polite"></div>
+  <div id="spec" class="hcard" hidden><b id="specT" data-noi18n>You're down</b><small id="specS" data-noi18n>A teammate can hold E next to you.</small><div class="rv"><i id="specRv"></i></div></div>
+  <div id="banner" class="hcard" hidden><h2 id="bannerH" data-noi18n></h2><p id="bannerP" data-noi18n></p></div>
   <div id="toast"></div>
   <div id="teach" class="hcard" aria-live="polite"></div>
   <div id="alarm" aria-live="assertive"></div>
@@ -310,6 +326,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
     <div class="row" style="margin-bottom:10px"><button class="btn primary wide" id="solo" type="button">Play solo</button><button class="btn wide" id="quick" type="button">Quick match</button></div>
     <label class="f">Room code<div class="row"><input id="room" type="text" maxlength="17" autocomplete="off" spellcheck="false" placeholder="e.g. tiles42" style="flex:1"><button class="btn" id="joinRoom" type="button">Play in room</button></div></label>
     <button class="btn" id="rejoin" type="button" hidden style="width:100%;margin-bottom:10px"></button>
+    <div data-pad-list hidden></div>
     <div class="rules rules-touch"><b>LEFT</b><span>Drag to move · drag anywhere else to look</span>
       <b>JUMP</b><span>Walking and <b>CREEP</b> are silent · <b>RUN</b> is loud</span>
       <b>E</b><span>Hold to use: valves, pebbles, numbers, teammates</span>
@@ -328,7 +345,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
     <h2 id="partyH">Your party</h2>
     <p class="sub" id="partySub">Pick a difficulty and get ready. The run starts when everyone is ready.</p>
     <div class="seg" id="diffSeg" role="radiogroup" aria-label="Difficulty"></div>
-    <div class="plist" id="plist"></div>
+    <div class="plist" id="plist" data-noi18n></div>
     <p class="code" id="partyCode"></p>
     <div class="row"><button class="btn primary wide" id="readyBtn" type="button">Ready</button><button class="btn" id="inviteBtn" type="button">Copy invite</button><button class="btn" id="partyClose" type="button">Close</button></div>
     <p class="msg" id="partyMsg"></p>
@@ -349,6 +366,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
 <div id="keypad" class="scrim" hidden>
   <div class="panel" role="dialog" aria-label="Keypad">
     <div id="kpScreen">____</div>
+    <p id="kpHave" hidden></p>
     <div id="kpKeys"></div>
     <div class="row" style="margin-top:12px"><button class="btn wide" id="kpClose" type="button">Back</button></div>
   </div>
@@ -358,6 +376,7 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   <div class="panel" style="width:min(360px,100%)">
     <h2>Paused</h2>
     <p class="sub" id="pauseSub">The run keeps going for everyone else.</p>
+    <div data-pad-list hidden></div>
     <div style="display:grid;gap:8px"><button class="btn primary" id="resume" type="button">Resume</button><button class="btn" id="pauseParty" type="button">Party</button><button class="btn" id="pauseSet" type="button">Settings</button><button class="btn" id="pauseHelp" type="button">How noise works</button><button class="btn warn" id="leave" type="button">Leave</button></div>
   </div>
 </div>
@@ -400,8 +419,9 @@ body.touch #teach{bottom:auto;top:calc(300px + env(safe-area-inset-top));max-wid
   </div>
 </div>
 
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script> <!-- better 3D models, made in code (see README) -->
 <script src="figures.js"></script> <!-- the swimmers, the monster and the small props -->
@@ -1407,6 +1427,7 @@ const FOG = 0x18211d, FOG_NEAR = 1, FOG_FAR = 17;
 let gfx = 2;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: true, powerPreference: 'high-performance' });
+renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);   // asking after every shader makes the page wait for it
 renderer.setClearColor(FOG);
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(FOG, FOG_NEAR, FOG_FAR);
@@ -1647,10 +1668,23 @@ const BLOB_TEX = canvasTex(64, 64, (g, w) => { const r = g.createRadialGradient(
 const ARROW_TEX = canvasTex(256, 128, (g, w, h) => { g.fillStyle = '#4f9a8a'; for (let i = 0; i < 3; i++) { const x = 24 + i * 70; g.beginPath(); g.moveTo(x, 18); g.lineTo(x + 50, 64); g.lineTo(x, 110); g.lineTo(x + 18, 110); g.lineTo(x + 68, 64); g.lineTo(x + 18, 18); g.closePath(); g.fill(); } });
 const CURRENT_TEX = (() => { const t = canvasTex(128, 128, (g, w) => { g.clearRect(0, 0, w, w); g.fillStyle = 'rgba(96,196,176,.85)'; for (let y = 0; y < 2; y++) { const yy = 16 + y * 64; g.beginPath(); g.moveTo(20, yy); g.lineTo(70, yy + 16); g.lineTo(20, yy + 32); g.lineTo(34, yy + 16); g.closePath(); g.fill(); g.beginPath(); g.moveTo(70, yy); g.lineTo(120, yy + 16); g.lineTo(70, yy + 32); g.lineTo(84, yy + 16); g.closePath(); g.fill(); } }); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; })();
 const PLANK_TEX = (() => { const t = canvasTex(64, 256, (g, w, h) => { for (let i = 0; i < 8; i++) { g.fillStyle = i % 2 ? '#c9c5b2' : '#35607a'; g.fillRect(0, i * 32, w, 32); } g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, 4, h); g.fillRect(w - 4, 0, 4, h); grime(g, w, h, 'plank', 0.8); }); t.wrapT = THREE.RepeatWrapping; return t; })();
+// the signs name keys; on a phone they name the buttons (only the picture changes, every browser still builds the same level)
+const TOUCH_SIGN = [['WASD move · SPACE jump|CTRL creep (silent) · SHIFT run (louder)', 'Left thumb: move · JUMP|CREEP is silent · RUN is louder'], ['(hold SHIFT)', '(hold RUN)'], [' · Tab opens it too', '']];
+let keySigns = [];   // the signs of this level: drawn again when the player picks up a controller or changes the language (padSigns)
+const LT = window.BackRoomLang ? BackRoomLang.t : (s, v) => s.replace(/\{(\w+)\}/g, (m, n) => v && v[n] != null ? v[n] : m);   // the page's language (lang.js)
+function signWords(text) {
+  text = String(text);
+  if (PADS.on) { const n = PADS.name; return text.replace(TOUCH_SIGN[0][0], 'Left stick move · ' + n('a') + ' jump|' + n('b') + ' creep (silent) · ' + n('ls') + ' run (louder)').replace('(hold SHIFT)', '(' + n('ls') + ' to run)').replace('· Tab opens', '· ' + n('view') + ' opens').replace(/(press|tap) E/, 'press ' + n('x')); }
+  if (TOUCH) for (const [a, b] of TOUCH_SIGN) text = text.replace(a, b);
+  return text;
+}
+let PADS = { on: false };   // the controller, once the page has loaded (PAD)
+function padSigns() { dirty = true; keySigns.forEach(s => { s.draw(s.t.image.getContext('2d'), s.t.image.width, s.t.image.height); s.t.needsUpdate = true; }); }
+document.addEventListener('backroom:lang', () => { padSigns(); G.teamKey = ''; if (G.V) renderTeam(); });
 function signTex(text, o) {
   o = o || {};
-  const lines = String(text).split('|');
-  return canvasTex(1024, 256, (g, w, h) => {
+  const draw = (g, w, h) => {
+    const lines = signWords(text).split('|').map(w => LT(w));
     g.fillStyle = o.bg || '#cfc9b2'; g.fillRect(0, 0, w, h);
     g.strokeStyle = o.edge || '#3b5a50'; g.lineWidth = 14; g.strokeRect(10, 10, w - 20, h - 20);
     if (!o.clean) grime(g, w, h, text, 0.7);
@@ -1658,7 +1692,8 @@ function signTex(text, o) {
     g.font = '900 ' + (lines.length > 1 ? 74 : 96) + 'px Archivo, Arial, sans-serif';
     g.fillText(lines[0], w / 2, lines.length > 1 ? 92 : h / 2, w - 60);
     if (lines[1]) { g.font = '600 40px "IBM Plex Mono", Menlo, monospace'; g.fillStyle = o.ink2 || '#2c3d37'; g.fillText(lines[1], w / 2, 178, w - 60); }
-  });
+  };
+  const t = canvasTex(1024, 256, draw); keySigns.push({ t, draw }); return t;
 }
 function digitTex(n, d) {
   return canvasTex(128, 256, (g, w, h) => {
@@ -1669,16 +1704,19 @@ function digitTex(n, d) {
 }
 
 // ---- The level as meshes; rebuilt when a run with a new seed or difficulty starts ----
+var dirty = true, resting = false, hushed = false;   // (the loop's: see draw and hushSound)
 let LV = null;   // { group, dyn: [{d, mesh, frame, glow}], planks: [], waters: [], ... }
+const oldMats = [];   // the last level's materials, let go after the new one has been drawn: so their shaders aren't made again
 function boxCenter(b) { return [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, (b.z0 + b.z1) / 2]; }
 function disposeLevel() {
   if (!LV) return;
   scene.remove(LV.group);
-  LV.group.traverse(o => { if (o.geometry && o.geometry !== BOX && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.own) { if (o.material.map) o.material.map.dispose(); o.material.dispose(); } });
-  LV = null;
+  LV.group.traverse(o => { if (o.geometry && o.geometry !== BOX && !o.geometry.userData.shared) o.geometry.dispose(); if (o.material && o.material.userData && o.material.userData.own) { if (o.material.map) o.material.map.dispose(); oldMats.push(o.material); } });
+  LV = null; keySigns = [];
 }
 function ownMat(m) { m.userData.own = 1; return m; }
-function buildLevel(W) {
+function buildLevel(W) { const steps = levelSteps(W, gfx > 0); while (!steps.next().done); return LV; }
+function* levelSteps(W, mists) {
   disposeLevel();
   const G = new THREE.Group(); scene.add(G);
   LV = { group: G, W, dyn: [], planks: [], waters: [], stones: [], valves: [], lights: [], flick: [], mist: [], doors: [], lamps: [], trays: [], keypadLamp: null };
@@ -1734,17 +1772,19 @@ function buildLevel(W) {
     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.3, 3.6, 12), MAT.dark); hub.position.set(p.cx, p.top - 1.9, p.cz); G.add(hub);
     LV.planks.push({ p, m });
   }
+  yield;
   // the pool floor, the water and the ceiling of each room (and the lobby's little pool)
   const rooms = [W.lobby].concat(W.rooms);
   const near = (R, x, z) => R.boxes.some(b => x > b.x0 - 0.4 && x < b.x1 + 0.4 && z > b.z0 - 0.4 && z < b.z1 + 0.4);
   const deco = { rub: [], flo: [], lad: [], pipe: [], buoy: [] };
   const PANEL = new THREE.PlaneGeometry(2.2, 1.1).rotateX(Math.PI / 2);
   for (const R of rooms) {
+    yield;
     const len = R.z1 - R.z0, cz = (R.z0 + R.z1) / 2;
     const hw = R.hw;
     const fl = new THREE.Mesh(BOX, MAT.floor); fl.position.set(0, FLOOR - 0.1, cz); fl.scale.set(2 * hw, 0.2, len); G.add(fl);
     const ce = new THREE.Mesh(BOX, MAT.ceil); ce.position.set(0, CEIL + 0.1, cz); ce.scale.set(2 * hw + 2, 0.2, len + 0.5); G.add(ce);
-    if (R.i >= 0 && gfx > 0) for (const [y, o, sp] of [[0.3, 0.55, 0.012], [1.3, 0.38, -0.008]]) {
+    if (R.i >= 0 && mists) for (const [y, o, sp] of [[0.3, 0.55, 0.012], [1.3, 0.38, -0.008]]) {
       // low mist lying over the water, drifting
       const mt = MIST_TEX.clone(); mt.needsUpdate = true; mt.repeat.set(hw / 7, len / 7);
       const mm = new THREE.Mesh(new THREE.PlaneGeometry(2 * hw, len).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ map: mt, color: 0x4a5a52, transparent: true, opacity: o, depthWrite: false, fog: true })));   // dim grey-green so it reads against the dark
@@ -1790,6 +1830,7 @@ function buildLevel(W) {
       deco.rub.push([x, b.y1, z, rnd()]);
     }
   }
+  yield;
   // all the dressing as a handful of instanced meshes (a few draw calls for the whole level)
   const inst = (geo, mat, list, place) => { if (!list.length) return null; const im = new THREE.InstancedMesh(geo, mat, list.length); const c = new THREE.Color();
     list.forEach((e, i) => { place(e, c); im.setMatrixAt(i, m4); if (c.r + c.g + c.b < 2.99) im.setColorAt(i, c); }); im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; G.add(im); return im; };   // (instances spread over the whole level: the base shape's bounds would cull them wrongly)
@@ -1812,6 +1853,7 @@ function buildLevel(W) {
   if (LV.cones) LV.cones.visible = gfx > 0;
   // signs, arrows, stones, valves, numbers, keypad, the exit
   for (const sg of W.signs) {
+    yield;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex(sg.text), color: 0x9d9a8e, fog: true })));
     m.position.set(sg.x, sg.y, sg.z); m.rotation.y = Math.PI; G.add(m);
     const rod = new THREE.Mesh(BOX, MAT.dark); rod.position.set(sg.x, (sg.y + CEIL) / 2 + 0.3, sg.z); rod.scale.set(0.04, CEIL - sg.y - 0.5, 0.04); G.add(rod);
@@ -1831,6 +1873,7 @@ function buildLevel(W) {
     G.add(g); LV.valves.push({ g, wheel, lamp });
   }
   for (const D of W.digits) {
+    yield;
     const tex = digitTex(D.n, D.d), mat = ownMat(new THREE.MeshBasicMaterial({ map: tex, color: 0xcfcbbd, fog: true }));
     // a number on every face of the pillar: front (-z), back, left, right
     const faces = [[0, -0.355, Math.PI], [0, 0.355, 0], [-0.355, 0, -Math.PI / 2], [0.355, 0, Math.PI / 2]];
@@ -1846,6 +1889,7 @@ function buildLevel(W) {
     ex.position.set(R9.cx, CORR_TOP + 3.1, R9.z1 - 0.02); ex.rotation.y = Math.PI; G.add(ex);
     const glow = new THREE.Mesh(new THREE.PlaneGeometry(8, 6), ownMat(new THREE.MeshBasicMaterial({ color: 0xffffff }))); glow.position.set(R9.cx, CORR_TOP + 2, R9.z1 + 6.95); glow.rotation.y = Math.PI; G.add(glow);
   }
+  yield;
   // the doors in each far wall: a dark frame, a lamp and an EXIT sign on every one; the shut ones are barred
   const exitTex = signTex('EXIT', { bg: '#0f6b3f', edge: '#7cf0b0', ink: '#eafff2', clean: 1 }), exitMat = ownMat(new THREE.MeshBasicMaterial({ map: exitTex, fog: true }));
   const lampMat = ownMat(new THREE.MeshBasicMaterial({ color: 0xffd27a, fog: true }));
@@ -1863,6 +1907,7 @@ function buildLevel(W) {
     // each door's lamp lights the way to it (the open one a little warmer and brighter)
     LV.lamps.push({ x: D.x, y: TOP + 4.0, z: z - 0.6, w: D.real ? 1.5 : 1.1, k: 'door', ph: 0, im: null, i: 0, col: D.real ? 0xffcf7a : 0xd8b878, cur: 1 });
   }
+  yield;
   // the lobby: two stalls and the party pad
   const L = W.lobby;
   for (const st of L.stalls) {
@@ -1871,10 +1916,10 @@ function buildLevel(W) {
     const post1 = new THREE.Mesh(BOX, MAT.dark); post1.position.set(-1.5, 1.4, -0.5); post1.scale.set(0.08, 2.8, 0.08); g.add(post1);
     const post2 = post1.clone(); post2.position.x = 1.5; g.add(post2);
     const can = new THREE.Mesh(BOX, ownMat(lampPatch(new THREE.MeshLambertMaterial({ color: st.k === 'equip' ? 0x3f8f80 : 0xc99a3c })))); can.position.set(0, 2.85, -0.2); can.scale.set(3.6, 0.14, 1.8); g.add(can);
-    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + '|Walk up and press E'), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
+    const sg = new THREE.Mesh(new THREE.PlaneGeometry(3, 0.75), ownMat(new THREE.MeshBasicMaterial({ map: signTex(st.n.toUpperCase() + (TOUCH ? '|Walk up and tap E' : '|Walk up and press E')), color: 0xb5b2a6 }))); sg.position.set(0, 2.3, 0.45); g.add(sg);
     G.add(g);
   }
-  const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85 })));
+  const pad = new THREE.Mesh(new THREE.RingGeometry(L.pad.r - 0.25, L.pad.r, 48).rotateX(-Math.PI / 2), ownMat(new THREE.MeshBasicMaterial({ color: 0x46f0d8, transparent: true, opacity: 0.85, fog: !TOUCH })));   // on a phone it glows through the dark, all the way from where you start
   pad.position.set(L.pad.x, L.pad.y + 0.01, L.pad.z); G.add(pad); LV.pad = pad;
   const ps = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.05), ownMat(new THREE.MeshBasicMaterial({ map: signTex('TOUCH TO CREATE A PARTY|Stand in the ring · Tab opens it too'), color: 0xb5b2a6 })));
   ps.position.set(0, 3.2, -1.2); ps.rotation.y = Math.PI; G.add(ps);
@@ -1975,10 +2020,10 @@ function dropSwimmer(S) { scene.remove(S.g); scene.remove(S.blob); S.blob.geomet
 // in the water, and knees that bend the wrong way.
 // (Dark Splash: lit by the working lamps too, with a cold rim so its silhouette still reads against the dark halls)
 function makeMonster() {
-  const M = FIG.monster(); scene.add(M.g);
-  return Object.assign(M, { aL: M.arms[0].sh, aR: M.arms[1].sh, ph: Math.random() * 6, walk: 0, lean: 0, open: 0, x: 0, z: 0, h: 0, y: 0, init: false,
-    st: -1, stT: 0, tw: 1.5, twT: 0, twA: 0, spd: 0, wake: 0 });
+  return dressMonster(FIG.monster());
 }
+const newPose = () => ({ ph: Math.random() * 6, walk: 0, lean: 0, open: 0, x: 0, z: 0, h: 0, y: 0, init: false, st: -1, stT: 0, tw: 1.5, twT: 0, twA: 0, spd: 0, wake: 0 });
+function dressMonster(M) { scene.add(M.g); return Object.assign(M, { aL: M.arms[0].sh, aR: M.arms[1].sh }, newPose()); }
 // st: the monster's state (see monStep); scare: 0..1 when it's right in your face
 function poseMonster(M, x, z, h, st, dt, scare) {
   const t = performance.now() / 1000 + M.ph;
@@ -2126,6 +2171,10 @@ if (!DEV) SET.lag = 0;
 const saveSet = () => store.set('hushpools:set', JSON.stringify(SET));
 let SAVE = cleanSave(json(store.get('hushpools:save')));
 const saveSave = () => store.set('hushpools:save', JSON.stringify(SAVE));
+// what is packed for a run is off the shelf until the run ends, so it is also noted here: a run that never got to end (the phone closed the page,
+// or the game was opened in another tab) gives it back the next time the game opens
+const notePacked = inv => store.set('hushpools:packed', inv ? JSON.stringify(inv) : '');
+{ const left = json(store.get('hushpools:packed')); if (Array.isArray(left)) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (left[i] | 0), 0, CARRY_MAX); saveSave(); notePacked(null); } }
 const r2 = v => Math.round(v * 100) / 100;
 const cleanName = s => { s = String(s || '').replace(/[^\w .\-]/g, '').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(s) : s; };
 const COLORS = ['#e8604c', '#3b8fd1', '#f2c14e', '#7a5cff', '#35cf8b', '#ff8fb1', '#f08a1c', '#5ec8ff'];
@@ -2261,18 +2310,20 @@ const G = {
   online: false, host: true, room: '', W: null, Wk: '', S: newState(), V: null, hostUid: '', maxHe: 0, he: 0,
   body: newBody(0, TOP, -21), yaw: Math.PI * 0, pitch: -0.12, sel: 0, aiming: false, aimT: 0, eHeld: false, eAct: '', crouch: false, sprintT: false, crouchT: false,
   tpSeen: 0, runG: -1, lastNoise: 0, rings: [], clock: 0, ready: false, panel: '', snaps: [null, null, null, null], scare: null, prevSt: 0, specI: 0,
-  sendT: 0, repT: 0, acts: [], ai: 0, banked: { g: -1, n: 0, rv: 0, cl: 0 }, packed: { g: -1, inv: null }, reported: -1, ghosts: [], chat: [], chatId: 0, ping: null, pingId: 0,
-  heartT: 0, dripT: 2, toastT: 0, lastValves: 0, lastDoor: 0, lastKb: 0, kpCode: '', noiseShow: 0, noiseLbl: 'Silent', menuT: 0, others: new Map(), monViews: [], lastCp: 0, sawWon: -1
+  sendT: 0, repT: 0, acts: [], ai: 0, banked: { g: -1, n: 0, rv: 0, cl: 0 }, packed: { g: -1, inv: null, used: null }, inAt: 0, paid: 0, reported: -1, ghosts: [], chat: [], chatId: 0, ping: null, pingId: 0,
+  heartT: 0, dripT: 2, toastT: 0, lastValves: 0, lastDoor: 0, lastKb: 0, kpCode: '', noiseShow: 0, noiseLbl: 'Silent', menuT: 0, simT: 0, others: new Map(), monViews: [], lastCp: 0, sawWon: -1
 };
 G.V = G.S;
 Object.assign(G, { tipQ: [], tipT: 0, tipGap: 0, tipK: '', pred: null, inp: null, noiseCls: '', moveT: 0, ambT: 8 });
 let ME = null;   // my swimmer mesh
 function ensureWorld(df, seed) {
+  if (warm) finishWarm();   // whatever needs the world now gets all of it
   const k = df + ':' + seed; if (G.Wk === k && G.W) return;
   G.W = buildWorld(df, seed); G.Wk = k; buildLevel(G.W);
-  G.monViews.forEach(m => scene.remove(m.g)); G.monViews = [];
+  // the monster's shape is the same in every world: the one there is goes back to how it started
+  G.monViews.forEach(M => { M.g.visible = false; Object.assign(M, newPose()); });
 }
-ensureWorld(1, 0);
+G.W = buildWorld(1, 0);   // the rules' world at once (it is quick); its meshes, the monster and the shaders behind the menu (warming)
 
 // ---- Online rooms (Firebase Realtime Database, same project and rules as the other games) ----
 // Rooms live under rooms/hp-<code>. Each player writes only their own node players/<uid>, which must always hold
@@ -2413,12 +2464,12 @@ function decodeRS(p) {
   const D = { ph: p.ph, g: p.g | 0, df: clamp(p.df | 0, 0, 2), seed: num(p.sd) ? p.sd >>> 0 : 1, t: num(p.t) ? p.t : 0, ts: num(p.ts) ? p.ts : Net.now(), cp: clamp(p.cp | 0, 0, 8), count: num(p.ct) ? p.ct : 0,
     valves: [0, 0], vOpen: -1, door: 0, endT: 0, cleared: 0, kpBad: 0, mons: [], noise: [], pl: {}, proj: [], toys: [], flares: [], stoneCd: [] };
   if (Array.isArray(p.va)) D.valves = [clamp(+p.va[0] || 0, 0, 1), clamp(+p.va[1] || 0, 0, 1)];
-  if (num(p.vo)) D.vOpen = p.vo; D.door = p.dr ? 1 : 0; if (num(p.et)) D.endT = p.et; D.cleared = p.cl | 0; D.kpBad = p.kb | 0;
+  if (num(p.vo)) D.vOpen = p.vo; D.door = p.dr ? 1 : 0; if (num(p.et)) D.endT = p.et; D.cleared = clamp(p.cl | 0, 0, 9); D.kpBad = p.kb | 0;
   if (Array.isArray(p.m)) for (const m of p.m.slice(0, 60)) if (Array.isArray(m)) D.mons.push({ x: +m[0] || 0, z: +m[1] || 0, h: +m[2] || 0, st: m[3] | 0, grab: typeof m[4] === 'string' ? m[4] : '', room: m[5] | 0 });
   if (Array.isArray(p.n)) for (const e of p.n.slice(0, 40)) if (Array.isArray(e) && num(e[0])) D.noise.push({ id: e[0], x: +e[1] || 0, y: +e[2] || 0, z: +e[3] || 0, l: clamp(+e[4] || 0, 0, 2), src: String(e[5]).slice(0, 10), u: typeof e[6] === 'string' ? e[6] : '' });
   if (p.p && typeof p.p === 'object') for (const u in p.p) { const a = p.p[u]; if (!Array.isArray(a) || u.length > 128) continue;
     const tp = String(a[8] || '0_0_0_0').split('_').map(Number);
-    D.pl[u] = { st: clamp(a[0] | 0, 0, 3), dx: +a[1] || 0, dy: +a[2] || 0, dz: +a[3] || 0, inv: String(a[4] || '').split('.').map(v => clamp(v | 0, 0, 999)), coins: clamp(a[5] | 0, 0, 1e5), rv: clamp(+a[6] || 0, 0, 1), sh: +a[7] || 0, tp: tp.length === 4 && tp.every(num) ? tp : [0, 0, 0, 0], downs: a[9] | 0, revives: a[10] | 0, help: a[11] | 0, n: cleanName(a[12]) || 'Swimmer', gone: a[13] ? 1 : 0 }; }
+    D.pl[u] = { st: clamp(a[0] | 0, 0, 3), dx: +a[1] || 0, dy: +a[2] || 0, dz: +a[3] || 0, inv: String(a[4] || '').split('.').map(v => clamp(v | 0, 0, 999)), coins: clamp(a[5] | 0, 0, 1e5), rv: clamp(+a[6] || 0, 0, 1), sh: +a[7] || 0, tp: tp.length === 4 && tp.every(num) ? tp : [0, 0, 0, 0], downs: a[9] | 0, revives: clamp(a[10] | 0, 0, 99), help: a[11] | 0, n: cleanName(a[12]) || 'Swimmer', gone: a[13] ? 1 : 0 }; }
   if (Array.isArray(p.pr)) for (const q of p.pr.slice(0, 30)) if (Array.isArray(q)) D.proj.push({ id: q[0] | 0, k: clamp(q[1] | 0, 0, 3), x: +q[2] || 0, y: +q[3] || 0, z: +q[4] || 0, vx: +q[5] || 0, vy: +q[6] || 0, vz: +q[7] || 0, own: String(q[8] || ''), cs: q[9] | 0 });
   if (Array.isArray(p.ty)) for (const q of p.ty.slice(0, 20)) if (Array.isArray(q)) D.toys.push({ x: +q[0] || 0, y: +q[1] || 0, z: +q[2] || 0 });
   if (Array.isArray(p.fl)) for (const q of p.fl.slice(0, 10)) if (Array.isArray(q)) D.flares.push({ x: +q[0] || 0, y: +q[1] || 0, z: +q[2] || 0, left: +q[3] || 0, r: +q[4] || 6 });
@@ -2468,19 +2519,26 @@ function onlineTick() {
 }
 
 // ---- Starting, ending, leaving ----
-function setMsg(t) { $('msg').textContent = t || ''; }
+function setMsg(t) {
+  const m = $('msg'), was = m.textContent; m.textContent = t || '';
+  if (t && t !== was && TOUCH && m.getBoundingClientRect().bottom > innerHeight - 8) m.scrollIntoView({ block: 'center', behavior: 'smooth' });   // phones: it's below the screen, and the button looked dead
+}
 function enterPlay(online) {
-  G.mode = 'play'; G.online = online; G.ready = false; G.panel = '';
+  G.mode = 'play'; G.online = online; G.ready = false; G.panel = ''; G.inAt = performance.now(); G.paid = 0;
   $('menu').hidden = true; $('hud').hidden = false; document.body.classList.toggle('touch', TOUCH); $('touch').hidden = !TOUCH; if (TOUCH) $('menuBtn').textContent = 'Menu';
   audioInit();
   ensureWorld(1, 0);
-  const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = Math.PI; G.pitch = -0.12;
+  const sp = G.W.lobby.spawn; G.body = newBody(sp.x + (Math.random() * 3 - 1.5), sp.y, sp.z); G.yaw = 0; G.pitch = -0.12;   // facing the glowing ring, not the wall
   G.tpSeen = 0; G.runG = -1; G.lastNoise = 0; G.rings.length = 0; G.snaps = [null, null, null, null];
-  if (!ME) ME = makeSwimmer(colorOf(myUid()), true, LK.wire && LK.wire()); else ME.cm.color.set(colorOf(myUid()));
+  if (!ME) {
+    const c = colorOf(myUid()), w = (LK.wire && LK.wire()) || '';
+    if (spare && spare.c === c && spare.w === w) ME = spare.S; else { if (spare) dropSwimmer(spare.S); ME = makeSwimmer(c, true, w); }
+    spare = null;
+  } else ME.cm.color.set(colorOf(myUid()));
   if (!online) { G.host = true; G.S = newState(); G.S.pl.me = newPlayerRec(myName()); G.S.pl.me.pack = parsePack(packStr()); G.S.pl.me.up = upStr(SAVE.up); G.V = G.S; G.hostUid = 'me'; }
   lockPointer();
   renderHotbar(); renderTeam();
-  toast(online ? 'Room ' + G.room.replace(/^hp-/, '') : 'Lobby: walk to the glowing ring and press E', 2.5);
+  toast(online ? 'Room ' + G.room.replace(/^hp-/, '') : PAD.on ? 'Lobby: walk to the glowing ring and press ' + PAD.name('x') : TOUCH ? 'Lobby: walk to the glowing ring and tap E' : 'Lobby: walk to the glowing ring and press E', 2.5);
 }
 function toMenu(why) {
   returnItems();
@@ -2493,11 +2551,25 @@ function toMenu(why) {
   setMsg(why || ''); renderMenuExtras();
 }
 function myRec() { return G.V && G.V.pl ? G.V.pl[myUid()] : null; }
+const packFor = (g, inv) => ({ g, inv, used: [0, 0, 0, 0, 0] });
+// What is left of the items you packed. The host counts them too, but the host is another player's page: it can say a throw didn't
+// happen (it is right about that), not that you used more than you did or packed more than you had.
+function packLeft() {
+  const K = G.packed, P = myRec(), inv = P && P.inv || [];
+  return K.inv.map((n, i) => i ? clamp(Math.max(inv[i] | 0, n - K.used[i]), 0, n) : inv[0] | 0);
+}
+// Coins for a run come from the host as well: never more than the whole run pays, and online no more than one whole Hard run for each
+// minute you've been in the room (nobody gets through the halls faster than that). What is over that waits for the next minute.
+function coinsDue(due) {
+  const halls = G.W.rooms.length, room = G.online ? runCoins(DIFFS.length - 1, halls, true) * (1 + Math.floor((performance.now() - G.inAt) / 60000)) - G.paid : 1e9;
+  const n = clamp(Math.min(due, runCoins(G.V.df, halls, true)) - G.banked.n, 0, Math.max(0, room));
+  G.paid += n; G.banked.n += n; return n;
+}
 function returnItems() {
   // items you packed and didn't use go back on the shelf
-  const P = myRec();
-  if (G.packed.g >= 0 && G.packed.inv && P && P.inv) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (P.inv[i] | 0), 0, CARRY_MAX); saveSave(); }
-  G.packed = { g: -1, inv: null };
+  if (G.packed.g >= 0 && G.packed.inv) { const left = packLeft(); for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + left[i], 0, CARRY_MAX); saveSave(); }
+  if (G.packed.g >= 0) notePacked(null);
+  G.packed = { g: -1, inv: null, used: null };
 }
 async function goOnline(room) {
   setMsg('Connecting…'); $('joinRoom').disabled = $('quick').disabled = true;
@@ -2524,7 +2596,7 @@ const keys = {};
 let lookDX = 0, lookDY = 0, jumpQ = false;
 const typing = () => { const a = document.activeElement; return a && (a.tagName === 'INPUT' || a.tagName === 'SELECT' || a.tagName === 'TEXTAREA'); };
 const isSprint = () => (keys.ShiftLeft || keys.ShiftRight || G.sprintT) && !G.crouch;
-function lockPointer() { if (TOUCH || G.mode !== 'play' || G.panel) return; try { const p = $('view').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
+function lockPointer() { if (TOUCH || PAD.on || G.mode !== 'play' || G.panel) return; try { const p = $('view').requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} }
 addEventListener('keydown', e => {
   if (G.mode !== 'play') return;
   if (e.code === 'Enter' && G.panel === 'chat') { sendChat(); e.preventDefault(); return; }
@@ -2541,7 +2613,39 @@ addEventListener('keydown', e => {
   keys[e.code] = true;
 });
 addEventListener('keyup', e => { keys[e.code] = false; if (e.code === 'KeyQ') closeWheel(true); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; G.aiming = false; });
+Controls.letGo(() => { for (const k in keys) keys[k] = false; G.aiming = G.eHeld = false; closeWheel(false); });
+addEventListener('blur', () => { if (G.mode === 'play' && !G.panel && !TOUCH) openPause(); });
+// controllers (../controls.js), read at the top of every frame. Creep and run are on until pressed again, like the touch buttons
+const eKey = () => PAD.on ? PAD.name('x') : 'E';
+let padX = 0, padY = 0;
+function gait(k) { G[k] = !G[k]; if (G[k]) G[k === 'sprintT' ? 'crouchT' : 'sprintT'] = false; gaitShow(); }
+function gaitShow() { $('tRun').classList.toggle('on', G.sprintT); $('tSneak').classList.toggle('on', G.crouchT); }
+const PAD = PADS = Controls.pad({
+  playing: () => G.mode === 'play' && !G.panel,
+  move(x, y) { padX = x; padY = y; if (!x && !y && G.sprintT) { G.sprintT = false; gaitShow(); } },
+  look(x, y, dt) { lookDX += x * 3.4 * dt / 0.0022; lookDY += y * 2.3 * dt / 0.0022; },
+  buttons: { a: 'jump', x: 'use', rt: 'throw', b: 'creep', ls: 'run', lb: 'prev', rb: 'next', view: 'party', up: 'here', right: 'go', down: 'help', left: 'danger' },
+  press(k, on) {
+    const me = myRec();
+    if (k === 'use') { G.eHeld = on; if (on) pressE(); }
+    else if (k === 'throw') { if (on) { G.aiming = true; G.aimT = 0; } else if (G.aiming) { G.aiming = false; if (PAD.me) useItem(); } }   // (only when you let go yourself, not when the game pauses)
+    else if (!on) return;
+    else if (k === 'jump') { if (me && me.st === 2) G.specI++; else jumpQ = true; }
+    else if (k === 'creep') gait('crouchT');
+    else if (k === 'run') gait('sprintT');
+    else if (k === 'prev' || k === 'next') { G.sel = (G.sel + (k === 'next' ? 1 : 4)) % 5; renderHotbar(); sfx('click'); }
+    else if (k === 'party') openParty();
+    else if (G.V.ph === 'run') doPing(['here', 'go', 'help', 'danger'].indexOf(k));
+  },
+  labels: { jump: 'Jump', use: 'Use (hold)', throw: 'Hold to aim, let go to throw', creep: 'Creep on / off', run: 'Run on / off', prev: 'Item before', next: 'Next item', party: 'Party', here: 'Ping: here', go: 'Ping: go', help: 'Ping: help', danger: 'Ping: danger' },
+  pause: () => openPause(), resume: () => { if (G.mode === 'play' && G.panel === 'pause') closePanels(); },
+  back() {
+    if (G.mode === 'play') { if (G.panel === 'result') $('toLobby').click(); else closePanels(); }
+    else if (!$('settings').hidden) $('setClose').click(); else if (!$('nhelp').hidden) $('nhelpClose').click(); else return false;
+  },
+  first: '#resume,#readyBtn,#again,#kpKeys button,#nhelpClose,#sSens,#shopList button,#shopClose,#solo',
+  change(on) { padSigns(); if (on) { audioInit(); if (document.pointerLockElement) document.exitPointerLock(); } }
+});
 $('view').addEventListener('mousedown', e => {
   if (G.mode !== 'play' || TOUCH) return;
   audioInit();
@@ -2553,14 +2657,14 @@ addEventListener('mouseup', e => { if (e.button === 0 && G.aiming) { G.aiming = 
 addEventListener('contextmenu', e => { if (G.mode === 'play') e.preventDefault(); });
 addEventListener('mousemove', e => { if (document.pointerLockElement === $('view')) { lookDX += e.movementX; lookDY += e.movementY; if (G.wheelOpen) wheelMove(e.movementX, e.movementY); } });
 addEventListener('wheel', e => { if (G.mode === 'play' && document.pointerLockElement) { G.sel = (G.sel + (e.deltaY > 0 ? 1 : 4)) % 5; renderHotbar(); } }, { passive: true });
-document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && G.mode === 'play' && !G.panel && !TOUCH) openPause(); });
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && G.mode === 'play' && !G.panel && !TOUCH && !PAD.on) openPause(); });
 // touch: a stick on the left, drag anywhere else to look, buttons on the right
 const stick = { id: null, ox: 0, oy: 0, x: 0, y: 0 }, lookT = { id: null, x: 0, y: 0 };
 function bindTouch() {
   const z = $('stickZone'), st = $('stick');
-  z.addEventListener('touchstart', e => { e.preventDefault(); audioInit(); const t = e.changedTouches[0]; stick.id = t.identifier; stick.ox = t.clientX; stick.oy = t.clientY; stick.x = stick.y = 0; st.style.display = 'block'; st.style.left = t.clientX + 'px'; st.style.top = t.clientY + 'px'; }, { passive: false });
+  z.addEventListener('touchstart', e => { e.preventDefault(); audioInit(); const t = e.changedTouches[0]; stick.id = t.identifier; stick.ox = t.clientX; stick.oy = t.clientY; stick.x = stick.y = 0; const zb = z.getBoundingClientRect(); st.classList.add('held'); st.style.left = (t.clientX - zb.left) + 'px'; st.style.top = (t.clientY - zb.top) + 'px'; }, { passive: false });
   z.addEventListener('touchmove', e => { for (const t of e.changedTouches) if (t.identifier === stick.id) { const dx = t.clientX - stick.ox, dy = t.clientY - stick.oy, l = Math.hypot(dx, dy), m = Math.min(1, l / 50); stick.x = l ? dx / l * m : 0; stick.y = l ? dy / l * m : 0; st.firstElementChild.style.transform = 'translate(' + stick.x * 35 + 'px,' + stick.y * 35 + 'px)'; } e.preventDefault(); }, { passive: false });
-  const end = e => { for (const t of e.changedTouches) if (t.identifier === stick.id) { stick.id = null; stick.x = stick.y = 0; st.style.display = 'none'; } };
+  const end = e => { for (const t of e.changedTouches) if (t.identifier === stick.id) { stick.id = null; stick.x = stick.y = 0; st.classList.remove('held'); st.style.left = st.style.top = ''; } };
   z.addEventListener('touchend', end); z.addEventListener('touchcancel', end);
   const v = $('view');
   v.addEventListener('touchstart', e => { audioInit(); const t = e.changedTouches[0]; if (lookT.id == null) { lookT.id = t.identifier; lookT.x = t.clientX; lookT.y = t.clientY; } }, { passive: true });
@@ -2572,7 +2676,7 @@ function bindTouch() {
   hold('tUse', () => { G.eHeld = true; pressE(); }, () => { G.eHeld = false; });
   hold('tThrow', () => { G.aiming = true; G.aimT = 0; }, () => { if (G.aiming) { G.aiming = false; useItem(); } });
   hold('tPing', () => {}, () => doPing(0));
-  const tog = (id, k) => $(id).addEventListener('touchstart', e => { e.preventDefault(); G[k] = !G[k]; if (k === 'sprintT' && G[k]) G.crouchT = false; if (k === 'crouchT' && G[k]) G.sprintT = false; $('tRun').classList.toggle('on', G.sprintT); $('tSneak').classList.toggle('on', G.crouchT); }, { passive: false });
+  const tog = (id, k) => $(id).addEventListener('touchstart', e => { e.preventDefault(); gait(k); }, { passive: false });
   tog('tRun', 'sprintT'); tog('tSneak', 'crouchT');
 }
 if (TOUCH) bindTouch();
@@ -2617,13 +2721,14 @@ function useItem() {
     let best = null, bs = 1e9; const fx = -Math.sin(G.yaw), fz = Math.cos(G.yaw), R = ropeRangeOf(SAVE.up);
     for (const u in G.V.pl) { const P = G.V.pl[u]; if (u === myUid() || P.st !== 2) continue; const dx = P.dx - G.body.x, dz = P.dz - G.body.z, d = Math.hypot(dx, dz); if (d > R) continue; const s = d * (2 - (dx * fx + dz * fz) / Math.max(d, 0.01)); if (s < bs) { bs = s; best = u; } }
     if (!best) { toast(me.inv[4] > 0 ? 'Nobody down in reach (' + R + ' m)' : 'No rope', 1.4); return; }
-    const r = sendAct({ k: 'rope', u: best }); if (r) toast(r, 1.2); else { sfx('throw'); toast('Rope thrown to ' + G.V.pl[best].n, 1.4); }
+    const r = sendAct({ k: 'rope', u: best }); if (r) toast(r, 1.2); else { if (G.packed.used) G.packed.used[4]++; sfx('throw'); toast('Rope thrown to ' + G.V.pl[best].n, 1.4); }
     return;
   }
-  if (!(me.inv[it] > 0)) { toast('No ' + ITEM_NAMES[it].toLowerCase() + ' left' + (it === 0 ? ': hold E at gray stones' : ''), 1.4); return; }
+  if (!(me.inv[it] > 0)) { toast('No ' + ITEM_NAMES[it].toLowerCase() + ' left' + (it === 0 ? ': hold ' + eKey() + ' at gray stones' : ''), 1.4); return; }
   const o = aimOrigin(), v = aimVel(), cs = ++G.ai;
   const r = sendAct({ k: 'th', it, o: o.map(r2), v: v.map(r2), cs });
   if (r) { toast(r, 1.2); return; }
+  if (G.packed.used) G.packed.used[it]++;
   sfx('throw');
   // show it flying straight away; the host decides what it does when it lands
   G.ghosts.push({ k: it, x: o[0], y: o[1], z: o[2], vx: v[0], vy: v[1], vz: v[2], skips: skipsOf(SAVE.up), m: projMesh(it), cs, age: 0 });
@@ -2664,8 +2769,12 @@ const pingList = [];
 function addPing(u, n, k, x, y, z) { for (let i = pingList.length - 1; i >= 0; i--) if (pingList[i].u === u) { pingList[i].el.remove(); pingList.splice(i, 1); } const el = document.createElement('div'); el.className = 'pg' + (k === 3 ? ' danger' : ''); el.textContent = PINGS[k] || 'HERE'; $('tags').appendChild(el); pingList.push({ u, x, y: y + 0.4, z, t: performance.now(), el }); }
 
 // ---- Panels ----
-function closePanels() { ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
+function closePanels() { hushSound(false); ['party', 'shop', 'keypad', 'settings', 'pause', 'nhelp'].forEach(id => $(id).hidden = true); if (G.panel === 'chat') closeChat(); G.panel = ''; lockPointer(); }
 function openPanel(id) { closePanels(); G.panel = id; $(id).hidden = false; if (document.pointerLockElement) document.exitPointerLock(); }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode === 'play' && !G.online && !G.panel)openPause()});
+// alone, the pause menu and what opens from it stop the run: the monster used to walk on under "The run is paused."
+const halted = () => !G.online && ['pause', 'settings', 'nhelp', 'party'].includes(G.panel) && (G.V.ph === 'run' || G.V.ph === 'wipe');
 function openPause() { openPanel('pause'); $('pauseSub').textContent = G.online ? 'The run keeps going for everyone else.' : 'The run is paused.'; }
 $('resume').onclick = () => closePanels();
 $('pauseParty').onclick = () => openParty();
@@ -2695,7 +2804,7 @@ function renderParty() {
   [...seg.querySelectorAll('button')].forEach(b => b.onclick = () => { if (!G.host) return; G.S.df = +b.dataset.d; sfx('click'); renderParty(); hostPublish(true); });
   const ppl = partyPeople();
   $('plist').innerHTML = ppl.map(p => { const P = V.pl && V.pl[p.u]; const st = inRun && P ? ['In', 'Held', 'Down', 'Out'][P.st] : !G.online ? 'Solo' : p.rd ? 'Ready' : 'Not ready';
-    return '<div><i style="background:' + p.c + '"></i>' + esc(p.n) + (p.me ? ' (you)' : '') + (p.u === G.hostUid ? ' · host' : '') + '<small class="' + (p.rd || (inRun && P && P.st === 0) ? 'ok' : '') + '">' + st + '</small></div>'; }).join('');
+    return '<div><i style="background:' + p.c + '"></i>' + esc(p.n) + (p.me ? ' ' + LT('(you)') : '') + (p.u === G.hostUid ? ' · ' + LT('host') : '') + '<small class="' + (p.rd || (inRun && P && P.st === 0) ? 'ok' : '') + '">' + LT(st) + '</small></div>'; }).join('');
   $('partyCode').innerHTML = G.online ? 'Room code <b>' + esc(G.room.replace(/^hp-/, '')) + '</b> · ' + ppl.length + '/' + MAX_ROOM : 'Solo run · play in a room code to bring friends (up to ' + MAX_ROOM + ')';
   $('readyBtn').hidden = inRun; $('inviteBtn').hidden = !G.online;
   $('readyBtn').textContent = !G.online ? 'Start run' : G.ready ? 'Not ready' : 'Ready';
@@ -2748,7 +2857,10 @@ function renderShop() {
   [...$('shopList').querySelectorAll('[data-up]')].forEach(b => b.onclick = () => { const r = buyUpgrade(SAVE, b.dataset.up); $('shopMsg').textContent = r || 'Upgraded.'; if (!r) { saveSave(); sfx('ok'); } renderShop(); });
 }
 // keypad
-function openKeypad() { openPanel('keypad'); G.kpCode = ''; G.lastKb = G.V.kpBad; kpDraw(); }
+function openKeypad() {
+  // the numbers you snapped, on the pad itself: on a phone it covers the corner they are shown in
+  $('kpHave').hidden = !TOUCH || !G.snaps.some(v => v != null); $('kpHave').textContent = 'Your numbers: ' + G.snaps.map(v => v == null ? '·' : v).join(' ');
+  openPanel('keypad'); G.kpCode = ''; G.lastKb = G.V.kpBad; kpDraw(); }
 $('kpClose').onclick = () => closePanels();
 $('kpKeys').innerHTML = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '<', '0', 'E'].map(k => '<button type="button" data-k="' + k + '" class="' + (k === 'E' ? 'e' : '') + '">' + (k === '<' ? '⌫' : k === 'E' ? 'ENTER' : k) + '</button>').join('');
 [...$('kpKeys').children].forEach(b => b.onclick = () => kpPress(b.dataset.k));
@@ -2773,7 +2885,7 @@ function openSettings() {
 }
 $('setBtn').onclick = () => { $('settings').hidden = false; openSettings(); G.panel = G.mode === 'play' ? 'settings' : ''; $('menu').hidden = G.mode !== 'menu' ? true : false; };
 $('setClose').onclick = () => { $('settings').hidden = true; if (G.mode === 'play') closePanels(); else G.panel = ''; };
-function applyGfx() { gfx = SET.gfx; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, gfx >= 2 ? 2 : gfx === 1 ? 1.25 : 0.8)); G.fogK = null; drops.visible = gfx > 0; if (LV && LV.cones) LV.cones.visible = gfx > 0; resize(); }
+function applyGfx() { dirty = true; gfx = SET.gfx; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, gfx >= 2 ? 2 : gfx === 1 ? 1.25 : 0.8)); G.fogK = null; drops.visible = gfx > 0; if (LV && LV.cones) LV.cones.visible = gfx > 0; resize(); }
 // results
 $('again').onclick = () => { if (!G.host) { $('resMsg').textContent = 'Waiting for the host…'; return; } $('result').hidden = true; G.panel = ''; hostStartRun(G.S.df); lockPointer(); };
 $('toLobby').onclick = () => {
@@ -2788,20 +2900,20 @@ function showResult() {
   $('resH').textContent = 'YOU ESCAPED';
   $('resSub').textContent = DIFFS[V.df].n + ' · seed ' + (V.seed % 100000) + (G.online ? ' · room ' + G.room.replace(/^hp-/, '') : '');
   $('resTime').textContent = fmtT(V.endT); $('resCoins').textContent = me.coins; $('resRooms').textContent = Math.min(9, V.cleared) + '/9';
-  $('resTeam').innerHTML = Object.keys(V.pl).filter(u => !V.pl[u].gone).map(u => { const P = V.pl[u]; return '<div><span style="color:' + (u === myUid() ? 'var(--teal)' : '#fff') + '">' + esc(P.n) + '</span><small>' + P.revives + ' rescue' + (P.revives === 1 ? '' : 's') + ' · down ' + P.downs + '× · ' + P.coins + ' coins</small></div>'; }).join('');
+  $('resTeam').innerHTML = Object.keys(V.pl).filter(u => !V.pl[u].gone).map(u => { const P = V.pl[u]; return '<div><span data-noi18n style="color:' + (u === myUid() ? 'var(--teal)' : '#fff') + '">' + esc(P.n) + '</span><small>' + P.revives + ' rescue' + (P.revives === 1 ? '' : 's') + ' · down ' + P.downs + '× · ' + P.coins + ' coins</small></div>'; }).join('');
   $('again').textContent = G.host ? 'Play again' : 'Play again (host)'; $('toLobby').textContent = G.host ? 'Return to lobby' : 'Lobby (host)';
   $('resMsg').textContent = V.df === 1 && !hardUnlocked(SAVE) ? 'Beat Normal ' + Math.min(2, SAVE.nw) + '/2 to open Hard.' : '';
 }
 // menu buttons
-$('solo').onclick = () => { audioInit(); saveName(); enterPlay(false); };
-$('quick').onclick = () => { audioInit(); saveName(); goOnline('quick'); };
+$('solo').onclick = () => { audioInit(); saveName(); whenBuilt(() => enterPlay(false)); };
+$('quick').onclick = () => { audioInit(); saveName(); whenBuilt(() => goOnline('quick')); };
 $('joinRoom').onclick = () => {
   audioInit(); saveName();
   let r = $('room').value.trim().toLowerCase().replace(/^#?hp-/, '').replace(/[^a-z0-9-]/g, '').slice(0, 17);
   if (!r) { r = String(Math.floor(1000 + Math.random() * 9000)); $('room').value = r; }
-  goOnline('hp-' + r);
+  whenBuilt(() => goOnline('hp-' + r));
 };
-$('rejoin').onclick = () => { const L = json(store.get('hushpools:last')); if (L && L.room) { audioInit(); saveName(); goOnline(L.room); } };
+$('rejoin').onclick = () => { const L = json(store.get('hushpools:last')); if (L && L.room) { audioInit(); saveName(); whenBuilt(() => goOnline(L.room)); } };
 function saveName() { const n = myName(); store.set('hushpools:name', n); }
 function renderMenuExtras() {
   $('menuWallet').innerHTML = '<b>' + SAVE.coins + '</b> coins · ' + SAVE.esc + ' escape' + (SAVE.esc === 1 ? '' : 's') + (SAVE.best ? ' · best ' + fmtT(SAVE.best) : '');
@@ -2822,8 +2934,8 @@ function renderHotbar() {
 function renderSnaps() { $('snaps').innerHTML = G.V.ph === 'run' && G.snaps.some(v => v != null) ? G.snaps.map((v, i) => '<div class="hcard"><small>#' + (i + 1) + '</small><b>' + (v == null ? '·' : v) + '</b></div>').join('') : ''; }
 function renderTeam() {
   const V = G.V; let h = '';
-  if (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') { for (const u in V.pl) { const P = V.pl[u]; if (P.gone) continue; h += '<div class="tm hcard' + (P.st === 2 || P.st === 1 ? ' dn' : P.st === 3 ? ' esc' : '') + '"><i style="background:' + (u === myUid() ? colorOf(myUid()) : (G.others.get(u) || {}).c || '#ccc') + '"></i>' + esc(P.n) + '<small>' + ['OK', 'HELD', 'DOWN', 'OUT'][P.st] + '</small></div>'; } }
-  else if (G.online) { for (const p of partyPeople()) h += '<div class="tm hcard"><i style="background:' + p.c + '"></i>' + esc(p.n) + '<small>' + (p.rd ? 'READY' : '') + '</small></div>'; }
+  if (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') { for (const u in V.pl) { const P = V.pl[u]; if (P.gone) continue; h += '<div class="tm hcard' + (P.st === 2 || P.st === 1 ? ' dn' : P.st === 3 ? ' esc' : '') + '"><i style="background:' + (u === myUid() ? colorOf(myUid()) : (G.others.get(u) || {}).c || '#ccc') + '"></i>' + esc(P.n) + '<small>' + LT(['OK', 'HELD', 'DOWN', 'OUT'][P.st]) + '</small></div>'; } }
+  else if (G.online) { for (const p of partyPeople()) h += '<div class="tm hcard"><i style="background:' + p.c + '"></i>' + esc(p.n) + '<small>' + (p.rd ? LT('READY') : '') + '</small></div>'; }
   if (G.teamKey !== h) { G.teamKey = h; $('team').innerHTML = h; }
 }
 // What made each noise, in words and a small icon. wet: a water noise (shown red); the rest go amber when loud.
@@ -2873,7 +2985,7 @@ function tipFrame(dt) {
   if (G.tipGap > 0) { G.tipGap -= dt; return; }
   if (busy || G.panel || !G.tipQ.length || G.toastT > 0) return;   // (one message at a time: a toast goes first)
   const k = G.tipQ.shift(); SET.tips = SET.tips || {}; SET.tips[k] = 1; saveSet();
-  G.tipK = k; G.tipT = 4.8; el.innerHTML = NIC[TIPS[k][0]] + '<span>' + TIPS[k][1] + '</span>'; el.classList.add('on');
+  G.tipK = k; G.tipT = 4.8; el.innerHTML = NIC[TIPS[k][0]] + '<span>' + (k === 'run' && PAD.on ? '<b>Running is loud.</b> Press ' + PAD.name('ls') + ' again to walk silently.' : TIPS[k][1]) + '</span>'; el.classList.add('on');
 }
 // The "How noise works" card: every cause from loudest to quietest, with how far each carries on this difficulty.
 function renderNoiseHelp() {
@@ -2881,7 +2993,7 @@ function renderNoiseHelp() {
   // the numbers for the hall you're in (the first hall from the lobby): it hears a little farther each hall further in
   const hall = inRun && G.W ? Math.max(0, roomAt(G.W, G.body.z).i) : 0, hr = (l, src) => hearRadius(l, df, src, hall);
   const top = Math.max(hr(L.bottle), hr(L.wadeRun, 'wadeRun'));
-  const row = (ic, t, l, d, wet, src) => '<div class="r' + (l ? '' : ' s') + '">' + NIC[ic] + '<b>' + t + '</b><div class="m">' + (l ? '<i style="width:' + Math.min(100, Math.round(hr(l, src) / top * 100)) + '%;background:' + (wet ? 'var(--wet)' : l >= 0.4 ? 'var(--loud)' : '#b8a679') + '"></i>' : '') + '</div><small>' + d + (l ? (src === 'fall' ? ' Heard anywhere in the hall.' : ' Heard up to ' + Math.round(hr(l, src)) + ' m away.') : '') + '</small></div>';
+  const row = (ic, t, l, d, wet, src) => '<div class="r' + (l ? '' : ' s') + '">' + NIC[ic] + '<b>' + t + '</b><div class="m">' + (l ? '<i style="width:' + Math.min(100, Math.round(hr(l, src) / top * 100)) + '%;background:' + (wet ? 'var(--wet)' : l >= 0.4 ? 'var(--loud)' : '#b8a679') + '"></i>' : '') + '</div><small><span>' + d + '</span>' + (l ? ' <span>' + (src === 'fall' ? 'Heard anywhere in the hall.' : 'Heard up to ' + Math.round(hr(l, src)) + ' m away.') + '</span>' : '') + '</small></div>';
   const ramp = Math.round((hallK(df, ROOMS.length - 1) - 1) * 100), now = Math.round((hallK(df, hall) - 1) * 100);
   $('nhelpList').innerHTML = '<h3>What you do · ' + DIFFS[df].n + (inRun ? ' · hall ' + (hall + 1) + ' of ' + ROOMS.length : '') + '</h3>' +
     '<p class="sub" style="margin:0 0 4px">The water carries sound: wading is heard from much farther away than anything on the tiles. The same monster follows you into every hall, and each hall further in it hears farther, reacts faster and moves quicker (' + (now ? now + '% sharper here than in the first hall, ' : '') + 'up to ' + ramp + '% in the last).</p>' +
@@ -2895,24 +3007,24 @@ function renderNoiseHelp() {
     row('steps', 'Running', L.sprint, 'Each step while you run on a tile.') +
     row('quiet', 'Walking, creeping, standing still on tiles', 0, 'Silent. So is landing on the worn middle of a tile.') +
     '<h3>What you use</h3>' +
-    row('burst', 'Bottle', L.bottle, 'Smashes, then echoes a moment later.') + row('burst', 'Valve', L.valve, 'All the time you hold E on it.') +
+    row('burst', 'Bottle', L.bottle, 'Smashes, then echoes a moment later.') + row('burst', 'Valve', L.valve, 'All the time you hold ' + eKey() + ' on it.') +
     row('burst', 'Pebble into water', L.pebbleWater, 'A pebble that skips is quieter each bounce.') + row('burst', 'Wind-up toy', L.toy, 'Rattles where it lands.') +
     row('burst', 'Pebble on a tile', L.pebbleTile, 'Clatters, quietly.') + row('burst', 'Wrong keypad code', L.keypad, 'A short buzz.');
 }
 function objective() {
   const V = G.V, R = roomAt(G.W, G.body.z);
-  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : TOUCH ? 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.' : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
-  if (V.ph === 'wipe') return [R.name, 'Everyone is down. Back to the checkpoint…'];
+  if (V.ph === 'lobby' || V.ph === 'count') return ['Lobby', V.ph === 'count' ? 'Starting in ' + Math.ceil(V.count) + '…' : PAD.on ? 'Stalls for gear and upgrades. Press ' + PAD.name('x') + ' in the glowing ring to start a run.' : TOUCH ? (G.body.inW ? 'Out of the pool: push the stick at the edge and tap JUMP.' : 'Stalls for gear and upgrades. Tap E in the glowing ring to start a run.') : 'Stalls for gear and upgrades. Press E in the glowing ring to start a run.'];
+  if (V.ph === 'wipe') return [LT(R.name), 'Everyone is down. Back to the checkpoint…'];
   if (V.ph === 'won') return ['Out', 'You escaped.'];
   const last = R.i === G.W.rooms.length - 1, n = V.valves.filter(v => v >= 1).length;
   const tips = ['Cross quietly. Step from tile to tile.', 'Pick a way across: short hops on the ledges, or long run-ups on the wide tiles.', 'Dark-edged tiles hold. Light-edged ones sink.', 'Step on a plank when it lines up, then ride it round.', 'Jump when the tiles come close.', 'The arrows push you sideways. Don\'t stand still.', 'Watch which tiles light up, then step only on those.', 'Find the lane with no crushers (a green light).', ''];
-  if (last) { if (n < 2) return [R.name + ' · ' + (R.i + 1) + '/9', 'Open both red valves (' + n + '/2). It will hear the machinery.'];
-    if (!V.door) return [R.name + ' · 9/9', 'Stairs are up. Snap the four numbers (' + G.snaps.filter(v => v != null).length + '/4), then the keypad.'];
-    return [R.name + ' · 9/9', 'The door is open. Get out!']; }
+  if (last) { if (n < 2) return [LT(R.name) + ' · ' + (R.i + 1) + '/9', 'Open both red valves (' + n + '/2). It will hear the machinery.'];
+    if (!V.door) return [LT(R.name) + ' · 9/9', 'Stairs are up. Snap the four numbers (' + G.snaps.filter(v => v != null).length + '/4), then the keypad.'];
+    return [LT(R.name) + ' · 9/9', 'The door is open. Get out!']; }
   const z = G.body.z;
-  if (z < R.cz0 - 0.5) return [R.name + ' · ' + (R.i + 1) + '/9', 'Follow the stones into the mist.'];
-  if (z > R.cz1 - 1) return [R.name + ' · ' + (R.i + 1) + '/9', 'Three doors in the far wall. Only one is open. Find it.'];
-  return [R.name + ' · ' + (R.i + 1) + '/9', tips[R.i]];
+  if (z < R.cz0 - 0.5) return [LT(R.name) + ' · ' + (R.i + 1) + '/9', 'Follow the stones into the mist.'];
+  if (z > R.cz1 - 1) return [LT(R.name) + ' · ' + (R.i + 1) + '/9', 'Three doors in the far wall. Only one is open. Find it.'];
+  return [LT(R.name) + ' · ' + (R.i + 1) + '/9', tips[R.i]];
 }
 // walking up to a shut door says so (once per door)
 function doorCheck() {
@@ -2926,23 +3038,116 @@ function doorCheck() {
 
 // ---- The loop ----
 let last = performance.now(), frameN = 0;
+// Alone, one picture moves the game on by up to MOST seconds, in steps of at most TICK, so a slow computer doesn't run it in slow
+// motion. In a room it is one step of at most TICK, as it always was: what the host is sent and judges stays the same.
+const TICK = 0.05, MOST = 0.15, ticks = dt => Math.max(1, Math.ceil(dt / TICK - 1e-6));
 const tmpV = new THREE.Vector3(), tmpV2 = new THREE.Vector3();
-function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function resize() { dirty = true; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize);
 let attract = null;
 function startAttract() { const S = newState(); S.df = 1; S.seed = 1; S.ph = 'run'; S.mons = spawnMons(G.W, S, 0); attract = { S, t: 0 }; }
 function frame(now) {
-  requestAnimationFrame(frame);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; frameN++;
+  requestAnimationFrame(frame); PAD.poll();
+  const dt = Math.min(G.online ? TICK : MOST, (now - last) / 1000); last = now; frameN++;
   U.time.value += dt;
-  if (G.mode === 'menu') { menuFrame(dt); renderer.render(scene, camera); return; }
-  playFrame(dt);
-  renderer.render(scene, camera);
+  if (warm) { warmFrame(dt); return; }
+  if (tail) tailFrame(dt);
+  if (G.mode === 'menu') { restDrawing(false); menuFrame(dt); draw(); return; }
+  if (!halted()) playFrame(dt);
+  // behind the pause menu (alone), in a run or in the lobby: the picture on the screen stays, and is only drawn again if something changes it
+  restDrawing(!G.online && ['pause', 'settings', 'nhelp', 'party'].includes(G.panel) && G.V.ph !== 'won');
+  if (!resting || dirty) draw();
+}
+function draw() { dirty = false; renderer.render(scene, camera); if (oldMats.length) oldMats.splice(0).forEach(m => m.dispose()); }
+function restDrawing(on) {
+  if (on !== resting) { resting = on; if (window.AutoRes) AutoRes.hold(on); }   // pictures not drawn say nothing about how fast this computer draws
+  // the hum and the drips stop behind the pause menu too (not behind Settings or Party, where you listen to what you change)
+  hushSound(on && (G.panel === 'pause' || G.panel === 'nhelp'));
+}
+function hushSound(on) { if (on === hushed) return; hushed = on; if (AU.ctx) { if (on) AU.ctx.suspend(); else AU.ctx.resume(); } }
+for (const ev of ['input', 'change', 'click']) addEventListener(ev, () => { dirty = true; }, true);
+$('view').addEventListener('webglcontextrestored', () => { dirty = true; });
+// a solo game in a tab you can't see is stopped (no frames come), so its sound stops too; the next frame brings it back
+document.addEventListener('visibilitychange', () => { if (document.hidden && G.mode === 'play' && !G.online) hushSound(true); });
+
+// ---- Built behind the menu ----
+// The menu works at once. The level's meshes, the monster, your swimmer and the shaders are made in small steps behind it
+// (about 10 ms a frame; 45 ms once you have pressed a button that needs them), and the picture fades in when they stand.
+const WAIT = {};   // a step that is waiting for the graphics card: no more of them this frame
+let warm = warming(), spare = null, wanted = null, playable = false, tail = null;
+function whenBuilt(fn) { if (!warm) return fn(); const already = wanted; wanted = fn; setMsg('Loading the pools\u2026'); if (!already) soon.port2.postMessage(0); }
+const soon = new MessageChannel();
+soon.port1.onmessage = () => { if (warm && wanted) { warmRun(45); if (warm) soon.port2.postMessage(0); } };
+function* warming() {
+  yield* levelSteps(G.W, true); G.Wk = '1:0';
+  yield;
+  const c = colorOf(myUid()), w = (LK.wire && LK.wire()) || '';
+  spare = { c, w, S: makeSwimmer(c, true, w) }; spare.S.g.visible = spare.S.blob.visible = false;
+  yield;
+  yield* firstDraw(scene);
+  playable = true;   // enough to go in (the lobby has no monster): somebody waiting goes now, the rest follows (tail)
+  const M = yield* FIG.monsterSteps();
+  if (G.monViews.length) return;   // a run already needed one, so it has been made
+  G.monViews.push(dressMonster(M)); M.g.visible = false;
+  yield;
+  yield* firstDraw(M.g);
+}
+// One thing of every kind (and the monster and you, the big shapes) goes to the graphics card one at a time, into a
+// picture 4 dots wide, so the first real picture doesn't stop the page making every shader at once. The rest is sent as it
+// comes into view, as before. Behind the menu, only a couple are sent ahead of the card.
+function* firstDraw(what) {
+  const gl = renderer.getContext(), dot = new THREE.WebGLRenderTarget(4, 4), marks = [];
+  const list = [], mine = []; scene.traverse(o => { if (o.material) list.push(o); }); what.traverse(o => { if (o.material) mine.push(o); });
+  // objects with the same kind share one shader (near enough: a wrong guess only puts two new ones in a lot)
+  const kind = o => { const m = o.material; return [o.type, m.isShaderMaterial ? m.uuid : m.type, !!m.map, m.vertexColors, m.transparent, m.fog, !!m.defines, m.skinning, !!o.instanceColor].join(); };
+  const seen = new Set(), todo = mine.filter(o => { const k = kind(o), first = !seen.has(k); seen.add(k); return first || o.isSkinnedMesh; });
+  const behind = n => { while (marks.length && (gl.isContextLost() || gl.getSyncParameter(marks[0], gl.SYNC_STATUS) === gl.SIGNALED)) gl.deleteSync(marks.shift()); return marks.length > n; };
+  try {
+    for (const one of todo) {
+      while (!wanted && behind(1)) yield WAIT;   // (somebody waiting to play doesn't wait for the card)
+      const was = new Map(), show = (o, v) => { if (!was.has(o)) was.set(o, [o.visible, o.frustumCulled]); o.visible = v; };
+      for (const o of list) show(o, false);
+      show(one, true); one.frustumCulled = false; for (let p = one.parent; p && p !== scene; p = p.parent) show(p, true);
+      try { renderer.setRenderTarget(dot); renderer.render(scene, camera); if (gl.fenceSync) marks.push(gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0)); gl.flush(); }
+      finally { renderer.setRenderTarget(null); for (const [o, [v, f]] of was) { o.visible = v; o.frustumCulled = f; } }
+      yield;
+    }
+    while (!wanted && behind(0)) yield WAIT;
+  } finally { marks.forEach(m => gl.deleteSync(m)); dot.dispose(); }
+}
+function warmRun(ms) {
+  if (window.AutoRes) AutoRes.hold(true);
+  const end = performance.now() + ms;
+  try { do { if (playable && wanted) { tail = warm; warmDone(true); break; } const r = warm.next(); if (r.done) { warmDone(true); break; } if (r.value === WAIT) break; } while (performance.now() < end); }
+  catch (e) { console.error(e); warm = null; G.Wk = ''; ensureWorld(1, 0); warmDone(); }
+}
+// what was left for after the start: a little each picture (2 ms, 6 on a slow computer), once you've been in a second
+function tailFrame(dt) {
+  if (G.mode === 'play' && performance.now() - G.inAt < 1000) return;
+  const end = performance.now() + (dt > 0.03 ? 6 : 2);
+  try { do { const r = tail.next(); if (r.done) { tail = null; break; } if (r.value === WAIT) break; } while (performance.now() < end); }
+  catch (e) { console.error(e); tail = null; }
+}
+function warmFrame(dt) {
+  if (!wanted) warmRun(10);
+  if ((G.menuT += dt) > 1) { G.menuT = 0; renderMenuExtras(); }
+}
+// all of it, now (something asked for the world before it stood)
+function finishWarm() {
+  const steps = warm; warm = null;   // (the drawing by lots is left out: the next picture does it all)
+  if (!G.Wk) { for (let r = steps.next(); !r.done; r = steps.next()) if (G.Wk) break; steps.return(); }
+  warmDone();
+}
+// now: nothing is in the middle of using the world, so the button that was waiting can act at once
+function warmDone(now) {
+  warm = null; dirty = true; $('view').classList.add('up');
+  if (window.AutoRes) AutoRes.hold(false);
+  const fn = wanted; wanted = null; if (fn) { setMsg(''); if (now) fn(); else setTimeout(fn, 0); }
 }
 function menuFrame(dt) {
   if (!attract) startAttract();
   const A = attract; A.t += dt; A.S.t += dt;
-  for (const m of A.S.mons) monStep(A.S, G.W, m, dt);
+  for (let n = ticks(dt), i = 0; i < n; i++) for (const m of A.S.mons) monStep(A.S, G.W, m, Math.min(TICK, dt - i * TICK));
   updateDyn(G.W, A.t, dt, [], A.S);
   const a = A.t * 0.05;
   camera.position.set(Math.sin(a) * 6, 2.6 + Math.sin(a * 0.7) * 0.4, 6 + (A.t * 0.4) % 30);
@@ -2959,14 +3164,24 @@ function inputVec() {
   let f = 0, s = 0;
   if (!G.panel && !typing()) { if (keys.KeyW || keys.ArrowUp) f++; if (keys.KeyS || keys.ArrowDown) f--; if (keys.KeyD || keys.ArrowRight) s++; if (keys.KeyA || keys.ArrowLeft) s--; }
   if (stick.id != null) { f -= stick.y; s += stick.x; }
+  if (!G.panel) { f -= padY; s += padX; }
   const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
   // forward is (-sin yaw, cos yaw); right is (-cos yaw, -sin yaw)
   const fx = -Math.sin(G.yaw), fz = Math.cos(G.yaw), rx = -fz, rz = fx;
   return { mx: fx * f + rx * s, mz: fz * f + rz * s, l: Math.min(1, l) };
 }
 function playFrame(dt) {
-  const W = G.W, me = myRec();
   if (G.online && Net.refs) { if (frameN % 30 === 0) onlineTick(); }
+  let it = null;
+  for (let n = ticks(dt), i = 0, left = dt; i < n; i++) { const h = Math.min(TICK, left); left -= h; it = playStep(h); }
+  // draw
+  drawWorld(dt, it);
+  drawHud(dt, it);
+}
+// one step of the game
+function playStep(dt) {
+  G.simT += dt;   // seconds played (it stands still when the run does; the speed check reads it)
+  const W = G.W, me = myRec();
   // the host runs the run
   if (G.host) hostFrame(dt);
   const V = G.V;
@@ -2975,20 +3190,21 @@ function playFrame(dt) {
     ensureWorld(V.df, V.seed); G.runG = V.g; G.snaps = [null, null, null, null]; renderSnaps(); G.lastNoise = Math.max(0, ...V.noise.map(e => e.id), 0) ; G.rings.length = 0;
     G.banked = { g: V.g, n: 0, rv: 0, cl: 0 }; G.sawWon = -1; G.lastValves = 0; G.lastDoor = 0; G.lastCp = 0;
     $('result').hidden = true; if (G.panel === 'result') G.panel = '';
-    toast(DIFFS[V.df].n + ' run · don\'t splash', 2.2);
+    toast(LT("{d} run · don't splash", { d: LT(DIFFS[V.df].n) }), 2.2);
   }
   if (G.packed.g !== V.g && me && (V.ph === 'run' || V.ph === 'wipe')) {
     const L = json(store.get('hushpools:last'));
     if (G.online && L && L.room === G.room && L.g === V.g && L.ret) {
       // this browser handed the items back when it closed; the run still has them, so take them off the shelf again
       for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = Math.max(0, (SAVE.own[ITEMS[i]] | 0) - (me.inv[i] | 0));
-      G.packed = { g: V.g, inv: me.inv.slice() };
-    } else { returnItems(); G.packed = { g: V.g, inv: parsePack(packStr()) }; for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = 0; }
-    saveSave();
+      G.packed = packFor(V.g, me.inv.slice());
+    } else { returnItems(); G.packed = packFor(V.g, parsePack(packStr())); for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = 0; }
+    saveSave(); G.packed.now = '';
   }
+  if (G.packed.g === V.g && me && me.inv && V.ph === 'run') { const left = packLeft(); if (left.join() !== G.packed.now) { G.packed.now = left.join(); notePacked(left); } }   // less what has been used since
   if (V.ph === 'lobby' && G.runG !== -1) {
     ensureWorld(1, 0); G.runG = -1; returnItems(); clearScare();
-    const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = Math.PI;
+    const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = 0;
     if (!$('result').hidden) { $('result').hidden = true; if (G.panel === 'result') G.panel = ''; lockPointer(); }
     renderHotbar(); renderSnaps();
   }
@@ -3028,9 +3244,7 @@ function playFrame(dt) {
   if (G.online && !G.host && performance.now() - Net.hbT > 1500) Net.upd(nodeBase());
   // things that happened in the run
   runEvents(dt);
-  // draw
-  drawWorld(dt, it);
-  drawHud(dt, it);
+  return it;
 }
 function sendReport() {
   const rep = { x: G.body.x, y: G.body.y, z: G.body.z, my: G.body.my, li: G.body.li, lv: G.body.lv, tp: G.tpSeen };
@@ -3094,11 +3308,11 @@ function runEvents(dt) {
   if (!me) return;
   // coins, rescues and rooms for the leaderboard
   if (G.banked.g === V.g) {
-    if (me.coins > G.banked.n) { SAVE.coins += me.coins - G.banked.n; G.banked.n = me.coins; saveSave(); }
+    if (me.coins > G.banked.n) { const n = coinsDue(me.coins); if (n) { SAVE.coins += n; saveSave(); } }
     if (me.revives > G.banked.rv) { const d = me.revives - G.banked.rv; G.banked.rv = me.revives; try { window.BackRoomStats && BackRoomStats.add('revives', d); } catch (e) {} }
     if (V.cleared > G.banked.cl) { const d = V.cleared - G.banked.cl; G.banked.cl = V.cleared; try { window.BackRoomStats && BackRoomStats.add('rooms', d); } catch (e) {} }
   }
-  if (V.cp > G.lastCp) { G.lastCp = V.cp; toast('Checkpoint · ' + W.rooms[V.cp].name + ' (+' + roomCoins(V.df) + ' coins)', 2); sfx('ok'); }
+  if (V.cp > G.lastCp) { G.lastCp = V.cp; toast(LT('Checkpoint · {r} (+{n} coins)', { r: LT(W.rooms[V.cp].name), n: roomCoins(V.df) }), 2); sfx('ok'); }
   const nv = V.valves.filter(v => v >= 1).length; if (nv > G.lastValves) { G.lastValves = nv; toast('Valve opened ' + nv + '/2', 2); if (nv === 2) setTimeout(() => toast('The water is rising. Stairs!', 2.4), 1800); }
   if (V.door && !G.lastDoor) { G.lastDoor = 1; sfx('door', W.keypad.x, W.keypad.y, W.keypad.z); toast('ACCESS GRANTED', 2); if (G.panel === 'keypad') closePanels(); }
   if (G.panel === 'keypad' && V.kpBad > G.lastKb) { G.lastKb = V.kpBad; kpWrong(); }
@@ -3116,7 +3330,7 @@ function runEvents(dt) {
   // the end
   if (V.ph === 'won' && G.sawWon !== V.g) {
     G.sawWon = V.g; sfx('escape');
-    returnItems(); G.packed = { g: -1, inv: null };
+    returnItems();
     SAVE.esc++; if (V.df === 1) SAVE.nw++; if (V.df === 2) SAVE.hw++; if (V.df >= 1 && (!SAVE.best || V.endT < SAVE.best)) SAVE.best = Math.round(V.endT); saveSave();
     try { if (window.BackRoomStats) { BackRoomStats.add('escapes', 1); if (V.df >= 1) BackRoomStats.min('fastest', Math.round(V.endT)); if (V.df === 2) BackRoomStats.add('hard', 1); } } catch (e) {}
     reportElo();
@@ -3250,7 +3464,7 @@ function drawWorld(dt, it) {
   // thrown things: mine straight away, everyone's from the host
   for (let i = G.ghosts.length - 1; i >= 0; i--) {
     const gh = G.ghosts[i]; gh.age += dt; let end = '';
-    for (let s = 0; s < 3 && (!end || end === 'skip'); s++) end = stepProj(W, gh, dt / 3);
+    for (let s = 0, n = 3 * ticks(dt); s < n && (!end || end === 'skip'); s++) end = stepProj(W, gh, dt / n);
     gh.m.position.set(gh.x, gh.y, gh.z); gh.m.rotation.x += dt * 9;
     if ((end && end !== 'skip') || gh.age > 6) { gh.m.visible = false; G.ghosts.splice(i, 1); }
   }
@@ -3261,7 +3475,7 @@ function drawWorld(dt, it) {
     seen.add(pr.id); let pv = G.projViews.get(pr.id);
     if (!pv) { pv = { m: projMesh(pr.k), x: pr.x, y: pr.y, z: pr.z, vx: pr.vx, vy: pr.vy, vz: pr.vz, k: pr.k, skips: 3, sx: pr.x }; G.projViews.set(pr.id, pv); }
     if (pv.sx !== pr.x || pv.sy !== pr.y) { Object.assign(pv, { x: pr.x, y: pr.y, z: pr.z, vx: pr.vx, vy: pr.vy, vz: pr.vz, sx: pr.x, sy: pr.y }); }
-    stepProj(W, pv, dt); pv.m.position.set(pv.x, pv.y, pv.z);
+    for (let n = ticks(dt), i = 0; i < n; i++) stepProj(W, pv, dt / n); pv.m.position.set(pv.x, pv.y, pv.z);
   }
   for (const [id, pv] of G.projViews) if (!seen.has(id)) { pv.m.visible = false; G.projViews.delete(id); }
   // toys on the floor, flares burning
@@ -3308,13 +3522,13 @@ function updateRings(dt) {
   }
 }
 function placeCamera(dt, me) {
-  const V = G.V; let tx, ty, tz;
+  const V = G.V; let tx, ty, tz, mate = false;
   const down = me && me.st === 2;
   if (down) {
     // watching a teammate who's still up (or yourself)
     const ups = Object.keys(V.pl).filter(u => u !== myUid() && V.pl[u].st === 0 && G.others.get(u) && G.others.get(u).view);
     const u = ups.length ? ups[G.specI % ups.length] : null, o = u ? G.others.get(u).view.g.position : null;
-    if (o) { tx = o.x; ty = o.y + 1.4; tz = o.z; } else { tx = me.dx; ty = me.dy + 1.2; tz = me.dz; }
+    if (o) { mate = true; tx = o.x; ty = o.y + 1.4; tz = o.z; } else { tx = me.dx; ty = me.dy + 1.2; tz = me.dz; }
     G.specName = u ? V.pl[u].n : '';
   } else { const p = G.body; tx = p.x; ty = p.y + (G.crouch ? 1.15 : 1.45); tz = p.z; }
   const cp = Math.cos(G.pitch), fx = -Math.sin(G.yaw) * cp, fy = -Math.sin(G.pitch), fz = Math.cos(G.yaw) * cp;
@@ -3362,6 +3576,9 @@ function placeCamera(dt, me) {
   }
   $('fade').style.opacity = V.ph === 'wipe' ? 0.55 : 0;
   camera.position.set(cx, cy, cz);
+  // a wall right behind you squeezes the camera up against you: your own body steps out of the picture until there's room again
+  const off = Math.hypot(cx - tx, cy - ty, cz - tz); G.camIn = !mate && off < (G.camIn ? 1.35 : 1.15);
+  if (G.camIn && ME) ME.g.visible = false;
   camera.lookAt(cx + fx, cy + fy, cz + fz);
 }
 // How far (0..1) along the line from your head to the camera before it hits something solid.
@@ -3404,8 +3621,8 @@ function drawHud(dt, it) {
   const V = G.V, me = myRec();
   doorCheck(); const [rm, tx] = objective(); if (G.objKey !== rm + tx) { G.objKey = rm + tx; $('objRoom').textContent = rm; $('objText').textContent = tx; }
   const t = V.ph === 'won' ? V.endT : V.ph === 'run' || V.ph === 'wipe' ? G.clock : 0;
-  $('clockT').textContent = V.ph === 'lobby' || V.ph === 'count' ? (G.online ? 'Room ' + G.room.replace(/^hp-/, '') : 'Solo') : fmtT(t);
-  $('clockC').textContent = (me && (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') ? '+' + me.coins + ' · ' : '') + SAVE.coins + ' coins';
+  $('clockT').textContent = V.ph === 'lobby' || V.ph === 'count' ? (G.online ? LT('Room {c}', { c: G.room.replace(/^hp-/, '') }) : LT('Solo')) : fmtT(t);
+  $('clockC').textContent = (me && (V.ph === 'run' || V.ph === 'wipe' || V.ph === 'won') ? '+' + me.coins + ' · ' : '') + LT('{n} coins', { n: SAVE.coins });
   // noise meter: what you did last
   if (G.noiseHold > 0) G.noiseHold -= dt; else { G.noiseShow = Math.max(0, G.noiseShow - dt * 0.6); if (G.noiseShow <= 0.02) { G.noiseLbl = 'Silent'; G.noiseCls = ''; } }
   $('noiseBar').style.width = Math.round(G.noiseShow * 100) + '%';
@@ -3433,24 +3650,24 @@ function drawHud(dt, it) {
   tipFrame(dt);
   // E prompt with its fill ring
   const pr = $('prompt');
-  if (it && !G.panel) { pr.hidden = false; if (G.prKey !== it.tx) { G.prKey = it.tx; $('promptTx').innerHTML = TOUCH ? it.tx.replace(/<kbd>E<\/kbd>/g, '<kbd>E</kbd>') : it.tx; } $('ring').style.strokeDashoffset = (94.25 * (1 - (it.prog || 0))).toFixed(1); }
+  if (it && !G.panel) { pr.hidden = false; const tx = it.tx.replace('<kbd>E<', '<kbd>' + eKey() + '<'); if (G.prKey !== tx) { G.prKey = tx; $('promptTx').innerHTML = tx; } $('ring').style.strokeDashoffset = (94.25 * (1 - (it.prog || 0))).toFixed(1); }
   else pr.hidden = true;
   // downed: who you're watching and how close you are to being pulled out
   const sp = $('spec');
-  if (me && me.st === 2 && (V.ph === 'run')) { sp.hidden = false; $('specT').textContent = "You're down" + (G.specName ? ' · watching ' + G.specName : ''); $('specS').textContent = Object.keys(V.pl).length > 1 ? 'A teammate can hold E next to you, or throw a rope. Click to watch someone else.' : 'Back to the checkpoint in a moment…'; $('specRv').style.width = Math.round(me.rv * 100) + '%'; }
+  if (me && me.st === 2 && (V.ph === 'run')) { sp.hidden = false; $('specT').textContent = LT("You're down") + (G.specName ? ' · ' + LT('watching {n}', { n: G.specName }) : ''); $('specS').textContent = Object.keys(V.pl).length > 1 ? LT('A teammate can hold E next to you, or throw a rope. {k} to watch someone else.', { k: PAD.on ? LT('Press {k}', { k: PAD.name('a') }) : LT(TOUCH ? 'Tap' : 'Click') }) : LT('Back to the checkpoint in a moment…'); $('specRv').style.width = Math.round(me.rv * 100) + '%'; }
   else sp.hidden = true;
   const bn = $('banner');
-  if (V.ph === 'wipe') { bn.hidden = false; $('bannerH').textContent = 'EVERYONE IS DOWN'; $('bannerP').textContent = 'Back to the checkpoint…'; }
-  else if (V.ph === 'count') { bn.hidden = false; $('bannerH').textContent = 'STARTING IN ' + Math.ceil(V.count); $('bannerP').textContent = DIFFS[V.df].n; }
+  if (V.ph === 'wipe') { bn.hidden = false; $('bannerH').textContent = LT('EVERYONE IS DOWN'); $('bannerP').textContent = LT('Back to the checkpoint…'); }
+  else if (V.ph === 'count') { bn.hidden = false; $('bannerH').textContent = LT('STARTING IN {n}', { n: Math.ceil(V.count) }); $('bannerP').textContent = LT(DIFFS[V.df].n); }
   else bn.hidden = true;
   if (G.toastT > 0) { G.toastT -= dt; if (G.toastT <= 0) $('toast').classList.remove('on'); }
   if (frameN % 10 === 0) { renderHotbar(); renderTeam(); if (!$('party').hidden) renderParty(); }
-  $('cross').hidden = !!(me && me.st !== 0) || TOUCH;
+  $('cross').hidden = !!(me && me.st !== 0) || TOUCH && !PAD.on;
   // tags over heads: names, chat, pings
   const live = new Set();
   const place = (key, x, y, z, html, cls) => {
     tmpV.set(x, y, z).project(camera); if (tmpV.z > 1 || tmpV.z < -1) return;
-    let el = tagEls.get(key); if (!el) { el = document.createElement('div'); $('tags').appendChild(el); tagEls.set(key, el); }
+    let el = tagEls.get(key); if (!el) { el = document.createElement('div'); if (key !== 'go') el.setAttribute('data-noi18n', ''); $('tags').appendChild(el); tagEls.set(key, el); }
     if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; } el.className = 'tg' + (cls ? ' ' + cls : '');
     const sx = (tmpV.x * 0.5 + 0.5) * innerWidth, sy = (-tmpV.y * 0.5 + 0.5) * innerHeight;
     el.style.transform = 'translate(' + (sx - el.offsetWidth / 2).toFixed(0) + 'px,' + (sy - el.offsetHeight).toFixed(0) + 'px)'; live.add(key);
@@ -3460,9 +3677,11 @@ function drawHud(dt, it) {
     if (!o.view || !o.view.g.visible) continue; const P = V.pl && V.pl[u], q = o.view.g.position;
     const dn = P && P.st === 2 && V.ph === 'run';
     const say = o.say && nowP - o.say.t < 6000 ? '<b>' + esc(o.say.text) + '</b>' : '';
-    place('n' + u, dn ? P.dx : q.x, (dn ? P.dy : q.y) + 2.05, dn ? P.dz : q.z, esc(o.n) + (dn ? ' · DOWN' : '') + say, dn ? 'dn' : '');
+    place('n' + u, dn ? P.dx : q.x, (dn ? P.dy : q.y) + 2.05, dn ? P.dz : q.z, esc(o.n) + (dn ? ' · ' + LT('DOWN') : '') + say, dn ? 'dn' : '');
   }
   if (G.say && nowP - G.say.t < 6000 && ME) place('me', ME.g.position.x, ME.g.position.y + 2.05, ME.g.position.z, '<b>' + esc(G.say.text) + '</b>');
+  // phones: a marker over the start ring, which is on the far side of the pool, until you stand in it
+  if (TOUCH && V.ph === 'lobby' && G.body && !G.panel) { const L = G.W.lobby.pad, d = Math.hypot(G.body.x - L.x, G.body.z - L.z); if (d > L.r) place('go', L.x, L.y + Math.min(4.7, 1.4 + d * 0.2), L.z, 'START HERE · ' + Math.round(d) + ' m', 'go'); }
   for (const [k, el] of tagEls) if (!live.has(k)) { el.remove(); tagEls.delete(k); }
   for (let i = pingList.length - 1; i >= 0; i--) {
     const pg = pingList[i]; if (nowP - pg.t > 5000) { pg.el.remove(); pingList.splice(i, 1); continue; }
@@ -3473,7 +3692,7 @@ function drawHud(dt, it) {
 $('view').addEventListener('click', () => { const me = myRec(); if (me && me.st === 2) G.specI++; });
 // A tab in the background gets no animation frames: keep our node fresh and, for the host, the run going.
 setInterval(() => {
-  if (!document.hidden || G.mode !== 'play') return;
+  if (!document.hidden || G.mode !== 'play' || !G.online) return;   // (alone, the run waits for you)
   try { if (G.host && (G.S.ph === 'run' || G.S.ph === 'wipe')) for (let i = 0; i < 30; i++) hostStep(G.S, G.W, 1 / 30); if (G.online) { onlineTick(); if (G.host) hostPublish(true); else if (performance.now() - Net.hbT > 2000) Net.upd(nodeBase()); } } catch (err) { console.error(err); }
 }, 1000);
 // remember the room for a quick rejoin after a reload or a dropped connection
@@ -3492,7 +3711,7 @@ requestAnimationFrame(t => { last = t; frame(t); });
 // Test hook (automated browsers only)
 // for the Locker: put on what is worn now, and what it needs from the page
 LK.game = { again() { if (ME) { const f = ME.face; dropSwimmer(ME); ME = makeSwimmer(colorOf(myUid()), true, LK.wire()); ME.face = f; if (G.mode !== 'play') ME.g.visible = false; } }, FIG, LAMPU, scene, camera, reduced: REDUCED, myColor: () => colorOf(myUid()), get ME() { return ME; }, get mode() { return G.mode; } };
-if (navigator.webdriver) window.__hp = { poseMonster, G, Net, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
+if (navigator.webdriver) window.__hp = { poseMonster, G, Net, get ME() { return ME; }, SAVE: () => SAVE, get S() { return G.S; }, get V() { return G.V; }, get W() { return warm ? null : G.W; }, hostStartRun, enterPlay, toMenu, keys, TUNING, stepPlayer, newBody, camera, renderer, scene, setYaw(y, p) { G.yaw = y; if (p != null) G.pitch = p; },
   tp(x, y, z) { const li = G.body.li; G.body = newBody(x, y, z); G.body.li = li; const P = G.S.pl[myUid()]; if (P) { P.x = x; P.y = y; P.z = z; P.has = false; P.unsup = 0; } }, jump() { jumpQ = true; }, useItem, pressE, sel(i) { G.sel = i; }, openParty, openShop, buildLevel,
   hold(on) { G.hold = !!on; }, SET, renderNoiseHelp, predictLanding, landNoise };
 </script>

@@ -33,11 +33,240 @@ Nate Robinson
 John Paxson
 Ayo Dosunmu
 Tyson Chandler
+Luc Longley
+--- 30
+Ron Harper
+B. J. Armstrong
+Ben Wallace
+Josh Giddey
+Matas Buzelis
+Taj Gibson
+Bill Cartwright
+Jamal Crawford
+Jerry Sloan
+Kyle Korver
+Elton Brand
 
 [gem]
-Luc Longley
 Bob Love
 Artis Gilmore
-Ron Harper
 Bill Wennington
 George Gervin
+
+[add]
+Jerry Sloan|sloan
+Norm Van Lier|van lier
+Don Kojis|kojis
+Josh Giddey|giddey
+Matas Buzelis|buzelis|matas
+Kevin Huerter|huerter
+Tre Jones
+Zach Collins
+Jalen Smith
+Isaac Okoro|okoro
+Noa Essengue|essengue
+Dalen Terry|terry
+Julian Phillips|phillips
+Emanuel Miller
+Chris Duarte|duarte
+Talen Horton-Tucker|horton tucker
+E.J. Liddell|ej liddell|liddell
+Torrey Craig|craig
+Jevon Carter
+Onuralp Bitim|bitim
+Adama Sanogo|sanogo
+Terry Taylor|taylor
+Andre Drummond|drummond
+Goran Dragic|dragic
+Patrick Beverley|beverley
+Carlik Jones
+Javonte Green
+Derrick Jones Jr|derrick jones
+Tyler Cook
+Alfonzo McKinnie|mckinnie
+Matt Thomas
+Malcolm Hill|hill
+Devon Dotson|dotson
+Tony Bradley
+Troy Brown Jr|troy brown
+Marko Simonovic|simonovic
+Al-Farouq Aminu|al farouq aminu|aminu
+Daniel Theis|theis
+Garrett Temple|temple
+Thaddeus Young
+Noah Vonleh|vonleh
+Kris Dunn|dunn
+Chandler Hutchison|hutchison
+Antonio Blakeney|blakeney
+Wayne Selden|selden
+Walter Lemon Jr|lemon
+Brandon Sampson|sampson
+Timothe Luwawu-Cabarrot|timothe luwawu cabarrot|luwawu cabarrot
+Bobby Portis|portis
+Jerian Grant
+Paul Zipser|zipser
+Isaiah Canaan|canaan
+Michael Carter-Williams|michael carter williams|carter williams
+Doug McDermott|mcdermott
+Anthony Morrow|morrow
+Joffrey Lauvergne|lauvergne
+Cameron Payne|cam payne|payne
+Quincy Pondexter
+Kay Felder|felder
+Omer Asik
+Rasual Butler
+Michael Sweetney|sweetney
+Jarell Eddie|eddie
+Ryan Arcidiacono
+Sean Kilpatrick
+Cameron Bairstow
+Kevin Ollie
+Dennis Hopson
+Darrell Walker
+Larry Krystkowiak
+Jo Jo English
+Corey Williams
+James Edwards
+Dave Greenwood
+Jawann Oldham
+Sidney Green
+Mike Brown
+Gene Banks
+Kyle Macy
+Elston Turner
+Ronnie Lester
+Ray Blume
+Bill Cartwright
+Charles Oakley
+Brad Sellers
+Granville Waiters
+Rory Sparrow
+Sedale Threatt
+Mike Smrek
+Cliff Pondexter
+Mickey Johnson
+Ollie Johnson
+Tate Armstrong
+John Mengelt
+Jack Marin
+Tom Boerwinkle
+Bob Weiss
+Howard Porter
+Rowland Garrett
+Matt Guokas
+Jim Ard
+Coby Dietrick
+Leon Benbow
+Bobby Wilson
+Jimmy Collins
+Dwight Jones
+Dennis Awtrey
+Jordan Bell|bell
+Rob Dillingham|dillingham
+Trentyn Flowers|flowers
+Andrew Funk|funk
+Mouhamadou Gueye|gueye
+R. J. Hunter
+Jaden Ivey|ivey
+Alize Johnson
+Yuki Kawamura|kawamura
+Mac McClung|mcclung
+Leonard Miller
+Lachlan Olbrich|olbrich
+Nick Richards
+JaKarr Sampson
+Collin Sexton|sexton
+Anfernee Simons|simons
+John Starks|starks
+Tristan Thompson|thompson
+Guerschon Yabusele|yabusele
+Jahmir Young
+Tobe Awaka|awaka
+Nic Claxton|claxton
+Jordan Hawkins
+Buddy Hield|hield
+Drew Peterson|peterson
+Norman Powell|powell
+Jaylin Sellers
+Caleb Wilson
+Bob Hansen|bobby hansen
+Bison Dele|brian williams
+Viktor Khryapa|victor khryapa
+Dennis Rodman|the worm|worm
+Nikola Vucevic|vooch
+Lonzo Ball|lonzo
+Ayo Dosunmu|ayo
+Patrick Williams|pat williams
+Dwyane Wade|dwyane|d wade|dwade|flash
+Zach LaVine|zach
+Coby White|coby
+DeMar DeRozan|demar
+Alex Caruso|the bald eagle
+Pau Gasol|pau
+Nikola Mirotić|niko|threekola
+Jimmy Butler|jimmy|jimmy buckets
+Derrick Rose|derrick
+Joakim Noah|joakim
+Luol Deng|luol
+Taj Gibson|taj
+Toni Kukoc|toni|the waiter
+Michael Jordan|his airness|michael
+Scottie Pippen|scottie|scotty pippen
+Horace Grant|horace
+Andrés Nocioni|chapu
+Kirk Hinrich|captain kirk
+Artis Gilmore|artis
+Nate Robinson|kryptonate
+Wendell Carter Jr|carter
+Mike Dunleavy Jr.|dunleavy
+Jim Barnes|barnes
+Acie Law|law
+Scott May|may
+Roger Mason, Jr.|mason
+John Lucas III|lucas
+Jim Ard|ard
+Clifford Ray|ray
+Sidney Green|green
+Jim Fox|fox
+Derrek Dickey|dickey
+Jimmy Collins|collins
+David Vaughn III|vaughn
+Tracy Jackson|jackson
+Ron Artest|metta world peace|metta sandiford artest|artest
+Lou Amundson|louis amundson|amundson
+David Nwaba|nwaba
+Scottie Pippen|pippin
+Derrick Rose|derek rose
+Lonzo Ball|zo ball|alonzo ball|zo
+Steve Kerr|steve kur|stephen kerr
+Alex Caruso|bald mamba
+Coby White|koby white
+Nikola Vucevic|vuc|nik vucevic|nikola vuc|vuch
+Patrick Williams|p will|pat will
+Lauri Markkanen|lauri
+Pau Gasol|pow gasol
+Rajon Rondo|playoff rondo
+Wendell Carter Jr|wendell carter junior
+Kirk Hinrich|heinrich
+Nate Robinson|nathan robinson
+Ayo Dosunmu|io dosunmu
+Luc Longley|luke longly
+
+[drop]
+phil jackson
+matt barnes
+doug collins
+gerald green
+scott skiles
+jordan crawford
+johnny kerr
+larry costello
+rod thorn
+kevin loughery
+jim boylen
+demarcus nelson
+tommy smith
+mike wilhelm
+metta sandiford artest
+louis amundson
+david ugochukwu nwaba

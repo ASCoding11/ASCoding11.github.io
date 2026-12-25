@@ -43,3 +43,343 @@ pickled eggs
 pickle in a bag
 boudin
 kolache
+
+
+[add]
+hash brown
+egg bites
+mini tacos
+cheese curds
+beef stick
+smoked almonds
+honey roasted peanuts
+yogurt covered pretzels
+chocolate covered pretzels
+chocolate covered almonds
+dried mango
+dried fruit
+raisins
+Bucked Up energy drink
+Zoa energy drink
+Kickstart|Mountain Dew Kickstart
+Starbucks Refreshers
+Hot honey chicken
+corn on the cob
+baked potato
+jalapeno chips
+salt and vinegar chips
+barbecue chips
+sour cream and onion chips
+Zingers
+Fudge Rounds
+Star Crunch
+Nutty Bars
+Pecan Spinwheels
+Christmas Tree Cakes
+Grandma's cookies
+Lance crackers
+Toast Chee
+Nekot
+Tom's chips
+Golden Flake
+cool ranch Doritos
+Old Trapper jerky
+Oberto
+Chomps meat sticks
+Duke's smoked shorty sausages
+meat stick
+pickled sausage|Big Mama pickled sausage
+Penrose sausage
+Vienna sausages
+pickled pigs feet
+cracklins
+chicharrones
+biscuits and gravy
+breakfast burrito
+breakfast taco
+bacon egg and cheese
+sausage egg and cheese
+chicken biscuit
+chicken sandwich
+spicy chicken sandwich
+chicken wings
+buffalo wings
+chicken nuggets
+popcorn chicken
+chicken gizzards|gizzards
+chicken livers
+jojos
+tater tots
+french fries
+cheese fries
+onion rings
+jalapeno poppers
+fried pickles
+cheeseburger
+hamburger
+chili dog
+chili cheese dog
+Polish sausage
+bratwurst
+cheddarwurst
+jalapeno cheddar sausage
+tamales
+empanadas
+quesadilla
+walking taco
+Frito pie
+chili
+chili cheese fries
+pretzel bites
+soft pretzel
+cheese dip
+pizza rolls
+calzone
+stromboli
+pepperoni roll
+sub sandwich|hoagie
+turkey sandwich
+ham and cheese sandwich
+chicken salad sandwich
+tuna sandwich
+wrap
+chicken Caesar wrap
+Cobb salad
+yogurt parfait
+overnight oats
+hummus snack pack
+veggie tray
+cheese and crackers
+snack box|bistro box
+salsa
+bean dip
+queso
+guacamole cup
+Greek yogurt
+yogurt
+applesauce pouch
+orange
+grapes
+clementines
+watermelon cup
+pineapple cup
+mango cup
+Monster|Monster Energy
+5-hour Energy
+NOS energy drink
+Reign
+C4 energy drink
+Starbucks Doubleshot
+Java Monster
+Arizona iced tea
+sweet tea
+Peace Tea
+Fuze tea
+Honest Tea
+Nestea
+Baja Blast|Mountain Dew Baja Blast
+Code Red|Mountain Dew Code Red
+Surge
+Faygo
+RC Cola
+Shasta
+root beer
+A&W root beer
+Mug root beer
+ginger ale
+Canada Dry
+Vernors
+Schweppes
+Fresca
+Mexican Coke
+Inca Kola
+Kickapoo Joy Juice
+Ale-8-One
+Moxie
+Dr. Brown's
+IBC root beer
+Stewart's soda
+Jones Soda
+Bundaberg
+Fiji water
+Smartwater
+Dasani
+Aquafina
+Evian
+Poland Spring
+Deer Park
+Ozarka
+Arrowhead
+Essentia
+Core water
+Voss
+Fairlife
+Premier Protein
+Core Power
+TruMoo
+Hawaiian Punch
+Tampico
+Little Hug
+fountain drink
+Slurpee
+ICEE
+frozen Coke
+hot apple cider
+espresso
+Americano
+mocha
+Butterfinger
+Hershey bar
+Heath bar
+Zero bar
+Oh Henry
+Charleston Chew
+Abba Zaba
+Big Hunk
+Idaho Spud
+Goo Goo Cluster
+Valomilk
+Clark bar
+Chick-O-Stick
+Mallo Cup
+peanut M&Ms
+Trolli
+Albanese gummy bears
+Nerds Rope
+Baby Bottle Pop
+Juicy Drop Pop
+Big League Chew
+Hubba Bubba
+Bubblicious
+Extra gum
+Orbit gum
+Trident gum
+5 gum
+Juicy Fruit
+Doublemint
+Altoids
+Breath Savers
+Ice Breakers
+Munchos
+Lance
+Grippos
+Better Made
+Old Dutch
+Jays chips
+Chester's Puffcorn
+Chester's Fries
+Sabritas
+Sabritones
+Churritos
+Duros
+Japanese peanuts
+Rold Gold
+cheese balls
+turkey jerky
+pepperoni sticks
+landjaeger
+summer sausage
+smoked sausage
+Sno Balls
+Hostess fruit pie|fruit pie
+mini muffins
+danish
+bear claw
+apple fritter
+croissant
+bagel
+biscuit
+Clif bar
+Kind bar
+RXBAR
+Quest bar
+granola bar
+Nutri-Grain bar
+Belvita
+Lenny and Larry's
+mini pecan pie|pecan pie
+Tastykake
+Entenmann's
+Drake's cakes
+Ring Dings
+Yodels
+Devil Dogs
+Klondike bar
+Bomb Pop|firecracker popsicle
+fudge bar
+strawberry shortcake bar
+chocolate eclair bar
+toasted almond bar
+Haagen-Dazs
+Blue Bell
+Snickers ice cream bar
+Cornetto
+Good Humor
+Outshine
+Kwik Trip Glazers
+Casey's breakfast pizza
+Wawa Gobbler
+Royal Farms chicken
+Spam musubi
+onigiri
+bento box
+steamed buns|bao
+oden
+Famichiki
+melon pan
+sausage roll
+pasty|Cornish pasty
+meal deal
+Scotch egg
+pork pie
+steak bake
+meat pie
+Lucozade
+Irn-Bru
+Ribena
+Tango
+Vimto
+Walkers crisps
+Hula Hoops
+Monster Munch
+Quavers
+Wotsits
+Twiglets
+Maltesers
+Dairy Milk
+Galaxy bar
+Mars bar
+Yorkie
+Wispa
+Flake
+Double Decker
+Lion bar
+Toffee Crisp
+Freddo
+fruit pastilles
+wine gums
+jelly babies
+Polo mints
+Coffee Crisp
+Caramilk
+Mr. Big
+ketchup chips
+all dressed chips
+Gansito
+mazapan
+Pulparindo
+Lucas candy
+Duvalin
+elote|elote cup
+Tostilocos
+mangonada
+chamoyada
+Chiko roll
+Tim Tams
+Cherry Ripe
+Maruchan
+oatmeal cup
+cereal cup
+pudding cup
+Jell-O cup
+Snack Pack

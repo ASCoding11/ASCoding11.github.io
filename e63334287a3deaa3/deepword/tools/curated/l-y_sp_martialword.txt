@@ -45,3 +45,969 @@ randori
 dan
 kiai
 seiza
+
+[add]
+Sensei ni rei
+Shomen ni rei
+Otagai ni rei
+Mokuso
+Yoi
+Kamae
+Kime
+Zanshin
+Mushin
+Kokoro
+Budo
+Bushido
+Bujutsu
+Dojo kun
+Shihan
+Hanshi
+Kyoshi
+Renshi
+Soke
+Kancho
+Kyu
+Shodan
+Nidan
+Sandan
+Yondan
+Godan
+Rokudan
+Nanadan
+Hachidan
+Kudan
+Judan
+Mudansha
+Yudansha
+Deshi
+Uchi deshi
+Uke
+Tori
+Nage
+Seiken
+Uraken
+Tettsui
+Nukite
+Haito
+Teisho
+Empi
+Hiza geri
+Mikazuki geri
+Ura mawashi geri
+Kakato geri
+Tobi geri
+Mae tobi geri
+Yoko tobi geri
+Kin geri
+Hiza
+Kizami zuki
+Kizami
+Choku zuki
+Morote zuki
+Tate zuki
+Ura zuki
+Age zuki
+Mawashi zuki
+Kagi zuki
+Yama zuki
+Nihon nukite
+Ippon ken
+Uchi uke
+Soto uke
+Shuto uke
+Juji uke
+Morote uke
+Nagashi uke
+Osae uke
+Kakiwake uke
+Haiwan uke
+Sanchin dachi
+Shiko dachi
+Musubi dachi
+Heiko dachi
+Heisoku dachi
+Hachiji dachi
+Fudo dachi
+Kosa dachi
+Tsuru ashi dachi
+Renoji dachi
+Teiji dachi
+Hangetsu dachi
+Sochin dachi
+Heian nidan
+Heian sandan
+Heian yondan
+Heian godan
+Tekki shodan
+Bassai dai
+Bassai sho
+Kanku dai
+Kanku sho
+Jion
+Jitte
+Jiin
+Empi kata
+Hangetsu
+Gankaku
+Chinte
+Sochin
+Nijushiho
+Gojushiho
+Unsu
+Meikyo
+Sanchin
+Tensho
+Seienchin
+Saifa
+Seipai
+Seisan
+Sanseru
+Kururunfa
+Suparinpei
+Gekisai
+Naihanchi
+Kusanku
+Chinto
+Passai
+Rohai
+Seishan
+Taikyoku
+Taikyoku shodan
+Kihon kata
+Ippon kumite
+Sanbon kumite
+Gohon kumite
+Jiyu kumite
+Kiso kumite
+Shiai
+Shiai jo
+Aka
+Shiro
+Ao
+Shobu
+Shobu hajime
+Tsuzukete
+Hantei
+Hikiwake
+Encho sen
+Atoshi baraku
+Kiken
+Jogai
+Mubobi
+Chui
+Keikoku
+Hansoku
+Sonomama
+Yoshi
+Osaekomi
+Toketa
+Sore made
+Kachi
+Ippon gachi
+Yusei gachi
+Golden score
+Kansetsu waza
+Shime waza
+Osae waza
+Katame waza
+Ne waza
+Nage waza
+Te waza
+Koshi waza
+Ashi waza
+Sutemi waza
+Ma sutemi waza
+Yoko sutemi waza
+Atemi
+Atemi waza
+Tachi waza
+Kuzushi
+Tsukuri
+Kake
+Tai sabaki
+Ma ai
+Irimi
+Tenkan
+Shikko
+Hanmi
+Hanmi handachi
+Suwari waza
+Ikkyo
+Nikyo
+Sankyo
+Yonkyo
+Gokyo
+Kotegaeshi
+Shihonage
+Iriminage
+Kokyunage
+Tenchinage
+Kaitennage
+Juji garami
+Sumi otoshi
+Kokyu ho
+Ki musubi
+Aiki
+Aikidoka
+Judoka
+Karateka
+Kendoka
+Jujutsuka
+Rikishi
+Yokozuna
+Ozeki
+Sekiwake
+Komusubi
+Maegashira
+Dohyo
+Mawashi
+Gyoji
+Shikiri
+Tachiai
+Yorikiri
+Oshidashi
+Uwatenage
+Hatakikomi
+Tsuppari
+Chanko
+Basho
+Ko soto gari
+Ko uchi gari
+De ashi barai
+Okuri ashi barai
+Sasae tsurikomi ashi
+Harai tsurikomi ashi
+Hiza guruma
+Ashi guruma
+O guruma
+Tai otoshi
+Kata guruma
+Morote seoi nage
+Sode tsurikomi goshi
+Tsurikomi goshi
+Koshi guruma
+Uki goshi
+Hane goshi
+Utsuri goshi
+Ushiro goshi
+Sumi gaeshi
+Ura nage
+Tani otoshi
+Yoko otoshi
+Soto makikomi
+Uki otoshi
+Kuchiki taoshi
+Kibisu gaeshi
+Kosoto gake
+Kani basami
+Kawazu gake
+Yoko shiho gatame
+Kami shiho gatame
+Tate shiho gatame
+Kuzure kesa gatame
+Ushiro kesa gatame
+Kata gatame
+Ude garami
+Ude gatame
+Waki gatame
+Hiza gatame
+Sankaku jime
+Hadaka jime
+Okuri eri jime
+Kata juji jime
+Nami juji jime
+Gyaku juji jime
+Kata ha jime
+Sode guruma jime
+Tsukkomi jime
+Do jime
+Kesa
+Nage no kata
+Katame no kata
+Kime no kata
+Ju no kata
+Itsutsu no kata
+Kodokan
+Kodokan judo
+Jigoro Kano
+Gichin Funakoshi
+Morihei Ueshiba
+Mas Oyama
+Chojun Miyagi
+Kanryo Higaonna
+Anko Itosu
+Hironori Otsuka
+Kenwa Mabuni
+Gogen Yamaguchi
+Choi Hong Hi
+Ip Man
+Wong Fei Hung
+Yip Man
+Helio Gracie
+Royce Gracie
+Gracie
+Shotokan
+Goju ryu
+Wado ryu
+Kyokushin
+Uechi ryu
+Isshin ryu
+Shorin ryu
+Kenpo
+Kempo
+Shorinji kempo
+Ashihara
+Enshin
+Seido
+Chito ryu
+Kyokushinkai
+Shotokai
+Ryu
+Ryuha
+Kobudo
+Okinawan kobudo
+Iaido
+Iaijutsu
+Kenjutsu
+Battojutsu
+Kyudo
+Naginata
+Naginatajutsu
+Jodo
+Jo
+Bokken
+Bokuto
+Tanto
+Wakizashi
+Tachi
+Yari
+Tessen
+Kusarigama
+Manriki gusari
+Shuriken
+Kunai
+Hanbo
+Tambo
+Eku
+Nunchaku
+Tekko
+Kuwa
+Timbe and rochin
+Ninjutsu
+Ninjitsu
+Bujinkan
+Shinobi
+Kunoichi
+Samurai
+Ronin
+Daimyo
+Shogun
+Katana kake
+Saya
+Tsuka
+Tsuba
+Kissaki
+Hamon
+Men
+Kote
+Do
+Tare
+Bogu
+Kiai shout
+Tsuki
+Hakama
+Keikogi
+Zori
+Tenugui
+Men himo
+Kendogi
+Kirikaeshi
+Kakari geiko
+Ji geiko
+Keiko
+Geiko
+Shugyo
+Gasshuku
+Kangeiko
+Shochugeiko
+Embu
+Enbu
+Taikai
+Senpai
+Dojo cho
+Shomen
+Kamiza
+Shimoza
+Joseki
+Shimoseki
+Kamidana
+Seiza position
+Anza
+Kiza
+Zazen
+Hara
+Tanden
+Kokyu
+Ibuki
+Nogare
+Hikite
+Chudan
+Jodan
+Gedan
+Migi
+Hidari
+Mae
+Ushiro
+Yoko
+Ura
+Gyaku
+Oi
+Ichi
+Ni
+San
+Shi
+Go
+Roku
+Shichi
+Hachi
+Ku
+Ju
+Kumite gloves
+Hand wraps
+Taekwondo kick
+Ap chagi
+Yop chagi
+Dollyo chagi
+Dwit chagi
+Naeryo chagi
+Bandal chagi
+Bituro chagi
+Mireo chagi
+Twio chagi
+Jumeok
+Jireugi
+Makgi
+Arae makgi
+Momtong makgi
+Eolgul makgi
+Sonnal
+Kyorugi
+Gyeorugi
+Pumsae
+Taegeuk
+Taegeuk il jang
+Taegeuk sam jang
+Koryo
+Keumgang
+Taebaek
+Pyongwon
+Sipjin
+Jitae
+Cheonkwon
+Hansu
+Ilyeo
+Chon-Ji
+Dan-Gun
+Do-San
+Won-Hyo
+Yul-Gok
+Joong-Gun
+Toi-Gye
+Hwa-Rang
+Choong-Moo
+Charyeot
+Kyungye
+Kyeong rye
+Junbi
+Sijak
+Geuman
+Kalyeo
+Kyesok
+Hana
+Dul
+Set
+Net
+Dasut
+Yosut
+Ilgop
+Yodul
+Ahop
+Yeol
+Kihap
+Kyosa
+Sabeom
+Kwanjang
+Dobok belt
+Ti
+Kukkiwon
+World Taekwondo
+ITF
+WTF taekwondo
+Hapkido
+Tang Soo Do
+Soo Bahk Do
+Kuk Sool Won
+Taekkyeon
+Hwa Rang Do
+Ssireum
+Gumdo
+Haidong gumdo
+Kumdo
+Sanda
+Sanshou
+Wushu
+Wing Chun
+Ving Tsun
+Jeet Kune Do
+Hung Gar
+Choy Li Fut
+Baguazhang
+Xingyiquan
+Bajiquan
+Tongbeiquan
+Praying mantis kung fu
+Eagle claw
+Monkey kung fu
+Drunken boxing
+Drunken fist
+Snake fist
+Tiger claw
+Crane style
+Five elements
+Qi
+Chi
+Qigong
+Chi kung
+Neigong
+Dantian
+Shifu
+Sigung
+Sihing
+Simo
+Sije
+Kwoon floor
+Chi sao
+Sticky hands
+Pak sao
+Lap sao
+Tan sao
+Fook sao
+Chain punch
+Siu Nim Tao
+Chum Kiu
+Biu Jee
+Mook jong
+Butterfly swords
+Jian
+Dao
+Guan dao
+Qiang
+Gun staff
+Three section staff
+Rope dart
+Meteor hammer
+Tiger hook swords
+Push hands
+Tui shou
+Yang style
+Chen style
+Wu style
+Silk reeling
+Single whip
+Grasp the bird's tail
+Cloud hands
+Wave hands like clouds
+Golden rooster stands on one leg
+Brush knee
+White crane spreads its wings
+Snake creeps down
+Repulse monkey
+Horse riding stance
+Bow stance
+Empty stance
+Crane stance
+Twist stance
+Shaolin temple
+Shaolin kung fu
+Wudang
+Emei
+Lion dance
+Dragon dance
+Muay Thai kick
+Teep
+Wai kru
+Ram muay
+Mongkol
+Prajioud
+Khru
+Kru
+Nak muay
+Sok
+Khao
+Clinch knee
+Superman punch
+Spinning back fist
+Spinning back elbow
+Switch kick
+Question mark kick
+Flying knee
+Head kick
+Body kick
+Low kick
+Calf kick
+Leg kick
+Oblique kick
+Push kick
+Teep kick
+Lethwei
+Pradal serey
+Bokator
+Silat
+Pencak silat
+Kali
+Eskrima
+Escrima
+Arnis
+Balisong
+Sinawali
+Kuntaw
+Tomoi
+Krabi krabong
+Savate
+Canne de combat
+Sambo
+Combat sambo
+Systema
+Bartitsu
+Pankration
+Glima
+Lucha libre
+Catch wrestling
+Greco-Roman wrestling
+Freestyle wrestling
+Folkstyle wrestling
+Boxing
+Kalaripayattu
+Gatka
+Silambam
+Vajra mushti
+Mallakhamba
+Kushti
+Pehlwani
+Kurash
+Shuai jiao
+Yağlı güreş
+Oil wrestling
+Bokh
+Laamb
+Dambe
+Nguni stick fighting
+Zulu stick fighting
+Jogo do pau
+Vale tudo
+Luta livre
+Brazilian jiu jitsu
+BJJ
+Gracie jiu jitsu
+Jujitsu
+Jujutsu
+Daito ryu
+Hakko ryu
+Shorinji
+Taijutsu
+Kosho ryu
+Yoseikan
+Bando
+Defendo
+Hojojutsu
+Tessenjutsu
+Sojutsu
+Bojutsu
+Jojutsu
+Shurikenjutsu
+Kusarigamajutsu
+Tantojutsu
+Sumai
+Guillotine choke
+Triangle choke
+Arm triangle
+D'Arce choke
+Anaconda choke
+Ezekiel choke
+Bow and arrow choke
+Cross collar choke
+Kimura
+Americana
+Omoplata
+Heel hook
+Kneebar
+Toe hold
+Ankle lock
+Straight armbar
+Side control
+Full mount
+Back mount
+Back control
+Closed guard
+Open guard
+Half guard
+Butterfly guard
+Spider guard
+De la Riva guard
+X guard
+Rubber guard
+Lasso guard
+Worm guard
+Knee on belly
+North south
+Turtle position
+Scramble
+Sweep
+Scissor sweep
+Hip bump sweep
+Flower sweep
+Pendulum sweep
+Guard pass
+Passing the guard
+Shrimping
+Hip escape
+Bridge and roll
+Upa
+Takedown defense
+Sprawl
+Single leg takedown
+Double leg takedown
+Ankle pick
+Fireman's carry
+Suplex
+Lariat
+Duck under
+Arm drag
+Snap down
+Underhook
+Overhook
+Collar tie
+Thai clinch
+Plum clinch
+Ground and pound
+Knockout
+Technical knockout
+TKO
+KO
+Split decision
+Unanimous decision
+Submission win
+Weigh in
+Weight class
+Octagon
+Cage
+Ring
+Corner
+Cornerman
+Cutman
+Round
+Bell
+Southpaw
+Orthodox stance
+Switch stance
+Bob and weave
+Slip
+Feint
+Head movement
+Footwork drills
+Shadow boxing
+Heavy bag
+Speed bag
+Double end bag
+Mitts
+Thai pads
+Bag gloves
+Sparring gloves
+MMA gloves
+Groin guard
+Rash guard
+Spats
+Gi pants
+Kimono
+No gi
+Belt promotion
+Stripe test
+Grading
+Black sash
+Red sash
+Sash
+Bo
+Hanbo staff
+Kettlebell
+Conditioning
+Iron palm
+Iron shirt
+Iron body
+Bone conditioning
+Breaking boards
+Breaking bricks
+Tameshiwari
+Tameshigiri
+Hyakunin kumite
+Dojo storm
+Dim mak
+Pressure points
+Kyusho
+Kyusho jitsu
+Death touch
+Flying kick
+Butterfly kick
+540 kick
+Cartwheel kick
+Scorpion kick
+Bicycle kick
+Inside crescent kick
+Outside crescent kick
+Heel kick
+Spinning hook kick
+Jumping spinning back kick
+Twist kick
+Stomp kick
+Snap kick
+Thrust kick
+Hook punch
+Overhand punch
+Lead hook
+Rear hook
+Body shot
+Liver shot
+Haymaker
+Rabbit punch
+Shovel hook
+Elbow
+Knee
+Headbutt
+Palm heel
+Eagle claw strike
+Tiger paw
+Leopard fist
+Phoenix eye fist
+Dragon fist
+Crane beak
+Ox jaw
+Monkey grab
+Throat strike
+Eye gouge
+Groin kick
+Low block high block
+Rising block
+Falling block
+X block
+Cross block
+Knife hand block
+Wedge block
+Scooping block
+Palm block
+Circular block
+Sweeping block
+Hooking block
+Pressing block
+Mountain block
+Ox jaw block
+Chamber
+Retraction
+Hip rotation
+Pivot
+Snap
+Thrust
+Kiai yell
+Spirit yell
+Tenacity
+Indomitable spirit
+Perseverance
+Integrity
+Courtesy
+Self-discipline
+Humility
+Loyalty
+Benevolence
+Rectitude
+Etiquette
+Belt knot
+Tying the belt
+Bowing in
+Bowing out
+Lineup
+Meditation before class
+Kneeling bow
+Standing bow
+Fist salute
+Palm and fist salute
+Kung fu salute
+Wai
+Chi energy
+Inner strength
+Wuxia
+Kung fu movie
+Martial arts movie
+Enter the Dragon
+Crouching Tiger
+Ip Man movie
+Shang-Chi
+Kung Fury
+Karate Chop
+Mr Han
+Shifu the panda master
+Master Oogway
+Tigress
+Po
+Dragon Warrior
+Splinter
+Leonardo
+Shredder
+Dragon Ball
+Goku
+Kamehameha
+Street Fighter
+Hadouken
+Shoryuken
+Mortal Kombat
+Tekken
+Fatality
+Finish him
+Bruce Lee's water quote
+Be water
+Tony Jaa
+Donnie Yen
+Steven Seagal
+Jean-Claude Van Damme
+Michelle Yeoh
+Jason Statham
+Scott Adkins
+Iko Uwais
+Sammo Hung
+Gordon Liu
+Ronda Rousey
+Conor McGregor
+Georges St-Pierre
+Anderson Silva
+Khabib Nurmagomedov
+Jon Jones
+Israel Adesanya
+UFC
+Bellator
+ONE Championship
+Pride FC
+K-1
+Glory kickboxing
+Olympic judo
+Olympic karate
+Olympic taekwondo
+WKF
+Kata competition
+Team kata
+Forms competition
+Weapons forms
+Point sparring
+Continuous sparring
+Light contact
+Full contact
+Semi contact
+Knockdown karate
+Bare knuckle

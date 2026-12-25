@@ -16,7 +16,7 @@
   'use strict';
   const MO = window.MO;
   const V4 = () => new THREE.Vector4(1e6, 1e6, 1e6, 1e6);
-  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
+  MO.shared = { uWet: { value: 1 }, uTime: { value: 0 }, uLite: { value: 0 }, uFar: { value: 0 }, uFig: { value: new THREE.Vector3(0.09, 0.12, 0.19) },      // uFig: the light that picks figures out (set by the mood: see sky.js)
     /* the weathering layer (patchStd), all set from the mood by sky.js: uWet rain wetness, uDust dry dust, uSnow snow cover,
        uGrime grime and runs, uFade sun fading, uSpecK how much sky the world reflects (1: as three works it out), uDustC
        and uSnowC their colours, uRoomAmb how much light reaches a dark room behind a window */
@@ -319,7 +319,7 @@ void main(){
   let quad, qscene, qcam; const baked = {};
   function bake(name) {
     if (baked[name]) return baked[name];
-    const F = FAM[name], R = MO.R.renderer, size = MO.R.Q.tex >= 1024 && F.tile >= 1.5 ? 1024 : (F.tile < 0.6 ? 256 : 512);
+    const F = FAM[name], R = MO.R.renderer, size = MO.R.Q.tex >= 1024 && (F.px || F.tile >= 1.5) ? F.px || 1024 : (F.tile < 0.6 ? 256 : 512);      // (px: a small tile that is looked at from close by, the guns')
     if (!quad) { qscene = new THREE.Scene(); qcam = new THREE.Camera(); quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false; qscene.add(quad); }
     const mat = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fragFor(F.src), depthTest: false, depthWrite: false,
       uniforms: { uMode: { value: 0 }, uPx: { value: 1 / size }, uBump: { value: F.bump * size / 512 * 3.0 / Math.max(0.5, F.tile) * 0.5 }, tH: { value: null } } });
@@ -340,8 +340,8 @@ void main(){
   // ---- the lines added to MeshStandardMaterial
   const FPARS = `
 varying vec3 vWP; varying float vFig; varying vec3 vOP; varying float vGun; varying float vDry; uniform vec3 uFig; uniform float uWet; uniform float uWetK; uniform float uMacro;
-uniform float uDust, uSnow, uGrime, uFade, uSpecK, uDustK, uSnowK, uGrimeK, uSpecM; uniform vec3 uDustC, uSnowC; uniform vec4 uScorch[8]; uniform int uScN;
-uniform sampler2D tWear; uniform float uWallT;
+uniform float uDust, uSnow, uGrime, uFade, uSpecK, uDustK, uSnowK, uGrimeK, uSpecM, uShine; uniform vec3 uDustC, uSnowC; uniform vec4 uScorch[8]; uniform int uScN;
+uniform sampler2D tWear; uniform float uWallT, uLite;
 float h3(vec3 p){ p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
 float vn3(vec3 x){ vec3 i = floor(x), f = fract(x); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(mix(h3(i), h3(i + vec3(1, 0, 0)), f.x), mix(h3(i + vec3(0, 1, 0)), h3(i + vec3(1, 1, 0)), f.x), f.y),
@@ -376,6 +376,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      uScorch (taller above than below, the edge feathered); dust on what faces up and kicked up along the foot of walls,
      never on wet ground (rain turns it to mud); snow on what faces up and banked against the foot of walls, none under a
      roof or near a fire; then the rain. Dust and soot kill the shine and flatten the relief; snow flattens it too. */
+  const PLASTER = 'mix(mix(vec3(1.0, 0.92, 0.78), vec3(0.93, 0.8, 0.64), fract(sd * 1.31)), mix(vec3(0.78, 0.8, 0.78), vec3(1.0, 0.82, 0.74), fract(sd * 2.71)), step(0.55, fract(sd * 0.73)))', STONE = 'mix(vec3(1.0, 0.95, 0.86), vec3(0.86, 0.9, 0.95), fract(sd * 1.73)) * (0.85 + 0.25 * fract(sd * 3.31))';      // each building's own wash of colour, and its own shade of stone
   const WEATHER = `
   { vec3 wN = inverseTransformDirection(normal, viewMatrix), gN = inverseTransformDirection(nonPerturbedNormal, viewMatrix);
     float wk = (1.0 - vGun) * (1.0 - vFig), up = smoothstep(-0.1, 0.75, wN.y), streak = vn3(vec3(vWP.x * 3.0, vWP.y * 0.35, vWP.z * 3.0));
@@ -393,11 +394,16 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       // line, mud splashed up the foot, water stains hanging from the eaves and dirt under them, big stains, moss on stone low
       // down and on the north faces, lichen on roofs, and on a burnt one soot in tongues up the walls, heaviest high up.
       // uWallT says what the material is to a building: 1 plaster, 2 stone, 3 wood, 4 concrete, 5 a roof (0: none of it)
+      // uLite (December 2026): the walls' wear left to its colours and an even grime, for the puddles' mirror, where it is too
+      // small and blurred to read, and for a computer that can't keep up (render.js: R.watch)
       if (uWallT > 0.5) { vec4 wr = texture2D(tWear, vWP.xz / 200.0 + 0.5);
-        if (wr.a > 0.002) {
+        if (wr.a > 0.002 && uLite > 0.5) { float sd = wr.a * 61.7;
+          if (uWallT < 1.5) diffuseColor.rgb *= ${PLASTER}; else if (uWallT < 2.5) diffuseColor.rgb *= ${STONE};
+          diffuseColor.rgb *= 1.0 - 0.3 * wr.r; if (uWallT < 4.5) wSoot = max(wSoot, wr.g * 0.6 * side); }
+        else if (wr.a > 0.002) {
           float wear = wr.r, sd = wr.a * 61.7, wtop = wr.b * 25.5, sv = side * step(uWallT, 4.5), dist = length(vViewPosition), y = hh;
           vec2 hz = normalize(gN.xz + vec2(1e-5, 0.0)); float u = dot(vWP.xz, vec2(-hz.y, hz.x));      // (along the wall)
-          if (uWallT < 1.5) { vec3 pt = mix(mix(vec3(1.0, 0.92, 0.78), vec3(0.93, 0.8, 0.64), fract(sd * 1.31)), mix(vec3(0.78, 0.8, 0.78), vec3(1.0, 0.82, 0.74), fract(sd * 2.71)), step(0.55, fract(sd * 0.73)));
+          if (uWallT < 1.5) { vec3 pt = ${PLASTER};
             diffuseColor.rgb *= pt;
             float pl = vn2(vec2(u * 0.55, y * 0.75) + sd * 7.0) * 0.6 + vn2(vec2(u * 2.0, y * 2.5) + sd * 3.0) * 0.28 + vn2(vec2(u * 7.0, y * 7.0)) * 0.12;
             float thr = 0.79 - 0.15 * wear - 0.07 * (1.0 - smoothstep(0.2, 1.5, y)), lost = smoothstep(thr, thr + 0.012, pl) * sv, lip = (smoothstep(thr - 0.03, thr, pl) - lost) * sv;
@@ -406,7 +412,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
             vec3 brick = mix(vec3(0.12, 0.062, 0.045), vec3(0.2, 0.105, 0.07), bid) * (0.7 + 0.45 * vn2(bq * vec2(2.0, 1.0)));
             diffuseColor.rgb = mix(diffuseColor.rgb * (1.0 - 0.45 * lip), mix(vec3(0.1, 0.092, 0.08), brick, mort), lost);
             wH -= lost * (0.012 + 0.006 * (1.0 - mort)); roughnessFactor = mix(roughnessFactor, 0.95, lost); }
-          else if (uWallT < 2.5) diffuseColor.rgb *= mix(vec3(1.0, 0.95, 0.86), vec3(0.86, 0.9, 0.95), fract(sd * 1.73)) * (0.85 + 0.25 * fract(sd * 3.31));      // (stone: warmer or greyer, lighter or darker)
+          else if (uWallT < 2.5) diffuseColor.rgb *= ${STONE};      // (stone: warmer or greyer, lighter or darker)
           if (dist < 30.0) { float cl = smoothstep(0.48, 0.7, vn2(vec2(u * 0.42, y * 0.6) + sd * 11.0)) * smoothstep(0.2, 0.7, y) * (1.0 - smoothstep(2.6, 4.2, y));
             vec2 cp = vec2(u, y) / 0.22, ci = floor(cp), cf = fract(cp); float hs = vh2(ci + sd * 3.1);
             if (hs < (0.05 + 0.8 * cl) * wear * 0.75 * sv) { vec2 o = vec2(vh2(ci + 7.3), vh2(ci + 1.9)) * 0.5 + 0.25, dd = (cf - o) * 0.22; float r = length(dd), rad = 0.009 + 0.017 * vh2(ci + 4.4);
@@ -465,14 +471,14 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
   const LB0 = THREE.ShaderChunk.lights_fragment_begin, LB1 = LB0.replace(/(getPointLightInfo\([^;]*\);[\s\S]*?)(RE_Direct\([^;]*\);)/, '$1if ( directLight.visible ) { $2 }');
   const oneRead = (m) => !!m.roughnessMap && m.aoMap === m.roughnessMap && m.metalnessMap === m.roughnessMap && AO1 !== AO0;
   /* o: wet (how much rain wets it), macro (world-space variation), dust, snow, grime (how much of each it takes, 1 unless
-     given), spec (0: keeps all its reflection, as glass does; 1: the mood's uSpecK applies), and the hooks: vpars, vbegin,
+     given), spec (0: keeps all its reflection, as glass does; 1: the mood's uSpecK applies), shine (the share it keeps of the highlight a light makes on it), and the hooks: vpars, vbegin,
      vmain, fpars, fmap (after the colour), fnormal (after the normal and the weathering), femit (the emissive light), fend
      (after the lighting); key names the shader variant; own and card as below */
   MO.patchStd = (m, o) => {
     o = o || {}; const S = MO.shared, k1 = (v) => ({ value: v === undefined ? 1 : v });
     m.userData.u = { uWet: S.uWet, uFig: S.uFig, uFar: S.uFar, uWetK: k1(o.wet), uMacro: { value: o.macro === undefined ? 0.5 : o.macro },
       uDust: S.uDust, uSnow: S.uSnow, uGrime: S.uGrime, uFade: S.uFade, uSpecK: S.uSpecK, uDustC: S.uDustC, uSnowC: S.uSnowC, uScorch: S.uScorch, uScN: S.uScN,
-      uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), tWear: S.tWear, uWallT: { value: o.wall || 0 } };
+      uDryB: S.uDryB, uDryY: S.uDryY, uDryN: S.uDryN, uDustK: k1(o.dust), uSnowK: k1(o.snow), uGrimeK: k1(o.grime), uSpecM: k1(o.spec), uShine: k1(o.shine), tWear: S.tWear, uLite: S.uLite, uWallT: { value: o.wall || 0 } };
     m.onBeforeCompile = (sh) => {
       Object.assign(sh.uniforms, m.userData.u, o.uniforms || {});
       sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\n' + VPARS + (o.vpars || '')).replace('#include <begin_vertex>', '#include <begin_vertex>\n' + (o.vbegin || ''))
@@ -508,7 +514,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       // full amount; wet surfaces keep it all), and much less where dust or soot lies.
       f = f.replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   { float sk = mix(mix(1.0, uSpecK, (1.0 - vGun) * (1.0 - vFig) * uSpecM), 1.0, wWet) * (1.0 - 0.75 * max(wDust, wSoot));
-    reflectedLight.indirectSpecular *= sk; reflectedLight.directSpecular *= mix(1.0, sk, 0.6); }
+    reflectedLight.indirectSpecular *= sk; reflectedLight.directSpecular *= mix(1.0, sk, 0.6) * uShine; }
   if (vFig > 0.5) { float rimF = pow(1.0 - saturate(dot(normal, normalize(vViewPosition))), 3.0); vec3 wNf = inverseTransformDirection(normal, viewMatrix);
     vec3 cloth = mix(vec3(dot(diffuseColor.rgb, vec3(0.333))), diffuseColor.rgb, 0.8) * 3.2;
     reflectedLight.directDiffuse += uFig * cloth * (1.5 * rimF * (0.4 + 0.6 * saturate(wNf.y * 0.6 + 0.5)) + 0.12); }      // (and a little all over, so he is never quite as black as what is behind him)
@@ -532,7 +538,8 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
      a crown or a bush is thousands of leaves at every angle, so it has no one shine (until December 2026 the leaf
      masses caught the moon like wet balloons, and the woods' bushes looked like boulders). So is grass: a hedge's bank
      reflected so much sky that at night it read as a pale grey pipe along the foot of the hedge. dust, snow, grime and
-     spec: how much of the weathering layer it takes (1 unless given; see patchStd) */
+     spec: how much of the weathering layer it takes (1 unless given; see patchStd). shine: leaves keep a fifth of a light's highlight, as the grass
+     does (level.js): with the moon behind a tree every leaf caught it edge on, as wet glass would, and the crown was paler than the sky behind it (until 25 December 2026) */
   const PRE = {
     /* grass takes little dust (December 2026, second pass): the dust kicked up along the foot of walls lay on the sides of
        the hedges' earth banks too, and on a dry night read as a pale smeared band along the foot of every hedge */
@@ -557,9 +564,9 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
     brass: { f: 'steel', c: 0xc09a45, wet: 0.2, r: 0.7, grime: 0.3 }, rubber: { f: 'leather', c: 0x101010, wet: 0.6, r: 1.4 },
     canvas: { f: 'cloth', c: 0x5a573c, wet: 0.5 }, canvas_dark: { f: 'cloth', c: 0x32331f, wet: 0.5 }, silk: { f: 'cloth', c: 0xb9b59c, wet: 0.3, side: 2, grime: 0, dust: 0.3 },
     wool_grey: { f: 'cloth', c: 0x575c4c, wet: 0.35 }, wool_olive: { f: 'cloth', c: 0x4b4a30, wet: 0.35 }, wool_khaki: { f: 'cloth', c: 0x6e6650, wet: 0.35 },
-    burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
-    chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
-    needlecard: { f: 'needlecard', wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
+    burlap: { f: 'burlap', wet: 0.6 }, bark: { f: 'bark', wet: 0.6, grime: 0.6 }, leaves: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 }, hedge: { f: 'leaves', shine: 0.2, wet: 0.2, r: 1.6, env: 0.5, grime: 0, dust: 0.5 },
+    chain: { f: 'chain', wet: 0.3, alpha: true, side: 2, noCast: true, grime: 0.3, dust: 0.3, snow: 0.3 }, leafcard: { f: 'leafcard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, grime: 0, dust: 0.3, snow: 0.8 },
+    needlecard: { f: 'needlecard', shine: 0.2, wet: 0.0, alpha: true, side: 2, noCast: true, r: 1.0, card: true, whole: true, grime: 0, dust: 0.2 },
     leather: { f: 'leather', c: 0x4a3018, wet: 0.5 }, leather_dark: { f: 'leather', c: 0x1c1410, wet: 0.5 }, glove: { f: 'glovehide', c: 0x6b4a28, wet: 0.4 },
     walnut: { f: 'walnut', wet: 0.3 }, skin: { f: 'skin', c: 0xc98c6a, wet: 0.15 }, skin_pale: { f: 'skin', c: 0xd7a084, wet: 0.15 },
     /* December 2026: weathered siding (huts, sheds) with what is left of its paint; corrugated tin; burnt-out vehicles;
@@ -581,7 +588,7 @@ vec3 wBump(vec3 n, float h){ vec3 px = dFdx(-vViewPosition), py = dFdy(-vViewPos
       color: p.c !== undefined ? MO.lin(p.c) : new THREE.Color(1, 1, 1), roughness: p.r || 1, metalness: 1, vertexColors: true, envMapIntensity: p.env === undefined ? 1 : p.env });
     if (p.side) m.side = THREE.DoubleSide;
     if (p.alpha) m.alphaTest = 0.4;
-    MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
+    MO.patchStd(m, { wet: p.wet, alpha: p.alpha, card: p.card, dust: p.dust, snow: p.snow, grime: p.grime, spec: p.spec, shine: p.shine, wall: p.wall, vtint: p.vtint, key: p.card ? 'card' : p.alpha ? 'alpha' : p.vtint ? 'vtint' : 'std' });
     return (mats[name] = m);
   };
   /* special materials other modules make themselves register here so builders can use them by name */

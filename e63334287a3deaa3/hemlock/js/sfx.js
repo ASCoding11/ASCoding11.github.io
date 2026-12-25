@@ -11,7 +11,7 @@
   let ctx = null, master = null, noiseBuf = null, amb = null, held = false;
   const lis = { x: 0, y: 0, z: 0, yaw: 0 };
   S.unlock = function () {
-    if (ctx) { if (ctx.state === 'suspended' && !held) ctx.resume(); return; }
+    if (ctx) { if (ctx.state !== 'running' && ctx.state !== 'closed' && !held) { const p = ctx.resume(); if (p && p.catch) p.catch(() => {}); } return; }      // (an iPhone calls it 'interrupted' after a call)
     try {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;

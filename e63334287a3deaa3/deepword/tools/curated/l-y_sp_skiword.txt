@@ -44,3 +44,558 @@ stem christie
 faceplant
 grooming
 magic carpet
+
+[add]
+Skier
+Snowboarder
+Boarder
+Shredder
+Ripper
+Ski boots
+Snowboard boots
+Ski poles
+Pole straps
+Baskets
+Ski tips
+Tails
+Tip
+Topsheet
+Core
+Metal edges
+Sidewall
+Binding toe piece
+Heel piece
+Toe clip
+Ratchet strap
+Ankle strap
+Toe strap
+Step-in bindings
+Rear entry bindings
+Binding angle
+Duck stance
+Forward lean
+Boot flex
+Liner
+Shell
+Buckles
+Power strap
+Boot fitter
+Footbed
+Ski length
+Board length
+Flex
+Stiff
+Soft flex
+Directional
+True twin
+Volume shift
+Powder board
+Splitboard
+Swallowtail
+Freeride
+Freestyle board
+All-mountain
+Park skis
+Big mountain skis
+Carving skis
+Skiboards|snowblades
+Short skis
+Telemark skis
+Free heel
+Tele turn
+Lunge turn
+Alpine touring|AT
+Randonnee
+Skinning
+Skin track
+Climbing skins
+Uphill skiing
+Kick turn
+Transition
+Ski crampons
+Ice axe
+Ski touring boots
+Walk mode
+Tech bindings
+Hut trip
+Avalanche transceiver
+Avalanche forecast
+Avalanche danger
+Slab
+Wind slab
+Sluff
+Debris
+Rescue
+Snow pit
+Terrain trap
+Couloir
+Spine
+Pillow line
+Cliff drop
+Cliff
+Huck
+Send it
+Sending
+Stomp
+Stomped
+Clean landing
+Land it
+Backseat
+Lean back
+Lean forward
+Knees bent
+Weight shift
+Pole plant
+Pole touch
+Angulation
+Inclination
+Counter
+Upper body
+Edge angle
+Edge to edge
+Short turns
+Long turns
+Linked turns
+Railroad tracks
+Snow snake
+Bunny slope
+Beginner slope
+Learning area
+Ski lesson
+Private lesson
+Group lesson
+Kids camp
+Ski club
+Ski team
+Race team
+Ski racing
+Panels
+Stubbies
+Course setter
+Inspection
+Course inspection
+Run one
+Second run
+Combined time
+Hundredths
+Timing
+Wand
+Start hut
+Start wand
+Finish area
+Bib number
+Race suit
+Speed suit
+GS skis
+Slalom skis
+Shin guards
+Pole guards
+Gate guards
+Clearing the gate
+Cross-blocking
+Straddle
+DNF
+Disqualified
+Podium
+Crystal globe
+Hahnenkamm
+Kitzbuhel
+Streif
+Wengen
+Lauberhorn
+Val d'Isere
+Beaver Creek
+Birds of Prey
+Cortina
+St. Moritz
+Garmisch
+Sochi
+PyeongChang
+Lillehammer
+Holmenkollen
+Ski flying
+Ski jumper
+Hill size
+K-point
+V style
+Telemark landing
+Inrun
+Outrun
+Takeoff table
+Nordic combined
+Cross-country skier
+Classic technique
+Skating technique
+Double poling
+Diagonal stride
+Herringbone
+Sidestep
+Tracks
+Groomed trail
+Nordic center
+Wax room
+Kick wax
+Glide wax
+Klister
+Fish scale
+Waxless skis
+Scraper
+Brush
+Hot wax
+Rub-on wax
+Stone grind
+Base grind
+Core shot
+Delam
+Rock skis
+Sharks
+Stumps
+Exposed rocks
+Thin cover
+Early season
+Opening day
+Closing day
+Pond skim|pond skimming
+Spring break
+Sun cups
+Grooming report
+Snow report
+Fresh snow
+New snow
+Overnight snow
+Dump
+Dumping
+Storm day
+Powder day
+Deep powder
+Face shot
+Blower pow
+Cold smoke
+Hero snow
+Sticky snow
+Mashed potatoes
+Cement|sierra cement
+Death cookies
+Boilerplate
+Ice coast
+Windblown
+Wind buff
+Chowder
+Tracked out
+Leftovers
+Stash
+Secret stash
+Side country
+Hike to terrain
+Bootpack
+Out of bounds
+Closed trail
+Rope line
+Boundary
+Ski area
+Ski hill
+Ski mountain
+Ski town
+Ski village
+Ski in ski out
+Ski valet
+Rental shop
+Rentals
+Demo skis
+Season pass
+Epic Pass
+Ikon Pass
+Day pass
+Lift ticket
+Half-day ticket
+Ski map|trail map
+Trail sign
+Slow zone
+Merge
+Lift operator|liftie
+Lifty
+Chairlift ride
+Safety bar
+Bar down
+Loading zone
+Unloading ramp
+High-speed quad
+Detachable lift
+Six-pack chair
+Double chair
+Triple chair
+Bubble chair
+Tram
+Platter lift|poma
+Surface lift
+Lift tower
+Top of the lift
+Mid-station
+Summit lodge
+Warming hut
+Yurt
+Ski lockers
+Boot room
+Boot dryer
+Boot heaters
+Heated gloves
+Glove liners
+Toe warmers
+Base layer
+Mid layer
+Shell jacket
+Fleece
+Puffy
+Down jacket
+Ski suit
+One-piece
+Snowsuit
+Ski pants
+Powder skirt
+Gaiters
+Helmet cam
+GoPro
+Goggle lens
+Lens swap
+Low light lens
+Mirrored goggles
+Anti-fog
+Goggle strap
+Sunglasses
+Pass holder
+Armband
+Ski strap
+Ski carrier
+Roof box
+Snow tires
+Chains
+Ski bus
+Shuttle
+Ski trip
+Ski week
+Ski holiday
+Ski season
+Ski bunny
+Park rat
+Jibber
+Jib
+Jibbing
+Bonk
+Tap
+Press
+Wall ride
+Tree jib
+Jump line
+Feature
+Rail slide
+Down rail
+Kinked rail
+Flat bar
+C-box
+Rainbow rail
+Pipe wall
+Lip
+Deck
+Knuckle
+Sweet spot
+Coping
+Drop in
+Air to fakie
+Alley-oop
+Frontside
+Backside
+Cab
+Half cab
+Full cab
+Rodeo 540
+Corked 720
+Flatspin
+Underflip
+Tamedog
+Wildcat
+Lincoln loop
+Truck driver
+Japan grab
+Safety grab
+Melon grab
+Tail tap
+Nose bonk
+Shifty
+Poke
+Tweak
+Late
+Handplant
+Invert
+Layout
+Switch landing
+Revert
+Spin to win
+Double backflip
+Quad cork
+Big air jump
+Step-down
+Step-up
+Gap jump
+Hip jump
+Spine jump
+Roller
+Whoops
+Berm
+Banked slalom
+Boardercross
+Skiercross
+Heat
+Elimination round
+Qualifier
+Judges
+Run score
+Amplitude
+Style
+Difficulty
+Execution
+Halfpipe final
+Dew Tour
+Freeride World Tour
+Natural Selection
+Red Bull
+Olympian
+Gold medalist
+Snow sports
+Winter sports
+Alpine skiing
+Freeskiing
+Backcountry skiing
+Mogul skiing
+Para skiing
+Sit-ski
+Adaptive skiing
+Snowblading
+Snowskate
+Splitboarding
+Skiing in the trees
+Glade skiing
+Après
+Après-ski bar
+Fondue
+Raclette
+Gluhwein|mulled wine
+Lodge food
+Ski lodge
+Snowcat skiing
+Snow gun
+Snowmaking
+Man-made snow
+Artificial snow
+Natural snow
+Snowpack
+Freeze-thaw
+Flat light
+White room
+Visibility
+Graupel
+Wind hold
+Lift closed
+Avalanche control
+Explosives
+Ski cut
+Patroller
+Toboggan
+Sled ride down
+First aid
+Blown knee
+Skier's thumb
+Thumb injury
+Wrist injury
+Sprained wrist
+Collarbone
+Tib fib|boot top fracture
+Shin bang
+Sore legs
+Burning thighs
+Quads
+Ski legs
+Last run
+First chair
+Rope drop
+Fresh corduroy
+Lap
+Run of the day
+Top to bottom
+Groomed run
+Double black
+Expert only
+Intermediate
+Advanced
+Expert
+Beginner area
+Easiest way down
+Cat track
+Runout
+Poling
+Skating
+Hike
+Unstrap
+Strap in
+Heel edge
+Toe edge
+Catch an edge
+Edge catch
+Side slipping
+Garland
+Hop turn
+Jump turn
+Pivot
+Slarve
+Smear
+Slash
+Spray
+Snow spray
+Rooster tail
+Arc
+Trench
+Euro carve
+Laid out carve
+Skidded turn
+Carved turn
+Snowplough
+Plough
+Snowplow turn
+Wedge turn
+Stem
+Christie
+Christiania
+Arlberg technique
+Hip angulation
+Ski length chart
+Mountain host
+Ambassador
+Ski bum life
+Snow bum
+Local
+Liftline cutter
+Gaper gap
+Costume day
+Retro day
+Powder hound
+Ski tracks
+Sitzmark
+Yard saled
+Eat snow
+Hot dogging|hotdogger
+Bunny hop
+Pinnacle
+Mountain top
+Treeline
+Alpine bowl
+Summit ridge
+Glacier
+Glacier skiing
+Crevasse
+Volcano skiing
+Spring corn
+Corn harvest
+Ski the bowl
+Big mountain
+Steep skiing
+Extreme skiing
+Ski base area

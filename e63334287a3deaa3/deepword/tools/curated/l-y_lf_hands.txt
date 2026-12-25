@@ -49,3 +49,822 @@ Make shadow puppets
 Juggle
 Knead dough
 Play patty-cake
+
+[add]
+# Third pass: more things people do with their hands.
+Grab|grasp|grip
+Hold
+Hold a pen
+Hold a cup
+Hold a baby
+Hold an umbrella
+Hold the door
+Hold on
+Hang on|hang from a bar
+Let go
+Drop
+Hand something over|hand over|pass
+Pass the salt
+Give|give a gift
+Receive|take
+Reach|reach for something
+Feel|feel around in the dark
+Stroke|stroke a cat
+Pat|pat someone on the back|pat on the back
+Rub|rub your hands together
+Warm your hands
+Blow on your hands
+Wring your hands
+Fidget
+Twiddle your thumbs
+Tap your fingers
+Snap your fingers
+Click your fingers
+Crack your fingers
+Stretch your fingers
+Wiggle your fingers
+Shake your fist
+Point a finger
+Beckon|come here gesture|wave someone over
+Wave goodbye
+Wave hello
+Wave a flag
+Shoo|shoo a fly
+Swat a fly|swat|swat a mosquito
+Clap along
+Applaud|give a round of applause
+Slow clap
+Snap along
+Do the wave
+Make a hand signal|hand signal|hand signals
+Use turn signals with your arm|bike hand signals
+Direct traffic
+Do a thumbs down|thumbs down
+Do the OK sign|ok sign
+Make bunny ears
+Do the vulcan salute|vulcan salute
+Do the shaka|shaka|hang loose
+Make rock on horns|rock on|devil horns
+Make a finger gun
+Give a high ten|high ten
+Do a secret handshake|secret handshake
+Do a handshake
+Dap|dap someone up
+Hold up a sign
+Hold up fingers
+Do finger counting
+Shield your eyes
+Cover your ears
+Cup your hands
+Cup your ear
+Rest your chin on your hand
+Lean on your hand
+Prop up your head
+Shush|put a finger to your lips
+Pinch your nose
+Hold your nose
+Rub your temples
+Scratch your head
+Scratch an itch
+Scratch your back|back scratch
+Rub your belly|rub your tummy
+Pat your head and rub your tummy
+Comb your hair
+Run your fingers through your hair
+Twirl your hair
+Tuck your hair behind your ear
+Tie your hair up|put your hair in a ponytail|ponytail
+Put in hair clips
+Do someone's hair|style hair
+Cut hair|give a haircut
+Curl hair|curl your hair
+Straighten hair|flat iron
+Dye hair|color hair
+Put on a hat
+Take off a hat
+Put on a coat
+Put on shoes
+Take off shoes
+Lace shoes|lace up|lace your shoes
+Tie a bow
+Tie a tie|tie a necktie
+Tie a scarf
+Buckle a belt|buckle
+Buckle your seatbelt|buckle up|put on your seatbelt
+Fasten
+Snap buttons
+Velcro
+Roll up your sleeves
+Fold your arms|cross your arms
+Put your hands on your hips
+Put your hands in your pockets
+Hold up your hands|hands up
+Surrender
+Fold your hands
+Clasp your hands
+Steeple your fingers
+Put on lotion
+Put on sunscreen
+Apply makeup
+Put on lipstick
+Put on mascara
+Do eyeliner
+Paint nails|manicure|give a manicure
+File your nails
+Clip your nails|cut your nails
+Put on contacts|put in contact lenses
+Put on glasses
+Clean glasses
+Put on earrings
+Put on a ring
+Put on jewelry
+Put on a watch
+Wind a watch
+Brush teeth
+Wash your face
+Wash your hands
+Dry your hands
+Wash dishes|do the dishes
+Dry dishes
+Load the dishwasher
+Hand wash clothes|hand wash
+Scrub the floor
+Wipe the table
+Polish|polish shoes|polish silver
+Shine
+Dust the shelves
+Fold clothes
+Hang up clothes
+Make a bed
+Fluff a pillow
+Change sheets
+Change a diaper
+Change a light bulb
+Change batteries
+Plug something in|plug in
+Unplug
+Wind up a toy
+Turn a knob|turn a doorknob
+Open a door
+Close a door
+Slam a door
+Lock a door
+Open a window
+Open a drawer
+Close a drawer
+Open a bottle
+Unscrew a lid
+Screw on a lid
+Pop a can|open a can
+Use a can opener
+Open a bag of chips
+Tear open a package|open a package|unbox
+Unwrap a present|unwrap
+Wrap a gift
+Tie a ribbon
+Curl ribbon
+Write a card
+Address an envelope
+Seal an envelope
+Lick a stamp|put on a stamp
+Mail a letter
+Fill out a form
+Take notes
+Write notes
+Doodle
+Sketch
+Trace
+Shade
+Color in
+Paint a picture
+Paint a wall|paint a room
+Spray paint
+Graffiti
+Draw a picture
+Draw a map
+Draw with chalk|sidewalk chalk
+Write on a chalkboard
+Write on a whiteboard
+Erase the board
+Type on a keyboard
+Text message|send a text
+Write an email
+Play the keyboard
+Play the harp
+Play the ukulele
+Play the banjo
+Play bass|play bass guitar
+Play the cello
+Play the viola
+Play the saxophone
+Play the clarinet
+Play the trombone
+Play the tuba
+Play the French horn
+Play the oboe
+Play the bassoon
+Play the harmonica
+Play the accordion
+Play the xylophone
+Play the tambourine
+Shake maracas|maracas
+Play the triangle
+Play bongos|bongos
+Play the recorder
+Play the bagpipes
+Play the sitar
+Play the mandolin
+Play the bells|ring handbells
+Play the organ
+DJ|scratch records
+Pluck strings
+Tune a guitar
+Fingerpick
+Use a pick
+Hold drumsticks
+Clap a rhythm
+Beatbox with your hands
+Sign ASL|asl|american sign language
+Fingerspell
+Read lips
+Shadow puppets
+Play with puppets
+Use a hand puppet|hand puppet
+Use a sock puppet|sock puppet
+Make a paper airplane|paper airplane|fold a paper airplane
+Make a paper boat
+Make a fortune teller|cootie catcher
+Make a friendship bracelet|friendship bracelet
+Make a lanyard|boondoggle
+Finger knit
+Loom knit|rainbow loom
+Hook a rug|latch hook
+Quilt|quilting
+Needlepoint
+Cross-stitch
+Macrame
+Tat lace|tatting
+Spin yarn|spin wool
+Felt|needle felt
+Make candles
+Make soap
+Make jewelry
+String beads
+Collage
+Scrapbook|scrapbooking
+Decoupage
+Make a card
+Stamp|rubber stamp
+Paint pottery
+Throw pottery|throw a pot|use a pottery wheel
+Model clay|play with clay|play with play doh|play doh
+Mold|mold clay
+Shape
+Sculpt ice
+Carve a pumpkin
+Paint eggs|dye eggs|decorate eggs
+Decorate a cake
+Frost cookies|ice a cake|frost a cake
+Pipe frosting
+Roll out dough
+Shape bread
+Braid bread|braid challah
+Make dumplings|fold dumplings
+Make pasta|make fresh pasta
+Make pizza|toss pizza dough|stretch pizza dough
+Make sushi|roll sushi
+Roll a burrito|wrap a burrito
+Make tortillas
+Make meatballs
+Shape burgers|form patties
+Make cookies
+Make a pie
+Crimp pie crust
+Grate cheese|grate
+Slice|slice bread
+Dice
+Mince
+Julienne
+Mash potatoes|mash
+Squeeze a lemon
+Zest a lemon
+Shell peas
+Shuck corn
+Shuck oysters
+Crack nuts|crack walnuts
+Peel potatoes
+Peel a banana
+Peel garlic
+Pit cherries
+Debone a fish
+Fillet a fish
+Gut a fish
+Bait a hook
+Cast a fishing line|cast
+Reel in a fish|reel in
+Tie a fishing knot|tie a fly
+Net a fish
+Clean a fish
+Grill|flip burgers|flip pancakes
+Flip
+Toss a salad
+Season food|sprinkle salt|salt
+Butter toast|spread butter|spread
+Spread peanut butter
+Dip
+Dunk a cookie
+Eat with your hands|finger food
+Eat a burger
+Eat pizza
+Eat ribs
+Lick your fingers
+Hold a sandwich
+Pour a drink
+Pour milk
+Pour cereal
+Make coffee
+Make tea
+Serve food
+Carry a tray
+Set the table
+Clear the table
+Wipe your mouth
+Raise a glass|toast|make a toast
+Clink glasses
+Hand out papers
+Deal cards out
+Cut the cards
+Play solitaire
+Play poker
+Play Uno|uno
+Play jacks|jacks
+Play cat's cradle|cats cradle|string games
+Play hot hands|hot hands|red hands
+Play clapping games|clapping game|miss mary mack
+Play thumb war|thumb war
+Play pat-a-cake|pat a cake|patty cake
+Play itsy bitsy spider
+Play mercy
+Play slapjack|slapjack
+Play Jenga|jenga
+Play Operation|operation game
+Play pick-up sticks|pick up sticks
+Play dominoes|dominoes
+Play checkers|checkers
+Play mahjong|mahjong
+Play Connect Four
+Play foosball|foosball
+Play air hockey|air hockey
+Play pinball|pinball
+Play pool|pool|billiards|shoot pool
+Play cornhole|cornhole
+Play horseshoes|horseshoes
+Play bocce|bocce
+Play beer pong|cup pong
+Play handball
+Play volleyball
+Play water polo
+Play dodgeball|dodgeball
+Play kickball
+Play softball
+Play cricket
+Play hockey
+Play lacrosse
+Play badminton
+Play pickleball|pickleball
+Play racquetball|racquetball
+Play squash
+Play netball|netball
+Play rugby
+Play frisbee|throw a frisbee|frisbee
+Play hacky sack
+Play tetherball|tetherball
+Play four square|four square
+Play hopscotch|throw a stone for hopscotch
+Play jacks and ball
+Play the claw machine|claw machine
+Play an arcade game
+Use a controller|use a game controller|hold a controller
+Use a joystick|joystick
+Use a touchscreen|touch screen
+Pinch to zoom
+Draw on a tablet
+Use a stylus
+Write in cursive|cursive
+Print letters
+Fingerprint|take fingerprints|press your thumb
+Thumbprint art|handprint art|handprints|make a handprint
+Make a turkey handprint|hand turkey
+Trace your hand
+Hand stamp
+Wash your car|wash a car
+Change a tire
+Check the oil
+Pump gas|fill up the gas
+Shift gears|change gears
+Honk the horn|honk
+Turn the wheel
+Pedal a bike|brake a bike
+Ring a bike bell
+Pump up a tire|pump up a ball
+Inflate a balloon
+Blow up balloons
+Throw a ball
+Catch a ball
+Shoot a basketball|shoot hoops
+Dribble a ball|dribble
+Pass a ball
+Spike a volleyball|spike
+Bump a volleyball|bump
+Set a volleyball|set
+Serve
+Swing a racket
+Swing a golf club
+Putt
+Hold a bat
+Pitch|pitch a ball
+Bat
+Throw a curveball
+Throw a dart
+Shoot an arrow|archery|draw a bow
+Shoot a slingshot|slingshot
+Throw a boomerang
+Throw a spear|javelin
+Throw a discus|discus
+Put the shot|shot put
+Lift a dumbbell|curl dumbbells|bicep curls
+Bench press
+Deadlift
+Do a cartwheel
+Do a handspring
+Do a handstand walk|walk on your hands
+Do a pull up
+Do a chin up
+Do a plank
+Do a burpee|burpees
+Do a bear crawl
+Crawl|crawl on hands and knees
+Climb a rope|rope climb
+Climb a tree
+Climb a ladder
+Climb a rock wall|bouldering
+Swing on monkey bars
+Swing on a swing
+Paddle a canoe
+Paddle a kayak
+Steer a boat
+Sail|sail a boat
+Raise a sail
+Hoist a flag|raise a flag
+Pull a wagon
+Push a stroller|push a cart|push a shopping cart
+Push a wheelbarrow|wheelbarrow
+Push a swing
+Push a lawn mower
+Shovel snow|shovel
+Chop wood|split wood
+Stack wood
+Build a fire|light a fire|start a fire
+Strike a match|light a match
+Light a candle
+Flick a lighter
+Roast marshmallows
+Pitch a tent|set up a tent
+Tie a rope
+Coil a rope
+Throw a rope|lasso|rope a calf
+Saddle a horse
+Brush a horse
+Pet a horse
+Feed a horse
+Milk a goat
+Collect eggs
+Shear sheep
+Plow
+Harvest|harvest crops
+Pick apples
+Pick berries
+Pick strawberries
+Shell beans
+Prune|prune a tree|prune roses
+Trim a hedge|trim
+Water plants|water flowers
+Repot a plant|pot a plant
+Arrange flowers|flower arranging
+Make a bouquet
+Make a flower crown|daisy chain
+Weave a basket|basket weaving
+Build a birdhouse
+Build a model|model building|build a model car
+Build a model plane
+Build a ship in a bottle
+Paint a model|paint miniatures
+Solve a Rubik's cube|rubiks cube|cube
+Do a jigsaw
+Do a crossword
+Do a word search
+Play with a slinky|slinky
+Play with slime|slime|make slime
+Play with kinetic sand|kinetic sand
+Play with a stress ball|stress ball
+Squeeze a stress ball
+Spin a top|spin a dreidel|top
+Play with a fidget toy|fidget toy|pop it
+Shuffle a deck
+Flip a pancake
+Flip a bottle|bottle flip
+Spin a basketball on your finger
+Spin a pen|pen spinning
+Twirl a pen
+Click a pen
+Roll a coin across your knuckles|coin roll
+Make a coin disappear
+Pull a rabbit out of a hat
+Do sleight of hand|sleight of hand
+Hide something
+Find something
+Search
+Dig for treasure
+Build a sandcastle with a bucket
+Make mud pies|mud pies
+Splash water
+Catch a firefly|catch fireflies
+Catch a butterfly
+Catch a fish with your hands|noodling
+Hold a frog
+Hold a snake
+Hold a hamster
+Pet a cat
+Scratch a dog behind the ears
+Throw a stick for the dog|play fetch|fetch
+Brush a dog
+Bathe a dog
+Clip a leash|put on a leash
+Clean a fish tank
+Feed the fish
+Clean a cage
+Give a massage|back massage|massage shoulders
+Give a hand massage
+Rub someone's back|back rub
+Rub someone's feet|foot rub
+Hold someone's hand
+Comfort someone
+Wipe away tears
+Pat a baby|burp a baby
+Rock a baby
+Hold a newborn
+Bathe a baby
+Swaddle a baby
+Dress a baby
+Spoon feed|spoon-feed
+Bottle feed
+Cradle
+Carry a child
+Pick someone up
+Lift someone up
+Help someone stand
+Catch someone|catch someone falling
+Push someone|shove
+Elbow
+Grab someone's arm
+Hit
+Smack
+Chop
+Block a punch
+Defend yourself|self defense
+Throw a punch
+Jab
+Uppercut
+Hook punch
+Do martial arts|martial arts
+Do judo|judo
+Do kung fu|kung fu
+Do tai chi|tai chi
+Do taekwondo
+Fence|fencing
+Arm wrestle someone
+Shake someone awake
+Tap someone on the shoulder
+Poke someone
+Flick
+Flick someone's ear
+Flick a light switch
+Pull someone's hair
+Pinch someone
+Tickle someone
+Thumb through a book|flip through a book|page through
+Bookmark a page|dog ear a page
+Hold a newspaper
+Fold a newspaper
+Fold a map
+Read a map
+Use a compass
+Hold a flashlight
+Shine a flashlight
+Turn a crank|crank
+Turn a handle
+Pull a lever|lever
+Push a button on an elevator|push the elevator button
+Ring a doorbell
+Use a vending machine
+Insert a coin
+Swipe a card|swipe a credit card
+Tap to pay
+Count change|count coins
+Hand out candy
+Trick or treat
+Carry groceries
+Unload groceries
+Bag groceries
+Stock shelves
+Scan items|scan
+Make change
+Sort mail
+Sort laundry
+Sort things|organize
+File papers
+Shuffle papers
+Staple papers
+Hole punch|use a hole punch
+Paper clip
+Laminate
+Shred paper
+Photocopy|make copies
+Print
+Load paper
+Use a calculator
+Use an abacus|abacus
+Use a ruler
+Use a protractor
+Use a compass to draw circles
+Draw a line
+Cut out shapes
+Cut a cake
+Cut a ribbon
+Cut coupons|clip coupons
+Cut grass
+Cut fabric
+Pin fabric|pin a hem
+Hem pants|hem
+Thread a needle
+Sew a button|sew on a button
+Darn socks|darn
+Patch jeans|patch
+Knot thread
+Use a sewing machine
+Measure fabric
+Use a tape measure
+Level a picture|use a level
+Drill|drill a hole|use a drill
+Sand|sand wood|sandpaper
+Stain wood
+Varnish
+Pry|pry open
+Use a wrench|wrench
+Use pliers|pliers
+Tighten a bolt|tighten
+Loosen a screw|loosen
+Unscrew
+Assemble furniture|build furniture|ikea furniture
+Install shelves
+Lay bricks|bricklaying
+Plaster|spread plaster
+Caulk
+Grout
+Tile
+Wallpaper|hang wallpaper
+Roll paint|paint roller
+Use a paintbrush
+Mix paint
+Fix a leak|plumbing
+Plunge a toilet|plunge
+Wire a plug|wire
+Solder|soldering
+Build a robot
+Build a computer
+Program
+Use a soldering iron
+Hold a phone
+Answer the phone
+Hang up the phone
+Take a selfie|selfie
+Film a video|record a video
+Hold a camera
+Focus a camera
+Hold a microphone|hold the mic
+Drop the mic|mic drop
+Turn the volume up
+Tune a radio
+Change a record|play a record
+Put on headphones
+Use a remote control
+Use a fan
+Fan yourself
+Write a check
+Sign a contract
+Sign a cast
+Hold a sign
+Hold a candle
+Carry a torch
+Pass the torch
+Pass the baton|relay baton|baton pass
+Hand in homework|hand in
+Raise a hand to ask a question
+Vote by show of hands|show of hands
+Bid at an auction
+Shake on it
+Take an oath|swear an oath
+Bless|give a blessing
+Lay on hands|laying on of hands
+Make the sign of the cross|sign of the cross|cross yourself
+Hold prayer beads|rosary|count prayer beads
+Light incense
+Ring a gong
+Strike a bell
+Do mudras|mudra
+Namaste|namaste hands
+Bow with your hands together
+Do hand yoga
+Do hand exercises
+Squeeze a grip strengthener
+Use crutches|crutches
+Use a cane|walk with a cane
+Use a walker
+Push a wheelchair|wheel a wheelchair
+Give first aid|first aid
+Apply pressure
+Put on a bandage|put on a band aid|band aid
+Wrap a bandage
+Splint
+Stitch a wound|stitches|give stitches
+Take blood|draw blood
+Check temperature|take a temperature
+Feel a forehead
+Listen with a stethoscope|use a stethoscope
+Deliver a baby
+Perform surgery
+Brush a horse's mane
+Shake hands with a friend
+Hold a leash
+Steer a sled
+Make snow angels
+Pack snow
+Throw snowballs
+Build an igloo
+Make a gingerbread house
+Build a fort
+Build a house of cards|house of cards
+Stack blocks|stack cups|cup stacking
+Stack
+Knock over
+Line up dominoes|domino toppling
+Topple dominoes
+Juggle balls
+Spin plates|plate spinning
+Twirl
+Twirl a lasso
+Spin a hula hoop on your arm
+Play with a yo-yo
+Walk the dog with a yo-yo
+Shoot marbles
+Flip cards|flip pogs|pogs
+Trade cards|trade pokemon cards
+Open a pack of cards
+Build a puzzle
+Color a coloring book
+Paint by numbers|paint-by-numbers
+Diamond painting
+Make a mosaic|mosaic
+Stain glass|stained glass
+Blow glass|glassblowing
+Forge|blacksmith|hammer metal
+Engrave|engraving
+Etch|etching
+Print with a press|printmaking
+Make a woodcut
+Carve soap
+Carve a totem pole
+Carve wood|wood carving
+Make a bow and arrow
+Tan leather|leatherwork|leather working
+Make shoes|cobble
+Make a hat|knit a hat
+Knit a scarf
+Crochet a blanket
+Make a quilt
+Upholster
+Reupholster
+Bookbinding|bind a book
+Make paper|papermaking
+Make papier-mache|papier mache|paper mache
+Make a pinata
+Hit a pinata
+Make a kite
+Make a wreath
+Decorate a tree|decorate the christmas tree|trim the tree
+Hang ornaments
+Hang lights|string lights
+Hang a stocking
+Light a menorah
+Light birthday candles
+Carve a turkey

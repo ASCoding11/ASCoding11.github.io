@@ -45,3 +45,710 @@ pie eating contest
 leapfrog race
 cotton ball race
 teacher dunk tank
+
+[add]
+Spoon race
+Potato sack race
+Pillowcase race
+Crab race
+Wheelbarrow relay
+Leapfrog
+Three legged relay
+Baton pass
+100 meter dash|100m dash
+200 meter dash|200m
+50 yard dash|50 yard
+40 yard dash
+400 meter run
+800 meter run
+Mile run
+Cross country
+Fun run
+Color run
+Running
+Jogging
+Race walking|power walk
+Speed walk
+Dash
+Hurdle relay
+Swim relay
+Freestyle relay
+Swimming race
+Bike relay
+Skateboard race
+Roller skate race
+Scooter relay
+Big wheel race
+Wagon race
+Shopping cart race
+Wheelchair race
+Ball relay
+Basketball dribble relay
+Soccer dribble relay
+Dribbling race
+Hockey dribble
+Lacrosse
+Field hockey
+Flag football
+Touch football
+Rugby
+Tag rugby
+Ultimate
+Softball
+Baseball
+T ball
+Wiffle ball
+Home run derby
+Running bases|pickle
+Rounders
+Cricket
+Kick the can
+Hide and seek
+Freeze tag
+Flashlight tag
+Blob tag
+Everybody's it
+Octopus tag
+Zombie tag
+Tunnel tag
+Chain tag
+Shadow tag
+Ball tag
+Sardines
+Mother may I
+What time is it Mr Fox
+Fishy fishy cross my ocean
+Cops and robbers
+British bulldog
+Crack the whip
+Ring around the rosie
+Follow the leader
+Statues|freeze dance
+Hokey pokey
+Chicken dance
+Conga line
+Cha cha slide
+Limbo contest
+Hula hoop contest
+Hula hoop relay
+Hula hoop toss
+Jump rope relay
+Double dutch
+Long jump rope
+Skipping rope
+Jump the creek
+Standing broad jump
+Broad jump
+Vertical jump
+Pole vault
+Softball toss
+Ball throw
+Baseball throw
+Distance throw
+Turbo javelin
+Foam javelin
+Shot put toss
+Hammer throw
+Welly wanging|boot throwing
+Rubber boot toss
+Gumboot throw
+Water balloon fight
+Water balloon volleyball
+Water balloon launch
+Sponge relay
+Sponge toss
+Wet sponge relay
+Fill the bucket
+Drip drip drop
+Duck duck splash
+Water bucket relay
+Cup relay
+Bucket relay
+Water pistol race
+Squirt gun race
+Bubble station
+Giant bubbles
+Sidewalk chalk
+Chalk art
+Sand art
+Rock painting
+Temporary tattoos
+Balloon animals
+Bounce castle|bouncy castle
+Inflatable slide
+Inflatable obstacle course
+Moon bounce
+Rock climbing wall
+Climbing wall
+Zip line
+Trampoline
+Gaga ball
+Gaga pit
+Wall ball
+Handball
+Prisoner ball
+Bombardment
+Battleship
+Pinball
+Pin guard
+Elbow tag
+Octopus
+Steal the flag
+Treasure hunt
+Egg hunt
+Relay with an egg
+Spoon and egg relay
+Marble spoon race
+Cotton ball spoon race
+Penny race
+Balloon race
+Balloon between knees race
+Balloon stomp
+Balloon volleyball
+Balloon keep up
+Balloon pop
+Balloon tennis
+Balloon toss
+Beach ball relay
+Beach ball volleyball
+Earth ball
+Giant ball push
+Cage ball
+Parachute games
+Popcorn parachute
+Mushroom parachute
+Cat and mouse
+Bowling relay
+Pin knockdown
+Cornhole
+Bean bag relay
+Bean bag balance
+Beanbag on head race
+Frisbee throw
+Frisbee relay
+Disc golf
+Ladder golf
+Ring toss relay
+Hoop roll
+Tire roll
+Tire run
+Tire flip
+Tunnel crawl
+Army crawl
+Commando crawl
+Bear crawl
+Duck walk
+Frog jump
+Frog hop race
+Kangaroo hop
+Bunny hop
+Seal walk
+Inchworm race
+Spider walk
+Snake crawl
+Penguin waddle
+Penguin race
+Elephant walk
+Lame dog walk
+Somersault race
+Forward roll
+Cartwheel
+Cartwheel contest
+Handstand contest
+Gymnastics
+Tumbling
+Balance beam
+Log roll
+Plank hold
+Wall sit
+Wall sit contest
+Jumping jacks contest
+Burpee contest
+Pull up contest
+Chin up contest
+Flexed arm hang
+Monkey bars race
+Rope climb
+Fireman's carry
+Partner carry
+Human wheelbarrow
+Piggyback relay
+Chariot race
+Horse race
+Pony race
+Hobby horse race
+Pool noodle race
+Pool noodle jousting
+Pool noodle hockey
+Noodle tag
+Hockey
+Floor hockey
+Scooter hockey
+Scooter board relay
+Scooter soccer
+Ski race
+Shuffle skis|group skis
+Giant skis
+Team skis
+Snowshoe race
+Sled race
+Snowball fight
+Snowman building
+Clothes relay
+Dress up race
+Pajama race
+Shoe scramble
+Shoe relay
+Sock race
+Sock toss
+Hat relay
+Mummy wrap
+Mummy race
+Tie the knot
+Knot tying race
+Human knot
+Hula hoop chain
+Pass the hoop
+Pass the ball
+Over and under
+Tunnel ball
+Zig zag relay
+Cone weave
+Slalom
+Agility ladder
+Agility course
+Fitness course
+Ninja course
+Ninja warrior course
+American Ninja Warrior course
+Boot camp
+Circuit training
+Exercise stations
+Jumping jacks
+Push ups
+Sit ups
+High knees
+Butt kicks
+Skipping
+Carioca
+Side shuffle race
+Pass the parcel
+Musical statues
+Musical hoops
+Musical squares
+Hot potato relay
+Puzzle race
+Jigsaw relay
+Block stacking
+Card stacking
+Marshmallow tower
+Spaghetti tower
+Paper chain race
+Paper plate race
+Plate spinning
+Cup pyramid
+Cup flip relay
+Flip cup
+Water cup relay
+Spoon carry
+Penny pitch
+Coin toss
+Cake walk
+Cupcake walk
+Hot dogs
+Pie throw
+Sponge throw at teacher
+Dunk tank
+Dunk the principal
+Teacher relay
+Staff vs students game
+Kids vs parents
+Family race
+Dads race|fathers race
+Mums race|moms race|mothers race
+Grandparents race
+Sibling race
+Class relay
+House relay
+Team relay
+Shuttle relay
+Pursuit relay
+Sprint relay
+Distance medley relay
+Swedish relay
+Mixed relay
+Coed relay
+4x200 relay
+4x800 relay
+4x50 relay
+Ekiden
+Torch relay
+Olympic torch run
+Opening ceremony
+Closing ceremony
+Medal ceremony
+Ribbon ceremony
+Ribbons|winning a ribbon
+Team cheer
+Chant contest
+Spirit stick
+Face paint|face painting station
+Pep rally
+Parade of nations
+March past
+Tug of war rope
+Rope pull
+Cross the river
+Lava floor
+Floor is lava
+Hot lava
+Stepping stones
+Crossing the swamp
+Minefield
+Blindfold obstacle course
+Trust walk
+Team building games
+Spider web
+Hula hoop pass circle
+Tarp flip
+Keep it up
+Juggling
+Bubble wrap stomp
+Stomp rocket
+Paper rocket
+Water rocket
+Egg drop
+Bottle flip
+Archery
+Suction cup archery
+Nerf battle
+Nerf target
+Target practice
+Velcro darts
+Velcro ball toss
+Skee ball
+Fishing game
+Duck fishing
+Hook a duck
+Coconut shy
+Tin can alley
+Knock down the cans
+Bottle knockdown
+Ball in bucket
+Bucket toss
+Laundry basket toss
+Basket toss
+Shooting hoops
+Free throw contest
+Three point contest
+Knockout
+HORSE|horse
+Lightning
+Around the world
+Penalty shootout|penalty kicks
+Goal kicks
+Soccer kick
+Soccer shootout
+Crossbar challenge
+Field goal kick
+Punt pass and kick
+Football toss
+Quarterback challenge
+Speed pitch
+Radar gun pitch
+Base running
+Around the bases
+Volleyball serve
+Tennis
+Pickleball
+Table tennis|ping pong
+Badminton relay
+Kan jam|Kanjam
+Bocce
+Croquet
+Shuffleboard
+Horseshoe toss
+Kubb
+Giant chess
+Giant checkers
+Bubble soccer
+Zorb race
+Sumo suits
+Bouncy boxing
+Jousting
+Gladiator jousting
+Pillow fight
+Pillow polo
+Paddle board race
+Canoe race
+Kayak race
+Raft race
+Boat race
+Duck race
+Rubber duck race
+Cardboard boat race
+Paper boat race
+Frog jumping contest
+Scavenger race
+Orienteering
+Fitness test
+Beep test|pacer test|PACER
+Sit and reach
+Shuttle run test
+Agility test
+Mile test
+Pogo jumping
+Hopper ball race
+Space hopper race
+Bouncy ball race
+Kangaroo ball race
+Pogo hop
+Stilt race
+Can stilts
+Coffee can stilts
+Walking on stilts
+Egg carry race
+Water carry race
+Ice race
+Ice cube relay
+Frozen T shirt contest
+Sliding on a tarp
+Water slide
+Fishing in a kiddie pool
+Bean bag hopscotch
+Chalk hopscotch
+Chalk obstacle course
+Sensory path
+Rope walk
+Tightrope walk
+Balance walk
+Book on head race
+Waiter race
+Tray race
+Pancake race
+Pancake flip race
+Bun race
+Donut eating
+Cookie face|cookie face game
+Marshmallow toss
+Marshmallow stuffing
+Apple bobbing
+Lemon race
+Orange pass
+Orange under chin
+Pass the water
+Sponge squeeze
+Spoon fill relay
+Straw race
+Cotton ball blow
+Feather race
+Feather blowing
+Ping pong blow
+Balloon blow race
+Bubble race
+Wind race
+Paper plane race
+Paper airplane throw
+Hula hoop roll race
+Jump the rope
+Snake jump rope
+Jump the wave
+Jump the shot
+Jump over the snake
+Hurdle jump
+Mini hurdles
+Running race
+Skipping relay
+Galloping race
+Hop on one foot race
+Hopping relay
+Sack relay
+Gunny sack race
+Burlap sack race
+Trash bag race
+Garbage bag race
+Laundry bag race
+Ball and spoon race
+Beanbag and spoon race
+Egg roll
+Pumpkin relay
+Watermelon relay
+Greased watermelon
+Greased pole
+Kite making
+Kite running
+Nature scavenger hunt
+Photo scavenger hunt
+Wiffle ball home run derby
+Speed stacking
+Sack hop
+Potato and spoon race
+Clothespin relay
+Clothespin tag
+Tail tag|flag tag
+Flag belt tag
+Fox and hounds
+Hare and hounds
+Paper chase
+Run around the track
+Lap race
+Laps
+Mini marathon
+Half mile run
+Quarter mile run
+Fun run lap
+Turkey trot
+Sprint triathlon
+Kids triathlon
+Duathlon
+Decathlon
+Vortex throw|vortex howler
+Howler throw
+Cricket ball throw
+Rounders ball throw
+Medicine ball throw
+Medicine ball relay
+Hay bale toss
+Haybale race
+Log toss
+Caber toss
+Stone put
+Tractor tire flip
+Sandbag relay
+Sandbag carry
+Bucket carry
+Farmer's walk
+Water jug relay
+Fireman relay
+Bucket of water relay
+Hose relay
+Fire hose race
+Sponge bucket relay
+Leaky cup relay
+Cup on head race
+Water balloon spoon race
+Water balloon toss relay
+Water balloon dodgeball
+Water balloon piñata|piñata
+Pin the tail on the donkey
+Blind man's buff|blind man's bluff
+Marco Polo
+Shark attack
+Duck duck goose relay
+Simon says relay
+Heads up seven up
+Four corners
+Silent ball
+Hot lava monster
+Mat races
+Crab ball
+Crab dodgeball
+Crab kickball
+Ladder relay
+Ball pass relay
+Over head pass
+Under leg pass
+Human conveyor belt
+Caterpillar walk
+Centipede race
+Train race
+Choo choo train
+Chain race
+Hand in hand race
+Two person ball carry
+Partner ball carry
+Back to back balloon race
+Belly to belly balloon race
+Head to head balloon race
+Balloon dash
+Balloon sweep
+Broom relay
+Broomstick race
+Broom hockey
+Sweep the ball
+Golf ball putt
+Putting contest
+Chipping contest
+Mini golf course
+Ladder ball
+Bottle bowling
+Human bowling
+Human foosball
+Human hungry hippos
+Human ring toss
+Human tic tac toe
+Human chess
+Giant twister
+Twister
+Giant tic tac toe
+Giant dice
+Giant yard games
+Lawn games
+Carnival games
+Bean bag throw
+Hoop shoot
+Ball toss game
+Milk bottle toss
+Duck shoot
+Water gun target
+Ping pong toss
+Fish bowl toss
+Bottle ring toss
+Cup toss
+Penny toss
+Plate toss
+Hat toss
+Strongman bell|high striker
+Tug o war|tug-o-war
+Reverse tug of war
+Four way tug of war
+Team tug of war
+Wrestling
+Thumb wrestling
+Rock paper scissors
+Rock paper scissors tournament
+Staring contest
+Hula hoop endurance
+Jump rope endurance
+Most jumps contest
+Jump rope tricks
+Chinese jump rope|French skipping|elastics
+Clapping games
+Hand clap games
+Dance contest
+Line dancing
+Square dancing
+Maypole dance
+Maypole
+Morris dancing
+Musical instruments parade
+Talent show
+Lip sync battle
+Cheerleading
+Baton twirling
+Marching
+Parade
+Costume parade
+Mascot race
+Victory lap
+Photo finish
+Passing the baton
+Baton exchange
+Blind relay
+Run with a ball
+Hop scotch relay
+Stepping stone relay
+Hula hoop hop
+Tire hop
+Tire obstacle
+Cargo net crawl
+Net crawl
+Tunnel race
+Under the net
+Over the wall
+Wall climb
+Maze run
+Mud run
+Mud slide
+Glow run
+Neon run

@@ -43,3 +43,635 @@ pallof press
 windshield wipers
 bear crawl
 plank jacks
+
+[add]
+single leg stretch
+double leg stretch
+criss-cross|criss cross
+Pilates scissors
+spine twist
+Pilates saw|the saw
+corkscrew
+open leg rocker
+rolling like a ball
+swan dive|Pilates swan
+Pilates swimming|swimmers
+seal|Pilates seal
+boomerang
+control balance
+side kick series
+leg pull front
+leg pull back
+neck pull
+rollover
+hip circles
+mermaid
+shoulder bridge
+spine stretch forward
+Pilates reformer|reformer Pilates
+Pilates ring|magic circle
+Pilates hundred
+half roll back
+roll down
+crow pose
+side crow
+chaturanga
+dolphin pose
+dolphin plank
+forearm stand
+headstand
+handstand
+half boat pose
+warrior III|warrior 3
+chair pose
+revolved chair pose
+extended side angle pose
+locust pose
+bow pose
+firefly pose
+eight-angle pose
+peacock pose
+Vasisthasana
+scale pose|Tolasana
+Navasana
+wheel pose
+bridge pose
+camel pose
+tree pose
+eagle pose
+half moon pose
+plow pose
+shoulder stand
+breath of fire|kapalabhati
+Bakasana
+downward dog
+upward plank pose
+power yoga
+hot yoga
+aerial yoga
+human flag
+front lever
+back lever
+planche
+tuck planche
+straddle planche
+tuck front lever
+handstand push up
+muscle up
+V-sit
+manna
+skin the cat
+hanging windmill
+hollow body rock|hollow rock
+arch hold
+banana hold
+tuck hold
+L-hang
+compression lift
+pike compression
+around the world
+knees to elbows
+hanging knee raise
+hanging knee tuck
+hanging pike
+hanging leg raise twist
+hanging scissors
+hanging bicycle
+Atlas stones
+yoke walk
+tire flip
+sandbag carry
+log press
+suitcase carry
+waiter's walk
+overhead carry
+front rack carry
+Zercher carry
+bottoms-up carry
+front squat
+overhead squat
+overhead press
+Zercher squat
+good mornings
+back extension
+hyperextensions
+reverse hyperextension
+Romanian deadlift
+single-leg deadlift
+clean and jerk
+snatch
+power clean
+thruster
+Jefferson curl
+kettlebell windmill
+renegade row
+single-arm overhead press
+half-kneeling press
+half-kneeling chop
+tall-kneeling lift
+battle ropes
+sled push
+sled pull
+rope climb
+sledgehammer tire hits
+wall balls
+box jumps
+jump rope
+rowing machine
+SkiErg|ski erg
+assault bike|air bike
+martial arts
+karate
+kickboxing
+Muay Thai
+judo
+wrestling
+jiu-jitsu|BJJ
+rock climbing
+bouldering
+skiing
+snowboarding
+skateboarding
+kayaking
+canoeing
+tennis
+golf
+baseball swing
+sprinting
+running
+hiking
+horseback riding
+ballet
+barre
+tai chi
+pole fitness
+aerial silks
+trampolining
+parkour
+breakdancing
+calisthenics
+CrossFit
+HIIT
+Zumba
+spin class
+step aerobics
+water polo
+rugby
+soccer
+volleyball
+basketball
+ice skating
+roller skating
+rollerblading
+slacklining
+unicycling
+hockey
+lacrosse
+fencing
+capoeira
+taekwondo
+kung fu
+water aerobics
+aqua jogging
+treading water
+ab coaster
+ab rocker
+ab circle
+Ab Lounge
+Ab Doer
+ab twister
+ab slide
+sliders
+long-arm crunch
+cross-body crunch
+oblique V-up
+side jackknife
+toe reach
+crunch hold
+half sit up
+sit up with twist|twisting sit up
+wall sit up
+partner sit ups
+partner medicine ball toss
+V-up ball pass
+quadruped hold
+bear hold
+crab walk
+crab reach
+beast hold
+ape walk
+walkout|plank walkout
+plank to downward dog
+plank saw
+plank knee to elbow
+plank row
+plank pass through
+plank toe tap
+side plank crunch
+thread the needle|side plank rotation
+side plank leg lift
+side plank reach through
+knee plank
+elevated plank
+plank on ball
+plank walk
+lateral plank walk
+sit-out
+seal jacks
+leg lowers
+single leg lowers
+straight leg raise
+bent knee raise
+hip raise
+toe pulses
+leg circles
+in and outs
+seated in and outs
+criss cross legs
+toe taps
+frog kicks
+side hip raise
+anti-rotation press
+Roman chair
+rotary torso machine
+back extension machine
+cable machine
+stomach vacuum|vacuums
+hypopressives
+belly breathing
+drawing-in maneuver
+abdominal bracing
+Kegels|pelvic floor exercises
+pelvic tilts
+pelvic curl
+heel slides
+kettlebell halo
+kettlebell around the world
+kettlebell figure 8
+kettlebell suitcase carry
+kettlebell overhead carry
+kettlebell snatch
+kettlebell clean
+kettlebell renegade row
+kettlebell pass through
+kettlebell bottoms-up press
+kettlebell pullover
+dumbbell pullover
+dumbbell side bend
+dumbbell suitcase carry
+dumbbell renegade row
+dumbbell dead bug
+dumbbell toe touch
+dumbbell hollow hold
+dumbbell sit up
+dumbbell plank drag
+dumbbell windmill
+dumbbell halo
+landmine rainbow
+landmine 180
+barbell good morning
+suitcase deadlift
+plate halo
+plate crunch
+plate Russian twist
+sandbag clean
+sandbag shouldering
+sandbag rotational lunge
+band anti-rotation hold
+kneeling band crunch
+band lift
+band chop
+slider mountain climber
+slider pike
+slider knee tuck
+slider plank jack
+kneeling rollout
+standing rollout
+ab wheel pike
+ab wheel side rollout
+BOSU crunch
+BOSU plank
+BOSU mountain climber
+BOSU V-sit
+BOSU burpee
+stability ball pike
+stability ball jackknife
+stability ball pass
+stability ball back extension
+TRX pike
+TRX body saw
+TRX fallout
+TRX rollout
+TRX atomic push up
+rotational medicine ball throw
+medicine ball scoop toss
+medicine ball side slam
+wall ball side throw
+medicine ball pass
+lunge with twist
+walking lunge with twist
+overhead lunge
+reverse lunge with rotation
+bear crawl reverse
+lateral bear crawl
+crab kicks
+froggers
+sprawls
+squat thrusts
+star jumps
+jumping jacks
+skaters
+cross jacks
+knee drive
+standing knee to elbow
+standing oblique twist
+standing march
+high knee twist
+punching
+shadowboxing
+speed bag
+heavy bag
+sit up punches|sit-up punches
+crunch punches
+slam ball
+wall sit with twist
+chair sit ups
+chair knee tucks
+sofa crunches
+towel slides
+power walking
+belly dance shimmy
+weighted hula hoop
+jumping on a trampoline
+laughing yoga
+balance board
+wobble board
+balance ball sitting
+Swiss ball crunch
+foam roller dead bug
+foam roller plank
+superman hold
+superman pull
+prone cobra
+cobra pose
+alternating superman
+Russian twist with kettlebell
+side lying crunch
+side sit up
+lateral crunch
+oblique twist
+heel touch crunch
+pulse crunch
+frog sit up
+hip lift
+glute bridge march
+single leg glute bridge
+plank hold
+plank challenge
+30-day plank challenge
+30-day ab challenge
+ab circuit
+Ab Ripper X
+8 Minute Abs
+P90X
+Insanity
+Tae Bo
+Jazzercise
+Body Pump|BodyPump
+Les Mills Core|CXWORX
+F45
+Orangetheory
+Bootcamp
+circuit training
+Tabata
+plank with arm reach
+plank with hip extension
+plank jack with reach
+plank shoulder tap with push up
+plank to pike
+plank tuck
+plank with knee drive
+plank kick through
+plank rotation
+plank twist
+plank leg raise
+plank pike walk
+plank slider pike
+plank on medicine ball
+plank on bench
+plank with feet on ball
+plank with band row
+plank dumbbell pull through
+decline plank
+incline plank
+three-point plank
+two-point plank
+one-arm plank
+one-leg plank
+wide plank
+narrow plank
+plank circles
+plank sway
+plank rock
+side plank with hip lift
+side plank with knee tuck
+side plank with row
+side plank with reach under
+side plank on knees|modified side plank
+side plank on ball
+side plank with dumbbell raise
+Copenhagen side plank hold
+side plank clamshell
+crunch with legs raised
+crunch on stability ball
+crunch with medicine ball
+crunch with band
+bench crunch
+double crunch
+cocoon crunch|cocoons
+toe touch crunch
+reverse crunch with twist
+reverse crunch hold
+twisting crunch
+elbow to knee crunch
+knee to elbow crunch
+oblique reverse crunch
+side bridge
+side bend with dumbbell
+side bend with kettlebell
+weighted side bend
+Russian twist with plate
+Russian twist with medicine ball
+Russian twist feet up
+feet-elevated Russian twist
+Russian twist with band
+seated cable twist
+standing cable twist
+seated oblique twist
+seated band twist
+lying leg raise
+flat bench leg raise
+leg raise with hip lift
+leg raise with dumbbell between feet
+leg raise hold
+alternating leg raise
+single leg raise
+straight leg sit up
+bent leg sit up
+sit up with band
+sit up with plate
+anchored sit up
+unanchored sit up
+butterfly crunch
+frog crunch hold
+V-up hold
+V-up with twist
+single-leg V-up
+alternating V-up
+tuck-up
+pike-up
+seated tuck
+seated leg raise
+seated scissor kick
+seated flutter kick
+hollow body hold with weight
+hollow body flutter kick
+hollow body crunch
+hollow body pull-up
+hollow to arch roll
+dead bug with kettlebell
+dead bug with ball
+dead bug with weights
+dead bug hold
+bird dog crunch
+bird dog plank
+bird dog with band
+bear crawl drag
+bear plank shoulder tap
+bear plank leg lift
+bear plank kick through
+crab toe touch reach
+kettlebell windmill press
+kettlebell swing with rotation
+kettlebell bent press
+kettlebell crunch
+kettlebell V-up
+kettlebell dead bug
+kettlebell side bend
+kettlebell around the body pass
+kettlebell squat to press
+kettlebell farmers carry
+kettlebell waiter carry
+dumbbell overhead carry
+dumbbell farmers walk
+dumbbell bent press
+dumbbell Turkish get-up
+dumbbell side plank row
+dumbbell single-arm press
+dumbbell crunch pullover
+dumbbell flutter kick
+dumbbell reverse crunch
+dumbbell side bend with reach
+cable crunch kneeling|kneeling cable crunch
+cable rotation
+cable lift
+cable chop high to low
+cable chop low to high
+cable anti-rotation hold
+cable knee raise
+cable leg raise
+cable dead bug
+cable pull-through
+cable twist kneeling
+band oblique twist
+band crunch standing
+band dead bug hold
+band leg lowers
+band plank row
+band Pallof walkout
+landmine press
+landmine squat
+landmine rotation press
+landmine anti-rotation
+landmine sit up
+barbell Russian twist
+barbell ab rollout
+barbell overhead walk
+barbell front rack walk
+barbell side bend
+barbell landmine twist
+plate sit up
+plate overhead crunch
+plate woodchop
+plate V-up
+plate leg raise
+plate plank drag
+sandbag Russian twist
+sandbag drag
+sandbag bear hug carry
+sandbag get-up
+sandbag sit up
+sandbag over the shoulder
+medicine ball wall twist
+medicine ball rotational slam
+medicine ball overhead throw
+medicine ball leg raise
+medicine ball dead bug
+medicine ball bird dog
+medicine ball V-up pass
+medicine ball reverse crunch
+medicine ball side plank
+medicine ball plank roll
+stability ball stir the pot
+stability ball crunch twist
+stability ball leg lift
+stability ball pass V-up
+stability ball side crunch
+stability ball reverse crunch
+stability ball walkout
+stability ball pike push-up
+stability ball rollout kneeling
+TRX crunch
+TRX saw
+TRX side plank crunch
+TRX pendulum
+TRX oblique pike
+TRX hip drop
+TRX rotation
+TRX power pull
+slider body saw
+slider oblique tuck
+slider alternating knee tuck
+slider plank circles
+slider walkout
+slider side lunge twist
+ab wheel kneeling rollout
+ab wheel standing rollout
+ab wheel oblique rollout
+ab wheel knee tuck
+ab wheel plank
+GHD back extension
+Roman chair leg raise
+Roman chair side bend
+Roman chair sit up
+captain's chair knee raise
+captain's chair oblique raise
+dip station leg raise
+parallel bar L-sit
+rings L-sit
+rings fallout
+rings rollout
+rings body saw
+rings knee tuck
+rings plank
+parallette L-sit
+parallette tuck hold
+hanging L-sit
+hanging hollow hold
+hanging toes to sky
+hanging leg raise with ab straps
+ab straps leg raise
+pull-up knee raise
+chin-up hold
+dead hang knee raise
+arch hang

@@ -4,7 +4,8 @@ list: smallcountries
 #   48 | Name one of the world's smallest countries
 # The list is every country no larger than Estonia (about 45,000 square km): the microstates, the small island
 # nations and the small countries people have heard of (Belgium, Switzerland, Israel). The hand-written list had
-# left out a few that are smaller than answers it accepts; they are added below.
+# left out a few that are smaller than answers it accepts; they are added below, with the small ones among the other
+# places the list "countries" takes (Aruba, Curaçao, Sint Maarten, Wales, Northern Ireland).
 # Then: node tools/curate.js check smallcountries
 
 [said]
@@ -63,6 +64,9 @@ albania
 kosovo
 armenia
 palestine
+Wales
+Northern Ireland
+Aruba
 
 [lure]
 # The two tiny Pacific islands that everybody who knows one fact about small countries reaches for.
@@ -81,18 +85,13 @@ micronesia
 saint vincent and the grenadines
 dominica
 
-[deep]
-# Nothing to list: the answers left off the said list are hand-written with weight 1, or added here, so they are
-# deep (90) already: Vanuatu, the Solomon Islands, Gambia, Eswatini, Lesotho, Burundi, Equatorial Guinea, North
-# Macedonia, Cape Verde, East Timor, Moldova, Guinea-Bissau, the Cook Islands and Niue.
-
 [add]
 # Countries smaller than Estonia (which counts) that the list had left out.
-Cape Verde|cabo verde|cape verde islands|republic of cabo verde|republic of cape verde|cape verd
-Trinidad and Tobago|trinidad|trinidad tobago|republic of trinidad and tobago|trinidad y tobago
-East Timor|timor leste|timor|democratic republic of timor leste|east timur
-Moldova|moldavia|republic of moldova|maldova|moldovia
-Guinea-Bissau|guinea bissau|bissau|guinea bisau|guinea bissao|republic of guinea bissau
+Cape Verde|cabo verde|cape verde islands|republic of cabo verde|republic of cape verde|cape verd|cape verdi|cap verde
+Trinidad and Tobago|trinidad|trinidad tobago|republic of trinidad and tobago|trinidad y tobago|tobago
+East Timor|timor leste|timor|democratic republic of timor leste|east timur|east tymor|timor lest|east timore
+Moldova|moldavia|republic of moldova|maldova|moldovia|muldova
+Guinea-Bissau|guinea bissau|bissau|guinea bisau|guinea bissao|republic of guinea bissau|guinea bissou|guinea bisseau
 # Counted as countries elsewhere in the game (the list "countries" has all four): Kosovo and Palestine are
 # recognised by most of the world's states, and the Cook Islands and Niue, self-governing with New Zealand, are
 # recognised as sovereign by the United States among others.
@@ -166,3 +165,42 @@ barbados|barbadoes
 lebanon|lebanan
 armenia|hayastan
 albania|shqiperia
+Aruba
+Curaçao|curacoa|curasao|curacau
+Sint Maarten|saint maarten|st maarten|sint marten
+Wales|cymru
+Northern Ireland|n ireland
+haiti|hatie
+lesotho|basutoland|losotho|lesotto|leshoto|lesuto
+belize|beleez
+kiribati|gilbert islands|kiribate|kirribati
+tuvalu|tuvula
+vanuatu|vanuatoo
+nauru|naoero
+tonga|friendly islands
+comoros|camoros|comoras|commoros|cormoros|komoros
+seychelles|seychels
+eswatini|eswantini|esuatini
+sao tome and principe|sao tome and princepe|sao tome and principle|principe|sao tomey
+burundi|burindi|barundi
+dominica|domenica|dominika|domnica|domincia
+saint kitts and nevis|kitts and nevis|nevis
+saint vincent and the grenadines|grenadines|st vincent and the granadines|saint vincent and the granadines|saint vincent grenadines
+micronesia|mikronesia|micronesea
+bhutan|bootan
+bahrain|bahrane
+kuwait|kuwate|koweit
+armenia|armina
+north macedonia|macadonia|masedonia|macedona|macidonia
+bahamas|bahama islands
+gambia|gambya|gambai
+liechtenstein|leichenstein|lichtenstien|liechtenstien|lictenstein
+djibouti|djiboutti
+equatorial guinea|equatorial guinie
+singapore|cingapore
+andorra|endorra
+fiji|feeji
+cyprus|syprus
+seychelles|seshells
+taiwan|tywan
+kuwait|cuwait|quwait

@@ -18,9 +18,60 @@
     var f = SPARE[key] && SPARE[key].pop(); o = o || {}; o.geo = f ? sh.repaint(f, pal) : sh.geo(pal); own.push([key, o.geo]);
     var m = sh.mesh(o); to.add(m); return m;
   }
-  function refold(g) { var f = g.userData.skins; if (!f) return; f.forEach(function (q) { (SPARE[q[0]] || (SPARE[q[0]] = [])).push(q[1]); }); g.userData.skins = null; }
+  function refold(g) { var f = g.userData.skins; if (!f) return; if (g.userData.whole) g.userData.whole.skeleton.dispose(); f.forEach(function (q) { (SPARE[q[0]] || (SPARE[q[0]] = [])).push(q[1]); }); g.userData.skins = null; }
   function mix(a, b, k) { return '#' + new THREE.Color(a).lerp(new THREE.Color(b), k).getHexString(); }
   function dark(c, k) { return '#' + new THREE.Color(c).multiplyScalar(k).getHexString(); }
+
+  /* A WHOLE PERSON IN ONE DRAW. The parts that move (legs, head, arms, axe) stay as they are and are posed as always, but they
+     are only bones now: the shapes on them are joined into one skinned mesh, each corner following its own part. People built
+     from the same pieces share the joined shape, whatever they wear; only the colours are their own. aKind says how a corner is
+     lit: x woven (the shirt's check), y never in shade (faces: a wide brim would turn them dark), z no light at all (eyes),
+     w shines with the outfit's glow. */
+  var WHOLE = {}, CLOTH = {}, NOT = new THREE.Matrix4(), shade = null;
+  // each corner follows one part, so read one bone for it and not three.js's usual four
+  function oneBone(s) {
+    s.vertexShader = s.vertexShader.replace('#include <skinbase_vertex>', 'mat4 boneM = bindMatrixInverse * getBoneMatrix(skinIndex.x);').replace('#include <skinnormal_vertex>', 'objectNormal = mat3(boneM) * objectNormal;')
+      .replace('#include <skinning_vertex>', 'transformed = (boneM * vec4(transformed, 1.0)).xyz;');
+  }
+  function lit(s) {
+    oneBone(s);
+    s.vertexShader = 'attribute vec4 aKind;\nvarying vec4 vKind;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vKind = aKind;');
+    s.fragmentShader = 'varying vec4 vKind;\n' + s.fragmentShader
+      .replace('#include <map_fragment>', '#ifdef USE_MAP\n diffuseColor.rgb *= mix(vec3(1.0), texture2D(map, vMapUv).rgb, vKind.x);\n#endif')
+      .replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance = emissive * vKind.w + diffuseColor.rgb * vKind.z;\n diffuseColor.rgb *= 1.0 - vKind.z;')
+      .replace('#include <lights_fragment_begin>', THREE.ShaderChunk.lights_fragment_begin.replace(/receiveShadow/g, '(receiveShadow && vKind.y < 0.5)'));
+  }
+  function cloth(map, glow) {
+    var k = (map ? map.name : '') + glow; if (CLOTH[k]) return CLOTH[k];
+    var m = CLOTH[k] = new THREE.MeshToonMaterial({ vertexColors: true, gradientMap: HW.grad, map: map || null }); if (glow) m.emissive.copy(C.lin(glow));
+    m.onBeforeCompile = lit; return m;
+  }
+  // parts: [{ key, sh, bone, z, kind: [woven, face, unlit, glow] }]
+  function join(parts) {
+    var key = parts.map(function (p) { return [p.key, p.bone, p.z, p.kind.join('')].join(':'); }).join('|'), w = WHOLE[key]; if (w) return w;
+    var pos = [], nor = [], uv = [], bone = [], kind = [], ix = [], at = 0; w = WHOLE[key] = { key: 'whole ' + key, parts: [] };
+    parts.forEach(function (p) {
+      var f = p.sh.done(), n = f.pos.count, i, P = f.pos.array, N = f.nor.array;
+      for (i = 0; i < n; i++) {
+        pos.push(P[i * 3], P[i * 3 + 1], P[i * 3 + 2] + p.z); nor.push(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]); uv.push(f.uv ? f.uv.array[i * 2] : 0, f.uv ? f.uv.array[i * 2 + 1] : 0);
+        bone.push(p.bone, 0, 0, 0); kind.push(p.kind[0] * 255, p.kind[1] * 255, p.kind[2] * 255, p.kind[3] * 255);
+      }
+      for (i = 0; i < f.idx.count; i++) ix.push(at + f.idx.array[i]);
+      w.parts.push([p.sh, at * 3, (at + n) * 3]); at += n;
+    });
+    var one = new Uint8Array(at * 4); for (var j = 0; j < at; j++) one[j * 4] = 255;
+    w.n = at; w.has = { position: new THREE.Float32BufferAttribute(pos, 3), normal: new THREE.Float32BufferAttribute(nor, 3), uv: new THREE.Float32BufferAttribute(uv, 2), aKind: new THREE.BufferAttribute(new Uint8Array(kind), 4, true),
+      skinIndex: new THREE.BufferAttribute(new Uint8Array(bone), 4), skinWeight: new THREE.BufferAttribute(one, 4, true) };
+    w.idx = new THREE.BufferAttribute(new Uint16Array(ix), 1); return w;
+  }
+  function whole(g, own, parts, bones, pal, map, glow) {
+    var w = join(parts), f = SPARE[w.key] && SPARE[w.key].pop();
+    if (!f) { f = new THREE.BufferGeometry(); for (var k in w.has) f.setAttribute(k, w.has[k]); f.setIndex(w.idx); f.setAttribute('color', new THREE.BufferAttribute(new Float32Array(w.n * 3), 3)); }
+    var col = f.attributes.color; w.parts.forEach(function (p) { p[0].paint(pal, col.array.subarray(p[1], p[2])); }); col.needsUpdate = true; own.push([w.key, f]);
+    var sk = new THREE.SkinnedMesh(f, cloth(map, glow)); sk.bind(new THREE.Skeleton(bones, bones.map(function () { return NOT; })), NOT); sk.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 2);
+    if (!shade) { shade = new THREE.MeshDepthMaterial(); shade.onBeforeCompile = oneBone; }
+    sk.customDepthMaterial = shade; sk.castShadow = sk.receiveShadow = true; g.add(sk); return sk;
+  }
 
   // flannel: two colours woven, with a pale thread
   var PLAID = {};
@@ -33,7 +84,7 @@
     x.globalAlpha = 0.09; x.strokeStyle = '#000000'; x.lineWidth = 1; for (i = -64; i < 64; i += 4) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, 64); x.stroke(); }
     var t = new THREE.CanvasTexture(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
     if ('colorSpace' in t) t.colorSpace = THREE.SRGBColorSpace; else t.encoding = THREE.sRGBEncoding;
-    return (PLAID[key] = new THREE.MeshToonMaterial({ map: t, vertexColors: true, gradientMap: HW.grad }));
+    t.name = key; return (PLAID[key] = t);
   }
 
   // ---------------------------------------------------------------- the pieces
@@ -213,7 +264,7 @@
     b.cyl(0.075, 0.5, lite() ? 7 : 10, { rz: Math.PI / 2, y: -0.155, z: 0.07, c: '#e9dcc0', r: 0 }); [-0.13, 0.13].forEach(function (x) { b.cyl(0.081, 0.03, lite() ? 7 : 10, { rz: Math.PI / 2, x: x, y: -0.155, z: 0.07, c: '#5b3a22', r: 0 }); });
   }
   function haft(b) { b.tube([[0, -0.07, 0.012, 0.03, 0.9], [0, 0.0, 0, 0.026], [0, 0.3, -0.012, 0.027], [0, 0.72, 0, 0.027]], 6, { c: '#c98b4b', rf: function (a) { return 1 + 0.15 * Math.cos(a * 2); } }); b.box(0.09, 0.17, 0.062, { x: -0.02, y: 0.62, r: 0.012, c: '#e8453c' }); }
-  function axeHead(b) { b.slab([[0.0, -0.075], [0.09, -0.062], [0.165, -0.115], [0.215, -0.15], [0.25, -0.075], [0.262, 0], [0.25, 0.075], [0.215, 0.15], [0.165, 0.115], [0.09, 0.062], [0.0, 0.075]], 0.055, { y: 0.62, r: 0.03 }); }
+  function axeHead(b) { b.slab([[0.0, -0.075], [0.09, -0.062], [0.165, -0.115], [0.215, -0.15], [0.25, -0.075], [0.262, 0], [0.25, 0.075], [0.215, 0.15], [0.165, 0.115], [0.09, 0.062], [0.0, 0.075]], 0.055, { y: 0.62, r: 0.03, c: '$blade' }); }
 
   // ---------------------------------------------------------------- a person
   // look: { shirt, stripe (the check's dark lines; plaid: false for a plain shirt), pants, hat, cuff, skin, beard, hair,
@@ -221,55 +272,56 @@
   // are carried in the arms), style (a customer's top: 0 a tee, 1 a hoodie, 2 a jacket), hairKind (a bare head: short,
   // curly, long, swept), and for the shop's outfits (looks.js) bib, cape, badge, boots, glow (shirt, hat and cape shine a little) }
   var EYES = ['#5a3a1e', '#3f6fae', '#3f8a5a', '#6a4a2c'];
-  function person(look) {
+  // mine: the player's own, whose axe head stays a shape by itself (world.js turns it to gold)
+  function person(look, mine) {
     look = look || {};
     var g = new THREE.Group(), body = new THREE.Group(), own = [], q = lite() ? 'l' : 'h'; g.add(body);
     var shirt = look.shirt || '#e8453c', pants = look.pants || '#3c6fd8', skin = look.skin || '#f6c9a0', beard = look.beard == null ? '#7a4524' : look.beard, hair = look.hair || beard || '#4a2f1a';
     var hat = look.hat || '#e8453c', packC = look.pack || '#8a5a32', cuff = look.cuff || '#ffffff', hk = look.hatKind === 'none' ? 'none' : HAT[look.hatKind] ? look.hatKind : 'beanie', plain = look.plaid === false, glow = look.glow || '';
     var pal = { shirt: plain ? shirt : '#ffffff', shirt2: plain ? dark(shirt, 0.86) : mix(shirt, look.stripe || '#2b1a1a', 0.32), pants: pants, turn: mix(pants, '#ffffff', 0.32), boots: look.boots || '#7a4e2c', skin: skin, skin2: dark(skin, 0.82), nose: mix(dark(skin, 0.95), '#ff7a6a', 0.16), blush: mix(skin, '#ff7f8e', 0.42), brow: hair, beard: beard || '#4a2f1a', hair: hair,
       eye: look.eye || EYES[(shirt.charCodeAt(1) + skin.charCodeAt(2) + hair.charCodeAt(3)) % 4], hat: hat, hat2: dark(hat, 0.9), cuff: cuff, apron: look.apron, apron2: look.apron && dark(look.apron, 0.84), bib: look.bib, bib2: look.bib && dark(look.bib, 0.78), badge: look.badge || '#ffd23f', cape: look.cape, pack: packC, pack2: dark(packC, 0.84) };
-    var gl = glow ? { glow: glow } : null, fab = plain ? gl : { mat: plaid(shirt, look.stripe || '#2b1a1a') };
+    pal.blade = '#cfd8e3';
+    var GL = [0, 0, 0, glow ? 1 : 0], FAB = plain ? GL : [1, 0, 0, 0], FACE = [0, 1, 0, 0], NONE = [0, 0, 0, 0], bones = [body], parts = [];
+    function part(on, key, draw, kind, z) { var sh = SHAPE[key]; if (!sh) { sh = SHAPE[key] = C(); draw(sh); } var i = bones.indexOf(on); if (i < 0) i = bones.push(on) - 1; parts.push({ key: key, sh: sh, bone: i, z: z || 0, kind: kind || NONE }); }
     // legs turn at the hip
-    function legAt(x) { var p = new THREE.Group(); p.position.set(x, 0.62, 0); put(p, own, 'leg' + q, pal, leg); body.add(p); return p; }
+    function legAt(x) { var p = new THREE.Group(); p.position.set(x, 0.62, 0); part(p, 'leg' + q, leg); body.add(p); return p; }
     var legL = legAt(-0.14), legR = legAt(0.14);
     var bits = { noPack: look.noPack, style: look.style || 0, apron: look.apron, bib: look.bib, badge: look.badge, cape: look.cape, pack0: !look.noPack };
-    put(body, own, 'bits' + q + [!!bits.noPack, bits.style, !!bits.apron, !!bits.bib, !!bits.badge, !!bits.cape], pal, bodyBits(bits));
-    put(body, own, 'shirt' + q, pal, shirtBody, copy(fab));
-    if (look.cape) put(body, own, 'cape' + q, pal, cape, copy(gl));
+    part(body, 'bits' + q + [!!bits.noPack, bits.style, !!bits.apron, !!bits.bib, !!bits.badge, !!bits.cape], bodyBits(bits));
+    part(body, 'shirt' + q, shirtBody, FAB);
+    if (look.cape) part(body, 'cape' + q, cape, GL);
     // the head, big and round
     var head = new THREE.Group(); head.position.set(0, 1.66, 0); body.add(head);
     var hd = hk === 'none' ? HAIR[look.bun ? 'bun' : look.hairKind || 'short'] : HAT[hk], hn = hk === 'none' ? (look.bun ? 'bun' : look.hairKind || 'short') : hk;
-    if (glow && hk !== 'none') { put(head, own, 'face' + q + !!beard, pal, face(!!beard)); put(head, own, 'hat' + q + hn, pal, hd, { glow: glow }); }
-    else put(head, own, 'head' + q + !!beard + hn, pal, function (b) { hd(b); face(!!beard)(b); });
-    head.children.forEach(function (m) { m.receiveShadow = false; });   // a wide brim would turn the whole face to shade, and the face is what you look at
-    put(head, own, 'eyes' + q + !!beard, pal, eyes(!!beard), { kind: 'basic' });
+    if (glow && hk !== 'none') { part(head, 'face' + q + !!beard, face(!!beard), FACE); part(head, 'hat' + q + hn, hd, [0, 1, 0, 1]); }
+    else part(head, 'head' + q + !!beard + hn, function (b) { hd(b); face(!!beard)(b); }, FACE);   // (no shade falls on a face: it is what you look at)
+    part(head, 'eyes' + q + !!beard, eyes(!!beard), [0, 1, 1, 0]);
     // arms turn at the shoulder. Sleeves are rolled up, short on a tee, long on a hoodie or jacket
     var sl = look.noPack ? (look.style ? 'long' : 'tee') : 'roll', from = { roll: -0.24, tee: -0.14, long: -0.34 }[sl];
     function armAt(x) {
       var p = new THREE.Group(), s = x < 0 ? -1 : 1; p.position.set(x, 1.24, 0); body.add(p);
-      if (plain && !glow) put(p, own, 'arm' + q + sl + s, pal, function (b) { sleeve(sl)(b); hand(s, from)(b); });
-      else { put(p, own, 'sleeve' + q + sl, pal, sleeve(sl), copy(fab)); put(p, own, 'hand' + q + sl + s, pal, hand(s, from)); }
+      part(p, 'sleeve' + q + sl, sleeve(sl), FAB); part(p, 'hand' + q + sl + s, hand(s, from));
       return p;
     }
     var armL = armAt(-0.43), armR = armAt(0.43);
     // the axe, held in the right hand (world.js swaps the head's material when it is gold)
     var axe = new THREE.Group(); axe.position.set(0, -0.48, 0.05); axe.rotation.x = -1.4; armR.add(axe);
-    if (look.axe !== false) put(axe, own, 'haft', pal, haft);
-    var blade = put(axe, own, 'axehead', pal, axeHead, { mat: M.mat('#cfd8e3') });
-    axe.visible = look.axe !== false;
+    var blade = null; axe.visible = look.axe !== false;
+    if (axe.visible) part(axe, 'haft', haft);
+    if (mine) blade = put(axe, own, 'axehead', pal, axeHead, { mat: M.mat('#cfd8e3') }); else if (axe.visible) part(axe, 'axehead', axeHead);
     // a phone, for helpers caught scrolling instead of working (shown by the world when they slack)
     var ph = new THREE.Group(); ph.position.set(0, -0.6, 0.1); ph.rotation.x = 0.4; armL.add(ph);
     var phone = put(ph, own, 'phone', pal, function (b) { b.box(0.17, 0.26, 0.035, { r: 0.016, c: '#2b2d42' }).box(0.05, 0.012, 0.04, { y: 0.112, r: 0.003, c: '#5d6b82' }); }, { shadow: false });
     var screen = put(ph, own, 'screen', pal, function (b) { b.box(0.14, 0.21, 0.006, { z: 0.019, r: 0, c: '#7fe3ff' }); [[0.06, '#ffffff'], [0.02, '#ff8fb4'], [-0.03, '#ffffff'], [-0.07, '#ffd23f']].forEach(function (q2, i) { b.box(0.05 + 0.03 * (i % 2), 0.02, 0.006, { x: -0.02, y: q2[0], z: 0.023, r: 0, c: q2[1] }); }); }, { kind: 'basic' });
     phone.visible = screen.visible = false;
-    if (look.clip) put(armL, own, 'clip', pal, function (b) { b.put({ y: -0.53, z: 0.14, rx: 0.9 }, function () { b.box(0.34, 0.43, 0.03, { r: 0.02, c: '#c98b4b' }).box(0.28, 0.35, 0.012, { y: -0.015, z: 0.02, r: 0.004, c: '#ffffff' }).box(0.12, 0.05, 0.03, { y: 0.19, z: 0.025, r: 0.012, c: '#8a95a8' }); for (var i = 0; i < 4; i++) b.box(0.2 - 0.03 * (i % 2), 0.014, 0.006, { x: -0.01, y: 0.09 - i * 0.065, z: 0.028, r: 0, c: i === 1 ? '#2ec46b' : '#8a95a8' }); }); });
+    if (look.clip) part(armL, 'clip', function (b) { b.put({ y: -0.53, z: 0.14, rx: 0.9 }, function () { b.box(0.34, 0.43, 0.03, { r: 0.02, c: '#c98b4b' }).box(0.28, 0.35, 0.012, { y: -0.015, z: 0.02, r: 0.004, c: '#ffffff' }).box(0.12, 0.05, 0.03, { y: 0.19, z: 0.025, r: 0.012, c: '#8a95a8' }); for (var i = 0; i < 4; i++) b.box(0.2 - 0.03 * (i % 2), 0.014, 0.006, { x: -0.01, y: 0.09 - i * 0.065, z: 0.028, r: 0, c: i === 1 ? '#2ec46b' : '#8a95a8' }); }); });
     // the stack sits here. Customers carry what they buy in their arms
     var back = new THREE.Group(); back.position.set(0, 0.9, -0.38); body.add(back);
-    if (look.noPack) back.position.set(0, 0.55, 0.42); else put(back, own, 'pack' + q, pal, pack).position.z = look.cape ? -0.12 : 0;   // (over a cape)
-    g.userData = { body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phone: [phone, screen], phase: Math.random() * 6, skins: own };
+    if (look.noPack) back.position.set(0, 0.55, 0.42); else part(back, 'pack' + q, pack, NONE, look.cape ? -0.12 : 0);   // (over a cape)
+    var one = whole(g, own, parts, bones, pal, plain ? null : plaid(shirt, look.stripe || '#2b1a1a'), glow);
+    g.userData = { whole: one, body: body, legL: legL, legR: legR, armL: armL, armR: armR, head: head, axe: axe, blade: blade, back: back, phone: [phone, screen], phase: Math.random() * 6, skins: own };
     return g;
   }
-  function copy(o) { var q = {}; for (var k in o) q[k] = o[k]; return q; }
 
   M.person = person; M.refold = refold;
 })();

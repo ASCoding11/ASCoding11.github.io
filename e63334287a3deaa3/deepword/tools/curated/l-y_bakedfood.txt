@@ -35,6 +35,9 @@ ham
 banana bread
 meatloaf
 --- 30
+Pastry
+roast dinner
+Fish fingers
 
 [gem]
 souffle
@@ -43,3 +46,18 @@ yorkshire pudding
 popovers
 beef wellington
 quiche
+
+[drop]
+happy pizza
+
+[add]
+Pastry|pastries
+Fish fingers
+Pudding
+Toad in the hole
+roast dinner|roast
+chicken nuggets|nuggets
+pavlova cake|pavlova
+victoria sponge cake|victoria sponge
+flapjack biscuit|flapjack|flapjacks
+french fries|chips|oven chips

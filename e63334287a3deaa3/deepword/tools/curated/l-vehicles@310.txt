@@ -3,14 +3,9 @@ prompt: 310 | Name a vehicle
 # and a moving staircase are machines in a building, not vehicles, and they would otherwise pay 90 as "deep cuts".
 # The said order, lures and gems of this question are the list file's.
 
-[said]
-
-[lure]
-
-[deep]
-
-[gem]
-
 [drop]
 elevator
 escalator
+
+[add]
+Tesla

@@ -45,3 +45,11 @@ Hoatzin
 Giant otter
 Bush dog
 Coati
+
+[drop]
+western long beaked echidna
+
+[add]
+Mara
+Blue-footed booby
+Pink river dolphin|river dolphin

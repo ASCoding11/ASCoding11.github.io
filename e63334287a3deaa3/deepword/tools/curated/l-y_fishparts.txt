@@ -35,6 +35,22 @@ Back
 Cartilage
 Lips
 --- 30
+Eggs
+Backbone
+Meat
+Blood
+Skeleton
+Liver
+Ribs
+Fillet
+Whiskers
+Shark fin
+Shark teeth
+Throat
+Pelvic fin
+Nostrils
+Fat
+Muscle
 
 [gem]
 Swim bladder
@@ -44,3 +60,447 @@ Operculum
 Barbel
 Melon
 Gill slits
+
+[add]
+Pelvic girdle
+Pectoral girdle
+Ventral fin
+Gill opening
+Gill chamber
+Scute
+Lateral keel
+Caudal keel
+Nictitating membrane
+Third eyelid
+Labial furrow
+Clasper
+Cloaca
+Rectal gland
+Spiral valve
+Pancreas
+Gonads
+Testes
+Milt
+Caviar
+Egg sac
+Yolk sac
+Dorsal spine
+Pectoral spine
+Venom gland
+Maxillary barbel
+Chin barbel
+Nasal barbel
+Premaxilla
+Dentary
+Hyomandibula
+Branchiostegal rays
+Branchiostegal membrane
+Preoperculum
+Suboperculum
+Interoperculum
+Opercular flap
+Inner ear
+Weberian apparatus
+Neuromast
+Lateral line canal
+Lateral line scale
+Ctenoid scale
+Cycloid scale
+Ganoid scale
+Placoid scale
+Slime coat
+Fin membrane|fin web
+Soft rays
+Spiny rays
+Lepidotrichia
+Ceratotrichia
+Fin fold
+Tail fork
+Forked tail
+Upper lobe
+Lower lobe
+Heterocercal tail
+Homocercal tail
+Caudal notch
+Precaudal pit
+Pseudobranch
+Gill lamellae
+Gill bars
+Esophageal sac
+Gizzard
+Pyloric sphincter
+Abdomen
+Underbelly
+Flank
+Dorsum
+Nape
+Forehead
+Crown
+Eye socket
+Orbit
+Iris
+Retina
+Cornea
+Tapetum lucidum
+Eyelid
+Eyestalk
+Olfactory bulb
+Olfactory rosette
+Lateral line system
+Electroreceptors
+Pit organs
+Esca
+Illicium
+Saw
+Sawfish rostrum
+Hammer
+Cephalofoil
+Wing
+Pectoral wing
+Barbed spine
+Venomous spine
+Sting
+Cephalic fins
+Cephalic lobes
+Horns
+Disc
+Spinal column
+Notochord
+Neural spine
+Haemal spine
+Pin bones
+Rib bones
+Belly flap
+Collar
+Tail meat
+Loin
+Steak
+Fish oil
+Fish liver oil
+Cod liver
+Shark fin
+Shark teeth|shark tooth
+Shark liver oil
+Whalebone
+Ambergris
+Whale oil
+Blubber layer
+Pectoral flipper
+Baleen fringe
+Bristles
+Hair follicles
+Ear plug
+Earwax plug
+Ear canal
+Melon fat
+Phonic lips
+Monkey lips
+Junk
+Case
+Spermaceti case
+Acoustic fat
+Jaw fat
+Pan bone
+Teeth sockets
+Conical teeth
+Peg-like teeth
+Narwhal tusk
+Splash guard
+Twin blowholes
+Single blowhole
+Nasal plug
+Larynx
+Trachea
+Diaphragm
+Uterus
+Umbilical cord
+Mammary glands
+Navel|belly button|umbilicus
+Genital slit
+Mammary slit
+Bonnet
+Rete mirabile
+Red muscle
+White muscle
+Dark meat
+Heart chambers
+Atrium
+Ventricle
+Bulbus arteriosus
+Conus arteriosus
+Sinus venosus
+Gill arteries
+Dorsal aorta
+Head kidney
+Thymus
+Thyroid
+Pituitary gland
+Pineal gland
+Hypothalamus
+Cerebellum
+Optic lobes
+Brain case
+Cranium
+Jaw muscles
+Protrusible jaw
+Palatoquadrate
+Meckel's cartilage
+Hyoid
+Tooth plates
+Tooth rows
+Replacement teeth
+Serrated teeth
+Crushing teeth
+Gill teeth
+Throat teeth
+Vomer
+Palate
+Mouthparts
+Suction mouth
+Oral disc
+Oral sucker
+Labial cartilage
+Countershading
+Eye stripe
+Ocellus
+Fin spot
+Lure organ
+Bioluminescent organ
+Sucker disc
+Suction cup
+Remora sucking disc
+Pelvic sucker
+Walking fins
+Lobe fins
+Fleshy fins
+Fin base
+Dorsal saddle
+Tail base
+Tail tip
+Tail lobe
+Keel scales
+Prickles
+Armor plates|armor|plates
+Bony plates
+Shield
+Head shield
+Cheek spine
+Gill spine
+Preopercular spine
+Opercular spine
+Pelvic spine
+Air-breathing organ
+Labyrinth organ
+Gas gland
+Oval body
+Pneumatic duct|ductus pneumaticus|swim bladder duct
+Pyloric stomach
+Cardiac stomach
+Duodenum
+Hindgut
+Foregut
+Midgut
+Colon
+Bile duct
+Urinary bladder
+Ureter
+Mesonephros
+Opisthonephros
+Pronephros
+Corpuscles of Stannius
+Ultimobranchial gland
+Urophysis
+Caudal neurosecretory system
+Interrenal gland
+Chromaffin tissue
+Adrenal gland
+Lymphatic system
+Caudal vein
+Caudal artery
+Hepatic vein
+Cardinal vein
+Ventral aorta
+Afferent branchial artery
+Efferent branchial artery
+Oil globule
+Liver oil
+Nasal pit
+Nasal flap
+Olfactory lobe
+Telencephalon
+Diencephalon
+Mesencephalon
+Medulla oblongata
+Optic tectum
+Optic nerve
+Lateral line nerve
+Vagus nerve
+Mauthner cell
+Spinal nerves
+Myomeres
+Myosepta
+Epaxial muscle
+Hypaxial muscle
+Horizontal septum
+Jaw adductor
+Pterygiophores
+Radials
+Basals
+Hypural plate
+Urostyle
+Epurals
+Caudal vertebrae
+Precaudal vertebrae
+Centrum
+Neural arch
+Haemal arch
+Intermuscular bones
+Y bones
+Cleithrum
+Supracleithrum
+Posttemporal
+Coracoid
+Scapula
+Pelvic bone
+Basipterygium
+Frontal bone
+Parietal bone
+Nasal bone
+Lacrimal bone
+Infraorbital bones
+Suborbital bones
+Sclerotic ring
+Choroid
+Vitreous humor
+Fovea
+Semicircular canals
+Utricle
+Saccule
+Lagena
+Lapillus
+Sagitta
+Asteriscus
+Statoliths
+Hearing organ
+Gill rays
+Gill septum
+Gill pouch
+Branchial arches
+Branchial chamber
+Buccal cavity
+Opercular cavity
+Pharynx
+Tooth whorl
+Tooth bed
+Fangs
+Canine teeth
+Incisors
+Molars
+Beak
+Parrotfish beak
+Bony beak
+Mouth barbels
+Tentacles
+Fleshy tabs
+Skin flaps
+Cirri
+Crest
+Head crest
+Nuchal hump
+Forehead hump
+Cephalic horn
+Snout spine
+Barbel spines
+Venom sac
+Tail barb
+Stinging spine
+Whip tail
+Tail filament
+Fin filament
+Sail
+Dorsal sail
+Sail fin
+Banner fin
+Pennant fin
+Veil tail
+Lyre tail
+Fan tail
+Rounded tail
+Truncate tail
+Lunate tail
+Emarginate tail
+Pointed tail
+Double tail
+Caudal fin rays
+Dorsal fin rays
+Pectoral fin rays
+Pelvic fin rays
+Spiny dorsal fin
+Soft dorsal fin
+Pectoral disc
+Lateral stripe
+Fin margin
+Tooth enamel
+Enameloid
+Dentine
+Pulp cavity
+Shagreen
+Shark cartilage
+Egg case|egg capsule|mermaids purse
+Yolk
+Placenta
+Oviduct
+Shell gland
+Nidamental gland
+Epigonal organ
+Leydig organ
+Siphon sac
+Clasper groove
+Tympanic bulla
+Periotic bone
+Blowhole plug
+Nasal passages
+Vestibular sacs
+Lower jaw fat
+Mandibular fat pad
+Phalanges
+Vestigial hip bones
+Saddle patch
+Eye patch
+Chinstrap
+Leading edge
+Trailing edge
+Flipper tubercles
+Forestomach
+Main stomach
+Connecting stomach
+Reniculi
+Swim bladder|air bladder
+Fillet|filet
+Tail|fish tail|fishtail
+Fluke|whale tail|tail flukes
+Dorsal fin|top fin|back fin
+Pectoral fin|front fin
+Gills|gils|gillz
+Scales|scails|fish scales
+Light organ|light
+Throat grooves|pleats|throat pleats|rorqual pleats|ventral grooves
+Backbone|vertebra|back bone
+Barbel|feelers
+Esophagus|gullet
+Teeth|tooth|teath
+Tongue|tounge|tung
+Head|hed|fish head
+Heart|hart
+Mouth|mouf
+Brain|brane
+Stomach|tummy|bely
+Notch|fluke notch|median notch
+Tail stalk|caudal peduncle
+Operculum|gill plate
+Eyes|fish eyes
+Skin|fish skin
+Cheeks|fish cheeks
+Tusk|tusk tooth
+Sword|sword bill
+Jaw|jawbone

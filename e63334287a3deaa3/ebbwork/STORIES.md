@@ -95,7 +95,9 @@ bringing), `digFloor, sky` (`'day'`, `'cellar'` or a name in `EWEnvs`). Stars: o
   graphics), `shade, rnd, house, fence, hedge, shed, thing, deco, tree, car, signTex, tex, bake, dress, merge, skirt,
   town, tube, linePts`, three's maths and the materials), and `H.parts` the finer ones (`Face` (a wall you can cut holes
   in), `sash, lintel, door, shopFront, bag, pump, generator, grate, wheel`). A geometry of your own needs
-  `H.dress(geometry, layer)` before it can use the shared materials.
+  `H.dress(geometry, layer)` before it can use the shared materials. Code that pushes points straight into a `Batch`
+  must also push three point numbers per triangle into its `i`. A story's own sky needs `renderOrder` 11 and `.xyww`
+  at the end of its vertex shader (see the one in `night.js`).
   `L` has the level's meshes (`L.drains, L.valves, L.leaks, L.deb, L.wm` (the water), `L.mats`).
 - `around(B, H, w, o)`: what lies past the edge of the map (by default grass and a ring of houses). `o = {bg (ground
   height at the edge), cx, cz}`. `H.skirt(B, w, bg, col, F)` lays a flat skirt and `H.town(B, w, bg, {skip(angle, x,

@@ -37,3 +37,209 @@ Randall Lineback
 Florida Cracker
 Nguni
 Galloway
+
+[add]
+Bale cattle
+Borgou
+Kapsiki
+Karamojong
+Kenana
+Sokoto Gudali
+Gudali
+Muturu
+Keteku
+Namchi
+Lugware
+Nandi cattle
+Nkone
+Tonga cattle
+Ovambo cattle
+Kavango cattle
+Pedi cattle
+Landim
+Malawi Zebu
+Madagascar Zebu
+Renitelo
+Small East African Zebu
+Mursi cattle
+Mbororo
+Maure cattle
+Peul cattle
+Toronke
+Lobi cattle
+Ghana Shorthorn
+Nilotic cattle
+Dinka cattle
+Nuer cattle
+Mongalla
+Toposa cattle
+Ogaden cattle
+Jiddu
+Danakil
+Oulmes Zaer
+Tidili
+Damietta cattle
+Northern Sudan Shorthorn
+Matsusaka
+Omi cattle
+Kumamoto Red
+Kochi Red
+Red Wagyu
+Black Wagyu
+Jinnan cattle
+Kazakh cattle
+Fujian cattle
+Wenling humped cattle
+Dabieshan cattle
+Leiqiong cattle
+Zhoushan cattle
+Bashan cattle
+Xuanhan cattle
+Wenshan cattle
+Dengchuan cattle
+Diqing cattle
+Zhaotong cattle
+Tibetan cattle
+Chinese Simmental
+Sanhe cattle
+Xinjiang Brown
+Chinese Red Steppe
+Minnan cattle
+Sumba Ongole
+Pesisir cattle
+Kedah-Kelantan
+Lao cattle
+Cambodian cattle
+Vietnamese Yellow cattle
+Batangas cattle
+Pyar Sein
+Shwe Ni
+Khariar cattle
+Kosali cattle
+Ladakhi cattle
+Lakhimi cattle
+Motu cattle
+Binjharpuri
+Ghumusari
+Dagri cattle
+Purnea cattle
+Thutho
+Shweta Kapila
+Himachali Pahari
+Nari cattle
+Sanchori
+Masilum
+Konkan Kapila
+Achai
+Gibrali
+Rojhan
+Pabna cattle
+Munshiganj cattle
+Terai cattle
+Thawalam
+Kholmogory
+Red Steppe
+Ukrainian Whitehead
+Ukrainian Red
+Suksun
+Pechora cattle
+Buryat cattle
+East Anatolian Red
+South Anatolian Red
+Turkish Grey Steppe
+Zavot
+Sarabi
+Golpayegani
+Najdi cattle
+Sistani
+Mazandarani cattle
+Taleshi cattle
+Dashtiari
+Damascus cattle
+Hassawi cattle
+Israeli Holstein
+Groningen White Headed
+Dutch Friesian
+Fries Roodbont
+Witrik
+Brandrode
+East Belgian Red and White
+Campine Red
+Brune
+Tarine
+Grigio Alpina
+Frisona Italiana
+Serrana de Teruel
+Serrana Negra
+Mostrenca
+Riggit Galloway
+Red Galloway
+Bo Riabhach
+British Friesian
+British Blue
+Danish Black-Pied
+Red Danish Dairy
+Polish Black-and-White
+Polish Whitebacked
+Polish Red-and-White
+Czech Red
+Slovak Pinzgau
+Romanian Grey Steppe
+Romanian Brown
+Bulgarian Grey
+Rhodope Shorthorn
+Bulgarian Red
+Slavonian Syrmian Podolian
+Greek Steppe
+Swiss Fleckvieh
+Eringer
+American Milking Devon
+American Lineback
+Charbray
+Simbrah
+Brahmousin
+Miniature Hereford
+Panda cow
+Gray Brahman
+Curraleiro
+Criollo Limonero
+Blanco Orejinegro
+Costeno con Cuernos
+Sanmartinero
+Harton del Valle
+Velasquez cattle
+Mambi de Cuba
+Taino cattle
+Chinampo
+Jamaica Red Poll
+Jamaica Black
+Mandalong Special
+Australian Red
+Australian Shorthorn
+Ox
+Bullock
+Yearling
+Feeder cattle
+Stocker cattle
+Polled cattle
+Mini cow
+Freemartin
+Dry cow
+Bobby calf
+Veal calf
+Cull cow
+Draft ox
+Springer heifer
+Dzo
+Zubron
+Cattalo
+Mithun
+Gayal
+Kouprey
+Wisent
+European bison
+American bison
+Highland coo
+Fighting bull
+Bucking bull
+Rodeo bull

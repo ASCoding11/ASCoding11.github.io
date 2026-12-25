@@ -50,3 +50,537 @@ Lobster tank
 Price scanner
 Loyalty card
 Coin counting machine
+
+[add]
+Shoppers|customers|shopper
+Store manager
+Assistant manager
+Shift supervisor
+Greeter
+Cart pusher|cart collector
+Stocker|shelf stacker
+Florist
+Customer service desk|customer service
+Service desk
+Lost and found
+Returns desk
+Lottery tickets|scratch cards|scratch offs
+Money order
+Western Union
+Check cashing
+Stamps
+Mailbox
+Phone cards
+Prepaid cards
+Bus passes
+Fishing licenses
+Cigarettes
+Tobacco
+Lighters
+Gum display
+Impulse buys
+Checkout lane|checkout|till
+Express lane
+Cash register
+Cash drawer
+Card terminal
+Pin pad
+Barcode scanner
+Barcode
+Bag carousel
+Bagging area
+Paper bags
+Plastic bags
+Tote bags
+Bag for life
+Shopping basket
+Rolling basket
+Hand basket
+Shopping trolley|trolley
+Cart wipes|sanitizing wipes
+Cart sanitizer station
+Child seat
+Kid-size cart|kids cart
+Race car cart
+Mobility scooter
+Automatic doors
+Sliding doors
+Turnstile
+Entrance gate
+Security tags
+Security gates|anti theft gates
+Shoplifting sign
+Mirrors|security mirror
+Convex mirror
+Monitors
+Self-checkout kiosk
+Scan and go
+Handheld scanner
+Price checker
+Price check
+Shelf labels
+Electronic shelf labels
+Unit price
+Clearance sticker|clearance
+Reduced to clear
+Markdown sticker
+Buy one get one sign|bogo
+End cap|end caps
+Display stand
+Cardboard display
+Promotional display
+Standee
+Banner
+Hanging signs
+Aisle markers
+Directory
+Store map
+Floor plan
+Shelf talkers
+Coupons dispenser|coupon dispenser
+Coupon booklet
+Circulars
+Recipe cards
+Recipe card display
+Magazine rack
+Tabloids
+Comic books
+Puzzle books
+Crossword books
+Greeting card aisle
+Birthday cards
+Sympathy cards
+Anniversary cards
+Valentine cards
+Party supplies
+Paper napkins
+Plastic cutlery|plastic forks|plastic spoons
+Disposable cups
+Red solo cups|solo cups
+Party hats
+Birthday candles
+Cake toppers
+Streamers
+Confetti
+Piñata
+Helium balloons
+Balloon tank
+Gift wrap
+Ribbon
+Bows
+Gift tags
+Scotch tape
+Envelopes
+Printer paper
+Copy paper
+Folders
+Binders
+Pencils
+Crayons
+Markers
+Highlighters
+Erasers
+Rulers
+Calculators
+Backpacks
+Lunch boxes
+Water bottles
+Thermos
+Travel mugs
+Mugs
+Glasses
+Dishes
+Bowls
+Silverware|cutlery
+Knives
+Kitchen knives
+Spatula
+Whisk
+Ladle
+Measuring cups
+Mixing bowls
+Baking pans|baking sheets
+Muffin tin
+Cake pan
+Frying pans
+Saucepans
+Oven mitts
+Pot holders
+Dish rack
+Kitchen towels
+Paper towel holder
+Trash cans
+Garbage bags
+Recycling bins
+Storage containers
+Food storage bags
+Freezer bags
+Sandwich bags
+Wax paper
+Cling film
+Foil pans
+Cupcake liners
+Skewers
+Birthday banners
+Grill
+Grill brush
+BBQ tools
+Charcoal briquettes
+Paper lanterns
+Citronella candles
+Tealights
+Air freshener
+Plug-in air freshener
+Scented candles
+Incense
+Potpourri
+Wax melts
+Flashlight
+Batteries display
+Light bulb aisle
+Power strip
+Phone chargers
+Charging cables
+Earbuds
+Headphones
+Phone cases
+Prepaid phones
+SIM cards
+Memory cards
+USB drives
+DVDs
+Video games
+Gift card mall
+iTunes cards
+Google Play cards
+Xbox gift cards
+PlayStation cards
+Netflix gift cards
+Amazon gift cards
+Visa gift cards
+Toy aisle
+Board games
+Puzzles
+Coloring books
+Playing cards
+Bubbles
+Sidewalk chalk
+Water guns
+Pool floats
+Beach balls
+Beach towels
+Sunscreen display
+Sun hats
+Seasonal aisle
+Christmas decorations
+Christmas lights
+Wrapping paper rolls
+Advent calendars
+Easter baskets
+Easter eggs plastic|plastic easter eggs
+Halloween masks
+Halloween decorations
+Fake cobwebs
+Pumpkin carving kits
+Valentines decorations
+Fourth of July flags
+Fireworks
+Sparklers
+Back to school supplies
+Glue sticks
+T-shirts
+Underwear
+Pajamas
+Slippers
+Gloves
+Hats
+Scarves
+Rain ponchos
+Reading glasses rack
+Sunglasses rack
+Jewelry
+Watches
+Hair clips
+Headbands
+Hair brushes
+Hairdryer
+Curling iron
+Straightener
+Shaving razors
+Razor blades
+Cotton pads
+Makeup brushes
+Mascara
+Lipstick
+Lip gloss
+Eyeliner
+Foundation
+Blush
+Concealer
+Eyeshadow
+Fake nails|press on nails
+False eyelashes
+Nail stickers
+Hair accessories
+Feminine products|tampons
+Panty liners
+Adult diapers|incontinence pads
+Baby wipes
+Baby shampoo
+Teething rings
+Baby monitor
+Baby clothes
+Onesies
+Baby socks
+Car seat cover
+Diaper rash cream
+Nursing pads
+Breast pump
+Kids toothbrush
+Kids toothpaste
+Bandaids for kids
+Pet aisle
+Cat scratcher
+Kitty litter
+Pet beds
+Bird cage
+Fish tank
+Aquarium gravel
+Pet shampoo
+Flea treatment
+Poop bags
+Pee pads
+Hamster wheel
+Hamster bedding
+Wood shavings
+Hay for rabbits
+Pet carrier
+Catnip
+Laundry aisle
+Detergent pods
+Bleach pens
+Laundry baskets
+Clothes hangers
+Clothespins
+Ironing board cover
+Starch spray
+Wrinkle release
+Fabric spray
+Sewing kit
+Safety pins
+Shoe laces
+Shoe insoles
+Super glue
+Duct tape
+Hooks
+Command strips
+Nails and screws
+Screwdrivers
+Hammer
+Tape measure
+WD-40
+Paint
+Paintbrushes
+Gardening gloves
+Seeds|seed packets
+Potting soil
+Fertilizer
+Watering can
+Bird feeder
+Bug killer
+Ant traps
+Roach spray
+Fly swatter
+Fly paper
+Rat poison
+Mosquito repellent
+Citronella
+Antifreeze
+Windshield washer fluid
+Car wax
+Tire gauge
+Jumper cables
+Ice scraper
+Rock salt
+Snow shovel
+Pool chlorine
+Ice machine
+Ice cream freezer
+Freezer aisle
+Refrigerated section
+Dairy case
+Glass doors
+Fridges
+Display cases
+Deli slicer
+Hot food bar
+Salad bar
+Rotisserie oven
+Bakery oven
+Microwaves
+Seating area
+Café
+Starbucks
+Sushi counter
+Fish counter
+Butcher counter
+Meat counter
+Cheese counter
+Olive bar
+Ticket dispenser|take a number|number dispenser
+Deli tickets
+Number display
+Bell
+Customer bell
+PA system|announcements
+Background music
+Store radio
+Store jingle
+Shopping music
+Muzak
+Air conditioning
+Heaters
+Ceiling tiles
+Fluorescent lights
+Skylights
+Floor tiles
+Shiny floors
+Floor scrubber
+Floor buffer
+Caution sign
+Cleaning cart
+Cardboard boxes
+Cardboard baler
+Stockroom|back room
+Storeroom
+Warehouse
+Shipping containers
+Delivery truck
+Trucks
+Hand truck|dolly
+Ladder
+Step stool
+Rolling ladder
+Box cutter
+Price gun
+Label gun
+Inventory scanner
+Shelving
+Racks
+Hooks on shelves
+Pegs
+Bins
+Dump bins
+Bulk bins
+Scoops
+Twist ties dispenser
+Bag sealer
+Rubber bands
+Produce stickers
+Sticker labels
+Glass jars
+Mason jars
+Canning supplies
+Plastic containers
+Egg cartons
+Milk crates
+Shopping cart corral
+Cart return area
+Handicap parking|disabled parking
+Electric car chargers|ev chargers
+Gas station
+Car wash
+Bike rack
+Bus stop
+Taxi stand
+Pickup lockers|amazon lockers
+Online order pickup
+Curbside pickup
+Pickup area
+Delivery drivers
+Instacart shoppers
+Bottle deposit
+Can return
+Recycling
+Charity collection
+Salvation Army bell ringer
+Girl Scouts selling cookies|girl scouts
+Fundraiser table
+Bake sale
+Petition signers
+Raffle
+Kiddie ride
+Mechanical horse
+Toy vending machines
+Sticker machine
+Arcade game
+Photo kiosk
+Passport photos
+Key cutting machine
+DVD rental kiosk
+Coinstar
+Money transfer
+Bill pay
+Bureau de change
+Post office counter
+Dry cleaning
+Shoe repair
+Optician
+Hair salon
+Nail salon
+Flu shots
+Vaccines
+Blood pressure cuff
+Weight scale
+Clinic
+Walk-in clinic
+Doctor
+Nurse
+Baby changing station
+Family restroom
+Drinking fountain
+Hand dryers
+Mirrors in the bathroom
+Toilet paper rolls
+Paper towel rolls
+Tissues boxes
+Wet floor
+Puddle
+Shopping list app
+Store app
+Loyalty points
+Rewards card
+Discount card
+Gift receipts
+Kindling
+Fire starters
+Camping gear
+Fishing gear
+Sports equipment
+Footballs
+Basketballs
+Bike pumps
+Yoga mats
+Dumbbells
+Exercise bands
+Bath towels
+Bed sheets
+Pillows
+Blankets
+Shower curtains
+Bath mats
+Toilet seat
+Toothbrush holder
+Picture frames
+Alarm clocks
+Home decor
+Artificial flowers
+Houseplants
+Succulents
+Orchids
+Cacti
+Herb pots
+Balloons bouquet
+Corsages
+Wreaths
+Pinecones

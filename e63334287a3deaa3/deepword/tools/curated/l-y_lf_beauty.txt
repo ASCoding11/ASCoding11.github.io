@@ -55,3 +55,549 @@ Edge control
 Pimple patches
 Press-on nails
 Self-tanner
+
+[add]
+lip pencil
+lip lacquer
+lip crayon
+lip butter
+lip topper
+lip liner pencil
+pink lipstick
+lip glaze
+lip serum
+lip treatment
+Burt's Bees
+Carmex
+Blistex
+Aquaphor lip
+Laneige lip mask
+Summer Fridays lip balm
+Dior lip glow oil
+eyebrow powder
+brow serum
+brow razor
+eyebrow scissors
+eyebrow stencil
+eye pencil
+kajal
+eyeliner pencil
+pencil eyeliner
+colored eyeliner
+white eyeliner
+cream eyeshadow
+glitter eyeshadow
+eyeshadow stick
+eye glitter
+lash primer
+lash extensions
+magnetic lashes
+lash lift
+lash tint
+individual lashes
+cluster lashes
+mink lashes
+lash comb
+spoolie
+heated eyelash curler
+finishing powder
+blotting papers
+blotting powder
+mattifying primer
+pore primer
+grip primer
+hydrating primer
+skin tint
+liquid foundation
+powder foundation
+cream foundation
+airbrush foundation
+serum foundation
+full coverage foundation
+liquid concealer
+stick concealer
+under-eye concealer
+color correcting concealer
+cream contour
+cream bronzer
+blush stick
+cheek tint
+liquid highlighter
+highlighter stick
+illuminator
+glow drops
+shimmer powder
+body glow
+body bronzer
+bronzing drops
+tanning lotion
+tanning oil
+tanning mousse
+tanning mitt
+gradual tanner
+tanning bed
+bronzing powder
+stippling brush
+kabuki brush
+foundation brush
+blending brush
+eyeshadow brush
+angled brush
+fan brush
+lip brush
+powder brush
+concealer brush
+brush cleaner
+makeup setting spray
+fixing spray
+face mist
+facial spray
+hydrating mist
+cleansing water
+foaming cleanser
+gel cleanser
+cream cleanser
+oil cleanser
+double cleansing
+cleansing brush
+Clarisonic
+Foreo
+silicone face scrubber
+facial exfoliator
+chemical exfoliant
+AHA
+BHA
+glycolic acid
+lactic acid
+mandelic acid
+azelaic acid
+vitamin E oil
+vitamin C cream
+peptide serum
+ceramide cream
+bakuchiol
+tretinoin
+adapalene|Differin
+hydroquinone
+sulfur mask
+spot treatment
+acne patches
+zit cream
+toner pads
+essence
+ampoule
+overnight mask
+sleeping mask
+hydrogel mask
+gel mask
+eye mask
+honey mask
+oatmeal mask
+avocado mask
+egg mask
+cucumber slices
+green tea mask
+rice water
+Korean skincare
+K-beauty
+J-beauty
+glass skin
+slugging
+face oil
+rosehip oil
+marula oil
+squalane oil
+facial oil
+moisturizing cream
+gel moisturizer
+water cream
+barrier cream
+cica cream
+centella
+snail cream
+Vaseline lip
+lanolin
+Bag Balm
+Eucerin
+Aveeno
+Lubriderm
+Jergens
+Gold Bond lotion
+Vanicream
+La Roche-Posay
+Vichy
+Avene
+Bioderma
+Paula's Choice
+The Inkey List
+Cosrx
+Laneige
+Sulwhasoo
+Innisfree
+Glow Recipe
+Tatcha
+Kiehl's
+Origins
+Clarins
+Shiseido
+SK-II
+La Mer
+Sunday Riley
+Kate Somerville
+Peter Thomas Roth
+Murad
+Dermalogica
+First Aid Beauty
+Youth to the People
+Bubble skincare
+Starface
+Hero Cosmetics|Mighty Patch
+Mario Badescu
+Pond's
+Noxzema
+St. Ives
+Clean and Clear
+Proactiv
+Biore
+Garnier
+Cetaphil cleanser
+Supergoop
+Black Girl Sunscreen
+Banana Boat
+Coppertone
+sun stick
+sunscreen spray
+mineral sunscreen
+SPF
+lip SPF
+after-sun lotion
+Charlotte Tilbury
+Pat McGrath
+Anastasia Beverly Hills
+Benefit Cosmetics
+Bobbi Brown
+Smashbox
+Milani
+Wet n Wild
+Essence makeup
+Physicians Formula
+Rimmel
+Max Factor
+Bourjois
+Almay
+Sally Hansen
+Essie
+OPI
+Revlon nail polish
+Dior
+YSL Beauty|Yves Saint Laurent Beauty
+Armani Beauty
+Tom Ford Beauty
+Givenchy
+Guerlain
+Hourglass
+Laura Mercier
+Make Up For Ever
+Kylie Cosmetics
+Morphe
+ColourPop
+Jeffree Star Cosmetics
+Ilia
+Kosas
+Saie
+Tower 28
+Milk Makeup
+Summer Fridays
+Rhode
+Haus Labs
+KVD Beauty
+It Cosmetics
+Ofra
+Sigma brushes
+Real Techniques
+EcoTools
+Mary Kay
+Avon
+Bare Minerals
+Juvia's Place
+Danessa Myricks
+Makeup Revolution
+Catrice
+Rare Beauty blush
+Dior Addict
+Chanel lipstick
+Lancome mascara
+Maybelline Lash Sensational
+Great Lash
+Benefit brow
+Too Faced Born This Way
+Fit Me foundation
+Laura Geller
+Pantene
+Head and Shoulders
+Herbal Essences
+Garnier Fructis
+TRESemme
+Suave
+Aussie
+OGX
+Dove shampoo
+Redken
+Paul Mitchell
+Moroccanoil
+Olaplex
+K18
+Kerastase
+Aveda
+Bumble and bumble
+Ouai
+Briogeo
+Shea Moisture
+Cantu
+Mielle
+Carol's Daughter
+As I Am
+Not Your Mother's
+Living Proof
+Batiste
+Amika
+Matrix
+Joico
+Biolage
+Got2b
+Schwarzkopf
+Clairol
+Nice'n Easy
+Manic Panic
+Splat
+Arctic Fox
+Garnier Nutrisse
+L'Oreal Excellence
+box dye
+semi-permanent dye
+temporary hair color
+hair color spray
+hair bleach
+toner shampoo
+silver shampoo
+blue shampoo
+anti-dandruff shampoo
+volumizing shampoo
+moisturizing shampoo
+sulfate-free shampoo
+co-wash
+cleansing conditioner
+deep conditioner
+protein treatment
+bond builder
+hot oil treatment
+keratin treatment
+Brazilian blowout
+perm
+relaxer
+texturizer
+silk press
+blowout
+hair cream
+hair paste
+matte paste
+styling cream
+curl custard
+curl gel
+flaxseed gel
+hair milk
+hair butter
+hair grease
+Blue Magic
+Murray's
+edge brush
+twist sponge
+locs gel
+loc butter
+braid spray
+braiding hair
+box braids
+cornrows
+twists
+crochet braids
+lace front wig
+tape-in extensions
+sew-in
+ponytail extension
+hair bun piece
+hair donut
+hair pins
+snap clips
+duckbill clips
+hair elastics
+hair bow
+hair ribbon
+hair scarf
+headwrap
+satin scarf
+silk scarf
+bandana
+hair comb
+teasing comb
+rat tail comb
+paddle brush
+boar bristle brush
+vent brush
+Tangle Teezer
+hot brush
+blowout brush|Revlon One-Step
+hot air brush
+curling wand
+hair crimper
+hot rollers
+flexi rods
+perm rods
+foam rollers
+pin curls
+satin heatless curler
+curl clips
+volumizing powder
+hair fiber
+Toppik
+root spray
+volumizing mousse
+shine spray
+frizz serum
+anti-frizz cream
+smoothing cream
+hair perfume
+hair mist
+hair vitamins
+biotin
+minoxidil|Rogaine
+hair growth oil
+rosemary oil
+peppermint oil
+batana oil
+Jamaican black castor oil
+hair tonic
+Brylcreem
+Dapper Dan
+beard balm
+beard wash
+beard trimmer
+beard brush
+beard dye
+mustache comb
+aftershave balm
+shaving soap
+shaving brush
+safety razor
+straight razor
+pre-shave oil
+alum block
+styptic pencil
+trimmer
+clippers
+body hair trimmer
+nose hair trimmer
+epilator
+waxing kit
+sugaring
+Nair
+Veet
+depilatory cream
+IPL device
+dermaplaning
+dermaplaning tool
+microdermabrasion
+microneedling
+derma roller
+chemical peel
+HydraFacial
+facial
+botox
+fillers
+lip filler
+red light therapy
+microcurrent device
+NuFace
+LED face mask
+skin fridge
+facial cupping
+face yoga
+nail polish top coat
+gel polish
+gel nails
+shellac
+builder gel
+poly gel
+nail tips
+nail forms
+nail drill
+nail buffer
+emery board
+cuticle pusher
+cuticle nipper
+nail brush
+nail strengthener
+nail hardener
+nail oil
+nail wraps
+nail gems
+nail charms
+French manicure
+manicure
+pedicure
+foot scrub
+foot peel mask|Baby Foot
+foot file
+callus remover
+heel balm
+body cream
+body polish
+body serum
+dry brush
+bath oil
+shower oil
+bar soap
+castile soap|Dr. Bronner's
+Lush
+Bath and Body Works
+Victoria's Secret body mist
+fragrance
+eau de parfum
+eau de toilette
+body splash
+roll-on perfume
+solid perfume
+perfume oil
+Chanel Coco Mademoiselle
+Miss Dior
+Baccarat Rouge
+Ariana Grande perfume
+Daisy by Marc Jacobs
+Viktor and Rolf Flowerbomb
+Dior Sauvage
+Bleu de Chanel
+Acqua di Gio
+Axe body spray
+Old Spice
+antiperspirant
+natural deodorant
+roll-on deodorant
+teeth whitening kit
+whitening toothpaste
+Crest Whitestrips
+veneers
+braces
+retainer
+lip gloss oil
+lip plumping gloss
+eyelid tape
+double eyelid tape
+fashion tape
+eyeglasses
+sunglasses
+nose strips
+pore vacuum
+blackhead remover tool
+comedone extractor
+pimple popper tool
+oil-absorbing sheets
+Beautyblender cleanser

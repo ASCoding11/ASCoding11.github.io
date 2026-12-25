@@ -35,6 +35,38 @@ chicken fat
 oil
 wesson
 --- 30
+rapeseed oil
+goose fat
+vegan butter
+Vegetable shortening
+almond oil
+chili oil
+Animal fat
+butter spray
+i can't believe it's not butter
+pork fat
+clarified butter
+country crock
+cooking oil
+light olive oil
+fish oil
+hemp oil
+land o'lakes
+Kerrygold
+beef fat
+mayonnaise
+cream
+brown butter
+garlic oil
+seed oil
+Saturated fat
+cocoa butter
+whipped butter
+Virgin olive oil
+pumpkin seed oil
+Lurpak
+cottonseed oil
+Olive oil spray
 
 [gem]
 schmaltz
@@ -43,3 +75,324 @@ walnut oil
 suet
 mustard oil
 flaxseed oil
+
+[add]
+Kerrygold
+President butter
+Plugra
+Challenge butter
+Tillamook butter
+Kirkland butter
+Lurpak|lurpak butter
+Echire butter
+Bordier butter
+Amul butter
+California olive ranch
+Colavita
+Filippo berio
+Carapelli
+Kirkland olive oil
+Graza
+Lucini
+Monini
+Cobram estate
+Vegetable shortening|shortening|vegetable fat|veg shortening
+Spry
+Trex
+Flora
+Benecol
+Promise margarine
+Imperial margarine
+Fleischmanns margarine
+Olivio
+Brummel and brown
+Miyokos butter
+Flora plant butter
+Utterly butterly
+Vitalite
+Blue band
+Rama margarine|rama
+High oleic sunflower oil
+High oleic canola oil
+Refined coconut oil
+Virgin coconut oil
+Fractionated coconut oil
+Cold pressed oil
+Expeller pressed canola oil
+Roasted peanut oil
+Virgin olive oil
+Pure olive oil
+Extra light olive oil
+Spanish olive oil
+Italian olive oil
+Tuscan olive oil
+Koroneiki olive oil
+Picual olive oil
+Hojiblanca olive oil
+Lebanese olive oil
+Tunisian olive oil
+Moroccan olive oil
+California olive oil
+Olio nuovo
+Unfiltered olive oil
+Flavored olive oil
+Blood orange olive oil
+Rosemary olive oil
+Chili olive oil
+Garlic olive oil
+Black truffle oil
+White truffle oil
+Porcini oil
+Lobster oil
+Shrimp oil
+Chicken oil
+Leaf lard
+Caul fat|caul
+Bone marrow
+Beef dripping|dripping
+Pan drippings
+Lamb fat
+Mutton tallow|mutton fat
+Sheep tail fat
+Bear fat
+Seal oil
+Horse fat
+Bison tallow
+Wagyu fat|wagyu tallow
+Manteca
+Salo
+Lardo
+Chorizo oil
+Desi ghee
+Cow ghee
+Buffalo ghee
+Vanaspati
+Dalda|dalda ghee
+Samneh|samna
+Mango butter
+Kokum butter
+Illipe butter
+Sal butter
+Palm shortening
+Palm olein
+Palm stearin
+Butter flavored shortening
+Baking spray
+Cooking spray
+Olive oil spray|spray olive oil
+Coconut oil spray
+Avocado oil spray
+Canola oil spray
+Frylight
+Blended oil
+Cashew oil
+Brazil nut oil
+Pine nut oil
+Black seed oil|nigella oil|kalonji oil
+Chia seed oil
+Oat oil
+Tigernut oil
+Baobab oil
+Moringa oil
+Rayu|la yu
+Lao gan ma
+Mala oil
+Hong you|red oil
+Confit oil
+Duck confit fat
+European butter
+French butter
+Danish butter
+Normandy butter
+Amish butter
+Goat butter
+Sheep butter
+Buffalo butter
+Raw butter
+Grass fed butter
+Sweet cream butter
+Light butter
+Stick butter
+Compound butter
+Herb butter
+Truffle butter
+Cinnamon butter
+Smoked butter
+Sea salt butter
+Plant butter
+Vegetable suet
+Atora
+Oleo|oleomargarine
+Louana
+Planters peanut oil
+Spectrum oil
+Chosen foods avocado oil
+Primal kitchen avocado oil
+Nutiva coconut oil
+Carrington farms coconut oil
+Kadoya sesame oil
+Dhara oil
+Fortune oil
+Saffola
+Sundrop oil
+Amul ghee
+Patanjali ghee
+Fourth and heart ghee
+Fatworks lard
+Goya olive oil
+La tourangelle
+Cottonseed shortening
+Hydrogenated oil
+Partially hydrogenated oil
+Interesterified fat
+Vegetable ghee
+Tub margarine
+Spreadable margarine
+Butter blend
+Olive oil spread
+Becel olive
+Flora light
+Clover butter
+Anchor spreadable
+Bertolli spread
+Country crock plant butter
+Land o lakes light
+Lurpak spreadable
+Bacon fat
+Duck dripping
+Goose dripping
+Turkey fat
+Turkey drippings
+Brisket fat
+Pork belly fat
+Anchovy oil
+Furikake butter
+Kimchi butter
+Gochujang butter
+Smoked olive oil
+Lemon infused oil
+Orange infused oil
+Chive oil
+Cilantro oil
+Mint oil
+Parsley oil
+Dill oil
+Tarragon oil
+Thyme oil
+Sage butter
+Rosemary butter
+Parmesan butter
+Blue cheese butter
+Tomato butter
+Sriracha butter
+Cajun butter
+Old bay butter
+Lime butter
+Animal fat|fat|animal fats|animal oil|meat fat
+Whale oil|blubber|whale blubber|whale fat
+Saturated fat|saturated fats
+Unsaturated fat|unsaturated fats|polyunsaturated fat|monounsaturated fat|polyunsaturated oil
+Trans fat|trans fats
+Nut oil|nut oils
+crisco|crisco oil|crisco shortening
+wesson|wesson cooking oil|wesson oil
+brown butter|browned butter|beurre noisette
+flaxseed oil|linseed oil|linseed
+schmaltz|chicken schmaltz
+fry oil|deep fryer oil
+beef tallow|rendered beef fat
+chicken fat|rendered chicken fat
+lard|pork lard|pig fat|lards
+extra virgin olive oil|evoo|evo|extra virgin|extra-virgin oil|evoo oil
+canola oil|canola|cannola oil|canola cooking oil
+olive oil|olive|oliv oil|olave oil|olive cooking oil
+vegetable oil|vegetable|veggie oil|vegie oil|veg oil|vegtable oil|vegatable oil|vegetable cooking oil
+coconut oil|coconut|cocnut oil|coco oil
+sesame oil|sesame|sesame seed oil|seseme oil
+sunflower oil|sunflower|sunflower seed oil|sun flower oil
+peanut oil|peanut|ground nut oil
+corn oil|corn|maize
+avocado oil|avocado|avacado oil|avocado cooking oil
+palm oil|palm
+grapeseed oil|grapeseed
+rapeseed oil|rapeseed
+walnut oil|walnut
+almond oil|almond
+bacon grease|bacon drippings|grease|bacon dripping
+pam|spray oil|pam spray|oil spray|pam cooking spray|non stick spray|nonstick spray
+Stork margarine|stork|stork butter
+cocoa butter|cacao butter
+margarine|margerin|marge|margerine|margarin|magarine
+fatback|salt pork|fat back
+pork fat|pork dripping
+mayonnaise|mayo|mayonaise
+argan oil|argan
+i can't believe it's not butter|cant believe its not butter
+truffle oil|truffle
+mustard oil|mustard
+soybean oil|soy oil|soya bean oil|soybean
+safflower oil|safflower
+ghee|gee|ghi
+hemp oil|hemp seed oil
+chili oil|chile oil|chili|chilli
+goose fat|goose grease
+rice bran oil|rice oil
+country crock|country crock margarine
+butter|budder
+canola oil|kanola oil
+peanut oil|peant oil
+corn oil|korn oil
+ghee|ghe|ghea
+crisco|krisco
+pam|pamm
+
+[drop]
+olive oil|oil and vinegar
+brown butter|brown sugar
+nutter butter
+feves au lard
+salade de pissenlit au lard
+pommes de terre au lard
+soupe au lard
+anointing oil
+tall oil
+fruit butter
+pear butter
+apricot butter
+peach butter
+cherry butter
+fig butter
+maple butter
+an butter
+anko butter
+lilikoi butter
+deep fried butter
+types of plant oils
+danish oil
+peppermint oil
+copaiba oil
+brominated vegetable oil
+pongamia oil
+tamanu oil
+vateria indica oil
+nagkesar seed oil
+kusum oil
+cocklebur oil
+stillingia oil
+stillingia tallow
+tonka bean oil
+bladderpod oil
+crambe oil
+snowball seed oil
+oiticica oil
+nepalese honey with tejpat oil
+discarded vegetable oil
+flax butter
+chia butter
+egg butter
+shark liver oil
+lumbang oil
+crisco oil
+wesson cooking oil
+browned butter
+linseed oil

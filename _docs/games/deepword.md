@@ -31,7 +31,10 @@ less in that prompt, so never an Abyss answer or a Seafloor find): the same unde
 so on), or one edit away (a letter wrong, missing, extra, or two swapped) for five letters or more with the first
 letter right, or two edits from nine letters typed, each only when exactly one known answer is that close; a list's
 guard names (`q` in its rank data, written by `curate.js apply` from `tools/guard.js`: well-known names one or two
-letters from an answer, like Iceland next to Ireland) are never guessed.
+letters from an answer, like Iceland next to Ireland, and number words like "eighty nine" next to 81) are never
+guessed (`BY_HAND` in `guard.js` holds the few pairs its rules can't find, like "horse racing" next to the equestrian
+events). Two names are only treated as the same thing there when one answer has both as spellings, never through a
+chain of answers: with this many answers a chain joins nearly everything, and Australia was read as Austria.
 
 **C, "Did you mean …?" buttons** (`suggest`, at most two; the player has to press one): known answers one edit away
 (two from seven letters), and one deep answer with the first letter right, one edit away from seven letters typed
@@ -89,6 +92,21 @@ for another question and run `node tools/plan.js` (it refuses a day without one 
 fourth themed question or a wrong question text); never touch a day that has come, and leave a week before the day
 you change.
 
+**Rewording a question** keeps its position, so change its words in every place at once: the `p(...)` line, its lines in
+`tools/calendar.txt`, and the first line of its curated file when that is a `prompt:` file (`l-<list>@<position>.txt` or
+`p<position>.txt`), or `curate.js apply` refuses. Then run `node tools/plan.js` and `apply`. Leave alone the words of a
+question that is a Mainstream board (`mainstream/boards.js` finds it by its words), was asked in the last 30 days (Past
+dives) or is planned for the coming week. Check the new words both ways: what they let in and what they shut out.
+
+**Taking a question out** means putting a new one in its place, because saved dives and the calendar name questions by
+position. Change its `p(...)` line (new words, a new list) and its calendar lines, write the list's top 20 in
+`prompts.js` or `prompts-2.js` and the rest in `tools/curated/l-<list>.txt`, and delete the curated files that end in
+its old position. When no other question uses the old list, delete that list's line, curated file and bank files too.
+Then run `node tools/handbank.js`, `plan.js` and `apply`. The same dates and Mainstream rules as for rewording hold.
+
+**A letter-count filter** sees the spaces in a name, so "exactly nine letters" has to allow for one (positions 505 and 1405
+to 1407): a plain `^.........$` takes "sea otter", which has eight, and refuses "polar bear", which has nine.
+
 **Before the end of 2027** plan the next year with `node tools/plan.js fill 20280101 20281231 [dates file]`, which
 asks the questions rested longest first (a `later | 1402 1403` line in the dates file names hard ones to leave for
 last; 2027 left out the 67 most specialist ones, which Practice still asks).
@@ -123,6 +141,11 @@ its head is in, or after 6 s without it), then its tails in parallel (`extFull`)
 tail is still loading, the air clock stops and the hint says "Checking the deep answers…" until it is in, so a right
 answer is never called wrong for loading late. The answers are merged after the hand-written list the way `M()`
 does, so the hand-written answers keep their weights.
+
+**After a change with many `[drop]` lines** run `node tools/prune.js`, then `apply`: it takes the dropped names out of the
+bank files themselves, so a phone downloads neither the wrong name nor the line that removes it, and the list accepts
+exactly what it did. Keep the `[drop]` lines (the next full build brings the names back); until then `curate.js check`
+warns that there is nothing to drop, which is fine.
 
 **What people say (`tools/curated/`):** one file per list (`l-<list>.txt`) and per filtered prompt that needs its
 own (`l-<list>@<prompt number>.txt`), in our own words: written with model help and checked line by line against the
@@ -226,7 +249,8 @@ there). The best depth shown is the deepest Daily dated on or after `RULES_FROM`
 `best`, which still only ever goes up. `RULES_FROM` is the device's first day on the six-value scoring, saved in
 `rulesFrom` the first time the new page runs: that day, or the next one when that day's Daily was already started or
 finished on the old page, so no Daily scored the old way counts, whatever day the update reaches the player.
-Practice serves random prompts and can be paused with Esc.
+Practice serves random prompts and can be paused: the Pause button at the top (`#pauseBtn`, practice only), Esc, or
+leaving the page while a prompt is open (`pauseAway`; not once the answer is up, when no air is used). The Daily never pauses.
 
 **Puffer Party button:** the menu has a Puffer Party group (`#pfGo`) under Blowfish Brawl that saves the name and
 opens `/e63334287a3deaa3/puffer-party/?from=dw`; Puffer Party then shows "‹ Deepword" as its Back pill. Puffer Party
@@ -295,7 +319,11 @@ data and room state don't depend on any of this.
 near-black navy with two small steps cut from each corner (`--cut`), aqua marks depth and the main buttons, pink the
 current prompt, the points and the send button, and faint scan lines (`#scan`) lie over everything. The menu and the
 results are open pages over the water, with no card. The answer box sits right under the question, so a phone's
-keyboard never covers it.
+keyboard never covers it. With the keyboard up on a phone (`pointer:coarse` only), an upright dive puts
+Quit, the depth, the points and the round buttons in one row, and a sliver (220 px or less, or 300 on an upright
+phone) shows only the prompt, the box and the line under it, so "isn't on the list" and "Did you mean" are always in
+view: `low()` sets the class `.low` on `#app` from `visualViewport`, because an iPhone's keyboard covers the page
+without making it shorter.
 
 **Sending an answer:** nothing on screen says whether an answer counts until it is sent (Dive and Brawl;
 `clearCheck` only clears the last message while typing); a wrong one can be tried again while there is air. The
@@ -342,3 +370,6 @@ entry, and name unlimited play in the "Buying items" part of `terms/`. Tests: `n
 e63334287a3deaa3/shop/tests/pass.test.mjs` (it fails while the two switches or prices disagree). Browser storage:
 `deepword:pass` (the last yes and whose it is), `deepword:pass-paid` (when a payment was just made, so the pass
 isn't offered again while the webhook is on its way) and, for the tab, `deepword:pass-preview`.
+
+**The notch and messages on phones:** `#top`, `.screen` and the sideways `.hud` keep at least the phone's own side margins
+(`safe-area-inset-left/right`). `#toast` wraps on phones and, during a dive, sits at the bottom instead of over the question.

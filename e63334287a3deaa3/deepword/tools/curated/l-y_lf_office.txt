@@ -50,3 +50,542 @@ Water cooler gossip
 Employee of the month plaque
 Suggestion box
 Paperweight
+
+
+[add]
+Filing cabinet drawer
+Hanging file folder|hanging folder
+Accordion folder|expanding file
+File box|banker's box|bankers box
+Magazine file
+Document holder
+Desk pad|desk blotter|blotter
+Wall calendar
+Appointment book
+Address book
+Legal pad
+Composition notebook
+Spiral notebook
+Steno pad
+Memo pad
+Message pad
+Graph paper
+Printer paper|copy paper
+Ream of paper
+Cardstock
+Letterhead
+Stationery
+Envelope moistener
+Postage stamp
+Postage meter|postage machine
+Postal scale
+Mailing label
+Shipping label
+Bubble mailer|padded envelope
+Packing tape
+Box cutter
+Tape gun
+Cardboard box
+Packing peanuts
+Bubble wrap
+Masking tape
+Duct tape
+Double-sided tape
+Washi tape
+Pencil sharpener
+Electric pencil sharpener
+Pen cup
+Pencil case
+Desk drawer organizer
+Paper clip holder
+Magnetic clip holder
+Map pins
+Cork board
+Pegboard
+Magnet board
+Fridge magnet
+Chalkboard
+Easel
+Presentation clicker|clicker
+Laser pointer
+Pointer stick
+Overhead projector
+Smart board
+TV screen
+Video conference camera
+Microphone
+Speaker
+Headphones
+Earbuds
+Cordless phone
+Cell phone
+Smartphone
+Tablet
+iPad
+Desktop computer
+Mac
+Dual monitors|second monitor
+Monitor stand|monitor riser
+Monitor arm
+Keyboard tray
+Wrist rest
+Ergonomic keyboard
+Wireless mouse
+Trackball
+Mouse cord
+HDMI cable
+Ethernet cable
+Network switch
+Server
+Server rack
+Hard drive
+External hard drive
+Flash drive|thumb drive
+SD card
+CD
+DVD
+Floppy disk
+Printer toner|toner cartridge
+Laser printer
+Inkjet printer
+3D printer
+Plotter
+Fax paper
+Copy machine paper jam|paper jam
+Shredder bin
+Shred bin
+Confidential bin
+Waste basket|wastebasket
+Recycling box
+Compost bin
+Paper recycling bin
+Desk chair mat|chair mat
+Rolling chair
+Guest chair
+Visitor chair
+Stool
+Bench
+Armchair
+Lounge chair
+Ottoman
+Coffee table
+Side table
+End table
+Credenza
+Hutch
+Cubby|cubbies
+Locker
+Mailbox|mail slot|pigeonhole
+Coat closet
+Coat hanger
+Hat rack
+Umbrella stand
+Shoe rack
+Plant stand
+Fake plant
+Peace lily
+Snake plant
+Pothos
+Spider plant
+Fern
+Flowers
+Vase
+Bouquet
+Artwork
+Framed certificate
+Trophy
+Plaque
+Calendar on the wall
+Digital clock
+Alarm clock
+Desk clock
+Hourglass
+Timer
+Desk toy
+Fidget spinner
+Rubik's cube
+Slinky
+Bobblehead
+Action figure
+Figurine
+Snow globe
+Mug of pens
+Tea kettle
+Electric kettle
+Espresso machine
+Keurig
+French press
+Coffee grinder
+Coffee beans
+Coffee filter
+Stir sticks|coffee stirrer
+Sugar packets
+Sweetener
+Milk
+Half and half
+Tea bags
+Hot chocolate
+Water dispenser
+Water fountain
+Ice machine
+Ice maker
+Toaster
+Toaster oven
+Dishwasher
+Sink
+Dish soap
+Sponge
+Dish rack
+Paper plates
+Plastic forks|plastic cutlery
+Napkins
+Paper napkins
+Lunch box|lunchbox
+Brown bag lunch
+Sandwich
+Salad
+Pizza
+Cookies
+Cupcakes
+Bagels
+Muffins
+Fruit bowl
+Snacks
+Chips
+Granola bar
+Candy
+Chocolate
+Peanuts
+Popcorn
+Energy drink
+Soda
+Bottled water
+Juice
+Vending machine snacks
+Calendar invite
+Board table
+Huddle room
+Phone booth
+Quiet room
+Mother's room|lactation room
+Kitchen|office kitchen|kitchenette
+Cafeteria
+Lobby
+Waiting room
+Hallway
+Corridor
+Stairwell
+Loading dock
+Parking lot
+Parking garage
+Bike rack
+Gym
+Shower
+Locker room
+Bathroom
+Hand dryer
+Soap dispenser
+Toilet paper
+Toilet
+Urinal
+Mirror in the bathroom
+Janitor
+Janitor's closet
+Mop
+Bucket
+Broom
+Vacuum
+Vacuum cleaner
+Cleaning supplies
+Disinfectant wipes
+Lysol
+Air purifier
+Humidifier
+Dehumidifier
+Ceiling fan
+Shades
+Skylight
+Fire alarm pull station
+Sprinkler
+Fire door
+Emergency exit
+Evacuation map
+AED|defibrillator
+First aid box
+Band-aids|bandages
+Aspirin
+Ibuprofen
+Painkillers
+Eye drops
+Hand cream
+Lip balm
+Kleenex
+Cough drops
+Sweater
+Cardigan
+Blazer
+Jacket
+Suit jacket
+Dress shirt
+Necktie
+Button-down shirt
+Slacks
+Khakis
+Pencil skirt
+Dress
+Heels
+Loafers
+Sneakers
+Lanyard badge
+Badge reader
+Turnstile
+Security desk
+Front desk
+Visitor log
+Sign-in sheet
+Guest book
+Visitor badge
+Name tag
+Employee
+Staff
+Team
+Administrative assistant
+Office manager
+Executive
+Vice president
+CFO
+COO
+Lawyer
+Paralegal
+Bookkeeper
+Clerk
+File clerk
+Typist
+Data entry clerk
+Programmer
+Software engineer
+Developer
+Designer
+Graphic designer
+Analyst
+Consultant
+Salesperson
+Account manager
+Marketing team
+HR manager
+Recruiter
+Payroll
+Customer service rep
+Call center
+Temp
+Contractor
+Client
+Customer
+Visitor
+Delivery person
+Courier
+Mail carrier
+Mailman
+Repairman
+Cleaner
+Facilities manager
+Office plant waterer
+Boss's office
+Corner office
+Private office
+Open office
+Open floor plan
+Cubicle wall
+Cubicle farm
+Partition
+Divider
+Room divider
+Hot desk
+Desk sharing
+Workstation
+Phone extension
+Voicemail
+Answering machine
+Intercom
+PA system
+Paging system
+Calendar reminder
+Schedule
+Minutes
+Meeting notes
+Presentation
+Slideshow
+Slide deck
+Proposal
+Budget
+Forecast
+Quarterly report
+Annual report
+Financial statement
+Balance sheet
+Receipt
+Expense report
+Purchase order
+Bill
+Forms
+Application
+Resume
+Job application
+Employee handbook
+Handbook
+Manual
+Policy manual
+Training manual
+Dictionary
+Thesaurus
+Encyclopedia
+Phone book
+Yellow pages
+Directory
+Catalog
+Brochure
+Pamphlet
+Flyer
+Newsletter
+Newspaper
+Journal
+Note
+Index card holder
+Rolodex card
+Business card file
+Card file
+Ledger
+Logbook
+Journal book
+Diary
+Clipboard with paper
+Pen and paper
+Pencil and paper
+Typewriter
+Typewriter ribbon
+Adding machine
+Cash register
+Cash box
+Petty cash
+Money
+Checkbook
+Credit card
+Company card
+Credit card machine
+Coins
+Envelope of cash
+Bank statement
+Lock box
+Key box
+Key rack
+Padlock
+Combination lock
+Security system
+Alarm system
+Motion sensor
+Sign
+Door sign
+Nameplate on the door
+Directory sign
+Welcome mat
+Doormat
+Logo
+Company logo
+Mission statement
+Banner
+Flag
+Map
+World map
+Globe
+Wall map
+Window plant
+Windowsill plant
+Office cat
+Goldfish
+Aquarium
+Birthday card
+Greeting card
+Thank you card
+Get well card
+Gift card
+Balloons
+Decorations
+Christmas tree
+Holiday decorations
+Tinsel
+Candy bowl
+Candy dish
+Cookie jar
+Jar of candy
+Potluck
+Free food
+Happy hour
+Team lunch
+Coffee break
+Lunch break
+Overtime
+Paycheck stub|pay stub
+Direct deposit
+Benefits
+Health insurance form
+W-2
+1099
+Tax return
+Filing system
+Outbox
+Email inbox
+Spam
+Zoom call
+Teams meeting
+Video call
+Conference call
+Microsoft Word
+Microsoft Outlook|outlook
+Google Docs
+Word document
+PDF
+Password
+Sticky note with a password
+Screen saver
+Desktop wallpaper
+Screensaver photo
+Computer virus
+Software
+Antivirus
+Help desk
+Tech support
+IT department
+Printer error
+Out of order sign
+Wet floor sign
+Cleaning cart
+Trash bag
+Garbage
+Litter
+Crumbs
+Clutter
+Mess
+Pile of paperwork
+Dust bunnies
+Cobweb
+Office politics
+Small talk
+Watercooler chat
+Rumors
+Drama
+Stress
+Boredom
+Yawning
+Noise
+Chatter
+Ringing phones
+Typing
+Keyboard clicking
+Silence
+Music
+Radio
+Background music
+Draft
+Sunlight
+Window view
+City view

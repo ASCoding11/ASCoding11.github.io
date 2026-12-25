@@ -839,6 +839,357 @@ Cookie dough|edible cookie dough|cookie dough bites
 Waffles|waffle|eggo|eggo waffles|frozen waffles|toaster waffles
 Pancakes|mini pancakes|pancake bites|scotch pancakes|pikelets|crepes|french toast sticks
 Cracker sandwiches|cheese sandwich crackers|ritz cheese crackers|austin crackers|keebler sandwich crackers|cheese cracker sandwiches
+Lay's Poppables|Poppables
+Deep River chips
+Boulder Canyon
+Late July
+Bare apple chips
+Sensible Portions
+Quest chips
+Grippo's
+Ballreich's
+Mikesell's
+Jays chips
+Nekot
+Captain's Wafers
+Cheez-It Grooves
+Premium crackers
+Simple Mills crackers
+Mary's Gone Crackers
+Emerald nuts
+Snyder's of Hanover
+Dot's pretzels
+Honey mustard pretzels
+Stuffed pretzels
+Peanut butter pretzels
+Kit Kat chunky
+Muddy buddies
+Cheddar crackers
+Cheese crisps
+Sargento Balanced Breaks
+Cheese and salami
+Jalapeño popper chips
+Chili lime peanuts
+Cajun trail mix
+Chocolate trail mix
+Banana bread
+Zucchini bread
+Pumpkin bread
+Apple turnover
+Quaker chewy bar
+Pure Protein bar
+Kind Breakfast
+Belvita Bites
+Kellogg's Rice Krispies Treats
+Nutri-Grain bites
+Annie's bunny grahams
+Sno-Caps
+Peppermint patty
+Gum
+Bubble gum
+Charms
+Sugar Daddy
+Bit-O-Honey
+Necco wafers
+Mary Janes
+Abba-Zaba
+Big Hunk
+Chick-O-Stick
+Zero bar
+Charleston Chew
+Clark bar
+Whatchamacallit
+Take 5
+Merci
+Celebrations
+Quality Street
+Heroes
+Roses
+Milk Tray
+Godiva
+Ghirardelli squares
+Dove chocolate
+Hershey's Nuggets
+Cookies and cream bar
+Ice breakers
+Sour Punch
+Black Forest gummies
+Watermelon slices candy
+Swedish berries
+Nibs
+Freeze-dried candy
+Fruit leather roll
+Date bars
+Peanut butter balls
+Rice crispy squares
+Seven-layer bars
+Lemon bars
+Magic cookie bars
+Puppy chow mix
+Monster cookie
+Snickerdoodle
+Lofthouse cookies
+Grasshopper cookies
+Pecan Sandies
+Fudge rounds
+Cinnamon twists
+Cheese danish
+Kolache
+Empanadita
+Sopapilla
+Chamoy pickle
+Cueritos
+Tamarindo candy
+De la Rosa marzipan
+Obleas
+Glorias
+Cajeta
+Bolis
+Tequeños
+Yuca fries
+Croquetas
+Pastelillos
+Papas rellenas
+Salchipapas
+Choclo con queso
+Pão de queijo bites
+Pastel de feira
+Pipoca
+Amendoim
+Paçoca
+Quindim
+Beijinho
+Medialunas
+Facturas
+Picada
+Garrapiñadas
+Torrejas
+Buñuelos
+Calzone
+Antipasto
+Arancini
+Supplì
+Focaccia
+Olive tapenade
+Tapas
+Patatas bravas
+Pintxos
+Croque monsieur
+Gougères
+Brezel
+Laugenbrezel
+Currywurst
+Frikandel
+Bitterballen
+Kroket
+Poffertjes
+Oliebollen
+Kibbeling
+Stroopwafel bites
+Pepernoten
+Karjalanpiirakka
+Kanelbulle
+Pierogi
+Zapiekanka
+Paluszki
+Krówki
+Pryaniki
+Sushki
+Semechki
+Pirozhki
+Blini
+Börek
+Simit
+Lahmacun
+Çiğ köfte
+Leblebi
+Kumpir
+Pita and tzatziki
+Spanakopita
+Tiropita
+Koulouri
+Loukoumades
+Sambousek
+Kibbeh
+Muhammara
+Baba ganoush
+Labneh dip
+Ka'ak
+Kunafa
+Basbousa
+Ma'amoul
+Dates with almonds
+Til ladoo
+Namak pare
+Samosa chaat
+Sabudana vada
+Bonda
+Bajji
+Mirchi bajji
+Paneer tikka
+Jhalmuri
+Chira bhaja
+Pitha
+Rasgulla
+Kaju katli
+Nankhatai
+Parle Monaco
+Hide & Seek
+Good Day biscuits
+Krackjack
+Bingo
+Too Yumm
+Cheetos Masala
+Tohato Caramel Corn
+Meiji Apollo
+Meiji Hello Panda
+Orion Choco Pie
+Lotte Choco Pie
+Custard cake
+Choco Boy
+Market O
+Odeng
+Eomuk
+Gyeranppang
+Dalgona
+Tteok
+Songpyeon
+Yakgwa
+Injeolmi
+Imagawayaki
+Senbei crackers
+Yaki onigiri
+Karaage
+Korokke
+Tamagoyaki
+Egg sandwich
+Fruit sando
+Char siu bao
+Egg waffle
+Bubble waffle
+Fish ball skewer
+Curry fish balls
+Stinky tofu
+Scallion pancake
+Jianbing
+Tea egg
+Lotus chips
+Shrimp toast
+Sesame balls
+Har gow
+Turnip cake
+Wang Wang rice crackers
+Spicy dried tofu
+Latiao
+Sunflower seeds in shell
+Watermelon seeds
+Melon seeds
+Dried mango slices
+Dried jackfruit
+Kerupuk
+Rempeyek
+Emping
+Martabak
+Kueh
+Kuih lapis
+Onde-onde
+Curry puffs
+Roti john
+Satay sticks
+Murtabak
+Kaya toast
+Ensaymada
+Pandesal
+Kwek kwek
+Otap
+Piaya
+Hopia
+Piattos chips
+Oishi prawn crackers
+Puto
+Kakanin
+Bibingka
+Banh mi
+Goi cuon
+Banh xeo
+Bánh tráng trộn
+Che
+Moo ping skewers
+Khanom krok
+Thai crispy pancakes
+Fried crickets
+Roti with condensed milk
+Mango with sticky rice
+Tod mun
+Vetkoek
+Fat cakes
+NikNaks
+Fritos Twists
+Suya
+Akara
+Groundnuts
+Kokoro
+Kelewele
+Meat pie
+Steak bake
+Crumpets with butter
+Hot buttered toast
+Welsh rarebit
+Squares
+Snaps
+Tayto
+King crisps
+Hunky Dorys
+Meanies
+Burts chips
+Pipers crisps
+Seabrook
+Malted milk biscuits
+Garibaldi biscuits
+Viennese whirls
+Millionaire's shortbread
+Rocky road
+Tiffin
+Fifteens
+Tablet
+Empire biscuit
+Chelsea bun
+Eccles cake
+Victoria sponge
+Fruit cake
+Mince pie
+Samboy chips
+Grain Waves
+Scotch Finger
+Monte Carlo
+Iced VoVo
+Kingston biscuits
+Mint Slice
+Caramello Koala
+Milo bar
+Milo cubes
+Violet Crumble
+Cherry Ripe
+Picnic
+Pineapple lumps
+Fantales
+Minties
+Allen's Snakes|snakes lollies
+Chicken Crimpy
+Jatz
+Sao
+Salada
+Vita-Weat
+Cruskits
+Rice Thins
+Corn Thins
+Ham and cheese toastie
+Sausage sizzle
+Pie floater
+Party pie
+Chiko roll
+Dim sim
+Potato cake
 
 [drop]
 # Data answers that only repeat a hand-written one (their spellings are given to it above), and one company name.

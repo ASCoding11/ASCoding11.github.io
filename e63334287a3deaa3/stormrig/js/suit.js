@@ -12,10 +12,13 @@
   S.lamps = function () { var p = SR.save.best.patrol; return p && p.lamps || 0; }; S.open = function (i) { var l = S.LIVERY[i]; return !!l && (!l.ch || !!SR.save.done[l.ch]) && (!l.lamps || S.lamps() >= l.lamps); };
   // black iron, brass, leather; the wreck's sea green and one red patch are the only paint
   var KET = { 9: { c: 0x363b41, p: 4 }, 10: { c: 0x64291f, p: 4 }, 11: { c: 0x46301f, u: 0x23170f }, 12: { c: 0x84492e }, 0: { c: 0x33594f, r: .55, k: .15, u: 0x4a4744, w: 1, p: 4 }, 15: { c: 0xc9bfa4, r: .7, k: 0, w: 1 }, 6: { c: 0x0a0806, r: .08, m: .1 }, 7: { c: 0x3a1a08 } };
+  function coat(i) { var l = S.LIVERY[i || 0]; return l && l.shell != null ? { 0: { c: l.shell }, 2: { c: l.trim }, 16: { c: l.trim }, 1: { c: l.under } } : {}; }
+  S.repaint = function (mat, i) { mat.userData.zones(coat(i)); };
   S.material = function (name, opts) {
-    opts = opts || {}; var z = name === 'kettle' ? KET : {}, lv = name === 'kittiwake' && S.LIVERY[opts.livery || 0]; if (lv && lv.shell != null) z = { 0: { c: lv.shell }, 2: { c: lv.trim }, 1: { c: lv.under } };
-    var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v' }); m.userData.u.uWet = R.wet; return m;
+    opts = opts || {}; var z = name === 'kettle' ? KET : coat(opts.livery);
+    var m = Rig.material({ coat: R.q.coat && name !== 'kettle', zones: z, dirt: name === 'kettle' ? .6 : .3, patch: R.light, key: 'v', lens: name === 'kettle', fine: name === 'kettle' ? 1.6 : 1 }); m.userData.u.uWet = R.wet; return m;
   };
+  R.later.push(function (L, add) { ['kettle', 'kittiwake'].forEach(function (n) { if ((L.rigs || []).indexOf(n) < 0) return; var m = S.material(n), r = Rig.make(Rig.protos[n], m); add(r.group, function () { r.dispose(); m.dispose(); }); }); });
   // whoever is inside the Kettle is a size bigger than they were: shoulders and hips set out, and padded canvas under the plate
   var PUFF = { thigh: .046, calf: .036, upperarm: .034, lowerarm: .022, spine: .034, pelvis: .036, clavicle: .02 };
   S.bulk = function (actor, k) {
@@ -36,6 +39,7 @@
     var tpl = SR.Chars.template(actor.body), rest = this.rest = {}, b = {}; tpl.updateMatrixWorld(true); tpl.traverse(function (o) { if (o.isBone) b[o.name] = o; }); for (var n in b) rest[n] = new M4().copy(b[n].matrixWorld).invert();
     this.jm = {}; this.stamp = 0; this.want = {}; this.s = {}; var sp = SPR[name]; for (var k in sp) { this.want[k] = 0; this.s[k] = { x: 0, v: 0 }; } this.t = Math.random() * 9; this.lodN = 0; this.shake = 0;
     var me = this; this.joints = function (j, d) { return me.joint(j, d); }; actor.sole = this.lift; actor.after = function (dt) { me.update(dt); }; actor.onLod = function (l) { me.lod(Math.min(l, 1)); };
+    if (name === 'kittiwake') { b = this.rig.by; b.cheek_l.def.slide = [.020, -.004, -.076]; b.cheek_r.def.slide = [-.020, -.004, -.076]; b.chin.def.slide = [0, -.031, -.034]; }
     this.lens = new T.Vector3(); this.chestF = new T.Vector3(); this.fist = { l: new T.Vector3(), r: new T.Vector3() }; this.jet = { l: new T.Vector3(), r: new T.Vector3(), bl: new T.Vector3(), br: new T.Vector3() }; this.jetD = { l: new T.Vector3(), r: new T.Vector3(), bl: new T.Vector3(), br: new T.Vector3() };
   }
   var SP = Suit.prototype, _inv = new M4(), _a = new T.Vector3(), _b = new T.Vector3(), _q1 = new T.Quaternion(), _q2 = new T.Quaternion(), _p1 = new T.Vector3(), _p2 = new T.Vector3(), _m = new M4(), _mk = new M4(), _s1 = new T.Vector3(1, 1, 1), _sc = new T.Vector3();
@@ -51,7 +55,8 @@
   function set(by, n, v) { var p = by[n]; if (p) p.turn = v; }
   SP.update = function (dt) {
     // seen from a way off, the plain model will do
-    if (this.a.isPlayer && this.rig.meshes.length > 1) { var cd = SR.R.camera.position.distanceTo(this.a.root.position), ln = cd > (this.far || 17) ? 1 : 0; if (ln !== this.lodN) this.lod(ln); }
+    // the plainer model far off; on Low always, but for close-ups: at that size only the rivets are missing, and it is a third of the triangles
+    if (this.a.isPlayer && this.rig.meshes.length > 1) { var cd = SR.R.camera.position.distanceTo(this.a.root.position), ln = cd > (this.far || (SR.R.qname === 'low' ? 2.4 : 17)) ? 1 : 0; if (ln !== this.lodN) this.lod(ln); }
     var by = this.rig.by, w = this.want, s = this.s, k; this.t += dt; this.stamp++; _inv.copy(this.a.root.matrixWorld).invert();
     for (k in s) { var c = SPR[this.name][k]; if (dt > 0) M.spring(s[k], w[k], c[0], c[1], Math.min(dt, 1 / 30)); }
     if (this.name === 'kittiwake') this.bird(by, s); else this.kettle(by, s, dt);
@@ -66,21 +71,23 @@
       set(by, 'vane0' + e, 1.62 * M.clamp(v + steer * v, 0, 1.15) + fl); set(by, 'vane1' + e, 1.12 * M.clamp(v, 0, 1.1) + fl * 1.6);
       set(by, 'pod' + e, (this.podA || 0) * s.pod.x + buzz * .02 * Math.sin(t * 57 + i * 3));
       set(by, 'forka' + e, 2.98 * s.fork.x); set(by, 'forkb' + e, 2.98 * s.fork.x);
-      set(by, 'shade' + e, M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x)); set(by, 'sprat' + e, -.95 * s.hatch.x);
+      set(by, 'shade' + e, st * (M.lerp(.4, 1.25, s.shade.x) + Math.sin(t * 1.3) * .02 * (1 - s.shade.x))); set(by, 'sprat' + e, -.95 * s.hatch.x);
       set(by, 'flapin' + e, .62 * s.flap.x); set(by, 'flapout' + e, .62 * s.flap.x);
       for (var f = 0; f < 3; f++) set(by, FEATHERS[f] + e, 0);
     }
-    set(by, 'brow', -1.05 * s.visor.x); set(by, 'cheek_l', .35 * s.visor.x); set(by, 'cheek_r', .35 * s.visor.x); set(by, 'chin', .5 * s.visor.x);
+    // the helmet opens: the brow and its glass go up, the cheeks swing out and run back along the jaw till the whole face is free from the side too
+    v = s.visor.x; set(by, 'brow', -1.05 * v); set(by, 'cheek_l', .30 * v); set(by, 'cheek_r', .30 * v); set(by, 'chin', .36 * v); by.cheek_l.slide = by.cheek_r.slide = by.chin.slide = v;
   };
   SP.kettle = function (by, s, dt) {
-    var t = this.t, c = Math.sin(t * (9 + 8 * (this.heat || 0))) * (.012 + .02 * (this.heat || 0)); this.ram = this.ram || { x: 0, v: 0 }; if (dt > 0) M.spring(this.ram, this.ramTo || 0, 38, .55, Math.min(dt, 1 / 30));
-    set(by, 'needle', -2.1 + 4.2 * M.clamp(s.needle.x, 0, 1.1) + Math.sin(t * 41) * .02); if (by.ram_head) by.ram_head.slide = this.ram.x; set(by, 'chimney_l', c); set(by, 'chimney_r', -c * .8); set(by, 'port', 2.1 * s.port.x); if (by.winch) by.winch.turn = this.reel || 0; set(by, 'belly', (this.doorOpen || -1.6) * s.door.x);
+    var t = this.t, c = Math.sin(t * (9 + 8 * (this.heat || 0))) * (.012 + .02 * (this.heat || 0)); this.ram = this.ram || { x: 0, v: 0 }; if (dt > 0) M.spring(this.ram, this.ramTo || 0, 38, .55, Math.min(dt, 1 / 30)); var j = this.jar = this.jar || { x: 0, v: 0 }; if (dt > 0) M.spring(j, 0, 30, .15, Math.min(dt, 1 / 30));   // (jar: every footfall rings in the chimneys)
+    set(by, 'needle', -2.1 + 4.2 * M.clamp(s.needle.x, 0, 1.1) + Math.sin(t * 41) * .02); if (by.ram_head) by.ram_head.slide = this.ram.x; set(by, 'chimney_l', c + j.x); set(by, 'chimney_r', j.x * .85 - c * .8); set(by, 'port', 2.1 * s.port.x); if (by.winch) by.winch.turn = this.reel || 0; set(by, 'belly', (this.doorOpen || -1.6) * s.door.x);
     if (by.boiler) { by.boiler.pos.x = Math.sin(t * 47) * .0018 * (1 + 3 * (this.heat || 0)); by.boiler.pos.y = Math.sin(t * 53) * .0018 * (1 + 3 * (this.heat || 0)); }
   };
   // where light, sparks and jets come out, in the world, from the drawn pose
   var LENS = new T.Vector3(0, 1.335, .185), JET = new T.Vector3(.085, .015, -.03), POD = new T.Vector3(.118, 1.13, -.265), DN = new T.Vector3(0, -1, 0), FW = new T.Vector3(0, 0, 1), _h = new T.Vector3();
   SP.points = function () {
-    var b = this.a.bones, bird = this.name === 'kittiwake'; this.at(bird ? 'core' : 'chest', LENS, this.lens); this.dirAt(bird ? 'core' : 'chest', FW, this.chestF);
+    var b = this.a.bones, bird = this.name === 'kittiwake'; if (bird && !this.rig.by.core.on) { var co = this.rig.by.core; co.m.copy(this.joints(co.joint, co.def)); }   // (another glass is in its place: the spot stays where it is)
+    this.at(bird ? 'core' : 'chest', LENS, this.lens); this.dirAt(bird ? 'core' : 'chest', FW, this.chestF);
     for (var i = 0; i < 2; i++) {
       var s = i ? 'r' : 'l', sx = i ? -1 : 1; b['hand_' + s].getWorldPosition(_h); b['lowerarm_' + s].getWorldPosition(_a); this.fist[s].copy(_h).add(_a.subVectors(_h, _a).normalize().multiplyScalar(bird ? .24 : .30));
       if (bird) { _a.set(JET.x * sx * 1.35, JET.y, JET.z); this.at('boot_' + s, _a, this.jet[s]); this.dirAt('boot_' + s, DN, this.jetD[s]); _a.set(POD.x * sx, POD.y, POD.z); this.at('pod_' + s, _a, this.jet['b' + s]); _a.set(0, -.86, -.5).normalize(); this.dirAt('pod_' + s, _a, this.jetD['b' + s]); }

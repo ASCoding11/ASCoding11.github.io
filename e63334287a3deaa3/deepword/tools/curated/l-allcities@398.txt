@@ -99,7 +99,6 @@ surat
 hefei
 jinan
 praha
-lyons
 berne
 thira
 poona
@@ -115,18 +114,12 @@ koeln
 vilna
 reval
 
-[lure]
-
-[deep]
-
 [gem]
 kotor
 lhasa
 sucre
 beppu
 nukus
-
-[add]
 
 [drop]
 barcelona
@@ -140,3 +133,29 @@ parramatta
 shepparton
 ayers rock
 gaza city
+oslo
+havana
+hampton
+warwick
+walker
+wheaton
+witney
+wantagh
+olathe
+brea
+blaine
+novi
+leawood
+holt
+lehi
+hays
+hove
+maywood
+modena
+oldham
+lugano
+dothan
+groves
+wushan
+fulham
+pooler

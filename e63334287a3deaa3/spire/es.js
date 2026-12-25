@@ -3,13 +3,13 @@
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD
   'Spire game view': 'Vista del juego Spire', 'of {n}': 'de {n}', 'Time': 'Tiempo', 'Tower': 'Torre',
-  'Finished · Section {a} of {b}': 'Llegaste · Sección {a} de {b}', 'Section {a} of {b}': 'Sección {a} de {b}',
+  'Finished': 'Llegaste', 'Finished · Section {a} of {b}': 'Llegaste · Sección {a} de {b}', 'Section {a} of {b}': 'Sección {a} de {b}',
   'Stage {a} of {b}': 'Etapa {a} de {b}', 'Easy · try {n}': 'Fácil · intento {n}', 'Normal · try {n}': 'Normal · intento {n}', 'Hard · try {n}': 'Difícil · intento {n}',
   'Starts in': 'Empieza en', 'Time left · 2×': 'Queda · 2×', 'Time left': 'Tiempo restante', 'Next tower': 'Próxima torre', 'Joining': 'Entrando', 'This stage': 'Esta etapa',
   'Watching': 'Mirando', 'Watching {n}': 'Mirando a {n}', 'Everyone else is done or gone': 'Los demás ya terminaron o se fueron',
   'Next': 'Siguiente', 'Climb again': 'Volver a escalar', 'Click to aim': 'Haz clic para apuntar',
   'to move · the mouse looks around': 'para moverte · el mouse mira', 'Push the': 'Empuja el', 'stick': 'joystick',
-  'to move · drag to look around': 'para moverte · arrastra para mirar', 'Space': 'Espacio', 'to jump': 'para saltar', 'Tap': 'Toca', 'JUMP': 'SALTA',
+  'to move · drag to look around': 'para moverte · arrastra para mirar', 'Left stick to move · right stick to look around': 'Palanca izquierda para moverte · derecha para mirar', 'Space': 'Espacio', 'to jump': 'para saltar', 'Tap': 'Toca', 'JUMP': 'SALTA',
   'Follow the': 'Sigue la', 'gold arrow': 'flecha dorada', 'up · red sends you back': 'hacia arriba · lo rojo te hace volver',
   'Find the way up · red sends you back': 'Busca el camino hacia arriba · lo rojo te hace volver',
   'shift lock on': 'shift lock', 'first person': 'primera persona', 'third person': 'tercera persona', 'restart': 'reiniciar', 'checkpoint': 'punto de control', 'menu': 'menú',
@@ -94,7 +94,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Next tower in a few seconds…': 'La próxima torre empieza en unos segundos…',
   // online
   'Getting the tower…': 'Cargando la torre…', 'Connecting…': 'Conectando…', 'Finding a tower…': 'Buscando una torre…',
-  'Invite link copied. Your friend opens it and enters the code to join.': 'Enlace copiado. Tu amigo lo abre e ingresa el código para unirse.',
+  'Invite link copied. Your friend opens it to join.': 'Enlace copiado. Tu amigo lo abre y entra.',
   'You were invited to room tw-{r}. Press Join.': 'Te invitaron a la sala tw-{r}. Toca Unirse.',
   "Couldn't reach the game database. If you're on a school or work network it may be blocking it; try another network, or play on your own.":
     'No se pudo llegar a la base de datos del juego. Si estás en la red de la escuela o del trabajo, puede estar bloqueada; prueba otra red o juega solo.',

@@ -1,0 +1,60 @@
+// Deadline Day: who made this transfer?
+import { guessGame, name, mode, KIT } from './_football.mjs';
+import { seen, notCounted, TODAY } from './_daily.mjs';
+const NIGHT = 'a puzzle finished after midnight counts for the day it was started';
+const HINTS = 'the card and the hints are true, one more after every miss, and all of them at the end', UNL = 'Unlimited keeps its own streak and the transfer you were on', TYPED = 'a name can be typed any way, and one nobody knows costs nothing', STATS = 'a missed day ends the streak, and the stats and the result you share tell the day as it was';
+const other = async t => (await t.eval(() => __game.cur().p.name)) === 'Wayne Rooney' ? 'Thierry Henry' : 'Wayne Rooney', win = async t => { await name(t, await t.eval(() => __game.cur().p.name)); t.need(await t.eval(() => __game.S.win), 'the right name did not win'); };
+export default guessGame('deadline-day', {
+  max: 6, answer: () => __game.cur().p.name, end: ['Got him', 'Out of guesses'],
+  hint: async (t, n) => t.same(await t.eval(() => [document.querySelectorAll('.hint.on').length, document.querySelector('#left').textContent]), [n, String(6 - n)], `hints open and guesses left after ${n} wrong names`),
+  rules: { [NIGHT]: { spec: { flags: seen('deadline-day'), date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+    const a = await t.eval(() => __game.cur().p.name); await name(t, a === 'Wayne Rooney' ? 'Thierry Henry' : 'Wayne Rooney'); await t.run(15000); await name(t, a); t.need(await t.eval(() => __game.S.win), 'the right name did not win');
+    t.same(await t.eval(() => Object.keys(JSON.parse(localStorage['daily:deadline-day']).days)), [TODAY], 'the day the win was written down for');
+    await t.run(3000); t.same([await t.text('#fbCdL'), await t.text('#fbCd'), await t.text('#fbS')], ['Next puzzle', 'Out now', '1'], 'the stats after a win past midnight');
+    await t.press('#fbSt .x'); t.same(await t.eval(() => [__game.S.done, /Dec 21/.test(document.querySelector('#meta').textContent)]), [false, true], 'the new day’s puzzle after the stats');
+    await name(t, await t.eval(() => __game.cur().p.name)); t.same(await t.eval(() => { const o = JSON.parse(localStorage['daily:deadline-day']); return [Object.keys(o.days), o.streak, o.wins]; }), [[TODAY, '20261221'], 2, 2], 'both days, the streak and the wins');
+  } }, 'a puzzle left open overnight makes way for the new one, unless it was begun': { spec: { flags: seen('deadline-day'), date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+    const away = async () => { await t.eval(() => __clk.away(true)); await t.run(15000); await t.eval(() => __clk.away(false)); await t.run(300); }, date = () => t.eval(() => document.querySelector('#meta').textContent.match(/Dec \d+/)[0]);
+    t.same(await date(), 'Dec 20', 'the day before midnight'); await away(); t.same(await date(), 'Dec 21', 'the day after a night away');
+  } }, 'a puzzle begun before midnight is still there in the morning': { spec: { flags: seen('deadline-day'), date: '2026-12-20T23:59:50-05:00' }, test: async t => {
+    const a = await t.eval(() => __game.cur().p.name); await name(t, a === 'Wayne Rooney' ? 'Thierry Henry' : 'Wayne Rooney'); await t.eval(() => __clk.away(true)); await t.run(15000); await t.eval(() => __clk.away(false)); await t.run(300);
+    t.same(await t.eval(() => [__game.S.g.length, document.querySelector('#meta').textContent.match(/Dec \d+/)[0], localStorage['deadline-day:day:20261221'] || null]), [1, 'Dec 20', null], 'the guess made, the day, and what the new day holds');
+  } }, [HINTS]: async t => {
+    // what the lists of transfers and players say of him, and what can be read on the page (a hint still shut says nothing)
+    const told = () => t.eval(() => { const c = FB_TRANSFERS[__game.S.i], p = FOOTBALL.players.find(p => p.name === c[0]); return { card: [FOOTBALL.CLUBS[c[1]][0], FOOTBALL.CLUBS[c[2]][0], String(c[3]), c[4]], hints: [FOOTBALL.NATIONS[p.nat][0], { GK: 'Goalkeeper', DF: 'Defender', MF: 'Midfielder', FW: 'Forward' }[p.pos], String(c[3] - p.born), p.name.split(' ').map(w => w[0] + '.').join(' ')] }; });
+    const read = () => t.eval(() => ({ card: ['#fromN', '#toN', '#yr', '#fee'].map(s => document.querySelector(s).textContent), hints: [...document.querySelectorAll('.hint b')].map(e => e.textContent) })), look = async (n, when) => { const want = await told(), got = await read(); if (n > 2 && got.hints[2]) got.hints[2] = got.hints[2].split(' ').includes(want.hints[2]) ? want.hints[2] : got.hints[2]; t.same(got, { card: want.card, hints: want.hints.slice(0, n) }, 'the card and the hints ' + when); };
+    const a = await t.eval(() => __game.cur().p.name), w = ['Zinedine Zidane', 'Wayne Rooney', 'Luka Modrić', 'Didier Drogba', 'Thierry Henry'].filter(n => n !== a); await look(0, 'at first'); for (let i = 0; i < 4; i++) { await name(t, w[i]); await look(i + 1, `after ${i + 1} wrong names`); }
+    await mode(t, 'unl'); for (let i = 0; i < 3; i++) { await look(0, 'of an unlimited transfer'); await win(t); await look(4, 'after the right name at once'); await t.press('#nextB'); }
+  }, [UNL]: async t => {
+    const streak = async () => +(await t.text('#meta')).match(/\d+/)[0]; await mode(t, 'unl'); t.same(await streak(), 0, 'the streak at first'); await win(t); await t.press('#nextB'); await win(t); t.same(await streak(), 2, 'the streak after two right names'); await t.press('#nextB');
+    await name(t, await other(t)); const S = await t.eval(() => __game.S); t.same(S.g.length, 1, 'guesses made'); await t.load(true); await mode(t, 'unl'); t.same([await t.eval(() => __game.S), await streak()], [S, 2], 'the transfer you were on and the streak after opening the game again');
+    for (const n of ['Zinedine Zidane', 'Gianluigi Buffon', 'Didier Drogba', 'Roberto Carlos', 'Manuel Neuer', 'Luka Modrić']) if (await t.eval(n => !__game.S.done && __game.cur().p.name !== n, n)) await name(t, n); t.same([await t.eval(() => [__game.S.done, __game.S.win]), await streak()], [[true, false], 0], 'finished and won, and the streak, after six wrong names');
+    await t.press('#nextB'); t.same(await t.eval(() => [__game.S.done, __game.S.g.length]), [false, 0], 'the next transfer: finished, guesses'); await win(t); t.same(await streak(), 1, 'the streak after the next right name'); await notCounted(t, 'deadline-day'); await t.press('#dailyB'); t.same(await t.eval(() => [__game.S.done, __game.S.g.length, document.querySelector('#askCard').hidden]), [false, 0, false], 'the puzzle of the day after it: finished, guesses, no box to type in');
+  }, [TYPED]: async t => {
+    // a transfer of somebody else's than the names typed here
+    await t.eval(() => { localStorage['deadline-day:unlcur'] = JSON.stringify({ i: __game.T.find(c => !/Mbapp|Modri|Ronaldo|Kant/.test(c.p.name)).i, g: [], done: false, win: false }); }); await mode(t, 'unl'); const made = () => t.eval(() => __game.S.g.map(i => FOOTBALL.players[i].name)), type = async s => { await t.press('#pick input'); await t.page.fill('#pick input', ''); await t.run(300); await t.page.keyboard.type(s); await t.run(50); };
+    await type('Xyzzyx Qwop'); await t.key('Enter'); t.same([await made(), await t.text('#left'), !!(await t.text('#pick .pmsg'))], [[], '6', true], 'guesses, guesses left and a word about it after a name nobody knows'); const l = ['Luka Modrić']; await type('MODRIĆ'); await t.key('Enter'); t.same(await made(), l, 'guesses after MODRIĆ'); await type('ngolo kante'); await t.key('Enter'); l.push("N'Golo Kanté"); t.same(await made(), l, 'guesses after ngolo kante');
+    await type('mbap'); await t.press('#pick .sugg li'); l.push('Kylian Mbappé'); t.same(await made(), l, 'guesses after mbap and a click on the first name in the list'); await type('ronaldo'); const second = await t.eval(() => document.querySelectorAll('#pick .sugg li')[1].firstChild.textContent); await t.key('ArrowDown'); await t.key('Enter'); l.push(second); t.same(await made(), l, 'guesses after ronaldo, the arrow down and Enter'); t.check(/Ronaldo/.test(second), 'the second name in the list for ronaldo is ' + second); t.same(await t.text('#left'), '2', 'guesses left after four names');
+  }, [STATS]: { spec: { flags: { ...seen('deadline-day'), 'daily:deadline-day': JSON.stringify({ v: 1, days: { 20261218: { done: true, win: true, score: 2, tries: 2, dist: '2' } }, played: 7, wins: 6, streak: 4, maxStreak: 5, last: '20261218', dist: { 2: 1, 3: 2, 4: 3, X: 1 } }) } }, test: async t => {
+    const stats = async () => { if (!await t.seen('#fbSt')) await t.press('#fbStats'); return t.eval(() => [['#fbP', '#fbW', '#fbS', '#fbM'].map(s => +document.querySelector(s).textContent), [...document.querySelectorAll('#fbD i')].map(e => +e.textContent), [...document.querySelectorAll('#fbD i')].findIndex(e => e.classList.contains('me'))]); };
+    t.same(await stats(), [[7, 86, 0, 5], [0, 1, 2, 3, 0, 0, 1], -1], 'played, won in a hundred, streak and best streak; how often in 1 to 6 guesses and not at all; today’s bar: after a day missed'); await t.press('#fbSt .x'); const a = await t.eval(() => __game.cur().p.name); await name(t, await other(t)); await win(t); await t.run(2000); const want = [[8, 88, 1, 5], [0, 2, 2, 3, 0, 0, 1], 1]; t.same(await stats(), want, 'the same after a win in two');
+    const shared = async button => { await t.eval(() => { navigator.clipboard.writeText = async s => { window.__copied = s; }; }); await t.press(button); return t.eval(() => __copied); }, text = await shared('#fbShare2'); t.check(/ 2\/6\n🟥🟩⬜⬜⬜⬜\n/.test(text), 'the result to share after a miss and a hit is ' + JSON.stringify(text)); t.check(!a.split(' ').some(w => text.includes(w)), 'the result to share gives the name away: ' + JSON.stringify(text));
+    await t.load(true); t.same(await stats(), want, 'the same after opening the game again'); await t.press('#fbSt .x'); t.same(await shared('#shareB'), text, 'the result to share after opening the game again');
+  } } },
+  breaks: [
+    { name: 'a late win counts for the new day', file: '../football-data/kit.js', find: 'return puzzleDay || today();', put: 'return today();', test: NIGHT },
+    { name: 'a miss opens no hint', find: 'S.done||miss>i', put: 'S.done', test: 'a wrong name helps, the right one wins' },
+    { name: 'a seventh guess', find: 'S.g.length>=MAX', put: 'S.g.length>MAX', test: '6 wrong names lose, the same one twice does not count' },
+    { name: 'the age is his age now', find: "'Turned '+(t.year-t.p.born)", put: "'Turned '+(2026-t.p.born)", test: HINTS },
+    { name: 'the clubs change places', find: "$('fromN').textContent=K.club(t.from)[0];$('toN').textContent=K.club(t.to)[0];", put: "$('fromN').textContent=K.club(t.to)[0];$('toN').textContent=K.club(t.from)[0];", test: HINTS },
+    { name: 'the hints stay shut at the end', find: 'S.done||miss>i', put: 'miss>i', test: HINTS },
+    { name: 'a loss keeps the unlimited streak', file: KIT, find: 'else u.streak = 0;', put: '', test: UNL },
+    { name: 'the transfer you were on is lost', find: 'S=sv&&!sv.done&&T.some(t=>t.i===sv.i)?sv:', put: 'S=', test: UNL },
+    { name: 'capital letters are not understood', file: KIT, find: "String(s == null ? '' : s).toLowerCase()", put: "String(s == null ? '' : s)", test: TYPED },
+    { name: 'the arrow keys choose nothing', file: KIT, find: 'if (moved && !ul.hidden && list[hi]) return choose(list[hi]);', put: '', test: TYPED },
+    { name: 'an unknown name costs a guess', file: KIT, find: 'if (list.length === 1) return choose(list[0]);', put: 'return choose(playerItems[0]);', test: TYPED },
+    { name: 'a missed day keeps the streak', file: KIT, find: "{ o.streak = 0; store.set('daily:' + slug, o); }", put: '{ }', test: STATS },
+    { name: 'the shared result gives the name away', find: "' '+(st.win?st.g.length:'X')+'/'+MAX+'\\n'", put: "' '+t.p.name+' '+(st.win?st.g.length:'X')+'/'+MAX+'\\n'", test: STATS },
+    { name: 'the stats forget how many guesses it took', file: KIT, find: "if (res.dist != null) o.dist[", put: "if (0) o.dist[", test: STATS },
+  ],
+});

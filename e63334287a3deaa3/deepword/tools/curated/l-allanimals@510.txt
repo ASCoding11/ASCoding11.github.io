@@ -89,3 +89,4 @@ goosander
 # Only pass through a misspelling or baby talk (toucan, cow).
 toocan
 moo cow
+cougar

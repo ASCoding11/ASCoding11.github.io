@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- a tap on the menu counts while the game is still loading -->
 <script src="/e63334287a3deaa3/lang.js"></script>
 <script src="/e63334287a3deaa3/trivium/es.js"></script>
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
@@ -15,9 +16,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 /* Same Firebase project and Firestore rules as Hype Cycle Exchange and Boxed.
    Trivium contests live in the same "games" collection, marked kind: "trivia". */
@@ -31,28 +29,6 @@ const FIREBASE_CONFIG = {
    Each file calls TRIVIA.cat(id, name, rows). */
 window.TRIVIA = { cats: [], cat(id, name, rows){ this.cats.push({id, name, rows}); } };
 </script>
-<script src="../events.js"></script>
-<script src="bank/geography.js"></script>
-<script src="bank/history.js"></script>
-<script src="bank/science.js"></script>
-<script src="bank/space.js"></script>
-<script src="bank/animals.js"></script>
-<script src="bank/body.js"></script>
-<script src="bank/literature.js"></script>
-<script src="bank/arts.js"></script>
-<script src="bank/screen.js"></script>
-<script src="bank/sports.js"></script>
-<script src="bank/food.js"></script>
-<script src="bank/math.js"></script>
-<script src="bank/tech.js"></script>
-<script src="bank/myth.js"></script>
-<script src="bank/money.js"></script>
-<script src="bank/words.js"></script>
-<script src="bank/usa.js"></script>
-<script src="bank/games.js"></script>
-<script src="bank/nyc.js"></script>
-<script src="bank/basketball.js"></script>
-<script src="bank/thanksgiving.js"></script> <!-- seasonal: adds nothing outside Turkey Week -->
 <style>
 :root{
   color-scheme:dark;
@@ -73,7 +49,7 @@ button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 a{color:var(--gold)}
 [hidden]{display:none!important}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px 48px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px))}   /* clear of the notch on a sideways phone */
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
 .topbar a.back{font-size:14px;color:var(--ink-2);text-decoration:none}
 .topbar a.back:hover{color:var(--ink);text-decoration:underline}
@@ -173,6 +149,10 @@ footer a{color:var(--ink-2)}
 .timer{font:600 18px var(--mono);min-width:3.2em;text-align:right}
 .timer.low{color:var(--no)}
 .qcard{margin:18px auto 0;max-width:900px}
+.held{display:none;margin:18px auto 0;max-width:900px;padding:56px 20px;text-align:center}
+.held p{margin:10px 0 22px;color:var(--ink-2)}
+#solo.paused .qcard{display:none}
+#solo.paused .held{display:block}
 .qmeta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .qmeta .grow{flex:1}
 .diff{font:600 12px var(--mono);color:var(--ink-3);letter-spacing:.05em}
@@ -303,7 +283,23 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   .after .btn{width:100%}
   .qtext{margin-bottom:16px}
   .qr{display:none}
+  .hud{gap:10px}
+  .hud .grow{display:none}
+  .hud .timer{margin-left:auto;min-width:2.4em}
 }
+/* a sideways phone: the question, all four answers and what comes after them on one screen */
+@media (max-height:480px){
+  .hud{padding:6px 0;gap:8px 12px}
+  .qcard{margin-top:8px}
+  .qmeta{margin-bottom:5px}
+  .qtext{font-size:20px;margin-bottom:9px}
+  .answers{gap:8px}
+  .ans{min-height:50px;padding:7px 12px;font-size:16px}
+  .after{margin-top:10px;gap:8px 14px;align-items:center}
+  .after .btn{padding-top:10px;padding-bottom:10px}
+}
+/* phones: a page long enough for each question to start at its own top (toQuestion) */
+@media (max-width:600px),(max-height:480px){#solo{min-height:100vh;min-height:100dvh}#soloAfter{scroll-margin-bottom:12px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="trivium" defer></script>
@@ -414,6 +410,7 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
   <main id="solo" hidden>
     <div class="hud">
       <button class="link" id="soloQuit" type="button">‹ Quit</button>
+      <button class="link" id="soloPause" type="button" hidden>Pause</button>
       <span class="chip" id="soloMode"></span>
       <span class="prog" id="soloProg"></span>
       <span class="grow"></span>
@@ -431,7 +428,12 @@ html.rails .rail.r{right:max(8px,calc(50% - 590px - 176px))}
         <button class="btn primary big" id="soloNext" type="button">Next ›</button>
         <div class="factbox" id="soloFact" data-noi18n></div>
       </div>
-      <p class="keys">Keys: 1–4 or A–D to answer, Enter for the next question.</p>
+      <p class="keys">Keys: 1–4 or A–D to answer, Enter for the next question. <span id="soloPauseKey" hidden>P to pause.</span></p>
+    </section>
+    <section class="held" id="soloPaused" aria-label="Paused">
+      <h2>Paused</h2>
+      <p>The clock has stopped. The question stays covered until you carry on.</p>
+      <button class="btn primary big" id="soloResume" type="button">Resume</button>
     </section>
     <div class="blitz-flash" id="flash"></div>
   </main>
@@ -505,6 +507,32 @@ function showAd(id){
   });
 }
 </script>
+<!-- down here, not in the head, so a slow phone sees the menu before the questions (about 160 KB sent) and Firebase have arrived -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="../events.js"></script>
+<script src="bank/geography.js"></script>
+<script src="bank/history.js"></script>
+<script src="bank/science.js"></script>
+<script src="bank/space.js"></script>
+<script src="bank/animals.js"></script>
+<script src="bank/body.js"></script>
+<script src="bank/literature.js"></script>
+<script src="bank/arts.js"></script>
+<script src="bank/screen.js"></script>
+<script src="bank/sports.js"></script>
+<script src="bank/food.js"></script>
+<script src="bank/math.js"></script>
+<script src="bank/tech.js"></script>
+<script src="bank/myth.js"></script>
+<script src="bank/money.js"></script>
+<script src="bank/words.js"></script>
+<script src="bank/usa.js"></script>
+<script src="bank/games.js"></script>
+<script src="bank/nyc.js"></script>
+<script src="bank/basketball.js"></script>
+<script src="bank/thanksgiving.js"></script> <!-- seasonal: adds nothing outside Turkey Week -->
 <script>
 (() => {
 "use strict";
@@ -734,7 +762,8 @@ function startSolo(mode){
   show("solo");
   $("soloMode").textContent = TR(MODE_NAME[mode]) + (mode === "daily" ? " #" + dayNum(solo.date) : "");
   $("soloLives").hidden = mode !== "survival";
-  $("soloBarWrap").hidden = mode !== "blitz" && !solo.secs;
+  $("soloBarWrap").hidden = $("soloPause").hidden = $("soloPauseKey").hidden = mode !== "blitz" && !solo.secs;
+  $("solo").classList.remove("paused");
   SFX.start();
   if (mode === "blitz") solo.endsAt = Date.now() + 60000;
   nextSolo();
@@ -765,8 +794,14 @@ function nextSolo(){
   box.onclick = e => { const b = e.target.closest(".ans"); if (b && !b.disabled) answerSolo(+b.dataset.i); };
   $("soloAfter").hidden = true;
   renderSoloHud();
+  toQuestion();
   soloTimer = setInterval(soloTick, 100); soloTick();
 }
+// On a phone the page moves by itself: to the question when it starts, and to Next and the fact once it is answered.
+const phoneSize = () => matchMedia("(max-width:600px),(max-height:480px)").matches;
+const glide = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+function toQuestion(){ if (phoneSize()) $("solo").scrollIntoView({block: "start"}); }
+function toAfter(){ if (phoneSize()) $("soloAfter").scrollIntoView({behavior: glide, block: "nearest"}); }
 function renderSoloHud(){
   const m = solo.mode;
   $("soloProg").textContent = m === "daily" || m === "quick" ? "Question " + Math.min(solo.answered ? solo.i : solo.i + 1, solo.items.length) + " of " + solo.items.length : m === "survival" ? solo.right + " right" : solo.right + " right";
@@ -825,7 +860,7 @@ function answerSolo(v){
   if (m === "blitz"){
     const fl = $("flash"); fl.className = "blitz-flash " + (ok ? "r" : "w");
     setTimeout(() => { fl.className = "blitz-flash"; }, 220);
-    setTimeout(() => { if (solo && solo.mode === "blitz" && !$("solo").hidden) nextSolo(); }, ok ? 380 : 900);
+    setTimeout(() => { if (solo && solo.cur === cur && !solo.heldAt && !$("solo").hidden) nextSolo(); }, ok ? 380 : 900);
     return;
   }
   clearInterval(soloTimer);
@@ -838,7 +873,21 @@ function answerSolo(v){
   $("soloNext").textContent = last ? "See results ›" : "Next ›";
   $("soloAfter").hidden = false;
   $("soloNext").focus({preventScroll: true});
+  toAfter();
 }
+/* Pause, only for games with a clock. The question is covered, so a pause can't buy time to think. */
+function pauseSolo(on){
+  if (!solo || $("solo").hidden || $("soloPause").hidden || !!solo.heldAt === on) return;
+  $("solo").classList.toggle("paused", on);
+  if (on){ solo.heldAt = Date.now(); clearInterval(soloTimer); $("soloResume").focus(); return; }
+  const away = Date.now() - solo.heldAt;
+  solo.heldAt = 0; solo.qStart += away; if (solo.endsAt) solo.endsAt += away;
+  if (!solo.answered){ toQuestion(); soloTimer = setInterval(soloTick, 100); soloTick(); }
+  else if (solo.mode === "blitz") nextSolo();
+}
+$("soloPause").onclick = () => pauseSolo(true);
+$("soloResume").onclick = () => pauseSolo(false);
+document.addEventListener("visibilitychange", () => { if (document.hidden && solo && (solo.mode === "blitz" || !solo.answered)) pauseSolo(true); });
 $("soloNext").onclick = () => { if (solo && solo.answered) nextSolo(); };
 $("soloQuit").onclick = () => { clearInterval(soloTimer); if (solo && solo.mode !== "daily" && solo.results.length) finishSolo(); else { solo = null; show("landing"); } };
 
@@ -990,7 +1039,7 @@ function enterGame(c){
     render();
   }, () => leave("Lost access to this contest.")));
   unsubs.push(gameRef().collection("players").onSnapshot(q => {
-    players = q.docs.map(d => ({id: d.id, ...d.data({serverTimestamps: "estimate"})}));
+    players = q.docs.map(d => ({...d.data({serverTimestamps: "estimate"}), id: d.id})).map(p => ({...p, name: (typeof p.name === "string" && p.name || "Player").slice(0, 40)}));
     render();
   }));
 }
@@ -1041,7 +1090,7 @@ function grade(){
     const a = p.ans && p.ans[cur.k], s = scores[p.id] || {pts: 0, right: 0, streak: 0, best: 0};
     let ok = false, g = 0;
     if (a && a.v != null){
-      const ta = ms(a.t);
+      const ta = a.t && a.t.toMillis ? ms(a.t) : 0;   // only the server's own clock counts
       if (ta && ta <= cutoff){
         answered++; counts[a.v] = (counts[a.v] || 0) + 1;
         if (a.v === right){
@@ -1113,7 +1162,7 @@ function shareLooks(){
 /* ---- rendering ---- */
 function board(){
   const sc = state.scores || {};
-  return players.map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: s.pts || 0, right: s.right || 0, streak: s.streak || 0}; })
+  return players.map(p => { const s = sc[p.id] || {}; return {id: p.id, name: p.name, lk: p.lk, pts: +s.pts || 0, right: +s.right || 0, streak: +s.streak || 0}; })
     .sort((a, b) => b.pts - a.pts || b.right - a.right || a.name.localeCompare(b.name));
 }
 function renderBoard(){
@@ -1182,17 +1231,17 @@ function renderStage(){
     return;
   }
   if (ph === "reveal" && cur && state.reveal && state.reveal.k === cur.k){
-    const r = state.reveal, max = Math.max(1, ...(r.counts || [0]));
-    let tiles = cur.opts.map((t, i) => '<div class="ans a' + i + (i === r.right ? " right" : "") + (i === myV ? " picked" + (i !== r.right ? " wrong" : "") : "") + '"><span class="key">' + KEYS[i] + '</span><span class="txt" data-noi18n>' + esc(t) + '</span>' + (i === r.right ? '<span class="mark">✓</span>' : '') + '<span class="cnt">' + ((r.counts || [])[i] || 0) + '</span><span class="bar" style="width:' + (100 * ((r.counts || [])[i] || 0) / max) + '%"></span></div>').join("");
+    const r = state.reveal, counts = cur.opts.map((_, i) => +(r.counts || [])[i] || 0), max = Math.max(1, ...counts);
+    let tiles = cur.opts.map((t, i) => '<div class="ans a' + i + (i === r.right ? " right" : "") + (i === myV ? " picked" + (i !== r.right ? " wrong" : "") : "") + '"><span class="key">' + KEYS[i] + '</span><span class="txt" data-noi18n>' + esc(t) + '</span>' + (i === r.right ? '<span class="mark">✓</span>' : '') + '<span class="cnt">' + counts[i] + '</span><span class="bar" style="width:' + (100 * counts[i] / max) + '%"></span></div>').join("");
     let you = "";
     if (playing){
       const g = (r.gains || {})[uid], rows = board(), rank = rows.findIndex(x => x.id === uid) + 1, s = (state.scores || {})[uid] || {};
-      you = '<div class="youbox ' + (g ? "r" : "w") + ' pop"><b>' + (g ? TR("Right!") + " +" + fmt(g) : TR(myV != null ? "Not this time" : "No answer")) + '</b><span>' + (g && r.fastest && r.fastest.id === uid ? TR("Fastest right answer in the room.") + " " : "") + (s.streak >= 2 ? "🔥 " + TR("{n} in a row.", {n: s.streak}) + " " : "") + TR("You're {r} of {n} with {p} points.", {r: ordinal(rank), n: rows.length, p: fmt(s.pts || 0)}) + "</span></div>";
+      you = '<div class="youbox ' + (g ? "r" : "w") + ' pop"><b>' + (g ? TR("Right!") + " +" + fmt(g) : TR(myV != null ? "Not this time" : "No answer")) + '</b><span>' + (g && r.fastest && r.fastest.id === uid ? TR("Fastest right answer in the room.") + " " : "") + (s.streak >= 2 ? "🔥 " + TR("{n} in a row.", {n: +s.streak || 0}) + " " : "") + TR("You're {r} of {n} with {p} points.", {r: ordinal(rank), n: rows.length, p: fmt(s.pts || 0)}) + "</span></div>";
     }
     const nRight = Object.keys(r.gains || {}).length;
     st.innerHTML = '<section class="pop">' + qHeader(cur) + '<h2 class="qtext" data-noi18n>' + esc(cur.q) + '</h2><div class="answers done">' + tiles + '</div>' + you +
       '<div class="factbox pop" style="margin-top:16px"><b>' + TR("The fact") + '</b><span data-noi18n>' + esc(r.f || "") + '</span></div>' +
-      '<p class="answered">' + TR("{a} of {b} got it right", {a: nRight, b: r.of || 0}) + (r.fastest ? ' · ' + TR("fastest: {n} in {t} s", {n: '<b style="color:var(--ink)" data-noi18n>' + esc(r.fastest.name) + '</b>', t: (r.fastest.ms / 1000).toFixed(1)}) : '') + '<span id="autoNote"></span></p></section>';
+      '<p class="answered">' + TR("{a} of {b} got it right", {a: nRight, b: +r.of || 0}) + (r.fastest ? ' · ' + TR("fastest: {n} in {t} s", {n: '<b style="color:var(--ink)" data-noi18n>' + esc(r.fastest.name) + '</b>', t: (r.fastest.ms / 1000).toFixed(1)}) : '') + '<span id="autoNote"></span></p></section>';
     return;
   }
   if (ph === "done"){
@@ -1213,7 +1262,7 @@ function drawQR(el, text){
   if (!el) return;
   const go = () => { try { el.innerHTML = ""; new QRCode(el, {text, width: 160, height: 160, colorDark: "#0D0F2B", colorLight: "#F6F2E7", correctLevel: QRCode.CorrectLevel.M}); } catch(e){ el.hidden = true; } };
   if (window.QRCode) return go();
-  if (!qrLoading){ qrLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+  if (!qrLoading){ qrLoading = new Promise((res, rej) => { const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"; s.integrity = "sha384-3zSEDfvllQohrq0PHL1fOXJuC/jSOO34H46t6UQfobFOmxE5BpjjaIJY5F2/bMnU"; s.crossOrigin = "anonymous"; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   qrLoading.then(go, () => { el.hidden = true; });
 }
 
@@ -1247,7 +1296,9 @@ document.addEventListener("keydown", e => {
   if (e.target.matches("input,textarea,select") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key.toLowerCase(), idx = "1234".indexOf(k) >= 0 ? "1234".indexOf(k) : "abcd".indexOf(k);
   if (!$("solo").hidden && solo){
-    if (!solo.answered && idx >= 0){ e.preventDefault(); answerSolo(idx); }
+    if (k === "p"){ e.preventDefault(); if (!e.repeat) pauseSolo(!solo.heldAt); }
+    else if (solo.heldAt) return;
+    else if (!solo.answered && idx >= 0){ e.preventDefault(); answerSolo(idx); }
     else if (solo.answered && (k === "enter" || k === " ") && !$("soloAfter").hidden){ e.preventDefault(); if (!e.repeat) nextSolo(); }
   } else if (!$("game").hidden && state && state.phase === "question" && idx >= 0){ e.preventDefault(); liveAnswer(idx); }
 });

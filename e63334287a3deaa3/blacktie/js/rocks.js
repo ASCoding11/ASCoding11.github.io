@@ -60,14 +60,19 @@
 
   // o: bounds, seed, far (a coast only seen from a distance: fewer, larger pieces), road(x, z, more) is this on a road or within `more` metres of one, stretches(x, z, m) the pieces of road within m metres, built(x, z) is something built
   // here, walk(x, z) do people get to this place, skip(x, z, h) leave this place alone, green(x, z, h, slope) how much grows here (0..1), wild(x, z) boulders
-  // allowed at this shore
+  // allowed at this shore; clear(x, z, r) nothing comes up within r metres of here (a garden); anew(x, z, r) neither here:
+  // a place whose own ground (ground(x, z)) is not the one the rocks are being given out on. It gets its own in a second
+  // pass, which is told what already stands beside it (among: the first pass's list, `beside`) and lays no boulders (bare).
+  // not(x, z): the piece whose middle is there isn't put up (a face wider than the spur it hangs on); all others stay as they are
   Rk.clothe = function (o) {
-    var r = M.rng(o.seed || 4211), b = o.bounds, low = RP.R.qname === 'low', done = {}, faces = 0, stones = 0, moved = 0, i, j, x, z, h;
+    var r = M.rng(o.seed || 4211), b = o.bounds, low = RP.R.qname === 'low', done = {}, beside = [], faces = 0, stones = 0, moved = 0, i, j, x, z, h;
     function near(x, z, s, far) {
       var cx = Math.floor(x / 24), cz = Math.floor(z / 24);
       for (var a = -1; a < 2; a++) for (var c = -1; c < 2; c++) { var l = done[(cx + a) * 4096 + cz + c]; if (l) for (var i = 0; i < l.length; i += 4) { var dx = l[i] - x, dz = l[i + 2] - z, dy = l[i + 1] - h, d = (s + l[i + 3]) * far; if (dx * dx + dz * dz + dy * dy < d * d) return true; } }
       return false;
     }
+    function mark(x, y, z, s) { var k = Math.floor(x / 24) * 4096 + Math.floor(z / 24); (done[k] || (done[k] = [])).push(x, y, z, s); }
+    (o.among || []).forEach(function (q) { mark(q[0], q[1], q[2], q[3]); });
     // the outermost points of a face (its coarsest level, without the walls that run back into the hill)
     function rim(name) { var k = SHAPE[name]; if (k.rim) return k.rim; var L = k.lods[3], p = new Int16Array(k.buf, k.base + L.p, L.n * 3), out = []; for (var i = 0; i < L.n; i++) if (p[i * 3 + 2] * L.s > -3) out.push(p[i * 3] * L.s, p[i * 3 + 1] * L.s, p[i * 3 + 2] * L.s); return (k.rim = out); }
     function fits(name, cx, cy, cz, s) {
@@ -97,13 +102,13 @@
       }
       return up;
     }
-    // does any of it come out of the ground in a place that is to stay clear? clear(x, z, r): that place, r metres wider
+    // does any of it come out of the ground in a place that is to stay clear?
     function into(name, cx, cy, cz, s) {
-      if (!o.clear || !o.clear(cx, cz, 5.2 * s)) return false;
+      var a0 = o.clear && o.clear(cx, cz, 5.2 * s), b0 = o.anew && o.anew(cx, cz, 5.2 * s); if (!a0 && !b0) return false;
       var k = SHAPE[name], L = k.lods[1], p = new Int16Array(k.buf, k.base + L.p, L.n * 3);
       for (var i = 0; i < L.n * 3; i += 3) {
         var a = p[i] * L.s * s, c = p[i + 1] * L.s * s, d = p[i + 2] * L.s * s, wx = cx + _x.x * a + _y.x * c + _z.x * d, wz = cz + _x.z * a + _y.z * c + _z.z * d;
-        if (o.clear(wx, wz, 0) && cy + _x.y * a + _y.y * c + _z.y * d > W.terrainH(wx, wz) - 0.1) return true;
+        var wy = cy + _x.y * a + _y.y * c + _z.y * d; if ((a0 && o.clear(wx, wz, 0) && wy > W.terrainH(wx, wz) - 0.1) || (b0 && o.anew(wx, wz, 0) && wy > o.ground(wx, wz) - 0.1)) return true;
       }
       return false;
     }
@@ -141,8 +146,8 @@
           if (!fits(name, cx, cy, cz, s)) continue;
           // one that comes up through a road is let down until it doesn't, or left out where that would bury it
           var over = pokes(name, cx, cy, cz, s), dn = 0, col = tint(cx, cy, cz, r, big ? 0.13 : 0.26); while (over > 0 && dn < 1.6 * s) { dn += over + 0.15; over = pokes(name, cx, cy - dn, cz, s); }
-          var no = over || into(name, cx, cy - dn, cz, s); if (!no) F.set(name, cx, cy - dn, cz, _x, _y, _z, s, col); ledges(name, cx, cy, cz, s, o.green(px, pz, h), dn > 0 || no); if (dn) moved++;
-          var key = Math.floor(px / 24) * 4096 + Math.floor(pz / 24); (done[key] || (done[key] = [])).push(px, h, pz, s); faces++; return true;
+          var no = over || into(name, cx, cy - dn, cz, s) || (o.not && o.not(cx, cz)); if (!no) F.set(name, cx, cy - dn, cz, _x, _y, _z, s, col); if (!no && o.anew && o.anew(px, pz, 24)) beside.push([px, h, pz, s]); ledges(name, cx, cy, cz, s, o.green(px, pz, h), dn > 0 || no); if (dn) moved++;
+          mark(px, h, pz, s); faces++; return true;
         }
       }
       return false;
@@ -153,20 +158,21 @@
     for (slabs = 1; slabs >= 0; slabs--) for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) for (k = 0; k < (!o.far ? 7 : low ? 3 : slabs ? 6 : 2); k++) {
       px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; h = W.terrainH(px, pz); if (h < 0.5) continue;
       var ny = W.terrainN(px, pz, _n).y; if (ny > (slabs || k ? 0.42 : 0.74) || o.skip(px, pz, h)) continue;
-      s = slabs ? 1.35 + r() * 1.15 : 0.95 + r() * r() * (k ? 0.8 : 1.5); if (near(px, pz, s, slabs ? 2.7 : 2.6)) continue;
+      s = slabs ? 1.35 + r() * 1.15 : 0.95 + r() * r() * (k ? 0.8 : 1.5); if (near(px, pz, s, (slabs ? 2.7 : 2.6) * (o.close || 1))) continue;
       face(px, pz, s, slabs ? 0.3 - 0.3 * r() : k ? 0.1 - 0.25 * r() : -0.05 - 0.32 * r(), slabs);
     }
     // boulders: in the shallows and along the shore below cliffs, and fallen where a slope meets level ground
     step = o.far ? low ? 5 : 5.5 : 3.1;
-    for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) {
+    if (!o.bare) for (z = b.z0 + 6; z < b.z1 - 6; z += step) for (x = b.x0 + 6; x < b.x1 - 6; x += step) {
       px = x + (r() - 0.5) * step; pz = z + (r() - 0.5) * step; u = r(); v = r(); h = W.terrainH(px, pz); if (h < -2.6 || h > 60) continue;
       W.terrainN(px, pz, _n); var shore = h < 1.6, sl = Math.max(W.terrainH(px + 5, pz), W.terrainH(px - 5, pz), W.terrainH(px, pz + 5), W.terrainH(px, pz - 5)) - h;
       if (sl < (shore ? 3 : 4.5) || (!shore && _n.y < 0.66)) continue;
       if (u > (shore ? 0.5 : 0.24) || (shore && !o.wild(px, pz)) || o.built(px, pz) || o.skip(px, pz, h)) continue;
       s = shore ? 0.4 + v * v * 2.1 : 0.16 + v * v * 0.5; if (o.road(px, pz, 0.6 + s)) continue;
+      if (o.anew && o.anew(px, pz, s)) { for (i = 0; i < 5; i++) r(); continue; }   // (the numbers Rk.stone draws)
       var ry = h + s * (shore ? 0.05 : 0.12), rk = Rk.stone(px, ry, pz, s, r); stones++; if (h > -0.6 && o.walk(px, pz)) solid(rk, px, ry, pz, s);
       if (o.onStone && shore && h > -1.6) o.onStone(px, pz, s, h + s * 0.55);
     }
-    Rk.placed = { faces: faces, stones: stones, moved: moved };
+    Rk.placed = { faces: faces, stones: stones, moved: moved, beside: beside };
   };
 })();

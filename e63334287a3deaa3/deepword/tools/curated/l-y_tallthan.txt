@@ -33,3 +33,230 @@ Sarus crane
 Red kangaroo
 Brachiosaurus
 Clydesdale
+
+[add]
+American black bear|black bear
+Cave bear
+Short faced bear|Arctodus
+Atlas bear
+Blue whale
+Fin whale
+Humpback whale
+Sperm whale
+Orca|killer whale
+Gray whale
+Right whale
+Bowhead whale
+Whale shark
+Basking shark
+Ocean sunfish
+Southern elephant seal
+Northern elephant seal
+Dromornis
+Gastornis
+Phorusrhacos
+Kelenken
+Titanis
+Brontornis
+Genyornis
+Vorombe titan
+Banteng
+Kouprey
+Wild yak
+Cape buffalo
+Eastern grey kangaroo
+Procoptodon
+Diprotodon
+Paraceratherium|Indricotherium
+Deinotherium
+Palaeoloxodon
+Straight tusked elephant
+Gomphothere
+Stegodon
+Platybelodon
+Elasmotherium
+Megaloceros
+Sivatherium
+Chalicotherium
+Macrauchenia
+Toxodon
+Arsinoitherium
+Uintatherium
+Megacerops|Brontotherium
+Daeodon
+Gigantopithecus
+Ankylosaurus
+Edmontosaurus
+Shantungosaurus
+Maiasaura
+Corythosaurus
+Lambeosaurus
+Saurolophus
+Hadrosaurus
+Carnotaurus
+Ceratosaurus
+Albertosaurus
+Gorgosaurus
+Daspletosaurus
+Tarbosaurus
+Yutyrannus
+Carcharodontosaurus
+Mapusaurus
+Acrocanthosaurus
+Megalosaurus
+Torvosaurus
+Baryonyx
+Suchomimus
+Deinocheirus
+Gallimimus
+Struthiomimus
+Ornithomimus
+Gigantoraptor
+Utahraptor
+Dilophosaurus
+Cryolophosaurus
+Camarasaurus
+Mamenchisaurus
+Supersaurus
+Sauroposeidon
+Patagotitan
+Dreadnoughtus
+Titanosaurus
+Saltasaurus
+Amargasaurus
+Dicraeosaurus
+Barosaurus
+Giraffatitan
+Euhelopus
+Nigersaurus
+Plateosaurus
+Shunosaurus
+Puertasaurus
+Alamosaurus
+Futalognkosaurus
+Ampelosaurus
+Torosaurus
+Styracosaurus
+Pachyrhinosaurus
+Centrosaurus
+Chasmosaurus
+Pentaceratops
+Kosmoceratops
+Utahceratops
+Sinoceratops
+Ouranosaurus
+Tsintaosaurus
+Olorotitan
+Charonosaurus
+Muttaburrasaurus
+Segnosaurus
+Nothronychus
+Saurophaganax
+Majungasaurus
+Abelisaurus
+Megaraptor
+Hatzegopteryx
+Arambourgiania
+Great Dane
+Irish Wolfhound
+English Mastiff
+Scottish Deerhound
+Leonberger
+American Mammoth Jackstock|mammoth donkey
+Wild horse
+Ankole Watusi
+Mosasaurus
+Liopleurodon
+Megalodon
+Tuojiangosaurus
+Camptosaurus
+Tenontosaurus
+Mantellisaurus
+Brachylophosaurus
+Gryposaurus
+Prosaurolophus
+Hypacrosaurus
+Velafrons
+Magnapaulia
+Rhinorex
+Eotriceratops
+Regaliceratops
+Nasutoceratops
+Diabloceratops
+Achelousaurus
+Einiosaurus
+Coahuilaceratops
+Agujaceratops
+Vagaceratops
+Anchiceratops
+Arrhinoceratops
+Ojoceratops
+Titanoceratops
+Spinophorosaurus
+Jobaria
+Cetiosaurus
+Haplocanthosaurus
+Galeamopus
+Kaatedocus
+Turiasaurus
+Rapetosaurus
+Isisaurus
+Malawisaurus
+Paralititan
+Andesaurus
+Antarctosaurus
+Argyrosaurus
+Bruhathkayosaurus
+Ruyangosaurus
+Huanghetitan
+Daxiatitan
+Fusuisaurus
+Omeisaurus
+Xinjiangtitan
+Qijianglong
+Lufengosaurus
+Melanorosaurus
+Riojasaurus
+Lessemsaurus
+Ledumahadi
+Tazoudasaurus
+Vulcanodon
+Barapasaurus
+Lusotitan
+Atlasaurus
+Ultrasaurus
+Dystylosaurus
+Sinraptor
+Yangchuanosaurus
+Monolophosaurus
+Neovenator
+Eocarcharia
+Tyrannotitan
+Meraxes
+Siamotyrannus
+Zhuchengtyrannus
+Lythronax
+Teratophoneus
+Qianzhousaurus
+Bistahieversor
+Appalachiosaurus
+Dryptosaurus
+Ekrixinatosaurus
+Pycnonemosaurus
+Rajasaurus
+Indosuchus
+Skorpiovenator
+Aucasaurus
+Ichthyovenator
+Oxalaia
+Sigilmassasaurus
+Vallibonavenatrix
+Dakotaraptor
+Anzu
+Dromiceiomimus
+Beishanlong
+Mammut
+Cuvieronius
+Anancus
+Amebelodon
+Primelephas

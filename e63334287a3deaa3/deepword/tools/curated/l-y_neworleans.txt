@@ -36,3 +36,639 @@ doberge cake
 ya-ka-mein
 hubig's pie
 snoball
+
+[add]
+Chicken and andouille gumbo|chicken and sausage gumbo
+Duck gumbo
+Okra gumbo
+Shrimp and okra gumbo
+Seafood platter
+Fried seafood platter
+Fried oysters
+Raw oysters
+Chargrilled oysters|char grilled oysters
+Oyster shooter
+Oysters on the half shell
+Oyster stew
+Oyster dressing
+Oyster pie
+Oyster patties
+Peacemaker po boy
+Crab etouffee
+Chicken etouffee
+Alligator etouffee
+Seafood jambalaya
+Red jambalaya
+Brown jambalaya
+Alligator sausage
+Alligator bites
+Fried alligator
+Alligator po boy
+Alligator cheesecake
+Gator on a stick
+Crawfish beignets
+Crawfish cornbread
+Crawfish dip
+Crawfish mac and cheese
+Crawfish queso
+Crawfish boudin
+Crawfish fettuccine
+Crawfish cakes
+Crawfish enchiladas
+Crawfish nachos
+Crawfish fried rice
+Crawfish and grits
+Crawfish stew
+Crawfish au gratin
+Crab boil
+Boiled crabs
+Blue crab
+Crab claws
+Fried crab claws
+Marinated crab claws
+Crab bisque
+Crab and corn bisque
+Corn and crab soup
+Crab au gratin
+Crabmeat Yvonne
+Crabmeat ravigote
+Crab dip
+Stuffed shrimp
+Stuffed flounder
+Stuffed bell peppers
+Stuffed eggplant
+Eggplant Belle Rive|eggplant casserole
+Shrimp stuffed mirliton
+Mirliton casserole
+Boiled shrimp
+Shrimp cocktail
+Shrimp Arnaud
+Shrimp Clemenceau
+Shrimp and tasso pasta
+Shrimp mosca|chicken mosca
+Chicken Clemenceau
+Chicken Pontalba
+Chicken bonne femme
+Chicken fricassee
+Chicken stew
+Rabbit stew
+Duck and andouille gumbo
+Roast duck
+Duck confit
+Rabbit
+Frog legs
+Fried frog legs
+Turtle
+Turtle stew
+Snapping turtle soup|turtle soup au sherry
+Redfish
+Redfish on the half shell
+Redfish Pontchartrain
+Trout Pontchartrain
+Speckled trout
+Fried catfish
+Catfish courtbouillon
+Fried shrimp basket
+Shrimp basket
+Fried oyster basket
+Soft shell crab po boy
+Soft shell crawfish
+Flounder
+Drum fish|black drum
+Sheepshead
+Snapper
+Red snapper
+Grouper
+Pompano
+Amberjack
+Tuna
+Yellowfin tuna
+Mahi mahi
+Swordfish
+Shrimp and corn soup
+Shrimp bisque
+Seafood bisque
+Lobster bisque
+Oyster artichoke soup
+Red bean soup
+Split pea soup
+Gumbo ya ya
+Vegetable gumbo
+Seafood boil
+Low country boil
+Corn on the cob
+Boiled potatoes
+Boiled corn
+Boiled peanuts
+Boiled eggs
+Garlic butter shrimp
+New Orleans barbecue shrimp|bbq shrimp
+Shrimp Creole sauce
+Alligator sauce piquante
+Turtle sauce piquante
+Rice and gravy
+Smothered pork chops
+Smothered chicken
+Smothered okra
+Smothered cabbage
+Smothered potatoes
+Smothered greens
+Mustard greens
+Turnip greens
+Black eyed peas
+Butter beans
+Lima beans
+Field peas
+White beans
+White beans and rice
+Lentils
+Grits and grillades
+Cheese grits
+Shrimp and cheese grits
+Fried grits
+Hash browns
+Calas cakes
+Rice fritters
+Rice pudding
+Bread pudding souffle
+Bread pudding with whiskey sauce
+Whiskey sauce
+Rum sauce
+Praline sauce
+Bananas Foster bread pudding
+Bananas Foster french toast
+Banana pudding
+Banana split
+Chocolate doberge
+Lemon doberge
+Caramel doberge
+Mardi Gras king cake
+Praline king cake
+Zulu king cake
+Galette des rois
+Creole cream cheese cheesecake
+Creole cream cheese ice cream
+Creamy pralines
+Chewy pralines
+Coconut pralines
+Praline bacon
+Candied pecans
+Spiced pecans
+Pecan waffles
+Pecan pie bar
+Pecan cookies
+Sweet potato casserole
+Candied yams
+Sweet potato fries
+Fried okra
+Pickled okra
+Okra and tomatoes
+Fried green tomatoes
+Fried pickles
+Fried shrimp poboy dressed
+Dressed po boy
+Debris po boy
+Roast beef debris
+Hot sausage po boy
+Smoked sausage
+Smoked sausage po boy
+Sausage po boy
+Pork chop sandwich
+Cochon de lait po boy
+Hot muffuletta
+Half muffuletta
+Olive salad
+Italian sausage
+Red gravy
+Spaghetti and meatballs
+Italian stuffed artichoke
+St Joseph's Day cookies|fig cookies
+Cucidati
+Sesame cookies
+Fava beans
+Lucky bean
+Spumoni
+Cannoli
+Italian ice
+Gelato
+Snowball with cream|cream snowball
+Nectar cream snowball
+Wedding cake snowball
+Ice cream sundae
+Creole cream cheese crepes
+Crepes Suzette
+Cafe brulot
+Iced cafe au lait
+Coffee milk
+Frozen coffee
+Hurricane
+Sazerac
+Ramos gin fizz
+Pimm's Cup|pimms cup
+Vieux Carre
+Brandy milk punch
+Absinthe frappe
+Grasshopper
+Frozen daiquiri
+Abita root beer
+Barq's root beer|barqs root beer
+Big Shot soda
+Elmer's Cherry
+Heavenly Hash
+Elmer's Gold Brick
+Lemon Hubig's Pie|lemon hubigs pie
+Apple Hubig's Pie|apple hubigs pie
+Plantation pecan pie
+Buttermilk drops
+Stuffed bread
+Pistolettes
+Stuffed pistolettes
+Crawfish pistolettes
+Cheese bread
+Crawfish pie with crust
+Tamales
+Hot tamales
+Delta tamales
+Louisiana tamales
+Fried boudin balls
+Boudin links
+Boudin noir|blood boudin
+Pork cracklings
+Chicharrones
+Pork rinds
+Andouille gumbo
+Andouille hash
+Tasso cream sauce
+Smoked tasso
+Head cheese
+Hog's head cheese
+Ponce|stuffed pig stomach
+Turducken
+Fried turkey
+Cajun fried turkey
+Stuffed pork chop
+Pork roast
+Pot roast
+Roast beef
+Prime rib
+Steak au poivre
+Filet mignon
+Veal grillades
+Veal panee
+Panneed chicken|panee chicken
+Chicken panee
+Eggplant panee
+Eggplant fries
+Eggplant sticks
+Fried eggplant
+Eggs Benedict
+Eggs Sardou with hollandaise
+Eggs St Charles
+Crabmeat omelet
+Crawfish omelet
+Breakfast at Brennan's
+Turtle soup at Commander's Palace
+Shrimp and grits at Commander's
+Pecan crusted fish
+Pecan crusted redfish
+Pecan crusted catfish
+Sole meuniere
+Fish amandine
+Fish and grits
+Shrimp and okra
+Okra soup
+Black bean soup
+Chicken noodle soup
+Vietnamese po boy|banh mi
+Pho
+Bun
+Spring rolls
+Egg rolls
+Vietnamese crawfish
+Viet-Cajun crawfish|viet cajun crawfish
+Cajun seafood boil
+Garlic noodles
+Lemongrass chicken
+Chicken wings
+Old sober
+Fried chicken livers
+Chicken gizzards
+Fried gizzards
+Chicken and dumplings
+Biscuits and gravy
+Buttermilk biscuits
+Pancakes
+Waffles
+Lost bread
+Beignet fries
+Chocolate beignets
+Savory beignets
+Crab beignets
+Shrimp beignets
+Seafood beignets
+Cheese beignets
+Fried dough
+Pecan pie a la mode
+Lemon ice box pie
+Ice box pie
+Chess pie
+Coconut cake
+Coconut custard pie
+Coconut macaroons
+Mississippi mud pie
+Mud pie
+Chocolate pecan pie
+Bourbon pecan pie
+Sweet potato pecan pie
+Fig preserves
+Fig cake
+Strawberry shortcake
+Strawberry pie
+Blackberry cobbler
+Peach cobbler
+Cobbler
+Pecan cobbler
+Fried pies
+Hand pies
+Apple fritters
+Brioche
+Muffins
+Cornbread muffins
+Jalapeno cornbread
+Crawfish hushpuppies
+Shrimp hushpuppies
+Tasso hushpuppies
+Jalapeno poppers
+Cajun popcorn
+Popcorn shrimp
+Popcorn crawfish
+Fried crawfish tails
+Cajun boiled potatoes
+Cajun corn
+Corn maque choux
+Smothered corn
+Creamed corn
+Corn fritters
+Corn soup
+Corn bisque
+Squash casserole
+Collard greens with ham hock
+Ham hocks
+Pickled pork
+Salt pork
+Pickled sausage
+Pickled eggs
+Pickled quail eggs
+Spicy pickles
+Chow chow
+Pepper vinegar
+Creole seasoning
+Remoulade sauce
+Tartar sauce
+Cocktail sauce
+Cane syrup cake
+Steen's cane syrup|steens cane syrup
+Molasses cookies
+Gingerbread
+Stage plank cookies|stage planks
+Pralines and pecans
+Rum cake
+Crème brûlée|creme brulee
+Bread pudding with rum sauce
+Cream puffs
+Eclairs
+Petit fours
+Macarons
+Napoleons
+Tarts
+Lemon tart
+Fruit tart
+Cheesecake
+Strawberry cheesecake
+Red velvet cake
+Pound cake
+Chocolate cake
+Carrot cake
+Caramel cake
+Hummingbird cake
+Italian cream cake
+Wedding cake
+Cupcakes
+Ice cream
+Rum raisin ice cream
+Coffee ice cream
+Chicory ice cream
+Creole cream cheese frozen yogurt
+Sherbet
+Snow cone
+Shaved ice
+Satsuma juice
+Satsuma sorbet
+Louisiana oranges
+Plaquemines oranges|plaquemines satsumas
+Creole tomato salad
+Tomato salad
+Cucumber salad
+Wedge salad
+Caesar salad
+Potato salad
+Shrimp salad
+Crab salad
+Seafood salad
+Chicken salad
+Egg salad
+Muffuletta pasta salad
+Pasta salad
+Mac and cheese with crawfish
+Shrimp pasta
+Seafood pasta
+Cajun pasta
+Pasta Milano
+Pasta Monica
+Fettuccine Alfredo
+Seafood lasagna
+Seafood stuffed shells
+Lasagna
+Meatballs
+Chicken parmesan
+Eggplant parmesan
+Pizza
+Muffuletta pizza
+Crawfish pizza
+Shrimp pizza
+Burger
+Cajun burger
+Alligator burger
+Hot dog
+Lucky Dog
+Cajun hot dog
+Sausage dog
+Chaurice
+Chaurice sausage
+Pork sausage
+Venison sausage
+Venison
+Wild duck
+Quail
+Pheasant
+Dove
+Squirrel
+Rabbit sauce piquante
+Fried quail
+Fried rabbit
+Crawfish etouffee po boy
+Shrimp etouffee fries
+Debris fries
+Crawfish fries
+Alligator fries
+Disco fries
+Loaded fries
+Cajun tater tots
+Tater tots
+Onion rings
+Fried onions
+Fried mushrooms
+Fried zucchini
+Fried cauliflower
+Fried shrimp and oysters
+Oyster and shrimp po boy
+Shrimp loaf
+Shrimp sandwich
+Crawfish sandwich
+Fried fish sandwich
+Muffuletta melt
+Cuban sandwich
+Club sandwich
+Grilled cheese
+Reuben
+Turkey sandwich
+Ham sandwich
+Hot ham and cheese
+Roast pork sandwich
+Barbecue sandwich
+Pulled pork
+Ribs
+Brisket
+Smoked meat
+Barbecue chicken
+Jerk chicken
+Fried catfish basket
+Catfish and grits
+Catfish fingers
+Catfish nuggets
+Fish tacos
+Shrimp tacos
+Crawfish tacos
+Tacos
+Nachos
+Quesadilla
+Enchiladas
+Burritos
+Elote
+Gyro
+Falafel
+Hummus
+Kibbeh
+Fattoush
+Muffuletta with mortadella
+Mortadella
+Salami
+Provolone
+Prosciutto
+Charcuterie
+Cheese plate
+Pate
+Chicken liver pate
+Duck pate
+Foie gras
+Escargot
+Bouillabaisse
+Ratatouille
+Coq au vin
+Beef bourguignon
+Steak frites
+Souffle
+Quiche
+Omelette
+Baguette
+French bread pudding
+Croque monsieur
+Tarte tatin
+Madeleines
+Profiteroles
+Chocolate mousse
+Mousse
+Pots de creme
+Floating island
+Cherries flambe
+Baked Alaska
+Strawberries Romanoff
+Peach Melba
+Shrimp boil potatoes
+Crawfish boil corn
+Cajun crawfish
+Crawfish fat
+Crawfish heads
+Crawfish dressing
+Cornbread dressing
+Eggplant dressing
+Oyster stuffing
+Sausage stuffing
+Jambalaya rice
+Yellow rice
+Shrimp fried rice
+Pork fried rice
+Rice and beans
+Monday red beans
+Red beans with sausage
+Red beans and rice with fried chicken
+Vegetarian red beans
+Lentil soup
+Gator gumbo
+Turkey gumbo
+Shrimp gumbo
+Oyster gumbo
+Crab gumbo
+Smoked turkey gumbo
+Gumbo with potato salad
+Potato salad in gumbo
+Andouille and chicken jambalaya
+Duck jambalaya
+Jambalaya pasta
+Shrimp scampi
+Garlic shrimp
+Grilled oysters
+Fried oyster salad
+Oyster Rockefeller soup
+Spinach Madeleine
+Creamed spinach
+Creole okra
+Okra fritters
+Smothered green beans
+Green beans
+Cabbage
+Coleslaw
+Cajun coleslaw
+Red beans hummus
+Pimento cheese
+Deviled crab
+Crab cakes with remoulade
+Crabmeat stuffed mushrooms
+Stuffed mushrooms
+Oyster dressing balls
+Shrimp toast
+Crawfish toast
+Fried shrimp and fries
+Soft shell crab almondine
+Crab Imperial
+Crawfish ravioli
+Shrimp ravioli
+Alligator chili
+Chili
+Cajun chili
+Creole chili
+Shrimp stew
+Seafood stew
+Catfish stew
+Chicken sauce
+Muffaletta|muffalata

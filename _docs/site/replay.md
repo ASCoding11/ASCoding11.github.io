@@ -7,11 +7,16 @@ game's canvas in the browser (`canvas.captureStream(30)` into a MediaRecorder, r
 a complete file; only the last 4 pieces are kept). When it ends, the newest pieces adding up to at least 15 s are
 played back into a 2D canvas (at most 1280 px wide) with a small "ascoding11.com/<game>" watermark and a 2.5 s end
 card, "Play this game now ▶ ascoding11.com/<game>", and recorded once more into one file (MP4/H.264 where the
-browser can, else WebM; video only). A panel (bottom-right on computers, near the top on phones) shows progress,
+browser can, else WebM; video only). A panel (bottom-right on computers) shows progress,
 then a looping preview with **Share replay** (share sheet with the video), **Save video** and **Copy game link**,
 and a **Turn off replays** link (localStorage `replay:on` = `'0'`). Closing the panel stops the preview and releases
 the clip (its object URL is revoked 10 s later), so clips don't pile up in memory over a long session. Nothing is
 uploaded.
+
+**On phones** (under 760 px wide or 520 px tall) the results fill the screen and the panel used to land on Play
+again, so there the panel stays closed behind a 34 px note at the top middle: "Replay 40%", then a green "Replay
+ready ▸" for 30 s. A tap opens the panel in the middle, never taller than the screen. When the next match starts the
+note goes away; a clip still being made is kept in My replays as usual.
 
 **My replays:** once the clip is made (after the match, when the browser is next idle, never during play) replay.js
 also keeps it on the player's own device in IndexedDB, database `backroom-replays` (store `meta`:
@@ -27,7 +32,7 @@ Save video, Share (share sheet with the file, else a download) and Delete, plus 
 clips it says which games make replays and when.
 
 **Turn off replays** stops new clips being made or kept; clips already kept stay until deleted, and the list has a
-Turn replays on button. The same list is the page `e63334287a3deaa3/replays/` (noindex, not in the sitemap), linked
+Turn replays on button. The same list is the page `e63334287a3deaa3/replays/` (indexed, in the sitemap), linked
 from the Back Room page's header (so the home page's copy has it too and opens it in the game layer) and from a **🎬
 My replays** button in the phone page's header (opens it in the game frame without changing Keep playing). Clips are
 recorded in each game's page and listed on the replays page; all are on the same site, so they share IndexedDB,

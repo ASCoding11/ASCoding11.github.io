@@ -36,3 +36,537 @@ waterzooi
 cuberdon
 bossche bol
 hutspot
+
+[add]
+Oliebollen|oliebol
+Appelflap
+Frikandel|frikandellen
+Frikandel speciaal
+Bamischijf|bami schijf
+Nasischijf|nasi schijf
+Berenklauw
+Viandel
+Gehaktbal|gehaktballen
+Blinde vink
+Unox rookworst
+Gelderse rookworst
+Zuurkool
+Zuurkool stamppot|zuurkoolstamppot
+Boerenkool|boerenkool stamppot
+Andijviestamppot
+Hete bliksem
+Rode kool met appeltjes|red cabbage with apples
+Groentesoep met balletjes|vegetable soup with meatballs
+Bruine bonensoep|brown bean soup
+Kapucijners
+Bruine bonen met spek
+Draadjesvlees
+Sudderlappen
+Jachtschotel
+Klapstuk
+Runderlappen
+Zult|headcheese
+Leverworst
+Groninger metworst
+Droge worst
+Cervelaatworst|cervelaat
+Filet americain|americain prepare|americain
+Eierbal|eierballen
+Zeeuwse mosselen
+Hollandse nieuwe
+Maatjesharing|maatjes
+Zure haring
+Rolmops
+Gerookte paling
+Gebakken vis
+Noordzeekrab
+Zeekraal|samphire
+Lamsoor
+Kroepoek|prawn crackers
+Patat
+Patatje met
+Patatje speciaal
+Frietsaus
+Curry ketchup|curry saus
+Pindasaus|peanut sauce
+Broodje haring
+Broodje kaas
+Tosti|tosti ham kaas
+Twaalfuurtje
+Broodje bal
+Broodje frikandel
+Krentenbrood
+Suikerbrood|Fries suikerbrood
+Roggebrood|Fries roggebrood
+Volkorenbrood
+Pindakaas
+Appelstroop
+Gestampte muisjes
+Anijsmelk
+Griesmeelpudding
+Rijstebrij
+Hangop
+Haagse bluf
+Bitterkoekjespudding
+Jan in de zak
+Wentelteefjes
+Pannenkoeken|Dutch pancakes|pannenkoek
+Spekpannenkoek|bacon pancake
+Appelpannenkoek|apple pancake
+Flensjes
+Appelbeignets|apple fritters
+Berliner bol|Berliner bollen
+Soesjes|cream puffs
+Slagroomtaart
+Kwarktaart
+Kersenvlaai|cherry vlaai
+Abrikozenvlaai
+Pruimenvlaai
+Kruimelvlaai
+Appelkruimeltaart
+Gevulde speculaas
+Amandelspijs|almond paste
+Marsepein|marzipan
+Taai taai
+Speculaaspop
+Borstplaat
+Schuimpjes
+Suikerbeestjes
+Zandkoekjes
+Spritsen
+Krakelingen
+Stroopkoek
+Weesper moppen
+Leidse kaas|Leiden cheese with cumin
+Texelse kaas
+Zeeuwse babbelaars
+Haagse hopjes
+Zoute drop|salty drop
+Muntdrop
+Salmiak drop|salmiak
+Dubbelzout drop
+Engelse drop
+Wilhelmina pepermunt
+King pepermunt
+Kokosbrood
+Fruitbrood
+Kerststol|Christmas stollen
+Paasstol|Easter stol
+Mueslibol
+Kaasstengel
+Saucijzenbroodje
+Worstenbroodje
+Goudse stroopwafel
+Bitterkoekje
+Deventer koek
+Groninger koek
+Fryske dumkes
+Oranje tompouce
+Spekkoek
+Loempia|loempias
+Pisang goreng
+Babi pangang
+Foe yong hai
+Nasi rames
+Sambal|sambal oelek
+Atjar
+Seroendeng
+Gado gado
+Roti|Surinamese roti
+Moksi meti
+Pom
+Bara
+Bakkeljauw
+Bojo
+Fiadoe
+Carbonade flamande
+Konijn met pruimen|rabbit with prunes
+Witloof met hesp en kaas|chicons au gratin|endive gratin
+Moules frites|mosselen met friet
+Ballekes in tomatensaus|meatballs in tomato sauce
+Garnaalkroketten
+Asperges op Vlaamse wijze|asparagus Flemish style
+Choesels
+Kip met appelmoes|chicken with applesauce
+Biefstuk friet
+Pain de viande
+Lapin a la biere|rabbit in beer
+Lapin a la gueuze
+Salade liegeoise
+Escaveche
+Lucullus
+Gaufre de Liege|Liege waffle
+Croustillons
+Rijsttaart
+Mokatine
+Manon
+Cafe liegeois
+Brusselse wafel
+Mokken
+Frangipane tart|frangipanetaart
+Tarte au riz
+Couque de Rins
+Callebaut
+Galler
+Mary chocolates
+Wittamer
+Pierre Marcolini
+Jacques chocolate
+Herve
+Maredsous cheese
+Westmalle cheese
+Brugge Oud
+Wynendale cheese
+Plateau de Herve
+Postel cheese
+Grimbergen cheese
+Rubens cheese
+Le Wavreumont
+Boulette de Romedenne
+Maquee
+Jambon d'Ardenne
+Pate gaumais|tarte gaumaise
+Boudin de Liege
+Saucisson d'Ardenne
+Fricadelle
+Bicky Burger
+Mexicano snack
+Mitraillette
+Cervelas
+Tete pressee|kop
+Potjesvlees
+Bicky sauce
+Sauce lapin
+Sauce Brasil
+Sauce americaine
+Sauce cocktail
+Sauce tartare
+Sauce bearnaise
+Jets de houblon|hop shoots
+Brussels sprouts with nutmeg
+Fries in a paper cone
+Frietkot fries
+Frites
+Belgian truffles
+Belgian beer stew
+Belgian meatballs
+Belgian mussels
+Belgian cookies
+Dutch cheese
+Dutch apple tart
+Dutch stroopwafels
+Dutch herring
+Dutch croquette
+Dutch meatballs
+Dutch smoked sausage
+Dutch kale mash
+Dutch mustard
+Zaanse mosterd
+Groninger mosterd
+Mosterdsoep
+Erwtensoep met roggebrood en spek
+Kaassoep
+Aspergesoep
+Ossenstaartsoep|oxtail soup
+Kerriesoep
+Vermicellisoep
+Gravy with meatballs
+Appelmoes|applesauce
+Rode bietjes|beets
+Sla met spek
+Huzarensalade|Russian salad
+Kipsalade
+Eiersalade
+Zalmsalade
+Tonijnsalade
+Komkommersalade
+Witlofsalade
+Bietensalade
+Aardappelsalade
+Haring met uitjes|herring with onions
+Kibbeling met remoulade
+Remouladesaus
+Ravigotesaus
+Knoflooksaus
+Speciaal saus
+Oorlogsaus
+Tartaar
+Garnalencocktail|shrimp cocktail
+Hollandse garnalen
+Zeeuwse oesters
+Mosselen
+Kokkels
+Scholletjes|plaice
+Bokking
+Sprot|smoked sprats
+Stokvis
+Speculaasbrokken
+Kruidkoek
+Peperkoek met boter
+Snijkoek
+Koekjes
+Stroopkoekjes
+Kaaskoekjes
+Boterkoekjes
+Jodenkoeken
+Amandelkoekjes
+Kokosmakronen|coconut macaroons
+Amandelbroodje
+Krentenbollen met kaas
+Appelbol
+Appelcarre
+Saucijs
+Kaascroissant
+Hamcroissant
+Puddingbroodje
+Roomboterkoek
+Gevulde koek met amandel
+Zeeuwse boterbabbelaar
+Friese suikerbrood
+Friese oranjekoek
+Fryske kruidkoek
+Limburgse zoervleis|zoervleisj
+Limburgse kaas
+Limburgse rommedoe|rommedoe
+Brabantse worstenbrood
+Brabantse koffietafel
+Zeeuwse bolussen
+Tilburgse kruidkoek
+Utrechtse sprits
+Haarlemse halletjes
+Goudse kaas
+Beemster
+Frico
+Parrano
+Milner
+Maaslander
+Kollumer
+Boeren Leidse
+Nagelkaas
+Rookkaas
+Smeerkaas
+Komijnekaas
+Brokkelkaas
+Geitenkaas
+Schapenkaas
+Kwark
+Vla flip
+Chocoladevla
+Vanillevla
+Karamelvla
+Dubbelvla
+Karnemelkse pap|buttermilk porridge
+Pap
+Brinta
+Havermout|oatmeal porridge
+Beschuit met muisjes
+Beschuit met aardbeien
+Ontbijtkoek met boter
+Krentenbol met boter
+Broodje kroket met mosterd
+Broodje warm vlees
+Broodje pom
+Broodje bakkeljauw
+Broodje kip
+Broodje shoarma
+Kapsalon kip
+Patat oorlog exists
+Frikandel broodje
+Bitterbal|bitterballen exists
+Borrelnootjes
+Bittergarnituur
+Kaasblokjes
+Leverworst blokjes
+Ossenworst blokjes
+Grillworst
+Slagersham
+Achterham
+Rauwe ham
+Ontbijtspek
+Speklapjes
+Hamlap
+Slavinken
+Saucijzen
+Kipsate
+Saté babi
+Nasi
+Babi ketjap
+Daging rendang|rendang
+Kip kerrie
+Kroket broodje
+Zuurkoolschotel
+Ovenschotel
+Andijvie met gehakt
+Spruitjes met spek
+Bloemkool met kaassaus|cauliflower with cheese sauce
+Sperziebonen
+Snijbonen
+Raapstelen stamppot
+Stamppot rauwe andijvie
+Spinazie met ei
+Wortelstamppot
+Peen en uien
+Prei met kaassaus
+Witlof met ham en kaas
+Gebakken aardappelen
+Aardappelpuree
+Krieltjes
+Pieper
+Patat frites
+Gefrituurde kaas
+Gebakken camembert
+Oude kaas met mosterd
+Ossenworst
+Rookvlees
+Rollade
+Varkensrollade
+Konijn in het zuur
+Haas in het zuur
+Zuurvlees
+Stoofperen|stewed pears
+Hutspot met klapstuk
+Rijsttafel exists
+Kerstkransje
+Kerstkrans
+Banketstaaf exists
+Kerstbrood
+Paasbrood
+Oliebol met krenten
+Hollandse ijs
+Kwarkbol
+Tompoes
+Kano
+Gevulde koek exists
+Halve maan
+Arretjescake
+Boterkoek met jam
+Cake marmer|marmercake
+Ontbijtkoekjes
+Rondo
+Gevulde speculaasstaaf
+Hazelnootkoek
+Hopjesvla
+Wafel
+Stroopwafel koekjes
+Oblaten
+Dropjes
+Zoethout|licorice root
+Muntjes
+Pepermuntjes
+Toverballen
+Zuurtjes
+Schuimblokken
+Chocolate kisses|chocoladezoenen
+Tony's chocolate
+Verkade
+Droste
+Van Houten
+Venz
+De Ruijter
+Calve
+Peijnenburg
+Hak
+Unox
+Duyvis
+Zwan
+Bolletje
+Lotus speculoos exists
+Meurisse
+Leonidas exists
+Neuhaus exists
+Kwatta
+Delacre
+Brusselse spruitjes
+Gentse neuzen|cuberdons Gent
+Mechelse koekoek
+Hesp
+Jambon
+Boulettes sauce lapin
+Vogelnestje|vogelnest
+Bloedworst|boudin noir
+Witte pens|boudin blanc
+Spekpannenkoek met stroop
+Spek met eieren|bacon and eggs
+Mosselsoep
+Vissoep
+Oostendse vissoep
+Noordzeevissoep
+Gentse waterzooi
+Waterzooi van vis
+Kip waterzooi
+Konijn met bier
+Wildstoofpot
+Hertenstoofpot
+Everzwijnragout
+Fazant op Brabantse wijze|pheasant Brabant style
+Paling in groene saus
+Mosselen in witte wijn
+Mosselen marinière
+Grijze garnalen
+Kaasvlaai
+Rijstpap
+Gentse mokken
+Lierse vlaaikens
+Brugse achtjes
+Aalsterse mokken
+Geraardsbergse mattentaart
+Turnhoutse kaas
+Dinantse couque
+Liege syrup exists
+Speculoospasta
+Chocopasta
+Choco
+Kaantjes
+Hespenrolletjes
+Vol au vent met frietjes
+Belegde broodjes
+Smos
+Broodje smos
+Broodje martino
+Broodje americain
+Broodje tonijn
+Broodje kip curry
+Broodje hesp kaas
+Toast champignons
+Kaaskroketten
+Kipkroketten
+Boulet frites
+Sandwich mou
+Pistolet fourre
+Gaufre
+Couque au beurre
+Chocoladebroodje
+Koffiekoek
+Suikerwafel
+Pannenkoek met suiker
+Crêpe au sucre
+Bloempanch
+Tête de veau en tortue
+Pensen met appelmoes
+Hoevekip
+Mechelse asperges
+Asperges van Limburg
+Kersen in kriek
+Kriekenpap
+Kriekentaart
+Appeltaart Belgisch
+Suikertaart
+Abrikozentaart
+Rabarbertaart
+Frangipane
+Speculaasijs
+Dame noire
+Coupe Brésilienne
+Rijstpudding
+Pudding van speculaas
+Tiramisu speculoos
+Oudewijvenkoek
+Kniepertjes
+Nieuwjaarsrolletjes
+Krentenwegge
+Mastel
+Pateekes
+Boterham
+Kramiek
+Paardenrookvlees
+Hollandse biefstuk

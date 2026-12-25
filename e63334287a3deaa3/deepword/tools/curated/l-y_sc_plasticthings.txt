@@ -45,3 +45,494 @@ Rubik's Cube
 Wiffle ball
 mannequin
 shoelace tip
+
+[add]
+# Kitchen and food packaging.
+Salad spinner
+Colander
+Mixing bowl
+Measuring cup
+Pitcher
+Brita filter|water filter pitcher
+Lunch box
+Bento box
+Takeout container
+Foam cup|styrofoam cup
+Red Solo cup|solo cup
+Party cup
+K-Cup|coffee pod
+Condiment cup
+Ketchup packet
+Egg carton
+Berry container|clamshell container
+Six-pack rings|six pack rings
+Bread bag
+Chip bag
+Candy wrapper
+Blister pack
+Shrink wrap
+Bib
+High chair
+Booster seat
+Car seat
+Teething ring
+Rattle
+Rubber duck
+Potty chair
+Baby gate
+Cookie cutter
+Popsicle mold
+Placemat
+Dish rack
+Scrub brush
+Dish brush
+Sponge
+Freezer bag
+Vacuum seal bag
+Crisper drawer
+Shaker bottle
+Nalgene
+Travel mug
+Tumbler
+Plastic champagne flute
+Squeeze pouch|baby food pouch
+Juice pouch|capri sun
+Tic Tac box
+Chip clip|bag clip
+Electric kettle
+Air fryer
+# Bathroom and getting dressed.
+Lotion bottle
+Conditioner bottle
+Body wash bottle
+Deodorant stick
+Disposable razor
+Dental floss
+Floss pick
+Retainer
+Invisalign
+Toothbrush holder
+Bath mat
+Shower caddy
+Toilet brush
+Laundry detergent bottle
+Bleach bottle
+Dish soap bottle
+Hamper
+Shoe rack
+Shoe horn
+Flip flops
+Crocs
+Jelly shoes
+Rain poncho
+Raincoat
+Rain boots
+Clear backpack
+Sunglasses
+Swim cap
+Visor
+Headband
+Claw clip
+Compact mirror
+Lipstick tube
+Mascara tube
+Fleece jacket
+Nylon stockings|pantyhose
+Spandex
+Acrylic sweater
+Polyester
+Faux leather|pleather
+Zipper
+Buckle
+Sequins
+Glitter
+Windbreaker
+Synthetic wig
+# Toys and games.
+Playmobil
+Polly Pocket
+My Little Pony
+Mr. Potato Head|mr potato head
+Little People
+Toy kitchen
+Plastic dinosaur
+Super Soaker
+Bubble wand
+Slinky
+Etch A Sketch
+Lite-Brite|lite brite
+Magna-Tiles|magna tiles
+K'Nex|knex
+Mega Bloks
+Duplo
+Tinkertoys
+Connect Four
+Hungry Hungry Hippos
+Operation
+Mouse Trap
+Kerplunk
+Twister mat
+Monopoly houses
+Battleship
+Guess Who
+Trouble
+Checkers
+Tamagotchi
+Furby
+Bop It
+Simon
+Speak and Spell
+Game Boy
+Pog slammer
+Fidget spinner
+Pop It
+Beyblade
+Bakugan
+Nerf dart
+Kinder Surprise toy
+Happy Meal toy
+Gumball capsule
+Kazoo
+Plastic sword
+Toy lightsaber
+Cap gun
+Boomerang
+Kite
+Pool noodle
+Arm floaties|water wings
+Boogie board
+Swim ring
+Cozy Coupe
+Power Wheels
+Big Wheel
+Slip 'N Slide|slip n slide
+Wiffle bat
+T-ball tee
+Pickleball
+Shuttlecock
+Air hockey puck
+Foosball men
+Penny board
+Ski boots
+Snow tube
+Snowball maker
+Training wheels
+Model kit|airfix
+3D printer filament
+Laser tag gun
+Airsoft BB
+Fishing lure
+Duck decoy
+Lacrosse stick head
+# Office and electronics.
+Correction tape
+White-out pen
+Eraser
+Pencil grip
+Report cover
+Sheet protector
+Laminated card
+Desk organizer
+In-tray
+File box
+Mouse pad
+PopSocket|pop socket
+Screen protector
+AirPods
+Stylus
+Apple Pencil
+Wire insulation
+Electrical tape
+Duct tape
+Packing tape
+Floppy disk
+VHS tape
+Blu-ray
+LaserDisc
+MiniDisc
+8-track tape
+SIM card
+Driver's license|drivers license
+Library card
+Polymer banknote
+Luggage tag
+Hard shell suitcase|suitcase
+Keurig
+Melodica
+Egg shaker
+Drumhead
+pBone|plastic trombone
+# Home and garden.
+Shower curtain ring
+Shopping basket
+Dog poop bag
+Dog bowl
+Dog crate|dog kennel
+Chuckit
+Aquarium
+Hamster cage|habitrail
+Ant trap
+Garden sprayer
+Rain gauge
+Hummingbird feeder
+Compost bin
+Rain barrel
+Adirondack chair
+Resin shed
+Vinyl fence
+Vinyl siding
+Vinyl flooring
+Formica
+Acrylic bathtub
+Plexiglass
+Skylight dome
+Vinyl gutter
+Water tank
+Hose reel
+Sprinkler
+Seed tray
+Garden gnome
+Artificial turf|astroturf
+Pool liner
+Light switch plate
+Christmas lights
+Inflatable lawn decoration
+Tinsel
+Fake snow
+Fake pumpkin
+Plastic skeleton
+Fake spider web
+Mylar balloon|foil balloon
+Styrofoam
+Bubble mailer
+Poly mailer
+Stretch wrap|pallet wrap
+Plastic pallet
+Storage tote
+Plastic drum
+Caulk tube
+Hot glue stick
+Nylon rope
+Fishing net
+Tent
+# Cars.
+Headlight cover
+Taillight
+Hubcap
+Mud flap
+License plate frame
+Gas can|jerry can
+Motor oil bottle
+Ice scraper
+Phone mount
+Fuel tank
+Bike reflector
+# Medicine and the lab.
+Syringe
+Catheter
+IV tubing
+Oxygen mask
+Nebulizer
+Inhaler
+Pill organizer
+Medicine cup
+Digital thermometer
+Band-Aid|band aid
+Test tube
+Petri dish
+Pipette
+Specimen cup
+Prosthetic limb
+Dentures
+Pregnancy test
+Breast pump
+Nitrile gloves|disposable gloves
+Surgical mask
+Hairnet
+Shoe covers
+Security tag
+# More plastic things.
+Plastic chair
+Monobloc chair
+Stackable chair
+Folding chair
+Step stool
+Kids table
+Toy box
+Toy chest
+Bath toy
+Sand pail
+Beach spade
+Sand sifter
+Water table
+Squirt toy
+Magnetic letters
+Stacking cups
+Stacking rings
+Shape sorter
+Ball pit balls
+Ball pit
+Play tunnel
+Playpen
+Baby walker
+Baby bath
+Bottle warmer
+Formula dispenser
+Snack cup
+Spill-proof cup
+Straw cup
+Bowl with suction|suction bowl
+Kid's plate|kids plate
+Divided plate
+Cafeteria tray
+Drink dispenser
+Beverage tub
+Cake carrier
+Pie carrier
+Cupcake carrier
+Cupcake liner
+Cereal container
+Spice jar
+Citrus juicer
+Garlic press
+Slotted spoon
+Basting brush
+Pastry brush
+Piping bag tip
+Measuring jug
+Steamer basket
+Microwave cover
+Microwave plate cover
+Splatter guard
+Tablecloth clips
+Straw dispenser
+Cup dispenser
+Soap dish
+Toothbrush cup
+Q-tip holder
+Hair pick
+Shower squeegee
+Shower drain cover
+Bath stool
+Shower chair
+Toilet seat cover
+Potty seat
+Diaper pail
+Wipes container
+Nail brush
+Pill cutter
+Dropper
+Medicine dropper
+Eye dropper
+Nasal spray bottle
+Saline bottle
+Child-proof cap|childproof cap
+Tamper seal
+Ice cream tub
+Cool Whip tub
+Sour cream container
+Cottage cheese container
+Hummus container
+Deli container
+Salad container
+Sushi tray
+Meat tray
+Produce bag
+Mesh bag
+Net bag
+Dry cleaning bag
+Vacuum storage bag
+Under-bed storage box
+Drawer organizer
+Cutlery tray
+Pill box
+Parts organizer
+Bead container
+Cutting mat
+Self-healing mat
+Set square
+Counting bears
+Pattern blocks
+Unifix cubes
+Geoboard
+Play money coins
+Play food
+Toy tea set
+Doll stroller
+Race track
+Dump truck toy
+Rubber band gun
+Foam sword
+Toy shield
+Toy crown
+Magic wand
+Toy microphone
+Toy guitar
+Toy drum
+Maracas
+# Still more things made of plastic.
+Bubble tea cup
+Boba straw
+Cocktail stirrer
+Cocktail sword|cocktail pick
+Drink umbrella
+Bendy straw
+Swizzle stick
+Coffee stirrer
+Pizza saver|pizza table
+Bread tag
+Name badge holder
+Key card holder
+Key fob
+Car key fob
+Garage door remote
+Curtain rings
+Childproof latch|cabinet lock
+Door stopper
+Furniture pads
+Cable cover
+Cord clips
+Command hook
+Suction cup
+Drywall anchor
+Push pin
+Spiral binding
+Comb binding
+Trading card sleeve
+Toploader
+Coin tube
+Display case
+Model display case
+Snow globe
+Trophy
+Tree topper
+Blow mold
+Glow-in-the-dark stars
+Ceiling stars
+Lava lamp base
+Costume crown
+Fake mustache
+Clown nose
+Party horn
+Noisemaker
+Party blower
+Confetti cannon
+Balloon pump
+Balloon stick
+Bubble machine
+Water balloon pump
+Spray fan
+Handheld fan
+Neck fan
+Clip fan
+Dehumidifier bucket
+Water filter cartridge
+Fridge water filter
+Shower filter
+Ice maker bin
+Water jug
+Five-gallon water jug|5 gallon water jug
+Sports drink bottle
+Squeeze water bottle
+Collapsible water bottle
+Hydration bladder|camelbak

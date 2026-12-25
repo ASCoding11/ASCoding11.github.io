@@ -50,3 +50,672 @@ Locomotive
 Ticket punch
 Lost and found
 Platform 9 3/4
+
+[add]
+Passenger train
+Express train
+Local train
+High speed train
+Intercity train
+Regional train
+Night train
+Sleeper train
+Steam train
+Steam locomotive
+Diesel locomotive
+Electric locomotive
+Shunter|switcher
+Light rail
+Metro|metro train
+Underground|tube train
+Funicular
+Cable car
+Maglev
+Shinkansen
+Eurostar
+TGV
+ICE train
+Orient Express
+Carriage|railway carriage
+Coach|passenger car
+First class carriage
+Quiet car|quiet carriage
+Observation car
+Baggage car
+Mail car
+Boxcar
+Tank car
+Hopper car
+Flatcar
+Coal car|coal wagon
+Tender
+Cab
+Pantograph
+Catenary
+Buffer stop|buffers
+Turntable
+Roundhouse
+Engine shed
+Signal box|signal cabin
+Signalman
+Semaphore signal
+Points|railroad switch|switch
+Sleepers|crossties
+Ballast
+Track bed
+Platform edge
+Tactile paving
+Platform gap|mind the gap sign
+Mind the gap
+Platform number
+Platform sign
+Track number
+Station sign
+Station name sign
+Destination board
+Arrivals board
+Departures screen
+Timetable
+Announcement|announcements
+Announcer
+PA system|public address system
+Platform clock
+Station clock
+Clock tower
+Turnstile|turnstiles
+Ticket barrier|ticket gate|fare gate
+Ticket office
+Ticket window
+Ticket counter
+Ticket agent
+Ticket seller
+Booking office
+Travel center
+Information desk|information booth
+Help point
+Customer service desk
+Station staff
+Platform staff
+Dispatcher
+Guard
+Train guard
+Train manager
+Ticket checker
+Fare inspector
+Transit police
+British Transport Police
+Security guard
+Bag check
+Metal detector
+Sniffer dog
+CCTV camera
+Smart card|oyster card|metrocard
+Season ticket
+Rail pass|eurail pass
+Return ticket
+One way ticket
+E ticket|mobile ticket
+Seat reservation
+Boarding pass
+QR code
+Card reader
+Contactless reader
+Validator|ticket validator
+Fare chart
+Route map
+Network map
+Station map
+Wayfinding signs
+Arrows
+Escalator
+Moving walkway|travelator
+Lift
+Footbridge stairs
+Subway passage
+Concourse
+Main hall
+Ticket hall
+Waiting area
+Waiting lounge
+First class lounge
+Seating
+Bench seat
+Shelter|platform shelter
+Canopy
+Roof
+Train shed
+Iron roof
+Glass canopy
+Pillars
+Steel beams
+Brick walls
+Tiles on the walls
+Station building
+Station entrance
+Exit
+Way out sign
+Taxi rank|taxi stand
+Taxi line
+Drop off zone|kiss and ride
+Pick up area
+Car park
+Bus station
+Bus terminal
+Shuttle bus
+Rideshare pickup
+Bicycle parking|bike parking
+Bike share|bike share station
+Scooters|e scooters
+Newsstand|news stand
+Newsagent
+Kiosk
+Food court
+Cafe|café
+Coffee shop|coffee stand
+Starbucks
+Sandwich shop
+Bagel shop
+Donut shop
+Fast food
+McDonald's
+Burger King
+Pizza
+Sushi
+Ramen stand
+Bento box|ekiben
+Candy|candy store
+Snack bar
+Snacks
+Chips
+Soda
+Bottled water
+Tea
+Hot chocolate
+Croissant
+Muffin
+Doughnut
+Cinnamon rolls|cinnamon roll stand
+Pasty|pasty shop
+Sausage roll
+Bar|pub
+Station bar
+Beer
+Convenience store
+Pharmacy
+Drugstore
+Shops|stores
+Shopping arcade
+Souvenir shop
+Toy shop
+Clothing store
+Florist
+Shoe shine|shoe shine stand
+Barber shop
+Currency exchange
+Bureau de change
+Bank
+Post office
+Mailbox|post box
+Luggage storage|left luggage
+Luggage lockers
+Coin lockers
+Baggage claim
+Trolley|luggage trolley
+Suitcase|suitcases
+Rolling suitcase
+Duffel bag
+Carry on bag
+Hand luggage
+Shopping bags
+Phone charger
+Charging station|charging point
+Free wifi
+Phone|phones|cell phone
+Smartphone
+Tablet
+Laptop bag
+Paperback
+Kindle|e reader
+Newspapers stand
+Free newspaper|metro newspaper
+Crossword
+Coffee cup
+Paper cup
+Takeaway coffee
+Sandwich
+Lunch box
+Picnic
+Restroom|toilet|toilets
+Men's room
+Ladies' room
+Accessible toilet
+Baby changing room|changing station
+Pay toilet
+Hand dryer
+Sinks
+Drinking fountain
+Litter bin|garbage can
+Trash|litter
+Cigarette butts
+Smoking area
+Cleaner
+Street sweeper
+Pressure washer
+Maintenance crew
+Track workers
+Hi vis vest|high visibility vest
+Hard hats
+Construction
+Scaffolding
+Orange cones|traffic cones
+Barriers
+Rope barrier
+Queue|queues
+Long line
+Rush hour
+Crowds of commuters
+Delays
+Cancelled train|cancellations
+Delay announcement
+Rail replacement bus
+Strike notice
+Engineering works
+Late train
+Missed train
+Busker|buskers
+Guitarist
+Violinist
+Saxophone player
+Singer
+Public piano
+Accordion player
+Street performer
+Mime
+Flash mob
+Beggar
+Pickpocket
+Tourists with maps
+Backpackers
+Travelers|travellers
+Passengers
+Students
+Schoolchildren
+Kids
+Babies
+Pram
+Elderly people
+Couples
+Reunion
+Friends
+Business travelers
+Suits
+Briefcase
+Man in a suit
+Woman with a stroller
+Person with a dog
+Guide dog
+Service dog
+Dog on a leash
+Pet carrier
+Cat in a carrier
+Bike on the train
+Surfboard
+Skis
+Hiking boots
+Hikers
+Sports fans
+Football fans
+Concert goers
+Wedding party
+Rail enthusiast|trainspotter|trainspotters
+Train spotting
+Camera
+Photographer
+Selfie
+Tour group
+Tour guide
+Interpreter
+Information sign
+Advertisement|ads
+Advertising screen
+Posters on the wall
+Movie posters
+Travel posters
+Safety poster
+Warning sign
+Danger sign
+High voltage sign
+Do not cross sign
+No entry sign
+Stand behind the line|stand behind the yellow line
+White line
+Platform barrier
+Platform screen doors|platform doors
+Train doors
+Door chime
+Door close button
+Open door button
+Emergency stop button
+Emergency alarm
+Emergency brake
+Fire exit
+Fire doors
+Smoke alarm
+CCTV sign
+Lost property office
+Lost luggage
+Lost child
+Lost wallet
+Lost umbrella
+Pigeon spikes
+Sparrows
+Seagulls|gulls
+Crows
+Cockroaches
+Ants
+Moths
+Rain
+Snow
+Wind
+Fog
+Sunlight
+Shadows
+Echoes
+Noise
+Screech of brakes
+Train brakes
+Train wheels
+Clickety clack
+Sparks
+Diesel fumes
+Smell of coffee
+Steam whistle
+Horn
+Chimes
+Departure bell
+Station bell
+Hourglass
+Flower baskets|hanging baskets
+Trees
+Christmas tree
+Decorations
+Christmas lights
+Flags
+Banners
+Fountain
+Sculpture
+Stained glass
+Painted ceiling
+Vaulted ceiling
+Grand staircase
+Balcony
+Mezzanine
+Historic building
+Plaque
+Memorial
+War memorial
+Time capsule
+Old ticket stubs
+Station cat
+Station dog
+Model railway
+Museum
+Train museum
+Heritage railway
+Old steam engine on display
+Train set
+Toy train
+Engine number
+Train number
+Livery
+Carriage number
+Coach letter
+Seat numbers
+Luggage rack
+Overhead rack
+Tray table
+Window seat
+Aisle
+Vestibule
+Gangway
+Couplings|coupler
+Wheels
+Bogie|bogies
+Axle
+Brake van
+Freight wagons|wagons
+Shipping containers
+Cargo
+Coal
+Logs
+Oil tanker car
+Cattle car
+Livestock
+Mail bags
+Parcels
+Packages
+Delivery van
+Forklift
+Pallets
+Loading dock
+Freight yard
+Rail yard|marshalling yard
+Depot
+Junction
+Siding
+Branch line
+Main line
+Viaduct
+Level crossing
+Crossing lights
+Boom gate
+Trackside
+Fence
+Barbed wire
+Overhead line equipment
+Power lines
+Electricity pylons
+Substation
+Water tower
+Coaling tower
+Telegraph poles
+Mileposts|mile markers
+Speed limit sign
+Whistle post
+Station master's office
+Staff room
+Control room
+Ticket printer
+Cash register
+Credit card machine
+Coins
+Change machine
+Photo booth
+Arcade machine
+Claw machine
+Gumball machine
+Fortune teller machine
+Scale|weighing machine
+Chewing gum
+Gum on the floor
+Stickers
+Flyers|leaflets
+Pamphlets
+Free maps
+Timetable booklet
+Pocket timetable
+Pocket watch
+Watch|wristwatch
+Hat
+Cap
+Uniform
+Conductor's whistle
+Flag waving guard
+Signal lamp
+Hand signals
+Clipboard check
+Radio|walkie talkie
+Headset
+Badge
+ID card
+Ticket stub
+Hole punch
+Stamp
+Waiting passengers
+Running passengers
+Late commuter
+Sleeping passenger
+Night bus
+Coach station
+Tram stop
+Light rail platform
+Subway entrance
+Subway map
+Metro sign
+Underground sign|roundel
+Station canopy lights
+LED display|led sign
+Digital clock
+Countdown timer
+Next train sign
+Platform alteration
+Track change
+Train arriving
+Train departing
+Train pulling in
+Train leaving
+Train approaching
+Headlight|train headlight
+Red signal
+Green signal
+Yellow signal
+Railway signal
+Railway worker
+Railroad worker|railroader
+Brakeman
+Fireman|stoker
+Switchman
+Yardmaster
+Track inspector
+Lineman
+Electrician
+Cleaner with a cart
+Cleaning cart
+Floor scrubber
+Broom
+Dustpan
+Garbage bags
+Vacuum cleaner
+Litter picker
+Food cart|trolley service
+Snack cart
+Drinks trolley
+Ice cream stand
+Fruit stand
+Juice bar
+Smoothie stand
+Popcorn
+Hot dogs
+Cookies
+Bagels
+Coffee cart
+Vendor|vendors
+Street food
+Food truck
+Noodle shop
+Ramen shop
+Bento shop
+Deli
+Grocery store
+Supermarket
+Bookshop|book stall
+Magazine rack
+Comic books
+Postcards
+Souvenirs
+Keychains
+Gift cards
+Flowers stall|flower stall
+Balloons
+Teddy bear
+Lottery tickets
+Tobacco shop
+Hotel
+Station hotel
+Hotel shuttle
+Car rental desk
+Taxi driver
+Uber driver
+Limo driver
+Chauffeur with a sign
+Name sign
+Welcome sign
+Welcome home banner
+Goodbye wave
+Tears
+Hugs
+Kiss goodbye
+Handshake
+Phone call
+Texting
+Earbuds
+Music
+Wheelchair lift
+Accessibility ramp
+Stair lift
+Braille signs
+Hearing loop
+Audio announcement
+Visual display
+Clock face
+Roman numerals
+Pigeon droppings
+Bird nests
+Spider webs|cobwebs
+Mouse traps
+Rat traps
+Bait station
+Exhaust fans
+Heaters on the platform
+Patio heater
+Water dripping
+Leaky roof
+Cracked tiles
+Peeling paint
+Rust
+Old benches
+Wooden benches
+Metal benches
+Plastic chairs
+Leaning bars
+Perch seats
+Armrests
+Cushions
+Pillows
+Blankets
+Sleeping bag
+Cardboard
+Shopping cart
+Hand truck|dolly
+Pallet jack
+Mail van
+Courier van
+Postman
+Delivery driver
+Police car
+Ambulance
+Paramedics
+Fire truck
+Firefighters
+First aiders
+Station nurse
+Medical room
+Emergency intercom
+Emergency exit map
+Fire blanket
+Sand bucket
+Grit bin
+Salt spreader
+Snow shovel
+Icicles
+

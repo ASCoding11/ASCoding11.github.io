@@ -7,7 +7,9 @@
    Inside the fence it is a dug-in position, not an open yard: one machine gun covers the road up to the gate, a
    second, by the north fence, covers the yard and the mast; a head-high trench runs north from behind the huts to
    the bunker's door and comes out on that gun's blind side. Once the alarm is raised Hale and Marsh come in to
-   join you. With both targets down the enemy shells his own compound, so the run to the treeline is under fire.
+   join you. With both targets down the enemy shells his own compound, so the run to the fence is under fire; once you are
+   through it the shells fall behind you and a patrol of four comes in from the woods to cut you off (25 December 2026: until
+   then the last 150 m were a run through empty woods, 41 s without a man in sight).
    The beats, as intended intensity from 0 to 1: woods 0.1 (quiet) > getting in unseen 0.4 > the alarm and the clock 0.7 >
    the bunker 0.7 > its reinforcements 0.8 > the mast 0.8 > the run out under shellfire 0.9. Once the alarm is up it only
    climbs: this one is the sprint of the three, so it has no rest before the end by design.
@@ -15,8 +17,9 @@
 (function () {
   'use strict';
   const MO = window.MO, PR = MO.props;
-  const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150;
+  const WHO = 'Cpl. Dunning', FX0 = -30, FX1 = 32, FZ0 = -40, FZ1 = 14, TOWER = { x: -24, z: 8 }, CLOCK = 150, BACK = 90;      // s: how long the enemy's guns take to be called, and the least you get when you come back in with them being called
   const NESTS = [{ x: -7, z: 18.6, face: 0 }, { x: 2, z: -30, face: 0 }];      // machine-gun nests: the gate road, the yard
+  const WOODS = [{ x: -67, z: -40 }, { x: -66, z: -20 }, { x: -29, z: -73 }, { x: -4, z: -73 }];      // where the patrol that cuts you off comes from (the two nearest that are 38 m or more from you: EN.wave)
   let shells = [];                                                              // what is falling on the compound; not part of the saved state
   /* the alarm: the radio starts calling the guns, and your own two come in from the treeline */
   const alarm = (M, st) => { st.called = true; st.clockOn = true; st.clock = CLOCK;
@@ -49,7 +52,7 @@
     via: [[0.5, 14.5], [-30, -12], [32, -21.2]],        // the three ways through the fence: a long path that fails is tried again through the nearest
     // wheel ruts in the snow (ground.js: snowField): down the road, through the gate to the lorry that burnt and the one parked
     ruts: [[[12, 77], [10.2, 60], [5.05, 45], [0.72, 30], [0, 18], [0, 13], [-2.2, 8.6], [-0.6, 3.6], [2.6, 0.6]], [[0, 13], [3.6, 11.4], [7.4, 11.6], [11.8, 6.6], [13.2, 4.8]]],
-    mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -34, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
+    mapNotes: [[0, 27, 'Gate'], [-45, -8, 'Ditch'], [44, -21.5, 'Broken fence'], [-16, -37.5, 'Bunker'], [-24, 3, 'Searchlight'], [-46, 62, 'Woods'], [-1.5, -18, 'Trench']],
     build: (b, L, rnd) => {
       // --- the fence, with the gate gap, the ditch gap and the collapsed stretch
       PR.wireFence(b, FX0, FZ1, -3.2, FZ1, { out: 1 }); PR.wireFence(b, 3.2, FZ1, FX1, FZ1, { out: 1 });
@@ -168,20 +171,23 @@
       const g = new MO.Builder(); for (const q of L.floods) g.sph('glow_warm', 0.13, q.gx, q.gy, q.gz, { seg: 8, seg2: 6 });
       L.floodGlow = new THREE.Group(); g.build(L.floodGlow, { ao: false, cast: false }); S.add(L.floodGlow);
     },
+    bombs: () => shells,
     objective: (M) => {
       const t = MO.level.targets, R = t[0], Ms = t[1];
       if (!R.destroyed) return { title: 'Silence the transmitter', count: 'Charges', done: M.done, total: 2 };
       if (!Ms.destroyed) return { title: 'Bring down the mast', count: 'Charges', done: M.done, total: 2 };
       return { title: 'Get to the treeline' };
     },
-    intro: (M) => { M.say(WHO, 'That mast is how they call the guns down on our lines. Kill the transmitter in the bunker, then drop the mast.', 6); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
+    intro: (M) => { M.say(WHO, 'Destroy the transmitter in the bunker, then drop the mast.', 4); M.say(WHO, 'Three ways in: the main gate, the drainage ditch on the west side, or the broken fence behind the generator.', 6); M.say(WHO, 'If they see you, that radio starts calling for artillery. Keep out of the searchlight.', 5); },
     onBegin: (M, st) => {
       const L = MO.level; setPower(!st.dark); st.expo = 0; st.track = false; shells.length = 0;
       for (const n of L.mg) n.s = MO.enemies.list.find((s) => s.mg && Math.hypot(s.x - n.x, s.z - n.z) < 1.5) || null;
       for (let i = 0; i < (st.squad || 0); i++) MO.squad.add(['Hale', 'Marsh'][i], MO.player.pos.x + 1.5 + i, MO.player.pos.z + 1.5);      // if they had come in, they are still with you
-      if (st.clockOn) st.clock = Math.max(st.clock || 0, 45);        // back from a checkpoint with the clock running: a fair minimum
-      st.bar = 0; MO.hud.clock('');
-      void L;
+      /* back from a checkpoint with the guns being called: a fair minimum. Also when the clock had run out as the checkpoint was made (a charge
+         that went off under the barrage): until 24 December 2026 the barrage was kept in the checkpoint, so every way back in, Continue on
+         the title too, ended about a second later with "The guns found you.", for good. A checkpoint kept by an older page is put right here too */
+      st.barrage = 0; st.bar = 0; if (st.radioDown) st.clockOn = false; else if (st.clockOn || st.called) { st.clockOn = true; st.clock = Math.max(st.clock || 0, BACK); }
+      MO.hud.clock('');
     },
     onBlow: (M, t, st) => {
       const L = MO.level, R = L.targets[0], Ms = L.targets[1];
@@ -198,10 +204,17 @@
       const L = MO.level, P = MO.player, sl = L.search, A = MO.audio;
       for (const n of L.mg) if (n.s && n.s.alive && n.s.mg) n.g.rotation.y = n.s.h;       // each nest's gun follows its gunner
       // --- with both targets down, shells fall on the compound: a thump far off, then one lands where you were
-      if (M.exitOpen()) { st.shT = (st.shT === undefined ? 3 : st.shT) - dt; if (st.shT <= 0) { st.shT = 4 + Math.random() * 3; const a = Math.random() * 6.28, r = 2 + Math.random() * 5;
+      //     round you until you are through the fence, and then between you and the compound: there it is the patrol you have to get past
+      const out = P.pos.x < FX0 - 1 || P.pos.x > FX1 + 1 || P.pos.z < FZ0 - 1 || P.pos.z > FZ1 + 1;
+      if (M.exitOpen() && out && !st.cut && Math.hypot(P.pos.x - L.exit.x, P.pos.z - L.exit.z) < 62) { st.cut = true; MO.enemies.wave(3, 1, WOODS); A.play('whistle', { x: L.exit.x - 10, y: 1.6, z: L.exit.z + 24, vol: 1 }); M.say(WHO, 'Patrol in the woods! They mean to cut you off. Get past them.', 3.5); }
+      if (M.exitOpen()) { st.shT = (st.shT === undefined ? 3 : st.shT) - dt; if (st.shT <= 0) { st.shT = 4 + Math.random() * 3; let a = Math.random() * 6.28, r = 2 + Math.random() * 5;
+        if (out) { a = Math.atan2(-12 - P.pos.z, 1 - P.pos.x) + (Math.random() - 0.5) * 1.2; r = 13 + Math.random() * 8; }      // (from here the compound's middle is that way)
         shells.push({ x: P.pos.x + Math.cos(a) * r, z: P.pos.z + Math.sin(a) * r, t: 2.5 }); A.play('flak', { x: 60, y: 3, z: 60, vol: 0.5, pitch: 0.7 }); } }
-      for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt; if (q.t > 0) continue; shells.splice(i, 1);
-        MO.fx.explosion(q.x, 0.3, q.z, 0.9); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 1 }); const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 6.5) P.damage(45 * (1 - d / 6.5), q.x, q.z); }
+      //     (a whistle on the way down, and walls stop it: since 25 December 2026, as in the other missions)
+      for (let i = shells.length - 1; i >= 0; i--) { const q = shells[i]; q.t -= dt;
+        if (!q.w && q.t < 1.45) { q.w = true; A.play('incoming', { x: q.x, y: 18, z: q.z, vol: 0.9, pitch: 0.8 }); }      // (heard coming down for the last second and a half, and shown: `bombs`)
+        if (q.t > 0) continue; shells.splice(i, 1); const y = MO.phys.floor(q.x, 1, q.z, 0.2); MO.fx.explosion(q.x, y + 0.3, q.z, 0.9); A.play('explosion', { x: q.x, y: 1, z: q.z, vol: 1 });
+        const d = Math.hypot(q.x - P.pos.x, q.z - P.pos.z); if (d < 6.5 && MO.phys.los(q.x, y + 0.6, q.z, P.pos.x, P.pos.y + 1, P.pos.z)) P.damage(45 * (1 - d / 6.5), q.x, q.z, 'shell'); }
       // --- the searchlight: sweeps the yard and the south approach; holds on you once the fight is on
       if (!st.dark) {
         const lx = TOWER.x, ly = sl.H + 1.05, lz = TOWER.z, dx = P.pos.x - lx, dy = P.pos.y + 1.2 - ly, dz = P.pos.z - lz, d = Math.hypot(dx, dy, dz);
@@ -215,15 +228,15 @@
         if (st.expo > 0.55 && !st.track) { st.track = true; MO.enemies.shout(P.pos.x, P.pos.z, 70, P.pos.x, P.pos.z); A.play('whistle', { x: lx, y: ly, z: lz, vol: 1 }); MO.hud.msg(MO.T('Spotted by the searchlight!')); }
         if (MO.enemies.inCombat > 0) st.track = true;
       }
-      // --- the clock: once they know, the radio calls the guns
+      // --- the clock: once they know, the radio calls the guns. It stands still while your charge burns on the transmitter: that one is won
       if (!st.radioDown && !st.called && MO.enemies.alerted) { alarm(M, st); A.play('radio', { vol: 0.8 }); M.say('Radio', 'They are on the set. Calling the guns. You have two and a half minutes.', 4.5); }
-      if (st.clockOn) { st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
+      if (st.clockOn) { if (!L.targets[0].planted) st.clock -= dt; const s = Math.max(0, Math.ceil(st.clock)), mm = Math.floor(s / 60), ss = s % 60;
         MO.hud.clock(MO.T('Guns called: {t}', { t: mm + ':' + (ss < 10 ? '0' : '') + ss }));
         if (st.clock <= 0) { st.clockOn = false; st.barrage = 6.5; MO.hud.clock(MO.T('Incoming!')); } }
       if (st.barrage > 0) { st.barrage -= dt; st.bar = (st.bar || 0) - dt;
         if (st.bar <= 0) { st.bar = 1.1; const k = MO.sat(st.barrage / 6.5), a = Math.random() * 6.28, r = 3 + 14 * k, x = P.pos.x + Math.cos(a) * r, z = P.pos.z + Math.sin(a) * r;
-          MO.fx.explosion(x, 0.3, z, 1); A.play('explosion', { x: x, y: 1, z: z, vol: 1 }); const dd = Math.hypot(x - P.pos.x, z - P.pos.z); if (dd < 8) P.damage(60 * (1 - dd / 8), x, z); }
-        if (st.barrage <= 0) M.fail('The guns found you.'); }
+          MO.fx.explosion(x, 0.3, z, 1); A.play('explosion', { x: x, y: 1, z: z, vol: 1 }); const dd = Math.hypot(x - P.pos.x, z - P.pos.z); if (dd < 8) P.damage(60 * (1 - dd / 8), x, z, 'shell'); }
+        if (st.barrage <= 0) M.fail('The clock ran out and the guns found you. Blow up the transmitter and the clock stops.'); }
     },
     cpLine: 'You go back in from your last charge.', startLine: 'You go back in from the woods.',
     doneLine: 'The mast is down and the radio is silent. The guns stay blind until dawn.'

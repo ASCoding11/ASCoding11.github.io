@@ -15,3 +15,7 @@ decided, `mr` 1 approved / 0 not (leaderboard.js `checkResets` keeps them; every
 carries them on). leaderboard.js hands `m` to miles.js as `p.am` (added up across merged accounts), which adds it to
 the person's miles everywhere. Nobody but the admin page can grant miles; the dialog shows the claim's state from
 `act`, `mt` and `mr`.
+
+**Spanish.** Every line of the window has its Spanish in one list near the top of `avismiles.js`; dates and miles follow
+the chosen language through `lang.js`. A new or reworded line needs its Spanish there too, and
+`_tests/avismiles-spanish.test.js` fails if one is missing. The words change nothing about what is sent or stored.

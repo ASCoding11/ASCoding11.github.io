@@ -36,3 +36,622 @@ turon
 monkey bread with bananas
 mofongo
 pisang goreng
+[add]
+Banana daiquiri
+Banana colada
+Dirty banana
+Banana mama
+Rum runner
+Banana liqueur|creme de banane|crème de banane
+Banana wine
+Banana beer|urwagwa
+Mbege
+Tonto
+Banana schnapps
+Banana rum
+Banana punch
+Banana nog
+Banana tea
+Banana bread latte
+Banana juice
+Banana horchata
+Batido de platano|batido de plátano
+Vitamina de banana
+Banana mocha
+Banana boba
+Banana milk tea
+Bananas foster shake
+Banana hot chocolate
+Banana cream liqueur
+Binggrae banana milk
+Banana split shake
+Wells Banana Bread Beer|banana bread beer
+Dodo
+Boli
+Kaklo
+Tatale
+Ofam
+Chifles
+Mariquitas
+Platanitos
+Tajadas
+Aranitas|arañitas
+Piononos
+Pastelon|pastelón|plantain lasagna
+Canoas
+Mangu|mangú
+Los tres golpes
+Bolon de verde|bolón de verde
+Tigrillo
+Majado de verde
+Tacacho
+Rellenitos de platano|rellenitos
+Platanos en mole
+Empanadas de platano|plantain empanadas
+Aborrajados
+Plantain fufu
+Jibarito
+Tostones rellenos
+Platano relleno
+Plantain burger
+Plantain tacos
+Ndizi nyama
+Mtori
+Katogo
+Gonja
+Kabalagala
+Matoke stew|matooke
+Maruya
+Minatamis na saging
+Ginanggang
+Saba con hielo
+Halo halo|halo-halo
+Ginataang saging
+Pisang rai
+Kolak pisang|kolak
+Nagasari
+Lepat pisang
+Pisang epe
+Pisang bakar
+Pisang keju
+Kluay buat chi|kluay buat chee
+Kluay tod|fried thai bananas
+Khao tom mat
+Khanom kluay|kanom kluay
+Num ansom chek
+Chuoi nuong
+Banh chuoi
+Che chuoi
+Kem chuoi
+Nendran chips|kerala banana chips
+Pazham pori
+Unniyappam
+Banana halwa
+Kela chips
+Kele ki sabzi
+Raw banana kofta|kele ke kofte
+Vazhakkai poriyal
+Vazhakkai fry
+Avial
+Kaalan
+Pazham pradhaman
+Banana sheera
+Panchamrutham|panchamirtham
+Banana appam
+Banana dosa
+Mangalore buns|banana puri
+Banana raita
+Raw banana thoran
+Raw banana chips
+Moz bi haleeb
+Banana nutella crepe
+Banana bread pudding
+Banana bread french toast
+Bananas foster bread pudding
+Hummingbird cake
+Banana nut bread
+Banana walnut bread
+Banana date bread
+Banana zucchini bread
+Banana oat bars
+Banana flapjack
+Banana oat muffins
+Banana blueberry muffins
+Banana bran muffins
+Banana carrot muffins
+Banana scones
+Banana biscotti
+Banana granola
+Banana overnight oats
+Banana chia pudding
+Banana porridge
+Nice cream|banana nice cream
+Two ingredient pancakes|banana egg pancakes
+Banana fritters
+Banana tempura
+Banana empanadas
+Banana quesadilla
+Banana burrito
+Banana dog
+Banana pizza
+Banana curry pizza
+Flying Jacob|flygande jacob
+Banana salsa
+Banana sandwich
+Banana mayonnaise sandwich
+Fluffernutter with banana
+Magnolia banana pudding
+Banana pudding ice cream
+Banana pudding milkshake
+Banana cream pie milkshake
+Banana flour
+Banana powder
+Banana puree
+Banana yogurt
+Banana kefir
+Banana smoothie bowl
+Banana protein bar
+Banana energy balls
+Banana bread granola
+Banana pudding pie
+Bananas foster crepes
+Banana bread bars
+Banana blondies
+Banana tiramisu
+Banana mousse
+Banana panna cotta
+Banana souffle
+Banana tarte tatin
+Banana galette
+Banana strudel
+Banana turnover
+Banana cream puff
+Banana whoopie pie
+Banana cinnamon rolls
+Banana sticky buns
+Banana gelato
+Banana sorbet
+Banana frozen yogurt
+Banana fudge
+Banana fruit leather|banana leather
+Banana jelly
+Banana bavarian cream
+Banana coconut cake
+Banana rum cake
+Banana snack cake
+Banana crumb cake
+Banana coffee cake
+Banana mug cake
+Banana nachos
+Banana roll ups
+Banana pinwheels
+Banana muffin tops
+Banana bread muffins
+Fruit sando
+Banana bread pancakes
+Banana walnut pancakes
+Banana chocolate chip pancakes
+Banana blueberry pancakes
+Banana oat pancakes
+Banana bread waffles
+Banana smoothie
+Banana peanut butter smoothie
+Banana spinach smoothie
+Banana mango smoothie
+Banana pineapple smoothie
+Banana blueberry smoothie
+Banana oat smoothie
+Banana date shake
+Banana almond milk
+Banana oat milk
+Banana kale smoothie
+Peanut butter banana smoothie|pb banana smoothie
+Monkey shake
+Banana pudding parfait
+Banana trifle cake
+Banana icebox cake
+Banana cream cake
+Banana pudding cheesecake
+Banana pudding cupcakes
+Banana pudding trifle
+Banana pudding poke cake
+Banana bread cheesecake bars
+Banana oatmeal cookies
+Banana breakfast cookies
+Banana peanut butter cookies
+Banana chocolate chip cookie bars
+Banana split pie
+Banana split bars
+Banana split ice cream
+Banana split cupcakes
+Banana fosters pancakes
+Banana stuffed french toast
+Banana pecan muffins
+Banana pecan bread
+Banana coconut bread
+Banana chocolate muffins
+Banana crumb muffins
+Banana streusel muffins
+Banana cream cheese bread
+Banana sour cream bread
+Banana pumpkin bread
+Banana applesauce muffins
+Banana yogurt muffins
+Banana zucchini muffins
+Banana bread with walnuts
+Vegan banana bread
+Gluten free banana bread
+Paleo banana bread
+Keto banana bread
+Banana bread donut
+Banana churros
+Banana fried pie
+Banana hand pie
+Banana kolache
+Banana sticky rice
+Banana coconut pudding
+Banana tapioca pudding
+Banana rice pudding
+Banana sago
+Banana dumplings
+Banana pakora
+Banana bajji|banana bhaji
+Banana cutlet
+Banana chaat
+Banana kheer
+Banana payasam
+Banana ladoo
+Banana barfi
+Banana muffins with oats
+Banana jam roll
+Banana chocolate tart
+Banana caramel tart
+Banana meringue pie
+Banana pudding cookies
+Banana pudding bars
+Banana pudding shots
+Banana pudding dip
+Banana cream pie bars
+Banana cream trifle
+Chocolate banana pops
+Chocolate dipped banana
+Frozen banana bites
+Banana sushi rolls
+Banana splits on a stick
+Banana kebabs
+Grilled bananas
+Baked bananas
+Roasted plantains
+Grilled plantains
+Baked plantains
+Plantain chips with salsa
+Plantain bites
+Plantain pancakes
+Plantain waffles
+Plantain tortillas
+Plantain gnocchi
+Plantain mash
+Plantain casserole
+Plantain stew
+Plantain curry
+Plantain pie
+Plantain nachos
+Fried green plantains
+Sweet plantains
+Platanos fritos
+Platano frito
+Banana chips chocolate
+Banana bread ice cream
+Banana pudding latte
+Banana bread smoothie
+Banana bread oatmeal
+Blueberry banana smoothie
+Raspberry banana smoothie
+Mango banana smoothie
+Pineapple banana smoothie
+Peach banana smoothie
+Kiwi banana smoothie
+Orange banana smoothie
+Apple banana smoothie
+Blackberry banana smoothie
+Papaya banana smoothie
+Coconut banana smoothie
+Date banana smoothie
+Avocado banana smoothie
+Pear banana smoothie
+Mixed Berry banana smoothie
+Cranberry banana smoothie
+Passion Fruit banana smoothie
+Dragon Fruit banana smoothie
+Pomegranate banana smoothie
+Fig banana smoothie
+Guava banana smoothie
+Watermelon banana smoothie
+Cantaloupe banana smoothie
+Honeydew banana smoothie
+Acai banana smoothie
+Cocoa banana smoothie
+Almond Butter banana smoothie
+Cashew banana smoothie
+Oat banana smoothie
+Spinach banana smoothie
+Kale banana smoothie
+Cucumber banana smoothie
+Ginger banana smoothie
+Turmeric banana smoothie
+Espresso banana smoothie
+Matcha banana smoothie
+Vanilla banana smoothie
+Cinnamon banana smoothie
+Nutmeg banana smoothie
+Honey banana smoothie
+Maple banana smoothie
+Yogurt banana smoothie
+Greek Yogurt banana smoothie
+Protein banana smoothie
+Chia banana smoothie
+Flax banana smoothie
+Hemp banana smoothie
+Cacao banana smoothie
+Mint banana smoothie
+Lime banana smoothie
+Lemon banana smoothie
+Carrot banana smoothie
+Pumpkin banana smoothie
+Sweet Potato banana smoothie
+Beet banana smoothie
+Pistachio banana smoothie
+Walnut banana smoothie
+Hazelnut banana smoothie
+Macadamia banana smoothie
+Nutella banana smoothie
+Caramel banana smoothie
+Salted Caramel banana smoothie
+Tahini banana smoothie
+Coconut Milk banana smoothie
+Almond Milk banana smoothie
+Soy Milk banana smoothie
+Oat Milk banana smoothie
+Cookie Butter banana smoothie
+Biscoff banana smoothie
+Oreo banana smoothie
+Graham Cracker banana smoothie
+Marshmallow banana smoothie
+Toffee banana smoothie
+Butterscotch banana smoothie
+Walnut banana bread
+Pecan banana bread
+Blueberry banana bread
+Strawberry banana bread
+Coconut banana bread
+Date banana bread
+Cranberry banana bread
+Oat banana bread
+Honey banana bread
+Peanut Butter banana bread
+Nutella banana bread
+Cinnamon banana bread
+Pumpkin banana bread
+Zucchini banana bread
+Raspberry banana bread
+Cherry banana bread
+Pineapple banana bread
+Mango banana bread
+Sour Cream banana bread
+Yogurt banana bread
+Brown Butter banana bread
+Whole Wheat banana bread
+Sourdough banana bread
+Espresso banana bread
+Maple banana bread
+Cardamom banana bread
+Chai banana bread
+Rum banana bread
+Bourbon banana bread
+Tahini banana bread
+Sesame banana bread
+Matcha banana bread
+Coffee banana bread
+Caramel banana bread
+Toffee banana bread
+Streusel banana bread
+Crumb banana bread
+Marble banana bread
+Swirl banana bread
+Cream Cheese banana bread
+Pistachio banana bread
+Hazelnut banana bread
+Almond banana bread
+Flax banana bread
+Chia banana bread
+Quinoa banana bread
+Spelt banana bread
+Buckwheat banana bread
+Rye banana bread
+Oatmeal banana bread
+Applesauce banana bread
+Carrot banana bread
+Apple banana bread
+Pear banana bread
+Raisin banana bread
+Fig banana bread
+Mocha banana bread
+White Chocolate banana bread
+Dark Chocolate banana bread
+Double Chocolate banana bread
+Triple Chocolate banana bread
+Peanut Butter Chip banana bread
+Butterscotch banana bread
+Coconut Flour banana bread
+Almond Flour banana bread
+Banana walnut muffins
+Banana peanut butter muffins
+Banana coconut muffins
+Banana date muffins
+Banana strawberry muffins
+Banana nutella muffins
+Banana honey muffins
+Banana cinnamon muffins
+Banana caramel muffins
+Banana rum muffins
+Banana cream cheese muffins
+Banana oatmeal muffins
+Banana whole wheat muffins
+Banana chia muffins
+Banana flax muffins
+Banana almond muffins
+Banana raisin muffins
+Banana apple muffins
+Banana pumpkin muffins
+Banana coffee muffins
+Banana mocha muffins
+Banana maple muffins
+Banana cake with cream cheese frosting
+Banana cake with peanut butter frosting
+Banana cake with chocolate frosting
+Banana cake with caramel frosting
+Banana cake with brown butter frosting
+Banana cake with coconut
+Banana cake with walnut
+Banana cake with pecan
+Banana cake with chocolate chip
+Banana cake with rum
+Banana cake with bourbon
+Banana cake with coffee
+Banana cake with date
+Banana cake with toffee
+Banana cake with nutella
+Banana cake with strawberry
+Banana cake with pineapple
+Banana cake with blueberry
+Chocolate banana milkshake
+Peanut Butter banana milkshake
+Strawberry banana milkshake
+Caramel banana milkshake
+Nutella banana milkshake
+Oreo banana milkshake
+Coffee banana milkshake
+Vanilla banana milkshake
+Honey banana milkshake
+Cinnamon banana milkshake
+Date banana milkshake
+Coconut banana milkshake
+Malt banana milkshake
+Malted banana milkshake
+Oat banana milkshake
+Protein banana milkshake
+Almond banana milkshake
+Pecan banana milkshake
+Walnut banana milkshake
+Rum banana milkshake
+Maple banana milkshake
+Pudding banana milkshake
+Split banana milkshake
+Mocha banana milkshake
+Blueberry banana milkshake
+Mango banana milkshake
+Peanut Butter banana pancakes
+Chocolate Chip banana pancakes
+Walnut banana pancakes
+Pecan banana pancakes
+Blueberry banana pancakes
+Strawberry banana pancakes
+Coconut banana pancakes
+Cinnamon banana pancakes
+Oatmeal banana pancakes
+Protein banana pancakes
+Nutella banana pancakes
+Buttermilk banana pancakes
+Whole Wheat banana pancakes
+Vegan banana pancakes
+Gluten Free banana pancakes
+Caramelized banana pancakes
+Bananas Foster banana pancakes
+Sourdough banana pancakes
+Cottage Cheese banana pancakes
+Greek Yogurt banana pancakes
+Almond Flour banana pancakes
+Coconut Flour banana pancakes
+Oat Flour banana pancakes
+Cornmeal banana pancakes
+Ricotta banana pancakes
+Peanut Butter banana oatmeal
+Walnut banana oatmeal
+Pecan banana oatmeal
+Chocolate Chip banana oatmeal
+Blueberry banana oatmeal
+Strawberry banana oatmeal
+Cinnamon banana oatmeal
+Honey banana oatmeal
+Maple banana oatmeal
+Nutella banana oatmeal
+Protein banana oatmeal
+Coconut banana oatmeal
+Almond banana oatmeal
+Chia banana oatmeal
+Flax banana oatmeal
+Date banana oatmeal
+Cocoa banana oatmeal
+Apple banana oatmeal
+Raisin banana oatmeal
+Chocolate banana ice cream
+Peanut Butter banana ice cream
+Caramel banana ice cream
+Walnut banana ice cream
+Pecan banana ice cream
+Strawberry banana ice cream
+Coconut banana ice cream
+Rum banana ice cream
+Nutella banana ice cream
+Cinnamon banana ice cream
+Honey banana ice cream
+Salted Caramel banana ice cream
+Fudge banana ice cream
+Brownie banana ice cream
+Cookie Dough banana ice cream
+Oreo banana ice cream
+Peanut Butter banana waffles
+Chocolate Chip banana waffles
+Walnut banana waffles
+Pecan banana waffles
+Blueberry banana waffles
+Nutella banana waffles
+Cinnamon banana waffles
+Oatmeal banana waffles
+Protein banana waffles
+Buttermilk banana waffles
+Whole Wheat banana waffles
+Vegan banana waffles
+Caramelized banana waffles
+Bananas Foster banana waffles
+Belgian banana waffles
+Peanut Butter banana cookies
+Walnut banana cookies
+Pecan banana cookies
+Coconut banana cookies
+Oatmeal Raisin banana cookies
+White Chocolate banana cookies
+Nutella banana cookies
+Cinnamon banana cookies
+Honey banana cookies
+Date banana cookies
+Cranberry banana cookies
+Pumpkin banana cookies
+Almond banana cookies
+Peanut Butter banana crepes
+Chocolate banana crepes
+Strawberry banana crepes
+Caramel banana crepes
+Cinnamon Sugar banana crepes
+Honey banana crepes
+Cream Cheese banana crepes
+Coconut banana crepes
+Walnut banana crepes
+Peanut Butter banana bars
+Chocolate banana bars
+Nutella banana bars
+Walnut banana bars
+Coconut banana bars
+Oat banana bars
+Date banana bars
+Pecan banana bars

@@ -43,3 +43,81 @@ Kea
 Archerfish
 Decorator crab
 Goffin's cockatoo
+
+[add]
+Striated heron
+Bristle-thighed curlew
+Brown-headed nuthatch
+Song thrush
+Bearded vulture|lammergeier
+Black-breasted buzzard
+Whistling kite
+Brown falcon
+Mangrove finch
+Satin bowerbird
+Vogelkop bowerbird
+Great bowerbird
+Herring gull
+Laughing gull
+Carib grackle
+Common grackle
+Boat-tailed grackle
+Tailorbird
+Great tit
+Blue tit
+Clark's nutcracker
+Honeybee
+Weaver ant
+Antlion
+Digger wasp|thread-waisted wasp
+Portia spider|portia jumping spider
+Boxer crab|pom-pom crab
+Banded mongoose
+Brown rat
+Grey squirrel
+Fox squirrel
+Red squirrel
+Kea parrot
+Common marmoset|marmoset
+Cotton-top tamarin
+Vervet monkey
+Sooty mangabey
+Spider monkey
+Squirrel monkey
+Ring-tailed lemur
+Siamang
+Bearded capuchin monkey
+Labrador retriever
+Australian shepherd
+Doberman
+Shetland sheepdog
+Papillon
+Belgian Malinois
+Monitor lizard
+Water monitor
+Nile monitor
+Crocodile
+Cleaner wrasse
+Orange-dotted tuskfish
+Grouper
+Roving coral grouper
+Moray eel
+Cichlid
+Koko
+Kanzi
+Alex the parrot
+Betty the crow
+Chaser
+Washoe
+Asian black bear
+Walrus
+Japanese snow monkey
+Western scrub jay
+Rook crow
+Galapagos finch|darwin's finch
+Cactus finch
+Sharp-beaked ground finch|vampire finch
+Elephant shrew
+Budgerigar|budgie
+Lovebird
+Rat snake

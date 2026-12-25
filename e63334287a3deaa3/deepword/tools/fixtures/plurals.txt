@@ -238,3 +238,6 @@ soccerterms | red | reds | red card / the reds
 emotions | blue | blues | Blue / the blues
 percyjackson | hunter | hunters | Hunter / Hunters of Artemis
 gameitems | teensy | teensies | Lum / teensie
+y_sc_symbols | c | cs | 
+y_sc_symbols | o | os | 
+y_sc_symbols | h | hs | 

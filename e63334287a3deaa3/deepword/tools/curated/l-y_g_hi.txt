@@ -29,6 +29,13 @@ Wahiawa
 Mililani
 Wailea
 Laie
+pearl harbor
+'Ewa Beach
+Hanalei
+Waianae
+Kapalua
+--- 30
+Kā'anapali
 
 [gem]
 Hanapepe
@@ -36,3 +43,153 @@ Volcano
 Captain Cook
 Pahoa
 Lanai City
+
+[add]
+kakaako
+kaimuki
+kahala
+hawaii kai
+ala moana
+moiliili
+mccully
+kapahulu
+nuuanu
+kalihi
+liliha
+palama
+iwilei
+salt lake
+foster village
+aliamanu
+pearl harbor
+red hill
+mapunapuna
+kalihi kai
+kapalama
+pacific heights
+makiki
+tantalus
+punchbowl
+papakolea
+woodlawn
+waialae
+wilhelmina rise
+maunalani heights
+diamond head
+black point
+waialae iki
+kamilo iki
+mariners ridge
+koko head
+hahaione
+kuapa
+enchanted lake
+kualoa
+waiahole
+waikane
+kahana
+makua
+lualualei
+kahe
+ewa
+hoopili
+waipio gentry
+kunia
+poamoho
+waiawa
+pearlridge
+moanalua gardens
+wailuku heights
+maui lani
+honokowai
+kuau
+ulupalakua
+kanaio
+kaupo
+nahiku
+kahakuloa
+waiehu
+waihee
+kamalo
+pukoo
+keomuku
+moloaa
+kapahi
+kawaihau
+kukuiula
+kamuela
+ocean view
+hookena
+kalapana
+kapoho
+kehena
+opihikao
+orchidlands
+mauna lani
+mauna kea resort
+kohala
+north kohala
+south kohala
+honokohau
+hualalai
+kainaliu
+keei
+napoopoo
+kaumana
+waiakea
+keaukaha
+panaewa
+puueo
+kaiwiki
+kalopa
+downtown honolulu
+ft shafter|fort shafter
+bellows
+kalani iki
+anini
+kapaia
+nawiliwili
+port allen
+ahukini
+sunset beach
+kawela
+malaekahana
+manana
+newtown
+waiau
+momilani
+pearl city peninsula
+honokai hale
+glenwood
+Hickam Housing|hickam
+Honolulu|honalulu|honululu|honolulu hawaii
+Kaneohe|kaneohe bay|kanehoe
+Lahaina|lahina|lahaina town
+Haleiwa|halewa|north shore haleiwa
+Wahiawa|wahiwa
+Kailua-Kona|kailua kona town
+Kahuku|turtle bay
+Lanai City|lanai
+Hanalei|hanalai
+Princeville|princville
+Hilo|heelo|hylo
+Lahaina|laihana|lahaina maui
+Kailua-Kona|cona
+Waikiki|waikiki beach|wakiki beach
+Kihei|kehai|kihei maui
+Kailua|kailua beach
+Hana|road to hana|hana maui
+Haleiwa|haliewah
+Kahului|kahului maui
+Waimea|wymea|waimea bay|waimaya
+Wailuku|wailukoo
+Paia|paiya|paeia
+Poipu|poipoo|popu|poipu beach
+Waipahu|waipahoo
+Wailea|wailaya|wailea beach
+Laie|laiea|laei|laea
+Hanalei|hanalei bay
+Kapalua|kapalua bay|kapula
+
+[drop]
+hawaii volcanoes national park

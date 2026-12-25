@@ -24,6 +24,18 @@ New Zealand All Blacks
 Golden State Valkyries
 Winnipeg Blue Bombers
 Salford Red Devils
+Crimson Tide
+Blue Devils
+Scarlet Knights
+Orange
+Red Raiders
+Golden Gophers
+Golden Bears
+Yellow Jackets
+Big Red
+Green Wave
+--- 30
+Golden Eagles
 
 [gem]
 Pensacola Blue Wahoos
@@ -34,3 +46,287 @@ Wilmington Blue Rocks
 Cincinnati Red Stockings
 Henderson Silver Knights
 Delaware Blue Coats
+
+[add]
+Red Sox
+Blue Jays
+Golden Knights
+Red Wings
+Blackhawks
+Blue Jackets
+Reds
+Browns
+White Sox
+Liverpool Reds
+Manchester United Red Devils|Red Devils
+Belgium Red Devils
+Blackburn Rovers
+Blackpool
+Forest Green
+Red Bull Salzburg|RB Salzburg
+RB Leipzig|Red Bull Leipzig
+Red Bull Bragantino
+New York Red Bulls II
+Salzburg Red Bulls
+EHC Red Bull Munchen|Red Bull Munich
+Ferencvaros Green Eagles
+Red Star Paris|Red Star FC
+Yellow Submarine Villarreal
+Brown University Bears|Brown Bears
+Duke Blue Devils|duke|duke blue devils football
+Grand Rapids Gold
+Maine Red Claws
+Green Bay Blizzard
+Green Bay Rockers
+Green Bay Booyah
+Louisville Red Birds
+Memphis Redbirds|redbirds
+Springfield Redbirds
+Illinois State Redbirds
+Bowling Green Falcons
+Boston Red Stockings
+Cincinnati Redlegs|Redlegs
+Chicago White Stockings|white stockings
+Army Black Knights|black knights|army|army black knights football
+Golden Gophers|Minnesota Golden Gophers|minnesota gophers|gophers|minnesota golden gophers football
+Golden Bears|California Golden Bears|cal golden bears|cal bears|california golden bears football|cal|uc berkeley golden bears
+Golden Eagles|Marquette Golden Eagles
+Southern Miss Golden Eagles|southern miss golden eagles football
+Oral Roberts Golden Eagles
+Tennessee Tech Golden Eagles
+Charleston Golden Eagles
+Kent State Golden Flashes|Golden Flashes|kent state|kent state golden flashes football
+Tulsa Golden Hurricane|Golden Hurricane|tulsa|tulsa golden hurricanes|tulsa golden hurricane football
+Golden Griffins|Canisius Golden Griffins
+Golden Lions|Arkansas Pine Bluff Golden Lions|arkansas pine bluff
+Golden Panthers|FIU Golden Panthers
+Golden Grizzlies|Oakland Golden Grizzlies
+Golden Rams|West Chester Golden Rams
+Golden Tornadoes|Georgia Tech Golden Tornado
+Golden Seals
+Golden Bulls|Johnson C Smith Golden Bulls
+Golden Tigers|Tuskegee Golden Tigers
+Green Wave|tulane|tulane green wave|tulane green wave football
+Big Green|Dartmouth Big Green|dartmouth|dartmouth big green football
+Big Red|Cornell Big Red|cornell|cornell big red football
+Big Blue|Big Blue Nation
+Mean Green|North Texas Mean Green|north texas|unt mean green|north texas mean green football
+Orange|Syracuse Orange|syracuse|syracuse orange football|cuse
+Syracuse Orangemen|Orangemen
+Blue Raiders|Middle Tennessee Blue Raiders|middle tennessee|mtsu blue raiders|middle tennessee blue raiders football
+Blue Hose|Presbyterian Blue Hose|presbyterian|presbyterian blue hose football
+Blue Hens|Delaware Blue Hens|delaware|fightin blue hens|fighting blue hens|delaware fighting blue hens
+Blue Demons|DePaul Blue Demons|depaul
+Blue Devils
+Blue Jays Creighton|Creighton Bluejays|creighton|creighton blue jays
+Blue Bombers
+Blue Knights
+Blue Streaks
+Red Raiders|Texas Tech Red Raiders|texas tech|texas tech red raiders football|texas tech raiders
+Red Storm|St. John's Red Storm|st johns
+Red Foxes|Marist Red Foxes|marist
+Red Flash|Saint Francis Red Flash
+Red Hawks|Miami RedHawks|RedHawks|miami ohio redhawks
+Southeast Missouri Redhawks
+Seattle Redhawks
+Red Wolves|Arkansas State Red Wolves|arkansas state
+Red Dragons
+Red Rocks
+Crimson Tide|Alabama Crimson Tide|alabama|bama|roll tide|alabama crimson
+Harvard Crimson|Crimson|harvard
+Crimson Hawks
+Scarlet Knights|Rutgers Scarlet Knights|rutgers
+Cardinal|Stanford Cardinal|stanford|stanford cardinals
+Maroons
+Maroon Tigers|Morehouse Maroon Tigers
+Purple Aces|Evansville Purple Aces|evansville
+Purple Eagles|Niagara Purple Eagles|niagara
+Purple Knights
+Purple Raiders|Mount Union Purple Raiders
+Green Terror|McDaniel Green Terror
+Green Knights
+Greenjackets
+Yellow Jackets|Georgia Tech Yellow Jackets|georgia tech|georgia tech yellow jackets football|yellowjackets|ga tech yellow jackets|gt yellow jackets
+Black Bears|Maine Black Bears
+Black Hills State Yellow Jackets
+Blackbirds|LIU Blackbirds
+Silver Knights
+Golden Hawks
+Gold Coast Suns
+Gold Coast Titans
+Gold Coast United
+Orange County SC|Orange County Blues
+Orange County Breakers
+Red Arrows
+Redbacks|South Australian Redbacks
+Black Caps|Blackcaps
+Black Ferns
+All Blacks
+Black Sticks
+Black Ferns Sevens
+Tall Blacks
+Silver Ferns
+Golden Lions Rugby
+Blue Bulls|Vodacom Blue Bulls
+Red Hurricanes
+Blues Rugby|Auckland Blues
+Reds Rugby|Queensland Reds
+Scarlets|Llanelli Scarlets
+Cardiff Blues
+Blue Samurai|Samurai Blue
+Les Bleus
+Azzurri
+La Roja
+Oranje
+Green Eagles|Super Green Eagles
+Black Stars|Ghana Black Stars
+Black Queens
+Black Antelopes
+Black Leopards
+Red Lions
+Red Panthers
+Blue Sharks|Tubarões Azuis
+Green Falcons
+Blue Tigers
+La Celeste|Celeste
+La Albiceleste|Albiceleste
+La Verde Amarela|Verde-Amarela|Seleção Canarinho
+Los Blancos
+Los Rojiblancos|Rojiblancos
+Los Verdiblancos
+Blaugrana
+Rossoneri
+Nerazzurri
+Bianconeri
+Giallorossi
+Biancocelesti
+Viola
+Granata
+Rossoblu
+Gialloblu
+Die Roten
+Blauw-Wit
+Blue Stars FC|Blue Stars
+Club Brugge Blauw-Zwart
+Les Verts
+Los Azules
+Los Albos
+Red Bulls
+Red Stars
+Blue Ox
+Black Hawks Waterloo|Waterloo Black Hawks
+Green Bay Gamblers
+Red Deer Rebels
+Silvertips|Everett Silvertips
+White Caps|Vancouver Whitecaps|Whitecaps
+Silverbacks|Atlanta Silverbacks
+Blackpool Tangerines|Tangerines
+Bluebirds|Cardiff City Bluebirds
+Blues Chelsea|Chelsea Blues
+Birmingham City Blues
+Sky Blues|Coventry City Sky Blues
+Sydney Sky Blues
+Manchester City Sky Blues
+Black Cats|Sunderland Black Cats
+Whites|Leeds United Whites
+Red Army
+Lilywhites|Spurs Lilywhites
+Saffrons|Eastbourne Town Saffrons
+Red Imps
+Golden Eaglets
+Sky Blue FC
+Silver Bullets|Colorado Silver Bullets
+Atlanta Black Crackers
+Baltimore Black Sox
+Birmingham Black Barons
+Homestead Greys
+Jacksonville Red Caps
+Columbus Blue Birds
+Washington Black Senators
+White Star
+Ottawa Black Bears
+Red Barons|Scranton Red Barons
+Black Eagles|Besiktas Black Eagles|Kara Kartallar
+Yellow Canaries|Fenerbahce Yellow Canaries|Sarı Kanaryalar
+Yellow-Reds|Sarı-Kırmızılılar
+Green-Whites
+Purple-Whites|Austria Wien Violets
+Albany Red Wings
+Medicine Hat Blue Jays
+St. Catharines Blue Jays
+Lafayette Red Sox
+Elmira Red Wings
+Lakeland Red Wings
+Glens Falls Red Wings
+Jamestown Red Wings
+Gulf Coast Red Sox
+Gulf Coast Blue Jays
+Gulf Coast White Sox
+Arizona League White Sox
+Dominican Summer League Red Sox
+Florida Complex League Blue Jays|FCL Blue Jays
+FCL Red Sox
+West Michigan Whitecaps
+Blue Jays Johns Hopkins|Johns Hopkins Blue Jays
+Elmhurst Bluejays
+Colby White Mules|White Mules
+Whitman Blues
+Denison Big Red
+Nashua Silver Knights
+Brewster Whitecaps
+Yarmouth-Dennis Red Sox|Y-D Red Sox
+Orleans Red Sox
+Valley Blue Sox
+Holyoke Blue Sox
+South Bend Silver Hawks|silver hawks|silverhawks
+NYU Violets|violets
+Orix BlueWave|orix blue wave|blue wave
+UCF Golden Knights|central florida golden knights
+Clarkson Golden Knights
+Pensacola Blue Wahoos|blue wahoos|blue wahoo
+Golden State Warriors|golden state
+Green Bay Packers|green bay
+St. Louis Blues|blues|st louis blue
+Chicago Maroons|chicago maroons football
+Chicago White Sox|white socks|whitesox
+Boston Red Sox|red socks|redsox|boston red socks
+Ottawa Redblacks|redblacks|red blacks
+Toronto Blue Jays|bluejays|jays
+Cincinnati Reds|cincinatti reds|cincinnati
+Vegas Golden Knights|las vegas golden knights|vegas
+Columbus Blue Jackets|bluejackets
+Red Bull Racing|red bull f1|red bull formula 1
+New York Red Bulls|ny red bulls
+Augusta GreenJackets|green jackets
+Denver Gold
+Boston Red Sox|bosox
+Cincinnati Reds|cincy reds
+Golden State Warriors|gsw
+Vegas Golden Knights|vegas knights|las vegas knights
+Chicago White Sox|chicago white socks|chi sox
+St. Louis Blues|saint louis blues|blus
+New York Red Bulls|nyrb
+Red Bull Racing|oracle red bull|red bull team
+Red Star Belgrade|crvena zvezda
+Golden State Valkyries|valkyries|valkaries|valkyrie|valkeries|valkries
+Salford Red Devils|salford reds|salford devils
+
+[drop]
+green bay
+duke blue devils football
+georgia tech yellow jackets football
+north texas mean green football
+southern miss golden eagles football
+syracuse orange football
+texas tech red raiders football
+tulane green wave football
+army black knights football
+california golden bears football
+dartmouth big green football
+kent state golden flashes football
+chicago maroons football
+cornell big red football
+middle tennessee blue raiders football
+minnesota golden gophers football
+presbyterian blue hose football
+tulsa golden hurricane football

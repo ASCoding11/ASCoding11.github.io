@@ -81,6 +81,8 @@
 
   /* ---------- scene ---------- */
   var canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, powerPreference: 'high-performance' });
+  // asking whether each shader built waits for the graphics driver: only worth it while working on the game
+  renderer.debug.checkShaderErrors = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   renderer.autoClear = false; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   // colours are authored as screen colours and lit in linear light; bright things roll off instead of clipping
   renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = PLAN.look.exposure;
@@ -106,9 +108,9 @@
   if (state.pos && !WR.solidAt(state.pos.x, state.pos.z)) { p.x = state.pos.x; p.z = state.pos.z; p.yaw = state.pos.yaw || 0; }
   function resize() { var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = vm.cam.aspect = w / h; camera.fov = w < h ? 84 : 72; camera.updateProjectionMatrix(); vm.cam.updateProjectionMatrix(); needRender = true; }
   var needRender = true;
-  function onGone(ar, w, how, idx) {
+  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is on the heap by the glove now, on its way to the sack)
     dirty = true;
-    if (how === 'bag') { state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
+    if (how === 'bag') { if (glove && tool === 0) vm.grab.arrive(leaves.look(idx), leaves.X.px[idx], leaves.X.py[idx], leaves.X.pz[idx]); state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
     else if (how === 'net') { var nt = state.nets[idx]; nt.n++; nt.u[ar] += w; Au.pick(); }
     else if (how === 'chute') { pay(w, 1); Au.chute(); var c = WR.CHUTES[idx]; if (Math.random() < .3 && c) fx.spawn(c.x + (Math.random() - .5), .1, c.z + (Math.random() - .5), 0, 1.2, 0, .5, A[ar].pal[0], .16); }
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
@@ -130,7 +132,7 @@
     toast: function (html, big, secs) { toast(html, big, secs); }, say: function (text, secs) { say(text, secs); }, pay: function (units, mult) { return pay(units, mult || 1); },
     isOpen: function (i) { return isOpen(i); }, save: function () { save(); }, changed: function () { dirty = true; }, refresh: function () { hudStatic(); hudT = 0; },
     // how many leaves of the area you are in still fit in the sack
-    room: function () { return Math.max(0, Math.floor((SACK[state.up.sack] - state.bagFill) / leaves.fill[curArea] + 1e-6)); },
+    room: function () { return Math.max(0, Math.floor((SACK[state.up.sack] - state.bagFill - leaves.coming()) / leaves.fill[curArea] + 1e-6)); },
     // open an area for free, as clearing the area with `opens` does
     open: function (ai) { openFree(ai, false); },
     // change the light: as world.setLook (sun, hemi, ambient, fog, sky, far) plus exposure
@@ -142,6 +144,7 @@
   Object.defineProperty(ctx, 'X', { get: function () { return leaves && leaves.X; } });
   Object.defineProperty(ctx, 'tool', { get: function () { return tool; } });
   Object.defineProperty(ctx, 'touch', { get: function () { return touchUI; } });
+  Object.defineProperty(ctx, 'pad', { get: function () { return PAD.on ? { rt: PAD.name('rt'), lt: PAD.name('lt') } : null; } });   // with a controller: what its two tool buttons are called
   Object.defineProperty(ctx, 'area', { get: function () { return curArea; } });
   ctx.redraw = function () { needRender = true; };
   Object.defineProperty(ctx, 'playing', { get: function () { return playing(); } });
@@ -161,7 +164,7 @@
   var keys = new Set(), useHeld = false, actHeld = false, altQ = false, mouseUse = false, touchUse = false, stick = { x: 0, y: 0, id: -1 }, lookId = -1, lookX = 0, lookY = 0, sprintT = false, kneelT = false, wasLocked = false;
   var ov = ['title'], inGame = false, lockedAt = 0;
   function playing() { return inGame && !ov.length; }
-  function setTouch() { if (touchUI) return; touchUI = true; document.body.classList.add('touch'); $('howTouch').hidden = false; hudStatic(); hudT = 0; }
+  function setTouch(off) { off = off === true; if (touchUI !== off) return; touchUI = !off; document.body.classList.toggle('touch', touchUI); $('howTouch').hidden = !touchUI; hudStatic(); hudT = 0; }
   addEventListener('touchstart', setTouch, { passive: true });
   addEventListener('contextmenu', function (e) { if (inGame) e.preventDefault(); });
   addEventListener('keydown', function (e) {
@@ -172,7 +175,7 @@
     if (!playing()) return;
     if (e.code === 'Space' || e.code.indexOf('Arrow') === 0) e.preventDefault();
     if (e.repeat) return;
-    keys.add(e.code);
+    keys.add(e.code); if (touchUI && /^Key[WASD]$/.test(e.code)) setTouch(true);   // a laptop with a touch screen: back to keys and mouse after a tap on it
     if (KB.is('jump', e.code)) jump();
     if (KB.is('use', e.code)) interact();
     if (KB.is('tool1', e.code)) setTool(0); if (KB.is('tool2', e.code)) setTool(1); if (KB.is('tool3', e.code)) setTool(2);
@@ -182,7 +185,8 @@
     if (KB.is('rakeMode', e.code)) { if (tool >= 3) altQ = true; else flipRake(); }
   });
   addEventListener('keyup', function (e) { keys.delete(e.code); });
-  addEventListener('blur', function () { keys.clear(); mouseUse = false; });
+  Controls.letGo(function () { keys.clear(); mouseUse = false; });
+  addEventListener('blur', function () { if (!touchUI) pause(); });
   canvas.addEventListener('mousedown', function (e) {
     if (!playing() || touchUI) return; Au.init();
     if (document.pointerLockElement !== canvas) { lock(); if (e.button === 0) { mouseUse = true; grabQ = true; } return; }
@@ -198,10 +202,10 @@
   });
   canvas.addEventListener('wheel', function (e) { if (playing()) nextTool(e.deltaY > 0 ? 1 : -1); }, { passive: true });
   function look(dx, dy) { var s = state.set.sens; p.yaw -= dx * s; p.pitch -= dy * s * (state.set.inv ? -1 : 1); if (p.pitch > 1.45) p.pitch = 1.45; if (p.pitch < -1.45) p.pitch = -1.45; }
-  function lock() { if (touchUI || !canvas.requestPointerLock) return; try { var r = canvas.requestPointerLock(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
+  function lock() { if (touchUI || PAD.on || !canvas.requestPointerLock) return; try { var r = canvas.requestPointerLock(); if (r && r.catch) r.catch(function () {}); } catch (e) {} }
   document.addEventListener('pointerlockchange', function () {
     if (document.pointerLockElement === canvas) { wasLocked = true; lockedAt = performance.now(); }
-    else if (wasLocked && playing() && !touchUI) { wasLocked = false; pause(); }
+    else if (wasLocked && playing() && !touchUI && !PAD.on) { wasLocked = false; pause(); }
   });
   // touch: left stick walks, a drag anywhere else looks, Use is held (and still looks while held)
   function bindHold(el, down, up, moveLook) {
@@ -218,7 +222,7 @@
     st.addEventListener('pointermove', function (e) { if (e.pointerId === stick.id) mv(e); });
     function end(e) { if (e.pointerId !== stick.id) return; stick.id = -1; stick.x = stick.y = 0; nub.style.transform = ''; }
     st.addEventListener('pointerup', end); st.addEventListener('pointercancel', end);
-    canvas.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse' || !playing()) return; setTouch(); lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} Au.init(); });
+    canvas.addEventListener('pointerdown', function (e) { if (!playing()) return; if (e.pointerType === 'mouse') { setTouch(true); return; } setTouch(); lookId = e.pointerId; lookX = e.clientX; lookY = e.clientY; try { canvas.setPointerCapture(e.pointerId); } catch (x) {} Au.init(); });
     canvas.addEventListener('pointermove', function (e) { if (e.pointerId !== lookId) return; look((e.clientX - lookX) * 0.0052, (e.clientY - lookY) * 0.0052); lookX = e.clientX; lookY = e.clientY; });
     function lend(e) { if (e.pointerId === lookId) lookId = -1; }
     canvas.addEventListener('pointerup', lend); canvas.addEventListener('pointercancel', lend);
@@ -233,6 +237,28 @@
     bindHold($('tPause'), function () { pause(); });
     Array.prototype.forEach.call(document.querySelectorAll('.slot'), function (b) { b.addEventListener('click', function () { setTool(+b.dataset.tool); b.blur(); }); });
   })();
+  // controllers (../controls.js), read at the top of every frame: what the buttons do is what E, R, the mouse and the rest do
+  var PAD = Controls.pad({
+    playing: playing,
+    move: function (x, y) { stick.x = x; stick.y = y; if (!x && !y && sprintT) { sprintT = false; touchToggles(); } },   // letting go of the stick ends the run
+    look: function (x, y, dt) { look(x * 3.2 * dt, y * 2.2 * dt); },
+    buttons: { rt: 'work', lt: 'mode', x: 'use', a: 'jump', b: 'kneel', ls: 'sprint', lb: 'prev', rb: 'next', y: 'find', view: 'journal' },
+    press: function (k, on) {
+      if (k === 'work') { touchUse = on; if (on) grabQ = true; }
+      else if (k === 'use') { actHeld = on; if (on) interact(); }
+      else if (!on) return;
+      else if (k === 'mode') { if (tool >= 3) altQ = true; else flipRake(); }
+      else if (k === 'jump') jump();
+      else if (k === 'sprint') { sprintT = !!state.rewards.sprint && !sprintT; if (sprintT) kneelT = false; touchToggles(); }
+      else if (k === 'kneel') { kneelT = !!state.rewards.crouch && !kneelT; if (kneelT) sprintT = false; touchToggles(); }
+      else if (k === 'find') toggleFinder(); else if (k === 'journal') open('journal'); else nextTool(k === 'next' ? 1 : -1);
+    },
+    labels: { move: 'Walk', work: 'Grab, rake or blow', mode: 'Rake: pull or push', use: 'Empty sack or open a gate', jump: 'Jump', kneel: 'Kneel (with the knee pads)', sprint: 'Sprint (with the running shoes)', prev: 'Tool before', next: 'Next tool', find: 'Leaf finder', journal: 'Journal and shed' },
+    pause: pause, resume: function () { if (inGame && !KB.busy()) resume(); },
+    back: function () { if (KB.busy() || ov.length < 2 && !inGame) return false; closeTop(); },
+    first: '#playBtn, #resumeBtn, #jSide .btn.buy:not(:disabled), #jClose, #sSens, #hClose, .story.cur, #stClose',
+    change: function (on) { stick.x = stick.y = 0; touchUse = actHeld = false; sprintT = kneelT = false; touchToggles(); if (on) { Au.init(); if (document.pointerLockElement) document.exitPointerLock(); } hudStatic(); hudT = 0; }
+  });
   function touchToggles() { $('tSprint').classList.toggle('on', sprintT); $('tKneel').classList.toggle('on', kneelT); }
 
   /* ---------- player ---------- */
@@ -298,7 +324,7 @@
       if (fwd.y < -0.05) d = Math.min(maxD, Math.max(0.45, (p.y + p.eye) / -fwd.y * Math.hypot(fwd.x, fwd.z)));
       var tx = p.x + fx2 * d, tz = p.z + fz2 * d;
       vm.ring.visible = true; vm.ring.position.set(tx, 0.04, tz); vm.setRing(reach);
-      var per = leaves.fill[curArea], room = Math.floor((cap - state.bagFill) / per + 1e-6);
+      var per = leaves.fill[curArea], room = Math.floor((cap - state.bagFill - leaves.coming()) / per + 1e-6);
       grabT -= dt;
       if (grabQ && grabT <= 0) {
         grabQ = false; grabT = GRAB_GAP;
@@ -309,14 +335,15 @@
           // the circle always takes at least the one leaf nearest its middle, so the very first grab is never empty-handed
           var last = leaves.alive[curArea] <= 24, took = leaves.scoop(tx, tz, reach, Math.min(room, 400), p.x, p.z, last);
           if (!took) took = leaves.scoop(tx, tz, 0.45, 1, p.x, p.z, last);
-          if (took) { handAnim = 1; Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
+          if (took) { handAnim = 1; vm.grab.start(took);
+            // crumbs and dust jump where the leaves were
+            for (var cq2 = 0, cn = Math.min(6, 1 + took / 6); cq2 < cn; cq2++) fx.spawn(tx + (Math.random() - .5) * reach * 1.2, .06, tz + (Math.random() - .5) * reach * 1.2, (Math.random() - .5) * .9, .7 + Math.random() * .8, (Math.random() - .5) * .9, .5, A[curArea].pal[(Math.random() * 5) | 0], .07, 0.02);
+            Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
           else Au.miss();
         }
       }
       handAnim = Math.max(0, handAnim - dt * 3);
-      var sw = 0;
-      vm.rh.position.set(0.17 - handAnim * 0.04, -0.19 - (using ? 0.04 : 0) + sw * 0.025 + (raise - 1) * 0.3, -0.5 - (using ? 0.08 : 0) - sw * 0.04);
-      vm.sack.position.y = -0.4 + handAnim * 0.025 + (raise - 1) * 0.3;
+      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.step(dt, vm.ring.position, reach, camera, raise);
       vm.ring.material.opacity = 0.45 + handAnim * 0.45;
     } else if (tool === 1) {
       // a stroke: reach out with the head lifted, drop it, drag it back along the ground
@@ -343,18 +370,19 @@
       var lv = state.up.nozzle, range = BLOW_R[lv], half = BLOW_H[lv], windOn = false;
       if (using) {
         blowing = true; var dy = Math.max(-0.5, Math.min(0.12, fwd.y)), hl = Math.hypot(fwd.x, fwd.z) || 1, k = Math.sqrt(1 - dy * dy), dx = fwd.x / hl * k, dz = fwd.z / hl * k;
+        var by = dy * 0.5, bl = Math.hypot(dx, by, dz); dx /= bl; by /= bl; dz /= bl; // one long: leaves.blow measures its cone with it, and a shorter one turned every leaf near your feet away
         var ox = p.x + fx2 * 0.35, oz = p.z + fz2 * 0.35, oy = 0.42;
-        if (leaves.blow(ox, oy, oz, dx, dy * 0.5, dz, range, half, BLOW_P[state.up.power], dt) && !state.seen.intro) { state.seen.intro = 1; hudT = 0; }
+        if (leaves.blow(ox, oy, oz, dx, by, dz, range, half, BLOW_P[state.up.power], dt) && !state.seen.intro) { state.seen.intro = 1; hudT = 0; }
         vm.air.visible = true; vm.air.position.set(ox + rx * 0.2, p.y + p.eye - 0.5, oz + rz * 0.2); tmp.set(ox + dx * range, 0.3, oz + dz * range); vm.air.lookAt(tmp);
         var rad = Math.tan(half) * range; vm.air.scale.set(rad, rad * 0.5, range); vm.air.material.opacity = 0.05 + 0.03 * Math.sin(toolT * 40);
-        vm.wind(dt, true, ox + rx * 0.2, 0.5, oz + rz * 0.2, dx, dy * 0.5, dz, range, half); windOn = true;
+        vm.wind(dt, true, ox + rx * 0.2, 0.5, oz + rz * 0.2, dx, by, dz, range, half); windOn = true;
       }
       if (!windOn) vm.wind(dt, false);
       blowAnim += ((using ? 1 : 0) - blowAnim) * Math.min(1, dt * 10);
       vm.blower.position.set(0.2 + Math.sin(toolT * 47) * 0.004 * blowAnim, -0.27 + (raise - 1) * 0.3 + Math.sin(toolT * 61) * 0.004 * blowAnim, -0.52 + blowAnim * 0.02);
     }
     if (tool !== 2) vm.wind(dt, false);
-    vm.hands.position.y = tool === 0 ? Math.sin(p.bob) * 0.008 : 0;
+    if (tool !== 0) { if (vm.grab.target.on) vm.grab.clear(); vm.hands.position.y = 0; }
   }
   var raked = 0, strokeHits = 0, grabQ = false, grabT = 0;
   function flipRake() {
@@ -370,6 +398,7 @@
   function findPrompt() {
     var best = null, i, d;
     if (state.bagFill > 0.01) for (i = 0; i < WR.BINS.length; i++) { var b = WR.BINS[i]; d = Math.hypot(b.x - p.x, b.z - p.z); if (d < BIN_R && (!best || d < best.d)) best = { type: 'bin', i: i, d: d, ok: true, text: T('Empty your sack') }; }
+    var bin = best;
     for (i = 0; i < WR.GATES.length; i++) { var g = WR.GATES[i], a = A[g.area]; if (isOpen(g.area)) continue; d = Math.hypot(g.x - p.x, g.z - p.z); if (d > (g.reach || 3.6) || (best && best.d < d)) continue;
       // a gate that opens by itself when another area is cleared: its own words, or the usual ones
       if (g.text || OPENER[g.area] != null) { best = { type: 'gate', d: d, ok: false, text: g.text ? T(g.text) : T('Clear every leaf in {a} and this gate opens', { a: T(A[OPENER[g.area]].name) }) }; continue; }
@@ -383,6 +412,8 @@
     // the story's own things to use: [{ id, x, z, r, text, ok, act(ctx), hold (seconds to hold Use) }]
     if (PLAN.prompts) { var list = PLAN.prompts(ctx) || []; for (i = 0; i < list.length; i++) { var q = list[i]; d = Math.hypot(q.x - p.x, q.z - p.z);
       if (d < (q.r || 2.5) && (!best || d < best.d)) best = { type: 'plan', id: q.id, d: d, ok: q.ok !== false, text: q.text, act: q.act, hold: q.hold || 0 }; } }
+    // on touch the one button has to do something if it can: a gate that is only telling you its price never hides a bin in reach
+    if ((touchUI || PAD.on) && bin && best && best.type === 'gate' && !best.ok) return bin;
     return best;
   }
   function interact() {
@@ -422,7 +453,7 @@
     state.bagFill = 0; bagDirty = true; var amt = pay(units, full ? 1.2 : 1); Au.bin(); Au.coin();
     toast(T('+{n} acorns', { n: Math.round(amt) }) + (full ? ' · ' + T('full sack bonus') : ''));
     state.seen.bin = 1; hudStatic(); hudT = 0;
-    vm.refresh(); checkDone(); save();
+    vm.refresh(true); checkDone(); save();
   }
   function unlock(ai) {
     var a = A[ai]; if (state.unlocked[ai] || state.acorns < a.cost) { Au.no(); return false; }
@@ -436,7 +467,7 @@
     state.acorns -= c; state.up[id]++; Au.buy(); acDirty = bagDirty = true; vm.refresh();
     state.seen.shop = 1;
     if (id === 'rake') { tool = state.tool = 1; toolT = 0; say(T('Bought the rake: hold to drag leaves into a pile'), 14); } else if (id === 'blower') { tool = state.tool = 2; toolT = 0; say(T('Bought the blower: hold to push leaves away'), 12); }
-    else if (id === 'rakePush') { state.rakeMode = 'push'; tool = state.tool = 1; toolT = 0; say(touchUI ? T('Rake push: tap Push or Pull to switch') : T('Rake push: press {k} to switch between pull and push', { k: KB.short('rakeMode') }), 12); }
+    else if (id === 'rakePush') { state.rakeMode = 'push'; tool = state.tool = 1; toolT = 0; say(touchUI && !PAD.on ? T('Rake push: tap Push or Pull to switch') : T('Rake push: press {k} to switch between pull and push', { k: modeKey() }), 12); }
     else if (u.bought) u.bought(ctx, state.up[id]);   // a story's own upgrade
     else toast(T(u.name) + ' ✓');
     // an upgrade that gives a story's tool puts it in your hands
@@ -461,7 +492,7 @@
       // an area whose reward is a gate (`opens`: the Front Yard's is Gatehouse Court's) opens it, free
       if (a.opens != null && !state.unlocked[a.opens]) { var o2 = a.opens; state.unlocked[o2] = 1; WR.openGate(o2); world.gates.forEach(function (G) { if (G.def.area === o2) G.target = 1; }); world.refreshSigns(openView()); Au.gate(); say(T('The gate is open: the next garden is waiting'), 12); if (PLAN.onUnlock) PLAN.onUnlock(o2, ctx); }
       if (PLAN.onClear) PLAN.onClear(i, ctx);
-      toast(T('{a} is clear!', { a: T(a.name) }) + '<small>' + T('+{n} acorns', { n: a.bonus }) + ' · ' + T(a.rewardName) + ': ' + T(rewardText(a)) + '</small>', true, 7);
+      toast(T('{a} is clear!', { a: T(a.name) }) + '<small>' + T('+{n} acorns', { n: a.bonus }) + ' · ' + T(a.rewardName) + ': ' + T(rewardText(a), { k: PAD.name(a.reward === 'sprint' ? 'ls' : 'b') }) + '</small>', true, 7);
       Au.fanfare(); vm.refresh(); hudStatic(); save(); celebrate(a);
     }
   }
@@ -470,7 +501,7 @@
     var f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on');
     for (var k = 0; k < 70; k++) fx.spawn(p.x + (Math.random() - .5) * 7, 2.2 + Math.random() * 2.6, p.z + (Math.random() - .5) * 7, (Math.random() - .5) * 1.5, 1 + Math.random() * 2, (Math.random() - .5) * 1.5, 2.6, ['#ffd24a', '#fff1c4'].concat(a.pal)[k % 7], .26);
   }
-  function rewardText(a) { if (touchUI) { if (a.rewardTouch) return a.rewardTouch; if (a.reward === 'sprint') return 'Tap Run to sprint'; if (a.reward === 'crouch') return 'Tap Kneel: hands gather twice as fast'; } return a.rewardText; }
+  function rewardText(a) { if (PAD.on) { if (a.reward === 'sprint') return 'Press {k} to sprint'; if (a.reward === 'crouch') return 'Press {k} to kneel: hands gather twice as fast'; } if (touchUI) { if (a.rewardTouch) return a.rewardTouch; if (a.reward === 'sprint') return 'Tap Run to sprint'; if (a.reward === 'crouch') return 'Tap Kneel: hands gather twice as fast'; } return a.rewardText; }
 
   /* ---------- leaf finder ---------- */
   var finder = false, findT = 0, near = [], curArea = Math.max(0, WR.areaOf[WR.cellOf(p.x, p.z)]);
@@ -491,7 +522,8 @@
   function say(text, secs) { sayTxt = text; sayT = secs || 8; hudT = 0; }
   function pulse(id) { var el = $(id); if (!el) return; el.classList.remove('pulse'); void el.offsetWidth; el.classList.add('pulse'); }
   function shedOpen() { return state.earned > 0; }
-  function shedKey() { return KB.short('journal'); }
+  function shedKey() { return PAD.on ? PAD.name('view') : KB.short('journal'); }
+  function modeKey() { return PAD.on ? PAD.name('lt') : KB.short('rakeMode'); }
   function hudStatic() {
     var tools = !!(state.up.rake || state.up.blower), xt = tool >= 3 ? XT[tool - 3] : null;
     for (var k = 3; k < NT; k++) if (owns(k)) tools = true;
@@ -503,7 +535,7 @@
     var xAlt = xt && xt.altName ? (typeof xt.altName === 'function' ? xt.altName(state) : xt.altName) : '';
     $('tMode').hidden = !(tool === 1 && state.up.rakePush) && !xAlt; $('tMode').textContent = xAlt ? T(xAlt) : T(state.rakeMode === 'push' ? 'Pull' : 'Push');
     var pushOwned = tool === 1 && state.up.rakePush, xLine = xt && xt.altText ? (typeof xt.altText === 'function' ? xt.altText(state) : xt.altText) : '';
-    $('rakeMode').hidden = !(pushOwned || xLine) || touchUI; if (pushOwned) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(state.rakeMode === 'push' ? 'Rake pushes' : 'Rake pulls'); else if (xLine) $('rakeMode').innerHTML = '<kbd>' + KB.short('rakeMode') + '</kbd>' + T(xLine);
+    $('rakeMode').hidden = !(pushOwned || xLine) || touchUI && !PAD.on; if (pushOwned) $('rakeMode').innerHTML = '<kbd>' + modeKey() + '</kbd>' + T(state.rakeMode === 'push' ? 'Rake pushes' : 'Rake pulls'); else if (xLine) $('rakeMode').innerHTML = '<kbd>' + modeKey() + '</kbd>' + T(xLine);
     $('hShed').hidden = $('tJournal').hidden = !shedOpen(); $('hShedKey').textContent = shedKey();
     $('tFind').hidden = !isOpen(REVEAL);
     $('hArea').hidden = !shedOpen() && !capOpen; $('arName').hidden = false;
@@ -516,11 +548,11 @@
     var cap = SACK[state.up.sack];
     if (sayT > 0) return sayTxt;
     if (state.bagFill >= cap - 0.5) return T('Your sack is full: empty it in the bin');
-    if (!state.seen.grab) return touchUI ? T('Tap Grab to pick up the leaves in the circle') : T('Click to pick up the leaves in the circle');
+    if (!state.seen.grab) return PAD.on ? T('Press {k} to pick up the leaves in the circle', { k: PAD.name('rt') }) : touchUI ? T('Tap Grab to pick up the leaves in the circle') : T('Click to pick up the leaves in the circle');
     if (PLAN.hint) { var ph = PLAN.hint(ctx); if (ph) return ph; }
     if (!shedOpen()) return null;
-    if (!state.seen.shop && state.acorns >= upById('hands').costs[0]) return touchUI ? T('Tap the shed button to spend your acorns') : T('Press {k} to spend your acorns in the shed', { k: shedKey() });
-    if (!state.up.rake && UP.indexOf(upById('rake')) >= 0 && state.acorns >= upById('rake').costs[0]) return touchUI ? T('You can afford the rake: tap the shed button') : T('You can afford the rake: press {k}', { k: shedKey() });
+    if (!state.seen.shop && state.acorns >= upById('hands').costs[0]) return touchUI && !PAD.on ? T('Tap the shed button to spend your acorns') : T('Press {k} to spend your acorns in the shed', { k: shedKey() });
+    if (!state.up.rake && UP.indexOf(upById('rake')) >= 0 && state.acorns >= upById('rake').costs[0]) return touchUI && !PAD.on ? T('You can afford the rake: tap the shed button') : T('You can afford the rake: press {k}', { k: shedKey() });
     return null;
   }
   function hud(dt) {
@@ -540,12 +572,12 @@
     var hp = $('hPrompt'), ta = $('tAct'), hint = $('hint'), cap2 = SACK[state.up.sack];
     // the opening card first; then what you can do right here (a bin or a gate: on touch its own button); else the hint
     var intro = $('intro'), showIntro = inGame && !state.seen.intro && !$('toasts').children.length;   // never on screen with a notification
-    intro.hidden = !showIntro; if (showIntro) { $('introDo').textContent = PLAN.introDo ? T(typeof PLAN.introDo === 'function' ? PLAN.introDo(touchUI) : PLAN.introDo)
+    intro.hidden = !showIntro; if (showIntro) { $('introDo').textContent = PLAN.introDo ? T(typeof PLAN.introDo === 'function' ? PLAN.introDo(touchUI, PAD.on) : PLAN.introDo, { k: PAD.name('rt') })
       // a story that starts with a tool other than the hands in hand (the rake, by default) says so
-      : STORY !== 'main' && tool !== 0 ? (touchUI ? T('Start here: hold {v} to work the leaves at your feet.', { v: $('tUse').textContent }) : T('Start here: hold the left mouse button to work the leaves at your feet.'))
-      : touchUI ? T('Start here: tap Grab to pick up the leaves at your feet.') : T('Start here: click to pick up the leaves at your feet.'); }
+      : STORY !== 'main' && tool !== 0 ? (touchUI || PAD.on ? T('Start here: hold {v} to work the leaves at your feet.', { v: PAD.on ? PAD.name('rt') : $('tUse').textContent }) : T('Start here: hold the left mouse button to work the leaves at your feet.'))
+      : PAD.on ? T('Start here: press {k} to pick up the leaves at your feet.', { k: PAD.name('rt') }) : touchUI ? T('Start here: tap Grab to pick up the leaves at your feet.') : T('Start here: click to pick up the leaves at your feet.'); }
     if (showIntro) { hp.hidden = true; ta.hidden = true; hint.hidden = true; }
-    else if (prompt && (state.seen.intro || !inGame)) { hp.hidden = false; hp.classList.toggle('act', !!prompt.ok); hp.classList.toggle('hold', !!prompt.hold); ta.classList.toggle('hold', !!prompt.hold); hp.innerHTML = (prompt.ok ? '<kbd>' + KB.short('use') + '</kbd>' : '') + prompt.text; ta.hidden = !prompt.ok; if (prompt.ok) ta.textContent = prompt.text; hint.hidden = true; }
+    else if (prompt && (state.seen.intro || !inGame)) { hp.hidden = false; hp.classList.toggle('act', !!prompt.ok); hp.classList.toggle('hold', !!prompt.hold); ta.classList.toggle('hold', !!prompt.hold); hp.innerHTML = (prompt.ok ? '<kbd>' + (PAD.on ? PAD.name('x') : KB.short('use')) + '</kbd>' : '') + prompt.text; ta.hidden = !prompt.ok; if (prompt.ok) ta.textContent = prompt.text; hint.hidden = true; }
     else { hp.hidden = true; ta.hidden = true; var tx = hintText(); hint.hidden = !tx; if (tx && hint.textContent !== tx) { hint.textContent = tx; pulse('hint'); } }
     var needBin = state.bagFill >= cap2 * (state.seen.bin ? 0.985 : 0.6), mk = vm.marker;
     if (needBin) { var best = null, bd = 1e9; WR.BINS.forEach(function (b) { var d = Math.hypot(b.x - p.x, b.z - p.z) + (b.area === curArea ? 0 : 60); if (d < bd) { bd = d; best = b; } }); mk.visible = bd > BIN_R; mk.position.x = best.x; mk.position.z = best.z; } else mk.visible = false;
@@ -561,7 +593,7 @@
   function open(id) {
     if (playing()) { save(); keys.clear(); mouseUse = touchUse = false; if (document.pointerLockElement) { wasLocked = false; document.exitPointerLock(); } }
     ov.push(id); showOv(); Au.click();
-    if (id === 'journal') renderJournal(); if (id === 'settings') fillSettings(); if (id === 'stories') renderStories();
+    if (id === 'journal') { shedOrder = []; renderJournal(); } if (id === 'settings') fillSettings(); if (id === 'stories') renderStories();
     Au.frame && Au.ready && Au.frame(0.016, 0, false, false, 0);
   }
   function closeTop() {
@@ -569,7 +601,7 @@
     showOv(); Au.click(); if (!ov.length) resume();
   }
   function pause() { if (!playing()) return; open('pause'); }
-  function resume() { ov.length = 0; inGame = true; showOv(); Au.init(); lock(); last = performance.now(); hudStatic(); acDirty = bagDirty = true; hudT = 0;
+  function resume() { WR.fillHands(); ov.length = 0; inGame = true; showOv(); Au.init(); lock(); last = performance.now(); hudStatic(); acDirty = bagDirty = true; hudT = 0;
     if (holdBack) { toast(T('Steady hands is gone: every handful is one click or tap now.') + '<small>' + T('You get its {n} acorns back.', { n: holdBack }) + '</small>', true, 7); holdBack = 0; } }
   $('playBtn').addEventListener('click', function () { world.refreshSigns(openView()); resume(); });
   $('resumeBtn').addEventListener('click', function () { closeTop(); });
@@ -635,7 +667,7 @@
     location.reload();
   });
   // journal: the map, the gardens and the shed
-  var tab = 'shed';
+  var tab = 'shed', shedOrder = [];   // shedOrder: the shed's list as it stood when it was opened (touch)
   // the shed shows what is useful now: three things at first, more as tools and gardens arrive
   function shedShows(u) {
     if (u.show) return !!u.show(state, isOpen);   // a story's own upgrade decides
@@ -649,6 +681,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.tabs .btn'), function (b) { b.classList.toggle('on', b.dataset.tab === tab); b.hidden = !maps; });
     $('jBody').classList.toggle('solo', !maps); $('jNote').hidden = !maps; $('jTitle').hidden = maps;
     $('jPurse').textContent = Math.floor(state.acorns) + ' ' + T('acorns');
+    if (touchUI && innerWidth <= 400) $('jPurse').innerHTML = $('hAcorns').querySelector('svg').outerHTML + Math.floor(state.acorns);   // a narrow phone: the acorn itself, so Close fits on the line
     var h = '', side = $('jSide'); side.setAttribute('data-noi18n', '');
     if (tab === 'areas') {
       WR.ORDER.forEach(function (i) {
@@ -661,7 +694,10 @@
       });
     } else {
       // cheapest next purchase first, things already at their best last
-      UP.filter(shedShows).sort(function (x, y) { var cx = (state.up[x.id] || 0) >= x.costs.length ? 1e9 : x.costs[state.up[x.id] || 0], cy = (state.up[y.id] || 0) >= y.costs.length ? 1e9 : y.costs[state.up[y.id] || 0]; return cx - cy; }).forEach(function (u) {
+      var shedList = UP.filter(shedShows).sort(function (x, y) { var cx = (state.up[x.id] || 0) >= x.costs.length ? 1e9 : x.costs[state.up[x.id] || 0], cy = (state.up[y.id] || 0) >= y.costs.length ? 1e9 : y.costs[state.up[y.id] || 0]; return cx - cy; });
+      // on touch the list keeps its order while it is open, so a second tap in the same place buys the same thing; new lines join at the end
+      if (touchUI) { shedList.forEach(function (u) { if (shedOrder.indexOf(u.id) < 0) shedOrder.push(u.id); }); shedList.sort(function (x, y) { return shedOrder.indexOf(x.id) - shedOrder.indexOf(y.id); }); }
+      shedList.forEach(function (u) {
         var lv = state.up[u.id] || 0, max = u.costs.length, lockd = u.needs && !state.up[u.needs];
         h += '<div class="item"><div class="tx"><b>' + T(u.name) + (max > 1 ? pips(lv, max) : '') + '</b><small>' + T(u.text) + '</small></div>';
         h += lv >= max ? '<small class="done">✓ ' + T(max > 1 ? 'Best' : 'Owned') + '</small>' : '<button class="btn sm buy" data-buy="' + u.id + '"' + (lockd || state.acorns < u.costs[lv] ? ' disabled' : '') + '>' + u.costs[lv] + '</button>';
@@ -685,12 +721,19 @@
     WR.CHUTES.forEach(function (ch) { if (ch.kind === 'net') { g.fillStyle = '#6f4a2a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#e8dfc6'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); return; }
       g.fillStyle = '#e0b53a'; g.fillRect(X(ch.x) - 8, Z(ch.z) - 8, 16, 16); g.fillStyle = '#17130f'; g.fillRect(X(ch.x) - 5, Z(ch.z) - 5, 10, 10); });
     WR.BINS.forEach(function (b) { g.fillStyle = '#6f4a2a'; g.fillRect(X(b.x) - 7, Z(b.z) - 7, 14, 14); g.fillStyle = '#e2572f'; g.beginPath(); g.moveTo(X(b.x), Z(b.z) - 20); g.lineTo(X(b.x) + 13, Z(b.z) - 14); g.lineTo(X(b.x), Z(b.z) - 8); g.fill(); g.fillRect(X(b.x) - 1, Z(b.z) - 20, 2, 16); });
-    g.textAlign = 'center'; g.font = '800 17px Nunito, sans-serif';
+    // a phone shows the map small: bigger names there, so they read at about 11 px
+    var fs = touchUI && c.clientWidth ? Math.max(17, Math.min(28, Math.round(11 * c.width / c.clientWidth))) : 17;
+    g.textAlign = 'center'; g.font = '800 ' + fs + 'px Nunito, sans-serif';
     A.forEach(function (a, i) {
       var cx = X((a.x0 + a.x1) / 2), cz = Z((a.z0 + a.z1) / 2);
       if (!isOpen(i)) { g.fillStyle = 'rgba(40,32,20,.55)'; g.fillRect(X(a.x0) + 3, Z(a.z0) + 3, (a.x1 - a.x0) * S - 6, (a.z1 - a.z0) * S - 6); }
-      var label = T(a.name), sub = isOpen(i) ? (state.done[i] ? '✓ 100%' : Math.floor(leaves.share(i) * 100) + '%') : T('Locked') + ' · ' + a.cost, w = Math.max(g.measureText(label).width, g.measureText(sub).width) + 16;
-      g.fillStyle = 'rgba(246,236,212,.9)'; g.fillRect(cx - w / 2, cz - 24, w, 46); g.fillStyle = '#2e2416'; g.fillText(label, cx, cz - 5); g.fillStyle = state.done[i] ? '#3f6b52' : '#c4552d'; g.fillText(sub, cx, cz + 15);
+      var label = T(a.name), sub = isOpen(i) ? (state.done[i] ? '✓ 100%' : Math.floor(leaves.share(i) * 100) + '%') : T('Locked') + ' · ' + a.cost, ls = [label], aw = (a.x1 - a.x0) * S - 6, fz = fs, w = 0, k;
+      function wide() { w = g.measureText(sub).width; ls.forEach(function (t) { w = Math.max(w, g.measureText(t).width); }); w += 16; return w > aw; }
+      // the bigger names on a phone go on two lines, then get smaller, before they reach into the next garden
+      if (wide() && fs > 17) { var mid = -1; for (k = 0; k < label.length; k++) if (label[k] === ' ' && (mid < 0 || Math.abs(k - label.length / 2) < Math.abs(mid - label.length / 2))) mid = k;
+        if (mid > 0) ls = [label.slice(0, mid), label.slice(mid + 1)]; while (wide() && fz > 21) g.font = '800 ' + --fz + 'px Nunito, sans-serif'; cx = Math.max(w / 2, Math.min(c.width - w / 2, cx)); }
+      var fk = fz / 17, o = (ls.length - 1) * 10;
+      g.fillStyle = 'rgba(246,236,212,.9)'; g.fillRect(cx - w / 2, cz - (24 + o) * fk, w, (46 + o * 2) * fk); g.fillStyle = '#2e2416'; for (k = 0; k < ls.length; k++) g.fillText(ls[k], cx, cz + (k * 20 - 5 - o) * fk); g.fillStyle = state.done[i] ? '#3f6b52' : '#c4552d'; g.fillText(sub, cx, cz + (15 + o) * fk); if (fz !== fs) g.font = '800 ' + fs + 'px Nunito, sans-serif';
     });
     g.save(); g.translate(X(p.x), Z(p.z)); g.rotate(-p.yaw); g.fillStyle = '#fff'; g.strokeStyle = '#1d3b6a'; g.lineWidth = 3; g.beginPath(); g.moveTo(0, -13); g.lineTo(9, 10); g.lineTo(0, 5); g.lineTo(-9, 10); g.closePath(); g.fill(); g.stroke(); g.restore();
   }
@@ -724,7 +767,7 @@
   }
 
   /* ---------- the frame ---------- */
-  var last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
+  var resHeld = false, last = performance.now(), frameN = 0, slowT = 0, avgMs = 16, magT = 0, PULLS = WR.CHUTES.filter(function (ch) { return ch.kind === 'chute'; });
   var autoDrive = false;
   function update(dt) {
     if (autoDrive) { p.yaw += dt * 0.9; keys.add('KeyW'); mouseUse = true; }
@@ -733,7 +776,7 @@
     if (PLAN.tick) PLAN.tick(dt, ctx);
     keeper(dt);
     holdPrompt(dt);
-    leaves.step(dt, bagPos); fx.step(dt); updateFinder(dt); hud(dt);
+    leaves.step(dt, bagPos, vm.grab.target); fx.step(dt); updateFinder(dt); hud(dt);
     world.gates.forEach(function (G) { if (G.open !== G.target) { G.open += Math.sign(G.target - G.open) * dt * 0.9; if (Math.abs(G.open - G.target) < 0.02) G.open = G.target; world.sun.shadow.needsUpdate = true; } G.leaves.forEach(function (lf) { lf.piv.rotation.y = lf.side * G.open * 1.75; }); });
     Au.frame(dt, leaves.moved, scraping, blowing, state.up.power);
     state.secs += dt; saveT += dt; if (dirty && saveT > 8) save();
@@ -745,15 +788,20 @@
     if (playing() && tool !== 1 && !(tool >= 3 && XT[tool - 3].overlay === false)) { renderer.clearDepth(); renderer.render(vm.scene, vm.cam); }
   }
   function frame(now) {
-    requestAnimationFrame(frame);
-    var ms = now - last, dt = Math.min(0.05, ms / 1000); last = now; frameN++;
+    requestAnimationFrame(frame); PAD.poll();
+    var ms = now - last, full = Math.min(0.15, ms / 1000), parts = Math.ceil(full / 0.05 - 1e-6), dt = Math.min(0.05, full); last = now; frameN++;
+    // a menu draws nothing, which autores.js would read as a fast computer: it is told not to judge those frames
+    var still = inGame && !playing(); if (window.AutoRes && still !== resHeld) { resHeld = still; AutoRes.hold(still); }
     if (document.hidden || dt <= 0) return; WR.surf.tick(now / 1000 % 3600);
     if (WR.onFrame) WR.onFrame(dt);   // looks that move (locker.js)
     if (playing()) {
-      update(dt); if (PLAN.animate) PLAN.animate(dt, ctx); draw();
+      // under 20 pictures a second the game is stepped two or three times a picture (never more than 0.05 s at once),
+      // so it runs at the same speed as on a quick computer; below about 7 a second it does slow down
+      for (var s = 0, sdt = full / parts; s < parts && playing(); s++) { update(sdt); if (PLAN.animate) PLAN.animate(sdt, ctx); }
+      draw();
       avgMs += (ms - avgMs) * 0.03;
       // still slow after the resolution has already dropped, and the player never chose: use fewer leaves
-      if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += dt; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
+      if (avgMs > 36 && (!window.AutoRes || AutoRes.scale <= 0.5) && !state.set.picked && state.set.q !== 'low') { slowT += full; if (slowT > 8) { slowT = 0; avgMs = 16; state.set.q = state.set.q === 'high' ? 'medium' : 'low'; applyQuality(); toast(T('Fewer leaves drawn to keep things smooth. You can change this in Settings')); save(); } } else slowT = 0;
     } else if (!inGame) {
       if (frameN % 2 === 0) { var tc = PLAN.titleCam;
         if (typeof tc === 'function') tc(now, camera); else { var a = now * tc.speed; camera.position.set(tc.x + Math.sin(a) * tc.sx, tc.y, tc.z + Math.cos(a) * tc.sz); camera.lookAt(tc.at[0], tc.at[1], tc.at[2]); }
@@ -774,7 +822,9 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { world.refreshSigns(openView()); });
   // the title is up: draw the surfaces' pictures and let the driver build the garden's shaders, then start drawing
   var t0 = performance.now();
-  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); } })();
+  (function wait() { if (WR.surf.more(scene, camera, inGame || performance.now() - t0 > 6000)) requestAnimationFrame(wait); else { last = performance.now(); requestAnimationFrame(frame); setTimeout(gloves, 60); } })();
+  // then the gloves, one shape at a time (hands.js)
+  function gloves() { if (WR.fillHands(true)) setTimeout(gloves, 30); }
 
   // for the test scripts only (nothing in the game calls these)
   WR.test = { state: function () { return state; }, p: p, start: function () { resume(); }, hold: function (on) { mouseUse = !!on; }, key: function (c, on) { if (on) keys.add(c); else keys.delete(c); },

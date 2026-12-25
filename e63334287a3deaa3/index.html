@@ -5,23 +5,52 @@
 <script src="/namefilter.js"></script> <!-- masks rude words in player names (see README) -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ASCoding</title>
+<meta name="description" content="The Back Room at ASCoding: free browser games to play solo or with friends, from shooters, racing and obbies to sports, party games and daily puzzles.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/">
 <meta name="referrer" content="no-referrer">
-<script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<script>/* Room held for what scripts add at the top (.hold in the styles below): a picked school folds to one line, and a holder whose script never came goes */try{if(localStorage.getItem('school:v1'))document.documentElement.classList.add('has-sch')}catch(e){}addEventListener('load',function(){setTimeout(function(){document.querySelectorAll('.hold').forEach(function(h){h.remove()});document.querySelectorAll('[data-school]:empty').forEach(function(e){e.style.display='none'})},2500)})</script>
 <script src="/theme.js"></script> <!-- Auto / Light / Dark, before the page is drawn (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español for the whole Back Room, before the page is drawn (see README) -->
 <script>/* es.js (the Back Room's Spanish words) only when Spanish is on: at once if it already is, else on the first switch to Spanish */(function(){var L=window.BackRoomLang,u='/e63334287a3deaa3/es.js';if(!L)return;if(L.get()==='es'){window.__brEs=1;document.write('<script src="'+u+'"><\/script>')}document.addEventListener('backroom:lang',function(e){if(e.detail&&e.detail.lang==='es'&&!window.__brEs){window.__brEs=1;var s=document.createElement('script');s.src=u;document.head.appendChild(s)}})})();</script>
 <script>/* A game card's picture comes as a WebP copy of its preview.jpg (srcset: preview-640.webp, preview-1280.webp); if a copy is missing, the preview.jpg itself (src) shows instead */document.addEventListener('error',function(e){var i=e.target;if(i&&i.tagName==='IMG'&&i.hasAttribute('srcset')&&i.closest('.br-games')){i.removeAttribute('srcset');i.removeAttribute('sizes')}},true);</script>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/pages.css"> <!-- the home page's look: black and white, maroon and orange (games.css brings it into the home page's copy too) -->
+<style>
+/* Room held for what scripts add above the games (the suggestion box, the buttons, Your school and What's new), at the
+   size each one ends up, so nothing on screen jumps as they arrive. A holder goes the moment the real one is in
+   (:has), and the script in the <head> takes out any whose script never came. See _docs/site/faster-opens.md */
+.hold{display:none}
+@supports selector(:has(a)){.hold{display:block}}
+.wrap:has(>#fbk)>.hold-fbk,.wrap:has(>#news)>.hold-news{display:none}
+.hold-fbk{height:69px;margin:12px 0 0}
+.hold-news{height:869px;margin:20px 0 0;border:1px solid var(--line);border-radius:4px;background:linear-gradient(var(--line),var(--line)) 0 84px/100% 1px no-repeat,var(--panel)}
+[data-lang-toggle]:empty{width:116px;height:38px}
+[data-school]:empty{height:211px;margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+@media (max-width:379px){[data-school]:empty{height:229px}}
+@media (max-width:340px){.hold-fbk{height:85px}[data-school]:empty{height:286px}}
+@media (min-width:600px){.hold-news{height:606px}[data-school]:empty{height:198px}}
+@media (min-width:900px){.hold-news{height:800px}[data-school]:empty{height:82px}}
+@media (min-width:1200px){.hold-news{height:852px}}
+.has-sch [data-school]:empty{height:50px}
+.topbar{min-height:67px}
+/* the header's spacing, as games.css has it: that sheet comes with the games section, after the header is on screen */
+header{padding-bottom:32px}
+header h1{margin-bottom:4px}
+header .intro{margin-top:14px}
+header .intro + .intro{font-size:15px;margin-top:8px;color:var(--ink-3)}
+header .kicker{display:block}
+header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px}
+</style>
 <meta name="theme-color" content="#08090B">
-<script src="/e63334287a3deaa3/feedback.js" defer></script>
-<script src="/e63334287a3deaa3/archive.js" defer></script> <!-- the Archive tab: the archived games from feedback.js's ARCHIVED (archive.js) -->
-<script src="/e63334287a3deaa3/news.js?v=20261210b" defer></script>
+<script src="/e63334287a3deaa3/seasons.js?v=20261225a" defer fetchpriority="high"></script> <!-- the seasonal look: first, so the page doesn't change colour once it's on screen -->
+<script src="/e63334287a3deaa3/feedback.js" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/archive.js" defer fetchpriority="high"></script> <!-- the Archive tab: the archived games from feedback.js's ARCHIVED (archive.js) -->
+<script src="/e63334287a3deaa3/news.js?v=20261225b" defer fetchpriority="high"></script>
+<script src="/e63334287a3deaa3/leaderboard.js" defer></script>
 <script src="/offline.js" defer></script> <!-- Offline mode: keeps opened games for no-internet play (see README) -->
 <script src="/prefetch.js" defer></script> <!-- Faster opens: a game or page starts loading when its link is pointed at or touched (see README) -->
 <script src="/e63334287a3deaa3/account-nudge.js" defer></script>
@@ -30,16 +59,17 @@
 <script src="/e63334287a3deaa3/cosmetics.js" data-hub defer></script>
 <script src="/e63334287a3deaa3/wallet.js" defer></script>
 <script src="/e63334287a3deaa3/miles.js" defer></script>
-<script src="/e63334287a3deaa3/tabs.js?v=20261217c" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
+<script src="/e63334287a3deaa3/tabs.js?v=20261225a" defer></script> <!-- the bar of tabs (layout.js opens the game types with it) -->
 <script src="/e63334287a3deaa3/favorites.js" defer></script> <!-- the stars on the games and the Favorites tab (before layout.js, which runs the tabs) -->
 <script src="/e63334287a3deaa3/newest.js" defer></script> <!-- the New tab: the ten newest games, from What's new (newest.js) -->
-<script src="/e63334287a3deaa3/layout.js?v=20261223b" defer></script>
+<script src="/e63334287a3deaa3/layout.js?v=20261225b" defer></script>
 <script src="/gamefind.js?v=20261223b" defer></script> <!-- finds games from what's typed: typos, joined words, words that mean the same (for gamesearch.js) -->
-<script src="/e63334287a3deaa3/gamesearch.js?v=20261223b" defer></script> <!-- the game search and the All tab -->
+<script src="/e63334287a3deaa3/gamesearch.js?v=20261224a" defer></script> <!-- the game search and the All tab -->
 <script src="/e63334287a3deaa3/school.js" defer></script>
 </head>
 <body>
 <div class="wrap">
+  <div class="hold hold-fbk" aria-hidden="true"></div>
   <div class="topbar">
     <a class="wordmark" href="/">ASCoding</a>
   </div>
@@ -47,6 +77,9 @@
     <p class="kicker"><span data-door style="position:relative;z-index:1;padding:18px 16px;margin:-18px -16px">Y</span>ou found it</p>
     <h1>The Back Room</h1>
     <p class="intro">Every ASCoding game in one place, plus daily puzzles that change at midnight.</p>
+    <!-- Straight down to the games, past the panels that sit above them (What's new, Party, Online). In the header, with its
+         own inline handler, so the home page's reveal(), which copies the header but runs none of this page's scripts, gets it too. -->
+    <p class="intro"><button type="button" class="btn primary" style="font:inherit;font-weight:600;cursor:pointer" onclick="var n=document.querySelector('.br-games .gs-nav')||document.querySelector('.br-games');if(n){window.scrollTo({top:n.getBoundingClientRect().top+window.scrollY-76,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});var t=n.querySelector('[aria-selected=true]')||n.querySelector('button,a');if(t)t.focus({preventScroll:true})}">Jump to the games ↓</button></p>
     <p class="intro"><a href="/e63334287a3deaa3/m/" data-direct>On a phone? Open the phone version →</a> Every game, made for touch, and you can add it to your home screen.</p>
     <!-- My replays (replays/, kept on this device by replay.js). In the header so the home page's reveal() gets it too; it opens there in the game layer. -->
     <p class="intro"><a href="/e63334287a3deaa3/replays/">🎬 My replays →</a> Your latest clips from Slipstream, Boostball and Battle Royale, kept on this device.</p>
@@ -57,9 +90,10 @@
     <!-- English / Español (lang.js fills it in). In the header so the home page's reveal() gets it too. -->
     <div class="br-lang" data-lang-toggle style="margin-top:12px"></div>
   </header>
+  <div class="hold hold-news" aria-hidden="true"></div>
   <section aria-label="Games" class="br-games">
     <!-- Card styles live in games.css, linked here (not in <head>) so the home page's reveal(), which copies this section, gets them too. -->
-    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261223a">
+    <link rel="stylesheet" href="/e63334287a3deaa3/games.css?v=20261225b">
     <!-- The game types as tabs, most played type first (see README: play-time order): one section shows at a time.
          layout.js switches them with tabs.js (the bar shared with the phone and Daily Puzzles pages): it slides the
          bubble to the picked one, fills in each tab's count, remembers the pick between visits (localStorage br:tab)
@@ -114,7 +148,7 @@
       <div class="gs-head">
         <span class="gs-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v-3.2l1.9-4.6A2 2 0 0 1 7.8 7h8.4a2 2 0 0 1 1.9 1.2l1.9 4.6V16"/><path d="M4 12.5h16"/><path d="M3 16h18v2.2H3z"/><circle cx="7.5" cy="18.2" r="1.7"/><circle cx="16.5" cy="18.2" r="1.7"/></svg></span>
         <div class="gs-tt"><h2 id="gs-cars">Cars</h2><p>Racing, car soccer, kart battles and stunt time trials.</p></div>
-        <span class="gs-n">6 games</span>
+        <span class="gs-n">5 games</span>
       </div>
       <div class="gc-grid">
       <article class="project gc">
@@ -275,37 +309,6 @@
           </details>
           <div class="actions">
             <a class="btn primary" href="/e63334287a3deaa3/rumble-karts/" data-invite="">▶ Play</a>
-          </div>
-        </div>
-      </article>
-      <article class="project gc">
-        <a class="shot" href="/e63334287a3deaa3/quizstream/" aria-label="Open Quizstream" tabindex="-1">
-          <img src="/e63334287a3deaa3/quizstream/preview.jpg" srcset="/e63334287a3deaa3/quizstream/preview-640.webp 640w, /e63334287a3deaa3/quizstream/preview-1280.webp 1280w, /e63334287a3deaa3/quizstream/preview.jpg 1920w" sizes="auto, (max-width:700px) 100vw, 680px" alt="Quizstream in play: an open-wheel race car on a circuit with a question card at the top of the screen, a timer bar, and four numbered answers; the dash at the bottom shows speed, ERS and a purple quiz boost level." width="1920" height="1200" loading="lazy">
-          <span class="gc-genre">Class quiz racing</span>
-          <span class="gc-cover" aria-hidden="true">Quizstream</span>
-        </a>
-        <div class="body">
-          <h3>Quizstream</h3>
-          <p class="gc-blurb">Slipstream with your own questions. Right answers make your boost stronger.</p>
-          <ul class="gc-chips" aria-label="At a glance"><li class="on">Class code</li><li>Online · up to 22</li><li>Bots</li></ul>
-          <details class="gc-more">
-            <summary aria-label="More about Quizstream"><span aria-hidden="true"></span></summary>
-            <div class="gc-info">
-              <p class="gc-long">A quiz game for a class, played inside Slipstream. Whoever runs it types in the questions and shares one code. Everyone else joins with the code and races; questions pop up during the race, and each right answer raises your boost level.</p>
-              <ul class="feats">
-                <li>Write your own multiple-choice questions, or paste a whole list at once, up to 60 in a set</li>
-                <li>One 6-character class code, or a link, gets everyone the same questions</li>
-                <li>A bot drives your car while a question is on screen, so there is time to read</li>
-                <li>Five boost levels: a right answer goes up one and refills your ERS, a wrong one goes down one and shows the answer</li>
-                <li>Questions you miss come back later in the race</li>
-                <li>A live class board shows who has answered what: right, wrong, score, top boost level and best finish</li>
-                <li>Race on your own against bots, or in a room with up to 22 classmates</li>
-              </ul>
-              <p class="note">Plays with a keyboard, a gamepad, or touch controls on a phone; answer with the 1 to 4 keys or a tap. Quiz races don't count for Slipstream's leaderboards.</p>
-            </div>
-          </details>
-          <div class="actions">
-            <a class="btn primary" href="/e63334287a3deaa3/quizstream/" data-invite="qz">▶ Play</a>
           </div>
         </div>
       </article>
@@ -1807,14 +1810,13 @@
 <script src="/analytics/tracker.js" data-site="back-room" defer></script>
 <script src="/account/account.js" defer></script>
 <script src="/e63334287a3deaa3/party.js" defer></script>
-<script src="/e63334287a3deaa3/social.js?v=20261210" defer></script>
+<script src="/e63334287a3deaa3/social.js?v=20261225a" defer></script>
 <script src="/e63334287a3deaa3/aisles.js" defer></script>
 <script src="/e63334287a3deaa3/avismiles.js" defer></script>
 <script src="/e63334287a3deaa3/playingnow.js" defer></script>
 <script src="/e63334287a3deaa3/climb.js" defer></script> <!-- Fastest climbing Aisles today (climb.js) -->
 <script src="/e63334287a3deaa3/hot.js" defer></script> <!-- Hot right now (hot.js) -->
 <script src="/e63334287a3deaa3/door.js" defer></script>
-<script src="/e63334287a3deaa3/seasons.js?v=20261217a" defer></script>
 <script src="/e63334287a3deaa3/events.js" defer></script>
 </body>
 </html>

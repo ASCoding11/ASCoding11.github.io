@@ -44,3 +44,656 @@ tiller
 halyard
 galley
 boom vang
+
+[add]
+Aft
+Abeam
+Abaft
+Amidships
+Astern
+Ahead
+Aloft
+Alongside
+Ashore
+Aboard
+Adrift
+Afloat
+Awash
+Athwartships
+Avast
+Belay
+Bight
+Bilge keel
+Binnacle
+Bitts
+Bollard
+Boathook|boat hook
+Bowline
+Bulwark
+Bunting
+Capstan
+Careen
+Carvel
+Clinker
+Chine
+Chock
+Coaming
+Cordage
+Cringle
+Davit
+Deadeye
+Deadrise
+Displacement
+Draft|draught
+Dodger
+Bimini
+Downwind
+Upwind
+Ease
+Fairway
+Flotsam
+Jetsam
+Freeboard
+Furl
+Furler
+Roller furling
+Gimbal
+Grommet
+Gybe
+Hank
+Hawser
+Hawsepipe
+Headway
+Heave to|hove to
+Hitch
+Hull speed
+Jackline
+Jury rig
+Kedge
+Kedge anchor
+Lanyard
+Lazarette
+Lee shore
+Lee helm
+Weather helm
+Lifeline
+List
+Lubber
+Landlubber
+Luff up
+Marlinspike
+Mizzen
+Mizzenmast
+Foremast
+Mainmast
+Moor
+Nun buoy
+Can buoy
+Offing
+Painter
+Pitchpole
+Planing
+Pooped
+Pulpit
+Pushpit
+Quarter
+Quarterdeck
+Poop deck
+Forecastle|fo'c'sle|focsle
+Orlop
+Ratlines
+Reefing
+Reef points
+Roach
+Rode
+Rhumb line
+Scupper
+Scuttle
+Sea anchor
+Drogue
+Seacock
+Sounding
+Spar
+Spring line
+Stanchion
+Stem
+Strake
+Tender
+Thwart
+Topsides
+Trim
+Trough
+Vang
+Waterline
+Weigh anchor
+Whisker pole
+Winch handle
+Windlass
+Yaw
+Pitch
+Roll
+Surge
+Port of call
+Anchorage
+Roadstead
+Drydock|dry dock
+Shipyard
+Boatyard
+Launch
+Christening
+Maiden voyage
+Sea trial
+Bosun's chair|bosuns chair
+Lookout
+Watch
+Dog watch
+Ship's bell|ships bell
+Mess
+Brig
+Hold
+Cargo
+Keelhaul
+Walk the plank
+Jolly Roger
+Plimsoll line
+Lead line
+Sextant
+Chronometer
+Astrolabe
+Octant
+Depth sounder
+Fish finder
+Autopilot
+Chartplotter
+AIS
+VHF
+EPIRB
+Radar
+Anemometer
+Wind vane
+Windex
+Barometer
+Tide table
+Nautical chart
+Compass rose
+Knotmeter
+Speed over ground
+True wind
+Apparent wind
+Lift
+Header
+Puff
+Lull
+Wind shift
+Veer
+Backing
+Layline
+Windward mark
+Leeward mark
+Gate
+Mark rounding
+Overlap
+Luffing
+General recall
+Individual recall
+OCS
+Black flag
+Postponement
+Finish line
+Committee boat
+Race committee
+Protest flag
+Penalty turn
+Handicap
+PHRF
+IRC
+One design
+Fleet
+Flotilla
+Convoy
+Armada
+Navy
+Merchant marine
+Mariner
+Seaman
+Seafarer
+Cabin boy
+Powder monkey
+Quartermaster
+Purser
+Mate
+Second mate
+Chief mate
+Master
+Stowaway
+Castaway
+Shipwreck
+Mutiny
+Galleon
+Frigate
+Man-of-war|man o war
+Brigantine
+Barque|bark
+Carrack
+Caravel
+Junk
+Dhow
+Felucca
+Sampan
+Gondola
+Punt
+Coracle
+Catboat
+Sharpie
+Proa
+Bugeye
+Skipjack
+Dory
+Longship
+Trireme
+Steamboat
+Paddle steamer
+Riverboat
+Sternwheeler
+Barge
+Narrowboat
+Canal boat
+Pontoon boat
+Jet ski
+Jetboat
+Airboat
+Banana boat
+Bass boat
+Bowrider
+Cabin cruiser
+Cuddy cabin
+Deck boat
+Fishing boat
+Trawler
+Lobster boat
+Sportfisher
+Center console
+Runabout
+Cigarette boat
+Ski boat
+Wakeboard boat
+Pedal boat
+Paddle boat
+Swan boat
+Submarine
+Battleship
+Destroyer
+Cruiser
+Corvette
+Gunboat
+PT boat
+Minesweeper
+Icebreaker
+Tanker
+Freighter
+Container ship
+Ocean liner
+Cruise ship
+Hydrofoil
+Foiling
+Stand up paddleboard|sup|paddleboard
+Surf ski
+Windsurfer|windsurfing
+Kiteboarding|kitesurfing
+Wing foil
+Lagoon
+Bay
+Cove
+Inlet
+Sound
+Strait
+Estuary
+Fjord
+Shoal
+Sandbar
+Atoll
+Cape
+Headland
+Breakwater
+Seawall
+Lock
+Canal
+Mooring field
+Wharf
+Row|rowing
+Paddling
+Sailing
+Motoring
+Docking
+Anchoring
+Drop anchor
+Cast off
+Shove off
+Set sail
+Make way
+Underway
+Run aground
+Founder
+Sink
+Abandon ship
+All hands on deck
+Land ho
+Ship ahoy
+Splice the mainbrace
+Shipshape
+Bristol fashion
+Even keel
+Taken aback
+By and large
+Loose cannon
+Hand over fist
+Bitter end
+Cut of his jib
+Learn the ropes
+High and dry
+Pipe down
+Davy Jones' locker|davy jones locker
+Seven seas
+Foul weather gear
+Sailing gloves
+PFD|personal flotation device
+Life vest
+Harness
+Tether
+Deck shoes
+Sou'wester|souwester
+Pea coat
+Sailor hat
+Captain's hat|captains hat
+Sea boots
+Rash guard
+Spray top
+Bow thruster
+Prop
+Propeller shaft
+Skeg
+Sprit
+Bobstay
+Gooseneck
+Topping lift
+Lazy jacks
+Stack pack
+Sail cover
+Spray hood
+Holding tank
+V-berth|v berth
+Quarter berth
+Saloon
+Settee
+Nav station
+Chart table
+Foredeck
+Afterdeck
+Side deck
+Cabin sole
+Keel bolt
+Fin keel
+Full keel
+Wing keel
+Bulb keel
+Canting keel
+Lifting keel
+Leeboard
+Rudder post
+Emergency tiller
+Pedestal
+Throttle
+Kill cord
+Code zero
+Gennaker
+Drifter
+Reacher
+Staysail
+Storm jib
+Spanker
+Lateen sail
+Square sail
+Lugsail
+Junk rig
+Gaff rig
+Bermuda rig
+Marconi rig
+Spritsail
+Royal
+Topgallant
+Studding sail
+Skysail
+Moonraker
+Aids to navigation
+Day marker
+Red right returning
+Cardinal mark
+Intracoastal waterway|icw
+Waypoint
+Course
+Heading
+Set and drift
+Leeway
+Fix
+Plotting
+Light
+Foghorn
+Bell buoy
+Whistle buoy
+Range lights
+Navigation lights
+Masthead light
+Stern light
+Anchor light
+Sidelights
+Running lights
+Square knot
+Bowline knot
+Rolling hitch
+Trucker's hitch
+Anchor bend
+Monkey's fist
+Whipping
+Eye splice
+Halyard winch
+Self-tailing winch
+Clutch
+Jammer
+Cam cleat
+Snatch block
+Turnbuckle
+Chainplate
+Pad eye
+Tack line
+Sail ties
+Sail track
+Mast step
+Boom end
+Leech line
+Bolt rope
+Luff tape
+Draft stripe
+Sail number
+Sail bag
+Sail loft
+Sailmaker
+Rigger
+Shipwright
+Boatbuilder
+Naval architect
+Harbormaster
+Dockmaster
+Coast Guard
+Lifeguard
+Rescue
+Search and rescue
+Towing
+Tow
+Tow line
+Fuel dock
+Pump out
+Slipway
+Haul out
+Antifouling
+Bottom paint
+Gelcoat
+Fiberglass
+Teak
+Brightwork
+Sanding
+Hull cleaning
+Winterizing
+Shrink wrap
+Boat cover
+Boat trailer
+Boat lift
+Swim platform
+Swim ladder
+Sundeck
+Flybridge
+Bridge
+Wheelhouse
+Pilothouse
+Engine room
+Stateroom
+Crew quarters
+Galley stove
+Icebox
+Fresh water tank
+Watermaker
+Solar panel
+Wind generator
+Shore power
+Battery
+Bilge alarm
+Anchor chain
+Anchor rode
+Anchor windlass
+Plough anchor
+Danforth anchor
+Mushroom anchor
+Grapnel
+Rocna
+Scope
+Anchor watch
+Dragging anchor
+Swing room
+Mooring ball
+Mooring buoy
+Pick up a mooring
+Raft up
+Med mooring
+Stern to
+Bow to
+Dock lines
+Stern line
+Breast line
+Spring
+Fender board
+Boat fender
+Fend off
+Make fast
+Secure
+Cleat off
+Tie up
+Shore leave
+Liberty
+Leeward side
+Windward side
+Weather side
+Lee side
+Starboard side
+Port side
+Bow wave
+Stern wave
+Wash
+No wake zone
+Speed limit
+Rules of the road
+Colregs
+Stand-on vessel
+Give-way vessel
+Sound signals
+Horn
+Five short blasts
+Collision
+Near miss
+Night sailing
+Passage
+Crossing
+Offshore
+Inshore
+Coastal
+Bluewater
+Open water
+High seas
+Rough seas
+Calm seas
+Flat water
+Glassy
+Following sea
+Head sea
+Beam sea
+Rogue wave
+Breaker
+Surf
+Spray
+Green water
+Knockdown
+Broach
+Death roll
+Round up
+Bear off
+Head up
+Fall off
+Come about
+Gybe ho
+Lee ho
+Prepare to tack
+Ready to gybe
+Trim in
+Ease out
+Sheet in
+Sheet out
+Hoist
+Douse
+Drop the sail
+Raise the sail
+Shake out a reef
+Tuck in a reef
+Pinch
+Foot off
+Twist
+Camber
+Draft position
+Sail shape
+Wind indicator
+Burgee flag
+Courtesy flag
+Signal flags
+Semaphore
+Morse code
+Flag hoist
+Dressing ship
+Salute
+Dip the ensign
+Fair winds
+Fair winds and following seas
+Bon voyage party
+Sundowner
+Yachtie
+Sea dog
+Old salt
+Salty
+Ahoy matey
+Matey
+Me hearties
+Arr
+Yo ho ho
+Scallywag
+Buccaneer
+Privateer
+Corsair
+Cutlass
+Spyglass
+Telescope

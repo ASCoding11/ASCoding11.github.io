@@ -117,7 +117,6 @@ Microwave turntable
 Cake turntable|cake stand
 Pottery wheel
 Spinning jenny
-Loom
 Sewing machine
 Hard disk|hdd
 Computer fan|cpu fan

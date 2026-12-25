@@ -257,6 +257,7 @@
   var ICONS = {
     help: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6h.01"/></svg>',
     stats: '<svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-9"/></svg>',
+    trophy: '<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>',
     x: '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
   };
   function countdown() {
@@ -274,12 +275,15 @@
   }
   function shell(o) {
     Daily.load(o.slug); // clears a streak that ended before yesterday
-    // o: {slug, name, how: html, dist: [[key,label],...], shareText: fn() -> text|null}
+    // o: {slug, name, how: html, dist: [[key,label],...], shareText: fn() -> text|null, board: element}
+    // board: the hidden element stats.js put its Leaderboard row in (data-board-in). A trophy in the top bar presses its button,
+    // and the row itself, with the Ranked | Unranked switch, shows at the end of the statistics, so it never lies over the game.
     var top = h('header', { id: 'top' }, [
       h('a', { class: 'pill', href: '/e63334287a3deaa3/daily/', id: 'back', text: '‹ Back' }),
       h('h1', { html: o.name + '<span>' + (o.sub || '') + '</span>' }),
       h('span', { class: 'sp' }),
       h('button', { class: 'pill ico', id: 'helpBtn', 'aria-label': 'How to play', title: 'How to play', html: ICONS.help }),
+      o.board ? h('button', { class: 'pill ico', id: 'lbBtn', 'aria-label': 'Leaderboard', title: 'Leaderboard', html: ICONS.trophy, hidden: '' }) : null,
       h('button', { class: 'pill ico', id: 'statsBtn', 'aria-label': 'Statistics', title: 'Statistics', html: ICONS.stats })
     ]);
     document.body.insertBefore(top, document.body.firstChild);
@@ -296,7 +300,7 @@
       lastFocus = document.activeElement; document.body.appendChild(m); open = m; box.querySelector('.x').focus();
       return m;
     }
-    function close() { if (open) { open.remove(); open = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
+    function close() { if (open) { if (o.board && open.contains(o.board)) { o.board.hidden = true; document.body.appendChild(o.board); } open.remove(); open = null; if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {} } }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && open) { e.preventDefault(); close(); } }, true);
     function openHelp() {
       store.set(o.slug + ':seen', 1);
@@ -324,6 +328,7 @@
           o.shareText && o.shareText() ? h('button', { class: 'cta', text: 'Share', onclick: function () { share(); } }) : null])
       ]);
       modal('Statistics', body);
+      if (o.board) { body.appendChild(o.board); o.board.hidden = false; }
       clearInterval(cdTimer); cdTimer = setInterval(function () { var c = $('cd'); if (!c) { clearInterval(cdTimer); return; } c.textContent = countdown(); }, 1000);
     }
     function share() {
@@ -332,6 +337,11 @@
     }
     $('helpBtn').addEventListener('click', openHelp);
     $('statsBtn').addEventListener('click', function () { openStats(); });
+    if (o.board) {
+      var lb = $('lbBtn'), theirs = function () { return o.board.querySelector('#brlb-open'); }, ready = function () { lb.hidden = !theirs(); };
+      lb.addEventListener('click', function () { var b = theirs(); if (b) b.click(); });
+      document.addEventListener('DOMContentLoaded', ready); window.addEventListener('load', ready);
+    }
     if (!store.get(o.slug + ':seen', 0)) setTimeout(openHelp, 250);
     return { toast: toast, openHelp: openHelp, openStats: openStats, close: close, share: share, isOpen: function () { return !!open; } };
   }
@@ -356,6 +366,16 @@
     var sugg = h('div', { class: 'sugg', 'aria-live': 'polite' });
     var wrap = h('div', { class: 'entry' }, [sugg, h('div', { class: 'inrow' }, [input, go])]);
     var kb = null, sys = false, items = [], hi = -1;
+    // While the phone's own keyboard is up the page keeps to the part above it. Android shrinks the page itself; an iPhone
+    // only shrinks (and slides) what you see of it, so this follows visualViewport. body.low: little height left upright, body.tiny: sideways
+    function fitKeys() {
+      var v = window.visualViewport, d = document.documentElement.style, on = sys && !(v && v.scale > 1.05);
+      var h = v ? v.height : innerHeight, t = v ? Math.max(0, v.offsetTop) : 0;
+      d.setProperty('--vt', on ? t + 'px' : '0px'); d.setProperty('--vb', on ? Math.max(0, innerHeight - h - t) + 'px' : '0px');
+      document.body.classList.toggle('low', on && h <= 420 && innerWidth < 600); document.body.classList.toggle('tiny', on && h <= 240);
+    }
+    addEventListener('resize', fitKeys);
+    if (window.visualViewport) { visualViewport.addEventListener('resize', fitKeys); visualViewport.addEventListener('scroll', fitKeys); }
     if (touch) {
       input.setAttribute('inputmode', 'none');
       kb = h('div', { class: 'kb', 'aria-hidden': 'true' });
@@ -369,7 +389,10 @@
           b.addEventListener('click', function () {
             if (ch === '⌫') input.value = input.value.slice(0, -1);
             else if (ch === '␣') { if (input.value && !/ $/.test(input.value)) input.value += ' '; }
-            else if (ch === '⌨') { sys = !sys; input.setAttribute('inputmode', sys ? 'text' : 'none'); input.blur(); setTimeout(function () { input.focus(); }, 30); return; }
+            else if (ch === '⌨') {   // to the phone's own keyboard and back: only this key stays, so the box keeps its place above the phone's keys (body.sys in the CSS)
+              sys = !sys; input.setAttribute('inputmode', sys ? 'text' : 'none'); document.body.classList.toggle('sys', sys); b.textContent = sys ? '⌨ Game keys' : 'abc';
+              b.title = sys ? 'Back to the keys on the page' : 'Use your phone\'s keyboard'; fitKeys(); input.blur(); setTimeout(function () { input.focus(); }, 30); return;
+            }
             else input.value += ch;
             refresh();
           });

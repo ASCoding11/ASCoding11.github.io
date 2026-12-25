@@ -56,14 +56,16 @@ gonggong
 umbriel
 hyperion
 phoebe
-
-[lure]
-
-[gem]
-
-[deep]
+Vesta
 
 [add]
+Chaos
+DeeDee|2014 UZ224
+2002 AW197
+2003 AZ84
+2013 FY27
+Logos
+Shaun
 # ---- batch additions
 Varuna
 Ixion
@@ -97,7 +99,6 @@ planet nine|planet ix|ninth planet
 # ---- two more far-out worlds that the dwarf-planet counts of working astronomers include
 Salacia|120347 salacia|salatia
 2002 MS4|2002ms4|ms4
-
-[drop]
-
-[show]
+earth|eath|eart
+neptune|nepchune
+uranus|yuranus

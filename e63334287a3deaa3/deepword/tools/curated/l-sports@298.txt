@@ -44,10 +44,10 @@ ski racing
 synchronized skating
 ski cross
 super g
-
-[lure]
-
-[deep]
+Snowball Fighting
+Ice swimming
+Sleigh racing
+Ice Racing
 
 [gem]
 bandy
@@ -108,8 +108,6 @@ Para Ice Hockey
 Pond Hockey
 Snowskating
 Fat Biking
-Ice Boating
-Iceboat Racing
 Natural Track Luge
 Skibobbing
 Snow Biking
@@ -127,8 +125,7 @@ Long Distance Skating
 Nordic Skating
 Wild Ice Skating
 Freestyle Skating
-Ice Theatre
-Pairs Skating
+pair skating
 Singles Skating
 Precision Skating
 Speed Skating Mass Start
@@ -138,7 +135,6 @@ Winter Triathlon
 Snow Polo
 Stick Curling
 Curling Mixed Doubles
-Bandy Rink
 Rinkball
 Underwater Ice Hockey
 Mushing
@@ -181,7 +177,6 @@ Parallel giant slalom
 Snowboard halfpipe
 Snowboard slopestyle
 Snowboard big air
-Boardercross
 Snowboard racing
 Freeride snowboarding
 Freestyle snowboarding
@@ -203,7 +198,6 @@ Para snowboard
 Para nordic skiing
 Para biathlon
 Snow soccer
-mogul skiing
 ice sledge racing
 nordic skiing
 Women's ice hockey
@@ -236,5 +230,24 @@ Ice surfing
 Kitewing
 Short track relay
 Compulsory figures
-
-[drop]
+classic luge
+winter biathlon
+ski jump
+snow shoe
+Shinny
+Knattleikr
+Sleigh racing
+Shovel racing
+Glacier hiking
+mountaineering
+cross country
+Team Pursuit
+Downhill Racing
+Outhouse racing
+snow boarding
+ice figure skating
+speedskating
+bobsledding
+luging
+skeleton sled
+skating on ice

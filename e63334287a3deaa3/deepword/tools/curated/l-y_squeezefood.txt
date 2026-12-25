@@ -35,6 +35,10 @@ strawberry syrup
 lime juice
 butter
 --- 30
+Washing up liquid
+Shampoo
+Sun cream
+Marmite
 
 [gem]
 tomato paste
@@ -44,3 +48,21 @@ harissa
 kewpie mayo
 condensed milk
 agave
+
+[drop]
+golden syrup porridge
+
+[add]
+Marmite
+Garlic purée|garlic puree
+Washing up liquid|fairy liquid
+Shampoo
+Sun cream|suncream|sunscreen|sun lotion
+Hand cream
+Paint
+Ointment
+Mint sauce
+popsicle|ice pop|ice pops
+whipped cream|Squirty cream
+tomato paste|Tomato purée|tomato puree
+cheese|Squeezy cheese|cheese in a tube

@@ -35,6 +35,10 @@ water
 milk
 pancakes
 --- 30
+Baked beans
+corn on the cob
+lasagna
+Pie
 
 [gem]
 mug cake
@@ -43,3 +47,18 @@ lean cuisine
 sweet potato
 egg bites
 frozen peas
+
+[drop]
+cold ramen
+
+[add]
+Baked beans
+Pie
+Christmas pudding
+Meat
+Custard
+tv dinner|ready meal|microwave meal
+ramen|pot noodle
+lasagna|lasagne
+steamed pudding|sponge pudding
+corn on the cob|sweetcorn

@@ -1,0 +1,186 @@
+# Say Squish!
+
+`e63334287a3deaa3/say-squish/` · [All notes](../../README.md)
+
+Say Squish! (working title; **preview, admin page only**: the script at the top of its `index.html` sends anyone without the
+`saysquish:preview` flag, which the admin page's "Say Squish! (preview)" card sets, back to the Back Room before
+anything loads; localhost always opens it. While it is a preview it has no Back Room card, phone row, typed address,
+shop, Spanish, sitemap or What's new entry). **One way round the gate:** an invite link, `index.html#sq-mop-123`,
+opens for anyone (`SQ_GUEST`), but only that room: no solo play, no other codes. A party game for 2 to 8 phones in
+the same room, held upright (December 2026).
+
+Everybody is a bean on a photographer's stage. A photo is taken every few seconds, and you score for how much of your
+face is in it. Left thumb moves, HOP jumps. Standing still makes you smile, but smiles go stale. Landing on somebody
+squashes them flat, and hopping into them knocks them over. The last page is the album of every photo, with captions.
+Everybody can put a heart on one photo; the one with the most is the Photo of the Night, big on the saved picture.
+
+## Rounds
+
+A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
+kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so two
+shows never repeat a kind: they bring ten of the thirteen, at least eight of the nine in `FAR` among them (there is only room for eight), and the third brings the last three. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls, then one of the nine kinds that play least like it (`FAR`), then two more of those and one other in any order; later shows can start with anything. The last round is double points and is sometimes on ice or on
+the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
+The first version opened every show with a full minute of Class Photo, so people didn't find out that
+there were other rounds.
+
+- **Class Photo**: the frame moves and shrinks. Be seen, and be smiling. Whoever stands under the star counts double.
+- **Not Me!**: a police line-up. Points for *not* being seen. Hide behind people and three cardboard cutouts, which
+  fall when you hop into them.
+- **Do As I Say**: the photographer shouts one of eleven orders and you have a moment to do it.
+- **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it.
+- **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
+  countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
+  gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
+- **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200.
+  Walk into a stool to sit; push again to get up. Hopping into somebody knocks them off, and you are on their stool at once (`rob`,
+  `seat`). For the first half second you can't be knocked off (`SNUG`), and you have your breath back, so you can dodge.
+  **Dodging:** hop on the spot (thumb let go) as somebody dives at you. They go sprawling underneath (`dodge`), nobody can touch you
+  or take your stool while you are up (`duck`, `claim`, `mine`), and you land on it 0.55 s later. After that you are out of breath for a second.
+  In the air doesn't count as sitting, so a dodge in the last 0.45 s loses the photo.
+  Why it is like this: with nothing to do once you sat, a good player got no more than the others with four people or more, and the
+  last stool was empty in one photo in five. Now it is about one in forty, attacking without ever dodging gets less than average, and
+  doing both well wins about a quarter of rounds with six (17% would be luck). `DUCK`, how long you are safe after a dodge, has to stay
+  short: at 0.5 s everybody can hop a second before the flash and nothing more can happen.
+- **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
+  more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
+- **Pie Fight**: the frame is the whole stage and there are five quick photos. Each trolley holds one pie: touch it to pick the pie
+  up. With a pie in your hands the button throws it at whoever you face (it helps you aim); without one it hops. A hit is cream on the
+  face for about 2 s and a stagger. If they were holding a pie, that takes the hit instead and is gone, so throwing leaves you open. Hopping into
+  somebody takes their pie. At the flash: up to 40 for a clean face, 30 for every other face wearing *your* cream. A trolley takes a while to fill up again (`restock`).
+- **Beach Ball**: two teams, a towel each (Dots on the left, Stripes on the right), one big ball and five photos. Hop into the ball to boot it at the
+  other towel, or walk into it to roll it. Running into a fast one lays you flat. At the flash, everyone standing on their own towel gets 100 if the ball
+  is on the *other* one, and whoever touched it last gets 50 more. With odd numbers the team that is one short gets the smaller towel, so it has less to
+  look after (`odd`). Teams come from the round's seed (`sides`) and last the whole round; the ball goes back to the middle after each photo. A boot that
+  reaches the side wall stops there instead of bouncing home (`hot`), or a good boot would lose you the photo. Being good at it counts for a lot with 2
+  or 3 players and for little from 4 up.
+- **One Scarf** (`scarf`): two people are tied together by one long scarf and trip everybody else with it. It has to be tight (over 1.15 between
+  the two) and moving across somebody's shins, or them into it; hopping gets you over. Whoever is caught lies wound up for 3.4 s, less if they
+  keep pressing hop. The photo pays 60 for being on your own feet and 80 more for each person your scarf has on the floor, the same to both
+  ends. You get a new partner every photo until you've had everyone; the odd one out, and both people when there are only 2, have a coat
+  stand on the other end. Standing there holding an end isn't enough: after 1.5 s without moving or hopping that end gets nothing for a catch, and
+  the bots go for people who stand still. The numbers are in `SCARF`. Being good at it counts most with 2 to 4 players.
+- **Ducks in a Row** (`ducks`): ducklings wander in from the sides, three more than there are people, and each one follows whoever it meets
+  first. Nobody can steal one; the only way to lose them is to fall over, and then the whole line runs for it and is free to anybody half a
+  second later. The camera shows less than half of the pond, a different bit every time, so people have to come back with their line before
+  the photo. The photo pays 20 for standing in it and 35 for each duckling in the frame, and the longest line gets the star. Bots skip the far
+  ones when time is short. The numbers are in `POND`. Like the scarf, being good at it counts most with 2 to 4 players.
+- **Biggest Fan** (`fans`): everybody is secretly a fan of one other person and wants to be right beside them (1.05) when it flashes. Only
+  your own phone shows who yours is. Go too early and you're spotted: 1.8 s within 1.3 of them in all and there's no photo for you this time
+  (it runs down again, slower, while you keep away). Whoever spotted you glares at you for a second
+  (`glare` in `game.js`, only drawn, never sent). People see a heart over anybody whose fan is close, but not whose fan it is. The photo
+  pays 100 for getting yours and 50 if your own fan didn't get you, and both together is the star. Who likes whom is drawn again for every
+  photo, always in one big ring, so everybody has exactly one fan; two players take turns at being the one who is chased. The numbers are
+  in `FANS`, and `spot` is the rule for being spotted. Rushing straight in loses; playing it very well pays only about a tenth more.
+- **Ah-Choo!** (`sneeze`): five photos of five seconds, and somebody has hay fever (two of them from six players up). Only your own
+  phone tells you when it's you. Your nose goes red for everybody to see 1.15 s before the end, you slow down and can't hop, and 0.2 s
+  before the photo you sneeze: everybody within `reach` (1.7, or 1.45 with six or more players) is blown over. The sneezer is paid for each
+  one (100 with two players, 150 with three, 80 with four or five, 50 from six up: `each`) and gets the star for two or more, or for
+  the only other player. Everybody else gets 100 for a face in the photo without being blown over. Landing on the sneezer's head while the
+  nose is going stops it (`stifle`): they get nothing, and whoever did it gets 50 more and the star. The numbers are in `AH`. Playing it
+  well pays 1.5 times the others with three players, about 1.1 with six and next to nothing with eight, where it is mostly luck;
+  standing still loses with any number.
+- **on Ice**, **on the Moon**, **in a Gale** and **in the Dark** are twists (`TWISTS`), in the last round of a show and in solo jobs. Ice and the Moon only
+  go with the photo rounds (Class Photo, Hide, Selfie). The fan (`'wind'`) goes with every kind in `WINDY` in `show.js`: not Pile Up, where nobody
+  could stay up, nor Do as You're Told, where too many went over the edge. From the second show on, one round in the middle has it too.
+- **in a Gale**: a big fan stands at one side and swaps sides every photo (`SQ.fan`, by the photo's number). It blows right through every photo,
+  and once before that if there is time; it always speeds up for 0.8 s first as a warning. `SQ.gust(S, t)` works it out from the seed and the clock,
+  so every phone has the same wind and nothing extra is sent. It moves people without touching their speed, so standing still in it still counts
+  as still. Beans in the air go further, flat ones hardly move, and nobody on a stool moves.
+- **in the Dark** (`'dark'`, always the fifth in `TWISTS`): the lights are off until the flash. You see everybody's eyes, a small pool of light round your
+  own bean, candles, and a spotlight that wanders over the stage; the photo is lit, with red eyes. It is only a picture (`night`, `lamp` and `seen` in
+  `draw.js`): the rules, the bots and what is sent are the same as with the lights on, and a test checks that. Bots see perfectly. The kinds that can have it
+  are in `DARK` in `show.js`; Do As I Say is left out because you have to see who is doing what, and Selfie, Pie, Beach Ball, Scarf, Fans and Ah-Choo!
+  because you have to see one thing coming. From the second show on, one round in the middle has it, next to the windy one. Names over
+  friends' heads are off while it is dark, or they would give everybody away.
+
+You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
+0.7 s (`GRIP`). Without that people walked straight off again.
+
+**What the last four remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
+a slice in hand, 2 for each one in a basket. Stools: 1 if you are sitting (which stool goes by where you are). Pile: the level. Pie: 1 for a pie in hand, 2 to 6 for how
+much cream is left (6 is fresh). Trolleys (`k` 4, `down` 1 when empty) and pies in the air (`k` 6, `down` is the way they fly) are props, like the
+cardboard cutouts. So they needed nothing new sent
+between phones, and `net.js` doesn't know about them. The others work out the sounds from how it changes (`changed` in `game.js`),
+and a dodge from who falls over next to somebody up in the air (`event`). Your own dodge shows on your phone at once (`home` in `solo`).
+Measured over 120 stool photos online: a friend gets a seat as often as whoever runs the room (52 and 49). That needs `solo` to put them
+down on a stool they stole as soon as the runner says so: while it let the hop finish first, they couldn't dodge and got 26 to 45.
+When another phone takes a Pie Fight over, `heal` in `core.js` makes a fair guess at what isn't sent: how far each pie has flown, how long a trolley has been
+empty and how much cream is left. Who threw the cream isn't sent either, so a thrower can lose the 30 points for a face hit just before that.
+In a Beach Ball the ball's speed isn't sent, so it stops dead at that moment. In One Scarf, who wound somebody up and which ends were awake isn't sent either: a friend's phone works out
+  whose scarf it was from where everybody stands (`SQ.catcher`), and counts both ends as awake. Ducks in a Row loses
+  nothing: whose line a duckling is in is sent with it (`down`, seat + 1, 0 for nobody), and the order is worked out from where they stand.
+  Nor does Biggest Fan: who likes whom is in `hold`, and how long somebody has hung about is their `held`. A friend's phone runs its own player
+  ahead of the host, which leaves that number behind, so `mob` in `game.js` takes the host's (`Net.newest`) on every frame.
+  Nor does Ah-Choo!: who has the sneeze, who was blown over and who stopped it are three bits a seat in `hold`. The slow walk and no hop
+  while the nose is going are inside `move`, so a friend's phone gets them right by itself, and `itch` in `game.js` sees the sneeze there.
+`KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
+
+Alone, there are twenty jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+are open at a time: a job opens when fewer than three before it have no tick.
+
+## Files
+
+Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so it opens quickly on a phone.
+
+- `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
+  same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
+  so what you see is what is scored: **change an outline in both or neither**. Bots are here too (`think`).
+- `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text. Pie Fight, Beach Ball, One Scarf, Ducks in a Row, Biggest Fan and Ah-Choo! each have a prize of their own (`AW`), counted in `awards`; a new kind needs one there too.
+- `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
+- `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
+- `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on
+  springs, feet stand still until the body has moved on and then step (on ice they slide), a hat hangs in the air when the
+  head drops away. `tick()` is for a live picture. `still()` works the same out for a photo from the photo's numbers
+  alone (which pose, who gets rabbit ears), so every phone develops the same one: use nothing in it that isn't in `packPic`.
+  Beans were animated here and not with `motionkit/`: that moves people with elbows and knees.
+- While you play, bodies stretch and squash up to 12% (`V.give` in `game.js`), but not in the last tenth of a second
+  before a photo, nor in the photo: there the outline is exactly the one the rules use.
+- `sound.js` (`SQSound`): Web Audio, made in code. `album.js` (`SQAlbum`): the last page and the picture you can save.
+- **Computer keys:** arrows or WASD move, Space or Enter hops and also presses Ready or Carry on (not in a card's first half
+  second, when you may still be hopping), Escape stops the clock.
+- `qr.js` (`SQQr`): makes the room's QR code (own encoder, checked against a real decoder at 2 to 178 characters).
+- `net.js` (`SQNet`): friends. `game.js`: the page. `scene()` gets a fresh copy of the view `V` every frame, so anything drawn that has to
+  last from one frame to the next goes inside an object made with `V`, like `V.air` (the wind). `window.__sq` is there for the tests.
+
+## Friends
+
+The site's usual way: Firebase anonymous sign-in, room `rooms/sq-<word>-<three digits>`, each phone writes only
+`players/<its uid>`. **Room prefix `sq`** (don't reuse it). It goes over the relay with its own test for the prefix
+passed to `NetRelay.database()`, so `netrelay-config.js` was not touched; that means taking a prefix out of the list
+there doesn't move this game back to Firebase, but blanking the relay's address does (tested, and the existing
+database rules allow it). When it opens to everyone, add `sq` to that list and to the invite links on the home page.
+
+- One phone runs the show and says so in its `g` (settings and when it took over); the rest follow it. If it goes
+  quiet for 3.5 s, or its page is put away, whoever has been there longest carries on from the last thing it heard.
+  If two say they run it, one with a show going beats one without, then the one who took over last. Somebody new
+  waits up to 6 s to hear from the runner before running anything (`grace`), or a joiner could wipe out a show.
+- "Play with friends" looks for a code nobody is using (`create`).
+- A seat whose phone is silent for 4 s, or put away, is played by a bot until it is back. A friend who comes in the
+  middle takes a bot's seat at once. The same phone gets its own seat and points back.
+- Your own bean moves on your phone straight away and is nudged to where the runner has it (`mend`); the others are
+  drawn a moment in the past with `../netsmooth.js`. Hops are counted, not sent as "down now", so none gets lost.
+- The runner picks each caption and sends it with the photo, so everybody laughs at the same words.
+- Hearts: each phone writes its own in its node (`f`, "show:round.shot") and counts everybody's itself (`night` in
+  `album.js`; two photos with as many hearts: the funnier one). Nothing is stored. On your own it says "Your favourite".
+- Updates are about 1.6 KB at most with eight people (the relay's limit is 4 KB), 15 a second in a round.
+- If the relay can't be reached it says so and stays on the menu. It does not switch to Firebase by itself: half the
+  room would end up somewhere else.
+
+## Saved on this phone
+
+`saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
+ticks), `saysquish:mute`, `saysquish:moved` (has moved once, so the "Drag to move" hint stays away), `saysquish:room` (the last
+code), `saysquish:had` (the kinds of round played, the latest last). Nothing is saved online.
+
+## Tests
+
+- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
+  rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
+  rules of the newer rounds: slices add up, one bean to a stool, a dodge in time, too early and with the thumb held, nobody stands on nothing,
+  each pie rule by itself, 30 pie fights that another phone takes over, and the ball's, the scarf's, the ducklings', the fans' and the sneeze's rules one by one.
+  `fair` plays 14 games of most kinds and more where luck counts for more (60 of Biggest Fan, where 14 were mostly luck).
+- With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|hand|pie|ball|scarf|ducks|fans|sneeze|dodge|late|away|again|full|direct|down` (real
+  browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Most parts take under a minute,
+  `hand` about two and a half and `kinds` about three and a half; run two at a time.

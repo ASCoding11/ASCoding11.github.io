@@ -217,10 +217,16 @@ matches can be decided instantly with the same simulation, up to 6 minutes of pl
 side of the line the fight is on), Quick match and rooms. Keys are rebindable in two sets in the Controls panel
 (`keybinds.js`, saved as `keybinds:lunge-line`): Player 1 WASD, F jump (or Space), G attack; Player 2 arrows, K jump
 (or Numpad 1), L attack (or Numpad 2); playing alone, both sets work at once (move with WASD or the arrows, jump
-with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Touch screens get
+with F, Space or K, attack with G or L: a key for each on either hand); P or Esc pauses, M mutes. Closing How to play ("Got it", P or Esc)
+starts the duel again, unless the pause panel is under it (`closeHelp`). Touch screens get
 left/right on one side and sword up, sword down (hold it to crouch), jump and attack on the other (under the picture
 upright, beside it sideways), hidden once the match is over; local 2P and the tournament's two-person matches need a
-keyboard. Music and sound are chip voices made in the page (pulse waves, triangle and a shift-register noise): a pad
+keyboard or two gamepads. Controllers go through [controls.js](../site/controls.md) (`PAD`): `pollPads` turns each player's own (`PAD.seat`)
+into the same bits as the keys, the shared script does the menus, `pracMoves` names its buttons, and pulling one out pauses. `onePhone()` says when there is only the screen to play on (touch, no mouse, no key pressed
+yet, fewer than two gamepads) and sets `body.phone`: Local 2 players then stays on the menu and says why, a new
+tournament starts with one person and three bots, a list with two people (a saved one too, which is left as it was)
+says so under the names and isn't drawn, and the pause panel and How to play list the touch buttons instead of the
+keys. A phone held sideways shows the five ways to play first, under a small logo. Music and sound are chip voices made in the page (pulse waves, triangle and a shift-register noise): a pad
 arpeggio and bass always, a duel layer that rises as the two close in, a run layer (drums and an arpeggio lead)
 while someone has a clear run, and a bright line in the last two stages. Menus use the Silkscreen and Pixelify Sans
 fonts from Google Fonts (falling back to monospace) and square, hard-shadowed panels; the logo is drawn with the
@@ -243,3 +249,5 @@ see them if they have the Locker's files. A test hook (`window.__ll`) exists onl
 It has Spanish: its words and a Spanish How to play are in `lunge-line/es.js` (lang.js), with a Language switch on
 the menu and the pause screen; the big pixel-font words on the duel canvas (WINS, STAGE 2 OF 5, NEXT GAME) and the
 arena names stay English, because the pixel font has no accented letters.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the view doesn't shake and the full-screen flashes on hits, parries and wins are off (the touched fencer still turns white, so a hit is still clear) (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

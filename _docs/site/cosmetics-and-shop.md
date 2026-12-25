@@ -261,7 +261,7 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   item is owned). Signed in with Google, the wallet is mirrored into the player's own stats node
   `rooms/lb-all/players/<uid>` as `w {v, b (mangos), s, a (owned bitmasks by item number), e ('s12,h3'), lh (log
   hash), t, tw, aw (claimed weeks), gc (claimed gifts: sender uid to time), gs (unopened gifts sent)}`, kept under
-  950 characters so the node stays under the boards' 8,000. This is a transaction on `w` that adds this browser's
+  950 characters so the node stays under the boards' 16,000. This is a transaction on `w` that adds this browser's
   `pend` to the node's balance, so devices add up. The mirror waits until the node exists, and it rewrites `w` when
   a stats.js publish drops it.
 - **Local mode is not cheat-proof.** In the old browser-only mode (now only the `?cosmetics=1` test switch) the
@@ -538,12 +538,12 @@ the game's Locker (`blockstorm/locker.js`) and nothing is sold.
   and `entitlements/{id}`, and there must be NO wide rule such as `match /{document=**} { allow read, write: if … }`
   or a test-mode `request.time < …` rule (Firestore allows a request when ANY rule allows it, so a wide rule opens
   these too: a player could then write their own balance). The same goes for the other collections only the server
-  uses: `prices`, `prices_log`, `marketListings`, `marketOffers`, `marketPhotos`, `marketReports` and
-  `marketSellers`. If there is a wide rule, adding `if false` blocks does nothing (checked in the Firestore
+  uses: `prices`, `prices_log`, `marketListings`, `marketOffers`, `marketPhotos`, `marketReports`,
+  `marketSellers` and `marketMeta`. If there is a wide rule, adding `if false` blocks does nothing (checked in the Firestore
   emulator); replace the wide rule itself with this, putting its old condition where it says OLD CONDITION, and
   every other collection keeps working as before: `function serverOnly(c) { return c in ['wallets', 'ledger',
   'orders', 'entitlements', 'prices', 'prices_log', 'marketListings', 'marketOffers', 'marketPhotos',
-  'marketReports', 'marketSellers']; } match /{col}/{rest=**} { allow read, write: if !serverOnly(col) && (OLD
+  'marketReports', 'marketSellers', 'marketMeta']; } match /{col}/{rest=**} { allow read, write: if !serverOnly(col) && (OLD
   CONDITION); }`. 3c. Cloudflare (optional, recommended): Security → WAF → Rate limiting rules, one rule for paths
   starting `/api/` (for example 60 requests per 10 seconds per IP, block for 10 seconds); the server's own limits
   are per player and per instance, and this one covers floods before they reach Firestore. 4. Check it worked:

@@ -5,7 +5,8 @@
  *
  * Loaded like feedback.js: a <script defer> in the <head> of the Back Room page and the phone page, and by the home
  * page's reveal(). It adds a "Leaderboards" section under the games and reads nothing until that section is near the
- * screen (or someone picks a board), then reads rooms/lb-all/players once (Refresh reads it again).
+ * screen (or someone picks a board), then reads rooms/lb-all/players once (Refresh reads it again). The last read is kept
+ * on the device for 5 minutes and shared by every page and game panel (nodes()), with the player's own node read fresh.
  *
  * The data is written by stats.js inside each game: rooms/lb-all/players/<uid> =
  *   { n, c, x, z, h, ts, v: 1 or 2, st, g: { <game folder>: { s: seconds played, <stat>: number } }, … }
@@ -91,11 +92,16 @@
   // removed from the database, so this is what keeps old ones cheap to parse: a timestamp check, no JSON.stringify or
   // stats; they are still downloaded).
   // Spanish (lang.js): this script's words.
+  var asLib = !!(document.currentScript && document.currentScript.hasAttribute('data-lib'));
   (function es(n) {
     if (!window.BackRoomLang) { if (n < 100) setTimeout(function () { es(n + 1); }, 100); return; }
+    // Two tab names that mean something else on a game's own page (Slipstream's results and its number fonts), so a page
+    // that only borrows this script (data-lib) keeps its own Spanish for them.
+    if (!asLib) BackRoomLang.add({ 'Classic': 'Clásico', 'Finished': 'Terminados' });
     BackRoomLang.add({
       'Most miles flown across the Back Room, and the best in each game.': 'Las millas más voladas en The Back Room, y lo mejor de cada juego.',
-      'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Schools': 'Escuelas',
+      '{game} leaderboard': 'Tabla de posiciones de {game}', // the panel's title inside a game; the name stays as it is
+      'Players': 'Jugadores', 'Leaderboard type': 'Tipo de tabla', 'Aisle board': 'Tabla de Aisles', 'Aisle Miles': 'Millas de Aisles', 'Aisle Elo': 'Elo de Aisles', 'Schools': 'Escuelas',
       'Ranked': 'Con ranking', 'Unranked': 'Sin ranking', 'Total': 'Total', 'Match type': 'Tipo de partida',
       'Ranked: scores from ranked play. Badges and titles go by these boards.': 'Con ranking: puntajes de partidas con ranking. Las insignias y los títulos se deciden con estas tablas.',
       'Unranked: scores from play with a game’s switch on Unranked, counted since December 2026. Elo is never unranked.': 'Sin ranking: puntajes de partidas con el interruptor del juego en Sin ranking, contados desde diciembre de 2026. El Elo nunca es sin ranking.',
@@ -165,10 +171,74 @@
       'This is one of the {c} that count for you: {l}.': 'Esta es una de las {c} que te cuentan: {l}.',
       'You can still pick its badge to show by your name in place of another: open You at the top of the Online panel.': 'Igual puedes elegir que su insignia se vea junto a tu nombre en lugar de otra: abre Tú, arriba del panel En línea.',
       'Best Open Season score': 'Mejor puntaje en Temporada abierta', 'Open Season': 'Temporada abierta', 'Stars (of 60)': 'Estrellas (de 60)', 'Longest clean shot': 'Tiro limpio más largo', 'Longest shot': 'Tiro más largo', 'Animals taken (all time)': 'Animales cazados (histórico)', 'Animals': 'Animales', 'Hunts finished (all time)': 'Cacerías terminadas (histórico)', 'Hunts': 'Cacerías',
-      'Par days': 'Días en par', 'Par days (no hints)': 'Días en par (sin pistas)', 'Perfect routes': 'Rutas perfectas', 'Most entries found': 'Más respuestas encontradas'
+      'Par days': 'Días en par', 'Par days (no hints)': 'Días en par (sin pistas)', 'Perfect routes': 'Rutas perfectas', 'Most entries found': 'Más respuestas encontradas',
+      // The names, values and sentences that used to stay in English.
+      'unclaimed. Nobody leads {n} tracks yet. It goes to whoever holds the fastest lap on the most tracks, {m} or more.': 'sin dueño. Nadie lidera {n} pistas todavía. Se lo lleva quien tenga la vuelta más rápida en más pistas, {m} o más.',
+      '{who}, leading {n} tracks. It goes to whoever holds the fastest lap on the most tracks, {m} or more.': '{who} lidera {n} pistas. Se lo lleva quien tenga la vuelta más rápida en más pistas, {m} o más.',
+      '{who}, leading {n} tracks each. It goes to whoever holds the fastest lap on the most tracks, {m} or more.': '{who} lideran {n} pistas cada uno. Se lo lleva quien tenga la vuelta más rápida en más pistas, {m} o más.',
+      'unclaimed. Nobody has {n} kills yet. It goes to whoever has the most Shell Crackers kills of all time, {m} or more.': 'sin dueño. Nadie tiene {n} bajas todavía. Se lo lleva quien tenga más bajas en Shell Crackers en total, {m} o más.',
+      '{who}, with {n} kills. It goes to whoever has the most Shell Crackers kills of all time, {m} or more.': '{who}, con {n} bajas. Se lo lleva quien tenga más bajas en Shell Crackers en total, {m} o más.',
+      '{who}, with {n} kills each. It goes to whoever has the most Shell Crackers kills of all time, {m} or more.': '{who}, con {n} bajas cada uno. Se lo lleva quien tenga más bajas en Shell Crackers en total, {m} o más.',
+      'Slipstream ace:': 'As de Slipstream:',
+      'Deaths': 'Muertes', 'Best 9-hole card (fewest strokes)': 'Mejor tarjeta de 9 hoyos (menos golpes)', 'Holes in one': 'Hoyos en uno',
+      'Holes played': 'Hoyos jugados', 'Online round wins': 'Rondas en línea ganadas', 'Best daily hole streak': 'Mejor racha del hoyo diario',
+      'Wins': 'Victorias', 'Stars (of {n})': 'Estrellas (de {n})', 'Levels escaped (of {n})': 'Niveles escapados (de {n})',
+      'Fastest total (World {n})': 'Total más rápido (Mundo {n})', 'Escapes': 'Escapes', 'Longest Endless run · {c}': 'Carrera infinita más larga · {c}',
+      'Levels cleared (of {n})': 'Niveles superados (de {n})', 'Longest run': 'Carrera más larga', 'Medals (of {n})': 'Medallas (de {n})',
+      'Gold medals or better (of {n})': 'Medallas de oro o mejores (de {n})', 'Gold discs (of {n})': 'Discos de oro (de {n})',
+      'Clears (all time)': 'Niveles superados (histórico)', 'Crowns': 'Coronas', 'Deepest daily dive': 'Buceo diario más profundo',
+      'Daily dives': 'Buceos diarios', 'Blowfish Brawl wins': 'Victorias en Blowfish Brawl', 'Best score (Classic)': 'Mejor puntaje (Clásico)',
+      'Best score (Mega {n})': 'Mejor puntaje (Mega {n})', 'Best score (College)': 'Mejor puntaje (Universidades)',
+      'Best score (Dessert)': 'Mejor puntaje (Postres)', 'Best score (Sand)': 'Mejor puntaje (Arena)', 'Biggest tile (Classic)': 'Ficha más grande (Clásico)',
+      'Most lines in a game (Classic)': 'Más líneas en una partida (Clásico)', 'Fastest escape (Normal or Hard)': 'Escape más rápido (Normal o Difícil)',
+      'Escapes (all time)': 'Escapes (histórico)', 'Teammates pulled out (all time)': 'Compañeros rescatados (histórico)',
+      'Matches won (all time)': 'Partidas ganadas (histórico)', 'Beds broken (all time)': 'Camas rotas (histórico)',
+      'Final knockouts (all time)': 'Eliminaciones finales (histórico)', 'Gloomwardens beaten (all time)': 'Gloomwardens vencidos (histórico)',
+      'Wins against the computer': 'Victorias contra la computadora', 'Touchdowns (all time)': 'Touchdowns (histórico)',
+      'Toughest level beaten (1 Rookie to 3 All-Star)': 'Nivel más difícil superado (de 1 Novato a 3 Estrella)',
+      'Threes made (all time)': 'Triples anotados (histórico)', 'Dunks (all time)': 'Volcadas (histórico)',
+      'Goals scored (all time)': 'Goles marcados (histórico)',
+      'Toughest level beaten (1 Amateur to 3 World Class)': 'Nivel más difícil superado (de 1 Aficionado a 3 Clase mundial)',
+      'Furthest night survived': 'Noche más lejana superada', 'Nights survived (all time)': 'Noches superadas (histórico)',
+      'Birdies or better (all time)': 'Birdies o mejores (histórico)', 'Rounds finished (all time)': 'Rondas terminadas (histórico)',
+      'Fastest clean daily solve': 'Resuelto limpio diario más rápido', 'Fastest Easy (no hints)': 'Fácil más rápido (sin pistas)',
+      'Fastest Medium (no hints)': 'Medio más rápido (sin pistas)', 'Fastest Hard (no hints)': 'Difícil más rápido (sin pistas)',
+      'Most guesses to spare (of {n})': 'Más intentos de sobra (de {n})', 'Most squares filled (of {n})': 'Más casillas completadas (de {n})',
+      'Daily wins (6+ squares)': 'Victorias diarias (6 casillas o más)', 'Most mistakes to spare (of {n})': 'Más errores de sobra (de {n})',
+      'Best daily run (of {n})': 'Mejor racha diaria (de {n})', 'Best unlimited streak': 'Mejor racha ilimitada',
+      'Daily wins (5+)': 'Victorias diarias (5 o más)', 'Daily wins (half or more)': 'Victorias diarias (la mitad o más)', 'Best card': 'Mejor tarjeta',
+      'Touches': 'Toques', 'Levels escaped': 'Niveles escapados', 'Fastest total': 'Total más rápido', 'World {n} total': 'Total del mundo {n}',
+      'Levels': 'Niveles', 'Crystals': 'Cristales', 'Runs': 'Carreras', 'Distance': 'Distancia', 'Medals': 'Medallas', 'Golds': 'Oros',
+      'Discs': 'Discos', 'Clears': 'Superados', 'Answers': 'Respuestas', 'College': 'Universidades', 'Dessert': 'Postres', 'Sand': 'Arena',
+      'Watermelons': 'Sandías', 'Fastest escape': 'Escape más rápido', 'Rescues': 'Rescates', 'Beds broken': 'Camas rotas',
+      'Final KOs': 'Eliminaciones finales', 'Touchdowns': 'Touchdowns', 'Threes': 'Triples', 'Furthest night': 'Noche más lejana',
+      'Nights survived': 'Noches superadas', 'Stars': 'Estrellas', 'Birdies': 'Birdies', 'Rounds': 'Rondas', 'Streak': 'Racha',
+      'Fastest': 'Más rápido', 'Fastest Easy': 'Fácil más rápido', 'Fastest Medium': 'Medio más rápido', 'Fastest Hard': 'Difícil más rápido',
+      'Squares': 'Casillas', 'Unlimited streak': 'Racha ilimitada', 'Found': 'Encontradas',
+      'Course record · {t} · {n} lap': 'Récord del circuito · {t} · {n} vuelta', 'Course record · {t} · {n} laps': 'Récord del circuito · {t} · {n} vueltas',
+      'Clean course record · {t} · {n} lap': 'Récord limpio del circuito · {t} · {n} vuelta',
+      'Clean course record · {t} · {n} laps': 'Récord limpio del circuito · {t} · {n} vueltas', 'Fastest lap · {t}': 'Vuelta más rápida · {t}',
+      'Fastest clean lap · {t}': 'Vuelta limpia más rápida · {t}', '{n}-lap record': 'Récord a {n} vueltas', '{n}-lap clean': 'Limpio a {n} vueltas',
+      '· this week': '· esta semana', '· all time': '· histórico', '· unranked': '· sin ranking', '· ranked + unranked': '· con y sin ranking',
+      'Fastest lap on {h} of {t} tracks so far this season. Pick a track for its full board.': 'Hay vuelta más rápida en {h} de {t} pistas en lo que va de la temporada. Elegí una pista para ver su tabla completa.',
+      'No lap times on any track yet this season. Race to set the first.': 'Todavía no hay tiempos en ninguna pista esta temporada. Corré para marcar el primero.',
+      'Nobody has played {g} this week yet. Pick All time to see everyone.': 'Nadie jugó a {g} esta semana todavía. Elegí Histórico para ver a todos.',
+      'Nobody has played this week yet. Play any game for a minute to get on it.': 'Nadie jugó esta semana todavía. Jugá un minuto a cualquier juego para aparecer.',
+      'Nobody’s on the board yet. Play any game for a minute to get on it.': 'Todavía no hay nadie en la tabla. Jugá un minuto a cualquier juego para aparecer.',
+      'No clean {n}-lap race at {t} yet this season. Drive one without cutting a corner to set it.': 'Todavía no hay una carrera limpia de {n} vueltas en {t} esta temporada. Hacé una sin cortar curvas para marcarla.',
+      'No clean lap at {t} yet this season. Drive one without cutting a corner to set it.': 'Todavía no hay una vuelta limpia en {t} esta temporada. Hacé una sin cortar curvas para marcarla.',
+      'No course record at {t} over {n} lap yet this season. Finish a race of that length there to set one.': 'Todavía no hay récord en {t} a {n} vuelta esta temporada. Terminá una carrera de esa distancia ahí para marcarlo.',
+      'No course record at {t} over {n} laps yet this season. Finish a race of that length there to set one.': 'Todavía no hay récord en {t} a {n} vueltas esta temporada. Terminá una carrera de esa distancia ahí para marcarlo.',
+      'No lap times at {t} yet this season. Race there to set one.': 'Todavía no hay tiempos en {t} esta temporada. Corré ahí para marcar uno.',
+      'Nobody has a score here yet. Play {g} to be the first.': 'Nadie tiene un puntaje acá todavía. Jugá a {g} para ser el primero.',
+      '{n} player.': '{n} jugador.', '{n} players.': '{n} jugadores.',
+      '{n} player. You’re not on this board yet.': '{n} jugador. Todavía no estás en esta tabla.',
+      '{n} players. You’re not on this board yet.': '{n} jugadores. Todavía no estás en esta tabla.', '{n} player. You’re #{r}.': '{n} jugador. Sos el #{r}.',
+      '{n} players. You’re #{r}.': '{n} jugadores. Sos el #{r}.', 'Loading the Aisles…': 'Cargando los Aisles…',
+      'Loading the schools…': 'Cargando las escuelas…'
     });
   })(0);
-  var TOP = 25, MAX_NODES = 3000, NODE_MAX = 8000, MAX_STATS = 240, STALE = 180 * 86400000;
+  var TOP = 25, MAX_NODES = 20000, NODE_MAX = 16000, MAX_STATS = 240, STALE = 180 * 86400000;
   var EPOCH = Date.UTC(2026, 9, 21);            // the day stats.js started counting
   var WEEK_DAYS = 7, DAY_GAMES = 12, DAY_REST = '_';   // This week: the most dates (Monday to Sunday); games a day accepted (stats.js keeps 8); d's other-games key
   var NAME_MAX = 14;
@@ -580,7 +650,7 @@
       if (n && n !== SLIP_SEASON) console.warn('Leaderboards: Slipstream record season is ' + SLIP_SEASON + ' in leaderboard.js but ' + n + ' in stats.js. Set both to the same number (README: stats.js).');
     } catch (e) {}
   }
-  var BY = {}; GAMES.forEach(function (g) { BY[g.d] = g; });
+  var BY = Object.create(null); GAMES.forEach(function (g) { BY[g.d] = g; });
 
   // ---------------- Helpers ----------------
   function ls(k, v) {
@@ -624,14 +694,36 @@
     return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + ss;
   }
   function fmtDur(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+  // The Spanish for what a board counts, one and many ("1 victoria", "5 victorias"). A value also goes inside whole sentences,
+  // so fmt() writes it in the page's language itself instead of leaving it to lang.js. A unit missing here stays in English.
+  var UNIT_ES = {
+    win: ['victoria', 'victorias'], pt: ['pt', 'pts'], kill: ['baja', 'bajas'], guess: ['intento', 'intentos'], level: ['nivel', 'niveles'],
+    knockout: ['eliminación', 'eliminaciones'], 'final knockout': ['eliminación final', 'eliminaciones finales'], goal: ['gol', 'goles'],
+    death: ['muerte', 'muertes'], wreck: ['choque', 'choques'], star: ['estrella', 'estrellas'], run: ['carrera', 'carreras'],
+    round: ['ronda', 'rondas'], puzzle: ['puzle', 'puzles'], day: ['día', 'días'], touch: ['toque', 'toques'], prop: ['objeto', 'objetos'],
+    night: ['noche', 'noches'], medal: ['medalla', 'medallas'], line: ['línea', 'líneas'], hider: ['escondido', 'escondidos'],
+    escape: ['escape', 'escapes'], dunk: ['volcada', 'volcadas'], crown: ['corona', 'coronas'], clue: ['pista', 'pistas'],
+    clear: ['superado', 'superados'], answer: ['respuesta', 'respuestas'], wave: ['oleada', 'oleadas'], watermelon: ['sandía', 'sandías'],
+    tower: ['torre', 'torres'], touchdown: ['touchdown', 'touchdowns'], time: ['vez', 'veces'], three: ['triple', 'triples'],
+    stroke: ['golpe', 'golpes'], 'spike winner': ['remate ganador', 'remates ganadores'], solve: ['resuelto', 'resueltos'],
+    show: ['show', 'shows'], shot: ['tiro', 'tiros'], route: ['ruta', 'rutas'], rescue: ['rescate', 'rescates'], match: ['partida', 'partidas'],
+    hunt: ['cacería', 'cacerías'], hole: ['hoyo', 'hoyos'], hand: ['mano', 'manos'], gold: ['oro', 'oros'], dive: ['buceo', 'buceos'],
+    disc: ['disco', 'discos'], 'cut-off': ['corte', 'cortes'], crystal: ['cristal', 'cristales'], bout: ['asalto', 'asaltos'],
+    birdie: ['birdie', 'birdies'], bed: ['cama', 'camas'], animal: ['animal', 'animales'], ace: ['hoyo en uno', 'hoyos en uno'],
+    Gloomwarden: ['Gloomwarden', 'Gloomwardens'], chip: ['ficha', 'fichas']
+  };
+  function isEs() { try { return !!window.BackRoomLang && BackRoomLang.get() === 'es'; } catch (e) { return false; } }
+  function unitEs(u, v) { return isEs() && UNIT_ES[u] ? UNIT_ES[u][Math.round(v) === 1 ? 0 : 1] : ''; }
   function fmt(st, v) {
+    var es = unitEs(st.u || (st.f === 'days' ? 'day' : st.f === 'chips' ? 'chip' : ''), v);
     if (st.f === 'lap' || st.f === 'time') return fmtTime(v, true);
     if (st.f === 'kd') return v.toFixed(2);
     if (st.f === 'dur') return fmtDur(v);
     if (st.f === 'm') return fmtN(v) + ' m';
+    if (es && (st.f === 'days' || st.f === 'chips')) return fmtN(v) + ' ' + es;
     if (st.f === 'days') return fmtN(v) + (Math.round(v) === 1 ? ' day' : ' days');
     if (st.f === 'chips') return fmtN(v) + ' chips';
-    if (st.u) return fmtN(v) + ' ' + st.u + (Math.round(v) === 1 ? '' : /(s|sh|ch|x)$/.test(st.u) ? 'es' : 's');   // 2 guesses
+    if (st.u) return fmtN(v) + ' ' + (es || st.u) + (es ? '' : Math.round(v) === 1 ? '' : /(s|sh|ch|x)$/.test(st.u) ? 'es' : 's');   // 2 guesses
     return fmtN(v);
   }
   function low(st) { return st.f === 'time' || st.f === 'lap' || st.low === 1; }
@@ -743,7 +835,7 @@
     // shared by every account used in it).
     p.v2 = v.v === 2;
     if (p.v2 && v.lg && typeof v.lg === 'object' && !Array.isArray(v.lg)) {
-      p.lg = {}; Object.keys(v.lg).slice(0, 80).forEach(function (k) { var x = Math.floor(num(v.lg[k])); if (BY[k] && x > 0) p.lg[k] = x; });
+      p.lg = {}; Object.keys(v.lg).slice(0, 160).forEach(function (k) { var x = Math.floor(num(v.lg[k])); if (BY[k] && x > 0) p.lg[k] = x; });
     }
     // Miles kept from before Slipstream's records reset (stats.js sx): only miles.js reads it; no board shows these times.
     // A lap is checked like any lap (no quicker than its track allows); the record count is capped like the records.
@@ -780,7 +872,7 @@
       var al = Object.keys(v.al).filter(function (u) { return okUid(u) && u !== uid && num(v.al[u]) > 0; }).slice(0, 8);
       if (al.length) { p.al = {}; al.forEach(function (u) { p.al[u] = 1; }); }
     }
-    var keys = Object.keys(v.g); if (keys.length > 80) return null;   // stats.js keeps at most 80 games (MAX_GAMES)
+    var keys = Object.keys(v.g); if (keys.length > 160) return null;   // stats.js keeps at most 160 games (MAX_GAMES)
     var ds = dailySecs(v.g, cap), ugu = v.gu && typeof v.gu === 'object' && !Array.isArray(v.gu) ? v.gu : null;
     for (var i = 0; i < keys.length; i++) {
       var meta = BY[keys[i]], src = v.g[keys[i]];
@@ -1068,8 +1160,8 @@
   function aceLine(a, me) {
     var rule = ' It goes to whoever holds the fastest lap on the most tracks, ' + ACE_MIN + ' or more.';
     if (!a || !a.n) return 'unclaimed. Nobody leads ' + ACE_MIN + ' tracks yet.' + rule;
-    var names = a.who.map(function (p) { return p.n + (me && me(p.uid) ? ' (you)' : ''); });
-    var who = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+    var names = a.who.map(function (p) { return p.n + (me && me(p.uid) ? (isEs() ? ' (tú)' : ' (you)') : ''); });
+    var who = names.length > 1 ? names.slice(0, -1).join(', ') + (isEs() ? ' y ' : ' and ') + names[names.length - 1] : names[0];
     return who + ', leading ' + a.n + ' tracks' + (names.length > 1 ? ' each' : '') + '.' + rule;
   }
   // Top Cracker: the second earned award, built like the ace. It goes to whoever has the most Shell Crackers kills of all
@@ -1097,8 +1189,8 @@
   function crackerLine(a, me) {
     var rule = ' It goes to whoever has the most Shell Crackers kills of all time, ' + CRACK_MIN + ' or more.';
     if (!a || !a.n) return 'unclaimed. Nobody has ' + CRACK_MIN + ' kills yet.' + rule;
-    var names = a.who.map(function (p) { return p.n + (me && me(p.uid) ? ' (you)' : ''); });
-    var who = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+    var names = a.who.map(function (p) { return p.n + (me && me(p.uid) ? (isEs() ? ' (tú)' : ' (you)') : ''); });
+    var who = names.length > 1 ? names.slice(0, -1).join(', ') + (isEs() ? ' y ' : ' and ') + names[names.length - 1] : names[0];
     return who + ', with ' + fmtN(a.n) + ' kills' + (names.length > 1 ? ' each' : '') + '.' + rule;
   }
   // ---- Top player in a game: a mini badge for whoever is first on each game's main board ----
@@ -1251,13 +1343,14 @@
     var b = t.b, f = b.boards.filter(function (x) { return x.st === (st || b.st); })[0] || b.boards[0], out = [];
     var lim = f.max ? ' (at most ' + fmtTop(f.st, f.max) + ')' : f.min ? ' (at least ' + fmtTop(f.st, f.min) + ')' : '';
     // A board's name inside a sentence: in Spanish already (lang.js translates whole text nodes, not words inside them).
-    function chipOf(x) { var c = x.chip || x.l; try { return window.BackRoomLang && BackRoomLang.t ? BackRoomLang.t(c) : c; } catch (e) { return c; } }
+    function inLang(c) { try { return window.BackRoomLang && BackRoomLang.t ? BackRoomLang.t(c) : c; } catch (e) { return c; } }
+    function chipOf(x) { return inLang(x.chip || x.l); }
     if (!t.n) out.push('unclaimed.');
     else {
-      var names = t.who.map(function (p) { return p.n + (me && me(p.uid) ? ' (you)' : ''); });
-      var who = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+      var names = t.who.map(function (p) { return p.n + (me && me(p.uid) ? (isEs() ? ' (tú)' : ' (you)') : ''); });
+      var who = names.length > 1 ? names.slice(0, -1).join(', ') + (isEs() ? ' y ' : ' and ') + names[names.length - 1] : names[0];
       out.push(who + ', with ' + fmtTop(t.st, t.n) + (names.length > 1 ? ' each' : '') + (t.st !== b.st ? ' on ' + chipOf(t.st) : '') + '.');
-      if (t.tie) out.push(t.tie.n + ' players share the top, so ' + t.tie.st.l + ' decides: ' + fmtTop(t.tie.st, t.tie.v) + '.');
+      if (t.tie) out.push(t.tie.n + ' players share the top, so ' + inLang(t.tie.st.l) + ' decides: ' + fmtTop(t.tie.st, t.tie.v) + '.');
     }
     if (b.boards.length > 1) out.push('Whoever is first on ' + chipOf(b.st) + ' holds its badge; while nobody is on it, the next of these with anyone on it counts: ' + b.boards.slice(1).map(function (x) { return chipOf(x.st); }).join(', ') + '.');
     else out.push('Whoever is first on this board holds its badge' + lim + '.');
@@ -1533,7 +1626,7 @@
     // av: the player's edited avatar as a code; avatar.js checks it and draws their own avatar if it's anything else.
     var BA = window.BackRoomAvatar && window.BackRoomAvatar.learn ? window.BackRoomAvatar : null;
     for (var i = 0; i < keys.length && out.length < MAX_NODES; i++) {
-      var p = parse(keys[i], val[keys[i]], now); if (!p) continue;
+      var p = null; try { p = parse(keys[i], val[keys[i]], now); } catch (e) {} if (!p) continue;
       out.push(p);
       if (BA && typeof val[keys[i]].av === 'string') { try { BA.learn(keys[i], val[keys[i]].av); } catch (e) {} }
       // nt: the colour of their name tile, checked by avatar.js the same way (row() paints it).
@@ -1555,7 +1648,36 @@
   }
   function timeout(p, ms) { var t; return Promise.race([p, new Promise(function (_, rej) { t = setTimeout(function () { rej(new Error('timeout')); }, ms); })]).finally(function () { clearTimeout(t); }); }
 
-  async function load() {
+  // Everyone's nodes in one go are the site's biggest download, and it grows with every player. So the last one is kept on
+  // the device (Cache Storage 'lb-nodes', without the boxes only the admin page can open) and stands in for FRESH on every
+  // page: the hub, the phone page and each game's own panel. The player's own node is always read again, so a new best
+  // shows at once. Refresh (force) always downloads. Gives { t: when it was downloaded, v: the nodes }.
+  var COPY = 'lb-nodes', COPY_KEY = '/__lb-nodes';
+  async function nodes(db, uids, force) {
+    var c = null, now = Date.now();
+    if (!force) try {
+      c = await (await (await caches.open(COPY)).match(COPY_KEY)).json();
+      if (!(c.t <= now && now - c.t < FRESH && c.v && typeof c.v === 'object')) c = null;
+    } catch (e) { c = null; }   // nothing kept, or no Cache Storage here
+    if (c) {
+      await Promise.all(uids.map(function (u) {
+        return db.ref(PATH + '/' + u).once('value').then(function (s) { var v = s.val(); if (v) c.v[u] = v; else delete c.v[u]; });
+      }));
+      return c;
+    }
+    c = { t: now, v: (await db.ref(PATH).once('value')).val() || {} };
+    keep(c);
+    return c;
+  }
+  async function keep(c) {
+    try {
+      var out = {};
+      Object.keys(c.v).forEach(function (u) { var n = c.v[u]; if (n && typeof n === 'object') { n = Object.assign({}, n); delete n.ge; delete n.ac; } out[u] = n; });
+      await (await caches.open(COPY)).put(COPY_KEY, new Response(JSON.stringify({ t: c.t, v: out })));
+    } catch (e) {}
+  }
+
+  async function load(force) {
     if (loading || Date.now() - lastLoad < 8000) return;
     loading = true; $refresh.disabled = true; say(people ? 'Refreshing…' : 'Loading the leaderboards…');
     try {
@@ -1571,8 +1693,10 @@
         b = await P.boot();
       }
       myUid = b.uid;
-      var snap = (await timeout(Promise.all([b.db.ref(PATH).once('value'), readResets(b.db)]), 15000))[0];
-      take(snap.val() || {}, P.now ? P.now() : Date.now());
+      var mine = [myUid, ls('lbs:uid')].filter(function (u, i, a) { return typeof u === 'string' && /^[\w-]{1,128}$/.test(u) && a.indexOf(u) === i; });
+      var got = (await timeout(Promise.all([nodes(b.db, mine, force), readResets(b.db)]), 15000))[0];
+      take(got.v, P.now ? P.now() : Date.now());
+      lastLoad = got.t;
       say('');
     } catch (e) {
       say(e && e.message && e.message !== 'timeout' && !/network-request-failed/.test(e.code || e.message) ? e.message : 'Couldn’t reach the leaderboards. If you’re on a school or work network it may be blocking the game database.', true);
@@ -1640,7 +1764,7 @@
   function trackRow(r) {
     var me = r.p && isMe(r.p.uid);
     var li = el('li', 'lbd-r trk' + (me ? ' me' : '') + (r.p ? '' : ' none'));
-    li.setAttribute('data-t', r.t); li.title = 'Show ' + r.name;
+    li.setAttribute('data-t', r.t); li.title = (isEs() ? 'Ver ' : 'Show ') + r.name;
     var who = el('span', 'lbd-who'), nm = el('span', 'lbd-nm', r.name);
     who.append(nm);
     if (r.p) {
@@ -1727,7 +1851,12 @@
         : 'All time: miles from time spent playing plus points for wins and bests, the same miles as each player’s status tier.')
       : (wk ? 'This week counts miles from play time in this game since Monday.' : 'All time: miles from time spent playing this game.');
     if (!$spanNote.textContent) $spanNote.hidden = true;
-    $h.textContent = (miles ? 'Miles · all games' : BY[view.g].n + ' · ' + st.l) + (spans ? (wk ? ' · this week' : ' · all time') : md === 'u' ? ' · unranked' : md === 't' ? ' · ranked + unranked' : '');
+    var end = spans ? (wk ? ' · this week' : ' · all time') : md === 'u' ? ' · unranked' : md === 't' ? ' · ranked + unranked' : '';
+    if (miles) $h.textContent = 'Miles · all games' + end;
+    else {   // Each part is its own piece of text, so lang.js can translate the board's name and the ending and leave the game's name alone.
+      var gn = el('span', '', BY[view.g].n); gn.setAttribute('data-noi18n', '');
+      $h.replaceChildren(gn, document.createTextNode(' · '), document.createTextNode(st.l), document.createTextNode(end));
+    }
     $list.textContent = '';
     if (!people) return;
     if (view.st && view.st.all) {
@@ -1797,11 +1926,11 @@
     var li = e.target.closest('li[data-t]'); if (!li || !TRACKS[li.getAttribute('data-t')]) return;
     view.t = li.getAttribute('data-t'); view.b = 'lap'; picked = true; save(); draw();
   });
-  $refresh.addEventListener('click', function () { lastLoad = 0; load(); });
+  $refresh.addEventListener('click', function () { lastLoad = 0; load(true); });
   // avatar.js and miles.js may load after the boards were drawn (the home page loads them alongside this file).
   document.addEventListener('backroom:avatar', function () { if (people) draw(); });
   // A change of language: the mini-badge line names boards inside a sentence, so it is drawn again in the new language.
-  document.addEventListener('backroom:lang', function () { if (people && !$ace.hidden) draw(); });
+  document.addEventListener('backroom:lang', function () { if (people) draw(); });   // the values and the top-player lines are written in the page's language
   // The same event with detail.tops says who is first changed (the "#1" tags): redraw, unless it is our own answer.
   document.addEventListener('backroom:miles', function (e) {
     if (!people || !e.detail || e.detail.uid || pushing) return;

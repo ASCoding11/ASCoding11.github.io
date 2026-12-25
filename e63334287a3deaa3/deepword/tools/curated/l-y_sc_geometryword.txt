@@ -45,3 +45,617 @@ supplementary
 bisect
 transversal
 tangent
+
+[add]
+Radian
+Gradian|gradian unit
+Steradian
+Hypotenuse leg theorem|HL
+SSS similarity
+SAS similarity
+Triangle inequality|triangle inequality theorem
+Hinge theorem
+Law of sines
+Law of cosines
+Law of tangents
+Heron's formula
+Brahmagupta's formula
+Pick's theorem
+Ptolemy's theorem
+Thales' theorem
+Ceva's theorem
+Menelaus' theorem
+Stewart's theorem
+Apollonius' theorem
+Desargues' theorem
+Pappus's theorem
+Pascal's theorem
+Brianchon's theorem
+Morley's theorem
+Napoleon's theorem
+Viviani's theorem
+Varignon's theorem
+Euler's formula
+Euler's theorem
+Gauss-Bonnet theorem
+Inscribed angle theorem
+Intercept theorem
+Midpoint theorem
+Midsegment|midline
+Triangle midsegment theorem
+Isosceles triangle theorem
+Pons asinorum
+Side-splitter theorem
+Power of a point
+Radical axis
+Excenter
+Circumradius
+Exradius
+Cevian
+Symmedian
+Gergonne point
+Nagel point
+Fermat point
+Brocard point
+Lemoine point
+Feuerbach point
+Simson line
+Miquel point
+Isogonal conjugate
+Trilinear coordinates
+Barycentric coordinates
+Polar coordinates
+Cylindrical coordinates
+Spherical coordinates
+Ordered pair
+Ordered triple
+Abscissa
+Ordinate
+Rise
+Run
+Gradient
+Y-intercept
+X-intercept
+Intercept
+Distance formula
+Section formula
+Slope formula
+Intersecting lines
+Coincident lines
+Concurrent
+Concurrency
+Ray AB
+Opposite rays
+Half-line
+Directed segment
+Vector
+Magnitude
+Direction
+Unit vector
+Dot product
+Cross product
+Scalar
+Orientation
+Clockwise
+Counterclockwise
+Interior
+Exterior
+Boundary
+Region
+Enclosed
+Open figure
+Closed figure
+Simple curve
+Closed curve
+Linear pair
+Angle pair
+Remote interior angles
+Base angle theorem
+Angle measure
+Trisect|trisection
+Angle trisection
+Squaring the circle
+Doubling the cube
+Compass and straightedge
+Construct
+Copy an angle
+Arc swing
+Locus of points
+Equidistance
+Distance
+Displacement
+Measure of an angle
+Degree measure
+Minute
+Second
+Full turn|full rotation
+Revolution
+Half turn
+Quarter turn
+Zero angle
+Oblique
+Oblique angle
+Skew
+Orthogonal
+Tangency
+Point of tangency
+Common tangent
+External tangent
+Internal tangent
+Tangent segment
+Secant segment
+External segment
+Chord-chord theorem|intersecting chords theorem
+Secant-secant theorem
+Diameter chord
+Radius of a circle
+Circumference formula
+Arc length formula
+Sector area formula
+Segment of a circle
+Major sector
+Minor sector
+Great circle distance
+Latitude
+Longitude
+Meridian
+Equator
+Antipode|antipodal point
+Geodesic
+Curvature
+Gaussian curvature
+Manifold
+Topology
+Homeomorphism
+Euler characteristic
+Genus
+Knot theory
+Isometry
+Rigid motion
+Congruence transformation
+Similarity transformation
+Image
+Pre-image|preimage
+Prime notation
+Mapping
+Composition of transformations
+Center of dilation
+Reduction
+Scale drawing
+Scale model
+Shear
+Stretch
+Glide
+Mirror line
+Mirror image
+Line of reflection symmetry
+Point symmetry
+Bilateral symmetry
+Reflectional symmetry
+Translational symmetry
+Plane of symmetry
+Asymmetry|asymmetric
+Wallpaper group
+Frieze pattern
+Penrose tiling
+Golden rectangle proportion
+Phi
+Tau
+Squared
+Cubed
+Units squared
+Square meters
+Cubic centimeters
+Cubic feet
+Capacity
+Lateral area
+Lateral face
+Lateral edge
+Slant height
+Apex
+Base edge
+Base area
+Face diagonal
+Space diagonal
+Body diagonal
+Euler's polyhedron formula
+Convex hull
+Dihedral
+Face angle
+Solid angle measure
+Cross-sectional area
+Volume formula
+Cavalieri's principle
+Frustum volume
+Truncation
+Inscribe
+Circumscribe
+Interior angle sum
+Exterior angle sum
+Diagonal formula
+Number of sides
+Equiangular
+Equilateral polygon
+Degenerate
+Coplanar points
+Collinear points
+Noncollinear
+Noncoplanar
+Postulates of Euclid|Euclid's postulates
+Parallel postulate
+Elements|Euclid's Elements
+Undefined terms
+Definition
+Lemma
+Proposition
+Hypothesis
+Conclusion
+Counterexample
+Deductive reasoning
+Inductive reasoning
+Logic
+Biconditional
+Conditional statement
+Statement
+Reason
+Reflexive property
+Symmetric property
+Transitive property
+Substitution property
+Addition postulate
+Segment addition postulate
+Angle addition postulate
+Ruler postulate
+Protractor postulate
+Linear pair postulate
+Corresponding angles postulate
+Parallel lines theorem
+Converse of the Pythagorean theorem
+Right triangle trigonometry
+Tangent ratio
+Sine ratio
+Cosine ratio
+Trig ratio
+Inverse sine|arcsine
+Inverse cosine|arccosine
+Inverse tangent|arctangent
+Cosecant
+Secant ratio
+Cotangent
+Opposite side
+Adjacent side
+Lattice point
+Grid
+Dot paper
+Isometric paper
+Geoboard
+Tangram
+Pattern blocks
+Mira
+Divider
+Drafting compass
+T-square
+French curve
+Protractor triangle
+Geometric mean
+Arithmetic mean
+Similarity ratio
+Scale ratio
+Golden section
+Divine proportion
+Extreme and mean ratio
+Harmonic division
+Cross ratio
+Projective plane
+Point at infinity
+Vanishing point
+Perspective
+Horizon line
+Isometric drawing
+Orthographic projection
+Projection
+Front view
+Top view
+Side view
+Plan view
+Net of a solid
+Fold
+Crease
+Origami geometry
+Compass rose
+Bearing
+Heading
+Azimuth
+Navigation
+Triangulation
+Trilateration
+Surveying
+Theodolite
+Goniometer
+Clinometer
+Sextant
+Cartography
+Map projection
+Mercator projection
+Hyperbolic plane
+Elliptic geometry
+Riemannian geometry
+Finite geometry
+Fractal dimension
+Self-similarity
+Hausdorff dimension
+Sierpinski
+Mandelbrot set
+Space-filling curve
+Hilbert curve
+Peano curve
+Euclidean space
+Hyperspace
+Fourth dimension
+Polytope
+Lattice
+Convexity
+Concavity
+Inflection point
+Asymptote
+Focus
+Foci
+Directrix
+Eccentricity
+Vertex of a parabola
+Conic section
+Semi-major axis
+Semi-minor axis
+Focal length
+Locus definition
+Envelope
+Involute
+Evolute
+Helix pitch
+Rhumb line
+Loxodrome
+Hypotenuse length
+Leg length
+Side length
+Edge length
+Base length
+Diagonal length
+Width and height
+Breadth
+Thickness
+Extent
+Figure
+Distance between points
+Shortest distance
+Straight
+Curved
+Bent
+Parallelism
+Perpendicularity
+Orthogonality
+Similarity
+Proportionality
+Equality
+Inequality
+Measurement
+Units
+Square centimeters
+Square kilometers
+Square yards
+Square miles
+Acre
+Hectare
+Cubic meters
+Cubic yards
+Milliliters
+Linear measure
+Net area
+Total surface area
+Lateral surface area
+Area formula
+Perimeter formula
+Volume of a sphere
+Volume of a cone
+Volume of a pyramid
+Volume of a prism
+Area of a circle
+Area of a triangle
+Area of a rectangle
+Area of a trapezoid
+Area of a parallelogram
+Circumference of a circle
+Interior angles of a triangle
+Sum of interior angles
+Angle sum property
+Triangle angle sum theorem
+Exterior angle property
+Polygon angle sum
+180 degrees
+360 degrees
+90 degrees
+45 degrees
+Degree symbol
+Angle symbol
+Perpendicular symbol
+Parallel symbol
+Congruent symbol
+Similar symbol
+Tick marks
+Hash marks
+Arc marks
+Right angle mark|right angle symbol
+Diagram
+Figure label
+Prime
+Double prime
+Notation
+Line notation
+Segment notation
+Ray notation
+Endpoint notation
+Ordered pair notation
+Origin point
+Grid lines
+Number line
+Plot
+Plotting points
+Graphing
+Linear equation
+Equation of a line
+Equation of a circle
+Standard form
+General form
+Parametric equations
+Midpoint of a segment
+Distance between two points
+Slope of a line
+Positive slope
+Negative slope
+Zero slope
+Undefined slope
+Parallel slopes
+Perpendicular slopes
+Negative reciprocal
+Collinearity
+Coplanarity
+Betweenness
+Separation
+Adjacency
+Consecutive angles
+Consecutive sides
+Included angle
+Included side
+Non-included side
+Corresponding sides
+Corresponding parts
+Proportional sides
+Ratio of areas
+Ratio of volumes
+Scale of a map
+Map scale
+Blueprint
+Floor plan
+Scale factor of dilation
+Rotation angle
+Angle of rotation
+Center of rotation
+Direction of rotation
+Reflection line
+Translation rule
+Vector notation
+Mapping notation
+Rigid transformation
+Non-rigid transformation
+Regular tiling
+Semi-regular tiling
+Aperiodic tiling
+Symmetry axis
+Mirror symmetry
+Radial symmetry
+Spherical symmetry
+Cylindrical symmetry
+Chirality
+Handedness
+Orientation-preserving
+Intersection point
+Point of intersection
+Line of intersection
+Point of concurrency
+Vertex angle measure
+Base angle measure
+Apex angle
+Height of a triangle
+Height of a cylinder
+Height of a cone
+Slant
+Radius of a sphere
+Diameter of a sphere
+Great circle arc
+Equatorial plane
+Pole
+Axis of a cone
+Axis of a cylinder
+Generatrix
+Lateral surface
+Base face
+Top face
+Bottom face
+Front face
+Back face
+Side face
+Edge count
+Vertex count
+Face count
+Unfold
+Fold line
+Crease pattern
+Dissection
+Decomposition
+Composite figure
+Compound figure
+Shaded region
+Overlap
+Point set
+Locus problem
+Construction problem
+Proof problem
+Geometric probability
+Geometric construction
+Geometric transformation
+Geometric proof
+Geometric figure
+Geometric solid
+Geometric pattern
+Geometric mean theorem
+Altitude theorem
+Leg theorem
+Right triangle altitude theorem
+Similar triangle theorem
+AA similarity postulate
+SSS congruence|SSS postulate
+SAS congruence|SAS postulate
+ASA congruence
+AAS congruence
+HL congruence
+Angle-angle-side
+Hypotenuse-leg
+Third angle theorem
+Vertical angles theorem
+Linear pair theorem
+Alternate interior angles theorem
+Consecutive interior angles theorem
+Corresponding angles theorem
+Perpendicular transversal theorem
+Triangle proportionality theorem
+Angle bisector postulate
+Perpendicular bisector theorem
+Tangent theorem
+Chord theorem
+Arc addition postulate
+Inscribed quadrilateral theorem
+Two tangents theorem
+Alternate segment theorem
+Butterfly theorem
+Japanese theorem
+Carnot's theorem
+Routh's theorem
+Van Aubel's theorem
+Erdős–Mordell inequality
+Isoperimetric inequality
+Isoperimetric problem
+Kissing number
+Packing
+Sphere packing
+Circle packing
+Covering
+Tiling problem
+Four color theorem
+Jordan curve theorem
+Ham sandwich theorem
+Banach–Tarski paradox
+Golden mean
+Silver ratio
+Plastic number
+Root rectangle
+Dynamic symmetry
+Sacred geometry

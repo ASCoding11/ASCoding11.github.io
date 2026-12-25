@@ -1207,7 +1207,6 @@ Sarrusophone
 Ophicleide
 Saxhorn
 Mellophone
-Wagner tuba
 Alto horn
 Tenor horn
 Piccolo trumpet
@@ -1674,9 +1673,6 @@ Remote detonator
 Big red button box
 Launch console
 Missile control panel
-
-[drop]
-# (no data answers: every answer was written by hand)
 
 [show]
 # Capitals and the American name where the list's first spelling is another one.

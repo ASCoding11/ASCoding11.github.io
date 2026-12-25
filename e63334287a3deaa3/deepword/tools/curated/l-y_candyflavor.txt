@@ -44,3 +44,780 @@ lychee
 buttered popcorn
 pickle
 black cherry
+
+[add]
+Sour apple
+Sour grape
+Sour lemon
+Sour lime
+Sour orange
+Sour strawberry
+Sour raspberry
+Sour blue raspberry
+Sour peach
+Sour pineapple
+Sour mango
+Sour green apple
+Sour pink lemonade
+Sour cola
+Sour berry
+Sour cranberry
+Sour grapefruit
+Sour blackberry
+Sour tangerine
+Sour kiwi
+Sour fruit punch
+Wild cherry
+Red cherry
+Maraschino cherry
+Cherry cola
+Cherry lime|cherry limeade
+Cherry lemonade
+Cherry vanilla
+Cherry chocolate
+Cherry blossom|sakura
+Bing cherry
+Morello cherry
+Sweet cherry
+Wild berry
+Very berry
+Berry blue
+Berry blast
+Berry punch
+Triple berry
+Forest fruits|forest berry
+Red berry
+Red raspberry
+Black raspberry
+Blue raspberry lemonade
+White grape
+Concord grape
+Purple grape
+Green grape
+Grape soda
+Orange soda
+Grape juice
+Apple juice
+Orange juice
+Cranberry juice
+Fruit juice
+Red apple
+Candy apple
+Toffee apple
+Apple cinnamon
+Apple pear
+Granny smith apple
+Fuji apple
+Honeycrisp apple
+Apple cider
+Hot cider
+Strawberry kiwi
+Strawberry lemonade
+Strawberry watermelon
+Strawberry daiquiri
+Strawberry margarita
+Strawberry shortcake
+Strawberry milkshake
+Strawberry cheesecake
+Strawberry vanilla
+Chocolate strawberry|chocolate covered strawberry
+Wild strawberry
+Strawberry mango
+Strawberry lime
+Strawberry pineapple
+Strawberry jam
+Strawberry yogurt
+Raspberry lemonade
+Raspberry lime
+Raspberry chocolate
+Raspberry vanilla
+Watermelon lime
+Watermelon lemonade
+Watermelon kiwi
+Watermelon strawberry
+Watermelon mint
+Honeydew|honeydew melon
+Cantaloupe
+Melon cream
+Muskmelon
+Lemon lime soda
+Lemon mint
+Lemon ginger
+Lemon honey|honey lemon
+Lemon meringue
+Lemon tart
+Lemon cake
+Lemon sherbet
+Lemon sorbet
+Lemon zest
+Meyer lemon
+Lime margarita
+Margarita
+Mojito
+Daiquiri
+Pina colada mocktail
+Sangria
+Shirley Temple
+Arnold Palmer
+Sweet tea
+Iced tea
+Peach tea
+Lemon tea
+Black tea
+Milk tea
+Bubble tea|boba
+Thai tea
+Chai|chai tea
+Matcha
+Jasmine
+Jasmine tea
+Oolong
+Earl grey
+Chamomile
+Mint tea
+Peppermint patty
+Mint chocolate|chocolate mint
+Mint chocolate chip
+Mint julep
+Mint
+Spearmint leaf
+Wintergreen mint
+Cool mint
+Ice mint|icy mint
+Menthol
+Eucalyptus
+Eucalyptus menthol
+Cherry menthol
+Honey lemon menthol
+Licorice|liquorice
+Black licorice
+Red licorice
+Strawberry licorice
+Salty licorice|salmiak
+Fennel
+Clove
+Cardamom
+Nutmeg
+Allspice
+Star anise
+Cinnamon roll
+Cinnamon sugar
+Cinnamon apple
+Fireball|hot cinnamon
+Red hot
+Atomic fireball
+Cayenne
+Chili|chilli
+Chili lime
+Chili mango
+Spicy mango
+Spicy watermelon
+Spicy pineapple
+Spicy tamarind
+Tamarind chili
+Chili powder
+Habanero
+Ghost pepper
+Sriracha
+Wasabi
+Chile limon|chili lemon
+Pickle juice
+Dill pickle
+Sour pickle
+Olive
+Tomato
+Carrot
+Sweet potato
+Pumpkin
+Pumpkin pie
+Sweet corn
+Pea
+Red bean|azuki
+Black sesame
+Sesame
+Peanut
+Peanut butter
+Peanut butter and jelly|pb and j
+Peanut butter cup
+Almond
+Hazelnut
+Pistachio
+Walnut
+Pecan
+Pecan pie
+Macadamia
+Cashew
+Chestnut
+Praline
+Marzipan
+Nougat
+Caramel macchiato
+Salted caramel
+Burnt sugar
+Brown sugar
+Molasses
+Maple syrup
+Maple bacon
+Honey ginger
+Honeycomb
+Butter
+Buttercream
+Butter rum
+Rum
+Rum raisin
+Cream
+Sweet cream
+Cream cheese
+Vanilla cream
+Vanilla bean
+French vanilla
+Vanilla latte
+Vanilla custard
+Custard
+Creme brulee
+Flan
+Tres leches
+Dulce de leche
+Cajeta
+Condensed milk
+Milk chocolate
+Dark chocolate
+White chocolate
+Chocolate fudge
+Fudge
+Fudge brownie
+Brownie
+Chocolate chip cookie
+Cookie dough
+Sugar cookie
+Snickerdoodle
+Shortbread
+Graham cracker
+Animal cracker
+Frosted animal cracker
+Cake batter
+Funfetti
+Red velvet
+Carrot cake
+Angel food cake
+Pound cake
+Wedding cake
+Cupcake
+Donut|doughnut
+Glazed donut
+Jelly donut
+Churro
+Cinnamon toast
+French toast
+Pancake
+Waffle
+Waffle cone
+Ice cream cone
+Sundae
+Hot fudge sundae
+Rocky road
+Neapolitan
+Mint chip
+Bubblegum ice cream
+Sherbet|sherbert|rainbow sherbet
+Orange sherbet
+Lime sherbet
+Raspberry sherbet
+Sorbet
+Gelato
+Frozen yogurt
+Popsicle
+Push pop
+Creamsicle|orange creamsicle
+Dreamsicle
+Fudgesicle
+Snow cone
+Shaved ice
+Slushie|slush
+Icee
+Bomb pop
+Rocket pop
+Cotton candy grape
+Bubble gum blue
+Blue bubblegum
+Pink bubblegum
+Grape bubblegum
+Watermelon bubblegum
+Strawberry bubblegum
+Original bubblegum
+Tutti frutti bubblegum
+Fruit cocktail
+Fruit salad
+Fruit medley
+Mixed fruit
+Tropical punch
+Hawaiian punch
+Island punch
+Tropical fruit
+Tropical mango
+Mango pineapple
+Mango peach
+Mango passion fruit
+Mango lime
+Mango lassi
+Pineapple coconut
+Pineapple orange
+Pineapple lime
+Pineapple mango
+Coconut lime
+Coconut cream
+Coconut milk
+Toasted coconut
+Passion fruit mango
+Passionfruit lime
+Guava pineapple
+Papaya mango
+Lychee rose
+Lychee peach
+Peach mango
+Peach rings
+White peach
+Peaches and cream
+Apricot peach
+Nectarine peach
+Plum wine|umeshu
+Ume|japanese plum
+Sour plum
+Salted plum|li hing mui
+Li hing mango
+Hawthorn|haw flakes
+Jujube
+Red date
+Longan
+Rambutan
+Mangosteen
+Durian
+Soursop|guanabana
+Custard apple
+Sugar apple
+Sapote
+Mamey
+Jabuticaba
+Acerola
+Cupuacu
+Feijoa
+Loquat
+Yuzu citrus
+Sudachi
+Kabosu
+Mandarin|mandarin orange
+Clementine
+Satsuma
+Pomelo
+Bergamot
+Key lime pie
+Lime soda
+Ginger ale
+Ginger beer
+Root beer float
+Cola float
+Cream soda float
+Birch beer
+Sarsaparilla
+Orange crush
+Mountain Dew
+Coca-Cola|coke
+Pepsi
+Fanta
+7 Up|7up
+Big Red
+Cherry Coke
+Vanilla Coke
+Fruit soda
+Ramune
+Melon soda
+Lemon soda
+Lemonade iced tea
+Energy drink
+Sports drink|gatorade
+Kool-Aid
+Tang
+Sunny D
+Hi-C
+Capri Sun
+Lemon-lime gatorade
+Superman ice cream
+Bubblegum pink
+Sour mystery
+Electric blue
+Blue lagoon
+Blue hawaiian
+Blue curacao
+Blue razz|blue razz
+Razzle dazzle
+Razzberry
+Pink grapefruit
+Ruby red grapefruit
+Pink guava
+Pink lemon
+Rose lemonade
+Lavender lemonade
+Lavender honey
+Rose water
+Orange blossom
+Elderflower lemon
+Violet candy|parma violet
+Hibiscus tea
+Butterfly pea
+Pandan
+Ube halaya
+Mango sticky rice
+Rice pudding
+Horchata
+Atole
+Champurrado
+Mexican chocolate
+Coffee caramel
+Mocha
+Cappuccino
+Latte
+Coffee milk
+Tiramisu
+Cola bottle
+Fizzy cola
+Sherbet lemon
+Lemon sherbet fizz
+Rhubarb and custard
+Cola cube
+Aniseed
+Aniseed ball
+Butterscotch cream
+Cinder toffee
+Treacle
+Treacle toffee
+Golden syrup
+Barley sugar
+Barley water
+Blackcurrant and liquorice|blackjack
+Fruit salad chew
+Cough drop
+Cherry cough drop
+Herbal
+Honey herb
+Lemongrass
+Lemon balm
+Licorice root
+Ginseng
+Kettle corn
+Caramel corn
+Pretzel
+Salted pretzel
+Sea salt
+Salt water taffy
+Sardine
+Sausage
+Lawn clippings
+Moldy cheese
+Sweaty socks|stinky socks
+Dirty dishwater
+Skunk spray
+Spoiled milk
+Baby wipes
+Canned dog food|dog food
+Black pepper
+Pencil shavings
+Buttered toast
+Sweet and sour
+Pink grapefruit sour
+Warhead|warheads
+Sweet tart|sweetarts
+Tangy
+Tart cherry
+Sour cherry blasters
+Fruit burst
+Fruity
+Sour lime green
+Original fruit
+Lemon berry
+Cherry berry
+Grape berry
+Orange berry
+Kiwi lime
+Kiwi berry
+Kiwi melon
+Banana berry
+Banana cream
+Banana pudding
+Banana bread
+Bananas foster
+Plantain
+Grapefruit lime
+Cucumber lime
+Cucumber mint
+Cucumber melon
+Cool cucumber
+Watermelon cucumber
+Aloe vera|aloe
+Kombucha
+Yakult|yogurt drink
+Lassi
+Kefir
+Buttermilk
+Malt|malted milk
+Chocolate malt
+Vanilla malt
+Ovaltine
+Milo
+Cocoa
+Hot cocoa
+Mocha latte
+Irish cream
+Amaretto
+Eggnog latte
+Hot buttered rum
+Mulled wine
+Mulled cider
+Spiced apple
+Spiced pear
+Spiced orange
+Cranberry orange
+Cranberry apple
+Cranberry grape
+Pomegranate blueberry
+Blueberry muffin
+Blueberry cheesecake
+Blueberry lemonade
+Blueberry pomegranate
+Wild blueberry
+Blueberry acai
+Acai berry
+Goji
+Cloudberry
+Bilberry
+Saskatoon berry
+Salmonberry
+Dewberry
+Loganberry
+Tayberry
+Wineberry
+Chokeberry|aronia
+Sea buckthorn
+Barberry
+Red currant
+White currant
+Juniper
+Rose hip
+Hawthorn berry
+Schisandra
+Sloe
+Damson
+Greengage
+Mirabelle
+Medlar
+Pawpaw
+Prickly pear|cactus pear
+Cactus
+Dragonfruit lychee
+Kiwano|horned melon
+Tamarillo
+Physalis
+Miracle berry
+Sugar cane
+Sugarcane juice
+Vanilla chai
+Pumpkin latte
+Gingersnap
+Molasses cookie
+Oatmeal cookie
+Oatmeal raisin
+Fig newton
+Apple crumble
+Peach cobbler
+Cherry pie
+Pecan praline
+Boston cream pie
+Banoffee
+Sticky toffee pudding
+Christmas pudding
+Mince pie
+Fruitcake
+Panettone
+Hot cross bun
+Birthday cake ice cream
+Confetti cake
+Vanilla frosting
+Chocolate frosting
+Whipped cream
+Marshmallow fluff
+Toasted marshmallow
+Very cherry
+Tutti-fruitti
+Sizzling cinnamon
+Juicy pear
+Crushed pineapple
+Top banana
+Chocolate pudding
+Lemon lime gelato
+Pomegranate cherry
+Sunkist orange
+Sunkist lemon
+A&W root beer
+A&W cream soda
+Snapple
+Plum delicious
+Cinnamon apple pie
+Apple crisp
+Blackberry lime
+Blackberry jam
+Grape jelly
+Grape bubble gum
+Orange mango
+Orange pineapple
+Orange vanilla
+Orange chocolate|chocolate orange
+Peach lemonade
+Peach iced tea
+Mango lemonade
+Mango tango
+Mango chamoy
+Pineapple chamoy
+Watermelon chamoy
+Mango tajin|tajin
+Lime chili
+Pickle chamoy
+Cucumber chili
+Tamarind candy
+Pulparindo
+Lucas chili
+Chile mango lollipop
+Hot chili mango
+Cherry sour
+Cherry hot
+Cinnamon fire
+Fire and ice
+Blue ice
+Arctic ice
+Frost
+Sour blue
+Sour green
+Sour red
+Berry lemonade
+Mixed berry lemonade
+Blackberry lemonade
+Lime lemonade
+Mint lemonade
+Ginger lemonade
+Honey lavender
+Vanilla lavender
+Strawberry rose
+Raspberry rose
+Rose petal
+Violet petal
+Peach blossom
+Apple blossom
+Honeysuckle
+Dandelion and burdock
+Cola lime
+Lemon cola
+Cherry vanilla cola
+Root beer barrel
+Butterscotch disc
+Butter toffee
+English toffee
+Caramel cream
+Vanilla caramel
+Chocolate caramel
+Caramel sea salt
+Salted caramel apple
+Caramel latte
+Coffee toffee
+Café au lait
+Espresso bean
+Irish coffee
+Chocolate hazelnut
+Nutella
+Peanut brittle
+Almond toffee
+Marzipan cherry
+Coconut almond
+Coconut pineapple
+Coconut mango
+Coconut water
+Lime coconut
+Tropical twist
+Tropical storm
+Paradise punch
+Jungle juice
+Wild watermelon
+Wild apple
+Wild grape
+Wild raspberry
+Wild lime
+Wild orange
+Fruit loops|froot loops
+Cereal milk
+Lucky Charms
+Cinnamon Toast Crunch
+Honey nut
+Honey graham
+Graham
+Pop-Tart|pop tarts
+Jelly roll
+Cherry cheesecake
+Raspberry cheesecake
+Mango cheesecake
+Pumpkin cheesecake
+Blueberry scone
+Lemon poppy seed
+Lemon blueberry
+Orange cranberry
+Cranberry lime
+Pomegranate lime
+Pomegranate raspberry
+Grape lime
+Grape cherry
+Grape raspberry
+Black grape
+Red grape
+Muscat|muscat grape
+Kyoho grape
+Shine muscat
+Yubari melon
+Amaou strawberry
+Hokkaido milk
+Calpis
+Lactic acid|lactic
+Yogurt strawberry
+Yogurt peach
+Pineapple yogurt
+Banana milk
+Strawberry milk
+Chocolate milk flavor
+Coffee milk candy
+Milk candy|white rabbit
+Hi-Chew
+Milk caramel
+Red ginseng
+Ginger candy
+Honey citron|yuja
+Citron
+Lemon citrus
+Citrus|citrus mix
+Citrus punch
+Orange lemon
+Lemon orange
+Five flavor
+Lemon raspberry
+Strawberry lemon
+Apple lemon
+Apple raspberry
+Apple strawberry
+Apple mango
+Apple grape
+Apple peach
+Apple kiwi
+Apple berry
+Peach apricot
+Peach raspberry
+Peach pear
+Peach passion fruit
+Peach pineapple
+Peach strawberry
+Pear apple
+Pear lime
+Pear ginger

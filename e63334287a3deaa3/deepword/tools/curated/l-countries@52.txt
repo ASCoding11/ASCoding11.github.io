@@ -43,10 +43,6 @@ zambia
 namibia
 north macedonia
 
-[lure]
-
-[deep]
-
 [gem]
 # The five -ia countries a class does not reach: the Sahara's Atlantic end, the river country inside Senegal, the
 # republic founded by freed American slaves, a Caribbean island and 600 islands in the Pacific.
@@ -56,10 +52,9 @@ liberia
 saint lucia
 micronesia
 
-[add]
-
 [drop]
 # Let through only by a misspelling that happens to end in -ia: "jamacia", "lybia", "eritria".
 jamaica
 libya
 eritrea
+south korea

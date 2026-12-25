@@ -444,6 +444,577 @@ Lomi lomi salmon|lomi salmon
 Causa|causa limena
 Spanish tortilla|tortilla espanola|tortilla de patatas|spanish omelette
 Smorrebrod|open sandwich|open faced sandwich
+Popsicle
+Ice pop
+Frozen grapes
+Frozen mango
+Frozen peas snack
+Frozen Milky Way
+Frozen Reese's cups
+Frozen Kit Kat
+Frozen Mars bar
+Frozen cheesecake
+Frozen pie
+Ice cream cake
+Baked Alaska
+Rocky road ice cream
+Cookies and cream ice cream
+Cookie dough ice cream
+Pistachio ice cream
+Rum and raisin
+Raspberry ripple
+Cornetto
+Feast ice cream
+Fab lolly
+Twister lolly
+Funny Feet
+Solero
+Zoom lolly
+Screwball
+Drumstick ice cream
+Good Humor bar
+Strawberry shortcake bar
+Choco ice
+Eskimo pie
+Mochi
+Bingsu
+Kakigori
+Shaved ice
+Falooda
+Gola
+Granizado
+Frozen Coke
+Frappuccino
+Cold brew
+Affogato
+Dalgona coffee
+Iced chai
+Bubble tea
+Cherry limeade
+Orange juice
+Apple juice
+Watermelon juice
+Sugarcane juice
+Coconut milk drink
+Coffee milk
+Milo cold|iced milo
+Iced Ovaltine
+Ice cream soda
+Egg cream
+Ginger beer
+Cream soda
+Tonic water
+Cucumber water
+Infused water
+Electrolyte drink
+Sports drink
+Gatorade
+Vitamin water
+Iced tea lemonade
+Muesli with cold milk
+Granola and yogurt
+Fruit salad
+Melon
+Galia melon
+Grapes from the fridge
+Cold apples
+Blueberries
+Raspberries
+Redcurrants
+Gooseberries
+Figs
+Persimmon
+Star fruit
+Mangosteen
+Guava
+Jackfruit
+Durian
+Custard apple
+Pomelo
+Rice pudding
+Snack Pack pudding
+Jell-O
+Fruit jelly
+Lemon meringue pie
+Strawberry pie
+Icebox pie
+Mississippi mud pie
+Chocolate mousse cake
+Ice cream roll
+Swiss roll
+Cream puffs
+Profiteroles
+Eclairs from the fridge
+Napoleon cake
+Trifle bowl
+Eton mess
+Pavlova
+Cheesecake bites
+Japanese cheesecake
+Basque cheesecake
+Lemon cheesecake
+Chocolate cheesecake
+Cold brownies
+Millionaire's shortbread
+Peanut butter bars
+Rice Krispie treats
+No-bake cookies
+Energy balls
+Protein balls
+Cookie dough bites
+Peppermint bark
+Cold fried rice
+Soba noodles
+Zaru soba
+Naengmyeon
+Japchae
+Rice paper rolls
+Summer rolls
+Temaki
+Inari sushi
+Poke bowl
+Cold soba salad
+Glass noodle salad
+Thai beef salad
+Larb
+Gado-gado
+Rojak
+Kachumber
+Raita
+Cucumber raita
+Mint chutney
+Mango chutney
+Salsa
+Mango salsa
+Corn salsa
+Bean dip
+Spinach dip
+French onion dip
+Queso fresco
+Fresh mozzarella
+Feta
+Cream cheese
+Cheese sticks
+String cheese
+Cold cuts
+Deli meat
+Turkey slices
+Pastrami
+Corned beef
+Chorizo
+Pâté en croûte
+Pork pie slices
+Scotch egg
+Sausage roll
+Picnic eggs
+Hard-boiled eggs
+Egg salad
+Egg mayo sandwich
+Tuna salad
+Tuna mayo sandwich
+Chicken mayo sandwich
+Chicken Caesar wrap
+Cheese sandwich
+Egg and cress sandwich
+Peanut butter and jelly sandwich|pb and j
+Muffuletta
+Banh mi
+Pan bagnat
+Tea sandwiches
+Finger sandwiches
+Lettuce wraps
+Cold chicken
+Cold roast chicken
+Cold chicken wings
+Cold roast pork
+Cold roast lamb
+Cold ham
+Glazed ham
+Cold turkey sandwich
+Christmas leftovers
+Boxing Day cold cuts
+Cold meatballs
+Cold steak
+Steak salad
+Cold salmon
+Poached salmon
+Salmon salad
+Smoked trout
+Smoked mackerel
+Crab cocktail
+Oysters on ice
+Clams on the half shell
+Mussels in vinaigrette
+Octopus salad
+Calamari salad
+Ceviche tostada
+Escabeche
+Kipper pâté
+Taramasalata dip
+Salmon tartare
+Tuna sashimi
+Yellowtail sashimi
+Hamachi crudo
+Crudo
+Gravad lax
+Cold soup
+Chilled cucumber soup
+Chilled pea soup
+Chilled avocado soup
+Watermelon gazpacho
+Naengguk
+Kongguksu
+Cold tofu salad
+Edamame
+Seaweed snack
+Sauerkraut
+Giardiniera
+Bread and butter pickles
+Gherkins
+Capers
+Marinated olives
+Marinated artichokes
+Roasted red peppers
+Sun-dried tomatoes
+Antipasti platter
+Bruschetta topping
+Spinach salad
+Kale salad
+Arugula salad
+Orzo salad
+Lentil salad
+Black bean salad
+Corn salad
+Egg noodle salad
+Pasta primavera salad
+Tortellini salad
+Chicken pasta salad
+Tuna pasta salad
+Carrot salad
+Coleslaw with apple
+Asian slaw
+Fruit slaw
+Jello salad
+Snickers salad
+Cookie salad
+Frog eye salad
+Cottage cheese with fruit
+Yogurt with honey
+Frozen yogurt pops
+Pitaya bowl
+Overnight chia
+Rice pudding cups
+Chia jam
+Fruit leather
+Cold new potatoes
+Cold roast potatoes
+Cold asparagus
+Stuffed peppers
+Stuffed eggs
+Hummus wrap
+Falafel wrap
+Pita and dip
+Muhammara
+Tzatziki dip
+Skordalia
+Melitzanosalata
+Ezme
+Shirazi salad
+Mast-o-khiar
+Borani
+Raita salad
+Dahi
+Dahi puri
+Sev puri
+Bhel puri
+Papdi chaat
+Aloo chaat
+Shrikhand cup
+Mishti doi
+Basundi
+Rabri
+Faluda kulfi
+Kulfi stick
+Sticky rice with mango|mango sticky rice
+Mango float
+Maja blanca
+Taho
+Ube halaya
+Sago't gulaman
+Gulaman
+Coconut jelly
+Lychee jelly
+Aiyu jelly
+Tofu pudding
+Douhua
+Egg pudding
+Purin
+Warabi mochi
+Kuzumochi
+Daifuku
+Matcha ice cream
+Black sesame ice cream
+Red bean ice cream
+Taro ice cream
+Ube ice cream
+Melona bar
+Bungeoppang ice cream
+Patbingsu bowl
+Frozen fruit bars
+Fruit popsicle
+Yogurt popsicle
+Pudding pops
+Jelly pops
+Freeze pops
+Otter Pops
+Fla-Vor-Ice
+Choc ice bar
+Its-It
+Fat boy ice cream sandwich
+Snow ice cream
+Sno-ball
+Lemon ice
+Rainbow ice
+Granita al limone
+Gelato cone
+Stracciatella
+Fior di latte
+Spumoni ice cream
+Tortoni
+Zuccotto
+Cassata gelato
+Frozen custard cone
+Concrete
+Blizzard
+McFlurry
+Sundae
+Banana boat
+Brownie sundae
+Ice cream float soda
+Milkshake float
+Frozen lemonade slush
+Frozen strawberry lemonade
+Salted lassi
+Kvass
+Thai iced coffee
+Teh tarik iced
+Hong Kong milk tea
+Yuanyang
+Lemon tea
+Iced lemon tea
+Snapple
+Arizona iced tea
+Squash drink
+Orange squash
+Vimto
+Tango
+7 Up
+Inca Kola
+Guarana Antarctica
+Jarritos
+Ramune
+Calpis
+Banana milkshake
+Oreo milkshake
+Peanut butter milkshake
+Vanilla shake
+Berry smoothie
+Mango smoothie
+Strawberry banana smoothie
+Protein smoothie
+Frozen coffee
+Mousse au chocolat
+Mango mousse
+Raspberry mousse
+Chocolate mousse cups
+Egg custard
+Flan
+Crema catalana
+Cornflake cake
+Chocolate crispy cakes
+Penguin bar
+Mars bar
+Milky Way
+Bounty
+Crunchie
+Aero
+Dairy Milk
+York Peppermint Pattie
+Andes mints
+Reese's Peanut Butter Cups
+3 Musketeers
+Gummy bears frozen|frozen gummy bears
+Frozen sour candy
+Frozen marshmallows
+Frozen whipped topping|cool whip
+Whipped cream topping
+Opera cake
+Fraisier
+Icebox cookies
+Oreo cheesecake
+Key lime bars
+Raspberry bars
+Fruit pizza
+Cream cheese brownies
+Cheesecake brownies
+Puppy chow
+Snap peas
+Jicama
+Melon balls
+Frozen bananas dipped in chocolate
+Peaches and cream
+Berries and cream
+Apple slices with peanut butter
+Ants on a log
+Frozen Go-Gurt
+Cold brew tea
+Barley water
+Rose water drink
+Lemon water
+Mint lemonade
+Limonana
+Sherbet drink
+Tamarind drink
+Hibiscus tea|agua de jamaica
+Agua de horchata
+Tejuino
+Licuado
+Batido
+Morir soñando
+Chicha morada
+Mazamorra morada
+Flan de leche
+Natilla
+Majarete
+Tembleque
+Arequipe
+Dulce de leche
+Cajeta
+Cocada
+Quesillo
+Brigadeiro
+Pudim
+Mousse de maracujá
+Açaí na tigela
+Paleta de fresa
+Nieve de garrafa
+Cold frittata
+Cold cherry pie
+Cold banana bread
+Chilled grapes
+Chilled watermelon
+Chilled pineapple
+Chilled mango slices
+Chilled peaches
+Chilled cherries
+Chilled plums
+Chilled lychees
+Chilled oranges
+Chilled kiwi
+Chilled berries
+Chilled cucumber
+Chilled tomatoes
+Chilled melon soup
+Chilled cantaloupe
+Frozen raspberries
+Frozen cherries
+Frozen pineapple
+Frozen kiwi
+Frozen watermelon
+Frozen strawberries
+Frozen peaches
+Frozen yogurt drops
+Frozen cookie dough
+Frozen Twix
+Frozen Butterfingers
+Frozen Milk Duds
+Frozen Junior Mints
+Frozen Peppermint Patties
+Frozen Andes mints
+Frozen Girl Scout cookies
+Frozen Tagalongs
+Frozen Samoas
+Frozen chocolate chips
+Frozen M&M's
+Frozen Skittles
+Frozen Starburst
+Frozen Sour Patch Kids
+Frozen Jelly Babies
+Frozen Maltesers
+Frozen Crunchie
+Frozen Twinkies
+Frozen Ding Dongs
+Frozen Ho Hos
+Frozen Swiss Rolls
+Frozen Zebra Cakes
+Frozen Oatmeal Creme Pies
+Frozen Uncrustables
+Frozen Go-Gurt tubes
+Frozen pudding cups
+Frozen whipped cream
+Frozen key lime pie
+Frozen lemon pie
+Frozen banana bites
+Frozen yogurt-covered blueberries
+Frozen custard cups
+Ice cream bonbons
+Bon bons
+Ice cream sliders
+Ice cream nachos
+Frozen s'mores
+Fudgsicle bar
+Banana popsicle
+Watermelon popsicle
+Strawberry popsicle
+Orange popsicle
+Grape popsicle
+Cherry popsicle
+Lime popsicle
+Mango chili popsicle
+Coconut popsicle
+Rice pudding popsicle
+Horchata popsicle
+Chocolate pudding popsicle
+Cheesecake popsicle
+Lemonade popsicle
+Iced tea popsicle
+Coffee popsicle
+Ice cream mooncake
+Snow skin mooncake
+Chilled mooncake
+Chilled cucumber kimchi
+Chilled spinach salad
+Chilled eggplant salad
+Chilled bean sprouts
+Chilled jellyfish
+Chilled abalone
+Chilled prawns
+Chilled crab claws
+Chilled lobster tail
+Chilled mussels
+Chilled clams
+Chilled shrimp
+Chilled sashimi platter
+Chilled chicken
+Drunken chicken
+White cut chicken
+Hainanese chicken
+Saliva chicken
+Cold sesame chicken
+Lox
+Nova lox
+Whitefish salad
+Chopped liver
+Herring in cream sauce
+Pickled fish
+Gefilte fish
+Cold brisket
+Cold meatloaf sandwich
+Cold roast beef sandwich
+Cold chicken sandwich
+Cold ham sandwich
+Cold cut sub
+Cold cucumber kimchi
 
 [drop]
 

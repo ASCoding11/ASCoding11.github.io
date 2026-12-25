@@ -77,6 +77,31 @@ Every pattern is drawn on a canvas by the `P` painters (damask and striped wallp
 tatami, shoji and fusuma, rugs, portraits, landscapes and modern paintings, and so on), from a fixed seed so all
 players get the same map. Every room must keep a ceiling.
 
+**Loading and speed (December 2026):** the menu is up before any map is. What must not break:
+
+- **Maps are built a step at a time.** The `build…` functions and `Builder.finish` are generators, and each `yield` is a
+  place to stop. `prepare(i)` starts a map, `work(ms)` (from `step`) carries on with it, `whenReady(i, fn)` calls back
+  when it is built and `loadMap(i)` puts it up now, finishing whatever is left at once. Every `r()` call, box and object
+  comes in the same order as before; keep it that way (no `yield` may decide anything). A practice button pressed early
+  says "Getting the map ready…" and starts when it is. `warm` draws a new map's meshes into a tiny off-screen picture, a few at a time,
+  before it is shown. The menu's bodies are then made one a picture (`startAttract`).
+- **Shadows** (see SHADOWS in the code): a map's shadows are drawn once and kept in their own picture; each shadow
+  redraw only puts back the places where bodies were (`mend`) and draws the bodies and their gear again. Set
+  `still.ok = false` if anything changes in the map's shadows or the sun. It leans on how three.js r128 draws shadows.
+  A browser without WebGL 2 draws everything every time, as before.
+- **Lamps out of reach are skipped** by a one-line change to three.js's light shader at load. They added nothing to the
+  pixel, so what hiders and seekers see is the same; check the change if three.js is ever updated.
+- **Time:** `frame` counts up to 0.15 s a picture and `step` works through it in steps of at most 0.05 s (`tick`), so
+  the game keeps its speed down to about 7 pictures a second (it used to slow down under 20). Positions are still sent
+  at most once a picture.
+- **A paused practice game stops drawing** after a few pictures (half a second, and once effects are over). `fresh()`
+  asks for more; call it after changing anything that can be seen while paused. `autores.js` is held then, and while a
+  map is being built, so that neither makes it lower the resolution.
+- Shader error checks are on only on localhost.
+
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused in practice `now()` stands still, so the clock on screen does too.
+
 **What you see is not the boxes** (December 2026): `shapes.js` (`window.CFShapes(THREE)`, whose top comment lists
 everything in it) makes the furniture, mouldings and one-off pieces that are drawn, while the plain boxes stay
 exactly as they were for collisions, bot paths, line of sight, the eyedropper and the bots' paint. So a piece of
@@ -89,7 +114,7 @@ places and fairness between players on different settings depend on them), and c
 and `spots` before and after. There are two levels: full, and a lighter one with fewer rings and flat fronts for
 Fast; a computer whose resolution `autores.js` had to drop below 55% gets the lighter shapes from its next map on
 (`chroma-light` in localStorage, cleared by choosing Pretty). Shadows are drawn again every other frame
-(`shadowTick`). The seeker's goggles, belt of paint tins and blaster are one shared set per body shape (`gearOf`),
+(`shadowTick`; only the bodies, see Loading and speed below). The seeker's goggles, belt of paint tins and blaster are one shared set per body shape (`gearOf`),
 and `Avatar.gun` stays the point shots leave from. To add a map, write a `build…` function and add it to `MAPS`,
 then check it the way the existing ones were checked: every spawn, the seeker start and every bot `spot` free and
 reachable from the seeker start, a ceiling and a floor everywhere, no ray escaping the shell, and no solid furniture
@@ -116,7 +141,9 @@ and invite links are unchanged. Nothing is stored online between rounds; your na
 settings are saved in the browser under `chroma-…`. Parties can launch it (its row in `GAMES` in `party.js`). On
 touch screens the page adds `touch` to `body`, and the `body.touch` rules at the end of the stylesheet place the
 HUD, the lobby card and the paint studio for phones held upright or sideways (keep them clear of the stick and
-buttons when adding HUD pieces). The lobby card and the paint studio scroll an inner box (`.lb-body`, `.st-body`)
+buttons when adding HUD pieces). On phones the studio shows its tools above the colour square: a swipe on the square
+picks a colour and can't scroll, so anything below it is hard to reach. The Controls lists are swapped for the touch
+buttons. The lobby card and the paint studio scroll an inner box (`.lb-body`, `.st-body`)
 instead of the card itself, because Chrome can leave a blank patch in the 3D view under a scrolling box with a solid
 background. Effects (`splat`, `pellet`, `confetti`, `puff`, all under `fxRoot`) are drawn only on each player's own
 computer and are hidden from the practice bot's eyes (`perceive` hides `fxRoot`), so they can be restyled without
@@ -129,6 +156,19 @@ they change (`hudPop`), the clock turns pink and beats in the last ten seconds o
 card rises into place; all of these are skipped when the device asks for reduced motion. Lighting, shadows, map
 colours and patterns, the paint palette and how paint is sampled were deliberately left alone, because in this game
 any change to how a surface is lit changes how well a paint job matches it.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, RT tags (held, it
+keeps firing), A jumps or lets go of a wall, B crouches, X lies, LB flattens, RB sticks to a wall, d-pad left and right
+turn the body (or change who you watch), up squeaks, down moves into the lobby card (`padX.card`; B leaves it), View is
+Ready and Y opens the paint studio. In the studio the left stick moves a dot (`#padDot`, `DOT`) over the whole screen,
+slower over your body, and RT or A presses what is under it: your body to paint, or anything in the panel
+(`dotDown`, `dotDrag`, `dotUp`). LT takes the colour under the dot, the right stick goes round your body, LB and RB set
+the brush size, d-pad up and down zoom, X undoes, Y or B closes.
+
+**Every stroke must end in `endStroke`**: while `G.stroking` is on, paint is not sent to the others. It also runs when a
+second finger lands (to zoom) and when the studio shuts with a finger still down, and `closeStudio` clears `SC.ptrs`; a
+finger left in there made every later touch count as a pinch, so the brush was dead until the page was loaded again.
+The thumb that holds Tag can slide to aim (`lookBy`).
 
 **Turkey Week** (`../events.js`, November 15 to 26, 2026): seekers wear a pilgrim hat as part of their gear; hiders
 never do, because a hat would give them away: one shared hat geometry and material from `events.js` (`tkHat`), one
@@ -161,3 +201,6 @@ geometry per item, one shared material); a tool takes the place of the blaster's
 the page's own blaster stays) and a hat replaces the Turkey Week hat, so dressing up adds one draw call at most. It
 has Spanish: its words are in `chromaflage/es.js` (lang.js; map names and the signs inside the maps stay in
 English), with a Language switch in Settings and the pause menu.
+
+**Choice buttons on a touch screen (December 2026):** bots, hide time, rounds and the other rows are 38 px high (`pointer:coarse`); a mouse
+keeps 29.

@@ -45,3 +45,446 @@ Chanticleer
 José Carioca
 Panchito Pistoles
 Diablo
+
+[add]
+Huey|Huey Duck
+Della Duck
+Gladstone Gander
+Grandma Duck|Elvira Coot
+Gus Goose
+Gyro Gearloose
+Clara Cluck
+Fenton Crackshell
+Mrs Beakley|Bentina Beakley
+Lena
+Doofus Drake
+Bubba Duck
+Mark Beaks
+Gandra Dee
+Violet Sabrewing
+Goldie O'Gilt|Glittering Goldie
+Dickie Duck
+Gosalyn Mallard
+Honker Muddlefoot
+Drake Mallard
+Negaduck
+Quackerjack
+Nosedive
+Duke L'Orange
+Mallory McMallard
+Canard Thunderbeak
+Tanya Vanderflock
+Count Duckula
+Igor the vulture
+Nanny the hen
+Flit
+Wilbur
+Marahute
+Buzzie
+Flaps
+Ziggy
+Dizzy
+Friend Owl
+Hayabusa
+Vinnie
+Joey
+Jose
+Michael
+Fritz
+Aracuan Bird
+Mademoiselle Upanova|Upanova
+Owl Jolson
+Super Chicken
+Yankee Doodle Pigeon
+Winnie Woodpecker
+Buzz Buzzard
+Knothead
+Splinter
+Sweetie Pie|Sweetie
+Gooney Bird
+Eduardo
+Carla
+Bia
+Roberto
+Eva
+Kipo
+Memphis
+Norma Jean
+Noah the Elder
+Raul
+Rinaldo
+Nestor
+Lombardo
+Lani
+Big Z|Zeke Topanga
+Tank Evans
+Mac
+Bubbles
+Mighty Eagle
+Silver
+Jay Jake and Jim
+Soren
+Gylfie
+Digger
+Twilight
+Kludd
+Nyra
+Ezylryb
+Metal Beak
+Eglantine
+Otulissa
+Allomere
+Grimble
+Valiant
+Bugsy
+Gutsy
+Von Talon
+Lovey
+Junior
+Hunter
+Pigeon Toady
+Reggie
+Jake
+Mack
+Pam
+Dax
+Gwen
+Delroy
+Uncle Dan
+Lord Shen
+Wheezy
+Sweet Pea
+Gray Heron|Grey Heron
+Yu-Bird
+Karoo
+South Bird
+News Coo
+Owlowiscious
+Philomena
+Chickaletta
+O the Owl
+Ming-Ming
+Peso
+Polly Parrot
+Senor Tucan
+Bernice
+Rubber Duckie
+Birdo
+Squawks
+Quawks
+Necky
+Dyna Blade
+Coo
+Tookey
+Birdon
+Flicky
+Jet the Hawk
+Wave the Swallow
+Storm the Albatross
+Bean the Dynamite
+Speedy
+Kaepora Gaebora
+Loftwing
+Helmaroc King
+Cucco
+Teba
+Tulin
+Untitled Goose|The Goose
+Duck Hunt duck
+Beat
+Otus
+Ku
+Ostro
+Albatoss
+Tweeter
+Hoot the Owl
+Pyoro
+Biyomon|Piyomon
+Birdramon
+Garudamon
+Hawkmon
+Aquilamon
+Falcomon
+Penguinmon
+Peckmon
+Fat Chocobo
+Pikipek
+Trumbeak
+Rookidee
+Corvisquire
+Wattrel
+Kilowattrel
+Bombirdier
+Squawkabilly
+Quaxwell
+Quaquaval
+Oricorio
+Hawlucha
+Delibird
+Pidove
+Tranquill
+Unfezant
+Sigilyph
+Archen
+Archeops
+Vullaby
+Mandibuzz
+Swablu
+Altaria
+Fletchinder
+Sirfetch'd|sirfetchd
+Yveltal
+Togetic
+Jacques
+Ketchup
+Pompom
+Admiral
+Pierce
+Queenie
+Pate
+Sprinkle
+Aurora
+Hopper
+Roald
+Flo
+Puck
+Cube
+Iggly
+Wade
+Friga
+Tex
+Scoot
+Derwin
+Freckles
+Maelle
+Mallary
+Miranda
+Quillson
+Weber
+Avery
+Celia
+Keaton
+Sterling
+Twiggy
+Midge
+Anchovy
+Jitters
+Sparro
+Lucha
+Broffina
+Benedict
+Egbert
+Knox
+Witherwings
+Mockingjay
+Jabberjay
+Gwaihir
+Landroval
+Meneldor
+Thorondor
+Roac
+Carc
+Crebain
+Three-eyed raven
+Polynesia
+Dab-Dab
+Too-Too
+Cheapside
+Margalo
+Louis the swan|Louis
+Jonathan Livingston Seagull
+Plop
+Ping
+Petunia
+Borka
+Chicken Licken
+Old Brown
+Sally Henny-Penny
+Mr and Mrs Mallard
+Gruffalo owl|the owl from The Gruffalo
+Warbeak
+Owl of Minerva
+Noah's dove
+Noah's raven
+Dove of peace
+Picasso's dove
+Partridge in a pear tree
+Nekhbet
+Hamsa|Hansa
+Jatayu
+Gandaberunda
+Karura
+Suzaku|Vermilion Bird
+Fenghuang|Chinese phoenix
+Jingwei
+Yatagarasu|three-legged crow
+Sirin
+Alkonost
+Gamayun
+Stratim
+Turul
+Hraesvelgr
+Vedrfolnir
+Gullinkambi
+Fjalar
+Ethon
+Halcyon
+Cinnamon bird
+Pouakai
+Lightning bird|Impundulu
+Minokawa
+Sarimanok
+Adarna|Ibong Adarna
+Anka
+Huma bird
+Anzu|Imdugud
+Ziz
+Harpy
+Old Abe
+Challenger
+Lady Baltimore
+Barry the owl|Barry
+Jackie and Shadow
+Harriet the eagle
+Big Red
+Arthur the hawk
+Ezra
+Incas
+Booming Ben
+Eli Yale
+Einstein the parrot
+Puck the budgie
+Disco the parakeet
+Mary of Exeter
+Kenley Lass
+Pierre the penguin
+Lala the penguin
+Merlina
+Jubilee
+Gripp
+Taima the Hawk
+Larry the Bird|Twitter bird
+Guinness toucan
+Mr Owl|Tootsie Pop owl
+Famous Grouse
+Woodsy Owl
+Puffin
+Pollito Pio
+Pororo
+Tuxedosam
+Badtz-Maru
+Emu
+Ernie the Giant Chicken
+Drinking bird
+Paulie
+Poe
+Rise and Conquer
+Freddie Falcon
+Herky the Hawk
+The Oregon Duck
+War Eagle
+Sebastian the Ibis
+Sammy the Owl
+Cy the Cardinal
+Louie the Cardinal
+Scrappy the Eagle
+Tommy Hawk
+Thrash
+Captain Canary
+Bartley Bluebird
+Kayla the eagle
+Chirpy
+Nevermore
+Bird Person|Birdperson
+Quacker
+Dodo from Ice Age
+Pablo the penguin|Pablo
+Mr Stork
+Piper
+Master Crane
+Zeng
+Mr Ping
+Mayzie LaBird|Mayzie
+Gertrude McFuzz
+Tico
+Rosie the hen
+Farmer Duck
+Duck on a Bike
+Mrs Mallard
+Old Blue
+Richard Henry
+Royal Blue
+Scotch Lass
+President Wilson
+The Mocker
+Kaiser
+Pato Pascual
+Pelican Books pelican
+Gobbler
+Hooter the Owl
+Rowdy the Roadrunner
+Loudy
+Nimrod
+Stinky
+Bitey
+Rockin Robin
+Blackbird
+Bluebird of happiness
+Albatross of the Ancient Mariner
+The Emperor's Nightingale|the nightingale
+The Snow Goose
+The Golden Cockerel
+Pertelote
+The Owl and the Pussycat
+Maltese Falcon
+White Eagle
+Double-headed eagle
+Eagle of Saladin
+American bald eagle
+Little Owl
+Owl Babies
+Mrs Quail
+Pengo
+Club Penguin
+Kiwi the bird
+Haast's eagle
+Dodo bird
+Passenger pigeon
+Great auk
+Moa
+Elephant bird
+Terror bird
+Archaeopteryx
+Carolina parakeet
+Ivory-billed woodpecker
+Huia
+Kakapo
+Kea
+Lyrebird
+Shoebill
+Secretary bird
+Cassowary
+Hoatzin
+Harpy eagle
+Philippine eagle
+Andean condor
+California condor
+Bird of paradise
+Resplendent quetzal
+Hyacinth macaw
+Spix's macaw
+Snowy owl
+Atlantic puffin
+Emperor penguin
+King penguin
+Superb lyrebird
+Laughing kookaburra
+Peregrine falcon
+Common raven
+Wandering albatross
+Bar-tailed godwit
+Arctic tern
+Marabou stork
+Greater flamingo
+Mute swan
+Trumpeter swan

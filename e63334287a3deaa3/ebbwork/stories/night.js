@@ -395,11 +395,12 @@ function ntex(H){if(NTX)return NTX;NTX={
   lid:H.tex(128,function(x,N){x.fillStyle='#8a8884';x.fillRect(0,0,N,N);x.strokeStyle='#4a4a48';x.lineWidth=5;for(var k=-N;k<2*N;k+=16){x.beginPath();x.moveTo(k,0);x.lineTo(k+N,N);x.stroke();x.beginPath();x.moveTo(k,N);x.lineTo(k+N,0);x.stroke()}x.lineWidth=9;x.beginPath();x.arc(N/2,N/2,N/2-8,0,6.283);x.stroke()}),
   ad:H.tex(256,function(x,N){var g=x.createLinearGradient(0,0,0,N);g.addColorStop(0,'#1d3f6e');g.addColorStop(0.55,'#e8834a');g.addColorStop(1,'#2a2030');x.fillStyle=g;x.fillRect(0,0,N,N);
     x.fillStyle='#ffd98a';x.beginPath();x.arc(N*0.5,N*0.56,N*0.17,0,6.283);x.fill();x.fillStyle='#1b1d2a';x.fillRect(0,N*0.62,N,N*0.38);x.fillStyle='rgba(255,210,140,0.5)';for(var k=0;k<7;k++)x.fillRect(N*0.42+k*3-(k*k),N*0.66+k*12,N*0.16+k*6,3);
-    x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText('THE RIVER WALK',N/2,N*0.2);x.font='600 20px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText('OPEN LATE ON FRIDAYS',N/2,N*0.3)})};
+    x.fillStyle='#fff6e6';x.textAlign='center';x.font='700 30px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText(say('THE RIVER WALK'),N/2,N*0.2,N*0.92);x.font='600 20px "Barlow Condensed",Arial Narrow,sans-serif';x.fillText(say('OPEN LATE ON FRIDAYS'),N/2,N*0.3,N*0.92)})};
   return NTX}
-// a sign as wide as it needs: a canvas of w x h pixels, text centred
+// a sign as wide as it needs: a canvas of w x h pixels, text centred, in the player's language
+function say(s){return root.BackRoomLang?root.BackRoomLang.t(s):s}
 function wideSign(text,w,h,bg,fg,font,line){var T3=root.THREE,c=document.createElement('canvas');c.width=w;c.height=h;var x=c.getContext('2d');x.fillStyle=bg;x.fillRect(0,0,w,h);if(line){x.fillStyle=line;x.fillRect(0,h*0.78,w,h*0.08)}
-  x.fillStyle=fg;x.font=font||('700 '+Math.round(h*0.56)+'px "Barlow Condensed",Arial Narrow,sans-serif');x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,h*0.44,w*0.92);var t=new T3.CanvasTexture(c);t.anisotropy=4;return t}
+  x.fillStyle=fg;x.font=font||('700 '+Math.round(h*0.56)+'px "Barlow Condensed",Arial Narrow,sans-serif');x.textAlign='center';x.textBaseline='middle';x.fillText(say(text),w/2,h*0.44,w*0.92);var t=new T3.CanvasTexture(c);t.anisotropy=4;return t}
 function NightKit(L,w,H,B,grp,opt){var K=this;scratch();K.L=L;K.w=w;K.H=H;K.B=B;K.grp=grp;K.clip=opt.clip?[opt.clip]:null;K.tx=ntex(H);
   K.glow=new H.Batch();K.black=new H.Batch();K.glz=new H.Batch();K.lamps=[];K.ups=[];K.sw=[];K.leds=[];K.pt=0;K.dirty=true;K.wt=0;K.trafT=5;
   for(var k=0;k<PEND.length;k++){var p=PEND[k];K.glow.box(p[0],p[1],p[2],p[3],p[4],p[5],p[6])}PEND.length=0}
@@ -514,12 +515,12 @@ NK.update=function(dt,t,api){var K=this,cam=api.camera.position;K.db=Math.min(9,
 NK.sky=function(o){var K=this,T3=root.THREE;o=o||{};
   K.skyU={uZen:{value:new T3.Color(o.zen||0x04060b)},uHor:{value:new T3.Color(o.hor||0x2e2016)},uCl:{value:new T3.Color(o.cl||0x4c3424)},uT:{value:0},tN:{value:null}};
   K.skyM=new T3.Mesh(new T3.SphereGeometry(150,24,12),new T3.ShaderMaterial({uniforms:K.skyU,side:T3.BackSide,depthWrite:false,fog:false,
-    vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+    vertexShader:'varying vec3 vD;void main(){vD=position;gl_Position=(projectionMatrix*modelViewMatrix*vec4(position,1.0)).xyww;}',   // as far off as can be, and drawn last: see skyDome in game.js
     fragmentShader:'uniform vec3 uZen,uHor,uCl;uniform float uT;uniform sampler2D tN;varying vec3 vD;void main(){vec3 d=normalize(vD);float h=d.y;vec3 c=mix(uHor,uZen,pow(clamp(h,0.0,1.0),0.42));'+
       'vec2 uv=d.xz/(max(h,0.03)+0.22);float n=texture2D(tN,uv*0.05+vec2(uT*0.0011,uT*0.0004)).b*0.62+texture2D(tN,uv*0.15-vec2(uT*0.0018,0.0)).r*0.38;'+
       'float cl=smoothstep(0.36,0.8,n)*smoothstep(-0.02,0.2,h);c=mix(c,uCl*(0.55+0.6*n)*(1.0-0.5*clamp(h,0.0,1.0)),cl*0.75);'+
       'if(h<0.0)c=mix(uHor*0.7,uZen*0.5,clamp(-h*5.0,0.0,1.0));gl_FragColor=vec4(c,1.0);}'}));
-  K.skyM.frustumCulled=false;K.skyM.renderOrder=-9;K.grp.add(K.skyM);return K.skyU};
+  K.skyM.frustumCulled=false;K.skyM.renderOrder=11;K.grp.add(K.skyM);return K.skyU};
 // the city round the edge: dark blocks with some windows lit. b: [x0,z0,x1,z1,height,face toward the map ('n' the z0 side,
 // 's' the z1 side, 'w' the x0 side, 'e' the x1 side), colour, share of windows lit, base height]
 var WINC=[0xffc98a,0xffd9a8,0xf4b26a,0xffe6c4,0xbfd4ff,0x9db7ff,0xffcf9e];
@@ -703,7 +704,7 @@ function bike(K,x,y,z,lean,col){var T3=root.THREE,b=new K.H.Batch(LAY.paint),r=0
   [-0.52,0.52].forEach(function(u){b.put(g,u,r,0,dk);b.rod(u,r,-0.04,u,r,0.04,0.022,0x8a8f94,LAY.metal);for(k=0;k<9;k++){m=k/9*6.283;b.rod(u,r,0,u+Math.cos(m)*(r-0.02),r+Math.sin(m)*(r-0.02),0,0.0028,0x8a8f94,LAY.metal)}});
   [[-0.52,r,-0.12,0.3],[-0.12,0.3,-0.24,0.80],[-0.52,r,-0.22,0.74],[-0.12,0.3,0.33,0.72],[-0.22,0.74,0.32,0.80],[0.30,0.88,0.40,0.62],[0.40,0.62,0.52,r],[-0.24,0.80,-0.26,0.90]].forEach(function(q){b.rod(q[0],q[1],0,q[2],q[3],0,0.0155,col,LAY.paint,true)});
   b.box(-0.39,0.90,-0.06,-0.13,0.945,0.06,dk);b.pipe([[0.36,0.92,-0.27],[0.29,0.95,-0.2],[0.30,0.94,0],[0.29,0.95,0.2],[0.36,0.92,0.27]],0.013,0x2a2d31,LAY.metal);b.turn([[0,-0.01],[0.09,-0.01],[0.09,0.01],[0,0.01]],-0.12,0.3,0.03,0x8a8f94,LAY.metal,16,Math.PI/2);b.rod(-0.12,0.3,0.05,-0.04,0.16,0.05,0.01,0x8a8f94,LAY.metal);b.box(-0.09,0.145,0.05,0.01,0.165,0.13,dk);
-  var a=-0.2,ca=Math.cos(a),sa=Math.sin(a),cy=Math.cos(lean),sy=Math.sin(lean),o=K.B.plain;for(k=0;k<p.length;k+=3){var X=p[k],Y=p[k+1]*ca-p[k+2]*sa,Z=p[k+1]*sa+p[k+2]*ca,A=n[k],Q=n[k+1]*ca-n[k+2]*sa,C=n[k+1]*sa+n[k+2]*ca;o.p.push(x+X*cy+Z*sy,y+Y,z-X*sy+Z*cy);o.n.push(A*cy+C*sy,Q,-A*sy+C*cy)}
+  var a=-0.2,ca=Math.cos(a),sa=Math.sin(a),cy=Math.cos(lean),sy=Math.sin(lean),o=K.B.plain,at=o.l.length;b.i.forEach(function(q){o.i.push(at+q)});for(k=0;k<p.length;k+=3){var X=p[k],Y=p[k+1]*ca-p[k+2]*sa,Z=p[k+1]*sa+p[k+2]*ca,A=n[k],Q=n[k+1]*ca-n[k+2]*sa,C=n[k+1]*sa+n[k+2]*ca;o.p.push(x+X*cy+Z*sy,y+Y,z-X*sy+Z*cy);o.n.push(A*cy+C*sy,Q,-A*sy+C*cy)}
   o.c.push.apply(o.c,b.c);o.u.push.apply(o.u,b.u);o.l.push.apply(o.l,b.l)}
 function lookArches(L,w,H,B,grp,opt){var tr=null,trainT=10,trainX=0,trainDir=1,spT=0;
   return nightLook(L,w,H,B,grp,opt,{

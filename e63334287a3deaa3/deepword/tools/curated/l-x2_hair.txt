@@ -258,7 +258,7 @@ Root perm
 Beach wave perm
 Curly hair
 Wavy hair
-Straight hair
+Straight hair|straight
 Straightened|flat ironed
 Pin curls
 Roller set
@@ -799,7 +799,6 @@ Platinum hair
 Icy blonde
 Silver hair
 Grey blending
-Auburn
 Chestnut
 Mahogany
 Burgundy hair
@@ -1302,3 +1301,6 @@ Twist perm
 Spiral perm men
 Wolf cut perm
 Shag perm
+Side part|side parting
+Middle part|middle parting|centre parting
+Ducktail|ducks tail

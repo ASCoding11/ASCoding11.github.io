@@ -42,3 +42,408 @@ keirin
 ski mountaineering
 soapbox racing
 race walking
+
+[add]
+Camel derby
+Electric boat racing
+Solar boat racing
+Human-powered boat racing
+Kinetic sculpture racing
+Gravity enduro
+Snowboard race
+Indoor running
+Horse and buggy racing
+Sulky racing
+Hill rally
+Formula Mazda
+Formula Renault
+Formula BMW
+F1 Academy
+W Series
+Extreme E
+Porsche Supercup
+Carrera Cup
+Ferrari Challenge
+GT World Challenge
+TCR touring cars|tcr
+WTCC|world touring car championship
+WRC|world rally championship
+World Rallycross|wrx
+Stadium Super Trucks
+Trophy truck racing|trophy trucks
+Formula Offroad
+Pro Mazda
+USF Juniors
+Euroformula
+Formula Nippon
+Super Taikyu
+NASCAR Whelen Modified Tour
+Supermodified racing
+Big block modified
+Pro stock motorcycle
+Nitro funny car
+Top fuel dragster|top fuel drag racing
+Sportsman drag racing
+Street stock racing
+Hobby stock
+Bomber racing
+Enduro stock car racing
+Figure eight school bus racing
+Two-stroke racing
+Vintage motocross
+Arenacross
+Beach cross
+Ice motocross
+Para alpine skiing
+Para cross-country skiing|para nordic skiing
+Para snowboard
+Sit-ski racing|sit skiing
+Guide running|blind running
+Hound trailing
+Kambala
+Pacu jawi
+Karapan sapi
+Dog racing
+Emu racing
+Slug racing
+Rickshaw racing
+Piggyback race
+Crab walk race
+Leapfrog race
+Potato sack race
+Bucket relay
+Shuttle run
+Shuttle relay
+Hill sprints
+Kicksled racing|spark racing
+Skibob racing|skibobbing
+Snowscoot racing
+Ice biking
+Bamboo raft racing
+Hovercraft racing
+Seaplane racing
+Kitefoiling
+Wing foil racing|wingfoiling
+iQFoil
+Windsurfing|windsurf racing
+Foiling
+SailGP
+Tractor racing
+Mini moto racing
+Hare and hounds
+Desert racing
+Short track racing
+Oval racing
+Road course racing
+Cross-country soaring
+Gas balloon racing
+Formula One air racing
+Roller skiing|rollerskiing
+Mountainboarding|mountainboard racing
+Skateboard racing
+Trike racing
+BMX supercross
+Four-cross|4x|four cross
+Gran fondo|sportive
+Aquabike
+Biathle
+Triathle
+Cross country relay
+Road relay
+Sprint orienteering
+Park orienteering
+Night orienteering
+Kart cross
+Autograss
+Stock car oval racing
+Bangers
+Hot rods
+Ministox
+Production car racing
+Saloon car racing
+Endurance karting
+Kart endurance
+Rental kart racing
+Electric karting
+Super Moto|supermoto|supermotard
+Electric motorcycle racing
+Hydrofoil racing
+Formula 1 powerboat
+Class 1 powerboat
+Inshore powerboat racing
+Ice boat racing
+Snow kite racing|snowkiting
+Land yachting
+Speed sailing record
+Rowing marathon
+Lightweight sculling
+Para canoe sprint
+Va'a sprint
+Dragon boating
+Racing shell rowing
+Sweep racing
+Junk racing
+Tub racing
+Wok racing
+Bobsleigh|bobsledding
+Monobob
+Women's monobob
+Skeleton racing
+Luge doubles
+Speed skating relay
+Team pursuit skating
+Short track
+Long track
+Mass start speed skating
+Cross-country skating
+Nordic skating|tour skating
+Ice marathon
+Ski touring race
+Skimo sprint
+Vertical race
+Individual skimo
+Uphill skiing race
+Downhill mountain running
+Fell race
+Hill race
+Cross-country race
+Road race
+Track race
+Sprint race
+Distance race
+Relay race
+Time trial
+Hurdles race
+Wheelchair sprint
+Para swimming relay
+100 metres|100m|100 meters|100 meter dash|100m dash
+60 metres|60m|60 meter dash
+60 metres hurdles|60m hurdles
+100 metres hurdles|100m hurdles
+300 metres
+3000 metres
+3000 metres steeplechase|3000m steeplechase
+2 mile run|two mile
+Mile relay
+4x200 relay
+4x800 relay
+Distance medley relay
+Sprint medley relay
+Shuttle hurdle relay
+Mixed relay
+Mixed 4x400
+50 metre freestyle|50 free|50m freestyle
+100 metre freestyle|100 free
+200 metre freestyle
+400 metre freestyle
+800 metre freestyle
+1500 metre freestyle|1500 free|mile swim
+100 metre backstroke
+200 metre backstroke
+100 metre breaststroke
+200 metre breaststroke
+100 metre butterfly
+200 metre butterfly
+4x100 freestyle relay
+4x200 freestyle relay
+Marathon swimming
+10k open water swim|10k swim
+Channel swimming
+Individual pursuit
+Team pursuit
+Team sprint
+Kilo|1 km time trial|kilometre time trial
+Flying 200
+Derny racing|derny
+Keirin racing
+Road cycling|road bike racing|road racing
+Track cycling
+Fat bike racing
+Handcycling
+Para cycling
+Tandem cycling
+Downhill skiing
+Alpine skiing
+Alpine combined
+Super combined
+Mass start
+Biathlon pursuit
+Biathlon sprint
+Biathlon relay
+Nordic combined
+Telemark racing
+Skimo
+Sled dog racing|sled dog race|mushing
+Stock car racing
+NASCAR Cup Series|cup series
+Xfinity Series
+NASCAR Truck Series|truck series
+ARCA racing|arca
+IMSA
+World Endurance Championship|wec
+DTM
+BTCC|british touring car championship
+Supercars|v8 supercars
+Indy Lights|indy nxt
+Formula Regional
+Formula Atlantic
+Can-Am racing|can am
+Trans-Am racing|trans am series
+Hillclimb|hill climb|hill climbing
+TT racing|isle of man tt
+Motorcycle road racing
+World Superbike|worldsbk
+Moto2
+Moto3
+MotoE
+Monster truck racing
+Micro sprint racing
+Dirt late model racing
+Outlaw kart racing
+Mini sprint racing
+Sprint boat racing
+Outrigger canoe racing|outrigger racing|va'a|vaa
+Waka ama
+Surfski racing|surf ski
+Wildwater canoeing|wildwater racing|wildwater
+Extreme canoe slalom|kayak cross
+Canoe cross
+Rowing sprints
+Sculling
+Standardbred racing
+Trotting|trotters
+Bareback racing
+Mounted games
+Pole bending
+Gymkhana
+Duck race|rubber duck race
+Cockroach racing
+Beetle racing
+Frog racing
+Mountain running
+Uphill running|vertical running
+Stair climbing|stair racing|stair climb race
+Beer mile
+Nordic walking race
+Turkey trot
+Santa run
+Zombie run
+Spartan race
+Tough Mudder
+Bubble run
+Track and field
+Athletics
+Para athletics
+Track running
+Distance running
+Middle distance running
+Long distance running
+Hurdling
+Ice canoeing|ice canoe racing
+Surf lifesaving
+Board paddling
+Ski paddling
+Whitewater rafting race|raft race|rafting
+Tube racing
+Hydroplane racing|unlimited hydroplane|hydroplanes
+Outboard racing
+P1 powerboat
+E1 Series
+Yacht racing
+Regatta
+Gliding competition|glider racing
+Paragliding race|paragliding racing
+Red Bull Air Race
+RC boat racing
+Pylon racing
+Cheese rolling
+Wife carrying|wife carrying race
+Bog snorkelling|bog snorkeling
+Barrel rolling
+Zorb racing|zorbing
+Gravity racing|gravity cart racing
+Soapbox derby|soap box derby
+Street luge
+Longboard racing
+Inline speed skating|inline skating racing
+Car racing|auto racing|motor racing|motorsport|motorsports
+Motorcycle racing
+Boat racing
+Bike racing|bicycle racing
+Foot racing|footrace|foot race
+Sled racing|sledding race
+Toboggan racing
+Snow tubing race
+Snowbike racing
+Snowmobile cross
+Hare scramble
+Scrambles
+Grasstrack
+Ice speedway racing
+Speedway racing
+Drift racing
+Formula Vee
+Spec Miata
+Club racing
+Sports car racing
+Prototype racing
+Historic racing|vintage racing
+Electric car racing
+Hydrogen racing
+Autocross
+Time attack
+Drag racing bikes
+Pro stock
+Top fuel
+Funny car
+Nostalgia drag racing
+Jet car racing
+Rocket car racing
+Bonneville racing
+Salt flats racing
+Pedal boat racing
+Swan boat racing
+Punt racing
+Coastal rowing sprint
+Stand up paddle racing|stand-up paddleboarding race
+Prone paddleboard racing
+Marathon kayaking
+Sea kayak racing
+Canoe racing
+Kayak racing
+Rowing racing|crew|crew racing
+Boat Race|the boat race
+Head of the river
+Sprint kayak
+Paracanoe
+Para canoe
+Parkour race|speed parkour
+Ninja speed run
+Climbing speed|speed climbing
+Speed climbing relay
+Rope climbing race
+Ice climbing speed
+Flyball
+Horse endurance
+Trail riding race
+Ride and tie
+Ride and run
+Marathon running
+Ultra running|ultrarunning
+Trail ultra
+Desert running|desert marathon
+Polar running
+Mountain marathon
+Skyrace
+Tower race
+Treadmill race
+Indoor cycling race
+Zwift racing|esports cycling
+Virtual rowing
+Erg racing|erging
+Kids' fun run|kids fun run
+Sports day race
+Egg-and-spoon|egg and spoon
+Obstacle course
+Water obstacle race
+Mud racing run

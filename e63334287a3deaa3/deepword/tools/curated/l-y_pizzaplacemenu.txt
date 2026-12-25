@@ -44,3 +44,400 @@ arancini
 antipasto
 italian ice
 fried calamari
+
+[add]
+Hot wings
+Buffalo wings
+BBQ wings
+Honey BBQ wings
+Teriyaki wings
+Mango habanero wings
+Garlic wings
+Sweet chili wings
+Hot honey wings
+Nashville hot wings
+Korean BBQ wings
+Jerk wings
+Cajun wings
+Dry rub wings
+Atomic wings
+Chicken tenders|chicken strips|chicken fingers
+Chicken wings
+Chicken bites
+Chicken poppers
+Chicken bacon ranch
+Breaded chicken
+Fried chicken
+Chicken sandwich
+Chicken wrap
+Chicken caesar wrap
+Buffalo chicken wrap
+Veggie wrap
+Grilled cheese
+BLT
+Club sandwich
+Reuben
+Tuna sub
+Ham and cheese sub
+Veggie sub
+Eggplant parm sub
+Meatball parm sub
+Chicken cutlet sub
+Steak and cheese
+Cheesesteak sub
+Steak bomb
+Cheeseburger
+Bacon cheeseburger
+Double cheeseburger
+Veggie burger
+Sliders
+Chili dog
+Corn dog
+Sausage roll
+Pizza bagel
+Pizza bites
+Pizza pockets
+Pizza pretzel
+Pretzel bites
+Soft pretzel
+Pretzel sticks
+Bread bowl
+Pasta bowl
+Mac and cheese
+Mac and cheese bites
+Baked mac and cheese
+Spaghetti and meatballs
+Spaghetti with meat sauce
+Spaghetti with marinara
+Chicken alfredo
+Shrimp scampi
+Lobster ravioli
+Cheese ravioli
+Meat lasagna
+Vegetable lasagna
+Baked rigatoni
+Baked penne
+Penne with vodka sauce
+Pasta primavera
+Pasta pomodoro
+Linguine with shrimp
+Chicken carbonara
+Cajun chicken pasta
+Tuscan chicken pasta
+Pesto pasta
+Mostaccioli
+Ziti
+Cavatelli
+Orecchiette
+Pappardelle
+Tagliatelle
+Bucatini
+Angel hair pasta
+Rotini
+Farfalle
+Bowtie pasta
+Shells and cheese
+Lasagna rolls
+Eggplant rollatini platter
+Chicken rollatini
+Veal marsala
+Veal piccata
+Veal scallopini
+Chicken Florentine
+Chicken parm dinner
+Eggplant parm dinner
+Sausage parm dinner
+Meatball dinner
+Pasta fagioli
+Italian wedding soup
+Tomato soup
+Chicken noodle soup
+Chili
+Clam chowder
+Tortellini soup
+Lentil soup
+Caesar salad|caesar
+Chicken caesar salad
+Italian salad
+Tossed salad
+Side salad
+Mixed greens
+Spinach and strawberry salad
+Taco salad
+Chicken tender salad
+Crispy chicken salad
+Tuna salad
+Egg salad
+Potato salad
+Coleslaw
+Macaroni salad
+Fruit cup
+Fruit salad
+Applesauce
+Pickles
+Pickle spear
+Olives
+Pepperoncini
+Banana peppers
+Jalapenos
+Hot peppers
+Roasted peppers
+Garlic parmesan
+Garlic butter
+Garlic dip
+Ranch dressing
+Blue cheese dressing
+Italian dressing
+Caesar dressing
+Balsamic vinaigrette
+Honey mustard
+Thousand island
+French dressing
+Buffalo sauce
+BBQ sauce
+Hot sauce
+Sriracha
+Hot honey
+Pizza sauce
+Alfredo sauce
+Nacho cheese
+Cheese sauce
+Icing
+Icing cup
+Ketchup
+Mustard
+Mayo
+Red pepper flakes|crushed red pepper
+Oregano
+Grated parmesan
+Salt and pepper
+Sugar packets
+Extra cheese
+Side of meatballs
+Side of sausage
+Side of pasta
+Side of fries
+Side of ranch
+Dipping sauce
+Dessert
+Chocolate chip cookie
+Giant cookie
+Cookie dough
+Skillet cookie
+Brownie sundae
+Chocolate cake
+Carrot cake
+Cheesecake bites
+New York cheesecake
+Chocolate mousse
+Panna cotta
+Spumoni
+Tartufo
+Rainbow cookies
+Italian cookies
+Biscotti
+Sfogliatelle
+Lobster tail pastry
+Pizzelle
+Struffoli
+Cinnamon bites
+Cinnabon bites
+Cinnamon twists
+Cinna stix
+Cinnamon knots
+Dessert calzone
+Apple pie
+Fried Oreos
+Funnel cake
+Milkshake
+Chocolate milkshake
+Vanilla milkshake
+Strawberry milkshake
+Ice cream sundae
+Soft serve
+Water ice
+Lemon ice
+Sorbet
+Spumoni ice cream
+Gelato cup
+Chocolate milk
+Bottled water
+Coca-Cola|coke
+Diet Dr Pepper
+Orange soda
+Ginger ale
+Birch beer
+Fountain drinks
+Fountain soda
+Can of soda
+Pitcher of soda
+Beer
+Wine
+Italian soda
+Espresso
+Cappuccino
+Coffee
+Latte
+Sweet tea
+Unsweetened tea
+Raspberry iced tea
+Peach iced tea
+Arizona iced tea
+Monster
+Red Bull
+Celsius
+Smoothie
+Shirley Temple
+Kids meal
+Kids pasta
+Lunch special
+Combo meal
+Family meal
+Party pack
+Party tray
+Catering trays
+Half tray
+Full tray
+Wing platter
+Sub platter
+Rolls
+Dinner rolls
+Garlic rolls
+Pepperoni bread
+Sausage bread
+Spinach bread
+Broccoli bread
+Stuffed bread
+Pizza bread
+Pinwheels
+Pepperoni pinwheels
+Pepperoni bites
+Bread twists
+Garlic twists
+Cheese bread
+Breadsticks with marinara
+Bosco sticks
+Italian breadsticks
+Mozzarella bites
+Fried mozzarella
+Mozzarella in carrozza
+Fried cheese curds
+Cheese curds
+Mac and cheese balls
+Rice balls
+Potato croquettes
+Panzerotti
+Fried dough
+Fried dough balls
+Fried eggplant
+Fried shrimp
+Popcorn shrimp
+Fish and chips
+Fish sandwich
+Clams casino
+Stuffed clams
+Steamed mussels
+Shrimp cocktail
+Calamari
+Stuffed mushrooms
+Loaded potato skins
+Potato skins
+Nachos
+Loaded nachos
+Quesadilla
+Chicken quesadilla
+Spinach artichoke dip
+Buffalo chicken dip
+Queso dip
+Chips and salsa
+Chips
+Bag of chips
+Doritos
+Lays
+Sun Chips
+Kettle chips
+Candy
+Lollipop
+Hummus
+Pita
+Gyro platter
+Souvlaki
+Falafel
+Baklava
+Spanakopita
+Chicken shawarma
+Kebab
+Shawarma wrap
+Burrito
+Taco
+Fajitas
+Rice and beans
+Ribs
+Pulled pork sandwich
+Steak
+Pork chop
+Grilled chicken
+Grilled salmon
+Chicken kabob
+Hot pastrami
+Roast beef sandwich
+Turkey club
+Italian hoagie
+Cheese steak hoagie
+Pizza steak
+Chili cheese fries
+Curly fries
+Sweet potato tots
+Mashed potatoes
+Baked potato
+Garlic mashed potatoes
+Steamed broccoli
+Sauteed spinach
+Broccoli rabe
+Escarole
+Escarole and beans
+Grilled vegetables
+Roasted potatoes
+Italian sausage
+Sausage and potatoes
+Peppers and eggs
+Eggplant
+Breakfast sandwich
+Egg and cheese
+Bacon egg and cheese
+Hash browns
+Pancakes
+French toast sticks
+Cheesy garlic bread
+Pull apart bread
+Monkey bread
+Garlic bread with cheese
+Texas toast
+Stuffed pepperoni rolls
+Ham and cheese roll
+Pizza logs
+Jojos
+Onion petals
+Corn nuggets
+Mushroom caps
+Fried green tomatoes
+Fried okra
+Hush puppies
+Cornbread
+Biscuits
+Cauliflower wings
+Cauliflower bites
+Tofu wings
+Vegan wings
+Gluten free pasta
+Zucchini noodles|zoodles
+Spaghetti squash
+Cauliflower rice
+Bone in wings
+Traditional wings
+Party wings
+Wing dings
+Drumettes
+Flats
+Chicken drumsticks
+Chicken thighs

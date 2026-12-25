@@ -54,7 +54,7 @@
  *   g { <folder>: { s: seconds, <stat>: best } } (s is the account's total, every device together)
  *   gu { <folder>: { <stat>: best } } the same stats from unranked play (no seconds: play time is never split), for the
  *      Leaderboards' Ranked | Unranked | Total filter; kept under GU_CAP characters
- *   d { YYYYMMDD: { <folder>: seconds, _: seconds } } the last 30 days, 8 games a day, pruned until the node fits in 7,000
+ *   d { YYYYMMDD: { <folder>: seconds, _: seconds } } the last 30 days, 8 games a day, pruned until the node fits in 14,000
  *      characters; _ is that day's time in any further games (a ninth game and on, all together), so the day's total is
  *      still all there for the Leaderboards' This week board, just not split by game past the first eight
  *   q { <device id>: id of the last batch added from it } (the 12 most recent devices)
@@ -63,14 +63,15 @@
  *   al { <uid>: ms } anonymous accounts merged into this one (at most 8)    to <uid> this account was merged into that one
  *   av the player's edited avatar as a short code (avatar.js: 'a2:' and fifteen numbers, the older 'a1:3.5.2.7.1', or 'a0' after a reset; absent if never edited).
  *      Taken from this browser's saved edit (localStorage avatar:v1) when it is for this account, else kept as the node has it
- *   ga 1 and gn the Google display name (40 characters, no email or photo) when the account is a Google sign-in, else neither
+ *   ga 1 when the account is a Google sign-in, else absent. (Nodes written before December 26, 2026 also have gn, the Google
+ *      display name in the clear; it goes with their next publish, now that the name is sealed in ge.)
  *   sx miles kept from reset record seasons: { slipstream: { l: { <track>: best lap }, r: race records } }, the retired
  *      names summarised before they are dropped (keepRetired), so a records reset never takes away miles; only added to.
  *   ac, act an Avis miles claim (avismiles.js): the booking sealed to the admin key, and when it was sent; kept as they are.
- *   ge the Google account's email, sealed to the admin key (adminkey.js's BackRoomSeal of { k: 'ge', e: email, u: uid }), so
- *      only the admin page (both admin codes) can open it; anyone else sees ciphertext. Sealed once per account in each
- *      browser (localStorage 'lbs:ge' holds the last uid it was sealed for) and kept as the node has it otherwise. Only
- *      on Google accounts.
+ *   ge the Google account's email and display name, sealed to the admin key (adminkey.js's BackRoomSeal of { k: 'ge',
+ *      e: email, g: name (40 characters), u: uid }), so only the admin page (both admin codes) can open it; anyone else sees
+ *      ciphertext. Sealed once per account and name in each browser (localStorage 'lbs:ge2' says for which, see geFor) and
+ *      kept as the node has it otherwise. Only on Google accounts.
  * Nodes written by the older version (v 1: n, c, x, z, h, ts, v, st, g, d, ga, gn) read the same way; that version overwrote
  * the whole node, so while one is still open it can briefly wipe q, lg and al (the totals come back on this browser's next
  * publish, from hw).
@@ -103,8 +104,9 @@
   var GAME = LIB ? '' : (me0 && me0.getAttribute('data-game')) || '';
   if (!LIB && !/^[a-z0-9-]{1,30}$/.test(GAME)) GAME = ((/\/e63334287a3deaa3\/([a-z0-9-]{1,30})\//.exec(location.pathname)) || [])[1] || '';
   if (!LIB && !GAME) return;
+  if (!LIB && !window.BackRoomKeep) { var ks = document.createElement('script'); ks.src = '/e63334287a3deaa3/keepsave.js'; document.head.appendChild(ks); }   // an old tab of a game never saves over a newer one
 
-  var KEY = 'lbs:v2', OLD_KEY = 'lbs:v1', DEV_KEY = 'lbs:dev', TAB_KEY = 'lbs:tab', PATH = 'rooms/lb-all/players', GE_KEY = 'lbs:ge';
+  var KEY = 'lbs:v2', OLD_KEY = 'lbs:v1', DEV_KEY = 'lbs:dev', TAB_KEY = 'lbs:tab', PATH = 'rooms/lb-all/players', GE_KEY = 'lbs:ge2';
   var BASE = (me0 && me0.src ? new URL(me0.src, location.href).pathname : '/e63334287a3deaa3/stats.js').replace(/[^/]*$/, '');
   // The admin public key and BackRoomSeal (adminkey.js), loaded the first time a Google account's email is sealed (ge).
   var keyP = null;
@@ -122,8 +124,8 @@
     return keyP;
   }
   var IDLE = 120000, GRACE = 30000, SAVE_MS = 15000, PUB_MS = 60000, DAY_MAX = 86400, TAB_FRESH = 3500;
-  var MAX_GAMES = 80, MAX_STATS = 240;   // 80 games: the Back Room has 21, plus 21 daily puzzles and their hub (was 40)
-  var DAYS = 30, DAY_GAMES = 8, NODE_CAP = 7000;    // per-day history: how many days and games a day are kept, and how big the node may get
+  var MAX_GAMES = 160, MAX_STATS = 240;   // 160 games: 85 pages count play time (was 80, and the last ones by name were dropped)
+  var DAYS = 30, DAY_GAMES = 8, NODE_CAP = 14000;    // per-day history: how many days and games a day are kept, and how big the node may get
   var DAY_REST = '_';                                 // a day's seconds in games past its first DAY_GAMES, all together
   var GU_CAP = 1600;                                  // the most characters the unranked stats (gu) may take in the node
   var HOLD_MS = 15 * 60000, MAX_HELD = 300, VERDICT_MS = 4000;           // unranked results of a rated game wait this long for their match's verdict
@@ -204,7 +206,7 @@
   function myName(u) {
     var v0 = cleanName(lsName('ol:name'));
     if (v0) return v0;
-    if (u && (u.displayName || u.email)) { var g = cleanName(String(u.displayName || u.email).split(/[\s@]/)[0]); if (g) return g; }
+    if (u && u.displayName) { var g = cleanName(String(u.displayName).split(/[\s@]/)[0]); if (g) return g; }   // never the email
     var keys = ['party:name', 'coil:name', 'ss:name', 'sd:name', 'spire:name', 'updraft:name', 'boostball-name', 'shellcr-name', 'br1v1-name', 'rk_name', 'chroma-name', 'oddone-name', 'tumble-name', 'trivium.name'];
     for (var i = 0; i < keys.length; i++) { var v = cleanName(lsName(keys[i])); if (v) return v; }
     return 'Player';
@@ -715,14 +717,14 @@
     // Which of their badges the player picked to show (miles.js: localStorage badges:v1), kept the same way; any account.
     var bp = okBp(x.bp) ? x.bp : okBp(cur.bp) ? cur.bp : '';
     if (bp && !(bp === 'p0' && !okBp(cur.bp))) nd.bp = bp;
-    // A Google account: say so, with its display name (never the email or photo), so the admin page can tell accounts apart.
+    // A Google account: say so. Who it is goes in ge, for the admin page only: anyone signed in can read the rest of the node.
     if (x.u) {
-      nd.ga = 1; var gn = cleanName(x.u.displayName, 40); if (gn) nd.gn = gn;
-      // Its email, sealed so only the admin page can open it (ge): sealed just now, else as the node already has it.
+      nd.ga = 1;
+      // Its email and name, sealed so only the admin page can open them (ge): sealed just now, else as the node already has it.
       var ge = okGe(x.ge) ? x.ge : okGe(cur.ge) ? cur.ge : '';
       if (ge) nd.ge = ge;
     }
-    // Keep the node small enough for leaderboard.js (8,000 characters): drop the oldest days first.
+    // Keep the node small enough for leaderboard.js (16,000 characters): drop the oldest days first.
     var days = Object.keys(nd.d).sort();
     while (days.length && JSON.stringify(nd).length > NODE_CAP) delete nd.d[days.shift()];
     if (!has(nd.d)) delete nd.d;
@@ -760,10 +762,12 @@
     return okBp(b) ? b : '';
   }
   function okGe(v) { return typeof v === 'string' && /^1\.[A-Za-z0-9+/=]{20,120}\.[A-Za-z0-9+/=]{8,40}\.[A-Za-z0-9+/=]{20,600}$/.test(v); }
-  // A Google account's email, sealed to the admin key, when this browser hasn't sealed it for this account yet ('' otherwise).
+  // A Google account's email and name, sealed to the admin key, when this browser hasn't sealed them yet ('' otherwise).
+  // The name is only kept as a number (hash), so it can't be read in the browser's storage after signing out.
+  function geFor(u, uid) { return uid + ' ' + hash(cleanName(u.displayName, 40)); }
   function sealGe(u, uid) {
-    if (!u || !u.email || ls(GE_KEY) === uid || !window.crypto || !crypto.subtle) return Promise.resolve('');
-    return sealer().then(function (seal) { return seal({ k: 'ge', e: String(u.email).slice(0, 200), u: uid }); })
+    if (!u || !u.email || ls(GE_KEY) === geFor(u, uid) || !window.crypto || !crypto.subtle) return Promise.resolve('');
+    return sealer().then(function (seal) { return seal({ k: 'ge', e: String(u.email).slice(0, 200), g: cleanName(u.displayName, 40), u: uid }); })
       .then(function (b) { return okGe(b) ? b : ''; }, function () { return ''; });
   }
   function totals(nd) { var out = {}; Object.keys((nd && nd.g) || {}).forEach(function (gk) { if (nd.g[gk].s > 0) out[gk] = nd.g[gk].s; }); return out; }
@@ -813,7 +817,7 @@
           y.hw = [[uid, totals(nd)]].concat(y.hw.filter(function (e) { return e[0] !== uid; })).slice(0, MAX_HW);
         });
         ls('lbs:uid', uid);
-        if (u && nd && okGe(nd.ge)) ls(GE_KEY, uid);              // sealed and saved: no need to seal it again in this browser
+        if (u && nd && okGe(ge) && nd.ge === ge) ls(GE_KEY, geFor(u, uid));   // sealed and saved: no need to seal it again in this browser
         lastSent = sig; merged = true;
         return true;
       });
@@ -887,9 +891,13 @@
   //  - a page with a canvas and no #menu: a small round button fixed in the bottom left corner, hidden while the pointer
   //    is locked and for 8 s after any key press or any press on the page, so it is only there when nobody is playing.
   // The script tag can override: data-board="off" (none), "tl", "tr", "bl", "br" (fixed in that corner, with the label),
-  // or data-board-in="<css selector>" (appended inside that element instead).
+  // or data-board-in="<css selector>" (appended inside that element instead), and data-board-touch for touch screens only.
   function boardButton() {
     var where = (me0 && me0.getAttribute('data-board')) || '', into = (me0 && me0.getAttribute('data-board-in')) || '';
+    // data-board-touch="<css selector>": on a phone or tablet the button and switch go inside that element (the end of a pause
+    // or start card) and nowhere else, for games whose board or buttons reach the corner they would float in
+    var tin = (me0 && me0.getAttribute('data-board-touch')) || '', calm = false;
+    try { if (tin && matchMedia('(pointer: coarse)').matches && document.querySelector(tin)) { into = tin; where = ''; calm = true; } } catch (e) {}
     // No check for being inside a frame: the home page, phone page and party layer all open games in one, and that is
     // how nearly everyone plays, so the button has to be there too.
     if (where === 'off') return;
@@ -983,7 +991,7 @@
         b.innerHTML = ICON + '<span>Leaderboard</span>';
         b.style.cssText = 'display:inline-flex;position:static;' + LOOK + 'padding:9px 16px 9px 13px;min-height:38px';
         row.appendChild(b); row.appendChild(sw); host.appendChild(row);
-        if (!tail) pill(row);
+        if (!tail && !calm) pill(row);
       } else {
         var v = where.charAt(0) === 't' ? 'top' : 'bottom', h = where.charAt(1) === 'r' ? 'right' : 'left';
         var pos = 'position:fixed;' + v + ':calc(10px + env(safe-area-inset-' + v + ',0px));' + h + ':calc(10px + env(safe-area-inset-' + h + ',0px));z-index:2147481000;display:none;';

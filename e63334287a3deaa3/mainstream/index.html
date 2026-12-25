@@ -7,6 +7,7 @@
 <script src="/e63334287a3deaa3/mainstream/es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Mainstream</title>
+<meta name="description" content="Mainstream: Ten questions a day, and the answer most people would give scores best. Free to play in your browser.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ascoding11.com/e63334287a3deaa3/mainstream/">
 <meta name="referrer" content="no-referrer">
@@ -32,7 +33,7 @@
 #river .dry{stroke:rgba(241,247,255,.28);stroke-width:1.5;stroke-dasharray:3 5;fill:none;vector-effect:non-scaling-stroke}
 #river .w.in{animation:fill .5s ease-out}
 @keyframes fill{from{opacity:0}to{opacity:1}}
-#reach{display:flex;gap:3px;margin-top:-4px;font:800 10px/1 var(--f-u);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+#reach{display:flex;gap:3px;margin-top:2px;font:800 12px/1.1 var(--f-u);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
 #reach span{text-align:center;white-space:nowrap;overflow:hidden}
 #reach span.on{color:var(--sun)}
 #reach b{color:var(--ink-2);font-weight:800}
@@ -40,7 +41,7 @@
 
 /* cards */
 .card{background:var(--panel-3);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 11px/1 var(--f-u);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 12px/1 var(--f-u);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
 .meta b{color:var(--sun)}
 .q{margin:0;font:700 26px/1.2 var(--f-d);letter-spacing:.005em;text-wrap:balance}
 .q.sm{font-size:19px;color:var(--ink-2)}
@@ -137,6 +138,42 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
 .pts span b{display:block;font:700 15px var(--f-d)}
 .modal a{color:var(--aqua)}
 
+/* a computer: everything bigger, so the game isn't a small card in an empty screen. The board is two columns
+   of five (below), so it and the Next button fit without scrolling at 1366x768; a taller window gets one column. */
+@media (min-width:900px) and (min-height:640px){
+  #wrap{max-width:800px;padding-top:clamp(14px,4vh,72px)}
+  #modeSlot .seg button{font-size:15px;padding:8px 16px}
+  #modeSlot .info{font-size:17px}
+  #river{height:54px}
+  #reach{font-size:15px}
+  .meta{font-size:14px}
+  .card{padding:18px 22px}
+  .q{font-size:34px}
+  .q.sm{font-size:22px}
+  .intro h2{font-size:34px}
+  .intro p{font-size:18px}
+  .note{font-size:14px}
+  .clock .track{height:10px}
+  .clock .secs{font-size:28px;min-width:38px}
+  #ans{height:60px;font-size:24px;padding:0 18px}
+  #f .cta{height:60px;padding:0 26px;font-size:20px}
+  #msg{font-size:16px;min-height:23px}
+  .under .ghost{font-size:17px}
+  .under span{font-size:15px}
+  .verdict b{font-size:21px}
+  .verdict span{font-size:15px}
+  .verdict em{font-size:28px}
+  .board .rk,.board .an{font-size:16px}
+  .board em{font-size:15px}
+  .board li.me .an::after{font-size:13px}
+  .nx{margin:0 -22px;padding-left:22px;padding-right:22px}
+  .nx span{font-size:16px}
+  .sum .qa small,.chip{font-size:13px}
+  .sum .qa span{font-size:16px}
+  .sum .n,.sum summary>b{font-size:16px}
+}
+@media (min-width:900px) and (min-height:860px){.board li{height:36px}#river{height:64px}}
+
 /* a phone on its side, or a phone with the keyboard up: tighter, and the board in two columns */
 @media (max-height:520px){
   #wrap{gap:6px;padding:6px 12px 8px}
@@ -149,24 +186,32 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
   .under .ghost{min-height:40px;padding:6px 16px}
   .intro h2{font-size:22px}
 }
-@media (max-height:520px) and (min-aspect-ratio:6/5){
-  #wrap{max-width:760px}
+@media (max-height:520px) and (min-aspect-ratio:6/5){#wrap{max-width:760px}}
+@media (max-height:520px) and (min-aspect-ratio:6/5),(min-width:900px) and (min-height:640px) and (max-height:859px){
   .board{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
   .board li.off{grid-column:1/-1;grid-row:6}
   .sum details .board{grid-template-rows:repeat(5,auto)}
 }
-/* a phone on its side with the keyboard up leaves a sliver: while a prompt is being asked, show only the prompt, the clock and the box */
-@media (max-height:300px){
-  .asking #modeSlot,.asking #riverBox,.asking .meta,.asking .under span{display:none}
-  .asking .card{padding:8px 12px;gap:6px}
-  .asking .q{font-size:18px}
-  .asking #msg{min-height:0;font-size:12px}
-  .asking .q{padding-right:72px}
-  .asking .under{position:absolute;right:12px;top:5px}
-  .asking .under .ghost{min-height:28px;padding:1px 12px;font-size:13px}
-  .asking .card{position:relative}
+/* a phone on its side with the keyboard up leaves a sliver: while a prompt is being asked, show only the prompt, the
+   clock and the box. fit() below sets the classes from the part of the page you can see, because an iPhone's keyboard
+   covers the page without making it shorter. */
+.tiny.asking #modeSlot,.tiny.asking #riverBox,.tiny.asking .meta,.tiny.asking .under span{display:none}
+.tiny.asking .card{position:relative;padding:8px 12px;gap:6px}
+.tiny.asking .q{font-size:18px;padding-right:72px}
+.tiny.asking #msg{min-height:0;font-size:12px}
+.tiny.asking .under{position:absolute;right:12px;top:5px}
+.tiny.asking .under .ghost{min-height:28px;padding:1px 12px;font-size:13px}
+@media (pointer:coarse){
+  .sliver.asking #top{display:none}
+  .sliver.asking #game{top:var(--vt,0px)}
+  .sliver.asking #wrap{padding-top:4px;padding-bottom:4px}
+  .sliver.asking .card{padding:5px 12px;gap:4px}
+  .sliver.asking .q{font-size:17px}
+  .sliver.asking #ans,.sliver.asking #f .cta{height:44px}
 }
-@media (max-width:640px){#wrap{padding-top:10px}}
+@media (max-height:320px) and (pointer:coarse){.told #modeSlot,.told .meta{display:none}} /* the small phone on its side: room for what you said above Next */
+@media (max-width:640px){#wrap{padding-top:10px}#reach{letter-spacing:.02em}.meta{letter-spacing:.05em}html[lang="es"] #ans::placeholder{font-size:16px}} /* the Spanish words are longer */
+@media (max-width:350px){html[lang="es"] #reach{font-size:11px;letter-spacing:0}html[lang="es"] #ans::placeholder{font-size:14px}}
 @media (max-width:380px){.q{font-size:22px}.nx{margin:0 -12px;padding:8px 12px 12px}.card{padding:12px}.end .big b{font-size:38px}.sum summary{grid-template-columns:18px minmax(0,1fr) auto 46px;gap:6px}}
 @media (prefers-reduced-motion:reduce){
   #river .w.in,.board.in li,#ans.no{animation:none}
@@ -185,8 +230,8 @@ html[lang="es"] .board li.me .an::after{content:' · tú'} /* Spanish (lang.js s
   </div>
 </main>
 <script src="/e63334287a3deaa3/wordplay/kit.js"></script>
-<script src="/e63334287a3deaa3/deepword/prompts.js"></script>
-<script src="/e63334287a3deaa3/mainstream/boards.js"></script>
+<script src="/e63334287a3deaa3/deepword/prompts.js" defer></script> <!-- 1.6 MB: the page draws its frame first and starts when both are in (see the end of the script below) -->
+<script id="boards" src="/e63334287a3deaa3/mainstream/boards.js" defer></script>
 <script>
 'use strict';
 (function () {
@@ -225,7 +270,7 @@ function norm(s) {
   if (s.length > 4 && s.slice(0, 4) === 'the ') s = s.slice(4);
   return s;
 }
-const BANK = window.DW_BANK || { lists: {}, prompts: [] };
+let BANK = { lists: {}, prompts: [] };
 function parseList(str) {
   const out = [], seen = new Map();
   for (const tok of String(str || '').split(';')) {
@@ -260,15 +305,17 @@ function nearMiss(m, t) {
 
 // The bank's prompts by their question, and every board whose question is in the bank.
 const CAT_KEYS = ['geo', 'animals', 'food', 'pop', 'science', 'sports', 'life'];
-const bankRow = new Map();
-(BANK.prompts || []).forEach(r => { if (Array.isArray(r) && r.length >= 3 && !bankRow.has(r[1])) bankRow.set(r[1], r); });
 const ALL = [], byQ = new Map();
+function takeBank() {
+const bankRow = new Map(); BANK = window.DW_BANK || BANK;
+(BANK.prompts || []).forEach(r => { if (Array.isArray(r) && r.length >= 3 && !bankRow.has(r[1])) bankRow.set(r[1], r); });
 (window.MAINSTREAM_BOARDS || []).forEach(b => {
   if (!Array.isArray(b) || typeof b[0] !== 'string' || !Array.isArray(b[1]) || byQ.has(b[0])) return;
   const row = bankRow.get(b[0]); if (!row || CAT_KEYS.indexOf(row[0]) < 0) return;
   const p = { q: b[0], cat: row[0], board: b[1], extra: b[2] || null, row, ok: null };
   byQ.set(p.q, p); ALL.push(p);
 });
+}
 // Works out a prompt's answers the first time it is needed. A prompt whose board no longer matches the bank
 // (an answer renamed or removed there) is left out instead of being scored wrongly; check.js finds these.
 function build(p) {
@@ -454,7 +501,9 @@ document.addEventListener('visibilitychange', () => { T.last = 0; if (document.h
 addEventListener('pagehide', saveDay);
 
 // ---- starting a run
+let ready = false, want = 'daily'; // until the prompts are in, a tap on Daily or Unlimited is only remembered
 function start(m) {
+  if (!ready) { want = m; return; }
   cancelAnimationFrame(T.raf); T.raf = 0;
   if (st && st.mode === 'daily') saveDay();
   if (m === 'daily') {
@@ -552,7 +601,7 @@ const EST = () => TR('The board is our prepared estimate of what most people wou
 function render(fresh) {
   drawRiver(fresh);
   stage.innerHTML = '';
-  wrap.classList.toggle('asking', st.phase === 'ask');
+  document.body.classList.toggle('asking', st.phase === 'ask'); document.body.classList.toggle('told', st.phase === 'reveal');
   const n = st.picks.length;
   if (n < RUN) { stage.appendChild(h('div', { class: 'card intro' }, [h('h2', { text: 'The prompts didn\'t load' }), h('p', { text: 'Check your connection and reload the page.' })])); mb.info.textContent = ''; return; }
   mb.info.innerHTML = st.phase === 'intro' && !st.res.length ? '' : '<b>' + fmt(total()) + '</b> ' + TR('pts');
@@ -644,16 +693,20 @@ document.addEventListener('keydown', e => {
 
 // A phone keyboard that covers the page instead of resizing it (iPhone): keep the game above it.
 (function () {
-  const vv = window.visualViewport, g = $('game'); if (!vv) return;
-  function fit() { const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)); g.style.bottom = kb > 60 ? kb + 'px' : ''; if (kb > 60 && (scrollY || document.documentElement.scrollTop)) scrollTo(0, 0); const a = $('ans'); if (a && document.activeElement === a) try { a.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+  const vv = window.visualViewport, g = $('game'), b = document.body; if (!vv) return;
+  function fit() { const see = vv.height * vv.scale; b.classList.toggle('tiny', see <= 300); b.classList.toggle('sliver', see <= 220); b.style.setProperty('--vt', Math.max(0, Math.round(vv.offsetTop)) + 'px'); const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)); g.style.bottom = kb > 60 ? kb + 'px' : ''; if (kb > 60 && (scrollY || document.documentElement.scrollTop)) scrollTo(0, 0); const a = $('ans'); if (a && document.activeElement === a) try { a.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
   addEventListener('resize', fit);
-  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit);
+  vv.addEventListener('resize', fit); vv.addEventListener('scroll', fit); fit();
 })();
 
 // A new day while the page is open: an unfinished or finished daily screen from yesterday moves on when it is next looked at.
 document.addEventListener('visibilitychange', () => { if (!document.hidden && st && st.mode === 'daily' && st.day !== K.today() && (st.phase === 'intro' || st.phase === 'done')) start('daily'); });
 
-start('daily');
+// The frame and a loading line at once; the run starts when the prompts are in (or have failed to come: render() says so).
+drawRiver(); mb.set('daily', true);
+stage.appendChild(h('div', { class: 'card intro' }, [h('h2', { text: TR('What would most people say?') }), h('p', { role: 'status', text: TR('Loading the prompts…') })]));
+// (boards.js runs after prompts.js, so its turn is the moment both are done)
+['load', 'error'].forEach(t => $('boards').addEventListener(t, () => { takeBank(); ready = true; start(want); }));
 if (window.BackRoomLang) BackRoomLang.englishOnly(mb.info.parentNode);
 document.addEventListener('backroom:lang', () => { if (st && st.phase !== 'ask') render(); });
 

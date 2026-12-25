@@ -16,6 +16,9 @@ Jump on a phone; anyone still aboard drops automatically as it leaves the island
 (Space again, or automatically about 44 m up) and lands anywhere, on roofs and hillsides too. Then it's loot, build
 and fight until one is left.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **Island:** 240 × 240 m, with real terrain since map version 5 (hills, a ridge, cliffs, a reservoir and a shore: see
 Land) (it was 320 m until map version 2: the seven places were moved closer together as whole blocks on the 4 m
 grid, the buildings themselves are unchanged), about 40 s' run across and 57 s corner to corner at 6 m/s, built by
@@ -174,7 +177,9 @@ phases toward seeded centres, each pulled toward the middle if it would fall at 
 Drifter sets off; the last closes to nothing about 4¾ minutes in), and damage outside (health only) grows from 1 to
 15 a second. The Drifter's line starts and ends 230 m either side of a point within 37 m of the middle, so it's
 always over the sea at both ends. The minimap (tap it, or M, for the big map with place names) shows the circle, the
-next one (dashed), the Drifter's line with a little plane on it, and you.
+next one (dashed), the Drifter's line with a little plane on it, and you. On phones `#mapBox` needs its `z-index:1`:
+without it the look layer (`#tLook`) lies on top and takes the tap. Menu sliders put their value back when a touch
+turns into a scroll (`pointercancel`).
 
 **Rooms and matches:** each player writes only their own node `rooms/dz-<code>/players/<uid>`: `n, c, x, z, h, ts`
 always (as the shared rules expect), plus `y`, `p` (pitch), `hp`, `sh`, `st` (state: `l` lobby, `b` on the Drifter,
@@ -231,10 +236,17 @@ least two people): `add('matches', 1)`, `add('wins', 1)`, `max('kills', n)` (mos
 `name`, `col` (your colour), `sens`, `room`; keys in `keybinds:drop-zone`. Touch: a move stick, drag-to-look, Fire
 (Place, Use or Hit as it fits), Jump, Aim, Reload, an Open/Take/Swap button that appears when something's in reach,
 an Edit button that appears when the crosshair is on a build of yours, and the Crowbar, four slots and the scrap
-chip as buttons along the top (tap the chip to build: the three pieces appear next to it; tap it again, or a slot,
-to stop); the map is top right. Practice (offline) is the same match against 11 bots with no database at all, on its
+chip as buttons along the top (tap the chip to build: the three pieces come up round Place, see Phone screen; tap the
+chip or the lit piece again, or a slot, to stop); the map is top right. Practice (offline) is the same match against 11 bots with no database at all, on its
 own clock that stops while paused. A slow frame is played in steps of at most 1/20 s (up to a quarter of a second),
 since the Drifter and the storm run on the clock.
+
+**The sound mix (December 2026):** sounds go into `sfxBus`, and wind, storm, thunder and the plane into `ambBus`; both feed
+`master` (the player's volume) and then a limiter that stops a big fight from crackling. New sounds connect to `sOut()` or
+`ambBus`, never straight to the speakers. A sound that happens somewhere is wrapped in `sndAt(point)` and `sndAt()`: it comes
+from that side of the camera, and is duller far off or behind you. Your own sounds stay in the middle. `vary` makes each shot,
+pump, bolt, build and break a little different. The **Sound volume** slider (menu and pause) is saved as `driftfall:vol`, 0 to 1,
+0.8 by default, which is the loudness the game had before; 0 is silent. Nothing about sound is sent to other players.
 
 **Keeping it smooth (November 2026 audit):** every shader is compiled while the page loads (`warmShaders`, with the
 hidden meshes shown for a moment; the storm wall's used to compile, and freeze a frame, the first time it closed
@@ -367,7 +379,7 @@ because the arms hold every weapon in the pose the body is drawn in; the whole o
 the ground, in the hotbar and when you aim over the shoulder. `GUN_TIP[id]` is the end of the barrel: the flash, the
 tracer and the spent case are drawn from the weapon as it is held (`gunTip`, `gunPoint`), while the shot itself
 still starts at `muzzleOf` and what is sent is unchanged; looking down the rifles' sights the flash and the tracer
-start just under the sight, and a scope shows no flash. `animModel` adds the motion, all of it turning about the
+start just under the sight, and a scope shows no flash. `poseModel` adds the motion, all of it turning about the
 hand: `KICK[id]` (how far a shot shoves the weapon back, how far the muzzle jumps and how fast it settles; the
 crowbar has its own swing, `SWING`, see Body and animation), the pump of the Pump Shotgun and the bolt of the Bolt
 Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the case hopping out, `gunAct`; other
@@ -397,6 +409,93 @@ it. The three build pieces are only in the hotbar while you are building (`#slot
 `build` in the key settings, `toggleBuild`) or a tap on the scrap chip goes in with the piece you last used and
 comes back out, and Q/Z, F/X and C/E still go straight to a piece as before; a slot key, the crowbar or Aim leaves
 build mode and the pieces go away again.
+
+**Moves flow into each other (December 2026):** `poseModel` works out what a body should be doing now (it was
+`animModel`), and `animModel` around it eases the legs (`EASE_LEG`, 0.13 s) and the arms (`EASE_ARM`, 0.16 s) from where
+they were last drawn whenever that changes kind: `u.lk` for the legs (1 on the ground, 2 skydive, 3 a jump on foot, 4 and
+5 under a glider, 6 down) and `u.gk` for the item in the hands, which goes along with the right hand meanwhile. The
+arms are left alone during a crowbar swing. A new way of moving needs its own `u.lk`, or it snaps in. The stride's length
+and direction follow the speed over a twentieth of a second; a jump while running is a stride through the air (`u.hj`,
+the leading leg) that comes down on the leading foot. It is drawing only, the same for you, bots and other players;
+hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
+take-off, landing or glider opening went from 50 to 80 degrees to about 25.
+
+**Real steps, hits and falls (December 2026):** how the body moves on foot comes from motion capture, as small tables of
+numbers in `index.html` (no files to load) taken from the site's MotionKit; whose moves they are is in
+`motionkit/CREDITS.md`. `GAIT` is a walk, a jog and a sprint: the path of the foot seen from the hip, how low the hips
+are, and how the chest, hips, left arm and elbow turn. `gaitMix` picks the mix for a speed, `gaitLeg` says where a foot
+is, `legTo` bends the leg to get there. While a foot is down it goes back exactly as fast as the body goes forward, so
+it doesn't slide (`LEG_U`, the drawn leg, sets the length of a step, not `LEG_L`, which is only for crawling). The legs
+turn up to 46 degrees toward the way the body is moving and step sideways or backward for the rest (`u.lt_`). `hurtFx`
+is a hit seen on this screen, your own, a bot's, or from another player's `s` event (nothing new is sent): the chest is
+pushed the way the shot went and comes back (`FLINCH`), further for a head shot, and the other way for a shot in the
+legs, which takes them from under it. `fallPose` is a knockout: thrown over by 40 damage or more or a
+head shot (`FALLS.back`), otherwise the knees give way (`FALLS.limp`), backward or forward by where the shot came from,
+no further than there is room. Someone running keeps going for a step (a light hit then drops them the way they were
+running), and someone in the air comes down to the ground first (`F.air`); a crowbar's victim waits for the bar to land (`SWING_HIT`); somebody already down lies
+still. It is all drawing: hit areas, aim, speed and damage don't use any of it. With reduced motion there is no flinch
+and a knockout topples over as before. Against the sine curves it replaced: the body goes up and down 5 cm in a run
+instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
+before); one character costs about 0.001 ms more.
+
+**Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
+and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
+dances until the lobby (`cheerPose`). The leap and the two dances are motion capture from MotionKit (`jumpHigh`,
+`danceSilly`, `danceChicken`), kept as rows of numbers in `cheer.js`; the match's seed picks the dance, so every screen shows the
+same one. A victory pose from the Locker comes first. `cheerCamera` brings the view round to the front of them, to the side
+with the most room and no team-mate in the way (walled in on all sides it stays behind; far off, or with a wall on the way round, it
+cuts), with confetti
+(one instanced mesh, 150 strips, 70 on Fast and touch screens). `camTarget` gives everyone out of the match the winner to look at. The
+end screen waits 4.6 s (`cheerWait`; 2.8 s when nobody dances or a panel is up already) and, on a wide screen, stands on the left with the
+winner beside it (`#end.hero`). Meanwhile a winner's controls do nothing but the pause menu (`cheering`), and the rest of the HUD is hidden
+(`#hud.cheer`). A winner still in the plane or the air keeps the controls until they land; one who is down watches the team-mate who won.
+In Duos and Trios the "Knocked out" panel waits 1.8 s after the last of your team (`sqGone`), so the last fight ends with the dance.
+Knocked out, half a second on your own fall and then the view turns to whoever did it and closes in on them if they are in sight
+(`killCam`, until 2.9 s), with their name showing through walls; the message says the weapon and the distance, and the end screen
+also what they had left (`gotMe`). In Duos and Trios this is only for a shot that puts you straight out, not for bleeding out. The
+modes with rounds have no such end screen, so they say the weapon and the distance only.
+Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
+result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
+
+**Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
+round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
+shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
+shows none. It is worked out on your own screen from the hit you already receive; nothing is sent.
+
+**Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
+is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down
+from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one
+picture. Shots still go from the camera through the crosshair, so they land where you see it.
+
+**Jump (`wantsJump`):** a press up to 0.13 s before the feet touch down jumps as they do, and one up to 0.1 s after walking
+off an edge still jumps. Not while sliding down a cliff, and never a second jump in the air.
+`jumpClock` runs both times down every frame, before any early return of `updatePlayer`, so no press is left over from a
+flight in Creative, a round's end or being down.
+
+**Fire rate (`shotGap`):** the time between two shots is `WEAP[id].rate` rounded up to a whole sixtieth of a second, which
+is what it always came to at 60 pictures a second, and a gun that gets ready part-way through a picture carries the rest
+over to its next shot (`useHeld`). So every gun fires at the same pace at 24, 30, 45, 60, 120 and 144 pictures a second;
+before, an SMG held down fired 10 shots a second at 30, 12 at 60 and 13.3 at 144. Bots keep their own timing, and what the
+shot target's browser accepts (`acceptHit`) still goes by `rate`.
+
+**Computer screen (December 2026):** the menu puts each label beside its buttons and the name on one line (`#menu` under
+`(hover:hover) and (pointer:fine)`), so Quick match, Play in room and Practice are on the first screen in every mode and
+both languages from a 1280 × 665 window up; under 760 px high the intro goes, because the mode's text says the same. A
+name too long for its hotbar slot shrinks (`fitSlotName`, no smaller than 8.5 px; 6.5 on a phone) instead of being cut.
+On a computer it leaves 1 px spare, because the browser rounds the widths it reports and a fraction too much still cuts the
+name; in windows up to 960 px wide the name also gets the slot's side padding.
+
+**Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
+`#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the
+time (`#hud.building`). A computer keeps them in the hotbar; their places are under `body.touch`, because a bare
+`#slotwall{right:…}` moves them there too. The rounds left are on the Reload button instead of `#ammo`, which lay under
+the knockout list. `banner(…, low)` is for a banner in the middle of a fight (a knockout, the storm closing): on a phone
+it is small and below the crosshair (`#banner.low`); on a computer it is as it was. Slots widen with the screen (36 to
+54 px) and `fitSlotName` then shrinks a name that still doesn't fit. An aimed rifle sits nearer the middle on a tall
+screen (`syncLimbs`), where its usual place is out of view. A tap that ends before the next picture is drawn, which a
+slow phone can do, still lasts for one picture (`tButton`, `frameN`), so a quick Fire or Jump is never lost. Checked at
+320x568, 390x844, 568x320, 667x375 and 844x390 in English, and at 390x844 and 667x375 in Spanish, with nothing on top
+of anything else.
 
 **Land (November 2026, map version 5):** the island is no longer flat. `designLand()` fills a grid of heights (`TH`,
 one every 2 m, reaching 16 m past the 240 m square for the sea bed) and `terrainH(x, z)` reads it with the very
@@ -464,6 +563,24 @@ lowest level that passes (`landFit`), so a piece is never placed underground; on
 they always were. The rule that a piece isn't built where it would trap someone is unchanged and counts the skirt.
 Every browser has the same land, so everyone agrees which pieces are allowed and nothing new is sent.
 
+**Builds on roofs, indoors and upstairs (December 2026, map version 7):** a skirt used to run from any raised wall down to
+the bare land. On a roof that went through the whole building, so 99% of rooftop walls and every upstairs one were refused,
+and a second-storey wall sealed the door cut in the wall below it. Now only the lowest wall the land allows has a skirt: none
+where a wall could stand one level below (`skirtOf`, foot `LOW`, 1.5 m, or more above the land). That asks the land and never
+what is built, so a broken lower wall leaves a hole and a late joiner gets the same builds. A wall is stopped only by what
+stands between 1.5 m and 3.65 m above its foot and more than 0.3 m from its ends: it may cross a crate or a roof's edge, run
+into a ceiling and end inside a building's outer wall. A ramp may go over something low that stays under its slope
+(`rampClears`), not over a crate that would block its foot. Nothing up to 1.3 m across (a trunk, a post) stops any build. A
+building's own walls still do. Walls are drawn 2 cm low so their tops don't show through the floor above. A page on version 6
+doesn't share matches with one on 7.
+
+**Which ramp you get (December 2026):** `playerBuildSpec` only picks the piece, so none of this is a rule and the map version
+stays. On a ramp already (`rampUnderfoot`), the next one joins its top. It used to round your height down when you were low on a
+ramp, so running up also built a ramp a level too low at every step, at double the scrap. From the bare ground, `rampMeets`
+walks ahead over the land and asks whether you would end up on the ramp (a foot more than a step up, one over your head and a
+cliff all say no); if not, `rampNear` looks for one you would: the one leading up to that foot, or the next one up the hill.
+What is left out of reach is mostly cliffs, and land where every lower ramp would be buried (`landOk`).
+
 **Bots on the land:** `buildNav()` cuts the island into 4 m cells and closes the ones that are cliff, inside a
 building, or filled by a boulder, the dam's wall or the foot of a stair; when the straight line to a goal crosses a
 closed cell (`landClear`), `landPath()` finds a way round (A*, run only when a bot picks a goal) and hands back a
@@ -471,6 +588,20 @@ few corners to walk through. Deep water costs three times as much as land and hi
 two places to wander to, a bot usually takes the higher. Held up by a trunk or a corner, a bot steps to one side,
 then the other, before giving up. In stepped bots-only matches (tests only: `__dz.step`, `STUCK_LOG`) no bot gave up
 on a goal.
+
+**Bots indoors (practice only for now, `inOn`):** `inPath()` looks for a way through one building over a 2 m grid (A*). Every
+step is tried with the rules a body moves by (`inWalk`: walls, stairs, headroom, one jump over a low wall, a drop to the floor
+below), so what it finds can be walked. Steps are remembered (`inN`), worked out a few at a time while the bots are on the plane
+(`inWarm`), and forgotten round a piece of the map or a build that breaks or goes up (`inTouch`). A building's balconies and
+landings count as part of it (`inBld`). With no way there, the bot leaves that thing alone for 25 s. Caught indoors it looks for a
+way again (`inAgain`); out on the land it first breaks the build in its way, as ever, or a row of walls in front of a door keeps
+bots out for good. When a boulder stands before the only door (the building at x 100-108, z 192-200) no step starts there: the bot goes up to
+the door the old way, breaks what is in it, and the look begins just inside. Bots reach for a chest only from its own floor (the
+check used to be flat, and a roof over a chest was no roof). A bot sticks to the loot it
+is going for unless something else is a good deal nearer, and with the storm about to move it stays well inside the next circle:
+both used to have it turning round on the spot. Over whole matches of 11 bots, the time spent stuck went from 24% (8 matches) to
+about 0.2% (26 matches; none at all in the last 8). They also find more guns, so practice is a bit harder. Online, the bots of Duos, Trios and the other modes
+still find their way as before: changing that needs an owner's go-ahead.
 
 **Maps:** `buildMapBg` draws the minimap and the big map from the land itself: sea by depth, sand, grass that pales
 with height, rock on steep faces, tracks and paving from the control map, lit from the north-west so slopes read,
@@ -622,8 +753,7 @@ and at the skirt, 1.7 million moves, doors walked through where the land allows 
 doesn't), and 8 floors and 8 ramps in every shape; whole pieces compared number for number with the page before (37
 pieces on flat and sloping ground, 444,000 moves and 11,100 rays, all identical). Weak or not done: the first wall
 on rising ground can still show as little as 1.5 m above it (the land rule from map version 5 was left alone); you
-still start with 30 scrap, three pieces, so a build fight needs the crowbar first; on a phone the build pieces are
-still behind the scrap chip; a body that another player's build lands on can still be left inside it (as before:
+still start with 30 scrap, three pieces, so a build fight needs the crowbar first; a body that another player's build lands on can still be left inside it (as before:
 only this browser's own builds and edits are refused).
 
 **Spanish (November 2026):** the whole game has Spanish through `../lang.js` (switch in the menu's settings and the
@@ -633,3 +763,6 @@ Locker are translated by lang.js, while the HUD, banner and kill feed are `data-
 are never translated, nothing translated is sent, and a weapon's rarity is written out per weapon in es.js because
 Spanish adjectives agree with the noun (`'Rare Pump Shotgun'`), with an extra shorter word (`'Shotgun (tight)'`) for
 the narrowest phone slots.
+
+**Two controls lists (December 2026):** the menu's Controls has one list for a touch screen (`dl.keys.tOnly`, the names on the buttons) and
+one for keys (`dl.keys.kbOnly`). When a control changes, change both.

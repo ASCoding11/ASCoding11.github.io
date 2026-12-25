@@ -36,3 +36,340 @@ smorrebrod
 karelian pasty
 aebleskiver
 smorgastarta
+
+[add]
+Kanelbulle|kanelbullar
+Kardemummabulle|cardamom bun
+Mazarin
+Biskvi
+Mandelmusslor
+Toscakaka|tosca cake
+Silviakaka
+Inlagd sill
+Senapssill|mustard herring
+Matjessill|matjes herring
+Gubbrora
+Vasterbottensostpaj|vasterbotten cheese pie
+Kaldolmar
+Rarakor
+Korv stroganoff
+Plattar
+Blodpudding
+Sjomansbiff|sailor's beef
+Dillkott
+Fiskgratang
+Laxpudding
+Lojrom|vendace roe
+Vastkustsallad
+Vortbrod
+Kavring
+Saffransbrod|saffron bread
+Julskinka|christmas ham
+Julbord
+Glogg
+Saft
+Bregott
+Messmor
+Mesost
+Ahlgrens bilar|bilar
+Polly
+Plopp
+Kexchoklad
+Marabou
+Japp
+Djungelvral
+Gott och blandat
+Appelkaka
+Risgrynsgrot|rice porridge
+Ris a la Malta
+Mannagrynsgrot
+Havregrynsgrot
+Valling
+Langfil
+Lapskaus
+Fiskesuppe|bergen fish soup
+Fiskekaker|norwegian fish cakes
+Fiskepudding
+Plukkfisk
+Kjottkaker
+Medisterkaker
+Risgrot
+Riskrem
+Skillingsbolle
+Kvaefjordkake|world's best cake
+Blotkake
+Lompe
+Gamalost
+Pultost
+Nokkelost
+Norvegia
+Mills kaviar
+Makrell i tomat
+Polse i lompe
+Grandiosa
+Smash
+Stratos
+Firklover
+Seigmenn
+Pepperkaker
+Fenalar
+Spekemat
+Vossakorv
+Sylte
+Pannekaker
+Svele
+Juleribbe
+Surkal
+Hvalbiff
+Fransk hotdog
+Ristet hotdog
+Kammerjunkere
+Brunede kartofler|caramelized potatoes
+Rodkal|danish red cabbage
+Tarteletter
+Hakkebof
+Fiskefrikadeller
+Rullepolse
+Romkugler
+Traestammer
+Othellolagkage
+Lagkage
+Brunkager
+Vaniljekranse
+Danbo
+Rygeost
+Samso cheese
+Mycella
+Castello cheese
+Ga-Jol
+Anthon Berg
+Toms chocolate
+Guldbarre
+Skildpadde
+Pingvin lakrids
+Lakrids by Bulow
+Stegt rodspaette|fried plaice
+Roget al|smoked eel
+Kryddersild
+Karrysild
+Akvavit|aquavit
+Karjalanpaisti
+Piparkakut
+Sima
+Silakka|baltic herring
+Muikku|vendace
+Paistetut muikut
+Graavilohi
+Savulohi
+Kalakeitto
+Lohikiusaus
+Kaalikaaryleet
+Pinaattiohukaiset|spinach pancakes
+Lettu
+Rieska
+Hapankorppu
+Saaristolaisleipa
+Lihapiirakka
+Kotikalja
+Fazer Blue|fazerin sininen
+Geisha chocolate
+Tyrkisk Peber
+Pantteri
+Marianne candy
+Dumle
+Jenkki
+Oltermanni
+Turunmaa cheese
+Atomi doughnut
+Nakki
+Lenkkimakkara
+Saunamakkara|sauna sausage
+Lifrarpylsa
+Blodmor
+Brennivin
+Hverabraud
+Lundi|puffin
+Svartfugl
+Astarpungar
+Noi Sirius
+Draumur
+Thristur
+Appelsin
+Rjupa|ptarmigan
+Hamborgarhryggur
+Hjonabandssaela
+Kanilsnudar
+Kaest skata|fermented skate
+Bidos
+Gahkku
+Suovas
+Reindeer jerky
+Rose hips
+Elderflower cordial
+Sea buckthorn
+Pike
+Perch
+Zander
+Burbot roe
+Whitefish roe
+Lumpfish roe
+Mackerel
+Halibut
+Plaice
+Haddock
+Eel
+Trout
+Pollock
+Saithe
+Mussels
+Oysters
+Scallops
+Chanterelles
+Porcini
+Lingonberry juice concentrate
+Fruit soup
+Sweet soup|sotsuppe
+Rhubarb soup
+Rhubarb pie
+Rhubarb crumble
+Apple cake
+Almond cake
+Sponge cake
+Cream cake
+Marzipan
+Marzipan cake
+Licorice pipes
+Turkish pepper
+Swedish berries candy
+Gummy cars
+Pick and mix|lordagsgodis
+Fika
+Coffee bread
+Vetebrod
+Bulle
+Dammsugare|vacuum cleaner cake
+Arraksboll
+Kanelkaka
+Sockerkaka
+Sandkaka
+Mjuk pepparkaka
+Hallonsnittar
+Kokostoppar
+Havreflarn
+Spritsar
+Finska pinnar
+Brysselkex
+Kolasnittar
+Chokladsnittar
+Pepparnotter
+Klenater
+Struvor
+Munkar
+Tunnbrod
+Hardbrod
+Wasa crispbread
+Leksands knacke
+Polarbrod
+Pagen bread
+Gifflar
+Skorpor
+Polar bread
+Rye crisp
+Lingonberry sauce
+Brown gravy
+Cream sauce
+Dill sauce
+Horseradish sauce
+Mustard sauce
+Sweet mustard
+Skagenrora
+Lobster soup
+Crayfish tails
+Shrimp sandwich
+Pickled cucumber
+Pressgurka
+Pickled beets
+Rodbetssallad|beetroot salad
+Egg and anchovy
+Eggs with caviar
+Cold smoked salmon
+Hot smoked salmon
+Cured salmon
+Salted cod
+Lutefisk with bacon
+Boiled potatoes
+New potatoes
+Dill potatoes
+Mashed potatoes
+Rotmos|mashed rutabaga
+Rutabaga
+Swede mash
+Kalpudding
+Leverbiff
+Kottbullar med potatismos
+Isterband with stewed potatoes
+Stuvad potatis
+Stuvade makaroner
+Makaronipudding
+Falukorv with macaroni
+Korv med brod
+Grillkorv
+Tunnbrodsrulle with mashed potatoes
+Open sandwich
+Danish hot dog
+Polsevogn hot dog
+Remoulade hot dog
+Agurkesalat|danish cucumber salad
+Hvid sovs
+Persillesovs|parsley sauce
+Brun sovs
+Stuvet hvidkal
+Grydesteg
+Morbradbof
+Stegt and|roast duck
+Flaeskesteg with crackling
+Risengrod
+Gammeldags aeblekage
+Studenterbrod
+Napoleonshat
+Medaljer
+Kaj kage
+Kajkage
+Kokosboller
+Hveteboller
+Sirupssnipp
+Serinakaker
+Berlinerkranser
+Fastelavnsbolle
+Kanelstang
+Frosnapper
+Rundstykke
+Lohipiirakka|salmon pie
+Lanttukukko
+Kjotbollur
+Fiskibollur
+Lummur
+Snudur
+Mysingur
+Pannkakstarta
+Napoleonbakelse
+Bondkakor
+Kolakakor
+Syltkakor
+Tynnlefse
+Kjottboller
+Pepparkaksdeg
+Julgodis
+Polkagrisar
+Mumsmums
+Dajm cake|daim cake
+Delicatoboll
+Lakritsfabriken
+Malaco
+Cloetta
+Abba fish
+Felix ketchup
+Bostongurka
+Slottsstek
+Rimmad lax
+Lax med dillstuvad potatis

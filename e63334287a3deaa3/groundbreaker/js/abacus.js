@@ -5,8 +5,10 @@
 (function () {
   'use strict';
   var T = THREE, at = GB.Bits.at, BLK = [.030, .028, .045], BLK2 = [.075, .068, .10], BRS = [.62, .40, .13], CHK = [.92, .90, .84];
+  function frame() { return GB.Ink.wrap(new T.MeshLambertMaterial({ vertexColors: true }), { stroke: 4, key: 'abacus' }); }
+  GB.R.early.push(function () { return new T.Mesh(GB.Bits.geo([[new T.BoxGeometry(1, 1, 1), new T.Matrix4(), BLK]]), frame()); }, function () { return new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), GB.Ink.plain('#2a2338'), 1); });
   GB.Abacus = function (o) {
-    var w = o.w || 420, n = o.rods || 11, d = w * .56, th = w * .045, geos = [], bx = function (a, b, c) { return new T.BoxGeometry(a, b, c); }, mat = GB.Ink.wrap(new T.MeshLambertMaterial({ vertexColors: true }), { stroke: 4, key: 'abacus' });
+    var w = o.w || 420, n = o.rods || 11, d = w * .56, th = w * .045, geos = [], bx = function (a, b, c) { return new T.BoxGeometry(a, b, c); }, mat = frame();
     [-1, 1].forEach(function (s) { geos.push([bx(w, th * 1.5, th), at(0, 0, s * d / 2), BLK], [bx(th, th * 1.7, d + th), at(s * w / 2, 0, 0), BLK], [bx(w * .97, th * .16, th * 1.05), at(0, th * .5, s * d / 2), BRS]); }); geos.push([bx(w, th * .8, th * .6), at(0, 0, -d * .2), BLK2], [bx(w * .97, th * .1, th * .16), at(0, -th * .42, -d * .2), BRS]); for (var q = 0; q < 60; q++) geos.push([bx(th * .03, th * .02, th * .16), at((q - 30) * th * .11 + Math.floor(q / 5) * th * .10, -th * .405, -d * .2 + th * (q % 2 ? .19 : .185), 0, q % 5 === 4 ? .9 : 0, 0), CHK]);
     for (var i = 0; i < 40; i++) geos.push([bx(th * .10, th * .7, th * .06), at(-w * .46 + (i % 5) * th * .22 + Math.floor(i / 5) * w * .122, 0, d / 2 + th * .52, 0, 0, i % 5 === 4 ? 1.05 : 0), CHK]);
     for (i = 0; i < n; i++) geos.push([new T.CylinderGeometry(th * .10, th * .10, d, 6), at(-w * .44 + i * w * .88 / (n - 1), 0, 0, Math.PI / 2), BRS]);

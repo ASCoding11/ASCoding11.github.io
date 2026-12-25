@@ -45,3 +45,391 @@ periwinkle
 delphinium
 moonflower
 foxglove
+
+[add]
+Blue star creeper
+Blue-eyed grass
+Love-in-a-mist|nigella
+Scilla
+Siberian squill
+Glory-of-the-snow|chionodoxa
+Brunnera|siberian bugloss
+Lungwort|pulmonaria
+Bugle|ajuga
+Vinca
+Russian sage
+California lilac|ceanothus
+Blue salvia
+Lithodora
+Blue marguerite|felicia
+Swan River daisy|brachyscome
+Browallia
+Wishbone flower|torenia
+Nemophila
+Honeywort|cerinthe
+Sea holly|eryngium
+Globe thistle|echinops
+Veronica
+Campanula
+Balloon flower|platycodon
+Jacob's ladder|polemonium
+Spiderwort|tradescantia
+Dayflower|commelina
+Pickerelweed
+Blue lotus
+Water lily
+Blazing star|liatris
+Purpletop vervain|verbena bonariensis
+Penstemon
+Liriope|lilyturf
+Lantana
+Pentas
+Madagascar periwinkle
+Gaura
+Tree mallow|lavatera
+Mallow
+Musk mallow
+Sweet William
+Stock|matthiola
+Dame's rocket|sweet rocket
+Honesty|lunaria
+Aubrieta
+Rock cress|arabis
+Saxifrage
+Thrift|sea pink
+Primula
+Hawthorn blossom|may blossom
+Blackthorn blossom
+Elderflower
+Cow parsley
+Wood anemone
+Wood sorrel
+Greater stitchwort
+Bindweed
+Bramble flower
+Dog rose
+Ragged robin
+Red campion
+White campion
+Herb Robert
+Cuckooflower|lady's smock
+Common mallow
+Fireweed|rosebay willowherb
+Himalayan balsam
+Teasel
+Knapweed
+Devil's-bit scabious
+Field scabious
+Harebell
+Viper's bugloss
+Self-heal|selfheal
+Ground ivy
+Water forget-me-not
+Brooklime
+Germander speedwell
+Meadow cranesbill
+Wild garlic|ramsons
+Summer snowflake
+Spring snowflake
+Star of Bethlehem
+Amaryllis
+Belladonna lily
+Nerine
+Crinum lily
+Spider lily
+Rain lily
+Christmas cactus
+Easter cactus
+Desert rose|adenium
+Mandevilla
+Star jasmine
+Orange blossom
+Lemon blossom
+Almond blossom
+Peach blossom
+Plum blossom
+Pear blossom
+Quince blossom
+Redbud
+Catalpa
+Horse chestnut flower
+Black locust blossom
+Empress tree|paulownia
+Silk tree
+Orchid tree|bauhinia
+Pink trumpet tree
+Silk floss tree
+Princess flower|tibouchina
+Lisianthus|eustoma
+Ranunculus
+Stargazer lily
+Casa Blanca lily
+Madonna lily
+Regal lily
+Martagon lily
+Oriental lily
+Trumpet lily
+Sacred lotus
+Gloxinia
+Cape primrose|streptocarpus
+Moth orchid|phalaenopsis
+Dendrobium
+Cattleya
+Vanda orchid
+Cymbidium
+Pansy orchid|miltonia
+Zygopetalum
+Lady's slipper orchid
+Bee orchid
+Pyramidal orchid
+Common spotted orchid
+Marsh orchid
+Ghost orchid
+Damask rose
+Cabbage rose
+Moss rose
+Musk rose
+Tea rose
+Rugosa rose
+Iceberg rose
+Banksia rose
+Climbing rose
+Wild rose
+Tree peony
+Sarah Bernhardt peony
+Angelique tulip
+Queen of the Night tulip
+Parrot tulip
+Annabelle hydrangea
+Limelight hydrangea
+Endless Summer hydrangea
+Nelly Moser clematis
+Jackmanii clematis
+Common lilac
+Hardy hibiscus
+Swamp rose mallow
+Cafe au lait dahlia
+Michaelmas daisy
+Bachelor's button
+Ice plant
+Livingstone daisy
+Portulaca
+African daisy|osteospermum
+Marguerite daisy
+Gerbera daisy
+Painted daisy
+Feverfew
+Bee balm|monarda
+Hyssop
+Anise hyssop|agastache
+Rosemary flower
+Thyme flower
+Chive blossom
+Heliotrope
+Fuchsia
+Butterfly pea
+Tufted vetch
+Sainfoin
+Red clover
+Alfalfa flower
+Blue flax
+Iceland poppy
+Shirley poppy
+Blue mist shrub|caryopteris
+Blue hibiscus
+Blue daze|evolvulus
+Bluestar|amsonia
+False indigo|baptisia
+Pasque flower
+Christmas rose
+Camassia|camas
+Snake's head fritillary
+Globemaster allium
+Sea lavender
+Water violet
+Bogbean
+Butterwort
+Saffron crocus
+Night-blooming jasmine
+Queen of the night|night-blooming cereus
+Angel's trumpet
+Datura
+Pink evening primrose
+Flowering tobacco|nicotiana
+Creeping phlox
+Garden phlox
+Dead nettle|lamium
+White dead-nettle
+Bergenia
+Astrantia
+Japanese anemone
+Kaffir lily|schizostylis
+Stokes' aster|stokesia
+Cupid's dart|catananche
+Globe amaranth|gomphrena
+Strawflower
+Waxflower
+Boronia
+Manuka flower|tea tree flower
+Heath|erica
+Pieris
+Deutzia
+Weigela
+Spiraea
+Bridal wreath
+Mock orange|philadelphus
+Viburnum
+Snowball bush
+Daphne
+Abelia
+Escallonia
+Hebe
+Butterfly bush|buddleia
+Chaste tree|vitex
+Rowan flower
+Kousa dogwood
+Serviceberry
+Snowbell
+Silverbell
+Fringe tree
+Yoshino cherry
+Kwanzan cherry
+Sakura
+Ume blossom
+Japanese iris
+Siberian iris
+Bearded iris
+Dutch iris
+Louisiana iris
+Dwarf iris
+Crested iris
+Spanish lavender
+English lavender
+Lavandin
+Hidcote lavender
+Munstead lavender
+Viola
+Johnny jump-up
+Bacopa
+Diascia|twinspur
+Nemesia
+Calibrachoa|million bells
+Cineraria
+Orchid cactus
+Hoya|wax plant
+Bridal veil
+Bouvardia
+Sweet scabious
+Godetia|clarkia
+Mexican petunia|ruellia
+Mexican sage
+Blue ginger
+Jacaranda tree
+Lilac vine|hardenbergia
+Clerodendrum
+Bleeding glory bower
+Coral vine
+Wax begonia
+Rieger begonia
+New Guinea impatiens
+Oxalis
+Shamrock flower
+Lewisia
+Sea campion
+Moss campion
+Alpine forget-me-not
+Alpine clematis
+Snow-in-summer
+Lamb's ear flower
+Pussytoes
+White yarrow
+Pearly everlasting
+Boneset
+Ironweed
+Blue lettuce
+Blue toadflax
+Purple toadflax
+Purple coneflower
+White coneflower
+Prairie smoke
+Shooting star|dodecatheon
+Bitterroot
+Spring beauty
+Bloodroot
+Twinleaf
+Mayapple flower
+Dutchman's breeches
+Squirrel corn
+Rue anemone
+False rue anemone
+Foamflower
+Bishop's cap
+Wild geranium
+Black cohosh
+Turtlehead
+Obedient plant
+Great blue lobelia
+Blue mistflower
+Wild bergamot
+Blue curls
+Skullcap
+Mountain mint
+Hoary vervain
+Rose verbena
+Wild petunia
+Phacelia
+Scorpionweed
+Desert bluebells
+Owl's clover
+Chinese houses
+Fairy duster
+Desert willow
+Texas mountain laurel
+Winecup
+Pink windmill
+Prairie clover
+Leadplant
+Blue wild indigo
+Lupine Russell hybrids|russell lupin
+Delphinium Pacific Giant
+Canterbury bells
+Peach-leaved bellflower
+Clustered bellflower
+Dalmatian bellflower
+Serbian bellflower
+Chinese forget-me-not
+Anchusa
+Bugloss
+Comfrey
+Oyster plant
+Hound's tongue
+Blue anise sage
+Black and Blue salvia
+Mealycup sage
+Clary sage
+Meadow sage
+Nepeta Walker's Low
+Catnip flower
+Lavender Grosso
+Thai basil flower
+Basil flower
+Oregano flower
+Marjoram flower
+Garlic chive flower
+Onion flower
+Leek flower
+Pea blossom
+Bean blossom
+Potato flower
+Eggplant flower
+Strawberry blossom
+Raspberry flower
+Blueberry blossom
+Cranberry flower
+Coffee blossom
+Tea flower
+Cotton flower
+Passion fruit flower
+Kiwi flower
+Buckwheat flower
+Radish flower

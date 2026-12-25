@@ -574,6 +574,119 @@ Polyhedral dice
 D100
 Zocchihedron
 Truncated triangular bipyramid
+Great truncated icosahedron
+Rhombic hexecontahedron
+Triakis truncated tetrahedron
+Tetrated dodecahedron
+Pyramid frustum
+Hexagonal prism tube
+Octagonal tube
+Square tube
+Triangular tube
+Cubic shell
+Elliptic cylinder tube
+Oblique cuboid
+Rhomboidal prism
+Square cupola dome
+Truncated square pyramid
+Truncated triangular pyramid
+Truncated hexagonal pyramid
+Pentagonal wedge
+Hexagonal wedge
+Trirectangular tetrahedron
+Orthoscheme
+Hill tetrahedron
+Sommerville tetrahedron
+Heronian tetrahedron
+Right tetrahedron
+Small icosihemidodecacron
+Great dodecahemicosacron
+Truncated tetrakis cube
+Elongated octahedron
+Square gyrobianticupola
+Biscribed pentakis dodecahedron
+Pentakis icosidodecahedron
+Truncated triakis icosahedron
+Truncated pentakis dodecahedron
+Chamfered truncated octahedron
+Rectified truncated icosahedron
+Cantellated cube
+Cantellated dodecahedron
+Omnitruncated cube
+Omnitruncated dodecahedron
+Expanded dodecahedron
+Expanded octahedron
+Bevelled cube
+Bevelled dodecahedron
+Dyakis dodecahedron|diploid
+Tetrakaidecahedron
+Triple torus
+Right triangular prism
+Oblique triangular prism
+Star pyramid
+T-shaped prism
+U-shaped prism
+Quarter cylinder
+Small hexagrammic hexecontahedron
+Great dodecahemidodecacron
+Great hexacronic icositetrahedron
+Small hexacronic icositetrahedron
+Great deltoidal icositetrahedron
+Great inverted pentagonal hexecontahedron
+Small ditrigonal dodecacronic hexecontahedron
+Great ditrigonal dodecacronic hexecontahedron
+Great disnub dirhombidodecacron
+Tetradyakis hexahedron
+Great icosihemidodecacron
+Small dodecahemicosacron
+Icosihenagonal prism
+Icosidigonal prism
+Pentacontagonal prism
+Hectagonal prism
+Hemispherical shell
+Torus of revolution
+Schwarz surface
+Kummer surface
+Clebsch surface
+Cayley surface
+Barth sextic
+Spherical spiral|loxodrome
+Hyperboloid of revolution
+Cone of revolution
+Cylinder of revolution
+Escher's solid
+Triangular bifrustum
+Handlebody
+Rhombic pyramid
+Trapezoidal pyramid
+Capped octahedron
+Half cone
+Semi-ellipsoid
+Tetracontagonal prism
+Tetracontagonal pyramid
+Tetracontagonal antiprism
+Tetracontagonal bipyramid
+Pentacontagonal pyramid
+Pentacontagonal antiprism
+Pentacontagonal bipyramid
+Hexacontagonal prism
+Hexacontagonal pyramid
+Hexacontagonal antiprism
+Hexacontagonal bipyramid
+Hectagonal pyramid
+Hectagonal antiprism
+Hectagonal bipyramid
+Icosihenagonal pyramid
+Icosidigonal pyramid
+Icosihenagonal antiprism
+Icosidigonal antiprism
+Icosihenagonal bipyramid
+Icosidigonal bipyramid
+Icositrigonal prism
+Icosipentagonal prism
+Icosihexagonal prism
+Icosioctagonal prism
+
 
 [drop]
 # Not 3D shapes: a map grid system, 3D-modelling terms, an idea about pairs of polyhedra, a colouring scheme, a

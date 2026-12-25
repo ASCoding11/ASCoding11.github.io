@@ -55,3 +55,618 @@ Tennis ball
 Helipad
 Spider-Man
 Stork
+
+[add]
+Asphalt shingles
+Wood shakes|cedar shakes
+Terracotta tiles
+Spanish tiles
+Concrete tiles
+Copper roof
+Tin roof
+Corrugated iron|corrugated metal
+Standing seam
+Rubber membrane|EPDM
+Green roof
+Living roof
+Roof garden|rooftop garden
+Rooftop bar
+Rooftop pool|rooftop swimming pool
+Rooftop terrace|terrace
+Rooftop deck|roof deck
+Widow's walk
+Belvedere
+Lantern (roof)|roof lantern
+Parapet
+Battlements
+Crenellations
+Finial
+Pinnacle
+Cresting
+Ridge vent
+Soffit
+Fascia
+Eaves
+Overhang
+Valley
+Hip
+Gable
+Gable end
+Ridge
+Ridgeline
+Dormer
+Roof window
+Solar water heater|solar hot water
+Wind turbine
+Weathercock|weather rooster
+Rooster weathervane
+Chimney cap
+Chimney pot
+Spark arrestor
+Chimney flue|flue
+Smoke
+Steam
+Stovepipe
+Plumbing vent|vent stack
+Attic fan
+Swamp cooler
+HVAC unit
+Rooftop unit
+Cooling tower
+Water tank
+Satellite
+Radio antenna
+TV aerial|aerial
+Rabbit ears
+Weather station
+Lightning conductor
+Snow guards
+Snow rake
+Snow load
+Icicles
+Ice dam
+Frost on the roof
+Rain
+Raindrops
+Pigeons
+Pigeon spikes|bird spikes
+Starlings
+Magpie
+Blackbird
+Cardinal
+Blue jay
+Mockingbird
+Finch
+Swallow
+Swift
+Martin house|purple martin house
+Birdhouse
+Bird feeder
+Pelican
+Heron
+Cormorant
+Kestrel
+Falcon|peregrine falcon
+Osprey
+Owl box
+Bat box
+Squirrel nest|drey
+Chipmunk
+Possum
+Lizard
+Gecko
+Cat on a hot tin roof|cat on a hot tin roof
+Kitten
+Dog (stuck)|dog on the roof
+Monkey (wild)
+Goats on the roof|goat on a roof
+Bear
+Mountain lion
+Ants
+Termites
+Beetles
+Cockroach
+Hornet nest
+Bees
+Mosquitoes
+Fly
+Butterfly
+Moth
+Ladybug
+Snail
+Slug
+Lichen
+Mushrooms
+Fungus
+Seedling
+Sapling
+Tree branch
+Overhanging tree
+Fallen branch
+Twigs
+Bark
+Sap
+Pollen
+Petals
+Cherry blossoms
+Maple seeds|helicopter seeds|whirlybirds
+Walnuts
+Apples
+Oranges
+Coconuts
+Lemons
+Mangoes
+Toy car
+Action figure
+Lego
+Doll
+Nerf ball
+Ping pong ball
+Badminton birdie
+Whiffle ball
+Bouncy ball
+Rubber ball
+Lacrosse ball
+Hockey puck
+Dart
+Arrow
+Rocket
+Firework
+Sparkler
+Lantern
+Sky lantern
+Paper lantern
+Shoes thrown on roof
+Sneakers
+Flip flop
+Glove
+Mitten
+Jacket
+Shirt
+Towel
+Blanket
+Pillow
+Bedsheet
+Lawn chair
+Lounge chair
+Deck chair
+Umbrella table
+Patio umbrella
+Planter
+Planter boxes
+Herb garden
+Tomato plants
+Raised beds
+Rooftop farm
+Chickens
+Chicken coop
+Pigeon coop|pigeon loft|dovecote
+Dog run
+Rooftop bar sign
+Neon sign
+Logo
+Rooftop billboard|sign on the roof
+Clocktower|clock tower
+Bell tower
+Minaret
+Onion dome
+Crescent
+Ornament
+Lights
+Icicle lights
+Light-up reindeer
+Santa's sleigh|Santa and sleigh
+Santa's boots
+Wreath
+Garland
+Light-up star
+Inflatable reindeer
+Halloween spider|giant spider
+Witch's hat
+Skeleton
+Bat decorations
+Jack-o'-lantern
+Easter bunny
+Flagpole
+American flag
+Pride flag
+Pirate flag
+Wind sock|windsock
+Wind chime
+Wind spinner
+Pinwheel
+Rooster
+Owl decoy
+Plastic owl
+Hawk decoy
+Scarecrow
+Gargoyle statue
+Chimera
+Grotesque
+Cherub
+Saint statue
+Eagle statue
+Rooftop sculpture
+Roof tiles
+Broken tiles
+Missing shingles
+Cracked shingles
+Blue tarp
+Plastic sheeting
+Sandbags
+Tires (holding down a roof)|tires on a roof
+Rocks
+Stones
+Bricks (loose)
+Roofing nails
+Staples
+Shingle remover
+Pry bar|crowbar
+Utility knife
+Tape measure
+Chalk line
+Roof jacks
+Toe boards
+Guardrail
+Fall arrest system
+Anchor point
+Hard hat
+Knee pads
+Work boots
+Tool belt
+Toolbox
+Compressor hose
+Air hose
+Extension cord
+Roof brackets
+Wheelbarrow
+Dumpster chute
+Crane
+Cherry picker
+Bucket truck
+Hose
+Pressure washer
+Leaf blower
+Shop vac
+Gutter scoop
+Gutter cleaner
+Window cleaner
+Chimney sweep brush
+Satellite installer
+Solar installer
+Inspector with a clipboard
+Home inspector
+Insurance adjuster
+Construction worker
+Workman
+Contractor
+Carpenter
+Plumber
+HVAC tech
+Cable guy
+Rescue worker
+Search and rescue
+Sniper
+Spy
+Cat burglar
+Thief
+Rooftop runner
+Free runner
+Daredevil
+Stuntman
+Photographer
+Filmmaker
+Movie crew
+Band playing|rooftop concert
+Rooftop party
+Wedding
+DJ
+Yoga class
+Astronomer
+Telescope dome
+Observatory
+Kid flying a kite
+Child
+Teen
+Neighbor
+Grandpa
+Mom
+Rooftop dining
+Rooftop cafe
+Rooftop cinema
+Rooftop garden party
+Fire escape
+Roof hatch
+Roof access door
+Stairwell
+Elevator shaft
+Machine room
+Water heater
+Boiler
+Smokestack
+Steam vent
+Exhaust stack
+Kitchen exhaust
+Grease
+Rooftop helipad
+Rescue helicopter
+Air ambulance
+Beacon light|aircraft warning light
+Red blinking light
+Antenna mast
+Mast
+Cell antenna
+5G antenna
+Microwave dish
+Radar dome
+Spotlight
+Searchlight
+Bat-Signal|Bat signal
+Floodlight
+Security light
+Motion sensor light
+Alarm
+Siren
+Loudspeaker
+Tornado siren
+Rooftop sign letters
+Stars and moon
+Shooting star
+Meteor
+Northern lights|aurora
+Snowflakes
+Sleet
+Snowdrift
+Mud
+Sand
+Ash
+Volcanic ash
+Soot
+Debris
+Shingle debris
+Wind damage
+Storm damage
+Hole in the roof
+Patchwork
+Sagging roof
+Bird droppings
+Feathers
+Eggshells
+Bird bath
+Wasps' nest
+Paper wasp nest
+Vines
+Ivy
+Wisteria
+Climbing roses
+Bougainvillea
+Grapevine
+Pumpkin vine
+Cactus
+Succulents
+Sedum
+Wildflowers
+Dandelions
+Clover
+Tree seedling
+Tree growing out of a gutter
+Weathervane arrow
+Compass rose
+Copper rooster
+Horse weathervane
+Whale weathervane
+Ship weathervane
+Witch weathervane
+Rooftop tent
+Roof box|cargo box
+Kayak
+Bikes
+Roof rack
+Mattress on a car
+Furniture tied down
+Couch
+Christmas wreath on a car|reindeer antlers on a car
+Car antenna
+Shark fin antenna
+Panoramic roof
+Moonroof
+Convertible top
+Taxi roof light
+Ambulance lights
+Light bar
+Siren speaker
+Bus number
+Train pantograph|pantograph
+Train roof
+Rooftop cargo
+Rooftop advertising
+Thatched roof
+Reed thatch
+Palm thatch
+Turf roof
+Grass roof
+Pagoda roof
+Curved eaves
+Dragon ornaments
+Roof ridge beasts
+Shachihoko
+Ridge tiles
+Glazed tiles
+Golden roof
+Gold leaf
+Copper dome
+Green copper|verdigris
+Mosaic tiles
+Stained glass skylight
+Glass roof
+Atrium
+Retractable roof
+Stadium roof
+Tent roof
+Canvas awning|awning
+Canopy
+Pergola
+Gazebo
+Trellis
+Arbor
+Shed
+Rooftop shed
+Rooftop shack
+Rooftop apartment
+Rooftop cabin
+Rooftop restaurant
+Rooftop lounge
+Rooftop gym
+Running track (rooftop)
+Rooftop soccer field
+Batting cage
+Golf driving range
+Putting green
+Rooftop ice rink
+Rooftop beehives
+Rooftop vineyard
+Rooftop orchard
+Rooftop greenhouse
+Hydroponics
+Rain gauge
+Anemometer
+Wind vane
+Thermometer
+Rain sensor
+Sprinkler
+Fire sprinkler system
+Fire hose
+Fire alarm bell
+Gutter downpipe|downpipe
+Rain chain
+Scupper
+Drain
+Roof drain
+Pond
+Water feature
+Fountain
+Infinity pool
+Plunge pool
+Jacuzzi
+Sauna
+Outdoor shower
+Bar
+Bartender
+Barbecue|BBQ
+Smoker
+Pizza oven
+Fire pit
+Patio heater
+Fairy lights
+Disco ball
+Speakers
+Projector
+Big screen
+Bleachers
+Beanbags
+Cushions
+Rug
+Sofa
+Daybed
+Swing
+Rope swing
+Zip line
+Slide
+Climbing wall
+Trampoline
+Sandbox
+Kiddie pool
+Inflatable pool
+Pool float
+Beach towel
+Sunscreen
+Sun lounger
+Parasol
+Shade sail
+Hammock stand
+Rocking chair
+Bench
+Picnic table
+Bistro table
+Cocktail table
+Bar stools
+Candles
+Torches|tiki torches
+Flowerpots
+Window boxes
+Hanging baskets
+Birdbath
+Gnome|garden gnome
+Pink flamingo
+Fake grass|artificial turf
+Astroturf
+Gravel garden
+Rock garden
+Bonsai
+Bamboo
+Palm tree
+Olive tree
+Lemon tree
+Fig tree
+Sukkah
+Prayer flags
+Laundry line
+Drying clothes
+Drying chilies
+Drying fish
+Drying fruit
+Rice drying
+Corn drying
+Hay
+Firewood
+Water tank (plastic)|black water tank
+Rain tank
+Satellite TV dish
+Solar shingles
+Solar tiles
+Solar lights
+Battery bank
+Inverter box
+Electric meter
+Junction box
+Conduit
+Cable tray
+Telephone wire
+Zip lines (cable)
+Pole
+Spire top
+Cross on a church
+Steeple bell
+Belfry
+Cupola vent
+Ventilator
+Louvers
+Ridge cap shingles
+Drip edge
+Underlayment
+Felt paper
+Ice and water shield
+Sheathing
+Trusses
+Joists
+Purlins
+Battens
+Insulation
+Spray foam
+Sealant
+Roof coating
+Silver paint
+White roof
+Black roof
+Red roof
+Blue roof
+Graffiti
+Mural
+Painted numbers
+Helicopter H
+Address painted on a roof
+Message for planes
+SOS sign
+Big letters
+Company logo
+Smiley face

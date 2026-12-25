@@ -15,7 +15,7 @@ from mathutils.geometry import delaunay_2d_cdt
 from mathutils import Vector
 
 # paint zones: which row of the material table in js/rig.js a part uses
-SHELL, UNDER, TRIM, STEEL, BRASS, RUBBER, GLASS, LENS, SPARK, IRON, PATCH, STRAP, COPPER, DARK, CHARGE, WHITE = range(16)
+SHELL, UNDER, TRIM, STEEL, BRASS, RUBBER, GLASS, LENS, SPARK, IRON, PATCH, STRAP, COPPER, DARK, CHARGE, WHITE, RIM = range(17)   # RIM: trim that shows for two or three millimetres round a plate
 DETAIL = 0                                   # 0 near, 1 far
 SCALE = 1.                                   # how big the thing is next to a suit: every tolerance grows with it
 
@@ -438,7 +438,7 @@ def ao(M, extra=None, rays=72, reach=.28, lift=.0012, floor=None):
 def save(out, name, lods, extra=None, body=None, reach=.28, floor=None, rays=72, uvk=1.):
     """Write raw arrays for rigpack.mjs. lods: list of Rig built at DETAIL 0, 1."""
     import os
-    os.makedirs(out, exist_ok=True); man = {'name': name, 'lods': [], 'plates': None, 'extra': extra or {}}; blob = b''
+    os.makedirs(out, exist_ok=True); man = {'name': name, 'uvk': uvk, 'lods': [], 'plates': None, 'extra': extra or {}}; blob = b''
     for r in lods:
         M, ids, info = r.arrays(); A = ao(M, body, rays, reach, lift=.0012 * max(1, reach / .28), floor=floor)
         if man['plates'] is None: man['plates'] = info

@@ -90,8 +90,6 @@ dr congo
 curacao
 israel
 
-[deep]
-
 [add]
 # ---- spellings only
 united states|the united states|the us|the usa|u s a|u s|united states of america
@@ -120,3 +118,38 @@ el salvador|salvador
 north korea|korea dpr|korea democratic peoples republic
 iran|islamic republic of iran
 cape verde|cabo verde islands
+dr congo|zaire
+indonesia|dutch east indies
+germany|west germany
+england|uk|great britain|britain
+switzerland|swiss
+slovakia|slovekia
+chile|chilli
+uzbekistan|uzbekstan
+haiti|haity
+cape verde|cape verdi
+el salvador|el salvadore
+spain|espana
+united states|u s of a|merica|states
+qatar|katar|quater|quatre|qatr|catar|kwatar
+russia|rusha
+germany|jermany
+england|inglan|ingland
+canada|kanada
+spain|spane
+japan|japn|jpan
+south korea|korea south
+morocco|marroco|marocko
+portugal|portagul
+uruguay|uraguy
+croatia|kroatia|croashia
+serbia|cerbia
+austria|ostria
+czech republic|chekia
+hungary|hungrey
+switzerland|swissland
+senegal|sengel
+colombia|columbea
+china|chna
+australia|austraila|austrlia
+ghana|gana|ganna

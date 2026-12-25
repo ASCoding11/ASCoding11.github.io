@@ -27,8 +27,13 @@ Mockingbird
 German shepherd
 Hammerhead
 Red-winged blackbird
+seabird
 
 [gem]
 Arachnid
 Cephalopod
 Annelid
+
+[drop]
+kinglet
+centipede

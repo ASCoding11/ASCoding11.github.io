@@ -38,3 +38,247 @@ dulce de leche
 alfajores
 stroopwafel
 millionaire's shortbread
+
+[add]
+Caramilk
+Mars bar
+Galaxy Caramel
+Lion bar
+Picnic bar
+Boost bar
+Star Bar
+Topic bar
+Curly Wurly
+Chomp
+Wispa Gold
+Crunchie
+Violet Crumble
+Payday
+Baby Ruth
+Oh Henry
+Zero bar
+Marathon bar
+Goo Goo Cluster
+Squirrel Nut Zippers
+Slo Poke
+DeMet's Turtles|demets turtles
+Pixies
+Dumle
+Mars
+Whatchamacallit
+Take 5
+NutRageous
+Symphony toffee|hershey's symphony almond toffee
+Dove caramel
+See's Scotchmallow|scotchmallow
+Godiva caramel
+Toffifee
+Crunch 'n Munch|crunch n munch
+Poppycock
+Fiddle Faddle
+Moose Munch
+Garrett CaramelCrisp|garrett popcorn
+Krowki|korovka
+Iris toffee
+Butterkist
+Everton mints
+Caramac
+Hokey pokey ice cream|hokey pokey
+Fantales
+Cobbers
+Doce de leite
+Pe de moleque
+Peanut brittle
+Almond brittle
+Sesame brittle
+Chikki
+Croquant
+Nougatine
+Glorias
+Arequipe
+Manjar
+Manjar blanco
+Tarte Tatin
+Pudim|pudim de leite
+Purin|japanese custard pudding
+Quesillo
+Flan napolitano
+Tocino de cielo
+Crema catalana
+Ile flottante|floating island
+Oeufs a la neige
+Gateau St-Honore|st honore cake
+Paris-Brest
+Ga kho gung|vietnamese caramel chicken
+Nuoc mau|vietnamese caramel sauce
+Thit kho|vietnamese caramel pork
+Ca kho to|clay pot caramel fish
+Phish Food
+Caramel Chew Chew
+Coffee Toffee Bar Crunch
+Americone Dream
+Karamel Sutra
+Heath Blizzard
+Turtle Pecan Cluster Blizzard
+Caramel Cone ice cream|haagen dazs caramel cone
+Drumstick caramel
+Magnum Double Caramel
+Klondike caramel
+Butterscotch dip cone
+Toffee ice cream
+Sticky toffee ice cream
+Toffee crunch ice cream
+Rolo McFlurry
+Stroopwafel McFlurry
+Caramel Iced Capp
+Caramel Pecanbon|pecanbon
+Sticky buns|caramel pecan sticky buns
+Monkey bread
+Caramel apple nachos
+Caramel frosting|caramel icing
+Burnt sugar cake
+Toffee bars
+Turtle brownies
+Taffy apple
+Popcorn balls
+Caramel puff corn
+Caramel Chex mix
+Caramel rice krispie treats
+Scotcheroos
+Matzo toffee|matzo crack
+Graham cracker toffee
+Pretzel toffee
+Christmas crack
+Cashew brittle
+Pecan brittle
+Caramel bonbons
+Caramel chews
+Soft caramels
+Hard caramels|hard caramel candy
+Pineapple upside down cake
+Banana upside down cake
+Pear upside down cake
+Crepes Suzette
+Sticky date pudding
+Butterscotch self saucing pudding
+Toffee apple crumble
+Billionaire's shortbread|billionaires shortbread
+Penuche
+Confiture de lait
+Salidou
+Ppopgi
+Hokkaido milk caramel
+Pudding milk tea
+Gajak
+Til patti
+Kazandibi
+Dobos torte
+Bienenstich
+Florentines
+Tosca cake
+Kolakakor|swedish caramel cookies
+Flotekaramell
+Bonfire toffee
+Treacle toffee
+Tunnock's Caramel Log|caramel log
+Jericalla
+Panqueques con dulce de leche
+Chocotorta
+Postre balcarce
+Torta rogel
+Torta mil hojas
+Chilenitos
+Suspiro a la limena
+King Kong peruvian
+Brevas con arequipe
+Bem casado
+Yema
+Bukayo
+Croccante
+Bonet
+Crema caramella
+Arroz con leche requemado
+Molotof
+Caramel corn balls
+Caramel pecan pie
+Caramel apple cheesecake bars
+Caramel apple dip
+Caramel apple cider
+Bourbon caramel
+Caramel candy corn
+Caramel pecan clusters
+Pecan clusters
+Caramel cashew clusters
+Peanut clusters caramel
+Caramel almond clusters
+Caramel filled chocolate eggs
+Caramel coins
+Caramel bunnies
+Caramel hearts
+Caramel squares
+Caramel cubes
+Caramel twists
+Caramel kisses
+Caramel drops
+Caramel stroopwafel cookies
+Caramel waffle cookies
+Caramel butter cookies
+Caramel thumbprint cookies
+Caramel snickerdoodles
+Caramel crispy bars
+Caramel oat bars
+Caramel crumble bars
+Caramel pecan bars
+Caramel cookie bars
+Toffee cookie bars
+Toffee blondies
+Toffee brownies
+Toffee crunch cookies
+Toffee pecan cookies
+Toffee chocolate chip cookies
+Toffee sauce
+Toffee pudding
+Toffee crumble
+Toffee shards
+Toffee crunch bars
+Butter crunch
+Butterscotch pudding cups
+Butterscotch candies
+Butterscotch milkshake
+Butterscotch ice cream
+Butterscotch sundae
+Butterscotch cookies
+Butterscotch bars
+Butterscotch scones
+Toffee scones
+Caramel scones
+Caramel pancakes
+Caramel french toast
+Caramel waffle
+Caramel crepes
+Caramel oatmeal
+Caramel granola
+Caramel cereal
+Caramel rice pudding
+Caramel corn flakes|caramel cornflake clusters
+Caramel puffs
+Caramel stuffed dates
+Caramel popcorn clusters
+Caramel coated almonds
+Caramelized nuts|candied caramel nuts
+Caramel walnuts
+Caramel macadamias
+Caramel affogato
+Caramel cold brew
+Caramel brittle
+Caramel nougat bar
+Caramel tart shells
+Caramel apple hand pies
+Caramel peach cobbler
+Caramel banana bread
+Caramel monkey bread muffins
+Toffee popcorn bark
+Toffee crunch cake
+Toffee coffee cake
+Toffee fudge brownies
+Caramel marshmallow squares

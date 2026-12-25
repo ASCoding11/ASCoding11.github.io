@@ -35,6 +35,8 @@ Omaha Zoo
 National Aquarium
 New England Aquarium
 --- 30
+Chessington World of Adventures
+Flamingo Land Resort
 
 [gem]
 Woodland Park Zoo
@@ -45,3 +47,15 @@ Berlin Zoo
 Point Defiance Zoo
 Ripley's Aquarium
 Audubon Zoo
+
+[add]
+Whipsnade Zoo|whipsnade
+Longleat Safari and Adventure Park|longleat
+West Midland Safari Park|west midlands safari park
+Woburn Safari Park|woburn
+Marwell Zoo|marwell
+Howletts Wild Animal Park|howletts
+Flamingo Land Resort|Flamingo Land
+Chessington World of Adventures|Chessington
+Port Lympne Wild Animal Park|Port Lympne
+Drusillas Zoo Park|Drusillas|drusillas park

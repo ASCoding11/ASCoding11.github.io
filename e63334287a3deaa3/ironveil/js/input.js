@@ -15,14 +15,22 @@
   let canvas, aimToggle = false, mouseAim = false, capsOn = false, wAt = -9, wRun = false;      // wAt: when W was last pressed (s); wRun: W was pressed twice within WTAP and is still held
   const WTAP = 0.3;
   const mac = () => MO.settings.keys === 'mac';
+  /* A Mac doesn't tell a page that a letter came up while Cmd was held, and the key would stay down for good. So when Cmd comes up, every key but
+     the ones a Mac does tell about is let go; one that is still held goes on repeating, and that takes it up again. */
+  const MODS = /^(Meta|Control|Shift|Alt|CapsLock)/, loose = {};
+  const cmdUp = () => { if (keys.Enter) I.fire = false; for (const k in keys) if (keys[k] && !MODS.test(k)) { keys[k] = false; loose[k] = true; } wRun = false; };
   I.init = (cv) => {
     canvas = cv;
     addEventListener('keydown', (e) => {
       if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : !capsOn;
-      if (e.repeat) return; keys[e.code] = true;
+      if (e.metaKey && !MODS.test(e.code)) { loose[e.code] = true; if (I.active && e.code.startsWith('Arrow')) e.preventDefault(); return; }      // (Cmd and a letter is for the browser)
+      /* The browser's own use of a key stays out of it while you play, for the repeats of a held key as well: a held Tab would walk off to the
+         address bar, and Control (which crouches or sprints here) with R would load the page again, with F open the search bar */
+      if (I.active && (e.ctrlKey || e.code === 'Tab' || e.code === 'Space' || e.code.startsWith('Arrow'))) e.preventDefault();
+      if (e.repeat) { if (loose[e.code]) { keys[e.code] = true; loose[e.code] = false; } return; } keys[e.code] = true; loose[e.code] = false;
       if (!I.active) return;
       if (e.code === 'KeyW') { const t = performance.now() / 1000; wRun = t - wAt < WTAP; wAt = t; }
-      if (e.code === 'Space') { I.jumpP = true; e.preventDefault(); }
+      if (e.code === 'Space') I.jumpP = true;
       if (e.code === 'KeyR') I.reloadP = true;
       if (e.code === 'KeyC') { if (MO.player.sprintK > 0.5 && Math.hypot(I.mx, I.my) > 0.3) I.slideP = true; else { I.crouch = !I.crouch; I.prone = false; } }
       if (e.code === 'KeyZ') { I.prone = !I.prone; if (I.prone) I.crouch = false; }
@@ -34,16 +42,27 @@
       if (e.code === 'KeyQ') I.swapP = true;
       if (e.code === 'Digit1') I.slotP = 1; if (e.code === 'Digit2') I.slotP = 2;
       if (e.code === 'KeyP' || e.code === 'Escape') I.pauseP = true;
-      if (e.code === 'Enter') I.fire = true;
-      if (e.code.startsWith('Arrow') || e.code === 'Tab' || (mac() && e.ctrlKey)) e.preventDefault();
+      if (e.code === 'Enter') { I.fire = true; if (!e.repeat) I.fireP = true; }
     });
-    addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
-    addEventListener('blur', () => { for (const k in keys) keys[k] = false; wRun = false; I.fire = false; I.aim = false; mouseAim = false; aimToggle = false; });      // (aimToggle: the Aim button goes out too)
+    addEventListener('keyup', (e) => { if (e.code.startsWith('Meta')) cmdUp(); keys[e.code] = loose[e.code] = false; if (e.code === 'KeyW') wRun = false; if (e.code === 'Enter') I.fire = false; if (e.code === 'CapsLock') capsOn = e.getModifierState ? e.getModifierState('CapsLock') : false; });
+    const allUp = () => { for (const k in keys) keys[k] = loose[k] = false; wRun = false; I.aim = false; mouseAim = false; aimToggle = false; I.drop(); };
+    addEventListener('blur', allUp);      // (aimToggle: the Aim button goes out too)
+    /* Control and W closes the tab on Windows and Chromebooks, and a page can't stop that; it can have the browser ask first */
+    addEventListener('beforeunload', (e) => { if (!I.active || !(K('ControlLeft') || K('ControlRight'))) return; e.preventDefault(); e.returnValue = ''; allUp(); });
     canvas.addEventListener('mousedown', (e) => { if (!I.active || MO.touch && !I.locked && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
-      if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = true; else if (e.button === 2) mouseAim = true; });
+      if (!I.locked) { I.lock(); return; } if (e.button === 0 || (e.button === 2 && e.ctrlKey && mac())) I.fire = I.fireP = true; else if (e.button === 2) mouseAim = true; });
     addEventListener('mouseup', (e) => { if (e.button === 0 || e.ctrlKey) I.fire = false; if (e.button === 2) { mouseAim = false; if (e.ctrlKey && mac()) I.fire = false; } });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-    let wheelAt = 0; addEventListener('wheel', (e) => { if (I.active && I.locked && Math.abs(e.deltaY) > 20 && performance.now() - wheelAt > 350) { wheelAt = performance.now(); I.swapP = true; } }, { passive: true });
+    // The wheel swaps guns. One swipe on a trackpad glides on for a second or more and is still one swipe, and so is one spin of a wheel: the next one
+    // counts after a short quiet, or when it turns round, or when the glide, which only ever dies down, picks up again (an event that comes late holds
+    // several, so it does not count as that). Shift turns the wheel sideways on some computers. In Warzone it is once every 350 ms, as it was.
+    let wheelAt = -1e9, swapAt = -1e9, way = 0, fresh = true, top = 0, low = 0;
+    addEventListener('wheel', (e) => { const t = e.timeStamp, y = e.deltaY || (e.shiftKey ? e.deltaX : 0), d = Math.abs(y), on = I.active && I.locked;
+      if (MO.mp) { if (on && Math.abs(e.deltaY) > 20 && t - swapAt > 350) { swapAt = t; I.swapP = true; } return; }
+      if (t - wheelAt > 300 || y && Math.sign(y) !== way) fresh = true;
+      else if (!fresh) { top = Math.max(top, d); if (d > low * 2 + 20 && t - wheelAt < 40) fresh = true; else if (d < top / 2 && t - swapAt > 200) low = Math.min(low, d); }
+      wheelAt = t; if (y) way = Math.sign(y); if (!fresh || d <= 20 || t - swapAt < 600) return;
+      fresh = false; top = d; low = Infinity; if (on) { swapAt = t; I.swapP = true; } }, { passive: true });
     addEventListener('mousemove', (e) => { if (I.locked && I.active) { I.lx += e.movementX || 0; I.ly += e.movementY || 0; } });
     // The mouse was let go. If the player did it (Esc), that is a pause. If the game did it (the death screen, a menu), it is
     // not: the browser reports it a moment later, and on a slow machine that moment can be after you are back in play
@@ -54,12 +73,20 @@
       else if (was && I.active) I.pauseP = true; });
     if (MO.canTouch) { touch(); watch(); }
   };
-  I.lock = () => { if (MO.touch) return; try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  /* A browser that has just let the mouse go on the player's Esc does not give it back for more than a second. Resume pressed sooner than that left you
+     in the fight with a loose mouse, and the first click only caught it. So a refusal is asked again, for 2.5 seconds, while the game still wants it */
+  let until = 0, again = 0; const ask = () => { try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) {} };
+  I.lock = () => { if (MO.touch) return; until = performance.now() + 2500; ask(); };
+  document.addEventListener('pointerlockerror', () => { clearTimeout(again); if (performance.now() < until) again = setTimeout(() => { if (I.active && !I.locked && !MO.touch) ask(); }, 150); });
   let selfExit = false;      // the game itself asked the browser to let the mouse go; the change it reports next is not the player's Esc
   I.unlock = () => { try { if (document.pointerLockElement) { selfExit = true; document.exitPointerLock(); } } catch (e) {} };
   /* called once per frame before the game reads the state */
-  let lit = 0;
+  let lit = 0, off = -1;
   I.poll = (dt) => {
+    /* Aim left on, and then the left thumb pushed as far forward as it takes to run: after a quarter of a second there the sights come down and
+       you run (until 25 December 2026 you went on at the aiming walk, a third of the pace, and nothing said why). off: -1 until the stick
+       has been out of the running part since Aim came on, so an Aim you press while you run stays on. Not while you fire; not in Warzone */
+    if (MO.touch && aimToggle && !MO.mp) { if (!I.sprint) off = 0; else if (I.fire) off = Math.min(off, 0); else if (off >= 0 && (off += dt) > 0.25) { aimToggle = I.aim = false; off = -1; } } else off = -1;
     if (MO.touch) { const l = (aimToggle ? 1 : 0) | (I.crouch ? 2 : 0); if (l !== lit) { lit = l; document.getElementById('t-aim').classList.toggle('held', aimToggle); document.getElementById('t-crouch').classList.toggle('held', I.crouch); } }      // (lit only while it is really on: a retry or a jump turns it off too)
     if (!MO.touch || !stick.on) { I.mx = (K('KeyD') ? 1 : 0) - (K('KeyA') ? 1 : 0); I.my = (K('KeyW') ? 1 : 0) - (K('KeyS') ? 1 : 0); }
     const l = Math.hypot(I.mx, I.my); if (l > 1) { I.mx /= l; I.my /= l; }
@@ -71,8 +98,12 @@
       I.use = K('KeyE'); I.status = K('Tab') || capsOn;
     }
   };
-  I.endFrame = () => { I.lx = 0; I.ly = 0; I.jumpP = false; I.reloadP = false; I.pauseP = false; I.slideP = false; I.meleeP = false; I.nadeP = false; I.inspectP = false; I.mapP = false; I.pingP = false; I.swapP = false; I.slotP = 0; };
-  I.reset = () => { I.fire = false; I.aim = false; I.steady = false; mouseAim = false; I.crouch = false; I.prone = false; I.use = false; I.status = false; aimToggle = false; I.endFrame(); };
+  I.endFrame = () => { I.lx = 0; I.ly = 0; I.fireP = false; I.jumpP = false; I.reloadP = false; I.pauseP = false; I.slideP = false; I.meleeP = false; I.nadeP = false; I.inspectP = false; I.mapP = false; I.pingP = false; I.swapP = false; I.slotP = 0; };
+  I.reset = () => { I.drop(); I.aim = false; mouseAim = false; I.crouch = false; I.prone = false; I.status = false; aimToggle = false; I.endFrame(); };
+  /* everything that is held is let go of: the game takes the buttons away (you die, it pauses) or you leave it, and a phone does not always
+     say that the fingers went. Until December 2026 a thumb that was on the stick or on Fire then could stay there: you came back
+     walking and firing by yourself, and the left thumb looked round. A finger still down is taken up again when it moves. */
+  I.drop = () => { I.fire = I.fireP = false; I.use = false; I.steady = false; I.sprint = false; if (MO.canTouch) { letGo(); document.querySelectorAll('#touch .tb.on').forEach((e) => e.classList.remove('on')); } };
 
   /* A device that can be touched and also has a mouse or a keyboard: whichever is used last is what the game is played with. The buttons go when
      the mouse moves or a key is pressed, and come back at a touch. Not while a finger is down, not for typing a name (a phone's own
@@ -86,8 +117,8 @@
     addEventListener('keydown', (e) => { if (!MO.touch || !e.isTrusted || down.size || !/^(Key|Digit|Arrow|Space|Enter|Tab|Shift|Control|CapsLock|Escape)/.test(e.code) || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; mode(false); if (I.active && e.code !== 'Escape') I.lock(); }, true); }
 
   // ---- touch
-  const letGo = () => { stick.id = look.id = -1; stick.on = false; I.mx = I.my = 0; document.getElementById('t-stick').classList.remove('on'); };
-  const stick = { on: false, id: -1, ox: 0, oy: 0 }, look = { id: -1, x: 0, y: 0 };
+  const letGo = () => { if (stick.id >= 0) stick.was = stick.id; stick.id = look.id = -1; stick.on = false; I.mx = I.my = 0; document.getElementById('t-stick').classList.remove('on'); };
+  const stick = { on: false, id: -1, was: -1, ox: 0, oy: 0 }, look = { id: -1, x: 0, y: 0 };
   function touch() {
     const ui = document.getElementById('touch'), nub = document.getElementById('t-nub'), base = document.getElementById('t-stick');
     const btn = (id, down, up) => { const el = document.getElementById(id); if (!el) return;
@@ -95,24 +126,25 @@
       const end = (e) => { el.classList.remove('on'); if (up) up(e); }; el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end); };
     // the fire button also looks while you hold it, so you can track a target with the same thumb
     let fx = 0, fy = 0;
-    btn('t-fire', (e) => { I.fire = true; fx = e.clientX; fy = e.clientY; }, () => { I.fire = false; });
+    btn('t-fire', (e) => { I.fire = I.fireP = true; fx = e.clientX; fy = e.clientY; }, () => { I.fire = false; });
     document.getElementById('t-fire').addEventListener('pointermove', (e) => { if (I.fire) { I.lx += (e.clientX - fx) * 2.2; I.ly += (e.clientY - fy) * 2.2; fx = e.clientX; fy = e.clientY; } });
     btn('t-aim', () => { aimToggle = !aimToggle; I.aim = aimToggle; });
     btn('t-reload', () => { I.reloadP = true; }); btn('t-jump', () => { I.jumpP = true; });
     btn('t-crouch', () => { if (MO.player.sprintK > 0.5 && Math.hypot(I.mx, I.my) > 0.3) I.slideP = true; else I.crouch = !I.crouch; });      // (as the C key does)
     btn('t-use', () => { I.use = true; }, () => { I.use = false; }); btn('t-steady', () => { I.steady = true; }, () => { I.steady = false; }); btn('t-nade', () => { I.nadeP = true; }); btn('t-hit', () => { I.meleeP = true; }); btn('t-map', () => { I.mapP = true; }); btn('t-swap', () => { I.swapP = true; }); btn('t-pause', () => { I.pauseP = true; });
-    ui.addEventListener('pointerdown', (e) => {
-      if (!I.active || e.target !== ui) return; e.preventDefault();
-      if (e.clientX < innerWidth * 0.42 && stick.id < 0) { stick.id = e.pointerId; stick.on = true; stick.ox = e.clientX; stick.oy = e.clientY; base.style.left = e.clientX + 'px'; base.style.top = e.clientY + 'px'; base.classList.add('on'); nub.style.transform = 'translate(-50%,-50%)'; }
+    const take = (e) => {
+      if (e.pointerId === stick.was && stick.id < 0) { stick.id = stick.was; stick.on = true; base.classList.add('on'); }      // (the thumb that was on the stick, never lifted: the stick is still where it was)
+      else if (e.clientX < innerWidth * 0.42 && stick.id < 0) { stick.id = e.pointerId; stick.on = true; stick.ox = e.clientX; stick.oy = e.clientY; base.style.left = e.clientX + 'px'; base.style.top = e.clientY + 'px'; base.classList.add('on'); nub.style.transform = 'translate(-50%,-50%)'; }
       else if (look.id < 0) { look.id = e.pointerId; look.x = e.clientX; look.y = e.clientY; }
-      ui.setPointerCapture(e.pointerId);
-    });
-    ui.addEventListener('pointermove', (e) => {
+    };
+    ui.addEventListener('pointerdown', (e) => { if (!I.active || e.target !== ui) return; e.preventDefault(); stick.was = -1; take(e); ui.setPointerCapture(e.pointerId); });
+    ui.addEventListener('pointermove', (e) => { if (!I.active) return;
+      if (e.pointerId !== stick.id && e.pointerId !== look.id && e.target === ui && e.pointerType === 'touch') take(e);      // (it was down when I.drop let go of it)
       if (e.pointerId === stick.id) { let dx = e.clientX - stick.ox, dy = e.clientY - stick.oy; const l = Math.hypot(dx, dy), M = 56; if (l > M) { dx *= M / l; dy *= M / l; }
         nub.style.transform = 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px))'; I.mx = dx / M; I.my = -dy / M; I.sprint = l > M * 1.5 && -dy > Math.abs(dx); }
       else if (e.pointerId === look.id) { I.lx += (e.clientX - look.x) * 2.2; I.ly += (e.clientY - look.y) * 2.2; look.x = e.clientX; look.y = e.clientY; }
     });
-    const end = (e) => { if (e.pointerId === stick.id) { stick.id = -1; stick.on = false; I.mx = 0; I.my = 0; I.sprint = false; base.classList.remove('on'); } if (e.pointerId === look.id) look.id = -1; };
+    const end = (e) => { if (e.pointerId === stick.was) stick.was = -1; if (e.pointerId === stick.id) { stick.id = -1; stick.on = false; I.mx = 0; I.my = 0; I.sprint = false; base.classList.remove('on'); } if (e.pointerId === look.id) look.id = -1; };
     ui.addEventListener('pointerup', end); ui.addEventListener('pointercancel', end);
   }
 })();

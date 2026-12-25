@@ -43,3 +43,809 @@ pas de deux
 tendu
 chasse
 entrechat
+
+[add]
+Cambré|cambre
+Temps levé|temps leve
+Sauté arabesque
+Jeté|jete
+Petit jeté
+Tour jeté|grand jete en tournant
+Jeté battu
+Brisé|brise
+Brisé volé
+Royale
+Entrechat quatre
+Entrechat six
+Entrechat trois
+Pas de basque
+Pas de cheval
+Pas de poisson
+Pas couru
+Pas marché
+Pas de valse
+Pas de bourrée couru
+Balancé
+Ballonné
+Emboîté|emboite
+Failli
+Fouetté sauté
+Fouetté turns
+Grand fouetté
+Italian fouetté
+Gargouillade
+Révoltade|revoltade
+Saut de chat
+Saut de basque
+Grand allegro
+Tour en l'air
+Double tour
+Pirouette en dehors
+Pirouette en dedans
+Double pirouette
+Triple pirouette
+Piqué turn
+Chaîné turns
+Soutenu turn
+Promenade en dedans
+Fish dive
+Supported adagio
+Partnering
+Pas de six
+Grand pas
+Grand pas de deux
+Coda
+Variation
+Entrée|entree
+Divertissement
+Apotheosis
+Mime
+Révérence|reverence
+Port de corps
+Arabesque penchée
+First arabesque
+Second arabesque
+Third arabesque
+Fourth arabesque
+Attitude derrière
+Attitude devant
+À la seconde|a la seconde
+Devant
+Derrière|derriere
+De côté|de cote
+Écarté|ecarte
+Épaulé
+Croisé devant
+Effacé derrière
+En face
+En avant
+En arrière
+En l'air
+À terre|a terre
+Fermé|ferme
+Ouvert
+Battu
+Dessus
+Dessous
+Plié relevé
+Sur le cou-de-pied
+Coupé|coupe
+Fondu développé
+Battement tendu
+Battement dégagé
+Battement fondu
+Battement frappé
+Battement développé
+Battement glissé
+Battement jeté
+Grand rond de jambe
+Rond de jambe en l'air
+Rond de jambe à terre
+Tombé|tombe
+Pas de bourrée dessus
+Temps lié
+Sissonne fermée
+Sissonne ouverte
+Changement de pieds
+Échappé sauté
+Échappé relevé
+Assemblé battu
+Glissade précipitée
+Demi-pointe|demi pointe
+Three-quarter pointe
+Sur les pointes
+On pointe
+Pointe work
+Pointe class
+Box of a pointe shoe|box
+Shank
+Vamp
+Platform
+Drawstring
+Elastic
+Darning
+Sewing ribbons
+Gaynor Minden
+Freed of London
+Bloch
+Capezio
+Grishko
+Sansha
+Repetto
+Ballet bun
+Ballet slippers
+Canvas slippers
+Split-sole shoes
+Character skirt
+Romantic tutu
+Pancake tutu
+Bell tutu
+Platter tutu
+Practice tutu
+Tiara
+Headpiece
+Ballet flats
+Wrap cardigan
+Warm-up booties
+Stretch band
+Theraband
+Foot stretcher
+Ballet school
+Royal Ballet
+Paris Opera Ballet
+Mariinsky
+Kirov
+American Ballet Theatre|abt
+New York City Ballet
+Royal Danish Ballet
+Australian Ballet
+English National Ballet
+Birmingham Royal Ballet
+San Francisco Ballet
+Dutch National Ballet
+Stuttgart Ballet
+Hamburg Ballet
+Alvin Ailey|alvin ailey american dance theater
+Dance Theatre of Harlem
+Martha Graham Dance Company
+Royal Academy of Dance|rad
+Cecchetti method|cecchetti
+Vaganova method|vaganova
+Balanchine technique|balanchine
+Bournonville
+French school
+Russian school
+Graham technique
+Horton technique
+Limón technique|limon
+Cunningham technique
+Release technique
+Contact improvisation
+Floor work
+Contraction
+Release
+Fall and recovery
+Spiral
+Suspension
+Flat back
+Hinge
+Layout
+Tilt
+Turned in
+Parallel position
+Sixth position
+Coccyx balance
+Swan Lake
+The Nutcracker
+Don Quixote
+La Bayadère|la bayadere
+Le Corsaire
+Raymonda
+Paquita
+La Sylphide
+Les Sylphides
+The Firebird|firebird
+Petrushka|petrouchka
+The Rite of Spring|rite of spring
+Afternoon of a Faun
+Le Spectre de la Rose
+Les Noces
+Jewels
+Serenade
+Apollo
+Agon
+The Four Temperaments
+La Fille Mal Gardée
+Manon
+Mayerling
+Onegin
+Spartacus
+The Dying Swan|dying swan
+Romeo and Juliet ballet
+Peter Pan ballet
+Alice's Adventures in Wonderland ballet
+Marguerite and Armand
+Black Swan
+White Swan
+Odette
+Odile
+Siegfried
+Von Rothbart
+Clara
+Sugar Plum Fairy
+Drosselmeyer
+Mouse King
+Nutcracker Prince
+Waltz of the Flowers
+Dance of the Sugar Plum Fairy
+Dance of the Little Swans|cygnets
+Aurora
+Prince Désiré
+Lilac Fairy
+Carabosse
+Bluebird
+Albrecht
+Myrtha
+Wilis
+Kitri
+Basilio
+Nikiya
+Solor
+Swanilda
+Dr Coppélius
+Sylph
+Tchaikovsky
+Prokofiev
+Stravinsky
+Adolphe Adam
+Léo Delibes
+Ludwig Minkus
+Marius Petipa
+Lev Ivanov
+George Balanchine
+Frederick Ashton
+Kenneth MacMillan
+Jerome Robbins
+Agrippina Vaganova
+Sergei Diaghilev
+Ballets Russes
+Vaslav Nijinsky
+Bronislava Nijinska
+Michel Fokine
+Merce Cunningham
+Twyla Tharp
+Pina Bausch
+Matthew Bourne
+Akram Khan
+Wayne McGregor
+William Forsythe
+Bob Fosse
+Fosse
+Gene Kelly
+Fred Astaire
+Ginger Rogers
+Gregory Hines
+Savion Glover
+Bill Robinson|bojangles
+Nicholas Brothers
+Michael Jackson
+Margot Fonteyn
+Darcey Bussell
+Sylvie Guillem
+Maya Plisetskaya
+Galina Ulanova
+Natalia Osipova
+Carlos Acosta
+Sergei Polunin
+Roberto Bolle
+Svetlana Zakharova
+Maria Tallchief
+Alicia Alonso
+Isadora Duncan
+Josephine Baker
+Debbie Allen
+Paula Abdul
+Derek Hough
+Julianne Hough
+Mark Ballas
+Strictly Come Dancing
+Dancing with the Stars
+So You Think You Can Dance
+Step Up
+Billy Elliot
+Dirty Dancing
+Footloose
+Flashdance
+Saturday Night Fever
+Center Stage
+Fame
+Breakdance
+B-boy|bboy
+B-girl|bgirl
+Breaking
+Power move
+Air flare
+Flare
+Airtrack
+Backspin
+Halo
+Turtle
+Cricket
+Jackhammer
+Elbow spin
+Handstand
+Baby freeze
+Chair freeze
+Air chair
+Hollowback
+Footwork
+Three step
+Coffee grinder
+Kip-up
+Nip-up
+Uprock
+Downrock
+Go-down
+Drop
+Burn
+Cypher
+Battle round
+Callout
+Popping
+Locking
+Boogaloo
+Waacking|whacking
+Voguing|vogue
+Krumping|krump
+Clowning
+Tutting
+Animation
+Strobing
+Gliding
+Ticking
+Dime stop
+Wrist roll
+Point
+Scooby Doo
+Skeeter Rabbit
+Stop and go
+Hip hop choreography
+Commercial dance
+Street dance
+House dance
+Jacking
+Lofting
+Shuffling
+Melbourne shuffle
+Cutting shapes
+Jumpstyle
+Tecktonik
+Dancehall
+Afrobeats dance
+Azonto
+Gwara gwara
+Shaku shaku
+Pantsula
+Amapiano dance
+Kuduro
+Kizomba
+Semba
+Zouk
+Brazilian zouk
+Lambada
+Forró
+Axé
+Frevo
+Capoeira
+Bachata
+Merengue
+Cumbia
+Reggaeton
+Dembow
+Bounce
+Juke
+Footwork dance
+Chicago footwork
+Jerkin'
+Hyphy
+Turfing
+Flexing
+Bone breaking
+Litefeet
+Tap
+Tap dance
+Shim sham
+Maxie Ford
+Cramp roll
+Paddle and roll
+Riff
+Riffle
+Wings
+Pullback
+Toe stand
+Over the top
+Buffalo step
+Irish tap
+Hard shoe
+Soft shoe dance
+Ghillies
+Reel
+Treble jig
+Slip jig
+Hornpipe step
+Set dance
+Riverdance
+Lord of the Dance
+Céilí|ceili
+Feis
+Clogging
+Step dance
+Stepping
+Gumboot dance
+Haka
+Hula kahiko
+Hula ʻauana|hula auana
+Tamure|tahitian dance
+Siva
+Bhangra
+Garba
+Dandiya
+Kathak
+Bharatanatyam
+Odissi
+Kuchipudi
+Kathakali
+Manipuri
+Mohiniyattam
+Sattriya
+Mudra
+Tatkar
+Ghungroo
+Chakkar
+Abhinaya
+Lavani
+Ghoomar
+Bihu
+Giddha
+Lion dance
+Dragon dance
+Fan dance Korean|buchaechum
+Kabuki
+Butoh
+Bon odori
+Para para
+K-pop dance
+Point choreography
+Idol choreography
+Dance cover
+Dance challenge
+TikTok dance
+Renegade
+Savage Love dance
+Say So dance
+Macarena
+Cha Cha Slide
+Cupid Shuffle
+Electric Slide
+YMCA
+Hokey Pokey
+Chicken Dance
+Gangnam Style
+Harlem Shake
+Whip
+Nae nae
+Dougie
+Stanky leg
+Soulja Boy|crank that
+Hit the quan
+Milly rock
+Shoot dance
+Orange justice
+Default dance
+Griddy
+Hype
+Carlton
+Running man challenge
+Mannequin challenge
+Thriller
+Gangnam
+Single Ladies
+Bye Bye Bye
+Jerk
+Hustle
+Bus Stop
+Bump
+Hand jive
+Mashed potato
+Pony
+Locomotion
+Twist dance
+Watusi
+Frug
+Swim
+Monkey
+Funky chicken
+Stroll
+Madison
+Bop
+Pogo
+Mosh
+Headbang
+Shim sham shimmy
+Black bottom
+Shimmy shake
+Big apple
+Balboa
+Collegiate shag
+Carolina shag
+West Coast swing
+East Coast swing
+Boogie-woogie
+Rock and roll dance
+Jitterbug jive
+Swing out
+Charleston kick
+Tandem Charleston
+Suzie Q
+Truckin'
+Fishtail
+Boogie back
+Sugar push
+Whip turn
+Tuck turn
+Inside turn
+Outside turn
+Underarm turn
+Cross-body lead
+Shines
+Cuban motion
+Basic step
+Natural turn
+Reverse turn
+Feather step
+Three step foxtrot
+Weave
+Telemark
+Spin turn
+Whisk
+Chassé from PP
+Hesitation
+Throwaway oversway
+Oversway
+Contra check
+Same foot lunge
+Right lunge
+Fan
+Hockey stick
+Alemana
+New York
+Spot turn
+Hand to hand
+Time step cha cha
+Cuban break
+Lock step
+Botafogo
+Bota fogo
+Samba walk
+Whisk samba
+Fallaway
+Appel
+Sur place
+Huit
+Chassé cape
+Banderillas
+Coup de pique
+Ocho
+Gancho
+Boleo
+Sacada
+Barrida
+Parada
+Cabeceo
+Milonga
+Tango argentino|argentine tango
+Vals criollo
+Abrazo
+Embrace
+Ballroom hold
+Frame
+Closed position
+Promenade position
+Shadow position
+Rise and fall
+Sway in ballroom
+Heel turn
+Heel lead
+Toe lead
+Footwork technique
+Latin motion
+Hip action
+Standard
+International Latin
+American Smooth
+American Rhythm
+Viennese waltz
+Slow waltz
+Slow foxtrot
+Ballroom competition
+Pro-am
+DanceSport
+Latin American dance
+Polka step
+Hambo
+Zwiefacher
+Kolo
+Hora
+Horo
+Sirtaki
+Zorba
+Syrtos
+Kalamatianos
+Tsamiko
+Dabke
+Khorovod
+Kalinka
+Trepak
+Hopak|gopak
+Kozachok
+Prisyadka
+Barynya
+Krakowiak
+Oberek
+Polonaise
+Czardas|csárdás
+Verbunkos
+Schuhplattler
+Ländler
+Allemande
+Galliard
+Volta
+Branle
+Basse danse
+Bourrée
+Rigaudon
+Passepied
+Chaconne
+Passacaglia
+Contredanse
+Ecossaise
+Sardana
+Jota
+Sevillanas
+Bulerías
+Alegrías
+Soleá
+Zapateado
+Palmas
+Duende
+Braceo
+Floreo
+Castanets
+Bata de cola
+Mantón
+Cante
+Jarabe tapatío|mexican hat dance
+Folklórico|ballet folklorico
+Zapateado mexicano
+Danza de los viejitos
+Marinera
+Huayno
+Cueca
+Chacarera
+Joropo
+Bomba
+Plena
+Kuku
+Coupé-décalé
+Ndombolo
+Soukous
+Makossa
+Adumu
+Indlamu
+Isicathulo
+Zulu dance
+Maasai jumping dance|adumu dance
+Raqs sharqi
+Tribal fusion
+Debka
+Dervish whirling|whirling
+Sufi whirling
+Aerial silks
+Lyra
+Acrobatic dance
+Cheerleading
+Dance team
+Pom
+Kick line
+Rockettes
+Chorus line
+Jazz runs
+Jazz walk
+Jazz split
+Fan kick
+Hitch kick
+Calypso leap
+Switch leap
+Stag leap
+Firebird leap
+Tilt jump
+Toe touch jump
+Tuck jump
+C jump
+Russian jump|russian
+Pike jump
+Straddle jump
+Turning leap
+Aerial
+Cartwheel
+Walkover
+Back walkover
+Illusion
+Fouetté a la seconde|a la seconde turns
+Turn sequence
+Pencil turn
+Barrel turn
+Axel turn
+Coupé turn
+Inside pirouette
+Outside pirouette
+Fan kick turn
+Hairography
+Contemporary floorwork
+Slide on the knees|knee slide
+Roll down
+Body wave
+Chest pop
+Hip roll
+Rib cage isolation
+Head isolation
+Shoulder shimmy
+Groove
+Bounce groove
+Two-step groove
+Choreographer
+Dance captain role
+Rehearsal director
+Répétiteur|repetiteur
+Notation
+Labanotation
+Benesh notation
+Stage left
+Stage right
+Downstage
+Upstage
+Centre stage
+Proscenium
+Apron
+Blocking
+Spacing
+Marking|mark it
+Full out
+Count off
+Five six seven eight|5 6 7 8
+And a one
+Downbeat
+Upbeat
+Syncopation
+Musicality
+Tempo change
+Accent
+Canon
+Unison
+Retrograde
+Motif
+Dynamics
+Levels
+Pathway
+Gesture
+Stillness
+Weight shift
+Grounding
+Plié bounce
+Pas de deux lift
+Overhead lift
+Press lift
+Shoulder sit
+Death drop|dip drop
+Swan dive lift
+Cartwheel lift

@@ -45,3 +45,342 @@ king soopers
 winco
 price chopper
 hannaford
+
+[add]
+Eroski
+Hiperdino
+Consum
+Bonpreu
+Caprabo
+Hipercor
+El Corte Ingles supermarket|el corte ingles
+Alcampo
+Gadis
+Coviran
+BM Supermercados
+Coop Italia
+Despar
+Crai
+Tigros
+Iper
+Tegut
+Marktkauf
+Denns Biomarkt|denns
+Hofer
+Merkur
+Unimarkt
+Denner
+Volg
+Manor Food
+Super U|hyper u|systeme u
+Geant Casino|geant
+Franprix
+Leader Price
+Picard
+Naturalia
+Biocoop
+La Grande Epicerie
+Thiriet
+Costcutter
+Nisa
+One Stop
+Morrisons Daily
+Tesco Express
+Sainsburys Local
+Little Waitrose
+M&S Food|m and s food|m&s simply food
+Fortnum and Mason
+Harrods Food Hall
+Centra
+Eurospar
+Daybreak
+Willys
+Hemkop
+City Gross
+Rema 1000
+Bunnpris
+Prisma
+K-Citymarket|k citymarket
+K-Supermarket|k supermarket
+S-market|s market
+Fotex|føtex
+SuperBrugsen
+365discount
+Lovbjerg
+Hagkaup
+Polomarket
+Frisco
+Rohlik
+CBA
+Perekrestok
+Lenta
+O'Key|okey
+Karusel
+Novus
+Ekomarket
+BIM
+SOK|şok
+Macrocenter
+Sklavenitis
+My Market
+Kritikos
+Galaxias
+Shufersal
+Rami Levy
+Yochananof
+Osher Ad
+Tiv Taam
+Lulu Hypermarket|lulu
+Spinneys
+Choithrams
+Union Coop
+Danube
+Tamimi Markets
+Othaim
+Al Meera
+Nesto
+DMart|d mart
+Big Bazaar
+Spencers
+Star Bazaar
+Natures Basket
+Easyday
+Vishal Mega Mart
+Ratnadeep
+Nilgiris
+Foodhall
+Heritage Fresh
+Blinkit
+Zepto
+Swiggy Instamart|instamart
+Dunzo
+Imtiaz
+Al-Fatah|al fatah
+Chase Up
+Naheed
+Shwapno
+Meena Bazar
+Unimart
+Hema|freshippo
+Yonghui
+RT-Mart|rt mart
+China Resources Vanguard|cr vanguard
+Wumart
+Lianhua
+BHG
+Hualian
+Jiajiayue
+Dingdong Maicai
+Seiyu
+Gyomu Super
+Maruetsu
+Tokyu Store
+Inageya
+Ozeki
+Lawson
+FamilyMart|family mart
+Hankyu Oasis
+Peacock Store
+Queens Isetan
+E-mart|emart
+Homeplus
+GS The Fresh
+Hanaro Mart|nonghyup hanaro mart
+Coupang
+Market Kurly|kurly
+CU
+GS25
+Emart24
+PX Mart
+Simple Mart
+Jasons Market Place|jasons
+YATA
+citysuper|city super
+NTUC FairPrice|fairprice
+Cold Storage
+Prime Supermarket
+RedMart
+Jaya Grocer
+Village Grocer
+Mydin
+Econsave
+Makro
+Villa Market
+Gourmet Market
+CJ Express
+Tops Daily
+Indomaret
+Alfamart
+Hypermart
+Superindo
+Ranch Market
+Transmart
+SM Supermarket
+Puregold
+Robinsons Supermarket
+Rustans|rustan's
+S&R|s and r
+Landers
+Savemore
+Shopwise
+Waltermart
+Co.opmart|coopmart
+WinMart|vinmart
+Bach Hoa Xanh
+MM Mega Market
+Romeos
+Countdown
+Farro Fresh
+Moore Wilsons
+Checkers
+Food Lovers Market
+Boxer
+OK Foods
+Usave
+Game Foodco
+Choppies
+Naivas
+Quickmart
+Tuskys
+Nakumatt
+Marjane
+Aswak Assalam
+Seoudi
+Gourmet Egypt
+Hyperone
+Kazyon
+Bodega Aurrera
+Superama
+La Comer
+Fresko
+Calimax
+Casa Ley
+S-Mart
+Pao de Acucar|pão de açúcar
+Atacadao
+Assai
+Zaffari
+Angeloni
+Savegnago
+Muffato
+Guanabara
+Prezunic
+Supermercados Mundial
+Hirota
+St Marche
+Changomas
+Lider
+Unimarc
+Acuenta
+Vivanda
+Exito
+Carulla
+Olimpica
+D1
+Justo y Bueno
+Surtimax
+PriceSmart
+Excelsior Gama
+Supermaxi
+Mi Comisariato
+La Colonia
+Despensa Familiar
+Paiz
+Super Selectos
+Mas x Menos
+Automercado
+Super 99
+Riba Smith
+Supermax
+Hi-Lo
+Ralphs Food Warehouse
+Mr Special
+Nesters Market
+Quality Foods
+Petes Frootique
+Calgary Co-op
+Colemans
+Giant Tiger
+Pusateris
+Galleria Supermarket
+PA Supermarche
+FoodMaxx
+Lucky Supermarkets
+Superior Grocers
+Jons International Marketplace
+MOMs Organic Market|moms organic market
+Lazy Acres
+Market 32
+Market Street
+Joe Vs Smart Shop
+Mi Tienda
+Food Town
+Albertsons Market
+Reasors
+Balls Food Stores
+Metro Market
+Market District
+Lunds and Byerlys|lunds & byerlys
+Coborns
+Spartan Stores
+Hardings
+Martins Super Markets
+Martins Food Market
+Food Giant
+Cash Saver
+Price Cutter
+Uncle Giuseppes
+DeCiccos
+Adams Fairacre Farms
+Boyers
+Giant Heirloom
+Fresco y Mas
+Milams
+Doris Italian Market
+Detwilers Farm Market
+Bel Air
+Town and Country Markets
+Metropolitan Market
+AJs
+Food City Arizona
+Maceys
+Broulims
+Alfalfas
+Tamuras
+Marukai
+Tokyo Central
+Lotte Plaza
+Jusgo
+Apna Bazar
+Super H Mart
+Hanahreum
+Weee|weee!
+Shipt
+Thrive Market
+Imperfect Foods
+Gopuff
+Carrs
+More Retail|more supermarket
+Life supermarket
+Summit supermarket
+Extra supermarket
+Panda Retail|panda hypermarket
+Joker supermarket
+Kiwi supermarket
+Agora supermarket
+Condor supermarket
+Hero supermarket
+Pam Panorama
+Tia supermarket
+Amigo supermarket
+Pueblo supermarket
+Econo supermarket
+Selectos supermarket
+El Rey supermarket
+Pali supermarket
+Casino supermarche
+Cora hypermarket
+Dia supermarket
+Netto supermarket
+Jumbo supermarket
+Plazas supermarket

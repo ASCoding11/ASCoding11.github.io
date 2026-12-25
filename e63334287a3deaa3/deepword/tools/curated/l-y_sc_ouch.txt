@@ -45,3 +45,597 @@ gumballs from a sweet gum tree
 hairbrush
 burr
 earring
+
+
+[add]
+Hawthorn
+Blackthorn
+Gorse
+Barberry
+Firethorn|pyracantha
+Bougainvillea
+Honey locust thorns|honey locust
+Osage orange|hedge apple
+Puncture vine
+Cocklebur
+Burdock
+Spanish needles
+Beggar's ticks|beggars ticks
+Stickers|sticker burrs
+Bindii
+Caltrops|caltrop
+Devil's claw|devils claw
+Yucca
+Spanish bayonet
+Adam's needle|adams needle
+Joshua tree leaves|joshua tree
+Century plant
+Sotol
+Ocotillo
+Crown of thorns
+Acacia thorns
+Mesquite thorns
+Catclaw acacia
+Palo verde
+Bull thistle
+Scotch thistle
+Milk thistle
+Star thistle
+Oregon grape
+Devil's club|devils club
+Raspberry canes
+Gooseberry bush
+Lemon tree thorns
+Sea holly
+Teasel
+Pineapple top
+Chestnut burr
+Horse chestnut case|conker case
+Beech nut husks
+Sycamore balls
+Buckeye husk
+Rose thorns
+Foxtails
+Cheatgrass
+Needle grass
+Spinifex
+Saw palmetto
+Sawgrass
+Mussel shells
+Broken shells
+Razor clam
+Conch shell
+Weever fish
+Crown of thorns starfish
+Cone snail
+Portuguese man o' war|man o war
+Box jellyfish
+Bluebottle
+Fire coral
+Horseshoe crab
+Crayfish
+Catfish
+Scorpionfish
+Toadfish
+Pufferfish
+Porcupinefish
+Hermit crab
+Blue crab
+Porcupine quill
+Echidna
+Fire ant mound
+Wasp nest
+Beehive
+Hornet
+Yellow jacket
+Bumblebee
+Puss caterpillar
+Saddleback caterpillar
+Hairy caterpillar
+Centipede
+Bullet ant
+Velvet ant
+Harvester ant
+Bull ant
+Rattlesnake
+Copperhead
+Lego brick
+Lego minifigure
+Duplo
+Playmobil
+Polly Pocket
+Shopkins
+Die cast car
+Beyblade
+Fidget spinner
+Rubik's cube|rubiks cube
+Lite Brite pegs
+Mr Potato Head pieces
+Tinkertoys
+Lincoln Logs
+Bristle blocks
+Magformers
+Monopoly hotel
+D20
+Scrabble tile
+Domino
+Connect Four checker
+Battleship pegs
+Carpet tack strip|tack strip
+Carpet staple
+Upholstery tack
+Tweezers
+Nail clippers
+Toenail clippings
+Hairpin
+Earring back
+Brooch
+Cufflink
+Tie clip
+Button
+Zipper
+Sunglasses
+Mirror shard|broken mirror
+Broken bottle
+Tin can
+Can opener
+Corkscrew
+Toothpick
+Skewer
+Vegetable peeler
+Knitting needle
+Crochet hook
+Tape dispenser
+Stapler
+Binder clip
+Drawing pin
+Compass
+Protractor
+Calculator
+Power strip
+Hair rollers
+Curling iron
+Hair straightener
+Clothes iron|iron
+Toothbrush
+Comb
+Chew toy
+Rawhide
+Kibble
+Aquarium gravel
+Hot asphalt
+Metal slide
+Hot car hood
+Sharp coral
+Oyster bed
+Pebbles
+Scoria
+Flint
+Obsidian
+Quartz
+Crystal
+Geode
+Hail|hailstones
+Frozen ground
+Frozen puddle
+Dry ice
+Hot ash
+Fire pit
+Hot grill grate|grill grate
+Lit cigarette
+Lit match
+Hot wax
+Hot plate
+Radiator
+Heating vent
+Garden fork
+Hoe
+Trowel
+Spade
+Pitchfork
+Pruning shears
+Lawn mower blade
+Tomato cage
+Chicken wire
+Electric fence
+Rebar
+Washer
+Nuts and bolts
+Roofing nail
+Wooden pallet
+Rusty metal
+Sheet metal
+Broken tile
+Porcelain shards
+Broken vase
+Broken window
+Car keys
+Keyring
+Christmas tree needles
+Fish bone
+Crab shell
+Lobster shell
+Cherry pit
+Olive pit
+Peach pit
+Candy cane
+Jawbreaker
+Rock candy
+Hard pretzel
+Tortilla chip
+Dried beans
+Sunflower seeds
+Brazil nut
+Coconut shell
+Pineapple
+Durian
+Horned melon|kiwano
+Spiky massage ball
+Acupressure mat
+Boot scraper
+Track spikes
+Crampons
+Soccer cleats
+Spiked collar
+Stud earring
+Tire spikes|spike strip
+Nail board
+Barrel cactus
+Hedgehog cactus
+Pincushion cactus
+Old man cactus|Cephalocereus senilis
+Bunny ears cactus|Opuntia microdasys
+Jumping cholla|Chain fruit cholla|Cylindropuntia fulgida
+Cane cholla|Cylindropuntia spinosior
+Tree cholla|Cylindropuntia imbricata
+Christmas cholla|desert christmas cactus|Cylindropuntia leptocaulis
+Staghorn cholla|Cylindropuntia versicolor
+Whipple cholla|Cylindropuntia whipplei
+Club cholla
+Pencil cholla|Diamond cholla|Cylindropuntia ramosissima
+Senita|Lophocereus schottii
+elephant cactus|Cardon|cardon cactus|Pachycereus pringlei
+Devil's tongue barrel|devils tongue cactus|Ferocactus latispinus
+Ladyfinger cactus|Mammillaria elongata
+Old lady cactus|Mammillaria hahniana
+Powder puff cactus|Mammillaria bocasana
+Mother of hundreds|Mammillaria compressa
+Spinystar|Escobaria vivipara
+Claret cup cactus|Echinocereus triglochidiatus
+Strawberry hedgehog cactus|Echinocereus engelmannii
+Lace cactus|Echinocereus reichenbachii
+Silver torch cactus|Cleistocactus strausii
+Peruvian old man cactus|Espostoa lanata
+Old man of the Andes|Oreocereus celsianus
+Peruvian apple cactus|Cereus repandus
+Indian fig|Opuntia ficus indica
+Engelmann prickly pear|Opuntia engelmannii
+Eastern prickly pear|Opuntia humifusa
+Brittle prickly pear|Opuntia fragilis
+Plains prickly pear|Opuntia polyacantha
+Blind prickly pear|Opuntia rufida
+Brain cactus
+Toothpick cactus|Stetsonia coryne
+Hairbrush cactus|Pachycereus pecten aboriginum
+Galloping cactus|Stenocereus gummosus
+Fairy castle cactus|Barbed wire cactus|Acanthocereus tetragonus
+Peruvian torch
+Eve's needle|eves needle|Austrocylindropuntia subulata
+Lemon ball cactus|Parodia leninghausii
+Balloon cactus|Parodia magnifica
+Goat's horn cactus|goats horn cactus|Astrophytum capricorne
+Rose cactus|pereskia
+Copiapoa
+Ferocactus
+Mammillaria
+Echinocereus
+Cylindropuntia
+Opuntia
+Coryphantha
+Sclerocactus
+Thelocactus
+Stenocactus
+Pediocactus
+Parodia
+Echinopsis
+Trichocereus
+Cleistocactus
+Espostoa
+Pachycereus
+Stenocereus
+Saguaro|Carnegiea gigantea
+Euphorbia horrida
+Cow's horn euphorbia
+Aloe ferox
+Agave americana
+Lechuguilla|shin dagger
+Parry's agave|parrys agave
+Spanish dagger
+Dyckia
+Hechtia
+Puya
+Madagascar palm|pachypodium
+Alluaudia
+Didierea
+Ferocactus emoryi
+Ferocactus pilosus
+Ferocactus histrix
+Ferocactus cylindraceus
+Echinocactus platyacanthus
+Echinocactus horizonthalonius
+Mammillaria spinosissima
+Mammillaria rhodantha
+Mammillaria geminispina
+Mammillaria magnimamma
+Mammillaria grahamii
+Echinocereus pectinatus
+pinkflower hedgehog cactus|Echinocereus fendleri
+purple pricklypear|Opuntia macrocentra
+tulip prickly pear|Opuntia phaeacantha
+erect prickly pear|Opuntia stricta
+Opuntia robusta
+Silver cholla|Cylindropuntia echinocarpa
+teddy bear cactus|Cylindropuntia bigelovii
+buckhorn cholla|Cylindropuntia acanthocarpa
+Golden snake cactus|Bergerocactus emoryi
+organpipe cactus|Stenocereus thurberi
+Echinopsis terscheckii
+Astrophytum ornatum
+Copiapoa cinerea
+Neobuxbaumia tetetzo
+Grusonia
+fishhook barrel cactus|Ferocactus wislizeni
+Hot rocks
+Sauna stones
+Hot car seat buckle|seatbelt buckle
+Hot metal bleachers
+Hot boat deck
+Hot dock
+Hot trampoline springs
+Trampoline springs
+Bike pedal
+Skateboard truck
+Roller blade
+Scooter
+Hoverboard
+Skate key
+Lawn dart
+Horseshoe
+Croquet wicket
+Golf ball
+Baseball
+Softball
+Hockey puck
+Bowling ball
+Shot put
+Dumbbell plate|weight plate
+Kettlebell
+Yoga block
+Foam roller with spikes
+Spiky ball
+Track shoe
+Sled runner
+Snow shovel
+Ice pick
+Tent peg
+Rebar stake
+Survey stake
+Garden stake
+Plant label
+Pot shard|broken flowerpot
+Terracotta pot shard
+Broken mug handle
+Broken ornament hook
+Ornament hook
+Christmas lights
+Light bulb shards
+Fluorescent tube
+Shattered phone screen
+Broken phone
+Remote with batteries
+AA battery
+9 volt battery
+Button battery
+Charger brick
+Plug adapter
+European plug
+Power adapter
+HDMI cable end
+SD card
+Stapler remover|staple remover
+Hole punch
+Thumbtack box
+Compass point
+Pencil sharpener
+Mechanical pencil
+Pencil tip
+Pen cap
+Paperweight
+Snow globe
+Figurine
+Ceramic figurine
+Toy car
+Toy airplane
+Toy robot
+Toy sword
+Toy gun
+Nerf blaster
+Lego tire
+Lego plate
+Lego technic piece
+Duplo block
+Mega Bloks
+Building blocks
+Alphabet blocks
+Toy xylophone
+Toy drum
+Rattle
+Teething ring
+Pacifier
+Sippy cup
+Baby bottle
+Crib toy
+Shape sorter
+Stacking rings
+Spinning top
+Jack in the box
+Tiddlywinks
+Pick up sticks
+Checkers piece
+Backgammon piece
+Mahjong tile
+Poker chip
+Board game token
+Game spinner
+Plastic army men
+Toy farm animals
+Toy horses
+Toy cars track
+Hot Wheels track
+Race track pieces
+Train set
+Marble run
+Lego baseplate
+Tiara
+Crown
+Barbie hairbrush
+Doll shoes
+Doll
+Polly pocket shoe
+Stuffed animal eyes
+Rubber duck
+Bath toy
+Squeaky toy
+Dog chew bone
+Nylabone
+Antler chew
+Hard dog toy
+Cat scratching post
+Cat toy mouse
+Bird cage
+Hamster wheel
+Fish tank decoration
+Aquarium rocks
+Scallop shell
+Cockle shell
+Whelk shell
+Snail shell
+Sea snail
+Barnacle covered rock
+Coral rubble
+Sea urchin spine
+Lionfish spine
+Stingray barb
+Jellyfish tentacle
+Man of war tentacle
+Crab claw
+Lobster claw
+Crawfish
+Shrimp shell
+Lure
+Fishing lure
+Treble hook
+Fishing weight|sinker
+Anchor
+Boat cleat
+Dock nail
+Driftwood
+Splintered wood
+Weathered boards
+Old fence
+Picket fence
+Rusty fence
+Barbed wire fence
+Wire mesh
+Metal grating
+Storm drain grate
+Manhole cover
+Hot manhole cover
+Gravel driveway
+Crushed rock
+Lava field
+Volcanic glass
+Coral sand
+Shell beach
+Rocky shore
+Mussel bed
+Oyster reef
+Limpets
+Periwinkles
+Chitons
+Sea stars
+Sand dollars
+Spiny lobster
+Box crab
+Spider crab
+King crab
+Coconut crab
+Fiddler crab
+Ghost crab
+Mud crab
+Mantis shrimp
+Sea anemone
+Weeverfish spine
+Spiny dogfish
+Stonefish spine
+Red fire ant
+Africanized bees
+Paper wasp
+Mud dauber
+Cicada killer
+Tarantula hawk
+Bald faced hornet
+Asian giant hornet|murder hornet
+Carpenter bee
+Sweat bee
+Bumble bee nest
+Hornet nest
+Yellow jacket nest
+Ant hill
+Ant mound
+Termite mound
+Scorpion nest
+Bark scorpion
+Emperor scorpion
+Black widow
+Brown recluse
+Wolf spider
+Tarantula
+House centipede
+Giant centipede
+Blister beetle
+Stag beetle
+Rhinoceros beetle
+Hercules beetle
+Io moth caterpillar
+Buck moth caterpillar
+Tussock moth caterpillar
+Hickory tussock caterpillar
+Flannel moth caterpillar
+Slug caterpillar
+Stinging nettle patch
+Bull nettle
+Spurge nettle
+Wood nettle
+Cow itch
+Velvet bean
+Stinging tree|gympie gympie
+Thorny devil
+Horned lizard
+Sea snake
+Cottonmouth
+Coral snake
+Copperhead snake
+Adder
+Viper
+Cobra
+Gila monster
+Snapping turtle
+Hedgehog quills
+Echidna spines
+Armadillo shell
+Turtle shell
+Crab trap
+Lobster trap
+Mouse trap snap|snap trap
+Rat trap

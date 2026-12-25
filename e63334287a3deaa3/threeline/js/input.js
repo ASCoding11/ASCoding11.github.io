@@ -7,10 +7,10 @@
  *   TL.In.held(a) seconds an action has been down
  *
  * Keyboard and mouse: W A S D move · Shift (held) swing, run, run up walls · Space jump, let go with a kick · C dive, drop off a wall · Q zip
- *   left mouse strike · E or right mouse pull with a line · X dodge · R the hero's own move · G all three · V trick · Z mend · F use
+ *   left mouse strike · E or right mouse pull with a line · X dodge · R the hero's own move · G all three · V trick · Z mend · F use · T turns the view to where you are going
  *   1 2 3 or Tab change hero · Esc or P pause. (Ctrl is never used: Ctrl+W closes the tab.)
  * Gamepad: left stick · right stick look · RT swing · A jump · LT dive · LB zip · X strike · Y pull · B dodge · RB own move · R3 all three
- *   d-pad: change hero, down mends · L3 use · Start pause
+ *   d-pad: change hero, down mends · L3 use · Back where to go · Start pause
  * Touch: a stick on the left, drag on the right to look, and buttons (touch.js; data-act names the action, data-latch keeps it on)
  */
 (function () {
@@ -18,9 +18,9 @@
   var I = TL.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm' };
   var KEYS = {
     KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right',
-    ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'crouch', KeyQ: 'zip', KeyE: 'pull', KeyR: 'special', KeyF: 'use', KeyV: 'trick', KeyX: 'dodge', KeyZ: 'heal', KeyG: 'together', Digit1: 'one', Digit2: 'two', Digit3: 'three', Tab: 'next', Escape: 'pause', KeyP: 'pause', Enter: 'ok'
+    ShiftLeft: 'sprint', ShiftRight: 'sprint', Space: 'jump', KeyC: 'crouch', KeyQ: 'zip', KeyE: 'pull', KeyR: 'special', KeyF: 'use', KeyV: 'trick', KeyX: 'dodge', KeyZ: 'heal', KeyG: 'together', KeyT: 'objective', Digit1: 'one', Digit2: 'two', Digit3: 'three', Tab: 'next', Escape: 'pause', KeyP: 'pause', Enter: 'ok'
   };
-  var PAD = { 0: 'jump', 1: 'dodge', 2: 'fire', 3: 'pull', 4: 'zip', 5: 'special', 6: 'crouch', 7: 'sprint', 9: 'pause', 10: 'use', 11: 'together', 12: 'one', 13: 'heal', 14: 'three', 15: 'two' };
+  var PAD = { 0: 'jump', 1: 'dodge', 2: 'fire', 3: 'pull', 4: 'zip', 5: 'special', 6: 'crouch', 7: 'sprint', 8: 'objective', 9: 'pause', 10: 'use', 11: 'together', 12: 'one', 13: 'heal', 14: 'three', 15: 'two' };
   var keys = {}, now = {}, prev = {}, edgeP = {}, edgeR = {}, since = {}, tapped = {}, padRun = false;
 
   I.down = function (a) { return !!now[a]; };
@@ -109,6 +109,6 @@
     for (k in now) { since[k] = prev[k] ? (since[k] || 0) + dt : 0; if (!prev[k]) edgeP[k] = true; } for (k in prev) if (!now[k]) edgeR[k] = true;
   };
   // what to call a key on screen, for the device in the player's hands
-  var NAMES = { kbm: { sprint: 'Shift', jump: 'Space', crouch: 'C', zip: 'Q', pull: 'E', fire: 'Left mouse', special: 'R', use: 'F', trick: 'V', dodge: 'X', heal: 'Z', together: 'G', next: 'Tab', one: '1', two: '2', three: '3', move: 'W A S D' }, pad: { sprint: 'RT', jump: 'A', crouch: 'LT', zip: 'LB', pull: 'Y', fire: 'X', special: 'RB', use: 'L3', trick: 'A', dodge: 'B', heal: 'D-pad down', together: 'R3', next: 'D-pad', one: 'D-pad up', two: 'D-pad right', three: 'D-pad left', move: 'Left stick' } };
+  var NAMES = { kbm: { sprint: 'Shift', jump: 'Space', crouch: 'C', zip: 'Q', pull: 'E', fire: 'Left mouse', special: 'R', use: 'F', trick: 'V', dodge: 'X', heal: 'Z', together: 'G', objective: 'T', next: 'Tab', one: '1', two: '2', three: '3', move: 'W A S D' }, pad: { sprint: 'RT', jump: 'A', crouch: 'LT', zip: 'LB', pull: 'Y', fire: 'X', special: 'RB', use: 'L3', trick: 'A', dodge: 'B', heal: 'D-pad down', together: 'R3', objective: 'Back', next: 'D-pad', one: 'D-pad up', two: 'D-pad right', three: 'D-pad left', move: 'Left stick' } };
   I.name = function (a) { return I.dev === 'touch' || (TL.touch && I.dev !== 'pad') ? null : (NAMES[I.dev] || NAMES.kbm)[a] || a; };
 })();

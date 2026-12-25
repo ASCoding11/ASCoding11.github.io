@@ -39,3 +39,864 @@ Morgan le Fay
 Prospero
 Madam Mim
 Rincewind
+
+[add]
+Moaning Myrtle
+Nearly Headless Nick
+Aberforth Dumbledore
+Ariana Dumbledore
+Kendra Dumbledore
+Percival Dumbledore
+Marvolo Gaunt
+Morfin Gaunt
+Merope Gaunt
+Regulus Black
+Andromeda Tonks
+Ted Tonks
+Teddy Lupin
+Barty Crouch Jr
+Barty Crouch Sr
+Ludo Bagman
+Igor Karkaroff
+Madame Maxime|Olympe Maxime
+Rita Skeeter
+Xenophilius Lovelius|Xenophilius Lovegood
+Bathilda Bagshot
+Garrick Ollivander
+Ollivander
+Madam Pomfrey|Poppy Pomfrey
+Madam Hooch|Rolanda Hooch
+Madam Pince|Irma Pince
+Charity Burbage
+Cuthbert Binns|Professor Binns
+Aurora Sinistra
+Septima Vector
+Wilhelmina Grubbly-Plank
+Amycus Carrow
+Alecto Carrow
+Antonin Dolohov
+Fenrir Greyback
+Augustus Rookwood
+Rodolphus Lestrange
+Rabastan Lestrange
+Walden Macnair
+Corban Yaxley|Yaxley
+Pius Thicknesse
+Mafalda Hopkirk
+Kreacher
+Dobby
+Winky
+Albus Severus Potter
+James Sirius Potter
+Lily Luna Potter
+Scorpius Malfoy
+Rose Granger-Weasley
+Delphini
+Hugo Weasley
+Victoire Weasley
+Ernie Macmillan
+Hannah Abbott
+Justin Finch-Fletchley
+Zacharias Smith
+Susan Bones
+Amelia Bones
+Terry Boot
+Michael Corner
+Anthony Goldstein
+Marietta Edgecombe
+Katie Bell
+Angelina Johnson
+Alicia Spinnet
+Romilda Vane
+Cormac McLaggen
+Dennis Creevey
+Blaise Zabini
+Theodore Nott
+Millicent Bulstrode
+Marcus Flint
+Leta Lestrange
+Theseus Scamander
+Seraphina Picquery
+Percival Graves
+Yusuf Kama
+Vinda Rosier
+Gilbert Bagshot
+Mundungus Fletcher
+Elphias Doge
+Dedalus Diggle
+Hestia Jones
+Emmeline Vance
+Sturgis Podmore
+Stan Shunpike
+Ernie Prang
+Tom the barman
+Madam Rosmerta
+Madam Malkin
+Florean Fortescue
+Phineas Nigellus Black
+Dilys Derwent
+Armando Dippet
+Bloody Baron
+Fat Friar
+Grey Lady|Helena Ravenclaw
+Herpo the Foul
+Beedle the Bard
+Ignotus Peverell
+Antioch Peverell
+Cadmus Peverell
+Bowman Wright
+Uric the Oddball
+Bertie Bott
+Celestina Warbeck
+Hokey
+Elladora Black
+Tim the Wizard
+Rand al'Thor|Rand al Thor
+Moiraine Damodred|Moiraine
+Egwene al'Vere|Egwene
+Nynaeve al'Meara|Nynaeve
+Elayne Trakand
+Siuan Sanche
+Ishamael
+Lanfear
+Moghedien
+Verin Mathwa
+Cadsuane Melaidhrin
+Kelsier
+Vin from Mistborn
+Elend Venture
+Sazed
+Kaladin
+Shallan Davar
+Jasnah Kholin
+Hoid
+Quentin Coldwater
+Julia Wicker
+Alice Quinn
+Eliot Waugh
+Margo Hanson
+Penny Adiyodi
+Nathaniel from Bartimaeus
+Bartimaeus
+Howl Pendragon|Howl Jenkins Pendragon
+Chrestomanci|Christopher Chant
+Cat Chant
+Mrs Pentstemmon
+Calcifer
+Lirael
+Sabriel
+Clariel
+Mogget
+Dallben
+Gwydion
+Achren
+Arawn
+Pug of Crydee|Pug
+Macros the Black
+Thomas Covenant
+Allanon of Shannara|Druid Allanon
+Brona the Warlock Lord
+Walker Boh
+Wil Ohmsford
+Gorice
+Lord Foul
+Zedd|Zeddicus Zu'l Zorander
+Richard Rahl
+Kahlan Amnell
+Darken Rahl
+Nicci
+Shota
+Ebenezar McCoy
+Molly Carpenter
+Bob the Skull
+Elaine Mallory
+Mab
+Nimue
+Vivien|Viviane
+Morgause
+Lady of the Lake
+Taliesin
+Ceridwen
+Gwion Bach
+Math fab Mathonwy
+Cathbad
+Mog Ruith
+Amergin
+Vainamoinen|Väinämöinen
+Louhi
+Joukahainen
+Lemminkainen
+Odin
+Freyja
+Gullveig
+Heidr
+Volva
+Simon Magus
+Apollonius of Tyana
+Cornelius Agrippa
+John Dee
+Edward Kelley
+Paracelsus
+Michael Scot
+Roger Bacon
+Pan Twardowski
+Koschei|Koschei the Deathless
+Vasilisa the Wise
+Witch of Endor
+Jannes and Jambres
+The Maghrebi sorcerer
+Broom-Hilda
+Spooky the Witch
+Ursula Callistis|Shiny Chariot
+Lotte Jansson
+Sucy Manbavaran
+Croix Meridies
+Kokiri
+Madoka Kaname
+Homura Akemi
+Sayaka Miki
+Mami Tomoe
+Kyoko Sakura
+Nanoha Takamachi
+Fate Testarossa
+Clow Reed
+Eriol Hiiragizawa
+Syaoran Li
+Yuko Ichihara
+Rin Tohsaka
+Shirou Emiya
+Index from A Certain Magical Index
+Stiyl Magnus
+Lina Inverse
+Naga the Serpent
+Amelia Wil Tesla Saillune
+Xellos
+Rezo the Red Priest
+Orphen
+Chise Hatori
+Elias Ainsworth
+Coco from Witch Hat Atelier
+Qifrey
+Agott
+Fern from Frieren
+Flamme
+Serie
+Aura the Guillotine
+Ubel
+Wirbel
+Denken
+Lawine
+Kanne
+Elaina
+Megumin's friend Yunyun|Yunyun
+Wiz the lich
+Aqua from Konosuba
+Rimuru Tempest
+Ainz Ooal Gown
+Shalltear Bloodfallen
+Roswaal L Mathers
+Emilia from Re Zero
+Echidna
+Beatrice
+Ram from Re Zero
+Rem from Re Zero
+Satella
+Mona Megistus
+Lisa Minci
+Klee
+Albedo from Genshin Impact
+Nahida
+Yae Miko
+Ningguang
+Sucrose
+Sangonomiya Kokomi|Kokomi
+Alice the witch
+Lyney
+Dark Magician of Chaos
+Magician of Black Chaos
+Breaker the Magical Warrior
+Endymion
+Witch of the Black Forest
+Dark Sage
+Kaecilius
+Strange Supreme
+Sinister Strange
+Lilia Calderu
+Alice Wu-Gulliver
+Jennifer Kale
+Nico Minoru
+Daimon Hellstrom
+Satana
+Doctor Voodoo|Brother Voodoo|Jericho Drumm
+Umar
+Enchantress|Amora
+Karnilla
+Kulan Gath
+Topaz
+Zatara|Giovanni Zatara
+Nabu
+Etrigan
+John Constantine|Constantine
+Zachary Zor
+Madame Xanadu
+Sargon the Sorcerer
+Felix Faust
+Tala from DC
+Enchantress June Moone|June Moone
+Black Alice
+Mister Mxyzptlk
+Doctor Occult
+Tim Hunter
+Mordru
+Amethyst princess of Gemworld
+Morgaine le Fey
+Sebastian Faust
+Jinx Teen Titans|Jinx
+Mumbo Jumbo
+Ambrose Spellman
+Prudence Night
+Father Blackwood
+Lilith
+Madam Satan
+Nick Scratch
+Chris Halliwell
+Wyatt Halliwell
+Penny Halliwell|Grams
+Patty Halliwell
+Melinda Warren
+Billie Jenkins
+Christy Jenkins
+Macy Vaughn
+Mel Vera
+Maggie Vera
+Tara Maclay
+Amy Madison
+Jenny Calendar
+Giles|Rupert Giles
+Ethan Rayne
+Mombi
+Ozma
+Locasta|Good Witch of the North
+Ugu the Shoemaker
+Nome King
+Evanora
+Theodora
+Good Witch of the South
+Lady of the Green Kirtle
+Uncle Andrew|Andrew Ketterley
+Coriakin
+Sea Witch
+Snow Queen
+Rumpelstiltskin
+Regina Mills
+Zelena
+Emma Swan
+Cora Mills
+Queen Narissa
+Madame Leota
+Nightmare Moon
+Discord
+Princess Luna
+Princess Celestia
+Rarity
+Sunset Shimmer
+Shining Armor
+Mistmane
+Grogar
+Chrysalis
+Sombra
+Tirek
+Glimmer
+Shadow Weaver
+Light Spinner
+Micah
+Castaspella
+Madame Razz
+Sorceress Teela
+Count Marzo
+Shokoti
+Jaga
+Presto
+Dungeon Master
+Dalamar
+Fistandantilus
+Par-Salian
+Palin Majere
+Mordenkainen
+Bigby
+Tenser
+Otiluke
+Tasha|Iggwilv
+Vecna
+Strahd von Zarovich|Strahd
+Szass Tam
+Manshoon
+Khelben Arunsun
+Laeral Silverhand
+Simbul|The Simbul
+Alustriel
+Storm Silverhand
+Mystra
+Halaster Blackcloak
+Larloch
+Shadowheart
+Gale|Gale Dekarios
+Wyll
+Jaheira
+Halsin
+Lorroakan
+Edwin Odesseiron|Edwin
+Imoen
+Irenicus|Jon Irenicus
+Neera
+Xan
+Aerie
+Baeloth
+Dynaheir
+Viconia
+Jan Jansen
+Nalia
+Yennefer|Yennefer of Vengerberg
+Triss Merigold
+Philippa Eilhart
+Keira Metz
+Fringilla Vigo
+Sabrina Glevissig
+Margarita Laux-Antille
+Tissaia de Vries
+Vilgefortz
+Stregobor
+Ciri|Cirilla
+Avallac'h
+Eredin
+Caranthir
+Istredd
+Lydia van Bredevoort
+Rience
+Alzur
+Lara Dorren
+Morrigan
+Flemeth
+Merrill
+Anders
+Bethany Hawke
+Solas
+Vivienne
+Dorian Pavus
+Fiona
+Wynne
+Uldred
+Jowan
+Irving
+Corypheus
+Bellara Lutare
+Neve Gallus
+Emmrich Volkarin
+Arch-Mage Savos Aren|Savos Aren
+Tolfdir
+J'zargo
+Ancano
+Brelyna Maryon
+Onmund
+Faralda
+Farengar Secret-Fire|Farengar
+Wylandriah
+Calcelmo
+Sybille Stentor
+Neloth
+Mannimarco
+Divayth Fyr
+Vivec
+Sotha Sil
+Almalexia
+Dagoth Ur
+Jagar Tharn
+Ria Silmane
+Arch-Mage Traven|Traven
+Raminus Polus
+Fable Hero of Will
+Jack of Blades
+Maze
+Theresa
+Garth
+Antonidas
+Rhonin
+Krasus
+Kael'thas Sunstrider|Kael'thas
+Gul'dan
+Ner'zhul
+Thrall
+Vol'jin
+Drek'Thar
+Anduin Wrynn
+Velen
+Tyrande Whisperwind
+Malfurion Stormrage
+Illidan Stormrage
+Azshara
+Xavius
+Archimonde
+Kil'jaeden
+Aegwynn
+Kalecgos
+Modera
+Aethas Sunreaver
+Archmage Vargoth
+Malygos
+Leah from Diablo
+Adria
+Li-Ming
+Deckard Cain
+Sorceress from Diablo
+Witch Doctor
+Necromancer
+Tal Rasha
+Zoltun Kulle
+Annie from League of Legends
+Brand
+Malzahar
+Xerath
+Karthus
+Swain
+LeBlanc
+Zoe
+Vex
+Taliyah
+Twisted Fate
+Karma from League of Legends
+Vladimir
+Sylas
+Hwei
+Aurora from League of Legends
+Mel Medarda
+Lissandra
+Janna
+Soraka
+Kassadin
+Invoker
+Rubick
+Crystal Maiden
+Lina from Dota
+Lion from Dota
+Skywrath Mage
+Ogre Magi
+Dark Willow Dota|Mireska
+Warlock from Dota
+Shadow Shaman
+Silencer from Dota
+Keeper of the Light
+Grimstroke
+Lich from Dota
+Leshrac
+Dazzle from Dota
+Chromie
+Donald Duck
+Ansem
+Xehanort|Master Xehanort
+Master Eraqus
+Aqua from Kingdom Hearts
+Riku
+Sora from Kingdom Hearts
+Vexen
+Larxene
+Marluxia
+Zexion
+Saix
+Xemnas
+Naminé|Namine
+Xion
+Shantae the half-genie
+Kammy Koopa
+Count Bleck
+Dimentio
+Merlon
+Merlee
+Merluvlee
+Merlow
+Vivian from Paper Mario
+Beldam
+Ashley from WarioWare
+Agahnim
+Majora
+Skull Kid
+Twinrova
+Koume
+Kotake
+Veran
+Onox
+Zant
+Midna
+Ghirahim
+Hylia
+Princess Hilda
+Yuga
+Cia
+Lana
+Wizro
+Great Fairy
+Zelda's mother Sonia|Queen Sonia
+Rauru
+Mineru
+Kuja
+Garnet from Final Fantasy IX
+Eiko
+Terra Branford
+Celes Chere
+Kefka
+Strago
+Relm
+Rydia
+Rosa Farrell
+Palom
+Porom
+Tellah
+Golbez
+Fusoya
+Zemus
+Aerith
+Yuna
+Shantotto
+Edea
+Ultimecia
+Rinoa
+Vanille
+Ardyn Izunia
+Lunafreya
+Y'shtola
+Alphinaud
+Alisaie
+Urianger
+Krile
+Emet-Selch
+Venat
+Matoya
+Exdeath
+Adel
+Linhardt von Hevring
+Constance von Nuvelle
+Hapi
+Mercedes von Martritz
+Hubert von Vestra
+Solon
+Thales from Fire Emblem
+Lyon from Fire Emblem
+Julius from Fire Emblem
+Validar
+Robin from Fire Emblem
+Tharja
+Miriel
+Ricken
+Sanaki
+Micaiah
+Soren
+Tormod
+Calill
+Ilyana
+Pelleas
+Nergal
+Athos from Fire Emblem
+Canas
+Lucius from Fire Emblem
+Nino from Fire Emblem
+Erk
+Pent
+Lute
+Saleh
+Knoll
+Ewan
+Linde
+Merric
+Gharnef
+Gotoh
+Wendell
+Arvis
+Tailtiu
+Azelle
+Ishtar from Fire Emblem
+Nyx from Fire Emblem
+Odin Dark from Fire Emblem
+Leo of Nohr
+Iago from Fire Emblem
+Celine from Fire Emblem
+Ivy from Fire Emblem
+Citrinne
+Veyle
+Paula from Earthbound
+Poo from Earthbound
+Kumatora
+Magolor
+Marx
+Drawcia
+Taranza
+Hyness
+Mondain
+Minax
+Nystul
+Batlin
+Magician
+Arch-mage
+Sorcerer Supreme
+Bayonetta|Cereza
+Jeanne
+Rosa Bayonetta
+Balder
+Viola
+Ripto
+Sorceress Spyro
+Merlock
+Magica De Spell
+Tanana
+Maui
+Rafiki
+Kida
+Mozenrath
+Enchantress Beauty and the Beast
+Undula
+Xianniang
+Moana's grandmother|Gramma Tala
+Halloweentown Marnie|Marnie Piper
+Aggie Cromwell
+Kalabar
+Gwen Piper
+Sophie Piper
+Camryn Barnes
+Alex Fielding
+Thantos
+Ileana
+Karsh
+Hecate Hardbroom|Miss Hardbroom
+Ethel Hallow
+Maud Moonshine
+Enid Nightshade
+Agatha Cackle
+Mr Rowan-Webb
+Indigo Moon
+Esmerelda Hallow
+Professor Crumbs
+Billie
+Milo Russo
+Gorog
+Stevie Nichols
+Crone
+Morgana Pendragon
+Gaius
+Nimueh
+Cornelius Sigan
+Grunhilda
+Titania
+Oberon
+Ariel the spirit
+Sea Hag
+Duessa
+Archimago
+Acrasia
+Busirane
+Malagigi|Maugris
+Atlante
+Alcina
+Melissa the enchantress
+Armida
+Ismeno
+Calypso
+Thessalian witches
+Erichtho
+Canidia
+Pamphile
+Meroe
+Klingsor
+Kundry
+Mother Shipton
+Grandpa Munster
+Aunt Clara
+Uncle Arthur
+Serena
+Esmeralda Bewitched
+Dr Bombay
+Maurice Bewitched
+Jeannie
+Jeannie's sister
+Nicodemus
+Hearthstone the elf|Hearthstone
+Lou Ellen
+Pasiphae
+Setne
+Iskandar Kane
+Amos Kane
+Zia Rashid
+Walt Stone
+Julius Kane
+Ruby Kane
+Michel Desjardins
+Vlad Menshikov
+Imhotep
+Nectanebo
+Leanansidhe
+Serafina Pekkala
+Ruta Skadi
+Lena Feldt
+Juta Kamainen
+Mabruk
+John Uskglass|Raven King
+Childermass
+Vinculus
+Segundus
+Honeyfoot
+Gentleman with the thistle-down hair
+Aira
+Emily Jones
+Farran Leafshade
+Naida Riverheart
+Azari Firedancer
+Rosalyn Hillhollow
+Ragana Shadowflame
+Noctura
+Aspheera
+Clouse
+Chen
+Strega Nona's apprentice|Big Anthony
+Strega Amelia
+Esk|Eskarina Smith
+Ponder Stibbons
+The Librarian
+Bursar
+Lecturer in Recent Runes
+Dean of Pentacles
+Archchancellor Cutangle
+Cutangle
+Trymon
+Mrs Proust
+Miss Treason
+Miss Level
+Petulia Gristle
+Annagramma Hawkin
+Letice Earwig
+Matilda Wormwood
+Mary Poppins
+Eglantine Price|Miss Price
+Emelius Browne
+Professor Emelius Browne
+Nanny McPhee
+Nurse Matilda
+Edward Spellman
+Yackle
+hagrid|Rubeus Hagrid
+voldemort|Tom Riddle|Lord Voldemort|Tom Marvolo Riddle
+crabbe|Vincent Crabbe
+goyle|Gregory Goyle
+merlin|Merlin Ambrosius|Myrddin|Myrddin Wyllt
+morgan le fay|Morgana le Fay
+circe|Kirke
+scarlet witch|Wanda Maximoff
+white witch|Jadis|Queen Jadis
+Gaunter O'Dimm|Man of Glass|Master Mirror
+Ermion|Mousesack
+Lysithea|Lysithea von Ordelia
+Annette|Annette Fantine Dominic
+Mama Odie|Big Mama Odie
+Mumm-Ra|Mumm-Ra the Ever-Living
+Puck the spirit
+Puck|Robin Goodfellow
+Dorothea Arnault
+Miss Cackle|Ada Cackle
+Sorcerer Mickey|Sorcerer's Apprentice Mickey
+Morgana from The Little Mermaid|Ursula's sister Morgana

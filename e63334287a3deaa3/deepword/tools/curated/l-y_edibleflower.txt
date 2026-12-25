@@ -44,3 +44,603 @@ elderflower
 cloves
 banana blossom
 butterfly pea
+
+[add]
+Blooming tea|flowering tea|flower tea ball
+Moli hua cha
+Parfait Amour
+Rosolio
+Strega
+Lady Grey tea|lady grey
+Hendrick's gin|hendricks gin
+Fried squash blossoms
+Stuffed squash blossoms
+Fiori di zucca fritti
+Banana blossom salad
+Banana flower curry
+Vazhaipoo vadai
+Kachnar
+Kachnar ki sabzi
+Moo shu pork|mu shu pork|moo shu
+Hot and sour soup
+Daylily stir fry
+Beef and broccoli|beef with broccoli
+Broccoli cheddar soup
+Cream of broccoli soup
+Broccoli salad
+Roasted cauliflower
+Cauliflower pizza crust
+Cauliflower mash
+Cauliflower wings
+Gobi paratha
+Gobi 65
+Carciofi alla romana
+Artichoke pizza
+Zarda
+Shrikhand
+Rasmalai|ras malai
+Persian love cake
+Lavender lemon cake
+Rose pavlova
+Hosta flowers
+Stock flowers
+Wood sorrel flowers
+Spiderwort flowers
+Hyacinth bean flowers
+Wild rose
+Dog rose
+Sweet briar
+Beach rose
+Hawthorn flowers|hawthorn blossom
+Sweet cicely flowers
+Purslane flowers
+Sea kale flowers
+Turnip flowers
+Tatsoi flowers
+Mizuna flowers
+Nanohana|na no hana
+Fuki no to|butterbur buds
+Shiso flowers|hojiso
+Myoga
+Torch ginger|bunga kantan
+Ginger flower
+Plantain flower
+Tonkin jasmine
+Kazanlak rose|bulgarian rose
+Rosa centifolia
+Rosa gallica
+Rosa damascena
+Edible rose
+Melissa lavender
+Buena Vista lavender
+Betty's Blue lavender|bettys blue lavender
+Jean Davis lavender
+Twickel Purple lavender
+Imperial Gem lavender
+Vera lavender
+Hidcote Giant lavender
+Abrialii lavender
+Seal lavender
+Red Gem marigold
+Starfire marigold
+Pacific Beauty calendula
+Resina calendula
+Empress of India nasturtium
+Alaska nasturtium
+Jewel nasturtium
+Whirlybird nasturtium
+Peach Melba nasturtium
+Sorbet viola
+Penny viola
+Tiger Eye viola
+Chrysanthemum wine
+Jasmine liqueur
+Hibiscus beer
+Sorrel punch
+Crème de rose|creme de rose
+Rose petal liqueur
+Saffron liqueur
+Kesar milk
+Thandai
+Sharbat
+Gulab sharbat
+Rose falooda
+Lavender soda
+Elderflower soda
+Elderflower tonic
+Hibiscus soda
+Rose soda
+Violet soda
+Flower petal ice pops
+Rose petal ice cream
+Violet ice cream
+Elderflower ice cream
+Hibiscus sorbet
+Lavender sorbet
+Jasmine sorbet
+Chamomile panna cotta
+Lavender panna cotta
+Rose panna cotta
+Saffron panna cotta
+Elderflower panna cotta
+Orange blossom panna cotta
+Lavender creme brulee
+Rose creme brulee
+Rose turkish delight
+Saffron tea cake
+Rose lemonade
+Hibiscus lemonade
+Elderflower lemonade
+Butterfly pea lemonade
+Jasmine lemonade
+Chamomile lemonade
+Rose petal salad
+Nasturtium salad
+Squash blossom soup
+Squash blossom pizza
+Squash blossom tacos
+Pumpkin flower bhaji
+Banana flower vada
+Lotus flower tea
+Sunflower seed butter
+Flower sprinkles
+Saffron syrup
+Chamomile syrup
+Jasmine honey
+Rose honey
+Elderflower honey
+Linden honey
+Lavender cheese
+Saffron cheese
+Rose petal cheese
+Rose hips|rosehip|rose hip
+Damask rose
+Rosa rugosa|rugosa rose
+Apothecary rose
+Cabbage rose
+Rose otto
+Rosewater lassi
+Gulkand
+Rose petal jam
+Rose ice cream
+Rose cake
+Rose macaron
+Rose chocolate
+Rose petal tea
+Rose wine
+Rose liqueur
+Rose cordial
+Rose syrup soda
+Rooh Afza|rooh afza
+Falooda
+Rose kulfi
+Gulab jamun
+Rose cream
+Rose chai
+Dandelion wine
+Dandelion tea
+Dandelion coffee
+Dandelion and burdock
+Dandelion fritters
+Dandelion greens
+Dandelion jelly
+Dandelion syrup
+Dandelion honey
+Dandelion salad
+Sorrel drink|agua de jamaica|jamaica
+Bissap
+Karkade
+Hibiscus syrup
+Hibiscus flowers in syrup
+Roselle
+Hibiscus margarita
+Flor de jamaica tacos
+Jamaica tacos
+Chamomile flowers
+German chamomile
+Roman chamomile
+Chamomile cocktail
+Chamomile ice cream
+Chamomile cake
+Manzanilla
+Jasmine pearls
+Jasmine flowers
+Arabian jasmine
+Sambac jasmine
+Jasmine syrup
+Jasmine tea ice cream
+Lavender cookies
+Lavender ice cream
+Lavender cake
+Lavender macarons
+Lavender syrup
+Lavender cocktail
+Lavender gin
+Lavender sugar
+Lavender salt
+Herbes de Provence
+English lavender
+French lavender
+Lavandin
+Saffron threads
+Saffron rice
+Paella
+Risotto alla Milanese|risotto milanese
+Bouillabaisse
+Saffron buns|lussekatter|saffron bun
+Saffron cake
+Saffron milk
+Kesar
+Kesar pista
+Kesar kulfi
+Saffron tea
+Saffron crocus|crocus
+Biryani
+Persian saffron rice|tahdig
+Saffron ice cream|bastani
+Saffron stigma
+Stigma
+Stamen
+Pistil
+Pollen grains
+Bee pollen
+Flower nectar
+Flower buds
+Bud
+Unopened buds
+Clove buds
+Caper berries|caperberry|caper berry
+Caper buds
+Nonpareil capers
+Artichoke hearts
+Artichoke bottoms
+Artichoke dip
+Spinach artichoke dip
+Globe artichoke
+Carciofi
+Artichoke leaves
+Artichoke choke
+Cardoon stalks
+Broccoli florets
+Broccoli crowns
+Broccoli heads
+Calabrese
+Gai lan
+Rapini
+Sprouting broccoli
+Cauliflower rice
+Cauliflower florets
+Cauliflower steak
+Cauliflower cheese
+Gobi
+Aloo gobi
+Gobi manchurian
+Romanesco broccoli
+Orange cauliflower
+Green cauliflower
+Cheddar cauliflower
+Banana flower
+Banana heart
+Banana bud
+Squash flowers
+Zucchini flowers|courgette flowers|zucchini blossoms
+Fiori di zucca
+Flor de calabaza
+Squash blossom quesadilla
+Daylily buds|daylily bud
+Golden needles
+Lily buds
+Tiger lily
+Hemerocallis
+Sunflower seeds
+Sunflower oil
+Sunflower petals
+Sunflower buds
+Sunflower hearts
+Sunflower butter
+Safflower oil
+Safflower petals
+Nasturtium leaves
+Nasturtium flowers
+Nasturtium seeds
+Pickled nasturtium seeds
+Borage flowers
+Starflower
+Borage ice cubes
+Pimm's garnish
+Elderflower champagne
+Elderflower liqueur|st germain|st-germain
+Elderflower fritters
+Elderflower syrup
+Elderflower presse
+Elderflower gin
+Elderflower spritz
+Hugo spritz|hugo
+Elderflower sorbet
+Elderflower cake
+Elder blossom
+Elderberry flower
+Linden flower|linden blossom|lime blossom
+Tilleul
+Lime flower
+Orange flower water|orange blossom water
+Neroli
+Orange blossom honey
+Ma'amoul|maamoul
+Baklava
+Mahalabia
+Knafeh
+Hops
+Beer
+Hop tea
+Violet candy
+Violet syrup
+Parma violets
+Creme de violette|crème de violette
+Aviation cocktail
+Violet liqueur
+Candied rose petals
+Candied flowers
+Sugared flowers
+Crystallized violets
+Crystallized rose petals
+Pressed flower cookies
+Flower petal salad
+Edible flower salad
+Flower ice cubes
+Flower butter
+Flower tea
+Flower water
+Flower honey
+Flower syrup
+Floral cocktail
+Pansies
+Johnny jump up|johnny jump ups
+Heartsease
+Wild pansy
+Viola tricolor
+Sweet William
+Dianthus
+Pinks
+Clove pink
+Gillyflower
+Carnation petals
+Chrysanthemum greens
+Shungiku
+Garland chrysanthemum
+Chrysanthemum petals
+Kikka
+Mum tea
+Gukhwa-cha
+Ju hua cha
+Osmanthus wine
+Osmanthus cake
+Osmanthus honey
+Osmanthus syrup
+Sweet osmanthus
+Gui hua
+Lotus seeds
+Lotus paste
+Lotus seed paste
+Mooncake
+Lotus petals
+Lotus stamen tea
+Water lily
+Blue lotus
+Blue water lily
+Magnolia petals
+Pickled magnolia
+Magnolia buds
+Redbud flowers|redbud
+Eastern redbud
+Black locust flowers|locust blossoms|acacia flowers
+Acacia fritters
+Mimosa flowers
+Lilac syrup
+Lilac jelly
+Lilac sugar
+Honeysuckle syrup
+Honeysuckle nectar
+Honeysuckle lemonade
+Clover tea
+Clover blossoms
+White clover
+Crimson clover
+Alfalfa flowers
+Vetch flowers
+Pea flowers
+Runner bean flowers
+Scarlet runner bean flowers
+Bitter melon flowers
+Cucumber flowers
+Melon flowers
+Gourd flowers
+Moringa flowers
+Neem flowers
+Sesbania flowers|agati flowers|katuray
+Papaya flowers
+Pumpkin flower soup
+Bok choy flowers
+Choy sum
+Yu choy
+Cai xin
+Rapeseed flowers
+Kale flowers
+Kale raab
+Brussels sprouts flowers
+Garlic chive flowers
+Garlic scapes
+Leek flowers
+Wild garlic flowers
+Ramps flowers
+Allium flowers
+Coriander flowers
+Fennel pollen
+Dill heads
+Anise flowers
+Caraway flowers
+Lovage flowers
+Thai basil flowers
+Holy basil flowers
+Mint flowers
+Lemon balm flowers
+Lemon verbena flowers
+Marjoram flowers
+Savory flowers
+Lavender flowers
+Pineapple sage
+Pineapple sage flowers
+Wild bergamot
+Monarda
+Oswego tea
+Anise hyssop flowers
+Agastache
+Calendula petals
+Pot marigold
+Poor man's saffron|poor mans saffron
+Marigold petals
+Tagetes
+French marigold
+African marigold
+Cempasuchil
+Gem marigold
+Cosmos flowers
+Dahlia petals
+Gladiolus petals
+Tulip petals
+Hollyhock flowers
+Mallow flowers
+Common mallow
+Marshmallow flowers
+Rose of Sharon
+Hibiscus sabdariffa
+Hibiscus rosa-sinensis|chinese hibiscus
+Fuchsia berries
+Begonia petals
+Tuberous begonia
+Impatiens flowers
+Primrose flowers
+Cowslip
+Cowslip wine
+Evening primrose
+Fireweed
+Fireweed honey
+Fireweed tea
+Phlox
+Bachelor's button|bachelors button
+Cornflower petals
+Blue cornflower
+Dandelion petals
+Dandelion buds
+Coltsfoot flowers
+Meadowsweet
+Yarrow flowers
+Grapefruit blossoms
+Citrus blossoms
+Bergamot orange blossom
+Pear blossoms
+Quince blossoms
+Cherry blossom tea
+Salted cherry blossoms
+Sakura salt
+Sakura jelly
+Sakura latte
+Sakura ice cream
+Sakura macaron
+Sakura soba
+Sakura anpan
+Plum blossom tea
+Ume blossom
+Apricot blossom
+Almond blossom
+Pomegranate flowers
+Feijoa petals|pineapple guava flowers
+Passion flower tea
+Passionflower
+Maypop
+Flor de izote
+Cactus flowers
+Prickly pear flowers
+Saguaro blossom
+Dragon fruit flowers
+Queen of the night flowers
+Loroco pupusa|pupusas de loroco
+Flor de loroco
+Pacaya
+Coconut flower|coconut blossom
+Coconut sugar
+Coconut blossom sugar
+Palm sugar
+Palm wine
+Toddy
+Arrack
+Coconut nectar
+Date palm flowers
+Mahua
+Mahua flowers
+Mahua liquor
+Kewra|kewra water|screwpine
+Vanilla bean|vanilla pod
+Vanilla orchid
+Vanilla extract
+Vanilla ice cream
+Orchid tea
+Dendrobium
+Orchid flowers
+Butterfly pea gin|empress gin
+Blue tea
+Nam dok anchan
+Blue rice|nasi kerabu
+Blue pea flower rice
+Blue lemonade
+Color changing tea
+Lavender cocktail syrup
+Flower gin
+Rose gin
+Violet gin
+Hibiscus gin
+Hibiscus kombucha
+Flower kombucha
+Mead
+Honey wine
+Flower wine
+Clover honey
+Acacia honey
+Orange blossom honey syrup
+Lavender honey ice cream
+Wildflower honey
+Manuka honey
+Buckwheat honey
+Heather honey
+Heather flowers
+Heather ale
+Gorse flowers
+Gorse
+Broom flowers
+Whin
+Rose geranium
+Scented geranium
+Geranium flowers
+Pelargonium
+Gardenia tea
+Carnation tea
+Peony petals
+Peony tea
+Peony flowers
+Camellia flowers
+Camellia sinensis flowers|tea flowers
+Tea blossom
+Coffee blossom
+Coffee flower tea
+Saffron flowers
+Crocus stigma
+Clove buds dried
+Hops cones
+Hop cones
+Hop flowers beer
+Pickled cherry blossom
+Rose hip syrup
+Rose hip jam
+Rose hip soup|nyponsoppa
+Elderflower water
+Flower milk

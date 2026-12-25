@@ -120,7 +120,7 @@
       var h = v.hop; if (!h) return false; if (v.gone) return true;
       if (h.out) { h.k = Math.max(0, h.k - dt / 0.2); if (h.k <= 0) { h.out = false; if (v.where === 'exit') { v.gone = true; v.g.visible = false; return true; } placeAt(v, v.dest); } }
       else if (h.k > 0 || !cars.some(function (u) { return u !== v && !(u.hop && u.hop.k <= 0) && Math.abs(u.x - v.x) < 2.2 && Math.abs(u.z - v.z) < 4.8; })) h.k = Math.min(1, h.k + dt / 0.25);
-      var s = Math.max(0.001, h.k); v.g.scale.set(s, s, s); v.g.visible = h.k > 0; v.g.position.set(v.x, v.lift || 0, v.z); v.g.rotation.y = v.yaw;
+      var s = Math.max(0.001, h.k); v.g.scale.set(s, s, s); v.g.visible = h.k > 0; v.g.position.set(v.x, (v.lift || 0) + world.stand(v, v.x, v.z), v.z); v.g.rotation.y = v.yaw;
       if (!h.out && h.k >= 1) v.hop = null;
       return true;
     }
@@ -151,8 +151,8 @@
             if (rolling >= ROLL || cars.some(function (u) { return Math.abs(u.x - v.x) < GAP && Math.abs(u.z - v.z) < 2; })) { placeAt(v, t); v.hop = { out: false, k: 0 }; v.g.visible = false; } else rolling++;
           }
           cars.push(v);
-          if (c.vip) { var tag = M.label(256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 20); x.fillStyle = '#d8b04a'; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 52px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); }); tag.scale.set(1.6, 0.6, 1); tag.position.y = 2.6; v.g.add(tag); }
-          if (c.lucky) { var lt = M.label(320, 110, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 26); var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#ffb31f'); g.addColorStop(0.5, '#fff27a'); g.addColorStop(1, '#ffb31f'); x.fillStyle = g; x.fill(); x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#8a3a00'; x.font = '900 56px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('★ ' + (window.BackRoomLang ? BackRoomLang.t('LUCKY') : 'LUCKY') + ' ★', w / 2, 74, w - 30); }); lt.scale.set(2.4, 0.82, 1); lt.position.y = c.vip ? 3.3 : 2.7; v.g.add(lt); v.luckyTag = lt; }
+          if (c.vip) { var tag = M.sign('vip', 256, 96, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 20); x.fillStyle = '#d8b04a'; x.fill(); x.fillStyle = '#1d2b44'; x.font = '900 52px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('VIP', w / 2, 66); }); tag.scale.set(1.6, 0.6, 1); tag.position.y = 2.6; v.g.add(tag); }
+          if (c.lucky) { var word = window.BackRoomLang ? BackRoomLang.t('LUCKY') : 'LUCKY', lt = M.sign('lucky ' + word, 320, 110, function (x, w, h) { M.rr(x, 6, 6, w - 12, h - 12, 26); var g = x.createLinearGradient(0, 0, w, 0); g.addColorStop(0, '#ffb31f'); g.addColorStop(0.5, '#fff27a'); g.addColorStop(1, '#ffb31f'); x.fillStyle = g; x.fill(); x.lineWidth = 6; x.strokeStyle = '#fff'; x.stroke(); x.fillStyle = '#8a3a00'; x.font = '900 56px Nunito, system-ui'; x.textAlign = 'center'; x.fillText('★ ' + word + ' ★', w / 2, 74, w - 30); }); lt.scale.set(2.4, 0.82, 1); lt.position.y = c.vip ? 3.3 : 2.7; v.g.add(lt); v.luckyTag = lt; }
         }
         if (t.key !== v.key) { v.key = t.key; go(v, t, rolling); if (v.path.length && !v.hop) rolling++; }
         v.c = c;
@@ -183,7 +183,7 @@
           v.sp = 0; v.spin = 0; v.steer = 0;
           if (v.dest && v.dest.face != null) { var dy2 = v.dest.face - v.yaw; while (dy2 > Math.PI) dy2 -= Math.PI * 2; while (dy2 < -Math.PI) dy2 += Math.PI * 2; v.yaw += dy2 * Math.min(1, dt * 4); }
         }
-        v.g.position.set(v.x, v.lift || 0, v.z); v.g.rotation.y = v.yaw;
+        v.g.position.set(v.x, (v.lift || 0) + world.stand(v, v.x, v.z, dt), v.z); v.g.rotation.y = v.yaw;
         M.animateCar(v.g, v.spin, v.steer || 0, 0, 0, v.path.length && v.sp < 3);
       }
       for (id in vis) move(vis[id]);
@@ -221,7 +221,7 @@
       var dy = p.yaw - p.face; while (dy > Math.PI) dy -= Math.PI * 2; while (dy < -Math.PI) dy += Math.PI * 2; p.face += dy * Math.min(1, dt * 11);
       p.g.position.set(p.x, 0, p.z); p.g.rotation.y = p.face;
       M.animatePerson(p.g, p.ph, p.amt, p.work && p.amt < 0.2);
-      M.posePerson(p.g, p.moving > 0.5 ? null : p.pose, p.ph);
+      M.posePerson(p.g, p.moving > 0.5 ? null : p.pose, p.ph); p.g.position.y += world.stand(p, p.x, p.z, dt);
       var k = 1;
       if (p.grow != null && p.grow < 1) { p.grow = Math.min(1, p.grow + dt / 0.38); var e = p.grow - 1; k = 1 + 2.7 * e * e * e + 1.7 * e * e; }   // ease out, with a small overshoot
       if (p.pop > 0) { p.pop -= dt; k *= 1 + Math.sin(Math.max(0, p.pop) / 0.45 * Math.PI) * 0.35; }
@@ -309,7 +309,7 @@
         if (v.tx == null || Math.hypot(v.tx - v.x, v.tz - v.z) < 0.2) { var gs = L.GAL[Math.floor(Math.random() * Math.min(6, nGal))]; v.tx = gs.x + (Math.random() - 0.5) * 5; v.tz = gs.z + 2.8; v.wait = 2 + Math.random() * 4; }
         if ((v.wait -= dt) <= 0) walkTo(v, v.tx, v.tz, dt); else walkTo(v, v.x, v.z, dt);
       }
-      for (k in people) { var q = people[k]; if (!q.used) { q.out = (q.out == null ? 0.2 : q.out) - dt; if (q.out <= 0) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); root.remove(q.g); delete people[k]; } else { var qs = q.out / 0.2; q.g.scale.set(qs, qs, qs); } } else { q.out = null; draw(q, dt); } }
+      for (k in people) { var q = people[k]; if (!q.used) { q.out = (q.out == null ? 0.2 : q.out) - dt; if (q.out <= 0) { world.puff(q.x, 0.4, q.z, 4, 0xffffff, 1); M.drop(q.g); delete people[k]; } else { var qs = q.out / 0.2; q.g.scale.set(qs, qs, qs); } } else { q.out = null; draw(q, dt); } }
     };
     function pkey(hk) { var q = hk.split(':'), m = { mechanic: 'm', sales: 's', restorer: 'r', factory: 'f', cashier: 'c', valet: 'va', detailer: 'd', foreman: 'fo' }; return (m[q[0]] || q[0]) + q[1]; }
     // where a helper stands now ({ x, z } or null), by their key in core ('mechanic:0')
@@ -333,9 +333,10 @@
       var S = core.S, want = {};
       S.stock.slice(0, core.displays()).forEach(function (c, i) {
         var k = 'd' + i + keyOf(c); want[k] = 1;
-        if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 10 ? 0.27 : i >= 2 && i < 6 ? 0.3 : 0.12, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
+        if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.DISP[i]; g.position.set(p.x, i >= 10 ? 0.27 : i >= 2 && i < 6 ? 0.3 : world.floorAt(p.x, p.z) || 0.12, p.z); g.rotation.y = i < 2 || i >= 6 ? 0.35 : -0.35; root.add(g); disp[k] = g; world.puff(p.x, 0.5, p.z, 8, 0xffffff, 3); }
       });
-      core.allCars().filter(function (c) { return c.gal; }).slice(0, core.gallerySpots()).forEach(function (c, i) {
+      var shown = core.onShow(); world.galLight(Math.min(6, shown.length));
+      shown.forEach(function (c, i) {
         var k = 'g' + i + keyOf(c); want[k] = 1;
         if (!disp[k]) { var g = M.car(c.id, c.c); var p = L.GAL[i]; g.position.set(p.x, (p.y || 0) + 0.3, p.z); g.rotation.y = p.yaw != null ? p.yaw : 0.5; root.add(g); disp[k] = g; }
       });
@@ -352,7 +353,7 @@
           restoCar.userData.noFar = true;   // (its flat tyres and lean are set on the parts)
           if (st < 3) restoCar.userData.wheels.forEach(function (w) { w.spin.scale.set(1, 0.82, 0.82); w.spin.position.y = -0.05; });
           if (st === 0) restoCar.userData.body.rotation.z = 0.04;
-          restoCar.position.set(L.RESTO.x, 0.12, L.RESTO.z); restoCar.rotation.y = 0.2; root.add(restoCar);
+          restoCar.position.set(L.RESTO.x, world.floorAt(L.RESTO.x, L.RESTO.z) || 0.12, L.RESTO.z); restoCar.rotation.y = 0.2; root.add(restoCar);
           world.puff(L.RESTO.x, 0.8, L.RESTO.z, st ? 14 : 4, st === 4 ? 0xff7a1a : 0xffffff, 4);
         }
       }

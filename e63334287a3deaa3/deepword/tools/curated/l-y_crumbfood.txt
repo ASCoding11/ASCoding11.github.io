@@ -45,3 +45,28 @@ streusel
 matzo
 spanakopita
 blue cheese crumbles
+
+[drop]
+schema breadcrumbs
+
+[add]
+Crumpet|crumpets
+Pasty
+Digestive biscuit|digestive|digestives
+rich tea biscuit|rich tea
+Hobnob|hobnobs
+Ryvita
+Cereal bar
+Tart|jam tart
+Bread roll|crusty roll
+Crusty bread
+Stuffing
+Breaded chicken
+Flake
+Crunchie
+Custard cream|custard creams
+Bourbon biscuit|bourbon|bourbons
+Jaffa Cakes|jaffa cake
+Sausage roll pastry|sausage roll|sausage rolls
+flapjack biscuit|flapjack|flapjacks
+ginger nut biscuit|ginger nut|ginger nuts|gingernut

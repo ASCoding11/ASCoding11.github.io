@@ -2,10 +2,11 @@ list: flag_stars
 # Curated answers for the list "flag_stars" (bank file l-flag_stars.js), in our own words. How this file works is at the
 # top of tools/curate.js. Prompts that use the list:
 #   366 | Name a country with a star on its flag
-# A closed set: every sovereign country whose national flag shows at least one star, 69 with the five added
-# below. Suns do not count (Argentina, Uruguay, Japan, Taiwan, Nepal, Kazakhstan, Namibia), nor do flags that
-# lost their stars (Iraq, Egypt, Yemen) or places the game files under territories (Puerto Rico, Aruba, the
-# Cook Islands, Hong Kong). Bolivia and Costa Rica are left out as doubtful: their stars are only in the coat of
+# A closed set of 77: every country the list "countries" takes whose flag shows at least one star, and Western
+# Sahara. The last eight added are Aruba, Curaçao, the Cook Islands, Niue, Somaliland, Northern Cyprus, Western
+# Sahara and Northern Ireland (the six-pointed star behind the red hand). Suns do not count (Argentina, Uruguay,
+# Japan, Taiwan, Nepal, Kazakhstan, Namibia), nor do flags that lost their stars (Iraq, Egypt, Yemen) or
+# territories (Puerto Rico, Hong Kong). Bolivia and Costa Rica are left out as doubtful: their stars are only in the coat of
 # arms of the state flag, and the plain flag most people know has none.
 # Then: node tools/curate.js check flag_stars
 
@@ -75,9 +76,6 @@ turkmenistan
 guinea bissau
 tajikistan
 
-[lure]
-# None: a closed set, so the clever picks (Somalia, Ghana, Liberia) sit where they really fall above.
-
 [gem]
 # Three flags that are a pleasure to remember: three gold stars over a white mountain, nine stars laid out
 # like the country's nine islands, and three red stars in a white circle.
@@ -85,23 +83,15 @@ slovenia
 tuvalu
 burundi
 
-[deep]
-# Nothing to write: the other seldom-said answers are weight 2 or added below, so they are deep (90) without a
-# line. They are the small island states few people could place (Nauru, the Marshall Islands, Micronesia,
-# Comoros, Sao Tome and Principe, Dominica, Saint Kitts and Nevis), the Central African Republic, and the four
-# added flags whose star is a small part of a coat of arms (Equatorial Guinea, Paraguay, Croatia, Moldova).
-# The Central African Republic is kept off the said list for a second reason: on it, the game's typo rule would
-# read "Central America" as that country.
-
 [add]
 # Five flags the list was missing. Slovenia: three six-pointed stars above the mountain in its arms. Equatorial
 # Guinea: six stars over the tree. Paraguay: the gold star at the centre of the front of the flag. Croatia and
 # Moldova: small stars inside the coat of arms every one of their flags carries.
-Slovenia|slovenija|slovinia
-Equatorial Guinea|eq guinea|equitorial guinea|equatorial guinee|guinea ecuatorial
-Paraguay|paraguy|paraguai|paraguey
-Croatia|hrvatska|croacia
-Moldova|moldavia|republic of moldova
+Slovenia|slovenija|slovinia|slovania
+Equatorial Guinea|eq guinea|equitorial guinea|equatorial guinee|guinea ecuatorial|equatorial guniea|equatorial guinnea
+Paraguay|paraguy|paraguai|paraguey|paraquay
+Croatia|hrvatska|croacia|crotia|croatica
+Moldova|moldavia|republic of moldova|maldova|moldovia|muldova
 # Nicknames, short forms and the names countries call themselves.
 united states|states|us of a|u s of a|murica|merica|estados unidos
 china|mainland china
@@ -131,8 +121,46 @@ sao tome and principe|sao tome e principe|sao tome principe|san tome and princip
 dominica|commonwealth of dominica
 saint kitts and nevis|st kitts nevis|st kits|saint kits|st kits and nevis|saint kits and nevis|kitts and nevis
 central african republic|central african rep
-
-[drop]
+Aruba
+Curaçao|curacoa|curasao|curacau
+Cook Islands|cook island|the cook islands
+Niue
+Somaliland|republic of somaliland
+Northern Cyprus|north cyprus|turkish republic of northern cyprus|trnc
+Western Sahara|sahrawi republic|sahrawi arab democratic republic
+Northern Ireland|n ireland
+mozambique|mozambeek
+zimbabwe|simbabwe
+ghana|gana|ganha
+tuvalu|tuvula|tavalu
+nauru|naoero
+comoros|comoras|commoros|cormoros
+sao tome and principe|sao tome and princepe|sao tome and principle|principe|sao tomey
+central african republic|central africa republic|central african repulic
+dominica|domenica|dominika|dominca|domnica|domincia
+saint kitts and nevis|nevis|saint christopher and nevis|st christopher and nevis
+micronesia|micronesea
+south sudan|southern sudan
+singapore|singapur
+cameroon|kamerun
+morocco|marroco|morrocoo
+venezuela|venezeula
+ethiopia|ethopea
+azerbaijan|azerbajian|azerbiajan
+tajikistan|tajikestan
+turkmenistan|turkministan|turkmenestan
+djibouti|jabouti|djiboutti
+suriname|surinami|surname
+mauritania|mauretania|mauratania
+burkina faso|burkino faso|bukina faso
+china|chyna|shina
+australia|ostralia|austrila
+cuba|kuba
+chile|chilly|chillie|shile
+singapore|cingapore
+honduras|onduras|hondorus
+senegal|cenegal
+cameroon|kameroon
 
 [show]
 # Only the big Congo flies a star (the Republic of the Congo's flag has none); show it by its own name.

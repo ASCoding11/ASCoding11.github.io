@@ -3,7 +3,7 @@ window.BackRoomLang && BackRoomLang.add({
   'Statistics': 'Estadísticas', 'Privacy': 'Privacidad', 'Daily': 'Diario', 'Daily #{n}': 'Diario #{n}',
   'Unlimited': 'Ilimitado', 'Mode': 'Modo', 'Level': 'Nivel', 'Easy': 'Fácil', 'Medium': 'Medio', 'Hard': 'Difícil', 'New puzzle': 'Otro sudoku',
   'Undo': 'Deshacer', 'Erase': 'Borrar', 'Notes': 'Notas', 'Hint': 'Pista', 'OFF': 'NO', 'ON': 'SÍ', 'finished': 'terminado', 'Number {n}': 'Número {n}',
-  'Sudoku board, 9 by 9': 'Tablero de sudoku, 9 por 9', 'Got it': 'Entendido', 'Share': 'Compartir',
+  'Sudoku board, 9 by 9': 'Tablero de sudoku, 9 por 9', 'Sudoku board': 'Tablero de sudoku', 'Puzzle': 'Sudoku', 'Got it': 'Entendido', 'Share': 'Compartir',
   "Making today's {l} puzzle…": 'Armando el sudoku {l} de hoy…', 'Making a new {l} puzzle…': 'Armando un sudoku {l} nuevo…', 'Play {l}': 'Jugar {l}',
   '(unlimited)': '(ilimitado)', 'Solved in {t}!': '¡Resuelto en {t}!', 'Next in {t}': 'El próximo en {t}',
   '<p>Fill the grid so every <b>row</b>, every <b>column</b> and every <b>3×3 box</b> has each number from 1 to 9 exactly once. Every puzzle has exactly one answer, and you never need to guess.</p>':
@@ -12,7 +12,7 @@ window.BackRoomLang && BackRoomLang.add({
     '<ul><li>Los números que vienen con el sudoku están en letra normal; los que pones tú van en <b class="mine">color</b>.</li><li>Elige una casilla y después un número. Activa <b>Notas</b> para anotar números chiquitos de los que no estás seguro.</li><li><b>Pista</b> completa una casilla y explica el truco para encontrarla. <b>Deshacer</b> vuelve atrás tu última jugada.</li><li>Tres sudokus nuevos cada día: <b>Fácil</b> solo necesita lo básico, <b>Medio</b> necesita pares y apuntados, <b>Difícil</b> necesita patrones más difíciles como X-Wings. Termina cualquiera para mantener tu racha. Ilimitado te da todos los que quieras.</li><li>Con teclado: <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd> mueven, <kbd>1</kbd>–<kbd>9</kbd> completan, <kbd>Shift</kbd> + número o <kbd>N</kbd> para notas, <kbd>Retroceso</kbd> borra, <kbd>Z</kbd> deshace, <kbd>H</kbd> da una pista, <kbd>P</kbd> pausa.</li></ul>',
   "The daily puzzles change at midnight, your time, and are the same for everyone. Unlimited puzzles don't count towards your daily stats. Best times only count puzzles finished without hints.":
     'Los sudokus diarios cambian a la medianoche de tu hora y son los mismos para todos. Los ilimitados no cuentan para tus estadísticas diarias. Los mejores tiempos solo cuentan sudokus terminados sin pistas.',
-  'Played': 'Jugados', 'Solved %': '% resueltos', 'Current streak': 'Racha actual', 'Max streak': 'Racha máxima', 'Daily puzzles finished per day': 'Sudokus diarios terminados por día',
+  'Played': 'Jugados', 'Solved %': '% resueltos', 'Current streak': 'Racha actual', 'Max streak': 'Racha máxima', 'Daily puzzles finished per day': 'Sudokus diarios terminados por día', '1 of 3': '1 de 3', '2 of 3': '2 de 3', '3 of 3': '3 de 3',
   "Every puzzle you've finished": 'Todos los sudokus que terminaste', 'Solved': 'Resueltos', 'Average': 'Promedio',
   'Best times are for puzzles finished without hints, daily or unlimited.': 'Los mejores tiempos son de sudokus terminados sin pistas, diarios o ilimitados.',
   'Next puzzles in': 'Próximos sudokus en', 'Show mistakes': 'Mostrar errores', "Numbers that don't match the answer turn red.": 'Los números que no coinciden con la solución se ponen rojos.',

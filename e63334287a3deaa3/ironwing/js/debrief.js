@@ -26,7 +26,7 @@
     flak: 'Shot down by flak from the ground.', guns: 'Shot down by light guns on the ground.', rim: 'Shot down by the big guns on the rim.', other: 'Shot down.' };
   const REASON = D.REASON = {
     'Shot down.': 'other', 'Hit the sea.': 'sea', 'Flew into the ground.': 'ground', 'Hit a structure.': 'solid', 'Landed with the gear up.': 'gear', 'Came down too hard.': 'hard', 'Caught a wingtip.': 'wing', 'Too fast for the deck.': 'fast', 'Touched down nose first.': 'nose',
-    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Too few of the jets got through.': 'jets', 'They got through.': 'raid', 'Time ran out.': 'clock', 'A scout got home.': 'scout', 'You left it to your wingmen.': 'idle', 'You never took off.': 'deck', 'The attack went in without you.': 'stay'
+    'The Resolute was sunk.': 'carrier', 'Kestrel Field was flattened.': 'field', 'The strike was broken up before it reached Tern Rock.': 'strike', 'Every Heron was lost.': 'herons', 'Three of the four jets are lost. Two had to land.': 'jets', 'They got through.': 'raid', 'Time ran out.': 'clock', 'A scout got home.': 'scout', 'You left it to your wingmen.': 'idle', 'You never took off.': 'deck', 'The attack went in without you.': 'stay'
   };
   const WEAVE = 'Big guns aim at where you will be in a few seconds. Change direction every two seconds on the way in, and they keep missing.';
   const TIPS = D.TIPS = {
@@ -76,13 +76,14 @@
       '*': 'When PULL UP flashes, forget the target and pull up. ALT counts from the ground under you, not from the hill ahead.',
       narrows: 'A Whistler turns wide at full speed. Ease the throttle down to about half in the fjord, and look one bend ahead.'
     },
+    ridge: { '*': 'Come round wide for another try, and attack shallow and slow: from two kilometres out, at half throttle. Pull up early, because the ground behind the masts is higher than the masts.' },      // (past the fjord, with a mast still up: narrows.js, flags.head)
     solid: { '*': 'Turn away 300 metres short of whatever you attack. Your rounds and rockets carry on without you.' },
     // ---- the landing
     short: { '*': IW.byTouch('You came in too low. Keep ON SLOPE showing all the way in, or hold L and let auto-land bring you down.', 'You came in too low. Keep ON SLOPE showing all the way in, or hold Land and let auto-land bring you down.') },
     gear: { '*': IW.byTouch('Lower the wheels before you land (G). Or hold L near the deck: auto-land lowers them for you.', 'Lower the wheels before you land: tap Gear. Or hold Land near the deck: auto-land lowers them for you.') },
     hard: { '*': 'Don\'t dive at the deck. Keep ON SLOPE showing, and leave a little throttle on until the wheels touch.' },
     wing: { '*': 'Get your wings level before you touch down. Line up early, two kilometres out, so there is nothing left to correct.' },
-    fast: { '*': 'Slow down earlier. Two kilometres out, bring the throttle down to about a third, and touch down with SPD near 220.' },
+    fast: { '*': 'Slow down earlier. Two kilometres out, bring the throttle down to about a third, and touch down near 220 km/h.' },
     nose: { '*': 'Lift the nose a little just before the wheels touch. The front of the aircraft should come down last.' },
     // ---- what you were guarding
     carrier: { '*': 'Go for the bombers and leave their fighters to your wingmen. Dive bombers come in at sixteen hundred metres: meet them up there, five kilometres out, not down by the ship.' },
@@ -113,6 +114,7 @@
     } else if (P.landingAt && (key === 'sea' || key === 'ground' || key === 'solid')) tip = 'short';
     else if ((key === 'carrier' || key === 'field' || key === 'jets') && !M.flew) tip = 'deck';
     else if (key === 'carrier' && M.flags.torpHit) tip = 'torpedo';
+    else if (key === 'ground' && M.flags.head && !M.flags.blind) tip = 'ridge';
     const L = TIPS[tip]; return { key, say, vars, tip: L[id] || L['*'], why: tip };
   };
 

@@ -686,8 +686,8 @@ test('catalogue check: passes in sync, fails when cosmetics.js, wallet.js, miles
     ['e63334287a3deaa3/wallet.js', 'enabled: false,', 'enabled: true,'], ['e63334287a3deaa3/miles.js', "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1',", "'6QQvFAzdtMeJdAUSPwHd6v2zaDk1', 'someoneElse12345',"],
     ['functions/_catalog.js', '"CHEST_PRICE": 71', '"CHEST_PRICE": 1'], ['namefilter.js', "'shx'].map(rot)", "'shx', 'tbbsl'].map(rot)"],
     ['functions/_namefilter.js', '"shpx",', ''], ['e63334287a3deaa3/tycoon-shop.js', "name: 'Auto-Run', rbx: 299", "name: 'Auto-Run', rbx: 199"],
-    ['e63334287a3deaa3/shop/catalog/quizstream.js', "game: 'quizstream', name: 'Quizstream'", "game: 'quizstream', live: true, name: 'Quizstream'"],
-    ['e63334287a3deaa3/shop/catalog/quizstream.js', 'livery: [0.49, 0.99, 1.49, 1.99, 2.99]', 'livery: [0.49, 0.99, 1.49, 1.99, 3.99]'],
+    ['e63334287a3deaa3/shop/catalog/wet-paint.js', "game: 'wet-paint', name: 'Wet Paint'", "game: 'wet-paint', live: true, name: 'Wet Paint'"],
+    ['e63334287a3deaa3/shop/catalog/glidepuck.js', 'puck: [0.49, 0.99, 1.49, 1.99, 2.99]', 'puck: [0.49, 0.99, 1.49, 1.99, 3.99]'],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '1,000 XP', price: 750", "name: '1,000 XP', price: 950"],
     ['e63334287a3deaa3/shop/catalog/fairwild.js', "name: '3,000 XP', price: 1900 }", "name: '3,000 XP', price: 1900, live: true }"],
     ['e63334287a3deaa3/fairwild/index.html', 'const XP_PACKS = { enabled: false,', 'const XP_PACKS = { enabled: true,'],
@@ -1214,8 +1214,9 @@ test('tycoon: not enough emeralds, a backlog of grants, captains free, junk refu
   assert.equal(full.status, 409); assert.equal(full.data.reason, 'backlog');
   assert.equal((await call(tycoon, 'POST', 'wallet/tycoon', { as: BOB, body: { game: 'heartwood', what: 'cash15' } })).status, 200, 'the backlog is per game');
   seed(CAP, { balance: 0 });
-  const free = await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'car' } });
-  assert.equal(free.status, 200); assert.equal(free.data.spent, 0); assert.ok(free.data.state.owned.includes('ty:gearhead:car'));
+  const free = await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'vip' } });
+  assert.equal(free.status, 200); assert.equal(free.data.spent, 0); assert.ok(free.data.state.owned.includes('ty:gearhead:vip'));
+  assert.equal((await call(tycoon, 'POST', 'wallet/tycoon', { as: CAP, body: { game: 'gearhead', what: 'car' } })).status, 400, 'the Founder\'s Car is no pass any more: it comes out of the drops');
   for (const body of [{ game: 'nope', what: 'x2' }, { game: 'heartwood', what: 'nope' }, { game: 'heartwood', what: '__proto__' }, { game: '__proto__', what: 'x2' },
     { game: 'heartwood', what: 'lift' }, { game: 'heartwood', claim: [] }, { game: 'heartwood', claim: 'x' }, { game: 'heartwood', claim: ['BAD ID'] }, { game: { a: 1 }, what: 'x2' }]) {
     const r = await call(tycoon, 'POST', 'wallet/tycoon', { as: ALICE, body });

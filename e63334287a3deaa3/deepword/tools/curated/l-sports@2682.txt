@@ -23,6 +23,9 @@ wheelchair racing
 walking football
 water aerobics
 wing chun
+wallball
+wild swimming
+wake surfing
 
 [gem]
 wife carrying
@@ -30,3 +33,15 @@ woodball
 wallyball
 wheel gymnastics
 welly wanging
+
+[drop]
+womens cricket
+womens football
+womens ice hockey
+womens rugby
+womens basketball
+womens boxing
+womens golf
+womens tennis
+womens wrestling
+wheelchair skiing

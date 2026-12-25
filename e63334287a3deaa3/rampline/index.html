@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/e63334287a3deaa3/earlytap.js"></script> <!-- taps on the menu count while the game loads (see README) -->
 <script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
 <script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -225,8 +226,10 @@ body.replay #hud,body.replay #touch{display:none!important}
 @media (max-height:440px){#edSelBar{bottom:calc(max(8px,env(safe-area-inset-bottom)) + 104px)}#rvGraph{height:56px}}
 /* ---------- touch controls (only on touch screens) ---------- */
 #touch{display:none;position:absolute;inset:0;pointer-events:none;font-family:var(--f-d)}
-body.touch.racing #touch{display:block}
+body.touch.racing:not(.pad) #touch{display:block}   /* playing with a controller: no buttons in the way, until a finger touches the screen */
 .tb{position:absolute;pointer-events:auto;touch-action:none;border:3px solid var(--ink);background:rgba(251,250,246,.86);color:var(--ink);font:400 15px var(--f-d);box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none;display:flex;align-items:center;justify-content:center}
+.tb::before{content:'';position:absolute;inset:-14px -4px -20px;border-radius:inherit}   /* a thumb that lands beside them still counts */
+#tL::before{left:-16px}#tR::before,#tGas::before{right:-16px}
 .tb.on{background:var(--sun);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
 .tb svg{width:34px;height:34px}
 #tL,#tR{bottom:calc(18px + env(safe-area-inset-bottom,0px));width:80px;height:80px;border-radius:22px}
@@ -234,7 +237,7 @@ body.touch.racing #touch{display:block}
 #tR{left:calc(104px + env(safe-area-inset-left,0px))}
 #tGas{right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:96px;height:96px;border-radius:50%;background:rgba(61,220,151,.92)}
 #tBrk{right:calc(122px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:72px;height:72px;border-radius:50%;background:rgba(255,122,89,.92);color:#fff}
-body.touch #hint,body.touch .kbonly{display:none}
+body.touch:not(.pad) #hint,body.touch .kbonly:not(#hint){display:none}
 body:not(.touch) .touchonly{display:none}
 body.touch.racing #speed{bottom:calc(126px + env(safe-area-inset-bottom,0px))}
 body.touch #hudBtns .ib{width:44px;height:44px}
@@ -247,8 +250,10 @@ body.touch #edHelp{display:none}
   .card{padding:16px 14px}
   .logo h1{font-size:34px}
   #edName{width:120px}
+  body.touch #edMsg{top:calc(max(8px,env(safe-area-inset-top)) + 92px)}   /* below the second row of buttons */
   #edTop .btn.sm{padding:5px 8px}
 }
+@media (max-width:380px){body.touch #edMsg{top:calc(max(8px,env(safe-area-inset-top)) + 128px)}}   /* three rows there */
 @media (max-width:540px){
   #timer{top:calc(max(12px,env(safe-area-inset-top)) + 52px)}
   #cpBox{top:calc(max(12px,env(safe-area-inset-top)) + 92px)}
@@ -261,6 +266,7 @@ body.touch #edHelp{display:none}
   #edTools{gap:5px}#edTools .ib{width:40px;height:40px}
   #banner{font-size:48px}
 }
+@media (pointer:coarse){#edTheme,input.nm,#mCode,#rvCmp{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="rampline" defer></script>
 <script src="/e63334287a3deaa3/avatar.js" defer></script>
@@ -278,7 +284,7 @@ body.touch #edHelp{display:none}
     <div id="hudBtns"><button class="ib touchonly" id="hCp" type="button" aria-label="Back to the last checkpoint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4"/><path d="M6 4h11l-2.5 4L17 12H6"/></svg></button><button class="ib touchonly" id="hRestart" type="button" aria-label="Restart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg></button><button class="ib" id="hCam" type="button" aria-label="Change camera"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg></button><button class="ib" id="hMute" type="button" aria-label="Sound on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="muteWave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="muteX" d="m16 9 6 6m0-6-6 6" hidden/></svg></button><button class="ib" id="hPause" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></div>
     <div id="banner"></div>
     <div id="speed">0<small>KM/H</small></div>
-    <div id="hint" class="kbonly"><span><kbd data-kb="gas" data-kb-short>W</kbd> go</span><span><kbd data-kb="brake" data-kb-short>S</kbd> brake</span><span><kbd data-kb="left right" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span><kbd data-kb="airbrake" data-kb-short>Space</kbd> air brake</span><span><kbd data-kb="restart" data-kb-short>R</kbd> restart</span><span><kbd data-kb="checkpoint" data-kb-short>Backspace</kbd> checkpoint</span><span><kbd data-kb="camera" data-kb-short>C</kbd> camera</span></div>
+    <div id="hint" class="kbonly"><span><kbd data-kb="gas" data-pad-name="rt" data-kb-short>W</kbd> go</span><span><kbd data-kb="brake" data-pad-name="lt" data-kb-short>S</kbd> brake</span><span><kbd data-kb="left right" data-pad-name="stick" data-kb-short data-kb-sep=" ">A D</kbd> steer</span><span><kbd data-kb="airbrake" data-pad-name="rb" data-kb-short>Space</kbd> air brake</span><span><kbd data-kb="restart" data-pad-name="y" data-kb-short>R</kbd> restart</span><span><kbd data-kb="checkpoint" data-pad-name="b" data-kb-short>Backspace</kbd> checkpoint</span><span><kbd data-kb="camera" data-pad-name="lb" data-kb-short>C</kbd> camera</span></div>
   </div>
 
   <div id="touch" aria-hidden="true">
@@ -359,6 +365,7 @@ body.touch #edHelp{display:none}
             <li><b>Ghosts and boards</b>: your best run drives beside you. Every track has an online top 10, checked by driving each run again; tick up to 10 ghosts to race, and watch any run in the replay viewer.</li>
             <li><b>Track builder</b>: snap pieces together, test drive, share the code, or publish it under Community with its own top 10.</li>
             <li class="kbonly"><b>Keys</b>: W / ↑ go, S / ↓ brake, A D or ← → steer, Space air brake, R or Enter restart, Backspace back to the checkpoint, C camera, M sound, Esc pause. Change them under Controls.</li>
+            <li id="padHelp"><b>Controller</b>: <kbd>RT</kbd> go, <kbd>LT</kbd> brake, left stick steer, <kbd>RB</kbd> air brake, <kbd>Y</kbd> restart, <kbd>B</kbd> back to the checkpoint, <kbd>LB</kbd> camera, <kbd>Menu</kbd> pause.</li>
             <li id="touchNote" hidden><b>Touch</b>: arrows bottom left steer, GO and BRAKE bottom right (BRAKE in the air is the air brake). Top right: back to the checkpoint (flag), restart, camera, sound and pause.</li>
           </ul>
         </details>
@@ -418,6 +425,7 @@ body.touch #edHelp{display:none}
     <div class="card">
       <h2 id="pauseTitle">Paused</h2>
       <p class="sub" id="pauseSub"></p>
+      <div data-pad-list hidden></div>
       <div class="stack">
         <button class="btn big mint" id="resume" type="button">Resume</button>
         <div class="row" style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn alt" id="pRestart" type="button">Restart</button><button class="btn alt" id="pCp" type="button">Checkpoint</button></div>
@@ -454,11 +462,12 @@ body.touch #edHelp{display:none}
   </section>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script> <!-- the cars, trees and rocks (see README) -->
 <script src="../carkit.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 // ==CORE==
 // Everything that isn't drawing: pieces, track building, the car physics, share codes, ghosts and the checking bot.
@@ -1863,7 +1872,7 @@ function ghostsPose(k,a,dt){
     if(g.lab){g.lab.position.set(ps.p[0]+ps.u[0]*2.2,ps.p[1]+ps.u[1]*2.2,ps.p[2]+ps.u[2]*2.2);g.lab.visible=vis&&g.lab.position.distanceTo(camera.position)>12}}
 }
 function ghostsHide(){for(const g of G.ghosts){if(g.obj)g.obj.grp.visible=false;if(g.lab)g.lab.visible=false}}
-function anyDrive(){return !!G.auto||KB.held('gas',keys)||KB.held('brake',keys)||KB.held('left',keys)||KB.held('right',keys)||tIn.g||tIn.b||tIn.l||tIn.r}
+function anyDrive(){return !!G.auto||KB.held('gas',keys)||KB.held('brake',keys)||KB.held('left',keys)||KB.held('right',keys)||tIn.g||tIn.b||tIn.l||tIn.r||padIn.gas>0||padIn.brake>0||PAD.on&&Math.abs(padX())>.2}
 
 // ---------- environments ----------
 // Three looks of our own, chosen per track (builder: Look): a green summer valley, a snowy pass and a desert canyon.
@@ -1925,14 +1934,38 @@ const KB=Keybinds.create({
   ],
   classes:{button:'btn alt',primary:'btn'}
 });
+// controllers (../controls.js), read at the top of every frame. A run is recorded as key presses (its ghost and its place
+// on a board are checked by driving it again), so the stick presses the same two keys, just often enough that the car's
+// wheel stays where the stick is. It chooses every second step; after PAD_MAX changes in one run it only presses fully.
+const padIn={x:0,l:false,r:false,gas:0,brake:0,airbrake:0,key:0,n:0},PAD_MAX=5000;
+const PAD=Controls.pad({
+  playing:()=>G.mode==='race'&&!G.overlay,
+  move:x=>{padIn.x=x},
+  buttons:{rt:'gas',a:'gas',lt:'brake',x:'brake',rb:'airbrake',b:'checkpoint',y:'restart',lb:'camera',left:'l',right:'r'},
+  press:(k,on)=>{if(k==='l'||k==='r')padIn[k]=on;else if(k in padIn)padIn[k]=Math.max(0,padIn[k]+(on?1:-1));else if(on)k==='restart'?restart(false):k==='camera'?cycleCam():G.wantCp=true},
+  labels:{move:'Steer',gas:'Accelerate',brake:'Brake',airbrake:'Air brake',checkpoint:'Back to checkpoint',restart:'Restart',camera:'Change camera'},
+  pause:()=>{if(G.car&&G.car.fin<0)showPause()},resume,
+  back:()=>{if(G.overlay==='results'){const b=$('resBtns').lastElementChild;if(b)b.click();return}return false},
+  first:'#resume,#resBtns button,#playBtn',table:'#padHelp kbd',
+  change:on=>{if(on)initAudio()}
+});
+const padX=()=>padIn.l!==padIn.r?(padIn.r?1:-1):padIn.x;
+function padSteer(car){
+  const x=-padX(),a=Math.abs(x);let k=0; // + is left, as in car.steer
+  if(car.step%2&&a>.02&&a<.95)return padIn.key;
+  if(a>=.95||padIn.n>PAD_MAX&&a>.5||padIn.n<=PAD_MAX&&a>.02&&car.steer*Math.sign(x)<a-.02)k=x>0?4:8;
+  if(k!==padIn.key){padIn.key=k;padIn.n++}
+  return k;
+}
 function readInput(){
   if(G.auto){const r=G.auto;return r.i<r.rec.length?r.rec[r.i++]:2}
   let i=0;
-  if(KB.held('gas',keys)||tIn.g)i|=1;
-  if(KB.held('brake',keys)||tIn.b)i|=2;
+  if(KB.held('gas',keys)||tIn.g||padIn.gas>0)i|=1;
+  if(KB.held('brake',keys)||tIn.b||padIn.brake>0)i|=2;
   if(KB.held('left',keys)||tIn.l)i|=4;
   if(KB.held('right',keys)||tIn.r)i|=8;
-  if(KB.held('airbrake',keys))i|=32;
+  if(KB.held('airbrake',keys)||padIn.airbrake>0)i|=32;
+  if(PAD.on)i|=padSteer(G.car);
   if(G.wantCp){i|=16;G.wantCp=false}
   return i;
 }
@@ -1942,7 +1975,9 @@ const OVERLAYS=['menu','tracks','mine','pause','results','dlg','sheet','comm'];
 function showOverlay(id){G.overlay=id;for(const o of OVERLAYS)$(o).hidden=o!==id;document.body.classList.toggle('racing',G.mode==='race'&&!id)}
 function banner(text,t){const b=$('banner');b.textContent=text;b.classList.add('show');G.bannerT=t||1}
 function clearBanner(){const b=$('banner');b.style.transition='none';b.classList.remove('show');b.textContent='';G.bannerT=0;void b.offsetWidth;b.style.transition=''}
-function flash(){const f=$('flash');f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0})}
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function flash(){if(CALM)return;const f=$('flash');f.style.transition='none';f.style.opacity=.55;requestAnimationFrame(()=>{f.style.transition='opacity .35s';f.style.opacity=0})}
 function dialog(title,bodyNodes,btns){
   $('dlgTitle').textContent=title;const b=$('dlgBody');b.textContent='';(Array.isArray(bodyNodes)?bodyNodes:[bodyNodes]).forEach(n=>n&&b.appendChild(typeof n==='string'?Object.assign(document.createElement('p'),{className:'sub',textContent:n}):n));
   const bb=$('dlgBtns');bb.textContent='';const prev=G.overlay;
@@ -1979,7 +2014,7 @@ function startRace(track,key,builtin,test,comm){
 // the camera is already in its chase spot, and the clock starts with your first drive key (G.wait).
 function restart(){
   const t0=performance.now();
-  const B=G.B;G.car=RL.newCar(B);G.rec=[];G.acc=0;G.finShown=false;G.wantCp=false;G.wait=true;G.res=null;G.splits=[];
+  const B=G.B;G.car=RL.newCar(B);G.rec=[];padIn.key=padIn.n=0;G.acc=0;G.finShown=false;G.wantCp=false;G.wait=true;G.res=null;G.splits=[];
   G.pb=G.key?bestOf(G.key):null;
   // the ghost: your best run's inputs, driven again by the same physics
   G.gcar=null;G.grec=null;
@@ -2065,7 +2100,7 @@ function showResults(){
   $('resSub').textContent=(bi>=0?(bi+1)+'. ':'')+(G.track.name||'Untitled')+(G.test?' · test drive':'');
   $('resTime').textContent=fmt(r.ms);
   const d=$('resDelta');
-  if(!r.clean){d.textContent='Not counted: you went back to a checkpoint. Press R for a clean run.';d.className='delta behind'}
+  if(!r.clean){d.textContent=noKeys('Not counted: you went back to a checkpoint. Press R for a clean run.');d.className='delta behind'}
   else if(r.old){const dd=r.ms-r.old.t;d.textContent=fmtD(dd)+' against your best ('+fmt(r.old.t)+')';d.className='delta '+(dd<=0?'ahead':'behind')}
   else{d.textContent=r.valid||bi>=0?'Your first time on this track.':'Times count once the track checks out (one start, one finish, all joined).';d.className='delta'}
   const md=$('resMedals');md.textContent='';
@@ -2076,7 +2111,7 @@ function showResults(){
   const sp=$('resSplits');sp.textContent='';r.sp.forEach((t,k)=>{const s=document.createElement('span');s.textContent='CP'+(k+1)+' '+fmt(t);sp.appendChild(s)});
   const bb=$('resBtns');bb.textContent='';
   const add=(t,c,f)=>{const e=document.createElement('button');e.type='button';e.className='btn '+c;e.textContent=t;e.addEventListener('click',()=>{sfx.click();f()});bb.appendChild(e);return e};
-  add('Retry (R)','big mint',()=>restart(false));
+  add(noKeys('Retry (R)'),'big mint',()=>restart(false));
   if(r.g){const rec=tagRec(RL.decInputs(r.g,72000,2),r.v);if(rec)add('Watch replay','alt',()=>openReplay({B:G.B,key:G.key,name:G.track.name,runs:[{name:'You',rec,col:gar.col,car:gar.car}]}))}
   if(G.test)add('Back to the builder','alt',backToEditor);
   else if(bi>=0&&bi<TRACKS.length-1)add('Next track: '+TRACKS[bi+1].name,'coral',()=>startRace(builtinTrack(bi+1),TRACKS[bi+1].id,bi+1,false));
@@ -2134,7 +2169,9 @@ function camFollow(p,f,u,car,dt){
 }
 // the faster you go, the wider the view (and a boost kicks it out a little more); with speed effects off it stays put
 const FOV0=64;
-function fovFor(sp,car){return set.fx?FOV0+clamp((sp-8)*0.36,0,24)+(car&&car.boost>0?5:0):FOV0}
+// speed effects start off when the device asks for less movement, until the player picks for themselves
+function fxOn(){return CALM&&!set.fxPick?0:set.fx}
+function fovFor(sp,car){return fxOn()?FOV0+clamp((sp-8)*0.36,0,24)+(car&&car.boost>0?5:0):FOV0}
 // speed lines: thin streaks rushing past the edges of the view, fading in above about 90 km/h
 const SL=64,slPos=new Float32Array(SL*6),slSeed=new Float32Array(SL*3);
 const slGeo=new THREE.BufferGeometry();slGeo.setAttribute('position',new THREE.BufferAttribute(slPos,3));
@@ -2142,7 +2179,7 @@ const slMat=new THREE.LineBasicMaterial({color:0xffffff,transparent:true,opacity
 const speedLines=new THREE.LineSegments(slGeo,slMat);speedLines.frustumCulled=false;speedLines.renderOrder=20;camera.add(speedLines);scene.add(camera);
 for(let i=0;i<SL;i++){slSeed[i*3]=Math.random()*Math.PI*2;slSeed[i*3+1]=2+Math.random()*2;slSeed[i*3+2]=Math.random()}
 function speedLinesStep(sp,dt,on){
-  const k=on&&set.fx?clamp((sp-25)/30,0,1):0;slMat.opacity+=(k*0.45-slMat.opacity)*Math.min(1,dt*6);speedLines.visible=slMat.opacity>0.01;if(!speedLines.visible)return;
+  const k=on&&fxOn()?clamp((sp-25)/30,0,1):0;slMat.opacity+=(k*0.45-slMat.opacity)*Math.min(1,dt*6);speedLines.visible=slMat.opacity>0.01;if(!speedLines.visible)return;
   const L0=1.5+sp*0.06;
   for(let i=0;i<SL;i++){let z=slSeed[i*3+2];z-=dt*sp/40;if(z<0)z+=1;slSeed[i*3+2]=z;
     const a=slSeed[i*3],r=slSeed[i*3+1],x=Math.cos(a)*r*1.5,y=Math.sin(a)*r*.9,zz=-2-z*16,o=i*6,L=Math.min(L0,-zz*.22); // short enough that a streak stays near the edge and never crosses the car
@@ -2161,6 +2198,7 @@ function frame(now){
   update(dt);
 }
 function update(dt){
+  PAD.poll();
   const t0=performance.now();
   if(G.mode==='race')updateRace(dt);
   else if(G.mode==='edit')updateEditor(dt);
@@ -2249,12 +2287,17 @@ addEventListener('keydown',e=>{
   else if(c==='KeyP')showPause();
 });
 addEventListener('keyup',e=>{keys[e.code]=false});
-function releaseAll(){for(const k in keys)keys[k]=false;tIn.l=tIn.r=tIn.g=tIn.b=false;document.querySelectorAll('.tb.on').forEach(b=>b.classList.remove('on'))}
-addEventListener('blur',()=>{releaseAll();if(G.mode==='race'&&!G.overlay&&G.car&&G.car.fin<0)showPause()});
+function releaseAll(){for(const k in keys)keys[k]=false;steerOff();tIn.g=tIn.b=false;document.querySelectorAll('.tb.on').forEach(b=>b.classList.remove('on'))}
+Controls.letGo(releaseAll);
+addEventListener('blur',()=>{if(G.mode==='race'&&!G.overlay&&G.car&&G.car.fin<0)showPause()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){releaseAll();if(G.mode==='race'&&!G.overlay&&G.car&&G.car.fin<0)showPause()}});
 function toggleMute(){set.mute=!set.mute;if(set.mute===false&&set.vol<=0)set.vol=.5;saveSet();applyVol();syncVol()}
 
 // ---------- touch ----------
+// On a touch screen the words name no keys: the buttons beside them do the same.
+const noKeys=t=>touchUI||PAD.on?t.replace(/ \([A-Z]\)/g,'').replace('Press R','Retry'):t;
+// the arrows are one pad: a thumb may slide from one to the other
+const steerOff=Controls.pair($('tL'),$('tR'),v=>{tIn.l=v<0;tIn.r=v>0;if(v)initAudio()});
 function setTouchUI(on){touchUI=on;document.body.classList.toggle('touch',on);$('touchNote').hidden=!on}
 addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouchUI(true)},true);
 {
@@ -2262,8 +2305,6 @@ addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchUI)setTouch
     el.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();ids.add(e.pointerId);try{el.setPointerCapture(e.pointerId)}catch(_){}el.classList.add('on');down()});
     const fin=e=>{if(!ids.delete(e.pointerId))return;if(!ids.size){el.classList.remove('on');if(up)up()}};
     el.addEventListener('pointerup',fin);el.addEventListener('pointercancel',fin);el.addEventListener('lostpointercapture',fin);el.addEventListener('contextmenu',e=>e.preventDefault())};
-  btn('tL',()=>{tIn.l=true},()=>{tIn.l=false});
-  btn('tR',()=>{tIn.r=true},()=>{tIn.r=false});
   btn('tGas',()=>{tIn.g=true},()=>{tIn.g=false});
   btn('tBrk',()=>{tIn.b=true},()=>{tIn.b=false});
 }
@@ -2313,9 +2354,9 @@ function renderSegs(){
   document.querySelectorAll('#gfxSeg button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.q===set.gfx)));
   document.querySelectorAll('#camSeg button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.c===set.cam)));
   document.querySelectorAll('#ghostSeg button,#ghostSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.g===set.ghost)));
-  document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fx===(set.fx?1:0))));
+  document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.fx===(fxOn()?1:0))));
 }
-document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.fx=+b.dataset.fx;saveSet();renderSegs()}));
+document.querySelectorAll('#fxSeg button,#fxSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.fx=+b.dataset.fx;set.fxPick=1;saveSet();renderSegs()}));
 document.querySelectorAll('#gfxSeg button').forEach(b=>b.addEventListener('click',()=>{set.gfx=b.dataset.q;saveSet();renderSegs();applyQuality();rebuildCars()}));
 document.querySelectorAll('#camSeg button').forEach(b=>b.addEventListener('click',()=>{set.cam=+b.dataset.c;saveSet();renderSegs()}));
 document.querySelectorAll('#ghostSeg button,#ghostSeg2 button').forEach(b=>b.addEventListener('click',()=>{set.ghost=+b.dataset.g;saveSet();renderSegs();
@@ -2454,10 +2495,19 @@ $('edCheck').addEventListener('click',()=>{const v=edCheck();const ul=document.c
   if(!v.errors.length&&!v.warns.length){const li=document.createElement('li');li.textContent='One start, one finish, everything joined. Go and test drive it!';ul.appendChild(li)}
   dialog('Track check',[ul,'A track needs exactly one Start and one Finish, joined by road. Ramps count as joined to road a few tiles ahead of them. Every checkpoint must be passed, in any order, before the finish counts.'],[{t:'OK'}]);
 });
-function edPush(){ED.undo.push(JSON.stringify(ED.track.pieces));if(ED.undo.length>200)ED.undo.shift();ED.redo=[]}
+// each step back holds the pieces and the look of the track
+function edSnap(){return JSON.stringify({look:ED.track.theme|0,pieces:ED.track.pieces})}
+function edPush(){ED.undo.push(edSnap());if(ED.undo.length>200)ED.undo.shift();ED.redo=[]}
 function edApply(){edRebuild();slotSave();ED.hover=null}
-function edUndo(){if(!ED.undo.length)return;ED.sel=new Set();ED.redo.push(JSON.stringify(ED.track.pieces));ED.track.pieces=JSON.parse(ED.undo.pop());edApply();sfx.click()}
-function edRedo(){if(!ED.redo.length)return;ED.sel=new Set();ED.undo.push(JSON.stringify(ED.track.pieces));ED.track.pieces=JSON.parse(ED.redo.pop());edApply();sfx.click()}
+function edLook(){$('edTheme').value=String(ED.track.theme|0);applyTheme(ED.track.theme|0);buildScenery({minX:ED.cam.x-200,maxX:ED.cam.x+200,minZ:ED.cam.z-200,maxZ:ED.cam.z+200},7)}
+function edStep(from,to){
+  if(!from.length)return;
+  ED.sel=new Set();to.push(edSnap());
+  const s=JSON.parse(from.pop()),look=s.look!==(ED.track.theme|0);
+  ED.track.pieces=s.pieces;ED.track.theme=s.look;edApply();if(look)edLook();sfx.click();
+}
+function edUndo(){edStep(ED.undo,ED.redo)}
+function edRedo(){edStep(ED.redo,ED.undo)}
 $('edUndo').addEventListener('click',edUndo);$('edRedo').addEventListener('click',edRedo);
 $('edName').addEventListener('input',()=>{ED.track.name=RL.cleanName($('edName').value)||'Untitled';slotSave()});
 $('edBack').addEventListener('click',()=>{slotSave();toMenu('mine')});
@@ -2529,7 +2579,7 @@ function edPlace(){
   if(ED.del){if(ED.hover!=null)edDelete(ED.hover);return}
   if(ED.tool==='sel'&&!ED.paste){edToggleSel(ED.hover,ED.shiftSel);return}
   const list=edCandidates();if(!list)return;
-  if(!edCanPlace(list)){edMsg(ED.paste?'Those pieces don\'t fit there. Move, raise (E) or turn (R) them.':'Something is already there. Raise it (E), turn it (R) or delete the other piece.','err');sfx.del();return}
+  if(!edCanPlace(list)){edMsg(noKeys(ED.paste?'Those pieces don\'t fit there. Move, raise (E) or turn (R) them.':'Something is already there. Raise it (E), turn it (R) or delete the other piece.'),'err');sfx.del();return}
   if(ED.track.pieces.length+list.length>1500){edMsg('That\'s the most pieces a track can have (1500).','err');return}
   if(!ED.paste||!ED.paste.moving)edPush();
   const start=ED.track.pieces.length;ED.track.pieces.push(...list);
@@ -2558,7 +2608,7 @@ $('edMoveB').addEventListener('click',()=>{if(ED.paste)return;edMove()});
 $('edCopyB').addEventListener('click',()=>{if(edCopy(false))edPaste(false)});
 $('edDelB').addEventListener('click',()=>edDeleteSel());
 $('edDoneB').addEventListener('click',()=>{if(!edCancelPaste()){ED.sel=new Set();edSelChanged()}});
-$('edTheme').addEventListener('change',e=>{edPush();ED.track.theme=+e.target.value|0;edApply();applyTheme(ED.track.theme);buildScenery({minX:ED.cam.x-200,maxX:ED.cam.x+200,minZ:ED.cam.z-200,maxZ:ED.cam.z+200},7)});
+$('edTheme').addEventListener('change',e=>{edPush();ED.track.theme=+e.target.value|0;edApply();edLook()});
 // pointer: left click places (or selects), left-drag with the arrow tool draws a box, middle-drag looks round, right-drag
 // pans, right-click deletes, wheel zooms, Shift + wheel changes the build height; touch: tap places, one finger looks
 // round, two fingers pan and pinch
@@ -2741,7 +2791,7 @@ const Online={
     await this.init();
     const cached=this.boards[key];if(cached&&Date.now()-cached.at<20000){if(onRow)onRow(cached.rows);return cached.rows}
     const snap=await withTimeout(this.ref('b'+RL.PHYS_V+'-'+key).once('value'),15000);const list=[];
-    snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object')return;const t=Math.round(+v.t);if(!(t>=3000&&t<=600000))return;
+    snap.forEach(c=>{const v=c.val();if(!v||typeof v!=='object'||typeof v.t!=='number')return;const t=Math.round(v.t);if(!(t>=3000&&t<=600000))return;
       list.push({uid:c.key,n:nf(v.n).slice(0,14)||'Racer',t,k:[0,1,2].includes(v.k)?v.k:0,p:clamp(v.p|0,0,7),lk:lkOf(v.lk),me:c.key===this.uid})});
     if(list.some(e=>e.lk))gxLoad(); // someone on it wears something from the hidden garage: fetch what draws it
     list.sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));
@@ -2771,7 +2821,8 @@ const Online={
     ts.forEach(c=>{const v=c.val();if(!v||typeof v.tr!=='object'||!v.tr)return;let n=0;
       for(const k of Object.keys(v.tr)){if(++n>PUB_MAX)break;const e=v.tr[k];if(!e||typeof e.code!=='string'||e.code.length>CODE_MAX)continue;
         const d=RL.decodeTrack(e.code);if(!d.track||d.track.pieces.length>PUB_PIECES||RL.trackKey(d.track.pieces)!==k||!RL.validate(d.track).ok)continue;
-        const old=byKey.get(k),at=+e.at||0;if(old&&old.at<=at)continue;
+        const old=byKey.get(k),at=typeof e.at==='number'?e.at:0,own=c.key===this.uid;if(old&&(old.mine||(old.at<=at&&!own)))continue;   // your own copy is always yours, whoever says they were first
+
         byKey.set(k,{key:k,uid:c.key,author:nf(v.n).slice(0,14)||'Racer',name:nf(e.nm||d.track.name).slice(0,40)||'Untitled',code:e.code,track:d.track,at,pieces:d.track.pieces.filter(p=>!RL.PIECES[p.t].deco).length,plays:0,week:0,best:0,mine:c.key===this.uid})}});
     ps.forEach(c=>{const v=c.val();if(!v||typeof v.p!=='object'||!v.p)return;let n=0;
       for(const k of Object.keys(v.p)){if(++n>PLAYS_MAX)break;const e=byKey.get(k),a=v.p[k];if(!e||!Array.isArray(a))continue;

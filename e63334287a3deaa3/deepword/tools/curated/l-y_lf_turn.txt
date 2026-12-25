@@ -50,3 +50,613 @@ Somersault
 Pottery wheel
 Hourglass
 New leaf
+
+[add]
+Door handle lever
+Lever
+Latch
+Deadbolt
+Thumb turn
+Padlock dial
+Bike lock dial
+Lock
+Key fob
+Ignition key|ignition
+Faucet handle
+Shower handle
+Bath tap
+Hot water tap
+Cold water tap
+Outdoor spigot
+Garden hose reel
+Hose reel
+Water valve
+Shutoff valve
+Gas valve
+Fire hydrant
+Stopcock
+Radiator valve
+Thermostat dial
+Air conditioner knob
+Fan dial
+Ceiling fan pull
+Light switch dial
+Dimmer switch
+Lamp knob
+Lamp switch
+Oven dial
+Burner
+Gas burner
+Grill knob
+Toaster dial
+Microwave dial
+Timer
+Kitchen timer
+Egg timer
+Washing machine dial
+Dryer dial
+Dishwasher dial
+Blender dial
+Mixer dial
+Pressure cooker valve
+Jar opener
+Bottle top|bottle lid
+Soda cap
+Milk cap
+Juice cap
+Ketchup cap
+Shampoo cap
+Lotion cap
+Nail polish cap
+Perfume cap
+Pen cap
+Twist cap
+Child proof cap
+Pill bottle
+Spice grinder
+Salt grinder
+Pepper grinder
+Salad spinner
+Rolling pin
+Hash browns
+French toast
+Omelette
+Fish fillet
+Chicken breast
+Hamburger patty
+Hot dogs
+Tortilla
+Crepe
+Roast chicken
+Turkey
+Pig on a spit
+Marshmallow
+Corn dog
+Dough
+Bread dough
+Pizza dough
+Compost pile
+Soil
+Garden bed
+Hay
+Crop rotation
+Crank handle
+Hand crank
+Pencil crank
+Pasta machine crank
+Meat grinder crank
+Ice cream crank
+Apple peeler crank
+Laundry wringer
+Mangle
+Clothes wringer
+Wind up clock
+Watch crown
+Watch dial
+Clock key
+Grandfather clock key
+Music box
+Wind up car
+Wind up mouse
+Wind up radio
+Hand crank radio
+Flashlight crank
+Crank flashlight
+Jack handle
+Car jack
+Lug nut
+Lug wrench
+Tire iron
+Wheel nut
+Valve stem cap
+Oil cap
+Oil filter
+Radiator cap
+Spark plug
+Fuel cap
+Mirror
+Rearview mirror
+Side mirror
+Windshield wiper knob
+Headlight switch
+Turn signal|blinker|indicator
+Car key
+Gear stick
+Handlebars
+Bike pedals
+Tricycle
+Pedal boat
+Paddle boat
+Canoe
+Kayak
+Sailboat
+Rowboat
+Tiller
+Helm
+Yacht
+Steering oar
+Cruise ship
+Airplane yoke|yoke
+Joystick
+Control stick
+Game controller stick|thumbstick
+Wheel controller
+Racing wheel
+Go kart
+Bumper car
+Golf cart
+Forklift
+Bulldozer
+Crane
+Excavator
+Ambulance
+Fire truck
+Taxi
+Limo
+School bus
+Van
+Jeep
+RV
+Minivan
+Pickup truck
+Semi truck
+Tank
+Sled
+Snowmobile
+Toboggan
+Snowboard
+Surfboard
+Roller skates
+Ice skates
+Hairpin turn|hairpin bend
+Roundabout
+Bend in the road
+Three point turn
+K turn
+About face|about-face
+Clockwise
+Counterclockwise|anticlockwise
+North
+South
+East
+West
+Direction
+Shoulders
+Knee
+Arm
+Palm
+Eyeballs
+Cheek
+Cold shoulder
+Stomach
+Pirouette
+Flip
+Round off
+Pivot
+Dance move
+Waltz
+Square dance
+Do-si-do
+Swing dance
+Figure skating spin
+Axel
+Lutz
+Salchow
+Toe loop
+Triple axel
+Ballerina
+Top|spinning top
+Dreidel
+Fidget spinner
+Pinwheel
+Kaleidoscope
+Puzzle box
+Etch A Sketch knobs|etch a sketch
+Spirograph
+View-Master
+Tire swing
+Carousel
+Teacups ride
+Tilt-a-whirl
+Lazy Susan
+Turntable
+Record player
+Cassette tape
+Reel to reel
+Film reel
+Spool
+Spindle
+Clay
+Lathe
+Drill bit
+Allen wrench
+Socket wrench
+Ratchet
+Monkey wrench
+Pipe wrench
+Spanner
+Wing nut
+Thumb screw
+Lag bolt
+Hex bolt
+Wood screw
+Eye bolt
+Hook
+Faucet aerator
+Wind turbine
+Water mill
+Millstone
+Grindstone
+Hand mixer
+Egg beater
+Rotary egg beater
+Cheese grater crank
+Corn sheller
+Coffee mill
+Hand grinder
+Tea infuser
+Teapot lid
+Pot lid
+Pan handle
+Ribs
+Chicken wings
+Toast
+Grilled vegetables
+Lamb on a spit
+Doner kebab|gyro
+Shawarma
+Cake
+Baking tray
+Pizza
+Leaf
+Tide|turn the tide
+Page of a book
+Other way
+Blind eye|turn a blind eye
+Back the clock|turn back the clock
+Clock back
+Clock forward
+Daylight saving
+Offer
+Invitation
+Job offer
+Request
+Proposal
+Turn in homework|homework
+Essay
+Assignment
+Report
+Project
+Library book
+Badge
+Evidence
+Charm|turn on the charm
+Green|turn green
+Red|turn red
+Pale|turn pale
+White|turn white
+Blue|turn blue
+Purple|turn purple
+Gray|turn gray|grey
+Color
+Milk|turn sour
+Bad
+Pro|turn pro
+Twenty one|21
+Thirty|30
+Forty|40
+Fifty|50
+Sixty|60
+One hundred|100
+Ten|10
+Thirteen|13
+Five|5
+Teenager
+Adult
+Old
+Older
+Business
+Life
+Game
+Situation
+Fortune
+Luck
+Phrase|turn of phrase
+Trick
+Bed
+Rug
+Carpet
+Cushion
+Couch cushion
+Seat cushion
+Desk
+Picture frame
+Painting
+Poster
+Sign
+Tarot card
+Domino
+Coin
+Tile
+Mahjong tile
+Scrabble tile
+Chess board
+Game board
+Hourglass timer
+Sand timer
+Snow globe
+Globe spinning
+Compass
+Compass dial
+Telescope knob
+Microscope knob
+Focus knob
+Camera dial
+Zoom lens
+Mode dial
+Aperture ring
+Focus ring
+Binoculars
+Kaleidoscope tube
+Projector focus
+Guitar tuning key
+Guitar knob
+Violin tuning peg
+Piano stool
+Drum key
+Drum
+Timpani pedal
+Hurdy gurdy crank
+Barrel organ
+Hand organ
+Volume dial
+Treble knob
+Bass knob
+Mixing board knob
+Tuning knob
+Radio knob
+TV knob
+Old TV dial
+Channel dial
+Rotary phone dial|rotary phone
+Combination padlock
+Safe
+Vault door
+Bank vault wheel
+Submarine hatch
+Hatch wheel
+Valve wheel
+Ship's helm
+Capstan
+Windlass
+Anchor winch
+Crank winch
+Pulley wheel
+Wheel and axle
+Axle
+Cog|cogs
+Flywheel
+Turbine
+Helicopter rotor
+Engine crank
+Crankshaft
+Camshaft
+Driveshaft
+Steering rack
+Wheel rim
+Tire rotation
+Turntable in a train yard
+Railroad turntable
+Train switch
+Railway points
+Revolving restaurant
+Rotating stage
+Rotating door
+Swivel chair|office chair
+Bar stool
+Rocking chair
+Tiller handle
+Hay bales
+Compost tumbler
+Earth
+Sod
+Stone|leave no stone unturned
+Rock
+Log
+Pancake batter
+Burger patty
+Eggs over easy
+Quesadilla
+Panini
+Brisket
+Pork chops
+Lamb chops
+Salmon
+Tuna steak
+Shrimp
+Zucchini
+Peppers
+Onions
+Potatoes
+Hash
+Waffle iron
+Cheese wheel
+Wine bottle
+Wine barrel
+Champagne bottle|riddling
+Ice cube tray
+Window latch
+Window lever
+Window handle
+Skylight crank
+Awning crank
+Blind wand
+Shutter
+Louvers
+Vent
+Damper
+Flue
+Pool valve
+Jacuzzi jet
+Shower head
+Nozzle
+Toothpaste tube
+Lip balm
+Twistable crayon
+Mechanical pencil
+Twist pen
+Pen
+Worksheet
+Flashcard
+Index card
+Photo
+Scroll
+Webpage
+Tablet
+Laptop
+Monitor
+Projector
+Stereo
+Speaker
+Music
+Lights off
+Game console
+Motor
+Generator
+Power
+Electricity
+Alarm clock
+Fountain
+Christmas lights
+Porch light
+Night light
+Flashlight
+Headlights
+High beams
+Wipers
+Hazards|hazard lights
+Electric blanket
+Hair dryer
+Iron
+Curling iron
+Vacuum
+Dishwasher
+Washing machine
+Dryer
+Microwave
+Blender
+Toaster
+Coffee maker
+Kettle
+Printer
+Lamp
+Attention
+Mind
+Thoughts
+Gaze
+Focus
+Face
+Heart
+Wood|woodturning
+Bowl on a lathe
+Pottery
+Vase
+Pot
+Clay pot
+Water wheel paddle
+Pinwheel toy
+Wheelbarrow
+Cart
+Hand truck|dolly
+Trolley
+Grocery cart
+Pram
+Bike wheel
+Scooter handle
+Skateboard trucks
+Horse reins
+Cattle
+Herd
+Sheep
+Battleship
+Submarine
+Aircraft carrier
+Ferry
+Barge
+Tugboat
+Paddle wheel
+Paddle steamer
+Oar
+Paddle
+Screw cap
+Lightbulb socket
+Ceiling bulb
+Fuse
+Circuit breaker
+Fuse box
+Thermostat knob
+Smart thermostat
+Nest dial
+Valve on a tire
+Tap water
+Beer tap
+Keg tap
+Spigot on a keg
+Barrel tap
+Drinking fountain
+Water cooler tap
+Soap dispenser
+Paper towel crank
+Toilet paper roll
+Toilet handle
+Flush handle
+Shower dial
+Sink stopper
+Mixer tap
+Thermostatic valve
+Garden tap
+Gate latch
+Gate
+Turnstile arm
+Toll gate
+Merry go round bar
+Ferris wheel gondola
+Ship wheel
+Car wheel
+Truck wheel
+Tractor wheel
+Big wheel
+Penny farthing
+Cogwheel
+Gear shift
+Throttle
+Motorcycle throttle
+Twist grip
+Bike gears
+Bike shifter
+Derailleur
+Brake lever
+Steering
+Ship rudder
+Plane rudder
+Plane around

@@ -74,11 +74,6 @@ evergreen
 fern green
 leaf green
 
-[lure]
-# The list's lures that are blue or green (chartreuse, cerulean, ultramarine) pay 30 here too.
-
-[deep]
-
 [gem]
 # The painter's cold green, the glaze green, the jeweller's box, the old racing cars, a meadow flower, a bird's
 # egg, the crust on old copper, and the sky blue of a famous college team.
@@ -1350,5 +1345,13 @@ Icy teal
 Icy aqua
 Glacial green
 Starry night
-
-[drop]
+olive colour
+royalblue
+skyblue
+babyblue
+seagreen
+slate colour
+steelblue
+powderblue
+hunter
+kelly

@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffc52e">
 <title>Canvas Wrapped – Your School Year in Review</title>
-<meta name="description" content="A year in review for Canvas students. Click a bookmark in Canvas and see your top courses, peak hour, closest deadline and busiest week as a story, with a picture to share. Free, and it runs entirely in your browser.">
+<meta name="description" content="A free year in review for Canvas students: your top courses, peak hour, homework bedtime, closest deadline, the phases of your year and the genre it would be, played as a story with a picture to share.">
 <link rel="canonical" href="https://ascoding11.github.io/canvas-wrapped/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
@@ -22,7 +23,7 @@
  "applicationCategory": "EducationalApplication",
  "operatingSystem": "Any (web browser)",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
- "description": "A year in review for Canvas students: top courses, peak hour, closest deadline and busiest week, played as a story.",
+ "description": "A year in review for Canvas students: top courses, peak hour, homework bedtime, closest deadline, busiest week and the phases of the year, played as a story.",
  "author": {"@type": "Organization", "name": "ASCoding", "url": "https://ascoding11.github.io/"}
 }
 </script>
@@ -57,9 +58,10 @@ input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink
 
 /* landing */
 .site{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:center;padding:12px max(5vw,16px);font-weight:600;font-size:16px}
-.site a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.site a:hover{text-decoration:underline;text-underline-offset:4px}
+.site a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}@media (hover:hover) and (pointer:fine){.site a:hover{text-decoration:underline;text-underline-offset:4px}}
 .site b{font-weight:800;font-size:20px;margin-right:auto}
 .privacy footer{grid-column:1/-1;font-size:15px;line-height:2}
+@media (pointer:coarse){.privacy footer a{padding-block:9px}}
 .hero{min-height:min(calc(100vh - 68px),780px);display:grid;align-items:center;overflow:clip}
 .hero .in{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.92}
@@ -79,7 +81,10 @@ input,select,textarea{font:16px/1.4 Figtree,system-ui,sans-serif;color:var(--ink
 .steps li:nth-child(1){background:var(--pink)}.steps li:nth-child(2){background:var(--yel)}.steps li:nth-child(3){background:var(--blue);color:#fff}
 .steps h3{font-size:26px}
 .steps li>.row{margin-top:auto}
-#mark{background:var(--red);cursor:grab;font-size:18px}
+#mark{background:#de3025;cursor:grab;font-size:18px}
+/* a phone or tablet can't do the steps, so it gets a button that sends the page's address on */
+#tocomp{display:none;margin-top:18px}#sendmsg:not(:empty){margin-top:10px}
+@media (hover:none) and (pointer:coarse){#tocomp{display:block}}
 textarea{height:88px;resize:vertical}
 .steps li:nth-child(3) .alt,.steps li:nth-child(3) :focus-visible{outline-color:#fff}
 #drop.over{box-shadow:inset 0 0 0 5px var(--yel)}
@@ -109,14 +114,14 @@ pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius
 .s h2{font-size:clamp(34px,5vw,64px)}
 .s .n{font:400 clamp(96px,19vw,250px)/.82 var(--big);display:block;margin-bottom:.1em}
 .s .n.t{font-size:clamp(64px,11vw,150px);line-height:.88}
-.s p{font-size:clamp(17px,1.5vw,20px);margin-top:16px}
+.s p{font-size:clamp(17px,1.5vw,20px);margin-top:16px;overflow-wrap:anywhere}   /* a course code with no spaces wraps, here and in the lists */
 .s svg{display:block;width:100%;height:auto;max-height:62vh}
 .s text{font:600 13px Figtree,sans-serif;fill:currentColor}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 .list li{display:grid;grid-template-columns:1.5em minmax(0,1fr) auto;gap:4px 12px;align-items:baseline;font-weight:600}
 .list i{font:400 28px/1 var(--big)}
 .list em{font:400 22px/1 var(--big);white-space:nowrap}
-.list span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
+.list span{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25}
 .list small{display:block;font-size:14px;font-weight:400}
 .list u{grid-column:2/4;height:12px;border-radius:9px;background:currentColor;transform-origin:left}
 .wk{display:flex;align-items:flex-end;gap:2px;height:min(38vh,320px)}
@@ -125,14 +130,40 @@ pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius
 .wide{grid-column:1/-1}
 .facts{display:flex;flex-wrap:wrap;gap:16px 44px;margin-top:24px}
 .facts div{max-width:220px;line-height:1.3}.facts b{font:400 40px/1 var(--big);display:block}
+/* two soft circles in the slide's own text colour drift behind each slide (a browser without color-mix just shows the plain colour) */
+.s{background-image:radial-gradient(circle at 8% 14%,color-mix(in srgb,var(--f) 9%,transparent) 0 15vmax,transparent calc(15vmax + 1px)),radial-gradient(circle at 93% 88%,color-mix(in srgb,var(--f) 7%,transparent) 0 21vmax,transparent calc(21vmax + 1px));background-size:135% 135%;background-repeat:no-repeat}
+.s.on{animation:drift 16s ease-in-out infinite alternate}
+@keyframes drift{from{background-position:0 0,100% 100%}to{background-position:100% 70%,10% 0}}
+.s .n.g{font-size:clamp(44px,6.4vw,92px);line-height:.94;overflow-wrap:anywhere}
+.s svg.sm{max-height:34vh}
+/* days of the week */
+.dw{display:flex;align-items:flex-end;gap:clamp(6px,1.2vw,14px);height:min(40vh,340px)}
+.dw div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;font:400 22px/1 var(--big)}
+.dw b{width:100%;background:currentColor;opacity:.3;border-radius:12px 12px 0 0;min-height:4px;transform-origin:bottom}.dw .top b{opacity:1}
+/* the course awards and the phases of the year */
+.aw,.ph{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.aw li{display:grid;gap:3px;padding:14px 18px;border-radius:18px;background:var(--ink);color:var(--pap)}
+.aw small{font:800 13px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--yel)}
+.aw b{font:400 clamp(22px,2.3vw,30px)/1.08 var(--big);overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aw span,.ph span{font-size:15px;line-height:1.3}
+.ph li{display:grid;grid-template-columns:minmax(3.4em,auto) minmax(0,1fr);gap:3px 14px;align-items:baseline}
+.ph i{font:400 24px/1 var(--big);grid-row:span 2;color:var(--yel);white-space:nowrap}
+.ph b{font:400 clamp(24px,2.8vw,36px)/1 var(--big)}
+.ph span{grid-column:2}
+/* what goes on the picture, and what to do with it */
+.cks{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:12px 0 10px;font-weight:600}.cks label.ck{margin:0;gap:8px}
+#sharemsg:not(:empty){margin-top:12px;font-size:16px}
 #nav{position:absolute;z-index:2;inset:auto 0 0;padding:14px max(3vw,14px);display:flex;justify-content:space-between;pointer-events:none}
-#nav button{pointer-events:auto}
+#nav{background:linear-gradient(transparent,var(--sb,transparent) 55%)}#nav button{pointer-events:auto}
 #card{display:block;height:min(66vh,680px);max-width:100%;object-fit:contain;margin:auto;border-radius:18px}
 label.ck{display:flex;gap:10px;align-items:center;font-weight:600;min-height:44px;margin:10px 0}
 label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 .on .pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
 .on u{animation:gx .8s cubic-bezier(.2,.8,.2,1) both}.on .wk b{animation:gy .8s cubic-bezier(.2,.8,.2,1) both}
 .on .spin{animation:spin .9s cubic-bezier(.2,.9,.2,1) both;transform-origin:center;transform-box:fill-box}
+.on .dw b{animation:gy .8s cubic-bezier(.2,.8,.2,1) both}.on .turn{animation:turn 9s linear infinite;transform-origin:center;transform-box:fill-box}
+.on :is(.aw,.ph) li{animation:up .5s cubic-bezier(.2,.8,.2,1) both}.on :is(.aw,.ph) li:nth-child(2){animation-delay:.12s}.on :is(.aw,.ph) li:nth-child(3){animation-delay:.24s}.on :is(.aw,.ph) li:nth-child(4){animation-delay:.36s}
+@keyframes up{from{transform:translateY(18px);opacity:0}}@keyframes turn{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.82) rotate(-3deg)}}@keyframes gx{from{transform:scaleX(0)}}@keyframes gy{from{transform:scaleY(0)}}@keyframes spin{from{transform:rotate(-50deg) scale(.8)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:760px){
@@ -140,8 +171,38 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 .hero{min-height:0}.fan{height:340px}.fan{height:270px!important}.fan>div{width:40%;max-width:170px;margin:-120px 0 0 -20%;padding:12px;font-size:14px;border-radius:16px}
 .fan b{font-size:clamp(25px,7.6vw,36px)}.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:15px}.facts b{font-size:28px}.s svg.w{max-height:27vh}
 .s>div{grid-template-columns:minmax(0,1fr)}.s svg{max-height:40vh}#card{height:auto;max-height:50vh}
+/* the story on an upright phone: tighter, so a slide fits between the top row and the buttons */
+.s{padding:100px max(6vw,20px) 80px}.s>div{gap:18px}.s p{margin-top:10px;line-height:1.4}.s h2{font-size:clamp(30px,8.4vw,38px)}.s .n{font-size:clamp(84px,24vw,110px)}.s .n.t{font-size:clamp(50px,15.5vw,74px)}
+.list{gap:9px}.list i{font-size:24px}.list em{font-size:20px}.list u{height:10px}.wk{height:min(34dvh,300px)}
+.s .n.g{font-size:clamp(34px,10.5vw,50px)}.s svg.sm{max-height:20dvh}.dw{height:min(26dvh,220px)}.dw div{font-size:18px;gap:5px}
+.aw,.ph{gap:9px}.aw li{padding:9px 14px;gap:1px;border-radius:14px}.aw small{font-size:12px}.aw b{font-size:21px}.aw span,.ph span{font-size:14px}.ph i{font-size:20px}.ph b{font-size:25px}
+.cks{margin:6px 0;gap:0 14px}#sharemsg:not(:empty){margin-top:8px;font-size:15px}.s .row button{padding:12px 18px}
 }
-</style></head><body>
+@media(max-width:760px) and (max-height:700px){.s svg,.s svg.w{max-height:31dvh}.s svg.sm{max-height:18dvh}#card{max-height:29dvh}.facts{margin-top:14px}}
+/* the story on a phone held sideways: one slim row on top, the words on the left and the picture on the right */
+@media(max-height:500px) and (min-width:500px){
+#bar{display:flex;align-items:center;gap:14px;padding-block:8px}#tools{display:contents}#segs{order:1;flex:1}#period{order:0;flex:none}#close{order:2;flex:none}
+#nav{padding-block:8px}
+.s{padding:60px max(4vw,20px) 60px}.s>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px clamp(20px,4vw,48px)}
+.s h2{font-size:26px}.s:first-child h2{font-size:clamp(30px,5.6vw,46px)!important}.s .n{font-size:92px}.s .n.t{font-size:52px}.s p{font-size:15px;line-height:1.35;margin-top:8px}
+.s svg,.s svg.w{max-height:calc(100dvh - 124px)}.s text{font-size:18px}
+.list{gap:5px}.list li{gap:1px 10px;font-size:15px}.list i{font-size:19px}.list em{font-size:17px}.list u{height:7px}.list small{font-size:12px}.list span{-webkit-line-clamp:1}.list li:has(small) span{-webkit-line-clamp:2}
+.wk{height:calc(100dvh - 256px)}.mo{margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;font-size:13px}.facts div{line-height:1.2}.facts b{font-size:22px}
+label.ck{margin:4px 0}#card{height:auto;max-height:calc(100dvh - 124px)}
+.s .n.g{font-size:38px}.s svg.sm{max-height:calc(100dvh - 124px)}.dw{height:calc(100dvh - 150px)}.dw div{font-size:15px;gap:3px}
+.aw,.ph{gap:6px}.aw li{padding:6px 12px;gap:0;border-radius:12px}.aw small{font-size:11px}.aw b{font-size:17px;-webkit-line-clamp:1}.aw span,.ph span{font-size:12px}.ph li{gap:0 10px}.ph i{font-size:16px}.ph b{font-size:19px}
+.cks{margin:2px 0;gap:0 12px;font-size:15px}#sharemsg:not(:empty){margin-top:4px;font-size:13px}.s .row{gap:8px}.s .row button{min-height:44px;padding:8px 14px;font-size:15px}
+}
+/* touch: a press dims what's under the finger, in place of the browser's grey box; hover looks are only for a mouse */
+@media (pointer:coarse){
+  :where(a,button,summary,label,[role="button"]){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  :where(button,summary,[role="button"]){-webkit-user-select:none;user-select:none}
+  :where(a,button,summary,[role="button"]):active{opacity:.65}
+}
+/* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
+</style></head><body ontouchstart="">
 <div id="home">
 <nav class="site" aria-label="Site"><b><a href="../">ASCoding</a></b><a href="../productivity/">Productivity</a><a href="../docket/">Docket</a></nav>
 <main>
@@ -159,6 +220,7 @@ label.ck input{width:22px;height:22px;min-height:0;accent-color:var(--ink)}
 <section class="steps band" id="connect"><div class="in">
  <h2>Plug in your Canvas</h2>
  <p>Do this on a computer. It takes about a minute, with no password and no access token.</p>
+ <div id="tocomp"><button id="sendlink">Send the link to my computer</button><p id="sendmsg" class="msg" role="status"></p></div>
  <ol>
  <li><h3>Save the button</h3><p>Drag this onto your bookmarks bar. If the bar is hidden, press Ctrl+Shift+B, or Cmd+Shift+B on a Mac.</p>
   <a class="btn" id="mark" draggable="true">Wrap my Canvas</a>
@@ -261,6 +323,8 @@ const hour=h=>(h%12||12)+(h<12?' AM':' PM');
 const span=ms=>{const m=Math.round(ms/6e4);if(m<1)return'under 1 min';if(m<60)return m+' min';const h=ms/H;return h<48?plural(Math.round(h),'hour'):plural(Math.round(h/24),'day')};
 const dayNo=t=>Math.floor(Date.UTC(t.getFullYear(),t.getMonth(),t.getDate())/D),weekNo=t=>Math.floor((dayNo(t)+3)/7);
 const weekStart=w=>{const d=new Date((w*7-3)*D);return MON[d.getUTCMonth()]+' '+d.getUTCDate()};
+const clock=t=>(t.getHours()%12||12)+':'+String(t.getMinutes()).padStart(2,'0')+(t.getHours()<12?' AM':' PM'),dated=t=>MON[t.getMonth()]+' '+t.getDate();
+const DAYS='Sunday Monday Tuesday Wednesday Thursday Friday Saturday'.split(' ');
 const termOf=t=>{const m=t.getMonth();return(m<5?'Spring ':m<7?'Summer ':'Fall ')+t.getFullYear()};
 
 /* ---------- reading the data ---------- */
@@ -296,7 +360,7 @@ function stats(d,p){
   const tally=(f)=>{const m=new Map;subs.forEach(s=>m.set(f(s),(m.get(f(s))||0)+1));return[...m].sort((a,b)=>b[1]-a[1])};
   o.courses=tally(s=>s.c).map(([c,n])=>({n:d.courses[c].n,v:n}));
   const K={online_upload:'File uploads',online_quiz:'Quizzes',online_text_entry:'Typed answers',discussion_topic:'Discussions',external_tool:'Outside tools',basic_lti_launch:'Outside tools',online_url:'Links',media_recording:'Recordings'};
-  o.kinds=tally(s=>K[s.k]||'Everything else').slice(0,5);
+  o.kinds=tally(s=>(Object.hasOwn(K,s.k)&&K[s.k])||'Everything else').slice(0,5);
   o.hours=Array(24).fill(0);subs.forEach(s=>o.hours[s.t.getHours()]++);
   o.peak=o.hours.indexOf(Math.max(...o.hours));
   const share=f=>N?subs.filter(f).length/N:0,h=s=>s.t.getHours();
@@ -323,7 +387,77 @@ function stats(d,p){
   const win=Object.entries(v).map(([k,[x,t]])=>[k,x/t,x]).filter(x=>x[1]>=1).sort((a,b)=>b[1]-a[1])[0]||['steady'];
   const T=TYPES[win[0]];o.type=win[0];
   o.who=[T[0],T[1],T[2](win[0]==='early'?span(o.med):win[0]==='steady'?plural(wk.size,'different week'):pc(win[2]))];
+  more(o,d,subs,due,gr);
   return o;
+}
+/* The longer story's numbers. Everything is counted from the same data as above, in the browser. */
+const STOP=new Set('the and for with from that this your you are was not but all any can has had have its our out who how why what when into over than then them they will due part unit week day one two three four five six'.split(' '));
+const PHASES=[
+ ['Peak Chaos',m=>m.top,m=>'your busiest month'],
+ ['Photo Finish Season',m=>m.last>=.3,m=>Math.round(m.last*100)+'% landed in the final hour'],
+ ['Moonlight Mode',m=>m.night>=.4,m=>Math.round(m.night*100)+'% came in after 10 PM'],
+ ['The Extension Era',m=>m.late>=.2,m=>Math.round(m.late*100)+'% arrived past the deadline'],
+ ['Weekend Shift',m=>m.wkend>=.4,m=>Math.round(m.wkend*100)+'% came in on a weekend'],
+ ['Suspiciously Organized',m=>m.med>=48*H,m=>'typically '+span(m.med)+' ahead'],
+ ['Soft Launch',m=>m.first&&m.n<m.avg*.75,m=>'easing into it'],
+ ['Victory Lap',m=>m.final&&m.n<m.avg*.75,m=>'coasting to the finish'],
+ ['The Quiet Stretch',m=>m.n<m.avg*.5,m=>'barely a ripple'],
+ ['Locked In',m=>true,m=>'steady work, no drama'],
+ ['Cruise Control',m=>true,m=>'nothing to report, in a good way'],
+ ['Business as Usual',m=>true,m=>'the usual, done the usual way'],
+ ['Steady Rhythm',m=>true,m=>'one thing after another']];
+function more(o,d,subs,due,gr){
+  const N=o.N,h=s=>s.t.getHours(),nightly=s=>h(s)>=22||h(s)<5,mid=a=>a.length?a[a.length>>1]:null;
+  o.dow=Array(7).fill(0);subs.forEach(s=>o.dow[s.t.getDay()]++);o.dowTop=o.dow.indexOf(Math.max(...o.dow));
+  // the evening, as minutes after 6 PM (so 2 AM comes after 11 PM): work handed in between 6 PM and 5 AM
+  const eve=subs.map(s=>({s,m:((h(s)+6)%24)*60+s.t.getMinutes()})).filter(x=>x.m<660).sort((a,b)=>a.m-b.m);
+  o.bed=eve.length>=5?mid(eve).s.t:null;
+  const owl=eve.at(-1);o.owl=owl&&owl.m>=240?{n:owl.s.n,t:owl.s.t}:null;   // the latest night, if it got to 10 PM
+  const ahead=due.filter(s=>s.d>s.t).sort((a,b)=>(b.d-b.t)-(a.d-a.t));
+  o.far=ahead[0]&&ahead[0].d-ahead[0].t>=2*D?{n:ahead[0].n,c:d.courses[ahead[0].c].n,ms:ahead[0].d-ahead[0].t}:null;
+  o.banked=Math.round(ahead.reduce((a,s)=>a+(s.d-s.t),0)/H);
+  o.photo=due.filter(s=>s.d>=s.t&&!s.late&&s.d-s.t<=5*6e4).length;
+  // the most turned in within any 60 minutes
+  const ts=subs.map(s=>+s.t).sort((a,b)=>a-b);let run=[0,0];
+  for(let i=0,j=0;i<ts.length;i++){while(ts[i]-ts[j]>H)j++;if(i-j+1>run[0])run=[i-j+1,ts[j]]}
+  o.sprint=run[0]>=3?{n:run[0],t:new Date(run[1])}:null;
+  const gap=N>1?(ts.at(-1)-ts[0])/(N-1):0;
+  o.every=gap>=6*H?(gap<36*H?'one every '+plural(Math.round(gap/H),'hour'):'one every '+(gap/D).toFixed(1)+' days'):'';
+  const days=[...new Set(subs.map(s=>dayNo(s.t)))].sort((a,b)=>a-b);o.dstreak=0;let r=0;
+  days.forEach((x,i)=>{r=i&&x===days[i-1]+1?r+1:1;o.dstreak=Math.max(o.dstreak,r)});
+  o.pts=Math.round(gr.reduce((a,s)=>a+s.s,0));
+  // words in assignment titles, each counted once per assignment
+  const wc=new Map;subs.forEach(s=>new Set(s.n.toLowerCase().match(/[a-z\u00c0-\u024f]{3,}/g)||[]).forEach(w=>{if(!STOP.has(w))wc.set(w,(wc.get(w)||0)+1)}));
+  o.words=[...wc].filter(x=>x[1]>=2).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([w,v])=>({n:w[0].toUpperCase()+w.slice(1),v}));
+  // course awards: a course needs four things with a due date to be in the running, and wins one award at most
+  const by=new Map;subs.forEach(s=>{(by.get(s.c)||by.set(s.c,[]).get(s.c)).push(s)});
+  const rows=[...by].map(([c,a])=>{const l=a.filter(s=>s.d).map(s=>s.d-s.t).sort((x,y)=>x-y);return{c,n:d.courses[c].n,k:a.length,l:l.length>=4?mid(l):null,night:a.filter(nightly).length/a.length,m:a.reduce((x,s)=>x+s.m,0)}});
+  o.awards=[];
+  if(rows.length>1){
+    const used=new Set,give=(t,list,line)=>{const w=list.find(x=>!used.has(x.c));if(w){used.add(w.c);o.awards.push([t,w.n,line(w)])}};
+    const timed=rows.filter(x=>x.l!=null);
+    give('Most down to the wire',[...timed].sort((a,b)=>a.l-b.l),w=>w.l>=0?'typically handed in with '+span(w.l)+' to spare':'typically '+span(-w.l)+' after the deadline');
+    give('Night class',rows.filter(x=>x.k>=4&&x.night>=.3).sort((a,b)=>b.night-a.night),w=>Math.round(w.night*100)+'% of it handed in after 10 PM');
+    give('Most ahead of the game',[...timed].filter(x=>x.l>=12*H).sort((a,b)=>b.l-a.l),w=>'typically done '+span(w.l)+' early');
+    give('Most talked about',rows.filter(x=>x.m>=3).sort((a,b)=>b.m-a.m),w=>plural(w.m,'comment')+' came back');
+    o.awards=o.awards.slice(0,3);
+  }
+  // the year in phases: one line per month that had at least three things in it
+  const mm=new Map;subs.forEach(s=>{const k=s.t.getFullYear()*12+s.t.getMonth();(mm.get(k)||mm.set(k,[]).get(k)).push(s)});
+  let ms=[...mm].filter(x=>x[1].length>=3).sort((a,b)=>a[0]-b[0]).map(([k,a])=>{const dd=a.filter(s=>s.d);return{k,n:a.length,night:a.filter(nightly).length/a.length,wkend:a.filter(s=>[0,6].includes(s.t.getDay())).length/a.length,late:a.filter(s=>s.late).length/a.length,last:dd.filter(s=>s.d>=s.t&&s.d-s.t<=H).length/a.length,med:dd.length>=3&&dd.length*2>=a.length?mid(dd.map(s=>s.d-s.t).sort((x,y)=>x-y)):0}});
+  o.phases=[];
+  if(ms.length>1){
+    const avg=ms.reduce((a,m)=>a+m.n,0)/ms.length,top=ms.reduce((a,m)=>m.n>a.n?m:a);
+    ms.forEach((m,i)=>{m.avg=avg;m.first=!i;m.final=i===ms.length-1;m.top=m===top});
+    if(ms.length>4){const pickd=new Set([ms[0],top,ms[Math.round((ms.length-1)/2)],ms.at(-1)]);for(const m of ms){if(pickd.size>=4)break;pickd.add(m)}ms=ms.filter(m=>pickd.has(m))}
+    const used=new Set,years=new Set(ms.map(m=>Math.floor(m.k/12))).size>1;   // more than one year in view: the month says which
+    o.phases=ms.map(m=>{const P=PHASES.find(x=>x[1](m)&&!used.has(x[0]))||PHASES.at(-1);used.add(P[0]);return{mon:MON[m.k%12]+(years?' ’'+String(Math.floor(m.k/12)).slice(-2):''),name:P[0],line:plural(m.n,'thing')+', '+P[2](m)}});
+  }
+  // the genre: the hour, the kind of work and the habit, said the way a music app would
+  const g1=o.peak<5?'Midnight':o.peak<10?'Sunrise':o.peak<16?'Daylight':o.peak<20?'Golden Hour':'After-Dark';
+  const g2={'File uploads':'Upload','Quizzes':'Quiz','Typed answers':'Essay','Discussions':'Discussion','Outside tools':'Portal','Links':'Link','Recordings':'Voice Memo'}[o.kinds[0]?.[0]]||'Homework';
+  o.genre=[g1+' '+g2+'core',{buzzer:'Speedrun Edition',night:'Sleep Is Optional Mix',early:'Slow Burn',dawn:'Breakfast Session',weekend:'Weekend Cut',late:'Extended Deadline Remix',steady:'Easy Listening'}[o.type]];
+  const k0=o.kinds[0]?.[0];o.kind=!k0||k0==='Everything else'?'a bit of everything':'a lot of '+k0.toLowerCase();
 }
 
 /* ---------- drawings ---------- */
@@ -331,6 +465,8 @@ const dial=(hs,peak,label=1)=>{const m=Math.max(...hs)||1,P=(r,a)=>(150+r*Math.s
   return`<g class="spin">${hs.map((n,i)=>{const a=i*Math.PI/12-.115,b=i*Math.PI/12+.115,r=46+n/m*74;return`<path d="M${P(42,a)}L${P(r,a)}A${r} ${r} 0 0 1 ${P(r,b)}L${P(42,b)}A42 42 0 0 0 ${P(42,a)}Z" fill="${i===peak?'#ffc52e':'#ff9db0'}"/>`}).join('')}</g>`+(label?`<text x="150" y="14" text-anchor="middle">Midnight</text><text x="150" y="296" text-anchor="middle">Noon</text><text x="298" y="155" text-anchor="end">6 AM</text><text x="2" y="155">6 PM</text>`:'')};
 const PENCIL=`<svg viewBox="0 0 420 420" class="pop" aria-hidden="true"><rect x="150" y="150" width="250" height="250" fill="#ff9db0" transform="rotate(8 275 275)"/><path d="M196 214h150M192 248h150M188 282h110" stroke="#16130e" stroke-width="7" stroke-linecap="round" transform="rotate(8 275 275)"/><g transform="rotate(-42 210 210)"><rect x="70" y="172" width="250" height="76" fill="#e8372c"/><rect x="70" y="172" width="250" height="25" fill="#ff6a55"/><rect x="70" y="223" width="250" height="25" fill="#b8221a"/><rect x="28" y="172" width="42" height="76" fill="#c9ced6"/><path d="M40 172v76M55 172v76" stroke="#8b929e" stroke-width="4"/><path d="M28 172h-14a26 26 0 0 0-26 26v24a26 26 0 0 0 26 26h14z" fill="#2443e6"/><path d="M320 172l86 38-86 38z" fill="#fbe3b8"/><path d="M379 198l27 12-27 12z" fill="#16130e"/></g></svg>`;
 const WATCH=`<svg viewBox="0 0 320 340" class="pop w" aria-hidden="true"><rect x="138" y="4" width="44" height="40" fill="#16130e"/><rect x="120" y="0" width="80" height="20" rx="8" fill="#16130e"/><rect x="258" y="58" width="34" height="26" rx="6" transform="rotate(42 275 71)" fill="#16130e"/><circle cx="160" cy="190" r="146" fill="#16130e"/><circle cx="160" cy="190" r="122" fill="#fffaf0"/><path d="M160 190V68A122 122 0 0 0 112 78Z" fill="#ffc52e"/>${[...Array(12)].map((_,i)=>`<path d="M160 78v${i%3?12:24}" stroke="#16130e" stroke-width="7" transform="rotate(${i*30} 160 190)"/>`).join('')}<path d="M160 208L118 90" stroke="#e8372c" stroke-width="10" stroke-linecap="round"/><circle cx="160" cy="190" r="13" fill="#16130e"/></svg>`;
+const MOON=`<svg viewBox="0 0 320 320" class="pop sm" aria-hidden="true"><path d="M206 44a118 118 0 1 0 70 190a100 100 0 0 1-70-190z" fill="#ffc52e"/><path d="M92 70l8 20 20 8-20 8-8 20-8-20-20-8 20-8zM250 92l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#ff9db0"/><path d="M196 150h44l-44 46h44M254 108h28l-28 30h28" fill="none" stroke="#fffaf0" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const DISC=`<svg viewBox="0 0 320 320" class="pop sm" aria-hidden="true"><g class="turn"><circle cx="160" cy="160" r="150" fill="#16130e"/>${[128,108,88].map(r=>`<circle cx="160" cy="160" r="${r}" fill="none" stroke="#fffaf0" stroke-opacity=".18" stroke-width="3"/>`).join('')}<path d="M160 22a138 138 0 0 1 98 40" fill="none" stroke="#fffaf0" stroke-opacity=".5" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="160" r="58" fill="#ffc52e"/><path d="M128 148h64M134 170h52" stroke="#16130e" stroke-width="7" stroke-linecap="round"/><circle cx="160" cy="160" r="9" fill="#16130e" transform="translate(0 -32)"/></g></svg>`;
 const burst=(fill)=>`<path fill="${fill}" d="M${[...Array(32)].map((_,i)=>{const r=i%2?122:150,a=i*Math.PI/16;return(160+r*Math.sin(a)).toFixed(1)+' '+(160-r*Math.cos(a)).toFixed(1)}).join('L')}Z"/>`;
 const ICON={
  night:'<path d="M196 82a84 84 0 1 0 46 124a70 70 0 0 1-46-124z" fill="#16130e"/><path d="M226 104l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#e8372c"/>',
@@ -345,63 +481,112 @@ $('mini').setAttribute('viewBox','20 20 260 260');$('mini').innerHTML=dial([9,5,
 /* ---------- slides ---------- */
 const bars=(rows)=>{const m=rows[0]?.v||1;return`<ol class="list">${rows.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}</span><em>${r.v}</em><u style="width:${r.v/m*100}%"></u></li>`).join('')}</ol>`};
 function slides(o){
-  const S=[],add=(b,f,html)=>S.push([b,f,html]),label=/^\d|^A/.test(o.p)?o.p:o.p,hi=o.name?esc(o.name)+', your':'Your';
+  const S=[],add=(b,f,html)=>S.push([b,f,html]),hi=o.name?esc(o.name)+', your':'Your';
+  const QUIP=['The Sunday reset is real.','Starting the week swinging.','Nobody picks Tuesday. You did.','Midweek and unbothered.','Thursday, the opening act for Friday.','Homework on a Friday. Bold.','Saturdays are for the grind, apparently.'];
   add('--yel','--ink',`<div><h2 style="font-size:clamp(46px,7.5vw,100px)">${o.p==='All time'?hi+' whole Canvas history, wrapped':`${hi} ${esc(o.p)}, wrapped`}</h2><p>${o.sample?'This is a made-up student, so you can see how it plays.':'Everything here comes from your own Canvas.'} Swipe, tap, or use the arrow keys.</p></div>${PENCIL}`);
   if(o.N<3){add('--pap','--ink',`<div class="wide"><h2>Not much happened here</h2><p>Only ${plural(o.N,'submission')} in this period. Pick a different one at the top.</p></div>`);return S}
-  add('--blue','#fff',`<div><b class="n pop" data-n="${o.N}">${o.N.toLocaleString()}</b><h2>things turned in</h2><p>Across ${plural(o.courses.length,'course')}.${o.day&&o.day[1]>1?` Your biggest single day was ${o.day[0]}, with ${o.day[1]}.`:''}</p></div><div style="color:var(--pink)">${bars(o.kinds.map(([n,v])=>({n,v})))}</div>`);
+  add('--blue','#fff',`<div><b class="n pop" data-n="${o.N}">${o.N.toLocaleString()}</b><h2>things turned in</h2><p>Across ${plural(o.courses.length,'course')}${o.every?', '+o.every:''}.${o.day&&o.day[1]>1?` Your biggest single day was ${o.day[0]}, with ${o.day[1]}.`:''}</p></div><div style="color:var(--pink)">${bars(o.kinds.map(([n,v])=>({n,v})))}</div>`);
   add('--pink','--ink',`<div><h2>${o.courses.length>1?'The course that got the most of you':'The only course you needed'}</h2><p>${esc(o.courses[0].n)} took ${Math.round(o.courses[0].v/o.N*100)}% of everything you turned in.</p></div><div style="color:var(--red)">${bars(o.courses.slice(0,5)).replaceAll('<li>','<li style="--c:1">').replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
+  if(o.awards.length>1)add('--pap','--ink',`<div><h2>The course awards</h2><p>Nobody voted. Your timestamps did.</p></div><ol class="aw">${o.awards.map(([t,n,l])=>`<li><small>${t}</small><b>${esc(n)}</b><span>${l}</span></li>`).join('')}</ol>`);
   add('--grn','#fff',`<div><h2>Your hour was</h2><b class="n t pop" style="color:var(--yel);margin-top:14px">${hour(o.peak)}</b><p>You turned in ${o.hours[o.peak]} of ${o.N} between ${hour(o.peak)} and ${hour((o.peak+1)%24)}.${o.small?` ${o.small} arrived after midnight and before 5 AM.`:' Nothing at all came in between midnight and 5 AM.'}</p></div><svg viewBox="0 0 300 300" role="img" aria-label="Submissions by hour of the day, busiest at ${hour(o.peak)}">${dial(o.hours,o.peak)}</svg>`);
+  if(o.bed)add('#2a1f5c','--pap',`<div><h2>Your homework bedtime</h2><b class="n t pop" style="color:var(--yel);margin-top:14px">${clock(o.bed)}</b><p>Half of your evening work was in by then.${o.owl?` Your latest night ran to <b>${clock(o.owl.t)}</b> on ${dated(o.owl.t)}, for <b>${esc(o.owl.n)}</b>.`:''}</p></div>${MOON}`);
+  const dmax=Math.max(...o.dow)||1,quiet=o.dow.indexOf(Math.min(...o.dow));
+  add('--yel','--ink',`<div><h2>${DAYS[o.dowTop]} was your day</h2><p>${plural(o.dow[o.dowTop],'thing')} went in on ${DAYS[o.dowTop]}s, ${Math.round(o.dow[o.dowTop]/o.N*100)}% of the lot. ${QUIP[o.dowTop]}${quiet!==o.dowTop?` ${DAYS[quiet]} got ${o.dow[quiet]?'just '+o.dow[quiet]:'nothing at all'}.`:''}</p></div><div class="dw" style="color:var(--red)" role="img" aria-label="Submissions by day of the week, most on ${DAYS[o.dowTop]}">${o.dow.map((n,i)=>`<div class="${i===o.dowTop?'top':''}"><b style="height:${n/dmax*100}%"></b><span style="color:var(--ink)">${'SMTWTFS'[i]}</span></div>`).join('')}</div>`);
   if(o.close)add('--red','#fff',`<div><h2>Your closest call</h2><b class="n t pop" style="margin-top:14px">${span(o.close.d-o.close.t)}</b><p>to spare on <b>${esc(o.close.n)}</b> for ${esc(o.closeC)}.</p><div class="facts"><div><b>${o.last}</b>turned in during the final hour</div><div><b>${o.late}</b>turned in late</div>${o.med>0?`<div><b>${span(o.med)}</b>ahead is your typical finish</div>`:''}</div></div>${WATCH}`);
+  if(o.far)add('--grn','#fff',`<div class="wide"><h2>${o.med>=D?'Your biggest head start':'And then, one time, you finished'}</h2><b class="n t pop" style="color:var(--yel);margin-top:14px">${span(o.far.ms)} early</b><p>That was <b>${esc(o.far.n)}</b> for ${esc(o.far.c)}. ${o.med>=D?'Early is normal for you. This was something else.':'We don’t know who that was either.'}</p><div class="facts"><div><b>${o.banked.toLocaleString()}</b>hours of head start, added up</div><div><b>${o.photo}</b>handed in with under 5 minutes left</div><div><b>${o.dstreak}</b>${o.dstreak===1?'day':'days'} in a row is your longest run</div></div></div>`);
   const byM=o.weeks.length>60,B=byM?Object.values(o.weeks.reduce((a,[w,n])=>{const t=new Date((w*7-3)*D),k=t.getUTCFullYear()*12+t.getUTCMonth();(a[k]??=[w,0])[1]+=n;return a},{})):o.weeks,mx=Math.max(...B.map(b=>b[1])),tick=[0,.25,.5,.75,1].map(x=>B[Math.round(x*(B.length-1))][0]);
-  add('--pap','--ink',`<div class="wide"><h2>The week of ${weekStart(o.top[0])} was a lot</h2><p>${plural(o.top[1],'thing')} turned in within seven days. Your longest run was ${plural(o.streak,'week')} in a row with something handed in.</p></div><div class="wide"><div class="wk" role="img" aria-label="Submissions per ${byM?'month':'week'}">${B.map(b=>`<b class="${b[1]===mx?'top':''}" style="height:${b[1]/mx*100}%"></b>`).join('')}</div><div class="mo">${[...new Set(tick)].map(w=>`<span>${weekStart(w)}</span>`).join('')}</div></div>`);
-  if(o.best.length)add('--yel','--ink',`<div><h2>Your greatest hits</h2><p>${o.full?`You got full marks ${plural(o.full,'time')}. `:''}Across ${plural(o.graded,'graded assignment')} you earned ${o.avg.toFixed(0)}% of the points.${o.comments?` You also got ${plural(o.comments,'comment')} back.`:''}</p></div><ol class="list">${o.best.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}<small>${esc(r.c)}</small></span><em>${Math.round(r.v)}%</em></li>`).join('')}</ol>`);
+  add('--pap','--ink',`<div class="wide"><h2>The week of ${weekStart(o.top[0])} was a lot</h2><p>${plural(o.top[1],'thing')} turned in within seven days. Your longest run was ${plural(o.streak,'week')} in a row with something handed in.${o.sprint?` Your fastest hour: ${o.sprint.n} things in 60 minutes on ${dated(o.sprint.t)}.`:''}</p></div><div class="wide"><div class="wk" role="img" aria-label="Submissions per ${byM?'month':'week'}">${B.map(b=>`<b class="${b[1]===mx?'top':''}" style="height:${b[1]/mx*100}%"></b>`).join('')}</div><div class="mo">${[...new Set(tick)].map(w=>`<span>${weekStart(w)}</span>`).join('')}</div></div>`);
+  if(o.phases.length>1)add('--blue','#fff',`<div><h2>${/^\d+$/.test(o.p)?'Your year had phases':'It came in phases'}</h2><p>Same student, different months.</p></div><ol class="ph">${o.phases.map(m=>`<li><i>${m.mon}</i><b>${m.name}</b><span>${m.line}</span></li>`).join('')}</ol>`);
+  if(o.words.length>2&&o.words[0].v>2)add('--pink','--ink',`<div><h2>Your top word</h2><b class="n t pop" style="margin-top:10px;margin-bottom:.24em;overflow-wrap:anywhere">${esc(o.words[0].n)}</b><p>It was in the title of ${o.words[0].v} things you turned in.</p></div><div style="color:var(--blue)">${bars(o.words).replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
+  if(o.best.length)add('--yel','--ink',`<div><h2>Your greatest hits</h2><p>${o.full?`You got full marks ${plural(o.full,'time')}. `:''}Across ${plural(o.graded,'graded assignment')} you earned ${o.avg.toFixed(0)}% of the points${o.pts>0?', '+o.pts.toLocaleString()+' in all':''}.${o.comments?` You also got ${plural(o.comments,'comment')} back.`:''}</p></div><ol class="list">${o.best.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}<small>${esc(r.c)}</small></span><em>${Math.round(r.v)}%</em></li>`).join('')}</ol>`);
+  add('--red','#fff',`<div><h2 style="font-size:clamp(24px,3vw,36px)">If your year were a genre</h2><b class="n g pop" style="color:var(--yel);margin-top:10px">${o.genre[0]}</b><p><b>${o.genre[1]}</b></p><p>Mixed from ${/^(8|11) /.test(hour(o.peak))?'an':'a'} ${hour(o.peak)} peak and ${esc(o.kind)}.</p></div>${DISC}`);
   add('--pink','--ink',`<div><h2 style="font-size:clamp(24px,3vw,36px)">You are</h2><b class="n t pop" style="margin-top:10px">${o.who[0]}</b><p><b>${o.who[1]}</b></p><p>${o.who[2]}</p></div><svg viewBox="0 0 320 320" aria-hidden="true"><g class="spin">${burst('#ffc52e')}</g>${ICON[o.type]}</svg>`);
-  add('--blue','#fff',`<div><h2>That's a wrap</h2><p>Here is the one to show people.</p><label class="ck" for="grade"><input type="checkbox" id="grade">Include my average</label><div class="row"><button id="save" style="background:var(--yel);color:var(--ink)">Save the picture</button><button id="again" class="alt">Start over</button></div></div><img id="card" alt="Summary card: ${esc(o.who[0])}, ${o.N} turned in, peak hour ${hour(o.peak)}">`);
+  add('--blue','#fff',`<div><h2>That's a wrap</h2><div class="cks" role="group" aria-label="What the picture shows"><span>Show my</span>${o.name?'<label class="ck" for="ckname"><input type="checkbox" id="ckname" checked>name</label>':''}<label class="ck" for="ckcourses"><input type="checkbox" id="ckcourses" checked>courses</label>${o.avg!=null?'<label class="ck" for="grade"><input type="checkbox" id="grade">average</label>':''}</div><div class="row"><button id="share" style="background:var(--yel);color:var(--ink)" hidden>Share</button><button id="save" style="background:var(--yel);color:var(--ink)">Save the picture</button><button id="link" class="alt">Copy the link</button><button id="again" class="alt">Start over</button></div><p id="sharemsg" class="msg" role="status"></p></div><img id="card" alt="">`);
   return S;
 }
 
 /* ---------- share card ---------- */
-async function card(o,grade){
+/* The picture is drawn here in the browser and goes nowhere by itself. show says what the student ticked:
+   their first name, their course names, their average. Left unticked, none of it is on the picture. */
+const LINK='https://ascoding11.com/canvas-wrapped/';
+async function card(o,show){
   try{await Promise.all(['400 80px "Bagel Fat One"','600 40px Figtree'].map(f=>document.fonts.load(f)))}catch(e){}
   const c=document.createElement('canvas');c.width=1080;c.height=1920;const x=c.getContext('2d'),I='#16130e',big='"Bagel Fat One","Arial Black",sans-serif';
-  const T=(s,X,Y,size,col,fam=big,max=920,al='left')=>{x.textAlign=al;x.fillStyle=col;s=String(s);do{x.font=(fam===big?'400 ':'600 ')+size+'px '+fam;size-=2}while(fam===big&&x.measureText(s).width>max&&size>30);if(x.measureText(s).width>max){while(x.measureText(s+'…').width>max)s=s.slice(0,-1);s=s.trim()+'…'}x.fillText(s,X,Y)};
+  const T=(s,X,Y,size,col,fam=big,max=920,al='left')=>{x.textAlign=al;x.fillStyle=col;s=String(s);do{x.font=(fam===big?'400 ':'600 ')+size+'px '+fam;size-=2}while(fam===big&&x.measureText(s).width>max&&size>30);if(x.measureText(s).width>max){while(s&&x.measureText(s+'…').width>max)s=s.slice(0,-1);s=s.trim()+'…'}x.fillText(s,X,Y)};
   const F='Figtree,system-ui,sans-serif';
   x.fillStyle='#ffc52e';x.fillRect(0,0,1080,1920);
-  x.fillStyle='#ff9db0';x.fillRect(0,0,1080,800);
+  x.fillStyle='#ff9db0';x.fillRect(0,0,1080,830);
   x.save();x.translate(640,20);x.scale(1.45,1.45);x.fillStyle='#ffc52e';x.fill(new Path2D(burst('').match(/ d="([^"]+)"/)[1]));x.restore();
   const img=new Image;await new Promise(r=>{img.onload=img.onerror=r;img.src='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="464" height="464" viewBox="0 0 320 320">'+ICON[o.type]+'</svg>')});try{x.drawImage(img,640,20,464,464)}catch(e){}
-  T((o.name?o.name+'’s ':'My ')+(o.p==='All time'?'Canvas':o.p),80,130,54,I,F,540);
+  T((show.name&&o.name?o.name+'’s ':'My ')+(o.p==='All time'?'Canvas':o.p),80,130,54,I,F,540);
   const w=o.who[0].split(' '),two=w.slice(1).length>1?[w[0]+' '+w[1],w.slice(2).join(' ')]:[w[0],w.slice(1).join(' ')];
-  T(two[0],76,570,150,I);T(two[1],76,715,150,I);
+  T(two[0],76,560,150,I);T(two[1],76,700,150,I);
+  const gl=o.genre[0]+' · '+o.genre[1];let gs=38;for(x.font='600 '+gs+'px '+F;x.measureText(gl).width>920&&gs>26;x.font='600 '+gs+'px '+F)gs-=2;
+  T(gl,80,780,gs,I,F,920);
   const cell=(X,Y,v,l)=>{T(v,X,Y,118,I,big,430);T(l,X,Y+54,36,I,F,440)};
-  cell(80,960,o.N.toLocaleString(),'things turned in');cell(570,960,hour(o.peak),'peak hour');
-  cell(80,1190,o.close?span(o.close.d-o.close.t):plural(o.streak,'week'),o.close?'closest call':'longest streak');
-  grade&&o.avg!=null?cell(570,1190,o.avg.toFixed(0)+'%','of points earned'):cell(570,1190,o.top[1],'in the busiest week');
+  cell(80,985,o.N.toLocaleString(),'things turned in');cell(570,985,hour(o.peak),'peak hour');
+  cell(80,1205,o.close?span(o.close.d-o.close.t):plural(o.streak,'week'),o.close?'closest call':'longest streak');
+  show.grade&&o.avg!=null?cell(570,1205,o.avg.toFixed(0)+'%','of points earned'):cell(570,1205,o.top[1],'in the busiest week');
   x.fillStyle='#2443e6';x.fillRect(0,1320,1080,600);
-  T('Top courses',80,1420,56,'#fff');
-  o.courses.slice(0,5).forEach((k,i)=>{T(i+1,80,1500+i*66,46,'#ff9db0');T(k.n,140,1498+i*66,38,'#fff',F,860)});
-  T('Canvas Wrapped',80,1868,44,'#ffc52e');
+  if(show.courses){
+    T('Top courses',80,1420,56,'#fff');
+    o.courses.slice(0,5).forEach((k,i)=>{T(i+1,80,1500+i*66,46,'#ff9db0');T(k.n,140,1498+i*66,38,'#fff',F,860)});
+  }else{
+    T('The fine print',80,1420,56,'#fff');
+    [[DAYS[o.dowTop],'was my day'],o.bed?[clock(o.bed),'homework bedtime']:[plural(o.streak,'week'),'longest streak'],[o.photo,'handed in with under 5 minutes left'],[plural(o.dstreak,'day'),'in a row, my longest run']]
+      .forEach(([v,l],i)=>{x.font='400 46px '+big;const wd=x.measureText(String(v)).width;T(v,80,1500+i*76,46,'#ff9db0');T(l,100+wd,1498+i*76,38,'#fff',F,880-wd)});
+  }
+  T('Canvas Wrapped',80,1868,44,'#ffc52e',big,420);T('ascoding11.com/canvas-wrapped',1000,1866,34,'#fff',F,520,'right');
   return c;
 }
 
 /* ---------- player ---------- */
-let data,cur=0,o,cardC;
+let data,cur=0,o,cardC,cardF;
 const rail=$('rail'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const goTo=(i,smooth=true)=>{i=Math.max(0,Math.min(rail.children.length-1,i));rail.scrollTo({left:i*rail.clientWidth,behavior:smooth&&!still?'smooth':'instant'});mark(i)};
 function mark(i){cur=i;[...rail.children].forEach((s,k)=>{const on=k===i;if(on&&!s.classList.contains('on')){const n=s.querySelector('[data-n]');if(n&&!still)count(n)}s.classList.toggle('on',on);s.inert=!on});
   [...$('segs').children].forEach((b,k)=>{b.classList.toggle('done',k<=i);b.setAttribute('aria-current',k===i)});
-  const f=rail.children[i].style.getPropertyValue('--f');$('bar').style.color=f;$('prev').disabled=!i;$('next').hidden=i===rail.children.length-1}
+  const f=rail.children[i].style.getPropertyValue('--f');$('bar').style.color=f;$('nav').style.setProperty('--sb',rail.children[i].style.getPropertyValue('--b'));$('prev').disabled=!i;$('next').hidden=i===rail.children.length-1}
 function count(n){const v=+n.dataset.n,t0=performance.now();const f=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900));n.textContent=Math.round(v*(1-(1-k)**3)).toLocaleString();k<1&&requestAnimationFrame(f)};requestAnimationFrame(f)}
-const draw=async()=>{const me=o,c=await card(me,$('grade').checked);if(me!==o)return;cardC=c;$('card').src=c.toDataURL('image/png')};
+const shown=()=>({name:!!$('ckname')?.checked,courses:!!$('ckcourses')?.checked,grade:!!$('grade')?.checked});
+const blobOf=c=>new Promise(r=>c.toBlob(r,'image/png'));
+let drawN=0;
+/* A tick box changed, or the period did: the old picture is dropped at once, so Share and Save can never send what was just unticked. */
+const draw=async()=>{const me=o,sh=shown(),n=++drawN;cardC=cardF=null;const c=await card(me,sh),b=await blobOf(c);if(me!==o||n!==drawN)return;cardC=c;
+  try{cardF=b&&new File([b],'canvas-wrapped.png',{type:'image/png'})}catch(e){cardF=null}
+  const im=$('card');if(!im)return;im.src=c.toDataURL('image/png');
+  im.alt='Summary picture: '+me.who[0]+', '+me.genre[0]+', '+me.N+' turned in, peak hour '+hour(me.peak)+(sh.courses?', top courses listed':'')+(sh.grade&&me.avg!=null?', average '+me.avg.toFixed(0)+'%':'')};
+/* Share: the picture as it is on screen, a line and this page's own address. Never the Canvas data. */
+async function share(){
+  const say=$('sharemsg'),text='My Canvas Wrapped: '+o.who[0]+'. Get yours:';say.textContent='';
+  if(!cardC){say.textContent='The picture is still being made. Try again in a moment.';return}
+  try{   // the file was made with the picture, so the share sheet opens straight from the tap
+    if(cardF&&navigator.canShare?.({files:[cardF]}))await navigator.share({files:[cardF],text:text+' '+LINK});
+    else await navigator.share({title:'Canvas Wrapped',text,url:LINK});
+  }catch(e){if(e.name!=='AbortError')say.textContent='Sharing didn’t open. Save the picture and send it with the link instead.'}
+}
+async function copyLink(){
+  const say=$('sharemsg');
+  try{await navigator.clipboard.writeText(LINK);say.textContent='Link copied. Paste it with your picture.'}
+  catch(e){say.textContent='Copy this: '+LINK.replace(/^https:\/\//,'')}
+}
 function build(){
   o=stats(data,$('period').value);const S=slides(o),v=c=>c[0]==='-'?`var(${c})`:c;
   rail.innerHTML=S.map(([b,f,h])=>`<section class="s" style="--b:${v(b)};--f:${v(f)}"><div>${h}</div></section>`).join('');
   $('segs').innerHTML=S.map((_,i)=>`<button aria-label="Slide ${i+1} of ${S.length}"></button>`).join('');
   goTo(0,false);
-  if($('card')){draw();$('grade').onchange=draw;$('again').onclick=()=>goTo(0);$('save').onclick=()=>cardC?.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canvas-wrapped.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)})}
+  if($('card')){
+    draw();['ckname','ckcourses','grade'].forEach(id=>{if($(id))$(id).onchange=draw});$('again').onclick=()=>goTo(0);
+    $('save').onclick=()=>cardC?cardC.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canvas-wrapped.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}):($('sharemsg').textContent='The picture is still being made. Try again in a moment.');
+    // a phone's share sheet takes the picture itself; where there is none, the picture is saved and the link copied
+    if(navigator.share){$('share').hidden=false;$('save').className='alt';$('save').removeAttribute('style');$('save').textContent='Save';$('again').hidden=true;$('share').onclick=share}
+    $('link').onclick=copyLink;
+  }
 }
-function play(d){data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
-function shut(){$('story').hidden=true;$('home').inert=false;store('cw-data',null)}
+let from=null;/* what opened the story, so closing it goes back there */
+function play(d){if($('story').hidden)from=document.activeElement;data=d;$('period').innerHTML=periods(d).map(p=>`<option>${esc(p)}</option>`).join('');$('home').inert=true;$('story').hidden=false;build();rail.focus({preventScroll:true})}
+function shut(){$('story').hidden=true;$('home').inert=false;store('cw-data',null);
+  (from&&from!==document.body&&from.isConnected?from:$('demo')).focus({preventScroll:true})}
 let tick;rail.addEventListener('scroll',()=>{clearTimeout(tick);tick=setTimeout(()=>{const i=Math.round(rail.scrollLeft/rail.clientWidth);if(i!==cur)mark(i)},90)});
 const fit=new ResizeObserver(()=>{if(!$('story').hidden&&rail.children.length)rail.scrollTo({left:cur*rail.clientWidth,behavior:'instant'})});fit.observe(rail);
 rail.addEventListener('click',e=>{if(e.target.closest('button,a,input,label,img')||String(getSelection()))return;goTo(cur+(e.clientX<innerWidth*.3?-1:1))});
@@ -413,13 +598,22 @@ addEventListener('keydown',e=>{if($('story').hidden||e.target.tagName==='SELECT'
 const src='('+String(collector).replace('__PAGE__',location.origin+location.pathname)+')()',href='javascript:'+encodeURIComponent(src);
 $('mark').href=href;$('code').textContent=src;
 $('mark').onclick=e=>{e.preventDefault();$('markmsg').textContent='Drag it up to your bookmarks bar, then click it in Canvas.'};
+// Only ever the page's own address: a story's data can be in the part after #, and must not be sent on.
+$('sendlink').onclick=async()=>{
+ const url=location.origin+location.pathname,say=$('sendmsg');
+ if(navigator.share)try{await navigator.share({title:'Canvas Wrapped',url});return}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);say.textContent='Link copied. Paste it in a message or email to yourself, then open it on your computer.'}
+ catch(e){say.textContent='On your computer, open '+url.replace(/^https?:\/\//,'')}
+};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(href);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copying was blocked'}};
 $('go').onclick=e=>{e.preventDefault();$('connect').scrollIntoView({behavior:still?'auto':'smooth'})};
 const school=()=>{let v=$('school').value.trim().replace(/^https?:\/\//i,'').split(/[/?#\s]/)[0];if(v&&!v.includes('.'))v+='.instructure.com';const ok=/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(v);$('open').hidden=!ok;if(ok)$('open').href='https://'+v;store('cw-school',$('school').value,'localStorage')};
 $('school').value=store('cw-school',undefined,'localStorage')||'';school();$('school').oninput=school;
 const take=text=>{$('err').textContent='';try{const d=load(text);store('cw-data',text);$('paste').value='';play(d)}catch(e){$('err').textContent=e.message;$('connect').scrollIntoView()}};
 addEventListener('paste',e=>{if(e.target.id==='school'||!$('story').hidden)return;const t=e.clipboardData.getData('text');if(t.trim()){e.preventDefault();take(t)}});
-$('paste').oninput=()=>{const t=$('paste').value.trim();if(t.endsWith('}'))take(t)};
+let pause;/* typed or dropped text: wait for a pause, then say what is wrong with it */
+$('paste').oninput=()=>{clearTimeout(pause);const t=$('paste').value.trim();if(t.endsWith('}'))return take(t);$('err').textContent='';
+  if(t)pause=setTimeout(()=>{try{load(t)}catch(e){$('err').textContent=e.message}},800)};
 $('pick').onclick=()=>$('file').click();
 const read=async f=>f&&take(await f.text());
 $('file').onchange=e=>{read(e.target.files[0]);e.target.value=''};
@@ -454,5 +648,6 @@ else if(kept)try{play(load(kept))}catch(e){store('cw-data',null)}
 addEventListener('hashchange',()=>{if(/^#canvas=/.test(location.hash)){const h=location.hash.slice(8);history.replaceState(null,'',location.pathname+location.search);arrive(h)}});
 }
 </script>
+<script src="/offline.js" data-note="Offline · reading your Canvas needs internet" defer></script> <!-- opens with no internet once it has been visited (see _docs/site/offline.md) -->
 <script src="/analytics/tracker.js" data-site="canvas-wrapped" defer></script>
 </body></html>

@@ -38,3 +38,564 @@ cherries jubilee
 cherry phosphate
 meggyleves
 cherry mash
+
+[add]
+Manhattan cocktail
+Old fashioned
+Whiskey sour
+Tom Collins
+Singapore Sling
+Aviation cocktail
+Blood and Sand
+Mary Pickford cocktail
+Hemingway daiquiri
+Last Word cocktail
+Rob Roy
+Cherry bounce
+Cherry brandy
+Cherry Heering|Heering
+Cherry liqueur
+Maraschino liqueur|Luxardo Maraschino
+Luxardo cherries
+Kirschwasser
+Cherry wine
+Cherry mead
+Cherry cider
+Cherry beer
+Kriek|Kriek lambic
+Lindemans Kriek
+Cherry sour beer
+Cherry stout
+Cherry wheat beer
+Sam Adams Cherry Wheat
+Cherry hard seltzer
+White Claw Black Cherry
+Cherry vodka
+Smirnoff Cherry
+Cherry whiskey
+Jim Beam Red Stag
+Red Stag
+Cherry bourbon
+Cherry rum
+Cherry schnapps
+Cherry moonshine
+Ole Smoky Cherries|Moonshine cherries
+Cherry tequila
+Cherry margarita
+Cherry martini
+Cherry mojito
+Cherry daiquiri
+Cherry sangria
+Cherry bombs
+Vodka cherries
+Drunken cherries
+Brandied cherries
+Bourbon cherries
+Cocktail cherries
+Roy Rogers drink|Roy Rogers
+Dirty Shirley
+Cherry Coke Zero
+Diet Cherry Coke
+Pepsi Wild Cherry|Wild Cherry Pepsi
+Diet Wild Cherry Pepsi
+Dr Pepper Cherry Vanilla
+Diet Cherry Dr Pepper
+Cherry Sprite Zero|Sprite Cherry
+Faygo Black Cherry
+Faygo cherry
+Black cherry seltzer
+Black cherry LaCroix
+LaCroix Cerise Limon
+Bubly cherry
+Bubly cherry soda
+Polar black cherry seltzer
+Spindrift cherry
+Olipop cherry vanilla
+Poppi cherry limeade
+Poppi cherry cola
+Cheerwine soda
+Cherry Cheerwine
+Cherry Mountain Dew|Mountain Dew Cherry
+Mountain Dew Code Red|Code Red
+Jones Soda black cherry
+Stewart's black cherry
+Boylan black cherry
+Cherry ginger ale
+Cherry tonic
+Cherry Dr Pepper Zero
+Bang Black Cherry Vanilla
+Ghost cherry limeade
+Prime cherry freeze
+Cherry Propel
+Gatorade Glacier Cherry
+Powerade Black Cherry Lime
+BodyArmor Cherry Lime
+Lime rickey
+Sonic cherry limeade
+Cherry Coke ice cream float
+Cherry Icee
+Icee cherry
+Slurpee cherry
+Cherry Slurpee
+Cherry snow cone
+Cherry shaved ice
+Cherry Italian ice
+Rita's cherry ice
+Cherry water ice
+Cherry Push Pop
+Cherry Bomb Pop|Bomb Pop
+Firecracker popsicle
+Rocket pop
+Cherry Fla-Vor-Ice
+Fla-Vor-Ice
+Otter Pops
+Cherry Freezie
+Cherry ice pop
+Cherry Jell-O shots
+Cherry Kool-Aid Jammers
+Cherry Hawaiian Punch
+Tart cherry juice
+Montmorency cherry juice
+Cherrish juice
+Cherry Juicy Juice
+Ocean Spray cranberry cherry|Cran-Cherry
+Cherry pomegranate juice
+Cherry apple juice
+Cherry nectar
+Cherry kompot|Kompot
+Cherry kissel|Kissel
+Sour cherry sharbat|Albaloo sharbat
+Vişne suyu|Visne suyu
+Sharbat-e albaloo
+Wishniak
+Vishniak
+Vishnyovka|Vishnevka
+Nalewka wiśniowa|Wisniowka
+Cherry ratafia
+Guignolet
+Cherry kvass
+Cherry kefir
+Cherry yogurt
+Black cherry yogurt
+Cherry Greek yogurt
+Cherry Yoplait
+Cherry Chobani
+Cherry green tea
+Wild cherry tea
+Cherry rooibos
+Cherry hibiscus tea
+Sakura tea
+Cherry blossom latte
+Sakura latte
+Starbucks cherry blossom frappuccino|Cherry blossom frappuccino
+Chocolate cherry mocha
+Cherry cola latte
+Cherry coffee
+Coffee cherry
+Cascara|Cascara tea
+Cascara latte
+Cherry vanilla coffee
+Cherry chai
+Cherry hot chocolate
+Black forest hot chocolate
+Black forest latte
+Black forest milkshake
+Black forest coffee
+Cherry smoothie bowl
+Cherry protein shake
+Cherry chia pudding
+Cherry overnight oats
+Cherry oatmeal
+Cherry granola
+Cherry muesli
+Cherry cereal bar
+Cherry Nutri-Grain bar
+Cherry Larabar|Larabar Cherry Pie
+Cherry Kind bar
+Wild Cherry Pop-Tarts
+Frosted Cherry Pop-Tarts
+Cherry Toaster Strudel
+Cherry pancakes
+Cherry waffles
+Cherry French toast
+Cherry crepe cake
+Cherry Dutch baby
+Cherry clafoutis
+Cherry kuchen
+Kirschkuchen
+Kirschstreuselkuchen
+Kirschenplotzer
+Kirschmichel
+Kirschknödel
+Kirschenstrudel
+Zuger Kirschtorte
+Rote Grütze
+Cherry rote grütze
+Cherry soup
+Chilled cherry soup
+Meggyes rétes|Meggyes retes
+Meggyes pite
+Hungarian sour cherry cake
+Hungarian cherry soup
+Pierogi z wiśniami|Cherry pierogi
+Cherry knedliky
+Czech cherry dumplings
+Cherry bublanina|Bublanina
+Vareniki z vishneyu
+Ukrainian cherry dumplings
+Cherry pampushky
+Cherry syrniki
+Cherry babka
+Cherry challah
+Cherry rugelach
+Cherry hamantaschen
+Cherry kugel
+Cherry noodle kugel
+Cherry cheese blintzes
+Cherry knish
+Cherry streusel
+Cherry coffee cake bars
+Cherry pie bars
+Cherry crumble bars
+Cherry cheesecake bars
+Cherry oat bars
+Cherry squares
+Cherry slice
+Cherry coconut slice
+Cherry coconut cake
+Cherry coconut bars
+Cherry nut bread
+Cherry walnut bread
+Cherry almond bread
+Cherry banana bread
+Cherry zucchini bread
+Cherry sourdough
+Cherry focaccia
+Cherry pecan bread
+Cherry quick bread
+Cherry soda bread
+Cherry hot cross buns
+Cherry Chelsea buns
+Cherry Bath buns
+Cherry fairy cakes
+Cherry rock cakes
+Cherry Madeira cake
+Cherry genoa cake
+Glacé cherry cake
+Cherry and almond cake
+Cherry and coconut cake
+Cherry Battenberg
+Cherry Viennese whirls
+Cherry Viennese
+Bakewell pudding
+Bakewell slice
+Cherry Bakewell slices
+Mr Kipling Cherry Bakewells
+Cherry Bakewell flapjack
+Cherry flapjack
+Cherry shortcake
+Cherry shortbread cookies
+Cherry thumbprint cookies
+Cherry winks
+Cherry pinwheel cookies
+Cherry chocolate chip muffins
+Cherry crumble muffins
+Cherry oat cookies
+Cherry oatmeal cookies
+Cherry coconut macaroons
+Cherry macaroons
+Cherry linzer cookies
+Cherry linzer torte
+Cherry kolaczki|Kolaczki
+Cherry kifli
+Cherry rugelach cookies
+Cherry Christmas cookies
+Fruitcake
+Fruit cake with glace cherries
+Cherry panettone
+Cherry stollen
+Florentines
+Cherry florentines
+Cherry nougat
+Torrone with cherries
+Cherry bonbons
+Mon Chéri|Mon Cheri
+Cherry liqueur chocolates
+Cherry brandy chocolates
+Cherry cordials
+Cella's chocolate covered cherries|Cella's
+Brach's chocolate covered cherries
+Queen Anne chocolate covered cherries
+Cherry chocolate bar
+Lindt cherry chocolate
+Lindt Lindor cherry
+Ritter Sport cherry
+Cherry Ripe bar
+Cherry Ripe ice cream
+Twin Bing
+Cherry Blossom candy
+Cherry Blossom chocolate bar
+Cherry sours candy
+Cherry Sour Patch Kids
+Cherry Mike and Ike
+Cherry Hot Tamales
+Cherry gummy bears
+Cherry gummies
+Cherry gummy worms
+Cherry licorice
+Cherry Red Vines
+Twizzlers Pull n Peel
+Twizzlers cherry nibs|Cherry Nibs
+Cherry Lips
+Barratt Cherry Lips
+Cherry drops
+Cherry lozenges
+Cherry Halls Mentho-Lyptus
+Wild cherry cough drops
+Ricola cherry honey
+Cherry Fisherman's Friend
+Cherry Tums
+Cherry Pez
+Cherry Smarties
+Cherry Tootsie Pop
+Cherry Tootsie Roll
+Cherry Dum Dums
+Cherry Blow Pop
+Cherry Charms Blow Pop
+Cherry Chupa Chups
+Cherry Jolly Rancher lollipop
+Cherry Life Savers Gummies
+Cherry Spree
+Cherry SweeTarts
+Cherry Runts
+Cherry Laffy Taffy rope
+Cherry Tic Tac
+Cherry Mentos
+Cherry Bubble Yum
+Cherry Bubblicious
+Cherry Hubba Bubba
+Cherry gum
+Cherry Fruit by the Foot
+Cherry Fruit Roll-Ups
+Cherry Gushers
+Cherry Welch's fruit snacks
+Haribo Kirschen
+Haribo Starmix
+Haribo Tangfastics
+Cherry cola bottles
+Fizzy cherry cola bottles
+Cherry drops sweets
+Cherry M&M's
+Hostess cherry pie
+Little Debbie Cherry Cordial Cakes
+McDonald's cherry pie
+McDonald's baked cherry pie
+Cherry Turnovers Pepperidge Farm
+Cherry empanadas
+Cherry kolacky
+Cherry cream cheese danish
+Cherry strudel bites
+Cherry phyllo
+Cherry baklava
+Sour cherry baklava
+Sour cherry tart
+Visne tatlisi|Vişne tatlısı
+Sour cherry pilaf|Albaloo polo
+Sour cherry kebab
+Cherry lamb
+Cherry duck
+Duck with cherries
+Duck à la Montmorency|Duck Montmorency
+Venison with cherries
+Pork with cherry sauce
+Pork tenderloin with cherries
+Cherry chicken
+Cherry glazed chicken
+Cherry glazed ham
+Cherry glazed pork
+Cherry salsa
+Cherry chutney
+Cherry relish
+Cherry mostarda
+Cherry ketchup
+Cherry mustard
+Cherry hot sauce
+Cherry stuffing
+Cherry rice salad
+Cherry quinoa salad
+Cherry spinach salad
+Cherry caprese
+Cherry burrata salad
+Cherry goat cheese salad
+Cherry feta salad
+Cherry walnut salad
+Cherry coleslaw
+Cherry Waldorf salad
+Cherry fruit salad
+Cherry ambrosia
+Cherry pretzel salad
+Cherry fluff salad
+Cherry cheesecake salad
+Cherry Coke salad
+Watergate salad
+Cherry Jell-O mold
+Fruit cocktail cup
+Del Monte cherry mixed fruit
+Del Monte fruit cocktail
+Cherry mixed fruit
+Fruit salad with cherries
+Cherry compote
+Cherry coulis
+Cherry topping
+Cherry ice cream topping
+Cherry pie topping
+Cherry filling
+Cherry curd
+Cherry marmalade
+Cherry conserve
+Bonne Maman cherry jam
+Smucker's cherry preserves
+Black cherry preserves
+Black cherry jam
+Morello cherry jam
+Cherry spread
+Cherry fruit spread
+Cherry honey
+Cherry nut butter
+Cherry cream cheese spread
+Cherry butter spread
+Cherry chocolate spread
+Cherry paste
+Cherry leather
+Cherry fruit leather
+Freeze dried cherries
+Frozen cherries
+Canned cherries
+Tinned cherries
+Cherry halves
+Candied cherries
+Green glace cherries
+Red glace cherries
+Maraschino cherries jar
+Lambert cherries
+Chelan cherries
+Lapins cherries
+Skeena cherries
+Sweetheart cherries
+Stella cherries
+Tulare cherries
+Royal Ann cherries|Royal Ann
+Napoleon cherries
+Black Tartarian cherries
+Van cherries
+Brooks cherries
+Coral Champagne cherries
+Montmorency cherries
+Balaton cherries
+Early Richmond cherries
+North Star cherries
+Black cherries
+Wild cherries
+Chokecherries|Chokecherry
+Chokecherry jelly
+Chokecherry syrup
+Chokecherry wine
+Pin cherries
+Sand cherries
+Nanking cherries
+Cherries in syrup
+Cherries in brandy
+Cherries in kirsch
+Chocolate dipped cherries
+Chocolate dipped maraschino cherries
+Cherry cola gummies
+Cherry candy canes
+Cherry candy
+Cherry hard candy
+Cherry rock candy
+Cherry cotton candy
+Outshine cherry bars
+Cherry fruit bars
+Cherry sorbetto
+Cherry granita
+Cherry slushy
+Cherry frozen lemonade
+Cherry lemonade slush
+Cherry Coke slushie
+Ben and Jerry's Cherry Garcia
+Cherry Garcia frozen yogurt
+Häagen-Dazs Cherry Vanilla
+Baskin Robbins Cherries Jubilee
+Baskin Robbins Cherry
+Breyers Cherry Vanilla
+Cherry chocolate chip ice cream
+Black cherry ice cream
+Black cherry chocolate chip ice cream
+Cherry amaretto ice cream
+Cherry nut ice cream
+Tutti frutti
+Cherry ripple ice cream
+Cherry ripple
+Knickerbocker glory
+Hot fudge sundae
+Sundae with a cherry on top
+Cherry soda float
+Cherry cream Italian soda
+Cherry vanilla Italian soda
+Cherry Torani syrup|Torani cherry
+Cherry snow cone syrup
+Cherry bitters
+Cherry vinegar
+GT's Cherry Chia kombucha
+Cherry shrub
+Cherry switchel
+Cherry agua fresca
+Cherry horchata
+Cherry atole
+Cherry mocktail
+Cherry spritzer
+Cherry champagne cocktail
+Cherry mimosa
+Cherry bellini
+Cherry spritz
+Cherry Aperol spritz
+Cherry negroni
+Cherry Moscow mule
+Cherry gin fizz
+Cherry gin and tonic
+Cherry gin
+Cherry liqueur shot
+Cherry Pucker
+Sourz cherry
+Mike's Hard Black Cherry
+Cherry wine cooler
+Cherry Marnier|Cherry Marnier liqueur
+Cherry Kijafa|Kijafa
+Danish cherry wine
+Polish cherry vodka
+Cherry vishnyak
+Cherry eau de vie
+Cherry grappa
+Cherry amaro
+Amaretto sour
+Cherry Crown Royal|Crown Royal Black Cherry
+Cherry Svedka
+Cherry Absolut|Absolut Cherrys
+Cherry Three Olives
+Cherry UV Vodka
+Cherry bourbon smash
+Cherry whiskey smash
+Cherry bounce cocktail
+Cherry julep
+Cherry hot toddy
+Cherry mulled wine
+Cherry gluhwein
+Cherry punch
+Cherry rum punch
+Cherry sherbet punch
+Cherry Hawaiian punch drink
+
+Cherry Now and Later
+Cherry salt water taffy
+Cherry Jujubes
+Cherry Dots

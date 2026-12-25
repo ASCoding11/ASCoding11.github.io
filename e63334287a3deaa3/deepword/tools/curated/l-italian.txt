@@ -211,7 +211,7 @@ Spaghetti all'assassina|spaghetti allassassina
 Spaghetti alla Sorrentina
 Spaghetti alla Bottarga
 Linguine al pesto
-Linguine alle vongole
+Linguine alle vongole|linguine vongole
 Linguine allo scoglio
 Linguine with clam sauce
 Trofie al pesto

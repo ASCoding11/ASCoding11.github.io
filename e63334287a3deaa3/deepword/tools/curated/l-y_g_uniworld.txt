@@ -45,3 +45,45 @@ Al-Azhar University
 KU Leuven
 Coimbra
 Waseda
+
+[add]
+University of Adelaide|Adelaide University|Adelaide
+University of Bologna|Bologna
+Monash University|Monash
+University of Queensland|Queensland
+University of Auckland|Auckland
+University of Otago|Otago
+Trinity College Dublin|Trinity
+University of Galway|Galway
+Maynooth University|Maynooth
+University of Limerick|Limerick
+University of Amsterdam|Amsterdam
+Utrecht University|Utrecht
+University of Copenhagen|Copenhagen
+University of Oslo|Oslo
+Lund University|Lund
+University of Helsinki|Helsinki
+University of Vienna|Vienna
+Charles University|Prague
+University of Warsaw|Warsaw
+Jagiellonian University|Jagiellonian
+University of Salamanca|Salamanca
+University of Barcelona|Barcelona
+University of Madrid|Madrid
+University of Lisbon|Lisbon
+University of Padua|Padua
+Sapienza University of Rome|Rome
+University of Milan|Milan
+Humboldt-Universität zu Berlin|Berlin|Humboldt
+LMU Munich|Munich
+University of Geneva|Geneva
+University of Tokyo|Tokyo
+Kyoto University|Kyoto
+Peking University|Peking|Beijing
+University of Hong Kong|Hong Kong
+University of Delhi|Delhi
+University of Mumbai|Mumbai
+University of Cape Town|Cape Town
+University of the Witwatersrand|Witwatersrand
+Cairo University|Cairo
+Lomonosov Moscow State University|Moscow State

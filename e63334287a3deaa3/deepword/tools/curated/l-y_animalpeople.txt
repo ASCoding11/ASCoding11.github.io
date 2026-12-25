@@ -43,3 +43,653 @@ James Herriot
 Jacques Cousteau
 Sylvia Earle
 Joan Embery
+
+[add]
+Jim Henson
+Walt Disney
+Florence Nightingale
+Alexander the Great
+Wild Bill Hickok
+Roy Rogers
+Dale Evans
+Gene Autry
+Clint Eastwood
+Elizabeth Taylor
+Audrey Hepburn
+Ernest Hemingway
+Mark Twain
+Andy Warhol
+Pablo Picasso
+Salvador Dali
+Frida Kahlo
+Lord Byron
+Charles Dickens
+Edgar Allan Poe
+T S Eliot
+Gertrude Stein
+Isaac Newton
+Nikola Tesla
+Albert Schweitzer
+Abraham Lincoln
+George Washington
+Franklin D Roosevelt
+Calvin Coolidge
+Queen Elizabeth II
+Queen Victoria
+Richard Nixon
+Barack Obama
+Bill Clinton
+Lyndon B Johnson
+George W Bush
+Joe Biden
+John F Kennedy
+Winston Churchill
+Ellen DeGeneres
+Portia de Rossi
+Paul McCartney
+Linda McCartney
+Stella McCartney
+Joaquin Phoenix
+Pamela Anderson
+Kim Basinger
+Rooney Mara
+Ricky Gervais
+Miley Cyrus
+Taylor Swift
+Ariana Grande
+Selena Gomez
+Paris Hilton
+Martha Stewart
+Oprah Winfrey
+Jennifer Aniston
+Lady Gaga
+Snoop Dogg
+Kevin Costner
+Patrick Swayze
+Viggo Mortensen
+Robert Redford
+William Shatner
+Bo Derek
+Dolly Parton
+Willie Nelson
+Mike Tyson
+Michael Jackson
+Josephine Baker
+Melanie Griffith
+Diane Keaton
+Ian Somerhalder
+Nikki Reed
+Alicia Silverstone
+Kristen Bell
+Natalie Portman
+Woody Harrelson
+Moby
+Morrissey
+Jane Fonda
+Drew Barrymore
+Kevin Bacon
+Anderson Cooper
+Hilary Swank
+Amanda Seyfried
+Jon Stewart
+Tracey Stewart
+Rob Zombie
+Jackie Chan
+Leonardo DiCaprio
+Harrison Ford
+Prince Harry
+Rainer Maria Rilke
+Dr Seuss
+Roald Dahl
+Kate DiCamillo
+Walter Farley
+Eric Knight
+Fred Gipson
+Wilson Rawls
+Felix Salten
+Richard Adams
+Michael Morpurgo
+Sheila Burnford
+Lawrence Durrell
+Lee Durrell
+Peter Scott
+Gilbert White
+Henry David Thoreau
+John Muir
+Ansel Adams
+Gifford Pinchot
+Bob Irwin
+Grant Irwin
+Les Stroud
+Bear Grylls
+Jeremy Wade
+Josh Gates
+Pat Spain
+Zoltan Takacs
+Jonathan Bird
+Philippe Cousteau
+Jean-Michel Cousteau
+Celine Cousteau
+Fabien Cousteau
+Robert Ballard
+Hans Hass
+Lotte Hass
+Ocean Ramsey
+Andre Hartman
+Andy Casagrande
+Mike Coots
+Bethany Hamilton
+Hannah Fraser
+Mireya Mayor
+Laurie Santos
+Lucy Cooke
+Patrick Aryee
+Liz Bonnin
+Ben Fogle
+Kate Humble
+Michaela Strachan
+Gordon Buchanan
+Simon King
+Iolo Williams
+Terry Nutkins
+Johnny Morris
+Tony Soper
+Bill Travers
+Virginia McKenna
+Will Travers
+Damian Aspinall
+John Aspinall
+Dean Schneider
+Mark Dumas
+Doug Seus
+Valentin Gruener
+Steve Ludwin
+Bill Haast
+Ross Allen
+Raymond Ditmars
+Grace Olive Wiley
+Carl Kauffeld
+Romulus Whitaker
+Gerry Martin
+Rom Whitaker
+Jonathan Kingdon
+Richard Leakey
+Louis Leakey
+Mary Leakey
+Ian Redmond
+Amy Vedder
+Bill Weber
+Shirley McGreal
+Ofir Drori
+Toshisada Nishida
+Anne Pusey
+Richard Wrangham
+Christophe Boesch
+Shirley Strum
+Robert Sapolsky
+Jeanne Altmann
+Stuart Altmann
+Sarah Blaffer Hrdy
+Jane Lubchenco
+Barbara Block
+Gregory Bateson
+John C Lilly
+Louis Herman
+Denise Herzing
+Kenneth Norris
+Hal Whitehead
+Ken Balcomb
+Alexandra Morton
+Paul Spong
+Jim Nollman
+Iain Kerr
+Katy Payne
+Christopher Clark
+Bernd Heinrich
+Donald Griffin
+Lazzaro Spallanzani
+Thomas Henry Huxley
+Julian Huxley
+Ernst Mayr
+Stephen Jay Gould
+Richard Dawkins
+Jared Diamond
+Edward Wilson
+Bert Holldobler
+Charles Henry Turner
+Ernest Everett Just
+Margaret Murie
+Olaus Murie
+Adolph Murie
+Sigurd Olson
+Mardy Murie
+Wangari Maathai
+Saba Douglas-Hamilton
+Paula Kahumbu
+Jim Justus Nyamu
+Amy Dickman
+Dereck Joubert
+Beverly Joubert
+Hugo van Lawick
+Lawrence Anthony
+Gareth Patterson
+Tony Fitzjohn
+Hugh Fearnley-Whittingstall
+Julie Scardina
+Ron Magill
+Dr Evan Antin
+Dr Ernie Ward
+Marty Becker
+Dr Blue
+Dr Buddy
+Dr Kwane Stewart
+Chris Brown the vet|Dr Chris Brown
+Noel Fitzpatrick|The Supervet
+Steve Leonard
+Trude Mostue
+Alfred Wainwright
+Rudd Weatherwax
+Frank Inn
+Bill Koehler
+Carl Spitz
+Lee Duncan
+Frank Weatherwax
+Zak George
+Graeme Hall
+Tamar Geller
+Patricia McConnell
+Bob Bailey
+Marian Breland Bailey
+Keller Breland
+B F Skinner
+Edward Thorndike
+Wilhelm von Osten
+Clyde Beatty
+P T Barnum
+John Ringling
+Mabel Stark
+Isaac Van Amburgh
+Frank Buck
+Martin Johnson
+Osa Johnson
+Carl Akeley
+Delia Akeley
+Mary Jobe Akeley
+Roy Chapman Andrews
+Jim Corbett
+Kenneth Anderson
+Billy Arjan Singh
+Valmik Thapar
+Fateh Singh Rathore
+Ullas Karanth
+Salim Ali
+Maneka Gandhi
+Bittu Sahgal
+Belinda Wright
+Monty Don
+Anne Innis Dagg
+Robert Bateman
+Terry Pratchett
+Chris Pratt
+Kevin Hart
+Ryan Reynolds
+Tom Hardy
+Hugh Jackman
+Keanu Reeves
+Ozzy Osbourne
+Sharon Osbourne
+Mariah Carey
+Lisa Vanderpump
+Owen Wilson
+Jimmy Fallon
+Conan O'Brien
+David Letterman
+Johnny Carson
+Steve Martin
+Jimmy Stewart
+James Stewart
+Elvis Presley
+Priscilla Presley
+Grizzly Adams
+Timothy Treadwell
+Charlie Russell
+Maureen Enns
+Lynn Rogers
+Ben Kilham
+Doug Peacock
+Frank Craighead
+John Craighead
+Shaun Ellis
+Gordon Haber
+Jim Dutcher
+Jamie Dutcher
+Rick McIntyre
+Barry Lopez
+Grey Owl
+Charles Russell
+Frederic Remington
+George Stubbs
+Rosa Bonheur
+Edwin Landseer
+Albrecht Durer
+John Gould
+Edward Lear
+Audubon
+Louis Agassiz Fuertes
+Charley Harper
+David Shepherd
+Wyland
+Guy Harvey
+Sergio Aragones
+Gary Larson
+Charles Schulz
+Jim Davis
+Bill Watterson
+Walt Kelly
+Hank Ketcham
+Fred Rogers|Mister Rogers
+Bob Ross
+Lizzie Daly
+Hamza Yassin
+Ellie Harrison
+Martin Hughes-Games
+Chris Morgan
+Mark Carwardine
+Douglas Adams
+Stephen Fry
+Bill Bailey
+Jeff Musial
+Brian Barczyk
+Clint Laidlaw
+Jack Black
+Peter Dinklage
+Joanna Lumley
+Brian May
+Ricky Martin
+Jason Momoa
+Sam Simon
+Jorja Fox
+Bryan Adams
+Pink
+Eva Mendes
+Tom Hiddleston
+Chris Hemsworth
+Jake Gyllenhaal
+Neil Patrick Harris
+Bob Dylan
+Kris Kristofferson
+Cary Grant
+Steve McQueen
+Robert Mitchum
+John Wayne
+Ronald Reagan
+Nancy Reagan
+George H W Bush
+Barbara Bush
+Herbert Hoover
+Warren Harding
+Thomas Jefferson
+Andrew Jackson
+Ulysses S Grant
+Robert E Lee
+Napoleon
+Genghis Khan
+Caligula
+Cleopatra
+Catherine the Great
+Marie Antoinette
+Frederick the Great
+Peter the Great
+Joan of Arc
+Saint Roch
+Saint Anthony
+Saint Jerome
+Saint Columba
+Saint Cuthbert
+Saint Kevin
+Saint Martin de Porres
+Saint Bernard
+Buddha
+Mahavira
+Guru Nanak
+Prophet Muhammad
+Ashoka
+Akbar
+Kublai Khan
+Marco Polo
+Hannibal
+Alexander von Humboldt
+Henry Walter Bates
+Mary Kingsley
+Isabella Bird
+Margaret Mee
+Marianne North
+Maria Sibylla Merian
+Anna Botsford Comstock
+Florence Merriam Bailey
+Harriet Hemenway
+Minna Hall
+Mabel Osgood Wright
+Frank Chapman
+Kenn Kaufman
+David Sibley
+Phoebe Snetsinger
+Pete Dunne
+Sophie Webb
+Jason Ward
+Corina Newsome
+Christian Cooper
+Drew Lanham
+Robert McCloskey
+Kenneth Grahame
+Jill Barklem
+Brian Jacques
+Erin Hunter
+Jim Kjelgaard
+Albert Payson Terhune
+Marjorie Kinnan Rawlings
+Walter D Edmonds
+Mary O'Hara
+Enid Bagnold
+Phyllis Reynolds Naylor
+Katherine Applegate
+Sy Montgomery
+Alexandra Horowitz
+Marc Bekoff
+Jeffrey Masson
+Carl Safina
+Vicki Hearne
+Elizabeth Marshall Thomas
+Hiccup|Hiccup Horrendous Haddock
+Astrid Hofferson
+Fishlegs
+Kristoff
+Princess Aurora
+Belle
+Ariel
+Pocahontas
+Rapunzel
+Moana
+Sofia the First
+Doc McStuffins
+Emily Elizabeth
+Charlie Brown
+Jon Arbuckle
+Dorothy Gale
+Wallace and Gromit|Wallace
+Christopher Robin
+Mary Lennox
+Dickon Sowerby
+Jody Baxter
+Travis Coates
+Billy Colman
+Marty Preston
+Alec Ramsay
+Velvet Brown
+Albert Narracott
+Ken McLaughlin
+Timmy Martin
+Luna Lovegood
+Bilbo Baggins
+Beorn
+Arya Stark
+Jon Snow
+Daenerys Targaryen
+Eragon
+Katniss Everdeen
+Primrose Everdeen
+John Hammond
+Ellie Sattler
+Claire Dearing
+Maisie Lockwood
+Professor Oak
+Brock
+Misty
+Nurse Joy
+Professor Elm
+Professor Birch
+Twilight Sparkle
+Applejack
+Steve from Minecraft
+Link
+Malon
+Isabelle
+Kiki
+Mei Kusakabe
+Satsuki Kusakabe
+Sosuke
+San
+Ashitaka
+Chihiro
+Lilo
+Roger Radcliffe
+Anita Radcliffe
+Carl Fredricksen
+Russell
+Charles Muntz
+Farmer Hoggett
+Mr. McGregor
+Bea
+Mary Poppins
+Bert
+Prince Eric
+Nigel Thornberry
+Marianne Thornberry
+Dora the Explorer|Dora
+Aviva Corcovado
+Koki
+Ranger Rick
+Captain Planet
+Sirius Black
+Remus Lupin
+Minerva McGonagall
+Tina Goldstein
+Queenie Goldstein
+Jacob Kowalski
+Theseus Scamander
+Bunty
+Elsa
+Anna
+Geppetto
+Merlin
+Robin Hood
+Gentle Ben
+Sandy Ricks
+Porter Ricks
+Black Beauty's Joe Green
+Red Pollard
+Tom Smith
+Charles Howard
+Penny Chenery
+Lucien Laurin
+Ron Turcotte
+Steve Cauthen
+Willie Shoemaker|Bill Shoemaker
+Frankie Dettori
+Lester Piggott
+Bob Baffert
+D. Wayne Lukas
+Todd Pletcher
+Aidan O'Brien
+Ryan Moore
+Mike Smith
+Calvin Borel
+Victor Espinoza
+Johnny Velazquez
+Julie Krone
+Rachael Blackmore
+A. P. McCoy|AP McCoy
+Ruby Walsh
+Bob Champion
+Charlotte Dujardin
+Carl Hester
+Isabell Werth
+Reiner Klimke
+Ian Millar
+Beezie Madden
+McLain Ward
+Mark Todd
+Andrew Hoy
+Zara Tindall
+Princess Anne
+Lucinda Green
+Pippa Funnell
+Laura Collett
+Ben Maher
+Nick Skelton
+Scott Brash
+Eric Lamaze
+Rodrigo Pessoa
+Steve Guerdat
+Ludger Beerbaum
+Jessica Springsteen
+Jennifer Gates
+Eve Jobs
+Mary King
+Ingrid Klimke
+Michael Jung
+Tamie Smith
+Boyd Martin
+Phillip Dutton
+Buck Davidson
+Tom Dorrance
+Ray Hunt
+Pat Parelli
+Linda Parelli
+Clinton Anderson
+Chris Cox
+Stacy Westfall
+Dan James
+Warwick Schiller
+Guy McLean
+Jonathan Field
+Jesse Westfall
+Martin Buser
+Jeff King
+DeeDee Jonrowe
+Mitch Seavey
+Aliy Zirkle
+Joar Leifseth Ulsom
+Pete Kaiser
+Brent Sass
+Ryan Redington
+Norman Vaughan
+Roald Amundsen
+Robert Falcon Scott
+Douglas Mawson
+Ernest Shackleton
+Matthew Henson
+Robert Peary
+Hidesaburo Ueno
+Jackie Kennedy
+Alice Roosevelt
+Martin Van Buren
+John Quincy Adams
+Benjamin Harrison
+Woodrow Wilson
+William Howard Taft
+Ulysses Grant
+Emperor Hirohito
+King Charles II
+Mary Queen of Scots
+Lewis Hamilton

@@ -55,3 +55,22 @@ Visit an open house
 Geocaching
 Taste free samples
 Test drive a car
+
+[drop]
+yu gi oh
+
+[add]
+Visit an art gallery|art gallery
+Paddle in the sea|paddling|paddle
+Follow a nature trail|nature trail
+Rock pooling|rockpooling
+Go to a fete|church fete|village fete
+Pond dipping
+Go swimming|swimming in the sea
+conkers|conkering
+Pick berries|blackberry picking
+Talk to friends|chat|have a chat
+Go to a free concert|free concert
+Watch fireworks|fireworks
+Go to the park|Play in the park
+Go to a yard sale|Car boot sale
