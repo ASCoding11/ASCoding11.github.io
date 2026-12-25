@@ -207,7 +207,7 @@
         if (ahead) { const cl = c.u - ahead.u, soon = ad - 4.8, tt = soon / Math.max(0.5, cl), ln = t.ln[li]; if ((ad < 9 + v * 0.35 && cl > -1.5) || tt < 2.4) { // choose a side with room, the inside of the next bend if both have it
               const L = w - ahead.lat, R = ahead.lat + w, kn = this.next(li); let side = this.side || 0; if (!side || this.passT <= 0) { const sl = L + (kn > 0 ? 2.2 * this.brave : 0), sr = R + (kn < 0 ? 2.2 * this.brave : 0); side = sl > sr ? 1 : -1; } const have = side > 0 ? L : R; if (have > 2.6) { this.side = side; this.passT = 2.2; this.want = clamp(ahead.lat + side * 2.7, -w, w) - ln; } else { this.want = 0; this.side = 0; } } }
         if (this.passT > 0) this.passT -= 0.12; else { this.want *= 0.9; if (!ahead || ad > 40) this.side = 0; if (Math.abs(this.want) < 0.2) this.want = 0; } this.room = room; }
-      const goal = this.want + (this.room || 0) * 1.1 + this.bias; this.off += clamp(goal - this.off, -2.6 * DT, 2.6 * DT);
+      const goal = this.want + (this.room || 0) * 1.1 + this.bias; this.off += clamp(goal - this.off, -1.3 * DT, 1.3 * DT); // moves across at 1.3 m/s at most: any quicker and it runs into walls and the car alongside
       const W = t.hw[li] - (t.def.street ? 1.65 : 0.95), aim = clamp(t.ln[li] + this.off * 1, -W, Math.min(W, 1e9)) + (this.err > 0 ? this.errK * 8 * Math.sign(-t.ln[li] || 1) * 0.3 : 0), ax = t.px[li] + t.tz[li] * aim - c.x, az = t.pz[li] - t.tx[li] * aim - c.z;
       // ---- steering: at a point on the line ahead ----
       const ang = wrap(Math.atan2(ax, az) - c.h), dist = Math.hypot(ax, az), kap = 2 * Math.sin(ang) / dist, pk = Math.atan(s.sa); // the bend that goes through that point
@@ -215,7 +215,7 @@
       // ---- pedals: the speed the line allows a little way ahead, less if the car is about to run off the edge (run: where it will be in 0.7 s),
       // and never hard on the brakes with the front tyres already busy turning ----
       const P = this.prof, k0 = near(c.idx, Math.round(v * 0.05 / t.ds)), k1 = near(k0, Math.max(1, Math.round(v * 0.12 / t.ds))), p = this.pace * (1 + (this.err > 0 ? this.errK : 0)), lk = t.lk[k0], wide = Math.abs(lk) > 0.0028 ? clamp(-(c.lat - t.ln[c.idx] - this.off * 0.6) * Math.sign(lk) - 0.35, 0, 3) : 0,
-        run = c.lat + (c.vx * t.tz[c.idx] - c.vz * t.tx[c.idx]) * 0.7 + (c.ay - t.k[c.idx] * v * v) * 0.24, out = c.off ? 0 : clamp(Math.abs(run) - t.hw[c.idx] + 0.1, 0, 3), cut = 1 - Math.max(wide * 0.05, out * 0.05); let tar = Math.min(P.v[k0], P.v[k1]) * p * cut, tb = Math.min(P.brake[k0], P.brake[k1]) * p * cut; if (this.cap < tar) { tar = this.cap; tb = Math.min(tb, this.cap); }
+        run = c.lat + (c.vx * t.tz[c.idx] - c.vz * t.tx[c.idx]) * 0.7 + (c.ay - t.k[c.idx] * v * v) * 0.24, out = c.off ? 0 : clamp(Math.abs(run) - t.hw[c.idx] + (Math.min(t.wl[c.idx], t.wr[c.idx]) - t.hw[c.idx] < 3 ? 0.7 : 0.1), 0, 3), cut = 1 - Math.max(wide * 0.05, out * 0.05); let tar = Math.min(P.v[k0], P.v[k1]) * p * cut, tb = Math.min(P.brake[k0], P.brake[k1]) * p * cut; if (this.cap < tar) { tar = this.cap; tb = Math.min(tb, this.cap); }
       if (c.off > 1) { tar = Math.min(tar, Math.max(14, v * 0.98)); }
       const e2 = tb - v; ctl.gas = clamp((tar - v) * 0.55 + (tb > v + 1.5 ? 0.9 : 0.35), 0, 1) * (Math.abs(c.v) > 3 ? 0.6 : 1); ctl.brake = e2 < -0.35 ? clamp(-e2 * 0.42, 0.05, lerp(1, this.cap < 1e8 ? 0.7 : 0.25, smooth(0.5, 1, Math.abs(need)))) : 0; if (ctl.brake > 0) ctl.gas = 0; ctl.hb = 0;
       // ---- stuck against something: back out ----

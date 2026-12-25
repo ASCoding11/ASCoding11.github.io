@@ -214,6 +214,7 @@
   function plan(w) {
     const t = w.t, n = t.n;
     w.boardZones = [];
+    if (w.pl.rail === 'concrete') { w.held = []; for (const sec of w.sec) sec.pic.quad = (...args) => w.held.push([sec, args]); }
     for (const [what, side, from, to, off, o] of lines(w)) {
       const sd = SIDE[side]; if (what === 'boards') w.boardZones.push([sd, from, to]);
       if (!DEPTH[what] || !sd) continue;
@@ -230,6 +231,43 @@
   }
 
   /* ---------- building ---------- */
+  /* adverts on a street circuit's concrete wall. The wall's foot leans in and the wall is built in short straight pieces,
+   * so a flat board laid from end to end sinks into it. plan() holds the pictures back; seat() draws each advert on the
+   * upright face, a little proud of it, cut where the wall itself turns, and every other picture as it was asked for. */
+  function seat(w, kit) {
+    if (!w.held) return;
+    const t = w.t, n = t.n, st = w.tier ? 2 : 3, ads = new Set([0, 1, 2, 3, 4, 5, 6, 7].map((k) => kit.CELL['ad' + k])), V = [];
+    for (let i = 0, sp = st; i < n; i += sp) { sp = Math.abs(t.k[i]) > 1 / 45 ? 1 : st; V.push(i); }
+    V.push(n);
+    for (const [sec] of w.held) delete sec.pic.quad;
+    const boards = [];
+    // the sample beside a point on the wall, and which side of the road it is on
+    const find = (p) => { let m = 1e12, i = 0; for (let k = 0; k < n; k++) { const q = (t.px[k] - p[0]) * (t.px[k] - p[0]) + (t.pz[k] - p[2]) * (t.pz[k] - p[2]); if (q < m) { m = q; i = k; } } return [i, Math.sign((p[0] - t.px[i]) * t.tz[i] - (p[2] - t.pz[i]) * t.tx[i])]; };
+    for (const [sec, args] of w.held) {
+      const [a, b, , , col, , U] = args;
+      if (!ads.has(U)) { sec.pic.quad(...args); continue; }
+      const [ia, sd] = find(a), [ib] = find(b), i0 = sd > 0 ? ia : ib, len = (((sd > 0 ? ib : ia) - i0) % n + n) % n, wd = sd > 0 ? t.wl : t.wr;
+      // a point on the wall at sample m: between the two places where the wall has its own corners
+      const P = (m, out, y) => { const q = m % n; let j = 0; while (V[j + 1] <= q) j++; const at = (v) => w.at(v, (wd[v % n] + out) * sd, y), u = (q - V[j]) / (V[j + 1] - V[j]), A = at(V[j]), B = at(V[j + 1]); return [lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)]; };
+      const straight = (s, e) => { const A = P(s, 0, 0), B = P(e, 0, 0), dx = B[0] - A[0], dz = B[2] - A[2], l = Math.hypot(dx, dz) || 1; for (let m = s + 1; m < e; m++) if (V.includes(m % n)) { const q = P(m, 0, 0), f = ((m - s) / (e - s)); if (Math.abs((q[0] - A[0]) * dz - (q[2] - A[2]) * dx) / l > 0.02 || Math.abs(q[1] - lerp(A[1], B[1], f)) > 0.02) return false; } return true; };
+      const cuts = [];
+      for (let s = i0, e; s < i0 + len; s = e) { e = s + 1; while (e < i0 + len && straight(s, e + 1)) e++; cuts.push([s, e]); }
+      boards.push({ sec, col, U, sd, i0, len, P, cuts });
+    }
+    // no more triangles than one flat board each: where the wall bends too much for the spare ones, an advert is left out
+    let spare = boards.length;
+    for (const { sec, col, U, sd, i0, len, P, cuts } of boards.slice().sort((x, y) => x.cuts.length - y.cuts.length)) {
+      if (cuts.length > spare) continue;
+      spare -= cuts.length;
+      for (const [s, e] of cuts) {
+        const f0 = (s - i0) / len, f1 = (e - i0) / len, s0 = sd > 0 ? f0 : 1 - f1, s1 = sd > 0 ? f1 : 1 - f0, uv = [lerp(U[0], U[2], s0), U[1], lerp(U[0], U[2], s1), U[3]];
+        const A = P(s, 0.017, 0.36), B = P(e, 0.017, 0.36), C2 = P(e, 0.083, 0.985), D = P(s, 0.083, 0.985), k = s % n, nn = [-sd * t.tz[k], 0.1, sd * t.tx[k]];
+        if (sd > 0) sec.pic.quad(A, B, C2, D, col, nn, uv); else sec.pic.quad(B, A, D, C2, col, nn, uv);
+      }
+    }
+    w.held = null;
+  }
+
   function build(w, kit) {
     const L = LAYOUT[w.t.def.id]; if (!L) return;
     const t = w.t, n = t.n, ds = t.ds, tier = w.tier, low = !tier, li = w.night ? 1.4 : 1, F = { heap: new kit.Heap(), flag: new kit.Heap(), sway: [] };
@@ -840,7 +878,7 @@
 
     lines(w).forEach(([what, side, from, to, off, o], k) => { if (WORDS[what]) WORDS[what](SIDE[side], from, to, off, o || {}, MK.rand(911 + k * 131)); });
     for (const f of w.pl.bridge || []) if (!lines(w).some((l) => l[0] === 'bridge' && Math.abs(l[2] - f * t.L) < 10)) WORDS.bridge(0, f * t.L, null, 0, {}, MK.rand(f * 1000 | 0));
-    tyreFences(); if (!low) homesteads(); marks(); if (!L.flat) horizon(); landmarks(); if (EXTRA[t.def.id]) EXTRA[t.def.id]();
+    tyreFences(); if (!low) homesteads(); marks(); if (!L.flat) horizon(); landmarks(); if (EXTRA[t.def.id]) EXTRA[t.def.id](); seat(w, kit);
     if (!low) { const r = MK.rand(52); for (const sd of [1, -1]) for (let s = 0; s < t.L - 6; s += t.def.id === 'aldermoor' ? 9 : 6) { const i = I(s); if (lines(w).some((l) => SIDE[l[1]] === sd && (l[0] === 'bank' || l[0] === 'hedge' || l[0] === 'dunes') && s + 6 > l[2] && s < l[3])) continue; if (!clear(...((p) => [p[0], p[2]])(ground(i, sd, 0.6)), 0.3)) continue; WORDS.verge(sd, s, s + 6, 0.55, r() < 0.16 ? 'flowers' : 'grass', 0.62, r); } }
     for (const [h, mat, name] of [[F.heap, w.M.solid, 'far'], [F.flag, null, 'flags']]) {
       let m = mat;

@@ -103,16 +103,17 @@
     // from https://en.wikipedia.org/wiki/Ferrari_SF-24 (weight; power has never been published, 1,000 is the usual guess)
     { id: 'gp', mk: 'm11', n: 'SF-24', y: 2024, c: 'single', price: 650000, dt: 'MR', m: 800, f: 0.46, wb: 3.55, tk: 1.62, cg: 0.28, hp: 1000, rp: 11000, nm: 720, rt: 8500, red: 12000, gears: 8, vmax: 338, v1: 104, shift: 0.03, pull: 1.22, tyre: 5, cd: 1.12, dn: [2.15, 2.70], br: 2.3, rs: 0.58, lsd: 0.8, lock: 22, r: 0.36, snd: { cyl: 6, uneven: 0.0, deep: 0.25, rasp: 1.0, whine: 0.6 }, race: true, paint: '#c70f1b', about: 'The fastest thing here. The quicker you go, the harder it holds the road, so slow down and it lets go.' }
   ];
-  /* How much quicker than the real thing each car is on a circuit: [engine, grip], 1 being the real car. In order of rating:
+  /* How much quicker than the real thing each car is on a circuit: [engine, grip, air], 1 being the real car. In order of rating:
    * the slowest gain most, the fastest least, so everything is good fun and the order of the cars never changes. FP.spec in core.js puts it on
    * the car, for the player, rivals, licences and online alike; ratings, prices and event caps still come from the real
    * numbers. The numbers fall down the list but for marsh2, nuage, stock and gt, set so the order to 100 km/h holds as well.
+   * air (1 if left out) is how hard the air holds it back: small touches that keep the order on the Copperhead oval, where only top speed counts.
    * Run tests/speed-check.js, core-check.js and licence-check.js after a change. */
   const QUICK = {
-    pim: [1.57, 1.246], marlo: [1.45, 1.221], wren: [1.45, 1.220], ciel: [1.43, 1.217], heir: [1.34, 1.192], marsh: [1.32, 1.188], sola: [1.30, 1.182],
-    pimr: [1.29, 1.178], senko: [1.27, 1.173], ranch: [1.27, 1.173], kitsune: [1.26, 1.171], godai: [1.26, 1.170], raijin: [1.26, 1.168], k4: [1.24, 1.161],
-    marsh2: [1.20, 1.150], volt: [1.22, 1.152], heck: [1.19, 1.131], cigar: [1.18, 1.128], v8: [1.18, 1.125], toro: [1.18, 1.119], nuage: [1.23, 1.110],
-    tour: [1.15, 1.103], stock: [1.15, 1.105], junior: [1.11, 1.087], gt: [1.13, 1.087], proto: [1.10, 1.080], gp: [1.10, 1.080]
+    pim: [1.57, 1.246], marlo: [1.45, 1.221], wren: [1.45, 1.220, 1.01], ciel: [1.43, 1.217, 0.97], heir: [1.34, 1.192, 1.06], marsh: [1.32, 1.188, 1.01], sola: [1.30, 1.182, 1.04],
+    pimr: [1.29, 1.178], senko: [1.27, 1.173], ranch: [1.27, 1.173], kitsune: [1.26, 1.171, 1.01], godai: [1.26, 1.170, 1.01], raijin: [1.26, 1.168, 1.01], k4: [1.24, 1.161, 0.99],
+    marsh2: [1.20, 1.150], volt: [1.22, 1.152, 0.97], heck: [1.19, 1.131], cigar: [1.18, 1.128], v8: [1.18, 1.125], toro: [1.18, 1.119, 1.06], nuage: [1.23, 1.090, 1.30],
+    tour: [1.15, 1.103], stock: [1.15, 1.105], junior: [1.11, 1.087, 0.87], gt: [1.13, 1.087], proto: [1.10, 1.080, 0.93], gp: [1.10, 1.080]
   };
   const by = {}; for (const c of CARS) by[c.id] = c;
   const FP = root.FP = root.FP || {};
