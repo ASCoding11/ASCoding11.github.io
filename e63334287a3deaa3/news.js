@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.63', title: 'See both languages on the switch', kind: 'fix',
+     tags: ['Phones'], items: [
+      'In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn\'t be seen. Now it can.']},
+    {date: '2026-12-24', version: '2.188.62', title: 'About and Contact fit very narrow phones', kind: 'fix',
+     items: [
+      'The two pages no longer slide sideways on a folding phone\'s outer screen, and two button labels are a little easier to read.']},
     {date: '2026-12-24', version: '2.188.61', title: 'Shell Crackers: a clearer screen on phones', kind: 'fix',
      tags: ['Shell Crackers'], items: [
       'The Controls list now shows your touch buttons instead of keyboard keys.',

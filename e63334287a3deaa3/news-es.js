@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "See both languages on the switch": "Se ven los dos idiomas",
+    "Phones": "Móviles",
+    "In Asteroid Run, Sloped and Updraft the ES button on the language switch was there but couldn't be seen. Now it can.": "En Asteroid Run, Sloped y Updraft el botón ES estaba ahí pero no se veía. Ahora sí.",
+    "About and Contact fit very narrow phones": "Acerca de y Contacto caben en móviles muy estrechos",
+    "The two pages no longer slide sideways on a folding phone's outer screen, and two button labels are a little easier to read.": "Las dos páginas ya no se deslizan hacia los lados en la pantalla exterior de un móvil plegable, y el texto de dos botones se lee un poco mejor.",
     "Shell Crackers: a clearer screen on phones": "Shell Crackers: una pantalla más clara en el móvil",
     "Shell Crackers": "Shell Crackers",
     "The Controls list now shows your touch buttons instead of keyboard keys.": "La lista de controles ahora muestra tus botones táctiles en vez de teclas.",
