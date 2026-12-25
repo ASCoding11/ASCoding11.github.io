@@ -1322,3 +1322,5 @@ tropical rainforest
 tuning fork
 turbulence
 twin
+Binary
+B cell

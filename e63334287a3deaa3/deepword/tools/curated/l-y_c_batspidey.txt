@@ -100,7 +100,6 @@ Ubu
 Nyssa al Ghul
 Ducra
 Cheshire
-Deadshot's team|suicide squad
 Captain Boomerang
 Killer Moth
 Mr Zsasz|victor zsasz|zsasz
@@ -118,8 +117,6 @@ Lincoln March
 Dr Hurt
 Jeremiah Arkham
 Amadeus Arkham
-Arkham Asylum
-Blackgate Prison
 The Joker's Daughter
 Harleen Quinzel
 Pamela Isley
@@ -183,21 +180,11 @@ Electrocutioner
 Lock Up
 Humpty Dumpty
 Jane Doe
-Batmobile
-Batcave
-Batarang
-Bat signal
-Utility belt
-Batplane|batwing jet
-Batcycle
-Batboat
-Batsuit
 Bat family|batfamily
 Ace
 Krypto
 Titus
 Alfred the Cat
-Haly's Circus
 Zucco
 Talia
 Heretic
@@ -375,10 +362,6 @@ Betty
 Liz Allen
 Harry
 Norman
-Daily Bugle
-Oscorp
-Horizon Labs
-Parker Industries
 Max Modell
 Uatu Jackson
 Grady Scraps
@@ -403,7 +386,6 @@ Smythe
 Scorpion Mac Gargan
 Venom Flash
 Agent Anti Venom
-Spider Mobile
 Uncle Aaron
 Spider Cop
 Spider Ma'am
@@ -710,3 +692,9 @@ Dimitri
 William Ginter Riva
 
 GCPD|gotham city police department|gotham police
+
+[drop]
+gotham city
+wayne enterprises
+batcomputer
+santa prisca

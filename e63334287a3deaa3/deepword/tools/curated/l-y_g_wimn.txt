@@ -35,3 +35,6 @@ Bemidji
 Ely
 Mount Horeb
 International Falls
+
+[drop]
+township 157 30

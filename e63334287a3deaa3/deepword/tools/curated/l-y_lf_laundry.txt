@@ -50,3 +50,6 @@ Washboard
 Clothespins
 Scent beads
 Mesh laundry bag
+
+[drop]
+snowmobile helmet

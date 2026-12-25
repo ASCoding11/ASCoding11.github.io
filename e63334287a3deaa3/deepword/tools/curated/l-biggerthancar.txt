@@ -31,7 +31,6 @@ humpback whale
 sperm whale
 grizzly bear
 horse
-cow
 camel
 walrus
 african elephant
@@ -43,9 +42,9 @@ brachiosaurus
 stegosaurus
 dragon
 godzilla
---- 30
 # Past here an answer scores 70.
 diplodocus
+--- 30
 spinosaurus
 basking shark
 manta ray
@@ -73,13 +72,9 @@ minke whale
 tiger shark
 hammerhead
 greenland shark
-giant tortoise
 leatherback turtle
 ostrich
-gorilla
-okapi
 liger
-pygmy hippo
 white rhino
 black rhino
 indian rhino
@@ -121,7 +116,6 @@ leviathan
 megalodon
 giant squid
 mammoth
-komodo dragon
 manatee
 elephant seal
 anaconda
@@ -185,20 +179,9 @@ Common hippo
 Northern giraffe
 Southern giraffe
 Rothschild's giraffe
-Musk ox|muskox
 Banteng
 Gayal|mithun
 Kouprey
-Zebu
-Brahman cattle
-Highland cow|highland cattle
-Longhorn|texas longhorn
-Watusi|ankole watusi
-Hereford
-Angus
-Charolais
-Belgian Blue
-Wagyu
 Domestic yak
 Arabian camel
 Wild bactrian camel
@@ -215,7 +198,6 @@ Reticulated python
 Galapagos tortoise
 Great white shark|great white
 Whale sharks
-Bull shark
 Greenland sleeper shark
 Smooth hammerhead
 Oceanic whitetip shark
@@ -226,13 +208,10 @@ Bigeye thresher
 Smalltooth sawfish
 Reef manta ray
 Giant devil ray
-Giant guitarfish
 Ocean sunfish
 Pacific bluefin tuna
-Southern bluefin tuna
 Atlantic blue marlin
 Striped marlin
-Mekong giant catfish
 Oarfish
 Giant squid architeuthis
 Tyrannosaurus rex|tyrannosaurus
@@ -440,7 +419,6 @@ Appalachiosaurus
 Dryptosaurus
 Eotyrannus
 Xiongguanlong
-Timurlengia
 Albertosaurus sarcophagus
 Gorgosaurus libratus
 Tyrannosaurids
@@ -525,7 +503,6 @@ Xenoceratops
 Diabloceratops
 Machairoceratops
 Nasutoceratops
-Avaceratops
 Achelousaurus
 Albertaceratops
 Rubeosaurus
@@ -711,7 +688,6 @@ Zygomaturus
 Palorchestes
 Megistotherium
 Sarkastodon
-Hyaenodon gigas
 Simbakubwa
 Arctotherium
 Arctodus simus
@@ -1231,39 +1207,10 @@ Asian water buffalo
 Eurasian elk
 Chukotka moose
 Yukon moose
-Ardennes horse
-Brabant horse
-Boulonnais horse
-Comtois horse
-Dutch draft horse
-Jutland horse
-Russian heavy draft
-Vladimir heavy draft
-Soviet heavy draft
-Australian draught horse
-American cream draft
-Breton horse
-Poitevin horse
-Noriker horse
-Marchigiana
-Romagnola
-Maremmana
-Podolica
-Simmental
-Limousin
-Blonde d'Aquitaine
-Piedmontese
-Gelbvieh
-Maine Anjou
-Santa Gertrudis
-Brangus
-Beefmaster
-Shorthorn
 Wailord
 Onix
 Steelix
 Gyarados
-Snorlax
 Groudon
 Kyogre
 Rayquaza
@@ -1280,7 +1227,6 @@ Yveltal
 Alolan Exeggutor
 Copperajah
 Dondozo
-Lapras
 Manda
 Baragon
 Gorosaurus
@@ -1429,56 +1375,6 @@ Eobasileus
 Sinotherium
 Chinese paddlefish
 Chinese sturgeon
-Aberdeen Angus
-Red Angus
-Belted Galloway
-Galloway cattle
-Brown Swiss
-Ayrshire cattle
-Friesian cattle
-Holstein Friesian
-Normande cattle
-Montbeliarde
-Salers cattle
-Aubrac cattle
-Parthenais
-Lincoln Red
-South Devon cattle
-Sussex cattle
-Devon cattle
-Welsh Black
-Hungarian Grey
-Podolian cattle
-Pinzgauer
-Tarentaise cattle
-Gir cattle|Gyr cattle
-Nelore
-Guzerat
-Kankrej
-Ongole cattle
-Sahiwal
-Red Sindhi
-Afrikaner cattle
-Nguni cattle
-Boran cattle
-Tuli cattle
-Bonsmara
-Drakensberger
-Hanwoo
-Friesian horse
-Trait du Nord
-Auxois horse
-Cob Normand
-Mulassier
-Italian heavy draft
-Schleswig coldblood
-Rhenish German coldblood
-Black Forest horse
-South German coldblood
-Murakoz horse
-Lithuanian heavy draught
-Swedish Ardennes
-North Swedish horse
 Cetitan
 Wishiwashi
 Zilla
@@ -1535,7 +1431,3 @@ Namazu
 Ryu
 Mizuchi
 Uwabami
-
-[drop]
-
-[show]

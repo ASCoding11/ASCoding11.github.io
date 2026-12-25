@@ -266,3 +266,6 @@ Arm over arm pull
 Truck pull
 Rope sled pull
 Hand over hand rope pull
+
+[drop]
+knee to chest

@@ -44,3 +44,55 @@ kung pao chicken
 yakisoba
 takoyaki
 soup dumplings
+
+[drop]
+chorba frik
+mince and dumplings
+body sushi
+apple dumpling
+austrian dumpling
+banku dumpling
+bavarian dumpling
+blackberry dumpling
+cherry dumpling
+peach dumpling
+clootie dumpling
+cornmeal dumpling
+czech dumpling
+norfolk dumpling
+suet dumpling
+stew and dumplings
+chicken and dumplings
+alphabet soup
+acini di pepe soup
+stelline soup
+orzo salad
+orzo soup
+lemon orzo soup
+ensalada de coditos
+farfalle salad
+fusilli salad
+tortellini salad
+hamburger helper
+beef casserole with dumplings
+ackee and saltfish with dumplings
+italian wedding soup
+ramen burger
+teriyaki burger
+teriyaki mcburger
+chicken teriyaki sandwich
+sushi sandwich
+chow mein sandwich
+plantain dumpling
+cassava dumpling
+luqaimat dumplings
+qatayef dumplings
+semolina dumpling
+rice krispie sushi
+silesian dumplings
+thuringian dumplings
+sushi cupcake
+plum dumpling
+potato dumplings
+italian dumpling
+idrija dumplings

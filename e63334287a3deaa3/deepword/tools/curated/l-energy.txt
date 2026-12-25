@@ -109,8 +109,6 @@ dung
 zero-point energy
 latent heat
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 current|currents
@@ -472,7 +470,6 @@ coal dust
 slack coal
 culm
 jet|jet coal
-graphite
 diamond
 sulfur
 magnesium
@@ -1216,7 +1213,3 @@ Newcastle coal
 Silesian coal
 Donbas coal
 Shanxi coal
-
-[drop]
-
-[show]

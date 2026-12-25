@@ -38,3 +38,6 @@ fried okra
 toasted ravioli
 crudites
 cheese curds
+
+[drop]
+chicken and dumplings

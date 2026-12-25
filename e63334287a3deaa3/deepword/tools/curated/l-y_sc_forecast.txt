@@ -45,3 +45,6 @@ jet stream
 polar vortex
 lake effect snow
 isolated showers
+
+[drop]
+rain of animals

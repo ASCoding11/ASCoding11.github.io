@@ -443,7 +443,6 @@ Slender-billed crow
 Piapiac
 San Blas jay
 Yucatan jay
-Purplish jay
 Tufted puffin
 Crested auklet
 Rhinoceros auklet
@@ -483,3 +482,32 @@ Black Norfolk turkey|Norfolk Black
 Black Spanish turkey
 Black Ameraucana
 Black Swedish duck
+
+[drop]
+bali starling
+pinyon jay
+thrush
+violet backed starling
+alpine swift
+treeswift
+black winged myna
+burmese myna
+spot winged starling
+malabar starling
+ashy starling
+babbling starling
+fischers starling
+rodrigues starling
+reunion starling
+tasman starling
+mauritius bulbul
+malagasy bulbul
+reunion bulbul
+grande comore bulbul
+seychelles bulbul
+asian palm swift
+african palm swift
+malagasy palm swift
+palm swift
+daurian starling
+ethiopian bush crow

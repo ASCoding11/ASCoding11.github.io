@@ -1420,7 +1420,6 @@ Linear actuator
 Nitinol engine
 Rubber band engine
 Spring motor
-Wind-up key
 Hamster powered generator
 Human powered generator
 Pedal power generator

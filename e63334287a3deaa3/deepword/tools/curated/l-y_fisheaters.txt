@@ -45,3 +45,70 @@ Merganser
 Anhinga
 Cormorant
 Fishing bat
+
+[drop]
+guam kingfisher
+african pygmy kingfisher
+shovel billed kookaburra
+banded kingfisher
+grey headed kingfisher
+brown hooded kingfisher
+philippine dwarf kingfisher
+yellow billed kingfisher
+striped kingfisher
+african dwarf kingfisher
+red backed kingfisher
+rufous backed dwarf kingfisher
+rufous collared kingfisher
+madagascar pygmy kingfisher
+moustached kingfisher
+hook billed kingfisher
+blue capped kingfisher
+chocolate backed kingfisher
+rufous lored kingfisher
+scaly breasted kingfisher
+sombre kingfisher
+sulawesi dwarf kingfisher
+cinnamon banded kingfisher
+mountain kingfisher
+vanuatu kingfisher
+lilac kingfisher
+white rumped kingfisher
+sulawesi lilac kingfisher
+sangihe lilac kingfisher
+brown breasted kingfisher
+buru dwarf kingfisher
+makira dwarf kingfisher
+new georgia dwarf kingfisher
+dimorphic dwarf kingfisher
+papuan dwarf kingfisher
+manus dwarf kingfisher
+north solomons dwarf kingfisher
+guadalcanal dwarf kingfisher
+sula dwarf kingfisher
+sangihe dwarf kingfisher
+new ireland dwarf kingfisher
+new britain dwarf kingfisher
+malaita dwarf kingfisher
+moluccan dwarf kingfisher
+mewing kingfisher
+society kingfisher
+marquesan kingfisher
+mangareva kingfisher
+niau kingfisher
+green backed kingfisher
+pohnpei kingfisher
+plain backed kingfisher
+black faced kingfisher
+rusty capped kingfisher
+black headed kingfisher
+flat billed kingfisher
+white mantled kingfisher
+ultramarine kingfisher
+egg eating sea snake
+crab eating water snake
+zebra moray
+australian weasel shark
+sicklefin weasel shark
+straight tooth weasel shark
+bennu heron

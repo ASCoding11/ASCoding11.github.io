@@ -84,8 +84,6 @@ contractile vacuole
 nucleoid
 histone
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 # ---- more spellings for answers the list already has
@@ -546,12 +544,9 @@ Toll like receptor
 T cell receptor
 B cell receptor
 Mhc protein|mhc
-Antigen
 Cell surface marker
 Cd4
 Cd8
-Antibody
-Immunoglobulin
 Adhesion molecule
 Selectin
 Cam
@@ -620,7 +615,6 @@ Sieve pore
 P protein
 Perforation plate
 Casparian strip
-Magnesium
 Iron sulfur cluster|iron-sulphur cluster
 Heme|haem
 Haemoglobin|hemoglobin
@@ -901,15 +895,6 @@ flagellar basal body
 cilia basal body
 striated border
 glycocalyx layer
-extracellular matrix
-basement membrane
-basal lamina
-collagen
-fibronectin
-laminin
-elastin
-proteoglycan
-hyaluronic acid
 integrin receptor
 membrane lipid
 membrane channel
@@ -1125,18 +1110,9 @@ lysosomal protease
 beta galactosidase
 hyaluronidase
 acrosin
-collagenase
-elastase
-trypsin
-pepsin
-chymotrypsin
 sucrase
 lactase
 maltase
-cellulase
-chitinase
-pectinase
-ligninase
 nitrogenase
 nitrate reductase
 carbonic anhydrase
@@ -1473,7 +1449,6 @@ flotillin
 lipid raft proteins
 cholesterol rich domain
 membrane microdomain
-membrane potential
 sodium potassium atpase
 calcium atpase
 serca pump
@@ -1625,3 +1600,7 @@ liver x receptor
 [drop]
 # A liposome is a man-made bubble of fat, not a part of a cell.
 liposome
+extracellular vesicle
+yeast artificial chromosome
+human artificial chromosome
+p1 derived artificial chromosome

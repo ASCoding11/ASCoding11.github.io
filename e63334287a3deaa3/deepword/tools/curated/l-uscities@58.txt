@@ -104,11 +104,6 @@ sun city
 south beach
 siesta key
 
-[lure]
-
-[deep]
-# Hand-written answers that are deep in this prompt (see the list file).
-
 [gem]
 # 2 to 8 answers that are deep in this prompt. When this section has any, the list's own gems are not used here.
 # Small S towns with a story: a renamed village from a ghost story, a town named for Christmas, a college town
@@ -134,3 +129,54 @@ champaign
 kodiak
 williamsburg
 rockford
+marinette
+paragould
+frankenmuth
+central city
+cedar city
+celebration
+citrus heights
+cedar park
+cedar hill
+city of sammamish
+central islip
+central point
+cedar mill
+cedar lake
+cypress lake
+cedartown
+cypress gardens
+citrus springs
+citrus hills
+cedarhurst
+circle pines
+centerfield
+city view
+cheboygan
+cedar knolls
+cedar point
+charlotte harbor
+center point
+central heights midland city
+circle d kc estates
+charlotte park
+citrus city
+cienega springs
+cedar glen lakes
+charlotte hall
+centre hall
+cypress quarters
+third lake
+cedar ridge
+fenton
+marysville
+moorpark
+north miami beach
+north ogden
+thief river falls
+charlevoix
+thorntown
+goldendale
+brillion
+lake stevens
+lake saint croix beach

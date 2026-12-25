@@ -641,3 +641,6 @@ senior housing
 supported living
 care home
 sheltered housing
+
+[drop]
+hammock

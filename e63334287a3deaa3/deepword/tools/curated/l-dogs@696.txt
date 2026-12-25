@@ -622,7 +622,6 @@ Avuvi|ghana street dog
 Hahoawu|togo wetland dog
 Khoikhoi Dog
 Toy Trawler Spaniel
-Miniature Golden Retriever|comfort retriever
 
 [drop]
 # The filter passes these, but the name is not a place: a badger dog, a tax collector called Dobermann, a

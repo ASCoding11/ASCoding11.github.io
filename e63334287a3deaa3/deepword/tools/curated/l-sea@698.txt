@@ -108,8 +108,6 @@ horseshoe crab
 mantis shrimp
 anglerfish
 
-[deep]
-
 [gem]
 # A pig, a Christmas tree, a biscuit cutter, a rabbit, a breakfast, a flamingo, a duck that is a fish and a shark
 # in striped nightwear.
@@ -261,7 +259,6 @@ cleaner shrimp
 cleaner wrasse
 emperor penguin
 by the wind sailor
-Sea robin
 Sea raven
 Sea toad
 Sea cow
@@ -305,7 +302,6 @@ Spider conch
 Swordspine rockfish
 Sabertooth fish
 Sea pork
-Sea strawberry
 Sea tomato
 Sea gherkin
 Sea comb
@@ -320,7 +316,6 @@ Sea firefly
 Shingle urchin
 Ratfish
 Monkeyface prickleback
-Horse mackerel
 Donkey dung sea cucumber
 Owl limpet
 Crocodile icefish
@@ -341,8 +336,6 @@ cushion stars
 Sea bat
 Pillow star
 Bread crumb sponge
-Carpet shark
-Torpedo ray
 Banjo shark
 Elephant shark
 Monkfish
@@ -364,7 +357,6 @@ biscuit skate
 whitetip weasel shark
 slender weasel shark
 whip lash squid
-porcupine river stingray
 headless chicken sea monster
 zipper sandskate
 white thread fish
@@ -457,8 +449,6 @@ Egg cockle
 Duck clam
 Tusk shell
 Crown of thorns
-Duck mussel
-Swan mussel
 Hound whelk
 Scorpion conch
 Partridge tun
@@ -518,3 +508,12 @@ whitedappled skate
 mustard hill coral
 delicate ivory bush coral
 barabattoia coral
+mermaids wineglass
+salmon
+red soft coral
+Scad
+wobbegong
+electric ray
+phallic catshark
+porcupine river stingray
+zebra mussel

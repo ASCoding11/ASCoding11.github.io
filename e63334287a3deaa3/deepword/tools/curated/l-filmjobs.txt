@@ -110,8 +110,6 @@ child wrangler
 craft services
 scenic artist
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 director|film director|movie director|the director|directing|directors
@@ -1107,7 +1105,6 @@ aerial trainee
 head of aerial
 animal assistant
 animal supervisor
-animal trainee
 head of animal
 crowd assistant
 crowd supervisor

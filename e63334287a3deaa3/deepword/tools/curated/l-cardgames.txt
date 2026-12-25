@@ -125,8 +125,6 @@ sheepshead
 scopa
 tien len
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 uno|uno cards|uno attack|uno card game|uno no mercy|uno show em no mercy
@@ -414,7 +412,6 @@ Anaconda poker|pass the trash
 Acey deucey|between the sheets
 Horse poker|horse
 Dealer's choice|dealers choice
-Strip poker
 Open face chinese poker|pineapple ofc
 Irish poker
 Kansas City lowball

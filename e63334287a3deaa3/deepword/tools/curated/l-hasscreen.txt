@@ -285,7 +285,6 @@ Tram
 Airplane cockpit
 Fighter jet
 Helicopter
-Mars rover
 Satellite control
 Air traffic control
 Control tower
@@ -329,9 +328,7 @@ Wrist TV
 Video iPod
 Camcorder viewfinder
 Viewfinder
-Viewmaster|view-master
 Thermal scope
-Rifle scope
 Binoculars with display
 Digital telescope
 Oscilloscopes
@@ -530,16 +527,11 @@ V Smile
 Tamagotchi Uni
 Digimon virtual pet|digivice
 Neopets virtual pet
-Bop It
-Simon
 Speak and Math
 Speak and Read
 Talking calculator
 Electronic handheld game
-Lights Out
-Merlin
 20 Questions game
-Brain Age
 Etch A Sketch Freestyle
 Digital camera toy
 Kid smartwatch
@@ -562,7 +554,6 @@ Gun safe
 Vending kiosk
 Redbox kiosk
 Photo booth kiosk
-Coin operated binoculars
 Planetarium dome
 Dome theater
 Omnimax
@@ -590,9 +581,6 @@ Cathode ray tube
 Nixie tube clock
 Vacuum fluorescent display
 LED sign
-Neon sign
-Open sign
-Exit sign
 Scrolling sign
 Marquee
 Departure display
@@ -646,7 +634,6 @@ Magic Leap
 Night vision binoculars
 Helmet display
 Pilot helmet
-Hearing protection
 Ski goggles with display
 Swim goggles with display
 Treadmill TV
@@ -1224,7 +1211,6 @@ Speedboat
 Space capsule
 SpaceX Dragon
 NASA mission control
-Rover
 Military drone controller
 DJI controller
 RC transmitter
@@ -1335,8 +1321,6 @@ Aircraft carrier
 Destroyer
 Warship
 Nuclear submarine
-Mars rover Curiosity
-Perseverance rover
 Satellite ground station
 Telescope control room
 Observatory

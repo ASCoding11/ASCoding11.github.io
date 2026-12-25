@@ -510,3 +510,6 @@ Marine blue
 Reakirt's blue
 Long-tailed blue|pea blue
 Plains cupid
+
+[drop]
+jamaican petrel

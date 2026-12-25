@@ -45,3 +45,6 @@ Wolverine
 Bearded vulture
 Caracara
 Greenland shark
+
+[drop]
+red panda

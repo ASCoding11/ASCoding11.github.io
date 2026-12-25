@@ -567,3 +567,185 @@ Red-rumped swallow
 Asian house martin
 Common house martin
 Crag martin
+
+[drop]
+beautiful nuthatch
+giant nuthatch
+algerian nuthatch
+corsican nuthatch
+white browed nuthatch
+yellow billed nuthatch
+sulphur billed nuthatch
+blue nuthatch
+przevalskis nuthatch
+yunnan nuthatch
+bahama nuthatch
+eastern rock nuthatch
+western rock nuthatch
+ultramarine lorikeet
+stephens lorikeet
+goldies lorikeet
+striated lorikeet
+josephines lorikeet
+fairy lorikeet
+west papuan lorikeet
+stellas lorikeet
+plum faced lorikeet
+orange billed lorikeet
+yellow billed lorikeet
+red chinned lorikeet
+red fronted lorikeet
+pygmy lorikeet
+meeks lorikeet
+duchess lorikeet
+sula lorikeet
+iris lorikeet
+olive headed lorikeet
+mindanao lorikeet
+palm lorikeet
+red throated lorikeet
+new caledonian lorikeet
+conquered lorikeet
+sinotos lorikeet
+blue fronted lorikeet
+socotra golden winged grosbeak
+arabian golden winged grosbeak
+sao tome grosbeak
+bonin grosbeak
+kona grosbeak
+king kong grosbeak
+spot winged grosbeak
+white winged grosbeak
+collared grosbeak
+black thighed grosbeak
+slate coloured grosbeak
+yellow shouldered grosbeak
+yellow green grosbeak
+black throated grosbeak
+amazonian grosbeak
+brown bullfinch
+orange bullfinch
+red headed bullfinch
+grey headed bullfinch
+white cheeked bullfinch
+azores bullfinch
+greater azores bullfinch
+taiwan bullfinch
+st kitts bullfinch
+grand cayman bullfinch
+montserrat oriole
+black oriole
+silver oriole
+isabela oriole
+sao tome oriole
+black eared oriole
+grey collared oriole
+dusky brown oriole
+wetar oriole
+tanimbar oriole
+mountain oriole
+green headed oriole
+western oriole
+black winged oriole
+andaman wood pigeon
+nilgiri wood pigeon
+bonin wood pigeon
+black wood pigeon
+ryukyu wood pigeon
+sri lanka wood pigeon
+ashy wood pigeon
+speckled wood pigeon
+silvery pigeon
+mauritian wood pigeon
+madeiran wood pigeon
+hoopoe starling
+reunion starling
+tasman starling
+rodrigues starling
+mauke starling
+kosrae starling
+raiatea starling
+violet hooded starling
+abbotts starling
+fiery browed starling
+white faced starling
+stuhlmanns starling
+mountain starling
+slender billed starling
+sharpes starling
+narrow tailed starling
+copper tailed starling
+atoll starling
+yellow eyed starling
+rennell starling
+makira starling
+tanimbar starling
+white eyed starling
+white billed starling
+white collared starling
+pohnpei starling
+rusty winged starling
+babbling starling
+magpie starling
+kenricks starling
+bornean green magpie
+javan green magpie
+indochinese green magpie
+bornean black magpie
+malayan black magpie
+white winged magpie
+asir magpie
+sri lanka blue magpie
+jamaican blackbird
+forbess blackbird
+saffron cowled blackbird
+pale eyed blackbird
+golden tufted mountain grackle
+colombian mountain grackle
+red bellied grackle
+velvet fronted grackle
+slender billed grackle
+shovel billed kookaburra
+spangled kookaburra
+rufous bellied kookaburra
+great woodswallow
+ivory backed woodswallow
+white tailed swallow
+red sea cliff swallow
+forest swallow
+white thighed swallow
+black collared swallow
+red throated cliff swallow
+white bibbed swallow
+blue swallow
+golden swallow
+burmese bushtit
+sooty bushtit
+white throated bushtit
+volcano junco
+guadalupe junco
+bairds junco
+fernandinas flicker
+bermuda flicker
+bermuda towhee
+tenerife blue chaffinch
+gran canaria blue chaffinch
+triass greenfinch
+slender billed greenfinch
+bonin greenfinch
+philippine fairy bluebird
+palawan fairy bluebird
+scrubtit
+puerto rican sharp shinned hawk
+socorro mockingbird
+floreana mockingbird
+espanola mockingbird
+white eared catbird
+black eared catbird
+ochre breasted catbird
+tan capped catbird
+arfak catbird
+black capped catbird
+huon catbird
+northern catbird
+tooth billed catbird

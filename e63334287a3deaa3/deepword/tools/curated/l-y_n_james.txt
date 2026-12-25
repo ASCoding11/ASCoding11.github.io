@@ -641,3 +641,6 @@ Diamond Jim Brady|james buchanan brady
 Catfish Hunter|jim hunter
 Hacksaw Jim Duggan|jim duggan
 Superfly Jimmy Snuka|jimmy snuka
+
+[drop]
+jimin

@@ -1,0 +1,1487 @@
+prompt: 28 | Name an ocean or a sea
+
+[drop]
+wash
+strait of magellan
+golden gate
+port phillip
+bering strait
+new york harbor
+strait of dover
+drake passage
+narrows
+bosporus
+bab al mandab strait
+dardanelles
+puget sound
+long island sound
+strait of messina
+port jackson
+scapa flow
+torres strait
+venetian lagoon
+straits of tiran
+beagle channel
+garabogazkol
+strait of juan de fuca
+cook strait
+sunda strait
+prince william sound
+victoria harbour
+tsugaru strait
+strait of georgia
+mcmurdo sound
+lombok strait
+kerch strait
+cook inlet
+solway firth
+solent
+north channel
+strait of otranto
+ij
+la perouse strait
+oslofjord
+straits of johor
+great belt
+menai strait
+strait of tartary
+kvarken
+vistula lagoon
+yucatan channel
+ironbottom sound
+tsushima strait
+little belt
+luzon strait
+curonian lagoon
+spithead
+bellsund
+strait of belle isle
+windward passage
+kanmon straits
+bungo channel
+limfjord
+fury and hecla strait
+hardangerfjord
+mona passage
+matochkin strait
+pentland firth
+lancaster sound
+loch linnhe
+naruto strait
+strait of bonifacio
+scoresby sound
+hecate strait
+nares strait
+lough swilly
+qiongzhou strait
+euripus strait
+dixon entrance
+fram strait
+boston harbor
+cabot strait
+doubtful sound patea
+schlei
+fehmarn belt
+foveaux strait
+belfast lough
+karimata strait
+surigao strait
+san bernardino strait
+bashi channel
+zolotoy rog
+northumberland strait
+new georgia sound
+falkland sound
+bali strait
+kara strait
+dollart
+kalmar strait
+parry channel
+kotzebue sound
+gerlache strait
+faxafloi
+kennedy channel
+straits of corfu
+bransfield strait
+queen charlotte sound
+strait of canso
+le maire strait
+eastern scheldt
+smith sound
+prince of wales strait
+queen charlotte strait
+shelikof strait
+strait of baltiysk
+madura strait
+balabac strait
+ombai strait
+bangka strait
+dnieper bug estuary
+vilkitsky strait
+akashi strait
+mclure strait
+tanon strait
+kii channel
+badung strait
+donuzlav
+eastern bosphorus
+strelasund
+vitiaz strait
+viscount melville sound
+adventfjorden
+antarctic sound
+nevelskoy strait
+malta channel
+irbe strait
+chacao channel
+hunafloi
+mindoro strait
+lemaire channel
+hoyo strait
+victoria strait
+dolphin and union strait
+dampier strait
+george vi sound
+mclintock channel
+canale di corsica
+chatham strait
+columbus channel
+taz estuary
+wetar strait
+vries strait
+gelasa strait
+carquinez strait
+foxe channel
+bellot strait
+king sound
+guldborgsund
+ten degree channel
+fourth kuril strait
+pamlico sound
+shokalsky strait
+novsko zdrilo
+guardafui channel
+dmitry laptev strait
+hinlopen strait
+san juanico strait
+cebu strait
+alor strait
+killary harbour
+prince regent inlet
+krusenstern strait
+kill van kull
+svinesund
+peel sound
+amur liman
+luzhin strait
+red army strait
+soela strait
+vaike strait
+saltsjon
+loch ewe
+chongar strait
+peenestrom
+jamaica channel
+alas strait
+long strait
+barrow strait
+sannikov strait
+yugorsky strait
+wilkins sound
+gastineau channel
+dease strait
+paradise harbour
+kildin strait
+anguilla channel
+johnstone strait
+jones sound
+cromarty firth
+lammefjorden
+loch broom
+colville channel
+cumberland sound
+mcfarlane strait
+english strait
+dominica passage
+guadeloupe passage
+zanzibar channel
+kane basin
+dziwna
+robeson channel
+skjalfandi
+nemuro strait
+south kvarken
+henichesk strait
+admiralty sound
+virgohamna
+suvla
+santa barbara channel
+bougainville strait
+endeavour strait
+james ross strait
+karmsundet
+raftsundet
+anegada passage
+bismarck strait
+tablas strait
+martinique passage
+velebit channel
+marlborough sounds
+smalandsfarvandet
+berezan estuary
+sape strait
+reloncavi sound
+anadyrsky liman
+clarence strait
+dead kultuk
+mycale strait
+split gates
+apolima strait
+mentawai strait
+sumba strait
+storstr mmen
+dusky sound
+bohai strait
+nootka sound
+prince gustav channel
+guimaras strait
+sundini
+djurgardsbrunnsviken
+split channel
+larsen channel
+white sea throat
+dentrecasteaux channel
+haro strait
+pertuis dantioche
+duncan passage
+tigres strait
+amchitka pass
+freeman strait
+ekarma strait
+godthul
+tacoma narrows
+port foster
+austrian strait
+chios strait
+yekaterina strait
+kuril strait
+litke strait
+olgastretet
+lopphavet
+hall basin
+suur strait
+second kuril strait
+malygina strait
+albemarle sound
+currituck sound
+st helena sound
+port royal sound
+mississippi sound
+laguna madre
+charlotte harbor
+grays harbor
+carr inlet
+budd inlet
+norton sound
+owen sound
+minas basin
+cumberland basin
+admiralty inlet
+chesterfield inlet
+bathurst inlet
+burrard inlet
+howe sound
+barkley sound
+clayoquot sound
+ria de vigo
+firth of forth
+firth of clyde
+moray firth
+firth of tay
+dornoch firth
+firth of lorn
+sound of mull
+sound of jura
+sound of sleat
+carlingford lough
+strangford lough
+lough foyle
+trondheimsfjord
+sognefjord
+vestfjord
+varangerfjord
+porsangerfjord
+breidafjordur
+eyjafjordur
+kangerlussuaq fjord
+godthab fjord
+uraga channel
+irago channel
+cockburn sound
+king george sound
+port stephens
+milford sound
+pemba channel
+mafia channel
+neumayer channel
+westerschelde
+kieler forde
+flensburg fjord
+anadyr
+szczecin lagoon
+port shelter
+vineyard sound
+nantucket sound
+block island sound
+rhode island sound
+fishers island sound
+salem sound
+somes sound
+roes welcome sound
+pocomoke sound
+croatan sound
+roanoke sound
+core sound
+bogue sound
+calibogue sound
+wassaw sound
+ossabaw sound
+st catherines sound
+sapelo sound
+doboy sound
+st simons sound
+nassau sound
+card sound
+barnes sound
+pine island sound
+santa rosa sound
+chandeleur sound
+breton sound
+sound of harris
+cork harbour
+waterford harbour
+wexford harbour
+larne lough
+corner inlet
+anderson inlet
+investigator strait
+backstairs passage
+warnbro sound
+walcott inlet
+bynoe harbour
+darwin harbour
+broad sound
+port curtis
+port hacking
+pittwater
+macquarie harbour
+port davey
+pelorus sound
+kenepuru sound
+port underwood
+lyttelton harbour
+akaroa harbour
+otago harbour
+bluff harbour
+chalky inlet
+preservation inlet
+bligh sound
+firth of thames
+tamaki strait
+rangitoto channel
+manukau harbour
+kaipara harbour
+hokianga harbour
+whangarei harbour
+whangaroa harbour
+tauranga harbour
+kingston harbour
+lucea harbour
+ensenada honda
+vieques sound
+virgin passage
+sir francis drake channel
+exuma sound
+northeast providence channel
+northwest providence channel
+old bahama channel
+santaren channel
+crooked island passage
+caicos passage
+turks island passage
+mayaguana passage
+casiguran sound
+malampaya sound
+san francisco bay
+chesapeake bay
+gulf of naples
+guantanamo bay
+tampa bay
+tokyo bay
+bay of pigs
+monterey bay
+ha long bay
+golden bay mohua
+botany bay
+upper new york bay
+guanabara bay
+gulf of maine
+marina bay
+shark bay
+bight of biafra
+gulf of sidra
+jamaica bay
+delaware bay
+narragansett bay
+sagami bay
+massachusetts bay
+subic bay
+manila bay
+gulf of lion
+robin hoods bay
+gulf of corryvreckan
+gulf of ob
+bay of plenty
+lituya bay
+saronic gulf
+false bay
+bristol bay
+gulf of khambhat
+gulf of fonseca
+gulf of corinth
+gulf of kutch
+morecambe bay
+hauraki gulf
+gulf of alexandretta
+german bight
+gulf of trieste
+phang nga bay
+gulf of cadiz
+gulf of gonave
+mobile bay
+cam ranh bay
+gulf of honduras
+table bay
+gulf of paria
+gulf of patras
+kvarner gulf
+bay of campeche
+frobisher bay
+disko bay
+galway bay
+souda bay
+ungava bay
+spencer gulf
+gdansk bay
+elliott bay
+heligoland bight
+ambracian gulf
+suruga bay
+moreton bay
+galveston bay
+cardigan bay
+thermaic gulf
+leyte gulf
+maputo bay
+hangzhou bay
+gulf of taranto
+abu qir bay
+gulf of bahrain
+kola bay
+lingayen gulf
+gulf of venice
+gulf of venezuela
+osaka bay
+korea bay
+dublin bay
+bay of gibraltar
+algoa bay
+gulf of gabes
+bantry bay
+gulf of salerno
+jiaozhou bay
+gulf st vincent
+bounty bay
+peter the great gulf
+milne bay
+avacha bay
+cenderawasih bay
+gulf of darien
+gulf of tadjoura
+queen maud gulf
+gulf of penas
+gulf of tunis
+gulf of tehuantepec
+bay of all saints
+gulf of genoa
+gulf of uraba
+bay of kiel
+amundsen gulf
+bay of cadiz
+tallinn bay
+gulf of izmit
+gulf of morbihan
+jade bight
+gulf of anadyr
+gulf of papua
+gulf of martaban
+kandalaksha gulf
+haifa bay
+bay of mecklenburg
+gulf of piran
+bay of pomerania
+hope bay
+ise bay
+malian gulf
+yenisei gulf
+gulf of guayaquil
+bay of lubeck
+gulf of izmir
+laconian gulf
+gulf of saros
+vahsel bay
+donegal bay
+gulf of antalya
+argolic gulf
+bay of vlore
+moro gulf
+liaodong bay
+coronation gulf
+terra nova bay
+bay of bangkok
+brunei bay
+neva bay
+davao gulf
+luderitz bay
+pagasetic gulf
+taganrog bay
+chetumal bay
+shelikhov gulf
+san diego bay
+prydz bay
+dvina bay
+dingle bay
+vyborg bay
+gulf of nicoya
+antongil bay
+onega bay
+melville bay
+marguerite bay
+ussuri bay
+gulf of gokova
+mirabello bay
+gulf of valencia
+gulf of hammamet
+akrotiri bay
+gulf of girolata
+amur bay
+east korea bay
+turkmenbasy gulf
+gulf of guacanayabo
+penzhina bay
+gulf of gaeta
+bay of puck
+sulzberger bay
+uchiura bay
+sevastopol bay
+san jorge gulf
+new york bay
+lutzow holm bay
+tiksi bay
+pechenga bay
+matsalu bay
+kalamita bay
+bay of wismar
+mutsu bay
+gulf of corcovado
+messenian gulf
+jakarta bay
+gulf of roses
+san pablo bay
+chaleur bay
+jervis bay
+mont saint michel bay
+saldanha bay
+k ge bay
+buzzards bay
+suisun bay
+singitic gulf
+olyutor gulf
+toronean gulf
+taman bay
+khaypudyr bay
+episkopi bay
+olenyok gulf
+placentia bay
+gulf of saint malo
+caswell bay
+baydaratskaya bay
+karkinit bay
+khatanga gulf
+bay of baku
+morphou bay
+chaunskaya bay
+huon gulf
+bay of san miguel
+strymonian gulf
+gulf of asinara
+gulf of pozzuoli
+clew bay
+korfa bay
+toyama bay
+arcachon bay
+gulf of euboea
+golfo dulce costa rica
+commonwealth bay
+amundsen bay
+gulf of la spezia
+motovsky gulf
+bay of palma
+nordvik bay
+gulf of manfredonia
+biscayne bay
+golfo di cagliari
+lower new york bay
+norwegian bay
+samana bay
+gulf of odesa
+gulf of tolo
+florida bay
+bombetoka bay
+middendorff bay
+swansea bay
+golfo nuevo
+gulf of gorgan
+gulf of kusadas
+kamchatka bay
+narva bay
+bay of greifswald
+aniva bay
+gulf of burgas
+sakhalin gulf
+parnu bay
+anibare bay
+van diemen gulf
+admiralty bay
+santa monica bay
+gulf of candarl
+wilhelmina bay
+hanauma bay
+matagorda bay
+kagoshima bay
+ramla bay
+temryuk bay
+bay of bakar
+kula gulf
+english bay
+baia de sao marcos
+albay gulf
+hawke bay
+nagaev bay
+newark bay
+nakhodka bay
+pyasina bay
+ambarchik bay
+curio bay
+kuwait bay
+bay of santander
+gulf of catania
+tugur bay
+wakasa bay
+gulf of batabano
+laizhou bay
+mikawa bay
+gulf of varna
+famagusta bay
+mezen bay
+uda bay
+amatique bay
+gulf of kyparissia
+omura bay
+vincennes bay
+dalian bay
+hiroshima bay
+san matias gulf
+tralee bay
+gulf of policastro
+makadi bay
+gulf of fethiye
+dallmann bay
+lagonoy gulf
+cape cod bay
+king haakon bay
+gulf of oristano
+ragay gulf
+ormoc bay
+yahorlyk bay
+hakata bay
+erebus bay
+khroma bay
+quiberon bay
+lazurnaya bay
+corral bay
+bay of tangier
+conception bay
+liverpool bay
+providence bay
+pechora bay
+koporye bay
+gulf of ancud
+gydan bay
+buor khaya gulf
+gulf of squillace
+chosha bay
+anabar bay
+taymyr gulf
+karaginsky gulf
+luga bay
+gulf of patience
+astrolabe bay
+geographe bay
+yos sudarso bay
+carmarthen bay
+robertson bay
+alofi bay
+yakutat bay
+omulyakh bay
+flandres bay
+hughes bay
+edward viii bay
+charcot bay
+corio bay
+possession bay
+panay gulf
+kolyma bay
+gulf of gemlik
+killala bay
+yuratski bay
+princess charlotte bay
+lyme bay
+saint george bay
+gwatar bay
+cardiff bay
+naama bay
+academy bay
+kizlyar bay
+walker bay
+batumi bay
+kronotsky gulf
+gizhigin bay
+kolyuchin bay
+yana bay
+bay of arabat
+kolyma gulf
+posyet bay
+kresta bay
+taui bay
+gelendzhik bay
+bight of benin
+plymouth bay
+casco bay
+penobscot bay
+frenchman bay
+passamaquoddy bay
+cobscook bay
+machias bay
+saco bay
+ipswich bay
+boston bay
+quincy bay
+dorchester bay
+duxbury bay
+greenwich bay
+little narragansett bay
+great south bay
+peconic bay
+gardiners bay
+shinnecock bay
+moriches bay
+great peconic bay
+oyster bay
+raritan bay
+sandy hook bay
+barnegat bay
+great bay
+rehoboth bay
+indian river bay
+assawoman bay
+sinepuxent bay
+chincoteague bay
+mobjack bay
+onslow bay
+long bay
+winyah bay
+bulls bay
+apalachee bay
+apalachicola bay
+st andrew bay
+choctawhatchee bay
+pensacola bay
+escambia bay
+perdido bay
+barataria bay
+terrebonne bay
+atchafalaya bay
+vermilion bay
+trinity bay
+east bay
+west bay
+san antonio bay
+aransas bay
+copano bay
+corpus christi bay
+sarasota bay
+estero bay
+whitewater bay
+ponce de leon bay
+hillsborough bay
+old tampa bay
+half moon bay
+bodega bay
+tomales bay
+drakes bay
+humboldt bay
+morro bay
+san pedro bay
+mission bay
+coos bay
+tillamook bay
+yaquina bay
+willapa bay
+bellingham bay
+padilla bay
+skagit bay
+commencement bay
+kachemak bay
+resurrection bay
+glacier bay
+kuskokwim bay
+norton bay
+prudhoe bay
+harrison bay
+camden bay
+kaneohe bay
+hilo bay
+kealakekua bay
+maunalua bay
+grand traverse bay
+green bay
+saginaw bay
+thunder bay
+georgian bay
+little traverse bay
+sandusky bay
+maumee bay
+chequamegon bay
+keweenaw bay
+whitefish bay
+sturgeon bay
+big bay de noc
+little bay de noc
+irondequoit bay
+presque isle bay
+hamilton bay
+nottawasaga bay
+bay of quinte
+gaspe bay
+bay of islands
+notre dame bay
+bonavista bay
+st marys bay
+fortune bay
+bay d espoir
+white bay
+mahone bay
+st margarets bay
+chedabucto bay
+chignecto bay
+committee bay
+wager bay
+repulse bay
+mackenzie bay
+franklin bay
+darnley bay
+banderas bay
+magdalena bay
+bahia de los angeles
+bay of la paz
+acapulco bay
+ascension bay
+bay of honduras
+gulf of mosquitos
+gulf of chiriqui
+bay of panama
+gulf of san miguel
+gulf of morrosquillo
+bay of cartagena
+gulf of cariaco
+paranagua bay
+sepetiba bay
+ilha grande bay
+bay of marajo
+sao marcos bay
+samborombon bay
+bahia blanca
+bahia grande
+gulf of arauco
+bay of valparaiso
+bay of concepcion
+bahia inutil
+bay of paracas
+callao bay
+montego bay
+bay of matanzas
+cienfuegos bay
+bay of nipe
+bay of cardenas
+bay of ocoa
+bay of ponce
+mayaguez bay
+jobos bay
+carlisle bay
+grand anse bay
+marigot bay
+rodney bay
+kotor bay
+bay of pozzuoli
+gulf of sant eufemia
+gulf of gioia
+gulf of tigullio
+gulf of follonica
+gulf of orosei
+gulf of palermo
+gulf of castellammare
+gulf of noto
+gulf of gela
+gulf of saint tropez
+bay of cannes
+baie des anges
+bay of villefranche
+gulf of ajaccio
+gulf of porto
+gulf of valinco
+gulf of saint florent
+bay of calvi
+gulf of sant jordi
+bay of alicante
+bay of algeciras
+bay of malaga
+bay of almeria
+bay of pollensa
+bay of alcudia
+bay of santona
+bay of la concha
+bay of txingudi
+bay of vigo
+bay of arousa
+bay of ferrol
+bay of a coruna
+bay of cascais
+bay of setubal
+bay of lagos
+bay of audierne
+bay of douarnenez
+bay of brest
+bay of morlaix
+bay of saint brieuc
+bay of the seine
+bay of somme
+bay of bourgneuf
+bay of lannion
+tremadog bay
+caernarfon bay
+colwyn bay
+whitesand bay
+st ives bay
+mounts bay
+falmouth bay
+tor bay
+weymouth bay
+poole bay
+studland bay
+christchurch bay
+pevensey bay
+herne bay
+pegwell bay
+filey bay
+bridlington bay
+druridge bay
+bamburgh bay
+luce bay
+wigtown bay
+scapa bay
+bay of laig
+killiney bay
+sligo bay
+kenmare bay
+dundalk bay
+dungarvan bay
+tramore bay
+courtmacsherry bay
+ballycotton bay
+youghal bay
+hano bay
+laholm bay
+skelder bay
+inglefield gulf
+chesha bay
+tauyskaya bay
+sakhalin bay
+vostok bay
+olga bay
+golden horn bay
+ishikari bay
+sendai bay
+matsushima bay
+beppu bay
+nanao bay
+maizuru bay
+tosa bay
+gwangyang bay
+jinhae bay
+masan bay
+asan bay
+gyeonggi bay
+yeongil bay
+xiangshan bay
+sanmen bay
+quanzhou bay
+xiamen bay
+daya bay
+mirs bay
+deep bay
+lan ha bay
+bai tu long bay
+nha trang bay
+vung ro bay
+da nang bay
+chalong bay
+ao nang bay
+maya bay
+kompong som bay
+lamon bay
+illana bay
+sarangani bay
+honda bay
+puerto princesa bay
+coron bay
+bacuit bay
+banten bay
+pelabuhan ratu bay
+bintuni bay
+collingwood bay
+hervey bay
+keppel bay
+shoalwater bay
+halifax bay
+cleveland bay
+albatross bay
+cambridge gulf
+roebuck bay
+exmouth gulf
+esperance bay
+encounter bay
+western port bay
+discovery bay
+portland bay
+twofold bay
+batemans bay
+broken bay
+byron bay
+storm bay
+frederick henry bay
+wineglass bay
+great oyster bay
+bay of fires
+poverty bay
+tasman bay
+cloudy bay
+pegasus bay
+canterbury bight
+south taranaki bight
+north taranaki bight
+palliser bay
+back bay mumbai
+trincomalee bay
+arugam bay
+mirissa bay
+gulf of salwah
+gulf of masirah
+gulf of mersin
+gulf of kusadasi
+gulf of edremit
+bay of sinop
+bay of samsun
+bay of varna
+gulf of odessa
+balaklava bay
+feodosia bay
+novorossiysk bay
+tsemes bay
+kazakh gulf
+mangyshlak bay
+komsomolets bay
+agrakhan bay
+north euboean gulf
+south euboean gulf
+gulf of kavala
+gulf of mirabello
+chania bay
+bay of navarino
+phaleron bay
+gulf of vlore
+bay of durres
+drin gulf
+kastela bay
+bay of mali ston
+gulf of bomba
+bay of algiers
+bay of oran
+bay of bejaia
+bay of agadir
+dakhla bay
+bay of arguin
+bay of hann
+corisco bay
+bay of luanda
+walvis bay
+mossel bay
+plettenberg bay
+st francis bay
+st helena bay
+sofala bay
+inhambane bay
+pemba bay
+narinda bay
+diego suarez bay
+ambaro bay
+mahajanga bay
+formosa bay
+ungwana bay
+chake chake bay
+bay of mahe
+grand baie
+tamarin bay
+bay of saint paul
+maxwell bay
+erebus and terror gulf
+eckernforde bay
+taz bay
+faddey bay
+ebelyakh bay
+selyakh bay
+ozernoy gulf
+nikolaya bay
+bay of whales
+bay of exploits
+kunda bay
+muuga bay
+haapsalu bay
+aarhus bay
+bay of marseille
+gulf of olbia
+gulf of alghero
+eleusis bay
+gulf of erdek
+gulf of gulluk
+gulf of hisaronu
+jounieh bay
+monastir bay
+gulf of arzew
+lobito bay
+gulf of zula
+bandon bay
+rach gia bay
+van phong bay
+zhanjiang bay
+yueqing bay
+luoyuan bay
+meizhou bay
+xinghua bay
+ago bay
+hakodate bay
+lavrentiya bay
+mechigmen bay
+gravesend bay
+flushing bay
+little neck bay
+manhasset bay
+huntington bay
+northport bay
+smithtown bay
+waquoit bay
+pleasant bay
+hingham bay
+muscongus bay
+blue hill bay
+englishman bay
+cobequid bay
+shepody bay
+hermitage bay
+st georges bay
+port au port bay
+lynnhaven bay
+san carlos bay
+rookery bay
+waccasassa bay
+ochlockonee bay
+bon secour bay
+biloxi bay
+caillou bay
+timbalier bay
+cote blanche bay
+christmas bay
+tres palacios bay
+lavaca bay
+espiritu santo bay
+mesquite bay
+nueces bay
+oso bay
+oxwich bay
+rhossili bay
+port eynon bay
+fishguard bay
+barmouth bay
+red wharf bay
+holyhead bay
+conwy bay
+bigbury bay
+start bay
+babbacombe bay
+whitsand bay
+veryan bay
+gerrans bay
+st austell bay
+barnstaple bay
+bridgwater bay
+porlock bay
+swanage bay
+worbarrow bay
+sandwich bay
+runswick bay
+alnmouth bay
+embleton bay
+budle bay
+belhaven bay
+aberlady bay
+largo bay
+lunan bay
+cruden bay
+sinclairs bay
+dunnet bay
+balnakeil bay
+enard bay
+gruinard bay
+achmelvich bay
+applecross bay
+kilchattan bay
+rothesay bay
+kames bay
+irvine bay
+ballantrae bay
+lamlash bay
+brodick bay
+machrihanish bay
+saligo bay
+laggan bay
+machir bay
+kiloran bay
+calgary bay
+tobermory bay
+oban bay
+ardmucknish bay
+bay of skaill
+clifden bay
+ballinakill bay
+blacksod bay
+broadhaven bay
+brandon bay
+ballinskelligs bay
+roaringwater bay
+dunmanus bay
+clonakilty bay
+bannow bay
+ballyteige bay
+dundrum bay
+whiterocks bay
+inver bay
+gweebarra bay
+trawbreaga bay
+sheephaven bay
+mulroy bay
+ballyness bay
+brittas bay
+st brides bay
+waratah bay
+venus bay
+lady bay
+apollo bay
+guichen bay
+rivoli bay
+lacepede bay
+holdfast bay
+streaky bay
+smoky bay
+fowlers bay
+coffin bay
+sleaford bay
+nepean bay
+israelite bay
+two peoples bay
+flinders bay
+hamelin bay
+koombana bay
+nickol bay
+pender bay
+collier bay
+napier broome bay
+vansittart bay
+fog bay
+shoal bay
+chambers bay
+blue mud bay
+caledon bay
+buckingham bay
+arnhem bay
+castlereagh bay
+boucaut bay
+junction bay
+limmen bight
+rockingham bay
+upstart bay
+edgecumbe bay
+bustard bay
+wreck bay
+disaster bay
+trial bay
+norfolk bay
+pirates bay
+fortescue bay
+adventure bay
+recherche bay
+anson bay
+ringarooma bay
+clifford bay
+te waewae bay
+karamea bight
+tolaga bay
+tokomaru bay
+doubtless bay
+rangaunu bay
+spirits bay
+tom bowling bay
+great exhibition bay
+bream bay
+mercury bay
+hicks bay
+kino bay
+tortugas bay
+asuncion bay
+sebastian vizcaino bay
+navachiste bay
+santa maria bay
+bluefields bay
+morant bay
+annotto bay
+negril bay
+fort liberte bay
+jacmel bay
+neiba bay
+aguilas bay
+guanica bay
+road bay
+simpson bay
+orient bay
+grand case bay
+prince rupert bay
+soufriere bay
+tyrrel bay
+scarborough bay
+man of war bay
+courland bay
+chaguaramas bay
+santiago de cuba bay
+mariel bay
+havana bay
+nuevitas bay
+gulf of cazones
+bight of acklins
+bight of abaco
+tayabas bay
+batangas bay
+balayan bay
+nasugbu bay
+sorsogon bay
+tabaco bay
+baler bay
+dingalan bay
+palanan bay
+dasol bay
+bacoor bay
+puerto galera bay
+pagbilao bay
+calauag bay
+asid gulf
+carigara bay
+sogod bay
+panguil bay
+iligan bay
+macajalar bay
+gingoog bay
+butuan bay
+pujada bay
+sibuguey bay
+dumanquilas bay
+pagadian bay
+ulugan bay
+taytay bay
+imuruan bay
+lampung bay
+semangka bay
+kau bay
+buli bay
+weda bay
+ambon bay
+kupang bay
+saleh bay
+bima bay
+benoa bay
+prigi bay
+grajagan bay
+marudu bay
+darvel bay
+cowie bay
+sandakan bay
+labuk bay
+veal renh bay
+ganh rai bay
+phan thiet bay
+phan rang bay
+xuan dai bay
+dung quat bay
+chan may bay
+lang co bay
+dien chau bay
+tien yen bay
+fangcheng bay
+qinzhou bay
+tieshan bay
+leizhou bay
+hailing bay
+guanghai bay
+honghai bay
+jieshi bay
+dongshan bay
+weitou bay
+shenhu bay
+sansha bay
+haizhou bay
+weihai bay
+garorim bay
+cheonsu bay
+hampyeong bay
+gamak bay
+ulsan bay
+hamhung bay
+wonsan bay
+kyongsong bay

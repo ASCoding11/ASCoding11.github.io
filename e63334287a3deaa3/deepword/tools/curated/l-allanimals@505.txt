@@ -73,8 +73,6 @@ gopher
 nutria
 jerboa
 dugong
-okapie
-narwal
 gentoo
 heifer
 piglet
@@ -110,3 +108,32 @@ takahe
 panther
 husky
 tasmanian devil
+giraffe
+zebra
+horse
+dolphin
+penguin
+eagle
+wolf
+koala
+gorilla
+cheetah
+leopard
+llama
+gazelle
+meerkat
+sloth
+peacock
+sparrow
+seagull
+vulture
+wallaby
+lemur
+tapir
+okapi
+narwhal
+piranha
+axolotl
+human
+red river hog
+liard

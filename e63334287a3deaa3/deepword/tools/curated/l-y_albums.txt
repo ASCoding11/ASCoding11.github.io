@@ -42,3 +42,6 @@ Tapestry
 Off the Wall
 Random Access Memories
 The Joshua Tree
+
+[drop]
+burzum

@@ -53,3 +53,16 @@ Copernicus
 Chopin
 Rachmaninoff
 Brzezinski
+
+[drop]
+dikici
+klusak
+michalik
+nykodym
+rovensky
+slaby
+gruzinova
+pleskac
+lavrinovic
+latkovskis
+muhadow

@@ -39,3 +39,6 @@ Rapid București
 Rijeka
 Levski Sofia
 Aris
+
+[drop]
+budapesti

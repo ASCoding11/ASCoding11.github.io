@@ -45,3 +45,6 @@ Garden eel
 Archerfish
 Arapaima
 Lionfish
+
+[drop]
+swamp

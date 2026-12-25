@@ -226,7 +226,6 @@ Firefighters
 Fire truck
 Ambulance
 Tow truck
-Snow plow
 Road crew
 Traffic cop
 Lifeguard
@@ -518,7 +517,6 @@ Icy roads
 Black ice
 Graupel
 Hailstones
-Snow
 Slush
 Rain shower
 Showers
@@ -640,7 +638,6 @@ Chalk drawings
 Smudged chalk
 Washing away chalk
 Bubbles
-Water balloons
 Sprinkler
 Kiddie pool
 Bucket filling
@@ -700,9 +697,6 @@ Barbed wire
 Puddle on the porch
 Doormat
 Wet doormat
-Boot tray
-Mudroom
-Coat hook
 Hood up
 Hoodie strings
 Collar up
@@ -752,7 +746,6 @@ Bib overalls
 Waders
 Fishing waders
 Hip waders
-Snow pants
 Splash suit
 Puddle suit
 Muddy buddy
@@ -866,9 +859,7 @@ Telephone pole
 Power lines
 Transformer
 Utility workers
-Electrician
 Roofer
-Plumber
 Rainwater
 Rain bucket
 Rainwater tank
@@ -885,7 +876,6 @@ Mom with umbrella
 Dad
 Grandma
 Teacher on recess duty
-Indoor recess sign
 Students
 School children
 Toddlers
@@ -933,13 +923,11 @@ Rain app
 Weather forecast
 Weather map
 Radar
-Barometer
 Thermometer
 Rain gauge filling|rain gauge full
 Weather vane
 Windsock
 Anemometer
-Hygrometer
 Weather station
 Meteorologist
 Storm chaser
@@ -959,6 +947,5 @@ Shovel
 Rake
 Wheelbarrow
 Hose
-Trowel
 Garden gloves
 Muddy gloves

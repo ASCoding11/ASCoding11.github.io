@@ -363,10 +363,6 @@ Saban
 Azorean
 Madeiran
 Canarian|Canary Islander
-Majorcan|Mallorcan
-Shetlander
-Orcadian
-Hebridean
 Tristanian
 Ascension Islander
 Chagossian
@@ -388,9 +384,6 @@ Aragonese
 Asturian
 Valencian
 Navarrese
-Cantabrian
-Extremaduran
-Murcian
 Leonese
 Occitan
 Provençal
@@ -405,7 +398,6 @@ Tuscan
 Genoese|Ligurian
 Florentine
 Roman
-Milanese
 Calabrian
 Apulian
 Umbrian
@@ -414,8 +406,6 @@ South Tyrolean
 Friulian
 Swabian
 Franconian
-Westphalian
-Rhinelander
 Hessian
 Thuringian
 Pomeranian
@@ -587,7 +577,6 @@ South Vietnamese
 North Vietnamese
 Inner Mongolian
 Cantonese
-Shanghainese
 Baloch|Balochi
 Pashtun
 Sindhi
@@ -639,64 +628,15 @@ Pannonian
 Sarmatian
 Armorican
 Aquitanian
-Bearnese|Béarnais
-Picard
-Champenois
-Lorrainer|Lorrain
-Vendean
-Angevin
-Poitevin
-Auvergnat
-Riojan
-Algarvian
-Alentejan
-Minhoto
-Zeelander
-Groninger
-Gelderlander
-Jutlander
-Bornholmer
-Gotlander
-Smålander
-Dalecarlian
-Ostrobothnian
-Savonian
-Tavastian
 Ingrian
 Vepsian
 Latgalian
 Curonian
 Mazovian
-Masurian
-Podolian
-Volhynian
 Bukovinian
 Bessarabian
-Carinthian
-Styrian
-Salzburger
-Vorarlberger
-Ticinese
 Romansh
 Ladin
-Aostan|Valdostan
-Triestine
-Sienese
-Pisan
-Bolognese
-Ferrarese
-Mantuan
-Paduan
-Veronese
-Bergamasque
-Abruzzese
-Molisan
-Lucanian
-Salentine
-Peloponnesian
-Thessalian
-Ionian
-Rhodian
 Pontic|Pontic Greek
 Cappadocian
 Anatolian
@@ -719,7 +659,6 @@ Chukchi
 Koryak
 Khanty
 Mansi
-Gozitan
 
 # ---- third pass: more peoples, regional and state demonyms, and short names people give
 Arab|arabian
@@ -790,11 +729,6 @@ Telugu
 Kannadiga
 Malayali
 Odia|oriya
-Bihari
-Rajasthani
-Haryanvi
-Garhwali
-Kumaoni
 Dogra
 Konkani
 Manipuri|meitei
@@ -811,9 +745,6 @@ Saraiki
 Hakka
 Hokkien
 Teochew
-Sichuanese
-Hunanese
-Taishanese
 Han|han chinese
 Zhuang
 Hui
@@ -884,85 +815,10 @@ Aboriginal Australian|aboriginal|aborigine
 Torres Strait Islander
 Marquesan
 Futunan
-Alabamian
-Alaskan
-Arizonan
-Arkansan
-Californian
-Coloradan
-Delawarean
-Floridian
-Idahoan
-Illinoisan
-Hoosier|indianan
-Iowan
-Kansan
-Kentuckian
-Louisianian|louisianan
-Mainer
-Marylander
-Michigander|michiganian
-Minnesotan
-Mississippian
-Missourian
-Montanan
-Nebraskan
-Nevadan
-New Hampshirite
-New Jerseyan|new jerseyite
-New Mexican
-New Yorker
-North Carolinian
-North Dakotan
-Ohioan
-Oklahoman
-Oregonian
-Pennsylvanian
-Rhode Islander
-South Carolinian
-South Dakotan
-Tennessean
-Utahn|utahan
-Vermonter
-Virginian
-Washingtonian
-West Virginian
-Wisconsinite
-Wyomingite
-Albertan
-British Columbian
-Manitoban
-New Brunswicker
-Nova Scotian
-Ontarian
-Prince Edward Islander
-Saskatchewanian
-Yukoner
-Nunavummiut
-Labradorian
-Queenslander
-Tasmanian
-Victorian
-Western Australian
-South Australian
-Territorian
-Carioca
-Paulista
-Gaucho
-Porteño|porteno
 Kiwi
 Scot|scots
 Yank|yankee
 Canuck
-Scouser|liverpudlian
-Geordie
-Cockney
-Londoner
-Parisian
-Dubliner
-Glaswegian
-Viennese
-Berliner
 
 [drop]
 # Country names from the data that duplicate a nationality the list has (their names move to it under [add]), and

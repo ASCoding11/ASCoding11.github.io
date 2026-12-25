@@ -647,3 +647,11 @@ Beef plate short rib
 Beef topside
 Beef silverside
 Beef blade
+
+[drop]
+cantonese spare ribs
+peking ribs
+black bean spare ribs
+jing du pork ribs
+steamed spare ribs
+wuxi spare ribs

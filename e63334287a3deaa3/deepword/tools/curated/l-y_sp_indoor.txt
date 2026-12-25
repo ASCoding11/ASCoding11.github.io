@@ -281,3 +281,6 @@ World Chase Tag|chase tag
 Slot car racing
 Drone soccer
 Tag
+
+[drop]
+camel wrestling

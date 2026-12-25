@@ -96,8 +96,6 @@ cobalt
 lysine
 lutein
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 lipid|lipids
@@ -183,8 +181,6 @@ Pectin
 Inulin
 Beta glucan
 Psyllium
-Lignin
-Gums
 Oligosaccharides
 Fructooligosaccharides|FOS
 Galactooligosaccharides|GOS
@@ -214,7 +210,6 @@ Gelatin
 Ornithine
 Citrulline
 Selenocysteine
-Pyrrolysine
 Hydroxyproline
 Glutathione
 Carnosine
@@ -224,9 +219,6 @@ Acetyl L-carnitine
 Betaine
 Nucleotides
 Hyaluronic acid
-Chondroitin
-Glucosamine
-MSM|methylsulfonylmethane
 Alpha lipoic acid
 CoQ10|ubiquinone|ubiquinol
 PQQ
@@ -251,9 +243,6 @@ Major minerals|macrominerals
 # (merged into trace element)
 Ultratrace minerals
 Lithium
-Strontium
-Tin
-Germanium
 Bicarbonate
 Phosphate|phosphates
 Sulfate
@@ -271,32 +260,8 @@ Hydration
 Energy
 Kilojoules
 phytochemicals
-Plant sterols|phytosterols
-Stanols
-Resveratrol
-Quercetin
-Catechins
-EGCG
-Curcumin
-Sulforaphane
-Isoflavones
-Genistein
-Daidzein
-Lignans
-Ellagic acid
-Hesperidin
-Rutin
-Kaempferol
-Apigenin
-Luteolin
-Naringenin
-Proanthocyanidins
-Tannins
-Chlorophyll
 Carotene
 Xanthophylls
-Allicin
-Capsaicin
 Omega fatty acids
 Vitamin A palmitate
 Multivitamin|multivitamins
@@ -483,21 +448,11 @@ Magnesium supplement
 Potassium supplement
 Microminerals
 Fiber supplement
-Net carbs
-Polyols
-Raffinose
-Stachyose
-Xylose
-Arabinose
 Arabinoxylan
 Glucomannan
-Guar gum
-Gum arabic|acacia fiber
 Fructan
 Dextrin
 Wheat dextrin
-Polydextrose
-Isomaltulose
 Isomaltooligosaccharides
 Xylooligosaccharides
 Human milk oligosaccharides
@@ -513,13 +468,9 @@ Linolenic acid
 Stearidonic acid
 Dihomo gamma linolenic acid
 Nervonic acid
-Behenic acid
 Arachidic acid
 Lignoceric acid
-Vaccenic acid
-Punicic acid
 Pentadecanoic acid|c15
-Margaric acid
 Omega 5
 Flaxseed oil
 Algae oil
@@ -529,10 +480,6 @@ MCT oil
 Phosphatidylinositol
 Phosphatidylethanolamine
 Sterols
-Beta sitosterol
-Campesterol
-Stigmasterol
-Squalene
 HDL cholesterol
 Lipoproteins
 Soy protein
@@ -546,19 +493,13 @@ Lean protein
 Dietary protein
 Amino acid supplement
 Conditionally essential amino acids
-Theanine
-GABA
-Beta hydroxy beta methylbutyrate|hmb
 Citrulline malate
-Arginine alpha ketoglutarate
 Alpha ketoglutarate
 N acetylcysteine|nac
 S adenosylmethionine|same
 Dimethylglycine
 Trimethylglycine
 Phosphocreatine
-Anserine
-5 HTP|5 hydroxytryptophan
 D ribose
 Nucleic acids
 Purines
@@ -566,7 +507,6 @@ Pyrimidines
 Uridine
 Cytidine
 CDP choline|citicoline
-Alpha GPC
 Choline bitartrate
 D chiro inositol
 Inositol hexaphosphate|phytic acid|ip6
@@ -574,91 +514,13 @@ NADH
 Nicotinamide mononucleotide
 Heme
 Carnitine tartrate
-Lutein esters
 Meso zeaxanthin
-Phytoene
-Phytofluene
-Capsanthin
-Violaxanthin
-Neoxanthin
-Bixin
-Crocin
-Crocetin
-Anthocyanidins
-Cyanidin
-Delphinidin
-Pelargonidin
-Malvidin
-Peonidin
-Petunidin
-Flavonols
-Flavanols
-Flavones
-Flavanones
-Isoflavonoids
-Myricetin
-Fisetin
-Isorhamnetin
-Naringin
-Eriodictyol
-Epicatechin
-Epigallocatechin
-Theaflavins
-Thearubigins
-Procyanidins
-Chlorogenic acid
-Caffeic acid
-Ferulic acid
-Gallic acid
-Coumaric acid
-Sinapic acid
-Rosmarinic acid
-Phenolic acids
-Stilbenes
-Pterostilbene
-Glycitein
-Secoisolariciresinol
-Coumestrol
-Punicalagin
-Ellagitannins
-Glucosinolates
-Indole 3 carbinol
-Diindolylmethane|dim
-Isothiocyanates
-Alliin
-Diallyl disulfide
-Gingerol
-Shogaol
-Piperine
-Betalains
-Betanin
-Betacyanin
-Phycocyanin
-Saponins
-Oleuropein
-Hydroxytyrosol
-Tyrosol
-Oleocanthal
-Silymarin
-Berberine
-Theobromine
-Phytoestrogens
-Carnosic acid
-Ursolic acid
-Oleanolic acid
 Lycopene supplement
 Nitrates
 Dietary nitrate
 Carbon
 Hydrogen
 Enzymes
-Digestive enzymes
-Bromelain
-Papain
-Lactase
-Amylase
-Lipase
-Protease
 Cofactors
 Coenzymes
 Coenzyme A
@@ -666,8 +528,6 @@ Lipoate
 Synbiotics
 Essential nutrients
 Nutrients
-Supplements
-Dietary supplement
 Vitamin gummies
 Vitamin tablets
 Folate supplement
@@ -676,12 +536,6 @@ Omega 3 supplement
 Zinc lozenges
 Electrolyte tablets
 Oral rehydration salts
-Free radical scavengers
-Green tea extract
-Grape seed extract
-Pine bark extract|pycnogenol
-Glucosamine sulfate
-Chondroitin sulfate
 Orthosilicic acid
 Biotin supplement
 K2
@@ -772,7 +626,6 @@ Sea minerals
 Dietary cholesterol
 Dietary carbohydrate
 Dietary sugar
-Added sugars
 Free sugars
 Intrinsic sugars
 Grape sugar
@@ -792,18 +645,12 @@ Oat bran
 Wheat bran
 Rice bran
 Psyllium husk
-Partially hydrolyzed guar gum
-Acacia gum
-Locust bean gum
 Oat beta glucan
 Yeast beta glucan
 Mannan oligosaccharides
 Pectic oligosaccharides
 Soy oligosaccharides
 Resistant dextrin
-Resistant maltodextrin
-Palatinose
-Food energy
 Metabolic water
 Water intake
 Electrolyte water
@@ -846,7 +693,6 @@ Follow on milk
 Protein shake
 Amino acids supplement
 EAA|eaas
-L theanine
 L citrulline
 L ornithine
 L proline
@@ -858,9 +704,6 @@ Acetyl tyrosine
 N acetyl tyrosine
 Glycine propionyl carnitine
 Propionyl l carnitine
-Creatine HCL
-Creatine ethyl ester
-Buffered creatine
 Creatine phosphate
 Beta alanine supplement
 Citrulline supplement

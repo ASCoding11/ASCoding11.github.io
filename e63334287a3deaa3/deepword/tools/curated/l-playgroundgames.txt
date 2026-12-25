@@ -163,8 +163,6 @@ blind mans bluff
 # The Indian team chasing game where chasers sit in a row and take turns.
 kho kho
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 wheelbarrow|wheelbarrows
@@ -363,7 +361,6 @@ basketball shooting
 shooting hoops
 free throws
 lay ups
-ball games
 bounce and catch
 clapping catch
 dodge the ball
@@ -707,14 +704,11 @@ lions and tigers
 cheese and crackers
 traffic cop
 human knot
-group hug
 macarena
 chicken dance
 conga
 cha cha slide
 dancing
-singing
-cheerleading
 gymnastics
 tumbling
 tennis
@@ -722,11 +716,7 @@ badminton
 table tennis
 ping pong
 pickleball
-golf
-mini golf
-crazy golf
 field hockey
-ice hockey
 floor hockey
 lacrosse
 rugby
@@ -1242,7 +1232,6 @@ Sledding
 Snow angels
 Snow fort
 Igloo building
-Ice skating
 Tobogganing
 Hill rolling|rolling down hills
 Cartwheel races
@@ -1256,8 +1245,6 @@ Long jump
 Standing long jump
 High jump
 Hurdles
-Fun run
-Sports day
 Touch footy
 Bubble soccer
 Sock wrestling
@@ -1307,7 +1294,6 @@ Top Trumps
 Yu-Gi-Oh
 Paper planes race
 MASH
-Dot to dot|dots and boxes
 Battleships
 Pencil fighting
 Paper football|flick football
@@ -1341,7 +1327,6 @@ Twenty questions
 I went to the market
 Alphabet game
 Word chain
-Tongue twisters
 Story chain
 Pass the message
 Grapevine
@@ -1573,7 +1558,6 @@ Gaelic football
 Road hockey
 Ball hockey
 Shinny
-Pond hockey
 Broomball
 Mini hockey
 Unihoc|floorball

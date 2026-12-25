@@ -146,7 +146,9 @@ const GW = new Map();
 const famOf = names => { let b = null; for (const n of names) { const v = FAM.get(n); if (v != null && (b == null || v > b)) b = v; } return b; };
 
 // ------------------------------------------------------------------ cleaning names from Wikidata
-const clean = s => String(s || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[;:|]/g, ' ').replace(/\s+/g, ' ').trim();
+// A name whose bracket was cut away can end in a dash or an open bracket ("Moydite-(Y)"): that end goes too.
+const clean = s => String(s || '').replace(/\s*\([^)]*\)\s*/g, ' ').replace(/[;:|]/g, ' ').replace(/\s+/g, ' ').trim()
+  .replace(/^([^-].{3,}?)[-–,_[(]+$/, (m, n) => (/ -/.test(n) ? m : n));
 const looksLikeId = s => /^Q\d+$/.test(s) || /^[A-Z]{2,5}\d/.test(s);
 // [shown, spelling, ...] from a label and a '|'-separated string of other names. opts: maxAlts the most names kept,
 // the shown one included (10); digits: keep spellings with three or more digits in a row; hand: hand-checked names

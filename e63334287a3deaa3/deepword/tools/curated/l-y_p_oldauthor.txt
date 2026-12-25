@@ -43,3 +43,401 @@ Zora Neale Hurston
 Washington Irving
 Johanna Spyri
 Geoffrey Chaucer
+
+[drop]
+buddha
+socrates
+george washington
+otto von bismarck
+henry ford
+sarah bernhardt
+leonhard euler
+giuseppe verdi
+frank lloyd wright
+john quincy adams
+herbert hoover
+james monroe
+james a garfield
+william howard taft
+martin van buren
+grover cleveland
+benjamin harrison
+nero
+robert schumann
+abu bakr
+antoine lavoisier
+napoleon iii
+franz liszt
+felix mendelssohn
+tycho brahe
+mehmed ii
+justinian i
+edgar degas
+leo xiii
+pierre de coubertin
+hadrian
+claudius
+harriet tubman
+isadora duncana
+aisha
+armand jean du plessis duc de richelieu
+wassily kandinsky
+husayn ibn ali
+fatima
+georges clemenceau
+humphry davy
+william ewart gladstone
+william thomson 1st baron kelvin
+samuel finley breese morse
+harun al rashid
+klemens von metternich
+innocent iii
+charles maurice de talleyrand perigord
+edward vi of england
+camillo benso di cavour
+gregory vii
+muawiya i
+selim i
+arthur balfour
+francisco pizarro
+urban viii
+piet mondrian
+francis xavier
+syngman rhee
+boniface viii
+alexander iii
+hurrem sultan
+justus von liebig
+charles the bald
+christina of sweden
+gregory ix
+gregory ii
+leo iii
+bayezid i
+arnold schoenberg
+gelasius i
+gregory iii
+damasus i
+charles iv
+gregory iv
+honorius i
+sylvester ii
+john xii
+pedro i of brazil
+carl maria von weber
+john viii
+d w griffith
+liberius
+paul i
+bartolome esteban murillo
+hormisdas
+benedict ii
+martin v
+humayun
+gregory viii
+pelagius ii
+john i
+leo iv
+gregory v
+paschal i
+celestine i
+john xxii
+john ii
+boniface v
+formosus
+anthony the great
+abdelkader el djezairi
+leo ii
+leo vi
+cnut the great
+benedict i
+ramsay macdonald
+marinus i
+leo viii
+pelagius i
+benedict iii
+leo ix
+boniface i
+gregory x
+eugene iii
+john ix
+john x
+john iv
+john vii
+nicholas i
+callixtus ii
+alexander ii
+khalid ibn al walid
+wu zetian
+celestine iii
+imhotep
+anastasius i
+zachary
+agatho
+agapetus i
+clement vi
+felix iii
+aristide briand
+benedict iv
+abdulaziz
+charles g dawes
+osman ii
+murad iv
+gerardus mercator
+clement ii
+erich ludendorff
+ahmed i
+francois arago
+paschal ii
+john c calhoun
+boniface iv
+clement iii
+john xi
+lucius iii
+ahmed shahe durrani
+nicholas ii
+mehmed v
+john xv
+innocent ii
+charles richet
+henry iv
+godfrey of bouillon
+helmuth von moltke the elder
+constantine
+marinus ii
+urbain le verrier
+chulalongkorn
+john xix
+elizabeth blackwell
+lucius ii
+hilarius
+ahmed iii
+emperor wu of han
+jean philippe rameau
+agapetus ii
+victor iii
+james mcneill whistler
+honorius ii
+gelasius ii
+mumtaz mahal
+aminah
+william tecumseh sherman
+charles nicolle
+nicolas louis de lacaille
+elisabeth louise vigee le brun
+george canning
+afonso i of portugal
+marcus vipsanius agrippa
+lothair i
+gallienus
+james v of scotland
+tipu sultan
+louis agassiz
+eleftherios venizelos
+nadar
+otto ii
+otto iii
+richard owen
+pocahontas
+yazid i
+ernesto teodoro moneta
+fredrik bajer
+david brewster
+symon petliura
+eugene viollet le duc
+francisco i madero
+guido of arezzo
+ferdinand i of bulgaria
+john russell 1st earl russell
+germanicus
+cato the younger
+louis bonaparte
+manuel ii palaiologos
+kosem sultan
+anton denikin
+tomaso albinoni
+ferdinand de lesseps
+william h seward
+bernardo ohiggins
+james naismith
+feodor chaliapin
+johann heinrich lambert
+fath ali shah qajar
+henry iii
+george vancouver
+william wilberforce
+ludwig i of bavaria
+naser al din shah qajar
+henry vi
+adrien marie legendre
+thomas r marshall
+josef stefan
+thubten gyatso
+emil nolde
+carl larsson
+marie dressler
+emperor taizong of tang
+alfred deakin
+matthias jacob schleiden
+vasily vereshchagin
+walther rathenau
+jacques necker
+christian lous lange
+nicholas murray butler
+henry wilson
+zubayr ibn al awwam
+sebastien le prestre de vauban
+buffalo bill
+maria mitchell
+antonio egas moniz
+apelles
+antanas smetona
+david iv of georgia
+manuel de falla
+sancho i of portugal
+samuel goldwyn
+cesar cui
+george arliss
+charles w fairbanks
+paul deschanel
+al mansur
+philipp scheidemann
+milutin milankovic
+adolf erik nordenskiold
+dolley madison
+jerome lalande
+lorenzo ghiberti
+john marshall
+patrick henry
+periander
+amalasuntha
+chilon of sparta
+emile bernard
+william jennings bryan
+clara barton
+schuyler colfax
+peter iii of aragon
+william baffin
+augustine of canterbury
+daniel webster
+ismail pasha
+carl spitzweg
+marie leszczynska
+archibald primrose 5th earl of rosebery
+abd al muttalib
+theodore ii laskaris
+william lyon mackenzie king
+alma mahler
+jan evangelista purkyne
+jeanne dalbret
+ralph vaughan williams
+hiram bingham iii
+jan christiaan smuts
+maurice denis
+nur jahan
+1st dalai lama
+coenraad jacob temminck
+lothair iii
+henry van de velde
+eduard suess
+julia margaret cameron
+louisa adams
+pargal ibrahim pasha
+giovanni battista belzoni
+felix hausdorff
+mihrimah sultan
+wenceslaus ii of bohemia
+nurbanu sultan
+jan baptist van helmont
+clarence darrow
+al mahdi
+al walid ii
+emil hacha
+simon newcomb
+brendan the navigator
+maurice de vlaminck
+louis barthou
+aubrey beardsley
+hara takashi
+michiel de ruyter
+henry clay
+hafsa sultan
+emperor xuanzong of tang
+wanli
+cleobulus of lindos
+taksin
+hertha ayrton
+wilfrid laurier
+henry fuseli
+catherine of valois
+anna atkins
+lucretia mott
+john philip sousa
+sokollu mehmed pasa
+giovanni battista piranesi
+songtsan gampo
+george brinton mcclellan
+childebert ii
+gopal krishna gokhale
+jean sylvain bailly
+ismail ii
+alfonso ii of aragon
+james ii of aragon
+victoria of baden
+kaspar hauser
+benjamin thompson
+athalaric
+adalbert of prague
+daniel oconnell
+philip sheridan
+salvator rosa
+james gregory
+horace mann
+sherman alexie
+kwame alexander
+margaret peterson haddix
+annie ernaux
+gao xingjian
+liu cixin
+annie proulx
+mem fox
+garth nix
+maxine hong kingston
+max brallier
+jonathan auxier
+alexis wright
+helen oxenbury
+alexander mccall smith
+cj box
+grady hendrix
+alex michaelides
+jude deveraux
+alexandra bracken
+stephen baxter
+max brooks
+svetlana alexievich
+bernardo atxaga
+jose luis peixoto
+can xue
+mo xiang tong xiu
+xinran
+
+[add]
+Dante Alighieri|dante
+Fyodor Dostoevsky|dostoevsky
+John Steinbeck|steinbeck
+Jane Austen|austen
+George Orwell|orwell
+F. Scott Fitzgerald|fitzgerald
+William Faulkner|faulkner
+James Joyce|joyce
+Virginia Woolf|woolf
+Oscar Wilde|wilde
+Emily Dickinson|dickinson
+Rudyard Kipling|kipling
+Agatha Christie|christie
+George Bernard Shaw|shaw
+Albert Camus|camus
+Jean-Paul Sartre|sartre
+Jorge Luis Borges|borges
+Henry Wadsworth Longfellow|longfellow

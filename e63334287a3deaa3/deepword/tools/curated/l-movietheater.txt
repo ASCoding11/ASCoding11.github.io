@@ -117,8 +117,6 @@ popcorn seasoning
 projection booth
 milk duds
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 sofa|sofas
@@ -1228,7 +1226,6 @@ Couple holding hands
 Solo moviegoer
 Blogger
 Influencer
-Youtuber
 People cheering
 People crying
 People gasping

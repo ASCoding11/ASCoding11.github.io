@@ -610,3 +610,35 @@ creamy pesto
 creamy garlic sauce
 creamy cajun sauce
 creamy mushroom sauce
+
+[drop]
+arancini al ragu
+baccala alla napoletana
+bruschetta al pomodoro
+cima alla genovese
+cotoletta alla bolognese
+crostini al pomodoro
+delizia al limone
+gamberi al limone
+gelato al limone
+genovese foccacia
+granita al limone
+merluzzo al pomodoro
+minestrone alla genovese
+pandolce genovese
+pappa al pomodoro
+pickle
+pollo al limone
+risotto ai quattro formaggi
+risotto al limone
+risotto al pomodoro
+risotto alla marinara
+risotto primavera
+salama da sugo
+scaloppine al limone
+sgroppino al limone
+tiramisu al limone
+torta caprese al limone
+uova al pomodoro
+zuppa di vongole
+zuppa inglese bolognese

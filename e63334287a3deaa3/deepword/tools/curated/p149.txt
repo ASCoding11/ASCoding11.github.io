@@ -127,8 +127,6 @@ venison
 parker house rolls
 sauerkraut
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 turkey|roast turkey|roasted turkey|turkey breast|turkey leg|turkey legs|drumstick|turkey drumstick|dark meat|white meat|smoked turkey|deep fried turkey|fried turkey|butterball|the bird|turkey meat|thanksgiving turkey|whole turkey|turkey dinner|turky|turkey wing|turkey wings|brined turkey
@@ -455,7 +453,6 @@ Enchiladas
 Tortillas
 Guacamole
 Salsa
-Bunuelos
 Churros
 Champurrado
 Atole
@@ -467,7 +464,6 @@ Mandu
 Galbi
 Bulgogi
 Fried rice
-Lo mein
 Pancit
 Adobo
 Leche flan
@@ -475,45 +471,29 @@ Ube
 Biko
 Turon
 Mac salad
-Spam musubi
 Kalua pork
-Poke
 Lomi lomi salmon
 Haupia
 Butter mochi
-Sushi
-Biryani
 Curry
 Samosas
-Naan
 Kheer
-Gulab jamun
-Pho
-Banh mi
 Spanakopita
-Pastitsio
-Moussaka
 Baklava
 Ziti
 Ravioli
 Italian sausage
 Meat sauce
 Spaghetti
-Pizza
 Matzo ball soup
 Brisket with gravy
 Rugelach
 Babka
-Bagels
 Pierogies with onions
 Cabbage rolls|golabki
-Borscht
-Goulash
 Spaetzle
-Schnitzel
 Red cabbage and apples
 German potato salad
-Haggis
 Shepherd's pie|shepherds pie
 Cottage pie
 Chicken pot pie
@@ -572,8 +552,6 @@ Pineapple upside down cake
 Fruitcake
 Coffee cake
 Pumpkin roll cake
-Yule log
-Tiramisu
 Chocolate pudding
 Butterscotch pudding
 Rice krispie treats
@@ -603,14 +581,12 @@ Fruit punch
 Pumpkin spice coffee
 Water
 Milk
-Sparkling water
 Root beer
 Sangria
 Bourbon
 Whiskey
 Mimosas
 Bellini
-Kool-Aid|kool aid
 Reddi-wip|reddi whip
 Caramel sauce
 Cranberry orange scones
@@ -800,7 +776,6 @@ Orzo salad
 Waldorf
 Cobb salad
 Wedge salad
-Greek salad
 Pomegranate salad
 Persimmon salad
 Citrus salad
@@ -852,7 +827,6 @@ Crawfish etouffee
 Crab stuffing
 Stuffed mirliton
 Mirliton
-Cornish pasties
 Sausage rolls
 Puff pastry
 Phyllo cups
@@ -894,7 +868,6 @@ Cherry tart
 Fruit tart
 Lemon tart
 Plum pudding
-Christmas pudding
 Sticky toffee pudding
 Figgy pudding
 Steamed pudding
@@ -962,9 +935,6 @@ Pomegranate juice
 Grape juice
 Orange juice
 Chai
-Cream soda
-Dr Pepper
 Coca-Cola|coke
 Hot spiced tea
 Russian tea
-Arnold Palmer

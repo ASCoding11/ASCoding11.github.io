@@ -55,7 +55,6 @@ Overcoat
 Duffle coat
 Anorak
 Windbreaker
-Raincoat
 Fur coat
 Faux fur coat
 Shearling jacket
@@ -114,7 +113,6 @@ Long underwear
 Pantyhose
 Knee socks
 Winter boots
-Rain boots
 Duck boots
 Hiking boots
 Work boots
@@ -375,7 +373,6 @@ Vitamin D
 Cough drops
 Flu shot
 Wash your hands
-Nasal spray
 Light therapy lamp|sad lamp
 Scented candles
 Twinkle lights
@@ -744,7 +741,6 @@ Elderberry
 Echinacea
 Throat lozenges
 Vapor rub|vicks
-Saline spray
 Chicken soup for a cold
 Hot honey water
 Bath salts
@@ -790,7 +786,6 @@ Glacier glasses
 Ski mask with holes
 Muffler
 Kerchief
-Bandana
 Babushka
 Headscarf
 Ear muffs with headphones
@@ -802,7 +797,6 @@ Rubber boots
 Galoshes|overshoes
 Waterproof boots
 Snow spikes
-Walking stick
 Ski poles
 Trekking poles
 Chairlift blanket

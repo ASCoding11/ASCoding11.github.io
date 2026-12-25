@@ -142,6 +142,11 @@ tail is still loading, the air clock stops and the hint says "Checking the deep 
 answer is never called wrong for loading late. The answers are merged after the hand-written list the way `M()`
 does, so the hand-written answers keep their weights.
 
+**After a change with many `[drop]` lines** run `node tools/prune.js`, then `apply`: it takes the dropped names out of the
+bank files themselves, so a phone downloads neither the wrong name nor the line that removes it, and the list accepts
+exactly what it did. Keep the `[drop]` lines (the next full build brings the names back); until then `curate.js check`
+warns that there is nothing to drop, which is fine.
+
 **What people say (`tools/curated/`):** one file per list (`l-<list>.txt`) and per filtered prompt that needs its
 own (`l-<list>@<prompt number>.txt`), in our own words: written with model help and checked line by line against the
 lists, nothing taken from any other game. Sections: `[said]` (what people actually say, most said first, with

@@ -388,7 +388,6 @@ Q bert
 Arkanoid ball
 pinball machine ball
 Rocket League ball
-loading spinner
 notification badge
 GIF
 bouncing text
@@ -1047,8 +1046,6 @@ Wagtail
 Pied wagtail
 Pipit
 Dipper
-Kakapo
-Kiwi
 Penguin hop
 Southern rockhopper penguin
 Northern rockhopper penguin
@@ -1239,8 +1236,6 @@ Pool table cushion
 Snooker cue ball
 Eight ball
 Carrom striker
-Croquet
-Underwater rugby ball
 Shinty ball
 Bandy ball
 Ringette ring
@@ -1382,7 +1377,6 @@ Bobblehead figure
 Spring doll
 Jack in the box clown
 Zebedee from magic roundabout
-Dougal
 Boing boing ball
 Squishmallow plush
 Slinky toy
@@ -1558,6 +1552,3 @@ Pound dribble
 Ankle breaker
 
 step
-[drop]
-
-[show]

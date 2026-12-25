@@ -44,3 +44,12 @@ Claudio Caniggia
 Daniel Passarella
 Ariel Ortega
 Pablo Aimar
+
+[drop]
+neal maupay
+armando cooper
+frank fabra
+benjamin cremaschi
+sebastian lletget
+marcelo djalo
+jorge bava

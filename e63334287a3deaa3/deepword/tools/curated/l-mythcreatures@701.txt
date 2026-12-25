@@ -64,10 +64,6 @@ garuda
 tengu
 kirin
 
-[lure]
-
-[deep]
-
 [gem]
 # Short, real and findable.
 selkie
@@ -79,9 +75,22 @@ pooka
 tanuki
 hodag
 
-[add]
-
 [drop]
 # These only get through the filter on a plural or an old spelling: the creature's own name is too long.
 pegasus
 phoenix
+nodens
+sulis
+boann
+sirona
+abnoba
+nabia
+borvo
+aveta
+ast ik
+fontus
+ahti
+kkoktu
+anzar
+hoori
+vampire

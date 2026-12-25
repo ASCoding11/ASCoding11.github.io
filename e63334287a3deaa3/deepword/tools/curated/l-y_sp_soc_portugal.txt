@@ -49,7 +49,6 @@ Jéssica Silva
 Joao Pinto
 Hugo Felix
 Vasco Sousa
-Ivan Jaime
 Ze Pedro
 Bruno Costa
 Joao Novais
@@ -77,3 +76,53 @@ Ruben Fernandes
 Tiago Araujo
 Pedro Malheiro
 Nuno Moreira
+
+[drop]
+zico
+philippe coutinho
+marquinhos
+ederson
+luisao
+lucy bronze
+mario jardel
+tino livramento
+sandro raniere
+sergei yuran
+corentin martins
+paulo assuncao
+derlei
+stopira
+matheus leite nascimento
+diney
+ljubinko drulovic
+jorvan vieira
+kingsley madu
+mario rondon
+emerson moises costa
+leandro romagnoli
+kristof van hout
+adryan
+elisa de almeida
+florian miguel
+florent hanin
+anthony da silva
+fabio balde
+kevin das neves
+tai baribo
+migouel alfarela
+maxime do couto teixeira
+paulo vinicius de souza nascimento
+marco da silva
+xavier tomas
+laurent dos santos
+fernando boldrin
+eric veiga
+mickael barreto
+luis balbo
+marcel correia
+antony robic
+michel souza da silva
+jonathan martins pereira
+yannick bastos
+tony mauricio
+jadiel pereira da gama

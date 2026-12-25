@@ -40,3 +40,6 @@ red blood cell
 plankton
 head lice
 nanobot
+
+[drop]
+fucoid

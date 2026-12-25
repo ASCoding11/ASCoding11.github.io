@@ -170,8 +170,6 @@ kabaddi
 # Volleyball with a low net, played sitting on the floor.
 sitting volleyball
 
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 rope|ropes
@@ -271,7 +269,6 @@ beat your score
 timed run
 time trial
 lap counting
-running club
 daily mile
 golden mile
 park walk
@@ -283,7 +280,6 @@ fell running
 mountain climbing
 caving
 gorge walking
-coasteering
 crate stacking
 low ropes
 blind trail
@@ -395,7 +391,6 @@ measuring throws
 recording scores
 filling in a fitness log
 writing about fitness
-pe homework
 pe kit check
 pe exam
 pe practical
@@ -441,7 +436,6 @@ steeplechase
 race walking
 cross country run
 fun run
-park run
 orienteering course
 bleep test|pacer test
 fitness testing
@@ -726,7 +720,6 @@ orienteering map
 compass work
 treasure hunt
 scavenger hunt
-walking club
 nature walk
 rock climbing
 abseiling
@@ -860,11 +853,7 @@ drinking water
 showering
 showers
 sports leaders
-house matches
-inter house competition
 tournament
-league
-fixtures
 match
 friendly match
 practice match
@@ -1645,9 +1634,6 @@ Hill walking
 Trekking
 Backpacking
 Camping
-Duke of Edinburgh
-DofE
-Expedition
 Navigation
 Map and compass
 Grid references
@@ -1658,25 +1644,8 @@ Fitness trail
 Trim trail
 Outdoor gym
 Playground
-Play day
-Fun day
-Track day
-Sports carnival
-Athletics carnival
-Swimming carnival
-Cross country carnival
-Swim meet
-Track meet
-Field meet
 House competition
 Inter form
-Intramurals
-Intramural sports
-Lunchtime clubs
-After school club
-Extracurricular sport
-Sports club
-School team
 Team selection
 Being picked last
 Captain picks
@@ -1931,9 +1900,6 @@ PE in the hall
 PE on the field
 PE on the playground
 PE outside
-Gym class
-Phys ed
-Physical education
 Dance lesson
 Gymnastics lesson
 Athletics lesson
@@ -2139,8 +2105,6 @@ Balloon badminton
 Balloon volleyball game
 Feather races
 Scarf juggling
-
-[drop]
 
 [show]
 the beep test|The beep test (PACER)

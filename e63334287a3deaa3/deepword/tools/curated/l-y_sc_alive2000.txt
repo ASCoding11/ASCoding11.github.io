@@ -32,10 +32,55 @@ David Attenborough
 
 [gem]
 Peter Higgs
-Ruth Handler
 Tu Youyou
 Jocelyn Bell Burnell
 Norman Borlaug
 Dorothy Vaughan
 Edward Teller
 Jack Horner
+
+[drop]
+umaru musa yaradua
+yury luzhkov
+ruth handler
+ian paisley
+bassel khartabil
+zurab zhvania
+liu yandong
+sarah kirsch
+augusto boal
+jack tramiel
+terry farrell
+sufi abu taleb
+raimon panikkar
+s yizhar
+kurt maetzig
+lucio lara
+kakha bendukidze
+judith reisman
+luke letlow
+anton nosik
+gianroberto casaleggio
+maria rostworowski
+r murray schafer
+bernice johnson reagon
+thorsten lindqvist
+irina ratushinskaya
+enric bernat
+sami hadawi
+norman lamm
+oscar ichazo
+rajiv dixit
+george brecht
+talus taylor
+salih muslim
+luis gastao de orleans e braganca
+bahne rabe
+adolfo kaminsky
+stalking cat
+paul allen
+adrian lamo
+ernst nolte
+ryo kawasaki
+safiur rahman mubarakpuri
+alvaro dors

@@ -41,3 +41,161 @@ Lionel Richie
 Josh Groban
 Seal
 Jack Johnson
+
+[drop]
+charlie chaplin
+alain delon
+swami vivekananda
+clint eastwood
+andrew garfield
+keanu reeves
+giovanni pierluigi da palestrina
+daniel radcliffe
+robert downey jr
+salman khan
+christopher plummer
+gene wilder
+john goodman
+pedro almodovar
+ravi shankar
+norodom sihanouk
+john de lancie
+claudio monteverdi
+peter ustinov
+bill murray
+jeremy irons
+ian mcshane
+carlos alazraqui
+roberto benigni
+richard simmons
+idris elba
+viggo mortensen
+michael keaton
+yun hyon seok
+burt reynolds
+nikita mikhalkov
+kurt russell
+blake clark
+george takei
+don rickles
+quincy jones
+bud spencer
+jim varney
+manny pacquiao
+alexander dugin
+prince albert of saxe coburg and gotha
+dizzy gillespie
+michael palin
+steve harvey
+alberto sordi
+vasily smyslov
+tom felton
+david ogden stiers
+albert finney
+billy crystal
+asamoah gyan
+yuri nikulin
+carlos mencia
+danny jacobs
+rajinikanth
+martin short
+michael richards
+ronald golias
+chow yun fat
+chuck mccann
+herbie hancock
+juan rulfo
+rupert everett
+tim conway
+oliver hardy
+larry the cable guy
+flea
+terrence howard
+bill irwin
+otto sander
+carrot top
+burt bacharach
+joe hisaishi
+joe satriani
+jeff bennett
+til schweiger
+steve harris
+mike dirnt
+jeff garlin
+jim meskimen
+chevy chase
+chris hardwick
+charles fleischer
+dante
+charles boyer
+chris farley
+sanjay dutt
+penn badgley
+dermot mulroney
+richard kind
+rajesh khanna
+mike epps
+wayne knight
+mack sennett
+steven yeun
+alan parsons
+vincent donofrio
+george sanders
+andy kaufman
+claude rains
+david cross
+jason newsted
+phil lamarr
+crispin glover
+theo james
+adrian smith
+alan thicke
+john mahoney
+allu arjun
+david kaufman
+patrick dewaere
+terry oquinn
+omar epps
+konstantin khabensky
+dee bradley baker
+maurice lamarche
+jack albertson
+garrett hedlund
+edward furlong
+lee byung hun
+jesse plemons
+jeff bergman
+kygo
+kirk cameron
+pierre brice
+ray walston
+arshad warsi
+bobby lee
+tony randall
+albert lortzing
+sonny chiba
+ahmed best
+emppu vuorinen
+aleksandr abdulov
+dana gould
+ed skrein
+robby krieger
+otto nicolai
+gerry mulligan
+sterling morrison
+gailard sartain
+daniel tosh
+ramon gomez de la serna
+boman irani
+jc gonzalez
+pita limjaroenrat
+florian schneider
+
+[add]
+Chris Brown
+Kanye West|kanye|ye
+Kurt Cobain
+Peso Pluma
+Liam Payne
+Childish Gambino
+Ozzy Osbourne|ozzy

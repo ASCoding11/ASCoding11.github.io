@@ -392,8 +392,6 @@ Dive light
 Glow stick
 Waterproof matches
 Storm-proof matches|stormproof matches
-Lighter
-Zippo
 Ferro rod|ferrocerium rod|fire steel
 Waterproof notebook
 Rite in the Rain
@@ -469,7 +467,6 @@ Damp-proof membrane|damp proof course
 House wrap
 Basement waterproofing
 Sump pump
-French drain
 Storm drain
 Culvert
 Aqueduct
@@ -500,7 +497,6 @@ Fiber optic cable
 Marine cable
 Outdoor extension cord
 Outdoor outlet cover
-GFCI outlet
 Junction box
 Electrical tape
 Heat shrink tubing|heat shrink
@@ -616,7 +612,6 @@ Bait bucket
 Live well
 Anchor
 Chain
-Rope
 Nylon rope
 Paracord
 Dock line
@@ -639,8 +634,6 @@ Walrus
 Whale
 Shark
 Fish
-Frog skin
-Newt
 Platypus
 Penguin
 Puffin
@@ -727,9 +720,7 @@ Rice cooker
 Blender jar
 Mixing bowl
 Measuring cup
-Colander
 Ladle
-Whisk
 Silicone spatula
 Silicone mat
 Silicone mold
@@ -762,8 +753,6 @@ Tile floor
 Epoxy floor
 Rubber flooring
 Rubber mat
-Doormat
-Welcome mat
 Car mat
 Floor mat
 Boot tray

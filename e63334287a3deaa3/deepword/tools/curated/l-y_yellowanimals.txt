@@ -273,3 +273,6 @@ Golden crab
 Lioness
 Golden mantled tree kangaroo|golden-mantled tree-kangaroo
 Yellow-cheeked gibbon|buff-cheeked gibbon
+
+[drop]
+canary islands quail

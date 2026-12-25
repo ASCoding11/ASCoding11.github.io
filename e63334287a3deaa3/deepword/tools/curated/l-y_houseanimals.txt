@@ -80,8 +80,6 @@ Pocket gopher
 Mole
 Armadillo
 Porcupine
-Beaver
-Muskrat
 Coyote
 Black bear
 Raccoon dog
@@ -234,7 +232,6 @@ Lungless salamander
 Turtle
 Box turtle
 Tortoise
-Alligator
 Hobo spider
 Yellow sac spider
 Sac spider
@@ -266,8 +263,6 @@ Crab spider
 Woodlouse spider
 Tube web spider
 Lace weaver
-Fishing spider
-Dock spider
 Brazilian wandering spider
 Banana spider
 Vinegaroon|whip scorpion
@@ -277,7 +272,6 @@ Striped scorpion
 House centipede
 Stone centipede
 Giant centipede
-Soil centipede
 Garden millipede
 Greenhouse millipede
 Woodlouse|wood louse
@@ -287,12 +281,10 @@ Springtail
 Clover mite
 Spider mite
 Chigger
-Scabies mite
 Rat mite
 Mold mite
 Grain mite
 Cheese mite
-Itch mite
 Deer tick
 Blacklegged tick
 Dog tick
@@ -353,8 +345,6 @@ Attic fly
 Midge
 Biting midge|no see um
 Mayfly
-Caddisfly
-Stonefly
 Lanternfly|spotted lanternfly
 Tiger mosquito|asian tiger mosquito
 Aedes mosquito
@@ -375,7 +365,6 @@ Bald faced hornet
 European hornet
 Asian hornet
 Murder hornet|asian giant hornet
-Cicada killer
 Velvet ant
 Ichneumon wasp
 Sawfly
@@ -416,14 +405,11 @@ Spongy moth
 Tent caterpillar
 Miller moth
 Army cutworm moth
-Luna moth
 Sphinx moth
 Codling moth
 Tiger moth
 Woolly bear
 Caterpillar
-Silkworm
-Inchworm
 Larder beetle
 Hide beetle
 Drugstore beetle
@@ -434,7 +420,6 @@ Granary weevil
 Bean weevil
 Pea weevil
 Cowpea weevil
-Black vine weevil
 Acorn weevil
 Elm leaf beetle
 Western conifer seed bug
@@ -475,7 +460,6 @@ Carpenter worm
 Blister beetle
 Soldier beetle
 Leafhopper
-Planthopper
 Aphid
 Whitefly
 Mealybug
@@ -486,25 +470,17 @@ Bark louse
 Praying mantis
 Walking stick|stick insect
 Green lacewing
-Leech
 Earthworm
 Flatworm
 Hammerhead worm|hammerhead flatworm
 Land planarian
 Garden slug
 Leopard slug
-Banana slug
 Garden snail
 Giant african snail
 Maggot
 Grub
-Wireworm
 Mealy moth
-Cutworm
-Armyworm
-Bagworm
-Hornworm
-Tomato hornworm
 Woolly aphid
 Eastern gray squirrel
 American red squirrel
@@ -524,9 +500,6 @@ Common shrew
 Pygmy shrew
 House shrew
 Musk shrew
-Water shrew
-Eastern mole
-Star nosed mole
 Virginia opossum
 Striped skunk
 Spotted skunk
@@ -537,7 +510,6 @@ Urban fox
 Common raccoon
 Ringtail|ringtail cat
 Coati
-Kinkajou
 Eurasian tree sparrow
 European starling
 Common starling
@@ -564,8 +536,6 @@ Skink lizard
 Common skink
 Copper skink
 Garden skink
-Water dragon
-Bearded dragon
 Eastern water dragon
 Rough green snake
 Eastern garter snake
@@ -656,7 +626,6 @@ Carrion beetle
 Burying beetle
 Darkling beetle
 Black beetle
-Water beetle
 Lightning bug
 Bloodsucking conenose
 Bird bug
@@ -664,9 +633,7 @@ Poultry mite
 Northern fowl mite
 Red poultry mite
 Ear mite
-Demodex mite
 Straw itch mite
-Oak leaf gall mite
 Bird tick
 Pigeon tick
 Rat tick
@@ -700,8 +667,6 @@ Black soldier fly
 Hover fly
 Bee fly
 Robber fly
-Crane fly larva
-Leatherjacket
 March fly
 Marsh fly
 Little house fly
@@ -752,7 +717,6 @@ Electric ant
 Tropical fire ant
 Black garden ant
 Common black ant
-Yellow meadow ant
 Red wood ant
 Wood ant
 Black carpenter ant
@@ -766,9 +730,11 @@ Larger yellow ant
 Pharaoh's ant
 Trap jaw ant
 Green ant
-Green headed ant
-Meat ant
-Jack jumper ant
-Bull ant
 White ant
 Weaver ant
+
+[drop]
+giant northern termite
+magnetic termite
+st kilda house mouse
+shiner

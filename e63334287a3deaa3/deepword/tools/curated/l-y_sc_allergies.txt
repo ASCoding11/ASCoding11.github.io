@@ -445,7 +445,6 @@ Feather pillows|down|down feathers
 Mattresses
 Carpet
 Rugs
-Curtains
 Stuffed animals
 Old books|books
 Newspaper ink|ink
@@ -462,22 +461,17 @@ Cement
 Concrete
 Drywall
 Fiberglass
-Asbestos
 Car exhaust
 Cigarettes|cigarette smoke|tobacco
 Vape smoke|vaping
 Wood smoke|campfire smoke
-Fireworks
 Pollution|air pollution|smog
-Ozone
 Gasoline
 Diesel
 Oil
 Tar
 Asphalt
 Rubber tires
-Wind
-Rain
 Snow
 Ice
 Humidity

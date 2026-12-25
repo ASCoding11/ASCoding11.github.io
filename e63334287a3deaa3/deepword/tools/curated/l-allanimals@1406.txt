@@ -95,3 +95,30 @@ crevalle
 guinea pig
 tsetse fly
 fennec fox
+giraffe
+dolphin
+penguin
+gorilla
+gazelle
+warthog
+porcupine
+armadillo
+hamster
+octopus
+chameleon
+alligator
+butterfly
+ostrich
+pelican
+echidna
+narwhal
+axolotl
+cassowary
+albatross
+sardine
+megalodon
+cockroach
+botfly
+millipede
+army ant
+maskray

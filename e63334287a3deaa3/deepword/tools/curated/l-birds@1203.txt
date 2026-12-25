@@ -38,3 +38,68 @@ Bar-headed goose
 
 [add]
 Great horned owl
+
+[drop]
+tricolored heron
+clay colored thrush
+many coloured fruit dove
+bicolored hawk
+unicolored jay
+tricolored blackbird
+cream colored woodpecker
+andean coot
+many colored rush tyrant
+clay colored sparrow
+seven colored tanager
+flame colored tanager
+slate colored hawk
+tricolored parrotfinch
+multicoloured tanager
+chestnut colored woodpecker
+dull coloured grassquit
+bicolored wren
+five colored munia
+ash colored cuckoo
+unicolored blackbird
+versicolored emerald
+slate colored boubou
+versicolored barbet
+many colored chaco finch
+slate coloured grosbeak
+bran colored flycatcher
+unicolored thrush
+ogea monarch
+fawn coloured lark
+blood colored woodpecker
+unicolored antwren
+mouse coloured tapaculo
+plain colored tanager
+mouse colored thistletail
+mouse colored antshrike
+plain colored seedeater
+bicolored conebill
+sand coloured nighthawk
+bicolored flowerpecker
+unicolored tapaculo
+slate colored solitaire
+one colored becard
+smoke colored pewee
+slate colored antbird
+bicolored white eye
+five colored barbet
+slate coloured seedeater
+ash colored tapaculo
+bicolored antpitta
+mouse colored tyrannulet
+bicolored scrubwren
+olive colored white eye
+bicolored antvireo
+bicolored antbird
+tricolored grebe
+many colored bushshrike
+boa nova tapaculo
+tricolored brushfinch
+bicolored babbler
+four coloured bush shrike
+slate colored fox sparrow
+northern mouse colored tyrannulet

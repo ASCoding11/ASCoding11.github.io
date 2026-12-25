@@ -36,3 +36,12 @@ Killifish
 Bluegill
 Chuckwalla
 Razorbill
+
+[drop]
+koala
+impala
+squirrel
+pelican
+walrus
+colossal squid
+tarantula

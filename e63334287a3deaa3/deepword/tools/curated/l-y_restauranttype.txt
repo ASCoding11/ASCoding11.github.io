@@ -691,3 +691,10 @@ Chiringuito bar
 Bar de tapas
 Cafe con leche bar
 Churros con chocolate cafe
+
+[drop]
+dit school of culinary arts and food technology
+colonial goods store
+restaurant supply store
+coffee bean store
+pet bakery

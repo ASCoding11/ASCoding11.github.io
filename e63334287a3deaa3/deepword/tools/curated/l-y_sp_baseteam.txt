@@ -45,3 +45,41 @@ Lansing Lugnuts
 Modesto Nuts
 Fort Wayne TinCaps
 Hiroshima Toyo Carp
+
+[drop]
+japan at the 2023 world baseball classic
+australia at the 2023 world baseball classic
+2026 world baseball classic team japan
+2026 world baseball classic team south korea
+2026 world baseball classic team australia
+2026 world baseball classic team usa
+australia at the 2013 world baseball classic
+canada at the 2023 world baseball classic
+canada at the 2013 world baseball classic
+australia at the 2017 world baseball classic
+canada at the 2017 world baseball classic
+chinese taipei at the 2024 wbsc premier 12
+
+[add]
+Japan|Japan national baseball team|Samurai Japan|Team Japan
+United States|USA|Team USA|United States national baseball team|USA baseball
+Cuba|Cuba national baseball team|Team Cuba
+Puerto Rico|Puerto Rico national baseball team|Team Puerto Rico|Team Rubio
+Dominican Republic|Dominican Republic national baseball team|Team Dominican Republic
+Venezuela|Venezuela national baseball team|Team Venezuela
+Mexico|Mexico national baseball team|Team Mexico
+South Korea|Korea|South Korea national baseball team|Team Korea
+Canada|Canada national baseball team|Team Canada
+Australia|Australia national baseball team|Team Australia
+Chinese Taipei|Taiwan|Chinese Taipei national baseball team
+Netherlands|Netherlands national baseball team|Kingdom of the Netherlands|Holland
+Italy|Italy national baseball team|Team Italy
+Panama|Panama national baseball team|Team Panama
+Colombia|Colombia national baseball team|Team Colombia
+Nicaragua|Nicaragua national baseball team
+Israel|Israel national baseball team|Team Israel
+Great Britain|Great Britain national baseball team|Team GB
+Czech Republic|Czechia|Czech Republic national baseball team
+China|China national baseball team
+Brazil|Brazil national baseball team
+South Africa|South Africa national baseball team

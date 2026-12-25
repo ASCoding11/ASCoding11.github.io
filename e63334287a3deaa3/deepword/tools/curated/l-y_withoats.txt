@@ -625,3 +625,6 @@ Healthy breakfast cookies
 Oatmeal energy bars
 Oatmeal fudge
 Oatmeal chocolate fudge bars
+
+[drop]
+hominy porridge

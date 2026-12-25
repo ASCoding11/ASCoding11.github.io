@@ -45,3 +45,57 @@ Capybara
 Moose
 Cuttlefish
 Elephant
+
+[drop]
+garden tiger moth
+plain tiger
+ruby tiger
+jersey tiger
+common tiger
+scarlet tiger moth
+cream spot tiger
+wood tiger
+dark blue tiger
+rivulet tiger
+purple tiger
+dabreras tiger
+ceylon tiger
+nilgiri tiger
+least tiger
+sumbawa tiger
+crowleys tiger
+kirbys tiger
+manado yellow tiger
+bonthain tiger
+fat tiger
+timor yellow tiger
+weiskes tiger
+davids tiger
+new ireland yellow tiger
+angled tiger
+zinkens tiger
+dannatts tiger
+biak tiger
+wandering tiger
+sumatran chocolate tiger
+felders tiger
+morishitas tiger
+flores tiger
+chinese tiger
+toxopeus yellow tiger
+milagros tiger
+pedong tiger
+kuekenthals yellow tiger
+scarce blue tiger
+crow tiger
+yarrows tiger
+himalayan chocolate tiger
+oriental plain tiger
+himalayan glassy tiger
+oriental striped tiger
+oriental dark blue tiger
+thai blue glassy tiger
+indian white tiger
+oriental blue tiger
+himalayan chestnut tiger
+dakhan dark blue tiger

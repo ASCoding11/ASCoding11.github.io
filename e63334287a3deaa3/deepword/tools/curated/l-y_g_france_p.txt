@@ -44,3 +44,37 @@ Chamonix
 Etretat
 Rocamadour
 Colmar
+
+[drop]
+dyle
+forets
+bouches de lelbe
+sambre et meuse
+zuyderzee
+mont tonnerre
+ourthe
+ems occidental
+bouches du weser
+deux nethes
+jemmape
+rhin et moselle
+apennins
+yssel superieur
+rome
+arno
+po
+bouches de la meuse
+bouches de lescaut
+bouches de lyssel
+ems superieur
+ems oriental
+meuse inferieure
+simplon
+lippe
+doire
+ombrone
+marengo
+genes
+stura
+sesia
+taro

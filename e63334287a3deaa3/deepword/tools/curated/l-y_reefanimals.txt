@@ -43,3 +43,7 @@ Moorish idol
 Mantis shrimp
 Crown-of-thorns starfish
 Leafy seadragon
+
+[drop]
+broadnose chimaera
+narrownose chimaera

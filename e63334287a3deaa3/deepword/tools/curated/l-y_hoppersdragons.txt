@@ -35,3 +35,75 @@ Dead leaf mantis
 Snowy tree cricket
 Ghost mantis
 Giant weta
+
+[drop]
+leafhopper
+treehopper
+froghopper
+common froghopper
+planthopper
+citrus flatid planthopper
+buffalo treehopper
+brown planthopper
+american grapevine leafhopper
+thorn treehopper
+green coneheaded planthopper
+small brown planthopper
+japanese leafhopper
+red banded leafhopper
+potato leafhopper
+ligurian leafhopper
+privet leafhopper
+sage leafhopper
+japanese maple leafhopper
+two striped planthopper
+silver leafhopper
+sawfish planthopper
+bog leafhopper
+bespeckled leafhopper
+tamarix leafhopper
+palm flatid planthopper
+sugarcane planthopper
+brazilian leafhopper
+lantana treehopper
+bramble leafhopper
+aster leafhopper
+grape leafhopper
+mountain leafhopper
+gray lawn leafhopper
+black faced leafhopper
+honeylocust treehopper
+oak treehopper
+european elm leafhopper
+yellowfaced leafhopper
+locust treehopper
+black locust treehopper
+angulate leafhopper
+blackberry leafhopper
+waterlettuce leafhopper
+two marked treehopper
+virginia creeper leafhopper
+common green leafhopper
+basswood treehopper
+virginia creeper treehopper
+grapevine leafhopper
+three banded leafhopper
+constricted leafhopper
+wide footed treehopper
+marbled treehopper
+stupid treehopper
+plane trees leafhopper
+modest treehopper
+sharp nosed leafhopper
+two spotted leafhopper
+three spotted treehopper
+eastern grape leafhopper
+girdled leafhopper
+canadian clover leafhopper
+kansas prairie leafhopper
+western grape leafhopper
+european beech leafhopper
+quince treehopper
+aspen treehopper
+grey planthopper
+eight lined leafhopper

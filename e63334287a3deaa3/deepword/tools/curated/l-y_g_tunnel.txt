@@ -350,3 +350,6 @@ Tunnel of Trees|m 119 tunnel of trees
 Pen y Clip Tunnel
 Santa Venera Tunnels
 Grand Mare Tunnel
+
+[drop]
+julius nyerere hydropower station

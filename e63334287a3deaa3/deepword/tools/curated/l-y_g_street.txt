@@ -43,3 +43,6 @@ Baldwin Street
 Royal Mile
 Carnaby Street
 Orchard Road
+
+[drop]
+self explaining road

@@ -621,7 +621,6 @@ Gutter
 Chimney cap
 Weathervane rooster
 Solar panel
-Skylight
 Siding
 Plywood
 Boards
