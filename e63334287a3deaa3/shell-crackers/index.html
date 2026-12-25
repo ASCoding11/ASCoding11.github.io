@@ -259,6 +259,7 @@ details[open] summary::before{content:'－ '}
 body.touch #touch{display:block}
 #tLook{position:absolute;inset:0;pointer-events:auto;touch-action:none}
 #tStick{position:absolute;left:calc(26px + env(safe-area-inset-left,0px));bottom:calc(26px + env(safe-area-inset-bottom,0px));width:132px;height:132px;border-radius:50%;background:rgba(43,26,16,.28);border:3px solid rgba(255,253,248,.75);pointer-events:auto;touch-action:none}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tStick i{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:var(--cream);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 .tb{position:absolute;pointer-events:auto;touch-action:none;width:58px;height:58px;border-radius:50%;border:3px solid var(--ink);background:rgba(255,248,232,.88);color:var(--ink);font:400 14px var(--f-d);letter-spacing:.02em;box-shadow:0 4px 0 var(--ink);padding:0;-webkit-user-select:none;user-select:none}
 .tb.on{background:var(--yolk);transform:translateY(2px);box-shadow:0 2px 0 var(--ink)}
@@ -524,6 +525,7 @@ body.touch #ksH{max-width:210px}
             <div><dt>ESC</dt><dd>Pause, loadout, invite</dd></div>
             <div><dt>1–5</dt><dd>Pick a weapon while cracked</dd></div>
           </dl>
+          <div data-pad-list hidden></div>
           <button class="btn alt" id="keysMenu" type="button" style="margin-top:10px;font-size:18px">Change keys</button>
         </details>
         <details>
@@ -569,6 +571,7 @@ body.touch #ksH{max-width:210px}
         <button class="btn red" id="leave" type="button">Leave match</button>
       </div>
       <p class="msg" id="inviteMsg"></p>
+      <div data-pad-list hidden></div>
       <div data-lang-toggle style="margin-top:10px"></div>
     </div>
   </section>
@@ -598,6 +601,7 @@ body.touch #ksH{max-width:210px}
 <script src="models.js"></script>
 <script src="props.js"></script>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script>
 <script src="../netsmooth.js"></script>
 <script src="../events.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
@@ -3488,7 +3492,7 @@ function updateHud(dt){
   if(online){const others=ents.filter(e=>e.remote&&e.active).length;if(Net.matchId==null&&Net.roundErr)nl=TX('The database wouldn\'t start this room\'s match ({e})',{e:Net.roundErr.code||Net.roundErr.message});else if(!others)nl=TX(Net.isPublic?'Waiting for other eggs to join this lobby…':'Waiting for friends · Esc for the invite link')}
   if(mapCtf&&!nl&&player.carry!=null)nl=TX(ctfS.f[player.team].st===0?'You have the flag: run it home':'You have the flag, but yours must be home to score');
   setT('netline',nl);
-  setHid('lockHint',!!document.pointerLockElement||paused);
+  setHid('lockHint',!!document.pointerLockElement||paused||PAD.on);
   if(touchUI)$('tAim').classList.toggle('on',!!tAct.aim);
   setHid('tNade',oneGun());setHid('tSwap',oneGun());   // one gun and no yolk bombs in the gun modes and Gun Game
   if(touchUI&&mode==='training'){
@@ -3504,7 +3508,7 @@ function updateHud(dt){
 //  Input
 // =====================================================================
 function requestLock(){
-  if(touchUI)return;
+  if(touchUI||PAD.on)return;
   try{const r=view.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}
 }
 document.addEventListener('pointerlockchange',()=>{
@@ -3535,22 +3539,23 @@ document.addEventListener('mousemove',e=>{
   swayX=clamp(swayX-e.movementX*.00012,-.03,.03);swayY=clamp(swayY+e.movementY*.00012,-.03,.03);
 });
 // one-shot actions, from a key or a mouse button
-function pressAction(c){
+function pressAction(c){pressAct(id=>KB.is(id,c),c)}
+function pressAct(is,c){   // is(id): was that the button for this action?
   if(mode==='training'){
     // any gun at any time: 1-5 the main guns, 6 the pistol (fixed keys); Reset training stats is T by default
     const m=/^Digit([1-6])$/.exec(c);
     if(m){trainGun(+m[1]);return}
-    if(KB.is('trainReset',c)){resetTraining();return}
+    if(is('trainReset')){resetTraining();return}
   }
-  if(KB.is('fire',c))clickQueued=.15;
-  if(KB.is('reload',c))startReload(player);
-  else if(KB.is('main',c))switchSlot(player,0);
-  else if(KB.is('pistol',c))switchSlot(player,1);
-  else if(KB.is('swap',c))switchSlot(player,player.slot?0:1);
-  else if(KB.is('nade',c))throwNade(player);
-  else if(KB.is('melee',c))melee(player);
-  else if(KB.is('reward',c))useReward(player);
-  else if(KB.is('jump',c)&&player.onGround){player.vel.y=jumpV();player.onGround=false;sfx('jump')}
+  if(is('fire'))clickQueued=.15;
+  if(is('reload'))startReload(player);
+  else if(is('main'))switchSlot(player,0);
+  else if(is('pistol'))switchSlot(player,1);
+  else if(is('swap'))switchSlot(player,player.slot?0:1);
+  else if(is('nade'))throwNade(player);
+  else if(is('melee'))melee(player);
+  else if(is('reward'))useReward(player);
+  else if(is('jump')&&player.onGround){player.vel.y=jumpV();player.onGround=false;sfx('jump')}
 }
 document.addEventListener('mousedown',e=>{
   if(document.pointerLockElement!==view)return;
@@ -3582,7 +3587,7 @@ function trainKeysText(){
 }
 KB.onChange(()=>{setT('tKeys',trainKeysText());hudDirty=true});
 document.addEventListener('keyup',e=>{keys[e.code]=false});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
+Controls.letGo(()=>{for(const k in keys)keys[k]=false;for(const k in tAct)tAct[k]=false});
 $('keysMenu').addEventListener('click',()=>KB.open());
 $('keysPause').addEventListener('click',()=>KB.open());
 
@@ -3599,6 +3604,22 @@ function touchLook(dx,dy){
   player.yaw-=dx*s;player.pitch=clamp(player.pitch-dy*s,-1.48,1.48);
   swayX=clamp(swayX-dx*.0002,-.03,.03);swayY=clamp(swayY+dy*.0002,-.03,.03);
 }
+// Controllers (../controls.js): the sticks and buttons feed the same places as the touch controls.
+const PAD=Controls.pad({
+  playing:()=>state==='playing'&&!paused,
+  move:(x,y)=>{tMove.on=!!(x||y);tMove.x=x;tMove.y=y},
+  look:(x,y,dt)=>{
+    if(!canAct())return;
+    const z=player.ads?Math.pow(WEAPONS[player.wkey].zoom,.85):1,s=sens*dt/z;
+    player.yaw-=x*3.4*s;player.pitch=clamp(player.pitch-y*2.3*s,-1.48,1.48);
+  },
+  buttons:{rt:'fire',lt:'aim',a:'jump',x:'reload',y:'swap',b:'melee',rb:'nade',lb:'reward',view:'board'},
+  labels:{fire:'Shoot',aim:'Aim / scope',jump:'Jump',reload:'Reload',swap:'Swap weapons',melee:'Melee whack',nade:'Throw a yolk bomb',reward:'Use a streak reward',board:'Scoreboard'},
+  press:(a,on)=>{tAct[a]=on;if(on&&canAct()&&a!=='aim'&&a!=='board'){initAudio();pressAct(id=>id===a)}},
+  pause:()=>{if(document.pointerLockElement)document.exitPointerLock();else if(!paused)showPause()},
+  resume:()=>{if(state==='playing'&&paused&&!KB.busy())resumeGame()},
+  first:'#resume,#practice'
+});
 // Drags on the look layer and the Fire button turn the view; each finger is tracked on its own.
 function dragLook(el){
   const pts=new Map();
@@ -3656,7 +3677,7 @@ function playerControl(dt){
   const fx=-Math.sin(p.yaw),fz=-Math.cos(p.yaw),rx=Math.cos(p.yaw),rz=-Math.sin(p.yaw);
   let mag=1;if(tMove.on){f=-tMove.y;r=tMove.x;mag=Math.min(1,Math.hypot(f,r))}
   let wx=fx*f+rx*r,wz=fz*f+rz*r;const l=Math.hypot(wx,wz);if(l>0){wx/=l;wz/=l}
-  if(held('jump')&&p.onGround&&(document.pointerLockElement||touchUI)){p.vel.y=jumpV();p.onGround=false;sfx('jump')}
+  if(held('jump')&&p.onGround&&(document.pointerLockElement||touchUI||PAD.on)){p.vel.y=jumpV();p.onGround=false;sfx('jump')}
   p.ads=held('aim')&&p.reloadT<=0&&p.switchT<=0&&vmMelee<=0&&p.carry==null;   // no aiming or scoping with a flag
   steer(p,wx,wz,dt,speedOf(p)*mag);
   if(p.onGround&&l>0){stepT-=dt;if(stepT<=0){stepT=.34/WEAPONS[p.wkey].speed;sfx('step')}}
@@ -4081,6 +4102,7 @@ let last=performance.now(),orbit=0;
 function frame(t){
   watchFrames(t-last);
   const dt=Math.min(FRAME_CAP,Math.max(0,(t-last)/1000));last=t;
+  PAD.poll();   // (before the step, so a press counts in this very frame)
   try{step(dt)}catch(err){console.error(err)}
   requestAnimationFrame(frame);
 }
