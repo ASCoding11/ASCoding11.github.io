@@ -227,6 +227,7 @@ What each part of the site is, in the order it was written.
 - `harvest-steps/` [notes](_docs/site/harvest-steps.md): the Harvest Steps workbench
 - `daedalus/` [notes](_docs/site/daedalus.md): Project Daedalus, a build plan for a compact one-stick Bluetooth LE game controller made in a batch of about 30
 - `about/` [notes](_docs/site/about.md): the About page and the guides
+- `hype-cycle-exchange/teachers/` [notes](_docs/games/hype-cycle-exchange.md): the one-page teacher guide to Hype Cycle Exchange, made to print on one sheet
 - `outreach/` [notes](_docs/site/outreach.md): ASCoding Outreach, the page with the owners' promise to donate 10% of the site's profits to causes like climate change and cancer research
 - `terms/` [notes](_docs/site/terms.md): the Terms of use, a plain reading page like About, linked from the footer of every public page next to the privacy policy and from the top of `privacy.html`
 - `contact/` [notes](_docs/site/contact.md): the contact page, linked from the footer of every public page, from About and from the privacy policy
