@@ -327,6 +327,20 @@ async function soundRun(DUR) {
     for (const r of n.ads) (Math.abs(r.ratio - r.want) < 0.01 ? pass : fail)('aim turn ratio at field of view ' + r.fov + ': ' + r.ratio + ' (wanted ' + r.want + ')');
     if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
 
+  /* a man outside your view warns you: his first shot goes past you and is marked at the edge of the picture, the next ones hit half as often until you have him in view */
+  if (!menusOnly && !soundOnly && !filmsOnly && !sightOnly) await guard(async () => { console.log('shots from somebody you cannot see'); const { page, ctx, errs } = await open('nightdrop');
+    const n = await page.evaluate(() => { const P = MO.player, EN = MO.enemies, out = {}; EN.clear(); let c = 0, w = 0; P.damage = () => { c++; }; MO.on('warn', () => { w++; });
+      let at = null; for (let a = 0; a < 6.28 && !at; a += 0.2) { const x = P.pos.x + Math.sin(a) * 14, z = P.pos.z + Math.cos(a) * 14; if (MO.phys.walkable(x, z) && MO.phys.los(P.pos.x, 1.5, P.pos.z, x, 1.42, z) && MO.phys.los(P.pos.x, 1.0, P.pos.z, x, 1.42, z)) at = [x, z, a]; }
+      const s = EN.spawn('r', at[0], at[1], {}); s.update(1 / 60); s.h = at[2] + Math.PI; const front = Math.atan2(P.pos.x - s.x, P.pos.z - s.z), was = MO.settings.diff;
+      const fire = (N, yaw, fresh, burst) => { c = w = 0; s.warnT = -99; s.warnB = false; P.yaw = yaw; for (let i = 0; i < N; i++) { MO.time += fresh ? 20 : burst ? 0.1 : 1; s.first = false; s.burst = burst ? burst - i : 1; s.shoot(14); } return [c / N, w]; };
+      for (const d of ['regular', 'veteran']) { MO.settings.diff = d; MO.applyDiff(); out[d] = { front: fire(900, front), side: fire(900, front + 0.4), first: fire(300, front + Math.PI, true), burst: fire(9, front + Math.PI, false, 9), then: fire(900, front + Math.PI) }; }
+      MO.settings.diff = was; MO.applyDiff(); return out; });
+    const r = n.regular, v = n.veteran; (r.front[0] > 0.25 && Math.abs(r.side[0] - r.front[0]) < 0.08 && !r.front[1] ? pass : fail)('in view he hits ' + (r.front[0] * 100).toFixed(0) + '% at 14 m, near the edge of the view ' + (r.side[0] * 100).toFixed(0) + '%');
+    (r.first[0] === 0 && r.first[1] === 300 && r.burst[0] === 0 && r.burst[1] === 1 ? pass : fail)('from behind you his first shot, or all of his first burst, goes past you and is marked: ' + JSON.stringify([r.first, r.burst]));
+    (Math.abs(r.then[0] / r.front[0] - 0.5) < 0.12 && r.then[1] === 1 ? pass : fail)('and the next ones hit half as often: ' + (r.then[0] * 100).toFixed(0) + '%, one mark');
+    (Math.abs(v.then[0] / v.front[0] - 0.8) < 0.12 && v.then[1] === 0 ? pass : fail)('on Veteran there is no warning, and they hit four times in five of what they would: ' + (v.then[0] * 100).toFixed(0) + '% against ' + (v.front[0] * 100).toFixed(0) + '%');
+    if (errs.length) fail('console errors: ' + errs.slice(0, 3).join(' | ')); await ctx.close(); });
+
   if (!menusOnly && !soundOnly && !filmsOnly && !sightOnly) await guard(async () => { console.log('how soldiers fall'); const { page, ctx, errs } = await open('nightdrop'); const f = await page.evaluate(falls);
     if (f.err) fail('falls: ' + f.err);
     else { for (const c of f.cases) { const line = c.name + ': struck ' + c.part + ', at rest after ' + c.t + ' s, lowest point ' + c.low + ' m, highest ' + c.high + ' m';

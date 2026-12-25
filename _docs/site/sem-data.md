@@ -33,6 +33,13 @@ about halfway between your best guess and #1, never the answer), Give up (a loss
 closest words. Progress is saved in `<slug>:day` and, for Unlimited, `<slug>:free` (by word, so it survives a
 rebuild of the word list); `<slug>:seen` marks How to play as seen.
 
+**The phone's own keyboard** (the "abc" key, `sys` in the code): the page's letter keys go, except the way back ("⌨
+Game keys"). `fitKeys` keeps the page inside `visualViewport`, because an iPhone slides and shrinks only what you
+see, not the page: it sets `--vt`/`--vb` and puts `low` (upright, 420 px or less left) or `tiny` (sideways, 240 px or
+less) on the body, and the CSS drops everything but the list, the latest guess and the guess box.
+On a sideways phone the Leaderboard row from stats.js sits under the list, not under the keyboard: below the keys it
+pushed the bottom row of letters off the screen.
+
 **`sem.css`** is the shared look (Deepword's colours and fonts). **`tools/build.py`** rebuilds `words.txt` and `d/`
 from the downloaded vectors and word lists (instructions at its top; the vectors are 480 MB and aren't in the repo).
 Rebuilding with a different word list or secret list changes future daily words and makes saved games of the day

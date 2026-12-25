@@ -39,3 +39,6 @@ some fruit, so size and colour are the clues left (Sports Balls adds a different
 is as dark as the plum one (`MAX_WALL_L`), because it shows through the glass; merge pops use the page's own
 particle kinds. What is picked is saved in this browser as `melon-merge:look` (`{f, w, p}`, item numbers, 0 for the
 game's own); physics, sizes, scores and the saved best are untouched. The words are in `es.js`.
+
+**Held sideways** (under 420 px tall) the start card sits at the top and is packed small, so Play stays clear of the
+floating Ranked switch from `stats.js`.

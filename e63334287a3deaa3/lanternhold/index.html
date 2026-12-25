@@ -174,6 +174,12 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-size:13px;font-weight:700;c
 .endstats b{display:block;font-family:var(--f-d);font-weight:400;font-size:26px}
 .endstats span{font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2)}
 
+/* the picked tower's name and use, above the how-to (touch only) */
+#hint b,#hint span{display:block}#hint b{font-family:var(--f-d);font-weight:400;font-size:18px;line-height:1.1}#hint span{margin:1px 0 4px;color:var(--ink-2)}
+body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);width:max-content}
+/* stacked in a column the buttons shrank to thin strips */
+.acts[style*="column"]>button{flex:none;min-height:46px}
+
 /* ---------- Phone and small screens ---------- */
 @media (max-width:1000px){ #waveBox{width:340px;min-width:0} .tb{width:76px;height:78px} }
 @media (max-width:860px){
@@ -215,7 +221,7 @@ details.how ul{margin:8px 0 0;padding-left:18px;font-size:13px;font-weight:700;c
   .pill b{font-size:17px}
   .pill .lbl{display:none}
   button.pill{min-width:36px}
-  #waveBox{top:calc(6px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(330px,calc(100vw - 420px));min-width:220px;padding:4px 5px 4px 9px}
+  #waveBox{top:calc(6px + env(safe-area-inset-top));left:50%;right:auto;transform:translateX(-50%);width:min(330px,calc(100vw - 480px));min-width:220px;padding:4px 5px 4px 9px}
   #wRow{min-height:26px}
   #wStat{font-size:12.5px}
   #wStat small{font-size:11px}
@@ -1426,7 +1432,9 @@ $('bSpeed').onclick=()=>{initAudio();sendAct({k:'f'});sfx('click')};
 $('bMenu').onclick=()=>showPause();
 function startPlacing(k){
   G.placing=k;G.sel=null;G.ghostAt=null;setGhost(k);gridMesh.visible=!!k;
-  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · Esc or right-click to cancel'}else h.hidden=true;
+  const h=$('hint');if(k){h.hidden=false;h.textContent=touchUI?'Tap a grass tile, then tap it again to build':'Click a grass tile to build · Esc or right-click to cancel';
+    // a phone has no room for names on the buttons and nothing to hover, so the note says what you picked before you pay for it
+    if(touchUI){const D=TW[k],n=document.createElement('b'),d=document.createElement('span');n.textContent=D.n;d.textContent=D.d;h.prepend(n,d)}}else h.hidden=true;
   hudKey='';sfx('click');
 }
 function tapCell(p,isTouch){

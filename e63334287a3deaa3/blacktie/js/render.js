@@ -107,6 +107,17 @@
     RP.settings.autoLow = true; RP.saveSettings(); return true;
   };
 
+  // A phone takes the graphics card away from a page left in the background, and mostly gives it back. three.js then sends everything up
+  // again that it has a copy of; what was painted on the card once (the sky's light, the town's shadows, the waves) has to be painted anew, and
+  // the pictures nobody kept a copy of (walls, ground, leaves) read again, or the whole town stands in the dark. onGone(true) as it goes,
+  // onGone(false) once the picture is whole again (main.js stops the game meanwhile)
+  R.lost = false;
+  R.watchLoss = function (canvas, onGone) {
+    canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); R.lost = true; onGone(true); });
+    canvas.addEventListener('webglcontextrestored', function () { R.lost = false; R.repaint().then(function () { if (!R.lost) onGone(false); }, function () {}); });
+  };
+  R.repaint = function () { RP.Sky.repaint(); R.setAtmos(R.atmosName); RP.SunMap.repaint(); RP.Sea.repaint(); return Promise.all([RP.Scans.load(), RP.Flora.load()]); };
+
   R.resize = function () {
     var w = window.innerWidth, h = window.innerHeight;
     if (w === R.vw && h === R.vh) return;

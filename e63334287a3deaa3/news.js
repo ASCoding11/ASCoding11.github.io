@@ -117,6 +117,76 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.36', title: 'Showdown: every card can be read at the showdown', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'Cards at the top of the table no longer hide behind the name plates.',
+      'On phones the coach is a slim strip that stays off your cards.']},
+    {date: '2026-12-24', version: '2.188.35', title: 'Every game, one tap from the Games page', kind: 'fix',
+     items: [
+      'The Games page in the menu has a See every game button now, so the daily puzzles, word games and number games are one tap away. Searching there for a game it doesn\'t list no longer leaves you stuck.']},
+    {date: '2026-12-24', version: '2.188.34', title: 'Tower Defense: see what a tower does before you buy', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'On a phone, tap a tower to see its name and what it hits before you spend any gold.',
+      'Bigger buttons on the pause and end screens.']},
+    {date: '2026-12-24', version: '2.188.33', title: 'Hype Cycle Exchange: see why a trade was refused', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'On a phone, the reason now shows right under the Buy or Sell button you tapped',
+      'Joining a class game on a phone opens at the top, with the news and the tabs in view']},
+    {date: '2026-12-24', version: '2.188.32', title: 'Trivium: the whole question fits on a phone', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'Played sideways, the question, all four answers and the Next button now fit on one screen.',
+      'After each answer the page moves to the result and the fact by itself.']},
+    {date: '2026-12-24', version: '2.188.31', title: 'Hotspot: the guess box stays in view on phones', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'Using your phone\'s own keyboard (the abc key) now keeps the guess box, your guesses and the country names in view.',
+      'Every key fits on small phones held sideways.']},
+    {date: '2026-12-24', version: '2.188.30', title: 'Slither Snake gets a pause button on phones', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'Pause, leave or copy the invite link while you play, without crashing first',
+      'A quick hint shows how to steer and boost by touch',
+      'If Quick match can\'t connect, the message now shows on screen']},
+    {date: '2026-12-24', version: '2.188.29', title: 'Daedalus is easier to use on phones', kind: 'fix',
+     items: [
+      'The workbench\'s part buttons, sliders and lists are bigger, so you hit the one you meant, and an iPhone no longer zooms in when you open a list.']},
+    {date: '2026-12-24', version: '2.188.28', title: 'Nearword: every key fits on a sideways phone', kind: 'fix',
+     tags: ['Nearword'], items: [
+      'Played sideways, all three rows of letters are on the screen again.',
+      'Using your phone\'s own keyboard (the abc key) now keeps the guess box and your last guess in view.']},
+    {date: '2026-12-24', version: '2.188.27', title: 'Scribble Live: see the drawing while you type', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'The picture, the guess box and Send all stay in view with your phone\'s keyboard open.',
+      'Bigger colour swatches and a one-screen start menu when you play sideways.']},
+    {date: '2026-12-24', version: '2.188.26', title: 'Dark Splash: easier to play on a phone', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'The walking stick is always on screen, and you start facing the glowing ring.',
+      'The final keypad fits a sideways phone and shows the numbers you collected.',
+      'Signs name your buttons instead of keyboard keys.']},
+    {date: '2026-12-24', version: '2.188.25', title: 'Backrooms 1v1–4v4: menus fit a sideways phone', kind: 'fix',
+     tags: ['Backrooms 1v1–4v4'], items: [
+      'Quick match and Practice are on the first screen when you hold your phone sideways.',
+      'Rematch and Menu are in view as soon as a match ends.']},
+    {date: '2026-12-24', version: '2.188.24', title: 'Guess an address and it opens', kind: 'fix',
+     items: [
+      'Type ascoding11.com/games for the games, /puzzles for today\'s puzzles, /planner for Docket or /college for Prompted. They used to open the wrong page or none at all.']},
+    {date: '2026-12-24', version: '2.188.23', title: 'Clear boards on phones', kind: 'fix',
+     tags: ['Puzzles'], items: [
+      'The Leaderboard and Ranked buttons moved into the menu in 2048, Gridpop, Melon Merge and Stackfall. They used to cover tiles and the Play button.']},
+    {date: '2026-12-24', version: '2.188.22', title: 'Blockstorm: phone controls stay on screen through the scope', kind: 'fix',
+     tags: ['Blockstorm'], items: [
+      'Aim the sniper on a phone and Fire, Aim, the stick and Pause stay on top of the black scope.',
+      'Held sideways, Quick match is on the first screen and Play again is in view after a match.',
+      'Capture the flag no longer reads Capture the Aag.']},
+    {date: '2026-12-24', version: '2.188.21', title: 'Small text is easier to read', kind: 'fix',
+     items: [
+      'Small grey text is clearer on the games pages, Daily Puzzles and the home page, most of all on winter\'s light blue background.']},
+    {date: '2026-12-24', version: '2.188.20', title: 'Stringwatch: light and shutter with two thumbs', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.',
+      'Your power stays in view while you check the cameras sideways.']},
+    {date: '2026-12-24', version: '2.188.19', title: 'Long Hunt: the scope settles after every shot', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'On slower phones the scope could swing off into the sky after you fired. Now it settles.',
+      'Next hunt is in view as soon as you win with your phone held sideways.']},
     {date: '2026-12-24', version: '2.188.18', title: 'Deepword: look-alike names don\'t get mixed up', kind: 'fix',
      tags: ['Deepword'], items: [
       'Australia no longer counts as Austria, and Iceland no longer counts as Ireland.',
