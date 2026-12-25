@@ -1,0 +1,12 @@
+{
+  "kind": "fix",
+  "title": "Putt Putt: no more stuck turns",
+  "tags": ["Putt Putt"],
+  "items": [
+    "Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it's their turn"
+  ],
+  "es": {
+    "Putt Putt: no more stuck turns": "Putt Putt: adiós a los turnos trabados",
+    "Pass and play: look at the scorecard right after your ball drops, and the next player can still putt when it's their turn": "Por turnos: mira la tarjeta justo después de embocar y el siguiente jugador igual podrá tirar cuando le toque"
+  }
+}
