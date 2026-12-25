@@ -2,17 +2,18 @@
 //   node .claude/scripts/online/run.mjs                      every game (about an hour and a half; run it in the background)
 //   node .claude/scripts/online/run.mjs spire coil           only these
 //   STEPS=drop5,drop30 node .claude/scripts/online/run.mjs   only these steps (join always runs first)
+//   COMPUTER=1  computers only: no phone screens, and no locked phone
 //   SKEW=90000  the phone's own clock is 90 seconds fast
 //   OUT=file.json  also saves everything;  SLOTS=2  two games at a time (each has three browsers)
 // Nothing here touches the live database: see lab.mjs.
 import fs from 'node:fs';
-import { startLab, sleep, until, turn } from './lab.mjs';
+import { startLab, sleep, until, turn, COMPUTER } from './lab.mjs';
 import { GAMES } from './games.mjs';
 import { newPlayer, openGame, join, view, says, nodes, roomOf } from './play.mjs';
 
 const only = process.argv.slice(2), bad = only.filter(d => !GAMES[d]); if (bad.length) { console.error('No such online game: ' + bad.join(', ')); process.exit(2); }
 const FULL = /full|llen|already has|ya tiene/i;
-const STEPS = (process.env.STEPS || 'traffic,slow,drop5,drop30,drop90,lock,reload,host,empty,full,wrong').split(','), on = s => STEPS.includes(s);
+const STEPS = (process.env.STEPS || 'traffic,slow,drop5,drop30,drop90,lock,reload,host,empty,full,wrong').split(','), on = s => STEPS.includes(s) && !(COMPUTER && s === 'lock');
 const all = {};
 
 async function check(d) {

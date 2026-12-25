@@ -36,6 +36,9 @@ at a time runs on a machine, whoever starts it; `SLOTS=3` allows three (about wh
 - `rules.json` and `firestore.rules`: **our own guess at the security rules**, written from the notes and the games. The live rules are only in the Firebase
   console, so a test here can't prove what the live database allows.
 
+**Computers only:** `COMPUTER=1` in front of `run.mjs` or `test.mjs` gives every player a computer's screen and leaves out the locked phone. Such a test
+prints `later` and isn't counted as passed, so run without it before saying that phones work.
+
 ## What it can't see
 
 Safari (it is Chromium at an iPhone's size), real phones going to sleep, real distances, and drawing: 3D is switched off, and frames come 30 a second. Try

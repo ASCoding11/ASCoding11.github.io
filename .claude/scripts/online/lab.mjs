@@ -98,12 +98,17 @@ export async function startLab({ firestore = false, quiet = true } = {}) {
 // ---- one player's network. Everything the browser sends or gets passes through here, so a fault hits the way it does
 // on a phone: below the page, the browser and the database's own code.
 class Line {
-  constructor() { this.delay = 0; this.jitter = 0; this.state = 'up'; this.pipes = new Set(); this.waiting = []; this.bytes = { up: 0, down: 0 }; this.msgs = { up: 0, down: 0 }; }
+  constructor() { this.delay = 0; this.jitter = 0; this.state = 'up'; this.pipes = new Set(); this.waiting = []; this.bytes = { up: 0, down: 0 }; this.msgs = { up: 0, down: 0 }; this.docs = 0;  /* Firestore documents read, which is what it bills for */ }
   slow(delay, jitter = 0) { this.delay = delay; this.jitter = jitter; }
   stall() { this.state = 'stall'; }                                  // a dead spot: nothing arrives, nothing says so
   cut() { this.state = 'cut'; for (const p of [...this.pipes]) p.kill(); }   // Wi-Fi off: every connection ends, new ones fail
   restore() { this.state = 'up'; this.waiting.splice(0).forEach(f => f()); }
   ready() { return this.state === 'stall' ? new Promise(r => this.waiting.push(r)) : Promise.resolve(); }
+}
+// The emulator sends a listener its whole list again after every change (RESET). The real Firestore sends, and bills, only what changed.
+function countDocs(line) {
+  const had = line.had ||= new Map(), again = line.again ||= new Set(), it = /"documentChange":\{"document":\{"name":"([^"]+)"[\s\S]*?"updateTime":"([^"]+)"\},"targetIds":\[(\d+)|"targetChangeType":"(RESET|CURRENT)","targetIds":\[(\d+)|"(?:documentDelete|found|missing)"/g; let buf = '';
+  return d => { buf += d; let m, end = 0; while ((m = it.exec(buf))) { end = it.lastIndex; if (m[4]) again[m[4] === 'RESET' ? 'add' : 'delete'](m[5]); else if (!m[1]) line.docs++; else { const k = m[3] + m[1]; if (!again.has(m[3]) || had.get(k) !== m[2]) line.docs++; had.set(k, m[2]); } } buf = buf.slice(end); it.lastIndex = 0; };
 }
 class Pipe extends Duplex {   // the browser's socket, with the line's faults applied both ways
   constructor(sock, line) {
@@ -134,7 +139,7 @@ function cert() {
 
 function makeProxy(lab, line, root, patch) {
   const forward = (q, r, port, rewrite) => {
-    const up = http.request({ host: '127.0.0.1', port, method: q.method, path: rewrite ? rewrite(q.url) : q.url, headers: { ...q.headers, host: '127.0.0.1:' + port } }, a => { r.writeHead(a.statusCode, a.headers); a.pipe(r); });
+    const up = http.request({ host: '127.0.0.1', port, method: q.method, path: rewrite ? rewrite(q.url) : q.url, headers: { ...q.headers, host: '127.0.0.1:' + port } }, a => { r.writeHead(a.statusCode, a.headers); if (port === lab.fsPort) a.on('data', countDocs(line)); a.pipe(r); });
     up.on('error', () => { try { r.writeHead(502); r.end(); } catch {} }); q.pipe(up); r.on('close', () => up.destroy());
   };
   const withNs = u => /[?&]ns=/.test(u) ? u : u + (u.includes('?') ? '&' : '?') + 'ns=' + NS;
@@ -196,13 +201,16 @@ const HIDE = () => { let hid = false; const raf = self.requestAnimationFrame.bin
 
 const SKEW = ms => { const D = Date, now = D.now.bind(D); self.Date = class extends D { constructor(...a) { a.length ? super(...a) : super(now() + ms); } static now() { return now() + ms; } }; };
 
+// COMPUTER=1: computers only. Every player gets a computer's screen, and whatever needs a phone (lock) is left for later.
+export const COMPUTER = process.env.COMPUTER === '1', LATER = 'needs a phone';
+
 async function makePlayer(lab, { name = 'Player', phone = false, root = ROOT, draw = false, storage, skew = 0, patch = {} } = {}) {
   // skew: how many ms this phone's own clock is ahead (or behind)
   // patch: { '/path/': text => text } changes a page on its way to this player only (to open up a page with no debug object)
   const line = new Line(); let at = root; const proxy = makeProxy(lab, line, () => at, f => patch[f]);
   await new Promise(ok => proxy.listen(0, '127.0.0.1', ok));
   const browser = await chromium.launch({ channel: 'chromium', proxy: { server: 'http://127.0.0.1:' + proxy.address().port, bypass: '<-loopback>' }, args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist', '--mute-audio', '--ignore-certificate-errors', '--disable-quic'] });
-  const { defaultBrowserType, ...ph } = devices['iPhone 13'];
+  if (COMPUTER) phone = false; const { defaultBrowserType, ...ph } = devices['iPhone 13'];
   const ctx = await browser.newContext({ ...(phone ? { ...ph, deviceScaleFactor: 1 } : { viewport: { width: 960, height: 600 } }), ignoreHTTPSErrors: true, serviceWorkers: 'block', storageState: storage });
   if (!draw) await ctx.addInitScript(NO_DRAW); await ctx.addInitScript(HIDE); if (skew) await ctx.addInitScript(SKEW, skew);
   const p = { name, phone, line, ctx, browser, errors: [], logs: [], page: null, setRoot: r => { at = r; } };
@@ -215,7 +223,7 @@ async function makePlayer(lab, { name = 'Player', phone = false, root = ROOT, dr
   p.eval = (f, a) => p.page.evaluate(f, a);
   p.reload = () => p.page.reload({ waitUntil: 'load', timeout: 90000 });
   // Lock the phone or switch apps: the page is hidden at once, stops running a few seconds later, and the phone drops its connections after about 10 s.
-  p.lock = async ms => {
+  p.lock = async ms => { if (COMPUTER) throw new Error(LATER);
     await p.eval(() => __lab.hide(true)); const t0 = Date.now(), left = () => ms - (Date.now() - t0);
     if (left() > 3000) { await sleep(3000); await p.cdp.send('Debugger.enable'); await p.cdp.send('Debugger.pause'); p.eval(() => 0).catch(() => {}); if (left() > 7000) { await sleep(7000); p.line.cut(); } }
     await sleep(Math.max(0, left())); p.line.restore(); await p.cdp.send('Debugger.resume').catch(() => {}); await p.cdp.send('Debugger.disable').catch(() => {}); await p.eval(() => __lab.hide(false));
