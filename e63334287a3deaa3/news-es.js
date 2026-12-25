@@ -7,6 +7,16 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Asteroid Run: a level map you can read on phones": "Asteroid Run: un mapa de niveles que se lee en el móvil",
+    "Asteroid Run": "Asteroid Run",
+    "With the phone upright, zone names on the level map no longer cover each other or the levels.": "Con el móvil en vertical, los nombres de las zonas ya no se tapan entre sí ni tapan los niveles del mapa.",
+    "Word puzzles: Enter does what it says": "Juegos de palabras: Intro hace lo que dice",
+    "Quartets": "Quartets",
+    "Crosslet": "Crosslet",
+    "Sleight": "Sleight",
+    "After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.": "Después de hacer clic en Unlimited, How to play o Statistics, Intro vuelve a enviar tu respuesta en vez de pulsar otra vez ese botón.",
+    "Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.": "Crosslet en el móvil: la cuadrícula ya no se abre encima de la pista y de las teclas, y en horizontal nada queda bajo la barra de arriba.",
+    "Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over.": "Quartets en el móvil: baja hasta el botón Leaderboard cuando termina el puzle.",
     "Flip Rider: the menu fits small phones": "Flip Rider: el menú cabe en móviles pequeños",
     "Flip Rider": "Flip Rider",
     "On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.": "En móviles pequeños, Carrera del día, Desafíos y Editor de pistas ya no se salen de la pantalla.",

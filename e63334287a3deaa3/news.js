@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.195.3', title: 'Asteroid Run: a level map you can read on phones', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'With the phone upright, zone names on the level map no longer cover each other or the levels.']},
+    {date: '2026-12-24', version: '2.195.2', title: 'Word puzzles: Enter does what it says', kind: 'fix',
+     tags: ['Quartets', 'Crosslet', 'Sleight'], items: [
+      'After you click Unlimited, How to play or Statistics, Enter submits your answer again instead of pressing that button a second time.',
+      'Crosslet on a phone: the grid no longer opens on top of the clue and the letter keys, and on its side nothing hides under the top bar.',
+      'Quartets on a phone: scroll down to the Leaderboard button when a puzzle is over.']},
     {date: '2026-12-24', version: '2.195.1', title: 'Flip Rider: the menu fits small phones', kind: 'fix',
      tags: ['Flip Rider'], items: [
       'On small phones, Daily run, Challenges and Track editor no longer stick out past the edge of the screen.']},
