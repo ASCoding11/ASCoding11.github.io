@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.1', title: 'Rimshot: calmer with reduced motion', kind: 'fix',
+     tags: ['Rimshot'], items: [
+      'If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.']},
     {date: '2026-12-25', version: '2.233', title: 'Shell Crackers: bots that hunt, hide and lose track of you', kind: 'feature',
      cover: 'Smarter bots', tags: ['Shell Crackers'], items: [
       'Bots no longer see through walls: slip behind cover and they have to come and look for you.',

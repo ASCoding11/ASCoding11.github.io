@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rimshot: calmer with reduced motion": "Rimshot: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.": "Si tu dispositivo está configurado para reducir el movimiento, la cancha ya no tiembla ni destella con los grandes tiros.",
+    "Rimshot": "Rimshot",
     "Shell Crackers: bots that hunt, hide and lose track of you": "Shell Crackers: bots que cazan, se esconden y te pierden la pista",
     "Smarter bots": "Bots más listos",
     "Shell Crackers": "Shell Crackers",
