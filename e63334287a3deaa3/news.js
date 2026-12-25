@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.79', title: 'Pause a Deepword practice dive', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Practice dives have a Pause button now. Your air holds until you carry on.',
+      'Switch to another app mid-question and practice pauses by itself. The Daily Dive still runs on.']},
     {date: '2026-12-25', version: '2.233.78', title: 'Pause a Trivium game', kind: 'fix',
      tags: ['Trivium'], items: [
       'Playing alone against the clock? A Pause button stops it and covers the question until you carry on.',
