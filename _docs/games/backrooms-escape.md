@@ -110,3 +110,10 @@ that `rooms.js` builds once for it; the running level's light pictures (`tA`, `t
 (`body.touch`): a tape's note under the bars, Listen beside the crosshair, "It sees you" low down, and the big message moves
 under the crosshair while a note is showing (`#hud:has(#note.on) #toast`). Sideways the start card is packed so Enter is on
 the first screen. Check the bands again if a message gets longer.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): left stick walks, right stick looks, RT runs while held (pressing
+the left stick runs until it rests), B crouches, X is the flashlight, A listens. On a computer, clicking away from the window pauses.
+
+**Run on a phone (December 2026)** lasts until the thumb lifts, wherever it slides to, and sliding it looks around, so you can turn while
+you run away. On touch and controllers Run also stands you up; with the keyboard, crouching still wins. Leaving play drops every thumb
+(`show()`): a stick held while the pause menu opened used to stay dead for the rest of the run.

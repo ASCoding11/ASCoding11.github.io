@@ -1,0 +1,23 @@
+{
+  "kind": "feature",
+  "title": "Backrooms Escape: play with a controller",
+  "tags": [
+    "Backrooms Escape"
+  ],
+  "items": [
+    "On phones, slide your thumb on Run to look around while you run",
+    "The walking stick no longer goes dead after a pause, and Crouch lights up while you crouch",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included",
+    "The pause menu lists every button by the name on your own controller",
+    "Keys no longer stick after a Cmd shortcut on a Mac"
+  ],
+  "es": {
+    "Backrooms Escape: play with a controller": "Backrooms Escape: juega con un control",
+    "Backrooms Escape": "Backrooms Escape",
+    "On phones, slide your thumb on Run to look around while you run": "En el móvil, desliza el pulgar sobre Correr para mirar alrededor mientras corres",
+    "The walking stick no longer goes dead after a pause, and Crouch lights up while you crouch": "La palanca ya no deja de responder después de una pausa, y Agacharse se ilumina mientras vas agachado",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac"
+  }
+}
