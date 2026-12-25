@@ -30,5 +30,10 @@ about 40 px tall, inside `@media (pointer:coarse)`. Links in `.guide` paragraphs
 padding above and below, which doesn't move the lines; Canvas Wrapped's footer has its own. The words keep their size and place. A new small link that stands
 on its own should get the same.
 
+**`<main>`:** everything between the menu and the footer sits in one `<main>` (title included), on these pages and on the
+`play/` pages, so a screen reader can jump past the menu. The space above a title comes from `.topbar + header` or
+`.topbar + :where(main) > header`; the `:where` keeps it from outranking a page's own header rules (the home page's hero).
+The Marketplace doesn't have `<main>` yet.
+
 **Very narrow phones** (340 px and under, such as a folding phone's outer screen): a long web or email address inside
 `.guide` text wraps, so the page never slides sideways.
