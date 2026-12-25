@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.231.3', title: 'Leaf Sweep: scoop up leaves with one hand', kind: 'fix',
+     tags: ['Leaf Sweep'], items: [
+      'Your right hand now sweeps the leaves together, scoops them onto its palm and tips them into the sack. Your left hand keeps hold of the sack.',
+      'Click quickly to rake up a bigger heap before you tip it in.']},
     {date: '2026-12-25', version: '2.231.2', title: 'Pitchside: a much faster start', kind: 'fix',
      tags: ['Pitchside'], items: [
       'The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.',

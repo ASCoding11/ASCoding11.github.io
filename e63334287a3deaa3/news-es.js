@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Leaf Sweep: scoop up leaves with one hand": "Leaf Sweep: recoge hojas con una mano",
+    "Leaf Sweep": "Leaf Sweep",
+    "Your right hand now sweeps the leaves together, scoops them onto its palm and tips them into the sack. Your left hand keeps hold of the sack.": "Ahora tu mano derecha junta las hojas, las recoge en la palma y las vuelca en el saco. La izquierda sigue sujetando el saco.",
+    "Click quickly to rake up a bigger heap before you tip it in.": "Haz clic rápido para juntar un montón más grande antes de volcarlo.",
     "Pitchside: a much faster start": "Pitchside: empieza mucho antes",
     "Pitchside": "Pitchside",
     "The menu is up in well under a second on a computer, instead of a second and a half or more, and the stadium is built behind it.": "El menú aparece en bastante menos de un segundo en el ordenador, en vez de un segundo y medio o más, y el estadio se construye detrás.",
