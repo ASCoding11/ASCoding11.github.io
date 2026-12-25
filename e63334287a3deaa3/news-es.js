@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Shell Crackers: bots that hunt, hide and lose track of you": "Shell Crackers: bots que cazan, se esconden y te pierden la pista",
+    "Smarter bots": "Bots más listos",
+    "Shell Crackers": "Shell Crackers",
+    "Bots no longer see through walls: slip behind cover and they have to come and look for you.": "Los bots ya no ven a través de las paredes: ponte a cubierto y tendrán que venir a buscarte.",
+    "Your shots give you away, and so does running close by. Bots come to check the noise.": "Tus disparos te delatan, y también correr cerca. Los bots se acercan a mirar qué ha sonado.",
+    "On Normal and Hard, a badly cracked bot backs off to reload, then comes back for you.": "En Normal y Difícil, un bot muy agrietado se retira a recargar y luego vuelve a por ti.",
+    "Hard bots switch to the pistol when they run dry and lob yolk bombs at eggs in hiding.": "Los bots difíciles sacan la pistola cuando se quedan sin balas y lanzan bombas de yema a los huevos escondidos.",
+    "Bots save their streak rewards for the right moment.": "Los bots guardan sus premios de racha para el momento justo.",
+    "Easy bots stay easy.": "Los bots fáciles siguen siendo fáciles.",
     "Quizstream has left the Back Room": "Quizstream ya no está en la Back Room",
     "Quizstream": "Quizstream",
     "Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.": "Quizstream, la versión de Slipstream con preguntas para clase, ya no está en el sitio y sus códigos de clase ya no se abren.",

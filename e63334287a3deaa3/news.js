@@ -117,6 +117,14 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233', title: 'Shell Crackers: bots that hunt, hide and lose track of you', kind: 'feature',
+     cover: 'Smarter bots', tags: ['Shell Crackers'], items: [
+      'Bots no longer see through walls: slip behind cover and they have to come and look for you.',
+      'Your shots give you away, and so does running close by. Bots come to check the noise.',
+      'On Normal and Hard, a badly cracked bot backs off to reload, then comes back for you.',
+      'Hard bots switch to the pistol when they run dry and lob yolk bombs at eggs in hiding.',
+      'Bots save their streak rewards for the right moment.',
+      'Easy bots stay easy.']},
     {date: '2026-12-25', version: '2.232.7', title: 'Quizstream has left the Back Room', kind: 'fix',
      tags: ['Quizstream'], items: [
       'Quizstream, the class quiz version of Slipstream, is gone from the site, and its class codes no longer open.',
