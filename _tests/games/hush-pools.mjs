@@ -16,6 +16,12 @@ const leave = async t => {
   await type(String((+code + 1) % 10000).padStart(4, '0')); await t.run(100); t.same(await t.eval(() => __hp.S.door), 0, 'the door after a wrong code'); await type(code); await t.run(1500); t.same(await t.eval(() => __hp.S.door), 1, 'the door after the right code');
   await t.eval(() => __hp.tp(__hp.W.keypad.x - 1.9, 2.7, __hp.W.exitZ + 1)); await t.needs(() => __hp.S.ph === 'won', 1500, 'out of the door, but the run went on');
 };
+const saved = o => ({ flags: { 'hushpools:save': JSON.stringify({ v: 1, coins: 0, up: {}, own: {}, ...o }) } });
+// throw what you hold: from the same spot, always the same way
+const toss = async (t, yaw) => { await t.eval(yaw => __hp.setYaw(yaw, 0.1), yaw); await t.run(50); await t.page.mouse.down(); await t.run(200); await t.page.mouse.up(); await t.run(50); };
+// the monster on its own way, some steps from you, and it has heard nothing yet
+const beast = (t, dx, dz) => t.eval(([dx, dz]) => { const b = __hp.G.body; __hp.S.mons.forEach(m => Object.assign(m, { room: 0, st: 0, x: b.x + dx, z: b.z + dz, cd: 0, path: null, mem: [], cur: null })); }, [dx, dz]);
+const out = async (t, secs) => { await t.eval(s => { __hp.S.t = s; __hp.S.door = 1; __hp.S.mons = []; __hp.tp(__hp.W.keypad.x, 2.7, __hp.W.exitZ + 1); }, secs); await t.needs(() => !document.querySelector('#result').hidden, 3000, 'no results after the way out'); };
 
 export default {
   ready: () => window.__hp && __hp.W,
@@ -58,6 +64,29 @@ export default {
       await t.press('#shopClose'); await use(t); await t.press('#readyBtn'); await t.needs(() => __hp.S.ph === 'run', 3000, 'the run did not start'); await t.run(200); t.same(await t.eval(() => __hp.S.pl.me.inv), [6, 1, 0, 0, 0], 'what you carry'); await t.key('2', 50); await t.page.mouse.down(); await t.run(200); await t.page.mouse.up(); await t.needs(() => __hp.S.noise.some(e => e.src === 'bottle'), 4000, 'the bottle never broke');
       t.same(await t.eval(() => __hp.S.pl.me.inv), [6, 0, 0, 0, 0], 'what is left'); await t.eval(() => document.exitPointerLock()); await t.run(100); await t.press('#leave'); t.same((await save(t)).own.bottle, 0, 'bottles on the shelf afterwards');
     },
+    'two Normal escapes open Hard, which pays more, and only a faster escape is the new best': { spec: saved({ nw: 1, esc: 1, best: 200 }), test: async t => {
+      const two = async () => { const a = (await save(t)).coins; await room(t, 2); await t.run(400); return (await save(t)).coins - a; }, hard = () => t.eval(() => document.querySelector('#diffSeg [data-d="2"]').disabled);
+      await lobby(t); await use(t); t.same(await hard(), true, 'Hard shut after one escape'); await t.press('#readyBtn'); await t.needs(() => __hp.S.ph === 'run', 3000, 'the run did not start'); await t.run(200); const n = await two(); await out(t, 600); let s = await save(t); t.same([s.nw, s.hw, s.esc, s.best], [2, 0, 2, 200], 'Normal escapes, Hard escapes, all of them and the best time after a slow one');
+      await t.press('#toLobby'); await t.needs(() => __hp.S.ph === 'lobby' && !__hp.G.panel, 3000, 'no way back to the lobby'); await t.run(300); const p = await t.eval(() => __hp.W.lobby.pad); await to(t, p.x, 0.65, p.z); await t.run(300); await use(t); t.need(!await hard(), 'Hard is still shut after two Normal escapes'); await t.press('#diffSeg [data-d="2"]'); await t.press('#readyBtn'); await t.needs(() => __hp.S.ph === 'run', 3000, 'the Hard run did not start'); await t.run(200);
+      const h = await two(); t.check(n > 0 && h > n, `two halls pay ${n} coins on Normal and ${h} on Hard`); await out(t, 100); s = await save(t); t.same([s.nw, s.hw, s.esc, s.best], [2, 1, 3, 100], 'the same after a fast escape on Hard'); await t.load(true); t.check(/ 3 escapes .*best 1:40/.test(await t.text('#menuWallet')), 'the menu says ' + await t.text('#menuWallet'));
+    } },
+    'an upgrade costs more each time, stays yours, and makes you throw farther': { spec: saved({ coins: 340 }), test: async t => {
+      const far = async () => { await toss(t, 0.9); await t.run(200); return t.eval(() => { const p = __hp.S.proj[0], b = __hp.G.body; return p ? Math.hypot(p.x - b.x, p.z - b.z) : 0; }); }, button = k => t.eval(k => { const b = document.querySelector(`#shopList [data-up="${k}"]`); return [b.disabled, +b.textContent.replace(/\D/g, '')]; }, k), coins = async () => (await save(t)).coins;
+      await begin(t); const a = await far(); await t.eval(() => document.exitPointerLock()); await t.run(100); await t.press('#leave'); await lobby(t); const st = await t.eval(() => __hp.W.lobby.stalls.find(s => s.k !== 'equip')); await to(t, st.x, 0.65, st.z); await t.run(300); await use(t); await t.run(100); t.same((await button('battery'))[0], true, 'the toy battery shut before you ever had a toy');
+      const paid = []; for (let i = 0; i < 3; i++) { const c = await coins(), [, price] = await button('range'); await t.press('#shopList [data-up="range"]'); paid.push(c - await coins()); t.same(paid[i], price, 'coins gone for the next level, and its price'); } t.check(paid[0] > 0 && paid[1] > paid[0] && paid[2] > paid[1], 'the three levels cost ' + paid); t.same((await button('range'))[0], true, 'no fourth level');
+      await t.press('#shop .tabs [data-tab="equip"]'); await t.press('#shop [data-buy="toy"]'); await t.press('#shop .tabs [data-tab="upgrade"]'); const left = await coins(); t.same((await button('battery'))[0], left < (await button('battery'))[1], 'the toy battery shut once you have a toy, and the coins for it');
+      await t.load(true); t.same([await coins(), (await save(t)).up.range], [left, 3], 'coins and level after opening the game again'); await begin(t); const b = await far(); t.check(a > 1 && b > a * 1.2, `a pebble is ${a.toFixed(1)} m away a moment after the throw, and ${b.toFixed(1)} m with three levels`);
+    } },
+    'a pebble leads the monster away from you, and a flare stops it': { spec: saved({ own: { flare: 1 } }), test: async t => {
+      const mon = () => t.eval(() => { const m = __hp.S.mons[0]; return [m.x, m.z, m.st]; }), me = () => t.eval(() => __hp.S.pl.me.st);
+      await begin(t); await beast(t, 0, 9); await toss(t, 0.9); await t.needs(() => { const n = __hp.S.noise.filter(n => n.src === 'pebble').pop(); if (n) window.__at = [n.x, n.z]; return !!n; }, 3000, 'the pebble came down without a sound'); const n = await t.eval(() => __at);
+      t.need(await t.until(() => { const m = __hp.S.mons[0]; return Math.hypot(m.x - __at[0], m.z - __at[1]) < 3; }, 4000), `the pebble fell at ${n.map(v => v.toFixed())}, and four seconds later the monster is at ${(await mon()).slice(0, 2).map(v => v.toFixed())}`); t.same(await me(), 0, 'how you are, standing still where you threw it');
+      await t.run(300); await beast(t, 0, 7); await t.key('4', 50); await toss(t, 0); await t.needs(() => __hp.S.flares.length, 3000, 'the flare never went off'); const a = await mon(); await t.eval(() => { const b = __hp.G.body; __hp.tp(b.x, -0.4, b.z + 4); }); await t.run(4000); t.same([await mon(), await me()], [[a[0], a[1], 4], 0], 'where the monster stands, and how you are, after four seconds of splashing in front of it'); await t.needs(() => __hp.S.mons[0].st !== 4, 2000, 'it never got over the flare');
+    } },
+    'closing the page in a run gives back what you packed, less what you threw, and the coins stay': { spec: saved({ own: { bottle: 2, toy: 1 } }), test: async t => {
+      await begin(t); await room(t, 2); await t.run(400); await t.eval(() => { __hp.S.mons = []; }); const s = await save(t); t.check(s.coins > 0, 'two halls paid no coins'); await t.key('2', 50); await toss(t, 0); await t.needs(() => __hp.S.noise.some(e => e.src === 'bottle'), 4000, 'the bottle never broke');
+      await t.load(true); const e = await save(t); t.same([e.own.bottle, e.own.toy, e.coins], [1, 1, s.coins], 'bottles, toys and coins after opening the game again'); await begin(t); t.same(await t.eval(() => __hp.S.pl.me.inv.slice(1, 3)), [1, 1], 'bottles and toys you carry in the next run');
+    } },
   },
   online: {
     join: async (t, room, seat) => { await t.page.fill('#name', 'Tester' + seat); await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __hp.G.mode === 'play' && __hp.G.online && __hp.G.hostUid, 9000, 'could not get into the room: ' + await t.text('#msg')); },
@@ -79,6 +108,16 @@ export default {
     { name: 'a wipe goes back to the first hall', find: 'const sp = spawnAt(W, S.cp, k++);', put: 'const sp = spawnAt(W, 0, k++);', test: 'the monster hears a splash and takes you, and a wipe goes back to the last checkpoint' },
     { name: 'creeping is as loud as running', find: '&& hd / Math.max(dt, 0.03) > TUNING.walk * 1.2) {', put: '&& hd / Math.max(dt, 0.03) > 1) {', test: 'creeping past the monster is safe' },
     { name: 'things you buy are free', find: 's.coins -= SHOP[k]; s.own[k]++;', put: 's.own[k]++;', test: 'a throwable costs its coins, comes along and is used up' },
+    { name: 'Hard never opens', find: 'const hardUnlocked = s => s.nw >= 2;', put: 'const hardUnlocked = s => s.nw >= 3;', test: 'two Normal escapes open Hard, which pays more, and only a faster escape is the new best' },
+    { name: 'any escape is the best time', find: '(!SAVE.best || V.endT < SAVE.best)', put: '(true)', test: 'two Normal escapes open Hard, which pays more, and only a faster escape is the new best' },
+    { name: 'Hard pays no more than Normal', find: 'const roomCoins = df => Math.round(TUNING.coinsRoom * DIFFS[df].coin);', put: 'const roomCoins = df => TUNING.coinsRoom;', test: 'two Normal escapes open Hard, which pays more, and only a faster escape is the new best' },
+    { name: 'upgrades do nothing', find: 'throwSpeedOf(SAVE.up) * (TOUCH', put: 'throwSpeedOf({ range: 0 }) * (TOUCH', test: 'an upgrade costs more each time, stays yours, and makes you throw farther' },
+    { name: 'every level costs the same', find: 'return l >= 3 ? null : UP_COST[l];', put: 'return l >= 3 ? null : UP_COST[0];', test: 'an upgrade costs more each time, stays yours, and makes you throw farther' },
+    { name: 'upgrades are forgotten', find: 's.up[u.k] = clamp((o.up && o.up[u.k]) | 0, 0, 3);', put: 's.up[u.k] = 0;', test: 'an upgrade costs more each time, stays yours, and makes you throw farther' },
+    { name: 'a pebble makes no noise', find: "what === 'water' ? L.pebbleWater : L.pebbleTile,", put: '0,', test: 'a pebble leads the monster away from you, and a flare stops it' },
+    { name: 'a flare does nothing', find: 'm.st = 4; m.t = TUNING.flareStun;', put: '', test: 'a pebble leads the monster away from you, and a flare stops it' },
+    { name: 'what you packed is gone when you leave', find: '(SAVE.own[ITEMS[i]] | 0) + left[i], 0, CARRY_MAX)', put: '0, 0, 3)', test: 'closing the page in a run gives back what you packed, less what you threw, and the coins stay' },
+    { name: 'what you threw comes back', find: 'const left = packLeft(); for', put: 'const left = G.packed.inv; for', test: 'closing the page in a run gives back what you packed, less what you threw, and the coins stay' },
     { name: 'the menu cannot be left', find: "$('resume').onclick = () => closePanels();", put: "$('resume').onclick = () => {};" },
     { name: 'coins are not saved', find: "const saveSave = () => store.set('hushpools:save', JSON.stringify(SAVE));", put: 'const saveSave = () => {};' },
     { name: 'a teammate cannot be pulled out', find: 'if (T2.rv >= 1) {', put: 'if (T2.rv >= 99) {', test: 'online' },
