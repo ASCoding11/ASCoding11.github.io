@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Boostball: cleaner cars and boost in your team's colour",
+  "tags": ["Boostball"],
+  "items": [
+    "Boost flames and trails now show the team's colour instead of white, so you can tell who is coming.",
+    "Wheels look right from both sides of the car, and no parts flicker.",
+    "Other players' front wheels turn when they steer."
+  ],
+  "es": {
+    "Boostball: cleaner cars and boost in your team's colour": "Boostball: coches más limpios y turbo del color de tu equipo",
+    "Boostball": "Boostball",
+    "Boost flames and trails now show the team's colour instead of white, so you can tell who is coming.": "Las llamas y las estelas del turbo ahora son del color del equipo y no blancas, así sabes quién viene.",
+    "Wheels look right from both sides of the car, and no parts flicker.": "Las ruedas se ven bien desde los dos lados del coche y ninguna pieza parpadea.",
+    "Other players' front wheels turn when they steer.": "Las ruedas delanteras de los demás jugadores giran cuando giran ellos."
+  }
+}
