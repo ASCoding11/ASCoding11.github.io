@@ -1298,6 +1298,9 @@ it read as a wall. The bushes in The Radio Mast's woods (`PR.bush`) are a cluste
 over them instead of one smooth dark ball. Leaves (`leaves` and `hedge` in `tex.js`) are matte and reflect half as
 much sky (the `env` setting on a material preset), since a crown or a bush is thousands of leaves at every angle
 with no single shine; before, leaf masses caught the moon like wet balloons and the bushes looked like boulders.
+Leaves keep a fifth of the highlight a light makes on them (`shine` in `tex.js`: `leaves`, `hedge`, `leafcard`, `needlecard`; 25 December 2026, test:
+`tests/leaves.js`). With the moon behind a tree every leaf caught it edge on, as wet glass would, and a crown was paler than the sky behind it: 8% of what
+the leaves covered on Night Drop, 27% at The Château; now 0 and 2%. Snow on a fir stays white. Warzone's day map keeps the 0.15 it had (`dayLeaves`, `mp.js`).
 Leaf cards (`leafcard`) are lit the same on both faces, as if they faced out from the crown, hedge or bush they sit
 on: three.js turns a double-sided material's lighting direction round on its back face, so until December 2026 every
 card that showed you its back was lit as if it faced into the crown, and on the side away from the moon about half
