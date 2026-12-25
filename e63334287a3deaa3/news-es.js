@@ -7,6 +7,13 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Backrooms Escape: play with a controller": "Backrooms Escape: juega con un control",
+    "Backrooms Escape": "Backrooms Escape",
+    "On phones, slide your thumb on Run to look around while you run": "En el móvil, desliza el pulgar sobre Correr para mirar alrededor mientras corres",
+    "On phones, Crouch lights up while you crouch, and Run stands you up": "En el móvil, Agacharse se ilumina mientras vas agachado, y Correr te pone de pie",
+    "Plug in an Xbox, PlayStation or Nintendo controller and play, menus included": "Conecta un control de Xbox, PlayStation o Nintendo y juega, también en los menús",
+    "The pause menu lists every button by the name on your own controller": "El menú de pausa muestra cada botón con el nombre que lleva en tu control",
+    "Keys no longer stick after a Cmd shortcut on a Mac": "Las teclas ya no se quedan pulsadas después de un atajo con Cmd en un Mac",
     "Whole pictures on the Games page": "Imágenes completas en la página de juegos",
     "Every card on the public Games page shows the whole screenshot instead of a narrow slice, and each game's page has a sharp picture on computers.": "Cada tarjeta de la página pública de juegos muestra la captura entera en vez de una franja estrecha, y la página de cada juego tiene una imagen nítida en computadoras.",
     "Stringwatch stays smooth after a break": "Stringwatch sigue fluido después de una pausa",
