@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.189.4', title: 'Pitchside: How to play now names the phone buttons', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'On a phone, How to play explains PASS, THRU, SHOOT and the rest instead of keyboard keys.',
+      'Pausing no longer leaves a FREE KICK or KICK OFF sign behind the menu.']},
+    {date: '2026-12-24', version: '2.189.3', title: 'Boostball: cleaner cars and boost in your team\'s colour', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Boost flames and trails now show the team\'s colour instead of white, so you can tell who is coming.',
+      'Wheels look right from both sides of the car, and no parts flicker.',
+      'Other players\' front wheels turn when they steer.']},
     {date: '2026-12-24', version: '2.189.2', title: 'Quizstream: the room screen fits on phones', kind: 'fix',
      tags: ['Quizstream'], items: [
       'On an upright phone you can see the whole room code, not just its first letter.',

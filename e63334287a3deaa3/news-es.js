@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside: How to play now names the phone buttons": "Pitchside: Cómo jugar ahora nombra los botones del móvil",
+    "Pitchside": "Pitchside",
+    "On a phone, How to play explains PASS, THRU, SHOOT and the rest instead of keyboard keys.": "En el móvil, Cómo jugar explica PASS, THRU, SHOOT y los demás botones en lugar de las teclas.",
+    "Pausing no longer leaves a FREE KICK or KICK OFF sign behind the menu.": "Al pausar ya no queda un cartel de FREE KICK o KICK OFF detrás del menú.",
+    "Boostball: cleaner cars and boost in your team's colour": "Boostball: coches más limpios y turbo del color de tu equipo",
+    "Boostball": "Boostball",
+    "Boost flames and trails now show the team's colour instead of white, so you can tell who is coming.": "Las llamas y las estelas del turbo ahora son del color del equipo y no blancas, así sabes quién viene.",
+    "Wheels look right from both sides of the car, and no parts flicker.": "Las ruedas se ven bien desde los dos lados del coche y ninguna pieza parpadea.",
+    "Other players' front wheels turn when they steer.": "Las ruedas delanteras de los demás jugadores giran cuando giran ellos.",
     "Quizstream: the room screen fits on phones": "Quizstream: la pantalla de la sala cabe en el móvil",
     "Quizstream": "Quizstream",
     "On an upright phone you can see the whole room code, not just its first letter.": "Con el móvil en vertical se ve el código de sala entero, no solo la primera letra.",
