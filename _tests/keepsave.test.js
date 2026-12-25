@@ -95,7 +95,7 @@ test('Dark Splash: items packed for a run that never got to end go back on the s
   const page = src('hush-pools/index.html'), a = page.indexOf("let SAVE = cleanSave("), z = page.indexOf('\n', page.indexOf("json(store.get('hushpools:packed'))", a)), mem = { 'hushpools:packed': '[6,1,0,2,0]' };
   const open = () => { const w = { cleanSave: s => s || { own: { bottle: 1, flare: 2 } }, json: s => (s ? JSON.parse(s) : null), store: { get: k => mem[k], set: (k, v) => { mem[k] = v; } }, ITEMS: ['pebble', 'bottle', 'toy', 'flare', 'rope'], CARRY_MAX: 3, clamp: (v, lo, hi) => Math.min(hi, Math.max(lo, v)) }; vm.runInNewContext(page.slice(a, z).replace('let SAVE', 'var SAVE'), w); return JSON.stringify(w.SAVE.own); };
   assert.equal(open(), '{"bottle":2,"flare":3,"toy":0,"rope":0}'); assert.equal(open(), '{"bottle":2,"flare":3,"toy":0,"rope":0}');
-  assert.match(page, /me\.inv\.join\(\) !== G\.packed\.now\) \{ G\.packed\.now = me\.inv\.join\(\); notePacked\(me\.inv\); \}/); assert.match(page, /if \(G\.packed\.g >= 0\) notePacked\(null\);/);
+  assert.match(page, /const left = packLeft\(\); if \(left\.join\(\) !== G\.packed\.now\) \{ G\.packed\.now = left\.join\(\); notePacked\(left\); \}/); assert.match(page, /if \(G\.packed\.g >= 0\) notePacked\(null\);/);
 });
 // the real editor code of Quizstream on a page made of plain objects; what is typed is [title, seconds, rows]
 function quiz(mem) {
@@ -113,4 +113,46 @@ test('Quizstream: what was typed is kept when the page closes, half questions in
   t.edit(0); t.close(); assert.deepEqual(drafts(), []);   // only looked at
   t.edit(0); t.type('A', [A, Z], 'Pasted?\nYes\nNo'); t.close(); t = quiz(mem); t.edit(0); assert.equal(t.w.screen_[3], 'Pasted?\nYes\nNo'); t.type('A', [A, Z]); t.back(); assert.deepEqual(drafts(), []);
   for (const n of [1, 2]) { t.fresh(); t.type('', [HALF]); t.back(); } t = quiz(mem); assert.deepEqual(Array.from(t.w.shown, s => s.title + ':' + s.q.length), [':0', ':0', 'A:2']);   // untitled ones can all be found again
+});
+
+// a page whose storage has room for so many letters (or none at all: blocked), with its timers run by hand
+function small(room, lang, first) {
+  const mem = new Map(Object.entries(first || {})), shown = [], jobs = []; let left = room;
+  class Storage {
+    getItem(k) { return mem.has(k) ? mem.get(k) : null; } removeItem(k) { mem.delete(k); } key(i) { return [...mem.keys()][i] ?? null; } get length() { return mem.size; }
+    setItem(k, v) { v = String(v); let n = v.length; for (const [a, b] of mem) if (a !== k) n += b.length; if (n > left) throw new Error('QuotaExceededError'); mem.set(k, v); }
+  }
+  const el = () => ({ style: {}, setAttribute() {}, remove() { shown.pop(); } }), L = new Storage();
+  const w = { Storage, setTimeout: f => jobs.push(f), document: { visibilityState: 'visible', addEventListener() {}, createElement: el, body: { appendChild: e => shown.push(e.textContent) } }, addEventListener() {}, location: { pathname: '/x/spire/', reload() {} }, performance: { now: () => 0 }, BackRoomLang: lang };
+  Object.defineProperty(w, 'localStorage', { get() { if (room < 0) throw new Error('SecurityError'); return L; } });
+  w.window = w; w.top = w; vm.runInNewContext(CODE, w);
+  return { mem, shown, save: (k, v) => { try { L.setItem(k, v); return true; } catch (e) { return false; } }, wait: () => jobs.splice(0).forEach(f => f()), more: n => { left = n; }, again: () => vm.runInNewContext(CODE, w) };
+}
+test('a save that does not go through is said once, and one that does never is', () => {
+  const ok = small(500); for (let i = 0; i < 9; i++) assert.ok(ok.save('spire:save', 'x'.repeat(40 * i))); ok.wait(); assert.deepEqual(ok.shown, []);
+  const p = small(200); assert.ok(p.save('spire:save', 'x'.repeat(50))); assert.equal(p.save('spire:save', 'x'.repeat(900)), false); assert.deepEqual(p.shown, []);   // the game is told, as before
+  p.wait(); assert.equal(p.shown.length, 1); assert.match(p.shown[0], /isn't being saved: this browser's storage is full/); assert.equal(p.mem.get('spire:save'), 'x'.repeat(50));
+  p.wait(); assert.deepEqual(p.shown, []); p.save('spire:save', 'x'.repeat(901)); p.wait(); assert.deepEqual(p.shown, []);   // gone after its time, and not said again
+});
+test('no note when the game makes room and tries again, or for extras it does without', () => {
+  const p = small(200); p.save('spire:save', 'y'.repeat(900)); p.more(2000); assert.ok(p.save('spire:save', 'y'.repeat(900))); p.wait(); assert.deepEqual(p.shown, []);
+  p.more(1000); for (const k of ['spire:ghost:3', 'paddock:ghosts', 'spire:save:bak', 'news:cache', 'lbs:tab', 'backroom:tab:spire']) assert.equal(p.save(k, 'z'.repeat(5000)), false); p.wait(); assert.deepEqual(p.shown, []);
+});
+test('what the site\'s own scripts store never sets the note off, whichever script it is', () => {
+  const dir = path.join(__dirname, '..', 'e63334287a3deaa3'), keys = [];
+  for (const f of fs.readdirSync(dir).filter(f => /\.js$/.test(f) && !/test|^news|^keepsave/.test(f))) for (const m of fs.readFileSync(path.join(dir, f), 'utf8').matchAll(/(?:\b[A-Z][A-Z_]+\s*=\s*|setItem\()'([a-z][\w-]*:[\w:-]*)'/g)) keys.push([f, m[1]]);
+  assert.ok(keys.length > 25 && keys.some(k => k[1] === 'avatar:seen:v1') && keys.some(k => k[1] === 'gameshop:v1'), keys.length + ' keys found');
+  for (const [f, k] of keys) { const p = small(100); assert.equal(p.save(k, 'x'.repeat(900)), false); p.wait(); assert.deepEqual(p.shown, [], f + ': ' + k); }
+  for (const k of ['spire:profile', 'rampline:slots', 'g48:game', 'daily:ninefold', 'sd:pstats', 'mine:v1']) { const p = small(100); p.save(k, 'x'.repeat(900)); p.wait(); assert.equal(p.shown.length, 1, k); }   // a game's own save does
+});
+test('a game that saves something new every moment gets the note too, and one that gets through in between does not', () => {
+  const p = small(200); const tick = v => p.save('spire:save', v + 'x'.repeat(900));
+  tick(1); tick(2); tick(3); p.wait(); assert.equal(p.shown.length, 1);   // the look that the first failed save set off
+  const q = small(200); q.save('spire:save', 'a'.repeat(900)); q.save('spire:save', 'short'); q.wait(); assert.deepEqual(q.shown, []); assert.equal(q.mem.get('spire:save'), 'short');
+  // nearly full from the start: the guard finds no room for its own note, but the game's save still goes in at the same size
+  const n = small(120, null, { 'spire:save': 'x'.repeat(100), fill: 'x'.repeat(20) }); assert.ok(n.save('spire:save', 'y'.repeat(100))); n.wait(); assert.deepEqual(n.shown, []);
+});
+test('blocked storage is said as the game opens, in the player\'s language, and only once', () => {
+  const p = small(-1); assert.match(p.shown[0], /blocking storage/); p.again(); assert.equal(p.shown.length, 1);
+  let es = {}; assert.match(small(-1, { add: o => { es = o; }, t: s => es[s] || s }).shown[0], /este navegador bloquea/);
 });

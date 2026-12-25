@@ -49,6 +49,24 @@
   Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { if (v && this.loading !== 'lazy') hear(this); src.set.call(this, v); } });
   new MutationObserver(l => { if (document.readyState === 'complete') for (const m of l) for (const n of m.addedNodes) if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet')) hear(n); }).observe(document, { childList: true, subtree: true });
 
+  // work given to another thread counts as on its way until that thread has done it and sent its answer. (A line after the game's own
+  // code there tells us when a job is through, however many answers it had; the game never sees that word)
+  if (W.Worker) {
+    const Real = W.Worker, WORD = '__clk: done', drop = URL.revokeObjectURL.bind(URL); URL.revokeObjectURL = u => { realTimeout(() => drop(u), 20000); };
+    W.Worker = class Worker extends Real {
+      constructor(url, o) {
+        const u = JSON.stringify(new URL(url, document.baseURI).href), job = `addEventListener('message', () => postMessage(${JSON.stringify(WORD)}));`;
+        const code = o && o.type === 'module' ? `await import(${u}); ${job}` : `{ const get = importScripts; importScripts = (...l) => get(...l.map(x => new URL(x, ${u}).href)); } importScripts(${u}); ${job}`;
+        super(URL.createObjectURL(new Blob([code], { type: 'text/javascript' })), o);
+        let jobs = 0, through = 0, said = 0, done = null; const look = all => { if (done && (all || (through >= jobs && said >= jobs))) { done(); done = null; } };
+        this.addEventListener('message', e => { if (e.data === WORD) { through++; e.stopImmediatePropagation(); } else said++; realTimeout(look, 0); });
+        this.addEventListener('error', () => look(true)); const post = this.postMessage, end = this.terminate;
+        this.postMessage = (...a) => { jobs++; done ||= expect('a worker'); return post.apply(this, a); };
+        this.terminate = () => { look(true); return end.call(this); };
+      }
+    };
+  }
+
   // ---- one turn of the real event loop, so promises, files and messages get theirs between two callbacks
   const line = new MessageChannel(), waiting = []; line.port1.onmessage = () => { const f = waiting.shift(); if (f) f(); };
   const breathe = () => new Promise(ok => { waiting.push(ok); line.port2.postMessage(0); });
@@ -95,6 +113,15 @@
   // ---- drawing in 3D is by far the slowest part without a graphics card: it is only done when a picture is wanted
   for (const G of [W.WebGLRenderingContext, W.WebGL2RenderingContext]) if (G) for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements', 'clear', 'blitFramebuffer']) {
     const f = G.prototype[k]; if (f) G.prototype[k] = function (...a) { if (clk.draw) return f.apply(this, a); };
+  }
+  // (and many things drawn with one call, which three.js does through an extension)
+  for (const G of [W.WebGLRenderingContext, W.WebGL2RenderingContext]) if (G) {
+    const get = G.prototype.getExtension, mine = new WeakSet();
+    G.prototype.getExtension = function (n) {
+      const x = get.call(this, n); if (!x || !/multi_draw/i.test(n) || mine.has(x)) return x; mine.add(x);
+      for (const k in x) if (/^multiDraw/.test(k) && typeof x[k] === 'function') { const f = x[k]; x[k] = function (...a) { if (clk.draw) return f.apply(x, a); }; }
+      return x;
+    };
   }
 
   // (2D: only a big canvas that is painted again in every single frame, and then every tenth frame; one the game reads back is left alone)

@@ -463,6 +463,8 @@ shot target's browser accepts (`acceptHit`) still goes by `rate`.
 `(hover:hover) and (pointer:fine)`), so Quick match, Play in room and Practice are on the first screen in every mode and
 both languages from a 1280 × 665 window up; under 760 px high the intro goes, because the mode's text says the same. A
 name too long for its hotbar slot shrinks (`fitSlotName`, no smaller than 8.5 px; 6.5 on a phone) instead of being cut.
+On a computer it leaves 1 px spare, because the browser rounds the widths it reports and a fraction too much still cuts the
+name; in windows up to 960 px wide the name also gets the slot's side padding.
 
 **Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
 `#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the

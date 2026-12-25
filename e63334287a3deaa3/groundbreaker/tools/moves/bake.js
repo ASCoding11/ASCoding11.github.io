@@ -18,7 +18,16 @@ const LIST = {
     absorbRun: ['runJump', '', 1.143, 1.9, 30],
     sway: ['idleDrunk', '', 0.4, 2.3, 20]
   },
-  threeline: {}
+  threeline: {
+    cross2: ['cross', 'load=58 power=56 follow=58', 0, 1.0, 60],
+    hook2: ['hook', 'load=56 follow=56', 0, 0.95, 60],
+    haymaker: ['haymaker', 'load=62 power=56 follow=60', 0, 1.1, 60],
+    whirl: ['spinKick', '', 0.5, 1.9, 60],
+    hopKick: ['jumpKick', '', 0.72, 1.9, 60],
+    hurl: ['throwGame', 'load=60 follow=58', 0, 1.2, 60],
+    absorb: ['jumpHigh', '', 1.309, 2.2, 30],
+    absorbRun: ['runJump', '', 1.143, 1.9, 30]
+  }
 };
 const UE = { hips: 'pelvis', spine: 'spine_01', chest: 'spine_02', upperChest: 'spine_03', neck: 'neck_01', head: 'Head' };
 for (const s of ['L', 'R']) { const l = s.toLowerCase(), a = { shoulder: 'clavicle_', upperArm: 'upperarm_', foreArm: 'lowerarm_', hand: 'hand_', thigh: 'thigh_', shin: 'calf_', foot: 'foot_', toe: 'ball_' }; for (const k in a) UE[k + s] = a[k] + l; for (const f of ['thumb', 'index', 'middle', 'ring', 'pinky']) for (const i of [1, 2, 3]) UE[f + i + s] = f + '_0' + i + '_' + l; }

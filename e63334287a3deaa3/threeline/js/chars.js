@@ -12,7 +12,7 @@
  *   a.root  a.drive({speed, dir, strafe, ready, stealth, sprint, turnRate, accel})  a.setIdle(name|null, fade)
  *   a.setUpper('holdRifle'|'sprintRifle'|'aimIdle'|null)  a.playUpper('fire')  a.playFull(clip, {speed, fade, hold, loop})
  *   a.move(name, {speed, side, w})  a.setAim(pitch, yaw)  a.hold(weapon|null)  a.flinch(dx, dz, k)  a.die({...})
- *   a.layer(name) -> { w, to, rate, pose, mask }          a.tilt (Quaternion about the hips)   a.after(dt) last words
+ *   a.layer(name) -> { w, to, rate, pose, mask }          a.tilt (Quaternion about the hips)   a.before(dt) the pose is on the bones, the hands and feet are not placed yet   a.after(dt) last words
  *   a.handAt = { l: {p, w, pole, q}, r: {...} }           world points the hands reach for
  *   a.update(dt)
  */
@@ -20,7 +20,7 @@
   'use strict';
   var T = THREE, M = TL.M, A = TL.Anim, D = Math.PI / 180;
   var C = TL.Chars = { info: { loaded: false, errors: [], bytes: 0 }, lod: [12, 30] };
-  var ASSETS = 'assets/people/', VERSION = TL.ASSET_V, ANIM_VERSION = '2';
+  var ASSETS = 'assets/people/', VERSION = TL.ASSET_V, ANIM_VERSION = '3';
   var TEMPLATES = {};
 
   // ------------------------------------------------------------------ who is who (made by tools/people, one file each)
@@ -332,7 +332,24 @@
     stumble: { dur: 0.9, clip: 'stumble', c1: 1.2, mask: 'upper', keepWeapon: true },
     blindFire: { dur: 1, hold: true, proc: 'blind', in: 0.15 },
     swim: { dur: 1.3, loop: true, hold: true, proc: 'swim', in: 0.2 },
-    brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true }
+    brake: { dur: 0.55, clip: 'brake', c1: 0.7, mask: 'upper', keepWeapon: true },
+    // From the site's animation engine (../groundbreaker/tools/moves/bake.js threeline). go: when the wind-up ends and the blow itself starts, so it is quick
+    // however long it was wound up. step: the clip takes a stride of its own, so the feet go where it puts them. soft: walking off ends it.
+    // Marlow's hands: all of him behind each one
+    right: { dur: 0.56, hit: [0.14, 0.22], go: 0.08, clip: 'cross2', c0: 0.03, c1: 0.95, mask: 'strike', hand: 'r', fist: true, hips: 0.5, in: 0.07, out: 0.22, soft: 0.26 },
+    left: { dur: 0.6, hit: [0.17, 0.26], go: 0.09, clip: 'hook2', c0: 0.02, c1: 0.9, mask: 'strike', hand: 'l', fist: true, hips: 0.4, in: 0.08, out: 0.22, soft: 0.28 },
+    haymaker: { dur: 0.72, hit: [0.17, 0.26], go: 0.1, step: true, clip: 'haymaker', c0: 0.08, c1: 1.05, mask: 'strike', hand: 'r', fist: true, hips: 0.4, in: 0.09, out: 0.26, soft: 0.34 },
+    // how the other two finish: Dez all the way round, Pip off the ground
+    whirl: { dur: 0.84, hit: [0.26, 0.38], go: 0.1, clip: 'whirl', c0: 0.04, c1: 1.32, mask: 'full', foot: 'r', in: 0.07, out: 0.2 },
+    hopKick: { dur: 0.78, hit: [0.26, 0.38], go: 0.14, clip: 'hopKick', c0: 0, c1: 1.1, mask: 'full', foot: 'r', in: 0.07, out: 0.18 },
+    // thrown: the arm goes back and waits, and then it is all quick
+    hurl: { dur: 1.1, hit: [0.6, 0.7], go: 0.46, clip: 'hurl', c0: 0.02, c1: 0.98, mask: 'strike', hand: 'r', hips: 0.3, in: 0.16, out: 0.3 },
+    // knocked back or yanked off the feet: the arms and back show it while the legs try to keep up
+    reel: { dur: 0.62, clip: 'stagger', mask: 'upper', keepWeapon: true, in: 0.04, out: 0.24 },
+    // pulling up from a run: the feet out in front, the weight back over the heels
+    halt: { dur: 0.6, clip: 'brake', c0: 0.16, c1: 0.8, mask: 'strike', in: 0.07, out: 0.28, soft: 0.12 },
+    absorb: { dur: 0.72, clip: 'absorb', c1: 0.86, mask: 'strike', in: 0.03, out: 0.36, soft: 0.1 },
+    absorbRun: { dur: 0.4, clip: 'absorbRun', c1: 0.5, mask: 'upper', in: 0.05, out: 0.24 }
   };
   C.MOVES = MOVES;
   // where the right hand goes to draw or put away (character frame for a 1.8 m body [x left, y up, z forward]) and
@@ -395,7 +412,7 @@
     this._mode = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1 };
     this._we = { shoulder: 0, low: 0, port: 0, pAim: 0, pLow: 0, reload: 0, blind: 0, hand: 1, reach: 0, butt: 0 };
     this._flinch = new T.Vector3(); this._fl = 0; this._kickT = 9; this._kickK = 1; this._kick = 0; this._bolt = -1; this._boltSp = 1;
-    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.after = null;
+    this.layers = {}; this._ll = []; this.tilt = new T.Quaternion(); this.tiltH = 0.95; this.shift = new T.Vector3(); this.handAt = null; this.before = null; this.after = null;
     this.visibleFlag = true; this.rag = null;
     // which way the face looks in the head bone's own frame, from the rest pose (looking along the body's forward)
     if (this.bones.Head) {
@@ -450,7 +467,8 @@
     if (name === 'gunWhip' && this.held && !this.held.userData.oneHand && !this.held.userData.oneHandMelee) name = 'gunButt';
     var def = MOVES[name]; if (!def) return null;
     o = o || {};
-    if (!o.stack) this.moves = this.moves.filter(function (m) { return m.hold && m.name !== name; });
+    // the one before it is not dropped but fades under it, so one blow runs into the next instead of the body jumping between them
+    if (!o.stack) { var over = Math.max(0.09, (def.in != null ? def.in : 0.08) * 1.6); this.moves = this.moves.filter(function (m) { if (m.hold && m.name !== name) return true; if (m.def.proc) return false; m.old = true; m.hold = false; if (!m.fadeOut || m.fadeOut - m.fadeT > over) { m.w = m.w * (m.fadeOut ? 1 - m.fadeT / m.fadeOut : 1); m.fadeOut = over; m.fadeT = 0; } return true; }); }
     var m = { name: name, def: def, t: 0, speed: o.speed || 1, side: o.side || 1, w: o.w == null ? 1 : o.w, hold: !!def.hold, fadeOut: 0, fadeT: 0, dur: def.dur, env: 0, laps: 0 };
     if (def.clip) {
       var sd = Math.sin(this.st.dir || 0), left = def.clipL && (Math.abs(sd) > 0.2 ? sd > 0 : Math.random() < 0.5);
@@ -461,7 +479,7 @@
     return m;
   };
   AP.endMove = function (name) { this.moves.forEach(function (m) { if (!name || (name.test ? name.test(m.name) : m.name === name)) { if (!m.fadeOut) m.fadeOut = 0.15; } }); };
-  AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name) return this.moves[i]; return null; };
+  AP.moveOf = function (name) { for (var i = 0; i < this.moves.length; i++) if (this.moves[i].name === name && !this.moves[i].old) return this.moves[i]; return null; };
   AP.setAim = function (p, y) { this.aimPT = p; this.aimYT = y; };
   AP.flinch = function (fx, fz, k) {
     // hit FROM direction (world): bend away from it
@@ -621,7 +639,7 @@
 
   // ------------------------------------------------------------------ per frame
   AP.update = function (dt) {
-    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; } return; }
+    if (this.rag) { var rg = this.rag; if (!(rg.frozen && rg.posed)) { rg.pose(this); rg.posed = rg.frozen; if (this.held) this._handsFar(); } return; }   // (what they hold goes down with them)
     // ---- LOD by camera distance
     var cam = TL.R && TL.R.camera;
     if (cam) {
@@ -648,6 +666,7 @@
     this.model.quaternion.copy(this.tilt); this.model.position.set(0, -this.tiltH, 0).applyQuaternion(this.tilt); this.model.position.y += this.tiltH; this.model.position.add(this.shift);
     if (this._blendFrom) this._ragBlend(dt);
     this.root.updateMatrixWorld(true);
+    if (this.before) this.before(dt);
     this._post(dt);
     if (this.dead) this._deadFit(dt);
     if (fresh) this._snap = false;
@@ -668,6 +687,7 @@
     var d = m.def, t = Math.min(m.t, m.dur), c0 = d.c0 || 0, c1 = d.c1 != null ? Math.min(d.c1, m.c.dur) : m.c.dur;
     if (d.hit && m.c.hit != null) {
       var hm = contactT(d), at = m.c.hit;
+      if (d.go && m.c.go != null && t < hm) return t < d.go ? c0 + (Math.max(c0, m.c.go) - c0) * t / d.go : Math.max(c0, m.c.go) + (at - Math.max(c0, m.c.go)) * (t - d.go) / (hm - d.go);
       return t < hm ? c0 + (at - c0) * t / hm : at + (c1 - at) * (t - hm) / Math.max(1e-3, m.dur - hm);
     }
     return c0 + (c1 - c0) * t / Math.max(1e-3, m.dur);
@@ -687,14 +707,14 @@
     this.fulls = this.fulls.filter(function (f) { return !(f.w <= 0 && f.target === 0); });
     this._F = F; this._Fb = Fb;
     // moves
-    var MF = 0, MW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
+    var MF = 0, MW = 0, SW = 0, reachW = 0, reach = null, guardW = 0, fist = 0, strikeW = 0, buttW = 0;
     for (i = 0; i < this.moves.length; i++) {
       var m = this.moves[i], d = m.def;
       m.t += dt * m.speed;
       if (m.fadeOut > 0) { m.fadeT += dt; if (m.fadeT >= m.fadeOut) { m.done = true; continue; } }
       if (d.loop && m.t >= m.dur) { m.t %= m.dur; m.laps++; }
       if (m.t >= m.dur && !m.hold) { m.done = true; continue; }
-      if (d.proc === 'getUp' && m.t > m.dur * 0.6 && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
+      if ((d.soft ? m.t > d.soft : d.proc === 'getUp' && m.t > m.dur * 0.6) && (st.speed || 0) > 0.6 && !m.fadeOut) m.fadeOut = 0.25;
       m.env = envOf(m);
       if (d.mask === 'full' || d.proc === 'getUp' || d.proc === 'swim' || (d.proc === 'jump')) { MF = Math.max(MF, m.env); if (!d.keepWeapon) MW = Math.max(MW, m.env); }
       if (d.mask === 'pickup' || (d.hand === 'r' && (d.mask === 'upper' || d.mask === 'strike')) || m.name === '_throw') MW = Math.max(MW, m.env);
@@ -703,13 +723,14 @@
         rw *= m.w * (m.fadeOut > 0 ? Math.max(0, 1 - m.fadeT / m.fadeOut) : 1);
         if (rw > reachW) { reachW = rw; reach = d.reach; }
       }
+      if (d.step) SW = Math.max(SW, m.env);
       if (d.pose === 'guard') guardW = Math.max(guardW, m.env);
       if (d.fist) fist = Math.max(fist, m.env > 0.01 ? 1 : 0);
       if (d.clip && (d.mask === 'upper' || d.mask === 'strike')) strikeW = Math.max(strikeW, m.env);
       if (d.butt) buttW = Math.max(buttW, m.env);
     }
     this.moves = this.moves.filter(function (m) { return !m.done; });
-    this._MF = MF; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
+    this._MF = MF; this._stepW = SW; this._guardW = guardW; this._fist = fist; this._strikeW = strikeW; this._buttW = buttW;
     for (i = 0; i < this._ll.length; i++) { var ly = this._ll[i]; ly.t += dt; ly.w = snap ? ly.to : M.approach(ly.w, ly.to, ly.rate, dt); }
     // ---- what the hands do with the weapon
     var held = this.held, gun = held && !held.userData.oneHandMelee, pistol = !!(gun && held.userData.oneHand), up = this._upperName || '', md = this._mode;
@@ -760,13 +781,15 @@
     warpT = sw.F * M.clamp(pd, -fl, fl) + sw.B * M.clamp(wrapDeg(pd - 180), -60, 60) + sw.L * M.clamp(pd - 90, -45, 45) + sw.R * M.clamp(pd + 90, -45, 45);
     var mW = M.smooth(s / (0.45 * sc));
     // the clips, speeds and cycle length of this frame's gait
+    // (somebody who stops dead or leaves the ground keeps the stride they were in while it fades: picking the walk for a speed of nothing changed every limb in one frame)
+    var gs = this._gs == null || snap ? s : s < 0.05 && this._mW > 0.02 ? this._gs : M.approach(this._gs, s, 70, dt); this._gs = gs;
     var gl = this._gl; gl.length = 0;
     var Ts = 0, Vs = 0, Ws = 0, Rm = 0;
     for (var g = 0; g < 3; g++) {
       var gw = set[g]; if (gw < 0.001) continue;
       for (i = 0; i < 4; i++) {
         k = SECS[i]; if (sw[k] < 0.001) continue;
-        _gl2.length = 0; speedBlend(this._gait[g][k], s / sc, _gl2);
+        _gl2.length = 0; speedBlend(this._gait[g][k], gs / sc, _gl2);
         for (var j = 0; j < _gl2.length; j += 2) {
           var c = _gl2[j], ww = gw * sw[k] * _gl2[j + 1]; if (ww < 0.001) continue;
           gl.push(c, ww); Ts += ww * c.dur; Vs += ww * c.speed * sc; Ws += ww; Rm += ww * RATE[k];
@@ -848,7 +871,7 @@
     if (REF.pistolAim) { mixUpper(P, REF.pistolAim, rw.pU, T2); if (rw.pA > 0.001) A.mix(P, REF.pistolAim, rw.pA, MASK.arms); }
     // moves (a fighter standing still takes the whole stance and throws the whole body into a blow; on the move only the
     // upper body does)
-    var nb = 1 - this._Fb, sp = this.st.speed || 0, still = (1 - mW) * (1 - this._cw);
+    var nb = 1 - this._Fb, sp = this.st.speed || 0, still = this.airborne ? 0 : (1 - mW) * (1 - this._cw);   // (in the air there is no stance to take: the legs are as the layers have them)
     if (REF.guard && rw.gU > 0.001) { mixUpper(P, REF.guard, rw.gU, T2); A.mix(P, REF.guard, rw.gU * still); }
     this._hipYaw = 0; this._swimW = 0; this._stand = still;
     for (i = 0; i < this.moves.length; i++) {
@@ -988,6 +1011,9 @@
   AP._legs = function (dt, free) {
     var b = this.bones, R = this.root, ry = R.position.y, i, s;
     if (!TL.W || !b.foot_l || this.noFootIK || free < 0.3 || this.airborne || this.moveOf('climb') || this.moveOf('mantle')) { this._fd = null; this._lk = null; return; }
+    // in the air there is nothing to stand on: the legs are as the pose has them (feet drawn towards a street far below stretched the legs out straight, and the
+    // step that puts a left-behind foot back under the body snapped the knees)
+    if (ry - TL.W.ground(R.position.x, R.position.z, ry + 0.55, 0.05, _fg).y > 0.6) { this._fd = null; this._lk = null; return; }
     var mW = this._mW, snap = this._snap;
     b.pelvis.getWorldPosition(_fpl);
     for (i = 0; i < 2; i++) { s = FS[i]; b['foot_' + s].getWorldPosition(_ft[s]); b['foot_' + s].getWorldQuaternion(_fq[s]); }
@@ -1015,7 +1041,7 @@
       if (h.o.lengthSq() > 1e-6) { _ft[s].addScaledVector(h.o, free); changed = true; }
     }
     // standing: the feet stay where they are on the ground; one steps when it has been left 12 cm or 26 degrees out
-    var lockW = (1 - M.smooth(mW / 0.3)) * free;
+    var lockW = (1 - M.smooth(mW / 0.3)) * free * (1 - this._stepW);
     if (lockW > 0.01 && !this.dead) {
       var L = this._lk, turn = 0.27 * (1 - 0.8 * this._strikeW);   // (in a punch the feet may turn on the spot)
       // put somewhere else (a mission start, a car door) or left far behind: take new ground at once
@@ -1157,7 +1183,7 @@
 
   var _Sr = new T.Vector3(), _af = new T.Vector3(), _ar = new T.Vector3(), _au = new T.Vector3(), _ro = new T.Vector3();
   var _mp = new T.Vector3(), _mq = new T.Quaternion(), _me = new T.Vector3(), _ap = new T.Vector3(), _aq = new T.Quaternion(), _ae = new T.Vector3();
-  var _hp = new T.Vector3(), _hq = new T.Quaternion(), _gpw = new T.Vector3(), _gqw = new T.Quaternion(), _lt = new T.Vector3(), _lp = new T.Vector3(), _ld = new T.Vector3();
+  var _hx = new T.Vector3(), _hy = new T.Vector3(), _hz = new T.Vector3(), _hp = new T.Vector3(), _hq = new T.Quaternion(), _gpw = new T.Vector3(), _gqw = new T.Quaternion(), _lt = new T.Vector3(), _lp = new T.Vector3(), _ld = new T.Vector3();
   function rv(rq, x, y, z, out) { return out.set(x, y, z).applyQuaternion(rq); }
   // how far a long gun's butt is behind its grip (m), measured once
   function buttOf(h) {
@@ -1456,7 +1482,9 @@
       up.getWorldPosition(_rp); if (h.pole) _rp.add(_v.copy(h.pole).applyQuaternion(this.root.quaternion)); else _rp.add(_v.set(i ? -0.35 : 0.35, -0.8, -0.35).applyQuaternion(this.root.quaternion));
       // (h.tool: how the thing in the hand is turned in the world; h.p is then where its grip goes)
       if (gr) { _hq.copy(h.tool).multiply(gr.qi); _hp.copy(gr.p).applyQuaternion(_hq); _hp.subVectors(h.p, _hp); ikPole(up, lo, hd, _hp, _rp, h.w); setHandWorld(lo, hd, _hq, h.w, 0.5); }
-      else { ikPole(up, lo, hd, h.p, _rp, h.w); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
+      else { // part of the way there: the hand goes round the front of the shoulder from where the pose has it, and the elbow with it (mixing the joints' turns instead sent the arm the long way round, in one frame)
+        var tg = h.p; if (h.w < 0.995) { up.getWorldPosition(_hp); hd.getWorldPosition(_v).sub(_hp); lo.getWorldPosition(_v2); _rp.lerpVectors(_v2, _rp, h.w); _v2.subVectors(h.p, _hp); var l0 = _v.length(), l1 = Math.min(_v2.length(), l0 * 4); _v.normalize().lerp(_v2.normalize(), h.w); b.upperarm_l.getWorldPosition(_hx).sub(b.upperarm_r.getWorldPosition(_hy)); b.neck_01.getWorldPosition(_hy).sub(b.pelvis.getWorldPosition(_hz)); _v.addScaledVector(_hx.cross(_hy).normalize(), 2.4 * h.w * (1 - h.w)).normalize(); tg = _hp.addScaledVector(_v, l0 + (l1 - l0) * h.w); }
+        ikPole(up, lo, hd, tg, _rp, 1); if (h.q) setHandWorld(lo, hd, h.q, h.w * (h.qw == null ? 1 : h.qw), 0.5); }
       if (i && this.held) { gr = gripOf(this); hd.getWorldQuaternion(_gqw); hd.getWorldPosition(_gpw).add(_v.copy(gr.p).applyQuaternion(_gqw)); _gqw.multiply(gr.q); this.held.quaternion.copy(_rq.copy(this.root.quaternion).invert()).multiply(_gqw); this.held.position.copy(this.root.worldToLocal(_v.copy(_gpw))); this.held.updateMatrixWorld(true); }
     }
   };

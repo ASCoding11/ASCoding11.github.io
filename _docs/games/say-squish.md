@@ -16,22 +16,43 @@ Everybody can put a heart on one photo; the one with the most is the Photo of th
 
 ## Rounds
 
-A show is 1, 3 or 5 rounds of about a minute. It starts with a Class Photo, doesn't repeat a kind until all four are
-done, and the last round is double points.
+A show is 1, 3 or 5 rounds (5 unless you change it), each about 40 seconds (`LONG` in `show.js`). `plan()` never repeats a
+kind until all have been on, and puts the kinds this phone hasn't played for longest first (`saysquish:had`), so nobody
+needs more than two shows to see them all. A phone's very first show opens with a three-photo Class Photo, because that
+teaches the controls, and then has the three kinds that play least like it (`FAR`) and one more; later shows can start with anything. The last round is double points and is sometimes on ice or on
+the moon. Every card shows the whole show as a strip of small pictures, and "On your own" has every kind to pick from.
+The first version opened every show with a full minute of Class Photo, so people didn't find out that
+there were other rounds.
 
 - **Class Photo**: the frame moves and shrinks. Be seen, and be smiling. Whoever stands under the star counts double.
 - **Not Me!**: a police line-up. Points for *not* being seen. Hide behind people and three cardboard cutouts, which
   fall when you hop into them.
 - **Do As I Say**: the photographer shouts one of eleven orders and you have a moment to do it.
 - **Selfie Stick**: one phone. The photo follows whoever holds it, and hopping into them takes it.
-- **on Ice** and **on the Moon** are twists of the class photo (`TWISTS`), in five-round shows and solo jobs.
+- **Grandma's Cake**: she's asleep behind her cake. Take a slice (you walk slower with it) and get it to a basket. There is no
+  countdown: 0.95 s before she wakes (`WAKE`) the snoring stops and one eye opens, and whoever is moving at the flash is caught,
+  gets nothing and is ringed on the photo. A slice in a basket is 50, one still in your hands 20. The slices run out (`cakeLeft`).
+- **Take a Seat**: stools drop from the ceiling, fewer for every photo, one for the last. Be sitting at the flash, for 100 to 200.
+  Walk into a stool to sit; push again or hop to get up. Hopping into somebody knocks them off, and for 0.7 s only you
+  can take that stool (`claim`, `mine`). About 0.8 s before the flash is the best moment for it; much earlier loses.
+- **Pile Up**: land on a head and you stand on it (nobody is squashed here). 60 for each level up, 25 for everybody you carry, 40
+  more for the highest. If the one below hops, everybody above goes flying. The frame and the view grow with the tower.
+- **on Ice** and **on the Moon** are twists (`TWISTS`), in the last round of a show and in solo jobs. The last three kinds take no twist.
 
-Alone, there are twelve jobs with three ticks each (`JOBS` in `show.js`), or a quick show. A job opens once the one
-before it has any tick.
+You reach a stool or a head with your thumb still pushing, so pushing only counts as leaving once you have let go, or after
+0.7 s (`GRIP`). Without that people walked straight off again.
+
+**What the last three remember** goes in `S.hold`, a number the other phones already get: three bits a seat (`slot`, `BITS`). Cake: 1 for
+a slice in hand, 2 for each one in a basket. Stools: which stool, plus one. Pile: the level. So they needed nothing new sent
+between phones, and `net.js` doesn't know about them. The others work out the sounds from how it changes (`changed` in `game.js`).
+`KINDS`, `ORDERS` and `TWISTS` are sent as their place in the list: **only ever add at the end**.
+
+Alone, there are fifteen jobs with three ticks each (`JOBS` in `show.js`), a quick show, or any one round. Three jobs
+are open at a time: a job opens when fewer than three before it have no tick.
 
 ## Files
 
-Plain scripts and one canvas: no three.js, no downloads, about 80 KB as sent, so it opens quickly on a phone.
+Plain scripts and one canvas: no three.js, no downloads, about 90 KB as sent, so it opens quickly on a phone.
 
 - `core.js` (`SQ`): the rules of one round, 60 steps a second, nothing drawn, no `Math.random`. The same seed and the
   same thumbs always give the same round. `look()` works out who is visible from the same outlines `draw.js` draws,
@@ -80,12 +101,13 @@ database rules allow it). When it opens to everyone, add `sq` to that list and t
 
 `saysquish:name`, `saysquish:look`, `saysquish:solo` (one number a job, joined with dots; bits 1, 2 and 4 are the three
 ticks), `saysquish:mute`, `saysquish:moved` (has moved once, so the "Drag to move" hint stays away), `saysquish:room` (the last
-code). Nothing is saved online.
+code), `saysquish:had` (the kinds of round played, the latest last). Nothing is saved online.
 
 ## Tests
 
-- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves`: no browser. Run it after any change to the
-  rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone.
+- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds`: no browser. Run it after any change to the
+  rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone. `kinds` checks the
+  rules of the last three rounds: slices add up, one bean to a stool, nobody stands on nothing.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes|computer` (the gate,
-  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|late|away|again|full|direct|down` (real
-  browsers in a real room, up to eight). Each part takes under a minute; run two at a time.
+  real touches, saving, every screen at nine sizes, a round with only the keyboard) and `tests/online.js play|kinds|late|away|again|full|direct|down` (real
+  browsers in a real room, up to eight). `DESK=1` gives both of them computer windows (not `sizes`). Each part takes under a minute; run two at a time.

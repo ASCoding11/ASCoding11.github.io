@@ -28,7 +28,8 @@ backpacks behind the pines, by the north fence), shown once one of its pads is t
 place they work (Sunny Meadow → Oak Forest → the workshop that turns planks into furniture worth 3× → Autumn Hills →
 Giant Redwoods → Frost Ridge → Ember Canyon). Each new wood sells for about 5× the last and the whole camp moves on
 to it (see Best wood first), so the old groves stop mattering until a Legacy starts a new camp, where they fly by. A
-chevron on the ground and the goal pill always show the next thing to do, starting with a 6-step tutorial. It uses
+chevron on the ground and the goal pill always show the next thing to do, starting with a 6-step tutorial (its "Collect
+your money" step is done whoever takes the money, Auto-Collect too: `bank()` in `js/core.js`). It uses
 three.js (the site's r187 build, `/lib/three/r187/three.min.js` with its r128 layer, toon materials, no tone mapping
 for bright colours), then `../autores.js`, `../tycoon.js`, `../wallet.js`, `../tycoon-shop.js` and
 `../tycoon-ads.js`. There is no Firebase and no rooms; `stats.js` (`data-game="heartwood"`) tracks play time, with
@@ -47,16 +48,18 @@ at the top, so you always see your character.
   shape of its own named in `g.userData`), `models.js` (the shared part, `HW.Models`: toon colours, how people and
   pets move, zones and pads), `trees.js` (a tree per wood with its stump and sapling, and `M.wild`: flowers, bushes,
   rocks, ice, crystals, reeds and the far forest, each drawn many times over), `folk.js` (`M.person`: faces, hair,
-  beards, hats, plaid shirts, aprons, capes; people in the same clothes share their shapes, so call `M.refold(p)`
-  when one goes), `yard.js` (the buildings, forklift, benches, bridge, the Legacy tree, pets, and `M.item`: logs,
+  beards, hats, plaid shirts, aprons, capes; a person is one draw: the limbs are
+  bones and the shapes on them are joined into one skinned mesh, `whole`; people made of the same pieces share it and only
+  the colours are their own, so call `M.refold(p)` when one goes; your own axe head stays apart for the gold axe), `yard.js` (the buildings, forklift, benches, bridge, the Legacy tree, pets, and `M.item`: logs,
   planks and furniture in the wood they are made of; call `M.drop(g)` when a building or pet is replaced),
   `house.js` (the treehouse's rules, no DOM, loads in node), `treehouse.js` (the old maple and the drawing of every
   piece, `M.house`), `boat.js` (the river boat's rules, no DOM, loads in node), `river.js` (the giant trees' and the
-  log run's rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
+  log run's rules, the same), `badges.js` (the camp badges' rules, the same) and `bank.js` (how the far bank looks: `M.giant(look)` is one giant tree, `HW.makeBank`
   the rest, borrowing particles and sounds from `world.js`) and `gifts.js` (the boat, its landing and the 24
   presents, `M.gift(id)` → `{g, move(t, hit)}`), `HW.lite` (set as the page opens with Low graphics) gives all of
   them plainer shapes, `world.js` (the scene, a soft checker on the ground per area, rimmed paths, the group plazas
-  and their painted words (re-drawn on `backroom:lang`), item and coin flights, customers, the chop and fall
+  and their painted words (re-drawn on `backroom:lang`), item and coin flights (`take(kind, wood)` gives a place
+  for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
   animation, particles, rings and the three sizes of celebration (`W.celebrate(tier, x, z)`), the camera with its
   shake (`W.shake`), `W.setZoom(k)`, quality levels, and `tall(g)` / `ghost(p)`: wrap every new building or tree in
   `tall`, so you show as a blue outline while you are behind it), `audio.js` (sounds and music made in code) and
@@ -153,6 +156,23 @@ at the top, so you always see your character.
     before it, a drawing of the same name in `treehouse.js` and its Spanish in `es.js`.
   - In a scripted fortnight (three visits a day) it and the day's jobs give something to do with your own hands in 5
     to 12 minutes of a day's play, and it is finished on about the eleventh day.
+- **Camp badges** (`js/badges.js`, `D.BADGE`, `D.BADGES`, `core.badges`, saved as `bdg`: `c` what was counted here,
+  `l` the level of each; since December 2026). Twelve badges with levels that never end, for the weeks after
+  everything is built (measured: from about day 20 most visits had nothing new to buy). Most count what you do with
+  your own hands, through `hear` on the core's events: trees felled, logs brought to the sawmill, customers served,
+  helpers woken, today's jobs, logs caught in the river. The others read what the save already has (`FROM`): big
+  orders, treehouse pieces, boats, giant trees, new camps, Great Lodge parts. Never count a helper's work or time
+  away. A level pays three minutes of income (`core.grant`, why `badge`) and is +1% on every sale for good, in every
+  new camp too.
+  - Levels are given out from the day the hills first open, so the first quarter of an hour stays as it was; counting
+    begins with the first tree. An old save gets all it has earned in one go, with the pay of five at the most
+    (`most`) and one banner.
+  - `at` are the first levels, then one every `step`. With the test player that is about 60 levels by day 11, 100 by
+    day 27 and 140 by day 45, one or two a visit. Measure again before changing the steps.
+  - The card (`#badges`) opens from the crew panel, the settings, B, or a tap on the badge line in the goal box; the
+    nearest badge is first, and the order stays while the card is open. `core.badges.near()` is the badge at least
+    85% of the way there, the one you are working on first (`hot`, its count moved in the last minute), never a
+    `late` one, which can't be done right now. Event: `badge` (`id`, `lv`, `n` levels at once, `cash`).
 - **The river boat** (`js/boat.js`, `D.BOAT`, `core.boat`, saved as `boat`). Something to do with your own hands for
   a player who never starts a new camp, and for everybody else too. It lies at a landing in the south-east corner of
   the Autumn Hills from the day after they first opened, and one shop down the river after another sends it with a
@@ -161,7 +181,12 @@ at the top, so you always see your character.
   counts) and comes back with a present and the next wish.
   - **Not a chore, on purpose.** No day limit, no streak, no countdown on the wish, nothing lost by leaving it: it
     waits for days. It has no pop-up, only the second line of the goal box, a sign at the landing and an arrow (⛵,
-    🎁) while the line is about it. After the last present it is done.
+    🎁) while the line is about it.
+  - **After the last present it trades** (`D.BOAT.more`, since December 2026), from the next day on: the same wishes,
+    now for a chest worth four minutes of income (`core.grant`, why `chest`), and the shop's flag goes up the mast at
+    the landing (`M.mast`). All eight flags are +2% on every sale for good and a golden ring on the mast, then the
+    next eight begin; there is no last one. `boat.n` counts on past 24 and `boat.m` is 1 once it trades, so a save
+    with all its presents gets a new wish the next time it loads. Events: `boatMore`, `chest`.
   - A wish is sized to one to three minutes of the player's own axe, stack and boots (`size`), never more logs than
     three fellings of the standing trees of that wood. In a new camp the boat waits until the hills are open again,
     and a wish that is too big by then shrinks together with what is on board, so it is never full by itself.
@@ -221,7 +246,8 @@ at the top, so you always see your character.
   waiting for somebody, before all else; the treehouse, the river boat or a job while you are in the middle of it
   (its count moved in the last minute, or you stand by the tree or the landing), what there is to do over the river
   while you are there and for 20 seconds when something new comes up, an order against the clock or just chosen, an
-  order that is at least 80% filled; then a job, a treehouse piece, the boat, what comes after the goal ("Then: Open
+  order that is at least 80% filled, a badge you are working on that is nearly there; then a job, a treehouse piece,
+  the boat, a badge that is nearly there, what comes after the goal ("Then: Open
   the Oak Forest · $300"), the order. Never add a third line: put it in `secondLine`. While the line is about the
   treehouse or the boat an arrow with a house, a boat or a present at the edge of the screen points there; two
   arrows on the same side stand next to each other. On a computer the toasts hang under the box (`--boxb`, from
@@ -237,7 +263,7 @@ at the top, so you always see your character.
 - **Labels.** Kept few on purpose. The pad you stand at also says what its next level does ("Your axe hits 45%
   harder"), as do the rows of the Crew panel: `DOES` in `game.js` has a line for every kind of pad (a new kind needs
   one, in both languages) and `core.adds(id)` works out the numbers. Every pad has a picture painted on it (`PICT`
-  in `world.js`, an emoji; a new pad needs one), so they can be told apart from further off. Pads within 6.5 m of
+  in `world.js`, an emoji that `../tycoon-icons.js` draws; a new pad needs one), so they can be told apart from further off. Pads within 6.5 m of
   you show their name and price; further ones show nothing, except the next goal pad (the one in the goal pill),
   which always shows its name, with the bouncing goal arrow on top. Zone names (Logs in, Planks, Serve, Cash,
   Legacy) show during the tutorial or within 5.5 m. Sales float no prices; a non-key level-up floats "Level N!" at
@@ -313,7 +339,8 @@ at the top, so you always see your character.
   before is told once, in a banner), `far` (over the river: the plots, seeds planted and kinds seen, good log runs;
   a save without it starts one), `shops` (orders done for each shop), more optional fields in `ord` (see `newOrder`
   in `core.js`), `boat` (the river boat: presents so far, the wish and what is on board, the trip; a save without it
-  gets the boat the day after, or at once when its hills were already open for longer), `hall` (who lives in the
+  gets the boat the day after, or at once when its hills were already open for longer), `bdg` (the camp badges;
+  a save without it gets the levels its other fields have already earned), `hall` (who lives in the
   Makers' House, never more than it has floors; a save without it has nobody), `th` (the treehouse, see there; a
   save without it starts one), `stats.woken`, `stats.served`, and `mk = {stock, n, line, sv}` (the shelf items, the
   customer serial, how many are in line and the serve progress; the line is rebuilt the same way on load), `hl`
@@ -330,7 +357,7 @@ at the top, so you always see your character.
 - **Legacy.** The prestige. A camp that earned at least $1M gives 10 × (run ÷ $1M)^0.3 points (`D.LEGACY`; 10 at
   $1M, 20 at $10M, 80 at $1B), each worth +10% sales for good, and the same number of seeds. "Start a new camp" asks
   first (`askCamp` in `game.js`: sales now and in the new camp, what you keep, what starts over, "Not yet" under the
-  key), then keeps Legacy, seeds, Legacy upgrades, the treehouse, the river boat and its presents, the Great Lodge,
+  key), then keeps Legacy, seeds, Legacy upgrades, the treehouse, the river boat and its presents, the camp badges, the Great Lodge,
   the bridge with the giant trees and the log run, the shops' signs, today's jobs, passes and boosts and starts
   everything else again (`core.doLegacy`); the first pads are there straight away. The Legacy tree (an old stump
   with a golden sprout and a turning gem, south-west of the meadow) and its star zone appear once a camp is a
@@ -380,6 +407,9 @@ at the top, so you always see your character.
   says how long the way back takes (`core.backMins`, `D.LEGACY.back`, measured). Who never answers the goal box's
   offer has it for three minutes a visit; then the next pad is back and the camp has the second line for two
   minutes, and after that whenever no job or order needs it (`campLine`, `secondLine`).
+- **Pictures and text size.** The little pictures in the HUD, bubbles, cards and pads are drawn (`../tycoon-icons.js`,
+  notes in `_docs/site/tycoon-icons.md`); the texts hold emoji, and `pic()` in `game.js` swaps them on the way to the
+  screen. On a computer (a mouse, 1000 × 600 or more) nothing in the HUD is smaller than 16 px but the marks on the ad button.
 - **HUD.** Top left: one cash box (cash, which rolls up to its new value, with income per second small under it, and
   a "+" for the shop), one boost chip with the total multiplier and the shortest time left, and the Legacy chip
   (`#lgChip`). A banner (`#banner`) drops in for a new area, a new wood, a new camp, a treehouse piece and the first
@@ -448,7 +478,8 @@ at the top, so you always see your character.
     Collect and the ad;
   - the treehouse (when pieces come, the six jobs and how long each takes, what goes in, paint, pieces begun the old
     way, own wood, the raise, new camps, saves, every spot reachable, the zip line), the river boat (when it comes,
-    what a wish asks for, the trip, time away, presents clear of pads and paths, a new camp, saves), when the goal
+    what a wish asks for, the trip, time away, presents clear of pads and paths, a new camp, saves), the camp badges
+    (your own hands only, paid once, new camps, old and broken saves, which one the goal box names), when the goal
     box speaks of a new camp, where the coins start, the helpers' own places at the stall, the one-time new-camp
     banner, the two-line box and the shop's words;
   - the map, walking, chopping, stations, caps and pads;

@@ -17,17 +17,50 @@ share only the director.
 | Middle | **Build lead** (`build-lead`) | how it is put together, who owns which file, whether a part is good enough to hand on | talk to the owner, merge |
 | Middle | **Design lead** (`design-lead`), when looks, feel, levels or words change | the look, the feel and what players should notice | change the code's structure |
 | Middle | **Quality lead** (`quality-lead`) | how it is tested, and whether it passes | fix what it finds: that goes back to the build lead |
-| Lower | **Specialists**: the game's own agent from `.claude/agents/`, or a general one for a part (models, sound, levels, online play, tests, a fresh reviewer) | how to do their own part | touch files that aren't theirs |
+| Lower | **Specialists**: the game's own agent from `.claude/agents/`, a `builder` for a part (models, sound, levels, online play, tests), a fresh `reviewer`, and `checker`s | how to do their own part | touch files that aren't theirs |
 
 The quality lead answers to the director, never to the build lead: whoever makes a thing doesn't get to pass it.
 
 ## Size
 
-Ten agents for each game or application, not counting the director (Arjun, December 2026): the three leads and seven specialists. A usual
-seven: structure, behaviour or features, measuring, online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the
-seven to fit the project, and start each one when there is work for it, not before: ten on the team doesn't mean ten at once.
+The director picks one of two sizes before launching anyone, and says which in the plan (Arjun, December 2026). Neither counts the director.
+
+- **Intensive games: up to ten.** The three leads and seven specialists. A game is intensive when the work is a new game or a major rebuild and it
+  is 3D and realistic, open-world, or played live online, or when Arjun says so. A usual seven: structure, behaviour or features, measuring,
+  online play, speed and phones, playing it as a beginner, and a fresh reviewer. Change the seven to fit the project.
+- **Everything else: up to four,** to use fewer tokens. The build lead, the quality lead and two specialists, usually one who builds and one who
+  hasn't seen the work and tests or reviews it. When looks, levels or words are the main thing, the design lead takes one specialist's place.
+  When in doubt, it's four.
+- Start each agent when there is work for it, not before, and use fewer when fewer will do. An agent that takes over from one that was cut fills
+  its place; it doesn't add one.
+- **Haiku checkers come on top** (Arjun, December 2026): up to ten more on an intensive game, up to three on everything else. They run tests, add up
+  results, take screenshots, compare files, and check the notes, the Spanish and the rules in `CLAUDE.md` against the change. Haiku is cheap, not free:
+  each one reads the game's files again, about 100,000 tokens. So start one only for a check that is needed, and give one checker several small checks
+  on the same files rather than one each. More checkers don't make browser tests faster: two browsers at a time is the machine's limit.
+- **Models:** see the next section.
 - Small fixes, text changes and questions still get no team.
 - One team is working at a time on one machine, or two when neither is running browsers.
+
+## Which model does what
+
+Opus and Fable do the thinking, Sonnet and Haiku do the work that uses the most credits (Arjun, December 2026).
+
+| Model | Roles | Why |
+|---|---|---|
+| **Fable** | quality lead | deciding what counts as proof, and whether it passed |
+| **Opus** | build lead, design lead, `reviewer` | plans, hard faults, judging other people's work |
+| **Sonnet** | the game's own agent, `builder` | writing and changing the code, and playing the game to judge it |
+| **Haiku** | `checker` | carrying out checks somebody else designed |
+
+- Each agent's file in `.claude/agents/` sets its model. A general agent runs on the main session's model unless `model` is given, so give it. The
+  director is the main session, on whatever model Arjun picked for it.
+- **Leads plan so that workers needn't.** A task names the files, the functions, what goes in and out, the edge cases and how to test it. Leads don't write
+  the big parts: they read, decide, correct small joins and send the rest back.
+- **When a worker is stuck:** after two failed tries the lead finds the cause and writes the fix down, and the worker makes it. If it still fails, the
+  lead may make that one fix itself. Never move a whole job to a dearer model to save explaining it.
+- **Haiku never decides** whether something passed, and never changes online play, sign-in or saved data. A finding of theirs that matters is confirmed by
+  a lead, or by a second checker who isn't told the first one's answer, before anyone acts on it.
+- A woken agent (`SendMessage`) keeps the model it started on. To change it, start a fresh one with the plan and reports to read.
 
 ## How it runs
 
@@ -39,7 +72,7 @@ which also wakes an agent that has finished, with its memory intact.
    files, and who they report to). Tell the owner the plan in one sentence and start.
 2. **Leads first:** launch them with the brief. Each writes its part of the plan: tasks small enough for one agent, the files each
    owns, and what "done" means. The quality lead writes the tests and measures how things are now before anything changes.
-3. **Specialists:** launch them together, each with its task, its files and its lead's ID. Add every ID to `TEAM.md`.
+3. **Specialists:** launch them (see Which model does what), each with its task, its files and its lead's ID. Add every ID to `TEAM.md`.
 4. **Reports go up one level.** A specialist writes `reports/<name>.md` and messages its lead: what was done, what was tested, what
    failed, what is unsure. The lead reads the work itself, not only the report, sends it back if it isn't right, and reports
    to the director in ten lines or fewer.

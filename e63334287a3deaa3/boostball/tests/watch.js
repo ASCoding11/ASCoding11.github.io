@@ -17,7 +17,7 @@ function play(o) {
   const pre = { p: B.ball.pos.clone(), v: B.ball.vel.clone() };
   for (let m = 0; m < o.n; m++) {
     B.startLocal('practice', { size: o.size, len: (o.len || 5) * 60000, mates: Array.from({ length: o.size }, () => ({ d: o.lv[0] })), foes: Array.from({ length: o.size }, () => ({ d: o.lv[1] })) });
-    const me = B.me; me.isBot = true; me.diff = o.lv[0]; for (const c of B.cars) c.brain.old = o.old && c.team === (o.old === 'blue' ? 0 : 1);
+    const me = B.me; me.isBot = true; me.diff = o.lv[0]; 
     const cars = B.cars, ball = B.ball, st = new Map(cars.map((c) => [c, { slow: 0 }])), open = [null, null];
     let quiet = 0, g = 0, t = 0, kick = 0, touched = 0, tick = 0, near = 0;
     while (B.phaseOf(B.nowMs()) !== 'over' && t < 900) {
@@ -71,6 +71,6 @@ function show(r, o) {
 }
 module.exports = { watch, show, play };
 if (require.main === module) (async () => {
-  const a = process.argv, o = { n: +a[2] || 10, size: +a[3] || 2, old: process.env.OLD, set: process.env.SET && JSON.parse(process.env.SET), lv: [a[4] || 'normal', a[5] || a[4] || 'normal'], fps: +process.env.FPS || 60, seed: +process.env.SEED || 1, jobs: +process.env.JOBS || 2, len: +process.env.LEN || 5 };
+  const a = process.argv, o = { n: +a[2] || 10, size: +a[3] || 2, set: process.env.SET && JSON.parse(process.env.SET), lv: [a[4] || 'normal', a[5] || a[4] || 'normal'], fps: +process.env.FPS || 60, seed: +process.env.SEED || 1, jobs: +process.env.JOBS || 2, len: +process.env.LEN || 5 };
   const r = await watch(o); if (process.env.JSON) console.log(JSON.stringify(r)); else { show(r, o); if (process.env.WHERE) { console.log(r.stuckAt.join(' ; ')); console.log(r.wrongAt.join('\n')); for (const q of r.quiet) console.log(JSON.stringify(q)); } }
 })();

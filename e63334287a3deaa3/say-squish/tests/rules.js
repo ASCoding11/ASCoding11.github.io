@@ -1,5 +1,5 @@
 // Say Squish!: the rules, played by bots in node. No page and no network. From the repo root, any of these can run side by side:
-//   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves
+//   node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves|kinds
 // shows: whole shows for 2 to 8 people. text: everything one phone sends another, there and back, and rubbish. fair: standing still or hopping about must not win.
 // words: captions, prizes, the solo jobs. moves: hands, feet and hats: feet don't slide, nothing flies off, and a photo looks the same on every phone.
 const SQ = require('../core.js'), Sh = require('../show.js'), W = require('../words.js'), QR = require('../qr.js'), Mv = require('../move.js'), part = process.argv[2] || 'all'; let bad = 0;
@@ -10,11 +10,14 @@ function play(o, inputs, each) { const M = Sh.make(o); let t = 0; while (M.ph !=
 if (want('shows')) {
   for (let n = 2; n <= 8; n++) {
     let worst = ''; const M = play({ seed: 40 + n, seats: seats(n), rounds: 5 }, null, M => { if (M.S) for (const p of M.S.ps) if (![p.x, p.y, p.z, p.vx, p.vz, p.smile, p.sum].every(isFinite) || Math.abs(p.x) > 9 || p.z < -0.01 || p.z > SQ.DEEP + 0.01 || p.y > 4) worst = worst || JSON.stringify([M.S.kind, p]); });
-    ok(!worst, n + ' play: nobody leaves the world', worst); ok(M.pics.length === M.plan.reduce((a, p) => a + SQ.KINDS[p.kind].shots, 0), n + ' play: every photo is in the album', M.pics.length); ok(M.sums.every((s, i) => s === M.pics.reduce((a, p) => a + p.rows[i].pts, 0)), n + ' play: the scores are the photos added up', M.sums);
+    ok(!worst, n + ' play: nobody leaves the world', worst); ok(M.pics.length === M.plan.reduce((a, p) => a + (p.shots || SQ.KINDS[p.kind].shots), 0), n + ' play: every photo is in the album', M.pics.length); ok(M.sums.every((s, i) => s === M.pics.reduce((a, p) => a + p.rows[i].pts, 0)), n + ' play: the scores are the photos added up', M.sums);
     ok(M.secs < 5 * 75 + 30, n + ' play: five rounds in about five minutes', M.secs);
   }
   const a = play({ seed: 9, seats: seats(6), rounds: 3 }), b = play({ seed: 9, seats: seats(6), rounds: 3 }); ok(a.sums.join() === b.sums.join() && Sh.packPic(a.pics[7]) === Sh.packPic(b.pics[7]), 'the same show twice is the same', [a.sums, b.sums]);
-  for (let s = 0; s < 40; s++) { const l = Sh.plan(s, 3), m = Sh.plan(s, 5); if (l[0].kind !== 'class' || !l[2].dbl || l[0].dbl || new Set(l.map(p => p.kind)).size !== 3 || m.length !== 5 || new Set(m.slice(0, 4).map(p => p.kind)).size !== 4 || !m[4].tw || !m[4].dbl) { ok(false, 'what a show is made of', [l, m]); break; } if (s === 39) ok(true, 'a show starts with a class photo, never repeats a kind until all four are done, and ends on double points'); }
+  { const K = SQ.NAMES.length; let odd = '', seenAll = 0; for (let s = 0; s < 60; s++) {
+    const a = Sh.plan(s, 5), had = a.map(p => p.kind), b = Sh.plan(s + 500, 5, had), n = Math.min(5, K), first = new Set(had).size, both = new Set(had.concat(b.map(p => p.kind))).size; if (both === K) seenAll++;
+    if (a[0].kind !== 'class' || a[0].shots !== 3 || first !== n || a.length !== 5 || b.length !== 5 || new Set(b.map(p => p.kind)).size !== n) odd = odd || ['kinds', a, b]; for (const l of [a, b]) if (l.some((p, i) => p.dbl !== (i === 4) || p.tw && i < Math.min(4, K))) odd = odd || ['double', l]; if (K > 5 && had.includes(b[0].kind)) odd = odd || ['starts with something old', had, b]; const c = Sh.plan(s, 1, had); if (c.length !== 1 || c[0].dbl) odd = odd || c; }
+    ok(!odd, 'a first show starts with a short class photo, every round is another kind, the last one counts double', odd); ok(seenAll === 60, 'nobody needs more than two shows to see all ' + K + ' kinds', seenAll); }
   // people drop out for a bot and come back
   const M = Sh.make({ seed: 3, seats: seats(4, 4), rounds: 1 }); let k = 0; while (M.ph !== 'end') { if (k++ === 600) M.seats[2].bot = true; if (k === 1500) M.seats[2].bot = false; Sh.step(M, [null, null, null, null], true); } ok(M.sums.length === 4, 'a seat goes to a bot and back');
 }
@@ -31,6 +34,23 @@ if (want('text')) {
   for (let i = 0; i < 6000; i++) { const w = i % 3; let t = good[w]; for (let j = 0; j < 1 + rnd() * 6; j++) { const a = Math.floor(rnd() * t.length), b = Math.floor(rnd() * 12); t = t.slice(0, a) + ['', 'zzzzzzzz', '-', ',', ';', '|', 'NaN', '9e99', '[', '"', '{}', 'null'][Math.floor(rnd() * 12)] + t.slice(a + b); } try { const q = fns[w](t); if (q) { n++; if (w === 0) { q.bots = Array(q.n).fill(0.5); for (let k = 0; k < 20; k++) SQ.step(q); SQ.solo(q, 0, { mx: 1, mz: 0, hop: true }); if (q.ps.some(p => !isFinite(p.x + p.z + p.y))) throw new Error('NaN'); } if (w === 1) { Sh.step(q, [], true); Sh.ranks(q); } if (w === 2) W.caption(q, 1, {}); } } catch (e) { err = err || e.message + ' from ' + t.slice(0, 200); } }
   ok(!err, 'rubbish never breaks anything (' + n + ' of 6000 were still readable)', err); for (const t of [null, undefined, '', '||', 5, {}, '[]', 'null', '{"l":[null],"q":[null,null],"m":[]}']) for (const f of fns) try { f(t); } catch (e) { ok(false, 'rubbish: ' + String(t), e.message); }
   ok(QR.grid('https://ascoding11.com/e63334287a3deaa3/say-squish/#sq-mop-123').length === 33 && !QR.grid('x'.repeat(400)), 'the QR code of an invite is version 4');
+}
+if (want('kinds')) {
+  // the three rounds that keep three bits for everybody
+  let odd = {}; const no = (k, x) => { odd[k] = odd[k] || x; };
+  for (let r = 0; r < 24; r++) for (const kind of ['cake', 'stools', 'pile']) {
+    const n = 2 + r % 7, S = SQ.newRound({ kind, n, seed: 900 + r * 13, bots: Array(n).fill(0.2 + 0.1 * (r % 7)) }); let last = 99, tall = 0;
+    while (S.ph !== 'over') { SQ.step(S);
+      if (kind === 'cake') { let all = 0; S.ps.forEach((p, i) => { const v = SQ.slot(S, i); all += (v >> 1) + (v & 1); if (v & 1 && (p.down > 0 || p.off)) no('cake', 'holding a slice on the floor'); }); if (all + SQ.cakeLeft(S) !== Math.round(n * 1.4) + 1) no('cake', ['slices do not add up', all, SQ.cakeLeft(S)]); const e = SQ.nap(S); if (S.ph === 'go' && S.t > SQ.WAKE && (e.wake || e.eye > 0.5)) no('cake', 'awake too early'); if (S.ph === 'go' && S.t < SQ.WAKE - 0.3 && e.eye < 0.5) no('cake', 'no warning'); }
+      if (kind === 'stools') { const on = S.ps.filter(p => p.sit), seats = new Set(on.map(p => p.seat)); if (seats.size !== on.length) no('stools', 'two on one stool'); if (on.some(p => SQ.above(S, p.seat) > 0)) no('stools', 'sitting on thin air'); S.ps.forEach((p, i) => { if (!!SQ.slot(S, i) !== p.sit) no('stools', 'the bits are wrong'); }); }
+      if (kind === 'pile') S.ps.forEach((p, i) => { const v = SQ.slot(S, i); tall = Math.max(tall, v); if (v && Math.abs(p.y - v * SQ.HEAD) > 0.8) no('pile', ['level and height disagree', v, p.y]); if (!p.air && !p.off && p.y > 0.4 && p.on < 0) no('pile', ['standing on nothing', p.y]); });
+    }
+    for (const p of S.pics) { if (kind === 'stools') { if (p.props.length > last) no('stools', 'more stools than before'); last = p.props.length; p.rows.forEach((q, i) => { if (q.pts > 0 !== !!(p.hold >> 3 * i & 7)) no('stools', 'points for standing'); }); } if (kind === 'cake') p.rows.forEach(q => { if (q.by === 99 && q.pts) no('cake', 'caught, and points all the same'); }); } if (kind === 'stools' && last !== 1) no('stools', 'it does not end with one stool');
+  }
+  for (const k of ['cake', 'stools', 'pile']) ok(!odd[k], k + ': the rules hold in 24 rounds with 2 to 8 people', odd[k]);
+  { // you walk onto a stool with the stick held: you stay on it, and get up when you push again
+    const S = SQ.newRound({ kind: 'stools', n: 2, seed: 8, bots: [null, null] }), P = S.ps[0], b = () => S.props[0]; while (S.ph !== 'go' || SQ.above(S, 0)) SQ.step(S, [null, null]); P.x = b().x + 1; P.z = b().z; P.y = 0; P.air = false; P.off = P.down = P.flat = 0; S.ps[1].x = b().x > 0 ? -1.5 : 1.5; let i = 0; while (!P.sit && i++ < 90) SQ.step(S, [{ mx: -1, mz: 0, hop: false }, null]); for (i = 0; i < 24; i++) SQ.step(S, [{ mx: -1, mz: 0, hop: false }, null]); const held = P.sit; for (i = 0; i < 6; i++) SQ.step(S, [null, null]); for (i = 0; i < 14; i++) SQ.step(S, [{ mx: 1, mz: 0, hop: false }, null]); ok(held && !P.sit, 'the stick you arrive with doesn\'t get you up again, the next push does', [held, P.sit]); }
+  { const S = SQ.newRound({ kind: 'pile', n: 3, seed: 5, bots: [null, null, null] }); while (S.ph !== 'go') SQ.step(S, [null, null, null]); const [a, b, c] = S.ps; a.x = b.x = c.x = 0; a.z = b.z = c.z = 1.5; a.y = 0; b.y = SQ.HEAD; b.air = c.air = true; b.vy = c.vy = -0.1; c.y = SQ.HEAD * 2 + 0.05; b.used = c.used = true; for (let i = 0; i < 40; i++) SQ.step(S, [null, null, null]); const up = [0, 1, 2].map(i => SQ.slot(S, i)); ok(up.join() === '0,1,2', 'three on top of each other stay there', up); for (let i = 0; i < 60; i++) SQ.step(S, [{ mx: 0, mz: 0, hop: i < 3 }, null, null]); ok(S.ps.every((p, i) => SQ.slot(S, i) < 2 && p.y < SQ.HEAD * 1.2), 'when the bottom one hops, the tower is gone', S.ps.map(p => p.y)); }
 }
 if (want('fair')) {
   const R = 14, styles = { still: () => null, hops: (S, p) => ({ mx: Math.sin(S.tick / 40), mz: Math.cos(S.tick / 55), hop: true }), careful: (S, p) => { p.ai = S.br || null; const a = SQ.think(S, p, 0.95); S.br = p.ai; p.ai = null; return a; } };

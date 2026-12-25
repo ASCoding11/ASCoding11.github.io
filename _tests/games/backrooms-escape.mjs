@@ -1,0 +1,54 @@
+// Backrooms Escape
+const walk = async (t, ms) => { if (t.touch) { const [x, y] = await t.eval(() => { const r = document.querySelector('#stickZone').getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); await t.drag(x, y, x, y - 48, ms); } else await t.key('w', ms); };
+const tape = async (t, i) => { await t.eval(i => { const p = __bre.tapes[i].position; __bre.P.x = p.x; __bre.P.z = p.z; }, i); await t.run(100); };
+const door = async t => { await t.eval(() => { const e = __bre.EXIT; __bre.P.x = e.x; __bre.P.z = e.z; }); await t.run(100); };
+// all five tapes and out, at this time on the clock (the first seconds, while it leaves you alone, last 15 s on Normal)
+const escape = async (t, sec) => { for (let i = 0; i < 5; i++) await tape(t, i); await t.eval(sec => { __bre.G.t = sec; __bre.EN.sees = false; const c = [0, 21, 21 * 22, 22 * 22 - 1].map(c => [(c % 22 + 0.5) * 4, (Math.floor(c / 22) + 0.5) * 4]).sort((a, b) => Math.hypot(b[0] - __bre.EXIT.x, b[1] - __bre.EXIT.z) - Math.hypot(a[0] - __bre.EXIT.x, a[1] - __bre.EXIT.z))[0]; __bre.EN.x = c[0]; __bre.EN.z = c[1]; }, sec); await door(t); };
+const over = () => !document.querySelector('#over').hidden;
+// put it this many cells away on a cell that has (or hasn't) a clear line to you, looking at you (or the other way). If there is none, you move too
+const place = (t, near, far, see) => t.eval(([near, far, see]) => { const { P, EN, los, C, N } = __bre, at = i => [(i % N + 0.5) * C, (Math.floor(i / N) + 0.5) * C]; for (let k = 0; k < N * N * N * N; k++) { const i = k % (N * N); if (k && !i) [P.x, P.z] = at(k / N / N); const [x, z] = at(i), d = Math.hypot(x - P.x, z - P.z); if (d < near || d > far || los(x, z, P.x, P.z) !== see) continue; Object.assign(EN, { x, z, rx: x, rz: z, yaw: Math.atan2(-(P.x - x), -(P.z - z)) + (see ? 0 : Math.PI), state: 'wander', tx: x, tz: z, path: [], pi: 0, repath: 5, seeT: 0, sees: false }); return d; } return 0; }, [near, far, see]);
+
+export default {
+  ready: () => window.__bre && __bre.ROOMS,
+  start: t => t.press('#play'),
+  playing: () => __bre.G.state === 'play',
+  now: () => [__bre.G.t.toFixed(1), __bre.P.x.toFixed(2), __bre.P.z.toFixed(2)],
+  play: async t => { await walk(t, 900); if (t.touch) await t.press('#tLight'); else await t.key('f', 50); await t.run(200); t.check(await t.eval(() => __bre.P.light), 'the flashlight did not come on'); await walk(t, 400); },
+  pause: t => (t.touch ? t.press('#tPause') : t.key('p', 50)), paused: () => __bre.G.state === 'pause', resume: t => t.press('#resume'),
+  more: t => walk(t, 500),
+  restart: async t => { await escape(t, 60); await t.needs(over, 1000, 'no results after the way out'); await t.fits('the results'); await t.press('#again'); },
+  fresh: () => __bre.G.t < 2 && __bre.G.tapes === 0 && !__bre.G.unlocked && __bre.P.san > 95,
+  saves: ['bre:best'], saved: () => localStorage['bre:best'],
+
+  rules: {
+    'the exit opens with the fifth tape, and only a faster escape is a new best': async t => {
+      await t.press('#play'); await t.run(200); await door(t); t.same(await t.eval(() => __bre.G.state), 'play', 'at the exit without the tapes'); for (let i = 0; i < 4; i++) await tape(t, i); t.same(await t.text('#objT'), 'Tapes 4 / 5', 'the words after four tapes'); await door(t); t.same(await t.eval(() => __bre.G.state), 'play', 'at the exit with four tapes');
+      await escape(t, 200); t.same(await t.eval(() => __bre.G.state), 'won', 'at the exit with all five'); t.same([await t.text('#overH'), await t.text('#sTapes'), await t.text('#sTime')], ['You got out', '5/5', '3:20'], 'the results');
+      await t.press('#again'); await t.run(200); await escape(t, 300); t.same(await t.text('#overBest'), 'Best on Normal: 3:20', 'the best after a slower escape'); await t.press('#again'); await t.run(200); await escape(t, 150); t.same(await t.text('#overBest'), 'New best on Normal! (was 3:20)', 'the words after a faster one');
+      await t.load(true); t.same(await t.text('#bestL'), 'Your best escape on Normal: 2:30', 'the best on the menu');
+    },
+    'it chases you when it sees you, and catches you': async t => {
+      await t.press('#play'); await t.run(200); await t.eval(() => { __bre.G.t = 20; }); t.need(await place(t, 6, 14, true), 'no cell with a clear line to the start'); await t.needs(() => __bre.EN.state === 'chase', 1000, 'it looked straight at you and did not chase'); await t.needs(() => document.querySelector('#over') && !document.querySelector('#over').hidden, 9000, 'you stood still and it never caught you');
+      t.same(await t.text('#overH'), 'It found you', 'the title'); t.same(await t.eval(() => localStorage['bre:best'] || ''), '', 'the best after being caught');
+    },
+    'it hears you run, and not creep': async t => {
+      const go = async (creep, k) => { await t.eval(() => { __bre.G.t = 20; __bre.P.sta = 1; }); t.need(await place(t, 3.5, 8, false), 'no cell close by out of sight'); if (creep) await t.key('c', 50); else await t.page.keyboard.down('Shift'); await t.key(k, 700); if (creep) await t.key('c', 50); else await t.page.keyboard.up('Shift'); await t.run(50); return t.eval(() => __bre.EN.state); };
+      // (always the same maze: in some, creeping 700 ms from the start brings you into its view)
+      await t.press('#play'); await t.run(200); await t.eval(() => __bre.newRun(1007)); await t.run(50); t.same(await go(true, 'w'), 'wander', 'what it does after you crept past'); t.same(await go(true, 's'), 'wander', 'what it does after you crept back'); t.same(await go(false, 'w'), 'investigate', 'what it does after you ran');
+    },
+    'almond water calms you, and the flashlight runs down': async t => {
+      await t.press('#play'); await t.eval(() => { const P = __bre.P, w = __bre.waters[0].position; P.san = 30; P.x = w.x; P.z = w.z; }); await t.run(100); const s = await t.eval(() => __bre.P.san); t.check(s > 69 && s <= 70, `sanity went from 30 to ${s} with one water`); await t.key('f', 50); await t.run(5000); const b = await t.eval(() => __bre.P.bat); t.check(b > 95 && b < 96.5, `after five seconds of light the battery is at ${b}`);
+      await t.eval(() => { __bre.P.bat = 1; }); await t.run(1500); t.same(await t.eval(() => [__bre.P.light, __bre.P.bat < 1]), [false, true], 'the light with an empty battery');
+    },
+  },
+  breaks: [
+    { name: 'the exit opens with four tapes', find: 'if (G.tapes === TAPES) {', put: 'if (G.tapes === TAPES - 1) {', test: 'the exit opens with the fifth tape, and only a faster escape is a new best' },
+    { name: 'any escape is a new best', find: 'if (!prev || G.t < prev) {', put: 'if (true) {', test: 'the exit opens with the fifth tape, and only a faster escape is a new best' },
+    { name: 'it cannot see', find: 'function entSees() {', put: 'function entSees() { return false;', test: 'it chases you when it sees you, and catches you' },
+    { name: 'it never catches you', find: 'if (d < 0.95 && !grace) caught();', put: '', test: 'it chases you when it sees you, and catches you' },
+    { name: 'creeping is as loud as running', find: 'const kind = run ? 2 : crouch ? 0 : 1;', put: 'const kind = 2;', test: 'it hears you run, and not creep' },
+    { name: 'water does nothing', find: 'P.san = Math.min(100, P.san + 40);', put: '', test: 'almond water calms you, and the flashlight runs down' },
+    { name: 'the pause button does nothing', find: "if (e.code === 'KeyP') pauseGame();", put: '' },
+    { name: 'the best is not kept', find: 'function saveBest() { try {', put: 'function saveBest() { return; try {' },
+  ],
+};

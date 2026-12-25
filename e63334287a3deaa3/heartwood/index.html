@@ -45,7 +45,7 @@ h1,h2{font-family:var(--f-d);margin:0;font-weight:700}
 .cashCol{display:flex;flex-direction:column;line-height:1}
 #inc{font-size:12px;color:var(--ink-2);margin-top:2px}
 .coinI{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6b0 0 18%,var(--sun) 40%,#e8a400 100%);border:3px solid var(--ink);flex:0 0 auto;display:flex;align-items:center;justify-content:center;font:900 15px var(--f-b);color:#8a5a00}
-#cash{font-family:var(--f-d);font-size:28px;line-height:1;font-weight:700}
+#cash{font-family:var(--f-d);font-size:28px;line-height:1;font-weight:700;transform-origin:0 60%}
 #cash.pop{animation:pop .35s}
 @keyframes pop{40%{transform:scale(1.18);color:var(--leaf-2)}}
 .plus{position:relative;flex:0 0 auto;width:36px;height:36px;border-radius:10px;border:3px solid var(--ink);background:var(--leaf);color:#fff;font:900 22px/1 var(--f-b);padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 var(--ink);margin-left:2px}
@@ -280,7 +280,22 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 
 /* today's jobs (../tycoon-jobs.js): the last line of the goal pill, and the card */
 #hud,#jobs{--tj-ink:var(--ink);--tj-dim:var(--ink-2);--tj-hi:var(--leaf-2);--tj-line:#cfdaea;--tj-row:#f3f7fd;--tj-font:var(--f-b)}
-#jobLn{width:100%;margin-top:2px;padding:3px 2px 1px;border-top:2px dashed #cfdaea;border-radius:0;background:none;touch-action:none}
+#jobLn,#bgLn{width:100%;margin-top:2px;padding:3px 2px 1px;border-top:2px dashed #cfdaea;border-radius:0;background:none;touch-action:none}
+/* the camp badges: one row each, the ring's color goes up with the level */
+#bgBody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:7px}
+.bdg{display:flex;align-items:center;gap:9px;border:2px solid #dfe6f1;border-radius:14px;padding:6px 9px;background:#f8fbff;min-width:0}
+.bdg>i{flex:none;width:42px;height:42px;border-radius:50%;border:3px solid var(--ink);box-shadow:inset 0 0 0 4px var(--r,#dfe6f1);background:#fff;display:grid;place-items:center;font:normal 19px/1 var(--f-b)}
+.bdg.l0>i{border-style:dashed;border-color:#9aa8bf;filter:grayscale(1)}
+.bdg.l1{--r:#c98d5a}.bdg.l2{--r:#e08a3c}.bdg.l3{--r:#a9bcd6}.bdg.l4{--r:#ffc93c}.bdg.l5{--r:#a078ff}
+.bdg>div{flex:1;min-width:0}
+.bdgT{display:flex;align-items:baseline;gap:6px}
+.bdgT b{flex:1;min-width:0;font:700 15px/1.15 var(--f-d)}
+.bdgT span{font:700 13px var(--f-d);color:var(--leaf-2);white-space:nowrap}
+.bdg small{display:flex;gap:6px;justify-content:space-between;font-size:12px;line-height:1.2;color:var(--ink-2)}
+.bdg small b{white-space:nowrap;color:var(--ink)}
+.bdgB{height:9px;border-radius:6px;background:#e5ecf6;border:2px solid var(--ink);overflow:hidden;margin:3px 0 2px}
+.bdgB em{display:block;height:100%;background:linear-gradient(90deg,#8ff0b4,#2fbf6a)}
+#crew .head h2{flex:1}
 #jobs .tj-go{font-family:var(--f-d);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
 
 /* before a new camp: what stays and what starts over */
@@ -371,7 +386,7 @@ textarea{width:100%;height:70px;margin-top:6px;border:2px solid var(--ink);borde
 @media (orientation:landscape) and (max-height:300px){
   #goal{max-width:min(250px,calc(50% - 60px));padding:4px 10px 5px}
   #gTop{font-size:14px}#gIco{font-size:18px}
-  #goal :is(#gTwo,#jobLn){font-size:12px;line-height:1.1}
+  #goal :is(#gTwo,#jobLn,#bgLn){font-size:12px;line-height:1.1}
   .adb small[data-ad-left],.adb .tv{display:none}
   .overlay{padding-top:6px;padding-bottom:6px}
   .card{padding:8px 14px 10px;border-radius:18px}
@@ -416,6 +431,13 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
   .plab .pr .coinI{width:16px;height:16px;font-size:8px}
   .zlab{font-size:12px}
 }
+/* a computer's screen is an arm away: nothing at the edges smaller than 16 px there, but for the ad's own mark */
+@media (pointer:fine) and (min-width:1000px) and (min-height:600px){
+  #inc,#gSub,#gTwo,#goal .tj-line,.bchip,.lgChip,.zlab,.plab .ds{font-size:16px}#gSub{line-height:20px;min-height:20px}#goal{max-width:min(500px,calc(100vw - 460px))}
+  .slab,.plab .nm{font-size:18px}.plab .pr{font-size:19px}.plab .ds{max-width:280px}.zlab.collect{font-size:20px}
+  .adb{height:42px;font-size:17px}.adb .adt{font-size:12px}.adb small[data-ad-left]{font-size:14px}
+  .toast{font-size:18px}.pk b{font-size:18px}.pk span,.pk small{font-size:16px}#bnS{font-size:19px}
+}
 @media (prefers-reduced-motion:reduce){.lgChip.ready,.hbub,.edgeA span,.crewb.alert,.zlab.collect,.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card{animation:none}}
 .lgChip,.adb,.seg button{position:relative}.lgChip::after,.adb::after,.seg button::after{content:'';position:absolute;inset:-7px -3px}   /* (for a thumb: the button looks the same) */
 </style>
@@ -429,18 +451,18 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div id="coins" data-noi18n></div>
     <div id="hTL">
       <div class="chunk" id="cashBox" data-noi18n><span class="coinI">$</span><span class="cashCol"><b id="cash" class="num">$0</b><small id="inc" class="num">$0/s</small></span><button class="plus" id="bCashPlus" type="button" hidden title="Get cash" aria-label="Get cash" data-no-ad-refresh>+</button></div>
-      <button class="lgChip" id="lgChip" type="button" hidden title="Legacy" aria-label="Legacy" data-no-ad-refresh data-noi18n><span aria-hidden="true">💜</span><span id="lgChipT"></span></button>
+      <button class="lgChip" id="lgChip" type="button" hidden title="Legacy" aria-label="Legacy" data-no-ad-refresh data-noi18n><span class="tic" aria-hidden="true">💜</span><span id="lgChipT"></span></button>
       <div id="boosts" data-noi18n></div>
     </div>
-    <div class="chunk" id="goal" data-noi18n><div id="gTop"><span id="gIco"></span><span id="gTxt"></span></div><div id="gBar"><i></i><small id="gSub"></small></div><div id="gTwo" hidden></div><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button></div>
+    <div class="chunk" id="goal" data-noi18n><div id="gTop"><span id="gIco"></span><span id="gTxt"></span></div><div id="gBar"><i></i><small id="gSub"></small></div><div id="gTwo" hidden></div><button id="jobLn" class="tj-line" type="button" title="Today's jobs (J)" data-no-ad-refresh hidden></button><button id="bgLn" class="tj-line" type="button" title="Camp badges (B)" data-no-ad-refresh hidden></button></div>
     <div id="hTR">
       <button class="rb gem" id="bShop" data-tycoon-shop hidden type="button" title="Shop" aria-label="Shop" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M6 3h12l3 6-9 12L3 9z"/><path d="M3 9h18M9 3l3 6 3-6M12 21L9 9M12 21l3-12"/></svg></button>
-      <button class="rb crewb" id="bCrew" type="button" hidden title="Crew (C)" aria-label="Crew" data-no-ad-refresh><span aria-hidden="true">👷</span><small id="crewN" hidden data-noi18n></small></button>
+      <button class="rb crewb" id="bCrew" type="button" hidden title="Crew (C)" aria-label="Crew" data-no-ad-refresh><span class="tic" aria-hidden="true">👷</span><small id="crewN" hidden data-noi18n></small></button>
       <button class="rb" id="bMute" type="button" title="Sound on or off (M)" aria-label="Sound on or off" aria-pressed="false" data-no-ad-refresh><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="no" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
       <button class="rb" id="bSet" type="button" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></button>
       <a class="rb" id="bBack" href="../" title="Back to the Back Room" aria-label="Back to the Back Room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></a>
     </div>
-    <div id="hAds"><button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x for 3 minutes" aria-label="Watch an ad: 2x for 3 minutes" data-no-ad-refresh><span class="tv" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button></div>
+    <div id="hAds"><button class="adb" data-tycoon-ad="boost" hidden type="button" title="Watch an ad: 2x for 3 minutes" aria-label="Watch an ad: 2x for 3 minutes" data-no-ad-refresh><span class="tv tic" aria-hidden="true">📺</span><span>2x for 3 min</span><small class="adt">AD</small><small data-ad-left data-noi18n></small></button></div>
     <div id="toasts" data-noi18n></div>
     <div id="banner" hidden data-noi18n><b id="bnT"></b><span id="bnS"></span></div>
     <div id="keys" hidden><span class="kbonly kc"><span>W</span><span>A</span><span>S</span><span>D</span></span><span class="kbonly">or the arrow keys to walk</span><span class="tonly">Drag anywhere to walk</span></div>
@@ -461,10 +483,10 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
       <h1>Idle Woodshop Tycoon</h1>
       <div class="sub">Chop. Carry. Cash in.</div>
       <div class="steps">
-        <div><b style="background:#7be38f">🌲</b>Walk up to a tree</div>
-        <div><b style="background:#8fd0ff">🪚</b>Take logs to the sawmill</div>
-        <div><b style="background:#ffd23f">🛒</b>Serve customers</div>
-        <div><b style="background:#ffb3c9">⭐</b>Build your camp</div>
+        <div><b class="tic" style="background:#7be38f">🌲</b>Walk up to a tree</div>
+        <div><b class="tic" style="background:#8fd0ff">🪚</b>Take logs to the sawmill</div>
+        <div><b class="tic" style="background:#ffd23f">🛒</b>Serve customers</div>
+        <div><b class="tic" style="background:#ffb3c9">⭐</b>Build your camp</div>
       </div>
       <p>Your axe swings by itself. Build things and hire helpers on the yellow pads. They keep the camp going, even while you're away.</p>
       <button class="bigb" id="play" type="button">Play</button>
@@ -476,13 +498,13 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div class="card">
       <div class="head"><h2>Welcome back!</h2></div>
       <div id="wBody" data-noi18n></div>
-      <div class="wacts"><button class="bigb" id="wOk" type="button">Collect</button><button class="btn" id="wAd" type="button" hidden data-no-ad-refresh><span aria-hidden="true">📺</span><span>Watch ad: +25%</span></button></div>
+      <div class="wacts"><button class="bigb" id="wOk" type="button">Collect</button><button class="btn" id="wAd" type="button" hidden data-no-ad-refresh><span class="tic" aria-hidden="true">📺</span><span>Watch ad: +25%</span></button></div>
     </div>
   </div>
 
   <div class="overlay" id="crew" hidden>
     <div class="card wide">
-      <div class="head"><h2>Your crew</h2><button class="btn" id="crClose" type="button">Close</button></div>
+      <div class="head"><h2>Your crew</h2><button class="btn" id="crBadges" type="button" hidden title="Camp badges (B)"><span class="tic" aria-hidden="true">🏅</span> Badges</button><button class="btn" id="crClose" type="button">Close</button></div>
       <p class="note" id="crewTip" data-noi18n></p>
       <div id="woodBox" hidden><div class="wbHead"><b>What is selling</b><small>Customers ask for your newest wood most, and the whole camp works on the best wood first.</small></div><div id="woodBar" data-noi18n></div><div id="woodKey" data-noi18n></div></div>
       <div id="crewBody" data-noi18n></div>
@@ -494,6 +516,14 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div class="card">
       <div class="head"><h2>Today's jobs</h2><button class="btn" id="jbClose" type="button">Close</button></div>
       <div id="jbBody" data-noi18n></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="badges" hidden>
+    <div class="card wide">
+      <div class="head"><h2>Camp badges</h2><button class="btn" id="bgClose" type="button">Close</button></div>
+      <p class="note" id="bgTop" data-noi18n></p>
+      <div id="bgBody" data-noi18n></div>
     </div>
   </div>
 
@@ -521,6 +551,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
     <div class="card">
       <div class="head"><h2>Settings</h2><button class="btn" id="sClose" type="button">Done</button></div>
       <div class="set" id="sJobRow" hidden><span>Today's jobs</span><button class="btn" id="sJobs" type="button">Open</button></div>
+      <div class="set" id="sBadgeRow" hidden><span>Camp badges</span><button class="btn" id="sBadges" type="button">Open</button></div>
       <div class="set"><span>Graphics</span><div class="seg" id="sQ"><button type="button" data-q="low">Low</button><button type="button" data-q="medium">Medium</button><button type="button" data-q="high">High</button></div></div>
       <div class="set"><span>Sound</span><div class="seg" id="sSnd"><button type="button" data-s="1">On</button><button type="button" data-s="0">Off</button></div></div>
       <label class="set"><span>Sound effects</span><input id="sSfx" type="range" min="0" max="1" step="0.05"></label>
@@ -551,6 +582,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../tycoon.js"></script>
+<script src="../tycoon-icons.js"></script>
 <script src="../wallet.js"></script>
 <script src="../tycoon-shop.js"></script>
 <script src="../tycoon-ads.js"></script>
@@ -558,6 +590,7 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
 <script src="js/house.js"></script>
 <script src="js/boat.js"></script>
 <script src="js/river.js"></script>
+<script src="js/badges.js"></script>
 <script src="../tycoon-jobs.js"></script>
 <script src="js/jobs.js"></script>
 <script src="js/core.js"></script>

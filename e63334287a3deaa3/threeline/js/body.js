@@ -52,8 +52,8 @@
 
     function toWall(nx, nz, box) {
       var c = b.ctl, into = -(b.v.x * nx + b.v.z * nz), wish = -(c.x * nx + c.z * nz), sp = b.v.length(); if (!box || box.y1 - (b.c.y - HALF) < .5 || box.y1 - box.y0 < 2.6) return false;
-      if (!(c.line && sp > 7 || c.crawl || wish > .35 && b.mode === 'air')) return false;
-      b.drop(); b.n.set(nx, 0, nz); b.box = box; b.run = c.line && sp > 7 && !c.crawl;
+      if (!(c.line && sp > 7 && !(b.spent > 0) || c.crawl || wish > .35 && b.mode === 'air')) return false;
+      b.drop(); b.n.set(nx, 0, nz); b.box = box; b.run = c.line && sp > 7 && !c.crawl && !(b.spent > 0);
       if (b.run) { // speed into the wall goes up it
         var tx = b.v.x + nx * into, tz = b.v.z + nz * into, tl = Math.hypot(tx, tz), vy = Math.max(b.v.y, 0) + Math.max(0, into) * .85; b.v.set(tx, vy, tz); var l = b.v.length(); if (l < 5) b.v.set(0, K.wall, 0); else b.v.multiplyScalar(M.clamp(sp, K.wall * .8, K.wall * 1.7) / l); b.stam = K.wallT; } else b.v.set(0, 0, 0);
       set('wall'); b.ev('wall', b.run); return true;
@@ -64,7 +64,7 @@
     }
     // -------------------------------------------------------------------- one step
     b.step = function (dt) {
-      var c = b.ctl, m = Math.hypot(c.x, c.z), sp, s; b.pc.copy(b.c); b.t += dt; b.wait -= dt; b.stun = Math.max(0, (b.stun || 0) - dt); if (b.mode !== 'ground') b.airT += dt; else b.airT = 0; if (b.held) return after(dt); if (b.act) { b.act(dt); actMove(dt); return after(dt); }
+      var c = b.ctl, m = Math.hypot(c.x, c.z), sp, s; b.pc.copy(b.c); b.t += dt; b.wait -= dt; b.spent = Math.max(0, (b.spent || 0) - dt); b.stun = Math.max(0, (b.stun || 0) - dt); if (b.mode !== 'ground') b.airT += dt; else b.airT = 0; if (b.held) return after(dt); if (b.act) { b.act(dt); actMove(dt); return after(dt); }
       if (c.zip && b.mode !== 'zip') { c.zip = false; var z = TL.Lines.zipAt(b.c, c.look, K.reach * 1.05); if (z) { b.drop(); b.zipTo = z; b.zipV = Math.max(18, b.v.length()); set('zip'); b.ev('zip', z); } else b.ev('miss'); }
       if (b.mode === 'ground') ground(dt, c, m); else if (b.mode === 'air') air(dt, c, m); else if (b.mode === 'swing') swing(dt, c, m); else if (b.mode === 'zip') zip(dt, c); else wall(dt, c, m);
       after(dt);
@@ -77,7 +77,8 @@
       if (b.mode === 'ground') { set('air'); b.coyote = 0; } var n = Math.max(1, Math.ceil(b.v.length() * dt / .4)), i; for (i = 0; i < n; i++) { var y1 = b.c.y - HALF; b.c.addScaledVector(b.v, dt / n); W.touch(b.c, R, hit); if (hit.n) { var vn = b.v.x * hit.x + b.v.y * hit.y + b.v.z * hit.z; if (vn < 0 && hit.y < .6) { b.v.x -= hit.x * vn; b.v.y -= hit.y * vn; b.v.z -= hit.z * vn; } } if (b.v.y <= 0) { g = W.floor(b.c.x, y1 + .3, b.c.z, fl); if (b.c.y - HALF <= g.y && y1 >= g.y - .5) { b.floor = g.y; b.gbox = g.box; b.fallV = -b.v.y; b.c.y = g.y + HALF; b.v.y = 0; set('ground'); b.ev('land', 3, false); return; } } }
     }
     function ground(dt, c, m) {
-      var top = (c.line ? K.sprint : K.run) * (b.slow || 1); if (b.stun > 0) top = 0; var s = hspeed(), k = s > top ? 7 : m > .1 ? K.accel : 34; if (b.rollT > 0) { b.rollT -= dt; k = 3; } var dx = c.x * top - b.v.x, dz = c.z * top - b.v.z, d = Math.hypot(dx, dz), a = Math.min(d, k * dt); if (d > 1e-5) { b.v.x += dx / d * a; b.v.z += dz / d * a; }
+      var top = (c.line ? K.sprint : K.run) * (b.slow || 1); if (b.stun > 0) top = 0; var s = hspeed(), k = b.stun > 0 ? 7 : m < .1 ? s > K.sprint + 4 ? 16 : 32 : s > top ? 7 : K.accel;   // (nobody pushing: he stops, at any speed; speed beyond a run is only kept by somebody who is still going somewhere)
+      if (b.rollT > 0) { b.rollT -= dt; k = 3; } var dx = c.x * top - b.v.x, dz = c.z * top - b.v.z, d = Math.hypot(dx, dz), a = Math.min(d, k * dt); if (d > 1e-5) { b.v.x += dx / d * a; b.v.z += dz / d * a; }
       b.p.set(b.c.x, b.c.y - HALF, b.c.z); var y0 = b.p.y; W.move(b.p, b.v.x * dt, b.v.z * dt, .34, 1.7, .5); var blk = W.lastHit.box, nx = W.lastHit.nx, nz = W.lastHit.nz; b.c.x = b.p.x; b.c.z = b.p.z;
       var g = W.ground(b.c.x, b.c.z, y0, .55); if (g.y < y0 - .55) { b.coyote = .12; b.v.y = 0; set('air'); } else { b.floor = g.y; b.gbox = g.box; b.c.y = M.approach(b.c.y, g.y + HALF, 7, dt); if (Math.abs(b.c.y - g.y - HALF) < .02) b.c.y = g.y + HALF; }
       if (blk && m > .2) { var into = -(c.x * nx + c.z * nz); if (into > .6 && (c.line || c.crawl)) { b.v.y = 3; b.c.y += .25; if (toWall(nx, nz, blk)) return; } else if (into > 0) { var vn = b.v.x * nx + b.v.z * nz; if (vn < 0) { b.v.x -= nx * vn; b.v.z -= nz * vn; } } }
@@ -125,7 +126,8 @@
       if (c.jump) { c.jump = false; var s = b.v.length(); if (b.run) { b.v.x += n.x * 9; b.v.z += n.z * 9; b.v.y = Math.max(b.v.y * .7, 0) + 8.5; } else { t0.set(c.look.x, 0, c.look.z); if (t0.dot(n) < .1) t0.copy(n); t0.normalize(); b.v.set(n.x * 6 + t0.x * 6, 10, n.z * 6 + t0.z * 6); } b.wait = .2; set('air'); b.ev('wallJump'); return; }
       if (b.run) {
         b.stam -= dt; s = b.v.length(); var ty = on * .9 + (Math.abs(side) > .3 ? .05 : .25); t0.set(tx * side, ty, tz * side); if (t0.lengthSq() < .02) t0.copy(b.v); t0.normalize(); t1.copy(b.v).normalize(); t1.lerp(t0, 1 - Math.exp(-3.4 * dt)).normalize(); var want = K.wall * (b.stam > 0 ? 1 : M.sat(1 + b.stam * 1.6)); s = s > want ? s - 7 * dt : M.damp(s, want, 5, dt); b.v.copy(t1).multiplyScalar(s); if (b.stam < 0) b.v.y -= 8 * dt;
-        if (!c.line || b.stam < -.55) { b.run = false; if (!c.line) { b.v.x += n.x * 3; b.v.z += n.z * 3; b.wait = .15; set('air'); b.ev('off'); return; } }
+        // out of breath: somebody climbing holds on and creeps; somebody going along it hops off, and has the next line in a moment (creeping sideways at a run, no hand could keep its hold)
+        if (!c.line || b.stam < -.55) { b.run = false; if (!c.line || on < .5) { b.v.addScaledVector(n, c.line ? 5 : 3); if (c.line) b.v.y = Math.max(b.v.y, 3); b.spent = c.line ? .9 : 0; b.wait = .15; set('air'); b.ev('off'); return; } }
       } else { var k = K.crawl * (c.line ? 1.7 : 1); t0.set(tx * side * k, on * k, tz * side * k); b.v.lerp(t0, 1 - Math.exp(-12 * dt)); if (c.dive || c.crawl === false && on < -.5 && b.c.y - HALF - W.floor(b.c.x + n.x, b.c.y, b.c.z + n.z, fl).y < .3) { b.v.set(n.x * 3, 0, n.z * 3); set('air'); b.wait = .2; b.ev('off'); return; } }
       b.c.addScaledVector(b.v, dt);
       // still a wall there? a small ray into it: over the top, round the corner, or onto the next one

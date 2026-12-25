@@ -188,6 +188,7 @@
     'Now: {m}. The host picks the next match’s rules.': 'Ahora: {m}. El anfitrión elige las reglas de la próxima partida.',
     'Now: {m}. The host, {h}, picks the next match’s rules.': 'Ahora: {m}. El anfitrión, {h}, elige las reglas de la próxima partida.',
     'Now: {m}.': 'Ahora: {m}.',
+    'Setting out the map…': 'Preparando el mapa…',
     'Graphics set to Fast to keep the game smooth': 'Gráficos en Rápido para que el juego vaya fluido',
     'home': 'base', 'taken': 'robada', 'dropped': 'caída',
     'You': 'Tú', 'Someone': 'Alguien'

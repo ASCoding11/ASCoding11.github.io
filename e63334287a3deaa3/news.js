@@ -117,6 +117,60 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.20', title: 'Backrooms Escape: into the maze much faster', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The menu opens in a few seconds on a slow phone, and its buttons work straight away.',
+      'Press Enter early and the run starts by itself as soon as your maze is ready, without the long freeze.',
+      'The entity and everything else move at the same speed on slow phones as on fast computers.',
+      'Pausing rests your phone instead of drawing the rooms behind the menu.']},
+    {date: '2026-12-25', version: '2.230.19', title: 'Melon Merge: your best score never goes down', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'Press Start over in a great run and its score still counts as your best.',
+      'A lower score can no longer replace it.']},
+    {date: '2026-12-25', version: '2.230.18', title: 'Hype Cycle Exchange: play the Daily even when class games are down', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'The Daily Challenge now opens even when the class games can\'t be reached, such as on a school network that blocks them. Before, all you got was a message.',
+      'If the class games are slow to connect, the start screen shows after 3 seconds, so you can play the Daily while you wait.',
+      'Join and Host now say when they aren\'t connected yet, and a class game you were in still opens by itself once it can.']},
+    {date: '2026-12-25', version: '2.230.17', title: 'Shell Crackers: faster on phones', kind: 'fix',
+     tags: ['Phones'], items: [
+      'The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.',
+      'The map is set out bit by bit, so the menu keeps answering while it loads.',
+      'Less work for your phone in every picture, and none at all while practice is paused.',
+      'Switching between Pretty and Fast no longer stops the match while the map changes.']},
+    {date: '2026-12-25', version: '2.230.16', title: 'Games tell you when your browser can\'t save', kind: 'fix',
+     items: [
+      'If your browser\'s storage is full or blocked, a short note at the top of the game says your progress isn\'t being saved, so you find out right away.']},
+    {date: '2026-12-25', version: '2.230.15', title: 'Battle Royale: the scrap count is clear in small windows', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Three-digit scrap no longer covers its picture when the game\'s window is small on a computer.']},
+    {date: '2026-12-25', version: '2.230.14', title: 'Golf Tour: tee off much sooner', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'On a slow phone the menu is up in about a third of the time, and you tee off about seven seconds sooner.',
+      'The next hole gets ready while you line up your shots, so walking to it no longer freezes the game.',
+      'Pausing rests your phone instead of drawing the course behind the menu.']},
+    {date: '2026-12-25', version: '2.230.13', title: 'Boostball: a clear view in the goal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'The camera slides round the goalposts, so nothing hides your car when you defend.']},
+    {date: '2026-12-25', version: '2.230.12', title: 'Boostball: clearer to see, better to hear', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Name tags keep out of the ball\'s way and stop piling up.',
+      'A faraway ball gets a small marker, so you never lose it.',
+      'Sounds come from the side they happen on, and you can hear a rival driving up.',
+      'The crowd rises for shots and saves, and the last ten seconds tick down in red.',
+      'Change the volume from the pause menu on a computer.',
+      'Switching tabs pauses a match against bots and silences the engine.']},
+    {date: '2026-12-24', version: '2.230.11', title: 'Boostball online: matches that survive a bad signal', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Everyone\'s clock now matches, so nobody gets away early at kickoff.',
+      'Lost your signal for a moment? You come back to the right score, ball and car.',
+      'Friends who join at the same moment are split onto two teams.',
+      'If the player running the match leaves, the bots and the ball carry on.',
+      'Bots in online rooms play as smart as Pro bots in practice.',
+      'Head-on clashes keep the ball in play online too.']},
+    {date: '2026-12-24', version: '2.230.10', title: 'Battle Royale: weapon names fit in small windows too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Crowbar and Shotgun now show in full in the hotbar, even when the game\'s window is small on a computer.']},
     {date: '2026-12-24', version: '2.230.9', title: 'Deepword: 5,000 more right answers', kind: 'fix',
      tags: ['Deepword'], items: [
       '193 more questions take about 5,000 new answers and 30,000 more spellings: world cities, soccer clubs, songs, movies, candy, animals and more.',

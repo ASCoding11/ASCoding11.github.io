@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>
+/* PREVIEW GATE. While SURF_PREVIEW is true the game is a private preview: it opens only in a browser that holds the
+   preview flag (sessionStorage or localStorage 'surf:preview' = '1', set by the "Greenroom (preview)" button on the admin
+   page), or on localhost (development and tests). Anyone else is sent to the Back Room before any game script loads.
+   Set it to false to open the game to everyone, then add its card and the rest (the new-game skill has the list).
+   Page-only gating like Powder Flip's: it is not security. */
+window.SURF_PREVIEW = true;
+(function () {
+  if (!window.SURF_PREVIEW) return;
+  var ok = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+  try { ok = ok || sessionStorage.getItem('surf:preview') === '1' || localStorage.getItem('surf:preview') === '1'; } catch (e) {}
+  if (ok) { try { sessionStorage.setItem('surf:preview', '1'); } catch (e) {} return; }
+  location.replace('/e63334287a3deaa3/');
+  document.write('<style>body>*{display:none!important}</style>');
+})();
+</script>
+<script src="/e63334287a3deaa3/lang.js"></script> <!-- English / Español (see README) -->
+<script src="es.js"></script> <!-- Greenroom's Spanish words -->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Greenroom</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="Greenroom: a 3D surfing game. Paddle into a wave, read what it does next, ride inside the barrel and land airs. One wipeout ends the run. Free to play in your browser.">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#06222b">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Knewave&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@500;600;700&display=swap">
+<!--
+  GREENROOM: style brief (everything is held to this)
+  1. Mood: early, salty, unhurried, then very loud for two seconds.
+  2. Palette: deep sea ink (--ink), foam (--foam, white with a little sun in it), and one hot accent, wax yellow (--wax: the one thing
+     to press, and the parts of the wave worth points). Reef red (--red) only ever means trouble. The sea's own colours are LIGHT in js/look.js.
+  3. Shape language: surfboards and wave lines. The main button is a board, menus are a sheet of foam with a wave for an edge, bars are
+     water that drains. No plain cards.
+  4. Lighting: one sun or moon, usually behind the wave, so the lip glows green before it breaks.
+  5. Realism: polished-stylized. True proportions, light and water; simple clean surfaces.
+  6. Type: the name is our own brush lettering, drawn as curves (#word below). Knewave, a sign painter's brush, for places, tricks and
+     headings; Barlow Condensed for numbers; Barlow for reading.
+  Everything is our own and made in code: waves (js/core.js), light and sky (js/look.js), water and spray (js/ocean.js, js/view.js), shore
+  (js/land.js), surfer (js/surfer.js, on ../modelkit.js), sound and music (js/audio.js).
+-->
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="word" viewBox="-40 -432 2150 482"><path d="M267 -267c-1-16-10-31-24-37c-15-7-31-4-46 1c-22 9-39 25-53 43c-25 30-42 65-52 103c-9 31-14 65-2 95c9 23 32 35 56 33c19-1 36-6 51-16c13-9 22-22 29-35c9-19 14-40 15-62c1-17 15-31 30-39c10-5 21-8 30-2c5 3 7 9 7 14c-2 31-9 60-23 87c-15 32-38 58-67 79c-29 20-63 32-99 35c-39 3-79-15-94-52c-15-39-9-82 2-122c14-50 37-95 69-135c28-35 63-64 104-81c30-12 63-17 92-4c25 11 40 36 41 63c1 16-11 29-24 38c-10 7-23 12-34 7c-5-3-8-8-8-13zM174 -167c18-7 36-12 55-16c18-3 36-5 53-8c20-3 40-6 60-10c7-2 15-2 20 4c5 5 5 12 3 19c-6 19-22 32-41 36c-21 5-43 9-65 12c-16 2-33 4-49 7c-13 3-26 6-38 11c-9 4-19 6-27 0c-5-4-6-10-5-16c2-18 17-31 34-39zM416 -218c-4 23-8 45-13 68c-5 22-10 45-16 67c-5 22-11 43-17 64c-5 19-20 33-39 38c-8 2-16 2-22-4c-5-4-5-11-3-18c5-21 11-42 16-63c5-22 11-44 16-66c4-21 9-43 12-65c3-18 18-32 36-38c8-3 18-5 25 1c5 4 6 10 5 16zM334 -101c12-26 26-51 44-73c18-23 41-44 68-57c23-12 51-16 75-6c5 2 9 6 10 11c2 15-8 27-20 37c-11 8-24 15-37 10c-8-3-17-4-25 0c-10 5-17 13-24 22c-12 16-22 33-30 52c-8 17-24 30-44 32c-6 1-13-1-17-6c-5-6-3-15 0-22zM541 -148c16 0 32-2 48-6c13-4 26-8 38-16c2-2 5-4 5-7c1-8-6-14-14-16c-11-2-22 2-31 9c-18 13-27 33-33 54c-4 14-6 30 1 44c4 10 12 18 23 22c8 3 18 4 27 3c5-1 11-3 15-6c6-3 10-6 15-10c6-5 11-11 17-17c11-13 26-23 42-20c6 1 11 4 12 10c4 11-2 22-10 30c-9 12-20 22-31 32c-12 10-25 19-38 26c-14 7-28 12-43 15c-18 3-37 2-54-5c-17-7-32-19-39-36c-11-23-8-49-1-74c12-43 38-82 74-109c28-20 62-35 95-28c26 5 43 29 39 54c-5 31-26 55-52 72c-22 15-46 25-72 32c-21 5-43 9-65 8c-6 0-13-2-16-7c-4-8-1-18 4-25c9-17 25-29 44-29zM729 -160c16 0 33-2 48-6c14-3 27-7 38-15c3-1 5-4 5-6c1-9-6-15-14-17c-11-2-22 2-32 8c-17 13-26 33-32 53c-4 15-6 31 1 45c4 10 13 18 23 22c9 4 18 5 28 3c5 0 10-2 15-5c5-2 10-6 14-9c6-5 12-11 17-17c11-13 26-23 43-20c5 1 10 5 11 10c4 11-2 22-10 31c-10 11-20 22-31 31c-12 10-25 19-39 26c-13 6-28 12-43 14c-18 3-36 1-53-6c-17-7-32-19-39-36c-11-23-8-50-1-74c12-44 38-83 75-109c28-20 61-34 95-27c25 5 42 29 38 55c-5 31-27 55-52 72c-22 14-47 24-72 30c-22 6-44 9-66 8c-6 0-12-2-15-8c-4-8-1-17 4-25c10-16 26-29 44-28zM956 -252c-4 23-8 45-13 68c-5 22-10 45-16 68c-5 21-11 42-17 63c-5 19-20 33-39 38c-8 2-16 2-22-4c-5-4-5-11-3-18c5-21 11-42 16-63c5-22 11-44 16-66c4-21 9-43 12-64c3-19 18-32 36-39c8-3 18-5 25 1c5 4 6 10 5 16zM874 -132c15-30 33-59 55-84c20-22 42-41 69-53c20-9 44-13 63-2c18 11 22 34 20 55c-3 21-10 42-17 63c-6 17-13 34-17 52c-1 6-3 11 0 16c1 1-4 0-3 0c1 0 1-1 2-2c11-9 25-16 38-10c5 1 8 6 9 11c2 15-8 27-20 37c-15 11-32 21-50 24c-15 3-30-1-38-13c-8-13-6-29-3-43c4-21 11-41 18-61c6-17 12-33 14-50c1-9 2-18-6-23c-3-2-7-1-10 0c-11 5-18 13-26 21c-16 18-28 39-39 60c-8 17-24 30-43 32c-7 0-14-2-17-7c-5-7-3-16 1-23zM1180 -258c-4 23-8 45-13 68c-5 22-10 45-16 67c-5 22-11 43-17 64c-5 19-20 32-39 37c-8 2-16 3-22-3c-5-5-5-12-3-18c5-21 11-42 16-63c5-22 11-44 16-66c4-21 9-43 12-65c3-18 18-32 36-38c8-3 18-5 25 1c5 4 6 10 5 16zM1098 -141c12-26 27-50 45-72c19-23 42-43 69-55c24-10 51-12 75-1c4 2 7 7 8 13c1 15-10 28-23 37c-11 8-24 13-35 8c-9-4-18-6-27-2c-9 3-15 11-21 18c-13 15-22 32-30 50c-9 18-25 31-44 32c-6 1-13-1-17-6c-5-7-3-15 0-22zM1406 -209c-14-10-30-15-46-11c-11 2-20 8-27 16c-12 14-19 31-22 49c-2 18-2 37 9 51c8 11 21 16 35 18c14 1 28-2 40-7c14-6 23-18 30-31c8-15 13-33 10-50c-2-15-11-28-25-33c-4-1-9-2-14 0c-1 0 2-2 2-1c-2 2-2 6-2 9c1 16-12 29-25 38c-11 7-23 12-34 6c-5-2-8-7-8-13c-1-18 6-36 17-51c13-19 31-34 53-43c18-7 38-10 57-4c25 8 41 31 45 56c5 30-4 61-18 87c-20 37-50 67-88 84c-24 10-50 16-77 14c-23-2-44-12-58-30c-17-22-19-51-15-78c6-34 21-66 44-93c24-27 55-47 90-54c28-6 58-1 82 16c4 4 6 10 5 16c-2 18-16 31-33 39c-9 4-19 6-27 0zM1634 -201c-14-11-30-16-47-13c-10 2-20 7-27 15c-12 13-18 30-21 48c-2 18-2 37 9 52c9 11 22 17 35 19c14 1 28-1 41-6c13-5 22-17 29-29c9-16 13-33 10-51c-2-14-11-28-25-33c-5-2-10-3-15-1c-1 1 3-3 2-2c-1 3-1 6-1 9c1 16-12 29-25 38c-11 7-23 12-34 6c-5-2-8-7-8-12c-1-19 6-37 17-52c13-19 32-34 54-43c18-6 38-8 56-2c25 8 41 31 45 57c5 30-4 60-18 87c-20 37-50 67-89 83c-24 10-50 15-76 12c-23-3-45-13-58-31c-17-22-19-51-15-79c6-34 21-67 45-93c24-26 54-46 90-52c28-6 58 1 81 18c5 4 6 10 5 16c-2 18-17 31-34 39c-8 3-19 5-26 0zM1800 -244c-4 23-8 45-13 67c-5 23-10 46-16 68c-5 21-11 42-17 64c-5 18-20 32-39 37c-8 2-16 2-22-4c-5-4-5-11-3-18c5-21 11-41 16-62c5-22 11-44 16-66c4-22 9-43 12-65c3-18 18-32 36-38c8-3 18-5 25 1c5 4 6 10 5 16zM1718 -125c14-28 31-56 53-80c18-21 39-39 64-50c20-8 42-12 60 0c18 14 19 39 16 62c-2 28-10 54-17 81c-7 24-15 49-22 74c-5 18-20 32-39 37c-8 2-16 2-22-4c-5-4-5-11-3-18c6-25 14-50 21-75c7-23 14-46 16-70c1-12 4-25-5-32c-2-1-4-2-6-1c-8 4-14 11-20 18c-15 17-27 37-37 57c-8 17-25 30-44 31c-6 1-13-1-16-6c-5-7-3-16 1-24zM1834 -118c15-29 33-57 55-81c19-21 42-39 69-49c19-8 42-10 60 1c18 12 23 35 21 57c-2 22-9 43-17 65c-6 17-13 33-17 51c-1 6-2 12 1 17c0 0 1 1 1 1c3 0 6-2 8-4c10-7 23-12 34-7c5 3 8 8 8 13c1 16-11 29-24 38c-16 11-33 19-52 21c-14 1-29-3-37-15c-8-13-7-29-4-44c4-21 12-41 19-61c6-17 12-33 14-50c1-10 0-21-8-26c-4-2-9-3-12-1c-9 3-16 10-23 17c-15 17-27 36-37 56c-9 18-25 30-44 31c-6 1-13-1-16-6c-5-7-3-16 1-24z"/></symbol>
+    <!-- a surfboard on its side, nose to the right, and a fin -->
+    <clipPath id="cp-board" clipPathUnits="objectBoundingBox"><path d="M.012 .3C.05 .1 .2 0 .44 0C.7 0 .9 .14 1 .5C.9 .86 .7 1 .44 1C.2 1 .05 .9 .012 .7C-.004 .58-.004 .42 .012 .3Z"/></clipPath>
+    <clipPath id="cp-fin" clipPathUnits="objectBoundingBox"><path d="M0 1C.08 .5 .4 .06 1 0C.72 .32 .7 .68 .86 1Z"/></clipPath>
+  </defs>
+</svg>
+<canvas id="gl" aria-label="Greenroom game view"></canvas>
+<div id="fade"></div>
+
+<div id="hud" hidden data-noi18n>
+  <div id="foam" aria-hidden="true"></div>
+  <div id="sc"><b id="score">0</b><span id="mult" hidden><i id="mx"></i><s><u id="mt"></u></s></span></div>
+  <div id="ds"><b id="dist">0 m</b><span id="bst"></span></div>
+  <div id="rd" aria-hidden="true"><div id="rd-t"></div><i id="rd-f"></i><i id="rd-b"></i></div>
+  <div id="trick" aria-live="polite"></div>
+  <div id="live"></div>
+  <div id="tube"><b></b><span></span></div>
+  <div id="place"><b></b><span></span></div>
+  <div id="toast"></div>
+  <div id="pad"><span id="pd-a"><kbd></kbd><b></b></span><s><u></u><i></i></s><span id="pd-b"><kbd></kbd><b></b></span></div>
+  <div id="hint"></div>
+</div>
+<button id="pauseb" class="ib" aria-label="Pause" hidden><svg viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg></button>
+
+<div id="touch" hidden>
+  <div id="stick" aria-hidden="true"><i></i><svg viewBox="0 0 120 120"><path d="M60 8l9 13H51zM60 112l9-13H51zM8 60l13-9v18zM112 60l-13-9v18z" fill="currentColor"/></svg></div>
+  <button id="t-jump" aria-label="Stand up, load and grab"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M5 39c9 0 9-24 25-24 9 0 12 8 7 12-4 3-9 0-7-4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg><span id="t-lab">Stand up</span></button>
+</div>
+
+<main id="ui"></main>
+<div id="load"><svg aria-hidden="true"><use href="#word"/></svg><p>Waxing the board</p></div>
+<div id="nogl" hidden><h1>Greenroom</h1><p>This browser can't draw 3D. Try another browser, or turn on hardware acceleration in its settings.</p><p><a href="/e63334287a3deaa3/">Back to the Back Room</a></p></div>
+
+<script src="/lib/three/r187/three.min.js"></script>
+<script src="../autores.js"></script>
+<script src="../modelkit.js"></script>
+<script src="../scenery.js"></script>
+<script src="../keybinds.js"></script>
+<script src="js/core.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/look.js"></script>
+<script src="js/ocean.js"></script>
+<script src="js/land.js"></script>
+<script src="js/surfer.js"></script>
+<script src="js/view.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
