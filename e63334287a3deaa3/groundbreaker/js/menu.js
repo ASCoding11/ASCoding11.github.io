@@ -27,7 +27,7 @@
   // whatever page held the sound back, the way on from it brings the sound back too
   function sound() { if (GB.Audio && GB.Audio.hold) GB.Audio.hold(false); }
   N.title = function () {
-    busy = true; sound(); GB.hush(); if (GB.Hud) { (GB.Hud.on = false); GB.Hud.clear(); } GB.In.unlock(); G.paused = false; curtain(1); var go = function () { busy = false; curtain(0); draw(); };
+    busy = true; N.id = null; sound(); GB.hush(); if (GB.Hud) { (GB.Hud.on = false); GB.Hud.clear(); } GB.In.unlock(); G.paused = false; curtain(1); var go = function () { busy = false; curtain(0); draw(); };
     if (GB.Levels.title) GB.Main.start(GB.Levels.title(), {}, bar).then(function () { G.cine = true; go(); if (GB.R.lost) N.lost(); }).catch(oops); else { GB.Main.clear(); go(); }
     function draw() {
       var b = h('div', 'ttl', mark()), l = h('div', 'list'), s = GB.save, any = s.done[1] || s.ch > 1 || s.cp; N.back = null; if (any) l.appendChild(btn('Continue', function () { N.play(Math.min(5, s.ch), s.cpc === s.ch ? s.cp : 0); }, 'go', N.CH[Math.min(5, s.ch)][0])); l.appendChild(btn(any ? 'Start again' : 'Begin', function () { N.play(1); }, any ? '' : 'go')); l.appendChild(btn('Chapters', N.chapters)); l.appendChild(btn('Settings', function () { N.settings(N.title2); })); l.appendChild(btn('Controls', function () { N.controls(N.title2); }));
@@ -51,11 +51,13 @@
   function halt(at, head, line) { GB.Main.pause(true); GB.In.unlock(); if (GB.Audio && GB.Audio.hold) GB.Audio.hold(true); var b = h('div', 'pane'); b.appendChild(h('h2', '', txt(head))); b.appendChild(h('p', '', txt(line))); N.back = null; show(at, b); return b; }
   // the phone took the graphics back (js/boot.js). Mostly it gives them back within a second or two; else a fresh page does, at the last save point
   var lostT = 0, from = null;
+  // a fresh page is about to be opened: come back to this save point (js/boot.js reads it once)
+  N.keep = function () { if (GB.G.running && GB.Levels[N.id] && N.id !== 'title') try { sessionStorage.setItem('groundbreaker:back', JSON.stringify({ id: N.id, cp: N.cp || 0 })); } catch (e) {} };
   N.lost = function () {
     clearTimeout(lostT); if (busy) return; if (N.at !== 'lost') { from = N.at; if (!from || from === 'pause') gone('Your device took back its graphics memory. One moment.'); }
     lostT = setTimeout(function wait() {
       if (!GB.R.lost) return; if (document.hidden) { lostT = setTimeout(wait, 2000); return; } gone('Your device took back its graphics memory. Your last save point is kept.')
-        .appendChild(btn('Carry on', function () { if (from !== 'title' && from !== 'chapters' && from !== 'end') try { sessionStorage.setItem('groundbreaker:back', JSON.stringify({ id: N.id, cp: N.cp || 0 })); } catch (e) {} location.reload(); }, 'go'));
+        .appendChild(btn('Carry on', function () { if (from !== 'title' && from !== 'chapters' && from !== 'end') N.keep(); location.reload(); }, 'go'));
     }, 4000);
   };
   function gone(line) { return halt('lost', 'The picture is gone', line); }
