@@ -80,6 +80,15 @@ notice), and round a corner if there is one. A man on a machine gun, on a perch 
 4.2 m a grenade killed 56% before and kills about 30% now, with half the rest hurt and all of them out in the open; of men who do not
 know about you, about 46%. Keep it so: a grenade everybody runs from is no use.
 
+**How they come for you when you hide (25 December 2026; test: `tests/flank.js`).** `js/flank.js`, campaign only, as `nerve.js` above; its
+numbers are `MO.flank.N`. Every man used to run to where he had last seen you, so of five men 4.5 came round the same corner within
+2.5 s of the first. Now those within 28 m of the place who have not seen you for 0.9 s share it out: one comes in (`in`), one goes a longer way
+to come at it from another side when there is such a way (`round`, two of them in a fight with five or more), and the others kneel with their
+weapons on it (`watch`) and come in one by one, every 3 to 5 s. About 1.7 of five now show themselves in those first 2.5 s, and all have
+come after some 20 s, so missions take no longer. A man who was watching needs 0.45 to 0.8 s to fire when you step out, and that shot is as
+poor as any first one. An officer stays back while there is somebody to send. Men the mission itself has sent (`onto`, `climb`, `runTo`) are
+left alone.
+
 **Walking round corners and each other (December 2026).** `PHYS.gridClear` (`js/phys.js`, shared with Warzone's
 bots) checks a straight line for the man's middle and both shoulders (0.32 m) and never cuts the corner of a cell,
 so a route can't shave a wall he would catch on. In the campaign two men in each other's way step round one another,
