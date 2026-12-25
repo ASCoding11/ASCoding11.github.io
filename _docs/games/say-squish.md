@@ -67,7 +67,8 @@ there were other rounds.
   ones when time is short. The numbers are in `POND`. Like the scarf, being good at it counts most with 2 to 4 players.
 - **Biggest Fan** (`fans`): everybody is secretly a fan of one other person and wants to be right beside them (1.05) when it flashes. Only
   your own phone shows who yours is. Go too early and you're spotted: 1.8 s within 1.3 of them in all and there's no photo for you this time
-  (it runs down again, slower, while you keep away). People see a heart over anybody whose fan is close, but not whose fan it is. The photo
+  (it runs down again, slower, while you keep away). Whoever spotted you glares at you for a second
+  (`glare` in `game.js`, only drawn, never sent). People see a heart over anybody whose fan is close, but not whose fan it is. The photo
   pays 100 for getting yours and 50 if your own fan didn't get you, and both together is the star. Who likes whom is drawn again for every
   photo, always in one big ring, so everybody has exactly one fan; two players take turns at being the one who is chased. The numbers are
   in `FANS`, and `spot` is the rule for being spotted. Rushing straight in loses; playing it very well pays only about a tenth more.
