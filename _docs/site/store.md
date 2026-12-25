@@ -16,17 +16,20 @@ credited to the server wallet; see "Server wallet" under `cosmetics.js` above); 
 before. Items are Stripe prices: an item exists when an active price has its sku as the lookup key (lowercase
 letters, digits and `_`, starting with a letter, e.g. `boostball_flame`), and its price comes from Stripe. Purchases
 are written only by the webhook, with a Firebase service account, to Firestore `entitlements/{uid}`
-(`items: { sku: time bought }`) and `orders/{Checkout session id}`; the site's pages never read or write those
-collections directly. Secrets live only in Cloudflare (the site's Settings → Variables and secrets):
+(`items: { sku: time bought }`, and `paid: { sku: { session id: time } }`, the payments for it that still stand) and
+`orders/{Checkout session id}`; the site's pages never read or write those collections directly. Secrets live only in Cloudflare (the site's Settings → Variables and secrets):
 `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `FIREBASE_SERVICE_ACCOUNT` (the whole JSON key). The Stripe webhook
 endpoint is `https://ascoding11.com/api/stripe-webhook` with `checkout.session.completed`,
 `checkout.session.async_payment_succeeded`, `charge.refunded`, `charge.dispute.created` and `charge.dispute.closed`.
 The item is granted to the uid our checkout put in `metadata.uid` (never `client_reference_id`, which a Payment Link
 takes from its address); a Payment Link payment, a session without our metadata, or an event in the other Stripe
 mode grants nothing and is recorded in `orders` as `unclaimed`. Refunds take emerald packs back (see "Server wallet"
-above) but don't take item-shop items back. `GET /api/owned?uids=…` (no sign-in) is the public list of what players
+above). A full refund or a chargeback takes an item back too, unless another payment for it still stands: someone who
+paid twice (the second order says `duplicate`) keeps the item whichever of the two is refunded, and loses it only when
+both are. Refund the one that says `duplicate`; if the other one is refunded instead, the order that is left changes to
+`credited`, so nobody refunds that one as well. `GET /api/owned?uids=…` (no sign-in) is the public list of what players
 own, for games (see `owned.js` under `cosmetics.js` above); `GET /api/owned` with a sign-in is unchanged.
 
 **Passes** (`functions/_passes.js`): things bought once, straight with money, each with its own switch apart from
 the shop's and its price in that file instead of in Stripe; so far only Deepword Unlimited (see
-`../games/deepword.md`). They are entitlements like any item, and a full refund or a chargeback takes them back.
+`../games/deepword.md`). They are entitlements like any item, taken back by a full refund or a chargeback in the same way.
