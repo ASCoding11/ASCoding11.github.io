@@ -1,0 +1,134 @@
+// What every action game's controls have to do. A game's own file (_tests/controls/<folder>.mjs) only says where to look:
+//   ready, flags            as in _tests/games/
+//   begin(t)                from the menu into play, with nothing around that can hurt the player; must work at every size
+//   playing()               true while the game listens to the player
+//   pos()                   where the player is, [x, y] on the ground (or anything that changes when they move)
+//   moving()                how fast they are going right now (0 when they stand)
+//   view()                  which way they look (a number), when the game has a free camera
+//   keys: { go: 'KeyW' }    the key that moves you
+//   acts: { name: { key | mouse | touch | pad, seen(), reset(), frames, rest } }   an action, every way to do it, and a number or word that changes when
+//                           it happens. frames: how many it may take from the press (1: the very next one; `frames` beside `acts` is for all of them)
+//   touch: { stick, look, buttons: [] }                            selectors; stick and buttons as the player sees them
+//   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
+//   pause: { shown() }                                             true while the pause menu is up
+// (functions that take `t` run in the test, the others in the page)
+import { Stop } from './play.mjs';
+const FRAME = 1000 / 60;
+const insets = { phone: { top: 47, bottom: 34, left: 0, right: 0 }, sideways: { top: 0, bottom: 21, left: 47, right: 47 } };
+const pad = (t, o) => t.eval(o => __pad.set(o), o || {});
+const speed = (t, s) => t.eval(s.moving);
+// how many frames until `seen` changes, after `doIt`
+async function frames(t, seen, doIt, max = 40) {
+  const a = JSON.stringify(await t.eval(seen)); await doIt();
+  for (let i = 1; i <= max; i++) { await t.run(FRAME); if (JSON.stringify(await t.eval(seen)) !== a) return i; }
+  return Infinity;
+}
+async function quick(t, name, how, a, down, up) {
+  await t.run(a.rest || 900); const n = await frames(t, a.seen, down); await t.run(FRAME * 2); await up(); t.notes.push(`${name} ${n === Infinity ? 'never' : n}`);
+  const most = a.frames || t.S.frames || 1; t.check(n <= most, n === Infinity ? `${name} does nothing (${how})` : `${name} takes ${n} frames from the press (${how}), ${most} at most`);
+}
+const still = async (t, s, words) => { await t.run(1100); const a = await t.eval(s.pos); await t.run(300); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); t.check(d < 0.06 * (s.scale || 1), `${words}: still moving (${d.toFixed(2)} in 0.3 s)`); };
+const moves = async (t, s, words, ms = 500) => { const a = await t.eval(s.pos); await t.run(ms); const b = await t.eval(s.pos), d = Math.hypot(...a.map((v, i) => v - b[i])); return t.check(d > 0.25 * (s.scale || 1), `${words}: did not move (${d.toFixed(2)})`); };
+
+// through the menus with the D-pad, as a player does it, until the button is lit; then A
+export async function padTo(t, sel) {
+  for (let n = 0; n < 40; n++) {
+    const d = await t.eval(q => {
+      const e = [...document.querySelectorAll(q)].find(e => e.getBoundingClientRect().width > 4), a = document.querySelector('.pad-at'); if (!e) return 'gone'; if (!a) return 'down'; if (e === a || e.contains(a)) return '';
+      const p = a.getBoundingClientRect(), r = e.getBoundingClientRect(), dx = r.left + r.width / 2 - p.left - p.width / 2, dy = r.top + r.height / 2 - p.top - p.height / 2, over = r.left < p.right && r.right > p.left, beside = r.top < p.bottom && r.bottom > p.top;
+      return beside && !over ? (dx > 0 ? 'right' : 'left') : over || Math.abs(dy) > 60 ? (dy > 0 ? 'down' : 'up') : dx > 0 ? 'right' : 'left';
+    }, sel);
+    if (d === 'gone') { await t.run(100); continue; }
+    if (!d) { await pad(t, { a: 1 }); await t.run(60); await pad(t); await t.run(60); return true; }
+    const was = await t.eval(() => { const e = document.querySelector('.pad-at'); return e && e.outerHTML.slice(0, 200); }); await pad(t, { [d]: 1 }); await t.run(60); await pad(t); await t.run(60);
+    if (n > 4 && was === await t.eval(() => { const e = document.querySelector('.pad-at'); return e && e.outerHTML.slice(0, 200); })) { const o = { up: 'left', down: 'right', left: 'up', right: 'down' }[d]; await pad(t, { [o]: 1 }); await t.run(60); await pad(t); await t.run(60); }
+  }
+  t.bad(`the D-pad never gets to ${sel}`); throw new Stop(sel);
+}
+export const CHECKS = [
+  { kind: 'keys', name: 'keys', sizes: ['computer'], needs: s => s.keys, run: async (t, s) => {
+    await s.begin(t); const k = s.keys.go, K = t.page.keyboard;
+    await K.down(k); await moves(t, s, 'holding the key'); await K.up(k); await still(t, s, 'after letting go');
+    // another tab while the key is down: the page never hears it come up
+    await K.down(k); await t.run(400); await t.eval(() => __clk.away(true)); await t.run(300); await t.eval(() => __clk.away(false)); await K.up(k).catch(() => {});
+    if (await t.eval(s.pause.shown)) await s.resume(t); await t.needs(s.playing, 3000, 'it did not come back from the other tab'); await still(t, s, 'a key held while leaving for another tab');
+    // Cmd + the key on a Mac: the letter's own keyup never comes
+    await t.eval(k => { const say = (type, code, key, metaKey) => (document.activeElement || document.body).dispatchEvent(new KeyboardEvent(type, { code, key, metaKey, bubbles: true, cancelable: true })); say('keydown', 'MetaLeft', 'Meta', true); say('keydown', k, k.slice(-1).toLowerCase(), true); say('keyup', 'MetaLeft', 'Meta', false); }, k);
+    if (await t.eval(s.pause.shown)) await s.resume(t); await still(t, s, 'a key pressed together with Cmd');
+    // a French keyboard: the key where W is says "z"
+    const cdp = await t.ctx.newCDPSession(t.page), ev = type => cdp.send('Input.dispatchKeyEvent', { type, code: k, key: 'é', windowsVirtualKeyCode: 90 });
+    await ev('keyDown'); await moves(t, s, 'the same key on another keyboard layout'); await ev('keyUp'); await still(t, s, 'after letting go of it');
+  } },
+  { kind: 'keys', name: 'press to action', sizes: ['computer'], run: async (t, s) => {
+    await s.begin(t);
+    if (s.keys) await quick(t, 'moving', 'key', { seen: s.moving, frames: s.keys.frames }, () => t.page.keyboard.down(s.keys.go), () => t.page.keyboard.up(s.keys.go));
+    for (const [n, a] of Object.entries(s.acts || {})) {
+      if (a.reset) await t.eval(a.reset);
+      if (a.key) await quick(t, n, 'key', a, () => t.page.keyboard.down(a.key), () => t.page.keyboard.up(a.key));
+      if (a.mouse) await quick(t, n, 'mouse', a, () => t.page.mouse.down({ button: a.mouse }), () => t.page.mouse.up({ button: a.mouse }));
+    }
+  } },
+  { kind: 'pad', name: 'controller: plug in and play', sizes: ['computer'], needs: s => s.pad, run: async (t, s) => {
+    const p = s.pad;
+    // the menu: the first press shows where you are, the next one presses it
+    await t.eval(() => __pad.plug('xbox')); await t.run(100); await pad(t, { a: 1 }); await t.run(60); await pad(t); await t.run(60);
+    const at = () => { const e = document.querySelector('.pad-at'); return e ? (e.id ? '#' + e.id : e.textContent.trim().slice(0, 24)) : ''; };
+    t.need(await t.eval(at), 'the controller did not light anything up in the menu'); t.check(!(await t.eval(s.playing)), 'picking up the controller already pressed a button');
+    if (p.first) t.same(await t.eval(at), p.first, 'where the menu starts'); await t.picture('pad-menu');
+    const seen = new Set([await t.eval(at)]); for (const d of ['down', 'down', 'right', 'up', 'left']) { await pad(t, { [d]: 1 }); await t.run(60); await pad(t); await t.run(60); seen.add(await t.eval(at)); }
+    t.check(seen.size > 1, 'the D-pad does not move through the menu');
+    await t.load(true); await t.eval(() => __pad.plug('xbox')); await pad(t, { b: 1 }); await t.run(60); await pad(t); await t.run(60);
+    await s.begin(t, 'pad'); t.need(await t.until(s.playing, 8000), 'A on the controller does not start the game'); await t.run(p.settle || 600);
+    // playing: drift, moving, looking
+    await pad(t, { lx: 0.12, ly: -0.1, rx: 0.1, ry: 0.12 }); const v0 = s.view && await t.eval(s.view); await still(t, s, 'a worn stick that rests a little off the middle');
+    if (s.view) t.check(Math.abs(await t.eval(s.view) - v0) < 0.002, 'a worn stick turns the view');
+    await pad(t, p.go || { ly: -1 }); await moves(t, s, 'the left stick'); await pad(t); await still(t, s, 'after letting go of the stick');
+    if (s.view && p.look !== false) { const a = await t.eval(s.view); await pad(t, { rx: 0.8 }); await t.run(300); await pad(t); const b = await t.eval(s.view); t.check(Math.abs(b - a) > 0.15, 'the right stick does not turn the view'); }
+    if (p.go !== false && s.moving) await quick(t, 'moving', 'stick', { seen: s.moving, frames: s.keys && s.keys.frames }, () => pad(t, p.go || { ly: -1 }), () => pad(t));
+    for (const [n, a] of Object.entries(s.acts || {})) if (a.pad) { if (a.reset) await t.eval(a.reset); await quick(t, n, 'controller', a, () => pad(t, { [a.pad]: 1 }), () => pad(t)); }
+    await t.picture('pad-play');
+    // pause, and back
+    t.check(await t.eval(s.playing), 'it stopped playing by itself'); await pad(t, { menu: 1 }); await t.run(60); await pad(t); t.need(await t.until(s.pause.shown, 1500), 'the Menu button does not pause'); await t.run(200); await t.picture('pad-pause');
+    await pad(t, { menu: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'the Menu button does not go on again');
+    await pad(t, { menu: 1 }); await t.run(60); await pad(t); await t.until(s.pause.shown, 1500); await t.run(150); await pad(t, { a: 1 }); await t.run(60); await pad(t); t.check(await t.until(s.playing, 1500), 'A on the first button of the pause menu does not go on');
+  } },
+  { kind: 'pad', name: 'controller: unplugged', sizes: ['computer'], needs: s => s.pad, run: async (t, s) => {
+    await t.eval(() => __pad.plug('ps')); await pad(t, { b: 1 }); await t.run(60); await pad(t); await t.run(60); await s.begin(t, 'pad'); await t.until(s.playing, 8000); await t.run(s.pad.settle || 600);
+    const l = await t.eval(() => [...document.querySelectorAll('[data-pad-list]')].map(e => e.textContent).join(' ')); t.check(/R2|✕/.test(l) && !/\bRT\b/.test(l), 'the list of buttons does not use the names on a PlayStation controller: ' + l.slice(0, 80));
+    await pad(t, s.pad.go || { ly: -1 }); await t.run(300); await t.eval(() => __pad.unplug()); t.check(await t.until(s.pause.shown, 600), 'pulling the controller out does not pause'); await t.run(300);
+    if (await t.eval(s.pause.shown)) await s.resume(t); await still(t, s, 'the stick was held when the controller was pulled out');
+  } },
+  { kind: 'touch', name: 'thumbs', sizes: ['phone', 'sideways'], needs: s => s.touch, run: async (t, s) => {
+    const T = s.touch; t.cdp ||= await t.ctx.newCDPSession(t.page); await t.cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: insets[t.size] }); await s.begin(t); await t.run(400);
+    // where things are: clear of the notch and the home bar, big enough, not on top of each other, within a thumb's reach
+    const box = await t.eval(l => l.map(q => { const e = document.querySelector(q); if (!e) return [q]; const b = e.getBoundingClientRect(); return [q, b.left, b.top, b.right, b.bottom, !e.checkVisibility || e.checkVisibility({ opacityProperty: true, visibilityProperty: true }), parseFloat(getComputedStyle(e).borderTopLeftRadius) >= (/%/.test(getComputedStyle(e).borderTopLeftRadius) ? 45 : b.width * 0.45) && Math.abs(b.width - b.height) < 4]; }), [T.stick, ...T.buttons].filter(Boolean));
+    const W = await t.eval(() => [innerWidth, innerHeight]), I = insets[t.size], on = box.filter(b => b[5] && b[3] - b[1] > 4); t.check(on.length > 1, 'no touch controls on the screen');
+    for (const [q, l, u, r, d] of on) {
+      const over = Math.max(I.left - l, I.top - u, r - (W[0] - I.right), d - (W[1] - I.bottom)); t.check(over <= 1, `${q} is ${Math.round(over)} px under the notch or the home bar`);
+      t.check(Math.min(r - l, d - u) >= 39.5, `${q} is only ${Math.round(Math.min(r - l, d - u))} px wide`);
+    }
+    for (let i = 0; i < on.length; i++) for (let k = i + 1; k < on.length; k++) { const a = on[i], b = on[k], x = Math.min(a[3], b[3]) - Math.max(a[1], b[1]), y = Math.min(a[4], b[4]) - Math.max(a[2], b[2]); const far = a[6] && b[6] && Math.hypot((a[1] + a[3] - b[1] - b[3]) / 2, (a[2] + a[4] - b[2] - b[4]) / 2) > (a[3] - a[1] + b[3] - b[1]) / 2 - 3; t.check(far || !(x > 3 && y > 3), `${a[0]} and ${b[0]} are on top of each other (${Math.round(x)} × ${Math.round(y)} px)`); }
+    if (!T.stick) return;
+    const [sx, sy] = await t.mid(T.stick), R = (on.find(b => b[0] === T.stick)[3] - on.find(b => b[0] === T.stick)[1]) / 2, go = T.go || [0, -1];
+    // a thumb that lands beside the stick, and one that slides far off it
+    await t.finger('touchStart', [[sx + go[0] * (R + 14), sy + go[1] * (R + 14)]]); await t.run(34); await moves(t, s, 'a thumb that lands 14 px outside the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it');
+    await t.finger('touchStart', [[sx, sy]]); for (const k of [0.5, 1, 2, 2.6]) { await t.finger('touchMove', [[Math.max(4, sx + go[0] * R * k), Math.max(4, sy + go[1] * R * k)]]); await t.run(34); } await t.run(500); await moves(t, s, 'the thumb slid far off the stick'); await t.finger('touchEnd'); await still(t, s, 'after lifting it');
+    // three fingers: move, turn, press. Lifting one leaves the others
+    if (T.look) {
+      const [lx, ly] = T.lookAt ? await t.eval(T.lookAt) : [W[0] * 0.62, W[1] * 0.3], st = [sx + go[0] * R * 0.9, sy + go[1] * R * 0.9], v = await t.eval(s.view);
+      await t.finger('touchStart', [st]); await t.run(50); await t.finger('touchStart', [st, [lx, ly]]); for (let i = 1; i <= 6; i++) { await t.finger('touchMove', [st, [lx + i * 9, ly]]); await t.run(34); }
+      t.check(Math.abs(await t.eval(s.view) - v) > 0.05, 'turning the view does not work while the other thumb moves'); await moves(t, s, 'moving while the other thumb turns');
+      await t.finger('touchEnd', [st]); await moves(t, s, 'moving after the other thumb is lifted'); await t.finger('touchEnd'); await still(t, s, 'after lifting both');
+      const a = Object.entries(s.acts || {}).find(([, a]) => a.touch); if (a) { if (a[1].reset) await t.eval(a[1].reset); const b = await t.mid(a[1].touch); await t.finger('touchStart', [st]); await t.run(200); const w = JSON.stringify(await t.eval(a[1].seen)); await t.finger('touchStart', [st, b]); await t.run(120); t.check(JSON.stringify(await t.eval(a[1].seen)) !== w, `${a[0]} does nothing while the other thumb moves`); await moves(t, s, `moving while pressing ${a[0]}`); await t.finger('touchEnd'); }
+    }
+    // the page itself stays where it is
+    await t.run(300); const p0 = [sx, Math.min(W[1] - 40, sy)]; for (let i = 0; i < 2; i++) { await t.finger('touchStart', [p0]); await t.run(30); await t.finger('touchEnd'); await t.run(60); }
+    const [mx, my] = [W[0] / 2, W[1] / 2]; await t.finger('touchStart', [[mx - 30, my], [mx + 30, my]]); for (let i = 1; i < 6; i++) { await t.finger('touchMove', [[mx - 30 - i * 12, my], [mx + 30 + i * 12, my]]); await t.run(30); } await t.finger('touchEnd'); await t.run(100);
+    const z = await t.eval(() => [visualViewport.scale, scrollX, scrollY, Math.round(visualViewport.offsetTop)]); t.same(z, [1, 0, 0, 0], 'the page zoomed or scrolled (scale, across, down)');
+  } },
+  { kind: 'touch', name: 'tap to action', sizes: ['phone'], needs: s => s.touch, run: async (t, s) => {
+    await s.begin(t); const T = s.touch;
+    if (T.stick) { const [x, y] = await t.mid(T.stick), go = T.go || [0, -1]; await quick(t, 'moving', 'stick', { seen: s.moving, frames: s.keys && s.keys.frames }, () => t.finger('touchStart', [[x + go[0] * 40, y + go[1] * 40]]), () => t.finger('touchEnd')); }
+    for (const [n, a] of Object.entries(s.acts || {})) if (a.touch) { if (a.reset) await t.eval(a.reset); const p = await t.mid(a.touch); await quick(t, n, 'touch', a, () => t.finger('touchStart', [p]), () => t.finger('touchEnd')); }
+  } }
+];
