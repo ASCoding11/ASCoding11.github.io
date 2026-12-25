@@ -338,6 +338,13 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
 * **Speed goes on after a landing** (`touchdown`, `grind`, `hold`; pose `skid`): down softly at more than 12.5 m/s it is a slide with one boot out in front, slower and with a direction held the run simply goes on,
   and with nothing held `hold` stops it short of any edge (a real step down: a slope of up to 35 degrees is not one). 20 m/s is the most anybody keeps, 9 after a hard landing.
 * **In level flight the eyes are on the horizon**: `cruise` and `boost` bend neck and head back about 60 degrees. With 40 the helmet looked down at the water.
+* **A long straight flight is never still** (`breeze` in bird.js, only in mode `fly`): smooth noise rocks, pitches and lifts the drawn body all the time, and every two to four seconds a gust kicks it through
+  the same springs a blow uses. Half as much while aiming, a third with Screen shake off, none while pushing. The head takes 70% of it back out, so the eyes stay level, and turns into a turn before the body
+  does (`hy`). Only the drawing: where the suit is, where it aims and where it is hit do not know about it.
+* **The Kettle in the air** (`up`, `hit`, `P.ride` in kettle.js, poses in poses.js): its own jump goes `hopA` (driven up), `hopB` (tucked), `hopC` (legs down for the ground) by its speed and by how near the ground is, then
+  `thud`. `hopC` is lower in the hips (`p`) so that the soles are at the ground when the body is: with bent legs they were 20 cm above it. A drop off a kerb only takes the pose as it gathers speed. On the hook it is towed (`tow`),
+  thrown by a blow it is `fall`, and where a chapter carries it the chapter says how: `P.ride` = `up` (the shaft, `rocket`), `hang`, `fall` (`plunge`). Without that it stood to attention at 180 m.
+* **The dark patch under somebody lies on the ground, not under the boots** (`ht` in kettle.js and foot.js, `P.height` in bird.js): it stays down, widens and loses the shape of the body as they go up, and is gone at 14 m.
 * **A punch or a dive at something that moves goes along with it** (`recoil`, `under`, `board` in bird.js). A gunboat makes eleven metres a second. Whoever caught her up from astern
   hung a third of a second behind the gun before the fist landed (the lunge waited for a gap that never closed), and whoever stopped dead after the blow was run over by her cabin. Now the
   gap allows for her speed, the hero comes off the blow backwards and up with her speed in it, a dive over water follows the boat it was meant for and ends on her deck and not in the sea
