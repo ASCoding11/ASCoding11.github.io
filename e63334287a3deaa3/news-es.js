@@ -7,6 +7,15 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak: a much faster start": "Fastbreak: arranca mucho más rápido",
+    "Fastbreak": "Fastbreak",
+    "The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.": "En el ordenador, el menú aparece en bastante menos de un segundo, en lugar de más de uno, y la cancha se construye detrás.",
+    "Once the arena is up, Tip off starts at once if you keep the two teams from the menu, and so does Play again.": "Con la cancha lista, el partido empieza al instante si mantienes los dos equipos del menú, y también al volver a jugar.",
+    "The bench gets ready at the start, so a substitution no longer makes the picture hitch.": "El banquillo se prepara al principio, así que un cambio ya no da tirones en la imagen.",
+    "Each picture takes less work to draw, the game needs less memory, and a paused game rests.": "Cada imagen cuesta menos de dibujar, el juego necesita menos memoria y, en pausa, descansa.",
+    "Asteroid Run: your best run today now reads in Spanish": "Asteroid Run: tu mejor carrera de hoy ya sale en español",
+    "Asteroid Run": "Asteroid Run",
+    "In Spanish, the Daily run button now shows how far you got today in Spanish too.": "En español, el botón Carrera del día ahora también muestra en español hasta dónde llegaste hoy.",
     "Sloped: quicker to start and quiet on pause": "Sloped: arranca antes y se calla en pausa",
     "Sloped": "Sloped",
     "The menu shows up much sooner and answers while the city is still being built.": "El menú aparece mucho antes y responde mientras la ciudad todavía se construye.",

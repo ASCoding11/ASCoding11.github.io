@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.45', title: 'Fastbreak: a much faster start', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.',
+      'Once the arena is up, Tip off starts at once if you keep the two teams from the menu, and so does Play again.',
+      'The bench gets ready at the start, so a substitution no longer makes the picture hitch.',
+      'Each picture takes less work to draw, the game needs less memory, and a paused game rests.']},
+    {date: '2026-12-25', version: '2.233.44', title: 'Asteroid Run: your best run today now reads in Spanish', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'In Spanish, the Daily run button now shows how far you got today in Spanish too.']},
     {date: '2026-12-25', version: '2.233.43', title: 'Sloped: quicker to start and quiet on pause', kind: 'fix',
      tags: ['Sloped'], items: [
       'The menu shows up much sooner and answers while the city is still being built.',
