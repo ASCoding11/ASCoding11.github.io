@@ -39,6 +39,13 @@ Plain scripts and one canvas: no three.js, no downloads, about 80 KB as sent, so
 - `show.js` (`SQShow`): a whole show: cards, rounds, scores, prizes, jobs, and packing a show or a photo into text.
 - `words.js` (`SQWords`): captions, tags, what the photographer says. A caption is picked by what is in the photo.
 - `draw.js` (`SQDraw`): everything drawn. A photo is only numbers, and each phone develops it itself with `photo()`.
+- `move.js` (`SQMove`): the loose parts: hands, feet and hats. Looks only, never read by the rules. Hands are weights on
+  springs, feet stand still until the body has moved on and then step (on ice they slide), a hat hangs in the air when the
+  head drops away. `tick()` is for a live picture. `still()` works the same out for a photo from the photo's numbers
+  alone (which pose, who gets rabbit ears), so every phone develops the same one: use nothing in it that isn't in `packPic`.
+  Beans were animated here and not with `motionkit/`: that moves people with elbows and knees.
+- While you play, bodies stretch and squash up to 12% (`V.give` in `game.js`), but not in the last tenth of a second
+  before a photo, nor in the photo: there the outline is exactly the one the rules use.
 - `sound.js` (`SQSound`): Web Audio, made in code. `album.js` (`SQAlbum`): the last page and the picture you can save.
 - `qr.js` (`SQQr`): makes the room's QR code (own encoder, checked against a real decoder at 2 to 178 characters).
 - `net.js` (`SQNet`): friends. `game.js`: the page. `window.__sq` is there for the tests.
@@ -75,8 +82,8 @@ code). Nothing is saved online.
 
 ## Tests
 
-- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words`: no browser. Run it after any change to the
-  rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind.
+- `node e63334287a3deaa3/say-squish/tests/rules.js shows|text|fair|words|moves`: no browser. Run it after any change to the
+  rules, the bots or the jobs. `fair` checks that standing still and hopping about both lose, in every kind. `moves` checks that feet don't slide and that a photo is the same on every phone.
 - With the repo served on port 8962 and `NODE_PATH=$(npm root -g)`: `tests/page.js gate|solo|jobs|sizes` (the gate,
   real touches, saving, every screen at nine sizes) and `tests/online.js play|late|away|again|full|direct|down` (real
   browsers in a real room, up to eight). Each part takes under a minute; run two at a time.

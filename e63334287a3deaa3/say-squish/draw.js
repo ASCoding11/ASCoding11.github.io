@@ -49,8 +49,8 @@
     c.strokeStyle = L.d; c.globalAlpha = 0.55; c.beginPath(); c.moveTo(-w, top); c.lineTo(w, top); c.stroke(); c.globalAlpha = 1;
     if (L.p === 'bowtie' || L.p === 'vest') { c.fillStyle = L.p === 'vest' ? '#e2557c' : L.q; c.strokeStyle = L.d; c.beginPath(); c.moveTo(0, top + u * 0.03); c.lineTo(-u * 0.13, top - u * 0.045); c.lineTo(-u * 0.13, top + u * 0.105); c.closePath(); c.moveTo(0, top + u * 0.03); c.lineTo(u * 0.13, top - u * 0.045); c.lineTo(u * 0.13, top + u * 0.105); c.closePath(); c.fill(); c.stroke(); }
   }
-  function hat(c, L, w, h, u, t) {
-    c.save(); c.translate(0, -h); c.lineWidth = Math.max(1.4, u * 0.035); c.strokeStyle = L.d; c.lineJoin = c.lineCap = 'round'; var i, k = Math.sin(t * 5) * 0.06;
+  function hat(c, L, w, h, u, t, m) {
+    c.save(); if (G.SQMove.HATS[L.h]) { c.translate(0, -h - m.lift * u); c.rotate(m.lean * 0.45 + m.lift * 0.35); } else { c.translate(0, -h + u * 0.06); c.rotate(m.lean); c.scale(1, m.tall); c.translate(0, -u * 0.06); } c.lineWidth = Math.max(1.4, u * 0.035); c.strokeStyle = L.d; c.lineJoin = c.lineCap = 'round'; var i, k = Math.sin(t * 5) * 0.06;
     if (L.h === 'tuft') { c.fillStyle = L.d; for (i = -1; i <= 1; i++) { c.save(); c.rotate(i * 0.42 + k); ell(c, i * u * 0.05, -u * 0.09, u * 0.055, u * 0.15); c.fill(); c.restore(); } }
     else if (L.h === 'bow') { c.fillStyle = '#e2557c'; c.rotate(0.16); c.translate(u * 0.12, 0); c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-u * 0.24, -u * 0.22, -u * 0.22, u * 0.06); c.closePath(); c.moveTo(0, 0); c.quadraticCurveTo(u * 0.24, -u * 0.22, u * 0.22, u * 0.06); c.closePath(); c.fill(); c.stroke(); ell(c, 0, 0, u * 0.055, u * 0.055); c.fill(); c.stroke(); }
     else if (L.h === 'sprout') { c.strokeStyle = L.d; c.beginPath(); c.moveTo(0, u * 0.02); c.lineTo(0, -u * 0.13); c.stroke(); c.fillStyle = L.l; c.save(); c.translate(0, -u * 0.13); for (i = -1; i < 2; i += 2) { c.save(); c.rotate(i * (0.95 + k)); ell(c, 0, -u * 0.11, u * 0.06, u * 0.12); c.fill(); c.stroke(); c.restore(); } c.restore(); }
@@ -82,19 +82,20 @@
     c.restore();
   }
   function person(c, L, p, o, x, y, U, t) {
-    var u = o.s * U, w = o.w * U, h = o.h * U, i, step = p.step || 0, run = clamp(Math.hypot(p.vx || 0, p.vz || 0) / 3, 0, 1), line = Math.max(1.6, u * 0.045), sm = p.smile || 0, j = p.jig || 0;
+    var u = o.s * U, w = o.w * U, h = o.h * U, i, line = Math.max(1.6, u * 0.045), j = p.jig || 0;
     c.save(); c.translate(x, y); c.rotate(-o.a); c.lineJoin = c.lineCap = 'round'; c.strokeStyle = L.d; c.lineWidth = line;
     // jelly: jig is a little spring the page keeps for each person; it bulges the bottom and never changes the outline the rules use by more than a hair
-    var kick = p.down > 0 ? Math.sin(t * 22) : 0; c.fillStyle = L.d;
-    for (i = -1; i < 2; i += 2) { var fx = i * w * 0.42, fy = h * 0.98, sw = p.air ? 0.1 : Math.sin(step + (i > 0 ? Math.PI : 0)) * run; if (p.down > 0) { fy += u * 0.1; fx += i * kick * u * 0.05; } ell(c, fx + sw * u * 0.05, fy - Math.max(0, sw) * u * 0.09 + (p.air ? u * 0.07 : 0), u * 0.14, u * 0.085, p.air ? i * 0.4 : 0); c.fill(); }
+    var m = p.m || G.SQMove.still(p, [p], 0), f; c.fillStyle = L.d;
+    for (i = 0; i < 2; i++) { f = m.feet[i]; c.lineWidth = u * 0.12; c.beginPath(); c.moveTo((i ? 1 : -1) * w * 0.42, h * 0.72); c.lineTo(f.x * u, f.y * u - u * 0.03); c.stroke(); ell(c, f.x * u, f.y * u, u * 0.14, u * 0.085, f.r); c.fill(); } c.lineWidth = line;
     // far arm behind the body, near arm in front
     function arm(s) {
-      var ax = s * w * 0.9, ay = h * 0.18, hx, hy; if (p.holds && s > 0 && !p.down && !p.flat) { hx = w + u * 0.12; hy = ay - u * 0.18; } else if (p.down > 0) { hx = s * (w + u * 0.2); hy = ay - u * (0.1 + 0.12 * Math.sin(t * 19 + s)); } else if (p.air) { hx = s * (w + u * 0.2); hy = ay - u * (0.36 + 0.05 * Math.sin(t * 30 + s)); } else if (p.flat > 0) { hx = s * (w + u * 0.2); hy = h * 0.6; } else if (sm > 0.5) { if (((p.i || 0) + (s > 0 ? 1 : 0)) % 2) { hx = s * (w + u * 0.13); hy = ay - u * 0.33 * sm; } else { hx = s * (w + u * 0.05); hy = ay + u * 0.24; } } else { hx = s * (w + u * (0.1 + 0.05 * run)); hy = ay + u * (0.17 + Math.sin(step + (s > 0 ? 0 : Math.PI)) * 0.14 * run); }
-      c.strokeStyle = L.d; c.lineWidth = u * 0.165 + line; c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo(s * (w + u * 0.08), (ay + hy) / 2 + u * 0.05, hx, hy); c.stroke(); c.strokeStyle = L.c; c.lineWidth = u * 0.165 - line * 0.9; c.stroke(); c.strokeStyle = L.d; c.lineWidth = line;
+      var q = m.hands[s > 0 ? 1 : 0], ax = s * w * 0.9, ay = h * 0.18, hx = q.x * u, hy = q.y * u, i;
+      if (q.v) for (i = -1; i < 2; i += 2) { c.beginPath(); c.moveTo(hx, hy); c.lineTo(hx + i * u * 0.075, hy - u * 0.24); c.strokeStyle = L.d; c.lineWidth = u * 0.1 + line; c.stroke(); c.strokeStyle = L.c; c.lineWidth = u * 0.1 - line * 0.7; c.stroke(); }   // rabbit ears
+      c.strokeStyle = L.d; c.lineWidth = u * 0.165 + line; c.beginPath(); c.moveTo(ax, ay); c.quadraticCurveTo(q.v ? (ax + hx) / 2 + s * u * q.e : s * (w + u * q.e), (ay + hy) / 2 + u * 0.05, hx, hy); c.stroke(); c.strokeStyle = L.c; c.lineWidth = u * 0.165 - line * 0.9; c.stroke(); c.strokeStyle = L.d; c.lineWidth = line;
     }
-    var top = L.h === 'bow' || L.h === 'beanie' || L.h === 'crown'; if (o.f < 0.5) { arm(-1); arm(1); } if (!top) hat(c, L, w, h, u, p.still ? 0 : t);
+    var top = G.SQMove.HATS[L.h]; arm(-1); arm(1); if (!top) hat(c, L, w, h, u, p.still ? 0 : t, m.hat);
     pillow(c, w, h, SQ.PEAR + j * 0.1); var g = c.createRadialGradient(-w * 0.35, -h * 0.55, u * 0.05, 0, 0, Math.max(w, h) * 1.5); g.addColorStop(0, L.l); g.addColorStop(0.5, L.c); g.addColorStop(1, L.c); c.fillStyle = g; c.fill();
-    c.save(); c.clip(); shirt(c, L, w, h, u); c.fillStyle = 'rgba(43,33,64,.12)'; c.beginPath(); c.rect(-w * 1.3, -h, w * 2.6, h * 2.2); c.ellipse(-w * 0.22, -h * 0.1, w * 1.06, h * 1.05, 0.1, 0, TAU, true); c.fill(); c.restore(); pillow(c, w, h, SQ.PEAR + j * 0.1); c.stroke(); if (top) hat(c, L, w, h, u, p.still ? 0 : t);
+    c.save(); c.clip(); shirt(c, L, w, h, u); c.fillStyle = 'rgba(43,33,64,.12)'; c.beginPath(); c.rect(-w * 1.3, -h, w * 2.6, h * 2.2); c.ellipse(-w * 0.22, -h * 0.1, w * 1.06, h * 1.05, 0.1, 0, TAU, true); c.fill(); c.restore(); pillow(c, w, h, SQ.PEAR + j * 0.1); c.stroke(); if (top) hat(c, L, w, h, u, p.still ? 0 : t, m.hat);
     var up = (0.8 / SQ.TALL - 0.5) * 2 * h; c.translate(0, -up); face(c, L, u, p, t, 1 + 0.42 * o.f, 1 - 0.45 * o.f); c.restore();
   }
 
@@ -106,7 +107,7 @@
   ];
   function cutface(c, k, w, h, u) { var i, y = k === 1 ? -h * 0.34 : -h * 0.12, x = k === 1 ? w * 0.22 : w * 0.26; c.fillStyle = C.ink; for (i = -1; i < 2; i += 2) { ell(c, i * x, y, u * 0.035, u * 0.05); c.fill(); } if (k !== 1) { c.strokeStyle = C.ink; c.lineWidth = u * 0.035; c.lineCap = 'round'; c.beginPath(); c.moveTo(-w * 0.16, y + u * 0.14); c.quadraticCurveTo(0, y + u * 0.2, w * 0.16, y + u * 0.14); c.stroke(); } }
   function board(c, b, x, y, U) {
-    var s = SQ.scaleAt(b.z), w = SQ.CUT.w / 2 * U * s, h = SQ.CUT.h / 2 * U * s, u = U * s, f = b.fall == null ? (b.down ? 1 : 0) : b.fall; c.save(); c.translate(x, y); c.lineJoin = 'round';
+    var s = SQ.scaleAt(b.z), w = SQ.CUT.w / 2 * U * s, h = SQ.CUT.h / 2 * U * s, u = U * s, f = b.fall == null ? (b.down ? 1 : 0) : b.fall < 1 ? b.fall * b.fall : 1 - 0.36 * (b.fall - 1) * (1.5 - b.fall) * 4; c.save(); c.translate(x, y); c.lineJoin = 'round';
     if (!b.down) { c.strokeStyle = '#8a6238'; c.lineWidth = u * 0.07; c.beginPath(); c.moveTo(w * 0.55, -u * 0.5); c.lineTo(w * 1.02, u * 0.02); c.stroke(); }
     c.rotate(-b.down * f * 0.12); c.scale(1, 1 - 0.74 * f); c.translate(0, -h); pillow(c, w, h, SQ.PEAR); c.fillStyle = '#e8d2a4'; c.fill(); c.strokeStyle = '#8a6238'; c.lineWidth = Math.max(1.5, u * 0.045); if (f < 0.6) { (CARD[b.k] || CARD[0])(c, w, h, u); cutface(c, b.k, w, h, u); } else { c.fillStyle = '#c99c62'; c.fill(); c.lineWidth = u * 0.02; for (var i = -3; i < 4; i++) { c.beginPath(); c.moveTo(i * w * 0.25, -h * 0.8); c.lineTo(i * w * 0.25, h * 0.8); c.stroke(); } } c.lineWidth = Math.max(1.5, u * 0.045); pillow(c, w, h, SQ.PEAR); c.stroke(); c.restore();
   }
@@ -164,7 +165,7 @@
     if (V.phone) { q = SQ.project(V.phone.x, 0.35, V.phone.z); c.strokeStyle = C.star; c.lineWidth = U * 0.06; k = 0.5 + 0.12 * Math.sin(o.t * 6); ell(c, X(q.x), Y(q.y - 0.35 * q.s), U * k, U * k * 0.4); c.stroke(); handset(c, X(q.x), Y(q.y) - Math.sin(o.t * 4) * U * 0.06, U * 1.2, Math.sin(o.t * 3) * 0.3); }
     order.forEach(function (e) {
       if (e[1] >= 100) { p = V.props[e[1] - 100]; q = SQ.project(p.x, 0, p.z); board(c, p, X(q.x), Y(q.y), U); return; }
-      var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); person(c, LOOKS[V.looks[i] % LOOKS.length], p, q, X(q.x), Y(q.y), U, o.t);
+      var i = e[1], held = V.hold === i; p = V.ps[i]; q = SQ.outline(p); if (V.photo) p.m = G.SQMove.still(p, V.ps, V.shot); else if (V.give && !q.a) { k = clamp(-(p.jig || 0) * 0.15, -0.12, 0.12) * V.give; q.y += q.h * k; q.h *= 1 + k; q.w /= 1 + k; } person(c, LOOKS[V.looks[i] % LOOKS.length], p, q, X(q.x), Y(q.y), U, o.t);
       if (held && !V.photo) stick(c, X(q.x) + (q.w + 0.14 * q.s) * U, Y(q.y) - 0.02 * U, U * q.s);
     });
     // in a selfie the arm holding the phone reaches out of the bottom of the picture
@@ -173,8 +174,8 @@
   }
   // a photo: just what was inside the frame, on its own canvas
   function photo(pic, looks, w) {
-    var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; q.step = i * 2; return q; });
-    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, photo: true }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
+    var c = document.createElement('canvas'), f = pic.frame, U = w / f.w, h = Math.round(f.h * U); c.width = w; c.height = h; var ps = pic.at.map(function (p, i) { var q = {}; for (var k in p) q[k] = p[k]; q.i = i; q.still = true; return q; });
+    scene(c.getContext('2d'), { ps: ps, looks: looks, star: pic.star, half: pic.half, kind: pic.kind, tw: pic.tw, order: pic.order, props: pic.props, hold: pic.kind === 'selfie' ? pic.hold : -1, photo: true, shot: pic.s | 0 }, { x: f.x, y: h + (f.y - f.h / 2) * U, U: U, W: w, H: h, t: 0.3 + pic.frame.x }); var g = c.getContext('2d'), v = g.createRadialGradient(w / 2, h / 2, h * 0.3, w / 2, h / 2, w * 0.75); v.addColorStop(0, 'rgba(255,250,230,.12)'); v.addColorStop(1, 'rgba(43,33,64,.22)'); g.fillStyle = v; g.fillRect(0, 0, w, h); return c;
   }
   function portrait(c, L, x, y, U, mood, t) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, smile: 1, i: 0, vx: 0, held: 0 }; for (var k in mood || {}) p[k] = mood[k]; var o = SQ.outline(p); person(c, typeof L === 'number' ? LOOKS[L % LOOKS.length] : L, p, o, x, y - o.y * U, U, t || 0); }
 
@@ -192,12 +193,15 @@
   function podium(c, W, H, list, t, still) {
     var n = list.length, U = Math.min(W / 5.4, H / 4.35), y0 = H - U * 0.62, i, sc = SQ.scaleAt(1.5); scene(c, { ps: [], looks: [], half: 2.4, kind: 'class' }, { x: 0, y: y0 + U * 0.35, U: U, W: W, H: H, t: t, soft: true });
     function block(x, h, w, tx, col) { c.fillStyle = C.shade; ell(c, W / 2 + x * U, y0 - U * 0.02, w * U * 0.62, U * 0.14); c.fill(); rr(c, W / 2 + (x - w / 2) * U, y0 - h * U, w * U, h * U, U * 0.09); c.fillStyle = col; c.fill(); c.strokeStyle = C.ink; c.lineWidth = U * 0.05; c.stroke(); c.fillStyle = C.ink; c.font = '400 ' + Math.round(U * 0.46) + 'px "Titan One",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(tx, W / 2 + x * U, y0 - h * U * 0.48); c.textBaseline = 'alphabetic'; }
-    function who(q, x, y, mood, k) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, side: 1, smile: 1, i: q.i, vx: 0, held: 0, still: still, step: 0 }; for (var m in mood) p[m] = mood[m]; var o = SQ.outline(p), u = U * (k || 1), hop = p.hopUp || 0; c.fillStyle = C.shade; ell(c, W / 2 + x * U, y0 - y * U, u * 0.5, u * 0.13); c.fill(); person(c, LOOKS[q.look % LOOKS.length], p, o, W / 2 + x * U, y0 - (y + hop) * U - o.y * u, u, t + q.i); }
-    var up = function (k) { return still ? 0 : Math.abs(Math.sin(t * 4 + k)) * 0.22; }, rest = list.slice(3), last = n > 3 ? rest.pop() : null;
+    function who(q, x, y, mood, k) { var p = { x: 0, y: 0, z: 0, flat: 0, down: 0, side: 1, smile: 1, i: q.i, vx: 0, held: 0, still: still }; for (var m in mood) p[m] = mood[m]; var o = SQ.outline(p), u = U * (k || 1), hop = p.hopUp || 0; if (p.give) { o.h *= 1 + p.give; o.w /= 1 + p.give; o.y = o.h; } c.fillStyle = C.shade; ell(c, W / 2 + x * U, y0 - y * U, u * 0.5, u * 0.13); c.fill(); person(c, LOOKS[q.look % LOOKS.length], p, o, W / 2 + x * U, y0 - (y + hop) * U - o.y * u, u, t + q.i); }
+    // a real little hop: crouch, up, down, squash, get your breath back. High: how high, every: seconds
+    function hops(k, high, every) { if (still) return { cheer: true }; var q = ((t + k) % every + every) % every, g = 7, v = Math.sqrt(2 * g * high), air = 2 * v / g; if (q < 0.16) return { cheer: true, lag: 0.9 * q / 0.16, give: -0.12 * q / 0.16 }; q -= 0.16; if (q < air) { var w = v - g * q; return { cheer: true, hopUp: v * q - g * q * q / 2, lag: w * 0.55, give: Math.abs(w) * 0.05 }; } q -= air; return { cheer: true, lag: -1.4 * Math.exp(-q * 9) * Math.cos(q * 22), give: -0.15 * Math.exp(-q * 9) * Math.cos(q * 22) }; }
+    function has(m, a) { for (var k in a) m[k] = a[k]; return m; }
+    var rest = list.slice(3), last = n > 3 ? rest.pop() : null;
     rest.forEach(function (q, j) { var s = j % 2 ? 1 : -1, x = s * (2 - (j > 1 ? 0.55 : 0)) * (j > 1 ? 1.12 : 1); who(q, j > 3 ? 0 : x, j > 1 ? 0.62 : 0.1, { smile: 0.25, ouch: j === 1 ? 0.2 : 0 }, j > 1 ? 0.78 : 0.86); });
     if (list[2]) block(1.12, 0.55, 1, '3', '#d99a6c'); if (list[1]) block(-1.12, 0.8, 1, '2', '#dfe3ec'); block(0, 1.18, 1.14, '1', C.star);
-    if (list[2]) who(list[2], 1.12, 0.55, { smile: 0.7, hopUp: up(2) * 0.4 }, 0.92); if (list[1]) who(list[1], -1.12, 0.8, { smile: 0.85, hopUp: up(1) * 0.6 }, 0.92); who(list[0], 0, 1.18, { smile: 1, hopUp: up(0) }, 1);
-    if (last) who(last, rest.length ? 0 : -2, last && rest.length ? -0.38 : 0.05, { flat: 1, smile: 0 }, 0.9);
+    if (list[2]) who(list[2], 1.12, 0.55, has({ smile: 0.7 }, hops(0.5, 0.07, 1.5)), 0.92); if (list[1]) who(list[1], -1.12, 0.8, has({ smile: 0.85 }, hops(0.9, 0.12, 1.3)), 0.92); who(list[0], 0, 1.18, has({ smile: 1 }, hops(0, 0.24, 1.05)), 1);
+    if (last) who(last, rest.length ? 0 : -2, last && rest.length ? -0.38 : 0.05, { flat: 0.6, smile: 0 }, 0.9);
     // paper bits
     var rnd = SQ.rng(5), cols = [C.star, '#e2557c', '#45a29a', C.paper, '#9b74ea']; for (i = 0; i < 46; i++) { var x = rnd() * W, sp = 0.25 + rnd() * 0.4, y = ((rnd() + (still ? 0.3 : t * sp * 0.28)) % 1.1) * H, a = rnd() * 6 + (still ? 0 : t * 3 * sp); c.save(); c.translate(x + Math.sin(a) * U * 0.1, y); c.rotate(a); c.fillStyle = cols[i % 5]; c.fillRect(-U * 0.05, -U * 0.03, U * 0.1, U * 0.06 * Math.abs(Math.cos(a * 1.7)) + 1); c.restore(); }
     return sc;
