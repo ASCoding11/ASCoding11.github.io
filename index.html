@@ -175,7 +175,7 @@ body:has(.hero) footer{border-top:1px solid var(--line);margin-top:64px;padding-
    edge to edge behind them. On narrow or tall screens the wind tunnel becomes a band under the text instead. */
 header.hero{position:relative;isolation:isolate;border-bottom:0;padding:0;display:flex;flex-direction:column;
   min-height:max(540px,calc(100vh - var(--top-h)));min-height:max(540px,calc(100svh - var(--top-h)))}
-.hero-copy{position:relative;z-index:1;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
+.hero-copy{position:relative;z-index:2;width:fit-content;max-width:100%;margin-top:clamp(28px,7vh,72px);pointer-events:none}
 .hero-title{font:700 clamp(84px,min(15.4vw,31vh),218px)/.86 var(--head);letter-spacing:-.058em;margin:0 0 0 -.05em;text-transform:none;color:var(--ink);
   display:flex;align-items:center;gap:.16em}
 /* The logo, beside the name (above it on narrow or tall screens): the white version on the dark page, the black one
