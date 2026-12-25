@@ -32,8 +32,8 @@ name used once), the top words in assignment titles (`STOP` is the words left ou
 from the peak hour, the most common kind of work and the student type). The bookmark (`collector`) is unchanged: it
 reads nothing new. Every name and title from Canvas goes through `esc` before it is drawn.
 
-**The picture and sharing:** the last slide's tick boxes say what `card(o, show)` draws: My name (the first name at
-the top), My courses (the top five course names; unticked, four numbers with no names take their place) and My
+**The picture and sharing:** the last slide's tick boxes ("Show my" name, courses, average) say what `card(o, show)` draws: the first name at
+the top, the top five course names (unticked, four numbers with no names take their place) and the
 average (off until ticked). The picture always ends with ascoding11.com/canvas-wrapped. Share (shown where the
 device has a share sheet) hands over the picture, one line with the student type and the page's own address
 (`LINK`); Copy the link copies that address. Neither ever sends the Canvas data, and nothing is uploaded: the picture

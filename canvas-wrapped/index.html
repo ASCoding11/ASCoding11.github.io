@@ -151,7 +151,7 @@ pre{overflow:auto;max-height:340px;background:#08291f;padding:16px;border-radius
 .ph b{font:400 clamp(24px,2.8vw,36px)/1 var(--big)}
 .ph span{grid-column:2}
 /* what goes on the picture, and what to do with it */
-.cks{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;margin:12px 0 10px;font-weight:600}.cks label.ck{margin:0}
+.cks{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;margin:12px 0 10px;font-weight:600}.cks label.ck{margin:0;gap:8px}
 #sharemsg:not(:empty){margin-top:12px;font-size:16px}
 #nav{position:absolute;z-index:2;inset:auto 0 0;padding:14px max(3vw,14px);display:flex;justify-content:space-between;pointer-events:none}
 #nav{background:linear-gradient(transparent,var(--sb,transparent) 55%)}#nav button{pointer-events:auto}
@@ -494,11 +494,11 @@ function slides(o){
   const byM=o.weeks.length>60,B=byM?Object.values(o.weeks.reduce((a,[w,n])=>{const t=new Date((w*7-3)*D),k=t.getUTCFullYear()*12+t.getUTCMonth();(a[k]??=[w,0])[1]+=n;return a},{})):o.weeks,mx=Math.max(...B.map(b=>b[1])),tick=[0,.25,.5,.75,1].map(x=>B[Math.round(x*(B.length-1))][0]);
   add('--pap','--ink',`<div class="wide"><h2>The week of ${weekStart(o.top[0])} was a lot</h2><p>${plural(o.top[1],'thing')} turned in within seven days. Your longest run was ${plural(o.streak,'week')} in a row with something handed in.${o.sprint?` Your fastest hour: ${o.sprint.n} things in 60 minutes on ${dated(o.sprint.t)}.`:''}</p></div><div class="wide"><div class="wk" role="img" aria-label="Submissions per ${byM?'month':'week'}">${B.map(b=>`<b class="${b[1]===mx?'top':''}" style="height:${b[1]/mx*100}%"></b>`).join('')}</div><div class="mo">${[...new Set(tick)].map(w=>`<span>${weekStart(w)}</span>`).join('')}</div></div>`);
   if(o.phases.length>1)add('--blue','#fff',`<div><h2>Your year had phases</h2><p>Same student, different months.</p></div><ol class="ph">${o.phases.map(m=>`<li><i>${m.mon}</i><b>${m.name}</b><span>${m.line}</span></li>`).join('')}</ol>`);
-  if(o.words.length>2&&o.words[0].v>2)add('--pink','--ink',`<div><h2>Your top word</h2><b class="n t pop" style="margin-top:10px;overflow-wrap:anywhere">${esc(o.words[0].n)}</b><p>It was in the title of ${o.words[0].v} things you turned in.</p></div><div style="color:var(--blue)">${bars(o.words).replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
+  if(o.words.length>2&&o.words[0].v>2)add('--pink','--ink',`<div><h2>Your top word</h2><b class="n t pop" style="margin-top:10px;margin-bottom:.24em;overflow-wrap:anywhere">${esc(o.words[0].n)}</b><p>It was in the title of ${o.words[0].v} things you turned in.</p></div><div style="color:var(--blue)">${bars(o.words).replaceAll('<span>','<span style="color:var(--ink)">')}</div>`);
   if(o.best.length)add('--yel','--ink',`<div><h2>Your greatest hits</h2><p>${o.full?`You got full marks ${plural(o.full,'time')}. `:''}Across ${plural(o.graded,'graded assignment')} you earned ${o.avg.toFixed(0)}% of the points${o.pts>0?', '+o.pts.toLocaleString()+' in all':''}.${o.comments?` You also got ${plural(o.comments,'comment')} back.`:''}</p></div><ol class="list">${o.best.map((r,i)=>`<li><i>${i+1}</i><span>${esc(r.n)}<small>${esc(r.c)}</small></span><em>${Math.round(r.v)}%</em></li>`).join('')}</ol>`);
   add('--red','#fff',`<div><h2 style="font-size:clamp(24px,3vw,36px)">If your year were a genre</h2><b class="n g pop" style="color:var(--yel);margin-top:10px">${o.genre[0]}</b><p><b>${o.genre[1]}</b></p><p>Mixed from ${/^(8|11) /.test(hour(o.peak))?'an':'a'} ${hour(o.peak)} peak and ${esc(o.kind)}.</p></div>${DISC}`);
   add('--pink','--ink',`<div><h2 style="font-size:clamp(24px,3vw,36px)">You are</h2><b class="n t pop" style="margin-top:10px">${o.who[0]}</b><p><b>${o.who[1]}</b></p><p>${o.who[2]}</p></div><svg viewBox="0 0 320 320" aria-hidden="true"><g class="spin">${burst('#ffc52e')}</g>${ICON[o.type]}</svg>`);
-  add('--blue','#fff',`<div><h2>That's a wrap</h2><div class="cks" role="group" aria-label="What the picture shows"><span>On the picture:</span>${o.name?'<label class="ck" for="ckname"><input type="checkbox" id="ckname" checked>My name</label>':''}<label class="ck" for="ckcourses"><input type="checkbox" id="ckcourses" checked>My courses</label>${o.avg!=null?'<label class="ck" for="grade"><input type="checkbox" id="grade">My average</label>':''}</div><div class="row"><button id="share" style="background:var(--yel);color:var(--ink)" hidden>Share</button><button id="save" style="background:var(--yel);color:var(--ink)">Save the picture</button><button id="link" class="alt">Copy the link</button><button id="again" class="alt">Start over</button></div><p id="sharemsg" class="msg" role="status"></p></div><img id="card" alt="">`);
+  add('--blue','#fff',`<div><h2>That's a wrap</h2><div class="cks" role="group" aria-label="What the picture shows"><span>Show my</span>${o.name?'<label class="ck" for="ckname"><input type="checkbox" id="ckname" checked>name</label>':''}<label class="ck" for="ckcourses"><input type="checkbox" id="ckcourses" checked>courses</label>${o.avg!=null?'<label class="ck" for="grade"><input type="checkbox" id="grade">average</label>':''}</div><div class="row"><button id="share" style="background:var(--yel);color:var(--ink)" hidden>Share</button><button id="save" style="background:var(--yel);color:var(--ink)">Save the picture</button><button id="link" class="alt">Copy the link</button><button id="again" class="alt">Start over</button></div><p id="sharemsg" class="msg" role="status"></p></div><img id="card" alt="">`);
   return S;
 }
 
@@ -518,7 +518,8 @@ async function card(o,show){
   T((show.name&&o.name?o.name+'’s ':'My ')+(o.p==='All time'?'Canvas':o.p),80,130,54,I,F,540);
   const w=o.who[0].split(' '),two=w.slice(1).length>1?[w[0]+' '+w[1],w.slice(2).join(' ')]:[w[0],w.slice(1).join(' ')];
   T(two[0],76,560,150,I);T(two[1],76,700,150,I);
-  T(o.genre[0]+' · '+o.genre[1],80,780,38,I,F,920);
+  const gl=o.genre[0]+' · '+o.genre[1];let gs=38;for(x.font='600 '+gs+'px '+F;x.measureText(gl).width>920&&gs>26;x.font='600 '+gs+'px '+F)gs-=2;
+  T(gl,80,780,gs,I,F,920);
   const cell=(X,Y,v,l)=>{T(v,X,Y,118,I,big,430);T(l,X,Y+54,36,I,F,440)};
   cell(80,985,o.N.toLocaleString(),'things turned in');cell(570,985,hour(o.peak),'peak hour');
   cell(80,1205,o.close?span(o.close.d-o.close.t):plural(o.streak,'week'),o.close?'closest call':'longest streak');
