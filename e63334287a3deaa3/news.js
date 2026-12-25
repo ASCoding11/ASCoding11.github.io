@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.20', title: 'Stringwatch: light and shutter with two thumbs', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.',
+      'Your power stays in view while you check the cameras sideways.']},
     {date: '2026-12-24', version: '2.188.19', title: 'Long Hunt: the scope settles after every shot', kind: 'fix',
      tags: ['Long Hunt'], items: [
       'On slower phones the scope could swing off into the sky after you fired. Now it settles.',

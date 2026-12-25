@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Stringwatch: light and shutter with two thumbs": "Stringwatch: luz y persiana con dos pulgares",
+    "Stringwatch": "Stringwatch",
+    "Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.": "Mantén Luz con un pulgar y cierra la persiana con el otro. Antes el segundo toque no contaba.",
+    "Your power stays in view while you check the cameras sideways.": "La energía queda a la vista mientras revisas las cámaras en horizontal.",
     "Long Hunt: the scope settles after every shot": "Long Hunt: la mira se calma tras cada disparo",
     "Long Hunt": "Long Hunt",
     "On slower phones the scope could swing off into the sky after you fired. Now it settles.": "En móviles lentos la mira podía irse al cielo tras disparar. Ahora se estabiliza.",
