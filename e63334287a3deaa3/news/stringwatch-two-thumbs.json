@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Stringwatch: light and shutter with two thumbs",
+  "tags": [
+    "Stringwatch"
+  ],
+  "items": [
+    "Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.",
+    "Your power stays in view while you check the cameras sideways."
+  ],
+  "es": {
+    "Stringwatch: light and shutter with two thumbs": "Stringwatch: luz y persiana con dos pulgares",
+    "Stringwatch": "Stringwatch",
+    "Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.": "Mantén Luz con un pulgar y cierra la persiana con el otro. Antes el segundo toque no contaba.",
+    "Your power stays in view while you check the cameras sideways.": "La energía queda a la vista mientras revisas las cámaras en horizontal."
+  }
+}
