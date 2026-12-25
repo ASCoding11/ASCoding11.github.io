@@ -437,6 +437,9 @@ body.bn #toasts{top:calc(var(--bnb,30%) + 12px)}   /* under a banner while one i
   .slab,.plab .nm{font-size:18px}.plab .pr{font-size:19px}.plab .ds{max-width:280px}.zlab.collect{font-size:20px}
   .adb{height:42px;font-size:17px}.adb .adt{font-size:12px}.adb small[data-ad-left]{font-size:14px}
   .toast{font-size:18px}.pk b{font-size:18px}.pk span,.pk small{font-size:16px}#bnS{font-size:19px}
+  /* the cards: all of it a fifth larger, and what was 12 is 13 first */
+  #banner{top:max(24%,calc(var(--boxb,0px) + 64px))}   /* never over the goal box, which is taller here */
+  .card{zoom:1.2}.lgCmp span,.lgUpT small,.wbHead small,.bdg small,.mkT small{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.lgChip.ready,.hbub,.edgeA span,.crewb.alert,.zlab.collect,.toast,.float,#cash.pop,#goal.done,.plab.can .pr,.slab.max,.card{animation:none}}
 .lgChip,.adb,.seg button{position:relative}.lgChip::after,.adb::after,.seg button::after{content:'';position:absolute;inset:-7px -3px}   /* (for a thumb: the button looks the same) */
