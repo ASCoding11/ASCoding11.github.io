@@ -60,7 +60,7 @@
   // under Continue: who, where or in which job, how many jobs are done, the money
   // back after the graphics card gave up (js/main.js): said once, until you play
   var WHY = { stop: 'The graphics card stopped for a moment. Your place is saved.', low: 'The graphics card ran out of room, so the picture is simpler now. Your place is saved.',
-    out: 'The browser closed the game to free memory. Your place is saved.', less: 'The browser closed the game to free memory. Your place is saved. Low graphics need less of it: Settings, Game.' };   // (the last two: js/report.js knows)
+    out: 'The browser closed the game to free memory. Your place is saved.', less: 'The browser closed the game to free memory. Low graphics need less (Settings).' };   // (the last two: js/report.js knows)
   function why() { var k = null; try { k = sessionStorage.getItem('slickwater:why'); } catch (e) {} if (!k && RP.Report && RP.Report.out()) k = RP.R.qname === 'low' ? 'out' : 'less'; return k && WHY[k] ? RP.t(WHY[k]) : ''; }
   function where() {
     var y = RP.save.you || {}, S = RP.save.story || {}, job = S.cur && RP.missions.list[S.cur.id], n = 0, all = RP.missions.order.length, z = RP.Gps.zone(y.x, y.z); for (var k in S.done || {}) if (RP.missions.list[k]) n++;

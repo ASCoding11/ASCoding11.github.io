@@ -23,7 +23,7 @@
   function state(w) { var o = two(); return o[w] || (o[w] = { hp: 100, armour: 0, kit: JSON.parse(JSON.stringify(KIT[w])), at: null }); }
   S.who = function () { return G.player && G.player.who || RP.part('you', {}).who || 'jonah'; };
   // who a new body is for (player.js, create): whoever you were a moment ago, else whoever the save says
-  S.next = function () { var y = RP.part('you', {}); if (!carry && !y.kit) delete RP.save.two; return carry || y.who || 'jonah'; };
+  S.next = function () { var y = RP.part('you', {}); if (!y.kit) { delete RP.save.two; return y.who || 'jonah'; } return carry || y.who || 'jonah'; };   // (no kit: a new game, whoever you were in the one before)
   S.gifts = function (p) { var c = CAN[p.who] || CAN.jonah; p.strong = c.strong; p.nimble = c.nimble; p.quiet = c.quiet; p.hands = c.hands; var L = RP.Use.all.kerb; if (L) L.hold = 1.9 / c.hands; };
 
   // ------------------------------------------------------------------ changing over

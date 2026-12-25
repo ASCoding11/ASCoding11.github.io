@@ -52,14 +52,14 @@ Run in a real browser since (25 December), all pass unless it says otherwise:
   rooms-stacks, rooms-station, rooms-subway, rooms-tower, rooms-up, rooms-upstairs, saddle-check, schools-check,
   shore-check, sights-check, slab-check, slips-check, spots-check, stand, stops, story-cards, stranger-park,
   street-shot, stuck-check, swim-check, switch-check, terminal-check, terminal-drive, through-check, thumb-check,
-  thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check, units, window-check, yards-check.
+  thumb-fights, tight-check, traffic-play, transit, trunks, trunks-check, units, villages-escape, villages-garden,
+  villages-greens, wayout-check, wedding-check, weigh, window-check, yards-check.
 - Not compared since: street-check, rooms-doors, rooms-fronts, boards-check, doubles-check, friends-check, corners-check, cover-check, crowd-stays, cars-nudge, cans, blind-check.
 
 Not run yet when this was written (strike out what the pull request says has passed since):
 
 landmarks-local mission-fights outings-check panes-check plazas-check police-play rooftops-check rooms-clear
-rooms-corner scars-check shapes-check spots-play switchyard-check tables-check under-check view-check villages-escape
-villages-garden villages-greens walk-check wayout-check wedding-check weigh
+rooms-corner scars-check shapes-check spots-play switchyard-check tables-check under-check view-check walk-check
 
 Plain-node tests (run with `node`, not through `tests/play.js`): list-check, cars-rows, flat-check, roads-check, bump-check,
 cabs-check, story-check, traffic-check. Also outside the 210 and not run: cars-check, streets-check, shops-check, rooms-check,
@@ -91,15 +91,18 @@ peds-play, register, real, cuts.
    Two ways, neither begun: landmarks far from where you start come after the title (they register with `once()`, the styles table and `L.init`, so that has to be able to run twice), or the lists
    are packed as text (tried on paper: 1,275 KB become 1,019). Starting the big files together with the scripts was tried and is slower: they push the scripts back.
    After the download, `L.init` in `js/city/landmarks.js` puts up the walls of every landmark that is seen from afar, all at once: about a tenth of the time before the title.
-8. Memory on a long tour of the city at phone size (`tests/memory-check.js`, forty jumps): at most 923 MB in its last reading, which counts more than the 871 written here before; it was 966 by the
-   same count. The goal of 700 is not met. A room gives back its unpacked file and what only the card needs once it stands (`letGo`, `spare` in `js/rooms.js`), a house's look keeps only
-   what differs from the standard (`L.style`), a shop's colours are one list each (`hex`). Looked at and left: the people's shapes (32 MB; hats, bags and the far crowd are measured on them), the far
-   skyline's lists (15 MB; `runs` in `js/city/facade.js` reads them again whenever the camera moves), people in the distance (11 MB).
+8. Memory on a long tour of the city at phone size (`tests/memory-check.js`, forty jumps): at most 876 MB, about 180 less than before 25 December (a part of town you leave gives its memory back now:
+   it never did). The goal of 700 is not met. Kept small: a room's unpacked file goes once it stands (`letGo`, `spare` in `js/rooms.js`), a house's look keeps only what differs from the standard
+   (`L.style`), a shop's colours are one list each (`hex`), pictures drawn once go after they are on the card (`RP.picOnce`). What is left is many small lists: the landmarks' boxes to walk against (25 MB),
+   the scripts themselves (20 MB), the props' picture (28 MB), the people's shapes (32 MB; hats, bags and the far crowd are measured on them), the far skyline's lists (15 MB; `runs` in
+   `js/city/facade.js` reads them again whenever the camera moves). If the browser throws the page out all the same, the title says so and Continue goes on from the job's last checkpoint
+   (`RP.Report.out`, `R.resume`; `tests/resume-check.js`, `tests/screens/thrown.js`).
 9. The photo check of 1,866 fronts, the raised drive, the drive's footbridges, the Beekman (handoff, "Left").
 
 ## Testing
 
-With a real browser: `tests/play.js` and `tests/story-play.js` use Playwright, as their first lines say. That is the better way.
+With a real browser: `tests/play.js` and `tests/story-play.js` use Playwright, as their first lines say. That is the better way. When a start is NEVER READY, `play.js` prints what was still loading
+(`RP.sys.waiting()`).
 
 Sizes to look at for a phone held sideways: 844 x 390, and with the browser's bars on 844 x 340, 667 x 325 and 640 x 300 (the lowest there is). `tests/screens/busy.js`, `choice.js`, `menus.js` and
 `goals.js` with `TOUCH=1 LANG=es` find what lies on something else or leaves the screen. Under 322 px high Sneak and the swap in a car have places of their own (`game.css`), and under 345 px the
@@ -111,7 +114,7 @@ off them, `js/hud.js`). Write a rule as if there were no notch, and put `env(saf
 
 Fingers: nearly every test presses with `click()`, which goes through whatever lies on top. That hid two dead things on every touch screen until 25 December 2026: the phone in the game (it opened and nothing on it
 answered) and the radio's button, both under `#touch`, the full-screen layer for the thumbs. So anything new that has to be tapped in play must lie above `#touch` (z-index 12) or be looked for in `js/input.js` (as the radio is:
-a drag from it steers, a tap changes the station). `tests/screens/reach.js` and `menus.js` look for any visible button that something lies over (`reach-in.js`); `screens/tel.js` and `screens/radio.js` use real fingers.
+a drag from it steers, a tap changes the station). `tests/screens/reach.js` and `menus.js` look for any visible button that something lies over (`REACH()` in `reach-in.js`) or that is under 36 px for a finger (`SMALL()`); `screens/tel.js` and `screens/radio.js` use real fingers.
 
 Without one, as it was done here: `tools/lead/nobrowser/run.sh` (read its top). `playwright/` there is a stand-in that loads the
 page in Node with jsdom, a canvas package and headless `gl`, so tests run the real game code without drawing; `GL=1` draws the 3D

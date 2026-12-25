@@ -11,7 +11,7 @@
  *                          Asked for as soon as a mission is offered, and waited for before one starts
  *
  * Progress is in RP.save.story = { done: { id: { n: times, best: seconds, medals: { id: 1 } } }, cur: { id, step, cp } }: cp is the last checkpoint (R.cp:
- * where, health, what you carried), so that Continue goes on there when the page was loaded anew in the middle of a job; older saves have none. The first version of
+ * who, where, health, what you carried), so that Continue goes on there when the page was loaded anew in the middle of a job; older saves have none. The first version of
  * the game kept its own in RP.save.missions; that stays as it is.
  *
  * A retry begins with a blank mm: setup(mm), then enter(mm) of the checkpoint's step. What has to be remembered across it (which plan was
@@ -59,7 +59,7 @@
   function enter(mm) {
     var s = mm.def.steps[mm.step], p = G.player; if (!s) return;
     if (s.checkpoint || mm.step === 0) {
-      R.cp = { id: mm.id, step: mm.step, x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: p.yaw, hp: Math.max(p.hp, 60), armour: p.armour, spent: mm.spent + G.time - mm.t0, h: RP.Clock.h, kit: kit(p) }; S.cur = { id: mm.id, step: mm.step, cp: R.cp }; RP.writeSave();   // (cp: a phone's browser loads the page anew whenever it likes)
+      R.cp = { id: mm.id, step: mm.step, who: p.who, x: p.pos.x, y: p.pos.y, z: p.pos.z, yaw: p.yaw, hp: Math.max(p.hp, 60), armour: p.armour, spent: mm.spent + G.time - mm.t0, h: RP.Clock.h, kit: kit(p) }; S.cur = { id: mm.id, step: mm.step, cp: R.cp }; RP.writeSave();   // (cp: a phone's browser loads the page anew whenever it likes)
     }
     RP.HUD.objective(s.text || '', typeof s.sub === 'function' ? s.sub(mm) : s.sub || ''); aim(mm, s); if (s.enter) s.enter(mm); RP.emit('mission', mm.id, 'step', mm.step); if (mm.step > 0 && s.text) RP.Audio.ui('objective');
   }
@@ -93,8 +93,8 @@
     var c = R.cp, mm = R.cur, id = c ? c.id : mm && mm.id; if (!id) return; tidy('retry');
     RP.Game.go(c || door(L[id].at) || G.player.pos, { fresh: true, then: function () { R.resume({ id: id, step: c ? c.step : 0, cp: c }); } });
   };
-  // o: { id, step, cp } as the save has it (story.cur). You stand there already (Game.go): your health, what you carried and the time you had taken, then the step begins. Saves from before 25 December 2026 have no cp
-  R.resume = function (o) { var c = o.cp, p = G.player; if (c) { p.hp = c.hp; p.armour = c.armour; unkit(p, c.kit); R.cp = Object.assign({}, c, { id: o.id, step: o.step }); } R.start(o.id, o.step || 0); };
+  // o: { id, step, cp } as the save has it (story.cur). You stand there already (Game.go): your health, what you carried and the time you had taken, then the step begins. First whoever it was: the two may have changed over since, and each has pockets of their own. Saves from before 25 December 2026 have no cp
+  R.resume = function (o) { var c = o.cp, p = G.player; if (c) { if (c.who && RP.Switch && p.who !== c.who) RP.Switch.to(c.who); p.hp = +c.hp || 100; p.armour = +c.armour || 0; unkit(p, c.kit); R.cp = Object.assign({}, c, { id: o.id, step: o.step }); } R.start(o.id, o.step || 0); };
   R.saved = function () { var c = S.cur; return c && L[c.id] && L[c.id].steps[c.step || 0] && c.cp && isFinite(c.cp.x) && isFinite(c.cp.z) && c.cp.x != null && c.cp.kit ? c : null; };   // the job you were in when the page went away, with its place
   R.quit = function () { G.over = false; tidy('quit'); R.cp = null; if (RP.Talk) RP.Talk.hush(); if (RP.HUD.cardT > 0.05) RP.HUD.cardT = 0.05; };
 
