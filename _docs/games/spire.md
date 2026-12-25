@@ -139,3 +139,5 @@ coins still add up; set it to `true` to open buying again.
 
 **Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
 below a dot counts.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the flickering speed lines are off and the view doesn't widen when flying fast (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

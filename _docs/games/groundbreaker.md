@@ -15,7 +15,7 @@ style. No gore, swearing or sexual content. Read its `DESIGN.md` (story, powers,
 why) before changing it.
 
 - **Files:** `js/` has one file per system, all on `window.GB`, each with its use written at the top: `core.js` (all
-  the numbers in `GB.TUNING`), `lead.js` (his body), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
+  the numbers in `GB.TUNING`), `lead.js` (his body), `stand.js` (how he stands about and squares up), `hero.js` (moving, flying, hitting, going down and getting up), `foe.js`, `city.js`
   (buildings that break cell by cell), `map.js`, `cam.js`, `ink.js` (the drawing style), `stage.js` and `chapter.js`
   (scenes, tasks and save points), `lines.js` (every spoken line), `es.js` (Spanish), `touch.js`, and
   `js/levels/c1.js` to `c5.js`, one a chapter. The engine began as Agent 00X's and Stormrig's; the copies are its
@@ -63,6 +63,23 @@ why) before changing it.
   folded at the top, legs reaching for the street. At a run, only the arms: driven like a runner's, then swapped for the next
   stride. It is mixed in inside the move (`js/chars.js`, `proc: 'jump'`), because a layer can't do it: `actor.layer` poses are
   drawn first and the moves cover them.
+- **Flying.** Nothing in the air holds one shape. Hovering, straight flight and the boost each have two ends of a gust to drift
+  between (`hoverB`/`hoverC`, `cruiseB`, `boostB`), mixed by `Poses.gust` on `S.wind`, arms and legs on their own times. Never
+  change the rate given to `gust` while it runs, or it jumps: speed up `S.wind` instead. Steering leans the arms first and
+  the legs about a sixth of a second later (`flying` in `js/hero.js`). Plain flight has one arm ahead; the boost has both arms
+  swept back, so the two can be told apart. Straight up has its own shape (`climbA`, `climbB`). Pulling up from speed leans
+  back against it, then folds his chest over his knees (`brake`, `brakeB`, `overK`) and has him upright by 3/4 s. In a pose,
+  `back` above 0 folds the chest forward. A staggered enemy folds over, then lurches once to catch himself (`slumpA`, `slumpB`).
+  The boost and the climb once went missing for a while because the line that turned them on sat at the end of a `//` comment;
+  `tests/moves.js` now checks that each looks different from plain flight and the hover.
+- **Standing about and squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `idle`, `square` and
+  `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
+  (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
+  keeps it there, looks about, and now and then does a habit (a captured clip, for which the top half of the stance makes way). A blow
+  takes the guard to nothing at once and it comes back after; it is off in the air and at a run. Foes and bosses have no `actor.stand`.
+  A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that.
+- `P.place` puts him somewhere without `P.setMode`, so anything a jump switched on must be switched off there too (`S.hop`). Until
+  December 2026 a retry in the middle of a jump left the jump pose on for good.
 - **Hitting harder** (December 2026; `tests/fight.js` has a limit for each): Punch at somebody up to 40 m off that he is
   looking at and he is on them in a quarter of a second (`C.far`, `rush` in `js/hero.js`; never through a wall, never at
   a peaceful stray). The big blow goes where he looks: up, down into the street, or away. A punch in the last part of

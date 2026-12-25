@@ -125,10 +125,55 @@
   };
 
   /* ---------- figures sculpted beforehand (statues.bin, made by the place's sculpt script) ---------- */
-  // the file: how long the list is, the list [{ n: name, v: corners, t: triangles, s: metres to a step, lo: 1 for the plain copy }], then for each its corners (3 x int16), normals (3 x int8, 1 spare) and triangles
-  EX.readMeshes = (buf, detail) => {
-    const n = new Uint32Array(buf, 0, 1)[0], list = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n))), out = {}; let o = (4 + n + 7) & ~7;
-    list.forEach(m => { const p = new Int16Array(buf, o, m.v * 3); o = (o + m.v * 6 + 3) & ~3; const q = new Int8Array(buf, o, m.v * 4); o += m.v * 4; const big = m.v > 65535, i = new (big ? Uint32Array : Uint16Array)(buf, o, m.t * 3); o = (o + m.t * 3 * (big ? 4 : 2) + 7) & ~7; if (!!m.lo === detail < 1 || !out[m.n]) out[m.n] = { p, q, i, s: m.s }; });
+  // the file is packed by .github/scripts/explore/meshpack.py, and any change there needs the same change here: a uint32 (how long the list is), the list
+  // [{ n: name, s: metres to a step, v: corners, t: triangles, c: steps, f: far joins }], then for each its steps, far joins, corners, normals and lightness.
+  // A figure is told as a walk over its skin: each step adds one triangle across an open edge, so nearly every corner is guessed from the triangle before
+  // and only the small miss is in the file. Every figure comes back exactly as it was sculpted.
+  EX.readMeshes = buf => {
+    const u = new Uint8Array(buf), out = {}; let at = 4 + new DataView(buf).getUint32(0, true);
+    for (const m of JSON.parse(new TextDecoder().decode(u.subarray(4, at)))) {
+      const V = m.v, M = m.t * 3, F = at + m.c, A = F + 3 * m.f, N = A + 6 * V, S = N + 3 * V; let c = at; at = S + V;
+      const p = new Int16Array(V * 3), q = new Int8Array(V * 4), i = new (V > 65535 ? Uint32Array : Uint16Array)(M);
+      // the open edges, each a link in a ring round a hole still to fill: from, to, the corner across, the edge before, the edge after, done with
+      const from = new Int32Array(M), to = new Int32Array(M), across = new Int32Array(M), before = new Int32Array(M), after = new Int32Array(M), dead = new Uint8Array(M);
+      const leaves = new Int32Array(V), todo = [];   // leaves: the open edge that starts at a corner
+      let nv = 0, ne = 0, nf = 0, n = 0;
+      const edge = (a, b, o) => { from[ne] = a; to[ne] = b; across[ne] = o; return ne++; }, link = (a, b) => { after[a] = b; before[b] = a; };
+      const corner = (a, b, o) => {
+        for (let k = 0; k < 3; k++) { const z = u[A + 2 * k * V + nv] | u[A + (2 * k + 1) * V + nv] << 8, g = a < 0 ? (nv ? p[nv * 3 - 3 + k] : 0) : p[a * 3 + k] + p[b * 3 + k] - p[o * 3 + k]; p[nv * 3 + k] = g + (z >> 1 ^ -(z & 1)); }
+        return nv++;
+      };
+      while (n < M) {
+        let e = -1; while (todo.length && e < 0) { e = todo.pop(); if (dead[e]) e = -1; }
+        if (e < 0) {   // a new piece
+          const a = corner(-1), b = corner(-1), w = corner(-1), x = edge(a, b, w), y = edge(b, w, a), z = edge(w, a, b);
+          link(x, y); link(y, z); link(z, x); leaves[a] = x; leaves[b] = y; leaves[w] = z; todo.push(z, y, x); i[n++] = a; i[n++] = b; i[n++] = w; continue;
+        }
+        const step = u[c++]; dead[e] = 1; if (step === 4) continue;   // 4: the skin ends here
+        const a = from[e], b = to[e], P = before[e], Q = after[e]; let w, x, y;
+        if (step === 0 || step === 5) {   // 0: a new corner; 5: one met earlier, further off
+          let f = -1; if (step) { w = nv - 1 - (u[F + nf] | u[F + m.f + nf] << 8 | u[F + 2 * m.f + nf] << 16); nf++; f = leaves[w]; } else w = corner(a, b, across[e]);
+          x = edge(a, w, b); y = edge(w, b, a); link(P, x); link(y, Q);
+          if (f >= 0 && !dead[f] && from[f] === w) { const g = before[f]; link(x, f); link(g, y); } else { link(x, y); leaves[w] = y; }
+          leaves[a] = x; todo.push(x, y);
+        } else if (step === 3) { w = from[P]; dead[P] = dead[Q] = 1; }   // 3: closes the hole
+        else if (step === 1) { w = from[P]; dead[P] = 1; x = edge(w, b, a); link(before[P], x); link(x, Q); leaves[w] = x; todo.push(x); }   // 1: the edge before
+        else { w = to[Q]; dead[Q] = 1; x = edge(a, w, b); link(P, x); link(x, after[Q]); leaves[a] = x; todo.push(x); }   // 2: the edge after
+        i[n++] = b; i[n++] = a; i[n++] = w;
+      }
+      const sum = new Float64Array(V * 3);   // the guess for a normal: the way the triangles round the corner face
+      for (let t = 0; t < M; t += 3) {
+        const a = i[t] * 3, b = i[t + 1] * 3, w = i[t + 2] * 3, x1 = p[b] - p[a], y1 = p[b + 1] - p[a + 1], z1 = p[b + 2] - p[a + 2], x2 = p[w] - p[a], y2 = p[w + 1] - p[a + 1], z2 = p[w + 2] - p[a + 2];
+        const x = y1 * z2 - z1 * y2, y = z1 * x2 - x1 * z2, z = x1 * y2 - y1 * x2;
+        sum[a] += x; sum[a + 1] += y; sum[a + 2] += z; sum[b] += x; sum[b + 1] += y; sum[b + 2] += z; sum[w] += x; sum[w + 1] += y; sum[w + 2] += z;
+      }
+      for (let j = 0, l = 0; j < V; j++) {
+        const x = sum[j * 3], y = sum[j * 3 + 1], z = sum[j * 3 + 2], d = Math.sqrt(x * x + y * y + z * z) || 1;
+        for (let k = 0; k < 3; k++) q[j * 4 + k] = Math.floor(sum[j * 3 + k] * 127 / d + .5) + u[N + k * V + j];
+        q[j * 4 + 3] = l += u[S + j];
+      }
+      out[m.n] = { p, q, i, s: m.s };
+    }
     return out;
   };
   P.mesh = (b, name, key, skip, paint) => {   // skip(x, y, z, nx, ny, nz): triangles to leave out; paint(x, y, z): a corner's own colour

@@ -68,6 +68,8 @@ time in three in the yard, where the second tank is still to come. Somebody who 
 for Warzone, and `enemy.js` works without it). `MIX` says which mission has which, `N` holds the timings. The
 officer has the only cap, the grenadier the only gas mask and the only grenades. `EN.fetch(gates, then)` in a
 mission sends a man running for help instead of calling a wave at once; if he is stopped, `then` never runs.
+While he runs no goal is printed over his mark (`MO.jobs.mark`, read by `hud.js`; test: the end of `tests/jobs.js`): a goal behind it keeps only its
+diamond, or waits if that would be under the mark. The compass still shows it.
 
 **Rounds that miss, and grenades (25 December 2026; test: `tests/nerve.js`).** `js/nerve.js`, campaign only (index.html does not
 load it for Warzone; `enemy.js`, `weapon.js` and `actions.js` work without it); its numbers are `MO.nerve.N`. Until then a round past a man's
@@ -123,6 +125,16 @@ corner and looks into it, his course swings round (8 radians a second, 16 near t
 going, and takes a step to stop. Under 1 jump in 100 m is left (the squad 0 to 12, small ones) at the same pace over a route (3.8 m/s), and the lean `pose()` gives
 a man who turns or brakes now shows. A route a mission sends up a stair (`climb`) is left as it was. Rail Yard's sprint is no easier for it: 6 of 24 on
 Regular with it and without.
+
+**What a guard's body says (25 December 2026; test: `tests/tells.js`).** `js/tells.js`, campaign only, as `nerve.js`; its numbers are `MO.TUNE.tells`.
+A guard who half saw you looked straight ahead until he was in the fight, his weapon came up with no sign that he was surprised, and one with nothing to do
+swayed on the spot. Now his head comes round to you, and his chest after it, while he makes you out (`aware` 0.18 to 0.5, about 0.6 to 1.1 s before he is
+sure), and goes back if he loses you. The moment he knows, he jerks back before his weapon comes up. If he has others to tell he stands and points at you,
+and so does an officer who whistles a man forward. While he waits he looks about and over his shoulder, checks his weapon or its bolt, eases his neck, tugs
+his strap, wipes his face or sets his helmet; your own men do too. Only what you see changed: how far he sees and how fast he notices is still
+`enemy.js`, and the 0.2 s a start costs him comes off the wait before his first shot, so that comes when it did. Measured with `yard.js`, before in
+brackets: regular, sprint 26 of 72 (20 of 60), fight 57 of 72 (18 of 20); veteran, fight 4 of 24 (3 of 20), sneak 17 of 24 (18 of 24).
+To add something he does while he waits: a line in `ACT` and its name in `WAIT`; look at a film strip of it, since a hand can end up in a helmet.
 
 **They work the bolt, run dry and reload (25 December 2026; test: `tests/drill.js`).** `js/drill.js`, campaign only, as `nerve.js`; its numbers are
 `MO.TUNE.drill`. A rifleman stood still between his shots and nobody but you ever ran out. Now a rifleman works his bolt after each shot and reloads after
@@ -234,7 +246,8 @@ new step of the start must be short, or be split. `window.__ready` still means t
 shaders and the pictures earlier was tried and took longer. Warzone still loads first and then shows its lobby.
 
 **When something goes wrong (22 December 2026):** settings of the wrong kind or out of range go back to their
-defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button; if the
+defaults (`js/core.js`); if a step of the start fails, the loading screen says so and has a Reload button (with no
+graphics at all, the site's own box, `#autores-no3d` in `autores.js`, covers the page, so the button goes into that box; Warzone does the same); if the
 browser takes the graphics away (`webglcontextlost`), the game pauses and `#glost` offers a reload, since every
 texture was drawn on the card at start-up. The campaign closes with one too, after mission 8 and before its grade
 (`MO.cine.film('end', …)`, played by `ending()` in `main.js`; the Story screen has it again once the mission is
@@ -409,7 +422,8 @@ a hit) is a bar under the objective, and if he dies the mission fails.
 **Getting out:** once he is out of the square, whoever is left comes for you, and five seconds later mortar bombs
 fall round the tower (a falling whistle, `incoming` in `audio.js`, then the burst); the roof is hit after about 8 s
 (the bell swings and rings, `bell`), and after 17 s the belfry takes a direct hit that fails the mission if you are
-still above 9 m (a "Get down" clock under the objective). At the foot of the stairs the town is awake: men in the
+still above 9 m (a "Get down" clock under the objective). Until you are on your way down, a Stairs marker shows
+where they leave the belfry floor (`STAIR`), since you are facing the square with them behind you. At the foot of the stairs the town is awake: men in the
 courtyard, a machine gun at the east end of the back street, Hale and Marsh waiting in it, and help coming in from
 both its ends. Through the bakery (a box of ammunition by the oven), out of its back door and across the gardens to
 the truck in the orchard lane (`exitHold`; once you reach it you can't be hurt). Checkpoints: inside the tower, in
@@ -737,7 +751,10 @@ second to shoot him) and `MO.enemies.prime` (the ammunition pouch) do that in `m
 (`Q=high` or `medium` for the other presets), which names whatever was built late. The same goes for sums: the first wound on a man
 needs his figure's triangles sorted by bone, 5 to 20 ms for each loadout, and until 25 December 2026 that was done as the round struck him, so the picture
 stopped as you hit your first man of each kind. `MO.wounds.prime` does it for every loadout while the shaders are built (a table for each geometry,
-`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
+`part()`), and puts one round through a man and lets him fall unseen, so the browser has met that code too: the first hit went from about 23 ms to 3 to 5. **And for people:** the loading screen makes one rifleman, one sergeant
+and one of ours; a mission that also shows somebody else must name him in its `figures` (`figures: ['c']`, Marcel, in `clocktower` and `chateau`). Until
+25 December 2026 he was made as he walked in, which stopped the picture for about 50 ms on Low and 75 to 100 on High. `tests/play.js` fails if a mission or its film makes a figure
+that the loading screen did not (`MO.enemies.figures()`). Each preset also says how often the shadow map is redrawn, `shadowEvery`, how far from you a figure
 still casts a shadow, `figShadow`, within how many metres of you a soldier is drawn in full detail, `figFine` (14 on
 High, 9 on Medium, further when you aim), beyond how many he is drawn thinned, `figThin` (25 on Low, 36 on Medium,
 50 on High), and how sharp a texture stays when seen at a slant, `aniso` (the colour, then the relief and roughness:
@@ -1120,6 +1137,10 @@ was not measured):
   time, without a reload. A steady 30 frames a second is left alone: a browser saving power gives every page that. What
   it came to is kept for a week (`localStorage` `ironveil:auto` = `{q, n, t}`), and if every step was not enough the
   next visit starts on Low. A quality chosen in Settings is never touched, and picking Auto again forgets it.
+- **How sharp it starts** (25 December 2026, both games). `autores.js` remembers its resolution step for the next visit
+  (`localStorage` `autores:<page>`), but on a 60 Hz screen it never gives one back (it steps up under 15 ms a frame; a frame
+  there takes 16.7), so the picture ended at half size after a few visits. Now `index.html` starts each visit two steps
+  sharper than the last one ended; a computer that really is slow loses them again in seconds. Test: `tests/sharp.js`.
 - **No graphics card:** if the browser draws in software (graphics acceleration switched off, or no driver), the title
   says so and where to turn it on (`R.noCard`).
 
@@ -1605,6 +1626,14 @@ that is still held goes on repeating, and that takes it up again. Cmd and a lett
 nothing in the game (Cmd and C used to crouch as well); only Cmd and an arrow is held back, as before, so it does not
 leave the page in a fight.
 Tested with sent key events, not on a real Mac. Shared with Warzone.
+
+**The browser's own keys (25 December 2026; test: `tests/keys.js`).** While you play (`I.active`), Tab, Space, the arrows
+and every letter pressed with Control are kept from the browser, in both layouts and for the repeats of a held key too:
+before, holding Tab for the map moved the browser's focus off the game, and crouching with Control in the Classic layout
+let Control+R load the page again and Control+F open the search bar. Control+W, which closes the tab on Windows and
+Chromebooks, can't be stopped by a page, so with Control down in play the browser asks before it closes (`beforeunload`);
+if the player stays, every key is let go, because none of them will be heard coming up. With Control up nothing is asked,
+and in the menus every key is the browser's own again.
 
 **Where an attack comes from (25 December 2026; test: `tests/attacks.js`).** While you hold The Bridge and The Crossroads a red "Enemy
 attack" marker stands on the side the men come in on, in the view, on the compass and on the round map: only while that attack is on,

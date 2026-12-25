@@ -371,7 +371,7 @@ css.textContent=`
 #wkP button.on{background:var(--yellow);color:#1b1500;border-color:var(--yellow)}#wkP button.on kbd{background:rgba(0,0,0,.18)}
 #wkP .q{display:flex;justify-content:space-between;align-items:baseline;gap:8px}#wkP .q span{font-size:11px;letter-spacing:.1em;color:var(--ink-3)}#wkP .q b{font-size:16px}
 #wkF{position:absolute;left:50%;top:84px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:6px 13px 6px 8px;font-size:14px;font-weight:700;white-space:nowrap}
-#wkF i{width:28px;height:19px;border-radius:3px;animation:wkw .5s ease-in-out infinite alternate}@keyframes wkw{from{transform:skewY(-7deg)}to{transform:skewY(7deg)}}
+#wkF i{width:28px;height:19px;border-radius:3px;animation:wkw .5s ease-in-out infinite alternate}@keyframes wkw{from{transform:skewY(-7deg)}to{transform:skewY(7deg)}}@media (prefers-reduced-motion:reduce){#wkF i{animation:none}}
 #hud.gp #toasts{top:122px}
 #tower .wt{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:5px;vertical-align:1px}
 #tower .pi{font-size:10px;font-weight:900;color:#05121b;background:var(--cyan);border-radius:3px;padding:0 3px;margin-left:4px;vertical-align:1px}

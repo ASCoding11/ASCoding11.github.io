@@ -15,7 +15,8 @@
   };
   // how near each blow wants to be, chest to chest, so that it gets there (tests/moves.js measures it), and what it is for: h the face, c the middle of him
   var REACH = { right: 1.0, left: .90, haymaker: .92, uppercut: .92, jab: .86, cross: .92, hook: .84, kick: 1.04, whirl: .84, hopKick: .92 }, FACE = /^(right|left|haymaker|uppercut|jab|hook|whirl)$/;
-  var AIR = ['jab', 'cross', 'hook', 'kick'], traps = [];
+  // off the ground each of them has their own four: Marlow winds up and hammers down, Dez is all legs, Pip is quick hands and one good kick
+  var AIR = { marlow: ['right', 'left', 'uppercut', 'haymaker'], dez: ['jab', 'kick', 'cross', 'whirl'], pip: ['jab', 'cross', 'hook', 'kick'] }, traps = [];
   TL.Fight = function (H) {
     var b = H.b, S = STY[H.who], a = H.actor, act = null, n = 0, chainT = 0, buf = 0, fireT = -1, pullT = -1, pullG = null, wcd = 0, dgB = 0, pullB = 0, lineTo = null, lineK = 0, lineT = 0, quiet = 9; H.S = S; H.th = 2; H.sp = 0; H.combo = 0; H.comboT = 0; H.safe = 0; H.edge = 0; H.danger = 0; H.kos = 0; H.pw = 1;
     var snd = H.snd;
@@ -35,9 +36,9 @@
     // ---------------------------------------------------------------- the chain
     function strike() {
       var air = b.mode !== 'ground', f = pick(S.lunge, 1.7, air ? 7 : 3), low = b.ctl.dive && !air; if (chainT <= 0) n = 0; if (low) return trip(f);
-      var l = air ? AIR : S.chain, nm = l[n % l.length], last = n % l.length === l.length - 1, d = f ? Math.max(0, toward(f, v1) - f.r - (REACH[nm] * a.hs - .42)) : 0, far = d > 3.2, def = TL.Chars.MOVES[nm], lead = far ? .16 + d * .012 : 0, sp = S.sp, at = lead + (def.hit[0] + .03) / sp, dur = lead + def.dur / sp * (last ? .9 : .74); n++; chainT = dur + .55;
+      var l = air ? AIR[H.who] : S.chain, nm = l[n % l.length], last = n % l.length === l.length - 1, d = f ? Math.max(0, toward(f, v1) - f.r - (REACH[nm] * a.hs - .42)) : 0, far = d > 3.2, def = TL.Chars.MOVES[nm], lead = far ? .16 + d * .012 : 0, sp = S.sp, at = lead + (def.hit[0] + .03) / sp, dur = lead + def.dur / sp * (last ? .9 : .74); n++; chainT = dur + .55;
       if (far) { lineTo = f; lineT = 0; H.keepLine = true; snd('throw_' + H.who, .4); } if (!f) { v1.set(b.ctl.x, 0, b.ctl.z); if (v1.lengthSq() < .1) v1.set(Math.sin(b.yaw), 0, Math.cos(b.yaw)); v1.normalize(); } var dir = v1.clone(), v = f ? d / at : 2.4, was = b.v.length(), mv = null;
-      start({ f: f, dir: dir, dur: dur, kind: 'strike', nm: nm, run: function (A, dt) {
+      start({ f: f, dir: dir, dur: dur, kind: 'strike', nm: nm, air: air, lead: lead, at: at, last: last, hand: def.hand, foot: def.foot, run: function (A, dt) {
         if (!mv && A.t >= lead) { mv = a.move(nm, { speed: sp }); snd('whooshS', .3, M.rnd(.9, 1.15)); lineTo = null; H.keepLine = false; H.pose = null; if (last && H.who === 'dez') H.spinKick = .4; } if (A.t < at) { if (f && f.alive) { var q = toward(f, v0); dir.copy(v0); b.face = Math.atan2(v0.x, v0.z); var left = Math.max(0, q - f.r - (REACH[nm] * a.hs - .44)), vv = Math.min(38, left / Math.max(.03, at - A.t)); b.v.set(v0.x * vv, air ? (f.c.y - b.c.y + .1) / Math.max(.05, at - A.t) : 0, v0.z * vv); if (air) b.v.y = M.clamp(b.v.y, -20, 20); } else b.v.set(dir.x * v, air ? Math.max(-3, b.v.y - 6 * dt) : 0, dir.z * v); }
         else { if (!A.hit) { A.hit = true; if (f && f.alive && b.c.distanceTo(f.c) < f.r + 2.4) { land(f, S.dmg * (last ? 1.7 : 1), last ? air ? 'slam' : 'finish' : 'strike', dir, { sp: was + (far ? 12 : 0), how: nm }); if (last && air) { b.v.y = -16; } } else snd('whoosh', .15, 1.3); } b.v.x *= Math.exp(-9 * dt); b.v.z *= Math.exp(-9 * dt); if (air) b.v.y = last ? b.v.y - 25 * dt : M.damp(b.v.y, 0, 12, dt); if (buf > 0 && A.t > at + .10) { buf = 0; stop(); strike(); } } } });
       if (far) H.pose = function (w) { w.pull = 1; };

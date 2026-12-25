@@ -363,8 +363,11 @@ function step() {
   if (G.over) return; if (G.mode === 'run' || m && m.mode === 'score') { G.left -= DT; const c = Math.ceil(G.left); if (c !== G.lastSec && c <= 5 && c > 0) CA.fx('tick'); G.lastSec = c; if (G.left <= 0 && (!s.combo || G.left < (m ? -5 : -14))) { if (s.combo) s.bank(); for (const e of s.ev) onEvent(e, s, true); s.ev.length = 0; if (m) endMatch(); else endRun(); } } // time's up, but a combo you are in the middle of may finish
   if (G.duel) { if (!online() || NET.host()) if (G.duel.tick(now())) duelChanged(); if (G.duel.d.ph === 'over') endMatch(); }
 }
+// Making a new place holds the page up for a moment. The loading line goes over it first, for two frames, so there is a menu to read and never a frozen game. Online there is a clock to keep, so no waiting.
+let busy = 0, cover = true;
 function frame(t) {
-  requestAnimationFrame(frame); let dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; CG.U.time.value += dt; menuT += dt; const live = G.s && !G.paused;
+  requestAnimationFrame(frame); const held = busy > 0; if (held) { if (--busy && !online()) return; busy = 0; last = t; }
+  let dt = Math.min(0.1, (t - last) / 1000 || 0); last = t; CG.U.time.value += dt; menuT += dt; const live = G.s && !G.paused;
   if (live && (!screen || G.match)) { G.slow = Math.min(1, G.slow + dt * 1.4); G.acc += dt * G.slow; let n = 0; while (G.acc >= DT && n++ < 14 && G.s) { step(); G.acc -= DT; } if (n >= 14) G.acc = 0; }
   if (G.s) {
     const s = G.s, k = G.paused ? 1 : clamp(G.acc / DT, 0, 1); for (let i = 0; i < 3; i++) Pp[i] = lerp(prevP[i], s.p[i], k); if (G.cardT > 0 && ((G.cardT -= dt) <= 0 || G.count <= 0 && (I.x || I.y || I.ollie || I.flip || I.grab || I.grind)) || screen === '' && !G.cardT && !$('ready').hidden) { G.cardT = 0; $('ready').hidden = true; }
@@ -376,12 +379,12 @@ function frame(t) {
       if (!screen) CA.ride({ st: s.st, speed: s.speed(), man: s.man, metal: s.rail && s.rail.kind !== 'ledge', coping: !!s.rail && s.rail.kind === 'coping', surf: under(s), turn: clamp((s.tw || 0) / -2.2, -1, 1), brake: s.brk || 0, air: s.air, vy: s.v[1], slide: onDeck(s), indoor: !!G.B.indoor, p: s.p }); }
   } else { if (S.art) S.art.tick(dt); if (screen === 'crew' && !G.show) { const v = stand(); G.show = { view: new CG.Rider(S, look(), 2), at: [v.x, v.y, v.z, v.h] }; } else if (screen !== 'crew') hideShow(); duo(dt); if (G.show) { const a = G.show.at[3] + 0.9; G.show.view.draw({ st: 'ground', p: G.show.at, n: [0, 1, 0], f: [Math.sin(a), 0, Math.cos(a)], v: [0, 0, 0], landT: 9 }, dt); } menuCamera(menuT); if (online() && NET.auto && NET.host() && NET.now() > NET.auto && screen === 'online') { const o = CC.LEVELS[(Math.random() * 4) | 0]; Object.assign(NET.cfg, { level: o.id, mode: Math.random() < 0.7 ? 'score' : 'slam', fill: 5 }); hostStart(); } }
   for (const q in S.picks) { const m = S.picks[q]; if (m.visible) { m.rotation.y += dt * 2.2; m.position.y = m.userData.q.y + Math.sin(menuT * 2.4 + m.position.x) * 0.1; } }
-  const snd = !!G.s && !G.paused && !screen; if (G.snd && !snd) CA.ride({ st: '' }); G.snd = snd; if (!G.paused) FX.tick(dt); S.render(foc, { speed: G.s && !G.paused && !CALM ? clamp((G.s.speed() - 8) / 9, 0, 1) : 0 });
+  const snd = !!G.s && !G.paused && !screen; if (G.snd && !snd) CA.ride({ st: '' }); G.snd = snd; if (!G.paused) FX.tick(dt); if (S.fresh() && !held && !online()) { if (G.snd) CA.ride({ st: '' }); G.snd = false; busy = 2; cover = true; document.body.classList.add('busy'); return; } S.render(foc, { speed: G.s && !G.paused && !CALM ? clamp((G.s.speed() - 8) / 9, 0, 1) : 0 }); if (cover) { cover = false; document.body.classList.remove('busy'); }
 }
 addEventListener('resize', S.size); if (window.visualViewport) visualViewport.addEventListener('resize', S.size);
 
 // ---------- start ----------
-CA.set(Object.assign({ low: S.low }, SET)); toMenu(); $('load').remove(); show('title'); requestAnimationFrame(frame);
+CA.set(Object.assign({ low: S.low }, SET)); toMenu(); show('title'); requestAnimationFrame(frame);
 { const h = /^#gr-([a-z0-9-]{1,17})$/.exec(location.hash); if (h) { show('online', 1); drawLobby(); $('room').value = h[1]; setMsg('You were invited. Type your name and join.'); if (partyRoomCode(h[1]) && $('name').value) goOnline(h[1]); } } function partyRoomCode(c) { return /^p[a-hjkmnp-z2-9]{6}$/.test(c); }
 if (LOCAL) window.__cc = { G, S, C, CC, CG, begin, startLocal, show, NET, PROG, SET, held, stepN(n, f) { for (let i = 0; i < n; i++) { if (f) f(i); step(); } }, noCard: () => { G.cardAt = 0; go(); }, info: () => S.R.info.render, camera, KB };
 })();

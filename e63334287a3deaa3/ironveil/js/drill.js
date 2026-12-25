@@ -52,6 +52,8 @@
     const far = s.cover && s.path && Math.hypot(s.cover.x - s.x, s.cover.z - s.z) > 0.9;
     if (!far && s.speed < 1.5 || MO.time - s.dryT > T.wait) { go(s, s.kind === 's' ? 'mag' : s.kind === 'f' ? 'enbloc' : 'clip'); s.dryT = 0; if (s.cover) { s.cover.up = false; s.cover.t = Math.max(s.cover.t, s.dr.dur + 0.3); s.cover.until = Math.max(s.cover.until, MO.time + s.dr.dur + 2); } else if (s.strafeT !== undefined) s.strafeT = Math.max(s.strafeT, s.dr.dur); }
     return true; };
+  /* nothing to do: he tries his bolt (tells.js) */
+  D.check = (s) => { go(s, 'bolt'); s.dr.dur = 1.3; };
   D.busy = (s) => !!s.dr && s.dr.k !== 'bolt' && !s.dr.full;
   /* he is dead, or gone: the magazine back in its place */
   D.end = (s) => { if (s.dr) { s.dr = null; rest(s); } };

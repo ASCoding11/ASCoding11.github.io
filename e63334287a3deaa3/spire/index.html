@@ -3200,10 +3200,12 @@ function showAd(id){
 //  Main loop
 // =====================================================================
 const _rt=new V3();
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Per-frame feel: speed lines and a wider view when you're flying fast, dust when running, the sky by height, coins.
 function juice(dt,x,y,z){
   const live=playing()&&!me.dead&&!G.respawnAt&&!G.spec,spd=Math.hypot(me.vx,me.vz);
-  const k=live?clamp(Math.max((spd-8.6)/3.5,(-me.vy-27)/14),0,1):0;
+  const k=live&&!CALM?clamp(Math.max((spd-8.6)/3.5,(-me.vy-27)/14),0,1):0;
   G.spdK=(G.spdK||0)+(k-(G.spdK||0))*(1-Math.exp(-dt*(k>(G.spdK||0)?10:4)));
   const sp=$('speed');
   if(G.spdK>.03){if(sp.style.display!=='block')sp.style.display='block';sp.style.opacity=(G.spdK*.7).toFixed(2);sp.style.transform='rotate('+(Math.random()*9).toFixed(1)+'deg)'}

@@ -140,6 +140,13 @@ enemy still in, wherever it is (`huntTarget`), and Duos guards join in once thei
 someone across a gap it can't bridge gives up on them for 10 s (`ai.ign`) instead of standing there; a bot stranded
 with no blocks drops into the clouds to wake up at home while its bed stands.
 
+**Who bots fight, and when they don't** (`BB`, a pure block between `// [BOT CHOICES` and `// BOT CHOICES]`, checked by
+`node e63334287a3deaa3/bunkfall/tests/bots-check.js`): Easy picks the nearest foe, exactly as before. Normal and Hard
+(`botFoe`) prefer whoever they're already fighting, whoever is hitting them, anyone by their own bed and anyone low on
+health (only within 14 blocks, where a player sees the health bar too), don't bridge out to someone across a gap who
+isn't bothering them (`BB.leave`, `gapTo`; also once the bed they raided is gone), and finish breaking a bed when it will
+be done before the foe arrives (`BB.finish`). None of this is sent or saved, so old and new pages can share a room.
+
 **Online:** each player writes only `rooms/bf-<code>/players/<uid>` (`n`, `j` join time, `t` team, `x y z h p`,
 `hp`, `a` alive, `o` out, `it` held item (an index into `ITEMS`; new items only go on the end), `bl`/`ar` tiers,
 `sw` swing counter, `kl`/`fk`/`bd` scores, `sn` 1 sneaking + 2 drawing a bow (the last number of each bot in `bt` is

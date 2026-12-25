@@ -39,8 +39,16 @@ Nothing is for sale.
   added there. Loading is mostly the driver compiling programs, so surfaces share them: a number that differs from one
   surface to the next goes in a uniform (`uGm`, the wall paint's `uTk`), never into the code, and `CG.surf`'s `prog`
   names the code when several keys share it. Errors in programs are only asked about on a local address, because asking
-  makes loading wait. High adds soft shade in corners, glow, a slight blur
-  at the edges at speed and film grain. Low has none of those and no bumps, but the same light and colours.
+  makes loading wait. A see-through surface seen from both sides needs `forceSinglePass`, or it costs a second program.
+- **Loading** (December 2026). The menus come first and the place is painted behind them. The slow painting (`bake`, the
+  sky, the still shadow) waits in `JOBS` in `look.js`, put there with `later`, until the first `S.render`; `S.fresh()`
+  says a place has not been drawn yet. `frame` in `main.js` sees that, puts `busy` on the body (the dark cover with
+  "Waxing the curbs…", under the menus and over the park), lets the browser show it for two frames and then does it all
+  in one go. The run clock stands still meanwhile. Spreading the work over more frames was tried and took 5 s longer.
+  In a match the place is drawn straight away with no cover, so online starts keep their timing. The light map for
+  shiny things is made without three's extra blur (`fromScene(es, 0, …)`): it looked the same and cost about half a second.
+- **High and Low.** High adds soft shade in corners, glow, a slight blur at the edges at speed and film grain. Low has
+  none of those and no bumps, but the same light and colours.
 - **The places** (`gfx.js`). `KINDS` are the materials, `PLACES` what lies beyond each fence, `PROPS` what stands inside
   it. `Pile` gathers every still thing into one mesh for each material and part of the map (one part on Low), so a new
   prop goes through it and not into a mesh of its own. `MK.at` takes its three sizes as separate numbers: an array gives
@@ -105,7 +113,11 @@ Nothing is for sale.
   level itself (`S.B.w`), hands first, then a slide, and it gets up before the game puts the skater back; `Patch` is
   the ground near it and `Loose` the board going its own way. How long a fall lasts is still `core.js`'s business. It needs
   `MK.human`'s 17 bone names and the board's `userData.deck`, `trucks` (front, back) and `wheels`. `FAT` is how thick the
-  body is for falls: raise it if bodies get thicker. Known: a limb can clip a ledge's edge for a few frames.
+  body is for falls: raise it if bodies get thicker. Arms, legs and the two sides of
+  the back also stop at edges between the points (`Fall.edges`, list in `LIMBS`): an edge cuts a limb when a ray along it goes in through
+  one face and comes out through another. The drawn elbow and knee are cleared the same way in `hinge`, which only changes the picture,
+  never how long a fall lasts. Every correction there is eased (joint turn speed, the push on a hand or foot, the ground height while
+  getting up), because an instant one shows as a one-frame jump. Known: about 1 fall in 200 beside a ledge still clips by a few cm.
 - **Goals.** Ten a level, 40 in all, and the total opens levels (0, 3, 8, 15), crew, boards and outfits. Score goals
   only count in a run; the rest also count in free skate; none count in battles. They are saved by their place in
   the level's `goals` list, so add new ones at the end and never reorder them.

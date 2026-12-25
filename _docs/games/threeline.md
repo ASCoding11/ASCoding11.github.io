@@ -18,7 +18,7 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 
 - **Files:** plain scripts in `js/`, all on `window.TL`: `body.js` (moving: the pendulum, wall runs, dives; every
   number is there, and `tests/sim.js` checks it without a picture), `lines.js` (what a line may hold: only real
-  walls and beams), `hero.js`, `flow.js` and `holds.js` (how the body follows on and climbs), `fight.js`, `foes.js`, `machines.js` (bosses), `mates.js` (the other two), `geo.js`
+  walls and beams), `hero.js`, `flow.js`, `stand.js` and `holds.js` (how the body follows on, stands about and climbs), `fight.js`, `foes.js`, `machines.js` (bosses), `mates.js` (the other two), `geo.js`
   and `city.js` (buildings: one material, a block to a draw), `street.js`, `cam.js`, `kit.js` and `levels/base.js`
   (what chapters are written with), `script.js` (every spoken line), `recaps.js` (what a skipped scene comes down to), `es.js` (Spanish), `sound.js`, and
   `levels/ch1.js` to `ch5.js`. The renderer and animation began as another of the site's games; these copies are its
@@ -57,7 +57,12 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   hero in under 3 m, planted and leaning back (`halt`). A run along a wall ends in a hop off it, ready for the next line; only
   somebody pushing into the wall goes on creeping up it. The body has to face the way it goes in every direction: for a day the turn sat
   behind a comment in `H.draw`, and film strips of somebody running straight ahead did not show it, so film `turn` and `bend` too. Each hero has a chain of four blows of their own (`STY` in `js/fight.js`), and a
-  flying kick is wound up on the way and lands with the blow. Clips from the site's animation engine are baked in by
+  flying kick is wound up on the way and lands with the blow. In the air the chain is its own (`AIR`): shapes in `js/poses.js`
+  (`blow`, `sweep`, `spike`) turn the whole body from one blow to the next, legs and all, because the ground clips keep the legs still.
+  A move's `mark` in `js/chars.js` is the moment in the clip when the foot or fist is furthest out, and the clip is timed so the hit
+  lands on it; Dez's `whirl` and Pip's `hopKick` had the wrong moment and hurt somebody after the foot had gone by. A move with
+  `turns` spins the body round, so the next one blends in over longer. `tests/moves.js` measures both chains: how far the fist or foot
+  is from him when it hurts, and how much a limb turns in one frame. Clips from the site's animation engine are baked in by
   `../groundbreaker/tools/moves/bake.js threeline`; raise `ANIM_VERSION` in `js/chars.js` after baking.
 - **Somebody new to it** (December 2026; `tests/newplayer.js` holds the keys a first-timer holds: forward, Shift, a slow hand on the
   mouse): before, they swung into walls, crept along them and flew past the hoops, 1 to 3 a minute; now 6 to 20 (it differs by a third from run to run). What did it, and has to
@@ -73,6 +78,17 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   only. So a new scene needs a recap and its Spanish; without one it cannot be skipped. Functions in the list of a scene still run
   when it is skipped, anything else the game needs belongs in `place`. A press in the first half second does not count (a jump under
   way). Lines that were cut from the scenes are still in `script.js` with their voices.
+- **Standing about** (December 2026; `js/stand.js`, `tests/moves.js`): each hero stands in a way of their own over the captured idle
+  (`standMarlow` broad, arms off his body; `standDez` on one leg, hands never quite still; `standPip` hand on her hip), with numbers in
+  `way.stand` in `js/hero.js`. They breathe, move their weight and keep it there, look at things and look back, and every so often do a
+  habit: a captured clip, for which the top half of the stance makes way (without that, no hand reached the sleeve it should brush).
+  Lengths and sizes are new each time, nothing swings on a clock. It is gone within a third of a second of setting off. Guards and
+  bosses have no `actor.stand` and stand as before.
+- **Squaring up** (December 2026; `js/stand.js`, `tests/moves.js`, `tests/film.js` strips `square` and `circle`): with an enemy near, each
+  hero has a guard of their own, where all three used to share one: Marlow broad and low with open hands (`guardMarlow`), Dez side-on
+  with the front hand loose (`guardDez`), Pip small and springy with both fists by her cheeks (`guardPip`). The numbers are `guard` in
+  `way.stand` in `js/hero.js`; `fist` is how far the hands close, through `actor.fists`. A blow takes the guard to nothing at once and
+  it comes back after; it is off in the air, at a run, on a line and while aiming, and gone a fifth of a second after nobody is left.
 - **Blows that land** (December 2026; `tests/moves.js`): whoever is hit is knocked by the blow itself (`HITS` in `js/chars.js`: back,
   head and hips are weights on springs, each kind of blow its own way, over feet that stay), so a new blow needs a line there, one in
   `REACH` (`js/fight.js`: how near it wants to be; without it the fists stopped half a metre short) and `strikeAt` puts it on the face or the
