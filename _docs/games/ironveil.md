@@ -945,7 +945,7 @@ of uneven length round a small white-hot core, and a ragged flame thrown forward
 0.7 of the size (not in Warzone), and a few grey puffs follow it (`F.shotSmoke`, five for a rifle, two for the
 Thompson). Until then it was a round yellow glow that covered what you shot at. Test: `tests/shot.js`. A soldier's
 flash (25 December 2026, `F.flash` in `fx.js`, `EN.flash` and `showShot` in `enemy.js`; the campaign's enemies, your
-squad and the tank's machine guns; Warzone's players have none yet, only the light) is the same kind of fire at the end
+squad, the tank's machine guns and Warzone's practice soldiers; Warzone's players and bots have none, only the light) is the same kind of fire at the end
 of his barrel, drawn once he is posed, with a little smoke; past 12 m it swells to 0.9 m so it is as easy to see as the
 round yellow ball it replaced, which hung in front of his chest; your own men had no flash at all. Only what you see
 moved to the muzzle (flash, light, smoke, the tracer's start): the round is still traced from where `shoot()` always
