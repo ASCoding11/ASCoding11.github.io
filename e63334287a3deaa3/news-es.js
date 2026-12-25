@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Home page: the most played games and the newest ones, up front": "Página de inicio: los juegos más jugados y los más nuevos, en primer plano",
+    "The six games on the home page are now the four most played (Slipstream, Shell Crackers, Updraft and Chromaflage) and the two newest (Long Hunt and Blitzline).": "Los seis juegos de la página de inicio son ahora los cuatro más jugados (Slipstream, Shell Crackers, Updraft y Chromaflage) y los dos más nuevos (Long Hunt y Blitzline).",
     "Rimshot: calmer with reduced motion": "Rimshot: más calma con movimiento reducido",
     "If your device is set to reduce motion, the arena no longer shakes or flashes on big shots.": "Si tu dispositivo está configurado para reducir el movimiento, la cancha ya no tiembla ni destella con los grandes tiros.",
     "Rimshot": "Rimshot",
