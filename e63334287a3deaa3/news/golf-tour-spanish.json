@@ -1,0 +1,13 @@
+{
+  "kind": "fix",
+  "title": "Golf Tour speaks Spanish",
+  "tags": ["Golf Tour"],
+  "items": [
+    "Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results."
+  ],
+  "es": {
+    "Golf Tour speaks Spanish": "Golf Tour ya habla español",
+    "Golf Tour": "Golf Tour",
+    "Set the site to Spanish and Golf Tour follows: menus, how to play, your caddie, scorecards and results.": "Pon el sitio en español y Golf Tour también cambia: menús, cómo jugar, tu caddie, tarjetas y resultados."
+  }
+}
