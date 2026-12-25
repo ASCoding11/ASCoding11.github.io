@@ -102,6 +102,10 @@ peds-play, register, real, cuts.
 
 With a real browser: `tests/play.js` and `tests/story-play.js` use Playwright, as their first lines say. That is the better way.
 
+Sizes to look at for a phone held sideways: 844 x 390, and with the browser's bars on 844 x 340, 667 x 325 and 640 x 300 (the lowest there is). `tests/screens/busy.js`, `choice.js`, `menus.js` and
+`goals.js` with `TOUCH=1 LANG=es` find what lies on something else or leaves the screen. Under 322 px high Sneak and the swap in a car have places of their own (`game.css`), and under 345 px the
+buttons nobody needs in a talk step aside for the answers.
+
 Without one, as it was done here: `tools/lead/nobrowser/run.sh` (read its top). `playwright/` there is a stand-in that loads the
 page in Node with jsdom, a canvas package and headless `gl`, so tests run the real game code without drawing; `GL=1` draws the 3D
 view into pictures, without the panels over it. Two or three at once are enough: more ran out of memory at 15 GB, and a test killed

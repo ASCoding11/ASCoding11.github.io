@@ -254,6 +254,8 @@ body.touch #speed{right:auto;left:calc(var(--l) - 8px);bottom:auto;top:calc(var(
 @media (max-width:340px){ #tMap{width:76px;height:76px} body{--k:.78} body.touch #hud{grid-template-columns:76px minmax(0,1fr) 40px} body.touch #minimap{width:76px;height:76px} body.touch #card b{font-size:28px} body.touch #objective span{font-size:13px} }
 @media (min-width:760px) and (min-height:700px){ body{--k:1.2} body.touch #hud{--m:20px} #tMap{left:max(20px,env(safe-area-inset-left));top:max(20px,env(safe-area-inset-top))} }
 @media (max-height:335px){ body{--k:.9} }
+/* (a small phone sideways with the browser's bars on it: the right edge has no room for all of them. Sneak goes between Hit and Throw, the swap in a car beside View) */
+@media (max-height:321px){ #tStealth{--x:197px;--y:180px} body.driving #tSwitch{--x:172px;--y:189px;top:auto;right:calc(150px*var(--k) + env(safe-area-inset-right));bottom:calc(167px*var(--k) + env(safe-area-inset-bottom))} }
 
 /* ---------- between places: the picture goes dark while the streets there come in */
 #fade{position:fixed;inset:0;z-index:25;background:#0a0d11;opacity:0;pointer-events:none;transition:opacity .35s} #fade.on{opacity:1;pointer-events:auto}
@@ -484,6 +486,9 @@ body.touch #touch :is(#tFire,#tAim,#tJump,#tCover,#tReload,#tMelee,#tThrow,#tSte
 @media (orientation:landscape) and (max-height:350px){ body.touch #tel .ring{zoom:.86} }
 /* four long answers and the line they answer need the whole height of a phone on its side: the use button waits until you have chosen */
 @media (orientation:landscape) and (max-height:480px){ body.touch.use:not(.driving):has(#choice.on) #hud{padding-bottom:max(12px,env(safe-area-inset-bottom))} body.touch:not(.driving):has(#choice.on) #tUse{visibility:hidden} }
+/* lower still: four answers of two lines and what was said need all of the height, so they get the place of the buttons nobody needs in a talk */
+@media (orientation:landscape) and (max-height:345px){ body.touch:has(#choice.on) #hud{padding-right:calc(192px*var(--k) + env(safe-area-inset-right))} body.touch #choice{gap:2px} body.touch #choice button{font-size:15px;min-height:44px;padding:3px 12px}
+  body.touch:has(#choice.on) #touch :is(#tWheel,#tMelee,#tReload,#tStealth){opacity:0!important;visibility:hidden} body.touch.driving:has(#choice.on) #touch :is(#tAim,#tHorn,#tSwitch){opacity:0!important;visibility:hidden} }
 /* a low upright phone (the browser's bars on). The use button stands right over the thumb's buttons and the gun's plate over it. While a goal is new and somebody talks there is no room for all: the turn sign, the
    gun's plate and the radio wait. A hint stands over the steering thumb, in the speed's place */
 @media (orientation:portrait) and (max-height:700px){
