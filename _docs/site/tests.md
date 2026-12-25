@@ -2,8 +2,8 @@
 
 `_tests/` · [All notes](../../README.md)
 
-Automatic tests for the games, so a change can't quietly break an old one. They need Node and Playwright, nothing else, and
-`_tests/` is never published (GitHub Pages leaves out folders that start with an underscore).
+Automatic tests for the games, so a change can't quietly break an old one. They need Node and Playwright, nothing else. No page
+loads anything from `_tests/`; ascoding11.com does serve its files as plain text, like `_docs/`, so nothing private goes in it.
 
 ```
 node _tests/run.mjs                 every game that has a test
