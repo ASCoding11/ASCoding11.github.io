@@ -60,6 +60,8 @@ world.place(body, crateMesh);
   Make a few once and reuse them. Values that `Get...()` hands back are not yours to destroy; copy the numbers out at once.
 - Players: use `Jolt.CharacterVirtual`, not a box with forces. Cars: `VehicleConstraint`. Jolt's own examples
   (`character_virtual.html`, `vehicle_wheeled.html` in github.com/jrouwe/JoltPhysics.js) show the calls.
+- An older game with its own walls and bullets doesn't have to change them: Longspur's `js/loose.js` lets Jolt move the barrels
+  and has the game's own collider follow each one, and only simulates what has been touched.
 - Online games: one player's computer or the existing room logic still decides what happened. Physics on two computers
   drifts apart, so send positions as now (`netsmooth.js`) and use Jolt for local debris.
 
@@ -84,7 +86,10 @@ const p = agent.position();
   time equals the step. Use the one-number form and `agent.position()`.
 - `requestMoveTarget` looks only 1 m around the goal. Put the goal through `findClosestPoint` first on hilly ground.
 - The path floor is approximate, so set feet from the real ground height.
-- Big maps: `threeToTiledNavMesh`. Doors and walls that change: `threeToTileCache`.
+- **Big maps, or walls the game keeps as circles and boxes:** `Engine.pathWorld(Recast, {...})` makes the walkable map one
+  square at a time, only where someone is walking (about 10 ms a square of 48 m), and can make one again when something
+  solid moves. What it wants is written above it in `lib/engine/engine.js`; copy from Longspur's `js/paths.js`.
+- Doors and walls that change often: `threeToTileCache`.
 
 ## Lighter copies: meshoptimizer
 

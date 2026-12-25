@@ -54,10 +54,26 @@ namespace, `LS`, one file per system in `js/`, each registering with
 feel number, the style brief), `land.js` (heights, places, trails, colliders), `gfx.js` (renderer, HDR pass, haze,
 High/Medium/Low and auto quality), `sky.js`, `terrain.js`, `flora.js`, `trees.js`, `build.js` (every building and
 prop), `animals.js`, `motion.js` (how people move), `arms.js` (the three guns as shapes), `people.js` (people's
-bodies, faces and clothes), `folk.js` (people and horses as things in the world), `player.js`, `guns.js`, `life.js`
-(townsfolk, the gang's fighting, wildlife), `story.js`, `hud.js` (HUD, title, pause, how to play, settings, the
+bodies, faces and clothes), `folk.js` (people and horses as things in the world), `player.js`, `guns.js`, `loose.js`
+(barrels, crates and bottles that move), `paths.js` (finding the way), `life.js` (townsfolk, the gang's fighting, wildlife), `story.js`, `hud.js` (HUD, title, pause, how to play, settings, the
 paper map, shops, touch controls), `audio.js`, `main.js`. Systems talk through `LS.on` / `LS.emit` and cope with
 each other missing.
+
+**Finding the way** (`js/paths.js`, December 2026): townsfolk and outlaws walk round buildings, fences, rocks and trunks and
+step aside for each other, and outlaws on horses ride round them to reach you; before, everyone walked straight at things.
+It uses Recast from the shared engine tools (`Engine.pathWorld` in `/lib/engine/engine.js`): squares of 48 m, made only
+where someone is walking, about 10 ms each here (the town's are made while the title is up). `life.js` calls
+`LS.paths.go`, so anything new that walks should too. Wildlife still steers for itself.
+
+**Loose things** (`js/loose.js`, December 2026): the 22 barrels, 44 crates and 44 bottles are no longer part of the
+buildings' meshes. `build.js` lists them in `LS.town.loose`; `loose.js` draws them (one draw call a kind) and, once one is
+shot, walked into or ridden into, moves it with Jolt Physics from the engine tools. Bottles break, the six on the story's
+fence too. **What stops people and bullets is still `LS.col`**: each barrel and crate owns one collider, which follows it
+(`col.move`), and the path squares there are made again when it comes to rest. Nothing is simulated until touched. Where
+things end up isn't saved: a new game or Continue puts them back.
+
+Both tools are fetched while the game loads (1.1 MB more to download) but never waited for. If one can't be fetched, people
+walk straight at things and barrels stand still, as before; the `world` part of the check covers that.
 
 **Controls:** W A S D, mouse to look, Shift run or gallop, Space crouch, C slow to a walk, E mount, get down, talk,
 open and skin, H whistle, right mouse aim, left mouse fire, R reload, Q Steady, 1 2 3 guns, F tonic, M map (click it
@@ -70,7 +86,7 @@ a phone held sideways (bars under the compass, spoken lines at the bottom) and u
 in parts (`parts()` in `hud.js`) so the box stays small.
 
 **Testing:** `tests/play-check.js` (Playwright; serve the repo, then `BASE=http://127.0.0.1:8977 node
-e63334287a3deaa3/longspur/tests/play-check.js [menus] [touch] [story]`) watches the loading screen, clicks through
+e63334287a3deaa3/longspur/tests/play-check.js [menus] [touch] [story] [world]`) watches the loading screen, clicks through
 the menus, shops, going down and Continue, drives the touch controls with real touches at seven screen sizes and
 checks that nothing on the HUD overlaps, and has a scripted player finish all five jobs and a poster (it tops the
 player's health up, so it shows the jobs can be finished, not that they are fair). In a browser driven by a script
