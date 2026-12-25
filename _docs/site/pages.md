@@ -28,3 +28,6 @@ game keep their own looks.
 a game page's type link (`.kicker a`) and the Marketplace's "Rules and fees" fold-out room to tap that can't be seen,
 about 40 px tall, inside `@media (pointer:coarse)`. The words keep their size and place. A new small link that stands
 on its own should get the same.
+
+**Very narrow phones** (340 px and under, such as a folding phone's outer screen): a long web or email address inside
+`.guide` text wraps, so the page never slides sideways.
