@@ -189,15 +189,24 @@ const TINT = CG.TINT = { school: { rail: '#ffffff' }, plaza: { asphalt: '#dadbe2
 const QUAD = 'varying vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
 let RD = null; const qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1), qg = new T.BufferGeometry(); qg.setAttribute('position', new T.Float32BufferAttribute([-1, -1, 0, 3, -1, 0, -1, 3, 0], 3)); const qm = new T.Mesh(qg); qm.frustumCulled = false; qs.add(qm);
 const pass = (frag, uni, o) => new T.ShaderMaterial(Object.assign({ vertexShader: QUAD, fragmentShader: 'varying vec2 vUv;\n' + frag, uniforms: uni || {}, depthTest: false, depthWrite: false, toneMapped: false }, o));
-const run = (m, rt) => { qm.material = m; RD.setRenderTarget(rt); RD.render(qs, qc); };
+const run = (m, rt) => { if (rt && !rt.ready) { const t = rt.texture, g = t.generateMipmaps; t.generateMipmaps = false; RD.initRenderTarget(rt); t.generateMipmaps = g; rt.ready = true; } /* or its small copies are made twice, once of nothing */ qm.material = m; RD.setRenderTarget(rt); RD.render(qs, qc); };
 const target = (w, h, o) => new T.WebGLRenderTarget(w, h, Object.assign({ depthBuffer: false, wrapS: T.RepeatWrapping, wrapT: T.RepeatWrapping, minFilter: T.LinearMipmapLinearFilter, magFilter: T.LinearFilter, generateMipmaps: true, anisotropy: 8 }, o));
-const baked = {};
+const baked = {}, prep = {}, TWO = {}; let NRM = null, COPY = null; // TWO: the working picture for each size, thrown away once a place is ready
+const MISS = (name) => MATS[name] || MATS.conc, sizeOf = (name) => LOW ? 512 : name === 'bricktower' ? 2048 : 1024;
+// One small program for each surface. High paints two pictures at once: colour and roughness, and height with the rest, which NRM turns into bumps.
+const recipe = (name) => new T.ShaderMaterial({ glslVersion: T.GLSL3, vertexShader: QUAD, depthTest: false, depthWrite: false, toneMapped: false, fragmentShader: `varying vec2 vUv; layout(location = 0) out highp vec4 o0; ${LOW ? '' : 'layout(location = 1) out highp vec4 o1;'}\n` + NOISE + `void M(vec2 u, out vec3 c, out float r, out float h, out float a, out float e) { c = vec3(0.5); r = 0.8; h = 0.0; a = 1.0; e = 0.0; ${hex(MISS(name)[2])} }
+  void main() { vec3 c; float r, h, a, e; M(vUv, c, r, h, a, e); o0 = vec4(sqrt(clamp(c, 0.0, 1.0)), clamp(r, 0.05, 1.0)); ${LOW ? '' : 'o1 = vec4(h * 100.0, a, e, 1.0);'} }` });
+// Start every program a place needs at once: the graphics driver compiles them side by side instead of one after another.
+CG.warm = (names) => { const G = new T.Scene(), l = []; for (const n of names) { const k = n + (LOW ? 'L' : ''); if (!MATS[n] || baked[k] || prep[k]) continue; const m = new T.Mesh(qg, prep[k] = recipe(n)); m.frustumCulled = false; G.add(m); l.push(m); } if (l.length) RD.compile(G, qc); };
 function bake(name) { // the two pictures of a surface, made the first time it is needed
-  const key = name + (LOW ? 'L' : ''); if (baked[key]) return baked[key]; const [S, k, code] = MATS[name] || MATS.conc, n = LOW ? 512 : name === 'bricktower' ? 2048 : 1024, a = target(n, n), b = LOW ? null : target(n, n);
-  const head = NOISE + `void M(vec2 u, out vec3 c, out float r, out float h, out float a, out float e) { c = vec3(0.5); r = 0.8; h = 0.0; a = 1.0; e = 0.0; ${hex(code)} }\n`;
-  const A = pass(head + 'void main() { vec3 c; float r, h, a, e; M(vUv, c, r, h, a, e); gl_FragColor = vec4(sqrt(clamp(c, 0.0, 1.0)), clamp(r, 0.05, 1.0)); }'); run(A, a.texture ? a : a); A.dispose();
-  if (b) { const B = pass(head + `void main() { vec3 c; float r, h, a, e, h0, hx, hy, t; vec2 d = vec2(${(1 / n).toFixed(7)}, 0.0); M(vUv, c, r, h0, a, e); float a1 = a, e1 = e; M(fract(vUv + d.xy), c, r, hx, t, e); M(fract(vUv + d.yx), c, r, hy, t, e); vec2 g = (h0 - vec2(hx, hy)) / ${(S / n).toFixed(6)} * ${k.toFixed(2)}; g /= max(1.0, length(g) / 1.6); vec3 v = normalize(vec3(g, 1.0)); gl_FragColor = vec4(v.xy * 0.5 + 0.5, a1, e1); }`); run(B, b); B.dispose(); }
-  RD.setRenderTarget(null); return (baked[key] = { a: a.texture, b: b && b.texture, S });
+  const key = name + (LOW ? 'L' : ''); if (baked[key]) return baked[key]; const [S, k] = MISS(name), n = sizeOf(name), a = target(n, n), A = prep[key] || recipe(name); delete prep[key]; let b = null;
+  if (LOW) run(A, a); else {
+    let two = TWO[n]; if (!two) { two = TWO[n] = target(n, n, { count: 2, minFilter: T.NearestFilter, magFilter: T.NearestFilter, generateMipmaps: false, anisotropy: 1 }); two.textures[1].type = T.HalfFloatType; } run(A, two); b = target(n, n);
+    if (!COPY) COPY = pass('uniform sampler2D t; void main() { gl_FragColor = texelFetch(t, ivec2(gl_FragCoord.xy), 0); }', { t: { value: null } }); COPY.uniforms.t.value = two.textures[0]; run(COPY, a);
+    if (!NRM) NRM = pass('uniform sampler2D t; uniform vec2 q; void main() { ivec2 p = ivec2(gl_FragCoord.xy), z = textureSize(t, 0); vec4 c = texelFetch(t, p, 0); vec2 g = (c.r - vec2(texelFetch(t, ivec2((p.x + 1) % z.x, p.y), 0).r, texelFetch(t, ivec2(p.x, (p.y + 1) % z.y), 0).r)) * 0.01 * q.x; g /= max(1.0, length(g) / 1.6); vec3 v = normalize(vec3(g, 1.0)); gl_FragColor = vec4(v.xy * 0.5 + 0.5, c.g, c.b); }', { t: { value: null }, q: { value: new T.Vector2() } });
+    NRM.uniforms.t.value = two.textures[1]; NRM.uniforms.q.value.set(n / S * k, 0); run(NRM, b);
+  }
+  A.dispose(); RD.setRenderTarget(null); return (baked[key] = { a: a.texture, b: b && b.texture, S });
 }
 function bakeShared() { // noise for stains that never repeat, and fine grain for anything close to the lens
   if (U.uNz.value) return; const a = target(256, 256), b = target(512, 512), A = pass(NOISE + 'void main() { gl_FragColor = vec4(fb(vUv, vec2(4.0)), fb(vUv + 0.37, vec2(6.0)), fb(vUv + 0.71, vec2(16.0)), h1(floor(vUv * 256.0))); }'); run(A, a); A.dispose();
@@ -270,6 +279,7 @@ CG.stage = function (canvas, q) {
   // the light of a place. B.indoor: the sky is only seen through the roof lights
   let skyRT = null, envRT = null, dome = null;
   S.light = function (id, B) {
+    if (B && B.mesh) CG.warm(Object.keys(B.mesh));
     const L = S.L = LIGHT[id] || LIGHT.park; S.dir.set(...L.dir).normalize(); U.uSunD.value.copy(S.dir); const sc = lin(L.sunC); U.uSunC.value.set(sc[0], sc[1], sc[2]).multiplyScalar(L.sunK * 0.5); sun.color.setRGB(sc[0], sc[1], sc[2]); sun.intensity = L.sunK; U.uHaze.value = L.haze; U.uEx.value = L.ex; U.uCon.value = L.con; U.uSat.value = L.sat; U.uWarm.value.set(...lin(L.warm)); U.uCool.value.set(...lin(L.cool)); U.uIn.value = B && B.indoor ? 1 : 0;
     if (!skyRT) skyRT = target(low ? 1024 : 2048, low ? 512 : 1024, { type: T.HalfFloatType, wrapT: T.ClampToEdgeWrapping, anisotropy: 1 }); const V = (h) => ({ value: new T.Vector3(...lin(h)) }), m = pass(SKY, { uD: { value: S.dir }, uZen: V(L.zen), uHor: V(L.hor), uHo2: V(L.hor2), uGlow: V(L.glow), uCl: V(L.cloudC), uGnd: V(L.gnd), uCloud: { value: L.cloud }, uK: { value: L.skyK } }); run(m, skyRT); m.dispose(); R.setRenderTarget(null); U.uSkyT.value = skyRT.texture;
     if (!dome) { dome = new T.Mesh(new T.SphereGeometry(500, 32, 16), new T.ShaderMaterial({ side: T.BackSide, depthWrite: false, fog: false, toneMapped: false, uniforms: U, vertexShader: DOME.v, fragmentShader: DOME.f(low) })); dome.renderOrder = 6; dome.frustumCulled = false; scene.add(dome); } S.sky = dome;
@@ -292,7 +302,7 @@ CG.stage = function (canvas, q) {
     Object.assign(smCam, { left: a[0], right: a[1], bottom: a[2], top: a[3], near: 1, far: 420 }); smCam.position.copy(S.dir).multiplyScalar(210); smCam.up.copy(up); smCam.lookAt(0, 0, 0); smCam.updateProjectionMatrix(); smCam.updateMatrixWorld();
     const undo = []; G.updateMatrixWorld(true); G.traverse((o) => { if (!o.isMesh && !o.isLine && !o.isPoints && !o.isSprite) return; if (o.castShadow && !o.userData.live && o.visible) { undo.push([o, o.material]); o.material = o.customDepthMaterial || depthM; } else if (o.visible) { undo.push([o, null]); o.visible = false; } });
     const old = R.shadowMap.enabled; R.shadowMap.enabled = false; R.setRenderTarget(smRT); R.clear(); R.render(G, smCam); R.setRenderTarget(null); R.shadowMap.enabled = old; for (const [o, m] of undo) if (m) { o.material = m; o.castShadow = false; } else o.visible = true;
-    U.uSM.value = smRT.depthTexture; U.uSMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.4996, 0, 0, 0, 1).multiply(smCam.projectionMatrix).multiply(smCam.matrixWorldInverse); U.uSMpx.value.set(1 / W, 1 / H); U.uSMon.value = 1;
+    U.uSM.value = smRT.depthTexture; U.uSMat.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.4996, 0, 0, 0, 1).multiply(smCam.projectionMatrix).multiply(smCam.matrixWorldInverse); U.uSMpx.value.set(1 / W, 1 / H); U.uSMon.value = 1; S.cold = true; for (const n in TWO) { TWO[n].dispose(); delete TWO[n]; }
   };
 
   // ---------- the finished picture (High): soft shade in corners, glow, speed, film ----------
@@ -309,7 +319,7 @@ CG.stage = function (canvas, q) {
     const OUT = pass(`uniform sampler2D tS, tA, tG; uniform float uSpeed, time, uFlash; uniform vec2 px; ${FINISH} float hh(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
       void main() { vec2 d = vUv - vec2(0.5, 0.46); float e = dot(d, d); vec3 c = texture2D(tS, vUv).rgb; if (uSpeed > 0.01) { float k = uSpeed * smoothstep(0.07, 0.42, e) * 0.05, j = hh(gl_FragCoord.xy + time) * 0.6 + 0.4, w = 1.0; for (int i = 1; i <= 6; i++) { c += texture2D(tS, vUv - d * k * (float(i) - 1.0 + j)).rgb; w += 1.0; } c /= w; }
         float a = texture2D(tA, vUv).r, l = dot(c, vec3(0.3333)); c *= mix(a, 1.0, smoothstep(0.7, 3.2, l) * 0.65); c += texture2D(tG, vUv).rgb * 0.20; c *= 1.0 - e * 0.52; c = ccFinish(c); c = pow(max(c, 0.0), vec3(1.0 / 2.2)); float g = hh(gl_FragCoord.xy + fract(time * 7.0) * 311.0) - 0.5; c += g * 0.028 * (1.0 - 0.6 * dot(c, vec3(0.3333))); gl_FragColor = vec4(c, 1.0); }`, Object.assign({}, U, { tS: tx(main.texture), tA: tx(ao.texture), tG: tx(bl[0].texture), uSpeed: tx(0), px }));
-    P.size = (w, h) => { if (w === P.w && h === P.h) return; P.w = w; P.h = h; main.setSize(w, h); const hw = Math.max(2, w >> 1), hh = Math.max(2, h >> 1); ao.setSize(hw, hh); ao2.setSize(hw, hh); bl.forEach((t, i) => t.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))); px.value.set(1 / hw, 1 / hh); };
+    P.main = main; P.size = (w, h) => { if (w === P.w && h === P.h) return; P.w = w; P.h = h; main.setSize(w, h); const hw = Math.max(2, w >> 1), hh = Math.max(2, h >> 1); ao.setSize(hw, hh); ao2.setSize(hw, hh); bl.forEach((t, i) => t.setSize(Math.max(2, w >> (i + 1)), Math.max(2, h >> (i + 1)))); px.value.set(1 / hw, 1 / hh); };
     P.draw = (look) => {
       R.setRenderTarget(main); R.clear(); R.render(scene, cam); const ty = Math.tan(cam.fov * PI / 360); cu.value.set(cam.near, cam.far, ty * cam.aspect, ty);
       run(AO, ao2); BLUR.uniforms.t.value = ao2.texture; BLUR.uniforms.dir.value.set(px.value.x, 0); run(BLUR, ao); BLUR.uniforms.t.value = ao.texture; BLUR.uniforms.dir.value.set(0, px.value.y); run(BLUR, ao2); OUT.uniforms.tA.value = ao2.texture;
@@ -325,7 +335,7 @@ CG.stage = function (canvas, q) {
     // the shadow map follows the skater in whole texels, so edges never crawl
     c.copy(focus || cam.position); right.set(0, 1, 0).cross(S.dir).normalize(); up.copy(S.dir).cross(right); const tx = 2 * e / ms, a = Math.round(c.dot(right) / tx) * tx, b = Math.round(c.dot(up) / tx) * tx, d = c.dot(S.dir);
     c.copy(right).multiplyScalar(a).addScaledVector(up, b).addScaledVector(S.dir, d); sun.target.position.copy(c); sun.position.copy(c).addScaledVector(S.dir, 45); sun.target.updateMatrixWorld();
-    R.info.reset(); if (!low || S.frame % 2 === 0) R.shadowMap.needsUpdate = true; S.frame++; if (post) { R.getDrawingBufferSize(db); post.size(db.x, db.y); post.draw(look); } else R.render(scene, cam);
+    R.info.reset(); if (!low || S.frame % 2 === 0) R.shadowMap.needsUpdate = true; S.frame++; if (S.cold) { S.cold = false; R.setRenderTarget(post ? post.main : null); R.compile(scene, cam); R.setRenderTarget(null); } if (post) { R.getDrawingBufferSize(db); post.size(db.x, db.y); post.draw(look); } else R.render(scene, cam);
   };
   S.size(); return S;
 };
