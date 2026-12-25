@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.203.2', title: 'The Marketplace fits your phone, however long the text', kind: 'fix',
+     items: [
+      'Long item names, places and offer notes go onto the next line instead of pushing the page off the side of the screen.',
+      'Item names get two lines on a phone, so you can tell two calculators apart.']},
     {date: '2026-12-24', version: '2.203.1', title: 'Slither Snake: clear of the notch', kind: 'fix',
      tags: ['Slither Snake'], items: [
       'The leaderboard, map, Boost and your length keep clear of the notch when you hold your phone sideways.']},

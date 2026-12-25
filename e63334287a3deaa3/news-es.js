@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Marketplace fits your phone, however long the text": "El Marketplace cabe en tu móvil, por largo que sea el texto",
+    "Long item names, places and offer notes go onto the next line instead of pushing the page off the side of the screen.": "Los nombres de artículos, lugares y notas de oferta largos pasan a la línea siguiente en vez de sacar la página de la pantalla.",
+    "Item names get two lines on a phone, so you can tell two calculators apart.": "Los nombres de los artículos ocupan dos líneas en el móvil, para que puedas distinguir dos calculadoras.",
     "Slither Snake: clear of the notch": "Slither Snake: lejos de la muesca",
     "Slither Snake": "Slither Snake",
     "The leaderboard, map, Boost and your length keep clear of the notch when you hold your phone sideways.": "La clasificación, el mapa, el turbo y tu longitud quedan lejos de la muesca cuando giras el móvil.",
