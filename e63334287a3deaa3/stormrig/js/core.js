@@ -42,10 +42,11 @@
   SR.touch = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches) || /[?&]touch\b/.test(location.search);
   SR.test = /[?&]test\b/.test(location.search);
 
-  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, livery, cpc + cp: the chapter in hand and its last save point }
+  // ------------------------------------------------------------------ the save: { v:1, ch: furthest chapter, done: { ch: {t, ...} }, best: {}, livery, cpc + cp: the chapter in hand and its last save point, at: { ch: save point }: how far one has got in every chapter that is begun and not finished }
   var GKEY = 'stormrig:save';
-  SR.save = { v: 1, ch: 1, done: {}, best: {}, livery: 0, cpc: 0, cp: 0 };
+  SR.save = { v: 1, ch: 1, done: {}, best: {}, livery: 0, cpc: 0, cp: 0, at: {} };
   try { var g = JSON.parse(localStorage.getItem(GKEY) || 'null'); if (g && g.v === 1) { for (k in SR.save) if (g[k] != null && typeof g[k] === typeof SR.save[k]) SR.save[k] = g[k]; } } catch (e) {}
+  if (SR.save.cpc && SR.save.cp) SR.save.at[SR.save.cpc] = SR.save.cp;   // (a save from before `at`)
   SR.writeSave = function () { try { localStorage.setItem(GKEY, JSON.stringify(SR.save)); } catch (e) {} };
 
   SR.DIFF = { easy: { hurt: 0.55, hp: 0.8, acc: 0.65, react: 1.45, ease: 0.12 }, normal: { hurt: 1, hp: 1, acc: 1, react: 1, ease: 0.12 }, hard: { hurt: 1.5, hp: 1.25, acc: 1.3, react: 0.72, ease: 0.09 } };
