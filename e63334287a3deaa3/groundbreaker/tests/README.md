@@ -15,7 +15,7 @@ Serve the repo (`python3 -m http.server 8000` from its root), then, from the gam
   may do to him (a handful of chalk is one blow, nobody hits him while he is thrown, whoever is left is marked). Each has its limit. Ten seconds.
 - `node tests/fight.js`: he gets to whoever he looks at (and not through a wall), blows come from where they look like they come from, fists can meet, somebody
   beaten is beaten, thrown he goes through walls, and he can be seen through the dust. Ten seconds. `PORT=` compares with another copy.
-- `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, no limb that jumps
+- `node tests/moves.js`: how the body moves, in numbers: feet on the ground in a blow, one fist out at a time, the fist there when the blow lands, knees that give on a landing, arms and legs that keep moving in the dive, arms up and legs folded in a small jump, a runner's arms in one at a run, frames from flat to upright after being knocked away, no limb that jumps
   from one frame to the next, wind-ups of the Tally that can be told apart. Ten seconds. `PORT=` compares with another copy.
 - `node tests/film.js <folder> [moves or all] [side|front|three|back|game]`: a film strip of each move, to be looked at. Numbers miss an ugly pose.
 - `node tests/words.js`: every spoken line, tip and task at five sizes in both languages, with the buttons that go with it: none may cover another. About a minute.

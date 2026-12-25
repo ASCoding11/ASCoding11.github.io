@@ -17,6 +17,7 @@ Its notes have more detailed points on single areas; read them before touching t
 - Folder: `boxed/`: `guide/`, `index.html`, `preview-1280.webp`, `preview-1920.webp`, `preview.jpg`
 - Docs: `_docs/games/boxed.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Public game: full card in `projects/index.html` and an entry in `sitemap.xml`; it also has a tile on the phone page.
+- Team: `.claude/teams/boxed.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

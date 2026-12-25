@@ -117,6 +117,30 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.12', title: 'Tower Defense: calmer with reduced motion', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'If your device is set to reduce motion, the map no longer shakes, and the menu view stays still.']},
+    {date: '2026-12-25', version: '2.233.11', title: 'Melon Merge: calmer with reduced motion', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'If your device is set to reduce motion, the box no longer shakes or flashes on big merges.']},
+    {date: '2026-12-25', version: '2.233.10', title: 'Tower Defense: quicker to start', kind: 'fix',
+     tags: ['Tower Defense'], items: [
+      'The menu now answers while the island is still being built behind it.',
+      'Play solo on the map shown behind the menu starts without building the island a second time.',
+      'A paused solo game stops redrawing the board, so your computer can rest.']},
+    {date: '2026-12-25', version: '2.233.9', title: 'Handwriting Typewriter keeps your accents and symbols', kind: 'fix',
+     tags: ['Handwriting Typewriter'], items: [
+      'Accents show up now, so café and résumé look right.',
+      'Math and symbols work too: x², ½, ×, ÷, brackets and arrows, drawn to match your handwriting.',
+      'Typing stays quick in long essays.',
+      'If a character can\'t be drawn, the page tells you which one.',
+      'You can add your own $ % + = / * and # under My letters.']},
+    {date: '2026-12-25', version: '2.233.8', title: 'Lokop: calmer with reduced motion', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.']},
+    {date: '2026-12-25', version: '2.233.7', title: 'Sandspike: calmer with reduced motion', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.']},
     {date: '2026-12-25', version: '2.233.6', title: 'Blitzline speaks Spanish', kind: 'fix',
      tags: ['Blitzline'], items: [
       'Play the whole match in Spanish: every play, penalty, hint and final score.',

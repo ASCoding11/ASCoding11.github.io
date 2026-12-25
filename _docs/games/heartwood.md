@@ -69,7 +69,8 @@ at the top, so you always see your character.
   played through the shared mixer, `T.mix` in `_docs/site/tycoon.md`: the crew's chops are quieter the faster they come) and
   `game.js` (input, HUD, labels, bubbles, toasts, cards, saving, shop and ad buttons) and `looks.js` (the 14 looks,
   all in the drops once they are on sale; fetched only for a player who may see them, see Looks under Tycoon perks).
-  `es.js` is the Spanish. Nothing is downloaded.
+  `es.js` is the Spanish. Nothing is downloaded. `T.warm` (tycoon.js) gets every material ready before play, so
+  walking round, the first pile and a new shed never stop the picture.
 - **Simulation.** `core.step(dt, {mx, mz})` runs on a fixed 1/30 s clock (`Tycoon.stepper`); tests step at 0.1 s.
   Events go to `core.ev` (hit, fell, take, drop, stock, sell, served, bank, pay, unlock, hire, slack, wake, full,
   boost, lup, legacy, star, door, hall …; take/drop/stock/sell carry the wood as `sp`), and `game.js`/`world.js`

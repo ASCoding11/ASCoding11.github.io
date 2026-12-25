@@ -60,7 +60,7 @@
       warn: { easy: 1.35, normal: 1, hard: 0.8 }, sure: 0.3,
       blows: {
         jab: { dmg: 7, knock: 0.8, wind: [0.4, 0.3], sp: 0.85, at: 0.8, reach: 1.15 }, cross: { dmg: 10, knock: 1, wind: [0.46, 0.3], sp: 0.85, at: 0.8, reach: 1.15 }, hook: { dmg: 13, knock: 1.4, wind: [0.5, 0.36], sp: 0.95, at: 0.78, reach: 1.1 },
-        kick: { dmg: 14, knock: 1.6, wind: [0.44, 0.38], sp: 0.85, at: 1, reach: 1.4 }, gunWhip: { dmg: 16, knock: 1.4, wind: [0.5, 0.4], sp: 0.85, at: 0.95, reach: 1.3 }
+        kick: { dmg: 14, knock: 1.6, wind: [0.44, 0.38], sp: 0.85, at: 1, reach: 1.4 }, gunWhip: { dmg: 16, knock: 1.4, wind: [0.5, 0.4], sp: 0.85, at: 0.86, reach: 1.3 }
       },
       combos: { bare: [['jab'], ['jab', 'cross'], ['cross'], ['hook'], ['jab', 'jab', 'cross'], ['jab', 'hook'], ['kick']], gun: [['gunWhip'], ['kick', 'gunWhip'], ['gunWhip', 'kick'], ['kick']] }
     }
@@ -845,7 +845,7 @@
       g.blows = lately(g) + 1; g.blowsT = now;
       if (g.blow && !g.blow.done && g.blow.k > TN.fist.sure && long < 0.5 && !(g.openT > 0)) return;       // his own is on its way: he takes this one and it comes all the same
       g.blow = null; g.actor.strikeAt = null; g.actor.endMove(/^(jab|cross|hook|kick|gunWhip|gunButt)$/); g.stagger = Math.max(g.stagger, long * (g.openT > 0 ? 1.4 : 1)); g.actor.playFull(long > 0.5 ? 'stagger' : mv === 'jab' ? 'hitHead' : 'hit', { fade: 0.05, speed: long > 0.5 ? 1.35 : 1.25 });
-      if (info.dir) g.kb = { x: info.dir.x, z: info.dir.z, t: 0.16, v: 1.3 + (info.force || 1) * 1.1 };
+      if (info.dir) g.kb = { x: info.dir.x, z: info.dir.z, t: 0.16, v: 1.3 + (info.force || 1) * 1.1, hold: !!info.melee };   // (hold: he stays put for the frame the blow lands in, so that the held picture has the fist on him)
       // his go is over; while you are busy with him the next man steps in
       if (SQ.turn === g) SQ.turn = null;
       if (!SQ.turn) SQ.turnGap = SQ.men.some(function (o) { return o !== g && o.alive && o.inFist && !o.down && !(o.stagger > 0); }) ? Math.min(SQ.turnGap, now + 0.12) : now + 0.5;
@@ -929,7 +929,8 @@
       if (g.callT > 0) { if (RP.Alert.level > 0) { g.callT = 0; g.react = Math.min(g.react, 0.4); } else if (!(g.stagger > 0) && p.alive && (g.callT -= dt) <= 0) { g.callT = 0; say(g, 'callin'); RP.Alert.spotted(g); g.shoutT = 0.25; } }
       // too long with the right to fire while others wait for it
       if (g.token && (g.state !== 'combat' || (now - g.tokT > TN.fire.hold && now - SQ.asked < 0.5 && g.burst <= 0))) dropToken(g);
-      if (g.kb) { W.move(g.pos, g.kb.x * g.kb.v * dt, g.kb.z * g.kb.v * dt, g.radius, 1.7); if ((g.kb.t -= dt) <= 0) g.kb = null; }
+      if (g.kb && g.kb.hold) g.kb.hold = false;
+      else if (g.kb) { W.move(g.pos, g.kb.x * g.kb.v * dt, g.kb.z * g.kb.v * dt, g.radius, 1.7); if ((g.kb.t -= dt) <= 0) g.kb = null; }
       if (g.stagger > 0 || g.dodgeT > 0) { g.speed = M.approach(g.speed, 0, 10, dt); continue; }
       if (g.fleeT > 0) { g.fleeT -= dt; g.running = true; g.crouch = 0; g.actor._up = 'sprintRifle'; if (walk(g, g.fleeX, g.fleeZ, TN.rush, dt) < 0.6) g.fleeT = 0; if (g.fleeT <= 0) { g.path = null; g.coverT = 0; } continue; }
       if (g.state === 'combat') combat(g, p, dt, dP);

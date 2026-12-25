@@ -18,6 +18,7 @@ Quarry: an endless block world (hills, forests, deserts, snowy peaks) to dig and
 
 - Folder: `e63334287a3deaa3/quarry/`: `creatures.js` (every creature, miner, hand and shot), `index.html`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`
 - Docs: there are no notes of its own; see `_docs/games/archived-games.md` and "Quarry's models" under it, then the code itself.
+- Team: `.claude/teams/quarry.md` has who takes which part of this game when a job is big enough for a team (the `agent-team` skill).
 
 ## What it uses (detected from the code)
 

@@ -2,6 +2,7 @@
 // Map names and the Gloom's names stay English (they read as names); towers, descriptions and all the UI are translated.
 if (window.BackRoomLang) BackRoomLang.add({
   // HUD
+  'Building the island…': 'Construyendo la isla…',
   'Game board': 'Tablero', 'Lantern: enemies that reach it cost lives': 'Farol: los enemigos que llegan te quitan vidas', 'Wave': 'Oleada', 'Your gold': 'Tu oro',
   'Game speed': 'Velocidad', 'Game speed (F)': 'Velocidad (F)', 'Pause and menu': 'Pausa y menú', 'Menu (Esc)': 'Menú (Esc)', '· endless': '· sin fin',
   'Get ready': 'Prepárate', 'Start wave ▶': 'Empezar oleada ▶', 'Start wave {n} ▶': 'Empezar oleada {n} ▶', 'Send now ▶': 'Enviar ya ▶', 'Ready': 'Listo',

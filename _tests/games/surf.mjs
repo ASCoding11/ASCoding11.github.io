@@ -44,6 +44,16 @@ export default {
       await t.press('#ui .go'); await t.run(300); await up(t); await t.needs(() => __sf.S.dist > 80, 30000, 'never got 80 m'); const s = await t.eval(() => Math.round(__sf.S.score)); await t.key('Escape'); await t.eval(() => [...document.querySelectorAll('#ui button')].find((b) => b.textContent === 'Menu').click()); await t.run(200);
       const r = await t.eval(() => { const v = JSON.parse(localStorage['greenroom:v1']); return [__sf.mode, v.runs, v.best.s]; }); t.check(r[0] === 'title' && r[1] === 1 && r[2] >= s && s > 0, `left with ${s} points, then ${JSON.stringify(r)}`);
     },
+    'in all six grabs the hand is on the board': async t => {
+      await t.press('#ui .go'); await t.run(300); const r = await t.eval(() => {
+        const f = __sf.V.surfer, v = new THREE.Vector3(), out = {}; __sf.pause();
+        for (const [i, g] of ['Indy', 'Mute', 'Stalefish', 'Melon', 'Tail', 'Nose'].entries()) for (let k = 0; k < 6 && !(out[g] && out[g][1] > 9); k++) {
+          const S = SF.newRun(50 + i + k * 6, { place: k % 5 }), M = {}, w = 'MuteMelonNose'.includes(g) ? 0 : 1, o = out[g] = out[g] || [0, 0]; f.reset();
+          for (let n = 0; n < 3600 && !S.over && o[1] < 10; n++) { for (let j = 0; j < 2 && !S.over; j++) SF.step(S, SF.bot(S, 0.95, M)); const air = S.mode === 'air'; if (air && S.air > 0.08 && S.airT > 0.45) S.grab = g;
+            f.update(S, 1 / 60, SF.where(S), { t: S.t }); if (air && S.grab === g && f.gw[w] >= 1) { o[0] = Math.max(o[0], f.J.ha[w].distanceTo(f.hand[w]) * 100); o[1]++; } }
+        } return out; });
+      for (const g in r) t.check(r[g][1] > 9 && r[g][0] < 1, `${g}: ${r[g][1]} pictures of it, and the hand was up to ${r[g][0].toFixed(1)} cm off the board`);
+    },
     'the page is only for browsers with the preview flag': async t => { t.same(await t.eval(() => [window.SURF_PREVIEW, document.querySelector('meta[name=robots]').content]), [true, 'noindex,nofollow,noarchive'], 'the gate and the robots line'); },
   },
   breaks: [
@@ -53,6 +63,7 @@ export default {
     { name: 'the dark edge is on the wrong side', file: 'js/game.js', find: "(S.W.dir > 0 ? 'right' : 'left')", put: "(S.W.dir > 0 ? 'left' : 'right')", test: 'the dark edge and the strip are on the side the foam is on, whichever way the wave breaks' },
     { name: 'leaving a run throws its score away', file: 'js/game.js', find: "function home(to) { bank();", put: 'function home(to) {', test: 'leaving a run through the menu keeps its score' },
     { name: 'moves are worth nothing', file: 'js/core.js', find: 'S.score += pts;', put: '', test: 'a turn up the face and off the top scores a move' },
+    { name: 'the back does not bend to reach the board', file: 'js/surfer.js', find: 'this.fold(s);', put: '', test: 'in all six grabs the hand is on the board' },
     { name: 'open to everyone', find: 'window.SURF_PREVIEW = true;', put: 'window.SURF_PREVIEW = false;', test: 'the page is only for browsers with the preview flag' },
     { name: 'the pause does not stop the sea', file: 'js/game.js', find: "mode = 'pause'; A.hold(true);", put: 'A.hold(true);' },
   ],

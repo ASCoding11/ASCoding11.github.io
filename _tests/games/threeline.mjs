@@ -27,7 +27,7 @@ export default {
   now: () => [TL.G.time.toFixed(1), TL.G.player.cpos.x.toFixed(1), TL.G.player.cpos.z.toFixed(1)],
   play: async t => {
     const p = await t.eval(() => [TL.G.player.cpos.x, TL.G.player.cpos.z, TL.Cam.yaw]);
-    if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x, y - 45, 700); await t.drag(260, 420, 320, 420, 300); } else { await t.key('w', 700); await t.page.mouse.click(600, 380); await t.page.mouse.move(760, 380); await t.run(1000); }
+    if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x, y - 45, 700); await t.drag(260, 420, 320, 420, 300); } else { await t.key('s', 700); await t.page.mouse.click(600, 380); await t.page.mouse.move(760, 380); await t.run(1000); }
     const q = await t.eval(() => [TL.G.player.cpos.x, TL.G.player.cpos.z, TL.Cam.yaw]); t.check(Math.hypot(p[0] - q[0], p[1] - q[1]) > 1.5, 'he did not walk'); t.check(Math.abs(p[2] - q[2]) > 0.05, 'the view did not turn');
     await (t.touch ? t.press('#touch [data-act=jump]') : t.key(' ', 100)); t.check(await t.until(() => TL.G.player.b.mode === 'air', 400), 'he did not jump'); await t.run(1200);
   },
