@@ -27,6 +27,13 @@
     off: function (v, r) { var o = tone('sawtooth', 620 * r, 150 * r, 0.075 * v, 0.62, 0, 0.04), p = tone('triangle', 625 * r, 150 * r, 0.16 * v, 0.62, 0, 0.04); wob(o, 8, 24, 0.7); wob(p, 8, 24, 0.7); tone('sine', 90, 40, 0.5 * v, 0.2, 0.68); hiss('lowpass', 800, 200, 1, 0.3 * v, 0.2, 0.68); },
     board: function (v) { hiss('bandpass', 900, 500, 1.2, 0.5 * v, 0.06); hiss('lowpass', 600, 150, 1, 0.5 * v, 0.12, 0.14); tone('sine', 150, 70, 0.25 * v, 0.1, 0.14); },
     phone: function (v, r) { tone('square', 880 * r, 880 * r, 0.05 * v, 0.06); tone('square', 1320 * r, 1320 * r, 0.05 * v, 0.09, 0.07); },
+    slice: function (v, r) { tone('sine', 480 * r, 760 * r, 0.16 * v, 0.07); tone('triangle', 960 * r, 960 * r, 0.09 * v, 0.1, 0.06); }, splat: function (v, r) { hiss('lowpass', 1400, 220, 3, 0.5 * v, 0.2); tone('sine', 240 * r, 70, 0.3 * v, 0.16); },
+    bank: function (v, r) { hiss('bandpass', 700, 400, 1.5, 0.3 * v, 0.06); [659, 880].forEach(function (f, i) { tone('triangle', f, f, 0.16 * v, 0.16, 0.05 + i * 0.08); }); },
+    snore: function (v, r) { hiss('bandpass', 170 * r, 330 * r, 5, 0.75 * v, 0.75, 0, 0.35); var o = tone('sawtooth', 58 * r, 74 * r, 0.06 * v, 0.7, 0, 0.35); wob(o, 23, 12, 1.2); tone('sine', 900 * r, 620 * r, 0.035 * v, 0.55, 1.15, 0.12); },
+    stir: function (v, r) { hiss('bandpass', 420 * r, 240, 4, 0.8 * v, 0.2, 0, 0.03); var o = tone('sawtooth', 120 * r, 82 * r, 0.09 * v, 0.24); wob(o, 31, 20, 0.3); },
+    gasp: function (v) { hiss('bandpass', 700, 3000, 1.4, 0.5 * v, 0.3, 0, 0.2); tone('triangle', 370, 392, 0.14 * v, 0.5, 0.12); tone('triangle', 523, 554, 0.14 * v, 0.5, 0.12); tone('triangle', 740, 784, 0.12 * v, 0.5, 0.12); },
+    thunk: function (v, r) { tone('sine', 190 * r, 80, 0.45 * v, 0.12); tone('triangle', 420 * r, 300 * r, 0.16 * v, 0.06); hiss('bandpass', 1100, 500, 1.4, 0.35 * v, 0.05); }, sat: function (v, r) { var o = tone('triangle', 300 * r, 520 * r, 0.2 * v, 0.24); wob(o, 19, 60, 0.3); hiss('lowpass', 900, 300, 1, 0.15 * v, 0.08); },
+    up: function (v, r) { tone('triangle', 392 * r, 588 * r, 0.2 * v, 0.12); tone('sine', 784 * r, 784 * r, 0.09 * v, 0.14, 0.09); tone('sine', 150, 90, 0.25 * v, 0.09); },
     three: function (v) { tone('square', 660, 660, 0.07 * v, 0.09); tone('sine', 660, 660, 0.18 * v, 0.12); }, one: function (v) { tone('square', 990, 990, 0.07 * v, 0.16); tone('sine', 990, 990, 0.2 * v, 0.2); },
     snap: function (v) { hiss('highpass', 2500, 0, 0.7, 0.5 * v, 0.022); hiss('bandpass', 1800, 900, 1, 0.5 * v, 0.045, 0.07); tone('sine', 5200, 9000, 0.025 * v, 0.5, 0.05, 0.05); hiss('highpass', 5000, 2500, 0.5, 0.16 * v, 0.3); },
     order: function (v) { var o = tone('sine', 2100, 2300, 0.12 * v, 0.22); wob(o, 32, 160, 0.25); o = tone('sine', 2300, 2150, 0.12 * v, 0.3, 0.26); wob(o, 32, 160, 0.6); },
@@ -38,16 +45,17 @@
     cheer: function (v) { crowd(v, 0.9); }
   };
   function crowd(v, d) { hiss('bandpass', 700, 1300, 0.8, 0.13 * v, d, 0.1, 0.25); hiss('bandpass', 1500, 2200, 1.4, 0.07 * v, d * 0.9, 0.2, 0.3); for (var i = 0; i < 9; i++) hiss('bandpass', 1200 + Math.random() * 900, 0, 2.5, 0.12 * v, 0.03, 0.15 + Math.random() * d); }
-  function play(n, v) { if (!A || mute || A.state !== 'running' || !BANK[n]) return; var t = A.currentTime, gap = n === 'bump' || n === 'land' ? 0.07 : 0.03; if (last[n] && t - last[n] < gap) return; last[n] = t; BANK[n](v == null ? 1 : v, 0.92 + Math.random() * 0.16); }
+  // pitch: how much higher than usual, for a sound that climbs with you
+  function play(n, v, pitch) { if (!A || mute || A.state !== 'running' || !BANK[n]) return; var t = A.currentTime, gap = n === 'bump' || n === 'land' ? 0.07 : 0.03; if (last[n] && t - last[n] < gap) return; last[n] = t; BANK[n](v == null ? 1 : v, (0.92 + Math.random() * 0.16) * (pitch || 1)); }
   function shake(ms) { if (buzz && !mute && navigator.vibrate) try { navigator.vibrate(ms); } catch (e) {} }
 
   // ------------------------------------------------------------------ the band: tuba on the beat, squeezebox off it, a whistled tune on top
-  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, ice: 3, moon: -5, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
+  var ROOT = { class: 0, hide: -3, orders: 2, selfie: 5, cake: -4, stools: 4, pile: 7, ice: 3, moon: -5, menu: 0 }, CH = [0, 0, 5, 7, 0, 9, 2, 7], TUNE = [[7, 9, 12, null, 9, 7], [4, null, 7, 4, 2, 0], [9, 12, 14, 12, 9, null], [11, null, 7, 11, 14, null], [12, null, 12, 9, 7, 4], [9, 9, null, 12, 16, null], [14, 12, 9, 6, 9, null], [11, 9, 7, null, null, null]], band = { k: '', t: 0, n: 0, g: null, fast: false, id: 0 };
   function hz(n) { return 261.6 * Math.pow(2, n / 12); }
   function bar() {
     if (!A || !band.k || A.state !== 'running') return; if (band.t < A.currentTime) band.t = A.currentTime + 0.05;
     while (band.t < A.currentTime + 0.35) {
-      var beat = band.n % 4, b = Math.floor(band.n / 4) % 8, r = (ROOT[band.k] || 0) + CH[b], minor = CH[b] === 9 || CH[b] === 2, at = band.t - A.currentTime, len = 60 / (band.fast ? 184 : 138) , sad = band.k === 'hide' || band.k === 'moon';
+      var beat = band.n % 4, b = Math.floor(band.n / 4) % 8, r = (ROOT[band.k] || 0) + CH[b], minor = CH[b] === 9 || CH[b] === 2, at = band.t - A.currentTime, len = 60 / (band.fast ? 184 : 138) , sad = band.k === 'hide' || band.k === 'moon' || band.k === 'cake';
       if (beat % 2 === 0) { var f = hz(r - 24 + (beat ? 7 : 0)); tone('triangle', f * 1.03, f, 0.3, 0.2, at, 0.012, band.g); tone('square', f, f, 0.03, 0.13, at, 0.012, band.g); } else [0, minor || sad ? 3 : 4, 7].forEach(function (q) { tone('square', hz(r - 12 + q), hz(r - 12 + q), 0.022, 0.07, at, 0.008, band.g); });
       if (band.k !== 'menu' || b > 3) for (var i = 0; i < 2; i++) { var m = TUNE[b][(beat * 2 + i) % 8]; if (beat < 3 && m != null && (band.n >> 5) % 2 === 0) tone('sine', hz((ROOT[band.k] || 0) + m + 12), hz((ROOT[band.k] || 0) + m + 12), 0.045, 0.15, at + i * len / 2, 0.015, band.g); }
       band.t += len; band.n++;
