@@ -64,6 +64,7 @@ differ from the first numbers below, which were taken with nothing else running.
 | Game | Playing after (s) | Download (KB) | Frame, busiest (ms) | Work a frame (ms) | Drawing (ms) | Worst freeze (ms) | Memory after 10 min (MB) | after 5 restarts |
 |---|---|---|---|---|---|---|---|---|
 | Long Hunt | 43.7 → 25.0 | 471 → 475 | 72.4 → 57.6 | 31.8 → 31.4 | 350.8 → 232.3 | 105 → 95 | 163.7 → 164.2 | 163.2 → 163.9 |
+| Stringwatch | 21.8 → 15.8 | 441 → 449 | 20.5 → 18.2 | 16 → 14.2 | 455.8 → 168.6 | 151 → 0 | 58.2 → 43 | 60.4 → 43 |
 | Updraft | 35.4 → 11.4 | 552 → 573 | 30.3 → 35.7 | 26.6 → 24.5 | 73.4 → 36.6 | 72 → 80 | 108.5 → 49.4 | 86.9 → 46.9 |
 <!-- /fixed -->
 

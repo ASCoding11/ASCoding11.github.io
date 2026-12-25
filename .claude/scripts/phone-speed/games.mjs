@@ -54,7 +54,7 @@ export const GAMES = {
   'windrow': { play: ['#playBtn'], pause: '#tPause', restart: ['#pTitle', '#playBtn'], wide: true },
   'ebbwork': { play: ['#bStart'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain'], wide: true },
   'hush-pools': { play: ['#solo'], pause: '#menuBtn', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
-  'stringwatch': { play: ['#bStart', '#bClockIn'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain', '#bClockIn'], wide: true },
+  'stringwatch': { play: ['#bStart', '#bClockIn'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain', '#bClockIn'], wide: true, clock: '__sw.S.t' },
   'backrooms-escape': { play: ['#play'], pause: '#tPause', restart: ['#restart'], again: ['#again'], wide: true },
   'trivium': { play: ['#quickGo'], pause: null, restart: ['#soloQuit', '#quickGo'], again: ['#againBtn'], thumbs: keys },
   'deepword': { play: ['#practice'], pause: null, restart: ['#quit', '#practice'], again: ['#rAgain'], thumbs: keys },
