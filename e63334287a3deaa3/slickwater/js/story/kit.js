@@ -55,7 +55,7 @@
     K.list.push(o.id); RP.missions.register(o); return o;
   };
   K.clear = function (mm) { K.wrong = false;
-    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); cut(); K.shot(null); K.holds(mm, null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
+    if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); cut(); K.shot(null); K.dark(0); K.holds(mm, null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
     var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) { v.keep = false; v.left = G.time || 1; } else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = []; for (k in mm.heals) { var h = mm.heals[k]; if (h && !h.gone) { h.gone = true; if (h.g && h.g.parent) h.g.parent.remove(h.g); if (h.hl && h.hl.parent) h.hl.parent.remove(h.hl); } } mm.heals = null;
     unclothe(); for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
@@ -388,27 +388,30 @@ for (i = n - 2; i >= 0; i -= 2) { q = Math.hypot(crumbs[i] - x, crumbs[i + 1] - 
   function hides(a, b, skip) { var L = [G.player], k, dx = b.x - a.x, dz = b.z - a.z, q = dx * dx + dz * dz || 1; for (k in film.mm.men) L.push(film.mm.men[k]); return L.some(function (e) { if (!e || !e.pos || skip.indexOf(e) >= 0) return false; var t = ((e.pos.x - a.x) * dx + (e.pos.z - a.z) * dz) / q, n = Math.hypot(e.pos.x - a.x, e.pos.z - a.z); if (n < 0.6 || n < 1.5 && t * Math.sqrt(q) > n * 0.55) return true; t = Math.max(0, Math.min(1, t)); return Math.hypot(a.x + dx * t - e.pos.x, a.z + dz * t - e.pos.z) < 0.42; }); }
   function open(a, b) { var dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z, l = Math.hypot(dx, dy, dz); return !RP.W || !RP.W.ray || !RP.W.ray(a.x, a.y, a.z, dx / l, dy / l, dz / l, l, {}); }
   function cars(a, b) { return (RP.Vehicles && RP.Vehicles.list || []).some(function (v) { var dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1.1, ((v.pos.x - a.x) * dx + (v.pos.z - a.z) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(a.x + dx * t - v.pos.x, a.z + dz * t - v.pos.z) < 1.8; }); }
+  function stuck(q) { var W = RP.W; return !!(W && W.blocked && W.blocked(q.x, q.y - 0.25, q.z, 0.3, 0.5)); }   // the camera inside something (a parked car)
   function head(e) { return { x: e.pos.x, y: e.pos.y + 1.45, z: e.pos.z }; }
   function side(q, c, w) { var a = Math.atan2(c.x - q.x, c.z - q.z) + w; return { x: q.x + Math.sin(a) * 1.8, y: q.y - 0.1, z: q.z + Math.cos(a) * 1.8 }; }   // (no post or cupboard right in front of the lens)
   function wide() {
     var p = G.player, L = [p].concat(film.L.filter(function (e) { return Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z) < 4.2; })), c = { x: 0, y: L[0].pos.y + 1.2, z: 0 }, r = 0, best = null, n = -1, a0, a, d, q, k; if (!L[1]) return false; a0 = Math.atan2(L[1].pos.x - p.pos.x, L[1].pos.z - p.pos.z); L.forEach(function (e) { c.x += e.pos.x / L.length; c.z += e.pos.z / L.length; }); L.forEach(function (e) { r = Math.max(r, Math.hypot(e.pos.x - c.x, e.pos.z - c.z)); });
-    [1.2, -1.2, 1.7, -1.7, 0.8, -0.8, 2.3, -2.3].forEach(function (o) { for (d = Math.min(5, 2 + r * 1.5); d > 2; d -= 0.8) { a = a0 + o; q = { x: c.x + Math.sin(a) * d, y: c.y + 0.45, z: c.z + Math.cos(a) * d }; if (cars(c, q) || !open(q, { x: c.x, y: c.y, z: c.z }) || !open(q, side(q, c, 0.35)) || !open(q, side(q, c, -0.35))) continue; k = L.filter(function (e) { return open(head(e), q) && !hides(q, e.pos, [e]); }).length + d * 0.06; if (k > n + 0.01) { n = k; best = q; } } });
-    if (!best || n < 2) return false; K.shot(best, c, 46, 0.05); return true;
+    [1.2, -1.2, 1.7, -1.7, 0.8, -0.8, 2.3, -2.3].forEach(function (o) { for (d = Math.min(5, 2 + r * 1.5); d > 2; d -= 0.8) { a = a0 + o; q = { x: c.x + Math.sin(a) * d, y: c.y + 0.45, z: c.z + Math.cos(a) * d }; if (cars(c, q) || stuck(q) || !open(q, { x: c.x, y: c.y, z: c.z }) || !open(q, side(q, c, 0.35)) || !open(q, side(q, c, -0.35))) continue; k = L.filter(function (e) { return open(head(e), q) && !hides(q, e.pos, [e]); }).length + d * 0.06; if (k > n + 0.01) { n = k; best = q; } } });
+    if (!best || n < 2) return false; film.q = best; K.shot(best, c, 46, 0.05); return true;
   }
   function close(e) {
     var h = head(e), y = e.yaw || 0, a = [0.62, -0.62, 0.4, -0.4, 0.85, -0.85, 1.15, -1.15], i, d, q; if (e.pos.y > G.player.pos.y + 3) return false;
-    for (d = 2.3; d > 1.4; d -= 0.4) for (i = 0; i < a.length; i++) { q = { x: h.x + Math.sin(y + a[i]) * d, y: h.y + 0.12, z: h.z + Math.cos(y + a[i]) * d }; if (open(h, q) && !cars(h, q) && !hides(q, e.pos, [e])) { K.shot(q, { x: h.x, y: h.y - 0.05, z: h.z }, 36, 0.04); return true; } }
+    for (d = 2.3; d > 1.4; d -= 0.4) for (i = 0; i < a.length; i++) { q = { x: h.x + Math.sin(y + a[i]) * d, y: h.y + 0.12, z: h.z + Math.cos(y + a[i]) * d }; if (open(h, q) && !cars(h, q) && !stuck(q) && !hides(q, e.pos, [e])) { film.q = q; K.shot(q, { x: h.x, y: h.y - 0.05, z: h.z }, 36, 0.04); return true; } }
     return false;
   }
-  function cut() { var f = film; if (!f) return; film = null; K.shot(null); K.lock(f.was && K.locked);   /* (a step that let you go at its end has let you go) */ if (f.p) f.p.ghost = f.ghost; }
+  function cut() { var f = film; if (!f) return; film = null; K.shot(null); K.lock(f.was && K.locked);   /* (a step that let you go at its end has let you go) */ if (f.p) f.p.ghost = f.ghost; if (f.gun && f.p.alive !== false && f.p.cur === 'fists' && !inHand) RP.Player.equip(f.p, f.gun, true); }
   function filming(mm, dt) {
     var st = mm.def.steps[mm.step], p = G.player, l, e; if (film && (film.mm !== mm || film.st !== st || film.p !== p)) cut(); if (!st || !st.film) return;
     if (!film) {
       if (!T.run || st.still && !K.locked || p.vehicle || p.state !== 'move' || RP.Police && RP.Police.level > 0) return; var L = st.film.map(function (n) { return mm.men[n]; }).filter(function (e) { return e && e.pos && e.alive !== false && Math.hypot(e.pos.x - p.pos.x, e.pos.z - p.pos.z) < 9 && Math.abs(e.pos.y - p.pos.y) < 1.5; }); if (!L.length) return;
-      film = { mm: mm, st: st, L: L, p: p, x: p.pos.x, z: p.pos.z, t: 0, was: !!K.locked, ghost: p.ghost, who: null }; K.lock(true); p.ghost = true; if (p.vel) p.vel.set(0, 0, 0); p.yaw = Math.atan2(L[0].pos.x - p.pos.x, L[0].pos.z - p.pos.z); film.wide = wide(); film.line = l = T.now; if (film.wide) return; e = l && !l.l.via && (p.who === l.l.who ? p : mm.men[l.l.who]); if (e && close(e)) film.who = e; else if (!close(L[0])) K.look(L[0], 2.4); return;
+      film = { mm: mm, st: st, L: L, p: p, x: p.pos.x, y: p.pos.y, z: p.pos.z, t: 0, was: !!K.locked, ghost: p.ghost, who: null }; K.lock(true); p.ghost = true; if (p.cur && p.cur !== 'fists' && RP.Player && RP.Player.equip) { film.gun = p.cur; RP.Player.equip(p, 'fists', true); }   // (nobody chats with a pistol in hand)
+      if (p.vel) p.vel.set(0, 0, 0); p.yaw = Math.atan2(L[0].pos.x - p.pos.x, L[0].pos.z - p.pos.z); film.wide = wide(); film.line = l = T.now; if (film.wide) return; e = l && !l.l.via && (p.who === l.l.who ? p : mm.men[l.l.who]); if (e && close(e)) film.who = e; else if (!close(L[0])) K.look(L[0], 2.4); return;
     }
-    if (Math.hypot(p.pos.x - film.x, p.pos.z - film.z) > 1.5) { cut(); return; }   // (put down somewhere else: it begins anew there)
+    if (Math.hypot(p.pos.x - film.x, p.pos.y - film.y, p.pos.z - film.z) > 1.5) { cut(); return; }   // (put down somewhere else: it begins anew there)
     film.idle = T.run ? 0 : (film.idle || 0) + dt; if (film.idle > (st.still ? 0.1 : 0.8) || film.idle && !K.locked) { cut(); return; }   // (said and done, and the step goes on)
+    if (film.q && (film.look = (film.look || 0) + dt) > 0.25) { film.look = 0; if (stuck(film.q)) { film.q = null; if (film.who ? close(film.who) : wide()) film.t = 0; } }   // (a car that has turned up round the camera)
     film.t += dt; l = T.now; if (!l || l === film.line || film.t < 1.2) return; film.line = l; e = l.l.via ? null : p.who === l.l.who ? p : mm.men[l.l.who] || null; if (e && e !== p && film.L.indexOf(e) < 0) e = null;
     if (e === film.who) return; if (e ? close(e) : film.wide && wide()) { film.who = e; film.t = 0; }
   }

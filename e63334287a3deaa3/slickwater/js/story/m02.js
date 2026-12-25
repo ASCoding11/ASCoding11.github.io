@@ -13,7 +13,8 @@
   function low(x, z) { var W = RP.W; return W && W.ground ? W.ground(x, z, (W.terrainH ? W.terrainH(x, z) : 0) + 1.4).y : 0; }
   function chair(f, r) { var s = Math.sin(DOY.yaw), c = Math.cos(DOY.yaw), x = DOY.x + s * f + c * r, z = DOY.z + c * f - s * r; return { x: x, y: low(x, z), z: z, yaw: DOY.yaw }; }
   function shop(mm) {
-    K.person(mm, 'winnie', chair(0.1, 1)); mm.lots = mm.lots || []; if (!RP.Yard || !RP.Yard.lot || mm.lots.some(function (l) { return l.id === 'chair'; })) return;
+    K.person(mm, 'winnie', chair(-0.75, 1));   // (behind the chair, both feet on the sidewalk)
+    mm.lots = mm.lots || []; if (!RP.Yard || !RP.Yard.lot || mm.lots.some(function (l) { return l.id === 'chair'; })) return;
     try { var q = chair(-0.3, 0), L = RP.Yard.lot('story chair', { x: q.x, z: q.z, yaw: q.yaw }); L.add('foldchair', 0, 0, 0, { y: q.y }); L.done(); L.near(true); L.id = 'chair'; mm.lots.push(L); } catch (e) { console.error(e); }
   }
   function sit() { var p = RP.G.player; if (p.vel) p.vel.set(0, 0, 0); if (p.cur && p.cur !== 'fists' && RP.Player.equip) RP.Player.equip(p, 'fists', true); if (p.actor && p.actor.act) p.actor.act('sit', { fade: 0 }); }

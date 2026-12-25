@@ -189,8 +189,8 @@
       for (n = 0; n < round.length; n++) if (Math.hypot(round[n].x - x, round[n].z - z) < round[n].r) break; if (n === round.length) top(x, y, z, 0);
     }
   }
-  // new tiles' lists are read one a frame; true when all are ready
-  function ready() { var C = RP.City.tiles, k; for (k in C) if (!C[k].night) { of(C[k]); if (!L.now) return false; } return true; }
+  // new tiles' lists are read one a frame; true when all are ready (one that hasn't put up its lamps yet holds nobody up: it says so when it has, N.stale)
+  function ready() { var C = RP.City.tiles, k; for (k in C) if (!C[k].night && C[k].told !== false) { of(C[k]); if (!L.now) return false; } return true; }
   function gather() {
     var k, t, nl = 0, ns = 0, l = [], s = [], r = SP * 0.5 + 40, C = RP.City.tiles, mx = cx + SP / 2, mz = cz + SP / 2;
     for (k in C) { t = C[k]; if (Math.abs(t.x0 + 128 - mx) > r + 128 || Math.abs(t.z0 + 128 - mz) > r + 128) continue; var o = of(t); l.push(o.lamps); s.push(o.shops); nl += o.lamps.length; ns += o.shops.length; }

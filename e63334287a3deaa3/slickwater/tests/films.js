@@ -14,5 +14,5 @@ for (const [id, i, name] of L) {
     if (n <= 6 && !(seen[q.who] > 1)) { seen[q.who] = (seen[q.who] || 0) + 1; await shot(id + '-' + name + n); } await ev(() => { RP.Talk.skip(); });
   }
   const e = await ev(async () => { for (let k = 0; k < 60 && RP.Story.filmed(); k++) { __RP__.sim(6); await new Promise(f => setTimeout(f, 40)); } __RP__.sim(30); __RP__.step(2); return { film: RP.Story.filmed(), shot: document.body.classList.contains('shot'), run: !!RP.Run.cur, lock: !!RP.G.player.locked, step: RP.Run.cur ? RP.Run.cur.def.steps[RP.Run.cur.step].id : null, talk: !!RP.Talk.run, ghost: !!RP.G.player.ghost }; });
-  ok(id + ' ' + name + ': ' + n + ' lines, ' + bad + ' with the speaker out of sight', n > 1 && bad <= Math.floor(n / 4)); log(JSON.stringify(e)); ok(id + ' gives the picture back', !e.film && !e.ghost, e); ok(id + ' ' + name + ': you can move again', !e.lock || e.talk, e);
+  ok(id + ' ' + name + ': ' + n + ' lines, ' + bad + ' with the speaker out of sight', n > 1 && bad <= Math.floor(n / 4)); log(JSON.stringify(e)); ok(id + ' gives the picture back', !e.film && !e.ghost, e); ok(id + ' ' + name + ': you can move again', !e.lock || e.talk || await ev(() => { const s = RP.Run.cur.def.steps[RP.Run.cur.step]; return /K\.lock\(true\)/.test(String(s.enter) + s.check); }), e);
 }

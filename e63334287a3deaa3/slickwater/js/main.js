@@ -48,27 +48,27 @@
     var s = what === 4 ? RP.t('Light and color: {a} of {b}', { a: a, b: b }) : what === 1 && b ? RP.t('Streets: {a} of {b} blocks', { a: a, b: b }) : RP.t(what === 2 ? 'Doors, signs and windows' : what === 3 ? 'The people of the job' : 'The streets are on their way'), k = what === 4 ? 0.4 + share * 0.6 : what === 3 ? 0.38 : what === 2 ? 0.34 : share * 0.3;
     if (s !== said) $('fadeSay').textContent = said = s; $('fadeBar').style.transform = 'scaleX(' + k.toFixed(3) + ')';
   }
-  function count(t1, n) { if (t1) return tellHow(2); if (held && navigator.onLine === false) { $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); return; } var C = RP.City, s = C.share(), left = C.nearMissing || 0, all = s < 1 ? Math.round(left / (1 - s)) : 0; if (!left && n < 4) return; if (left) count.all = all; tellHow(1, s, all ? all - left : count.all, all || count.all); }
+  function count(t1, n) { if (t1) return tellHow(2); if (halted && navigator.onLine === false) { $('fadeSay').textContent = said = RP.t('No connection. The game goes on when it is back'); return; } var C = RP.City, s = C.share(), left = C.nearMissing || 0, all = s < 1 ? Math.round(left / (1 - s)) : 0; if (!left && n < 4) return; if (left) count.all = all; tellHow(1, s, all ? all - left : count.all, all || count.all); }
   function look(x, y, z) { focus.x = x; focus.y = y; focus.z = z; focus.vx = focus.vz = 0; }
   // waits until the streets round there are in (the loop goes on turning meanwhile; tests turn it themselves)
   function wait(x, z, tell) {
-    var t0 = performance.now(), n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
-      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); if (++n > 3 && !t1 && here(x, z)) t1 = t;
+    var was = performance.now(), on = 0, n = 0, t1 = 0, L = RP.Landmarks; if (L) L.now = true; count.all = 0; return new Promise(function (ok) { (function again() {
+      if (RP.test && !RP.live) tick(1 / 60, true); if (tell) tell(); count(t1, n); var t = performance.now(); on += Math.min(250, t - was); was = t; if (++n > 3 && !t1 && here(x, z)) t1 = t;   // (on: how long it has waited with the page in front. While you are in another app nothing comes in)
       // (once the streets are in, the doors, flags and windows of the famous buildings round you get two seconds more, so none of it comes in before your eyes; and what the first picture is drawn with is built)
-      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) && (t - t1 > 20000 || !R.ahead(null)) || t - t0 > 40000 && !(held && short() && (t - t0 < 90000 || navigator.onLine === false))) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
+      if (t1 && (!L || !L.busy(x, z, 260, 170) || t - t1 > 2000) && (t - t1 > 20000 || !R.ahead(null)) || on > 40000 && !(halted && short() && (on < 90000 || navigator.onLine === false))) { if (L) L.now = false; return ok(); } setTimeout(again, RP.test ? 8 : 30); })(); });
   }
   // in play a street can still be on its way: a weak signal, a slow phone, a fast car. Without this you drove on over water and through the houses. The game stands still until it is
   // there: 0.3 s in the picture, after that behind the dark. A file that has not come in ninety seconds with a connection is not there: on without it. (tests that step the game by hand ask for it: RP.waits)
-  var gapT = 0, held = false, never = {};
+  var gapT = 0, halted = false, never = {};
   function lacks(x, z) { return RP.City.listed(x, z) && !RP.City.at(x, z) && !never[RP.City.key(x, z)]; }
   function short() { return lacks(focus.x, focus.z) || lacks(focus.x + focus.vx * 0.7, focus.z + focus.vz * 0.7); }
   function gap(dt) {
     if (RP.test && !RP.live && !RP.waits || !RP.City.count || RP.Switch && RP.Switch.busy) return false; if (focus.y < -4 || !short()) { gapT = 0; return false; }
-    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; held = G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); held = G.loading = false; acc = 0; sound(); dark(false); }); return true;
+    if ((gapT += dt) < 0.3) return true; gapT = 0; if (RP.lost) RP.lost.waits = (RP.lost.waits || 0) + 1; var h = halted = {}; G.loading = true; sound(); dark(true); wait(focus.x, focus.z).then(function () { if (halted !== h) return;   /* (sent somewhere else meanwhile) */ [0, 0.7].forEach(function (s) { var x = focus.x + focus.vx * s, z = focus.z + focus.vz * s; if (lacks(x, z)) never[RP.City.key(x, z)] = 1; }); halted = G.loading = false; acc = 0; sound(); dark(false); }); return true;
   }
   Game.go = function (at, o) {
     o = o || {}; if (typeof at === 'string') at = RP.PLACES[at]; var d = at.door, x = d ? d[0] : at.x, z = d ? d[1] : at.z, yaw = d ? d[2] : at.yaw || 0, y = at.y || 0, p = G.player, v = p && p.vehicle;
-    G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
+    if (halted) { halted = false; sound(); } G.loading = true; dark(true, o.first); RP.HUD && RP.In.reset();
     return sleep(RP.test ? 0 : 380).then(function () {
       if (o.fresh) begin({ x: x, y: y, z: z, yaw: yaw }, 'retry'); look(x, y, z); return wait(x, z);
     }).then(function () { if (o.wait) tellHow(3); return o.wait && Promise.race([o.wait, sleep(12000)]); }).then(function () {
@@ -132,7 +132,7 @@
   uiScale(); window.addEventListener('resize', uiScale);
   function lockPointer() { if (!RP.touch && $('view').requestPointerLock) try { var q = $('view').requestPointerLock(); if (q && q.catch) q.catch(function () {}); } catch (e) {} }
   function unlockPointer() { if (document.pointerLockElement) document.exitPointerLock(); }
-  function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused || held); }
+  function sound() { RP.Audio.hold(document.hidden || !G.running || G.paused || !!halted); }
   document.addEventListener('visibilitychange', function () { sound(); if (document.hidden && G.running && !G.paused && !G.loading && !RP.test) pause(true); });
   function pause(on) {
     if (!G.running || G.over || G.loading) return; G.paused = on; sound(); if (RP.HUD.wheelOn) RP.HUD.closeWheel(false); if (on) { RP.Menu.pauseText(); Game.keep(); } showScreen(on ? 'pause' : null); if (on) unlockPointer(); else lockPointer();

@@ -486,7 +486,7 @@
   }
   function drop(m) { var h = m.userData.thin; if (h) { thins.splice(thins.indexOf(h), 1); h.near.dispose(); h.list.forEach(function (o) { if (o.home === h) o.home = null; }); }   // (what still points at it keeps all its lists in memory)
     L.root.remove(m); m.geometry.dispose(); }
-  function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; }   // a detail, and what was solid in it
+  function away(o) { if (o.mesh) drop(o.mesh); o.mesh = null; if (o.near_in) RP.W.drop(o.near_in); o.near_in = null; o.bare = false; }   // a detail, and what was solid in it
   // What one part has made by hand no other part's list makes again (o.rows: the list a group is made from, one line for each of its cuts and details); between two lists the first wins
   function once() {
     var H = {}, W = {}, out = function (r) { return r[3] && r[3].length > 5 && typeof r[3][0] === 'number' ? r[3] : null; }, q = function (x, z) { return Math.floor(x / 8) + ',' + Math.floor(z / 8); };
@@ -538,7 +538,7 @@
   }
   // true while a landmark near here is still to come; all: or the close pieces of one that is near enough for them
   L.busy = function (x, z, d, all) {
-    if (all && (job || L.list.some(function (o) { return o.on && o.detail && !o.mesh && Math.hypot(o.x - x, o.z - z, Math.max(0, (RP.G.focus && RP.G.focus.y || 0) - (o.high || 60))) < Math.min(close(o), all); }))) return true;
+    if (all && (job || L.list.some(function (o) { return o.on && o.detail && !o.mesh && !o.bare && Math.hypot(o.x - x, o.z - z, Math.max(0, (RP.G.focus && RP.G.focus.y || 0) - (o.high || 60))) < Math.min(close(o), all); }))) return true;
     for (var k in L.squares) { var q = L.squares[k]; if (q.state === 1 && Math.hypot(q.x - x, q.z - z) < (d || 300)) return true; } return false; };
   function work() {   // one step of the job in hand
     var o = job.o, k = job.k, q = job.q;
@@ -547,7 +547,7 @@
       if (k.n) { if (!job.steps) job.steps = k.made(['position', 'index']); var made = job.steps.next(); if (!made.done) return; q.mesh = mesh(k, false, false, made.value); thin(q.mesh, q.list); q.mesh.name = 'landmarks at ' + q.k; } q.cells = cells(q.list); L.cells = L.cells.concat(q.cells); q.state = 2; k.free(); job = null; return;
     }
     if (job.n < job.F.length) { try { k.at(); k.flood = null; job.F[job.n].call(o, k); } catch (e) { console.error('landmark ' + o.id, e); } job.n++; return; }
-    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.detail = null; near(o.i, true); o.dtris = k.X.length / 3; k.free(); job = null;
+    if (k.solids.length && RP.W && RP.W.boxes) o.near_in = k.solids.map(function (b) { return RP.W.addBox(b); }); if (k.n) o.mesh = mesh(k, true, o.opens); else o.bare = true;   /* (nothing to see of it, only solid: until its square goes) */ near(o.i, true); o.dtris = k.X.length / 3; k.free(); job = null;
   }
   // the landmarks whose own middle lies within r of a place (for whoever asks often: there are thousands)
   var grid = null, nGrid = -1;
@@ -566,7 +566,7 @@
       var dx = o.x - f.x, dy = Math.max(0, (f.y || 0) - (o.high || 60)), dz = o.z - f.z, d = o.d = Math.sqrt(dx * dx + dy * dy + dz * dz), e, lv, cl;
       if (o.home) { e = Math.max(0, d - o.rad); lv = o.lv; while (lv < STEP.length && e * dot > STEP[lv]) lv++; while (lv && e * dot < STEP[lv - 1] * 0.8) lv--; cl = e < (o.close ? twice + 50 : twice); if (lv !== o.lv || cl !== o.close) { if (cl !== o.close || o.many[lv] !== o.many[o.lv]) o.home.dirty = true; o.lv = lv; o.close = cl; } }
       e = close(o); if (o.mesh && d > e + 70) { away(o); near(o.i, false); }
-      if (d < e && !o.mesh && o.detail && (!best || d < best.d)) best = o;
+      if (d < e && !o.mesh && !o.bare && o.detail && (!best || d < best.d)) best = o;
     }
     turn = turn + 1 & 15; var c = R.camera, dot = 1.3 * 2 * Math.tan(c.fov * Math.PI / 360) / Math.max(300, R.renderer.domElement.height), e, far = Math.hypot(f.x - at.x, f.z - at.z) > 60; at.x = f.x; at.z = f.z;   // (dot: how big a piece must be at one metre to be more than a dot of the screen)
     var skip = far || L.now ? 1 : 8, from = skip > 1 ? turn & 7 : 0;   // (what can wait goes one in eight a frame, all of it after a jump)

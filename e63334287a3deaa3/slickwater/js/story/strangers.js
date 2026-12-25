@@ -118,7 +118,7 @@
           var still = K.speed() < 0.3, inside = Math.abs(f) < GAP / 2 + 0.35 && r < 0.7; if (still && inside && w > 0.17 && !T.busy()) K.bark('crooked'); mm.ok = still && inside && w < 0.17 && K.in(v) ? mm.ok + dt : 0; return mm.ok > 0.8;
         },
         fail: function (mm) { return mm.left < 0 ? 'The sweeper has been. So has somebody from New Jersey' : mm.cars.hers && mm.cars.hers.dead ? 'Alma still has the space. She no longer has the car' : null; } },
-      { id: 'end', text: '', film: ['alma'], at: null, enter: function (mm) { K.meter(null); K.halt(mm.cars.hers); K.lock(true); T.hush(); delete T.as.alma; K.face(K.person(mm, 'alma', on(slot(mm.at + 1), 0, 2.6))); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } }
+      { id: 'end', text: '', at: null, enter: function (mm) { K.meter(null); K.halt(mm.cars.hers); K.lock(true); T.hush(); delete T.as.alma; K.face(K.person(mm, 'alma', on(slot(mm.at + 1), 0, 2.6))); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } }
     ],
     medals: [{ id: 'clean', text: 'Not even a hello: touched nobody', test: function (mm) { return !mm.taps; } }],
     clear: function () { delete T.as.alma; } });

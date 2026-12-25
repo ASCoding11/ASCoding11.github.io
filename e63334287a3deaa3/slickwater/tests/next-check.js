@@ -21,3 +21,7 @@ const near = await ev(() => { const p = RP.G.player, K = RP.Story, T = RP.Talk; 
 for (let i = 0; i < 40; i++) { await ev(() => __RP__.step(12, 1 / 30)); if (await ev(() => window.__free)) break; await tap(1 / 30); if (await ev(() => window.__free)) break; }
 await ev(() => __RP__.step(4, 1 / 30)); a = await st(); ok('the scene is over', await ev(() => !!window.__free) && !a.locked); ok('and you are still on foot', !a.car);
 await tap(1 / 30); await ev(() => __RP__.step(30)); ok('the next press does get you in', (await st()).car);
+// in a silence of the scene Next goes on to the next line as well (the button is lit then too)
+await ev(() => { const p = RP.G.player; if (p.vehicle) RP.Vehicles.exit(p); __RP__.step(60); RP.Talk.hush(); RP.Story.lock(true); RP.Talk.play('lunch-rush/after', {}); });
+let q = null; for (let i = 0; i < 60; i++) { q = await ev(() => { const T = RP.Talk; __RP__.sim(2); return { hold: T.hold, now: !!T.now, run: !!T.run }; }); if (!q.now && q.hold > 0.6) break; } log(JSON.stringify(q)); ok('a silence', q.run && !q.now && q.hold > 0.6);
+await tap(1 / 60); q = await ev(() => ({ hold: RP.Talk.hold, now: !!RP.Talk.now })); log(JSON.stringify(q)); ok('Next ends it', q.now || q.hold < 0.1 || q.hold > 1.2); await ev(() => { RP.Talk.hush(); RP.Story.lock(false); });
