@@ -108,9 +108,9 @@
   if (state.pos && !WR.solidAt(state.pos.x, state.pos.z)) { p.x = state.pos.x; p.z = state.pos.z; p.yaw = state.pos.yaw || 0; }
   function resize() { var w = canvas.clientWidth || innerWidth, h = canvas.clientHeight || innerHeight; renderer.setSize(w, h, false); camera.aspect = vm.cam.aspect = w / h; camera.fov = w < h ? 84 : 72; camera.updateProjectionMatrix(); vm.cam.updateProjectionMatrix(); needRender = true; }
   var needRender = true;
-  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is in the glove now, on its way to the sack)
+  function onGone(ar, w, how, idx, glove) {   // (glove: picked up by hand, so it is on the heap between the gloves now, on its way to the sack)
     dirty = true;
-    if (how === 'bag') { if (glove && tool === 0) vm.grab.arrive(leaves.look(idx)); state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
+    if (how === 'bag') { if (glove && tool === 0) vm.grab.arrive(leaves.look(idx), leaves.X.px[idx], leaves.X.py[idx], leaves.X.pz[idx]); state.bagUnits[ar] += w; state.bagFill += leaves.fill[ar]; Au.pick(); bagDirty = true; }
     else if (how === 'net') { var nt = state.nets[idx]; nt.n++; nt.u[ar] += w; Au.pick(); }
     else if (how === 'chute') { pay(w, 1); Au.chute(); var c = WR.CHUTES[idx]; if (Math.random() < .3 && c) fx.spawn(c.x + (Math.random() - .5), .1, c.z + (Math.random() - .5), 0, 1.2, 0, .5, A[ar].pal[0], .16); }
     else { pay(w, 1); if (PLAN.gone) PLAN.gone(ar, how, idx, ctx); }   // a story's own way out of the garden (leaves.X.collect)
@@ -335,7 +335,7 @@
           // the circle always takes at least the one leaf nearest its middle, so the very first grab is never empty-handed
           var last = leaves.alive[curArea] <= 24, took = leaves.scoop(tx, tz, reach, Math.min(room, 400), p.x, p.z, last);
           if (!took) took = leaves.scoop(tx, tz, 0.45, 1, p.x, p.z, last);
-          if (took) { handAnim = 1; vm.grab.start();
+          if (took) { handAnim = 1; vm.grab.start(took);
             // crumbs and dust jump where the leaves were
             for (var cq2 = 0, cn = Math.min(6, 1 + took / 6); cq2 < cn; cq2++) fx.spawn(tx + (Math.random() - .5) * reach * 1.2, .06, tz + (Math.random() - .5) * reach * 1.2, (Math.random() - .5) * .9, .7 + Math.random() * .8, (Math.random() - .5) * .9, .5, A[curArea].pal[(Math.random() * 5) | 0], .07, 0.02);
             Au.grab(Math.min(1, took / 25)); if (!state.seen.intro) { state.seen.intro = 1; hudT = 0; } if (!state.seen.grab && state.bagFill >= cap * 0.5) { state.seen.grab = 1; hudT = 0; } }
@@ -343,7 +343,7 @@
         }
       }
       handAnim = Math.max(0, handAnim - dt * 3);
-      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.step(dt, vm.ring.position, camera, raise);
+      vm.hands.position.y = Math.sin(p.bob) * 0.008; vm.grab.step(dt, vm.ring.position, reach, camera, raise);
       vm.ring.material.opacity = 0.45 + handAnim * 0.45;
     } else if (tool === 1) {
       // a stroke: reach out with the head lifted, drop it, drag it back along the ground

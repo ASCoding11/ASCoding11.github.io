@@ -270,16 +270,22 @@
     /* ---------- one step ---------- */
     var time = 0; this.onGone = null; this.moved = 0;
     var fullNow = [];
-    // (glove: where leaves picked up by hand go, grab.js; every other leaf on its way into the sack goes to `bag`)
+    // (glove: where the gloves are, grab.js, which leaves picked up by hand go to; every other leaf on its way into the sack goes to `bag`)
     this.step = function (dt, bag, glove) {
       time += dt; var moved = 0, F = HOOKS.force, flowOn = WR.flowOn, SH = HOOKS.step, fl, stuck;
       for (var sh = 0; sh < SH.length; sh++) SH[sh](dt, X);
       for (var n = awakeN - 1; n >= 0; n--) {
         var i = awake[n], s = st[i];
-        if (s === TOBAG && aux[i] === 1 && glove && glove.on) {   // gathered towards the glove, then up into it
-          tmr[i] += dt; var tt = Math.max(0, tmr[i]), kg = Math.min(1, dt * (4 + tt * 130)); if (tmr[i] <= 0) continue;
-          px[i] += (glove.x - px[i]) * kg; py[i] += (glove.y - py[i]) * kg; pz[i] += (glove.z - pz[i]) * kg; pit[i] += dt * (3 + (i % 5) * 2.2); yaw[i] += dt * ((i % 7) - 3) * 2.6; rol[i] += dt * ((i % 3) - 1) * 6;
-          if (tmr[i] > 0.18) { var arg = area[i]; kill(i); if (self.onGone) self.onGone(arg, self.w[arg], 'bag', i, true); } else write(i, 1 - tt * tt * 14);
+        if (s === TOBAG && aux[i] === 1 && glove && glove.on) {   // swept together between the gloves, or up after them once they have left the ground
+          tmr[i] += dt; var own = (i * 37 % 101) / 101, gx = px[i] - glove.x, gz = pz[i] - glove.z, kg;
+          if (glove.lift) { kg = 1 - Math.exp(-dt * (4 + tmr[i] * 60)); px[i] -= gx * kg; pz[i] -= gz * kg; py[i] += (glove.y - py[i]) * kg; pit[i] += dt * (3 + own * 9); rol[i] += dt * (own - 0.5) * 12; }
+          else {
+            // side: how far it lies to one side of the middle. A glove that reaches it pushes it along; the front and back close in with them
+            var side = gx * glove.rx + gz * glove.rz, along = gx * -glove.rz + gz * glove.rx, lim = glove.s, was = side; if (side > lim) side = lim; else if (side < -lim) side = -lim;
+            if (tmr[i] > 0.10) { kg = 1 - Math.exp(-dt * (4 + own * 5)); along -= along * kg; side -= side * kg * 0.25; if (Math.abs(side) > lim * 0.6) py[i] += (glove.y + 0.03 + own * 0.22 - py[i]) * (1 - Math.exp(-dt * 10)); }
+            kg = Math.min(1, Math.abs(was - side) * 14); px[i] = glove.x + side * glove.rx - along * glove.rz; pz[i] = glove.z + side * glove.rz + along * glove.rx; pit[i] += kg * (0.4 + own); yaw[i] += kg * (own - 0.5) * 2; rol[i] += kg * (0.5 - own) * 1.6;
+          }
+          if (tmr[i] > 0.27 + own * 0.06) { var arg = area[i]; kill(i); if (self.onGone) self.onGone(arg, self.w[arg], 'bag', i, true); } else write(i, 1);
           continue;
         }
         if (s === TOBAG) {
@@ -433,10 +439,10 @@
       var took = 0;
       while (took < max && cand.length) {
         var best = 1, k; for (k = 3; k < cand.length; k += 2) if (cand[k] < cand[best]) best = k;
-        var l = cand[best - 1], out = Math.sqrt(cand[best]) / rad; cand[best - 1] = cand[cand.length - 2]; cand[best] = cand[cand.length - 1]; cand.length -= 2;
+        var l = cand[best - 1]; cand[best - 1] = cand[cand.length - 2]; cand[best] = cand[cand.length - 1]; cand.length -= 2;
         var dx = px[l] - ex, dz = pz[l] - ez, d = Math.hypot(dx, dz) || 1; if (!reachOver && freeDist(ex, ez, dx / d, dz / d, d) < d - 0.05) continue;
         if (st[l] === SLEEP) { st[l] = AWAKE; aidx[l] = awakeN; awake[awakeN++] = l; }
-        unlink(l); st[l] = TOBAG; aux[l] = 1; tmr[l] = -0.06 * out; took++; self.touched[area[l]] = true;   // (the ones at the rim set off a moment later)
+        unlink(l); st[l] = TOBAG; aux[l] = 1; tmr[l] = 0; took++; self.touched[area[l]] = true;
       }
       return took;
     };
