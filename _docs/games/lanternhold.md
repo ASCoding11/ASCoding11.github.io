@@ -140,3 +140,5 @@ line (`startPlacing()`), before you pay for it.
 
 **Loudness on a phone (December 2026):** the master gain is .95 on a touch screen and .32 on a computer. At .32 the game was about 9 dB
 quieter on a phone speaker than the other games, and it has a sound switch but no volume slider.
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the map doesn't shake and the slow sway behind the menu stops (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.

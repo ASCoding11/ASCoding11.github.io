@@ -1082,11 +1082,13 @@ function fitCam(){
   pMat.uniforms.px.value=renderer.getDrawingBufferSize(new THREE.Vector2()).y/(2*Math.tan(vf/2));L.px(pMat.uniforms.px.value);
   redraw=true;   // setSize wiped the picture: a paused game draws it again
 }
+// the device asks for less movement: no shaking, no full-screen flashes, no lurching view (drawing only)
+const CALM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 function placeCam(){
   const d=G.fitDist/G.zoom,p=G.pitch,y=G.yaw;
   const lim=G.zoom>1?(1-1/G.zoom):0,mx=GW*T/2*lim+2,mz=GH*T/2*lim+2;G.pan.x=clamp(G.pan.x,-mx,mx);G.pan.z=clamp(G.pan.z,-mz,mz);
-  let sx=0,sz=0;if(G.shake>0){sx=(Math.random()-.5)*G.shake*.5;sz=(Math.random()-.5)*G.shake*.5}
-  if(G.mode==='menu'||G.mode==='attract'){const a=Math.sin(G.t*.08)*.12;camera.position.set(G.pan.x+Math.sin(y+a)*Math.cos(p)*d,Math.sin(p)*d,G.pan.z+Math.cos(y+a)*Math.cos(p)*d)}
+  let sx=0,sz=0;if(G.shake>0&&!CALM){sx=(Math.random()-.5)*G.shake*.5;sz=(Math.random()-.5)*G.shake*.5}
+  if(G.mode==='menu'||G.mode==='attract'){const a=CALM?0:Math.sin(G.t*.08)*.12;camera.position.set(G.pan.x+Math.sin(y+a)*Math.cos(p)*d,Math.sin(p)*d,G.pan.z+Math.cos(y+a)*Math.cos(p)*d)}
   else camera.position.set(G.pan.x+sx+Math.sin(y)*Math.cos(p)*d,Math.sin(p)*d,G.pan.z+sz+Math.cos(y)*Math.cos(p)*d);
   camera.lookAt(G.pan.x+sx,0,G.pan.z+sz);
 }
