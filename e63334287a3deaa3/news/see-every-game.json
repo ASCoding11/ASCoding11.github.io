@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "Every game, one tap from the Games page",
+  "items": [
+    "The Games page in the menu has a See every game button now, so the daily puzzles, word games and number games are one tap away. Searching there for a game it doesn't list no longer leaves you stuck."
+  ],
+  "es": {
+    "Every game, one tap from the Games page": "Todos los juegos, a un toque de la página Games",
+    "The Games page in the menu has a See every game button now, so the daily puzzles, word games and number games are one tap away. Searching there for a game it doesn't list no longer leaves you stuck.": "La página Games del menú tiene ahora un botón See every game, así que los puzles diarios y los juegos de palabras y números están a un toque. Buscar allí un juego que no aparece ya no te deja sin salida."
+  }
+}
