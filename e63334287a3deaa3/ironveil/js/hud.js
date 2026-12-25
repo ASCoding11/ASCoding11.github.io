@@ -316,11 +316,13 @@
       const hurt = f.hp < MO.TUNE.squad.hp * MO.TUNE.squad.hurt; if (d.hurt !== hurt) { d.hurt = hurt; d.classList.toggle('hurt', hurt); }      // amber when he is badly hurt
       d.style.display = ''; d.style.transform = 'translate(' + ((v.x * 0.5 + 0.5) * vw).toFixed(1) + 'px,' + ((-v.y * 0.5 + 0.5) * vh - 12).toFixed(1) + 'px)'; d.style.opacity = MO.clamp(1.2 - dist / 28, 0.3, 0.85) * (1 - 0.6 * P.aimK); }
     // a live enemy grenade close by: which way, how far
-    let ng = null, nd = 12; for (const n of MO.actions.nades || []) if (n.on && n.foe) { const q = Math.hypot(n.p.x - P.pos.x, n.p.z - P.pos.z); if (q < nd) { nd = q; ng = n; } }
+    let ng = null, nd = 12, bomb = false; for (const n of MO.actions.nades || []) if (n.on && n.foe) { const q = Math.hypot(n.p.x - P.pos.x, n.p.z - P.pos.z); if (q < nd) { nd = q; ng = n.p; } }
+    // and a mortar bomb about to land near you (a mission's `bombs`: those in the air), from when it can be heard coming down
+    const air = !MO.mp && MO.missions.current.bombs; if (air) for (const b of air()) if (b.t < 1.5 && !b.kind && Math.abs((b.y || 0) - P.pos.y) < 4) { const q = Math.hypot(b.x - P.pos.x, b.z - P.pos.z); if (q < Math.min(nd, 9)) { nd = q; ng = b; bomb = true; } }
     const hn = el['h-nade'] || (el['h-nade'] = document.getElementById('h-nade'));
     if (last.wn !== !!ng) { last.wn = !!ng; hn.classList.toggle('on', !!ng); }
-    if (ng) { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(ng.p.x - P.pos.x, ng.p.z - P.pos.z)); hn.firstChild.style.transform = 'rotate(' + (-rel * 180 / Math.PI).toFixed(0) + 'deg)';
-      const t = nd < 7 ? MO.T('Grenade! Get away') : MO.T('Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
+    if (ng) { const rel = MO.angDiff(P.yaw + Math.PI, Math.atan2(ng.x - P.pos.x, ng.z - P.pos.z)); hn.firstChild.style.transform = 'rotate(' + (-rel * 180 / Math.PI).toFixed(0) + 'deg)';
+      const t = nd < 7 ? MO.T(bomb ? 'Incoming! Get away' : 'Grenade! Get away') : MO.T(bomb ? 'Incoming' : 'Grenade') + ' ' + Math.max(1, Math.round(nd)) + 'm'; if (last.wt !== t) { last.wt = t; hn.lastChild.textContent = t; } }
     // grenades, the ping, the map and the status panel
     const gn = Math.max(0, W.nades); if (last.gn !== gn) { last.gn = gn; el['t-nade'].dataset.n = gn; const e = el['h-nd'] || (el['h-nd'] = document.getElementById('h-nd')); e.textContent = ''; for (let i = 0; i < Math.min(gn, 6); i++) e.appendChild(document.createElement('i')); e.classList.toggle('none', !gn); }      // grenades: one small grenade each, no word
     if (H.pingAt) { const p = H.pingAt; v.set(p.x, p.y, p.z).project(cam); pingEl = pingEl || document.getElementById('h-ping');

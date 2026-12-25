@@ -229,7 +229,8 @@ the east end is clear there is a checkpoint behind its sentry box, out of sight 
 machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
 rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
 checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
-20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before). When the third attack is
+20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before; see "Mortar bombs" below).
+When the third attack is
 beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
 
 **Mission 3, Rail Yard** (`js/maps/railyard.js`; December 2026): the next night, in the rain, a rail yard on the
@@ -1366,6 +1367,14 @@ a new line comes up or the screen changes size), and it drew the compass again e
 0.03 degrees or a marker has changed). With the processor slowed four times: 4.0 to 3.4 ms a frame turning, 3.4 to 1.4 standing
 still; with the canvas drawing counted in, about 30% less turning and over 80% less standing still. Tried and dropped: copying
 the ticks from a strip drawn once, faded at the ends with `destination-in`; that costs twice what the blurred ticks do.
+
+**Mortar bombs (25 December 2026; test: `tests/bombs.js`).** One rule in all four missions that drop them near you (Bridge
+at Dawn, The Radio Mast, The Crossroads, The Clocktower): a bomb whistles on its way down (`incoming`), hurts only with a clear
+line from the burst to you, and, from a second and a half before it lands, within 9 m and on your level, has the grenade's
+arrow and the words "Incoming! Get away" (`hud.js` reads the mission's `bombs()`, those in the air). Until then the first two
+only had a thump far off, the bomb came down where you had just been with nothing to say so, and it hurt you through a
+wall. Those that are part of the story (the two on the belfry, the ships' shells at The Battery, which never fall near
+you) have no arrow. A new mission with bombs needs `bombs: () => list` of `{x, z, t}` (`y` if not on the ground).
 
 **Shots from somebody you cannot see (25 December 2026; test: `play.js --numbers`).** A soldier outside your view used to hit
 as often as one in front of you. Now (`fromUnseen`, `js/enemy.js`; numbers in `T.unseen`) his first shot, or his whole first
