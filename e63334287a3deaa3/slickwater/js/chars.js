@@ -986,7 +986,7 @@
     // ---- LOD by camera distance
     var cam = RP.R && RP.R.camera;
     if (cam) {
-      var d = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
+      var d = this._camD = cam.position.distanceTo(this.root.position), L = RP.R.q ? RP.R.q.lod : C.lod; // (on Low the camera behind you sees the lighter one: 6,000 triangles, not 28,000; passers-by take theirs sooner than people who matter)
       var light = this.isPlayer && RP.R.qname === 'low', near = light ? 3.1 : this.def.civ ? L[0] * 0.6 : L[0];
       var lvl = d < near * (this.lodLevel ? 1 : 1.1) || this.isPlayer && !light ? 0 : light ? 1 : d < L[1] ? 1 : 2;
       if (!lvl && this.def.civ && !this.isPlayer && d > 1.8 && !fineOne(this)) lvl = 1;
@@ -1354,7 +1354,7 @@
     if (this._kick > 0.01) { _wv.copy(AXL).applyAxisAngle(UP, this.aimY); rotWorld(b.spine_03, _q.setFromAxisAngle(_wv, -0.035 * this._kick * (we.shoulder + we.pAim))); }
     // cover, firing blind over the top: the head down behind it
     if (we.blind > 0.01 && b.Head) { rotWorld(b.spine_01, _q.setFromAxisAngle(AXL, 0.15 * we.blind)); rotWorld(b.neck_01, _q.setFromAxisAngle(AXL, 0.3 * we.blind)); }
-    if (lod === 0 || (lod === 1 && RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free);
+    if (lod === 0 || lod === 1 && (this.isPlayer || this._camD < 9 || RP.R && RP.R.q && RP.R.q.shadow)) this._legs(dt, free); else this._fd = this._lk = null;   // (on Low too for you and whoever is close: without it everybody slid along the pavement)
     this._strikes(dt);
     if (lod < 2) this._hands(dt); else this._handsFar();
     this._phone();

@@ -9,7 +9,7 @@
 }
 body,#hud,#map,#wheel{--l:max(var(--m),env(safe-area-inset-left)); --r:max(var(--m),env(safe-area-inset-right)); --t:max(var(--m),env(safe-area-inset-top)); --b:max(var(--m),env(safe-area-inset-bottom));}
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--chalk)}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--chalk);touch-action:pan-x pan-y;overscroll-behavior:none}   /* (a menu left zoomed in could not be zoomed out again in play; pulling a list down past its top would load the page anew) */
 body{font-family:var(--f);-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 [hidden]{display:none!important}
 button,a{-webkit-tap-highlight-color:transparent}

@@ -56,7 +56,7 @@
   };
   K.clear = function (mm) { K.wrong = false;
     if (!mm) return; var dw = mm.doors, d, dr; for (d in dw) { dr = RP.Rooms.all[d.split('.')[0]].parts[d.slice(d.indexOf('.') + 1)]; if (dr && dw[d]) { dr.want = 0; dr.lock(dw[d]); } } mm.doors = null; T.hush(); K.shot(null); K.load(0); K.meter(null); K.lock(false); K.both(mm, false); K.wantedOff(); K.patrol(true); (mm.uses || []).forEach(RP.Use.del); (mm.marks || []).forEach(RP.Marks.del); (mm.uses || []).length = (mm.marks || []).length = 0;
-    var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) v.keep = false; else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
+    var me = car(), k; for (k in mm.cars) { var v = mm.cars[k]; if (v === me) { v.keep = false; v.left = G.time || 1; } else if (RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); } mm.cars = {};
     (mm.lots || []).forEach(function (l) { l.drop(); }); mm.lots = []; for (k in mm.heals) { var h = mm.heals[k]; if (h && !h.gone) { h.gone = true; if (h.g && h.g.parent) h.g.parent.remove(h.g); if (h.hl && h.hl.parent) h.hl.parent.remove(h.hl); } } mm.heals = null;
     unclothe(); for (k in mm.men) K.gone(mm, k); T.as = {}; drivers.length = 0; if (K.now === mm) K.now = null;
   };
@@ -113,7 +113,7 @@
   K.type = function (t) { var V = RP.Vehicles.TYPES; return V[t] ? t : V.city ? 'city' : Object.keys(V)[0]; };   // (a car that isn't built yet: something that drives)
   K.car = function (mm, id, type, at, color) {
     var v = mm.cars[id]; if (v && !v.dead && RP.Vehicles.list.indexOf(v) >= 0) return v; if (v && RP.Vehicles.list.indexOf(v) >= 0) RP.Vehicles.remove(v); at = K.at(at);
-    room(at);
+    room(at); (RP.Vehicles.list || []).slice().forEach(function (u) { if (u.mission === mm.id && u.left && !u.keep && !u.driver && u !== car() && Math.hypot(u.pos.x - at.x, u.pos.z - at.z) < 60) RP.Vehicles.remove(u); });   // (left at the last go: or two of the same stand side by side)
     v = mm.cars[id] = RP.Vehicles.spawn(K.type(type), at.x, at.z, at.yaw || 0, color, at.y); if (v) { v.mission = mm.id; v.keep = true; } return v;
   };
   // a story's car takes only part of every knock (v.tough: the share it shrugs off), so a mission is lost by wrecking it, not by city traffic.
@@ -141,7 +141,7 @@
   function ground(at) { return RP.W && RP.W.ground ? RP.W.ground(at.x, at.z, 1.6).y : 0; }
   // what was put there before the streets were in stands on them now
   function settle(mm) { var k, o; for (k in mm.cars) { o = mm.cars[k]; o.pos.y = RP.W.ground(o.pos.x, o.pos.z, (o.pos.y || 0) + 1.6).y; if (o.g) o.g.position.y = o.pos.y; } for (k in mm.men) { o = mm.men[k]; o.pos.y = RP.W.ground(o.pos.x, o.pos.z, (o.pos.y || 0) + 1.6).y; } }
-  K.sit = function (v) { var p = G.player; if (car() === v && !K.going) return; trip({ x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }, function () { if (car() && car() !== v) RP.Vehicles.exit(p); p.st = 1; if (p.state && p.state !== 'move' && !car() && RP.Player.setState) RP.Player.setState(p, 'move'); if (car() !== v) RP.Vehicles.enter(p, v); p.st = 1; }); };
+  K.sit = function (v) { var p = G.player, was = car(); if (was === v && !K.going) return; trip({ x: v.pos.x, y: v.pos.y, z: v.pos.z, yaw: v.yaw }, function () { if (car() && car() !== v) RP.Vehicles.exit(p); if (was && was !== v && was.left && was.mission && was.mission === v.mission) RP.Vehicles.remove(was); p.st = 1; if (p.state && p.state !== 'move' && !car() && RP.Player.setState) RP.Player.setState(p, 'move'); if (car() !== v) RP.Vehicles.enter(p, v); p.st = 1; }); };
   K.paint = function (v, c) { v.color = c; if (RP.Vehicles.paint) RP.Vehicles.paint(v, c); };
   // Whoever drives a mission's car. The way there comes from RP.Roads.route, asked again as the goal moves; steering looks a few metres ahead
   // along it; it slows for bends and for what stands in front. wild: how hard they take it (0 like a learner, 1 like the police).

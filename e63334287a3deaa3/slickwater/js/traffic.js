@@ -627,7 +627,7 @@
   // the driver who got out has said what there was to say and gets back in
   function homeward(c, dt) { var m = c.man; c.t2 = (c.t2 || 0) + dt; if (m && RP.Peds && RP.Peds.remove) RP.Peds.remove(m); else if (m) { var i = G.civilians.indexOf(m); if (i >= 0) G.civilians.splice(i, 1); i = G.ents.indexOf(m); if (i >= 0) G.ents.splice(i, 1); if (m.actor) m.actor.dispose(); } c.man = null; return true; }
   // cars left standing (stolen, wrecked) are cleared away once you are gone
-  function litter() { var L = RP.Vehicles.list, f = G.focus; for (var i = L.length - 1; i >= 0; i--) { var v = L[i]; if (v.traffic || v.keep || v.mission || v.driver || v.ai || !(v.left || v.stolen || v.was)) continue; var d = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (d > 260 || d > 90 && !X.sees(v.pos.x, v.pos.y + 1, v.pos.z)) { RP.Vehicles.remove(v); return; } } }
+  function litter() { var L = RP.Vehicles.list, f = G.focus; for (var i = L.length - 1; i >= 0; i--) { var v = L[i]; if (v.traffic || v.keep || v.mission && RP.Run.cur && RP.Run.cur.id === v.mission || v.driver || v.ai || !(v.left || v.stolen || v.was)) continue; var d = Math.hypot(v.pos.x - f.x, v.pos.z - f.z); if (d > 260 || d > 90 && !X.sees(v.pos.x, v.pos.y + 1, v.pos.z)) { RP.Vehicles.remove(v); return; } } }
   RP.sys.add('traffic', { order: 40, start: function () { X.start(); }, clear: function () { X.clear(); }, step: function (dt) { X.run(dt, false); } });
   // your horn: whoever is right in front of you changes lanes, goes over to the side or gets a move on; one in four hoots back and stays where they are.
   // Nobody runs a red light for it, and who has already been asked thinks about it for a while

@@ -213,6 +213,7 @@ W=1120 H=630 node e63334287a3deaa3/slickwater/tests/shot.js "q=medium&reach=300"
 
 **What is easy to get wrong**
 
+- **Back** (Android's key or swipe, a sideways swipe on a Mac) pauses instead of leaving, and goes back one menu; from the pause screen or the title it leaves (`js/page.js`, one extra entry in the browser's history while there is something to go back to). The page can't be zoomed with two fingers: a menu left zoomed in could not be zoomed out again in play. `tests/back-check.js`.
 - **On a phone** the talk stands right over the use button: `--uh` on the body is how high that button is (js/hud.js, `useButton`), because a long label takes two or three lines, more often in Spanish. `body.blind` hides the buttons while a cut is black. Full screen and the screen that stays awake: `js/page.js`.
 - **The tiles** (`assets/city/t/`) are never exported again as a whole (40 MB in the repo for ever). To put right what the City's tables have wrong about single buildings (material, colour, floors, windows, a tower that is missing), write a line into `tools/city/fixes/<part>.json` and run `tools/city/fixes.py` to look at it; don't commit `assets/city`: the lead runs it when your branch comes in.
 - **Lanes and paint** are two files that belong together: after every new `paint.json` from `tools/streets/paint.py` the lead runs `tools/city/lanes.py`, which moves the driving lanes back onto the roadway.
