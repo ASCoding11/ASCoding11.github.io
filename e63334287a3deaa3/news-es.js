@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: build on roofs, upstairs and through trees": "Battle Royale: construye en techos, pisos altos y entre los árboles",
+    "Battle Royale": "Battle Royale",
+    "Walls now go up on rooftops, upstairs and inside rooms. Before, the game refused nearly every wall you tried up there.": "Ahora puedes poner paredes en los techos, en los pisos altos y dentro de los cuartos. Antes el juego rechazaba casi todas.",
+    "Put a second storey on your build and the door you cut below stays open.": "Ponle un segundo piso a tu construcción y la puerta que abriste abajo sigue abierta.",
+    "Trees, posts, crates and roof edges no longer stop a wall or a ramp in the middle of a fight.": "Los árboles, postes, cajas y bordes de techo ya no frenan una pared o una rampa en plena pelea.",
     "Prompted spots top 50 schools you type in": "Prompted reconoce las 50 mejores universidades al escribirlas",
     "Prompted": "Prompted",
     "Open Prompted": "Abrir Prompted",
