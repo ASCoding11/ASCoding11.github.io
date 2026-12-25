@@ -91,3 +91,10 @@ test('a second tab leaves a match alone while the first is rating it', async () 
   const b = page({ account: set.account, mem }); await rest(); assert.equal((await first).delta, 12); await rest();
   assert.equal(set.account[MINE].g, 21); assert.equal(b.E.get().g, 20); assert.equal('elo:due:g' in mem, false);
 });
+test('a match that ends while one from an earlier page is being rated counts too', async () => {
+  const a = page(seasoned()); await rest(); a.E.report(WON);
+  const b = next(a, { readMs: 2000 }); await rest(); await rest();             // the earlier match is waiting for the others' ratings
+  assert.equal(b.E.get().g, 20); assert.equal('elo:due:g' in b.mem, true);
+  assert.equal((await b.E.report(lose(2))).delta < 0, true);
+  await new Promise(r => setTimeout(r, 400)); assert.equal(b.E.get().g, 22); assert.equal(b.account[MINE].g, 22); assert.equal('elo:due:g' in b.mem, false);
+});

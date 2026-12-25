@@ -245,7 +245,7 @@
 
   // ---------------- Reporting a match ----------------
   var lastId = null; try { lastId = sessionStorage.getItem('elo:last:' + GAME); } catch (e) {}
-  var busy = false;
+  var busy = false, lateBusy = false;                                  // rating a match of this page, or one an earlier page left
   // Rating a match means reading the others' ratings, which can take seconds, and a page closed or reloaded right after the
   // result never gets that far. So a match is written down first (elo:due:<folder>, a list) and crossed off once it has
   // counted. One that is still there after DUE_MS was left by a page that has gone, and the game's next page rates it.
@@ -262,7 +262,7 @@
   function rateDue() {
     var c = conn(), wait = 0; if (!c) return;
     var mine = dues().filter(function (d) { return d.uid === c.uid; }), d = mine[0]; if (!d) return;
-    if (busy) wait = 3000; else wait = Math.max(0, Math.min(DUE_MS, d.t + DUE_MS - Date.now()));
+    if (busy || lateBusy) wait = 3000; else wait = Math.max(0, Math.min(DUE_MS, d.t + DUE_MS - Date.now()));
     if (!wait && crossOff(d)) { report(d.o, d); wait = 3000; }
     if (wait) setTimeout(rateDue, wait);
   }
@@ -274,8 +274,10 @@
     return v && isFinite(+v.n) && Date.now() - v.t >= 0 && Date.now() - v.t < HOUR ? { t: +v.t, n: +v.n } : { t: Date.now(), n: 0 };
   }
   function report(o, late) {                                           // late: a match an earlier page wrote down
+    // A match that ends while a late one is being rated is rated right away as well: the game reports it only once.
+    var rating = function (on) { if (late) lateBusy = on; else busy = on; };
     try {
-      if (!o || !Array.isArray(o.opp) || busy) return Promise.resolve(null);
+      if (!o || !Array.isArray(o.opp) || (late ? lateBusy : busy)) return Promise.resolve(null);
       var id = o.id == null ? null : String(o.id).slice(0, 120);
       if (!late && id !== null && (id === lastId || id === lateId)) return Promise.resolve(null);   // this match was already rated here
       var opp = o.opp.filter(function (x) { return x && isFinite(+x.s); }).slice(0, 40).map(function (x) {
@@ -300,7 +302,7 @@
       if (late) lateId = id;
       else if (id !== null) { lastId = id; try { sessionStorage.setItem('elo:last:' + GAME, id); } catch (e) {} }
       if (!rated && !ask) return Promise.resolve(unranked());
-      busy = true;
+      rating(true);
       var note = c && { k: Math.random(), uid: c.uid, t: Date.now(), rated: rated ? 1 : 0,
         o: { id: id, won: !!o.won, mates: Array.isArray(o.mates) ? o.mates.slice(0, 40) : null, opp: opp.map(function (x) { return { u: x.u, s: x.s, r: x.r }; }) } };
       if (note && !setDues(dues().filter(function (d) { return d.uid !== c.uid || id === null || d.o.id !== id; }).concat(note))) note = null;   // (the same match, left by a page before this one: it counts here)
@@ -320,8 +322,8 @@
         });
       }
       return Promise.all([sync()].concat(reads)).then(function () {
-        if (note && !crossOff(note)) { busy = false; return null; }    // this page was put away meanwhile, and another one has rated it
-        if (!rated && !forced) { busy = false; return unranked(); }
+        if (note && !crossOff(note)) { rating(false); return null; }    // this page was put away meanwhile, and another one has rated it
+        if (!rated && !forced) { rating(false); return unranked(); }
         if (!rated && !late) held(true);                               // the match's other stats count as ranked too
         if (c && synced !== c.uid && !ownRank(c)) rank = { r: START, g: 0, wn: 0, pk: START, uid: c.uid, an: c.an, un: 1 };   // another account's rating is in this browser and ours can't be read yet
         var sum = 0;
@@ -338,9 +340,9 @@
         show(res.before, res.after, res.delta, rated ? '' : tr('Ranked match: another player chose Ranked'));
         try { document.dispatchEvent(new CustomEvent('backroom:elo', { detail: res })); } catch (e) {}
         flex(res); day(res.delta);
-        busy = false; return res;
-      }).catch(function () { busy = false; return null; });
-    } catch (e) { busy = false; return Promise.resolve(null); }
+        rating(false); return res;
+      }).catch(function () { rating(false); return null; });
+    } catch (e) { rating(false); return Promise.resolve(null); }
   }
 
   var api = { game: GAME, quiet: false, report: function (o) { return report(o); }, ranked: rankedNow, get: function () { return { r: Math.round(rank.r), g: rank.g, wn: rank.wn, pk: Math.round(rank.pk) }; }, START: START };

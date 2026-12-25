@@ -30,7 +30,8 @@ Reading them takes a moment, and a page closed right after the result used to lo
 the match down in this browser's `elo:due:<folder>` (a list, at most five, none older than a week) and crosses it off
 once it has counted. One still there after ten seconds (`DUE_MS`) was left by a page that has gone, and the game's next
 page rates it, once, when it has signed in and read the account's rating (`rateDue`; in most games that is when it goes
-into a room). It counts only for the account that played it. So, like every Back Room stat, it
+into a room). A match that ends meanwhile is rated at the same time (`lateBusy`), because a game reports it only once.
+A written-down match counts only for the account that played it. So, like every Back Room stat, it
 is self-reported and not cheat-proof. It never signs in or makes a Firebase app itself (it uses the game's), and
 every call swallows its own errors, so it can't stop a game. After a rated match a small pill at the top shows the
 new rating and the change. stats.js reads `elo:<folder>` into the game's `elo` stat (the list of folders is next to
