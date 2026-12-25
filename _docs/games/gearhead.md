@@ -164,7 +164,10 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     on (`crown`); if you make it bigger, make its ball in `crowns` bigger too, or the camera goes through the leaves.
     Trees you can walk up to have a fuller top, `M.tree` in `models.js`: eleven lumpy clumps (`ROUND`), dark ones in a
     ring underneath, lighter ones above and a bright cap, or four zigzag skirts for a pine (`skirt`), in the colours of
-    `LEAF3`. `roundCrown()` leaves out the faces buried inside a neighbouring clump. The instanced trees within `NEAR`
+    `LEAF3`. `clumps()` makes the leaf clumps and leaves out the faces buried inside a neighbouring one. The bushes in
+    the flower beds (`M.bush`) use it too. Hedges are `M.hedge(w, d, h, step)`: rings of points with an uneven skin, each
+    face painted in one of the same three greens; `step` is the gap between rings (wider on low quality). Only the looks:
+    what you bump into and jump over is still the plain low box in `boxes`. The instanced trees within `NEAR`
     metres of a lot wear the same top (`M.treeTop`) on medium and high; the far ones, and all of them on low, keep the
     plain shape: 80 triangles for 653 on a round tree, 48 for 112 on a pine. `LEAF3` and the colours given to `round3` should stay the same.
   - Paint and roads are worked out per screen dot, so they are sharp at any distance (`M.paint`, `M.road` in `models.js`).
