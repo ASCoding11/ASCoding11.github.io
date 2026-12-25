@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Boostball: the menu in Spanish fits",
+  "tags": [
+    "Boostball"
+  ],
+  "items": [
+    "Training, Free play and Tutorial show their whole name on every phone, in Spanish too."
+  ],
+  "es": {
+    "Boostball: the menu in Spanish fits": "Boostball: el menú en español cabe entero",
+    "Boostball": "Boostball",
+    "Training, Free play and Tutorial show their whole name on every phone, in Spanish too.": "Entrenamiento, Juego libre y Tutorial muestran su nombre completo en cualquier teléfono, también en español."
+  }
+}

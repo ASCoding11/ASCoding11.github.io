@@ -655,7 +655,8 @@ such a page still shows the old score (no touch points, 20 a shot) until it relo
 (`boostball/es.js`, through `../lang.js`; EN | ES switch under Settings): menus, settings, controls, match calls,
 feed, results, pause and the Kit; team colour names are translated where messages are put together (`TN()`), only on
 screen (the room still sends ids and names, never translated text), and the cosmetics' own names and descriptions
-come from `../cosmetics.js` and stay English.
+come from `../cosmetics.js` and stay English. The two rows of menu buttons under Length
+wrap when their words don't fit (`.solo2 .btn` is never narrower than its words): Spanish is longer than English.
 
 **Leaving a ranked match early** (search for `ffKeep`): leaving an online match that is under way (after the first
 kickoff, before the final whistle, and only once you've been in the room 30 s) while your team is losing or tied
