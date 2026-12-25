@@ -24,7 +24,15 @@
     var t = new THREE.DataTexture(d, 3, 1, THREE.RGBAFormat); t.minFilter = t.magFilter = THREE.NearestFilter; t.generateMipmaps = false; t.needsUpdate = true; return t;
   })();
   M.grad = grad;
-  M.toon = function (opts) { return new THREE.MeshToonMaterial(Object.assign({ gradientMap: grad }, opts || {})); };
+  /* A face turned away from the sun is dark by the gradient already. Asking the shadow map about it as well gave stripes (its
+     own back is what the map saw), so there it is not asked. more(shader): what else a material wants changed (footShade). */
+  var LIT = THREE.ShaderChunk.lights_fragment_begin.replace('( directLight.visible && receiveShadow ) ? getShadow( directionalShadowMap', '( directLight.visible && receiveShadow && dot( geometryNormal, directLight.direction ) > 0.0 ) ? getShadow( directionalShadowMap');
+  M.toon = function (opts, more) {
+    var m = new THREE.MeshToonMaterial(Object.assign({ gradientMap: grad }, opts || {}));
+    m.onBeforeCompile = function (s) { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', LIT); if (more) more(s); };
+    m.customProgramCacheKey = function () { return more ? 'toonFoot' : 'toon'; };
+    return m;
+  };
   function std(col, rough, metal, extra) {
     if ((metal || 0) >= 0.5) return pbr(col, rough, metal, extra);
     var k = 't' + col + (extra ? JSON.stringify(extra) : '');
@@ -83,13 +91,10 @@
   /* A wall that is one flat colour down to the grass looks pasted on. This material shades upright faces by their height
      over the ground: darkest where they meet it, gone by a metre up, then very slightly lighter to the top. It is worked
      out in the shader, so it costs no shapes and no texture. */
-  M.footShade = function (m) {
-    m.onBeforeCompile = function (s) {
-      s.vertexShader = 'varying vec2 vFoot;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vFoot = vec2((modelMatrix * vec4(transformed, 1.0)).y, abs(normalize(mat3(modelMatrix) * objectNormal).y));');
-      s.fragmentShader = 'varying vec2 vFoot;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float fUp = smoothstep(0.35, 0.8, vFoot.y);\n diffuseColor.rgb *= mix(vec3(0.66, 0.66, 0.82), vec3(1.0), max(fUp, smoothstep(-0.15, 1.0, vFoot.x))) * mix(0.94, 1.03, max(fUp, smoothstep(0.0, 7.0, vFoot.x)));');
-    };
-    return m;
-  };
+  function footShade(s) {
+    s.vertexShader = 'varying vec2 vFoot;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vFoot = vec2((modelMatrix * vec4(transformed, 1.0)).y, abs(normalize(mat3(modelMatrix) * objectNormal).y));');
+    s.fragmentShader = 'varying vec2 vFoot;\n' + s.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n float fUp = smoothstep(0.35, 0.8, vFoot.y);\n diffuseColor.rgb *= mix(vec3(0.66, 0.66, 0.82), vec3(1.0), max(fUp, smoothstep(-0.15, 1.0, vFoot.x))) * mix(0.94, 1.03, max(fUp, smoothstep(0.0, 7.0, vFoot.x)));');
+  }
   M.bake = function (root, stands) {
     root.updateMatrixWorld(true); bkI.copy(root.matrixWorld).invert();
     var list = [];
@@ -125,7 +130,7 @@
       var G = groups[key], geo = new THREE.BufferGeometry();
       geo.setAttribute('position', new THREE.Float32BufferAttribute(G.pos, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(G.nor, 3));
       if (G.plain) geo.setAttribute('color', new THREE.Float32BufferAttribute(G.col, 3));
-      var mt = !G.plain ? G.mat : stands ? footMat || (footMat = M.footShade(M.toon({ vertexColors: true }))) : bakedMat || (bakedMat = M.toon({ vertexColors: true }));
+      var mt = !G.plain ? G.mat : stands ? footMat || (footMat = M.toon({ vertexColors: true }, footShade)) : bakedMat || (bakedMat = M.toon({ vertexColors: true }));
       if (root.isMesh && gone[root.uuid] && first) { root.geometry = geo; root.material = mt; root.castShadow = G.cast; root.receiveShadow = G.recv; first = false; return; }
       var o = new THREE.Mesh(geo, mt); o.castShadow = G.cast; o.receiveShadow = G.recv; root.add(o);
     });
