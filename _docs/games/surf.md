@@ -42,6 +42,11 @@ flips. Keys are rebindable (keybinds.js, id `surf`).
   `js/view.js` scene and camera). The style brief is the comment at the top of `index.html`; each place's light is `LIGHT` in
   `look.js`. Low, Medium and High; High adds bloom, blur at speed and water on the lens. Where the falling lip comes between the camera and
   the surfer it is cut away (`uCut`), so it doesn't hide the surfer. The camera never turns faster than 2.6 radians a second.
+- **Leaves.** Bushes, coast trees and palms are flat cards cut out by one picture that `leafSheet()` in `land.js` draws in code: a spray of small
+  leaves, a fan leaf and one side of a palm frond (red is leaf or gap, green is lightness; colour comes from the card). `Pile.leafy()` turns the
+  picture on and `lf(u, v)` places it; a part left at 9 stays solid. `propMat({cut})` cuts it out, and lets more of the leaf through far away so
+  plants don't go thin. Conifers and grass tufts don't use it. In play they are never nearer than about 150 m. Reef, whole frame: about
+  280,000 triangles on High and 107,000 on Low, with no extra draw calls.
 - **Hands on the board.** In a grab `fold()` bends the back and drops the hips until the arm really reaches the edge (`rail()` says where that is for
   each of the six grabs), and `grip()` turns the palm to it, thumb on the deck and fingers under. All six end 0.0 cm from their mark for every surfer;
   `_tests/games/surf.mjs` fails above 1 cm. An arm that isn't holding anything turns at the elbow and wrist no faster than `TURN`, so hands don't
