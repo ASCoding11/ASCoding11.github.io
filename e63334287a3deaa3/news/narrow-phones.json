@@ -1,0 +1,11 @@
+{
+  "kind": "fix",
+  "title": "About and Contact fit very narrow phones",
+  "items": [
+    "The two pages no longer slide sideways on a folding phone's outer screen, and two button labels are a little easier to read."
+  ],
+  "es": {
+    "About and Contact fit very narrow phones": "Acerca de y Contacto caben en móviles muy estrechos",
+    "The two pages no longer slide sideways on a folding phone's outer screen, and two button labels are a little easier to read.": "Las dos páginas ya no se deslizan hacia los lados en la pantalla exterior de un móvil plegable, y el texto de dos botones se lee un poco mejor."
+  }
+}
