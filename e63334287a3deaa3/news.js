@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.56', title: 'Sky Duel: a clearer cockpit and scores on phones', kind: 'fix',
+     tags: ['Sky Duel'], items: [
+      'Upright cockpit view keeps your hull, boost and guns in sight',
+      'Sideways, the scores, status box and Fly again button are no longer hidden or covered',
+      'Tap Missile too early and the game tells you why it won\'t launch']},
     {date: '2026-12-24', version: '2.188.55', title: 'Mainstream: quicker to appear, easier to type sideways', kind: 'fix',
      tags: ['Mainstream'], items: [
       'The game shows up right away while the prompts load',
