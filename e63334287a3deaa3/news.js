@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.15', title: 'Battle Royale: the scrap count is clear in small windows', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Three-digit scrap no longer covers its picture when the game\'s window is small on a computer.']},
     {date: '2026-12-25', version: '2.230.14', title: 'Golf Tour: tee off much sooner', kind: 'fix',
      tags: ['Golf Tour'], items: [
       'On a slow phone the menu is up in about a third of the time, and you tee off about seven seconds sooner.',

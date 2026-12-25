@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: the scrap count is clear in small windows": "Battle Royale: la cuenta de chatarra se lee bien en ventanas pequeñas",
+    "Battle Royale": "Battle Royale",
+    "Three-digit scrap no longer covers its picture when the game's window is small on a computer.": "Una cuenta de chatarra de tres cifras ya no tapa su dibujo cuando la ventana del juego es pequeña en la computadora.",
     "Golf Tour: tee off much sooner": "Golf Tour: sal a jugar mucho antes",
     "Golf Tour": "Golf Tour",
     "On a slow phone the menu is up in about a third of the time, and you tee off about seven seconds sooner.": "En un teléfono lento, el menú aparece en un tercio del tiempo y empiezas a jugar unos siete segundos antes.",
