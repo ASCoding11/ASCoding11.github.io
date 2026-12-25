@@ -1033,7 +1033,7 @@
   function withTabs(fn) {
     if (window.BRTabs) { fn(); return; }
     // the home page's reveal() loads this file without tabs.js: fetch it from this file's own folder
-    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261224b';
+    var s = el('script'); s.src = (ME ? ME.replace(/[^\/]*$/, '') : HERE) + 'tabs.js?v=20261225a';
     s.onload = function () { if (window.BRTabs) fn(); };
     doc.head.appendChild(s);
   }
