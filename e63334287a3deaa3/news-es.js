@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Fastbreak speaks Spanish": "Fastbreak habla español",
+    "Fastbreak": "Fastbreak",
+    "Play a whole match in Spanish: the title, How to play, the plays you call, the fouls and the final box score.": "Juega un partido entero en español: el título, cómo jugar, las jugadas que pides, las faltas y las estadísticas finales.",
+    "It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.": "Usa el idioma que elegiste para el sitio. Para cambiarlo dentro del juego, usa el botón EN | ES en los ajustes del partido.",
     "Stackfall: calmer with reduced motion": "Stackfall: más calma con movimiento reducido",
     "If your device is set to reduce motion, the board no longer shakes on hard drops.": "Si tu dispositivo está configurado para reducir el movimiento, el tablero ya no tiembla con las caídas rápidas.",
     "Stackfall": "Stackfall",
