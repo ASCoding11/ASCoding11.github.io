@@ -1,0 +1,17 @@
+{
+  "kind": "fix",
+  "title": "Sumo Duel: the Tournament fits a sideways phone",
+  "tags": [
+    "Sumo Duel"
+  ],
+  "items": [
+    "Your record, the next wrestler and the bout button now show together, with no scrolling.",
+    "After a bout the panel opens on your new score."
+  ],
+  "es": {
+    "Sumo Duel: the Tournament fits a sideways phone": "Sumo Duel: el Torneo cabe en el móvil en horizontal",
+    "Sumo Duel": "Sumo Duel",
+    "Your record, the next wrestler and the bout button now show together, with no scrolling.": "Tu balance, el próximo luchador y el botón del asalto ahora se ven juntos, sin deslizar.",
+    "After a bout the panel opens on your new score.": "Después de un asalto, el panel se abre en tu nuevo resultado."
+  }
+}
