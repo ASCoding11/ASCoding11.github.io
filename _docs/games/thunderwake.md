@@ -44,3 +44,6 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   at the same save point makes the next try a little easier; roofs are pictures, so the camera is told about them by
   the map (`extra.roofs`); after changing a line in `lines.js`, run `tools/audio/voices.py` and change its Spanish;
   Ctrl is never a control.
+- **A strike is bright where it lands, not all over.** `sky()` in `hammer.js` keeps the whole-screen flash small, and smaller still
+  indoors (`atmos.inside`), because a strike used to white out the fight for a quarter of a second. Keep the picture's average under
+  about half when changing it.
