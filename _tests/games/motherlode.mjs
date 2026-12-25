@@ -98,8 +98,21 @@ export default {
       await t.eval(() => { const c = Motherlode.core; c.S.starEarn = 1e30; c.S.runEarn = Math.max(c.S.runEarn, 1e30); });
       await t.needs(() => Motherlode.core.starReady() && /^Cash in for Stars/.test(document.querySelector('#gTwo span').textContent), 5000, 'then "Cash in for Stars" takes it');
     } },
+    'the words on the lift and minecart buttons stay inside them in a short window': { sizes: ['computer'], test: async t => {
+      await give(t, 1e6); const seen = await t.eval(() => { const A = window.MLArt, p = A.plainText, x = A.text, l = A.L, r = window.__btn = { words: {}, arrows: [] }, W = Motherlode.world, long = { LIFT: 'ASCENSOR', MINECART: 'VAGONETA' };
+        A.L = function (s) { return r.es && long[s] ? long[s] : l.apply(this, arguments); };
+        A.plainText = function (c, s, X, Y, z) { if (/^(LIFT|MINECART|ASCENSOR|VAGONETA)$/.test(s)) { c.save(); c.font = '700 ' + z + 'px Fredoka,ui-rounded,system-ui,sans-serif'; r.words[s] = { x: X, y: Y, w: c.measureText(s).width, z }; c.restore(); } return p.apply(this, arguments); };
+        A.text = function (c, s, X, Y) { if (s === '\u2B06') r.arrows.push([X, Y]); return x.apply(this, arguments); };
+        r.bad = () => Object.keys(r.words).filter(s => { const o = r.words[s], b = /LIFT|ASC/.test(s) ? W.LIFTB : W.YARDB, end = o.x + o.w / 2; return o.x - o.w / 2 < b.x + 5 || end > b.x + b.w - 5 || r.arrows.some(a => a[0] > b.x && a[0] < b.x + b.w && a[1] > b.y && a[1] < b.y + b.h && Math.abs(a[1] - o.y) < 14 && end > a[0] - 7); }); return Object.keys(long).length; });
+      t.same(seen, 2, 'words watched');
+      for (const [w, h] of [[1000, 560], [1100, 620], [1280, 720]]) for (const es of [false, true]) {
+        await t.page.setViewportSize({ width: w, height: h }); await t.eval(on => { __btn.es = on; __btn.words = {}; __btn.arrows = []; Motherlode.scrollTo(-1e4); }, es); await t.run(400); await t.eval(() => { __btn.words = {}; __btn.arrows = []; }); await t.run(100);
+        t.same(await t.eval(() => [Object.keys(__btn.words).length, __btn.bad().join()]), [2, ''], 'words drawn, and the ones off their button or under its arrow, at ' + w + ' by ' + h + (es ? ' in Spanish' : ''));
+      }
+    } },
   },
   breaks: [
+    { name: 'grown letters run off a button', file: 'js/game.js', find: 'if (sm > 13) {', put: 'if (false) {', test: 'the words on the lift and minecart buttons stay inside them in a short window' },
     { name: 'the dig hides the cash-in line', file: 'js/game.js', find: "!digSeen && !core.goal().endless && secondLine() === 'dig'", put: "!digSeen && secondLine() === 'dig'", test: 'past the end of the goals the box says when cashing in is worth it, also with the dig never opened' },
     { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },
     { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },

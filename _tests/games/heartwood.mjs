@@ -93,8 +93,16 @@ export default {
         row.remove(); return r.join();
       }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
     } },
+    'the goal card stays clear of the buttons in half a screen': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.page.addStyleTag({ content: '#bCrew{display:grid!important}' });   // the row is widest once there are helpers
+      for (const w of [721, 735, 800, 860, 1000]) {
+        await t.page.setViewportSize({ width: w, height: 800 }); await t.run(200);
+        t.check(await t.eval(() => { const g = document.getElementById('goal'), b = document.getElementById('hTR').getBoundingClientRect(), pad = document.createElement('div'); pad.textContent = 'a longer line of words than any goal has, so that the card is as wide as it can be'; g.appendChild(pad); const r = g.getBoundingClientRect(); pad.remove(); return r.width > 200 && r.right <= b.left - 4; }), 'the goal card reaches the buttons at the top right in a window ' + w + ' wide');
+      }
+    } },
   },
   breaks: [
+    { name: 'the goal card slides under the buttons', find: 'max-width:min(440px,calc(100vw - 456px))', put: 'max-width:min(440px,calc(100vw - 420px))', test: 'the goal card stays clear of the buttons in half a screen' },
     { name: 'an area stops at a straight line', file: 'js/world.js', find: 'rim.name = \'rim-\' + a.id; scene.add(rim);', put: 'scene.add(rim);', test: 'every area\'s ground fades out over its neighbours instead of stopping at a straight line' },
     { name: 'every forklift makes its own shapes', file: 'js/yard.js', find: 'FORK = FORK || forkShapes();', put: 'FORK = forkShapes();', test: 'every forklift shares the same three shapes, however often the crew is built again' },
     { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
