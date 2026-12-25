@@ -100,6 +100,13 @@ footsteps are heard within 24 m unless they crouch. A typed code with nobody in 
 a map with the `day` mood `dayLeaves()` in `js/mp.js` makes them lighter and lets some light through, and takes most
 of their wet glint away (towards the sun it turned every leaf white), in the three leaf materials' shaders on this
 page only; Frontline and the night map are unchanged.
+Since 25 December 2026 the masses inside a crown are also broken into clumps of leaves with gaps (`LEAFY`: they were
+smooth balls from below); a hedge gets the shading but no gaps, because bots can't see through one and a player must
+not either. In the same place, for the day map only: `dayGround()` makes the grass a grazed field, greener and drier in
+patches, with straw, bare spots and the light and dark of the blades near you (it was one flat bright green), and
+`dayGun()` makes the steel of the guns a warm near-black (it was painted cold for moonlight, and under a blue sky it
+looked navy). Each finds a line in another file's shader and changes it, so `versus-map.js` checks that all three still
+take. Drawing costs about 2% more on Low in the software renderer (six views, old and new in turns); nothing was timed on a phone.
 
 **Start places:** `findSpawns()` in `js/mp.js` works them out from the map once, then drops places until no start of
 one side can see a start of the other (it was about one small match in eleven). Coming back, a place no living enemy
