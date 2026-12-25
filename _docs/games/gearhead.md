@@ -63,6 +63,14 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       `M.bake(root)` merges a model's plain toon parts into one vertex-coloured mesh (other materials merge per
       material; parts that do and don't receive shadows stay apart), which is what keeps a busy lot near 450 draw
       calls: a person is one mesh (see Look), a car up close about 14, and the town's static scenery is baked once. Mark a mesh `userData.keep` to leave it out.
+    - `lot.js`: what stands on the open ground of the lot, which used to be bare paving from the first day to the last.
+      `LAWNS` with kerbs lie wherever no car drives, and the paving left between them is the way to walk. On them stand
+      trees, hedges, flower beds, benches and picnic tables, and by the old garage tires, drums and pallets. `PLOTS`
+      are the buildings still to come: bare earth, four stakes, a rope and a board with the pad's name, so a new player
+      sees what the lot will be. `lot.sync` (from `W.sync`) takes a plot away when its building comes, and lays a
+      floor (`FLOORS`, the size of its walls) in a building that stands on a lawn. All of it is looks: nothing is saved
+      or pays. It costs about 8 draw calls. If you move a pad, a gift spot, a bay or a building, run `test.js`: it checks
+      that nothing in `lot.js` stands in the way. The flat sheets lie by depth offset, over the paving and under `M.blob`.
     - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its
       colliders, the Ridge Circuit oval, sea, houses (gable roofs) and trees, and Motor Valley, a second district
       south-west of the main road (x < -110, z > 84) with its arch, toll road and six big buildings. The garage lot
