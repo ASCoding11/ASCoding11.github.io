@@ -35,7 +35,7 @@ CG.ringMat = null;
 CG.level = function (S, B) {
   S.B = B; // the skaters fall against the real level
   if (S.world) { S.scene.remove(S.world); S.world.traverse((o) => { if (o.geometry && !o.geometry.keep) o.geometry.dispose(); }); }
-  const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.B = B; S.scene.add(G); S.light(B.id, B);
+  const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}; S.K = K; S.scene.add(G); S.light(B.id, B);
   for (const name in B.mesh) {
     const d = B.mesh[name], g = new T.BufferGeometry(), F = (a, k) => new T.BufferAttribute(new Float32Array(a), k); g.setAttribute('position', F(d.p, 3)); g.setAttribute('normal', F(d.n, 3)); g.setAttribute('uv', F(d.u, 2)); g.setAttribute('color', F(d.c, 3));
     if (name === 'mesh') { const t = paint('mesh', 128, (q) => { q.strokeStyle = '#ffffff'; q.lineWidth = 7; q.beginPath(); for (const k of [-128, 0, 128]) { q.moveTo(k, 0); q.lineTo(k + 128, 128); q.moveTo(k + 128, 0); q.lineTo(k, 128); } q.stroke(); }, 0.12); const m = new T.Mesh(g, CG.lit(new T.MeshStandardMaterial({ map: t, color: '#8d9294', roughness: 0.4, metalness: 0.7, transparent: true, side: T.DoubleSide, depthWrite: false }), { key: 'mesh' })); m.renderOrder = 7; G.add(m); continue; }

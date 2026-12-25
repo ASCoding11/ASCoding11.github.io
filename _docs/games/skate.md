@@ -78,9 +78,9 @@ Nothing is for sale.
   the tutorial and out of it.
 - **The push.** `CC.pushing` in `core.js` runs it as one number, `pu` (reach, stroke, swing forward, back on the
   tail), and speed rises only during a stroke; after two or three the skater glides (`PH.glide`) until there is room
-  for another. A stroke ends when `PH.reach` metres of ground have passed, and `pushPose`/`pushLegs`/`leg` in
-  `gfx.js` bend the legs to the exact spots, so the planted foot stays still on the ground: change `PH.reach` and
-  the drawing follows. Always the back foot; crew with `goofy` (Dex) stand and push the other way round, and so does
+  for another. A stroke ends when `PH.reach` metres of ground have passed, and `push` and
+  `pushFeet` in `rider.js` bend the legs to the exact spots, so the planted foot stays still on the ground: change
+  `PH.reach` and the drawing follows. Always the back foot; crew with `goofy` (Dex) stand and push the other way round, and so does
   anyone riding switch. Online, the last number of the pose says who is pushing and each browser runs the same cycle
   to draw them.
 - **Bodies** (December 2026, an owner's call: plain white for now). `body.js` sculpts every skater as one smooth
@@ -89,9 +89,14 @@ Nothing is for sale.
   unchanged. `CG.PLAIN` in `gfx.js` turns it on and hides clothes, hats and the Outfit row; set it to `false` for
   the old look. Earned and chosen outfits (`fit`) stay saved and are still sent online. `surf.z` is a slight glow so
   white stays white in shade.
-- **Feet on the board.** `stand` in `gfx.js` bends both legs so the shoes sit flat over the bolts however the deck
-  is tipped, for every size of skater; it lets go only during flips, handplants and falls. Shirts are `tuck: false`,
-  because a tucked one shows through the waist when the skater bends.
+- **How skaters move** (`rider.js`, December 2026). Hips, lean, chest and arms sit on springs driven only by where the
+  skater is, how fast and which way they face, so bots and online skaters move just like you do and nothing new is sent.
+  `onDeck` keeps the shoes over the bolts however the deck is tipped, and `over` keeps them clear of a board that is
+  turning. A fall is a real one: `Fall` turns the body into 17 loose points with bone lengths and joint limits that hit the
+  level itself (`S.B.w`), hands first, then a slide, and it gets up before the game puts the skater back; `Patch` is
+  the ground near it and `Loose` the board going its own way. How long a fall lasts is still `core.js`'s business. It needs
+  `MK.human`'s 17 bone names and the board's `userData.deck`, `trucks` (front, back) and `wheels`. `FAT` is how thick the
+  body is for falls: raise it if bodies get thicker. Known: a limb can clip a ledge's edge for a few frames.
 - **Goals.** Ten a level, 40 in all, and the total opens levels (0, 3, 8, 15), crew, boards and outfits. Score goals
   only count in a run; the rest also count in free skate; none count in battles. They are saved by their place in
   the level's `goals` list, so add new ones at the end and never reorder them.
