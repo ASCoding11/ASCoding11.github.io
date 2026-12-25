@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.8', title: 'Lokop: calmer with reduced motion', kind: 'fix',
+     tags: ['Lokop'], items: [
+      'If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.']},
     {date: '2026-12-25', version: '2.233.7', title: 'Sandspike: calmer with reduced motion', kind: 'fix',
      tags: ['Sandspike'], items: [
       'If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.']},

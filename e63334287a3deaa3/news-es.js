@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Lokop: calmer with reduced motion": "Lokop: más calma con movimiento reducido",
+    "If your device is set to reduce motion, the screen no longer shakes or flashes on hits and parries.": "Si tu dispositivo está configurado para reducir el movimiento, la pantalla ya no tiembla ni destella con los golpes y las paradas.",
+    "Lokop": "Lokop",
     "Sandspike: calmer with reduced motion": "Sandspike: más calma con movimiento reducido",
     "If your device is set to reduce motion, the beach no longer shakes or flashes white on big spikes.": "Si tu dispositivo está configurado para reducir el movimiento, la playa ya no tiembla ni destella en blanco con los remates fuertes.",
     "Sandspike": "Sandspike",
