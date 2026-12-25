@@ -11,5 +11,4 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
 | Stat Duel | A miss in Unlimited, then Daily run within 1.3 seconds: the daily run is over with 0 right and the streak is gone. | `stat-duel/index.html`, the timeout in `call` |
 | The eight football puzzles | A daily puzzle begun before midnight and finished after it counts for the new day, whose own puzzle then doesn't count. | `football-data/kit.js`, `finish`, and `dayKeyS` in each game |
 | Shell Crackers, Sky Duel, Bed Battles | The match clock runs on while a match against bots is paused, so it can be over, or every bed broken, when you come back. | `matchEnds` in `shell-crackers/index.html`, `netNow` in `sky-duel/index.html`, `nowMs` in `bunkfall/index.html` |
-| Sudoku | Tapping a cell right on a note of the lit-up number doesn't pick it. | `ninefold/index.html`, the listener for taps outside the board |
 | Hail Mary (archived) | On a phone there is no way to pause or leave a match. | `hail-mary/index.html`, `pauseGame` |

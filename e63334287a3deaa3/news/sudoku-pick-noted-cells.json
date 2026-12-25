@@ -1,0 +1,15 @@
+{
+  "kind": "fix",
+  "title": "Sudoku: cells with notes can be picked again",
+  "tags": [
+    "Sudoku"
+  ],
+  "items": [
+    "Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”."
+  ],
+  "es": {
+    "Sudoku: cells with notes can be picked again": "Sudoku: las casillas con notas se pueden volver a elegir",
+    "Sudoku": "Sudoku",
+    "Tapping right on a pencil note now picks its cell. Before, the next number could say “Pick a cell first”.": "Al tocar justo encima de una nota ahora se elige su casilla. Antes, el siguiente número podía decir «Pick a cell first»."
+  }
+}
