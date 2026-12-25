@@ -1932,7 +1932,12 @@ function makeEntity(o){
     tpos:new V3(),tyaw:0,tpitch:0,lastSc:-1,net:null,seen:0,snaps:[],lag:null,
     team:0,carry:null,role:'att',goalP:null,goalRun:false,ctfHold:false,post:null,postT:0,   // capture the flag
     ks:[],ksT:0,candleT:0,quickT:0,shellT:0,launchT:0,reloadD:0,   // streak rewards: the ones held (oldest first), a bot's wait before using one, time left on the Candler, Quick Hands and Thick Shell, the launcher's put-away delay
-    gg:0};   // Gun Game: the rung of the ladder this egg is on (the ladder's length once it has finished)
+    gg:0,   // Gun Game: the rung of the ladder this egg is on (the ladder's length once it has finished)
+    noiseT:-99,   // when it last fired (what a bot hears)
+    // what a bot knows (botSense). target/knowP/knowT: who it last saw, where and when; leadP/leadT: somewhere it heard something;
+    // lookP/lookT: turn that way until then
+    knowP:o.bot?new V3():null,leadP:o.bot?new V3():null,lookP:o.bot?new V3():null,hopP:o.bot?new V3():null,hopT:-99,seenT:-99,knowT:-99,leadT:-99,lookT:-99,
+    hurtBy:null,hurtT:-99,mind:'roam',scanT:0,aboutT:0,aboutY:0,coverT:-99,coverEnd:0,bombed:false,bombT:-99,pisK:0,ksN:0,pisT:0,nerve:0,prefK:1};
   if(o.model!==false){e.model=makeEgg(e.color,e.name)}
   return e;
 }
@@ -1977,6 +1982,7 @@ function respawn(e,at){
   e.hp=100;e.alive=true;e.slot=0;e.wkey=mainGun(e);fillAmmo(e);e.reloadT=0;e.switchT=0;e.fireCD=0;e.burstLeft=0;e.bloom=0;
   e.grenades=oneGun()?0:2;e.spawnShield=2;e.lastHurt=-99;e.streak=0;e.perch=null;e.holdT=0;e.onGround=true;e.path=null;e.target=null;e.stuckT=0;e.lastP.copy(e.pos);
   if(e.dummy){e.spawnShield=0;e.grenades=0}
+  if(e.isBot)botReset(e);else e.noiseT=-99;
   if(e===player){if(mode==='training')e.grenades=TRAIN_NADES;camPitchKick=0;hurtFlash=0;dmgDirs.length=0;$('dirs').textContent='';setVmGun(e.wkey);vmSwitch=1;hudDirty=true}
 }
 
@@ -2205,7 +2211,7 @@ function spreadNow(e,w){
 }
 function falloff(w,d){if(d<=w.range||!w.fall)return 1;return Math.max(1-w.fall,1-w.fall*(d-w.range)/w.range)}
 function fireShot(e){
-  const w=WEAPONS[e.wkey];e.ammo[e.wkey]--;e.shotCount++;e.spawnShield=0;
+  const w=WEAPONS[e.wkey];e.ammo[e.wkey]--;e.shotCount++;e.spawnShield=0;e.noiseT=clock;
   eyeOf(e,_o);const base=dirOf(e.yaw,e.pitch);const sp=spreadNow(e,w);
   muzzleWorld(e,_mz);
   const hits=new Map();
@@ -2277,7 +2283,7 @@ function damage(t,amt,att,head,wkey){
   amt*=shellK(t);   // Thick Shell
   t.hp-=amt;t.lastHurt=clock;
   if(t===player){hurtFlash=Math.min(1,hurtFlash+amt/45);sfx('hurt');if(att&&att!==player&&att.pos)addDmgDir(att.pos);hudDirty=true}
-  else if(t.isBot&&att&&att!==t&&att.alive!==false&&t.target!==att&&Math.random()<.7){t.target=att;t.react=.15}
+  else if(t.isBot&&att&&att!==t&&att.pos&&att.alive!==false)botHit(t,att);
   if(t.hp<=0){t.hp=0;die(t,att,head,wkey);return true}
   return false;
 }
@@ -2464,6 +2470,165 @@ function tickWeapon(e,dt){
 //  Bots
 // =====================================================================
 const _be=new V3(),_bc=new V3();
+// [BOT CHOICES
+// What a bot can see, who it shoots at and when it backs off. Only plain numbers go in and out (no eggs, clock or random
+// numbers), so tests/bots-check.js can run this block on its own. Every number worth tuning is in T.
+const BB=(()=>{
+  const T={VIEW:Math.cos(1.3),TRACK:Math.cos(1.9),AWARE:2.6,          // a wide view, not behind it; wider while following someone; noticed whatever way it faces
+    SHOT:55,RUN:9,GRACE:.4,                                            // metres a shot / running carries; s it still guesses right after losing sight
+    MEM:{easy:4,normal:6,hard:8},LEAD:8,                               // s a last-seen place / a noise or a hit is worth going to
+    CUR:6,CARRY:14,SHIELD:30,SHOTME:10,CROWD:3,                        // who to shoot, in metres nearer or further
+    flee:{easy:.45,normal:.7,hard:.85},rel:{easy:.15,normal:.35,hard:.4},stay:.35,HIDE:5,AGAIN:10,
+    pistol:{easy:0,normal:.6,hard:.9},bomb:{easy:0,normal:.25,hard:.45},HOLD:12,
+    READY:.5,UP:3};                                                   // reaction to someone it heard coming; s on high ground before moving on (up to twice this)
+  // can an egg facing yaw see something dx,dz away (d metres)? Walls are the caller's job.
+  const inView=(yaw,dx,dz,d,track)=>d<T.AWARE||(-Math.sin(yaw)*dx-Math.cos(yaw)*dz)>=(track?T.TRACK:T.VIEW)*Math.hypot(dx,dz);
+  // lowest is shot at. hp is read as the cracks everyone can see on the shell (66 and 33), not the number.
+  const foe=(d,hp,shield,cur,carry,shotMe,crowd)=>d+(shield?T.SHIELD:0)-(cur?T.CUR:0)-(carry?T.CARRY:0)-(shotMe?T.SHOTME:0)-(hp>66?0:hp>33?4:8)+crowd*T.CROWD;
+  // back off (true) or keep fighting. reload: s left with nothing else to shoot with. nerve: -.1 to .1, each bot's own.
+  const flee=(diff,hp,reload,d,foeHp,nerve)=>T.flee[diff]*Math.max(0,Math.min(1,(55-hp)/40))+(reload>.8&&d<22?T.rel[diff]:0)>T.stay+nerve+(foeHp<=33?.25:0)+(d<5?.15:0);
+  // use the oldest reward now? Candler when nobody is in view, Quick Hands in a fight or with the gun low, Thick Shell
+  // in a fight or just hit, the launcher from far enough off not to catch the blast. Past HOLD looks (about 10 s) it is
+  // used anyway, except that the launcher still waits for someone to fire it at.
+  const use=(id,seen,d,low,hurt,waited)=>{const long=waited>=T.HOLD;
+    if(id==='launcher')return seen&&(d>6||long);
+    return long||(id==='candle'?!seen:id==='quick'?seen||low:id==='shell'?seen||hurt:true)};
+  return{T,inView,foe,flee,use};
+})();
+// BOT CHOICES]
+// A bot's memory starts clean each time it hatches (nerve and prefK, its own character, are kept).
+function botReset(e){
+  e.seenT=e.knowT=e.leadT=e.lookT=e.hurtT=e.coverT=e.bombT=e.hopT=e.noiseT=-99;e.hurtBy=null;e.mind='roam';
+  e.scanT=e.aboutT=e.coverEnd=e.pisT=0;e.bombed=false;e.pisK=Math.random();
+}
+// A bot knows only what a player standing there could: what is in its view with no wall in the way, the shots and close
+// running it hears, what its own Candler shows, and the flags (ctfBotPlan). What it saw or heard it remembers for a while.
+function botForget(e){e.target=null;e.knowT=-99;e.tVis=false;e.scanT=0}
+function botSense(e,D,eye){
+  let best=null,bs=1e9,near=null,nd=1e9,heard=null,hd=1e9,shot=false;
+  for(const t of ents){if(t===e||!t.active||!t.alive)continue;if(mapCtf&&t.team===e.team)continue;
+    const d=t.pos.distanceTo(e.pos);if(d>90)continue;
+    if(d<nd){nd=d;near=t}
+    if(d<hd){const s=d<BB.T.SHOT&&clock-t.noiseT<.4;if(s||d<BB.T.RUN&&t.onGround&&Math.hypot(t.vel.x,t.vel.z)>4){hd=d;heard=t;shot=s}}
+    let crowd=0;if(!mapCtf)for(const o of ents)if(o!==e&&o.isBot&&o.alive&&o.tVis&&o.target===t)crowd++;   // spread out: not all on one egg
+    const sc=BB.foe(d,t.hp,t.spawnShield>0,t===e.target,t.carry!=null,e.hurtBy===t&&clock-e.hurtT<2.5,crowd);
+    // the ray is the dear part, so it is only cast for one who would be chosen and is inside the view
+    if(sc>=bs||!BB.inView(e.yaw,t.pos.x-e.pos.x,t.pos.z-e.pos.z,d,t===e.target&&clock-e.seenT<.5)||!los(eye,centerOf(t,_bc)))continue;
+    bs=sc;best=t;
+  }
+  if(best){
+    // a new face takes a moment (half that if it has just been shooting you, less if it was heard coming), and so does one that has been gone a while
+    if(best!==e.target)e.react=D.react*(e.hurtBy===best&&clock-e.hurtT<2.5?.5:rand(.7,1.3)*(clock-e.leadT<2?BB.T.READY:1));
+    else if(clock-e.seenT>1)e.react=Math.max(e.react,D.react*.5);
+    e.target=best;e.tVis=true;e.seenT=e.knowT=clock;e.knowP.copy(best.pos);e.scanT=0;e.bombed=false;
+    return;
+  }
+  e.tVis=false;
+  if(e.target&&(!e.target.alive||!e.target.active))botForget(e);
+  if(e.candleT>0&&near){   // the Candler shows the nearest rival through walls
+    if(e.target!==near){e.target=near;e.react=D.react*rand(.7,1.3);e.scanT=0}
+    e.knowT=clock;e.knowP.copy(near.pos);
+  }else if(e.target&&clock-e.seenT<BB.T.GRACE){e.knowT=clock;e.knowP.copy(e.target.pos)}   // a moment more, so it goes round the corner and not just to it
+  if(e.target&&clock-e.knowT>BB.T.MEM[diffKey])botForget(e);
+  if(heard&&clock-e.leadT>1.5){   // only roughly where it came from
+    const r=shot?Math.min(5,hd*.12):1.5;
+    e.leadP.set(heard.pos.x+rand(-r,r),heard.pos.y,heard.pos.z+rand(-r,r));e.leadT=clock;e.scanT=0;
+    if(Math.hypot(e.vel.x,e.vel.z)<1||hd<12){e.lookP.copy(e.leadP);e.lookT=clock+.6}
+  }
+}
+// Being hit says who, and roughly from where. A bot that can't see its attacker turns that way; it doesn't get the exact spot.
+function botHit(e,att){
+  e.hurtBy=att;e.hurtT=clock;
+  if(e.tVis||Math.random()>=.7)return;   // (with someone in view it only counts towards who to shoot)
+  botForget(e);
+  const r=Math.max(1.5,att.pos.distanceTo(e.pos)*.15);
+  e.leadP.set(att.pos.x+rand(-r,r),att.pos.y,att.pos.z+rand(-r,r));e.leadT=clock;
+  e.lookP.copy(e.leadP);e.lookT=clock+.9;e.thinkT=Math.min(e.thinkT,.1);
+}
+// A spot a few metres away, on the far side from its target, that the target can't see into (chest or head). It tries six
+// points but searches for a path to one at most.
+const _cv=new V3(),_cw=new V3();
+function botCover(e){
+  const t=e.target,away=Math.atan2(e.pos.x-t.pos.x,e.pos.z-t.pos.z);
+  eyeOf(t,_cv);
+  for(let k=0;k<6;k++){
+    const a=away+rand(-1.75,1.75),r=rand(4,9);
+    const n=nodeFor(_cw.set(e.pos.x+Math.sin(a)*r,e.pos.y,e.pos.z+Math.cos(a)*r));
+    if(n<0||!navReach[n])continue;
+    const x=navX[n]*VX+VX/2,y=navY[n]*VY,z=navZ[n]*VX+VX/2;
+    if(los(_cv,_cw.set(x,y+.75,z))||los(_cv,_cw.set(x,y+1.12,z)))continue;
+    const path=findPath(e.pos,_cw.set(x,y,z));
+    if(!path||!path.length||path.length>16)break;
+    e.path=path;e.pathI=0;e.pathT=1.5;e.coverEnd=clock+BB.T.HIDE;e.coverT=clock+BB.T.AGAIN;return true;
+  }
+  e.coverT=clock+2;return false;
+}
+// Main gun dry, or long reloading, with someone close: some bots draw the pistol instead, as a player would (never on Easy,
+// and never in the one-gun modes). It goes away again once it is empty or there has been nobody to see for a moment.
+function botHasPistol(e){return !oneGun()&&e.slot===0&&e.wkey!=='launcher'&&clock>e.pisT&&mainGun(e)!=='cracker'&&e.ammo.cracker>0&&e.pisK<BB.T.pistol[diffKey]}
+function botDry(e,d){if(d<18&&botHasPistol(e))switchSlot(e,1);else startReload(e)}
+// An egg that has just ducked out of sight: now and then a yolk bomb follows it to where it hid (never on Easy). One
+// roll per time it gets away; it is thrown once the bot has turned that way.
+function botBomb(e,eye){
+  if(!e.target||e.tVis||e.bombed||e.grenades<=0)return;
+  const gone=clock-e.seenT,d=Math.hypot(e.knowP.x-e.pos.x,e.knowP.z-e.pos.z);
+  if(gone<.4||gone>2||d<8||d>18)return;
+  e.bombed=true;
+  if(Math.random()<BB.T.bomb[diffKey]&&los(eye,_cw.set(e.knowP.x,e.knowP.y+.9,e.knowP.z))){e.lookP.copy(e.knowP);e.lookT=e.bombT=clock+.9}
+}
+// Go to a place it remembers, look round there, then drop it.
+function botDrop(e){if(e.mind==='search')botForget(e);else e.leadT=-99;e.scanT=0}
+function botGo(e,p){
+  if(e.scanT>0){e.scanT-=.25;if(e.scanT<=0)botDrop(e);return}
+  const P=e.path,done=!P||e.pathI>=P.length;
+  if(e.pathT>0)return;
+  if(done){
+    if(Math.hypot(p.x-e.pos.x,p.z-e.pos.z)<2.5&&Math.abs(p.y-e.pos.y)<2){e.scanT=rand(1,1.8);e.aboutT=0;return}
+  }else{const q=P[P.length-1];if(Math.hypot(p.x-q.x,p.z-q.z)<=3)return}   // still on the way to about the right place
+  e.path=findPath(e.pos,p);e.pathI=0;e.pathT=1+Math.random()*.6;
+  if(!e.path){botDrop(e);e.pathT=0;botRoam(e)}   // nowhere to stand there (a guess inside a wall), or no way off this ledge
+  else if(!e.path.length){e.scanT=rand(1,1.8);e.aboutT=0}   // as near as it can get
+}
+// Nothing to go on: up to a perch, or across the map (of three spawns the one nearest the middle, so paths cross there).
+function botRoam(e){
+  if(e.path&&e.pathI<e.path.length||e.pathT>0)return;
+  const goPerch=perches.length&&clock-e.hopT>2&&Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.7:.35);
+  let s=null;
+  if(goPerch)s=pick(perches);
+  else{let bv=1e9;for(let k=0;k<3;k++){const c=pick(spawns),v=Math.hypot(c.x-SPAN/2,c.z-SPAN/2)+rand(0,25)+(Math.hypot(c.x-e.pos.x,c.z-e.pos.z)<10?1e3:0);if(v<bv){bv=v;s=c}}}
+  e.path=findPath(e.pos,s);e.pathI=0;e.pathT=goPerch?6:3;
+  // a few roof ledges can be reached but have no planned way off: head straight for the place and drop down
+  if(!e.path){if(goPerch)e.pathT=.5;else{e.hopP.copy(s);e.hopT=clock+3}}
+}
+// Where to go: the first of these that fits.
+function botPlan(e){
+  if(e.mind==='cover'){   // stays until its time is up, or it has got there and can see its target again or is fit to go
+    const there=!e.path||e.pathI>=e.path.length;
+    if(e.carry==null&&clock<=e.coverEnd&&!(there&&(e.tVis||e.hp>=70&&e.reloadT<=0)))return;
+    e.mind='';
+  }
+  // badly hurt, or caught reloading: out of sight if it can. Never with a flag to run.
+  if(e.tVis&&e.target&&e.carry==null&&!(mapCtf&&e.goalRun)&&clock>e.coverT){
+    const t=e.target,d=Math.hypot(t.pos.x-e.pos.x,t.pos.z-e.pos.z);   // (One-Shot: health is all or nothing, so only a reload counts)
+    if(BB.flee(diffKey,RULES.one?100:e.hp,e.wkey==='launcher'||d<18&&botHasPistol(e)?0:e.reloadT,d,t.hp,e.nerve)&&botCover(e)){e.mind='cover';return}
+  }
+  if(mapCtf){e.mind='flags';ctfBotPlan(e);return}   // the flags decide, not the nearest enemy
+  if(e.tVis){e.mind='fight';e.scanT=0;return}   // the movement in botThink does the fighting
+  if(e.mind==='fight'){e.path=null;e.pathT=0}   // the fight moved it: the way it was going before no longer starts here
+  // hold high ground for a while instead of chasing (one still on its way up goes to a fight it hears, unless it has a scope)
+  if(e.perch&&perches.length&&(e.holdT>0||e.loadout==='sunny'||e.loadout==='poacher'||clock-e.leadT>=BB.T.LEAD)){
+    e.mind='perch';
+    if(e.holdT>0){e.holdT-=.25;e.path=null;if(e.holdT<=0)e.perch=Math.random()<.5}
+    else if((!e.path||e.pathI>=e.path.length)&&e.pathT<=0){
+      if(e.pos.y-GROUND_Y>=2.4){e.holdT=BB.T.UP*(1+Math.random())}
+      else{let p=null,bd=1e9;for(let k=0;k<4;k++){const c=pick(perches),d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z);if(d<bd){bd=d;p=c}}e.path=findPath(e.pos,p);e.pathI=0;e.pathT=4}
+    }
+    return;
+  }
+  const m=e.target?'search':clock-e.leadT<BB.T.LEAD?'lead':'roam';
+  if(m!==e.mind){e.mind=m;e.scanT=0;if(m!=='roam'){e.path=null;e.pathT=Math.min(e.pathT,.6)}}
+  if(m==='search')botGo(e,e.knowP);else if(m==='lead')botGo(e,e.leadP);else botRoam(e);
+}
 function botThink(e,dt){
   const D=DIFF[diffKey];
   e.thinkT-=dt;e.pathT-=dt;
@@ -2471,29 +2636,14 @@ function botThink(e,dt){
   const eye=eyeOf(e,_be);
   if(e.thinkT<=0){
     e.thinkT=.18+Math.random()*.12;
-    let best=null,bs=1e9,vis=false;
-    for(const t of ents){if(t===e||!t.active||!t.alive)continue;if(mapCtf&&t.team===e.team)continue;
-      const d=t.pos.distanceTo(e.pos);if(d>90)continue;const v=los(eye,centerOf(t,_bc));
-      let s=d+(v||e.candleT>0?0:35)+(t.spawnShield>0?30:0)+(t===e.target?-6:0)+(t.carry!=null?-14:0);if(s<bs){bs=s;best=t;vis=v}}
-    if(best!==e.target){e.target=best;e.react=D.react*rand(.7,1.3)}
-    e.tVis=vis;
+    botSense(e,D,eye);
     if(e.perch==null)e.perch=Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.65:.25);
-    if(mapCtf)ctfBotPlan(e);   // capture the flag: where to go is decided by the flags, not by the nearest enemy
-    else if(best&&!vis&&e.perch&&perches.length){
-      // hold high ground for a while instead of chasing
-      if(e.holdT>0){e.holdT-=.25;e.path=null;if(e.holdT<=0)e.perch=Math.random()<.5}
-      else if((!e.path||e.pathI>=e.path.length)&&e.pathT<=0){
-        if(e.pos.y-GROUND_Y>=2.4){e.holdT=6+Math.random()*7}
-        else{let p=null,bd=1e9;for(let k=0;k<4;k++){const c=pick(perches),d=Math.hypot(c.x-e.pos.x,c.z-e.pos.z);if(d<bd){bd=d;p=c}}e.path=findPath(e.pos,p);e.pathI=0;e.pathT=4}
-      }
-    }
-    else if(best&&!vis&&e.pathT<=0){e.path=findPath(e.pos,best.pos);e.pathI=0;e.pathT=1+Math.random()*.6}
-    if(!mapCtf&&!best&&(!e.path||e.pathI>=e.path.length)&&e.pathT<=0){const goPerch=perches.length&&Math.random()<(e.loadout==='sunny'||e.loadout==='poacher'?.7:.35);const s=goPerch?pick(perches):pick(spawns);e.path=findPath(e.pos,s);e.pathI=0;e.pathT=goPerch?6:3}
+    botPlan(e);botBomb(e,eye);
   }
   const t=e.target&&e.target.alive&&e.target.active?e.target:null;
   let mx=0,mz=0;
-  if(t&&e.tVis&&!(mapCtf&&e.goalRun)){
-    const dx=t.pos.x-e.pos.x,dz=t.pos.z-e.pos.z,d=Math.hypot(dx,dz)||1,pref=BOT_PREF[e.loadout]||15;
+  if(t&&e.tVis&&!(mapCtf&&e.goalRun)&&e.mind!=='cover'){   // (backing off, it runs its path and shoots on the way)
+    const dx=t.pos.x-e.pos.x,dz=t.pos.z-e.pos.z,d=Math.hypot(dx,dz)||1,pref=(BOT_PREF[e.loadout]||15)*e.prefK;
     let f=0;if(d>pref*1.3)f=1;else if(d<pref*.55)f=-.8;
     e.strafeT-=dt;if(e.strafeT<=0){e.strafeT=rand(.45,1.4);e.strafe=Math.random()<.15?0:Math.random()<.5?-1:1}
     mx=dx/d*f+(-dz/d)*e.strafe*.85;mz=dz/d*f+(dx/d)*e.strafe*.85;
@@ -2502,13 +2652,16 @@ function botThink(e,dt){
   }else if(e.path&&e.pathI<e.path.length){
     const wp=e.path[e.pathI],dx=wp.x-e.pos.x,dz=wp.z-e.pos.z,d=Math.hypot(dx,dz),dy=wp.y-e.pos.y;
     if(d<.45&&Math.abs(dy)<1.6)e.pathI++;else{mx=dx/d;mz=dz/d;if(dy>.65&&e.onGround&&d<1.6)e.vel.y=jumpV()}
-  }else if(mapCtf&&e.goalP&&!e.ctfHold){
+  }else if(e.hopT>clock&&!e.path&&e.mind!=='cover'){
+    const dx=e.hopP.x-e.pos.x,dz=e.hopP.z-e.pos.z,d=Math.hypot(dx,dz);if(d>1){mx=dx/d;mz=dz/d;if(e.onGround&&Math.hypot(e.vel.x,e.vel.z)<1)e.vel.y=jumpV()}   // off a ledge (botRoam), over its wall
+  }else if(mapCtf&&e.goalP&&!e.ctfHold&&e.mind!=='cover'){
     const dx=e.goalP.x-e.pos.x,dz=e.goalP.z-e.pos.z,d=Math.hypot(dx,dz);if(d>.3&&d<3){mx=dx/d;mz=dz/d}   // the last step onto a flag or a stand
   }
   const ml=Math.hypot(mx,mz);if(ml>1){mx/=ml;mz/=ml}
   // stuck: hop and re-plan (the old path is dropped: a bot knocked off a ramp or a roof used to keep walking at its next
   // waypoint, into the wall under it)
-  e.stuckT+=dt;if(e.stuckT>1.1){if(ml>.3&&e.pos.distanceTo(e.lastP)<.4){if(e.onGround)e.vel.y=jumpV();e.pathT=0;e.strafe=-e.strafe;e.thinkT=0;if(!(t&&e.tVis))e.path=null}e.stuckT=0;e.lastP.copy(e.pos)}
+  e.stuckT+=dt;if(e.stuckT>1.1){if(ml>.3&&e.pos.distanceTo(e.lastP)<.4){if(e.onGround)e.vel.y=jumpV();e.pathT=0;e.strafe=-e.strafe;e.thinkT=0;if(!(t&&e.tVis)||e.mind==='cover')e.path=null}e.stuckT=0;e.lastP.copy(e.pos)}
+  if(e.slot===1&&(e.ammo.cracker<=0||!e.tVis&&clock-e.seenT>.6)){switchSlot(e,0);e.pisT=clock+3}   // the pistol goes away, and stays away a while (no juggling)
   // aim
   if(t&&e.tVis){
     const ax=t.pos.x-e.pos.x,ay=t.pos.y+.85-(e.pos.y+EYE),az=t.pos.z-e.pos.z,d3=Math.hypot(ax,ay,az);
@@ -2523,12 +2676,20 @@ function botThink(e,dt){
     if(want){const w=WEAPONS[e.wkey];e.semiT-=dt;if(w.auto||e.semiT<=0){if(tryFire(e))e.semiT=D.semi*rand(.6,1.4)+(w.auto?0:w.cd*.2)}}
     if(e.grenades>0&&d3>8&&d3<20&&e.react<=0&&Math.random()<dt*D.nade)throwNade(e);
     if(RULES.ladder&&d3<1.8&&e.react<=0&&off<.4&&Math.random()<dt*3)melee(e);   // Gun Game: a whack sends them back a gun
-    if(e.ammo[e.wkey]<=0)startReload(e);
+    if(e.ammo[e.wkey]<=0||e.reloadT>.8)botDry(e,d3);
   }else{
     e.trackT=0;e.ads=false;
-    const v=Math.hypot(e.vel.x,e.vel.z);if(v>1){const y=Math.atan2(-e.vel.x,-e.vel.z);e.yaw+=clamp(angDiff(y,e.yaw),-4*dt,4*dt)}
+    const v=Math.hypot(e.vel.x,e.vel.z);
+    if(e.lookT>clock){const y=Math.atan2(e.pos.x-e.lookP.x,e.pos.z-e.lookP.z),tr=D.turn*dt;e.yaw+=clamp(angDiff(y,e.yaw),-tr,tr);e.aboutT=0   // towards what it heard
+      if(e.bombT===e.lookT&&Math.abs(angDiff(y,e.yaw))<.12&&e.switchT<=0){throwNade(e);e.bombT=-99}}   // (a noise since would have moved lookT)
+    else if(e.mind==='cover'&&v<=1){const y=Math.atan2(e.pos.x-e.knowP.x,e.pos.z-e.knowP.z),tr=D.turn*dt;e.yaw+=clamp(angDiff(y,e.yaw),-tr,tr)}   // watching where the trouble was
+    else if(v>1){const y=Math.atan2(-e.vel.x,-e.vel.z);e.yaw+=clamp(angDiff(y,e.yaw),-4*dt,4*dt);e.aboutT=0}
+    else{   // standing still: look about (with eyes only in front, a bot that never turns sees half the map)
+      if(clock>=e.aboutT){e.aboutT=clock+(e.scanT>0?rand(.5,.8):rand(1,2.2));e.aboutY=e.yaw+(Math.random()<.5?-1:1)*rand(.6,1.5)}
+      e.yaw+=clamp(angDiff(e.aboutY,e.yaw),-2.5*dt,2.5*dt);
+    }
     e.pitch*=1-Math.min(1,dt*3);
-    if(e.ammo[e.wkey]<WEAPONS[e.wkey].mag*.5)startReload(e);
+    if(e.ammo[e.wkey]<WEAPONS[e.wkey].mag*(e.mind==='cover'?1:.5))startReload(e);   // (in cover, fill right up)
   }
   steer(e,mx,mz,dt,speedOf(e));
 }
@@ -2603,10 +2764,11 @@ function useReward(e){
   if(e===player||id==='fry'||id==='launcher'||id==='candle'&&isFoe(e,player))ksFeed(e,id);
   return true;
 }
-// Bots use theirs a moment after earning them (the launcher once they have someone to aim at).
+// Bots hold a reward until it is worth something (BB.use), oldest first as a player does. ksN counts the looks passed up.
 function botReward(e){
-  if(e.ks[0]==='launcher'&&!(e.target&&e.tVis))return;
-  useReward(e);
+  const seen=!!(e.target&&e.tVis),d=seen?Math.hypot(e.target.pos.x-e.pos.x,e.target.pos.z-e.pos.z):0;
+  if(!BB.use(e.ks[0],seen,d,e.ammo[e.wkey]<WEAPONS[e.wkey].mag*.5,clock-e.hurtT<2,e.ksN)){e.ksN++;return}
+  if(useReward(e))e.ksN=0;
 }
 // a cracked egg's buffs end, and its launcher goes
 function ksEnd(e){
@@ -2635,7 +2797,7 @@ function launcherAway(e){
   if(e===player){setVmGun(e.wkey);vmSwitch=1;sfx('switch');hudDirty=true}
 }
 function fireRocket(e){
-  e.ammo.launcher--;e.spawnShield=0;
+  e.ammo.launcher--;e.spawnShield=0;e.noiseT=clock;
   const d=dirOf(e.yaw,e.pitch),o=eyeOf(e).addScaledVector(d,.6);
   spawnRocket(o.x,o.y,o.z,d.x,d.y,d.z,e.id);
   if(e===player){camPitchKick+=.09;vmKick=1;sfx('rocket');hudDirty=true;
@@ -2894,7 +3056,7 @@ function ctfBotPlan(e){
   const d=dist(g);
   e.ctfHold=hold&&d<(g===e.post?1.2:2.4)&&Math.abs(g.y-P.y)<1.6;e.goalRun=run&&!e.ctfHold;
   if(e.ctfHold){e.path=null;return}
-  if(e.pathT<=0||!e.path||e.pathI>=e.path.length){e.path=d>1?findPath(P,e.goalP):null;e.pathI=0;e.pathT=quick?1+Math.random()*.5:1.8+Math.random()}
+  if(e.pathT<=0||!e.path||e.pathI>=e.path.length){e.path=d>1?findPath(P,e.goalP):null;e.pathI=0;e.pathT=quick?1+Math.random()*.5:1.8+Math.random();if(!e.path&&d>3){e.hopP.copy(e.goalP);e.hopT=clock+1}}   // (no way off a ledge: see botRoam)
 }
 // The two flags: a pole and a cloth in the team's colour, one mesh each (so two draw calls in all). A carried flag is
 // drawn above its carrier, except your own view of the one you carry.
@@ -3230,7 +3392,7 @@ function* botWork(n,teams){
   const names=BOT_NAMES.slice().sort(()=>Math.random()-.5),seen=[0,0];
   for(let i=0;i<n;i++){const tm=teams?teams[i]:0;
     const b=makeEntity({id:'b'+i,name:names[i],color:teams?TEAM[tm].c:pick(SHELLS).c,bot:true,loadout:RULES.ladder?RULES.ladder[0]:RULES.guns||pick(PRIMARIES)});ents.push(b);setEggGun(b.model,b.wkey);b.respawnT=.2+i*.15;b.kills=0;b.deaths=0;
-    b.team=tm;b.role=teams&&seen[tm]++===0?'def':'att';yield}
+    b.team=tm;b.role=teams&&seen[tm]++===0?'def':'att';b.nerve=rand(-.1,.1);b.prefK=rand(.85,1.2);yield}
 }
 function resetFx(){
   for(const n of nades)scene.remove(n.m);nades.length=0;
@@ -4579,7 +4741,7 @@ if(navigator.webdriver)window.__sc={PROPS,MODELS,get KIT(){return KIT},lockerOn,
   // building a map a piece at a time, and whether everything is there
   startMap:i=>startMap(mapWork(i,0,false)),buildSome,get mapJob(){return mapJob},get ready(){return ready},get chores(){return chores},whenMap,Shade,get still(){return still},draw:()=>{const n=noRender;noRender=false;try{render()}finally{noRender=n}},
   // collision audit: the real movement, push-out and remote-drawing code, driven step by step
-  botMatch:(i,n)=>{clearBots();resetFx();buildMap(i);addBots(n)},get ctf(){return{on:mapCtf,S:ctfS,base:ctfBase,spawns:ctfSpawns,posts:ctfPosts,team:player.team}},ctfDo,ctfReduce,ctfNorm,ctfFresh,ctfSync,setMode,KS,useReward,creditKill,GMODES,get rules(){return RULES},ggSet,ggTop,Vote,castVote,voteDecide,setNextRules:i=>pickRules(i),get rockets(){return rockets},get fry(){return fry},TEAM,startPractice,CTF_CAPS,ctfBotMatch:(i,n)=>{clearBots();resetFx();ctfOn=true;buildMap(i);const t=[];for(let k=0;k<n;k++)t.push(k&1);addBots(n,t);ctfSync(ctfFresh(),true);state='playing';mode='practice';player.active=false;player.alive=false;matchEnds=Date.now()+1e9},moveEntity,steer,pushOutPos,rescue,boxSolid,updateRemotes,drawClamp,simulate,simSteps,FRAME_CAP,consts:{PR,PH,STEP,JUMP,GRAV,MAX_FALL},mapSpawns:()=>mapSpawns,los};
+  botMatch:(i,n)=>{clearBots();resetFx();buildMap(i);addBots(n)},get ctf(){return{on:mapCtf,S:ctfS,base:ctfBase,spawns:ctfSpawns,posts:ctfPosts,team:player.team}},ctfDo,ctfReduce,ctfNorm,ctfFresh,ctfSync,setMode,KS,useReward,creditKill,GMODES,get rules(){return RULES},ggSet,ggTop,Vote,castVote,voteDecide,setNextRules:i=>pickRules(i),get rockets(){return rockets},get fry(){return fry},TEAM,startPractice,CTF_CAPS,ctfBotMatch:(i,n)=>{clearBots();resetFx();ctfOn=true;buildMap(i);const t=[];for(let k=0;k<n;k++)t.push(k&1);addBots(n,t);ctfSync(ctfFresh(),true);state='playing';mode='practice';player.active=false;player.alive=false;matchEnds=Date.now()+1e9},moveEntity,steer,pushOutPos,rescue,boxSolid,updateRemotes,drawClamp,simulate,simSteps,FRAME_CAP,consts:{PR,PH,STEP,JUMP,GRAV,MAX_FALL},mapSpawns:()=>mapSpawns,los,BB};
 
 renderSwatches();renderWeapons($('weapons'));renderDiff();renderGfx();renderMode();renderRank();renderRulesUI();
 setupAttract();showAd('adMenu');
