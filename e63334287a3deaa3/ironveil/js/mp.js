@@ -420,7 +420,9 @@
   MP.boom = (n, x, y, z) => { if (MP.state === 'match' && round && round.bt) MP.bots.boom(n.by || Net.uid, x, y, z); };
   /* actions.js asks, as a grenade goes off within reach of you: how hard does it hurt you (times the campaign's)? Yours and theirs do, your side's do not. */
   MP.blast = (n) => { const by = n.by || Net.uid; if (MP.state !== 'match' || protectT > 0) return 0; if (by !== Net.uid && teamOf(by) === me.tm) return 0; lastBy = { uid: by, how: 'grenade', t: MO.time }; return TV.blast; };
-  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state === 'match' && round) Net.ev({ k: 'g', r: round.id, x: r2(n.p.x), y: r2(n.p.y), z: r2(n.p.z), vx: r2(n.v.x), vy: r2(n.v.y), vz: r2(n.v.z) }); });
+  /* your grenade leaves your hand: the others are sent the throw, rounded, and each page flies it for itself, so yours flies the rounded one too */
+  MO.on('nade', (n) => { n.by = Net.uid; thrown++; if (MP.state !== 'match' || !round) return; const p = n.p, w = n.v; p.set(r2(p.x), r2(p.y), r2(p.z)); w.set(r2(w.x), r2(w.y), r2(w.z));
+    Net.ev({ k: 'g', r: round.id, x: p.x, y: p.y, z: p.z, vx: w.x, vy: w.y, vz: w.z }); });
 
   /* someone went down (you tell the room when it is you; everyone counts it the same way) */
   function killed(v, by, how, w) {

@@ -92,7 +92,8 @@
   /* A grenade in the air and on the ground. It moves in steps of one size, whatever the screen: until 25 December 2026 the steps followed the
      pictures and there were two different bounces, and which of them it got was chance, so the same throw came down up to 5 m apart on a 60
      and a 120 Hz screen (tests/lands.js). One bounce now, as a lump of iron does it: it comes up a quarter as fast as it went down, and the
-     harder it comes down the more the ground holds it, so a lob stops where it lands and a flat throw runs on a little. */
+     harder it comes down the more the ground holds it, so a lob stops where it lands and a flat throw runs on a little. In Warzone every
+     player's page works out the flight of every grenade for itself, so there this is also what puts it in one place for all of them. */
   const NADE = AC.NADE = { step: 1 / 180, up: 0.25, grip: 0.7, wall: 0.62 };
   function strike(n, nx, ny, nz) {
     const vn = n.v.x * nx + n.v.y * ny + n.v.z * nz; if (vn >= 0) return;
@@ -107,19 +108,6 @@
       n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045); strike(n, hit.nx, hit.ny, hit.nz);
     } else n.p.addScaledVector(n.v, h);
     if (n.p.y < 0.045) { n.p.y = 0.045; strike(n, 0, 1, 0); }
-  }
-  /* (Warzone's, as it was: every player's page works out the flight of every grenade, so it changes there for everybody at once or not at all) */
-  function flyMp(n, dt) {
-    const steps = 3, h = dt / steps;
-    for (let s = 0; s < steps; s++) {
-      n.v.y -= 9.8 * h; const sp = n.v.length(), d = sp * h;
-      if (d > 1e-5 && MO.phys.ray(n.p.x, n.p.y, n.p.z, n.v.x / sp, n.v.y / sp, n.v.z / sp, d + 0.04, hit, true)) {
-        n.p.set(hit.x + hit.nx * 0.045, Math.max(0.045, hit.y + hit.ny * 0.045), hit.z + hit.nz * 0.045);
-        const vn = n.v.x * hit.nx + n.v.y * hit.ny + n.v.z * hit.nz; n.v.x -= 1.4 * vn * hit.nx; n.v.y -= 1.4 * vn * hit.ny; n.v.z -= 1.4 * vn * hit.nz; n.v.multiplyScalar(0.62); n.w.multiplyScalar(0.6); if (hit.ny > 0.7) { n.v.x *= 0.45; n.v.z *= 0.45; }      // the ground grips: it doesn't skid far
-        if (n.bounces++ < 3 && sp > 2) MO.audio && MO.audio.play('shell', { x: n.p.x, y: n.p.y, z: n.p.z, vol: 0.9, pitch: 0.55 });
-      } else n.p.addScaledVector(n.v, h);
-      if (n.p.y < 0.05) { n.p.y = 0.045; if (n.v.y < 0) n.v.y *= -0.3; n.v.x *= 0.82; n.v.z *= 0.82; }
-    }
   }
   function stopThrow() { AC.throwT = -1; MO.weapon.stowK = 0; if (V) V.root.visible = false; }
   AC.reset = () => { for (const n of pool) { n.on = false; n.g.visible = false; } AC.ping = null; MO.hud && MO.hud.ping(null); stopThrow(); };
@@ -191,7 +179,7 @@
     if (AC.ping) { AC.ping.t -= dt; if (AC.ping.t <= 0) { AC.ping = null; MO.hud.ping(null); } }
     for (const n of pool) { if (!n.on) continue;
       n.t -= dt;
-      if (MO.mp) flyMp(n, dt); else { n.acc += dt; while (n.acc >= NADE.step) { n.acc -= NADE.step; fly(n, NADE.step); } }
+      n.acc += dt; while (n.acc >= NADE.step) { n.acc -= NADE.step; fly(n, NADE.step); }
       n.g.position.copy(n.p); if (n.acc) { n.g.position.addScaledVector(n.v, n.acc); n.g.position.y = Math.max(n.g.position.y, 0.045); }      // (drawn where it is by now, between two steps)
       n.g.rotation.x += n.w.x * dt; n.g.rotation.y += n.w.y * dt; n.g.rotation.z += n.w.z * dt;
       if (n.t <= 0) { n.on = false; n.g.visible = false; blast(n); }
