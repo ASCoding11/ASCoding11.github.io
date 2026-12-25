@@ -379,7 +379,7 @@ because the arms hold every weapon in the pose the body is drawn in; the whole o
 the ground, in the hotbar and when you aim over the shoulder. `GUN_TIP[id]` is the end of the barrel: the flash, the
 tracer and the spent case are drawn from the weapon as it is held (`gunTip`, `gunPoint`), while the shot itself
 still starts at `muzzleOf` and what is sent is unchanged; looking down the rifles' sights the flash and the tracer
-start just under the sight, and a scope shows no flash. `animModel` adds the motion, all of it turning about the
+start just under the sight, and a scope shows no flash. `poseModel` adds the motion, all of it turning about the
 hand: `KICK[id]` (how far a shot shoves the weapon back, how far the muzzle jumps and how fast it settles; the
 crowbar has its own swing, `SWING`, see Body and animation), the pump of the Pump Shotgun and the bolt of the Bolt
 Sniper worked between shots (0.2 to 1.1 s after the shot, two sounds and the case hopping out, `gunAct`; other
@@ -409,6 +409,21 @@ it. The three build pieces are only in the hotbar while you are building (`#slot
 `build` in the key settings, `toggleBuild`) or a tap on the scrap chip goes in with the piece you last used and
 comes back out, and Q/Z, F/X and C/E still go straight to a piece as before; a slot key, the crowbar or Aim leaves
 build mode and the pieces go away again.
+
+**Moves flow into each other (December 2026):** `poseModel` works out what a body should be doing now (it was
+`animModel`), and `animModel` around it eases the legs (`EASE_LEG`, 0.13 s) and the arms (`EASE_ARM`, 0.16 s) from where
+they were last drawn whenever that changes kind: `u.lk` for the legs (1 on the ground, 2 skydive, 3 a jump on foot, 4 and
+5 under a glider, 6 down) and `u.gk` for the item in the hands, which goes along with the right hand meanwhile. The
+arms are left alone during a crowbar swing. A new way of moving needs its own `u.lk`, or it snaps in. The stride's length
+and direction follow the speed over a twentieth of a second; a jump while running is a stride through the air (`u.hj`,
+the leading leg) that comes down on the leading foot. It is drawing only, the same for you, bots and other players;
+hit areas and shots don't use it. Measured at 60 pictures a second, the most a leg or knee turned in one picture at a
+take-off, landing or glider opening went from 50 to 80 degrees to about 25.
+
+**Steps and the camera:** `moveEntity` puts a step up or down into `e.sy` (how far the body is still drawn from where it
+is, at most 0.65 m), which eases away; the camera follows it, so stairs and kerbs don't jolt the view. Touching down
+from the glider, the camera comes in from 7 m to 4 m over about a third of a second (`camAir`) instead of in one
+picture. Shots still go from the camera through the crosshair, so they land where you see it.
 
 **Phone screen (December 2026):** on a touch screen Wall, Floor and Ramp are not in the hotbar: `setTouchUI` moves
 `#slotwall`, `#slotfloor` and `#slotramp` into `#touch`, round Place, where Reload, Open and Aim are the rest of the
