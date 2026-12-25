@@ -424,6 +424,7 @@ function shareText() {
 }
 window.addEventListener('resize', layout);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+if (window.ResizeObserver) new ResizeObserver(layout).observe($('gridBox'));   // the Leaderboard row arrives after the first layout
 start('daily');
 if (navigator.webdriver) window.__cl = {
   get st() { return st; }, get Z() { return Z; }, start, type, back, select, goSlot, doCheck, doReveal, setPause, P, shareText,

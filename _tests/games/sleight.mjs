@@ -34,10 +34,6 @@ export default {
     },
     'everything can be reached on a phone when it is over': { size: 'phone', test: async t => { await write(t, await answer(t)); await t.run(4000); await t.press('.modal .x'); await t.fits('the end'); } },
   },
-  known: [
-    { test: 'Enter checks the answer, whatever was clicked before', has: 'Enter opens it again', bug: 'after How to play or Stats is closed, Enter opens it again instead of checking the answer' },
-    { test: 'Enter checks the answer, whatever was clicked before', has: 'starts another', bug: 'after a click on Unlimited, Enter throws the clue away and starts another' },
-  ],
   breaks: [
     { name: 'hints are not scored', find: 'score: win ? st.hints : null', put: 'score: win ? 0 : null', test: 'the right answer wins, scored by the hints used' },
     { name: 'the first hint underlines nothing', find: 'if (showDef && q.d) {', put: 'if (false) {', test: 'the right answer wins, scored by the hints used' },
