@@ -67,7 +67,7 @@ peds-play, register, real, cuts.
 ## The 16 missions
 
 - All 16 are finished at phone size (844 x 390, touch, Low). golden-gull and closing-time were finished before, the last without a real browser.
-- At computer size (1366 x 620, in Spanish): shopping-list, safe-deposit, the-quiet-room and the-viewing so far. The pictures were looked at, nothing is cut off.
+- At computer size (1366 x 620, in Spanish): lunch-rush, shopping-list, safe-deposit, the-quiet-room and the-viewing so far. The pictures were looked at, nothing is cut off.
 - A few were played in two parts, because drawing without a graphics card takes three to six times as long as playing: `node tests/story-play.js <mission> <step>` begins at a step.
 - The test player says "NO WAY" inside the auction house: that is its way finding among shut doors, not a wall.
 - `node tests/story-play.js golden-gull 0` with a web server on the repository's root at port 8971; what it takes is at its top. `TOUCH=1 W=844 H=390 PROF=1 REAL=3600` for a phone.
@@ -82,7 +82,7 @@ peds-play, register, real, cuts.
 4. The sound has been heard by nobody, and most new things have not been seen at night, in rain or on Low.
 5. The loop on Houston Street has no painted lines, and park paths by its ramps end at a wall.
 6. Shops: `shops.bin` was not built again after the merges; it needs data that is not in the repository.
-7. The download before the title is 14.5 MB; the aim was 11 (DESIGN.md, "When things load"). 4.2 MB are 357 city scripts, 262 of them landmarks, most of that lists of numbers written by tools.
+7. The download before the title is 13.6 MB; the aim was 11 (DESIGN.md, "When things load"). 4.2 MB are 357 city scripts, 262 of them landmarks, most of that lists of numbers written by tools.
    Two ways, neither begun: landmarks far from where you start come after the title (they register with `once()`, the styles table and `L.init`, so that has to be able to run twice), or the lists
    are packed as text (tried on paper: 1,275 KB become 1,019). Starting the big files together with the scripts was tried and is slower: they push the scripts back.
    After the download, `L.init` in `js/city/landmarks.js` puts up the walls of every landmark that is seen from afar, all at once: about a tenth of the time before the title.

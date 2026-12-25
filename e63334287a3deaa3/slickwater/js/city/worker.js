@@ -8,6 +8,7 @@
  * middle of the tile. +X is crosstown east, +Z downtown (south), as everywhere in the game.
  */
 'use strict';
+importScripts('../again.js');
 var Q = 1 / 64;
 
 function gunzip(res) {

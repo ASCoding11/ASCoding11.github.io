@@ -382,7 +382,7 @@
   function strandsOf(hex, fur) {
     if (fur) return furOf(hex, fur);
     if (STRANDM[hex]) return STRANDM[hex];
-    if (!STRANDS) { STRANDS = new T.TextureLoader().load(OWN + 'strands.webp?v=' + VERSION); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
+    if (!STRANDS) { STRANDS = new T.Texture(); RP.picture(OWN + 'strands.webp?v=' + VERSION).then(function (i) { STRANDS.image = i; STRANDS.needsUpdate = true; }, function (e) { console.warn('hair: ' + e.message); }); STRANDS.flipY = false; STRANDS.anisotropy = 4; STRANDS.wrapS = STRANDS.wrapT = T.ClampToEdgeWrapping; }
     var m = new T.MeshStandardMaterial({ map: STRANDS, color: RP.col(hex), side: T.DoubleSide, alphaTest: 0.42, roughness: 0.62, metalness: 0 }); m.alphaToCoverage = !!(RP.R.q && RP.R.q.msaa); m.envMapIntensity = 0.5; m.defines.OWN_HAIR = 1;
     m.onBeforeCompile = function (sh) {
       sh.uniforms.uRim = RP.R.rimU;

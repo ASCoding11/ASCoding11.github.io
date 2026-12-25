@@ -82,7 +82,7 @@
 
   C.init = function () {
     C.root = new T.Group(); C.root.name = 'city'; C.root.matrixAutoUpdate = false; R.scene.add(C.root); C.reach = REACH[R.qname] || REACH.medium;
-    W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + WORK); w.onmessage = done; return w; });
+    W = [0, 1].map(function () { var w = new Worker('js/city/worker.js?v=' + WORK); w.onmessage = done; w.onerror = function (e) { if (!e.message && window.LoadScreen) LoadScreen.fail('Part of the game did not arrive. Check your connection, then try again.'); }; return w; });
     return Promise.all([fetch(DIR + 'tiles.json?v=' + VERSION).then(function (r) { return r.json(); }), new Promise(function (ok) { wait[0] = ok; W[0].postMessage({ id: 0, file: new URL(DIR + 'over.bin?v=' + VERSION, document.baseURI).href }); }),
       new Promise(function (ok) { wait[++ids] = function (m) { delete wait[m.id]; ok(m.buf); }; W[1].postMessage({ id: ids, file: new URL(DIR + 'seen.bin?v=' + LOOKS, document.baseURI).href }); }),
       new Promise(function (ok) { wait[++ids] = function (m) { delete wait[m.id]; ok(m.buf); }; W[1].postMessage({ id: ids, file: new URL(DIR + 'trees.bin?v=' + WOOD, document.baseURI).href }); })]).then(function (q) {

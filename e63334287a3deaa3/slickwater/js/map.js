@@ -28,15 +28,12 @@
   // the whole city in our colours, half as fine as the file: the big map has shapes of its own (js/atlas.js), this is for the edge of the small one
   // and for the moment before those are in
   P.load = function () {
-    return new Promise(function (ok, no) {
-      var i = new Image(); i.onerror = function () { no(new Error('assets/city/map.png')); }; i.src = 'assets/city/map.png';
-      i.onload = function () {
-        var k = 0.5, cv = document.createElement('canvas'), W = cv.width = PW * k, H = cv.height = PH * k, o = cv.getContext('2d'), N = 196, s = document.createElement('canvas'), x, y, D, U, j, v, to = new Map();
-        ['14304a', '7f8490', 'aab0ba', '3f6b45', '2b5f7d', '4c566b', '5a6580', '6f7ca0', '8a7864', '7a6a52'].forEach(function (h, n) { to.set(hex(h), hex(INK[n === 2 ? 1 : n].slice(1))); });   // (streets are drawn as shapes)
-        s.width = W; s.height = N; x = s.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false;
-        for (y = 0; y < H; y += N) { x.drawImage(i, 0, y / k, PW, N / k, 0, 0, W, N); D = x.getImageData(0, 0, W, N); U = new Uint32Array(D.data.buffer); for (j = 0; j < U.length; j++) { v = to.get(U[j]); if (v) U[j] = v; } o.putImageData(D, 0, y); }
-        s.width = 1; P.base = cv; ok();
-      };
+    return RP.picture('assets/city/map.png').then(function (i) {
+      var k = 0.5, cv = document.createElement('canvas'), W = cv.width = PW * k, H = cv.height = PH * k, o = cv.getContext('2d'), N = 196, s = document.createElement('canvas'), x, y, D, U, j, v, to = new Map();
+      ['14304a', '7f8490', 'aab0ba', '3f6b45', '2b5f7d', '4c566b', '5a6580', '6f7ca0', '8a7864', '7a6a52'].forEach(function (h, n) { to.set(hex(h), hex(INK[n === 2 ? 1 : n].slice(1))); });   // (streets are drawn as shapes)
+      s.width = W; s.height = N; x = s.getContext('2d', { willReadFrequently: true }); x.imageSmoothingEnabled = false;
+      for (y = 0; y < H; y += N) { x.drawImage(i, 0, y / k, PW, N / k, 0, 0, W, N); D = x.getImageData(0, 0, W, N); U = new Uint32Array(D.data.buffer); for (j = 0; j < U.length; j++) { v = to.get(U[j]); if (v) U[j] = v; } o.putImageData(D, 0, y); }
+      s.width = 1; P.base = cv;
     });
   };
   P.init = function () {

@@ -83,11 +83,7 @@
     });
   }
   function picture(url) {
-    return new Promise(function (res, rej) {
-      var im = new Image();
-      im.onload = function () { res(im); }; im.onerror = function () { rej(new Error(url)); };
-      im.src = url;
-    });
+    return RP.picture(url);
   }
 
   // the rooms: one picture, 4 across and 9 down

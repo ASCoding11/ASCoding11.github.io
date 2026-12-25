@@ -44,7 +44,7 @@
   function canvas(n) { if (OFF) return new OffscreenCanvas(n, n); var c = document.createElement('canvas'); c.width = c.height = n; return c; }
   function picture(u) {
     u += '?v=' + VERSION; if (OFF) return fetch(P.base + DIR + u).then(function (q) { if (!q.ok) throw new Error(u); return q.blob(); }).then(function (b) { return createImageBitmap(b); });
-    return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = function () { no(new Error(u)); }; im.src = DIR + u; });
+    return RP.picture(DIR + u);
   }
   var cv, cx, PN;
   function size(low, first) { var n = low || first ? 256 : 512; P.low = low; if (cx && n === PN) return; PN = P.size = n; cv = canvas(PN); cx = cv.getContext('2d', { willReadFrequently: true }); }

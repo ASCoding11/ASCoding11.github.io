@@ -62,10 +62,10 @@
     P.init = function () { if (P.uA.value) return; P.A = packed(size, 'c'); P.uA.value = P.A ? P.A.tex : make(size, true); if (nsize) { P.B = packed(nsize, 'd'); P.uB.value = P.B ? P.B.tex : make(nsize, false); } };
     function lay(A, t, i, N, url, nm) { return A ? A.lay(i, { url: url }) : bmp(url).then(function (b) { return job(function () { put(t, i, N, b); }, nm); }); }
     P.take = function (name) {   // → { i: its layer, ok: a promise }
-      var s = P.slot[name]; if (!s) {
+      var s = P.slot[name]; if (s && s.bad && !s.use) { free.push(s.i); delete P.slot[name]; s = null; } if (!s) {
         if (!free.length) { var old = null; for (var k in P.slot) if (!P.slot[k].use && (!old || P.slot[k].at < P.slot[old].at)) old = k; if (!old) throw new Error('rooms: no room for picture ' + name); free.push(P.slot[old].i); delete P.slot[old]; }
         s = P.slot[name] = { i: free.pop(), use: 0 }; var u = DIR + 'tex/' + kind + name + '.';
-        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]);
+        s.ok = Promise.all([lay(P.A, P.uA.value, s.i, size, u + size + '.webp?v=' + VERSION, 'picture'), nsize ? lay(P.B, P.uB.value, s.i, nsize, u + nsize + '.nr.webp?v=' + VERSION, 'relief') : 0]); s.ok.catch(function () { s.bad = true; });
       }
       s.use++; s.at = ++stamp; return s;
     };
@@ -234,7 +234,7 @@
   function pack(name) {
     var c = cache[name]; if (!c) c = cache[name] = { n: 0, p: fetch(DIR + name + '.bin?v=' + VERSION).then(function (r) { if (!r.ok) throw new Error('room ' + name + ': ' + r.status); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); }).then(function (b) {
       var n = new DataView(b).getUint32(0, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(b, 4, n))), o = 4 + n, A = {}; h.a.forEach(function (a) { A[a[0]] = [o + a[1], a[2]]; }); return { head: h, buf: b, A: A };
-    }) }; c.n++; return c.p;
+    }) }, c.p.catch(function () { delete cache[name]; }); c.n++; return c.p;
   }
   function lean(p, k) { return R.qname === 'low' && p.A[k + 'l']; }   // Low draws the shorter list of triangles (tools/rooms/coarse.py)
   // a door, a case, a camera is only drawn while it's in the picture: the ball round it, in its own units
@@ -300,7 +300,7 @@
     }).then(function () {
       var kinds = [['S', FS, ['aP', 'aN', 'aUV', 'aLm', 'aT']], ['K', FS], ['O', FS], ['P', FS], ['D', FS], ['V', FV, ['aP', 'aN', 'aUV', 'aT', 'aA', 'aB']]]; r.g = {}; var c = Promise.resolve();
       kinds.forEach(function (k) { c = c.then(function () { return geo(p, k[0], k[2] || kinds[0][2], k[1], on).then(function (g) { on(); r.g[k[0]] = g; }); }); }); return c;
-    }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
+    }).then(function () { return job(function () { on(); build(r, p); }, 'build'); }).then(function () { return Promise.all('01234567'.split('').map(function () { return job(function () { on(); mixLight(r); }, 'mirror'); })); }).then(function () { return job(function () { on(); while (r.mix.at < SL) mixLight(r); stand(r); }, 'stand'); }).catch(function (e) { if (e === 'gone') return; r.st = 'broken'; setTimeout(function () { if (r.st === 'broken' && r.token === token) go(r); }, 20000); r.why = String(e && e.stack || e); if (RP.sys.errors.length < 60) RP.sys.errors.push('room ' + r.id + ': ' + r.why); console.error('[room ' + r.id + ']', e); });
   }
   function build(r, p) {
     var H = r.head, G = r.root = new T.Group(), i, k; r.fronts = H.fronts || [{ x: 0, z: 0, yaw: 0, w: H.hole.w, h: H.hole.h }]; if (r.fronts[1]) { var f1 = r.fronts[1], nx = -Math.sin(f1.yaw), nz = -Math.cos(f1.yaw); r.side = [nx, nz, f1.x * nx + f1.z * nz]; } G.name = 'room ' + r.id; G.matrixAutoUpdate = false; G.matrix.makeRotationY(r.yaw); G.matrix.setPosition(r.x, r.fl + 0.01, r.z);
@@ -547,7 +547,7 @@
     frame: function (dt, sdt, on) {
       var f = RP.G.focus, i, r, best = null, bd = 60; if (!f) return;
       if (--tick < 0) {
-        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (t && !t.walls) t = (RP.City.building(r.x + r.s * 4, r.z + r.c * 4) || {}).t || t; if (r.st === 'in') houses(r);   // (its street may lie in a tile without a house)
+        tick = 12; for (i = 0; i < X.list.length; i++) { r = X.list[i]; if (!r.set) { if (!r.asked) { r.asked = 1; pack(r.pack).then(function (r, p) { r.x = p.head.at[0]; r.z = p.head.at[1]; r.yaw = p.head.at[2]; r.c = Math.cos(r.yaw); r.s = Math.sin(r.yaw); r.set = true; cache[r.pack].n--; }.bind(null, r), function (r) { r.asked = 0; }.bind(null, r)); } continue; } r.d = Math.hypot(f.x - r.x, f.z - r.z); var t = RP.City.at(r.x, r.z); if (t && !t.walls) t = (RP.City.building(r.x + r.s * 4, r.z + r.c * 4) || {}).t || t; if (r.st === 'in') houses(r);   // (its street may lie in a tile without a house)
         if (r.st === 'far' && r.d < NEAR && t && t.walls && r.def.corner && t.own && !RP.City.building(r.x + r.s * 2, r.z + r.c * 2)) r.st = 'none';   // (a hand-made house stands there now: it has a front of its own)
         else if (r.st === 'far' && r.d < NEAR && t && t.walls && (!r.def.lazy || r.asked2 || r.def.lazy())) come(r); else if (r.st === 'in' && r.d < FAR) openWall(r); else if ((r.st === 'in' || r.st === 'coming' || r.st === 'broken') && r.d > FAR) { r.asked2 = false; go(r); } }
       }

@@ -27,7 +27,8 @@
   var A = RP.Anim = { clips: {}, bones: [], idx: {}, NB: 0, bytes: 0 };
   var NB = 0;
 
-  function getBin(url, prog) {
+  function getBin(url, prog) { var one = function () { return bin(url, prog); }; return RP.retry ? RP.retry(one) : one(); }
+  function bin(url, prog) {
     return new Promise(function (res, rej) {
       var x = new XMLHttpRequest(); x.open('GET', url); x.responseType = 'arraybuffer';
       x.onprogress = function (e) { if (prog) prog(e.loaded, e.lengthComputable ? e.total : 0); };
