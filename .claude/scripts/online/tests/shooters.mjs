@@ -61,6 +61,28 @@ for (const [how, away] of [['who closes the page', b => b.reload()], ['who goes 
     if (how.includes('closes')) { await openGame(b, 'sky-duel'); ok(await join(b, code), 'Ben could not come back in'); }
     ok(await until(async () => await games() === was + 1, 30000), `rated games: ${was} before, ${await games()} after`); await sleep(5000); ok(await games() === was + 1, `rated ${await games() - was} times`);
   });
+// Leaving a match after 45 seconds is last place; a page that is back in the same match gets that back, and the match is rated once, at its end.
+for (const how of ['reloads', 'was put away and shown again']) test(`shell-crackers: a player who ${how} during a match doesn't pay for leaving, and is rated once at the end`, { game: 'shell-crackers', players: 2 }, async ({ ps: [a, b], ok, code }) => {
+  const rank = () => b.eval(() => [__sc.rank.g, Math.round(__sc.rank.r)]), saved = () => b.eval(async () => { const v = (await __sc.Net.db.ref('rooms/sc-ratings/players/' + __sc.Net.uid).once('value')).val(); return v ? [v.g, v.r] : [0, 0]; });
+  await begin([a, b]); await sleep(47000); const was = await rank(), id = (await look(b)).id;
+  if (how === 'reloads') {
+    await b.reload(); ok(await until(async () => (await rank())[0] === was[0] + 1, 20000, 20), `closing the page was not last place: ${J(await rank())}`);
+    await sleep(2500); ok((await view(b)).in || await join(b, code), 'Ben could not come back in');
+  } else {
+    await b.eval(() => { dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })); }); ok((await rank())[0] === was[0] + 1, 'closing the page was not last place');
+    await sleep(3000); await b.eval(() => { dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })); });
+  }
+  ok(await until(async () => J(await rank()) === J(was) && (await look(b)).id === id, 15000), `rating ${J(was)} before, ${J(await rank())} back in the match`);
+  await sleep(12000); ok(J(await rank()) === J(was), `it moved again later: ${J(await rank())}`); ok(J(await saved()) === J(was), `saved: ${J(await saved())}, should be ${J(was)}`);
+  await a.eval(() => { __sc.player.kills = 25; }); ok(await until(() => b.eval(() => __sc.state === 'end'), 20000, 50), 'the match did not end for Ben');
+  await sleep(4000); const now = await rank(); ok(now[0] === was[0] + 1, `rated ${now[0] - was[0]} times`); ok(J(await saved()) === J(now), `saved ${J(await saved())}, on the screen ${J(now)}`);
+});
+for (const again of [false, true]) test(`shell-crackers: a player who closes the page during a match${again ? ', soon after a reload,' : ''} and does not come back is in last place, once`, { game: 'shell-crackers', players: 2 }, async ({ ps: [a, b], ok, code }) => {
+  await begin([a, b]); await sleep(47000); const was = await b.eval(() => [__sc.rank.g, __sc.rank.r]);
+  if (again) { await b.reload(); await sleep(2500); ok((await view(b)).in || await join(b, code), 'Ben could not come back in'); ok(await until(() => b.eval(() => __sc.state === 'playing'), 15000), 'Ben is not in the match'); await sleep(5000); }   // (the time before the reload still counts)
+  await b.reload(); await openGame(b, 'shell-crackers'); await sleep(12000); const now = await b.eval(() => [__sc.rank.g, __sc.rank.r]);
+  ok(now[0] === was[0] + 1 && now[1] < was[1], `${J(was)} before, ${J(now)} after`);
+});
 for (const game of ['blockstorm', 'sky-duel', 'drop-zone', 'chromaflage', 'hush-pools']) test(`${game}: the host is gone for 25 seconds and comes back into the match the others went on with`, { game, players: 3 }, async ({ ps, ok }) => {
   const [a, b, c] = ps; await begin(ps); await sleep(3000); a.line.cut();
   const next = await until(async () => { for (const p of [b, c]) if ((await look(p)).host) return p; return null; }, 20000); if (!ok(next, 'nobody took over')) return;

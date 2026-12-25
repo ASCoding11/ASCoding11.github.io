@@ -52,7 +52,9 @@ reloading but never run out, yolk bombs refill, and it has no clock, no rating a
 accuracy and headshot counts live only in the open tab (`Range` in the page). On touch screens it adds a button for
 each gun and a Reset button (`#tTrain`) to the usual touch controls. Ranked rating: Elo from each match's finishing
 order, multiplied by 1.25^(real opponents − 1) (×1 for one real opponent, capped at ×3; bots-only practice ×0.4;
-first 10 matches move faster; leaving an online match after 45 s counts as last place). Ratings are stored at
+first 10 matches move faster; leaving an online match after 45 s counts as last place, given as the page closes; `pageGone` keeps the rating from
+before it and the time played with the tab's score, and `takeBack` puts it back when the same tab returns to the same
+match, so a reload costs nothing and the match is rated once, at its end). Ratings are stored at
 `rooms/sc-ratings/players/<uid>`, which the existing rules allow; each player's own browser writes their rating (never before
 the saved one has been read, `rankRead`; a guest's comes along at Google sign-in, `an`), so
 it isn't cheat-proof.

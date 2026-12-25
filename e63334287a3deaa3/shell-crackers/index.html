@@ -3491,6 +3491,22 @@ function showHud(){
 }
 // Leaving an online match partway through counts as finishing last against the real players there.
 function leaveCheck(){if(state==='playing'&&mode==='online')applyRating(standings(),true)}
+// The page is going away in the middle of an online match: that is last place, unless this same tab is back in the same
+// match (a reload, or the browser showing the page again). What the rating was, and how long the match had been played,
+// is kept with the score (keepHere), so a page that comes back gets it back and the match is rated once, at its end.
+let leftMark=null;   // [uid, rating before, matches after, rating after]
+function pageGone(){
+  if(state!=='playing'||mode!=='online')return;
+  const r0=rank.r,ch=applyRating(standings(),true);leftMark=ch?[rank.uid,r0,rank.g,ch.after]:null;
+  keepHere(leftMark);
+}
+// Only while nothing else has moved the rating since. It is asked again once the saved rating has been read (syncRank),
+// since that may still be the one with the loss in it.
+function takeBack(){
+  const m=leftMark;if(!m||rank.uid!==m[0]||rank.g!==m[2]||Math.round(rank.r)!==m[3])return;
+  rank.r=m[1];rank.g--;lastRated=null;saveRank();if(!rank.g)pushRank(true);
+}
+function pageBack(){if(!leftMark||state!=='playing'||mode!=='online'||Net.now()>=matchEnds)return;takeBack();ratedThis=false}
 function toMenu(){
   leaveCheck();
   Net.leave();if(document.pointerLockElement)document.exitPointerLock();
@@ -3564,8 +3580,8 @@ let rankRead='',rankTry=0;   // the account whose saved rating has been read: no
 let matchJoinClock=0,ratedThis=false,lastRated=null,lbCache=null;
 function saveRank(){store.set('rank',JSON.stringify(rank));pushRank();renderRank()}
 // Ratings live next to the game rooms (rooms/sc-ratings/players/<uid>), which the existing database rules allow.
-function pushRank(){
-  if(!Net.ready||!Net.db||!rank.g)return;
+function pushRank(none){   // none: also with no match rated yet (a first match's loss that was taken back)
+  if(!Net.ready||!Net.db||(!rank.g&&!none))return;
   if(rankRead!==Net.uid){syncRank();return}
   Net.db.ref('rooms/sc-ratings/players/'+Net.uid).set({n:myName,c:myColor,x:0,z:0,h:0,ts:Math.round(Net.now()),r:Math.round(rank.r),g:rank.g,wn:rank.wn,pk:Math.round(rank.pk)}).catch(()=>{});
 }
@@ -3579,6 +3595,7 @@ async function syncRank(){
     if(Net.uid!==u)return;rankRead=u;
     if(v&&isFinite(+v.r)&&(+v.g||0)>0&&!((rank.uid===u||rank.an===1)&&rank.g>v.g)){rank={uid:u,an,r:clamp(+v.r,100,3000),g:v.g|0,wn:v.wn|0,pk:clamp(+v.pk||+v.r,100,3000)};store.set('rank',JSON.stringify(rank));renderRank()}
     else{if(rank.uid&&rank.uid!==u&&rank.an===0)rank={r:RATING_START,g:0,wn:0,pk:RATING_START};rank.uid=u;rank.an=an;if(rank.g)saveRank()}   // a guest's rating comes along; another Google account's doesn't
+    takeBack();
   }catch(e){rankTry=0;setTimeout(()=>{if(Net.ready&&rankRead!==Net.uid)syncRank()},15000)}
 }
 // Opponents this match: everyone else in the final standings, with a rating and whether they're a real player.
@@ -3623,7 +3640,7 @@ function applyRating(list,leftEarly){
   if(!leftEarly&&played<60&&!list.some(x=>x.k>=target))return null; // joined at the very end
   if(leftEarly&&(!online_||played<45))return null;
   const ch=ratingChange(list,leftEarly);if(!ch)return null;
-  ratedThis=true;
+  ratedThis=true;leftMark=null;
   const before=Math.round(rank.r);
   rank.r=clamp(rank.r+ch.delta,100,3000);rank.g++;if(ch.place===1&&!leftEarly)rank.wn++;rank.pk=Math.max(rank.pk,rank.r);
   saveRank();
@@ -4302,15 +4319,17 @@ function handleEvent(ev){
 }
 // Your score in this match, kept for this tab only: a page that reloads carries on with it.
 const HERE='shellcrackers:here';let kept='';
-function keepHere(){
+function keepHere(left){
   const v=Net.cur;if(state!=='playing'||!v||v.id!==Net.matchId)return;
-  const s=JSON.stringify([Net.room,v.id,v.ends,player.kills,player.deaths,player.gg]);
+  const a=[Net.room,v.id,v.ends,player.kills,player.deaths,player.gg];if(left!==undefined)a.push(Math.round(clock-matchJoinClock),left);
+  const s=JSON.stringify(a);
   if(s!==kept){kept=s;try{sessionStorage.setItem(HERE,s)}catch(e){}}
 }
 function carryOn(v){
   let h=null;try{h=JSON.parse(sessionStorage.getItem(HERE)||'null')}catch(e){}
   if(!Array.isArray(h)||h[0]!==Net.room||h[1]!==v.id||h[2]!==v.ends)return;
   player.kills=h[3]|0;player.deaths=h[4]|0;player.gg=RULES.ladder?clamp(h[5]|0,0,RULES.ladder.length-1):0;hudDirty=true;
+  if(h.length>6){leftMark=Array.isArray(h[7])?h[7]:null;takeBack();return clamp(+h[6]||0,0,MATCH_MS/1000)}   // the page went away and is back: how long it had played
 }
 function onMatch(v){
   const first=Net.matchId==null;
@@ -4320,7 +4339,7 @@ function onMatch(v){
   clearTimeout(Net.waitT);if(state!=='playing')setMsg('');
   resetFx();if(sameMap)finishMap();else buildMap(mi,sm);
   for(const e of remotes.values())e.active=inMyMatch(e.net);
-  player.kills=0;player.deaths=0;player.streak=0;player.gg=0;if(first)carryOn(v);target=TARGET_ONLINE;$('goal').textContent=goalText();
+  player.kills=0;player.deaths=0;player.streak=0;player.gg=0;const played=first&&carryOn(v)||0;target=TARGET_ONLINE;$('goal').textContent=goalText();
   // capture the flag: the flags and score as the match has them, and (on arriving) a team
   if(mapCtf){if(first)ctfPick();ctfSync(ctfNorm(v.ctf),true);ctfGone[0]=ctfGone[1]=0;ctfSeen[0]=ctfSeen[1]=false}
   if(mapCtf){if(!(wasIn&&sameMap)){respawn(player);sfx('spawn')}}
@@ -4331,6 +4350,7 @@ function onMatch(v){
   }
   for(const e of remotes.values()){e.kills=0;e.deaths=0;e.gg=0}
   if(!(wasIn&&sameMap&&!ratedThis&&clock-matchJoinClock<15))startRatedMatch();
+  if(played)matchJoinClock=clock-played;   // so a reload near the end is still a match played
   if(state!=='playing'){state='playing';showHud();if(!paused)requestLock()}
   else{$('end').hidden=true}
   if(first&&Net.gm!==menuRules)setTimeout(()=>{if(Net.matchId===v.id)infoFeed(TX('This room is playing {m}',{m:TX(RULES.n)}))},2800);
@@ -4738,7 +4758,7 @@ document.addEventListener('backroom:lang',()=>{
 });
 // The page is closing, reloading, or being put away by the browser (it may show it again: Back and Forward). netrelay.js
 // says goodbye and joins again, so the room isn't left here, or a page that is shown again would sit in a dead match.
-addEventListener('pagehide',leaveCheck);
+addEventListener('pagehide',pageGone);addEventListener('pageshow',e=>{if(e.persisted)pageBack()});
 
 // An invite opens this page with #sc-<code>: fill in the room and point at the join button.
 const inv=/^#sc-([a-z0-9-]{1,17})$/.exec(location.hash);
