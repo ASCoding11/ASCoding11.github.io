@@ -21,7 +21,7 @@
  */
 (function () {
   'use strict';
-  var I = SR.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm', clock: 0, hitAt: -9 };   // clock: seconds since the page opened; hitAt: when anything was last pressed
+  var I = SR.In = { move: { x: 0, y: 0 }, look: { x: 0, y: 0 }, mouseDX: 0, mouseDY: 0, locked: false, pad: false, dev: 'kbm', clock: 0, hitAt: -9, taps: 0 };   // clock: seconds since the page opened; hitAt: when anything was last pressed; taps: how often a finger has come down
   // Saved in this browser as keybinds:stormrig. Enter and Esc stay what they are, and Ctrl, Alt and Cmd are the browser's
   var KB = I.keys = Keybinds.create({
     game: 'stormrig', title: 'Change keys', mouse: true, reserved: ['Enter', 'ControlLeft', 'AltLeft', 'MetaLeft'], reservedWhy: 'belongs to the browser or to the menus, so it stays as it is.',
@@ -91,7 +91,7 @@
   function initTouch() {
     var tl = document.getElementById('touch'); if (!tl) return; tEl = { stick: document.getElementById('tStick'), knob: document.getElementById('tKnob') };
     tl.addEventListener('touchstart', function (e) {
-      I.dev = 'touch';
+      I.dev = 'touch'; I.taps++;
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i], b = t.target.closest && t.target.closest('[data-act]'), look = !b;
         if (b) { var a = b.getAttribute('data-act'); if (b.hasAttribute('data-latch')) { setLatch(b, !touch.latch[a]); if (touch.latch[a]) tapped[a] = true; } else { touch.held[t.identifier] = { act: a, el: b }; tapped[a] = true; b.classList.add('on'); look = a === 'fire' || a === 'aim' || a === 'sprat' || a === 'beam' || SR.Touch.set === 'bird' && a !== 'pause' && a !== 'objective'; }   // (a thumb on Up can turn the view as well)

@@ -29,7 +29,7 @@
       SR.run(story, 'story');
     }
     function* story() {
-      yield .15; yield* scene(function* () { yield* out(); yield* strike(); yield* boats(); }); ready(); yield* letGo(); yield* down(); yield* found();
+      yield .15; yield* scene(function* () { yield* out(); yield* strike(); yield* boats(); }, 'crown'); ready(); yield* letGo(); yield* down(); yield* found();
       SR.Menu.done([['Gunboats, by lightning', downed + ' / ' + guns.length], ['Knocked cold', SR.Menu.kos || '–']], { yaw: .5, d: 7.6, h: .8, fov: 37, c: function (o) { return o.set(FALL.x + 1.1, 1.35, FALL.z - .8); } });
     }
 
@@ -134,7 +134,7 @@
         shot(afloat(x + .6, z + 7.6, 1.5), function () { return P1.set(M.lerp(x, boat.p.x, .55), 1.7, boat.p.z); }, 48); yield 1.0; say('c2_44'); keyAt = [1.9, 2.5, 6.2]; shot(function () { return boat.at(2.62, 2.46, 5.9, P0); }, function () { return boat.at(.30, 3.02, 4.55, P1); }, 35); yield 1.6;   // from below, as Kit would see them: whoever looks down at the water has a face from there
         // one brass helmet, the right way up
         rise(); shot(afloat(x + 1.7, z + 2.9, 1.15), rel(.2, 1.62, 0), 36); yield 2.5; Cam.snap(PI / 2, .55); shot(function () { return boat.at(1.05, 3.15, 2.5, P0); }, rel(0, 1.72, 0), 34); yield 2.3; follow(vec(x - 6.5, 2.9, z + 7.5), vec(x - 8, 3.6, z + 9), function () { return P1.set(x + 2.4, 1.6, z - 1); }, 4, 42); yield 1.7; SR.fade(1, 1.5); yield 1.6;
-      }); if (key) F.drop(key); key = null; SR.fade(1, .01); SR.Hud.show(false);
+      }, 'rescue'); if (key) F.drop(key); key = null; SR.fade(1, .01); SR.Hud.show(false);
       // (skipped or not: Kit at her side, on the hook, and she lies still)
       if (!hook) toss(); if (fl.m !== 'float') rise(); boat.put(x + 5.2, z - 2.7, -PI / 2); boat.yaw = -PI / 2;
     }

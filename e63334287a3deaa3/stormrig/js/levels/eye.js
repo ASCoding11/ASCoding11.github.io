@@ -183,12 +183,12 @@
     function* approach() {
       smacks(); where = 'sea'; glow.k = .7;
       yield* scene(function* () {
-        P.god = true; P.frozen = true; P.actor.root.visible = false; SR.fade(0, .6); drift(vec(-337, 64.4, 176), vec(-335.6, 62.6, 171), vec(150, 128, -1150), vec(150, 116, -1150), 9, 44); SR.Hud.card('Chapter 5', 'The Eye', 5); yield 1.2; yield say('c5_01'); yield .2;
+        P.god = true; P.frozen = true; P.actor.root.visible = false; SR.fade(0, .6); drift(vec(-337, 64.4, 176), vec(-335.6, 62.6, 171), vec(150, 128, -1150), vec(150, 116, -1150), 6, 44); SR.Hud.card('Chapter 5', 'The Eye', 4); yield 3.6;
         // four small lamps, all going the same way
         var h = fleet[0]; follow(vec(h.p.x - 6.5, 3.6, h.p.z + 15), vec(h.p.x - 4.0, 4.6, h.p.z + 3), function () { return P1.set(h.p.x + 26, 11, h.p.z - 60); }, 6, 50); yield .5; yield say('c5_02');
         // and one that is not on the water
         P.actor.root.visible = true; P.frozen = false; var fx = Math.sin(2.69), fz = Math.cos(2.69), t = 0; P.place(h.p.x - fx * 150 - 7, 5.2, h.p.z - fz * 150 - 3, 2.69); Cam.snap(2.69, .02); P.auto = { x: 0, y: 1, sprint: 1 }; P.vel.set(fx * 74, 0, fz * 74); snd('sonic', { vol: .7 }); shot(function () { t += 1 / 60; var k = M.smooth(M.sat((t - .9) / 1.5)), a = 2.69 + .42 + 2.35 * k, d = 5.2 + 1.2 * k; return P0.set(P.cpos.x + Math.sin(a) * d, Math.max(sea(P.cpos.x, P.cpos.z) + 1.2, P.cpos.y - .5 + 1.7 * k), P.cpos.z + Math.cos(a) * d).clone(); }, function () { return P1.set(P.cpos.x + fx * 1.5, P.cpos.y + .15, P.cpos.z + fz * 1.5); }, 58); SR.after(1.55, function () { snd('bwSwipe', { rate: 1.5 }); }); yield 3.0;
-      });
+      }, 'gale');
       P.actor.root.visible = true; var x = -330, z = -190; put(x, 34, z, 2.69); P.vel.set(Math.sin(2.69) * 60, 0, Math.cos(2.69) * 60); P.god = false; stat.t0 = G.time; Cam.snap(2.69, -.02); heat(.35); goal('Go through the wall', function () { var a = Math.atan2(P.pos.x - WC.x, P.pos.z - WC.z); return P4.set(WC.x + Math.sin(a) * 440, 62, WC.z + Math.cos(a) * 440); }, { label: 'The storm wall', near: 0 }); SR.Hud.tip('Hold {sprint} to fly', 5, function () { return P.mode === 'fly'; }); call = .8;
       yield function () { return wall.at(P.cpos) < 560; }; weather('wall', 1.5); heat(1); yield say('c5_03') && function () { return wall.at(P.cpos) < 474; };
     }
@@ -223,7 +223,7 @@
         P.auto = null; P.frozen = true; P.place(150, 58, -912, PI); Cam.snap(PI, 0); P.vel.set(0, 0, -9); drift(vec(153.6, 59.4, -902.4), vec(156.5, 63, -893), vec(146, 60, -960), vec(146, 60, -960), 6.5, 54); yield 1.5; yield say('c5_05'); yield .5;
         // what is making it
         var m = towers[0].crown; drift(vec(m.x + 46, 34, m.z + 74), vec(m.x + 30, 60, m.z + 66), vec(m.x - 6, 44, m.z), vec(m.x, 58, m.z), 6.2, 50); yield .25; say('c5_06'); yield 3.6; var k = towers[1].coils[0].c; drift(vec(k.x - 15, k.y + 3, k.z + 9), vec(k.x - 11, k.y + 1, k.z + 5), k, k, 3.5, 40); yield 2.3; if (SR.talking) yield function () { return !SR.talking; };
-      });
+      }, 'eye');
       put(150, 56, -912, PI); Cam.snap(PI, -.06); P.god = false; L.calm = false; SR.Menu.checkpoint(1);
     }
 
@@ -251,13 +251,13 @@
       yield* scene(function* () {
         P.god = true; put(150, 27, -1064, PI); P.frozen = true; drift(vec(154.6, 29.4, -1055.5), vec(153.8, 28.9, -1056.5), vec(147, 18, -1150), vec(147, 17, -1150), 7, 50); yield .5; say('c5_09'); yield 1.6; snd('bwGroan', { rate: .6, vol: .8 }); for (k = 0; k < 5; k++) { F.foam(150 + M.rnd(-14, 14), 0, -1150 + M.rnd(-14, 14), 13, 5); F.surge(150 + M.rnd(-10, 10), 0, -1150 + M.rnd(-10, 10), 3 + k * .5, 2 + k); Cam.shake(.16); yield .34; } if (SR.talking) yield function () { return !SR.talking; };
         music('fight', 2); b.rise(7); say('c5_10'); yield 1.7; drift(vec(122, 4.4, -1106), vec(120, 3.2, -1103), vec(150, 6, -1150), vec(149, 25, -1150), 4.4, 62); yield 3.5; drift(vec(196, 7, -1092), vec(188, 4, -1088), vec(149, 24, -1147), vec(149, 27, -1147), 4, 56); yield 2.5; P.place(151.2, 7.6, -1092, PI); P.frozen = true; shot(vec(149.7, 8.9, -1088.2), function () { return P1.set(149.4, 21.5, -1140); }, 62); if (b.mode !== 'stalk') yield function () { return b.mode === 'stalk' || b.mode === 'wait'; }; yield .2;
-      });
+      }, 'last');
       if (b.mode === 'rise' || b.mode === 'roar' || b.mode === 'sleep' || b.mode === 'wait') { b.lift = b.liftTo = 0; b.jit = 0; b.pitTo = 0; b.wet = 1; b.fight(); }
       put(150, 13, -1090, PI); Cam.snap(PI, .12); P.god = false; P.charge = P.chargeMax; L.calm = false; SR.Menu.checkpoint(2);
     }
     function* fight(cp) {
       if (!b) { boss(cp === 3); b.yaw = b.pyaw = 0; if (cp === 2) { b.lift = b.liftTo = 0; b.fight(); } put(150, 27, -1050, PI); } where = 'boss'; music('fight', 1); SR.Hud.boss(b, 'The Breakwater'); wall.fury = 5; b.cool = 3.2; W.nav = null;
-      if (b.stage === 'body') { SR.Hud.goal('Take it apart'); say('c5_11', { soft: 1 }); var t = 0, lines = [[5.2, 'c5_12'], [11, 'c5_13'], [36, 'c5_16'], [96, 'c5_19']], grabbed = false, behind = false, left = K.apart(L, b); var h = L.on('bwHeld', function (q, on) { if (on) { grabbed = true; say('c5_17'); } else if (P && !P.dead && !said.c5_18) { said.c5_18 = 1; say('c5_18'); } });
+      if (b.stage === 'body') { SR.Hud.goal('Take it apart'); say('c5_11', { soft: 1 }); var t = 0, lines = [[5.2, 'c5_12'], [11, 'c5_13'], [36, 'c5_16']], grabbed = false, behind = false, left = K.apart(L, b); var h = L.on('bwHeld', function (q, on) { if (on) { grabbed = true; say('c5_17'); } else if (P && !P.dead && !said.c5_18) { said.c5_18 = 1; say('c5_18'); } });
         yield function (dt) { t += dt; if (lines.length && t > lines[0][0] && !SR.talking) { var ln = lines.shift()[1]; if (ln !== 'c5_13' || b.mastsUp() > 2) say(ln, { soft: 1 }); } if (!grabbed && t > 30 && b.live() === 2) b.heldT = 0; if (P.charge < 1 && t > 20 && !SR.talking && P.hp > 0) once('c5_15'); if (t - last5 > 1) { last5 = t; left(); if (!b.live() && b.mastsUp() && !behind) { behind = true; SR.Hud.tip('Fly round behind it: past its shoulder it loses you for a while', 7); } } return b.stage !== 'body' && b.told; };
         SR.Menu.checkpoint(3); }
       SR.Hud.goal('Put out her light'); say('c5_14', { soft: 1 }); yield function () { return b.stage === 'last'; };
@@ -318,7 +318,7 @@
         boat = Hull(L, 'lifeboat', kx - 34, kz + 74, Math.atan2(28, -58), 12, 1.7); boat.lamp = F.cone({ pos: vec(0, 0, 0), dir: vec(0, 0, -1), len: 120, spread: .06, col: [2.2, 2.0, 1.6], k: .7 }); boat.h = F.halo({ pos: boat.lamp.pos, s: 1.4, far: .014, max: 5, col: [5, 4.6, 3.8], k: 1 }); boat.move = function (dt) { var d = Math.hypot(kx - boat.p.x, kz - boat.p.z), v = M.clamp((d - 9) * .5, 0, 9); boat.p.x += Math.sin(boat.yaw) * v * dt; boat.p.z += Math.cos(boat.yaw) * v * dt; boat.step(dt); }; crew = [['jago', 'jago', 1.34, 1.15, .55], ['denzil', 'den', 1.30, 1.14, -.75]].map(function (r) { var m = SR.Foes.friend(r[0], boat.p.x, 2, boat.p.z, { say: r[1] }); aboard(m, boat, r[2], r[3], r[4], 0); m.watch = function () { return P.pos; }; return m; });
         t0 = G.time; shot(function () { return fl(M.lerp(-3.5, -3.0, M.smooth((G.time - t0) / 5)), -2.3, .85, .8)(); }, fl(6.6, .2, .72, .5), 40); yield .9; snd('ferryHorn', { rate: 1.9, vol: .5 }); yield 1.5; aft = true; Tl.point(crew[0], function () { return P2.copy(P.cpos).setY(P.cpos.y + 1.9); }, 3.2); shot(function () { return boat.at(3.0, 2.84, 2.75, P0).clone(); }, function () { return boat.at(1.16, 2.56, -.10, P1); }, 31); yield .2; yield say('c5_27'); yield .2; aft = false;
         t0 = G.time; shot(function () { return fl(M.lerp(-4.4, -5.4, M.smooth((G.time - t0) / 5)), -3.4, 1.7, .6)(); }, fl(7.5, .5, 1.05, .5), 44); yield 1.6; SR.fade(1, 1.3); yield 1.4;
-      });
+      }, 'saved');
       wet(); SR.Water.hug(null); SR.Water.under(null); P.dark = 0; F.drop(sun); P.watch = null; P.tuck = 0; P.actor.soak(0);
       SR.fade(1, .01); hang = null; P.reach = P.led = null; P.auto = null; vane.dispose(); vane.gone = true; crew.forEach(function (m) { m.dispose(); m.gone = true; }); crew = []; if (boat) { boat.end(); F.drop(boat.lamp); F.drop(boat.h); boat = null; } wall.k = 0; inside(false); SR.Hud.show(false);
     }
@@ -333,8 +333,8 @@
       fleet.forEach(function (h) { h.end(); F.drop(h.halo); }); fleet = [[430, 660, 0], [404, 640, 1], [446, 628, 2], [420, 600, 3], [398, 590, 1]].map(function (s, n) { var h = Hull(L, 'smack' + s[2], s[0], s[1], PI - .05, 9, 1.3); h.halo = F.halo({ pos: vec(0, 0, 0), s: .5, far: .01, max: 2, col: [3, 2, .9], k: .5 }); h.move = function (dt) { h.p.z -= 4.2 * dt; h.p.x += Math.sin(G.time * .2 + n) * .2 * dt; h.wk = (h.wk || 0) - dt; if (h.wk < 0) { h.wk = .3; h.at(0, 0, -4.4, P0); F.foam(P0.x, P0.y, P0.z, 1.8, 3.4); } h.step(dt); }; return h; });
       yield .3;
       yield* scene(function* () {
-        SR.Hud.show(true); SR.fade(0, 1.6); drift(vec(470, 17, 634), vec(452, 9, 664), vec(422, 6, 706), vec(422, 4, 706), 6.5, 42); yield 3.4; look = den; say('c5_30'); yield 1.9; face(den, kit, .5, 2.0, 30); if (SR.talking) yield function () { return !SR.talking; }; yield .3;
-        face(tam, den, .55, 1.9, 29); yield .2; yield say('c5_31'); yield .35; face(jago, kit, -.5, 1.9, 29); yield .2; yield say('c5_32'); yield .35; face(den, kit, .42, 1.8, 26); yield .1; yield say('c5_35'); yield .55; face(kit, den, -.5, 1.85, 27); yield .7; yield say('c5_36'); yield .8;
+        SR.Hud.show(true); SR.fade(0, 1.6); drift(vec(470, 17, 634), vec(452, 9, 664), vec(422, 6, 706), vec(422, 4, 706), 6.5, 42); yield 2.6; look = den; say('c5_30'); yield 1.9; face(den, kit, .5, 2.0, 30); if (SR.talking) yield function () { return !SR.talking; }; yield .3;
+        face(tam, den, .55, 1.9, 29); yield .2; yield say('c5_31'); yield .5; face(kit, den, -.5, 1.85, 27); yield .7; yield say('c5_36'); yield .8;
         // boats going out, because it is morning and that is what they do
         drift(vec(434, 7, 585), vec(442, 10, 572), vec(424, 2, 640), vec(424, 2, 600), 7, 46); yield .8; yield say('c5_33'); yield .4;
         // and somebody at the other end of the wireless
@@ -345,7 +345,7 @@
         shot(function () { var k = M.smooth((G.time - t0) / 3.4), f = M.lerp(6.4, 2.6, k), s = M.lerp(1.9, 4.6, k); return P0.set(P.cpos.x + sx * f - sz * s, Math.max(1.3, P.cpos.y + M.lerp(-1.0, .5, k)), P.cpos.z + sz * f + sx * s).clone(); }, function () { return P1.set(P.cpos.x + sx * .5, P.cpos.y + .1, P.cpos.z + sz * .5); }, 44); snd('sonic', { vol: .5 }); yield 3.3;
         var gx = P.cpos.x + sx * 118 - sz * 4.5, gz = P.cpos.z + sz * 118 + sx * 4.5; shot(vec(gx, 2.4, gz), function () { var d = Math.hypot(P.cpos.x - gx, P.cpos.z - gz); return P1.set(P.cpos.x, Math.max(P.cpos.y, 1.5) + .3, P.cpos.z).setY(P1.y - Math.max(0, P1.y - 2.4 - d * .235)); }, 50); yield 1.75; tween(1.4, function (k) { Cam.pitch = .21 * k; }); t0 = G.time + .3;
         shot(function () { var t = Math.max(0, G.time - t0), d = 4.4 + 2.6 * t + .55 * t * t; return P0.set(P.cpos.x - sx * d * .97 + sz * .5, P.cpos.y - d * .17 + .9, P.cpos.z - sz * d * .97 - sx * .5).clone(); }, function () { var t = Math.max(0, G.time - t0), d = 4.4 + 2.6 * t + .55 * t * t; return P1.set(P.cpos.x, P.cpos.y + d * .16, P.cpos.z); }, 46); yield 1.3; SR.Hud.card('', 'Stormrig', 5); yield 3.4; SR.fade(1, 1.4); yield 1.5;
-      });
+      }, 'dawn');
       if (line) { lineH(); line.end(); } SR.Hud.show(false);
       SR.fade(1, .02); P.auto = null; P.frozen = true; P.god = true; P.visor = 0; yield .4; put(-250, 24, 30, 1.865); SR.Menu.done([['Out cold, sunk or in pieces', stat.ko], ['Shot out of the wind', stat.junk], ['Times down', stat.down]], { a: .6, h: -.3, d: 4.8 });
     }
