@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Updraft: tap and climb, without the long wait": "Updraft: toca y sube, sin la espera larga",
+    "Updraft": "Updraft",
+    "The game opens much sooner on phones: the tower builds itself from the street up while you start climbing.": "El juego abre mucho antes en los teléfonos: la torre se construye desde la calle hacia arriba mientras empiezas a subir.",
+    "No more long freeze while it loads.": "Se acabó el congelamiento largo mientras carga.",
+    "Slow phones now climb at the same speed as everyone else.": "Los teléfonos lentos ahora suben a la misma velocidad que todos.",
+    "Pausing rests your phone.": "Al pausar, tu teléfono descansa.",
     "Boostball: head-on clashes keep the ball in play": "Boostball: los choques de frente dejan el balón en juego",
     "Boostball": "Boostball",
     "Meet a bot head on and the ball pops up between you instead of flying to the roof.": "Si chocas de frente con un bot, el balón salta entre los dos en vez de salir volando al techo.",

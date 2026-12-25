@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.225.2', title: 'Updraft: tap and climb, without the long wait', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'The game opens much sooner on phones: the tower builds itself from the street up while you start climbing.',
+      'No more long freeze while it loads.',
+      'Slow phones now climb at the same speed as everyone else.',
+      'Pausing rests your phone.']},
     {date: '2026-12-24', version: '2.225.1', title: 'Boostball: head-on clashes keep the ball in play', kind: 'fix',
      tags: ['Boostball'], items: [
       'Meet a bot head on and the ball pops up between you instead of flying to the roof.']},
