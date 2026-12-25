@@ -117,6 +117,27 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.20', title: 'Stringwatch: light and shutter with two thumbs', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'Hold Light with one thumb and slam the shutter with the other. The second tap used to be ignored.',
+      'Your power stays in view while you check the cameras sideways.']},
+    {date: '2026-12-24', version: '2.188.19', title: 'Long Hunt: the scope settles after every shot', kind: 'fix',
+     tags: ['Long Hunt'], items: [
+      'On slower phones the scope could swing off into the sky after you fired. Now it settles.',
+      'Next hunt is in view as soon as you win with your phone held sideways.']},
+    {date: '2026-12-24', version: '2.188.18', title: 'Deepword: look-alike names don\'t get mixed up', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Australia no longer counts as Austria, and Iceland no longer counts as Ireland.',
+      'The same goes for about 90 other mix-ups, like basketball for baseball and Frozen for Frozen 2.',
+      'Real typos still count, so "germny" is still Germany.']},
+    {date: '2026-12-24', version: '2.188.17', title: 'Tap Play before a game has loaded', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a slow connection, a tap on a game\'s menu now counts while it loads, and the game starts as soon as it can.',
+      'Works in 28 of the bigger games, from Slipstream to Deepword.']},
+    {date: '2026-12-24', version: '2.188.16', title: 'Harvest Steps opens faster on phones', kind: 'fix',
+     link: {text: 'Open Harvest Steps', href: '/harvest-steps/'}, items: [
+      'The Harvest Steps workbench shows its first screen in about half a second on a slow connection, down from 1.3 seconds.',
+      'The 3D view rests while it\'s scrolled off your screen, which saves battery.']},
     {date: '2026-12-24', version: '2.188.15', title: 'Replays no longer cover Play again on phones', kind: 'fix',
      tags: ['Phones'], items: [
       'In Boostball, Battle Royale and Slipstream your replay now waits behind a small note at the top. Tap it to watch or share the clip.',

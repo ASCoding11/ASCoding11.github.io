@@ -160,7 +160,7 @@
     // ---- mission 1, Night Drop: the trenches, the nests, the rally point
     'You came down three miles off the drop zone. The flak battery in this hamlet is tearing up the second wave. Fight through its trenches, spike its three guns, then hold the rally point.': 'Caíste a cinco kilómetros de la zona de salto. La batería antiaérea de esta aldea está destrozando a la segunda oleada. Ábrete paso por sus trincheras, inutiliza sus tres cañones y defiende el punto de reunión.',
     'Spike the gun in the farmyard': 'Inutiliza el cañón del corral', 'Spike the gun in the orchard': 'Inutiliza el cañón del huerto', 'Spike the gun by the church': 'Inutiliza el cañón junto a la iglesia',
-    'Hold the rally point': 'Defiende el punto de reunión', 'Hold: {t}': 'Aguanta: {t}', 'Stay near the cross': 'No te alejes de la cruz', 'Trench': 'Trinchera', 'Ruin': 'Ruina',
+    'Hold the rally point': 'Defiende el punto de reunión', 'Hold: {t}': 'Aguanta: {t}', 'Stay near the cross': 'No te alejes de la cruz', 'Stay near the post': 'No te alejes del puesto', 'One on the stair': 'Uno en la escalera', 'Trench': 'Trinchera', 'Ruin': 'Ruina',
     'Three guns, all dug in. The farmyard first, then the orchard, then the one by the church.': 'Tres cañones, todos atrincherados. Primero el corral, luego el huerto y después el de la iglesia.',
     'A machine gun covers the lane. Take the trench across the field: it runs into the farm.': 'Una ametralladora cubre el sendero. Ve por la trinchera que cruza el campo: llega hasta la granja.',
     'Machine gun! Get off the lane. Use the trench.': '¡Ametralladora! Sal del sendero. Usa la trinchera.',
