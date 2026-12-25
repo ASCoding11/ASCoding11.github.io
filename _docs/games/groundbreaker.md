@@ -76,7 +76,7 @@ why) before changing it.
   `circle`): Rafa has a stance of his own (`standRafa` in `js/poses.js`) over the captured idle, and near an enemy a boxer's guard
   (`guardRafa`): side-on, knees bent, both fists up by his chin. The numbers are `WAY` in `js/hero.js`. He breathes, moves his weight and
   keeps it there, looks about, and now and then does a habit (a captured clip, for which the top half of the stance makes way). A blow
-  takes the guard to nothing at once and it comes back after; it is off in the air and at a run. Foes and bosses have no `actor.stand`.
+  takes the guard to nothing at once and it comes back after; in it he keeps his eyes on the enemy and looks about only when nobody is near; it is off in the air and at a run. Foes and bosses have no `actor.stand`.
   A pose with bent knees needs its `p` lowered to match, or both feet hang over the street: `tests/moves.js` measures that.
 - `P.place` puts him somewhere without `P.setMode`, so anything a jump switched on must be switched off there too (`S.hop`). Until
   December 2026 a retry in the middle of a jump left the jump pose on for good.
