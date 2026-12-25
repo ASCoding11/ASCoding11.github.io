@@ -1,7 +1,8 @@
 /* WWII: Frontline: waits that used to be longer than they need be (25 December 2026). The bridge (js/maps/bridge.js): between two counter-attacks you get the time
    you need: set (loaded, restocked, healed, at the sandbags) they come after some 9 s, not set after 17 s as before. The Crossroads (js/tank.js, `road`): the
    second tank comes down the east road at 5.4 m/s, takes the corner no faster than before and stops where it always did. And a man sent in for you does not
-   stand for one of your men for more than about 2 s (js/enemy.js, T.mate.sent).
+   stand for one of your men for more than about 2 s (js/enemy.js, T.mate.sent). The Crossroads' second attack sets off when you are set, or after 8 s, and is
+   announced after 7 as before it comes into sight. The Battery's last gun is guarded: three men at that end of the gallery as you near it (js/maps/battery.js).
    Run: node tests/pauses.js   (the site served on BASE, http://localhost:8765 unless given) */
 const { chromium } = require('playwright'), BASE = process.env.BASE || 'http://localhost:8765'; let bad = 0;
 const check = (ok, what, got) => { if (!ok) bad++; console.log((ok ? '  ok   ' : '  FAIL ') + what + (ok ? '' : ': ' + JSON.stringify(got))); };
@@ -12,6 +13,10 @@ const check = (ok, what, got) => { if (!ok) bad++; console.log((ok ? '  ok   ' :
     await p.evaluate(() => { window.requestAnimationFrame = () => 0; __mo.deploy(false); }); await p.waitForFunction(() => /intro|play/.test(MO.mission.state), null, { timeout: 60000, polling: 100 });
     await p.evaluate(() => { for (let i = 0; i < 600 && MO.mission.state !== 'play'; i++) __mo.step(1); MO.input.poll = () => {}; }); return p; };
   const [a, b] = await Promise.all([open('bridge'), open('crossroads')]);
+  const w2 = await b.evaluate(() => { const P = MO.player, W = MO.weapon, E = MO.enemies, st = MO.mission.state_(), out = {};
+    for (const set of [true, false]) { E.clear(); E.queue.length = 0; st.phase = 'w2'; st.t = 0; st.sent = st.off = 0; P.god = false; P.mend(); P.god = true; W.refill(); if (!set) W.ammo = 1; P.pos.set(0, 0, 9); let off = 0, told = 0; const n0 = E.list.length; for (let t = 0; t < 12 && !(off && told); t += 1 / 30) { __mo.step(1); if (!set) W.ammo = Math.min(W.ammo, 1); if (!off && st.off) off = +t.toFixed(1); if (!told && st.sent) told = +t.toFixed(1); } void n0; out[set ? 'set' : 'not'] = [off, told, E.queue.length + E.list.filter((s) => s.alive).length]; } E.clear(); E.queue.length = 0; return out; });
+  check(w2.set[0] > 1.8 && w2.set[0] < 2.6 && w2.set[1] > 6.8 && w2.set[1] < 7.5 && w2.set[2] === 7, 'the crossroads: set, the seven of the second attack set off after ' + w2.set[0] + ' s and are announced at ' + w2.set[1], w2);
+  check(w2.not[0] > 7.8 && w2.not[0] < 8.5 && w2.not[1] >= w2.not[0], 'not loaded: after ' + w2.not[0] + ' s', w2);
   const br = await a.evaluate(() => { const P = MO.player, W = MO.weapon, E = MO.enemies, st = MO.mission.state_(), out = {}; st.phase = 1; st.beaten = 1; let low = 100;      // (low: what you heal to; a wave begins with a checkpoint, which makes you whole)
     const wait = (set) => { E.clear(); E.queue.length = 0; st.waveOn = false; st.lull = 17; st.beaten = 1; set(); let t = 0; for (; t < 25 && !st.waveOn; t += 1 / 30) { low = Math.min(low, P.cap); __mo.step(1); } return +t.toFixed(1); }, at = (x, z) => { P.pos.set(x, 0, z); P.vel.set(0, 0, 0); };
     out.set = wait(() => { P.mend(); W.refill(); at(13, 0); }); out.worn = wait(() => { P.mend(); W.refill(); at(13, 0); __mo.step(60); P.god = false; P.damage(30, 0, 0); window.HP = P.hp; }); out.cap = Math.round(low); out.hp = Math.round(window.HP);
@@ -32,4 +37,12 @@ const check = (ok, what, got) => { if (!ok) bad++; console.log((ok ? '  ok   ' :
         for (let i = 0; i < 300; i++) { s.seen.t = MO.time; P.pos.set(at.px, 0, at.pz); f.x = at.fx; f.z = at.fz; __mo.step(1); if (s.role === 'in' && s.mk && !s.los && s.speed < 0.15) { still += 1 / 30; most = Math.max(most, still); seen++; } else still = 0; } } out[k === 1 ? 'was' : 'now'] = +most.toFixed(1); out['n' + k] = seen; }
     T.sent = keep; E.clear(); MO.missions.current.update = up; return out; });
   check(st.now > 0.3 && st.now < 2.8 && st.was > 3.9, 'sent in for you, he stops for one of yours for ' + st.now + ' s at most (before: ' + st.was + ' s)', st);
+  await a.close(); const g = await open('battery');
+  const last = await g.evaluate(() => { const L = MO.level, P = MO.player, E = MO.enemies, M = MO.mission, guns = L.targets.filter((t) => t.kind === 'coastGun'), out = []; P.god = true;
+    for (const [left, from, planted] of [[3, 0, false], [0, 0, false], [3, 0, true]]) { const st = M.state_(), t = guns[left]; E.clear(); E.queue.length = 0; guns.forEach((q, i) => { q.destroyed = i !== left; q.planted = false; }); t.planted = planted; M.done = 3; st.phase = 'guns'; st.guard = 0; const r = { gun: t.id, planted };
+      P.pos.set(from, 0, 18.5); __mo.step(30); r.early = E.queue.length + E.alive(); const x = t.x + (t.x > 0 ? -22 : 22); let seen = 0; P.pos.set(x, 0, 18.5); P.yaw = t.x > 0 ? -Math.PI / 2 : Math.PI / 2; let most = 0;
+      for (let i = 0; i < 30 * 20; i++) { t.planted = planted; P.pos.set(x, 0, 18.5); __mo.step(1); most = Math.max(most, E.queue.length + E.alive()); if (!seen && E.list.some((s) => s.alive && s.los)) seen = +(i / 30).toFixed(1); } r.men = most; r.seen = seen; r.end = E.list.filter((s) => s.alive).every((s) => (s.x > x) === (t.x > 0) || Math.abs(s.x - x) < 6); out.push(r); }
+    return out; });
+  for (const r of last.slice(0, 2)) check(r.early === 0 && r.men === 3 && r.seen > 2 && r.seen < 14 && r.end, 'the battery: ' + r.gun + ' left for last: nobody from the middle, and three men as you near it, in sight after ' + r.seen + ' s', r);
+  check(last[2].men === 0, 'and none once its charge is set', last[2]);
   check(!errs.length, 'no errors', errs); await browser.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0); })().catch((e) => { console.log('FAIL', e); process.exit(1); });
