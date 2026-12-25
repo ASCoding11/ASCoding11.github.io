@@ -35,6 +35,8 @@ Comedians
 Someone smiling
 Video games
 --- 30
+Mom
+Cup of tea
 
 [lure]
 Vacation
@@ -114,10 +116,10 @@ Baby talk
 Baby shoes
 Baby clothes
 Newborns
-Grandkids
+Grandkids|grandchildren
 Grandparents
 Grandpa
-Mom
+Mom|mum|mummy
 Dad
 Siblings
 Best friends
@@ -713,3 +715,14 @@ Quitting time
 Clocking out
 Vacation days
 Holiday bonus
+Birds
+Football
+Text from a friend
+Cup of tea
+Music|song|songs
+A rainbow|Rainbow|rainbows
+Someone smiling|Smile|smiling|seeing someone smile
+Ocean|The sea|sea
+Getting mail|Letter|letters|getting a letter
+A warm bed|My bed|bed
+Candy|Sweets

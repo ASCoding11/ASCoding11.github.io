@@ -642,6 +642,7 @@ Platinum jubilee
 Ruby anniversary
 Silver anniversary
 Golden anniversary
+hourglass|sand timer
 
 [drop]
 newton second

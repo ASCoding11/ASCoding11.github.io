@@ -35,6 +35,8 @@ fire truck
 police station
 Creator
 --- 30
+Disney
+Lego Space
 
 [gem]
 Hero Factory
@@ -133,7 +135,7 @@ Lego Rock Raiders
 Lego Space Police
 Lego Galaxy Squad
 Galaxy Squad
-Lego Space
+Lego Space|space
 Lego Mars Mission
 Lego Alien Conquest
 Lego Monster Fighters
@@ -2036,3 +2038,4 @@ Lego pterodactyl
 Lego mammoth
 Lego sabertooth tiger
 Lego dodo
+Disney

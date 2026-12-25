@@ -49,3 +49,14 @@ Vasa Museum
 onze lieve vrouwekathedraal
 sint salvatorskathedraal
 museum of eroticism
+
+[add]
+Jorvik Viking Centre|Jorvik|Yorvik|Jorvik Centre
+Black Country Living Museum|Black Country Museum
+Fitzwilliam Museum|Fitzwilliam
+Pencil Museum|Derwent Pencil Museum
+Pompidou Center|Pompidou
+Victoria and Albert Museum|Victoria and Albert
+Titanic Belfast|Titanic Museum
+Ashmolean Museum|Ashmolean
+National Railway Museum|Railway Museum

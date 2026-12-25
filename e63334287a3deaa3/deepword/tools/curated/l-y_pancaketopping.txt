@@ -254,7 +254,7 @@ Peach butter
 Plum butter
 Cranberry butter
 Fruit butter
-Chocolate hazelnut spread
+Chocolate hazelnut spread|chocolate spread
 White chocolate spread
 Pistachio spread
 Caramel spread

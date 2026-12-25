@@ -33,3 +33,8 @@ Tugela
 Lualaba
 Olifants
 Kafue
+
+[add]
+Sanaga|Sanaga River
+Save River|Sabi
+Komoé River|Comoe

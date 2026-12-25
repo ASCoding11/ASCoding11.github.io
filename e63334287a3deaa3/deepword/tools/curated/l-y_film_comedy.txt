@@ -544,3 +544,6 @@ Scary Movie
 Kindergarten Cop
 Clerks
 Ted
+Carry On films|Carry On
+Kevin & Perry Go Large|Kevin and Perry
+Monty Python and the Holy Grail|Monty Python|Holy Grail

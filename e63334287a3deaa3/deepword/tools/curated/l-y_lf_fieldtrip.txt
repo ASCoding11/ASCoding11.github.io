@@ -35,6 +35,8 @@ New York City
 Police station
 Space center
 --- 30
+Tower of London
+Countryside
 
 [lure]
 Butterfly house
@@ -55,3 +57,21 @@ Caverns
 Newspaper office
 Symphony
 Recycling center
+
+[add]
+Stately home
+Nature reserve
+War museum
+Houses of Parliament
+Tower of London|the tower of london
+Buckingham Palace
+Sports centre|leisure centre
+Countryside
+Windsor Castle
+Stonehenge
+Railway museum
+Sea Life Centre|sea life
+Garden centre
+Beach|Seaside|the seaside
+Movie theater|Cinema
+Bowling alley|bowling

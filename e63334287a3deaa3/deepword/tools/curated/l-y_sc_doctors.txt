@@ -48,3 +48,24 @@ podalirius
 eric whitacre
 andrew wakefield
 saint valentine
+
+[add]
+Aneurin Bevan|Nye Bevan|Bevan
+Robert Winston|Lord Winston
+Ranj Singh|Dr Ranj|Doctor Ranj
+Chris van Tulleken|Dr Chris
+Xand van Tulleken|Dr Xand
+Michael Mosley
+Hilary Jones|Dr Hilary
+Amir Khan|Dr Amir Khan
+Alex George|Dr Alex George
+Patrick Steptoe
+James Young Simpson|James Simpson
+Sister Elizabeth Kenny|Sister Kenny
+Harold Gillies
+Archibald McIndoe
+Sarah Gilbert
+Chris Whitty
+Jonathan Van-Tam
+May Parsons
+James Barry|Dr James Barry

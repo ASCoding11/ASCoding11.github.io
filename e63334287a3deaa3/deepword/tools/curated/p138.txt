@@ -436,7 +436,7 @@ Fudge sauce
 Raspberry sauce
 Cherry sauce
 Creme anglaise
-Custard sauce
+Custard sauce|Custard
 Vanilla sauce
 Rum sauce
 Brandy butter

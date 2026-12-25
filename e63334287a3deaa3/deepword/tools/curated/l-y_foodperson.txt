@@ -165,7 +165,7 @@ Ben's Original|bens original
 Uncle Tobys
 Arnott's|arnotts
 Peach Melba toast
-Bloody Mary mix
+Bloody Mary mix|Bloody Mary
 Virgin Mary
 Roy Rogers
 Tom and Jerry
@@ -409,3 +409,4 @@ St. Dalfour|st dalfour
 Hartley's jam|hartleys
 Robertson's jam|robertsons
 Barbara's cereal|barbaras
+ploughman s|Ploughman's lunch|ploughmans lunch|ploughmans
