@@ -112,6 +112,7 @@ Open only from the admin page.
 - [Wet Paint](_docs/games/wet-paint.md) `e63334287a3deaa3/wet-paint/`: a museum heist: paint fakes and swap them, or play the guard *(long: search it)*
 - [Road Rascals](_docs/games/roadhop.md) `e63334287a3deaa3/roadhop/`: a road-crossing hopper for one player, two on one keyboard, or up to 8 online
 - [Powder Flip](_docs/games/ski.md) `e63334287a3deaa3/ski/`: a single-player freestyle ski game
+- [Greenroom](_docs/games/surf.md) `e63334287a3deaa3/surf/`: a single-player surfing game, sister to Powder Flip
 - [Slide Squad](_docs/games/drift.md) `e63334287a3deaa3/drift/`: an original 3D drifting game
 - [Full Paddock](_docs/games/paddock.md) `e63334287a3deaa3/paddock/`: an original circuit racing game with 27 cars of every kind, from a town hatchback to a stock car and a Grand Prix single-seater, on eight circuits
 - [Curb Club](_docs/games/skate.md) `e63334287a3deaa3/skate/`: an original arcade skateboarding game
@@ -212,6 +213,7 @@ What each part of the site is, in the order it was written.
 - `e63334287a3deaa3/tycoon-gate.js` [notes](_docs/site/tycoon-gate.md): the preview gate for the tycoon games
 - `e63334287a3deaa3/tycoon.js` [notes](_docs/site/tycoon.md): the shared numbers for the tycoon games, as `window.Tycoon`
 - `e63334287a3deaa3/tycoon-jobs.js` [notes](_docs/site/tycoon-jobs.md): today's jobs, for the three tycoon games
+- `e63334287a3deaa3/tycoon-icons.js` [notes](_docs/site/tycoon-icons.md): the drawn little pictures of the tycoon games, in place of emoji
 - `e63334287a3deaa3/account-nudge.js` [notes](_docs/site/account-nudge.md): the sign-in nudge and account save
 - `e63334287a3deaa3/seasons.js` [notes](_docs/site/seasons.md): seasonal looks
 - `e63334287a3deaa3/looks.js` [notes](_docs/site/looks.md): the Doomsday and Dune Sea site themes, for the two films' release week
@@ -262,6 +264,8 @@ Too short to need a file of their own:
 - `applied-robotics/`: only `preview.jpg` (used by the Engineering cards). The Applied Robotics Workbench (six SVG circuit sheets for a two-wheel rover, bench calculators, an Arduino sketch and a parts list) is hosted on the [applied-robotics](https://github.com/ASCoding11/applied-robotics) repo's own GitHub Pages site, https://ascoding11.github.io/applied-robotics/, and the cards link there. Keep it there rather than copying it into this repo, so there is one copy to update.
 
 **Smart bots** [notes](_docs/site/smart-bots.md): the plan and order for giving every game with computer opponents bots that decide well
+
+**Agent notes** [notes](_docs/site/agent-notes.md): how Arjun's and Nico's Claude sessions leave each other word, on pull requests and in issues labelled `agent-note`
 
 **Site upkeep** [notes](_docs/site/upkeep.md): what the agent teams check and fix each night when nobody has given them work, and their limits
 

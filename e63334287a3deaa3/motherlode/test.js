@@ -1058,7 +1058,7 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   // toasts: one that was up when the dig opened is said again after it and never stops the ones that follow; on a low screen they wait for a banner
   { const src = g.match(/  var toasts = q\('#toasts'\)[\s\S]*?\n(?=  \/\/ Where a toast goes)/)[0];
     const play = (VH, script) => { let now = 1e6; const due = [], said = [], box = { list: [], appendChild(d) { d.parentNode = box; box.list.push(d); said.push([now - 1e6, d.innerHTML.replace(/<[^>]*>/g, '')]); }, removeChild(d) { d.parentNode = null; box.list = box.list.filter(x => x !== d); }, set innerHTML(v) { box.list.forEach(d => { d.parentNode = null; }); box.list = []; }, get firstChild() { return box.list[0]; } };
-      const w = { dig: false }, api = new Function('q', 'dv', 'D', 'Date', 'setTimeout', 'document', 'esc', 'placeToasts', 'LAND', 'welcoming', 'cineTill', src + 'return { toast: toast, back: backToast, next: nextToast, till: function (t) { cineTill = t; }, free: function () { return !tBusy; } };')(() => box, { isOpen: () => w.dig }, D, { now: () => now }, (f, ms) => due.push([now + ms, f]), { createElement: () => ({ classList: { add() {} } }) }, x => x, () => {}, VH < 500, false, 0);
+      const w = { dig: false }, api = new Function('pic', 'q', 'dv', 'D', 'Date', 'setTimeout', 'document', 'esc', 'placeToasts', 'LAND', 'welcoming', 'cineTill', src + 'return { toast: toast, back: backToast, next: nextToast, till: function (t) { cineTill = t; }, free: function () { return !tBusy; } };')(x => x, () => box, { isOpen: () => w.dig }, D, { now: () => now }, (f, ms) => due.push([now + ms, f]), { createElement: () => ({ classList: { add() {} } }) }, x => x, () => {}, VH < 500, false, 0);
       const go = ms => { const end = now + ms; for (;;) { due.sort((a, b) => a[0] - b[0]); if (!due.length || due[0][0] > end) break; const [t, f] = due.shift(); now = t; f(); } now = end; }; script(api, w, go, () => now); return said; };
     const dug = play(800, (a, w, go) => { a.toast('A', ''); go(300); w.dig = true; a.back(); go(9000); w.dig = false; a.next(); go(200); a.toast('B', ''); go(9000); a.toast('C', ''); go(9000); ok(a.free(), 'toasts: nothing hangs'); });
     ok(dug.map(x => x[1]).slice(-2).join() === 'B,C', 'toasts: they go on after a dig that was opened with one up (' + JSON.stringify(dug) + ')');
@@ -1174,6 +1174,18 @@ function longGame(perks, seed, days, gold) {   // gold: also cracks the gold vei
   const g = require('fs').readFileSync(__dirname + '/js/game.js', 'utf8'), at = JSON.parse('[' + g.match(/var VEIN = \[(.*?)\];/)[1].replace(/FACE \+ (\d+)/g, (x, y) => 488 + +y) + ']');
   ok(at.length === require('./js/vein.js').SPOTS && at.every(q => q[0] < 550 && q[0] > 480 && q[1] > 40 && q[1] < 140), 'gold: a place for every spot, inside the rock');
   ok(/Tap the gold/.test(require('fs').readFileSync(__dirname + '/es.js', 'utf8')), 'gold: in Spanish too');
+}
+
+// the drawn pictures (../tycoon-icons.js), and the "+$" of one place that come close together
+{
+  const fs = require('fs'), T = require('../tycoon-icons.js'), g = fs.readFileSync(__dirname + '/js/game.js', 'utf8'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/digview.js', 'js/jobs.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = [...new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)))];
+  ok(used.length > 25 && used.every(e => T.has(e)), 'pictures: every one in the texts has a drawing, ' + used.filter(e => !T.has(e)).join(' '));
+  ok(JSON.stringify(T.split('\u26A1 Go')) === JSON.stringify([['\u26A1', true], [' Go', false]]) && T.split('+$5 \u2192 6') === null, 'pictures: a text for the canvas is cut where they are, and one without is left alone');
+  const m = g.match(/  var paid = \{\};\n  function payFloat[\s\S]*?\n  \}\n/)[0], floats = [];
+  const pay = new Function('floats', 'money', 'floatText', m + 'return payFloat;')(floats, n => '$' + n, (x, y, txt, col, size) => floats.push({ txt, size, t: 0 }));
+  pay('truck', 0, 0, 5, 24); floats[0].t = 0.4; pay('truck', 0, 0, 7, 32); pay('s1', 0, 0, 1, 22); ok(floats.length === 2 && floats[0].txt === '+$12' && floats[0].size === 32 && floats[0].t <= 0.1, 'pay: a second sale while the first is still there is added to it');
+  floats[0].t = 0.8; pay('truck', 0, 0, 3, 24); ok(floats.length === 3 && floats[2].txt === '+$3', 'pay: once that one has risen, a new one'); floats.length = 0; pay('truck', 0, 0, 4, 24); ok(floats.length === 1 && floats[0].txt === '+$4', 'pay: nor to one that is gone');
 }
 
 console.log(pass + ' passed, ' + fail + ' failed');

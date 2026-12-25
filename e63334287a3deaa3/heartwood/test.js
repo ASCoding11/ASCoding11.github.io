@@ -804,11 +804,31 @@ test('the later ladders: nursery, kiln and carving bench', () => {
   assert.ok(c.PAD.nursery.req.includes('hills') && c.PAD.kiln.req.includes('redwoods') && c.PAD.lodge.req.includes('star'));
 });
 
-test('the Great Lodge is drawn: every part of a floor adds something you can see, and past the last storey the rows turn gold', () => {
+// three.js and the camp's shapes, without a page
+function shapes() {
   const vm = require('vm'), fs = require('fs'), ctx2 = new Proxy({}, { get: (o, k) => k in o ? o[k] : () => ({ addColorStop() {}, data: [] }), set: (o, k, v) => (o[k] = v, true) });
   const w = vm.createContext({ console, document: { createElement: () => ({ getContext: () => ctx2, style: {} }), addEventListener() {} } }); w.window = w; w.self = w;
-  [__dirname + '/../../lib/three/r187/three.min.js'].concat(['data', 'craft', 'models', 'trees', 'folk', 'yard'].map(f => __dirname + '/js/' + f + '.js')).forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), w));
-  const look = n => { let v = 0, c = 0; w.HW.Models.lodge(6, 5, n).traverse(o => { if (!o.geometry) return; v += o.geometry.attributes.position.count; const q = o.geometry.attributes.color; if (q) for (let i = 0; i < q.array.length; i += 3) c += q.array[i] - q.array[i + 2]; }); return [v, c]; };
+  [__dirname + '/../../lib/three/r187/three.min.js'].concat(['data', 'craft', 'models', 'trees', 'folk', 'yard'].map(f => __dirname + '/js/' + f + '.js')).forEach(f => vm.runInContext(fs.readFileSync(f, 'utf8'), w)); return w;
+}
+test('people are drawn in one go each, share what they can, and every part of them still moves', () => {
+  const w = shapes(), M = w.HW.Models, T3 = w.THREE, seen = g => { const l = []; (function go(o) { if (!o.visible) return; if (o.isMesh) l.push(o); o.children.forEach(go); })(g); return l; };
+  const cust = (shirt, o) => Object.assign({ shirt, plaid: false, hatKind: 'none', noPack: true, axe: false, beard: '' }, o);
+  const looks = [{}, { apron: '#6b3e1f', hatKind: 'hard', axe: false }, { clip: true }, cust('#ff0000'), cust('#00ff00', { style: 1, bun: true }), { plaid: false, cape: '#d8322f', glow: '#5a3c00', hatKind: 'crown', badge: '#ffffff' }];
+  looks.forEach((l, i) => {
+    const g = M.person(l), m = seen(g), u = g.userData; assert.strictEqual(m.length, 1, 'look ' + i + ' takes ' + m.length); assert.strictEqual(m[0], u.whole);
+    const a = m[0].geometry.attributes, B = m[0].skeleton.bones; for (let j = 0; j < a.skinIndex.count; j++) assert.ok(a.skinIndex.getX(j) < B.length); [u.body, u.legL, u.legR, u.head, u.armL, u.armR].forEach(b => assert.ok(B.includes(b)));
+    // each part's corners go where the part goes: turn the head and only the head's corners move
+    const at = () => { g.updateMatrixWorld(true); m[0].skeleton.update(); const out = [], v = new T3.Vector3(); for (let j = 0; j < a.position.count; j += 7) { v.fromBufferAttribute(a.position, j).applyMatrix4(B[a.skinIndex.getX(j)].matrixWorld); out.push([a.skinIndex.getX(j), v.x, v.y, v.z]); } return out; };
+    const p0 = at(); u.head.rotation.y = 1; const p1 = at(), hd = B.indexOf(u.head); let moved = 0; p0.forEach((q, j) => { const d = Math.hypot(q[1] - p1[j][1], q[2] - p1[j][2], q[3] - p1[j][3]); if (q[0] === hd) moved += d > 1e-3; else assert.ok(d < 1e-6); }); assert.ok(moved > 20);
+    assert.ok(p0.every(q => q[2] > -0.1 && q[2] < 2.6 && Math.abs(q[1]) < 1.2 && Math.abs(q[3]) < 1.6), 'nothing left lying about');
+  });
+  const a = M.person(cust('#ff0000')), b = M.person(cust('#00ff00')); assert.strictEqual(a.userData.whole.geometry.attributes.position, b.userData.whole.geometry.attributes.position); assert.strictEqual(a.userData.whole.material, b.userData.whole.material);
+  assert.ok(a.userData.whole.geometry.attributes.color.array.some((x, i) => x !== b.userData.whole.geometry.attributes.color.array[i]), 'in their own colours');
+  const old = a.userData.whole.geometry; M.refold(a); assert.strictEqual(M.person(cust('#0000ff')).userData.whole.geometry, old, 'handed on to the next one');
+  const you = M.person({}, true), y = seen(you); assert.strictEqual(y.length, 2); assert.ok(y.includes(you.userData.blade), 'your axe head is a shape of its own, so it can turn to gold');
+});
+test('the Great Lodge is drawn: every part of a floor adds something you can see, and past the last storey the rows turn gold', () => {
+  const w = shapes(), look = n => { let v = 0, c = 0; w.HW.Models.lodge(6, 5, n).traverse(o => { if (!o.geometry) return; v += o.geometry.attributes.position.count; const q = o.geometry.attributes.color; if (q) for (let i = 0; i < q.array.length; i += 3) c += q.array[i] - q.array[i + 2]; }); return [v, c]; };
   for (let n = 1; n < 24; n++) assert.ok(look(n + 1)[0] > look(n)[0], 'part ' + (n + 1));
   for (let n = 24; n < 30; n++) assert.ok(look(n + 1)[1] !== look(n)[1] && look(n + 1)[0] === look(n)[0], 'gold ' + (n + 1));
 });
@@ -1571,6 +1591,14 @@ test('sideways means wider than high, and the notch, the banner and the lowest s
   assert.ok(/@media \(orientation:landscape\) and \(max-height:300px\)\{[\s\S]*?#wOk\{/.test(h), 'Collect is on the screen of the smallest iPhone sideways');
   assert.ok(/NOTCH = T\.notch\(\)/.test(g) && /half = cw \/ 2 - m - \(dx < 0 \? NOTCH\.l : NOTCH\.r\)/.test(g) && /x0 = 4 \+ NOTCH\.l/.test(g), 'edge arrows and bubbles keep clear of the notch');
   assert.ok(/pointer:coarse\)\{textarea[^}]*font-size:16px/.test(h), 'an iPhone does not zoom in on the save text');
+});
+
+test('every little picture in the texts and on the pads is one of the drawn set, and the drawings are sound', () => {
+  const fs = require('fs'), T = require('../tycoon-icons.js'), src = ['index.html', 'js/game.js', 'js/data.js', 'js/world.js', 'js/bank.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+  const used = new Set((src.match(/\p{Extended_Pictographic}/gu) || []).filter(e => !/[\u2190-\u21FF\u2714\u2716\u00A9\u00AE\u2122\u25B6]/.test(e)));
+  assert.ok(used.size > 35, used.size + ' found'); assert.deepStrictEqual([...used].filter(e => !T.has(e)), []);
+  T.names.forEach(e => { const s = T.svg(e); assert.ok(/^<svg /.test(s) && !/undefined|NaN/.test(s) && s === T.html(e), e); });
+  assert.ok(!T.html('👷 3 · 🖌️ ⭐').match(/[👷🖌⭐\uFE0F]/u)); assert.strictEqual(T.html('<b>No picture &amp; $5</b>'), '<b>No picture &amp; $5</b>');
 });
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

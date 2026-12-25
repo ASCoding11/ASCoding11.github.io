@@ -117,6 +117,37 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.24', title: 'Dark Splash: keep your eyes on the hall', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'With your back to a wall or a pillar you now see what\'s coming, not a close-up of your own swimmer.']},
+    {date: '2026-12-25', version: '2.230.23', title: 'Marketplace: see where your money is', kind: 'fix',
+     tags: ['Marketplace'], items: [
+      'A refund or a bank dispute now shows on the deal, for the buyer and the seller.',
+      'Report something you paid for and it goes straight to the site\'s owners.',
+      'Pressing Pay twice can\'t charge you twice.']},
+    {date: '2026-12-25', version: '2.230.22', title: 'Gridpop: see your rank right after a game', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The end card has a Leaderboard button, and on a computer there is a trophy in the top bar.',
+      'The Ranked switch is in the pause card, so nothing covers the key tips or your pieces, and the tips are bigger.']},
+    {date: '2026-12-25', version: '2.230.21', title: 'Hotspot: nothing covers your keys any more', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'The Leaderboard and Ranked buttons no longer sit on the letter keys, the guess box or the far-to-near colour key.',
+      'The Leaderboard is now the trophy at the top, and the Ranked switch is in Statistics.']},
+    {date: '2026-12-25', version: '2.230.20', title: 'Backrooms Escape: into the maze much faster', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'The menu opens in a few seconds on a slow phone, and its buttons work straight away.',
+      'Press Enter early and the run starts by itself as soon as your maze is ready, without the long freeze.',
+      'The entity and everything else move at the same speed on slow phones as on fast computers.',
+      'Pausing rests your phone instead of drawing the rooms behind the menu.']},
+    {date: '2026-12-25', version: '2.230.19', title: 'Melon Merge: your best score never goes down', kind: 'fix',
+     tags: ['Melon Merge'], items: [
+      'Press Start over in a great run and its score still counts as your best.',
+      'A lower score can no longer replace it.']},
+    {date: '2026-12-25', version: '2.230.18', title: 'Hype Cycle Exchange: play the Daily even when class games are down', kind: 'fix',
+     tags: ['Hype Cycle Exchange'], items: [
+      'The Daily Challenge now opens even when the class games can\'t be reached, such as on a school network that blocks them. Before, all you got was a message.',
+      'If the class games are slow to connect, the start screen shows after 3 seconds, so you can play the Daily while you wait.',
+      'Join and Host now say when they aren\'t connected yet, and a class game you were in still opens by itself once it can.']},
     {date: '2026-12-25', version: '2.230.17', title: 'Shell Crackers: faster on phones', kind: 'fix',
      tags: ['Phones'], items: [
       'The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.',

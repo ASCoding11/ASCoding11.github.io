@@ -31,6 +31,11 @@ export default {
   saves: ['hushpools:save'], saved: () => __hp.SAVE(),
 
   rules: {
+    'with a wall behind you, you see the hall and not your own back': async t => {
+      await begin(t); const near = () => t.eval(() => { const c = __hp.camera.position, b = __hp.G.body; return [Math.hypot(c.x - b.x, c.z - b.z) < 1, __hp.ME.g.visible]; }), R = await t.eval(() => { const R = __hp.W.rooms[0]; return [R.inX, R.z0]; });
+      t.same(await near(), [false, true], 'the camera close, and your swimmer drawn, at the start of a run'); await to(t, R[0], 0.65, R[1] + 0.3); await t.run(300); t.same(await near(), [true, false], 'the camera close, and your swimmer drawn, back against the wall');
+      await to(t, R[0], 0.65, R[1] + 3); await t.run(1500); t.same(await near(), [false, true], 'the camera close, and your swimmer drawn, away from the wall again');
+    },
     'on your own, the pause stops the clock': async t => {
       await begin(t); await t.eval(() => document.exitPointerLock()); await t.needs(() => __hp.G.panel === 'pause', 1000, 'no pause menu'); t.same(await t.text('#pauseSub'), 'The run is paused.', 'the words on the menu'); const a = await t.eval(() => __hp.S.t); await t.run(3000); const b = await t.eval(() => __hp.S.t); t.check(b - a < 0.2, `the clock of the run went from ${a.toFixed(1)} to ${b.toFixed(1)} s behind the pause menu`);
     },
@@ -66,6 +71,7 @@ export default {
     },
   },
   breaks: [
+    { name: 'your own body fills the screen at a wall', find: 'if (G.camIn && ME) ME.g.visible = false;', put: '', test: 'with a wall behind you, you see the hall and not your own back' },
     { name: 'the pause does not stop the run', find: 'if (!halted()) playFrame(dt);', put: 'playFrame(dt);', test: 'on your own, the pause stops the clock' },
     { name: 'any code opens the door', find: 'if (String(a.c) === W.code) {', put: 'if (true) {', test: 'the valves and the code open the way out, and an escape pays' },
     { name: 'the escape pays nothing', find: 'P.coins += roomCoins(S.df) + escapeCoins(S.df); P.st = 3;', put: 'P.st = 3;', test: 'the valves and the code open the way out, and an escape pays' },

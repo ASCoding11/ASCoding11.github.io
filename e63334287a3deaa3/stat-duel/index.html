@@ -61,7 +61,7 @@ const POOL=K.PL.filter(p=>Object.keys(STATS).some(s=>p[s]!=null));
 const has=(p,s)=>p[s]!=null;
 K.setup({slug:SLUG,name:'Stat Duel',kicker:'Higher or lower',distKeys:['0','1','2','3','4','5','6','7','8','9','10'],distLabel:'Correct calls',
   how:'<ul><li>Two players, one number. Does the <b>second</b> player have a <b>higher or lower</b> total than the first?</li><li>Numbers are men\'s senior <b>international caps</b>, <b>international goals</b>, or <b>Premier League goals</b>, and only finished totals: players who have retired from international football, or left the Premier League, so nothing changes from week to week.</li><li><b>Daily run:</b> the same '+RUN+' calls for everyone; one wrong call ends it. Get '+PASS+' or more to count as a win and keep your streak. A tie counts as right either way.</li><li><b>Unlimited:</b> keep going until you\'re wrong and chase your best streak.</li></ul>',
-  shareText:()=>shareText()});
+  shareText:()=>shareText(),newDay:()=>{if(mode==='daily')setMode('daily')}});
 // A run: start player, then each step picks a stat the current player has and a new player with a different value.
 function makeRun(rng,len){
   const used=new Set(),steps=[];let a=POOL[Math.floor(rng()*POOL.length)];used.add(a.id);
@@ -73,11 +73,11 @@ function makeRun(rng,len){
   }
   return steps;
 }
-let mode='daily',S=null,busy=false;
-const dayKeyS=()=>SLUG+':day:'+K.today();
+let mode='daily',S=null,busy=false,settle=null;   // settle: what the last call still has to do, while its answer is on the screen
+const dayKeyS=()=>SLUG+':day:'+K.day();
 function load(){
   busy=false;
-  if(mode==='daily'){const sv=K.store.get(dayKeyS(),null);S=sv&&sv.steps&&sv.steps.length===RUN?sv:{steps:makeRun(K.rng(K.hash('stat-duel:'+K.today())),RUN),at:0,res:[],done:false}}
+  if(mode==='daily'){K.openDay();const sv=K.store.get(dayKeyS(),null);S=sv&&sv.steps&&sv.steps.length===RUN?sv:{steps:makeRun(K.rng(K.hash('stat-duel:'+K.today())),RUN),at:0,res:[],done:false}}
   else S={steps:makeRun(Math.random,1),at:0,res:[],done:false,unl:true};
   render();
 }
@@ -106,13 +106,14 @@ function call(hl){
   const ok=b===a||(hl==='h'?b>a:b<a);
   S.res.push(ok);
   render(ok);
-  setTimeout(()=>{
-    busy=false;
+  const wait=setTimeout(()=>{settle();render()},ok?1000:1300);
+  settle=()=>{
+    clearTimeout(wait);settle=null;busy=false;
     if(!ok){S.done=true}
     else if(mode==='daily'){S.at++;if(S.at>=RUN){S.at=RUN-1;S.done=true}}
     else{const last=S.steps[S.at];S.steps.push(makeNext(last.b));S.at++}
-    save();if(S.done)end();render();
-  },ok?1000:1300);
+    save();if(S.done)end();
+  };
 }
 function makeNext(fromId){
   const a=K.PL[fromId],used=new Set(S.steps.slice(-30).map(x=>x.a)),ss=Object.keys(STATS).filter(s=>has(a,s)),s=ss[Math.floor(Math.random()*ss.length)];
@@ -137,7 +138,8 @@ function showResult(){
   if(mode==='daily'){$('shareB').onclick=()=>K.share(shareText(),$('shareMsg'));$('statsB').onclick=K.openStats;$('unlB').onclick=()=>setMode('unl')}
   else{$('nextB').onclick=load;$('dailyB').onclick=()=>setMode('daily')}
 }
-function setMode(m){mode=m;Array.prototype.forEach.call($('modes').children,b=>b.classList.toggle('on',b.getAttribute('data-m')===m));load();scrollTo(0,0)}
+function setMode(m){if(settle)settle();   // the call belongs to the run it was made in
+  mode=m;Array.prototype.forEach.call($('modes').children,b=>b.classList.toggle('on',b.getAttribute('data-m')===m));load();scrollTo(0,0)}
 $('modes').addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(b&&b.getAttribute('data-m')!==mode)setMode(b.getAttribute('data-m'))});
 load();
 if(navigator.webdriver)window.__game={POOL,STATS,makeRun,get S(){return S},call,setMode,load,shareText};
