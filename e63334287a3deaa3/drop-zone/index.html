@@ -5245,6 +5245,18 @@ function autoPickup(e,dt){
 function reachable(e){if(!e.alive||e.st!=='ground')return null;const c=nearestChest(e,2.8);if(c)return{c};const it=nearestItem(e,2.4);return it?{it}:null}
 
 /* ---------- combat ---------- */
+// Being hit shows (December 2026, drawing only): the chest is pushed the way the shot was going and comes back (FLINCH),
+// more for a harder hit, turning with the shoulder that was struck. A head shot throws it back further and straight; a shot
+// in the legs takes them from under it, so the chest tips the other way. u.hit is also what a knockout falls away from (fallPose).
+function hurtFx(e,from,amt,head,pt,w,by){
+  const u=e.model&&e.model.userData;if(!u||!e.alive||e.st==='bus')return;
+  if(teams&&by&&teamOf(by)!=null&&teamOf(by)===teamOf(e===player?myId():e.id))return;
+  let x=e.pos.x-from.x,z=e.pos.z-from.z;const l=Math.hypot(x,z);if(l<.05)return;x/=l;z/=l;
+  const cb=w==='cb',H=u.hit||(u.hit={sum:0,at:-9e9}),now=performance.now();
+  H.sum=now-H.at<250?H.sum+amt:amt;H.at=now;H.x=x;H.z=z;H.head=head;H.cb=cb;   // (a shotgun's or an SMG's hits close together count as one shove)
+  if(RM)return;
+  const sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),f=-x*sy-z*cy,s=x*cy-z*sy,low=!head&&pt.y-e.pos.y<.7,k=clamp(.3+H.sum/75,.35,1)*(head?1.35:1),o=head||low?0:clamp(((pt.x-e.pos.x)*cy-(pt.z-e.pos.z)*sy)*4,-1,1);
+  u.fv=u.fv||[0,0,0];u.fp=[-f*(low?-.17:.28)*k,-s*(low?-.12:.24)*k,o*f*.2*k];u.f0=u.fv.slice();u.ft=cb?-SWING_HIT/1000:0}
 // Each browser is the authority on its own health: the shooter reports hits, the victim checks they're possible and applies them.
 function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(!e.alive||e.st==='bus')return;
@@ -5252,6 +5264,7 @@ function damageEntity(e,amt,head,shooterId,pt,wkey){
   if(SQ&&shooterId&&teams){const v=e===player?myId():e.id;if(shooterId!==v&&teamOf(shooterId)!=null&&teamOf(shooterId)===teamOf(v))return}   // Duos and Trios: no friendly fire
   amt=Math.max(1,Math.round(amt));
   let sd=0;if(e.sh>0&&wkey!=='storm'){sd=Math.min(e.sh,amt);e.sh-=sd}
+  {const by=shooterId&&wkey!=='storm'?(shooterId===myId()?player:entById(shooterId)):null;if(by&&by!==e&&pt)hurtFx(e,by.pos,amt,head,pt,wkey,shooterId)}
   e.hp-=amt-sd;e.useT=0;e.lastBy=shooterId;e.hurtT=2;
   if(e===player){hurtA=Math.min(.8,hurtA+.16+amt/250);if(wkey!=='storm')sfxHurt()}
   if(e.ai&&shooterId){e.ai.threat=shooterId;e.ai.hurt=2.5}
@@ -5318,7 +5331,7 @@ function resolveShot(shooter,w,r,rays,color){
     const amt=Math.max(1,Math.round(a.d));
     if(shooter===player){dmgNumber(a.pt,amt,a.head,e.sh>=amt);hitmark(a.head);sfxHit(a.head);player.dmg+=amt}
     if(e.local&&mine)damageEntity(e,amt,a.head,shooter===player?myId():shooter.id,a.pt,w.id);   // you or a bot this browser runs
-    else hs.push([e.id,amt,a.head?1:0,r2(a.pt.x),r2(a.pt.y),r2(a.pt.z)]);
+    else{hurtFx(e,shooter.pos,amt,a.head,a.pt,w.id,shooter===player?myId():shooter.id);hs.push([e.id,amt,a.head?1:0,r2(a.pt.x),r2(a.pt.y),r2(a.pt.z)])}
   }
   return{ends,pd,md,hs,hit:anyHit};
 }
@@ -6040,6 +6053,7 @@ function handleEvent(from,e){
     if(Array.isArray(e.hs))for(const h of e.hs.slice(0,12)){
       if(!Array.isArray(h))continue;const vid=String(h[0]);
       const victim=vid===myId()?player:hostBot(vid);   // you, or (in a mode, on the host) a bot this browser runs
+      if(!victim&&actor&&o&&playing()){const v=entById(vid);if(v&&v.present&&[h[3],h[4],h[5]].every(n=>typeof n==='number'&&isFinite(n)))hurtFx(v,o,clamp(+h[1]||0,0,200),!!h[2],_ht.set(h[3],h[4],h[5]),String(e.w),actorId)}   // somebody else: only what is drawn
       if(!victim||!playing())continue;
       const d=+h[1]||0;if(!acceptHit(actor,victim,String(e.w),e.r|0,d,e.o))continue;
       const pt=[h[3],h[4],h[5]].every(n=>typeof n==='number'&&isFinite(n))?new V3(h[3],h[4],h[5]):victim.pos.clone().add(new V3(0,1.2,0));
@@ -7350,6 +7364,70 @@ function startPractice(){
 // picture. The held item goes along with the right hand meanwhile. Drawing only.
 const EASE_LEG=.13,EASE_ARM=.16,_zq=new THREE.Quaternion(),_zA=new THREE.Matrix4(),_zB=new THREE.Matrix4();
 function handAt(u,M){const b=u.bones;for(const i of [0,1,3,5])b[i].updateMatrix();return M.multiplyMatrices(b[0].matrix,b[1].matrix).multiply(b[3].matrix).multiply(b[5].matrix)}
+// How a leg goes round (December 2026). A walk, a jog and a sprint taken from motion capture (the site's MotionKit: `walk`,
+// `run`, `sprint`; whose they are is in ../motionkit/CREDITS.md), as the path of the foot seen from the hip, in lengths of the
+// leg: v the speed it was walked at (m/s), d the part of the cycle the foot is on the ground, a and b how far ahead it comes
+// down and how far behind it leaves (between them it goes back evenly, so it stays where it is on the ground), up how high
+// it is meanwhile (the heel coming off), x and y its way forward through the air, h how far the hips are below the standing
+// leg over one step; then over both steps, from the left foot coming down: cy and hy how far the chest and the hips are turned
+// to the left, cr the chest's roll, al and el how far forward the left arm swings and how bent its elbow is (am: al's middle). gaitMix picks the mix for a speed, gaitLeg says where a foot is, legTo bends a leg so that it gets there.
+const GAIT=[
+  {v:1.4,d:.52,a:.37,b:-.456,up:[.024,.004,.009,.008,.012,.036,.087],x:[-.456,-.452,-.404,-.35,-.28,-.197,-.097,.012,.126,.243,.338,.399,.415,.405,.37],y:[.087,.12,.145,.164,.163,.143,.119,.089,.051,.034,.038,.049,.046,.037,.024],h:[.064,.061,.052,.041,.025,.013,.02,.035,.049,.06],
+    cy:[.11,.09,.05,-.02,-.06,-.09,-.11,-.09,-.05,.02,.06,.09],hy:[-.11,-.07,-.02,.03,.08,.11,.11,.06,.02,-.03,-.08,-.1],cr:[-.02,0,0,0,.01,.02,.02,0,0,0,-.01,-.02],
+    al:[-.34,-.23,-.06,.09,.26,.35,.32,.22,.14,.01,-.21,-.38],el:[.24,.21,.23,.36,.52,.64,.65,.52,.31,.19,.2,.28],am:.01},
+  {v:3.1,d:.235,a:.279,b:-.301,up:[.008,0,0,.002,.019,.047,.078],x:[-.301,-.379,-.445,-.451,-.416,-.347,-.272,-.185,-.048,.12,.274,.375,.406,.368,.279],y:[.078,.134,.204,.258,.3,.322,.301,.244,.178,.13,.114,.102,.094,.057,.008],h:[.036,.047,.044,.032,.01,-.011,-.023,-.022,-.008,.014],
+    cy:[.09,-.02,-.13,-.22,-.25,-.2,-.09,.03,.13,.22,.25,.2],hy:[.04,.06,.05,.03,.01,-.01,-.04,-.06,-.05,-.03,-.01,.01],cr:[.03,.07,.09,.08,.07,.03,-.03,-.07,-.09,-.08,-.07,-.03],
+    al:[-.39,-.19,-.05,-.02,-.09,-.18,-.31,-.41,-.51,-.59,-.64,-.57],el:[1.61,1.66,1.75,1.87,1.89,1.81,1.65,1.54,1.53,1.55,1.57,1.59],am:-.33},
+  {v:5.9,d:.205,a:.243,b:-.409,up:[.004,.001,.001,.005,.012,.034,.058],x:[-.409,-.512,-.547,-.562,-.495,-.377,-.254,-.129,.012,.171,.327,.451,.448,.356,.243],y:[.058,.127,.223,.344,.411,.42,.39,.327,.262,.214,.181,.15,.104,.046,.004],h:[.058,.081,.089,.079,.062,.043,.029,.02,.023,.036],
+    cy:[.25,.11,-.05,-.17,-.26,-.29,-.25,-.11,.04,.17,.26,.29],hy:[.12,.21,.17,.08,0,-.07,-.16,-.2,-.15,-.07,.01,.05],cr:[.06,.14,.17,.15,.11,.04,-.05,-.15,-.17,-.15,-.11,-.03],
+    al:[-.37,.08,.38,.58,.19,-.24,-.61,-.99,-1.3,-1.46,-1.29,-.92],el:[1.54,1.67,1.86,1.98,1.84,1.39,.94,.92,1.05,1.18,1.31,1.45],am:-.5}];
+const LEG_U=.86,THIGH=.4215,SHIN=.4414,KNEE_0=.1625,THIGH_0=.0831,AX_X=new V3(1,0,0),_lq=new THREE.Quaternion(),_le=new THREE.Euler(),GX={g:GAIT[0],n:GAIT[0],k:0,d:.5,a:0,b:0},_ft=[0,0];
+function gaitMix(v){const i=v<GAIT[1].v?0:1,g=GAIT[i],n=GAIT[i+1],k=clamp((v-g.v)/(n.v-g.v),0,1);GX.g=g;GX.n=n;GX.k=k;GX.d=g.d+(n.d-g.d)*k;GX.a=g.a+(n.a-g.a)*k;GX.b=g.b+(n.b-g.b)*k;return GX}
+function tabCR(T,q,loop){const n=loop?T.length:T.length-1,f=q*n,i=Math.min(f|0,n-1);return loop?crom(T[(i+n-1)%n],T[i],T[(i+1)%n],T[(i+2)%n],f-i):crom(T[i?i-1:0],T[i],T[i+1],T[Math.min(i+2,n)],f-i)}
+function gaitTab(id,q,loop){const a=tabCR(GX.g[id],q,loop);return GX.k?a+(tabCR(GX.n[id],q,loop)-a)*GX.k:a}
+function gaitLeg(p){if(p<GX.d){const q=p/GX.d;_ft[0]=GX.a+(GX.b-GX.a)*q;_ft[1]=gaitTab('up',q)}else{const q=(p-GX.d)/(1-GX.d);_ft[0]=gaitTab('x',q);_ft[1]=gaitTab('y',q)}return _ft}
+// x to the right, f forward, h down from the hip (the figure's own units), in the leg's own frame, which is turned by `turn` (to the right) from the body's
+function legTo(L,x,f,h,pit,turn){
+  let D=Math.sqrt(x*x+f*f+h*h);if(D>LEG_U){const q=LEG_U/D;x*=q;f*=q;h*=q;D=LEG_U}
+  const K=Math.max(KNEE_0,Math.acos(clamp((D*D-THIGH*THIGH-SHIN*SHIN)/(2*THIGH*SHIN),-1,1))),r=THIGH+SHIN*Math.cos(K),c=Math.asin(clamp(x/r,-1,1));
+  L.quaternion.setFromEuler(_le.set(Math.atan2(f,h)+Math.atan2(SHIN*Math.sin(K),r*Math.cos(c))-THIGH_0,-turn,c,'YXZ')).premultiply(_lq.setFromAxisAngle(AX_X,-pit));L.k=K-KNEE_0}
+// Being hit and falling (MotionKit's `hitChest`, `knockback` and `ko`). FLINCH: how much of the push is left, every .047 s. A
+// fall is every dt seconds: p the body's pitch (forward positive), h the hips' height (1 standing, 0 on the ground), each leg's
+// foot from its hip (lf, rf forward, lh, rh down, in lengths of the leg), and each arm's swing forward, out to the side and bend.
+const FLINCH=[1,.93,.73,.5,.27,.13,.03,0];
+const FALLS={
+  back:{dt:.07,p:[.2,-.41,-.87,-1.5,-1.38,-1.26,-1.3,-1.42,-1.51,-1.54,-1.54],h:[.86,.97,.63,.18,.02,.02,.09,.06,.01,0,0],
+    lf:[.4,.75,.75,.36,.67,.84,.84,.84,.84,.88,.89],lh:[.8,-.12,-.5,-.6,-.18,-.07,-.28,-.21,.01,.03,.05],rf:[.32,.77,.95,.78,.92,.97,.84,.72,.8,.85,.81],rh:[.76,.46,-.1,-.44,-.22,.01,-.13,-.3,-.13,.04,.05],
+    al:[1.37,1.51,1.57,1.09,.19,.02,-.01,.12,.03,-.14,-.17],ol:[.55,.56,.55,.47,.28,.5,.52,.47,.45,.45,.46],el:[.64,.35,.51,.98,1.3,.51,.46,.48,.44,.4,.4],
+    ar:[.68,1.11,1.71,1.26,-.09,-.13,.23,.45,.34,.1,.01],or:[.39,.41,.4,.42,.38,.38,.38,.39,.44,.5,.52],er:[.85,.25,.44,1.04,1.41,.19,.26,.27,.21,.11,.04]},
+  limp:{dt:.075,p:[.1,.13,.18,.17,.09,-.06,-.31,-.76,-1.35,-1.59,-1.51,-1.46,-1.47],h:[.93,.85,.78,.76,.73,.66,.45,.04,.07,.07,.04,.04,.04],
+    lf:[.25,.24,.24,.24,.28,.4,.66,.92,.92,.88,.89,.93,.9],lh:[.91,.84,.77,.74,.73,.67,.47,.08,-.07,-.29,-.26,.05,.07],rf:[-.1,-.08,-.07,-.06,0,.12,.45,.69,.78,.67,.71,.85,.97],rh:[.91,.84,.77,.73,.68,.59,.35,-.12,-.57,-.66,-.62,-.35,.02],
+    al:[-.45,-.61,-.66,-.7,-.49,-.15,.14,-.11,-1.07,-1.7,-1.7,-1.58,-1.57],ol:[.31,.31,.37,.49,.63,.64,.36,.31,1.01,1.24,1.23,1.23,1.21],el:[1.09,1.61,1.83,1.72,1.4,1.17,1.22,1.66,1.99,1.52,1.6,1.62,1.62],
+    ar:[-.47,-.59,-.67,-.46,-.03,.28,.67,1.06,1.51,2.11,2.7,2.7,2.7],or:[.58,.76,.83,.82,.55,.23,.21,.03,.18,.66,.9,.88,.87],er:[1.38,1.48,1.53,1.49,1.33,1.02,.58,.31,.41,.3,.32,.31,.33]}};
+const _fv=new V3(),_fq=new THREE.Quaternion();
+// Knocked out: thrown over by a hard hit, or the knees give way (a light one, or the storm); away from where it came from, as
+// far as there is room, turning with it. Someone running goes on the way they were running for a step (and a light hit then drops
+// them that way, whichever side it came from); someone in the air comes down first. Starts from the pose they were last drawn
+// in. Down in Duos or Trios they lie still.
+function fallPose(e,u,t,sc){
+  const m=e.model;let F=u.fall;
+  if(!F||t<F.t){
+    const H=u.hit,on=H&&performance.now()-H.at<700,sy=Math.sin(e.yaw),cy=Math.cos(e.yaw),hard=on&&(H.sum>=40||H.head),vx=e.vel.x,vz=e.vel.z,v=Math.hypot(vx,vz),run=!hard&&v>2.5,x=run?vx/v:on?H.x:sy,z=run?vz/v:on?H.z:cy,f=-x*sy-z*cy,s=x*cy-z*sy;
+    F=u.fall={A:FALLS[hard?'back':'limp'],lie:u.lk===6,way:f>.3?-1:1,wait:on&&H.cb?SWING_HIT/1000:0,x:0,z:0,dy:0,vy:0,q:[0,1].map(i=>u.legs[i].quaternion.clone()),k:[u.legs[0].k,u.legs[1].k],a:[0,1,2,3,4,5].map(i=>u.bones[i].quaternion.clone()),pit:u.pit,y:m.position.y-e.pos.y};
+    F.turn=F.way>0?Math.atan2(-s,-f):Math.atan2(s,f);F.turn=clamp(F.turn,-1.2,1.2)*-1;   // (the front, or the back, toward where it came from)
+    const y=e.pos.y,c=(e.onGround?hard?.2:.13:.3)*Math.min(1,7/(v||1));let D=hard?.8:run?0:.2,X=x*D+vx*c,Z=z*D+vz*c;D=Math.hypot(X,Z);
+    if(D>.01){X/=D;Z/=D;const r=raycast([e.pos.x,y+.6,e.pos.z],[X,0,Z],D+.9,e,false),go=Math.min(D,Math.max(0,r.t-.9));F.x=X*go;F.z=Z*go}
+    F.dy=groundAt(e.pos.x+F.x,e.pos.z+F.z,y+.6)-y;if(!e.onGround){F.air=1;F.vy=Math.min(0,e.vel.y);if(F.dy>0)F.x=F.z=F.dy=0}else if(Math.abs(F.dy)>.35)F.x=F.z=F.dy=0;
+    u.hit=null;u.fp=null}
+  F.t=t;t-=F.wait;if(t<0)return;   // (a crowbar's blow lands a moment after the press)
+  u.gun.visible=false;if(F.lie){m.scale.setScalar(BS*sc);return}
+  const A=F.A,q=Math.min(t/A.dt,A.p.length-1-1e-6)/(A.p.length-1),at=T=>tabCR(T,q),w=1-clamp(t/.12,0,1),b=w*w*(3-2*w),go=1-(1-clamp(t/.5,0,1))**2,L=BS*LEG_U,dy=F.air?Math.max(F.dy,F.vy*t-G*t*t/2):F.dy*go;
+  const pit=-(at(A.p)*F.way)*(1-b)+F.pit*b,yaw=e.yaw+F.turn*go,h0=at(A.h),lie=(F.way>0?.36:.2)*Math.sin(pit)**2,hh=(h0+lie*clamp(1-h0,0,1))*(1-b)+(1+F.y/L)*b;
+  m.rotation.set(pit,yaw,u.roll*b,'YXZ');m.scale.setScalar(BS*sc);
+  _fv.set(0,.86*BS*sc,0).applyQuaternion(_fq.setFromEuler(m.rotation));m.position.set(e.pos.x+F.x*go-_fv.x,e.pos.y+dy+hh*L-_fv.y,e.pos.z+F.z*go-_fv.z);
+  for(let i=0;i<2;i++){const l=u.legs[i],f=at(i?A.rf:A.lf)*F.way,h=hh-Math.max(0,h0-at(i?A.rh:A.lh));legTo(l,0,f*LEG_U,h*LEG_U,pit,0);if(b>0){l.quaternion.slerp(F.q[i],b);l.k+=(F.k[i]-l.k)*b}}
+  const pf=u.pf;pf.fill(0);pf[2]=at(A.al)-1.57;pf[4]=-at(A.ol);pf[12]=at(A.el);pf[5]=at(A.ar)-1.57;pf[7]=at(A.or);pf[13]=at(A.er);u.hipT=0;
+  posePut(u,pf);if(b>0)for(let i=0;i<6;i++)u.bones[i].quaternion.slerp(F.a[i],b)}
 function animModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'||!e.alive){u.z=null;poseModel(e,dt);return}
@@ -7371,13 +7449,14 @@ function animModel(e,dt){
 function poseModel(e,dt){
   const m=e.model,u=m.userData;
   if(!e.present||e.st==='bus'||e.st==='out'){m.visible=false;u.lst=e.st;return}
-  // knocked out: a little hop as they topple over (overshooting a touch and settling), then after a second they shrink
-  // away into a puff (reduced motion: they just topple and stay until they go, as before)
-  if(!e.alive){e.dieT+=dt;const t=e.dieT,k=Math.min(1,t/.38),bk=1+2.2*(k-1)**3+1.2*(k-1)**2,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
-    m.rotation.set(0,e.yaw,RM?Math.min(1.5,t*5):1.5*bk);m.position.set(e.pos.x,e.pos.y+(RM?Math.min(.25,t):.25*Math.min(1,t*4)+.3*Math.sin(Math.PI*Math.min(1,t/.38))),e.pos.z);
-    m.scale.setScalar(BS*Math.max(.001,sc));if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
+  // knocked out: they fall (fallPose), then after a second they shrink away into a puff (reduced motion: they just topple and
+  // stay until they go)
+  if(!e.alive){e.dieT+=dt;const t=e.dieT,sc=RM||t<1.15?1:Math.max(0,1-(t-1.15)/.2);
+    if(RM){m.rotation.set(0,e.yaw,Math.min(1.5,t*5));m.position.set(e.pos.x,e.pos.y+Math.min(.25,t),e.pos.z)}else fallPose(e,u,t,Math.max(.001,sc));
+    if(sc<.4&&!u.poof){u.poof=1;if(m.visible&&e.pos.distanceToSquared(camera.position)<1600)for(let i=0;i<9;i++)bit(_p.set(e.pos.x,e.pos.y+.5,e.pos.z).add(rv(.7)),rv(1.4,1.5),i%3?0xf2f2ee:e.hex||0xffffff,.14+Math.random()*.08,.6,-1.2)}
     u.glider.visible=false;m.visible=e.dieT<2.2&&sc>0;return}
   if(u.poof||m.scale.x!==BS){u.poof=0;m.scale.setScalar(BS)}
+  u.fall=null;
   if(e!==player)m.visible=true;
   if(e.sy)e.sy=Math.abs(e.sy)<.003?0:e.sy*Math.exp(-dt*13);
   m.position.copy(e.pos);m.position.y+=e.sy||0;
@@ -7393,8 +7472,8 @@ function poseModel(e,dt){
   // on foot: off the ground (a jump or a drop) and back down: the knees take it, more the harder the landing (u.vyA, the
   // fastest fall since leaving the ground)
   // (others' height is smoothed, so for them only a real jump counts)
-  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){const x=j=>{const p=((e.walk/(2*Math.PI)+j*.5)%1+1)%1;return p<.5?1-4*p:-Math.cos(2*Math.PI*(p-.5))};u.hj=x(1)>x(0)?1:0}u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
-  else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.05-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
+  const hop=e.st==='ground'&&!e.onGround&&(e.local||u.hopT>0||e.vel.y>1.5);if(hop){if(!(u.hopT>0)){gaitMix(Math.hypot(e.vel.x,e.vel.z));const x=j=>gaitLeg(((e.walk/(2*Math.PI)+j*.5)%1+1)%1)[0];u.hj=x(1)>x(0)?1:0}u.hopT=(u.hopT||0)+dt;u.vyA=Math.min(u.vyA||0,e.vel.y)}
+  else{if(u.hopT>.12&&e.onGround&&e.st==='ground'){u.landA=clamp(-(u.vyA||0)/10,.3,1);u.landT=u.landD=.18+.1*u.landA;if(Math.hypot(e.vel.x,e.vel.z)>1)e.walk=2*Math.PI*(1.01-(u.hj|0)*.5)}u.hopT=0;u.vyA=0}
   if(e.glide&&u.lst==='fall'&&!u.gO)gliderOut(e);                                                        // the glider snaps open with a whoosh
   u.lst=e.st;u.fT=(u.fT||0)+dt;
   const jk=air?clamp(u.fT/.55,0,1):1,jumpK=1-jk*jk*(3-2*jk);
@@ -7424,25 +7503,33 @@ function poseModel(e,dt){
     const gb=u.gb,fold=(1-ge)*1.35,fx=fl*(.035*Math.sin(now*.012+e.yaw)+.02*Math.sin(now*.029)),ld=u.roll*.38;
     if(gb){gb[1].rotation.z=fold-.06-fx+ld;gb[2].rotation.z=-fold+.06+fx+ld;gb[0].rotation.x=fl*.03*Math.sin(now*.007)}}
   u.legs[0].visible=u.legs[1].visible=!far;u.gun.visible=!far&&!air&&!e.glide&&u.glk<.35;   // (not while the glider is opening or open; it comes back as the glider folds away)
-  // ---- legs. On the ground each stride is as long as the ground it covers, so a planted foot doesn't slide (A: how far a
-  // leg swings, at most 0.74 rad; LEG_L: hip to sole in metres). The legs swing the way the body is moving (forward,
-  // backward or sideways), the knee of the leg moving with the body bends to lift its foot, and the body drops by as much
-  // as the straight standing leg would otherwise lift it, so both feet stay on the ground. Falling: legs out and bent at
-  // the knee, fluttering; gliding: trailing behind, bent a little.
+  // ---- legs. On the ground the feet go round as real ones do (GAIT), and each stride is as long as the ground it covers, so
+  // a planted foot doesn't slide (LEG_U: hip to sole, in the body's units). The legs turn toward the way the body is moving, as far as
+  // hips do (u.lt_), and step sideways or backward for the rest of it. Down in Duos or Trios they crawl: A is how far a leg
+  // swings, at most 0.74 rad. Falling: legs out and bent at the knee, fluttering; gliding: trailing behind, bent a little.
   // (the stride's length and direction follow the speed over a twentieth of a second: a bot that starts at once, or a change
   // of direction, doesn't throw the legs across in one picture)
   const At=.74*Math.min(1,Math.sqrt(sp/6)),kA=u.lk===1?1-Math.exp(-dt*22):1;u.sA=(u.sA||0)+(At-(u.sA||0))*kA;
   if(sp>.05){u.cf=u.cf==null?fwd/sp:u.cf+(fwd/sp-u.cf)*kA;u.cl=(u.cl||0)+(lat/sp-(u.cl||0))*kA}
   let A=u.sA,cf=u.cf==null?1:u.cf,cl=u.cl||0;
-  if(e.onGround&&sp>.05)e.walk+=dt*sp*Math.PI/(2*LEG_L*Math.sin(Math.max(A,.4*At,.02)))*(dn?2.5:1);
+  // (gv: the speed the legs have got to; am: how long the steps are, shorter below a walk, backward and sideways)
+  u.gv=(u.gv||0)+(sp-(u.gv||0))*kA;const bk=u.bk_=cf<(u.bk_?-.1:-.3)?1:0,gn=Math.hypot(cf,cl)||1;
+  {const th=bk?Math.atan2(-cl,-cf):Math.atan2(cl,cf);u.lt_=(u.lt_||0)+((RM||sp<.05?(u.lt_||0)*(sp<.05?0:1):clamp(th,-.8,.8))*(1-(u.tip_||0))-(u.lt_||0))*(1-Math.exp(-dt*11));u.bw=(u.bw||0)+(bk-(u.bw||0))*k8}
+  const lc=Math.cos(u.lt_),ls=Math.sin(u.lt_),gF=(cf*lc+cl*ls)/gn,gX=(cl*lc-cf*ls)/gn,gs=gaitMix(Math.max(u.gv,.4*sp)),short=(1-.2*u.bw)*(1-.4*Math.abs(gX));let am=Math.min(1,Math.sqrt(Math.max(u.gv,.4*sp)/1.4))*short;
+  if(e.onGround&&sp>.05)e.walk+=dn?dt*sp*Math.PI/(2*LEG_L*Math.sin(Math.max(A,.4*At,.02)))*2.5:dt*sp*2*Math.PI*gs.d/((gs.a-gs.b)*LEG_U*BS*Math.max(am,.15));
+  am=Math.min(1,Math.sqrt(u.gv/1.4))*short;
   // turning on the spot: small sideways steps, as many as the turn needs, instead of the feet sliding round
   u.tip_=(u.tip_||0)+((e.onGround&&sp<.6&&Math.abs(yr)>.5&&!RM?1:0)-(u.tip_||0))*k8;
-  if(u.tip_>.05){e.walk+=dt*Math.min(Math.abs(yr),6)*1.5;A=Math.max(A,.17*u.tip_*Math.min(1,Math.abs(yr)/2));cf=sp>.05?cf*(1-u.tip_):0;cl=sp>.05?cl:Math.sign(yr)*-1}
+  if(u.tip_>.05){e.walk+=dt*Math.min(Math.abs(yr),6)*1.5;A=Math.max(A,.17*u.tip_*Math.min(1,Math.abs(yr)/2));am=Math.max(am,.4*u.tip_*Math.min(1,Math.abs(yr)/2));cf=sp>.05?cf*(1-u.tip_):0;cl=sp>.05?cl:Math.sign(yr)*-1}
   const ph=e.walk,L0=u.legs[0],L1=u.legs[1];
   const lt=u.landT>0?(u.landT-=dt,Math.sin(Math.PI*clamp(u.landT/(u.landD||.32),0,1))*(u.landA||1)):0;
   u.lk=dn?6:e.onGround?1:air?2:hop?3:GS&&u.glk>.01?4:5;   // (which kind of legs: animModel eases from one to the next)
-  if(e.onGround){
-    // each leg's half-cycle on the ground moves its foot back under the hip at a steady pace (the angle whose sine runs
+  if(e.onGround&&!dn){
+    const p0=((ph/(2*Math.PI))%1+1)%1,tp=u.tip_>.05&&sp<.6,fF=tp?0:gF,fX=tp?cl:gX,dr=(am>.01?gaitTab('h',p0*2%1,1)*am*LEG_U:0)+lt*.13;
+    for(let j=0;j<2;j++){const f=gaitLeg((p0+j*.5)%1),x=f[0]*am*LEG_U;legTo(j?L1:L0,x*fX,x*fF,LEG_U-dr-f[1]*am*(1-.45*u.bw)*LEG_U,u.pit,u.lt_)}
+    m.position.y-=dr*BS}
+  else if(e.onGround){
+    // (crawling) each leg's half-cycle on the ground moves its foot back under the hip at a steady pace (the angle whose sine runs
     // evenly from sin A to -sin A, measured from straight down rather than from the leaning body), so the planted foot stays
     // put; the other half swings it forward again with the knee bent
     const on=A>.05?1:0,kb=(.15+.95*rk)*on,st=(.03+.07*rk)*on,sA=Math.sin(A);let drop=0;
@@ -7481,11 +7568,18 @@ function poseModel(e,dt){
   u.fa=(u.fa||0)+((RM?0:air?.75+.5*u.dv:e.glide?.4*ge:0)-(u.fa||0))*k8;u.bones[6].position.x=u.fa<.01?0:u.fa;
   if(air&&fl){const t=now*.001;pf[2]+=Math.sin(t*19)*.05;pf[5]+=Math.sin(t*17+2)*.05;pf[12]+=Math.sin(t*23+1)*.08;pf[13]+=Math.sin(t*21)*.08;pf[14]+=Math.sin(t*13)*.03}   // the air shaking the arms
   u.hipT=0;
-  if(e.onGround&&sp>.05){const c=Math.sin(ph),s=Math.cos(ph)*Math.min(1,A/.5);
-    // running: the chest turns against the hips, leans in more the faster, and bobs; with the crowbar out (both arms free
-    // of a weapon) the arms swing from the shoulders against the legs, elbows bent, the bar arm less
-    u.hipT=s*.14*cf;pf[1]-=s*(.22*u.cbw+.12*(1-u.cbw))*cf;pf[0]-=(.05+.09*u.cbw)*rk*cf;pf[14]+=c*.03*rk;
-    if(u.cbw>.01){const a=u.cbw;pf[2]-=s*.95*a*cf;pf[12]+=(.55+.75*rk+.35*s*cf)*a;pf[4]-=.08*a;pf[5]+=s*.18*a;pf[13]+=s*.12*a}}
+  if(e.onGround&&!dn&&sp>.05){
+    // running (GAIT): the chest turns against the hips, a rifle's less than a free one, and leans in more the faster; with the
+    // crowbar or a pistol out the left arm swings against the left leg with its elbow bent (backward, everything the other way)
+    const p=((ph/(2*Math.PI))%1+1)%1,v=Math.min(1,am/.8),f=v*cf,a=u.cbw*v,mid=GX.g.am+(GX.n.am-GX.g.am)*GX.k,hy=gaitTab('hy',p,1);
+    u.hipT=hy*f;pf[1]+=(gaitTab('cy',p,1)*(.35+.45*u.cbw)-hy)*f;pf[14]+=gaitTab('cr',p,1)*(.3+.4*u.cbw)*f;pf[0]-=(.05+.13*u.cbw)*rk*cf;
+    if(a>.01){pf[2]+=(mid+(gaitTab('al',p,1)-mid)*cf-1.57-pf[2])*a;pf[12]+=(gaitTab('el',p,1)-pf[12])*a;pf[4]-=.14*rk*a}}
+  else if(e.onGround&&sp>.05){const c=Math.sin(ph),s=Math.cos(ph)*Math.min(1,A/.5);   // (crawling)
+    u.hipT=s*.14*cf;pf[1]-=s*(.22*u.cbw+.12*(1-u.cbw))*cf;pf[0]-=(.05+.09*u.cbw)*rk*cf;pf[14]+=c*.03*rk}
+  if(u.fp){   // just been hit (hurtFx)
+    u.ft+=dt;const t=u.ft,q=t<.04?0:(t-.04)/.047,k=t<0?0:t<.04?t/.04:q<7?FLINCH[q|0]+(FLINCH[(q|0)+1]-FLINCH[q|0])*(q%1):0;
+    for(let i=0;i<3;i++)u.fv[i]=t<.04?u.f0[i]+(u.fp[i]-u.f0[i])*k:u.fp[i]*k;
+    if(t>=.04&&q>=7)u.fp=null;else{pf[0]+=u.fv[0];pf[14]+=u.fv[1];pf[1]+=u.fv[2]}}
   if(lt){pf[0]-=lt*.25;if(u.cbw>.01){pf[2]+=lt*.4*u.cbw;pf[12]+=lt*.5*u.cbw}}
   // the swing: from whatever was showing when it started (u.sf), through the keys on a smooth curve, held at contact for
   // HIT_STOP on a hit (e.swHit), and after it ends (or is cut short) blended back over SWING_REL from where it stopped (u.sr)
@@ -8258,7 +8352,7 @@ if(navigator.webdriver)window.__dz={get state(){return state},get online(){retur
   Locker,get LOCKER_ON(){return lockerOn()},lockerSync,get LX(){return LX},lxLoad,lxOf,lxSync,get myLx(){return myLx},syncLimbs,newEnt,OUTFITS,bodyGeo,LEG_GEO,legIM,fitLegIM,fitLegGeo,makeModel,setModelColor,legSpec,STD_LEGS,fitOf,hitboxes,POSES,SWING,posePut,heldFollow,GLIDER_GEO,bodyRig,ARM_H,ARM_E,ARM_P,armIK,GHOLD,GH_POLE,ARM_K,VIEWM,get windN(){return windIM.count},TKON,PCOLS,SKINS,get mySkin(){return mySkin},Plane,get droneV(){return droneV},
   get GM(){return GM},get arenaOn(){return arenaOn},get teams(){return teams},get modePref(){return modePref},set modePref(v){modePref=v},get toolsOpen(){return toolsOpen},get SER(){return SER},get mapView(){return mapView},
   MODES,ARENA,ARC,ISL,setArena,arenaH,modeStart,modeRoster,modeDuties,botNet,syncBots,takeBots,teamOf,bfScore,zwScore,zwZoneArr,zwZones,giveLoadout,toggleFly,crToSpawn,crCmd,addDummy,openTools,closeTools,renderMenuMode,setRoomMode,crLoad,stormAt,roundOutcome,modeTick,modeHud,arenaClamp,arenaBuildOk,hostBot,lobbyHumansGM,freshLobby,get crBackAt(){return crBackAt},
-  get SQ(){return SQ},entById,fwdOf,sqTeamsAlive,sqDownMate,mateUp,sqRoster,goDown,sqUp};
+  get SQ(){return SQ},entById,fwdOf,hurtFx,damageEntity,sqTeamsAlive,sqDownMate,mateUp,sqRoster,goDown,sqUp};
 
 // The language switched (../lang.js; the menus follow by themselves): everything this page wrote itself is written again.
 document.addEventListener('backroom:lang',()=>{
