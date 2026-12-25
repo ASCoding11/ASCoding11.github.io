@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.90', title: 'Battle Royale: online bots find the stairs too', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Bots in online Duos and Trios now use stairs, doors and balconies, the way practice bots already do.',
+      'Your bot team-mate no longer gets stuck upstairs, and rival bots turn up better armed.']},
     {date: '2026-12-25', version: '2.233.89', title: 'Daedalus: whiteboard lists are readable in Light mode', kind: 'fix',
      items: [
       'The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.']},

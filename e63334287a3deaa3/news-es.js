@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Battle Royale: online bots find the stairs too": "Battle Royale: los bots en línea también encuentran las escaleras",
+    "Battle Royale": "Battle Royale",
+    "Bots in online Duos and Trios now use stairs, doors and balconies, the way practice bots already do.": "Los bots de Dúos y Tríos en línea ahora usan escaleras, puertas y balcones, como ya hacían los bots de práctica.",
+    "Your bot team-mate no longer gets stuck upstairs, and rival bots turn up better armed.": "Tu compañero bot ya no se queda atascado arriba, y los bots rivales llegan mejor armados.",
     "Daedalus: whiteboard lists are readable in Light mode": "Daedalus: las listas de la pizarra se leen bien en modo claro",
     "The bullet points on the dark whiteboard were dark text on a dark board. They are light now, like the rest of the writing on it.": "Los puntos de la pizarra oscura eran texto oscuro sobre fondo oscuro. Ahora son claros, como el resto de lo escrito en ella.",
     "Daily puzzles: midnight no longer takes your puzzle": "Puzles diarios: la medianoche ya no te quita el puzle",
