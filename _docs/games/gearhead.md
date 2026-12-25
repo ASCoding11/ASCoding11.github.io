@@ -61,9 +61,8 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
       phone, coffee, lean), props and canvas labels. `M.animatePerson` walks them with an eased stride, a bob, a
       lean into the step, a shoulder twist, idle breathing and looking around, and a two-handed work pose.
       `M.bake(root)` merges a model's plain toon parts into one vertex-coloured mesh (other materials merge per
-      material; parts that do and don't receive shadows stay apart), which is what keeps a busy lot near 1,800 draw
-      calls instead of 3,500: a person is about 16 meshes (limbs stay separate so they can swing), a car about 14,
-      and the town's static scenery is baked once. Mark a mesh `userData.keep` to leave it out.
+      material; parts that do and don't receive shadows stay apart), which is what keeps a busy lot near 450 draw
+      calls: a person is one mesh (see Look), a car up close about 14, and the town's static scenery is baked once. Mark a mesh `userData.keep` to leave it out.
     - `world.js`: the town. It has the lot, roads, the garage rebuilt at each stage, a building per pad with its
       colliders, the Ridge Circuit oval, sea, houses (gable roofs) and trees, and Motor Valley, a second district
       south-west of the main road (x < -110, z > 84) with its arch, toll road and six big buildings. The garage lot
@@ -135,6 +134,11 @@ and the game sets `MK.linear = false` because it writes its colours straight to 
     (`nearer`); without that it is hidden and cars float. `M.skirt` is the same shade along the foot of walls, one mesh
     per building and one for all the houses. `M.bake(root, true)` (buildings and scenery) uses `footShade`, which
     darkens walls towards the ground in the shader. Your shadow stays on the ground when you jump.
+  - A person is one draw (`whole` in `models.js`). The torso, head and limbs in `userData.parts` are posed as ever, but they are
+    bones: the shapes under them are folded into one skinned mesh at the end of `M.person`, with each part's colour and glow
+    painted on its points, so everything a person wears must be added before that. Anything added later (cup, phone) hangs from a
+    limb's `children[0]`. People who look alike share the shape. Take one away with `M.drop`, never just `remove`, or its shape
+    and bones stay on the graphics card. In the late game this took the busiest view from about 1,000 draw calls to 450.
   - Houses (`house()` in `world.js`) get their depth from parts that stand out from the wall or sit in it: stone foot, corner
     boards, eaves, gable boards, framed windows with sills and shutters, a door with a step and a small roof. Mark parts too
     small to need a shadow of their own `userData.fine`; `M.bake` keeps them in one mesh that throws none, so all the houses
