@@ -490,6 +490,7 @@
       if (stand) { /* stays where he is */ }
       else if (this.path && this.pi < this.path.length) { const w = this.path[this.pi]; tx = w.x; tz = w.z; const wd = Math.hypot(tx - this.x, tz - this.z); if (wd < 0.45) { this.pi++; } else { sp = (run ? (this.kind === 's' ? 4.3 : 3.7) : 1.35) * (this.quick || 1) * (1 - (1 - T.limp.speed) * this.limp); if (!wantAim) face = Math.atan2(tx - this.x, tz - this.z); else sp *= 0.75; } }
       else if (this.path) this.path = null;
+      if (MO.flank && !this.climb) { const g = MO.flank.steer(this, dt, sp, tx, tz, this.path, this.pi, wantAim); if (g) { tx = g.x; tz = g.z; if (sp > 0 && !wantAim) face = g.h; sp = g.sp; } }      // (flank.js: how he takes a corner, sets off and stops)
       this.speed = MO.damp(this.speed, sp, 8, dt);
       if (this.speed > 0.05) { const wd = Math.hypot(tx - this.x, tz - this.z) || 1; let nx = this.x + (tx - this.x) / wd * this.speed * dt, nz = this.z + (tz - this.z) / wd * this.speed * dt;
         /* the others: kept 0.7 m apart, and one in his way he goes round, on the side he is already nearer to (else to his right: two who
