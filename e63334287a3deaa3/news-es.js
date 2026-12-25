@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "The Docket spots mixed-up times": "El Docket detecta horas mezcladas",
+    "Docket": "Docket",
+    "Mix up the start and end of an activity and the Docket tells you it runs into the next day, instead of quietly blocking your whole evening.": "Si cambias de lugar el inicio y el final de una actividad, el Docket te avisa que sigue hasta el día siguiente, en vez de bloquear toda tu tarde sin decir nada.",
+    "Study hours that go past midnight say “the next day” right under the end time.": "Las horas de estudio que pasan de la medianoche dicen “the next day” justo debajo de la hora final.",
+    "Add homework with a due date that has gone by and it says so.": "Si agregas una tarea con una fecha que ya pasó, te lo dice.",
     "Spire: calmer with reduced motion": "Spire: más calma con movimiento reducido",
     "If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.": "Si tu dispositivo está configurado para reducir el movimiento, ya no hay líneas de velocidad y la vista no se estira cuando vas rápido.",
     "Spire": "Spire",

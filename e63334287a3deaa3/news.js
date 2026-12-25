@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.27', title: 'The Docket spots mixed-up times', kind: 'fix',
+     tags: ['Docket'], items: [
+      'Mix up the start and end of an activity and the Docket tells you it runs into the next day, instead of quietly blocking your whole evening.',
+      'Study hours that go past midnight say “the next day” right under the end time.',
+      'Add homework with a due date that has gone by and it says so.']},
     {date: '2026-12-25', version: '2.233.26', title: 'Spire: calmer with reduced motion', kind: 'fix',
      tags: ['Spire'], items: [
       'If your device is set to reduce motion, the speed lines are gone and the view no longer stretches when you move fast.']},
