@@ -54,7 +54,8 @@ money.
   adverts on a wall (`seat()` in `js/trackside.js`) read the wall's own pieces from `w.railAt`, so they always lie flat on it.
 - **Banks under the road.** The drawn land is pushed below any lower road near by, so where the lap climbs past itself the
   edge of the verge used to hang in the air with sky under it (up to 15 m at Passo Corvo). `banks()` in `js/world.js`
-  closes every gap over 1.5 m with a slope of grass, or rock on the mountain, and keeps it off other roads.
+  closes every gap over 1.5 m with a slope of grass, or rock on the mountain, and keeps it off other roads. It skips
+  points to save drawing, but stops at each one where the edge of the verge jumps, or a slit shows between the two.
 - **Feeling of speed.** The lens opens from 4 m/s while the camera moves in, and wind and tyre roar grow from low speed,
   so the slowest car feels quick too. With reduced motion the lens stays still and nothing shakes or sways.
 - **Driving help.** Steering, braking, anti-lock, traction, stability, gears and racing line are all on at the start
@@ -89,9 +90,10 @@ money.
   with more than 12 hard hits; the most is now 6.
 - **A parked car in the way** (`around` in `Driver`). A rival under 6 m/s with a car within 16 m that has stood still for
   a second picks one side of it and keeps it, turns its nose out and crawls round, and backs up first when it is too
-  close to turn and has 5.6 m free behind it. It aims at the car that is standing still, never at the next one in the
+  close to turn and has 5.6 m free behind it. It backs until it has room, not for a set time (uphill, a set time gains
+  about a metre), and stops if another car is close behind. It aims at the car that is standing still, never at the next one in the
   queue: aiming at each other is what used to jam the small cars there for good. `race-check.js` parks a car on every
-  circuit and fails if seven rivals aren't all past it in 60 s; the slowest is now 50. It changes nothing in a race where
+  circuit and fails if seven rivals aren't all past it in 60 s; the slowest is now 52. It changes nothing in a race where
   nobody stops.
 - **Far rivals** (over 42 m from the camera) have simple wheels in one piece at Low and Medium (`plain` in `js/view.js`),
   and at Medium only the player's wheels throw a shadow.
