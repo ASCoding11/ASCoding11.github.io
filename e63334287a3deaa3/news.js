@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.49', title: 'Chromaflage: quicker to open, lighter to run', kind: 'fix',
+     tags: ['Chromaflage'], items: [
+      'The menu is up right away while the first house is built behind it.',
+      'Less work for your computer every picture, with the rooms and paint looking the same.',
+      'On slow computers the game now keeps its proper speed, and a paused practice game rests.']},
     {date: '2026-12-25', version: '2.230.48', title: 'Leaf Sweep: the blower clears the leaves at your feet', kind: 'fix',
      tags: ['Leaf Sweep'], items: [
       'Look down and blow, and the leaves right in front of you move. A new blower left them lying there.']},

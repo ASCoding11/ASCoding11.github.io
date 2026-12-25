@@ -25,7 +25,7 @@ export const GAMES = {
   'asteroid-run': { play: ['#contBtn'], pause: '#tP', restart: ['#restartBtn'], wide: true },
   'rollaway': { play: ['#howGo', '#runBtn'], pause: '#tP', restart: ['#restartBtn'], again: ['#again'] },
   'escapade': { play: ['#playBtn'], pause: '#tPause', restart: ['#restartBtn'], again: ['#resAgain'], wide: true },
-  'chromaflage': { play: ['#pracHide'], pause: '#tMenu', restart: ['#leave', '#pracHide'], again: ['#again'], wide: true },
+  'chromaflage': { play: ['#pracHide'], pause: '#tMenu', restart: ['#leave', '#pracHide'], again: ['#again'], wide: true, clock: '__cf.clock' },
   'odd-one-out': { play: ['#pracHunt'], pause: '#tMenu', restart: ['#leave', '#pracHunt'], again: ['#again'], wide: true, clock: '__ph.clock' },
   'showdown': { play: ['#practice'], pause: null, restart: ['#bLeave', '#leaveYes', '#practice'], thumbs: one },
   'puffer-party': { play: ['#solo'], pause: null, restart: ['#quit', '#solo'], thumbs: keys },
