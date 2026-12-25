@@ -691,8 +691,9 @@ const CUT = { school: { brick: flat(2, 32, -1) }, bay: { corr: flat(2, 26, -1) }
 
 // ---------- a level ----------
 CG.level = function (S, B) {
+  S.B = B; // the skaters fall against the real level
   if (S.world) { S.scene.remove(S.world); S.world.traverse((o) => { if (o.geometry && !o.geometry.keep) o.geometry.dispose(); }); }
-  const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}, A = new Pile(S, B.w.lim), fs = fences(B), cut = CUT[B.id] || {}; S.K = K; S.B = B; S.scene.add(G); S.light(B.id, B); paneN = 1;
+  const K = INKS[B.id], G = S.world = new T.Group(), tint = TINT[B.id] || {}, A = new Pile(S, B.w.lim), fs = fences(B), cut = CUT[B.id] || {}; S.K = K; S.scene.add(G); S.light(B.id, B); paneN = 1;
   for (const name in B.mesh) {
     if (name === 'mesh' || (SWAP[B.id] || []).includes(name)) continue; let d = B.mesh[name]; if (name === 'rail' && fs.length) d = trim(d, (q) => fs.some((f) => q.every((p) => onFence(f, p)))); if (cut[name]) d = trim(d, cut[name]);
     if (name !== 'edge') { A.level(name, d); continue; }
