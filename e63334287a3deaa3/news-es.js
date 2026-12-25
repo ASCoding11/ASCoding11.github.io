@@ -7,6 +7,12 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Props vs Hunters: a much faster start": "Props vs Hunters: empieza mucho antes",
+    "Props vs Hunters": "Props vs Hunters",
+    "The menu is up in about a second on a computer, instead of three, and the map is built behind it while you choose.": "El menú aparece en más o menos un segundo en el ordenador, en vez de tres, y el mapa se construye detrás mientras eliges.",
+    "The long freeze while the game loads is gone, and online the next round's map is built while you look at the results.": "Se acabó el largo parón al cargar el juego y, en línea, el mapa de la siguiente ronda se construye mientras miras los resultados.",
+    "Matches take less work to draw, so they run smoother on slower computers.": "Dibujar las partidas cuesta menos trabajo, así que van más fluidas en ordenadores lentos.",
+    "On a slow computer the game now keeps its normal speed instead of going into slow motion, and a paused practice game rests.": "En un ordenador lento el juego mantiene ahora su velocidad normal en vez de ir a cámara lenta, y una partida de práctica en pausa descansa.",
     "Blockstorm: a much faster start on phones": "Blockstorm: empieza mucho antes en el móvil",
     "Blockstorm": "Blockstorm",
     "On a phone the menu is up in a few seconds, and the city is built behind it while you choose.": "En el móvil, el menú aparece en unos segundos y la ciudad se construye detrás mientras eliges.",

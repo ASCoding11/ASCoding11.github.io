@@ -117,6 +117,12 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.41', title: 'Props vs Hunters: a much faster start', kind: 'fix',
+     tags: ['Props vs Hunters'], items: [
+      'The menu is up in about a second on a computer, instead of three, and the map is built behind it while you choose.',
+      'The long freeze while the game loads is gone, and online the next round\'s map is built while you look at the results.',
+      'Matches take less work to draw, so they run smoother on slower computers.',
+      'On a slow computer the game now keeps its normal speed instead of going into slow motion, and a paused practice game rests.']},
     {date: '2026-12-25', version: '2.230.40', title: 'Blockstorm: a much faster start on phones', kind: 'fix',
      tags: ['Blockstorm'], items: [
       'On a phone the menu is up in a few seconds, and the city is built behind it while you choose.',
