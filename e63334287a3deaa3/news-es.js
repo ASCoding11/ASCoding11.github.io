@@ -7,6 +7,14 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Shell Crackers: faster on phones": "Shell Crackers: más rápido en el móvil",
+    "Phones": "Móviles",
+    "The menu opens sooner, and Practice starts on the map you see behind it instead of loading another one.": "El menú se abre antes y Práctica empieza en el mapa que ves detrás, en vez de cargar otro.",
+    "The map is set out bit by bit, so the menu keeps answering while it loads.": "El mapa se prepara poco a poco, así que el menú sigue respondiendo mientras carga.",
+    "Less work for your phone in every picture, and none at all while practice is paused.": "Tu móvil trabaja menos en cada imagen, y nada mientras la práctica está en pausa.",
+    "Switching between Pretty and Fast no longer stops the match while the map changes.": "Cambiar entre Lindo y Rápido ya no detiene la partida mientras cambia el mapa.",
+    "Games tell you when your browser can't save": "Los juegos te avisan cuando tu navegador no puede guardar",
+    "If your browser's storage is full or blocked, a short note at the top of the game says your progress isn't being saved, so you find out right away.": "Si el almacenamiento de tu navegador está lleno o bloqueado, un aviso corto en la parte de arriba del juego dice que tu progreso no se está guardando, para que lo sepas al momento.",
     "Battle Royale: the scrap count is clear in small windows": "Battle Royale: la cuenta de chatarra se lee bien en ventanas pequeñas",
     "Battle Royale": "Battle Royale",
     "Three-digit scrap no longer covers its picture when the game's window is small on a computer.": "Una cuenta de chatarra de tres cifras ya no tapa su dibujo cuando la ventana del juego es pequeña en la computadora.",

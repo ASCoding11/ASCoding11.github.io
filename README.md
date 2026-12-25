@@ -235,7 +235,7 @@ What each part of the site is, in the order it was written.
 - `canvas-wrapped/` [notes](_docs/site/canvas-wrapped.md): Canvas Wrapped, a year in review for Canvas students
 - `firsthand/` [notes](_docs/site/firsthand.md): two college applications, explained (preview, admin page only)
 - `e63334287a3deaa3/m/` [notes](_docs/site/phone-page.md): the phone version of the Back Room
-- `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one
+- `e63334287a3deaa3/keepsave.js` [notes](_docs/site/keepsave.md): a game left open in an old tab never saves over a newer one, and a game says so when it can't save
 - `e63334287a3deaa3/stats.js` [notes](_docs/site/stats.md): play time and personal bests for the Leaderboards
 - `e63334287a3deaa3/leaderboard.js` [notes](_docs/site/leaderboard.md): the Leaderboards
 - `e63334287a3deaa3/gamechat.js` [notes](_docs/site/gamechat.md): in-game party chat
@@ -263,6 +263,8 @@ Too short to need a file of their own:
 - `applied-robotics/`: only `preview.jpg` (used by the Engineering cards). The Applied Robotics Workbench (six SVG circuit sheets for a two-wheel rover, bench calculators, an Arduino sketch and a parts list) is hosted on the [applied-robotics](https://github.com/ASCoding11/applied-robotics) repo's own GitHub Pages site, https://ascoding11.github.io/applied-robotics/, and the cards link there. Keep it there rather than copying it into this repo, so there is one copy to update.
 
 **Smart bots** [notes](_docs/site/smart-bots.md): the plan and order for giving every game with computer opponents bots that decide well
+
+**Agent notes** [notes](_docs/site/agent-notes.md): how Arjun's and Nico's Claude sessions leave each other word, on pull requests and in issues labelled `agent-note`
 
 **Site upkeep** [notes](_docs/site/upkeep.md): what the agent teams check and fix each night when nobody has given them work, and their limits
 
