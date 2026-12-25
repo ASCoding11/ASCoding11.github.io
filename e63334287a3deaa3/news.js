@@ -117,6 +117,11 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.44', title: 'Golf Tour: your phone now talks you through the swing', kind: 'fix',
+     tags: ['Golf Tour'], items: [
+      'Every swing and putt tells you when to tap: start, power at the gold mark, strike on the white line',
+      'Hold your phone upright and the ball stands clear above the caddie\'s advice',
+      'Tee off and Play this again stay in sight, and the title fits a sideways phone']},
     {date: '2026-12-24', version: '2.188.43', title: 'The games page uses less data on phones', kind: 'fix',
      items: [
       'Opening it now loads less than half as much in pictures. The rest load as you get near the games, so switching tabs is still instant.']},

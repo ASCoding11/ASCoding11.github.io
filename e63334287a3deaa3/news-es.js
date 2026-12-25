@@ -7,6 +7,11 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Golf Tour: your phone now talks you through the swing": "Golf Tour: tu teléfono ahora te guía en cada golpe",
+    "Golf Tour": "Golf Tour",
+    "Every swing and putt tells you when to tap: start, power at the gold mark, strike on the white line": "En cada golpe y cada putt te dice cuándo tocar: empezar, potencia en la marca dorada, golpear en la línea blanca",
+    "Hold your phone upright and the ball stands clear above the caddie's advice": "Con el teléfono vertical, la bola se ve completa encima del consejo del caddie",
+    "Tee off and Play this again stay in sight, and the title fits a sideways phone": "Tee off y Play this again siempre quedan a la vista, y la portada cabe con el teléfono de lado",
     "The games page uses less data on phones": "La página de juegos gasta menos datos en el móvil",
     "Opening it now loads less than half as much in pictures. The rest load as you get near the games, so switching tabs is still instant.": "Al abrirla ahora se carga menos de la mitad en imágenes. El resto carga cuando te acercas a los juegos, así que cambiar de pestaña sigue siendo inmediato.",
     "Flood Crew is clearer on phones": "Flood Crew se entiende mejor en móviles",
