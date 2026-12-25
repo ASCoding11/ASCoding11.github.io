@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Bed Battles now speaks Spanish": "Bed Battles ya habla español",
+    "Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.": "Elige Español y cambia todo el juego: menú, cómo jugar, el puesto, consejos, mensajes de derribo y resultados.",
+    "Switch language in the middle of a match and nothing is lost.": "Cambia de idioma en plena partida sin perder nada.",
     "Scribble Live now speaks Spanish": "Scribble Live ya habla español",
     "Menus, the lobby, topics, hints and results are all in Spanish when you pick Español. The words you draw and guess stay in English, so friends in both languages can share a room.": "Los menús, la sala de espera, los temas, las pistas y los resultados están en español cuando eliges Español. Las palabras que dibujas y adivinas siguen en inglés, para que amigos de los dos idiomas compartan sala.",
     "Putt Putt in Spanish": "Putt Putt en español",
