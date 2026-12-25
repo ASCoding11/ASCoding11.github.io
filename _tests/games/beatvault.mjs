@@ -73,11 +73,11 @@ export default {
       await nearEnd(t, 1.5); await results(t); const s = await save(t); t.same([s.a, s.b, s.c, s.k, s.t, s.pb], [0, 0, 0, 0, 0, 100], 'attempts, best, clears, discs, best time and practice best after finishing in practice'); await t.press('#resMenu'); t.check(!/Cleared/.test(await t.text('.lv .pc')), 'the menu calls the level cleared: ' + await t.text('.lv .pc'));
     },
     [LAST]: async t => {
-      await play(t); await nearEnd(t, 1.5); await t.needs(() => __bv.GAME.won, 4000, 'the end of the level is not the end'); await t.run(200); await t.key('Escape'); await t.run(1200); await t.press('#resume'); await t.needs(() => !document.querySelector('#results').hidden, 6000, 'no results after going on from a pause at the end');
+      await play(t); await nearEnd(t, 1.5); await t.needs(() => __bv.GAME.won, 4000, 'the end of the level is not the end'); await t.run(200); await t.key('Escape'); await t.run(1200); if (await t.eval(() => !document.querySelector('#pause').hidden)) await t.press('#resume'); await t.needs(() => !document.querySelector('#results').hidden, 6000, 'no results after going on from a pause at the end');
     },
   },
-  known: [{ test: LAST, has: 'no results after going on from a pause at the end', bug: 'pause in the second between the end of a level and its results, and the level stands still for good after Resume (the clear is saved)' }],
   breaks: [
+    { name: 'a pause between the end and the results', find: "if (GAME.state !== 'play' || GAME.won) return;   //", put: "if (GAME.state !== 'play') return;   //", test: LAST },
     { name: 'sparks do nothing', find: "s.r * 0.78)) { die(S, 'burr'); return; } }", put: 's.r * 0.78)) { } }', test: 'a spark ends the attempt, a jump carries you over it' },
     { name: 'jumps are too low', find: 'S.vy = gs * k.v0; S.grounded = false; S.coy = 0; S.pressUsed = true; S.jumps++; }\n      S.vy -= gs * k.g * DT;\n    } else if (f === \'spring\')', put: 'S.vy = gs * k.v0 * 0.4; S.grounded = false; S.coy = 0; S.pressUsed = true; S.jumps++; }\n      S.vy -= gs * k.g * DT;\n    } else if (f === \'spring\')', test: 'a spark ends the attempt, a jump carries you over it' },
     { name: 'clears are not counted', find: 'r.c = (r.c || 0) + 1;', put: '', test: 'the end of a level clears it, with its disc, for good' },

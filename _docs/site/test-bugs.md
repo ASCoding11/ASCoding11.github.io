@@ -13,7 +13,6 @@ Worst first. A fault is fixed only when no open pull request covers that game; u
 | The eight football puzzles | The same puzzle open in a second tab after midnight ends the streak, though yesterday's is then won in the first tab. | `normaliseDaily` and `finish` in `football-data/kit.js` |
 | Abyssal (secret) | A daily dive finished after midnight counts for the new day, and the streak shows 0 until today's dive is done. | `endDive` and `streakOf` in `abyssal/index.html` |
 | Groundbreaker, Threeline | Leave in the middle of a chapter, come back with Continue and finish it: the end page and the best time count only the part since you came back, and that false best time stays. | `N.time` in `js/menu.js` of both is kept in the page, never in the save (`N.checkpoint`, `N.play`) |
-| Geometry Run | Pause in the second between the end of a level and its results, and after Resume the level stands still for good (the clear itself is saved). | `pauseGame` in `beatvault/index.html` |
 | Puffer Party | Alone against bots, the fuse burns on while How to play is open, and there is no other pause. | `openHelp` in `puffer-party/index.html` (#1343 is open for this game) |
 | Deepword | Practice can't be paused on a phone, so the air runs out while you are away from the game. | the Escape key in `deepword/index.html` (#1157 and #1343 are open for this game) |
 | Kartwheel (archived) | On a phone every race begins with a stall: the gas is always on with touch, also in the countdown, where the game punishes it. | `humanInput` in `kartwheel/index.html` |
