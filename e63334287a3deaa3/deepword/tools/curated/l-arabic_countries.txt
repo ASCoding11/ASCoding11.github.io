@@ -30,10 +30,6 @@ bahrain
 sudan
 djibouti
 
-[lure]
-# None. Djibouti is the usual show-off pick for any country question, so it is on the said list above and not a
-# deep find.
-
 [gem]
 # The three hardly anyone thinks of: an island country off East Africa, a landlocked country in the middle of
 # Africa where Arabic shares the job with French, and the desert country on Africa's Atlantic coast.
@@ -72,8 +68,6 @@ tunisia|tunisie
 libya|libia
 yemen|republic of yemen
 qatar|state of qatar
-
-[drop]
-# Nothing here came from data.
-
-[show]
+Eritrea|eritria|eretrea|erytrea|state of eritrea
+iraq|irac
+kuwait|kuwate|quwait

@@ -61,12 +61,10 @@ the marvels
 captain america brave new world
 ant-man and the wasp quantumania
 
-[deep]
-
 [add]
 Avengers: Secret Wars|avengers secret wars|secret wars|avengers 6
 Werewolf by Night|werewolf by night special
-The Guardians of the Galaxy Holiday Special|guardians of the galaxy holiday special|holiday special
+The Guardians of the Galaxy Holiday Special|guardians of the galaxy holiday special|holiday special|guardians holiday special|guardians christmas special|guardians of the galaxy christmas special
 # ---- the newest film
 Avengers: Doomsday|avengers doomsday|doomsday|avengers 5|the avengers doomsday
 # ---- Marvel One-Shots (short films)
@@ -112,7 +110,16 @@ shang-chi|shang chi|shang chi and the legend of the 10 rings|shang chi legend of
 deadpool and wolverine|deadpool 3|deadpool wolverine|deadpool vs wolverine
 thunderbolts|thunderbolts*|the new avengers|new avengers|thunderbolts the new avengers
 the fantastic four first steps|fantastic four first steps|first steps|fantastic 4|fantastic 4 first steps|the fantastic 4 first steps
-
-[drop]
-
-[show]
+The Punisher: One Last Kill|punisher one last kill|one last kill
+iron man|iron man one|ironman movie
+spider-man homecoming|spider man|spider man 1|spiderman movie
+spider-man far from home|spider man 2|spiderman far away from home|far away from home
+spider-man no way home|spider man 3
+spider-man brand new day|spider man 5
+deadpool and wolverine|wolverine and deadpool
+black panther wakanda forever|wakanda
+shang-chi|shang chi and the ten rings|ten rings|the ten rings
+ant-man and the wasp quantumania|quantamania|ant man quantum mania|quantum mania|quantom mania
+the avengers|the avengers 2012|avengers one
+captain america brave new world|new world order|captain america new world order
+the fantastic four first steps|fantastic 4 first step

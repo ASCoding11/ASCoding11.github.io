@@ -45,3 +45,8 @@ add a word, put it in `_explicit.js` and add 1 to `RULES`, so everything already
 words, so an explicit photo under a clean title still needs a report or an owner to remove it. There is no email or
 push notice: people see new offers on the page (it refreshes every 20 s, and "My deals" shows a count). Refunds and
 disputes are done by hand in Stripe and don't change a deal's status here. Counted in analytics as `marketplace`.
+
+**Text people type** (December 2026): titles, places, offer notes, names and contact details all wrap, even with no
+spaces in them (`overflow-wrap:anywhere`), because one long unbroken offer note made the whole page wider than the
+screen, on computers too. A title gets two lines on a card in Browse and all of its lines in My deals. A new spot that
+shows something a person typed needs the same.

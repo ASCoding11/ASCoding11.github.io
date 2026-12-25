@@ -88,8 +88,6 @@ blarney castle
 atomium
 platform 9 3/4
 
-[deep]
-
 [gem]
 # Monasteries on rock pillars in Greece, Croatia's stepped turquoise lakes, the monks' island off Kerry, the chapel
 # decorated with bones, Norway's Pulpit Rock, the salt mine with a cathedral carved in it, Reykjavik's rocket-like
@@ -834,6 +832,38 @@ Cape St Vincent
 Madeira Cabo Girao
 Pico do Arieiro
 Sete Cidades
+la tour eiffel
+bigben
+roman colosseum
+pisa tower
+buck house
+his majestys royal palace and fortress
+londoneye
+arc de triomphe de letoile
+louvre museum
+notredame
+basilica and expiatory church of the holy family
+acropolis of athens
+pathenonas
+moscow kremlin
+brandenburger tor
+neuschwanstein castle
+hagiasophia
+bluemosque
+st peters basilica
+fontana di trevi
+mont st michel
+palace of versailles
+moulinrouge
+gyants cawsway
+collegiate church of st peter at westminster
+mont cervin
+alhambra fortress
+solomon r guggenheim museum
+little mermaid statue
+mannekenpis
+karluv most
+bluelagoon
 
 [drop]
 # Nothing can be dropped here yet. The data feed for this prompt lets in five answers that are not in Europe: the

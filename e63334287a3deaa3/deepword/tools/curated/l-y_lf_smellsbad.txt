@@ -35,6 +35,67 @@ Pig
 Dumpster
 Milk
 --- 30
+Dead body
+Butt
+Underwear
+Garbage truck
+Cigarettes
+Dead animal
+Farm
+Zoo
+Cow
+Gym
+Barn
+Sewage
+Boiled eggs
+Tuna
+Rotten meat
+Rotten fish
+Garbage can
+Urine
+Teenage boys
+Brothers
+Mildew
+Fridge
+Gasoline
+Dirty dishes
+Brussels sprouts
+Broccoli
+Cabbage
+Seafood
+Baby
+Wet towel
+Horse poop
+Cat
+Roadkill
+Dog breath
+Compost
+Gym bag
+Unwashed person
+Stinky cheese
+Paint
+Bleach
+Moldy food
+Subway
+Burnt food
+Cat pee
+Hospital
+Exhaust
+Lunch box
+Basement
+School
+Alcohol
+Too much perfume
+Goat
+Horses
+Leftovers
+Rotten fruit
+Stinky person
+Pond
+Snot
+Nail polish
+Chicken coop
+Car
 
 [lure]
 Blue cheese
@@ -132,19 +193,19 @@ Spoiled chicken|raw chicken gone bad
 Bad meat
 Microwaved fish
 Old coffee|burnt coffee
-Stale beer
+Stale beer|beer|old beer
 Corked wine
 Halitosis|bad breath
 Sweaty feet
 Athletes foot|athlete's foot
 Gangrene
-Infected wound
+Infected wound|infection|pus|infections
 Tonsil stones
 Beer breath
 Smokers breath|smoker's breath
 Tuna breath
-Unbrushed teeth
-Oily scalp
+Unbrushed teeth|teeth|dirty teeth|yellow teeth|not brushing your teeth
+Oily scalp|scalp
 Laundry hamper|hamper
 Washing machine mildew|front loader smell
 Sour laundry
@@ -168,7 +229,7 @@ Rotten potatoes|rotten potato
 Rotten onions
 Rotten cabbage
 Rotting pumpkin
-Rotten tomatoes
+Rotten tomatoes|rotten tomato
 Rotten shrimp
 Spoiled fish
 Oil refinery|refinery
@@ -204,7 +265,7 @@ Mud pots
 Rotorua
 Storm drain
 Bus station
-Reptile tank
+Reptile tank|turtle tank|lizard tank
 Hydrogen sulfide
 Sulfur dioxide
 Mercaptan|methanethiol
@@ -234,7 +295,7 @@ Stale cigarette smoke
 Fish emulsion|fish fertilizer
 Blood meal
 Bone meal
-Chicken manure
+Chicken manure|chicken poop
 Pig manure|hog manure
 Silage
 Rotting hay|wet hay
@@ -307,7 +368,7 @@ Smelly hair
 Unwashed hair
 Wet hair towel
 Dirty dishwater|dishwater
-Dish towel
+Dish towel|dishcloth
 Kitchen trash
 Bathroom trash
 Recycling bin
@@ -324,3 +385,146 @@ Sardine can
 Canned cat food
 Wet dog food
 Bully sticks
+Dead body|corpse|dead bodies|rotting corpse|dead person|dead people|death|rotting body
+Monkeys|monkey
+Volcano|volcanoes
+Lake|lakes|lake water
+Worms|worm
+Marmite
+Vegemite
+Wet clothes|damp clothes|wet laundry
+Dirty dishes|dishes|dirty dish|unwashed dishes
+Pollution|smog|air pollution
+Methane
+Old books|old book
+Alcohol|liquor|vodka
+Bar|pub|bars
+Brewery
+Blood
+Hot dog water|hot dogs
+Tripe
+Bologna|baloney|spam
+Ham
+Football players|athletes|wrestlers|football player|football team
+School|classroom|middle school
+Snake|snakes|reptiles
+Butt|bum|butts|bottom|bums
+Gym teacher
+Wet socks
+Rotten vegetables|rotting vegetables|old vegetables|bad vegetables
+Tuna sandwich|tuna sandwiches
+Sweaty hair
+Doritos|cheetos
+Toilet water
+Underwear|dirty underwear|old underwear|used underwear
+Dad|my dad|dads
+Snot|boogers|mucus
+Salami
+Dumpster juice
+Bacon grease|grease|old grease|grease trap
+Rotten pumpkin
+Wet hair
+Rat poop|mouse droppings|mouse poop
+Urine|dog urine
+Fast food|fast food bag
+Burning trash|burning garbage|trash fire
+Hot car
+Hockey players|hockey player
+Black licorice
+Doctor's office
+Stinky person|smelly person|smelly people|stinky people|someone who hasn't showered
+Yeast
+Tooth decay|rotten teeth|rotten tooth|cavities
+Prison
+Drain cleaner
+Pesticide
+Oil|motor oil
+Skunk|skunk smell|skunk spray smell
+Trash|rubbish|hot garbage|hot trash|smelly trash|stinky garbage
+Feet|smelly feet|sweaty foot|dirty feet|foot|dads feet|stinky foot|dad's feet
+Poop|dung|faeces|feces|stool|number 2|excrement|poo|doo doo|human poop|turd|turds|caca
+Fart|farting|passing gas|gas from a person|toots
+Rotten eggs|bad eggs|egg farts
+Socks|old socks|smelly socks|stinky socks|worn socks|used socks
+Diaper|nappies|dirty nappy|nappy|poopy diaper|poopy diapers|dirty diapers|used diaper|baby diaper
+Shoes|sweaty shoes|smelly shoes|stinky shoes
+Sweat|sweaty people|sweaty person|sweating
+Armpits|sweaty armpits|smelly armpits|underarms|arm pits
+Body odor|body odour|b o
+Vomit|puke|sick|barf|throwup|throwing up|vomit bag
+Bathroom|mens room|bathrooms|boys bathroom|mens bathroom|restroom|smelly bathroom
+Locker room|gym locker|boys locker room|locker rooms|changing room|locker
+Dirty clothes|laundry|clothes|smelly clothes|old clothes|stinky clothes
+Breath|mouth|smelly breath|stinky breath|unclean mouth
+Smoke|smoking|fire smoke
+Gym socks|sweaty gym socks|sweaty socks
+Milk|rotten milk|bad milk|expired milk|soured milk|gone off milk|milk that went bad
+Rotten food|bad food|spoiled food|food gone bad|food thats gone off
+Horse poop|horse manure|horse dung
+Gasoline|petrol|gas station
+Porta potty|portaloo|porta potties|portable toilet
+Cat pee|cat urine
+Cow|cattle|cow farts
+Garbage can|bins|bin|rubbish bin|trash bin|trash bins|garbage bin|dustbin
+Landfill|tip|rubbish dump
+Compost pile|compost heap
+Burning rubber|rubber
+Burning tires|tires|tire
+Nail polish|nail varnish
+Teenage boys|boys|teenagers|teenage boy|teenager|boy
+School bathroom|boys restroom at school
+Axe body spray|axe|lynx|body spray
+Too much perfume|perfume|cologne|too much cologne|strong cologne|bad perfume
+New york city in summer|new york|new york city|nyc|new york streets
+Subway|nyc subway|subways|subway station
+Hockey gear|hockey equipment
+Cleats|football cleats|soccer shoes
+Old sponge|dirty sponge|dish sponge
+Sewer drain|blocked drain|clogged drain|drains
+Fridge|old fridge
+Exhaust|fumes|exhaust fumes|car fumes|gas fumes
+Flower water|vase water
+Basement|musty basement|damp basement
+Toe jam|toe cheese|toes
+Belly button|belly button lint
+Dentist's office|dentist
+Dead skunk|skunk roadkill
+Chlorine|public pool
+Sewage plant|sewage works|water treatment plant|sewage treatment plant
+Permanent marker|sharpie|markers
+Pig farm|hog farm
+Cat|smelly cat
+Stinky cheese|smelly cheese|old cheese|strong cheese
+Stagnant water|dirty water|old water
+Sewage|sewer water
+Yellowstone geyser|yellowstone
+School cafeteria|cafeteria|lunchroom
+Brothers|brother|my brothers|siblings|little brothers
+Dog|wet dogs|smelly dog|dog smell
+Fish|smelly fish|old fish
+Cheese|bad cheese
+Cigarettes|cigarette smell
+Expired food|old leftovers food
+Rotten meat|bad chicken|rotting meat|old meat
+Unwashed person|unwashed people
+Swamp|swamps
+Sports equipment|sports gear
+Sulfur|sulfur smell|sulphur smell
+Chemicals|chemical
+Factory|factories
+Moldy food|moldy
+Dumpster|dumpsters|skip
+Dead animal|dead animals|dead dog|dead cat
+Hamster cage|hamsters
+Gym|sweaty gym|gyms
+Gym bag|sports bag
+Mildew|mould|mold smell
+Cabbage|cooked cabbage
+Morning breath|breath in the morning
+Burnt hair|singed hair
+Fertilizer|fertiliser|manure pile
+Old carpet|carpet
+Wet towel|old towel|smelly towel
+
+[drop]
+old people

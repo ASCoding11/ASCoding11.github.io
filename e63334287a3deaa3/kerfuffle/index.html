@@ -313,6 +313,7 @@ body.touch .keys .tt{order:-1}
     <div class="inner">
       <div class="kicker"><span><b>❚❚</b> Paused</span><span id="pauseRoom" data-noi18n></span></div>
       <p class="lede" id="pauseMsg" data-noi18n></p>
+      <div data-pad-list hidden></div>
       <div class="row"><button class="cta" id="resume" type="button">Resume</button><button class="ghost" id="copyInvite" type="button" hidden>Copy invite link</button><button class="ghost nokeys" id="keysPause" type="button">Controls</button><button class="ghost" id="leave" type="button">Leave</button></div>
       <p class="msg" id="inviteMsg" data-noi18n></p>
       <div style="margin-top:12px" data-lang-toggle></div>
@@ -331,6 +332,7 @@ body.touch .keys .tt{order:-1}
 </div>
 
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script>
 (function(){
@@ -2442,15 +2444,27 @@ const KB=Keybinds.create({
 });
 const keys=new Set(),latch=new Set();   // latch: keys pressed since the last step, so a tap shorter than a frame still counts
 const tin={x:0,y:0,jump:false,atk:false,spc:false,shd:false,smh:false,sup:false,grb:false};
-const DZ=.22;
+// Controllers (../controls.js): the first is player 1, the second player 2; with one player here either one plays. The shared script does the menus.
+const PAD=Controls.pad({
+  playing:()=>phase!=='menu'&&mode!=='attract'&&!KB.busy()&&!uiBlock(),
+  players:()=>mode==='local'&&fighters.some(f=>f.id==='p2')?2:1,
+  move:()=>{},
+  buttons:{a:'jump',x:'atk',b:'spc',y:'smh',lb:'shd',rb:'shd',lt:'grb',rt:'sup'},
+  labels:{jump:'Jump',atk:'Attack',spc:'Special',smh:'Smash',shd:'Shield',grb:'Grab',sup:'Super'},
+  pause:()=>{if($('pause').hidden)togglePause()},
+  resume:()=>{if(!$('pause').hidden)togglePause()},
+  back:()=>{if(!$('pause').hidden)togglePause();else if(!$('end').hidden)$('toMenu').click();else return false},
+  first:'#resume,#again,#startOnline,#practice',
+  change:()=>{if($('hint').style.opacity==='1'&&$('menu').hidden&&!uiBlock())howHint()}
+});
+const padLatch=[{},{}];   // what was pressed since the last step, like latch
+function pollPads(){PAD.poll();PAD.seat.forEach((q,n)=>Object.assign(padLatch[n],q.hit))}
 function padInto(n,o){
-  const g=navigator.getGamepads?navigator.getGamepads()[n]:null;if(!g||!g.connected)return;
-  const b=k=>!!(g.buttons[k]&&g.buttons[k].pressed),ax=g.axes[0]||0,ay=g.axes[1]||0,cx=g.axes[2]||0,cy=g.axes[3]||0;
-  if(Math.abs(ax)>DZ)o.x+=ax;if(Math.abs(ay)>DZ)o.y+=ay;
-  if(Math.hypot(cx,cy)>.4){o.cx+=cx;o.cy+=cy}
-  o.x+=(b(15)?1:0)-(b(14)?1:0);o.y+=(b(13)?1:0)-(b(12)?1:0);
-  o.jump=o.jump||b(0);o.atk=o.atk||b(2);o.spc=o.spc||b(1);o.smh=o.smh||b(3);o.shd=o.shd||b(4)||b(5);o.grb=o.grb||b(6);o.sup=o.sup||b(7);
-  if(b(9)&&!padInto.p){padInto.p=true;togglePause()}else if(!b(9))padInto.p=false;
+  const q=PAD.seat[n];if(!q)return;
+  const b=k=>!!(q.is[k]||padLatch[n][k]);
+  o.x+=q.x+(b('right')?1:0)-(b('left')?1:0);o.y+=q.y+(b('down')?1:0)-(b('up')?1:0);
+  if(Math.hypot(q.rx,q.ry)>.3){o.cx+=q.rx;o.cy+=q.ry}
+  o.jump=o.jump||b('a');o.atk=o.atk||b('x');o.spc=o.spc||b('b');o.smh=o.smh||b('y');o.shd=o.shd||b('lb')||b('rb');o.grb=o.grb||b('lt');o.sup=o.sup||b('rt');
 }
 // set 0: the only player here (both key sets, touch, any gamepad). 1 and 2: two players sharing the keyboard.
 function humanCtl(set){
@@ -2612,7 +2626,7 @@ function step(){
     if(f.state==='hit')f.spin+=.24;else f.spin=0;
   }
   if(mode==='attract'&&frameNo%600===0)for(const f of fighters)f.meter=Math.min(100,f.meter+20);
-  latch.clear();
+  latch.clear();padLatch[0]={};padLatch[1]={};
   stepProjs();stepHazard();stepFx();if(banner.life>0)banner.life--;
   if(mode==='attract')return;
   if(phase==='play'&&!online){
@@ -2902,7 +2916,11 @@ function saveProfile(){myName=cleanName($('name').value);try{localStorage.setIte
 function showGame(){
   for(const id of ['menu','pause','end','lobby'])$(id).hidden=true;
   paused=false;$('hud').hidden=false;$('touch').hidden=!touchUI;$('hint').style.opacity=0;
-  if(!spectating&&!touchUI)hint(LT('Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · grab {g} · super {u}',{m:KB.short('left')+' '+KB.short('right'),j:KB.short('jump'),a:KB.short('atk'),x:KB.short('smh'),s:KB.short('spc'),d:KB.short('shd'),g:KB.short('grb'),u:KB.short('sup')}),9000);
+  howHint();
+}
+function howHint(){
+  const k=(a,b)=>PAD.on?PAD.name(b):KB.short(a);
+  if(!spectating&&(!touchUI||PAD.on))hint(LT('Move {m} · jump {j} · attack {a} · smash {x} · special {s} · shield {d} · grab {g} · super {u}',{m:PAD.on?LT('Left stick'):KB.short('left')+' '+KB.short('right'),j:k('jump','a'),a:k('atk','x'),x:k('smh','y'),s:k('spc','b'),d:k('shd','lb'),g:k('grb','lt'),u:k('sup','rt')}),9000);
 }
 function toMenu(){
   for(const id of ['pause','end','lobby'])$(id).hidden=true;
@@ -3036,7 +3054,7 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('keyup',e=>{keys.delete(e.code)});
-addEventListener('blur',()=>{keys.clear();tin.x=tin.y=0;tin.jump=tin.atk=tin.spc=tin.shd=tin.smh=tin.sup=tin.grb=false});
+Controls.letGo(()=>{keys.clear();latch.clear();tin.x=tin.y=0;tin.jump=tin.atk=tin.spc=tin.shd=tin.smh=tin.sup=tin.grb=false});
 // Touch: a stick that appears under the left thumb, four buttons under the right. Shown only on touch screens.
 function setTouch(on){touchUI=on;document.body.classList.toggle('touch',on);resize();if(phase!=='menu'&&mode!=='attract'&&$('end').hidden&&$('lobby').hidden)$('touch').hidden=!on}
 (function(){
@@ -3067,6 +3085,7 @@ function run(dt,maxSteps){
 let rAvg=0,rN=0,dAvg=16.7;   // rN: milliseconds since quality last changed
 function frame(now){
   requestAnimationFrame(frame);
+  pollPads();
   const dt=Math.min(100,now-lastT);lastT=now;lastRaf=now;
   run(dt,6);camUpdate(false);
   const r0=performance.now();render(now/1000);const rt=performance.now()-r0;

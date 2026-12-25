@@ -24,7 +24,7 @@
 :root:has(.br-games) header .intro{margin-top:14px}
 :root:has(.br-games) header .intro + .intro{font-size:15px;margin-top:8px;color:var(--ink-3)}
 :root:has(.br-games) header .intro a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink-3);transition:border-color .16s}
-:root:has(.br-games) header .intro a:hover{border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){:root:has(.br-games) header .intro a:hover{border-color:var(--ink)}}
 :root:has(.br-games) header .kicker{display:block}   /* its first letter is door.js's span: one run of text, not flex items */
 :root:has(.br-games) header .kicker::before{display:inline-block;vertical-align:1px;margin-right:10px}
 :root:has(.br-games) .kicker::before{background:var(--br-b-t);box-shadow:0 0 0 4px color-mix(in srgb,var(--br-b-t) 20%,transparent)}
@@ -94,7 +94,7 @@ html.game-open :is(header,section,main,footer),html.game-open :is(header,section
 html.game-open :is(header,section,main,footer) *::before,html.game-open :is(header,section,main,footer) *::after{animation-play-state:paused!important}
 .br-games .gc .actions{margin-top:auto;padding-top:10px}
 .br-games .gc .btn.primary{width:100%;justify-content:center;min-height:42px;padding:9px 16px;border-radius:999px;font:600 15px/1 var(--body);background:var(--ink);border-color:var(--ink);color:var(--ground);box-shadow:none;transition:background-color .16s,transform .16s}
-.br-games .gc .btn.primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground));border-color:transparent;filter:none}
+@media (hover:hover) and (pointer:fine){.br-games .gc .btn.primary:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground));border-color:transparent;filter:none}}
 .br-games .gc .btn.primary:active{transform:scale(.98)}
 .br-games .gc .btn.primary:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
 /* ---------- the picture as a game cover ----------
@@ -117,9 +117,9 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 .br-games .gc .body{padding-top:13px}
 /* hot.js's "🔥 3 playing": under the genre badge, clear of the name */
 .br-games .gc .shot .hot-badge{left:10px;right:auto;top:42px;bottom:auto;font:600 11.5px/1.2 var(--body);background:rgba(8,9,11,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);box-shadow:none}
-@media (hover: hover){.br-games .gc:hover .shot img{transform:scale(1.15)}}
+@media (hover:hover) and (pointer:fine){.br-games .gc:hover .shot img{transform:scale(1.15)}}
 @media (max-width:560px){.br-games .gc .gc-genre{top:6px}.br-games .gc .shot .hot-badge{left:6px;top:30px;font-size:10px;padding:2px 6px}.br-games :is(.gc-cover,.cv-name){font-size:clamp(16px,11cqi,40px);letter-spacing:-.035em}}
-@media (prefers-reduced-motion: reduce){.br-games .gc:hover .shot img{transform:scale(1.1)}}
+@media (prefers-reduced-motion: reduce){@media (hover:hover) and (pointer:fine){.br-games .gc:hover .shot img{transform:scale(1.1)}}}
 
 /* a brand-new game's "New" pill inside its genre badge */
 .gc-genre b[style]{background:var(--br-b)!important;color:var(--br-b-ink)!important;margin:-3px 6px -3px -4px!important;padding:2px 6px!important}
@@ -157,7 +157,7 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 }
 /* Hover and keyboard focus: lift the card a little and ease the picture in. */
 @media (hover: hover){
-  .br-games .gc:hover{transform:translateY(-3px);border-color:var(--ink-3)}
+  @media (hover:hover) and (pointer:fine){.br-games .gc:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
 }
 .br-games .gc:focus-within{border-color:var(--ink-3)}
 
@@ -166,7 +166,7 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 .gc-more summary::-webkit-details-marker{display:none}
 .gc-more summary span::before{content:"i"}
 .gc-more[open] summary span::before{content:"×";font-size:18px}
-.gc-more summary:hover{background:rgba(8,9,11,.85);transform:scale(1.06)}
+@media (hover:hover) and (pointer:fine){.gc-more summary:hover{background:rgba(8,9,11,.85);transform:scale(1.06)}}
 .gc-more summary:focus-visible{outline:2px solid var(--br-b-t);outline-offset:2px}
 .gc-more[open] summary{background:var(--panel-2);color:var(--ink);border-color:var(--line)}
 .gc-info{position:absolute;inset:0;z-index:2;overflow:auto;overscroll-behavior:contain;padding:18px 18px 20px;background:var(--panel);font-size:14px;line-height:1.5;color:var(--ink-2)}
@@ -181,14 +181,14 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 .gs-ask p{margin:0;flex:1;min-width:0;color:var(--ink-2);font-size:15px;line-height:1.45}
 .gs-ask b{color:var(--ink);font-weight:600}
 .gs-ask-btn{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:8px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--ground);font:600 15px/1 var(--body);cursor:pointer;transition:background-color .16s,transform .16s}
-.gs-ask-btn:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground))}
+@media (hover:hover) and (pointer:fine){.gs-ask-btn:hover{background:color-mix(in srgb,var(--ink) 84%,var(--ground))}}
 .gs-ask-btn:active{transform:scale(.97)}
 /* the smaller one at the bottom of a section (Puzzles: "Miss a puzzle we took away?") */
 .gs-ask-sm{gap:12px;margin-top:16px;padding:10px 12px 10px 14px;border-color:var(--line)}
 .gs-ask-sm .gs-ask-ic{width:30px;height:30px;font-size:16px;color:var(--gs-t)}
 .gs-ask-sm p{font-size:13.5px}
 .gs-ask-sm .gs-ask-btn{min-height:36px;padding:6px 14px;font-size:14px;background:transparent;color:var(--ink);border-color:var(--line)}
-.gs-ask-sm .gs-ask-btn:hover{border-color:var(--ink-3);background:transparent}
+@media (hover:hover) and (pointer:fine){.gs-ask-sm .gs-ask-btn:hover{border-color:var(--ink-3);background:transparent}}
 
 /* ---------- smaller screens ---------- */
 @media (max-width:560px){
@@ -222,7 +222,7 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 }
 @media (prefers-reduced-motion: reduce){
   .br-games .gc,.br-games .gc .shot img,.gc-more summary,.gs-ask-btn{transition:none}
-  .br-games .gc:hover{transform:none}
+  @media (hover:hover) and (pointer:fine){.br-games .gc:hover{transform:none}}
   .gc-chips li.on::after,.br-games .gs:not(.is-off){animation:none}
 }
 
@@ -240,7 +240,7 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 /* today's progress (hidden on the home page's copy, which doesn't run the script that fills it) and the way to the Daily Puzzles page */
 .pz-today{color:var(--gs-t);letter-spacing:.04em;text-transform:none}
 .pz-h a{margin-left:auto;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--ink-3);padding-bottom:2px}
-.pz-h a:hover{border-color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.pz-h a:hover{border-color:var(--ink)}}
 /* even rows here too (layout.js): with a search on, fewer covers share the row or one stretches */
 .pz-grid{--ev-max:3;display:grid;grid-template-columns:repeat(var(--ev-cols,var(--ev-max)),minmax(0,1fr));gap:16px}
 @media (max-width:879px){.pz-grid{--ev-max:2;gap:12px}}
@@ -254,7 +254,7 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
 .br-games .pz h3{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* the name is on the cover; kept for screen readers, the search and typed addresses */
 .br-games .pz > a:active{transform:scale(.985)}
 .br-games .pz > a:focus-visible{outline:2px solid var(--br-b-t);outline-offset:3px}
-@media (hover: hover){.br-games .pz > a:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
+@media (hover:hover) and (pointer:fine){.br-games .pz > a:hover{transform:translateY(-3px);border-color:var(--ink-3)}}
 @media (min-width:561px){
   .br-games .pz[data-ev-w] > a{flex-direction:row}
   .br-games .pz[data-ev-w] .cv-shot{flex:0 0 56%;aspect-ratio:auto;min-height:180px}
@@ -272,7 +272,7 @@ html.game-open :is(header,section,main,footer) *::before,html.game-open :is(head
   .br-games .pz .cv-badge{left:6px;top:6px;font-size:10px;padding:4px 7px}
   .br-games .pz .hot-badge{top:6px;right:6px;font-size:10px;padding:2px 6px}
 }
-@media (prefers-reduced-motion: reduce){.br-games .pz > a{transition:none}.br-games .pz > a:hover{transform:none}}
+@media (prefers-reduced-motion: reduce){.br-games .pz > a{transition:none}@media (hover:hover) and (pointer:fine){.br-games .pz > a:hover{transform:none}}}
 
 /* ---------- the live panels as one surface ----------
    Hot right now, Fastest climbing, Playing now, Party and Online (hot.js, climb.js, playingnow.js, party.js, social.js)

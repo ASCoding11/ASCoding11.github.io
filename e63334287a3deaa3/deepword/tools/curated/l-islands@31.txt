@@ -531,6 +531,9 @@ Cayo Agua
 Isla El Porvenir
 Pigeon Cays
 Rama Cay
+cay
+turks and caicos islands
+tortuga island
 
 [drop]
 # Bermuda is out in the Atlantic, about 1,500 km north of the Caribbean.

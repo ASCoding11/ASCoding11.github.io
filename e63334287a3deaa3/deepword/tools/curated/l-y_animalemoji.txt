@@ -35,6 +35,27 @@ Butterfly
 Shark
 Owl
 --- 30
+Dinosaur
+Duck
+Wolf
+Giraffe
+Gorilla
+Crab
+Spider
+Sheep
+Goat
+Rat
+Zebra
+Deer
+Camel
+Rhino
+Hippo
+Polar bear
+Crocodile
+Snail
+Ladybug
+Eagle
+Ant
 
 [gem]
 Badger
@@ -51,20 +72,44 @@ Bactrian camel|two hump camel
 Hen
 Baby chick|front facing baby chick
 Lady beetle|ladybird
-Hairy creature|bigfoot|sasquatch
-Microbe
-Dog face
-Cat face
-Tiger face
-Horse face
-Cow face
-Pig face
-Mouse face
-Rabbit face
-Wolf face
-Monkey face
-Dragon face
-Spouting whale
-See no evil monkey
-Hear no evil monkey
-Speak no evil monkey
+Hairy creature|bigfoot|sasquatch|yeti|big foot
+Microbe|germ|bacteria
+See no evil monkey|hear no evil monkey|speak no evil monkey
+Dinosaur|dino
+Conch|conch shell|spiral shell|seashell|sea shell|shell
+Water buffalo|buffalo
+Turtle|tortoise|sea turtle
+Sauropod|diplodocus|long neck dinosaur
+Tropical fish|angelfish|angel fish|nemo
+Shark|great white shark|great white
+Cockroach|roach
+Worm|earthworm
+Kitten|kitty
+Pig|piglet|hog|swine|pig face
+Horse|pony|horse face|racehorse
+Deer|stag|buck|doe|reindeer
+Moose|elk
+Ox|bull
+Sheep|lamb
+Rabbit|rabbit face
+Bear|brown bear|grizzly bear|grizzly
+Seal|sea lion
+Raccoon|racoon
+Mouse|mice|mouse face
+Hatching chick|chick hatching
+Llama|lama
+Bee|bumblebee|bumble bee|honeybee
+Dog|dog face
+Cat|cat face|tabby cat
+Tiger|tiger face
+Cow|cow face
+Wolf|wolf face
+Monkey|monkey face
+Dragon|dragon face
+Whale|spouting whale|humpback whale|blue whale
+
+[drop]
+racehorse
+humpback whale
+tabby cat
+honeybee

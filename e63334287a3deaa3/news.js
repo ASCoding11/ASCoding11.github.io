@@ -117,6 +117,98 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.204.1', title: 'Showdown: clear of the notch', kind: 'fix',
+     tags: ['Showdown'], items: [
+      'The menu and the top bar, with its Leave button, keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.204', title: 'Smash Dudes: the menus by controller too', kind: 'feature',
+     tags: ['Smash Dudes'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.203.2', title: 'The Marketplace fits your phone, however long the text', kind: 'fix',
+     items: [
+      'Long item names, places and offer notes go onto the next line instead of pushing the page off the side of the screen.',
+      'Item names get two lines on a phone, so you can tell two calculators apart.']},
+    {date: '2026-12-24', version: '2.203.1', title: 'Slither Snake: clear of the notch', kind: 'fix',
+     tags: ['Slither Snake'], items: [
+      'The leaderboard, map, Boost and your length keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.203', title: 'Tank Duel: the menus by controller too', kind: 'feature',
+     tags: ['Tank Duel'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'The pause menu names the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.202.4', title: 'Deepword: more right answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      '212 questions with short answer lists now take about 2,500 more right answers, and thousands more spellings and typos.',
+      'Wrong answers came out too: a red panda is no longer a country\'s national animal.',
+      '"X, Y or Z" movie and singer questions now rank famous answers for every star they name.',
+      'Four questions have clearer wording, like the Harry Potter one about names ending in Y.']},
+    {date: '2026-12-24', version: '2.202.3', title: 'Glidepuck: clear of the notch', kind: 'fix',
+     tags: ['Glidepuck'], items: [
+      'The menu cards keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.202.2', title: 'The games page on your phone answers every tap', kind: 'fix',
+     items: [
+      'Buttons, game tiles and What\'s new covers on the phone page and Daily Puzzles dim while you press them.',
+      'On an iPhone turned sideways, text on the site keeps its size.',
+      'In Prompted, the page behind stays put while you scroll the list of schools, and the keyboard\'s Search key puts the keyboard away.']},
+    {date: '2026-12-24', version: '2.202.1', title: 'Gridpop: clear of the notch', kind: 'fix',
+     tags: ['Gridpop'], items: [
+      'The buttons, your score and the pieces keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.202', title: 'Sumo Duel: the menus by controller too', kind: 'feature',
+     tags: ['Sumo Duel'], items: [
+      'The menus work with a controller too, and unplugging it pauses',
+      'Tips and the pause menu name the buttons on your own Xbox, PlayStation or Nintendo controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.201.5', title: 'Deepword: clear of the notch', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Quit, the clock and the Dive button keep clear of the notch when you hold your phone sideways.',
+      'Messages fit the screen and no longer cover the question.']},
+    {date: '2026-12-24', version: '2.201.4', title: 'Stackfall: clear of the notch', kind: 'fix',
+     tags: ['Stackfall'], items: [
+      'Move, turn and drop buttons keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.201.3', title: 'Trivium: clear of the notch', kind: 'fix',
+     tags: ['Trivium'], items: [
+      'The questions and answers keep clear of the notch when you hold your phone sideways.']},
+    {date: '2026-12-24', version: '2.201.2', title: 'Docket always shows the due date', kind: 'fix',
+     items: [
+      'A long class name no longer hides an assignment\'s due date, or pushes the page wider than your phone.',
+      'Prompted wraps a long link in a school\'s notes, and Canvas Wrapped a long course name, so you can read all of it.']},
+    {date: '2026-12-24', version: '2.201.1', title: 'Bed Battles has a clear aim on phones', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Carry as many items as you like: the item bar and health no longer cover the crosshair.',
+      'News lines, your resources and the big messages no longer cover each other.',
+      'Hold your phone sideways and Play vs bots is right there on the start card.',
+      'How to play starts with the touch controls.',
+      'The stick and buttons can be seen against clouds too.']},
+    {date: '2026-12-24', version: '2.201', title: 'Slipstream: menus by controller, clearer phone buttons', kind: 'feature',
+     tags: ['Slipstream'], items: [
+      'Pick a race, pause and choose your tyres with an Xbox, PlayStation or Nintendo controller',
+      'Every hint and the pause menu name the buttons on your own controller',
+      'On phones, the wheel and the buttons stay clear of the notch and the home bar, and two fingers no longer zoom the page']},
+    {date: '2026-12-24', version: '2.200.2', title: 'Sumo Duel: the Tournament fits a sideways phone', kind: 'fix',
+     tags: ['Sumo Duel'], items: [
+      'Your record, the next wrestler and the bout button now show together, with no scrolling.',
+      'After a bout the panel opens on your new score.']},
+    {date: '2026-12-24', version: '2.200.1', title: 'Sandspike: names and Rematch stay in full view on phones', kind: 'fix',
+     tags: ['Sandspike'], items: [
+      'Hold your phone upright and every name sits right over its score, even at match point',
+      'Turn it sideways and Rematch, Change players and Menu are always there when a match ends',
+      'The beach now fills the whole screen on the widest phones']},
+    {date: '2026-12-24', version: '2.200', title: 'Escapade: play with a controller', kind: 'feature',
+     tags: ['Escapade'], items: [
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'On phones, a thumb that lands just beside the stick still moves you',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.199.5', title: 'Turbo Trail: one gold medal is counted properly', kind: 'fix',
+     tags: ['Turbo Trail'], items: [
+      'The end card now says "1 gold medal" when you have just one.']},
+    {date: '2026-12-24', version: '2.199.4', title: 'Buttons on the site and the study tools feel quicker to the touch', kind: 'fix',
+     items: [
+      'On a phone, buttons and links on the home page and the study tools now dim the moment you press them, and don\'t stay lit after you let go.',
+      'Two quick taps on a button no longer zoom the page, and the browser\'s own bar matches the page in Light and Dark.']},
     {date: '2026-12-24', version: '2.199.3', title: 'Halfsky: How to play starts at the top', kind: 'fix',
      tags: ['Halfsky'], items: [
       'On a sideways phone, How to play opens at its first line instead of its last.',
@@ -3155,9 +3247,9 @@
       '.nws-arr{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border:1.5px solid var(--ink,#16201b);border-radius:50%;background:none;color:var(--ink,#16201b);cursor:pointer;',
         'transition:background .15s ease,color .15s ease,opacity .15s ease;-webkit-tap-highlight-color:transparent}',
       '.nws-arr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}',
-      '.nws-arr:hover:not(:disabled){background:var(--ink,#16201b);color:var(--panel,#fff)}.nws-arr:disabled{opacity:.28;cursor:default}',
+      '@media (hover:hover) and (pointer:fine){.nws-arr:hover:not(:disabled){background:var(--ink,#16201b);color:var(--panel,#fff)}}.nws-arr:disabled{opacity:.28;cursor:default}',
       '.nws-all{flex:none;min-height:38px;margin-left:6px;padding:0;border:0;background:none;color:var(--ink,#16201b);font:600 12px/1 ' + MONO + ';letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;cursor:pointer}',
-      '.nws-all span{padding:2px 0;border-bottom:1.5px solid currentColor}.nws-all:hover span{border-bottom-width:3px}',
+      '.nws-all span{padding:2px 0;border-bottom:1.5px solid currentColor}@media (hover:hover) and (pointer:fine){.nws-all:hover span{border-bottom-width:3px}}',
       '.nws-arr:focus-visible,.nws-all:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
       // ---- The rack ----
       // Covers 3:4, --cw wide (from the block's width: about 290 px on a computer, three quarters of a phone), the lead
@@ -3180,13 +3272,13 @@
         'box-shadow:0 1px 0 rgba(0,0,0,.08),0 22px 30px -22px rgba(0,0,0,.75);transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease}',
       '@container nws (min-width:720px){.nws-cv.lead{width:calc(var(--cw) * 2 + var(--gap));aspect-ratio:auto;height:calc(var(--cw) * 4 / 3)}}',
       '.nws-cv > span{display:block}',
-      '.nws-cv:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 30px 36px -24px rgba(0,0,0,.8)}.nws-cv:active{transform:scale(.985)}',
+      '@media (hover:hover) and (pointer:fine){.nws-cv:hover{transform:translateY(-5px);box-shadow:0 1px 0 rgba(0,0,0,.08),0 30px 36px -24px rgba(0,0,0,.8)}}.nws-cv:active{transform:scale(.985)}',
       '.nws-cv:focus-visible,.nws-br-go:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
       '.nws-ph{position:absolute;inset:0;z-index:0;display:flex!important;gap:3px;background:var(--c2);filter:saturate(1.35) contrast(1.14) brightness(1.03)}',
       '.nws-ph img{display:block;flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(1.16);transform-origin:50% 72%;',
         '-webkit-user-drag:none;transition:transform .9s cubic-bezier(.2,.7,.2,1)}',
-      '.nws-cv:hover .nws-ph img{transform:scale(1.24)}',
-      '@container nws (min-width:720px){.nws-cv.lead .nws-ph img{transform:scale(1.14)}.nws-cv.lead:hover .nws-ph img{transform:scale(1.2)}}',
+      '@media (hover:hover) and (pointer:fine){.nws-cv:hover .nws-ph img{transform:scale(1.24)}}',
+      '@container nws (min-width:720px){.nws-cv.lead .nws-ph img{transform:scale(1.14)}@media (hover:hover) and (pointer:fine){.nws-cv.lead:hover .nws-ph img{transform:scale(1.2)}}}',
       // the lead story's picture drifts slowly closer and back while the rack is on screen
       '@keyframes nws-kb{to{transform:scale(1.07) translate(-1.2%,-1%)}}',
       '.nws-cv.lead .nws-ph{animation:nws-kb 18s ease-in-out infinite alternate}',
@@ -3222,7 +3314,7 @@
       '.nws-read{display:none!important}',
       '.nws-cv.lead .nws-read{display:inline-flex!important;align-items:center;gap:7px;margin-top:12px;padding:7px 11px;border:1.5px solid rgba(255,255,255,.85);border-radius:999px;',
         'font:600 clamp(9px,3.4cqi,11px)/1 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;transition:background .2s ease,color .2s ease}',
-      '.nws-cv.lead:hover .nws-read{background:#fff;color:#14110a}',
+      '@media (hover:hover) and (pointer:fine){.nws-cv.lead:hover .nws-read{background:#fff;color:#14110a}}',
       '.nws-cv.k-soon .nws-ph{filter:none}',
       // ---- The last slide: In brief ----
       // Always there, always last: the latest small fixes and site-wide changes as a newspaper column on newsprint,
@@ -3237,14 +3329,14 @@
       '.nws .nws-br li{margin:0;padding:0;border-bottom:1px solid rgba(26,23,18,.16)}',
       '.nws-br li button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:baseline;width:100%;padding:.5em 0;border:0;background:none;color:inherit;',
         'font:600 clamp(11.5px,4.6cqi,13.5px)/1.25 ' + BODY + ';text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}',
-      '.nws-br li button:hover .nws-br-h{text-decoration:underline;text-underline-offset:2px}',
+      '@media (hover:hover) and (pointer:fine){.nws-br li button:hover .nws-br-h{text-decoration:underline;text-underline-offset:2px}}',
       '.nws-br li button:focus-visible{outline:2px solid #1A1712;outline-offset:2px}',
       '.nws-br-h{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}',
       '.nws-br-dd{font:600 clamp(7.5px,3.2cqi,9.5px)/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;color:#7A6F5E;white-space:nowrap}',
       '.nws-br-dd.nw{color:var(--nws-red)}',
       '.nws-br-go{flex:none;margin-top:9px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:8px 12px;border:0;border-radius:2px;background:#1A1712;color:#F3EEE2;',
         'font:600 clamp(9px,3.7cqi,11px)/1 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;cursor:pointer}',
-      '.nws-br-go:hover{background:var(--nws-red)}',
+      '@media (hover:hover) and (pointer:fine){.nws-br-go:hover{background:var(--nws-red)}}',
       '.nws-br-none{margin:10px 0 0;font:600 13px/1.4 ' + BODY + ';color:#5B5244}',
       // ---- The story: a cover opened ----
       // A dialog over the page: the cover's picture down one side (on top on a phone) and the article beside it: the
@@ -3258,7 +3350,7 @@
       '.nws-x{position:absolute;z-index:6;top:12px;right:12px;display:grid;place-items:center;width:42px;height:42px;padding:0;border:0;border-radius:50%;background:rgba(10,12,16,.62);color:#fff;cursor:pointer;',
         '-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}',
       '.nws-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}',
-      '.nws-x:hover{background:rgba(10,12,16,.85)}.nws-x:focus-visible{outline:3px solid var(--nws-sun);outline-offset:2px}',
+      '@media (hover:hover) and (pointer:fine){.nws-x:hover{background:rgba(10,12,16,.85)}}.nws-x:focus-visible{outline:3px solid var(--nws-sun);outline-offset:2px}',
       '.nws-st{--c1:#0E1F5B;--c2:#FF5A1F;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);height:100%}',
       '.nws-st-fig{container-type:inline-size;position:relative;overflow:hidden;isolation:isolate;background:var(--c1);color:#fff}',
       '.nws-st-fig > span{display:block}',
@@ -3282,7 +3374,7 @@
       '.nws-st-mh{margin:0 0 8px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
       '.nws-st-mi{padding:10px 0;border-bottom:1px solid var(--line,#d3dad2)}.nws-st-mi:last-of-type{border-bottom:0}',
       '.nws-st-ev{margin:4px 0 0;padding:8px 0;border:0;background:none;color:var(--ink,#16201b);font:600 11.5px/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;cursor:pointer}',
-      '.nws-st-ev span{padding-bottom:2px;border-bottom:1.5px solid currentColor}.nws-st-ev:hover span{border-bottom-width:3px}.nws-st-ev:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
+      '.nws-st-ev span{padding-bottom:2px;border-bottom:1.5px solid currentColor}@media (hover:hover) and (pointer:fine){.nws-st-ev:hover span{border-bottom-width:3px}}.nws-st-ev:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
       '.nws-st-mt{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font:800 21px/1 ' + DISP + ';text-transform:uppercase;letter-spacing:.01em}',
       '.nws-st-mt span{font:600 10.5px/1 ' + MONO + ';letter-spacing:.1em;color:var(--ink-2,#4a5751)}',
       '.nws-dlg .nws-st-mi ul{margin:6px 0 0;padding:0 0 0 18px;color:var(--ink-2,#4a5751);font-size:14.5px}',
@@ -3293,11 +3385,11 @@
       '.nws-play{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:10px 24px 9px 20px;border-radius:4px;background:var(--nws-red);color:#fff;text-decoration:none;',
         'font:800 22px/1 ' + DISP + ';letter-spacing:.05em;text-transform:uppercase;box-shadow:0 12px 22px -14px var(--nws-red);transition:filter .15s ease,transform .15s ease}',
       '.nws-play svg{width:15px;height:15px;fill:currentColor}',
-      '.nws-play:hover{filter:brightness(1.1);transform:translateY(-1px)}.nws-play:active{transform:scale(.97)}',
+      '@media (hover:hover) and (pointer:fine){.nws-play:hover{filter:brightness(1.1);transform:translateY(-1px)}}.nws-play:active{transform:scale(.97)}',
       '.nws-play:focus-visible{outline:3px solid var(--ink,#16201b);outline-offset:3px}',
       '.nws-next,.nws-lnk{display:inline-flex;align-items:center;gap:8px;min-height:50px;padding:8px 18px;border:1.5px solid var(--ink,#16201b);border-radius:4px;background:none;color:var(--ink,#16201b);',
         'font:600 12px/1 ' + MONO + ';letter-spacing:.1em;text-transform:uppercase;text-decoration:none;cursor:pointer}',
-      '.nws-next:hover,.nws-lnk:hover{background:var(--ink,#16201b);color:var(--panel,#fff)}',
+      '@media (hover:hover) and (pointer:fine){.nws-next:hover,.nws-lnk:hover{background:var(--ink,#16201b);color:var(--panel,#fff)}}',
       '.nws-next:focus-visible,.nws-lnk:focus-visible{outline:2px solid var(--nws-g);outline-offset:3px}',
       // ---- All updates (the archive) ----
       '.nws-ar{display:flex;flex-direction:column;height:100%}',
@@ -3305,7 +3397,7 @@
       '.nws-ar-hd::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--ink,#16201b)}',
       '.nws-ar-t{margin:0;font:800 40px/.82 ' + DISP + ';text-transform:uppercase}',
       '.nws-ar-s{margin:0 0 2px;font:600 11px/1.3 ' + MONO + ';letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
-      '.nws-ar .nws-x{background:none;color:var(--ink,#16201b);top:14px}.nws-ar .nws-x:hover{background:color-mix(in srgb,var(--ink,#16201b) 10%,transparent)}',
+      '.nws-ar .nws-x{background:none;color:var(--ink,#16201b);top:14px}@media (hover:hover) and (pointer:fine){.nws-ar .nws-x:hover{background:color-mix(in srgb,var(--ink,#16201b) 10%,transparent)}}',
       '.nws-ar-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 26px 22px}',
       '.nws-day{padding:12px 0 2px}',
       '.nws-dlg h3.nws-dh{margin:0 0 9px;font-family:' + MONO + ';font-size:12px;font-weight:600;line-height:1.3;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2,#4a5751)}',
@@ -3325,7 +3417,7 @@
       '.nws-dlg .nws-e li{margin:4px 0;overflow-wrap:anywhere}.nws-dlg .nws-e li::marker{color:var(--kc)}',
       '.nws-acts{display:flex;flex-wrap:wrap;gap:10px;padding-top:6px}',
       '.nws-acts button{font:inherit;font-weight:600;font-size:14px;min-height:42px;padding:6px 18px;border-radius:999px;border:1px solid var(--line,#d3dad2);background:var(--panel-2,#f6f8f4);color:var(--ink,#16201b);cursor:pointer}',
-      '.nws-acts button:hover{border-color:var(--ink-2,#4a5751)}',
+      '@media (hover:hover) and (pointer:fine){.nws-acts button:hover{border-color:var(--ink-2,#4a5751)}}',
       // keywords and game chips (the story and the archive)
       '.nws-dlg .nws-kws{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px;padding:0;list-style:none}',
       '.nws-dlg .nws-kws li{margin:0;display:inline-flex;align-items:center;font-size:12px;font-weight:600;line-height:1.15;white-space:nowrap;padding:3px 9px;border-radius:3px;',
@@ -3333,7 +3425,7 @@
       '.nws-e .nws-kws{--kh:var(--kc)}',
       '.nws-chip{--h:#1D6A4B;display:inline-flex;align-items:center;gap:7px;min-height:30px;padding:3px 10px 3px 4px;border-radius:3px;font-weight:600;font-size:13.5px;line-height:1.1;text-decoration:none;white-space:nowrap;',
         'color:var(--ink,#16201b);background:var(--panel-2,#f6f8f4);border:1px solid var(--line,#d3dad2);border-left:3px solid var(--h);transition:border-color .15s ease}',
-      'a.nws-chip:hover{border-color:var(--ink-2,#4a5751);border-left-color:var(--h)}a.nws-chip:focus-visible{outline:2px solid var(--h);outline-offset:2px}',
+      '@media (hover:hover) and (pointer:fine){a.nws-chip:hover{border-color:var(--ink-2,#4a5751);border-left-color:var(--h)}}a.nws-chip:focus-visible{outline:2px solid var(--h);outline-offset:2px}',
       '.nws-th{flex:none;display:inline-grid;place-items:center;width:30px;height:19px;border-radius:2px;background:var(--h) center/cover no-repeat;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}',
       '.nws-play-ic{font-size:7px;line-height:1;width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;padding-left:1px;background:color-mix(in srgb,var(--h) 70%,rgba(0,0,0,.5));color:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.75)}',
       // the drawings (NEWS_ART), for an update with no picture: flat shapes and hairlines in the page's own colours
@@ -3361,7 +3453,7 @@
         '.nws-st-act{padding:22px 0 12px}.nws-play{min-height:44px;padding:8px 16px 7px 14px;font-size:18px}.nws-lnk{min-height:44px}',
         '.nws-next{width:44px;min-height:44px;padding:0;justify-content:center;font-size:18px}',
         '.nws-next span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.nws-x{top:10px;right:10px;width:36px;height:36px}}',
-      '@media (prefers-reduced-motion:reduce){.nws-cv,.nws-ph,.nws-ph img,.nws-burst,.nws-read,.nws-play{animation:none!important;transition:none!important}.nws-cv:hover{transform:none}}',
+      '@media (prefers-reduced-motion:reduce){.nws-cv,.nws-ph,.nws-ph img,.nws-burst,.nws-read,.nws-play{animation:none!important;transition:none!important}@media (hover:hover) and (pointer:fine){.nws-cv:hover{transform:none}}}',
       // ---- The partner banner (ADS) under the block ----
       '.nws-row{margin:20px 0 0}#home > .nws-row{margin:0 0 18px}',
       '.nws-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}.nws-cols > .nws{margin:0}',
@@ -3374,21 +3466,21 @@
       '.nws-ad-in{display:grid;grid-template-columns:minmax(0,1fr);align-items:center}',
       '.nws-ad-pic{display:block;min-width:0;aspect-ratio:960/510;overflow:hidden}',
       '.nws-ad-pic img,.nws-ad-pic svg{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}',
-      '.nws-ad:hover .nws-ad-pic img{transform:scale(1.03)}',
+      '@media (hover:hover) and (pointer:fine){.nws-ad:hover .nws-ad-pic img{transform:scale(1.03)}}',
       '.nws-ad-tx{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;padding:16px 18px 18px}',
       '.nws-ad-n{font-family:var(--body,var(--f-b,system-ui,sans-serif));font-weight:400;font-size:clamp(28px,5.4cqi,48px);line-height:1;letter-spacing:-.01em;color:var(--ad-ink);overflow-wrap:anywhere}',
       '.nws-ad-n b{font-weight:700}',
       '.nws-ad-l{font-size:15.5px;font-weight:500;line-height:1.4;color:color-mix(in srgb,var(--ad-ink) 82%,var(--ad-bg));max-width:40ch}',
       '.nws-ad-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;margin-top:6px;padding:8px 22px;border-radius:4px;background:var(--ad-btn);color:var(--ad-bi);font-weight:700;font-size:15.5px;line-height:1.1;white-space:nowrap;',
         'box-shadow:0 8px 16px -10px var(--ad-btn);transition:filter .15s ease,transform .15s ease}',
-      '.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}.nws-ad:active .nws-ad-btn{transform:scale(.97)}',
+      '@media (hover:hover) and (pointer:fine){.nws-ad:hover .nws-ad-btn{filter:brightness(1.12);transform:translateY(-1px)}}.nws-ad:active .nws-ad-btn{transform:scale(.97)}',
       '@container nwsad (max-width:519.98px){.nws-ad-btn{align-self:stretch}}',
       // a banner in the page's colours: the page's card shape too (rounder, a hairline border, a pill button, no glow)
       '.nws-ad.nws-ad-th{border-radius:20px;border-color:var(--line,color-mix(in srgb,var(--ad-ink) 18%,var(--ad-bg)));box-shadow:none}',
       '.nws-ad-th::before{height:3px}.nws-ad-th .nws-ad-btn{border-radius:999px;box-shadow:none}',
       '@container nwsad (min-width:520px){.nws-ad-in{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}.nws-ad-tx{padding:22px 28px 24px 8px;gap:10px}.nws-ad-pic{height:100%;aspect-ratio:auto;min-height:220px}}',
       '@container nwsad (min-width:880px){.nws-ad-tx{padding:28px 40px 30px 12px}.nws-ad-l{font-size:17px}}',
-      '@media (prefers-reduced-motion:reduce){.nws-ad-btn,.nws-ad-pic img{transition:none}.nws-ad:hover .nws-ad-pic img{transform:none}}'
+      '@media (prefers-reduced-motion:reduce){.nws-ad-btn,.nws-ad-pic img{transition:none}@media (hover:hover) and (pointer:fine){.nws-ad:hover .nws-ad-pic img{transform:none}}}'
     ].join('');
     document.head.appendChild(css);
 

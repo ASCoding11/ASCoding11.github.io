@@ -35,6 +35,51 @@ mint
 dill
 juniper
 --- 30
+Joe
+Tiger
+Bailey
+Stella
+Marie
+Ruby
+Chip
+Brandy
+Sherry
+Pearl
+blueberry
+strawberry
+lemon
+plum
+mango
+kiwi
+ham
+cookie
+cinnamon
+rose
+margarita
+chuck
+herb
+Daisy
+lavender
+violet
+chili
+taco
+coriander
+Victoria
+parsley
+mars
+curry
+muffin
+Tea
+maple
+poppy
+vanilla
+lime
+fig
+rye
+barb
+cayenne
+Clover
+Chardonnay
 
 [gem]
 saffron
@@ -54,8 +99,8 @@ Chardonnay
 Margaux
 Tawny
 Ruby
-Cristal
-Dom|Dom Perignon
+Cristal|crystal|crystal light|krystal
+Dom|Dom Perignon|dom perignon champagne
 Porter
 Collins
 Gibson
@@ -65,15 +110,15 @@ Rosita
 Hugo
 Shandy|Shandi
 Toddy
-Bailey
-Jameson
+Bailey|baileys|baileys irish cream
+Jameson|jamesons
 Hennessy
 Remy
-Tito
+Tito|titos|titos vodka
 Midori
 Bud
 Beck
-Stella
+Stella|stella artois
 Sol
 Victoria
 Milo
@@ -99,10 +144,10 @@ Blondie
 Godiva
 Heinz
 Campbell
-Marie
+Marie|marie callender|marie biscuit|marie callenders
 Florentine
 Chelsea
-Melba
+Melba|peach melba|melba toast
 Margherita
 Wellington
 Rachel
@@ -178,3 +223,118 @@ Colomba
 Yuzu
 Kurumi
 Imli
+joe|cup of joe|sloppy joe|trader joes|joes
+Pearl|pearl onion|pearls|pearl barley|tapioca pearl
+Nan|naan|naan bread
+Alexander|brandy alexander
+Cosmo|cosmopolitan
+Vesper|vesper martini
+Cara|cara cara|cara cara orange
+Dot|dots|dippin dots
+Bella|baby bella|portabella|portobello|bella mushroom|baby bella mushroom
+Rollo|rolo|rolos
+Colin|colin the caterpillar|colin the caterpillar cake
+Marge|marg|margarine|margerine
+Alphonso|alfonso|alphonso mango
+Flora|flora margarine
+Valentina|valentina hot sauce
+Miller|miller lite|miller beer
+Murphy|murphys|murphy's stout
+Estrella|estrella damm|estrella beer
+Tiger|tiger beer|tiger prawn|tiger bread
+Andre|andre champagne
+Josh|josh wine|josh cellars
+Dasani|dasani water
+Skippy|skippy peanut butter
+Pebbles|fruity pebbles|cocoa pebbles
+Tea|téa
+Mimosa
+Rosella|roselle
+Clover|clover honey
+Carmel|caramel
+Tequila
+Champagne
+Syrah
+Alize
+Shad
+Link|sausage link
+Fritz|fritz kola
+Devon
+Maki
+Tamari
+Dagwood|dagwood sandwich
+Daisy|daisy sour cream
+Cheri|cherie|mon cheri
+madeleine|madeline|madelaine
+caesar|cesar
+brie|bree
+jack|jack daniels|jack daniel|monterey jack|colby jack|pepper jack|jack cheese|jack link
+clementine|clem|clementines
+reuben|rueben|reuben sandwich
+frank|frankfurter|franks|franks red hot
+margarita|marguerita|margarite|marg arita
+pepper|dr pepper
+saffron|safron
+graham|graham cracker|graham crackers
+colby|kolby|colby cheese
+chili|chilli
+mcintosh|mackintosh|macintosh
+basil|bazil
+rosemary|rose mary
+sage|sayge
+juniper|juniper berry
+benedict|eggs benedict
+napoleon|napoleon brandy
+charlotte|charlotte russe|charlotte potato
+margarita|margherita pizza
+ginger|ginger ale|ginger beer
+caesar|cesar salad|caesar salad
+benedict|eggs benny
+alfredo|fettuccine alfredo
+
+[drop]
+kit kat|kit
+clark
+henry
+arnold
+shirley
+wendy
+debbie
+lorna
+johnny
+dean
+baby ruth
+earl
+suzette
+olivia
+colette
+paco
+olive oyl
+huck finn
+collard
+bosc
+twix
+skittles
+pepsi
+cod
+oat
+swiss
+feta
+gouda
+hershey
+tofu
+stevia
+waffles
+pancake
+cola
+kit kat
+bass
+sesame
+rice
+snickers
+biscuit
+pudding
+cupcake
+madeline
+cesar
+bree

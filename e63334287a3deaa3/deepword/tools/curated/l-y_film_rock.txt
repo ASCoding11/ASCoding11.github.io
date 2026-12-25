@@ -14,27 +14,33 @@ Jungle Cruise
 Jumanji: The Next Level
 Nacho Libre
 --- 10
+Kung Fu Panda 2
+The Super Mario Galaxy Movie
 San Andreas
 Goosebumps
 Central Intelligence
 Red Notice
 Rampage
-Kung Fu Panda 2
 Black Adam
+Kung Fu Panda 3
 Tooth Fairy
 The Game Plan
-Kung Fu Panda 3
+Kung Fu Panda 4
+Fast Five
+Furious 7
 The Fate of the Furious
+Hobbs & Shaw
 Skyscraper
 Gulliver's Travels
-Kung Fu Panda 4
-Furious 7
-Hobbs & Shaw
-Fast Five
+The Scorpion King
+Hercules
+--- 30
 Race to Witch Mountain
 DC League of Super-Pets
-The Scorpion King
---- 30
+Red One
+Baywatch
+The Mummy Returns
+Fast & Furious 6
 
 [gem]
 Be Kind Rewind
@@ -48,7 +54,7 @@ The NeverEnding Story III
 Doom
 Faster
 Baywatch
-Fast X
+Fast X|fast 10|fast and furious 10
 The Smashing Machine|Smashing Machine
 Moana (live action)|Moana live action
 Tropic Thunder
@@ -66,3 +72,38 @@ Ice Age
 Don't Worry, He Won't Get Far on Foot|Dont Worry He Wont Get Far on Foot
 Tenacious D Post-Apocalypto|Post-Apocalypto
 Kung Fu Panda Holiday
+Zootopia 2|zootropolis 2
+Walk Hard: The Dewey Cox Story|walk hard|dewey cox
+Jumanji: Welcome to the Jungle|jumanji 2|welcome to the jungle
+Jumanji: The Next Level|next level|jumanji next level|the next level
+Jumanji Open World|jumanji 4|open world
+Kung Fu Panda|kung fu panda 1
+The Super Mario Bros. Movie|mario|super mario|super mario bros|mario bros movie|mario brothers|super mario brothers|super mario bros 1
+The Super Mario Galaxy Movie|mario galaxy movie|super mario galaxy|mario galaxy|mario 2|super mario bros 2|mario movie 2
+San Andreas|san andres|san andreas fault
+Fast Five|fast and furious|fast 5
+Fast & Furious 6|fast 6|furious 6|fast and the furious 6
+Furious 7|fast 7
+The Fate of the Furious|furious 8|fast and the furious 8
+Gulliver's Travels|guliver|gulliver|gullivers travel
+Hobbs & Shaw|fast and furious hobbs and shaw
+Race to Witch Mountain|witch mountain
+DC League of Super-Pets|league of super pets|dc super pets|league of superpets
+The House with a Clock in Its Walls|the house with the clock in its walls|the house with a clock in the wall|house with a clock
+Journey 2: The Mysterious Island|journey 2|mysterious island|journey to the mysterious island|journey to the center of the earth 2
+The NeverEnding Story III|neverending story 3|the neverending story 3
+The Mummy Returns|the mummy 2|mummy 2
+G.I. Joe: Retaliation|gi joe|g i joe
+Ice Age: Continental Drift|ice age 4
+Weird: The Al Yankovic Story|weird al|weird|weird al movie
+Red One|red 1
+Goosebumps 2 Haunted Halloween|goosebumps 2
+The Rundown|welcome to the jungle the rundown
+Tenacious D in The Pick of Destiny|pick of destiny|the pick of destiny|tenacious d|tenacious d movie
+The Scorpion King|the scorpian king|scorpian king
+Moana|moana 1
+Hercules|hercules the rock
+Fast Five|fast and the furious|the fast and the furious
+
+[drop]
+kingsman the blue blood

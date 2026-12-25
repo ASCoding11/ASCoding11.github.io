@@ -449,7 +449,7 @@ body.touch #banner span{font-size:13px}
 <script src="../keybinds.js"></script>
 <script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
 <script src="../autores.js"></script>
 <script src="../colyseus.js"></script> <!-- the game relay: online rooms go through it (see README) -->
 <script src="../netrelay.js"></script>
@@ -2005,7 +2005,7 @@ function finishRun(total){
 }
 function showAllDone(){
   sfx('finish');cheerFx(me.x,me.y+2,me.z,100);
-  showResults('All 25 cleared!',golds()+' gold medals so far. Try a full run: every level on one clock.','★ '+totalStars()+' / 75',[], 'levels');
+  showResults('All 25 cleared!',golds()+(golds()===1?' gold medal':' gold medals')+' so far. Try a full run: every level on one clock.','★ '+totalStars()+' / 75',[], 'levels');
 }
 // After a fall or a hazard: back to the start of the level a moment later.
 function onDeath(){

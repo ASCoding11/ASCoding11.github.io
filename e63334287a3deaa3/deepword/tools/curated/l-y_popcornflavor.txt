@@ -30,6 +30,66 @@ birthday cake
 sriracha
 cheddar jalapeno
 lime
+plain
+salted caramel
+Sweet and salty
+bbq
+--- 30
+caramel and cheddar
+honey
+chili powder
+Garlic powder
+Tajin
+marshmallows
+hot cheetos
+peanut butter
+oreo
+vinegar
+Butter and salt
+nacho cheese
+pizza
+olive oil
+candy
+cotton candy
+Paprika
+black pepper
+Vanilla
+strawberry
+Spicy
+Toffee
+cherry
+green apple
+rainbow
+chili flakes
+Salt and pepper
+Oil
+Garlic butter
+Sour cream
+coconut oil
+nutella
+sprinkles
+Blueberry
+Ketchup
+Coffee
+maple syrup
+skittles
+Cheese powder
+Banana
+peanuts
+coconut
+grape
+Orange
+Lemon
+white chocolate
+pumpkin spice
+mustard
+Watermelon
+Garlic parmesan
+pretzel
+Bubblegum
+blue cheese
+Feta
+Cayenne
 
 [gem]
 nutritional yeast
@@ -42,12 +102,12 @@ brown butter
 Buffalo|buffalo sauce
 Sour cream and chive
 Honey mustard
-Sweet and salty
+Sweet and salty|sweet and salted|salty and sweet|sweet n salty|sweet and salt
 Butter toffee
 Cheddar ranch
 Key lime pie|key lime
 Lemon
-Orange
+Orange|orange popcorn
 Watermelon
 Blueberry
 Banana
@@ -82,7 +142,7 @@ Cake batter
 Cheesecake
 Banana split
 Apple pie
-Caramel apple
+Caramel apple|toffee apple
 Candy apple
 Churro
 Snickerdoodle
@@ -92,7 +152,7 @@ Flamin Hot
 Takis
 Crushed potato chips|potato chips
 Honey BBQ
-Sweet chili
+Sweet chili|sweet chilli|thai sweet chili
 Teriyaki
 Kimchi
 Gochujang
@@ -113,7 +173,7 @@ Smoked salt
 Maple bacon
 Bacon cheddar
 Hot honey
-Honey roasted
+Honey roasted|honey roast
 Cracker Jack
 Fiddle Faddle
 Poppycock
@@ -130,7 +190,7 @@ Margarine
 Clarified butter
 Lawry's|lawrys seasoned salt
 Mrs. Dash|mrs dash
-Cheese powder
+Cheese powder|cheese dust
 Kernel Season's|kernel seasons
 MSG
 Chaat masala
@@ -149,7 +209,7 @@ Lucas|lucas candy powder
 Tapatio
 Valentina
 Cholula
-Frank's RedHot|franks red hot
+Frank's RedHot|franks red hot|franks
 Tabasco
 Ketchup
 Sweet and sour
@@ -164,7 +224,7 @@ Jalapeno ranch
 Spicy cheddar
 Brie
 Rice Krispie treat|rice krispie treats
-Hot chocolate
+Hot chocolate|hot cocoa
 Eggnog
 Candy corn
 Pumpkin
@@ -182,7 +242,7 @@ Sour Patch Kids
 Swedish Fish
 Sno-Caps|sno caps
 Goobers
-Whoppers
+Whoppers|whoppers malted milk balls
 Hot Tamales
 Mike and Ike|mike and ikes
 Jelly Belly|jelly beans
@@ -212,7 +272,6 @@ Smoked cheddar
 Cheddar bacon ranch
 Ghost pepper cheddar
 Movie butter topping
-Caramel corn
 Almond Roca
 Pecan pie
 Sweet potato pie
@@ -234,15 +293,11 @@ Malt powder|malted milk
 Ovaltine
 Milo
 Horlicks
-Whoppers malted milk balls
 Kettle corn spice
 Chili crisp
 Lao Gan Ma
-Shichimi
 Ranch powder
-Hidden Valley ranch
 Cheetos dust|cheeto dust
-Hot Cheetos dust
 Chili oil
 Harissa
 Berbere
@@ -250,3 +305,92 @@ Dukkah
 Ras el hanout
 Baharat
 Chimichurri
+Butter and salt|salt and butter|salted butter|buttery salt
+Spicy|hot and spicy|hot|spice
+Salt and pepper|salt & pepper
+Oil|cooking oil|vegetable oil
+Olive oil and sea salt|olive oil and salt
+Rosemary and olive oil|olive oil and rosemary
+Fruity|tutti frutti|fruit
+Bubblegum|bubble gum
+Pina colada
+Tiramisu
+Caramel pecan|caramel nut
+Chicken salt
+Marmite|vegemite
+Cheese and onion|cheese & onion
+All dressed
+Chocolate caramel|chocolate and caramel
+Worcestershire sauce|worcester sauce
+Cinnamon Toast Crunch
+sriracha|buffalo wing sauce
+kettle corn|kettle popcorn|kettle|kettlecorn|ketel corn
+caramel|caramel popcorn|toffee popcorn|popcorn ice cream|caramel corn|karamel|carmel|carmel corn|carmelcorn|carmel popcorn|caramal|caramelized
+soy sauce|soy sauce butter popcorn
+strawberry|strawberry popcorn
+chocolate|chocolate popcorn|milk chocolate popcorn|choc
+white cheddar|white cheddar popcorn|white chedder
+cheese|cheddar popcorn|cheese popcorn|cheddar cheese popcorn|cheesy|chedder|chedder cheese
+cotton candy|cotton candy popcorn
+black pepper|black pepper popcorn
+caramel and cheddar|chicago mix popcorn|chicago style|cheese and caramel|caramel and cheese|caramel cheddar|caramel cheese|cheddar and caramel|cheddar caramel|chicago
+rainbow|rainbow popcorn
+old bay|old bay seasoning
+celery salt|celery salt seasoning
+Everything bagel seasoning|bagel seasoning
+hot cheetos|hot cheetos dust|cheetos|cheeto
+ranch|hidden valley ranch|ranch dressing
+seasoning|popcorn seasoning
+Togarashi|shichimi
+Agave nectar|agave|agave syrup
+salt|salty|sault
+movie theater butter|movie theater|double butter|movie butter|movie theatre|movie theater popcorn
+chili flakes|chilli|chile flakes|chillies
+bbq|barbeque|barbecue sauce|bbq sauce
+cheddar jalapeno|jalapeno cheddar|jalapeno cheese|cheddar and jalapeno
+dill pickle|pickle|pickles
+cajun seasoning|cajun|cajun spice
+curry powder|curry
+onion powder|onion
+maple syrup|golden syrup|maple surup
+salted caramel|sea salt and caramel|sea salt caramel|salty caramel
+butter|light butter|melted butter|buter|hot butter|lots of butter
+plain|original|natural|homestyle|air popped|nothing|regular|no butter
+loaded baked potato|baked potato
+cinnamon|sugar and cinnamon|cinammon
+parmesan|parmesean|parmasean
+jalapeno|jalepeno|halapeno
+m&ms|m and m
+sour cream and onion|sourcream and onion
+candy|sweets|candies
+truffle|truffle butter
+sugar|sugary
+nutritional yeast|yeast
+pumpkin spice|pumpkin spiced
+
+[drop]
+captain crunch|cinnamon toast crunch
+popcorn
+microwave popcorn
+popcorn balls
+flavored popcorn
+candy covered popcorn
+kettle popcorn
+caramel popcorn
+soy sauce butter popcorn
+strawberry popcorn
+chocolate popcorn
+milk chocolate popcorn
+white cheddar popcorn
+cheddar popcorn
+cheddar cheese popcorn
+orange popcorn
+cotton candy popcorn
+black pepper popcorn
+chicago mix popcorn
+rainbow popcorn
+old bay seasoning
+celery salt seasoning
+bagel seasoning
+popcorn seasoning
+agave

@@ -35,6 +35,7 @@ aerials
 sky surfing
 paramotoring
 --- 30
+Aerobatics
 
 [gem]
 speed flying
@@ -73,7 +74,7 @@ Three metre springboard
 Stunt flying
 Aerobatic team flying
 Freestyle trampoline
-Aerobatics|aerobatic flying
+Aerobatics|aerobatic flying|aerobatic
 Formation flying
 Glider racing|sailplane racing
 Cross country paragliding
@@ -85,12 +86,12 @@ Parachuting|sport parachuting
 Style and accuracy parachuting
 Pylon racing
 Seaplane racing
-Helicopter flying sport|helicopter championships
+Helicopter flying sport|helicopter championships|helicopter flying|helicopter racing
 Ultralight flying|ultralight aviation
-Gyrocopter flying|autogyro flying
+Gyrocopter flying|autogyro flying|gyrocopter
 Hopper ballooning
 Cluster ballooning
-Airship racing
+Airship racing|blimp racing
 Trampolining
 Tumbling
 Trampwall
@@ -115,7 +116,7 @@ Pigeon racing
 Falconry
 Kiteboarding
 Paramotor racing
-Jetpack flying|jetpack racing
+Jetpack flying|jetpack racing|jetpack
 Jet suit racing
 Hoverbike racing
 Air taxi racing|airspeeder racing
@@ -125,20 +126,20 @@ Aerobatic gliding|glider aerobatics competition
 Ridge soaring
 Thermal soaring
 Slope soaring
-RC plane flying|radio controlled flying
+RC plane flying|radio controlled flying|rc planes|remote control planes|rc airplanes
 Model aircraft flying
 Model rocketry|rocketry
-Paper airplane throwing|paper plane contest
-Space diving
-HALO jumping|high altitude skydiving
-Tandem skydiving
+Paper airplane throwing|paper plane contest|paper airplanes|paper plane throwing|paper airplane contest
+Space diving|stratosphere jump
+HALO jumping|high altitude skydiving|halo jump
+Tandem skydiving|tandem jump
 Swooping
 Vertical formation skydiving
 Canopy relative work
-Wind tunnel flying|bodyflight
+Wind tunnel flying|bodyflight|vertical wind tunnel
 Freefall|free fall
 Reverse bungee
-Canyon swing
+Canyon swing|giant swing
 Bungee trampoline
 Balloon jumping
 Hot air balloon racing
@@ -159,15 +160,15 @@ Waterskiing jumps|water ski jump
 Platform high diving
 Cliff jumping competition
 Highline freestyle
-Tight wire walking|tightrope walking|high wire walking
+Tight wire walking|tightrope walking|high wire walking|tightrope|tight rope|high wire
 Wire walking
 Aerial silk dancing
 Air sports|airsports
-Aviation sport|sport aviation
+Aviation sport|sport aviation|flying|flying planes|plane flying
 Balloon flying|ballooning
-Air show flying|airshow flying
+Air show flying|airshow flying|airshow|air show
 Precision flying
-Aerial navigation rally|air rally
+Aerial navigation rally|air rally|rally flying
 Gas balloon racing|Gordon Bennett Cup
 Hang gliding aerobatics
 Paragliding accuracy
@@ -182,7 +183,7 @@ Wingsuit acrobatics
 Skyboarding
 Sky dancing
 Zip line racing
-Rope swinging
+Rope swinging|swinging
 Trampoline parkour
 Aerial pole
 Dunking|slam dunk contest
@@ -194,3 +195,26 @@ Proximity flying
 Kite flying competition
 Indoor kite flying
 Kite ballet
+Red Bull Flugtag|flugtag|birdman rally
+High ropes|ropes course|high ropes course|treetop trekking
+RC helicopter flying|rc helicopters|rc helicopter
+Still rings|rings|gymnastic rings
+Extreme pogo|pogo|pogo sticking|pogo stick
+wingsuit flying|wing suit|wing suiting
+kite flying|kiting|kites
+skydiving|parachute|parachute jumping|skydive|ski diving|paratrooping
+sky surfing|air surfing
+Aeromodelling|model aircraft|model airplanes|model planes
+Microlight flying|microlighting|ultralights
+air racing|airplane racing
+gliding|sailplane|sailplaning
+drone racing|drone flying|drones|fpv racing
+hang gliding|hang glide
+paragliding|paraglide
+parasailing|parascending|parakiting|parasail
+ziplining|zip wire|flying fox|zip line
+hot air ballooning|hot air balloon|balloon rides
+trampoline|trampolines
+
+[drop]
+acrobatics|aerobatics

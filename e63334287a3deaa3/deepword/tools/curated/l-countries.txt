@@ -228,16 +228,6 @@ eswatini
 east timor
 cape verde
 
-[deep]
-# Nothing to write: the deep countries have weight 1 or 2 in prompts.js, so they are deep because no said line
-# names them. They are, by region: Benin, Burundi, Cape Verde, the Central African Republic, Comoros, the Republic
-# of the Congo, Equatorial Guinea, Eritrea, Eswatini, Gabon, Gambia, Guinea, Guinea-Bissau, Lesotho, Liberia,
-# Malawi, Mauritania, Sao Tome and Principe, Togo - Antigua and Barbuda, Belize, Dominica, Grenada, Guyana, Saint
-# Kitts and Nevis, Saint Lucia, Saint Vincent and the Grenadines, Suriname - Kiribati, the Marshall Islands,
-# Micronesia, Nauru, Palau, the Solomon Islands, Tonga, Vanuatu - Brunei, East Timor, Tajikistan, Turkmenistan -
-# Andorra, San Marino. A prompt file's [said] brings one back up where it is an ordinary answer (Tonga on the
-# Pacific, Belize under B).
-
 [add]
 # ---- three countries the list was missing (the other three of the United Kingdom)
 Scotland|scottland|scotand|scotlend
@@ -438,6 +428,7 @@ san marino|republic of san marino|san merino|san mareno
 liechtenstein|lichtenstien|liechtenstien|leichenstein|lechtenstein|liechtenstine|liktenstein
 aruba|arruba|auruba
 curacao|curasao|curaco
+Bosnia and Herzegovina|herzegovina
 
 [drop]
 # No answer is dropped. These are spellings that came with the data and are not a name of the country (see the

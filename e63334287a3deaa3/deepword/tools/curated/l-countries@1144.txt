@@ -44,3 +44,108 @@ Cape Verde
 
 [add]
 India
+usa
+french republic
+uk
+brasil
+austrailia
+russian federation
+korea
+republic of argentina
+southafrica
+hellenic republic
+portugual
+holland
+sweeden
+kingdom of norway
+newzealand
+tailand
+phillipines
+isreal
+ukrain
+republic of finland
+republic of iceland
+chili
+republic of colombia
+venezuala
+republic of cuba
+ethopia
+malasia
+northkorea
+republic of china
+czechia
+rumania
+republic of croatia
+republic of serbia
+slovak republic
+slo
+republic of estonia
+luxemburg
+bosnia
+rks
+moldavia
+republic of armenia
+azerbajan
+kazakstan
+uzbekstan
+mongola
+nipal
+kampuchea
+lao
+southsudan
+federal republic of somalia
+tanzinia
+ruanda
+nambia
+botswanna
+republic of chad
+democratic republic of the congo
+gabonese republic
+sierraleone
+republic of liberia
+republic of the gambia
+eritria
+djbouti
+lesoto
+swaziland
+maritius
+seychelle
+union of the comoros
+cabo verde
+eq guinea
+car
+equador
+paraguy
+uraguay
+republic of panama
+costarica
+republic of nicaragua
+republic of honduras
+elsalvador
+guatamala
+belieze
+republic of haiti
+dominican
+bahama
+barbadoes
+st lucia
+antigua
+saint vincent
+republic of fiji
+western samoa
+solomons
+kirabati
+tuv
+republic of naoero
+republic of palau
+federated states of micronesia
+marshall island
+sanmarino
+lichtenstein
+andora
+country of aruba
+curocao
+cook group
+nieu
+sint martin
+scottland

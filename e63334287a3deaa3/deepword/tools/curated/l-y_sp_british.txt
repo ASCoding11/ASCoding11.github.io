@@ -20,7 +20,6 @@ croquet
 boxing
 field hockey
 rowing
-polo
 hurling
 gaelic football
 bowls
@@ -41,7 +40,7 @@ bog snorkelling
 
 [add]
 clout archery
-motocross|scrambling|scrambles
+motocross|scrambling|scrambles|motorcross
 cross country running|cross country
 hare and hounds|paper chase
 hurdles|hurdling
@@ -61,7 +60,6 @@ hunter trials
 rallycross
 hovercraft racing
 bicycle polo|cycle polo
-polocrosse
 catch wrestling|catch as catch can
 clay pigeon shooting|trap shooting
 sporting clays
@@ -90,11 +88,44 @@ Atherstone ball game
 Alnwick Shrovetide football
 Sheffield rules football
 clock golf
-sheaf toss
+sheaf toss|tossing the sheaf
 weight for distance
 flat racing|horse racing
-association football|football
-rugby football
 Gaelic handball|Irish handball
 lawn bowls|flat green bowls
 underwater hockey|octopush
+British bulldog|bulldog
+Highland dancing|highland dance
+Irish dancing|irish dance|riverdance|irish step dancing
+Racketball|squash 57
+Shuffleboard|shovelboard|shove board
+Coarse fishing
+soccer|association football|soccer football
+rugby|rugby football
+tennis|lawn tennis
+field hockey|hockey
+caber toss|caber tossing
+english billiards|billiards
+canoe polo|kayak polo
+motorcycle trials|trials
+pancake racing|pancake race
+crown green bowls|crown green bowling
+bowls|bowling green|lawn bowling
+dwile flonking|dwyle flunking|dwile flunking
+welly wanging|welly throwing|welly boot throwing
+cricket|test cricket
+dog agility|agility
+crufts|dog shows|dog show
+golf|golfing
+croquet|croket|crocket
+the hundred|100 ball cricket
+squash|squash rackets
+rackets|racquets
+rowing|boat racing
+
+[drop]
+lawn tennis
+real tennis
+newmarket
+flyball trials
+sidecar racing trials

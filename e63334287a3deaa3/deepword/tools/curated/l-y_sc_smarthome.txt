@@ -35,6 +35,37 @@ tablet
 Google Home
 Christmas lights
 --- 30
+stove
+shower
+light switch
+clock
+lamp
+smoke detector
+trash can
+mirror
+Front door
+lawn mower
+faucet
+air fryer
+kettle
+grill
+freezer
+router
+laptop
+remote control
+Bathtub
+printer
+game console
+toaster
+car
+water bottle
+Desk
+Sofa
+gate
+stereo
+toothbrush
+sink
+picture frame
 
 [gem]
 sprinklers
@@ -61,9 +92,9 @@ Formula maker|baby formula maker
 Light bulb|smart bulb
 Floodlight
 Floodlight camera
-Outdoor lights
+Outdoor lights|outside lights|outdoor light
 Landscape lighting
-String lights
+String lights|fairy lights
 Pathway lights
 Pool pump
 Pool cleaner|robot pool cleaner
@@ -90,7 +121,7 @@ Homepod
 Homepod mini
 Sonos speaker|sonos
 Google nest mini
-Nest thermostat
+Nest thermostat|google nest thermostat
 Ecobee
 Ring camera
 Arlo camera|arlo
@@ -104,7 +135,7 @@ Adt alarm|adt
 Vivint
 Roborock
 Eufy
-Dyson fan
+Dyson fan|dyson
 Hue lights
 Lifx
 Govee lights
@@ -116,14 +147,14 @@ Myq garage
 Rachio
 Ring alarm
 Wine fridge|wine cooler
-Beverage fridge
+Beverage fridge|drinks cooler|drinks fridge
 Range|smart range
-Cooktop
+Cooktop|hob|induction hob|electric hob
 Induction cooktop
 Wall oven
 Espresso machine
 Bread maker
-Stand mixer
+Stand mixer|mixer
 Food processor
 Juicer
 Instant pot
@@ -136,21 +167,21 @@ Garbage disposal
 Trash compactor
 Bidet
 Toilet seat|smart toilet seat
-Bathtub
-Towel warmer
-Heated floor|floor heating
+Bathtub|bath|tub
+Towel warmer|towel rail|heated towel rail
+Heated floor|floor heating|underfloor heating
 Radiator valve
 Radiator
 Heat pump
 Boiler
-Central heating
+Central heating|heating|heating system|heat
 Bathroom fan
 Attic fan
 Whole house fan
 Window air conditioner|window ac
 Mini split
 Smart vent|vents
-Electric blanket
+Electric blanket|heated blanket
 Heated mattress pad
 Bed cooler
 Sleep number bed
@@ -160,13 +191,13 @@ Bluetooth speaker
 Wireless speaker
 Chromecast
 Xbox
-Playstation
-Home theater
+Playstation|ps5|ps4
+Home theater|home cinema
 Surround sound
 Av receiver|receiver
 Amplifier
 Radio
-Digital piano
+Digital piano|piano|keyboard piano
 Chandelier
 Pendant light
 Floor lamp
@@ -199,7 +230,7 @@ Lockbox
 Package box
 Garage
 Driveway gate
-Front door
+Front door|door|smart door|doors
 Sliding door
 Patio door
 Shutters
@@ -219,7 +250,7 @@ Electric toothbrush
 Hair dryer
 Hair straightener
 Curling iron
-Makeup mirror
+Makeup mirror|vanity mirror
 Bathroom mirror
 Shower head
 Steam shower
@@ -254,7 +285,7 @@ Peloton
 Tonal
 Punching bag
 Blood pressure monitor
-Thermometer
+Thermometer|smart thermometer
 Pulse oximeter
 Pill dispenser
 Cpap machine
@@ -279,7 +310,7 @@ Smart display
 Video intercom
 Keyless entry
 Blackout curtains
-Smart glass|smart windows
+Smart glass|smart windows|meta glasses|ray ban metas
 Sump pump
 Well pump
 Gas meter
@@ -292,52 +323,45 @@ Fire sprinklers
 Garage parking sensor
 Garage light
 Electric bike|e bike
-Home robot
+Home robot|household robot
 Amazon astro
 Gutter cleaning robot
 Snow blower
 Bixby
 Cortana
-Google assistant
+Google assistant|gemini|google gemini
 Homekit
 Smart ring
-Smart mirror
 Baby scale
 Smart crib mattress
 Bassinet monitor
 Night vision camera
 Doorbell chime
 Door chime
-Smart key
+Smart key|key|keys|car key
 Ceiling speakers
 Smart lightbulb strip|light strip
 Smart pen
-Smart thermometer
-Smart water bottle
-Smart cup
+Smart cup|cup
 Smart fork
-Smart pan
+Smart pan|pan|frying pan
 Smart pot
 Smart plate
-Smart bin
 Smart blinds motor
 Robot arm
 Robot chef
 Robot dog
-Smart garden
 Hydroponics system
 Smart bird bath
 Smart hot water bottle
-Smart shower
-Smart sink
-Smart cabinet
+Smart sink|sink|kitchen sink
+Smart cabinet|cabinet|cupboard|cabinets
 Smart bed frame
 Smart cradle
 Smart baby rocker
 Smart pacifier
 Smart diaper
-Smart sock|owlet
-Owlet sock
+Smart sock|owlet|owlet sock
 Nest protect
 Nest cam
 Nest doorbell
@@ -353,19 +377,117 @@ Airtag
 Smart luggage
 Smart collar
 Gps dog collar
-Smart cat flap
+Smart cat flap|cat flap|cat door
 Smart aquarium heater
-Smart wall switch
-Smart button
+Smart wall switch|smart dimmer switch
+Smart button|button
 Smart dial
 Touch panel
 Wall tablet
 Control panel
 Smart garage hub
-Smart kettle
-Smart toaster
 Smart coffee grinder
 Smart tea maker
 Smart bottle opener
 Smart wine opener
 Smart fridge magnet
+Candle|candles|led candle|flameless candle|electric candle
+Appliances|kitchen appliances|appliance|home appliances
+VR headset|oculus|meta quest|virtual reality headset
+Soap dispenser|automatic soap dispenser
+Cable box|tv box|set top box|sky box
+Digital calendar|calendar|skylight calendar|wall calendar
+Heating pad|electric heating pad
+Massage gun|massager
+Electric shaver|razor|shaver|electric razor
+Air freshener|plug in air freshener|glade plug in
+Peephole|peep hole|smart peephole|door viewer
+Swimming pool
+Plant waterer|self watering plant pot|plant watering system|automatic plant waterer
+Teddy bear
+Lava lamp
+Dog collar|smart dog collar
+Mini fridge
+Robot|robots|robot butler
+Furby
+TiVo|dvr
+Tado
+Hive|hive thermostat|hive heating
+Doorknob|door knob|door handle
+Extension cord|extension lead
+Surge protector
+HVAC|hvac system
+Garden hose|hose
+Chair|smart chair
+Rain gauge
+Toys|toy
+Security light|security lights
+Exercise equipment|exercise machine|gym equipment
+Nintendo Switch|nintendo
+lights|bulb|bulbs|smart light|smart lights|bedroom lights|bedroom light|kitchen lights|kitchen light|light fixtures|led light bulb
+TV|television|telly|smart tv|tv screen|televisions
+thermostat|smart thermostat
+doorbell|smart doorbell|door bell camera
+speaker|smart speaker|speakers
+refrigerator|smart fridge|smart refrigerator
+Alexa|amazon alexa|alexa speaker|alexa echo|amazon
+Google Home|google|google nest|hey google|ok google|google speaker
+vacuum|vacuum cleaner|hoover|robot hoover|robot vacuum cleaner|irobot|smart vacuum|cleaning robot|robot cleaner|shark vacuum
+phone|telephone|cell phone|mobile phone|mobile|iphone|smartphone|smart phone
+door lock|smart lock|deadbolt|dead bolt
+security camera|cctv|cctv camera|smart camera|surveillance camera
+burglar alarm|house alarm|home security|security|security alarm|home alarm
+oven|smart oven
+washing machine|smart washer|clothes washer|laundry machine|washer dryer|smart washing machine
+microwave|smart microwave
+dryer|tumble dryer|tumble drier|clothes dryer
+watch|smart watch|smartwatch|apple watch
+plug|socket|plug socket|smart socket|electrical outlet|wall plug
+blinds|roller blind|roller blinds|window blind
+coffee maker|coffee machine|coffee pot|keurig|nespresso
+air conditioner|air conditioning|ac unit|aircon|air con|central air
+toilet|smart toilet
+tablet|ipad
+stove|cooker|smart stove
+oven hood|extractor fan|cooker hood|range hood|exhaust fan|vent hood
+faucet|tap|taps|kitchen tap|smart faucet
+shower|smart shower
+light switch|switch|switches|smart switch
+TV remote|remote control
+irrigation|watering system
+lawn mower|robot mower|mower|lawnmower|robot lawnmower|robotic mower
+pet feeder|cat feeder|automatic pet feeder|food bowl
+litter box|litter tray|litter robot|cat litter box
+fish tank|aquarium
+electric meter|smart meter|meter|electricity meter|energy meter
+router|wifi|wifi router
+trash can|bin|garbage can|rubbish bin|smart bin|garbage bin|dustbin
+picture frame|photo frame|digital frame|frame
+grill|bbq|barbecue|barbeque
+mailbox|letterbox|letter box|post box|mail slot
+motion sensor|sensor|sensors
+battery wall|battery|home battery
+smoke detector|fire alarm|smart smoke detector
+stereo|sound system|music system|music player|hi fi
+mug|coffee mug|smart mug
+bassinet|cot|baby crib|baby cot
+baby monitor|baby camera
+mop|vacuum mop
+window cleaner robot|window cleaner
+Fire Stick|fire tv|firestick|amazon fire stick
+game console|video game console
+LED strip lights|strip lights|led lights|leds
+water heater|hot water heater|hot water|hot water tank
+hot tub|jacuzzi
+kettle|smart kettle|electric kettle
+toaster|smart toaster
+mirror|smart mirror
+water bottle|smart water bottle
+kitchen scale|food scale
+garage door|garage opener
+monitor|computer monitor|screen
+clock|digital clock|wall clock|clock radio
+diffuser|oil diffuser|scent diffuser|essential oil diffuser
+plant pot|smart garden
+EV charger|tesla charger
+sprinklers|sprinkler

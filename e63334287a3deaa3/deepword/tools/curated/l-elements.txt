@@ -139,14 +139,6 @@ copernicium
 hafnium
 protactinium
 
-[deep]
-# Nothing to write: every element left over has weight 1 or 2 in prompts.js, so it is deep because no said line
-# names it. They are: yttrium, niobium, technetium, ruthenium, rhodium, indium, tellurium, lanthanum, cerium,
-# praseodymium, promethium, samarium, europium, gadolinium, terbium, dysprosium, holmium, erbium, thulium, lutetium,
-# hafnium, tantalum, rhenium, thallium, astatine, actinium, protactinium, neptunium, curium, berkelium, fermium,
-# mendelevium, nobelium, lawrencium, rutherfordium, dubnium, seaborgium, bohrium, hassium, meitnerium, darmstadtium,
-# roentgenium, copernicium, nihonium, flerovium, moscovium, livermorium.
-
 [add]
 # ---- spellings only (see the note at the top). Other names first, then slips of the pen.
 hydrogen|hydrogan|hyrdogen|hydorgen|hydrogne
@@ -266,6 +258,7 @@ moscovium|ununpentium|moscoviam|moscovuim|moskovium|element 115
 livermorium|ununhexium|livermoriam|livermoruim|livermoreum|element 116
 tennessine|ununseptium|tennessin|tennessene|tennisine|element 117
 oganesson|ununoctium|oganneson|oganessan|oganession|element 118
+tellurium|tellerium
 
 [drop]
 # Spellings that came with the data and are not names of the element.
@@ -274,5 +267,3 @@ niobium|columbite
 gadolinium|gad
 copernicium|ununnunium
 nihonium|ununnubium
-
-[show]

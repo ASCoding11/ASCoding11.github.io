@@ -95,6 +95,8 @@ body.inmenu #hud,body.inmenu #pauseBtn{visibility:hidden}
 .ghost:hover{background:rgba(255,255,255,.12)}
 .small{display:inline-flex;align-items:center;width:auto;padding:7px 14px;font-size:15px}
 body.touch .kbonly{display:none!important}
+body.touch .ib{width:42px;height:42px}
+body.pad #pauseKeys{display:none}
 .touchonly{display:none!important}
 body.touch .touchonly{display:revert!important}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(0,0,0,.18)}
@@ -185,6 +187,7 @@ table.box{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:14px}
 body.touch.playing #touch{display:block}
 #tStick{position:absolute;left:calc(var(--sx,14px) + env(safe-area-inset-left));bottom:calc(var(--sy,16px) + env(safe-area-inset-bottom));width:var(--js,130px);height:var(--js,130px);border-radius:50%;
   border:2px solid rgba(255,255,255,.6);background:radial-gradient(circle,rgba(255,255,255,.1),rgba(14,16,20,.45) 70%);pointer-events:auto;touch-action:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+#tStick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #tKnob{position:absolute;left:50%;top:50%;width:44%;height:44%;margin:-22% 0 0 -22%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#cfd6df 60%,#8b95a3);box-shadow:0 3px 8px rgba(0,0,0,.45);pointer-events:none}
 .tb{position:absolute;pointer-events:auto;touch-action:none;display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px solid rgba(255,255,255,.75);
   background:rgba(14,16,20,.45);color:#fff;font:400 16px var(--f-d);letter-spacing:.05em;padding:0;-webkit-user-select:none;user-select:none;box-shadow:0 3px 0 rgba(0,0,0,.35)}
@@ -400,6 +403,7 @@ body.notwo .mode.two .t{opacity:.6}
   <div class="ov" id="pauseOv" hidden>
     <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseT">
       <h2 id="pauseT">Paused</h2>
+      <div data-pad-list hidden></div>
       <dl class="keys kbonly" id="pauseKeys">
         <dt class="c1">P1</dt><dd><span data-kb="p1fwd p1left p1back p1right" data-kb-sep=" " data-kb-short></span> <span>drive</span> · <span data-kb="p1fire" data-kb-short></span> <span>fire</span> · <span data-kb="p1use" data-kb-sep=" / "></span> <span>pickup</span></dd>
         <dt class="c2">P2</dt><dd><span data-kb="p2fwd p2left p2back p2right" data-kb-sep=" " data-kb-short></span> <span>drive</span> · <span data-kb="p2fire" data-kb-sep=" / "></span> <span>fire</span> · <span data-kb="p2use" data-kb-sep=" / "></span> <span>pickup</span></dd>
@@ -428,6 +432,7 @@ body.notwo .mode.two .t{opacity:.6}
   </div>
 </div>
 <script src="../keybinds.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script src="../netsmooth.js"></script>
 <script id="core">
 /* Tank Duel core: the whole match (arena grid, tank and shell physics, rules and the bots) as plain functions on plain
@@ -1887,14 +1892,14 @@ addEventListener('keydown', function (e) {
   if ((code === 'Enter' || code === 'NumpadEnter') && !(e.target && e.target.closest && e.target.closest('button,a,input'))) onEnter();
 });
 addEventListener('keyup', function (e) { delete keys[e.code]; });
-addEventListener('blur', function () { keys = {}; TCH.jm = 0; TCH.fire = 0; touchOff(); });
+Controls.letGo(function () { keys = {}; TCH.jm = 0; TCH.fire = 0; touchOff(); });
 function seatIn(s) {
   var pre = 'p' + (s + 1), E = EDGE[s], pd = PADS[s];
   var h = function (a) { return KB.held(pre + a, keys) ? 1 : 0; };
   var I = { turn: h('right') - h('left'), drive: h('fwd') - h('back'), fire: E.fire, use: E.use, ja: 0, jm: 0 };
   if (pd) {
     if (pd.dl || pd.dr || pd.du || pd.dd) { I.turn = (pd.dr ? 1 : 0) - (pd.dl ? 1 : 0); I.drive = (pd.du ? 1 : 0) - (pd.dd ? 1 : 0); }
-    else if (pd.jm > 0.25) { I.ja = pd.ja; I.jm = Math.min(1, (pd.jm - 0.25) / 0.6); }
+    else if (pd.jm) { I.ja = pd.ja; I.jm = Math.min(1, pd.jm / 0.85); }
   }
   return I;
 }
@@ -1911,31 +1916,26 @@ function inputFor(pi) {
 }
 function clearEdges() { EDGE[0] = edge0(); EDGE[1] = edge0(); }
 
-var PADS = [null, null], PADP = [{}, {}];
+// Controllers (../controls.js): the first is P1, the second P2; alone, either one plays. In the menus the shared script moves through the buttons.
+var PADS = [null, null];
+var GPAD = Controls.pad({   // (PAD is the margin round the board)
+  playing: function () { return G.mode === 'play' && !KB.busy(); },
+  players: function () { return G.cfg && G.cfg.mode === '2p' ? 2 : 1; },
+  move: function () {},
+  buttons: { a: 'fire', rt: 'fire', b: 'use', x: 'use', rb: 'use' },
+  labels: { move: 'Point and drive', fire: 'Fire', use: 'Use pickup' },
+  pause: function () { pause(); },
+  resume: function () { resume(); },
+  first: '#resumeBtn,#againBtn,#botPlay,#botGo'
+});
 function pollPads() {
-  if (!navigator.getGamepads) return;
-  var list; try { list = navigator.getGamepads() || []; } catch (e) { return; }
-  var n = 0;
-  for (var i = 0; i < list.length && n < 2; i++) {
-    var gp = list[i]; if (!gp || !gp.connected) continue;
-    var bt = gp.buttons, ax = gp.axes[0] || 0, ay = gp.axes[1] || 0;
-    var pr = function (k) { return !!(bt[k] && (bt[k].pressed || bt[k].value > 0.5)); };
-    var st = { du: pr(12), dd: pr(13), dl: pr(14), dr: pr(15), ja: Math.atan2(ay, ax), jm: Math.hypot(ax, ay), fire: pr(0) || pr(7), use: pr(1) || pr(2) || pr(5), start: pr(9) };
-    var pv = PADP[n];
-    PADS[n] = st;
-    if (st.fire && !pv.fire) { press(n, 'fire'); if (G.mode !== 'play') padA(); }
-    if (st.use && !pv.use) press(n, 'use');
-    if (st.start && !pv.start) { if (G.mode === 'play' || G.mode === 'pause') togglePause(); else onEnter(); }
-    PADP[n] = st; n++;
+  GPAD.poll();
+  for (var n = 0; n < 2; n++) {
+    var q = GPAD.seat[n]; if (!q || G.mode !== 'play' || KB.busy()) { PADS[n] = null; continue; }
+    PADS[n] = { du: q.is.up, dd: q.is.down, dl: q.is.left, dr: q.is.right, ja: Math.atan2(q.y, q.x), jm: Math.hypot(q.x, q.y) };
+    if (q.hit.a || q.hit.rt) press(n, 'fire');
+    if (q.hit.b || q.hit.x || q.hit.rb) press(n, 'use');
   }
-  for (; n < 2; n++) { PADS[n] = null; PADP[n] = {}; }
-}
-function padA() {
-  if (G.mode === 'menu') startFromMenu(save.lastMode || 'bot');
-  else if (G.mode === 'over') again();
-  else if (G.mode === 'pause') resume();
-  else if (G.mode === 'help') closeHelp();
-  else if (G.mode === 'lobby') hostStart();
 }
 
 function setTouch(on) {

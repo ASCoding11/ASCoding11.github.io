@@ -22,6 +22,8 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;padding:0 16px 64px}
 .wrap{max-width:1040px;margin:0 auto}
+/* an iPhone turned sideways keeps the text its size (Safari blows some of it up otherwise) */
+@supports (-webkit-touch-callout:none){html{-webkit-text-size-adjust:100%}}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
@@ -53,8 +55,8 @@ h2{font-family:var(--display);font-weight:700;font-size:28px;letter-spacing:.03e
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:8px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--panel-2)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn:hover{border-color:var(--ink-2)}
-.btn.primary:hover{filter:brightness(1.08)}
+@media (hover:hover) and (pointer:fine){.btn:hover{border-color:var(--ink-2)}}
+@media (hover:hover) and (pointer:fine){.btn.primary:hover{filter:brightness(1.08)}}
 .note{font-size:13px;color:var(--ink-2)}
 
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
@@ -71,7 +73,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 .wordmark{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .nav{display:flex;gap:6px;flex-wrap:wrap}
 .nav a{font-family:var(--mono);font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink-2);padding:8px 12px;border-radius:8px;border:1px solid transparent}
-.nav a:hover{color:var(--ink);border-color:var(--line)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink);border-color:var(--line)}}
 .nav a[aria-current="page"]{color:var(--accent);border-color:var(--accent)}
 .topbar + header,.topbar + :where(main) > header{padding-top:40px}
 
@@ -91,7 +93,7 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 .cat-list a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;text-decoration:none}
 .cat-list a b{font-family:var(--display);font-size:21px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 .cat-list a span{color:var(--ink-2);font-size:14px;text-align:right}
-.cat-list a:hover b{color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.cat-list a:hover b{color:var(--accent)}}
 .cat .actions{margin-top:auto}
 
 /* ---------- category pages ---------- */
@@ -141,6 +143,6 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 .crumbs a{color:var(--accent);text-decoration:none}
 .related{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
 .related a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-decoration:none;height:100%}
-.related a:hover{border-color:var(--accent)}
+@media (hover:hover) and (pointer:fine){.related a:hover{border-color:var(--accent)}}
 .related b{display:block;font-family:var(--display);font-size:20px;letter-spacing:.02em;text-transform:uppercase}
 .related span{font-size:14px;color:var(--ink-2)}

@@ -32,6 +32,20 @@ Tissue
 Toilet paper
 Spit
 Ribbon
+Trash
+Cotton balls
+--- 30
+Dead leaves
+Newspaper
+Rope
+Roots
+Weeds
+Wool
+Thread
+Cardboard
+Stones
+Seaweed
+Vines
 
 [gem]
 Dryer lint
@@ -46,8 +60,8 @@ Tinsel
 [add]
 Pine straw
 Stems
-Acorn caps
-Seed fluff
+Acorn caps|acorns|acorn
+Seed fluff|fluff|fuzz
 Plant down
 Sedge
 Rushes
@@ -60,7 +74,7 @@ Raffia
 Excelsior
 Packing peanuts
 Bubble wrap
-Styrofoam
+Styrofoam|polystyrene
 Foam
 Sponge
 Kapok
@@ -69,7 +83,7 @@ Fleece
 Felt
 Flannel
 Silk
-Nylon
+Nylon|tights|pantyhose
 Lace
 Gauze
 Cotton swabs|q tips
@@ -77,20 +91,20 @@ Paper bag
 Egg carton
 Toilet paper roll|toilet paper tube
 Cereal box
-Magazine pages
+Magazine pages|magazine|magazines
 Envelopes
 Junk mail
 Sticky notes
-Tape
+Tape|masking tape
 Duct tape
 Cellophane
-Chip bag
+Chip bag|crisp packet|chips bag
 Bread bag
-Trash bag
+Trash bag|garbage bag
 Balloon
 Kite string
 Embroidery floss
-Fabric scraps
+Fabric scraps|scraps
 Fiberglass
 Mattress stuffing
 Stuffed animal stuffing
@@ -102,13 +116,13 @@ Twist ties
 Pipe cleaners
 Hair ties
 Drinking straws
-Cigarette butts
+Cigarette butts|cigarette|cigarettes|cigarette filters
 Alpaca fiber
 Goat hair
 Cow hair
 Squirrel fur
 Lizard skin
-Plant fibers
+Plant fibers|fiber|fibers|fibres
 Seed heads
 Oat straw
 Rice straw
@@ -147,8 +161,8 @@ Garland
 Gift wrap|wrapping paper
 Tissue paper
 Crepe paper
-Hamster bedding
-Wood shavings
+Hamster bedding|bedding
+Wood shavings|shavings|pencil shavings
 Pine shavings
 Cedar shavings
 Pocket lint
@@ -163,7 +177,7 @@ Eelgrass
 Seagrass
 Marsh grass
 Salt hay
-Stones
+Stones|rocks|rock
 Gravel
 Owl pellets
 Guano
@@ -197,7 +211,7 @@ Paper towel tube
 Thatch
 Paper clips
 Baling twine
-Leather scraps
+Leather scraps|leather
 Suede
 Feed sack
 Sawgrass
@@ -213,3 +227,54 @@ Broom straw
 Paintbrush bristles
 down|goose down
 wool|sheep wool
+Trash|garbage|litter|rubbish|junk
+Pine cones|pine cone
+Heather
+Brush|brushwood|shrubs|bushes|bush
+Plants|plant
+Bird spikes|anti bird spikes
+Face masks|mask|masks
+Bark chips
+Wool blanket
+Dry grass|dead grass|dried grass|long grass|tall grass|grass blades|blades of grass
+Bark|tree bark
+Spit|bird spit
+Foil|tin foil
+Milkweed fluff|milkweed
+Pine needles|needles
+Old clothes|clothing|shirt
+Couch stuffing|cushion stuffing|sofa stuffing|furniture stuffing
+Thistle down|thistle
+Dirt|soil|earth
+Dung|poop|droppings|animal dung|animal droppings
+Cotton balls|cotton wool
+Dental floss|floss
+Tinsel|christmas tree tinsel
+Zip ties|cable ties
+Paper|bits of paper|scraps of paper|crumpled paper
+Book pages|books
+Cardboard|cardboard box
+Fur|animal fur|pet fur|pet hair|animal hair|own fur|their own fur
+Willow twigs|willow
+Shredded paper|shredded newspaper|chewed paper
+Flowers|blossom|blossoms|buds|daisies|dandelions|dandelion|wildflowers
+Spider web|web|webs
+Roots|rootlets
+Sticks|small sticks
+Leaves|dry leaves|tree leaves|leafs
+Branches|tree branches|tree limbs|limbs
+Feathers|own feathers|their feathers
+Wood|wood pieces|pieces of wood|chewed wood|wood scraps
+Wood chips|wood chippings
+Attic insulation|house insulation
+Pillow stuffing|pillow
+Petals|flower petals
+String|bits of string
+Plastic bag|grocery bag|shopping bag
+Wrappers|sweet wrappers
+Mulch|bark mulch
+Gum wrappers|gum wrapper
+Cat hair|cat fur
+Wire|cable
+Cloth|clothes
+Cotton|cotton plant|cotton from trees

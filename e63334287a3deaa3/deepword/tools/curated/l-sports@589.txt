@@ -50,13 +50,16 @@ beach handball
 goalball
 3x3 basketball
 streetball
+Indoor volleyball
+Floor hockey
+Indoor hockey
+Water volleyball
+floorball
 
 [lure]
 sepak takraw
 bossaball
 teqball
-
-[deep]
 
 [gem]
 fistball
@@ -93,15 +96,7 @@ horseball
 motoball
 chinlone
 crossminton
-underwater hockey
-underwater rugby
-beach ultimate
-canadian football
-rugby league
-beach rugby
 indoor cricket
-kwik cricket
-gaelic handball
 Grass Volleyball
 Park Volleyball
 Ball Hockey
@@ -113,7 +108,6 @@ Roller Soccer
 Unicycle Hockey
 Unicycle Basketball
 Water Basketball
-Underwater Football
 Inner Tube Water Polo
 Indoor Netball
 Fast5 Netball
@@ -129,7 +123,6 @@ Para Table Tennis
 Field Lacrosse
 Women's Lacrosse
 Intercrosse
-Bandy Rink
 Para Ice Hockey
 Snow Football
 Polocrosse
@@ -226,9 +219,7 @@ robot soccer
 powerchair hockey
 roller polo
 roll ball
-wheelchair football
 wheelchair lacrosse
-unicycle football
 cestoball
 korbball
 prisoner ball
@@ -254,5 +245,48 @@ Specimen fishing
 Halibut fishing
 Tuna fishing
 Marlin fishing
+Tennis doubles
+gaelic
+sepak
+padel tennis
+paddle
+beach football
+seated volleyball
+walking soccer
+sandball
+foot volleyball
+Wheelchair badminton
+Wheelchair table tennis
+Walking basketball
+Walking tennis
+Walking hockey
+Wheelchair netball
+Beach netball
+Pickup basketball
+Horse
+Knockout basketball
+Around the world
+King of the court
+Balloon volleyball
+Chair volleyball
+Crabbing
+Calcio storico
+football
+basket ball
+lacross
+badmitton
+ping pong
+hockey on grass
+waterpolo
+team handball
+net ball
+pickle ball
+unihockey
+roundnet
 
 [drop]
+rugby league
+beach rugby
+kwik cricket
+gaelic handball
+underwater hockey

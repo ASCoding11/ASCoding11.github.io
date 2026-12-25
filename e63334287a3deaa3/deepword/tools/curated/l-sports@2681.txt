@@ -26,6 +26,14 @@ pigeon racing
 powerboat racing
 punting
 platform tennis
+putt putt
+Pole dancing
+pentathlon
+power walking
+Poker
+Pinball
+Pogo
+--- 30
 
 [gem]
 peteca
@@ -36,3 +44,6 @@ pushball
 
 [add]
 pair skating
+
+[drop]
+pairs skating

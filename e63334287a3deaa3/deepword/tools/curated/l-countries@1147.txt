@@ -41,3 +41,71 @@ Lesotho
 Kiribati
 Grenada
 Antigua and Barbuda
+
+[add]
+usa
+cananda
+hindustan
+uk
+austrailia
+southafrica
+naija
+republic of kenya
+republic of ireland
+newzealand
+phillipines
+islamic republic of pakistan
+jamacia
+republic of ghana
+spore
+republic of malta
+sud
+southsudan
+tanzinia
+ugandah
+ruanda
+zimbabwae
+republic of zambia
+nambia
+botswanna
+cameroun
+sierraleone
+republic of liberia
+republic of the gambia
+republic of malawi
+republic of burundi
+lesoto
+swaziland
+maritius
+seychelle
+guiana
+belieze
+bahama
+barbadoes
+trinidad
+st lucia
+granada
+commonwealth of dominica
+antigua
+saint kitts
+saint vincent
+republic of fiji
+png
+western samoa
+kingdom of tonga
+vut
+solomons
+kirabati
+tuv
+republic of naoero
+republic of palau
+federated states of micronesia
+marshall island
+curocao
+republic of somaliland
+cook group
+nieu
+sint martin
+scottland
+cymru
+n ireland

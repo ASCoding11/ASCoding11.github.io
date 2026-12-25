@@ -14,18 +14,6 @@ inherit: fruits vegetables berries
 # One answer per line, in any spelling the list accepts (node tools/curate.js show produce prints them).
 # Then: node tools/curate.js check produce
 
-[said]
-# No lines of its own ON PURPOSE (as in l-allanimals.txt): its own lines would come before every inherited one.
-# What people say for a fruit, a vegetable and a berry is in l-fruits.txt, l-vegetables.txt and l-berries.txt, and
-# all seven prompts that use this list have a filter and so their own file with their own order and Seafloor finds
-# (l-produce@141.txt ... l-produce@689.txt).
-
-[lure]
-
-[gem]
-
-[deep]
-
 [add]
 # plural spellings that belong to the singular answer
 bunching onion|bunching onions
@@ -2673,7 +2661,15 @@ Mini tomatoes
 Mini plum tomato
 Mini squash
 Mini cantaloupe
-
-[drop]
-
-[show]
+Pears
+Plums
+Limes
+Kiwis
+Sumac
+Pixie
+Cutie
+Halos
+Yuzus
+Sloes
+Okras
+luffa|loofa

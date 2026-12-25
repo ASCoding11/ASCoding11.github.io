@@ -88,8 +88,6 @@ hiiaka
 sycorax
 caliban
 
-[deep]
-
 [add]
 # ---- more spellings for answers the list already has
 moon|our moon|earth moon|moon of earth|selene|earths natural satellite|la luna
@@ -251,6 +249,9 @@ Cleoselene|cleo selene|kleopatra ii
 Peneius
 Pabu
 Somnus
+Aegis|minervas moon aegis
+Gorgoneion
+Nunam
 
 [drop]
 # Not a moon: an old Chinese word for the Moon itself that the data listed as if it were a separate satellite.
