@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.48', title: 'Geometry Run: Spanish label for screen readers', kind: 'fix',
+     tags: ['Geometry Run'], items: [
+      'In Spanish, screen readers now name the Geometry Run stage in Spanish.']},
     {date: '2026-12-25', version: '2.233.47', title: 'Boostball in Spanish: goals, saves and quick chat', kind: 'fix',
      tags: ['Boostball'], items: [
       'In Spanish, the goal card, the match feed and quick chat now speak to you in Spanish, even if you have not picked a name.',
