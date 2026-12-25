@@ -89,7 +89,7 @@
   function shade(m) {
     m.metalness = 0; m.roughness = 1; if (!m.userData.tint) m.userData.tint = { value: new T.Color(1, 1, 1) };
     m.onBeforeCompile = function (sh) {
-      sh.uniforms.uRim = TL.R.rimU; sh.uniforms.uTint = m.userData.tint; TL.R.light(sh);
+      sh.uniforms.uRim = TL.R.rimU; sh.uniforms.uTint = m.userData.tint;
       sh.vertexShader = 'attribute vec4 _mat; varying vec4 vMat;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vMat = _mat;');
       sh.fragmentShader = 'uniform vec3 uRim; uniform vec3 uTint; varying vec4 vMat;\n' + sh.fragmentShader
         .replace('#include <map_fragment>', '#include <map_fragment>\n diffuseColor.rgb *= mix(vec3(1.0), uTint, vMat.w) * (1.0 - 0.13 * vMat.x);')
@@ -113,7 +113,7 @@
   function shadeHair(m) {
     m.alphaTest = 0.36; m.roughness = 0.7; m.envMapIntensity = 0.3; m.alphaToCoverage = !!(TL.R.q && TL.R.q.msaa);
     m.onBeforeCompile = function (sh) {
-      TL.R.light(sh); sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
+      sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', 'float faceDirection = 1.0; vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;')
         .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\nmaterial.specularColor *= 0.35; material.specularF90 = 0.12;');   // (a flat card's glancing sheen is what turned dark hair grey)
     };
     m.customProgramCacheKey = function () { return 'tl-hair'; };
@@ -357,6 +357,9 @@
   // of it shows; seat: hips at the height a car seat puts them
   var FULL_META = { sitIdle: { upper: true, keep: true, seat: true }, hit: { keep: true, wMax: 0.8 } };
 
+  function sameBones(a, b) {
+    if (!a || !b || a.bones.length !== b.bones.length) return false; for (var i = 0; i < a.bones.length; i++) { if (a.bones[i] !== b.bones[i]) return false; for (var j = 0, p = a.boneInverses[i].elements, q = b.boneInverses[i].elements; j < 16; j++) if (Math.abs(p[j] - q[j]) > 1e-6) return false; } return true;
+  }
   // ------------------------------------------------------------------ the actor
   function Actor(kind, opts) {
     opts = opts || {};
@@ -365,10 +368,12 @@
     this.root = new T.Group();
     var model = this.model = T.SkeletonUtils.clone(tpl);
     this.root.add(model);
-    var bones = this.bones = {}, meshes = this.meshes = [], mats = {};
+    var bones = this.bones = {}, meshes = this.meshes = [], sks = this._sks = [];
     model.traverse(function (o) {
       if (o.isBone) bones[o.name] = o;
       if (!o.isMesh) return;
+      // body, hair and the simpler bodies hang on the same bones: one skeleton for all of them is worked out and sent to the graphics once, not once each
+      if (o.skeleton && !sks.some(function (s) { if (!sameBones(s, o.skeleton)) return false; o.skeleton = s; return true; })) sks.push(o.skeleton);
       meshes.push(o); o.visible = !!o.userData.lods[0];
     });
     this.lodLevel = 0;
@@ -1459,7 +1464,7 @@
   AP.head = function (out) { return worldPos(this.bones.Head, out || new T.Vector3()); };
   AP.chest = function (out) { return worldPos(this.bones.spine_03, out || new T.Vector3()); };
   AP.pelvis = function (out) { return worldPos(this.bones.pelvis, out || new T.Vector3()); };
-  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); };
+  AP.dispose = function () { if (this.root.parent) this.root.parent.remove(this.root); this._sks.forEach(function (s) { s.dispose(); }); };
 
   // a hand's own directions (in its bone's frame): along the fingers, across the knuckles to the index, out of the palm
   function palmOf(body, side) {

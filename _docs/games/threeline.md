@@ -43,3 +43,9 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   moving a button run `tests/screens.js`, which lists the ones on top of each other.
 - **Picture on phones:** the Low setting there is given a number of dots, not a share of the screen (`dots()` in
   `render.js`), and `../autores.js` takes from it where it is too much.
+- **Speed and memory** (December 2026; `tests/speed.js`): nearly all of the cost is the one material on the buildings
+  (`js/geo.js`). A face works out only its own kind, and of a wall only the window or only the wall. On Low its light is
+  worked out by `LOW` there instead of by three.js (the sky's light a corner at a time; mirroring only on glass, metal
+  and the ground), so a change to how things are lit has to be looked at on Low too. The far edge of the city and the sky
+  are drawn last (`renderOrder` 4 and 6). Blocks are kept as short typed arrays (`g.take()`), never as the lists they
+  were built in, which held 90 to 200 MB; anything that leaves has its `dispose` called by `Main.tick`.

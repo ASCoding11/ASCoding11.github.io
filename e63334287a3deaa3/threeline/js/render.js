@@ -5,8 +5,7 @@
  *   one final pass: edge smoothing, sharpen, the pull of speed at the edges, bloom, exposure, the ACES curve, the grade
  *
  * Made from Agent 00X's (blacktie/js/render.js). New here: a cloud ceiling that slides past as you fly, lightning that lights
- * the clouds from inside (R.strike), rain, a baked light volume for the mine (R.setVolume, lights every material that
- * calls R.light), and shadows drawn from each rig's simpler model.
+ * the clouds from inside (R.strike), rain, and shadows drawn from each rig's simpler model.
  *
  * The page runs three.js r187 through the site's r128 layer: colour management off, so every authored colour goes through
  * TL.col() (sRGB -> linear). One place tone maps: the final pass, or on Low the renderer itself.
@@ -47,7 +46,7 @@
     R.rimU = { value: new T.Color(0.2, 0.24, 0.3) };
     R.fog = R.scene.fog = new T.FogExp2(0xc9d6e0, 0.0021);
     patchFog(); if (R.q.shadow) patchShadowEdge();
-    R.noise = noiseTex(R.q.small ? 256 : 512); buildVolume(); buildSky();
+    R.noise = noiseTex(R.q.small ? 256 : 512); buildSky();
     R.pmrem = new T.PMREMGenerator(r);
     if (R.q.post) buildPost(); else lowToneMapping();
     R.resize();
@@ -110,44 +109,6 @@
     if (n) T.ShaderChunk.shadowmap_pars_fragment = out + c.slice(i);
   }
 
-  // ------------------------------------------------------------------ a room's light, baked: a box of colours and directions
-  // Every lamp in the mine, with its shadows and its bounce, worked out beforehand on a coarse 3D grid (tools/world/mine.py). A
-  // material that calls R.light(shader) reads it at its own place, so people, suits and rock all sit in the same light, and each
-  // pixel gets the strongest direction as one real light (so wet rock and steel glint) without a single point light being paid for.
-  function buildVolume() {
-    var one = function (v) { var t = new T.Data3DTexture(new Uint8Array(v), 1, 1, 1); t.format = T.RGBAFormat; t.needsUpdate = true; return t; };
-    R.vol = { tVolA: { value: one([0, 0, 0, 0]) }, tVolB: { value: one([128, 128, 128, 0]) }, uVolO: { value: new T.Vector4(0, 0, 0, 0) }, uVolS: { value: new T.Vector3(1, 1, 1) }, uVolK: { value: 1 } }; R._vol0 = [R.vol.tVolA.value, R.vol.tVolB.value];
-  }
-  // v: { a, b: Uint8Array RGBA (colour, square-root coded, 1 = 4 units of light; direction), nx, ny, nz, x, y, z (corner), cell }
-  // how bright the baked light is at a point (0 dark .. 1 under a lamp): what the guards see by
-  R.lightAt = function (x, y, z) {
-    var v = R.volData; if (!v) return 1; var fx = M.clamp((x - v.x) / v.cell - .5, 0, v.nx - 1.001), fy = M.clamp((y - v.y) / v.cell - .5, 0, v.ny - 1.001), fz = M.clamp((z - v.z) / v.cell - .5, 0, v.nz - 1.001), i = fx | 0, j = fy | 0, k = fz | 0, a = fx - i, b = fy - j, c = fz - k, s = 0;
-    for (var n = 0; n < 8; n++) { var w = (n & 1 ? a : 1 - a) * (n & 2 ? b : 1 - b) * (n & 4 ? c : 1 - c); if (w < 1e-4) continue; var o = ((k + (n >> 2)) * v.nx * v.ny + (j + (n >> 1 & 1)) * v.nx + i + (n & 1)) * 4, l = v.a[o] * .3 + v.a[o + 1] * .55 + v.a[o + 2] * .15; s += w * l; } return s / 255;
-  };
-  R.setVolume = function (v) {
-    R.volData = v || null;
-    var U = R.vol; if (U.tVolA.value !== R._vol0[0]) { U.tVolA.value.dispose(); U.tVolB.value.dispose(); }
-    if (!v) { U.tVolA.value = R._vol0[0]; U.tVolB.value = R._vol0[1]; U.uVolO.value.w = 0; return; }
-    [['tVolA', v.a], ['tVolB', v.b]].forEach(function (p) { var t = new T.Data3DTexture(p[1], v.nx, v.ny, v.nz); t.format = T.RGBAFormat; t.type = T.UnsignedByteType; t.minFilter = t.magFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; U[p[0]].value = t; });
-    U.uVolO.value.set(v.x, v.y, v.z, 1); U.uVolS.value.set(1 / (v.nx * v.cell), 1 / (v.ny * v.cell), 1 / (v.nz * v.cell));
-  };
-  // wire a standard material's shader (inside onBeforeCompile) into the light volume and the wet of the rain
-  R.light = function (sh) {
-    if (sh.fragmentShader.indexOf('tVolA') >= 0) return;
-    for (var k in R.vol) sh.uniforms[k] = R.vol[k];
-    if (sh.vertexShader.indexOf('varying vec3 vWp;') < 0) sh.vertexShader = 'varying vec3 vWp;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n { vec4 wpq = vec4( transformed, 1.0 );\n #ifdef USE_INSTANCING\n wpq = instanceMatrix * wpq;\n #endif\n vWp = ( modelMatrix * wpq ).xyz; }');
-    if (sh.fragmentShader.indexOf('varying vec3 vWp;') < 0) sh.fragmentShader = 'varying vec3 vWp;\n' + sh.fragmentShader;
-    sh.fragmentShader = 'uniform highp sampler3D tVolA; uniform highp sampler3D tVolB; uniform vec4 uVolO; uniform vec3 uVolS; uniform float uVolK;\n' + sh.fragmentShader
-      .replace('#include <lights_fragment_begin>', ['#include <lights_fragment_begin>',
-        'if ( uVolO.w > 0.5 ) { vec3 vwn = inverseTransformDirection( normal, viewMatrix ); vec3 vlp = ( vWp + vwn * 0.3 - uVolO.xyz ) * uVolS;',
-        ' vec3 vlc = texture( tVolA, vlp ).rgb; vlc *= vlc * 4.0 * uVolK; vec3 vld = texture( tVolB, vlp ).xyz * 2.0 - 1.0; float vlk = clamp( length( vld ), 0.0, 1.0 );',
-        ' IncidentLight vll; vll.visible = true; vll.color = vlc * vlk * 2.2; vll.direction = normalize( ( viewMatrix * vec4( vld + vec3( 0.0, 1e-4, 0.0 ), 0.0 ) ).xyz );',
-        ' RE_Direct( vll, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight );',
-        ' irradiance += vlc * ( 1.0 - 0.55 * vlk ) * ( 0.8 + 0.2 * vwn.y ) * 1.6;',
-        // bare metal needs something to reflect: the light a couple of metres off, the way the reflection points
-        '#if defined( RE_IndirectSpecular )\n vec3 vrd = inverseTransformDirection( reflect( - geometryViewDir, normal ), viewMatrix ); vec3 vrl = texture( tVolA, ( vWp + vrd * 2.2 - uVolO.xyz ) * uVolS ).rgb; vrl *= vrl * 1.5 * uVolK; radiance += vrl;\n#ifdef USE_CLEARCOAT\n clearcoatRadiance += vrl;\n#endif\n#endif\n }'].join('\n'));
-  };
-
   // ------------------------------------------------------------------ the sky: a gradient, a break of light at the horizon, a ceiling of cloud
   R.SKY_GLSL = ['uniform vec3 uSunDir; uniform vec3 uZenith; uniform vec3 uHorizon; uniform vec3 uSunCol; uniform vec3 uGround; uniform float uHaze; uniform vec4 uBolt;',
     'vec3 skyBase(vec3 d){', '  float h = pow(1.0 - clamp(d.y, 0.0, 1.0), 4.0);', '  vec3 c = mix(uZenith, uHorizon, h);', '  float sd = max(dot(d, uSunDir), 0.0);',
@@ -172,10 +133,11 @@
     R.cloudU = { tNoise: { value: R.noise }, uCloudT: { value: 0 }, uCloud: { value: new T.Vector4(0.5, 0.3, 1, 1) }, uCloudLit: { value: new T.Color() }, uCloudDark: { value: new T.Color() }, uDisc: { value: 1 }, uCeil: { value: new T.Vector4(560, 0.9, 0, 0) }, uEye: { value: new T.Vector4(0, 0, 500, 0) } };
     var mat = new T.ShaderMaterial({
       uniforms: Object.assign({}, R.skyU, R.cloudU), side: T.BackSide, depthWrite: false, fog: false, toneMapped: true,
-      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w*0.99999; }',
+      vertexShader: 'varying vec3 vD; void main(){ vD = normalize(position); vec4 p = modelViewMatrix*vec4(position,1.0); gl_Position = projectionMatrix*p; gl_Position.z = gl_Position.w; }',
       fragmentShader: R.SKY_GLSL + '\n' + CLOUD_GLSL + '\nvarying vec3 vD;\nvoid main(){ vec3 d = normalize(vD); vec4 cl = skyClouds(d);\n vec3 c = mix(skyBase(d), cl.rgb, cl.a) + skyDisc(d) * uDisc * (1.0 - cl.a);\n c = mix(c, uGround, smoothstep(-0.02, -0.3, d.y));\n gl_FragColor = vec4(c, 1.0);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}'
     });
-    R.sky = new T.Mesh(new T.SphereGeometry(1, 48, 24), mat); R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = -10; R.scene.add(R.sky);
+    R.sky = new T.Mesh(new T.SphereGeometry(1, 48, 24), mat); R.sky.scale.setScalar(1000); R.sky.frustumCulled = false; R.sky.renderOrder = 6;   // after everything solid, at the very back: only the sky that shows is worked out
+    R.scene.add(R.sky);
   }
 
   // ------------------------------------------------------------------ the looks (sRGB colours)
@@ -316,6 +278,6 @@
   // one frame with every hidden thing shown, so shaders compile behind the loading screen and not mid-fight
   R.warm = function () {
     var hidden = []; R.scene.traverse(function (o) { if (!o.visible && !o.userData.noWarm) { hidden.push(o); o.visible = true; } });
-    try { R.renderer.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } hidden.forEach(function (o) { o.visible = false; });
+    var r = R.renderer; try { r.setRenderTarget(R.post ? R.post.hdr : null); r.compile(R.scene, R.camera); R.draw(0); } catch (e) { console.warn(e); } r.setRenderTarget(null); hidden.forEach(function (o) { o.visible = false; });
   };
 })();
