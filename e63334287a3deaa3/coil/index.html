@@ -667,9 +667,10 @@ function pruneEats(){for(const k of eatMap.keys()){const i=k%4096,e=Math.floor(k
 //  Sound (Web Audio, generated)
 // =====================================================================
 let AC=null,master=null,muted=!!store.get('muted',false),lastEat=0;
+const LOUD=matchMedia('(pointer:coarse)').matches?1.5:.8;   // a phone speaker is small and there is no volume slider here
 function initAudio(){
   if(AC)return;
-  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:.8;master.connect(AC.destination)}catch(e){AC=null}
+  try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=muted?0:LOUD;master.connect(AC.destination)}catch(e){AC=null}
 }
 function tone(f,dur,type,vol,f2,delay){
   if(!AC||muted)return;
@@ -688,7 +689,7 @@ function sfx(k,v){
   else if(k==='crash'){tone(220,.2,'triangle',.04,80)}
   else if(k==='spawn'){tone(330,.12,'sine',.06,660);tone(660,.14,'sine',.05,990,.08)}
 }
-function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:.8;$('mute').classList.toggle('off',m);$('mute').setAttribute('aria-label',m?'Sound off':'Sound on')}
+function setMuted(m){muted=m;store.set('muted',m);if(master)master.gain.value=m?0:LOUD;$('mute').classList.toggle('off',m);$('mute').setAttribute('aria-label',m?'Sound off':'Sound on')}
 
 // =====================================================================
 //  Spawning and dying
