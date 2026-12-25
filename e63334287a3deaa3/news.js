@@ -117,6 +117,15 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.230', title: 'Tower Defense: play with a controller', kind: 'feature',
+     tags: ['Tower Defense'], items: [
+      'Drag a tower from its button straight onto the grass',
+      'On phones, buttons work while your other thumb is on the board',
+      'Held sideways, the wave box no longer hides your gold',
+      'With friends, the +50 gold button always counts and everyone\'s gold is up to date',
+      'On laptops with a touch screen, the mouse shows where a tower goes again after a tap',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
     {date: '2026-12-24', version: '2.229', title: 'Leaf Sweep: play with a controller', kind: 'feature',
      tags: ['Leaf Sweep'], items: [
       'On laptops with a touch screen, the mouse and keys work again after you tap the screen',
