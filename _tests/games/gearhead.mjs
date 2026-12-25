@@ -110,8 +110,18 @@ export default {
         [100, 4].forEach(y => document.getElementById('view').dispatchEvent(new WheelEvent('wheel', { deltaY: y, bubbles: true, cancelable: true }))); Tycoon.zoomBy = was; return got; });
       t.check(d.length === 2 && Math.abs(d[0] - 1.1) < 0.01 && d[1] < 1.01, 'a mouse notch is about 10%, a small trackpad step is small: ' + d);
     } },
+    'the job of the day keeps room for its words in half a screen': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); for (const [w, room] of [[735, 228], [800, 293], [900, 393]]) {   // the room left beside a late garage's money
+        await t.page.setViewportSize({ width: w, height: 800 }); await t.run(400);
+        t.check(await t.eval(room => { const $ = i => document.getElementById(i), r = $('jRow'), l = $('jobLn'), g = $('guide'), home = g.parentNode, was = [$('obj').hidden, r.hidden, l.hidden, g.hidden, l.innerHTML];
+          $('hObj').style.width = $('hObj').style.maxWidth = room + 'px'; $('obj').hidden = r.hidden = l.hidden = g.hidden = false; r.appendChild(g); $('gTxt').textContent = '128 m'; l.innerHTML = '<svg viewBox="0 0 24 24"></svg><span>Ridge Circuit in 75 seconds, 2 times</span><b>0/2</b>';
+          const s = l.querySelector('span'), lines = Math.round(s.getBoundingClientRect().height / (parseFloat(getComputedStyle(s).lineHeight) || 1.2 * parseFloat(getComputedStyle(s).fontSize))), a = g.getBoundingClientRect(), o = $('hObj').getBoundingClientRect();
+          l.innerHTML = was[4]; home.appendChild(g); $('obj').hidden = was[0]; r.hidden = was[1]; l.hidden = was[2]; g.hidden = was[3]; $('hObj').style.width = ''; return lines >= 1 && lines <= 2 && a.width > 30 && a.right <= o.right; }, room), 'the job takes more than two lines, or its arrow leaves the card, in a window ' + w + ' wide');
+      }
+    } },
   },
   breaks: [
+    { name: 'the arrow squeezes the job', find: '#jRow{flex-wrap:wrap;gap:2px 8px}', put: '', test: 'the job of the day keeps room for its words in half a screen' },
     { name: 'every wheel step zooms alike', file: 'js/game.js', find: 'cam.dist * T.zoomBy(e)', put: 'cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)', test: 'the mouse wheel zooms the camera by the size of the step' },
     { name: 'WASD only by letter', file: '../tycoon.js', find: "return at && used.indexOf(at) >= 0 ? at : k;", put: 'return k;', test: 'WASD work by place on other keyboards, with Caps Lock and with Option' },
     { name: 'a Cmd shortcut acts in the game', file: 'js/game.js', find: "if (T.combo(e)) return;", put: '', test: 'a Cmd shortcut does nothing in the game, and no key sticks after it' },
