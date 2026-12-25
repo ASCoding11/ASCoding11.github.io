@@ -203,7 +203,8 @@
       'Queued for {g}': 'En la fila para {g}', 'Queued for your game': 'En la fila para tu juego'
     });
   })(0);
-  var STALE = 75000, BEAT = 15000, POLL = 2000;
+  var STALE = 75000, BEAT = 50000, POLL = 2000;   // every beat goes to everyone online, so it is as slow as STALE allows (hot.js, playingnow.js and the admin page
+                                                 // wait 75 s too). Arriving, leaving and changes don't wait for it: they are sent as they happen
   var NAME_MAX = 14, TEXT_MAX = 200;
   var LOUNGE_KEEP = 20, LOUNGE_TTL = 30 * 60000;
   var DM_KEEP = 6, DM_PEERS = 6, INV_PEERS = 6, INV_TTL = 10 * 60000;
@@ -1787,7 +1788,7 @@
   // it shows the first few people and a Show everyone button; Find still searches the whole list.
   var PHONE_FEW = 6, showAll = false, phoneMq = window.matchMedia ? window.matchMedia('(max-width:600px)') : null;
   // Put what build() makes into box, but only when it differs from what box got last time: the list is redrawn every time
-  // anyone online changes anything (each person's 15-second heartbeat included), and rebuilding it each time threw away
+  // anyone online changes anything (each person's heartbeat included), and rebuilding it each time threw away
   // the button under a mouse that was mid-click (so the click never happened) and the list's scroll position.
   // Compared with what was built last time, not with box's own HTML, because aisles.js and lang.js change the drawn copy.
   // avatar.js gives each avatar drawing's clip path a new id ("bra" + a counter) every time one is made: not a change.
