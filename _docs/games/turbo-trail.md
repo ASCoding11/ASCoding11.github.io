@@ -99,3 +99,6 @@ outfits (each dressed ghost has its own see-through material, as the plain ones 
 vertex-coloured meshes on the runner's own pivots (one draw call fewer than the plain runner), keeping the runner's
 own glow, so the hit box, speed and jump are unchanged. Everyone else's page only adds `captains.js`, as every
 hidden wardrobe does.
+
+**Colour dots on a phone (December 2026):** the ten dots share one row at any width (a grid), and a tap up to 12 px above or
+below a dot counts.
