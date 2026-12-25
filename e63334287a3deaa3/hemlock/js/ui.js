@@ -89,7 +89,7 @@
     if (me.pack) for (let i = 0; i < me.pack.length; i++) h += slotHtml(me.pack[i], '1:' + i, false, '');
     $('packBag').innerHTML = h;
     $('packBag').hidden = !me.pack;
-    let info = L(me.pack ? 'Click a thing, then another place to move it there.' : 'No backpack yet: you carry four things on your belt. A backpack holds six more.');
+    let info = L(me.pack ? HK.isTouch ? 'Tap a thing, then another place to move it there.' : 'Click a thing, then another place to move it there.' : 'No backpack yet: you carry four things on your belt. A backpack holds six more.');
     if (pick) {
       const g = pick[0] ? me.pack : me.belt, s = g && g[pick[1]];
       const el = document.querySelector('#pack .slot[data-i="' + pick[0] + ':' + pick[1] + '"]');
@@ -106,12 +106,15 @@
     on = on == null ? !UI.packOpen : on;
     if (on && (!me || !me.alive || UI.screen)) return;
     if (on) { UI.toggleMap(false); if (HK.isTouch) UI.toggleLog(false); }      // (they would lie on top of each other)
-    UI.packOpen = on; pick = null;
+    UI.packOpen = on; pick = null; onPack = false;
     $('pack').hidden = !on;
     if (on) { renderPack(); if (document.pointerLockElement) document.exitPointerLock(); }
     else HK.Game.relock();
   };
+  // (on a phone the Pack button opens it as the finger comes down, and the click that finger ends with lands on whatever slot is under it by then)
+  let onPack = false;
   function packClick(e) {
+    if (HK.isTouch && !onPack) return; onPack = false;
     const el = e.target.closest('.slot');
     const me = HK.Match.me;
     if (!el || !me) return;
@@ -208,6 +211,9 @@
   UI.mapOpen = false;
   function drawMap() {
     const M = HK.Match, me = M.me, W = HK.World, cv = $('mapCv'), ctx = cv.getContext('2d'), S = cv.width;
+    // (a phone shows the picture smaller than it is drawn: the words and what belongs to them grow by as much, to be read at 11 to 12 pixels)
+    const k = clamp(S / (cv.clientWidth || S) * 0.92, 1, 2.4), font = (w, px) => w + ' ' + Math.round(px * k) + 'px "Barlow Condensed", sans-serif';
+    const words = [], put = (t, x, y, col, must) => { const w = ctx.measureText(t).width / 2 + 2, h = 12 * k; x = clamp(x, w, S - w); if (!must && words.some(q => Math.abs(q[0] - x) < q[2] + w && Math.abs(q[1] - y) < h)) return; words.push([x, y, w]); ctx.lineWidth = 3 * k; ctx.lineJoin = 'round'; ctx.strokeText(t, x, y); ctx.fillStyle = col; ctx.fillText(t, x, y); };
     if (!mapBg) mapBg = W.mapImage(230);
     const px = v => (v + W.HALF) / W.SIZE * S;
     ctx.imageSmoothingEnabled = true;
@@ -223,14 +229,14 @@
     }
     // what the arena has let loose: a patch in its colour (a wildfire also shows how far its front has come)
     const AR = HK.Arena, tm = M.time();
-    ctx.font = '700 12px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center';
+    ctx.font = font(700, 12); ctx.textAlign = 'center';
     for (const e of AR.events) {
       if (!e.placed || e.done || tm < e.ta || tm > e.te) continue;
       const d = AR.DEF[e.kind], cx = px(e.x), cy = px(e.z), rr = e.r / W.SIZE * S;
       if (d.gift) {
         ctx.save(); ctx.translate(cx, cy); ctx.rotate(Math.PI / 4);
         ctx.fillStyle = d.map; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 2; ctx.fillRect(-5, -5, 10, 10); ctx.strokeRect(-5, -5, 10, 10); ctx.restore();
-        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(L(d.name), cx, cy - 11); ctx.fillStyle = d.map; ctx.fillText(L(d.name), cx, cy - 11);
+        ctx.strokeStyle = 'rgba(0,0,0,.7)'; put(L(d.name), cx, cy - 8 - 3 * k, d.map, true);
         continue;
       }
       ctx.globalAlpha = 0.3; ctx.fillStyle = d.map; ctx.beginPath(); ctx.arc(cx, cy, rr, 0, 7); ctx.fill();
@@ -251,20 +257,19 @@
         ctx.lineWidth = 3; ctx.strokeStyle = '#ffd24a'; ctx.beginPath();
         ctx.moveTo(px(e.x + e.ux * s - e.uz * half), px(e.z + e.uz * s + e.ux * half)); ctx.lineTo(px(e.x + e.ux * s + e.uz * half), px(e.z + e.uz * s - e.ux * half)); ctx.stroke();
       }
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)'; ctx.strokeText(L(d.name), cx, cy + 4); ctx.fillStyle = '#fff'; ctx.fillText(L(d.name), cx, cy + 4);
+      ctx.strokeStyle = 'rgba(0,0,0,.7)'; put(L(d.name), cx, cy + 4 * k, '#fff', true);
     }
     // landmarks, by name
-    ctx.font = '600 12px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center';
+    ctx.font = font(600, 12); ctx.textAlign = 'center'; ctx.strokeStyle = 'rgba(0,0,0,.6)'; put(L('Stone Ring'), px(0), px(0) - 8, '#fff', true);
     for (const l of (W.landmarks || [])) {
       ctx.fillStyle = '#1b1b1b'; ctx.beginPath(); ctx.arc(px(l.x), px(l.z), 3.2, 0, 7); ctx.fill();
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(px(l.x), px(l.z), 2, 0, 7); ctx.fill();
-      ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; const ln = L(l.name); ctx.strokeText(ln, px(l.x), px(l.z) - 7); ctx.fillStyle = '#fff'; ctx.fillText(ln, px(l.x), px(l.z) - 7);
+      put(L(l.name), px(l.x), px(l.z) - 7, '#fff');      // (a name that would lie across another waits)
     }
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.6)'; ctx.strokeText(L('Stone Ring'), px(0), px(0) - 8); ctx.fillStyle = '#fff'; ctx.fillText(L('Stone Ring'), px(0), px(0) - 8);
     const s = me && me.alive ? me : M.byId(M.spec);
     if (s) {
       // you: an arrow pointing the way you face (yaw 0 faces south, +z, which is down the map)
-      ctx.save(); ctx.translate(px(s.pos.x), px(s.pos.z)); ctx.rotate(-s.yaw);
+      ctx.save(); ctx.translate(px(s.pos.x), px(s.pos.z)); ctx.rotate(-s.yaw); ctx.scale(Math.sqrt(k), Math.sqrt(k));
       ctx.fillStyle = '#fff'; ctx.strokeStyle = '#1a1a1a'; ctx.lineWidth = 1.5;
       ctx.beginPath(); ctx.moveTo(0, 10); ctx.lineTo(6.5, -7); ctx.lineTo(0, -3.5); ctx.lineTo(-6.5, -7); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
     }
@@ -272,10 +277,10 @@
     if (M.wild != null && z && z.nr > 14) {
       const a = Math.PI / 2 - M.wild, R = z.nr / W.SIZE * S, X = px(z.nx), Z = px(z.nz);
       ctx.lineWidth = 5; ctx.strokeStyle = 'rgba(255,155,80,.9)'; ctx.beginPath(); ctx.arc(X, Z, R, a - 1.1, a + 1.1); ctx.stroke();
-      ctx.font = '700 13px "Barlow Condensed", sans-serif'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.7)';
-      const tx = clamp(X + Math.cos(a) * (R - 26), 34, S - 34), ty = clamp(Z + Math.sin(a) * (R - 14), 30, S - 8); ctx.strokeText(L('wild side'), tx, ty); ctx.fillStyle = '#ffb27a'; ctx.fillText(L('wild side'), tx, ty);
+      ctx.font = font(700, 13); ctx.lineWidth = 3 * k; ctx.strokeStyle = 'rgba(0,0,0,.7)';
+      const tx = clamp(X + Math.cos(a) * (R - 26), 34 * k, S - 34 * k), ty = clamp(Z + Math.sin(a) * (R - 14), 30, S - 8); ctx.strokeText(L('wild side'), tx, ty); ctx.fillStyle = '#ffb27a'; ctx.fillText(L('wild side'), tx, ty);
     }
-    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '700 15px "Barlow Condensed", sans-serif'; ctx.textAlign = 'center'; ctx.fillText('N', S / 2, 16);
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = font(700, 15); ctx.textAlign = 'center'; ctx.fillText('N', S / 2, 1 + 15 * k);
   }
   UI.toggleMap = function (on) {
     on = on == null ? !UI.mapOpen : on;
@@ -303,7 +308,7 @@
     if (name !== 'menu' && UI.lookOpen) $('lookBox').open = false;
     if (name === 'menu' || name === 'pause') $(name === 'menu' ? 'setMenu' : 'setPause').appendChild($('setBox'));      // (one set of settings, on whichever of the two is up)
     $('hud').hidden = !!name && name !== 'pause';      // (the end screen says it all itself)
-    $('touch').hidden = !HK.isTouch || !!name;
+    $('touch').hidden = !HK.isTouch || !!name; if (name) UI.dropTouch();
     if (name) { if (UI.packOpen) { UI.packOpen = false; $('pack').hidden = true; } UI.toggleLog(false); UI.toggleMap(false); }
     document.body.classList.toggle('paused', name === 'pause');      // (the words across the middle wait underneath: #big)
     fitTouch();
@@ -353,7 +358,8 @@
 
   // ------------------------------------------------------------------ every frame
   const COMPASS = [['S', 0, 1], ['SE', Math.PI / 4, 0], ['E', Math.PI / 2, 1], ['NE', Math.PI * 0.75, 0], ['N', Math.PI, 1], ['NW', -Math.PI * 0.75, 0], ['W', -Math.PI / 2, 1], ['SW', -Math.PI / 4, 0]];
-  let cmp = null, cache = {};
+  let cmp = null, cmpW = 0, cache = {};
+  window.addEventListener('resize', () => { cmpW = 0; });      // (the compass's width: asked for again only when the window changes)
   function set(id, prop, v) { const k = id + prop; if (cache[k] === v) return; cache[k] = v; const e = $(id); if (prop === 'text') e.textContent = v; else if (prop === 'w') e.style.width = v; else if (prop === 'cls') e.className = v; else if (prop === 'op') e.style.opacity = v; else if (prop === 'html') e.innerHTML = v; }
   const mmss = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); };
   // ------------------------------------------------------------------ watching, once you are out: who is still standing
@@ -445,7 +451,7 @@
       cmp.label = () => { for (const e of box.children) e.textContent = L(e.dataset.en); };
       cmp.label();
     }
-    const w = $('compass').clientWidth || 300, pxr = w / 2.6;
+    if (!cmpW) cmpW = $('compass').clientWidth || 0; const w = cmpW || 300, pxr = w / 2.6;
     const place = (el, a, show) => { const d = HK.wrap(a - camYaw); if (show === false || Math.abs(d) > 1.35) { el.style.display = 'none'; } else { el.style.display = ''; el.style.left = (w / 2 - d * pxr) + 'px'; } };
     for (const c of cmp) place(c.el, c.a);
     const p = view || me.pos;
@@ -519,11 +525,16 @@
     }
   }
   // Fingers or mouse, whichever was used last (core.js: HK.isTouch)
-  let touchOn = false, touchAt = -1e9;
+  let touchOn = false, touchAt = -1e9, sid = null, lid = null;
+  // every finger off the glass: when the page goes away or a screen opens, a phone may never say that they lifted
+  UI.dropTouch = function () {
+    sid = lid = null; TC.mx = TC.mz = TC.lx = TC.ly = 0; for (const k in TC) if (typeof TC[k] === 'boolean') TC[k] = false;
+    for (const e of document.querySelectorAll('#touch .tb.on')) e.classList.remove('on'); const n = $('stick').firstElementChild; if (n) n.style.transform = '';
+  };
   UI.setTouch = function (on) {
     HK.isTouch = on; document.body.classList.toggle('touch', on);
     if (on && !touchOn) { touchOn = true; initTouch(); }
-    if (!on) { TC.mx = TC.mz = TC.lx = TC.ly = 0; for (const k in TC) if (typeof TC[k] === 'boolean') TC[k] = false; for (const e of document.querySelectorAll('#touch .tb.on')) e.classList.remove('on'); }
+    if (!on) UI.dropTouch();
     $('touch').hidden = !on || !!UI.screen;
     $('sAssist').checked = HK.settings.assist || on; $('sAssist').disabled = on;
     drawKeys(); fitTouch(); if (HK.Game.howtoDraw) HK.Game.howtoDraw();
@@ -544,7 +555,6 @@
   function initTouch() {
     if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', fitTouch);
     const stick = $('stick'), nub = stick.firstElementChild;
-    let sid = null;
     const sMove = e => {
       const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       let dx = (e.clientX - cx) / (r.width / 2), dy = (e.clientY - cy) / (r.height / 2);
@@ -558,7 +568,7 @@
     const sEnd = e => { if (e.pointerId !== sid) return; sid = null; TC.mx = TC.mz = 0; nub.style.transform = ''; };
     stick.addEventListener('pointerup', sEnd); stick.addEventListener('pointercancel', sEnd);
     const look = $('look');
-    let lid = null, px = 0, py = 0;
+    let px = 0, py = 0;
     let lt = 0, lx0 = 0, ly0 = 0;
     look.addEventListener('pointerdown', e => { if (lid !== null) return; lid = e.pointerId; px = lx0 = e.clientX; py = ly0 = e.clientY; lt = performance.now(); look.setPointerCapture(lid); });
     look.addEventListener('pointermove', e => { if (e.pointerId !== lid) return; TC.lx += e.clientX - px; TC.ly += e.clientY - py; px = e.clientX; py = e.clientY; });
@@ -691,6 +701,7 @@
     click('btnResume', () => G.pause(false));
     click('btnQuit', () => G.toMenu());
     click('packUse', packUse); click('packDrop', packDrop); click('packClose', () => UI.togglePack(false));
+    $('pack').addEventListener('pointerdown', () => { onPack = true; });
     $('packBelt').addEventListener('click', packClick); $('packBag').addEventListener('click', packClick);
     $('logbook').addEventListener('click', e => { if (e.target.id === 'logPrev') UI.logFlip(-1); else if (e.target.id === 'logNext') UI.logFlip(1); else if (e.target.id === 'logShut') UI.toggleLog(false); });
     $('belt').addEventListener('pointerdown', e => { const el = e.target.closest('.slot'); const me = HK.Match.me; if (el && me && me.alive) { me.select(+el.dataset.i); e.preventDefault(); } });

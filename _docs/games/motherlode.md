@@ -343,3 +343,7 @@ is always something to press and that the newest mine carries the income; it pri
 first sale, each manager, each shaft, each helper bought, slacks woken, and the long game). Messages (`toast`) wait
 while the welcome-back card or the dig is open. On a small phone held sideways the goal box takes the whole top row
 between the money and the Stars.
+
+**Thumbs and small letters (24 December 2026):** the mine shrinks to fit a small screen but thumbs do not: a button in the
+mine takes a tap at least 42 px across (`addHit`), and the words on the level buttons grow by up to half (`px`). The Crew
+badge counts the slackers of the mine you are in, as the card and the arrows do. The dig is drawn at 1.25 on Low.

@@ -9,8 +9,8 @@
   const COL = { ink: '#e4e0d2', dim: 'rgba(228,224,210,.55)', brass: '#d8ac4e', foe: '#ff8a5c', ally: '#7fc4ff', warn: '#f0c84a', danger: '#e2553e', good: '#9fdc8a' };
   H.init = function () { cv = $('hudc'); g = cv.getContext('2d'); H.resize(); };
   H.resize = function () {
-    if (!cv) return; dpr = Math.min(2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
-    cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null; boxes = press = null; keepClear();
+    if (!cv) return; dpr = Math.min(IW.touch && !(IW.S.quality | 0) ? 1.5 : 2, devicePixelRatio || 1); Wd = innerWidth; Ht = innerHeight;
+    cv.width = Wd * dpr; cv.height = Ht * dpr; k = IW.clamp(Math.min(Wd, Ht) / 760, 0.62, 1.25); band = null; pauseX = 0; boxes = press = null; keepClear();
     document.documentElement.style.setProperty('--pn', Math.ceil(214 * k) + 'px');      // (the instruments panel's far side, for the prompt between the two)
   };
   H.show = on => { $('hud').hidden = !on; cv.style.display = on ? '' : 'none'; if (!on) { $('dmg').style.opacity = 0; } };
@@ -104,12 +104,13 @@
     const P = IW.player, a = proj(P.render), b = proj(mine.set(6.5, 0, 0).applyQuaternion(IW.world.camera.quaternion).add(P.render)), w = Math.min(Wd * 0.18, Math.abs(b.x - a.x));
     return a.on ? [a.x - w, a.y - w * 0.6, a.x + w, a.y + w * 0.6] : null;
   }
-  // the smallest letters: 10 px on a phone, whose HUD is drawn at 0.62 of a computer's; 13 px on a computer, less only in a window too low for it
-  const px = size => Math.max(IW.touch ? 10 : IW.clamp(Math.round(15 * k), 10, 13), Math.round(size * k));
+  // the smallest letters: 11 px on a phone, whose HUD is drawn at 0.62 of a computer's; 13 px on a computer, less only in a window too low for it
+  const px = size => Math.max(IW.touch ? 11 : IW.clamp(Math.round(15 * k), 10, 13), Math.round(size * k));
   const txt = (t, x, y, size, col, align, bold) => { g.font = `${bold ? 700 : 600} ${px(size)}px "Barlow Condensed", "Arial Narrow", sans-serif`; g.textAlign = align || 'left'; if (col === COL.brass) { g.strokeStyle = EDGE; g.lineWidth = 3; g.lineJoin = 'round'; g.strokeText(t, x, y); } g.fillStyle = col; g.fillText(t, x, y); };
   // the marks drawn in brass get a dark edge of their own: gold on an orange sky, or beside the sun, could not be read
   const EDGE = 'rgba(8,12,16,.78)', inked = (col, lw) => { g.strokeStyle = EDGE; g.lineWidth = lw + 2.6; g.stroke(); g.strokeStyle = col; g.lineWidth = lw; g.stroke(); };
-  const shadow = on => { g.shadowColor = on ? 'rgba(0,0,0,.7)' : 'transparent'; g.shadowBlur = on ? 4 : 0; };
+  const LOW = () => IW.touch && !(IW.S.quality | 0), shadow = on => { if (LOW()) return;      // (a blur under every mark is too much for a weak phone)
+    g.shadowColor = on ? 'rgba(0,0,0,.7)' : 'transparent'; g.shadowBlur = on ? 4 : 0; };
   const fmtD = d => d >= 1000 ? (d / 1000).toFixed(d < 10000 ? 1 : 0) + ' km' : Math.round(d) + ' m';
 
   // ---------------------------------------------------------------- the frame
@@ -374,8 +375,10 @@
   }
   H.heading = function (v) { return ((360 - Math.atan2(v.x, v.z) / deg) % 360 + 360) % 360; };
   // where the radar is: beside the Pause button on a phone, under it when the phone is upright. low: where it and what hangs under it end
+  let pauseX = 0;      // where the Pause button begins, which keeps off a notch
   function radarAt() {
-    const R = 66 * k; if (!upright()) return { R, cx: Wd - R - 22 * k - (IW.touch ? 50 : 0), cy: R + 62 * k, low: 0 };
+    if (IW.touch && !pauseX) pauseX = $('tPause').getBoundingClientRect().left;
+    const R = 66 * k; if (!upright()) return { R, cx: IW.touch ? (pauseX || Wd - 56) - 8 - R : Wd - R - 22 * k, cy: R + 62 * k, low: 0 };
     const cy = $('tPause').getBoundingClientRect().bottom + 6 + R, L = IW.mission.wards; return { R, cx: Wd - R - 14, cy, low: cy + R + (L && L.length ? IW.mission.wardNeed ? 50 : 34 : IW.mission.site ? 34 : 16) * k };
   }
   function radar(P) {
@@ -427,8 +430,9 @@
     msgs.forEach(([m, c], i) => { if ((IW.time * 3 | 0) % 2 || m !== 'STALL') txt(T(m), Wd / 2, y0 + i * step, 22, c, 'center', true); }); g.globalAlpha = 1;
   }
   let rearmBar = false;
+  let asked = '';
   function prompt(key, text, bar) {
-    const e = $('prompt');
+    const e = $('prompt'), say = text ? key + '|' + T(text) + '|' + (bar == null ? '' : Math.round(bar * 100)) : ''; if (say === asked && e.hidden === !text) return; asked = say;      // (written only when it changes, not every frame)
     if (!text) { e.hidden = true; return; }
     e.hidden = false; $('promptKey').hidden = !key; $('promptKey').textContent = key || ''; $('promptTx').textContent = T(text);
     $('promptBar').hidden = bar == null; if (bar != null) $('promptBar').firstChild.style.width = Math.round(bar * 100) + '%';
@@ -441,6 +445,7 @@
     // (how fast she rolls over the deck: the ship itself does 12 m/s)
     if (P.grounded && !P.landed && P.throttle < 0.9 && P.speed - (P.deck ? P.deck.vel.length() : 0) < 6) return prompt(touch ? '' : 'W', touch ? 'Push the throttle bar up to launch' : 'Full throttle to launch');
     if (P.grounded && P.landed && !P.arrest && P.deck && P.deck.wires && P.speed > 34 && P.deck.toLocal(P.pos).z > P.deck.wires[1]) return prompt(null, 'Missed the wires: full throttle, go round');
+    if (P.grounded && P.landed && !P.arrest && P.deck && !P.deck.wires && P.speed > 2 && P.throttle > 0.03) return prompt(touch ? '' : 'S', touch ? 'Pull the throttle bar all the way down to brake' : 'Hold to close the throttle and brake');
     if (P.grounded && P.speed > 20 && P.speed < 40) return prompt(null, 'Keep her straight…');
     const home = IW.mission.objs.some(o => o.id === 'land' && o.state === 'active'), raise = () => prompt(touch ? '' : 'G', touch ? 'Tap Gear to raise it' : 'Raise the gear');
     if (P.grounded) { if (!P.landed) upOnce = false; } else if (P.gear < 0.5) upOnce = true;

@@ -58,7 +58,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #mini{width:150px;height:220px;border-radius:10px;border:1px solid var(--line);background:#1d3b2a;display:block;cursor:crosshair}
 #bottom{position:absolute;left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));display:flex;align-items:flex-end;justify-content:center;gap:12px}
 #clubbox{display:flex;align-items:center;gap:4px;padding:6px;min-width:200px}
-#clubbox .cb{width:34px;height:44px;border-radius:8px;font-size:22px;font-weight:700;display:grid;place-items:center}
+#clubbox .cb{width:40px;height:44px;border-radius:8px;font-size:22px;font-weight:700;display:grid;place-items:center}
 #clubbox .cb:hover{background:rgba(255,255,255,.08)}
 #clubbox .cn{flex:1;text-align:center;line-height:1.15}
 #clubbox .cn b{display:block;font-size:17px}
@@ -95,7 +95,6 @@ body.touch #swingBtn{display:grid}
 .ab{width:52px;height:52px;border-radius:12px;background:var(--glass-2);border:1px solid var(--line);font-size:24px;font-weight:700;display:grid;place-items:center;touch-action:none}
 #swingBtn{width:84px;height:84px;border-radius:50%;place-items:center;background:radial-gradient(circle at 40% 35%,#f4cf6d,#d69e2a);color:var(--ink);font-weight:800;font-size:17px;letter-spacing:.04em;box-shadow:0 6px 20px rgba(0,0,0,.4),inset 0 -3px 0 rgba(0,0,0,.15);touch-action:none}
 #swingBtn:active{transform:scale(.96)}
-body.pad button:focus{outline:3px solid var(--gold);outline-offset:2px}
 #banner{position:absolute;left:50%;top:22%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;opacity:0;transition:opacity .35s}
 #banner.show{opacity:1}
 #banner b{display:block;font-family:var(--f-d);font-weight:800;font-size:clamp(34px,7vw,64px);text-shadow:0 4px 24px rgba(0,0,0,.55);line-height:1.05}
@@ -243,7 +242,6 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
   #hinfo .h2{font-size:13px}
   #hinfo .h3{font-size:12px}
   #mini{width:104px;height:150px}
-  .ib{width:36px;height:36px}
   #wind{padding:4px 8px 4px 6px;font-size:13px}
   #wind svg{width:24px;height:24px}
   #bottom{flex-wrap:wrap;gap:8px}
@@ -253,7 +251,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
   table.sc th,table.sc td{padding:5px 2px}
   table.sc td:first-child{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #clubbox{min-width:0;flex:1 1 auto;padding:4px}
-  #clubbox .cb{width:30px;height:40px}
+  #clubbox .cb{width:40px;height:44px}
   #clubbox .cn b{font-size:15px}
   #spinBall{width:44px;height:44px}
   #shotinfo{top:calc(100px + env(safe-area-inset-top))}
@@ -262,6 +260,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
 }
 @media (max-width:760px) and (orientation:portrait){
   #shotinfo{max-width:calc(100vw - 148px)}
+  #hinfo{max-width:min(56vw,calc(100vw - 172px))}
   #clubbox{flex:1 1 140px}
   #bottom{bottom:calc(10px + env(safe-area-inset-bottom))}
 }
@@ -273,7 +272,6 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
   #tr{flex-direction:row;align-items:flex-start}
   #bDrop{order:-1}
   #tools{flex-direction:column}
-  .ib{width:34px;height:34px}
   #mini{width:96px;height:132px}
   #wind{padding:4px 8px;font-size:12px}
   #wind svg{width:22px;height:22px}
@@ -499,6 +497,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
   <div class="card">
     <h2>Paused</h2>
     <p id="pInfo" class="sub"></p>
+    <div data-pad-list hidden></div>
     <div class="row"><button class="btn pri" id="pResume">Keep playing</button><button class="btn" id="pCard">Scorecard</button></div>
     <div class="row"><button class="btn" id="pHelp">How to play</button><button class="btn" id="pSet">Settings</button></div>
     <div class="row"><button class="btn" id="pQuit">Save and leave</button><button class="btn" id="pAbandon">Give up the round</button></div>
@@ -552,7 +551,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
       <li><b>Online:</b> everyone in a room plays the same holes and wind at their own pace. The host chooses Own stats (upgrades count) or Even field (upgrades off for everyone).</li>
       <li class="kb"><kbd>T</kbd> looks at the target, <kbd>Tab</kbd> shows the scorecard, <kbd>Esc</kbd> pauses, hold <kbd>F</kbd> or press <kbd>Space</kbd> to speed up a shot.</li>
       <li class="tc">The eye button looks at the target, the card button shows the scorecard and the two bars pause. Tap FASTER to speed up a shot.</li>
-      <li><b>Controller:</b> A swings, the left stick aims (hold LT to aim finely), LB and RB change club, the right stick sets the spin, X lines up with the caddie, Y looks at the target, B takes a drop, RT speeds the shot up, View shows the scorecard and Menu pauses.</li>
+      <li id="padHelp"><b>Controller:</b> <kbd>A</kbd> swings, the left stick aims (hold <kbd>LT</kbd> to aim finely), <kbd>LB</kbd> and <kbd>RB</kbd> change club, the right stick sets the spin, <kbd>X</kbd> lines up with the caddie, <kbd>Y</kbd> looks at the target, <kbd>B</kbd> takes a drop, <kbd>RT</kbd> speeds the shot up, <kbd>View</kbd> shows the scorecard and <kbd>Menu</kbd> pauses.</li>
     </ul>
     <div class="row"><button class="btn pri" id="helpDone">Got it</button></div>
   </div>
@@ -580,6 +579,7 @@ body.touch #setup .card>.row>.btn,body.touch #prac .card>.row>.btn,body.touch #e
 
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 window.GolfLooks = {};   // what a player has won in this game's drops: locker.js fills it in, only for someone who may see it (gameshop.js)
 /*
@@ -612,6 +612,7 @@ const SHOT = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? QS.get('shot
 const TEST = !!navigator.webdriver || !!SHOT;
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (TOUCH) document.body.classList.add('touch');
+if (TOUCH) document.getElementById('flyE').textContent = 'Tap to skip';
 const $ = (id) => document.getElementById(id);
 
 // ---------- helpers ----------
@@ -4945,9 +4946,9 @@ function caddieDone() {
 }
 function caddieLine() {
   const el = $('caddie'), t = CAD.tip; el.hidden = !t || (GS.mode !== 'aim' && GS.mode !== 'swing'); if (el.hidden) return;
-  if (t.putt) { el.innerHTML = t.putt + (READ() !== 'grid' && !linedUp() ? ' <u>Line it up <kbd>V</kbd></u>' : ''); return; }
+  if (t.putt) { el.innerHTML = t.putt + (READ() !== 'grid' && !linedUp() ? ` <u>Line it up <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>` : ''); return; }
   const c = CLUBS[t.club], a = Math.abs(t.side), aim = a < Math.max(0.8, CAD.dp * 0.004) ? '' : `${linedUp() ? 'lined up' : 'aim'} ${fmtShort(a)} ${t.side > 0 ? 'left' : 'right'}${CAD.far ? '' : ' of the pin'}`;
-  el.innerHTML = `<b>${c.name}${t.p >= 0.985 ? ', full swing' : ` at ${Math.round(t.p * 100)}%`}</b>${['', t.plays, t.short ? `${fmtD(t.short)} short` : '', aim].filter((q, i) => !i || q).join(' · ')}` + (linedUp() ? '' : ' <u>Line it up <kbd>V</kbd></u>');
+  el.innerHTML = `<b>${c.name}${t.p >= 0.985 ? ', full swing' : ` at ${Math.round(t.p * 100)}%`}</b>${['', t.plays, t.short ? `${fmtD(t.short)} short` : '', aim].filter((q, i) => !i || q).join(' · ')}` + (linedUp() ? '' : ` <u>Line it up <kbd>${PAD.on ? PAD.name('x') : 'V'}</kbd></u>`);
 }
 const linedUp = () => { const t = CAD.tip; return !t || (GS.club === t.club && Math.abs(Math.sin(GS.yaw - t.yaw)) < 0.004 && (t.rng == null || t.rng === GS.putt)); };
 function caddieTake() { // do as the caddie says
@@ -5716,10 +5717,10 @@ function meterUI() {
     else ro = GS.ph ? `${Math.round(p * 100)}% · carries about ${fmtD(effCarry(c, GS.lie) * (p <= 1 ? p : 1 + (p - 1) * 0.6))}` : `Full swing carries ${fmtD(effCarry(c, GS.lie))}`;
   }
   // the line under the meter names keys, so on a phone this one over it says what to tap at each step
-  const how = document.body.classList.contains('touch') && !PAD.seen && (GS.mode === 'aim' || GS.mode === 'swing'), step = how && GS.mode === 'swing' && GS.ph;
+  const how = document.body.classList.contains('touch') && !PAD.on && (GS.mode === 'aim' || GS.mode === 'swing'), step = how && GS.mode === 'swing' && GS.ph;
   if (how) ro = GS.ph === 'back' ? `${Math.round(p * 100)}% · tap POWER${tp ? ' at the gold mark' : ' to set how hard'}` : GS.ph === 'down' ? `${Math.round(p * 100)}% · tap STRIKE on the white line` : `${c.putter ? 'Putt' : 'Swing'} in 3 taps: start, power, strike`;
   $('readout').textContent = ro; $('readout').classList.toggle('step', !!step);
-  $('hint').textContent = PAD.seen && GS.mode === 'aim' ? (c.putter ? 'A to putt · left stick aims · D-pad up: putter range · X line it up' : 'A to swing · left stick aims · LB / RB club · right stick spin · X line it up' + (canDrop() ? ' · B drop' : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? (tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? 'Press as the marker crosses the white line' : GS.mode === 'aim' ? (c.putter ? 'Space or click to putt · A/D aim · R putter range · G grid' : 'Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target' + (canDrop() ? ' · U drop' : '')) : GS.mode === 'flight' ? 'Hold F or press Space to speed up' : '';
+  $('hint').textContent = PAD.on && GS.mode === 'aim' ? (c.putter ? `${PAD.name('a')} to putt · left stick aims · D-pad up: putter range · ${PAD.name('x')} line it up` : `${PAD.name('a')} to swing · left stick aims · ${PAD.name('lb')} / ${PAD.name('rb')} club · right stick spin · ${PAD.name('x')} line it up` + (canDrop() ? ` · ${PAD.name('b')} drop` : '')) : GS.mode === 'fly' ? '' : GS.ph === 'back' ? (tp ? 'Press again at the gold mark to set the power' : 'Press again to set the power') : GS.ph === 'down' ? 'Press as the marker crosses the white line' : GS.mode === 'aim' ? (c.putter ? 'Space or click to putt · A/D aim · R putter range · G grid' : 'Space or click to swing · A/D aim · Q/E club · W/S/Z/C spin · T target' + (canDrop() ? ' · U drop' : '')) : GS.mode === 'flight' ? 'Hold F or press Space to speed up' : '';
   const sl = GS.mode === 'fly' || GS.mode === 'done' ? 'SKIP' : GS.mode === 'flight' ? 'FASTER' : GS.ph === 'back' ? 'POWER' : GS.ph === 'down' ? 'STRIKE' : clubObj().putter ? 'PUTT' : 'SWING';
   if (sl !== meterUI.sl) { meterUI.sl = sl; $('swingBtn').textContent = sl; }
 }
@@ -5894,7 +5895,7 @@ function updateSwing(dt) {
   } else if (GS.ph === 'down') {
     GS.m -= dt * downSpeed();
     golferPose(-Math.max(0, GS.m) / GS.power * Math.min(1.05, GS.power) * (c.putter ? 0.55 : 2.35), clubKind(c));
-    if (GS.m < -0.34) { if (document.body.classList.contains('touch') && !PAD.seen) toast('Too late: tap STRIKE on the white line'); doStrike(0.34 / downSpeed() * 1000 + 40); }
+    if (GS.m < -0.34) { if (document.body.classList.contains('touch') && !PAD.on) toast('Too late: tap STRIKE on the white line'); doStrike(0.34 / downSpeed() * 1000 + 40); }
   }
 }
 
@@ -5929,7 +5930,7 @@ window.addEventListener('keydown', (e) => {
   else if (code === 'KeyG') { GS.gridOff = !GS.gridOff; }
 });
 window.addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyF' && GS.mode === 'flight') GS.playSpd = SET.speed === 'quick' ? 2.5 : 1; });
-window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
+Controls.letGo(() => { for (const k in keys) keys[k] = false; });
 function clubStep(d) {
   if (GS.mode !== 'aim') return;
   let i = GS.club + d;
@@ -6091,47 +6092,32 @@ function pracHTML() {
   return h;
 }
 
-// ---------- controller ----------
-// A standard gamepad, read once a frame: A swings (three presses, like Space), left stick aims, LB / RB club, right stick
-// spin, X the caddie's line, Y the target view, B a drop (or cancels a swing), RT faster, View the scorecard, Menu pause.
-// In menus the stick or the d-pad moves between buttons, A presses and B goes back.
-let padAim = 0; const PAD = { b: [], t: 0, seen: 0, rt: 0 };
-function padMove(dx, dy) {
-  const id = SCREENS.find((s) => !$(s).hidden); if (!id) return;
-  const els = [...$(id).querySelectorAll('button:not([disabled]),input')].filter((e) => e.offsetParent), cur = els.includes(document.activeElement) ? document.activeElement : null;
-  if (!els.length) return;
-  let best = null, bs = 1e9; const c = cur && cur.getBoundingClientRect(), cx = c ? c.left + c.width / 2 : 0, cy = c ? c.top + c.height / 2 : 0;
-  if (cur) for (const e of els) {
-    if (e === cur) continue; const q = e.getBoundingClientRect(), X = q.left + q.width / 2 - cx, Y = q.top + q.height / 2 - cy, f = X * dx + Y * dy, s = Math.abs(X * dy) + Math.abs(Y * dx);
-    if (f < 6) continue; const v = f + s * (dy ? 0.6 : 3); if (v < bs) { bs = v; best = e; }
-  } else best = els.find((e) => e.matches('.btn.pri')) || els[0];
-  if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); }
-}
+// ---------- controller (../controls.js) ----------
+// A swings (three presses, like Space), left stick aims, LT fine aim, LB / RB club, right stick spin, X the caddie's line, Y the
+// target view, B a drop (or cancels a swing), RT faster, View the scorecard, Menu pause. The shared script does the menus.
+let padAim = 0, padRt = false;
+const PAD = Controls.pad({
+  playing: () => !!GS.round && !SCREENS.some((s) => !$(s).hidden),
+  labels: { move: 'Aim', look: 'Spin' }, table: '#padHelp kbd',
+  words: { a: 'Swing', lt: 'Aim finely', lb: 'Club down', rb: 'Club up', x: 'Line it up', y: 'Look at the target', b: 'Take a drop', rt: 'Faster', view: 'Scorecard' },
+  pause, resume: () => { if (!$('pause').hidden) unpause(); },
+  back: () => false,        // as Escape does it
+  first: '.screen .btn.pri',
+  change: (on) => { if (on) ensureAudio(); if (GS.round) { meterUI(); caddieLine(); } }
+});
 function padRead(dt) {
-  padAim = 0; const list = navigator.getGamepads ? navigator.getGamepads() : []; let p = null; for (const g of list) if (g && g.connected && g.mapping === 'standard') { p = g; break; }
-  if (!p) return;
-  const on = (i) => !!(p.buttons[i] && p.buttons[i].pressed), hit = (i) => on(i) && !PAD.b[i], dz = (v) => Math.abs(v) < 0.18 ? 0 : v, x = dz(p.axes[0] || 0), y = dz(p.axes[1] || 0), rx = dz(p.axes[2] || 0), ry = dz(p.axes[3] || 0);
-  if (x || y || p.buttons.some((b) => b.pressed)) { if (!PAD.seen) { PAD.seen = 1; document.body.classList.add('pad'); } }
-  const scr = SCREENS.find((s) => !$(s).hidden); PAD.t -= dt;
-  if (scr) {
-    const mx = on(15) || x > 0.5 ? 1 : on(14) || x < -0.5 ? -1 : 0, my = on(13) || y > 0.5 ? 1 : on(12) || y < -0.5 ? -1 : 0;
-    if (mx || my) { if (PAD.t <= 0) { padMove(my ? 0 : mx, my); PAD.t = 0.2; } } else PAD.t = 0;
-    if (hit(0)) { ensureAudio(); const a = document.activeElement; if (a && a.offsetParent && $(scr).contains(a) && a.click) a.click(); else padMove(0, 1); }
-    else if (hit(1) || (hit(9) && scr === 'pause')) window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape' }));
-  } else if (GS.round) {
-    if (hit(0)) swingPress();
-    else if (hit(9)) pause();
-    else if (hit(8)) { if (!GS.round.prac) showCard(); }
-    else if (GS.mode === 'aim') {
-      padAim = Math.sign(x) * x * x + (on(15) ? 0.3 : on(14) ? -0.3 : 0); keys.PadFine = on(6);
-      if (hit(4)) clubStep(-1); if (hit(5)) clubStep(1); if (hit(2)) caddieTake(); if (hit(3)) $('bView').click();
-      if (hit(1)) { if (GS.view === 'target') $('bView').click(); else if (canDrop()) openRelief('lie'); }
-      if (hit(12) || hit(13)) { if (clubObj().putter) { GS.putt = (GS.putt + (hit(12) ? 1 : 2)) % 3; GS.rng = 1; hud(); caddieLine(); } }
-      if ((rx || ry) && !clubObj().putter) spinStep(rx * dt * 1.6, -ry * dt * 1.6);
-    } else if (GS.mode === 'swing' && hit(1)) cancelSwing();
-    const rt = on(7) ? 1 : 0; if (GS.mode === 'flight' && rt !== PAD.rt) GS.playSpd = rt ? 6 : SET.speed === 'quick' ? 2.5 : 1; PAD.rt = rt;
-  }
-  for (let i = 0; i < p.buttons.length; i++) PAD.b[i] = p.buttons[i].pressed;
+  PAD.poll(); const q = PAD.me; padAim = 0; keys.PadFine = !!q && !!q.is.lt; if (!q) { padRt = false; return; }
+  const { hit, is } = q;
+  if (hit.a) swingPress();
+  else if (hit.view) { if (!GS.round.prac) showCard(); }
+  else if (GS.mode === 'aim') {
+    padAim = Math.sign(q.x) * q.x * q.x + (is.right ? 0.3 : is.left ? -0.3 : 0);
+    if (hit.lb) clubStep(-1); if (hit.rb) clubStep(1); if (hit.x) caddieTake(); if (hit.y) $('bView').click();
+    if (hit.b) { if (GS.view === 'target') $('bView').click(); else if (canDrop()) openRelief('lie'); }
+    if ((hit.up || hit.down) && clubObj().putter) { GS.putt = (GS.putt + (hit.up ? 1 : 2)) % 3; GS.rng = 1; hud(); caddieLine(); }
+    if ((q.rx || q.ry) && !clubObj().putter) spinStep(q.rx * dt * 1.6, -q.ry * dt * 1.6);
+  } else if (GS.mode === 'swing' && hit.b) cancelSwing();
+  const rt = !!is.rt; if (GS.mode === 'flight' && rt !== padRt) GS.playSpd = rt ? 6 : SET.speed === 'quick' ? 2.5 : 1; padRt = rt;
 }
 
 // ---------- sound (all made here with Web Audio) ----------

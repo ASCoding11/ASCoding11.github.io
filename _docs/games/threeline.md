@@ -43,3 +43,13 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
   moving a button run `tests/screens.js`, which lists the ones on top of each other.
 - **Picture on phones:** the Low setting there is given a number of dots, not a share of the screen (`dots()` in
   `render.js`), and `../autores.js` takes from it where it is too much.
+- **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
+  when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
+  are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
+  short and clear; otherwise it cuts, where it used to fly through the houses.
+- **Speed and memory** (December 2026; `tests/speed.js`): nearly all of the cost is the one material on the buildings
+  (`js/geo.js`). A face works out only its own kind, and of a wall only the window or only the wall. On Low its light is
+  worked out by `LOW` there instead of by three.js (the sky's light a corner at a time; mirroring only on glass, metal
+  and the ground), so a change to how things are lit has to be looked at on Low too. The far edge of the city and the sky
+  are drawn last (`renderOrder` 4 and 6). Blocks are kept as short typed arrays (`g.take()`), never as the lists they
+  were built in, which held 90 to 200 MB; anything that leaves has its `dispose` called by `Main.tick`.

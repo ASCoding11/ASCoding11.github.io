@@ -242,9 +242,14 @@ body.touch #hint{white-space:normal;text-align:center;max-width:min(92vw,420px);
   #selName{font-size:17px}
   #selStats{font-size:11.5px;margin-top:1px}
   .sb{height:48px;min-width:62px;font-size:12px}
+  /* what you picked goes on the water at the left: under the island it covered the tiles you are told to tap */
+  body.touch #hint{left:calc(8px + env(safe-area-inset-left));right:auto;top:auto;bottom:calc(66px + env(safe-area-inset-bottom));transform:none;width:154px;max-width:154px;box-sizing:border-box;padding:8px 10px;text-align:left;font-size:12.5px;line-height:1.25}
 }
 @media (max-height:520px) and (orientation:landscape) and (max-width:700px){
-  #waveBox{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;top:calc(46px + env(safe-area-inset-top));width:250px;min-width:0}
+  #waveBox{left:auto;right:calc(8px + env(safe-area-inset-right));transform:none;top:calc(46px + env(safe-area-inset-top));width:148px;min-width:0;padding:6px 8px}   /* a narrow column beside the island (measureHud lets the island be tall there) */
+  #wRow{flex-wrap:wrap}
+  #wStat{flex:1 1 100%}
+  .send{flex:1}
 }
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="lanternhold" defer></script>
@@ -1000,7 +1005,7 @@ function measureHud(){
   // on an upright phone the team list is a row under the wave box; elsewhere it sits at the left and the board may go under it
   const row=vw<=620&&vh>vw,tm=$('team');
   if(row){const wb=$('waveBox').getBoundingClientRect();tm.style.top=(wb.bottom+6)+'px'}else tm.style.top='';
-  let t=0;for(const id of row?['top','waveBox','team']:['top','waveBox']){const el=$(id);if(el.hidden)continue;const r=el.getBoundingClientRect();if(r.height&&r.top<vh*.4)t=Math.max(t,r.bottom)}
+  let t=0;for(const id of row?['top','waveBox','team']:['top','waveBox']){const el=$(id);if(el.hidden)continue;const r=el.getBoundingClientRect();if(id==='waveBox'&&vh<=520&&r.left>vw*.7)continue;if(r.height&&r.top<vh*.4)t=Math.max(t,r.bottom)}
   const d=$('dock').getBoundingClientRect();topPx=t+4;botPx=d.height?vh-d.top+4:0;
 }
 function fitCam(){
@@ -1035,7 +1040,7 @@ const cellOf=p=>({gx:Math.round(p.x/T+(GW-1)/2),gz:Math.round(p.z/T+(GH-1)/2)});
 //  Sound: a few blips made in the page (Web Audio)
 // =====================================================================
 let AC=null,master=null,sound=store.get('sound','1')!=='0';
-function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=.32;master.connect(AC.destination)}catch(e){AC=null}}
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();master=AC.createGain();master.gain.value=matchMedia('(pointer:coarse)').matches?.95:.32;/* a phone speaker hardly plays .32 */master.connect(AC.destination)}catch(e){AC=null}}
 function tone(f0,f1,dur,type,vol,dl){const t=AC.currentTime+(dl||0),o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(30,f1),t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
 let noiseBuf=null;
 function noise(dur,vol,fq,dl){if(!noiseBuf){noiseBuf=AC.createBuffer(1,AC.sampleRate*.6,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
@@ -1589,6 +1594,8 @@ function statsTick(){
   if(G.statBk==null)G.statBk=S.bk||0;
   if((S.bk||0)>G.statBk){stat('add','bosses',S.bk-G.statBk);G.statBk=S.bk}
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&G.mode==='solo'&&!G.paused)showPause()});
 function showPause(){
   if(G.mode==='menu')return;
   const solo=G.mode==='solo';if(solo)G.paused=true;

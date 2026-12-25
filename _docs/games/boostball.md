@@ -58,6 +58,9 @@ green/purple, red/teal, yellow/violet or pink/cyan (each pair checked under simu
 everyone sees the host's pick. Settings and garage are saved only in the browser under `boostball-` keys (`teams`,
 `marker`, `gfx`, `name`, `body`, `accent`, …; `kit` only with the garage switch on, see Kit below).
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. While paused against bots `nowMs()` stands still, so the scoreboard does too.
+
 **Look:** since December 2026 the three public cars and every wheel come from the shared car maker
 (`../modelkit.js`, then `../carkit.js`, loaded after `autores.js`; `MK.linear=false`, because this page's colours go
 straight to the screen). Comet, Viper and Brick are rounded shapes built in the page by `loft()` (since 24 December

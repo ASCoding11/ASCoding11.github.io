@@ -186,6 +186,7 @@ body.touch .keys .tt{order:-1}
   .inner{margin:0 auto}
   .picker span{font-size:10px}
 }
+@media (pointer:coarse){select.text{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="kerfuffle" defer></script>
 <script src="/e63334287a3deaa3/gameshop.js" data-game="kerfuffle" data-name="Smash Dudes" data-looks="../look2d.js locker.js" data-locker="#lockBtn" defer></script> <!-- the shop in this game (gameshop.js) -->
@@ -2998,6 +2999,8 @@ function wireSettings(){
     s.onchange=()=>{prefs.stage=+s.value;store.set('prefs',prefs);refreshMenu()};
   });
 }
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&!online&&$('pause').hidden)togglePause()});
 function togglePause(){
   if(phase==='menu'||!$('lobby').hidden||!$('end').hidden||mode==='attract')return;
   if(!$('pause').hidden){$('pause').hidden=true;paused=false;return}

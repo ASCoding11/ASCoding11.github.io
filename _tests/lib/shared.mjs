@@ -24,7 +24,10 @@ export async function sharedTest(t) {
     await S.resume(t); if (S.playing) await t.needs(S.playing, 5000, 'it did not come back from the pause');
   }
   // ---- the player leaves for another app for a while, and comes back
-  await t.eval(() => __clk.away(true)); await t.run(3000); await t.eval(() => __clk.away(false)); await t.run(500);
+  // (three times: a game that starts one more loop at every return gets slower and slower)
+  const loops = () => t.eval(() => __clk.waiting), n0 = await loops();
+  for (const [gone, home] of [[3000, 500], [300, 100], [300, 100]]) { await t.eval(() => __clk.away(true)); await t.run(gone); await t.eval(() => __clk.away(false)); await t.run(home); }
+  const n1 = await loops(); t.check(n1 < n0 + 3, `after leaving the app three times ${n1} game loops run side by side, before that ${n0}: it draws everything again and again`);
   if (S.back) await S.back(t); else if (S.paused && S.resume && await t.eval(S.paused)) await S.resume(t);
   if (S.playing) await t.needs(S.playing, 5000, 'it did not come back after the player left the app');
   if (S.more) { const c = await now(); await S.more(t); if (S.now) t.check(JSON.stringify(c) !== JSON.stringify(await now()), 'nothing happens any more after coming back'); }

@@ -147,6 +147,7 @@
 /* the shortest phones: both cards have to fit above the slider, so they keep only the name and the size */
 @media (max-height:330px) and (min-aspect-ratio:6/5){#pips i{width:7px}#pips{gap:2px}.mode .info{gap:5px}.lab{padding:2px 8px 3px;border-radius:10px}.lab .wh{display:none}.lab b{font-size:13px}.lab .sz{font-size:11.5px;line-height:1.15}#lockBtn{padding:6px 14px}.nudge,#size{height:34px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (pointer:coarse){#catSel{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 </head>
 <body>
@@ -238,8 +239,11 @@ const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
 
 // ------------------------------------------------------------------ shell
 const HOW = () => TR('<p>Two shapes stand on one ground line, drawn to the <b>same scale</b>. The <b style="color:var(--ref)">blue</b> one is the reference, and you are told its real size. Stretch the <b style="color:var(--tgt)">yellow</b> one until it looks the right real-life size next to it, then <b>lock it in</b>.</p>') +
-  TR('<ul><li><b>Resize:</b> drag the yellow shape or its round handle, use the slider, tap − and + for small steps, or press the arrow keys (hold Shift for tiny steps).</li>') +
-  TR('<li><b>Zoom</b> (the buttons, the scroll wheel or a pinch) only changes how big both shapes are drawn. It never changes your answer.</li>') +
+  (matchMedia('(pointer:coarse)').matches   // a phone has no arrow keys or scroll wheel
+    ? TR('<ul><li><b>Resize:</b> drag the yellow shape or its round handle, use the slider, or tap − and + for small steps.</li>') +
+      TR('<li><b>Zoom</b> (the buttons or a pinch) only changes how big both shapes are drawn. It never changes your answer.</li>')
+    : TR('<ul><li><b>Resize:</b> drag the yellow shape or its round handle, use the slider, tap − and + for small steps, or press the arrow keys (hold Shift for tiny steps).</li>') +
+      TR('<li><b>Zoom</b> (the buttons, the scroll wheel or a pinch) only changes how big both shapes are drawn. It never changes your answer.</li>')) +
   TR('<li>You never type a number. After you lock in you see the real size as a green outline, the real measurement and a fact.</li>') +
   TR('<li><b>Five rounds</b>, up to <b>100 points</b> each. What counts is how many <i>times</i> too big or too small you were: within 3% is 100, 10% out is about 92, 25% out about 72, half as much again 46, and <b>twice too big scores the same as half the size: 20</b>.</li></ul>') +
   TR('<p>Heights are only ever compared with heights, and lengths with lengths. Every size was looked up and its source is shown after each round.</p>');

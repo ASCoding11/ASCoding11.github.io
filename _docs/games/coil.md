@@ -2,6 +2,9 @@
 
 `e63334287a3deaa3/coil/` · [All notes](../../README.md)
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 Slither Snake (formerly Coil; Back Room), a snake arena (one canvas, rooms under `rooms/cl-…`, which since 20 Nov
 2026 go through the game relay (`../netrelay.js`, see below) and fall back to the Firebase Realtime Database if its
 address is blanked, public arenas `cl-pub-1…6`, same project and rules as Rumble Karts; invite links `#cl-<code>`).
@@ -52,3 +55,6 @@ into view when it is below the screen. Sideways, the result card is packed so it
 
 **The notch:** `--nl` and `--nr` on `#app` are how much further in things sit beside it (0 without one). Anything placed from
 the left or right edge adds them.
+
+**Loudness on a phone (December 2026):** `LOUD`, the master gain, is 1.5 on a touch screen and .8 on a computer. The game has a sound
+button but no volume slider. Add new sounds at the levels in `sfx()`, or they will be too loud on phones.

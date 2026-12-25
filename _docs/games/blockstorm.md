@@ -58,6 +58,9 @@ buttons, and the gun slots at the top are tap targets; the health, gun and clock
 sits under a thumb upright or sideways. The keyboard and mouse controls are the original's. A webdriver-only test
 hook is `window.__bs`.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses.
+
 **The look** (rebuilt December 2026 with `../modelkit.js`; looks only: `buildWorld()` still makes every collider,
 spawn point and bot path, in the same order from the same seed, so they are exactly where they were): `fighters.js`
 (`BSFighters`) builds the fighters and the guns, `skyline.js` (`BSSkyline`) everything you stand on, hide behind or
@@ -99,3 +102,5 @@ set, bot and loadout names stay as they are.
 start screen drops its headline so Quick match is on the first screen, and the result hides the podium and keeps its
 buttons stuck to the bottom of the panel. `setNetMsg()` scrolls its message into view on touch. Ligatures are off for the
 whole page, because Pixelify Sans joins fl and fi into something like an A.
+
+**The scoreboard button on a touch screen (December 2026)** is a small bar chart drawn as SVG. It said TAB, a key a phone doesn't have.

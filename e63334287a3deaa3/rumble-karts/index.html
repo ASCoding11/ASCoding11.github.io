@@ -38,6 +38,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--sky);outline-of
 .sticker{background:var(--paper);border:3px solid var(--ink);border-radius:14px;box-shadow:4px 4px 0 var(--ink)}
 .chip{background:var(--paper);border:2.5px solid var(--ink);border-radius:999px;padding:5px 12px;font-weight:700;font-size:14px;letter-spacing:.02em;box-shadow:0 3px 0 var(--ink)}
 .chip:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.chip.ask{background:#ff4d6d;color:#fff}
 
 /* ---------- menu ---------- */
 #menu{position:absolute;inset:0;display:flex;align-items:flex-start;overflow-y:auto;padding:calc(20px + var(--sat)) 16px calc(20px + var(--sab));pointer-events:none;background:linear-gradient(90deg,rgba(27,23,51,.28),rgba(27,23,51,0) 60%)}
@@ -277,7 +278,7 @@ body.touch #hud:has(~ #results:not([hidden])) #hudBtns{z-index:2;top:auto;bottom
   body.touch .kf svg{width:14px;height:14px}
   body.touch #obj{left:50%;top:calc(76px + var(--sat));transform:translateX(-50%);align-items:center}
   body.touch #dock{left:50%;right:auto;transform:translateX(-50%)}
-  body.touch #banner{top:40%}
+  body.touch #banner{top:40%;max-width:calc(100vw - 370px)}   /* between the stick and Leave */
   body.touch #results{padding:10px 16px calc(50px + var(--sab))}
   body.touch .res-card{width:min(600px,100%);padding:10px 16px;transform:none}
   body.touch .res-card h2{font-size:26px;margin-bottom:8px}
@@ -2694,7 +2695,8 @@ let evSeq = 0;
 const MAX_ROOM = 12;
 const Net = {
   online: false, offset: 0, uid: null, db: null, room: null, refs: null, pubT: 0, joinT: 0, roundT: 0,
-  now() { return Date.now() + (this.online ? this.offset : 0); },
+  away: 0, left: 0,   // practice: time spent out of the app, which the round's clock leaves out (it stands still from `left`)
+  now() { return this.online ? Date.now() + this.offset : (this.left || Date.now()) - this.away; },
   send(e) {
     if (!this.online) { e.id = 'L' + (++evSeq); e.t = this.now(); handleEvent(e); return; }
     const ref = this.refs.events.push();
@@ -3250,6 +3252,7 @@ $('#bKeys').addEventListener('click', () => KB.open());
 $('#bKeysMenu').addEventListener('click', () => KB.open());
 addEventListener('keyup', e => keys.delete(e.code));
 addEventListener('blur', () => keys.clear());
+document.addEventListener('visibilitychange', () => { if (document.hidden) Net.left = Net.left || Date.now(); else if (Net.left) { Net.away += Date.now() - Net.left; Net.left = 0; } });
 
 let isTouch = matchMedia('(pointer: coarse)').matches;
 if (isTouch) document.body.classList.add('touch');
@@ -3582,7 +3585,12 @@ $('#itemLegend').innerHTML = Object.keys(ITEMS).filter(k => !ITEMS[k].tier).map(
   + Object.keys(ITEMS).filter(k => ITEMS[k].tier).map(k => `<div class="t${ITEMS[k].tier}" title="${esc(ITEMS[k].full)}">${ICON[k]}${ITEMS[k].name}</div>`).join('');
 $('#bBots').addEventListener('click', () => { Snd.init(); setMsg(''); startOffline(); });
 $('#bOnline').addEventListener('click', startOnline);
-$('#bLeave').addEventListener('click', leaveToMenu);
+let leaveAsk = 0;   // a thumb can brush Leave in the middle of a match, so on a touch screen it takes a second tap within 3 seconds
+$('#bLeave').addEventListener('click', () => {
+  const b = $('#bLeave'), calm = () => { clearTimeout(leaveAsk); leaveAsk = 0; b.textContent = 'Leave'; b.classList.remove('ask'); };
+  if (leaveAsk || !document.body.classList.contains('touch') || !$('#results').hidden) { calm(); return leaveToMenu(); }
+  b.textContent = 'Tap again'; b.classList.add('ask'); leaveAsk = setTimeout(calm, 3000);
+});
 $('#bInvite').addEventListener('click', () => {
   const url = location.origin + '/#' + Net.room, btn = $('#bInvite');
   const done = ok => { btn.textContent = ok ? 'Link copied' : url; setTimeout(() => { btn.textContent = 'Copy invite link'; }, 2500); };

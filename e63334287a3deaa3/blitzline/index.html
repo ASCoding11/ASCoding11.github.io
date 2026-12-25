@@ -126,6 +126,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 #touch{position:absolute;inset:0;pointer-events:none;display:none}
 body.touch #touch{display:block}
 #stick{position:absolute;left:calc(22px + env(safe-area-inset-left));bottom:calc(22px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;background:rgba(10,16,32,.42);border:2px solid rgba(243,245,251,.25);pointer-events:auto;touch-action:none}
+#stick::before{content:'';position:absolute;inset:-26px;border-radius:50%}   /* a thumb that lands beside it still counts */
 #knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:rgba(243,245,251,.35);border:2px solid rgba(243,245,251,.6)}
 #tb{position:absolute;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(2,auto);gap:10px;justify-items:center;align-items:end;pointer-events:auto}
 #tb.three{grid-template-columns:repeat(3,auto);gap:8px}
@@ -334,6 +335,7 @@ body.calling #touch{display:none!important}
 <div id="pause" class="screen" hidden>
   <div class="tw">
     <div id="logo2" style="font:800 48px var(--f-d);letter-spacing:.04em">PAUSED</div>
+    <div data-pad-list hidden></div>
     <div class="col" style="margin-top:16px">
       <button class="btn pri" id="pResume">Resume</button>
       <button class="btn" id="pHelp">How to play</button>
@@ -368,6 +370,7 @@ body.calling #touch{display:none!important}
 <script src="/lib/three/r187/three.min.js"></script>
 <script src="../autores.js"></script>
 <script src="../modelkit.js"></script>
+<script src="../controls.js"></script> <!-- controllers, and keys that never stick -->
 <script>
 /*
  * Blitzline: original eleven-on-eleven American football against the computer, in 3D under stadium lights.
@@ -955,7 +958,7 @@ mark.position.y = 0.05; mark.visible = false; scene.add(mark);
 // (with a gamepad they carry its buttons instead of the numbers)
 const iconPics = {};
 function iconTex(i, pad) {
-  return iconPics[i + (pad ? 'p' : '')] || (iconPics[i + (pad ? 'p' : '')] = ctex(128, 128, (g) => {
+  const k = i + (pad ? GPAD.type : ''); return iconPics[k] || (iconPics[k] = ctex(128, 128, (g) => {
     g.fillStyle = 'rgba(10,16,32,.85)'; g.strokeStyle = RCOL[i]; g.lineWidth = 9; g.lineJoin = 'round';
     g.beginPath();
     if (i === 0) g.arc(64, 64, 48, 0, 7);
@@ -964,7 +967,7 @@ function iconTex(i, pad) {
     else if (i === 3) { g.moveTo(64, 8); g.lineTo(120, 64); g.lineTo(64, 120); g.lineTo(8, 64); g.closePath(); }
     else for (let k = 0; k <= 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 36 : 58; g.lineTo(64 + Math.cos(a) * r, 67 + Math.sin(a) * r); }
     g.fill(); g.stroke();
-    g.fillStyle = '#fff'; g.font = '800 ' + (pad && i === 4 ? 40 : 58) + 'px "Saira Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pad ? 'ABXY'[i] || 'RB' : String(i + 1), 64, i === 1 ? 76 : i === 4 ? 72 : 68);
+    g.fillStyle = '#fff'; g.font = '800 ' + (pad && i === 4 ? 40 : 58) + 'px "Saira Condensed", "Arial Narrow", sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(pad ? GPAD.name(THROW[i]) : String(i + 1), 64, i === 1 ? 76 : i === 4 ? 72 : 68);
   }));
 }
 const icons = [0, 1, 2, 3, 4].map((i) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: iconTex(i), depthTest: false, transparent: true })); s.scale.set(1.5, 1.5, 1); s.visible = false; s.renderOrder = 5; scene.add(s); return s; });
@@ -2429,24 +2432,24 @@ function banner(t, s, cls) {
 }
 function flashText(t) { if (bannerT > 0.4) return; banner(t, '', ''); bannerT = 0.7; }
 // what the buttons are called on whatever the player is using: the keyboard, the touch screen or a gamepad
-let device = TOUCH ? 'touch' : 'kb', hintKey = '';
+let device = TOUCH ? 'touch' : 'kb', hand = device, hintKey = '';   // hand: the last one that was not a controller
 const HINTS = {
-  presnap: { kb: 'Space snaps the ball · Q changes the play', touch: 'Tap SNAP when you are ready', pad: 'A snaps the ball · X changes the play' },
-  defpre: { kb: 'Move your man with W A S D · Q switches', touch: 'Move your man, or SWITCH to another', pad: 'Move your man · A switches' },
-  pass: { kb: '1 to 5 throw: tap for a lob, hold for a bullet · X throws it away', touch: 'Tap a receiver to lob it, hold for a bullet', pad: 'A B X Y RB throw: tap for a lob, hold for a bullet · LB away' },
-  run: { kb: 'Shift sprint · Space juke · E spin · R stiff arm · F truck · C dive', touch: '', pad: 'RT sprint · Y juke · B spin · A stiff arm · RB truck · X dive' },
-  def: { kb: 'Shift sprint · Space dives · Q switches', touch: '', pad: 'RT sprint · X dives · A switches' },
-  loose: { kb: 'Loose ball: get on it! Space dives', touch: 'Loose ball: get on it!', pad: 'Loose ball: get on it! X dives' },
-  kick: { kb: 'Space kicks: stop the needle in the green', touch: 'Tap KICK in the green', pad: 'A kicks: stop the needle in the green' },
+  presnap: { kb: 'Space snaps the ball · Q changes the play', touch: 'Tap SNAP when you are ready', pad: '{a} snaps the ball · {x} changes the play' },
+  defpre: { kb: 'Move your man with W A S D · Q switches', touch: 'Move your man, or SWITCH to another', pad: 'Move your man · {a} switches' },
+  pass: { kb: '1 to 5 throw: tap for a lob, hold for a bullet · X throws it away', touch: 'Tap a receiver to lob it, hold for a bullet', pad: '{a} {b} {x} {y} {rb} throw: tap for a lob, hold for a bullet · {lb} away' },
+  run: { kb: 'Shift sprint · Space juke · E spin · R stiff arm · F truck · C dive', touch: '', pad: '{rt} sprint · {y} juke · {b} spin · {a} stiff arm · {rb} truck · {x} dive' },
+  def: { kb: 'Shift sprint · Space dives · Q switches', touch: '', pad: '{rt} sprint · {x} dives · {a} switches' },
+  loose: { kb: 'Loose ball: get on it! Space dives', touch: 'Loose ball: get on it!', pad: 'Loose ball: get on it! {x} dives' },
+  kick: { kb: 'Space kicks: stop the needle in the green', touch: 'Tap KICK in the green', pad: '{a} kicks: stop the needle in the green' },
   recv: { kb: 'Get under it and run it back', touch: 'Get under it and run it back', pad: 'Get under it and run it back' },
   fgdef: { kb: 'They are kicking', touch: 'They are kicking', pad: 'They are kicking' },
-  fair: { kb: 'Space waves for a fair catch · or catch it and run', touch: 'FAIR CATCH, or catch it and run', pad: 'A waves for a fair catch · or catch it and run' },
+  fair: { kb: 'Space waves for a fair catch · or catch it and run', touch: 'FAIR CATCH, or catch it and run', pad: '{a} waves for a fair catch · or catch it and run' },
   fairon: { kb: 'Fair catch', touch: 'Fair catch', pad: 'Fair catch' },
   kneel: { kb: 'Run it out, or stand still for the 35', touch: 'Run it out, or stand still for the 35', pad: 'Run it out, or stand still for the 35' }
 };
-function setHint(k) { hintKey = k || ''; const h = HINTS[hintKey], t = h ? h[device] : ''; $('hint').textContent = t; $('hint').hidden = !t; }
+function setHint(k) { hintKey = k || ''; const h = HINTS[hintKey], t = h ? h[device].replace(/\{(\w+)\}/g, (m, b) => GPAD.name(b)) : ''; $('hint').textContent = t; $('hint').hidden = !t; }
 function setDevice(d) {
-  if (d === device) return; device = d; setHint(hintKey); document.body.classList.toggle('touch', d === 'touch');
+  if (d !== 'pad') hand = d; if (d === device) return; device = d; setHint(hintKey); document.body.classList.toggle('touch', d === 'touch');
   icons.forEach((s, i) => { s.material.map = iconTex(i, d === 'pad'); s.material.needsUpdate = true; }); if (!$('caller').hidden) callHead();
 }
 function downDist() { return Math.abs(G.fd - goalOf(G.poss)) < 0.01 ? 'GOAL' : String(Math.max(1, Math.round(Math.abs(G.fd - G.los)))); }
@@ -2682,7 +2685,7 @@ addEventListener('keydown', (e) => {
   }
 });
 addEventListener('keyup', (e) => { keys[e.code] = false; keyAxis(); if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') input.sprint = false; const d = /^Digit[1-5]$/.test(e.code) ? +e.code.slice(5) - 1 : -1; if (d >= 0) passUp(d); });
-addEventListener('blur', () => { for (const k in keys) keys[k] = false; keyAxis(); input.sprint = false; input.hold = -1; });
+Controls.letGo(() => { for (const k in keys) keys[k] = false; keyAxis(); input.sprint = false; input.hold = -1; });
 $('toB').onclick = () => { $('toB').blur(); userTimeout(); };
 // the touch stick
 {
@@ -2710,47 +2713,43 @@ canvas.addEventListener('pointerdown', (e) => {
   icons.forEach((s, i) => { if (!s.visible) return; v.copy(s.position).project(camera); const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight; const d = Math.hypot(x - e.clientX, y - e.clientY); if (d < bd) { bd = d; best = i; } });
   if (best >= 0) { passDown(best); const up = () => { removeEventListener('pointerup', up); removeEventListener('pointercancel', up); passUp(best); }; addEventListener('pointerup', up); addEventListener('pointercancel', up); }
 });
-// a gamepad (the standard layout: A 0, B 1, X 2, Y 3, LB 4, RB 5, RT 7, Back 8, Start 9, D-pad 12 to 15)
-const pad = { b: [], ax: 0, ay: 0, rx: 0, ry: 0, on: false, sprint: false };
+// Controllers (../controls.js). In a game the buttons change with the moment, so it asks GPAD.me what was pressed; on the other screens the
+// shared script moves through the buttons. (PAD is the field's border.)
+const GPAD = Controls.pad({
+  playing: () => inGame(),
+  table: '#help table td:nth-child(3)',
+  words: { rt: 'Sprint', a: 'Snap, stiff arm, switch', x: 'Dive', y: 'Juke', b: 'Spin', rb: 'Truck', lb: 'Throw away', view: 'Timeout' },
+  pause: () => { if (!G.paused) togglePause(); },
+  resume: () => { const s = openScreen(), b = s && s.querySelector('.btn.pri'); if (b) b.click(); },
+  back: () => screenBack(),
+  first: '#pResume,#hBack,#sGo,#hGo,#oAgain,#tPlay',
+  change: (on) => { if (on) audio(); setDevice(on ? 'pad' : hand); }
+});
+const pad = { x: 0, y: 0, rx: 0, ry: 0, on: false, sprint: false }, THROW = ['a', 'b', 'x', 'y', 'rb'];
 function pollPad() {
-  const l = navigator.getGamepads ? navigator.getGamepads() : []; let g = null; for (const q of l) if (q && q.connected && q.buttons.length >= 10) { g = q; break; }
-  if (!g) { if (pad.on) { pad.on = false; keyAxis(); input.sprint = false; } return; }
-  const dz = (v) => Math.abs(v) < 0.22 ? 0 : v, was = pad.b, now = g.buttons.map((b) => b.pressed || b.value > 0.45), hit = (i) => now[i] && !was[i], rel = (i) => !now[i] && was[i];
-  const ax = dz(g.axes[0] || 0), ay = dz(g.axes[1] || 0), rx = dz(g.axes[2] || 0), ry = dz(g.axes[3] || 0), used = ax || ay || rx || ry || now.some((v) => v);
-  pad.b = now; if (used) { setDevice('pad'); if (now.some((v, i) => v && !was[i])) audio(); }
-  const mx = hit(14) || (ax < -0.6 && pad.ax >= -0.6) ? -1 : hit(15) || (ax > 0.6 && pad.ax <= 0.6) ? 1 : 0, my = hit(12) || (ay < -0.6 && pad.ay >= -0.6) ? -1 : hit(13) || (ay > 0.6 && pad.ay <= 0.6) ? 1 : 0;
-  const flick = (Math.abs(rx) > 0.6 && Math.abs(pad.rx) <= 0.6) ? Math.sign(rx) : 0, up = ry < -0.6 && pad.ry >= -0.6, dn = ry > 0.6 && pad.ry <= 0.6; pad.ax = ax; pad.ay = ay; pad.rx = rx; pad.ry = ry;
-  if (device === 'pad') {
-    input.x = clamp(ax + (now[15] ? 1 : 0) - (now[14] ? 1 : 0), -1, 1); input.y = clamp(-ay + (now[12] ? 1 : 0) - (now[13] ? 1 : 0), -1, 1); pad.on = true;
-    const sp = !!now[7]; if (sp !== pad.sprint) { pad.sprint = sp; input.sprint = sp; }
-  }
-  if (hit(9)) { if (G.mode === 'title' || G.mode === 'over' || G.mode === 'half') screenPick(); else togglePause(); return; }
-  if (!inGame()) { if (mx || my) screenMove(mx, my); if (hit(0)) screenPick(); if (hit(1)) screenBack(); return; }
-  if (hit(8)) userTimeout();
-  if (G.mode === 'call' || !$('ask').hidden) { if (mx || my) menuMove(mx, my); if (hit(4)) menuTab(-1); if (hit(5)) menuTab(1); if (hit(0)) menuPick(); return; }
-  if (G.mode === 'presnap' && G.poss === 0) { if (hit(0)) snap(); else if (hit(2)) audible(); return; }
-  if (G.mode === 'kick' || G.mode === 'dead' || G.mode === 'break') { if (hit(0)) userAction(); return; }
+  GPAD.poll(); const q = GPAD.me;
+  if (!q) { if (pad.on) { pad.on = pad.sprint = false; keyAxis(); input.sprint = false; input.hold = -1; } return; }
+  const { hit, up: off, is } = q, { x, y, rx, ry } = q, past = (v, w) => (v > 0.56 && w <= 0.56 ? 1 : v < -0.56 && w >= -0.56 ? -1 : 0);
+  const mx = hit.left ? -1 : hit.right ? 1 : past(x, pad.x), my = hit.up ? -1 : hit.down ? 1 : past(y, pad.y);
+  const flick = past(rx, pad.rx), ud = past(ry, pad.ry); pad.x = x; pad.y = y; pad.rx = rx; pad.ry = ry; pad.on = true;
+  input.x = clamp(x + (is.right ? 1 : 0) - (is.left ? 1 : 0), -1, 1); input.y = clamp(-y + (is.up ? 1 : 0) - (is.down ? 1 : 0), -1, 1);
+  const sp = !!is.rt; if (sp !== pad.sprint) { pad.sprint = sp; input.sprint = sp; }
+  if (hit.view) userTimeout();
+  if (G.mode === 'call' || !$('ask').hidden) { if (mx || my) menuMove(mx, my); if (hit.lb) menuTab(-1); if (hit.rb) menuTab(1); if (hit.a) menuPick(); return; }
+  if (G.mode === 'presnap' && G.poss === 0) { if (hit.a) snap(); else if (hit.x) audible(); return; }
+  if (G.mode === 'kick' || G.mode === 'dead' || G.mode === 'break') { if (hit.a) userAction(); return; }
   const mine = G.mode === 'live' && carrier() === G.pl[G.user];
-  [0, 1, 2, 3, 5].forEach((b, i) => { if (rel(b)) passUp(i); });
-  if (canThrow()) { [0, 1, 2, 3, 5].forEach((b, i) => { if (hit(b)) passDown(i); }); if (hit(4) || hit(11)) throwAway(); return; }
+  THROW.forEach((b, i) => { if (off[b]) passUp(i); });
+  if (canThrow()) { THROW.forEach((b, i) => { if (hit[b]) passDown(i); }); if (hit.lb || hit.rs) throwAway(); return; }
   if (mine) {
-    if (flick) { const x = input.x; input.x = flick; userMove('juke'); input.x = x; }
-    if (hit(3)) userMove('juke'); if (hit(1) || dn) userMove('spin'); if (hit(0)) userMove('stiff'); if (hit(5) || up) userMove('truck'); if (hit(2)) userMove('dive'); return;
+    if (flick) { const w = input.x; input.x = flick; userMove('juke'); input.x = w; }
+    if (hit.y) userMove('juke'); if (hit.b || ud > 0) userMove('spin'); if (hit.a) userMove('stiff'); if (hit.rb || ud < 0) userMove('truck'); if (hit.x) userMove('dive'); return;
   }
-  if (G.ball.kick && G.ball.st === 'air') { if (hit(0) || hit(3)) userAction(); return; }
-  if (hit(0)) switchPlayer(); if (hit(1) || hit(2)) userAction();
+  if (G.ball.kick && G.ball.st === 'air') { if (hit.a || hit.y) userAction(); return; }
+  if (hit.a) switchPlayer(); if (hit.b || hit.x) userAction();
 }
-// moving round the menus with a gamepad
 const SCREENS = ['title', 'setup', 'help', 'pause', 'half', 'over'];
 const openScreen = () => SCREENS.map($).find((e) => !e.hidden);
-function screenMove(dx, dy) {
-  const s = openScreen(); if (!s) return; const l = [...s.querySelectorAll('button')].filter((b) => b.offsetParent), a = l.includes(document.activeElement) ? document.activeElement : null;
-  if (!a) { const f = s.querySelector('.btn.pri') || l[0]; if (f) f.focus(); return; }
-  const r = a.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2; let best = null, bd = 1e9;
-  for (const b of l) { if (b === a) continue; const q = b.getBoundingClientRect(), x = q.left + q.width / 2 - cx, y = q.top + q.height / 2 - cy, f = x * dx + y * dy; if (f < 6) continue; const d = f + Math.abs(x * dy + y * dx) * 2.2; if (d < bd) { bd = d; best = b; } }
-  if (best) { best.focus(); best.scrollIntoView({ block: 'nearest' }); } else if (dy) s.scrollTop += dy * 90;
-}
-function screenPick() { const s = openScreen(); if (!s) return; const a = s.contains(document.activeElement) ? document.activeElement : s.querySelector('.btn.pri'); if (a) { const id = a.id || [...s.querySelectorAll('button')].indexOf(a); a.click(); if (openScreen() === s) { const b = typeof id === 'string' ? $(id) : s.querySelectorAll('button')[id]; if (b) b.focus(); } } }
 function screenBack() { const s = openScreen(); if (!s) return; const b = { setup: 'sBack', help: 'hBack', pause: 'pResume', over: 'oMenu' }[s.id]; if (b) $(b).click(); }
 
 // ---------- screens ----------

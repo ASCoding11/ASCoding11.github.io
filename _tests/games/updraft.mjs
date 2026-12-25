@@ -1,0 +1,78 @@
+// Updraft
+const climb = async t => { await t.press('#play'); await t.needs(() => __up.G.mode === 'play', 9000, 'the climb did not start'); await t.run(300); };
+// climbs with the stick, Sprint and Jump alone, as a thumb would, and never touches the camera: how often the next platform is on the screen
+const thumbs = (t, follow) => t.eval(async follow => {
+  document.querySelector(`#folSeg [data-v="${follow ? 1 : 0}"]`).click();
+  const S = __up, from = 287, B = S.U.Bot(S.course), o = { x: 0, z: 0 }, V = S.camera.position.constructor; S.teleport(from); B.i = from + 1; B.lastT = S.wt; const n0 = S.PATH[from + 1]; S.camYaw = Math.atan2(n0.x - S.me.x, n0.z - S.me.z); S.camPitch = 0.32;
+    // (the game reads y first, once a step: that is when the climb is thought out, as a person would from what they see)
+  S.tMove.on = true; Object.defineProperty(S.tMove, 'y', { configurable: true, set() {}, get() { o.x = o.z = 0; o.sprint = o.jump = false; if (S.U.botInput(S.W, S.me, B, o) === 'fail') { const c = S.PATH[B.i - 1]; S.me.x = c.x; S.me.z = c.z; S.me.y = c.y1 + 0.01; S.me.vx = S.me.vy = S.me.vz = 0; S.me.gnd = null; B.ph = 'plan'; B.lastT = S.wt; B.fails.length = 0; } S.tAct.sprint = o.sprint; S.tAct.jump = o.jump; return -(o.x * Math.sin(S.camYaw) + o.z * Math.cos(S.camYaw)); } });
+  Object.defineProperty(S.tMove, 'x', { configurable: true, set() {}, get: () => -o.x * Math.cos(S.camYaw) + o.z * Math.sin(S.camYaw) });
+  let seen = 0, n = 0, away = 0; for (let i = 0; i < 250; i++) { await __clk.run(100); S.camera.updateMatrixWorld(); const c = S.PATH[Math.min(S.PATH.length - 1, B.i)], v = new V(c.x, c.y1, c.z).project(S.camera); n++; seen += v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1; away += Math.abs(Math.atan2(Math.sin(Math.atan2(c.x - S.me.x, c.z - S.me.z) - S.camYaw), Math.cos(Math.atan2(c.x - S.me.x, c.z - S.me.z) - S.camYaw))); }
+  return [seen / n, B.i - from, away / n];
+}, follow);
+export default {
+  ready: () => window.__up && document.querySelector('#play') && __up.G.mode !== 'play',
+  start: climb,
+  playing: () => __up.G.mode === 'play' && !__up.G.paused,
+  now: () => [__up.run.t.toFixed(1), __up.me.x.toFixed(1), __up.me.z.toFixed(1)],
+  play: async t => { if (t.touch) { const [x, y] = await t.mid('#tStick'); await t.drag(x, y, x + 10, y - 40, 700); await t.press('#tJump'); await t.run(900); } else { await t.key('w', 700); await t.key(' ', 200); await t.run(900); } },
+  pause: t => (t.touch ? t.press('#tMenu') : t.key('Escape')), paused: () => __up.G.paused && !document.querySelector('#pause').hidden, resume: t => t.press('#resume'),
+  more: t => t.run(500),
+  restart: async t => { await (t.touch ? t.press('#tMenu') : t.key('Escape')); await t.press('#restartBtn'); await t.press('#confirmYes'); await t.run(200); }, fresh: () => __up.run.t < 2 && __up.me.y < 1,
+  saves: ['updraft:run', 'updraft:color'], saved: () => [localStorage['updraft:color'], JSON.parse(localStorage['updraft:best'] || '{}').h || 0],
+
+  rules: {
+    'the stick and Jump are enough on a phone: the camera comes round by itself': { size: 'phone', test: async t => {
+      await climb(t); const on = await thumbs(t, true); await t.load(true); await climb(t); const off = await thumbs(t, false);
+      t.check(on[1] >= 12, `only ${on[1]} platforms climbed`); t.check(on[0] > 0.9, `the next platform was on the screen ${Math.round(on[0] * 100)}% of the time (${Math.round(off[0] * 100)}% with the switch off)`); t.check(off[0] < on[0] - 0.2, `switching it off in Settings changed nothing (${Math.round(off[0] * 100)}%)`);
+      await t.load(true); await t.press('#setMenu'); t.same(await t.eval(() => document.querySelector('#folSeg [aria-pressed=true]').dataset.v), '0', 'the switch after opening the game again');
+    } },
+    'the camera never turns in the air or against your thumb': { size: 'phone', test: async t => {
+      await climb(t); const [x, y] = await t.mid('#tStick'); await t.finger('touchStart', [[x, y]]); await t.finger('touchMove', [[x + 45, y - 25]]); const a = await t.eval(() => __up.camYaw); await t.run(700); const b = await t.eval(() => __up.camYaw); t.check(Math.abs(b - a) > 0.15, `running to the side turned it only ${(b - a).toFixed(2)}`);
+      const c = await t.eval(async () => { const S = __up; S.me.y += 40; S.me.gnd = null; await __clk.run(250); const y = S.camYaw; await __clk.run(600); return [y, S.camYaw, !S.me.gnd]; }); t.check(c[2] && Math.abs(c[1] - c[0]) < 0.02, `in the air it turned ${(c[1] - c[0]).toFixed(3)}`); await t.finger('touchEnd');
+    } },
+    'a long fall looks down, then back up once you have landed': { size: 'phone', test: async t => {
+      await climb(t); const p = await t.eval(async () => { const S = __up, a = S.camPitch; S.me.y += 60; S.me.gnd = null; S.me.fallFrom = S.me.y; let most = a; for (let i = 0; i < 80 && !S.me.gnd; i++) { await __clk.run(100); most = Math.max(most, S.camPitch); } await __clk.run(2500); return [a, most, S.camPitch, !!S.me.gnd]; });
+      t.check(p[3] && p[1] > p[0] + 0.35, `it looked down only to ${p[1].toFixed(2)} from ${p[0].toFixed(2)}`); t.check(Math.abs(p[2] - p[0]) < 0.06, `afterwards it stayed at ${p[2].toFixed(2)}`);
+    } },
+    'the thumb on Jump can look round while it holds': { size: 'phone', test: async t => {
+      await climb(t); const [x, y] = await t.mid('#tJump'), a = await t.eval(() => __up.camYaw); await t.finger('touchStart', [[x, y]]); await t.run(60); t.check(await t.eval(() => __up.me.vy > 0), 'no jump'); for (let i = 1; i <= 6; i++) { await t.finger('touchMove', [[x - i * 12, y]]); await t.run(34); }
+      t.check(await t.eval(() => !!__up.tAct.jump), 'sliding let go of Jump'); const b = await t.eval(() => __up.camYaw); await t.finger('touchEnd'); await t.run(60); t.check(Math.abs(b - a) > 0.25, `it turned only ${(b - a).toFixed(2)}`); t.check(await t.eval(() => !__up.tAct.jump), 'Jump stayed down');
+    } },
+    'big messages stay off the climber, and nothing is on top of anything else': { sizes: ['phone', 'sideways'], test: async t => {
+      await climb(t); await t.eval(() => __up.fake(4)); const long = ['Storm Front', '1,400 m · Wind gusts push you in the air. Wait for the calm.'];
+      for (const [w, h] of t.size === 'phone' ? [[390, 844], [390, 664], [360, 640], [320, 568], [430, 932]] : [[750, 342], [844, 390], [667, 375], [568, 320]]) {
+        await t.page.setViewportSize({ width: w, height: h }); await t.run(200);
+        t.same(await t.eval(long => { const S = __up, V = S.camera.position.constructor, e = document.querySelector('#toast'); e.querySelector('b').textContent = long[0]; e.querySelector('span').textContent = long[1]; e.style.opacity = '1'; document.querySelector('#clock').textContent = '1:02:33'; document.querySelector('#feed').innerHTML = "<div>New best height! You're past 4,567 m</div><div>Dee is on the way up</div>"; document.querySelector('#runBest').textContent = document.querySelector('#pbH').textContent = '4255 m'; S.camera.updateMatrixWorld();
+          const head = new V(S.me.x, S.me.y + 1.86, S.me.z).project(S.camera), foot = new V(S.me.x, S.me.y, S.me.z).project(S.camera), hy = (1 - head.y) / 2 * innerHeight, fy = (1 - foot.y) / 2 * innerHeight, half = (fy - hy) * 0.2, R = (n, r) => ({ n, l: r.left, r: r.right, t: r.top, b: r.bottom }), text = el => { const q = document.createRange(); q.selectNodeContents(el); return q.getBoundingClientRect(); };
+          const L = [{ n: 'climber', l: innerWidth / 2 - half, r: innerWidth / 2 + half, t: hy, b: fy }, R('title', text(e.querySelector('b'))), R('words', text(e.querySelector('span')))]; for (const s of ['#altN', '#zoneName', '#zoneUp', '.chip:nth-child(1)', '.chip:nth-child(2)', '.chip:nth-child(3)', '#board', '#feed div', '#tMenu', '#tStick', '#tJump', '#tSprint', '#tSlow', '#tView']) for (const el of document.querySelectorAll(s)) if (el.getBoundingClientRect().width) L.push(R(s, el.getBoundingClientRect()));
+          const out = []; L.forEach((a, i) => { if (a.l < -1 || a.r > innerWidth + 1) out.push(a.n + ' runs off'); L.slice(i + 1).forEach(b => { if (Math.min(a.r, b.r) - Math.max(a.l, b.l) > 2 && Math.min(a.b, b.b) - Math.max(a.t, b.t) > 2) out.push(a.n + ' on ' + b.n); }); }); return out; }, long), [], `${w} x ${h}`);
+      }
+    } },
+    'a ring marks where you are over the ground, only while you are in the air': async t => {
+      await climb(t); t.check(await t.eval(() => !__up.myRim.visible), 'a ring while standing'); await t.key(' ', 250); t.check(await t.eval(() => __up.myRim.visible && __up.myRim.material.opacity > 0.3 && Math.abs(__up.myRim.position.y - __up.me.gnd?.y1 || 0) < 1), 'no ring in the air'); await t.run(1600); t.check(await t.eval(() => !!__up.me.gnd && !__up.myRim.visible), 'the ring stayed after landing');
+    },
+    'computers keep their camera': async t => {
+      await climb(t); const a = await t.eval(() => [__up.camYaw, __up.camPitch]); await t.key('d', 900); await t.eval(() => { __up.me.y += 50; __up.me.gnd = null; }); await t.run(3000); t.same(await t.eval(() => [__up.camYaw, __up.camPitch]), a, 'where it points'); await t.key('Escape'); await t.press('#setPause'); t.check(!(await t.seen('#folSeg')), 'the phone switch shows in Settings');
+    },
+    'a saved climb carries on, with every record': { sizes: ['computer', 'phone'], test: async t => {
+      const old = await t.eval(() => { const c = __up.PATH[300]; const r = { ver: 3, x: c.x, y: c.y1, z: c.z, t: 754.3, falls: 6, jumps: 321, maxY: c.y1 + 9, fin: 0, mile: 0 }, b = { h: 1432.5, time: 1240.2, wins: 2, t2: 0, w2: 0 }; __up.G.mode = 'menu'; localStorage.clear(); localStorage.setItem('updraft:run', JSON.stringify(r)); localStorage.setItem('updraft:best', JSON.stringify(b)); return [r, b]; });
+      await t.eval(() => { const s = { r: localStorage['updraft:run'], b: localStorage['updraft:best'] }; addEventListener('pagehide', () => { localStorage['updraft:run'] = s.r; localStorage['updraft:best'] = s.b; }); }); await t.load(true); await climb(t);
+      const n = await t.eval(() => [__up.me.y, __up.run.t, __up.run.falls, __up.run.jumps, __up.run.maxY, __up.best.h, __up.best.time, __up.best.wins]); t.check(Math.abs(n[0] - old[0].y) < 0.2 && n[1] >= 754.3 && n[1] < 757, `it carried on at ${n[0].toFixed(1)} m and ${n[1].toFixed(1)} s, saved at ${old[0].y.toFixed(1)} m and 754.3 s`); t.same(n.slice(2), [6, 321, old[0].maxY, 1432.5, 1240.2, 2], 'falls, jumps, highest and records');
+    } },
+  },
+  online: {
+    join: async (t, room) => { await t.page.fill('#room', room); await t.press('#joinRoom'); await t.needs(() => __up.G.mode === 'play' && !!__up.Net.refs, 15000, 'could not get into the room'); },
+    players: () => 1 + [...__up.others.values()].filter(o => o.live()).length,
+  },
+  breaks: [
+    { name: 'the camera never comes round', find: 'if(!followOn||!isTouch||', put: 'if(1||!followOn||!isTouch||', test: 'the stick and Jump are enough on a phone: the camera comes round by itself', size: 'phone' },
+    { name: 'it turns in the air too', find: 'if(me.gnd&&tMove.on&&!mine', put: 'if(tMove.on&&!mine', test: 'the camera never turns in the air or against your thumb', size: 'phone' },
+    { name: 'it never looks down', find: 'me.vy<-11', put: 'me.vy<-999', test: 'a long fall looks down, then back up once you have landed', size: 'phone' },
+    { name: 'a thumb on Jump cannot look', find: 'if(far>14)look(', put: 'if(0)look(', test: 'the thumb on Jump can look round while it holds', size: 'phone' },
+    { name: 'messages back on the climber', find: 'body.touch #toast{width:32vw}', put: 'body.touch #toast{top:37%;width:42vw}', test: 'big messages stay off the climber, and nothing is on top of anything else', size: 'sideways' },
+    { name: 'no ring', find: 'm.visible=k>.02;', put: 'm.visible=false;', test: 'a ring marks where you are over the ground, only while you are in the air' },
+    { name: 'computers get the phone camera', find: 'if(!followOn||!isTouch||', put: 'if(!followOn||', test: 'computers keep their camera' },
+    { name: 'a saved climb is thrown away', find: "const s=store.get('run',null);", put: 'const s=null;', test: 'a saved climb carries on, with every record' },
+  ],
+};

@@ -7,7 +7,7 @@
   const FRAME = 1000 / 60, EPOCH = CFG.epoch;
   let hidden = false, now = 0, sub = 0, ids = 1, frames = 0, seed = CFG.seed >>> 0;
   const timers = new Map(), rafs = new Map();
-  const clk = W.__clk = { draw: !!CFG.draw, real: { now: realPerf, timeout: realTimeout }, get now() { return now; }, get frames() { return frames; }, get waiting() { return rafs.size; } };
+  const clk = W.__clk = { draw: !!CFG.draw, real: { now: realPerf, timeout: realTimeout }, get now() { return now; }, get frames() { return frames; }, get waiting() { return rafs.size; }, get coming() { return [...coming].map(q => q.what.slice(-80)); } };
 
   // ---- time
   const add = (fn, ms, every, args) => { const id = ids++; ms = Math.max(1, +ms || 0); timers.set(id, { id, at: now + ms, every: every ? ms : 0, fn, args }); return id; };
@@ -38,12 +38,12 @@
   // ---- files and pictures on their way: the clock stands still until they are here (15 real seconds at most for each), so they always
   // arrive at the same moment of the game
   const coming = new Set();
-  const expect = clk.expect = () => { const q = { t: realPerf() }; coming.add(q); return () => coming.delete(q); };
+  const expect = clk.expect = what => { const q = { t: realPerf(), what: String(what || '') }; coming.add(q); return () => coming.delete(q); };
   const arrived = async () => { while (coming.size) { for (const q of coming) if (realPerf() - q.t > 15000) coming.delete(q); if (coming.size) await new Promise(ok => realTimeout(ok, 1)); } };
-  const wait = (o, k) => { const f = o && o[k]; if (f) o[k] = function (...a) { const done = expect(); let p; try { p = f.apply(this, a); } catch (e) { done(); throw e; } if (p && p.then) p.then(done, done); else done(); return p; }; };
+  const wait = (o, k) => { const f = o && o[k]; if (f) o[k] = function (...a) { const done = expect(k + ' ' + (this && this.url || (a[0] && a[0].url) || a[0] || '')); let p; try { p = f.apply(this, a); } catch (e) { done(); throw e; } if (p && p.then) p.then(done, done); else done(); return p; }; };
   wait(W, 'fetch'); wait(W, 'createImageBitmap'); wait(HTMLImageElement.prototype, 'decode'); if (W.BaseAudioContext) wait(BaseAudioContext.prototype, 'decodeAudioData');
   for (const k of ['arrayBuffer', 'json', 'text', 'blob']) wait(Response.prototype, k);
-  const hear = el => { const done = expect(); el.addEventListener('load', done, { once: true }); el.addEventListener('error', done, { once: true }); };
+  const hear = el => { const done = expect(el.src || el.href); el.addEventListener('load', done, { once: true }); el.addEventListener('error', done, { once: true }); };
   const send = XMLHttpRequest.prototype.send; XMLHttpRequest.prototype.send = function (...a) { this.addEventListener('loadend', expect(), { once: true }); return send.apply(this, a); };
   const src = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
   Object.defineProperty(HTMLImageElement.prototype, 'src', { ...src, set(v) { if (v && this.loading !== 'lazy') hear(this); src.set.call(this, v); } });
@@ -89,6 +89,8 @@
   Object.defineProperty(Document.prototype, 'hidden', { configurable: true, get: () => hidden });
   Object.defineProperty(Document.prototype, 'visibilityState', { configurable: true, get: () => (hidden ? 'hidden' : 'visible') });
   clk.away = on => { hidden = on; document.dispatchEvent(new Event('visibilitychange', { bubbles: true })); W.dispatchEvent(new Event(on ? 'blur' : 'focus')); };
+  // a key let go of while another tab is open: this page never hears it (Chrome's keyboard would still tell it here)
+  let deaf = false; clk.deaf = on => { deaf = on; }; W.addEventListener('keyup', e => { if (deaf && e.isTrusted) e.stopImmediatePropagation(); }, true);
 
   // ---- drawing in 3D is by far the slowest part without a graphics card: it is only done when a picture is wanted
   for (const G of [W.WebGLRenderingContext, W.WebGL2RenderingContext]) if (G) for (const k of ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced', 'drawRangeElements', 'clear', 'blitFramebuffer']) {

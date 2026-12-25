@@ -82,6 +82,9 @@ them off a short screen. Upright, the status box stays in the cockpit view, beca
 controls. Missile without a lock says why for a moment (`noLockT`, touch and controllers), and the key list and Change keys are
 hidden on touch.
 
+**Leaving the app on a phone (December 2026):** in solo play, going out of the app opens the pause menu, so a call never costs
+a game. Online play never pauses. Solo time (`netNow()`) leaves out every paused moment, so the match clock really stops.
+
 **Controllers** (`PAD`, through [controls.js](../site/controls.md)): the left stick is the touch stick (let go, the plane flies straight on), the right
 stick moves the throttle, RT guns, LT boost, A missile, B flare, X next target, LB and RB barrel roll, Y cockpit view, View scores. Invert up/down counts
 here too. The mouse is not caught while a controller is in use.

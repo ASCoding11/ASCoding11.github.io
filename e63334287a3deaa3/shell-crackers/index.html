@@ -374,6 +374,8 @@ body.touch #ksH{max-width:210px}
   html.rails body{position:fixed;top:0;bottom:0;left:var(--rail);right:var(--rail);width:auto;height:auto;margin:0;transform:translateZ(0);overflow:visible}
   html.rails .rail{display:flex}
 }
+@media (pointer:coarse){.sel{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
+@media (max-width:400px){.roomrow{flex-wrap:wrap}.roomrow .prefix{flex:1 1 100%}.roomrow .btn{flex:1}}   /* small phones: the room code gets a line of its own, so all of it shows */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="shell-crackers" defer></script>
 <script src="/e63334287a3deaa3/cosmetics.js" defer></script> <!-- switched off (see README): kit.js is only fetched when something needs it -->
@@ -451,7 +453,7 @@ body.touch #ksH{max-width:210px}
       <button class="tb" id="tMelee" type="button">BONK</button>
       <button class="tb" id="tKs" type="button" hidden data-noi18n>REWARD</button>
       <button class="tb" id="tPause" type="button" aria-label="Pause">❚❚</button>
-      <button class="tb" id="tBoard" type="button" aria-label="Scoreboard">TAB</button>
+      <button class="tb" id="tBoard" type="button" aria-label="Scoreboard"><svg width="20" height="18" viewBox="0 0 11 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v10H4zM0 4h3v6H0zM8 6h3v4H8z"/></svg></button>
       <div id="tTrain">
         <button class="tb" id="tG1" type="button" data-g="1">BEATER</button>
         <button class="tb" id="tG2" type="button" data-g="2">SKILLET</button>
@@ -509,7 +511,7 @@ body.touch #ksH{max-width:210px}
             <div><dt>FIRE</dt><dd>Shoot</dd></div><div><dt>AIM</dt><dd>Aim / scope</dd></div>
             <div><dt>SWAP</dt><dd>Main gun · pistol</dd></div><div><dt>BOMB</dt><dd>Throw a yolk bomb</dd></div>
             <div><dt>BONK</dt><dd>Melee whack</dd></div><div><dt>RELOAD</dt><dd>Reload</dd></div>
-            <div><dt>TAB</dt><dd>Scoreboard</dd></div><div><dt>JUMP</dt><dd>Jump</dd></div>
+            <div><dt><svg width="13" height="12" viewBox="0 0 11 10" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M4 0h3v10H4zM0 4h3v6H0zM8 6h3v4H8z"/></svg></dt><dd>Scoreboard</dd></div><div><dt>JUMP</dt><dd>Jump</dd></div>
           </dl>
           <dl class="keys kOnly">
             <div><dt data-kb="forward left back right" data-kb-short data-kb-join="" data-kb-case="upper">WASD</dt><dd>Move</dd></div>
@@ -3136,7 +3138,8 @@ const KB=Keybinds.create({
 const keys={},tAct={};let clickQueued=0;
 const held=id=>!!tAct[id]||KB.held(id,keys);
 
-function nowMs(){return online?Net.now():Date.now()}
+let soloOff=0,wallT=0;   // solo time leaves out every moment the game was paused (the frame adds it up), so the match clock really stops
+function nowMs(){return online?Net.now():Date.now()-soloOff}
 function clearBots(){for(const e of ents.slice())if(e.isBot)removeEntity(e)}
 function clearRemotes(){for(const e of ents.slice())if(e.remote)removeEntity(e);remotes.clear()}
 // teams (capture the flag): one team number per bot; each team's first bot guards its flag, the rest go for the other one
@@ -3172,7 +3175,7 @@ function startPractice(next){
   if(mapCtf){player.team=Math.random()<.5?0:1;const a=player.team,b=1-a;addBots(CTF_BOTS,[a,b,b,a,b]);ctfSync(ctfFresh(),true)}
   else addBots(5);
   respawn(player);sfx('spawn');startRatedMatch();
-  matchEnds=Date.now()+MATCH_MS;$('goal').textContent=goalText();
+  matchEnds=nowMs()+MATCH_MS;$('goal').textContent=goalText();
   showHud();requestLock();
   if(mapCtf){banner(mapInfo().name.toUpperCase(),rulesPre()+TX('Capture the flag · first to {n}',{n:CTF_CAPS}),2.6);ctfHello()}
   else banner(mapInfo().name.toUpperCase(),rulesPre()+TX('Practice · {g}',{g:goalLine()}),2.4);
@@ -3516,6 +3519,8 @@ document.addEventListener('pointerlockchange',()=>{
   for(const k in keys)keys[k]=false;
   if(state==='playing')showPause();
 });
+// a phone that leaves the app comes back to the pause menu, so a call never costs a solo game (online never pauses)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&matchMedia('(pointer:coarse)').matches&&state==='playing'&&mode!=='online'&&!paused)showPause()});
 function showPause(){
   paused=true;$('pause').hidden=false;
   const tr=mode==='training';
@@ -4100,6 +4105,7 @@ const FRAME_CAP=.25,SIM_STEP=1/30;
 const simSteps=dt=>Math.max(1,Math.ceil(dt/SIM_STEP-1e-6));
 let last=performance.now(),orbit=0;
 function frame(t){
+  const w=Date.now();if(paused&&!online&&wallT)soloOff+=w-wallT;wallT=w;
   watchFrames(t-last);
   const dt=Math.min(FRAME_CAP,Math.max(0,(t-last)/1000));last=t;
   PAD.poll();   // (before the step, so a press counts in this very frame)

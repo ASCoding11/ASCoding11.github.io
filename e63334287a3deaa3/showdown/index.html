@@ -201,6 +201,7 @@ button:disabled{opacity:.45;cursor:default}
 .ab.raise{background:linear-gradient(180deg,#e2bd66,#b98d34);border-color:#f3d48b;color:#2a1b02}
 .ab.raise:hover{background:linear-gradient(180deg,#ebc874,#c59a3e)}
 .ab kbd{font:700 10px var(--f-u);opacity:.55;margin-left:4px}
+@media (hover:none){.ab kbd{display:none}}   /* no keys to press on a phone */
 .sizer{display:flex;gap:6px;align-items:center;width:min(760px,100%);flex-wrap:wrap;justify-content:center}
 .sizer button{height:32px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer;font:700 13px var(--f-u);color:var(--ink-2);white-space:nowrap}
 .sizer button:hover{background:rgba(255,255,255,.12);color:var(--ink)}
@@ -265,6 +266,7 @@ button:disabled{opacity:.45;cursor:default}
 .swatches{display:flex;gap:6px}
 .swatches button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;cursor:pointer;padding:0}
 .swatches button[aria-checked="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(0,0,0,.6)}
+@media (pointer:coarse){.swatches{gap:10px}.swatches button{position:relative;width:30px;height:30px}.swatches button::after{content:'';position:absolute;inset:-12px -7px}}   /* a tap beside a dot still counts */
 .group{border-top:1px solid var(--line);padding-top:14px;margin-top:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .row+.row{margin-top:10px}
@@ -349,6 +351,10 @@ details.how[open] summary::before{content:'– '}
 #app.dock #center{top:46%}
 #app.dock #tmsg{display:none}
 #app.dock .seat.me .hole .cd{--w:calc(var(--mw)*.86)}
+/* sideways, two players on one side sit close: cards shown at the end go beside the name, towards the middle, so neither hides the other's */
+#app.dock .seat.shown.sl .hole{left:calc(100% + 3px);top:50%;bottom:auto;transform:translateY(-50%)}
+#app.dock .seat.shown.sr .hole{left:auto;right:calc(100% + 3px);top:50%;bottom:auto;transform:translateY(-50%)}
+@media (max-height:330px){#app.dock .seat.shown:not(.me) .hole .cd{--w:23px}#app.dock .seat.me .hole{bottom:calc(100% - 20px)}#app.dock .seat.me .hole .cd{--w:calc(var(--mw)*.68)}#app.dock #center{top:43%}}   /* the shortest phones: smaller cards, so yours don't cover the table's */
 #dockmsg{display:none}
 #app.dock #dockmsg{display:block;position:absolute;right:0;top:calc(56px + env(safe-area-inset-top,0px));width:calc(204px + env(safe-area-inset-right,0px));padding:0 calc(10px + env(safe-area-inset-right,0px)) 0 10px;z-index:16;pointer-events:none;
   font:700 13px/1.35 var(--f-u);color:var(--gold-2);text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
@@ -364,6 +370,7 @@ details.how[open] summary::before{content:'– '}
   html.rails body{position:fixed;top:0;bottom:0;left:var(--rail);right:var(--rail);width:auto;height:auto;margin:0;transform:translateZ(0);overflow:visible}
   html.rails .rail-ad{display:flex}
 }
+@media (pointer:coarse){#chatForm input{font-size:16px}}   /* under 16 px an iPhone zooms in when you tap the box, and stays zoomed */
 </style>
 <script src="/e63334287a3deaa3/stats.js" data-game="showdown" defer></script>
 <script src="/e63334287a3deaa3/gamechat.js" defer></script>
@@ -1478,7 +1485,7 @@ function renderPot(S){
   if(potEl.innerHTML!==h)potEl.innerHTML=h;
   let m='';
   if(S.ph==='wait')m=S.msg||'Next hand starting…';
-  else if(S.ph==='show'&&S.win&&S.win.length){
+  else if(S.ph==='show'&&S.win&&S.win.length){if($('app').classList.contains('dock')&&$('toast').dataset.turn)$('toast').style.opacity=0;   // sideways both sit in the same corner: who won goes first
     m=S.win.map(([i,a,hn])=>{const s=S.seats[i];const x=(s?(s.u===G.me?'You win ':s.n+' wins '):'')+fmt(a)+(hn?' · '+hn:'');return window.SD_TR?SD_TR(x,sdNames()):x}).join(' · ');
   }
   if(window.SD_TR&&S.ph==='wait')m=SD_TR(m,sdNames());$('tmsg').textContent=m;$('dockmsg').textContent=G.mode==='attract'?'':m;
@@ -1502,6 +1509,7 @@ function renderSeats(){
     const me=i===ms&&G.mode!=='attract';
     const down=!me&&sa<-.35;
     el.classList.toggle('me',me);el.classList.toggle('down',down);
+    el.classList.toggle('sl',!me&&x<L.cx-L.tw*.2);el.classList.toggle('sr',!me&&x>L.cx+L.tw*.2);el.classList.toggle('shown',!!(s&&s.i&&s.sh));
     const holeEl=el.firstChild,plate=holeEl.nextSibling,tag=plate.nextSibling;
     if(!s){
       el.className='seat empty'+(down?' down':'');
@@ -1615,7 +1623,7 @@ function animate(P,S){
   const ms=mySeat();
   if(ms>=0&&S.turn===ms&&(P.turn!==ms||P.q!==S.q||P.id!==S.id)&&G.mode!=='attract'){
     if(G.preCF){const s=S.seats[ms],toCall=S.cb-s.b;G.preCF=false;setTimeout(()=>doAct(toCall>0?'f':'c',0),250);return}
-    sfx('turn');toast('Your turn');
+    sfx('turn');toast('Your turn');$('toast').dataset.turn=1;
   }
 }
 let toastT=0;
@@ -1623,7 +1631,7 @@ function toast(t){const e=$('toast');const r=table.getBoundingClientRect(),cw=pa
   // with the bar docked on the right (phone sideways) the note goes above the buttons, so it never covers your cards
   if($('app').classList.contains('dock')){const a=$('actions').getBoundingClientRect();e.style.top=(a.top+8)+'px';e.style.left=(a.left+a.width/2)+'px'}
   else{e.style.top=(r.top+r.height/2+cw*1.2)+'px';e.style.left=(r.left+r.width/2)+'px'}
-  e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
+  delete e.dataset.turn;e.textContent=t;e.style.opacity=1;clearTimeout(toastT);toastT=setTimeout(()=>{e.style.opacity=0},1600)}
 // the timer ring on whoever is acting
 function ringLoop(){
   const S=G.S;
