@@ -35,6 +35,7 @@ Say I love you
 Let them go first
 Give them a ride
 --- 30
+Help wash dishes
 
 [lure]
 Walk their dog
@@ -84,14 +85,14 @@ Make soup
 Make a meal train
 Deliver a meal
 Deliver groceries
-Do their grocery shopping
+Do their grocery shopping|help with shopping
 Run errands
 Run an errand for them
 Pick up their prescription
 Drive them to the store
 Drive them to school
 Drive them home
-Give them a lift
+Give them a lift|Offer them a lift|offer a lift
 Carpool
 Walk them home
 Walk them to class
@@ -197,7 +198,7 @@ Send them a pizza
 Order them food
 Order them a pizza
 Buy them a gift
-Buy them flowers
+Buy them flowers|buy flowers
 Buy them dinner
 Buy them a drink
 Buy them ice cream
@@ -206,7 +207,7 @@ Buy them a book
 Buy them a treat
 Buy them a snack
 Buy them a candy bar
-Buy them a present
+Buy them a present|give a present
 Buy a stranger coffee
 Buy groceries for someone
 Buy a meal for a stranger
@@ -323,7 +324,7 @@ Help clean up
 Help clean the classroom
 Help set up
 Help put away
-Help wash dishes
+Help wash dishes|Do the washing up|washing up
 Help with dinner
 Help with chores
 Help in the garden
@@ -337,7 +338,7 @@ Plant sit
 Babysit for free
 Take care of them when sick
 Make them chicken soup
-Make them tea
+Make them tea|Make them a cup of tea|cup of tea
 Bring them medicine
 Bring them tissues
 Nurse them
@@ -417,7 +418,7 @@ Call your mom
 Call your dad
 Call an old friend
 Visit a nursing home
-Visit a sick friend
+Visit a sick friend|visit
 Visit someone in jail
 Visit a lonely neighbor
 Spend time with the elderly
@@ -652,7 +653,7 @@ Help your grandparents
 Help a stranger
 Help a friend
 Help someone move
-Help them with their bags
+Help them with their bags|carry bags
 Help them carry groceries
 Help them get a job
 Help them write a resume
@@ -704,3 +705,9 @@ Water their lawn
 Walk their dog for free
 Groom their dog
 Wash their dog
+Take the bins out|take out the bins|put the bins out
+Run them a bath|run a bath
+Cook|cook a meal|cook them a meal
+Invite them over|invite them
+Buy lunch|pay for lunch
+Clean|Tidy the house|tidy up|tidy their house

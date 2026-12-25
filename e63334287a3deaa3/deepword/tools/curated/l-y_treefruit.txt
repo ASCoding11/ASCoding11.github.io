@@ -45,3 +45,7 @@ breadfruit
 pawpaw
 mangosteen
 tamarind
+
+[add]
+Greengage|green gage
+Sloe|sloes

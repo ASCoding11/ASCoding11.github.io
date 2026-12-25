@@ -35,6 +35,8 @@ limiting screen time
 making your bed
 jogging
 --- 30
+Good hygiene
+Resting
 
 [gem]
 covering your mouth when you cough
@@ -131,7 +133,7 @@ strength training
 weight training
 bodyweight exercises
 walking after meals
-10,000 steps a day|ten thousand steps
+10,000 steps a day|ten thousand steps|10000 steps
 parking farther away
 standing desk
 walking meetings
@@ -222,7 +224,7 @@ skin checks
 self exams
 seeing a therapist|therapy
 going to counseling
-regular checkups
+regular checkups|health checkups|check ups|checkups
 dental cleanings
 annual physical
 knowing your family history
@@ -490,7 +492,7 @@ walking to work
 biking to work
 taking the bus
 eating breakfast every day
-eating a balanced diet
+eating a balanced diet|balanced diet|healthy diet
 eating whole foods
 eating plant-based
 eating more fish
@@ -771,7 +773,7 @@ model building
 origami
 pottery
 playing cards
-learning to cook
+learning to cook|cooking
 learning an instrument
 learning to code
 reading the newspaper
@@ -800,3 +802,17 @@ tidying up
 Marie Kondo method
 organizing your desk
 logging off at night
+Socialising|socializing|seeing friends
+good posture|posture
+Good hygiene|hygiene|personal hygiene
+Resting|rest
+washing your hands|washing hands
+eating vegetables|five a day|5 a day
+wearing sunscreen|sunscreen
+eating breakfast|breakfast
+eating less sugar|less sugar
+eating less salt|less salt
+going to the dentist|dentist
+exercise|sport|playing sport
+drinking water|hydration
+going outside|outside

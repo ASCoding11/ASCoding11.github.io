@@ -44,3 +44,9 @@ content. Read its `DESIGN.md` (story, cast, powers, look, and why) before changi
   at the same save point makes the next try a little easier; roofs are pictures, so the camera is told about them by
   the map (`extra.roofs`); after changing a line in `lines.js`, run `tools/audio/voices.py` and change its Spanish;
   Ctrl is never a control.
+- **A strike is bright where it lands, not all over.** `sky()` in `hammer.js` keeps the whole-screen flash small, and smaller still
+  indoors (`atmos.inside`), because a strike used to white out the fight for a quarter of a second. At its peak the picture
+  averages about 50% bright in the hall and 60% outside; keep it there or lower.
+- **Thrym's tablecloth is lifted 1.2 cm when chapter 3 loads** (`cloth()` in `ch3.js`): it was cut level with the planks and flickered.
+  `tools/world/mound.py` has the fix too, and `cloth()` does nothing once the level is made again. `shade()` keeps the bride's
+  near-white dress from burning out by candlelight, only while seated.

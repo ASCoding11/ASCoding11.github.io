@@ -117,6 +117,56 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.46', title: 'Escapade: faster to load and lighter to run', kind: 'fix',
+     tags: ['Escapade'], items: [
+      'Opens sooner, with less of a wait while the first level gets ready.',
+      'Shadows and sky are drawn with much less work, and look the same.',
+      'Pausing a solo game now rests your computer.']},
+    {date: '2026-12-25', version: '2.233.45', title: 'Fastbreak: a much faster start', kind: 'fix',
+     tags: ['Fastbreak'], items: [
+      'The menu is up in well under a second on a computer, instead of more than one, and the arena is built behind it.',
+      'Once the arena is up, Tip off starts at once if you keep the two teams from the menu, and so does Play again.',
+      'The bench gets ready at the start, so a substitution no longer makes the picture hitch.',
+      'Each picture takes less work to draw, the game needs less memory, and a paused game rests.']},
+    {date: '2026-12-25', version: '2.233.44', title: 'Asteroid Run: your best run today now reads in Spanish', kind: 'fix',
+     tags: ['Asteroid Run'], items: [
+      'In Spanish, the Daily run button now shows how far you got today in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.43', title: 'Sloped: quicker to start and quiet on pause', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'The menu shows up much sooner and answers while the city is still being built.',
+      'While paused, the game stops drawing and turns its sound off, so your computer can rest.']},
+    {date: '2026-12-25', version: '2.233.42', title: 'Updraft: the last English signs now speak Spanish', kind: 'fix',
+     tags: ['Updraft'], items: [
+      'In Spanish, the sign at 3,000 m and the name shown for a climber without one are now in Spanish too.']},
+    {date: '2026-12-25', version: '2.233.41', title: 'Battle Royale: winners celebrate', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Win a match and the camera swings round to your face while you leap, dance and get showered in confetti.',
+      'Lost the last fight? You get to watch the winner\'s dance too.',
+      'When you\'re knocked out, the view turns to whoever got you and tells you their weapon and how far away they were. In Classic, Duos and Trios the end screen also says how much health they had left.']},
+    {date: '2026-12-25', version: '2.233.40', title: 'Backrooms Escape plays the difficulty you pick', kind: 'fix',
+     tags: ['Backrooms Escape'], items: [
+      'Pick Easy or Nightmare on the menu and your first run is on it.',
+      'Before, the first run kept the difficulty from before, and a time could land under the wrong one.']},
+    {date: '2026-12-25', version: '2.233.39', title: 'Sloped: the best-run flag speaks Spanish', kind: 'fix',
+     tags: ['Sloped'], items: [
+      'Playing in Spanish? The flag that marks your best run on the track now reads RÉCORD instead of BEST.']},
+    {date: '2026-12-25', version: '2.233.38', title: 'Every sign in Spanish', kind: 'fix',
+     tags: ['Flood Crew'], items: [
+      'Play Flood Crew in Spanish and the signs on every job are in Spanish too, from the stop tap to the names over the shops.',
+      'When a pipe bursts, the message now names it in Spanish.']},
+    {date: '2026-12-25', version: '2.233.37', title: 'The Halloway speaks Spanish', kind: 'fix',
+     tags: ['Stringwatch'], items: [
+      'The posters, signs, notes and labels in the booth are now in Spanish when you play in Spanish',
+      'Marsh’s first-night note on the desk can be read in Spanish too']},
+    {date: '2026-12-25', version: '2.233.36', title: 'Deepword: 840 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'We typed 20,000 normal guesses into 340 of the biggest questions, then added the fair ones they refused.',
+      'New ones include The Shawshank Redemption for a 1990s movie, Baked beans in the microwave and Blackpool for a vacation.',
+      'More British words count too, like wellies, a boot on a car and washing up liquid.']},
+    {date: '2026-12-25', version: '2.233.35', title: 'Battle Royale: ramp rushes cost half the scrap', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Run up your own ramps and each level now costs one ramp. Before, the game slipped in a second one you didn\'t need.',
+      'Ramps on hills start at your feet far more often, instead of hanging out of reach.']},
     {date: '2026-12-25', version: '2.233.34', title: 'Long Hunt counts one star properly', kind: 'fix',
      tags: ['Long Hunt'], items: [
       'A locked place that needs one more star now says “1 more star”, not “1 more stars”.']},

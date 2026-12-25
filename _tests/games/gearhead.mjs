@@ -49,14 +49,51 @@ export default {
       await t.press('#play'); await t.eval(() => { const s = Gearhead.state; s.obj = 60; s.cash = 5000; s.life = 7000; s.built.tools = 1; Gearhead.save(); }); await startOver(t); t.same(await S(t, () => [Gearhead.state.cash, Gearhead.state.built]), [0, {}], 'cash and buildings after starting over');
       await t.press('#play'); await panel(t, 'set'); await reopened(t, () => t.page.click('[data-old]')); t.same(await S(t, () => [Gearhead.state.cash, Gearhead.state.built]), [5000, { tools: 1 }], 'cash and buildings after bringing the old garage back');
     },
+    'lucky and VIP cars share one sign each, however many come': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(500);
+      await t.eval(() => { const make = document.createElement; window.__signs = []; document.createElement = function (n) { const e = make.apply(this, arguments); if (n === 'canvas') window.__signs.push(e); return e; }; });
+      for (let i = 0; i < 4; i++) {
+        await t.eval(() => { const s = Gearhead.state; s.cust = s.cust.filter(c => !c.lucky); s.cust.push({ ...s.cust[0], id: ++s.uidN, st: 'arrive', bay: -1, work: 0, t: 0, lucky: true, vip: true }); }); await t.run(400);
+      }
+      t.same(await S(t, () => window.__signs.map(c => c.width + 'x' + c.height).filter(k => k === '320x110' || k === '256x96').sort()), ['256x96', '320x110'], 'signs drawn for four cars');
+    } },
     'looking round for the first time never stops the picture': { sizes: ['computer'], test: async t => {
       await t.press('#play'); await t.run(500); await links(t);
       for (let i = 0; i < 2; i++) await t.drag(100, 360, 1180, 360, 1500); // all the way round, twice
       t.same(await S(t, () => window.__links), 0, 'shaders built after pressing play');
     } },
+    // the narrow menu beside the car being painted: a mouse can't swipe a row of tabs, so none may be out of sight
+    'every menu tab can be clicked beside the car being painted': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      await S(t, () => { ['custom', 'resto', 'deal'].forEach(id => { Gearhead.state.built[id] = 1; }); Gearhead.state.stats.serve = 50; Gearhead.state.life = 1e9; });
+      await panel(t, 'cust'); await t.run(300);
+      t.same(await S(t, () => document.querySelector('#panel').classList.contains('look')), true, 'the menu stands beside the car');
+      const out = await S(t, () => { const r = document.querySelector('#tabs').getBoundingClientRect(); return [...document.querySelectorAll('#tabs [data-tab]')].filter(b => { const q = b.getBoundingClientRect(); return q.width && (q.right > r.right + 1 || q.left < r.left - 1); }).map(b => b.dataset.tab); });
+      t.same(out.join(), '', 'tabs out of sight');
+      t.check(await S(t, () => [...document.querySelectorAll('#tabs [data-tab]')].filter(b => b.offsetWidth).length) >= 8, 'too few tabs to tell');
+    } },
+    'a trackpad pinch or sideways swipe over the page stays in the game': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      t.same(await t.eval(() => {
+        const send = (el, o) => !el.dispatchEvent(new WheelEvent('wheel', Object.assign({ bubbles: true, cancelable: true }, o)));
+        const row = document.createElement('div'); row.style.cssText = 'position:fixed;left:0;top:0;width:100px;overflow-x:auto;z-index:9'; row.innerHTML = '<div style="width:400px;height:20px"></div>'; document.body.appendChild(row);
+        const r = [send(document.body, { deltaY: -4, ctrlKey: true }), send(document.body, { deltaX: 60, deltaY: 3 }), send(document.body, { deltaY: 60 }), send(row, { deltaX: 60 }), send(row, { deltaX: -60 })];
+        row.remove(); return r.join();
+      }), 'true,true,false,false,true', 'stopped: pinch, sideways, up and down, a row with room, the same row at its end');
+    } },
+    'the mouse wheel zooms the camera by the size of the step': { sizes: ['computer'], test: async t => {
+      await t.press('#play'); await t.run(300);
+      const d = await t.eval(() => { const was = Tycoon.zoomBy, got = []; Tycoon.zoomBy = e => { const k = was(e); got.push(k); return k; };
+        [100, 4].forEach(y => document.getElementById('view').dispatchEvent(new WheelEvent('wheel', { deltaY: y, bubbles: true, cancelable: true }))); Tycoon.zoomBy = was; return got; });
+      t.check(d.length === 2 && Math.abs(d[0] - 1.1) < 0.01 && d[1] < 1.01, 'a mouse notch is about 10%, a small trackpad step is small: ' + d);
+    } },
   },
   breaks: [
+    { name: 'every wheel step zooms alike', file: 'js/game.js', find: 'cam.dist * T.zoomBy(e)', put: 'cam.dist * (e.deltaY > 0 ? 1.1 : 0.9)', test: 'the mouse wheel zooms the camera by the size of the step' },
+    { name: 'a trackpad swipe leaves the game', file: 'js/game.js', find: ' T.trackpad();', put: '', test: 'a trackpad pinch or sideways swipe over the page stays in the game' },
+    { name: 'every lucky car draws its own sign', file: 'js/models.js', find: 'if (!signs[key]) {', put: '{', test: 'lucky and VIP cars share one sign each, however many come' },
     { name: 'nothing is made ready before play', file: 'js/game.js', find: '\n  T.warm(THREE, renderer, scene, camera);', put: '', test: 'looking round for the first time never stops the picture' },
+    { name: 'the paint menu hides tabs again', file: 'index.html', find: '#panel.look #tabs{flex-wrap:wrap;overflow:visible;', put: '#panel.look #tabs{', test: 'every menu tab can be clicked beside the car being painted' },
     { name: 'your own work goes to the register', file: 'js/core.js', find: "earn(pay, 'service', byMe ? 'hand' : 'till');", put: "earn(pay, 'service', 'till');", test: 'fixing a car by hand pays you, the mechanic’s work waits in the register' },
     { name: 'the Use button is dead', file: 'js/game.js', find: "if (id === 'tAct') { ePressed = true; eHeld = true; }", put: '', test: 'fixing a car by hand pays you, the mechanic’s work waits in the register', size: 'phone' },
     { name: 'pads are free', file: 'js/core.js', find: 'S.cash -= c; return true; }', put: 'return true; }', test: 'a pad takes its price once, and stays built' },

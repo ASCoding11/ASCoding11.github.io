@@ -33,6 +33,8 @@ Odysseus
 Mount Olympus
 column
 theater
+Atlantis
+--- 30
 
 [gem]
 Leonidas
@@ -712,3 +714,8 @@ Lenaia
 Thesmophoria
 Anthesteria
 Mount Athos
+Atlantis
+Jason and the Argonauts
+myth|Greek myths|Greek mythology
+pottery|pots|Greek pots
+Midas|King Midas

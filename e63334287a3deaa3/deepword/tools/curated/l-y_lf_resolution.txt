@@ -35,6 +35,7 @@ Eat less sugar
 Help others
 Learn to cook
 --- 30
+Do dry january
 
 [lure]
 Stop drinking soda
@@ -158,7 +159,7 @@ Carry a water bottle
 Drink less soda
 Cut out sugar
 Stop eating candy
-Eat less chocolate
+Eat less chocolate|Give up chocolate|stop eating chocolate|less chocolate
 Eat less junk food
 Eat more protein
 Eat more fiber
@@ -172,7 +173,7 @@ Eat slower
 Stop overeating
 Count calories
 Try intermittent fasting
-Do dry january
+Do dry january|Dry January
 Go sober
 Quit drinking
 Quit vaping
@@ -647,3 +648,15 @@ Floss every day
 Brush twice a day
 Use mouthwash
 Stop eating sweets
+Couch to 5K|couch to 5k|c25k
+Tidy up|tidy more|be tidier
+Exercise more|gym
+Eat healthy|diet|go on a diet
+Drink less|stop drinking
+Save money|save more|save up
+Get a job|new job
+Less social media|get off social media
+Spend more time with family|spend time with family
+Go vegan|veganuary
+Quit smoking|give up smoking
+Eat more vegetables|eat more veg

@@ -445,6 +445,25 @@ and a knockout topples over as before. Against the sine curves it replaced: the 
 instead of 18, a planted foot stays put (it slipped 1.1 cm a picture), and nothing goes under the ground (3 cm
 before); one character costs about 0.001 ms more.
 
+**Winning and being knocked out (December 2026):** when a match is over, whoever has won (each of the winning team in Duos
+and Trios; in Box Fights and Zone Wars only after the last round, `MS.fin`) puts the gun away, leaps with both arms up and
+dances until the lobby (`cheerPose`). The leap and the two dances are motion capture from MotionKit (`jumpHigh`,
+`danceSilly`, `danceChicken`), kept as rows of numbers in `cheer.js`; the match's seed picks the dance, so every screen shows the
+same one. A victory pose from the Locker comes first. `cheerCamera` brings the view round to the front of them, to the side
+with the most room and no team-mate in the way (walled in on all sides it stays behind; far off, or with a wall on the way round, it
+cuts), with confetti
+(one instanced mesh, 150 strips, 70 on Fast and touch screens). `camTarget` gives everyone out of the match the winner to look at. The
+end screen waits 4.6 s (`cheerWait`; 2.8 s when nobody dances or a panel is up already) and, on a wide screen, stands on the left with the
+winner beside it (`#end.hero`). Meanwhile a winner's controls do nothing but the pause menu (`cheering`), and the rest of the HUD is hidden
+(`#hud.cheer`). A winner still in the plane or the air keeps the controls until they land; one who is down watches the team-mate who won.
+In Duos and Trios the "Knocked out" panel waits 1.8 s after the last of your team (`sqGone`), so the last fight ends with the dance.
+Knocked out, half a second on your own fall and then the view turns to whoever did it and closes in on them if they are in sight
+(`killCam`, until 2.9 s), with their name showing through walls; the message says the weapon and the distance, and the end screen
+also what they had left (`gotMe`). In Duos and Trios this is only for a shot that puts you straight out, not for bleeding out. The
+modes with rounds have no such end screen, so they say the weapon and the distance only.
+Reduced motion: arms up without the leap or dance, no confetti, and the camera cuts. **It is all drawing:** nothing is sent, the
+result, stats and rating are written exactly when they were before, and a page without `cheer.js` simply skips it.
+
 **Where a shot came from (`hitFrom`, `drawFrom`):** each of the last four players who hit you gets a red curve on a ring
 round the crosshair (up is ahead, down is behind you), wider for a harder hit, gone after 1.5 s. It points at the spot the
 shot was fired from and turns as you turn, but doesn't follow the shooter, so it can't be used to track somebody. The storm
@@ -561,6 +580,13 @@ into a ceiling and end inside a building's outer wall. A ramp may go over someth
 (`rampClears`), not over a crate that would block its foot. Nothing up to 1.3 m across (a trunk, a post) stops any build. A
 building's own walls still do. Walls are drawn 2 cm low so their tops don't show through the floor above. A page on version 6
 doesn't share matches with one on 7.
+
+**Which ramp you get (December 2026):** `playerBuildSpec` only picks the piece, so none of this is a rule and the map version
+stays. On a ramp already (`rampUnderfoot`), the next one joins its top. It used to round your height down when you were low on a
+ramp, so running up also built a ramp a level too low at every step, at double the scrap. From the bare ground, `rampMeets`
+walks ahead over the land and asks whether you would end up on the ramp (a foot more than a step up, one over your head and a
+cliff all say no); if not, `rampNear` looks for one you would: the one leading up to that foot, or the next one up the hill.
+What is left out of reach is mostly cliffs, and land where every lower ramp would be buried (`landOk`).
 
 **Bots on the land:** `buildNav()` cuts the island into 4 m cells and closes the ones that are cliff, inside a
 building, or filled by a boulder, the dam's wall or the foot of a stair; when the straight line to a goal crosses a

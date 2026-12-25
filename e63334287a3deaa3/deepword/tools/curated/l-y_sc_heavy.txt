@@ -32,6 +32,7 @@ washing machine
 statue
 TV
 horse
+Mattress
 
 [gem]
 Statue of Liberty
@@ -45,3 +46,16 @@ Thor's hammer
 
 [drop]
 curling stone
+
+[add]
+Mattress
+Desk
+Coffin
+pool table|table
+steel beam|beam
+clothes dryer|tumble dryer
+bathtub|bath
+stove|cooker
+dumpster|skip
+dresser|chest of drawers
+boulder|rock

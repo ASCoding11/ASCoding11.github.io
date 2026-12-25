@@ -99,3 +99,6 @@ indian white tiger
 oriental blue tiger
 himalayan chestnut tiger
 dakhan dark blue tiger
+
+[add]
+Snake|water snake

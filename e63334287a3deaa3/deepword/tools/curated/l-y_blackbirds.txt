@@ -27,6 +27,7 @@ Ostrich
 Coot
 Black eagle
 Cowbird
+Toucan
 
 [gem]
 Chough
@@ -305,7 +306,7 @@ Ruby-crowned tanager
 Passerini's tanager
 Scarlet-rumped tanager
 Silver-beaked tanager
-Javan myna
+Javan myna|mynah
 Crested myna
 Golden-crested myna
 Sri Lanka hill myna
@@ -482,6 +483,8 @@ Black Norfolk turkey|Norfolk Black
 Black Spanish turkey
 Black Ameraucana
 Black Swedish duck
+Toucan
+Hornbill
 
 [drop]
 bali starling

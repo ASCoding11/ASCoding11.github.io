@@ -48,3 +48,10 @@ Nutria
 
 [drop]
 emerald cockroach wasp
+
+[add]
+Crane fly|daddy long legs
+Leatherjacket|leatherjackets
+Aphid|greenfly
+Head louse|head lice
+Fly|bluebottle

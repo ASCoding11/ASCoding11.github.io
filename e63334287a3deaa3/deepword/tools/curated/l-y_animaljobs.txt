@@ -77,7 +77,7 @@ Veterinary practice manager
 Vet clinic receptionist
 Animal hospital technician
 Kennel attendant
-Kennel technician
+Kennel technician|kennel maid
 Kennel cleaner
 Animal attendant
 Shelter technician
@@ -381,7 +381,7 @@ Adoption counselor
 Animal rescue volunteer
 Foster carer for pets|pet foster parent
 Humane society worker
-SPCA inspector|RSPCA inspector
+SPCA inspector|RSPCA inspector|rspca officer|rspca
 Animal welfare officer
 Animal control worker
 Wildlife rescuer
@@ -493,7 +493,7 @@ Insect farmer|cricket farmer
 Mealworm farmer
 Butterfly farmer
 Butterfly house keeper
-Pest control technician|pest controller
+Pest control technician|pest controller|pest control
 Rat catcher|ratcatcher
 Mole catcher
 Bird control specialist
@@ -742,3 +742,7 @@ Wildlife journalist
 Nature documentary presenter
 Wildlife presenter
 Zoo vet nurse
+Pet store worker|pet shop worker|pet shop assistant
+Animal shelter worker|shelter worker
+Park ranger|ranger|wildlife ranger
+Riding instructor|horse riding instructor

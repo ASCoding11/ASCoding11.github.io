@@ -108,3 +108,7 @@ martin rueda
 morten skoubo
 brayan angulo
 michel macedo rocha machado
+
+[add]
+Thiago Alcântara|Thiago
+Cesc Fàbregas|Cesc

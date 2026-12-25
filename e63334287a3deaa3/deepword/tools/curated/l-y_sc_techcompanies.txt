@@ -35,6 +35,13 @@ Adobe
 Logitech
 eBay
 --- 30
+Dyson
+Sky
+EE
+O2
+Virgin Media
+Vodafone
+BT
 
 [gem]
 Texas Instruments
@@ -45,3 +52,20 @@ Roku
 Blackberry
 Xerox
 Anthropic
+
+[add]
+Vodafone
+BT|British Telecom
+Dyson
+Sky
+Virgin Media
+TalkTalk
+EE
+O2
+Three|Three mobile
+Currys
+Amstrad
+Raspberry Pi
+Tesco Mobile
+Plusnet
+Sinclair Research|Sinclair

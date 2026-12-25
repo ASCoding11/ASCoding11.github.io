@@ -262,7 +262,7 @@
     cam.yaw -= (e.clientX - mouse.x) * 0.006; cam.pitch = Math.max(0.05, Math.min(1.25, cam.pitch + (e.clientY - mouse.y) * 0.004)); cam.idle = 0;
     mouse.x = e.clientX; mouse.y = e.clientY;
   });
-  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * (e.deltaY > 0 ? 1.1 : 0.9))); }, { passive: false });
+  canvas.addEventListener('wheel', function (e) { e.preventDefault(); cam.dist = Math.max(4, Math.min(22, cam.dist * T.zoomBy(e))); }, { passive: false });
   canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
   // touch
   if (touchDev) document.body.classList.add('touch');   // a phone or tablet starts with its own words and buttons
@@ -1659,7 +1659,7 @@
     renderer.render(scene, camera);
     saveT += dt; if (saveT > 5) { saveT = 0; save(); }
   }
-  T.labels();
+  T.labels(); T.trackpad();
   T.warm(THREE, renderer, scene, camera);
   requestAnimationFrame(frame);
 })();

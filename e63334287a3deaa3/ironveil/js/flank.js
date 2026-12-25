@@ -18,15 +18,15 @@
     round: 5,                          // with this many men after you, two go round instead of one
     side: 1.2, off: [7, 13], detour: [1.8, 16], wide: 8,      // the way round: how far round the place from where the short way comes in it must come out (radians), how far from it (metres); no longer than this many times the straight way, plus this many metres; wide: how many metres further he will go to come out a radian further round
     back: 7,                           // nobody watches from nearer than this
-    late: 8,                           // seconds after which a man who went in no longer keeps the next one waiting
+    late: 8, over: 20,                           // seconds after which a man who went in no longer keeps the next one waiting; nor an officer, who goes last
     react: [0.45, 0.35]                // you step out in front of one who has his weapon on the place: seconds before his first shot, at least, plus up to (and that shot is as poor as any first one)
   };
   let next = 0, tried = 0, picked = 0; const looked = [];
   FL.reset = () => { next = tried = picked = 0; looked.length = 0; };
   const ready = (s) => s.alive && s.state === 'combat' && !s.hold && s.perch === undefined && !s.climb && s.downT < 0 && !s.runTo && !(s.onto > MO.time) && !((s.rushT || 0) > MO.time) && !(s.focus && s.focus.live);
   const count = (role) => { let n = 0; for (const s of MO.enemies.list) if (s.role === role && ready(s) && !(role === 'in' && MO.time - s.inAt > N.late)) n++; return n; };
-  /* an officer sends the others in and stays back, as long as there are others */
-  const goes = (s) => s.job !== 'officer' || !MO.enemies.list.some((q) => q !== s && ready(q) && q.job !== 'officer');
+  /* an officer sends the others in and stays back, as long as there are others (not one who went in long ago and got nowhere) */
+  const goes = (s) => s.job !== 'officer' || !MO.enemies.list.some((q) => q !== s && ready(q) && q.job !== 'officer' && !(q.role === 'in' && MO.time - q.inAt > N.over));
   const enter = (s) => { s.role = 'in'; s.inAt = MO.time; s.way = null; s.post2 = null; s.path = null; };
 
   /* a way to the place that comes out on another side of it than the short way does, and never close by it before that; null if there is none worth

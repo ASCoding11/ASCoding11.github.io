@@ -347,7 +347,7 @@ Hytale
 Vintage Story
 7 Days to Die
 Conan Exiles
-ARK: Survival Evolved
+ARK: Survival Evolved|Ark
 Grounded
 The Forest
 Sons of the Forest
@@ -621,3 +621,5 @@ Grand Prix Story
 Venture Towns
 Ninja Village
 Bonbon Cakery
+Cattails
+Cat Cafe Manager|Cat Cafe

@@ -35,6 +35,7 @@ Rattle
 Booties
 Flowers
 --- 30
+Gift card
 
 [lure]
 Teether
@@ -66,7 +67,7 @@ Baby overalls
 Overalls
 Dungarees
 Baby skirt
-Baby cardigan
+Baby cardigan|cardigan|knitted cardigan
 Baby hoodie
 Baby fleece
 Baby vest
@@ -117,7 +118,7 @@ Zip-up sleeper
 Wearable blanket
 Swaddle wrap
 Swaddle sack
-Muslin blanket|muslin swaddle
+Muslin blanket|muslin swaddle|muslin cloths|muslins
 Receiving blanket
 Fleece blanket
 Crochet blanket
@@ -471,7 +472,7 @@ Gift for dad
 Pajamas for mom
 Nursing robe
 Comfy socks
-Snacks for mom
+Snacks for mom|snacks
 Lactation cookies
 Water bottle for mom
 Tumbler
@@ -652,3 +653,10 @@ Family
 Grandma
 Kids
 Plus one
+Champagne
+Shawl
+Onesies|baby grow|babygrow|sleepsuit
+Card|a card
+Changing pad|changing mat
+Diaper cake|nappy cake
+Gift card|Vouchers|voucher|gift voucher

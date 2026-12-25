@@ -344,7 +344,7 @@ Hats|hat|cap|caps|baseball cap|ball cap
 Sunglasses|sun glasses|shades
 Hoodie|hoodies|sweatshirt|sweatshirts|sweater
 Jackets|jacket|coat|coats|warm up jacket
-Shorts|short pants|gym shorts
+Shorts|short pants|gym shorts|basketball shorts
 Socks|sock|long socks
 Knee pads|kneepads|knee pad|knee sleeve
 Knee brace|ankle brace|brace
@@ -397,7 +397,7 @@ Seats|seat|chairs|chair|stadium seats|seating|stadium seating
 Lights|floodlights|stadium lights|spotlights|floodlight|light|spotlight
 Speakers|speaker|loudspeaker|loudspeakers|pa system|sound system
 Microphone|microphones|mic|mike|headset|headsets
-Big screen|jumbotron|screen|screens|video board|tv screen|jumbo tron|giant screen|big screen tv|tv screens
+Big screen|jumbotron|screen|screens|video board|tv screen|jumbo tron|giant screen|big screen tv|tv screens|jumbo screen
 Clock|timer|clocks|countdown clock
 Concession stand|concessions|snack bar|food stand|food stands|concession stands|food stall|snack stand|concession|snack shack|snack shop
 Restrooms|bathroom|bathrooms|restroom|toilet|toilets|porta potty|port a potty|portable toilet|porta potties
@@ -524,3 +524,4 @@ Elderly people|old people|old man|old men|old lady
 Lost and found|lost child
 Firefighters|firefighter|fire truck|fireman
 Wrist wrap|wrist tape|taped wrist|wrist brace
+Jerseys|vest|vests

@@ -35,6 +35,8 @@ license plate
 gear shift
 muffler
 --- 30
+Air conditioning
+boot
 
 [gem]
 catalytic converter
@@ -79,7 +81,7 @@ blower motor
 body control module
 body panel
 bonnet
-boot
+boot|boot lid
 brake booster
 brake disc
 brake drum
@@ -857,3 +859,8 @@ halogen bulb
 projector headlights
 adaptive headlights
 tail lamp
+Air conditioning|air con|aircon
+Sidelights|side lights|sidelight
+blinker|indicator
+wiper blade|windscreen wiper|windscreen wipers
+gas cap|petrol cap

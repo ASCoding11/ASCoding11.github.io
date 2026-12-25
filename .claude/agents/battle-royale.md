@@ -14,7 +14,7 @@ Its notes have more detailed points on single areas; read them before touching t
 
 ## Where it lives
 
-- Folder: `e63334287a3deaa3/drop-zone/`: `es.js`, `index.html`, `locker-extra.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `shapes.js`
+- Folder: `e63334287a3deaa3/drop-zone/`: `cheer.js`, `es.js`, `index.html`, `locker-extra.js`, `preview-1280.webp`, `preview-640.webp`, `preview.jpg`, `shapes.js`
 - Docs: `_docs/games/drop-zone.md`. This is the source of truth for how the game works and stores data; read it in full before changing anything, and update it when you change behaviour, storage or file layout.
 - Card: `e63334287a3deaa3/index.html` (Play button `href="/e63334287a3deaa3/drop-zone/"` with `data-invite="dz"`).
 - Phone page: a row in `GROUPS` in `e63334287a3deaa3/m/index.html` and thumbnail `e63334287a3deaa3/m/thumbs/drop-zone.jpg`.

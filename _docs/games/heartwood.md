@@ -224,14 +224,18 @@ at the top, so you always see your character.
     to 6 minutes from day 4 on (16 to 23 minutes before, from day 8 on), and spends about 100 of 640 minutes over
     there. `test.js` plays every level of the log run.
 - **Pacing.** Costs from the hills on are set with a walker that plays like a kid (one second to react, 15% standing
-  about) for three 12-minute visits a day: the first 15 minutes, then something to buy at least about every 10
-  minutes for the first 3 hours, and everything built in about two weeks of visits (day 13). The things to do by
-  hand that came after those prices (treehouse, boat, big orders) made it shorter: a scripted player who never
-  dawdles, spends the seeds, builds the treehouse and loads the boat plants starwood, the last thing to build, on
-  day 6.9 to 7.9 (six seeds, 24 December 2026; Frost Ridge day 3, Ember Canyon day 5). With every pass bought after
-  the first day that is day 2.1. Real children will take longer; nobody has measured how much. A save made before
-  these prices (`bal` missing) pays the old price for every pad it could already see, less what it had paid in
-  (`oldPrices`, `D.OLDC`), and keeps the Legacy it had already earned in its camp (`lg0`).
+  about) for three 12-minute visits a day: the first 15 minutes, then something to buy at least about every 10 minutes
+  for the first 3 hours, and everything built in about two weeks of visits (day 13). Measured again on 25 December
+  2026 with a scripted player who does the things to do by hand as well (treehouse, boat, big orders, log runs, seeds)
+  for three 12-minute visits a day, and starts a new camp when the game suggests it: Frost Ridge on day 5, Ember
+  Canyon on day 10, starwood (the pad `star`) on day 16 to 17 and the lodge, the last thing to build, a few hours
+  later. A player who only starts a camp once it doubles the prices gets to starwood on day 21. The longest wait for
+  something new inside a visit (a pad, a house, a present, an order, a badge, a camp) is about 4 and a half minutes,
+  days 10 to 24. A starwood pad at half the price brings it to day 15 and leaves that wait as it is, so the price
+  stayed. (These notes said day 6.9 to 7.9 before; neither this code nor the code of 24 December gives that with this
+  player.) Real children will take longer; nobody has measured how much. A save made before these prices (`bal`
+  missing) pays the old price for every pad it could already see, less what it had paid in (`oldPrices`, `D.OLDC`),
+  and keeps the Legacy it had already earned in its camp (`lg0`).
 - **Big orders** (`D.ORDER`, `core.S.ord`, saved as `ord`). Late in a camp the away pay buys everything it can at
   the start of a visit and the next pad is a day of saving away, so once the workshop stands somebody always wants
   so many pieces ("Order for the school: +$2.1M 84/120", the pieces sold so far, in the second line of the goal
@@ -397,7 +401,7 @@ at the top, so you always see your character.
   (customers 20% sooner, 6) and Good name (+25% on every sale, 25 levels, the long one). Starting a new camp blooms
   the screen violet with the points, swaps the camp behind it, then a banner says what everything sells for now and
   the card comes back if an upgrade is affordable. The scripted player starts its first new camp after 21 to 25
-  minutes of play and has started twelve or so when it plants starwood, after four and a half hours.
+  minutes of play and has started about 16 when it plants starwood, after some ten hours of play (Pacing, above).
 - **Celebrations.** Three sizes, so the big moments stand out (`W.celebrate`): small (a level of an upgrade: a ring
   and a few sparks), medium (a new building or a helper: confetti, two rings and a little knock on the camera) and
   large (a new area, a new wood or a Legacy: three rings, three rounds of confetti, a rumble, a fanfare and the

@@ -35,6 +35,9 @@ snacks
 candy
 sprite
 --- 30
+Nuts
+Breakfast
+Dessert
 
 [gem]
 stroopwafel
@@ -675,3 +678,9 @@ Sherbet
 Magnum bar
 Klondike bar
 Hot fudge sundae
+Nuts
+Breakfast
+Dessert
+yogurt|yoghurt
+chips|crisps
+soda|Soft drink|soft drinks|fizzy drink

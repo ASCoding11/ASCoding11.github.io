@@ -35,6 +35,8 @@ earrings
 bangs
 eyelids
 --- 30
+Hairband
+baseball cap
 
 [gem]
 philtrum
@@ -87,3 +89,17 @@ lateral nasal gland
 carnassial
 tusk
 ear slit
+
+[add]
+Wart
+Bindi
+Monocle
+Hairband|hair band|bobble|hair bobble
+pimple|spot|spots
+bangs|fringe
+unibrow|monobrow
+glasses|specs
+nose ring|nose stud
+lipstick|lippy
+bags under your eyes|Eye bags|bags under eyes
+baseball cap|cap

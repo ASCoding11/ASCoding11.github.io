@@ -35,6 +35,7 @@ Drift
 Meowscles
 Goku
 --- 30
+Motorboat
 
 [gem]
 slurp juice
@@ -47,7 +48,7 @@ Retail Row
 [add]
 Assault rifle|ar
 SCAR
-Pump shotgun|pump
+Pump shotgun|pump|shotgun
 Tactical shotgun
 Heavy shotgun
 Combat shotgun
@@ -66,7 +67,7 @@ Suppressed SMG
 P90
 Minigun
 Light machine gun|lmg
-Bolt action sniper
+Bolt action sniper|sniper|sniper rifle
 Heavy sniper rifle|heavy sniper
 Hunting rifle
 Semi auto sniper
@@ -594,3 +595,9 @@ Zadie
 Midsummer Midas
 Agent Jonesy
 Kor
+motorboat|boat
+loot llama|lama
+storm|storm circle
+slurp juice|slurp
+shield potion|big pot
+small shield|minis

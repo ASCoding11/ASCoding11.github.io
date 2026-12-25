@@ -48,3 +48,8 @@ Ruffed grouse
 
 [drop]
 pinnated grouse
+
+[add]
+Blackbird
+Adder
+Lizard
