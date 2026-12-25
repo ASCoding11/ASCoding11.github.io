@@ -1371,7 +1371,7 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     w.window = w.self = w; vm.createContext(w);
     ['../../lib/three/r187/three.min.js', '../modelkit.js', '../carkit.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     w.GH = { DATA: D, money: n => '$' + n };
-    ['js/wrecks.js', 'js/models.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
+    ['js/wrecks.js', 'js/models.js', 'js/lot.js', 'js/world.js', 'js/way.js'].forEach(f => vm.runInContext(read(f), w, { filename: f }));
     const world = w.GH.World(new w.THREE.Scene(), quality || 'medium');
     return { W: world, L: world.L, GH: w.GH, THREE: w.THREE };
   }
@@ -1397,6 +1397,39 @@ function doJob(c, j, secs) { const w = {}; let t = 0; while (t < secs && !j.d) {
     return out;
   }
   const JOBS_DROPS = require('./js/jobs.js').DROPS;
+  // ---- the lot (js/lot.js): lawns, trees, beds, junk, and the staked plots of what is still to come
+  const inBox = (x, z, b, r) => x > b[0] - r && x < b[2] + r && z > b[1] - r && z < b[3] + r;
+  test('lot: everything on it is clear of pads, gift boxes, cars and the places helpers stand', () => {
+    const t = town(), { L } = t, G = t.GH.LotPlan, c = mk(); D.PADS.forEach(p => next(c, p.id)); t.W.sync(c);
+    const solid = G.TREES.map(q => [q[0] - 0.4, q[1] - 0.4, q[0] + 0.4, q[1] + 0.4]).concat(G.HEDGES, G.BENCHES.map(q => [q[0] - 1, q[1] - 1, q[0] + 1, q[1] + 1]), G.TABLES.map(q => [q[0] - 1.1, q[1] - 1, q[0] + 1.1, q[1] + 1]),
+      [].concat(G.JUNK.tires, G.JUNK.drums, G.JUNK.pallets, G.JUNK.crates).map(q => [q[0] - 0.65, q[1] - 0.65, q[0] + 0.65, q[1] + 0.65])), beds = G.BEDS.map(b => [b[0] - b[2] / 2, b[1] - b[3] / 2, b[0] + b[2] / 2, b[1] + b[3] / 2]);
+    const spots = Object.values(L.PADPOS).map(p => [p[0], p[1], 2.2]).concat(L.GIFTS.map(p => [p.x, p.z, 1.6]), L.QUEUE.concat(L.BAYS, L.DISP.slice(0, 10), L.EXIT, L.ENTRY, [L.HOMECAR, L.SPAWN, L.REGPAD]).map(p => [p.x, p.z, 2.6]), places(c, t).filter(p => Math.abs(p.x) < 72 && p.z > -48 && p.z < 38).map(p => [p.x, p.z, 1.2]));
+    for (const s of spots) for (const b of solid) assert.ok(!inBox(s[0], s[1], b, s[2]), 'something stands on ' + s.slice(0, 2) + ': ' + b.map(v => +v.toFixed(1)));
+    for (const s of spots.slice(0, Object.keys(L.PADPOS).length)) for (const b of beds) assert.ok(!inBox(s[0], s[1], b, 1.5), 'a flower bed on the pad at ' + s);
+    // no tree, hedge, bench or bed inside a building, on the asphalt or off the lot
+    const built = G.PLOTS.map(p => p.slice(1, 5));
+    for (const b of solid.concat(beds)) { for (const p of built) assert.ok(b[2] <= p[0] || b[0] >= p[2] || b[3] <= p[1] || b[1] >= p[3], 'in the way of a building: ' + b); assert.ok(b[0] > -68 && b[2] < 68 && b[1] > -44 && b[3] < 34, 'off the lot: ' + b); }
+    const asphalt = [[-34.75, -24.55, 33.25, -13.15], [15.75, -14.5, 31.75, 38], [-30.65, -12.45, 17, 12.45]];
+    for (const b of G.LAWNS.concat(solid, beds)) for (const a of asphalt) assert.ok(b[2] <= a[0] || b[0] >= a[2] || b[3] <= a[1] || b[1] >= a[3], 'on the asphalt: ' + b);
+  });
+  test('lot: a plot with its name waits for each building, and goes when the building comes', () => {
+    const t = town(), G = t.GH.LotPlan, c = mk(); t.W.sync(c); const first = G.PLOTS.filter(p => !p[6]).map(p => p[0]);
+    assert.strictEqual(t.W.lot.plots().join(), first.join()); G.PLOTS.forEach(p => assert.ok(D.PADS.some(q => q.id === p[0]), p[0]));
+    for (const p of D.PADS) { next(c, p.id); t.W.sync(c); assert.ok(!t.W.lot.plots().includes(p.id), p.id); if (p.id === 'show') assert.ok(t.W.lot.plots().includes('glass')); }
+    assert.strictEqual(t.W.lot.plots().length, 0);
+    assert.strictEqual(t.W.lot.floors().sort().join(), Object.keys(G.FLOORS).filter(k => k !== 'show').sort().join());   // no building on a lawn has grass for a floor (the glass hall stands over the small showroom)
+    for (const k in G.FLOORS) { const f = G.FLOORS[k], w = new RegExp('walls\\(g, A\\.' + k + '\\[0\\], A\\.' + k + '\\[1\\], (\\d+), (\\d+)').exec(src('js/world.js')); assert.strictEqual([f[2] - f[0], f[3] - f[1]].join('x'), w[1] + 'x' + w[2], 'the floor of ' + k + ' is not the size of its walls'); }
+    const old = mk(); for (const p of D.PADS) next(old, p.id); const t2 = town(); t2.W.sync(old); assert.strictEqual(t2.W.lot.plots().length, 0);   // a finished save opens with none
+  });
+  test('balloons: one the camera is right at does not fill the view', () => {
+    const { W } = town(), c = mk(), b = W.balloons[6].g; W.sync(c);
+    W.update(0.016, c, { x: b.position.x + 1, y: 4, z: b.position.z }); assert.strictEqual(b.visible, false);
+    W.update(0.016, c, { x: b.position.x + 9, y: 4, z: b.position.z }); assert.strictEqual(b.visible, true);
+  });
+  test('lot: no lamp post stands on a road or in the driveway', () => {
+    const { W, L } = town(); W.solids().circles.filter(q => q.r === 0.25).forEach(q => assert.ok(!W.isRoad(q.x, q.z), 'lamp at ' + q.x + ',' + q.z));
+    for (let z = 30; z <= 44; z += 0.5) for (const x of [18, 20, 22, 24, 26, 28, 30]) assert.ok(!W.collide(x, z, 1.3).hit, 'the driveway is blocked at ' + x + ',' + z); void L;
+  });
   // The arrow used to say "go to the first bay" also while you stood at the car in the second one, half done
   test('arrow: with a car to fix it stays with the one you are at, then the one you began, then the nearest', () => {
     const src = read('js/game.js'), f = src.match(/  function fixBay\(ok\) \{[\s\S]*?\n  \}/)[0], L = town().L, P = { x: 0, z: 0 }; let here = '', bays = [];

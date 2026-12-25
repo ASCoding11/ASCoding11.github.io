@@ -85,8 +85,16 @@
     }
     // mown grass: two greens in wide stripes, a little speckle
     var grassTex = canvasTex(256, 256, function (x, w, h) { noise(x, w, h, '#4fc94a', 1400, 0.05); x.fillStyle = 'rgba(150,240,90,.22)'; x.fillRect(0, 0, w / 2, h); for (var i = 0; i < 30; i++) { x.fillStyle = 'rgba(30,140,60,.10)'; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 8 + Math.random() * 20, 0, 7); x.fill(); } }, [120, 120]);
-    // the lot: warm peach paving in big tiles with terracotta joints
-    var concTex = canvasTex(512, 512, function (x, w, h) { noise(x, w, h, '#f6c592', 1600, 0.05); x.fillStyle = '#fbd3a6'; x.fillRect(16, 16, w - 32, h - 32); x.strokeStyle = 'rgba(236,150,96,.55)'; x.lineWidth = 10; x.strokeRect(0, 0, w, h); }, [36, 22]);
+    // the lot: warm peach paving stones, two metres long and laid like bricks, no two quite the same shade
+    var concTex = canvasTex(1024, 1024, function (x, w, h) {
+      noise(x, w, h, '#eeb98a', 1600, 0.04); var c = 256, r = 128, g = 5, n = 0;
+      for (var j = 0; j < h / r; j++) for (var i = -1; i < w / c; i++) {
+        var k = (n = (n * 37 + 11) % 97) / 97, X = i * c + (j % 2 ? c / 2 : 0); if (i < 0 && !(j % 2)) continue;
+        if (j % 2 && i === w / c - 1) k = j * 23 % 97 / 97; if (i < 0) k = j * 23 % 97 / 97;   // (a stone cut by the edge goes on at the other side)
+        x.fillStyle = 'rgb(' + Math.round(249 + k * 6) + ',' + Math.round(207 + k * 11) + ',' + Math.round(160 + k * 16) + ')'; M.rr(x, X + g, j * r + g, c - 2 * g, r - 2 * g, 12); x.fill();
+        x.fillStyle = 'rgba(255,255,255,.16)'; x.fillRect(X + g + 10, j * r + g + 3, c - 2 * g - 20, 4);
+      }
+    }, [36, 22]);
     function roadTex(len, wide, dashed) {
       return canvasTex(128, 128, function (x, w, h) {
         noise(x, w, h, '#5a5270', 700, 0.06);
@@ -119,7 +127,7 @@
         function stain(ax, az, r) { var g = x.createRadialGradient(X(ax), Z(az), 0, X(ax), Z(az), r * k); g.addColorStop(0, 'rgb(255,255,188)'); g.addColorStop(0.55, 'rgb(255,255,206)'); g.addColorStop(1, '#ffffff'); put(CUT, g); x.fillRect(X(ax - r), Z(az - r), 2 * r * k, 2 * r * k); }
         x.fillStyle = '#000000'; x.fillRect(0, 0, CW, CH);
         // asphalt: the forecourt along the bay doors, the driveway to the road, the parking court, with a white edge round all three
-        var A = [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 38], [-30.4, -12.2, 17, 12.2]];
+        var A = [[-34.5, -24.3, 33, -13.4], [16, -14.5, 31.5, 44], [-30.4, -12.2, 17, 12.2]];
         A.forEach(function (a) { area(a[0] - 0.25, a[1] - 0.25, a[2] + 0.25, a[3] + 0.25, 1.6); put('source-over', '#ff00ff'); x.fill(); });
         A.forEach(function (a) { area(a[0], a[1], a[2], a[3], 1.4); put('source-over', '#0000ff'); x.fill(); });
         // oil where cars stand: a drop or two in most of the parking bays, more in front of the doors
@@ -150,7 +158,8 @@
       m.rotation.x = -Math.PI / 2; m.position.set((l[0] + l[2]) / 2, 0.03, (l[1] + l[3]) / 2); m.receiveShadow = true; m.renderOrder = 1; root.add(m);
     })();
     ROADS.forEach(function (r, i) {
-      var w = r[2] - r[0], d = r[3] - r[1], along = w > d, len = Math.max(w, d), wide = Math.min(w, d);
+      if (i === 5) r = [15.75, 38.2, 31.75, 42.2];   // the driveway: drawn as wide as the lot's own asphalt, from the hedge to the main road (you may drive on all of it, see ROADS)
+      var w = r[2] - r[0], d = r[3] - r[1], along = i !== 5 && w > d, len = along ? w : d, wide = along ? d : w;
       var m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), M.road(wide, i < 5));
       m.rotation.x = -Math.PI / 2; if (along) m.rotation.z = Math.PI / 2;
       m.position.set((r[0] + r[2]) / 2, 0.04 + i * 0.002, (r[1] + r[3]) / 2); m.receiveShadow = true; root.add(m);
@@ -285,6 +294,7 @@
       var pts = [];
       for (var x = -260; x <= 290; x += 26) { pts.push([x, 40, 0]); pts.push([x + 13, 56, Math.PI]); }
       for (var z = -80; z <= 30; z += 26) { pts.push([102, z, -Math.PI / 2]); pts.push([-102, z, Math.PI / 2]); }
+      pts = pts.filter(function (p) { return !isRoad(p[0], p[1]); });   // (one stood in the middle of the driveway, and cars hit it)
       pts.forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = p[2] + Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
     // a low fence round the back of the lot with a way through to the headquarters and the track (L.BACKGATE), and hedges at the
@@ -294,13 +304,13 @@
       [[-72, -48, G[0], -47.4], [G[1], -48, 72, -47.4]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.85, 0.3), fm, (f[0] + f[2]) / 2, 0.425, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1], x1: f[2], z1: f[3], h: 0.85, low: true }); });
       G.forEach(function (x) { scen.add(mesh(box(0.7, 1.5, 0.7), std(0xff3d5e, 0.6), x, 0.75, -47.7)); scen.add(mesh(new THREE.SphereGeometry(0.42, 10, 8), std(0xffd21f, 0.6), x, 1.75, -47.7)); boxes.push({ x0: x - 0.35, z0: -48.05, x1: x + 0.35, z1: -47.35, h: 2 }); });
       var path = mesh(box(G[1] - G[0] - 0.8, 0.1, 8), std(0xffc99a, 0.9), (G[0] + G[1]) / 2, 0.03, -52, false); path.receiveShadow = true; scen.add(path);
-      [[-72, 38, 18, 39], [34, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.75, 1.0), hm, (f[0] + f[2]) / 2, 0.375, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
+      [[-72, 38, 15.6, 39], [31.9, 38, 72, 39]].forEach(function (f) { var o = mesh(box(f[2] - f[0], 0.75, 1.0), hm, (f[0] + f[2]) / 2, 0.375, (f[1] + f[3]) / 2); scen.add(o); boxes.push({ x0: f[0], z0: f[1] - 0.2, x1: f[2], z1: f[3] + 0.2, h: 0.75, low: true }); });
     })();
 
     // the lot: a pale walkway round the edge, painted lanes, planters with trees and lamps
     (function () {
       var walk = std(0xffc99a, 0.9), lane = std(0xffffff, 0.7), yel = std(0xffd21f, 0.6), plant = std(0xff6a59, 0.85), soil = std(0x7a4a2a, 1);
-      [[-72, -48, 72, -44], [-72, 34, 18, 38], [34, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
+      [[-72, -48, 72, -44], [-72, 34, 15.7, 38], [31.8, 34, 72, 38], [-72, -48, -68, 38], [68, -48, 72, 38]].forEach(function (r) { var o = mesh(box(r[2] - r[0], 0.12, r[3] - r[1]), walk, (r[0] + r[2]) / 2, 0.06, (r[1] + r[3]) / 2, false); o.receiveShadow = true; scen.add(o); });
       void lane; void yel;   // lanes, bays and arrows are painted on the lot (lotPaint below)
       // planters
       [[-66, 18], [-30, 30], [10, 30], [64, 30], [-66, -6], [66, 8], [66, -40], [-66, -42]].forEach(function (p, i) {
@@ -311,6 +321,9 @@
       });
       [[-50, 34.5], [-10, 34.5], [46, 34.5], [-69, 0], [69, -20]].forEach(function (p) { var l = M.lamp(); l.position.set(p[0], 0, p[1]); l.rotation.y = -Math.PI / 2; scen.add(l); circles.push({ x: p[0], z: p[1], r: 0.25 }); });
     })();
+
+    // lawns, trees, flower beds, garage junk and the staked plots of what is still to come (js/lot.js)
+    var lot = W.lot = GH.Lot(W, { scen: scen, root: root, boxes: boxes, circles: circles, canvasTex: canvasTex, grass: grassTex, potted: potted, lo: lo });
 
     // ---------- helpers for buildings
     function sign(text, bg, fg, w, h, font) {
@@ -895,6 +908,7 @@
     }
     W.sync = function (core, animate) {
       var changed = buildGarage(core);
+      lot.sync(core);
       D.PADS.concat(D.CUP).forEach(function (p) {
         var st = core.padState(p.id), pad = W.pads[p.id];
         // the building
@@ -993,9 +1007,9 @@
           var c = C[k++ % C.length]; col.push(c[0], c[1], c[2], c[0], c[1], c[2], c[0], c[1], c[2]);
         }
       }
-      [[-72, 38.6, 18, 38.6], [34, 38.6, 72, 38.6], [-72, -48.6, 72, -48.6]].forEach(function (r) {
+      [[-72, 38.6, 15, 38.6], [32.5, 38.6, 72, 38.6], [-72, -48.6, 72, -48.6]].forEach(function (r) {
         for (var x = r[0]; x < r[2] - 1; x += 15) { var x2 = Math.min(r[2], x + 15); string(x, r[1], x2, r[3], 4.4); }
-        for (x = r[0]; x <= r[2]; x += 15) { scen.add(mesh(cyl(0.09, 0.09, 4.6, 6), pole, x, 2.3, r[1])); }
+        for (x = r[0]; x < r[2] + 14; x += 15) { scen.add(mesh(cyl(0.09, 0.09, 4.6, 6), pole, Math.min(x, r[2]), 2.3, r[1])); }
       });
       var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
       root.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })));
@@ -1003,7 +1017,7 @@
       W.balloons = [];
       var bg = new THREE.SphereGeometry(0.55, 14, 10); bg.scale(1, 1.2, 1);
       var strM = new THREE.LineBasicMaterial({ color: 0xffffff });
-      [[19, 40, 0], [20.5, 40.5, 1], [19.8, 41.2, 2], [33, 40, 3], [34.5, 40.6, 4], [33.6, 41.3, 5], [L.REG.x + 2, L.REG.z - 0.8, 1], [L.REG.x + 2.6, L.REG.z - 0.2, 3]].forEach(function (b, i) {
+      [[13.2, 40, 0], [14.7, 40.5, 1], [14, 41.2, 2], [33, 40, 3], [34.5, 40.6, 4], [33.6, 41.3, 5], [L.REG.x + 2, L.REG.z - 0.8, 1], [L.REG.x + 2.6, L.REG.z - 0.2, 3]].forEach(function (b, i) {
         var hgt = 3.4 + (i % 3) * 0.5, gb = new THREE.Group(); gb.position.set(b[0], 0, b[1]); root.add(gb);
         var cc = [0xff3d5e, 0xffd21f, 0x1fc8ff, 0x2fd17a, 0x9a4dff, 0xff7a1a][b[2]];
         var ball = new THREE.Mesh(bg, M.pbr(cc, 0.25, 0.1, { emissive: cc, emissiveIntensity: 0.3 })); ball.position.y = hgt; gb.add(ball);
@@ -1222,7 +1236,7 @@
       });
       spark.forEach(function (p) { if (p.t >= p.life) return; p.t += dt; var k = p.t / p.life; p.vy -= p.g * dt; p.s.position.x += p.vx * dt; p.s.position.y += p.vy * dt; p.s.position.z += p.vz * dt; p.s.scale.setScalar(p.sz * (1 - k * 0.6)); p.s.material.opacity = 1 - k * k; if (k >= 1) p.s.visible = false; });
       flakes.forEach(function (f) { if (f.t >= f.life) return; f.t += dt; var k = f.t / f.life; f.vy = Math.max(-2.2, f.vy - 14 * dt); f.vx *= 1 - dt * 1.5; f.vz *= 1 - dt * 1.5; f.m.position.x += f.vx * dt + Math.sin(f.t * 6 + f.rx) * dt; f.m.position.y = Math.max(0.05, f.m.position.y + f.vy * dt); f.m.position.z += f.vz * dt; f.m.rotation.x += f.rx * dt; f.m.rotation.z += f.rz * dt; if (k >= 1) f.m.visible = false; });
-      W.balloons.forEach(function (b) { b.g.position.y = Math.sin(t * 1.3 + b.ph) * 0.18; b.g.rotation.z = Math.sin(t * 0.9 + b.ph) * 0.06; });
+      W.balloons.forEach(function (b) { b.g.position.y = Math.sin(t * 1.3 + b.ph) * 0.18; b.g.rotation.z = Math.sin(t * 0.9 + b.ph) * 0.06; b.g.visible = !camPos || Math.hypot(b.g.position.x - camPos.x, b.g.position.z - camPos.z) > 3.2; });   // (gone while the camera is right at it: one filled the whole view)
       if (giftG.visible) { var gt2 = giftG.userData.t = (giftG.userData.t || 0) + dt, pop = Math.min(1, gt2 / 0.35); giftG.userData.box.position.y = 0.25 + Math.abs(Math.sin(t * 3)) * 0.35; giftG.userData.box.rotation.y = t * 1.6; giftG.userData.box.scale.setScalar(pop * (1 + Math.sin(t * 6) * 0.04)); giftG.userData.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.12); }
       // the register: coins pile up, and a tag shows what is waiting
       var till = core.S.till, nCoins = till > 0 ? Math.min(coinStacks.length, 2 + Math.floor(Math.log(1 + till) * 1.6)) : 0;
