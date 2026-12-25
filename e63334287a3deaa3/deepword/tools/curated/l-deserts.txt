@@ -60,6 +60,7 @@ sturt stony desert
 ordos
 red desert
 strzelecki desert
+Australian Desert
 
 [lure]
 # At most 8: the "unusual" picks lots of people reach for. A lure scores 30 unless it is on the said list.
@@ -80,10 +81,6 @@ tenere
 wadi rum
 dasht e lut
 
-[deep]
-# Hand-written answers that really are deep (90). Any other hand-written answer of weight 3, 4 or 5 that no line
-# above names goes on the said list after your lines, by weight, and scores 70 or less.
-
 [add]
 Eastern Desert
 Sevier Desert
@@ -91,15 +88,6 @@ Great Divide Basin
 Taru Desert
 La Joya Desert|pampa de la joya
 Hobq Desert
-Cold desert
-Hot desert
-Coastal desert
-Rain shadow desert
-Semi-arid desert|semi desert
-Sand sea|erg
-Hamada
-Gibber plain|stony desert
-Salt desert
 Bisti Badlands|bisti de na zin wilderness
 Great Indian Desert
 Great Karoo
@@ -145,10 +133,7 @@ Afar Desert
 Gobi Desert
 Sahara Desert
 Mojave Desert|mohave desert
-Great Desert
 Ténéré
-Erg Ubari|ubari sand sea
-Erg Murzuq
 Libyan Sand Sea|great sand sea of egypt
 Qattara Depression
 Fezzan
@@ -165,12 +150,11 @@ Tamesna
 Talak desert
 Kaouar
 Djado
-Erg Djourab
 Borkou
 Ennedi desert
 Tibesti desert
 Mourdi depression
-Bayuda
+Bayuda|bayuda desert
 Butana
 Nubian Desert
 Sinai Desert
@@ -178,7 +162,6 @@ Badiet esh Sham
 Syrian Desert
 Hisma
 Nefud
-Great Nafud
 Dahna
 Rub al-Khali
 Ramlat al-Wahiba
@@ -237,14 +220,12 @@ Siloli Desert
 Dry Valleys|mcmurdo dry valleys
 Antarctic Desert
 Arctic Desert
-Polar desert
 Tabernas Desert
 Bardenas Reales
 Monegros Desert
 Accona Desert
 Agriates Desert
 Oleshky Sands
-Bledow Desert
 Deliblato Sands
 Ryn Desert
 Lieberose Desert
@@ -258,7 +239,6 @@ Dasht-e Kavir
 Dasht-e Lut
 Maranjab Desert
 Rig-e Jenn
-Lut Desert
 Rann of Kutch
 Little Rann of Kutch
 Great Rann of Kutch
@@ -271,7 +251,7 @@ Ulan Buh Desert
 Gurbantunggut Desert
 Kumtag Desert
 Lop Desert|lop nur desert
-Hulunbuir Sandy Land
+Hulunbuir Sandy Land|hulun buir shadi|hulunbuir
 Khongoryn Els
 Betpak-Dala
 Moiynkum
@@ -281,12 +261,10 @@ Kyzylkum
 Karakum
 Sundukli desert
 Taukum Desert
-Ryn-Peski
 Chara Sands
 Kalmyk desert
 Black Lands|chyornye zemli
 Arabah desert
-Paran desert
 Zin desert
 Western Sahara desert
 Libyan Desert
@@ -302,22 +280,18 @@ Erg Chebbi
 Erg Chigaga
 Erg Iguidi
 Erg Admer
-Erg Issaouane
+Erg Issaouane|issaouane erg
 Hammada du Draa
-Hamada du Guir
 Danakil Desert
-Ogaden Desert
 Chalbi Desert
 Nyiri Desert
 Kaisut Desert
-Grand Bara Desert
 Namib-Naukluft
 Kaokoveld Desert
 Mocamedes Desert
 Lompoul Desert
-Karoo Desert
 Ferlo desert
-Pinnacles Desert
+Pinnacles Desert|pinnacles|the pinnacles
 Nullarbor Plain
 Red Centre desert
 Rangipo Desert
@@ -333,7 +307,6 @@ Hyderabad Thar|nara desert
 Achhro Thar|white desert
 Chagai Desert
 Makran desert
-Alxa Desert
 Takla Makan
 # Real answers the list is missing:   Shown Name|other spelling|other spelling
 # or one more spelling for an answer: existing answer|new spelling
@@ -380,10 +353,9 @@ Mælifellssandur|maelifellssandur
 # deserts the data did not have
 Wadi Rum|wadi rum desert
 Vizcaíno Desert|vizcaino|el vizcaino desert
-Karoo|great karoo|karoo desert|nama karoo|succulent karoo
-Ogaden|ogaden desert
-Bayuda Desert|bayuda
-Grand Bara|grand bara desert|bara desert
+Karoo|great karoo|karoo desert|nama karoo|succulent karoo|karoo desert
+Ogaden|ogaden desert|ogaden desert
+Grand Bara|grand bara desert|bara desert|grand bara desert
 Hami Desert
 Blue Desert
 Selima Sand Sea
@@ -565,6 +537,33 @@ Amargosa Dunes|big dune
 Winnemucca Sand Dunes
 Great Kobuk Sand Dunes|kobuk sand dunes
 Nogahabara Dunes
+Australian Desert|outback|the outback|australian outback|australia outback|australian|great australian desert
+arabian|eastern|egyptian eastern desert
+dasht e lut|lut desert|lut
+Hammada du Guir|hamada du guir
+Kumtag Desert|kumtag shamo|kumtagh desert
+Błędów Desert|bledow desert|bledowska desert
+Calanshio Sand Sea|calansho desert|calansho
+Idehan Ubari|erg ubari
+Murzuq Desert|erg murzuq
+Ryn Desert|ryn peski
+Desert of Paran|paran desert
+sonoran|sonora|senoran|sonaran
+Baja California Desert|baja
+Great Salt Lake Desert|great salt lake|bonneville salt flats|salt flats|utah salt flats
+Western Desert|western
+mojave|joshua tree|mojavi|joshua tree desert
+kalahari|kalihari|kalahara
+sahara|sahera|sarah desert|saharan
+gobi|goby desert
+atacama|atacoma|atakama
+chihuahuan|chihuahan|chiwawa desert
+antarctic|antartica|antartic|south pole
+arctic|artic|north pole
+Alashan|alxa desert
+Djurab Desert|erg djourab|djourab
+Aralkum Desert|aral karakum desert|aral karakum
+Nafud Desert|great nafud
 
 [drop]
 # Wrong answers that came from the data: answer      (or answer|spelling to drop one wrong spelling)
@@ -597,6 +596,11 @@ Arid Diagonal
 Goravan State Nature Reservation
 Puna
 Bogurar doi
+issaouane erg
+kumtag shamo
+calansho desert
+hulun buir shadi
+aral karakum desert
 
 [show]
 # A better name to show for an answer: answer|Shown Name

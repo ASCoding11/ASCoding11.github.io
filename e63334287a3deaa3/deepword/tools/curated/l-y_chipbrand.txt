@@ -35,6 +35,79 @@ veggie straws
 stacy's
 pirate's booty
 --- 30
+Frito-Lay
+keebler
+nabisco
+chex mix
+baked lay's
+wavy lay's
+lay's stax
+saltines
+pretzel crisps
+auntie anne's
+superpretzel
+wise
+miss vickie's
+popcorners
+popchips
+quest
+on the border
+mission
+santitas
+cracker jack
+crunch 'n munch
+munchies
+munchos
+combos
+gardetto's
+chester's
+andy capp's
+town house
+club
+pepperidge farm
+annie's
+cheese nips
+chicken in a biskit
+lance
+dot's
+walkers
+great value
+trader joe's
+kirkland
+boom chicka pop
+terra
+bare
+nut thins
+Honey Maid
+Teddy Grahams
+Planters Cheez Balls
+Quaker Rice Crisps
+Kettle Cooked
+Good Thins
+Austin
+Ritz Bits
+flipz
+carr's
+hippeas
+harvest snaps
+Newman's Own
+quavers
+hula hoops
+monster munch
+wotsits
+mccoy's
+tyrrells
+Skips
+Mini Cheddars
+Paqui
+TGI Fridays
+Wetzel's Pretzels
+jolly time
+jiffy pop
+Kroger
+Snack Factory
+Cheez Doodles
+Barnum's Animals
 
 [gem]
 zapp's
@@ -60,7 +133,7 @@ Gibble's|gibbles
 Hartley's|hartleys
 Snyder of Berlin
 Hawaiian Kettle|hawaiian chips
-Maui Style
+Maui Style|maui chips|maui onion chips
 Kitchen Cooked
 Old Vienna
 Billy Goat chips
@@ -68,7 +141,7 @@ Ballreich's|ballreichs
 Conn's|conns
 Krunchers
 Covered Bridge
-Hostess chips
+Hostess chips|hostess|hostess hickory sticks
 Xochitl
 El Milagro
 Padrinos
@@ -76,7 +149,7 @@ Frontera
 Chi-Chi's|chi chis
 Snack Factory
 Pretzel Crisps
-Glutino
+Glutino|glutino pretzels
 Hanover
 Uncle Henry's|uncle henrys
 Hammond's|hammonds pretzels
@@ -84,7 +157,7 @@ Shultz's|shultzs
 Mister Salty
 Old London
 Zesta
-Sunshine
+Sunshine|sunshine biscuits
 Toasteds
 Breton
 Dare
@@ -97,16 +170,16 @@ Kavli
 Finn Crisp
 Ak-Mak|akmak
 Sakata
-Kameda
+Kameda|kameda kaki no tane|kaki no tane
 Want Want
 Mr. Krispers|mr krispers
 Good Thins
 Flackers
-Barnum's Animals|barnums animals
+Barnum's Animals|barnums animals|barnums|barnums animal crackers|barnum animal crackers
 Stauffer's|stauffers
 Westminster
-OTC|original trenton cracker
-Austin
+OTC|original trenton cracker|otc crackers|trenton crackers
+Austin|austin crackers|austin cheese crackers
 Ritz Bits
 Toast Chee
 Moose Munch
@@ -121,18 +194,18 @@ King crisps
 Brannigans
 Mini Cheddars
 TUC
-Sensations
+Sensations|walkers sensations|sensations crisps
 Red Rock Deli
 CC's|ccs
 Cheezels
 Burger Rings
 Grain Waves
 Arnott's|arnotts
-Shapes
+Shapes|barbecue shapes|bbq shapes|pizza shapes|arnotts shapes|chicken crimpy
 Savoy
 Sao
 Salada
-Vita-Weat|vita weat
+Vita-Weat|vita weat|vita wheat
 Cruskits
 Bluebird
 Eta
@@ -141,7 +214,6 @@ Kappa Ebisen
 Jagabee
 Bourbon
 Tohato
-Kameda Kaki no Tane|kaki no tane
 Happy Turn
 Orion
 Nongshim
@@ -194,10 +266,10 @@ Beanitos
 Off the Eaten Path
 Rhythm Superfoods
 Brad's|brads
-Mac's|macs pork rinds
+Mac's|macs pork rinds|macs pork skins
 4505 Chicharrones
 Southern Recipe
-Quaker Rice Crisps
+Quaker Rice Crisps|quaker|quaker rice cakes|quaker popped|quaker chips|rice crisps quaker|crispy minis
 Lundberg
 Athenos
 New York Style
@@ -206,36 +278,246 @@ Mi Nina
 365|365 whole foods
 Market Pantry
 Good and Gather
-Clancy's|clancys
+Clancy's|clancys|clancys chips|aldi clancys
 Simply Nature
-Private Selection
+Private Selection|kroger private selection
 Signature Select
-Kettle Cooked|lays kettle cooked
+Kettle Cooked|lays kettle cooked|lays kettle chips
 Voodoo chips
 Pop Weaver
 Kernel Pop
-Lolli and Pops
-G.H. Cretors|gh cretors
-Stacy's Pita Thins|stacys pita thins
-Wavy Ruffles
+G.H. Cretors|gh cretors|cretors
 Sociables
 Waverly
 Hi Ho
 Cheese Tid-Bits|cheese tidbits
-Triscuit Thin Crisps
-Doritos Dinamita
-Takis Fuego
-Cheetos Puffs
-Planters Cheez Balls|cheez balls
-Fritos Scoops
-Tostitos Scoops
-Cheddar Bunnies
-Annie's Bunnies|annies bunnies
-Keebler Club
-Keebler Town House Flipsides|flipsides
+Planters Cheez Balls|cheez balls|planters|planters cheese balls|planters cheez curls
+Cheddar Bunnies|annies bunnies
 Pepperidge Farm Distinctive
 Carr's Table Water|table water crackers
 Jacob's Cream Crackers|cream crackers
 Manischewitz
 Streit's|streits
 Yehuda
+Popworks|pop works|popworks popped crisps
+Propercorn|proper popcorn|proper corn|proper
+Butterkist|butterkist popcorn|butter kist
+Metcalfe's|metcalfes skinny popcorn|metcalfes popcorn
+Joe and Seph's|joe and sephs|joe sephs|joe and seph popcorn
+Penn State|penn state pretzels
+Burton's Fish 'n' Chips|fish n chips|burtons|burtons fish and chips
+Wetzel's Pretzels|wetzels pretzels|wetzels
+The Popcorn Factory|popcorn factory
+Double Good|doublegood|double good popcorn
+TGI Fridays|tgi fridays potato skins|fridays potato skins|tgif potato skins|tgi fridays chips
+Tato Skins|keebler tato skins
+O'Boisies|oboisies|o boises
+Handi-Snacks|handi snacks|handy snacks|handisnacks
+Stoned Wheat Thins|red oval farms|red oval
+Schar|schar crackers
+Krispy|sunshine krispy|krispy saltines
+Cobs|cobs popcorn
+Paqui|paqui chips
+Hickory Sticks
+Crispers|christie crispers
+Bits and Bites|christie bits and bites
+Hardbite|hardbite chips
+Neal Brothers
+Que Pasa|que pasa chips
+Snackrite
+Archer Farms
+Favorite Day
+Kroger|kroger chips|kroger brand
+Wegmans
+Legendary Foods|legendary chips
+Wilde|wilde chips|wilde protein chips|wilde chicken chips
+Whisps|whisps cheese crisps|cello whisps
+Moon Cheese
+ParmCrisps|parm crisps|parmesan crisps
+Baken-Ets|bakenets|baken ets pork rinds
+Epic|epic pork rinds|epic provisions
+The Good Crisp Company|good crisp company|the good crisp|good crisp
+Torres|torres chips|torres truffle chips
+Bonilla a la Vista|bonilla
+Donkey Chips|donkey tortilla chips
+Have'a Corn Chips|have a corn chip|have a chips
+R.W. Garcia|rw garcia|r w garcia
+Whales|whale crackers|stauffers whales
+Monaco|parle monaco
+KrackJack|krack jack|parle krackjack
+Vegetable Thins|nabisco vegetable thins
+Khloud|khloud popcorn|khloud protein popcorn
+Like Air|like air popcorn|like air puffcorn
+Masa Chips|masa
+Barnana|barnana plantain chips
+Goya|goya plantain chips
+Hal's New York|hals chips|hals
+North Fork|north fork potato chips
+Carolina Kettle|carolina kettle chips
+The Uglies|uglies|uglies chips
+Peatos
+Spudsy
+Philly Pretzel Factory|philly pretzel
+Pop Daddy|pop daddy pretzels
+Pretzel Pete
+Nairn's|nairns|nairns oatcakes
+Kashi|kashi crackers|kashi tlc
+Special K|special k chips|special k crackers|special k cracker chips
+Hu|hu crackers|hu kitchen
+From the Ground Up|from the ground up crackers
+Uneeda|uneeda biscuit
+Sunbites|walkers sunbites|sun bites
+Snack a Jacks|snackajacks|snack a jack
+Scampi Fries|smiths scampi fries
+Bacon Fries|smiths bacon fries
+Transform-A-Snack|transform a snack
+Chipsticks|smiths chipsticks|chip sticks
+Roysters|roysters t bone steak
+Mackie's|mackies|mackies crisps|taylors snacks
+Salty Dog|salty dog crisps
+Corkers|corkers crisps
+Two Farmers|two farmers crisps
+Meanies
+Manhattan|manhattan popcorn
+Natural Chip Co|natural chip company
+Copper Kettle|copper kettle chips
+Proper Crisps
+Snackachangi|snackachangi chips
+Parker's|parkers pretzels
+Johnson's Popcorn|johnsons popcorn
+Fisher's Popcorn|fishers popcorn
+Yum Yum Chips|yum yum
+Grissol|grissol melba toast
+ritz|ritz crackers|ritz chips|ritz crisp and thins|ritz toasted chips|toasted chips
+club|club crackers|keebler club
+utz|utz brands|utz brands inc|utz quality foods|utz pretzels|utz chips|utz cheese balls|utz potato chips|utz ripples
+wise|wise foods|wise chips|wise potato chips
+herr's|herrs snacks|herrs chips|herrs potato chips
+jays|jays foods
+kettle|kettle foods|kettle foods inc|ns khalsa company|kettle brand chips|kettle potato chips
+old dutch|old dutch foods|dutch crunch
+cape cod|cape cod potato chips|cape cod chips
+tim's cascade|tims cascade snacks|tims chips|tims
+act ii|act 2|act 2 popcorn|act two|act ii popcorn|act two popcorn
+boom chicka pop|angies kettle corn|angies|angies popcorn|boomchickapop popcorn
+snyder's|snyders lance|snyders pretzels|snyders of hannover|snyders pretzel pieces
+ruffles|wavy ruffles|ruffles cheddar and sour cream|cheddar and sour cream ruffles|ruffles cheddar|ruffles queso|ruffles chips
+takis|takis fuego|talkies|blue takis|takis blue heat|takis chips|takkis
+cheetos|cheetos puffs|cheeto puffs|puffy cheetos|crunchy cheetos|cheetos crunchy|cheeto
+fritos|fritos scoops|bbq fritos|chili cheese fritos|hot fritos|frito chips|frito corn chips|honey bbq fritos|fritos corn chips
+tostitos|tostitos scoops|tostitos hint of lime|hint of lime|tostitos chips|tostito
+doritos|doritos dinamita|cool ranch doritos|doritos cool ranch|cool ranch|nacho cheese doritos|nacho doritos|doritos nacho cheese|doritos chilli heatwave|spicy nacho doritos|dorito chips|doritoes
+chicken in a biskit|in a biskit|chicken in a biscuit|chicken in a biscuit crackers|nabisco chicken in a biskit
+triscuit|triscuit thin crisps|triskets|trisket|triscuit crackers|triscit
+town house|keebler town house flipsides|flipsides|townhouse crackers|town house crackers|town house pita|town house pita crackers
+stacy's|stacys pita thins
+saltines|premium plus|saltine crackers|premium saltines|premium crackers|nabisco saltines|premium saltine crackers
+lay's|lays chips|lays potato chips|lays classic|classic lays|lays original|lays barbecue|sour cream and onion lays|potato chips lays
+pringles|pringles sour cream|pringles sour cream and onion|pringles original|pringle chips
+goldfish|goldfish crackers|pepperidge farm goldfish|gold fish crackers|cheddar goldfish|goldfish snacks
+cheez-it|cheese it|cheese its|cheez it crackers|cheezits|cheezit
+sun chips|harvest cheddar sun chips
+funyuns|hot funyuns|funions|funyons|onion funyuns|flamin hot funyuns
+hot cheetos|flaming hot cheetos|flamin hots|hot cheetoes
+skinnypop|skinny pop popcorn
+rold gold|rold gold pretzels|roll gold|rolled gold|rold gold pretzel
+orville redenbacher|orville|orville popcorn|orville redenbacher popcorn|redenbacher|orville reddenbacher|orville redenbockers
+pop secret|pop secret popcorn|popsecret popcorn
+wheat thins|wheat thin crackers|wheatthins
+smartfood|smartfood popcorn|smart food popcorn|smartfood white cheddar
+veggie straws|veggie sticks|garden veggie straws|veggie chips
+pirate's booty|pirate booty|pirates booty popcorn
+zapp's|zapps chips
+terra|terra chips
+bare|bare chips|bare apple chips|bare snacks
+siete|siete chips
+quest|quest chips|quest protein chips
+on the border|on the border chips
+mission|mission chips|mission tortilla chips
+combos|pizza combos|pizzeria pretzel combos|combos snacks
+chex mix|chex|chexmix|chex snack mix
+chester's|hot fries|chesters hot fries|chester fries|chesters puffcorn|puffcorn
+andy capp's|andy capps cheddar fries|andy capp hot fries
+cheese nips|cheeze nips|cheez nips|cheese nip
+nut thins|blue diamond nut thins|almond nut thins
+lance|lance crackers|lance peanut butter crackers|nekot
+dot's|dots pretzel|dots homestyle
+tyrrells|tyrells|tyrrells crisps|tyrrells popcorn
+walkers|walkers ready salted|walkers max|walker crisps
+Jacob's|jacobs crackers
+Seabrook Potato Crisps|seabrook|seabrooks|seabrook crisps|seabrooks crisps
+smith's|smiths chips|smiths crisps|smiths crinkle cut
+Uncle Chipps|uncle chips
+Balaji Wafers Private Limited|balaji|balaji wafers|balaji chips
+Bingo|mad angles|bingo mad angles|bingo chips|tedhe medhe
+Route 11 Potato Chips|route 11|route 11 chips
+Martin's Potato Chips|martins|martins chips
+Cheezies|hawkins cheezies|hawkins
+Humpty Dumpty Snack Foods|humpty dumpty|humpty dumpty chips|humpty dumpty party mix
+Casa Sanchez Foods|casa sanchez
+munchies|munchies snack mix
+crunch 'n munch|crunch munch|crunch and munch
+Honey Butter Chips|honey butter chip|haitai honey butter chip
+Pom-Bear|pom bears|pombear
+
+[drop]
+twinkie
+popcorn maker
+balisto
+rice krispies treats
+lunchables
+lunchly
+bifi
+kudos
+fruit by the foot
+otter pops
+chips deluxe
+mothers cookies
+vienna fingers
+cheese cracker
+drakes
+tastykake
+zingers
+barny cakes
+hunts snack pack
+hadji bey
+mrs freshleys
+jel sert
+polly o
+polly
+red mill
+sunkist fun fruits
+tigers milk
+archway cookies
+jack links
+nantong xiting cracker
+maltose with biscuits
+donkey rolls
+hedgehog flavour crisps
+mckee foods
+heluva good
+big d
+nature valley
+olive no hana
+hardtack
+oatcake
+koh kae
+bambeanos
+ritz crackers
+club crackers
+utz brands
+utz pretzels
+wise foods
+herrs snacks
+jays foods
+kettle foods
+old dutch foods
+cape cod potato chips
+tims cascade snacks
+act 2
+cretors
+angies kettle corn
+snyders lance
+sunshine biscuits
+in a biskit
+premium plus

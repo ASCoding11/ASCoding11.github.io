@@ -33,6 +33,11 @@ Jurassic Park
 Hocus Pocus 2
 Hubie Halloween
 Igor
+Coco
+--- 30
+Harry Potter and the Sorcerer's Stone
+KPop Demon Hunters
+E.T. the Extra-Terrestrial
 
 [gem]
 The House with a Clock in Its Walls
@@ -43,12 +48,12 @@ Mad Monster Party?
 Wallace & Gromit: The Curse of the Were-Rabbit
 
 [add]
-The Witches
+The Witches|roald dahls the witches
 The Witches (2020)|Witches 2020
 The Worst Witch
 The Boxtrolls|Boxtrolls
 Kubo and the Two Strings
-Where the Wild Things Are
+Where the Wild Things Are|wild things|where the wild things
 My Neighbor Totoro|Totoro
 The Sea Beast
 Monster Hunt
@@ -66,7 +71,7 @@ Tremors
 Arachnophobia
 Eight Legged Freaks
 Monster Summer
-Lemony Snicket's A Series of Unfortunate Events|A Series of Unfortunate Events
+Lemony Snicket's A Series of Unfortunate Events|A Series of Unfortunate Events|lemony snicket|series of unfortunate events
 Dark Shadows
 We Have a Ghost
 Spooky Buddies
@@ -76,8 +81,8 @@ Addams Family Reunion
 Ghostbusters: Answer the Call|Ghostbusters 2016
 Casper: A Spirited Beginning
 Casper's Haunted Christmas|Caspers Haunted Christmas
-Casper's Scare School|Caspers Scare School
-Monster Family
+Casper's Scare School|Caspers Scare School|casper scare school
+Monster Family|happy family
 Monster Family 2
 Monster Mash
 Zombies 2
@@ -106,12 +111,12 @@ R.L. Stine's The Haunting Hour: Don't Think About It|The Haunting Hour Dont Thin
 Alvin and the Chipmunks Meet Frankenstein
 Alvin and the Chipmunks Meet the Wolfman
 The Halloween Tree
-Garfield's Halloween Adventure|Garfields Halloween Adventure
+Garfield's Halloween Adventure|Garfields Halloween Adventure|garfield halloween|garfields halloween|garfield halloween special
 Halloween Is Grinch Night
 Scared Shrekless
-Pooh's Heffalump Halloween Movie|Poohs Heffalump Halloween Movie
+Pooh's Heffalump Halloween Movie|Poohs Heffalump Halloween Movie|heffalump halloween|winnie the pooh halloween|heffalump
 Curious George: A Halloween Boo Fest
-The Legend of Sleepy Hollow
+The Legend of Sleepy Hollow|sleepy hollow
 Frankenweenie (1984)
 Ghost Cat Anzu
 Scooby-Doo and the Ghoul School|Scooby Doo and the Ghoul School
@@ -139,7 +144,7 @@ Scooby-Doo! and the Samurai Sword|Scooby Doo and the Samurai Sword
 Scooby-Doo! and the Gourmet Ghost|Scooby Doo and the Gourmet Ghost
 Happy Halloween, Scooby-Doo!|Happy Halloween Scooby Doo
 Scooby-Doo! and the Curse of the 13th Ghost|Scooby Doo and the Curse of the 13th Ghost
-Trick or Treat Scooby-Doo!|Trick or Treat Scooby Doo
+Trick or Treat Scooby-Doo!|Trick or Treat Scooby Doo|trick or treat
 Scooby-Doo! WrestleMania Mystery|Scooby Doo Wrestlemania Mystery
 Scooby-Doo! and Kiss: Rock and Roll Mystery|Scooby Doo and Kiss
 Lego Scooby-Doo! Haunted Hollywood|Lego Scooby Doo Haunted Hollywood
@@ -212,7 +217,7 @@ The Fly (1958)|The Fly 1958
 House on Haunted Hill (1959)|House on Haunted Hill
 13 Ghosts (1960)|13 Ghosts
 Teen Wolf Too
-Scary Godmother: Halloween Spooktakular
+Scary Godmother: Halloween Spooktakular|scary godmother
 Scary Godmother: The Revenge of Jimmy
 Wolfwalkers
 Kitaro|Gegege no Kitaro
@@ -242,7 +247,7 @@ R.L. Stine's Monsterville: Cabinet of Souls|Monsterville Cabinet of Souls
 Monsters vs. Aliens: Mutant Pumpkins from Outer Space|Mutant Pumpkins from Outer Space
 The Gruffalo's Child|The Gruffalos Child
 Monster in the Closet
-Munster, Go Home!|Munster Go Home
+Munster, Go Home!|Munster Go Home|munsters go home|the munsters go home
 The Munsters' Revenge|The Munsters Revenge
 Here Come the Munsters
 The Munsters (2022)|Munsters 2022
@@ -256,7 +261,7 @@ The Invisible Woman
 Werewolf of London
 Dracula's Daughter|Draculas Daughter
 Son of Dracula
-The Phantom of the Opera (1925)|Phantom of the Opera 1925
+The Phantom of the Opera (1925)|Phantom of the Opera 1925|the phantom of the opera|phantom of the opera
 The Creature Walks Among Us
 The Lost World (1925)|Lost World 1925
 Godzilla, King of the Monsters! (1956)|Godzilla King of the Monsters 1956
@@ -280,3 +285,56 @@ Journey to the Center of the Earth (1959)|Journey to the Center of the Earth
 20,000 Leagues Under the Sea|20000 Leagues Under the Sea
 The Time Machine (1960)|The Time Machine
 The Day of the Triffids
+Coco
+KPop Demon Hunters|k pop demon hunters|kpop demonhunters|demon hunters
+Harry Potter and the Sorcerer's Stone|harry potter|harry potter and the philosophers stone|harry potter 1
+Harry Potter and the Prisoner of Azkaban|prisoner of azkaban|harry potter 3
+The Book of Life|book of life
+E.T. the Extra-Terrestrial|et|et the extra terrestrial|extra terrestrial
+Miss Peregrine's Home for Peculiar Children|miss peregrine|miss peregrines|home for peculiar children|peculiar children
+Kiki's Delivery Service|kiki|kikis delivery
+Double, Double, Toil and Trouble|double double toil and trouble|toil and trouble
+Cirque du Freak: The Vampire's Assistant|cirque du freak|the vampires assistant|vampires assistant
+When Good Ghouls Go Bad|good ghouls go bad
+Mickey's House of Villains|house of villains|mickeys house of villains
+Bedknobs and Broomsticks|bed knobs and broomsticks
+Super Monsters Save Halloween
+The Bad Guys: Haunted Heist|haunted heist|bad guys haunted heist
+A Really Haunted Loud House|really haunted loud house
+Invisible Sister
+The Pagemaster|page master
+Ruby Gillman, Teenage Kraken|ruby gillman|teenage kraken
+Casper|casper the friendly ghost|casper the ghost|casper the movie|friendly ghost
+The Spiderwick Chronicles|spiderwick|spider wick
+Monsters vs. Aliens|monster vs aliens|monster vs alien
+Wallace & Gromit: The Curse of the Were-Rabbit|wallace and gromit|wallace & gromit|were rabbit
+It's the Great Pumpkin, Charlie Brown|great pumpkin|charlie brown halloween|the great pumpkin|charlie brown|charlie brown great pumpkin|charlie brown pumpkin
+Spookley the Square Pumpkin|spookley|square pumpkin
+The Adventures of Ichabod and Mr. Toad|ichabod and mr toad|ichabod
+Five Nights at Freddy's|fnaf movie|5 nights at freddys
+A Babysitter's Guide to Monster Hunting|babysitters guide to monster hunting|monster hunting
+Halloweentown II: Kalabar's Revenge|calabars revenge|kalabars revenge
+Mostly Ghostly|mostly ghostly movie
+Room on the Broom|room on a broom
+Hotel Transylvania|transylvania
+The Nightmare Before Christmas|nightmare before xmas|a nightmare before christmas
+Coraline|caroline|coralyn
+Beetlejuice|betelgeuse
+Goosebumps|rl stine
+Ghostbusters|ghost busters 1984
+Hocus Pocus|hocus pocus 1
+The Addams Family|the adams family movie|addams family movie
+Monsters, Inc.|monster incorporated|monsters incorporated
+Frankenstein|frankinstein
+Corpse Bride|tim burtons corpse bride
+ParaNorman|para norman movie
+The House with a Clock in Its Walls|clock in its walls|house with the clock in its walls|the house with the clock in its walls
+Halloweentown|halloween town movie
+Scooby-Doo|scooby doo movie|scooby
+Monster House|monster house movie
+
+[drop]
+house of the dead
+little girl who lives down the lane
+blood from the mummys tomb
+tales from the crypt

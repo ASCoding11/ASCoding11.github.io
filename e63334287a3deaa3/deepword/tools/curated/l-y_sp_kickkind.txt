@@ -32,6 +32,16 @@ axe kick
 kickflip
 jump kick
 can-can kick
+kung fu kick
+volley
+--- 30
+head kick
+low kick
+butterfly kick
+extra point
+tornado kick
+mule kick
+rainbow flick
 
 [gem]
 squib kick
@@ -65,7 +75,7 @@ Fumikomi|fumikomi geri
 Gedan mawashi geri
 Jodan mawashi geri
 Hiza geri|hiza-geri
-Keage|snap kick
+Keage|snap kick|snapping kick
 Kekomi|thrust kick
 # ---- taekwondo (Korean names)
 Ap chagi|ap-chagi
@@ -88,7 +98,6 @@ Hopping side kick
 Skip kick
 Double roundhouse kick
 Fast kick
-Pushing kick
 Fade kick
 Tornado roundhouse kick
 360 back kick
@@ -107,7 +116,7 @@ Tae tad|thai kick|thai roundhouse
 Tae khao|tae kha
 Kradot tae|jumping roundhouse
 Thai leg kick
-Muay Thai kick
+Muay Thai kick|muay thai roundhouse
 Calf kick
 Inside leg kick
 Outside leg kick
@@ -115,7 +124,7 @@ Liver kick
 Spinning heel kick
 Spinning wheel kick
 Question mark kick|brazilian kick
-Kickboxing kick
+Kickboxing kick|kickboxing
 Chassé|chasse|savate side kick
 Fouetté|fouette
 Revers|revers frontal
@@ -125,9 +134,8 @@ Front leg kick
 Rear leg kick
 Lead leg roundhouse
 Switch roundhouse
-Groin kick
-Shin kick
-Knee kick
+Groin kick|kick in the groin
+Shin kick|shin kicks|kick in the shins|kick in the shin
 Stop kick|stopping kick
 Jamming kick
 Cross kick
@@ -135,7 +143,7 @@ Defensive kick
 Counter kick
 # ---- capoeira
 Meia lua de compasso|meia lua de compaso
-Meia lua de frente
+Meia lua de frente|meia lua|half moon kick
 Armada
 Armada pulada
 Queixada
@@ -155,7 +163,7 @@ Capoeira kick
 Lotus kick
 Outside crescent kick
 Inside crescent kick
-Sweeping kick|sweep kick
+Sweeping kick|sweep kick|sweeper kick
 Snap kick front
 Tan tui kick|tan tui
 Shadowless kick
@@ -164,7 +172,7 @@ Wing chun kick
 Jeet kune do kick|stop hit kick
 Front stomp
 Cheat 720 kick|cheat 720
-Cheat 900 kick
+Cheat 900 kick|900 kick
 Pop 360 kick
 Wheel kick
 Split kick
@@ -184,11 +192,10 @@ Trouble in Paradise
 Step-up enzuigiri
 Shotgun dropkick
 # ---- soccer
-Knuckleball|knuckleball free kick
+Knuckleball|knuckleball free kick|knuckle ball|knuckle ball kick
 Dipping free kick
 Curling free kick|curler
-Outside of the foot kick|outside foot kick
-Inside of the foot kick|inside foot pass
+Outside of the foot kick|outside foot kick|outside of the foot
 Panenka|panenka penalty
 Stutter penalty|stuttering penalty
 Chipped penalty
@@ -204,7 +211,6 @@ Drive|driven shot
 Pile driver|piledriver
 Toe punt|toe bash
 Heel flick
-Penalty shootout kick
 # ---- rugby
 Drop goal|dropped goal
 Garryowen
@@ -236,7 +242,6 @@ Set shot
 Kick-in|kick in
 45 kick|forty five|a 45
 # ---- American football
-PAT|point after touchdown
 Surprise onside kick
 Sky kick
 Pop-up kick|popup kick
@@ -251,21 +256,18 @@ Squib punt
 Six-beat kick|six beat kick
 Two-beat kick|two beat kick
 Four-beat kick|four beat kick
-Fly kick|butterfly kick swim
 Sidestroke kick
-Scissor kick swimming|scissors kick
 Kickboard kick
 Wedge kick
 Treading water kick
 Underwater kick
-Freestyle kick
 Elementary backstroke kick
 Inverted breaststroke kick
 # ---- dance, cheer and gymnastics
 Kick ball change|kick-ball-change
 Chorus line kick
 Jazz kick
-Flick kick
+Flick kick|flick
 Prisiadka|cossack kick|squat kick
 Hopak kick
 Illusion|illusion kick
@@ -278,13 +280,9 @@ Kick line
 Irish dance kick
 Russian kick
 Hitch kick jump
-Can can|cancan
 # ---- exercise and fitness
 Glute kickback|kickback
 Tricep kickback|triceps kickback
-Donkey kick exercise
-Flutter kicks exercise
-Scissor kicks exercise
 Skater kick
 # ---- other sports and games
 Kick serve|kick second serve
@@ -298,7 +296,7 @@ Kick pass
 Grubber kick footy
 Dribble kick football
 Bounce kick
-Rainbow flick|rainbow kick
+Rainbow flick|rainbow kick|rainbow
 # ---- animals
 Horse kick
 Kangaroo kick
@@ -310,7 +308,6 @@ Cow kick
 Camel kick
 Rabbit kick|bunny kick
 Baby kick|fetal kick
-Frog kick swimming
 # ---- other kinds
 Kickstart motorcycle
 Kick drum|bass drum kick
@@ -321,7 +318,6 @@ Standing front kick
 Lying kick|ground kick
 Up kick|upkick
 Heel stomp
-Back mule kick
 Reverse kick
 Reverse crescent kick
 Reverse side kick
@@ -348,9 +344,103 @@ Whip roundhouse
 Inside roundhouse
 Sliding kick
 Slide kick
-Foot sweep
 Thigh kick
 Head roundhouse
 High roundhouse
 Middle kick|mid kick
 Low roundhouse
+Kung fu kick|ninja kick|martial arts kick
+Hurricane kick|tatsumaki|tatsumaki senpukyaku
+Lightning kick|lightning legs|hundred lightning kicks
+Spinning bird kick
+Flash kick|somersault kick|backflip kick
+Tire kick|tyre kick|kicking the tires|kick the tires
+Kick in the pants|kick in the teeth|kick up the backside|kick in the rear
+Dragon kick|flying dragon kick
+Cartwheel kick
+Taekwondo kick
+Spartan kick|this is sparta
+Falcon kick
+Rider kick
+Straight leg kick|straight kick
+Fake kick|dummy kick|fake field goal
+penalty kick|penalty|pen|pk|spot kick
+bicycle kick|overhead kick
+scorpion kick|scorpion
+toe kick|toe poke
+chip|chip kick
+side-foot kick|Inside of the foot kick
+extra point|PAT
+push kick|Pushing kick
+knee strike|Knee kick
+leg sweep|Foot sweep
+can-can kick|Can can
+placekick|place kick|place kicks|placekicks
+reverse roundhouse kick|reverse roundhouse
+onside kick|onside|on side kick|onsides kick
+knee strike|knee|flying knee
+jump kick|jumping kick|fly kick|flying kicks
+eggbeater kick|egg beater|egg beater kick|eggbeater
+side-foot kick|inside of the foot|inside foot
+laces kick|laces|instep drive
+chip|chip shot
+banana kick|curve kick|curve|curved kick|curveball kick|bending kick|curl|curling kick|banana
+tap kick|tap|tap in
+grubber kick|grubber
+conversion kick|conversion
+roundhouse kick|round kick|round house|chuck norris roundhouse kick|round house kick|roundhouse kicks|spinning roundhouse
+leg sweep|sweep|sweep the leg
+bicycle kick|liu kang bicycle kick|overhead bicycle kick|bicycle kicks
+punt|punt kick|punting|punts
+coffin corner punt|coffin corner
+flutter kick|flutter kicks exercise|swimming kick|freestyle kick|swim kick|flutter kicks
+soccer kick|soccer style kick|football soccer kick
+scissor kick|scissor kicks exercise|scissor kicks|scissor kick swimming|scissors|scissor
+donkey kick|donkey kick exercise
+frog kick|frog kick swimming|frog kicks
+shootout kick|penalty shootout kick|penalty shootout
+mule kick|back mule kick
+dolphin kick|underwater dolphin kick|dolphin kicks
+crane kick|karate kid kick|crane kick karate kid|the crane
+side kick|side kicks|sidekicks
+high kick|high kicks
+dropkick|dropkicks|drop kicks
+front kick|front kicks|forward kick
+karate kick|karate kicks
+penalty kick|penalties|penalty kicks
+kickoff|kick offs|kickoffs
+spin kick|spin kicks|spinning kicks
+back kick|backwards kick|back kicks|backward kick
+field goal|field goals|fieldgoal|fg
+heel kick|heel|heel kicks
+axe kick|ax kick|axe kicks
+can-can kick|cancan kick
+tornado kick|tornado
+butterfly kick|butterfly|butterfly kicks
+flying side kick|flying sidekick
+low kick|low kicks|leg kicks
+head kick|kick to the head|kick in the head
+hook kick|hooking kick
+extra point|extra point kick|xp|pat kick
+goal kick|goalie kick|goalkeeper kick
+volley|volley kick|volleys
+instep kick|top of the foot kick
+push kick|teeps|front push kick
+kickflip|kick flip|kickflips
+free kick|direct kick
+toe kick|toe punch|toe poke kick
+stomp kick|stomp|stomping
+squib kick|squib
+superkick|super kick
+double kick|double kicks|two legged kick
+hitch kick|hitch
+kickball kick|kickball
+whip kick|whip kicks|whipkick
+
+[drop]
+penalty
+overhead kick
+scorpion
+toe poke
+chip kick
+underwater dolphin kick

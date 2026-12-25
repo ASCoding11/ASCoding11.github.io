@@ -35,6 +35,45 @@ Lyft
 sun
 taxi
 --- 30
+iPad
+tablet
+motorcycle
+fire truck
+ambulance
+train
+submarine
+helicopter
+Smartphone
+Bike
+moon
+moss on trees
+mile marker
+trail map
+subway map
+paper map
+atlas
+Snapchat
+Strava
+TomTom
+MapQuest
+DoorDash
+radar
+street names
+breadcrumbs
+Google
+Google Earth
+hiker
+tour guide
+guide dog
+Tracker
+Fitbit
+Uber Eats
+constellations
+treasure map
+asking for directions
+army
+sextant
+Flashlight
 
 [gem]
 ankle monitor
@@ -75,7 +114,7 @@ Fi collar
 Whistle collar
 Tractive
 Find My
-Find My Friends
+Find My Friends|find my friends app
 Find My Device
 Google Find My Device
 Family locator
@@ -85,7 +124,7 @@ Verizon Gizmo
 Car navigation system
 In-dash navigation
 Android Auto
-Apple CarPlay
+Apple CarPlay|carplay
 Tesla
 Tesla Autopilot
 Waymo
@@ -102,7 +141,7 @@ Zipline drone
 DJI drone
 Quadcopter
 Military drone
-Cruise missile
+Cruise missile|missile
 Guided missile
 Smart bomb
 JDAM
@@ -167,8 +206,6 @@ Southern Cross
 Orion's belt
 Milky Way
 Sundial
-Trade winds
-Ocean currents
 Map app
 Google Maps Street View
 Bing Maps
@@ -185,7 +222,6 @@ MapMyRun
 MapMyRide
 Nike Run Club
 Runkeeper
-Zwift
 Peloton app
 Garmin Connect
 Wikiloc
@@ -219,7 +255,7 @@ Caviar
 Shipt
 Domino's tracker
 Pizza tracker
-Amazon delivery
+Amazon delivery|amazon
 Amazon Flex
 USPS
 DHL
@@ -244,7 +280,6 @@ Enhanced 911
 Mountain rescue
 Park ranger
 Forest ranger
-Lifeguard
 Sherpa
 Guide
 Tour bus
@@ -264,7 +299,7 @@ Metro map
 Tube map
 Bus map
 Bus stop sign
-Transit app
+Transit app|bus app
 Trainline
 Rome2rio
 Google Flights
@@ -282,15 +317,6 @@ Smart cane
 Homing pigeon
 Carrier pigeon
 Migrating birds
-Arctic tern
-Monarch butterfly
-Salmon
-Sea turtle
-Eel
-Ants
-Honeybee
-Dung beetle
-Dolphin
 Echolocation
 Magnetoreception
 Wolf collar
@@ -313,8 +339,6 @@ Car tracker
 Teen driver app
 Insurance tracker
 Dashcam
-Toll transponder
-E-ZPass
 Ride share app
 Taxi app
 Scooter app
@@ -334,18 +358,14 @@ Fishing app
 OnX Hunt
 Fishbrain
 Navionics
-Weather radar
 Storm tracker
 Hurricane tracker
-Tornado warning
-Earthquake app
 Wildfire map
 Snapchat Snap Map|Snap Map
 Instagram map
 Facebook check-in
 Foursquare
 Swarm
-Find My Friends app
 Zenly
 Glympse
 WhatsApp live location
@@ -404,9 +424,7 @@ Satellite phone
 Ball of string|thread
 Ariadne's thread
 Hansel and Gretel
-Map from Dora
-Map (Dora the Explorer)
-Tracker
+Tracker|gps tracker|tracking device
 Scout
 Boy Scouts
 Girl Scouts
@@ -418,18 +436,8 @@ Harbor pilot
 River pilot
 Captain
 Sailor
-Vikings
 Polynesian wayfinders
-Christopher Columbus
-Ferdinand Magellan
-Lewis and Clark
 Sacagawea
-Marco Polo
-Vasco da Gama
-James Cook
-Zheng He
-Leif Erikson
-Amerigo Vespucci
 Moana
 Siri directions
 Alexa
@@ -440,7 +448,7 @@ Truck GPS
 Motorcycle GPS
 Bike GPS
 Handheld GPS
-Golf GPS
+Golf GPS|golf
 Golf cart
 Golf watch
 Bushnell rangefinder
@@ -483,3 +491,25 @@ Mail carrier
 Pizza delivery
 Postman
 Delivery van
+bike computer|bicycle
+Runner|jogger
+Uber driver|lyft driver|rideshare driver
+Delivery app|food delivery app
+what3words|what 3 words
+Smart glasses
+trail map|trail
+Flashlight|torch
+Dora's Map|map from dora|dora the explorer map|dora map|map dora the explorer
+asking for directions|directions|ask for directions|ask someone
+electric scooter|scooter
+delivery robot|robot
+army|military|soldier
+hiker|hiking
+laptop|computer
+phone|iphone|android phone|android
+tractor|farmer|farmers
+
+[drop]
+bat
+bees
+whales

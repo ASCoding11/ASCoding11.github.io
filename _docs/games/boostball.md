@@ -518,22 +518,54 @@ bots even if an older page made the round with `bo: 1`; the menu shows Bots fill
 in party games" while the room box holds a party code (the saved choice is kept for other rooms). A party of one
 plays alone in the arena until someone joins. Bots drive with the same controls and car as players (`botThink` only
 sets the car's inputs) and see the ball a reaction time late (`react`); the levels differ only in the numbers in
-`DIFF` (reaction, aim, steering, boost and pad use, flips, aerials, keeping, and high balls: `high`, how often a bot
-reads one, and `late`, how far off its jump can be). They line up behind the ball, shoot toward the post away from a
-defender, pick up boost pads on the way back when short, go round a ball rather than through it when on the wrong
-side, clear straight up the field from in front of their own net, and get themselves unstuck from corners and the
-back of a goal. A high ball dropping into their own net (`highBall`: it passes over 6 up on its way in) they meet in
+`DIFF`: reaction, noise, aim, steering, top speed on the throttle, how much they boost, flips (`flip`), going up for a
+ball (`up`, `reach`), aerials, pad use, `cover` (how readily one alone drops back instead of diving in), `neat` (how
+much it cares to be lined up), `think`, and high balls: `high`, how often a bot reads one, and `late`, how far off its
+jump can be. **Rewritten in December 2026 for play against bots on your own page; bots in online rooms still use the
+old brain, `botThinkOnline`, with its own numbers in `BOT_ONLINE`.** They think in the physics ticks (`botsTick`, 60
+times a second, a fresh look at the ball's path 30 times a second), not once a frame, so they play the same on a slow
+phone. How it works: (1) `takeLook` works out the ball's path for 4 s and how soon every car could get to it
+(`ballTime`, `driveTime`, from tables made with the real car). (2) On each team whoever can get there first from the
+right side goes (`claim`), the next covers behind it and the last stays deeper; a bot leaves the ball to a person who
+is on the way to it. (3) The one that goes picks a spot on the path (`planHit`): for each moment it drives the run-in
+in its head (`runIn`, with the car's turning circle and speeds) and takes the best of soon, straight, hard, before the
+other side, and never sending it toward its own goal. It steers for a point back along the line of the hit (`leadIn`),
+goes round the ball when on the wrong side, and in the last half second goes by its real speed (`lastMetres`), which
+is what makes it hit a rolling ball in the middle. (4) `think` (All-Star): before a flip it tries it on a copy of the
+car and the ball it sees (`tryShot`) and waits or drives through if that is better. (5) `throughMouth` keeps cars off
+the goal posts, where the old ones got stuck for up to half a minute a match. They shoot toward the post away from a
+defender, clear out to the side from in front of their own net, pick up pads on the way back when short, and get
+themselves unstuck. Over about 60 matches a pairing, each level wins about three in four against the one below, alone
+or in teams; Rookie is easier than it was and All-Star much harder. A high ball dropping into their own net (`highBall`: it passes over 6 up on its way in) they meet in
 the air (Dec 2026): `savePlan` picks where on the ball's path, the bot gets to the goal side of that spot, waits,
 and jumps or double-jumps in time (`riseTime`, from the car's real jump), with boost only to put a miss right; the
-best placed bot goes, the next covers a later point and a third plays on. Lower balls are played as before. Before a
-change to the bots, play old against new headlessly through `window.__bb` over a couple of hundred matches per
-level: single results swing a lot. Each match the bots get random names from `BOT_NAMES` (no two alike, never a
+best placed bot goes, the next covers a later point and a third plays on. Before a change to the bots, watch old
+against new with `tests/watch.js` (`OLD=orange` gives one side the old brain, `SET` tries other numbers) over a couple
+of hundred matches per level: single results swing a lot. `tests/bots.js` checks the levels' order, own goals, packs,
+empty goals, cars that get stuck, open goals and that no bot reacts before its reaction time. Each match the bots get random names from `BOT_NAMES` (no two alike, never a
 human player's name in the room; the host gives a bot a new name if someone joins with its name). Online the host
 sends each bot's name as its position in `BOT_NAMES` (in its `bh` row), so add new names at the end and don't
 reorder or remove any. The game loop runs from animation frames; when they stall (the tab is hidden) a 250 ms timer
 keeps `step` ticking in 100 ms slices without drawing, so a hidden host's bots, ball and node keep going (browsers
 run that timer about once a second in a hidden tab, so others then get its updates once a second) instead of
 freezing until the room picks a new host.
+
+**Camera** (`updateCamera`; `tests/camera.js` drives four matches and measures every frame). It is kept inside the arena
+at all times (`collideArena`), shake and landing dip included. In ball cam `keepCar` turns the look up or down so your
+car is on the screen at the bottom and the ball at the top, clear of the score, and with the ball nearly overhead the
+camera also moves back (`camFar`): before, a phone held sideways lost your own car under a high ball. While you are
+out after a demolition it stays by the spot, a little higher, and watches the ball (it used to fly out through the
+back wall); waiting for a place, it looks from above your own goal. A new start (kickoff, respawn) is a cut
+(`camSnap`), not a flight across the pitch.
+
+**Controls:** jump presses are kept with their time (`jumpEdge`) and played back tick by tick (`jumpTick`), so two quick
+taps make a flip even when both fall between two frames; everything else is read once a frame (`readInput`). On touch,
+Cam and Pause act on the touch itself, because a phone sends no click for a second finger while the first holds the
+stick: keep that for any new button used while driving. A thumb can slide from one of Boost, Jump and Drift to another;
+`::before` gives the stick and the buttons a wider edge than they show; the first 12% of the stick counts as none.
+`tests/touch.js` checks the layout on ten screens and plays with two fingers; `tests/driving.js` checks the taps, that
+the same moves come out the same at 20 to 144 frames a second, landings (a tilted car is drawn as high as the turning
+body needs, so no wheel dips under the ground) and that the ball never sticks, leaves or gains speed.
 
 **Smoothness:** the physics runs in fixed 1/120 s ticks and each frame is drawn part-way between the last two ticks
 (`tweenMark` / `tweenIn` / `tweenOut` around `stepVisuals`, by `acc/H_STEP`), because a frame is rarely a whole

@@ -35,6 +35,11 @@ Zaza Pachulia
 Jeremy Lin
 Leandro Barbosa
 --- 30
+Kristaps Porzingis
+David Lee
+Nick Young
+Trayce Jackson-Davis
+David West
 
 [gem]
 Rick Barry
@@ -46,60 +51,216 @@ Robert Parish
 Šarūnas Marčiulionis
 
 [add]
-Gilbert Arenas
-Mookie Blaylock
-John Starks
-Al Attles
-Guy Rodgers
-Tom Meschery
-Tom Gola
-Woody Sauldsberry
+Gilbert Arenas|arenas|agent zero
+Mookie Blaylock|blaylock
+John Starks|starks
+Al Attles|the destroyer|attles
+Guy Rodgers|rodgers
+Tom Meschery|meschery
+Tom Gola|gola
+Woody Sauldsberry|sauldsberry
 Jack George
-Ernie Beck
-York Larese
-Joe Graboski
-George Senesky
-Angelo Musi
-Jerry Fleishman
-Ralph Kaplowitz
-Art Hillhouse
-Wayne Hightower
-Fred Hetzel
-Wallace Bryant
-Bill Bridges
+Ernie Beck|beck
+York Larese|larese
+Joe Graboski|graboski
+George Senesky|senesky
+Angelo Musi|musi
+Jerry Fleishman|fleishman
+Ralph Kaplowitz|kaplowitz
+Art Hillhouse|hillhouse
+Wayne Hightower|hightower
+Fred Hetzel|hetzel
+Bill Bridges|bridges
 Keith Wilkes
-Gui Santos
-Lester Quinones|lester quiñones
+Gui Santos|santos
+Lester Quinones|lester quiñones|quinones
 Pat Spencer
-Usman Garuba
-Dario Saric|dario šarić
-Cory Joseph
-Juan Toscano Anderson|juan toscano-anderson
-Ty Jerome
+Usman Garuba|garuba
+Dario Saric|dario šarić|saric
+Cory Joseph|joseph
+Juan Toscano Anderson|juan toscano-anderson|anderson
+Ty Jerome|jerome
 Otto Porter Jr|otto porter
-Nemanja Bjelica
-Brad Wanamaker
+Nemanja Bjelica|bjelica
+Brad Wanamaker|wanamaker
 Nico Mannion
-Chris Chiozza
+Chris Chiozza|chiozza
 Quinndary Weatherspoon
-Anthony Lamb
-Ryan Rollins
-Patrick Baldwin Jr
-Donte DiVincenzo
+Anthony Lamb|lamb
+Ryan Rollins|rollins
+Patrick Baldwin Jr|baldwin
+Donte DiVincenzo|divincenzo|the big ragu
 JaMychal Green
 Jerome Robinson
 Kyle Anderson
-Lindy Waters III|lindy waters
-De'Anthony Melton|deanthony melton
-Dennis Schroder|dennis schröder
-Jackson Rowe
-Seth Curry
-Alex Toohey
-David West
-Nick Young
-Omri Casspi
-Jordan McRae
-Dragan Bender
-Zach Norvell Jr
-Chasson Randle
-Briante Weber
+Lindy Waters III|lindy waters|waters
+De'Anthony Melton|deanthony melton|melton
+Dennis Schroder|dennis schröder|schroder
+Jackson Rowe|rowe
+Seth Curry|seth
+David West|west
+Nick Young|swaggy p
+Omri Casspi|casspi
+Dragan Bender|bender
+Zach Norvell Jr|norvell
+Chasson Randle|randle
+Briante Weber|weber
+Bob Armstrong
+Vic Bartolome|bartolome
+Charles Bassey|bassey
+Reece Beekman|beekman
+Hank Beenders|beenders
+Gale Bishop|bishop
+Nelson Bobb|bobb
+Ike Borsavage|borsavage
+Tom Brennan|brennan
+Stan Brown
+Bill Closs|closs
+Yuri Collins
+Larry Costello|costello
+LJ Cryer|cryer
+Walt Davis
+George Dempsey|dempsey
+Jeff Dowtin|dowtin
+Keith Erickson|erickson
+Phil Farbman|farbman
+Dave Fedor|fedor
+Danny Finn|finn
+Levi Fontaine|fontaine
+Wilbert Frazier|frazier
+Vern Gardner|gardner
+Al Guokas|guokas
+Matt Guokas Sr.
+Chick Halbert|halbert
+Vernon Hatton|hatton
+Larry Hennessy|hennessy
+Gary Hill
+Paul Hoffman|hoffman
+Andy Johnson
+Bill Kennedy|kennedy
+Braxton Key|key
+Kevin Knox II|kevin knox|knox
+Fred LaCour|lacour
+Dave Lattin|lattin
+Hal Lear|lear
+Malevy Leons|leons
+Bobby Lewis|lewis
+Fred Lewis
+Ted Luckenbill|luckenbill
+Jack McCloskey|mccloskey
+McCoy McLemore|mclemore
+Bill Mlkvy|mlkvy
+Leo Mogus|mogus
+Jackie Moore
+Elmore Morgenthaler|morgenthaler
+John Murphy
+Mike Novak|novak
+Jeremy Pargo|pargo
+Charlie Parsley|parsley
+John Payak|payak
+Mel Payton
+Jim Phelan|phelan
+Gary Phillips
+Kristaps Porzingis|porzingis|kp|zinger|the unicorn
+Josh Powell|powell
+Frank Radovich
+Ray Radziszewski|radziszewski
+Will Richard|richard
+Phil Rollins
+Petey Rosenberg|rosenberg
+Lennie Rosenbluth|rosenbluth
+Joe Ruklick|ruklick
+Ed Sadowski|sadowski
+Ken Sailors|sailors
+Bob Schafer|schafer
+Dale Schlueter|schlueter
+Gene Shue|shue
+Irv Torgoff|torgoff
+Bob Warlick|warlick
+Hubie White
+Mark Workman|workman
+Omer Yurtseven|yurtseven
+Graham Ike|ike
+Yaxel Lendeborg|lendeborg
+Georges Niang|niang
+Louis Amundson|lou amundson
+Didier Mbenga|dj mbenga
+George T. Johnson|george johnson
+George C. Lee|george lee
+Lynbert Cheese Johnson|lynbert johnson
+Stephen Curry|chef curry|wardell curry|baby faced assassin|chef
+Klay Thompson|klay|clay thompson|game 6 klay
+Draymond Green|draymond|dray|draymon green
+Kevin Durant|slim reaper
+Brandin Podziemski|podz
+Trayce Jackson-Davis|tjd
+Gary Payton II|gary payton|gp2|gary payton jr|the mitten|young glove
+Marreese Speights|mo speights|mo buckets
+Zaza Pachulia|zaza
+JaVale McGee|javale
+Monta Ellis|monta
+Wilt Chamberlain|wilt
+D'Angelo Russell|dlo|d lo
+Kelly Oubre Jr.|kelly oubre|oubre
+Mike Dunleavy Jr.|mike dunleavy|dunleavy
+Andre Iguodala|andre iguadala
+Harrison Barnes|black falcon
+Leandro Barbosa|the brazilian blur
+Festus Ezeli|festus
+Kevon Looney|loon
+Jordan Poole|poole party
+Andrew Wiggins|wiggs|maple jordan
+Jonathan Kuminga|jk
+Chris Paul|point god
+Jimmy Butler|jimmy buckets|jimmy|playoff jimmy
+Buddy Hield|buddy
+David Lee|d lee
+Baron Davis|baron|b diddy|boom dizzle
+Stephen Jackson|captain jack|stack jack
+Jason Richardson|j rich
+Chris Webber|c webb|cwebb
+Latrell Sprewell|latrell
+Chris Mullin|mully
+Manute Bol|manute
+Matt Barnes|matt barns
+Jeremy Lin|lin|linsanity
+Quinten Post|quentin post
+World B. Free|world be free
+Šarūnas Marčiulionis|rooney
+Robert Parish|the chief
+Gary Payton II|payton
+Manute Bol|bol
+David Lee|lee
+Nick Van Exel|van exel
+Stephen Jackson|jackson
+Acie Law|law
+Coby Karl|karl
+Clifford Ray|ray
+Lou Roe|roe
+DeMarcus Nelson|nelson
+Steve Burtt Sr.|burtt
+Derrek Dickey|dickey
+David Vaughn III|vaughn
+Wesley Cox|cox
+Vinny Del Negro
+
+[drop]
+dave cowens
+gerald wallace
+jason terry
+bill sharman
+don nelson
+rick adelman
+bob lanier
+george karl
+mark jackson
+alex hannum
+tyler ulis
+richard hendrix
+brian winters
+david fizdale
+keith smart
+wes unseld jr
+bob myers
+ron adams
+lajae jones

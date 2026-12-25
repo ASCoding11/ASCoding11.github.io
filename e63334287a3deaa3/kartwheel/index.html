@@ -1745,7 +1745,7 @@ const Net={
     catch(e){this.refs=null;mode='attract';console.error('Kartwheel join write rejected',e);throw new Error(e.message===NET_BLOCKED?NET_BLOCKED:'The database rules blocked the game ('+(e.code||e.message||'permission denied')+'). They need to allow rooms/kw-… the same way they allow Rumble Karts rooms.')}
     this.refs.me.onDisconnect().remove();
     const now=this.now(),pub=this.isPublic;
-    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:cur&&cur.tr!=null?cur.tr|0:(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),cc:cur&&cur.cc?cur.cc|0:(pub?100:prefs.cc),laps:LAPS,dl:pub?now+PUBLIC_LOBBY_MS:0});
+    const fresh=cur=>({id:(cur&&+cur.id||0)+1,ends:now,ph:'lobby',tr:cur&&cur.tr!=null?clamp(cur.tr|0,0,TRACKS.length-1):(pub?Math.floor(Math.random()*TRACKS.length):prefs.track),cc:cur&&cur.cc?cur.cc|0:(pub?100:prefs.cc),laps:LAPS,dl:pub?now+PUBLIC_LOBBY_MS:0});
     await this.refs.round.transaction(cur=>{
       if(info.n===0)return fresh(cur);
       if(!cur||typeof cur.id!=='number')return fresh(cur);
@@ -2471,7 +2471,7 @@ function renderLobby(){
   if(state!=='lobby'||mode!=='online')return;
   const r=Net.round;
   const canEdit=!Net.isPublic&&Net.amHost&&r&&r.ph==='lobby';
-  const tr=r?r.tr|0:0,cc=r?r.cc|0||100:100;
+  const tr=r?clamp(r.tr|0,0,TRACKS.length-1):0,cc=r?r.cc|0||100:100;
   segSet($('lbTrack'),tr);segSet($('lbCc'),cc);
   for(const id of ['lbTrack','lbCc']){$(id).classList.toggle('ro',!canEdit);$(id).querySelectorAll('button').forEach(b=>b.disabled=!canEdit)}
   if(attractTrack!==tr)setupAttract(tr);

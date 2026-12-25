@@ -203,3 +203,5 @@ island is worn.
 
 **Touch controls** need `touch-action:none` (`#touch *`): without it the browser takes a moving thumb as a scroll, sends
 `pointercancel`, and the stick lets go after a fifth of a block.
+
+What the host says about a round (teams, bots, scores) is checked first: `onRound` and `cleanScores`.

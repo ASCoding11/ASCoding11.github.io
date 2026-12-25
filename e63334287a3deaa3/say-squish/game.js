@@ -6,7 +6,7 @@
  */
 (function () {
   'use strict';
-  var SQ = window.SQ, Sh = window.SQShow, D = window.SQDraw, W = window.SQWords, Snd = window.SQSound, Al = window.SQAlbum, Net = window.SQNet, C = D.C, $ = function (id) { return document.getElementById(id); }, cv = $('view'), c = cv.getContext('2d'), clamp = SQ.clamp;
+  var SQ = window.SQ, Sh = window.SQShow, D = window.SQDraw, Mv = window.SQMove, W = window.SQWords, Snd = window.SQSound, Al = window.SQAlbum, Net = window.SQNet, C = D.C, $ = function (id) { return document.getElementById(id); }, cv = $('view'), c = cv.getContext('2d'), clamp = SQ.clamp;
   var mode = '', M = null, V = null, me = 0, job = null, tapped = false, asked = false, away = false, view = { x: 0, U: 60, W: 1, H: 1, y: 1, dpr: 1 }, now = 0, last = 0, acc = 0, fx = [], calm = matchMedia('(prefers-reduced-motion: reduce)').matches, shake = 0, page = '', used = {}, over = false;
   var BOTS = ['Mop', 'Fig', 'Gus', 'Dot', 'Tuna', 'Wanda', 'Biscuit', 'Kev', 'Olive', 'Bongo', 'Pudding', 'Nell'], GUEST = window.SQ_GUEST, HASH = location.hash.slice(1);
   var store = { get: function (k) { try { return localStorage.getItem('saysquish:' + k); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem('saysquish:' + k, v); } catch (e) {} } };
@@ -46,9 +46,9 @@
   var PAGES = ['menu', 'lobby', 'solo', 'intro', 'marks', 'end', 'pause', 'bye'];
   function go(p) { if (page !== p) letGo(); page = p; PAGES.forEach(function (q) { $(q).hidden = q !== p; }); if (p) $(p).scrollTop = 0; $('hud').hidden = !(M && M.ph === 'play'); if (p === 'pause') $('hud').hidden = true; $('menuBtn').hidden = !(M && M.ph !== 'end' && p !== 'pause' || p === 'lobby'); size(); }
   function msg(t, bad) { $('msg').textContent = t || ''; $('msg').classList.toggle('err', !!bad); size(); }
-  function crowd(list) { var n = list.length; V = { kind: 'crowd', n: n, half: Math.max(1.7, 0.75 + n * 0.3), looks: list.map(function (q) { return q.look; }), names: list.map(function (q) { return q.name || ''; }), star: null, props: [], hold: -1, tw: '', set: 'class' }; V.ps = list.map(function (q, i) { var x = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * (V.half - 0.65); return { i: i, x: x, y: 0, z: i % 2 ? 1.5 : 0.5, vx: 0, vz: 0, flat: 0, down: 0, side: 1, off: 0, smile: 0.4, held: 0, ouch: 0, air: false, step: 0, jig: 0, vj: 0, vy: 0, want: i % 4 ? 1 : 0, t: 0.6 + i * 0.37 }; }); view.x = 0; fx = []; size(); }
+  function crowd(list) { var n = list.length; V = { kind: 'crowd', n: n, half: Math.max(1.7, 0.75 + n * 0.3), looks: list.map(function (q) { return q.look; }), names: list.map(function (q) { return q.name || ''; }), star: null, props: [], hold: -1, tw: '', set: 'class' }; V.ps = list.map(function (q, i) { var x = n < 2 ? 0 : (i / (n - 1) * 2 - 1) * (V.half - 0.65); return { i: i, x: x, y: 0, z: i % 2 ? 1.5 : 0.5, vx: 0, vz: 0, flat: 0, down: 0, side: 1, off: 0, smile: 0.4, held: 0, ouch: 0, air: false, jig: 0, vj: 0, vy: 0, want: i % 4 ? 1 : 0, t: 0.6 + i * 0.37 }; }); view.x = 0; fx = []; size(); }
   // the people waiting on the menu and in the lobby hop about, smile and now and then get squashed
-  function fidget(dt) { V.ps.forEach(function (p, i) { p.t -= dt; p.flat = Math.max(0, p.flat - dt); if (p.air) { p.vy -= 20 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.air = false; p.vj += 9; } } if (p.t <= 0) { var r = Math.random(); p.t = 0.8 + Math.random() * 2.2; if (r < 0.4) p.want = p.want ? 0 : 1; else if (r < 0.75 && !calm) { p.air = true; p.vy = 5.2; } else if (r < 0.82 && V.n > 2) p.flat = 1; else p.vj += 6; } p.smile += ((p.want ? 1 : 0.05) - p.smile) * Math.min(1, dt * 7); spring(p, dt); }); }
+  function fidget(dt) { V.ps.forEach(function (p, i) { p.t -= dt; p.flat = Math.max(0, p.flat - dt); if (p.air) { p.vy -= 20 * dt; p.y += p.vy * dt; if (p.y <= 0) { p.y = 0; p.air = false; p.vj += 9; } } if (p.t <= 0) { var r = Math.random(); p.t = 0.8 + Math.random() * 2.2; if (r < 0.4) p.want = p.want ? 0 : 1; else if (r < 0.75 && !calm) { p.air = true; p.vy = 5.2; } else if (r < 0.82 && V.n > 2) p.flat = 1; else p.vj += 6; } p.smile += ((p.want ? 1 : 0.05) - p.smile) * Math.min(1, dt * 7); spring(p, dt); }); V.give = 1; Mv.tick(V, dt); }
   function spring(p, dt) { p.vj += (-160 * p.jig - 9 * p.vj) * dt; p.jig = clamp(p.jig + p.vj * dt, -1, 1); }
   function drawFace() { var g = $('face').getContext('2d'); g.clearRect(0, 0, 200, 200); D.portrait(g, look, 100, 196, 124, { smile: 1 }, now); }
   function myName() { return Net.clean($('name').value) === 'Guest' && !$('name').value.trim() ? D.LOOKS[look].n : Net.clean($('name').value); }
@@ -113,10 +113,10 @@
   function ticksList(l, got, had) { return l.map(function (t, i) { var li = el('li', got[i] || had >> i & 1 ? 'on' : ''); li.append(el('i'), el('span', '', t)); return li; }); }
   $('ready').onclick = function () { tapped = true; Snd.play('tap'); if (mode === 'net') { Net.ready = Net.token(M); Net.sendT = 0; $('ready').disabled = true; } };
   $('marks').onclick = function () { if (mode === 'solo') M.t = Math.min(M.t, 0.01); };
-  function swap() { if (V && V.S && M && M.S) { V.ps = M.S.ps; V.S = M.S; V.ps.forEach(function (p) { p.step = p.step || 0; p.jig = p.vj = 0; }); } }
+  function swap() { if (V && V.S && M && M.S) { var old = V.ps; V.ps = M.S.ps; V.S = M.S; V.ps.forEach(function (p, i) { p.jig = p.vj = 0; p.m = old[i] && old[i].m; }); } }
   function seated() { $('me').hidden = $('hop').hidden = me < 0; chips(); }
   function round() {
-    var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: S.tw || S.kind, tw: S.tw, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.step = p.jig = p.vj = 0; });
+    var S = M.S; me = mode === 'solo' ? 0 : M.seats.findIndex(function (s) { return s.uid === Net.uid; }); V = { kind: S.kind, set: S.tw || S.kind, tw: S.tw, n: S.n, ps: S.ps, S: S, half: S.half, looks: M.seats.map(function (s) { return s.look; }), names: M.seats.map(function (s) { return s.name; }), star: null, props: [], hold: -1 }; S.ps.forEach(function (p) { p.jig = p.vj = 0; });
     fx = []; view.x = 0; asked = false; counted = 0; lineAt = -1; acc = 0; chips(); go(''); say('Photographer', me < 0 ? 'You\'re in the next round.' : W.LINES[S.kind][0]); $('me').hidden = $('hop').hidden = me < 0; hint(me >= 0 && !store.get('moved')); Snd.quiet = mode === 'net' && !Net.host; Snd.music(S.tw || S.kind);
   }
   function hint(on) { $('hint').hidden = !on; if (!on) return; var k = !matchMedia('(any-pointer:coarse)').matches; $('hint').classList.toggle('keys', k); $('hintTxt').textContent = k ? 'Arrow keys to move, Space to hop' : 'Drag to move'; moved = 0; }
@@ -164,7 +164,7 @@
   // ------------------------------------------------------------------ every frame
   var counted = 0, liveT = 0, lineAt = -1;
   function tick(dt) {
-    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.hold; V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = S.hold === i; p.step += Math.hypot(p.vx, p.vz) * dt * 5.2; spring(p, dt); }); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1, b.fall + dt * 4.5); });
+    var S = M.S, ps = S.ps; V.star = S.star; V.props = S.props; V.hold = S.hold; V.phone = S.phone; V.order = SQ.told(S) ? S.order : ''; V.photoOn = S.ph === 'show'; ps.forEach(function (p, i) { p.holds = S.hold === i; spring(p, dt); }); V.give = S.ph === 'go' ? clamp(S.t * 5 - 0.6, 0, 1) : S.ph === 'show' ? 0 : 1; Mv.tick(V, dt); S.props.forEach(function (b) { if (b.fall != null) b.fall = Math.min(1.5, b.fall + dt * 3.6); });
     if (S.ph === 'go' || S.ph === 'ready') {
       $('say').hidden = false; var n = S.ph === 'go' ? Math.ceil(S.t) : 9, told = SQ.told(S); if (n <= 3 && n > 0 && n !== counted) { counted = n; put($('count'), String(n)); again($('count'), 'hit'); Snd.play(n === 1 ? 'one' : 'three'); } if (n > 3) { counted = 0; put($('count'), ''); }
       if (told) { if (!asked) { asked = true; Snd.play('order'); Snd.shake(20); } say('Photographer', W.SAY[S.order][0], W.SAY[S.order][1]); } else if (S.t < 1.15 && S.ph === 'go' && S.kind !== 'orders') say('Photographer', 'Say SQUISH!'); else say('Photographer', me < 0 ? 'You\'re in the next round.' : S.shot === S.shots - 1 && S.shot ? 'Last one. Make it count!' : W.LINES[S.kind][S.shot % 5]);

@@ -27,12 +27,19 @@ Mount Washington
 Reagan National Airport
 Lake Washington
 Monroe
-Clinton
 Roosevelt Island
 Fort Jackson
 Mount Jefferson
 Adams County
 Theodore Roosevelt National Park
+Jefferson
+Washington Heights
+--- 30
+Kennedy Center
+Reagan Library
+Roosevelt
+Madison Avenue
+Washington Square Park
 
 [gem]
 Monrovia
@@ -50,7 +57,6 @@ Mount Quincy Adams
 Mount Garfield
 Mount Kennedy
 Mount Grant
-Denali National Park|mount mckinley national park
 McKinley Park
 McKinley Avenue
 McKinley Presidential Library|McKinley National Memorial|william mckinley presidential library
@@ -87,7 +93,7 @@ Roosevelt Arch
 Roosevelt High School
 Roosevelt University
 Lake Lyndon B Johnson|lake lbj
-LBJ Freeway
+LBJ Freeway|lbj
 LBJ Library|lyndon b johnson presidential library
 LBJ School of Public Affairs|lyndon b johnson school of public affairs
 Lyndon B Johnson National Historical Park
@@ -152,7 +158,6 @@ Taft
 William Howard Taft National Historic Site
 Taft Bridge
 Taft Avenue
-Taft Museum
 Taft High School
 Grover Cleveland Birthplace
 Cleveland County
@@ -206,7 +211,7 @@ Lincoln Memorial Reflecting Pool
 Lincoln Cottage|president lincolns cottage
 Fort Lincoln
 lincoln center|Lincoln Center for the Performing Arts
-Buchanan Michigan
+Buchanan Michigan|buchanan
 Buchanan Street
 Buchanan Birthplace State Park
 Pierce Street
@@ -226,11 +231,11 @@ James K Polk Home|polk home
 President James K Polk State Historic Site
 Polk State College
 Polk Street San Francisco
-Tyler Texas
+Tyler Texas|tyler
 Tyler Street
 John Tyler Community College
 Tyler Junior College
-Harrison Ohio
+Harrison Ohio|harrison
 Harrison Street
 Benjamin Harrison Presidential Site
 William Henry Harrison Tomb
@@ -296,7 +301,7 @@ Fort Jefferson
 Thomas Jefferson Building
 Thomas Jefferson University
 Thomas Jefferson National Accelerator Facility|jefferson lab
-Thomas Jefferson High School
+Thomas Jefferson High School|jefferson high school
 Jefferson Market
 Jefferson National Expansion Memorial|gateway arch national park
 Jefferson Barracks
@@ -328,7 +333,7 @@ George Washington Memorial Parkway
 George Washington National Forest
 George Washington Masonic National Memorial
 George Washington Bridge Bus Station
-Washington and Lee University
+Washington and Lee University|washington and lee
 Washington College
 Washington and Jefferson College
 Washington State University
@@ -354,7 +359,6 @@ clinton presidential center|Clinton Presidential Library|william j clinton presi
 Bill Clinton Boulevard|bill clinton boulevard pristina
 President William Jefferson Clinton Birthplace Home
 Clinton School of Public Service
-Obama Presidential Library
 Barack Obama Boulevard
 Barack Obama Academy
 Obama Elementary School
@@ -372,7 +376,7 @@ Richard Nixon Freeway
 Trump Tower
 Trump Heights
 Trump Plaza
-Trump International Hotel
+Trump International Hotel|trump hotel|trump international
 Trump Taj Mahal
 Biden Welcome Center
 Joseph R Biden Jr Railroad Station|wilmington station
@@ -391,9 +395,8 @@ Avenida Presidente Wilson
 Parque Lincoln
 Grant's Farm
 Roosevelt Roads Naval Station
-Roosevelt Raceway
 Lincoln National Forest
-Hayes Center
+Hayes Center|hayes
 Pierce City
 Cleveland Mississippi
 Woodrow Wilson Plaza
@@ -414,3 +417,41 @@ Garfield Birthplace
 Harding Birthplace
 Truman Birthplace
 Coolidge Birthplace
+Trump National Golf Club|trump golf course|trump national
+George Washington High School
+Washington High School
+Reagan High School
+Eisenhower High School
+Madison High School
+Monroe High School
+Jackson High School
+McKinley High School
+Roosevelt Middle School
+Truman Middle School
+Kennedy Middle School
+Mount McKinley|denali
+Grant County|grant
+Harding County|harding
+Reagan National Airport|reagan
+JFK Airport|kennedy
+George Bush Intercontinental Airport|george bush airport
+Clinton Presidential Center|clinton library
+Obama Presidential Center|obama library
+Lincoln Park Zoo|lincoln zoo
+John F. Kennedy Presidential Library|kennedy library|jfk library
+Ford Presidential Museum|ford museum
+Kennedy Center|trump kennedy center
+JFK Airport|kennedy airport|john f kennedy international airport|john f kennedy airport|kennedy international airport|jfk international airport|jfk international
+Obama Presidential Center|obama presidential library
+
+[drop]
+jefferson davis county
+jefferson davis parish
+hartsfield jackson atlanta international airport
+port jackson
+reagan county
+lincoln sea
+roosevelt field
+hoover reservoir
+clinton
+john f kennedy international airport

@@ -24,6 +24,7 @@ Hartlepool United
 Torquay United
 Hereford United
 Sutton United
+Adelaide United
 
 [gem]
 Buriram United
@@ -308,3 +309,60 @@ Gibraltar United
 Nomme United
 Alingsas FC United
 Mandel United
+Manchester United|man utd|manchester|mufc|manchester utd
+Newcastle United|newcastle|newcastle utd|nufc
+West Ham United|west ham|west ham utd
+Leeds United|leeds|leeds utd|lufc
+Sheffield United|sheffield|sheffield utd|sheff utd|sheff united
+D.C. United|dc|dcu
+Atlanta United|atlanta|atl utd
+Minnesota United|minnesota|mnufc
+Dundee United|dundee|dundee utd
+Oxford United|oxford utd|oxford
+Cambridge United|cambridge utd|cambridge
+SuperSport United|supersport
+Peterborough United|peterborough
+Carlisle United|carlisle
+Rotherham United|rotherham
+Scunthorpe United|scunthorpe
+Colchester United|colchester
+Hartlepool United|hartlepool
+Torquay United|torquay
+Hereford United|hereford
+Sutton United|sutton
+Buriram United|buriram
+Bali United|bali
+Ebbsfleet United|ebbsfleet
+Galway United|galway
+Incheon United|incheon
+Jeju United|jeju
+Loudoun United|loudoun
+Boston United|boston
+Maidstone United|maidstone
+Muangthong United|muangthong
+Drogheda United|drogheda
+Adelaide United|adelaide
+Madura United|madura
+New Mexico United|new mexico
+Sekhukhune United|sekhukhune
+Bidco United|bidco
+Biggleswade United|biggleswade
+Hyde United|hyde
+Ballymena United|ballymena
+Glacis United|glacis
+Ballinamallard United|ballinamallard
+Flint Town United|flint town
+Limavady United|limavady
+Hashtag United|hashtag
+Pontypridd United|pontypridd
+Cambrian United|cambrian
+Hastings United|hastings
+East Thurrock United|east thurrock
+Annagh United|annagh
+Chesham United|chesham
+Tooting & Mitcham United|tooting and mitcham
+Airdrie United
+Cork United
+Arizona United
+Leicester United
+Newcastle United Jets|newcastle jets

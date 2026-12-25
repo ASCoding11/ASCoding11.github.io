@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Do the controls of a game work and feel right? What this checks and how to add a game: _docs/site/controls.md
 //   node _tests/controls.mjs                    every game in _tests/controls/
-//   node _tests/controls.mjs shell-crackers     only these        --only=pad|keys|touch    --size=computer|phone|sideways    --prove   break it on purpose
+//   node _tests/controls.mjs shell-crackers     only these        --only=pad|keys|touch|own    --size=computer|phone|sideways    --prove   break it on purpose
 // It uses the same page clock as run.mjs, so "how many frames from the press to the action" is exact, however slow this machine is.
 import fs from 'node:fs'; import path from 'node:path';
 import { TESTS, GAMES, launch, serve } from './lib/site.mjs';
@@ -20,7 +20,8 @@ const BREAKS = [
 const PAD = fs.readFileSync(path.join(TESTS, 'lib', 'pad.js'), 'utf8'), jobs = [];
 for (const g of list) {
   const s = (await import(path.join(DIR, g + '.mjs'))).default;
-  for (const c of CHECKS) if ((!opt.only || opt.only === c.kind) && !(s.skip || {})[c.name]) for (const size of c.sizes) if ((!opt.size || opt.size === size) && (!s.sizes || s.sizes.includes(size)) && (!c.needs || c.needs(s))) {
+  const own = Object.entries(s.also || {}).map(([name, o]) => ({ kind: 'own', name, sizes: o.sizes || ['computer'], run: o.run || o }));   // a fault only this game had
+  for (const c of [...CHECKS, ...own]) if ((!opt.only || opt.only === c.kind) && !(s.skip || {})[c.name]) for (const size of c.sizes) if ((!opt.size || opt.size === size) && (!s.sizes || s.sizes.includes(size)) && (!c.needs || c.needs(s))) {
     if (opt.prove) { for (const b of s.breaks || BREAKS) if (b.test === c.name && (b.size || c.sizes[0]) === size) jobs.push({ g, s, c, size, brk: b }); } else jobs.push({ g, s, c, size });
   }
 }

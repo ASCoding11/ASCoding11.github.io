@@ -47,3 +47,6 @@ the problem text arrives late (`overflow-anchor:none` on `#solo`). The AIME typi
 bubble grid, right above the button, and `aboveKeys()` scrolls Check answer (or Lock in answer in a live game) above
 the number keyboard while someone types. Enter in the box checks the answer in the Daily five and Practice only; in
 a live game the button is still the one way to lock in.
+
+A live game document is written by the host: `cleanState` makes every number in it a number before it is drawn, and an
+answer counts only with a time the server set. A new field that is drawn goes in there too.

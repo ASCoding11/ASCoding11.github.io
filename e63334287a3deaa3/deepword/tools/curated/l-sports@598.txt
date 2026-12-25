@@ -165,7 +165,6 @@ Long Track Speedway
 Land Speed Racing
 Rally Raid
 Baja Racing
-Drift Racing
 Formula Two
 Formula Three
 Formula Ford
@@ -179,7 +178,6 @@ Horse Polo
 Hunter Jumper
 Cross Country Riding
 Point to Point
-Steeplechase Racing
 Flat Racing
 Thoroughbred Racing
 Endurance Horse Racing
@@ -204,7 +202,6 @@ Freestyle Kayaking
 Hydrospeed
 River Boarding
 Packrafting
-Bandy Rink
 Underwater Ice Hockey
 Para Cycling
 Electric Wheelchair Hockey
@@ -228,7 +225,6 @@ F1 powerboat racing
 Jet sprint
 Water ski racing
 Water ski jumping
-Canyoneering
 Blokart sailing
 Sand yachting
 Drag hunting
@@ -256,7 +252,6 @@ Banger racing
 Hot rod racing
 Autograss
 Autotesting
-Hillclimbing
 Figure 8 racing
 Legends car racing
 Modified racing
@@ -342,7 +337,6 @@ Parallel giant slalom
 Snowboard halfpipe
 Snowboard slopestyle
 Snowboard big air
-Boardercross
 Snowboard racing
 Freeride snowboarding
 Freestyle snowboarding
@@ -395,7 +389,6 @@ big air
 slalom
 giant slalom
 banked slalom
-mogul skiing
 ski flying
 para alpine skiing
 motoball
@@ -427,7 +420,6 @@ truck pulling
 time attack
 gymkhana
 personal watercraft racing
-kayak polo
 playboating
 surf kayaking
 jukendo
@@ -438,7 +430,6 @@ womens cricket
 field lacrosse
 snow polo
 camel polo
-cycle polo
 segway polo
 trail riding
 quarter horse racing
@@ -460,16 +451,14 @@ bike packing
 touring cycling
 penny farthing racing
 tandem cycling
-paracycling
 mountain bike marathon
 trials riding
 flatland bmx
 vert bmx
-speedway bikes
+speedway
 cycle speedway
 adventure racing
 sport climbing
-saddle bronc riding
 horse riding
 motorcycle racing
 dirt biking
@@ -586,11 +575,10 @@ cross triathlon
 quadrathlon
 kickboxing
 american kickboxing
-savate boxing
+Savate
 sport fencing
 foil fencing
 sabre fencing
-softball slowpitch
 slowpitch softball
 deaf cricket
 wheelchair cricket
@@ -599,7 +587,7 @@ individual pursuit
 omnium
 park skating
 speed skating mass start
-iceboat racing
+ice yachting
 land windsurfing
 raft racing
 mongolian horse racing
@@ -631,3 +619,12 @@ indy car
 scooter riding
 potholing
 ziplining
+paraglide
+ski jump
+horse jumping
+three day eventing
+street racing
+snowmobile
+longboard
+water rafting
+downhill biking

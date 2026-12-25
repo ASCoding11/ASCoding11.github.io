@@ -42,19 +42,12 @@ benin
 seychelles
 burundi
 
-[lure]
-# None: a closed set (see the note at Liechtenstein).
-
 [gem]
 # Two small countries almost nobody thinks of, and two that only work under the name on their own passports.
 comoros
 lesotho
 Côte d'Ivoire
 Timor-Leste
-
-[deep]
-# The Republic of the Congo (the smaller Congo, weight 1), the Kyrgyz Republic and the Holy See are deep too (90)
-# without a line here. With the four gems that is seven of the 35 in the Abyss.
 
 [add]
 # Countries that have no A under their other standard name. Their everyday names (Ivory Coast, East Timor,
@@ -97,9 +90,8 @@ Lëtzebuerg|letzebuerg
 Kypros
 Kıbrıs|kibris
 Chosŏn|choson
-
-[drop]
-# Nothing came from data: all 31 answers were written by hand, and every one is right.
-
-[show]
-# No changes.
+Niue
+lesotho|losotho|lesotto
+benin|beneen
+comoros|komoros|camoros|comoras
+seychelles|seychels

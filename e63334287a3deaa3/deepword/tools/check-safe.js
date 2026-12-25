@@ -29,7 +29,7 @@ const ALLOW = new Set([
   'negro river', 'rio negro province', 'negros', 'negros island', 'bras d or lake', 'bras d or', 'bras dor lake', 'lake bras d or',
   'lake faguibine', 'faguibine', 'lake fagnano', 'fagnano', 'erta ale', 'penistone',
   // people
-  'dick dastardly', 'dick whittington', 'dick cheney', 'fun with dick and jane', 'dicks sporting goods', 'emily dickinson', 'dickinson', 'angie dickinson', 'bruce dickinson',
+  'dick dastardly', 'dick whittington', 'dick cheney', 'fun with dick and jane', 'fage', 'fage yogurt', 'fage greek yogurt', 'fagner', 'vinny del negro', 'dicks sporting goods', 'emily dickinson', 'dickinson', 'angie dickinson', 'bruce dickinson',
   // everyday words and names
   'hoe', 'hoes', 'tinder', 'weed', 'butt', 'buttocks', 'butt kicks', 'rectum', 'bra', 'joint pain', 'wire stripper', 'trivia crack',
   'crack the whip', 'honky tonk', 'bing bong', 'isis', 'holocaust', 'analgesic', 'analgesics',

@@ -239,14 +239,9 @@ Silbannacus
 Sponsian|sponsianus
 Tetricus II
 Decentius|magnus decentius
-Constantius Gallus|gallus caesar
-Crispus
-Dalmatius
-Hannibalianus
 Licinius II
 Valerian II
 Marcus son of Basiliscus|marcus
-Lucius Aelius Caesar|lucius aelius|aelius caesar
 Macrianus Major
 Balista|ballista
 Mussius Aemilianus
@@ -318,3 +313,21 @@ Seleucus
 Nikolaos Kanabos|Nicholas Canabus
 Septimius the usurper
 Urbanus
+Octavian|octavius|octavian augustus
+Hadrian|adrian
+Leo I|leo|leo the thracian
+Justin|justin i
+Severus Alexander|alexander severus
+Trebonianus Gallus|gallus
+Julius Nepos|nepos
+Nikephoros|nicephorus
+Romanos|romanus
+Basil I|basil
+Nero|neron|neroh
+Augustus|augustes|augutus
+Caligula|caligular|calligula
+Commodus|commodious
+Marcus Aurelius|marcus aralias|marcus orelius
+Diocletian|diaclesian
+Romulus Augustulus|romulus augustalus
+Irene|empress irene|irene of athens

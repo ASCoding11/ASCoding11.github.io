@@ -6,7 +6,7 @@ Controllers, and keys that never stick, for the Back Room games. A game opts in:
 calls `Controls.pad({...})` (the comment at the top of the file lists every option) and `Controls.letGo(fn)`. Keys and mouse buttons the
 player can change stay in [keybinds.js](keybinds.md). Nothing is saved and nothing goes to Firebase.
 
-**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline, Fastbreak, Glidepuck, Rimshot, Sandspike, Putt Putt, Golf Tour, Pitchside, Asteroid Run, Sloped, Rampline, Flip Rider.
+**Games that use it** (one pull request each, since December 2026): Shell Crackers, Blockstorm, Backrooms 1v1, Sky Duel, Bed Battles, Tumble Trials, Updraft, Turbo Trail, Spire, Props vs Hunters, Escapade, Slipstream, Sumo Duel, Tank Duel, Smash Dudes, Lokop, Blitzline, Fastbreak, Glidepuck, Rimshot, Sandspike, Putt Putt, Golf Tour, Pitchside, Asteroid Run, Sloped, Rampline, Flip Rider, Geometry Run, Slither Snake, Halfsky, Dark Splash, Backrooms Escape.
 Games with their own older controller code: Boostball.
 
 **Controllers.** `playing()` decides what the controller does: play the game, or move through the menu.
@@ -16,7 +16,7 @@ Games with their own older controller code: Boostball.
 - `PAD.poll()` belongs at the top of the game's frame, before its step: a press then counts in that very frame. Without it the shared loop reads
   the controller after the game has drawn, one frame late.
 - Menus: every button that can be seen and is on top can be reached with the D-pad or the left stick. A presses it, B goes back to the game from a pause menu, or else sends Esc (or runs `back`),
-  left and right set a slider or a list, the right stick scrolls, and so do up and down in a long text. A menu that draws itself again keeps your place. The first press after picking the controller up only shows where you are.
+  left and right set a slider or a list, the right stick scrolls, and so do up and down in a long text. A menu that draws itself again keeps your place. The first press after picking the controller up only shows where you are. When a window opens on top, the first A only shows where you are in it: a button hidden underneath is never pressed.
   When play ends in a menu, A counts again after a quarter of a second, so mashing it at the end of a run doesn't press a button you never saw.
 - `PAD.on` is true while the controller is what the player is using. A key, a click or a finger ends that. A game that waits for the mouse to be
   caught (pointer lock) has to let `PAD.on` through as it does for touch: a browser never catches the mouse for a controller.
@@ -46,7 +46,7 @@ the other without lifting, and `fn` gets -1, 0 or 1. It returns a function that 
 
 ```
 node _tests/controls.mjs                    every game in _tests/controls/
-node _tests/controls.mjs shell-crackers     only this one     --only=keys|pad|touch   --size=computer|phone|sideways
+node _tests/controls.mjs shell-crackers     only this one     --only=keys|pad|touch|own   --size=computer|phone|sideways
 node _tests/controls.mjs shell-crackers --prove       breaks the controls on purpose: the test has to notice
 ```
 

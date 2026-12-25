@@ -33,9 +33,12 @@
     // ---------------------------------------------------------------- hands on the controls
     function controls() {
       var In = TL.In, c = b.ctl, ok = !H.frozen && !H.dead && !G.cine, mx = ok ? In.move.x : 0, my = ok ? In.move.y : 0, s = Math.sin(Cam.yaw), q = Math.cos(Cam.yaw); if (H.auto) { H.auto(c); return; } c.x = s * my - q * mx; c.z = q * my + s * mx; c.look.copy(Cam.fwd); c.line = ok && In.down('sprint'); c.dive = ok && In.down('crouch') && b.mode !== 'wall'; if (b.mode === 'wall') { if (ok && In.pressed('crouch')) { b.v.set(b.n.x * 3, 0, b.n.z * 3); b.mode = 'air'; b.wait = .25; } }
-      if (ok && In.pressed('jump')) c.jump = true; if (ok && In.pressed('zip')) c.zip = true; if (ok && In.pressed('trick')) H.trickNow(); b.kite = who === 'pip' && ok && In.down('jump') && b.mode === 'air' && b.airT > .22 && (b.kite || b.v.y < 3) && !b.diving && !b.act; if (H.fight && ok) H.fight(In);
+      if (!ok) H.jumpB = 0; else if (In.pressed('jump')) { c.jump = true; H.jumpB = H.strike ? .4 : .2; } if (ok && In.pressed('zip')) c.zip = true; if (ok && In.pressed('trick')) H.trickNow(); b.kite = who === 'pip' && ok && In.down('jump') && b.mode === 'air' && b.airT > .22 && (b.kite || b.v.y < 3) && !b.diving && !b.act; if (H.fight && ok) H.fight(In);
     }
-    H.step = function (dt) { if (H.player) { if (!TL.In) return; controls(); } else if (H.brain) H.brain(dt); lastLand += dt; H.modeT = (H.modeT || 0) + dt; if (H.stepFight) H.stepFight(dt); b.step(dt); if (b.mode !== 'air') b.ctl.jump = false; H.flow = Math.max(0, H.flow - dt * .025); if (H.player) { H.height = b.c.y - (W.hf ? W.terrainH(b.c.x, b.c.z) : 0); if (TL.In.pressed('jump') && b.mode === 'air' && !b.ctl.jump) b.ctl.jump = false; } };
+    H.step = function (dt) { if (H.player) { if (!TL.In) return; controls(); } else if (H.brain) H.brain(dt); lastLand += dt; H.modeT = (H.modeT || 0) + dt; if (H.stepFight) H.stepFight(dt);
+      // a jump pressed a moment too early (still falling, or in the middle of a blow) is kept until there is ground to jump from
+      if (H.jumpB > 0 && b.mode === 'ground' && (!H.strike || H.strike.kind === 'strike' && H.strike.hit)) { if (H.strike) H.stopAct(); b.ctl.jump = true; }
+      var up = b.ctl.jump; b.step(dt); H.jumpB = up && !b.ctl.jump ? 0 : Math.max(0, (H.jumpB || 0) - dt); b.ctl.jump = false; H.flow = Math.max(0, H.flow - dt * .025); if (H.player) { H.height = b.c.y - (W.hf ? W.terrainH(b.c.x, b.c.z) : 0); } };
 
     // ---------------------------------------------------------------- the picture of it
     function layers(want, rate, dt) { var k = 1 - Math.exp(-rate * dt), n, sum = 0; for (n in w) { w[n] += ((want[n] || 0) - w[n]) * k; if (w[n] < .002) w[n] = 0; sum += w[n]; } // layers are laid one over another: turn shares into the weights that come out as those shares
