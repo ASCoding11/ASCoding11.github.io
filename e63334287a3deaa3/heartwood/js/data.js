@@ -188,7 +188,9 @@
   // more when they are all it asks for); chairs: how much of an armful, and the most; max: the most of anything. per: what
   // each present is on every sale. gifts: [id, name, where it stands, how near you make it move (1.7)], one for each shop in
   // turn, three times round; how they look: gifts.js. A present is only ever added at the end.
-  D.BOAT = { drop: [-13, 10.6], at: [-13.2, 14.2], trip: 660, per: 0.01, sec: 80, planks: 4, one: 1.5, chairs: [0.8, 24], max: 240,
+  // When all presents are there it goes on for cash (more): `sec` seconds of income a load, and a shop's flag on the mast at `mast`;
+  // when all eight are up, `per` more on every sale for good, and the next eight begin.
+  D.BOAT = { drop: [-13, 10.6], at: [-13.2, 14.2], trip: 660, per: 0.01, more: { sec: 240, per: 0.02, mast: [-15.9, 12.5], flags: ['#ff5a5f', '#ffd23f', '#3f8cff', '#39c06b', '#ff8fb4', '#ff9f1c', '#9b7bff', '#5fd3e8'] }, sec: 80, planks: 4, one: 1.5, chairs: [0.8, 24], max: 240,
     wish: [['plank', 'furn'], ['wood', 'wood'], ['wood', 'plank'], ['plank'], ['furn', 'wood'], ['plank', 'wood'], ['furn'], ['wood', 'wood']],
     gifts: [['hop', 'Hopscotch', [-3.6, 6.9]], ['oven', 'Bread oven', [-13.9, -2.9]], ['row', 'Rowing boat', [-5.6, 14.3], 3.4], ['hens', 'Three hens', [-15.4, -10]], ['fount', 'Fountain', [-21.2, 5.1]], ['bell', 'Fire bell', [14.4, -7.6]], ['books', 'Book box', [-4.6, -11]], ['drum', 'Big drum', [-16.2, -1.2]],
       ['pole', 'School flag', [-10.8, 0.5]], ['cookies', 'Cookie stall', [18, 0.7]], ['sail', 'Sailing boat', [10.4, 14.6], 3.6], ['sheep', 'Two sheep', [-19.6, -10.6]], ['lights', 'Party lights', [-5.6, 16.6], 5.6], ['sheet', 'Jumping sheet', [-16.2, 4.7]], ['nook', 'Reading corner', [-28, 3.5]], ['chimes', 'Wind chimes', [27, 11.2]],

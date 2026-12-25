@@ -161,7 +161,12 @@ at the top, so you always see your character.
   counts) and comes back with a present and the next wish.
   - **Not a chore, on purpose.** No day limit, no streak, no countdown on the wish, nothing lost by leaving it: it
     waits for days. It has no pop-up, only the second line of the goal box, a sign at the landing and an arrow (⛵,
-    🎁) while the line is about it. After the last present it is done.
+    🎁) while the line is about it.
+  - **After the last present it trades** (`D.BOAT.more`, since December 2026), from the next day on: the same wishes,
+    now for a chest worth four minutes of income (`core.grant`, why `chest`), and the shop's flag goes up the mast at
+    the landing (`M.mast`). All eight flags are +2% on every sale for good and a golden ring on the mast, then the
+    next eight begin; there is no last one. `boat.n` counts on past 24 and `boat.m` is 1 once it trades, so a save
+    with all its presents gets a new wish the next time it loads. Events: `boatMore`, `chest`.
   - A wish is sized to one to three minutes of the player's own axe, stack and boots (`size`), never more logs than
     three fellings of the standing trees of that wood. In a new camp the boat waits until the hills are open again,
     and a wish that is too big by then shrinks together with what is on board, so it is never full by itself.
