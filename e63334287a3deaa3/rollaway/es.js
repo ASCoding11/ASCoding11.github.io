@@ -26,7 +26,7 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Graphics': 'Gráficos', 'Auto': 'Auto', 'Low': 'Bajos', 'Medium': 'Medios', 'High': 'Altos', 'Steering': 'Giro', 'Steering sensitivity': 'Sensibilidad del giro',
   'Touch': 'Táctil', 'Drag': 'Arrastrar', 'Hold sides': 'Mantener lados', 'Tilt to steer': 'Inclinar para girar', 'Mouse steering': 'Girar con el mouse',
   'Reduce effects': 'Menos efectos', 'Sound': 'Sonido', 'Volume': 'Volumen', 'Music': 'Música', 'Music volume': 'Volumen de la música', 'Effects': 'Efectos',
-  'Effects volume': 'Volumen de los efectos', 'Mute (M)': 'Silencio (M)', 'Done': 'Listo',
+  'Effects volume': 'Volumen de los efectos', 'Mute (M)': 'Silencio (M)', 'Mute': 'Silencio', 'Done': 'Listo',
   // pause and game over
   'Paused': 'En pausa', 'Resume': 'Seguir', 'Restart': 'Reiniciar', 'Quit to title': 'Salir al inicio',
   'Run over': 'Fin de la carrera', 'Daily drop over': 'Fin de la caída del día', 'Score': 'Puntaje', 'Best': 'Récord', 'Again': 'Otra vez', 'Title': 'Inicio',
