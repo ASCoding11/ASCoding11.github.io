@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.230.26', title: 'Your Google name stays private', kind: 'fix',
+     tags: ['Privacy'], items: [
+      'The name on your Google account is now locked away with your email the next time you play: other players only get your player name.',
+      'The privacy policy now says exactly what the games save and who can see it.']},
     {date: '2026-12-25', version: '2.230.25', title: 'Football puzzles start again for everyone', kind: 'fix',
      tags: ['Daily football puzzles'], items: [
       'If a daily football puzzle opened to an empty page this morning, open it again: it starts now, with your streak as it was.']},
