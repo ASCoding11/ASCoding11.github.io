@@ -224,3 +224,6 @@ over the network, never words.
 **Phones held sideways (December 2026):** under 520 px tall the start screen is two columns, the title and name
 (`.m-head`, which is `display:contents` everywhere else) on the left and the ways into a match on the right, and the
 result is packed so Rematch and Menu fit. The pause and result screens sit above the gun slots.
+
+**Sideways phones, the top row (December 2026):** up to 900 px wide the health bars are 118 px (they end at 178 px, the score box
+starts at 184) and the slot names have no letter spacing, so SHOTGUN fits its 44 px box. Keep both if the row changes.
