@@ -20,6 +20,7 @@
   const WHO = 'Cpl. Dunning', DRV = 'Lucien';
   const T = { x: 0, z: -11.8 }, RISE = 0.25, TREAD = 4 / 12, BELL = 13, SILL = 13.85, ARCH = 16.6, TOP = 17.6, O = 3.8, I = 3.2;
   const TRUCK = { x: 46, z: -62 }, BAKERY = { x: 22, z: -38.5 }, SUP = { x: 23.4, z: -41.7 },
+    STAIR = { x: -1.8, z: -14.4 },      // where the stairs leave the belfry floor
     BOX = { x: 2.7, z: -9.1 };      // the ammunition box in the belfry's corner, behind where you stand to shoot
   const SH = ['paint_blue', 'paint_red', 'paint_olive', 'paint_grey', 'planks_dark', 'paint_blue'];
   const inRect = (x, z, x0, z0, x1, z1, f) => Math.min(MO.smooth(x0 - f, x0, x), MO.smooth(x1 + f, x1, x), MO.smooth(z0 - f, z0, z), MO.smooth(z1 + f, z1, z));
@@ -423,6 +424,7 @@
     marks: (M) => [
       { x: 0, z: -16.4, y: 2.4, label: MO.T('Tower'), get hide() { return M.state_().phase !== 'in'; } },
       { x: 0, z: -11.8, y: BELL + 1.7, label: MO.T('Belfry'), get hide() { return M.state_().phase !== 'climb'; } },
+      { x: STAIR.x, z: STAIR.z, y: BELL + 1.2, label: MO.T('Stairs'), get hide() { return M.state_().phase !== 'shelled' || MO.player.pos.y < BELL - 0.6; } },      // (under the mortars, with 17 seconds to leave and the square in front of you: the stairs are behind)
       { get x() { return CR.x; }, get z() { return CR.z; }, get y() { return CR.y + 2.3; }, label: MO.T('Marcel'), get hide() { return M.state_().phase !== 'watch' || !CR.live || CR.gone; } },
       { x: BOX.x, z: BOX.z, y: BELL + 1, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'watch' || !M.state_().low; } },
       { x: SUP.x + 0.4, z: SUP.z, y: 1.7, label: MO.T('Ammunition'), opt: true, get hide() { return M.state_().phase !== 'escape'; } }
