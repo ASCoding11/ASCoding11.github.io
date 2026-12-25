@@ -352,7 +352,7 @@
       F.push({ key: key, X: X, L: L, done: done }); if (L.length) done();
     }
     if (on) {
-      if (o.home && o.many) one(o.home, o.home.m.geometry, o.home.all, o.x0, o.x0 + o.many[0], function () { o.home.dirty = true; });
+      var H = o.home; if (H && o.many) one(H, H.m.geometry, H.all, o.x0, o.x0 + o.many[0], function () { H.dirty = true; });   // (H, not o.home: the building's square may be gone, and its home with it, by the time it is folded back)
       if (o.mesh) { var g = o.mesh.geometry; one(o.mesh, g, g.index.array, 0, g.index.count, function () { g.index.needsUpdate = true; }); }
       r.solid = r.solid || []; if (wh) {
         var m = r.at((wh[0] + wh[1]) / 2, 0, (wh[2] + wh[3]) / 2); RP.W.near(m.x, m.z, 3, []).slice(0, RP.W.nearN).forEach(function (b) { var q = r.loc(b.x, b.z); if (!b.room && !b.off && !b.live && b.kind !== 'car' && b.y1 < wh[4] + 0.5 && q.x > wh[0] && q.x < wh[1] && q.z > wh[2] && q.z < wh[3] && !/^(street|yard|car)$/.test(b.kind)) { b.off = true; r.solid.push(b); if (RP.W.nav) RP.W.navStale = true; } });
