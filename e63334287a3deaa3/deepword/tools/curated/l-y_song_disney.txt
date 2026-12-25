@@ -35,6 +35,43 @@ I See the Light
 Colors of the Wind
 Heigh-Ho
 --- 30
+Love Is an Open Door
+Show Yourself
+In Summer
+Lost in the Woods
+Fixer Upper
+Kiss the Girl
+Prince Ali
+Be Prepared
+I've Got a Dream
+Mother Knows Best
+When Will My Life Begin?
+What Else Can I Do?
+Waiting on a Miracle
+The Family Madrigal
+Dos Oruguitas
+Shiny
+Where You Are
+We Know the Way
+Gaston
+Belle
+Zero to Hero
+Go the Distance
+I Won't Say (I'm in Love)
+You'll Be in My Heart
+Try Everything
+Speechless
+Un Poco Loco
+Everybody Wants to Be a Cat
+Winnie the Pooh
+Just Around the Riverbend
+Hawaiian Roller Coaster Ride
+I Wan'na Be Like You (The Monkey Song)
+Friends on the Other Side
+Arabian Nights
+You Can Fly! You Can Fly! You Can Fly!
+This Wish
+Bella Notte
 
 [gem]
 Cruella de Vil
@@ -207,7 +244,7 @@ DuckTales theme|ducktales|woo oo
 Chip 'n Dale Rescue Rangers theme|rescue rangers theme
 TaleSpin theme|talespin
 Darkwing Duck theme
-Mickey Mouse Clubhouse theme
+Mickey Mouse Clubhouse theme|mickey mouse clubhouse|mickey mouse clubhouse song
 Time for Your Checkup
 Yo Ho Let's Go|yo ho lets go
 Mahna Mahna|mah na mah na
@@ -261,3 +298,34 @@ The Monkey's Uncle|the monkeys uncle
 Something That I Want
 Always Know Where You Are
 Goodbye So Soon
+Eye to Eye|eye to eye goofy movie|i2i|eye 2 eye
+Stand Out|stand out goofy movie
+After Today
+Everything Is Not What It Seems|wizards of waverly place|wizards of waverly place theme
+Lava|i lava you|lava song
+Married Life|up theme|married life from up
+Bundle of Joy
+Dig It
+Today Is Gonna Be a Great Day|phineas and ferb theme|phineas and ferb theme song|phineas and ferb
+We Don't Talk About Bruno|bruno|bruno song|dont talk about bruno|we dont talk about bruno no no no
+Do You Want to Build a Snowman?|do you wanna build a snowman|build a snowman|snowman song|do you want to build a snow man
+For the First Time in Forever|first time in forever
+Beauty and the Beast|tale as old as time
+The Mob Song|kill the beast
+Can You Feel the Love Tonight|can you feel the love|feel the love tonight
+Part of Your World|part of that world|part of our world
+Supercalifragilisticexpialidocious|super califragilistic|supercalifragilistic|supercali
+A Whole New World|whole new world
+Under the Sea|under the see
+Circle of Life|circel of life|lion king song
+Hakuna Matata|hakuna mata|hakuna matatta|hakuna mattata|no worries
+Let It Go|let it goo|elsas song
+How Far I'll Go|how far i go|how far will i go
+I'll Make a Man Out of You|make a man out of you|be a man
+You've Got a Friend in Me|friend in me|toy story song
+Yo Ho (A Pirate's Life for Me)|a pirates life for me|pirates life for me
+Hot Dog!|hot dog song|hot dog dance
+It's a Small World|small world
+The Best of Both Worlds|hannah montana|hannah montana theme
+Call Me, Beep Me!|kim possible|kim possible theme|kim possible theme song
+Get'cha Head in the Game|get your head in the game|head in the game
