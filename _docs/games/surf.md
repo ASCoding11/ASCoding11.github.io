@@ -42,6 +42,10 @@ flips. Keys are rebindable (keybinds.js, id `surf`).
   `js/view.js` scene and camera). The style brief is the comment at the top of `index.html`; each place's light is `LIGHT` in
   `look.js`. Low, Medium and High; High adds bloom, blur at speed and water on the lens. Where the falling lip comes between the camera and
   the surfer it is cut away (`uCut`), so it doesn't hide the surfer. The camera never turns faster than 2.6 radians a second.
+- **Hands on the board.** In a grab `fold()` bends the back and drops the hips until the arm really reaches the edge (`rail()` says where that is for
+  each of the six grabs), and `grip()` turns the palm to it, thumb on the deck and fingers under. All six end 0.0 cm from their mark for every surfer;
+  `_tests/games/surf.mjs` fails above 1 cm. An arm that isn't holding anything turns at the elbow and wrist no faster than `TURN`, so hands don't
+  jump when they let go, in the pop-up or in a wipeout.
 - **Goals and unlocks** (`js/goals.js`): 39 goals, three open at a time; every three done unlock a surfer, a suit or a
   board. Add goals only at the end and never change an id. Nothing is sold in it.
 - **Today's swell:** the seed is the date on this computer. The best is kept in this browser only: no online ranking.
