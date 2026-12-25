@@ -90,6 +90,7 @@ fixed the run says so, and the line comes out.
 - `_tests/saved-numbers.test.js`: Putterby, Starhop and the football puzzles show a saved number as a number, or 0 if it isn't one.
 - `_tests/online-list.test.js`: the Online list's check-ins stay seldom, and every page that counts who is online waits longer than one takes.
 - `_tests/private-names.test.js`: a Google player's own name and email are never readable in the leaderboard data (only sealed, for the admin page).
+- `_tests/boards-copy.test.js`: the Leaderboards reuse a download for five minutes on every page, with the player's own scores always fresh.
 - `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
   minutes after, and leaving the page still saves the time up to that moment.
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
