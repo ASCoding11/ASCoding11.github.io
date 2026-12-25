@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.58', title: 'Hotspot: screen readers name the globe in Spanish', kind: 'fix',
+     tags: ['Hotspot'], items: [
+      'With the site in Spanish, a screen reader now calls the globe "Globo terráqueo" instead of "Globe".']},
     {date: '2026-12-25', version: '2.233.57', title: 'Dark Splash: quicker to open.', kind: 'fix',
      tags: ['Dark Splash'], items: [
       'The menu works sooner, and the pool halls are built behind it.',

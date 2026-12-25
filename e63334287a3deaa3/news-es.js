@@ -7,6 +7,8 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Hotspot: screen readers name the globe in Spanish": "Hotspot: los lectores de pantalla nombran el globo en español",
+    "With the site in Spanish, a screen reader now calls the globe \"Globo terráqueo\" instead of \"Globe\".": "Con el sitio en español, un lector de pantalla ahora dice \"Globo terráqueo\" en vez de \"Globe\".",
     "Dark Splash: quicker to open.": "Dark Splash: se abre más rápido.",
     "Dark Splash": "Dark Splash",
     "The menu works sooner, and the pool halls are built behind it.": "El menú responde antes, y las salas de piscinas se construyen detrás.",
