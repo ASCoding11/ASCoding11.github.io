@@ -117,6 +117,36 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.225.1', title: 'Boostball: head-on clashes keep the ball in play', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Meet a bot head on and the ball pops up between you instead of flying to the roof.']},
+    {date: '2026-12-24', version: '2.225', title: 'Stringwatch: play with a controller', kind: 'feature',
+     tags: ['Stringwatch'], items: [
+      'The triggers light the two doorways and the bumpers drop their shutters',
+      'Lights and the crank no longer stay on after a Cmd shortcut on a Mac',
+      'Russian and Greek keyboards work, and so do the camera numbers on a French one',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller']},
+    {date: '2026-12-24', version: '2.224.2', title: 'Boostball: a camera that keeps up, buttons that always answer', kind: 'fix',
+     tags: ['Boostball'], items: [
+      'Your car and the ball both stay on screen under a high ball.',
+      'On phones, Cam and Pause now work while your other thumb drives.',
+      'Slide your thumb from Boost to Jump without lifting it.',
+      'Quick double taps always flip, even on a slow phone.',
+      'The camera stays inside the arena when you\'re demolished.']},
+    {date: '2026-12-24', version: '2.224.1', title: 'See the whole Daedalus controller', kind: 'fix',
+     items: [
+      'The Engineering page now shows the full Daedalus drawing on computers instead of cutting the controller in half.']},
+    {date: '2026-12-24', version: '2.224', title: 'Backrooms Escape: play with a controller', kind: 'feature',
+     tags: ['Backrooms Escape'], items: [
+      'On phones, slide your thumb on Run to look around while you run',
+      'On phones, Crouch lights up while you crouch, and Run stands you up',
+      'Plug in an Xbox, PlayStation or Nintendo controller and play, menus included',
+      'The pause menu lists every button by the name on your own controller',
+      'Keys no longer stick after a Cmd shortcut on a Mac']},
+    {date: '2026-12-24', version: '2.223.2', title: 'Whole pictures on the Games page', kind: 'fix',
+     items: [
+      'Every card on the public Games page shows the whole screenshot instead of a narrow slice, and each game\'s page has a sharp picture on computers.']},
     {date: '2026-12-24', version: '2.223.1', title: 'Stringwatch stays smooth after a break', kind: 'fix',
      tags: ['Stringwatch'], items: [
       'Leaving the game and coming back no longer makes it slower each time. Your phone stays cooler too, as nothing is drawn twice.']},

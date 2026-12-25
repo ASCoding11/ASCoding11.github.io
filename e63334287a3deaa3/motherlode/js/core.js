@@ -150,6 +150,7 @@
       .slice(0, 8).map(function (b) { return { id: b.id.slice(0, 24), m: Math.min(10, pos(b.m)), t: Math.min(7 * 86400, pos(b.t)) }; });
     if (Array.isArray(o.redeemed)) S.redeemed = o.redeemed.filter(function (x) { return typeof x === 'string'; }).slice(-200);
     if (o.set && typeof o.set === 'object') S.set = JSON.parse(JSON.stringify(o.set));
+    ['sfx', 'music'].forEach(function (k) { if (S.set[k] != null) S.set[k] = Math.max(0, Math.min(1, +S.set[k] || 0)); });
     S.jobs = Daily.clean(o.jobs); S.dig = Dig.clean(o.dig);
     var H = D.HELP;
     if (o.fore && typeof o.fore === 'object') { S.fore.L = int(o.fore.L, 0, H.fore.max, 0); S.fore.on = o.fore.on !== false; S.fore.mode = MODES.indexOf(o.fore.mode) >= 0 ? o.fore.mode : 'half'; }

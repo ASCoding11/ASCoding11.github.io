@@ -17,7 +17,7 @@
 //            field()            [left, top, right, bottom] of the playing field on the canvas: nothing may cover it
 //   pad: { first, start, look }                                    first: the button a menu starts on. start: how many times down to it (0)
 //   two: { begin(t), pos(), go: [,], acts: { name: { pad, seen(i) } } }      two players at one screen, each with a controller: pos() is [[x, y], [x, y]]
-//   also: { name: async (t, s) => {} }                         checks for a fault only this game had
+//   also: { name: async (t, s) => {} }                         checks for a fault only this game had; { sizes: ['phone'], run } for one with fingers
 //   pause: { shown() }                                             true while the pause menu is up
 // (functions that take `t` run in the test, the others in the page)
 import { Stop } from './play.mjs';

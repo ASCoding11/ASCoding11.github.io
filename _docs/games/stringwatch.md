@@ -99,3 +99,11 @@ while the Locker is open (`LK.still`).
 
 **Two thumbs:** a phone sends no `click` for a second finger, so the shutters, the vent and the cameras act as the touch lands
 (`tapBtn()`); you can hold Light and slam the shutter. Sideways the Power box sits beside the clock, clear of the camera map.
+
+**Controllers** go through [controls.js](../site/controls.md) (`PAD`): LT and RT hold the left and right light, LB and RB drop the shutters, Y is
+the vent, X the crank, A the cameras, B Lights up on CAM 8 (on any other camera it goes back to the booth). Either stick looks round; at the
+cameras the left stick and the d-pad go to the nearest camera in that direction on the map (`camAt()`). The mouse at the edge of the screen
+doesn't turn your head while a controller is in use.
+
+**Keys** go by the letter printed on them, as the buttons on the screen name it; keyboards with other letters (Russian, Greek) go by the key's
+place, and the numbers always do (`keyOf()`). Lights, crank and arrow keys let go when the page loses the keyboard or after Cmd on a Mac.
