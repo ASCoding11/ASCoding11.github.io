@@ -2938,7 +2938,8 @@
   function artSvg(name) {
     return '<svg class="nws-art" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + (NEWS_ART[name] || NEWS_ART.generic) + '</svg>';
   }
-  window.BackRoomNews.entries.forEach(function (x, i) { x.art = artOf(list[i]); });
+  // (worked out when it's asked for: going through every entry's words took a slow phone a twentieth of a second)
+  window.BackRoomNews.entries.forEach(function (x, i) { Object.defineProperty(x, 'art', { enumerable: true, get: function () { return artOf(list[i]); } }); });
 
   function start() {
     if (document.getElementById('news')) return;
@@ -3216,6 +3217,17 @@
     var I_L = 'M15 5l-7 7 7 7', I_R = 'M9 5l7 7-7 7', I_X = 'M6 6l12 12M18 6L6 18';
 
     // ---- The games on this page ----
+    // Everything on the page that can open a game: links with a name, links in articles, puzzle titles, phone tiles. Kept
+    // while the list is gone through (see `found`), so the page is searched once rather than once for each name.
+    var cardsKept = null;
+    function cardsNow() {
+      if (found && cardsKept) return cardsKept;
+      var all = function (q) { return Array.prototype.slice.call(document.querySelectorAll(q)); };
+      return cardsKept = {
+        named: all('a[aria-label][href^="' + BASE + '"]'), links: all('article a[href^="' + BASE + '"]'), puzzles: all('article.pz h3'),
+        tiles: all('.tile[data-path^="' + BASE + '"]').map(function (b) { return { d: b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, ''), n: tileName(b) }; })
+      };
+    }
     // The folder of a game card on this page that opens the game called nm (its folder can differ from its name), or ''.
     // Its "Open <name>" link, else a link to the folder named like it inside a game's or a daily puzzle's <article>,
     // else the link of a puzzle's cover whose <h3> is the name (Sudoku lives in ninefold/); links outside an article
@@ -3224,8 +3236,10 @@
       nm = String(nm).trim().replace(/["\\]/g, '');
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
       if (!nm) return '';
-      var a = document.querySelector('a[aria-label$=" ' + nm + '"][href^="' + BASE + '"]') || (slug && document.querySelector('article a[href="' + BASE + slug + '/"]'));
-      if (!a) Array.prototype.some.call(document.querySelectorAll('article.pz h3'), function (h) { if (h.textContent.trim() !== nm) return false; a = h.closest('article').querySelector('a[href^="' + BASE + '"]'); return !!a; });
+      var on = cardsNow(), a = null, i;
+      for (i = 0; i < on.named.length && !a; i++) if (on.named[i].getAttribute('aria-label').slice(-nm.length - 1) === ' ' + nm) a = on.named[i];
+      for (i = 0; i < on.links.length && !a && slug; i++) if (on.links[i].getAttribute('href') === BASE + slug + '/') a = on.links[i];
+      if (!a) on.puzzles.some(function (h) { if (h.textContent.trim() !== nm) return false; a = h.closest('article').querySelector('a[href^="' + BASE + '"]'); return !!a; });
       var m = a && a.getAttribute('href').slice(BASE.length).match(/^([a-z0-9-]{1,40})\/$/);
       return m ? m[1] : '';
     }
@@ -3243,10 +3257,7 @@
       nm = String(nm).trim();
       var slug = nm.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''), out = '';
       if (!nm) return '';
-      document.querySelectorAll('.tile[data-path^="' + BASE + '"]').forEach(function (b) {
-        var d = b.getAttribute('data-path').slice(BASE.length).replace(/\/$/, '');
-        if (!out && /^[a-z0-9-]{1,40}$/.test(d) && (d === slug || tileName(b) === nm)) out = d;
-      });
+      cardsNow().tiles.forEach(function (t) { if (!out && /^[a-z0-9-]{1,40}$/.test(t.d) && (t.d === slug || t.n === nm)) out = t.d; });
       return out;
     }
     // While the list is gone through, each name is looked for once: the same few games come up in hundreds of entries,
@@ -3524,7 +3535,7 @@
     rack.appendChild(brief);
     var runEl = el('div', 'nws-run'), runI = el('i'); runEl.setAttribute('aria-hidden', 'true'); runEl.appendChild(runI);
     box.append(np, rack, runEl);
-    found = null;
+    found = cardsKept = null;
     drawDateline(); redraws.push(drawDateline);
 
     // Headlines as big as their cover allows: every word fits the width, and the headline stays under its share of the
@@ -3557,10 +3568,12 @@
         }
         fits.forEach(function (f) { f.hl.style.fontSize = Math.floor(f.best) + 'px'; });
       }
-      // In brief: as many lines as fit whole
-      var lis = brief.querySelectorAll('li'), H = brL.clientHeight;
+      // In brief: as many lines as fit whole. Measured in one go and hidden after; a line left out makes room for a
+      // shorter one after it.
+      var lis = Array.prototype.slice.call(brief.querySelectorAll('li'));
       lis.forEach(function (li) { li.hidden = false; });
-      lis.forEach(function (li) { if (li.offsetTop - brL.offsetTop + li.offsetHeight > H + 1) li.hidden = true; });
+      var H = brL.clientHeight, top0 = brL.offsetTop, at = lis.map(function (li) { return { y: li.offsetTop - top0, h: li.offsetHeight }; }), up = 0;
+      lis.forEach(function (li, i) { if (at[i].y - up + at[i].h > H + 1) { li.hidden = true; up += i + 1 < at.length ? at[i + 1].y - at[i].y : 0; } });
       scrolled();
     }
     // A game's name in the masthead shrinks to fit the top of its cover (beside the issue line on a wide lead cover).

@@ -43,6 +43,11 @@ rest when scrolled to); phones and ordinary screens get the smaller `preview-128
 **In brief**, always the last slide: the newest `BRIEFS` (8) entries that aren't any cover's story, as a newspaper
 column on newsprint, as many lines as fit whole, each opening its own story, and Every update (the full list).
 
+**Finding each entry's game** goes through hundreds of entries, so the page's cards and tiles are listed once
+(`cardsNow()`) and each name is looked up in that list, until the rack is up. `BackRoomNews.entries[i].art` is worked
+out when read. `fit()` measures In brief's lines in one go before hiding any. All three are there to keep the page from
+freezing on phones: don't measure and change the page in turns, or search it once per entry.
+
 **The story:** a cover or a brief opens in a dialog over the page (full screen on a phone, with the picture on top):
 the picture, the same kicker and headline (under a cover line, the entry's plain title as a subhead, Smarter monster
 then It hunts every hall, left out when the two share a word, like Tougher jobs over Tougher jobs, fewer hints;
