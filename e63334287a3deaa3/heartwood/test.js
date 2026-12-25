@@ -730,6 +730,13 @@ test('Tycoon.store: heartwood:v2 with a backup when the main save is broken', ()
 });
 
 // ---------------------------------------------------------------- the shop's hooks and passes
+test('Auto-Collect: a new game gets past "Collect your money" though the counter is emptied before you can', () => {
+  const c = fresh(); c.setPerks({ auto: true }); const seen = [];
+  for (let i = 0; i < 30 * 90; i++) { const s = c.S, g = c.goal(); let mx = 0, mz = 0; if (g && !g.here) { const dx = g.x - s.p.x, dz = g.z - s.p.z, d = Math.hypot(dx, dz), r = g.kind === 'tree' ? g.r + 0.9 : 0.4; if (d > r) { mx = dx / d; mz = dz / d; } }
+    if (c.padAt() && s.cash >= c.padLeft(c.padAt().id)) c.putIn(); c.step(1 / 30, { mx, mz }); c.ev.length = 0; if (!seen.includes(s.tut)) seen.push(s.tut); }
+  assert.strictEqual(c.S.tut, 6, 'steps seen: ' + seen); assert.ok(c.S.stats.pads > 0);
+});
+
 test('passes: 2x Profits, Bigger Yards, Faster Crews, Golden Axe, Auto-Collect', () => {
   const c = fresh(), it = ['plank', 2];
   const v0 = c.saleValue(it), cap0 = c.stackCap(), saw0 = c.stRate('saw'), dmg0 = c.dmg(), hs0 = c.helperSpeed(), hc0 = c.helperCap();
