@@ -117,6 +117,9 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.188.50', title: 'Yardstick: see what to resize on small phones', kind: 'fix',
+     tags: ['Yardstick'], items: [
+      'The yellow card that names the shape stays above the slider with your phone sideways.']},
     {date: '2026-12-24', version: '2.188.49', title: 'Glidepuck: pick Expert with your phone sideways', kind: 'fix',
      tags: ['Glidepuck'], items: [
       'All four bot levels fit on the button row now. Expert used to be cut off.']},

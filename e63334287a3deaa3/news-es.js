@@ -7,6 +7,9 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Yardstick: see what to resize on small phones": "Yardstick: ve qué hay que ajustar en móviles pequeños",
+    "Yardstick": "Yardstick",
+    "The yellow card that names the shape stays above the slider with your phone sideways.": "La tarjeta amarilla con el nombre de la figura queda encima del control con el móvil en horizontal.",
     "Glidepuck: pick Expert with your phone sideways": "Glidepuck: elige Experto con el móvil en horizontal",
     "Glidepuck": "Glidepuck",
     "All four bot levels fit on the button row now. Expert used to be cut off.": "Los cuatro niveles de bot caben en la fila. Antes Experto quedaba cortado.",
