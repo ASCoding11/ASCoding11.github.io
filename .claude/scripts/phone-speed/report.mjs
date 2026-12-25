@@ -26,13 +26,13 @@ const title = n => (/^# (.+)$/m.exec(fs.existsSync(path.join(GAMEDOCS, `${n}.md`
 const s1 = ms => ms === undefined ? '' : (ms / 1000).toFixed(1), v = x => x === undefined || x === null ? '' : String(Math.round(x * 10) / 10);
 const list = Object.keys(data.games).filter(n => data.games[n].before && data.games[n].before.playMs).map(n => ({ n, b: data.games[n].before, a: data.games[n].after, p: score(data.games[n].before) })).sort((x, y) => y.p - x.p);
 // The columns: name, how to write it, where it is in the numbers. A computer's table also has the longest freeze while loading.
-const COLS = [['Playing after (s)', s1, 'playMs'], ...(COMPUTER ? [['Longest freeze while loading (s)', s1, 'loadFreeze']] : []), ['Download (KB)', v, 'kb'], ['Frame, busiest (ms)', v, 'frameMs'], ['Work a frame (ms)', v, 'pageMs'], ['Drawing (ms)', v, 'drawMs'], ['Worst freeze (ms)', v, 'freezeMs']];
+const COLS = [['Playing after (s)', s1, 'playMs'], ...(COMPUTER ? [['Longest freeze while loading (ms)', v, 'loadFreeze']] : []), ['Download (KB)', v, 'kb'], ['Frame, busiest (ms)', v, 'frameMs'], ['Work a frame (ms)', v, 'pageMs'], ['Drawing (ms)', v, 'drawMs'], ['Worst freeze (ms)', v, 'freezeMs']];
 const LOOKS = ['frameMs', 'pageMs', 'freezeMs'], table = (heads, rows) => [heads, heads.map(() => '---'), ...rows].map(r => `|${r[0] === '---' ? r.join('|') : ' ' + r.join(' | ') + ' '}|`).join('\n');
 const row = o => [...COLS.map(([, f, k]) => o.loadOnly && LOOKS.includes(k) ? '' : f(o[k])), o.calls ? `${o.calls} / ${Math.round(o.tris / 1000)}k` : '', v(o.memStart), v(o.mem10), v(o.mem5)];
 const first = table(['#', 'Game', 'Points', ...COLS.map(c => c[0]), 'Draw calls / triangles', 'Memory at start (MB)', 'after 10 min', 'after 5 restarts'], list.map((x, i) => [i + 1, title(x.n), x.p, ...row(x.b)]));
 const done = list.filter(x => x.a && x.a.playMs).map(x => ({ ...x, b: { ...x.b, ...data.games[x.n].was } }));   // timed side by side where it can be: the computer isn't equally fast every hour
 const pair = (b, a, f) => b === undefined && a === undefined ? '' : `${f(b)} → ${f(a)}`;
-const FIXED = [['Menu after (s)', s1, 'menuMs'], ...COLS, ['Memory after 10 min (MB)', v, 'mem10'], ['after 5 restarts', v, 'mem5']];
+const FIXED = [['Menu after (s)', s1, 'menuMs'], ...COLS, ['Memory after ' + (COMPUTER ? '1' : '10') + ' min (MB)', v, 'mem10'], ['after 5 restarts', v, 'mem5']];
 const fixed = done.length ? table(['Game', ...FIXED.map(c => c[0])], done.map(x => [title(x.n), ...FIXED.map(([, f, k]) => pair(x.b[k], x.a[k], f))])) : 'None yet.';
 if (fs.existsSync(DOC)) { let t = fs.readFileSync(DOC, 'utf8'); for (const [k, x] of [['first', first], ['fixed', fixed]]) t = t.replace(new RegExp(`(<!-- ${k} -->\\n)[\\s\\S]*?(\\n<!-- /${k} -->)`), (_, a, b) => a + x + b); fs.writeFileSync(DOC, t); }
 fs.writeFileSync(DATA, JSON.stringify(data, null, 1).replace(/\n {3,}/g, ' ').replace(/\n  \}/g, ' }') + '\n');
