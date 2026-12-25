@@ -117,6 +117,31 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.67', title: 'Dark Splash speaks Spanish', kind: 'fix',
+     tags: ['Dark Splash'], items: [
+      'Set the site to Spanish and Dark Splash follows: menus, stalls, hints, room names and the painted signs in the pools.']},
+    {date: '2026-12-25', version: '2.233.66', title: 'Bed Battles: no more frozen match after a pause', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Pressing the stall key on the pause screen used to freeze your match for good. Now it waits until you\'re back in the game.']},
+    {date: '2026-12-25', version: '2.233.65', title: 'Bed Battles now speaks Spanish', kind: 'fix',
+     tags: ['Bed Battles'], items: [
+      'Pick Español and the whole game follows: menu, how to play, the stall, hints, knockout messages and results.',
+      'Switch language in the middle of a match and nothing is lost.']},
+    {date: '2026-12-25', version: '2.233.64', title: 'Scribble Live now speaks Spanish', kind: 'fix',
+     tags: ['Scribble Live'], items: [
+      'Menus, the lobby, topics, hints and results are all in Spanish when you pick Español. The words you draw and guess stay in English, so friends in both languages can share a room.']},
+    {date: '2026-12-25', version: '2.233.63', title: 'Putt Putt in Spanish', kind: 'fix',
+     tags: ['Putt Putt'], items: [
+      'The whole game reads in Spanish now: menus, how to play, tips, shot power, scorecards, the daily hole and online rooms.']},
+    {date: '2026-12-25', version: '2.233.62', title: 'Battle Royale: practice bots find the stairs', kind: 'fix',
+     tags: ['Battle Royale'], items: [
+      'Practice bots now use stairs, doors and balconies to reach loot and get out, instead of getting stuck against a wall.',
+      'They pick up more guns that way, so practice matches put up a better fight.']},
+    {date: '2026-12-25', version: '2.233.61', title: 'Deepword: 690 more everyday answers count', kind: 'fix',
+     tags: ['Deepword'], items: [
+      'Another 340 of the biggest questions got the same check: we typed 20,000 normal guesses, then added the fair ones they refused.',
+      'New ones include The Greatest Showman for a family movie, Luke Littler for a young star and Sausage and mash for a school lunch.',
+      'More British words count too, like a car\'s bonnet, a glove box, suncream and a programme at a game.']},
     {date: '2026-12-25', version: '2.233.60', title: 'Map rotation in Spanish', kind: 'fix',
      tags: ['Props vs Hunters'], items: [
       'In Spanish, the "Rotate" map choice in Props vs Hunters\' match settings now says "Rotar", like the maps next to it.']},

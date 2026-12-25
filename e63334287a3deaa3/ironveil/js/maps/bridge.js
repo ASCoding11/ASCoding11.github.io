@@ -167,7 +167,9 @@
         if (st.supT <= 0 && P.alive && Math.hypot(P.pos.x - SUP.x - 0.4, P.pos.z - SUP.z) < 2.3 && W.restock()) {
           st.supT = 20; MO.hud.msg(MO.T('Ammunition restocked')); A.play('mag_in', { vol: 0.7, pitch: 0.85 }); }
         // --- the counter-attacks
-        if (!st.waveOn) { st.lull -= dt; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
+        // (the pause is for getting set: loaded, restocked, healed and back at the sandbags, you wait no longer. Until 25 December 2026 it was 17 s whatever you did, and they
+        //  are another 8 s on their way: 25 s of standing there, twice)
+        if (!st.waveOn) { st.lull -= dt; if (st.lull > 1.5 && st.lull < 9 && P.hp >= P.cap - 1 && W.ready() && Math.hypot(P.pos.x - SUP.x, P.pos.z - SUP.z) < 14) st.lull = 1.5; if (st.lull <= 0) wave(M, st, (st.beaten || 0) + 1); }
         else {
           st.waveT += dt; st.tellT = (st.tellT || 0) - dt;
           if (st.tellT <= 0) { st.tellT = 7; EN.shout(P.pos.x, P.pos.z, 300, P.pos.x, P.pos.z); }      // an assault keeps coming: they don't lose track of you

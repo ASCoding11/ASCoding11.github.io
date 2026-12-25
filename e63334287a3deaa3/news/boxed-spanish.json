@@ -1,0 +1,12 @@
+{
+  "kind": "fix",
+  "title": "Boxed speaks Spanish",
+  "tags": ["Boxed"],
+  "items": [
+    "Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English."
+  ],
+  "es": {
+    "Boxed speaks Spanish": "Boxed ya habla español",
+    "Set the site to Spanish and Boxed follows: menus, live games and share cards. The math problems stay in English.": "Pon el sitio en español y Boxed también cambia: menús, partidas en vivo y tarjetas para compartir. Los problemas de matemática siguen en inglés."
+  }
+}

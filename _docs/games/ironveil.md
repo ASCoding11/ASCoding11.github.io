@@ -96,7 +96,8 @@ men are about: hanging back let it drive off, so a straight sprint to it on Regu
 of yours, and stayed for as long as he saw him. Where your squad hits a quarter as often on purpose (`lean`), two of them could shoot at each other
 for a minute and a half, and an officer behind them waited for that man to go in first. On The Crossroads the first attack so took 99 to 121 s, with
 nobody in sight for up to 84 s of it, and The Bridge's hold had gaps of up to 110 s. Now he stops for 4 to 7 s (`mate.stop`) and goes on for 5 to 8
-(`mate.go`) before he stops for another, and an officer does not wait for somebody who went in more than 20 s ago (`over`, `flank.js`). The first
+(`mate.go`) before he stops for another; the man whose turn it is to come in for you, or to go round, for 2 s at most
+(`mate.sent`; nobody else is sent while he stands there); and an officer does not wait for somebody who went in more than 20 s ago (`over`, `flank.js`). The first
 attack takes 34 to 49 s. A slow test player finished The Crossroads in 319 to 325 s (307 to 401) and The Bridge in 226 to 239 s (277 to 407), hurt no more than before.
 
 **When they have lost you (25 December 2026; test: `tests/search.js`).** Campaign only (`FL.lost` and `FL.look` in `js/flank.js`, numbers in
@@ -340,7 +341,9 @@ a head-high trench runs from behind the huts to the bunker's door, out of that g
 The bunker's doorway is 2 m wide so the path grid has a free cell in it: soldiers and the squad go in and out. The
 mission names its three ways through the fence in `via`, so a long path that fails is tried again through the
 nearest of them. Once the alarm is raised Hale and Marsh run in from the road to join you; with both targets down
-the enemy shells his own compound, so the run to the treeline is under fire. The generator is optional: blowing it
+the enemy shells his own compound: the shells fall round you until you are through the fence, then behind you, and a
+patrol of four (`WOODS`) comes in from the trees to cut you off, once (`st.cut`; 25 December 2026, test:
+`tests/woods.js`; until then the last 150 m were 41 s of running with nobody in sight). The generator is optional: blowing it
 kills the floodlights and the sweeping searchlight. The searchlight spots you if you stand in its beam for about
 half a second. Once the compound is alerted the radio calls the artillery: a 2:30 clock under the objective; if it
 runs out, a barrage lands on you and the mission fails. The clock stands still while a charge burns on the
@@ -359,7 +362,8 @@ demolition charges on the parapets (hold E; these targets are `instant`: no fuse
 the east end is clear there is a checkpoint behind its sentry box, out of sight of the gun across the river; a
 machine gun in the north-west nest covers the length of the bridge and can't be flanked, so it is a job for the
 rifle or a grenade. Part two: hold the bridge through three counter-attacks from the west bank (each start is a
-checkpoint; soldiers can only cross by the bridge); ammunition is stacked at the east sandbags (walk up to it, every
+checkpoint; soldiers can only cross by the bridge); the pause between them is 17 s, or ends some 9 s in once you are set: loaded, restocked, healed and at the sandbags (`W.ready`, 25 December 2026,
+test: `tests/pauses.js`); ammunition is stacked at the east sandbags (walk up to it, every
 20 s); the last attack brings mortars (a thump, then a bomb where you stood 2.6 s before; see "Mortar bombs" below).
 When the third attack is
 beaten a tank of ours (plain olive, no markings) comes up the east road and the mission ends where you stand.
@@ -471,7 +475,9 @@ smoke drifting out to sea, the barrel running back and forward, and, if you are 
 going out (`gal` on their lights) and dust coming down from the ceiling. After the alarm a gun fires only while a
 man is still in its casemate. If they see you before the guns go, the alarm sounds and help comes up the road, round
 the west end of the bank or in at the gallery's doors; the first gun to go wakes the whole battery anyway
-(`M.alarm`), and after each gun more men come down the gallery from both doors. With the fourth, men come up the
+(`M.alarm`), and after each gun more men come down the gallery from both doors. The last gun, whichever you
+left for last, is guarded: three men come in at its end of the gallery when you are within 24 m of it (`st.guard`, 25 December 2026;
+test: `tests/pauses.js`), where there used to be nobody at all. With the fourth, men come up the
 road and out of the trench line's east end, and there is a man on the post's roof (`perch`). Up the stair, and fire
 the red flare from its box on the roof (`flareBox`: an `instant` target 4.5 m up, `y0`, whose `foot` is the walkable
 spot at the foot of the stair, which `__mo.reach()` checks instead of a spot round the target). The flare climbs
@@ -535,7 +541,8 @@ down to the barricade with Abbott and Reyes (the first attack starts when you ge
 during it, when you have not fired or thrown anything for 15 s, your own men hit a quarter as often, because they
 used to beat that attack without you), and the
 attack comes up the street and through the gardens and the orchard either side. When it is beaten (a checkpoint)
-there is a breath, with ammunition behind the barricade, then a second attack by the east road under mortar fire
+there is a breath, with ammunition behind the barricade (they set off after 8 s, or as soon as you are loaded, restocked and healed,
+`st.off`; `st.sent` is when it is announced, 25 December 2026), then a second attack by the east road under mortar fire
 (`mortar()`: a whistle, then a burst 1.15 s later on open ground 8 to 22 m from you, every 2.6 to 5.4 s). When that
 is beaten (a checkpoint), the first tank comes up the south road, stops at the hedgehogs and shells the barricade,
 with three men posted round it and a few more coming up behind: you go round through the gardens to the west and set
@@ -543,7 +550,7 @@ a charge on its engine deck from behind. That starts the fall-back: more armour 
 through the square to the farm, under mortar fire and with an attack following (Abbott's and Reyes's posts move to
 the farm's west and east gates). Once you are in the yard (a checkpoint) the farm's west side is attacked, and when
 that is beaten, or after 80 s, the second tank comes in by the east road, turns up the north road and stops in the
-lane mouth (a checkpoint), firing down the lane into the yard. It is forty seconds on the road, so two riflemen come ahead
+lane mouth (a checkpoint), firing down the lane into the yard. It is 35 s on the road (43 before `road: 5.4` on its target, the speed of its first stretch, 25 December 2026), so two riflemen come ahead
 of it over the fields to the west (`st.scouts`; not when you come back in at that checkpoint, where the tank has already
 stopped); until 25 December 2026 there was nothing to do but wait. You go out through the farmhouse's back door and
 round by the fields to the north road, and set a charge on that one too; then the relief column's two lorries are on
