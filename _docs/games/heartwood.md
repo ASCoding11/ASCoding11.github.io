@@ -62,7 +62,8 @@ at the top, so you always see your character.
   for one this frame, and `drawItems` draws all of a kind and wood together), customers, the chop and fall
   animation, particles, rings and the three sizes of celebration (`W.celebrate(tier, x, z)`), the camera with its
   shake (`W.shake`), `W.setZoom(k)`, quality levels, and `tall(g)` / `ghost(p)`: wrap every new building or tree in
-  `tall`, so you show as a blue outline while you are behind it), `audio.js` (sounds and music made in code) and
+  `tall`, so you show as a blue outline while you are behind it), `audio.js` (sounds and music made in code,
+  played through the shared mixer, `T.mix` in `_docs/site/tycoon.md`: the crew's chops are quieter the faster they come) and
   `game.js` (input, HUD, labels, bubbles, toasts, cards, saving, shop and ad buttons) and `looks.js` (the 14 looks,
   all in the drops once they are on sale; fetched only for a player who may see them, see Looks under Tycoon perks).
   `es.js` is the Spanish. Nothing is downloaded.

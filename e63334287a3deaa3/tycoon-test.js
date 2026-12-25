@@ -371,6 +371,18 @@ async function shopTests() {
   b.visible = true; s.updateMatrixWorld(); ok(c.matrixWorld.v === 53 && still.matrixWorld.v === 56, 'hidden: and it is in its new place in the frame it comes back');
   for (const f of ['heartwood/js/world.js', 'gearhead/js/game.js']) ok(/skipHidden\(scene\)/.test(require('fs').readFileSync(__dirname + '/' + f, 'utf8')), 'hidden: ' + f); }
 
+// the mixer: often-played sounds get quieter and never stack, the music dips and comes back, the sliders are squared
+{
+  const P = () => ({ value: 1, log: [], setTargetAtTime(v, t) { this.log.push([v, t]); }, cancelScheduledValues() {} }), N = () => ({ gain: P(), connect() {} });
+  const c = { currentTime: 10, destination: {}, createGain: N, createDynamicsCompressor: () => Object.assign(N(), { threshold: P(), knee: P(), ratio: P(), attack: P(), release: P() }) }, m = T.mix(c, { sfx: 2, music: 3, amb: 0.5 });
+  m.set(0.5, 0.2); ok(Math.abs(m.sfx.gain.log[0][0] - 0.5) < 1e-9 && Math.abs(m.music.gain.log[0][0] - 0.12) < 1e-9 && Math.abs(m.amb.gain.log[0][0] - 0.125) < 1e-9, 'sliders squared, times the game\'s own level');
+  const first = m.again('chop', 0.05, 0.3); ok(first >= 0.85 && first <= 1.15, 'the first at full volume'); c.currentTime += 0.02; ok(m.again('chop', 0.05, 0.3) === 0, 'one right on top of it is left out');
+  let last; for (let i = 0; i < 30; i++) { c.currentTime += 0.1; last = m.again('chop', 0.05, 0.3); } ok(last >= 0.25 && last <= 0.35, 'ten a second: a murmur'); ok(m.again('till', 0.05, 0.3) >= 0.85, 'another sound is not held back by it');
+  ok(Math.abs(Math.log2(m.bend)) <= 1 / 36 + 1e-9, 'the pitch moves by a third of a semitone at most'); c.currentTime += 8; ok(m.again('chop', 0.05, 0.3) >= 0.84, 'after a pause full again');
+}
+
+['motherlode', 'heartwood', 'gearhead'].forEach(g => { const s = require('fs').readFileSync(__dirname + '/' + g + '/js/audio.js', 'utf8'); ok(/window\.Tycoon\.mix\(ctx, \{ sfx/.test(s) && !/createDynamicsCompressor|connect\(ctx\.destination/.test(s), g + ' plays through the shared mixer only'); });
+
 shopTests().catch(e => { fails++; n++; console.log('FAIL shop tests threw', e); }).then(() => {
 console.log(fails ? fails + ' of ' + n + ' tycoon tests failed' : 'all ' + n + ' tycoon tests passed');
 process.exit(fails ? 1 : 0);
