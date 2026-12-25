@@ -24,7 +24,10 @@ const MAY = { 'inside a wall': 5, 'looks into a wall': 25, 'a wall between': 60,
         const b = B[Math.floor(k * B.length / 24)], side = k % 4, up = k % 3, off = .5, x = side === 0 ? b.x - b.hx - off : side === 1 ? b.x + b.hx + off : b.x, z = side === 2 ? b.z - b.hz - off : side === 3 ? b.z + b.hz + off : b.z, y = up === 0 ? W.floor(x, 3, z).y + .95 : up === 1 ? b.y1 * .6 : b.y1 + .95, hold = new V(up === 2 ? b.x : x, y, up === 2 ? b.z : z);
         if (W.touch(d.copy(hold), .3, t).n) continue; spots++; C.mode = ['ground', k % 2 ? 'wall' : 'air', 'fight'][up]; C.snap(0, 0);
         for (let i = 0; i < 540; i++) { P.cpos.copy(hold); P.v.set(0, 0, 0); C.idle = 0; C.yaw = i / 540 * Math.PI * 4; C.pitch = Math.sin(i / 540 * Math.PI * 6) * 1.0; C.dirs(); C.frame(1 / 60, P); if (i > 5) look('spot ' + k); }
-      } return { n, T, first, spots, end: true };
+      }
+      // while it glides from one hero to the next, the hero is moved far off (chapter 4's three pins): it cuts there, and does not fly through the houses
+      const street = (b, o) => new V(b.x, 1, b.z - b.hz - 3 - (o || 0)); C.mode = 'air'; for (let k = 0; k < 16 && B.length; k++) { const p0 = street(B[Math.floor(k * B.length / 16)]), p1 = street(B[Math.floor(((k * 7 + 5) % 16) * B.length / 16)]); p0.y = p1.y = 14; if (W.touch(d.copy(p0), .5, t).n || W.touch(d.copy(p1), .5, t).n) continue; P.v.set(0, 0, 0); P.cpos.copy(p0); C.snap(0, 0); for (let i = 0; i < 8; i++) C.frame(1 / 60, P); C.glide(); P.cpos.x += 1.5; C.frame(1 / 60, P); P.cpos.copy(p1); for (let i = 0; i < 40; i++) { C.frame(1 / 60, P); look('glide ' + k); } }
+      return { n, T, first, spots, end: true };
     }, { NS, kind }); await ctx.close();
     const lim = kind === 'bot' ? MAY : SWING, out = [`chapter ${ch}, ${kind === 'bot' ? 'played' : r.spots + ' spots by walls'}: ${r.n} frames`]; if (!r.end || !r.n) { bad++; out.push('  BAD  did not get to the end'); } for (const k in lim) { const v = (r.T[k] || 0) / Math.max(1, r.n) * 1e4, ok = v <= lim[k]; if (!ok) bad++; out.push(`  ${ok ? 'ok  ' : 'BAD '} ${k}: ${r.T[k] || 0} (${v.toFixed(0)} in 10,000, may be ${lim[k]})${r.T[k] ? '  first ' + r.first[k] : ''}`); } console.log(out.join('\n'));
   };

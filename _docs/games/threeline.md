@@ -50,12 +50,15 @@ scenes, lines, faces or voices. No gore, swearing or sexual content. Read its `D
 - **Presses are kept:** Jump, Dodge and Pull pressed a moment too early (still falling, in the middle of a blow, straight after the last dodge)
   happen as soon as they can (`H.jumpB`, `dgB`, `pullB`). Whoever is out of the picture in a fight has an arrow at its edge, and with nobody
   in sight the nearest is marked with how far off they are (`foes` in `js/hud.js`).
+- **Enemies find the way round** a building between them and the hero by its corners (`wayRound` in `js/foes.js`; `tests/stuck.js`), and
+  a place the story sends you to is never inside one: on a roof with another storey on it use `K.onRoof` (`tests/goals.js`). Both could
+  leave chapters 4 and 5 without an end.
 - **Words and buttons** (December 2026; `tests/words.js`): on a phone the tip stands under the spoken words, however many lines
   they take (`--sh`, set in `H.sub`), and in a scene Next sits in the corner where Line is, clear of them.
 - **Camera** (December 2026; `tests/camera.js`): the last thing `C.frame` in `js/cam.js` does is stand off walls, pull in
   when something stays between it and the hero, and leave whatever it is still inside. With a wall at the hero's back they
   are not drawn, and you look out past them. After a scene, or from one hero to another, it glides only if the way is
-  short and clear; otherwise it cuts, where it used to fly through the houses.
+  short and clear, and stays so while it glides; otherwise it cuts, where it used to fly through the houses.
 - **Speed and memory** (December 2026; `tests/speed.js`): nearly all of the cost is the one material on the buildings
   (`js/geo.js`). A face works out only its own kind, and of a wall only the window or only the wall. On Low its light is
   worked out by `LOW` there instead of by three.js (the sky's light a corner at a time; mirroring only on glass, metal
