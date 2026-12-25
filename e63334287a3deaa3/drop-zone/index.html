@@ -6142,7 +6142,7 @@ function botShoot(b,w,s){
   const camF=fwdOf(b.yaw,b.pitch),cp=b.pos.clone().add(new V3(0,EYE,0));
   const saved=camDist;camDist=0;shootFrom(b,w||CROW,s?s.r:0,camF,cp,false,0xffb08a);camDist=saved;
 }
-function updateBots(dt){if(!inPlay()||!amHost())return;const t=matchT();if(inOn()&&(!inQ||inQ.length))inWarm();for(const b of bots.values())if(b.local){if(MS.ph==='end'&&b.onGround&&b.st==='ground'&&cheerOn()&&won(b)){b.vel.set(0,0,0);continue}updateBot(b,dt,t)}}   // (a bot that has won stands where it is and celebrates)
+function updateBots(dt){if(!inPlay()||!amHost())return;const t=matchT();if(bots.size&&inOn()&&(!inQ||inQ.length))inWarm();for(const b of bots.values())if(b.local){if(MS.ph==='end'&&b.onGround&&b.st==='ground'&&cheerOn()&&won(b)){b.vel.set(0,0,0);continue}updateBot(b,dt,t)}}   // (a bot that has won stands where it is and celebrates)
 
 /* ---------- match setup ---------- */
 function resetEnt(e){
