@@ -1,5 +1,6 @@
 // The shared fixes: netrelay.js (games on the game relay) and netkeep.js (games straight on Firebase, and the notice).
 import { test, sleep, until, view, says, newPlayer, openGame, join } from '../test.mjs';
+import { BR } from '../lab.mjs';
 
 // Spire sends only what changes, so a player whose entry was removed used to come back without a name.
 for (const [game, on] of [['spire', 'relay'], ['puffer-party', 'Firebase']]) {
@@ -71,3 +72,21 @@ for (const [game, first, next] of [['blockstorm', ['btnCreate'], ['']], ['backro
     };
     await go('first visit', first); await p.reload(); await go('next visit', next);
   });
+// Firebase allows a limited number of connections at once for the whole site, so a page keeps one only while it is using it:
+// saving play time (stats.js) must not leave one open, and the next save and the leaderboards must still get through.
+const fbLines = p => { const open = new Set(); p.ctx.on('page', g => g.on('websocket', w => { if (/\.ws\?/.test(w.url())) { open.add(w); w.on('close', () => open.delete(w)); } })); return open; };
+const saveTime = (p, game, sec) => p.eval(([g, s]) => { const o = __lbs.load(); o.un[g] = (o.un[g] || 0) + s; localStorage.setItem('lbs:v2', JSON.stringify(o)); return __lbs.publish(); }, [game, sec]);
+const saved = async (lab, game) => Object.values(await lab.db('GET', 'rooms/lb-all/players') || {}).some(v => JSON.stringify(v).includes(`"${game}"`)) && JSON.stringify(await lab.db('GET', 'rooms/lb-all/players'));
+test('2048: saving play time does not leave a database connection open', { players: 0 }, async ({ lab, ok }) => {
+  const p = await lab.player({ name: 'Ann' }), open = fbLines(p); await p.open(`/${BR}/2048/`); await until(() => p.eval(() => !!window.__lbs), 20000);
+  ok(await saveTime(p, '2048', 65), 'the time was not saved'); const one = await saved(lab, '2048'); ok(one, 'the time is not in the database'); ok(await until(() => !open.size, 12000), 'the connection is still open 12 seconds after the save');
+  ok(await saveTime(p, '2048', 70), 'the second save did not go through'); ok(await saved(lab, '2048') !== one, 'the second save is not in the database'); ok(await until(() => !open.size, 12000), 'still open after the second save');
+  await p.eval(() => __lbs.setLend(8000)); const read = () => p.eval(async () => { const c = await BackRoomStats.conn(); return !!(await c.db.ref('rooms/lb-all/players').once('value')).val(); });
+  ok(await read(), 'the leaderboards could not be read'); await sleep(6000); ok(open.size === 1, 'closed while it was lent out'); ok(await until(() => !open.size, 12000), 'still open after the leaderboards were read'); ok(await read(), 'the leaderboards could not be read again');
+});
+test('spire: saving play time during a match does not leave a database connection open, and the match goes on', { game: 'spire', players: 0 }, async ({ lab, code, ok }) => {
+  const p = await newPlayer(lab, 'spire', { name: 'Ann' }), open = fbLines(p), b = await newPlayer(lab, 'spire', { name: 'Ben' }); for (const q of [p, b]) { await openGame(q, 'spire'); ok(await join(q, code), 'could not join'); } p.uid = await p.eval(() => __tw.Net.uid); b.uid = await b.eval(() => __tw.Net.uid);
+  ok(await saveTime(p, 'spire', 65), 'the time was not saved'); const one = await saved(lab, 'spire'); ok(one, 'the time is not in the database'); ok(await until(() => !open.size, 35000), 'the connection is still open 35 seconds after the save');
+  ok(await saveTime(p, 'spire', 70), 'the second save did not go through'); ok(await saved(lab, 'spire') !== one, 'the second save is not in the database'); ok((await view(p)).who[b.uid] === 'Ben' && (await view(b)).who[p.uid] === 'Ann', 'they no longer see each other');
+  p.line.stall(); const late = saveTime(p, 'spire', 80); await sleep(24000); p.line.restore(); ok(await late, 'a save made in a dead spot never went through'); ok(await until(() => !open.size, 60000), 'the connection stayed open after the dead spot');
+});

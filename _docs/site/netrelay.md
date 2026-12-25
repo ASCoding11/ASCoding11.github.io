@@ -65,6 +65,13 @@ pick a host in the browser call `NetRelay.keepUp(Net)` on every join and judge t
 comment above `keepUp` says how). Spire, Turbo Trail, Tumble Trials, Tower Defense, Escapade, Slipstream and Slither Snake use it. They also work
 without it, with an older copy of `netrelay.js`.
 
+**The spare Firebase connection (December 2026).** A game on the relay still has Firebase's own database object, and `stats.js` and
+`elo.js` save and read through it. Firebase allows a limited number of connections at once for the whole site, so `restful()` closes
+that one when nobody has called `ref()` on it for 20 seconds, after a last question to the server that shows every earlier save has
+been answered, and opens it again on the next `ref()`. So get a new `ref()` for each use, and never leave an `on()` listener on
+`firebase.database()` in a relay game: use the object `NetRelay.database()` returned. Once a game asks that object for a path that
+isn't a relay room (a queue, ratings), the connection stays open for as long as the page does.
+
 **4 KB.** The relay closes the connection on a message of more than 4096 bytes. `netrelay.js` cuts a bigger write into pieces, small fields first, and refuses
 a single field that is too big (`maxMessage`; before December 2026 it was sent again for ever, and that player was cut off several times a second). Keep any
 one field under about 3.5 KB. Tests: `.claude/scripts/online/tests/shared.mjs` (real browsers) and

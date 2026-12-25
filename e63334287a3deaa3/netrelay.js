@@ -831,14 +831,36 @@
   };
 
   // ---------------- The database wrapper ----------------
-  function Wrapped(fb, isRelayRoom) { this._fb = fb; this._is = isRelayRoom; this.app = fb && fb.app; }
+  // A game on the relay needs Firebase only now and then: stats.js and elo.js save or read something through the game's own
+  // database object. That opens a connection, and Firebase allows a limited number at once for the whole site, so it is
+  // closed again when nobody has asked for anything for REST_MS. The next ref() opens it, before anything is sent. A game
+  // that keeps something of its own on Firebase (a queue, ratings) may be listening to it, so from then on it stays open.
+  var REST_MS = 20000;
+  function restful(fb) {
+    if (!fb || !fb.ref || !fb.goOffline || !fb.goOnline || fb._stay) return;
+    var ref = fb.ref, t = 0, uses = 0, resting = false;
+    function wake() { uses++; clearTimeout(t); if (resting) { resting = false; fb.goOnline(); } }
+    // A save may still be on its way over a bad line, and going offline would leave it waiting. The server answers in order, so
+    // one harmless question first: with its answer, everything before it has been answered too. A slow answer: try again later.
+    function rest() {
+      var at = Date.now(), n = uses, then = function () {
+        if (n !== uses) return;
+        if (Date.now() - at > 3000) t = setTimeout(rest, REST_MS); else { resting = true; fb.goOffline(); }
+      };
+      ref.call(fb, 'rooms').onDisconnect().cancel().then(then, then);
+    }
+    fb._stay = function () { wake(); fb.ref = ref; };
+    fb.ref = function () { wake(); t = setTimeout(rest, REST_MS); return ref.apply(fb, arguments); };
+  }
+  function Wrapped(fb, isRelayRoom) { this._fb = fb; this._is = isRelayRoom; this.app = fb && fb.app; restful(fb); }
   Wrapped.prototype.ref = function (path) {
     var segs = split(path);
     if (segs[0] === '.info' && (segs[1] === 'serverTimeOffset' || segs[1] === 'connected')) return new InfoRef(segs[1]);
     if (segs[0] === 'rooms' && segs.length >= 2 && this._is(segs[1])) return new RelayRef(this, segs);
+    if (this._fb && this._fb._stay) this._fb._stay();
     return this._fb.ref(path);
   };
-  Wrapped.prototype.refFromURL = function (u) { return this._fb.refFromURL(u); };
+  Wrapped.prototype.refFromURL = function (u) { if (this._fb && this._fb._stay) this._fb._stay(); return this._fb.refFromURL(u); };
   Wrapped.prototype.goOffline = function () { if (this._fb) this._fb.goOffline(); };
   Wrapped.prototype.goOnline = function () { if (this._fb) this._fb.goOnline(); };
 
