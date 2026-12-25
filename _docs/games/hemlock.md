@@ -159,6 +159,13 @@ every step. The order of the list matters more than anything in it.
   measured before #1185). In a crowd the bots' own part takes about 29% longer than before, 0.063 ms a step against
   0.049 on the machine used (the limit was 10%); the whole step showed no measurable rise. A slow phone wasn't measured.
   Of the keepers alive at 90 seconds, 36% are out by 180, against 28% before.
+
+**When the host leaves,** the next page takes the bots over (`becomeHost` in `js/net.js`). It only hears that a bot
+climbs, not which tree, so `upTree` works that out: a bot on the branches stays there, one on the trunk or between the
+two climbs down, and one still on the ground thinks again. Before December 2026 the match froze if a bot was climbing.
+`node e63334287a3deaa3/hemlock/tests/handover-check.js [pair] [part]` plays a handover with two pages and a stand-in
+database (`GAME`, `GAME2`: the old and new copies of the site; the file's top lists the parts).
+
 **Measuring how hard it is:** `node e63334287a3deaa3/hemlock/tests/play-measure.js duel|stand|match|sleep|idle
 [levels] [how many]` plays whole solo matches with a clumsy stand-in for a person, through the real controls and
 much faster than real time (`GAME=<folder>` measures another copy of the site, for before and after; `HZ=30` plays
