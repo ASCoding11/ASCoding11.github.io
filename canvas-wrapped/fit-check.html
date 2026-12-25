@@ -8,7 +8,10 @@ for(const [w,h] of SIZES){const s=document.createElement('section');s.innerHTML=
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let i=0;
 function go(k){i=k;for(const f of frames){const b=f.contentDocument.getElementById('segs').children[k];b&&b.click()}document.getElementById('at').textContent=' slide '+(k+1)}
-(async()=>{await wait(3000);for(const f of frames)f.contentDocument.getElementById('demo').click();await wait(900);
+const Q=new URLSearchParams(location.search);
+(async()=>{await wait(2500);for(const f of frames)f.contentDocument.getElementById('demo').click();await wait(900);
+ if(Q.get('t'))document.getElementById('tick').click();
+ if(Q.get('s')){go(+Q.get('s')-1);document.getElementById('out').textContent='showing slide '+Q.get('s');return}
  const n=frames[0].contentDocument.getElementById('segs').children.length;let out='';
  for(let k=0;k<n;k++){go(k);await wait(1100);
   let line='slide '+(k+1)+': ';
