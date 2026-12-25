@@ -88,7 +88,8 @@ and a practice finish are kept apart from real ones.
 the six songs, play from the start or from the view, undo; a level can only be shared once its author has cleared it
 from the start (Verify), and sharing is a text code (`BV.encode`/`BV.decode`: `BV1-` + base64 of the level + a
 checksum) copied by hand: there's no server, nothing is uploaded, and names in pasted codes go through the name
-filter. Online sharing would need somewhere to store levels (for example a new Realtime Database path with its own
+filter. `decode` leaves out pieces with sizes no level uses (`MAX_AT`, `MAX_ARM`, `MAX_ARMS`: work grows with those
+numbers); raise the limits there if the editor ever places bigger ones. Online sharing would need somewhere to store levels (for example a new Realtime Database path with its own
 security rules for size, rate and who may delete), a moderation step for names, and a browse page; none of that
 exists yet.
 
