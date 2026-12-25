@@ -472,7 +472,7 @@ async function soundRun(DUR) {
         for (const [k, s] of [[0, 1500], [1, 600]]) for (let r = 0; r < 3; r++) { M.begin(false); if (k) { M.state = 'play'; P.pos.set(-36, 0, -55); } for (let i = 0; i < s; i += 10) { __mo.step(10); if (E.onYou > 0) { seen[k]++; break; } } } return seen; });
       (n[0] === 0 && n[1] > 0 ? pass : fail)('stand 25 s where you start: seen ' + n[0] + ' times of 3 (none); out on the lawn: ' + n[1] + ' of 3 (some)');
       await page.evaluate(() => { MO.player.god = false; __mo.deploy(false); }); await page.waitForTimeout(1200); await page.waitForFunction(inPlay, null, { timeout: 120000 }); await page.evaluate(() => __mo.step(150)); }
-    if (opt('diff')) await page.evaluate((d) => { MO.settings.diff = d; MO.applyDiff(); }, opt('diff')); await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]);
+    if (opt('diff')) await page.evaluate((d) => { MO.settings.diff = d; MO.applyDiff(); }, opt('diff')); await page.evaluate(installBot, [ROUTES[mission], SKILLS[skill]]); await page.evaluate(() => { MO.audio.play = () => {}; });      // (no sounds on the walk: it runs many times faster than real play, and the browser frees finished sounds too slowly for that: it grew to 8 GB and was killed. In real time it stays level)
     let last = '', stuck = 0, r = null, deaths = 0, end = 'ran out of time', why = null; const where = [];
     for (let k = 0; k < 900; k++) {
       r = await page.evaluate(() => { __mo.step(150); const B = window.__bot, P = MO.player, M = MO.mission; return { st: M.state, i: B.i, x: +P.pos.x.toFixed(1), z: +P.pos.z.toFixed(1), t: M.time | 0, kills: MO.enemies.kills, ph: M.state_ && M.state_() && M.state_().phase, hold: B.route[B.i] && (B.route[B.i][0] === 'hold' || B.route[B.i][0] === 'snipe') }; });
