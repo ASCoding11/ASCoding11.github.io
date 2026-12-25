@@ -11,6 +11,7 @@ import { GAMES } from './games.mjs';
 import { newPlayer, openGame, join, view, says, nodes, roomOf } from './play.mjs';
 
 const only = process.argv.slice(2), bad = only.filter(d => !GAMES[d]); if (bad.length) { console.error('No such online game: ' + bad.join(', ')); process.exit(2); }
+const FULL = /full|llen|already has|ya tiene/i;
 const STEPS = (process.env.STEPS || 'traffic,slow,drop5,drop30,drop90,lock,reload,host,empty,full,wrong').split(','), on = s => STEPS.includes(s);
 const all = {};
 
@@ -69,7 +70,9 @@ async function check(d) {
       if (on('full')) {
         const crowd = await Promise.all(Array.from({ length: g.max }, async (_, i) => { const s = lab.stranger(g.on, roomOf(d, 'full1')), now = Date.now(); s.node = { n: 'P' + i, c: '#ffffff', x: 0, y: 0, z: 0, h: 0, ts: now, j: now - 60000 + i }; await s.set('players/' + s.uid, s.node); return s; }));
         const beat = setInterval(() => crowd.forEach(s => s.set('players/' + s.uid, { ...s.node, ts: Date.now() })), 2000), got = await join(p, 'full1', 'Dee', 9000), m = await says(p); clearInterval(beat);
-        note('full room says', got ? 'let in' : m); if (got) fault('full room', `a room of ${g.max} let one more in`); else if (!m.some(t => /full|llen/i.test(t))) fault('full room', 'no message that it is full: ' + m.join(' / ')); await Promise.all(crowd.map(s => s.close()));
+        // The tool presses Join without opening the panel it is in, so the answer can be in a part of the page that isn't showing.
+        if (!got && !m.some(t => FULL.test(t))) m.push(...await p.eval(() => [...document.querySelectorAll('[id*=msg i],[class*=msg i],[id*=status i],[role=status],[role=alert]')].map(e => e.textContent.trim()).filter(Boolean).slice(0, 4)));
+        note('full room says', got ? 'let in' : m); if (got) fault('full room', `a room of ${g.max} let one more in`); else if (!m.some(t => FULL.test(t))) fault('full room', 'no message that it is full: ' + m.join(' / ')); await Promise.all(crowd.map(s => s.close()));
         await p.reload(); await until(() => p.eval(j => { const e = document.getElementById(j); return !!e && !e.disabled; }, p.ids.join), 45000);
       }
       if (on('wrong')) { const got = await join(p, 'nobody9', 'Dee', 12000); await sleep(2500); note('a code nobody is using says', [got ? 'opens a new room' : 'refused', ...(await says(p))]); }
