@@ -73,7 +73,7 @@ class Actor {
     gfx.scene.add(this.g); folk.list.push(this); this.place();
   }
   setGun(kind) { if (this.gun === kind) return; if (this.gunMesh) gfx.scene.remove(this.gunMesh); this.gun = kind; this.gunMesh = kind ? folk.gunMesh(kind) : null; if (this.gunMesh) { this.gunMesh.visible = false; gfx.scene.add(this.gunMesh); } }
-  place(x, z, a) { if (x != null) { this.x = x; this.z = z; this.y = col.ground(x, z, land.h(x, z) + 0.6); } if (a != null) this.a = this.aimYaw = a; this.g.position.set(this.x, this.y, this.z); this.g.rotation.set(0, this.a, 0); if (this.mo) this.mo.snap(this.x, this.y, this.z, this.a); }
+  place(x, z, a) { if (x != null) { this.way = null; this.x = x; this.z = z; this.y = col.ground(x, z, land.h(x, z) + 0.6); } if (a != null) this.a = this.aimYaw = a; this.g.position.set(this.x, this.y, this.z); this.g.rotation.set(0, this.a, 0); if (this.mo) this.mo.snap(this.x, this.y, this.z, this.a); }
   eye(v) { return v.set(this.g.position.x, this.g.position.y + this.H * (this.eyeH - EYE_LOW * this.crouch), this.g.position.z); }
   muzzle(v) { if (this.gunMesh && this.gunMesh.visible) return v.set(0, 0.05, this.gunMesh.len).applyMatrix4(this.gunMesh.matrixWorld); return this.eye(v); }
   ride(m) { if (this.mount || m.rider || m.dead) return false; this.mount = m; m.rider = this; this.vx = this.vz = this.mvx = this.mvz = 0; this.a = m.a; return true; }

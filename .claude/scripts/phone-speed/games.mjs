@@ -39,7 +39,7 @@ export const GAMES = {
   'glidepuck': { play: ['#botGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
   'sandspike': { play: ['#botGo', '#selGo'], pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'], wide: true },
   'blitzline': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
-  'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
+  'pitchside': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true, clock: '__ps.G.simT' },
   'fastbreak': { play: ['#tPlay', '#sGo'], pause: '#pauseB', restart: ['#pQuit', '#tPlay', '#sGo'], again: ['#oAgain', '#sGo'], wide: true },
   'putterby': { play: ['#solo'], pause: '#bMenu', restart: null },
   'fairwild': { play: ['#tNew', '#sGo'], pause: '#bMenu', restart: ['#pQuit', '#tNew', '#sGo'], wide: true, clock: 'skyU.uTime.value' },
@@ -52,7 +52,7 @@ export const GAMES = {
   'beatvault': { play: ['.acts .btn'], pause: '#pauseBtn', restart: ['#restartBtn'], again: ['#resAgain'], thumbs: one, wide: true },
   'halfsky': { play: ['button'], stays: true, pause: '#pauseBtn', restart: ['#pRestart'], again: ['#againBtn'] },
   'lanternhold': { play: ['#soloBtn'], pause: '#bMenu', restart: ['#pRestart'], again: ['#eMain'], wide: true },
-  'windrow': { play: ['#playBtn'], pause: '#tPause', restart: ['#pTitle', '#playBtn'], wide: true },
+  'windrow': { play: ['#playBtn'], pause: '#tPause', restart: ['#pTitle', '#playBtn'], wide: true, clock: 'WR.test.state().secs' },
   'ebbwork': { play: ['#bStart'], pause: '#bPause', restart: ["js:__ew.start('yard')"], again: ['#bAgain'], wide: true, clock: '__ew.world.t' },   // (the first job has no restart button)
   'hush-pools': { play: ['#solo'], pause: '#menuBtn', restart: ['#leave', '#solo'], again: ['#again'], wide: true },
   'stringwatch': { play: ['#bStart', '#bClockIn'], pause: '#bPause', restart: ['#bRestart'], again: ['#bAgain', '#bClockIn'], wide: true, clock: '__sw.S.t' },

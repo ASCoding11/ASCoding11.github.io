@@ -94,6 +94,8 @@ fixed the run says so, and the line comes out.
 - `_tests/private-names.test.js`: a Google player's own name and email are never readable in the leaderboard data (only sealed, for the admin page).
 - `_tests/visit-counter.test.js`: the visit counter (`analytics/tracker.js`) saves every 30 seconds for the first 2 minutes and every 2
   minutes after, and leaving the page still saves the time up to that moment.
+- `_tests/pageviews.test.js`: the visitor stats page reads each page view once, notices what changed, stops at its share of the day's
+  free reads, and skips nothing after Firebase refused (see [Visitor stats](analytics.md)).
 - `_tests/study-tools.test.js`: Docket and Prompted draw everything in a restored backup as plain text.
 - `_tests/level-codes.test.js`: Geometry Run's level codes (built-in and editor pieces come through whole, oversized ones are left out).
 - `_tests/main-address.test.js`: every page Google may list gives ascoding11.com as its main address (see

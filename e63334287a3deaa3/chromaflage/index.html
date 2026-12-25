@@ -5319,7 +5319,7 @@ for(const [id,key,num] of [['setMode','mode',false],['setHide','hide',true],['se
 $('startRound').onclick=()=>{if(G.host&&G.rs&&G.rs.ph==='lobby'&&liveIds().length>=2)setRS(newRound(G.rs))};
 $('lobbyReady').onclick=toggleReady;
 $('lobbyMin').onclick=()=>{$('lobby').classList.toggle('min');$('lobbyMin').textContent=$('lobby').classList.contains('min')?'Show':'Hide'};
-const copyInvite=(msgEl)=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it and enters the code to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
+const copyInvite=(msgEl)=>{const url=location.origin+'/#'+Net.room,m=$(msgEl);const done=ok=>{m.textContent=ok?'Invite link copied. Your friend opens it to join.':url};try{navigator.clipboard.writeText(url).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
 $('lobbyInvite').onclick=()=>copyInvite('lobbyMsg');$('copyInvite').onclick=()=>copyInvite('inviteMsg');
 segSet($('shapeSeg'),myShape);segSet($('sizeSeg'),mySize);
 $('shapeSeg').onclick=ev=>{const b=ev.target.closest('button');if(b){setMyShape(+b.dataset.v);segSet($('shapeSeg'),myShape);sfx('ui')}};

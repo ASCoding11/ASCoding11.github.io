@@ -76,7 +76,7 @@
       f.runIn = dp < 14 ? 0 : Math.max(0, f.runIn - dt);
       if (!Q && dp > 44 && f.runIn <= 0) { const q = room ? [sx, sz] : SQ.near(f.slot); MO.phys.move(tmp, q[0], 0, q[1], 0.3, 1.7); f.x = tmp.x; f.z = tmp.z; f.way = null; }
       f.repathT -= dt; const dg = Math.hypot(gx - f.x, gz - f.z), stay = t && (Q ? dg < 1.5 : dp < 10);
-      if (!stay && dg > stop + 0.6 && (f.repathT <= 0 || !f.way)) { f.repathT = 0.7 + Math.random() * 0.4; f.way = MO.phys.path(f.x, f.z, gx, gz); f.wi = 0; }
+      if (!stay && dg > stop + 0.6 && (f.repathT <= 0 || !f.way && !f.noWay)) { f.repathT = 0.7 + Math.random() * 0.4; f.way = MO.phys.path(f.x, f.z, gx, gz); f.wi = 0; f.noWay = !f.way; }      // (noWay: no way to it: he asks again in a moment, not in every picture)
       let tx = f.x, tz = f.z, sp = 0;
       if (dp < 1.2) { const ax = dp > 0.05 ? f.x - P.pos.x : cy, az = dp > 0.05 ? f.z - P.pos.z : -sy; tx = f.x + ax; tz = f.z + az; sp = 2; }        // you are standing in him: he steps aside (to your right if he is right where you are)
       else if (!stay && f.way && f.wi < f.way.length && dg > stop) { const w = f.way[f.wi]; tx = w.x; tz = w.z; if (Math.hypot(tx - f.x, tz - f.z) < 0.45) f.wi++; sp = Q ? (dg > 9 ? 5.6 : 3.3) : dp > 9 ? 5.6 : P.speed > 4.5 ? 5 : 3.3; }

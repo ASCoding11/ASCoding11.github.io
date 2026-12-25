@@ -59,7 +59,7 @@
     'Starting…': 'Empezando…', 'Waiting for the host…': 'Esperando al anfitrión…',
     'Egg': 'Huevo', 'Cracks': 'Cascó', 'Cracked': 'Cayó', 'Gun': 'Arma', 'bot': 'bot', 'Done': 'Listo',
     'A draw': 'Empate', 'Your team wins!': '¡Ganó tu equipo!', 'Red team wins': 'Ganó el equipo Rojo', 'Blue team wins': 'Ganó el equipo Azul', 'Red': 'Rojo', 'Blue': 'Azul',
-    'Invite link copied. Your friend opens it and enters the code to join.': 'Invitación copiada. Tu amigo la abre y pone el código para entrar.',
+    'Invite link copied. Your friend opens it to join.': 'Invitación copiada. Tu amigo la abre y entra.',
     // HUD (static parts)
     'Accuracy': 'Precisión', 'Hits / shots': 'Aciertos / tiros', 'Headshots': 'A la cabeza', 'Pops': 'Globos',
     'THE BIG FRY': 'THE BIG FRY', 'Streak': 'Racha', 'CRACKED!': '¡CASCADO!', 'Next weapon:': 'Próxima arma:', 'Click to play': 'Haz clic para jugar',

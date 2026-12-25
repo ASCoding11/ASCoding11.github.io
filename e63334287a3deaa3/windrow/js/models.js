@@ -14,7 +14,7 @@
      over. Two faded stripes run round it, a patch is sewn on, and a cord hangs from the neck. */
   var SACK = { r: 0.118, y: 0.176 }, SPROF = [[0, -0.172], [0.070, -0.172], [0.125, -0.158], [0.155, -0.115], [0.166, -0.055], [0.163, 0.005], [0.148, 0.065], [0.126, 0.118], [0.112, 0.146], [0.118, 0.176]];
   function sackMesh() {
-    var b = new Builder(), fine = WR.fine, n = fine ? 26 : 10, sg = fine ? 44 : 16, c1 = lin('#bb9a63'), c2 = lin('#8d5a3a'), c3 = lin('#a98650');
+    var b = new Builder(), fine = WR.fine, n = fine ? 26 : 10, sg = fine ? 44 : 24, c1 = lin('#bb9a63'), c2 = lin('#8d5a3a'), c3 = lin('#a98650');
     function prof(t) { var q = t * (SPROF.length - 1), k = Math.min(SPROF.length - 2, Math.floor(q)), f = q - k, a = SPROF[k], d = SPROF[k + 1]; f = f * f * (3 - 2 * f) * 0.5 + f * 0.5; return [a[0] + (d[0] - a[0]) * f, a[1] + (d[1] - a[1]) * f]; }
     function wall(t, a) { var p = prof(t), g = Math.pow(Math.max(0, t - 0.45) / 0.55, 1.5), w = g * 0.0062 * Math.sin(a * 11 + 2.2 * Math.sin(a * 2 + 0.7)) + 0.0085 * Math.sin(a * 3 + 0.6 + t * 2) * Math.sin(t * PI) + 0.004 * Math.sin(a * 5 - t * 9) * Math.sin(t * PI), r = Math.max(0, p[0] + (p[0] > 0.01 ? w : 0)); return [Math.cos(a) * r, p[1] + 0.005 * Math.sin(a * 3 + 1) * t, Math.sin(a) * r, 0.86 + w * 22 - 0.25 * Math.max(0, 0.16 - t)]; }
     KIT.shell(b, wall, n, sg, function (t) { return (t > 0.40 && t < 0.455) || (t > 0.50 && t < 0.555) ? c2 : c1; }, [7, 3], true);
@@ -51,10 +51,10 @@
 
     // an open hand, and the sack with the other hand on its edge
     var hands = vm.hands = new THREE.Group();
-    var rh = vm.rh = KIT.openGlove(1), ra = KIT.arm(0.42); ra.position.set(0, -0.001, 0.098); ra.rotation.set(0.20, 0.16, 0); rh.add(ra); rh.position.set(.17, -.2, -.5); rh.rotation.set(.78, .42, -.2); hands.add(rh);
+    var rh = vm.rh = KIT.grabber(1), ra = vm.ra = KIT.arm(1), lo = vm.lo = KIT.grabber(-1), la = vm.la = KIT.arm(1); hands.add(rh, ra, lo, la);   // (grab.js moves them)
     var sack = vm.sack = new THREE.Group(), bag = new THREE.Group(); bag.add(sackMesh()); sack.add(bag); sack.position.set(-.28, -.4, -.56); hands.add(sack);
     var fill = vm.sackFill = leafPile(0.106, 96); fill.position.set(0, SACK.y - 0.018, 0); bag.add(fill);
-    var lh = KIT.fist(-1), lArm = KIT.arm(1); sack.add(lh); sack.add(lArm);
+    var lh = vm.lh = KIT.fist(-1), lArm = vm.lArm = KIT.arm(1); var grip = vm.lhold = new THREE.Group(); grip.matrixAutoUpdate = false; grip.add(lh); sack.add(grip, lArm);   // (grip: moves the fist on its own, grab.js)
     vm.scene.add(hands);
 
     // the blower, with a hand on its handle. Its pipe is 1 m long along -z and gets stretched
@@ -123,16 +123,23 @@
     var cone = new THREE.Mesh(new THREE.ConeGeometry(.22, .42, 14), mm); cone.rotation.x = Math.PI; mk.add(cone); var stem = new THREE.Mesh(new THREE.CylinderGeometry(.08, .08, .34, 10), mm); stem.position.y = .36; mk.add(stem);
     mk.visible = false; scene.add(mk);
 
-    vm.refresh = function () {
-      var up2 = state.up, fill2 = Math.min(1, state.bagFill / WR.sackCap(state));
-      var s = 1 + up2.sack * 0.11, sx = s * (0.82 + fill2 * .3), sy = s * (0.76 + fill2 * .36); bag.scale.set(sx, sy, sx); bag.position.y = 0.075 - 0.025 * sy;
+    // the sack as full as fill2 (0 to 1), with the left hand on its edge
+    function lookFull(fill2) {
+      var up2 = state.up, s = 1 + up2.sack * 0.11, sx = s * (0.82 + fill2 * .3), sy = s * (0.76 + fill2 * .36); bag.scale.set(sx, sy, sx); bag.position.y = 0.075 - 0.025 * sy;
       vm.sackFill.visible = fill2 > 0.02; vm.sackFill.scale.set(0.8 + fill2 * 0.2, 0.35 + fill2 * 1.1, 0.8 + fill2 * 0.2); vm.sackFill.position.y = SACK.y - 0.05 + fill2 * 0.045;
       // the left hand moves with the edge of the sack
       var gr = SACK.r * sx + 0.004, ga = 0.80; KIT.hold(lh, -1, q1.set(Math.cos(ga) * gr, bag.position.y + SACK.y * sy, Math.sin(ga) * gr), dir.set(Math.sin(ga), 0, -Math.cos(ga)), q2.set(0.07, -0.16, 0.52), lArm, true);
+    }
+    // picking leaves up (grab.js): the glove, the leaves in it, and how the sack takes them
+    var grab = vm.grab = WR.buildGrab({ vm: vm, look: lookFull, mouth: function (out) { out.set(0, bag.position.y + SACK.y * bag.scale.y, 0).applyQuaternion(sack.quaternion).add(sack.position); out.r = SACK.r * bag.scale.x; return out; } });
+    var headW = -1, headG = null;
+    // now: the sack looks as full as it is at once, without waiting for leaves on their way into it
+    vm.refresh = function (now) {
+      var up2 = state.up; grab.fill(Math.min(1, state.bagFill / WR.sackCap(state)), now);
       var len = 0.42 + up2.nozzle * 0.11, pw = 1 + up2.nozzle * .08; pipe.scale.set(pw, pw, len); tip.scale.setScalar(pw); tip.position.set(0, 0, -.085 - len);
-      vm.setRakeWidth(WR.rakeWidth(state), state.rewards.crown);
+      var hw = WR.rakeWidth(state), hg = !!state.rewards.crown; if (hw !== headW || hg !== headG) { headW = hw; headG = hg; vm.setRakeWidth(hw, state.rewards.crown); }   // (a new head is only built when it changes: this runs after every grab)
     };
-    vm.refresh();
+    vm.refresh(true);
     return vm;
   };
 })();

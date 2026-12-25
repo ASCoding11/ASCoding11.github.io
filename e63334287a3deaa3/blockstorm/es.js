@@ -78,7 +78,7 @@
     'BLUE TEAM WINS  ·  {a} - {b}': 'GANA AZUL  ·  {a} - {b}', 'RED TEAM WINS  ·  {a} - {b}': 'GANA ROJO  ·  {a} - {b}',
     '{n} kills': '{n} bajas', '1 kills': '1 baja', 'PLAYER': 'JUGADOR', 'KILLS': 'BAJAS', 'DEATHS': 'CAÍDAS', 'BEST STREAK': 'MEJOR RACHA', '(bot)': '(bot)', '(you)': '(tú)',
     'LOBBY': 'SALA', 'PUBLIC LOBBY': 'SALA PÚBLICA', 'ROOM {c}': 'SALA {c}', 'HOST': 'ANFITRIÓN',
-    'Send this link to your friends. After the Back Room code it opens Blockstorm in this room, even after the match has started.': 'Manda este enlace a tus amigos. Después del código del Back Room abre Blockstorm en esta sala, aunque la partida ya haya empezado.',
+    'Send this link to your friends. It opens Blockstorm in this room, even after the match has started.': 'Manda este enlace a tus amigos. Abre Blockstorm en esta sala, aunque la partida ya haya empezado.',
     'Free-for-all: most kills wins': 'Todos contra todos: gana quien tenga más bajas', 'Capture the flag: Blue vs Red': 'Captura la bandera: Azul contra Rojo',
     'Bots in this lobby': 'Bots en esta sala', 'No bots (players only, good for 1v1)': 'Sin bots (solo jugadores, ideal para 1v1)', 'Medium bots': 'Bots medios',
     'Start match': 'Empezar partida',
