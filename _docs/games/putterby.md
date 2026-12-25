@@ -107,6 +107,7 @@ in the way. With it off you get the old arrow and seven dots.
 
 **Pass and play** (`G.mode` `local`): 2 to 4 players on one device; each finishes the hole, then hands over (`turn`,
 `takeTurn`), with one shared card between holes. It keeps no records and sends no stats.
+`turn` closes the card (`G.cardOpen`) as it puts up the next player's name: `canAim` refuses while a card is open.
 
 **A hole in one** gets its own banner, tune, three rounds of confetti and a turn round the flag; the end of a solo
 round counts birdies, pars and bogeys (`tally`). **Daily hole:** `dailyHole(YYYYMMDD)` builds a straight 2 m lane of
