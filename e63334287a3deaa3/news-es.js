@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Pitchside speaks Spanish": "Pitchside habla español",
+    "Pitchside": "Pitchside",
+    "Play a whole match in Spanish: the title, How to play, the referee's calls, your team sheet and the shoot-out.": "Juega un partido entero en español: el título, cómo jugar, lo que cobra el árbitro, tu equipo y los penales.",
+    "It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.": "Usa el idioma que elegiste para el sitio. Para cambiarlo dentro del juego, usa el botón EN | ES en los ajustes del partido.",
     "Fastbreak speaks Spanish": "Fastbreak habla español",
     "Fastbreak": "Fastbreak",
     "Play a whole match in Spanish: the title, How to play, the plays you call, the fouls and the final box score.": "Juega un partido entero en español: el título, cómo jugar, las jugadas que pides, las faltas y las estadísticas finales.",

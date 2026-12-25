@@ -182,3 +182,9 @@ flies about) moves only the drawing, fits inside the pause the game takes after 
 front of the scorer drawn a step aside; after a win your team celebrates in front of the camera for about three
 seconds before the results card (a tap or key skips it). `window.__lockers.pitchside` puts looks on in tests. A test
 hook (`window.__ps`) exists only when `navigator.webdriver` is set.
+
+**Spanish (December 2026):** `es.js` has the game's words for [lang.js](../site/lang.md), which changes them on the page by itself; the
+EN | ES switch is the last line of the setup. A new message, banner or hint needs its line there, in capitals if it is a title in the
+corner box, because the game makes those upper case first. The names of the keys and touch buttons inside a hint go through `WORDS` in
+`index.html`, which looks them up in `es.js`. Team names, player names and formations stay as they are. The controller's button list has
+its own words in `es.js` too.

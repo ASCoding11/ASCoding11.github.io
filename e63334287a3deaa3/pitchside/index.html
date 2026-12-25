@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <script src="/namefilter.js"></script>
+<script src="/e63334287a3deaa3/lang.js"></script>
+<script src="es.js"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pitchside</title>
 <meta name="description" content="Pitchside: Eleven-a-side soccer in 3D against the computer, seen like a TV broadcast. Free to play in your browser.">
@@ -233,6 +235,7 @@ document.querySelectorAll('#title .btn').forEach((b) => { b.onclick = () => { ea
       <h4>Rules</h4><div class="seg" id="sOff"></div><div class="seg" id="sFoul"></div>
       <h4>Goal replays</h4><div class="seg" id="sRep"></div>
     </details>
+    <h4>Language</h4><div data-lang-toggle></div>
     <div class="prow"><button class="btn" id="sBack" data-back>Back</button><button class="btn pri" id="sGo">Kick off</button></div>
   </div>
 </div>
@@ -2122,10 +2125,13 @@ function banner(t, s, cls) { $('bnT').textContent = t; $('bnS').textContent = s 
 // a small line under the scoreboard for things that don't stop you playing: advantage, changes, a new approach
 function note(html, team) { if (G.title) return; const n = $('note'); n.innerHTML = '<u style="background:' + colours(team).c + '"></u>' + html; n.className = 'on'; noteT = 3.2; }
 function setHint(t) { $('hint').textContent = t; $('hint').hidden = !t; G.hintT = 6; }
+document.addEventListener('backroom:lang', () => { if (!$('hint').hidden) setHint(''); });
 // the button for a job, by its name on whatever you're holding
 const BTN = { pass: ['J', 'A', 'PASS'], through: ['L', 'Y', 'THRU'], lob: ['I', 'X', 'LOB'], shoot: ['K', 'B', 'SHOOT'], curl: ['Q or E', 'LB or RB', 'CURL'], skill: ['F', 'RS', 'SKILL'] };
 const padSays = (t) => t.replace(/\b(A|B|X|Y|LB|RB|LT|RT|RS)\b/g, (m) => PAD.name(m.toLowerCase()));   // written with Xbox names, shown with the player's own
-const btn = (n) => PAD.on ? padSays(BTN[n][1]) : BTN[n][TOUCH ? 2 : 0];
+// Names inside a hint go through WORDS so they match the translated buttons (es.js). Whole phrases are translated by lang.js on its own.
+const WORDS = window.BackRoomLang ? BackRoomLang.t : (s) => s;
+const btn = (n) => PAD.on ? padSays(WORDS(BTN[n][1])) : WORDS(BTN[n][TOUCH ? 2 : 0]);
 let hudKey = '';
 function updateHUD(force) {
   const m = minNow(), mm = Math.floor(m), ss = Math.floor((m - mm) * 60), s = G.stats;

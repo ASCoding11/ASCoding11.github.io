@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-25', version: '2.233.15', title: 'Pitchside speaks Spanish', kind: 'fix',
+     tags: ['Pitchside'], items: [
+      'Play a whole match in Spanish: the title, How to play, the referee\'s calls, your team sheet and the shoot-out.',
+      'It follows the language you chose for the site. To change it in the game, use the EN | ES switch in the setup.']},
     {date: '2026-12-25', version: '2.233.14', title: 'Fastbreak speaks Spanish', kind: 'fix',
      tags: ['Fastbreak'], items: [
       'Play a whole match in Spanish: the title, How to play, the plays you call, the fouls and the final box score.',
