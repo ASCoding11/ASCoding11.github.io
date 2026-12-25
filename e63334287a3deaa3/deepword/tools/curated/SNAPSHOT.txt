@@ -3270,10 +3270,10 @@ dropped: Seoul, Johannesburg, Budapest, Dhaka, Minneapolis, St Louis, Indianapol
 1-3: Paris, Tokyo, Miami
 4-10: Seoul, Perth, Dubai, Kyoto, Osaka, Milan, Cairo
 11-30: Leeds, New Delhi, Hanoi, Wuhan, Busan, Dover, Kabul, Dhaka, Tampa, Macau, Mecca, Derby, Porto, Omaha, Turin, Tulsa, Sofia, Minsk, Accra, Abuja
-at 70: 159
+at 70: 158
 gems: Kotor, Lhasa, Sucre, Beppu, Nukus
 lures: 
-dropped: Barcelona, Moscow, Vienna, Cincinnati, Lahore, Rockhampton, Bundaberg, Parramatta, Shepparton, Uluru, Gaza City
+dropped: Barcelona, Moscow, Vienna, Cincinnati, Lahore, Rockhampton, Bundaberg, Parramatta, Shepparton, Uluru, Gaza City, Oslo
 
 == 399 | allcities | Name a city whose name starts with a vowel
 1-3: Amsterdam, Athens, Atlanta
@@ -3745,14 +3745,13 @@ gems: vulpecula, tucana, chamaeleon, canes venatici, lacerta, equuleus
 lures: monoceros, camelopardalis, lynx, phoenix
 added: Cerberus, Felis, Noctua, Turdus Solitarius, Rangifer, Taurus Poniatovii, Gallus, Vespa, Apis, Musca Borealis, Anser, Anguilla, Aranea, Bufo, Hippocampus, Hirudo, Limax, Lumbricus, Manis, Patella, Pinna Marina, Scarabaeus, Testudo, Uranoscopus, Gryphites, Dentalium, Sciurus Volans, Phoenicopterus, Leo Palatinus, Cancer Minor, Capra, Vultur Cadens, Vultur Volans, Asterion and Chara, Emu in the Sky, Yacana, Mach'acuay, Hanp'atu, Yutu, Atoq, Azure Dragon, Vermilion Bird, White Tiger, Black Tortoise, Apis Indica, Anser Americanus, Xiphias, Pica Indica, Gallina, Circlet of Pisces, Three Leaps of the Gazelle, Niu mansion, leo (+ leonis, lion, leo the lion, great lion), taurus (+ bull, tauri, tau, taurus the bull, torus, tauras, tarus), cancer (+ crab, cancer the crab), scorpius (+ scorpio, scorpii, sco, scorpion, scorpious, scorpios, scorpio the scorpion), pisces (+ pices, pisces fish, piscium, psc, fish, fishes, two fish, pisces the fish, pieces, piscies, pises), aries (+ ram, aries the ram, aires, arietis, ari), capricornus (+ capricorn, sea goat, capricorni, capri, goat, capricorn the goat, capricornius, capricorne, capricon, horned goat), Ursa Major (Big Dipper) (+ ursa major, great bear, ursae majoris, uma, larger bear, charless wain, arktos, arctus, plough, plow, big bear, greater bear, ursa majer, ursa mayor, charles wain, wagon, great wagon, dipper, big dippa, ursa major big dipper), Ursa Minor (Little Dipper) (+ ursa minor, little bear, ursae minoris, umi, lesser bear, small bear, small dipper, ursa miner, little bear ursa minor, smaller bear, ursa minor little dipper), canis major (+ cma, canis majoris, great dog, greater dog, big dog, large dog, canis mayor, canis majer, canis maior), canis minor (+ cmi, canis minoris, little dog, lesser dog, small dog, smaller dog, canis miner), cygnus (+ northern cross, cyg, cygni, swan, cygnus the swan, signus, cygnes), aquila (+ aquilae, aql, eagle, aquila the eagle, aquilla), draco (+ draconis, dra, dragon, draco the dragon, drako), lepus (+ leporis, lep, hare, rabbit, bunny), lupus (+ lupi, lup, wolf, lupus the wolf), lynx (+ linx, lynks, lyncis, lyn, wildcat, bobcat), delphinus (+ delphini, del, dolphin, delphinis, delfinus, jobs coffin), corvus (+ crv, corvi, crow, raven, corvus the crow), columba (+ dove, columbae, columba no, columba noachi, col, pigeon, noahs dove), grus (+ crane, gruis, crane bird, grus the crane), tucana (+ tucanae, tuc, toucan, tucan, toucana, tucano), pavo (+ peacock, pavonis, pav, pavo the peacock, pavo bird), apus (+ bird of paradise, apodis, aps, bird of paradise constellation, apous), musca (+ fly, muscae, mus, housefly, southern fly, musca australis, muska), hydra (+ hydrae, hya, sea serpent, water serpent, water monster, female water snake, hidra), hydrus (+ water snake, hyi, hydri, lesser water snake, little water snake, male water snake, southern water snake, small water snake), serpens (+ ser, serpentis, serpent, snake, serpens caput, serpens cauda, serpent head, serpent tail), cetus (+ cet, ceti, whale, sea monster, cetus the whale, ceetus, ketos), vulpecula (+ vulpeculae, vul, fox, little fox, vulpecular, vulpicula, fox and goose), lacerta (+ little cassiopeia, lacertae, lac, lizard, lacerta lizard), camelopardalis (+ giraffe, camelopardus, camelopardi, camelopardalus, cam, cameleopardalis, camelopard, camelopardis, camelopardalis the giraffe, camelapardalis), monoceros (+ monocerotis, mon, unicorn, monocerus, monoceras), pegasus (+ peg, pegasi, winged horse, flying horse, pegasis, pegasas), phoenix (+ phoenicis, phe, firebird, phenix, pheonix), chamaeleon (+ chameleon, chamaeleontis, cha, chamelion, chamaelion, cameleon, camelion, chamaleon, chameleon constellation), dorado (+ swordfish, doradus, dor, goldfish, dolphinfish, dolphin fish, mahi mahi, golden fish), volans (+ volantis, vol, flying fish, piscis volans, volens, flying fish constellation), equuleus (+ equulei, equ, little horse, foal, colt, pony, equulus, equuleus the foal, small horse), leo minor (+ smaller lion, lmi, leonis minoris, little lion, lesser lion, small lion, lion cub), canes venatici (+ cvn, canum venaticorum, hunting dogs, hounds, canes venatici the hunting dogs, canes venatichi, canis venatici, hunting hounds), piscis austrinus (+ psa, piscis notius, piscis austrini, piscis australis, southern fish, pisces austrinus, pisces australis, piscis austrinis, southern fishes)
 
-== 456 | elements | Name a man-made (synthetic) chemical element
-1-3: plutonium, einsteinium, californium
-4-10: americium, oganesson, technetium, neptunium, tennessine, curium, nobelium
-11-30: nihonium, moscovium, fermium, copernicium, rutherfordium, mendelevium, berkelium, livermorium, flerovium, promethium
-at 70: 0
-gems: seaborgium, lawrencium, meitnerium, roentgenium, darmstadtium, astatine
-lures: 
-added: astatine, technetium (+ technecium, technitium, panormium, masurium, element 43, eka manganese, technetum, tecnetium, technetiam, technicium), promethium (+ promethum, element 61, promethiam, promithium, prometheum, prometium), neptunium (+ element 93, neptuniam, neptunum, neptunuim, neptuneum), plutonium (+ plutoniam, plutonuim, element 94, plutonum, plutoneum, plutonium 239, plutonium 238), americium (+ americum, americiam, element 95, americuim, amerisium, americanium, americium 241), curium (+ element 96, curiam, curum, curuim, cureum), berkelium (+ berkelum, berkeleyum, element 97, 97bk, berkeliam, berkeluim, berkellium, berklium), californium (+ californeum, californiam, element 98, californum, californuim, califonium, californium 252), einsteinium (+ einstenium, einstienium, einsteinum, element 99, 99es, einsteiniam, einstinium, einsteinuim, einsteineum), fermium (+ fermiam, fermum, fermuim, firmium, element 100), mendelevium (+ mendeleevium, mendelevum, mendeleviam, mendelivium, mendelevuim, element 101), nobelium (+ nobelum, nobeliam, nobeluim, nobellium, element 102), lawrencium (+ lawrencum, lawrenciam, lawrencuim, laurencium, lawrensium, element 103), rutherfordium (+ rutherfordum, rutherfordiam, kurchatovium, ruthefordium, rutherforduim, rutherfordeum, element 104), dubnium (+ hahnium, dubniam, dubnum, dubnuim, element 105), seaborgium (+ seaborgum, seaborgiam, seaborguim, seaborgeum, seborgium, element 106), bohrium (+ bohriam, bohrum, bohruim, borium, element 107), hassium (+ hassiam, hassum, hassuim, hasium, element 108), meitnerium (+ meitnerum, mietnerium, meitneriam, meitneruim, meitnirium, mitnerium, element 109), darmstadtium (+ darmstadium, darmstatium, ununnilium, darmstadtiam, darmstadtum, darmstadtuim, element 110), roentgenium (+ rontgenium, roentgenum, unununium, roentgeniam, roentgenuim, rentgenium, element 111), copernicium (+ copernicum, copernecium, ununbium, coperniciam, copernicuim, kopernicium, copernisium, element 112), nihonium (+ nihonum, eka thallium, dvi indium, ununtrium, nihoniam, nihonuim, nihoneum, element 113), flerovium (+ flerovum, ununquadium, fleroviam, flerovuim, fleruvium, florovium, element 114), moscovium (+ muscovium, moscovum, eka bismuth, ununpentium, moscoviam, moscovuim, moskovium, element 115), livermorium (+ livermorum, livermoreium, eka polonium, ununhexium, livermoriam, livermoruim, livermoreum, element 116), tennessine (+ tennesine, tenessine, tennesseine, eka astatine, ununseptium, tennessin, tennessene, tennisine, element 117), oganesson (+ oganeson, organesson, oganessen, eka radon, ununoctium, oganneson, oganessan, oganession, element 118)
+== 456 | z_sc_museum | Name something you'd see at a science museum
+1-3: Dinosaur, Dinosaur bones, Fossils
+4-10: Planets, Skeleton, Rocks, Rocket, Robot, Space suit, Telescope
+11-30: Planetarium, Microscope, Volcano, Animals, Magnets, Electricity, Space shuttle, Stars, Human body, T. rex, Experiments, Solar system model, Crystals, Moon rock, Exhibits, Scientist, Butterflies, Gift shop, Astronaut, Brain
+at 70: 59
+gems: Foucault pendulum, Hatching chicks, Whisper dishes
+lures: Albert Einstein, Prism, Gravity exhibit, Pterodactyl
 
 == 457 | elements | Name a radioactive chemical element
 1-3: uranium, plutonium, radium
@@ -4431,10 +4430,11 @@ dropped: the princess and the frog, ducktales the movie, Mickey's Twice Upon a C
 1-3: toy story 2, shrek 2, frozen 2
 4-10: inside out 2, toy story 3, moana 2, zootopia 2, despicable me 2, kung fu panda 2, cars 2
 11-30: toy story 4, toy story 5, big hero 6, incredibles 2, despicable me 3, despicable me 4, kung fu panda 3, kung fu panda 4, cars 3, how to train your dragon 2, madagascar 2, madagascar 3, sing 2, the bad guys 2, shrek 3, shrek 4, ice age 2, ice age 3, hotel transylvania 2, minions the rise of gru
-at 70: 56
+at 70: 55
 gems: 9, Fantasia 2000, The Lion King 1 1/2, 5 Centimeters per Second, Planet 51, Pokémon: The Movie 2000, Apollo 10 1/2: A Space Age Childhood, Galaxy Express 999
 lures: 
 added: One Piece Film: Red, One Piece: Stampede, One Piece Film: Z, One Piece Film: Gold, One Piece Film: Strong World, kubo and the two strings, My Hero Academia: Two Heroes, Barbie and the Three Musketeers, sinbad, No Game No Life: Zero, pokemon the first movie, The First Slam Dunk, Tales of Vesperia: The First Strike, Dragon Ball Z: Broly – Second Coming, Kaguya-sama: Love Is War – The First Kiss That Never Ends, Codename: Kids Next Door – Operation: Z.E.R.O., Seven Days War, The Secret of the Third Planet, The Seventh Brother, Sofia the First: Once Upon a Princess, To Me, the One Who Loved You, The Three Robbers, Detective Conan: Zero the Enforcer, Batman vs. Two-Face, Justice League vs. the Fatal Five, Green Lantern: First Flight, Recess Christmas: Miracle on Third Street, Hercules: Zero to Hero, Yogi's First Christmas, Elcano and Magellan: The First Voyage Around the World, The Fearless Four, Yobi, the Five Tailed Fox, Red Shoes and the Seven Dwarfs, One Piece: Baron Omatsuri and the Secret Island, One Piece: The Movie, One Piece: Clockwork Island Adventure, One Piece: Dead End Adventure, One Piece: The Cursed Holy Sword, One Piece: Episode of Alabasta, One Piece: Episode of Chopper Plus, First Squad, Detective Conan: The Million-dollar Pentagram, Detective Conan: One-eyed Flashback, The Little Prince and the Eight-Headed Dragon, Lino: An Adventure of Nine Lives, Kung Fu Panda Secrets of the Furious Five, captain underpants, Macross Zero, Detective Conan The Eleventh Striker, Three Heroes and the Princess of Egypt, Three Heroes and the Sea King, Three Heroes Knights Move, Three Heroes and the Horse on the Throne, Ooops! Noah Is Gone..., Barbie in the Twelve Dancing Princesses, Apollo Ten and a Half, Planet Fifty One, One Piece, Despicable Me Two, Cars Two, Cars Three, snow white (+ snow white, snow white and the seven dwarfs, snow white and the seven dwarves, seven dwarfs), 101 dalmatians (+ one hundred and one dalmatians, one hundred and one dalmations, hundred and one dalmatians, one hundred one dalmatians), Eight Crazy Nights (+ eight crazy nights, adam sandlers eight crazy nights), frozen 2 (+ frozen ii, frozen two), big hero 6 (+ big hero six), Happy Feet Two (+ happy feet two), transformers one (+ transformers one, transformers, transformers animated movie), The Three Caballeros (+ three caballeros, three caballeros), Mickey, Donald, Goofy: The Three Musketeers (+ mickey donald goofy the three musketeers, three musketeers, mickey donald goofy the three musketeers, three musketeers, mickeys three musketeers), 9 (+ nine), The Seven Deadly Sins the Movie: Prisoners of the Sky (+ seven deadly sins the movie prisoners of the sky, seven deadly sins prisoners of the sky, seven deadly sins), Jujutsu Kaisen 0 (+ jujutsu kaisen zero), The Twelve Tasks of Asterix (+ twelve tasks of asterix, twelve tasks of asterix), 5 Centimeters per Second (+ five centimeters per second, five centimetres per second), Tarzan II (+ tarzan ii, tarzan two), Bambi II (+ bambi ii, bambi two), Mulan II (+ mulan ii, mulan two), Lady and the Tramp II: Scamp's Adventure (+ lady and the tramp ii scamps adventure, scamps adventure, lady and the tramp ii), toy story 2 (+ toy story two), toy story 3 (+ toy story three), toy story 4 (+ toy story four), toy story 5 (+ toy story five), shrek 2 (+ shrek two), inside out 2 (+ inside out two), moana 2 (+ moana two), zootopia 2 (+ zootopia two), despicable me 3 (+ despicable me three), despicable me 4 (+ despicable me four), kung fu panda 2 (+ kung fu panda two), kung fu panda 3 (+ kung fu panda three), kung fu panda 4 (+ kung fu panda four), incredibles 2 (+ incredibles two), how to train your dragon 2 (+ how to train your dragon two), sing 2 (+ sing two), minions the rise of gru (+ minions the rise of gru, rise of gru, minions rise of gru, minions two)
+dropped: shrek, toy story, trolls, sing, Tangled: Before Ever After, Tinker Bell
 
 == 539 | dreamworks | Name a DreamWorks animated movie
 1-3: shrek, kung fu panda, how to train your dragon
@@ -4651,13 +4651,13 @@ at 70: 121
 gems: Bezoar, Gillyweed, Omnioculars, sneakoscope, blast-ended skrewt, Crumple-Horned Snorkack, puking pastilles, Mimbulus Mimbletonia
 lures: pensieve, remembrall, felix felicis, thestral, niffler, animagus, parseltongue, knight bus
 
-== 565 | wizardwords | Name a wizarding-world word with a double letter
-1-3: Harry Potter, hufflepuff, gryffindor
-4-10: muggle, quidditch, broomstick, butterbeer, diagon alley, Dobby, spell
-11-30: hogwarts express, hippogriff, deathly hallows, forbidden forest, Expelliarmus, Summoning Charm, room of requirement, gringotts, Minerva McGonagall, Neville Longbottom, Bellatrix Lestrange, Ginny Weasley, Luna Lovegood, tom riddle, quaffle, whomping willow, floo powder, Mudblood, seeker, troll
-at 70: 74
-gems: Gillyweed, puking pastilles, fizzing whizzbees, Spellotape, Puffskein, Muffliato, Tarantallegra, Shell Cottage
-lures: remembrall, niffler
+== 565 | z_pop_hero | Name something a superhero wears, carries or uses
+1-3: Cape, Mask, Shield
+4-10: Suit, Sword, Hammer, Belt, Gun, Boots, Gloves
+11-30: Utility belt, Bow and arrow, Helmet, Superpowers, Webs, Tights, Web shooters, Lasso, Armor, Weapon, Batmobile, Spandex, Super strength, Car, Gadgets, Ring, Emblem, Knife, Laser, Goggles
+at 70: 36
+gems: Shark repellent, Earpiece, Knee pads
+lures: Underwear, Trident, Grappling hook, Batarang, Phone booth
 
 == 566 | lotrchars | Name a character from The Lord of the Rings or The Hobbit
 1-3: frodo, gandalf, gollum
@@ -4719,10 +4719,10 @@ lures: farfetchd, mr mime, wobbuffet, unown, bidoof, Shuckle, Dunsparce, Missing
 1-3: squirtle, snorlax, sylveon
 4-10: slowpoke, scyther, sobble, scorbunny, sprigatito, snivy, suicune
 11-30: sandshrew, staryu, starmie, salamence, scizor, swampert, sceptile, seel, slowbro, shinx, shaymin, solgaleo, steelix, sableye, sudowoodo, slowking, sandslash, shellder, serperior, samurott
-at 70: 56
+at 70: 55
 gems: Spinda, Stunfisk, Sigilyph, Spiritomb, Stonjourner, Sandygast, Stakataka, Swalot
 lures: Shuckle
-dropped: wobbuffet
+dropped: wobbuffet, psyduck
 
 == 574 | pokemon | Name a Pokémon that starts with M
 1-3: mewtwo, mew, meowth
@@ -4993,7 +4993,7 @@ lures: speedcubing, Axe throwing, Shin kicking, Toe wrestling, Chess boxing, Che
 at 70: 23
 gems: bandy, Buzkashi, Ball badminton, Beep baseball, Boomerang throwing, Bicycle polo, Big wave surfing, Barefoot water skiing
 lures: bossaball, basque pelota, Bog snorkelling
-dropped: Biathlon Summer, Bush running
+dropped: Biathlon Summer, Bush running, Rink bandy
 
 == 605 | sports | Name a sport that starts with T
 1-3: tennis, track, table tennis
@@ -5002,7 +5002,7 @@ dropped: Biathlon Summer, Bush running
 at 70: 13
 gems: tchoukball, Tejo, Tent pegging, Torball, Throwball, Tower running, Tractor pulling, Tang soo do
 lures: takraw, teqball, tiddlywinks, Toe wrestling
-dropped: Triathlon Sprint
+dropped: Triathlon Sprint, road cycling
 
 == 606 | sports | Name a sport with exactly six letters
 1-3: soccer, tennis, hockey
@@ -5783,15 +5783,13 @@ lures: sea cucumber, horseshoe crab, mantis shrimp, anglerfish
 added: bull shark, Bullhead shark, Bull ray, crocodile shark, Crow shark, Houndshark, smoothhound, Spotted ratfish, sea otter, marine iguana, saltwater crocodile, mantis shrimp, goose barnacle, staghorn coral, Elkhorn coral, Sablefish, Lizardfish, Scorpionfish, Porcupinefish, viperfish, Snailfish, Sheepshead, sea hare, Sea mouse, Sea bunny, Leaf sheep, Sea snail, sea slug, Sea krait, Sea scorpion, Sea louse, Mole crab, Flamingo tongue, Cockatoo squid, firefly squid, Bombay duck, Violet sea snail, Lettuce sea slug, oarfish, sailfish, Stonefish, Rockfish, Tilefish, Filefish, Bannerfish, Spadefish, Cornetfish, Spearfish, Lancetfish, Tripod fish, Flashlight fish, Pinecone fish, Barreleye, horn shark, pyjama shark, epaulette shark, bonnethead, Kitefin shark, shovelnose ray, bottlenose whale, strap toothed whale, Spade-toothed whale, spectacled porpoise, Hooded seal, Ringed seal, frigatebird, sand dollar, sea pen, sea whip, pistol shrimp, Skeleton shrimp, Acorn barnacle, stone crab, Rock crab, Porcelain crab, Arrow crab, cone snail, Top shell, Turban snail, Keyhole limpet, Oyster drill, Bubble snail, Spanish shawl, Shipworm, Blanket octopus, cannonball jellyfish, Crown jellyfish, Compass jellyfish, Barrel jellyfish, Crystal jelly, Thimble jellyfish, portuguese man o war, Mushroom coral, Table coral, tube worm, arrow worm, Spoon worm, Paddle worm, christmas tree worm, coconut crab, Coconut octopus, Pea crab, Olive snail, Butterfish, Milkfish, Milk shark, melon headed whale, Strawberry squid, Flapjack octopus, fried egg jellyfish, Sea biscuit, Sea potato, Sea gooseberry, sea pickle, Sea Egg, peanut worm, Acorn worm, Lettuce coral, Cauliflower corals, hermit crab, fiddler crab, decorator crab, anglerfish, thresher shark, Grenadier, Fusilier, Mandarinfish, Harlequin shrimp, cleaner shrimp, Cleaner wrasse, emperor penguin, by the wind sailor, Gurnard, Sea raven, Sea hen, Sea moth, Sea cockroach, Sea centipede, Sea grasshopper, Smooth trunkfish, Spotted trunkfish, Skunk cleaner shrimp, Sheepshead porgy, Sturgeon poacher, Spotted porcelain crab, Smooth porcelain crab, Smasher mantis shrimp, Spearing mantis shrimp, Spiral wire coral, Spaghetti coral, Sea mushroom, Spaghetti worm, Sand mason worm, Scotch bonnet, Saddle oyster, Sabertooth fish, Sea pork, red soft coral, Sea tomato, Sea gherkin, Spoon clam, Little post horn squid, Sea vase, Sea peach, Strawberry anemone, Sea firefly, Shingle urchin, Monkeyface prickleback, Donkey dung sea cucumber, Owl limpet, Crocodile icefish, Pigfish, Hedgehog seahorse, Camel shrimp, Elephant ear sponge, Pincushion starfish, Bumblebee shrimp, Candy cane shrimp, Pillar coral, Cabbage coral, Carnation coral, Toadstool coral, Leather coral, Sea bat, Pillow star, Bread crumb sponge, wobbegong, electric ray, Eastern fiddler ray, Goosefish, sea lily, Umbrella octopus, Common blanket octopus, Crown Shark, Sea daisy, Sicklefin weasel shark, Porcupine ray, Necklace carpetshark, Common Mushroom Coral, Straight-tooth weasel shark, Daisy stingray, whip rays, Cook's swellshark, Biscuit Skate, Whitetip weasel shark, Slender weasel shark, Whip-lash squid, Porcupine river stingray, headless chicken sea monster, Zipper sandskate, White Thread Fish, Australian weasel shark, Kite Ray, Bowl coral, Elongate carpet shark, Rose Coral, False Peacock Skate, Thin leaf lettuce coral, Carpet sea squirt, Smalleye whip ray, Orange cup coral, Donkey Dung, Crisp pillow coral, Devonshire cup coral, Tall sea pen, Slender sea pen, Hidden cup coral, African pillow coral, Lowrelief Lettuce Coral, Lace coral, Leaf coral, Chinese lettuce coral, False pillow coral, Ivory Tree Coral, Robust Ivory Tree Coral, Fox coral, New Zealand sea tulip, Gelatinous Blanket Octopus, cake sand dollar, Sinuous cup coral, Elongate Mushroom Coral, Distorted Mushroom Coral, Orange roughy, Tulip snail, Lamp shell, Sea orange, Sea tulip, Saucer jelly, Sand-rose anemone, Sea duck, Sand fiddler crab, Sea whip coral, Fox shark, Panther grouper, Hippo tang, Porcupine pufferfish, Sea fox, Sea mink, Sea bear, Sea calf, Sea grape, Sea pansy, Plate coral, Stony Corals, Candy cane coral, Daisy coral, Button polyp, Tree coral, Bamboo coral, Peacock worm, Teddy bear crab, Mushroom jellyfish, Cauliflower jellyfish, Blue button, Bonnet mouth, Viper moray, Telescope fish, Telescope octopus, Barber pole shrimp, Fiddler ray, Banjo ray, Bonnet shell, Crown conch, Mitre shell, Cup and saucer limpet, Auger shell, Screw shell, Tower shell, Spindle shell, Tulip shell, Rice shell, Jingle shell, Wing oyster, Butter clam, Strawberry cockle, Egg cockle, Duck clam, Tusk shell, Duck mussel, Swan mussel, Hound whelk, Scorpion conch, Partridge tun, Tulip cone, Rat cone, Ox heart clam, Sheep nudibranch, Shaggy mouse nudibranch, Striped sea robin, Southern fiddler ray, Sea biscuit urchin, Saucer scallop, Strawberry conch, Shepherd's beaked whale, Southern sea otter, Sailor's choice, Spotted rose snapper, Strawberry grouper, Pom pom crab (+ pom pom crab), Pen shell (+ pen shell, noble pen shell), dugong (+ dugong), Rabbit fish (+ rat fish, ratfish), Scad (+ scad, jack mackerel), Slate-pencil Urchin (+ black sea urchin, lime urchin), Chimaera (+ chimaera, ghost shark, australian ghostshark, whitefish, reperepe, australian ghost shark, plough nose chimaera), Leidy's Comb Jelly (+ sea walnut), crown of thorns starfish (+ crown of thorns), gummy shark (+ gummy shark, spotted estuary smooth hound, spotted smoothhound, australian smooth hound), box jellyfish (+ sea wasp)
 dropped: dolphin, sea squirt, oceanic whitetip, albatross, basking shark, cowrie, Fangtooth, Striking Cuttlefish, Walking anemone, sharpnose shark, Sharpfin houndshark, Sharpsnout stingray, Sharptooth houndshark, Sharpnose Stingray, Sharptooth smooth-hound, Australian sharpnose shark, Brazilian sharpnose shark, Caribbean sharpnose shark, Grey sharpnose shark, Pacific sharpnose shark, Sharpspine Skate, Longnosed Skate, frasers dolphin, Chilean dolphin, Ladoga ringed seal, Blackbelly Skate, Groovebelly stingray, Purplebelly Skate, Roughbelly Skate, Dapplebellied Softnose Skate, Dark-belly skate, Yucatan Skate, Whitedappled Skate, Mustard hill coral, Delicate Ivory Bush Coral, Barabattoia coral
 
-== 699 | elements | Name a chemical element named after a person or a place
-1-3: einsteinium, californium, americium
-4-10: curium, francium, germanium, europium, polonium, nobelium, tennessine
-11-30: copernicium, plutonium, uranium, neptunium, mercury, fermium, mendelevium, rutherfordium, bohrium, berkelium, moscovium, nihonium, oganesson, lawrencium, titanium, helium, thorium, scandium, gallium, livermorium
-at 70: 8
-gems: copper, strontium, magnesium, hafnium, lutetium, holmium, rhenium, gadolinium
-lures: ytterbium
-added: cadmium, iridium, helium (+ helum, heleum, heluim, element 2, hellium, helim, hilium), magnesium (+ magnesiam, magnisium, magnezium, magnesuim, element 12, magnesum, magneseum, magnisum), scandium (+ scandiam, element 21, scandum, skandium, scanduim), titanium (+ titaneum, titanum, titaniam, element 22, titanuim, tytanium), vanadium (+ vanadeum, vanadiam, element 23, vanadum, vandium, venadium, vanaduim), manganese (+ manganeese, maganese, manganise, element 25, manganes, mangenese, manganeze, mangnese), copper (+ coper, copor, element 29, 29cu, cuprum, cooper, coppar), gallium (+ galium, element 31, galliam, gallum, galluim), germanium (+ germaniam, germaneum, element 32, germanum, germainium, germanuim), selenium (+ selinium, seleniam, element 34, selenum, sellenium, selenuim), strontium (+ stronteum, strontiam, element 38, strontum, strontuim, stronsium), yttrium (+ ytrium, yttruim, element 39, yttrum, yitrium, ittrium, yttriam), niobium (+ columbium, element 41, niobum, niobiam, neobium, niobuim), ruthenium (+ ruthenum, vestium, element 44, rutheniam, ruthinium, ruthenuim), palladium (+ paladium, palladiam, element 46, palladum, pallidium, palladuim), tellurium (+ telurium, element 52, tellurum, telluriam, telerium, telluruim, tellerium), cerium (+ element 58, ceriam, cerum, ceruim, serium), promethium (+ promethum, element 61, promethiam, promithium, prometheum, prometium), samarium (+ element 62, samariam, samarum, samaruim, sumarium), europium (+ element 63, europiam, europum, europeum, europuim), gadolinium (+ gadolineum, gadolinum, gadolininum, element 64, gadoliniam, gadolinuim, gadollinium), terbium (+ element 65, terbiam, terbum, terbuim, turbium), holmium (+ element 67, holmiam, holmum, holmuim, holmeum), erbium (+ element 68, erbiam, erbum, erbuim), thulium (+ element 69, thuliam, thulum, thuluim, thullium, tulium), ytterbium (+ yterbium, ytterbuim, yttebium, element 70, ytterbum, ytterbiam, iterbium, yttirbium), lutetium (+ lutecium, element 71, cassiopium, cassiopeium, lutetum, lutetiam, lutitium, lutesium), hafnium (+ hafnum, celtium, element 72, hafniam, hafnuim, halfnium), tantalum (+ tantalium, element 73, tantalam, tantulum, tantelum), rhenium (+ nipponium, element 75, rheniam, rhenum, renium, rhenuim), mercury (+ quicksilver, hydrargyrum, element 80, 80hg, quick silver, mercery, murcury, mercurie, mecury), polonium (+ poloniam, element 84, polonum, polonuim, pollonium, polonium 210), francium (+ element 87, eka cesium, eka caesium, catium, franciam, francum, francuim, fransium), thorium (+ element 90, thoriam, thorum, thoruim, thoreum, thorium 232), uranium (+ uraniam, uraneum, uranuim, element 92, uranum, urainium, uranium 235, uranium 238, enriched uranium, depleted uranium), neptunium (+ element 93, neptuniam, neptunum, neptunuim, neptuneum), plutonium (+ plutoniam, plutonuim, element 94, plutonum, plutoneum, plutonium 239, plutonium 238), americium (+ americum, americiam, element 95, americuim, amerisium, americanium, americium 241), curium (+ element 96, curiam, curum, curuim, cureum), berkelium (+ berkelum, berkeleyum, element 97, 97bk, berkeliam, berkeluim, berkellium, berklium), californium (+ californeum, californiam, element 98, californum, californuim, califonium, californium 252), einsteinium (+ einstenium, einstienium, einsteinum, element 99, 99es, einsteiniam, einstinium, einsteinuim, einsteineum), fermium (+ fermiam, fermum, fermuim, firmium, element 100), mendelevium (+ mendeleevium, mendelevum, mendeleviam, mendelivium, mendelevuim, element 101), nobelium (+ nobelum, nobeliam, nobeluim, nobellium, element 102), lawrencium (+ lawrencum, lawrenciam, lawrencuim, laurencium, lawrensium, element 103), rutherfordium (+ rutherfordum, rutherfordiam, kurchatovium, ruthefordium, rutherforduim, rutherfordeum, element 104), dubnium (+ hahnium, dubniam, dubnum, dubnuim, element 105), seaborgium (+ seaborgum, seaborgiam, seaborguim, seaborgeum, seborgium, element 106), bohrium (+ bohriam, bohrum, bohruim, borium, element 107), hassium (+ hassiam, hassum, hassuim, hasium, element 108), meitnerium (+ meitnerum, mietnerium, meitneriam, meitneruim, meitnirium, mitnerium, element 109), darmstadtium (+ darmstadium, darmstatium, ununnilium, darmstadtiam, darmstadtum, darmstadtuim, element 110), roentgenium (+ rontgenium, roentgenum, unununium, roentgeniam, roentgenuim, rentgenium, element 111), copernicium (+ copernicum, copernecium, ununbium, coperniciam, copernicuim, kopernicium, copernisium, element 112), nihonium (+ nihonum, eka thallium, dvi indium, ununtrium, nihoniam, nihonuim, nihoneum, element 113), flerovium (+ flerovum, ununquadium, fleroviam, flerovuim, fleruvium, florovium, element 114), moscovium (+ muscovium, moscovum, eka bismuth, ununpentium, moscoviam, moscovuim, moskovium, element 115), livermorium (+ livermorum, livermoreium, eka polonium, ununhexium, livermoriam, livermoruim, livermoreum, element 116), tennessine (+ tennesine, tenessine, tennesseine, eka astatine, ununseptium, tennessin, tennessene, tennisine, element 117), oganesson (+ oganeson, organesson, oganessen, eka radon, ununoctium, oganneson, oganessan, oganession, element 118)
-dropped: indium
+== 699 | z_sc_leather | Name something made of leather
+1-3: Shoes, Belt, Jacket
+4-10: Wallet, Boots, Purse, Couch, Car seats, Gloves, Bag
+11-30: Football, Chair, Baseball glove, Hat, Baseball, Pants, Basketball, Saddle, Watch strap, Backpack, Sandals, Skirt, Coat, Whip, Book cover, Dog collar, Steering wheel, Vest, Briefcase, Phone case
+at 70: 73
+gems: Pool cue tip, Shuttlecock, Barber's strop
+lures: Lederhosen, Chaps, Moccasins, Boxing gloves, Eye patch
 
 == 700 | flowers | Name a flower that is also used as a first name
 1-3: rose, lily, daisy
@@ -7020,21 +7018,21 @@ at 70: 51
 gems: Shakuntala Devi, Tom Lehrer, Gladys West, Kovalevskaya, Agnesi, Zu Chongzhi, Danica McKellar, Ulugh Beg
 lures: Hypatia, Zeno, Lewis Carroll
 
-== 853 | ab_theorems | Name a theorem in maths
-1-3: Pythagorean, Fermat's Last Theorem, Fundamental Theorem of Calculus
-4-10: Binomial, Bayes, Fundamental Theorem of Algebra, Mean Value, Central Limit, L'Hopital's Rule, Intermediate Value
-11-30: Fundamental Theorem of Arithmetic, Squeeze, Rolle's, Taylor's, Euler's, Green's, Stokes', Divergence, Chinese Remainder, Fermat's Little, Prime Number, Pigeonhole, Thales's, De Moivre's, Law of Large Numbers, Euclid's, Factor theorem, Polynomial remainder theorem, Law of sines, Law of cosines
-at 70: 81
-gems: Pizza theorem, British flag theorem, Happy Ending, Butterfly, Napoleon's, Tennis racket theorem, Borsuk-Ulam, Hockey-stick identity
-lures: Godel's Incompleteness, Four Color, Hairy Ball, Ham Sandwich, Noether's, Banach-Tarski, Infinite monkey theorem, Poincaré conjecture
+== 853 | z_sc_cloth | Name something made of cloth that isn't clothing (like a flag)
+1-3: Blanket, Towel, Pillow
+4-10: Curtains, Bed sheets, Tablecloth, Couch, Flag, Napkin, Stuffed animal
+11-30: Rug, Bag, Tent, Pillowcase, Teddy bear, Washcloth, Backpack, Rag, Quilt, Handkerchief, Chair, Carpet, Purse, Dish towel, Cushion, Bandana, Doll, Mattress, Umbrella, Face mask
+at 70: 59
+gems: Airbag, Bullfighter's red cloth, Mummy wrappings
+lures: Red carpet, Magic carpet, Sweatband, Tarp
 
-== 854 | ab_constants | Name a mathematical constant (like pi)
-1-3: Pi, e, Golden ratio
-4-10: i, Infinity, Zero, Square root of 2, One, Square root of 3, Ln 2
-11-30: Feigenbaum, Apery's, Catalan's, Silver ratio, Square root of 5, Champernowne, Khinchin's, Plastic number, Chaitin's, Basel constant, One over e, Square root of pi, Golden angle, Aleph-one, Cube root of 2
-at 70: 0
-gems: Kaprekar's constant, Dottie number, Twelfth root of 2, Legendre's constant, Sophomore's dream, Liouville's, Mills', Conway's
-lures: Tau, Euler-Mascheroni, Graham's number, Googol, Googolplex, TREE(3), Aleph-null, Ramanujan's 1729
+== 854 | z_sc_string | Name something with a string, a rope or a chain on it (like a kite)
+1-3: Kite, Yo-yo, Guitar
+4-10: Swing, Necklace, Balloon, Jump rope, Bike, Violin, Boat
+11-30: Leash, Hoodie, Shoes, Bow and arrow, Puppet, Flagpole, Anchor, Fishing rod, Lamp, Bell, Tire swing, Purse, Harp, Well, Blinds, Tent, Ceiling fan, Piano, Sweatpants, Key chain
+at 70: 64
+gems: Tin can telephone, Pen at the bank, Newton's cradle
+lures: Ball and chain, Pull toy, Trapeze, Roller coaster
 
 == 855 | ab_bodyparts | Name an organ, bone or muscle in the human body
 1-3: Heart, Brain, Lungs
@@ -7044,13 +7042,13 @@ at 70: 79
 gems: Mesentery, Atlas, Vomer, Pisiform, Palmaris longus, Buccinator, Islets of Langerhans, Pineal gland
 lures: Spleen, Appendix, Tongue, Coccyx, Stapes, Sartorius, Masseter, Hyoid
 
-== 856 | ab_chess | Name a chess opening
-1-3: Sicilian, Queen's Gambit, London
-4-10: Ruy Lopez, Italian, King's Gambit, French, Caro-Kann, King's Indian, English
-11-30: Scandinavian, Scotch, Vienna, Dutch, Slav, Nimzo-Indian, Grunfeld, Pirc, Alekhine, Catalan, Petrov, Najdorf, Dragon, Queen's Gambit Declined, Queen's Gambit Accepted, Danish Gambit, Evans Gambit, Smith-Morra Gambit, Philidor, Reti
-at 70: 64
-gems: Frankenstein-Dracula, Fishing Pole, Black Knights' Tango, Pterodactyl, Noah's Ark Trap, Intercontinental Ballistic Missile Gambit, Fort Knox, Hillbilly Attack
-lures: Fried Liver, Bongcloud, Stafford Gambit, Englund Gambit, Hippopotamus, Grob, Orangutan, Halloween Gambit
+== 856 | z_sp_bball | Name something you'd see on a basketball court or at a basketball game
+1-3: Basketball, Hoop, Players
+4-10: Net, Referee, Coach, Fans, Scoreboard, Cheerleaders, Backboard
+11-30: Whistle, Jerseys, Shoes, Bench, Popcorn, Bleachers, Mascot, Water bottle, Three-point line, Free throw line, Wood floor, Slam dunk, Hot dogs, Seats, Shorts, Lights, Clock, Lines, Shot clock, Camera
+at 70: 70
+gems: Possession arrow, Ball boy, Seat cushion, Warm-up shirts, Ankle tape
+lures: Scorer's table, Pole, Reporter, Ice cream, Face paint, Confetti
 
 == 857 | ab_typefaces | Name a typeface or font
 1-3: Times New Roman, Arial, Comic Sans
@@ -8652,13 +8650,13 @@ at 70: 0
 gems: Hunza Valley, Glen Coe, Lauterbrunnen Valley, Lamar Valley, Kathmandu Valley, Barossa Valley
 lures: 
 
-== 1057 | y_g_dam | Name a dam
-1-3: Hoover Dam, Three Gorges Dam, Grand Coulee Dam
-4-10: Aswan Dam, Glen Canyon Dam, Itaipu, Bonneville Dam, Oroville Dam, Kariba Dam, Shasta Dam
-11-30: Hetch Hetchy, Fort Peck Dam, Roosevelt Dam, Folsom Dam, Grand Ethiopian Renaissance Dam, The Dalles Dam, Wilson Dam, Norris Dam, Mosul Dam, Garrison Dam, Tarbela Dam, Guri Dam, Mangla Dam, Conowingo Dam
-at 70: 0
-gems: Verzasca Dam, Ataturk Dam, Bhakra Dam, Dworshak Dam, Afsluitdijk
-lures: 
+== 1057 | z_g_desert | Name something you'd see in a desert
+1-3: Sand, Cactus, Camel
+4-10: Sand dunes, Snake, Sun, Lizard, Scorpion, Tumbleweed, Rocks
+11-30: Oasis, Pyramids, Rattlesnake, Vulture, Water, Coyote, Mirage, Palm trees, Mountains, Sandstorm, Bones, Skull, Heat waves, People, Road, Plants, Snakeskin, Tortoise, Spider, Birds
+at 70: 92
+gems: Fulgurite, Slot canyon, Desert rose
+lures: Dead animals, Horned lizard, Thorns, Mesa, Salt flats
 
 == 1058 | y_g_islus | Name an island in the United States
 1-3: Maui, Oahu, Hawaii
@@ -9056,7 +9054,7 @@ lures:
 1-3: Ohio State, Penn State, Michigan State University
 4-10: Florida State, Arizona State, San Diego State, LSU, Iowa State, Kansas State, Oklahoma State
 11-30: Mississippi State, Oregon State, NC State, Washington State, Colorado State, Utah State University, Boise State, Fresno State, Georgia State, San Jose State, Kent State, Texas State, Ball State University, Wichita State, Appalachian State, Montana State, Jackson State, Morgan State, Illinois State University, Indiana State
-at 70: 26
+at 70: 30
 gems: Coppin State, Chico State, Minot State, Valdosta State, Delta State, Weber State, Alcorn State
 lures: united states military academy, united states naval academy
 added: Penn State Harrisburg, Penn State Abington, Penn State Altoona, Penn State Berks, Penn State Brandywine, Penn State DuBois, Penn State Fayette, Penn State Great Valley, Penn State Greater Allegheny, Penn State Hazleton, Penn State Lehigh Valley, Penn State Mont Alto, Penn State New Kensington, Penn State Schuylkill, Penn State Scranton, Penn State Shenango, Penn State Wilkes-Barre, Penn State York, Penn State World Campus, Penn State Dickinson Law, Penn State College of Medicine, Ohio State Lima, Ohio State Mansfield, Ohio State Marion, Ohio State Newark, Ohio State ATI, Kent State Stark, Kent State Tuscarawas, Kent State Trumbull, Kent State Salem, Kent State Ashtabula, Kent State East Liverpool, Kent State Geauga, Wright State Lake Campus, Clark State College, Edison State Community College, Rhodes State College, Terra State Community College, Zane State College, North Central State College, Southern State Community College, Northwest State Community College, Washington State Community College, Cleveland State Community College, Columbia State Community College, Dyersburg State Community College, Jackson State Community College, Northeast State Community College, Bevill State Community College, Drake State Community and Technical College, Ingram State Technical College, Reid State Technical College, Snead State Community College, George C Wallace State Community College, South Georgia State College, Augusta State University, North Georgia College and State University, Macon State College, Gainesville State College, Darton State College, Bainbridge State College, South Florida State College, LSU Shreveport, LSU Alexandria, Louisiana State University Eunice, LSU Health Sciences Center, Lamar State College Port Arthur, Lamar State College Orange, Texas State Technical College, Sul Ross State University Rio Grande College, Connors State College, Carl Albert State College, Eastern Oklahoma State College, Oklahoma State University Tulsa, Oklahoma State University Institute of Technology, Oklahoma State University Oklahoma City, Oklahoma State University Center for Health Sciences, Kansas State Polytechnic, Missouri State University West Plains, State Fair Community College, Arkansas State University Beebe, Arkansas State University Mid-South, Arkansas State University Newport, Arkansas State University Three Rivers, Arkansas State University Mountain Home, Metropolitan State University, Minnesota State Community and Technical College, Connecticut State Community College, Colorado State University Global, Washington State University Tri-Cities, Washington State University Vancouver, Washington State University Spokane, Washington State University Everett, New Mexico State University Alamogordo, New Mexico State University Carlsbad, New Mexico State University Grants, Dona Ana Community College, North Dakota State College of Science, Utah State University Eastern, Kearney State College, Florida State University Panama City, Arizona State University West, Arizona State University Polytechnic, Ohio State University College of Medicine, Michigan State University College of Law, UAlbany, Buffalo, SUNY Old Westbury, SUNY Canton, SUNY Cobleskill, SUNY Delhi, SUNY Maritime, SUNY Polytechnic, SUNY ESF, SUNY Optometry, SUNY Broome, SUNY Orange, SUNY Ulster, SUNY Adirondack, SUNY Schenectady, SUNY Sullivan, SUNY Jefferson, SUNY Herkimer, SUNY Clinton, SUNY Fulton Montgomery, SUNY Columbia Greene, SUNY Tompkins Cortland, SUNY North Country, Wayne State University School of Medicine, Arizona State University Online, Mississippi State University Meridian, LSU (+ lsu, lsu university, lsu college, l s u), Missouri Southern (+ missouri southern), Missouri Western (+ missouri western), Harris-Stowe (+ harris stowe), Castleton (+ castleton, castleton university), SUNY Purchase (+ suny purchase, purchase, purchase college), SUNY Potsdam (+ suny potsdam, potsdam, crane school of music), SUNY Morrisville (+ suny morrisville, morrisville), SUNY (+ suny, suny university, suny college, s u n y), Grambling (+ grambling, grambling university, grambling college, gsu grambling)
@@ -9193,7 +9191,7 @@ lures:
 1-3: New York City, London, Paris
 4-10: Boston, Washington, D.C., Chicago, Tokyo, Los Angeles, San Francisco, Moscow
 11-30: Berlin, Toronto, Philadelphia, Madrid, Rome, Seoul, Atlanta, Barcelona, Beijing, Shanghai, Hong Kong, Mexico City, Montreal, Athens, Singapore, Milan, Vienna, Amsterdam, Prague, Stockholm
-at 70: 14
+at 70: 22
 gems: Pyongyang, Tashkent, Glasgow, Rennes, Medellin, Nuremberg, Samara, Baku
 lures: 
 
@@ -11357,9 +11355,10 @@ lures:
 1-3: snake, giraffe, eagle
 4-10: mouse, horse, antelope, turtle, whale, goose, coyote
 11-30: moose, beetle, rattlesnake, bald eagle, blue whale, killer whale, mole, gazelle, porcupine, centipede, ape, tortoise, porpoise, manatee, mongoose, dove, crane, millipede, chimpanzee, thylacine
-at 70: 198
+at 70: 197
 gems: dhole, american crocodile, dwarf sperm whale, white tailed eagle, ridley turtle
 lures: okapie, narwhale, axolotle
+dropped: king cobra
 
 == 1394 | allanimals | Name an animal whose name ends in R
 1-3: bear, tiger, otter
@@ -11424,14 +11423,16 @@ lures:
 at 70: 70
 gems: Arachnid, Cephalopod, Annelid
 lures: 
+dropped: kinglet
 
 == 1402 | allanimals | Name an animal whose name ends in S
 1-3: octopus, walrus, bass
 4-10: hippopotamus, platypus, rhinoceros, Praying mantis, albatross, tyrannosaurus, Stegosaurus
 11-30: largemouth bass, Brontosaurus, colobus, ibis, sea bass, Brachiosaurus, Spinosaurus, Ankylosaurus, slow loris, orchid mantis, blue ringed octopus, daddy longlegs, nautilus, Bull ants, Triceratops, black cockatoos, kissing bugs, thrips, Pug
-at 70: 60
+at 70: 59
 gems: Allosaurus, mimic octopus, Diplodocus, smallmouth bass
 lures: 
+dropped: king crab
 
 == 1403 | allanimals | Name an animal whose name ends in W or X
 1-3: fox, cow, crow
@@ -13318,8 +13319,8 @@ lures:
 1-3: coffee, latte, hot chocolate
 4-10: muffin, iced coffee, donut, croissant, frappuccino, bagel, tea
 11-30: espresso, cookie, cappuccino, water, matcha, cake pop, hot coffee, mocha, iced latte, chai, pastry, macchiato, cold brew, scone, breakfast sandwich, brownie, americano, lemonade, smoothie, refresher
-at 70: 87
-gems: cortado, flat white, affogato, biscotti, london fog, nitro cold brew
+at 70: 88
+gems: cortado, affogato, biscotti, london fog, nitro cold brew
 lures: 
 
 == 1639 | y_dunkfood | Name something you dunk in milk, coffee, tea or hot chocolate
@@ -13878,8 +13879,8 @@ lures:
 1-3: strawberry banana, mango, strawberry
 4-10: banana, chocolate, berry, vanilla, blueberry, green, pineapple
 11-30: peach, orange, oreo, peanut butter, raspberry, kiwi, tropical, watermelon, spinach, acai, coffee, mango pineapple, kale, pina colada, avocado, cherry, shamrock, protein, peanut butter cup, triple berry
-at 70: 80
-gems: matcha, malted, date shake, mango lassi, golden milk, beet, spirulina
+at 70: 81
+gems: matcha, date shake, mango lassi, golden milk, beet, spirulina
 lures: 
 
 == 1709 | y_lemonadeflavor | Name a flavor of lemonade, iced tea or sports drink
@@ -15990,7 +15991,7 @@ lures:
 1-3: SpongeBob SquarePants, iCarly, Drake & Josh
 4-10: Victorious, The Loud House, PAW Patrol, Dora the Explorer, Avatar: The Last Airbender, The Fairly OddParents, Rugrats
 11-30: Henry Danger, The Thundermans, Blue's Clues, Jimmy Neutron, Danny Phantom, Big Time Rush, Zoey 101, Hey Arnold!, Sam & Cat, Go, Diego, Go!, Kenan & Kel, Ned's Declassified School Survival Guide, Bubble Guppies, Wonder Pets, The Backyardigans, All That, Game Shakers, Peppa Pig, The Casagrandes, Ni Hao, Kai-Lan
-at 70: 0
+at 70: 10
 gems: Rocko's Modern Life, Aaahh!!! Real Monsters, The Angry Beavers, Clarissa Explains It All, Legends of the Hidden Temple, ChalkZone
 lures: 
 
@@ -16286,7 +16287,7 @@ lures:
 1-3: Let It Go, How Far I'll Go, We Don't Talk About Bruno
 4-10: Hakuna Matata, You've Got a Friend in Me, Circle of Life, Under the Sea, Do You Want to Build a Snowman?, Into the Unknown, A Whole New World
 11-30: Part of Your World, Be Our Guest, You're Welcome, I'll Make a Man Out of You, Surface Pressure, Remember Me, Can You Feel the Love Tonight, When You Wish Upon a Star, For the First Time in Forever, Beauty and the Beast, Friend Like Me, Bibbidi-Bobbidi-Boo, I Just Can't Wait to Be King, A Spoonful of Sugar, Supercalifragilisticexpialidocious, Reflection, The Bare Necessities, I See the Light, Colors of the Wind, Heigh-Ho
-at 70: 0
+at 70: 37
 gems: Cruella de Vil, Poor Unfortunate Souls, Whistle While You Work, Almost There, Chim Chim Cher-ee, Once Upon a Dream
 lures: 
 
@@ -16693,7 +16694,7 @@ lures:
 == 2060 | y_n_emma | Name a famous person called Emma, Emily or Emilia
 1-3: Emma Watson, Emma Stone, Emma Roberts
 4-10: Emily Blunt, Emily Dickinson, Emma Chamberlain, Emma Thompson, Emilia Clarke, Emma Myers, Emma Raducanu
-11-30: Emily Brontë, Emma Mackey, Emma Corrin, Emily Deschanel, Emma Bunton, Emily Post, Emma Lazarus
+11-30: Emily Brontë, Emma Mackey, Emma Corrin, Emily Deschanel, Emma Bunton, Emily Post, Emma Lazarus, Emily Ratajkowski, Emily Osment
 at 70: 0
 gems: Emily Davison, Emma Kenney, Emma Coburn, Emily Mortimer
 lures: 
@@ -17566,7 +17567,7 @@ lures:
 1-3: window, glass, water
 4-10: plastic wrap, plastic bag, bottle, ice, tape, air, windshield
 11-30: fish tank, door, goggles, magnifying glass, bubble, jar, phone case, contact lens, vase, ghost, telescope, lens, light bulb, jellyfish, shower door, diamond, Plastic, sunglasses, binoculars, plastic cup
-at 70: 21
+at 70: 23
 gems: glass frog, raindrop, cellophane, glasswing butterfly, quartz, X-ray, glass-bottom boat, prism
 lures: 
 
@@ -18404,8 +18405,8 @@ lures:
 1-3: heartbeat, weight, height
 4-10: blood pressure, temperature, ears, eyes, throat, reflexes, lungs
 11-30: mouth, blood, pulse, hearing, stomach, knees, teeth, back, nose, skin, tonsils, bones, neck, tongue, stethoscope, thermometer, scale, Shot, Needle, vaccines
-at 70: 17
-gems: growth chart, lymph nodes, posture, belly button, oxygen level, BMI, allergies, moles
+at 70: 18
+gems: growth chart, lymph nodes, posture, belly button, oxygen level, allergies, moles
 lures: 
 
 == 2273 | y_sc_head | Name something on your face or head
@@ -18900,8 +18901,8 @@ lures:
 1-3: soap, mop, broom
 4-10: sponge, vacuum, water, bleach, Windex, paper towels, rag
 11-30: Lysol, bucket, duster, Clorox wipes, dish soap, Swiffer, washing machine, dishwasher, scrub brush, towel, Febreze, detergent, dustpan, gloves, vinegar, hose, Mr. Clean, Magic Eraser, baking soda, Pledge
-at 70: 37
-gems: squeegee, steel wool, toothbrush, feather duster, lint roller, chamois, pressure washer, microfiber cloth
+at 70: 40
+gems: squeegee, steel wool, lint roller, chamois, pressure washer, microfiber cloth
 lures: 
 
 == 2335 | y_sc_rusts | Name something that can rust
@@ -19405,8 +19406,8 @@ lures:
 1-3: triangle, tricycle, the Three Little Pigs
 4-10: Three Musketeers, blind mice, traffic light, Goldilocks's bears, strikes in baseball, triplets, three-leaf clover
 11-30: wishes, tripod, Neapolitan ice cream, fork, the Three Stooges, ghosts in A Christmas Carol, hat trick, primary colors, trilogy, meals, stool, Triceratops, medals, Wise Men, Rice Krispies elves, states of matter, Pyramids of Giza, ABC, branches of government, triathlon
-at 70: 35
-gems: fidget spinner, Cerberus, musketeers, ceiling fan blades, three-ring circus, Powerpuff Girls, rock-paper-scissors, Triforce
+at 70: 36
+gems: fidget spinner, Cerberus, musketeers, ceiling fan blades, three-ring circus, rock-paper-scissors, Triforce
 lures: 
 
 == 2398 | y_sc_spiral | Name something with a spiral or a swirl in it
@@ -20008,7 +20009,7 @@ lures:
 1-3: Michael Jordan, Scottie Pippen, Dennis Rodman
 4-10: Derrick Rose, Zach LaVine, DeMar DeRozan, Lonzo Ball, Jimmy Butler, Joakim Noah, Steve Kerr
 11-30: Alex Caruso, Coby White, Dwyane Wade, Nikola Vucevic, Patrick Williams, Lauri Markkanen, Luol Deng, Toni Kukoc, Pau Gasol, Horace Grant, Rajon Rondo, Ben Gordon, Carlos Boozer, Wendell Carter Jr, Kirk Hinrich, Nate Robinson, John Paxson, Ayo Dosunmu, Tyson Chandler, Luc Longley
-at 70: 6
+at 70: 11
 gems: Bob Love, Artis Gilmore, Bill Wennington, George Gervin
 lures: 
 
@@ -20540,21 +20541,21 @@ at 70: 0
 gems: W. G. Grace, Garfield Sobers, Viv Richards, Muttiah Muralitharan, Kapil Dev, Rashid Khan, Harmanpreet Kaur, Jack Hobbs
 lures: 
 
-== 2539 | y_sp_volleyer | Name a famous volleyball player
-1-3: Kerri Walsh Jennings, Misty May-Treanor, Karch Kiraly
-4-10: Yuji Nishida, Yuki Ishikawa, Jordan Larson, Phil Dalhausser, Ran Takahashi, April Ross, Jordan Thompson
-11-30: Earvin N'Gapeth, Wilfredo León, Kelsey Robinson, TJ DeFalco, Taylor Crabb, Alix Klineman, Bartosz Kurek, Giba, Paola Egonu, Zhu Ting, Matt Anderson, Kim Yeon-koung, Gabrielle Reece, Lexi Rodriguez, Taryn Kloth, Kristen Nuss, Aaron Russell, Micah Christenson, Kelly Cheng
-at 70: 0
-gems: Regla Torres, Sinjin Smith, Flo Hyman, Ivan Zaytsev, Logan Tom, Lang Ping, Anders Mol, Tijana Bošković
-lures: 
+== 2539 | z_sp_schoolgym | Name something you'd find in a school gym
+1-3: Basketball, Basketball hoop, Balls
+4-10: Bleachers, Volleyball, Mats, Dodgeball, Volleyball net, Students, Gym teacher
+11-30: Weights, Jump rope, Soccer ball, Climbing rope, Coach, Scoreboard, Cones, Football, Locker room, Whistle, Lockers, Treadmill, Sneakers, Hula hoop, Dumbbells, Floor, Rock climbing wall, Water fountain, Basketball court, Basketball players
+at 70: 102
+gems: Sit-and-reach box, Pump needle, Ball stuck in the rafters
+lures: Fire extinguisher, Exit sign, Trophy case, Janitor, First aid kit, Fire alarm, Ice pack, Air pump
 
-== 2540 | y_sp_racketstar | Name a famous table tennis, badminton or squash player
-1-3: Ma Long, Fan Zhendong, Lin Dan
-4-10: Viktor Axelsen, P. V. Sindhu, Lee Chong Wei, Hugo Calderano, Timo Boll, Kento Momota, Saina Nehwal
-11-30: Lily Zhang, Félix Lebrun, Kanak Jha, Truls Möregårdh, Jan-Ove Waldner, Wang Chuqin, Sun Yingsha, Carolina Marín, Zhang Jike, An Se-young, Tai Tzu-ying, Chen Long, Tomokazu Harimoto, Mima Ito, Nicol David, Jahangir Khan, Lakshya Sen, Chen Meng, Taufik Hidayat, Deng Yaping
-at 70: 0
-gems: Jansher Khan, Ali Farag, Ding Ning, Xu Xin, Peter Gade, Gail Emms, Marty Reisman, Ichiro Ogimura
-lures: 
+== 2540 | z_sp_fuel | Name something an athlete might eat or drink before, during or after a game
+1-3: Water, Gatorade, Banana
+4-10: Protein bar, Protein shake, Pasta, Granola bar, Orange slices, Powerade, Chicken
+11-30: Energy drink, Fruit, Pizza, Apple, Sandwich, Spaghetti, Energy bar, Trail mix, Chocolate milk, Burger, Steak, Eggs, Sports drink, Nuts, Rice, Smoothie, Yogurt, Peanut butter and jelly sandwich, Bagel, Oatmeal
+at 70: 84
+gems: Mustard, Beet juice, Tart cherry juice
+lures: Pickle juice, Coconut water, Sunflower seeds, Uncrustables, Energy gel, Slushie, Pedialyte, Granola
 
 == 2541 | y_sp_gamer | Name a famous esports player or competitive gamer
 1-3: Faker, Bugha, Ninja
@@ -20564,13 +20565,13 @@ at 70: 0
 gems: Boxer, Daigo Umehara, Billy Mitchell, Serral, Fatal1ty, Scarlett, f0rest, Tokido
 lures: 
 
-== 2542 | y_sp_climber | Name a famous rock climber or mountaineer
-1-3: Alex Honnold, Edmund Hillary, Tenzing Norgay
-4-10: Tommy Caldwell, George Mallory, Magnus Midtbø, Adam Ondra, Janja Garnbret, Chris Sharma, Lynn Hill
-11-30: Reinhold Messner, Bear Grylls, Emily Harrington, Ashima Shiraishi, Conrad Anker, Jimmy Chin, Kilian Jornet, Toby Roberts, Nirmal Purja, Brooke Raboutou, Aron Ralston, Colin Duffy, Sam Watson, Junko Tabei, Royal Robbins, Warren Harding, Natalia Grossman, Erik Weihenmayer, Marc-André Leclerc, Dean Potter
-at 70: 0
-gems: Aleksandra Mirosław, Beth Rodden, Jerzy Kukuczka, Gerlinde Kaltenbrunner, Ueli Steck, Chris Bonington, Walter Bonatti, Fanny Bullock Workman
-lures: 
+== 2542 | z_sp_hiker | Name something a hiker or mountain climber would carry or wear
+1-3: Backpack, Hiking boots, Water bottle
+4-10: Water, Rope, Hat, Food, Jacket, Snacks, Map
+11-30: Tent, Compass, Walking stick, Gloves, Sunscreen, Helmet, Sunglasses, Flashlight, First aid kit, Shoes, Socks, Phone, Harness, Pickaxe, Ice axe, Bug spray, Granola bar, Trail mix, Knife, Coat
+at 70: 100
+gems: Bear bell, Moleskin, Signal mirror
+lures: Flare, Duct tape, Journal, Selfie stick, Hand warmers, CamelBak, Multi-tool, Water filter
 
 == 2543 | y_sp_strong | Name a famous strongman, weightlifter or bodybuilder
 1-3: Arnold Schwarzenegger, Hafþór Björnsson, Eddie Hall
@@ -20580,29 +20581,29 @@ at 70: 0
 gems: Paul Anderson, Louis Cyr, Katie Sandwina, Jón Páll Sigmarsson, Naim Süleymanoğlu, Hidilyn Diaz, Vasily Alekseyev, Sarah Robles
 lures: 
 
-== 2544 | y_sp_riderrow | Name a famous horse rider, jockey or rower
-1-3: Frankie Dettori, Zara Tindall, Charlotte Dujardin
-4-10: Steve Redgrave, Helen Glover, Princess Anne, Jessica Springsteen, Bill Shoemaker, Matthew Pinsent, Mary King
-11-30: Katherine Grainger, Lester Piggott, Red Pollard, Isabell Werth, Rachael Blackmore, Mike Smith, Victor Espinoza, John Velazquez, Ellen MacArthur, Ben Ainslie, McLain Ward, Nick Skelton, Tony McCoy, Eddie Arcaro, Julie Krone, Kent Farrington, Angel Cordero, Laura Collett, Beezie Madden
-at 70: 0
-gems: Isaac Murphy, Charlotte Fry, Lis Hartel, Hiroshi Hoketsu, Mahe Drysdale, Greg Searle, Robin Knox-Johnston, Jimmy Winkfield
-lures: 
+== 2544 | z_sp_soccer | Name something you'd see at a soccer game
+1-3: Soccer ball, Goal, Players
+4-10: Goalkeeper, Referee, Fans, Net, Grass, Cleats, Coach
+11-30: Shin guards, Jerseys, Red card, Yellow card, Whistle, Corner flag, Scoreboard, Water bottle, Socks, Bleachers, Flags, Orange slices, Parents, Cones, Lines, Bench, Kids, Goalie gloves, Shorts, Folding chairs
+at 70: 64
+gems: Coin toss, Tifo, Penalty spot, Player escorts, Pennant
+lures: Goal line, VAR screen, Vanishing spray, Ball boy, Stretcher
 
-== 2545 | y_sp_fencedart | Name a famous fencer, archer, darts or snooker player
-1-3: Luke Littler, Ronnie O'Sullivan, Phil Taylor
-4-10: Michael van Gerwen, Luke Humphries, Brady Ellison, Lee Kiefer, Fallon Sherrock, Stephen Hendry, Judd Trump
-11-30: Efren Reyes, Geena Davis, Ibtihaj Muhammad, John Higgins, Mark Selby, Steve Davis, Kim Woo-jin, Michael Smith, Gary Anderson, Raymond van Barneveld, Peter Wright, Mariel Zagunis, Ding Junhui, Neil Robertson, Eric Bristow, Jimmy White, Rob Cross, Alexander Massialas, Miles Chamley-Watson, Mark Williams
-at 70: 0
-gems: Jeanette Lee, Minnesota Fats, Bebe Vio, Willie Mosconi, Valentina Vezzali, Dennis Taylor, Edoardo Mangiarotti, An San
-lures: 
+== 2545 | z_sp_baseball | Name something you'd see at a baseball game
+1-3: Bat, Baseball, Hot dogs
+4-10: Glove, Players, Bases, Pitcher, Umpire, Fans, Home plate
+11-30: Peanuts, Catcher, Hats, Helmet, Popcorn, Scoreboard, Home run, Dugout, Bleachers, Jerseys, Batter, Grass, Dirt, Cleats, Foul ball, Pitcher's mound, Coach, Soda, Seats, Mascot
+at 70: 66
+gems: Pitch clock, Rally cap, Radar gun, Infield drag, Home run sculpture
+lures: On-deck circle, Batting cage, Batting donut, Rosin bag, Eye black, Line-up card
 
-== 2546 | y_sp_sumo | Name a famous sumo wrestler, Olympic wrestler or judo fighter
-1-3: Dan Gable, Jordan Burroughs, Akebono
-4-10: Hakuho, Gable Steveson, Teddy Riner, Ronda Rousey, Kurt Angle, Cael Sanderson, Konishiki
-11-30: Kyle Snyder, Helen Maroulis, Asashoryu, Rulon Gardner, Alexander Karelin, Terunofuji, Spencer Lee, Hoshoryu, Kyle Dake, Onosato, David Taylor, Aaron Brooks, Tamyra Mensah-Stock, Kayla Harrison, Brock Lesnar, Kakuryu, Kisenosato, John Smith, Takakeisho
-at 70: 0
-gems: Chiyonofuji, Taiho, Musashimaru, Takanohana, Mijaín López, Kaori Icho, Vinesh Phogat, Tochinoshin
-lures: 
+== 2546 | z_sp_football | Name something you would use or wear to play American football
+1-3: Helmet, Shoulder pads, Football
+4-10: Cleats, Jersey, Mouthguard, Gloves, Pants, Socks, Knee pads
+11-30: Face mask, Belt, Water bottle, Field, Goal post, Wristband, Chin strap, Athletic cup, Thigh pads, Kicking tee, Elbow pads, Shorts, Flags, Headband, Eye black, Undershirt, Hip pads, Visor, Towel, Compression shorts
+at 70: 35
+gems: Helmet radio, Kicking net, Stickum, Cowboy collar
+lures: Tail pad, Under-helmet cap, Shoelaces, Long underwear, Pylons, Play clock
 
 == 2547 | y_sp_announcer | Name a famous sports announcer or sports TV host
 1-3: Stephen A. Smith, Tony Romo, Al Michaels
@@ -20720,7 +20721,7 @@ lures:
 1-3: Pelé, Neymar, Ronaldinho
 4-10: Ronaldo, Marta, Kaká, Rivaldo, Cafu, Marcelo, Casemiro
 11-30: Rodri, Pedri, Gavi, Raphinha, Richarlison, Fred, Ederson, Fabinho, Hulk, Xavi, Isco, Deco, Pepe, Nani, Antony, Endrick, Rodrygo, Alisson, Vitinha, Jorginho
-at 70: 14
+at 70: 18
 gems: Tostão, Formiga, Dunga
 lures: 
 
@@ -20916,13 +20917,13 @@ at 70: 0
 gems: CFR Cluj, Widzew Łódź, Bohemians 1905, Raków Częstochowa, Rapid București, Rijeka, Levski Sofia, Aris
 lures: 
 
-== 2586 | y_sp_club_nordic | Name a soccer club from Sweden, Norway, Denmark, Finland or Iceland
-1-3: FC Copenhagen, Malmö FF, Bodø/Glimt
-4-10: Rosenborg, Molde, Midtjylland, Brøndby, AIK, Hammarby, Djurgården
-11-30: IFK Göteborg, HJK Helsinki, Häcken, Brann, Nordsjælland, AGF, Vålerenga, Viking, Elfsborg, Lillestrøm, Randers, AaB, Silkeborg, Helsingborg, Norrköping
-at 70: 0
-gems: Östersund, Stjarnan, Valur, KR Reykjavik, Kuopion Palloseura, Víkingur, Rosengård, Tromsø
-lures: 
+== 2586 | z_sp_tennis | Name something you'd see at a tennis match
+1-3: Tennis ball, Racket, Net
+4-10: Players, Court, Umpire, Fans, Ball boy, Skirt, Scoreboard
+11-30: Lines, Water bottle, Shoes, Bleachers, Headband, Towels, Umpire's chair, Hats, Coach, Trophy, Serve, Seats, Bench, Line judge, Grass, Sunglasses, Wristband, Polo shirt, Shorts, White clothes
+at 70: 58
+gems: Net strap, Vibration dampener, Royal box, Hawk-Eye, Overgrip
+lures: Net post, Racket strings, Ball machine, Ponytail, Rain cover, Scorecard
 
 == 2587 | y_sp_club_asia | Name a soccer club from Asia, Africa or Australia
 1-3: Al-Nassr, Al-Hilal, Al-Ittihad
@@ -21004,13 +21005,13 @@ at 70: 0
 gems: Brawn GP, Tyrrell, Minardi, Benetton, Chip Ganassi Racing, Trackhouse Racing, Jaguar, March
 lures: 
 
-== 2597 | y_sp_cycteam | Name a professional cycling team
-1-3: UAE Team Emirates, Visma-Lease a Bike, Ineos Grenadiers
-4-10: EF Education-EasyPost, Movistar, Lidl-Trek, Soudal Quick-Step, Red Bull-Bora-Hansgrohe, US Postal, Israel-Premier Tech
-11-30: Astana, Alpecin-Deceuninck, Groupama-FDJ, Cofidis, AG2R, Bahrain Victorious, Lotto, Jayco AlUla, BMC Racing, Garmin, Picnic PostNL
-at 70: 0
-gems: Mapei, Euskaltel-Euskadi, Molteni, La Vie Claire, Phonak, Uno-X Mobility, Canyon-SRAM, 7-Eleven
-lures: 
+== 2597 | z_sp_gym | Name something you would use or wear for gymnastics, dance or cheerleading
+1-3: Leotard, Pom poms, Tutu
+4-10: Ballet shoes, Mat, Balance beam, Tights, Skirt, Shoes, Uniform
+11-30: Hair bow, Trampoline, Uneven bars, Leggings, Tap shoes, Music, Chalk, Hair tie, Shorts, Socks, Megaphone, Ribbon, Makeup, Water bottle, Costume, Bun, Vault, Glitter, Crop top, Tank top
+at 70: 42
+gems: Rhythmic clubs, Stunt stand, Marley floor, Wedge mat, Taps
+lures: Toe pads, Hairnet, Body glitter, Climbing rope, Rosin, Leg stretcher
 
 == 2598 | y_sp_esteam | Name an esports team or gaming organization
 1-3: FaZe Clan, 100 Thieves, T1
@@ -21256,7 +21257,7 @@ lures:
 1-3: bat, glove, ball
 4-10: helmet, cleats, hat, jersey, bases, pants, catcher's mask
 11-30: batting gloves, chest protector, shin guards, socks, belt, home plate, tee, catcher's mitt, sunflower seeds, eye black, cup, pitching machine, sunglasses, softball, scorebook, pine tar, sliding shorts, bat bag, water bottle, bubble gum
-at 70: 3
+at 70: 8
 gems: donut, rosin bag, fungo bat, pitcher's rubber, elbow guard, stirrups, bat grip tape, glove oil
 lures: 
 
@@ -21593,7 +21594,7 @@ lures:
 1-3: baseball, basketball, football
 4-10: softball, javelin, shot put, discus, frisbee, darts, bowling
 11-30: dodgeball, cornhole, hammer throw, water polo, handball, horseshoes, disc golf, cricket, rugby, lacrosse, axe throwing, boomerang throwing, bocce, judo, netball, ring toss, tee ball, rounders, wiffle ball, flag football
-at 70: 4
+at 70: 9
 gems: caber toss, quoits, molkky, club throw, petanque
 lures: 
 
@@ -21699,8 +21700,8 @@ dropped: Women's Cricket, Women's football, Women's ice hockey, Women's rugby, W
 1-3: freeze tag, tag, tv tag
 4-10: flashlight tag, sharks and minnows, cops and robbers, laser tag, duck duck goose, manhunt, stuck in the mud
 11-30: capture the flag, red rover, octopus tag, zombie tag, freeze dance tag, hide and seek tag, ball tag, shadow tag, chain tag, british bulldog, what time is it mr fox, everybody's it, red light green light, reverse tag, toilet tag, blob tag, partner tag, cat and mouse, ghost in the graveyard, hospital tag
-at 70: 1
-gems: marco polo, prisoners base, kick the can, candlestick tag, fox and hounds
+at 70: 5
+gems: prisoners base, candlestick tag, fox and hounds
 lures: 
 
 == 2684 | y_sp_party | Name a game to play at a birthday party
@@ -22252,7 +22253,7 @@ dropped: polo
 1-3: basketball, football, baseball
 4-10: volleyball, softball, lacrosse, skateboarding, snowboarding, pickleball, nascar
 11-30: ultimate frisbee, hockey, kickball, racquetball, surfing, rodeo, cheerleading, dodgeball, wiffle ball, bmx, disc golf, flag football, mountain biking, triathlon, beach volleyball, cornhole, paintball, roller derby, windsurfing, spikeball
-at 70: 9
+at 70: 15
 gems: water skiing, stickball, barrel racing, platform tennis, ringette
 lures: 
 
@@ -23140,8 +23141,8 @@ lures: Meteorite, Hieroglyphics, Benches, Totem pole, Space suit, T. rex
 1-3: Clowns, Elephants, Acrobats
 4-10: Lions, Tigers, Trapeze, Popcorn, Tent, Cotton candy, Tightrope walker
 11-30: Ringmaster, Juggler, People, Animals, Hoops, Peanuts, Horses, Monkeys, Clown car, Unicycle, Balloons, Lion tamer, Cannon, Bears, Magician, Stilts, Music, Strongman, Fire breather, Seals
-at 70: 58
-gems: Calliope, Contortionist, Knife thrower, Sword swallower, Squirting flower, Bed of nails
+at 70: 61
+gems: Calliope, Knife thrower, Squirting flower, Bed of nails
 lures: Whip, Red nose, Big shoes, Top hat, Dancing bear
 
 == 2864 | y_lf_firestation | Name something you'd find at a fire station
@@ -23244,7 +23245,7 @@ lures: Treasure chest, Safe, Bank account, Garage door, Locker
 1-3: Door, Book, Window
 4-10: Eyes, Mouth, Box, Car door, Fridge, Laptop, Drawer
 11-30: Bag, Jar, Store, Curtains, Gate, Bottle, Backpack, Cabinet, Closet, App, Suitcase, Umbrella, Locker, Garage, Trunk, Toilet lid, Container, Oven, Purse, School
-at 70: 71
+at 70: 72
 gems: Drawbridge, Coffin, Venus flytrap, Deal, Piano lid, Mind
 lures: Lunchbox, Notebook, Account, Sunroof, Microwave
 
@@ -23308,7 +23309,7 @@ lures: Apps, Backpack, Desk, Filing cabinet, Truck
 1-3: Hands, Dishes, Clothes
 4-10: Car, Face, Hair, Body, Dog, Fruit, Windows
 11-30: Vegetables, Feet, Plates, Towels, Sheets, Apples, Socks, Floor, Cups, Bathtub, Blankets, Shirt, Pants, Teeth, Toilet, Bike, Baby, Jeans, Truck, Lettuce
-at 70: 81
+at 70: 85
 gems: Hamster cage, Retainer, Paintbrushes, Dentures, Money, Elephant
 lures: Shoes, Stuffed animals, Walls, Driveway, Strawberries
 
@@ -23372,8 +23373,8 @@ lures: Turn in homework, Charge their phone, Laptop, Swimsuit, Hat
 1-3: Paper, Whiteboard, Notebook
 4-10: Chalkboard, Wall, Book, Desk, Hand, Sticky notes, Cardboard
 11-30: Computer, Notepad, Arm, Index cards, Poster, Skin, Phone, Tablet, Card, Napkin, Wood, Sidewalk, Construction paper, T-shirt, Envelope, Folder, Journal, Cast, Window, Canvas
-at 70: 64
-gems: Papyrus, Fogged-up mirror, Sand, Cake, Cast on a broken arm, Clay tablet, Parchment, Etch A Sketch
+at 70: 65
+gems: Papyrus, Fogged-up mirror, Cake, Cast on a broken arm, Clay tablet, Parchment, Etch A Sketch
 lures: Stone, Receipt, Leaf, Tree, Smartboard
 
 == 2893 | y_lf_writewith | Name something you can write or draw with
@@ -23844,8 +23845,8 @@ lures: Florist, Free sample person, Kiosk worker, Model
 1-3: Singer, Dancer, Actor
 4-10: Drummer, Guitarist, Musician, Pianist, Director, Choreographer, Conductor
 11-30: Rapper, Ballerina, Stage manager, DJ, Songwriter, Producer, Backup dancer, Backup singer, Violinist, Composer, Stagehand, Dance teacher, Music teacher, Costume designer, Bassist, Makeup artist, Lighting technician, Set designer, Band director, Opera singer
-at 70: 55
-gems: Understudy, Playwright, Luthier, Lyricist, Roadie, Prop master, Accompanist, Concertmaster
+at 70: 57
+gems: Playwright, Luthier, Lyricist, Roadie, Prop master, Accompanist, Concertmaster
 lures: Usher, Puppeteer, Piano tuner, Lead singer, Beatboxer
 
 == 2952 | y_lifen_newsjobs | Name a job in news, TV or radio (like reporter)

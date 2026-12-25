@@ -116,6 +116,10 @@ Contacts
 Skin
 Eggs
 Wound
+bathroom
+windshield
+mouth
+bottles
 
 [lure]
 Shoes

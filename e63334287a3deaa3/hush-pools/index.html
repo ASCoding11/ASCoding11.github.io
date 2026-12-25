@@ -2155,6 +2155,10 @@ if (!DEV) SET.lag = 0;
 const saveSet = () => store.set('hushpools:set', JSON.stringify(SET));
 let SAVE = cleanSave(json(store.get('hushpools:save')));
 const saveSave = () => store.set('hushpools:save', JSON.stringify(SAVE));
+// what is packed for a run is off the shelf until the run ends, so it is also noted here: a run that never got to end (the phone closed the page,
+// or the game was opened in another tab) gives it back the next time the game opens
+const notePacked = inv => store.set('hushpools:packed', inv ? JSON.stringify(inv) : '');
+{ const left = json(store.get('hushpools:packed')); if (Array.isArray(left)) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (left[i] | 0), 0, CARRY_MAX); saveSave(); notePacked(null); } }
 const r2 = v => Math.round(v * 100) / 100;
 const cleanName = s => { s = String(s || '').replace(/[^\w .\-]/g, '').trim().slice(0, 14); return window.NameFilter ? NameFilter.clean(s) : s; };
 const COLORS = ['#e8604c', '#3b8fd1', '#f2c14e', '#7a5cff', '#35cf8b', '#ff8fb1', '#f08a1c', '#5ec8ff'];
@@ -2529,6 +2533,7 @@ function returnItems() {
   // items you packed and didn't use go back on the shelf
   const P = myRec();
   if (G.packed.g >= 0 && G.packed.inv && P && P.inv) { for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = clamp((SAVE.own[ITEMS[i]] | 0) + (P.inv[i] | 0), 0, CARRY_MAX); saveSave(); }
+  if (G.packed.g >= 0) notePacked(null);
   G.packed = { g: -1, inv: null };
 }
 async function goOnline(room) {
@@ -3056,8 +3061,9 @@ function playFrame(dt) {
       for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = Math.max(0, (SAVE.own[ITEMS[i]] | 0) - (me.inv[i] | 0));
       G.packed = { g: V.g, inv: me.inv.slice() };
     } else { returnItems(); G.packed = { g: V.g, inv: parsePack(packStr()) }; for (let i = 1; i < 5; i++) SAVE.own[ITEMS[i]] = 0; }
-    saveSave();
+    saveSave(); G.packed.now = '';
   }
+  if (G.packed.g === V.g && me && me.inv && V.ph === 'run' && me.inv.join() !== G.packed.now) { G.packed.now = me.inv.join(); notePacked(me.inv); }   // less what has been used since
   if (V.ph === 'lobby' && G.runG !== -1) {
     ensureWorld(1, 0); G.runG = -1; returnItems(); clearScare();
     const sp = G.W.lobby.spawn; G.body = newBody(sp.x - 3 + Math.random() * 6, sp.y, sp.z); G.yaw = 0;

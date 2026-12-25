@@ -408,7 +408,9 @@ real ones in the public domain (`CREDITS.md`).
     **Thieves win** when all three are out, or when the guards have arrested three visitors. **Guards win** with one
     catch more than there are thieves. **At closing time** (8 minutes against one thief, 7 against two, down to 5
     against six or more: `SHUTS`) the thieves win if two are out, so guarding one painting all round isn't enough. A
-    side whose players have all left loses. Somebody nothing has been heard of for about 26 s counts as gone; only a
+    side whose players have all left loses. Somebody nothing has been heard of for about 26 s counts as gone (the last thief or
+    guard there is: a minute longer than that short wait, about 74 s, because the round is over for everybody without them;
+    `tests/online.js last` checks it without a network); only a
     player whose own messages the server still answers may say so (`N.steady()` in `js/net.js`), or one lost line
     would end the round for everybody, and whoever comes back (another app, a dead spot) says so and goes on
     (`look()`). A caught thief loses what they carry (that painting has to be painted again), picks the cell's lock
@@ -536,6 +538,9 @@ real ones in the public domain (`CREDITS.md`).
 - **Feet on the round body** are placed, not swung: a pose says where each foot is (`foot()`) and `update()` bends
   the legs to reach it, the knee included. `stride()` is the walk and the run: the length of a step follows from the
   speed, a foot on the floor moves back exactly as fast as the body goes forward, and it rolls from heel to toe.
+  The run (December 2026) has a real run's shape: how the arms swing, the elbows fold and a foot trails, whips
+  through and tips are small tables (`RUN`, read by `curve()`) measured from MotionKit's captured `runGame`, so the
+  page doesn't load that engine. They change how a run looks, never how fast anybody goes or where a foot is planted.
   Standing, the feet stay where they are on the floor (`steps()`) while the body turns, and step round one at a time
   when it has turned too far; everybody shifts their weight and now and then does something small (`FIDGET`), the
   player too, so it gives nobody away. The body leans into starts, stops and turns from how its `root` is really

@@ -55,6 +55,10 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Locked': 'Cerrado', 'Open': 'Abrir', 'Clear': 'Limpio', 'Best': 'Máximo', 'Owned': 'Comprado',
   'Clear it all: +{n} acorns and {r}': 'Límpialo todo: +{n} bellotas y {r}', 'First clear half of {a}': 'Primero limpia la mitad de {a}', 'Reward for clearing: {r}': 'Premio por limpiarlo: {r}',
   'Running shoes': 'Zapatillas para correr', 'Hold Shift to sprint': 'Mantén Mayús para correr', 'Tap Run to sprint': 'Toca Correr para ir más rápido',
+  // with a controller
+  'Walk': 'Caminar', 'Grab, rake or blow': 'Agarrar, rastrillar o soplar', 'Kneel (with the knee pads)': 'Arrodillarse (con las rodilleras)', 'Sprint (with the running shoes)': 'Correr (con las zapatillas)', 'Tool before': 'Herramienta anterior',
+  'Press {k} to sprint': 'Pulsa {k} para correr', 'Press {k} to kneel: hands gather twice as fast': 'Pulsa {k} para arrodillarte: las manos juntan el doble de rápido',
+  'Press {k} to pick up the leaves in the circle': 'Pulsa {k} para recoger las hojas del círculo', 'Start here: press {k} to pick up the leaves at your feet.': 'Empieza aquí: pulsa {k} para recoger las hojas a tus pies.',
   'Knee pads': 'Rodilleras', 'Hold C to kneel: hands gather twice as fast': 'Mantén C para arrodillarte: las manos juntan el doble de rápido', 'Tap Kneel: hands gather twice as fast': 'Toca Arrodillarse: las manos juntan el doble de rápido',
   'Spring heels': 'Tacones con resorte', 'Jump half as high again': 'Saltas una vez y media más alto',
   'Draught grates': 'Rejillas con tiro', 'Chutes pull in leaves from farther away': 'Las rejillas atraen las hojas desde más lejos',

@@ -72,12 +72,13 @@ Toilet paper
 Scrub Daddy
 dental floss
 plunger
+toothbrush
+feather duster
+clorox
 
 [gem]
 squeegee
 steel wool
-toothbrush
-feather duster
 lint roller
 chamois
 pressure washer

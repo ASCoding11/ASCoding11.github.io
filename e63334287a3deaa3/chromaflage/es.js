@@ -21,6 +21,10 @@ if (window.BackRoomLang) BackRoomLang.add({
   'Watching {n} (seeker) · ← → to switch': 'Mirando a {n} (buscador) · ← → para cambiar',
   'Watching {n} (hider) · ← → to switch': 'Mirando a {n} (escondido) · ← → para cambiar',
   'Found {n}!': '¡Atrapaste a {n}!', 'found {n}': 'atrapó a {n}',
+  // with a controller
+  'Jump, or let go of a wall': 'Saltar, o soltarse de la pared', 'Lobby card': 'Tarjeta de la sala', 'lobby card': 'tarjeta de la sala', 'watch someone else': 'mirar a otro',
+  'Press {k} to paint yourself to match the room': 'Pulsa {k} para pintarte como la sala',
+  'move the dot': 'mover el punto', 'paint or press': 'pintar o pulsar', 'take the colour under the dot': 'tomar el color bajo el punto', 'go round your body': 'girar alrededor de tu cuerpo', 'brush size': 'tamaño del pincel', 'zoom': 'acercar', 'undo': 'deshacer', 'done': 'listo',
   // banners and toasts
   'TAGGED!': '¡TE ATRAPARON!', 'FOUND!': '¡TE ENCONTRARON!', "You've turned. Now help find the rest.": 'Te pasaste de bando. Ayuda a encontrar al resto.',
   'By {n}. You can watch the rest of the round.': 'Fue {n}. Puedes mirar el resto de la ronda.',
