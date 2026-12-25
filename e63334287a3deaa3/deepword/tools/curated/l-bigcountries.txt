@@ -2,8 +2,9 @@ list: bigcountries
 # Curated answers for the list "bigcountries" (bank file l-bigcountries.js), in our own words. How this file works
 # is at the top of tools/curate.js. Prompts that use the list:
 #   47 | Name one of the world's biggest countries by area
-# The list is the 60 largest countries by area plus Japan and Germany (and Norway, added below, which is larger than
-# both when Svalbard is counted, as it usually is). Players do not know where the cut is: they name a country that
+# The list is the 65 largest countries by area, the biggest third of the world's: down to Germany, the Republic of the
+# Congo and Finland. Smaller ones (Vietnam, Italy, the United Kingdom, Belarus) were let in once and are out again:
+# nobody would call them one of the world's biggest. Players do not know where the cut is: they name a country that
 # feels big, so the said list is "what feels big", not the true order by area.
 # Then: node tools/curate.js check bigcountries
 
@@ -63,10 +64,6 @@ bolivia
 morocco
 tanzania
 
-[lure]
-# None. The one real lure of this question is Greenland, which is not a country and does not count; Kazakhstan,
-# the other "clever" pick, is on the said list at place 10 already.
-
 [gem]
 # Countries that really are among the largest and that hardly anybody thinks of as big: Mauritania is larger than
 # Egypt, Namibia and Mozambique are larger than Turkey.
@@ -77,40 +74,15 @@ papua new guinea
 botswana
 south sudan
 
-[deep]
-# Nothing to list: every answer left off the said list above is hand-written with weight 1 (or added here), so it
-# is deep (90) already: Somalia, Myanmar, Yemen, Zambia, the Central African Republic, Turkmenistan, Uzbekistan,
-# Cameroon, Paraguay, Zimbabwe and Norway, besides the gems.
-
 [add]
 # Norway is 385,000 square km with Svalbard and Jan Mayen (the usual figure), which puts it above Japan and
 # Germany; they count, so it has to.
 Norway|norge|noruega|kingdom of norway
-# batch 16: the next countries over 300,000 square km, just below Germany (Congo 342k, Finland 338k, Vietnam 331k,
-# Malaysia 330k, Ivory Coast 322k, Poland 313k, Oman 310k, Italy 301k, the Philippines 300k): still in the top 75.
+# The two just below Germany that end the biggest third: the Republic of the Congo 342k, Finland 338k.
 Republic of the Congo|congo-brazzaville|congo brazzaville|republic of congo|congo republic
 Finland|suomi
-Vietnam|viet nam
-Malaysia
-Ivory Coast|cote d'ivoire|cote divoire
-Poland|polska
-Oman
-Italy|italia
-Philippines|the philippines
 # batch 3rd pass: the rest of the countries over 200,000 square km (Ecuador 284k down to Belarus 208k), still in the
 # top 85 by area.
-Ecuador
-Burkina Faso|burkina|upper volta
-New Zealand|aotearoa
-Gabon
-Guinea|guinea conakry
-United Kingdom|uk|britain|great britain
-Uganda
-Ghana
-Romania|rumania
-Laos|lao
-Guyana
-Belarus|byelorussia
 # Other names people type.
 united states|states|us of a|us of america|murica|merica|estados unidos|eeuu|ee uu
 russia|rossiya|russland
@@ -159,3 +131,34 @@ paraguay|paraguai|paragauy|paraquay|parguay
 zambia|zamiba|zambiya
 somalia|somolia|somaila|somalie
 yemen|yeman|yemin
+mozambique|mozambeek
+mauritania|maurtania
+botswana|bechuanaland|botsuana
+zambia|northern rhodesia
+zimbabwe|southern rhodesia|simbabwe
+tanzania|tanganyika
+namibia|south west africa|southwest africa
+central african republic|central africa republic|central african repulic
+papua new guinea|new guinea
+democratic republic of the congo|belgian congo
+madagascar|malagasy republic
+cameroon|camroon
+myanmar|mynmar|burmah
+somalia|samalia|somaliya
+turkmenistan|turkmenistan republic
+russia|rusha
+canada|kanada
+china|chyna|shina
+australia|ostralia|austrila
+india|endia
+mexico|meksico
+kazakhstan|cazakhstan
+egypt|egpt
+germany|jermany
+france|frans
+democratic republic of the congo|kongo
+sudan|soodan
+japan|japn
+colombia|kolombia
+spain|spane
+ukraine|youkraine

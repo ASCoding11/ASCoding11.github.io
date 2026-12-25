@@ -388,6 +388,11 @@ Hang glider|hang gliding
 Exercise bike|spinning bike|peloton
 Pedal go-kart|kids go kart|pedal cart
 Inner tube|inflatable tube
+Bike|biek|bkie|byke
+Sled|slde|seld
+Skis|sksi
+Kayak|kyak
+Raft|rfat
 
 [drop]
 moon shoes

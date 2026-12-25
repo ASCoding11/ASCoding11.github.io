@@ -35,6 +35,80 @@ green beans
 wagyu
 pork chop
 --- 30
+shrimp cocktail
+onion rings
+mushrooms
+lobster tail
+crab legs
+sweet potato
+wings
+wine
+Water
+surf and turf
+cheesecake
+ice cream
+beer
+steak fries
+brisket
+flank steak
+skirt steak
+lamb chops
+pasta
+steak salad
+brussels sprouts
+grilled chicken
+chicken tenders
+corn
+sour cream
+Butter
+a1 sauce
+Appetizer
+Dessert
+steamed vegetables
+coleslaw
+corn on the cob
+short ribs
+rice
+fish of the day
+scallops
+meat
+steak sandwich
+french onion soup
+crab cakes
+hash browns
+chocolate cake
+iced tea
+seared ahi tuna
+spinach artichoke dip
+Cocktail
+baked beans
+red wine
+carrots
+fried calamari
+steak and eggs
+flat iron steak
+thick cut bacon
+beef tenderloin
+brownie
+apple pie
+lemonade
+gravy
+lobster mac and cheese
+garlic bread
+kids menu
+chicken fried steak
+loaded baked potato
+steak kabobs
+pulled pork
+fried pickles
+mozzarella sticks
+clam chowder
+coffee
+meatloaf
+steak frites
+peanuts
+coke
+steak tips
 
 [gem]
 chateaubriand
@@ -44,30 +118,23 @@ oysters rockefeller
 hanger steak
 
 [add]
-picanha
-coulotte|sirloin cap
+picanha|coulotte|sirloin cap|churrasco|brazilian steak
 denver steak
 bavette
 ribeye cap|spinalis
 cowboy steak
-bone in ribeye
-bone in filet
-Kansas City strip
-petite filet
 tenderloin tips
 sirloin tips
 chuck eye steak
 outside skirt steak
 tournedos
-steak Oscar|oscar style
+steak Oscar|oscar style|oscar style steak|oscar steak
 Pittsburgh style steak
 dry aged steak|dry aged ribeye
-Australian wagyu
-American wagyu
 Angus steak|black angus steak
 prime steak|usda prime
 grass fed steak
-bison steak
+bison steak|bison|bison burger|buffalo
 venison
 elk chop
 rack of lamb
@@ -80,16 +147,16 @@ duck breast
 quail
 Chilean sea bass
 halibut
-Alaskan king crab|king crab legs
+Alaskan king crab|king crab legs|king crab|king crab leg
 snow crab
 stone crab
 seafood tower|shellfish platter
 raw bar
-oysters on the half shell|raw oysters
-clams casino
+oysters on the half shell|raw oysters|oysters|oyster
+clams casino|clams
 mussels
 tuna tartare
-seared ahi tuna|ahi tuna
+seared ahi tuna|ahi tuna|tuna|tuna carpaccio|tuna steak
 stuffed mushrooms|crab stuffed mushrooms
 bacon wrapped scallops
 shrimp scampi
@@ -101,14 +168,14 @@ ceviche
 crudo
 caviar
 smoked salmon
-thick cut bacon|sizzling bacon
+thick cut bacon|sizzling bacon|bacon|candied bacon|steakhouse bacon
 onion strings|onion straws
 potato skins
-beef sliders
+beef sliders|sliders|mini burgers
 meatballs
-steak bites
+steak bites|finger steak
 burrata
-charcuterie board
+charcuterie board|charcuterie|meat and cheese board
 cheese board
 roasted bone marrow|bone marrow
 sweetbreads
@@ -121,8 +188,6 @@ sourdough bread
 focaccia
 Cobb salad
 chopped salad
-house salad
-garden salad
 beet salad
 tomato and onion salad
 Greek salad
@@ -144,20 +209,17 @@ garlic mashed potatoes
 German potatoes|german fried potatoes
 cottage fries
 home fries
-jumbo baked potato
 sauteed mushrooms
-sauteed onions|grilled onions
+sauteed onions|grilled onions|onions|onion|caramelized onions
 roasted garlic
 broccolini
 glazed carrots
-sauteed spinach
+sauteed spinach|spinach
 roasted beets
 haricots verts
-mushrooms and onions
-loaded sweet potato
 sweet potato casserole
 Yorkshire pudding
-au jus
+au jus|au jous
 horseradish cream
 chimichurri
 steak sauce
@@ -176,7 +238,7 @@ ketchup
 ranch dressing|ranch
 honey mustard
 BBQ sauce|barbecue sauce
-red wine
+red wine|red wines
 Cabernet Sauvignon|cabernet
 Malbec
 Merlot
@@ -187,10 +249,8 @@ Chianti
 white wine
 Chardonnay
 champagne
-beer
-draft beer
-martini
-dirty martini
+beer|draft beer|beers|craft beer|a beer
+martini|dirty martini
 Manhattan
 Old Fashioned
 bourbon
@@ -200,7 +260,7 @@ margarita
 mojito
 Bloody Mary
 gin and tonic
-iced tea
+iced tea|tea|unsweet tea|ice tea
 sweet tea
 lemonade
 Arnold Palmer
@@ -208,11 +268,8 @@ coffee
 espresso
 cappuccino
 hot tea
-sparkling water
-mineral water
-San Pellegrino
-Coke|coca cola
-Diet Coke
+sparkling water|mineral water|san pellegrino
+Coke|coca cola|diet coke
 Sprite
 root beer
 Shirley Temple
@@ -221,14 +278,13 @@ milk
 chocolate milk
 orange juice
 apple juice
-New York cheesecake
 bananas Foster
 cherries jubilee
 sticky toffee pudding
 chocolate souffle
 butter cake
 Mississippi mud pie
-skillet cookie|chocolate chip skillet cookie
+skillet cookie|chocolate chip skillet cookie|cookies|chocolate chip cookies|cookie cake|sugar cookies
 coconut cream pie
 Boston cream pie
 German chocolate cake
@@ -238,43 +294,398 @@ chocolate cream pie
 coconut cake
 lemon cake
 Alice Springs Chicken
-Kookaburra Wings
-Aussie Cheese Fries
-Victorias Filet Mignon
 Outback Special
 Toowoomba Steak
 Chocolate Thunder from Down Under
 rattlesnake bites
-Road Kill|chopped steak
-Flos Filet
-Outlaw Ribeye
+Road Kill|chopped steak|hamburger steak|chop steak|hamburger patty
 Wild West Shrimp
-Texas Tonion
 Chocolate Stampede
 Malibu Chicken
 cheese toast
 Brazilian cheese bread|pao de queijo
 fried bananas
 salad bar
-fraldinha
 alcatra
-cheeseburger
-bacon cheeseburger
-wagyu burger
 French dip
 steak and eggs
-chicken fried steak|country fried steak
+chicken fried steak|country fried steak|country fry steak|chicken fried chicken|country fried chicken
 Salisbury steak
-steak kabobs|beef kabobs
-beef Wellington
+steak kabobs|beef kabobs|steak on a stick|kabobs|kebabs|kabob|shish kabob|steak skewers
+beef Wellington|wellington
 fried chicken
 meatloaf
-grilled chicken
+grilled chicken|chicken breast|grilled chicken breast
 chicken Marsala
-grilled shrimp
-shrimp skewers
-grilled salmon
-cedar plank salmon
-blackened salmon
-fish of the day|catch of the day
-whole lobster
+grilled shrimp|shrimp skewers
+grilled salmon|blackened salmon|cedar plank salmon|salmon steak
+fish of the day|catch of the day|fish|grilled fish|baked fish|white fish
+Wine|glass of wine|house wine|bottle of wine
+Cocktail|cocktails|mixed drink|drinks|drink
+Appetizer|appetizers|starter|starters|app
+Dessert|desserts|sweets
+Water|ice water|tap water|bottled water|glass of water
+Juice|cranberry juice|fruit juice
+Meat|beef|beef steak|meats
+Side dish|sides|side dishes
+Nachos|steak nachos|loaded nachos
+Quesadilla|quesadillas|steak quesadilla|chicken quesadilla
+Pasta|fettuccine alfredo|chicken alfredo|alfredo|steak pasta|shrimp pasta
+Chili|bowl of chili|texas chili|chilli
+Escargot|snails|escargots
+Sandwich|sandwiches|club sandwich
+Chicken sandwich|chicken sandwiches|grilled chicken sandwich
+Tacos|steak tacos|taco
+Hot dog|hot dogs|corn dog
+Butter|bread and butter|honey butter
+Sour cream|sour cream and chives|chives
+Bacon wrapped shrimp|bacon shrimp
+Fried mushrooms|breaded mushrooms
+Chef salad|chefs salad
+Veal|veal steak|veal parmesan
+Roast beef|roast beef au jus
+Tomatoes|tomato|grilled tomato|sliced tomatoes|heirloom tomatoes
+Eggs|egg|fried egg|fried eggs
+Beef stroganoff|stroganoff|steak stroganoff
+Liver and onions|liver|beef liver|calves liver
+Crab dip|hot crab dip
+Pretzel|soft pretzel|pretzels|pretzel bites
+Mixed grill
+London broil
+Filet medallions|beef medallions|steak medallions|medallions
+BBQ chicken|barbecue chicken
+Stuffed chicken|stuffed chicken breast
+Chicken parmesan|chicken parm
+Turkey|smoked turkey|turkey breast
+Monterey chicken|smothered chicken
+Blackened chicken|cajun chicken
+Steak and shrimp|steak n shrimp|steak and scallops
+Cinnamon apples|fried apples|baked apples
+Sampler platter|appetizer sampler|sampler
+Loaded mashed potatoes|cheesy mashed potatoes
+Veggie burger|impossible burger|beyond burger
+Grilled cheese|grilled cheese sandwich
+Gift card|gift cards
+steak|steak and potatoes|char grilled steak|charcoal steak|steak and onions|steak with onions|steek|stakes|steaks|stake|steak dinner|medium rare steak|well done steak|rare steak|medium steak|a steak|grilled steak|juicy steak
+ribeye|rib eye steak|ribeye steak|outlaw ribeye|bone in ribeye|rib eyes|cowboy ribeye|tomahawk ribeye|ribeyes|bone in rib eye|rib eye steaks
+filet mignon|petite filet|bone in filet|victorias filet mignon|flos filet|filet|fillet mignon|filet minion|filet steak|fillet steak|filet mignion|filet migon|filet minon
+chateaubriand|chateaubriand steak
+sirloin|sirloin steak|top sirloin|alcatra|top sirloin steak|baseball steak|center cut top sirloin steak|sirlion|surloin|sirloin steaks|top serloin|serloin
+new york strip|strip steak|kansas city strip|strip|new york steak|new york|ny steak|new york strip steak|ny strip steak|striploin steak
+Flap steak|fraldinha
+wagyu|wagyu steak|a5 wagyu|kagoshima wagyu|australian wagyu|american wagyu|wagu|wagyu ribeye|waygu|wagu beef|wagyo
+Steak au poivre|pepper steak|au poivre|peppercorn steak
+steak tartare|steak tartare classique|steak tartare au couteau
+carpaccio|beef carpaccio|carpaccio di manzo|carpaccio salad
+Lobster Newberg|lobster newburg
+steak salad|steak and avocado salad|steak caesar salad|chimichurri steak salad|steak and tomato salad|warm steak salad|pittsburgh steak salad|steak salad with fries
+wedge salad|chopped wedge salad|blue cheese wedge salad|wedge salad with bacon|wedge salads
+caesar salad|kale caesar salad|cesar|ceaser salad|ceaser
+steak a la mexicana|steak tampiquena|tampiquena steak
+ribs|bbq ribs platter|smoked ribs|spare ribs|side ribs|pork ribs|barbecue spare ribs|boneless spare ribs|sticky ribs|buffalo ribs|stuffed ribs|ribbs
+brisket|smoked brisket|sliced brisket|smoked brisket slices|beef brisket|brisket slider
+mac and cheese|brisket mac and cheese|macaroni and cheese|mac n cheese|mac cheese|macaroni
+lobster mac and cheese|lobster mac
+lobster|maine lobster|american lobster|canadian lobster|european lobster|blue lobster|florida lobster|caribbean spiny lobster|rock lobster|spiny lobster|whole lobster|boiled lobster|grilled lobster|steamed lobster|lobster boil|fried lobster|stuffed lobster|lobsters|loster
+lobster tail|deep fried lobster tail|lobster tails
+Lobster linguine|lobster spaghetti
+lobster cobb|lobster cobb salad
+crab cakes|maryland crab cakes
+pork chop|smoked pork chop|stuffed pork chop|porkchop|porkchops|grilled pork chop
+lamb chops|grilled lamb chops|lamb chops greek|paidakia lamb chops|lamb|lamb chop|lamb steak
+steak fries|steak cut fries
+baked potato|jumbo baked potato|potato|potatoes|potatos|bake potato|a baked potato
+chocolate cake|molten chocolate cake|molten lava cake|lava cakes|chocolate molten cake|chocolate molten lava cake
+cheesecake|new york cheesecake
+biscuits|red lobster biscuit|red lobster biscuits
+salad|side salad|house salad|garden salad|side salads|salads|green salad|dinner salad|salid|sallad
+steamed vegetables|roasted vegetables|mixed vegetables|vegetable medley|vegetable|veggie|mixed veggies|grilled vegetables
+blooming onion|texas tonion|fried onion|bloom onion|blossom onion|onion blossom|texas petal
+cheese fries|aussie cheese fries|loaded fries|bacon cheese fries|chili cheese fries
+spinach artichoke dip|spinach dip|spinach and artichoke dip|artichoke dip
+wings|kookaburra wings|chicken wings|hot wings|buffalo wings|bbq wings
+mushrooms|mushrooms and onions
+burger|cheeseburger|bacon cheeseburger|wagyu burger|hamburger|steak burger|steakburger|bacon burger|hamburgers|burgers|cheeseburgers|ground beef
+sweet potato|loaded sweet potato
+ice cream|ice cream cone|vanilla ice cream|icecream
+chicken|chiken
+salmon|samon|salmen
+flat iron steak|flat iron
+Kobe steak|kobe|kobe beef|kobe beef steak
+steak frites|steak and fries|steak and chips
+surf and turf|steak and lobster|surf n turf|surf turf|lobster and steak|filet and lobster
+chicken tenders|chicken fingers|chicken strips|chicken nuggets
+a1 sauce|a1|a 1 sauce|a one sauce|a1 steak sauce
+sundae|brownie sundae
+kids menu|kids meal|childrens menu|kids steak
+Gammon steak|gammon
+ham steak|ham
+rump steak|rump
+french fries|chips|fry|french fry
+shrimp cocktail|prawn cocktail|shrimp coctail
+steak fajitas|fajitas|fajita
+carne asada steak|carne asada
+mashed potatoes|mash potatoes|mashed potato|mash|mash potato|mashed potatos
+broccoli|brocolli|broccoli and cheese|steamed broccoli|brocoli
+asparagus|asparagas|grilled asparagus|asparagus spears|aspergus
+prime rib|prime ribs|primerib|slow roasted prime rib
+shrimp|shrimps|fried shrimp|prawns|garlic shrimp|shrip|schrimp
+bread|bread basket|loaf of bread|roll|brown bread|warm bread|free bread|bred
+soda|pop|soft drink|coke zero|fountain drink|sodas
+tomahawk|tomahawk ribeye steak|tommahawk
+porterhouse|porterhouse steak|porter house|porter house steak
+t-bone|tbone|t bones|tbones
+soup|soup of the day|soups|cup of soup|soop
+creamed spinach|cream spinach
+brussels sprouts|brussel sprouts|brussel sprout
+loaded baked potato|loaded potato|fully loaded baked potato
+onion rings|onion ring
+french onion soup|onion soup
+crab legs|crab leg|crab
+corn on the cob|corn cob|corn in the cob
+hash browns|hashbrowns|hash brown
+egg roll|egg rolls|cheesesteak egg rolls|philly cheesesteak egg rolls|southwest egg rolls
+Wagyu sando|wagyu sandwich|wagyu katsu sando
+Lobster slider|lobster sliders
+crab cake slider|crab cake sliders
+
+[drop]
+lobster|lobster tempura
+lobster|lobster and avocado salad
+lobster|lobster mayo
+lobster|lobster roll filling
+wagyu|wagyu nigiri
+wagyu|beef nigiri
+fried pickles|pickles
+steak tartare|tuna tartare
+ribs|mcrib
+wagyu|beef
+steak bake
+hamburg steak
+lobster tail pastry
+steak grinder
+steak jibarito
+lobster stew
+thai steak salad
+turkish baked potato
+steak knife
+steak and kidney pudding
+watermelon steak
+sweet and sour spare ribs
+pork ribs rice
+chaliapin steak
+lobster yee mein
+steak party
+restructured steak
+baked pork chop rice
+squat lobster
+wuxi fried spare ribs
+cured pork tenderloin
+clydes prime rib
+broken rice with pork chop
+pork tenderloin biscuit
+lobster blt
+brisket on challah
+steak and onion baguette
+steak wiz
+steak and cheese grinder
+steak and cheddar
+steak and swiss
+steak and provolone
+steak and american
+steak and pepper jack
+steak and mozzarella
+steak and brie
+steak and havarti
+steak and muenster
+steak and gouda
+steak and colby jack
+steak and monterey jack
+steak and gruyere
+steak and fontina
+steak club
+steak hero
+brisket wrap
+braised steak
+steak and kidney stew
+beef brisket stew
+steak casserole
+pork chop casserole
+brisket stew
+zucchini carpaccio
+vegetable carpaccio
+mushroom carpaccio
+seitan steak
+lobster mushroom
+lobster cheese dip
+pork chop on a stick
+corn ribs
+lobster gunkan
+lobster maki
+lobster aburi nigiri
+wagyu beef nigiri
+wagyu beef temaki
+wagyu beef aburi nigiri
+microwave baked potato
+foil baked potato
+wendys baked potato
+lobster fried rice
+brisket pho
+lobster ramen
+lobster masala
+tandoori lamb chops
+salt and pepper ribs
+lobster cantonese
+honey garlic ribs
+peking ribs
+ginger scallion lobster
+pork chop suey
+sweet and sour ribs wuxi style
+wuxi spare ribs
+pork chop rice
+steamed spare ribs
+pork spare ribs with black beans
+chinese spare ribs
+lobster with ginger and scallion
+black bean spare ribs
+black bean lobster
+salt and pepper lobster
+salt and pepper pork chops
+shanghai pork chop
+claypot beef brisket
+braised spare ribs
+braised pork ribs
+spare ribs in salt and pepper
+cantonese spare ribs
+steamed spare ribs with black beans
+taiwanese pork chop rice
+lobster yi mein
+salt and chilli ribs
+peking style pork chops
+jing du pork ribs
+coffee pork ribs
+hambagu steak
+steak don
+tofu steak
+lobster armoricaine
+filet mignon de porc
+lobster pasta greek
+lobster sausage
+salt beef brisket
+pickled brisket
+carpaccio di pesce
+puerto nuevo lobster
+kit kat kobe pudding
+lobster dumpling
+calamari steak
+shark steak
+japanese spiny lobster
+spanish mackerel steak
+sirloin a la mexicana
+norway lobster
+slipper lobster
+california spiny lobster
+snow cone
+funnel cake
+caramel apple
+dirt cake
+marshmallows
+cookie dough
+italian ice
+whoopie pie
+pita
+cake pops
+ambrosia
+cupcakes
+donuts
+macarons
+steak pasty
+lobster and corn salad
+potato wedge salad
+caesar salad dressing
+steak and potatoes
+char grilled steak
+steak on a stick
+rib eye steak
+chateaubriand steak
+sirloin steak
+top sirloin
+baseball steak
+strip steak
+wagyu steak
+a5 wagyu
+kagoshima wagyu
+pepper steak
+steak tartare classique
+steak tartare au couteau
+beef carpaccio
+carpaccio di manzo
+carpaccio salad
+lobster newburg
+steak and avocado salad
+steak caesar salad
+chimichurri steak salad
+steak and tomato salad
+warm steak salad
+pittsburgh steak salad
+chopped wedge salad
+blue cheese wedge salad
+wedge salad with bacon
+kale caesar salad
+steak tampiquena
+bbq ribs platter
+smoked ribs
+spare ribs
+pork ribs
+barbecue spare ribs
+boneless spare ribs
+sticky ribs
+buffalo ribs
+stuffed ribs
+smoked brisket
+sliced brisket
+smoked brisket slices
+beef brisket
+brisket slider
+brisket mac and cheese
+lobster mac
+maine lobster
+american lobster
+canadian lobster
+european lobster
+blue lobster
+florida lobster
+caribbean spiny lobster
+rock lobster
+boiled lobster
+grilled lobster
+steamed lobster
+lobster boil
+fried lobster
+stuffed lobster
+deep fried lobster tail
+lobster spaghetti
+lobster cobb salad
+maryland crab cakes
+tuna
+tuna carpaccio
+smoked pork chop
+stuffed pork chop
+grilled lamb chops
+lamb chops greek
+paidakia lamb chops
+steak cut fries
+molten chocolate cake
+red lobster biscuit
+side salad
+roasted vegetables
+mixed vegetables
+spinach dip
+spinach
+salmon steak
+cookies
+chocolate chip cookies
+cookie cake
+sugar cookies
+finger steak
+ice cream cone

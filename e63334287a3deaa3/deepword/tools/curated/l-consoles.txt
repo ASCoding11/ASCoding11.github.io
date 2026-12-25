@@ -103,8 +103,6 @@ tiger game.com
 wonderswan
 pokemon mini
 
-[deep]
-
 [add]
 Atari 1200XL
 Atari 65XE
@@ -119,11 +117,11 @@ Amiga 4000
 MSX2
 Commodore 116
 Commodore PET 2001
-Spectrum 128
+Spectrum 128|zx spectrum 128|sinclair spectrum 128|spectrum 128k|zx spectrum 128k
 Spectrum +2
 Spectrum +3
-Amstrad CPC 464
-Amstrad CPC 6128
+Amstrad CPC 464|amstrad 464|cpc 464
+Amstrad CPC 6128|amstrad 6128|cpc 6128
 Sharp X68000 Compact
 PC-6001
 PC-8801
@@ -144,7 +142,7 @@ Apple Vision Pro
 Samsung Gear VR
 Nintendo Labo VR
 Bigscreen Beyond
-Pico 4
+Pico 4|pico four
 Anbernic RG353V
 Anbernic RG405M
 Anbernic RG556
@@ -166,7 +164,7 @@ Neo Geo Pocket Color
 Game and Watch Super Mario Bros
 Game and Watch The Legend of Zelda
 Atari 400
-Atari 800
+Atari 800|atari 800 computer
 Atari ST
 Atari Falcon
 Philips Videopac G7000
@@ -192,11 +190,11 @@ NEC PC-98|pc 98
 FM-7
 Fujitsu FM Towns
 Amstrad CPC
-Commodore 16
+Commodore 16|c16
 Commodore Plus 4
-Commodore VIC-20|vic 20
+Commodore VIC-20|vic 20|comodore vic 20
 Commodore CDTV
-Commodore 128
+Commodore 128|c128|c 128
 Amiga 1200
 BBC Micro
 Acorn Electron
@@ -207,7 +205,7 @@ Oric 1
 Dragon 32
 Tandy TRS-80|trs 80
 Tandy CoCo|trs 80 color computer
-Texas Instruments TI-99 4A|ti 99 4a
+Texas Instruments TI-99 4A|ti 99 4a|ti 99|ti99
 Apple II
 Mattel Aquarius
 Mattel HyperScan
@@ -215,7 +213,7 @@ Mattel Electronics Football
 Coleco Adam
 Coleco ColecoVision Flashback
 Emerson Arcadia 2001
-Interton VC 4000
+Interton VC 4000|vc 4000|vc4000
 Radofin 1292
 Bally Professional Arcade
 Atari 2600 Jr
@@ -270,7 +268,7 @@ Bandai Design Master Senshi Mangajin
 Bandai Super Note Club
 Nokia N-Gage QD
 Panasonic Jungle
-Sega Genesis 3
+Sega Genesis 3|genesis 3|sega genesis model 3
 Sega Genesis CDX|cdx
 Sega Multi-Mega
 JVC X'Eye|jvc xeye
@@ -317,13 +315,13 @@ PlayStation Classic Mini
 Sega Mega Drive Mini
 Neo Geo X Gold
 Intellivision Sprint
-Intellivision II
+Intellivision II|intellivision 2
 INTV System III
 Sears Super Pong
-Magnavox Odyssey 100
-Magnavox Odyssey 200
-Magnavox Odyssey 300
-Magnavox Odyssey 4000
+Magnavox Odyssey 100|odyssey 100
+Magnavox Odyssey 200|odyssey 200
+Magnavox Odyssey 300|odyssey 300
+Magnavox Odyssey 4000|odyssey 4000
 Coleco Telstar Arcade
 Coleco Telstar Combat
 APF M1000
@@ -713,7 +711,7 @@ TRS-80 Model III
 TRS-80 Model 4
 TRS-80 MC-10
 Tandy Pocket Computer
-Channel F System II|Fairchild Channel F System II|Channel F II
+Channel F System II|Fairchild Channel F System II|Channel F II|channel f 2|channel f system 2
 Saba Videoplay
 Saba Videoplay 2
 Luxor Video Entertainment System
@@ -1108,7 +1106,7 @@ Commander X16
 Foenix F256K
 Agon Light
 Neo6502
-ZX Spectrum 48K
+ZX Spectrum 48K|spectrum 48k|spectrum 48|zx spectrum 48|sinclair spectrum 48k
 ZX Spectrum 16K
 ZX80
 Sinclair QL
@@ -1319,8 +1317,8 @@ Sony Bravia KDL-22PX300|KDL-22PX300
 Xbox 360 Arcade
 Xbox 360 Core
 Xbox 360 Pro
-Sega Genesis 2|Genesis Model 2
-Mega Drive 2|Sega Mega Drive 2
+Sega Genesis 2|Genesis Model 2|genesis 2|sega genesis model 2
+Mega Drive 2|Sega Mega Drive 2|mega drive ii
 Sega CD Model 2|Sega CD 2
 Mega-CD 2|Mega CD 2
 Sega Genesis Mini 2|Genesis Mini 2
@@ -1372,6 +1370,38 @@ SNES-101|SNES 101|SNES Jr
 AV Famicom HVC-101|HVC-101|AV Famicom
 Game Boy Advance SP AGS-101|AGS-101
 Wii Family Edition RVL-101|RVL-101
+playstation 5|ps five|play station five|sp5|playstashun 5
+playstation 4|ps four|play station four|playstation for
+playstation 3|ps three|play station three
+playstation 2|ps two|play station two
+ps1|psone 1|original playstation 1
+xbox 360|xbox three sixty|xb360|xbox 3sixty|exbox 360|xbox three hundred sixty|ecksbox 360|360 xbox
+nintendo 64|64|n sixty four|nintendo64 console|mintendo 64|super nintendo 64
+nintendo switch 2|switch to|switch 2 console
+xbox one|exbox one|xbox won
+nintendo 3ds|three ds|nintendo three ds|3sd|ds 3d|nintendo ds 3d|ds3|nintendo ds3|ds 3
+2ds|two ds|nintendo two ds|2sd|ds 2|ds2|nintendo ds2|nintendo ds 2
+nintendo 3ds xl|big 3ds|xl 3ds|3ds excel
+New Nintendo 2DS XL|new 2ds
+atari 2600|atari twenty six hundred|atari 26 hundred|atari 2006
+atari 5200|atari fifty two hundred
+atari 7800|atari seventy eight hundred
+commodore 64|comador 64|commodore sixty four
+ps5 pro|playstation five pro|ps five pro
+ps4 pro|playstation four pro
+xbox one x|xbox 1 x|xbox1x|xbox 1x
+xbox one s|xbox 1 s|xbox1s|xbox ones
+3do|three do|3d0
+quest 2|oculus 2|oculus 3|quest three|quest two|meta 2|meta 3|meta quest three|meta quest two|vr quest 2|vr quest 3|occulus 2
+turbografx-16|turbo graphics 16|turbo graphix 16|turbographics 16|turbo grafics 16|turbo 16
+Amiga CD32|cd32|cd 32|amiga 32|commodore cd32
+Odyssey 2|odyssey two|odessey 2|oddyssey 2|oddessy 2|odysey 2|magnavox 2
+Nintendo 64DD|64dd|64 dd|n64dd|n64 dd
+Amstrad GX4000|gx4000|gx 4000
+Bandai Super Vision 8000|super vision 8000|supervision 8000
+Analogue 3D|analog 3d
+32X|sega 32
+C64 Mini|mini commodore 64
 
 
 [drop]

@@ -35,6 +35,11 @@ batting
 rugby
 ice fishing
 --- 30
+Shooting
+Fishing
+archery
+karting
+speed skating
 
 [gem]
 hurling
@@ -62,7 +67,6 @@ Field archery
 Target archery
 Compound archery
 Superbike racing|World Superbike
-Isle of Man TT
 Supermoto
 Supercross
 Grasstrack
@@ -104,7 +108,6 @@ Floorball
 Underwater hockey|octopush
 Super G
 Ice canoeing
-Iditarod
 Little League
 Australian rules football|Aussie rules|AFL
 Rugby league
@@ -130,13 +133,11 @@ Kitesurfing|kiteboarding
 Wakeboarding
 Water skiing
 Jet skiing
-Cold water surfing
+Cold water surfing|surfing
 Freediving
 Via ferrata
 Rope climbing
-Obstacle course racing
-Spartan Race
-Tough Mudder
+Obstacle course racing|spartan race|tough mudder|ninja warrior
 Timbersports|lumberjack sports
 Barrel racing
 Steer wrestling
@@ -155,7 +156,6 @@ Trap shooting
 Sporting clays
 Paintball
 Airsoft
-Epee fencing
 Pitch and putt
 Bowling
 Ten pin bowling
@@ -175,9 +175,74 @@ Japanese kickboxing
 Hammer throw
 Wheelchair hockey
 Powerchair hockey
-Snowcross
-Sprint kart racing
 Endurance karting
 Vintage racing
 Historic racing
 Motorsport
+Bodybuilding
+Kayaking|kayak
+Canoeing|canoe
+Figure skating
+Shooting|target shooting|gun shooting|rifle shooting
+Hunting
+Fishing|fly fishing
+Ultimate frisbee|frisbee|ultimate
+goalkeeper|goalie|keeper|goaltender
+weightlifting|lifting weights|weight training
+Quad racing|atv riding|quad biking
+Snowball Fighting|snowball fight
+boxing|boxeo|boxer
+snowboard cross|boardercross
+moguls|mogul skiing
+Slowpitch Softball|softball slowpitch
+canyoning|canyoneering
+karting|kart racing|sprint kart racing
+falconry|hawking
+Land sailing|sand yachting
+Rink bandy|bandy rink
+Bicycle polo|cycle polo
+ice yachting|iceboat racing
+Truck Pulling|truck pull
+Bronc riding|saddle bronc riding
+Snocross|snowcross
+drifting|drift racing
+cricket|womens cricket
+hockey|womens ice hockey
+dog sledding|iditarod
+baseball|catcher|baseball catcher|baseball glove
+fencing|epee fencing
+hockey|hockie
+golf|glof
+rugby|rugbie
+boxing|bocksing
+weightlifting|waitlifting|wait lifting
+goalkeeper|goalee|goaley
+football|futball
+rugby|rgby
+cricket|kricket
+
+[drop]
+muay boran
+ice mile
+longboard surfing
+longboard dancing
+rabbit show jumping
+trobriand cricket
+elfstedentocht
+dakar rally
+baja 1000
+boardercross
+mogul skiing
+softball slowpitch
+canyoneering
+kart racing
+hawking
+sand yachting
+bandy rink
+cycle polo
+iceboat racing
+truck pull
+saddle bronc riding
+drift racing
+womens cricket
+womens ice hockey

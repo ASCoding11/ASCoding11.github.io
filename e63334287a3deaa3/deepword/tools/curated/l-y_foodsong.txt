@@ -467,6 +467,14 @@ pat-a-cake|pattycake|pat a cake baker's man
 sugar pie honey bunch|sugar pie|sugar pie honey bun
 the christmas song (chestnuts roasting)|chestnuts|chestnuts roasting
 mashed potato time|mashed potato
+espresso|expreso
+sugar|sugre|shuger|sugr|sgar
+butter|budder
+ice cream|ice creme|icream
+candy shop|kandy shop
+lollipop|lolipops
+lemonade|lemonaid
+apple|appl|apel
 
 [drop]
 lemonade beyonce

@@ -129,3 +129,17 @@ Tipperary|tiperary|tipparary
 Antrim|co antrim
 Greater London|london
 Greater Manchester|manchester
+Kent|kente|kint
+Yorkshire|yorksher
+Essex|esex
+Cork|corke|corck
+Kerry|kery|kerrie
+Cornwall|kornwall
+Sussex|sucex
+Surrey|surrie
+Galway|gallaway
+Suffolk|south folk
+Hampshire|hampsher
+Berkshire|berksher
+Worcestershire|worcheshire
+Wiltshire|wiltsher

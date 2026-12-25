@@ -158,6 +158,10 @@ Baikal Teal|formosan teal
 Pekin duck|american pekin|pekin|american pekin duck|long island duck|white pekin
 Whistling Swan|bewick swan|bewicks
 Snow goose|white goose|white geese
+Swan|swon
+Teal|teel
+Duck|duk|duc
+Goose|goos
 
 [drop]
 cayuga duck

@@ -349,6 +349,15 @@ shoe|sneaker|sneakers|trainer
 hose|garden hose|water hose
 ice auger|ice drill
 scoop|ice scoop|scooper|sand scooper
+shovel|shuvle
+stick|stik
+drill|dril
+bulldozer|buldoser
+rock|rok
+crane|crain|krane
+foot|fut
+knife|nife|knif
+shell|shel
 
 [drop]
 crane|tractor

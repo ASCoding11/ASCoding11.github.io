@@ -105,3 +105,8 @@ hirola
 gelada
 uakari
 takahe
+
+[drop]
+panther
+husky
+tasmanian devil

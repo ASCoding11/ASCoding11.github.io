@@ -195,6 +195,37 @@ San Diego Chicken|padres chicken
 Iceburgh|iceberg|iceburg
 Youppi!|youpi
 Mr. Met|mister met
+Gritty|flyers mascot|gritty flyers|philadelphia flyers mascot
+Phillie Phanatic|phillies mascot
+Benny the Bull|benny bull|bulls mascot
+Mr. Met|met man|mets mascot
+Wally the Green Monster|wally the monster|wally green monster|green monster|red sox mascot|wally the red sox
+KC Wolf|chiefs wolf|kansas city wolf|casey wolf|kc wolfie|chiefs mascot
+Swoop|swoop the eagle|eagles mascot|philadelphia eagles mascot|eagles swoop
+Rocky the Mountain Lion|nuggets mascot|rocky the lion|denver nuggets mascot|rocky mountain lion|rockie
+Rowdy|rowdy cowboys|dallas cowboys mascot|cowboys mascot|rowdie|rowdy the cowboy
+Miles|miles broncos|broncos mascot|denver broncos mascot
+San Diego Chicken|kgb chicken
+Boomer|boomer the cat|pacers mascot|boomer pacers
+Clark the Cub|clark the bear|cubs mascot|clark cub
+Billy the Marlin|billy marlin|marlins mascot
+Stuff the Magic Dragon|stuff the dragon|magic mascot|stuff magic dragon|orlando magic mascot|stuff the magic
+Pirate Parrot|pittsburgh parrot|pirates mascot
+Bernie Brewer|brewers mascot
+Orbit|orbit the alien|astros mascot|orbit astros|houston astros mascot
+Hugo the Hornet|hugo hornet|hornets mascot
+Crunch|timberwolves mascot|crunch wolf|crunch timberwolves
+Go the Gorilla|phoenix gorilla|suns mascot
+Harry the Hawk|harry hawk|hawks mascot|atlanta hawks mascot
+Brutus Buckeye|ohio state mascot|brutus ohio state
+Bevo|bevo the longhorn|bevo longhorn|texas longhorns mascot
+Uga|uga the bulldog|georgia bulldog|ugga|uga bulldog|uga x|georgia bulldogs mascot|georgia mascot
+Mike the Tiger|mike tiger|lsu tiger|lsu mascot|mike the lsu tiger
+Sparty|sparty the spartan|michigan state mascot|spartie
+Sourdough Sam|49ers mascot|niners mascot|sam the 49er
+Iceburgh|penguins mascot|iceburgh the penguin|iceberg the penguin
+The Raptor|raptors mascot|toronto raptor|toronto raptors mascot
+Hooper|hooper the horse|pistons mascot|detroit pistons mascot
 
 [drop]
 goleo vi

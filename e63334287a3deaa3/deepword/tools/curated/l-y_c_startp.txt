@@ -31,6 +31,42 @@ Puss in Boots
 Princess Jasmine
 Prince Charming
 Princess Bubblegum
+Pooh
+Phineas and Ferb
+Penguins of Madagascar
+--- 30
+Pepe Le Pew
+Peter Griffin
+Pac-Man
+Peter Rabbit
+Paddington
+Peppermint Patty
+Princess Fiona
+Princess Tiana
+Pingu
+Poppy
+Pugsley
+Pearl Krabs
+Princess Zelda
+Pascal
+Postman Pat
+Peter Parker
+Pig-Pen
+paw patrol
+Pocoyo
+Pickle Rick
+Princess Elsa
+Percy
+Pinky and the Brain
+PJ Masks
+Princess Ariel
+Princess Belle
+Princess Aurora
+Philip J. Fry
+Patchy the Pirate
+Psyduck
+Pops
+Petrie
 
 [gem]
 Pebbles Flintstone
@@ -42,7 +78,7 @@ Penelope Pitstop
 
 [add]
 PC Principal
-PJ Masks
+PJ Masks|pj masques|pyjama masks
 Pabbie
 Pagumon
 Pakku
@@ -60,8 +96,7 @@ Paula
 Paulina
 Pauline
 Pazu
-Peashooter
-Peep
+Peep|peep and the big wide world
 Peggy Panda
 Pekkle
 Pekoms
@@ -69,14 +104,14 @@ Pell
 Pelly
 Penelope Spectra
 Penny Ling
-Pepe Le Pew|pepé le pew
+Pepe Le Pew|pepé le pew|pepe|pepe le peu|peppy le pew|peppe le pew|pepe the skunk|pepe la pew|pepi le pew|peppi le pew|peppy la pew|pepe le pu|peppa le pew|pepe le pue
 Pepe the King Prawn
 Pepper Clark
 Perky
 Perman
-Peter Griffin
+Peter Griffin|peter griffen|family guy peter|peter from family guy|peter griphin|petter griffin|peter gryffin
 Peter Porker|spider ham
-Petey Piranha
+Petey Piranha|petey
 Phanto
 Phantomon
 Phoebe
@@ -110,16 +145,13 @@ Poppy Bros|poppy bros jr
 Poppy Cat
 Pops Racer
 Porco Rosso
-Porky Minch
-Potato Mine
 Predaking
 Prickle
 Prince Adam
 Prince Derek
-Prince Sidon
-Princess Ariel
+Princess Ariel|princess arial|princess areal
 Princess Azula
-Princess Belle
+Princess Belle|princess bell|princess bella
 Princess Merida
 Princess Odette
 Princess Serenity
@@ -130,7 +162,7 @@ Principal Victoria
 Prismo
 Professor E. Gadd|professor e gadd|e gadd
 Professor Ludwig Von Drake
-Professor Membrane
+Professor Membrane|professor zim dad
 Professor Paradox
 Professor Porter
 Professor Yaffle
@@ -143,27 +175,25 @@ Pumpkinmon
 Punisher
 Puppet Master
 Puppetmon
-Purah
 Purple Pieman
 Pajama Sam
 Putt-Putt|putt putt
 Pep
 Peppy Hare
 Pigma Dengar
-Pokey Minch
 Polly Pocket
 Popples
 princess peach|princess toadstool
-Pikmin
+Pikmin|pickmin
 Prince Planet
-Pickle Rick
+Pickle Rick|pickel rick
 President Morty
 Planetina
 Puppycat
 Pucca
 Professor Calamitous
 Puppy Dog Pals
-Princess Twilight Sparkle
+Princess Twilight Sparkle|princess of friendship|princess twilight|princess sparkle
 Princess Skystar
 Princess Ember
 Prince Blueblood
@@ -200,3 +230,132 @@ Poochini
 Penny Crayon
 Pretzel
 Painty the Pirate
+Pooh|pooh bear|poo bear|puh bear|poohbear|pooh the bear
+Pain and Panic|panic and pain
+Peabody|peabody and sherman|peabody the dog
+Powdered Toast Man
+Patsy Smiles
+Princess Sofia|princess sophia|princess sofia the first
+Pepito
+Petrie|petri|petree
+Penguins of Madagascar|penguins from madagascar|madagascar penguins|penguins of madagasgar
+Phineas and Ferb|phineas and pherb|phineas n ferb|phineas and furb|phinneas and ferb|phineas ferb|finnius and ferb
+Pete the Cat|peter the cat
+Pusheen|pusheen the cat|pusheen cat
+Pussyfoot
+Proto Man|protoman
+Party Pat
+Pinky and Perky
+Pinky and the Brain|pinky and brain|pinkie and the brain
+Poky Little Puppy|pokey little puppy
+Princess Moana
+Princess Mulan
+Princess Cinderella
+Princess Elsa
+Pocahontas|pocahontas matoaka|princess pocahontas
+Pete Puma|pete puma looney|pete puma looney tunes
+Patrick Star|patrick starfish|pat star|patrick from spongebob|patrick the starfish|patrick sponge bob
+Pikachu|peeka chu|peekachu|pika|peekatchu|pokemon pikachu
+Peppa Pig|peper pig|pepper the pig
+Popeye|popeye the sailor|popeye sailor man|popei
+Pluto|plooto|mickey's dog|pluto disney
+Porky Pig|thats all folks pig
+Phineas|phineas flynn|phinius|finias|phinnius|finnius|finnias
+Pumbaa|poomba|poombah|pumbaa and timon|pumbaa lion king
+Po|po the panda|po kung fu panda|po from kung fu panda|panda from kung fu panda|poe the panda|po teletubbies
+Pinocchio|pinoquio|pinokio|pinnokio
+Piglet|piglet from winnie the pooh|piglet winnie the pooh
+Plankton|plankton from spongebob
+Princess Peach|peach|peaches|princess peach toadstool|peach mario
+Pinkie Pie|pinkie|pinky pie|pinky pye|pinkie py
+Penny|penny proud family
+Powerpuff Girls|power puffs|powerpuffs
+Papa Smurf|daddy smurf
+Pete|big pete
+Pearl|pearl steven universe|pearl from spongebob
+Puss in Boots|puss|puss in boots from shrek
+Prince Charming|prince charm
+Princess Bubblegum|pb adventure time|bubblegum princess
+Pebbles Flintstone|pebels|pebels flintstone|pebbels|pebbles flinstone|peebles|pebles|pebbles from the flintstones|pebbel
+Penelope Pitstop|penelope|penelopy pitstop|penny pitstop
+Pinky|pinky from pinky and the brain|pinkey|pinky the mouse|pinky the ghost
+Pops|pops regular show|pops maellard|pops from regular show
+Pugsley|pugsley addams|puggsley|pugsly|puggsly|pugsly addams
+Philip J. Fry|philip fry|phillip fry|phil fry
+Percy|percy the tank engine|percy the small engine|percy the train|percey|percy the green engine
+Pascal|pascal tangled|pascal the chameleon|paskal
+Pacifica Northwest|pacifica|pacifica gravity falls
+Princess Sally Acorn|princess sally
+Pac-Man|packman|pack man|pacmen|pakman
+Pig-Pen|pig pen charlie brown|pig pin|pig pen from charlie brown
+Peppermint Patty|peppermint pattie|pepermint patty|peppermint patti|peppermint paty|patty peppermint
+Patti Mayonnaise|patty mayonnaise|patti mayo|patty mayonaise|patti mayonaise|patty mayonase|patty mayonnaisse
+Pablo|pablo the backyardigan|pablo backyardigans
+Professor Utonium|professor powerpuff girls|proffesor utonium
+Peter Rabbit|peter rabit|petter rabbit|peter rabbitt
+Peter Parker|petter parker|peter paker
+Paddington|paddington bear|padington bear|paddinton bear|padington|paddington the bear|paddingtin
+Pocoyo|pokoyo|pocoyo the boy|pokoyoo
+Pingu|pingoo|pengu the penguin
+Postman Pat|mailman pat
+Poof|poof fairly oddparents|poof from fairly odd parents
+Psyduck|sy duck|syduck|psiduck
+Patchy the Pirate|patchy|patchy pirate|patchie the pirate
+Pearl Krabs|pearl crabs|mr krabs daughter
+Princess Tiana|princess tianna|tiana princess
+Princess Fiona|princess feona|princess fionna
+Princess Zelda|princess zelder|princes zelda
+Princess Aurora|princess arora|princess aroura
+Prince Eric|prince erick
+Penny Proud|penny proud from proud family
+Principal Skinner|principle skinner|principal skiner
+Princess Elena|princess elena of avalor
+Princess Isabel|princess isabel of avalor
+Plucky Duck|plucky
+Perla|perla mouse
+Poppy|princess poppy|poppy from trolls|poppy trolls|queen poppy
+paw patrol|paw patrol dogs|paw patroll
+Pongo|pongo the dalmatian|pongo 101 dalmatians|pongo and perdita
+Perdita|purdita|perdy
+Ponyo|ponyo the fish|poneyo
+Porkchop|porkchop doug's dog
+Princess Mononoke|princess mononoki|princess monoke
+Pippi Longstocking|pippi|pipi longstocking|pippy longstocking
+Phil DeVille|phil and lil phil|phil from rugrats
+pleakley|pleakly|agent pleakley
+pacha|pacha emperor's new groove
+Piccolo|picollo|picolo|piccollo
+Puffle|club penguin puffle
+Peanuts-kun|peanut kun
+Poison Ivy|poisin ivy
+
+[drop]
+peaches
+princess poppy
+ponyville
+ponhenge
+ponish
+pirates of dark water
+pj duncan
+parker rooney
+paige olvera
+pintel
+peli motto
+paige tico
+prince caspian
+peter pevensie
+proto zoa
+princess mia
+philip swift
+professor crumbs
+pizza planet truck
+phineas flynn
+pocahontas matoaka
+pete puma looney
+paddington bear
+percy the small engine
+plucky
+perla mouse
+princess isabel of avalor
+princess elena of avalor
+princess of friendship

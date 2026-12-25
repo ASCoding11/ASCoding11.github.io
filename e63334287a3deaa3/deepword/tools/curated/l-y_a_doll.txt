@@ -35,6 +35,21 @@ Polly Pocket
 Tickle Me Elmo
 Raggedy Ann
 --- 30
+Baby doll
+Stuffed bunny
+Stuffed dog
+Hello Kitty
+Teenage Mutant Ninja Turtles
+Superman
+LEGO minifigure
+Stitch
+hulk
+ty
+Troll doll
+pikachu
+he man
+chucky
+annabelle
 
 [gem]
 Care Bear
@@ -49,7 +64,7 @@ Sindy
 Jem|jem and the holograms
 Dawn doll
 Crissy
-Sasha doll
+Sasha doll|sasha
 Gotz|götz
 Corolle
 Lottie doll
@@ -70,9 +85,9 @@ Cloe
 Jade
 Draculaura
 Frankie Stein
-Clawdeen Wolf
+Clawdeen Wolf|clawdeen
 Cleo de Nile
-Lagoona Blue
+Lagoona Blue|lagoona
 Ghoulia Yelps
 Abbey Bominable
 Raven Queen
@@ -83,7 +98,7 @@ Li'l Woodzeez|lil woodzeez
 Poppy troll|poppy
 Effanbee
 Ginny doll|vogue ginny
-Shirley Temple doll
+Shirley Temple doll|shirley temple
 Patti Playpal
 Betsy McCall
 Little Miss No Name
@@ -274,7 +289,7 @@ Minion
 Woodstock
 Ichimatsu doll
 Hakata doll
-Kachina doll
+Kachina doll|kachina
 Lele doll
 Lenci doll
 Kathe Kruse|käthe kruse
@@ -285,12 +300,12 @@ Peg wooden doll
 Topsy-turvy doll|topsy turvy doll
 Motanka
 Apple head doll
-Baby Annabell
+Baby Annabell|annabell
 Nenuco
 Barriguitas
 Chou Chou
 Famosa
-Nancy doll
+Nancy doll|nancy
 Mariquita Perez
 Susi doll
 Bild Lilli|lilli doll
@@ -321,3 +336,170 @@ Corinne
 Kira
 Truly Me
 calico critters|sylvanian families
+Mrs. Potato Head
+Gumby|gumby and pokey
+Pokey
+Rainbow Dash
+Pinkie Pie|pinky pie
+Twilight Sparkle
+Voodoo doll|voo doo doll
+Tiana doll|tiana|princess tiana
+Jasmine doll|jasmine|princess jasmine
+Mulan doll|mulan
+Merida doll|merida
+Snow White doll|snow white
+Tinker Bell doll|tinkerbell|tinker bell
+Aurora doll|sleeping beauty
+PAW Patrol|paw patrol figures|paw patrol plush
+Rubble
+Zuma
+Rocky
+Everest
+Sanrio
+Molang
+G.I. Jane|gi jane
+Evel Knievel|evil knievel
+Six Million Dollar Man|steve austin
+Bionic Woman
+Major Matt Mason
+Captain Action
+Johnny West
+Mechagodzilla|mecha godzilla
+Terminator
+Predator
+Xenomorph|alien
+X-Men figure|xmen|x men
+Rocket Raccoon
+SpongeBob plush|spongebob|spongebob squarepants
+Patrick Star|patrick
+Chucky|good guy doll|chuckie
+Annabelle|anabelle
+M3GAN|megan
+Slappy|slappy the dummy
+Isabelle
+Grace
+Luciana
+Tenney
+Bitty Twins
+Waldorf doll|waldorf
+Anime figure|anime figurine
+Goku
+Naruto
+Luffy
+Dragon Ball Z figure|dragon ball z|dragon ball|dbz figure|dbz
+One Piece figure|one piece
+Voltron
+Gabby doll|gabby|gabbys dollhouse|gabby dollhouse
+Pandy Paws
+JoJo Siwa doll|jojo siwa|jojo doll
+Descendants doll
+My Buddy
+Kid Sister
+My Size Barbie
+My Child doll
+KAWS figure|kaws
+Fuggler|fugglers
+Moon Pals|moon pal
+Little Live Pets
+Pikmi Pops
+Squishable|squishables
+Zimomo
+Mokoko
+Wakuku
+Toy robot|robot
+Clown doll|clown
+Mermaid doll|mermaid
+Stuffed cow|cow|cow plush
+Stuffed duck|duck|duck plush
+Stuffed snake|snake
+Stuffed mouse|mouse
+Stuffed zebra|zebra
+Stuffed whale|whale
+Stuffed dolphin|dolphin
+Stuffed seal|seal
+Stuffed otter|otter
+Stuffed capybara|capybara|capybara plush
+Stuffed axolotl|axolotl|axolotl plush
+Stuffed hippo|hippo
+Stuffed wolf|wolf
+Stuffed alligator|alligator|crocodile|stuffed crocodile
+Teddy bear|teddy|bear|stuffed bear|bear plush
+Barbie|barby|barbie doll
+American Girl|american dolls|american doll
+G.I. Joe|gi jo
+Build-A-Bear|build a bear workshop
+L.O.L. Surprise!|lol doll|lol dolls|lol|omg doll|omg dolls|lol omg
+Cabbage Patch Kid|cabbage patch|cabbage patch doll|cabbage patch dolls|cabage patch|cabbage patch baby
+Bratz|bratz doll|brats doll|bratz dolls
+Monster High|monster doll
+Funko Pop!|funko|pop figure|pop vinyl|funko pop figure|pop figures
+My Little Pony|mlp
+Spider-Man|spidey
+Batman|batman figure
+Elsa doll|frozen doll|elsa from frozen|frozen dolls
+Furby|furbie
+Buzz Lightyear|buzz
+Woody|wody|woodie|sheriff woody|woody doll
+Star Wars figure|star wars|star wars toys
+Jellycat|jelicat|gellycat
+Raggedy Ann|raggedy ann and andy
+Tickle Me Elmo|elmo doll
+Labubu|labubu doll|laboo boo|labooboo
+Ken|ken doll
+Baby Alive|baby alive doll
+Mr. Potato Head|potato head
+Teenage Mutant Ninja Turtles|tmnt
+Grogu|baby yoda|the child
+Holly Hobbie|holly hobby
+Littlest Pet Shop|lps
+Matryoshka|russian doll|russian dolls|matroyshka|stacking dolls|babushka doll
+Anna doll|anna
+Ariel doll|ariel|little mermaid doll
+Belle doll|belle
+Cinderella doll|cinderella
+Rapunzel doll|rapunzel
+Moana doll|moana
+Paddington Bear|paddington
+Pokémon plush|pokemon|pokemon figure
+Minecraft figure|minecraft|minecraft creeper|creeper|steve
+Roblox figure|roblox
+Fortnite figure|fortnite
+Five Nights at Freddy's plush|fnaf|fnaf plush|five nights at freddys|foxy
+Troll doll|treasure trolls|treasure troll|trolls doll
+Monchhichi|monchichi|monchichis
+Glo Worm|glow worm
+WWE figure|wwe|wrestlers|wwf figure|wrestler
+LEGO minifigure|lego|lego man|lego guy|lego people
+Marvel Legends|marvel|marvel figure|avengers
+DC Multiverse|dc
+Jurassic Park dinosaur|jurassic park|jurassic world
+Reborn doll|reborn
+Samantha|american girl samantha
+Stretch Armstrong|stretch|strech armstrong
+Winx Club|winx
+Toy soldier|soldier
+Disney Princess doll|princess|princess doll
+Stuffed bunny|bunny|rabbit|bunny plush|bunny rabbit
+Stuffed dog|dog|puppy|dog plush|stuffed puppy
+Stuffed cat|cat|kitty|cat plush|stuffed kitten
+Stuffed elephant|elephant
+Stuffed monkey|monkey
+Stuffed unicorn|unicorn|unicorn plush
+Stuffed penguin|penguin
+Stuffed shark|shark
+Stuffed octopus|octopus
+Stuffed frog|frog
+Stuffed giraffe|giraffe
+Stuffed lion|lion
+Stuffed tiger|tiger
+Stuffed dinosaur|t rex|dino|dinosaur plush
+Stuffed lamb|lamb|sheep|stuffed sheep
+Stuffed pig|pig
+Stuffed owl|owl
+Stuffed fox|fox
+Stuffed panda|panda|panda bear
+Stuffed sloth|sloth
+Stuffed koala|koala|koala bear
+Stuffed turtle|turtle
+Stuffed horse|horse
+Stuffed dragon|dragon

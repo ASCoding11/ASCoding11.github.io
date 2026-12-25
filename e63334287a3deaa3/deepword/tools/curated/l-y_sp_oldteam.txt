@@ -304,7 +304,7 @@ Border Reivers
 London Wasps|wasps
 Worcester Warriors
 London Irish
-Winnipeg Jets|jets|winnipeg
+Winnipeg Jets|jets|winnipeg|original winnipeg jets
 Colorado Rockies|new jersey devils|rockies
 Cleveland Browns|browns|old cleveland browns
 Baltimore Ravens|ravens
@@ -365,3 +365,18 @@ Orlando Miracle|connecticut sun
 New York Cosmos|cosmos|ny cosmos
 Los Angeles Xtreme|la xtreme
 Ottawa Senators|old ottawa senators
+San Diego Chargers|sd chargers
+St. Louis Rams|saint louis rams
+Oakland Athletics|oakland as baseball
+New Jersey Nets|nj nets
+Hartford Whalers|connecticut whalers
+Arizona Coyotes|yotes|pheonix coyotes
+Washington Bullets|dc bullets
+Quebec Nordiques|quebec nordics|nordics|quebec nordicks
+Tampa Bay Devil Rays|tampa devil rays
+Washington Football Team|wft|washington football
+New Orleans Hornets|nola hornets
+San Diego Clippers|sd clippers
+Washington Senators|dc senators
+Kansas City Athletics|kansas city as|kansas city a s|kc athletics|kc as
+California Angels|cali angels

@@ -119,3 +119,8 @@ Bruxish|bruxsish
 Walrein|walrus|walrain
 Lanturn|lantern
 Qwilfish|quillfish
+Squirtle|skwirtle
+Vaporeon|vaperon
+Froakie|frokey
+Starmie|starmy
+Quaxly|quaxlee

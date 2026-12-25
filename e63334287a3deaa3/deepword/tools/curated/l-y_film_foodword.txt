@@ -75,7 +75,7 @@ Meatballs Part II
 Hamburger Hill
 Hamburger The Motion Picture
 Hot Dog The Movie
-Mystic Pizza
+Mystic Pizza|mistic pizza
 Licorice Pizza
 Nacho Libre
 Turkey Shoot
@@ -294,3 +294,4 @@ Sgt. Pepper's Lonely Hearts Club Band|sgt pepper|sergeant pepper
 Fried Green Tomatoes|green tomatoes
 Guess Who's Coming to Dinner|look whos coming to dinner
 The Grapes of Wrath|grape of wrath
+Cloudy with a Chance of Meatballs|cloudy with the chance of meatballs|cloudy and a chance of meatballs

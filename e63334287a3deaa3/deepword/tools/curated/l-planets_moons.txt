@@ -99,3 +99,6 @@ planet nine|planet ix|ninth planet
 # ---- two more far-out worlds that the dwarf-planet counts of working astronomers include
 Salacia|120347 salacia|salatia
 2002 MS4|2002ms4|ms4
+earth|eath|eart
+neptune|nepchune
+uranus|yuranus

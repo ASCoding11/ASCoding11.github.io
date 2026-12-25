@@ -132,6 +132,13 @@ Central African Republic|central african repulic
 Burundi|burindi|barundi|burundy
 Republic of the Congo|congo brazaville
 Madagascar|malagasy republic
+Egypt|egpt
+Kenya|cenya
+Uganda|yuganda
+DR Congo|kongo
+Cameroon|kameroon
+Senegal|cenegal
+Zambia|sambia
 
 [drop]
 # No answer is dropped. Somaliland stays because the list "countries" accepts it too; see [show].

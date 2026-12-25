@@ -104,6 +104,9 @@ position. Change its `p(...)` line (new words, a new list) and its calendar line
 its old position. When no other question uses the old list, delete that list's line, curated file and bank files too.
 Then run `node tools/handbank.js`, `plan.js` and `apply`. The same dates and Mainstream rules as for rewording hold.
 
+**A letter-count filter** sees the spaces in a name, so "exactly nine letters" has to allow for one (positions 505 and 1405
+to 1407): a plain `^.........$` takes "sea otter", which has eight, and refuses "polar bear", which has nine.
+
 **Before the end of 2027** plan the next year with `node tools/plan.js fill 20280101 20281231 [dates file]`, which
 asks the questions rested longest first (a `later | 1402 1403` line in the dates file names hard ones to leave for
 last; 2027 left out the 67 most specialist ones, which Practice still asks).

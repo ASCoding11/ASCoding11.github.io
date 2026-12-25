@@ -35,6 +35,22 @@ Back
 Cartilage
 Lips
 --- 30
+Eggs
+Backbone
+Meat
+Blood
+Skeleton
+Liver
+Ribs
+Fillet
+Whiskers
+Shark fin
+Shark teeth
+Throat
+Pelvic fin
+Nostrils
+Fat
+Muscle
 
 [gem]
 Swim bladder
@@ -46,11 +62,9 @@ Melon
 Gill slits
 
 [add]
-Caudal peduncle
 Pelvic girdle
 Pectoral girdle
 Ventral fin
-Gill plate
 Gill opening
 Gill chamber
 Scute
@@ -85,7 +99,6 @@ Preoperculum
 Suboperculum
 Interoperculum
 Opercular flap
-Ear flap
 Inner ear
 Weberian apparatus
 Neuromast
@@ -96,8 +109,7 @@ Cycloid scale
 Ganoid scale
 Placoid scale
 Slime coat
-Fin membrane
-Fin web
+Fin membrane|fin web
 Soft rays
 Spiny rays
 Lepidotrichia
@@ -139,7 +151,6 @@ Electroreceptors
 Pit organs
 Esca
 Illicium
-Sword bill
 Saw
 Sawfish rostrum
 Hammer
@@ -164,27 +175,17 @@ Collar
 Tail meat
 Loin
 Steak
-Fish head
-Fish cheeks
-Fish eyes
-Fish skin
-Fish scales
 Fish oil
 Fish liver oil
 Cod liver
 Shark fin
-Shark teeth
+Shark teeth|shark tooth
 Shark liver oil
 Whalebone
 Ambergris
 Whale oil
 Blubber layer
 Pectoral flipper
-Tail flukes
-Median notch
-Throat pleats
-Rorqual pleats
-Ventral grooves
 Baleen fringe
 Bristles
 Hair follicles
@@ -203,7 +204,6 @@ Pan bone
 Teeth sockets
 Conical teeth
 Peg-like teeth
-Tusk tooth
 Narwhal tusk
 Splash guard
 Twin blowholes
@@ -215,7 +215,7 @@ Diaphragm
 Uterus
 Umbilical cord
 Mammary glands
-Navel
+Navel|belly button|umbilicus
 Genital slit
 Mammary slit
 Bonnet
@@ -241,7 +241,6 @@ Cerebellum
 Optic lobes
 Brain case
 Cranium
-Jawbone
 Jaw muscles
 Protrusible jaw
 Palatoquadrate
@@ -281,8 +280,7 @@ Tail tip
 Tail lobe
 Keel scales
 Prickles
-Quills
-Armor plates
+Armor plates|armor|plates
 Bony plates
 Shield
 Head shield
@@ -295,9 +293,7 @@ Air-breathing organ
 Labyrinth organ
 Gas gland
 Oval body
-Pneumatic duct
-Swim bladder duct
-Ductus pneumaticus
+Pneumatic duct|ductus pneumaticus|swim bladder duct
 Pyloric stomach
 Cardiac stomach
 Duodenum
@@ -450,11 +446,8 @@ Dentine
 Pulp cavity
 Shagreen
 Shark cartilage
-Mermaid's purse
-Egg case
-Egg capsule
+Egg case|egg capsule|mermaids purse
 Yolk
-Umbilicus
 Placenta
 Oviduct
 Shell gland
@@ -475,7 +468,6 @@ Vestigial hip bones
 Saddle patch
 Eye patch
 Chinstrap
-Fluke notch
 Leading edge
 Trailing edge
 Flipper tubercles
@@ -483,3 +475,32 @@ Forestomach
 Main stomach
 Connecting stomach
 Reniculi
+Swim bladder|air bladder
+Fillet|filet
+Tail|fish tail|fishtail
+Fluke|whale tail|tail flukes
+Dorsal fin|top fin|back fin
+Pectoral fin|front fin
+Gills|gils|gillz
+Scales|scails|fish scales
+Light organ|light
+Throat grooves|pleats|throat pleats|rorqual pleats|ventral grooves
+Backbone|vertebra|back bone
+Barbel|feelers
+Esophagus|gullet
+Teeth|tooth|teath
+Tongue|tounge|tung
+Head|hed|fish head
+Heart|hart
+Mouth|mouf
+Brain|brane
+Stomach|tummy|bely
+Notch|fluke notch|median notch
+Tail stalk|caudal peduncle
+Operculum|gill plate
+Eyes|fish eyes
+Skin|fish skin
+Cheeks|fish cheeks
+Tusk|tusk tooth
+Sword|sword bill
+Jaw|jawbone

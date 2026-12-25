@@ -241,12 +241,12 @@ soy sauce|soya sauce|soy|shoyu|soy sause|kikkoman|tamari|soya|soysauce
 hoisin|hoisin sauce|hoi sin|hoysin|hoisen|hoison sauce|hoi sin sauce|peking sauce
 gochujang|gochujang sauce|gochujang mayo|gochuchang|kochujang|korean chili paste|gochujang glaze|gochugang|korean pepper paste|gochujang aioli
 # ---- the basics the list is missing
-Salt|sea salt|kosher salt|a pinch of salt|salt and pepper|table salt|flaky salt|sal
-Pepper|black pepper|ground pepper|cracked pepper|cracked black pepper|ground black pepper|fresh cracked pepper|peppercorn|peppercorns|white pepper|pimienta
+Salt|sea salt|kosher salt|a pinch of salt|salt and pepper|table salt|flaky salt|sal|sault|slat|satl
+Pepper|black pepper|ground pepper|cracked pepper|cracked black pepper|ground black pepper|fresh cracked pepper|peppercorn|peppercorns|white pepper|pimienta|pepar
 Seasoning|seasoned salt|seasoning salt|burger seasoning|steak seasoning|montreal steak seasoning|lawrys|lawrys seasoned salt|garlic salt|onion powder|spices|seasonings|grill seasoning|all purpose seasoning|adobo seasoning|sazon
 Cajun seasoning|cajun spice|blackened seasoning|blackening spice|old bay|creole seasoning|cajun rub|tony chacheres|cajun|blackening
 Sesame seeds|sesame seed|sesame|toasted sesame seeds|everything bagel seasoning|everything seasoning
-Bun|buns|top bun|sesame seed bun|brioche bun|hamburger bun|burger bun|the bun|bottom bun|potato bun|pretzel bun|kaiser roll|brioche|toasted bun|bap|bread|toast|burger buns|seeded bun|wheat bun|whole wheat bun|gluten free bun
+Bun|buns|top bun|sesame seed bun|brioche bun|hamburger bun|burger bun|the bun|bottom bun|potato bun|pretzel bun|kaiser roll|brioche|toasted bun|bap|bread|toast|burger buns|seeded bun|wheat bun|whole wheat bun|gluten free bun|bunn|bnu
 Extra patty|second patty|another patty|double patty|double meat|extra meat|two patties|second burger|another burger|third patty|triple patty|extra beef patty|second beef patty
 # ---- cheeses
 Provolone|provolone cheese|provalone|provolone slice|smoked provolone|sharp provolone|provelone|provolon
@@ -650,3 +650,11 @@ cheese|shredded cheese
 pickles|pickle spear|pickle juice
 mayo|dukes mayo|dukes|hellmans
 special sauce|sauce|in n out sauce|in and out sauce|sause|burger sause
+cheese|sheese
+lettuce|letus
+onion|onin|unyun
+bacon|bacn|bcon
+mayo|maio|myo
+egg|eg|eggg|egge
+cheddar|shedder
+ranch|ranh|rnch

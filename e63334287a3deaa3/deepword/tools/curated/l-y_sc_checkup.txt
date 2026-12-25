@@ -395,3 +395,18 @@ washes hands|wash hands
 blood pressure cuff|cuff|arm cuff
 tells you to breathe in|breathe in|breathe in and out
 earwax|cerumen
+weight|wate|wait
+height|hite
+blood pressure|blood presher
+ears|eers
+eyes|eys
+throat|throte
+reflexes|reflecks
+blood|blud
+pulse|puls
+stomach|stumick|stomick
+teeth|teth
+nose|noze
+tonsils|tonsles
+neck|nek|nekc
+tongue|tung|tounge|toung

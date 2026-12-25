@@ -35,6 +35,8 @@ tractor pulling
 speedway
 rallycross
 --- 30
+Car racing
+Motorcycle racing
 
 [gem]
 autocross
@@ -54,16 +56,16 @@ Classic car racing
 Road racing
 Motorcycle road racing
 Grand Prix motorcycle racing
-World Superbike|WorldSBK
+World Superbike|WorldSBK|wsbk|world superbikes
 Superstock racing
-Isle of Man TT|TT races
+Isle of Man TT|TT races|tt racing|tt|isle of man
 North West 200
 Ulster Grand Prix
 Pikes Peak hill climb|Pikes Peak
 Motorcycle hill climb
 Motorcycle drag racing
 Board track racing
-Grasstrack racing|grass track racing
+Grasstrack racing|grass track racing|grasstrack|grass track
 Sand racing
 Beach racing
 Desert racing
@@ -73,7 +75,7 @@ International Six Days Enduro|ISDE
 MXGP
 Motocross des Nations
 AMA Supercross
-Scooter racing
+Scooter racing|scooters
 Electric motorcycle racing
 Sprint karting
 Endurance karting
@@ -86,7 +88,7 @@ Mini sprint racing
 Wingless sprint car racing
 Winged sprint car racing
 Silver crown racing
-Late model racing
+Late model racing|late models
 Super late model racing
 Outlaw late model racing
 Street stock racing
@@ -115,13 +117,12 @@ Grudge racing
 Heads up racing
 Bonneville Speed Week
 Salt flat racing
-Land speed record racing
 NHRA
 IHRA
 ARCA
-NASCAR Cup Series
+NASCAR Cup Series|cup series
 Xfinity Series
-NASCAR Truck Series|Craftsman Truck Series
+NASCAR Truck Series|Craftsman Truck Series|truck series
 Whelen Modified Tour
 NASCAR Mexico
 Stock Car Brasil
@@ -133,7 +134,7 @@ USF2000
 Formula Atlantic
 Formula Mazda|Pro Mazda
 Formula Vee
-Formula 4
+Formula 4|f4
 Formula Renault
 Formula 5000
 Formula Junior
@@ -152,7 +153,7 @@ Super GT
 Super Taikyu
 DTM
 BTCC|British Touring Car Championship
-Supercars|V8 Supercars
+Supercars|V8 Supercars|v8s
 Australian Touring Cars
 WTCC|World Touring Car Championship
 TCR touring car racing
@@ -166,13 +167,13 @@ WEC|World Endurance Championship
 European Le Mans Series
 Asian Le Mans Series
 GT World Challenge
-GT3 racing
-GT4 racing
+GT3 racing|gt3
+GT4 racing|gt4
 Porsche Supercup
 Porsche Carrera Cup
 Ferrari Challenge
 Lamborghini Super Trofeo
-Mini Challenge
+Mini Challenge|mini racing|mini cooper racing
 Spec Miata
 Spec racing
 Club racing|SCCA racing
@@ -184,7 +185,6 @@ Rally2
 Junior WRC
 Rally Monte Carlo|Monte Carlo Rally
 Safari Rally
-Rally Finland
 Targa Florio
 Targa Tasmania
 Mille Miglia
@@ -195,10 +195,10 @@ Gumball 3000
 Indianapolis 500|Indy 500
 Daytona 500
 24 Hours of Daytona|Rolex 24
-12 Hours of Sebring
+12 Hours of Sebring|sebring
 Nurburgring 24 Hours
 Spa 24 Hours
-Bathurst 1000
+Bathurst 1000|bathurst
 Monaco Grand Prix
 Macau Grand Prix
 Goodwood Festival of Speed
@@ -206,7 +206,7 @@ Race of Champions
 Nitro Rallycross
 World Rallycross
 Global Rallycross
-Trophy truck racing
+Trophy truck racing|trophy truck|trophy trucks
 Ultra4 racing
 King of the Hammers
 Tough truck racing
@@ -217,7 +217,7 @@ Formula Truck
 Tractor racing
 Monster Jam
 Monster truck freestyle
-Car soccer
+Car soccer|car football|autoball
 Car jumping
 Stunt driving
 Precision driving
@@ -246,7 +246,7 @@ Ice drag racing
 Ice motorcycle racing
 Sim racing|esports racing
 Slot car racing
-RC car racing|radio control car racing
+RC car racing|radio control car racing|remote control car racing|remote control cars|rc cars|rc racing
 RC drifting
 RC boat racing
 Nitro RC racing
@@ -254,7 +254,7 @@ Mini 4WD racing
 Power wheels racing
 Bar stool racing
 Wheelie competition
-Motorcycle stunt riding
+Motorcycle stunt riding|motorcycle stunts
 Wall of death
 Speedway Grand Prix
 Speedway of Nations
@@ -291,7 +291,6 @@ Eco marathon racing|Shell Eco marathon
 Formula Student
 Mini Baja
 Stock car speedway
-Hot rod drag racing
 Gasser racing
 Nostalgia drag racing
 Pro Street
@@ -307,11 +306,9 @@ Sand dune racing
 Sand rail racing
 Snow rally
 Ice rally
-Rally Sweden
 Arctic Rally
 Night rally
 Classic rally
-Tulip rally
 Navigation rally
 Treasure hunt rally
 Motorcycle trials|observed trials
@@ -350,44 +347,12 @@ FIM Endurance World Championship
 Sidecar TT
 Electric TT
 Electric karting
-British Grand Prix
-Italian Grand Prix
-Belgian Grand Prix
-Japanese Grand Prix
-Singapore Grand Prix
-Las Vegas Grand Prix
-Australian Grand Prix
-Canadian Grand Prix
-Brazilian Grand Prix
-Abu Dhabi Grand Prix
-Bahrain Grand Prix
-United States Grand Prix
-Mexican Grand Prix
-Hungarian Grand Prix
-Dutch Grand Prix
-Austrian Grand Prix
-Spanish Grand Prix
-Miami Grand Prix
-Saudi Arabian Grand Prix
-Brickyard 400
-Coca Cola 600
-Southern 500
-Long Beach Grand Prix
 Petit Le Mans
 Bathurst 12 Hour
 Dubai 24 Hour
 Daytona 200
 Dutch TT
 Scottish Six Days Trial
-Acropolis Rally
-Wales Rally GB|RAC Rally
-Rally Portugal
-Rally Mexico
-Rally Japan
-Rally de Catalunya
-Rally New Zealand
-Tour de Corse
-Rally Argentina
 NASCAR Euro Series
 NASCAR Pinty's Series
 Super2
@@ -420,7 +385,6 @@ Golf cart racing
 eSkootr Championship
 Scalextric
 RC buggy racing
-Riding mower racing
 Pro truck racing
 Speed UTV racing
 Rally America
@@ -438,13 +402,70 @@ Baja Aragon
 Morocco Desert Challenge
 Rallye du Maroc
 Tuareg Rallye
-Hellas Rally
 Transanatolia
 Merzouga Rally
 Andalucia Rally
 Australasian Safari
 Finke Desert Race
-Parker 425
 Vegas to Reno
-Baja Sur 500
-San Felipe 250
+Car racing|auto racing|motor racing|race car driving|race car|race cars|car race|car races|racing cars|racecar
+Motorcycle racing|motorbike racing|motorcycling|motorcycle|motorbike|motorbikes|motorcycles|motor bike racing|motorbiking
+Grand Prix racing|grand prix|gp
+Burnout competition|burnouts|burnout
+Ute racing|v8 utes
+go-karting|kart racing|kart|go kart|go carts|go carting
+lawn mower racing|riding mower racing
+Truck Pulling|truck pull
+Land Speed Racing|land speed record racing|land speed record
+Formula Two|formula 2|f2
+Formula Three|formula 3|f3
+dirt biking|dirt bike racing|dirt bike|dirtbiking
+hillclimbing|hill climb|hillclimb|hill climbs
+ATV racing|quad biking|quad bike racing|four wheeling|quads|quad
+GT racing|gt
+Flat track racing|flat track
+autocross|autoslalom|slalom
+School bus racing|bus racing
+speedway|motorcycle speedway
+stock car racing|stock cars|stock car
+Autotesting|autotest
+superbike racing|superbike
+Air racing|airplane racing|plane racing|aeroplane racing
+off-road racing|4x4|off roading|offroading|off road|jeep racing
+powerboat racing|speed boating|motorboat racing|speed boat racing
+NASCAR|nascar racing
+Formula 1|f1 racing|formula 1 racing|formula one racing
+IndyCar|indy|indy racing|indy cars
+drag racing|drag race|drag car racing|drag
+drifting|drift|car drifting|drift car racing
+rally|rally car|rally cars
+monster trucks|monster truck rally|monster truck show|monster truck
+Mud Bogging|mudding|mud bog
+Baja Racing|baja
+Freestyle motocross|motorcycle jumping
+trials|trial bikes|trials riding|motorbike trials
+enduro|enduro racing
+Banger racing|bangers
+Legends car racing|legends
+Hot rod racing|hot rods
+sidecar racing|sidecars|sidecar
+Modified racing|modifieds
+Open wheel racing|open wheel
+dune buggy racing|dune buggy|sand buggy racing|dune buggies
+snowmobile racing|snow mobile racing|snowmobile
+jet ski racing|jet ski|jetski
+touring car racing|touring
+Le Mans|endurance
+Moped racing|mopeds
+rally|rallie|raly
+demolition derby|demolishun derby
+go-karting|kart raceing
+
+[drop]
+NASCAR|car racing
+NASCAR|auto racing
+NASCAR|motor racing
+MotoGP|motorcycle racing
+MotoGP|motorbike racing
+kart racing
+truck pull

@@ -80,8 +80,6 @@ al quds
 antananarivo
 ashgabat
 
-[deep]
-
 [gem]
 aberystwyth
 armagh
@@ -90,7 +88,7 @@ astrakhan
 agadez
 aswan
 
-[add]
-
 [drop]
 ayers rock
+hanoi
+havana

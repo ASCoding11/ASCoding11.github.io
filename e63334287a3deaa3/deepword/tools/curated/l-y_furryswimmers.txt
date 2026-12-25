@@ -109,6 +109,9 @@ Spotted seal|largha seal
 Spotted-necked otter|spot necked otter
 Asian small-clawed otter|small clawed otter
 African clawless otter|clawless otter|cape clawless otter
+Elephant seal|elefent seal
+Mink|minc
+seal|seel
 
 [drop]
 spot necked otter

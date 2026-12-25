@@ -35,6 +35,54 @@ hazelnut syrup
 boysenberry syrup
 sugar free syrup
 --- 30
+monk fruit
+truvia
+raw sugar
+high fructose corn syrup
+aspartame
+sucralose
+hot honey
+cherry syrup
+peppermint syrup
+pumpkin spice syrup
+coconut syrup
+Lemon syrup
+Orange syrup
+Mango syrup
+Peach syrup
+Apple syrup
+Watermelon syrup
+Banana syrup
+soda syrup
+Fudge sauce
+Butterscotch syrup
+Cinnamon syrup
+Blackberry syrup
+Cola syrup
+condensed milk
+Mocha syrup
+White chocolate syrup
+Toffee nut syrup
+fruit syrup
+Butter syrup
+Coffee syrup
+grenadine
+Karo
+glucose
+sucrose
+Sugarcane
+sugar cubes
+maple sugar
+lavender syrup
+Mint syrup
+Ginger syrup
+Pineapple syrup
+log cabin
+Dates
+brown sugar syrup
+Sugar substitute
+IHOP syrup
+butter pecan syrup
 
 [gem]
 birch syrup
@@ -47,156 +95,103 @@ jaggery
 
 [add]
 Caramel syrup
-Salted caramel syrup
-Toffee nut syrup
-Irish cream syrup
-White chocolate syrup
-Mocha syrup|mocha sauce
-Cinnamon syrup
-Cinnamon dolce syrup
-Brown butter syrup
-Butterscotch syrup|butterscotch
-Toasted marshmallow syrup
-Marshmallow syrup
+Toffee nut syrup|toffee sauce|toffee nut|toffee|toffee syrup
+Irish cream syrup|irish cream
+White chocolate syrup|white chocolate|white mocha|white chocolate mocha syrup|white chocolate sauce
+Mocha syrup|mocha sauce|peppermint mocha syrup|mocha|white mocha syrup
+Cinnamon syrup|cinnamon simple syrup|cinnamon dolce syrup|cinnamon roll syrup|cinnamon
+Butterscotch syrup|butterscotch|butterscotch sauce
+Marshmallow syrup|toasted marshmallow syrup|marshmallow
 Cookie butter syrup
-Macadamia nut syrup
-Pistachio syrup
-Praline syrup
-Amaretto syrup
-Chai syrup
-Matcha syrup
-Honey syrup
+Macadamia nut syrup|macadamia nut|macadamia
+Pistachio syrup|pistachio
+Praline syrup|praline
+Amaretto syrup|amaretto
+Chai syrup|chai
+Matcha syrup|matcha
+Honey syrup|honey ginger syrup
 Maple pecan syrup
-Pecan syrup
-Walnut syrup
-Peanut butter syrup
+Pecan syrup|pecan
+Walnut syrup|walnut tree syrup|walnut
+Peanut butter syrup|peanut butter
 Cookie dough syrup
-Birthday cake syrup
-Cotton candy syrup
-Bubblegum syrup
-Banana syrup
-Pineapple syrup
-Mango syrup
-Passion fruit syrup
-Peach syrup
-Apricot syrup
-Apple syrup
-Pear syrup
-Watermelon syrup
-Kiwi syrup
-Lime syrup
-Lemon syrup
-Orange syrup
+Birthday cake syrup|birthday cake
+Cotton candy syrup|cotton candy
+Bubblegum syrup|bubblegum|bubble gum
+Banana syrup|banana
+Pineapple syrup|pineapple
+Mango syrup|mango
+Passion fruit syrup|passion fruit|passionfruit syrup
+Peach syrup|peach
+Apricot syrup|apricot
+Apple syrup|apple molasses|apple syrup concentrate|apple juice concentrate|apple|apple cider syrup|boiled cider
+Pear syrup|pear
+Watermelon syrup|watermelon
+Kiwi syrup|kiwi
+Lime syrup|lime
+Lemon syrup|lemon cordial|lemon
+Orange syrup|orange
 Blood orange syrup
 Grapefruit syrup
 Tangerine syrup
 Yuzu syrup
-Blackberry syrup
+Blackberry syrup|blackberry
 Black currant syrup|cassis syrup
-Cranberry syrup
+Cranberry syrup|cranberry
 Pomegranate syrup
-Lychee syrup
-Guava syrup
-Dragon fruit syrup
-Coconut cream syrup
-Hibiscus syrup
+Lychee syrup|lychee
+Guava syrup|guava
+Dragon fruit syrup|dragon fruit|dragonfruit
+Hibiscus syrup|hibiscus
 Violet syrup
-Rose petal syrup
 Orange blossom syrup
-Mint syrup
-Ginger syrup
-Cardamom syrup
+Mint syrup|mint
+Ginger syrup|ginger cordial|ginger
+Cardamom syrup|cardamom
 Saffron syrup
-Vanilla bean syrup
-French vanilla syrup
-Sugar free vanilla syrup
-Sugar free caramel syrup
-Sugar free hazelnut syrup
-Peppermint mocha syrup
-Eggnog syrup
-Candy cane syrup
-Pumpkin syrup
+Eggnog syrup|eggnog
 Apple cinnamon syrup
 Spiced syrup
 Falernum
-Demerara syrup
-Rich simple syrup
 Gum syrup|gomme syrup
-Honey ginger syrup
-Cinnamon simple syrup
 Agave simple syrup
 Oleo saccharum
 Shrub
-Cola syrup
+Cola syrup|coke syrup|coca cola syrup|pepsi syrup|dr pepper syrup
 Root beer syrup
 Ginger ale syrup
 Sarsaparilla syrup
 Lemon lime syrup
-Fountain syrup
-Sodastream syrup
-Slushie syrup
-Icee syrup
-Shaved ice syrup
-Hawaiian shave ice syrup
 Tiger's blood syrup|tigers blood
 Wedding cake syrup
 Pina colada syrup
-Margarita mix
-Sweet and sour mix
-Lime cordial
-Rose's lime juice|roses lime juice
-Elderflower cordial
-Squash
+Lime cordial|roses lime juice
+Squash|fruit squash|squash concentrate
 Orange squash
 Blackcurrant squash
-Ribena
+Ribena|ribena syrup|ribena cordial
 Rooh Afza|rooh afza
 Kala khatta
 Khus syrup
 Sharbat
 Jallab
-Tamarind syrup
-Sugarcane syrup
-Kithul treacle
-Palm treacle
-Coconut treacle
+Tamarind syrup|tamarind
+Kithul treacle|palm treacle
 Kuromitsu
 Mizuame
-Corn syrup solids
-Light corn syrup
-Dark corn syrup
-Karo|karo syrup
+Karo|karo syrup|karo light|karo dark
 Black treacle
-Blackstrap molasses
-Light molasses
-Dark molasses
-Fancy molasses
-Sulphured molasses
 Sorghum syrup
 Steen's
-Pecan pie syrup
 Mapleine
-Maple flavored syrup
-Grade A maple syrup
-Amber maple syrup
-Dark maple syrup
-Very dark maple syrup
-Golden maple syrup
-Maple cream|maple butter
-Walnut tree syrup
+Maple cream|maple butter|maple spread
 Sycamore syrup
-Hickory syrup
-Hickory bark syrup
+Hickory syrup|hickory bark syrup
 Boxelder syrup
-Palm honey
-Miel de palma
-Agave nectar light
-Raw agave
-Blue agave
-Coconut nectar
+Palm honey|miel de palma|palm syrup
+Coconut nectar|coconut flower nectar|coconut syrup sweetener|coconut treacle
 Rice syrup
 Barley malt syrup
-Malt extract
 Maltodextrin
 Isomalt
 Maltitol
@@ -207,86 +202,48 @@ Tagatose
 Trehalose
 Fructose
 Galactose
-Invert sugar
-Trimoline
-Isoglucose
+Invert sugar|inverted sugar syrup|trimoline
 Fruit sugar
 Grape sugar
-Milk sugar
 Corn sugar
-Liquid sugar
-Liquid stevia
-Stevia drops
-Stevia leaf
-Rebaudioside|reb a
 Sweet leaf
 Pure via
 Stevia in the raw
-Monk fruit in the raw
-Lakanto
+Lakanto|lakanto maple syrup
 Whole earth
 Sugar in the raw
-Splenda brown sugar
-Splenda monk fruit
-Equal gold
-Nutrasweet
+Nutrasweet|nutra sweet
 Sweet'n low|sweetn low
 Sugar twin
 Necta sweet
 Hermesetas
 Canderel
 Sukrin
-Swerve
-Monk fruit extract|luo han guo
+Swerve|swerve sweetener|swerve sugar
 Thaumatin
 Neotame
 Advantame
 Acesulfame potassium|acesulfame k|ace k
 Cyclamate
-Sodium saccharin
 Brazzein
 Miraculin
 Glycyrrhizin
-Erythritol blend
-Xylitol gum
-Birch sugar
-Sugar substitute
+Sugar substitute|low calorie sweetener|zero calorie sweetener
 Natural sweetener
-Low calorie sweetener
-Zero calorie sweetener
 Sugar alcohol
-Honey crystals
-Dried honey
-Honey powder
-Honeycomb
+Dried honey|honey powder
+Honeycomb|comb honey
 Raw honey
-Unfiltered honey
-Local honey
-Whipped honey
-Liquid honey
 Set honey
-Crystallized honey
-Organic honey
-Buckwheat
-Orange honey
 Lemon blossom honey
-Citrus honey
-Clover blossom honey
 Dandelion honey
-Lavender blossom honey
-Rosemary
-Manuka
 Jelly bush honey
 Ulmo honey
-Tupelo
-Saw palmetto honey
-Palmetto honey
+Saw palmetto honey|palmetto honey
 Holly honey
 Persimmon honey
-Black locust honey
-Locust honey
-Tulip poplar honey
-Poplar honey
+Black locust honey|locust honey|acacia honey
+Tulip poplar honey|poplar honey
 Raspberry honey
 Blackberry honey
 Cherry honey
@@ -296,194 +253,339 @@ Coffee blossom honey
 Cactus honey
 Christmas berry honey
 Macadamia honey
-Ohia lehua honey
+Ohia lehua honey|lehua honey
 Kiawe honey
-Lehua honey
-Stingless bee honey
-Meliponine honey
+Stingless bee honey|meliponine honey
 Bush honey
-Honey sticks
+Honey sticks|honey stick|honey straws
 Honey bear
 Hot honey drizzle
 Molasses sugar
-Muscovado sugar
-Light muscovado
-Dark muscovado
 Barbados sugar
 Panela
 Rapadura
-Gur
-Kokuto
-Wasanbon
+Wasanbon|wasanbon sugar
 Khandsari
 Misri
 Bura
 Shakkar
 Nabat
-Saffron rock sugar
-Yellow rock sugar
-Lump sugar
-Coffee crystals
-Coffee sugar
-Brown sugar cubes
-Sugar lumps
-Sugar crystals
-Coarse sugar
-Decorating sugar
-Sparkling sugar
-Colored sugar
-Sugar sprinkles
+Coffee sugar|coffee crystals
+Sugar sprinkles|colored sugar
 Superfine sugar|baker's sugar
 Icing sugar
-Snow sugar
 Fondant sugar
-Preserving sugar
-Jam sugar
-Gelling sugar
+Jam sugar|gelling sugar|preserving sugar
 Granulated sugar
-Table sugar
-Refined sugar
-Organic cane sugar
-Evaporated cane juice
 Cane juice
 Sugarcane juice
-Panocha
-Chancaca
-Papelón|papelon
-Tapa de dulce
-Raspadura
 Sucanat
 Florida crystals
-Sugar syrup
-Cane sugar syrup
-Coconut syrup sweetener
-Palm sugar block
-Gula melaka
-Gula jawa
-Nam tan pip|thai palm sugar
-Toddy palm sugar
-Kithul jaggery
-Date jaggery
+Gula melaka|gula jawa
 Nolen gur
-Palm jaggery
-Jaggery powder
-Jaggery syrup
-Date nectar
 Date molasses
-Dibs
-Fig syrup
+Fig syrup|syrup of figs
 Raisin syrup
-Grape must syrup|saba
-Vincotto
 Petimezi
 Pekmez
 Mulberry molasses
 Carob molasses
-Apple molasses
-Apple syrup concentrate
-Fruit concentrate
 Fruit juice concentrate
 Grape juice concentrate
-Apple juice concentrate
-White grape juice
-Date paste
 Fig paste
 Sugar glaze
-Royal icing glaze
-Glaze
-Icing
-Frosting
-Ganache
-Fudge sauce|hot fudge
-Hot fudge sauce
+Fudge sauce|hot fudge|hot fudge sauce|fudge|fudge syrup|sundae syrup
 Chocolate sauce
-Dark chocolate syrup
 Hershey's syrup|hersheys syrup
-Nesquik syrup
+Nesquik syrup|nesquik
 Fox's u-bet|fox's u bet|foxs u bet
 Bosco
 Strawberry sauce
-Strawberry topping
-Raspberry coulis|coulis
 Berry compote|compote
-Fruit topping
 Caramel sauce
-Salted caramel sauce
-Butterscotch sauce
-Toffee sauce
 Cajeta
-Manjar
-Arequipe
-Leche quemada
 Sweetened condensed milk
-Condensed coconut milk
-Coconut condensed milk
-Milkmaid
-Eagle brand
-Golden syrup tin
-Lyle's black treacle
+Coconut condensed milk|condensed coconut milk
 Steens
 Aunt Jemima|aunt jemima syrup
-Pearl Milling Company
-Mrs. Butterworth's original
-Log Cabin syrup
-Hungry Jack syrup
 Vermont Maid
-Karo light
-Karo dark
-Smucker's syrup|smuckers syrup
-IHOP syrup
+Smucker's syrup|smuckers syrup|smuckers
+IHOP syrup|ihop
 Waffle House syrup
-Monin
+Monin|monin syrup|monin syrups
 Da Vinci syrup|davinci
-Starbucks syrup
-Ghirardelli sauce
-Hershey's chocolate syrup
+Starbucks syrup|starbucks
 Jordan's skinny syrups|skinny syrup
-Walden Farms syrup
-Lakanto maple syrup
-Sugar free maple syrup
-Lite syrup
-Butter syrup
-Buttered syrup
-Cinnamon roll syrup
-Brown sugar cinnamon syrup
-Coffee syrup
-Espresso syrup
-Café syrup
-Tea syrup
-Earl grey syrup
+Walden Farms syrup|walden farms
+Butter syrup|buttered syrup|brown butter syrup|buttermilk syrup|buttery syrup|butter flavored syrup
+Coffee syrup|cafe syrup|espresso syrup|coffee
+Tea syrup|earl grey syrup
 Jasmine syrup
 Thai tea syrup
 Boba syrup
-Brown sugar boba syrup|tiger sugar syrup
-Black sugar syrup
 Rock sugar syrup
-Sugar water
 Hummingbird nectar
-Bee syrup
 Fondant syrup
-Pancake sauce
 Waffle syrup
-Breakfast syrup
-French toast syrup
-Fruit cordial
-Cordial
-Ginger cordial
-Lemon cordial
-Rose cordial
-Mixer syrup
-Cocktail syrup
-Bar syrup
-Grenadine syrup
+Fruit cordial|cordial
 Orgeat
 Pandan syrup
-Ube syrup
+Ube syrup|ube
 Taro syrup
-Sesame syrup
-Black sesame syrup
-Corn syrup dark
-Syrup of figs
-Honey cough syrup
-Elderberry cough syrup
+Black sesame syrup|sesame syrup
 Sugar cookie syrup
+Tree sap|sap|maple sap
+Sugarcane|sugar cane|cane
+Dates|date
+Ipecac|ipecac syrup|syrup of ipecac
+Heavy syrup|light syrup|canned fruit syrup|canned peach syrup
+ChocZero|choczero syrup|choc zero
+Cary's syrup|carys|carys sugar free syrup
+Cream of coconut|coco lopez
+Sugar packets|sugar packet
+Domino sugar|domino|dominos sugar
+C&H sugar|c and h sugar|c and h
+Dixie Crystals
+Tate & Lyle sugar|tate and lyle
+Licorice root|licorice|liquorice root
+Imperial Sugar
+Robitussin|dayquil cough syrup|cough medicine
+Cotton candy sugar|floss sugar
+Lucuma powder|lucuma
+Chicory root|inulin|chicory root fiber
+Oligosaccharides|oligosaccharide|fructooligosaccharides
+Bourbon maple syrup|bourbon maple|bourbon syrup|barrel aged maple syrup
+maple syrup|grade a maple syrup|amber maple syrup|dark maple syrup|very dark maple syrup|golden maple syrup|vermont maple syrup|vermont maple|canadian maple syrup|canadian maple|pure maple syrup|maple sirup|mapel syrup|dark maple|grade a maple|kirkland maple syrup|maple syrop|organic maple syrup
+agave|agave nectar|agave syrup|agave nectar light|raw agave|blue agave|agave sweetener|agava|agave honey|agavi|agavay|augave
+corn syrup|light corn syrup|dark corn syrup|corn syrup dark|corn syrup solids|corn|corn sirup
+powdered sugar|confectioners sugar|icing sugar|snow sugar|powder sugar|confectioner sugar|powdered suger|10x sugar
+brown sugar|dark brown sugar|light brown sugar|brown suger|browned sugar
+sugar cubes|brown sugar cubes|cube of sugar|lump of cube sugar|lump of sugar|piece of cube sugar|lump sugar|sugar lumps|sugar cube
+rock sugar|candy sugar|yellow rock sugar|saffron rock sugar|rock candy
+white sugar|table sugar|refined sugar|white suger|normal sugar
+cane sugar|organic cane sugar|evaporated cane juice
+molasses|blackstrap molasses|light molasses|dark molasses|fancy molasses|sulphured molasses|molases|mollasses|mollases
+muscovado|muscovado sugar|light muscovado|dark muscovado
+demerara|demerara sugar
+stevia|liquid stevia|stevia drops|stevia leaf|rebaudioside|reb a|green packet|stevia packets|stevia powder
+monk fruit|monk fruit extract|luo han guo|monk fruit in the raw|monk fruit sweetener|monkfruit|monk fruit sugar
+splenda|splenda brown sugar|splenda monk fruit|yellow packet|splenda packet|splenda packets|spenda
+equal|equal gold|blue packet|equal packets|eqaul
+saccharin|sodium saccharin|sacharin|saccharine
+xylitol|birch sugar
+erythritol|erythritol blend
+glucose|glucose syrup|confectioners glucose|tiger glucose
+high fructose corn syrup|isoglucose|hfcs|high fructose
+lactose|milk sugar
+simple syrup|rich simple syrup|sugar syrup|liquid sugar|sugar water|demerara syrup|cocktail syrup|simple|plain syrup|sugar water syrup|simpel syrup
+honey|honey crystals|unfiltered honey|local honey|liquid honey|organic honey|greek honey|monofloral honey|rowse honey|crystallized honey|hunny|bee honey|golden honey|hony|honney
+creamed honey|whipped honey
+hot honey|chili honey|spiced honey
+clover honey|clover blossom honey
+orange blossom honey|orange honey|citrus honey
+lavender honey|lavender blossom honey
+leatherwood honey|tasmanian leatherwood honey
+manuka honey|manuka
+lime blossom honey|linden honey|basswood honey
+fir honey|menalou vanilia fir honey
+grape syrup|grape must syrup|saba|vincotto|grape
+date syrup|date honey|rub|date molasses|silan|silan syrup|dibs|date nectar|date paste
+palm sugar|palm sugar block|palm sugar syrup|toddy palm sugar|nam tan pip|thai palm sugar
+jaggery|jaggery powder|jaggery syrup|gur|palm jaggery|date palm jaggery|date jaggery|coconut jaggery|kithul jaggery
+black sugar|kokuto sugar|kokuto|okinawan brown sugar
+piloncillo|panocha|chancaca|papelon|tapa de dulce|raspadura
+sanding sugar|decorating sugar|sparkling sugar|coarse sugar|sugar crystals
+pearl sugar|nib sugar|hail sugar
+golden syrup|lyles golden syrup|golden syrup tin
+treacle|lyles black treacle
+cane syrup|steens cane syrup|sugarcane syrup|cane sugar syrup
+malt syrup|malt extract|barley malt|malt
+pancake syrup|pancake sauce|breakfast syrup|french toast syrup|table syrup|waffle syrup|pearl milling company|maple flavored syrup|lite syrup|pancake|waffle|ant jemima|eggo syrup|aunt jamima|pancake sirup|fake maple syrup
+mrs. butterworth's|mrs butterworths original
+log cabin|log cabin syrup
+hungry jack|hungry jack syrup
+sugar free syrup|sugar free maple syrup|sugar free|sugarfree syrup|diet syrup|skinny syrup sugar free
+chocolate syrup|hersheys chocolate syrup|dark chocolate syrup|ghirardelli sauce|hersheys|hershey syrup|nesquik chocolate syrup|choc syrup|chocolate topping|choclate syrup
+strawberry syrup|strawberry topping|strawberry nesquik|strawberry sauce syrup
+raspberry syrup|raspberry coulis|coulis|raspberry
+rose syrup|rose water syrup|rose petal syrup|attar syrup|rose cordial|rose
+Elderflower syrup|elderflower cordial|elderflower
+almond syrup|orgeat syrup|orgeade|almond
+coconut syrup|coconut cream syrup|coconut
+vanilla syrup|french vanilla syrup|vanilla bean syrup|sugar free vanilla syrup|french vanilla|vanila syrup
+brown sugar syrup|brown sugar cinnamon syrup|brown sugar boba syrup|tiger sugar syrup|black sugar syrup
+hazelnut syrup|sugar free hazelnut syrup
+caramel|sugar free caramel syrup|salted caramel syrup|salted caramel sauce|carmel|carmel syrup|caramel sirup|caramel topping|caramel ice cream topping|karamel
+peppermint syrup|candy cane syrup|peppermint
+pumpkin spice syrup|pumpkin syrup|pumpkin spice
+grenadine|grenadine syrup
+soda syrup|fountain syrup|sodastream syrup
+snow cone syrup|slushie syrup|icee syrup|shaved ice syrup|hawaiian shave ice syrup
+elderberry syrup|elderberry cough syrup|elderberry
+cough syrup|honey cough syrup|cough|medicine syrup|cough sirup
+fruit syrup|fruit concentrate|fruit topping|fruit|mixed berry syrup|berry syrup
+dulce de leche|manjar|arequipe|leche quemada
+condensed milk|nestle condensed milk|milkmaid|eagle brand|sweet condensed milk|la lechera
+maple sugar|maple brown sugar
+nectar|mango nectar|guava nectar|pear nectar|guanabana nectar
+sweet n low|pink packet|sweet and low|sweet in low|sweet and lo|sweetnlow
+cherry syrup|cherry
+boysenberry syrup|boysenberry
+butter pecan syrup|butter pecan
+blue raspberry syrup|blue raspberry
+pomegranate molasses|pomegranate
+carob syrup|carob
+yacon syrup|yacon
+birch syrup|birch
+plum syrup|plum|prune syrup
+gingerbread syrup|gingerbread
+torani|torani vanilla|torani syrup|torani syrups
+sugar|suger|shuger|regular sugar|plain sugar|shugar|sugur
+blueberry syrup|blueberries
+artificial sweetener|artificial sugar|artificial sweeteners|fake sugar|zero sugar sweetener|diet sugar
+truvia|truvia sweetener|truvia packets
+allulose|allulose syrup
+aspartame|aspertame|diet coke sweetener
+saccharin|saccarine|saccarin
+
+[drop]
+grape molasses|carob molasses
+grape molasses|tahini and molasses
+honey|honey on toast
+honey|toast and honey
+honey|bread and honey
+dulce de leche|dulce de leche on toast
+dulce de leche|tostadas con dulce de leche
+cinnamon sugar|cinnamon streusel
+cinnamon sugar|streusel
+cinnamon sugar|cinnamon
+condensed milk|evaporated milk
+mad honey|hallucinogenic honey
+mad honey|medicinal mad honey of nepal
+caramel|caramels
+pomegranate molasses|nar eksisi
+date honey|rub
+nutella
+creme caramel
+alfajor de dulce de leche
+queso panela
+dairy milk caramel
+bit o honey
+digestive caramel
+coke zero sugar
+pepsi zero sugar
+sprite zero sugar
+cochinito de piloncillo
+te de panela
+agua de panela
+carne de panela
+fried nutella
+churros con dulce de leche
+morinaga caramel
+crepe au nutella
+crepes au caramel
+porc au caramel
+tarte au caramel
+cream caramel
+helado de dulce de leche
+pane e nutella
+cafe de olla con piloncillo
+calabaza con piloncillo
+atole de piloncillo
+chocolate caramel
+bacon caramel
+parmesan honey
+milk honey
+ricotta honey
+kit kat caramel
+milky way caramel
+milky way simply caramel
+wonka triple dazzle caramel
+cadbury twirl caramel
+cadbury freddo caramel
+kit kat chunky caramel
+lindt lindor caramel
+werthers original caramel
+lotte xylitol
+ghirardelli dark chocolate sea salt caramel
+hersheys zero sugar
+mcvities caramel
+canoncito de dulce de leche
+krispy kreme nutella
+mountain dew zero sugar
+iced macchiato caramel
+tiger sugar
+pistachio honey
+black sesame honey
+goat milk caramel
+cashew caramel
+coffee caramel
+miso caramel
+vanilla caramel
+salty caramel
+vanilla bean caramel
+milk chocolate caramel
+toffee caramel
+apple caramel
+pear caramel
+cinnamon caramel
+hazelnut caramel
+pecan caramel
+peanut caramel
+date caramel
+pumpkin caramel
+smoked salt caramel
+banana caramel
+milk caramel
+sauce caramel
+kerns nectar
+jumex nectar
+vanilla honey
+mountain honey
+meadow honey
+barley honey
+agave nectar
+agave syrup
+confectioners sugar
+dark brown sugar
+light brown sugar
+cube of sugar
+candy sugar
+demerara sugar
+inverted sugar syrup
+glucose syrup
+tiger glucose
+greek honey
+monofloral honey
+rowse honey
+chili honey
+spiced honey
+comb honey
+tasmanian leatherwood honey
+linden honey
+basswood honey
+acacia honey
+menalou vanilia fir honey
+date honey
+silan syrup
+coconut flower nectar
+palm sugar syrup
+date palm jaggery
+coconut jaggery
+palm syrup
+kokuto sugar
+okinawan brown sugar
+wasanbon sugar
+nib sugar
+lyles golden syrup
+steens cane syrup
+table syrup
+rose water syrup
+attar syrup
+orgeat syrup
+nestle condensed milk
+maple brown sugar
+mango nectar
+guava nectar
+pear nectar
+guanabana nectar

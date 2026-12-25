@@ -84,3 +84,12 @@ haiti|hatie
 belize|beleez
 saint kitts and nevis|st christopher and nevis
 antigua and barbuda|antiga
+canada|kanada
+mexico|meksico
+colombia|kolombia
+chile|chilly|chillie|shile
+cuba|kuba
+costa rica|kosta rica
+el salvador|al salvador
+honduras|onduras
+paraguay|paragwai

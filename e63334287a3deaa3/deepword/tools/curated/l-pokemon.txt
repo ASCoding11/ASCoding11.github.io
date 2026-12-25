@@ -675,6 +675,47 @@ machamp|macho champ
 yveltal|evoltal|yvetel
 xerneas|zerneas
 sylveon|silvion
+eevee|eeve|evie|evee pokemon
+ditto|dito|ditoe
+squirtle|skwirtle
+rayquaza|raykwaza
+pikachu|pikchu
+caterpie|caterpy
+geodude|jeodude
+ponyta|poneeta
+chikorita|shikorita
+lugia|loogia
+treecko|treko
+mimikyu|mimicu|mimikyoo
+pichu|peechu
+dragonite|dragonight
+blastoise|blastoys|blast toys
+growlithe|growlife
+suicune|suikoon
+mewtwo|muetwo
+mew|mue|mewe
+meowth|miauth
+machamp|machomp
+munchlax|munchlacks
+mimikyu|mimikyew
+marill|merrill
+mankey|mankie
+muk|mukk
+Manaphy|manaphee
+magnemite|magnemight
+snivy|snivee|snivie
+sobble|sobel
+staryu|starryou
+sudowoodo|sudowudo|pseudowoodo
+suicune|suekune
+scizor|scissor|sizzor
+steelix|steelics|steelicks
+slowking|slo king
+serperior|superior
+glaceon|glacian
+ivysaur|ivysor
+chansey|chancy
+grookey|grookie|grukey
 
 [drop]
 # A glitch placeholder, not a Pokemon.

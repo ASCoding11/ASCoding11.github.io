@@ -82,6 +82,6 @@ isle royale
 sable island
 novaya zemlya
 
-[add]
-
 [drop]
+trinidad
+karm y

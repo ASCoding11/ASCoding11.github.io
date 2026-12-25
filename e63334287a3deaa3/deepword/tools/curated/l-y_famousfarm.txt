@@ -35,6 +35,29 @@ Eeyore
 Elsie
 Chicken Little
 --- 30
+Billy Goats Gruff
+Boxer
+Black sheep
+Rebecca Rabbit's friend Suzy Sheep
+Little Red Hen
+Rocky
+Ginger
+Squealer
+Black Beauty
+Mother Goose
+Golden Goose
+Ugly Duckling
+The cow that jumped over the moon
+Spider Pig
+Donald Duck
+Daffy Duck
+Babe the Blue Ox
+Mister Ed
+Chick-fil-A cows
+Mooshroom
+Henny Penny
+Percy Pig
+La Vache qui rit
 
 [gem]
 Hen Wen
@@ -98,7 +121,7 @@ Frou-Frou|frou frou
 Abigail Gabble|abigail
 Amelia Gabble|amelia
 Uncle Waldo
-Lady Kluck
+Lady Kluck|clucky
 Alan-a-Dale|alan a dale
 Horace Horsecollar
 Plucky Duck
@@ -139,7 +162,7 @@ Tanngrisnir
 Tanngnjostr|tanngnjóstr
 Gavle Goat|gävle goat
 Yule Goat|julbock
-Murphy the goat|billy goat murphy
+Murphy the goat|billy goat murphy|curse of the billy goat
 Pilgor
 Blanquette
 Little Swan|schwänli|schwanli
@@ -273,10 +296,9 @@ Sylvester the donkey
 Lampwick
 Sally the mule
 Miles the mule
-Benjamin the donkey
 Fowler
 Molly
-Rosie the hen|rosie
+Rosie the hen|rosie|rosies walk
 Minerva Louise
 Hattie
 Pertelote
@@ -315,7 +337,6 @@ Maggie
 Grace
 Jeb the goat
 Ben
-Bessy
 Etta
 Pig the Pig
 Abby
@@ -495,3 +516,54 @@ Honest and Abe
 Miss Prissy|prissy
 Charlie Horse
 Lambie
+Percy Pig|percy the pig|percy
+Okja
+Panchito Pistoles|panchito
+Black Phillip|black philip
+Benny the Bull
+Donald Duck
+Daffy Duck
+Hamm|hamm toy story|toy story pig
+Donkey|donkey from shrek|donky
+Otis|otus|otis barnyard|barnyard|odis
+Arnold Ziffel|arnold|pig named arnold
+George Pig|george
+Pua|pig from moana
+Napoleon|napoleon the pig|napolean
+Olivia|olivia the pig
+Babe|babe the pig|pig from babe
+Camilla|camilla the chicken|gonzos chicken
+Wilbur|charlottes web|charlottes web pig
+Black sheep|bah bah black sheep
+Bo Peep's sheep|little bo peeps sheep
+The cow that jumped over the moon|cow jumped over the moon
+Babe the Blue Ox|blue ox|babe blue ox
+Technoblade|technoblade pig
+Billy Goats Gruff|billy goat
+Mrs. O'Leary's cow|chicago fire cow
+Miss Piggy|ms piggy|mrs piggy
+Peppa Pig|peppa
+Foghorn Leghorn|foghorn|leghorn
+Goat Simulator goat|goat simulator
+Ginger|chicken run
+Hei Hei|chicken from moana|hey hey
+Three Little Pigs|3 little pigs
+Pumbaa|pumba
+Chicken Little|chiken little
+Clarabelle Cow|clarabel
+Eeyore|eyore
+Elsie|elsy
+Benjamin|benjamin the donkey
+Bessie|bessy
+Dolly|dolly the sheep
+Shaun the Sheep|shaun
+Mommy Pig|mummy pig|mrs pig|rachel pig
+Heidrun|hei run
+
+[drop]
+dolly the sheep
+shaun
+mummy pig
+hei run
+tilikum
+yamal mammuthus

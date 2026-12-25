@@ -36,6 +36,14 @@ russet potato
 red potato
 white onion
 sweet onion
+Baby carrots
+sugar beet
+--- 30
+ginseng
+fingerling potato
+purple potato
+Rainbow carrots
+peanut
 
 [gem]
 # Underground, real, and a small joy to remember.
@@ -460,7 +468,6 @@ Rainbow carrots|rainbow carrot
 Kintoki carrot|kyoto red carrot|kyo ninjin
 Pusa Rudhira carrot
 Red carrot|delhi carrot
-Orange carrot
 Berlicum carrot
 Flakkee carrot
 Jaune du Doubs carrot|jaune du doubs
@@ -795,3 +802,11 @@ horse radish
 ginger root
 celery root
 oyster plant
+Gold beets
+Licorice root|liquorice root|licorice
+Marshmallow root
+Sarsaparilla root|sarsaparilla
+Peanut|peanuts
+Sassafras root|sassafras
+Valerian root|valerian
+Mini potatoes|little potatoes|baby gold potatoes

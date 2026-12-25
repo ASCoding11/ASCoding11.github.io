@@ -95,6 +95,9 @@ Spotted-necked otter|spot necked otter
 Asian small-clawed otter|small clawed otter
 African clawless otter|clawless otter
 Sea otter|sea otter pup
+Otter|oter
+Mink|minc
+Stoat|stote
 
 [drop]
 kolonok

@@ -35,6 +35,49 @@ furnace
 waffle maker
 laptop
 --- 30
+Kettle
+slow cooker
+toaster oven
+rice cooker
+pressure cooker
+food processor
+juicer
+curling iron
+hair straightener
+water heater
+humidifier
+electric toothbrush
+Keurig
+espresso machine
+Xbox
+PlayStation
+Nintendo Switch
+Radio
+Router
+iPad
+Smartphone
+Speakers
+alarm clock
+Clock
+Lamp
+Light
+smoke detector
+thermostat
+doorbell
+leaf blower
+Shower
+Grill
+mini fridge
+air purifier
+Amazon Echo
+exercise bike
+power drill
+electric razor
+boiler
+radiator
+hair clippers
+Game console
+Tablet
 
 [gem]
 ice cream maker
@@ -61,10 +104,10 @@ Dyson|dyson vacuum
 Shark vacuum
 Robot vacuum|robot vacuum cleaner|robovac
 Robot mop
-Robot lawn mower|robotic mower
+Robot lawn mower|robotic mower|robot mower
 Stick vacuum|cordless vacuum
 Handheld vacuum|hand vacuum
-Shop vac|wet dry vac
+Shop vac|wet dry vac|shop vacuum
 Central vacuum
 Canister vacuum
 Upright vacuum
@@ -82,7 +125,7 @@ Vibration plate
 Massage gun|theragun
 Foot massager|foot spa
 Smart speaker
-Amazon Echo|alexa|echo dot
+Amazon Echo|alexa|echo dot|echo
 Google Home|google nest|nest hub
 Apple HomePod|homepod
 Nest thermostat|smart thermostat
@@ -104,8 +147,6 @@ Landline|telephone|house phone
 Cordless phone
 Answering machine
 Kindle|e-reader
-Television|smart tv
-Flat screen tv
 Apple TV
 Roku
 Chromecast
@@ -155,7 +196,6 @@ Label maker
 Calculator
 Typewriter
 Electric typewriter
-Paper cutter
 Binding machine
 Electric stapler
 Electric pencil sharpener
@@ -163,7 +203,7 @@ Clock
 Wall clock
 Grandfather clock
 Cuckoo clock
-Kitchen timer
+Kitchen timer|timer
 Kitchen scale
 Bathroom scale|scale|smart scale
 Electric toothbrush charger
@@ -177,7 +217,6 @@ Hot air brush|dyson airwrap|airwrap
 Hood dryer|bonnet dryer
 Nail dryer|uv nail lamp
 Facial steamer
-Makeup mirror|lighted mirror
 Heated blanket
 Heating pad
 Electric heater
@@ -186,7 +225,6 @@ Baseboard heater
 Ceramic heater
 Infrared heater
 Patio heater
-Fireplace|gas fireplace
 Wood stove|wood burning stove|log burner
 Pellet stove
 Ceiling fan
@@ -254,9 +292,7 @@ Carbon monoxide detector|co detector
 Fire alarm
 Sprinkler
 Irrigation system
-Hose reel
 Air compressor
-Shop vacuum
 Welder|welding machine
 Drill press
 Miter saw|chop saw
@@ -338,7 +374,7 @@ Grill|barbecue|bbq
 Gas grill
 Charcoal grill
 Electric grill
-Indoor grill|george foreman grill
+Indoor grill|george foreman grill|george foreman
 Rotisserie
 Kebab grill
 Raclette grill|raclette
@@ -389,8 +425,6 @@ Hot water dispenser|instant hot water tap
 Water boiler
 Kettle
 Stovetop kettle|tea kettle
-Urn|hot water urn
-Chafing dish
 Warming tray
 Food warmer
 Plate warmer
@@ -423,7 +457,6 @@ Microwave drawer
 Over the range microwave
 Vent hood|cooker hood
 Downdraft vent
-Compost bin|electric composter
 Food waste disposer
 Can crusher
 Recycling compactor
@@ -441,7 +474,7 @@ Lava lamp
 Lamp
 Floor lamp
 Desk lamp
-Light
+Light|light bulb
 Dimmer switch
 Electric toothbrush sanitizer
 Uv sanitizer
@@ -503,7 +536,6 @@ Record cleaner
 Slot machine
 Claw machine
 Air hockey table
-Foosball table
 Ping pong robot|table tennis robot
 Pitching machine
 Tennis ball machine
@@ -541,8 +573,37 @@ Shoe polisher
 Electric lint remover|fabric shaver
 Hair removal laser
 Epilator
-Waxing kit|wax warmer
 Candle warmer
 Scent warmer|wax melt warmer
 Air freshener dispenser
 Plug-in air freshener
+Phone charger|charger
+Remote control|remote|tv remote
+Magic Bullet
+TV|television|flat screen tv
+dryer|clothes dryer
+electric can opener|can opener
+vacuum|hoover
+PlayStation|ps5|ps4
+water heater|hot water heater
+air conditioner|air con
+hair straightener|straightener
+electric razor|shaver
+burglar alarm|alarm
+electric saw|saw
+stove|cooker|stove top
+paper shredder|shredder
+oven|ovan
+stove|stov
+vacuum|vacume
+lawn mower|lon mower
+iron|iorn
+Roomba|rumba
+treadmill|tredmil
+furnace|furnis
+refrigerator|stainless steel fridge
+
+[drop]
+stainless steel fridge
+clothes dryer
+dutch oven

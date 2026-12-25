@@ -125,6 +125,14 @@ St. Moritz|st morits|saint morits|st moritz switzerland
 Lake Placid|lake placcid|lake plasid|placid
 Garmisch-Partenkirchen|garmisch partenkirschen|garmisch partenkirken
 Sarajevo|sarayevo|sarajavo
+Beijing|beging
+Sydney|sidny
+Milan|millan
+Seoul|seol
+Munich|munik
+Calgary|kalgary
+Melbourne|melborn|melburn
+Amsterdam|amstadam
 
 [show]
 # A better name to show for an answer: answer|Shown Name

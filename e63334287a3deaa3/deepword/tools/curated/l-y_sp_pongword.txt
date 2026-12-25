@@ -35,6 +35,27 @@ ace
 lob
 sidespin
 --- 30
+Player
+Server
+Beer pong
+Backyard
+table tennis
+badminton
+umpire
+gym
+Swing
+score
+game
+win
+lose
+bounce
+match
+love
+ping
+pong
+out
+let
+fault
 
 [gem]
 penhold grip
@@ -48,7 +69,6 @@ loop
 Chopper
 Chiquita
 Fishing
-Kill
 Loop drive
 Powerloop|power loop
 Counter drive
@@ -151,9 +171,9 @@ Goose feather
 Duck feather
 Shuttle speed
 Shuttle tube
-Tumbling net shot|spinning net shot
-Net tape
-Kill shot
+Tumbling net shot|spinning net shot|tumble|tumbling
+Net tape|tape
+Kill shot|kill
 Net rush|rush
 Interception
 Defensive lift
@@ -183,10 +203,10 @@ Chinese jump
 Lunge
 Shadow footwork|shadow play|shadow badminton
 Multi shuttle|multiball
-Badminton shoes|court shoes
+Badminton shoes|court shoes|shoes|trainers|sneakers
 Racket bag
 Grip tape|towel grip
-Restringing|restring
+Restringing|restring|stringing
 Gauge
 Head heavy
 Head light
@@ -254,8 +274,7 @@ Backspin serve
 Shovel serve
 Squat serve
 Hidden serve
-Tomahawk
-Racket head
+Racket head|head
 Throat
 T-joint
 Grommet
@@ -266,7 +285,6 @@ Clear lob
 High clear
 Flat drive
 Net play
-Net kill shot
 Overhead smash
 Spin serve
 Serve return
@@ -295,3 +313,75 @@ Bye
 Walkover
 Retire|retired
 Paralympics|para table tennis|para badminton
+Server
+Player|players|ping pong player
+Partner|doubles partner
+Receiver|receiving
+Referee|ref
+Unforced error|error|mistake|mishit|errors
+Set point
+Beer pong
+Swing|swinging
+Stroke|strokes
+Defensive clear
+Backyard|garden
+Shorts
+Forrest Gump
+Marty Supreme
+Balls of Fury
+Ping pong diplomacy
+Racket sport|racquet sport|sport
+Corner|corners
+Left-handed|lefty|left hander
+Round robin
+Quarterfinal|quarter final|quarterfinals
+Japan
+South Korea|korea
+Malaysia
+Denmark
+Jump|jumping
+Fast|quick
+tomahawk serve|tomahawk
+volley|volleying
+drop shot|drop|dropshot|drop shots
+feather|feather shuttlecock|feather ball
+string tension|tension
+table|ping pong table|table tennis table
+table tennis robot|ball machine|ping pong robot
+team event|team|teams
+sweatband|wristband|wrist band
+ready position|stance
+hairpin net shot|hairpin
+eleven points|eleven|11|first to eleven
+twenty-one points|twenty one|21
+shuttlecock|bird|birdies
+overhead|overhand
+round the head|around the head
+fault|foul|faults
+serve|serving|serves
+slice|cut|slicing
+gym|sports hall|hall
+back boundary line|back boundary
+whiff whaff|wiff waff|wif waf
+reaction|reflex|reactions
+score|scoring|keep score
+hit|hitting
+spin|spinning|spinning the ball
+racket|badminton racket|badminton racquet
+paddle|ping pong paddle|ping pong bat
+ball|pingpong ball
+paddle|paddel
+serve|serv|srve
+rally|rallie|raly
+net|nett|netts
+table|tabl
+court|cort
+doubles|dubbles
+lob|loob
+deuce|duece|dewce
+advantage|advantige
+net kill|net kill shot
+
+[drop]
+birdy
+volleying

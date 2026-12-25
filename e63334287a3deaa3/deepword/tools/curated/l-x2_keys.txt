@@ -471,3 +471,6 @@ Left Ctrl|left control|left ctrl key
 Right Ctrl|right control|right ctrl key
 Wake|wake up|wake key
 Sleep|sleep key|sleep button
+Enter|inter|entr
+Delete|deleat
+Escape|iscape
