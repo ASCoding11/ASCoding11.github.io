@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.210.3', title: 'Dark Splash: find the start at once', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.',
+      'Fall in the lobby pool and the hint box tells you how to climb out.']},
     {date: '2026-12-24', version: '2.210.2', title: 'Solo games wait for you', kind: 'fix',
      tags: ['Phones'], items: [
       'Take a call or answer a text mid-game: 17 games now open their pause menu when you leave the app, so you pick up right where you were.',

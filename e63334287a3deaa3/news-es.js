@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Dark Splash: find the start at once": "Dark Splash: encuentra la salida enseguida",
+    "Phones": "Móviles",
+    "On phones a marker shows where to start a run and how far away it is. The glowing ring was across the pool, lost in the dark.": "En el móvil, una señal muestra dónde empezar la partida y a qué distancia está. El anillo brillante quedaba al otro lado de la piscina, perdido en la oscuridad.",
+    "Fall in the lobby pool and the hint box tells you how to climb out.": "Si caes en la piscina de la sala, el cuadro de pistas te dice cómo salir.",
     "Solo games wait for you": "Las partidas en solitario te esperan",
     "Phones": "Móviles",
     "Take a call or answer a text mid-game: 17 games now open their pause menu when you leave the app, so you pick up right where you were.": "Contesta una llamada o un mensaje a mitad de partida: 17 juegos abren ahora su menú de pausa cuando sales de la app, y sigues justo donde estabas.",
