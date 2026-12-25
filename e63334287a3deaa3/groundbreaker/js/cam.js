@@ -44,7 +44,7 @@
     dNow = hold ? d : d < dNow ? M.damp(dNow, d, 28, dt) : M.damp(dNow, d, 5, dt); if (h1) dNow = Math.min(dNow, Math.max(.1, h1.t - .22)); C.dist = dNow;   // it eases in, but never through a wall
     C.pos.copy(want).addScaledVector(tmp, dNow);
     // the last word. Along a wall the way back can be clear and the corner of the picture still in the brick: stand off it. Then never on the other side of something
-    // from her for more than a moment (a lamp post going by is no reason to jump), and never under the ground (but under a bridge, not on top of it)
+    // from him for more than a moment (a lamp post going by is no reason to jump), and never under the ground (but under a bridge, not on top of it)
     if (GB.W.touch(tc.copy(C.pos), .42, _t).n) C.pos.lerp(tc, hold ? 1 : Math.min(1, dt * 20 + .3)); tmp.subVectors(C.pos, at); var fl = tmp.length(), hf = fl > .3 ? GB.W.ray(at.x, at.y, at.z, tmp.x /= fl, tmp.y /= fl, tmp.z /= fl, fl - .05) : null; shut = hf ? shut + dt : 0;
     if (hf && GB.W.touch(tc.copy(C.pos), .05, _t).n) near = Math.max(.1, hf.t - .3) / fl; else near = shut > (hf && hf.box && !hf.box.bld ? .15 : .03) ? M.damp(near, Math.max(.1, hf.t - .3) / fl, 14, dt) : M.damp(near, 1, 5, dt); if (hold) near = 1; if (near < .995) { C.pos.copy(at).addScaledVector(tmp, fl * near); if (hf && GB.W.touch(tc.copy(C.pos), .1, _t).n) C.pos.copy(at).addScaledVector(tmp, fl * (near = Math.max(.1, hf.t - .3) / fl)); } if (GB.W.touch(tc.copy(C.pos), .16, _t).n) C.pos.copy(tc);
     if (!GB.W.cave) { var g = GB.W.floor(C.pos.x, C.pos.y + .1, C.pos.z).y + .35; if (C.pos.y < g) C.pos.y = g; }
@@ -58,7 +58,7 @@
     } else {
       if (cinK > 0 && C.cut) cinK = 0; if (cinK > 0) { cinK = Math.max(0, cinK - dt / .7); var u2 = M.smooth(cinK); cam.position.lerpVectors(C.pos, cinP, u2); cam.quaternion.slerpQuaternions(camQ, C._cq, u2); fov = M.lerp(fov, C._cf, u2); } else { cam.position.copy(C.pos); cam.quaternion.copy(camQ); }
     }
-    // with a wall at her back the camera is where her head is, or beside it with only a shoulder in the picture: then she is not drawn, and you look out past where she stands
+    // with a wall at his back the camera is where his head is, or beside it with only a shoulder in the picture: then he is not drawn, and you look out past where he stands
     if (P.actor) { tc.copy(P.cpos); tc.y += .3; tc.sub(cam.position); var hd = tc.length(); thin = !C.cine && cinK <= 0 && (hd < (thin ? 1.25 : .95) || hd < (thin ? 1.8 : 1.5) && tc.dot(C.fwd) < hd * (thin ? .8 : .7)); P.actor.root.visible = P.actor.visibleFlag !== false && !thin; }
     var asp = cam.aspect; if (asp < 1) fov = Math.min(100, 2 * Math.atan(Math.tan(fov * Math.PI / 360) * Math.min(1.45, 1.05 / asp)) * 180 / Math.PI);   // an upright phone sees taller, not narrower
     if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); } cam.updateMatrixWorld(); hold = 0;

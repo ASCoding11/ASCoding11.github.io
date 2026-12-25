@@ -23,7 +23,7 @@
   var padWait = 0; N.frame = function (real) { if (!N.at || GB.In.dev !== 'pad') return; padWait -= real; var l = Array.prototype.slice.call(root.querySelectorAll('button,input')), i = l.indexOf(document.activeElement), d = GB.In.move.y > .5 ? -1 : GB.In.move.y < -.5 ? 1 : 0; if (d && padWait <= 0) { padWait = .22; (l[(i + d + l.length) % l.length] || l[0]).focus(); } if (!d) padWait = 0; if (GB.In.take('jump') && l[i]) l[i].click(); };
 
   // the masthead, with a bite out of it
-  function mark() { return '<div class="mast"><p><span>' + txt('The Verrano Courier') + '</span><span>' + txt('Late edition') + '</span></p><h1><i>GROUND</i><i>BREAKER</i></h1><p><span>' + txt('Girl, 17, leaves hole in Calle Mayor') + '</span></p></div>'; }
+  function mark() { return '<div class="mast"><p><span>' + txt('The Verrano Courier') + '</span><span>' + txt('Late edition') + '</span></p><h1><i>GROUND</i><i>BREAKER</i></h1><p><span>' + txt('Local lad, 19, leaves hole in Calle Mayor') + '</span></p></div>'; }
   // whatever page held the sound back, the way on from it brings the sound back too
   function sound() { if (GB.Audio && GB.Audio.hold) GB.Audio.hold(false); }
   N.title = function () {
@@ -91,5 +91,5 @@
     if (typeof id === 'number' && id < 5 && GB.Levels[id + 1]) b.appendChild(btn('Next chapter', function () { GB.In.lock(); N.play(id + 1); }, 'go', N.CH[id + 1][0])); b.appendChild(btn('Play it again', function () { N.play(id); })); b.appendChild(btn('Quit to title', N.title)); N.back = null; show('end', b); A('goal');
   };
   // down: a breath of black, then back at the last safe place
-  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (GB.Hud) GB.Hud.card('', line || 'She stays down', 2.6); GB.G.noPause = true; var s = GB.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
+  N.fail = function (line, wait) { if (N.failing || busy) return; N.failing = true; N.time = (N.time || 0) + G.time; if (GB.Hud) GB.Hud.card('', line || 'He stays down', 2.6); GB.G.noPause = true; var s = GB.fade(1, wait || 2.2); var iv = setInterval(function () { if (!s.done) return; clearInterval(iv); N.failing = false; N.retry(); }, 60); };
 })();

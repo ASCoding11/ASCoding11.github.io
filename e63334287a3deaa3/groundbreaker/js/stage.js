@@ -2,10 +2,10 @@
  * What a chapter is told with (GB.Stage): people, scenes, rescues.
  *
  *   p = Stage.person('olu', { x, y, z, yaw, idle, pose })     p.go(x, z, speed) -> { done } · p.face(point | actor) · p.idle(name) · p.pose(name) · p.gone
- *   yield* Stage.talk([ids], { ines: P, olu: p }, { wide })   a conversation: the camera finds whoever is speaking. Jump or fire skips a line, hold it to skip the scene
+ *   yield* Stage.talk([ids], { rafa: P, olu: p }, { wide })   a conversation: the camera finds whoever is speaking. Jump or fire skips a line, hold it to skip the scene
  *   yield* Stage.shots([{ pos, at, fov, t, ease, roll }])     a list of camera moves
- *   yield* Stage.reach(point, r, { goal, label })             she has to get there
- *   Stage.carry(p) · Stage.drop()                             somebody in her arms                     Stage.faller(p, v)   somebody falling; catch them gently
+ *   yield* Stage.reach(point, r, { goal, label })             he has to get there
+ *   Stage.carry(p) · Stage.drop()                             somebody in his arms                     Stage.faller(p, v)   somebody falling; catch them gently
  *   yield* Stage.hold({ t, label, each, need })               bear a weight: hold E, brace (jump) when it lurches
  *   Stage.fire(x, y, z, r)                                    burns until it is clapped out           Stage.walkers(n)     people on the pavements
  */
@@ -34,7 +34,7 @@
     };
     p.show = function (on) { a.setVisible(on); return p; }; p.dispose = function () { a.dispose(); }; p.leave = function () { p.gone = true; }; p.actor.noHabits = o.still; if (o.idle) p.idle(o.idle, 0); if (o.pose) p.pose(o.pose, 99); G.actors.push(p); return p;
   };
-  // ordinary people on the pavements round her. They run when something breaks
+  // ordinary people on the pavements round him. They run when something breaks
   S.walkers = function (n, kinds) {
     var l = [], fear = 0; kinds = kinds || ['townA', 'townB', 'townC', 'townD']; S.hear('smashed', function () { fear = 6; }); function put(p, first) { var P = G.player.pos, a = Math.random() * 6.28, d = first ? M.rnd(8, 45) : M.rnd(38, 55), x = P.x + Math.sin(a) * d, z = P.z + Math.cos(a) * d; x = GB.Map.street('x', Math.round((x + 408) / 80)) + (Math.random() < .5 ? -6.4 : 6.4); z = M.clamp(z, -345, 300); if (W.touch(v0.set(x, 1, z), .4, {}).n) return; p.place(x, 0, z, 0); p.dirZ = Math.random() < .5 ? 1 : -1; p.go(x, z + p.dirZ * 60, M.rnd(1.2, 1.6)); }
     for (var i = 0; i < n; i++) { var p = S.person(kinds[i % kinds.length], { x: 0, z: 0 }); put(p, true); l.push(p); }
@@ -61,13 +61,15 @@
   S.free = free; S.V = function (x, y, z) { return new V3(x, y, z); };
 
   // ------------------------------------------------------------------ getting somewhere
-  S.reach = function* (p, r, o) { o = o || {}; if (o.goal) GB.Hud.goal(o.goal); var q = typeof p === 'function' ? p : function () { return p; }; GB.Hud.mark('goal', q, { label: o.label, r: r * .8, kind: o.kind, up: o.up }); yield function () { var c = q(); return Math.hypot(c.x - G.player.cpos.x, (c.y - G.player.cpos.y + .5) * (o.flat ? 0 : .8), c.z - G.player.cpos.z) < r && (!o.land || G.player.grounded()) && (!o.when || o.when()); }; GB.Hud.unmark('goal'); };
+  // where he must be on his feet: hanging in the air just above it with nothing pressed, he comes down by himself (somebody could hover in front of the captain for ever, and nothing said why nothing happened)
+  function settle(c, r, low, dt) { var P = G.player, on = function (a) { return GB.In.down(a) || P.auto && P.auto[a]; }; if (P.mode !== 'air' || P.S.stun > 0 || P.vel.length() > 7 || on('jump') || on('sprint') || Math.hypot(c.x - P.pos.x, c.z - P.pos.z) > r || P.pos.y - GB.W.floor(P.pos.x, P.pos.y + .4, P.pos.z).y > 4) return 0; low += dt; if (low > .4) P.vel.y = -5; return low; }
+  S.reach = function* (p, r, o) { o = o || {}; if (o.goal) GB.Hud.goal(o.goal); var q = typeof p === 'function' ? p : function () { return p; }; GB.Hud.mark('goal', q, { label: o.label, r: r * .8, kind: o.kind, up: o.up }); var low = 0; yield function (dt) { var c = q(); if (o.land) low = settle(c, r, low, dt); return Math.hypot(c.x - G.player.cpos.x, (c.y - G.player.cpos.y + .5) * (o.flat ? 0 : .8), c.z - G.player.cpos.z) < r && (!o.land || G.player.grounded()) && (!o.when || o.when()); }; GB.Hud.unmark('goal'); };
   S.wait = function* (f) { yield f; };
 
   // ------------------------------------------------------------------ carrying, catching
   S.carry = function (p) { var P = G.player; if (P.carry) return false; p.carried = true; p.fall = false; p.pose('sit', 8); P.carry = p; P.capV = 62; A().play('lift', { vol: .4 }); GB.emit('carry', p); return true; };
   S.drop = function (run) { var P = G.player, p = P.carry; if (!p) return null; P.carry = null; P.capV = null; p.carried = false; p.pose(null); var r = P.actor.root.rotation.y; p.place(P.pos.x + Math.sin(r) * .9, W.floor(P.pos.x, P.pos.y + .5, P.pos.z).y, P.pos.z + Math.cos(r) * .9, r + Math.PI); if (run) p.go(run.x, run.z, 3.4); GB.emit('dropped', p); return p; };
-  // somebody coming down. She has to be going about as fast as they are. o.v0, o.miss(), o.got(relative speed)
+  // somebody coming down. He has to be going about as fast as they are. o.v0, o.miss(), o.got(relative speed)
   S.faller = function (p, o) { o = o || {}; p.float = true; p.fall = true; p.vel.set(o.vx || 0, o.vy || 0, o.vz || 0); p.pose('flailA', 6); var f = { p: p, o: o, on: true }; S.fallers.push(f); return f; };
   function stepFallers(dt) {
     for (var i = S.fallers.length - 1; i >= 0; i--) { var f = S.fallers[i], p = f.p, P = G.player; p.vel.y = Math.max(-(f.o.max || 46), p.vel.y - (f.o.g || 15) * dt); p.pos.addScaledVector(p.vel, dt); p.c.copy(p.pos).y += .95; var g = W.floor(p.pos.x, p.pos.y + 1, p.pos.z);
@@ -75,7 +77,7 @@
       if (p.pos.y <= g.y + .1) { S.fallers.splice(i, 1); p.pos.y = g.y; p.fall = false; if (f.o.miss) f.o.miss(); } }
   }
 
-  // ------------------------------------------------------------------ holding something up. o.t seconds to do, o.need(): done early, o.each(k). She braces with a tap when it lurches
+  // ------------------------------------------------------------------ holding something up. o.t seconds to do, o.need(): done early, o.each(k). He braces with a tap when it lurches
   S.hold = function* (o) {
     var P = G.player, k = 1, t = 0, lurch = o.first || 3.2, ring = -1, res = null, ok = 0, was = P.frozen; P.frozen = true; P.pose = o.pose || 'bear'; GB.Hud.strain({ k: 1, label: o.label || 'Hold on' }); var H = GB.Hud.strain();
     yield function (dt) {
