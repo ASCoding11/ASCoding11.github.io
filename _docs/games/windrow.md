@@ -135,6 +135,8 @@ handle; `hold` puts a closed hand on a handle and leads its sleeve to the elbow)
 so `hand()` in `hands.js` hands out an empty geometry (with every attribute a glove has, so the shaders built under the
 title fit) and `WR.fillHands` fills it: one a timer tick once the title is drawing, all that are left in `resume()`, and
 in `locker.js` before it dresses a glove. Anything new that reads a glove's vertices must call `WR.fillHands()` first.
+A glove made from another one (`grabber`, which copies the open glove) needs a job of its own after that one's: without
+it the picking glove was missing in play, with only its sleeve showing.
 Under 20 pictures a second `frame` in `game.js` runs `update` two or three times a picture (0.05 s at most each, 0.15 s
 in all), so walking, leaves and the clock keep their speed; at 20 and over nothing is different. While a menu is up over
 the game `AutoRes.hold(true)` stops `autores.js` judging the undrawn frames. The litter sheet's texture is sent to the
