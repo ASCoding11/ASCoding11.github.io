@@ -306,7 +306,7 @@
       o = o || {}; this.kind = kind; this.x = x; this.z = z; this.h = o.face || 0; this.hp = T.hp[kind] || T.hp.r; this.alive = true;
       this.mg = !!o.mg; this.hold = this.mg; this.arc = o.arc || 1.15; if (this.mg) this.hp = T.hp.mg;
       this.cover = null; this.duck = 0; this.wantDuck = false; this.noLosT = 0; this.nade = !this.mg && Math.random() < 0.65 ? 1 : 0;
-      this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0, drowsy: o.drowsy || 0 }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
+      this.state = o.state || (o.path ? 'patrol' : 'idle'); this.post = { x: x, z: z, face: o.face || 0, drowsy: o.drowsy || 0, part: o.part }; this.route = o.path || null; this.ri = 0; this.wait = o.lag || 0;
       this.aware = 0; this.seen = { x: 0, z: 0, t: -99 }; this.path = null; this.pi = 0; this.repath = 0; this.speed = 0; this.ph = Math.random() * 6; this.ph0 = Math.random() * 6; this.gt = null; this.aim = 0; this.crouch = 0; this.wantCrouch = false;
       this.fireT = 1 + Math.random() * 1.5; this.burst = 0; this.tok = false; this.think = Math.random() * 0.2; this.strafeT = 2 + Math.random() * 3; this.flinch = 0; this.deadT = 0; this.vx = 0; this.vz = 0; this.kill = null; this.rag = null; this.los = false; this.sawT = -99; this.first = true; this.shoutT = 0; this.searchT = 0; this.pitch = 0; this.noPathT = 0; this.stT = 0; this.stD = 0; this.stN = 0; this.stAt = -99;
       this.y = o.perch !== undefined ? o.perch : MO.phys.floor(x, 0, z, 0.2);        // feet height: the ground, or a low raised floor such as a bridge deck
@@ -339,7 +339,8 @@
     goTo(x, z) {
       if (MO.time < this.noPathT || this.perch !== undefined || this.downT >= 0) return;        // nowhere to go a moment ago: don't search again every frame (and a man on a perch, or on the ground with his legs shot, never walks)
       this.path = MO.phys.path(this.x, this.z, x, z); this.pi = 0; this.repath = 0.8 + Math.random() * 0.5; if (!this.path) this.noPathT = MO.time + 1 + Math.random(); }
-    alert(x, z, hard) { if (!this.alive) return; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = (T.react[0] + Math.random() * T.react[1]) * (this.sharp ? 0.6 : 1); this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; this.goTo(x, z); this.searchT = 9; } }
+    /* stay: he keeps his post, and stands ready there facing it (see `stays`, above EN.shout) */
+    alert(x, z, hard, stay) { if (!this.alive) return; this.stay = !!stay; this.seen.x = x; this.seen.z = z; this.seen.t = MO.time; if (hard || this.state === 'combat') { if (this.state !== 'combat') { this.state = 'combat'; this.first = true; this.fireT = (T.react[0] + Math.random() * T.react[1]) * (this.sharp ? 0.6 : 1); this.path = null; } } else if (this.state !== 'combat') { this.state = 'alert'; if (stay) this.path = null; else this.goTo(x, z); this.searchT = 9; } }
     /* w (optional) says more about the hit: { x, y, z: where it landed, dy: the bullet's climb, f: how hard, kind: 'blast' or
        'melee', zone: the part struck, gun: 'rifle' or 'smg', fx: true when the caller (wounds.js) has already shown the blood and
        the wound }. Without a zone, wounds.js works it out from where it landed. */
@@ -443,7 +444,7 @@
         else if (this.state === 'alert') { this.searchT -= dt; if (this.searchT <= 0) { this.state = 'idle'; this.aware = 0; } }
       }
       else if (this.state === 'patrol') { if (this.wait > 0) this.wait -= dt; else { const w = this.route[this.ri]; if (Math.hypot(w[0] - this.x, w[1] - this.z) < 0.8) { this.ri = (this.ri + 1) % this.route.length; this.wait = 1.5 + Math.random() * 2; this.path = null; } else if (!this.path) this.goTo(w[0], w[1]); } }
-      else if (this.state === 'alert') { if (this.dash) run = true; if (this.perch !== undefined) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
+      else if (this.state === 'alert') { if (this.dash) run = true; if (this.perch !== undefined || this.stay) face = Math.atan2(this.seen.x - this.x, this.seen.z - this.z); this.searchT -= dt; if (this.searchT <= 0) { this.state = this.route ? 'patrol' : 'idle'; this.path = null; if (!this.route) this.goTo(this.post.x, this.post.z); this.aware = 0; } else if (!this.path && !this.stay && Math.hypot(this.seen.x - this.x, this.seen.z - this.z) > 2) this.goTo(this.seen.x, this.seen.z); }
       else if (this.state === 'combat') { run = true;
         const back = this.job === 'officer', near = back ? 16 : this.kind === 's' ? 7 : 13, far = back ? 26 : this.kind === 's' ? 15 : 30, cv = this.cover;
         // --- you dropped out of sight a moment ago and he knows where: a grenade to flush you out
@@ -761,9 +762,13 @@
   /* in the puddles' mirror the figures near you are drawn in their plainer shape (ground.js) */
   MO.on('reflect', (on) => { for (const l of [EN.list, EN.extra, MO.squad.list]) for (const s of l) if (!s.far && !s.close) for (const m of s.group.children) if (m.userData.fine) m.geometry = on ? m.userData.plain : m.userData.fine; });
   EN.alive = () => { let n = 0; for (const s of EN.list) if (s.alive) n++; return n; };
+  /* a mission may keep some of its men at their posts: its stays(s, x, z) says whether this one stays although a call or a shot
+     from x,z has reached him. He then turns to it and stands ready, and joins in when he sees you himself, is hit, or hears
+     you close by (chateau.js: the men in the house) */
+  const stays = (s, x, z) => { const m = MO.missions.current; return !!(m && m.stays && m.stays(s, x, z)); };
   /* a shout: soldiers within r of x,z learn where the player was */
-  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; } EN.alerted = true; };
-  MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22); } });
+  EN.shout = (x, z, r, px, pz) => { for (const s of EN.list) if (s.alive && s.state !== 'combat' && !(s.focus && s.focus.live) && Math.hypot(s.x - x, s.z - z) < r) { if (stays(s, x, z)) { s.alert(px, pz, false, true); continue; } s.stay = false; s.seen.x = px; s.seen.z = pz; s.seen.t = MO.time; s.think = 0.3 + Math.random() * 0.9; s.state = 'combat'; s.first = true; s.fireT = (T.reactTold[0] + Math.random() * T.reactTold[1]) * (s.sharp ? 0.6 : 1); s.path = null; } EN.alerted = true; };
+  MO.on('shot', (x, z) => { for (const s of EN.list) if (s.alive && s.state !== 'combat') { const d = Math.hypot(s.x - x, s.z - z); if (s.focus && s.focus.live && d > 8) continue; if (d < 55) { const st = stays(s, x, z); s.alert(x + (Math.random() - 0.5) * 6, z + (Math.random() - 0.5) * 6, d < 22 && !st, st); } } });
   /* reinforcements: come in from the gates that are far from the player and out of sight. A wave may name its own
      gates (a counter-attack from one side); otherwise the level's gates are used. */
   EN.wave = (rifles, smgs, gates) => { for (let i = 0; i < rifles; i++) EN.queue.push({ k: 'r', g: gates }); for (let i = 0; i < smgs; i++) EN.queue.push({ k: 's', g: gates }); };

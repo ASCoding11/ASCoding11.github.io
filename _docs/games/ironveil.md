@@ -511,9 +511,9 @@ them), the coach house on its east side (its arch leads to the back gate), and o
 (a switchboard, a clerk, the radio against the back wall, the aerial on the roof).
 
 **How it plays:** through the breach, across the lawn past its patrols (quietly if you can: if they see you before
-you are inside, the alarm goes and men come from the huts and from the west, though the men in the house stay at
-their posts: the alarm's call reaches 30 m round you, as far as a man who spots you calls out), and in by the
-kitchen door; through the house room by room to the study, past fourteen men in its rooms and three at the front;
+you are inside, the alarm goes and men come from the huts and from the west, though the men in the house and at
+its front stay at their posts: see `stays` below), and in by the kitchen door; through the house room by room to the
+study, past fourteen men in its rooms and three at the front;
 the maps on the operations room's table if you want them (an optional `papers` target); a charge on the safe's door
 (`safe`: the door swings open and smokes when it goes), then the plans out of it (`papers`, an `instant` target that
 is `locked` and `hidden` until the safe is open). The safe wakes the house (`M.alarm`): men come up the drive and
@@ -523,6 +523,18 @@ charge on the radio in the signals office so that nobody can warn the roadblocks
 to Marcel's car at the back gate (`exitHold`: once you reach it nothing can hurt you, and 2.5 s later the mission is
 over). Ammunition is in the kitchen until the alarm and on the terrace after it. Checkpoints: inside whichever door
 you got into the house by, in the hall, at the safe, with the plans, with the maps and at the radio.
+
+**The house keeps its posts (`stays`, 25 December 2026):** a mission may say which of its men stay where they are
+although a call or a shot has reached them: `stays(s, x, z)`, read by `EN.shout` and the `shot` listener in
+`enemy.js` (`s.post.part` is the post's part). Such a man turns to the noise and stands ready for 9 s, and joins in
+only if he sees you himself, is hit, or hears you within 9 m. The Château uses it for the house and the front until the
+safe goes up: for every call and shot while you are outside, and once you are in for anything more than `ROOM` (11 m)
+away, so a fight in a room still brings that room and the next.
+Before, each man hit on the lawn called the ones within 22 to 30 m of him, those were hit in their turn, and the calls
+ran on through the walls. Six plays each with the weaker player (`--skill human`): before, 7 to 14 men on you at once
+on the lawn and three deaths; now 3 to 6, and none. A first try used `ROOM` on the lawn as well: 6 to 10 men and still
+three deaths, because one man of the house who saw you through a window called in the rooms round his own. `play.js
+chateau` checks who joins in on a call and a shot on the lawn, a call in a room, and the alarm.
 
 **The soldiers:** every post has a `part` (the lawn, the house, the front, the windows, the yard, the loft), as in
 The Battery: `PART` gives the phases in which the parts posted from the start are kept (`skipPost` leaves them out
