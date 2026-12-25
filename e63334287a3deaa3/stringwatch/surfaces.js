@@ -7,6 +7,10 @@
 (function () {
 'use strict';
 const T = window.THREE, SW = window.SW = window.SW || {};
+// Words painted on a picture, in the site's language (es.js). English is drawn as it always was; a translation is
+// squeezed to `max` pixels wide when it is longer than the paper it is printed on. Pictures are painted once, as the
+// page loads, so a change of language shows on them the next time the game is opened.
+SW.words = (g, s, x, y, max) => { const t = window.BackRoomLang ? window.BackRoomLang.t(s) : s; if (t === s) g.fillText(s, x, y); else g.fillText(t, x, y, max); };
 
 // The first fifteen are drawn by the shader below; the rest come from canvases (SW.art).
 const LAY = SW.LAY = { paint: 0, board: 1, timber: 2, plaster: 3, damask: 4, stripe: 5, carpet: 6, velvet: 7, wool: 8, silk: 9, leather: 10, metal: 11, brick: 12, crackle: 13, rope: 14, paper: 15,
