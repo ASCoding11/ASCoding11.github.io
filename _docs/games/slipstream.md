@@ -281,3 +281,5 @@ every car, only the picture), an arrow by your position shows a place won or los
 
 **Tests:** `node _tests/run.mjs slipstream` (`_tests/games/slipstream.mjs`), which also puts two players in a room.
 How fast it loads and runs on a slow phone, and the limits it has to stay under: [phone-speed.md](../site/phone-speed.md).
+
+**Reduced motion (December 2026):** when the device asks for less movement (`prefers-reduced-motion`), the camera doesn't shake, its distance doesn't change with a slipstream boost, the view stays one width at any speed (72 degrees, before the cockpit and tall-screen extras) and the Grand Prix flag icon doesn't wave (`CALM` in `index.html`; drawing only, read once when the page opens). Everyone else sees the game exactly as before.
