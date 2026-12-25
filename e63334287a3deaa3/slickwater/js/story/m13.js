@@ -25,7 +25,7 @@
     blurb: 'Bastion was parked outside before anybody went in. Six people knew. So: three friends, three addresses, one lie.',
     setup: function (mm) { K.be('mara'); mm.told = {}; mm.sharp = 0; mm.wrong = 0; ['A', 'B', 'C'].forEach(function (k) { T.set('told' + k, false); }); if (RP.Clock) RP.Clock.set(19.5); },
     steps: [
-      { id: 'tell', text: 'Tell three friends three addresses', sub: 'A different one each. Be careful how.', at: null,
+      { id: 'tell', film: ['dov', 'nell', 'odell'], still: true, text: 'Tell three friends three addresses', sub: 'A different one each. Be careful how.', at: null,
         enter: function (mm) {
           K.person(mm, 'jonah', sp('booth', 0, 5)); K.say(mm, 'open');
           [['dov', 'booth2', 5, 6, 'Talk to Dov'], ['nell', 'counter', 2, 8, 'Talk to Nell'], ['odell', 'yard', -8, 6, 'Talk to Odell']].forEach(function (q) {

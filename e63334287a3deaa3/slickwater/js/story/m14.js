@@ -46,7 +46,7 @@
           mm.early = mm.read < READ; return true;
         } },
 
-      { id: 'fetch', text: 'Go and get Odell', at: function () { return street(26, 4.5); }, checkpoint: true,
+      { id: 'fetch', film: ['odell'], still: true, text: 'Go and get Odell', at: function () { return street(26, 4.5); }, checkpoint: true,
         enter: function (mm) {
           K.meter(null); K.dark(0); K.both(mm, false); mm.dim = false; var v = K.car(mm, 'duchess', 'coupe', street(30, 0), DARK); K.put(v, Object.assign(street(30, 0), { yaw: K.curb(H).yaw })); var t = K.car(mm, 'tow', 'bastionTruck', street(38, 0), '#8d9094'); K.put(t, Object.assign(street(38, 0), { yaw: K.curb(H).yaw }));
           [[8, 'saloon', '#4b5a66'], [14.5, 'van', '#8a8274'], [21, 'hatch', '#6d3f38']].forEach(function (q, i) { var c = K.car(mm, 'cover' + i, q[1], street(q[0], 0), q[2]); K.put(c, Object.assign(street(q[0], 0), { yaw: K.curb(H).yaw })); });   // three parked cars to get closer behind

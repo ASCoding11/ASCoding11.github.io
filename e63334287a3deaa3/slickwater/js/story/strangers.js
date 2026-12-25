@@ -88,7 +88,7 @@
           K.fill(mm, dt, mm.said.walk1 ? 11 : 4, mm.said.walk2 ? 'walk3' : mm.said.walk1 ? 'walk2' : 'walk1'); return K.near(corner(TWELFTH), 5) && d < 7 && !G.player.vehicle && !T.busy(1);
         },
         fail: function (mm) { return mm.lag > 9 ? 'Milton asked somebody else. They told him about Waverly Place' : null; } },
-      { id: 'end', text: '', at: null, enter: function (mm) { K.face(mm.men.milton); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { return !!mm.over; } }
+      { id: 'end', text: '', film: ['milton'], at: null, enter: function (mm) { K.face(mm.men.milton); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { return !!mm.over; } }
     ] });
 
   // ------------------------------------------------------------------ 3: good until Tuesday
@@ -118,7 +118,7 @@
           var still = K.speed() < 0.3, inside = Math.abs(f) < GAP / 2 + 0.35 && r < 0.7; if (still && inside && w > 0.17 && !T.busy()) K.bark('crooked'); mm.ok = still && inside && w < 0.17 && K.in(v) ? mm.ok + dt : 0; return mm.ok > 0.8;
         },
         fail: function (mm) { return mm.left < 0 ? 'The sweeper has been. So has somebody from New Jersey' : mm.cars.hers && mm.cars.hers.dead ? 'Alma still has the space. She no longer has the car' : null; } },
-      { id: 'end', text: '', at: null, enter: function (mm) { K.meter(null); K.halt(mm.cars.hers); K.lock(true); T.hush(); delete T.as.alma; K.face(K.person(mm, 'alma', on(slot(mm.at + 1), 0, 2.6))); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } }
+      { id: 'end', text: '', film: ['alma'], at: null, enter: function (mm) { K.meter(null); K.halt(mm.cars.hers); K.lock(true); T.hush(); delete T.as.alma; K.face(K.person(mm, 'alma', on(slot(mm.at + 1), 0, 2.6))); K.say(mm, 'end', { then: function () { mm.over = true; } }); }, check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } }
     ],
     medals: [{ id: 'clean', text: 'Not even a hello: touched nobody', test: function (mm) { return !mm.taps; } }],
     clear: function () { delete T.as.alma; } });
@@ -136,9 +136,9 @@
           return d < 2.1 && !G.player.vehicle && !!mm.said.open;
         },
         fail: function (mm) { return mm.lost > 10 ? 'Liberty got away' : null; } },
-      { id: 'caught', text: '', at: null, enter: function (mm) { T.hush(); K.lock(true); K.face(mm.men.stan); mm.men.stan.path = null; mm.men.stan.wait = 60; T.set('split', false); K.say(mm, 'caught', { do: { lou: function () { T.set('split', false); }, split: function () { T.set('split', true); mm.split = true; } }, then: function () { mm.has = true; } }); },
+      { id: 'caught', text: '', film: ['stan', 'lou'], at: null, enter: function (mm) { T.hush(); K.lock(true); K.face(mm.men.stan); mm.men.stan.path = null; mm.men.stan.wait = 60; T.set('split', false); K.say(mm, 'caught', { do: { lou: function () { T.set('split', false); }, split: function () { T.set('split', true); mm.split = true; } }, then: function () { mm.has = true; } }); },
         check: function (mm) { if (!mm.has) return false; K.lock(false); return true; } },
-      { id: 'end', text: '', at: null,                                        // (Lou has run after you the whole way)
+      { id: 'end', text: '', film: ['stan', 'lou'], at: null,                                        // (Lou has run after you the whole way)
         enter: function (mm) { K.lock(true); var p = G.player.pos, m = mm.men.stan, a = m ? Math.atan2(p.x - m.pos.x, p.z - m.pos.z) : 0; K.fade(function () { if (K.now !== mm) return; K.gone(mm, 'lou'); var q = { x: p.x + Math.sin(a) * 2.4, z: p.z + Math.cos(a) * 2.4 }; q.y = ground(q.x, q.z); K.face(K.person(mm, 'lou', q)); K.face(G.player, q); K.say(mm, 'end', { then: function () { mm.over = true; } }); }); },
         check: function (mm) { if (!mm.over) return false; K.lock(false); return true; } }
     ],

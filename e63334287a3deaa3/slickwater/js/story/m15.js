@@ -53,7 +53,7 @@
           return !!mm.up;
         } },
 
-      { id: 'terrace', sights: false, text: 'Hear him out', at: null, checkpoint: true,
+      { id: 'terrace', sights: false, text: 'Hear him out', film: ['hale'], at: null, checkpoint: true,
         enter: function (mm) {
           K.meter(null); THINGS.forEach(function (q) { K.unuse(mm, q[0]); K.unmark(mm, q[0]); }); ['faint', 'park', 'plumb', 'up'].forEach(function (u) { K.unuse(mm, u); }); if (mm.retry) mm.found = Object.assign({}, mem().last || { lift: 1, guards: 1, power: 1, cradle: 1 }); mem().last = Object.assign({}, mm.found);
           K.fade(function () { K.gone(mm, 'dov'); K.gone(mm, 'hale'); K.tower.show('terrace'); K.be('mara', K.tower.at('terrace')); K.lock(true); K.person(mm, 'hale', K.tower.at('terrace2')); K.face(mm.men.hale); RP.emit('music', 'none'); K.say(mm, 'terrace', { do: DO, then: function () { K.fade(function () { K.tower.show('terrace', false); K.tower.show('car'); K.gone(mm, 'hale'); K.be('mara', K.tower.at('car')); K.face(K.person(mm, 'hale', K.tower.at('car2'))); K.say(mm, 'knew', { then: function () { mm.down = true; } }); }); } }); });

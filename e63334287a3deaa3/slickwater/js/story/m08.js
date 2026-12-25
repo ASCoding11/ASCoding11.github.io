@@ -39,7 +39,7 @@
         },
         fail: function (mm) { return K.heat() > 2 ? 'Arrested, yes. By everyone' : null; } },
 
-      { id: 'booking', text: 'Answer the sergeant', at: null, checkpoint: true,
+      { id: 'booking', text: 'Answer the sergeant', film: ['boyle', 'marlow'], at: null, checkpoint: true,
         enter: function (mm) {
           K.meter(null); K.fade(function () { K.wantedOff(); out(mm); K.be('jonah', sp('desk', 0, 6)); K.lock(true); K.face(K.person(mm, 'boyle', sp('boyle', 1.6, 6), 'officer')); if (RP.Clock) RP.Clock.set(23);
             chain(mm, ['booking'], DO, function () { K.fade(function () { K.be('jonah', sp('room', 6, 7)); K.face(K.person(mm, 'marlow', sp('marlow', 7.4, 7))); chain(mm, ['marlow1', 'marlow2'], DO, function () { mm.asked = true; }); }); }); });
@@ -58,11 +58,11 @@
           for (var j in mm.men) if (/^desk/.test(j) && (!mm.men[j].alive || mm.men[j].ko)) mm.rough = true; if (mm.book) K.meter(null); return mm.book;
         } },
 
-      { id: 'marlow', text: 'Answer Marlow', at: null, checkpoint: true,
+      { id: 'marlow', text: 'Answer Marlow', film: ['marlow'], at: null, checkpoint: true,
         enter: function (mm) { K.meter(null); K.fade(function () { out(mm); K.be('jonah', sp('room', 6, 7)); K.lock(true); K.face(K.person(mm, 'marlow', sp('marlow', 7.4, 7))); chain(mm, ['marlow3', 'marlow4'], DO, function () { K.gone(mm, 'marlow'); mm.left = true; }); }); },
         check: function (mm) { return mm.left; } },
 
-      { id: 'cell', text: 'Wait', sub: 'Somebody is coming.', at: null, checkpoint: true,
+      { id: 'cell', text: 'Wait', sub: 'Somebody is coming.', film: ['mara'], at: null, checkpoint: true,
         enter: function (mm) { K.fade(function () { out(mm); K.be('jonah', sp('cell', 9, 7)); K.lock(true); K.face(K.person(mm, 'mara', sp('bars', 10.4, 7))); K.say(mm, 'cell', { do: { unlock: function () { RP.emit('door', 'precinct.cell', true); } }, then: function () { mm.free = true; } }); }); },
         check: function (mm) { if (!mm.free) return false; K.lock(false); return true; } },
 

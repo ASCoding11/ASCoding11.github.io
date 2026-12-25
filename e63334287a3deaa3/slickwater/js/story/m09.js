@@ -40,7 +40,7 @@
           return mm.saw >= 3 && mm.said.ring2 && !T.busy(0);
         } },
 
-      { id: 'plan', text: 'Choose how, and who comes', at: null, checkpoint: true,
+      { id: 'plan', text: 'Choose how, and who comes', film: ['mara'], at: null, checkpoint: true,
         enter: function (mm) { out(mm); T.hush(); K.fade(function () { K.be('jonah', K.spot('park.table', 'bryantPark', 0, 6)); K.person(mm, 'mara', K.spot('park.chair', 'bryantPark', 1.4, 6)); K.lock(true); K.say(mm, 'plan', { do: DO, then: function () { K.say(mm, 'friend', { do: DO, then: function () { mm.set = true; } }); } }); }); },
         check: function (mm) { if (!mm.set) return false; K.lock(false); flags(mm); return true; } },
 
