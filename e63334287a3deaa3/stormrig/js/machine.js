@@ -44,7 +44,7 @@
     a3.copy(pa.pivot).addScaledVector(a2, x).addScaledVector(a1, h);                                          // the knee
     a4.subVectors(tipA, pa.pivot).normalize(); a5.subVectors(a3, pa.pivot).normalize(); A.rot.setFromUnitVectors(a4, a5);
     a4.copy(pa.pivot).addScaledVector(a2, d).sub(a3).applyQuaternion(q0.copy(A.rot).invert()).normalize(); a5.subVectors(tipB, tipA).normalize(); B.rot.setFromUnitVectors(a5, a4);
-    if (!hinge) return; if (!pa.hn) { pa.hn = hn.clone().applyQuaternion(q0.copy(A.rot).invert()); pb.hn = pa.hn.clone().applyQuaternion(q0.copy(B.rot).invert()); return; }   // (the first time, at rest: that is how the axis lies in each)
+    if (!hinge) return; if (!pa.hn) pa.hn = pb.hn = new V3().crossVectors(a4.subVectors(tipA, pa.pivot), a5.subVectors(tipB, tipA)).normalize();   // (how the axis lies in both: across the bend the arm was built with)
     a4.copy(pa.pivot).addScaledVector(a2, d).sub(a3).normalize(); square(a4, hn, B.rot).multiply(square(a5, pb.hn, hq).invert());
     a4.subVectors(tipA, pa.pivot).normalize(); a5.subVectors(a3, pa.pivot).normalize(); square(a5, hn, A.rot).multiply(square(a4, pa.hn, hq).invert()); B.rot.premultiply(hq.copy(A.rot).invert());
   };

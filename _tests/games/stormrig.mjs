@@ -148,11 +148,23 @@ export default {
       t.same(await t.eval(() => __w.b.live()), 1, 'arms left');
       await t.needs(() => Object.keys(__w.modes).some(m => !/stalk|stagger|roar/.test(m)), 16000, 'it does not fight on when an arm comes off');
     },
+
+    'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed': async t => {
+      await from(t, 5, 2); await skip(t, free, 20000, 'the scene cannot be skipped');
+      await t.eval(() => { window.__b = SR.G.level.peek().b; SR.G.player.hurt = () => {}; __b.end(); __b.go('stomp'); });
+      await t.needs(() => __b.legs.some(l => l.up > .3), 6000, 'it lifts no foot to stomp');
+      t.same(await t.eval(() => { __b.stun(1, .1); return __b.legs.map(l => l.up).join(); }), '0,0', 'feet still in the air after a stagger');
+      await t.run(1500); await t.eval(() => { __b.end(); __b.go('slam'); });
+      await t.needs(() => __b.hit1, 8000, 'its slam never lands');
+      t.same(await t.eval(() => { __b.stun(1, .1); return !!(__b.hit1 || __b.wh || __b.fast); }), false, 'the slam still counts as landed after a stagger, so the next one does nothing');
+    },
   },
 
   breaks: [
     { name: 'the elbow of the giant is no hinge', file: 'js/breakwater.js', find: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2, true);", put: "this.reach('arm_' + i, 'fore_' + i, a.hw, a2);", test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the hips of the giant stay in the middle', file: 'js/breakwater.js', find: 'H.x + st * 2.4 * on', put: 'H.x', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
+    { name: 'the giant keeps its foot in the air when it is staggered', file: 'js/breakwater.js', find: 'this.legs[0].up = this.legs[1].up = 0;', put: '', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },
+    { name: 'a blow of the giant still counts as landed after a stagger', file: 'js/breakwater.js', find: 'this.hit1 = this.wh = 0; this.fast', put: 'this.fast', test: 'a move of the Breakwater that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed' },
     { name: 'the giant stops fighting when an arm comes off', file: 'js/breakwater.js', find: 'this.stun(3.6, .1);', put: 'this.stun(999, .1);', test: 'the Breakwater moves with its whole weight: its hips over the foot it stands on, no elbow that flips over, and it fights on with one arm' },
     { name: 'the gate never gives', file: 'js/levels/mine.js', find: 'if (s.t <= 0) broken();', put: '', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },
     { name: 'failing starts the chapter over', file: 'js/menu.js', find: 'N.tried = 1; N.play(N.id, N.cp || 0, N.fresh);', put: 'N.tried = 1; N.play(N.id, 0, N.fresh);', test: 'the gate: too slow and you start again, in time and chapter 2 opens' },

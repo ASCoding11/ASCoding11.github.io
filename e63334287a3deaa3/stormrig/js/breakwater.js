@@ -152,7 +152,9 @@
   BW.jolt = function (k) { var S = this.sp, i, a; S.sy.v -= 3.6 * k; S.pit.v += .26 * k; S.wh.v += .5 * k; for (i in this.arms) { a = this.arms[i]; if (a.alive && !a.hard && a.loose) { a.v.y -= 6 * k; a.v.z += 1.5 * k; } } };
   BW.idle = function () { this.rest('l'); this.rest('r'); this.pitTo = .02 + .02 * Math.sin(this.t * .8); this.hip.set(.5 * Math.sin(this.t * .55), .2 * Math.sin(this.t * .8), 0); this.rolTo = 0; this.twTo = M.clamp(this.b, -.4, .4); this.liftTo = 0; };
   BW.rise = function (sec) { this.riseT = sec || 7; this.lift = -44 * this.z; this.L.m = 'seek'; this.go('rise'); snd('bwRise', this.home); };
-  BW.stun = function (sec, pit) { var a = this.arms; if (this.mode === 'held') this.free(); if (this.lump) { SR.Foes.toss(this.lump, a0.set(0, 2, 0), 6, { r: 3, ws: 1 }); this.lump = null; } a.l.hard = a.r.hard = false; a.l.zz = a.r.zz = 0; this.hit1 = 0; this.wh = 0; this.fast = false; this.spark = 0; this.legs[0].up = this.legs[1].up = 0; this.L.m = 'seek'; this.L.t = 0; this.stT = sec; this.stP = pit || .16; this.stS = this.stS > 0 ? -1 : 1; this.jolt(1.2); this.go('stagger'); };
+  // a move that is cut short leaves nothing behind: no foot in the air, no blow that counts as landed already
+  BW.drop = function () { var a = this.arms; a.l.hard = a.r.hard = false; a.l.zz = a.r.zz = 0; this.hit1 = this.wh = 0; this.fast = false; this.spark = 0; this.legs[0].up = this.legs[1].up = 0; this.L.m = 'seek'; this.L.t = 0; };
+  BW.stun = function (sec, pit) { if (this.mode === 'held') this.free(); if (this.lump) { SR.Foes.toss(this.lump, a0.set(0, 2, 0), 6, { r: 3, ws: 1 }); this.lump = null; } this.drop(); this.stT = sec; this.stP = pit || .16; this.stS = this.stS > 0 ? -1 : 1; this.jolt(1.2); this.go('stagger'); };
 
   // as it stands when everything but the lamp is gone (a save point starts here)
   BW.strip = function () {
@@ -160,7 +162,7 @@
     this.masts.forEach(function (m, i) { m.alive = m.open = false; m.hp = 0; me.by['mast' + i].on = false; }); this.hp = this.lamp.hp; this.rage = 5; this.stage = 'lamp'; this.lamp.open = this.told = true;
   };
   // it has put them in the sea: what is broken stays broken, what is only dented gets seen to
-  BW.again = function () { var me = this; if (this.has) this.free(); this.strikes.length = this.waves.length = 0; this.L.m = 'seek'; this.L.t = 0; this.weak.forEach(function (w) { if (!w.alive || w.hp <= 0) return; var up = (w.max - w.hp) * .4; w.hp += up; me.hp += up; }); if (this.lump) { this.lump.removeFromParent(); this.lump = null; } this.end(2.4); this.heldT = Math.max(this.heldT, 14); this.close = 0; };
+  BW.again = function () { var me = this; if (this.has) this.free(); this.strikes.length = this.waves.length = 0; this.drop(); this.weak.forEach(function (w) { if (!w.alive || w.hp <= 0) return; var up = (w.max - w.hp) * .4; w.hp += up; me.hp += up; }); if (this.lump) { this.lump.removeFromParent(); this.lump = null; } this.end(2.4); this.heldT = Math.max(this.heldT, 14); this.close = 0; };
 
   // ------------------------------------------------------------------ in its hand
   BW.seize = function (P) { this.go('held'); this.arms.l.jawTo = .28; this.brk = 0; P.frozen = true; P.grip = true; P.auto = {}; if (P.S) { P.S.lunge = null; P.S.beam = 0; } if (P.drop) P.drop(); snd('bwChain', P.cpos, { rate: 1.3 }); snd('clank', P.cpos); Cam.shake(.6); SR.hitstop(.1); this.has = true; SR.emit('bwHeld', this, true); };
@@ -276,7 +278,7 @@
   BW.cut = function (k, out) { var me = this, v = b1.copy(out).multiplyScalar(7).setY(7), n = k === 'l' ? ['arm_l', 'fore_l', 'grab_l', 'claw0_l', 'claw1_l', 'claw2_l', 'claw3_l', 'claw4_l'] : ['arm_r', 'fore_r', 'bucket', 'bucket3', 'bucket6', 'bucket9']; n.forEach(function (q, i) { if (me.by[q].on) me.shed(q, a0.copy(v).add(a1.set(M.rnd(-2, 2), M.rnd(-1, 3), M.rnd(-2, 2))), 14, { ws: i < 2 ? .8 : 2.4 }); }); if (k === 'r') for (var i = 1; i < 14; i++) this.by['bucket' + i].on = false; this.chain[k] = false; };
 
   // ================================================================== the last of it
-  BW.toLast = function () { this.stage = 'last'; this.lamp.open = false; this.lamp.alive = true; this.tied = 0; this.final = 0; this.go('last'); F.boom(this.L.p, 7, { noMark: true }); snd('bwMastBreak', this.L.p, { rate: .8 }); snd('stormCall', this.L.p, { rate: .6 }); this.L.m = 'seek'; this.strikes.length = 0; SR.emit('bwLast', this); };
+  BW.toLast = function () { this.stage = 'last'; this.lamp.open = false; this.lamp.alive = true; this.tied = 0; this.final = 0; this.go('last'); F.boom(this.L.p, 7, { noMark: true }); snd('bwMastBreak', this.L.p, { rate: .8 }); snd('stormCall', this.L.p, { rate: .6 }); this.drop(); this.strikes.length = 0; SR.emit('bwLast', this); };
   BW.pulling = function (P, dt) {
     var t = this.mt, L = this.L.p, me = this; this.fwd = 0; this.rate = 0; this.pitTo = -.21 - .03 * Math.sin(t * 2.3); this.rolTo = .05 * Math.sin(t * 1.4); this.twTo = .07 * Math.sin(t * .9); this.hip.set(.9 * Math.sin(t * 1.4), -.8, -1.2); this.liftTo = -1.2; this.jit = .008 + .01 * M.sat(t / 6); this.spark = 1; this.L.on = 1.6 + .8 * Math.sin(this.t * 9); if (!P) return;
     if (Math.random() < dt * (8 + 14 * M.sat(t / 5))) { a0.set(L.x + M.rnd(-60, 60), 300, L.z + M.rnd(-60, 60)); F.bolt(a0, L, { w: .55, life: .22, fork: 3, k: 1.3, col: [1.7, 2.6, 5] }); if (Math.random() < .3) { R.strike(null, .5); snd('lightningBig', L, { vol: .6 }); } }

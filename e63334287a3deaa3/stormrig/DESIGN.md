@@ -484,7 +484,7 @@ Plain scripts under one namespace `SR`, one system per file, three.js r187 with 
   without that is not bigger, only harder: its beam outran whoever kept a third further off.
 * **The Breakwater moves from its hips.** Before a foot comes up the hips go over the other one, rise over it and fall forward onto the next step (the weight block in `BW.step`). A move
   adds to that and never sets the ship itself: `hip` (where the hips go), `pitTo`, `rolTo`, `twTo` (how the ship leans and turns), `thrown` (0 to 1: thrown into it, not leaning), `out` (an arm
-  held out for balance) and `jolt` (a blow runs through it). When a claw hits is separate from this and has not changed; it hits only where the claw you see gets to (`armOn`).
+  held out for balance) and `jolt` (a blow runs through it). When a claw hits is separate from this and as it was, only the slam stops walking a little sooner; it hits only where the claw you see gets to (`armOn`). Whatever cuts a move short (a stagger, a new try after you fall, the last stage, skipping its entrance) goes through `BW.drop`, so no foot stays in the air and no blow counts as landed already: a new field that a move sets is cleared there too.
 * **Its elbows are hinges.** `MP.reach(upper, lower, hand, pole, true)` in machine.js keeps the joint square to the bend, and `a.pl` in breakwater.js remembers which side the elbow points to.
   Without either the plates of an arm spin right round when it goes straight out sideways. The rule "the Breakwater moves with its whole weight" measures that.
 * **`BW.snap` breaks an arm or a mast off.** Never give the giant a value of that name, or the game stops when a player breaks one.
