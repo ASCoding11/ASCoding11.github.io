@@ -1,8 +1,8 @@
 /*
  * What is on the glass (GB.Hud): torn paper and ink, as if somebody at the Courier were marking up the picture.
- *   bottom left   how much she has left, and the patches: how many times she can still get up here
+ *   bottom left   how much he has left, and the patches: how many times he can still get up here
  *   top           somebody big: their strength is a row of tally marks, struck out as it goes
- *   bottom right  speed, while flying            in the world   arrows to where she is wanted, people calling
+ *   bottom right  speed, while flying            in the world   arrows to where he is wanted, people calling
  *
  *   Hud.goal(text | null, {n, of}) · Hud.mark(id, pos | fn, {label, kind: 'go' | 'help' | 'foe', r}) · Hud.unmark(id) · Hud.tip(text, s) (keys as {jump})
  *   Hud.toast(text, small) · Hud.card(small, big, s) · Hud.paper({head, sub, body}) front page -> { done } · Hud.boss(foe | null, name) · Hud.sub(who, text, colour)
@@ -25,7 +25,7 @@
     var w = root.clientWidth || innerWidth, h = root.clientHeight || innerHeight, c = getComputedStyle(inset); if (w < 2 || h < 2) return; S = Math.min(2, window.devicePixelRatio || 1); W = w; HH = h; I.l = parseFloat(c.paddingLeft) || 0; I.r = parseFloat(c.paddingRight) || 0; I.t = parseFloat(c.paddingTop) || 0; I.b = parseFloat(c.paddingBottom) || 0;
     if (cv.width !== Math.floor(W * S) || cv.height !== Math.floor(HH * S)) { cv.width = W * S; cv.height = HH * S; } U = M.clamp(Math.min(W / 1280, HH / 720), .62, 1.5); moved = true;
   }
-  // On a phone the words at the top share very little room, and each is there only now and then: goal, her strength, tip and talk are laid out one under
+  // On a phone the words at the top share very little room, and each is there only now and then: goal, his strength, tip and talk are laid out one under
   // the other, clear of the pause button, the notch and the thumbs. Done again whenever one of them comes, goes or grows. On a computer game.css does it
   var moved = true, hpY = 0;
   function on(e) { return !e.hidden && (e === el.timer || e.classList.contains('on')); }
@@ -70,7 +70,7 @@
     if (tm) { if (!G.paused && !tm.hold) tm.t = Math.max(0, tm.t - real * G.scale); el.timer.innerHTML = '<b>' + Math.floor(tm.t / 60) + ':' + ('0' + Math.floor(tm.t % 60)).slice(-2) + '</b>'; el.timer.classList.toggle('low', tm.t < 15); el.timer.title = tm.label; }
     if (moved) place(); prompt(show, P); g.lineCap = 'round'; if (str && !G.paused) strain(); if (!show) return;
     var mL = Math.max(GB.touch && HH > W ? 14 : 24, GB.touch ? 0 : W * .024, I.l + 8), mR = Math.max(24, W * .024);
-    // what she has left: a strip of tape, torn at the end
+    // what he has left: a strip of tape, torn at the end
     hpShow = M.damp(hpShow, P.hp / P.hpMax, 7, real); var bw = (HH > W && GB.touch ? 150 : 240) * U, bh = 17 * U, x = mL, y = GB.touch ? hpY : HH - 26 * U - bh, low = P.hp / P.hpMax < .34; if (P.can.punch || P.hp < P.hpMax) { rag(x - 4, y - 4, bw + 8, bh + 8, .4, INK, 1); g.globalAlpha = .28; rag(x, y, bw, bh, .3, IV, 2); g.globalAlpha = 1; if (hpShow > .01) rag(x, y, bw * hpShow, bh, 1, low && Math.sin(t * 9) > 0 ? '#ff8a70' : TOM, 3);
       for (i = 0; i < 4; i++) { var px = x + i * 21 * U, py = y - 24 * U; poly([px - 1, py - 2, px + 16 * U, py - 1, px + 15 * U, py + 16 * U, px, py + 15 * U], INK); if (i < P.risesLeft) { poly([px + 1.5, py + 1, px + 13.5 * U, py + 1.5, px + 12.5 * U, py + 13 * U, px + 2, py + 12.5 * U], IV); line(px + 4 * U, py + 7 * U, px + 11 * U, py + 7 * U, 1.6 * U, TOM); line(px + 7.5 * U, py + 3.6 * U, px + 7.5 * U, py + 10.6 * U, 1.6 * U, TOM); } } }
     // speed
@@ -106,7 +106,7 @@
     if (near && !seen && !hasMark()) { H.far = near; mark1({ p: near.c, r: 40, up: near.half + 1.4, kind: 'foe' }, near.c, P); }
   }
   function hasMark() { for (var id in H.marks) return true; return false; }
-  // bearing a weight: how much she has left in her arms, and the ring that says brace
+  // bearing a weight: how much he has left in his arms, and the ring that says brace
   function strain() { var x = W / 2, y = HH * (HH > W ? .66 : .74), w = Math.min(360 * U, W * .74), k = str.k, bad = k < .35 && Math.sin(t * 12) > 0; rag(x - w / 2 - 5, y - 5, w + 10, 20 * U + 10, .3, INK, 4); if (k > .01) rag(x - w / 2, y, w * k, 20 * U, 1, bad ? TOM : IV, 5); text(GB.t(str.label), x, y - 16 * U, 24 * U, F1, IV, 'center'); text(GB.touch && GB.In.dev !== 'pad' ? GB.t('Press and hold') : GB.t('Hold {k}', { k: H.key('use') }), x, y + 46 * U, 17 * U, F2, str.dn ? IV : MUS, 'center'); if (str.ring > 0) { var r = (18 + 62 * str.ring) * U, on = str.ring < .42; g.strokeStyle = INK; g.lineWidth = 10 * U; g.beginPath(); g.arc(x, y - 110 * U, r, 0, TAU); g.stroke(); g.strokeStyle = on ? MUS : IV; g.lineWidth = 5.5 * U; g.stroke(); text(H.key('jump'), x, y - 104 * U, 19 * U, F2, on ? MUS : IV, 'center'); } }
   function edge(p, col) { proj(p, v); var dx = v.x - W / 2, dy = (v.back ? HH : v.y) - HH / 2, a = Math.atan2(dy, dx), r = Math.min(W, HH) * .36; g.save(); g.translate(W / 2 + Math.cos(a) * r, HH / 2 + Math.sin(a) * r); g.rotate(a); poly([-4 * U, -17 * U, 14 * U, 0, -4 * U, 17 * U], INK); poly([-1 * U, -10 * U, 9 * U, 0, -1 * U, 10 * U], col); g.restore(); }
   function down(P, real) { downK += real; if (P.stay || downK < .6 || P.risesLeft <= 0) return; var x = W / 2, y = HH * .74, w = Math.min(330 * U, W * .7), k = P.riseK; g.globalAlpha = M.sat((downK - .6) * 3); rag(x - w / 2 - 5, y - 5, w + 10, 20 * U + 10, .3, INK, 4); if (k > .01) rag(x - w / 2, y, w * k, 20 * U, 1, IV, 5); for (var i = 1; i < 3; i++) line(x - w / 2 + w * i / 3, y, x - w / 2 + w * i / 3, y + 20 * U, 2, TOM); text(GB.touch && GB.In.dev !== 'pad' ? GB.t('Press and hold') : GB.t('Hold {k}', { k: H.key('use') }), x, y - 16 * U, 25 * U, F1, IV, 'center'); text(GB.t('Get up'), x, y + 50 * U, 17 * U, F2, IV, 'center'); g.globalAlpha = 1; }

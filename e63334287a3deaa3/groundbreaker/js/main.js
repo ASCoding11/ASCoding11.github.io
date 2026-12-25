@@ -57,7 +57,7 @@
   // start(level, options, progress(0..1)): everything it needs is fetched, it is built, its shaders are made, and it begins
   H.start = function (L, opts, prog) {
     prog = prog || function () {}; G.paused = true; H.clear(); G.level = L; L.opts = opts || {}; L.root = new T.Group(); R.scene.add(L.root); var a = 0, b = 0, c = 0, say = function () { prog(.05 + .4 * a + .2 * b + .25 * c); };
-    return Promise.all([GB.Chars.load(['ines'].concat(L.people || []), function (x) { a = x; say(); }), null, L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
+    return Promise.all([GB.Chars.load(['rafa'].concat(L.people || []), function (x) { a = x; say(); }), null, L.assets ? L.assets(function (x) { c = x; say(); }) : null]).then(function () { a = b = c = 1; say(); return pause(); })
       .then(function () { R.setAtmos(L.atmos || 'day'); GB.W.reset(L.bounds || { x0: -200, x1: 200, z0: -200, z1: 200 }); return L.build(L); }).then(function () { prog(.93); return pause(); }).then(function () { if (L.water) GB.Water.build(L.water); if (L.begin) L.begin(L); GB.readyFoes(); G.time = 0; acc = 0; G.hit = 0; G.slowT = 0; GB.In.reset(); draw(1, 1 / 60, 1 / 60); R.warm(); prog(1); return pause(); })
       .then(function () { G.running = true; G.paused = false; H.go(); GB.emit('begin', L); return L; });
   };

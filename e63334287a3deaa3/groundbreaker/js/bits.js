@@ -90,6 +90,6 @@
     for (var key in sq) { var l = sq[key], m = inst(l[0].k ? lg : tg, l.length), bs = new T.Box3(); m.count = l.length; l.forEach(function (o, i) { o.m = m; o.i = i; bs.expandByPoint(_p.set(o.x, o.y, o.z)); bs.expandByPoint(_p.set(o.x, o.y + 7, o.z)); }); m.boundingSphere = bs.getBoundingSphere(new T.Sphere()); m.boundingSphere.radius += 3; m.frustumCulled = true; l.forEach(postM); } drawCars(1);
   };
   B.step = function (dt) { stepChunks(dt); stepCars(dt); stepPosts(dt); }; B.draw = function (al) { drawChunks(); drawCars(al); clear(); };
-  // a tree between the camera and her, or round the camera, is left out of the picture
+  // a tree between the camera and him, or round the camera, is left out of the picture
   function clear() { var c = GB.R.camera.position, P = GB.G.player, t = P && !GB.Cam.cine ? P.cpos : null, i, o; if (P) for (i = 0; i < B.posts.length; i++) { o = B.posts[i]; var h = false; if (!o.k && Math.abs(o.x - c.x) < 14 && Math.abs(o.z - c.z) < 14) { var y = o.y + 3.9 * o.s, dx = o.x - c.x, dy = y - c.y, dz = o.z - c.z; h = dx * dx + dy * dy + dz * dz < 9 * o.s * o.s; if (!h && t) { _s.set(t.x - c.x, t.y - c.y, t.z - c.z); var L = _s.length(), u = (dx * _s.x + dy * _s.y + dz * _s.z) / L; if (u > 0 && u < L + .5) h = dx * dx + dy * dy + dz * dz - u * u < 5.3 * o.s * o.s; } } if (h !== !!o.hid) { o.hid = h; postM(o); } } }
 })();
