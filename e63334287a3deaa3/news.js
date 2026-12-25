@@ -117,6 +117,10 @@
  */
 (function () {
   var NEWS = [
+    {date: '2026-12-24', version: '2.213.2', title: 'Rumble Karts: no more leaving by accident', kind: 'fix',
+     tags: ['Phones'], items: [
+      'On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.',
+      'On small sideways phones the round\'s opening message no longer runs under Leave.']},
     {date: '2026-12-24', version: '2.213.1', title: 'Tower Defense and Slither Snake: sound you can hear', kind: 'fix',
      tags: ['Phones'], items: [
       'On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.',

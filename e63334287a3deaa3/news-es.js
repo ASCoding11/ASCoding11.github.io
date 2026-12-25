@@ -7,6 +7,10 @@
 (function () {
   if (!window.BackRoomLang) return;
   BackRoomLang.add({
+    "Rumble Karts: no more leaving by accident": "Rumble Karts: se acabó salir sin querer",
+    "Phones": "Móviles",
+    "On a phone, Leave sits near your thumb and ended the match on one tap. Now it asks for a second tap.": "En el móvil, Salir queda cerca del pulgar y terminaba la partida con un toque. Ahora pide un segundo toque.",
+    "On small sideways phones the round's opening message no longer runs under Leave.": "En móviles pequeños de lado, el mensaje inicial de la ronda ya no queda debajo de Salir.",
     "Tower Defense and Slither Snake: sound you can hear": "Tower Defense y Slither Snake: sonido que se oye",
     "Phones": "Móviles",
     "On a phone, Tower Defense was far quieter than the other games. Shots, waves and leaks are now as loud as the rest.": "En el móvil, Tower Defense sonaba mucho más bajo que los demás juegos. Disparos, oleadas y fugas ahora suenan igual de fuerte que el resto.",
