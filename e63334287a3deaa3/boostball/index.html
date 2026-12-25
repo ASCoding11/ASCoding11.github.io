@@ -4509,7 +4509,7 @@ function onRemoteState(uid,v){
   // bots run by whoever hosts the room
   if(typeof v.bh==='string'&&Net.hostUid()===uid){
     const ids=new Set(),bth=typeof v.bth==='string'?v.bth.split(','):[];let bi=-1;
-    for(const row of v.bh.split('|')){
+    for(const row of v.bh.split('|').slice(0,16)){
       bi++;const a=row.split(',');if(a.length<24)continue;const id=String(a[0]).slice(0,20);const n=a.slice(1).map(Number);if(!n.every(isFinite))continue;
       ids.add(id);
       let b=carById(id);

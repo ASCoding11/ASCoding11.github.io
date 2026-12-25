@@ -242,6 +242,13 @@
   // ---------------- Reporting a match ----------------
   var lastId = null; try { lastId = sessionStorage.getItem('elo:last:' + GAME); } catch (e) {}
   var busy = false;
+  // An hour in one game never leaves a rating more than MAX_LOSS below where the hour began (wins in between count back
+  // up). Whoever hosts a room announces its results, and a host can be anyone.
+  var HOUR = 3600000, MAX_LOSS = 300, NET = 'elo:hour:' + GAME;
+  function hour() {
+    var v = null; try { v = JSON.parse(sessionStorage.getItem(NET) || 'null'); } catch (e) {}
+    return v && isFinite(+v.n) && Date.now() - v.t >= 0 && Date.now() - v.t < HOUR ? { t: +v.t, n: +v.n } : { t: Date.now(), n: 0 };
+  }
   function report(o) {
     try {
       if (!o || !Array.isArray(o.opp) || busy) return Promise.resolve(null);
@@ -291,6 +298,8 @@
         opp.forEach(function (x) { sum += x.s - 1 / (1 + Math.pow(10, (x.r - rank.r) / 400)); });
         var K = rank.g < NEW_GAMES ? K_NEW : K_BASE, w = humanW(humans.length);
         var delta = Math.round(K * w * sum / opp.length), before = Math.round(rank.r);
+        var hr = hour(); delta = Math.max(delta, Math.min(0, -MAX_LOSS - hr.n)); hr.n += delta;
+        try { sessionStorage.setItem(NET, JSON.stringify(hr)); } catch (e) {}
         rank.r = clamp(rank.r + delta, LO, HI); rank.g++; if (o.won) rank.wn++; rank.pk = Math.max(rank.pk, rank.r);
         if (c) { rank.uid = c.uid; rank.an = c.an; }
         saveLocal(); if (!c || synced === c.uid) push();   // never over a rating that couldn't be read

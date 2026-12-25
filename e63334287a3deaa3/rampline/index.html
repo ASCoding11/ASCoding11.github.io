@@ -2808,7 +2808,8 @@ const Online={
     ts.forEach(c=>{const v=c.val();if(!v||typeof v.tr!=='object'||!v.tr)return;let n=0;
       for(const k of Object.keys(v.tr)){if(++n>PUB_MAX)break;const e=v.tr[k];if(!e||typeof e.code!=='string'||e.code.length>CODE_MAX)continue;
         const d=RL.decodeTrack(e.code);if(!d.track||d.track.pieces.length>PUB_PIECES||RL.trackKey(d.track.pieces)!==k||!RL.validate(d.track).ok)continue;
-        const old=byKey.get(k),at=+e.at||0;if(old&&old.at<=at)continue;
+        const old=byKey.get(k),at=typeof e.at==='number'?e.at:0,own=c.key===this.uid;if(old&&(old.mine||(old.at<=at&&!own)))continue;   // your own copy is always yours, whoever says they were first
+
         byKey.set(k,{key:k,uid:c.key,author:nf(v.n).slice(0,14)||'Racer',name:nf(e.nm||d.track.name).slice(0,40)||'Untitled',code:e.code,track:d.track,at,pieces:d.track.pieces.filter(p=>!RL.PIECES[p.t].deco).length,plays:0,week:0,best:0,mine:c.key===this.uid})}});
     ps.forEach(c=>{const v=c.val();if(!v||typeof v.p!=='object'||!v.p)return;let n=0;
       for(const k of Object.keys(v.p)){if(++n>PLAYS_MAX)break;const e=byKey.get(k),a=v.p[k];if(!e||!Array.isArray(a))continue;
